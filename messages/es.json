@@ -1790,6 +1790,13 @@
       "noReason": "No se registró ningún motivo.",
       "hint": "Responde en el hilo de tu caso y lo volveremos a revisar."
     },
+    "mapPresence": {
+      "title": "Aún no está en el mapa",
+      "none": "El navegador muestra puntos de venta, no perfiles, y su negocio aún no tiene ninguno. Añada un punto: la dirección de su perfil ya está rellenada.",
+      "pending": "Su punto está con un moderador. Aparecerá en el mapa una vez aprobado.",
+      "supervised": "Su punto fue retirado del mapa por supervisión. Responda en el hilo del caso y lo revisaremos de nuevo.",
+      "cta": "Añadir un punto"
+    },
     "productsLink": "Productos",
     "warehousesLink": "Almacenes",
     "loyaltyLink": "Reembolso",
@@ -5102,7 +5109,7 @@
     "archive": "Archivar",
     "up": "Subir",
     "down": "Bajar",
-    "video": "Clip",
+    "video": "Vídeo",
     "voiced": "Con voz",
     "empty": "Aún no hay elementos.",
     "status": {
@@ -5231,7 +5238,7 @@
     "rejectedReason": "No aceptado: {reason}",
     "changesRejectedReason": "Tus cambios no fueron aceptados: {reason}. La versión en vivo permanece en el carrusel.",
     "slideImage": "Foto",
-    "slideVideo": "Clip",
+    "slideVideo": "Vídeo",
     "slideCover": "Portada — se muestra en los feeds y en los enlaces compartidos",
     "slideUp": "Arriba",
     "slideDown": "Abajo",

@@ -1790,6 +1790,13 @@
       "noReason": "Aucune raison n'a été enregistrée.",
       "hint": "Répondez dans le fil de votre dossier et nous le réexaminerons."
     },
+    "mapPresence": {
+      "title": "Pas encore sur la carte",
+      "none": "Le navigateur affiche des points de vente, pas des profils — et votre entreprise n'en a pas encore. Ajoutez un point : l'adresse de votre profil est déjà renseignée.",
+      "pending": "Votre point est chez un modérateur. Il apparaîtra sur la carte une fois approuvé.",
+      "supervised": "Votre point a été retiré de la carte par la supervision. Répondez dans le fil du dossier et nous l'examinerons à nouveau.",
+      "cta": "Ajouter un point"
+    },
     "productsLink": "Produits",
     "warehousesLink": "Entrepôts",
     "loyaltyLink": "Cashback",
@@ -5102,7 +5109,7 @@
     "archive": "Archiver",
     "up": "Monter",
     "down": "Descendre",
-    "video": "Clip",
+    "video": "Clip vidéo",
     "voiced": "Voix off",
     "empty": "Aucun élément pour l'instant.",
     "status": {
@@ -5231,7 +5238,7 @@
     "rejectedReason": "Non accepté : {reason}",
     "changesRejectedReason": "Vos modifications n'ont pas été acceptées : {reason}. La version en ligne reste dans le carrousel.",
     "slideImage": "Photo",
-    "slideVideo": "Clip",
+    "slideVideo": "Clip vidéo",
     "slideCover": "Couverture — affichée dans les flux et les liens partagés",
     "slideUp": "Monter",
     "slideDown": "Descendre",

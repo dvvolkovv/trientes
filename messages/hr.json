@@ -1790,6 +1790,13 @@
       "noReason": "Nije zabilježen razlog.",
       "hint": "Odgovorite u niti vašeg slučaja i ponovno ćemo to razmotriti."
     },
+    "mapPresence": {
+      "title": "Još nije na karti",
+      "none": "Navigator prikazuje prodajna mjesta, a ne profile — a vaše poslovanje još nema nijedno. Dodajte lokaciju: adresa s vašeg profila već je popunjena.",
+      "pending": "Vaša lokacija je kod moderatora. Pojavit će se na karti nakon odobrenja.",
+      "supervised": "Vašu lokaciju uklonio je nadzor s karte. Odgovorite u slučaju i ponovno ćemo to pregledati.",
+      "cta": "Dodaj lokaciju"
+    },
     "productsLink": "Proizvodi",
     "warehousesLink": "Skladišta",
     "loyaltyLink": "Povrat novca",

@@ -19,6 +19,7 @@ import { NOT_DELETED, LIVE_POINT } from "@/lib/soft-delete";
 import { CompanyDocsSection } from "@/components/business/company-docs-section";
 import { AttentionBlock } from "@/components/business/attention-block";
 import { companyAttention } from "@/lib/cabinet/company-attention";
+import { mapPresence } from "@/lib/cabinet/map-presence";
 import { PublicFieldsForm } from "@/components/business/public-fields-form";
 import { parsePublicFields } from "@/lib/company-public-fields";
 import { parseWeekHours } from "@/lib/opening-hours";
@@ -100,17 +101,30 @@ export default async function CompanyManagementPage({
     ? await Promise.all([readTop100(), listSelfListedCards(200)])
     : [[], []];
 
-  const [docs, physicalPoints] = editable
-    ? await Promise.all([
-        prisma.companyDocument.findMany({
+  const [docs, presencePoints] = await Promise.all([
+    editable
+      ? prisma.companyDocument.findMany({
           where: { companyId: company.id, adId: null },
           orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
-        }),
-        prisma.companyPoint.count({
-          where: { companyId: company.id, type: { not: "ONLINE" }, status: "APPROVED", ...LIVE_POINT },
-        }),
-      ])
-    : [[], 0];
+        })
+      : Promise.resolve([]),
+    // Одна выборка на два вопроса: стоит ли предприятие на карте (починка CT) и
+    // есть ли у него физические точки — от второго зависит умолчание точного адреса.
+    prisma.companyPoint.findMany({
+      where: { companyId: company.id, ...LIVE_POINT },
+      select: { type: true, status: true, suspendedAt: true },
+      take: 200,
+    }),
+  ]);
+  const physicalPoints = presencePoints.filter(
+    (p) => p.type !== "ONLINE" && p.status === "APPROVED" && !p.suspendedAt,
+  ).length;
+  // Карточка заполнена, а булавки нет — и кабинет об этом молчал (живой случай
+  // Sangita 28 ноября). Подсказку видит только тот, кто вправе заводить точки:
+  // звать в закрытую дверь нельзя (правило BV про колокольчик).
+  const presence = canSeeSection(permissions, "points")
+    ? mapPresence({ status: company.status, suspendedAt: company.suspendedAt, points: presencePoints })
+    : null;
 
   return (
     <main className={`${ADMIN_COLUMN} overflow-x-clip py-8 space-y-8`}>
@@ -132,6 +146,23 @@ export default async function CompanyManagementPage({
       )}
 
       <AttentionBlock locale={locale} companyId={company.id} attention={attention} />
+
+      {presence && (
+        <div className="rounded-md border border-amber-500/30 bg-amber-500/10 p-4">
+          <div className="mb-1 text-xs uppercase tracking-wider text-amber-400">
+            {t("mapPresence.title")}
+          </div>
+          <div className="text-sm text-amber-200">{t(`mapPresence.${presence}`)}</div>
+          {presence === "none" && canEditSection(permissions, "points") && (
+            <Link
+              href={`${base}/points#add-point`}
+              className="mt-3 inline-flex h-11 items-center rounded-md border border-amber-500/40 px-4 text-sm font-semibold text-amber-100"
+            >
+              {t("mapPresence.cta")}
+            </Link>
+          )}
+        </div>
+      )}
 
       {editing ? (
         <section className="space-y-4">

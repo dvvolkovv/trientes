@@ -65,7 +65,7 @@
       "teal": "Türkis",
       "blue": "Blau",
       "violet": "Violett",
-      "pink": "Pink"
+      "pink": "Rosa"
     },
     "save": "Speichern",
     "share": {
@@ -924,7 +924,7 @@
         "conflict": "Sie sind mit dieser Person verbunden — jemand anderes muss diesen Fall bearbeiten."
       },
       "handledUnits": {
-        "h": "h",
+        "h": "Std.",
         "m": "Min"
       },
       "ad": {
@@ -1789,6 +1789,13 @@
       "title": "Ihr Unternehmen ist nicht mehr gelistet",
       "noReason": "Es wurde kein Grund angegeben.",
       "hint": "Antworten Sie in Ihrem Fall-Thread und wir schauen es uns erneut an."
+    },
+    "mapPresence": {
+      "title": "Noch nicht auf der Karte",
+      "none": "Der Navigator zeigt Verkaufsstellen, keine Profile — und Ihr Unternehmen hat noch keine. Fügen Sie einen Punkt hinzu: Die Adresse aus Ihrem Profil ist bereits vorausgefüllt.",
+      "pending": "Ihr Punkt befindet sich beim Moderator. Er erscheint auf der Karte, sobald er genehmigt wurde.",
+      "supervised": "Ihr Punkt wurde durch die Aufsicht von der Karte entfernt. Antworten Sie im Vorgangs-Thread und wir werden ihn erneut prüfen.",
+      "cta": "Punkt hinzufügen"
     },
     "productsLink": "Produkte",
     "warehousesLink": "Lager",
@@ -5102,7 +5109,7 @@
     "archive": "Archivieren",
     "up": "Nach oben",
     "down": "Nach unten",
-    "video": "Clip",
+    "video": "Video",
     "voiced": "Vertont",
     "empty": "Noch keine Einträge.",
     "status": {
@@ -5231,7 +5238,7 @@
     "rejectedReason": "Nicht angenommen: {reason}",
     "changesRejectedReason": "Ihre Änderungen wurden nicht akzeptiert: {reason}. Die Live-Version bleibt im Karussell.",
     "slideImage": "Foto",
-    "slideVideo": "Clip",
+    "slideVideo": "Video",
     "slideCover": "Cover — in Feeds und geteilten Links angezeigt",
     "slideUp": "Hoch",
     "slideDown": "Runter",

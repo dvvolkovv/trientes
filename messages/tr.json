@@ -1790,6 +1790,13 @@
       "noReason": "Bir neden kaydedilmedi.",
       "hint": "Talebinizde yanıt verin, tekrar inceleyelim."
     },
+    "mapPresence": {
+      "title": "Henüz haritada değil",
+      "none": "Navigatör profilleri değil, satış noktalarını gösterir — ve işletmenizin henüz bir noktası yok. Bir nokta ekleyin: profilinizdeki adres zaten doldurulmuştur.",
+      "pending": "Noktanız bir moderatörde. Onaylandıktan sonra haritada görünecektir.",
+      "supervised": "Noktanız denetim tarafından haritadan kaldırıldı. Talep başlığı altında yanıt verin, tekrar inceleyelim.",
+      "cta": "Nokta ekle"
+    },
     "productsLink": "Ürünler",
     "warehousesLink": "Depolar",
     "loyaltyLink": "Nakit iade",

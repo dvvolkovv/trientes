@@ -1790,6 +1790,13 @@
       "noReason": "No reason was recorded.",
       "hint": "Reply in your case thread and we will look at it again."
     },
+    "mapPresence": {
+      "title": "Not on the map yet",
+      "none": "The navigator shows points of sale, not profiles — and your business has none yet. Add a point: the address from your profile is already filled in.",
+      "pending": "Your point is with a moderator. It appears on the map once approved.",
+      "supervised": "Your point was taken off the map by supervision. Reply in the case thread and we will look at it again.",
+      "cta": "Add a point"
+    },
     "productsLink": "Products",
     "warehousesLink": "Warehouses",
     "loyaltyLink": "Cashback",

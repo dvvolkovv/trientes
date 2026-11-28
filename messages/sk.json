@@ -1790,6 +1790,13 @@
       "noReason": "Dôvod nebol zaznamenaný.",
       "hint": "Odpovedzte vo vlákne vášho prípadu a pozrieme sa na to znova."
     },
+    "mapPresence": {
+      "title": "Ešte nie ste na mape",
+      "none": "Navigátor zobrazuje predajné miesta, nie profily — a vaša firma zatiaľ žiadne nemá. Pridajte miesto: adresa z vášho profilu je už predvyplnená.",
+      "pending": "Vaše miesto posudzuje moderátor. Na mape sa zobrazí po schválení.",
+      "supervised": "Vaše miesto bolo odstránené z mapy dohľadom. Odpovedzte vo vlákne prípadu a znova sa na to pozrieme.",
+      "cta": "Pridať miesto"
+    },
     "productsLink": "Produkty",
     "warehousesLink": "Sklady",
     "loyaltyLink": "Cashback",

@@ -1790,6 +1790,13 @@
       "noReason": "Nenhum motivo foi registrado.",
       "hint": "Responda no tópico do seu caso e vamos analisar novamente."
     },
+    "mapPresence": {
+      "title": "Ainda não está no mapa",
+      "none": "O navegador mostra pontos de venda, não perfis — e a sua empresa ainda não tem nenhum. Adicione um ponto: o endereço do seu perfil já está preenchido.",
+      "pending": "Seu ponto está com um moderador. Ele aparecerá no mapa assim que for aprovado.",
+      "supervised": "Seu ponto foi removido do mapa pela supervisão. Responda no tópico do caso e analisaremos novamente.",
+      "cta": "Adicionar um ponto"
+    },
     "productsLink": "Produtos",
     "warehousesLink": "Armazéns",
     "loyaltyLink": "Cashback",
