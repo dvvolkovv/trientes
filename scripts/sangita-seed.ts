@@ -61,7 +61,14 @@ type Service = {
   photo: number;
 };
 
-/** Прейскурант с их страницы «Our Prices» — слово в слово, без наших округлений. */
+/**
+ * Прейскурант с их страницы «Our Prices» — слово в слово, без наших округлений.
+ *
+ * Ссылка записи у каждой услуги — тот самый адрес, который стоит под её кнопкой
+ * «Book Now» на сайте студии (проверено разбором страницы 28 ноября). Общий
+ * `/sw/sangita-yoga-studio`, стоявший здесь сначала, студия не публикует нигде, а
+ * Eversports отвечает нашему адресу 403 — то есть проверить его было нечем.
+ */
 const SERVICES: Service[] = [
   {
     name: "Intro Class",
@@ -70,7 +77,7 @@ const SERVICES: Service[] = [
     price: "20",
     unit: "service",
     saleRules: "First-time visitors only. One class of your choice.",
-    bookUrl: "https://www.eversports.at/sw/sangita-yoga-studio",
+    bookUrl: "https://www.eversports.at/o/sangita-yoga-studio/0dd1a564-8cfd-4c75-ae3e-6a187ccb0b49",
     photo: 0,
   },
   {
@@ -80,7 +87,7 @@ const SERVICES: Service[] = [
     price: "25",
     unit: "service",
     saleRules: "Any single group class, in studio or online.",
-    bookUrl: "https://www.eversports.at/sw/sangita-yoga-studio",
+    bookUrl: "https://www.eversports.at/o/sangita-yoga-studio/c81a839a-5163-44b2-936d-5bcf980092a2",
     photo: 1,
   },
   {
@@ -90,7 +97,7 @@ const SERVICES: Service[] = [
     price: "55",
     unit: "service",
     saleRules: "3 group classes, valid 1 month.",
-    bookUrl: "https://www.eversports.at/sw/sangita-yoga-studio",
+    bookUrl: "https://www.eversports.at/o/sangita-yoga-studio/2b9c39b4-620b-4aab-8691-bfee042460f8",
     photo: 2,
   },
   {
@@ -100,7 +107,7 @@ const SERVICES: Service[] = [
     price: "110",
     unit: "service",
     saleRules: "5 group classes, valid 3 months.",
-    bookUrl: "https://www.eversports.at/sw/sangita-yoga-studio",
+    bookUrl: "https://www.eversports.at/o/sangita-yoga-studio/a5bba224-2035-4de5-90eb-5cffda2128a3",
     photo: 0,
   },
   {
@@ -110,7 +117,7 @@ const SERVICES: Service[] = [
     price: "220",
     unit: "service",
     saleRules: "10 group classes, valid 6 months.",
-    bookUrl: "https://www.eversports.at/sw/sangita-yoga-studio",
+    bookUrl: "https://www.eversports.at/o/sangita-yoga-studio/b5d48728-46b9-48b9-bf74-757e482ac3b6",
     photo: 1,
   },
   {
