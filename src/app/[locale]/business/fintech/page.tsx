@@ -2,7 +2,6 @@ import { redirect } from "next/navigation";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
-import { saveOwnFintech } from "@/app/actions/fintech";
 import { FintechForm } from "@/components/fintech/fintech-form";
 import { listSelectableCards } from "@/lib/card-fiat-routes";
 
@@ -130,7 +129,7 @@ export default async function BusinessFintech({
           key={existing?.id ?? "new"}
           initial={initial}
           cards={cards}
-          submit={async (payload) => await saveOwnFintech(payload, existing?.id)}
+          fintechId={existing?.id}
         />
       </div>
     </main>

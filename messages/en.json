@@ -5434,6 +5434,8 @@
       "OTHER": "Other"
     },
     "inCoin": "In coin",
+    "payAddress": "Receiving address",
+    "payTxHash": "Transaction hash",
     "rate": "at {rate} per coin",
     "coinStated": "The coin and the exchange rate are stated by the seller: the platform did not observe this payment.",
     "cashback": "Cashback on this purchase: {amount}",

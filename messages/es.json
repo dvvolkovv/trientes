@@ -5434,6 +5434,8 @@
       "OTHER": "Otro"
     },
     "inCoin": "En moneda",
+    "payAddress": "Dirección de recepción",
+    "payTxHash": "Hash de la transacción",
     "rate": "a {rate} por moneda",
     "coinStated": "La moneda y el tipo de cambio los indica el vendedor: la plataforma no observó este pago.",
     "cashback": "Cashback en esta compra: {amount}",

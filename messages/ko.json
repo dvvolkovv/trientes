@@ -5434,6 +5434,8 @@
       "OTHER": "기타"
     },
     "inCoin": "코인 단위",
+    "payAddress": "수신 주소",
+    "payTxHash": "트랜잭션 해시",
     "rate": "코인당 {rate}",
     "coinStated": "코인과 환율은 판매자가 지정했습니다: 플랫폼은 이 결제를 확인하지 않았습니다.",
     "cashback": "이 구매의 캐시백: {amount}",

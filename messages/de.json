@@ -943,7 +943,7 @@
           "mediaKind": "Cover-Typ",
           "mediaUrl": "Titelbild",
           "posterUrl": "Clip-Cover-Frame",
-          "audioUrl": "Voice-over",
+          "audioUrl": "Voice-Over",
           "promoCode": "Promo-Code",
           "startsAt": "Angezeigt ab",
           "endsAt": "Angezeigt bis",
@@ -5434,6 +5434,8 @@
       "OTHER": "Sonstiges"
     },
     "inCoin": "In Coin",
+    "payAddress": "Empfangsadresse",
+    "payTxHash": "Transaktions-Hash",
     "rate": "zu {rate} pro Coin",
     "coinStated": "Die Coin und der Wechselkurs werden vom Verkäufer angegeben: die Plattform hat diese Zahlung nicht beobachtet.",
     "cashback": "Cashback für diesen Kauf: {amount}",
@@ -5497,7 +5499,7 @@
       "CRYPTO": "Krypto",
       "OTHER": "Sonstiges"
     },
-    "exportHeading": "Export",
+    "exportHeading": "Exportieren",
     "exportHint": "Zwei Dateien für den gewählten Zeitraum: eine Zeile pro Beleg oder eine Zeile pro Belegposition. CSV, UTF-8, Spaltennamen auf Englisch, damit jedes Buchhaltungstool sie lesen kann.",
     "exportReceipts": "Belege herunterladen",
     "exportLines": "Positionen herunterladen",

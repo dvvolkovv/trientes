@@ -796,9 +796,9 @@
           "NA": "neprimjenjivo"
         },
         "set": {
-          "OK": "OK",
+          "OK": "U redu",
           "FAIL": "Problem",
-          "NA": "N/A"
+          "NA": "Nije primjenjivo"
         },
         "notePlaceholder": "Zašto? Obvezno za problem ili «neprimjenjivo»",
         "checkedBy": "{name}",
@@ -5434,6 +5434,8 @@
       "OTHER": "Drugo"
     },
     "inCoin": "U kovanici",
+    "payAddress": "Adresa primatelja",
+    "payTxHash": "Sažetak transakcije",
     "rate": "po {rate} za kovanicu",
     "coinStated": "Kovanicu i tečaj određuje prodavatelj: platforma nije nadzirala ovu uplatu.",
     "cashback": "Povrat novca na ovu kupnju: {amount}",

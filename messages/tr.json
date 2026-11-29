@@ -5434,6 +5434,8 @@
       "OTHER": "Diğer"
     },
     "inCoin": "Coin cinsinden",
+    "payAddress": "Alıcı adresi",
+    "payTxHash": "İşlem karması (TxHash)",
     "rate": "coin başına {rate}",
     "coinStated": "Coin ve kur satıcı tarafından belirtilmiştir: platform bu ödemeyi gözlemlemedi.",
     "cashback": "Bu alışverişte nakit iadesi: {amount}",

@@ -5434,6 +5434,8 @@
       "OTHER": "其他"
     },
     "inCoin": "以币",
+    "payAddress": "收款地址",
+    "payTxHash": "交易哈希",
     "rate": "按每枚币 {rate}",
     "coinStated": "币种和汇率由卖方指定：平台未观察到此笔付款.",
     "cashback": "本次购买返现: {amount}",

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { FINTECH_SERVICES, FINTECH_KYC } from "@/lib/fintech";
+import { saveOwnFintech } from "@/app/actions/fintech";
 
 type FormValue = {
   slug: string;
@@ -35,8 +36,12 @@ export type FintechFormCard = { id: string; name: string; symbol: string; logoUr
 export type FintechFormProps = {
   initial?: Partial<FormValue>;
   cards?: FintechFormCard[];
-  // null result means success; string is a reason key to render.
-  submit: (payload: unknown) => Promise<{ ok: true; id?: string } | { ok: false; reason: string; details?: unknown }>;
+  /**
+   * Правим существующую запись — её id. Серверное действие клиент зовёт сам:
+   * передать его стрелкой из серверного компонента нельзя (Next 16 отвергает
+   * функцию в свойстве клиентского компонента), и страница отдавала 500.
+   */
+  fintechId?: string;
   redirectTo?: string;
 };
 
@@ -47,7 +52,7 @@ const EMPTY: FormValue = {
   kycLevel: "", feesSummary: "", appStoreUrl: "", playStoreUrl: "", foundedYear: "",
 };
 
-export function FintechForm({ initial, cards = [], submit, redirectTo }: FintechFormProps) {
+export function FintechForm({ initial, cards = [], fintechId, redirectTo }: FintechFormProps) {
   const t = useTranslations("fintech");
   const router = useRouter();
   const [v, setV] = useState<FormValue>({ ...EMPTY, ...initial } as FormValue);
@@ -99,7 +104,7 @@ export function FintechForm({ initial, cards = [], submit, redirectTo }: Fintech
       playStoreUrl: v.playStoreUrl.trim() || null,
     };
     try {
-      const res = await submit(payload);
+      const res = await saveOwnFintech(payload, fintechId);
       if (res.ok) {
         setOk(t("form.submitted"));
         if (redirectTo) router.push(redirectTo);
