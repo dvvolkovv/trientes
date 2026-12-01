@@ -299,6 +299,14 @@ describe("суточный объём по всем парам монеты", ()
     expect(await readOwnDexVolumeUsd("TAL/USDT", "TAL", withoutPricePair, NOW)).toBeNull();
   });
 
+  it("переполнение — null, а не «∞ $» в карточке", async () => {
+    const fetchImpl = serviceOf(["TAL-USDT", "TAL-USDC"], {
+      "TAL-USDT": QUIET_TAL_USDT,
+      "TAL-USDC": hourly("TAL/USDC", [[2, 1e300, 1e300]]),
+    });
+    expect(await readOwnDexVolumeUsd("TAL/USDT", "TAL", fetchImpl, NOW)).toBeNull();
+  });
+
   it("у пары рынка нет доллара (LTC/BTC) — null: объём в BTC долларом не назовём", async () => {
     const fetchImpl = serviceOf(["LTC-BTC"], { "LTC-BTC": hourly("LTC/BTC", [[2, 0.001, 5]]) });
     expect(await readOwnDexVolumeUsd("LTC/BTC", "LTC", fetchImpl, NOW)).toBeNull();

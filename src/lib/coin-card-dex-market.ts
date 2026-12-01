@@ -169,7 +169,9 @@ export async function readOwnDexVolumeUsd(
       usd += coins * usdAt(reference, c.time);
     }
   }
-  return usd;
+  // Каждое число ряда конечно, но их произведение — не обязательно: «∞ $» в
+  // карточке хуже прежнего числа.
+  return Number.isFinite(usd) ? usd : null;
 }
 
 export type DexMarketFact = {
