@@ -2787,6 +2787,7 @@
       "confirmed": "confirmé",
       "change24h": "24 h",
       "volume24h": "Volume 24 h",
+      "allPairs": "toutes les paires",
       "outlier": "hors indice",
       "outlierHint": "Le prix est trop éloigné de la médiane pondérée par le volume : le marché est affiché mais exclu du calcul",
       "error": {

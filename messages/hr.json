@@ -2787,6 +2787,7 @@
       "confirmed": "potvrđeno",
       "change24h": "24 h",
       "volume24h": "24h volumen",
+      "allPairs": "svi parovi",
       "outlier": "nije u indeksu",
       "outlierHint": "Cijena je predaleko od volumenski ponderirane medijane — tržište je prikazano, ali je isključeno iz izračuna",
       "error": {

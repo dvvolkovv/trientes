@@ -4,6 +4,7 @@ import {
   isOwnDexMarket,
   OWN_DEX_NAME,
   readOwnDexMarket,
+  readOwnDexVolumeUsd,
   syncOwnDexMarkets,
   type PrismaLike,
 } from "../src/lib/coin-card-dex-market";
@@ -38,12 +39,16 @@ const CANDLES = (now: Date) => ({
 });
 
 /** Узел-заглушка: реестр из снимков, котировки — очередью, свечи — по адресу. */
-function nodeOf(quotes: string[], candles?: unknown): FetchLike {
+function nodeOf(quotes: string[], candles?: { symbol: string }): FetchLike {
   const queue = [...quotes];
   return async (url, init) => {
     if (!init?.body) {
-      // Это запрос ряда свечей, а не вызов узла.
+      // Это запрос службы заявок (список пар с рядами или сам ряд), а не вызов узла.
       if (candles === undefined) return new Response("no series", { status: 404 });
+      if (url.endsWith("/exchange-api/candles")) {
+        const [base, quote] = candles.symbol.split("/");
+        return new Response(JSON.stringify({ pairs: [{ key: `${base}-${quote}`, base, quote }] }), { status: 200 });
+      }
       return new Response(JSON.stringify(candles), { status: 200 });
     }
     const body = JSON.parse(String(init?.body)) as { params: [string, string] };
@@ -187,5 +192,115 @@ describe("суточный объём нашего обмена", () => {
     await syncOwnDexMarkets({ prisma, fetchImpl: nodeOf([QUOTE_OK, QUOTE_OK]), now: NOW });
     expect(writes[0].op).toBe("update");
     expect("volumeUsd24h" in writes[0].data).toBe(false);
+  });
+});
+
+/** Служба заявок: список пар с рядами и ряд каждой; число вместо ряда — код отказа. */
+function serviceOf(pairs: string[], series: Record<string, unknown>): FetchLike {
+  return async (url) => {
+    const path = new URL(url).pathname;
+    if (path === "/exchange-api/candles") {
+      const rows = pairs.map((key) => {
+        const [base, quote] = key.split("-");
+        return { key, base, quote };
+      });
+      return new Response(JSON.stringify({ pairs: rows }), { status: 200 });
+    }
+    const key = /^\/exchange-api\/candles\/([A-Z0-9]+-[A-Z0-9]+)\/1h$/.exec(path)?.[1];
+    const body = key ? series[key] : undefined;
+    if (body === undefined) return new Response("no series", { status: 404 });
+    if (typeof body === "number") return new Response("refused", { status: body });
+    return new Response(JSON.stringify(body), { status: 200 });
+  };
+}
+
+/** Часовой ряд пары: строки [часов назад, закрытие, объём] — от давних к свежим. */
+function hourly(symbol: string, rows: Array<[number, number, number]>) {
+  const now = Math.floor(NOW.getTime() / 1000);
+  return {
+    source: "trientes",
+    symbol,
+    interval: "1h",
+    candles: rows.map(([hoursAgo, close, volume]) => ({
+      time: now - hoursAgo * 3600,
+      open: close,
+      high: close,
+      low: close,
+      close,
+      volume,
+    })),
+  };
+}
+
+/** Стейбловая пара карточки без единой сделки: цена TAL 100 $, час назад — 110 $. */
+const QUIET_TAL_USDT = hourly("TAL/USDT", [
+  [3, 100, 0],
+  [2, 100, 0],
+  [1, 110, 0],
+]);
+
+describe("суточный объём по всем парам монеты", () => {
+  it("сделки шли не через пару цены (1 декабря: TAL/USDC при пустом TAL/USDT) — объём есть, а не ноль", async () => {
+    const fetchImpl = serviceOf(["TAL-USDT", "TAL-USDC"], {
+      "TAL-USDT": QUIET_TAL_USDT,
+      "TAL-USDC": hourly("TAL/USDC", [[2, 101, 2]]),
+    });
+    const usd = await readOwnDexVolumeUsd("TAL/USDT", "TAL", fetchImpl, NOW);
+    expect(usd).toBeGreaterThan(0);
+    // стейбловая котировка — доллар по закрытию самой свечи, без пересчёта через TAL/USDT
+    expect(usd).toBeCloseTo(2 * 101, 6);
+  });
+
+  it("пары через посредника — в монете, затем в доллар по закрытию того же часа", async () => {
+    const fetchImpl = serviceOf(["TAL-USDT", "TAL-DOGE", "ZEC-TAL", "TRI-USDT"], {
+      "TAL-USDT": QUIET_TAL_USDT,
+      // TAL — база: объём уже в TAL; час назад TAL стоил 110 $
+      "TAL-DOGE": hourly("TAL/DOGE", [[1, 50_000, 1]]),
+      // TAL — котировка: 0,5 ZEC × 4 TAL за ZEC = 2 TAL; два часа назад TAL стоил 100 $
+      "ZEC-TAL": hourly("ZEC/TAL", [[2, 4, 0.5]]),
+    });
+    const usd = await readOwnDexVolumeUsd("TAL/USDT", "TAL", fetchImpl, NOW);
+    // TRI/USDT — чужая пара: её ряд не спрашивается (в заглушке его и нет, отказ дал бы null)
+    expect(usd).toBeCloseTo(1 * 110 + 2 * 100, 6);
+  });
+
+  it("сделки старше суток не считаются", async () => {
+    const fetchImpl = serviceOf(["TAL-USDT", "TAL-USDC"], {
+      "TAL-USDT": QUIET_TAL_USDT,
+      "TAL-USDC": hourly("TAL/USDC", [
+        [25, 101, 7],
+        [2, 101, 2],
+      ]),
+    });
+    expect(await readOwnDexVolumeUsd("TAL/USDT", "TAL", fetchImpl, NOW)).toBeCloseTo(2 * 101, 6);
+  });
+
+  it("сделок не было ни в одной паре — ноль: ряды прочитаны, и это утверждение", async () => {
+    const fetchImpl = serviceOf(["TAL-USDT", "TAL-USDC"], {
+      "TAL-USDT": QUIET_TAL_USDT,
+      "TAL-USDC": hourly("TAL/USDC", [[2, 101, 0]]),
+    });
+    expect(await readOwnDexVolumeUsd("TAL/USDT", "TAL", fetchImpl, NOW)).toBe(0);
+  });
+
+  it("одна пара не прочиталась — null, а не недосчёт, и прежнее число в рынке остаётся", async () => {
+    const fetchImpl = serviceOf(["TAL-USDT", "TAL-USDC", "TAL-DOGE"], {
+      "TAL-USDT": QUIET_TAL_USDT,
+      "TAL-USDC": hourly("TAL/USDC", [[2, 101, 2]]),
+      "TAL-DOGE": 503,
+    });
+    expect(await readOwnDexVolumeUsd("TAL/USDT", "TAL", fetchImpl, NOW)).toBeNull();
+  });
+
+  it("список пар не прочитался, или в нём нет пары цены — null", async () => {
+    const down: FetchLike = async () => new Response("down", { status: 502 });
+    expect(await readOwnDexVolumeUsd("TAL/USDT", "TAL", down, NOW)).toBeNull();
+    const withoutPricePair = serviceOf(["TAL-USDC"], { "TAL-USDC": hourly("TAL/USDC", [[2, 101, 2]]) });
+    expect(await readOwnDexVolumeUsd("TAL/USDT", "TAL", withoutPricePair, NOW)).toBeNull();
+  });
+
+  it("у пары рынка нет доллара (LTC/BTC) — null: объём в BTC долларом не назовём", async () => {
+    const fetchImpl = serviceOf(["LTC-BTC"], { "LTC-BTC": hourly("LTC/BTC", [[2, 0.001, 5]]) });
+    expect(await readOwnDexVolumeUsd("LTC/BTC", "LTC", fetchImpl, NOW)).toBeNull();
   });
 });

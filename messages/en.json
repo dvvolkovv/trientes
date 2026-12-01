@@ -2787,6 +2787,7 @@
       "confirmed": "confirmed",
       "change24h": "24h",
       "volume24h": "24h volume",
+      "allPairs": "all pairs",
       "outlier": "not in index",
       "outlierHint": "Price sits too far from the volume-weighted median — the market is shown but left out of the calculation",
       "error": {

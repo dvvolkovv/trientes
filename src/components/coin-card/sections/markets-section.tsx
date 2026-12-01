@@ -76,6 +76,13 @@ export async function MarketsSection({
 
   const price = (m: Market) => (m.priceUsd != null ? formatPrice(m.priceUsd) : "—");
   const volume = (m: Market) => (m.volumeUsd24h != null ? formatCompact(m.volumeUsd24h) : "—");
+  // Объём нашего обмена — по всем парам монеты (coin-card-dex-market.ts), а пара в
+  // строке — та, по которой считается цена: без подписи «все пары» число читалось
+  // бы как оборот одной TAL/USDT.
+  const volumeNote = (m: Market) =>
+    isOwnDexMarket(m) && m.volumeUsd24h != null ? (
+      <span className="block text-[10px] text-muted">{t("market.allPairs")}</span>
+    ) : null;
   const changeClass = (m: Market) =>
     m.change24h == null ? "text-muted" : m.change24h >= 0 ? "text-up" : "text-down";
 
@@ -193,7 +200,10 @@ export async function MarketsSection({
                     </td>
                   )}
                   {hasPrices && (
-                    <td className="px-3 py-3.5 text-center num whitespace-nowrap">{volume(m)}</td>
+                    <td className="px-3 py-3.5 text-center num whitespace-nowrap">
+                      {volume(m)}
+                      {volumeNote(m)}
+                    </td>
                   )}
                   <td className="px-3 py-3.5 text-center">
                     <span
@@ -256,7 +266,10 @@ export async function MarketsSection({
                     <dt className="text-[10px] uppercase tracking-[0.12em] text-muted">
                       {t("market.volume24h")}
                     </dt>
-                    <dd className="num text-[13px] truncate">{volume(m)}</dd>
+                    <dd className="num text-[13px] truncate">
+                      {volume(m)}
+                      {volumeNote(m)}
+                    </dd>
                   </div>
                 </dl>
               )}

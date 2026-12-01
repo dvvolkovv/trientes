@@ -11,13 +11,22 @@
  * Чтобы два автора не спорили за одну строку, рынок помечен именем биржи
  * `OWN_DEX_NAME`, и сверка слайса C его не трогает (`isOwnDexMarket`).
  *
- * Объём сеть не публикует: ни за сутки, ни за всё время. Поле остаётся пустым —
- * ноль означал бы «торгов не было», а это другое утверждение.
+ * Объём сеть не публикует: ни за сутки, ни за всё время. Его ведёт служба заявок
+ * рядами свечей, и считается он по всем парам монеты (`readOwnDexVolumeUsd`); нет
+ * ряда — поле пустое, а не нулевое: ноль означал бы «торгов не было».
  */
 
 import { readPairPrice, readSwapRegistry, type DexReadError, type FetchLike } from "@/lib/trientes-dex";
 import { USD_QUOTES } from "@/lib/quote-usd";
-import { DEX_CANDLES_API, dexPairKey, parseDexCandles, sumDexVolumeUsd } from "@/lib/dex-candles";
+import {
+  DEX_CANDLES_API,
+  DEX_VOLUME_WINDOW_MS,
+  dexPairKey,
+  parseDexCandles,
+  parseDexPairs,
+  type DexCandle,
+  type DexPair,
+} from "@/lib/dex-candles";
 
 /** Адрес сайта: и обмен, и служба заявок стоят за ним же. */
 export const DEX_ORIGIN = process.env.PUBLIC_ORIGIN ?? "https://trientes.org";
@@ -53,41 +62,114 @@ export function dexTradeUrl(pair: string, symbol: string, origin = DEX_ORIGIN): 
   return `${origin}/exchange/#/swap/${from}-${to}`;
 }
 
+/** Часовой ряд одной пары службы; не ответила, ответила не тем — `null`. */
+async function readHourly(
+  pair: DexPair,
+  fetchImpl: FetchLike,
+  origin: string,
+): Promise<DexCandle[] | null> {
+  try {
+    // Срок запроса: своего у `fetch` нет, а прогон ходит по всем карточкам — на
+    // молчащей службе он встал бы целиком (тот же разбор, что в `coingecko-http`).
+    const res = await fetchImpl(`${origin}${DEX_CANDLES_API}/${pair.key}/1h`, {
+      signal: AbortSignal.timeout(DEX_TIMEOUT_MS),
+    });
+    if (!res.ok) return null;
+    return parseDexCandles(await res.json(), { pair, interval: "1h" })?.candles ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/** Пары, у которых служба ведёт ряд; не ответила — `null`, а не «пар нет». */
+async function readSeriesPairs(fetchImpl: FetchLike, origin: string): Promise<DexPair[] | null> {
+  try {
+    const res = await fetchImpl(`${origin}${DEX_CANDLES_API}`, {
+      signal: AbortSignal.timeout(DEX_TIMEOUT_MS),
+    });
+    if (!res.ok) return null;
+    const pairs = parseDexPairs(await res.json());
+    return pairs.length > 0 ? pairs : null;
+  } catch {
+    return null;
+  }
+}
+
 /**
- * Объём сделок за сутки в долларах — по ряду свечей службы заявок.
+ * Цена монеты в долларах на час `time` — закрытие той же свечи стейбловой пары,
+ * а нет её — последней до неё (у ряда бывают часы без точек книги). Сделка
+ * раньше первой свечи ряда берёт его первую цену: за сутки ряд не начинается
+ * позже сделок, но выкинуть сделку из-за края ряда было бы недосчётом.
+ */
+function usdAt(reference: readonly DexCandle[], time: number): number {
+  let price = reference[0].close;
+  for (const c of reference) {
+    if (c.time > time) break;
+    price = c.close;
+  }
+  return price;
+}
+
+/**
+ * Объём сделок монеты за сутки в долларах — по всем её парам на обмене.
  *
- * Реестр сети объёма не публикует (слайс AB так и записал — пусто), но ряд,
- * который рисует график на `/exchange` и в карточке, ведёт сделки клиентов и
- * их объём. Это именно объём сделок клиентов, а не сводный оборот биржи:
- * котировки маркетмейкера, по которым никто не сработал, в него не входят.
+ * Реестр сети объёма не публикует (слайс AB так и записал — пусто), но ряды,
+ * которые рисуют график на `/exchange` и в карточке, ведут сделки клиентов и их
+ * объём. Это именно объём сделок клиентов, а не сводный оборот биржи: котировки
+ * маркетмейкера, по которым никто не сработал, в него не входят.
  *
- * Ряда у пары нет или служба не ответила — `null`: прежнее число тогда не
- * трогаем, ноль означал бы «сделок не было».
+ * Пар у монеты много (`GET /exchange-api/candles`: прямые и через посредника), и
+ * сделка идёт по той, что выбрал клиент: 1 декабря все четырнадцать покупок TAL
+ * прошли через TAL/USDC, TAL/DOGE, TAL/BNB и ZEC/TAL, а ряд TAL/USDT, по которому
+ * объём считался прежде, стоял пустым — карточка показывала ноль. Поэтому:
+ * - каждая свеча каждой пары монеты переводится в монету (монета — база: объём;
+ *   монета — котировка: объём × закрытие), затем в доллары по закрытию того же
+ *   часа стейбловой пары рынка карточки (`pair`, монета в ней — база);
+ * - у пары со стейбловой котировкой доллар — закрытие самой свечи, без второго
+ *   пересчёта.
+ *
+ * Пара рынка без стейбловой котировки (LTC/BTC), ряд не прочитался, список пар
+ * не прочитался — `null`: прежнее число тогда не трогаем. Недосчёт по одной
+ * сорвавшейся паре выглядел бы как настоящий объём, а ноль — как «сделок не
+ * было»; оба утверждения были бы неправдой.
  */
 export async function readOwnDexVolumeUsd(
   pair: string,
+  symbol: string,
   fetchImpl: FetchLike,
   now: Date,
   origin = DEX_ORIGIN,
 ): Promise<number | null> {
   const key = dexPairKey(pair);
   if (!key) return null;
+  const coin = symbol.trim().toUpperCase();
   const [base, quote] = key.split("-");
-  try {
-    // Срок запроса: своего у `fetch` нет, а прогон ходит по всем карточкам — на
-    // молчащей службе он встал бы целиком (тот же разбор, что в `coingecko-http`).
-    const res = await fetchImpl(`${origin}${DEX_CANDLES_API}/${key}/1h`, {
-      signal: AbortSignal.timeout(DEX_TIMEOUT_MS),
-    });
-    if (!res.ok) return null;
-    const parsed = parseDexCandles(await res.json(), {
-      pair: { key, base, quote },
-      interval: "1h",
-    });
-    return parsed ? sumDexVolumeUsd(parsed.candles, now) : null;
-  } catch {
-    return null;
+  if (base !== coin || !USD_QUOTES.has(quote)) return null;
+
+  const pairs = await readSeriesPairs(fetchImpl, origin);
+  if (!pairs) return null;
+  const own = pairs.filter((p) => p.base === coin || p.quote === coin);
+  if (!own.some((p) => p.key === key)) return null;
+
+  const reference = await readHourly({ key, base, quote }, fetchImpl, origin);
+  if (!reference || reference.length === 0) return null;
+
+  const from = (now.getTime() - DEX_VOLUME_WINDOW_MS) / 1000;
+  let usd = 0;
+  for (const p of own) {
+    const candles = p.key === key ? reference : await readHourly(p, fetchImpl, origin);
+    if (!candles) return null;
+    for (const c of candles) {
+      if (c.time < from || c.volume === 0) continue;
+      if (p.base === coin && USD_QUOTES.has(p.quote)) {
+        usd += c.volume * c.close;
+        continue;
+      }
+      const coins = p.base === coin ? c.volume : c.volume * c.close;
+      usd += coins * usdAt(reference, c.time);
+    }
   }
+  return usd;
 }
 
 export type DexMarketFact = {
@@ -233,7 +315,7 @@ export async function syncOwnDexMarkets(args: {
       continue;
     }
     stats.cards++;
-    const volumeUsd24h = await readOwnDexVolumeUsd(res.fact.pair, fetchImpl, now);
+    const volumeUsd24h = await readOwnDexVolumeUsd(res.fact.pair, card.symbol, fetchImpl, now);
     const existing = await prisma.coinCardMarket.findFirst({
       where: { cardId: card.id, kind: "DEX", exchangeName: OWN_DEX_NAME },
       select: { id: true },

@@ -2787,6 +2787,7 @@
       "confirmed": "onaylandı",
       "change24h": "24 sa",
       "volume24h": "24 sa hacim",
+      "allPairs": "tüm pariteler",
       "outlier": "endekse girmedi",
       "outlierHint": "Fiyat, hacim ağırlıklı medyandan çok uzak — piyasa gösteriliyor ama hesaba katılmıyor",
       "error": {

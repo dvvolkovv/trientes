@@ -2787,6 +2787,7 @@
       "confirmed": "confirmado",
       "change24h": "24 h",
       "volume24h": "Volumen 24 h",
+      "allPairs": "todos los pares",
       "outlier": "fuera del índice",
       "outlierHint": "El precio queda demasiado lejos de la mediana ponderada por volumen: el mercado se muestra, pero no entra en el cálculo",
       "error": {

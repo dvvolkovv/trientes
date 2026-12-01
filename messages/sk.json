@@ -2787,6 +2787,7 @@
       "confirmed": "potvrdené",
       "change24h": "24 h",
       "volume24h": "24h objem",
+      "allPairs": "všetky páry",
       "outlier": "mimo indexu",
       "outlierHint": "Cena je príliš ďaleko od objemom váženého mediánu — trh je zobrazený, ale vynechaný z výpočtu",
       "error": {

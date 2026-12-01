@@ -2787,6 +2787,7 @@
       "confirmed": "已确认",
       "change24h": "24 小时",
       "volume24h": "24 小时成交额",
+      "allPairs": "全部交易对",
       "outlier": "未计入指数",
       "outlierHint": "价格与成交量加权中位数相差过大——仍然展示，但不参与计算",
       "error": {
