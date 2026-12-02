@@ -2086,7 +2086,9 @@
         "promos": "promo akcie",
         "customers": "správy"
       }
-    }
+    },
+    "acceptsCrypto": "Prijímame platby kryptomenami",
+    "acquiringCoinsHint": "Prijímanie platieb je napojené, preto zoznam mincí prichádza z platobnej služby. Mince nevyberáte: služba rozhoduje, čím kupujúci môže skutočne zaplatiť, a vaša karta to zobrazuje presne tak."
   },
   "cabinet": {
     "kicker": "Sekcia · Profil",
@@ -2608,7 +2610,7 @@
     "aboutTitle": "O nás",
     "contactsTitle": "Kontakty",
     "call": "Zavolať",
-    "showcaseAction": "Produkty",
+    "showcaseAction": "Otvoriť prezentáciu",
     "requisitesTitle": "Údaje o spoločnosti",
     "legalName": "Právny názov",
     "registrationNumber": "Registračné číslo",
@@ -2640,7 +2642,9 @@
     "officeHoursHint": "Čas, keď odpovedá telefón, email a personál. Obchodné hodiny sú uvedené pri každom predajnom mieste.",
     "documentsTitle": "Dokumenty",
     "hoursFromCompany": "Otváracie hodiny spoločnosti — obchodné hodiny pre toto miesto nie sú nastavené",
-    "requisitesAndContacts": "Firemné údaje a kontakty"
+    "requisitesAndContacts": "Firemné údaje a kontakty",
+    "pointsCount": "Miesta: {points} · mestá: {cities}",
+    "pointsFieldHint": "Ťuknite na bod pre jeho adresu, otváracie hodiny a navigáciu na mapu. Nové miesta sa tu budú objavovať automaticky, ako bude sieť rásť."
   },
   "companiesDirectory": {
     "kicker": "Adresár",
@@ -5052,7 +5056,10 @@
       },
       "openPage": "Otvoriť túto položku",
       "placeHere": "Miesto"
-    }
+    },
+    "coinsFromAcquiring": "Tento zoznam pochádza z akceptácie platieb Trientes: môžete tu priamo zaplatiť týmito mincami",
+    "coinsFromSeller": "Predávajúci uvádza tieto mince. Platba prebieha mimo platformy",
+    "coinsStale": "Platobná služba momentálne neodpovedá, takže tento zoznam môže byť neaktuálny"
   },
   "cabinetAds": {
     "title": "Banner karty",
@@ -6059,5 +6066,21 @@
       "daily_limit": "Dnes je príliš veľa položiek. Zvyšok môže počkať do zajtra.",
       "not_found": "Tá položka je preč."
     }
+  },
+  "companyScreens": {
+    "aria": "Obrazovky spoločnosti",
+    "nav": "Mapa",
+    "card": "Karta",
+    "showcase": "Vitrína",
+    "empty": "Zatiaľ sa tu nič nepredáva."
+  },
+  "companyShare": {
+    "share": "Zdieľať",
+    "copy": "Skopírovať ako text",
+    "copied": "Skopírované",
+    "vcard": "Uložiť do kontaktov",
+    "calendar": "Pridať do kalendára",
+    "calendarSaved": "Súbor kalendára uložený",
+    "calendarSummary": "Otvorené: {name}"
   }
 }

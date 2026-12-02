@@ -2086,7 +2086,9 @@
         "promos": "プロモ",
         "customers": "メッセージ"
       }
-    }
+    },
+    "acceptsCrypto": "暗号資産での支払いを受け付けています",
+    "acquiringCoinsHint": "決済の受け入れが連携されているため、コイン一覧は決済サービスに基づきます。コインを選択することはできません。購入者が実際に支払える通貨はそのサービスが決定し、あなたのカードにはその内容が正確に表示されます。"
   },
   "cabinet": {
     "kicker": "セクション · キャビネット",
@@ -2608,7 +2610,7 @@
     "aboutTitle": "概要",
     "contactsTitle": "連絡先",
     "call": "電話",
-    "showcaseAction": "製品",
+    "showcaseAction": "ショーケースを開く",
     "requisitesTitle": "会社情報",
     "legalName": "登記名",
     "registrationNumber": "登録番号",
@@ -2640,7 +2642,9 @@
     "officeHoursHint": "電話、メール、スタッフが対応する時間です。取引時間は各販売拠点に記載されています。",
     "documentsTitle": "書類",
     "hoursFromCompany": "会社のオフィス営業時間 — この拠点には取引時間が設定されていません",
-    "requisitesAndContacts": "会社情報と連絡先"
+    "requisitesAndContacts": "会社情報と連絡先",
+    "pointsCount": "拠点: {points} · 都市: {cities}",
+    "pointsFieldHint": "点をタップすると住所、営業時間、地図への経路が表示されます。ネットワークが拡大すると、新しい拠点は自動的にここへ表示されます。"
   },
   "companiesDirectory": {
     "kicker": "ディレクトリ",
@@ -5052,7 +5056,10 @@
       },
       "openPage": "この項目を開く",
       "placeHere": "場所"
-    }
+    },
+    "coinsFromAcquiring": "このリストはTrientesの決済受け入れから取得しています: ここでこれらのコインで支払えます。",
+    "coinsFromSeller": "販売者がこれらのコインを提示しています。支払いはプラットフォーム外で精算されます。",
+    "coinsStale": "現在、決済サービスが応答していないため、このリストは古い可能性があります。"
   },
   "cabinetAds": {
     "title": "カードバナー",
@@ -5947,8 +5954,8 @@
     "family": {
       "EVM": "EVM",
       "SUBSTRATE": "Substrate",
-      "COSMOS": "Cosmos",
-      "BITCOIN": "Bitcoin"
+      "COSMOS": "コスモス",
+      "BITCOIN": "ビットコイン"
     },
     "coins": {
       "heading": "コイン",
@@ -6059,5 +6066,21 @@
       "daily_limit": "今日は登録が多すぎます。残りは明日までお待ちください。",
       "not_found": "そのエントリは見つかりません。"
     }
+  },
+  "companyScreens": {
+    "aria": "企業画面",
+    "nav": "地図",
+    "card": "カード",
+    "showcase": "ショーケース",
+    "empty": "ここではまだ販売中のものはありません。"
+  },
+  "companyShare": {
+    "share": "共有",
+    "copy": "テキストとしてコピー",
+    "copied": "コピーしました",
+    "vcard": "連絡先に保存",
+    "calendar": "カレンダーに追加",
+    "calendarSaved": "カレンダーファイルを保存しました",
+    "calendarSummary": "開く: {name}"
   }
 }

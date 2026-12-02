@@ -115,7 +115,16 @@ export function PoiPaneCard({
             весь список предприятия значило бы обещать приём там, где его нет. */}
         {hasAccepted || card?.payments.length ? (
           <section className="space-y-2">
-            <CardPayments coins={poi.acceptedCoins} payments={card?.payments ?? []} locale={locale} />
+            {/* У магазина с подключённым приёмом платежей список монет отдаёт
+                служба оплаты (ТЗ § 1): отметки точки в этом случае не читаются
+                вовсе — иначе на одной карточке два списка, и один из них врёт. */}
+            <CardPayments
+              coins={card?.coinsFrom === "acquiring" ? card.coins : poi.acceptedCoins}
+              payments={card?.payments ?? []}
+              locale={locale}
+              from={card?.coinsFrom}
+              stale={card?.coinsStale ?? false}
+            />
             {(poi.acceptedGeneric && poi.acceptedCoins.length === 0) || poi.lightning ? (
               <div className="flex flex-wrap gap-2">
                 {poi.acceptedGeneric && poi.acceptedCoins.length === 0 && (

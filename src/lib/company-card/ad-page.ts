@@ -18,6 +18,7 @@ import { buildCompanyCard, type CardAd, type CompanyCardView } from "@/lib/compa
 import { hasQueueAccess } from "@/lib/authz/guard";
 import type { AdStatus } from "@/lib/ads/moderation";
 import type { MapFocus } from "@/lib/map-start";
+import { samePlacePointId } from "@/lib/company-card/ad-place";
 
 export type AdPageView = {
   ad: CardAd;
@@ -158,12 +159,27 @@ export async function readAdPlaceFocus(adId: string, locale: string): Promise<Ma
       placeLon: true,
       placeName: true,
       company: {
-        select: { status: true, suspendedAt: true, deletedAt: true, displayName: true, logoUrl: true },
+        select: {
+          status: true, suspendedAt: true, deletedAt: true, displayName: true, logoUrl: true,
+          // Точки того же предприятия: место, стоящее на одной из них, своей
+          // метки не получает — иначе на карте две булавки одной компании
+          // (жалоба владельца, § 4 ТЗ; разбор — `ad-place.ts`).
+          points: {
+            where: { status: "APPROVED", suspendedAt: null, ...NOT_DELETED },
+            select: { id: true, lat: true, lon: true },
+            take: 100,
+          },
+        },
       },
     },
   });
   if (!row || row.placeLat === null || row.placeLon === null) return null;
   if (!adVisible({ company: row.company, ad: row }, new Date())) return null;
+  const twin = samePlacePointId({ lat: row.placeLat, lon: row.placeLon }, row.company.points);
+  if (twin) {
+    // Наводимся на саму точку: её карточка открывается, и булавка остаётся одна.
+    return { id: `company/${twin}`, lat: row.placeLat, lon: row.placeLon };
+  }
   return {
     // Строки в фиде у места нет, и карточке открываться нечему: это опознание
     // цели, а не точка приёма.

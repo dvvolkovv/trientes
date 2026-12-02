@@ -226,6 +226,7 @@ export default function CryptoNavigator({
   focus = null,
   area = null,
   productSlug = null,
+  backTo = null,
 }: {
   coinId: string;
   symbol: string;
@@ -239,6 +240,8 @@ export default function CryptoNavigator({
    * Монета при этом не фильтрует — человек ищет товар, а не способ оплаты.
    */
   productSlug?: string | null;
+  /** Возврат в карточку предприятия, из которой пришли (ТЗ § 4). */
+  backTo?: { href: string; label: string } | null;
 }) {
   const t = useTranslations("cryptoMap");
   const locale = useLocale();
@@ -1892,6 +1895,7 @@ export default function CryptoNavigator({
             key={selected.id}
             poi={selected}
             locale={locale}
+            backTo={backTo}
             route={destKey === `${selected.lon},${selected.lat}` ? route : null}
             mode={mode}
             status={status}

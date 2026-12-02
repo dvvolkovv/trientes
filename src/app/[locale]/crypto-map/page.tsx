@@ -8,6 +8,7 @@ import { getAcceptanceArea } from "@/lib/coin-card-acceptance";
 import { readProductOffers } from "@/lib/products/offers-read";
 import type { MapArea, MapFocus } from "@/lib/map-start";
 import { CryptoMapSection } from "@/components/coin-detail/crypto-map-section";
+import { companyScreenHref } from "@/lib/company-screens";
 
 // Фид точек считается на запрос: одобренная точка должна появляться сразу.
 export const dynamic = "force-dynamic";
@@ -45,6 +46,28 @@ async function resolveFocus(raw: string | undefined): Promise<MapFocus | null> {
   });
   if (!point || point.lat === null || point.lon === null) return null;
   return { id: `company/${point.id}`, lat: point.lat, lon: point.lon };
+}
+
+/**
+ * Откуда пришли на карту: `?from=<id предприятия>` (ТЗ от 29.11.2026, § 4).
+ *
+ * Жалоба владельца: из криптонавигатора нельзя вернуться назад. Возврат
+ * читается **с сервера**, а не из адреса в браузере: имя предприятия в кнопке
+ * должно быть настоящим, а ссылка — вести в живую карточку. Неизвестное,
+ * снятое надзором или неодобренное предприятие кнопки не даёт.
+ */
+async function resolveBackTo(
+  raw: string | undefined,
+  locale: string,
+): Promise<{ href: string; label: string } | null> {
+  if (!raw || !/^[a-z0-9]{10,40}$/i.test(raw)) return null;
+  const company = await prisma.company.findFirst({
+    where: { id: raw, ...PUBLIC_COMPANY },
+    select: { id: true, displayName: true },
+  });
+  if (!company) return null;
+  const href = companyScreenHref("card", { locale, companyId: company.id, mapPointId: null });
+  return href ? { href, label: company.displayName } : null;
 }
 
 /** Координата из адреса: «широта,долгота» и ничего больше. */
@@ -114,10 +137,10 @@ export default async function CryptoMapPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ coin?: string; point?: string; product?: string; at?: string; ad?: string }>;
+  searchParams: Promise<{ coin?: string; point?: string; product?: string; at?: string; ad?: string; from?: string }>;
 }) {
   const { locale } = await params;
-  const { coin, point, product, at, ad } = await searchParams;
+  const { coin, point, product, at, ad, from } = await searchParams;
   setRequestLocale(locale);
 
   const selector = parseCoinSelector(coin);
@@ -160,6 +183,7 @@ export default async function CryptoMapPage({
   // Фильтр по товару (слайс BC): карта садится на полки, где он лежит, а не под ноги
   // нажавшему — единственный магазин может оказаться в другой стране.
   const productArea = product ? await resolveProductArea(product) : null;
+  const backTo = await resolveBackTo(from, locale);
   return (
     <main className="max-w-[1600px] mx-auto px-4 md:px-12 xl:px-20 py-8 space-y-6">
       <CryptoMapSection
@@ -169,6 +193,7 @@ export default async function CryptoMapPage({
         focus={focus}
         area={focus ? null : (productArea ?? (await resolveArea(selector)))}
         productSlug={product ?? null}
+        backTo={backTo}
       />
     </main>
   );

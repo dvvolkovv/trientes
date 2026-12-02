@@ -55,6 +55,7 @@ export function CompanyProfileForm({
   initialCoinIds,
   initialPaymentMethods,
   initialCardIds,
+  acquiringCoins = [],
 }: {
   companyId: string;
   initial?: Partial<Initial>;
@@ -70,6 +71,12 @@ export function CompanyProfileForm({
   initialCardIds?: string[];
   /** Способы оплаты помимо монет (слайс BY): свободное поле. */
   initialPaymentMethods?: string[];
+  /**
+   * Тикеры, которые принимает эквайринг (ТЗ § 1). Непустой список означает, что
+   * приём платежей подключён: тогда монеты не отмечаются вовсе — их называет
+   * служба оплаты, и отметки продавца покупателю не показываются.
+   */
+  acquiringCoins?: string[];
 }) {
   const t = useTranslations("business");
   const tk = useTranslations("business.kyb");
@@ -86,6 +93,12 @@ export function CompanyProfileForm({
   // модерируемое — поэтому уходит тем же путём, что витринное имя.
   const [pickedCoins, setPickedCoins] = useState<string[]>(initialCoinIds ?? []);
   const [pickedCards, setPickedCards] = useState<string[]>(initialCardIds ?? []);
+  // Принимает ли предприятие криптовалюту вообще (ТЗ § 1) — первый и единственный
+  // вопрос ранних шагов. Включённым считается то, что уже сказано данными:
+  // отмеченные монеты или подключённый приём платежей.
+  const [acceptsCrypto, setAcceptsCrypto] = useState(
+    (initialCoinIds?.length ?? 0) > 0 || (initialCardIds?.length ?? 0) > 0 || acquiringCoins.length > 0,
+  );
   // Способы оплаты помимо монет (слайс BY) — свободное поле, применяется сразу.
   const [payments, setPayments] = useState<string[]>(initialPaymentMethods ?? []);
   const [hours, setHours] = useState<WeekHours | null>(initialHours ?? null);
@@ -202,11 +215,52 @@ export function CompanyProfileForm({
           <label className={label} htmlFor="company-description">{t("description")}</label>
           <textarea id="company-description" className={input} value={f.description} onChange={set("description")} rows={4} />
         </div>
-        {/* Монеты предприятия (слайс BX). Прежде выбор монет жил только в форме
-            точки, и владелец, правя карточку, его не находил вовсе. Набор
-            наследуют точки без своего — поэтому он здесь, а не только там. */}
+        {/* Монеты предприятия (слайс BX, упрощение по ТЗ § 1).
+            Первый шаг — один переключатель: принимаете ли вы криптовалюту
+            вообще. Выбор монет за ним, потому что на ранних шагах он и был
+            лишним: предприниматель отмечал монеты из полного списка, а
+            заплатить ими было нельзя. У магазина с подключённым приёмом
+            платежей выбора нет вовсе — список отдаёт служба оплаты. */}
         <div className="space-y-2">
           <span className={label}>{t("acceptedCoins")}</span>
+          <button
+            type="button"
+            onClick={() => {
+              const next = !acceptsCrypto;
+              setAcceptsCrypto(next);
+              // Выключили — отметки снимаются: «принимаем, но ни одной монеты»
+              // это не состояние, а забытая галочка.
+              if (!next) {
+                setPickedCoins([]);
+                setPickedCards([]);
+              }
+            }}
+            disabled={pending}
+            aria-pressed={acceptsCrypto}
+            className={`flex min-h-[44px] w-full items-center justify-between gap-3 rounded-[14px] border px-3.5 text-[13px] font-semibold transition-colors ${
+              acceptsCrypto ? "border-accent bg-accent/10" : "border-hairline bg-card-alt text-muted-strong"
+            }`}
+          >
+            <span>{t("acceptsCrypto")}</span>
+            <span aria-hidden>{acceptsCrypto ? "✓" : "—"}</span>
+          </button>
+          {acceptsCrypto && acquiringCoins.length > 0 ? (
+            <div className="rounded-[14px] border border-hairline bg-bg-tint p-3">
+              <p className="text-[12px] text-muted-strong">{t("acquiringCoinsHint")}</p>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {acquiringCoins.map((symbol) => (
+                  <span
+                    key={symbol}
+                    className="num rounded-full border border-hairline bg-card px-2.5 py-1 text-[12px] font-semibold"
+                  >
+                    {symbol}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ) : null}
+        </div>
+        <div className={acceptsCrypto && acquiringCoins.length === 0 ? "space-y-2" : "hidden"}>
           <p className="text-[11px] text-muted">{t("companyCoinsHint")}</p>
           <CoinPicker
             coins={coins}

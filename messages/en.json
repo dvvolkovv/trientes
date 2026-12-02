@@ -2086,7 +2086,9 @@
         "promos": "promos",
         "customers": "messages"
       }
-    }
+    },
+    "acceptsCrypto": "We accept payment in cryptocurrency",
+    "acquiringCoinsHint": "Payment acceptance is connected, so the coin list comes from the payment service. You do not pick coins: the service decides what a buyer can actually pay with, and your card shows exactly that."
   },
   "cabinet": {
     "kicker": "Section · Cabinet",
@@ -2608,7 +2610,7 @@
     "aboutTitle": "About",
     "contactsTitle": "Contacts",
     "call": "Call",
-    "showcaseAction": "Products",
+    "showcaseAction": "Open the showcase",
     "requisitesTitle": "Company details",
     "legalName": "Legal name",
     "registrationNumber": "Registration number",
@@ -2640,7 +2642,9 @@
     "officeHoursHint": "When the phone, email and staff answer. Trading hours are listed with each point of sale.",
     "documentsTitle": "Documents",
     "hoursFromCompany": "Company office hours — trading hours are not set for this point.",
-    "requisitesAndContacts": "Company details and contacts"
+    "requisitesAndContacts": "Company details and contacts",
+    "pointsCount": "Locations: {points} · cities: {cities}",
+    "pointsFieldHint": "Tap a dot for its address, hours and a way to the map. New points appear here on their own as the network grows."
   },
   "companiesDirectory": {
     "kicker": "Directory",
@@ -5052,7 +5056,10 @@
       },
       "openPage": "Open this item",
       "placeHere": "Location"
-    }
+    },
+    "coinsFromAcquiring": "This list comes from Trientes payment acceptance: you can pay with these coins right here.",
+    "coinsFromSeller": "The seller states these coins. Payment is settled outside the platform.",
+    "coinsStale": "The payment service is not answering right now, so this list may be out of date."
   },
   "cabinetAds": {
     "title": "Card banner",
@@ -6059,5 +6066,21 @@
       "daily_limit": "Too many entries today. The rest can wait until tomorrow.",
       "not_found": "That entry is gone."
     }
+  },
+  "companyScreens": {
+    "aria": "Company screens",
+    "nav": "Map",
+    "card": "Card",
+    "showcase": "Showcase",
+    "empty": "Nothing is on sale here yet."
+  },
+  "companyShare": {
+    "share": "Share",
+    "copy": "Copy as text",
+    "copied": "Copied",
+    "vcard": "Save to contacts",
+    "calendar": "Add to calendar",
+    "calendarSaved": "Calendar file saved",
+    "calendarSummary": "Open: {name}"
   }
 }

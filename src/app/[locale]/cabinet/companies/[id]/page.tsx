@@ -6,6 +6,7 @@ import { readTop100 } from "@/lib/snapshot";
 import { listSelfListedCards } from "@/lib/coin-card-directory";
 import { getViewerCompanyById, canEditSection, canManageMembers, canSeeSection } from "@/lib/business";
 import { CompanyProfileForm } from "@/components/business/company-profile-form";
+import { readAcquiringTerms } from "@/lib/pay-link/terms-cache";
 import { CompanyCard } from "@/components/business/company-card";
 import { DeletionRequestsSection } from "@/components/business/deletion-requests-section";
 import { DeleteCompanyBlock } from "@/components/business/delete-buttons";
@@ -82,6 +83,16 @@ export default async function CompanyManagementPage({
         select: { merchantName: true, hiddenAt: true },
       })
     : null;
+
+  // Монеты эквайринга для формы (ТЗ от 29.11.2026, § 1). Факт подключения приёма
+  // платежей не секрет — кнопка «Оплатить» публична, — поэтому читается любому
+  // редактору карточки, а не только владельцу. Спрашиваем только в правке: на
+  // странице карточки этот список не нужен.
+  const acquiringCoins =
+    editing &&
+    (await prisma.companyPayLink.count({ where: { companyId: company.id, hiddenAt: null } })) > 0
+      ? ((await readAcquiringTerms())?.terms.coins.map((c) => c.symbol) ?? [])
+      : [];
 
   // Баннер глазами посетителя. Предприятие ещё не на витрине — карточки нет, и
   // предпросмотра тоже: показывать то, чего никто снаружи не видит, значит обещать.
@@ -178,6 +189,7 @@ export default async function CompanyManagementPage({
             initialCoinIds={company.acceptedCoinIds}
             initialPaymentMethods={company.paymentMethods}
             initialCardIds={company.acceptedCardIds}
+            acquiringCoins={acquiringCoins}
             initial={{
               legalName: company.legalName, displayName: company.displayName,
               description: company.description ?? "", website: company.website ?? "",

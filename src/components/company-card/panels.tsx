@@ -9,6 +9,7 @@ import { logoBoxClass, logoImageClass } from "@/lib/company-logo";
 import { merchantCategory } from "@/lib/merchant-categories";
 import { industry as industryOf } from "@/lib/industries";
 import { paymentMethod } from "@/lib/payment-methods";
+import { HoursCalendarButton, ShareIconButton, ShareRow } from "@/components/company-card/share-actions";
 import type { CardHours, CardPoint, CompanyCardView } from "@/lib/company-card/view";
 import type { AcceptedCoin } from "@/lib/crypto-map";
 
@@ -84,6 +85,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 export function CardRequisites({
   card,
   hideAddress = false,
+  shareUrl,
 }: {
   card: CompanyCardView;
   /**
@@ -92,17 +94,45 @@ export function CardRequisites({
    * правды об одном (живой прогон BY).
    */
   hideAddress?: boolean;
+  /**
+   * Постоянный адрес карточки. Пусто — блоком не делятся: в навигаторе кнопки
+   * «Поделиться» у реквизитов нет, потому что там карточка не страница, а
+   * панель, и пересылать по сути нужно её же адрес (он даётся на витрине).
+   */
+  shareUrl?: string;
 }) {
   const t = useTranslations("companyPublic");
+  const ts = useTranslations("companyShare");
   const r = card.requisites;
   const tel = r.phone ? `tel:${r.phone.replace(/[^\d+]/g, "")}` : null;
   const address = hideAddress ? null : r.address;
   const any =
     r.legalName || r.registrationNumber || r.taxNumber || r.phone || r.email || r.website || address || r.returnsShown;
   if (!any) return null;
+  // Текст пересылки собирается из тех же полей, что видны на экране: пересылают
+  // ровно то, что прочли (ТЗ § 5). Подписи — переведённые, иначе пересланный
+  // текст был бы английским на русской странице.
+  const block = shareUrl
+    ? {
+        title: `${card.displayName} — ${t("requisitesAndContacts")}`,
+        rows: ([
+          [t("legalName"), r.legalName ?? ""],
+          [t("registrationNumber"), r.registrationNumber ?? ""],
+          [t("taxNumber"), r.taxNumber ?? ""],
+          [t("phone"), r.phone ?? ""],
+          [t("email"), r.email ?? ""],
+          [t("website"), r.website ?? ""],
+          [t("address"), address ?? ""],
+        ] as [string, string][]),
+        url: shareUrl,
+      }
+    : null;
   return (
     <section className={CARD_PANEL}>
-      <h2 className={CARD_HEADING}>{t("requisitesAndContacts")}</h2>
+      <div className="mb-3 flex items-start justify-between gap-3">
+        <h2 className={`${CARD_HEADING} mb-0`}>{t("requisitesAndContacts")}</h2>
+        {block ? <ShareIconButton block={block} label={ts("share")} /> : null}
+      </div>
       <div className="grid gap-3 text-sm sm:grid-cols-2">
         {r.legalName ? <Field label={t("legalName")}><span>{r.legalName}</span></Field> : null}
         {r.registrationNumber ? (
@@ -153,6 +183,22 @@ export function CardRequisites({
           </div>
         ) : null}
       </div>
+      {block ? (
+        <ShareRow
+          block={block}
+          fileBase={card.displayName}
+          vcard={{
+            displayName: card.displayName,
+            legalName: r.legalName,
+            phone: r.phone,
+            email: r.email,
+            website: r.website,
+            address,
+            note: [r.legalName, r.registrationNumber, r.taxNumber].filter(Boolean).join(", ") || null,
+            url: block.url,
+          }}
+        />
+      ) : null}
     </section>
   );
 }
@@ -190,7 +236,20 @@ export function CardWeek({ hours }: { hours: CardHours }) {
  * Часы: заголовок слева, состояние **на той же строке справа** — так просил владелец,
  * и так его видно, не читая таблицы.
  */
-export function CardHoursPanel({ hours, hint }: { hours: CardHours; hint?: string }) {
+export function CardHoursPanel({
+  hours,
+  hint,
+  calendar,
+}: {
+  hours: CardHours;
+  hint?: string;
+  /**
+   * Данные для «Добавить в календарь» (ТЗ § 6). Пусто — кнопки нет: в
+   * навигаторе человек смотрит на часы одной точки с телефона в дороге, а
+   * скачанный там файл он открывать не станет.
+   */
+  calendar?: { name: string; address: string | null; url: string; uid: string };
+}) {
   const t = useTranslations("companyPublic");
   return (
     <section className={CARD_PANEL}>
@@ -200,6 +259,15 @@ export function CardHoursPanel({ hours, hint }: { hours: CardHours; hint?: strin
       </div>
       <CardWeek hours={hours} />
       {hint ? <p className="mt-2 text-[12px] text-muted">{hint}</p> : null}
+      {calendar ? (
+        <HoursCalendarButton
+          hours={hours}
+          name={calendar.name}
+          address={calendar.address}
+          url={calendar.url}
+          uid={calendar.uid}
+        />
+      ) : null}
     </section>
   );
 }
@@ -250,15 +318,28 @@ export function CardPointBanner({ point, locale }: { point: CardPoint; locale: s
   );
 }
 
-/** «Принимаем к оплате»: логотипы монет и способы оплаты помимо них. */
+/**
+ * «Принимаем к оплате»: логотипы монет и способы оплаты помимо них.
+ *
+ * Откуда список монет — сказано словами (ТЗ § 1). У магазина с подключённым
+ * приёмом платежей его отдаёт служба оплаты, и тогда монетой **действительно
+ * можно заплатить**; без эквайринга это слово продавца, а оплата идёт вне
+ * платформы. Молчание тут создавало бы впечатление в обе стороны — ровно то,
+ * чего BN не позволил сделать с политикой возврата.
+ */
 export function CardPayments({
   coins,
   payments,
   locale,
+  from,
+  stale = false,
 }: {
   coins: AcceptedCoin[];
   payments: string[];
   locale: string;
+  /** Пусто — подписи нет: в фиде точки источник списка неизвестен. */
+  from?: "acquiring" | "declared";
+  stale?: boolean;
 }) {
   const t = useTranslations("companyCard");
   if (coins.length === 0 && payments.length === 0) return null;
@@ -267,16 +348,15 @@ export function CardPayments({
       <h2 className={CARD_HEADING}>{t("paymentsTitle")}</h2>
       <div className="flex flex-wrap gap-2">
         {coins.map((c) => {
+          // Знака нет — остаётся один тикер, а не кружок с двумя первыми
+          // буквами рядом с ним: живой прогон показал, что это читается как
+          // «LILINK» (монеты LINK, USDS и UNI в нашем каталоге нет вовсе).
           const chip = (
             <>
               {c.logoUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={c.logoUrl} alt="" loading="lazy" className="h-[26px] w-[26px] rounded-full bg-white" />
-              ) : (
-                <span className="flex h-[26px] w-[26px] items-center justify-center rounded-full bg-card-alt text-[11px] font-bold">
-                  {c.symbol.slice(0, 2)}
-                </span>
-              )}
+              ) : null}
               <span className="text-[12.5px] font-semibold">{c.symbol}</span>
             </>
           );
@@ -284,14 +364,14 @@ export function CardPayments({
             <Link
               key={`${c.own ? "card" : "coin"}-${c.key}`}
               href={`/${locale}/coin/${c.slug}`}
-              className="inline-flex items-center gap-2 rounded-full border border-hairline bg-bg-tint py-1.5 pl-1.5 pr-3 transition-colors hover:border-accent/60"
+              className={`inline-flex items-center gap-2 rounded-full border border-hairline bg-bg-tint py-1.5 pr-3 transition-colors hover:border-accent/60 ${c.logoUrl ? "pl-1.5" : "pl-3"}`}
             >
               {chip}
             </Link>
           ) : (
             <span
               key={`${c.own ? "card" : "coin"}-${c.key}`}
-              className="inline-flex items-center gap-2 rounded-full border border-hairline bg-bg-tint py-1.5 pl-1.5 pr-3"
+              className={`inline-flex items-center gap-2 rounded-full border border-hairline bg-bg-tint py-1.5 pr-3 ${c.logoUrl ? "pl-1.5" : "pl-3"}`}
             >
               {chip}
             </span>
@@ -314,6 +394,12 @@ export function CardPayments({
             );
           })}
         </div>
+      ) : null}
+      {from && coins.length > 0 ? (
+        <p className="mt-3 text-[12px] text-muted">
+          {from === "acquiring" ? t("coinsFromAcquiring") : t("coinsFromSeller")}
+          {from === "acquiring" && stale ? ` ${t("coinsStale")}` : ""}
+        </p>
       ) : null}
     </section>
   );

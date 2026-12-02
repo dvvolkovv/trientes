@@ -2086,7 +2086,9 @@
         "promos": "promosyonlar",
         "customers": "mesajlar"
       }
-    }
+    },
+    "acceptsCrypto": "Kripto para ile ödemeyi kabul ediyoruz",
+    "acquiringCoinsHint": "Ödeme kabulü bağlandığı için coin listesi ödeme hizmetinden gelir. Coinleri siz seçmezsiniz: alıcının gerçekte hangi coinlerle ödeyebileceğine hizmet karar verir ve kartınız da tam olarak bunu gösterir."
   },
   "cabinet": {
     "kicker": "Bölüm · Kabin",
@@ -2608,7 +2610,7 @@
     "aboutTitle": "Hakkında",
     "contactsTitle": "İletişim",
     "call": "Ara",
-    "showcaseAction": "Ürünler",
+    "showcaseAction": "Vitrini aç",
     "requisitesTitle": "Şirket bilgileri",
     "legalName": "Yasal ad",
     "registrationNumber": "Kayıt numarası",
@@ -2640,7 +2642,9 @@
     "officeHoursHint": "Telefonun, e-postaın ve personelin yanıt verdiği zamanlar. Ticaret saatleri her satış noktasıyla birlikte listelenir.",
     "documentsTitle": "Belgeler",
     "hoursFromCompany": "Şirket çalışma saatleri — bu nokta için işlem saatleri ayarlanmadı.",
-    "requisitesAndContacts": "Şirket bilgileri ve iletişim"
+    "requisitesAndContacts": "Şirket bilgileri ve iletişim",
+    "pointsCount": "Konumlar: {points} · şehirler: {cities}",
+    "pointsFieldHint": "Adresini, çalışma saatlerini ve haritada yol tarifini görmek için bir noktaya dokunun. Ağ büyüdükçe yeni noktalar burada kendiliğinden görünür."
   },
   "companiesDirectory": {
     "kicker": "Dizin",
@@ -5052,7 +5056,10 @@
       },
       "openPage": "Bu öğeyi aç",
       "placeHere": "Konum"
-    }
+    },
+    "coinsFromAcquiring": "Bu liste Trientes ödeme kabulünden gelir: bu coinlerle burada ödeme yapabilirsiniz.",
+    "coinsFromSeller": "Satıcı bu coinleri belirtir. Ödeme platform dışında gerçekleşir.",
+    "coinsStale": "Ödeme hizmeti şu anda yanıt vermiyor, bu nedenle bu liste güncel olmayabilir."
   },
   "cabinetAds": {
     "title": "Kart bannerı",
@@ -6059,5 +6066,21 @@
       "daily_limit": "Bugün çok fazla kayıt var. Kalanı yarına kadar bekleyebilir.",
       "not_found": "Bu kayıt artık yok."
     }
+  },
+  "companyScreens": {
+    "aria": "Şirket ekranları",
+    "nav": "Harita",
+    "card": "Kart",
+    "showcase": "Vitrin",
+    "empty": "Burada henüz satışta bir şey yok."
+  },
+  "companyShare": {
+    "share": "Paylaş",
+    "copy": "Metin olarak kopyala",
+    "copied": "Kopyalandı",
+    "vcard": "Kişilere kaydet",
+    "calendar": "Takvime ekle",
+    "calendarSaved": "Takvim dosyası kaydedildi",
+    "calendarSummary": "Açık: {name}"
   }
 }

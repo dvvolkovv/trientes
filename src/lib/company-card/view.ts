@@ -25,6 +25,8 @@ import { adInWindow, adSlides, takeAdsWithinSlides, type AdSlide } from "@/lib/a
 import { readCompanyOffers, type ShowcaseOffer } from "@/lib/products/offers-read";
 import type { AcceptedCoin } from "@/lib/crypto-map";
 import { payHref } from "@/lib/pay-link/parse";
+import { readAcquiringTerms } from "@/lib/pay-link/terms-cache";
+import { resolveAcquiringCoins } from "@/lib/pay-link/acquiring-coins";
 
 export type CardHours = {
   week: WeekHours | null;
@@ -104,6 +106,14 @@ export type CardPoint = {
   hours: CardHours | null;
   /** Есть ли координаты: без них в навигатор вести некуда. */
   mappable: boolean;
+  /**
+   * Координаты точки — ими же считается место шарика на поле сети (ТЗ § 7).
+   * Выключателем точного адреса они не гасятся: точка и так стоит на карте
+   * навигатора, её координаты публичны по построению, а скрыт в карточке
+   * только **адрес строкой**.
+   */
+  lat: number | null;
+  lon: number | null;
 };
 
 export type CompanyCardView = {
@@ -137,6 +147,15 @@ export type CompanyCardView = {
   points: CardPoint[];
   onlinePoints: { id: string; name: string; website: string | null; hours: CardHours | null }[];
   coins: AcceptedCoin[];
+  /**
+   * Откуда взялся список монет (ТЗ § 1). `acquiring` — его отдала служба
+   * оплаты: этими монетами **действительно можно заплатить**, и отметки
+   * продавца при этом не читаются вовсе. `declared` — слово продавца: приём
+   * платежей не подключён, крипту он берёт своим кошельком вне платформы.
+   */
+  coinsFrom: "acquiring" | "declared";
+  /** Список взят из страховки: служба молчит, а ветхий честнее пустого блока. */
+  coinsStale: boolean;
   payments: PaymentMethodKey[];
   ads: CardAd[];
   /** Акции (BG) читает свой блок — ему нужен только выключатель продавца. */
@@ -315,6 +334,8 @@ export async function buildCompanyCard({
         categoryKey: effectiveCategory(p.category, company.category),
         hours: show.hours ? hoursOf(inherit.hours, inherit.timezone, now, inherit.from === "company") : null,
         mappable: p.lat !== null && p.lon !== null,
+        lat: p.lat,
+        lon: p.lon,
       };
     });
 
@@ -332,9 +353,26 @@ export async function buildCompanyCard({
       })),
   ];
 
-  const coins: AcceptedCoin[] = show.coins
-    ? coinsByIds(company.acceptedCoinIds, company.acceptedCardIds)
-    : [];
+  /**
+   * Монеты карточки (ТЗ § 1). У магазина с подключённым приёмом платежей
+   * список приходит **от эквайринга**: предприниматель монеты не отмечает, а
+   * чем именно можно заплатить, решает служба. Живая жалоба владельца: в
+   * карточке стояли SOL, XMR и XRP, которых служба не принимает вовсе.
+   *
+   * Служба молчит и прежнего списка нет — блок монет не показываем: пустое
+   * место честнее отметок, которые не работают.
+   */
+  const acquiring =
+    show.coins && company.payLink && company.payLink.hiddenAt === null
+      ? await readAcquiringTerms()
+      : null;
+  const coins: AcceptedCoin[] = !show.coins
+    ? []
+    : acquiring
+      ? await resolveAcquiringCoins(acquiring.terms.coins)
+      : company.payLink && company.payLink.hiddenAt === null
+        ? []
+        : coinsByIds(company.acceptedCoinIds, company.acceptedCardIds);
 
   // Материалы баннера: опубликованные и идущие сейчас. Привязка к снятому товару или
   // снятой точке гасит **действие**, а не материал (правило BG).
@@ -435,6 +473,8 @@ export async function buildCompanyCard({
       hours: show.hours ? hoursOf(parseWeekHours(p.hours), p.timezone, now, false) : null,
     })),
     coins,
+    coinsFrom: company.payLink && company.payLink.hiddenAt === null ? "acquiring" : "declared",
+    coinsStale: acquiring?.stale ?? false,
     offers,
     showPromos: show.promos,
     documents: show.documents ? company.documents : [],

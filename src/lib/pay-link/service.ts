@@ -109,7 +109,7 @@ export function parseLinkPayload(raw: unknown): { accepting: false } | { accepti
  * Тело ответа с потолком. Читаем потоком, а не `text()`: заявленная длина бывает
  * пустой, а обещание «не больше 64 КБ» должно держаться и тогда.
  */
-async function readCapped(res: Response, max: number): Promise<string | null> {
+export async function readCapped(res: Response, max: number): Promise<string | null> {
   const declared = res.headers.get("content-length");
   if (declared !== null && Number(declared) > max) return null;
   const body = res.body;

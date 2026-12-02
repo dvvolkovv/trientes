@@ -21,6 +21,7 @@ export function CryptoMapSection({
   focus = null,
   area = null,
   productSlug = null,
+  backTo = null,
 }: {
   coinId: string;
   symbol: string;
@@ -31,6 +32,8 @@ export function CryptoMapSection({
   area?: MapArea | null;
   /** Товар из адреса: фид отдаёт только полки, где он лежит. */
   productSlug?: string | null;
+  /** Возврат в карточку предприятия (ТЗ § 4): `?from=<id>` в адресе. */
+  backTo?: { href: string; label: string } | null;
 }) {
   const t = useTranslations("cryptoMap");
   return (
@@ -49,6 +52,7 @@ export function CryptoMapSection({
         focus={focus}
         area={area}
         productSlug={productSlug}
+        backTo={backTo}
       />
     </section>
   );

@@ -72,6 +72,10 @@ const GLOSSARY: Record<string, string> = {
     // Там же: «rate» в криптоучёте — это курс обмена, а не процентная ставка, и
     // по-русски «по ставке 57 289 € за монету» читается про проценты.
     "rate (exchange rate, currency per coin) → курс (never «ставка»)",
+    // Слайс по ТЗ пути предприятия: у точки приёма в проекте одно имя, и
+    // «локация» рядом с ним читается как вторая сущность.
+    "location (point of sale) → точка (never «локация»)",
+    "showcase (company storefront page) → витрина; payment acceptance / acquiring → приём платежей",
   ].join("\n"),
   hr: [
     "Trientes — brand name, never translate.",

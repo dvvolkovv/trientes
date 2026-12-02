@@ -2086,7 +2086,9 @@
         "promos": "프로모션",
         "customers": "메시지"
       }
-    }
+    },
+    "acceptsCrypto": "암호화폐 결제를 받습니다",
+    "acquiringCoinsHint": "결제 수납이 연결되어 있어 코인 목록은 결제 서비스에서 가져옵니다. 코인을 직접 선택하지 않습니다: 실제로 구매자가 결제할 수 있는 코인을 서비스가 결정하며, 귀하의 카드에는 그것이 그대로 표시됩니다."
   },
   "cabinet": {
     "kicker": "섹션 · 캐비닛",
@@ -2608,7 +2610,7 @@
     "aboutTitle": "소개",
     "contactsTitle": "연락처",
     "call": "전화",
-    "showcaseAction": "제품",
+    "showcaseAction": "쇼케이스 열기",
     "requisitesTitle": "회사 정보",
     "legalName": "법적 명칭",
     "registrationNumber": "등록번호",
@@ -2640,7 +2642,9 @@
     "officeHoursHint": "전화, 이메일, 직원 응대 시간입니다. 거래 가능 시간은 각 판매 지점에 표기되어 있습니다.",
     "documentsTitle": "문서",
     "hoursFromCompany": "회사 영업시간 — 이 지점에는 거래 시간이 설정되어 있지 않습니다.",
-    "requisitesAndContacts": "회사 정보 및 연락처"
+    "requisitesAndContacts": "회사 정보 및 연락처",
+    "pointsCount": "지점: {points} · 도시: {cities}",
+    "pointsFieldHint": "점을 탭하면 주소, 영업시간 및 지도 바로가기를 볼 수 있습니다. 네트워크가 확장되면 새 지점이 자동으로 여기 나타납니다."
   },
   "companiesDirectory": {
     "kicker": "디렉터리",
@@ -5052,7 +5056,10 @@
       },
       "openPage": "이 항목 열기",
       "placeHere": "위치"
-    }
+    },
+    "coinsFromAcquiring": "이 목록은 Trientes 결제 수납에서 가져온 것입니다: 여기에서 바로 이 코인들로 결제할 수 있습니다.",
+    "coinsFromSeller": "판매자가 이 코인들을 명시했습니다. 결제는 플랫폼 밖에서 정산됩니다.",
+    "coinsStale": "결제 서비스가 현재 응답하지 않아 이 목록이 오래되었을 수 있습니다."
   },
   "cabinetAds": {
     "title": "카드 배너",
@@ -6059,5 +6066,21 @@
       "daily_limit": "오늘 입력이 너무 많습니다. 나머지는 내일까지 기다려 주세요.",
       "not_found": "해당 항목이 사라졌습니다."
     }
+  },
+  "companyScreens": {
+    "aria": "회사 화면",
+    "nav": "지도",
+    "card": "카드",
+    "showcase": "쇼케이스",
+    "empty": "여기에는 아직 판매 중인 항목이 없습니다."
+  },
+  "companyShare": {
+    "share": "공유",
+    "copy": "텍스트로 복사",
+    "copied": "복사됨",
+    "vcard": "연락처에 저장",
+    "calendar": "캘린더에 추가",
+    "calendarSaved": "캘린더 파일이 저장됨",
+    "calendarSummary": "열기: {name}"
   }
 }

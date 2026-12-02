@@ -49,6 +49,7 @@ export type { SheetRoute };
 export function PoiSheet({
   poi,
   locale,
+  backTo,
   route,
   stopsPanel,
   mode,
@@ -79,6 +80,13 @@ export function PoiSheet({
 }: {
   poi: Poi;
   locale: string;
+  /**
+   * Куда возвращает «Назад» (ТЗ от 29.11.2026, § 4). Жалоба владельца: из
+   * криптонавигатора нельзя вернуться на предыдущую страницу — приходится
+   * переключаться через шапку сайта. Пусто — пришли не из карточки
+   * предприятия, и тогда кнопки нет: обманка хуже отказа (правило BI).
+   */
+  backTo: { href: string; label: string } | null;
   route: SheetRoute | null;
   /** Панель «По пути» (слайс BK) — приходит готовым узлом от навигатора. */
   stopsPanel?: React.ReactNode;
@@ -267,6 +275,17 @@ export function PoiSheet({
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
     >
+      {backTo ? (
+        // «Назад» стоит **на самом экране**, первой строкой карточки: человек
+        // пришёл сюда из карточки предприятия и возвращается туда же.
+        <a
+          href={backTo.href}
+          className={`flex min-h-[44px] shrink-0 items-center gap-2 border-b border-hairline px-4 text-[13px] font-semibold text-muted-strong hover:text-foreground ${chrome}`}
+        >
+          <span aria-hidden>←</span>
+          <span className="truncate">{backTo.label}</span>
+        </a>
+      ) : null}
       <div className={`flex shrink-0 items-start gap-2 border-b border-hairline px-4 pb-2 pt-3 ${chrome}`}>
         {poi.logoUrl ? (
           // Знак заведения: он есть у точки компании, у финтеха и у куратской

@@ -2086,7 +2086,9 @@
         "promos": "promociones",
         "customers": "mensajes"
       }
-    }
+    },
+    "acceptsCrypto": "Aceptamos pagos en criptomonedas",
+    "acquiringCoinsHint": "La aceptación de pagos está habilitada, por lo que la lista de monedas proviene del servicio de pagos. No eliges monedas: el servicio decide con qué puede pagar realmente el comprador, y tu tarjeta muestra exactamente eso"
   },
   "cabinet": {
     "kicker": "Sección · Panel",
@@ -2608,7 +2610,7 @@
     "aboutTitle": "Acerca de",
     "contactsTitle": "Contactos",
     "call": "Llamar",
-    "showcaseAction": "Productos",
+    "showcaseAction": "Abrir el escaparate",
     "requisitesTitle": "Datos de la empresa",
     "legalName": "Nombre legal",
     "registrationNumber": "Número de registro",
@@ -2640,7 +2642,9 @@
     "officeHoursHint": "Cuando responden el teléfono, el correo electrónico y el personal. El horario de atención comercial se indica en cada punto de venta.",
     "documentsTitle": "Documentos",
     "hoursFromCompany": "Horario de oficina de la empresa — el horario de atención no está configurado para este punto",
-    "requisitesAndContacts": "Detalles de la empresa y contactos"
+    "requisitesAndContacts": "Detalles de la empresa y contactos",
+    "pointsCount": "Ubicaciones: {points} · ciudades: {cities}",
+    "pointsFieldHint": "Toca un punto para ver su dirección, horario y una ruta en el mapa. Los nuevos puntos aparecen aquí por sí solos a medida que la red crece"
   },
   "companiesDirectory": {
     "kicker": "Directorio",
@@ -5052,7 +5056,10 @@
       },
       "openPage": "Abrir este elemento",
       "placeHere": "Ubicación"
-    }
+    },
+    "coinsFromAcquiring": "Esta lista proviene de la aceptación de pagos de Trientes: puedes pagar con estas monedas aquí mismo.",
+    "coinsFromSeller": "El vendedor declara estas monedas. El pago se liquida fuera de la plataforma.",
+    "coinsStale": "El servicio de pagos no está respondiendo ahora mismo, por lo que esta lista puede estar desactualizada."
   },
   "cabinetAds": {
     "title": "Banner de la tarjeta",
@@ -6059,5 +6066,21 @@
       "daily_limit": "Demasiadas entradas hoy. El resto puede esperar hasta mañana.",
       "not_found": "Esa entrada ya no existe."
     }
+  },
+  "companyScreens": {
+    "aria": "Pantallas de la empresa",
+    "nav": "Mapa",
+    "card": "Tarjeta",
+    "showcase": "Escaparate",
+    "empty": "Aquí aún no hay nada en venta."
+  },
+  "companyShare": {
+    "share": "Compartir",
+    "copy": "Copiar como texto",
+    "copied": "Copiado",
+    "vcard": "Guardar en contactos",
+    "calendar": "Añadir al calendario",
+    "calendarSaved": "Archivo de calendario guardado",
+    "calendarSummary": "Apertura: {name}"
   }
 }

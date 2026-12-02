@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { CompanyLoyaltyLine } from "@/components/company/loyalty-line";
-import { CompanyPromosBlock } from "@/components/company/promos-block";
 import { FollowButton } from "@/components/company/follow-button";
 import { MessageStoreButton } from "@/components/customer-messages/message-store-button";
 import { auth } from "@/auth";
@@ -12,7 +10,6 @@ import { prisma } from "@/lib/prisma";
 import { NOT_DELETED } from "@/lib/soft-delete";
 import { buildCompanyCard } from "@/lib/company-card/view";
 import { AdBanner } from "@/components/company-card/ad-banner";
-import { CardOffers } from "@/components/company-card/offers";
 import { CardOpenBadge } from "@/components/company-card/open-badge";
 import {
   CardHoursPanel,
@@ -26,6 +23,9 @@ import { serializeJsonLd } from "@/lib/json-ld";
 import { TranslatedBadge } from "@/components/coin-card/translated-badge";
 import { DocList } from "@/components/company-card/doc-list";
 import { PayButton } from "@/components/company-card/pay-button";
+import { CompanyScreenSwitch } from "@/components/company-card/screen-switch";
+import { CompanyPointsField } from "@/components/company-card/points-field";
+import { companyScreenHref, companyScreens } from "@/lib/company-screens";
 import { CARD_ACTION, CARD_HEADING, CARD_PANEL } from "@/lib/company-card-ui";
 
 export const dynamic = "force-dynamic";
@@ -98,6 +98,14 @@ export default async function PublicCompanyPage({
     : [null, null];
 
   const telHref = card.requisites.phone ? `tel:${card.requisites.phone.replace(/[^\d+]/g, "")}` : null;
+
+  // Пересылаемая ссылка — постоянный адрес карточки: её кладут в «Поделиться»,
+  // в карточку контакта и в событие календаря.
+  const shareUrl = `${SITE}/${locale}/companies/${card.id}`;
+  const screens = companyScreens(card.mapPointId !== null);
+  const hrefs = Object.fromEntries(
+    screens.map((s) => [s, companyScreenHref(s, { locale, companyId: card.id, mapPointId: card.mapPointId })]),
+  );
 
   const breadcrumbLd = {
     "@context": "https://schema.org",
@@ -174,12 +182,14 @@ export default async function PublicCompanyPage({
               {t("call")}
             </a>
           ) : null}
-          {card.offerCount > 0 ? (
-            <a href="#products" className={CARD_ACTION}>
-              <span aria-hidden>🛍</span>
-              {t("showcaseAction")}
-            </a>
-          ) : null}
+          {/* «Открыть витрину» (ТЗ § 9): витрина — отдельная страница, а не
+              якорь на этой же. Кнопка стоит всегда: витрина это ещё и акции с
+              кэшбэком, и «пока ничего не продаётся» — честный ответ, а не
+              причина спрятать дверь. */}
+          <Link href={`/${locale}/companies/${card.id}/showcase`} className={CARD_ACTION}>
+            <span aria-hidden>🛍</span>
+            {t("showcaseAction")}
+          </Link>
           {card.mapPointId ? (
             <Link href={`/${locale}/crypto-map?point=${card.mapPointId}`} className={CARD_ACTION}>
               <span aria-hidden>📍</span>
@@ -206,16 +216,35 @@ export default async function PublicCompanyPage({
         </div>
       </article>
 
-      {/* 3. Реквизиты и контакты — одним баннером (решение владельца). */}
-      <CardRequisites card={card} />
+      {/* 3. Чем платят — сразу под баннером и описанием (ТЗ § 9): человек
+          решает «могу ли я тут заплатить» прежде, чем читать реквизиты. */}
+      <CardPayments
+        coins={card.coins}
+        payments={card.payments}
+        locale={locale}
+        from={card.coinsFrom}
+        stale={card.coinsStale}
+      />
 
-      {/* 4. Часы: состояние на одной строке с заголовком, закрыто красным. */}
-      {card.hours ? <CardHoursPanel hours={card.hours} hint={t("officeHoursHint")} /> : null}
+      {/* 4. Реквизиты и контакты — одним баннером (решение владельца); у блока
+          своё «Поделиться» и карточка контакта файлом (ТЗ § 5). */}
+      <CardRequisites card={card} shareUrl={shareUrl} />
 
-      {/* 5. Точки приёма — баннерами; нажатие ведёт в навигатор на саму точку. */}
+      {/* 5. Часы: состояние на одной строке с заголовком, закрыто красным;
+          рядом «Добавить в календарь» (ТЗ § 6). */}
+      {card.hours ? (
+        <CardHoursPanel
+          hours={card.hours}
+          hint={t("officeHoursHint")}
+          calendar={{ name: card.displayName, address: card.requisites.address, url: shareUrl, uid: card.id }}
+        />
+      ) : null}
+
+      {/* 6. Точки приёма: поле сети шариками по миру (ТЗ § 7), под ним сами
+          точки баннерами — нажатие ведёт в навигатор на саму точку. */}
       {card.points.length > 0 ? (
         <section className="space-y-3">
-          <h2 className={`${CARD_HEADING} mb-0 px-1`}>{t("placesTitle")}</h2>
+          <CompanyPointsField points={card.points} locale={locale} title={t("placesTitle")} />
           {card.points.map((p) => (
             <div key={p.id} className="space-y-2">
               <CardPointBanner point={p} locale={locale} />
@@ -232,24 +261,13 @@ export default async function PublicCompanyPage({
         </section>
       ) : null}
 
-      {/* 6. Чем платят: логотипы монет и способы оплаты помимо них. */}
-      <CardPayments coins={card.coins} payments={card.payments} locale={locale} />
-
       {/* Публичные документы (слайсы BU и BV): политика возврата полностью,
           гарантия, лицензия. Это бумаги для покупателя, а не для проверяющего;
           разметка общая с бумагами объявления (слайс CB). */}
       <DocList docs={card.documents} heading={t("documentsTitle")} />
 
-      {/* Что продавец обещает вообще (слайс BD): ставка «на всё» и лучшая категория. */}
-      <CompanyLoyaltyLine companyId={card.id} />
-
-      {/* Акции магазина (слайс BG): объект рассылки, у него свои лимиты. Баннер выше
-          их не заменяет — он витрина, его никто никому не шлёт. */}
-      {card.showPromos ? <CompanyPromosBlock companyId={card.id} locale={locale} /> : null}
-
-      {/* Витрина товаров предприятия (слайс BC) — тот же компонент, что на странице
-          «Витрина» в навигаторе. */}
-      <CardOffers offers={card.offers} locale={locale} />
+      {/* Товары, акции и кэшбэк переехали на страницу «Витрина» (ТЗ § 10): три
+          экрана предприятия, и карточка не повторяет витрину — она в неё ведёт. */}
 
       {card.onlinePoints.length > 0 ? (
         <section className={CARD_PANEL}>
@@ -276,6 +294,10 @@ export default async function PublicCompanyPage({
           </ul>
         </section>
       ) : null}
+
+      {/* Три экрана: навигатор — карточка — витрина (ТЗ § 10). Свайп очевиден
+          не всем, поэтому под ним полоса кнопок. */}
+      <CompanyScreenSwitch screens={screens} current="card" hrefs={hrefs} />
     </main>
   );
 }

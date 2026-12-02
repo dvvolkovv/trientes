@@ -40,6 +40,7 @@ import { runCaseDueSweep } from "../src/lib/cases/due-sweep";
 import { runClaimMailboxSweep } from "../src/lib/claims/sweep";
 import { runPointReportSweep } from "../src/lib/points/report-sweep";
 import { runPayLinkDueSweep, runPayLinkSweep } from "../src/lib/pay-link/sweep";
+import { refreshAcquiringTerms } from "../src/lib/pay-link/terms-cache";
 import { runCompanyReviewSweep } from "../src/lib/cases/company-review-sweep";
 import { runReorderSweep } from "../src/lib/supply/reorder-sweep";
 import { runStaffAccessReviewSweep } from "../src/lib/staff-access-sweep";
@@ -498,6 +499,29 @@ async function runPayLinkJob() {
 }
 
 /**
+ * Список монет, которые принимает эквайринг (ТЗ от 29.11.2026, § 1).
+ *
+ * Прогон держит запас тёплым, чтобы карточку рисовали из него, а не ждали чужую
+ * службу на отрисовке (разбор BH). Полчаса — потому что список меняется сетями,
+ * а не минутами; исчезнувшая монета уходит с карточек сама в пределах этого срока.
+ * Молчание службы прежний список не стирает, поэтому и в лог оно идёт строкой, а
+ * не ошибкой.
+ */
+async function runAcquiringTermsJob() {
+  const t0 = Date.now();
+  try {
+    const stats = await refreshAcquiringTerms();
+    if (!stats) {
+      console.log("[worker] acquiring terms: payment service quiet, previous list kept");
+      return;
+    }
+    console.log(`[worker] acquiring terms ok: ${stats.coins} coins in ${Date.now() - t0}ms`);
+  } catch (err) {
+    console.error("[worker] acquiring terms failed:", err);
+  }
+}
+
+/**
  * Исполнение отложенных смен ссылки. Каждые десять минут: срок считается сутками, и
  * часовой прогон растянул бы «через 24 часа» до двадцати пяти.
  */
@@ -894,6 +918,10 @@ async function main() {
   // Приём платежей (слайс CP): суточная проверка ссылок и исполнение отложенных смен.
   cron.schedule("40 5 * * *", () => void runPayLinkJob());
   cron.schedule("*/10 * * * *", () => void runPayLinkDueJob());
+  cron.schedule("7,37 * * * *", () => void runAcquiringTermsJob());
+  // И сразу при старте: воркер перезапускается по нескольку раз в день, а пустой
+  // запас означает, что первую карточку рисует запрос в чужую службу.
+  void runAcquiringTermsJob();
   // Санкционный список (слайс CR): в 05:50, до ночного отчёта в 06:00 — тогда отчёт
   // говорит о сегодняшнем состоянии списка, а не о вчерашнем.
   cron.schedule("50 5 * * *", () => void runSanctionsJob());
