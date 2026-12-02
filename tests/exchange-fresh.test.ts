@@ -32,6 +32,7 @@ import { FRESH_DEADLINE_MS, getFreshExchangeDetail } from "@/lib/exchange-fresh"
 beforeEach(() => {
   vi.clearAllMocks();
   vi.useFakeTimers();
+  vi.setSystemTime(new Date(Date.UTC(2026, 11, 2, 12, 0, 0)));
   mocks.redis.get.mockResolvedValue(null);
   mocks.redis.set.mockResolvedValue("OK");
 });
@@ -110,5 +111,31 @@ describe("getFreshExchangeDetail", () => {
     await vi.advanceTimersByTimeAsync(1);
 
     await expect(pending).resolves.toBeNull();
+  });
+});
+
+describe("суточная доля дозаказа", () => {
+  it("доля выбрана — службу не спрашиваем и снимок не трогаем", async () => {
+    // Счётчик показывает, что страницы уже выбрали всю суточную долю: 16 000 ×
+    // 0,5 ÷ число суток месяца. Числа из базы у страницы есть, и это то же
+    // состояние, что молчание службы.
+    mocks.redis.get.mockImplementation(async (key: string) =>
+      key.startsWith("quota:coinpaprika:ui:2026-12-02") ? "9999" : null,
+    );
+
+    await expect(getFreshExchangeDetail("kraken", "kraken")).resolves.toBeNull();
+    expect(mocks.fetchDetail).not.toHaveBeenCalled();
+    expect(mocks.redis.set).not.toHaveBeenCalled();
+  });
+
+  it("счётчик недоступен — дверь посетителю не запираем", async () => {
+    mocks.redis.get.mockImplementation(async (key: string) => {
+      if (key.startsWith("quota:")) throw new Error("redis down");
+      return null;
+    });
+    mocks.fetchDetail.mockResolvedValue(detail);
+
+    await expect(getFreshExchangeDetail("gate", "gate")).resolves.toMatchObject({ pairsCount: 1_500 });
+    expect(mocks.fetchDetail).toHaveBeenCalledTimes(1);
   });
 });

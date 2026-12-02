@@ -368,6 +368,12 @@ export async function syncExchanges(deps: {
         volume24hUsd: e.volume24hUsd,
         url: e.url,
         hasTradingIncentive: e.hasTradingIncentive,
+        // Штамп выборки: по нему страница биржи говорит, какого возраста
+        // показанные числа. Ветка обновления его не писала, и поле было мёртвым
+        // (уборка BH это заметила, но чинила отчёт, а не штамп): у 537 бирж оно
+        // стояло старше двух недель, и страница печатала «обновлено 189 д
+        // назад» рядом с объёмом, снятым час назад.
+        fetchedAt: new Date(),
       },
       create: {
         id: e.id,
@@ -633,6 +639,9 @@ export async function syncCoinPaprikaExchanges(deps: {
       if ((!existing.fiats || existing.fiats.length === 0) && fiats.length > 0) data.fiats = fiats;
       if (!existing.socials && socials) data.socials = socials;
       if (detail && detail.markets.length > 0) data.marketsFetchedAt = new Date();
+      // Тот же штамп выборки, что в ветке CoinGecko: числа этой биржи мы только
+      // что взяли, и возраст на странице должен это говорить.
+      data.fetchedAt = new Date();
       await deps.prisma.exchange.update({ where: { id: targetId }, data });
       enriched++;
     } else {

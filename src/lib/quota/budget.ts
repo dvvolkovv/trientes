@@ -47,7 +47,11 @@ export const QUOTA_SERVICES = {
     label: "CoinPaprika",
     upstreamMonthly: 20_000,
     monthlyBudget: 16_000,
-    visitorReserve: 0.25,
+    // Половина, а не четверть: четверть была догадкой, а живой расход 2 декабря
+    // дал страницам 378 вызовов в сутки против брони 129. Половина — 266 в
+    // сутки страницам и столько же фону: круг подробностей по 542 биржам фон
+    // проходит за двое суток, и этого довольно (карточка несёт свой штамп).
+    visitorReserve: 0.5,
     dailyBackgroundCap: null,
   },
   coingecko: {
@@ -129,6 +133,53 @@ export function dailyBackgroundAllowance(service: QuotaService, bgSpentMonth: nu
   const byRemainder = Math.floor(left / daysLeftInMonth(now));
   const byMonth = Math.min(even, byRemainder);
   return service.dailyBackgroundCap === null ? byMonth : Math.min(byMonth, service.dailyBackgroundCap);
+}
+
+/**
+ * Суточная доля живых страниц: бронь месяца, делённая на сутки месяца.
+ *
+ * Зачем предел тому, кого мы охраняем. Броня посетителям была назначена долей
+ * (25 %) и ничем не держалась: фон сидел в своей доле, а дозаказ страниц шёл
+ * без счёта — 2 декабря он съел 378 вызовов за сутки при брони 129, и отчёт
+ * честно сказал «запас кончится 21 декабря». Разбор лога показал, кто читает:
+ * из 1012 показов страниц бирж 450 сделал один ИИ-краулер (`KeenableBot`), ещё
+ * 170 — SEO-пауки и прочие роботы, то есть **две трети нашего платного запаса
+ * жгли роботы**, обходящие каталог из 542 бирж.
+ *
+ * Предел не отказывает человеку: у страницы уже есть числа из базы со своим
+ * штампом времени, и доля, выбранная до конца суток, означает ровно то же, что
+ * молчание службы (`exchange-fresh` его уже умеет). Стена месяца, наоборот,
+ * останавливает **и** дозаказ, **и** фон — то есть каталог умирает на десять
+ * суток. Поэтому предел лучше стены.
+ *
+ * Служба без месячного запаса доли не имеет: там предел — частота, а не месяц,
+ * и выдумывать ей наш месячный счёт незачем.
+ */
+export function dailyVisitorAllowance(service: QuotaService, now: Date): number | null {
+  if (service.monthlyBudget === null) return null;
+  return Math.floor((service.monthlyBudget * service.visitorReserve) / daysInMonth(now));
+}
+
+export type VisitorBudgetReason = "ok" | "visitor_cap";
+
+export type VisitorBudget = {
+  /** Можно ли дозаказать свежие числа у чужой службы прямо сейчас. */
+  allowed: boolean;
+  /** Сколько вызовов дозаказа осталось на сегодня; null — предела нет. */
+  left: number | null;
+  reason: VisitorBudgetReason;
+};
+
+/** Можно ли странице дозаказать свежие числа: доля суток ещё не выбрана. */
+export function visitorBudget(args: {
+  service: QuotaService;
+  uiSpentToday: number;
+  now: Date;
+}): VisitorBudget {
+  const daily = dailyVisitorAllowance(args.service, args.now);
+  if (daily === null) return { allowed: true, left: null, reason: "ok" };
+  const left = Math.max(0, daily - args.uiSpentToday);
+  return left > 0 ? { allowed: true, left, reason: "ok" } : { allowed: false, left: 0, reason: "visitor_cap" };
 }
 
 export type RunBudgetReason = "ok" | "budget_spent" | "daily_cap" | "no_room";

@@ -5,11 +5,13 @@ import {
   backgroundMonthlyAllowance,
   budgetVerdict,
   dailyBackgroundAllowance,
+  dailyVisitorAllowance,
   daysInMonth,
   daysLeftInMonth,
   projectedMonthSpend,
   runBudget,
   runsLeftToday,
+  visitorBudget,
 } from "@/lib/quota/budget";
 
 /** Ноябрь 2026 — тридцать суток; все окна считаются по UTC. */
@@ -45,19 +47,19 @@ describe("календарь", () => {
 
 describe("доли", () => {
   it("доля фона на месяц — запас минус броня посетителям", () => {
-    expect(backgroundMonthlyAllowance(QUOTA_SERVICES.coinpaprika)).toBe(12_000);
+    expect(backgroundMonthlyAllowance(QUOTA_SERVICES.coinpaprika)).toBe(8_000);
   });
 
   it("суточная доля — остаток, делённый на сутки до конца месяца", () => {
-    expect(dailyBackgroundAllowance(QUOTA_SERVICES.coinpaprika, 0, nov(1))).toBe(400);
-    expect(dailyBackgroundAllowance(QUOTA_SERVICES.coinpaprika, 11_000, nov(20))).toBe(90);
+    expect(dailyBackgroundAllowance(QUOTA_SERVICES.coinpaprika, 0, nov(1))).toBe(266);
+    expect(dailyBackgroundAllowance(QUOTA_SERVICES.coinpaprika, 7_000, nov(20))).toBe(90);
   });
 
   it("ровная доля не даёт бюджету нагонять расход", () => {
     // Счётчик заведён 20-го и показывает ноль, хотя месяц уже прожит: «остаток
     // ÷ сутки до конца» выдал бы 1090 за день (живой прогон 20 ноября).
-    expect(dailyBackgroundAllowance(QUOTA_SERVICES.coinpaprika, 0, nov(20))).toBe(400);
-    expect(dailyBackgroundAllowance(QUOTA_SERVICES.coinpaprika, 0, nov(30))).toBe(400);
+    expect(dailyBackgroundAllowance(QUOTA_SERVICES.coinpaprika, 0, nov(20))).toBe(266);
+    expect(dailyBackgroundAllowance(QUOTA_SERVICES.coinpaprika, 0, nov(30))).toBe(266);
   });
 
   it("истраченная доля даёт ноль, а не отрицательное число", () => {
@@ -71,7 +73,7 @@ describe("runBudget", () => {
   it("месяц начался, прогон почасовой", () => {
     const b = runBudget({ ...base, service: QUOTA_SERVICES.coinpaprika, bgSpentMonth: 0, now: nov(1, 0) });
     expect(b.allowed).toBe(true);
-    expect(b.calls).toBe(15); // 400 на сутки ÷ 24 прогона = 16, минус вызов списка
+    expect(b.calls).toBe(10); // 266 на сутки ÷ 24 прогона = 11, минус вызов списка
   });
 
   it("падает после тяжёлого дня посетителей", () => {
@@ -133,5 +135,36 @@ describe("прогноз и вердикт", () => {
     expect(v.level).toBe("loud");
     expect(v.projected).toBe(24_000);
     expect(v.exhaustsOn?.toISOString().slice(0, 10)).toBe("2026-11-20");
+  });
+});
+
+describe("суточная доля живых страниц", () => {
+  it("бронь делится на сутки месяца", () => {
+    // 16 000 × 0,5 = 8 000 на месяц, ноябрь — 30 суток.
+    expect(dailyVisitorAllowance(QUOTA_SERVICES.coinpaprika, nov(10, 12))).toBe(266);
+  });
+
+  it("у службы без месячного запаса доли нет: там предел только по частоте", () => {
+    expect(dailyVisitorAllowance(QUOTA_SERVICES.coingecko, nov(10, 12))).toBeNull();
+  });
+
+  it("дозаказ идёт, пока доля не выбрана", () => {
+    const v = visitorBudget({ service: QUOTA_SERVICES.coinpaprika, uiSpentToday: 100, now: nov(10, 12) });
+    expect(v.allowed).toBe(true);
+    expect(v.reason).toBe("ok");
+    expect(v.left).toBe(166);
+  });
+
+  it("доля выбрана — дозаказа нет, и страница отдаётся числами из базы", () => {
+    const v = visitorBudget({ service: QUOTA_SERVICES.coinpaprika, uiSpentToday: 266, now: nov(10, 12) });
+    expect(v.allowed).toBe(false);
+    expect(v.reason).toBe("visitor_cap");
+    expect(v.left).toBe(0);
+  });
+
+  it("служба без месячного запаса дозаказ не ограничивает", () => {
+    const v = visitorBudget({ service: QUOTA_SERVICES.coingecko, uiSpentToday: 10_000, now: nov(10, 12) });
+    expect(v.allowed).toBe(true);
+    expect(v.reason).toBe("ok");
   });
 });

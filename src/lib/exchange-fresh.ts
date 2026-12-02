@@ -1,6 +1,8 @@
 import { redis } from "@/lib/redis";
 import { prisma } from "@/lib/prisma";
 import { fetchCoinPaprikaExchangeDetail, type CoinPaprikaMarket } from "@/lib/coinpaprika";
+import { QUOTA_SERVICES } from "@/lib/quota/budget";
+import { planVisitorCall } from "@/lib/quota/plan";
 
 export type ExchangeFresh = {
   cpId: string;
@@ -108,6 +110,14 @@ async function read(cpId: string, exchangeId: string): Promise<ExchangeFresh | n
   } catch {
     // ignore
   }
+
+  // Суточная доля дозаказа. Выбрана — у службы не спрашиваем вовсе и отдаём
+  // числа из базы: это ровно то же состояние, что молчание службы, которое
+  // страница уже умеет. Снимок при этом **не пишем** — ни удачный, ни пустой:
+  // доля до завтра не изменится, а отрицательный снимок испортил бы минуту
+  // тому, кому дозаказ вернётся (разбор в `quota/plan.ts`).
+  const plan = await planVisitorCall(redis, QUOTA_SERVICES.coinpaprika);
+  if (!plan.allowed) return null;
 
   let detail;
   try {

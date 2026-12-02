@@ -108,9 +108,14 @@ export default async function ExchangeDetailPage({
     source = "coinpaprika";
   }
 
-  const fetchedAt = fresh
-    ? new Date(fresh.fetchedAt)
-    : row.marketsFetchedAt ?? row.fetchedAt;
+  // Возраст показанных чисел. Дозаказ не состоялся (суточная доля запаса
+  // выбрана или служба молчит) — берём **самый свежий** из двух штампов строки:
+  // объём и пары пишутся в одну строку, и оба — «числа этой биржи». Старший из
+  // них занижал бы свежесть, а это та же неправда, только в другую сторону.
+  const rowStamp = [row.marketsFetchedAt, row.fetchedAt]
+    .filter((d): d is Date => d instanceof Date)
+    .sort((a, b) => b.getTime() - a.getTime())[0];
+  const fetchedAt = fresh ? new Date(fresh.fetchedAt) : rowStamp ?? row.fetchedAt;
 
   const breadcrumbLd = {
     "@context": "https://schema.org",

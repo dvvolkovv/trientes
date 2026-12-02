@@ -473,6 +473,25 @@ describe("syncExchanges", () => {
     expect(upserts).toEqual(["richamster", "gdax", "binance"]);
     expect(JSON.parse(redisStore.get("snapshot:exchanges:top100")!)).toHaveLength(3);
   });
+
+  it("штампует строку временем выборки: по нему страница говорит возраст чисел", async () => {
+    const updates: Record<string, unknown>[] = [];
+    const fakePrisma = {
+      exchange: {
+        upsert: vi.fn(async ({ update }: any) => { updates.push(update); return {}; }),
+      },
+    };
+    await syncExchanges({
+      fetchExchanges: async () => [ex],
+      btcUsd: 76000,
+      redis: { set: vi.fn(async () => "OK") } as never,
+      prisma: fakePrisma as never,
+    });
+    // Штамп был мёртв: ветка обновления его не писала, и у 537 бирж он стоял
+    // старше двух недель — а страница печатает по нему «обновлено 189 д назад»
+    // рядом с объёмом, снятым час назад (живой замер 2 декабря).
+    for (const u of updates) expect(u.fetchedAt).toBeInstanceOf(Date);
+  });
 });
 
 describe("syncAdminAddedPrices", () => {
