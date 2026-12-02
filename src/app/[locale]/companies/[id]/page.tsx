@@ -159,7 +159,7 @@ export default async function PublicCompanyPage({
             <CardPayWays
               coins={card.coins}
               payments={card.payments}
-              showcaseHref={`/${locale}/companies/${card.id}/showcase#coins`}
+              locale={locale}
               from={card.coinsFrom}
               stale={card.coinsStale}
             />
@@ -173,7 +173,9 @@ export default async function PublicCompanyPage({
           {/* «Оплатить» (слайс CP): деньги идут прямо на кошелёк владельца магазина. */}
           {card.pay ? <PayButton href={card.pay.href} label={tp("payButton")} /> : null}
           {/* «Открыть витрину» (ТЗ § 9) — главное действие карточки: витрина это
-              отдельная страница, и именно там товары, цены, акции и монеты. */}
+              отдельная страница, и там **товары и услуги**. Монет на ней нет: их
+              перечень живёт в самой карточке, под плиткой «криптовалюта»
+              (просьба владельца 2 декабря, вечер). */}
           <Link href={`/${locale}/companies/${card.id}/showcase`} className={CARD_ACTION_PRIMARY}>
             <CardIcon name="bag" />
             {t("showcaseAction")}
@@ -304,8 +306,9 @@ export default async function PublicCompanyPage({
           разметка общая с бумагами объявления (слайс CB). */}
       <DocList docs={card.documents} heading={t("documentsTitle")} />
 
-      {/* Товары, акции, кэшбэк и сами монеты живут на странице «Витрина» (ТЗ § 10
-          и просьба 2 декабря): карточка витрину не повторяет — она в неё ведёт. */}
+      {/* Товары, акции и кэшбэк живут на странице «Витрина» (ТЗ § 10): карточка
+          витрину не повторяет — она в неё ведёт. Монеты, наоборот, вернулись
+          сюда: витрина — это то, что продают, а не платёжный справочник. */}
 
       {card.onlinePoints.length > 0 ? (
         <section className={CARD_PANEL}>

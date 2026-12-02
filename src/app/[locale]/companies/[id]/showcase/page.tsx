@@ -4,7 +4,6 @@ import Link from "next/link";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { buildCompanyCard } from "@/lib/company-card/view";
 import { CardOffers } from "@/components/company-card/offers";
-import { CardPayments } from "@/components/company-card/panels";
 import { CompanyPromosBlock } from "@/components/company/promos-block";
 import { CompanyLoyaltyLine } from "@/components/company/loyalty-line";
 import { CompanyScreenSwitch } from "@/components/company-card/screen-switch";
@@ -53,7 +52,6 @@ export default async function CompanyShowcasePage({
   if (!card) notFound();
 
   const t = await getTranslations("companyScreens");
-  const tc = await getTranslations("companyCard");
   const tp = await getTranslations("payLink");
   const screens = companyScreens(card.mapPointId !== null);
   const hrefs = Object.fromEntries(
@@ -95,25 +93,10 @@ export default async function CompanyShowcasePage({
         </section>
       )}
 
-      {/* Чем можно заплатить: сами монеты стоят **здесь**, а не в карточке
-          (просьба владельца 2 декабря). Витрина — место, где названа цена, и
-          список монет отвечает ровно на её вопрос; в карточке предприятия он
-          занимал пол-экрана россыпью значков. Якорь `#coins` — цель плитки
-          «криптовалюта» с карточки. */}
-      {card.coins.length > 0 ? (
-        <div id="coins" className="scroll-mt-20">
-          <CardPayments
-            coins={card.coins}
-            /* Наличные, карта и перевод названы плитками в карточке: здесь нужен
-               ответ на другой вопрос — «какой монетой». */
-            payments={[]}
-            locale={locale}
-            from={card.coinsFrom}
-            stale={card.coinsStale}
-            heading={tc("coinsTitle")}
-          />
-        </div>
-      ) : null}
+      {/* Монет на витрине нет (просьба владельца 2 декабря, вечер): витрина —
+          это товары и услуги, а чем платят — вопрос карточки предприятия, и
+          перечень монет живёт там, под плиткой «криптовалюта». Платёжным
+          справочником витрина быть не должна. */}
 
       {/* Что продавец обещает вообще и чем зовёт: ставка кэшбэка и акции —
           это тоже «что продают», и место им на витрине, а не в карточке. */}

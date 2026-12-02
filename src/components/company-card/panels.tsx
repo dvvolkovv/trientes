@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { CardOpenBadge } from "@/components/company-card/open-badge";
@@ -77,32 +78,43 @@ export function CardIdentity({ card, compact = false }: { card: CompanyCardView;
 }
 
 /**
- * Способы оплаты — три знака, и это всё, что видно в карточке (просьба владельца
- * 2 декабря): «здесь принимают» с россыпью из одиннадцати монет занимало пол-экрана
- * и отвечало не на тот вопрос. Человеку в карточке нужно знать, **чем вообще** тут
- * платят; какой именно монетой — вопрос места, где платят, то есть витрины и
- * карточки товара. Сами монеты никуда не делись: они на витрине, и ссылка туда —
- * сама плитка «криптовалюта».
+ * Способы оплаты — плитками, и **перечень монет живёт здесь же** (просьба
+ * владельца 2 декабря, вечер).
+ *
+ * У карточки и витрины разные вопросы, и это решение собрано из двух его
+ * замечаний подряд. Утром: россыпь из двадцати трёх значков занимала пол-экрана
+ * карточки и отвечала не на тот вопрос — «чем вообще тут платят» показывают
+ * плитки. Вечером: список монет уехал на витрину, а витрина — это товары и
+ * услуги, и платёжным справочником быть не должна. Поэтому монеты вернулись в
+ * карточку, но **свёрнутыми**: плитка «криптовалюта» их раскрывает и сворачивает
+ * на месте, никуда не уводя. Так один факт стоит ровно в одном месте и первый
+ * экран не съеден.
  */
 export function CardPayWays({
   coins,
   payments,
-  showcaseHref,
+  locale,
   from,
   stale = false,
 }: {
   coins: AcceptedCoin[];
   payments: string[];
-  /** Куда ведёт плитка «криптовалюта». Пусто — плитка не ссылка (навигатор). */
-  showcaseHref?: string;
+  /** Нужен ссылкам на страницы монет. */
+  locale: string;
   from?: "acquiring" | "declared";
   stale?: boolean;
 }) {
   const t = useTranslations("companyCard");
+  const [open, setOpen] = useState(false);
   const hasCrypto = coins.length > 0;
-  const ways: { key: string; icon: CardIconName; label: string; href?: string }[] = [];
+  const ways: { key: string; icon: CardIconName; label: string; note?: string }[] = [];
   if (hasCrypto) {
-    ways.push({ key: "crypto", icon: "crypto", label: t("payment.crypto"), href: showcaseHref });
+    ways.push({
+      key: "crypto",
+      icon: "crypto",
+      label: t("payment.crypto"),
+      note: t("coinsCount", { count: coins.length }),
+    });
   }
   for (const key of payments) {
     const m = paymentMethod(key);
@@ -118,11 +130,23 @@ export function CardPayWays({
           «последний лишний». */}
       <div className={`grid gap-2 ${ways.length === 4 ? "grid-cols-2" : "grid-cols-3"}`}>
         {ways.map((w) =>
-          w.href ? (
-            <Link key={w.key} href={w.href} className={`${tile} transition-colors hover:border-accent/60`}>
+          w.key === "crypto" ? (
+            <button
+              key={w.key}
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              data-testid="pay-way-crypto"
+              className={`${tile} transition-colors hover:border-accent/60 ${open ? "border-accent" : ""}`}
+            >
               <CardIcon name={w.icon} className="h-[22px] w-[22px] text-muted-strong" />
               {w.label}
-            </Link>
+              {w.note ? (
+                <span className="text-[11px] font-medium text-muted">
+                  {w.note} {open ? "▴" : "▾"}
+                </span>
+              ) : null}
+            </button>
           ) : (
             <div key={w.key} className={tile}>
               <CardIcon name={w.icon} className="h-[22px] w-[22px] text-muted-strong" />
@@ -131,9 +155,14 @@ export function CardPayWays({
           ),
         )}
       </div>
+      {hasCrypto && open ? (
+        <div className="mt-2.5 rounded-[16px] border border-hairline bg-bg-tint p-3" data-testid="card-coins">
+          <CoinChips coins={coins} locale={locale} />
+        </div>
+      ) : null}
       {hasCrypto ? (
         <p className="mt-2.5 text-[12px] leading-snug text-muted">
-          {from === "acquiring" ? t("coinsOnShowcase.acquiring") : t("coinsOnShowcase.declared")}
+          {from === "acquiring" ? t("coinsFromAcquiring") : t("coinsFromSeller")}
           {from === "acquiring" && stale ? ` ${t("coinsStale")}` : ""}
         </p>
       ) : null}
@@ -413,91 +442,48 @@ export function CardPointBanner({
 }
 
 /**
- * «Принимаем к оплате»: логотипы монет и способы оплаты помимо них.
+ * Монеты чипами — список, который раскрывает плитка «криптовалюта».
  *
- * Откуда список монет — сказано словами (ТЗ § 1). У магазина с подключённым
- * приёмом платежей его отдаёт служба оплаты, и тогда монетой **действительно
- * можно заплатить**; без эквайринга это слово продавца, а оплата идёт вне
- * платформы. Молчание тут создавало бы впечатление в обе стороны — ровно то,
- * чего BN не позволил сделать с политикой возврата.
+ * Откуда он взялся, сказано словами рядом (ТЗ § 1): у магазина с подключённым
+ * приёмом платежей его отдаёт служба оплаты, и монетой **действительно можно
+ * заплатить**; без эквайринга это слово продавца, а оплата идёт вне платформы.
+ * Молчание тут создавало бы впечатление в обе стороны — ровно то, чего BN не
+ * позволил сделать с политикой возврата.
  */
-export function CardPayments({
-  coins,
-  payments,
-  locale,
-  from,
-  stale = false,
-  heading,
-}: {
-  coins: AcceptedCoin[];
-  payments: string[];
-  locale: string;
-  /** Свой заголовок раздела. Пусто — прежний «здесь принимают». */
-  heading?: string;
-  /** Пусто — подписи нет: в фиде точки источник списка неизвестен. */
-  from?: "acquiring" | "declared";
-  stale?: boolean;
-}) {
-  const t = useTranslations("companyCard");
-  if (coins.length === 0 && payments.length === 0) return null;
+export function CoinChips({ coins, locale }: { coins: AcceptedCoin[]; locale: string }) {
+  if (coins.length === 0) return null;
   return (
-    <section className={CARD_PANEL}>
-      <h2 className={CARD_HEADING}>{heading ?? t("paymentsTitle")}</h2>
-      <div className="flex flex-wrap gap-2">
-        {coins.map((c) => {
-          // Знака нет — остаётся один тикер, а не кружок с двумя первыми
-          // буквами рядом с ним: живой прогон показал, что это читается как
-          // «LILINK» (монеты LINK, USDS и UNI в нашем каталоге нет вовсе).
-          const chip = (
-            <>
-              {c.logoUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={c.logoUrl} alt="" loading="lazy" className="h-[26px] w-[26px] rounded-full bg-white" />
-              ) : null}
-              <span className="text-[12.5px] font-semibold">{c.symbol}</span>
-            </>
-          );
-          return c.slug ? (
-            <Link
-              key={`${c.own ? "card" : "coin"}-${c.key}`}
-              href={`/${locale}/coin/${c.slug}`}
-              className={`inline-flex items-center gap-2 rounded-full border border-hairline bg-bg-tint py-1.5 pr-3 transition-colors hover:border-accent/60 ${c.logoUrl ? "pl-1.5" : "pl-3"}`}
-            >
-              {chip}
-            </Link>
-          ) : (
-            <span
-              key={`${c.own ? "card" : "coin"}-${c.key}`}
-              className={`inline-flex items-center gap-2 rounded-full border border-hairline bg-bg-tint py-1.5 pr-3 ${c.logoUrl ? "pl-1.5" : "pl-3"}`}
-            >
-              {chip}
-            </span>
-          );
-        })}
-      </div>
-      {payments.length > 0 ? (
-        <div className="mt-3 flex flex-wrap gap-2">
-          {payments.map((key) => {
-            const m = paymentMethod(key);
-            if (!m) return null;
-            return (
-              <span
-                key={key}
-                className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-bg-tint px-3 py-1.5 text-[12px] text-muted-strong"
-              >
-                <span aria-hidden>{m.emoji}</span>
-                {t(`payment.${m.key}`)}
-              </span>
-            );
-          })}
-        </div>
-      ) : null}
-      {from && coins.length > 0 ? (
-        <p className="mt-3 text-[12px] text-muted">
-          {from === "acquiring" ? t("coinsFromAcquiring") : t("coinsFromSeller")}
-          {from === "acquiring" && stale ? ` ${t("coinsStale")}` : ""}
-        </p>
-      ) : null}
-    </section>
+    <div className="flex flex-wrap gap-2">
+      {coins.map((c) => {
+        // Знака нет — остаётся один тикер, а не кружок с двумя первыми буквами
+        // рядом с ним: живой прогон показал, что это читается как «LILINK»
+        // (монет LINK, USDS и UNI в нашем каталоге нет вовсе).
+        const chip = (
+          <>
+            {c.logoUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={c.logoUrl} alt="" loading="lazy" className="h-[26px] w-[26px] rounded-full bg-white" />
+            ) : null}
+            <span className="text-[12.5px] font-semibold">{c.symbol}</span>
+          </>
+        );
+        return c.slug ? (
+          <Link
+            key={`${c.own ? "card" : "coin"}-${c.key}`}
+            href={`/${locale}/coin/${c.slug}`}
+            className={`inline-flex items-center gap-2 rounded-full border border-hairline bg-card py-1.5 pr-3 transition-colors hover:border-accent/60 ${c.logoUrl ? "pl-1.5" : "pl-3"}`}
+          >
+            {chip}
+          </Link>
+        ) : (
+          <span
+            key={`${c.own ? "card" : "coin"}-${c.key}`}
+            className={`inline-flex items-center gap-2 rounded-full border border-hairline bg-card py-1.5 pr-3 ${c.logoUrl ? "pl-1.5" : "pl-3"}`}
+          >
+            {chip}
+          </span>
+        );
+      })}
+    </div>
   );
 }

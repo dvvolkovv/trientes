@@ -5063,10 +5063,7 @@
     "coinsFromSeller": "Der Verkäufer gibt diese Coins an. Die Zahlung erfolgt außerhalb der Plattform.",
     "coinsStale": "Der Zahlungsdienst antwortet derzeit nicht, daher könnte diese Liste veraltet sein.",
     "coinsTitle": "Womit Sie bezahlen können",
-    "coinsOnShowcase": {
-      "acquiring": "Welche Coins genau — auf der Schauseite: Die Liste stammt vom Zahlungsdienstleister und hält sich selbst aktuell.",
-      "declared": "Welche Coins genau — auf der Schauseite: Der Verkäufer gibt diese an, und die Zahlung wird außerhalb der Plattform abgewickelt."
-    }
+    "coinsCount": "Coins: {count}"
   },
   "cabinetAds": {
     "title": "Kartenbanner",

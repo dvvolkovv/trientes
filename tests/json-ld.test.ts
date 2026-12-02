@@ -218,7 +218,11 @@ describe("unsafeSinks", () => {
 describe("raw HTML in src", () => {
   const sinksIn = (file: string) => unsafeSinks(readFileSync(path.join(root, file), "utf8"), file);
 
-  it("goes through serializeJsonLd outside the allowlist", () => {
+  // Обход и разбор всего `src` занимает секунды и растёт вместе с проектом: на
+  // 2 декабря это 4,9 с при пороге vitest в 5 с, то есть тест падал бы по времени
+  // от любой новой страницы, ничего не найдя. Срок свой, а не общий: проверка
+  // здесь не про скорость.
+  it("goes through serializeJsonLd outside the allowlist", { timeout: 60_000 }, () => {
     const files = sourceFiles();
     // Not vacuous: the walk reaches the pages that emit JSON-LD.
     expect(files).toContain(path.join("src", "app", "[locale]", "coin", "[slug]", "page.tsx"));

@@ -5063,10 +5063,7 @@
     "coinsFromSeller": "Predávajúci uvádza tieto mince. Platba prebieha mimo platformy",
     "coinsStale": "Platobná služba momentálne neodpovedá, takže tento zoznam môže byť neaktuálny",
     "coinsTitle": "Čím môžete platiť",
-    "coinsOnShowcase": {
-      "acquiring": "Ktorými mincami presne — na náhľade: zoznam pochádza z platobnej služby a je vždy aktuálny.",
-      "declared": "Ktorými mincami presne — na náhľade: uvádza ich predajca a platba sa vyrovnáva mimo platformy."
-    }
+    "coinsCount": "Mince: {count}"
   },
   "cabinetAds": {
     "title": "Banner karty",

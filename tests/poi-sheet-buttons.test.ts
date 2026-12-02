@@ -19,7 +19,20 @@ const FILES = [
 ];
 
 // `CHIP` — такой же именованный размер под палец (40 px), как `ROW_BTN` и `PRIMARY`.
-const TAP_CLASSES = ["ROW_BTN", "PRIMARY", "SECONDARY", "TAP", "CHIP", "min-h-[40px]", "min-h-[44px]", "min-h-[56px]"];
+// `CARD_ACTION` и `CARD_ACTION_PRIMARY` — кнопки карточки предприятия (`min-h-12`,
+// то есть 48 px): карточка точки рисует их теми же компонентами, что страница
+// предприятия, и второго набора правил вида под те же кнопки не заводим.
+const TAP_CLASSES = [
+  "ROW_BTN",
+  "PRIMARY",
+  "SECONDARY",
+  "TAP",
+  "CHIP",
+  "CARD_ACTION",
+  "min-h-[40px]",
+  "min-h-[44px]",
+  "min-h-[56px]",
+];
 
 describe("карточка точки: кнопки, а не ссылки", () => {
   for (const file of FILES) {

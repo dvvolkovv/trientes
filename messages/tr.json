@@ -5063,10 +5063,7 @@
     "coinsFromSeller": "Satıcı bu coinleri belirtir. Ödeme platform dışında gerçekleşir.",
     "coinsStale": "Ödeme hizmeti şu anda yanıt vermiyor, bu nedenle bu liste güncel olmayabilir.",
     "coinsTitle": "Neyle ödeme yapabilirsiniz",
-    "coinsOnShowcase": {
-      "acquiring": "Tam olarak hangi coin'ler vitrinde gösterilir: liste ödeme servisinden gelir ve kendini güncel tutar.",
-      "declared": "Tam olarak hangi coin'ler vitrinde gösterilir: satıcı bunları belirtir ve ödeme platform dışında gerçekleşir."
-    }
+    "coinsCount": "Coinler: {count}"
   },
   "cabinetAds": {
     "title": "Kart bannerı",

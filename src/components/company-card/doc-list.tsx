@@ -1,4 +1,6 @@
-import { getTranslations } from "next-intl/server";
+"use client";
+
+import { useTranslations } from "next-intl";
 import { docRubricKey, isCompanyDocKind } from "@/lib/company-docs";
 import type { CardDoc } from "@/lib/company-card/view";
 import { CARD_HEADING, CARD_PANEL } from "@/lib/company-card-ui";
@@ -8,18 +10,22 @@ import { CARD_HEADING, CARD_PANEL } from "@/lib/company-card-ui";
  * предприятия на витрине и документы объявления на его странице. Вторая копия этой
  * разметки разошлась бы с первой, как уже расходились две сборки витрины (BX).
  *
+ * Компонент клиентский: он рисуется и на странице предприятия, и в карточке
+ * навигатора, которая живёт в браузере. Второй, «клиентской», копии не заводим —
+ * список локалей в проекте уже однажды отстал именно так (уборка AU).
+ *
  * У бумаги две разные ссылки, и путать их нельзя: **наш файл** подтверждает только
  * то, что продавец его загрузил, а **ссылка на реестр** — место, где бумагу
  * проверяют. Поэтому вторая строка своя и названа своими словами (правило BV).
  */
-export async function DocList({
+export function DocList({
   docs,
   heading,
 }: {
   docs: CardDoc[];
   heading: string;
 }) {
-  const tb = await getTranslations("business");
+  const tb = useTranslations("business");
 
   const groups: { key: string; label: string; rows: CardDoc[] }[] = [];
   for (const d of docs) {

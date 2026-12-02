@@ -10,15 +10,21 @@ import { reportablePointId, TILE_PAD_CLASS, TILE_SHELL } from "@/lib/poi-tile";
 import { safeHttpUrl } from "@/lib/safe-url";
 import { PoiHours } from "@/components/coin-detail/poi-hours";
 import { AdBanner } from "@/components/company-card/ad-banner";
-import { CardPayWays, CardRequisites } from "@/components/company-card/panels";
+import { CardPayWays, CardPointBanner, CardRequisites } from "@/components/company-card/panels";
+import { DocList } from "@/components/company-card/doc-list";
+import { CardIcon } from "@/components/company-card/icons";
+import { CARD_ACTION, CARD_ACTION_PRIMARY } from "@/lib/company-card-ui";
 import { PayButton } from "@/components/company-card/pay-button";
 import { useCompanyCard } from "@/components/company-card/use-company-card";
 import { useTranslations } from "next-intl";
 
 /**
- * Страница «Карточка»: только то, что проверили мы — адрес из OSM, монеты из
- * заявки компании, часы, связь. Рассказ заведения о себе живёт на витрине: в
- * одном свитке авторство утверждений размывается.
+ * Страница «Место» — **полная карточка предприятия** (просьба владельца
+ * 2 декабря, вечер): всё, что человек видит на странице предприятия, кроме
+ * товаров. Прежде здесь стоял укороченный набор — адрес, часы, связь, — и чтобы
+ * прочесть реквизиты, бумаги или перечень монет, приходилось уходить из
+ * навигатора на сайт. Витрина (соседняя страница) осталась витриной: там только
+ * товары и услуги.
  *
  * Сверху — плитка в пропорции банковской карты (`TILE_SHELL`) с закруглёнными
  * углами, ровно такая же, как окно карты на соседней странице: лента в 160 px
@@ -31,6 +37,7 @@ export function PoiPaneCard({
   near,
   routeSummary,
   onShowRoute,
+  onShowShowcase,
   onStreetView,
   t,
 }: {
@@ -40,11 +47,17 @@ export function PoiPaneCard({
   /** Сводка активного маршрута к этой точке, уже собранная оболочкой. */
   routeSummary: { icon: string; text: string } | null;
   onShowRoute: () => void;
+  /** Переход на соседнюю страницу «Витрина» — там товары и услуги. */
+  onShowShowcase: () => void;
   onStreetView: () => void;
   t: StepTranslator;
 }) {
   const tc = useTranslations("common");
   const tp = useTranslations("payLink");
+  // Те же слова, что на странице предприятия: одна вещь — одно имя. Своей копии
+  // подписей не заводим (болезнь «Сообщения клиентов» против «Сообщения
+  // покупателей» из BQ).
+  const tcp = useTranslations("companyPublic");
   const website = safeHttpUrl(poi.website);
   const photo = usePoiPhoto(poi, website);
   const hasAccepted = poi.acceptedCoins.length > 0 || poi.acceptedGeneric || poi.lightning;
@@ -55,6 +68,13 @@ export function PoiPaneCard({
   // Та же карточка, что на витрине предприятия (слайс BY): владелец просил показывать
   // её и здесь «в таком же виде». Берётся отдельным запросом при открытии точки.
   const card = useCompanyCard(poi.companyId, locale);
+  // Постоянный адрес карточки собирается в браузере: до ответа на запрос карточки
+  // этого блока нет вовсе, поэтому разметка сервера и браузера не расходятся.
+  const origin = typeof window === "undefined" ? "" : window.location.origin;
+  // Точка, карточку которой открыли, в списке «где ещё» не повторяется: id точки в
+  // фиде несёт префикс `company/`, в карточке он без него.
+  const thisPointId = poi.id.startsWith("company/") ? poi.id.slice("company/".length) : null;
+  const otherPoints = (card?.points ?? []).filter((p) => p.id !== thisPointId);
 
   return (
     <div className="pb-4">
@@ -115,15 +135,16 @@ export function PoiPaneCard({
             весь список предприятия значило бы обещать приём там, где его нет. */}
         {hasAccepted || card?.payments.length ? (
           <section className="space-y-2">
-            {/* Способы оплаты — три знака, как на витрине предприятия (просьба
-                владельца 2 декабря). Сами монеты стоят на соседней странице
-                «Витрина»: там названа цена, и там же список монет. У магазина с
-                подключённым приёмом платежей он приходит от службы оплаты, и
-                отметки точки тогда не читаются вовсе — иначе на одной карточке
+            {/* Способы оплаты плитками, а под плиткой «криптовалюта» —
+                раскрывающийся перечень монет (просьба владельца 2 декабря,
+                вечер): витрина платёжным справочником быть не должна. У магазина
+                с подключённым приёмом платежей список приходит от службы оплаты,
+                и отметки точки тогда не читаются вовсе — иначе на одной карточке
                 два списка, и один из них врёт. */}
             <CardPayWays
               coins={card?.coinsFrom === "acquiring" ? card.coins : poi.acceptedCoins}
               payments={card?.payments ?? []}
+              locale={locale}
               from={card?.coinsFrom}
               stale={card?.coinsStale ?? false}
             />
@@ -142,6 +163,41 @@ export function PoiPaneCard({
           {/* «Оплатить» (слайс CP): та же кнопка, что на витрине, и первой — человек,
               стоящий у прилавка, пришёл заплатить. Видят её все. */}
           {card?.pay ? <PayButton href={card.pay.href} label={tp("payButton")} /> : null}
+          {/* Действия — те же, что на странице предприятия (ТЗ § 9): главная
+              дверь это витрина, и она здесь соседняя страница, а не чужой сайт —
+              поэтому кнопка переключает листалку, а не уводит из навигатора.
+              Остальное в два столбца: пять кнопок друг под другом занимали экран. */}
+          {card ? (
+            <div className="space-y-2">
+              <button type="button" onClick={onShowShowcase} className={CARD_ACTION_PRIMARY}>
+                <CardIcon name="bag" />
+                {tcp("showcaseAction")}
+              </button>
+              <div className="grid grid-cols-2 gap-2">
+                <a href={`/${locale}/companies/${card.id}`} className={CARD_ACTION}>
+                  <CardIcon name="user" />
+                  {t("openCompany")}
+                </a>
+                {card.requisites.phone ? (
+                  <a href={`tel:${card.requisites.phone.replace(/[^\d+]/g, "")}`} className={CARD_ACTION}>
+                    <CardIcon name="phone" />
+                    {tcp("call")}
+                  </a>
+                ) : null}
+                {card.requisites.website ? (
+                  <a
+                    href={card.requisites.website}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                    className={CARD_ACTION}
+                  >
+                    <CardIcon name="globe" />
+                    {tcp("website")}
+                  </a>
+                ) : null}
+              </div>
+            </div>
+          ) : null}
           {/* Идущая акция заведения (слайс BG). Строка, а не плашка: обещание
               продавца не должно спорить за внимание с адресом и часами. */}
           {poi.promo && (
@@ -199,9 +255,38 @@ export function PoiPaneCard({
             </div>
           )}
 
-          {/* Реквизиты и контакты одним баннером и «принимаем к оплате» — те же
-              компоненты, что на витрине: карточка одна. */}
-          {card ? <CardRequisites card={card} hideAddress /> : null}
+          {/* Реквизиты и контакты одним баннером — тот же компонент, что на
+              странице предприятия: карточка одна. Пересылаемый адрес тот же, по
+              которому карточка живёт на сайте (ТЗ § 5): «Поделиться» и карточка
+              контакта должны вести туда, где они открываются у получателя, а не
+              на экран навигатора. */}
+          {card ? (
+            <CardRequisites
+              card={card}
+              hideAddress
+              shareUrl={`${origin}/${locale}/companies/${card.id}`}
+            />
+          ) : null}
+
+          {/* Бумаги предприятия (BU/BV) — тот же список, что на странице: лицензию
+              и гарантию читают, стоя у прилавка, а не дома. */}
+          {card && card.documents.length > 0 ? (
+            <DocList docs={card.documents} heading={tcp("documentsTitle")} />
+          ) : null}
+
+          {/* Остальные точки сети: отсюда видно, что у заведения есть ещё места, и
+              нажатие ведёт в каждое. Текущая точка не повторяется — она и есть та,
+              карточку которой человек открыл. */}
+          {otherPoints.length > 0 ? (
+            <section className="space-y-2">
+              <h3 className="text-[11px] uppercase tracking-[0.16em] text-muted">
+                {tcp("whereTitle")}
+              </h3>
+              {otherPoints.map((p) => (
+                <CardPointBanner key={p.id} point={p} locale={locale} showState={false} />
+              ))}
+            </section>
+          ) : null}
 
           <button type="button" onClick={onStreetView} className={`${ROW_BTN} ${near ? "border-up" : ""}`}>
             <span aria-hidden>👁</span>

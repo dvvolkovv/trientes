@@ -5063,10 +5063,7 @@
     "coinsFromSeller": "Prodavatelj navodi ove kovanice. Plaćanje se podmiruje izvan platforme.",
     "coinsStale": "Usluga plaćanja trenutačno ne odgovara, stoga ovaj popis može biti zastario.",
     "coinsTitle": "Čime možete platiti",
-    "coinsOnShowcase": {
-      "acquiring": "Koje točno kovanice — u izlogu: popis dolazi od platne usluge i automatski se ažurira.",
-      "declared": "Koje točno kovanice — u izlogu: prodavatelj ih navodi, a plaćanje se obračunava izvan platforme."
-    }
+    "coinsCount": "Kovanice: {count}"
   },
   "cabinetAds": {
     "title": "Baner na kartici",

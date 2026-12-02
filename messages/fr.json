@@ -5063,10 +5063,7 @@
     "coinsFromSeller": "Le vendeur indique ces cryptos. Le paiement est effectué en dehors de la plateforme.",
     "coinsStale": "Le service de paiement ne répond pas pour le moment, cette liste peut donc être obsolète.",
     "coinsTitle": "Moyens de paiement acceptés",
-    "coinsOnShowcase": {
-      "acquiring": "Les cryptomonnaies exactes sont affichées sur la vitrine : la liste provient du service de paiement et est mise à jour automatiquement.",
-      "declared": "Les cryptomonnaies exactes sont affichées sur la vitrine : le vendeur les indique et le paiement est réglé en dehors de la plateforme."
-    }
+    "coinsCount": "Jetons: {count}"
   },
   "cabinetAds": {
     "title": "Bannière de carte",

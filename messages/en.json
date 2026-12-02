@@ -5063,10 +5063,7 @@
     "coinsFromSeller": "The seller states these coins. Payment is settled outside the platform.",
     "coinsStale": "The payment service is not answering right now, so this list may be out of date.",
     "coinsTitle": "What you can pay with",
-    "coinsOnShowcase": {
-      "acquiring": "Which coins exactly — on the showcase: the list comes from the payment service and keeps itself current.",
-      "declared": "Which coins exactly — on the showcase: the seller states them, and payment is settled outside the platform."
-    }
+    "coinsCount": "Coins: {count}"
   },
   "cabinetAds": {
     "title": "Card banner",

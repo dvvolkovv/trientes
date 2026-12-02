@@ -5063,10 +5063,7 @@
     "coinsFromSeller": "El vendedor declara estas monedas. El pago se liquida fuera de la plataforma.",
     "coinsStale": "El servicio de pagos no está respondiendo ahora mismo, por lo que esta lista puede estar desactualizada.",
     "coinsTitle": "Con qué puedes pagar",
-    "coinsOnShowcase": {
-      "acquiring": "Qué monedas exactamente — en el escaparate: la lista proviene del servicio de pago y se mantiene actualizada.",
-      "declared": "Qué monedas exactamente — en el escaparate: el vendedor las declara y el pago se liquida fuera de la plataforma."
-    }
+    "coinsCount": "Monedas: {count}"
   },
   "cabinetAds": {
     "title": "Banner de la tarjeta",

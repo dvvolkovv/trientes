@@ -247,8 +247,14 @@ export function PoiSheet({
     onMapPage
       ? "bg-transparent pointer-events-none"
       : "bg-card shadow-[0_-10px_40px_-12px_rgba(0,0,0,0.6)]",
-    "fixed inset-0",
-    "md:absolute md:inset-y-3 md:right-auto md:left-3 md:top-3 md:bottom-3 md:w-[380px] md:rounded-[18px] md:border md:border-hairline md:bg-card md:shadow-none md:pointer-events-auto",
+    // Высота — `100dvh`, а не `inset-0`. На iPhone `position: fixed; inset: 0`
+    // меряется по **большому** окну (как при скрытых панелях Safari), поэтому низ
+    // листа уходил под нижнюю панель браузера: на странице «Карта» от кнопки
+    // «Маршрут сюда» снизу оставалась торчать оранжевая полоска, а «Поехали» было
+    // не нажать вовсе (жалоба владельца 2 декабря). `dvh` следует за видимой
+    // высотой, а `env(safe-area-inset-bottom)` оставляет место домашней полоске.
+    "fixed inset-x-0 top-0 h-[100dvh] pb-[env(safe-area-inset-bottom)]",
+    "md:absolute md:inset-y-3 md:right-auto md:left-3 md:top-3 md:bottom-3 md:h-auto md:w-[380px] md:rounded-[18px] md:border md:border-hairline md:bg-card md:shadow-none md:pointer-events-auto md:pb-0",
   ].join(" ");
 
   // Шапка и закладки стоят в разметке раньше окна карты, а тень-заливка
@@ -452,6 +458,7 @@ export function PoiSheet({
                       : null
                   }
                   onShowRoute={() => onPageChange(phone ? "map" : "route")}
+                  onShowShowcase={() => onPageChange("showcase")}
                   onStreetView={onStreetView}
                   t={t}
                 />
