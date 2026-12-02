@@ -9,6 +9,7 @@ import { fetchNews } from "../src/lib/news";
 import { fetchFearGreed } from "../src/lib/fear-greed";
 import { fetchMarkets } from "../src/lib/markets";
 import { syncPrices, syncGlobal, syncExchangeRates, syncCoinMetadata, syncExchanges, syncAdminAddedPrices, syncCardedCoinPrices, staleCardedIds, syncNews, syncFearGreed, syncMarkets, syncCoinPaprikaExchanges, syncCoinloreExchanges } from "../src/lib/sync/orchestrator";
+import { syncCgExchangeDetails } from "../src/lib/sync/cg-exchange-details";
 import { fetchCoinPaprikaExchanges, fetchCoinPaprikaExchangeDetail } from "../src/lib/coinpaprika";
 import { fetchCoinloreExchanges, fetchCoinlorePairs } from "../src/lib/coinlore";
 import { CpHttpError, CpQuotaBlockedError } from "../src/lib/coinpaprika-http";
@@ -237,6 +238,38 @@ async function runCoinPaprikaSync() {
  * Пары бирж от Coinlore — раз в сутки. Служба бесплатна и месячного запаса не
  * имеет, поэтому предел здесь наш собственный (защита от разгона), а не её.
  */
+/**
+ * Подробности бирж у CoinGecko — пары и монеты бесплатно (слайс CZ).
+ *
+ * Зачем отдельный прогон. Те же числа проект брал у CoinPaprika, у которой
+ * **месячный** запас, и у 400 бирж из 542 их в базе не было вовсе — поэтому
+ * страница дозаказывала их при отрисовке, а обход каталога роботом стоил вызова
+ * на каждую страницу. У CoinGecko месячного запаса нет, ограничена только
+ * частота, и наш суточный предел — своя защита от разгона в цикле.
+ */
+async function runCgExchangeDetails() {
+  const t0 = Date.now();
+  try {
+    const plan = await planRun(redis, QUOTA_SERVICES.coingecko, {
+      runsPerDay: 24,
+      fixedCostPerRun: 0, // своего запроса списка у прогона нет
+      perRunCap: 20,
+    });
+    if (!plan.allowed) {
+      console.log(`[worker] cg-exchange-details skipped by budget: ${plan.reason}`);
+      return;
+    }
+    const res = await syncCgExchangeDetails({ prisma: prisma as never, budget: plan.calls });
+    console.log(
+      `[worker] cg-exchange-details ok: ${res.written}/${res.read} written, ${res.failed} failed, ` +
+        `${res.unknown} unknown to CG, ${res.marketsUpserted} markets, ${res.skipped} not asked ` +
+        `(budget ${plan.calls}) in ${Date.now() - t0}ms`,
+    );
+  } catch (err) {
+    console.error("[worker] cg-exchange-details failed", err);
+  }
+}
+
 async function runCoinloreSync() {
   const t0 = Date.now();
   try {
@@ -861,6 +894,11 @@ async function main() {
   // часового обхода CoinPaprika (:25). Служба бесплатна, но ходить к ней чаще
   // незачем: число пар и состав пар меняются медленнее суток.
   cron.schedule("15 2 * * *", () => void runCoinloreSync());
+
+  // Подробности бирж у CoinGecko — в :55, вдали от списка бирж (:5, :35) и от
+  // часового обхода CoinPaprika (:25): три прогона в одну минуту делят один
+  // шлюз частоты и ловят 429 друг из-за друга.
+  cron.schedule("55 * * * *", () => void runCgExchangeDetails());
 
   // Daily kick; staleMs in syncCoinMetadata skips coins fetched within 7 days.
   cron.schedule("30 3 * * *", () => void runMetadataSync());

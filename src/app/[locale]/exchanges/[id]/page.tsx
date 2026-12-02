@@ -91,7 +91,9 @@ export default async function ExchangeDetailPage({
 
   const [wiki, fresh] = await Promise.all([
     fetchWikipediaSummary(exchange.name, locale),
-    getFreshExchangeDetail(cpId, row.id),
+    // Платим только за то, чего в базе нет: у биржи с числами страница берёт их
+    // из строки со своим штампом времени (слайс CZ).
+    getFreshExchangeDetail(cpId, row.id, row.pairsCount === null),
   ]);
 
   let description: string | null = null;

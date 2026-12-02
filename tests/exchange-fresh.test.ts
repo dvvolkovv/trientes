@@ -53,7 +53,7 @@ describe("getFreshExchangeDetail", () => {
   it("отдаёт null по сроку, не дожидаясь чужой службы", async () => {
     mocks.fetchDetail.mockReturnValue(new Promise(() => {}));
 
-    const pending = getFreshExchangeDetail("binance", "binance");
+    const pending = getFreshExchangeDetail("binance", "binance", true);
     await vi.advanceTimersByTimeAsync(FRESH_DEADLINE_MS + 1);
 
     await expect(pending).resolves.toBeNull();
@@ -64,7 +64,7 @@ describe("getFreshExchangeDetail", () => {
   it("успевший ответ отдаётся как есть", async () => {
     mocks.fetchDetail.mockResolvedValue(detail);
 
-    const pending = getFreshExchangeDetail("binance", "binance");
+    const pending = getFreshExchangeDetail("binance", "binance", true);
     await vi.advanceTimersByTimeAsync(1);
 
     await expect(pending).resolves.toMatchObject({
@@ -80,7 +80,7 @@ describe("getFreshExchangeDetail", () => {
     mocks.fetchDetail.mockReturnValue(new Promise((r) => { resolveDetail = r; }));
 
     const all = Promise.all(
-      Array.from({ length: 12 }, () => getFreshExchangeDetail("binance", "binance")),
+      Array.from({ length: 12 }, () => getFreshExchangeDetail("binance", "binance", true)),
     );
     await vi.advanceTimersByTimeAsync(1);
     resolveDetail(detail);
@@ -93,11 +93,11 @@ describe("getFreshExchangeDetail", () => {
   it("следующий посетитель спрашивает снова — запрос не залипает", async () => {
     mocks.fetchDetail.mockResolvedValue(detail);
 
-    const first = getFreshExchangeDetail("binance", "binance");
+    const first = getFreshExchangeDetail("binance", "binance", true);
     await vi.advanceTimersByTimeAsync(1);
     await first;
 
-    const second = getFreshExchangeDetail("binance", "binance");
+    const second = getFreshExchangeDetail("binance", "binance", true);
     await vi.advanceTimersByTimeAsync(1);
     await second;
 
@@ -107,7 +107,7 @@ describe("getFreshExchangeDetail", () => {
   it("сбой службы — это null и короткая запись о молчании, а не исключение", async () => {
     mocks.fetchDetail.mockRejectedValue(new Error("coinpaprika /exchanges/binance 402"));
 
-    const pending = getFreshExchangeDetail("binance", "binance");
+    const pending = getFreshExchangeDetail("binance", "binance", true);
     await vi.advanceTimersByTimeAsync(1);
 
     await expect(pending).resolves.toBeNull();
@@ -123,7 +123,7 @@ describe("суточная доля дозаказа", () => {
       key.startsWith("quota:coinpaprika:ui:2026-12-02") ? "9999" : null,
     );
 
-    await expect(getFreshExchangeDetail("kraken", "kraken")).resolves.toBeNull();
+    await expect(getFreshExchangeDetail("kraken", "kraken", true)).resolves.toBeNull();
     expect(mocks.fetchDetail).not.toHaveBeenCalled();
     expect(mocks.redis.set).not.toHaveBeenCalled();
   });
@@ -135,7 +135,25 @@ describe("суточная доля дозаказа", () => {
     });
     mocks.fetchDetail.mockResolvedValue(detail);
 
-    await expect(getFreshExchangeDetail("gate", "gate")).resolves.toMatchObject({ pairsCount: 1_500 });
+    await expect(getFreshExchangeDetail("gate", "gate", true)).resolves.toMatchObject({ pairsCount: 1_500 });
+    expect(mocks.fetchDetail).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("платим только за то, чего в базе нет", () => {
+  it("числа в базе есть — платную службу не спрашиваем вовсе", async () => {
+    // Их кладёт бесплатный прогон CoinGecko (слайс CZ). Числа ветхие? Страница
+    // покажет их со своим штампом времени — и это честнее платного вызова на
+    // каждый показ.
+    await expect(getFreshExchangeDetail("binance", "binance", false)).resolves.toBeNull();
+    expect(mocks.fetchDetail).not.toHaveBeenCalled();
+  });
+
+  it("чисел нет — спрашиваем: иначе страница останется пустой", async () => {
+    mocks.fetchDetail.mockResolvedValue(detail);
+    await expect(getFreshExchangeDetail("xeggex", "xeggex", true)).resolves.toMatchObject({
+      pairsCount: 1_500,
+    });
     expect(mocks.fetchDetail).toHaveBeenCalledTimes(1);
   });
 });

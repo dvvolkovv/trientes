@@ -60,7 +60,11 @@ export const QUOTA_SERVICES = {
     upstreamMonthly: null,
     monthlyBudget: null,
     visitorReserve: 0,
-    dailyBackgroundCap: 600,
+    // Поднят с 600 ради обхода подробностей бирж (слайс CZ): он снимает дозаказ
+    // с платной CoinPaprika, но добавляет ≈480 вызовов в сутки к прежним ≈515.
+    // Месячного запаса у службы нет вовсе, предел наш собственный — защита от
+    // разгона в цикле, а 1200 в сутки это 0,8 запроса в минуту.
+    dailyBackgroundCap: 1_200,
   },
   coinlore: {
     key: "coinlore",

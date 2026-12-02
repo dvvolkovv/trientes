@@ -413,13 +413,19 @@ export async function collectHealth(deps: HealthDeps): Promise<HealthFacts> {
   // мало: он считается по тем рынкам, что ответили, и молчание одного
   // источника в нём не видно. Так и вышло 13 ноября — чтение своего обмена
   // сломалось, а отчёт пять дней говорил, что всё свежо.
-  const [ownDexAgg, stalestMarketAgg] = await Promise.all([
+  const [ownDexAgg, stalestMarketAgg, cgDetailsAgg] = await Promise.all([
     prisma.coinCardMarket.aggregate({
       _max: { checkedAt: true },
       where: { kind: "DEX", exchangeName: OWN_DEX_NAME },
     }) as never as Promise<{ _max: { checkedAt: Date | null } }>,
     prisma.coinCardMarket.aggregate({ _min: { checkedAt: true } }) as never as Promise<{
       _min: { checkedAt: Date | null };
+    }>,
+    // Подробности бирж у CoinGecko (слайс CZ). Свой штамп у прогона есть, и
+    // смотрим на **самый свежий**: замолчи прогон — тишина видна здесь, а не в
+    // тех числах, которые он кладёт.
+    prisma.exchange.aggregate({ _max: { detailsFetchedAt: true } }) as never as Promise<{
+      _max: { detailsFetchedAt: Date | null };
     }>,
   ]);
 
@@ -464,6 +470,9 @@ export async function collectHealth(deps: HealthDeps): Promise<HealthFacts> {
     // Самая ветхая строка рынка: источник, перестающий их трогать, виден здесь
     // даже тогда, когда остальные источники работают.
     probe("рынки карточек, ветхая строка", stalestMarketAgg._min.checkedAt, 180, now),
+    // Прогон часовой, норма — вдвое: один пропуск по бюджету частоты не повод
+    // будить человека.
+    probe("пары бирж (CoinGecko)", cgDetailsAgg._max.detailsFetchedAt, 150, now),
     probe("точки BTC Map", poiAt, 36 * 60, now),
     // Санкционный список (слайс CR): прогон суточный, норма — полтора круга. Своего
     // следа у него не нужно: он сам и есть таблица со штампом снятия.

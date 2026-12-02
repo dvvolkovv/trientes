@@ -27,7 +27,10 @@ describe("реестр служб", () => {
 
   it("у службы без месячного запаса предел суточный и он наш", () => {
     expect(QUOTA_SERVICES.coingecko.upstreamMonthly).toBeNull();
-    expect(QUOTA_SERVICES.coingecko.dailyBackgroundCap).toBe(600);
+    // Поднят с 600 ради обхода подробностей бирж (слайс CZ): фон тратил ≈515, а
+    // круг по 410 биржам добавляет ≈480. Месячного запаса у службы нет, и 1200 в
+    // сутки — это 0,8 запроса в минуту.
+    expect(QUOTA_SERVICES.coingecko.dailyBackgroundCap).toBe(1_200);
   });
 });
 
@@ -103,7 +106,7 @@ describe("runBudget", () => {
       ...base,
       service: QUOTA_SERVICES.coingecko,
       bgSpentMonth: 0,
-      bgSpentToday: 600,
+      bgSpentToday: 1_200,
       runsPerDay: 144,
       perRunCap: 5,
       now: nov(20, 12),

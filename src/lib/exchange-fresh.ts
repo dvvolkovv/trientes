@@ -86,10 +86,25 @@ async function hydrateMarkets(exchangeId: string, markets: CoinPaprikaMarket[]):
  * for any exchange a user actually views (avoids relying on the rate-limited cron).
  * Falls back to null on upstream failure (caller should use DB values).
  */
+/**
+ * Дозаказ у платной CoinPaprika — **только когда чисел в базе нет вовсе**.
+ *
+ * Пары и монеты у 363 бирж каталога кладёт бесплатный прогон CoinGecko
+ * (`sync/cg-exchange-details.ts`, слайс CZ): месячного запаса у неё нет. Платить
+ * за те же числа на пути посетителя незачем, а ветхость — не повод: страница
+ * показывает их со своим штампом времени, и это честнее платного вызова на
+ * каждый показ.
+ *
+ * Признак взят по факту («чисел нет»), а не по источнику строки: 47 строк
+ * каталога помечены CoinGecko, но сама она их уже не знает (живая сверка 2
+ * декабря), и правило по источнику оставило бы их пустыми навсегда.
+ */
 export async function getFreshExchangeDetail(
   cpId: string,
   exchangeId: string,
+  needNumbers: boolean,
 ): Promise<ExchangeFresh | null> {
+  if (!needNumbers) return null;
   const running = inFlight.get(cpId);
   if (running) return running;
   const started = read(cpId, exchangeId).finally(() => {

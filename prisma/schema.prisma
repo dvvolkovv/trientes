@@ -880,6 +880,13 @@ model Exchange {
   fetchedAt           DateTime            @default(now())
   updatedAt           DateTime            @updatedAt
   marketsFetchedAt    DateTime? // last successful per-pair sync
+  /// Когда прогон подробностей (CoinGecko) последний раз спрашивал про эту
+  /// биржу — чем угодно: числами, пустотой или «я её не знаю». Свой штамп нужен
+  /// затем, что `fetchedAt` ведёт список бирж (он обновляет топ-250 каждые
+  /// полчаса), и порядок обхода по нему ставил бы самые нужные биржи в конец
+  /// навсегда, а биржу, о числах которой служба молчит, крутил бы в голове
+  /// очереди вечно.
+  detailsFetchedAt    DateTime?
   watchedBy           ExchangeWatchlist[]
   markets             ExchangeMarket[]
 
