@@ -10,7 +10,7 @@ import { reportablePointId, TILE_PAD_CLASS, TILE_SHELL } from "@/lib/poi-tile";
 import { safeHttpUrl } from "@/lib/safe-url";
 import { PoiHours } from "@/components/coin-detail/poi-hours";
 import { AdBanner } from "@/components/company-card/ad-banner";
-import { CardPayments, CardRequisites } from "@/components/company-card/panels";
+import { CardPayWays, CardRequisites } from "@/components/company-card/panels";
 import { PayButton } from "@/components/company-card/pay-button";
 import { useCompanyCard } from "@/components/company-card/use-company-card";
 import { useTranslations } from "next-intl";
@@ -115,13 +115,15 @@ export function PoiPaneCard({
             весь список предприятия значило бы обещать приём там, где его нет. */}
         {hasAccepted || card?.payments.length ? (
           <section className="space-y-2">
-            {/* У магазина с подключённым приёмом платежей список монет отдаёт
-                служба оплаты (ТЗ § 1): отметки точки в этом случае не читаются
-                вовсе — иначе на одной карточке два списка, и один из них врёт. */}
-            <CardPayments
+            {/* Способы оплаты — три знака, как на витрине предприятия (просьба
+                владельца 2 декабря). Сами монеты стоят на соседней странице
+                «Витрина»: там названа цена, и там же список монет. У магазина с
+                подключённым приёмом платежей он приходит от службы оплаты, и
+                отметки точки тогда не читаются вовсе — иначе на одной карточке
+                два списка, и один из них врёт. */}
+            <CardPayWays
               coins={card?.coinsFrom === "acquiring" ? card.coins : poi.acceptedCoins}
               payments={card?.payments ?? []}
-              locale={locale}
               from={card?.coinsFrom}
               stale={card?.coinsStale ?? false}
             />

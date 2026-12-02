@@ -2644,7 +2644,8 @@
     "hoursFromCompany": "公司办公时间 — 此网点未设置交易时间.",
     "requisitesAndContacts": "公司信息和联系方式",
     "pointsCount": "地点：{points} · 城市：{cities}",
-    "pointsFieldHint": "点按圆点可查看其地址、营业时间以及前往地图的方式。随着网络扩张，这里会自动出现新的网点。"
+    "pointsFieldHint": "点按圆点可查看其地址、营业时间以及前往地图的方式。随着网络扩张，这里会自动出现新的网点。",
+    "whereTitle": "公司地址"
   },
   "companiesDirectory": {
     "kicker": "目录",
@@ -5027,6 +5028,7 @@
   "companyCard": {
     "paymentsTitle": "此处可用",
     "payment": {
+      "crypto": "加密货币",
       "cash": "现金",
       "card": "银行卡",
       "transfer": "银行转账"
@@ -5059,7 +5061,12 @@
     },
     "coinsFromAcquiring": "此列表来自 Trientes 的收款服务：你可以在此直接使用这些币种付款。",
     "coinsFromSeller": "卖家声明支持这些币种。付款在平台外结算。",
-    "coinsStale": "支付服务目前没有响应，因此此列表可能不是最新。"
+    "coinsStale": "支付服务目前没有响应，因此此列表可能不是最新。",
+    "coinsTitle": "支持的支付方式",
+    "coinsOnShowcase": {
+      "acquiring": "支持的具体代币 — 展示于橱窗：列表来自支付服务商，并将自动保持实时更新。",
+      "declared": "支持的具体代币 — 展示于橱窗：由卖家指定，且支付在平台外部进行结算。"
+    }
   },
   "cabinetAds": {
     "title": "卡片横幅",

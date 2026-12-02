@@ -1,4 +1,5 @@
 import { CARD_ACTION } from "@/lib/company-card-ui";
+import { CardIcon } from "@/components/company-card/icons";
 
 /**
  * «Оплатить» в карточке магазина (слайс CP) — обычная ссылка без скрипта.
@@ -20,7 +21,7 @@ export function PayButton({ href, label }: { href: string; label: string }) {
       data-testid="pay-button"
       className={`${CARD_ACTION} border-accent text-accent`}
     >
-      <span aria-hidden>💳</span>
+      <CardIcon name="card" />
       {label}
     </a>
   );

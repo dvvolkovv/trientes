@@ -5,6 +5,7 @@ import type { Poi } from "@/lib/crypto-map";
 import type { StepTranslator } from "@/components/coin-detail/route-steps-panel";
 import { CHIP, PRIMARY, ROW_BTN } from "@/components/coin-detail/poi-sheet-ui";
 import { CardOffers } from "@/components/company-card/offers";
+import { CardPayments } from "@/components/company-card/panels";
 import { useCompanyCard } from "@/components/company-card/use-company-card";
 import { safeHttpUrl } from "@/lib/safe-url";
 import { poiIdToOsmKey } from "@/lib/osm-key";
@@ -44,6 +45,7 @@ export function PoiPaneShowcase({
   t: StepTranslator;
 }) {
   const tc = useTranslations("common");
+  const tcard = useTranslations("companyCard");
   const website = safeHttpUrl(poi.website);
   // Точка нашей компании отличается от точки зеркала BTC Map префиксом id —
   // его ставит `companyPointToPoi`, другого признака в фиде нет.
@@ -60,6 +62,19 @@ export function PoiPaneShowcase({
         ) : (
           <p className="text-[13px] text-muted">{t("showcaseEmpty")}</p>
         )}
+        {/* Монеты — здесь, а не на «Месте» (просьба владельца 2 декабря): витрина
+            это место, где названа цена. У магазина с подключённым приёмом платежей
+            список отдаёт служба оплаты, иначе это отметки самой точки. */}
+        {(card?.coinsFrom === "acquiring" ? card.coins : poi.acceptedCoins).length > 0 ? (
+          <CardPayments
+            coins={card?.coinsFrom === "acquiring" ? card.coins : poi.acceptedCoins}
+            payments={[]}
+            locale={locale}
+            from={card?.coinsFrom}
+            stale={card?.coinsStale ?? false}
+            heading={tcard("coinsTitle")}
+          />
+        ) : null}
         {poi.companyId ? (
           <a href={`/${locale}/companies/${poi.companyId}`} className={ROW_BTN}>
             <span aria-hidden>🏢</span>

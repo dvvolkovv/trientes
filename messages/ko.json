@@ -2644,7 +2644,8 @@
     "hoursFromCompany": "회사 영업시간 — 이 지점에는 거래 시간이 설정되어 있지 않습니다.",
     "requisitesAndContacts": "회사 정보 및 연락처",
     "pointsCount": "지점: {points} · 도시: {cities}",
-    "pointsFieldHint": "점을 탭하면 주소, 영업시간 및 지도 바로가기를 볼 수 있습니다. 네트워크가 확장되면 새 지점이 자동으로 여기 나타납니다."
+    "pointsFieldHint": "점을 탭하면 주소, 영업시간 및 지도 바로가기를 볼 수 있습니다. 네트워크가 확장되면 새 지점이 자동으로 여기 나타납니다.",
+    "whereTitle": "위치 안내"
   },
   "companiesDirectory": {
     "kicker": "디렉터리",
@@ -5027,6 +5028,7 @@
   "companyCard": {
     "paymentsTitle": "여기에서 결제 가능",
     "payment": {
+      "crypto": "암호화폐",
       "cash": "현금",
       "card": "은행 카드",
       "transfer": "계좌 이체"
@@ -5059,7 +5061,12 @@
     },
     "coinsFromAcquiring": "이 목록은 Trientes 결제 수납에서 가져온 것입니다: 여기에서 바로 이 코인들로 결제할 수 있습니다.",
     "coinsFromSeller": "판매자가 이 코인들을 명시했습니다. 결제는 플랫폼 밖에서 정산됩니다.",
-    "coinsStale": "결제 서비스가 현재 응답하지 않아 이 목록이 오래되었을 수 있습니다."
+    "coinsStale": "결제 서비스가 현재 응답하지 않아 이 목록이 오래되었을 수 있습니다.",
+    "coinsTitle": "결제 가능한 코인",
+    "coinsOnShowcase": {
+      "acquiring": "정확히 어떤 코인인지는 진열대에서 확인할 수 있습니다. 목록은 결제 서비스에서 제공되며 최신 상태로 유지됩니다.",
+      "declared": "정확히 어떤 코인인지는 진열대에서 확인할 수 있습니다. 판매자가 지정하며, 결제는 플랫폼 외부에서 정산됩니다."
+    }
   },
   "cabinetAds": {
     "title": "카드 배너",

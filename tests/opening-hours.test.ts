@@ -4,6 +4,7 @@ import {
   openStateAt,
   parseWeekHours,
   isEmptyWeek,
+  sameWeek,
   type WeekHours,
 } from "@/lib/opening-hours";
 
@@ -117,5 +118,42 @@ describe("разбор сохранённого расписания", () => {
     expect(parseWeekHours({ fri: { kind: "open", spans: [["10:00", "10:00"]] } })).toEqual({
       fri: { kind: "closed" },
     });
+  });
+});
+
+describe("sameWeek — одинаковы ли два расписания", () => {
+  const week: WeekHours = {
+    mon: { kind: "open", spans: [["08:00", "21:00"]] },
+    sat: { kind: "allday" },
+  };
+
+  it("то же расписание — одно и то же", () => {
+    expect(sameWeek({ ...week }, { ...week })).toBe(true);
+  });
+
+  it("пропущенный день равен закрытому: в базе он просто не записан", () => {
+    expect(sameWeek({ mon: { kind: "closed" } }, {})).toBe(true);
+  });
+
+  it("другие часы — другое расписание", () => {
+    expect(
+      sameWeek(
+        { mon: { kind: "open", spans: [["08:00", "21:00"]] } },
+        { mon: { kind: "open", spans: [["08:00", "22:00"]] } },
+      ),
+    ).toBe(false);
+  });
+
+  it("второй промежуток — другое расписание", () => {
+    expect(
+      sameWeek(
+        { mon: { kind: "open", spans: [["08:00", "12:00"]] } },
+        { mon: { kind: "open", spans: [["08:00", "12:00"], ["14:00", "18:00"]] } },
+      ),
+    ).toBe(false);
+  });
+
+  it("пустое расписание ни с чем не сравнивается: нечего показывать — нечего и прятать", () => {
+    expect(sameWeek(null, { ...week })).toBe(false);
   });
 });

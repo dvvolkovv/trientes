@@ -2644,7 +2644,8 @@
     "hoursFromCompany": "Bürozeiten des Unternehmens — Handelszeiten sind für diesen Standort nicht festgelegt.",
     "requisitesAndContacts": "Firmendaten und Kontakte",
     "pointsCount": "Standorte: {points} · Städte: {cities}",
-    "pointsFieldHint": "Tippe auf einen Punkt, um Adresse, Öffnungszeiten und den Weg zur Karte zu sehen. Neue Punkte erscheinen hier automatisch, wenn das Netzwerk wächst."
+    "pointsFieldHint": "Tippe auf einen Punkt, um Adresse, Öffnungszeiten und den Weg zur Karte zu sehen. Neue Punkte erscheinen hier automatisch, wenn das Netzwerk wächst.",
+    "whereTitle": "Wo wir sind"
   },
   "companiesDirectory": {
     "kicker": "Verzeichnis",
@@ -5027,6 +5028,7 @@
   "companyCard": {
     "paymentsTitle": "Hier akzeptiert",
     "payment": {
+      "crypto": "Krypto",
       "cash": "Bargeld",
       "card": "Bankkarte",
       "transfer": "Banküberweisung"
@@ -5059,7 +5061,12 @@
     },
     "coinsFromAcquiring": "Diese Liste stammt aus der Trientes-Zahlungsakzeptanz: Sie können hier direkt mit diesen Coins bezahlen.",
     "coinsFromSeller": "Der Verkäufer gibt diese Coins an. Die Zahlung erfolgt außerhalb der Plattform.",
-    "coinsStale": "Der Zahlungsdienst antwortet derzeit nicht, daher könnte diese Liste veraltet sein."
+    "coinsStale": "Der Zahlungsdienst antwortet derzeit nicht, daher könnte diese Liste veraltet sein.",
+    "coinsTitle": "Womit Sie bezahlen können",
+    "coinsOnShowcase": {
+      "acquiring": "Welche Coins genau — auf der Schauseite: Die Liste stammt vom Zahlungsdienstleister und hält sich selbst aktuell.",
+      "declared": "Welche Coins genau — auf der Schauseite: Der Verkäufer gibt diese an, und die Zahlung wird außerhalb der Plattform abgewickelt."
+    }
   },
   "cabinetAds": {
     "title": "Kartenbanner",

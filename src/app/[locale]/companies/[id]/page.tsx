@@ -8,17 +8,19 @@ import { readFollow } from "@/lib/promos/read";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { prisma } from "@/lib/prisma";
 import { NOT_DELETED } from "@/lib/soft-delete";
+import { sameWeek } from "@/lib/opening-hours";
 import { buildCompanyCard } from "@/lib/company-card/view";
 import { AdBanner } from "@/components/company-card/ad-banner";
 import { CardOpenBadge } from "@/components/company-card/open-badge";
 import {
   CardHoursPanel,
   CardIdentity,
-  CardPayments,
+  CardPayWays,
   CardPointBanner,
   CardRequisites,
   CardWeek,
 } from "@/components/company-card/panels";
+import { CardIcon } from "@/components/company-card/icons";
 import { serializeJsonLd } from "@/lib/json-ld";
 import { TranslatedBadge } from "@/components/coin-card/translated-badge";
 import { DocList } from "@/components/company-card/doc-list";
@@ -26,7 +28,7 @@ import { PayButton } from "@/components/company-card/pay-button";
 import { CompanyScreenSwitch } from "@/components/company-card/screen-switch";
 import { CompanyPointsField } from "@/components/company-card/points-field";
 import { companyScreenHref, companyScreens } from "@/lib/company-screens";
-import { CARD_ACTION, CARD_HEADING, CARD_PANEL } from "@/lib/company-card-ui";
+import { CARD_ACTION, CARD_ACTION_PRIMARY, CARD_HEADING, CARD_PANEL } from "@/lib/company-card-ui";
 
 export const dynamic = "force-dynamic";
 
@@ -146,92 +148,144 @@ export default async function PublicCompanyPage({
       {/* 1. Баннер: чистый кадр, управление под ним (слайс BY). */}
       {card.ads.length > 0 ? <AdBanner ads={card.ads} /> : null}
 
-      {/* 2. Сама компания: знак, имя, лицо, место, виды, рассказ и действия. */}
+      {/* 2. Опознание и оплата: кто это, открыто ли сейчас и чем тут платят —
+          первый экран телефона целиком (вариант «Свиток», 2 декабря). Описание
+          уехало в свой раздел ниже: до него человек долистывает, а до ответа
+          «могу ли я тут заплатить» — нет. */}
       <article className="overflow-hidden rounded-[22px] border border-hairline bg-card">
-        <div className="border-b border-hairline bg-card-alt/30">
-          <CardIdentity card={card} />
-          {card.description.text ? (
-            <div className="px-5 pb-6">
-              <p className="whitespace-pre-wrap text-sm md:text-base">{card.description.text}</p>
-              {card.description.translated ? (
-                <p className="mt-1">
-                  <TranslatedBadge originalHref={`/${locale}/companies/${id}?orig=1`} />
-                </p>
-              ) : null}
-            </div>
-          ) : null}
-        </div>
+        <CardIdentity card={card} />
+        {card.coins.length > 0 || card.payments.length > 0 ? (
+          <div className="px-5 pb-5">
+            <CardPayWays
+              coins={card.coins}
+              payments={card.payments}
+              showcaseHref={`/${locale}/companies/${card.id}/showcase#coins`}
+              from={card.coinsFrom}
+              stale={card.coinsStale}
+            />
+          </div>
+        ) : null}
 
-        {/* Действия: всё, что человек может сделать с этим предприятием, одним рядом.
-            Выключатель продавца сильнее кнопки: скрытый телефон кнопки «позвонить» не
-            даёт — иначе выключатель обходился бы набором номера из `tel:`. */}
-        <div className="grid gap-2 px-5 py-5 sm:grid-cols-2">
-          {/* «Оплатить» (слайс CP): видят все, и первой кнопкой — человек на витрине
-              пришёл купить. Деньги идут прямо на кошелёк владельца магазина. */}
+        {/* Действия: главное — во всю ширину, остальные в два столбца даже на
+            телефоне (пять кнопок друг под другом занимали экран). Выключатель
+            продавца сильнее кнопки: скрытый телефон кнопки «позвонить» не даёт. */}
+        <div className="space-y-2 border-t border-hairline px-5 py-5">
+          {/* «Оплатить» (слайс CP): деньги идут прямо на кошелёк владельца магазина. */}
           {card.pay ? <PayButton href={card.pay.href} label={tp("payButton")} /> : null}
-          <MessageStoreButton
-            companyId={card.id}
-            locale={locale}
-            signedIn={viewerId !== null}
-            threadId={ownThread?.id ?? null}
-            isMember={viewerMembership !== null}
-          />
-          {telHref ? (
-            <a href={telHref} className={CARD_ACTION}>
-              <span aria-hidden>📞</span>
-              {t("call")}
-            </a>
-          ) : null}
-          {/* «Открыть витрину» (ТЗ § 9): витрина — отдельная страница, а не
-              якорь на этой же. Кнопка стоит всегда: витрина это ещё и акции с
-              кэшбэком, и «пока ничего не продаётся» — честный ответ, а не
-              причина спрятать дверь. */}
-          <Link href={`/${locale}/companies/${card.id}/showcase`} className={CARD_ACTION}>
-            <span aria-hidden>🛍</span>
+          {/* «Открыть витрину» (ТЗ § 9) — главное действие карточки: витрина это
+              отдельная страница, и именно там товары, цены, акции и монеты. */}
+          <Link href={`/${locale}/companies/${card.id}/showcase`} className={CARD_ACTION_PRIMARY}>
+            <CardIcon name="bag" />
             {t("showcaseAction")}
           </Link>
-          {card.mapPointId ? (
-            <Link href={`/${locale}/crypto-map?point=${card.mapPointId}`} className={CARD_ACTION}>
-              <span aria-hidden>📍</span>
-              {t("openOnMap")}
-            </Link>
-          ) : null}
-          {card.requisites.website ? (
-            <a
-              href={card.requisites.website}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              className={CARD_ACTION}
-            >
-              <span aria-hidden>🔗</span>
-              {t("website")}
-            </a>
-          ) : null}
-          <FollowButton
-            companyId={card.id}
-            locale={locale}
-            following={follow !== null}
-            signedIn={viewerId !== null}
-          />
+          <div className="grid grid-cols-2 gap-2">
+            <MessageStoreButton
+              companyId={card.id}
+              locale={locale}
+              signedIn={viewerId !== null}
+              threadId={ownThread?.id ?? null}
+              isMember={viewerMembership !== null}
+              primary={false}
+            />
+            {card.mapPointId ? (
+              <Link href={`/${locale}/crypto-map?point=${card.mapPointId}`} className={CARD_ACTION}>
+                <CardIcon name="pin" />
+                {t("openOnMap")}
+              </Link>
+            ) : null}
+            {telHref ? (
+              <a href={telHref} className={CARD_ACTION}>
+                <CardIcon name="phone" />
+                {t("call")}
+              </a>
+            ) : null}
+            {card.requisites.website ? (
+              <a
+                href={card.requisites.website}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                className={CARD_ACTION}
+              >
+                <CardIcon name="globe" />
+                {t("website")}
+              </a>
+            ) : null}
+            <FollowButton
+              companyId={card.id}
+              locale={locale}
+              following={follow !== null}
+              signedIn={viewerId !== null}
+            />
+          </div>
         </div>
       </article>
 
-      {/* 3. Чем платят — сразу под баннером и описанием (ТЗ § 9): человек
-          решает «могу ли я тут заплатить» прежде, чем читать реквизиты. */}
-      <CardPayments
-        coins={card.coins}
-        payments={card.payments}
-        locale={locale}
-        from={card.coinsFrom}
-        stale={card.coinsStale}
-      />
+      {/* 3. О компании — рассказ продавца о себе, отдельным разделом. */}
+      {card.description.text ? (
+        <section className={CARD_PANEL}>
+          <h2 className={CARD_HEADING}>{t("aboutTitle")}</h2>
+          <p className="whitespace-pre-wrap text-sm md:text-base">{card.description.text}</p>
+          {card.description.translated ? (
+            <p className="mt-1">
+              <TranslatedBadge originalHref={`/${locale}/companies/${id}?orig=1`} />
+            </p>
+          ) : null}
+        </section>
+      ) : null}
 
-      {/* 4. Реквизиты и контакты — одним баннером (решение владельца); у блока
-          своё «Поделиться» и карточка контакта файлом (ТЗ § 5). */}
-      <CardRequisites card={card} shareUrl={shareUrl} />
+      {/* 4. Где мы: адрес, точки баннерами и поле сети шариками по миру (ТЗ § 7).
+          Адрес стоит **только здесь** — из реквизитов он убран: это один факт, и
+          два места для него читаются как две разные правды. */}
+      {card.points.length > 0 || card.requisites.address ? (
+        <section className={CARD_PANEL}>
+          <div className="mb-3 flex items-start justify-between gap-3">
+            <h2 className={`${CARD_HEADING} mb-0`}>{t("whereTitle")}</h2>
+            {card.points.length > 0 ? (
+              <span className="text-[12px] text-muted">
+                {t("pointsCount", {
+                  points: card.points.length,
+                  cities: new Set(card.points.map((p) => p.city ?? p.id)).size,
+                })}
+              </span>
+            ) : null}
+          </div>
+          {card.requisites.address ? (
+            <div className="mb-3 flex items-start gap-2.5 text-sm">
+              <span className="mt-0.5 shrink-0 text-muted">
+                <CardIcon name="pin" />
+              </span>
+              {/* Адрес без второй ссылки «на карте»: кадр точки под ним сам ведёт
+                  в навигатор, и три одинаковые двери на одной странице — шум. */}
+              <span className="flex-1">{card.requisites.address}</span>
+            </div>
+          ) : null}
+          {card.points.length > 0 ? (
+            <div className="space-y-3">
+              {card.points.map((p) => {
+                // Своя неделя точки показывается, только если она **отличается** от
+                // часов предприятия. У Sangita обе недели совпадают слово в слово, и
+                // на живой странице расписание стояло дважды, а «открыто сейчас» —
+                // трижды (жалоба владельца 2 декабря).
+                const own = Boolean(p.hours && !p.hours.inherited && !sameWeek(p.hours.week, card.hours?.week));
+                return (
+                  <div key={p.id} className="space-y-2">
+                    <CardPointBanner point={p} locale={locale} showState={own} />
+                    {own && p.hours ? (
+                      <div className="rounded-[14px] border border-hairline bg-bg-tint px-3 py-2.5">
+                        <CardWeek hours={p.hours} />
+                      </div>
+                    ) : null}
+                  </div>
+                );
+              })}
+              <CompanyPointsField points={card.points} locale={locale} title={null} />
+            </div>
+          ) : null}
+        </section>
+      ) : null}
 
-      {/* 5. Часы: состояние на одной строке с заголовком, закрыто красным;
-          рядом «Добавить в календарь» (ТЗ § 6). */}
+      {/* 5. Часы работы: неделя и «Добавить в календарь» (ТЗ § 6). Состояние
+          «открыто сейчас» здесь не повторяется — оно в шапке. */}
       {card.hours ? (
         <CardHoursPanel
           hours={card.hours}
@@ -240,34 +294,18 @@ export default async function PublicCompanyPage({
         />
       ) : null}
 
-      {/* 6. Точки приёма: поле сети шариками по миру (ТЗ § 7), под ним сами
-          точки баннерами — нажатие ведёт в навигатор на саму точку. */}
-      {card.points.length > 0 ? (
-        <section className="space-y-3">
-          <CompanyPointsField points={card.points} locale={locale} title={t("placesTitle")} />
-          {card.points.map((p) => (
-            <div key={p.id} className="space-y-2">
-              <CardPointBanner point={p} locale={locale} />
-              {/* Своя неделя точки — только если она **своя**: часы предприятия уже
-                  стоят выше, и вторая такая же таблица была бы тем самым «два раза
-                  показывает одно и то же», на которое жаловался владелец. */}
-              {p.hours && !p.hours.inherited ? (
-                <div className={CARD_PANEL}>
-                  <CardWeek hours={p.hours} />
-                </div>
-              ) : null}
-            </div>
-          ))}
-        </section>
-      ) : null}
+      {/* 6. Реквизиты и контакты — одним баннером (решение владельца BY), но без
+          адреса: он стоит в «Где мы». У блока своё «Поделиться» и карточка
+          контакта файлом (ТЗ § 5). */}
+      <CardRequisites card={card} hideAddress shareUrl={shareUrl} />
 
       {/* Публичные документы (слайсы BU и BV): политика возврата полностью,
           гарантия, лицензия. Это бумаги для покупателя, а не для проверяющего;
           разметка общая с бумагами объявления (слайс CB). */}
       <DocList docs={card.documents} heading={t("documentsTitle")} />
 
-      {/* Товары, акции и кэшбэк переехали на страницу «Витрина» (ТЗ § 10): три
-          экрана предприятия, и карточка не повторяет витрину — она в неё ведёт. */}
+      {/* Товары, акции, кэшбэк и сами монеты живут на странице «Витрина» (ТЗ § 10
+          и просьба 2 декабря): карточка витрину не повторяет — она в неё ведёт. */}
 
       {card.onlinePoints.length > 0 ? (
         <section className={CARD_PANEL}>

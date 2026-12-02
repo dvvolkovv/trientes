@@ -221,6 +221,25 @@ export function openStateAt(
 }
 
 /** Строка промежутка для показа: «09:00 — 18:00». */
+/**
+ * Одинаковы ли две недели. Нужно карточке предприятия: точка часто повторяет
+ * расписание предприятия слово в слово, и тогда вторая такая же таблица под
+ * кадром точки — это «два раза одно и то же» (жалоба владельца 2 декабря).
+ * Сравнение по дням и промежуткам, а не по строке JSON: порядок ключей у
+ * объекта из базы свой, и `JSON.stringify` уже однажды подводил (слайс BB).
+ */
+export function sameWeek(a: WeekHours | null | undefined, b: WeekHours | null | undefined): boolean {
+  if (!a || !b) return false;
+  return WEEK_DAYS.every((day) => {
+    const x = a[day] ?? { kind: "closed" as const };
+    const y = b[day] ?? { kind: "closed" as const };
+    if (x.kind !== y.kind) return false;
+    if (x.kind !== "open" || y.kind !== "open") return true;
+    if (x.spans.length !== y.spans.length) return false;
+    return x.spans.every((s, i) => s[0] === y.spans[i][0] && s[1] === y.spans[i][1]);
+  });
+}
+
 export function formatSpan(span: HourSpan): string {
   return `${span[0]} — ${span[1]}`;
 }

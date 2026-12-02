@@ -9,62 +9,134 @@ import { logoBoxClass, logoImageClass } from "@/lib/company-logo";
 import { merchantCategory } from "@/lib/merchant-categories";
 import { industry as industryOf } from "@/lib/industries";
 import { paymentMethod } from "@/lib/payment-methods";
+import { CardIcon, type CardIconName } from "@/components/company-card/icons";
 import { HoursCalendarButton, ShareIconButton, ShareRow } from "@/components/company-card/share-actions";
 import type { CardHours, CardPoint, CompanyCardView } from "@/lib/company-card/view";
 import type { AcceptedCoin } from "@/lib/crypto-map";
 
-/** Шапка: знак, имя, лицо, место, виды — колонкой по центру (просьба владельца 22.11). */
+/**
+ * Шапка опознания: знак, род занятий, имя, состояние и место — одной строкой слева
+ * (вариант «Свиток», согласован владельцем 2 декабря по прототипу).
+ *
+ * Прежде это была колонка по центру с логотипом 80 px, юридическим лицом, городом и
+ * тремя чипами с эмодзи — на телефоне она занимала экран целиком, и до того, ради чего
+ * карточку открыли, приходилось листать. Каждый факт теперь стоит ровно один раз:
+ * юридическое лицо — в реквизитах, адрес — в разделе «Где мы», состояние «открыто» —
+ * только здесь, род занятий — только кикером.
+ */
 export function CardIdentity({ card, compact = false }: { card: CompanyCardView; compact?: boolean }) {
   const tb = useTranslations("business");
   const t = useTranslations("companyPublic");
   const category = merchantCategory(card.categoryKey);
   const industry = industryOf(card.industryKey);
+  // Род занятий одной строкой: вид заведения, отрасль и своё название отрасли —
+  // это ответ на один вопрос «чем тут занимаются», и три чипа под именем его дробили.
+  const kicker = [
+    category ? tb(`category.${category.key}`) : null,
+    industry ? tb(`industryKind.${industry.key}`) : null,
+    card.industryCustom,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  const place = [card.city, card.country].filter(Boolean).join(", ");
   return (
-    <div className={`flex flex-col items-center gap-2 text-center ${compact ? "" : "px-5 pt-8 pb-5"}`}>
-      <div className={`${logoBoxClass(card.logoShape)} ${compact ? "h-14 w-14" : "h-20 w-20"} shrink-0`}>
+    <div className={`flex items-start gap-3.5 ${compact ? "" : "px-5 pt-5 pb-4"}`}>
+      <div className={`${logoBoxClass(card.logoShape)} ${compact ? "h-12 w-12" : "h-14 w-14 md:h-16 md:w-16"} shrink-0`}>
         {card.logoUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={card.logoUrl} alt="" className={logoImageClass(card.logoFit)} />
         ) : (
-          <span className="text-2xl" aria-hidden>🏢</span>
+          <span className="text-xl" aria-hidden>🏢</span>
         )}
       </div>
-      <h1 className={`mt-1 font-bold leading-tight tracking-[-0.02em] ${compact ? "text-[20px]" : "text-[26px] md:text-[32px]"}`}>
-        {card.displayName}
-      </h1>
-      {card.verified ? (
-        <span className="inline-flex items-center gap-1 rounded-full bg-green-500/15 px-2.5 py-1 text-[12px] font-medium text-green-500">
-          ✓ {t("verified")}
-        </span>
-      ) : null}
-      {card.legalName ? <p className="text-sm text-muted">{card.legalName}</p> : null}
-      {card.city || card.country ? (
-        <p className="text-sm text-muted">{[card.city, card.country].filter(Boolean).join(", ")}</p>
-      ) : null}
-      <div className="mt-1 flex flex-wrap items-center justify-center gap-2 text-[12px]">
-        {category ? (
-          <span className="inline-flex items-center gap-1 rounded-full border border-hairline bg-bg-tint px-2 py-0.5">
-            <span aria-hidden>{category.emoji}</span>
-            {tb(`category.${category.key}`)}
-          </span>
+      <div className="min-w-0 flex-1">
+        {kicker ? (
+          <div className="text-[10.5px] uppercase leading-snug tracking-[0.16em] text-muted">{kicker}</div>
         ) : null}
-        {industry ? (
-          <span className="inline-flex items-center gap-1 rounded-full border border-hairline bg-bg-tint px-2 py-0.5">
-            <span aria-hidden>{industry.emoji}</span>
-            {tb(`industryKind.${industry.key}`)}
-          </span>
-        ) : null}
-        {card.industryCustom ? (
-          <span className="inline-flex items-center rounded-full border border-hairline bg-bg-tint px-2 py-0.5">
-            {card.industryCustom}
-          </span>
-        ) : null}
-        {card.mode !== "none" ? (
-          <span className="inline-flex items-center rounded-full border border-hairline bg-bg-tint px-2 py-0.5">
-            {t(`mode.${card.mode}`)}
-          </span>
-        ) : null}
+        <h1
+          className={`mt-1 font-bold leading-tight tracking-[-0.02em] ${
+            compact ? "text-[20px]" : "text-[23px] md:text-[30px]"
+          }`}
+        >
+          {card.displayName}
+        </h1>
+        <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+          {/* Состояние — только здесь. В разделе часов его больше нет: один факт
+              стоит один раз (просьба владельца 2 декабря). */}
+          {card.hours ? <CardOpenBadge state={card.hours.state} /> : null}
+          {place ? <span className="text-[12.5px] text-muted">{place}</span> : null}
+          {card.verified ? (
+            <span className="inline-flex items-center gap-1 rounded-full bg-green-500/15 px-2 py-0.5 text-[11.5px] font-medium text-green-500">
+              ✓ {t("verified")}
+            </span>
+          ) : null}
+        </div>
       </div>
+    </div>
+  );
+}
+
+/**
+ * Способы оплаты — три знака, и это всё, что видно в карточке (просьба владельца
+ * 2 декабря): «здесь принимают» с россыпью из одиннадцати монет занимало пол-экрана
+ * и отвечало не на тот вопрос. Человеку в карточке нужно знать, **чем вообще** тут
+ * платят; какой именно монетой — вопрос места, где платят, то есть витрины и
+ * карточки товара. Сами монеты никуда не делись: они на витрине, и ссылка туда —
+ * сама плитка «криптовалюта».
+ */
+export function CardPayWays({
+  coins,
+  payments,
+  showcaseHref,
+  from,
+  stale = false,
+}: {
+  coins: AcceptedCoin[];
+  payments: string[];
+  /** Куда ведёт плитка «криптовалюта». Пусто — плитка не ссылка (навигатор). */
+  showcaseHref?: string;
+  from?: "acquiring" | "declared";
+  stale?: boolean;
+}) {
+  const t = useTranslations("companyCard");
+  const hasCrypto = coins.length > 0;
+  const ways: { key: string; icon: CardIconName; label: string; href?: string }[] = [];
+  if (hasCrypto) {
+    ways.push({ key: "crypto", icon: "crypto", label: t("payment.crypto"), href: showcaseHref });
+  }
+  for (const key of payments) {
+    const m = paymentMethod(key);
+    if (!m) continue;
+    ways.push({ key: m.key, icon: m.key as CardIconName, label: t(`payment.${m.key}`) });
+  }
+  if (ways.length === 0) return null;
+  const tile =
+    "flex min-h-[74px] flex-col items-center justify-center gap-1.5 rounded-[16px] border border-hairline bg-card-alt px-2 py-3 text-center text-[12px] font-semibold leading-tight";
+  return (
+    <div>
+      {/* Три способа идут в ряд, четыре — квадратом: 3 + 1 читается как
+          «последний лишний». */}
+      <div className={`grid gap-2 ${ways.length === 4 ? "grid-cols-2" : "grid-cols-3"}`}>
+        {ways.map((w) =>
+          w.href ? (
+            <Link key={w.key} href={w.href} className={`${tile} transition-colors hover:border-accent/60`}>
+              <CardIcon name={w.icon} className="h-[22px] w-[22px] text-muted-strong" />
+              {w.label}
+            </Link>
+          ) : (
+            <div key={w.key} className={tile}>
+              <CardIcon name={w.icon} className="h-[22px] w-[22px] text-muted-strong" />
+              {w.label}
+            </div>
+          ),
+        )}
+      </div>
+      {hasCrypto ? (
+        <p className="mt-2.5 text-[12px] leading-snug text-muted">
+          {from === "acquiring" ? t("coinsOnShowcase.acquiring") : t("coinsOnShowcase.declared")}
+          {from === "acquiring" && stale ? ` ${t("coinsStale")}` : ""}
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -233,16 +305,20 @@ export function CardWeek({ hours }: { hours: CardHours }) {
 }
 
 /**
- * Часы: заголовок слева, состояние **на той же строке справа** — так просил владелец,
- * и так его видно, не читая таблицы.
+ * Часы: таблица недели и «добавить в календарь». Состояния «открыто сейчас» здесь
+ * **нет** — оно стоит в шапке карточки (просьба владельца 2 декабря: один факт
+ * показывается один раз). В навигаторе, где шапки предприятия нет, состояние
+ * просится отдельно — `showState`.
  */
 export function CardHoursPanel({
   hours,
   hint,
   calendar,
+  showState = false,
 }: {
   hours: CardHours;
   hint?: string;
+  showState?: boolean;
   /**
    * Данные для «Добавить в календарь» (ТЗ § 6). Пусто — кнопки нет: в
    * навигаторе человек смотрит на часы одной точки с телефона в дороге, а
@@ -255,7 +331,7 @@ export function CardHoursPanel({
     <section className={CARD_PANEL}>
       <div className="mb-3 flex items-center justify-between gap-3">
         <h2 className={`${CARD_HEADING} mb-0 whitespace-nowrap`}>{t("officeHoursTitle")}</h2>
-        <CardOpenBadge state={hours.state} />
+        {showState ? <CardOpenBadge state={hours.state} /> : null}
       </div>
       <CardWeek hours={hours} />
       {hint ? <p className="mt-2 text-[12px] text-muted">{hint}</p> : null}
@@ -277,7 +353,19 @@ export function CardHoursPanel({
  * Прежде это была строка с фотографией 80×80 («маленький кубик», жалоба владельца):
  * место, куда человек поедет, не может быть мельче логотипа.
  */
-export function CardPointBanner({ point, locale }: { point: CardPoint; locale: string }) {
+export function CardPointBanner({
+  point,
+  locale,
+  showState = true,
+}: {
+  point: CardPoint;
+  locale: string;
+  /**
+   * Состояние «открыто сейчас» на кадре. Карточка предприятия гасит его, когда
+   * расписание точки совпадает с расписанием предприятия: оно уже стоит в шапке.
+   */
+  showState?: boolean;
+}) {
   const t = useTranslations("companyPublic");
   const tb = useTranslations("business");
   const category = merchantCategory(point.categoryKey);
@@ -292,7 +380,12 @@ export function CardPointBanner({ point, locale }: { point: CardPoint; locale: s
         </div>
       )}
       <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/35 to-black/85" />
-      {point.hours ? <div className="absolute left-3 top-3"><CardOpenBadge state={point.hours.state} /></div> : null}
+      {/* Состояние — только у точки со **своим** расписанием: унаследованное от
+          предприятия уже стоит в шапке карточки, и второй такой же значок читался
+          бы как другой факт (просьба владельца 2 декабря). */}
+      {point.hours && showState ? (
+        <div className="absolute left-3 top-3"><CardOpenBadge state={point.hours.state} /></div>
+      ) : null}
       <div className="absolute inset-x-3 bottom-3 flex items-end gap-3">
         <div className="min-w-0 flex-1">
           <div className="truncate text-[17px] font-bold text-white">{point.name}</div>
@@ -302,7 +395,8 @@ export function CardPointBanner({ point, locale }: { point: CardPoint; locale: s
         </div>
         {point.mappable ? (
           <span className="flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-white px-3 text-[12px] font-bold text-black">
-            📍 {t("openOnMap")} →
+            <CardIcon name="pin" className="h-[15px] w-[15px]" />
+            {t("openOnMap")}
           </span>
         ) : null}
       </div>
@@ -333,10 +427,13 @@ export function CardPayments({
   locale,
   from,
   stale = false,
+  heading,
 }: {
   coins: AcceptedCoin[];
   payments: string[];
   locale: string;
+  /** Свой заголовок раздела. Пусто — прежний «здесь принимают». */
+  heading?: string;
   /** Пусто — подписи нет: в фиде точки источник списка неизвестен. */
   from?: "acquiring" | "declared";
   stale?: boolean;
@@ -345,7 +442,7 @@ export function CardPayments({
   if (coins.length === 0 && payments.length === 0) return null;
   return (
     <section className={CARD_PANEL}>
-      <h2 className={CARD_HEADING}>{t("paymentsTitle")}</h2>
+      <h2 className={CARD_HEADING}>{heading ?? t("paymentsTitle")}</h2>
       <div className="flex flex-wrap gap-2">
         {coins.map((c) => {
           // Знака нет — остаётся один тикер, а не кружок с двумя первыми

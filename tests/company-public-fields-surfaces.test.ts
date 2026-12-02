@@ -19,6 +19,9 @@ import { PUBLIC_FIELD_KEYS, type PublicFieldKey } from "@/lib/company-public-fie
 const SHOWCASE = [
   readFileSync("src/lib/company-card/view.ts", "utf8"),
   readFileSync("src/app/[locale]/companies/[id]/page.tsx", "utf8"),
+  // С 2 декабря монеты рисует страница «Витрина», а карточка ведёт в неё
+  // плиткой «криптовалюта»: поверхность витрины — обе страницы разом.
+  readFileSync("src/app/[locale]/companies/[id]/showcase/page.tsx", "utf8"),
 ].join("\n");
 const FEED = [
   readFileSync("src/lib/company-points.ts", "utf8"),

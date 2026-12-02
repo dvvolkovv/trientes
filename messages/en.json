@@ -2644,7 +2644,8 @@
     "hoursFromCompany": "Company office hours — trading hours are not set for this point.",
     "requisitesAndContacts": "Company details and contacts",
     "pointsCount": "Locations: {points} · cities: {cities}",
-    "pointsFieldHint": "Tap a dot for its address, hours and a way to the map. New points appear here on their own as the network grows."
+    "pointsFieldHint": "Tap a dot for its address, hours and a way to the map. New points appear here on their own as the network grows.",
+    "whereTitle": "Where we are"
   },
   "companiesDirectory": {
     "kicker": "Directory",
@@ -5027,6 +5028,7 @@
   "companyCard": {
     "paymentsTitle": "Accepted here",
     "payment": {
+      "crypto": "Crypto",
       "cash": "Cash",
       "card": "Bank card",
       "transfer": "Bank transfer"
@@ -5059,7 +5061,12 @@
     },
     "coinsFromAcquiring": "This list comes from Trientes payment acceptance: you can pay with these coins right here.",
     "coinsFromSeller": "The seller states these coins. Payment is settled outside the platform.",
-    "coinsStale": "The payment service is not answering right now, so this list may be out of date."
+    "coinsStale": "The payment service is not answering right now, so this list may be out of date.",
+    "coinsTitle": "What you can pay with",
+    "coinsOnShowcase": {
+      "acquiring": "Which coins exactly — on the showcase: the list comes from the payment service and keeps itself current.",
+      "declared": "Which coins exactly — on the showcase: the seller states them, and payment is settled outside the platform."
+    }
   },
   "cabinetAds": {
     "title": "Card banner",

@@ -27,12 +27,12 @@ export const CARD_HEADING = "mb-3 text-[11px] uppercase tracking-[0.18em] text-m
  * полотне `card`, и без своей заливки она читалась бы просто рамкой.
  */
 export const CARD_ACTION =
-  "flex h-12 w-full items-center justify-center gap-2 rounded-[14px] border border-hairline bg-card-alt px-3 text-[13px] font-semibold text-foreground transition-colors hover:border-accent/60";
+  "flex min-h-12 w-full items-center justify-center gap-2 rounded-[14px] border border-hairline bg-card-alt px-3 py-2 text-center text-[13px] font-semibold leading-tight text-foreground transition-colors hover:border-accent/60";
 
 /** Главное действие карточки — переписка с магазином. */
 export const CARD_ACTION_PRIMARY =
-  "flex h-12 w-full items-center justify-center gap-2 rounded-[14px] bg-accent px-3 text-[13px] font-semibold text-accent-foreground transition-opacity hover:opacity-90 disabled:opacity-40";
+  "flex min-h-12 w-full items-center justify-center gap-2 rounded-[14px] bg-accent px-3 py-2 text-center text-[13px] font-semibold leading-tight text-accent-foreground transition-opacity hover:opacity-90 disabled:opacity-40";
 
 /** Нажатое состояние действия-переключателя («вы следите»). */
 export const CARD_ACTION_ON =
-  "flex h-12 w-full items-center justify-center gap-2 rounded-[14px] border border-accent bg-accent/10 px-3 text-[13px] font-semibold text-foreground transition-colors disabled:opacity-40";
+  "flex min-h-12 w-full items-center justify-center gap-2 rounded-[14px] border border-accent bg-accent/10 px-3 py-2 text-center text-[13px] font-semibold leading-tight text-foreground transition-colors disabled:opacity-40";

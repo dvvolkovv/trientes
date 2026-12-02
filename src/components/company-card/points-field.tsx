@@ -7,6 +7,7 @@ import { CARD_HEADING, CARD_PANEL } from "@/lib/company-card-ui";
 import { CardOpenBadge } from "@/components/company-card/open-badge";
 import { layoutPointsField, type FieldPoint } from "@/lib/points-field";
 import { merchantCategory } from "@/lib/merchant-categories";
+import { CardIcon } from "@/components/company-card/icons";
 import type { CardPoint } from "@/lib/company-card/view";
 
 /**
@@ -29,7 +30,12 @@ export function CompanyPointsField({
 }: {
   points: CardPoint[];
   locale: string;
-  title: string;
+  /**
+   * Заголовок поля. `null` — поле встроено в чужой раздел («Где мы» на витрине
+   * предприятия): своего заголовка и своей рамки у него тогда нет, иначе на
+   * экране панель внутри панели и счётчик точек дважды.
+   */
+  title: string | null;
 }) {
   const t = useTranslations("companyPublic");
   const tb = useTranslations("business");
@@ -51,13 +57,15 @@ export function CompanyPointsField({
   const openCategory = merchantCategory(open?.categoryKey ?? null);
 
   return (
-    <section className={CARD_PANEL}>
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <h2 className={`${CARD_HEADING} mb-0`}>{title}</h2>
-        <span className="rounded-full border border-hairline bg-bg-tint px-2.5 py-1 text-[11.5px] text-muted">
-          {t("pointsCount", { points: mappable.length, cities: cities.size })}
-        </span>
-      </div>
+    <section className={title === null ? "" : CARD_PANEL}>
+      {title === null ? null : (
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <h2 className={`${CARD_HEADING} mb-0`}>{title}</h2>
+          <span className="rounded-full border border-hairline bg-bg-tint px-2.5 py-1 text-[11.5px] text-muted">
+            {t("pointsCount", { points: mappable.length, cities: cities.size })}
+          </span>
+        </div>
+      )}
 
       <div className="relative overflow-hidden rounded-[18px] border border-hairline bg-[#121118]">
         <svg viewBox="0 0 100 50" className="block w-full" aria-hidden role="presentation">
@@ -127,7 +135,7 @@ export function CompanyPointsField({
             href={`/${locale}/crypto-map?point=${open.id}`}
             className="mt-3 flex h-11 items-center justify-center gap-2 rounded-[14px] border border-hairline bg-card px-3 text-[12.5px] font-semibold transition-colors hover:border-accent/60"
           >
-            <span aria-hidden>📍</span>
+            <CardIcon name="pin" />
             {t("openOnMap")}
           </Link>
         </div>

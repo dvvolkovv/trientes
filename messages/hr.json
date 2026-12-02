@@ -2644,7 +2644,8 @@
     "hoursFromCompany": "Radno vrijeme tvrtke — radno vrijeme ove lokacije nije postavljeno.",
     "requisitesAndContacts": "Podaci o tvrtki i kontakti",
     "pointsCount": "Lokacije: {points} · gradovi: {cities}",
-    "pointsFieldHint": "Dodirnite točku za adresu, radno vrijeme i put do karte. Nove lokacije se ovdje pojavljuju same kako mreža raste."
+    "pointsFieldHint": "Dodirnite točku za adresu, radno vrijeme i put do karte. Nove lokacije se ovdje pojavljuju same kako mreža raste.",
+    "whereTitle": "Gdje se nalazimo"
   },
   "companiesDirectory": {
     "kicker": "Imenik",
@@ -5027,6 +5028,7 @@
   "companyCard": {
     "paymentsTitle": "Prihvaćamo",
     "payment": {
+      "crypto": "Kripto",
       "cash": "Gotovina",
       "card": "Bankovna kartica",
       "transfer": "Bankovni prijenos"
@@ -5059,7 +5061,12 @@
     },
     "coinsFromAcquiring": "Ovaj popis dolazi iz usluge prihvata plaćanja Trientes: možete platiti ovim kovanicama izravno ovdje.",
     "coinsFromSeller": "Prodavatelj navodi ove kovanice. Plaćanje se podmiruje izvan platforme.",
-    "coinsStale": "Usluga plaćanja trenutačno ne odgovara, stoga ovaj popis može biti zastario."
+    "coinsStale": "Usluga plaćanja trenutačno ne odgovara, stoga ovaj popis može biti zastario.",
+    "coinsTitle": "Čime možete platiti",
+    "coinsOnShowcase": {
+      "acquiring": "Koje točno kovanice — u izlogu: popis dolazi od platne usluge i automatski se ažurira.",
+      "declared": "Koje točno kovanice — u izlogu: prodavatelj ih navodi, a plaćanje se obračunava izvan platforme."
+    }
   },
   "cabinetAds": {
     "title": "Baner na kartici",

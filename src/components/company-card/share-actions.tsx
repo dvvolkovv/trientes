@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { CardIcon } from "@/components/company-card/icons";
 import { useTranslations } from "next-intl";
 import { shareFileName, shareText, vcardText, type ShareBlock } from "@/lib/share/contact-card";
 import { hoursIcs } from "@/lib/share/hours-ics";
@@ -21,7 +22,7 @@ import type { CardHours } from "@/lib/company-card/view";
  */
 
 const BTN =
-  "inline-flex h-11 items-center justify-center gap-2 rounded-[14px] border border-hairline bg-card-alt px-3.5 text-[12.5px] font-semibold text-foreground transition-colors hover:border-accent/60";
+  "inline-flex h-11 w-full items-center justify-center gap-2 rounded-[14px] border border-hairline bg-card-alt px-3.5 text-[12.5px] font-semibold text-foreground transition-colors hover:border-accent/60";
 
 function download(name: string, mime: string, body: string) {
   const url = URL.createObjectURL(new Blob([body], { type: mime }));
@@ -71,7 +72,7 @@ export function ShareIconButton({ block, label }: { block: ShareBlock; label: st
       }}
       className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-hairline bg-card-alt text-[15px] transition-colors hover:border-accent/60"
     >
-      <span aria-hidden>{state === "copied" ? "✓" : state === "failed" ? "⚠" : "⤴"}</span>
+      {state === "copied" ? <span aria-hidden>✓</span> : state === "failed" ? <span aria-hidden>⚠</span> : <CardIcon name="share" />}
     </button>
   );
 }
@@ -95,7 +96,7 @@ export function ShareRow({
   const [copied, setCopied] = useState(false);
   const [saved, setSaved] = useState(false);
   return (
-    <div className="mt-4 flex flex-wrap gap-2">
+    <div className="mt-4 grid grid-cols-2 gap-2">
       <button
         type="button"
         className={BTN}
@@ -108,7 +109,7 @@ export function ShareRow({
           });
         }}
       >
-        <span aria-hidden>⤴</span>
+        <CardIcon name="share" />
         {t("share")}
       </button>
       <button
@@ -124,20 +125,20 @@ export function ShareRow({
           }
         }}
       >
-        <span aria-hidden>{copied ? "✓" : "📋"}</span>
+        {copied ? <span aria-hidden>✓</span> : <CardIcon name="copy" />}
         {copied ? t("copied") : t("copy")}
       </button>
       {vcard ? (
         <button
           type="button"
-          className={BTN}
+          className={`${BTN} col-span-2`}
           onClick={() => {
             download(shareFileName(fileBase, "vcf"), "text/vcard;charset=utf-8", vcardText(vcard));
             setSaved(true);
             setTimeout(() => setSaved(false), 2500);
           }}
         >
-          <span aria-hidden>{saved ? "✓" : "👤"}</span>
+          {saved ? <span aria-hidden>✓</span> : <CardIcon name="user" />}
           {t("vcard")}
         </button>
       ) : null}
@@ -194,7 +195,7 @@ export function HoursCalendarButton({
         setTimeout(() => setSaved(false), 2500);
       }}
     >
-      <span aria-hidden>{saved ? "✓" : "📅"}</span>
+      {saved ? <span aria-hidden>✓</span> : <CardIcon name="cal" />}
       {saved ? t("calendarSaved") : t("calendar")}
     </button>
   );

@@ -2644,7 +2644,8 @@
     "hoursFromCompany": "Horario de oficina de la empresa — el horario de atención no está configurado para este punto",
     "requisitesAndContacts": "Detalles de la empresa y contactos",
     "pointsCount": "Ubicaciones: {points} · ciudades: {cities}",
-    "pointsFieldHint": "Toca un punto para ver su dirección, horario y una ruta en el mapa. Los nuevos puntos aparecen aquí por sí solos a medida que la red crece"
+    "pointsFieldHint": "Toca un punto para ver su dirección, horario y una ruta en el mapa. Los nuevos puntos aparecen aquí por sí solos a medida que la red crece",
+    "whereTitle": "Dónde estamos"
   },
   "companiesDirectory": {
     "kicker": "Directorio",
@@ -5027,6 +5028,7 @@
   "companyCard": {
     "paymentsTitle": "Se acepta aquí",
     "payment": {
+      "crypto": "Cripto",
       "cash": "Efectivo",
       "card": "Tarjeta bancaria",
       "transfer": "Transferencia bancaria"
@@ -5059,7 +5061,12 @@
     },
     "coinsFromAcquiring": "Esta lista proviene de la aceptación de pagos de Trientes: puedes pagar con estas monedas aquí mismo.",
     "coinsFromSeller": "El vendedor declara estas monedas. El pago se liquida fuera de la plataforma.",
-    "coinsStale": "El servicio de pagos no está respondiendo ahora mismo, por lo que esta lista puede estar desactualizada."
+    "coinsStale": "El servicio de pagos no está respondiendo ahora mismo, por lo que esta lista puede estar desactualizada.",
+    "coinsTitle": "Con qué puedes pagar",
+    "coinsOnShowcase": {
+      "acquiring": "Qué monedas exactamente — en el escaparate: la lista proviene del servicio de pago y se mantiene actualizada.",
+      "declared": "Qué monedas exactamente — en el escaparate: el vendedor las declara y el pago se liquida fuera de la plataforma."
+    }
   },
   "cabinetAds": {
     "title": "Banner de la tarjeta",

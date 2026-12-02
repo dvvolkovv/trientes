@@ -2083,7 +2083,7 @@
         "sales": "ventes",
         "stock": "stock",
         "tasks": "tâches",
-        "promos": "promos",
+        "promos": "promotions",
         "customers": "messages"
       }
     },
@@ -2644,7 +2644,8 @@
     "hoursFromCompany": "Heures d'ouverture de l'entreprise — les heures de trading ne sont pas définies pour ce point",
     "requisitesAndContacts": "Détails de l'entreprise et contacts",
     "pointsCount": "Emplacements: {points} · villes: {cities}",
-    "pointsFieldHint": "Touchez un point pour son adresse, ses horaires et un lien vers la carte. De nouveaux points apparaissent ici automatiquement à mesure que le réseau se développe."
+    "pointsFieldHint": "Touchez un point pour son adresse, ses horaires et un lien vers la carte. De nouveaux points apparaissent ici automatiquement à mesure que le réseau se développe.",
+    "whereTitle": "Où nous trouver"
   },
   "companiesDirectory": {
     "kicker": "Annuaire",
@@ -5027,6 +5028,7 @@
   "companyCard": {
     "paymentsTitle": "Acceptés ici",
     "payment": {
+      "crypto": "Cryptomonnaie",
       "cash": "Espèces",
       "card": "Carte bancaire",
       "transfer": "Virement bancaire"
@@ -5059,7 +5061,12 @@
     },
     "coinsFromAcquiring": "Cette liste provient du service d'acceptation de paiements Trientes : vous pouvez payer avec ces cryptos ici même.",
     "coinsFromSeller": "Le vendeur indique ces cryptos. Le paiement est effectué en dehors de la plateforme.",
-    "coinsStale": "Le service de paiement ne répond pas pour le moment, cette liste peut donc être obsolète."
+    "coinsStale": "Le service de paiement ne répond pas pour le moment, cette liste peut donc être obsolète.",
+    "coinsTitle": "Moyens de paiement acceptés",
+    "coinsOnShowcase": {
+      "acquiring": "Les cryptomonnaies exactes sont affichées sur la vitrine : la liste provient du service de paiement et est mise à jour automatiquement.",
+      "declared": "Les cryptomonnaies exactes sont affichées sur la vitrine : le vendeur les indique et le paiement est réglé en dehors de la plateforme."
+    }
   },
   "cabinetAds": {
     "title": "Bannière de carte",

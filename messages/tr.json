@@ -2644,7 +2644,8 @@
     "hoursFromCompany": "Şirket çalışma saatleri — bu nokta için işlem saatleri ayarlanmadı.",
     "requisitesAndContacts": "Şirket bilgileri ve iletişim",
     "pointsCount": "Konumlar: {points} · şehirler: {cities}",
-    "pointsFieldHint": "Adresini, çalışma saatlerini ve haritada yol tarifini görmek için bir noktaya dokunun. Ağ büyüdükçe yeni noktalar burada kendiliğinden görünür."
+    "pointsFieldHint": "Adresini, çalışma saatlerini ve haritada yol tarifini görmek için bir noktaya dokunun. Ağ büyüdükçe yeni noktalar burada kendiliğinden görünür.",
+    "whereTitle": "Neredeyiz"
   },
   "companiesDirectory": {
     "kicker": "Dizin",
@@ -5027,6 +5028,7 @@
   "companyCard": {
     "paymentsTitle": "Burada kabul edilir",
     "payment": {
+      "crypto": "Kripto",
       "cash": "Nakit",
       "card": "Banka kartı",
       "transfer": "Banka havalesi"
@@ -5059,7 +5061,12 @@
     },
     "coinsFromAcquiring": "Bu liste Trientes ödeme kabulünden gelir: bu coinlerle burada ödeme yapabilirsiniz.",
     "coinsFromSeller": "Satıcı bu coinleri belirtir. Ödeme platform dışında gerçekleşir.",
-    "coinsStale": "Ödeme hizmeti şu anda yanıt vermiyor, bu nedenle bu liste güncel olmayabilir."
+    "coinsStale": "Ödeme hizmeti şu anda yanıt vermiyor, bu nedenle bu liste güncel olmayabilir.",
+    "coinsTitle": "Neyle ödeme yapabilirsiniz",
+    "coinsOnShowcase": {
+      "acquiring": "Tam olarak hangi coin'ler vitrinde gösterilir: liste ödeme servisinden gelir ve kendini güncel tutar.",
+      "declared": "Tam olarak hangi coin'ler vitrinde gösterilir: satıcı bunları belirtir ve ödeme platform dışında gerçekleşir."
+    }
   },
   "cabinetAds": {
     "title": "Kart bannerı",

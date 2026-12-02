@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import type { CardAd } from "@/lib/company-card/view";
 import { AD_SLIDE_SECONDS, adSlides } from "@/lib/ads/rules";
+import { CardIcon } from "@/components/company-card/icons";
 
 /**
  * Баннер карточки предприятия (слайс BY) — решение владельца, два круга макетов.
@@ -252,8 +253,10 @@ export function AdBanner({
         ))}
       </div>
 
-      {/* Полоса управления — под баннером, и только здесь. */}
-      <div className="mt-2.5 flex items-center gap-2">
+      {/* Полоса управления — под баннером, и только здесь. С переносом: на 320 px
+          «Слушать» и «Подробнее» в одну строку не влезают, и ряд выдавливал
+          страницу вбок (живой замер 2 декабря). */}
+      <div className="mt-2.5 flex flex-wrap items-center gap-2">
         {frames.length > 1 ? (
           <div className="mr-auto flex items-center gap-1.5 pl-1" role="tablist" aria-label={t("ad.slides")}>
             {frames.map((f, i) => (
@@ -289,11 +292,14 @@ export function AdBanner({
             onClick={toggleVoice}
             aria-label={speaking ? t("ad.stopVoice") : t("ad.listen")}
             aria-pressed={speaking}
-            className={`flex h-11 w-11 items-center justify-center rounded-[14px] border text-[15px] ${
+            className={`flex h-11 items-center gap-2 rounded-[14px] border px-3 text-[12.5px] font-semibold ${
               speaking ? "border-accent bg-accent text-accent-foreground" : "border-hairline bg-card-alt"
             }`}
           >
-            🔊
+            {/* Знак с подписью, а не один значок: на живом экране кнопку в 44 px
+                с громкоговорителем принимали за выключатель звука страницы. */}
+            <CardIcon name="speak" className="h-[17px] w-[17px]" />
+            {speaking ? t("ad.stopVoice") : t("ad.listen")}
           </button>
         ) : null}
 
@@ -301,7 +307,7 @@ export function AdBanner({
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          className="flex h-11 items-center gap-2 rounded-[14px] border border-hairline bg-card-alt px-3.5 text-[12.5px] font-semibold"
+          className="flex h-11 items-center gap-2 rounded-[14px] border border-hairline bg-card-alt px-3 text-[12.5px] font-semibold"
         >
           {open ? t("ad.less") : t("ad.more")}
           <span aria-hidden>{open ? "⌃" : "⌄"}</span>

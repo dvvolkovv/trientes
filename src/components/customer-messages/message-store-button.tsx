@@ -20,6 +20,7 @@ export function MessageStoreButton({
   signedIn,
   threadId,
   isMember,
+  primary = true,
 }: {
   companyId: string;
   locale: string;
@@ -28,6 +29,12 @@ export function MessageStoreButton({
   threadId: string | null;
   /** Свой же магазин: сотрудник отвечает изнутри, писать себе снаружи незачем. */
   isMember: boolean;
+  /**
+   * Заливкой или обводкой. В карточке предприятия с 2 декабря главное действие —
+   * «Открыть витрину» (решение владельца по прототипу), и двух оранжевых кнопок
+   * в одном ряду быть не должно: «главная» значит одна.
+   */
+  primary?: boolean;
 }) {
   const t = useTranslations("customerMessages");
   const router = useRouter();
@@ -36,9 +43,7 @@ export function MessageStoreButton({
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
 
-  // Переписка — главное действие карточки предприятия, поэтому заливка accent, а
-  // остальные кнопки ряда (позвонить, витрина, карта) остаются обведёнными.
-  const cls = CARD_ACTION_PRIMARY;
+  const cls = primary ? CARD_ACTION_PRIMARY : CARD_ACTION;
 
   if (isMember) return null;
 

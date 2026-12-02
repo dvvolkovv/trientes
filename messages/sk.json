@@ -2644,7 +2644,8 @@
     "hoursFromCompany": "Otváracie hodiny spoločnosti — obchodné hodiny pre toto miesto nie sú nastavené",
     "requisitesAndContacts": "Firemné údaje a kontakty",
     "pointsCount": "Miesta: {points} · mestá: {cities}",
-    "pointsFieldHint": "Ťuknite na bod pre jeho adresu, otváracie hodiny a navigáciu na mapu. Nové miesta sa tu budú objavovať automaticky, ako bude sieť rásť."
+    "pointsFieldHint": "Ťuknite na bod pre jeho adresu, otváracie hodiny a navigáciu na mapu. Nové miesta sa tu budú objavovať automaticky, ako bude sieť rásť.",
+    "whereTitle": "Kde nás nájdete"
   },
   "companiesDirectory": {
     "kicker": "Adresár",
@@ -5027,6 +5028,7 @@
   "companyCard": {
     "paymentsTitle": "Prijímame",
     "payment": {
+      "crypto": "Krypto",
       "cash": "Hotovosť",
       "card": "Platobná karta",
       "transfer": "Bankový prevod"
@@ -5059,7 +5061,12 @@
     },
     "coinsFromAcquiring": "Tento zoznam pochádza z akceptácie platieb Trientes: môžete tu priamo zaplatiť týmito mincami",
     "coinsFromSeller": "Predávajúci uvádza tieto mince. Platba prebieha mimo platformy",
-    "coinsStale": "Platobná služba momentálne neodpovedá, takže tento zoznam môže byť neaktuálny"
+    "coinsStale": "Platobná služba momentálne neodpovedá, takže tento zoznam môže byť neaktuálny",
+    "coinsTitle": "Čím môžete platiť",
+    "coinsOnShowcase": {
+      "acquiring": "Ktorými mincami presne — na náhľade: zoznam pochádza z platobnej služby a je vždy aktuálny.",
+      "declared": "Ktorými mincami presne — na náhľade: uvádza ich predajca a platba sa vyrovnáva mimo platformy."
+    }
   },
   "cabinetAds": {
     "title": "Banner karty",
