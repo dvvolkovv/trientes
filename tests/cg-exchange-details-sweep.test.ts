@@ -9,8 +9,9 @@ import { pickExchangesToRead, syncCgExchangeDetails } from "@/lib/sync/cg-exchan
  * посетителя больше незачем.
  */
 describe("pickExchangesToRead", () => {
-  const row = (id: string, detailsFetchedAt: string | null) => ({
+  const row = (id: string, detailsFetchedAt: string | null, pairsCount: number | null = 100) => ({
     id,
+    pairsCount,
     detailsFetchedAt: detailsFetchedAt === null ? null : new Date(detailsFetchedAt),
   });
 
@@ -31,6 +32,27 @@ describe("pickExchangesToRead", () => {
       1,
     );
     expect(picked).toEqual(["has-numbers-stale"]);
+  });
+
+  it("спросили и чисел не дали — возвращаемся не раньше недели", () => {
+    // Таких строк 139 из 542: 47 помечены CoinGecko, но она их уже не знает, и
+    // ещё 92 — чужого каталога. Спрашивай их каждый круг — четверть бюджета
+    // уходила бы впустую каждые сутки.
+    const picked = pickExchangesToRead(
+      [row("empty-asked-yesterday", "2026-12-01T00:00:00Z", null), row("has-numbers", "2026-11-25T00:00:00Z", 50)],
+      5,
+      new Date("2026-12-02T12:00:00Z"),
+    );
+    expect(picked).toEqual(["has-numbers"]);
+  });
+
+  it("пустая строка, спрошенная давно, в круг возвращается", () => {
+    const picked = pickExchangesToRead(
+      [row("empty-asked-long-ago", "2026-11-20T00:00:00Z", null)],
+      5,
+      new Date("2026-12-02T12:00:00Z"),
+    );
+    expect(picked).toEqual(["empty-asked-long-ago"]);
   });
 
   it("потолок прогона соблюдается, а бюджет нулевой не читает ничего", () => {
@@ -58,7 +80,7 @@ const detail = {
   ],
 };
 
-function fakePrisma(rows: { id: string; detailsFetchedAt: Date | null }[]) {
+function fakePrisma(rows: { id: string; pairsCount: number | null; detailsFetchedAt: Date | null }[]) {
   const updates: { id: string; data: Record<string, unknown> }[] = [];
   const markets: { id: string; data: Record<string, unknown> }[] = [];
   return {
@@ -86,7 +108,7 @@ const now = new Date(Date.UTC(2026, 11, 2, 21, 0, 0));
 
 describe("syncCgExchangeDetails", () => {
   it("пишет пары, монеты и штамп выборки, но не объём", async () => {
-    const f = fakePrisma([{ id: "binance", detailsFetchedAt: new Date("2026-01-01") }]);
+    const f = fakePrisma([{ id: "binance", pairsCount: null, detailsFetchedAt: new Date("2026-01-01") }]);
     const res = await syncCgExchangeDetails({
       prisma: f.prisma as never,
       fetchDetail: async () => detail,
@@ -107,7 +129,7 @@ describe("syncCgExchangeDetails", () => {
   });
 
   it("служба молчит — строку не трогаем: прежние числа лучше пустых", async () => {
-    const f = fakePrisma([{ id: "gate", detailsFetchedAt: new Date("2026-01-01") }]);
+    const f = fakePrisma([{ id: "gate", pairsCount: null, detailsFetchedAt: new Date("2026-01-01") }]);
     const res = await syncCgExchangeDetails({
       prisma: f.prisma as never,
       fetchDetail: async () => null,
@@ -120,7 +142,7 @@ describe("syncCgExchangeDetails", () => {
   });
 
   it("служба не знает биржу — штампуем выборку и больше ею не давимся", async () => {
-    const f = fakePrisma([{ id: "gone", detailsFetchedAt: new Date("2026-01-01") }]);
+    const f = fakePrisma([{ id: "gone", pairsCount: null, detailsFetchedAt: new Date("2026-01-01") }]);
     const res = await syncCgExchangeDetails({
       prisma: f.prisma as never,
       fetchDetail: async () => {
@@ -138,8 +160,8 @@ describe("syncCgExchangeDetails", () => {
 
   it("сбой одной биржи обход не роняет", async () => {
     const f = fakePrisma([
-      { id: "a", detailsFetchedAt: new Date("2026-01-01") },
-      { id: "b", detailsFetchedAt: new Date("2026-01-02") },
+      { id: "a", pairsCount: null, detailsFetchedAt: new Date("2026-01-01") },
+      { id: "b", pairsCount: null, detailsFetchedAt: new Date("2026-01-02") },
     ]);
     const res = await syncCgExchangeDetails({
       prisma: f.prisma as never,
@@ -154,7 +176,7 @@ describe("syncCgExchangeDetails", () => {
   });
 
   it("нулевой бюджет — ни одного запроса наружу", async () => {
-    const f = fakePrisma([{ id: "a", detailsFetchedAt: new Date("2026-01-01") }]);
+    const f = fakePrisma([{ id: "a", pairsCount: null, detailsFetchedAt: new Date("2026-01-01") }]);
     const fetchDetail = vi.fn(async () => detail);
     const res = await syncCgExchangeDetails({ prisma: f.prisma as never, fetchDetail, budget: 0, now });
     expect(fetchDetail).not.toHaveBeenCalled();
@@ -162,7 +184,7 @@ describe("syncCgExchangeDetails", () => {
   });
 
   it("тикеров нет — пары не стираем и штамп рынков не ставим", async () => {
-    const f = fakePrisma([{ id: "quiet", detailsFetchedAt: new Date("2026-01-01") }]);
+    const f = fakePrisma([{ id: "quiet", pairsCount: null, detailsFetchedAt: new Date("2026-01-01") }]);
     await syncCgExchangeDetails({
       prisma: f.prisma as never,
       fetchDetail: async () => ({ ...detail, markets: [] }),

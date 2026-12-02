@@ -15,7 +15,17 @@ import { fetchCgExchangeDetail, type CgExchangeDetail } from "@/lib/coingecko-ex
 import { CgHttpError } from "@/lib/coingecko-http";
 
 /** Биржа каталога в том виде, в каком её читает порядок обхода. */
-export type ExchangeToRead = { id: string; detailsFetchedAt: Date | null };
+export type ExchangeToRead = { id: string; pairsCount: number | null; detailsFetchedAt: Date | null };
+
+/**
+ * Через сколько возвращаться к бирже, о числах которой служба ничего не сказала.
+ *
+ * Таких строк 139 из 542 (живая сверка 2 декабря): 47 помечены CoinGecko, но она
+ * их уже не знает, и ещё 92 — чужого каталога, где ключи другие. Спрашивай их
+ * каждый круг — четверть бюджета прогона уходила бы впустую каждые сутки; не
+ * спрашивай вовсе — пропустим день, когда служба их заведёт.
+ */
+export const EMPTY_RETRY_MS = 7 * 24 * 3600 * 1000;
 
 export type CgDetailStats = {
   /** Сколько бирж спросили у службы. */
@@ -45,11 +55,27 @@ export type CgDetailStats = {
  * Штамп ставится в **любом** исходе — числа, пустота, «я её не знаю», — поэтому
  * круг получается ровный, и каждая биржа спрашивается раз в круг.
  */
-export function pickExchangesToRead(rows: readonly ExchangeToRead[], budget: number): string[] {
+const askedAt = (r: ExchangeToRead) => r.detailsFetchedAt?.getTime() ?? 0;
+
+/**
+ * Кого вообще можно спрашивать сейчас: все, кроме пустых, спрошенных на этой
+ * неделе. Отдельной функцией затем, что отчёт прогона должен говорить «столько
+ * не спрошено» о **кандидатах**, а не обо всём каталоге: строка в недельном
+ * отстойнике не ждёт своей очереди, она отложена нарочно.
+ */
+export function readyToRead(rows: readonly ExchangeToRead[], now: Date): ExchangeToRead[] {
+  const fresh = now.getTime() - EMPTY_RETRY_MS;
+  return rows.filter((r) => !(r.pairsCount === null && r.detailsFetchedAt !== null && askedAt(r) > fresh));
+}
+
+export function pickExchangesToRead(
+  rows: readonly ExchangeToRead[],
+  budget: number,
+  now: Date = new Date(),
+): string[] {
   if (budget <= 0) return [];
-  const at = (r: ExchangeToRead) => r.detailsFetchedAt?.getTime() ?? 0;
-  return [...rows]
-    .sort((a, b) => at(a) - at(b))
+  return readyToRead(rows, now)
+    .sort((a, b) => askedAt(a) - askedAt(b))
     .slice(0, budget)
     .map((r) => r.id);
 }
@@ -78,12 +104,15 @@ export async function syncCgExchangeDetails(args: {
   const now = args.now ?? new Date();
   const stats: CgDetailStats = { read: 0, written: 0, failed: 0, unknown: 0, marketsUpserted: 0, skipped: 0 };
 
+  // Каталог целиком, а не только строки с `source: "cg"`: живая сверка 2 декабря
+  // нашла 39 строк чужого источника, чей ключ CoinGecko знает **дословно** — то
+  // есть опознавать их нечем, кроме самого ключа (правило CJ). Кого служба не
+  // знает, скажет она сама, и такая строка уйдёт в недельный отстойник.
   const rows = await args.prisma.exchange.findMany({
-    where: { source: "cg" },
-    select: { id: true, detailsFetchedAt: true },
+    select: { id: true, pairsCount: true, detailsFetchedAt: true },
   });
-  const ids = pickExchangesToRead(rows, args.budget);
-  stats.skipped = Math.max(0, rows.length - ids.length);
+  const ids = pickExchangesToRead(rows, args.budget, now);
+  stats.skipped = Math.max(0, readyToRead(rows, now).length - ids.length);
   if (ids.length === 0) return stats;
 
   for (const id of ids) {
