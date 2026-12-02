@@ -247,15 +247,37 @@ export type BudgetVerdict = {
 /** Доля запаса, после которой строка печатается всегда. */
 export const VERDICT_LOUD_SHARE = 0.5;
 
+/**
+ * Прогноз расхода, считая, что пределы будут действовать.
+ *
+ * Чистый темп прошедших суток врёт, когда пределы только что появились: 2
+ * декабря темп первых суток (без предела у дозаказа) обещал 23 839 и стену
+ * 21-го числа, хотя с этого дня расход упирается в доли. Верхняя граница суток —
+ * **ровная доля месяца**: сумма доли фона и доли страниц её не превышает по
+ * построению, потому что обе выведены из одного запаса.
+ *
+ * Берём меньшее из двух прогнозов: пределы не дают темпу пугать стеной, которой
+ * не будет, а малый расход остаётся малым — иначе прогноз сам дотягивал бы его
+ * до предела (двадцать ровных строк в отчёте перестают читать, правило AA).
+ */
+export function cappedMonthProjection(service: QuotaService, spentMonth: number, now: Date): number {
+  const byPace = projectedMonthSpend(spentMonth, now);
+  if (service.monthlyBudget === null) return byPace;
+  const perDayCap = Math.floor(service.monthlyBudget / daysInMonth(now));
+  return Math.min(byPace, spentMonth + daysLeftInMonth(now) * perDayCap);
+}
+
 export function budgetVerdict(service: QuotaService, spentMonth: number, now: Date): BudgetVerdict {
   const budget = service.monthlyBudget;
-  const projected = projectedMonthSpend(spentMonth, now);
+  const projected = cappedMonthProjection(service, spentMonth, now);
   const remaining = budget === null ? null : Math.max(0, budget - spentMonth);
 
   let exhaustsOn: Date | null = null;
   if (budget !== null && spentMonth > 0) {
-    const perDay = spentMonth / daysElapsedInMonth(now);
-    const daysToWall = Math.ceil((budget - spentMonth) / perDay);
+    // Дата стены считается по тому же прогнозу, что напечатан рядом: две разные
+    // скорости в одной строке читаются как ошибка счёта.
+    const perDay = (projected - spentMonth) / Math.max(1, daysLeftInMonth(now));
+    const daysToWall = perDay > 0 ? Math.ceil((budget - spentMonth) / perDay) : Number.POSITIVE_INFINITY;
     const day = daysElapsedInMonth(now) + daysToWall;
     if (day <= daysInMonth(now)) exhaustsOn = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), day));
   }
