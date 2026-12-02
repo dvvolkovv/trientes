@@ -2804,6 +2804,16 @@
         "exchange_error": "a exchange respondeu algo ilegível, vamos repetir"
       }
     },
+    "dexVolume": {
+      "title": "Volume 24h na nossa exchange",
+      "pairs": "Pares com negociações: {traded} de {total}",
+      "clientTrades": "negociações de clientes, somadas em todos os pares desta moeda",
+      "rowNote": "A linha da Trientes DEX acima traz a mesma soma — o par mostrado ali é de onde vem nosso preço.",
+      "none": "nenhuma negociação nas últimas 24 horas",
+      "via": "via {coin}",
+      "quiet": "Pares sem negociações nas últimas 24 horas: {count}",
+      "readAt": "lido {at}"
+    },
     "audit": {
       "report": "Ler o relatório"
     },

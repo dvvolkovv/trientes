@@ -2804,6 +2804,16 @@
         "exchange_error": "交易所返回了无法解析的数据，稍后重试"
       }
     },
+    "dexVolume": {
+      "title": "我们交易所24小时成交量",
+      "pairs": "有成交的交易对：{traded}/{total}",
+      "clientTrades": "客户端交易，汇总此币的所有交易对",
+      "rowNote": "上方的 Trientes DEX 行包含相同的总额——其中显示的交易对是我们价格的来源。",
+      "none": "过去24小时内无交易",
+      "via": "通过{coin}",
+      "quiet": "过去24小时无交易的交易对：{count}",
+      "readAt": "读取于{at}"
+    },
     "audit": {
       "report": "查看报告"
     },

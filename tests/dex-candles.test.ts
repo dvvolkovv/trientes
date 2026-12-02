@@ -3,11 +3,11 @@ import {
   dexPairKey,
   parseDexCandles,
   parseDexPairs,
-  sumDexVolumeUsd,
+  windowVolumes,
   type DexCandle,
 } from "../src/lib/dex-candles";
 
-const PAIR = { key: "TAL-USDT", base: "TAL", quote: "USDT" };
+const PAIR = { key: "TAL-USDT", base: "TAL", quote: "USDT", via: null };
 
 /** Живой ответ службы заявок 11 ноября 2026 (сокращён до трёх свечей). */
 const LIVE = {
@@ -50,6 +50,16 @@ describe("parseDexPairs", () => {
     ).toHaveLength(2);
   });
 
+  // `via` — свойство пары (своп через хаб), и оно должно доходить до карточки:
+  // «через USDT» объясняет человеку, почему пары нет своей книгой.
+  it("хабовая пара запоминает, через что идёт", () => {
+    const [pair] = parseDexPairs({
+      pairs: [{ key: "TAL-DOT", base: "TAL", quote: "DOT", via: "USDT" }],
+    });
+    expect(pair.via).toBe("USDT");
+    expect(parseDexPairs({ pairs: [{ key: "TAL-DOT", base: "TAL", quote: "DOT" }] })[0].via).toBeNull();
+  });
+
   it("строка, не сходящаяся сама с собой, отбрасывается", () => {
     expect(parseDexPairs({ pairs: [{ key: "BTC-USDT", base: "TAL", quote: "USDT" }] })).toEqual([]);
   });
@@ -90,7 +100,7 @@ describe("parseDexCandles", () => {
   });
 });
 
-describe("sumDexVolumeUsd", () => {
+describe("windowVolumes", () => {
   const NOW = new Date("2026-11-12T12:00:00.000Z");
   const hour = 3600;
   const t = (hoursAgo: number) => Math.floor(NOW.getTime() / 1000) - hoursAgo * hour;
@@ -103,21 +113,23 @@ describe("sumDexVolumeUsd", () => {
     volume,
   });
 
-  it("считает объём в долларах по цене закрытия каждой свечи", () => {
-    const sum = sumDexVolumeUsd([candle(2, 0.01, 12_000), candle(1, 0.02, 10_000)], NOW);
-    expect(sum).toBeCloseTo(0.01 * 12_000 + 0.02 * 10_000, 6);
+  it("объём в базовой монете — как есть, в котируемой — по цене каждой свечи", () => {
+    const got = windowVolumes([candle(2, 0.01, 12_000), candle(1, 0.02, 10_000)], NOW);
+    expect(got?.base).toBeCloseTo(0.03, 10);
+    expect(got?.quote).toBeCloseTo(0.01 * 12_000 + 0.02 * 10_000, 6);
   });
 
   it("свечи старше суток в окно не входят", () => {
-    const sum = sumDexVolumeUsd([candle(30, 5, 12_000), candle(1, 0.02, 10_000)], NOW);
-    expect(sum).toBeCloseTo(200, 6);
+    const got = windowVolumes([candle(30, 5, 12_000), candle(1, 0.02, 10_000)], NOW);
+    expect(got?.base).toBeCloseTo(0.02, 10);
+    expect(got?.quote).toBeCloseTo(200, 6);
   });
 
-  it("сделок не было — это ноль, а не отсутствие числа", () => {
-    expect(sumDexVolumeUsd([candle(1, 0, 12_000)], NOW)).toBe(0);
+  it("сделок не было — это нули, а не отсутствие числа", () => {
+    expect(windowVolumes([candle(1, 0, 12_000)], NOW)).toEqual({ base: 0, quote: 0 });
   });
 
   it("ряда нет — объём неизвестен, и ноль тут соврал бы", () => {
-    expect(sumDexVolumeUsd([], NOW)).toBeNull();
+    expect(windowVolumes([], NOW)).toBeNull();
   });
 });

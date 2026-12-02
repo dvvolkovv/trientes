@@ -2804,6 +2804,16 @@
         "exchange_error": "borsa anlaşılmaz yanıt verdi, yeniden denenecek"
       }
     },
+    "dexVolume": {
+      "title": "Borsamızda 24 saatlik hacim",
+      "pairs": "İşlem yapılan pariteler: {traded} / {total}",
+      "clientTrades": "müşteri işlemleri, bu coin için tüm pariteler genelinde toplanmış",
+      "rowNote": "Yukarıdaki Trientes DEX satırı aynı toplamı içerir — orada gösterilen parite, fiyatımızın alındığı paritedir",
+      "none": "son 24 saatte işlem yok",
+      "via": "{coin} üzerinden",
+      "quiet": "Son 24 saatte işlem olmayan pariteler: {count}",
+      "readAt": "{at} tarihinde okundu"
+    },
     "audit": {
       "report": "Raporu oku"
     },

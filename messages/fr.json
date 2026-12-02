@@ -2804,6 +2804,16 @@
         "exchange_error": "la plateforme a répondu de façon illisible, nous réessaierons"
       }
     },
+    "dexVolume": {
+      "title": "Volume sur 24 h sur notre plateforme d'échange",
+      "pairs": "Paires avec transactions : {traded} sur {total}",
+      "clientTrades": "transactions des clients, cumulées sur toutes les paires de cette crypto",
+      "rowNote": "La ligne Trientes DEX ci-dessus affiche la même somme — la paire qui y est affichée est celle dont provient notre prix",
+      "none": "aucune transaction au cours des 24 dernières heures",
+      "via": "via {coin}",
+      "quiet": "Paires sans transactions au cours des 24 dernières heures : {count}",
+      "readAt": "lu {at}"
+    },
     "audit": {
       "report": "Lire le rapport"
     },

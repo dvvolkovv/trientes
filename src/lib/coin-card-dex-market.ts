@@ -11,13 +11,23 @@
  * Чтобы два автора не спорили за одну строку, рынок помечен именем биржи
  * `OWN_DEX_NAME`, и сверка слайса C его не трогает (`isOwnDexMarket`).
  *
- * Объём сеть не публикует: ни за сутки, ни за всё время. Поле остаётся пустым —
- * ноль означал бы «торгов не было», а это другое утверждение.
+ * Объём сеть не публикует вовсе, но ряд сделок ведёт служба заявок — и ведёт по
+ * каждой паре. Поэтому объём строки рынка **совокупный**: сумма по всем парам
+ * монеты на обмене (`coin-card-dex-volume.ts`), а разбивка по парам лежит
+ * строками `CoinCardDexVolume` и видна под таблицей рынков. Тот же смысл у
+ * строки биржи в «Топ бирж» с слайса AD: объём биржи — сумма по её парам, пара
+ * в строке — представитель.
  */
 
 import { readPairPrice, readSwapRegistry, type DexReadError, type FetchLike } from "@/lib/trientes-dex";
 import { USD_QUOTES } from "@/lib/quote-usd";
-import { DEX_CANDLES_API, dexPairKey, parseDexCandles, sumDexVolumeUsd } from "@/lib/dex-candles";
+import {
+  dexVolumeUsd,
+  newDexVolumeCache,
+  readCoinDexVolume,
+  type DexCoinVolume,
+  type DexVolumeCache,
+} from "@/lib/coin-card-dex-volume";
 
 /** Адрес сайта: и обмен, и служба заявок стоят за ним же. */
 export const DEX_ORIGIN = process.env.PUBLIC_ORIGIN ?? "https://trientes.org";
@@ -51,43 +61,6 @@ export function dexTradeUrl(pair: string, symbol: string, origin = DEX_ORIGIN): 
   const [base, quote] = parts;
   const [from, to] = base === coin ? [quote, base] : [base, quote];
   return `${origin}/exchange/#/swap/${from}-${to}`;
-}
-
-/**
- * Объём сделок за сутки в долларах — по ряду свечей службы заявок.
- *
- * Реестр сети объёма не публикует (слайс AB так и записал — пусто), но ряд,
- * который рисует график на `/exchange` и в карточке, ведёт сделки клиентов и
- * их объём. Это именно объём сделок клиентов, а не сводный оборот биржи:
- * котировки маркетмейкера, по которым никто не сработал, в него не входят.
- *
- * Ряда у пары нет или служба не ответила — `null`: прежнее число тогда не
- * трогаем, ноль означал бы «сделок не было».
- */
-export async function readOwnDexVolumeUsd(
-  pair: string,
-  fetchImpl: FetchLike,
-  now: Date,
-  origin = DEX_ORIGIN,
-): Promise<number | null> {
-  const key = dexPairKey(pair);
-  if (!key) return null;
-  const [base, quote] = key.split("-");
-  try {
-    // Срок запроса: своего у `fetch` нет, а прогон ходит по всем карточкам — на
-    // молчащей службе он встал бы целиком (тот же разбор, что в `coingecko-http`).
-    const res = await fetchImpl(`${origin}${DEX_CANDLES_API}/${key}/1h`, {
-      signal: AbortSignal.timeout(DEX_TIMEOUT_MS),
-    });
-    if (!res.ok) return null;
-    const parsed = parseDexCandles(await res.json(), {
-      pair: { key, base, quote },
-      interval: "1h",
-    });
-    return parsed ? sumDexVolumeUsd(parsed.candles, now) : null;
-  } catch {
-    return null;
-  }
 }
 
 export type DexMarketFact = {
@@ -191,6 +164,10 @@ export type PrismaLike = {
     create(args: unknown): Promise<unknown>;
     update(args: unknown): Promise<unknown>;
   };
+  coinCardDexVolume: {
+    deleteMany(args: unknown): Promise<{ count: number }>;
+    upsert(args: unknown): Promise<unknown>;
+  };
 };
 
 export type DexMarketStats = {
@@ -198,7 +175,48 @@ export type DexMarketStats = {
   written: number;
   failed: number;
   errors: Record<string, number>;
+  /** Пар записано разбивкой, из них с сделками за сутки. */
+  volumePairs: number;
+  volumeTraded: number;
+  /** Пар сорвалось и пар не спрошено по бюджету прогона — молчать о них нельзя. */
+  volumeFailed: number;
+  volumeSkipped: number;
 };
+
+/**
+ * Разбивка объёма по парам в базу: строка на каждую пару монеты, включая пары
+ * без сделок. Пишется только после полного обхода (`complete`) — половина
+ * разбивки с суммой под ней читалась бы как вся.
+ */
+async function writeDexVolumes(args: {
+  prisma: PrismaLike;
+  cardId: string;
+  volume: DexCoinVolume;
+  priceUsd: number | null;
+  now: Date;
+}): Promise<void> {
+  const { prisma, cardId, volume, priceUsd, now } = args;
+  for (const p of volume.pairs) {
+    const data = {
+      side: p.side,
+      counter: p.counter,
+      via: p.via,
+      coinVolume: p.coinVolume,
+      volumeUsd: dexVolumeUsd(p.coinVolume, priceUsd),
+      readAt: now,
+    };
+    await prisma.coinCardDexVolume.upsert({
+      where: { cardId_pair: { cardId, pair: p.pair } },
+      update: data,
+      create: { cardId, pair: p.pair, ...data },
+    });
+  }
+  // Пара ушла с обмена — её строка уходит с карточки: иначе на витрине остался
+  // бы объём пары, которой больше нет.
+  await prisma.coinCardDexVolume.deleteMany({
+    where: { cardId, pair: { notIn: volume.pairs.map((p) => p.pair) } },
+  });
+}
 
 /**
  * Прогон по карточкам: у кого символ есть в реестре обмена — у того появляется
@@ -210,11 +228,25 @@ export async function syncOwnDexMarkets(args: {
   fetchImpl?: FetchLike;
   cardId?: string;
   now?: Date;
+  /** Кэш пар на прогон; пауза и бюджет — для тестов. */
+  cache?: DexVolumeCache;
+  paceMs?: number;
+  maxReads?: number;
 }): Promise<DexMarketStats> {
   const { prisma, cardId } = args;
   const fetchImpl = args.fetchImpl ?? fetch;
   const now = args.now ?? new Date();
-  const stats: DexMarketStats = { cards: 0, written: 0, failed: 0, errors: {} };
+  const cache = args.cache ?? newDexVolumeCache();
+  const stats: DexMarketStats = {
+    cards: 0,
+    written: 0,
+    failed: 0,
+    errors: {},
+    volumePairs: 0,
+    volumeTraded: 0,
+    volumeFailed: 0,
+    volumeSkipped: 0,
+  };
 
   const cards = await prisma.coinCard.findMany({
     where: cardId ? { id: cardId } : { status: "APPROVED" },
@@ -233,7 +265,28 @@ export async function syncOwnDexMarkets(args: {
       continue;
     }
     stats.cards++;
-    const volumeUsd24h = await readOwnDexVolumeUsd(res.fact.pair, fetchImpl, now);
+    // Объём — по всем парам монеты на обмене, а не по той одной, что дала цену:
+    // живое чтение 2 декабря нашло сделки у `TAL/DOT` и `TRI/TAL` при нулевом
+    // `TAL/USDT`, и карточка говорила «объёма нет» при живых сделках.
+    const volume = await readCoinDexVolume({
+      symbol: card.symbol,
+      cache,
+      fetchImpl,
+      origin: DEX_ORIGIN,
+      now,
+      paceMs: args.paceMs,
+      maxReads: args.maxReads,
+    });
+    stats.volumeFailed += volume.failed;
+    stats.volumeSkipped += volume.skipped;
+    // Неполный обход прежние числа не трогает: заниженная сумма хуже вчерашней
+    // верной (то же правило, что у цены в слайсе AB).
+    const volumeUsd24h = volume.complete ? dexVolumeUsd(volume.coinVolume, res.fact.priceUsd) : null;
+    if (volume.complete) {
+      stats.volumePairs += volume.pairs.length;
+      stats.volumeTraded += volume.traded;
+      await writeDexVolumes({ prisma, cardId: card.id, volume, priceUsd: res.fact.priceUsd, now });
+    }
     const existing = await prisma.coinCardMarket.findFirst({
       where: { cardId: card.id, kind: "DEX", exchangeName: OWN_DEX_NAME },
       select: { id: true },

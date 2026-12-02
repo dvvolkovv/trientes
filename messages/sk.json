@@ -2804,6 +2804,16 @@
         "exchange_error": "burza vrátila nečitateľnú odpoveď, skúsime znova"
       }
     },
+    "dexVolume": {
+      "title": "24h objem na našej burze",
+      "pairs": "Páry s obchodmi: {traded} z {total}",
+      "clientTrades": "obchody klientov, sčítané naprieč každým párom tejto mince",
+      "rowNote": "Riadok Trientes DEX vyššie uvádza rovnaký súčet — zobrazený pár je ten, z ktorého pochádza naša cena",
+      "none": "žiadne obchody za posledných 24 hodín",
+      "via": "cez {coin}",
+      "quiet": "Páry bez obchodov za posledných 24 hodín: {count}",
+      "readAt": "načítané {at}"
+    },
     "audit": {
       "report": "Prečítať správu"
     },

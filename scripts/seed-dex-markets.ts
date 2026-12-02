@@ -78,6 +78,12 @@ async function main(): Promise<void> {
     cardId: cardArg,
   });
   console.log("записано рынков:", stats.written, "сбоев:", stats.failed, stats.errors);
+  console.log(
+    "объём: пар", stats.volumePairs,
+    "из них с сделками", stats.volumeTraded,
+    "сорвалось", stats.volumeFailed,
+    "не спрошено по бюджету", stats.volumeSkipped,
+  );
   const sync = await syncCardMarkets({
     prisma: prisma as never,
     redis: redis as never,

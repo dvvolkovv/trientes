@@ -13,38 +13,58 @@ import { COINS, PAIRS, QUOTE_OK, QUOTE_REFUSED, TICKERS } from "./fixtures/trien
 const NOW = new Date("2026-11-11T20:00:00.000Z");
 
 /** Ряд свечей службы заявок: час назад и два часа назад, по сделке в каждой. */
-const CANDLES = (now: Date) => ({
+const CANDLES = (
+  now: Date,
+  symbol: string,
+  volumes: [number, number],
+  closes: [number, number] = [100, 110],
+) => ({
   source: "trientes",
-  symbol: "TAL/USDT",
+  symbol,
   interval: "1h",
   candles: [
     {
       time: Math.floor(now.getTime() / 1000) - 7200,
-      open: 100,
-      high: 100,
-      low: 100,
-      close: 100,
-      volume: 2,
+      open: closes[0],
+      high: closes[0],
+      low: closes[0],
+      close: closes[0],
+      volume: volumes[0],
     },
     {
       time: Math.floor(now.getTime() / 1000) - 3600,
-      open: 110,
-      high: 110,
-      low: 110,
-      close: 110,
-      volume: 1,
+      open: closes[1],
+      high: closes[1],
+      low: closes[1],
+      close: closes[1],
+      volume: volumes[1],
     },
   ],
 });
 
-/** Узел-заглушка: реестр из снимков, котировки — очередью, свечи — по адресу. */
-function nodeOf(quotes: string[], candles?: unknown): FetchLike {
+/**
+ * Узел-заглушка: реестр из снимков, котировки — очередью, свечи — по адресу.
+ * Список пар службы собирается из ключей переданных рядов: так заглушка не
+ * может обещать пару, ряда у которой нет.
+ */
+function nodeOf(quotes: string[], series?: Record<string, unknown>): FetchLike {
   const queue = [...quotes];
   return async (url, init) => {
     if (!init?.body) {
-      // Это запрос ряда свечей, а не вызов узла.
-      if (candles === undefined) return new Response("no series", { status: 404 });
-      return new Response(JSON.stringify(candles), { status: 200 });
+      // Это служба заявок, а не узел: список пар или ряд одной пары.
+      if (series === undefined) return new Response("no series", { status: 404 });
+      const path = String(url);
+      if (path.endsWith("/candles")) {
+        const pairs = Object.keys(series).map((key) => {
+          const [base, quote] = key.split("-");
+          return { key, base, quote, via: key.includes("TAL") && key !== "TAL-USDT" ? "USDT" : undefined };
+        });
+        return new Response(JSON.stringify({ pairs }), { status: 200 });
+      }
+      const key = /\/candles\/([A-Z0-9-]+)\/1h$/.exec(path)?.[1];
+      const row = key ? series[key] : undefined;
+      if (!row) return new Response("no series", { status: 404 });
+      return new Response(JSON.stringify(row), { status: 200 });
     }
     const body = JSON.parse(String(init?.body)) as { params: [string, string] };
     const map: Record<string, string> = {
@@ -60,8 +80,23 @@ function nodeOf(quotes: string[], candles?: unknown): FetchLike {
 
 function prismaOf(rows: Array<{ id: string; symbol: string }>, existing: string | null = null) {
   const writes: Array<{ op: string; data: Record<string, unknown> }> = [];
+  const volumes: Array<{ pair: string; data: Record<string, unknown> }> = [];
+  const deletes: unknown[] = [];
   const prisma: PrismaLike = {
     coinCard: { findMany: async () => rows },
+    coinCardDexVolume: {
+      upsert: async (args) => {
+        const a = args as {
+          where: { cardId_pair: { pair: string } };
+          create: Record<string, unknown>;
+        };
+        volumes.push({ pair: a.where.cardId_pair.pair, data: a.create });
+      },
+      deleteMany: async (args) => {
+        deletes.push((args as { where: unknown }).where);
+        return { count: 0 };
+      },
+    },
     coinCardMarket: {
       findFirst: async () => (existing ? { id: existing } : null),
       create: async (args) => {
@@ -72,7 +107,7 @@ function prismaOf(rows: Array<{ id: string; symbol: string }>, existing: string 
       },
     },
   };
-  return { prisma, writes };
+  return { prisma, writes, volumes, deletes };
 }
 
 describe("isOwnDexMarket", () => {
@@ -135,7 +170,16 @@ describe("syncOwnDexMarkets", () => {
   it("карточка без пары на обмене проходит молча — это норма, а не сбой", async () => {
     const { prisma, writes } = prismaOf([{ id: "c1", symbol: "XRP" }]);
     const stats = await syncOwnDexMarkets({ prisma, fetchImpl: nodeOf([]), now: NOW });
-    expect(stats).toEqual({ cards: 0, written: 0, failed: 0, errors: {} });
+    expect(stats).toEqual({
+      cards: 0,
+      written: 0,
+      failed: 0,
+      errors: {},
+      volumePairs: 0,
+      volumeTraded: 0,
+      volumeFailed: 0,
+      volumeSkipped: 0,
+    });
     expect(writes).toHaveLength(0);
   });
 
@@ -171,21 +215,110 @@ describe("dexTradeUrl", () => {
 });
 
 describe("суточный объём нашего обмена", () => {
-  it("пишется в рынок по ряду свечей и считается по цене каждой свечи", async () => {
-    const { prisma, writes } = prismaOf([{ id: "c1", symbol: "TAL" }]);
-    await syncOwnDexMarkets({
+  /**
+   * Пары TAL из живого списка службы: та, что даёт цену, и две, где TAL стоит
+   * котировкой. Живой случай 2 декабря ровно такой — сделки были в `TAL/DOT` и
+   * `TRI/TAL`, а в `TAL/USDT` их не было.
+   */
+  const SERIES = (now: Date) => ({
+    "TAL-USDT": CANDLES(now, "TAL/USDT", [0, 0]),
+    "TAL-DOT": CANDLES(now, "TAL/DOT", [0.001, 0.002], [17_000, 17_500]),
+    "TRI-TAL": CANDLES(now, "TRI/TAL", [100, 200], [0.0001, 0.0002]),
+  });
+
+  it("объём строки рынка — сумма по всем парам монеты, а не по одной", async () => {
+    const { prisma, writes, volumes } = prismaOf([{ id: "c1", symbol: "TAL" }]);
+    const stats = await syncOwnDexMarkets({
       prisma,
-      fetchImpl: nodeOf([QUOTE_OK, QUOTE_OK], CANDLES(NOW)),
+      fetchImpl: nodeOf([QUOTE_OK, QUOTE_OK], SERIES(NOW)),
       now: NOW,
+      paceMs: 0,
     });
-    expect(writes[0].data.volumeUsd24h).toBeCloseTo(2 * 100 + 1 * 110, 6);
+    // TAL базой: 0.001 + 0.002. TAL котировкой: 100 × 0.0001 + 200 × 0.0002.
+    const coin = 0.003 + (100 * 0.0001 + 200 * 0.0002);
+    expect(stats.volumePairs).toBe(3);
+    expect(stats.volumeTraded).toBe(2);
+    expect(writes[0].data.volumeUsd24h).toBeCloseTo(coin * 11_929.6719, 3);
+    expect(writes[0].data.pair).toBe("TAL/USDT");
     expect(writes[0].data.tradeUrl).toContain("#/swap/USDT-TAL");
+    // Разбивка пишется по строке на пару, включая пару без сделок.
+    expect(volumes.map((v) => v.pair).sort()).toEqual(["TAL/DOT", "TAL/USDT", "TRI/TAL"]);
+    const dot = volumes.find((v) => v.pair === "TAL/DOT");
+    expect(dot?.data.side).toBe("base");
+    expect(dot?.data.coinVolume).toBeCloseTo(0.003, 10);
+    expect(dot?.data.via).toBe("USDT");
+    const tri = volumes.find((v) => v.pair === "TRI/TAL");
+    expect(tri?.data.side).toBe("quote");
+    expect(tri?.data.counter).toBe("TRI");
+    const usdt = volumes.find((v) => v.pair === "TAL/USDT");
+    expect(usdt?.data.coinVolume).toBe(0);
   });
 
   it("служба не ответила — прежнее число не трогаем", async () => {
-    const { prisma, writes } = prismaOf([{ id: "c1", symbol: "TAL" }], "m1");
+    const { prisma, writes, volumes } = prismaOf([{ id: "c1", symbol: "TAL" }], "m1");
     await syncOwnDexMarkets({ prisma, fetchImpl: nodeOf([QUOTE_OK, QUOTE_OK]), now: NOW });
     expect(writes[0].op).toBe("update");
     expect("volumeUsd24h" in writes[0].data).toBe(false);
+    expect(volumes).toHaveLength(0);
+  });
+
+  // Неполный обход хуже вчерашнего верного: сумма по части пар занижена, и
+  // записать её значило бы заявить, что торгов стало меньше.
+  it("одна пара сорвалась — ни суммы, ни разбивки не пишем", async () => {
+    const series = SERIES(NOW);
+    delete (series as Record<string, unknown>)["TRI-TAL"];
+    const broken = nodeOf([QUOTE_OK, QUOTE_OK], series);
+    const fetchImpl: FetchLike = async (url, init) => {
+      // Список пар обещает три пары, а ряд третьей служба не отдаёт.
+      if (!init?.body && String(url).endsWith("/candles")) {
+        return new Response(
+          JSON.stringify({
+            pairs: [
+              { key: "TAL-USDT", base: "TAL", quote: "USDT" },
+              { key: "TAL-DOT", base: "TAL", quote: "DOT", via: "USDT" },
+              { key: "TRI-TAL", base: "TRI", quote: "TAL", via: "USDT" },
+            ],
+          }),
+          { status: 200 },
+        );
+      }
+      return broken(url, init);
+    };
+    const { prisma, writes, volumes } = prismaOf([{ id: "c1", symbol: "TAL" }], "m1");
+    const stats = await syncOwnDexMarkets({ prisma, fetchImpl, now: NOW, paceMs: 0 });
+    expect(stats.volumeFailed).toBe(1);
+    expect(stats.volumePairs).toBe(0);
+    expect("volumeUsd24h" in writes[0].data).toBe(false);
+    expect(volumes).toHaveLength(0);
+  });
+
+  // Бюджет прогона: пары читаются по одной, предел чужой стороны — 30 запросов
+  // в минуту. Обрезанный обход говорит это числом и объём не перезаписывает.
+  it("бюджет кончился — остаток пар не спрошен и назван вслух", async () => {
+    const { prisma, writes } = prismaOf([{ id: "c1", symbol: "TAL" }], "m1");
+    const stats = await syncOwnDexMarkets({
+      prisma,
+      fetchImpl: nodeOf([QUOTE_OK, QUOTE_OK], SERIES(NOW)),
+      now: NOW,
+      paceMs: 0,
+      maxReads: 1,
+    });
+    expect(stats.volumeSkipped).toBe(2);
+    expect("volumeUsd24h" in writes[0].data).toBe(false);
+  });
+
+  // Пара ушла с обмена — её строка уходит с карточки, иначе на витрине остался
+  // бы объём пары, которой больше нет.
+  it("строки пар, которых больше нет, удаляются", async () => {
+    const { prisma, deletes } = prismaOf([{ id: "c1", symbol: "TAL" }]);
+    await syncOwnDexMarkets({
+      prisma,
+      fetchImpl: nodeOf([QUOTE_OK, QUOTE_OK], SERIES(NOW)),
+      now: NOW,
+      paceMs: 0,
+    });
+    expect(deletes).toEqual([
+      { cardId: "c1", pair: { notIn: ["TAL/USDT", "TAL/DOT", "TRI/TAL"] } },
+    ]);
   });
 });

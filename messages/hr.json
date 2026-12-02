@@ -2804,6 +2804,16 @@
         "exchange_error": "burza je vratila nešto nečitljivo, pokušat ćemo ponovno"
       }
     },
+    "dexVolume": {
+      "title": "24h volumen na našoj burzi",
+      "pairs": "Parovi s trgovanjima: {traded} od {total}",
+      "clientTrades": "trgovanja klijenata, zbrojeno preko svakog para ove kovanice",
+      "rowNote": "Redak za Trientes DEX iznad sadrži isti zbroj — par prikazan tamo jest onaj iz kojeg dolazi naša cijena.",
+      "none": "nema trgovanja u posljednja 24 sata",
+      "via": "putem {coin}",
+      "quiet": "Parovi bez trgovanja u posljednja 24 sata: {count}",
+      "readAt": "očitano {at}"
+    },
     "audit": {
       "report": "Pročitajte izvješće"
     },

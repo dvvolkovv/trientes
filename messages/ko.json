@@ -2804,6 +2804,16 @@
         "exchange_error": "거래소 응답을 해석하지 못했습니다. 다시 시도합니다"
       }
     },
+    "dexVolume": {
+      "title": "우리 거래소의 24시간 거래량",
+      "pairs": "거래 발생 페어: {total}개 중 {traded}개",
+      "clientTrades": "이 코인의 모든 페어에서 합산된 고객 거래",
+      "rowNote": "위의 Trientes DEX 행에는 동일한 합계가 표시됩니다 — 거기에 표시된 거래쌍이 우리 가격의 기준입니다.",
+      "none": "지난 24시간 동안 거래 없음",
+      "via": "{coin}을 통해",
+      "quiet": "지난 24시간 동안 거래가 없는 페어: {count}",
+      "readAt": "{at}에 읽음"
+    },
     "audit": {
       "report": "보고서 읽기"
     },

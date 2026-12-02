@@ -56,7 +56,12 @@ export function CoinCardSections({
         supply={card.supply}
         badge={badge}
       />
-      <MarketsSection markets={card.markets} provenance={card.provenance} />
+      <MarketsSection
+        markets={card.markets}
+        provenance={card.provenance}
+        dexVolumes={card.dexVolumes}
+        symbol={card.symbol}
+      />
       <AcceptanceSection
         cardId={card.id}
         slug={card.slug}

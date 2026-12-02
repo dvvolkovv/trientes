@@ -12,6 +12,8 @@ export async function getPublicCoinCard(slug: string) {
     include: {
       contracts: { orderBy: [{ isCanonical: "desc" }, { chain: "asc" }] },
       markets: { orderBy: { volumeUsd24h: "desc" }, take: 100 },
+      // Слайс CX: разбивка объёма нашего обмена по парам монеты.
+      dexVolumes: { orderBy: { coinVolume: "desc" } },
       // Слайс C: наш собственный индекс цены по подтверждённым рынкам.
       priceIndex: true,
       // Слайс E: циркулирующий выпуск, посчитанный из сети.

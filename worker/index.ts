@@ -717,7 +717,9 @@ async function runOwnDexMarketJob() {
     if (stats.written > 0 || stats.failed > 0) {
       console.log(
         `[worker] own-dex markets ok: ${stats.written} written, ${stats.failed} failed ` +
-          `${JSON.stringify(stats.errors)} in ${Date.now() - t0}ms`,
+          `${JSON.stringify(stats.errors)}; volume: ${stats.volumeTraded}/${stats.volumePairs} ` +
+          `pairs traded, ${stats.volumeFailed} failed, ${stats.volumeSkipped} skipped ` +
+          `in ${Date.now() - t0}ms`,
       );
     }
   } catch (err) {

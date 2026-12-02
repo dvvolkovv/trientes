@@ -2804,6 +2804,16 @@
         "exchange_error": "the exchange returned something unreadable, we will retry"
       }
     },
+    "dexVolume": {
+      "title": "24h volume on our exchange",
+      "pairs": "Pairs with trades: {traded} of {total}",
+      "clientTrades": "client trades, summed across every pair of this coin",
+      "rowNote": "The Trientes DEX row above carries this same sum — the pair shown there is the one our price comes from.",
+      "none": "no trades over the last 24 hours",
+      "via": "through {coin}",
+      "quiet": "Pairs without trades over the last 24 hours: {count}",
+      "readAt": "read {at}"
+    },
     "audit": {
       "report": "Read the report"
     },

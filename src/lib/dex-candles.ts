@@ -37,7 +37,13 @@ export type DexCandles = {
   candles: DexCandle[];
 };
 
-export type DexPair = { key: string; base: string; quote: string };
+/**
+ * Пара службы. `via` — пара, которой у обмена нет своей книгой: цена и сделки
+ * идут через хаб (`via: "USDT"`). Для объёма разницы нет — сделки в такой паре
+ * такие же настоящие, — но знать её полезно: это свойство пары, а не нашего
+ * чтения.
+ */
+export type DexPair = { key: string; base: string; quote: string; via: string | null };
 
 const SYMBOL = /^[A-Z0-9]{2,12}$/;
 
@@ -75,7 +81,8 @@ export function parseDexPairs(raw: unknown): DexPair[] {
     const { key, base, quote } = row;
     if (typeof key !== "string" || typeof base !== "string" || typeof quote !== "string") continue;
     if (!SYMBOL.test(base) || !SYMBOL.test(quote) || key !== `${base}-${quote}`) continue;
-    out.push({ key, base, quote });
+    const via = typeof row.via === "string" && SYMBOL.test(row.via) ? row.via : null;
+    out.push({ key, base, quote, via });
   }
   return out;
 }
@@ -119,26 +126,33 @@ export function parseDexCandles(raw: unknown, expect: { pair: DexPair; interval:
 export const DEX_VOLUME_WINDOW_MS = 24 * 60 * 60 * 1000;
 
 /**
- * Объём сделок за сутки в долларах по ряду свечей.
+ * Объёмы пары за окно: в базовой монете и в котируемой.
  *
- * Объём свечи служба ведёт в базовой монете, поэтому доллар считается по цене
- * закрытия **каждой** свечи, а не по последней цене всего ряда: за сутки цена
- * уходит, и одна цена на весь ряд завысила бы или занизила объём.
+ * Служба ведёт объём в базовой монете, поэтому объём в котировке считается по
+ * цене закрытия **каждой** свечи, а не по последней цене всего ряда: за сутки
+ * цена уходит, и одна цена на весь ряд завысила бы или занизила объём.
  *
- * Пустой ряд — `null`, а не ноль: «сделок не было» и «ряда нет» разные
+ * Два числа, а не одно, потому что монета карточки стоит в паре то базой
+ * (`TAL/USDT`), то котировкой (`TRI/TAL`), а объём нужен в ней самой.
+ *
+ * Пустой ряд — `null`, а не нули: «сделок не было» и «ряда нет» разные
  * утверждения, и второе нельзя выдавать за первое.
  */
-export function sumDexVolumeUsd(
+export type DexPairWindow = { base: number; quote: number };
+
+export function windowVolumes(
   candles: readonly DexCandle[],
   now: Date,
   windowMs = DEX_VOLUME_WINDOW_MS,
-): number | null {
+): DexPairWindow | null {
   if (candles.length === 0) return null;
   const from = (now.getTime() - windowMs) / 1000;
-  let usd = 0;
+  let base = 0;
+  let quote = 0;
   for (const c of candles) {
     if (c.time < from) continue;
-    usd += c.volume * c.close;
+    base += c.volume;
+    quote += c.volume * c.close;
   }
-  return usd;
+  return { base, quote };
 }

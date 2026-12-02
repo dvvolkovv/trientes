@@ -2804,6 +2804,16 @@
         "exchange_error": "die Börse antwortete unverständlich, wir versuchen es erneut"
       }
     },
+    "dexVolume": {
+      "title": "24h-Volumen auf unserer Börse",
+      "pairs": "Paare mit Trades: {traded} von {total}",
+      "clientTrades": "Kunden-Trades, über alle Paare dieses Coins summiert",
+      "rowNote": "Die Trientes-DEX-Zeile oben enthält dieselbe Summe — das dort angezeigte Paar ist das, aus dem unser Preis stammt.",
+      "none": "keine Trades in den letzten 24 Stunden",
+      "via": "über {coin}",
+      "quiet": "Paare ohne Trades in den letzten 24 Stunden: {count}",
+      "readAt": "gelesen um {at}"
+    },
     "audit": {
       "report": "Bericht lesen"
     },

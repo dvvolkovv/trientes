@@ -1544,12 +1544,13 @@ model CoinCard {
   createdAt     DateTime      @default(now())
   updatedAt     DateTime      @updatedAt
 
-  contracts CoinCardContract[]
-  markets   CoinCardMarket[]
-  members   CoinCardMember[]
-  invites   CoinCardInvite[]
-  revisions CoinCardRevision[]
-  policy    CoinCardPolicy?
+  contracts  CoinCardContract[]
+  markets    CoinCardMarket[]
+  dexVolumes CoinCardDexVolume[]
+  members    CoinCardMember[]
+  invites    CoinCardInvite[]
+  revisions  CoinCardRevision[]
+  policy     CoinCardPolicy?
 
   priceIndex  CoinCardPriceIndex?
   pricePoints CoinCardPricePoint[]
@@ -1618,6 +1619,32 @@ model CoinCardMarket {
   checkError   String?
 
   @@unique([cardId, kind, exchangeName, pair])
+  @@index([cardId])
+}
+
+// Объём монеты на нашем обмене по одной её паре — разбивка к совокупному числу
+// строки рынка (слайс CX). Строка есть у каждой пары монеты на обмене, включая
+// пары без сделок за сутки: «сделок в двух парах» без «ещё в пятнадцати не
+// было» не говорит, велика ли доля.
+model CoinCardDexVolume {
+  id         String   @id @default(cuid())
+  cardId     String
+  card       CoinCard @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  // Пара в ориентации обмена: TAL/USDT, TRI/TAL.
+  pair       String
+  // Где в паре монета карточки: "base" | "quote". От этого зависит, какой объём её.
+  side       String
+  // Вторая монета пары.
+  counter    String
+  // Пара идёт через хаб (USDT) или своей книгой (null) — свойство пары, не чтения.
+  via        String?
+  // Объём за сутки в монете карточки; ноль — сделок не было.
+  coinVolume Float
+  // Тот же объём в долларах по цене обмена того же прогона; null — цены нет.
+  volumeUsd  Float?
+  readAt     DateTime
+
+  @@unique([cardId, pair])
   @@index([cardId])
 }
 
