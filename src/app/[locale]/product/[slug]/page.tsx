@@ -5,6 +5,8 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { SUPPORTED_LOCALES } from "@/lib/locales";
 import { readProductBySlug } from "@/lib/products/read";
 import { tokenizationReadiness } from "@/lib/products/rules";
+import { passportLevel } from "@/lib/products/level";
+import { templateFor } from "@/lib/products/templates";
 import { ProductGallery, type GalleryPhoto } from "@/components/product/gallery";
 import { SpeakButton } from "@/components/product/speak-button";
 import { ProductReportDialog } from "@/components/product/report-dialog";
@@ -65,6 +67,34 @@ function documentsOf(raw: unknown): { kind: string; url: string; label?: string 
     }));
 }
 
+/**
+ * Значение характеристики словами: у закрытого списка в базе лежит ключ (`beginner`), и
+ * печатать его покупателю нельзя. Единица шаблона тоже переводится — «мин», а не «min».
+ */
+function attrValueLabel(
+  a: { key: string; value: string; unit?: string },
+  t: (key: string, values?: Record<string, string | number>) => string,
+): string {
+  const option = `attrOption.${a.key}.${a.value}`;
+  let value = a.value;
+  try {
+    const translated = t(option);
+    // next-intl отдаёт сам ключ, когда строки нет: значение свободное, а не из списка.
+    if (translated && !translated.includes(option)) value = translated;
+  } catch {
+    value = a.value;
+  }
+  if (!a.unit) return value;
+  let unit = a.unit;
+  try {
+    const translated = t(`attrUnit.${a.unit}`);
+    if (translated && !translated.includes("attrUnit.")) unit = translated;
+  } catch {
+    unit = a.unit;
+  }
+  return `${value} ${unit}`;
+}
+
 export default async function ProductPage({ params }: { params: Promise<Params> }) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
@@ -81,7 +111,26 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
   const attributes = attributesOf(product.attributes);
   const documents = documentsOf(product.documents);
 
+  // Уровень полноты L1–L4 (ТЗ WPP, раздел 5): бейдж покупателю и список недостающего
+  // продавцу в кабинете считает одна и та же чистая функция.
+  const level = passportLevel({
+    kind: product.kind,
+    category: product.category,
+    name: product.name,
+    description: product.description,
+    photoCount: photos.length,
+    documentCount: documents.length,
+    usage: product.usage,
+    hasOrigin: Boolean(product.ownerCompanyId || product.manufacturerName),
+    attributes,
+    attestations: 0,
+  });
+  // Подпись характеристики берётся из шаблона: ключ `netWeight` покупателю ничего не
+  // говорит, а у шаблонного поля подпись есть на всех языках.
+  const attrLabels = new Map(templateFor(product.kind, product.category).map((f) => [f.key, f] as const));
+
   const readiness = tokenizationReadiness({
+    kind: product.kind,
     name: product.name,
     category: product.category,
     description: product.description,
@@ -98,6 +147,8 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
           {t("title")}
         </Link>
         <span className="mx-2">/</span>
+        <span>{t(`kind.${product.kind}`)}</span>
+        <span className="mx-2">·</span>
         <span>{t(`category.${product.category}`)}</span>
       </nav>
 
@@ -105,6 +156,14 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
         <ProductGallery photos={photos} videoUrl={product.videoUrl} name={product.name} closeLabel={t("close")} />
 
         <div>
+          <div className="mb-2 flex flex-wrap items-center gap-2">
+            {level.level > 0 ? (
+              <span className="inline-flex h-7 items-center rounded-full bg-accent px-3 text-[12px] font-semibold text-accent-foreground">
+                L{level.level}
+              </span>
+            ) : null}
+            <span className="text-[12px] uppercase tracking-[0.14em] text-muted">{t(`level.name.${level.level}`)}</span>
+          </div>
           <h1 className="text-[28px] md:text-[34px] font-bold tracking-[-0.02em] leading-tight mb-2">{product.name}</h1>
           {product.brand ? <p className="text-muted mb-1">{product.brand}</p> : null}
 
@@ -174,8 +233,8 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
             <tbody>
               {attributes.map((a) => (
                 <tr key={a.key} className="border-b border-hairline last:border-0">
-                  <td className="px-3 py-2 text-muted w-1/3">{a.key}</td>
-                  <td className="px-3 py-2 num">{a.unit ? `${a.value} ${a.unit}` : a.value}</td>
+                  <td className="px-3 py-2 text-muted w-1/3">{attrLabels.has(a.key) ? t(`attr.${a.key}`) : a.key}</td>
+                  <td className="px-3 py-2 num">{attrValueLabel(a, t)}</td>
                 </tr>
               ))}
             </tbody>

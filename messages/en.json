@@ -3977,7 +3977,7 @@
     "searchPlaceholder": "Name, brand or barcode",
     "search": "Search",
     "allCategories": "All categories",
-    "found": "{count} passports",
+    "found": "Product passports: {count}",
     "empty": "Nothing found yet.",
     "prev": "Previous",
     "next": "Next",
@@ -4112,7 +4112,138 @@
       "inStock": "In stock",
       "outOfStock": "Out of stock",
       "cashback": "cashback {percent}%"
-    }
+    },
+    "kind": {
+      "GOODS": "Physical goods",
+      "DIGITAL": "Digital goods",
+      "SERVICE": "Service",
+      "CLASS": "Class or event",
+      "BOOKING": "Resource booking",
+      "PASS": "Pass or package"
+    },
+    "kindAbout": {
+      "GOODS": "Counted in pieces, weight or volume; kept on a shelf.",
+      "DIGITAL": "A licence, code or download; nothing to keep in stock.",
+      "SERVICE": "Work done by a specialist, on site or at your place.",
+      "CLASS": "Seats in a scheduled slot: a lesson, a training, a workshop.",
+      "BOOKING": "A resource for a time interval: a table, a room, a charger.",
+      "PASS": "A number of visits or a period: ten classes, a month."
+    },
+    "allKinds": "All types",
+    "level": {
+      "name": {
+        "0": "Incomplete",
+        "1": "Basic",
+        "2": "Commercial",
+        "3": "Expert",
+        "4": "Verified"
+      },
+      "next": "to reach L{level} you still need",
+      "l4Note": "L4 is granted by a signed attestation from an expert or a laboratory. Attestations are not issued on the platform yet."
+    },
+    "levelMissing": {
+      "name": "a name",
+      "category": "a category",
+      "photo": "at least one photo",
+      "description": "a description of at least 120 characters",
+      "origin": "the manufacturer: either the brand took over the passport or its name is stated",
+      "document": "at least one document: a certificate, a declaration or a manual",
+      "usageRules": "rules of use: storage, care, contraindications",
+      "attestation": "an expert attestation"
+    },
+    "attr": {
+      "abv": "Alcohol by volume",
+      "allergens": "Allergens",
+      "bringWith": "What to bring",
+      "capacity": "Maximum participants",
+      "care": "Care",
+      "color": "Colour",
+      "contraindications": "Contraindications",
+      "countryOfOrigin": "Country of origin",
+      "delivery": "How it is delivered",
+      "dimensions": "Dimensions",
+      "duration": "Duration",
+      "fits": "Fits",
+      "forWhom": "Who it is for",
+      "form": "Form",
+      "format": "Format",
+      "includes": "What is included",
+      "level": "Level",
+      "licenseType": "Licence",
+      "material": "Material",
+      "model": "Model",
+      "netWeight": "Net weight",
+      "partNumber": "Part number",
+      "platform": "Platform",
+      "power": "Power",
+      "resource": "Resource",
+      "shelfLife": "Shelf life",
+      "size": "Size",
+      "skinType": "Skin type",
+      "slotLength": "Slot length",
+      "standard": "Standard",
+      "storage": "Storage",
+      "style": "Style",
+      "transferable": "Transferable to another person",
+      "validDays": "Valid for",
+      "visits": "Visits",
+      "voltage": "Voltage",
+      "volume": "Volume",
+      "warrantyMonths": "Warranty",
+      "weight": "Weight",
+      "where": "Where it happens"
+    },
+    "attrOption": {
+      "licenseType": {
+        "personal": "personal use",
+        "commercial": "commercial use",
+        "team": "team licence"
+      },
+      "delivery": {
+        "code": "a code",
+        "download": "a download",
+        "account": "access to an account"
+      },
+      "where": {
+        "onsite": "at the seller",
+        "visit": "at your place",
+        "online": "online"
+      },
+      "level": {
+        "beginner": "beginner",
+        "intermediate": "intermediate",
+        "advanced": "advanced"
+      },
+      "format": {
+        "studio": "in the studio",
+        "online": "online"
+      },
+      "transferable": {
+        "yes": "yes",
+        "no": "no"
+      }
+    },
+    "attrUnit": {
+      "g": "g",
+      "kg": "kg",
+      "ml": "ml",
+      "min": "min",
+      "day": "days",
+      "mo": "months",
+      "place": "places",
+      "person": "persons",
+      "visit": "visits",
+      "%": "%",
+      "W": "W",
+      "V": "V"
+    },
+    "attrNotSet": "Not specified",
+    "attrExtra": "Your own properties",
+    "attrRemove": "Remove the property",
+    "attrKeyPlaceholder": "Property",
+    "attrValuePlaceholder": "Value",
+    "attrUnitPlaceholder": "Unit",
+    "attrAdd": "Add a property"
   },
   "cabinetProducts": {
     "title": "Products",
@@ -4143,7 +4274,8 @@
       "photos": "Photos",
       "videoUrl": "Video",
       "video": "Video",
-      "documents": "Documents"
+      "documents": "Documents",
+      "kind": "Type of item"
     },
     "category": {
       "food": "Food",
@@ -4215,7 +4347,9 @@
       "upload_bad_type": "We do not accept this file type.",
       "upload_forbidden": "Your company cannot upload files.",
       "upload_failed": "Upload failed.",
-      "failed": "Could not save."
+      "failed": "Could not save.",
+      "kind_invalid": "Pick the type of the item.",
+      "attr_invalid": "One of the properties does not fit its field: a number must be a number, and a value from a list must be chosen from the list."
     },
     "info": {
       "gtin_free": "No passport with this barcode yet — you are the first.",
@@ -4270,7 +4404,8 @@
         "price": "a price above zero",
         "paused": "the offer is paused"
       }
-    }
+    },
+    "kindHint": "The type decides how availability is measured and which button the buyer gets. Pick it first: the template of properties below depends on it."
   },
   "scanner": {
     "open": "Scan",
@@ -4323,7 +4458,10 @@
       "m": "m",
       "m2": "m²",
       "hour": "hour",
-      "service": "service"
+      "service": "service",
+      "place": "place",
+      "visit": "visit",
+      "license": "license"
     },
     "error": {
       "unauth": "Sign in first.",
@@ -4336,7 +4474,9 @@
       "product_not_found": "This passport is gone, suspended, or merged into another one.",
       "not_found": "No offer to change.",
       "failed": "Could not save."
-    }
+    },
+    "unitsForKind": "Fits this type",
+    "unitsAll": "All units"
   },
   "warehouses": {
     "title": "Warehouses",

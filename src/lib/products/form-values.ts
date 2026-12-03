@@ -7,6 +7,7 @@
 export type ProductFormValues = {
   id?: string;
   name: string;
+  kind: string;
   brand: string;
   manufacturerName: string;
   category: string;
@@ -24,6 +25,7 @@ export type ProductFormValues = {
 export function emptyProduct(language: string): ProductFormValues {
   return {
     name: "",
+    kind: "GOODS",
     brand: "",
     manufacturerName: "",
     category: "other",

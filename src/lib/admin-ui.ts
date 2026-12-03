@@ -30,6 +30,14 @@ export const ADMIN_TILE =
  * предприятия сверху логотип, под ним имя и числа, и `justify-between`
  * растаскивал бы их по углам.
  */
+/**
+ * Плитка выбора внутри формы (слайс DG): тот же вид, но без квадратной пропорции.
+ * Шесть квадратных плиток на телефоне занимают два экрана, а выбор типа позиции —
+ * первый шаг заведения паспорта: он обязан быть видим целиком.
+ */
+export const ADMIN_TILE_CHOICE =
+  "relative flex min-h-[84px] w-full flex-col justify-start overflow-hidden rounded-[22px] border border-hairline bg-card p-3 text-left transition-colors hover:border-accent";
+
 export const ADMIN_TILE_CENTERED =
   "relative flex aspect-square flex-col items-center justify-center overflow-hidden rounded-[22px] border border-hairline bg-card p-4";
 

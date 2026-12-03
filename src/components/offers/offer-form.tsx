@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { deleteOffer, saveOffer, setOfferStatus } from "@/app/actions/offers";
 import { OFFER_CURRENCIES, OFFER_UNITS } from "@/lib/products/offers-rules";
+import { unitsForKind } from "@/lib/products/kinds";
 
 export type OfferInitial = {
   price: string;
@@ -26,10 +27,13 @@ export function OfferForm({
   companyId,
   productId,
   initial,
+  productKind = "GOODS",
 }: {
   companyId: string;
   productId: string;
   initial: OfferInitial;
+  /** Тип позиции паспорта (слайс DG): он решает, какие единицы предлагать первыми. */
+  productKind?: string;
 }) {
   const t = useTranslations("offers");
   const router = useRouter();
@@ -79,12 +83,24 @@ export function OfferForm({
         </label>
         <label className="block space-y-1">
           <span className={label}>{t("unit")}</span>
+          {/* Единицы типа позиции — первой группой: у занятия это место, у абонемента
+              посещение. Остальные остаются доступны: у живых предложений уже стоят
+              единицы, выбранные до слайса DG, и отнять их значило бы запереть правку. */}
           <select value={unit} onChange={(e) => setUnit(e.target.value)} className={field}>
-            {OFFER_UNITS.map((u) => (
-              <option key={u} value={u}>
-                {t(`units.${u}`)}
-              </option>
-            ))}
+            <optgroup label={t("unitsForKind")}>
+              {unitsForKind(productKind).map((u) => (
+                <option key={u} value={u}>
+                  {t(`units.${u}`)}
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label={t("unitsAll")}>
+              {OFFER_UNITS.filter((u) => !unitsForKind(productKind).includes(u)).map((u) => (
+                <option key={u} value={u}>
+                  {t(`units.${u}`)}
+                </option>
+              ))}
+            </optgroup>
           </select>
         </label>
         <label className="block space-y-1">

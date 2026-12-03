@@ -7,6 +7,7 @@ import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { parseGtin } from "@/lib/products/gtin";
 import { isProductCategory } from "@/lib/products/categories";
+import { isProductKind } from "@/lib/products/kinds";
 
 /** Паспорт, который показываем снаружи: не снят надзором, не удалён, не признан дублем. */
 export const VISIBLE_PRODUCT = { suspendedAt: null, deletedAt: null, mergedIntoId: null } as const;
@@ -18,6 +19,7 @@ export type CatalogCard = {
   slug: string;
   name: string;
   brand: string | null;
+  kind: string;
   category: string;
   gtin: string | null;
   photoUrl: string | null;
@@ -40,12 +42,16 @@ export function firstPhotoUrl(photos: unknown): string | null {
 export async function readCatalog(opts: {
   q?: string;
   category?: string;
+  kind?: string;
   page?: number;
 }): Promise<{ rows: CatalogCard[]; total: number; page: number; pages: number }> {
   const page = Math.max(1, Math.floor(opts.page ?? 1));
   const q = (opts.q ?? "").trim();
   const where: Prisma.ProductWhereInput = { ...VISIBLE_PRODUCT };
   if (opts.category && isProductCategory(opts.category)) where.category = opts.category;
+  // Выдуманный тип — это «без отбора», а не пустой список: ссылку правят руками, и пустая
+  // страница читалась бы как «таких позиций нет» (правило DC).
+  if (opts.kind && isProductKind(opts.kind)) where.kind = opts.kind;
   if (q) {
     // Набранное может быть штрихкодом: тогда ищем точно по нему, а не подстрокой — у
     // кода нет «похожих», и частичное совпадение показало бы чужой товар.
@@ -71,6 +77,7 @@ export async function readCatalog(opts: {
         slug: true,
         name: true,
         brand: true,
+        kind: true,
         category: true,
         gtin: true,
         photos: true,
@@ -89,6 +96,7 @@ export async function readCatalog(opts: {
       slug: r.slug,
       name: r.name,
       brand: r.brand,
+      kind: r.kind,
       category: r.category,
       gtin: r.gtin,
       photoUrl: firstPhotoUrl(r.photos),
@@ -120,6 +128,7 @@ export async function readProductBySlug(slug: string) {
       name: true,
       brand: true,
       manufacturerName: true,
+      kind: true,
       category: true,
       language: true,
       description: true,
@@ -179,6 +188,7 @@ export async function readCompanyProducts(companyId: string, take = 100) {
       slug: true,
       name: true,
       brand: true,
+      kind: true,
       category: true,
       gtin: true,
       photos: true,

@@ -3977,7 +3977,7 @@
     "searchPlaceholder": "Nombre, marca o código de barras",
     "search": "Buscar",
     "allCategories": "Todas las categorías",
-    "found": "{count} pasaportes",
+    "found": "Pasaportes de producto: {count}",
     "empty": "Aún no se ha encontrado nada.",
     "prev": "Anterior",
     "next": "Siguiente",
@@ -4112,7 +4112,138 @@
       "inStock": "En stock",
       "outOfStock": "Sin existencias",
       "cashback": "reembolso {percent}%"
-    }
+    },
+    "kind": {
+      "GOODS": "Bienes físicos",
+      "DIGITAL": "Bienes digitales",
+      "SERVICE": "Servicio",
+      "CLASS": "Clase o evento",
+      "BOOKING": "Reserva de recursos",
+      "PASS": "Pase o paquete"
+    },
+    "kindAbout": {
+      "GOODS": "Se cuentan por unidades, peso o volumen; se guardan en un estante.",
+      "DIGITAL": "Una licencia, código o descarga; nada que mantener en inventario.",
+      "SERVICE": "Trabajo realizado por un especialista, en el sitio o en tu domicilio.",
+      "CLASS": "Plazas en un horario programado: una lección, una capacitación, un taller.",
+      "BOOKING": "Un recurso por un intervalo de tiempo: una mesa, una habitación, un cargador.",
+      "PASS": "Un número de visitas o un período: diez clases, un mes."
+    },
+    "allKinds": "Todos los tipos",
+    "level": {
+      "name": {
+        "0": "Incompleto",
+        "1": "Básico",
+        "2": "Comercial",
+        "3": "Experto",
+        "4": "Verificado"
+      },
+      "next": "para alcanzar L{level} aún necesitas",
+      "l4Note": "L4 se concede mediante una certificación firmada por un experto o un laboratorio. Aún no se emiten certificaciones en la plataforma."
+    },
+    "levelMissing": {
+      "name": "un nombre",
+      "category": "una categoría",
+      "photo": "al menos una foto",
+      "description": "una descripción de al menos 120 caracteres",
+      "origin": "el fabricante: o bien la marca se hizo cargo del pasaporte o se indica su nombre",
+      "document": "al menos un documento: un certificado, una declaración o un manual",
+      "usageRules": "reglas de uso: almacenamiento, cuidado, contraindicaciones",
+      "attestation": "una certificación de un experto"
+    },
+    "attr": {
+      "abv": "Graduación alcohólica",
+      "allergens": "Alérgenos",
+      "bringWith": "Qué llevar",
+      "capacity": "Máximo de participantes",
+      "care": "Cuidado",
+      "color": "Color",
+      "contraindications": "Contraindicaciones",
+      "countryOfOrigin": "País de origen",
+      "delivery": "Cómo se entrega",
+      "dimensions": "Dimensiones",
+      "duration": "Duración",
+      "fits": "Compatibilidad",
+      "forWhom": "Para quién",
+      "form": "Forma",
+      "format": "Formato",
+      "includes": "Qué incluye",
+      "level": "Nivel",
+      "licenseType": "Licencia",
+      "material": "Material",
+      "model": "Modelo",
+      "netWeight": "Peso neto",
+      "partNumber": "Número de parte",
+      "platform": "Plataforma",
+      "power": "Potencia",
+      "resource": "Recurso",
+      "shelfLife": "Vida útil",
+      "size": "Tamaño",
+      "skinType": "Tipo de piel",
+      "slotLength": "Duración de la franja",
+      "standard": "Estándar",
+      "storage": "Almacenamiento",
+      "style": "Estilo",
+      "transferable": "Transferible a otra persona",
+      "validDays": "Válido por",
+      "visits": "Visitas",
+      "voltage": "Voltaje",
+      "volume": "Volumen",
+      "warrantyMonths": "Garantía",
+      "weight": "Peso",
+      "where": "Dónde se realiza"
+    },
+    "attrOption": {
+      "licenseType": {
+        "personal": "uso personal",
+        "commercial": "uso comercial",
+        "team": "licencia para equipos"
+      },
+      "delivery": {
+        "code": "un código",
+        "download": "una descarga",
+        "account": "acceso a una cuenta"
+      },
+      "where": {
+        "onsite": "en el lugar del vendedor",
+        "visit": "en tu domicilio",
+        "online": "en línea"
+      },
+      "level": {
+        "beginner": "principiante",
+        "intermediate": "intermedio",
+        "advanced": "avanzado"
+      },
+      "format": {
+        "studio": "en el estudio",
+        "online": "en línea"
+      },
+      "transferable": {
+        "yes": "sí",
+        "no": "no"
+      }
+    },
+    "attrUnit": {
+      "g": "g",
+      "kg": "kg",
+      "ml": "ml",
+      "min": "min",
+      "day": "días",
+      "mo": "meses",
+      "place": "plazas",
+      "person": "personas",
+      "visit": "visitas",
+      "%": "%",
+      "W": "W",
+      "V": "V"
+    },
+    "attrNotSet": "Sin especificar",
+    "attrExtra": "Tus propias propiedades",
+    "attrRemove": "Eliminar la propiedad",
+    "attrKeyPlaceholder": "Propiedad",
+    "attrValuePlaceholder": "Valor",
+    "attrUnitPlaceholder": "Unidad",
+    "attrAdd": "Añadir una propiedad"
   },
   "cabinetProducts": {
     "title": "Productos",
@@ -4143,7 +4274,8 @@
       "photos": "Fotos",
       "videoUrl": "Vídeo",
       "video": "Vídeo",
-      "documents": "Documentos"
+      "documents": "Documentos",
+      "kind": "Tipo de artículo"
     },
     "category": {
       "food": "Alimentos",
@@ -4215,7 +4347,9 @@
       "upload_bad_type": "No aceptamos este tipo de archivo.",
       "upload_forbidden": "Tu empresa no puede subir archivos.",
       "upload_failed": "Error al cargar.",
-      "failed": "No se pudo guardar."
+      "failed": "No se pudo guardar.",
+      "kind_invalid": "Elige el tipo de artículo.",
+      "attr_invalid": "Una de las propiedades no encaja con su campo: un número debe ser un número, y un valor de una lista debe elegirse de la lista."
     },
     "info": {
       "gtin_free": "Aún no hay un pasaporte con este código de barras — eres el primero.",
@@ -4270,7 +4404,8 @@
         "price": "un precio superior a cero",
         "paused": "la oferta está pausada"
       }
-    }
+    },
+    "kindHint": "El tipo determina cómo se mide la disponibilidad y qué botón verá el comprador. Elígelo primero: la plantilla de propiedades de abajo depende de ello."
   },
   "scanner": {
     "open": "Escanear",
@@ -4323,7 +4458,10 @@
       "m": "m",
       "m2": "m²",
       "hour": "hora",
-      "service": "servicio"
+      "service": "servicio",
+      "place": "plaza",
+      "visit": "visita",
+      "license": "licencia"
     },
     "error": {
       "unauth": "Inicia sesión primero.",
@@ -4336,7 +4474,9 @@
       "product_not_found": "Este pasaporte ha desaparecido, está suspendido o se ha fusionado con otro.",
       "not_found": "No hay ninguna oferta para cambiar.",
       "failed": "No se pudo guardar."
-    }
+    },
+    "unitsForKind": "Compatible con este tipo",
+    "unitsAll": "Todas las unidades"
   },
   "warehouses": {
     "title": "Almacenes",

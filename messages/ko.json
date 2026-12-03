@@ -3977,7 +3977,7 @@
     "searchPlaceholder": "이름, 브랜드 또는 바코드",
     "search": "검색",
     "allCategories": "모든 카테고리",
-    "found": "{count}개의 패스포트",
+    "found": "제품 패스포트: {count}",
     "empty": "아직 아무것도 찾지 못했습니다.",
     "prev": "이전",
     "next": "다음",
@@ -4112,7 +4112,138 @@
       "inStock": "재고 있음",
       "outOfStock": "재고 없음",
       "cashback": "캐시백 {percent}%"
-    }
+    },
+    "kind": {
+      "GOODS": "실물 상품",
+      "DIGITAL": "디지털 상품",
+      "SERVICE": "서비스",
+      "CLASS": "수업 또는 행사",
+      "BOOKING": "자원 예약",
+      "PASS": "이용권 또는 패키지"
+    },
+    "kindAbout": {
+      "GOODS": "개수, 무게 또는 부피로 계산하며 선반에 보관합니다.",
+      "DIGITAL": "라이선스, 코드 또는 다운로드로, 재고를 보관할 필요가 없습니다.",
+      "SERVICE": "전문가가 현장이나 고객 위치에서 수행하는 작업.",
+      "CLASS": "예약된 시간대의 좌석: 수업, 교육, 워크숍.",
+      "BOOKING": "일정 시간 동안 사용하는 자원: 테이블, 객실, 충전기.",
+      "PASS": "방문 횟수 또는 기간: 수업 10회, 1개월."
+    },
+    "allKinds": "모든 유형",
+    "level": {
+      "name": {
+        "0": "미완료",
+        "1": "기본",
+        "2": "상용",
+        "3": "전문가",
+        "4": "검증됨"
+      },
+      "next": "L{level} 달성까지 아직 필요한 것",
+      "l4Note": "L4는 전문가 또는 실험실의 서명된 인증서로 부여됩니다. 인증서는 아직 이 플랫폼에서 발급되지 않습니다."
+    },
+    "levelMissing": {
+      "name": "이름",
+      "category": "카테고리",
+      "photo": "사진 최소 1장",
+      "description": "최소 120자 설명",
+      "origin": "제조사: 브랜드가 패스포트를 승계했거나 이름이 표기됨",
+      "document": "문서 최소 1개: 인증서, 선언서 또는 설명서",
+      "usageRules": "사용 규칙: 보관, 관리, 금기 사항",
+      "attestation": "전문가 확인서"
+    },
+    "attr": {
+      "abv": "알코올 도수",
+      "allergens": "알레르겐",
+      "bringWith": "지참물",
+      "capacity": "최대 참가자 수",
+      "care": "관리",
+      "color": "색상",
+      "contraindications": "금기 사항",
+      "countryOfOrigin": "원산지",
+      "delivery": "배송 방식",
+      "dimensions": "치수",
+      "duration": "기간",
+      "fits": "적합 대상",
+      "forWhom": "대상",
+      "form": "형태",
+      "format": "형식",
+      "includes": "구성품",
+      "level": "수준",
+      "licenseType": "라이선스",
+      "material": "재질",
+      "model": "모델",
+      "netWeight": "순중량",
+      "partNumber": "부품 번호",
+      "platform": "플랫폼",
+      "power": "전력",
+      "resource": "리소스",
+      "shelfLife": "유통기한",
+      "size": "사이즈",
+      "skinType": "피부 타입",
+      "slotLength": "슬롯 길이",
+      "standard": "표준",
+      "storage": "보관",
+      "style": "스타일",
+      "transferable": "다른 사람에게 양도 가능",
+      "validDays": "유효 기간",
+      "visits": "방문 수",
+      "voltage": "전압",
+      "volume": "용량",
+      "warrantyMonths": "보증",
+      "weight": "무게",
+      "where": "진행 장소"
+    },
+    "attrOption": {
+      "licenseType": {
+        "personal": "개인용",
+        "commercial": "상업용",
+        "team": "팀 라이선스"
+      },
+      "delivery": {
+        "code": "코드",
+        "download": "다운로드",
+        "account": "계정 액세스"
+      },
+      "where": {
+        "onsite": "판매자 장소",
+        "visit": "고객 장소",
+        "online": "온라인"
+      },
+      "level": {
+        "beginner": "초급",
+        "intermediate": "중급",
+        "advanced": "고급"
+      },
+      "format": {
+        "studio": "스튜디오에서",
+        "online": "온라인"
+      },
+      "transferable": {
+        "yes": "예",
+        "no": "아니오"
+      }
+    },
+    "attrUnit": {
+      "g": "g",
+      "kg": "kg",
+      "ml": "ml",
+      "min": "분",
+      "day": "일",
+      "mo": "개월",
+      "place": "곳",
+      "person": "명",
+      "visit": "회",
+      "%": "%",
+      "W": "W",
+      "V": "V"
+    },
+    "attrNotSet": "지정되지 않음",
+    "attrExtra": "사용자 지정 속성",
+    "attrRemove": "속성 제거",
+    "attrKeyPlaceholder": "속성",
+    "attrValuePlaceholder": "값",
+    "attrUnitPlaceholder": "단위",
+    "attrAdd": "속성 추가"
   },
   "cabinetProducts": {
     "title": "제품",
@@ -4143,7 +4274,8 @@
       "photos": "사진",
       "videoUrl": "동영상",
       "video": "동영상",
-      "documents": "문서"
+      "documents": "문서",
+      "kind": "상품 유형"
     },
     "category": {
       "food": "식품",
@@ -4215,7 +4347,9 @@
       "upload_bad_type": "이 파일 형식은 받지 않습니다.",
       "upload_forbidden": "귀사는 파일을 업로드할 수 없습니다.",
       "upload_failed": "업로드에 실패했습니다.",
-      "failed": "저장할 수 없습니다."
+      "failed": "저장할 수 없습니다.",
+      "kind_invalid": "상품의 유형을 선택하세요.",
+      "attr_invalid": "속성 중 하나가 필드에 맞지 않습니다: 숫자는 숫자여야 하고, 목록 값은 목록에서 선택해야 합니다."
     },
     "info": {
       "gtin_free": "이 바코드의 패스포트는 아직 없습니다 — 귀하가 처음입니다.",
@@ -4270,7 +4404,8 @@
         "price": "0보다 큰 가격",
         "paused": "오퍼가 일시 중지됨"
       }
-    }
+    },
+    "kindHint": "유형은 재고 측정 방식과 구매자가 보게 될 버튼을 결정합니다. 먼저 유형을 선택하세요: 아래의 속성 템플릿이 이에 따라 달라집니다."
   },
   "scanner": {
     "open": "스캔",
@@ -4323,7 +4458,10 @@
       "m": "m",
       "m2": "m²",
       "hour": "시간",
-      "service": "서비스"
+      "service": "서비스",
+      "place": "장소",
+      "visit": "방문",
+      "license": "라이선스"
     },
     "error": {
       "unauth": "먼저 로그인하세요.",
@@ -4336,7 +4474,9 @@
       "product_not_found": "이 패스포트는 삭제되었거나 중단되었거나 다른 패스포트에 병합되었습니다.",
       "not_found": "변경할 오퍼가 없습니다.",
       "failed": "저장할 수 없습니다."
-    }
+    },
+    "unitsForKind": "이 유형에 맞음",
+    "unitsAll": "모든 단위"
   },
   "warehouses": {
     "title": "창고",

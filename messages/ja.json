@@ -3977,7 +3977,7 @@
     "searchPlaceholder": "名前、ブランドまたはバーコード",
     "search": "検索",
     "allCategories": "すべてのカテゴリ",
-    "found": "{count}件のパスポート",
+    "found": "製品パスポート: {count}",
     "empty": "まだ見つかりません。",
     "prev": "前へ",
     "next": "次へ",
@@ -4112,7 +4112,138 @@
       "inStock": "在庫あり",
       "outOfStock": "在庫切れ",
       "cashback": "キャッシュバック {percent}%"
-    }
+    },
+    "kind": {
+      "GOODS": "物理商品",
+      "DIGITAL": "デジタル商品",
+      "SERVICE": "サービス",
+      "CLASS": "クラスまたはイベント",
+      "BOOKING": "リソース予約",
+      "PASS": "パスまたはパッケージ"
+    },
+    "kindAbout": {
+      "GOODS": "個数・重量・容量で数え、棚で保管します。",
+      "DIGITAL": "ライセンス、コード、ダウンロード。在庫の保管は不要です。",
+      "SERVICE": "専門家による作業。現地またはお客様先で実施。",
+      "CLASS": "時間枠で予約する席。レッスン、トレーニング、ワークショップなど。",
+      "BOOKING": "一定時間利用するリソース。テーブル、部屋、充電器など。",
+      "PASS": "回数または期間。10回分のクラス、1か月など。"
+    },
+    "allKinds": "すべての種類",
+    "level": {
+      "name": {
+        "0": "未完了",
+        "1": "基本",
+        "2": "商用",
+        "3": "エキスパート",
+        "4": "認証済み"
+      },
+      "next": "L{level}に到達するには、まだ以下が必要",
+      "l4Note": "L4は、専門家または研究機関による署名付きの証明で付与されます。証明はまだこのプラットフォーム上では発行されていません。"
+    },
+    "levelMissing": {
+      "name": "名前",
+      "category": "カテゴリ",
+      "photo": "写真を少なくとも1枚",
+      "description": "120文字以上の説明",
+      "origin": "製造者：ブランドがパスポートを引き継いだ、または名称が明記されていること",
+      "document": "書類を少なくとも1点（証明書、宣言書またはマニュアル）",
+      "usageRules": "使用ルール（保管、お手入れ、禁忌）",
+      "attestation": "専門家の証明"
+    },
+    "attr": {
+      "abv": "アルコール度数",
+      "allergens": "アレルゲン",
+      "bringWith": "持ち物",
+      "capacity": "最大参加人数",
+      "care": "お手入れ",
+      "color": "色",
+      "contraindications": "禁忌",
+      "countryOfOrigin": "原産国",
+      "delivery": "配送方法",
+      "dimensions": "寸法",
+      "duration": "所要時間",
+      "fits": "適合",
+      "forWhom": "対象",
+      "form": "形状",
+      "format": "形式",
+      "includes": "含まれるもの",
+      "level": "レベル",
+      "licenseType": "ライセンス",
+      "material": "素材",
+      "model": "モデル",
+      "netWeight": "正味重量",
+      "partNumber": "品番",
+      "platform": "プラットフォーム",
+      "power": "電力",
+      "resource": "リソース",
+      "shelfLife": "保存期間",
+      "size": "サイズ",
+      "skinType": "肌質",
+      "slotLength": "スロット長",
+      "standard": "標準",
+      "storage": "ストレージ",
+      "style": "スタイル",
+      "transferable": "他人に譲渡可能",
+      "validDays": "有効日数",
+      "visits": "訪問回数",
+      "voltage": "電圧",
+      "volume": "容量",
+      "warrantyMonths": "保証期間",
+      "weight": "重量",
+      "where": "実施場所"
+    },
+    "attrOption": {
+      "licenseType": {
+        "personal": "個人利用",
+        "commercial": "商用利用",
+        "team": "チームライセンス"
+      },
+      "delivery": {
+        "code": "コード",
+        "download": "ダウンロード",
+        "account": "アカウントへのアクセス"
+      },
+      "where": {
+        "onsite": "販売者の場所で",
+        "visit": "あなたの場所で",
+        "online": "オンライン"
+      },
+      "level": {
+        "beginner": "初級",
+        "intermediate": "中級",
+        "advanced": "上級"
+      },
+      "format": {
+        "studio": "スタジオで",
+        "online": "オンライン"
+      },
+      "transferable": {
+        "yes": "はい",
+        "no": "いいえ"
+      }
+    },
+    "attrUnit": {
+      "g": "g",
+      "kg": "kg",
+      "ml": "ml",
+      "min": "分",
+      "day": "日",
+      "mo": "か月",
+      "place": "か所",
+      "person": "人",
+      "visit": "回",
+      "%": "%",
+      "W": "W",
+      "V": "V"
+    },
+    "attrNotSet": "未指定",
+    "attrExtra": "独自のプロパティ",
+    "attrRemove": "このプロパティを削除",
+    "attrKeyPlaceholder": "プロパティ",
+    "attrValuePlaceholder": "値",
+    "attrUnitPlaceholder": "単位",
+    "attrAdd": "プロパティを追加"
   },
   "cabinetProducts": {
     "title": "製品",
@@ -4143,7 +4274,8 @@
       "photos": "写真",
       "videoUrl": "動画",
       "video": "動画",
-      "documents": "ドキュメント"
+      "documents": "ドキュメント",
+      "kind": "アイテムの種類"
     },
     "category": {
       "food": "食品",
@@ -4215,7 +4347,9 @@
       "upload_bad_type": "このファイル形式は受け付けていません。",
       "upload_forbidden": "貴社はファイルをアップロードできません。",
       "upload_failed": "アップロードに失敗しました。",
-      "failed": "保存できませんでした。"
+      "failed": "保存できませんでした。",
+      "kind_invalid": "アイテムの種類を選択してください。",
+      "attr_invalid": "プロパティの一部が項目に適合していません。数値は数値であり、リストの値はリストから選択してください。"
     },
     "info": {
       "gtin_free": "このバーコードのパスポートはまだありません — あなたが最初です。",
@@ -4270,7 +4404,8 @@
         "price": "0より大きい価格",
         "paused": "オファーは一時停止中"
       }
-    }
+    },
+    "kindHint": "種類によって在庫の測り方と購入者に表示されるボタンが決まります。まずそれを選んでください。以下のプロパティのテンプレートはそれに依存します。"
   },
   "scanner": {
     "open": "スキャン",
@@ -4323,7 +4458,10 @@
       "m": "m",
       "m2": "m\u0000b2",
       "hour": "時間",
-      "service": "サービス"
+      "service": "サービス",
+      "place": "箇所",
+      "visit": "回",
+      "license": "ライセンス"
     },
     "error": {
       "unauth": "まずサインインしてください。",
@@ -4336,7 +4474,9 @@
       "product_not_found": "このパスポートは削除されたか、停止中か、別のものに統合されました。",
       "not_found": "変更するオファーがありません。",
       "failed": "保存できませんでした。"
-    }
+    },
+    "unitsForKind": "この種類に適合",
+    "unitsAll": "すべての単位"
   },
   "warehouses": {
     "title": "倉庫",

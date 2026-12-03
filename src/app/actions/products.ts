@@ -83,6 +83,7 @@ export async function createProduct(companyId: string, input: ProductInput) {
       slug,
       createdByCompanyId: companyId,
       name: v.data.name,
+      kind: v.data.kind,
       brand: v.data.brand,
       manufacturerName: v.data.manufacturerName,
       category: v.data.category,

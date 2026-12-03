@@ -20,7 +20,12 @@ export const OFFER_CURRENCIES = CURRENCIES.filter((c) => !CRYPTO_CURRENCIES.has(
 export type OfferCurrency = (typeof OFFER_CURRENCIES)[number];
 
 /** Единица измерения — свойство продавца: один продаёт колбасу килограммами, другой палками. */
-export const OFFER_UNITS = ["pcs", "pack", "set", "kg", "g", "l", "ml", "m", "m2", "hour", "service"] as const;
+export const OFFER_UNITS = [
+  "pcs", "pack", "set", "kg", "g", "l", "ml", "m", "m2", "hour", "service",
+  // Единицы типов позиции из ТЗ WPP (слайс DG): место в слоте у занятия, посещение у
+  // абонемента, лицензия у цифрового товара. Ни одна из них не лежит на полке.
+  "place", "visit", "license",
+] as const;
 export type OfferUnit = (typeof OFFER_UNITS)[number];
 
 /**
@@ -29,7 +34,7 @@ export type OfferUnit = (typeof OFFER_UNITS)[number];
  * занятие по записи «кончиться на складе» не может. Правило одно на кассу и на
  * витрину — вторая копия разошлась бы с первой.
  */
-const SERVICE_UNITS = new Set(["service", "hour"]);
+const SERVICE_UNITS = new Set(["service", "hour", "place", "visit", "license"]);
 
 export function isServiceUnit(unit: string): boolean {
   return SERVICE_UNITS.has(unit);

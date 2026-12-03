@@ -15,6 +15,7 @@ import { readStockByProduct } from "@/lib/warehouse/read";
 import { readCompanyRates } from "@/lib/loyalty/read";
 import { effectiveCashback } from "@/lib/loyalty/rates";
 import { productLadder, ladderProgress } from "@/lib/products/ladder";
+import { unitsForKind } from "@/lib/products/kinds";
 import { ProductLadder } from "@/components/cabinet/product-ladder";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 
@@ -56,6 +57,7 @@ export default async function CompanyProductEditor({
     ? {
         id: product.id,
         name: product.name,
+        kind: product.kind,
         brand: product.brand ?? "",
         manufacturerName: product.manufacturerName ?? "",
         category: product.category,
@@ -113,6 +115,7 @@ export default async function CompanyProductEditor({
           description: product.description ?? "",
           photoCount: Array.isArray(product.photos) ? product.photos.length : 0,
           gtin: product.gtin,
+          kind: product.kind,
         },
         offer: offer ? { price: Number(offer.price), unit: offer.unit, active: offer.status === "ACTIVE" } : null,
         stockQty: stock?.byWarehouse.reduce((sum, row) => sum + row.qty, 0) ?? 0,
@@ -173,10 +176,12 @@ export default async function CompanyProductEditor({
           <OfferForm
             companyId={company.id}
             productId={product.id}
+            productKind={product.kind}
             initial={{
               price: offer ? String(offer.price) : "",
               currency: offer?.currency ?? "EUR",
-              unit: offer?.unit ?? "pcs",
+              // Умолчание единицы — из типа позиции: у занятия это место, не штука.
+              unit: offer?.unit ?? unitsForKind(product.kind)[0],
               cashbackPercent: offer?.cashbackPercent === null || offer === null ? "" : String(offer.cashbackPercent),
               saleRules: offer?.saleRules ?? "",
               onlineUrl: offer?.onlineUrl ?? "",

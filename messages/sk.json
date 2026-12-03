@@ -3977,7 +3977,7 @@
     "searchPlaceholder": "Názov, značka alebo čiarový kód",
     "search": "Hľadať",
     "allCategories": "Všetky kategórie",
-    "found": "{count} pasov",
+    "found": "Produktové pasy: {count}",
     "empty": "Zatiaľ sa nič nenašlo.",
     "prev": "Predchádzajúca",
     "next": "Ďalšia",
@@ -4112,7 +4112,138 @@
       "inStock": "Skladom",
       "outOfStock": "Vypredané",
       "cashback": "cashback {percent}%"
-    }
+    },
+    "kind": {
+      "GOODS": "Fyzický tovar",
+      "DIGITAL": "Digitálny tovar",
+      "SERVICE": "Služba",
+      "CLASS": "Kurz alebo podujatie",
+      "BOOKING": "Rezervácia zdroja",
+      "PASS": "Permanentka alebo balík"
+    },
+    "kindAbout": {
+      "GOODS": "Počítané na kusy, hmotnosť alebo objem; skladované na policiach.",
+      "DIGITAL": "Licencia, kód alebo stiahnutie; nič, čo treba skladovať.",
+      "SERVICE": "Prácu vykoná špecialista, na mieste alebo u vás.",
+      "CLASS": "Miesta v naplánovanom termíne: lekcia, tréning, workshop.",
+      "BOOKING": "Zdroj na časový interval: stôl, izba, nabíjačka.",
+      "PASS": "Počet návštev alebo obdobie: desať lekcií, mesiac."
+    },
+    "allKinds": "Všetky typy",
+    "level": {
+      "name": {
+        "0": "Neúplné",
+        "1": "Základný",
+        "2": "Komerčný",
+        "3": "Expert",
+        "4": "Overený"
+      },
+      "next": "na dosiahnutie L{level} ešte potrebujete",
+      "l4Note": "Úroveň L4 sa udeľuje na základe podpísanej atestácie od experta alebo laboratória. Atestácie sa na platforme zatiaľ nevydávajú."
+    },
+    "levelMissing": {
+      "name": "názov",
+      "category": "kategóriu",
+      "photo": "aspoň jednu fotografiu",
+      "description": "popis s aspoň 120 znakmi",
+      "origin": "výrobcu: buď značka prevzala pas alebo je uvedený jej názov",
+      "document": "aspoň jeden dokument: certifikát, vyhlásenie alebo návod",
+      "usageRules": "pravidlá používania: skladovanie, starostlivosť, kontraindikácie",
+      "attestation": "odbornú atestáciu"
+    },
+    "attr": {
+      "abv": "Obsah alkoholu",
+      "allergens": "Alergény",
+      "bringWith": "Čo si priniesť",
+      "capacity": "Maximálny počet účastníkov",
+      "care": "Starostlivosť",
+      "color": "Farba",
+      "contraindications": "Kontraindikácie",
+      "countryOfOrigin": "Krajina pôvodu",
+      "delivery": "Spôsob doručenia",
+      "dimensions": "Rozmery",
+      "duration": "Trvanie",
+      "fits": "Vhodné pre",
+      "forWhom": "Pre koho je určené",
+      "form": "Forma",
+      "format": "Formát",
+      "includes": "Čo je súčasťou",
+      "level": "Úroveň",
+      "licenseType": "Licencia",
+      "material": "Materiál",
+      "model": "Model",
+      "netWeight": "Čistá hmotnosť",
+      "partNumber": "Katalógové číslo",
+      "platform": "Platforma",
+      "power": "Výkon",
+      "resource": "Zdroj",
+      "shelfLife": "Trvanlivosť",
+      "size": "Veľkosť",
+      "skinType": "Typ pleti",
+      "slotLength": "Dĺžka slotu",
+      "standard": "Štandard",
+      "storage": "Skladovanie",
+      "style": "Štýl",
+      "transferable": "Prenositeľné na inú osobu",
+      "validDays": "Platné",
+      "visits": "Návštevy",
+      "voltage": "Napätie",
+      "volume": "Objem",
+      "warrantyMonths": "Záruka",
+      "weight": "Hmotnosť",
+      "where": "Kde prebieha"
+    },
+    "attrOption": {
+      "licenseType": {
+        "personal": "na osobné použitie",
+        "commercial": "na komerčné použitie",
+        "team": "tímová licencia"
+      },
+      "delivery": {
+        "code": "kód",
+        "download": "stiahnutie",
+        "account": "prístup k účtu"
+      },
+      "where": {
+        "onsite": "u predajcu",
+        "visit": "u vás",
+        "online": "online"
+      },
+      "level": {
+        "beginner": "začiatočník",
+        "intermediate": "stredne pokročilý",
+        "advanced": "pokročilý"
+      },
+      "format": {
+        "studio": "v štúdiu",
+        "online": "online"
+      },
+      "transferable": {
+        "yes": "áno",
+        "no": "nie"
+      }
+    },
+    "attrUnit": {
+      "g": "g",
+      "kg": "kg",
+      "ml": "ml",
+      "min": "min",
+      "day": "dni",
+      "mo": "mesiace",
+      "place": "miesta",
+      "person": "osoby",
+      "visit": "návštevy",
+      "%": "%",
+      "W": "W",
+      "V": "V"
+    },
+    "attrNotSet": "Neuvedené",
+    "attrExtra": "Vaše vlastné vlastnosti",
+    "attrRemove": "Odstrániť vlastnosť",
+    "attrKeyPlaceholder": "Vlastnosť",
+    "attrValuePlaceholder": "Hodnota",
+    "attrUnitPlaceholder": "Jednotka",
+    "attrAdd": "Pridať vlastnosť"
   },
   "cabinetProducts": {
     "title": "Produkty",
@@ -4143,7 +4274,8 @@
       "photos": "Fotografie",
       "videoUrl": "Video",
       "video": "Video",
-      "documents": "Dokumenty"
+      "documents": "Dokumenty",
+      "kind": "Typ položky"
     },
     "category": {
       "food": "Potraviny",
@@ -4215,7 +4347,9 @@
       "upload_bad_type": "Tento typ súboru neakceptujeme.",
       "upload_forbidden": "Vaša spoločnosť nemôže nahrávať súbory.",
       "upload_failed": "Nahrávanie zlyhalo.",
-      "failed": "Nepodarilo sa uložiť."
+      "failed": "Nepodarilo sa uložiť.",
+      "kind_invalid": "Vyberte typ položky.",
+      "attr_invalid": "Jedna z vlastností nezodpovedá svojmu poľu: číslo musí byť číslo a hodnota zo zoznamu musí byť vybratá zo zoznamu."
     },
     "info": {
       "gtin_free": "S týmto čiarovým kódom zatiaľ neexistuje žiadny pas — ste prví.",
@@ -4270,7 +4404,8 @@
         "price": "cena nad nulou",
         "paused": "ponuka je pozastavená"
       }
-    }
+    },
+    "kindHint": "Typ určuje, ako sa meria dostupnosť a ktoré tlačidlo kupujúci dostane. Vyberte ho ako prvé: šablóna vlastností nižšie od neho závisí."
   },
   "scanner": {
     "open": "Skenovať",
@@ -4323,7 +4458,10 @@
       "m": "m",
       "m2": "m²",
       "hour": "hodina",
-      "service": "služba"
+      "service": "služba",
+      "place": "miesto",
+      "visit": "návšteva",
+      "license": "licencia"
     },
     "error": {
       "unauth": "Najprv sa prihláste.",
@@ -4336,7 +4474,9 @@
       "product_not_found": "Tento pas už neexistuje, je pozastavený alebo zlúčený do iného.",
       "not_found": "Žiadna ponuka na zmenu.",
       "failed": "Nepodarilo sa uložiť."
-    }
+    },
+    "unitsForKind": "Hodí sa pre tento typ",
+    "unitsAll": "Všetky jednotky"
   },
   "warehouses": {
     "title": "Sklady",

@@ -1,0 +1,198 @@
+/**
+ * Шаблоны атрибутов паспорта (ТЗ WPP, разделы 4 и 5), слайс DG.
+ *
+ * До слайса характеристики были свободными парами «ключ — значение», и это верно для
+ * хвоста («у кабеля и у сыра общих колонок не бывает», решение BB), но неверно для
+ * начала: продавец не знает, **что** от него ждут, и у трёх продавцов одной футболки
+ * получались «размер», «Размер» и «size». Шаблон отвечает на этот вопрос за него.
+ *
+ * Шаблон — в коде, а не в базе: по нему строится форма, проверка и подписи на всех
+ * языках, и новое поле приходит с переводом, а не пустой строкой (то же правило, что у
+ * реестра типов и видов заведения). Свободные пары **остаются**: шаблон задаёт начало,
+ * а не потолок.
+ *
+ * Собирается шаблон из двух частей — по типу позиции и по категории. Общий ключ у обеих
+ * частей не дублируется: ближе к позиции — сильнее (тот же порядок, которым BD выбирает
+ * ставку кэшбэка: товар → категория → предприятие).
+ */
+import { isProductCategory } from "@/lib/products/categories";
+import { isProductKind, type ProductKind } from "@/lib/products/kinds";
+
+/**
+ * `select` — закрытый список: у «уровня занятия» три значения во всём мире, и свободная
+ * строка тут означала бы, что фильтр по уровню не построить никогда.
+ */
+export type AttrType = "text" | "number" | "select";
+
+export type AttrField = {
+  key: string;
+  type: AttrType;
+  /** Единица печатается рядом со значением и не набирается руками. */
+  unit?: string;
+  options?: readonly string[];
+  /** Уровень полноты, на котором поле становится обязательным (ТЗ, раздел 5). */
+  level: 1 | 2 | 3;
+};
+
+/** Поля по типу позиции — они осмысленны у любой категории этого типа. */
+const BY_KIND: Record<ProductKind, readonly AttrField[]> = {
+  GOODS: [
+    { key: "model", type: "text", level: 2 },
+    { key: "weight", type: "number", unit: "g", level: 2 },
+    { key: "countryOfOrigin", type: "text", level: 3 },
+  ],
+  DIGITAL: [
+    { key: "licenseType", type: "select", options: ["personal", "commercial", "team"], level: 2 },
+    { key: "delivery", type: "select", options: ["code", "download", "account"], level: 2 },
+    { key: "platform", type: "text", level: 2 },
+  ],
+  SERVICE: [
+    { key: "duration", type: "number", unit: "min", level: 2 },
+    { key: "where", type: "select", options: ["onsite", "visit", "online"], level: 2 },
+    { key: "includes", type: "text", level: 2 },
+  ],
+  CLASS: [
+    // Минимум шаблона «Занятие» из раздела 11 ТЗ: стиль, уровень, длительность, язык,
+    // максимум участников, формат, что взять с собой, противопоказания.
+    { key: "style", type: "text", level: 2 },
+    { key: "level", type: "select", options: ["beginner", "intermediate", "advanced"], level: 2 },
+    { key: "duration", type: "number", unit: "min", level: 2 },
+    { key: "format", type: "select", options: ["studio", "online"], level: 2 },
+    { key: "capacity", type: "number", unit: "place", level: 2 },
+    { key: "forWhom", type: "text", level: 2 },
+    { key: "bringWith", type: "text", level: 3 },
+    { key: "contraindications", type: "text", level: 3 },
+  ],
+  BOOKING: [
+    { key: "resource", type: "text", level: 2 },
+    { key: "slotLength", type: "number", unit: "min", level: 2 },
+    { key: "capacity", type: "number", unit: "person", level: 2 },
+  ],
+  PASS: [
+    { key: "visits", type: "number", unit: "visit", level: 2 },
+    { key: "validDays", type: "number", unit: "day", level: 2 },
+    { key: "transferable", type: "select", options: ["yes", "no"], level: 3 },
+  ],
+};
+
+/** Уточнение по категории — поверх типа. Заведены те, где спрашивать нечего иное. */
+const BY_CATEGORY: Record<string, readonly AttrField[]> = {
+  food: [
+    { key: "netWeight", type: "number", unit: "g", level: 2 },
+    { key: "shelfLife", type: "number", unit: "day", level: 2 },
+    { key: "storage", type: "text", level: 3 },
+    { key: "allergens", type: "text", level: 3 },
+  ],
+  drinks: [
+    { key: "volume", type: "number", unit: "ml", level: 2 },
+    { key: "abv", type: "number", unit: "%", level: 2 },
+    { key: "storage", type: "text", level: 3 },
+  ],
+  electronics: [
+    { key: "power", type: "number", unit: "W", level: 2 },
+    { key: "voltage", type: "number", unit: "V", level: 2 },
+    { key: "warrantyMonths", type: "number", unit: "mo", level: 3 },
+  ],
+  clothing: [
+    { key: "size", type: "text", level: 2 },
+    { key: "color", type: "text", level: 2 },
+    { key: "material", type: "text", level: 2 },
+    { key: "care", type: "text", level: 3 },
+  ],
+  beauty: [
+    { key: "volume", type: "number", unit: "ml", level: 2 },
+    { key: "skinType", type: "text", level: 2 },
+    { key: "allergens", type: "text", level: 3 },
+  ],
+  health: [
+    { key: "form", type: "text", level: 2 },
+    { key: "contraindications", type: "text", level: 3 },
+  ],
+  auto: [
+    { key: "fits", type: "text", level: 2 },
+    { key: "partNumber", type: "text", level: 2 },
+  ],
+  materials: [
+    { key: "dimensions", type: "text", level: 2 },
+    { key: "material", type: "text", level: 2 },
+  ],
+  home: [{ key: "dimensions", type: "text", level: 2 }],
+  industrial: [{ key: "standard", type: "text", level: 3 }],
+  agriculture: [{ key: "netWeight", type: "number", unit: "kg", level: 2 }],
+  services: [],
+  other: [],
+};
+
+/** Все ключи шаблонов — по ним тест требует подписи на каждом языке. */
+export const ALL_ATTR_KEYS: readonly string[] = Array.from(
+  new Set([
+    ...Object.values(BY_KIND).flatMap((f) => f.map((x) => x.key)),
+    ...Object.values(BY_CATEGORY).flatMap((f) => f.map((x) => x.key)),
+  ]),
+).sort();
+
+/** Все значения закрытых списков — им тоже нужны слова. */
+export const ALL_ATTR_OPTIONS: readonly { key: string; option: string }[] = Array.from(
+  new Map(
+    [...Object.values(BY_KIND).flat(), ...Object.values(BY_CATEGORY).flat()]
+      .filter((f) => f.options)
+      .flatMap((f) => f.options!.map((o) => [`${f.key}.${o}`, { key: f.key, option: o }] as const)),
+  ).values(),
+);
+
+/**
+ * Шаблон позиции: поля типа, затем уточнения категории. Повтор ключа не плодится —
+ * побеждает тот, который ближе к позиции (категория сильнее типа).
+ */
+export function templateFor(kind: string, category: string): AttrField[] {
+  const byKind = isProductKind(kind) ? BY_KIND[kind] : BY_KIND.GOODS;
+  const byCategory = isProductCategory(category) ? (BY_CATEGORY[category] ?? []) : [];
+  const seen = new Set(byCategory.map((f) => f.key));
+  return [...byCategory, ...byKind.filter((f) => !seen.has(f.key))];
+}
+
+export type AttrValue = { key: string; value: string; unit?: string };
+
+/**
+ * Значение по шаблону: число — числом, закрытый список — своим значением. Отказ вслух, а
+ * не молчаливое обнуление: молча выброшенная характеристика через месяц читается как
+ * «продавец её не указал».
+ */
+export function checkAttrValue(field: AttrField, value: string): boolean {
+  const text = value.trim();
+  if (!text) return true;
+  if (field.type === "number") return /^-?\d+([.,]\d+)?$/.test(text);
+  if (field.type === "select") return (field.options ?? []).includes(text);
+  return text.length <= 400;
+}
+
+/** Первая негодная строка шаблона — её ключ и уходит в отказ формы. */
+export function badTemplateAttr(kind: string, category: string, attrs: readonly AttrValue[]): string | null {
+  const fields = new Map(templateFor(kind, category).map((f) => [f.key, f]));
+  for (const a of attrs) {
+    const field = fields.get(a.key);
+    if (field && !checkAttrValue(field, a.value)) return a.key;
+  }
+  return null;
+}
+
+/**
+ * Чего не хватает по шаблону до уровня `level`. Пустое значение и отсутствие строки —
+ * одно и то же: незаполненное поле не заполнено.
+ */
+export function missingTemplateFields(
+  kind: string,
+  category: string,
+  attrs: readonly AttrValue[],
+  level: 1 | 2 | 3,
+): string[] {
+  const filled = new Set(attrs.filter((a) => a.value.trim()).map((a) => a.key));
+  return templateFor(kind, category)
+    .filter((f) => f.level <= level && !filled.has(f.key))
+    .map((f) => f.key);
+}
+
+/** Единица поля шаблона: её печатает страница, а продавец не набирает руками. */
+export function unitOfField(kind: string, category: string, key: string): string | undefined {
+  return templateFor(kind, category).find((f) => f.key === key)?.unit;
+}

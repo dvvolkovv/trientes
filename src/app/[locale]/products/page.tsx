@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { SUPPORTED_LOCALES } from "@/lib/locales";
 import { PRODUCT_CATEGORIES } from "@/lib/products/categories";
+import { PRODUCT_KINDS, kindSpec } from "@/lib/products/kinds";
+import { CardIcon } from "@/components/company-card/icons";
 import { readCatalog } from "@/lib/products/read";
 import { ProductBarcodeSearch } from "@/components/product/barcode-search";
 
@@ -10,7 +12,7 @@ export const dynamic = "force-dynamic";
 
 const SITE = "https://trientes.org";
 
-type SearchParams = { q?: string; category?: string; page?: string };
+type SearchParams = { q?: string; category?: string; kind?: string; page?: string };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -40,12 +42,14 @@ export default async function ProductCatalog({
 
   const q = (sp.q ?? "").trim();
   const category = (sp.category ?? "").trim();
-  const { rows, total, page, pages } = await readCatalog({ q, category, page: Number(sp.page ?? "1") });
+  const kind = (sp.kind ?? "").trim();
+  const { rows, total, page, pages } = await readCatalog({ q, category, kind, page: Number(sp.page ?? "1") });
 
   const query = (next: Record<string, string | number>) => {
     const u = new URLSearchParams();
     if (q) u.set("q", q);
     if (category) u.set("category", category);
+    if (kind) u.set("kind", kind);
     for (const [k, v] of Object.entries(next)) u.set(k, String(v));
     return `?${u.toString()}`;
   };
@@ -65,6 +69,14 @@ export default async function ProductCatalog({
           placeholder={t("searchPlaceholder")}
           className="flex-1 min-w-[200px] bg-card border border-hairline rounded-md px-3 py-2 text-sm"
         />
+        <select name="kind" defaultValue={kind} className="bg-card border border-hairline rounded-md px-3 py-2 text-base md:text-sm">
+          <option value="">{t("allKinds")}</option>
+          {PRODUCT_KINDS.map((k) => (
+            <option key={k} value={k}>
+              {t(`kind.${k}`)}
+            </option>
+          ))}
+        </select>
         <select
           name="category"
           defaultValue={category}
@@ -106,13 +118,16 @@ export default async function ProductCatalog({
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={r.photoUrl} alt={r.name} className="w-full h-full object-cover" loading="lazy" />
                 ) : (
-                  <span className="text-3xl opacity-40">📦</span>
+                  // Знак типа позиции вместо эмодзи-коробки: у занятия коробки нет.
+                  <CardIcon name={kindSpec(r.kind).icon} className="h-8 w-8 opacity-40" />
                 )}
               </div>
               <div className="p-3">
                 <div className="text-sm font-medium leading-tight mb-1">{r.name}</div>
                 {r.brand ? <div className="text-xs text-muted">{r.brand}</div> : null}
                 <div className="text-[11px] text-muted mt-2 flex items-center gap-2">
+                  <span>{t(`kind.${r.kind}`)}</span>
+                  <span>·</span>
                   <span>{t(`category.${r.category}`)}</span>
                   {r.hasVideo ? <span title={t("hasVideo")}>🎬</span> : null}
                 </div>

@@ -3977,7 +3977,7 @@
     "searchPlaceholder": "名称、品牌或条码",
     "search": "搜索",
     "allCategories": "所有类别",
-    "found": "{count} 份护照",
+    "found": "产品护照：{count}",
     "empty": "尚未找到任何内容.",
     "prev": "上一页",
     "next": "下一页",
@@ -4112,7 +4112,138 @@
       "inStock": "有货",
       "outOfStock": "无货",
       "cashback": "返现 {percent}%"
-    }
+    },
+    "kind": {
+      "GOODS": "实物商品",
+      "DIGITAL": "数字商品",
+      "SERVICE": "服务",
+      "CLASS": "课程或活动",
+      "BOOKING": "资源预订",
+      "PASS": "次卡或套餐"
+    },
+    "kindAbout": {
+      "GOODS": "以件数、重量或体积计量；放在货架上保管。",
+      "DIGITAL": "许可证、代码或下载；无需备货。",
+      "SERVICE": "由专业人士完成的工作，可在现场或上门。",
+      "CLASS": "按排期场次的座位：课程、培训、工作坊。",
+      "BOOKING": "在一段时间内使用的资源：餐桌、房间、充电桩。",
+      "PASS": "一定次数或一段时间：十次课程、一个月。"
+    },
+    "allKinds": "所有类型",
+    "level": {
+      "name": {
+        "0": "不完整",
+        "1": "基础",
+        "2": "商业",
+        "3": "专家",
+        "4": "已验证"
+      },
+      "next": "要达到 L{level}，你还需要",
+      "l4Note": "L4 由专家或实验室签署的证明授予。平台上尚未签发证明。"
+    },
+    "levelMissing": {
+      "name": "一个名称",
+      "category": "一个类别",
+      "photo": "至少一张照片",
+      "description": "至少 120 个字符的描述",
+      "origin": "制造商：要么品牌已接管该护照，要么注明其名称",
+      "document": "至少一份文件: 证书、声明或手册",
+      "usageRules": "使用规则: 储存、护理、禁忌",
+      "attestation": "专家证明"
+    },
+    "attr": {
+      "abv": "酒精度",
+      "allergens": "过敏原",
+      "bringWith": "需携带",
+      "capacity": "最大参与人数",
+      "care": "护理",
+      "color": "颜色",
+      "contraindications": "禁忌",
+      "countryOfOrigin": "原产国",
+      "delivery": "交付方式",
+      "dimensions": "尺寸",
+      "duration": "时长",
+      "fits": "适配",
+      "forWhom": "适用人群",
+      "form": "形式",
+      "format": "格式",
+      "includes": "包含内容",
+      "level": "等级",
+      "licenseType": "许可证",
+      "material": "材质",
+      "model": "型号",
+      "netWeight": "净重",
+      "partNumber": "零件编号",
+      "platform": "平台",
+      "power": "功率",
+      "resource": "资源",
+      "shelfLife": "保质期",
+      "size": "尺码",
+      "skinType": "肤质",
+      "slotLength": "插槽长度",
+      "standard": "标准",
+      "storage": "储存",
+      "style": "风格",
+      "transferable": "可转让给他人",
+      "validDays": "有效期",
+      "visits": "访问次数",
+      "voltage": "电压",
+      "volume": "容量",
+      "warrantyMonths": "保修期",
+      "weight": "重量",
+      "where": "进行地点"
+    },
+    "attrOption": {
+      "licenseType": {
+        "personal": "个人使用",
+        "commercial": "商业使用",
+        "team": "团队许可"
+      },
+      "delivery": {
+        "code": "代码",
+        "download": "下载",
+        "account": "账户访问权限"
+      },
+      "where": {
+        "onsite": "在卖家处",
+        "visit": "在您处",
+        "online": "在线"
+      },
+      "level": {
+        "beginner": "初级",
+        "intermediate": "中级",
+        "advanced": "高级"
+      },
+      "format": {
+        "studio": "在工作室",
+        "online": "在线"
+      },
+      "transferable": {
+        "yes": "是",
+        "no": "否"
+      }
+    },
+    "attrUnit": {
+      "g": "克",
+      "kg": "千克",
+      "ml": "毫升",
+      "min": "分钟",
+      "day": "天",
+      "mo": "月",
+      "place": "名额",
+      "person": "人",
+      "visit": "次",
+      "%": "%",
+      "W": "瓦",
+      "V": "伏"
+    },
+    "attrNotSet": "未指定",
+    "attrExtra": "自定义属性",
+    "attrRemove": "移除此属性",
+    "attrKeyPlaceholder": "属性",
+    "attrValuePlaceholder": "值",
+    "attrUnitPlaceholder": "单位",
+    "attrAdd": "添加属性"
   },
   "cabinetProducts": {
     "title": "产品",
@@ -4143,7 +4274,8 @@
       "photos": "照片",
       "videoUrl": "视频",
       "video": "视频",
-      "documents": "文档"
+      "documents": "文档",
+      "kind": "商品类型"
     },
     "category": {
       "food": "食品",
@@ -4215,7 +4347,9 @@
       "upload_bad_type": "我们不接受此文件类型。",
       "upload_forbidden": "您的公司无法上传文件。",
       "upload_failed": "上传失败。",
-      "failed": "无法保存。"
+      "failed": "无法保存。",
+      "kind_invalid": "请选择该商品的类型.",
+      "attr_invalid": "有一个属性与其字段不匹配：数字字段必须是数字，列表字段必须从列表中选择。"
     },
     "info": {
       "gtin_free": "该条形码尚无护照——您是第一个。",
@@ -4270,7 +4404,8 @@
         "price": "高于零的价格",
         "paused": "报价已暂停"
       }
-    }
+    },
+    "kindHint": "类型决定如何衡量可用量，以及买家会看到哪个按钮。请先选择类型：下方的属性模板取决于它。"
   },
   "scanner": {
     "open": "扫描",
@@ -4323,7 +4458,10 @@
       "m": "米",
       "m2": "平方米",
       "hour": "小时",
-      "service": "服务"
+      "service": "服务",
+      "place": "个位置",
+      "visit": "次访问",
+      "license": "份许可"
     },
     "error": {
       "unauth": "请先登录。",
@@ -4336,7 +4474,9 @@
       "product_not_found": "此护照已删除、已暂停或已与其他合并。",
       "not_found": "没有可更改的报价。",
       "failed": "无法保存。"
-    }
+    },
+    "unitsForKind": "适用于此类型",
+    "unitsAll": "所有单位"
   },
   "warehouses": {
     "title": "仓库",

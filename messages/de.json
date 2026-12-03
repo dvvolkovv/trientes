@@ -3977,7 +3977,7 @@
     "searchPlaceholder": "Name, Marke oder Barcode",
     "search": "Suchen",
     "allCategories": "Alle Kategorien",
-    "found": "{count} Produktpässe",
+    "found": "Produktpässe: {count}",
     "empty": "Noch nichts gefunden.",
     "prev": "Zurück",
     "next": "Weiter",
@@ -4112,7 +4112,138 @@
       "inStock": "Auf Lager",
       "outOfStock": "Nicht vorrätig",
       "cashback": "Cashback {percent}%"
-    }
+    },
+    "kind": {
+      "GOODS": "Physische Waren",
+      "DIGITAL": "Digitale Güter",
+      "SERVICE": "Dienstleistung",
+      "CLASS": "Kurs oder Veranstaltung",
+      "BOOKING": "Ressourcenbuchung",
+      "PASS": "Pass oder Paket"
+    },
+    "kindAbout": {
+      "GOODS": "In Stückzahl, Gewicht oder Volumen gezählt; wird im Regal aufbewahrt",
+      "DIGITAL": "Eine Lizenz, ein Code oder ein Download; nichts zum Lagern",
+      "SERVICE": "Arbeit durch eine Fachkraft, vor Ort oder bei Ihnen",
+      "CLASS": "Plätze in einem festgelegten Termin: eine Unterrichtsstunde, ein Training, ein Workshop",
+      "BOOKING": "Eine Ressource für ein Zeitintervall: ein Tisch, ein Raum, ein Ladegerät",
+      "PASS": "Eine Anzahl von Besuchen oder ein Zeitraum: zehn Kurse, ein Monat"
+    },
+    "allKinds": "Alle Arten",
+    "level": {
+      "name": {
+        "0": "Unvollständig",
+        "1": "Basis",
+        "2": "Kommerziell",
+        "3": "Experte",
+        "4": "Verifiziert"
+      },
+      "next": "um L{level} zu erreichen, benötigen Sie noch",
+      "l4Note": "L4 wird durch eine unterschriebene Bescheinigung eines Experten oder Labors vergeben. Bescheinigungen werden auf der Plattform noch nicht ausgestellt"
+    },
+    "levelMissing": {
+      "name": "einen Namen",
+      "category": "eine Kategorie",
+      "photo": "mindestens ein Foto",
+      "description": "eine Beschreibung mit mindestens 120 Zeichen",
+      "origin": "der Hersteller: Entweder die Marke hat den Pass übernommen oder ihr Name ist angegeben",
+      "document": "mindestens ein Dokument: ein Zertifikat, eine Erklärung oder eine Anleitung",
+      "usageRules": "Nutzungsregeln: Lagerung, Pflege, Kontraindikationen",
+      "attestation": "eine Expertenbescheinigung"
+    },
+    "attr": {
+      "abv": "Alkoholgehalt",
+      "allergens": "Allergene",
+      "bringWith": "Was mitzubringen ist",
+      "capacity": "Maximale Teilnehmerzahl",
+      "care": "Pflege",
+      "color": "Farbe",
+      "contraindications": "Kontraindikationen",
+      "countryOfOrigin": "Herkunftsland",
+      "delivery": "Wie es geliefert wird",
+      "dimensions": "Abmessungen",
+      "duration": "Dauer",
+      "fits": "Passend für",
+      "forWhom": "Für wen",
+      "form": "Form",
+      "format": "Format",
+      "includes": "Lieferumfang",
+      "level": "Stufe",
+      "licenseType": "Lizenz",
+      "material": "Material",
+      "model": "Modell",
+      "netWeight": "Nettogewicht",
+      "partNumber": "Teilenummer",
+      "platform": "Plattform",
+      "power": "Leistung",
+      "resource": "Ressource",
+      "shelfLife": "Haltbarkeit",
+      "size": "Größe",
+      "skinType": "Hauttyp",
+      "slotLength": "Schlitzlänge",
+      "standard": "Standard",
+      "storage": "Lagerung",
+      "style": "Stil",
+      "transferable": "Übertragbar auf eine andere Person",
+      "validDays": "Gültig für",
+      "visits": "Besuche",
+      "voltage": "Spannung",
+      "volume": "Volumen",
+      "warrantyMonths": "Garantie",
+      "weight": "Gewicht",
+      "where": "Wo es stattfindet"
+    },
+    "attrOption": {
+      "licenseType": {
+        "personal": "private Nutzung",
+        "commercial": "kommerzielle Nutzung",
+        "team": "Teamlizenz"
+      },
+      "delivery": {
+        "code": "ein Code",
+        "download": "ein Download",
+        "account": "Zugang zu einem Konto"
+      },
+      "where": {
+        "onsite": "beim Verkäufer",
+        "visit": "bei Ihnen",
+        "online": "online"
+      },
+      "level": {
+        "beginner": "Anfänger",
+        "intermediate": "Mittelstufe",
+        "advanced": "Fortgeschritten"
+      },
+      "format": {
+        "studio": "im Studio",
+        "online": "online"
+      },
+      "transferable": {
+        "yes": "ja",
+        "no": "nein"
+      }
+    },
+    "attrUnit": {
+      "g": "g",
+      "kg": "kg",
+      "ml": "ml",
+      "min": "Min",
+      "day": "Tage",
+      "mo": "Monate",
+      "place": "Plätze",
+      "person": "Personen",
+      "visit": "Besuche",
+      "%": "%",
+      "W": "W",
+      "V": "V"
+    },
+    "attrNotSet": "Nicht angegeben",
+    "attrExtra": "Eigene Eigenschaften",
+    "attrRemove": "Eigenschaft entfernen",
+    "attrKeyPlaceholder": "Eigenschaft",
+    "attrValuePlaceholder": "Wert",
+    "attrUnitPlaceholder": "Einheit",
+    "attrAdd": "Eigenschaft hinzufügen"
   },
   "cabinetProducts": {
     "title": "Produkte",
@@ -4143,7 +4274,8 @@
       "photos": "Fotos",
       "videoUrl": "Video-URL",
       "video": "Video",
-      "documents": "Dokumente"
+      "documents": "Dokumente",
+      "kind": "Artikeltyp"
     },
     "category": {
       "food": "Lebensmittel",
@@ -4215,7 +4347,9 @@
       "upload_bad_type": "Dieser Dateityp wird nicht akzeptiert.",
       "upload_forbidden": "Ihr Unternehmen kann keine Dateien hochladen.",
       "upload_failed": "Upload fehlgeschlagen.",
-      "failed": "Speichern nicht möglich."
+      "failed": "Speichern nicht möglich.",
+      "kind_invalid": "Wählen Sie den Artikeltyp.",
+      "attr_invalid": "Eine der Eigenschaften passt nicht zu ihrem Feld: Eine Zahl muss eine Zahl sein, und ein Wert aus einer Liste muss aus der Liste ausgewählt werden."
     },
     "info": {
       "gtin_free": "Noch kein Pass mit diesem Barcode — Sie sind die/der Erste.",
@@ -4270,7 +4404,8 @@
         "price": "ein Preis über 0",
         "paused": "das Angebot ist pausiert"
       }
-    }
+    },
+    "kindHint": "Der Typ bestimmt, wie die Verfügbarkeit gemessen wird und welchen Button der Käufer erhält. Wählen Sie ihn zuerst: Die Vorlage der untenstehenden Eigenschaften hängt davon ab."
   },
   "scanner": {
     "open": "Scannen",
@@ -4323,7 +4458,10 @@
       "m": "m",
       "m2": "m²",
       "hour": "Stunde",
-      "service": "Service"
+      "service": "Service",
+      "place": "Platz",
+      "visit": "Besuch",
+      "license": "Lizenz"
     },
     "error": {
       "unauth": "Melden Sie sich zuerst an.",
@@ -4336,7 +4474,9 @@
       "product_not_found": "Dieser Pass ist nicht mehr vorhanden, gesperrt oder mit einem anderen zusammengeführt.",
       "not_found": "Kein Angebot zum Ändern.",
       "failed": "Konnte nicht gespeichert werden."
-    }
+    },
+    "unitsForKind": "Passt zu diesem Typ",
+    "unitsAll": "Alle Einheiten"
   },
   "warehouses": {
     "title": "Lager",
@@ -5142,7 +5282,7 @@
       "copied": "Kopiert",
       "kind": {
         "PROMO": "Angebot",
-        "EVENT": "Event",
+        "EVENT": "Veranstaltung",
         "NEWS": "Neuigkeiten"
       },
       "action": {

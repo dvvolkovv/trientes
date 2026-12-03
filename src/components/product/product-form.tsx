@@ -5,8 +5,12 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { createProduct, findProductByGtin, updateProduct } from "@/app/actions/products";
 import { PRODUCT_CATEGORIES } from "@/lib/products/categories";
+import { passportLevel } from "@/lib/products/level";
+import { KindTiles } from "@/components/product/kind-tiles";
+import { AttrFields } from "@/components/product/attr-fields";
+import { LevelMeter } from "@/components/product/level-meter";
 import { DOCUMENT_KINDS } from "@/lib/products/validate";
-import { MAX_ATTRS, MAX_DOCS, MAX_PHOTOS } from "@/lib/products/rules";
+import { MAX_DOCS, MAX_PHOTOS } from "@/lib/products/rules";
 import { BarcodeScanButton } from "@/components/barcode/scan-button";
 import { DictateButton } from "@/components/product/dictate-button";
 import type { ProductFormValues } from "@/lib/products/form-values";
@@ -45,6 +49,23 @@ export function ProductForm({
 
   const set = <K extends keyof ProductFormValues>(key: K, value: ProductFormValues[K]) =>
     setV((prev) => ({ ...prev, [key]: value }));
+
+  /**
+   * Уровень считается на каждый набранный знак: человек должен видеть, что именно
+   * поднимает карточку, пока он её заполняет, а не после сохранения.
+   */
+  const level = passportLevel({
+    kind: v.kind,
+    category: v.category,
+    name: v.name,
+    description: v.description,
+    photoCount: v.photos.length,
+    documentCount: v.documents.length,
+    usage: v.usage,
+    hasOrigin: Boolean(v.manufacturerName.trim() || v.brand.trim()),
+    attributes: v.attributes,
+    attestations: 0,
+  });
 
   async function upload(slot: "photo" | "video" | "document", file: File) {
     setUploading(true);
@@ -111,6 +132,15 @@ export function ProductForm({
   return (
     <div className="space-y-5 max-w-[720px]">
       {willPropose ? <p className="text-sm text-muted border border-hairline rounded-md p-3">{t("willPropose")}</p> : null}
+
+      <LevelMeter result={level} />
+
+      <section className="space-y-2">
+        <span className={LABEL}>{t("field.kind")}</span>
+        {/* Тип решает единицу продажи и кнопку покупателя, поэтому он первым. */}
+        <KindTiles value={v.kind} onChange={(kind) => set("kind", kind)} />
+        <span className="block text-[11px] text-muted">{t("kindHint")}</span>
+      </section>
 
       <label className="block space-y-1">
         <span className={LABEL}>{t("field.gtin")}</span>
@@ -208,57 +238,8 @@ export function ProductForm({
 
       <section className="space-y-2">
         <span className={LABEL}>{t("field.attributes")}</span>
-        {v.attributes.map((a, i) => (
-          <div key={i} className="flex gap-2">
-            <input
-              value={a.key}
-              placeholder={t("attrKey")}
-              onChange={(e) => {
-                const next = [...v.attributes];
-                next[i] = { ...next[i], key: e.target.value };
-                set("attributes", next);
-              }}
-              className={INPUT}
-            />
-            <input
-              value={a.value}
-              placeholder={t("attrValue")}
-              onChange={(e) => {
-                const next = [...v.attributes];
-                next[i] = { ...next[i], value: e.target.value };
-                set("attributes", next);
-              }}
-              className={INPUT}
-            />
-            <input
-              value={a.unit ?? ""}
-              placeholder={t("attrUnit")}
-              onChange={(e) => {
-                const next = [...v.attributes];
-                next[i] = { ...next[i], unit: e.target.value };
-                set("attributes", next);
-              }}
-              className="w-24 bg-card border border-hairline rounded-md px-3 py-2 text-sm"
-            />
-            <button
-              type="button"
-              onClick={() => set("attributes", v.attributes.filter((_, j) => j !== i))}
-              className="h-12 px-3 rounded-md border border-hairline text-sm"
-              aria-label={t("remove")}
-            >
-              ✕
-            </button>
-          </div>
-        ))}
-        {v.attributes.length < MAX_ATTRS ? (
-          <button
-            type="button"
-            onClick={() => set("attributes", [...v.attributes, { key: "", value: "" }])}
-            className="h-12 px-4 rounded-md border border-hairline text-sm"
-          >
-            {t("addAttribute")}
-          </button>
-        ) : null}
+        {/* Поля шаблона типа и категории; свои пары — ниже, своим разделом (слайс DG). */}
+        <AttrFields kind={v.kind} category={v.category} attributes={v.attributes} onChange={(next) => set("attributes", next)} />
       </section>
 
       <section className="space-y-2">

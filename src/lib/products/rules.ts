@@ -4,6 +4,7 @@
  * `docs/superpowers/specs/2026-11-18-product-passport-catalog-design.md`, разделы 4, 6, 7.
  */
 import { can, type TeamPermissions } from "@/lib/company-team/permissions";
+import { countsPieces } from "@/lib/products/kinds";
 
 
 export const MAX_PHOTOS = 8;
@@ -59,6 +60,8 @@ export function canEditProduct(product: ProductGate, company: EditorCompany | nu
 }
 
 export type ReadinessInput = {
+  /** Тип позиции: у занятия и услуги штрихкода не бывает вовсе (слайс DG). */
+  kind?: string;
   name: string;
   category: string;
   description: string;
@@ -81,7 +84,9 @@ export function tokenizationReadiness(input: ReadinessInput): { ready: boolean; 
   if (!input.category.trim()) missing.push("category");
   if (input.description.trim().length < READY_DESCRIPTION_CHARS) missing.push("description");
   if (input.photoCount < 1) missing.push("photo");
-  if (!input.gtin) missing.push("gtin");
+  // Штрихкод спрашиваем только у того, что лежит на полке: требовать EAN-13 у занятия
+  // по йоге значило бы держать его паспорт вечно «не готовым» за отсутствие упаковки.
+  if (countsPieces(input.kind ?? "GOODS") && !input.gtin) missing.push("gtin");
   if (!input.ownerCompanyId) missing.push("manufacturer");
   if (input.documentCount < 1) missing.push("document");
   return { ready: missing.length === 0, missing };

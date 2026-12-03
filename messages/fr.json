@@ -3977,7 +3977,7 @@
     "searchPlaceholder": "Nom, marque ou code-barres",
     "search": "Rechercher",
     "allCategories": "Toutes les catégories",
-    "found": "{count} passeports",
+    "found": "Passeports produits : {count}",
     "empty": "Rien trouvé pour le moment.",
     "prev": "Précédent",
     "next": "Suivant",
@@ -4112,7 +4112,138 @@
       "inStock": "En stock",
       "outOfStock": "Rupture de stock",
       "cashback": "cashback {percent} %"
-    }
+    },
+    "kind": {
+      "GOODS": "Biens physiques",
+      "DIGITAL": "Biens numériques",
+      "SERVICE": "Service",
+      "CLASS": "Cours ou événement",
+      "BOOKING": "Réservation de ressource",
+      "PASS": "Pass ou forfait"
+    },
+    "kindAbout": {
+      "GOODS": "Compté en pièces, en poids ou en volume ; conservé sur une étagère.",
+      "DIGITAL": "Une licence, un code ou un téléchargement ; rien à stocker.",
+      "SERVICE": "Travail effectué par un spécialiste, sur site ou chez vous.",
+      "CLASS": "Places dans un créneau programmé : un cours, une formation, un atelier.",
+      "BOOKING": "Une ressource pour un intervalle de temps : une table, une salle, un chargeur.",
+      "PASS": "Un nombre de visites ou une période : dix cours, un mois."
+    },
+    "allKinds": "Tous les types",
+    "level": {
+      "name": {
+        "0": "Incomplet",
+        "1": "Basique",
+        "2": "Commercial",
+        "3": "Expert",
+        "4": "Vérifié"
+      },
+      "next": "pour atteindre L{level}, il vous manque encore",
+      "l4Note": "L4 est accordé par une attestation signée d'un expert ou d'un laboratoire. Les attestations ne sont pas encore délivrées sur la plateforme."
+    },
+    "levelMissing": {
+      "name": "un nom",
+      "category": "une catégorie",
+      "photo": "au moins une photo",
+      "description": "une description d'au moins 120 caractères",
+      "origin": "le fabricant : soit la marque a repris le passeport, soit son nom est indiqué",
+      "document": "au moins un document : un certificat, une déclaration ou un manuel",
+      "usageRules": "règles d'utilisation : stockage, entretien, contre-indications",
+      "attestation": "une attestation d'expert"
+    },
+    "attr": {
+      "abv": "Alcool en volume",
+      "allergens": "Allergènes",
+      "bringWith": "Ce qu'il faut apporter",
+      "capacity": "Nombre maximal de participants",
+      "care": "Entretien",
+      "color": "Couleur",
+      "contraindications": "Contre-indications",
+      "countryOfOrigin": "Pays d'origine",
+      "delivery": "Mode de livraison",
+      "dimensions": "Dimensions",
+      "duration": "Durée",
+      "fits": "Convient à",
+      "forWhom": "Pour qui",
+      "form": "Forme",
+      "format": "Format",
+      "includes": "Ce qui est inclus",
+      "level": "Niveau",
+      "licenseType": "Licence",
+      "material": "Matériau",
+      "model": "Modèle",
+      "netWeight": "Poids net",
+      "partNumber": "Numéro de pièce",
+      "platform": "Plateforme",
+      "power": "Puissance",
+      "resource": "Ressource",
+      "shelfLife": "Durée de conservation",
+      "size": "Taille",
+      "skinType": "Type de peau",
+      "slotLength": "Longueur de l'emplacement",
+      "standard": "Norme",
+      "storage": "Stockage",
+      "style": "Style",
+      "transferable": "Transférable à une autre personne",
+      "validDays": "Valable pendant",
+      "visits": "Visites",
+      "voltage": "Tension",
+      "volume": "Volume",
+      "warrantyMonths": "Garantie",
+      "weight": "Poids",
+      "where": "Où cela a lieu"
+    },
+    "attrOption": {
+      "licenseType": {
+        "personal": "usage personnel",
+        "commercial": "usage commercial",
+        "team": "licence d'équipe"
+      },
+      "delivery": {
+        "code": "un code",
+        "download": "un téléchargement",
+        "account": "un accès à un compte"
+      },
+      "where": {
+        "onsite": "chez le vendeur",
+        "visit": "chez vous",
+        "online": "en ligne"
+      },
+      "level": {
+        "beginner": "débutant",
+        "intermediate": "intermédiaire",
+        "advanced": "avancé"
+      },
+      "format": {
+        "studio": "en studio",
+        "online": "en ligne"
+      },
+      "transferable": {
+        "yes": "oui",
+        "no": "non"
+      }
+    },
+    "attrUnit": {
+      "g": "g",
+      "kg": "kg",
+      "ml": "ml",
+      "min": "min",
+      "day": "jours",
+      "mo": "mois",
+      "place": "places",
+      "person": "personnes",
+      "visit": "visites",
+      "%": "%",
+      "W": "W",
+      "V": "V"
+    },
+    "attrNotSet": "Non spécifié",
+    "attrExtra": "Vos propres propriétés",
+    "attrRemove": "Supprimer la propriété",
+    "attrKeyPlaceholder": "Propriété",
+    "attrValuePlaceholder": "Valeur",
+    "attrUnitPlaceholder": "Unité",
+    "attrAdd": "Ajouter une propriété"
   },
   "cabinetProducts": {
     "title": "Produits",
@@ -4143,7 +4274,8 @@
       "photos": "Photos",
       "videoUrl": "Vidéo",
       "video": "Vidéo",
-      "documents": "Documents"
+      "documents": "Documents",
+      "kind": "Type d'article"
     },
     "category": {
       "food": "Alimentation",
@@ -4215,7 +4347,9 @@
       "upload_bad_type": "Nous n'acceptons pas ce type de fichier.",
       "upload_forbidden": "Votre entreprise ne peut pas téléverser de fichiers.",
       "upload_failed": "Échec du téléversement.",
-      "failed": "Impossible d'enregistrer."
+      "failed": "Impossible d'enregistrer.",
+      "kind_invalid": "Choisissez le type de l'article.",
+      "attr_invalid": "L'une des propriétés ne correspond pas à son champ : un nombre doit être un nombre, et une valeur provenant d'une liste doit être choisie dans la liste."
     },
     "info": {
       "gtin_free": "Aucun passeport avec ce code-barres pour le moment — vous êtes le premier.",
@@ -4270,7 +4404,8 @@
         "price": "un prix supérieur à zéro",
         "paused": "l’offre est en pause"
       }
-    }
+    },
+    "kindHint": "Le type détermine comment la disponibilité est mesurée et quel bouton l'acheteur obtient. Choisissez-le d'abord : le modèle de propriétés ci-dessous en dépend."
   },
   "scanner": {
     "open": "Scanner",
@@ -4323,7 +4458,10 @@
       "m": "m",
       "m2": "m²",
       "hour": "heure",
-      "service": "prestation"
+      "service": "prestation",
+      "place": "place",
+      "visit": "visite",
+      "license": "licence"
     },
     "error": {
       "unauth": "Connectez-vous d’abord.",
@@ -4336,7 +4474,9 @@
       "product_not_found": "Ce passeport a disparu, est suspendu ou fusionné avec un autre.",
       "not_found": "Aucune offre à modifier.",
       "failed": "Impossible d’enregistrer."
-    }
+    },
+    "unitsForKind": "Convient à ce type",
+    "unitsAll": "Toutes les unités"
   },
   "warehouses": {
     "title": "Entrepôts",

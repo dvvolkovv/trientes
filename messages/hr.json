@@ -3977,7 +3977,7 @@
     "searchPlaceholder": "Naziv, marka ili barkod",
     "search": "Pretraži",
     "allCategories": "Sve kategorije",
-    "found": "{count} putovnica",
+    "found": "Putovnice proizvoda: {count}",
     "empty": "Još ništa nije pronađeno.",
     "prev": "Prethodno",
     "next": "Sljedeće",
@@ -4112,7 +4112,138 @@
       "inStock": "Na zalihi",
       "outOfStock": "Nema na zalihi",
       "cashback": "povrat novca {percent}%"
-    }
+    },
+    "kind": {
+      "GOODS": "Fizička roba",
+      "DIGITAL": "Digitalna roba",
+      "SERVICE": "Usluga",
+      "CLASS": "Tečaj ili događaj",
+      "BOOKING": "Rezervacija resursa",
+      "PASS": "Propusnica ili paket"
+    },
+    "kindAbout": {
+      "GOODS": "Broji se u komadima, po težini ili volumenu; drži se na polici.",
+      "DIGITAL": "Licenca, kod ili preuzimanje; ništa za držati na zalihi.",
+      "SERVICE": "Rad stručnjaka, na lokaciji ili kod vas.",
+      "CLASS": "Mjesta u zakazanom terminu: lekcija, trening, radionica.",
+      "BOOKING": "Resurs za vremenski interval: stol, prostorija, punjač.",
+      "PASS": "Broj posjeta ili razdoblje: deset termina, mjesec dana."
+    },
+    "allKinds": "Sve vrste",
+    "level": {
+      "name": {
+        "0": "Nepotpuno",
+        "1": "Osnovna",
+        "2": "Komercijalna",
+        "3": "Stručna",
+        "4": "Verificirana"
+      },
+      "next": "da biste dosegli L{level} još trebate",
+      "l4Note": "L4 se dodjeljuje na temelju potpisane atestacije od strane stručnjaka ili laboratorija. Atestacije se još ne izdaju na platformi."
+    },
+    "levelMissing": {
+      "name": "naziv",
+      "category": "kategoriju",
+      "photo": "barem jednu fotografiju",
+      "description": "opis od najmanje 120 znakova",
+      "origin": "proizvođača: ili je brend preuzeo putovnicu ili je navedeno njegovo ime",
+      "document": "najmanje jedan dokument: certifikat, deklaracija ili priručnik",
+      "usageRules": "pravila uporabe: skladištenje, njega, kontraindikacije",
+      "attestation": "atest stručnjaka"
+    },
+    "attr": {
+      "abv": "Volumni udio alkohola",
+      "allergens": "Alergeni",
+      "bringWith": "Što ponijeti",
+      "capacity": "Maksimalan broj sudionika",
+      "care": "Održavanje",
+      "color": "Boja",
+      "contraindications": "Kontraindikacije",
+      "countryOfOrigin": "Zemlja podrijetla",
+      "delivery": "Način dostave",
+      "dimensions": "Dimenzije",
+      "duration": "Trajanje",
+      "fits": "Odgovara",
+      "forWhom": "Za koga je",
+      "form": "Oblik",
+      "format": "Format",
+      "includes": "Što je uključeno",
+      "level": "Razina",
+      "licenseType": "Licenca",
+      "material": "Materijal",
+      "model": "Model",
+      "netWeight": "Neto težina",
+      "partNumber": "Kataloški broj",
+      "platform": "Platforma",
+      "power": "Snaga",
+      "resource": "Resurs",
+      "shelfLife": "Rok trajanja",
+      "size": "Veličina",
+      "skinType": "Tip kože",
+      "slotLength": "Duljina utora",
+      "standard": "Standard",
+      "storage": "Skladištenje",
+      "style": "Stil",
+      "transferable": "Prenosivo na drugu osobu",
+      "validDays": "Vrijedi",
+      "visits": "Posjete",
+      "voltage": "Napon",
+      "volume": "Volumen",
+      "warrantyMonths": "Jamstvo",
+      "weight": "Težina",
+      "where": "Gdje se održava"
+    },
+    "attrOption": {
+      "licenseType": {
+        "personal": "za osobnu upotrebu",
+        "commercial": "komercijalna upotreba",
+        "team": "licenca za tim"
+      },
+      "delivery": {
+        "code": "kod",
+        "download": "preuzimanje",
+        "account": "pristup računu"
+      },
+      "where": {
+        "onsite": "kod prodavatelja",
+        "visit": "kod vas",
+        "online": "online"
+      },
+      "level": {
+        "beginner": "početnik",
+        "intermediate": "srednji",
+        "advanced": "napredni"
+      },
+      "format": {
+        "studio": "u studiju",
+        "online": "online"
+      },
+      "transferable": {
+        "yes": "da",
+        "no": "ne"
+      }
+    },
+    "attrUnit": {
+      "g": "g",
+      "kg": "kg",
+      "ml": "ml",
+      "min": "min",
+      "day": "dana",
+      "mo": "mjeseci",
+      "place": "mjesta",
+      "person": "osoba",
+      "visit": "posjeta",
+      "%": "%",
+      "W": "W",
+      "V": "V"
+    },
+    "attrNotSet": "Nije navedeno",
+    "attrExtra": "Vlastita svojstva",
+    "attrRemove": "Ukloniti svojstvo",
+    "attrKeyPlaceholder": "Svojstvo",
+    "attrValuePlaceholder": "Vrijednost",
+    "attrUnitPlaceholder": "Jedinica",
+    "attrAdd": "Dodati svojstvo"
   },
   "cabinetProducts": {
     "title": "Proizvodi",
@@ -4143,7 +4274,8 @@
       "photos": "Fotografije",
       "videoUrl": "Video URL",
       "video": "Videozapis",
-      "documents": "Dokumenti"
+      "documents": "Dokumenti",
+      "kind": "Vrsta artikla"
     },
     "category": {
       "food": "Hrana",
@@ -4215,7 +4347,9 @@
       "upload_bad_type": "Ne prihvaćamo ovu vrstu datoteke.",
       "upload_forbidden": "Vaša tvrtka ne može prenositi datoteke.",
       "upload_failed": "Prijenos nije uspio.",
-      "failed": "Nije moguće spremiti."
+      "failed": "Nije moguće spremiti.",
+      "kind_invalid": "Odaberite vrstu artikla",
+      "attr_invalid": "Jedno od svojstava ne odgovara svom polju: broj mora biti broj, a vrijednost s popisa mora biti odabrana s popisa."
     },
     "info": {
       "gtin_free": "Još nema putovnice s ovim barkodom — vi ste prvi.",
@@ -4270,7 +4404,8 @@
         "price": "cijena iznad nule",
         "paused": "ponuda je pauzirana"
       }
-    }
+    },
+    "kindHint": "Vrsta određuje kako se mjeri dostupnost i koju tipku kupac dobiva. Najprije je odaberite: predložak svojstava ispod ovisi o tome."
   },
   "scanner": {
     "open": "Skenirati",
@@ -4323,7 +4458,10 @@
       "m": "m",
       "m2": "m²",
       "hour": "sat",
-      "service": "usluga"
+      "service": "usluga",
+      "place": "mjesto",
+      "visit": "posjet",
+      "license": "licenca"
     },
     "error": {
       "unauth": "Najprije se prijavite.",
@@ -4336,7 +4474,9 @@
       "product_not_found": "Ova putovnica je uklonjena, suspendirana ili spojena s drugom.",
       "not_found": "Nema ponude za izmjenu.",
       "failed": "Spremanje nije uspjelo."
-    }
+    },
+    "unitsForKind": "Odgovara ovoj vrsti",
+    "unitsAll": "Sve jedinice"
   },
   "warehouses": {
     "title": "Skladišta",

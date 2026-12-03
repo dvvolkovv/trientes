@@ -5,6 +5,8 @@
  */
 import { SUPPORTED_LOCALES, type Locale } from "@/lib/locales";
 import { isProductCategory } from "@/lib/products/categories";
+import { isProductKind, type ProductKind } from "@/lib/products/kinds";
+import { badTemplateAttr } from "@/lib/products/templates";
 import { parseGtin } from "@/lib/products/gtin";
 import { MAX_DOCS, MAX_PHOTOS, cleanAttributes, type ProductAttribute } from "@/lib/products/rules";
 
@@ -16,6 +18,7 @@ export type ProductDocument = { kind: DocumentKind; url: string; label?: string 
 
 export type ProductInput = {
   name?: unknown;
+  kind?: unknown;
   brand?: unknown;
   manufacturerName?: unknown;
   category?: unknown;
@@ -32,6 +35,7 @@ export type ProductInput = {
 
 export type ProductData = {
   name: string;
+  kind: ProductKind;
   brand: string | null;
   manufacturerName: string | null;
   category: string;
@@ -50,6 +54,8 @@ export type ValidationReason =
   | "name_required"
   | "name_too_long"
   | "category_invalid"
+  | "kind_invalid"
+  | "attr_invalid"
   | "language_invalid"
   | "gtin_invalid"
   | "description_required"
@@ -85,6 +91,11 @@ export function validateProductInput(input: ProductInput): { ok: true; data: Pro
 
   const category = text(input.category);
   if (!isProductCategory(category)) return { ok: false, reason: "category_invalid" };
+
+  // Тип позиции решает, чем меряется наличие и какой кнопкой покупатель заказывает
+  // (ТЗ WPP, раздел 4). Умолчание — товар: так заведены все паспорта до слайса DG.
+  const kindRaw = text(input.kind) || "GOODS";
+  if (!isProductKind(kindRaw)) return { ok: false, reason: "kind_invalid" };
 
   const language = text(input.language) || "en";
   if (!(SUPPORTED_LOCALES as readonly string[]).includes(language)) return { ok: false, reason: "language_invalid" };
@@ -133,10 +144,17 @@ export function validateProductInput(input: ProductInput): { ok: true; data: Pro
     documents.push({ kind: kind as DocumentKind, url: r.url, label: label ? label.slice(0, MAX_SHORT) : undefined });
   }
 
+  const attributes = cleanAttributes(input.attributes);
+  // Значение поля шаблона проверяется по шаблону: число числом, закрытый список своим
+  // значением. Молча выброшенная характеристика через месяц читается как «не указана».
+  const badAttr = badTemplateAttr(kindRaw, category, attributes);
+  if (badAttr) return { ok: false, reason: "attr_invalid" };
+
   return {
     ok: true,
     data: {
       name,
+      kind: kindRaw,
       brand: brand || null,
       manufacturerName: manufacturerName || null,
       category,
@@ -145,7 +163,7 @@ export function validateProductInput(input: ProductInput): { ok: true; data: Pro
       description,
       usage: usage || null,
       ingredients: ingredients || null,
-      attributes: cleanAttributes(input.attributes),
+      attributes,
       photos,
       videoUrl: videoRaw || null,
       documents,
@@ -156,6 +174,7 @@ export function validateProductInput(input: ProductInput): { ok: true; data: Pro
 /** Поля, по которым пишется история и считается расхождение паспорта. */
 export const TRACKED_FIELDS = [
   "name",
+  "kind",
   "brand",
   "manufacturerName",
   "category",

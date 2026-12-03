@@ -1,0 +1,42 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import { CardIcon } from "@/components/company-card/icons";
+import { ADMIN_TILE_CHOICE } from "@/lib/admin-ui";
+import { KIND_SPECS, PRODUCT_KINDS } from "@/lib/products/kinds";
+
+/**
+ * Тип позиции плитками (ТЗ WPP, шаг 2 мастера: «крупные плитки с иконками»), слайс DG.
+ *
+ * Плитки, а не выпадающий список: выбор типа — первое решение о позиции, и он меняет
+ * дальше и поля шаблона, и единицу продажи, и кнопку покупателя. Список высотой 28 px
+ * прятал бы это решение (та же жалоба, которую закрыл AN, а затем BM у типов точек).
+ *
+ * Вид — `ADMIN_TILE` из общего модуля правил вида: своей копии правил не заводим
+ * (болезнь списка локалей, уборка AU).
+ */
+export function KindTiles({ value, onChange }: { value: string; onChange: (kind: string) => void }) {
+  const t = useTranslations("products");
+  return (
+    <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+      {PRODUCT_KINDS.map((k) => {
+        const active = value === k;
+        return (
+          <button
+            key={k}
+            type="button"
+            onClick={() => onChange(k)}
+            aria-pressed={active}
+            className={`${ADMIN_TILE_CHOICE} ${active ? "border-accent" : ""} text-left`}
+          >
+            <span className="flex items-center gap-2">
+              <CardIcon name={KIND_SPECS[k].icon} className="h-5 w-5 shrink-0" />
+              <span className="font-medium">{t(`kind.${k}`)}</span>
+            </span>
+            <span className="block text-[11px] text-muted mt-1 leading-snug">{t(`kindAbout.${k}`)}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}

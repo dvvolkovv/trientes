@@ -3977,7 +3977,7 @@
     "searchPlaceholder": "Nome, marca ou código de barras",
     "search": "Pesquisar",
     "allCategories": "Todas as categorias",
-    "found": "{count} passaportes",
+    "found": "Passaportes de produto: {count}",
     "empty": "Nada encontrado ainda.",
     "prev": "Anterior",
     "next": "Próximo",
@@ -4112,7 +4112,138 @@
       "inStock": "Em estoque",
       "outOfStock": "Fora de estoque",
       "cashback": "cashback de {percent}%"
-    }
+    },
+    "kind": {
+      "GOODS": "Produtos físicos",
+      "DIGITAL": "Produtos digitais",
+      "SERVICE": "Serviço",
+      "CLASS": "Aula ou evento",
+      "BOOKING": "Reserva de recurso",
+      "PASS": "Passe ou pacote"
+    },
+    "kindAbout": {
+      "GOODS": "Contado em unidades, peso ou volume; mantido na prateleira.",
+      "DIGITAL": "Uma licença, código ou download; nada para manter em estoque.",
+      "SERVICE": "Trabalho feito por um especialista, no local ou na sua casa.",
+      "CLASS": "Vagas em um horário programado: uma aula, um treinamento, um workshop.",
+      "BOOKING": "Um recurso por um intervalo de tempo: uma mesa, uma sala, um carregador.",
+      "PASS": "Um número de visitas ou um período: dez aulas, um mês."
+    },
+    "allKinds": "Todos os tipos",
+    "level": {
+      "name": {
+        "0": "Incompleto",
+        "1": "Básico",
+        "2": "Comercial",
+        "3": "Especialista",
+        "4": "Verificado"
+      },
+      "next": "para alcançar L{level} você ainda precisa",
+      "l4Note": "O L4 é concedido por uma atestação assinada por um especialista ou um laboratório. As atestações ainda não são emitidas na plataforma."
+    },
+    "levelMissing": {
+      "name": "um nome",
+      "category": "uma categoria",
+      "photo": "pelo menos uma foto",
+      "description": "uma descrição de pelo menos 120 caracteres",
+      "origin": "o fabricante: ou a marca assumiu o passaporte ou seu nome está indicado",
+      "document": "pelo menos um documento: um certificado, uma declaração ou um manual",
+      "usageRules": "regras de uso: armazenamento, cuidados, contraindicações",
+      "attestation": "uma atestação de especialista"
+    },
+    "attr": {
+      "abv": "Teor alcoólico",
+      "allergens": "Alérgenos",
+      "bringWith": "O que levar",
+      "capacity": "Máximo de participantes",
+      "care": "Cuidados",
+      "color": "Cor",
+      "contraindications": "Contraindicações",
+      "countryOfOrigin": "País de origem",
+      "delivery": "Como é entregue",
+      "dimensions": "Dimensões",
+      "duration": "Duração",
+      "fits": "Compatível com",
+      "forWhom": "Para quem é",
+      "form": "Forma",
+      "format": "Formato",
+      "includes": "O que está incluído",
+      "level": "Nível",
+      "licenseType": "Licença",
+      "material": "Material",
+      "model": "Modelo",
+      "netWeight": "Peso líquido",
+      "partNumber": "Número da peça",
+      "platform": "Plataforma",
+      "power": "Potência",
+      "resource": "Recurso",
+      "shelfLife": "Validade",
+      "size": "Tamanho",
+      "skinType": "Tipo de pele",
+      "slotLength": "Comprimento do slot",
+      "standard": "Padrão",
+      "storage": "Armazenamento",
+      "style": "Estilo",
+      "transferable": "Transferível para outra pessoa",
+      "validDays": "Válido por",
+      "visits": "Visitas",
+      "voltage": "Voltagem",
+      "volume": "Volume",
+      "warrantyMonths": "Garantia",
+      "weight": "Peso",
+      "where": "Onde acontece"
+    },
+    "attrOption": {
+      "licenseType": {
+        "personal": "uso pessoal",
+        "commercial": "uso comercial",
+        "team": "licença de equipe"
+      },
+      "delivery": {
+        "code": "um código",
+        "download": "um download",
+        "account": "acesso a uma conta"
+      },
+      "where": {
+        "onsite": "no local do vendedor",
+        "visit": "no seu local",
+        "online": "online"
+      },
+      "level": {
+        "beginner": "iniciante",
+        "intermediate": "intermediário",
+        "advanced": "avançado"
+      },
+      "format": {
+        "studio": "no estúdio",
+        "online": "online"
+      },
+      "transferable": {
+        "yes": "sim",
+        "no": "não"
+      }
+    },
+    "attrUnit": {
+      "g": "g",
+      "kg": "kg",
+      "ml": "ml",
+      "min": "min",
+      "day": "dias",
+      "mo": "meses",
+      "place": "lugares",
+      "person": "pessoas",
+      "visit": "visitas",
+      "%": "%",
+      "W": "W",
+      "V": "V"
+    },
+    "attrNotSet": "Não especificado",
+    "attrExtra": "Suas próprias propriedades",
+    "attrRemove": "Remover a propriedade",
+    "attrKeyPlaceholder": "Propriedade",
+    "attrValuePlaceholder": "Valor",
+    "attrUnitPlaceholder": "Unidade",
+    "attrAdd": "Adicionar uma propriedade"
   },
   "cabinetProducts": {
     "title": "Produtos",
@@ -4143,7 +4274,8 @@
       "photos": "Fotos",
       "videoUrl": "Vídeo",
       "video": "Vídeo",
-      "documents": "Documentos"
+      "documents": "Documentos",
+      "kind": "Tipo de item"
     },
     "category": {
       "food": "Alimentos",
@@ -4215,7 +4347,9 @@
       "upload_bad_type": "Não aceitamos este tipo de arquivo.",
       "upload_forbidden": "Sua empresa não pode enviar arquivos.",
       "upload_failed": "Falha no upload.",
-      "failed": "Não foi possível salvar."
+      "failed": "Não foi possível salvar.",
+      "kind_invalid": "Escolha o tipo do item.",
+      "attr_invalid": "Uma das propriedades não corresponde ao seu campo: um número deve ser um número, e um valor de uma lista deve ser escolhido da lista."
     },
     "info": {
       "gtin_free": "Ainda não há passaporte com esse código de barras — você é o primeiro.",
@@ -4270,7 +4404,8 @@
         "price": "um preço acima de zero",
         "paused": "a oferta está pausada"
       }
-    }
+    },
+    "kindHint": "O tipo define como a disponibilidade é medida e qual botão o comprador recebe. Escolha-o primeiro: o modelo de propriedades abaixo depende disso."
   },
   "scanner": {
     "open": "Escanear",
@@ -4323,7 +4458,10 @@
       "m": "m",
       "m2": "m²",
       "hour": "hora",
-      "service": "serviço"
+      "service": "serviço",
+      "place": "lugar",
+      "visit": "visita",
+      "license": "licença"
     },
     "error": {
       "unauth": "Faça login primeiro.",
@@ -4336,7 +4474,9 @@
       "product_not_found": "Este passaporte não existe mais, foi suspenso ou mesclado a outro.",
       "not_found": "Nenhuma oferta para alterar.",
       "failed": "Não foi possível salvar."
-    }
+    },
+    "unitsForKind": "Compatível com este tipo",
+    "unitsAll": "Todas as unidades"
   },
   "warehouses": {
     "title": "Armazéns",

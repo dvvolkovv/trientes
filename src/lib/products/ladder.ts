@@ -12,6 +12,7 @@
  * внутри третьей ступени, где полка на точке и онлайн-склад равноправны. Две
  * лестницы разошлись бы.
  */
+import { countsPieces } from "@/lib/products/kinds";
 
 export const LADDER_STEPS = ["passport", "offer", "where", "cashback", "promo", "supply"] as const;
 export type LadderStepKey = (typeof LADDER_STEPS)[number];
@@ -29,7 +30,15 @@ export type LadderStep = {
 
 export type LadderInput = {
   /** Паспорт: пусто — товар ещё не создан. */
-  passport: { name: string; category: string; description: string; photoCount: number; gtin: string | null } | null;
+  passport: {
+    name: string;
+    category: string;
+    description: string;
+    photoCount: number;
+    gtin: string | null;
+    /** Тип позиции: штрихкод спрашиваем только у того, что лежит на полке (слайс DG). */
+    kind?: string;
+  } | null;
   /** Предложение продавца: цена и единица. */
   offer: { price: number; unit: string; active: boolean } | null;
   /** Остаток на полках и онлайн-складах этого продавца. */
@@ -58,7 +67,7 @@ export function productLadder(input: LadderInput): LadderStep[] {
     if (!input.passport.category.trim()) passportMissing.push("category");
     if (input.passport.description.trim().length < LADDER_DESCRIPTION_CHARS) passportMissing.push("description");
     if (input.passport.photoCount < 1) passportMissing.push("photo");
-    if (!input.passport.gtin) passportMissing.push("gtin");
+    if (countsPieces(input.passport.kind ?? "GOODS") && !input.passport.gtin) passportMissing.push("gtin");
   }
   const passportDone = passportMissing.length === 0;
 

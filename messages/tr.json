@@ -3977,7 +3977,7 @@
     "searchPlaceholder": "Ad, marka veya barkod",
     "search": "Ara",
     "allCategories": "Tüm kategoriler",
-    "found": "{count} pasaport",
+    "found": "Ürün pasaportları: {count}",
     "empty": "Henüz bir şey bulunamadı.",
     "prev": "Önceki",
     "next": "Sonraki",
@@ -4112,7 +4112,138 @@
       "inStock": "Stokta",
       "outOfStock": "Stokta yok",
       "cashback": "nakit iade {percent}%"
-    }
+    },
+    "kind": {
+      "GOODS": "Fiziksel ürünler",
+      "DIGITAL": "Dijital ürünler",
+      "SERVICE": "Hizmet",
+      "CLASS": "Ders veya etkinlik",
+      "BOOKING": "Kaynak rezervasyonu",
+      "PASS": "Abonman veya paket"
+    },
+    "kindAbout": {
+      "GOODS": "Adet, ağırlık veya hacimle sayılır; rafta tutulur",
+      "DIGITAL": "Lisans, kod veya indirme; stokta tutulacak bir şey yok",
+      "SERVICE": "Uzman tarafından yapılan iş, yerinde veya sizin mekânınızda",
+      "CLASS": "Planlı bir zaman dilimindeki kontenjanlar: ders, eğitim, atölye",
+      "BOOKING": "Bir zaman aralığı için bir kaynak: masa, oda, şarj cihazı",
+      "PASS": "Belirli sayıda ziyaret veya bir süre: on ders, bir ay"
+    },
+    "allKinds": "Tüm türler",
+    "level": {
+      "name": {
+        "0": "Eksik",
+        "1": "Temel",
+        "2": "Ticari",
+        "3": "Uzman",
+        "4": "Doğrulanmış"
+      },
+      "next": "L{level} seviyesine ulaşmak için hâlâ ihtiyacınız var",
+      "l4Note": "L4, bir uzman veya laboratuvardan imzalı bir onay belgesi ile verilir. Onay belgeleri platformda henüz düzenlenmiyor"
+    },
+    "levelMissing": {
+      "name": "bir ad",
+      "category": "bir kategori",
+      "photo": "en az bir fotoğraf",
+      "description": "en az 120 karakterlik bir açıklama",
+      "origin": "üretici: ya marka pasaportu devraldı ya da adı belirtilmiş",
+      "document": "en az bir belge: bir sertifika, bir beyan veya bir kılavuz",
+      "usageRules": "kullanım kuralları: depolama, bakım, kontrendikasyonlar",
+      "attestation": "bir uzman onay belgesi"
+    },
+    "attr": {
+      "abv": "Hacmen alkol oranı",
+      "allergens": "Alerjenler",
+      "bringWith": "Ne getirmeli",
+      "capacity": "Maksimum katılımcı sayısı",
+      "care": "Bakım",
+      "color": "Renk",
+      "contraindications": "Kontrendikasyonlar",
+      "countryOfOrigin": "Menşe ülke",
+      "delivery": "Nasıl teslim edilir",
+      "dimensions": "Boyutlar",
+      "duration": "Süre",
+      "fits": "Uyumlu olduğu",
+      "forWhom": "Kimler için",
+      "form": "Biçim",
+      "format": "Biçim",
+      "includes": "Neler dahil",
+      "level": "Seviye",
+      "licenseType": "Lisans",
+      "material": "Malzeme",
+      "model": "Model",
+      "netWeight": "Net ağırlık",
+      "partNumber": "Parça numarası",
+      "platform": "Platform",
+      "power": "Güç",
+      "resource": "Kaynak",
+      "shelfLife": "Raf ömrü",
+      "size": "Boyut",
+      "skinType": "Cilt tipi",
+      "slotLength": "Yuva uzunluğu",
+      "standard": "Standart",
+      "storage": "Depolama",
+      "style": "Stil",
+      "transferable": "Başka bir kişiye devredilebilir",
+      "validDays": "Geçerlilik süresi",
+      "visits": "Ziyaret",
+      "voltage": "Voltaj",
+      "volume": "Hacim",
+      "warrantyMonths": "Garanti",
+      "weight": "Ağırlık",
+      "where": "Nerede gerçekleşir"
+    },
+    "attrOption": {
+      "licenseType": {
+        "personal": "kişisel kullanım",
+        "commercial": "ticari kullanım",
+        "team": "takım lisansı"
+      },
+      "delivery": {
+        "code": "bir kod",
+        "download": "bir indirme",
+        "account": "bir hesaba erişim"
+      },
+      "where": {
+        "onsite": "satıcıda",
+        "visit": "sizin yerinizde",
+        "online": "çevrimiçi"
+      },
+      "level": {
+        "beginner": "başlangıç",
+        "intermediate": "orta",
+        "advanced": "ileri"
+      },
+      "format": {
+        "studio": "stüdyoda",
+        "online": "çevrimiçi"
+      },
+      "transferable": {
+        "yes": "evet",
+        "no": "hayır"
+      }
+    },
+    "attrUnit": {
+      "g": "g",
+      "kg": "kg",
+      "ml": "ml",
+      "min": "dk",
+      "day": "gün",
+      "mo": "ay",
+      "place": "yer",
+      "person": "kişi",
+      "visit": "ziyaret",
+      "%": "%",
+      "W": "W",
+      "V": "V"
+    },
+    "attrNotSet": "Belirtilmedi",
+    "attrExtra": "Kendi özellikleriniz",
+    "attrRemove": "Özelliği kaldır",
+    "attrKeyPlaceholder": "Özellik",
+    "attrValuePlaceholder": "Değer",
+    "attrUnitPlaceholder": "Birim",
+    "attrAdd": "Özellik ekle"
   },
   "cabinetProducts": {
     "title": "Ürünler",
@@ -4143,7 +4274,8 @@
       "photos": "Fotoğraflar",
       "videoUrl": "Video",
       "video": "Video",
-      "documents": "Belgeler"
+      "documents": "Belgeler",
+      "kind": "Ürün türü"
     },
     "category": {
       "food": "Gıda",
@@ -4215,7 +4347,9 @@
       "upload_bad_type": "Bu dosya türünü kabul etmiyoruz.",
       "upload_forbidden": "Şirketiniz dosya yükleyemez.",
       "upload_failed": "Yükleme başarısız.",
-      "failed": "Kaydedilemedi."
+      "failed": "Kaydedilemedi.",
+      "kind_invalid": "Ürünün türünü seçin.",
+      "attr_invalid": "Özelliklerden biri alanına uymuyor: sayı bir sayı olmalı ve listedeki bir değer listeden seçilmelidir."
     },
     "info": {
       "gtin_free": "Bu barkodla henüz pasaport yok — ilk sizsiniz.",
@@ -4270,7 +4404,8 @@
         "price": "sıfırın üzerinde bir fiyat",
         "paused": "teklif duraklatıldı"
       }
-    }
+    },
+    "kindHint": "Tür, müsaitliğin nasıl ölçüleceğini ve alıcının hangi düğmeyi göreceğini belirler. Önce bunu seçin: aşağıdaki özelliklerin şablonu buna bağlıdır."
   },
   "scanner": {
     "open": "Tara",
@@ -4323,7 +4458,10 @@
       "m": "m",
       "m2": "m²",
       "hour": "saat",
-      "service": "hizmet"
+      "service": "hizmet",
+      "place": "yer",
+      "visit": "ziyaret",
+      "license": "lisans"
     },
     "error": {
       "unauth": "Önce oturum açın.",
@@ -4336,7 +4474,9 @@
       "product_not_found": "Bu pasaport silinmiş, askıya alınmış ya da başkasıyla birleştirilmiş.",
       "not_found": "Değiştirilecek ilan yok.",
       "failed": "Kaydedilemedi."
-    }
+    },
+    "unitsForKind": "Bu türe uygun",
+    "unitsAll": "Tüm birimler"
   },
   "warehouses": {
     "title": "Depolar",
