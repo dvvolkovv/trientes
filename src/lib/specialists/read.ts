@@ -24,6 +24,23 @@ const PROFILE_USER_SELECT = {
   createdAt: true,
 } as const;
 
+/** Поля, из которых собирается карточка. Один набор на все четыре чтения. */
+export const SPECIALIST_CARD_SELECT = {
+  enabled: true,
+  skills: true,
+  headline: true,
+  about: true,
+  priceText: true,
+  zoneLat: true,
+  zoneLon: true,
+  zoneLabel: true,
+  radiusKm: true,
+  timezone: true,
+  availability: true,
+  availableNow: true,
+  user: { select: PROFILE_USER_SELECT },
+} as const;
+
 export type SpecialistCard = {
   userId: string;
   username: string;
@@ -48,7 +65,7 @@ export type SpecialistCard = {
   since: Date;
 };
 
-type ProfileRow = {
+export type SpecialistProfileRow = {
   enabled: boolean;
   skills: string[];
   headline: string | null;
@@ -82,7 +99,12 @@ export function specialistDisplayName(u: {
   return full || (u.name ?? "").trim() || u.username || "";
 }
 
-function toCard(row: ProfileRow, now: Date): SpecialistCard {
+/**
+ * Строка базы → карточка. Один автор на все поверхности: свой профиль,
+ * публичная карточка, фид карты и каталог (слайс DC) читают её отсюда — вторая
+ * копия сборки разошлась бы с первой (болезнь списка локалей, уборка AU).
+ */
+export function buildSpecialistCard(row: SpecialistProfileRow, now: Date): SpecialistCard {
   const availability = parseAvailability(row.availability);
   return {
     userId: row.user.id,
@@ -116,48 +138,20 @@ export async function readSpecialistCard(username: string, now = new Date()): Pr
   if (!key) return null;
   const row = await prisma.specialistProfile.findFirst({
     where: { enabled: true, user: { username: key } },
-    select: {
-      enabled: true,
-      skills: true,
-      headline: true,
-      about: true,
-      priceText: true,
-      zoneLat: true,
-      zoneLon: true,
-      zoneLabel: true,
-      radiusKm: true,
-      timezone: true,
-      availability: true,
-      availableNow: true,
-      user: { select: PROFILE_USER_SELECT },
-    },
+    select: SPECIALIST_CARD_SELECT,
   });
   if (!row || !row.user.username) return null;
-  return toCard(row, now);
+  return buildSpecialistCard(row, now);
 }
 
 /** Свой профиль в кабинете — он читается и выключенным, и незаполненным. */
 export async function readOwnProfile(userId: string, now = new Date()): Promise<SpecialistCard | null> {
   const row = await prisma.specialistProfile.findUnique({
     where: { userId },
-    select: {
-      enabled: true,
-      skills: true,
-      headline: true,
-      about: true,
-      priceText: true,
-      zoneLat: true,
-      zoneLon: true,
-      zoneLabel: true,
-      radiusKm: true,
-      timezone: true,
-      availability: true,
-      availableNow: true,
-      user: { select: PROFILE_USER_SELECT },
-    },
+    select: SPECIALIST_CARD_SELECT,
   });
   if (!row) return null;
-  return toCard(row, now);
+  return buildSpecialistCard(row, now);
 }
 
 /** Сколько специалистов разом отдаёт кадр карты: столько булавок человек и разберёт. */
@@ -168,30 +162,24 @@ export const MAP_SPECIALIST_LIMIT = 60;
  * говорит «отсюда выезжаю». Отбор по кадру делает база, «свободен сейчас» —
  * чистое правило в поясе самого специалиста.
  */
-export async function readSpecialistsInBbox(bbox: Bbox, now = new Date()): Promise<SpecialistCard[]> {
+export async function readSpecialistsInBbox(
+  bbox: Bbox,
+  now = new Date(),
+  skill: SpecialistSkill | null = null,
+): Promise<SpecialistCard[]> {
   const rows = await prisma.specialistProfile.findMany({
     where: {
       enabled: true,
       availableNow: true,
+      // Отбор по профессии (слайс DC): каталог ведёт на карту тем же отбором,
+      // и фид обязан понимать его сам — иначе «показать сантехников на карте»
+      // отдавало бы всех, а строка над картой обещала бы отбор, которого нет.
+      ...(skill ? { skills: { has: skill } } : {}),
       zoneLat: { gte: bbox.minLat, lte: bbox.maxLat },
       zoneLon: { gte: bbox.minLon, lte: bbox.maxLon },
       user: { username: { not: null } },
     },
-    select: {
-      enabled: true,
-      skills: true,
-      headline: true,
-      about: true,
-      priceText: true,
-      zoneLat: true,
-      zoneLon: true,
-      zoneLabel: true,
-      radiusKm: true,
-      timezone: true,
-      availability: true,
-      availableNow: true,
-      user: { select: PROFILE_USER_SELECT },
-    },
+    select: SPECIALIST_CARD_SELECT,
     take: MAP_SPECIALIST_LIMIT,
     orderBy: { updatedAt: "desc" },
   });
@@ -209,5 +197,5 @@ export async function readSpecialistsInBbox(bbox: Bbox, now = new Date()): Promi
         now,
       ),
     )
-    .map((row) => toCard(row, now));
+    .map((row) => buildSpecialistCard(row, now));
 }

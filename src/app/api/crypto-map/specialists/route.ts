@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { parseBbox } from "@/lib/crypto-map";
 import { readSpecialistsInBbox } from "@/lib/specialists/read";
+import { parseSkillFilter } from "@/lib/specialists/directory";
 import type { MapSpecialist } from "@/lib/specialists/map";
 
 export const dynamic = "force-dynamic";
@@ -18,8 +19,11 @@ export async function GET(req: Request) {
   const url = new URL(req.url);
   const bbox = parseBbox(url.searchParams.get("bbox"));
   if (!bbox) return NextResponse.json({ error: "invalid bbox" }, { status: 400 });
+  // Отбор по профессии (слайс DC). Выдуманный ключ — это «без отбора», а не
+  // пустая карта: ссылку правят руками, и 400 тут ничего бы не улучшил.
+  const skill = parseSkillFilter(url.searchParams.get("skill"));
   try {
-    const cards = await readSpecialistsInBbox(bbox);
+    const cards = await readSpecialistsInBbox(bbox, new Date(), skill);
     const specialists: MapSpecialist[] = cards.flatMap((c) =>
       c.zoneLat === null || c.zoneLon === null
         ? []

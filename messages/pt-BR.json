@@ -84,7 +84,8 @@
       "label": "Código QR do link de convite",
       "hint": "Peça que apontem a câmera do celular para este código — ele abre o convite",
       "close": "Fechar"
-    }
+    },
+    "specialists": "Especialistas"
   },
   "home": {
     "title": "Bem-vindo",
@@ -2308,7 +2309,8 @@
         "admin": "Filas e casos",
         "appearance": "Cor do contorno de cada bloco",
         "receipts": "Recibos de suas compras",
-        "specialist": "Ofereça suas habilidades aos vizinhos"
+        "specialist": "Ofereça suas habilidades aos vizinhos",
+        "findPro": "Profissionais no mapa"
       }
     },
     "appearance": {
@@ -6310,5 +6312,25 @@
       "reason_required": "Forneça um motivo curto (pelo menos três caracteres).",
       "not_specialist": "Apenas o especialista pode fazer isso."
     }
+  },
+  "proDirectory": {
+    "metaTitle": "Especialistas",
+    "title": "Encontre um especialista",
+    "subtitle": "Profissionais que vão até você: escolha um ofício, abra o cartão, escreva para eles. Pedidos com relatórios de defeitos e certificados de aceitação vêm depois — por enquanto é uma conversa",
+    "openMap": "Mostrar no mapa",
+    "becomePro": "Sou profissional — ativar meu perfil",
+    "skillsHeading": "Ofício",
+    "all": "Todos os ofícios",
+    "emptyAll": "Ainda não há especialistas",
+    "emptySkill": "Ainda não há ninguém neste ofício",
+    "emptyHint": "Ative seu próprio perfil e seu pino aparece no mapa para os vizinhos",
+    "showAll": "Mostrar todos",
+    "truncated": "Mostrando os primeiros {shown} de {total}.",
+    "notesHeading": "Como esta lista funciona",
+    "orderNote": "Ordem: primeiro os disponíveis agora, depois por quão recentemente o perfil foi atualizado",
+    "whereNote": "Onde alguém trabalha fica no mapa: um especialista tem uma zona de deslocamento, não um endereço",
+    "orderSoonNote": "Ainda não há avaliações — uma avaliação é dada após um certificado de aceitação assinado",
+    "mapFilter": "No mapa: apenas {skill}",
+    "mapFilterClear": "Mostrar todos"
   }
 }

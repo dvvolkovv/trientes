@@ -21,6 +21,7 @@ export function CryptoMapSection({
   focus = null,
   area = null,
   productSlug = null,
+  proSkill = null,
   backTo = null,
 }: {
   coinId: string;
@@ -32,6 +33,8 @@ export function CryptoMapSection({
   area?: MapArea | null;
   /** Товар из адреса: фид отдаёт только полки, где он лежит. */
   productSlug?: string | null;
+  /** Профессия из адреса (слайс DC): на карте остаются только эти специалисты. */
+  proSkill?: string | null;
   /** Возврат в карточку предприятия (ТЗ § 4): `?from=<id>` в адресе. */
   backTo?: { href: string; label: string } | null;
 }) {
@@ -45,13 +48,14 @@ export function CryptoMapSection({
           место той же монеты обязан пересобрать карту, иначе она осталась бы
           на прежнем виде — камера выбирается один раз, при создании. */}
       <CryptoNavigator
-        key={`${coinId}|${productSlug ?? ""}|${focus?.id ?? ""}|${areaKey(area)}`}
+        key={`${coinId}|${productSlug ?? ""}|${proSkill ?? ""}|${focus?.id ?? ""}|${areaKey(area)}`}
         coinId={coinId}
         symbol={symbol}
         coinName={coinName}
         focus={focus}
         area={area}
         productSlug={productSlug}
+        proSkill={proSkill}
         backTo={backTo}
       />
     </section>

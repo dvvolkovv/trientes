@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { prisma } from "@/lib/prisma";
 import { readAdPlaceFocus } from "@/lib/company-card/ad-page";
 import { readSpecialistFocus } from "@/lib/specialists/focus";
+import { parseSkillFilter } from "@/lib/specialists/directory";
 import { LIVE_CARD_COMPANY, PUBLIC_COMPANY } from "@/lib/company-visibility";
 import { parseCoinSelector, parsePointId } from "@/lib/crypto-map";
 import { getAcceptanceArea } from "@/lib/coin-card-acceptance";
@@ -145,11 +147,12 @@ export default async function CryptoMapPage({
     at?: string;
     ad?: string;
     pro?: string;
+    skill?: string;
     from?: string;
   }>;
 }) {
   const { locale } = await params;
-  const { coin, point, product, at, ad, pro, from } = await searchParams;
+  const { coin, point, product, at, ad, pro, skill, from } = await searchParams;
   setRequestLocale(locale);
 
   const selector = parseCoinSelector(coin);
@@ -199,8 +202,23 @@ export default async function CryptoMapPage({
   // нажавшему — единственный магазин может оказаться в другой стране.
   const productArea = product ? await resolveProductArea(product) : null;
   const backTo = await resolveBackTo(from, locale);
+  // Отбор специалистов по профессии (слайс DC): каталог ведёт сюда той же
+  // строкой. Отбор назван над картой словами — молчаливый отбор читался бы как
+  // «тут всего один сантехник», а не «показан только этот вид работ».
+  const proSkill = parseSkillFilter(skill);
+  const t = await getTranslations({ locale });
   return (
     <main className="max-w-[1600px] mx-auto px-4 md:px-12 xl:px-20 py-8 space-y-6">
+      {proSkill && (
+        <div className="flex flex-wrap items-center gap-3 rounded-[18px] border border-hairline bg-card px-4 py-3">
+          <span className="text-[13px] font-semibold">
+            {t("proDirectory.mapFilter", { skill: t(`specialist.skill.${proSkill}`) })}
+          </span>
+          <Link href={`/${locale}/crypto-map`} className="text-[12.5px] font-semibold text-accent underline">
+            {t("proDirectory.mapFilterClear")}
+          </Link>
+        </div>
+      )}
       <CryptoMapSection
         coinId={coinId}
         symbol={symbol}
@@ -208,6 +226,7 @@ export default async function CryptoMapPage({
         focus={focus}
         area={focus ? null : (productArea ?? (await resolveArea(selector)))}
         productSlug={product ?? null}
+        proSkill={proSkill}
         backTo={backTo}
       />
     </main>

@@ -87,6 +87,14 @@ export async function Navbar() {
             >
               {t("products")}
             </Link>
+            {/* Каталог специалистов (слайс DC). Стоит среди публичных каталогов:
+                плитка кабинета есть только у вошедшего, а мастера нужны и гостю. */}
+            <Link
+              href={`/${locale}/pro`}
+              className="block py-3 text-base text-foreground hover:text-accent border-b border-hairline transition-colors"
+            >
+              {t("specialists")}
+            </Link>
             {showCabinetLink ? (
               <Link
                 href={cabinetHref}
@@ -248,6 +256,12 @@ export async function Navbar() {
             className="hover:text-foreground transition-colors"
           >
             {t("products")}
+          </Link>
+          <Link
+            href={`/${locale}/pro`}
+            className="hover:text-foreground transition-colors"
+          >
+            {t("specialists")}
           </Link>
           {showCabinetLink ? (
             <Link

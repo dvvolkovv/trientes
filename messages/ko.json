@@ -84,7 +84,8 @@
       "label": "초대 링크의 QR 코드",
       "hint": "이 코드를 휴대폰 카메라로 비추게 하세요 — 초대가 열립니다.",
       "close": "닫기"
-    }
+    },
+    "specialists": "전문가"
   },
   "home": {
     "title": "환영합니다",
@@ -2308,7 +2309,8 @@
         "admin": "대기열과 케이스",
         "appearance": "각 타일의 테두리 색상",
         "receipts": "구매 영수증",
-        "specialist": "이웃에게 당신의 기술을 제공하세요"
+        "specialist": "이웃에게 당신의 기술을 제공하세요",
+        "findPro": "지도에서 전문가 찾기"
       }
     },
     "appearance": {
@@ -6310,5 +6312,25 @@
       "reason_required": "간단한 사유를 적어 주세요(최소 세 글자).",
       "not_specialist": "그건 전문가만 할 수 있습니다."
     }
+  },
+  "proDirectory": {
+    "metaTitle": "전문가",
+    "title": "전문가 찾기",
+    "subtitle": "방문 가능한 마스터들: 업종을 고르고, 카드를 열어, 메시지를 보내세요. 하자 보고서와 검수 확인서가 필요한 주문은 나중에 — 지금은 대화부터입니다.",
+    "openMap": "지도에서 보기",
+    "becomePro": "저는 마스터입니다 — 내 프로필 켜기",
+    "skillsHeading": "업종",
+    "all": "모든 직종",
+    "emptyAll": "아직 전문가 없음",
+    "emptySkill": "아직 이 직종에 아무도 없음",
+    "emptyHint": "내 프로필을 켜면 이웃에게 지도에 핀이 표시됩니다",
+    "showAll": "모두 보기",
+    "truncated": "{total}개 중 처음 {shown}개를 표시 중.",
+    "notesHeading": "이 목록의 작동 방식",
+    "orderNote": "정렬: 지금 가능한 사람 우선, 그다음은 프로필 최신 업데이트 순",
+    "whereNote": "작업 위치는 지도에 표시됩니다: 전문가는 주소가 아니라 이동 구역을 가집니다",
+    "orderSoonNote": "아직 평점이 없습니다 — 서명된 인수 확인서 이후에 평점이 부여됩니다",
+    "mapFilter": "지도에서: {skill}만",
+    "mapFilterClear": "모두 보기"
   }
 }

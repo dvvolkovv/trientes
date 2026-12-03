@@ -84,7 +84,8 @@
       "label": "QR kód odkazu na pozvánku",
       "hint": "Nech namieria fotoaparát svojho telefónu na tento kód — otvorí pozvánku.",
       "close": "Zavrieť"
-    }
+    },
+    "specialists": "Špecialisti"
   },
   "home": {
     "title": "Vitajte",
@@ -2308,7 +2309,8 @@
         "admin": "Fronty a prípady",
         "appearance": "Farba obrysu každej dlaždice",
         "receipts": "Účtenky z vašich nákupov",
-        "specialist": "Ponúknite svoje zručnosti susedom"
+        "specialist": "Ponúknite svoje zručnosti susedom",
+        "findPro": "Odborníci na mape"
       }
     },
     "appearance": {
@@ -6310,5 +6312,25 @@
       "reason_required": "Uveďte krátky dôvod (aspoň tri znaky).",
       "not_specialist": "To môže urobiť iba špecialista."
     }
+  },
+  "proDirectory": {
+    "metaTitle": "Špecialisti",
+    "title": "Nájdite špecialistu",
+    "subtitle": "Majstri, ktorí prídu za vami: vyberte remeslo, otvorte kartu, napíšte im. Objednávky s protokolmi o závadách a odovzdávacími protokolmi prídu neskôr — zatiaľ je to rozhovor.",
+    "openMap": "Zobraziť na mape",
+    "becomePro": "Som majster — zapnite môj profil",
+    "skillsHeading": "Remeslo",
+    "all": "Všetky remeslá",
+    "emptyAll": "Zatiaľ žiadni špecialisti",
+    "emptySkill": "V tomto remesle zatiaľ nikto",
+    "emptyHint": "Zapnite si vlastný profil a vaša značka sa zobrazí na mape pre susedov.",
+    "showAll": "Zobraziť všetkých",
+    "truncated": "Zobrazujú sa prvé {shown} z {total}.",
+    "notesHeading": "Ako tento zoznam funguje",
+    "orderNote": "Poradie: najprv tí, čo sú práve dostupní, potom podľa nedávnosti aktualizácie profilu.",
+    "whereNote": "Miesto pôsobenia je na mape: špecialista má zónu výjazdov, nie adresu.",
+    "orderSoonNote": "Hodnotenia zatiaľ nie sú — hodnotenie sa dáva po podpísanom odovzdávacom protokole.",
+    "mapFilter": "Na mape: iba {skill}",
+    "mapFilterClear": "Zobraziť všetkých"
   }
 }

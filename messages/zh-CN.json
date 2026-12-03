@@ -84,7 +84,8 @@
       "label": "邀请链接的二维码",
       "hint": "让他们用手机摄像头对准此码——即可打开邀请。",
       "close": "关闭"
-    }
+    },
+    "specialists": "专家"
   },
   "home": {
     "title": "欢迎",
@@ -2308,7 +2309,8 @@
         "admin": "队列和案件",
         "appearance": "每个卡片的描边颜色",
         "receipts": "您的购买收据",
-        "specialist": "向邻居提供你的技能"
+        "specialist": "向邻居提供你的技能",
+        "findPro": "地图上的专家"
       }
     },
     "appearance": {
@@ -6310,5 +6312,25 @@
       "reason_required": "请给出简短原因（至少三个字符）。",
       "not_specialist": "只有专家可以执行此操作。"
     }
+  },
+  "proDirectory": {
+    "metaTitle": "专业人士",
+    "title": "寻找专业人士",
+    "subtitle": "会上门的师傅：选工种，打开卡片，给他们发消息。带缺陷报告和验收凭证的订单稍后推出 — 目前只是先聊一聊。",
+    "openMap": "在地图上显示",
+    "becomePro": "我是师傅 — 开启我的个人资料",
+    "skillsHeading": "工种",
+    "all": "全部工种",
+    "emptyAll": "尚无专业人士",
+    "emptySkill": "该工种尚无人",
+    "emptyHint": "开启你的个人资料，你的图钉会显示在地图上，邻居即可看到。",
+    "showAll": "显示所有人",
+    "truncated": "已显示前 {shown} 名，共 {total} 名。",
+    "notesHeading": "此列表如何运作",
+    "orderNote": "排序：先按当前可用优先，其次按资料最近更新时间。",
+    "whereNote": "工作地点体现在地图上：专业人士标注的是服务范围，而不是地址。",
+    "orderSoonNote": "目前尚无评分 — 评分将在签署验收凭证后给出。",
+    "mapFilter": "在地图上：仅显示 {skill}",
+    "mapFilterClear": "显示所有人"
   }
 }

@@ -84,7 +84,8 @@
       "label": "QR code of the invite link",
       "hint": "Let them point their phone camera at this code — it opens the invitation.",
       "close": "Close"
-    }
+    },
+    "specialists": "Specialists"
   },
   "home": {
     "title": "Welcome",
@@ -2308,7 +2309,8 @@
         "admin": "Queues and cases",
         "appearance": "Outline colour of each tile",
         "receipts": "Receipts from your purchases",
-        "specialist": "Offer your skills to neighbours"
+        "specialist": "Offer your skills to neighbours",
+        "findPro": "Masters on the map"
       }
     },
     "appearance": {
@@ -6310,5 +6312,25 @@
       "reason_required": "Give a short reason (at least three characters).",
       "not_specialist": "Only the specialist can do that."
     }
+  },
+  "proDirectory": {
+    "metaTitle": "Specialists",
+    "title": "Find a specialist",
+    "subtitle": "Masters who travel to you: pick a trade, open the card, write to them. Orders with defect reports and acceptance certificates come later — for now it is a conversation.",
+    "openMap": "Show on the map",
+    "becomePro": "I am a master — turn my profile on",
+    "skillsHeading": "Trade",
+    "all": "All trades",
+    "emptyAll": "No specialists yet",
+    "emptySkill": "Nobody in this trade yet",
+    "emptyHint": "Turn your own profile on and your pin appears on the map for neighbours.",
+    "showAll": "Show everyone",
+    "truncated": "Showing the first {shown} of {total}.",
+    "notesHeading": "How this list works",
+    "orderNote": "Order: available right now first, then by how recently the profile was updated.",
+    "whereNote": "Where someone works lives on the map: a specialist has a travel zone, not an address.",
+    "orderSoonNote": "There are no ratings yet — a rating is given after a signed acceptance certificate.",
+    "mapFilter": "On the map: {skill} only",
+    "mapFilterClear": "Show everyone"
   }
 }

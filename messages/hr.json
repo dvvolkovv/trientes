@@ -84,7 +84,8 @@
       "label": "QR kod pozivne poveznice",
       "hint": "Neka usmjere kameru telefona na ovaj kod — otvorit će se pozivnica.",
       "close": "Zatvori"
-    }
+    },
+    "specialists": "Stručnjaci"
   },
   "home": {
     "title": "Dobrodošli",
@@ -2308,7 +2309,8 @@
         "admin": "Redovi i slučajevi",
         "appearance": "Boja obruba svake pločice",
         "receipts": "Računi za vaše kupnje",
-        "specialist": "Ponudite svoje vještine susjedima"
+        "specialist": "Ponudite svoje vještine susjedima",
+        "findPro": "Stručnjaci na karti"
       }
     },
     "appearance": {
@@ -6310,5 +6312,25 @@
       "reason_required": "Navedite kratak razlog (barem tri znaka).",
       "not_specialist": "To može učiniti samo stručnjak."
     }
+  },
+  "proDirectory": {
+    "metaTitle": "Majstori",
+    "title": "Pronađite majstora",
+    "subtitle": "Majstori koji dolaze k vama: odaberite zanat, otvorite karticu, napišite im. Narudžbe s izvješćima o nedostacima i zapisnicima o primopredaji dolaze kasnije — za sada je to razgovor.",
+    "openMap": "Prikaži na karti",
+    "becomePro": "Ja sam majstor — uključite moj profil",
+    "skillsHeading": "Zanat",
+    "all": "Svi zanati",
+    "emptyAll": "Još nema majstora",
+    "emptySkill": "Još nitko u ovom zanatu",
+    "emptyHint": "Uključite vlastiti profil i vaša će se oznaka pojaviti na karti za susjede.",
+    "showAll": "Prikaži sve",
+    "truncated": "Prikazano prvih {shown} od {total}.",
+    "notesHeading": "Kako ovaj popis funkcionira",
+    "orderNote": "Poredak: prvo oni dostupni odmah, zatim prema tome koliko je nedavno profil ažuriran.",
+    "whereNote": "Mjesto rada je na karti: stručnjak ima zonu usluge, ne adresu.",
+    "orderSoonNote": "Još nema ocjena — ocjena se daje nakon potpisane potvrde o prihvatu.",
+    "mapFilter": "Na karti: samo {skill}",
+    "mapFilterClear": "Prikazati sve"
   }
 }

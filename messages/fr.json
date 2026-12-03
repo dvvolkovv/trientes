@@ -84,7 +84,8 @@
       "label": "Code QR du lien d'invitation",
       "hint": "Qu'ils pointent l'appareil photo de leur téléphone vers ce code — cela ouvre l'invitation.",
       "close": "Fermer"
-    }
+    },
+    "specialists": "Spécialistes"
   },
   "home": {
     "title": "Bienvenue",
@@ -2308,7 +2309,8 @@
         "admin": "Files d'attente et dossiers",
         "appearance": "Couleur du contour de chaque tuile",
         "receipts": "Reçus de vos achats",
-        "specialist": "Proposez vos compétences à vos voisins"
+        "specialist": "Proposez vos compétences à vos voisins",
+        "findPro": "Pros sur la carte"
       }
     },
     "appearance": {
@@ -6310,5 +6312,25 @@
       "reason_required": "Indiquez une brève raison (au moins trois caractères).",
       "not_specialist": "Seul le spécialiste peut le faire."
     }
+  },
+  "proDirectory": {
+    "metaTitle": "Spécialistes",
+    "title": "Trouver un spécialiste",
+    "subtitle": "Artisans qui se déplacent chez vous : choisissez un métier, ouvrez la fiche, écrivez-leur. Les commandes avec rapports de défauts et procès-verbaux de réception viendront plus tard — pour l’instant, c’est une conversation.",
+    "openMap": "Afficher sur la carte",
+    "becomePro": "Je suis artisan — activer mon profil",
+    "skillsHeading": "Métier",
+    "all": "Tous les métiers",
+    "emptyAll": "Pas encore de spécialistes",
+    "emptySkill": "Personne dans ce métier pour l’instant",
+    "emptyHint": "Activez votre propre profil et votre épingle apparaît sur la carte pour les voisins.",
+    "showAll": "Afficher tout le monde",
+    "truncated": "Affichage des {shown} premiers sur {total}.",
+    "notesHeading": "Comment fonctionne cette liste",
+    "orderNote": "Ordre : d’abord les disponibles maintenant, puis selon la date de mise à jour du profil.",
+    "whereNote": "Le lieu d’intervention est sur la carte : un spécialiste a une zone de déplacement, pas une adresse.",
+    "orderSoonNote": "Il n’y a pas encore de notes — une note est donnée après un procès-verbal de réception signé.",
+    "mapFilter": "Sur la carte : uniquement {skill}",
+    "mapFilterClear": "Afficher tout le monde"
   }
 }

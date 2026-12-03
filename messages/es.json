@@ -84,7 +84,8 @@
       "label": "Código QR del enlace de invitación",
       "hint": "Que apunten la cámara del teléfono a este código — se abre la invitación.",
       "close": "Cerrar"
-    }
+    },
+    "specialists": "Especialistas"
   },
   "home": {
     "title": "Bienvenido",
@@ -2308,7 +2309,8 @@
         "admin": "Colas y casos",
         "appearance": "Color de contorno de cada tarjeta",
         "receipts": "Recibos de tus compras",
-        "specialist": "Ofrece tus habilidades a los vecinos"
+        "specialist": "Ofrece tus habilidades a los vecinos",
+        "findPro": "Profesionales en el mapa"
       }
     },
     "appearance": {
@@ -6310,5 +6312,25 @@
       "reason_required": "Da un motivo breve (al menos tres caracteres).",
       "not_specialist": "Solo el especialista puede hacer eso."
     }
+  },
+  "proDirectory": {
+    "metaTitle": "Especialistas",
+    "title": "Encuentra un especialista",
+    "subtitle": "Especialistas que van a tu ubicación: elige un oficio, abre la ficha y escríbeles. Los pedidos con informes de defectos y certificados de aceptación llegarán después — por ahora es una conversación.",
+    "openMap": "Mostrar en el mapa",
+    "becomePro": "Soy especialista — activa mi perfil",
+    "skillsHeading": "Oficio",
+    "all": "Todos los oficios",
+    "emptyAll": "Aún no hay especialistas",
+    "emptySkill": "Aún no hay nadie en este oficio",
+    "emptyHint": "Activa tu propio perfil y tu pin aparecerá en el mapa para los vecinos",
+    "showAll": "Mostrar a todos",
+    "truncated": "Mostrando los primeros {shown} de {total}.",
+    "notesHeading": "Cómo funciona esta lista",
+    "orderNote": "Orden: primero los disponibles ahora mismo, luego por lo reciente de la actualización del perfil",
+    "whereNote": "Dónde trabaja alguien vive en el mapa: un especialista tiene una zona de desplazamiento, no una dirección",
+    "orderSoonNote": "Aún no hay valoraciones — una valoración se otorga después de un certificado de aceptación firmado",
+    "mapFilter": "En el mapa: solo {skill}",
+    "mapFilterClear": "Mostrar a todos"
   }
 }

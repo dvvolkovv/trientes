@@ -10,6 +10,7 @@ import { CARD_ACTION, CARD_HEADING, CARD_PANEL } from "@/lib/company-card-ui";
 import { ADMIN_COLUMN } from "@/lib/admin-ui";
 import { CardIcon } from "@/components/company-card/icons";
 import { SpecialistWriteButton } from "@/components/specialist/write-button";
+import { DutyPill } from "@/components/specialist/duty-pill";
 
 export const dynamic = "force-dynamic";
 
@@ -72,12 +73,6 @@ export default async function SpecialistCardPage({
   const mapHref = card.zoneLat !== null ? `/${locale}/crypto-map?pro=${card.username}` : null;
   const initials = (card.displayName || card.username).trim().slice(0, 1).toUpperCase();
   const dutyLabel = t(`specialist.duty.${card.duty}`);
-  const dutyClass =
-    card.duty === "free"
-      ? "border-up/50 bg-up/10 text-up"
-      : card.duty === "busy"
-        ? "border-down/50 bg-down/10 text-down"
-        : "border-hairline bg-card-alt text-muted";
 
   return (
     <main className={`${ADMIN_COLUMN} space-y-4 py-8 md:py-12`}>
@@ -106,7 +101,7 @@ export default async function SpecialistCardPage({
           </div>
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <span className={`rounded-full border px-3 py-1 text-[12px] font-semibold ${dutyClass}`}>{dutyLabel}</span>
+          <DutyPill duty={card.duty} />
           <span className="text-[12px] text-muted">
             {t("specialist.since", {
               date: new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(card.since),

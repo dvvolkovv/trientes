@@ -84,7 +84,8 @@
       "label": "Davet bağlantısının QR kodu",
       "hint": "Telefonlarının kamerasını bu koda doğrultmalarını söyleyin — daveti açar",
       "close": "Kapat"
-    }
+    },
+    "specialists": "Uzmanlar"
   },
   "home": {
     "title": "Hoş geldiniz",
@@ -2308,7 +2309,8 @@
         "admin": "Kuyruklar ve vakalar",
         "appearance": "Her kutucuğun kenarlık rengi",
         "receipts": "Satın alımlarınızın makbuzları",
-        "specialist": "Becerilerinizi komşularınıza sunun"
+        "specialist": "Becerilerinizi komşularınıza sunun",
+        "findPro": "Haritadaki profesyoneller"
       }
     },
     "appearance": {
@@ -6310,5 +6312,25 @@
       "reason_required": "Kısa bir gerekçe yazın (en az üç karakter).",
       "not_specialist": "Bunu yalnızca uzman yapabilir."
     }
+  },
+  "proDirectory": {
+    "metaTitle": "Ustalar",
+    "title": "Bir usta bulun",
+    "subtitle": "Size gelen ustalar: bir meslek seçin, kartı açın, onlara yazın. Kusur raporları ve kabul tutanaklı siparişler sonra gelecek — şimdilik sohbet.",
+    "openMap": "Haritada göster",
+    "becomePro": "Ustayım — profilimi aç",
+    "skillsHeading": "Meslek",
+    "all": "Tüm meslekler",
+    "emptyAll": "Henüz usta yok",
+    "emptySkill": "Bu meslekte henüz kimse yok",
+    "emptyHint": "Kendi profilini aç ve iğnen komşuların haritasında görünsün.",
+    "showAll": "Herkesi göster",
+    "truncated": "Toplam {total} arasından ilk {shown} gösteriliyor.",
+    "notesHeading": "Bu liste nasıl çalışır",
+    "orderNote": "Sıralama: önce şu anda müsait olanlar, sonra profilin en son güncellenme tarihine göre.",
+    "whereNote": "Çalışma alanı haritada gösterilir: ustanın bir adresi değil, bir seyahat bölgesi vardır.",
+    "orderSoonNote": "Henüz puanlama yok — imzalı kabul tutanağından sonra puan verilir.",
+    "mapFilter": "Haritada: yalnızca {skill}",
+    "mapFilterClear": "Herkesi göster"
   }
 }

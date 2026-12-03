@@ -84,7 +84,8 @@
       "label": "QR-Code des Einladungslinks",
       "hint": "Lass sie ihre Handykamera auf diesen Code richten — er öffnet die Einladung",
       "close": "Schließen"
-    }
+    },
+    "specialists": "Spezialisten"
   },
   "home": {
     "title": "Willkommen",
@@ -2308,7 +2309,8 @@
         "admin": "Warteschlangen und Fälle",
         "appearance": "Konturfarbe jeder Kachel",
         "receipts": "Belege Ihrer Einkäufe",
-        "specialist": "Biete deine Fähigkeiten den Nachbarn an"
+        "specialist": "Biete deine Fähigkeiten den Nachbarn an",
+        "findPro": "Profis auf der Karte"
       }
     },
     "appearance": {
@@ -6310,5 +6312,25 @@
       "reason_required": "Gib einen kurzen Grund an (mindestens drei Zeichen).",
       "not_specialist": "Das kann nur der Spezialist."
     }
+  },
+  "proDirectory": {
+    "metaTitle": "Spezialisten",
+    "title": "Finde eine Fachkraft",
+    "subtitle": "Meister, die zu dir kommen: Wähle ein Handwerk, öffne die Karte, schreib ihnen. Aufträge mit Mängelprotokollen und Abnahmebescheinigungen kommen später — vorerst ist es ein Gespräch.",
+    "openMap": "Auf der Karte zeigen",
+    "becomePro": "Ich bin Meister — mein Profil einschalten",
+    "skillsHeading": "Handwerk",
+    "all": "Alle Handwerke",
+    "emptyAll": "Noch keine Spezialisten",
+    "emptySkill": "In diesem Handwerk noch niemand",
+    "emptyHint": "Schalte dein eigenes Profil ein und dein Pin erscheint auf der Karte für Nachbarn.",
+    "showAll": "Alle anzeigen",
+    "truncated": "Zeige die ersten {shown} von {total}.",
+    "notesHeading": "So funktioniert diese Liste",
+    "orderNote": "Reihenfolge: zuerst jetzt verfügbar, dann nach der letzten Profilaktualisierung.",
+    "whereNote": "Wo jemand arbeitet, steht auf der Karte: Eine Fachkraft hat eine Einsatzzone, keine Adresse.",
+    "orderSoonNote": "Es gibt noch keine Bewertungen — eine Bewertung gibt es nach einer unterschriebenen Abnahmebescheinigung.",
+    "mapFilter": "Auf der Karte: nur {skill}",
+    "mapFilterClear": "Alle anzeigen"
   }
 }

@@ -227,6 +227,7 @@ export default function CryptoNavigator({
   focus = null,
   area = null,
   productSlug = null,
+  proSkill = null,
   backTo = null,
 }: {
   coinId: string;
@@ -241,6 +242,11 @@ export default function CryptoNavigator({
    * Монета при этом не фильтрует — человек ищет товар, а не способ оплаты.
    */
   productSlug?: string | null;
+  /**
+   * Отбор специалистов по профессии (слайс DC): `?skill=` в адресе. Трогает
+   * только фид специалистов — точки приёма о профессиях не знают.
+   */
+  proSkill?: string | null;
   /** Возврат в карточку предприятия, из которой пришли (ТЗ § 4). */
   backTo?: { href: string; label: string } | null;
 }) {
@@ -598,7 +604,8 @@ export default function CryptoNavigator({
     proAbortRef.current?.abort();
     const proController = new AbortController();
     proAbortRef.current = proController;
-    fetch(`/api/crypto-map/specialists?bbox=${bbox}`, { signal: proController.signal })
+    const proQuery = proSkill ? `&skill=${encodeURIComponent(proSkill)}` : "";
+    fetch(`/api/crypto-map/specialists?bbox=${bbox}${proQuery}`, { signal: proController.signal })
       .then((r) => r.json())
       .then((res: { specialists?: MapSpecialist[] }) => {
         if (request !== poiSequenceRef.current || mapRef.current !== map) return;
