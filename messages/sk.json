@@ -1877,7 +1877,8 @@
       "automation": "Automatizácia",
       "payments": "Prijímajte platby",
       "crypto": "Krypto účtovná kniha",
-      "dossiers": "Spisy špecialistov"
+      "dossiers": "Spisy špecialistov",
+      "classes": "Rozvrh kurzov"
     },
     "tileUnit": {
       "points": "{count} na mape",
@@ -1898,7 +1899,8 @@
       "automation": "pravidlá: {count}",
       "payments": "platobný odkaz",
       "crypto": "mince v knihe",
-      "dossiers": "Otvorené pre vás: {count}"
+      "dossiers": "Otvorené pre vás: {count}",
+      "classes": "nadchádzajúce"
     },
     "tileEmpty": "zatiaľ nič",
     "tileBadge": {
@@ -2353,7 +2355,8 @@
         "specialist": "Ponúknite svoje zručnosti susedom",
         "findPro": "Odborníci na mape",
         "orders": "Hovory, ponuky, akty a skóre",
-        "dossier": "Diplomy a povolenia, ktoré sprístupníte zamestnávateľom"
+        "dossier": "Diplomy a povolenia, ktoré sprístupníte zamestnávateľom",
+        "classes": "Kurzy, ktoré ste si rezervovali, a vstupenky na ne"
       }
     },
     "appearance": {
@@ -2551,7 +2554,7 @@
       "SWIFT": "SWIFT",
       "SAVINGS": "Sporenie",
       "CRYPTO_LOANS": "Krypto pôžičky",
-      "STAKING": "Staking",
+      "STAKING": "staking",
       "EXCHANGE": "Burza",
       "CUSTODY": "Úschova",
       "PAYMENTS": "Platby",
@@ -3916,6 +3919,16 @@
         "subject": "Požiadavka na vlastníctvo pre {name}",
         "body": "{actor} žiada prevziať pas “{name}” ({number}) ako jeho výrobca. Naši moderátori žiadosť posudzujú."
       }
+    },
+    "classes": {
+      "cancelled": {
+        "subject": "Zrušená hodina: {name}",
+        "body": "{company} zrušil(a) hodinu „{name}“ dňa {when}.\n\nDôvod: {reason}"
+      },
+      "assigned": {
+        "subject": "Boli ste priradení na vedenie hodín",
+        "body": "{company} vás priradil(a) na vedenie „{name}“. Hodín: {count}. Prvá: {when}."
+      }
     }
   },
   "captcha": {
@@ -4724,7 +4737,8 @@
         "hiring": "Nábor: odkazy na pozvánky",
         "sales": "Pokladňa a účtenky",
         "reports": "Prehľady a export",
-        "automation": "Automatizácia"
+        "automation": "Automatizácia",
+        "classes": "Rozvrh hodín"
       },
       "levels": {
         "NONE": "Bez prístupu",
@@ -4871,7 +4885,10 @@
       "MEMBER_LEFT": "Člen tímu odišiel",
       "MEMBER_ACTS_FOR_COMPANY_ON": "Môže prijímať objednávky v mene spoločnosti",
       "MEMBER_ACTS_FOR_COMPANY_OFF": "Už neprijíma objednávky v mene spoločnosti",
-      "DOSSIER_REQUESTED": "Vyžiadaný prístup k dosiu"
+      "DOSSIER_REQUESTED": "Vyžiadaný prístup k dosiu",
+      "CLASS_SLOTS_CREATED": "Hodiny pridané do rozvrhu",
+      "CLASS_SLOT_CANCELLED": "Hodina zrušená",
+      "CLASS_ATTENDANCE_MARKED": "Účasť označená"
     }
   },
   "cabinetTasks": {
@@ -6958,6 +6975,175 @@
         "DENIED": "Špecialista odmietol",
         "REVOKED": "Špecialista zrušil prístup"
       }
+    }
+  },
+  "classes": {
+    "heading": "Rozvrh a rezervácie",
+    "empty": "Zatiaľ nie sú zverejnené žiadne hodiny. Pri hodine rozvrh znamená jej dostupnosť: keď predajca pridá termíny, zobrazia sa tu",
+    "online": "Online",
+    "inTimezone": "Miestny čas miesta ({tz})",
+    "seatsLeft": "{left} z {capacity} miest zostáva",
+    "seatsNone": "Žiadne voľné miesta",
+    "more": "{count} ďalších hodín ďalej",
+    "payNote": "Rezervácia podrží miesto. Platbu rieši predajca mimo platformy.",
+    "book": {
+      "action": "Rezervovať miesto",
+      "sending": "Rezervovanie…",
+      "blocked": {
+        "sign_in": "Prihláste sa na rezerváciu",
+        "already_booked": "Máte rezerváciu na túto hodinu",
+        "slot_full": "Žiadne voľné miesta",
+        "too_many": "Už máte 20 nadchádzajúcich rezervácií — zrušte jednu, aby ste mohli rezervovať ďalšiu",
+        "slot_started": "Táto hodina sa už začala",
+        "slot_cancelled": "Táto hodina bola zrušená"
+      },
+      "error": {
+        "unauth": "Prihláste sa na rezerváciu",
+        "forbidden": "Rezervácia tu nie je k dispozícii",
+        "not_found": "Táto hodina už nie je v predaji",
+        "already_booked": "Už máte rezerváciu na túto hodinu",
+        "slot_full": "Niekto práve obsadil posledné miesto",
+        "slot_started": "Táto hodina sa už začala",
+        "slot_cancelled": "Táto hodina bola zrušená",
+        "too_many": "Už máte 20 nadchádzajúcich rezervácií"
+      }
+    },
+    "ticket": {
+      "title": "Lístok na hodinu",
+      "bearerHint": "Kto má tento odkaz, môže si lístok prečítať — ako papierový. Ukážte kód pri vstupe.",
+      "holder": "Rezervoval @{name}",
+      "reason": "Dôvod: {reason}",
+      "qrLabel": "Kód lístka",
+      "qrHint": "Inštruktor ho naskenuje kamerou telefónu.",
+      "state": {
+        "booked": "Rezervované",
+        "attended": "Zúčastnené",
+        "noShow": "Označené ako nedostavenie sa",
+        "cancelled": "Túto rezerváciu ste zrušili",
+        "cancelledBySeller": "Predajca zrušil túto hodinu"
+      }
+    },
+    "mark": {
+      "attended": "Účasť",
+      "attendedDone": "Účasť ✓",
+      "noShow": "Nedostavil sa",
+      "noShowDone": "Nedostavil sa ✓",
+      "tooEarly": "Účasť možno označiť až po začiatku hodiny.",
+      "error": {
+        "unauth": "Najprv sa prihláste",
+        "forbidden": "Túto hodinu nevediete",
+        "not_found": "Rezervácia nebola nájdená",
+        "too_early": "Hodina sa ešte nezačala",
+        "cancelled": "Táto rezervácia bola zrušená"
+      }
+    },
+    "myBookings": {
+      "kicker": "Profil",
+      "title": "Moje hodiny",
+      "back": "Profil",
+      "empty": "Zatiaľ nemáte žiadne rezervácie",
+      "past": "Hodina už prebehla",
+      "showTicket": "Zobraziť lístok",
+      "ticketPending": "Vystavuje sa…",
+      "openTicket": "Otvoriť lístok",
+      "cancel": "Zrušiť rezerváciu",
+      "cancelConfirm": "Ťuknite znova na zrušenie",
+      "error": {
+        "unauth": "Najprv sa prihláste",
+        "forbidden": "Nedostupné",
+        "not_found": "Rezervácia sa nenašla",
+        "too_late": "Hodina sa už začala — miesto nemožno uvoľniť",
+        "cancelled": "Táto rezervácia bola zrušená"
+      }
+    }
+  },
+  "cabinetClasses": {
+    "title": "Rozvrh hodín",
+    "subtitle": "Pri hodine rozvrh znamená jej dostupnosť: termíny, miesta a priradený inštruktor",
+    "notListed": "Kým nie je karta obchodu schválená, rozvrh zostáva v profile: kupujúci tieto hodiny zatiaľ nevidia",
+    "onlyMine": "Vidíte hodiny, ktoré máte pridelené viesť",
+    "empty": "Žiadne naplánované hodiny",
+    "online": "Online",
+    "cancelled": "Zrušené",
+    "seats": "{booked} z {capacity} rezervovaných · zostáva {left}",
+    "inTimezone": "Miestny čas miesta konania ({tz})",
+    "formHeading": "Pridať hodiny",
+    "noClassOffers": "Ešte nemáte aktívnu ponuku hodiny. Najprv nastavte pas typu „hodina“ a cenu",
+    "bookingsHeading": "Kto má rezerváciu",
+    "noBookings": "Túto hodinu si zatiaľ nikto nezarezervoval",
+    "state": {
+      "booked": "Rezervované",
+      "attended": "Zúčastnil sa",
+      "noShow": "Nedostavil sa",
+      "cancelled": "Zrušené osobou",
+      "cancelledBySeller": "Zrušené so zrušením hodiny"
+    },
+    "weekday": {
+      "mon": "Po",
+      "tue": "Ut",
+      "wed": "St",
+      "thu": "Št",
+      "fri": "Pi",
+      "sat": "So",
+      "sun": "Ne"
+    },
+    "form": {
+      "product": "Hodina",
+      "place": "Miesto",
+      "online": "Online",
+      "timezone": "Časové pásmo",
+      "timezoneFromPoint": "Časy sa čítajú v časovom pásme miesta: {tz}",
+      "startDay": "Prvý termín",
+      "time": "Začína o",
+      "duration": "Minúty",
+      "capacity": "Miesta",
+      "repeat": "Opakovať v",
+      "weeks": "Týždne dopredu (až {max})",
+      "singleHint": "Nie je vybraný žiaden deň v týždni — jedna lekcia v dátume vyššie.",
+      "instructor": "Inštruktor",
+      "noInstructor": "Nepriradené",
+      "instructorHint": "Len člen tímu. Kupujúci uvidia meno, keď má osoba špecialistický profil a obchod jej povolil konať v jeho mene.",
+      "note": "Poznámka pre kupujúceho",
+      "submit": "Pridať do rozvrhu",
+      "saving": "Ukladá sa…",
+      "created": "Pridané lekcie: {count}",
+      "error": {
+        "unauth": "Najprv sa prihláste",
+        "forbidden": "Tento rozvrh nemôžete upravovať",
+        "not_found": "Nenájdené",
+        "offer_not_found": "Najprv nastavte cenu pre túto lekciu — rozvrh patrí k vašej ponuke",
+        "not_a_class": "Iba pas typu „class“ má rozvrh",
+        "place_invalid": "Vyberte jedno z vašich schválených miest alebo online",
+        "instructor_invalid": "Inštruktor musí byť členom vášho tímu",
+        "too_many_slots": "Rozvrh už obsahuje 200 nadchádzajúcich lekcií",
+        "day_invalid": "Skontrolujte dátum",
+        "time_invalid": "Skontrolujte čas",
+        "duration_invalid": "Dĺžka má byť medzi 5 a 600 minútami",
+        "capacity_invalid": "Miesta musia byť medzi 1 a 200",
+        "timezone_invalid": "Vyberte časové pásmo miesta",
+        "weeks_invalid": "Týždne musia byť medzi 1 a 8",
+        "weekdays_invalid": "Skontrolujte zvolené dni v týždni",
+        "past": "Tento čas už uplynul",
+        "series_empty": "Každá lekcia tejto série spadá do minulosti"
+      }
+    },
+    "cancelSlot": {
+      "heading": "Zrušiť túto lekciu",
+      "hint": "Lekcia zostane v rozvrhu ako zrušená, všetky rezervácie sa uvoľnia a všetkým rezervovaným dostanú dôvod.",
+      "open": "Zrušiť lekciu",
+      "reason": "Dôvod pre rezervovaných",
+      "submit": "Zrušiť a upozorniť",
+      "sending": "Rušíme…",
+      "reasonShown": "Zrušené: {reason}",
+      "error": {
+        "unauth": "Najprv sa prihláste",
+        "forbidden": "Túto hodinu nevediete",
+        "not_found": "Hodina nenájdená",
+        "reason_required": "Stručne uveďte dôvod — prihlásení si to prečítajú",
+        "already_cancelled": "Táto hodina je už zrušená",
+        "already_started": "Hodina sa už začala"
+      },
+      "started": "Hodina sa už začala — buď sa uskutočnila, alebo nie, a poctivým záznamom o tom sú záznamy dochádzky."
     }
   }
 }

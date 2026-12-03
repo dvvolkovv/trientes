@@ -133,6 +133,11 @@ model User {
   specialistMessages      SpecialistMessage[]      @relation("SpecialistMessageAuthor")
   serviceOrdersTaken      ServiceOrder[]           @relation("ServiceOrderPro")
   serviceOrdersPlaced     ServiceOrder[]           @relation("ServiceOrderCustomer")
+  /// Расписание занятий и записи на них (слайс DI).
+  classSlotsLed           ClassSlot[]              @relation("ClassSlotInstructor")
+  classSlotsCreated       ClassSlot[]              @relation("ClassSlotAuthor")
+  classBookings           ClassBooking[]           @relation("ClassBookingUser")
+  classMarks              ClassBooking[]           @relation("ClassBookingMarker")
   /// Закрытое досье и доступы к нему (слайс DF).
   specialistDocuments     SpecialistDocument[]     @relation("SpecialistDocumentOwner")
   dossierAccessesOwned    DossierAccess[]          @relation("DossierAccessSpecialist")
@@ -1030,6 +1035,7 @@ model Company {
   invites            CompanyInvite[]
   memberInvites      CompanyMemberInvite[]
   serviceOrders      ServiceOrder[]
+  classSlots         ClassSlot[]
   legalName          String
   /// Публичные реквизиты (слайс BV): номер в торговом реестре и налоговый номер.
   /// Класс правки — документальный, вместе с `legalName`: номер регистрации это имя
@@ -1343,6 +1349,8 @@ model CompanyPoint {
   // Полки, стоящие на этой точке (слайс BC).
   warehouses      Warehouse[]
   sales           Sale[]
+  // Залы занятий: слот стоит на этой точке (слайс DI).
+  classSlots      ClassSlot[]
   // Участки сотрудников, в которые входит эта точка (слайс BE).
   memberScopes    CompanyMemberPoint[]
   tasks           CompanyTask[]
@@ -2674,6 +2682,7 @@ model Product {
   revisions    ProductRevision[]
   reports      ProductReport[]
   offers       ProductOffer[]
+  classSlots   ClassSlot[]
   balances     StockBalance[]
   tasks        CompanyTask[]
   movements    StockMovement[]
@@ -2989,6 +2998,9 @@ model ProductOffer {
   onlineUrl String?
 
   status OfferStatus @default(ACTIVE)
+
+  /// Расписание занятий этого предложения (слайс DI): у занятия расписание и есть наличие.
+  slots ClassSlot[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -4324,4 +4336,106 @@ model DossierView {
   count   Int      @default(1)
 
   @@index([accessId, lastAt])
+}
+
+/// Слот расписания занятия (слайс DI, ТЗ WPP разделы 4, 7 и 11). Для занятия расписание
+/// и есть наличие: «для услуг вместо остатков ведётся расписание — слоты, ёмкость,
+/// назначенный исполнитель» (ТЗ 7). Слот принадлежит **предложению продавца**, а не
+/// паспорту: паспорт отвечает «что это», а когда и где это ведут — свойство продавца
+/// (то же деление, что у цены в BC).
+model ClassSlot {
+  id        String       @id @default(cuid())
+  offerId   String
+  offer     ProductOffer @relation(fields: [offerId], references: [id], onDelete: Cascade)
+  /// Денормализация ради выборок кабинета и участков по точкам: предложение у пары
+  /// «предприятие + паспорт» одно, поэтому второго источника правды тут не возникает.
+  companyId String
+  company   Company      @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  startsAt DateTime
+  endsAt   DateTime
+  /// Пояс, в котором продавец назвал время. Без него «19:00» — неизвестно чей вечер
+  /// (разбор BN о часах работы). Покупателю время показывается в этом поясе с подписью.
+  timezone String
+
+  capacity    Int
+  /// Занятые места — счётчик рядом с ёмкостью. Проверка идёт дважды: до записи, чтобы
+  /// отказать словами, и после `increment` внутри транзакции, потому что проверка «до»
+  /// под двумя одновременными записями пропускает обе (приём `applyDeltas` в BC).
+  bookedSeats Int @default(0)
+
+  /// Зал: своя одобренная точка предприятия. Связь рвётся, а не каскадит — снос точки не
+  /// должен стирать проведённые занятия и их записи.
+  pointId String?
+  point   CompanyPoint? @relation(fields: [pointId], references: [id], onDelete: SetNull)
+  online  Boolean       @default(false)
+
+  /// Назначенный исполнитель — член команды. Своё ведёт без права `classes` (правило BF),
+  /// а покупателю его имя названо только при двух согласиях (`companyMarkVisible`, DD).
+  instructorUserId String?
+  instructor       User?   @relation("ClassSlotInstructor", fields: [instructorUserId], references: [id], onDelete: SetNull)
+
+  note String? @db.Text
+
+  status       ClassSlotStatus @default(SCHEDULED)
+  cancelReason String?
+  cancelledAt  DateTime?
+
+  createdById String?
+  createdBy   User?   @relation("ClassSlotAuthor", fields: [createdById], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  bookings ClassBooking[]
+
+  @@index([offerId, startsAt])
+  @@index([productId, status, startsAt])
+  @@index([companyId, startsAt])
+  @@index([instructorUserId, startsAt])
+}
+
+enum ClassSlotStatus {
+  SCHEDULED
+  /// Слот не удаляется, а отменяется с причиной: записавшиеся уже строили планы.
+  CANCELLED
+}
+
+/// Запись покупателя на слот. Одна запись — одно место: билет принадлежит человеку и
+/// отметка прихода ставится человеку, а «пришёл один из двух мест» в данных не выразить.
+model ClassBooking {
+  id     String    @id @default(cuid())
+  slotId String
+  slot   ClassSlot @relation(fields: [slotId], references: [id], onDelete: Cascade)
+  userId String
+  user   User      @relation("ClassBookingUser", fields: [userId], references: [id], onDelete: Cascade)
+
+  status ClassBookingStatus @default(BOOKED)
+
+  /// sha256 ссылки-билета: дамп таблицы не должен давать чужой билет (прецедент копии
+  /// чека CK). Сама ссылка — предъявитель, и показывают её QR-кодом с экрана.
+  ticketHash String @unique
+
+  cancelledAt       DateTime?
+  /// Отменил продавец (слот снят) или сам человек: покупателю это разные вести.
+  cancelledBySeller Boolean   @default(false)
+
+  markedAt   DateTime?
+  markedById String?
+  markedBy   User?     @relation("ClassBookingMarker", fields: [markedById], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+
+  @@unique([slotId, userId])
+  @@index([userId, createdAt])
+  @@index([slotId, status])
+}
+
+enum ClassBookingStatus {
+  BOOKED
+  CANCELLED
+  ATTENDED
+  NO_SHOW
 }

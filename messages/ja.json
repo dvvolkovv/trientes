@@ -1877,7 +1877,8 @@
       "automation": "自動化",
       "payments": "決済を受け付ける",
       "crypto": "暗号台帳",
-      "dossiers": "専門家資料"
+      "dossiers": "専門家資料",
+      "classes": "クラススケジュール"
     },
     "tileUnit": {
       "points": "{count}件（地図上）",
@@ -1898,7 +1899,8 @@
       "automation": "ルール: {count}",
       "payments": "支払いリンク",
       "crypto": "台帳内のコイン",
-      "dossiers": "あなたに公開: {count}"
+      "dossiers": "あなたに公開: {count}",
+      "classes": "開催予定"
     },
     "tileEmpty": "まだありません",
     "tileBadge": {
@@ -2353,7 +2355,8 @@
         "specialist": "近隣の人にスキルを提供しましょう",
         "findPro": "地図でプロを探す",
         "orders": "コール、見積、書類、スコア",
-        "dossier": "雇用主に公開する学位証明書や許可証"
+        "dossier": "雇用主に公開する学位証明書や許可証",
+        "classes": "あなたが予約したクラスとそのチケット"
       }
     },
     "appearance": {
@@ -3916,6 +3919,16 @@
         "subject": "所有権のリクエスト: {name}",
         "body": "{actor} が、製造者としてパスポート「{name}」({number}) の引き継ぎを申請しています。弊社のモデレーターがこのリクエストを審査中です。"
       }
+    },
+    "classes": {
+      "cancelled": {
+        "subject": "クラスがキャンセルされました: {name}",
+        "body": "{company} は {when} にクラス「{name}」をキャンセルしました。\n\n理由: {reason}"
+      },
+      "assigned": {
+        "subject": "あなたがクラスの担当に割り当てられました",
+        "body": "{company} が「{name}」の運営をあなたに割り当てました。クラス数: {count}。初回: {when}。"
+      }
     }
   },
   "captcha": {
@@ -4724,7 +4737,8 @@
         "hiring": "採用: 招待リンク",
         "sales": "レジとレシート",
         "reports": "レポートとエクスポート",
-        "automation": "自動化"
+        "automation": "自動化",
+        "classes": "クラスのスケジュール"
       },
       "levels": {
         "NONE": "アクセスなし",
@@ -4871,7 +4885,10 @@
       "MEMBER_LEFT": "チームメイトがチームを離脱",
       "MEMBER_ACTS_FOR_COMPANY_ON": "会社を代表して受注可能",
       "MEMBER_ACTS_FOR_COMPANY_OFF": "会社を代表しての受注を停止",
-      "DOSSIER_REQUESTED": "ドシエへのアクセスをリクエスト"
+      "DOSSIER_REQUESTED": "ドシエへのアクセスをリクエスト",
+      "CLASS_SLOTS_CREATED": "スケジュールにクラスが追加されました",
+      "CLASS_SLOT_CANCELLED": "クラスがキャンセルされました",
+      "CLASS_ATTENDANCE_MARKED": "出席が記録されました"
     }
   },
   "cabinetTasks": {
@@ -6958,6 +6975,175 @@
         "DENIED": "担当者が拒否しました",
         "REVOKED": "担当者がアクセスを取り消しました"
       }
+    }
+  },
+  "classes": {
+    "heading": "スケジュールと予約",
+    "empty": "まだクラスは公開されていません。クラスのスケジュールは利用可能枠を指し、販売者が枠を追加するとここに表示されます",
+    "online": "オンライン",
+    "inTimezone": "会場の現地時間 ({tz})",
+    "seatsLeft": "残り {left}/{capacity} 席",
+    "seatsNone": "残席なし",
+    "more": "さらに先に {count} 件のクラス",
+    "payNote": "予約すると席が確保されます。支払いはプラットフォーム外で販売者が対応します",
+    "book": {
+      "action": "予約する",
+      "sending": "予約中…",
+      "blocked": {
+        "sign_in": "予約するにはサインインしてください",
+        "already_booked": "このクラスはすでに予約済みです",
+        "slot_full": "空きはありません",
+        "too_many": "今後の予約を20件保持しています—別の予約をするには、いずれかをキャンセルしてください",
+        "slot_started": "このクラスはすでに開始しています",
+        "slot_cancelled": "このクラスはキャンセルされました"
+      },
+      "error": {
+        "unauth": "予約するにはサインインしてください",
+        "forbidden": "ここでは予約できません",
+        "not_found": "このクラスは販売終了しました",
+        "already_booked": "このクラスはすでに予約済みです",
+        "slot_full": "先ほど最後の席が埋まりました",
+        "slot_started": "このクラスはすでに開始しています",
+        "slot_cancelled": "このクラスはキャンセルされました",
+        "too_many": "今後の予約を20件保持しています"
+      }
+    },
+    "ticket": {
+      "title": "クラスチケット",
+      "bearerHint": "このリンクを持っている人は誰でも、このチケットを閲覧できます—紙のチケットのように。入場時にコードを提示してください",
+      "holder": "予約者 @{name}",
+      "reason": "理由: {reason}",
+      "qrLabel": "チケットコード",
+      "qrHint": "講師がスマホのカメラでスキャンします。",
+      "state": {
+        "booked": "予約済み",
+        "attended": "出席",
+        "noShow": "無断欠席としてマーク済み",
+        "cancelled": "この予約はあなたがキャンセルしました",
+        "cancelledBySeller": "販売者がこのクラスをキャンセルしました"
+      }
+    },
+    "mark": {
+      "attended": "出席",
+      "attendedDone": "出席 ✓",
+      "noShow": "無断欠席",
+      "noShowDone": "無断欠席 ✓",
+      "tooEarly": "出席はクラス開始後にのみマークできます。",
+      "error": {
+        "unauth": "先にサインインしてください",
+        "forbidden": "あなたはこのクラスの担当ではありません",
+        "not_found": "予約が見つかりません",
+        "too_early": "クラスはまだ始まっていません",
+        "cancelled": "この予約はキャンセルされました"
+      }
+    },
+    "myBookings": {
+      "kicker": "キャビネット",
+      "title": "マイクラス",
+      "back": "キャビネット",
+      "empty": "まだ予約はありません。",
+      "past": "クラスは終了しました",
+      "showTicket": "チケットを表示",
+      "ticketPending": "発行中…",
+      "openTicket": "チケットを開く",
+      "cancel": "予約をキャンセル",
+      "cancelConfirm": "もう一度タップしてキャンセル",
+      "error": {
+        "unauth": "先にサインインしてください",
+        "forbidden": "利用できません",
+        "not_found": "予約が見つかりません",
+        "too_late": "クラスはすでに始まっているため、席を解放できません",
+        "cancelled": "この予約はキャンセルされました"
+      }
+    }
+  },
+  "cabinetClasses": {
+    "title": "クラスのスケジュール",
+    "subtitle": "クラスにとってスケジュールは、空き状況（スロット、席数、担当講師）を示します。",
+    "notListed": "ショップカードが承認されるまで、スケジュールはキャビネット内に留まり、購入者にはまだ表示されません。",
+    "onlyMine": "あなたに担当が割り当てられているクラスだけが表示されます。",
+    "empty": "予定されたクラスはありません。",
+    "online": "オンライン",
+    "cancelled": "キャンセル済み",
+    "seats": "{capacity} 中 {booked} 予約済み · 残り {left}",
+    "inTimezone": "会場の現地時刻 ({tz})",
+    "formHeading": "クラスを追加",
+    "noClassOffers": "まだ有効なクラスのオファーがありません。まず“class”種別のパスポートとその価格を設定してください。",
+    "bookingsHeading": "予約者",
+    "noBookings": "このクラスはまだ誰も予約していません。",
+    "state": {
+      "booked": "予約済み",
+      "attended": "出席",
+      "noShow": "無断欠席",
+      "cancelled": "本人によるキャンセル",
+      "cancelledBySeller": "クラス都合でキャンセル"
+    },
+    "weekday": {
+      "mon": "月",
+      "tue": "火",
+      "wed": "水",
+      "thu": "木",
+      "fri": "金",
+      "sat": "土",
+      "sun": "日"
+    },
+    "form": {
+      "product": "クラス",
+      "place": "会場",
+      "online": "オンライン",
+      "timezone": "タイムゾーン",
+      "timezoneFromPoint": "時刻は会場のタイムゾーンで解釈されます: {tz}",
+      "startDay": "初回日",
+      "time": "開始時刻",
+      "duration": "分",
+      "capacity": "定員",
+      "repeat": "繰り返し曜日",
+      "weeks": "何週間先まで（最大 {max}）",
+      "singleHint": "曜日が未選択 — 上記の日付に1回だけ開催します。",
+      "instructor": "インストラクター",
+      "noInstructor": "未割り当て",
+      "instructorHint": "チームメンバーのみ。対象者がスペシャリストのプロフィールを持ち、ショップが代理としての活動を許可すると、購入者に名前が表示されます。",
+      "note": "購入者へのメモ",
+      "submit": "スケジュールに追加",
+      "saving": "保存中…",
+      "created": "追加したクラス数: {count}",
+      "error": {
+        "unauth": "先にサインインしてください",
+        "forbidden": "このスケジュールは編集できません",
+        "not_found": "見つかりません",
+        "offer_not_found": "まずこのクラスの価格を設定してください — スケジュールはあなたのオファーに属します",
+        "not_a_class": "“class” 種別のパスポートだけがスケジュールを持てます",
+        "place_invalid": "承認済みの拠点のいずれか、またはオンラインを選んでください",
+        "instructor_invalid": "講師はあなたのチームのメンバーである必要があります",
+        "too_many_slots": "このスケジュールにはすでに今後のクラスが200件あります",
+        "day_invalid": "日付を確認してください",
+        "time_invalid": "時刻を確認してください",
+        "duration_invalid": "所要時間は5〜600分である必要があります",
+        "capacity_invalid": "定員は1〜200である必要があります",
+        "timezone_invalid": "会場のタイムゾーンを選んでください",
+        "weeks_invalid": "週数は1〜8である必要があります",
+        "weekdays_invalid": "選択した曜日を確認してください",
+        "past": "その時刻はすでに過ぎています",
+        "series_empty": "このシリーズのクラスはすべて過去の日時です"
+      }
+    },
+    "cancelSlot": {
+      "heading": "このクラスをキャンセル",
+      "hint": "クラスはキャンセルとしてスケジュールに残り、すべての予約は解放され、予約者全員に理由が通知されます",
+      "open": "クラスをキャンセル",
+      "reason": "予約者向けの理由",
+      "submit": "キャンセルして通知",
+      "sending": "キャンセル中…",
+      "reasonShown": "キャンセル済み: {reason}",
+      "error": {
+        "unauth": "まずサインインしてください",
+        "forbidden": "このクラスの運営者ではありません",
+        "not_found": "クラスが見つかりません",
+        "reason_required": "理由を簡潔に記入してください—予約者が読みます",
+        "already_cancelled": "このクラスはすでにキャンセルされています",
+        "already_started": "クラスはすでに始まっています"
+      },
+      "started": "クラスはすでに始まっています — 開催されたのか開催されなかったのか、その事実を正しく示すのは出欠記録です"
     }
   }
 }

@@ -43,7 +43,8 @@ export type CabinetCounter =
   | "alerts"
   | "receipts"
   | "proChats"
-  | "orders";
+  | "orders"
+  | "classes";
 
 export const CABINET_TILES: CabinetTileDef[] = [
   {
@@ -138,6 +139,16 @@ export const CABINET_TILES: CabinetTileDef[] = [
     icon: "📣",
     labelKey: "promos.subscriptions.title",
     counter: "subscriptions",
+  },
+  // Записи на занятия (слайс DI): место занимается нажатием, билет показывают на
+  // входе. Плитка рядом с чеками — это тоже про покупки, только услуги по расписанию.
+  {
+    key: "classes",
+    path: "classes",
+    icon: "📅",
+    labelKey: "classes.myBookings.title",
+    hintKey: "cabinet.hub.hint.classes",
+    counter: "classes",
   },
   // Чеки покупок (слайс CK): их привязывает сам покупатель, перейдя по ссылке
   // продавца. Плитка стоит рядом с кэшбэком — это про одни и те же покупки.

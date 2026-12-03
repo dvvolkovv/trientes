@@ -39,6 +39,15 @@
  * Исходящие оповещения наружу при этом остаются у владельца и правами не настраиваются:
  * данные уходят за пределы платформы, то есть это выдача прав (решение CL о ключах API).
  *
+ * Четырнадцатый раздел `classes` — слайс DI, расписание занятий (ТЗ WPP 7: «для услуг
+ * вместо остатков ведётся расписание: слоты, ёмкость, назначенный исполнитель»). Почему
+ * не существующими разделами: `products` — свойства вещи, `pricing` — цена, `warehouses`
+ * — остаток штук; расписание занятия и есть его наличие, и ведёт его администратор
+ * студии, которому незачем править цену и паспорт. В наследие фазы 10 раздел **входит**
+ * (как `sales` и `reports`): это обычная операционная работа. Назначенный инструктор при
+ * этом ведёт **свой** слот без права вовсе — правило BF «без уровня видно и ведётся
+ * только своё»: назначение, которого исполнитель не видит, не назначение.
+ *
  * Девятый раздел `customers` появился в BQ вместе с перепиской покупателя: ТЗ 6.6 прямо
  * говорит «сотрудники **с нужной ролью** отвечают на сообщения покупателей». Общий чат
  * команды (BP) раздела прав не получил — комната принадлежит команде, — а внешняя
@@ -49,7 +58,7 @@
 /** Ролей на предприятие — столько, сколько читает человек в списке. */
 export const MAX_TEAM_ROLES = 20;
 
-export const TEAM_SECTIONS = ["card", "points", "products", "warehouses", "pricing", "tasks", "promos", "supply", "customers", "hiring", "sales", "reports", "automation"] as const;
+export const TEAM_SECTIONS = ["card", "points", "products", "warehouses", "pricing", "tasks", "promos", "supply", "customers", "hiring", "sales", "reports", "automation", "classes"] as const;
 export type TeamSection = (typeof TEAM_SECTIONS)[number];
 
 /** Уровней два; отсутствие строки — запрет по умолчанию, как очередь без гранта в AS. */
@@ -134,7 +143,7 @@ export function visibleSections(perms: TeamPermissions): TeamSection[] {
  * сохранённая роль хранит свой набор и от шаблона больше не зависит.
  */
 export const ROLE_TEMPLATES: { key: string; permissions: TeamPermissions }[] = [
-  { key: "manager", permissions: { card: "EDIT", points: "EDIT", products: "EDIT", warehouses: "EDIT", pricing: "EDIT", tasks: "EDIT", promos: "EDIT", supply: "EDIT", customers: "EDIT", hiring: "EDIT", sales: "EDIT", reports: "EDIT", automation: "EDIT" } },
+  { key: "manager", permissions: { card: "EDIT", points: "EDIT", products: "EDIT", warehouses: "EDIT", pricing: "EDIT", tasks: "EDIT", promos: "EDIT", supply: "EDIT", customers: "EDIT", hiring: "EDIT", sales: "EDIT", reports: "EDIT", automation: "EDIT", classes: "EDIT" } },
   // Кассир проводит продажи и больше не делает ничего: товар ему надо видеть, чтобы
   // выбрать строку чека, а цену ставит предложение продавца, не он.
   { key: "cashier", permissions: { sales: "EDIT", products: "VIEW" } },
@@ -150,7 +159,7 @@ export const ROLE_TEMPLATES: { key: string; permissions: TeamPermissions }[] = [
   { key: "stock", permissions: { points: "VIEW", products: "VIEW", warehouses: "EDIT", tasks: "VIEW", supply: "VIEW" } },
   // Маркетолог и есть голос магазина — переписку с покупателем ведёт он.
   { key: "marketing", permissions: { card: "EDIT", products: "VIEW", pricing: "EDIT", tasks: "VIEW", promos: "EDIT", customers: "EDIT" } },
-  { key: "observer", permissions: { card: "VIEW", points: "VIEW", products: "VIEW", warehouses: "VIEW", pricing: "VIEW", tasks: "VIEW", promos: "VIEW", supply: "VIEW", customers: "VIEW", hiring: "VIEW", sales: "VIEW", reports: "VIEW", automation: "VIEW" } },
+  { key: "observer", permissions: { card: "VIEW", points: "VIEW", products: "VIEW", warehouses: "VIEW", pricing: "VIEW", tasks: "VIEW", promos: "VIEW", supply: "VIEW", customers: "VIEW", hiring: "VIEW", sales: "VIEW", reports: "VIEW", automation: "VIEW", classes: "VIEW" } },
 ];
 
 /**

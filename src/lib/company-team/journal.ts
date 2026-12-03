@@ -120,6 +120,10 @@ export type CompanyAction =
   | "RULE_SAVED"
   | "RULE_TOGGLED"
   | "RULE_DELETED"
+  // Слайс DI: расписание занятий — слоты, отмена и отметка прихода.
+  | "CLASS_SLOTS_CREATED"
+  | "CLASS_SLOT_CANCELLED"
+  | "CLASS_ATTENDANCE_MARKED"
   | "WEBHOOK_CREATED"
   | "WEBHOOK_TOGGLED"
   | "WEBHOOK_DELETED"

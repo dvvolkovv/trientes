@@ -1877,7 +1877,8 @@
       "automation": "Automatizacija",
       "payments": "Prihvaćajte plaćanja",
       "crypto": "Kripto knjiga",
-      "dossiers": "Specijalistički dosjei"
+      "dossiers": "Specijalistički dosjei",
+      "classes": "Raspored termina"
     },
     "tileUnit": {
       "points": "{count} na karti",
@@ -1898,7 +1899,8 @@
       "automation": "pravila: {count}",
       "payments": "poveznica za plaćanje",
       "crypto": "kovanice u knjizi",
-      "dossiers": "Otvoreno za vas: {count}"
+      "dossiers": "Otvoreno za vas: {count}",
+      "classes": "nadolazeće"
     },
     "tileEmpty": "još ništa",
     "tileBadge": {
@@ -2353,7 +2355,8 @@
         "specialist": "Ponudite svoje vještine susjedima",
         "findPro": "Stručnjaci na karti",
         "orders": "Pozivi, ponude, akti i ocjene",
-        "dossier": "Diplome i dozvole koje otvarate poslodavcima"
+        "dossier": "Diplome i dozvole koje otvarate poslodavcima",
+        "classes": "Tečajevi koje ste rezervirali i ulaznice za njih"
       }
     },
     "appearance": {
@@ -3916,6 +3919,16 @@
         "subject": "Zatraženo vlasništvo za {name}",
         "body": "{actor} traži preuzimanje putovnice „{name}” ({number}) kao njezin proizvođač. Naši moderatori pregledavaju zahtjev."
       }
+    },
+    "classes": {
+      "cancelled": {
+        "subject": "Sat otkazan: {name}",
+        "body": "{company} je otkazao sat „{name}” dana {when}.\n\nRazlog: {reason}"
+      },
+      "assigned": {
+        "subject": "Dodijeljeni ste za vođenje satova",
+        "body": "{company} vam je dodijelio vođenje „{name}”. Sati: {count}. Prvi: {when}."
+      }
     }
   },
   "captcha": {
@@ -4724,7 +4737,8 @@
         "hiring": "Zapošljavanje: pozivne poveznice",
         "sales": "Blagajna i računi",
         "reports": "Izvješća i izvoz",
-        "automation": "Automatizacija"
+        "automation": "Automatizacija",
+        "classes": "Raspored sati"
       },
       "levels": {
         "NONE": "Bez pristupa",
@@ -4871,7 +4885,10 @@
       "MEMBER_LEFT": "Član tima napustio tim",
       "MEMBER_ACTS_FOR_COMPANY_ON": "Može primati narudžbe u ime tvrtke",
       "MEMBER_ACTS_FOR_COMPANY_OFF": "Više ne prima narudžbe u ime tvrtke",
-      "DOSSIER_REQUESTED": "Zatražen pristup dosjeu"
+      "DOSSIER_REQUESTED": "Zatražen pristup dosjeu",
+      "CLASS_SLOTS_CREATED": "Sati dodani u raspored",
+      "CLASS_SLOT_CANCELLED": "Sat otkazan",
+      "CLASS_ATTENDANCE_MARKED": "Prisustvo označeno"
     }
   },
   "cabinetTasks": {
@@ -6958,6 +6975,175 @@
         "DENIED": "Specijalist je odbio",
         "REVOKED": "Specijalist je opozvao pristup"
       }
+    }
+  },
+  "classes": {
+    "heading": "Raspored i rezervacije",
+    "empty": "Još nema objavljenih termina. Kod nastave raspored je njezina dostupnost: kad prodavatelj doda termine, pojavit će se ovdje.",
+    "online": "Online",
+    "inTimezone": "Lokalno vrijeme lokacije ({tz})",
+    "seatsLeft": "{left} od {capacity} mjesta preostalo",
+    "seatsNone": "Nema slobodnih mjesta",
+    "more": "Još {count} termina unaprijed",
+    "payNote": "Rezervacija zadržava mjesto. Plaćanje obavlja prodavatelj, izvan platforme.",
+    "book": {
+      "action": "Rezervirajte mjesto",
+      "sending": "Rezerviranje…",
+      "blocked": {
+        "sign_in": "Prijavite se za rezervaciju",
+        "already_booked": "Već imate rezervaciju za ovaj termin",
+        "slot_full": "Nema slobodnih mjesta",
+        "too_many": "Već imate 20 nadolazećih rezervacija — otkažite jednu da biste rezervirali drugu",
+        "slot_started": "Ovaj termin je već započeo",
+        "slot_cancelled": "Ovaj termin je otkazan"
+      },
+      "error": {
+        "unauth": "Prijavite se za rezervaciju",
+        "forbidden": "Rezervacija ovdje nije dostupna",
+        "not_found": "Ovaj termin više nije u ponudi",
+        "already_booked": "Već imate rezervaciju za ovaj termin",
+        "slot_full": "Netko je upravo uzeo zadnje mjesto",
+        "slot_started": "Ovaj termin je već započeo",
+        "slot_cancelled": "Ovaj termin je otkazan",
+        "too_many": "Već imate 20 nadolazećih rezervacija"
+      }
+    },
+    "ticket": {
+      "title": "Ulaznica za termin",
+      "bearerHint": "Tko god ima ovu poveznicu može pročitati ulaznicu — kao papirnatu. Pokažite kod na ulazu.",
+      "holder": "Rezervirao/la @{name}",
+      "reason": "Razlog: {reason}",
+      "qrLabel": "Kod ulaznice",
+      "qrHint": "Instruktor ga skenira kamerom mobitela.",
+      "state": {
+        "booked": "Rezervirano",
+        "attended": "Prisutan",
+        "noShow": "Označeno kao nedolazak",
+        "cancelled": "Otkazali ste ovu rezervaciju",
+        "cancelledBySeller": "Prodavatelj je otkazao ovaj sat"
+      }
+    },
+    "mark": {
+      "attended": "Prisutan",
+      "attendedDone": "Prisutan ✓",
+      "noShow": "Nije došao",
+      "noShowDone": "Nije došao ✓",
+      "tooEarly": "Prisustvo se može označiti tek nakon što sat započne.",
+      "error": {
+        "unauth": "Najprije se prijavite",
+        "forbidden": "Ne vodite ovaj sat",
+        "not_found": "Rezervacija nije pronađena",
+        "too_early": "Sat još nije započeo",
+        "cancelled": "Ova je rezervacija otkazana"
+      }
+    },
+    "myBookings": {
+      "kicker": "Profil",
+      "title": "Moji satovi",
+      "back": "Profil",
+      "empty": "Još nemate rezervacija.",
+      "past": "Sat je prošao",
+      "showTicket": "Prikaži kartu",
+      "ticketPending": "Izdavanje…",
+      "openTicket": "Otvori kartu",
+      "cancel": "Otkaži rezervaciju",
+      "cancelConfirm": "Dodirnite ponovno za otkazivanje",
+      "error": {
+        "unauth": "Najprije se prijavite",
+        "forbidden": "Nije dostupno",
+        "not_found": "Rezervacija nije pronađena",
+        "too_late": "Sat je već započeo — mjesto se ne može osloboditi",
+        "cancelled": "Ova je rezervacija otkazana"
+      }
+    }
+  },
+  "cabinetClasses": {
+    "title": "Raspored satova",
+    "subtitle": "Za sat, raspored znači dostupnost: termini, mjesta i dodijeljeni instruktor.",
+    "notListed": "Dok kartica trgovine ne bude odobrena, raspored ostaje unutar poslovnog profila: kupci još ne vide ove satove.",
+    "onlyMine": "Vidite satove koje ste dodijeljeni voditi.",
+    "empty": "Nema zakazanih satova.",
+    "online": "Online",
+    "cancelled": "Otkazano",
+    "seats": "{booked} od {capacity} rezervirano · {left} preostalo",
+    "inTimezone": "Lokalno vrijeme lokacije ({tz})",
+    "formHeading": "Dodati tečajeve",
+    "noClassOffers": "Još nemate aktivnu ponudu tečaja. Najprije postaviti putovnicu vrste „class” i cijenu za nju",
+    "bookingsHeading": "Tko je rezervirao",
+    "noBookings": "Nitko još nije rezervirao ovaj tečaj",
+    "state": {
+      "booked": "Rezervirano",
+      "attended": "Prisustvovao",
+      "noShow": "Nije došao",
+      "cancelled": "Otkazano od osobe",
+      "cancelledBySeller": "Otkazao prodavatelj"
+    },
+    "weekday": {
+      "mon": "Pon",
+      "tue": "Uto",
+      "wed": "Sri",
+      "thu": "Čet",
+      "fri": "Pet",
+      "sat": "Sub",
+      "sun": "Ned"
+    },
+    "form": {
+      "product": "Tečaj",
+      "place": "Mjesto održavanja",
+      "online": "Online",
+      "timezone": "Vremenska zona",
+      "timezoneFromPoint": "Vremena se čitaju u vremenskoj zoni mjesta održavanja: {tz}",
+      "startDay": "Prvi datum",
+      "time": "Počinje u",
+      "duration": "Minute",
+      "capacity": "Mjesta",
+      "repeat": "Ponavljati",
+      "weeks": "Tjedana unaprijed (do {max})",
+      "singleHint": "Nije odabran dan u tjednu — jedan tečaj na gornji datum",
+      "instructor": "Instruktor",
+      "noInstructor": "Nije dodijeljen",
+      "instructorHint": "Samo član tima. Kupci vide ime kad osoba ima profil specijalista i trgovina im je dopustila da djeluju u njezino ime",
+      "note": "Napomena za kupca",
+      "submit": "Dodati u raspored",
+      "saving": "Spremanje…",
+      "created": "Dodano tečajeva: {count}",
+      "error": {
+        "unauth": "Prijavite se prvo",
+        "forbidden": "Ne možete uređivati ovaj raspored",
+        "not_found": "Nije pronađeno",
+        "offer_not_found": "Najprije postaviti cijenu za ovaj tečaj — raspored pripada vašoj ponudi",
+        "not_a_class": "Samo putovnica vrste „class” ima raspored",
+        "place_invalid": "Odabrati jednu od vaših odobrenih lokacija ili online",
+        "instructor_invalid": "Instruktor mora biti član vašeg tima",
+        "too_many_slots": "Raspored već sadrži 200 nadolazećih termina",
+        "day_invalid": "Provjeriti datum",
+        "time_invalid": "Provjeriti vrijeme",
+        "duration_invalid": "Trajanje treba biti između 5 i 600 minuta",
+        "capacity_invalid": "Broj mjesta treba biti između 1 i 200",
+        "timezone_invalid": "Odabrati vremensku zonu lokacije",
+        "weeks_invalid": "Broj tjedana treba biti između 1 i 8",
+        "weekdays_invalid": "Provjeriti odabrane dane u tjednu",
+        "past": "To vrijeme je već prošlo",
+        "series_empty": "Svi termini ove serije su već prošli"
+      }
+    },
+    "cancelSlot": {
+      "heading": "Otkazati ovaj termin",
+      "hint": "Termin ostaje u rasporedu kao otkazan, sve rezervacije se poništavaju i svima s rezervacijom se šalje razlog.",
+      "open": "Otkazati termin",
+      "reason": "Razlog za osobe s rezervacijom",
+      "submit": "Otkazati i obavijestiti",
+      "sending": "Otkazivanje…",
+      "reasonShown": "Otkazano: {reason}",
+      "error": {
+        "unauth": "Prvo se prijaviti",
+        "forbidden": "Ne vodite ovaj termin",
+        "not_found": "Termin nije pronađen",
+        "reason_required": "Ukratko navedite razlog — osobe s rezervacijom će ga pročitati",
+        "already_cancelled": "Ovaj termin je već otkazan",
+        "already_started": "Nastava je već započela"
+      },
+      "started": "Nastava je već započela — ili se održala ili nije, a vjerodostojan zapis o tome su oznake prisutnosti."
     }
   }
 }

@@ -1877,7 +1877,8 @@
       "automation": "Otomasyon",
       "payments": "Ödemeleri kabul et",
       "crypto": "Kripto Defteri",
-      "dossiers": "Uzman dosyaları"
+      "dossiers": "Uzman dosyaları",
+      "classes": "Ders programı"
     },
     "tileUnit": {
       "points": "{count} haritada",
@@ -1898,7 +1899,8 @@
       "automation": "kurallar: {count}",
       "payments": "ödeme bağlantısı",
       "crypto": "defterdeki coinler",
-      "dossiers": "Size açık: {count}"
+      "dossiers": "Size açık: {count}",
+      "classes": "yaklaşan"
     },
     "tileEmpty": "henüz bir şey yok",
     "tileBadge": {
@@ -2353,7 +2355,8 @@
         "specialist": "Becerilerinizi komşularınıza sunun",
         "findPro": "Haritadaki profesyoneller",
         "orders": "Aramalar, kotasyonlar, eylemler ve skorlar",
-        "dossier": "İşverenlere açtığınız diplomalar ve izinler"
+        "dossier": "İşverenlere açtığınız diplomalar ve izinler",
+        "classes": "Rezerve ettiğiniz dersler ve bunlara ait biletler"
       }
     },
     "appearance": {
@@ -3916,6 +3919,16 @@
         "subject": "{name} için sahiplik talep edildi",
         "body": "{actor}, üreticisi olarak “{name}” ({number}) pasaportunu devralmak istiyor. Moderatörlerimiz isteği inceliyor."
       }
+    },
+    "classes": {
+      "cancelled": {
+        "subject": "Ders iptal edildi: {name}",
+        "body": "{company}, “{name}” dersini {when} tarihinde iptal etti.\n\nGerekçe: {reason}"
+      },
+      "assigned": {
+        "subject": "Dersleri yürütmek üzere görevlendirildiniz",
+        "body": "{company}, “{name}”i yürütmeniz için sizi görevlendirdi. Ders sayısı: {count}. İlki: {when}."
+      }
     }
   },
   "captcha": {
@@ -4724,7 +4737,8 @@
         "hiring": "İşe alım: davet bağlantıları",
         "sales": "Kasa ve fişler",
         "reports": "Raporlar ve dışa aktarma",
-        "automation": "Otomasyon"
+        "automation": "Otomasyon",
+        "classes": "Ders programı"
       },
       "levels": {
         "NONE": "Erişim yok",
@@ -4871,7 +4885,10 @@
       "MEMBER_LEFT": "Takım üyesi takımdan ayrıldı",
       "MEMBER_ACTS_FOR_COMPANY_ON": "Şirket adına sipariş alabilir",
       "MEMBER_ACTS_FOR_COMPANY_OFF": "Artık şirket adına sipariş almıyor",
-      "DOSSIER_REQUESTED": "Dosyaya erişim talep edildi"
+      "DOSSIER_REQUESTED": "Dosyaya erişim talep edildi",
+      "CLASS_SLOTS_CREATED": "Dersler programa eklendi",
+      "CLASS_SLOT_CANCELLED": "Ders iptal edildi",
+      "CLASS_ATTENDANCE_MARKED": "Yoklama işaretlendi"
     }
   },
   "cabinetTasks": {
@@ -6958,6 +6975,175 @@
         "DENIED": "Uzman reddetti",
         "REVOKED": "Uzman erişimi iptal etti"
       }
+    }
+  },
+  "classes": {
+    "heading": "Takvim ve rezervasyon",
+    "empty": "Henüz ders yayınlanmadı. Bir ders için takvim, müsaitliktir: satıcı zaman aralıkları eklediğinde burada görünürler.",
+    "online": "Çevrimiçi",
+    "inTimezone": "Mekanın yerel saati ({tz})",
+    "seatsLeft": "{capacity} yerden {left} yer kaldı",
+    "seatsNone": "Yer kalmadı",
+    "more": "{count} ders daha ileride",
+    "payNote": "Rezervasyon bir yeri tutar. Ödeme satıcı tarafından, platform dışında yapılır.",
+    "book": {
+      "action": "Yer ayırt",
+      "sending": "Rezervasyon yapılıyor…",
+      "blocked": {
+        "sign_in": "Rezervasyon için giriş yapın",
+        "already_booked": "Bu ders için rezervasyonunuz var",
+        "slot_full": "Yer kalmadı",
+        "too_many": "Zaten 20 yaklaşan rezervasyonunuz var — yenisini ayırtmak için birini iptal edin",
+        "slot_started": "Bu ders zaten başladı",
+        "slot_cancelled": "Bu ders iptal edildi"
+      },
+      "error": {
+        "unauth": "Rezervasyon için giriş yapın",
+        "forbidden": "Rezervasyon burada mümkün değil",
+        "not_found": "Bu ders artık satışta değil",
+        "already_booked": "Bu ders için zaten rezervasyonunuz var",
+        "slot_full": "Az önce biri son yeri aldı",
+        "slot_started": "Bu ders zaten başladı",
+        "slot_cancelled": "Bu ders iptal edildi",
+        "too_many": "Zaten 20 yaklaşan rezervasyonunuz var"
+      }
+    },
+    "ticket": {
+      "title": "Ders bileti",
+      "bearerHint": "Bu bağlantıya sahip olan herkes bileti okuyabilir — kağıt bilet gibi. Kodu kapıda gösterin.",
+      "holder": "Rezerve eden: @{name}",
+      "reason": "Sebep: {reason}",
+      "qrLabel": "Bilet kodu",
+      "qrHint": "Eğitmen bunu telefon kamerasıyla tarar.",
+      "state": {
+        "booked": "Rezerve edildi",
+        "attended": "Katıldı",
+        "noShow": "Gelmedi olarak işaretlendi",
+        "cancelled": "Bu rezervasyonu siz iptal ettiniz",
+        "cancelledBySeller": "Satıcı bu dersi iptal etti"
+      }
+    },
+    "mark": {
+      "attended": "Katıldı",
+      "attendedDone": "Katıldı ✓",
+      "noShow": "Gelmedi",
+      "noShowDone": "Gelmedi ✓",
+      "tooEarly": "Katılım ders başladıktan sonra işaretlenebilir.",
+      "error": {
+        "unauth": "Önce giriş yapın",
+        "forbidden": "Bu dersi siz vermiyorsunuz",
+        "not_found": "Rezervasyon bulunamadı",
+        "too_early": "Ders henüz başlamadı",
+        "cancelled": "Bu rezervasyon iptal edildi"
+      }
+    },
+    "myBookings": {
+      "kicker": "Panel",
+      "title": "Derslerim",
+      "back": "Panel",
+      "empty": "Henüz rezervasyonunuz yok.",
+      "past": "Ders sona erdi",
+      "showTicket": "Bileti göster",
+      "ticketPending": "Düzenleniyor…",
+      "openTicket": "Bileti aç",
+      "cancel": "Rezervasyonu iptal et",
+      "cancelConfirm": "İptal için tekrar dokunun",
+      "error": {
+        "unauth": "Önce giriş yapın",
+        "forbidden": "Kullanılamıyor",
+        "not_found": "Rezervasyon bulunamadı",
+        "too_late": "Ders zaten başladı — yer artık boşaltılamaz",
+        "cancelled": "Bu rezervasyon iptal edildi"
+      }
+    }
+  },
+  "cabinetClasses": {
+    "title": "Ders programı",
+    "subtitle": "Bir ders için program, uygunluk bilgisidir: slotlar, kontenjan ve atanmış eğitmen.",
+    "notListed": "Mağaza kartı onaylanana kadar program panelde kalır: alıcılar bu dersleri henüz görmez.",
+    "onlyMine": "Size atanmış dersleri görüyorsunuz.",
+    "empty": "Planlanmış ders yok.",
+    "online": "Çevrimiçi",
+    "cancelled": "İptal edildi",
+    "seats": "{capacity} üzerinden {booked} kayıtlı · {left} boş",
+    "inTimezone": "Mekanın yerel saati ({tz})",
+    "formHeading": "Ders ekle",
+    "noClassOffers": "Henüz etkin bir ders teklifiniz yok. Önce “ders” türünde bir pasaport ve fiyat belirleyin.",
+    "bookingsHeading": "Kimler kayıtlı",
+    "noBookings": "Kimse bu derse henüz kayıt olmadı.",
+    "state": {
+      "booked": "Kayıtlı",
+      "attended": "Katıldı",
+      "noShow": "Gelmedi",
+      "cancelled": "Kişi tarafından iptal edildi",
+      "cancelledBySeller": "Dersle birlikte iptal edildi"
+    },
+    "weekday": {
+      "mon": "Pzt",
+      "tue": "Sal",
+      "wed": "Çar",
+      "thu": "Per",
+      "fri": "Cum",
+      "sat": "Cmt",
+      "sun": "Paz"
+    },
+    "form": {
+      "product": "Ders",
+      "place": "Mekan",
+      "online": "Çevrimiçi",
+      "timezone": "Saat dilimi",
+      "timezoneFromPoint": "Saatler mekanın saat dilimine göre okunur: {tz}",
+      "startDay": "İlk tarih",
+      "time": "Başlangıç saati",
+      "duration": "Dakika",
+      "capacity": "Yer sayısı",
+      "repeat": "Şunlarda tekrarla",
+      "weeks": "Önümüzdeki hafta sayısı (en fazla {max})",
+      "singleHint": "Gün seçilmedi — yalnızca yukarıdaki tarihte bir ders",
+      "instructor": "Eğitmen",
+      "noInstructor": "Atanmadı",
+      "instructorHint": "Yalnızca bir ekip üyesi. Alıcılar, kişinin uzman profili olduğunda ve mağaza onun adına hareket etmesine izin verdiğinde adı görür",
+      "note": "Alıcı için not",
+      "submit": "Takvime ekle",
+      "saving": "Kaydediliyor…",
+      "created": "Eklenen dersler: {count}",
+      "error": {
+        "unauth": "Önce oturum açın",
+        "forbidden": "Bu takvimi düzenleyemezsiniz",
+        "not_found": "Bulunamadı",
+        "offer_not_found": "Önce bu ders için bir fiyat belirleyin — takvim teklifinize aittir",
+        "not_a_class": "Yalnızca “class” türündeki pasaportun bir takvimi vardır",
+        "place_invalid": "Onaylı noktalarınızdan birini ya da çevrimiçi seçin",
+        "instructor_invalid": "Eğitmen ekibinizin bir üyesi olmalı",
+        "too_many_slots": "Takvimde zaten 200 yaklaşan ders var",
+        "day_invalid": "Tarihi kontrol edin",
+        "time_invalid": "Saati kontrol edin",
+        "duration_invalid": "Süre 5 ile 600 dakika arasında olmalı",
+        "capacity_invalid": "Yer sayısı 1 ile 200 arasında olmalı",
+        "timezone_invalid": "Mekanın saat dilimini seçin",
+        "weeks_invalid": "Hafta sayısı 1 ile 8 arasında olmalı",
+        "weekdays_invalid": "Seçilen hafta günlerini kontrol edin",
+        "past": "Bu zaman zaten geçti",
+        "series_empty": "Bu serideki tüm dersler geçmişte"
+      }
+    },
+    "cancelSlot": {
+      "heading": "Bu dersi iptal et",
+      "hint": "Ders programda iptal edildi olarak kalır, tüm rezervasyonlar serbest bırakılır ve rezervasyonu olan herkes nedeni alır.",
+      "open": "Dersi iptal et",
+      "reason": "Rezervasyonu olanlar için neden",
+      "submit": "İptal et ve bildir",
+      "sending": "İptal ediliyor…",
+      "reasonShown": "İptal edildi: {reason}",
+      "error": {
+        "unauth": "Önce oturum aç",
+        "forbidden": "Bu dersi sen yönetmiyorsun",
+        "not_found": "Ders bulunamadı",
+        "reason_required": "Kısaca nedenini söyle — rezervasyonu olanlar bunu okuyacak",
+        "already_cancelled": "Bu ders zaten iptal edildi",
+        "already_started": "Ders zaten başladı"
+      },
+      "started": "Ders zaten başladı — ya gerçekleşti ya da gerçekleşmedi ve bunun dürüst kaydı yoklama kayıtlarıdır."
     }
   }
 }

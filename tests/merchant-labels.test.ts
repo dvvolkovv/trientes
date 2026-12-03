@@ -51,6 +51,8 @@ const ACTIONS: CompanyAction[] = [
   "DOSSIER_REQUESTED",
   "RULE_SAVED", "RULE_TOGGLED", "RULE_DELETED",
   "WEBHOOK_CREATED", "WEBHOOK_TOGGLED", "WEBHOOK_DELETED",
+  // Слайс DI: расписание занятий.
+  "CLASS_SLOTS_CREATED", "CLASS_SLOT_CANCELLED", "CLASS_ATTENDANCE_MARKED",
 ];
 
 describe("подписи разделов и журнала", () => {

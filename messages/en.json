@@ -1877,7 +1877,8 @@
       "automation": "Automation",
       "payments": "Accept payments",
       "crypto": "Crypto ledger",
-      "dossiers": "Specialist dossiers"
+      "dossiers": "Specialist dossiers",
+      "classes": "Class schedule"
     },
     "tileUnit": {
       "points": "{count} on the map",
@@ -1898,7 +1899,8 @@
       "automation": "rules: {count}",
       "payments": "payment link",
       "crypto": "coins in the book",
-      "dossiers": "Open to you: {count}"
+      "dossiers": "Open to you: {count}",
+      "classes": "upcoming"
     },
     "tileEmpty": "nothing yet",
     "tileBadge": {
@@ -2353,7 +2355,8 @@
         "specialist": "Offer your skills to neighbours",
         "findPro": "Masters on the map",
         "orders": "Calls, quotes, acts and scores",
-        "dossier": "Diplomas and permits you open to employers"
+        "dossier": "Diplomas and permits you open to employers",
+        "classes": "Classes you booked and the tickets for them"
       }
     },
     "appearance": {
@@ -3916,6 +3919,16 @@
         "subject": "Ownership requested for {name}",
         "body": "{actor} asks to take over the passport “{name}” ({number}) as its manufacturer. Our moderators are reviewing the request."
       }
+    },
+    "classes": {
+      "cancelled": {
+        "subject": "Class cancelled: {name}",
+        "body": "{company} cancelled the class “{name}” on {when}.\n\nReason: {reason}"
+      },
+      "assigned": {
+        "subject": "You are assigned to run classes",
+        "body": "{company} assigned you to run “{name}”. Classes: {count}. The first one: {when}."
+      }
     }
   },
   "captcha": {
@@ -4724,7 +4737,8 @@
         "hiring": "Hiring: invite links",
         "sales": "Till and receipts",
         "reports": "Reports and export",
-        "automation": "Automation"
+        "automation": "Automation",
+        "classes": "Class schedule"
       },
       "levels": {
         "NONE": "No access",
@@ -4871,7 +4885,10 @@
       "MEMBER_LEFT": "Teammate left the team",
       "MEMBER_ACTS_FOR_COMPANY_ON": "May take orders on behalf of the company",
       "MEMBER_ACTS_FOR_COMPANY_OFF": "No longer takes orders on behalf of the company",
-      "DOSSIER_REQUESTED": "Dossier access requested"
+      "DOSSIER_REQUESTED": "Dossier access requested",
+      "CLASS_SLOTS_CREATED": "Classes added to the schedule",
+      "CLASS_SLOT_CANCELLED": "Class cancelled",
+      "CLASS_ATTENDANCE_MARKED": "Attendance marked"
     }
   },
   "cabinetTasks": {
@@ -6958,6 +6975,175 @@
         "DENIED": "The specialist refused",
         "REVOKED": "The specialist revoked access"
       }
+    }
+  },
+  "classes": {
+    "heading": "Schedule and booking",
+    "empty": "No classes published yet. For a class the schedule is its availability: when the seller adds slots, they appear here.",
+    "online": "Online",
+    "inTimezone": "Local time of the venue ({tz})",
+    "seatsLeft": "{left} of {capacity} places left",
+    "seatsNone": "No places left",
+    "more": "{count} more classes further ahead",
+    "payNote": "Booking holds a place. Payment is handled by the seller, outside the platform.",
+    "book": {
+      "action": "Book a place",
+      "sending": "Booking…",
+      "blocked": {
+        "sign_in": "Sign in to book",
+        "already_booked": "You are booked for this class",
+        "slot_full": "No places left",
+        "too_many": "You already hold 20 upcoming bookings — cancel one to book another",
+        "slot_started": "This class has already started",
+        "slot_cancelled": "This class was cancelled"
+      },
+      "error": {
+        "unauth": "Sign in to book",
+        "forbidden": "Booking is not available here",
+        "not_found": "This class is no longer on sale",
+        "already_booked": "You are already booked for this class",
+        "slot_full": "Someone took the last place a moment ago",
+        "slot_started": "This class has already started",
+        "slot_cancelled": "This class was cancelled",
+        "too_many": "You already hold 20 upcoming bookings"
+      }
+    },
+    "ticket": {
+      "title": "Class ticket",
+      "bearerHint": "Whoever has this link can read the ticket — like a paper one. Show the code at the door.",
+      "holder": "Booked by @{name}",
+      "reason": "Reason: {reason}",
+      "qrLabel": "Ticket code",
+      "qrHint": "The instructor scans it with the phone camera.",
+      "state": {
+        "booked": "Booked",
+        "attended": "Attended",
+        "noShow": "Marked as no-show",
+        "cancelled": "You cancelled this booking",
+        "cancelledBySeller": "The seller cancelled this class"
+      }
+    },
+    "mark": {
+      "attended": "Attended",
+      "attendedDone": "Attended ✓",
+      "noShow": "No-show",
+      "noShowDone": "No-show ✓",
+      "tooEarly": "Attendance can be marked once the class has started.",
+      "error": {
+        "unauth": "Sign in first",
+        "forbidden": "You do not run this class",
+        "not_found": "Booking not found",
+        "too_early": "The class has not started yet",
+        "cancelled": "This booking was cancelled"
+      }
+    },
+    "myBookings": {
+      "kicker": "Cabinet",
+      "title": "My classes",
+      "back": "Cabinet",
+      "empty": "You have no bookings yet.",
+      "past": "Class has passed",
+      "showTicket": "Show ticket",
+      "ticketPending": "Issuing…",
+      "openTicket": "Open ticket",
+      "cancel": "Cancel booking",
+      "cancelConfirm": "Tap again to cancel",
+      "error": {
+        "unauth": "Sign in first",
+        "forbidden": "Not available",
+        "not_found": "Booking not found",
+        "too_late": "The class has already started — the place cannot be released",
+        "cancelled": "This booking was cancelled"
+      }
+    }
+  },
+  "cabinetClasses": {
+    "title": "Class schedule",
+    "subtitle": "For a class the schedule is its availability: slots, places and the assigned instructor.",
+    "notListed": "Until the shop card is approved the schedule stays inside the cabinet: buyers do not see these classes yet.",
+    "onlyMine": "You see the classes you are assigned to run.",
+    "empty": "No classes scheduled.",
+    "online": "Online",
+    "cancelled": "Cancelled",
+    "seats": "{booked} of {capacity} booked · {left} left",
+    "inTimezone": "Local time of the venue ({tz})",
+    "formHeading": "Add classes",
+    "noClassOffers": "You have no active class offer yet. Set a passport of the “class” kind and a price for it first.",
+    "bookingsHeading": "Who is booked",
+    "noBookings": "Nobody has booked this class yet.",
+    "state": {
+      "booked": "Booked",
+      "attended": "Attended",
+      "noShow": "No-show",
+      "cancelled": "Cancelled by the person",
+      "cancelledBySeller": "Cancelled with the class"
+    },
+    "weekday": {
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
+    },
+    "form": {
+      "product": "Class",
+      "place": "Venue",
+      "online": "Online",
+      "timezone": "Time zone",
+      "timezoneFromPoint": "Times are read in the venue time zone: {tz}",
+      "startDay": "First date",
+      "time": "Starts at",
+      "duration": "Minutes",
+      "capacity": "Places",
+      "repeat": "Repeat on",
+      "weeks": "Weeks ahead (up to {max})",
+      "singleHint": "No weekday chosen — one class on the date above.",
+      "instructor": "Instructor",
+      "noInstructor": "Not assigned",
+      "instructorHint": "Only a team member. Buyers see the name once the person has a specialist profile and the shop has allowed them to act for it.",
+      "note": "Note for the buyer",
+      "submit": "Add to schedule",
+      "saving": "Saving…",
+      "created": "Classes added: {count}",
+      "error": {
+        "unauth": "Sign in first",
+        "forbidden": "You cannot edit this schedule",
+        "not_found": "Not found",
+        "offer_not_found": "Set a price for this class first — the schedule belongs to your offer",
+        "not_a_class": "Only a passport of the “class” kind has a schedule",
+        "place_invalid": "Choose one of your approved points, or online",
+        "instructor_invalid": "The instructor must be a member of your team",
+        "too_many_slots": "The schedule already holds 200 upcoming classes",
+        "day_invalid": "Check the date",
+        "time_invalid": "Check the time",
+        "duration_invalid": "Length should be between 5 and 600 minutes",
+        "capacity_invalid": "Places should be between 1 and 200",
+        "timezone_invalid": "Choose the time zone of the venue",
+        "weeks_invalid": "Weeks should be between 1 and 8",
+        "weekdays_invalid": "Check the chosen weekdays",
+        "past": "That time has already passed",
+        "series_empty": "Every class of this series falls in the past"
+      }
+    },
+    "cancelSlot": {
+      "heading": "Cancel this class",
+      "hint": "The class stays in the schedule as cancelled, every booking is released, and everyone booked gets the reason.",
+      "open": "Cancel class",
+      "reason": "Reason for the people booked",
+      "submit": "Cancel and notify",
+      "sending": "Cancelling…",
+      "reasonShown": "Cancelled: {reason}",
+      "error": {
+        "unauth": "Sign in first",
+        "forbidden": "You do not run this class",
+        "not_found": "Class not found",
+        "reason_required": "Say briefly why — the people booked will read it",
+        "already_cancelled": "This class is already cancelled",
+        "already_started": "The class has already started"
+      },
+      "started": "The class has already started — it either took place or it did not, and the honest record of that is the attendance marks."
     }
   }
 }

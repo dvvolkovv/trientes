@@ -49,14 +49,24 @@ function offsetMs(tz: string, at: Date): number {
   return asUtc - at.getTime();
 }
 
-/** Начало суток `YYYY-MM-DD` в поясе, выраженное мгновением UTC. */
-export function zonedStartOfDay(day: string, tz: string): Date {
+/**
+ * Местное время `YYYY-MM-DD` + минуты от полуночи, выраженное мгновением UTC.
+ *
+ * Два прохода: первое смещение берётся в точке-догадке, второе — в найденном мгновении.
+ * Без второго прохода сутки перевода часов сдвигаются на час. Этим же правилом слайс DI
+ * собирает слоты расписания: «вторник 19:00» — местное время, а не арифметика в
+ * миллисекундах от первого занятия серии.
+ */
+export function zonedInstant(day: string, minutes: number, tz: string): Date {
   const [y, m, d] = day.split("-").map(Number);
-  const guess = Date.UTC(y, m - 1, d, 0, 0, 0);
-  // Два прохода: первое смещение берётся в точке-догадке, второе — в найденном
-  // мгновении. Без второго прохода сутки перевода часов сдвигались бы на час.
+  const guess = Date.UTC(y, m - 1, d, 0, minutes, 0);
   const first = guess - offsetMs(tz, new Date(guess));
   return new Date(guess - offsetMs(tz, new Date(first)));
+}
+
+/** Начало суток `YYYY-MM-DD` в поясе, выраженное мгновением UTC. */
+export function zonedStartOfDay(day: string, tz: string): Date {
+  return zonedInstant(day, 0, tz);
 }
 
 /** День мгновения в поясе — ключ для разбивки «по дням». */

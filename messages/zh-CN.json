@@ -1877,7 +1877,8 @@
       "automation": "自动化",
       "payments": "接受支付",
       "crypto": "加密账本",
-      "dossiers": "专家档案"
+      "dossiers": "专家档案",
+      "classes": "课程表"
     },
     "tileUnit": {
       "points": "地图上{count}个",
@@ -1898,7 +1899,8 @@
       "automation": "规则: {count}",
       "payments": "支付链接",
       "crypto": "账本中的币",
-      "dossiers": "向你开放: {count}"
+      "dossiers": "向你开放: {count}",
+      "classes": "即将开始"
     },
     "tileEmpty": "尚无内容",
     "tileBadge": {
@@ -2353,7 +2355,8 @@
         "specialist": "向邻居提供你的技能",
         "findPro": "地图上的专家",
         "orders": "通话、报价、行动和评分",
-        "dossier": "你向雇主公开的文凭和许可证"
+        "dossier": "你向雇主公开的文凭和许可证",
+        "classes": "你预订的课程及其票券"
       }
     },
     "appearance": {
@@ -3916,6 +3919,16 @@
         "subject": "已请求“{name}”的所有权",
         "body": "{actor} 申请以制造商身份接管护照“{name}”（{number}）。我们的审核员正在审核该请求。"
       }
+    },
+    "classes": {
+      "cancelled": {
+        "subject": "课程已取消：{name}",
+        "body": "{company} 已于 {when} 取消课程“{name}”。\n\n原因：{reason}"
+      },
+      "assigned": {
+        "subject": "已指派你负责开课",
+        "body": "{company} 指派你负责“{name}”。课次数量：{count}。第一节：{when}。"
+      }
     }
   },
   "captcha": {
@@ -4724,7 +4737,8 @@
         "hiring": "招聘: 邀请链接",
         "sales": "收银与小票",
         "reports": "报表与导出",
-        "automation": "自动化"
+        "automation": "自动化",
+        "classes": "课程日程"
       },
       "levels": {
         "NONE": "无访问权限",
@@ -4871,7 +4885,10 @@
       "MEMBER_LEFT": "团队成员已离开团队",
       "MEMBER_ACTS_FOR_COMPANY_ON": "可代表公司接单",
       "MEMBER_ACTS_FOR_COMPANY_OFF": "不再代表公司接单",
-      "DOSSIER_REQUESTED": "已请求档案访问"
+      "DOSSIER_REQUESTED": "已请求档案访问",
+      "CLASS_SLOTS_CREATED": "已将课程添加到日程",
+      "CLASS_SLOT_CANCELLED": "课程已取消",
+      "CLASS_ATTENDANCE_MARKED": "已标记出勤"
     }
   },
   "cabinetTasks": {
@@ -6958,6 +6975,175 @@
         "DENIED": "专家已拒绝",
         "REVOKED": "专家已撤销访问权限"
       }
+    }
+  },
+  "classes": {
+    "heading": "日程与预订",
+    "empty": "尚未发布任何课程。对于课程，日程即其可用性：当卖家添加时段时，它们会出现在这里。",
+    "online": "线上",
+    "inTimezone": "场地当地时间（{tz}）",
+    "seatsLeft": "剩余名额 {left}/{capacity}",
+    "seatsNone": "名额已满",
+    "more": "还有 {count} 节更靠后的课程",
+    "payNote": "预订会为你保留名额。付款由卖家在平台外处理。",
+    "book": {
+      "action": "预订名额",
+      "sending": "预订中…",
+      "blocked": {
+        "sign_in": "登录后预订",
+        "already_booked": "你已预订此课程",
+        "slot_full": "名额已满",
+        "too_many": "你已有 20 个即将到来的预订—取消一个再预订新的",
+        "slot_started": "本课程已开始",
+        "slot_cancelled": "本课程已取消"
+      },
+      "error": {
+        "unauth": "登录后预订",
+        "forbidden": "此处无法预订",
+        "not_found": "此课程已不再售卖",
+        "already_booked": "你已预订此课程",
+        "slot_full": "刚有人抢走了最后一个名额",
+        "slot_started": "本课程已开始",
+        "slot_cancelled": "本课程已取消",
+        "too_many": "你已有 20 个即将到来的预订"
+      }
+    },
+    "ticket": {
+      "title": "课程票",
+      "bearerHint": "持有此链接的人都可以查看这张票—就像纸质票。入场时出示票码。",
+      "holder": "由 @{name} 预订",
+      "reason": "原因：{reason}",
+      "qrLabel": "票码",
+      "qrHint": "教练用手机相机扫描它。",
+      "state": {
+        "booked": "已预订",
+        "attended": "已到场",
+        "noShow": "已标记为未到场",
+        "cancelled": "你已取消此预订",
+        "cancelledBySeller": "卖家已取消此课程"
+      }
+    },
+    "mark": {
+      "attended": "到场",
+      "attendedDone": "到场 ✓",
+      "noShow": "未到场",
+      "noShowDone": "未到场 ✓",
+      "tooEarly": "课程开始后才能标记出勤。",
+      "error": {
+        "unauth": "请先登录",
+        "forbidden": "你不负责此课程",
+        "not_found": "未找到该预订",
+        "too_early": "课程尚未开始",
+        "cancelled": "此预订已取消"
+      }
+    },
+    "myBookings": {
+      "kicker": "个人中心",
+      "title": "我的课程",
+      "back": "控制台",
+      "empty": "你还没有预订。",
+      "past": "课程已结束",
+      "showTicket": "出示票券",
+      "ticketPending": "正在出票…",
+      "openTicket": "打开票券",
+      "cancel": "取消预订",
+      "cancelConfirm": "再次点击以取消",
+      "error": {
+        "unauth": "请先登录",
+        "forbidden": "不可用",
+        "not_found": "未找到预订",
+        "too_late": "课程已开始—无法释放名额",
+        "cancelled": "此预订已取消"
+      }
+    }
+  },
+  "cabinetClasses": {
+    "title": "课程日程",
+    "subtitle": "对课程而言，日程即其可用性：时段、席位和指派的讲师。",
+    "notListed": "在店铺卡片获批之前，日程仅在控制台内可见：买家暂时看不到这些课程。",
+    "onlyMine": "你只能看到分配给你授课的课程。",
+    "empty": "暂无排课。",
+    "online": "线上",
+    "cancelled": "已取消",
+    "seats": "{booked}/{capacity} 已预订 · 剩余 {left}",
+    "inTimezone": "场地本地时间（{tz}）",
+    "formHeading": "添加课程",
+    "noClassOffers": "你还没有有效的课程商品。请先设置一种“class”类型的通行证并为其定价。",
+    "bookingsHeading": "已预订人员",
+    "noBookings": "尚无人预订此课程。",
+    "state": {
+      "booked": "已预订",
+      "attended": "已出席",
+      "noShow": "缺席",
+      "cancelled": "用户已取消",
+      "cancelledBySeller": "因课程取消"
+    },
+    "weekday": {
+      "mon": "周一",
+      "tue": "周二",
+      "wed": "周三",
+      "thu": "周四",
+      "fri": "周五",
+      "sat": "周六",
+      "sun": "周日"
+    },
+    "form": {
+      "product": "课程",
+      "place": "场地",
+      "online": "在线",
+      "timezone": "时区",
+      "timezoneFromPoint": "时间按场地时区读取：{tz}",
+      "startDay": "起始日期",
+      "time": "开始时间",
+      "duration": "分钟",
+      "capacity": "名额",
+      "repeat": "重复于",
+      "weeks": "提前周数（最多 {max}）",
+      "singleHint": "未选择星期几 — 仅在以上日期安排一节课",
+      "instructor": "讲师",
+      "noInstructor": "未分配",
+      "instructorHint": "仅限团队成员。买家会在该人士拥有专家档案且商店已授权其代表商店时看到其姓名",
+      "note": "给买家的备注",
+      "submit": "添加到日程",
+      "saving": "正在保存…",
+      "created": "已添加课程：{count}",
+      "error": {
+        "unauth": "请先登录",
+        "forbidden": "你不能编辑此日程",
+        "not_found": "未找到",
+        "offer_not_found": "请先为此课程设置价格—该日程属于你的报价",
+        "not_a_class": "只有“课程”类型的档案才有日程",
+        "place_invalid": "请选择你已批准的地点之一，或在线",
+        "instructor_invalid": "讲师必须是你团队的成员",
+        "too_many_slots": "此日程已包含 200 节即将开始的课程",
+        "day_invalid": "请检查日期",
+        "time_invalid": "请检查时间",
+        "duration_invalid": "时长应在 5 到 600 分钟之间",
+        "capacity_invalid": "名额应在 1 到 200 之间",
+        "timezone_invalid": "请选择场地的时区",
+        "weeks_invalid": "周数应在 1 到 8 之间",
+        "weekdays_invalid": "请检查所选的星期",
+        "past": "该时间已过去",
+        "series_empty": "此系列的每节课程都已在过去"
+      }
+    },
+    "cancelSlot": {
+      "heading": "取消此课程",
+      "hint": "该课程将以已取消状态保留在日程中，所有预订将被释放，所有已预订的人都会收到取消原因",
+      "open": "取消课程",
+      "reason": "给已预订者的理由",
+      "submit": "取消并通知",
+      "sending": "正在取消…",
+      "reasonShown": "已取消：{reason}",
+      "error": {
+        "unauth": "请先登录",
+        "forbidden": "你不主持此课程",
+        "not_found": "未找到课程",
+        "reason_required": "简单说明原因——已预约的人会看到",
+        "already_cancelled": "该课程已取消",
+        "already_started": "课程已开始"
+      },
+      "started": "课程已开始 — 无论是否已举行，其如实记录以出勤标记为准。"
     }
   }
 }

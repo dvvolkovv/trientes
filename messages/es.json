@@ -1877,7 +1877,8 @@
       "automation": "Automatización",
       "payments": "Aceptar pagos",
       "crypto": "Libro mayor cripto",
-      "dossiers": "Expedientes de especialistas"
+      "dossiers": "Expedientes de especialistas",
+      "classes": "Horario de clases"
     },
     "tileUnit": {
       "points": "{count} en el mapa",
@@ -1898,7 +1899,8 @@
       "automation": "reglas: {count}",
       "payments": "enlace de pago",
       "crypto": "monedas en el libro",
-      "dossiers": "Abiertos para ti: {count}"
+      "dossiers": "Abiertos para ti: {count}",
+      "classes": "próximas"
     },
     "tileEmpty": "nada todavía",
     "tileBadge": {
@@ -2353,7 +2355,8 @@
         "specialist": "Ofrece tus habilidades a los vecinos",
         "findPro": "Profesionales en el mapa",
         "orders": "Llamadas, cotizaciones, actas y puntuaciones",
-        "dossier": "Diplomas y permisos que abres a los empleadores"
+        "dossier": "Diplomas y permisos que abres a los empleadores",
+        "classes": "Clases que reservaste y sus entradas"
       }
     },
     "appearance": {
@@ -3916,6 +3919,16 @@
         "subject": "Propiedad solicitada para {name}",
         "body": "{actor} solicita hacerse cargo del pasaporte “{name}” ({number}) como su fabricante. Nuestros moderadores están revisando la solicitud."
       }
+    },
+    "classes": {
+      "cancelled": {
+        "subject": "Clase cancelada: {name}",
+        "body": "{company} canceló la clase “{name}” el {when}.\n\nMotivo: {reason}"
+      },
+      "assigned": {
+        "subject": "Se te ha asignado impartir clases",
+        "body": "{company} te asignó para impartir “{name}”. Clases: {count}. La primera: {when}."
+      }
     }
   },
   "captcha": {
@@ -4724,7 +4737,8 @@
         "hiring": "Contratación: enlaces de invitación",
         "sales": "Caja y recibos",
         "reports": "Informes y exportación",
-        "automation": "Automatización"
+        "automation": "Automatización",
+        "classes": "Horario de clases"
       },
       "levels": {
         "NONE": "Sin acceso",
@@ -4871,7 +4885,10 @@
       "MEMBER_LEFT": "Miembro del equipo abandonó el equipo",
       "MEMBER_ACTS_FOR_COMPANY_ON": "Puede tomar pedidos en nombre de la empresa",
       "MEMBER_ACTS_FOR_COMPANY_OFF": "Ya no toma pedidos en nombre de la empresa",
-      "DOSSIER_REQUESTED": "Acceso al expediente solicitado"
+      "DOSSIER_REQUESTED": "Acceso al expediente solicitado",
+      "CLASS_SLOTS_CREATED": "Clases añadidas al horario",
+      "CLASS_SLOT_CANCELLED": "Clase cancelada",
+      "CLASS_ATTENDANCE_MARKED": "Asistencia registrada"
     }
   },
   "cabinetTasks": {
@@ -6958,6 +6975,175 @@
         "DENIED": "El especialista rechazó",
         "REVOKED": "El especialista revocó el acceso"
       }
+    }
+  },
+  "classes": {
+    "heading": "Horario y reservas",
+    "empty": "Aún no hay clases publicadas. Para una clase, el horario es su disponibilidad: cuando el vendedor añade cupos, aparecen aquí.",
+    "online": "En línea",
+    "inTimezone": "Hora local del lugar ({tz})",
+    "seatsLeft": "{left} de {capacity} plazas disponibles",
+    "seatsNone": "No quedan plazas",
+    "more": "Otras {count} clases más adelante",
+    "payNote": "La reserva guarda una plaza. El pago lo gestiona el vendedor, fuera de la plataforma.",
+    "book": {
+      "action": "Reservar una plaza",
+      "sending": "Reservando…",
+      "blocked": {
+        "sign_in": "Inicia sesión para reservar",
+        "already_booked": "Ya tienes reserva para esta clase",
+        "slot_full": "No quedan plazas",
+        "too_many": "Ya tienes 20 reservas próximas — cancela una para reservar otra",
+        "slot_started": "Esta clase ya ha comenzado",
+        "slot_cancelled": "Esta clase fue cancelada"
+      },
+      "error": {
+        "unauth": "Inicia sesión para reservar",
+        "forbidden": "La reserva no está disponible aquí",
+        "not_found": "Esta clase ya no está a la venta",
+        "already_booked": "Ya tienes reserva para esta clase",
+        "slot_full": "Alguien tomó la última plaza hace un momento",
+        "slot_started": "Esta clase ya ha comenzado",
+        "slot_cancelled": "Esta clase fue cancelada",
+        "too_many": "Ya tienes 20 reservas próximas"
+      }
+    },
+    "ticket": {
+      "title": "Ticket de clase",
+      "bearerHint": "Quien tenga este enlace puede leer el ticket — como uno en papel. Muestra el código en la puerta.",
+      "holder": "Reservado por @{name}",
+      "reason": "Motivo: {reason}",
+      "qrLabel": "Código del ticket",
+      "qrHint": "El instructor lo escanea con la cámara del teléfono.",
+      "state": {
+        "booked": "Reservado",
+        "attended": "Asistió",
+        "noShow": "Marcado como ausente",
+        "cancelled": "Cancelaste esta reserva",
+        "cancelledBySeller": "El vendedor canceló esta clase"
+      }
+    },
+    "mark": {
+      "attended": "Asistió",
+      "attendedDone": "Asistió ✓",
+      "noShow": "Ausente",
+      "noShowDone": "Ausente ✓",
+      "tooEarly": "La asistencia se puede marcar una vez que la clase haya comenzado.",
+      "error": {
+        "unauth": "Inicia sesión primero",
+        "forbidden": "No diriges esta clase",
+        "not_found": "Reserva no encontrada",
+        "too_early": "La clase aún no ha empezado",
+        "cancelled": "Esta reserva fue cancelada"
+      }
+    },
+    "myBookings": {
+      "kicker": "Panel",
+      "title": "Mis clases",
+      "back": "Panel",
+      "empty": "Aún no tienes reservas.",
+      "past": "La clase ya terminó",
+      "showTicket": "Mostrar ticket",
+      "ticketPending": "Emitiendo…",
+      "openTicket": "Abrir ticket",
+      "cancel": "Cancelar reserva",
+      "cancelConfirm": "Toca de nuevo para cancelar",
+      "error": {
+        "unauth": "Inicia sesión primero",
+        "forbidden": "No disponible",
+        "not_found": "Reserva no encontrada",
+        "too_late": "La clase ya ha comenzado — no se puede liberar la plaza",
+        "cancelled": "Esta reserva fue cancelada"
+      }
+    }
+  },
+  "cabinetClasses": {
+    "title": "Horario de clases",
+    "subtitle": "Para una clase, el horario es su disponibilidad: franjas, plazas y el instructor asignado.",
+    "notListed": "Hasta que la ficha de la tienda sea aprobada el horario permanece dentro del panel: los compradores aún no ven estas clases.",
+    "onlyMine": "Ves las clases que se te han asignado para impartir.",
+    "empty": "No hay clases programadas.",
+    "online": "En línea",
+    "cancelled": "Cancelada",
+    "seats": "{booked} de {capacity} reservadas · {left} disponibles",
+    "inTimezone": "Hora local del lugar ({tz})",
+    "formHeading": "Añadir clases",
+    "noClassOffers": "Aún no tienes una oferta de clase activa. Primero configura un pasaporte del tipo «clase» y un precio para él primero.",
+    "bookingsHeading": "Quiénes han reservado",
+    "noBookings": "Nadie ha reservado esta clase todavía.",
+    "state": {
+      "booked": "Reservado",
+      "attended": "Asistió",
+      "noShow": "No se presentó",
+      "cancelled": "Cancelado por la persona",
+      "cancelledBySeller": "Cancelado junto con la clase"
+    },
+    "weekday": {
+      "mon": "Lun",
+      "tue": "Mar",
+      "wed": "Mié",
+      "thu": "Jue",
+      "fri": "Vie",
+      "sat": "Sáb",
+      "sun": "Dom"
+    },
+    "form": {
+      "product": "Clase",
+      "place": "Lugar",
+      "online": "En línea",
+      "timezone": "Zona horaria",
+      "timezoneFromPoint": "Los horarios se interpretan en la zona horaria del lugar: {tz}",
+      "startDay": "Primera fecha",
+      "time": "Comienza a las",
+      "duration": "Minutos",
+      "capacity": "Plazas",
+      "repeat": "Repetir los",
+      "weeks": "Semanas por adelantado (hasta {max})",
+      "singleHint": "No se eligió ningún día de la semana — una sola clase en la fecha indicada arriba.",
+      "instructor": "Instructor",
+      "noInstructor": "Sin asignar",
+      "instructorHint": "Solo un miembro del equipo. Los compradores verán el nombre cuando la persona tenga un perfil de especialista y la tienda le haya permitido actuar en su nombre.",
+      "note": "Nota para el comprador",
+      "submit": "Añadir al calendario",
+      "saving": "Guardando…",
+      "created": "Clases añadidas: {count}",
+      "error": {
+        "unauth": "Inicia sesión primero",
+        "forbidden": "No puedes editar este horario",
+        "not_found": "No encontrado",
+        "offer_not_found": "Primero asigna un precio a esta clase — el horario pertenece a tu oferta",
+        "not_a_class": "Solo un pasaporte del tipo “class” tiene horario",
+        "place_invalid": "Elige uno de tus puntos aprobados, o en línea",
+        "instructor_invalid": "La persona instructora debe ser miembro de tu equipo",
+        "too_many_slots": "El horario ya contiene 200 clases próximas",
+        "day_invalid": "Revisa la fecha",
+        "time_invalid": "Revisa la hora",
+        "duration_invalid": "La duración debe estar entre 5 y 600 minutos",
+        "capacity_invalid": "Las plazas deben estar entre 1 y 200",
+        "timezone_invalid": "Elige la zona horaria del lugar",
+        "weeks_invalid": "Las semanas deben estar entre 1 y 8",
+        "weekdays_invalid": "Revisa los días de la semana elegidos",
+        "past": "Esa hora ya pasó",
+        "series_empty": "Todas las clases de esta serie quedan en el pasado"
+      }
+    },
+    "cancelSlot": {
+      "heading": "Cancelar esta clase",
+      "hint": "La clase permanece en el horario como cancelada, se liberan todas las reservas, y todos los apuntados reciben el motivo.",
+      "open": "Cancelar clase",
+      "reason": "Motivo para las personas apuntadas",
+      "submit": "Cancelar y notificar",
+      "sending": "Cancelando…",
+      "reasonShown": "Cancelada: {reason}",
+      "error": {
+        "unauth": "Inicia sesión primero",
+        "forbidden": "No impartes esta clase",
+        "not_found": "Clase no encontrada",
+        "reason_required": "Di brevemente por qué — las personas apuntadas lo leerán",
+        "already_cancelled": "Esta clase ya está cancelada",
+        "already_started": "La clase ya ha comenzado"
+      },
+      "started": "La clase ya ha comenzado — o bien se llevó a cabo o no, y el registro fiel de ello son las marcas de asistencia."
     }
   }
 }

@@ -1877,7 +1877,8 @@
       "automation": "Automação",
       "payments": "Aceitar pagamentos",
       "crypto": "Livro-razão cripto",
-      "dossiers": "Dossiês de especialistas"
+      "dossiers": "Dossiês de especialistas",
+      "classes": "Agenda de aulas"
     },
     "tileUnit": {
       "points": "{count} no mapa",
@@ -1898,7 +1899,8 @@
       "automation": "regras: {count}",
       "payments": "link de pagamento",
       "crypto": "moedas no livro-razão",
-      "dossiers": "Disponíveis para você: {count}"
+      "dossiers": "Disponíveis para você: {count}",
+      "classes": "próximas"
     },
     "tileEmpty": "ainda nada",
     "tileBadge": {
@@ -2353,7 +2355,8 @@
         "specialist": "Ofereça suas habilidades aos vizinhos",
         "findPro": "Profissionais no mapa",
         "orders": "Chamadas, cotações, atos e pontuações",
-        "dossier": "Diplomas e licenças que você abre para empregadores"
+        "dossier": "Diplomas e licenças que você abre para empregadores",
+        "classes": "Aulas que você reservou e os ingressos delas"
       }
     },
     "appearance": {
@@ -3916,6 +3919,16 @@
         "subject": "Propriedade solicitada para {name}",
         "body": "{actor} solicita assumir o passaporte “{name}” ({number}) como seu fabricante. Nossos moderadores estão analisando a solicitação."
       }
+    },
+    "classes": {
+      "cancelled": {
+        "subject": "Aula cancelada: {name}",
+        "body": "{company} cancelou a aula “{name}” em {when}.\n\nMotivo: {reason}"
+      },
+      "assigned": {
+        "subject": "Você foi designado(a) para conduzir aulas",
+        "body": "{company} designou você para conduzir “{name}”. Aulas: {count}. A primeira: {when}."
+      }
     }
   },
   "captcha": {
@@ -4724,7 +4737,8 @@
         "hiring": "Contratação: links de convite",
         "sales": "Caixa e recibos",
         "reports": "Relatórios e exportação",
-        "automation": "Automação"
+        "automation": "Automação",
+        "classes": "Horário das aulas"
       },
       "levels": {
         "NONE": "Sem acesso",
@@ -4871,7 +4885,10 @@
       "MEMBER_LEFT": "Colega saiu da equipe",
       "MEMBER_ACTS_FOR_COMPANY_ON": "Pode aceitar pedidos em nome da empresa",
       "MEMBER_ACTS_FOR_COMPANY_OFF": "Não aceita mais pedidos em nome da empresa",
-      "DOSSIER_REQUESTED": "Acesso ao dossiê solicitado"
+      "DOSSIER_REQUESTED": "Acesso ao dossiê solicitado",
+      "CLASS_SLOTS_CREATED": "Aulas adicionadas à agenda",
+      "CLASS_SLOT_CANCELLED": "Aula cancelada",
+      "CLASS_ATTENDANCE_MARKED": "Presença registrada"
     }
   },
   "cabinetTasks": {
@@ -6958,6 +6975,175 @@
         "DENIED": "O especialista recusou",
         "REVOKED": "O especialista revogou o acesso"
       }
+    }
+  },
+  "classes": {
+    "heading": "Agenda e reservas",
+    "empty": "Nenhuma aula publicada ainda. Para uma aula, a agenda é a sua disponibilidade: quando o vendedor adiciona vagas, elas aparecem aqui.",
+    "online": "Online",
+    "inTimezone": "Hora local do local ({tz})",
+    "seatsLeft": "{left} de {capacity} vagas restantes",
+    "seatsNone": "Sem vagas",
+    "more": "Mais {count} aulas adiante",
+    "payNote": "A reserva garante a vaga. O pagamento é feito pelo vendedor, fora da plataforma.",
+    "book": {
+      "action": "Reservar uma vaga",
+      "sending": "Reservando…",
+      "blocked": {
+        "sign_in": "Faça login para reservar",
+        "already_booked": "Você tem reserva para esta aula",
+        "slot_full": "Sem vagas",
+        "too_many": "Você já tem 20 reservas futuras — cancele uma para reservar outra",
+        "slot_started": "Esta aula já começou",
+        "slot_cancelled": "Esta aula foi cancelada"
+      },
+      "error": {
+        "unauth": "Faça login para reservar",
+        "forbidden": "A reserva não está disponível aqui",
+        "not_found": "Esta aula não está mais à venda",
+        "already_booked": "Você já tem reserva para esta aula",
+        "slot_full": "Alguém pegou a última vaga há pouco",
+        "slot_started": "Esta aula já começou",
+        "slot_cancelled": "Esta aula foi cancelada",
+        "too_many": "Você já tem 20 reservas futuras"
+      }
+    },
+    "ticket": {
+      "title": "Ingresso da aula",
+      "bearerHint": "Quem tiver este link pode ler o ingresso — como um de papel. Mostre o código na entrada.",
+      "holder": "Reservado por @{name}",
+      "reason": "Motivo: {reason}",
+      "qrLabel": "Código do ingresso",
+      "qrHint": "O instrutor o escaneia com a câmera do telefone.",
+      "state": {
+        "booked": "Reservado",
+        "attended": "Compareceu",
+        "noShow": "Marcado como não compareceu",
+        "cancelled": "Você cancelou esta reserva",
+        "cancelledBySeller": "O vendedor cancelou esta aula"
+      }
+    },
+    "mark": {
+      "attended": "Compareceu",
+      "attendedDone": "Compareceu ✓",
+      "noShow": "Faltou",
+      "noShowDone": "Faltou ✓",
+      "tooEarly": "A presença pode ser marcada quando a aula começar.",
+      "error": {
+        "unauth": "Faça login primeiro",
+        "forbidden": "Você não ministra esta aula",
+        "not_found": "Reserva não encontrada",
+        "too_early": "A aula ainda não começou",
+        "cancelled": "Esta reserva foi cancelada"
+      }
+    },
+    "myBookings": {
+      "kicker": "Painel",
+      "title": "Minhas aulas",
+      "back": "Painel",
+      "empty": "Você ainda não tem reservas.",
+      "past": "A aula já passou",
+      "showTicket": "Mostrar ingresso",
+      "ticketPending": "Emitindo…",
+      "openTicket": "Abrir ingresso",
+      "cancel": "Cancelar reserva",
+      "cancelConfirm": "Toque novamente para cancelar",
+      "error": {
+        "unauth": "Faça login primeiro",
+        "forbidden": "Não disponível",
+        "not_found": "Reserva não encontrada",
+        "too_late": "A aula já começou — a vaga não pode ser liberada",
+        "cancelled": "Esta reserva foi cancelada"
+      }
+    }
+  },
+  "cabinetClasses": {
+    "title": "Agenda de aulas",
+    "subtitle": "Para uma aula, a agenda é sua disponibilidade: horários, vagas e o instrutor designado.",
+    "notListed": "Até que o perfil da loja seja aprovado a agenda fica dentro do painel: os compradores ainda não veem essas aulas.",
+    "onlyMine": "Você vê as aulas às quais foi designado a ministrar.",
+    "empty": "Nenhuma aula agendada.",
+    "online": "Online",
+    "cancelled": "Cancelada",
+    "seats": "{booked} de {capacity} vagas reservadas · {left} restantes",
+    "inTimezone": "Hora local do local ({tz})",
+    "formHeading": "Adicionar aulas",
+    "noClassOffers": "Você ainda não tem uma oferta de aula ativa. Defina primeiro um passaporte do tipo “aula” e um preço para ele.",
+    "bookingsHeading": "Quem reservou",
+    "noBookings": "Ninguém reservou esta aula ainda.",
+    "state": {
+      "booked": "Reservado",
+      "attended": "Compareceu",
+      "noShow": "Não compareceu",
+      "cancelled": "Cancelado pela pessoa",
+      "cancelledBySeller": "Cancelado junto com a aula"
+    },
+    "weekday": {
+      "mon": "Seg",
+      "tue": "Ter",
+      "wed": "Qua",
+      "thu": "Qui",
+      "fri": "Sex",
+      "sat": "Sáb",
+      "sun": "Dom"
+    },
+    "form": {
+      "product": "Aula",
+      "place": "Local",
+      "online": "Online",
+      "timezone": "Fuso horário",
+      "timezoneFromPoint": "Os horários são lidos no fuso horário do local: {tz}",
+      "startDay": "Primeira data",
+      "time": "Começa às",
+      "duration": "Minutos",
+      "capacity": "Vagas",
+      "repeat": "Repetir em",
+      "weeks": "Semanas à frente (até {max})",
+      "singleHint": "Nenhum dia da semana escolhido — uma aula na data acima",
+      "instructor": "Instrutor",
+      "noInstructor": "Não atribuído",
+      "instructorHint": "Apenas um membro da equipe. Os compradores veem o nome quando a pessoa tiver um perfil de especialista e a loja a tiver autorizado a agir por ela",
+      "note": "Observação para o comprador",
+      "submit": "Adicionar à agenda",
+      "saving": "Salvando…",
+      "created": "Aulas adicionadas: {count}",
+      "error": {
+        "unauth": "Faça login primeiro",
+        "forbidden": "Você não pode editar esta agenda",
+        "not_found": "Não encontrado",
+        "offer_not_found": "Defina um preço para esta aula primeiro — a agenda pertence à sua oferta",
+        "not_a_class": "Apenas um passaporte do tipo “aula” tem agenda",
+        "place_invalid": "Escolha um dos seus pontos aprovados ou online",
+        "instructor_invalid": "O instrutor deve ser membro da sua equipe",
+        "too_many_slots": "A agenda já contém 200 aulas futuras",
+        "day_invalid": "Verifique a data",
+        "time_invalid": "Verifique o horário",
+        "duration_invalid": "A duração deve estar entre 5 e 600 minutos",
+        "capacity_invalid": "As vagas devem estar entre 1 e 200",
+        "timezone_invalid": "Escolha o fuso horário do local",
+        "weeks_invalid": "As semanas devem estar entre 1 e 8",
+        "weekdays_invalid": "Confira os dias da semana escolhidos",
+        "past": "Esse horário já passou",
+        "series_empty": "Todas as aulas desta série já ocorreram"
+      }
+    },
+    "cancelSlot": {
+      "heading": "Cancelar esta aula",
+      "hint": "A aula permanece na agenda como cancelada, todas as reservas são liberadas e todos os inscritos recebem o motivo",
+      "open": "Cancelar aula",
+      "reason": "Motivo para os inscritos",
+      "submit": "Cancelar e notificar",
+      "sending": "Cancelando…",
+      "reasonShown": "Cancelada: {reason}",
+      "error": {
+        "unauth": "Faça login primeiro",
+        "forbidden": "Você não gerencia esta aula",
+        "not_found": "Aula não encontrada",
+        "reason_required": "Diga brevemente o motivo — os inscritos vão ler",
+        "already_cancelled": "Esta aula já está cancelada",
+        "already_started": "A aula já começou"
+      },
+      "started": "A aula já começou — ela ocorreu ou não, e o registro fiel disso são as marcações de presença"
     }
   }
 }

@@ -12,6 +12,9 @@ import { ProductGallery, type GalleryPhoto } from "@/components/product/gallery"
 import { SpeakButton } from "@/components/product/speak-button";
 import { ProductReportDialog } from "@/components/product/report-dialog";
 import { WhereToBuy } from "@/components/product/where-to-buy";
+import { ClassSchedule } from "@/components/classes/schedule";
+import { kindSpec } from "@/lib/products/kinds";
+import { isProductCategory } from "@/lib/products/categories";
 
 export const dynamic = "force-dynamic";
 
@@ -160,7 +163,10 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
         <span className="mx-2">/</span>
         <span>{t(`kind.${product.kind}`)}</span>
         <span className="mx-2">·</span>
-        <span>{t(`category.${product.category}`)}</span>
+        {/* Категория из закрытого реестра переводится; незнакомая печатается как есть,
+            а не точечным путём ключа — строка в базе могла пережить правку реестра
+            (правило журнала: незнакомый код показывается как есть). */}
+        <span>{isProductCategory(product.category) ? t(`category.${product.category}`) : product.category}</span>
       </nav>
 
       <div className="grid md:grid-cols-2 gap-8">
@@ -266,6 +272,13 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
             ))}
           </ul>
         </section>
+      ) : null}
+
+      {/* Расписание и запись — у занятия наличие меряется местами в слоте (слайс DI).
+          Раздел стоит перед «где взять»: человек пришёл записаться, а цена и место
+          продавца названы в самой строке расписания. */}
+      {kindSpec(product.kind).meter === "slots" ? (
+        <ClassSchedule productId={product.id} slug={product.slug} locale={locale} />
       ) : null}
 
       {/* Где взять — предложения продавцов и полки с остатком (слайс BC). */}

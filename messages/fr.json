@@ -1877,7 +1877,8 @@
       "automation": "Automatisation",
       "payments": "Accepter les paiements",
       "crypto": "Grand livre crypto",
-      "dossiers": "Dossiers de spécialistes"
+      "dossiers": "Dossiers de spécialistes",
+      "classes": "Planning des cours"
     },
     "tileUnit": {
       "points": "{count} sur la carte",
@@ -1898,7 +1899,8 @@
       "automation": "règles: {count}",
       "payments": "lien de paiement",
       "crypto": "jetons dans le grand livre",
-      "dossiers": "Disponibles pour vous : {count}"
+      "dossiers": "Disponibles pour vous : {count}",
+      "classes": "à venir"
     },
     "tileEmpty": "rien pour l’instant",
     "tileBadge": {
@@ -2353,7 +2355,8 @@
         "specialist": "Proposez vos compétences à vos voisins",
         "findPro": "Pros sur la carte",
         "orders": "Appels, devis, actes et factures",
-        "dossier": "Diplômes et autorisations que vous rendez visibles aux employeurs"
+        "dossier": "Diplômes et autorisations que vous rendez visibles aux employeurs",
+        "classes": "Les cours que vous avez réservés et leurs billets"
       }
     },
     "appearance": {
@@ -3916,6 +3919,16 @@
         "subject": "Demande de propriété pour {name}",
         "body": "{actor} demande à reprendre le passeport « {name} » ({number}) en tant que fabricant. Nos modérateurs examinent la demande."
       }
+    },
+    "classes": {
+      "cancelled": {
+        "subject": "Cours annulé : {name}",
+        "body": "{company} a annulé le cours « {name} » le {when}.\n\nRaison : {reason}"
+      },
+      "assigned": {
+        "subject": "Vous êtes affecté pour donner des cours",
+        "body": "{company} vous a affecté pour donner « {name} ». Cours : {count}. Le premier : {when}."
+      }
     }
   },
   "captcha": {
@@ -4724,7 +4737,8 @@
         "hiring": "Recrutement: liens d'invitation",
         "sales": "Caisse et reçus",
         "reports": "Rapports et export",
-        "automation": "Automatisation"
+        "automation": "Automatisation",
+        "classes": "Planning des cours"
       },
       "levels": {
         "NONE": "Aucun accès",
@@ -4871,7 +4885,10 @@
       "MEMBER_LEFT": "Le membre a quitté l'équipe",
       "MEMBER_ACTS_FOR_COMPANY_ON": "Peut prendre des commandes au nom de l'entreprise",
       "MEMBER_ACTS_FOR_COMPANY_OFF": "Ne prend plus de commandes au nom de l'entreprise",
-      "DOSSIER_REQUESTED": "Accès au dossier demandé"
+      "DOSSIER_REQUESTED": "Accès au dossier demandé",
+      "CLASS_SLOTS_CREATED": "Cours ajoutés au planning",
+      "CLASS_SLOT_CANCELLED": "Cours annulé",
+      "CLASS_ATTENDANCE_MARKED": "Présence enregistrée"
     }
   },
   "cabinetTasks": {
@@ -6958,6 +6975,175 @@
         "DENIED": "Le spécialiste a refusé",
         "REVOKED": "Le spécialiste a révoqué l'accès"
       }
+    }
+  },
+  "classes": {
+    "heading": "Planning et réservation",
+    "empty": "Aucun cours publié pour le moment. Pour un cours, le planning correspond à sa disponibilité : lorsque le vendeur ajoute des créneaux, ils apparaissent ici.",
+    "online": "En ligne",
+    "inTimezone": "Heure locale du lieu ({tz})",
+    "seatsLeft": "{left} sur {capacity} places restantes",
+    "seatsNone": "Plus de places disponibles",
+    "more": "{count} cours supplémentaires à venir",
+    "payNote": "La réservation bloque une place. Le paiement est géré par le vendeur, en dehors de la plateforme.",
+    "book": {
+      "action": "Réserver une place",
+      "sending": "Réservation…",
+      "blocked": {
+        "sign_in": "Connectez-vous pour réserver",
+        "already_booked": "Vous êtes inscrit à ce cours",
+        "slot_full": "Plus de places disponibles",
+        "too_many": "Vous avez déjà 20 réservations à venir — annulez-en une pour en réserver une autre",
+        "slot_started": "Ce cours a déjà commencé",
+        "slot_cancelled": "Ce cours a été annulé"
+      },
+      "error": {
+        "unauth": "Connectez-vous pour réserver",
+        "forbidden": "La réservation n'est pas disponible ici",
+        "not_found": "Ce cours n'est plus en vente",
+        "already_booked": "Vous êtes déjà inscrit à ce cours",
+        "slot_full": "Quelqu'un a pris la dernière place il y a un instant",
+        "slot_started": "Ce cours a déjà commencé",
+        "slot_cancelled": "Ce cours a été annulé",
+        "too_many": "Vous avez déjà 20 réservations à venir"
+      }
+    },
+    "ticket": {
+      "title": "Billet de cours",
+      "bearerHint": "Toute personne ayant ce lien peut lire le billet — comme un billet papier. Présentez le code à l'entrée.",
+      "holder": "Réservé par @{name}",
+      "reason": "Raison : {reason}",
+      "qrLabel": "Code du billet",
+      "qrHint": "L'instructeur le scanne avec la caméra du téléphone.",
+      "state": {
+        "booked": "Réservé",
+        "attended": "Présent",
+        "noShow": "Marqué comme absent",
+        "cancelled": "Vous avez annulé cette réservation",
+        "cancelledBySeller": "Le vendeur a annulé ce cours"
+      }
+    },
+    "mark": {
+      "attended": "Présent",
+      "attendedDone": "Présent ✓",
+      "noShow": "Absent",
+      "noShowDone": "Absent ✓",
+      "tooEarly": "La présence peut être marquée une fois le cours commencé.",
+      "error": {
+        "unauth": "Connectez-vous d'abord",
+        "forbidden": "Vous n'animez pas ce cours",
+        "not_found": "Réservation introuvable",
+        "too_early": "Le cours n'a pas encore commencé",
+        "cancelled": "Cette réservation a été annulée"
+      }
+    },
+    "myBookings": {
+      "kicker": "Tableau de bord",
+      "title": "Mes cours",
+      "back": "Tableau de bord",
+      "empty": "Vous n'avez pas encore de réservations.",
+      "past": "Le cours est terminé",
+      "showTicket": "Afficher le billet",
+      "ticketPending": "Émission…",
+      "openTicket": "Ouvrir le billet",
+      "cancel": "Annuler la réservation",
+      "cancelConfirm": "Touchez à nouveau pour annuler",
+      "error": {
+        "unauth": "Connectez-vous d'abord",
+        "forbidden": "Indisponible",
+        "not_found": "Réservation introuvable",
+        "too_late": "Le cours a déjà commencé — la place ne peut pas être libérée",
+        "cancelled": "Cette réservation a été annulée"
+      }
+    }
+  },
+  "cabinetClasses": {
+    "title": "Planning des cours",
+    "subtitle": "Pour un cours, le planning correspond à sa disponibilité : créneaux, places et l'instructeur assigné.",
+    "notListed": "Jusqu'à l'approbation de la fiche boutique, le planning reste dans le cabinet : les acheteurs ne voient pas encore ces cours.",
+    "onlyMine": "Vous voyez les cours que vous êtes chargé d'animer.",
+    "empty": "Aucun cours programmé.",
+    "online": "En ligne",
+    "cancelled": "Annulé",
+    "seats": "{booked} sur {capacity} réservées · {left} restantes",
+    "inTimezone": "Heure locale du lieu ({tz})",
+    "formHeading": "Ajouter des cours",
+    "noClassOffers": "Vous n'avez pas encore d'offre de cours active. Définissez d'abord un passeport de type « classe » et son prix.",
+    "bookingsHeading": "Qui est inscrit",
+    "noBookings": "Personne n'a encore réservé ce cours.",
+    "state": {
+      "booked": "Réservé",
+      "attended": "Présent",
+      "noShow": "Absent",
+      "cancelled": "Annulé par la personne",
+      "cancelledBySeller": "Annulé avec le cours"
+    },
+    "weekday": {
+      "mon": "Lun",
+      "tue": "Mar",
+      "wed": "Mer",
+      "thu": "Jeu",
+      "fri": "Ven",
+      "sat": "Sam",
+      "sun": "Dim"
+    },
+    "form": {
+      "product": "Cours",
+      "place": "Lieu",
+      "online": "En ligne",
+      "timezone": "Fuseau horaire",
+      "timezoneFromPoint": "Les heures sont lues dans le fuseau horaire du lieu : {tz}",
+      "startDay": "Première date",
+      "time": "Commence à",
+      "duration": "Minutes",
+      "capacity": "Places",
+      "repeat": "Répéter les",
+      "weeks": "Semaines à l’avance (jusqu’à {max})",
+      "singleHint": "Aucun jour de semaine choisi — un seul cours à la date ci‑dessus.",
+      "instructor": "Instructeur",
+      "noInstructor": "Non attribué",
+      "instructorHint": "Uniquement un membre de l’équipe. Les acheteurs voient le nom une fois que la personne a un profil de spécialiste et que la boutique l’a autorisée à agir pour elle.",
+      "note": "Note pour l’acheteur",
+      "submit": "Ajouter au planning",
+      "saving": "Enregistrement…",
+      "created": "Cours ajoutés : {count}",
+      "error": {
+        "unauth": "Connectez‑vous d’abord",
+        "forbidden": "Vous ne pouvez pas modifier ce planning",
+        "not_found": "Introuvable",
+        "offer_not_found": "Définissez d’abord un prix pour ce cours — le planning appartient à votre offre",
+        "not_a_class": "Seul un passeport de type « cours » possède un planning",
+        "place_invalid": "Choisissez l’un de vos points approuvés, ou en ligne",
+        "instructor_invalid": "L’instructeur doit être membre de votre équipe",
+        "too_many_slots": "Le planning contient déjà 200 cours à venir",
+        "day_invalid": "Vérifiez la date",
+        "time_invalid": "Vérifiez l’heure",
+        "duration_invalid": "La durée doit être comprise entre 5 et 600 minutes",
+        "capacity_invalid": "Le nombre de places doit être compris entre 1 et 200",
+        "timezone_invalid": "Choisissez le fuseau horaire du lieu",
+        "weeks_invalid": "Le nombre de semaines doit être compris entre 1 et 8",
+        "weekdays_invalid": "Vérifiez les jours de semaine choisis",
+        "past": "Cette heure est déjà passée",
+        "series_empty": "Tous les cours de cette série sont dans le passé"
+      }
+    },
+    "cancelSlot": {
+      "heading": "Annuler ce cours",
+      "hint": "Le cours reste au planning comme annulé, toutes les réservations sont libérées et chaque inscrit reçoit la raison.",
+      "open": "Annuler le cours",
+      "reason": "Raison à communiquer aux inscrits",
+      "submit": "Annuler et notifier",
+      "sending": "Annulation…",
+      "reasonShown": "Annulé : {reason}",
+      "error": {
+        "unauth": "Connectez‑vous d’abord",
+        "forbidden": "Vous n’organisez pas ce cours",
+        "not_found": "Cours introuvable",
+        "reason_required": "Expliquez brièvement pourquoi — les personnes inscrites le liront",
+        "already_cancelled": "Ce cours est déjà annulé",
+        "already_started": "Le cours a déjà commencé"
+      },
+      "started": "Le cours a déjà commencé — il a eu lieu ou non, et l'enregistrement fidèle de cela, ce sont les pointages de présence."
     }
   }
 }

@@ -1877,7 +1877,8 @@
       "automation": "Automatisierung",
       "payments": "Zahlungen akzeptieren",
       "crypto": "Krypto-Ledger",
-      "dossiers": "Spezialisten-Dossiers"
+      "dossiers": "Spezialisten-Dossiers",
+      "classes": "Kursplan"
     },
     "tileUnit": {
       "points": "{count} auf der Karte",
@@ -1898,7 +1899,8 @@
       "automation": "Regeln: {count}",
       "payments": "Zahlungslink",
       "crypto": "Coins im Ledger",
-      "dossiers": "Für Sie offen: {count}"
+      "dossiers": "Für Sie offen: {count}",
+      "classes": "bevorstehend"
     },
     "tileEmpty": "noch nichts",
     "tileBadge": {
@@ -2353,7 +2355,8 @@
         "specialist": "Biete deine Fähigkeiten den Nachbarn an",
         "findPro": "Profis auf der Karte",
         "orders": "Anrufe, Angebote, Akten und Scorings",
-        "dossier": "Diplome und Genehmigungen, die Sie Arbeitgebern freigeben"
+        "dossier": "Diplome und Genehmigungen, die Sie Arbeitgebern freigeben",
+        "classes": "Gebuchte Kurse und die dazugehörigen Tickets"
       }
     },
     "appearance": {
@@ -3916,6 +3919,16 @@
         "subject": "Eigentum beantragt für {name}",
         "body": "{actor} möchte den Produktpass “{name}” ({number}) als Hersteller übernehmen. Unsere Moderatoren prüfen die Anfrage."
       }
+    },
+    "classes": {
+      "cancelled": {
+        "subject": "Kurs abgesagt: {name}",
+        "body": "{company} hat den Kurs „{name}“ am {when} abgesagt.\n\nGrund: {reason}"
+      },
+      "assigned": {
+        "subject": "Sie wurden zur Durchführung von Kursen eingeteilt",
+        "body": "{company} hat Sie zur Durchführung von „{name}“ eingeteilt. Kurse: {count}. Der erste: {when}."
+      }
     }
   },
   "captcha": {
@@ -4724,7 +4737,8 @@
         "hiring": "Einstellung: Einladungslinks",
         "sales": "Kasse und Belege",
         "reports": "Berichte und Export",
-        "automation": "Automatisierung"
+        "automation": "Automatisierung",
+        "classes": "Kursplan"
       },
       "levels": {
         "NONE": "Kein Zugriff",
@@ -4871,7 +4885,10 @@
       "MEMBER_LEFT": "Teammitglied hat das Team verlassen",
       "MEMBER_ACTS_FOR_COMPANY_ON": "Darf Bestellungen im Namen des Unternehmens annehmen",
       "MEMBER_ACTS_FOR_COMPANY_OFF": "Nimmt keine Bestellungen mehr im Namen des Unternehmens an",
-      "DOSSIER_REQUESTED": "Dossierzugriff angefordert"
+      "DOSSIER_REQUESTED": "Dossierzugriff angefordert",
+      "CLASS_SLOTS_CREATED": "Zeitfenster zum Kursplan hinzugefügt",
+      "CLASS_SLOT_CANCELLED": "Zeitfenster abgesagt",
+      "CLASS_ATTENDANCE_MARKED": "Anwesenheit erfasst"
     }
   },
   "cabinetTasks": {
@@ -6958,6 +6975,175 @@
         "DENIED": "Der Spezialist hat abgelehnt",
         "REVOKED": "Der Spezialist hat den Zugriff widerrufen"
       }
+    }
+  },
+  "classes": {
+    "heading": "Zeitplan und Buchung",
+    "empty": "Noch keine Kurse veröffentlicht. Beim Kurs entspricht der Zeitplan der Verfügbarkeit: Wenn der Verkäufer Slots hinzufügt, erscheinen sie hier.",
+    "online": "Online",
+    "inTimezone": "Ortszeit des Veranstaltungsorts ({tz})",
+    "seatsLeft": "{left} von {capacity} Plätzen frei",
+    "seatsNone": "Keine Plätze mehr frei",
+    "more": "{count} weitere Kurse weiter voraus",
+    "payNote": "Die Buchung reserviert einen Platz. Die Zahlung erfolgt durch den Verkäufer, außerhalb der Plattform.",
+    "book": {
+      "action": "Platz buchen",
+      "sending": "Wird gebucht…",
+      "blocked": {
+        "sign_in": "Melde dich an, um zu buchen",
+        "already_booked": "Du bist für diesen Kurs gebucht",
+        "slot_full": "Keine Plätze mehr frei",
+        "too_many": "Du hast bereits 20 anstehende Buchungen — storniere eine, um eine weitere zu buchen",
+        "slot_started": "Dieser Kurs hat bereits begonnen",
+        "slot_cancelled": "Dieser Kurs wurde abgesagt"
+      },
+      "error": {
+        "unauth": "Melde dich an, um zu buchen",
+        "forbidden": "Buchen ist hier nicht möglich",
+        "not_found": "Dieser Kurs ist nicht mehr buchbar",
+        "already_booked": "Du bist bereits für diesen Kurs gebucht",
+        "slot_full": "Jemand hat den letzten Platz soeben belegt",
+        "slot_started": "Dieser Kurs hat bereits begonnen",
+        "slot_cancelled": "Dieser Kurs wurde abgesagt",
+        "too_many": "Du hast bereits 20 anstehende Buchungen"
+      }
+    },
+    "ticket": {
+      "title": "Kurs-Ticket",
+      "bearerHint": "Wer diesen Link hat, kann das Ticket lesen — wie bei einem Papierticket. Zeige den Code an der Tür.",
+      "holder": "Gebucht von @{name}",
+      "reason": "Grund: {reason}",
+      "qrLabel": "Ticketcode",
+      "qrHint": "Die Kursleitung scannt ihn mit der Handykamera.",
+      "state": {
+        "booked": "Gebucht",
+        "attended": "Teilgenommen",
+        "noShow": "Als Nichterscheinen markiert",
+        "cancelled": "Du hast diese Buchung storniert",
+        "cancelledBySeller": "Der Anbieter hat diesen Kurs abgesagt"
+      }
+    },
+    "mark": {
+      "attended": "Teilgenommen",
+      "attendedDone": "Teilgenommen ✓",
+      "noShow": "No-Show",
+      "noShowDone": "No-Show ✓",
+      "tooEarly": "Die Teilnahme kann markiert werden, sobald der Kurs begonnen hat.",
+      "error": {
+        "unauth": "Melde dich zuerst an",
+        "forbidden": "Du leitest diesen Kurs nicht",
+        "not_found": "Buchung nicht gefunden",
+        "too_early": "Der Kurs hat noch nicht begonnen",
+        "cancelled": "Diese Buchung wurde storniert"
+      }
+    },
+    "myBookings": {
+      "kicker": "Konto",
+      "title": "Meine Kurse",
+      "back": "Konto",
+      "empty": "Sie haben noch keine Buchungen.",
+      "past": "Kurs ist vorbei",
+      "showTicket": "Ticket anzeigen",
+      "ticketPending": "Wird ausgestellt…",
+      "openTicket": "Ticket öffnen",
+      "cancel": "Buchung stornieren",
+      "cancelConfirm": "Zum Stornieren erneut tippen",
+      "error": {
+        "unauth": "Zuerst anmelden",
+        "forbidden": "Nicht verfügbar",
+        "not_found": "Buchung nicht gefunden",
+        "too_late": "Der Kurs hat bereits begonnen — der Platz kann nicht freigegeben werden",
+        "cancelled": "Diese Buchung wurde storniert"
+      }
+    }
+  },
+  "cabinetClasses": {
+    "title": "Kursplan",
+    "subtitle": "Für einen Kurs ist der Plan seine Verfügbarkeit: Zeitfenster, Plätze und die zugewiesene Lehrkraft.",
+    "notListed": "Bis die Shop-Karte genehmigt ist, bleibt der Plan im Bereich: Käufer sehen diese Kurse noch nicht.",
+    "onlyMine": "Sie sehen die Kurse, die Ihnen zur Durchführung zugewiesen sind.",
+    "empty": "Keine Kurse geplant.",
+    "online": "Online",
+    "cancelled": "Abgesagt",
+    "seats": "{booked} von {capacity} gebucht · {left} frei",
+    "inTimezone": "Ortszeit des Veranstaltungsorts ({tz})",
+    "formHeading": "Kurse hinzufügen",
+    "noClassOffers": "Sie haben noch kein aktives Kursangebot. Legen Sie zuerst einen Pass vom Typ „Kurs“ und einen Preis dafür fest.",
+    "bookingsHeading": "Wer gebucht ist",
+    "noBookings": "Niemand hat diesen Kurs bisher gebucht.",
+    "state": {
+      "booked": "Gebucht",
+      "attended": "Teilgenommen",
+      "noShow": "Nicht erschienen",
+      "cancelled": "Von der Person storniert",
+      "cancelledBySeller": "Mit dem Kurs abgesagt"
+    },
+    "weekday": {
+      "mon": "Mo",
+      "tue": "Di",
+      "wed": "Mi",
+      "thu": "Do",
+      "fri": "Fr",
+      "sat": "Sa",
+      "sun": "So"
+    },
+    "form": {
+      "product": "Kurs",
+      "place": "Veranstaltungsort",
+      "online": "Online",
+      "timezone": "Zeitzone",
+      "timezoneFromPoint": "Zeiten gelten in der Zeitzone des Veranstaltungsorts: {tz}",
+      "startDay": "Erstes Datum",
+      "time": "Beginnt um",
+      "duration": "Minuten",
+      "capacity": "Plätze",
+      "repeat": "Wiederholen am",
+      "weeks": "Wochen im Voraus (bis {max})",
+      "singleHint": "Kein Wochentag gewählt — ein Kurs am obigen Datum",
+      "instructor": "Lehrkraft",
+      "noInstructor": "Nicht zugewiesen",
+      "instructorHint": "Nur ein Teammitglied. Käufer sehen den Namen, sobald die Person ein Spezialistenprofil hat und der Shop ihr erlaubt hat, für ihn aufzutreten.",
+      "note": "Hinweis für den Käufer",
+      "submit": "Zum Zeitplan hinzufügen",
+      "saving": "Speichern…",
+      "created": "Kurse hinzugefügt: {count}",
+      "error": {
+        "unauth": "Zuerst anmelden",
+        "forbidden": "Du kannst diesen Zeitplan nicht bearbeiten",
+        "not_found": "Nicht gefunden",
+        "offer_not_found": "Lege zuerst einen Preis für diesen Kurs fest — der Zeitplan gehört zu deinem Angebot",
+        "not_a_class": "Nur ein Pass des Typs „class“ hat einen Zeitplan",
+        "place_invalid": "Wähle einen deiner genehmigten Standorte, oder online",
+        "instructor_invalid": "Die Lehrkraft muss Mitglied deines Teams sein",
+        "too_many_slots": "Der Zeitplan enthält bereits 200 kommende Kurse",
+        "day_invalid": "Datum prüfen",
+        "time_invalid": "Uhrzeit prüfen",
+        "duration_invalid": "Dauer muss zwischen 5 und 600 Minuten liegen",
+        "capacity_invalid": "Plätze müssen zwischen 1 und 200 liegen",
+        "timezone_invalid": "Wähle die Zeitzone des Veranstaltungsorts",
+        "weeks_invalid": "Wochen müssen zwischen 1 und 8 liegen",
+        "weekdays_invalid": "Gewählte Wochentage prüfen",
+        "past": "Diese Zeit ist bereits vergangen",
+        "series_empty": "Jeder Kurs dieser Serie liegt in der Vergangenheit"
+      }
+    },
+    "cancelSlot": {
+      "heading": "Diesen Kurs stornieren",
+      "hint": "Der Kurs bleibt als storniert im Zeitplan, alle Buchungen werden freigegeben, und alle mit Buchung erhalten den Grund.",
+      "open": "Kurs stornieren",
+      "reason": "Grund für die gebuchten Personen",
+      "submit": "Stornieren und benachrichtigen",
+      "sending": "Storniere…",
+      "reasonShown": "Storniert: {reason}",
+      "error": {
+        "unauth": "Melde dich zuerst an",
+        "forbidden": "Du leitest diesen Kurs nicht",
+        "not_found": "Kurs nicht gefunden",
+        "reason_required": "Sag kurz, warum — die gebuchten Personen werden es lesen",
+        "already_cancelled": "Dieser Kurs ist bereits abgesagt",
+        "already_started": "Der Kurs hat bereits begonnen"
+      },
+      "started": "Der Kurs hat bereits begonnen — er hat entweder stattgefunden oder nicht, und die ehrliche Aufzeichnung davon sind die Anwesenheitsvermerke."
     }
   }
 }

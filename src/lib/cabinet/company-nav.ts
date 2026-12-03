@@ -73,6 +73,10 @@ export const COMPANY_TILES: CompanyTileDef[] = [
   // монетам.
   { key: "crypto", group: "household", icon: "🪙", section: "reports", path: "crypto" },
   { key: "warehouses", group: "household", icon: "🏬", section: "warehouses", path: "warehouses" },
+  // Расписание занятий (слайс DI, ТЗ WPP 7). Группа «хозяйство» и место рядом со
+  // складом не случайны: для занятия расписание и есть наличие — то же, чем склад
+  // служит товару.
+  { key: "classes", group: "household", icon: "📅", section: "classes", path: "classes" },
   { key: "supply", group: "household", icon: "🚚", section: "supply", path: "supply" },
 
   // Команда — дверь раздела `hiring` (слайс CH): кадровик выпускает приглашения, и
