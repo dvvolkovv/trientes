@@ -75,6 +75,7 @@ export default async function CompanyTeamPage({
 
       <MembersSection
         companyId={company.id}
+        locale={locale}
         viewerId={userId}
         canManage={isOwner}
         canInvite={canInvite}

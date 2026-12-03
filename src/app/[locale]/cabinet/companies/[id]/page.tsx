@@ -26,6 +26,7 @@ import { parsePublicFields } from "@/lib/company-public-fields";
 import { parseWeekHours } from "@/lib/opening-hours";
 import { industry as industryOf } from "@/lib/industries";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
+import { LeaveCompanyButton } from "@/components/cabinet/leave-company";
 import { buildCompanyCard } from "@/lib/company-card/view";
 import { AdBanner } from "@/components/company-card/ad-banner";
 import { PayLinkCardBlock } from "@/components/business/pay-link-card-block";
@@ -359,6 +360,17 @@ export default async function CompanyManagementPage({
               companyId={company.id}
               displayName={company.displayName}
               canDeleteOutright={role === "OWNER"}
+            />
+          ) : null}
+
+          {/* Уход из команды (слайс DD). Владельцу кнопки нет: единственного
+              владельца действие всё равно не выпустит, а кнопка-обманка хуже
+              её отсутствия (правило BI). */}
+          {role && role !== "OWNER" ? (
+            <LeaveCompanyButton
+              companyId={company.id}
+              companyName={company.displayName}
+              locale={locale}
             />
           ) : null}
         </>

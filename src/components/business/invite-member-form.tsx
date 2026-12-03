@@ -13,19 +13,24 @@ export function InviteMemberForm({ companyId }: { companyId: string }) {
   const [identifier, setIdentifier] = useState("");
   const [role, setRole] = useState<CompanyRole>("EDITOR");
   const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState(false);
+  /**
+   * Исход разный, и слова разные (слайс DD): нового человека мы **позвали** —
+   * он ещё не в команде, пока не нажмёт «принять»; уже работающему просто
+   * сменили роль. Одна фраза на оба случая обманывала бы в первом.
+   */
+  const [success, setSuccess] = useState<"invited" | "role_updated" | null>(null);
 
   return (
     <form
       onSubmit={(e) => {
         e.preventDefault();
         setError(null);
-        setSuccess(false);
+        setSuccess(null);
         startTransition(async () => {
           const r = await inviteMember({ companyId, identifier, role });
           if (r.ok) {
             setIdentifier("");
-            setSuccess(true);
+            setSuccess(r.state ?? "invited");
             router.refresh();
           } else {
             setError(r.reason);
@@ -57,7 +62,11 @@ export function InviteMemberForm({ companyId }: { companyId: string }) {
         {pending ? t("inviting") : t("invite")}
       </button>
       {error ? <p className="basis-full text-red-500 text-xs">{t(`errors.${error}`)}</p> : null}
-      {success ? <p className="basis-full text-green-500 text-xs">{t("inviteSuccess")}</p> : null}
+      {success ? (
+        <p className="basis-full text-green-500 text-xs">
+          {success === "invited" ? t("inviteSentPending") : t("inviteSuccess")}
+        </p>
+      ) : null}
     </form>
   );
 }

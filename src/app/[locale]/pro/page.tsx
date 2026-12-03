@@ -154,6 +154,13 @@ export default async function SpecialistDirectoryPage({
                           : t("specialist.zoneRadius", { km: card.radiusKm })}
                       </span>
                     </div>
+                    {card.companies.length > 0 && (
+                      <div className="mt-1 text-[12px] text-muted">
+                        {t("specialist.worksFor", {
+                          company: card.companies.map((c) => c.name).join(", "),
+                        })}
+                      </div>
+                    )}
                     {card.priceText && (
                       <div className="mt-1 text-[13px] font-semibold">{card.priceText}</div>
                     )}

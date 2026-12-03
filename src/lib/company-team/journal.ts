@@ -36,6 +36,15 @@ export type CompanyAction =
   | "MEMBER_ROLE_SET"
   | "MEMBER_POINTS_SET"
   | "MEMBER_REMOVED"
+  // Слайс DD: приглашение по имени входа ждёт согласия человека, и право
+  // «работать от имени компании» включается отдельно от роли.
+  | "MEMBER_INVITED"
+  | "MEMBER_INVITE_REVOKED"
+  | "MEMBER_INVITE_ACCEPTED"
+  | "MEMBER_INVITE_DECLINED"
+  | "MEMBER_LEFT"
+  | "MEMBER_ACTS_FOR_COMPANY_ON"
+  | "MEMBER_ACTS_FOR_COMPANY_OFF"
   | "TEAM_ROLE_SAVED"
   | "TEAM_ROLE_DELETED"
   | "INVITE_CREATED"

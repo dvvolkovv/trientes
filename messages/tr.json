@@ -1677,7 +1677,11 @@
         "last_owner": "En az bir sahip olmalı.",
         "not_found": "Üye bulunamadı.",
         "owner_target": "Bir sahibin erişimi yapılandırılamaz.",
-        "role_not_found": "Bu rol artık mevcut değil."
+        "role_not_found": "Bu rol artık mevcut değil.",
+        "too_many_invites": "Zaten çok fazla davet beklemede. Önce birini iptal edin.",
+        "no_specialist_profile": "Bu kişinin uzman profili henüz etkin değil.",
+        "not_member": "Bu kişi ekibinizde değil.",
+        "not_pending": "Bu davet zaten yanıtlandı."
       },
       "invites": {
         "title": "Davet bağlantısı",
@@ -1699,7 +1703,23 @@
         "shareTitle": "Trientes — ekip daveti",
         "shareText": "Trientes'te bir şirket ekibine katılmaya davet edildiniz. Bağlantı bir kez çalışır ve {date} tarihinde sona erer."
       },
-      "subtitleHiring": "Davet bağlantıları oluşturabilir ve iptal edebilirsiniz. Ekibin kendisi sahibi tarafından yönetilir."
+      "subtitleHiring": "Davet bağlantıları oluşturabilir ve iptal edebilirsiniz. Ekibin kendisi sahibi tarafından yönetilir.",
+      "specialistProfile": "Uzman profili",
+      "actsForCompany": "Şirket adına sipariş alabilir",
+      "actsForCompanyHint": "Herkese açık uzman kartı, şirketiniz adına çalıştığını gösterecek. Bunu yalnızca siz etkinleştirebilirsiniz.",
+      "actsForCompanyOn": "Şirket adına sipariş alır",
+      "pending": {
+        "title": "Yanıt bekleyen davetler",
+        "hint": "Kabul etmeden kimse ekibe katılmaz: davet bir sorudur, üyelik değil.",
+        "row": "{role} · {date} tarihinde sona erer",
+        "revoke": "Geri al",
+        "errors": {
+          "unauth": "Yeniden giriş yap.",
+          "forbidden": "Bunu yalnızca sahibi yapabilir.",
+          "not_pending": "Bu davet zaten yanıtlandı."
+        }
+      },
+      "inviteSentPending": "Davet gönderildi — panellerinde görünür ve yanıtlarını bekler."
     },
     "kyb": {
       "title": "İşletme doğrulaması (KYB)",
@@ -2227,7 +2247,26 @@
         "APPROVED": "Onaylandı",
         "REJECTED": "Reddedildi"
       },
-      "tileCounts": "noktalar: {points} · ürünler: {offers}"
+      "tileCounts": "noktalar: {points} · ürünler: {offers}",
+      "invites": {
+        "title": "{company} seni ekibine davet ediyor",
+        "role": "Önerilen rol: {role}",
+        "hint": "Kabul edersen şirket, uzman kartında kendi adlarına çalışıyor olarak seni gösterebilir. İstediğin zaman ayrılabilirsin.",
+        "accept": "Kabul et",
+        "decline": "Reddet",
+        "errors": {
+          "unauth": "Yeniden giriş yap.",
+          "not_found": "Bu davet artık yok.",
+          "not_pending": "Bu davet zaten yanıtlandı."
+        }
+      },
+      "leave": "Bu ekipten ayrıl",
+      "leaveConfirm": "{company} ekibinden ayrılsın mı? Uzman profilin, puanın ve iş geçmişin sende kalır.",
+      "leaveErrors": {
+        "unauth": "Yeniden giriş yap.",
+        "not_member": "Bu ekipte değilsin.",
+        "last_owner": "Tek sahibi sensin — önce şirketi devret."
+      }
     },
     "exchanges": {
       "title": "Borsalarım",
@@ -3835,6 +3874,10 @@
         "subject": "{who} size Trientes üzerinden yanıt verdi",
         "body": "Uzman mesajınızı yanıtladı."
       }
+    },
+    "companyInvite": {
+      "text": "{company}, Trientes'te ekibine katılman için seni davet ediyor. Kabul etmek veya reddetmek için panelini aç.",
+      "subject": "{company} tarafından ekip daveti"
     }
   },
   "captcha": {
@@ -4595,7 +4638,14 @@
       "CRYPTO_ADDRESS_ARCHIVED": "Kripto adresi arşivlendi",
       "CRYPTO_OP_RECORDED": "Kripto işlemi kaydedildi",
       "CRYPTO_OP_DELETED": "Kripto işlemi silindi",
-      "CRYPTO_EXPORTED": "Kripto defteri dışa aktarıldı"
+      "CRYPTO_EXPORTED": "Kripto defteri dışa aktarıldı",
+      "MEMBER_INVITED": "Ekip üyesi davet edildi",
+      "MEMBER_INVITE_REVOKED": "Davet geri alındı",
+      "MEMBER_INVITE_ACCEPTED": "Davet kabul edildi",
+      "MEMBER_INVITE_DECLINED": "Davet reddedildi",
+      "MEMBER_LEFT": "Takım üyesi takımdan ayrıldı",
+      "MEMBER_ACTS_FOR_COMPANY_ON": "Şirket adına sipariş alabilir",
+      "MEMBER_ACTS_FOR_COMPANY_OFF": "Artık şirket adına sipariş almıyor"
     }
   },
   "cabinetTasks": {
@@ -6198,7 +6248,8 @@
         "reason_required": "Kısa bir gerekçe verin.",
         "not_specialist": "Bunu yalnızca uzman yapabilir."
       }
-    }
+    },
+    "worksFor": "{company} adına çalışıyor"
   },
   "cabinetSpecialist": {
     "title": "Uzman profili",
@@ -6268,6 +6319,10 @@
       "timezone_required": "Saat diliminizi seçin: olmadan «şimdi müsait» hesaplanamaz.",
       "hours_empty": "Programda günün en az bir bölümünü işaretleyin.",
       "unauth": "Yeniden oturum açın."
+    },
+    "marks": {
+      "title": "Kartınız, şu şirket adına çalıştığınızı gösteriyor:",
+      "hint": "Bunu şirket açtı. Sayfasından takımdan ayrılırsanız işaret kaybolur — profiliniz, puanınız ve çalışma geçmişiniz sizde kalır."
     }
   },
   "proChats": {

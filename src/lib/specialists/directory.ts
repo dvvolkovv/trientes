@@ -21,6 +21,7 @@
  */
 
 import { prisma } from "@/lib/prisma";
+import { readInternallyBusy } from "@/lib/specialists/internal-busy";
 import type { DutyState } from "@/lib/specialists/profile";
 import {
   buildSpecialistCard,
@@ -105,7 +106,12 @@ export async function readDirectory(
     prisma.specialistProfile.findMany({ where: base, select: { skills: true } }),
   ]);
 
-  const cards: SpecialistCard[] = rows.map((row) => buildSpecialistCard(row, now));
+  // Занятость внутренней задачей (слайс DD) — одним запросом на страницу, а не
+  // на карточку: иначе сорок восемь строк дают сорок восемь запросов.
+  const busy = await readInternallyBusy(rows.map((r) => r.user.id));
+  const cards: SpecialistCard[] = rows.map((row) =>
+    buildSpecialistCard(row, now, busy.has(row.user.id)),
+  );
 
   return {
     rows: orderDirectory(cards),

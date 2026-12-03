@@ -1677,7 +1677,11 @@
         "last_owner": "至少需要一个所有者。",
         "not_found": "未找到成员。",
         "owner_target": "所有者的访问权限不可配置。",
-        "role_not_found": "该角色已不存在。"
+        "role_not_found": "该角色已不存在。",
+        "too_many_invites": "已有过多邀请在等待。请先撤销一个。",
+        "no_specialist_profile": "此人尚未开启专家档案。",
+        "not_member": "此人不在你的团队中。",
+        "not_pending": "此邀请已被答复。"
       },
       "invites": {
         "title": "邀请链接",
@@ -1699,7 +1703,23 @@
         "shareTitle": "Trientes — 团队邀请",
         "shareText": "您受邀加入 Trientes 上的公司团队。该链接仅可使用一次，并将于 {date} 过期。"
       },
-      "subtitleHiring": "您可以发放并撤销邀请链接。团队由所有者管理。"
+      "subtitleHiring": "您可以发放并撤销邀请链接。团队由所有者管理。",
+      "specialistProfile": "专家档案",
+      "actsForCompany": "可代表公司接单",
+      "actsForCompanyHint": "他们的公开专家卡片将显示他们代表您的公司工作。只有您可以开启此项。",
+      "actsForCompanyOn": "代表公司接单",
+      "pending": {
+        "title": "等待回复的邀请",
+        "hint": "在对方接受之前，没人会加入团队：邀请是一个询问，而非成员资格。",
+        "row": "{role} · 到期 {date}",
+        "revoke": "撤销",
+        "errors": {
+          "unauth": "请重新登录。",
+          "forbidden": "仅所有者可执行此操作。",
+          "not_pending": "此邀请已被答复。"
+        }
+      },
+      "inviteSentPending": "已发送邀请 — 它会出现在对方的个人中心并等待其回复。"
     },
     "kyb": {
       "title": "企业认证 (KYB)",
@@ -2227,7 +2247,26 @@
         "APPROVED": "已接受",
         "REJECTED": "已拒绝"
       },
-      "tileCounts": "网点: {points} · 商品: {offers}"
+      "tileCounts": "网点: {points} · 商品: {offers}",
+      "invites": {
+        "title": "{company} 邀请你加入其团队",
+        "role": "拟定角色：{role}",
+        "hint": "接受后，公司可能会在你的专家卡片上显示你代表其工作。你可随时离开。",
+        "accept": "接受",
+        "decline": "拒绝",
+        "errors": {
+          "unauth": "请重新登录。",
+          "not_found": "该邀请已不存在。",
+          "not_pending": "该邀请已被回应。"
+        }
+      },
+      "leave": "退出此团队",
+      "leaveConfirm": "要离开 {company} 吗？你的专家资料、评分和工作历史将保留在你名下。",
+      "leaveErrors": {
+        "unauth": "请重新登录。",
+        "not_member": "你不在此团队中。",
+        "last_owner": "你是唯一的所有者—请先移交公司。"
+      }
     },
     "exchanges": {
       "title": "我的交易所",
@@ -3835,6 +3874,10 @@
         "subject": "{who} 在 Trientes 回复了你",
         "body": "该专业人士已回复你的消息。"
       }
+    },
+    "companyInvite": {
+      "text": "{company} 邀请你在 Trientes 加入他们的团队。打开你的控制台以接受或拒绝。",
+      "subject": "来自{company}的团队邀请"
     }
   },
   "captcha": {
@@ -4595,7 +4638,14 @@
       "CRYPTO_ADDRESS_ARCHIVED": "已归档加密地址",
       "CRYPTO_OP_RECORDED": "已记录加密操作",
       "CRYPTO_OP_DELETED": "已删除加密操作",
-      "CRYPTO_EXPORTED": "已导出加密账本"
+      "CRYPTO_EXPORTED": "已导出加密账本",
+      "MEMBER_INVITED": "已邀请团队成员",
+      "MEMBER_INVITE_REVOKED": "已撤销邀请",
+      "MEMBER_INVITE_ACCEPTED": "已接受邀请",
+      "MEMBER_INVITE_DECLINED": "已拒绝邀请",
+      "MEMBER_LEFT": "团队成员已离开团队",
+      "MEMBER_ACTS_FOR_COMPANY_ON": "可代表公司接单",
+      "MEMBER_ACTS_FOR_COMPANY_OFF": "不再代表公司接单"
     }
   },
   "cabinetTasks": {
@@ -6198,7 +6248,8 @@
         "reason_required": "请给出简短原因。",
         "not_specialist": "只有该技师才能执行此操作。"
       }
-    }
+    },
+    "worksFor": "代表{company}工作"
   },
   "cabinetSpecialist": {
     "title": "技师资料",
@@ -6268,6 +6319,10 @@
       "timezone_required": "请选择你的时区：没有它就无法计算“现在可用”。",
       "hours_empty": "请在时间表中至少勾选一个时段。",
       "unauth": "请重新登录。"
+    },
+    "marks": {
+      "title": "你的卡片显示你代表：",
+      "hint": "这是公司开启的。在其页面中退出该团队后，该标记会消失——你的个人资料、评分和工作历史都会保留在你名下。"
     }
   },
   "proChats": {

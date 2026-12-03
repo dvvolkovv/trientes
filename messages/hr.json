@@ -1677,7 +1677,11 @@
         "last_owner": "Mora postojati barem jedan vlasnik.",
         "not_found": "Član nije pronađen.",
         "owner_target": "Pristup vlasnika nije moguće konfigurirati.",
-        "role_not_found": "Ta uloga više ne postoji."
+        "role_not_found": "Ta uloga više ne postoji.",
+        "too_many_invites": "Previše je pozivnica već na čekanju. Najprije opozovite jednu",
+        "no_specialist_profile": "Ova osoba još nema uključen specijalistički profil.",
+        "not_member": "Ova osoba nije u vašem timu.",
+        "not_pending": "Na ovaj je poziv već odgovoreno."
       },
       "invites": {
         "title": "Pozivna poveznica",
@@ -1699,7 +1703,23 @@
         "shareTitle": "Trientes — poziv u tim",
         "shareText": "Pozvani ste da se pridružite timu tvrtke na Trientesu. Poveznica vrijedi jednom i istječe {date}."
       },
-      "subtitleHiring": "Možete izdati i opozvati pozivne poveznice. Timom upravlja vlasnik."
+      "subtitleHiring": "Možete izdati i opozvati pozivne poveznice. Timom upravlja vlasnik.",
+      "specialistProfile": "Specijalistički profil",
+      "actsForCompany": "Može primati narudžbe u ime tvrtke",
+      "actsForCompanyHint": "Njihova javna kartica specijalista pokazivat će da rade u ime vaše tvrtke. Samo vi to možete uključiti.",
+      "actsForCompanyOn": "Prima narudžbe u ime tvrtke",
+      "pending": {
+        "title": "Pozivi koji čekaju odgovor",
+        "hint": "Nitko ne ulazi u tim dok ne prihvati: poziv je pitanje, a ne članstvo.",
+        "row": "{role} · istječe {date}",
+        "revoke": "Opozvati",
+        "errors": {
+          "unauth": "Prijavite se ponovno.",
+          "forbidden": "Samo vlasnik to može učiniti.",
+          "not_pending": "Na ovaj je poziv već odgovoreno."
+        }
+      },
+      "inviteSentPending": "Poziv poslan — pojavit će se u njihovom profilu i čekati njihov odgovor."
     },
     "kyb": {
       "title": "Poslovna verifikacija (KYB)",
@@ -2227,7 +2247,26 @@
         "APPROVED": "Odobreno",
         "REJECTED": "Odbijeno"
       },
-      "tileCounts": "lokacije: {points} · proizvodi: {offers}"
+      "tileCounts": "lokacije: {points} · proizvodi: {offers}",
+      "invites": {
+        "title": "Tvrtka {company} vas poziva u svoj tim",
+        "role": "Predložena uloga: {role}",
+        "hint": "Prihvatite i tvrtka vas može prikazivati kao osobu koja radi u njihovo ime na vašoj specijalističkoj kartici. Možete otići u bilo kojem trenutku.",
+        "accept": "Prihvatiti",
+        "decline": "Odbiti",
+        "errors": {
+          "unauth": "Prijavite se ponovno.",
+          "not_found": "Ovaj poziv više ne postoji.",
+          "not_pending": "Na ovaj je poziv već odgovoreno."
+        }
+      },
+      "leave": "Napustiti ovaj tim",
+      "leaveConfirm": "Napustiti {company}? Vaš specijalistički profil, ocjena i radna povijest ostaju s vama.",
+      "leaveErrors": {
+        "unauth": "Prijavite se ponovno.",
+        "not_member": "Niste u ovom timu.",
+        "last_owner": "Vi ste jedini vlasnik — najprije predajte tvrtku."
+      }
     },
     "exchanges": {
       "title": "Moje burze",
@@ -3835,6 +3874,10 @@
         "subject": "{who} vam je odgovorio na Trientesu",
         "body": "Specijalist je odgovorio na vašu poruku."
       }
+    },
+    "companyInvite": {
+      "text": "{company} poziva vas da se pridružite njihovom timu na Trientesu. Otvorite svoj profil kako biste prihvatili ili odbili",
+      "subject": "Poziv u tim od {company}"
     }
   },
   "captcha": {
@@ -4595,7 +4638,14 @@
       "CRYPTO_ADDRESS_ARCHIVED": "Kripto adresa arhivirana",
       "CRYPTO_OP_RECORDED": "Kripto operacija zabilježena",
       "CRYPTO_OP_DELETED": "Kripto operacija izbrisana",
-      "CRYPTO_EXPORTED": "Kripto evidencija izvezena"
+      "CRYPTO_EXPORTED": "Kripto evidencija izvezena",
+      "MEMBER_INVITED": "Član tima pozvan",
+      "MEMBER_INVITE_REVOKED": "Poziv opozvan",
+      "MEMBER_INVITE_ACCEPTED": "Poziv prihvaćen",
+      "MEMBER_INVITE_DECLINED": "Poziv odbijen",
+      "MEMBER_LEFT": "Član tima napustio tim",
+      "MEMBER_ACTS_FOR_COMPANY_ON": "Može primati narudžbe u ime tvrtke",
+      "MEMBER_ACTS_FOR_COMPANY_OFF": "Više ne prima narudžbe u ime tvrtke"
     }
   },
   "cabinetTasks": {
@@ -6198,7 +6248,8 @@
         "reason_required": "Navedite kratak razlog.",
         "not_specialist": "To može učiniti samo stručnjak."
       }
-    }
+    },
+    "worksFor": "Radi u ime {company}"
   },
   "cabinetSpecialist": {
     "title": "Profil stručnjaka",
@@ -6268,6 +6319,10 @@
       "timezone_required": "Odaberite svoju vremensku zonu: bez nje se «dostupan sada» ne može odrediti.",
       "hours_empty": "Označite barem jedan dio dana u rasporedu.",
       "unauth": "Prijavite se ponovno."
+    },
+    "marks": {
+      "title": "Vaša kartica navodi da radite u ime:",
+      "hint": "Tvrtka je to uključila. Napustite tim na njegovoj stranici i oznaka će nestati — vaš profil, ocjena i povijest rada ostaju s vama."
     }
   },
   "proChats": {

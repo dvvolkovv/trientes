@@ -5,6 +5,8 @@ import { SpecialistProfileForm } from "@/components/specialist/profile-form";
 import { readOwnProfile } from "@/lib/specialists/read";
 import { defaultAvailability } from "@/lib/specialists/availability";
 import { allTimezones } from "@/lib/timezones";
+import Link from "next/link";
+import { CARD_PANEL } from "@/lib/company-card-ui";
 
 export const dynamic = "force-dynamic";
 
@@ -34,6 +36,27 @@ export default async function CabinetSpecialistPage({
       backLabel={t("cabinet.hub.back")}
     >
       <p className="mb-4 text-[13px] text-muted">{t("cabinetSpecialist.intro")}</p>
+      {/* Отметка компании (слайс DD) — здесь, потому что её ставит предприятие,
+          а читают её на **его** карточке: человек должен видеть, что о нём
+          написано, и знать, где эту связь снять. */}
+      {profile && profile.companies.length > 0 ? (
+        <div className={`${CARD_PANEL} mb-4`}>
+          <div className="text-[13px] font-semibold">{t("cabinetSpecialist.marks.title")}</div>
+          <ul className="mt-2 space-y-1">
+            {profile.companies.map((c) => (
+              <li key={c.id} className="text-[13px]">
+                <Link
+                  href={`/${locale}/cabinet/companies/${c.id}`}
+                  className="font-semibold underline hover:text-accent"
+                >
+                  {c.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-[12px] text-muted">{t("cabinetSpecialist.marks.hint")}</p>
+        </div>
+      ) : null}
       <SpecialistProfileForm
         locale={locale}
         username={user.username ?? ""}

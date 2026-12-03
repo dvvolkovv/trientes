@@ -110,6 +110,31 @@ export default async function SpecialistCardPage({
         </div>
         {card.headline && <p className="mt-3 text-[14px] font-semibold text-foreground">{card.headline}</p>}
 
+        {/* Отметка компании (слайс DD, ТЗ § «уровни доверия», уровень 3). Два
+            согласия разом: человек принял приглашение, предприятие включило
+            «может принимать заказы от имени компании». Снятое надзором
+            предприятие отметки не даёт — правило живёт в выборке карточки. */}
+        {card.companies.length > 0 && (
+          <div className="mt-3 space-y-2">
+            {card.companies.map((c) => (
+              <Link
+                key={c.id}
+                href={`/${locale}/companies/${c.id}`}
+                className="flex items-center gap-2 rounded-[14px] border border-hairline bg-card-alt px-3 py-2 transition-colors hover:border-accent/60"
+              >
+                {c.logoUrl ? (
+                  // Логотип предприятия бывает и чужого хоста — обычный <img>.
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={c.logoUrl} alt="" className="h-7 w-7 rounded-[8px] object-cover" />
+                ) : null}
+                <span className="text-[13px] font-semibold">
+                  {t("specialist.worksFor", { company: c.name })}
+                </span>
+              </Link>
+            ))}
+          </div>
+        )}
+
         <div className="mt-4 grid gap-2 sm:grid-cols-2">
           {/* Своей же карточке «написать» не предлагаем: у владельца под ней
               стоит правка профиля, а кнопка «войдите, чтобы написать» на своей

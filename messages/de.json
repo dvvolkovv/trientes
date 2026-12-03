@@ -1677,7 +1677,11 @@
         "last_owner": "Mindestens ein Inhaber wird benötigt.",
         "not_found": "Mitglied nicht gefunden.",
         "owner_target": "Die Zugriffsrechte eines Eigentümers sind nicht konfigurierbar.",
-        "role_not_found": "Diese Rolle existiert nicht mehr."
+        "role_not_found": "Diese Rolle existiert nicht mehr.",
+        "too_many_invites": "Es sind bereits zu viele Einladungen ausstehend. Widerrufe zuerst eine.",
+        "no_specialist_profile": "Diese Person hat noch kein Spezialistenprofil aktiviert.",
+        "not_member": "Diese Person ist nicht in deinem Team.",
+        "not_pending": "Diese Einladung wurde bereits beantwortet."
       },
       "invites": {
         "title": "Einladungslink",
@@ -1699,7 +1703,23 @@
         "shareTitle": "Trientes — Teameinladung",
         "shareText": "Du bist eingeladen, einem Unternehmensteam auf Trientes beizutreten. Der Link funktioniert einmal und läuft am {date} ab."
       },
-      "subtitleHiring": "Sie können Einladungslinks ausstellen und widerrufen. Das Team selbst wird vom Inhaber verwaltet."
+      "subtitleHiring": "Sie können Einladungslinks ausstellen und widerrufen. Das Team selbst wird vom Inhaber verwaltet.",
+      "specialistProfile": "Spezialistenprofil",
+      "actsForCompany": "Kann Aufträge im Namen des Unternehmens annehmen",
+      "actsForCompanyHint": "Ihre öffentliche Expertenkarte zeigt, dass sie im Auftrag Ihres Unternehmens arbeiten. Nur Sie können dies aktivieren",
+      "actsForCompanyOn": "Nimmt Aufträge im Namen des Unternehmens an",
+      "pending": {
+        "title": "Einladungen, die auf eine Antwort warten",
+        "hint": "Niemand tritt dem Team bei, bevor sie angenommen wird: Eine Einladung ist eine Frage, keine Mitgliedschaft.",
+        "row": "{role} · läuft ab am {date}",
+        "revoke": "Widerrufen",
+        "errors": {
+          "unauth": "Melde dich erneut an.",
+          "forbidden": "Nur der Inhaber kann das tun.",
+          "not_pending": "Diese Einladung wurde bereits beantwortet."
+        }
+      },
+      "inviteSentPending": "Einladung gesendet — sie erscheint in deren Bereich und wartet auf deren Antwort."
     },
     "kyb": {
       "title": "Geschäftsprüfung (KYB)",
@@ -2227,7 +2247,26 @@
         "APPROVED": "Akzeptiert",
         "REJECTED": "Abgelehnt"
       },
-      "tileCounts": "Standorte: {points} · Produkte: {offers}"
+      "tileCounts": "Standorte: {points} · Produkte: {offers}",
+      "invites": {
+        "title": "{company} lädt dich in sein Team ein",
+        "role": "Vorgeschlagene Rolle: {role}",
+        "hint": "Nimmst du an, kann das Unternehmen dich auf deiner Spezialistenkarte als in seinem Auftrag tätig anzeigen. Du kannst jederzeit austreten.",
+        "accept": "Annehmen",
+        "decline": "Ablehnen",
+        "errors": {
+          "unauth": "Melde dich erneut an.",
+          "not_found": "Diese Einladung ist nicht mehr vorhanden.",
+          "not_pending": "Diese Einladung wurde bereits beantwortet."
+        }
+      },
+      "leave": "Dieses Team verlassen",
+      "leaveConfirm": "{company} verlassen? Dein Spezialistenprofil, deine Bewertung und dein Arbeitsverlauf bleiben bei dir.",
+      "leaveErrors": {
+        "unauth": "Melde dich erneut an.",
+        "not_member": "Du bist nicht in diesem Team.",
+        "last_owner": "Du bist der einzige Inhaber — übergib das Unternehmen zuerst."
+      }
     },
     "exchanges": {
       "title": "Meine Börsen",
@@ -3835,6 +3874,10 @@
         "subject": "{who} hat Ihnen auf Trientes geantwortet",
         "body": "Der Spezialist hat auf Ihre Nachricht geantwortet."
       }
+    },
+    "companyInvite": {
+      "text": "{company} lädt Sie ein, ihrem Team auf Trientes beizutreten. Öffnen Sie Ihren Account, um anzunehmen oder abzulehnen",
+      "subject": "Teameinladung von {company}"
     }
   },
   "captcha": {
@@ -4078,7 +4121,7 @@
       "ingredients": "Zusammensetzung",
       "attributes": "Eigenschaften",
       "photos": "Fotos",
-      "videoUrl": "Video",
+      "videoUrl": "Video-URL",
       "video": "Video",
       "documents": "Dokumente"
     },
@@ -4595,7 +4638,14 @@
       "CRYPTO_ADDRESS_ARCHIVED": "Krypto-Adresse archiviert",
       "CRYPTO_OP_RECORDED": "Krypto-Vorgang erfasst",
       "CRYPTO_OP_DELETED": "Krypto-Vorgang gelöscht",
-      "CRYPTO_EXPORTED": "Krypto-Hauptbuch exportiert"
+      "CRYPTO_EXPORTED": "Krypto-Hauptbuch exportiert",
+      "MEMBER_INVITED": "Teammitglied eingeladen",
+      "MEMBER_INVITE_REVOKED": "Einladung widerrufen",
+      "MEMBER_INVITE_ACCEPTED": "Einladung angenommen",
+      "MEMBER_INVITE_DECLINED": "Einladung abgelehnt",
+      "MEMBER_LEFT": "Teammitglied hat das Team verlassen",
+      "MEMBER_ACTS_FOR_COMPANY_ON": "Darf Bestellungen im Namen des Unternehmens annehmen",
+      "MEMBER_ACTS_FOR_COMPANY_OFF": "Nimmt keine Bestellungen mehr im Namen des Unternehmens an"
     }
   },
   "cabinetTasks": {
@@ -5985,7 +6035,7 @@
       "BITCOIN": "Bitcoin"
     },
     "coins": {
-      "heading": "Coins",
+      "heading": "Münzen",
       "hint": "Coin-Mengen summieren sich über Währungen hinweg; Fiat-Summen nicht — wir haben nie einen Kurs zwischen ihnen beobachtet.",
       "empty": "Für diesen Zeitraum ist noch nichts erfasst.",
       "balanceLabel": "Verbleibend laut Ihren Aufzeichnungen — kein von der Chain gelesener Kontostand.",
@@ -6055,7 +6105,7 @@
       "needEdit": "Ansehen ist erlaubt, Export nicht: Dafür sind Bearbeitungsrechte für Berichte nötig."
     },
     "form": {
-      "coin": "Coin",
+      "coin": "Münze",
       "amount": "Betrag in Coin",
       "rate": "Kurs, Währung pro Coin",
       "currency": "Währung",
@@ -6198,7 +6248,8 @@
         "reason_required": "Gib einen kurzen Grund an.",
         "not_specialist": "Das kann nur der Spezialist."
       }
-    }
+    },
+    "worksFor": "Arbeitet im Auftrag von {company}"
   },
   "cabinetSpecialist": {
     "title": "Spezialistenprofil",
@@ -6268,6 +6319,10 @@
       "timezone_required": "Wählen Sie Ihre Zeitzone: Ohne sie kann «jetzt verfügbar» nicht ermittelt werden.",
       "hours_empty": "Markieren Sie im Zeitplan mindestens einen Tagesabschnitt.",
       "unauth": "Melden Sie sich erneut an."
+    },
+    "marks": {
+      "title": "Auf deiner Karte steht, dass du im Auftrag von arbeitest:",
+      "hint": "Das Unternehmen hat das aktiviert. Verlasse das Team auf dessen Seite, dann verschwindet die Markierung — dein Profil, deine Bewertung und deine Arbeitshistorie bleiben bei dir."
     }
   },
   "proChats": {

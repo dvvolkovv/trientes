@@ -1,0 +1,165 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { auth } from "@/auth";
+import { prisma } from "@/lib/prisma";
+import { notifyUser } from "@/lib/notify";
+import { NOT_DELETED } from "@/lib/soft-delete";
+import { logCompanyAction } from "@/lib/company-team/journal";
+import { resetPayLinkOnOwnerLoss } from "@/lib/pay-link/store";
+import { memberInviteState } from "@/lib/specialists/company-link";
+
+/**
+ * Сторона человека в привязке к предприятию (слайс DD): принять приглашение,
+ * отказаться, уйти из команды.
+ *
+ * Своя дверь, а не ветка в `company-members.ts`: там каждое действие начинается
+ * с «ты владелец этого предприятия?», а здесь ровно наоборот — человек
+ * распоряжается своей привязкой и о правах предприятия ничего не знает.
+ */
+
+async function viewerId(): Promise<string | null> {
+  const session = await auth();
+  return (session?.user as { id?: string } | undefined)?.id ?? null;
+}
+
+export async function acceptCompanyInvite(input: { inviteId: string }) {
+  const userId = await viewerId();
+  if (!userId) return { ok: false as const, reason: "unauth" as const };
+  const invite = await prisma.companyMemberInvite.findUnique({
+    where: { id: input.inviteId },
+    select: {
+      id: true,
+      companyId: true,
+      userId: true,
+      role: true,
+      acceptedAt: true,
+      declinedAt: true,
+      revokedAt: true,
+      expiresAt: true,
+      company: { select: { displayName: true, deletedAt: true } },
+    },
+  });
+  // Чужое приглашение читается как несуществующее: знать, кого ещё звало это
+  // предприятие, посторонний не должен.
+  if (!invite || invite.userId !== userId) return { ok: false as const, reason: "not_found" as const };
+  if (memberInviteState(invite) !== "pending") return { ok: false as const, reason: "not_pending" as const };
+  if (invite.company.deletedAt) return { ok: false as const, reason: "not_found" as const };
+
+  // Гонку двух нажатий снимает условный `updateMany` (приём ссылок-приглашений
+  // фазы 10): членство получает только первое.
+  const claimed = await prisma.companyMemberInvite.updateMany({
+    where: { id: invite.id, acceptedAt: null, declinedAt: null, revokedAt: null },
+    data: { acceptedAt: new Date() },
+  });
+  if (claimed.count === 0) return { ok: false as const, reason: "not_pending" as const };
+
+  await prisma.companyMember.upsert({
+    where: { companyId_userId: { companyId: invite.companyId, userId } },
+    create: { companyId: invite.companyId, userId, role: invite.role },
+    // Уже член (успел принять вторую ссылку) — роль не понижаем молча: у него
+    // уже есть права, и приглашение их не отбирает.
+    update: {},
+  });
+
+  await logCompanyAction({
+    companyId: invite.companyId,
+    actorUserId: userId,
+    action: "MEMBER_INVITE_ACCEPTED",
+    subject: invite.company.displayName,
+    meta: { role: invite.role },
+  });
+  void notifyOwners(invite.companyId, userId, true).catch(() => {});
+  revalidatePath("/", "layout");
+  return { ok: true as const };
+}
+
+export async function declineCompanyInvite(input: { inviteId: string }) {
+  const userId = await viewerId();
+  if (!userId) return { ok: false as const, reason: "unauth" as const };
+  const invite = await prisma.companyMemberInvite.findUnique({
+    where: { id: input.inviteId },
+    select: { id: true, companyId: true, userId: true, company: { select: { displayName: true } } },
+  });
+  if (!invite || invite.userId !== userId) return { ok: false as const, reason: "not_found" as const };
+  const res = await prisma.companyMemberInvite.updateMany({
+    where: { id: invite.id, acceptedAt: null, declinedAt: null, revokedAt: null },
+    data: { declinedAt: new Date() },
+  });
+  if (res.count === 0) return { ok: false as const, reason: "not_pending" as const };
+  await logCompanyAction({
+    companyId: invite.companyId,
+    actorUserId: userId,
+    action: "MEMBER_INVITE_DECLINED",
+    subject: invite.company.displayName,
+  });
+  void notifyOwners(invite.companyId, userId, false).catch(() => {});
+  revalidatePath("/", "layout");
+  return { ok: true as const };
+}
+
+/**
+ * Уход из команды по своей воле (ТЗ: «привязка снимается админом или самим
+ * человеком»). Профиль, рейтинг и история работ остаются у человека — здесь
+ * исчезает только связь с предприятием и отметка в карточке.
+ */
+export async function leaveCompany(input: { companyId: string }) {
+  const userId = await viewerId();
+  if (!userId) return { ok: false as const, reason: "unauth" as const };
+  const member = await prisma.companyMember.findUnique({
+    where: { companyId_userId: { companyId: input.companyId, userId } },
+    select: { role: true },
+  });
+  if (!member) return { ok: false as const, reason: "not_member" as const };
+  // Последнего владельца не выпускаем: предприятие осталось бы без того, кто
+  // управляет командой и отвечает перед модерацией (правило фазы 10).
+  if (member.role === "OWNER") {
+    const owners = await prisma.companyMember.count({
+      where: { companyId: input.companyId, role: "OWNER" },
+    });
+    if (owners <= 1) return { ok: false as const, reason: "last_owner" as const };
+  }
+  await prisma.companyMember.delete({
+    where: { companyId_userId: { companyId: input.companyId, userId } },
+  });
+  // Ушедший мог держать ссылку приёма платежей — она сбрасывается тем же
+  // правилом, что при понижении владельца (слайс CP).
+  await resetPayLinkOnOwnerLoss({
+    companyId: input.companyId,
+    leavingUserId: userId,
+    actor: { userId, ip: null, userAgent: null },
+  });
+  await logCompanyAction({
+    companyId: input.companyId,
+    actorUserId: userId,
+    action: "MEMBER_LEFT",
+    subject: userId,
+  });
+  revalidatePath("/", "layout");
+  return { ok: true as const };
+}
+
+/** Весть владельцам: человек ответил на приглашение. */
+async function notifyOwners(companyId: string, actorUserId: string, accepted: boolean) {
+  const [company, owners, actor] = await Promise.all([
+    prisma.company.findFirst({
+      where: { id: companyId, ...NOT_DELETED },
+      select: { displayName: true },
+    }),
+    prisma.companyMember.findMany({
+      where: { companyId, role: "OWNER" },
+      select: { userId: true },
+    }),
+    prisma.user.findUnique({ where: { id: actorUserId }, select: { username: true } }),
+  ]);
+  const who = actor?.username ? `@${actor.username}` : "A user";
+  const what = accepted ? "accepted" : "declined";
+  for (const o of owners) {
+    if (o.userId === actorUserId) continue;
+    void notifyUser({
+      userId: o.userId,
+      text: `🤝 ${who} ${what} your team invitation for "${company?.displayName ?? "your company"}".`,
+      subject: `Team invitation ${what}`,
+    }).catch(() => {});
+  }
+}

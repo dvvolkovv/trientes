@@ -1677,7 +1677,11 @@
         "last_owner": "É necessário ao menos um proprietário.",
         "not_found": "Membro não encontrado.",
         "owner_target": "O acesso de um proprietário não é configurável.",
-        "role_not_found": "Essa função não existe mais."
+        "role_not_found": "Essa função não existe mais.",
+        "too_many_invites": "Convites demais já estão aguardando. Revogue um primeiro.",
+        "no_specialist_profile": "Essa pessoa ainda não ativou o perfil de especialista.",
+        "not_member": "Essa pessoa não está na sua equipe.",
+        "not_pending": "Este convite já foi respondido."
       },
       "invites": {
         "title": "Link de convite",
@@ -1699,7 +1703,23 @@
         "shareTitle": "Trientes — convite para equipe",
         "shareText": "Você foi convidado a entrar em uma equipe da empresa no Trientes. O link funciona uma vez e expira em {date}."
       },
-      "subtitleHiring": "Você pode emitir e revogar links de convite. A equipe em si é gerenciada pelo proprietário."
+      "subtitleHiring": "Você pode emitir e revogar links de convite. A equipe em si é gerenciada pelo proprietário.",
+      "specialistProfile": "Perfil de especialista",
+      "actsForCompany": "Pode aceitar pedidos em nome da empresa",
+      "actsForCompanyHint": "O cartão público de especialista deles mostrará que eles trabalham em nome da sua empresa. Só você pode ativar isso.",
+      "actsForCompanyOn": "Aceita pedidos em nome da empresa",
+      "pending": {
+        "title": "Convites aguardando resposta",
+        "hint": "Ninguém entra na equipe até aceitar: um convite é uma pergunta, não uma associação.",
+        "row": "{role} · expira em {date}",
+        "revoke": "Revogar",
+        "errors": {
+          "unauth": "Faça login novamente.",
+          "forbidden": "Apenas o proprietário pode fazer isso.",
+          "not_pending": "Este convite já foi respondido."
+        }
+      },
+      "inviteSentPending": "Convite enviado — ele aparece no painel deles e aguarda a resposta."
     },
     "kyb": {
       "title": "Verificação empresarial (KYB)",
@@ -2227,7 +2247,26 @@
         "APPROVED": "Aceita",
         "REJECTED": "Rejeitada"
       },
-      "tileCounts": "pontos: {points} · produtos: {offers}"
+      "tileCounts": "pontos: {points} · produtos: {offers}",
+      "invites": {
+        "title": "{company} convida você para a equipe deles",
+        "role": "Função proposta: {role}",
+        "hint": "Aceite e a empresa poderá mostrar você como trabalhando em nome dela no seu cartão de especialista. Você pode sair a qualquer momento.",
+        "accept": "Aceitar",
+        "decline": "Recusar",
+        "errors": {
+          "unauth": "Faça login novamente.",
+          "not_found": "Este convite não existe mais.",
+          "not_pending": "Este convite já foi respondido."
+        }
+      },
+      "leave": "Sair desta equipe",
+      "leaveConfirm": "Sair de {company}? Seu perfil de especialista, avaliação e histórico de trabalho ficam com você.",
+      "leaveErrors": {
+        "unauth": "Entre novamente.",
+        "not_member": "Você não está nesta equipe.",
+        "last_owner": "Você é o único proprietário — transfira a empresa primeiro."
+      }
     },
     "exchanges": {
       "title": "Minhas exchanges",
@@ -3835,6 +3874,10 @@
         "subject": "{who} respondeu a você no Trientes",
         "body": "O especialista respondeu à sua mensagem."
       }
+    },
+    "companyInvite": {
+      "text": "{company} convida você para participar da equipe deles na Trientes. Abra seu painel para aceitar ou recusar",
+      "subject": "Convite para a equipe de {company}"
     }
   },
   "captcha": {
@@ -4595,7 +4638,14 @@
       "CRYPTO_ADDRESS_ARCHIVED": "Endereço de cripto arquivado",
       "CRYPTO_OP_RECORDED": "Operação de cripto registrada",
       "CRYPTO_OP_DELETED": "Operação de cripto excluída",
-      "CRYPTO_EXPORTED": "Livro de cripto exportado"
+      "CRYPTO_EXPORTED": "Livro de cripto exportado",
+      "MEMBER_INVITED": "Membro da equipe convidado",
+      "MEMBER_INVITE_REVOKED": "Convite revogado",
+      "MEMBER_INVITE_ACCEPTED": "Convite aceito",
+      "MEMBER_INVITE_DECLINED": "Convite recusado",
+      "MEMBER_LEFT": "Colega saiu da equipe",
+      "MEMBER_ACTS_FOR_COMPANY_ON": "Pode aceitar pedidos em nome da empresa",
+      "MEMBER_ACTS_FOR_COMPANY_OFF": "Não aceita mais pedidos em nome da empresa"
     }
   },
   "cabinetTasks": {
@@ -6198,7 +6248,8 @@
         "reason_required": "Dê um motivo curto.",
         "not_specialist": "Apenas o especialista pode fazer isso."
       }
-    }
+    },
+    "worksFor": "Trabalha em nome de {company}"
   },
   "cabinetSpecialist": {
     "title": "Perfil de especialista",
@@ -6268,6 +6319,10 @@
       "timezone_required": "Escolha seu fuso horário: sem isso o «disponível agora» não pode ser calculado.",
       "hours_empty": "Marque ao menos uma parte do dia na agenda.",
       "unauth": "Entre novamente."
+    },
+    "marks": {
+      "title": "Seu cartão diz que você trabalha em nome de:",
+      "hint": "A empresa ativou isso. Saia da equipe na página dela e a marca desaparece — seu perfil, avaliação e histórico de trabalho ficam com você."
     }
   },
   "proChats": {

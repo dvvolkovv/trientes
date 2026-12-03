@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import type { CompanyRole } from "@prisma/client";
-import { updateMemberRole, removeMember } from "@/app/actions/company-members";
+import { updateMemberRole, removeMember, setMemberActsForCompany } from "@/app/actions/company-members";
 import { setMemberTeamRole, setMemberPoints } from "@/app/actions/company-team";
 
 export type TeamRoleOption = { id: string; name: string };
@@ -23,6 +23,14 @@ type Props = {
   /// Точки предприятия и участок этого члена: пусто — все точки.
   points?: { id: string; name: string }[];
   memberPointIds?: string[];
+  /**
+   * Профиль специалиста этого человека (слайс DD): есть он или нет и работает
+   * ли человек от имени предприятия. Карточка принадлежит ему — предприятие её
+   * не правит, а только решает, говорить ли от своего имени.
+   */
+  specialist?: { username: string; enabled: boolean } | null;
+  actsForCompany?: boolean;
+  locale?: string;
 };
 
 export function MemberRow({
@@ -37,12 +45,16 @@ export function MemberRow({
   teamRoleId = null,
   points = [],
   memberPointIds = [],
+  specialist = null,
+  actsForCompany = false,
+  locale = "en",
 }: Props) {
   const t = useTranslations("business.members");
   const ts = useTranslations("cabinetTeam.scope");
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [scope, setScope] = useState<string[]>(memberPointIds);
+  const [acts, setActs] = useState(actsForCompany);
 
   function changeChoice(value: string) {
     startTransition(async () => {
@@ -59,6 +71,16 @@ export function MemberRow({
       const r = await setMemberPoints({ companyId, userId, pointIds: scope });
       if (r.ok) router.refresh();
       else alert(ts(`errors.${r.reason}`));
+    });
+  }
+
+  function toggleActs(next: boolean) {
+    startTransition(async () => {
+      const r = await setMemberActsForCompany({ companyId, userId, value: next });
+      if (r.ok) {
+        setActs(next);
+        router.refresh();
+      } else alert(t(`errors.${r.reason}`));
     });
   }
 
@@ -119,6 +141,40 @@ export function MemberRow({
         ) : null}
       </div>
     </div>
+
+      {/* Специалист в команде (слайс DD). Ссылка ведёт на его публичную
+          карточку: предприятие её видит, но не правит — профиль принадлежит
+          человеку. Переключатель — то самое «может принимать заказы от имени
+          компании» из ТЗ, и включает его только владелец. */}
+      {specialist ? (
+        <div className="mt-2 rounded-md border border-hairline bg-bg-tint px-3 py-2">
+          <a
+            href={`/${locale}/pro/${specialist.username}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs font-semibold underline hover:text-accent"
+          >
+            {t("specialistProfile")}
+          </a>
+          {canManage ? (
+            <label className="mt-2 flex items-start gap-2 text-sm">
+              <input
+                type="checkbox"
+                checked={acts}
+                disabled={pending}
+                onChange={(e) => toggleActs(e.target.checked)}
+                className="mt-1"
+              />
+              <span>
+                {t("actsForCompany")}
+                <span className="block text-xs text-muted">{t("actsForCompanyHint")}</span>
+              </span>
+            </label>
+          ) : acts ? (
+            <div className="mt-1 text-xs text-muted">{t("actsForCompanyOn")}</div>
+          ) : null}
+        </div>
+      ) : null}
 
       {canManage && points.length > 0 && role !== "OWNER" ? (
         <details className="mt-2">

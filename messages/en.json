@@ -1677,7 +1677,11 @@
         "last_owner": "There must be at least one owner.",
         "not_found": "Member not found.",
         "owner_target": "An owner's access is not configurable.",
-        "role_not_found": "That role no longer exists."
+        "role_not_found": "That role no longer exists.",
+        "too_many_invites": "Too many invitations are already waiting. Revoke one first.",
+        "no_specialist_profile": "This person has no specialist profile turned on yet.",
+        "not_member": "This person is not in your team.",
+        "not_pending": "This invitation has already been answered."
       },
       "invites": {
         "title": "Invite link",
@@ -1699,7 +1703,23 @@
         "shareTitle": "Trientes — team invite",
         "shareText": "You are invited to join a company team on Trientes. The link works once and expires on {date}."
       },
-      "subtitleHiring": "You can issue and revoke invite links. The team itself is managed by the owner."
+      "subtitleHiring": "You can issue and revoke invite links. The team itself is managed by the owner.",
+      "specialistProfile": "Specialist profile",
+      "actsForCompany": "Can take orders on behalf of the company",
+      "actsForCompanyHint": "Their public specialist card will show that they work on behalf of your company. Only you can turn this on.",
+      "actsForCompanyOn": "Takes orders on behalf of the company",
+      "pending": {
+        "title": "Invitations awaiting a reply",
+        "hint": "Nobody joins the team until they accept: an invitation is a question, not a membership.",
+        "row": "{role} · expires {date}",
+        "revoke": "Revoke",
+        "errors": {
+          "unauth": "Sign in again.",
+          "forbidden": "Only the owner can do this.",
+          "not_pending": "This invitation has already been answered."
+        }
+      },
+      "inviteSentPending": "Invitation sent — it appears in their cabinet and waits for their reply."
     },
     "kyb": {
       "title": "Business verification (KYB)",
@@ -2227,7 +2247,26 @@
         "APPROVED": "Approved",
         "REJECTED": "Rejected"
       },
-      "tileCounts": "points: {points} · products: {offers}"
+      "tileCounts": "points: {points} · products: {offers}",
+      "invites": {
+        "title": "{company} invites you to their team",
+        "role": "Proposed role: {role}",
+        "hint": "Accept and the company may show you as working on their behalf on your specialist card. You can leave at any time.",
+        "accept": "Accept",
+        "decline": "Decline",
+        "errors": {
+          "unauth": "Sign in again.",
+          "not_found": "This invitation is gone.",
+          "not_pending": "This invitation has already been answered."
+        }
+      },
+      "leave": "Leave this team",
+      "leaveConfirm": "Leave {company}? Your specialist profile, rating and work history stay with you.",
+      "leaveErrors": {
+        "unauth": "Sign in again.",
+        "not_member": "You are not in this team.",
+        "last_owner": "You are the only owner — hand the company over first."
+      }
     },
     "exchanges": {
       "title": "My exchanges",
@@ -3835,6 +3874,10 @@
         "subject": "{who} replied to you on Trientes",
         "body": "The specialist answered your message."
       }
+    },
+    "companyInvite": {
+      "text": "{company} invites you to join their team on Trientes. Open your cabinet to accept or decline.",
+      "subject": "Team invitation from {company}"
     }
   },
   "captcha": {
@@ -4595,7 +4638,14 @@
       "CRYPTO_ADDRESS_ARCHIVED": "Crypto address archived",
       "CRYPTO_OP_RECORDED": "Crypto operation recorded",
       "CRYPTO_OP_DELETED": "Crypto operation deleted",
-      "CRYPTO_EXPORTED": "Crypto ledger exported"
+      "CRYPTO_EXPORTED": "Crypto ledger exported",
+      "MEMBER_INVITED": "Teammate invited",
+      "MEMBER_INVITE_REVOKED": "Invitation revoked",
+      "MEMBER_INVITE_ACCEPTED": "Invitation accepted",
+      "MEMBER_INVITE_DECLINED": "Invitation declined",
+      "MEMBER_LEFT": "Teammate left the team",
+      "MEMBER_ACTS_FOR_COMPANY_ON": "May take orders on behalf of the company",
+      "MEMBER_ACTS_FOR_COMPANY_OFF": "No longer takes orders on behalf of the company"
     }
   },
   "cabinetTasks": {
@@ -6198,7 +6248,8 @@
         "reason_required": "Give a short reason.",
         "not_specialist": "Only the specialist can do that."
       }
-    }
+    },
+    "worksFor": "Works on behalf of {company}"
   },
   "cabinetSpecialist": {
     "title": "Specialist profile",
@@ -6268,6 +6319,10 @@
       "timezone_required": "Pick your time zone: without it «available now» cannot be worked out.",
       "hours_empty": "Mark at least one part of a day in the schedule.",
       "unauth": "Sign in again."
+    },
+    "marks": {
+      "title": "Your card says you work on behalf of:",
+      "hint": "The company turned this on. Leave the team in its page and the mark disappears — your profile, rating and work history stay with you."
     }
   },
   "proChats": {

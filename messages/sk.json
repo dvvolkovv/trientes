@@ -1677,7 +1677,11 @@
         "last_owner": "Musí byť aspoň jeden vlastník.",
         "not_found": "Člen sa nenašiel.",
         "owner_target": "Prístup vlastníka nie je možné konfigurovať.",
-        "role_not_found": "Táto rola už neexistuje."
+        "role_not_found": "Táto rola už neexistuje.",
+        "too_many_invites": "Príliš veľa pozvánok už čaká. Najprv jednu zrušte.",
+        "no_specialist_profile": "Táto osoba ešte nemá zapnutý profil špecialistu.",
+        "not_member": "Táto osoba nie je vo vašom tíme.",
+        "not_pending": "Táto pozvánka už bola zodpovedaná."
       },
       "invites": {
         "title": "Pozvánkový odkaz",
@@ -1699,7 +1703,23 @@
         "shareTitle": "Trientes — pozvánka do tímu",
         "shareText": "Ste pozvaní pridať sa k tímu spoločnosti na Trientes. Odkaz funguje len raz a vyprší {date}."
       },
-      "subtitleHiring": "Môžete vystavovať a rušiť pozvánkové odkazy. Samotný tím spravuje vlastník."
+      "subtitleHiring": "Môžete vystavovať a rušiť pozvánkové odkazy. Samotný tím spravuje vlastník.",
+      "specialistProfile": "Profil špecialistu",
+      "actsForCompany": "Môže prijímať objednávky v mene spoločnosti",
+      "actsForCompanyHint": "Ich verejná karta špecialistu zobrazí, že pracujú v mene vašej spoločnosti. Iba vy to môžete zapnúť.",
+      "actsForCompanyOn": "Prijíma objednávky v mene spoločnosti",
+      "pending": {
+        "title": "Pozvánky čakajúce na odpoveď",
+        "hint": "Nikto sa k tímu nepridá, kým neakceptuje: pozvánka je otázka, nie členstvo.",
+        "row": "{role} · vyprší {date}",
+        "revoke": "Zrušiť",
+        "errors": {
+          "unauth": "Prihláste sa znova.",
+          "forbidden": "Iba vlastník to môže urobiť.",
+          "not_pending": "Táto pozvánka už bola zodpovedaná."
+        }
+      },
+      "inviteSentPending": "Pozvánka odoslaná — zobrazí sa v ich profile a čaká na ich odpoveď."
     },
     "kyb": {
       "title": "Overenie firmy (KYB)",
@@ -2227,7 +2247,26 @@
         "APPROVED": "Schválené",
         "REJECTED": "Zamietnuté"
       },
-      "tileCounts": "miesta: {points} · produkty: {offers}"
+      "tileCounts": "miesta: {points} · produkty: {offers}",
+      "invites": {
+        "title": "{company} vás pozýva do svojho tímu",
+        "role": "Navrhovaná rola: {role}",
+        "hint": "Po prijatí vás môže spoločnosť na vašej karte špecialistu zobrazovať ako osobu pracujúcu v jej mene. Odísť môžete kedykoľvek.",
+        "accept": "Prijať",
+        "decline": "Odmietnuť",
+        "errors": {
+          "unauth": "Prihláste sa znova.",
+          "not_found": "Táto pozvánka už neexistuje.",
+          "not_pending": "Táto pozvánka už bola zodpovedaná."
+        }
+      },
+      "leave": "Opustiť tento tím",
+      "leaveConfirm": "Opustiť {company}? Váš profil špecialistu, hodnotenie a história práce zostávajú s vami.",
+      "leaveErrors": {
+        "unauth": "Prihláste sa znova.",
+        "not_member": "Nie ste v tomto tíme.",
+        "last_owner": "Ste jediný vlastník — najprv odovzdajte spoločnosť."
+      }
     },
     "exchanges": {
       "title": "Moje burzy",
@@ -3835,6 +3874,10 @@
         "subject": "{who} vám odpovedal(a) na Trientes",
         "body": "Špecialista odpovedal na vašu správu."
       }
+    },
+    "companyInvite": {
+      "text": "{company} vás pozýva pridať sa k svojmu tímu na Trientes. Otvorte svoj profil a pozvanie prijmite alebo odmietnite.",
+      "subject": "Pozvánka do tímu od {company}"
     }
   },
   "captcha": {
@@ -4595,7 +4638,14 @@
       "CRYPTO_ADDRESS_ARCHIVED": "Archivovaná krypto adresa",
       "CRYPTO_OP_RECORDED": "Zaznamenaná krypto operácia",
       "CRYPTO_OP_DELETED": "Vymazaná krypto operácia",
-      "CRYPTO_EXPORTED": "Exportovaná krypto účtovná kniha"
+      "CRYPTO_EXPORTED": "Exportovaná krypto účtovná kniha",
+      "MEMBER_INVITED": "Člen tímu pozvaný",
+      "MEMBER_INVITE_REVOKED": "Pozvánka zrušená",
+      "MEMBER_INVITE_ACCEPTED": "Pozvánka prijatá",
+      "MEMBER_INVITE_DECLINED": "Pozvánka odmietnutá",
+      "MEMBER_LEFT": "Člen tímu odišiel",
+      "MEMBER_ACTS_FOR_COMPANY_ON": "Môže prijímať objednávky v mene spoločnosti",
+      "MEMBER_ACTS_FOR_COMPANY_OFF": "Už neprijíma objednávky v mene spoločnosti"
     }
   },
   "cabinetTasks": {
@@ -6198,7 +6248,8 @@
         "reason_required": "Uveďte krátky dôvod.",
         "not_specialist": "To môže urobiť iba špecialista."
       }
-    }
+    },
+    "worksFor": "Pracuje v mene {company}"
   },
   "cabinetSpecialist": {
     "title": "Profil špecialistu",
@@ -6268,6 +6319,10 @@
       "timezone_required": "Vyberte svoje časové pásmo: bez neho nemožno určiť „dostupný teraz“.",
       "hours_empty": "V rozvrhu označte aspoň jednu časť dňa.",
       "unauth": "Prihláste sa znova."
+    },
+    "marks": {
+      "title": "Vaša karta uvádza, že pracujete v mene:",
+      "hint": "Spoločnosť to povolila. Opustite tím na jeho stránke a značka zmizne — váš profil, hodnotenie a pracovná história zostanú s vami"
     }
   },
   "proChats": {

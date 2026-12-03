@@ -8,6 +8,8 @@ import { ADMIN_TILE_CENTERED } from "@/lib/admin-ui";
 import { TILE_GRID } from "@/components/cabinet/cabinet-tile";
 import { logoBoxClass, logoImageClass } from "@/lib/company-logo";
 import { LIVE_POINT } from "@/lib/soft-delete";
+import { readPendingCompanyInvites } from "@/lib/cabinet/company-invites";
+import { CompanyInviteInbox } from "@/components/cabinet/company-invite-inbox";
 
 /**
  * Список предприятий в кабинете (слайсы BU и BV).
@@ -26,6 +28,11 @@ export async function CompaniesSection({ locale, cardParam }: { locale: string; 
   const { userId, companies } = await listViewerCompanies();
   const t = await getTranslations("cabinet.companies");
   const tb = await getTranslations("business");
+  const tm = await getTranslations("business.members");
+
+  // Приглашения ждут согласия человека (слайс DD) и стоят **над** списком: это
+  // не предприятие, в которое можно войти, а вопрос, на который надо ответить.
+  const inviteRows = userId ? await readPendingCompanyInvites(userId) : [];
 
   const stats = await Promise.all(
     companies.map(async (c) => {
@@ -62,7 +69,15 @@ export async function CompaniesSection({ locale, cardParam }: { locale: string; 
 
   return (
     <section id="companies" className="space-y-6">
-      {companies.length === 0 ? <p className="text-muted">{t("empty")}</p> : null}
+      <CompanyInviteInbox
+        invites={inviteRows.map((i) => ({
+          id: i.id,
+          company: i.company.displayName,
+          role: tm(`role.${i.role}`),
+          logoUrl: i.company.logoUrl,
+        }))}
+      />
+      {companies.length === 0 && inviteRows.length === 0 ? <p className="text-muted">{t("empty")}</p> : null}
       <div className={TILE_GRID}>
         {companies.map((c) => {
           const s = byId.get(c.id);

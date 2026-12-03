@@ -9,6 +9,8 @@
  */
 
 import { prisma } from "@/lib/prisma";
+import { PUBLIC_COMPANY } from "@/lib/company-visibility";
+import { readInternallyBusy } from "@/lib/specialists/internal-busy";
 import type { Bbox } from "@/lib/crypto-map";
 import { parseAvailability, type Availability } from "@/lib/specialists/availability";
 import { dutyState, visibleOnMap, type DutyState } from "@/lib/specialists/profile";
@@ -22,7 +24,22 @@ const PROFILE_USER_SELECT = {
   name: true,
   image: true,
   createdAt: true,
+  /**
+   * Отметка компании (слайс DD, ТЗ § «Закрытое досье и уровни доверия»,
+   * уровень 3). Два согласия разом: человек принял приглашение — значит строка
+   * членства существует, предприятие включило `canActForCompany`. Снятое
+   * надзором или удалённое предприятие отметки не даёт (`PUBLIC_COMPANY`).
+   */
+  companyMemberships: {
+    where: { canActForCompany: true, company: PUBLIC_COMPANY },
+    select: {
+      company: { select: { id: true, displayName: true, logoUrl: true } },
+    },
+  },
 } as const;
+
+/** Предприятие, от имени которого человек работает. */
+export type SpecialistCompanyMark = { id: string; name: string; logoUrl: string | null };
 
 /** Поля, из которых собирается карточка. Один набор на все четыре чтения. */
 export const SPECIALIST_CARD_SELECT = {
@@ -63,6 +80,8 @@ export type SpecialistCard = {
   enabled: boolean;
   /** С какого месяца человек на платформе: в карточке это единственное «сколько лет». */
   since: Date;
+  /** «Работает от имени компании X» — ноль, одна или несколько. */
+  companies: SpecialistCompanyMark[];
 };
 
 export type SpecialistProfileRow = {
@@ -86,6 +105,7 @@ export type SpecialistProfileRow = {
     name: string | null;
     image: string | null;
     createdAt: Date;
+    companyMemberships?: { company: { id: string; displayName: string; logoUrl: string | null } }[];
   };
 };
 
@@ -104,7 +124,11 @@ export function specialistDisplayName(u: {
  * публичная карточка, фид карты и каталог (слайс DC) читают её отсюда — вторая
  * копия сборки разошлась бы с первой (болезнь списка локалей, уборка AU).
  */
-export function buildSpecialistCard(row: SpecialistProfileRow, now: Date): SpecialistCard {
+export function buildSpecialistCard(
+  row: SpecialistProfileRow,
+  now: Date,
+  busyInternal = false,
+): SpecialistCard {
   const availability = parseAvailability(row.availability);
   return {
     userId: row.user.id,
@@ -121,10 +145,15 @@ export function buildSpecialistCard(row: SpecialistProfileRow, now: Date): Speci
     radiusKm: row.radiusKm,
     timezone: row.timezone,
     availability,
-    duty: dutyState({ ...row, availability }, now),
+    duty: dutyState({ ...row, availability, busyInternal }, now),
     availableNow: row.availableNow,
     enabled: row.enabled,
     since: row.user.createdAt,
+    companies: (row.user.companyMemberships ?? []).map((m) => ({
+      id: m.company.id,
+      name: m.company.displayName,
+      logoUrl: m.company.logoUrl,
+    })),
   };
 }
 
@@ -141,7 +170,8 @@ export async function readSpecialistCard(username: string, now = new Date()): Pr
     select: SPECIALIST_CARD_SELECT,
   });
   if (!row || !row.user.username) return null;
-  return buildSpecialistCard(row, now);
+  const busy = await readInternallyBusy([row.user.id]);
+  return buildSpecialistCard(row, now, busy.has(row.user.id));
 }
 
 /** Свой профиль в кабинете — он читается и выключенным, и незаполненным. */
@@ -151,7 +181,8 @@ export async function readOwnProfile(userId: string, now = new Date()): Promise<
     select: SPECIALIST_CARD_SELECT,
   });
   if (!row) return null;
-  return buildSpecialistCard(row, now);
+  const busy = await readInternallyBusy([userId]);
+  return buildSpecialistCard(row, now, busy.has(userId));
 }
 
 /** Сколько специалистов разом отдаёт кадр карты: столько булавок человек и разберёт. */
@@ -183,6 +214,7 @@ export async function readSpecialistsInBbox(
     take: MAP_SPECIALIST_LIMIT,
     orderBy: { updatedAt: "desc" },
   });
+  const busy = await readInternallyBusy(rows.map((r) => r.user.id));
   return rows
     .filter((row) =>
       visibleOnMap(
@@ -193,9 +225,10 @@ export async function readSpecialistsInBbox(
           availableNow: row.availableNow,
           timezone: row.timezone,
           availability: parseAvailability(row.availability),
+          busyInternal: busy.has(row.user.id),
         },
         now,
       ),
     )
-    .map((row) => buildSpecialistCard(row, now));
+    .map((row) => buildSpecialistCard(row, now, busy.has(row.user.id)));
 }

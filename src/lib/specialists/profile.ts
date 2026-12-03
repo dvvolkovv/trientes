@@ -195,9 +195,21 @@ export type DutyState = "free" | "busy" | "off_schedule" | "unknown";
  * ни другого и говорим это прямо.
  */
 export function dutyState(
-  p: { availableNow: boolean; timezone: string | null; availability: Availability },
+  p: {
+    availableNow: boolean;
+    timezone: string | null;
+    availability: Availability;
+    /**
+     * Взял задачу своего предприятия (слайс DD, ТЗ: «при назначении на
+     * внутреннюю задачу компании сотрудник автоматически скрывается»). Наружу
+     * причина не называется — заказчик видит обычное «Занят», внутренние дела
+     * предприятия его не касаются.
+     */
+    busyInternal?: boolean;
+  },
   now: Date,
 ): DutyState {
+  if (p.busyInternal) return "busy";
   if (!p.availableNow) return "busy";
   const onDuty = onDutyNow(p.availability, p.timezone, now);
   if (onDuty === null) return "unknown";
@@ -218,6 +230,7 @@ export function visibleOnMap(
     availableNow: boolean;
     timezone: string | null;
     availability: Availability;
+    busyInternal?: boolean;
   },
   now: Date,
 ): boolean {

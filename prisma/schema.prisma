@@ -94,6 +94,8 @@ model User {
   taskComments             CompanyTaskComment[]      @relation("CompanyTaskCommentAuthor")
   companyInvitesCreated    CompanyInvite[]           @relation("CompanyInviteCreator")
   companyInvitesAccepted   CompanyInvite[]           @relation("CompanyInviteAcceptor")
+  companyMemberInvites     CompanyMemberInvite[]     @relation("CompanyMemberInviteTarget")
+  companyMemberInvitesSent CompanyMemberInvite[]     @relation("CompanyMemberInviteAuthor")
   pushSubscriptions        PushSubscription[]
   notifyTelegram           Boolean                   @default(true)
   notifyEmail              Boolean                   @default(false)
@@ -233,6 +235,11 @@ model CompanyMember {
   teamRole CompanyTeamRole?     @relation(fields: [roleId], references: [id], onDelete: SetNull)
   /// Участок: точки продаж, которыми член ограничен. Пусто — все точки.
   points   CompanyMemberPoint[]
+
+  /// «Может принимать заказы от имени компании» (ТЗ § «Сотрудники компании на
+  /// навигаторе», слайс DD). Включает только владелец; с ним в карточке
+  /// специалиста появляется отметка «работает от имени компании X».
+  canActForCompany Boolean @default(false)
 
   @@unique([companyId, userId])
   @@index([userId])
@@ -490,6 +497,32 @@ enum CompanyTaskPriority {
 // Shareable invite link. Created by an OWNER when the person being invited has
 // no Trientes account yet (inviteMember() can only add users that already
 // exist). Single-use, expires after INVITE_TTL_DAYS, revocable.
+/// Адресное приглашение в команду по имени входа (ТЗ § «Подключение к
+/// предприятию», слайс DD). Отдельная строка от `CompanyInvite`: та —
+/// одноразовая **ссылка** для того, у кого ещё нет учётной записи, а эта
+/// адресована конкретному человеку и ждёт его согласия. До слайса DD
+/// `inviteMember` заводил членство сразу: предприятие вписывало чужой ник, и
+/// человек оказывался в чужой команде, не нажав ничего. ТЗ говорит прямо —
+/// «без подтверждения привязка не создаётся».
+model CompanyMemberInvite {
+  id          String      @id @default(cuid())
+  companyId   String
+  company     Company     @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  userId      String
+  user        User        @relation("CompanyMemberInviteTarget", fields: [userId], references: [id], onDelete: Cascade)
+  role        CompanyRole @default(VIEWER)
+  invitedById String?
+  invitedBy   User?       @relation("CompanyMemberInviteAuthor", fields: [invitedById], references: [id], onDelete: SetNull)
+  expiresAt   DateTime
+  acceptedAt  DateTime?
+  declinedAt  DateTime?
+  revokedAt   DateTime?
+  createdAt   DateTime    @default(now())
+
+  @@index([userId, createdAt])
+  @@index([companyId, createdAt])
+}
+
 model CompanyInvite {
   id           String      @id @default(cuid())
   companyId    String
@@ -982,11 +1015,12 @@ enum PointType {
 }
 
 model Company {
-  id                 String          @id @default(cuid())
+  id                 String                @id @default(cuid())
   ownerUserId        String
-  owner              User            @relation(fields: [ownerUserId], references: [id], onDelete: Cascade)
+  owner              User                  @relation(fields: [ownerUserId], references: [id], onDelete: Cascade)
   members            CompanyMember[]
   invites            CompanyInvite[]
+  memberInvites      CompanyMemberInvite[]
   legalName          String
   /// Публичные реквизиты (слайс BV): номер в торговом реестре и налоговый номер.
   /// Класс правки — документальный, вместе с `legalName`: номер регистрации это имя
@@ -1002,7 +1036,7 @@ model Company {
   /// `src/lib/company-logo.ts`; пусто значит умолчание реестра.
   logoShape          String?
   logoFit            String?
-  description        String?         @db.Text
+  description        String?               @db.Text
   /// Вид заведения из реестра `src/lib/merchant-categories.ts` (слайс BN). Уточнение
   /// у точки сильнее: `effectiveCategory`. Свободное поле — вид не меняет ни места,
   /// ни принимаемых монет, ни хозяина.
@@ -1022,13 +1056,13 @@ model Company {
   /// Набор монет предприятия (слайс BX). Точка без своего набора наследует его.
   /// Поле **модерируемое**: смена монет у точки возвращает её в очередь, и молчаливая
   /// правка наследуемого набора была бы обходом того же правила.
-  acceptedCoinIds    String[]        @default([])
-  acceptedCardIds    String[]        @default([])
+  acceptedCoinIds    String[]              @default([])
+  acceptedCardIds    String[]              @default([])
   /// Способы оплаты помимо монет (слайс BY): `cash`, `card`, `transfer`. Свободное
   /// поле, как часы и вид заведения: фильтром карты не служит, места и хозяина не
   /// меняет, а злоупотребление ловится жалобой. Монеты остаются модерируемыми — их
   /// читает фид и по ним ищут.
-  paymentMethods     String[]        @default([])
+  paymentMethods     String[]              @default([])
   /// Что показывать на витрине **и в карточке с карты** (слайс BX): phone, email,
   /// preciseAddress, hours, documents, description, returnPolicy, photos, coins,
   /// socials, website, products, promos. Пусто читается как умолчание реестра,
@@ -1037,7 +1071,7 @@ model Company {
   /// Политика возврата. ТЗ § 3.1 требует показывать её покупателю; не указана —
   /// так и пишем, промолчать значит создать впечатление, которого мы не вправе
   /// создавать.
-  returnPolicy       String?         @db.Text
+  returnPolicy       String?               @db.Text
   returnDays         Int?
   country            String?
   countryCode        String?
@@ -1050,13 +1084,13 @@ model Company {
   email              String?
   website            String?
   socials            Json?
-  status             RequestStatus   @default(PENDING)
+  status             RequestStatus         @default(PENDING)
   rejectionReason    String?
   reviewedById       String?
-  reviewer           User?           @relation("CompanyReviewer", fields: [reviewedById], references: [id])
+  reviewer           User?                 @relation("CompanyReviewer", fields: [reviewedById], references: [id])
   reviewedAt         DateTime?
-  createdAt          DateTime        @default(now())
-  updatedAt          DateTime        @updatedAt
+  createdAt          DateTime              @default(now())
+  updatedAt          DateTime              @updatedAt
   points             CompanyPoint[]
 
   kybStatus          KybStatus @default(NONE)

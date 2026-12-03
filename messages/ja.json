@@ -1677,7 +1677,11 @@
         "last_owner": "オーナーが少なくとも1人必要です。",
         "not_found": "メンバーが見つかりません。",
         "owner_target": "オーナーのアクセスは設定できません。",
-        "role_not_found": "そのロールは既に存在しません。"
+        "role_not_found": "そのロールは既に存在しません。",
+        "too_many_invites": "保留中の招待が多すぎます。まず1件取り消してください",
+        "no_specialist_profile": "この人はまだスペシャリストプロフィールを有効にしていません",
+        "not_member": "この人はあなたのチームにいません",
+        "not_pending": "この招待はすでに回答されています"
       },
       "invites": {
         "title": "招待リンク",
@@ -1699,7 +1703,23 @@
         "shareTitle": "Trientes — チーム招待",
         "shareText": "Trientesの会社チームに参加する招待です。リンクは1回のみ有効で、{date}に期限切れになります。"
       },
-      "subtitleHiring": "招待リンクの発行と取り消しができます。チームの管理はオーナーが行います。"
+      "subtitleHiring": "招待リンクの発行と取り消しができます。チームの管理はオーナーが行います。",
+      "specialistProfile": "スペシャリストプロフィール",
+      "actsForCompany": "会社を代表して注文を受けられます",
+      "actsForCompanyHint": "彼らの公開スペシャリストカードには、あなたの会社の代理として働いていることが表示されます。これを有効にできるのはあなただけです",
+      "actsForCompanyOn": "会社を代表して注文を受けます",
+      "pending": {
+        "title": "返信待ちの招待",
+        "hint": "承諾されるまで誰もチームに参加しません: 招待は会員資格ではなく、問いかけです",
+        "row": "{role} · 有効期限 {date}",
+        "revoke": "取り消す",
+        "errors": {
+          "unauth": "もう一度サインインしてください。",
+          "forbidden": "できるのはオーナーのみです。",
+          "not_pending": "この招待はすでに回答されています。"
+        }
+      },
+      "inviteSentPending": "招待を送信しました — 相手のキャビネットに表示され、返信を待ちます。"
     },
     "kyb": {
       "title": "事業者認証（KYB）",
@@ -2227,7 +2247,26 @@
         "APPROVED": "承認済み",
         "REJECTED": "却下"
       },
-      "tileCounts": "拠点: {points} · 商品: {offers}"
+      "tileCounts": "拠点: {points} · 商品: {offers}",
+      "invites": {
+        "title": "{company} があなたをチームに招待しています",
+        "role": "提案された役割: {role}",
+        "hint": "承認すると、あなたのスペシャリストカードにその企業の担当者として表示される場合があります。いつでも離脱できます。",
+        "accept": "承認",
+        "decline": "辞退",
+        "errors": {
+          "unauth": "もう一度サインインしてください。",
+          "not_found": "この招待はありません。",
+          "not_pending": "この招待はすでに回答されています。"
+        }
+      },
+      "leave": "このチームを離れる",
+      "leaveConfirm": "{company} を離れますか？ あなたのスペシャリストプロフィール、評価、職歴はそのまま保持されます。",
+      "leaveErrors": {
+        "unauth": "もう一度サインインしてください。",
+        "not_member": "あなたはこのチームに所属していません。",
+        "last_owner": "あなたは唯一のオーナーです — 先に会社を譲渡してください。"
+      }
     },
     "exchanges": {
       "title": "マイ取引所",
@@ -3835,6 +3874,10 @@
         "subject": "{who} がTrientesであなたに返信しました",
         "body": "スペシャリストがあなたのメッセージに回答しました。"
       }
+    },
+    "companyInvite": {
+      "text": "{company} がTrientesのチームにあなたを招待しています。受諾または辞退するにはキャビネットを開いてください",
+      "subject": "{company} からのチーム招待"
     }
   },
   "captcha": {
@@ -4595,7 +4638,14 @@
       "CRYPTO_ADDRESS_ARCHIVED": "ウォレットアドレスをアーカイブ",
       "CRYPTO_OP_RECORDED": "暗号資産取引を記録",
       "CRYPTO_OP_DELETED": "暗号資産取引を削除",
-      "CRYPTO_EXPORTED": "暗号資産台帳をエクスポート"
+      "CRYPTO_EXPORTED": "暗号資産台帳をエクスポート",
+      "MEMBER_INVITED": "チームメイトを招待",
+      "MEMBER_INVITE_REVOKED": "招待を取り消し",
+      "MEMBER_INVITE_ACCEPTED": "招待を承諾",
+      "MEMBER_INVITE_DECLINED": "招待を辞退",
+      "MEMBER_LEFT": "チームメイトがチームを離脱",
+      "MEMBER_ACTS_FOR_COMPANY_ON": "会社を代表して受注可能",
+      "MEMBER_ACTS_FOR_COMPANY_OFF": "会社を代表しての受注を停止"
     }
   },
   "cabinetTasks": {
@@ -6198,7 +6248,8 @@
         "reason_required": "簡単な理由を入力してください。",
         "not_specialist": "それができるのは専門家のみです。"
       }
-    }
+    },
+    "worksFor": "{company} を代表して業務を行う"
   },
   "cabinetSpecialist": {
     "title": "専門家プロフィール",
@@ -6268,6 +6319,10 @@
       "timezone_required": "自分のタイムゾーンを選んでください。これがないと「現在対応可」を判定できません。",
       "hours_empty": "スケジュールで、1日のうち少なくとも一部の時間帯をマークしてください。",
       "unauth": "もう一度サインインしてください。"
+    },
+    "marks": {
+      "title": "あなたのカードには、次の組織の代理として働いていると記載されています:",
+      "hint": "これは会社側が有効にしました。チームのページでチームを離脱すると、このマークは消えます — あなたのプロフィール、評価、職歴はあなたに残ります."
     }
   },
   "proChats": {

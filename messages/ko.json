@@ -1677,7 +1677,11 @@
         "last_owner": "최소 한 명의 소유자가 필요합니다.",
         "not_found": "구성원을 찾을 수 없습니다.",
         "owner_target": "소유자의 접근 권한은 설정할 수 없습니다.",
-        "role_not_found": "해당 역할은 더 이상 존재하지 않습니다."
+        "role_not_found": "해당 역할은 더 이상 존재하지 않습니다.",
+        "too_many_invites": "대기 중인 초대장이 너무 많습니다. 먼저 하나를 취소하세요.",
+        "no_specialist_profile": "이 사람은 아직 전문가 프로필을 켜지 않았습니다.",
+        "not_member": "이 사용자는 팀 구성원이 아닙니다.",
+        "not_pending": "이 초대장은 이미 응답되었습니다."
       },
       "invites": {
         "title": "초대 링크",
@@ -1699,7 +1703,23 @@
         "shareTitle": "Trientes — 팀 초대",
         "shareText": "Trientes의 회사 팀에 초대되었습니다. 링크는 한 번만 작동하며 {date}에 만료됩니다."
       },
-      "subtitleHiring": "초대 링크를 발급하고 취소할 수 있습니다. 팀 자체는 소유자가 관리합니다."
+      "subtitleHiring": "초대 링크를 발급하고 취소할 수 있습니다. 팀 자체는 소유자가 관리합니다.",
+      "specialistProfile": "전문가 프로필",
+      "actsForCompany": "회사 명의로 주문 수락 가능",
+      "actsForCompanyHint": "해당 구성원의 공개 전문가 카드에 귀사의 대리로 일한다는 표시가 나타납니다. 이 설정은 오직 귀하만 켤 수 있습니다.",
+      "actsForCompanyOn": "회사 명의로 주문을 받음",
+      "pending": {
+        "title": "응답 대기 중인 초대",
+        "hint": "수락하기 전에는 누구도 팀에 합류하지 않습니다. 초대장은 멤버십이 아니라 질문입니다.",
+        "row": "{role} · {date}에 만료",
+        "revoke": "철회",
+        "errors": {
+          "unauth": "다시 로그인하세요.",
+          "forbidden": "소유자만 할 수 있습니다.",
+          "not_pending": "이 초대장은 이미 응답되었습니다."
+        }
+      },
+      "inviteSentPending": "초대장이 전송되었습니다 — 상대의 대시보드에 표시되며 응답을 기다립니다."
     },
     "kyb": {
       "title": "사업자 인증 (KYB)",
@@ -2227,7 +2247,26 @@
         "APPROVED": "승인됨",
         "REJECTED": "거부됨"
       },
-      "tileCounts": "지점: {points} · 상품: {offers}"
+      "tileCounts": "지점: {points} · 상품: {offers}",
+      "invites": {
+        "title": "{company}에서 팀에 초대했습니다",
+        "role": "제안된 역할: {role}",
+        "hint": "수락하면 회사가 귀하의 전문가 카드에 자사 소속으로 활동 중임을 표시할 수 있습니다. 언제든지 떠날 수 있습니다.",
+        "accept": "수락",
+        "decline": "거절",
+        "errors": {
+          "unauth": "다시 로그인하세요.",
+          "not_found": "이 초대장은 더 이상 유효하지 않습니다.",
+          "not_pending": "이 초대장은 이미 응답되었습니다."
+        }
+      },
+      "leave": "이 팀에서 나가기",
+      "leaveConfirm": "{company}에서 나가시겠습니까? 귀하의 전문가 프로필, 평점과 작업 이력은 그대로 유지됩니다.",
+      "leaveErrors": {
+        "unauth": "다시 로그인하세요.",
+        "not_member": "이 팀의 구성원이 아닙니다.",
+        "last_owner": "당신은 유일한 소유자입니다 — 먼저 회사를 넘기세요."
+      }
     },
     "exchanges": {
       "title": "내 거래소",
@@ -3835,6 +3874,10 @@
         "subject": "{who}가 Trientes에서 당신에게 답장했습니다",
         "body": "전문가가 당신의 메시지에 답변했습니다."
       }
+    },
+    "companyInvite": {
+      "text": "{company}에서 Trientes의 팀에 합류하도록 초대했습니다. 수락하거나 거절하려면 캐비닛을 여세요.",
+      "subject": "{company}의 팀 초대"
     }
   },
   "captcha": {
@@ -4595,7 +4638,14 @@
       "CRYPTO_ADDRESS_ARCHIVED": "암호화폐 주소가 보관됨",
       "CRYPTO_OP_RECORDED": "암호화폐 거래가 기록됨",
       "CRYPTO_OP_DELETED": "암호화폐 거래가 삭제됨",
-      "CRYPTO_EXPORTED": "암호화폐 원장이 내보내짐"
+      "CRYPTO_EXPORTED": "암호화폐 원장이 내보내짐",
+      "MEMBER_INVITED": "팀원을 초대함",
+      "MEMBER_INVITE_REVOKED": "초대를 취소함",
+      "MEMBER_INVITE_ACCEPTED": "초대를 수락함",
+      "MEMBER_INVITE_DECLINED": "초대를 거절함",
+      "MEMBER_LEFT": "팀원이 팀을 떠남",
+      "MEMBER_ACTS_FOR_COMPANY_ON": "회사 명의로 주문을 받을 수 있음",
+      "MEMBER_ACTS_FOR_COMPANY_OFF": "회사 명의로 더 이상 주문을 받지 않음"
     }
   },
   "cabinetTasks": {
@@ -6198,7 +6248,8 @@
         "reason_required": "간단한 이유를 적어주세요.",
         "not_specialist": "전문가만 할 수 있습니다."
       }
-    }
+    },
+    "worksFor": "{company}를 대신해 작업합니다"
   },
   "cabinetSpecialist": {
     "title": "전문가 프로필",
@@ -6268,6 +6319,10 @@
       "timezone_required": "시간대를 선택하세요: 없으면 「지금 가능」을 계산할 수 없습니다.",
       "hours_empty": "일정에서 하루 중 적어도 한 구간을 표시하세요.",
       "unauth": "다시 로그인하세요."
+    },
+    "marks": {
+      "title": "카드에는 다음을 대신해 작업한다고 표시되어 있습니다:",
+      "hint": "이 설정은 회사가 켰습니다. 해당 페이지에서 팀을 떠나면 이 표시는 사라집니다 — 프로필, 평점, 작업 이력은 그대로 유지됩니다."
     }
   },
   "proChats": {

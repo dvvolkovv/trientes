@@ -4,9 +4,11 @@ import { prisma } from "@/lib/prisma";
 import { InviteMemberForm } from "@/components/business/invite-member-form";
 import { MemberRow } from "@/components/business/member-row";
 import { InviteLinks, type InviteListItem } from "@/components/business/invite-links";
+import { MemberInvites, type PendingInvite } from "@/components/business/member-invites";
 
 export async function MembersSection({
   companyId,
+  locale,
   viewerId,
   canManage,
   canInvite = false,
@@ -16,6 +18,7 @@ export async function MembersSection({
   points = [],
 }: {
   companyId: string;
+  locale: string;
   viewerId: string;
   canManage: boolean;
   /// Кадровик (слайс CH): выпускает и отзывает ссылки, состав команды не трогает.
@@ -31,10 +34,48 @@ export async function MembersSection({
     where: { companyId },
     orderBy: [{ role: "asc" }, { createdAt: "asc" }],
     include: {
-      user: { select: { id: true, username: true, email: true, firstName: true, lastName: true } },
+      user: {
+        select: {
+          id: true,
+          username: true,
+          email: true,
+          firstName: true,
+          lastName: true,
+          // Профиль специалиста члена команды (слайс DD): предприятие его
+          // видит, но не правит — карточка принадлежит человеку.
+          specialistProfile: { select: { enabled: true } },
+        },
+      },
       points: { select: { pointId: true } },
     },
   });
+
+  // Ждущие согласия приглашения по имени входа: это ещё не сотрудники.
+  const pendingInvites: PendingInvite[] = canManage
+    ? (
+        await prisma.companyMemberInvite.findMany({
+          where: {
+            companyId,
+            acceptedAt: null,
+            declinedAt: null,
+            revokedAt: null,
+            expiresAt: { gt: new Date() },
+          },
+          orderBy: { createdAt: "desc" },
+          select: {
+            id: true,
+            role: true,
+            expiresAt: true,
+            user: { select: { username: true, email: true } },
+          },
+        })
+      ).map((i) => ({
+        id: i.id,
+        handle: i.user.username ? `@${i.user.username}` : (i.user.email ?? ""),
+        role: t(`role.${i.role}`),
+        expiresAt: i.expiresAt.toISOString(),
+      }))
+    : [];
 
   // Ссылки видит владелец и кадровик; остальным запрос не нужен вовсе.
   const invites: InviteListItem[] = canSeeInvites || canManage
@@ -64,6 +105,7 @@ export async function MembersSection({
       </p>
 
       {canManage ? <InviteMemberForm companyId={companyId} /> : null}
+      <MemberInvites companyId={companyId} invites={pendingInvites} canManage={canManage} />
       {canSeeInvites || canManage ? (
         <InviteLinks
           companyId={companyId}
@@ -93,6 +135,13 @@ export async function MembersSection({
               teamRoleId={m.roleId}
               points={points}
               memberPointIds={m.points.map((p) => p.pointId)}
+              locale={locale}
+              specialist={
+                m.user.specialistProfile?.enabled && m.user.username
+                  ? { username: m.user.username, enabled: true }
+                  : null
+              }
+              actsForCompany={m.canActForCompany}
             />
           </li>
         ))}
