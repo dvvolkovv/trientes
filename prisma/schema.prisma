@@ -123,47 +123,53 @@ model User {
   coinCardRevisions        CoinCardRevision[]        @relation("CoinCardRevisionAuthor")
   companyDeletionRequests  CompanyDeletionRequest[]  @relation("CompanyDeletionRequester")
   companyDeletionApprovals CompanyDeletionApproval[] @relation("CompanyDeletionVoter")
-  casesApplied             ComplianceCase[]          @relation("CaseApplicant")
-  casesAssigned            ComplianceCase[]          @relation("CaseAssignee")
-  caseEvents               CaseEvent[]               @relation("CaseEventActor")
-  caseTimeEntries          CaseTimeEntry[]           @relation("CaseTimeUser")
-  caseMessages             CaseMessage[]             @relation("CaseMessageAuthor")
-  adminNotifications       AdminNotification[]       @relation("AdminNotificationUser")
-  staffMember              StaffMember?
-  staffGrants              StaffGrant[]
-  staffGrantsMade          StaffGrant[]              @relation("StaffGrantGranter")
-  staffInvitesMade         StaffInvite[]             @relation("StaffInviteCreator")
-  staffInvitesGot          StaffInvite[]             @relation("StaffInviteAcceptor")
-  staffMembersInvited      StaffMember[]             @relation("StaffMemberInviter")
-  staffAccessRevoked       StaffMember[]             @relation("StaffMemberRevoker")
-  mfa                      StaffMfa?
-  mfaDisabled              StaffMfa[]                @relation("StaffMfaDisabler")
-  pointReports             PointReport[]             @relation("PointReporter")
-  casesReviewed            ComplianceCase[]          @relation("CaseReviewer")
-  casesApproved            ComplianceCase[]          @relation("CaseApprover")
-  caseChecks               CaseCheck[]               @relation("CaseCheckUser")
-  caseDocumentVerdicts     CaseDocument[]            @relation("CaseDocumentVerdictUser")
-  productEdits             ProductEdit[]             @relation("ProductEditAuthor")
-  productClaims            ProductClaim[]            @relation("ProductClaimant")
-  productClaimsDecided     ProductClaim[]            @relation("ProductClaimDecider")
-  productRevisions         ProductRevision[]         @relation("ProductRevisionAuthor")
-  productRevisionsDecided  ProductRevision[]         @relation("ProductRevisionDecider")
-  companyRevisions         CompanyRevision[]         @relation("CompanyRevisionAuthor")
-  companyRevisionsDecided  CompanyRevision[]         @relation("CompanyRevisionDecider")
-  companyDocuments         CompanyDocument[]         @relation("CompanyDocumentUploader")
-  productReports           ProductReport[]           @relation("ProductReporter")
-  stockMovements           StockMovement[]           @relation("StockMovementAuthor")
-  companyFollows           CompanyFollow[]           @relation("CompanyFollower")
-  promoSends               PromoSend[]               @relation("PromoSender")
-  promoDeliveries          PromoDelivery[]           @relation("PromoRecipient")
-  promoClicks              PromoClick[]              @relation("PromoClicker")
-  supplyOrders             SupplyOrder[]             @relation("SupplyOrderAuthor")
-  payLinksSet              CompanyPayLink[]          @relation("PayLinkInstaller")
-  payLinkChanges           CompanyPayLinkChange[]    @relation("PayLinkChangeActor")
-  payLinkPending           CompanyPayLinkPending[]   @relation("PayLinkPendingRequester")
-  payLinkCodes             CompanyPayLinkCode[]      @relation("PayLinkCodeUser")
-  cryptoAddresses          CompanyCryptoAddress[]    @relation("CryptoAddressAuthor")
-  cryptoOperations         CompanyCryptoOperation[]  @relation("CryptoOpAuthor")
+
+  /// Профиль специалиста и его переписка (слайс DB).
+  specialistProfile       SpecialistProfile?       @relation("SpecialistProfileUser")
+  specialistThreads       SpecialistThread[]       @relation("SpecialistThreadPro")
+  specialistRequests      SpecialistThread[]       @relation("SpecialistThreadCustomer")
+  specialistMessages      SpecialistMessage[]      @relation("SpecialistMessageAuthor")
+  casesApplied            ComplianceCase[]         @relation("CaseApplicant")
+  casesAssigned           ComplianceCase[]         @relation("CaseAssignee")
+  caseEvents              CaseEvent[]              @relation("CaseEventActor")
+  caseTimeEntries         CaseTimeEntry[]          @relation("CaseTimeUser")
+  caseMessages            CaseMessage[]            @relation("CaseMessageAuthor")
+  adminNotifications      AdminNotification[]      @relation("AdminNotificationUser")
+  staffMember             StaffMember?
+  staffGrants             StaffGrant[]
+  staffGrantsMade         StaffGrant[]             @relation("StaffGrantGranter")
+  staffInvitesMade        StaffInvite[]            @relation("StaffInviteCreator")
+  staffInvitesGot         StaffInvite[]            @relation("StaffInviteAcceptor")
+  staffMembersInvited     StaffMember[]            @relation("StaffMemberInviter")
+  staffAccessRevoked      StaffMember[]            @relation("StaffMemberRevoker")
+  mfa                     StaffMfa?
+  mfaDisabled             StaffMfa[]               @relation("StaffMfaDisabler")
+  pointReports            PointReport[]            @relation("PointReporter")
+  casesReviewed           ComplianceCase[]         @relation("CaseReviewer")
+  casesApproved           ComplianceCase[]         @relation("CaseApprover")
+  caseChecks              CaseCheck[]              @relation("CaseCheckUser")
+  caseDocumentVerdicts    CaseDocument[]           @relation("CaseDocumentVerdictUser")
+  productEdits            ProductEdit[]            @relation("ProductEditAuthor")
+  productClaims           ProductClaim[]           @relation("ProductClaimant")
+  productClaimsDecided    ProductClaim[]           @relation("ProductClaimDecider")
+  productRevisions        ProductRevision[]        @relation("ProductRevisionAuthor")
+  productRevisionsDecided ProductRevision[]        @relation("ProductRevisionDecider")
+  companyRevisions        CompanyRevision[]        @relation("CompanyRevisionAuthor")
+  companyRevisionsDecided CompanyRevision[]        @relation("CompanyRevisionDecider")
+  companyDocuments        CompanyDocument[]        @relation("CompanyDocumentUploader")
+  productReports          ProductReport[]          @relation("ProductReporter")
+  stockMovements          StockMovement[]          @relation("StockMovementAuthor")
+  companyFollows          CompanyFollow[]          @relation("CompanyFollower")
+  promoSends              PromoSend[]              @relation("PromoSender")
+  promoDeliveries         PromoDelivery[]          @relation("PromoRecipient")
+  promoClicks             PromoClick[]             @relation("PromoClicker")
+  supplyOrders            SupplyOrder[]            @relation("SupplyOrderAuthor")
+  payLinksSet             CompanyPayLink[]         @relation("PayLinkInstaller")
+  payLinkChanges          CompanyPayLinkChange[]   @relation("PayLinkChangeActor")
+  payLinkPending          CompanyPayLinkPending[]  @relation("PayLinkPendingRequester")
+  payLinkCodes            CompanyPayLinkCode[]     @relation("PayLinkCodeUser")
+  cryptoAddresses         CompanyCryptoAddress[]   @relation("CryptoAddressAuthor")
+  cryptoOperations        CompanyCryptoOperation[] @relation("CryptoOpAuthor")
 }
 
 model PushSubscription {
@@ -3877,4 +3883,112 @@ model SanctionedCryptoAddress {
 
   @@unique([source, addressKey])
   @@index([addressKey])
+}
+
+/// Профиль специалиста (слайс DB, ТЗ «Карточка специалиста и цикл заказа услуг»).
+///
+/// Второй слой учётной записи: включается по желанию и выключается в любой день.
+/// Выключенный профиль не отдаётся ни картой, ни страницей — и это не удаление:
+/// профессии, зона и график остаются человеку.
+///
+/// На карте стоит **центр зоны выезда, а не дом**: домашнего адреса мы не
+/// спрашиваем вовсе, у булавки человека смысл «отсюда выезжаю».
+model SpecialistProfile {
+  id     String @id @default(cuid())
+  userId String @unique
+  user   User   @relation("SpecialistProfileUser", fields: [userId], references: [id], onDelete: Cascade)
+
+  /// Выключатель самого профиля. Выключен — человека нет ни на карте, ни страницей.
+  enabled Boolean @default(false)
+
+  /// Профессии ключами реестра `src/lib/specialists/skills.ts`. Своей профессии
+  /// словом нет: «сантехник» двадцатью написаниями — каталог, который не найти.
+  skills String[]
+
+  /// Одна строка о себе и рассказ. Прайс — свободная строка («от 45 € · выезд 15 €»):
+  /// это утверждение мастера, и разбирать его на числа незачем, пока нет сметы.
+  headline  String?
+  about     String? @db.Text
+  priceText String?
+
+  /// Центр зоны выезда и её радиус в километрах (1…25).
+  zoneLat   Float?
+  zoneLon   Float?
+  zoneLabel String?
+  radiusKm  Int     @default(5)
+
+  /// Пояс специалиста: без него «свободен сейчас» не считается (правило BN).
+  timezone String?
+
+  /// Неделя × три части суток (утро, день, вечер) — так в согласованном макете.
+  /// Json, а не семь колонок: словарь читается и пишется целиком, искать в нём нечего.
+  availability Json?
+
+  /// Ручной выключатель «свободен / занят». Видимость на карте — три условия
+  /// разом: профиль включён, этот выключатель не снят, час попадает в график.
+  availableNow Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([enabled])
+}
+
+enum SpecialistSide {
+  SPECIALIST
+  CUSTOMER
+}
+
+/// Нитка «человек ↔ специалист» (слайс DB). Своя, а не покупательская: `CustomerThread`
+/// связывает человека с предприятием, а здесь обе стороны — люди, и подменять одно
+/// другим значило бы, что специалист читает чужие покупки.
+model SpecialistThread {
+  id String @id @default(cuid())
+
+  specialistUserId String
+  specialist       User   @relation("SpecialistThreadPro", fields: [specialistUserId], references: [id], onDelete: Cascade)
+
+  customerUserId String
+  customer       User   @relation("SpecialistThreadCustomer", fields: [customerUserId], references: [id], onDelete: Cascade)
+
+  /// Непрочитанное считается **на человека** (как чат команды BP): нитка адресована
+  /// лично, а не смене.
+  specialistReadAt DateTime?
+  customerReadAt   DateTime?
+
+  /// Блокировка — право специалиста; причина внутренняя, заказчик видит только
+  /// «специалист закрыл этот разговор».
+  blockedAt   DateTime?
+  blockReason String?
+
+  createdAt     DateTime @default(now())
+  lastMessageAt DateTime @default(now())
+
+  messages SpecialistMessage[]
+
+  @@unique([specialistUserId, customerUserId])
+  @@index([specialistUserId, lastMessageAt])
+  @@index([customerUserId, lastMessageAt])
+}
+
+model SpecialistMessage {
+  id       String           @id @default(cuid())
+  threadId String
+  thread   SpecialistThread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+
+  side SpecialistSide
+
+  /// Автор снимается `SET NULL`: уборка AU уже упиралась в `RESTRICT` у `AdminAuditLog`.
+  authorUserId String?
+  author       User?   @relation("SpecialistMessageAuthor", fields: [authorUserId], references: [id], onDelete: SetNull)
+
+  body String @db.Text
+
+  /// Отзыв сообщения: текст заменяется словами «сообщение отозвано», строка остаётся
+  /// (журналы проекта неизменяемы — правило BP).
+  deletedAt DateTime?
+
+  createdAt DateTime @default(now())
+
+  @@index([threadId, createdAt])
 }

@@ -2307,7 +2307,8 @@
         "loyalty": "내 등급과 캐시백",
         "admin": "대기열과 케이스",
         "appearance": "각 타일의 테두리 색상",
-        "receipts": "구매 영수증"
+        "receipts": "구매 영수증",
+        "specialist": "이웃에게 당신의 기술을 제공하세요"
       }
     },
     "appearance": {
@@ -3822,6 +3823,16 @@
     },
     "automation": {
       "subject": "{company}: {rule}"
+    },
+    "specialistMessage": {
+      "toSpecialist": {
+        "subject": "{who}가 Trientes에서 당신에게 메시지를 보냈습니다",
+        "body": "이웃이 당신의 작업에 관해 질문이 있습니다."
+      },
+      "toCustomer": {
+        "subject": "{who}가 Trientes에서 당신에게 답장했습니다",
+        "body": "전문가가 당신의 메시지에 답변했습니다."
+      }
     }
   },
   "captcha": {
@@ -6096,5 +6107,208 @@
     "calendar": "캘린더에 추가",
     "calendarSaved": "캘린더 파일이 저장됨",
     "calendarSummary": "열기: {name}"
+  },
+  "specialist": {
+    "metaTitle": "{name} — Trientes의 전문가",
+    "metaDescription": "{name}이 근처의 일을 맡습니다.",
+    "notFoundTitle": "전문가를 찾을 수 없음",
+    "noSkills": "직종이 설정되지 않음",
+    "since": "Trientes에서 {date}부터 활동",
+    "openMap": "지도에 표시",
+    "editMine": "내 전문가 프로필 수정",
+    "aboutHeading": "소개",
+    "whereHeading": "어디서 언제",
+    "zone": "출장 가능 지역",
+    "zoneRadius": "선택한 중심지를 기준으로 {km}km 반경",
+    "zoneWithLabel": "{place}를 기준으로 {km}km 반경",
+    "now": "지금",
+    "noHours": "근무 시간이 아직 설정되지 않았습니다.",
+    "zoneNote": "지도에는 자택 주소가 아니라 출장 가능 지역의 중심이 표시됩니다.",
+    "priceHeading": "가격",
+    "priceNote": "정확한 금액은 작업 시작 전에 현장에서 합의합니다.",
+    "ratingHeading": "평가 및 작업",
+    "ratingSoon": "아직 평가는 없습니다: 서명된 인수인계서 이후에 점수가 부여되며, 플랫폼에서는 아직 의뢰가 열려 있지 않습니다.",
+    "duty": {
+      "free": "지금 가능",
+      "busy": "바쁨",
+      "off_schedule": "근무 시간 외",
+      "unknown": "가용 상태 미설정"
+    },
+    "slot": {
+      "morning": "아침",
+      "day": "주간",
+      "evening": "저녁"
+    },
+    "day": {
+      "mon": "월요일",
+      "tue": "화요일",
+      "wed": "수요일",
+      "thu": "목요일",
+      "fri": "금요일",
+      "sat": "토요일",
+      "sun": "일요일"
+    },
+    "dayShort": {
+      "mon": "월",
+      "tue": "화",
+      "wed": "수",
+      "thu": "목",
+      "fri": "금",
+      "sat": "토",
+      "sun": "일"
+    },
+    "skill": {
+      "plumber": "배관공",
+      "electrician": "전기기사",
+      "handyman": "만능 수리공",
+      "tiler": "타일공",
+      "painter": "도장",
+      "carpenter": "목수",
+      "furniture": "가구 조립",
+      "locksmith": "잠금장치",
+      "appliance": "가전제품 수리",
+      "cleaning": "청소",
+      "moving": "이사 도움",
+      "gardening": "원예",
+      "it": "컴퓨터 지원",
+      "tutor": "과외",
+      "beauty": "미용 서비스",
+      "other": "기타"
+    },
+    "write": {
+      "open": "메시지 작성",
+      "openThread": "대화 열기",
+      "signIn": "작성하려면 로그인",
+      "placeholder": "작업을 설명하세요: 무엇이 문제인지, 어디인지, 그리고 가능한 시간을 적어주세요.",
+      "send": "보내기",
+      "cancel": "취소",
+      "hint": "전문가는 Trientes 캐비닛에서 답장합니다; 귀하의 전화번호는 비공개로 유지됩니다.",
+      "err": {
+        "body_required": "작업에 대해 간단히 적어주세요.",
+        "body_too_long": "메시지가 너무 깁니다.",
+        "daily_limit": "오늘의 메시지 한도에 도달했습니다.",
+        "unanswered_limit": "답장을 받은 뒤에 다시 작성하세요.",
+        "blocked": "전문가가 이 대화를 종료했습니다.",
+        "profile_off": "이 전문가는 현재 요청을 받지 않습니다.",
+        "self_thread": "본인 프로필입니다.",
+        "unauth": "작성하려면 로그인하세요.",
+        "not_found": "전문가를 찾을 수 없습니다.",
+        "reason_required": "간단한 이유를 적어주세요.",
+        "not_specialist": "전문가만 할 수 있습니다."
+      }
+    }
+  },
+  "cabinetSpecialist": {
+    "title": "전문가 프로필",
+    "intro": "계정의 두 번째 레이어: 켜두면, 비어 있는 동안 이웃들이 내비게이터에서 당신을 볼 수 있습니다. 언제든 끄세요 — 업종, 활동 지역과 일정은 그대로 당신의 것입니다.",
+    "save": "저장",
+    "saved": "저장됨",
+    "switch": {
+      "heading": "프로필",
+      "onText": "켜짐: 비어 있고 일정 내에 있을 때 지도에서 이웃들이 당신을 볼 수 있습니다.",
+      "offText": "꺼짐: 지도에 표시되지 않고 요청이 도착하지 않습니다.",
+      "turnOn": "전문가 프로필 켜기",
+      "turnOff": "프로필 끄기",
+      "free": "지금 가능",
+      "busy": "바쁨",
+      "preview": "공개 카드 보기"
+    },
+    "skills": {
+      "heading": "직종",
+      "hint": "{max}개까지 — 실제로 하는 일만 고르세요."
+    },
+    "about": {
+      "heading": "소개",
+      "headline": "한 줄",
+      "headlinePlaceholder": "배관 및 소규모 수리, 당일 방문",
+      "text": "설명",
+      "textPlaceholder": "무엇을 하는지, 어떤 도구를 가져오는지, 어떻게 일하는지.",
+      "price": "가격",
+      "pricePlaceholder": "45 EUR부터, 출장비 15 EUR",
+      "priceHint": "정확한 금액이 아닌 자유 입력란입니다: 최종 금액은 현장에서 합의합니다. 주문과 결제는 아직 열려 있지 않습니다."
+    },
+    "zone": {
+      "heading": "이동 가능 지역",
+      "searchPlaceholder": "거리, 구역 또는 도시",
+      "search": "지도에서 찾기",
+      "here": "내 위치 사용",
+      "statusSearching": "검색 중…",
+      "statusPinned": "핀이 설정되었습니다 — 중심이 다르면 끌어 이동하세요.",
+      "statusNone": "찾은 결과가 없습니다. 거리나 구역으로 검색해 보세요.",
+      "statusEmpty": "아직 핀이 없습니다: 지도를 탭하거나 장소를 검색하세요.",
+      "noMap": "이 브라우저는 지도를 표시할 수 없습니다; 장소를 이름으로 검색하세요.",
+      "radius": "반경",
+      "radiusValue": "{km} km",
+      "label": "이곳의 이름",
+      "labelPlaceholder": "Fleischmarkt, Zizkov 지구",
+      "hint": "지도에는 자택이 아닌 활동 지역의 중심이 표시됩니다: 자택 주소는 전혀 묻지 않습니다."
+    },
+    "hours": {
+      "heading": "일정",
+      "on": "예",
+      "timezone": "시간대",
+      "timezoneEmpty": "미선택",
+      "hint": "정확한 시각 대신 하루를 세 부분으로 나눕니다: 이동이 많은 장인은 15분 단위보다 아침과 저녁을 기준으로 일합니다."
+    },
+    "err": {
+      "too_many_skills": "직종은 최대 다섯 가지입니다: 더 많이 적으면 ‘뭐든지 고친다’로 보이며, 결국 아무것도 아닙니다.",
+      "headline_too_long": "한 줄 소개가 너무 깁니다.",
+      "about_too_long": "설명이 너무 깁니다.",
+      "price_too_long": "가격 문구가 너무 깁니다.",
+      "zone_label_too_long": "장소 이름이 너무 깁니다.",
+      "text_has_link": "링크를 제거하세요: 프로필 텍스트에는 링크를 포함하지 않습니다.",
+      "bad_chars": "일반적이지 않은 문자를 제거하세요.",
+      "zone_invalid": "지도에 핀을 놓으세요: 그 지점이 이동 가능 지역의 중심입니다.",
+      "radius_invalid": "이동 반경은 1–25 km입니다.",
+      "timezone_unknown": "목록에서 시간대를 선택하세요.",
+      "skills_required": "최소 한 가지 업종을 선택하세요.",
+      "zone_required": "지도에 핀을 놓으세요: 이동 가능 구역이 없으면 보여줄 것이 없습니다.",
+      "timezone_required": "시간대를 선택하세요: 없으면 「지금 가능」을 계산할 수 없습니다.",
+      "hours_empty": "일정에서 하루 중 적어도 한 구간을 표시하세요.",
+      "unauth": "다시 로그인하세요."
+    }
+  },
+  "proChats": {
+    "title": "서비스 대화",
+    "none": "아직 대화가 없습니다. 전문가 카드에서 시작됩니다.",
+    "noPreview": "아직 메시지가 없습니다",
+    "hint": "양쪽이 하나의 목록을 공유합니다: 역할은 대화에서 결정됩니다.",
+    "back": "대화",
+    "openCard": "전문가 카드 열기",
+    "empty": "이 대화에는 아직 메시지가 없습니다.",
+    "you": "나",
+    "withdrawn": "메시지가 회수됨",
+    "placeholder": "메시지 작성",
+    "send": "보내기",
+    "readOnly": "이 대화는 전문가가 닫았습니다.",
+    "block": "이 대화 닫기",
+    "blockConfirm": "닫기",
+    "blockReasonPlaceholder": "사유(본인 기록용)",
+    "cancel": "취소",
+    "unblock": "대화 다시 열기",
+    "blockedByYou": "당신이 이 대화를 닫았습니다: {reason}",
+    "blockedForYou": "전문가가 이 대화를 닫았습니다.",
+    "blockedMark": "닫힘",
+    "role": {
+      "SPECIALIST": "여기서는 당신이 전문가입니다",
+      "CUSTOMER": "여기서는 당신이 고객입니다"
+    },
+    "sideName": {
+      "SPECIALIST": "전문가",
+      "CUSTOMER": "고객"
+    },
+    "err": {
+      "body_required": "몇 마디 적어 주세요.",
+      "body_too_long": "메시지가 너무 깁니다.",
+      "daily_limit": "오늘의 메시지 한도에 도달했습니다.",
+      "unanswered_limit": "다시 쓰기 전에 답장을 기다려 주세요.",
+      "blocked": "이 대화는 닫혔습니다.",
+      "profile_off": "이 전문가는 현재 요청을 받지 않습니다.",
+      "self_thread": "이것은 본인 프로필입니다.",
+      "unauth": "다시 로그인하세요.",
+      "not_found": "대화를 찾을 수 없습니다.",
+      "reason_required": "간단한 사유를 적어 주세요(최소 세 글자).",
+      "not_specialist": "그건 전문가만 할 수 있습니다."
+    }
   }
 }

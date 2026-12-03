@@ -41,7 +41,8 @@ export type CabinetCounter =
   | "messages"
   | "subscriptions"
   | "alerts"
-  | "receipts";
+  | "receipts"
+  | "proChats";
 
 export const CABINET_TILES: CabinetTileDef[] = [
   {
@@ -57,6 +58,23 @@ export const CABINET_TILES: CabinetTileDef[] = [
     icon: "🧭",
     labelKey: "cabinetInterests.title",
     hintKey: "cabinet.hub.hint.interests",
+  },
+  // Профиль специалиста (слайс DB) — второй слой учётной записи: включается по
+  // желанию. Стоит рядом с интересами: это тоже «про меня», а не предмет, который
+  // ведут.
+  {
+    key: "specialist",
+    path: "specialist",
+    icon: "🧰",
+    labelKey: "cabinetSpecialist.title",
+    hintKey: "cabinet.hub.hint.specialist",
+  },
+  {
+    key: "proChats",
+    path: "pro-chats",
+    icon: "🛠",
+    labelKey: "proChats.title",
+    counter: "proChats",
   },
   { key: "cases", path: "cases", icon: "📨", labelKey: "cabinet.cases.title", counter: "cases" },
   {
@@ -156,5 +174,6 @@ export const CABINET_HASH_ALIASES: Record<string, string> = {
   loyalty: "loyalty",
   subscriptions: "subscriptions",
   interests: "interests",
+  specialist: "specialist",
   mfa: "profile#security",
 };

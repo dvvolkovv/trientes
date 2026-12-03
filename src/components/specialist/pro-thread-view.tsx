@@ -1,0 +1,199 @@
+"use client";
+
+import { useEffect, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { useFormatter, useTranslations } from "next-intl";
+import {
+  blockProThread,
+  markProThreadRead,
+  replyInProThread,
+  unblockProThread,
+} from "@/app/actions/specialist-messages";
+import { PRO_BODY_CHARS, type ProSide } from "@/lib/specialists/messages";
+import { CARD_ACTION, CARD_ACTION_PRIMARY } from "@/lib/company-card-ui";
+
+export type ProMessageRow = {
+  id: string;
+  side: ProSide;
+  body: string;
+  deleted: boolean;
+  createdAt: string;
+  mine: boolean;
+};
+
+/** Раз в 15 секунд и только пока вкладка видна — вебсокетов в проекте нет (BP). */
+const POLL_MS = 15_000;
+
+/**
+ * Разговор «человек ↔ специалист» (слайс DB). Один компонент на обе стороны:
+ * правила разные, а вид разговора один, и вторая копия разошлась бы с первой
+ * (дословно решение BQ).
+ */
+export function ProThreadView({
+  threadId,
+  side,
+  blocked,
+  blockReason,
+  rows,
+}: {
+  threadId: string;
+  side: ProSide;
+  blocked: boolean;
+  /** Причина видна только специалисту: он её и написал (решение BQ). */
+  blockReason: string | null;
+  rows: ProMessageRow[];
+}) {
+  const t = useTranslations("proChats");
+  const format = useFormatter();
+  const router = useRouter();
+  const [body, setBody] = useState("");
+  const [reason, setReason] = useState("");
+  const [askBlock, setAskBlock] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const [pending, start] = useTransition();
+
+  // Открыл разговор — прочёл (правило BP: непрочитанное считается на человека).
+  useEffect(() => {
+    void markProThreadRead(threadId);
+  }, [threadId]);
+
+  // Свежие сообщения приносит обновление самой страницы: своей выборки у ответа
+  // нет, страница лёгкая, а второй путь к тем же строкам разошёлся бы с первым.
+  useEffect(() => {
+    const tick = () => {
+      if (document.visibilityState === "visible") router.refresh();
+    };
+    const id = window.setInterval(tick, POLL_MS);
+    return () => window.clearInterval(id);
+  }, [router]);
+
+  function send() {
+    start(async () => {
+      const res = await replyInProThread(threadId, body);
+      if (res.ok) {
+        setBody("");
+        setErr(null);
+        router.refresh();
+      } else {
+        setErr(t(`err.${res.reason}`));
+      }
+    });
+  }
+
+  function block() {
+    start(async () => {
+      const res = await blockProThread(threadId, reason);
+      if (res.ok) {
+        setAskBlock(false);
+        setReason("");
+        setErr(null);
+        router.refresh();
+      } else {
+        setErr(t(`err.${res.reason}`));
+      }
+    });
+  }
+
+  function unblock() {
+    start(async () => {
+      const res = await unblockProThread(threadId);
+      if (res.ok) {
+        setErr(null);
+        router.refresh();
+      } else {
+        setErr(t(`err.${res.reason}`));
+      }
+    });
+  }
+
+  const canPost = side === "SPECIALIST" || !blocked;
+
+  return (
+    <div className="space-y-3">
+      <div className="space-y-2">
+        {rows.length === 0 && <p className="text-[13px] text-muted">{t("empty")}</p>}
+        {rows.map((row) => (
+          <div
+            key={row.id}
+            className={`rounded-[16px] border px-3 py-2 ${
+              row.mine ? "border-accent/40 bg-accent/5" : "border-hairline bg-card-alt"
+            }`}
+          >
+            <div className="mb-1 flex items-center justify-between gap-2 text-[11px] uppercase tracking-wider text-muted">
+              <span>{row.mine ? t("you") : t(`sideName.${row.side}`)}</span>
+              <span className="num">
+                {format.dateTime(new Date(row.createdAt), { dateStyle: "short", timeStyle: "short" })}
+              </span>
+            </div>
+            <p className="whitespace-pre-line text-[14px] leading-relaxed">
+              {row.deleted ? <span className="text-muted">{t("withdrawn")}</span> : row.body}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      {blocked && (
+        <p className="rounded-[14px] border border-down/40 bg-down/10 px-4 py-3 text-[13px] font-semibold text-down">
+          {side === "SPECIALIST" ? t("blockedByYou", { reason: blockReason ?? "" }) : t("blockedForYou")}
+        </p>
+      )}
+
+      {canPost ? (
+        <div className="space-y-2">
+          <textarea
+            value={body}
+            rows={4}
+            maxLength={PRO_BODY_CHARS}
+            onChange={(e) => {
+              setBody(e.target.value);
+              setErr(null);
+            }}
+            placeholder={t("placeholder")}
+            className="w-full rounded-[14px] border border-hairline bg-bg-tint px-3 py-2 text-base"
+          />
+          <button type="button" disabled={pending} onClick={send} className={CARD_ACTION_PRIMARY}>
+            {t("send")}
+          </button>
+        </div>
+      ) : (
+        // Строки «только чтение» тут нет: плашка выше уже сказала, что разговор
+        // закрыт, и второе предложение о том же читается как сбой (та же
+        // болезнь, что «Сообщения клиентов» против «Сообщения покупателей» в BQ).
+        null
+      )}
+
+      {err && <p className="text-[12.5px] font-semibold text-down">{err}</p>}
+
+      {side === "SPECIALIST" && (
+        <div className="space-y-2">
+          {blocked ? (
+            <button type="button" disabled={pending} onClick={unblock} className={CARD_ACTION}>
+              {t("unblock")}
+            </button>
+          ) : askBlock ? (
+            <div className="space-y-2">
+              <input
+                value={reason}
+                onChange={(e) => setReason(e.target.value)}
+                placeholder={t("blockReasonPlaceholder")}
+                className="h-12 w-full rounded-[14px] border border-hairline bg-bg-tint px-3 text-base"
+              />
+              <div className="grid gap-2 sm:grid-cols-2">
+                <button type="button" disabled={pending} onClick={block} className={CARD_ACTION}>
+                  {t("blockConfirm")}
+                </button>
+                <button type="button" disabled={pending} onClick={() => setAskBlock(false)} className={CARD_ACTION}>
+                  {t("cancel")}
+                </button>
+              </div>
+            </div>
+          ) : (
+            <button type="button" onClick={() => setAskBlock(true)} className={CARD_ACTION}>
+              {t("block")}
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

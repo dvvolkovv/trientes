@@ -2307,7 +2307,8 @@
         "loyalty": "您的等级和返现",
         "admin": "队列和案件",
         "appearance": "每个卡片的描边颜色",
-        "receipts": "您的购买收据"
+        "receipts": "您的购买收据",
+        "specialist": "向邻居提供你的技能"
       }
     },
     "appearance": {
@@ -3822,6 +3823,16 @@
     },
     "automation": {
       "subject": "{company}：{rule}"
+    },
+    "specialistMessage": {
+      "toSpecialist": {
+        "subject": "{who} 在 Trientes 给你发来消息",
+        "body": "一位邻居对你的工作有个问题。"
+      },
+      "toCustomer": {
+        "subject": "{who} 在 Trientes 回复了你",
+        "body": "该专业人士已回复你的消息。"
+      }
     }
   },
   "captcha": {
@@ -6096,5 +6107,208 @@
     "calendar": "添加到日历",
     "calendarSaved": "已保存日历文件",
     "calendarSummary": "开启：{name}"
+  },
+  "specialist": {
+    "metaTitle": "{name} — Trientes 上的专业人士",
+    "metaDescription": "{name} 接受附近的工作",
+    "notFoundTitle": "未找到专业人士",
+    "noSkills": "未设置工种",
+    "since": "自 {date} 起加入 Trientes",
+    "openMap": "在地图上显示",
+    "editMine": "编辑我的专业人士资料",
+    "aboutHeading": "关于",
+    "whereHeading": "地点与时间",
+    "zone": "服务范围",
+    "zoneRadius": "以所选中心为圆心的 {km} 公里范围",
+    "zoneWithLabel": "以 {place} 为中心的 {km} 公里范围",
+    "now": "此刻",
+    "noHours": "尚未设置工作时间。",
+    "zoneNote": "地图显示的是出行区域的中心位置，而非家庭住址。",
+    "priceHeading": "价格",
+    "priceNote": "具体金额在开工前于现场协商确定。",
+    "ratingHeading": "评分与订单",
+    "ratingSoon": "尚无评分：签署交接单后才会给出评分，且平台上的订单尚未开放。",
+    "duty": {
+      "free": "现在可用",
+      "busy": "忙碌",
+      "off_schedule": "非工作时间",
+      "unknown": "可用性未设置"
+    },
+    "slot": {
+      "morning": "上午",
+      "day": "白天",
+      "evening": "晚上"
+    },
+    "day": {
+      "mon": "星期一",
+      "tue": "星期二",
+      "wed": "星期三",
+      "thu": "星期四",
+      "fri": "星期五",
+      "sat": "星期六",
+      "sun": "星期日"
+    },
+    "dayShort": {
+      "mon": "周一",
+      "tue": "周二",
+      "wed": "周三",
+      "thu": "周四",
+      "fri": "周五",
+      "sat": "周六",
+      "sun": "周日"
+    },
+    "skill": {
+      "plumber": "水管工",
+      "electrician": "电工",
+      "handyman": "家居维修",
+      "tiler": "贴砖工",
+      "painter": "油漆工",
+      "carpenter": "木工",
+      "furniture": "家具组装",
+      "locksmith": "锁具",
+      "appliance": "家电维修",
+      "cleaning": "清洁",
+      "moving": "搬家协助",
+      "gardening": "园艺",
+      "it": "电脑帮助",
+      "tutor": "家教",
+      "beauty": "美容服务",
+      "other": "其他"
+    },
+    "write": {
+      "open": "写消息",
+      "openThread": "打开会话",
+      "signIn": "登录后可写",
+      "placeholder": "描述任务：哪里出问题、位置、以及你合适的时间。",
+      "send": "发送",
+      "cancel": "取消",
+      "hint": "技师会在 Trientes 控制台回复；你的手机号将保持私密。",
+      "err": {
+        "body_required": "简单描述一下这项工作。",
+        "body_too_long": "消息太长。",
+        "daily_limit": "你已达到今日消息上限。",
+        "unanswered_limit": "在收到回复前请勿再次发送。",
+        "blocked": "该技师已关闭此会话。",
+        "profile_off": "该技师暂不接单。",
+        "self_thread": "这是你自己的资料。",
+        "unauth": "登录后再写。",
+        "not_found": "未找到该技师。",
+        "reason_required": "请给出简短原因。",
+        "not_specialist": "只有该技师才能执行此操作。"
+      }
+    }
+  },
+  "cabinetSpecialist": {
+    "title": "技师资料",
+    "intro": "你账户的第二层：开启后，当你空闲时邻居会在导航地图上看到你。随时可关闭——你的工种、服务范围和日程仍归你掌控。",
+    "save": "保存",
+    "saved": "已保存",
+    "switch": {
+      "heading": "资料",
+      "onText": "已开启：当你空闲且在日程时间内，邻居会在地图上看到你。",
+      "offText": "已关闭：你不会出现在地图上，也不会收到请求。",
+      "turnOn": "开启技师资料",
+      "turnOff": "关闭资料",
+      "free": "现在可用",
+      "busy": "忙碌",
+      "preview": "查看你的公开名片"
+    },
+    "skills": {
+      "heading": "工种",
+      "hint": "最多 {max} — 只选你真正从事的。"
+    },
+    "about": {
+      "heading": "关于你",
+      "headline": "一行简介",
+      "headlinePlaceholder": "管道维修和小修小补，当天上门",
+      "text": "描述",
+      "textPlaceholder": "你做什么、带哪些工具、如何工作。",
+      "price": "价格",
+      "pricePlaceholder": "起价45欧元，上门费15欧元",
+      "priceHint": "自由填写，而非固定数字：确切金额在现场商定。下单与支付功能尚未开启。"
+    },
+    "zone": {
+      "heading": "服务范围",
+      "searchPlaceholder": "街道、区或城市",
+      "search": "在地图上查找",
+      "here": "使用我的位置",
+      "statusSearching": "正在搜索…",
+      "statusPinned": "已放置图钉—若中心不在此，请拖动。",
+      "statusNone": "未找到结果。试试输入街道或城区。",
+      "statusEmpty": "尚未放置图钉：点按地图或搜索地点。",
+      "noMap": "此浏览器无法绘制地图；请按名称搜索地点。",
+      "radius": "半径",
+      "radiusValue": "{km} 公里",
+      "label": "给此处起个名称",
+      "labelPlaceholder": "Fleischmarkt, Zizkov 区",
+      "hint": "地图显示的是服务范围的中心，而非你的住址：我们完全不要求提供家庭住址。"
+    },
+    "hours": {
+      "heading": "时间表",
+      "on": "是",
+      "timezone": "时区",
+      "timezoneEmpty": "未选择",
+      "hint": "用一天的三个时段替代精确时刻：跑外的师傅安排的是早晚时段，而不是按刻分的时间。"
+    },
+    "err": {
+      "too_many_skills": "最多选择五个工种：再多就像“我什么都修”，也就等于什么都不专。",
+      "headline_too_long": "一句话简介过长。",
+      "about_too_long": "描述过长。",
+      "price_too_long": "价格一栏过长。",
+      "zone_label_too_long": "地点名称过长。",
+      "text_has_link": "请移除链接：个人资料文本不含链接。",
+      "bad_chars": "请移除异常字符。",
+      "zone_invalid": "请在地图上放置图钉：那将作为你的服务范围中心。",
+      "radius_invalid": "出行半径为1到25公里。",
+      "timezone_unknown": "请从列表中选择时区。",
+      "skills_required": "请至少选择一个工种。",
+      "zone_required": "请在地图上放置图钉：没有服务范围就无从展示。",
+      "timezone_required": "请选择你的时区：没有它就无法计算“现在可用”。",
+      "hours_empty": "请在时间表中至少勾选一个时段。",
+      "unauth": "请重新登录。"
+    }
+  },
+  "proChats": {
+    "title": "服务会话",
+    "none": "尚无会话。可从专家卡片发起。",
+    "noPreview": "暂无消息",
+    "hint": "双方共用一份列表：角色由会话本身决定。",
+    "back": "会话",
+    "openCard": "打开专家名片",
+    "empty": "此会话尚无消息。",
+    "you": "你",
+    "withdrawn": "消息已撤回",
+    "placeholder": "写一条消息",
+    "send": "发送",
+    "readOnly": "此会话已被专家关闭。",
+    "block": "关闭此会话",
+    "blockConfirm": "关闭",
+    "blockReasonPlaceholder": "原因，供你记录",
+    "cancel": "取消",
+    "unblock": "重新打开会话",
+    "blockedByYou": "你已关闭此会话: {reason}",
+    "blockedForYou": "专家已关闭此会话。",
+    "blockedMark": "已关闭",
+    "role": {
+      "SPECIALIST": "你在这里是专家",
+      "CUSTOMER": "你在这里是客户"
+    },
+    "sideName": {
+      "SPECIALIST": "专家",
+      "CUSTOMER": "客户"
+    },
+    "err": {
+      "body_required": "写几句话。",
+      "body_too_long": "消息太长。",
+      "daily_limit": "你已达到今日消息上限。",
+      "unanswered_limit": "请等待回复后再发言。",
+      "blocked": "此会话已关闭。",
+      "profile_off": "该专家目前不接受请求。",
+      "self_thread": "这是你的个人资料。",
+      "unauth": "请重新登录。",
+      "not_found": "未找到会话。",
+      "reason_required": "请给出简短原因（至少三个字符）。",
+      "not_specialist": "只有专家可以执行此操作。"
+    }
   }
 }

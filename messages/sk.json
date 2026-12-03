@@ -2307,7 +2307,8 @@
         "loyalty": "Vaša úroveň a cashback",
         "admin": "Fronty a prípady",
         "appearance": "Farba obrysu každej dlaždice",
-        "receipts": "Účtenky z vašich nákupov"
+        "receipts": "Účtenky z vašich nákupov",
+        "specialist": "Ponúknite svoje zručnosti susedom"
       }
     },
     "appearance": {
@@ -3822,6 +3823,16 @@
     },
     "automation": {
       "subject": "{company}: {rule}"
+    },
+    "specialistMessage": {
+      "toSpecialist": {
+        "subject": "{who} vám napísal(a) na Trientes",
+        "body": "Sused má otázku k vašej práci."
+      },
+      "toCustomer": {
+        "subject": "{who} vám odpovedal(a) na Trientes",
+        "body": "Špecialista odpovedal na vašu správu."
+      }
     }
   },
   "captcha": {
@@ -6096,5 +6107,208 @@
     "calendar": "Pridať do kalendára",
     "calendarSaved": "Súbor kalendára uložený",
     "calendarSummary": "Otvorené: {name}"
+  },
+  "specialist": {
+    "metaTitle": "{name} — špecialista na Trientes",
+    "metaDescription": "{name} prijíma zákazky v okolí.",
+    "notFoundTitle": "Špecialista sa nenašiel",
+    "noSkills": "Remeslo nie je nastavené",
+    "since": "Na Trientes od {date}",
+    "openMap": "Zobraziť na mape",
+    "editMine": "Upraviť môj profil špecialistu",
+    "aboutHeading": "O mne",
+    "whereHeading": "Kde a kedy",
+    "zone": "Oblasť dochádzania",
+    "zoneRadius": "{km} km okolo zvoleného stredu",
+    "zoneWithLabel": "{km} km okolo {place}",
+    "now": "Práve teraz",
+    "noHours": "Pracovné hodiny zatiaľ nie sú nastavené.",
+    "zoneNote": "Mapa zobrazuje stred oblasti dochádzania, nie domácu adresu.",
+    "priceHeading": "Cena",
+    "priceNote": "Presná suma sa dohodne na mieste pred začiatkom prác.",
+    "ratingHeading": "Hodnotenie a zákazky",
+    "ratingSoon": "Zatiaľ žiadne hodnotenie: skóre sa pridelí po podpísaní odovzdávacieho protokolu a objednávky ešte nie sú na platforme otvorené.",
+    "duty": {
+      "free": "K dispozícii teraz",
+      "busy": "Zaneprázdnený",
+      "off_schedule": "Mimo pracovných hodín",
+      "unknown": "Dostupnosť nie je nastavená"
+    },
+    "slot": {
+      "morning": "Ráno",
+      "day": "Cez deň",
+      "evening": "Večer"
+    },
+    "day": {
+      "mon": "Pondelok",
+      "tue": "Utorok",
+      "wed": "Streda",
+      "thu": "Štvrtok",
+      "fri": "Piatok",
+      "sat": "Sobota",
+      "sun": "Nedeľa"
+    },
+    "dayShort": {
+      "mon": "Po",
+      "tue": "Ut",
+      "wed": "St",
+      "thu": "Št",
+      "fri": "Pi",
+      "sat": "So",
+      "sun": "Ne"
+    },
+    "skill": {
+      "plumber": "Inštalatér",
+      "electrician": "Elektrikár",
+      "handyman": "Domáci majster",
+      "tiler": "Obkladač",
+      "painter": "Maliar",
+      "carpenter": "Stolár",
+      "furniture": "Montáž nábytku",
+      "locksmith": "Zámky",
+      "appliance": "Oprava spotrebičov",
+      "cleaning": "Upratovanie",
+      "moving": "Pomoc pri sťahovaní",
+      "gardening": "Záhradnícke práce",
+      "it": "Pomoc s počítačom",
+      "tutor": "Doučovanie",
+      "beauty": "Kozmetické služby",
+      "other": "Niečo iné"
+    },
+    "write": {
+      "open": "Napísať správu",
+      "openThread": "Otvoriť konverzáciu",
+      "signIn": "Prihláste sa na písanie",
+      "placeholder": "Opíšte prácu: čo je zle, kde a kedy vám to vyhovuje.",
+      "send": "Odoslať",
+      "cancel": "Zrušiť",
+      "hint": "Špecialista odpovie v profile Trientes; vaše telefónne číslo zostane súkromné.",
+      "err": {
+        "body_required": "Napíšte pár slov o práci.",
+        "body_too_long": "Správa je príliš dlhá.",
+        "daily_limit": "Dosiahli ste dnešný limit správ.",
+        "unanswered_limit": "Pred ďalším písaním počkajte na odpoveď.",
+        "blocked": "Špecialista uzavrel túto konverzáciu.",
+        "profile_off": "Tento špecialista teraz neprijíma žiadosti.",
+        "self_thread": "Toto je váš vlastný profil.",
+        "unauth": "Prihláste sa, aby ste mohli písať.",
+        "not_found": "Špecialista sa nenašiel.",
+        "reason_required": "Uveďte krátky dôvod.",
+        "not_specialist": "To môže urobiť iba špecialista."
+      }
+    }
+  },
+  "cabinetSpecialist": {
+    "title": "Profil špecialistu",
+    "intro": "Druhá vrstva vášho účtu: zapnite ju a susedia vás uvidia v navigátore, keď máte voľno. Vypnite ju kedykoľvek — vaše práce, oblasť a rozvrh zostávajú vaše.",
+    "save": "Uložiť",
+    "saved": "Uložené",
+    "switch": {
+      "heading": "Profil",
+      "onText": "Zapnuté: kým ste voľní a v rámci svojho rozvrhu, susedia vás vidia na mape.",
+      "offText": "Vypnuté: na mape nie ste a žiadosti vás nezastihnú.",
+      "turnOn": "Zapnúť profil špecialistu",
+      "turnOff": "Vypnúť profil",
+      "free": "K dispozícii teraz",
+      "busy": "Zaneprázdnený",
+      "preview": "Zobraziť verejnú kartu"
+    },
+    "skills": {
+      "heading": "Remeslá",
+      "hint": "Až {max} — vyberte to, čo naozaj robíte."
+    },
+    "about": {
+      "heading": "O vás",
+      "headline": "Jeden riadok",
+      "headlinePlaceholder": "Vodoinštalácie a drobné opravy, návštevy v ten istý deň",
+      "text": "Popis",
+      "textPlaceholder": "Čo robíte, aké náradie nosíte, ako pracujete.",
+      "price": "Cena",
+      "pricePlaceholder": "od 45 EUR, výjazd 15 EUR",
+      "priceHint": "Voľný riadok, nie číslo: presná suma sa dohodne na mieste. Objednávky a platba zatiaľ nie sú otvorené."
+    },
+    "zone": {
+      "heading": "Oblasť pôsobenia",
+      "searchPlaceholder": "Ulica, štvrť alebo mesto",
+      "search": "Nájsť na mape",
+      "here": "Použiť moju polohu",
+      "statusSearching": "Vyhľadávanie…",
+      "statusPinned": "Značka je nastavená — potiahnite ju, ak je stred inde.",
+      "statusNone": "Nič sa nenašlo. Skúste ulicu alebo štvrť.",
+      "statusEmpty": "Značka zatiaľ nie je: ťuknite na mapu alebo vyhľadajte miesto.",
+      "noMap": "Tento prehliadač nedokáže zobraziť mapu; vyhľadajte miesto podľa názvu.",
+      "radius": "Polomer",
+      "radiusValue": "{km} km",
+      "label": "Ako nazvať toto miesto",
+      "labelPlaceholder": "Fleischmarkt, štvrť Žižkov",
+      "hint": "Mapa zobrazuje stred oblasti, nie váš domov: domácu adresu vôbec nevyžadujeme."
+    },
+    "hours": {
+      "heading": "Rozvrh",
+      "on": "áno",
+      "timezone": "Časové pásmo",
+      "timezoneEmpty": "Nezvolené",
+      "hint": "Tri časti dňa namiesto presných hodín: majster na cestách rieši rána a večery, nie štvrťhodiny."
+    },
+    "err": {
+      "too_many_skills": "Najviac päť remesiel: viac znie ako „opravím všetko“, teda nič.",
+      "headline_too_long": "Jednoriadkový nadpis je príliš dlhý.",
+      "about_too_long": "Popis je príliš dlhý.",
+      "price_too_long": "Riadok s cenou je príliš dlhý.",
+      "zone_label_too_long": "Názov miesta je príliš dlhý.",
+      "text_has_link": "Odstráňte odkaz: text profilu nemá obsahovať odkazy.",
+      "bad_chars": "Odstráňte neobvyklé znaky.",
+      "zone_invalid": "Umiestnite špendlík na mapu: to je stred vašej oblasti výjazdu.",
+      "radius_invalid": "Polomer výjazdu je 1 až 25 km.",
+      "timezone_unknown": "Vyberte časové pásmo zo zoznamu.",
+      "skills_required": "Vyberte aspoň jedno remeslo.",
+      "zone_required": "Umiestnite špendlík na mapu: bez oblasti výjazdu nie je čo zobraziť.",
+      "timezone_required": "Vyberte svoje časové pásmo: bez neho nemožno určiť „dostupný teraz“.",
+      "hours_empty": "V rozvrhu označte aspoň jednu časť dňa.",
+      "unauth": "Prihláste sa znova."
+    }
+  },
+  "proChats": {
+    "title": "Servisné konverzácie",
+    "none": "Zatiaľ žiadne konverzácie. Začínajú sa z karty špecialistu.",
+    "noPreview": "Zatiaľ žiadne správy",
+    "hint": "Jeden zoznam pre obe strany: strana sa berie zo samotnej konverzácie.",
+    "back": "Konverzácie",
+    "openCard": "Otvoriť kartu špecialistu",
+    "empty": "V tejto konverzácii zatiaľ nie sú žiadne správy.",
+    "you": "Vy",
+    "withdrawn": "Správa stiahnutá",
+    "placeholder": "Napísať správu",
+    "send": "Odoslať",
+    "readOnly": "Túto konverzáciu uzavrel špecialista.",
+    "block": "Uzavrieť túto konverzáciu",
+    "blockConfirm": "Uzavrieť ju",
+    "blockReasonPlaceholder": "Dôvod, pre vašu evidenciu",
+    "cancel": "Zrušiť",
+    "unblock": "Znova otvoriť konverzáciu",
+    "blockedByYou": "Túto konverzáciu ste zatvorili: {reason}",
+    "blockedForYou": "Špecialista túto konverzáciu zatvoril.",
+    "blockedMark": "zatvorené",
+    "role": {
+      "SPECIALIST": "Tu ste špecialista",
+      "CUSTOMER": "Tu ste zákazník"
+    },
+    "sideName": {
+      "SPECIALIST": "Špecialista",
+      "CUSTOMER": "Zákazník"
+    },
+    "err": {
+      "body_required": "Napíšte pár slov.",
+      "body_too_long": "Správa je príliš dlhá.",
+      "daily_limit": "Dosiahli ste dnešný limit správ.",
+      "unanswered_limit": "Pred ďalšou správou počkajte na odpoveď.",
+      "blocked": "Táto konverzácia je zatvorená.",
+      "profile_off": "Tento špecialista teraz neprijíma žiadosti.",
+      "self_thread": "Toto je váš vlastný profil.",
+      "unauth": "Prihláste sa znova.",
+      "not_found": "Konverzácia sa nenašla.",
+      "reason_required": "Uveďte krátky dôvod (aspoň tri znaky).",
+      "not_specialist": "To môže urobiť iba špecialista."
+    }
   }
 }

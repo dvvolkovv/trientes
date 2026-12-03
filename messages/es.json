@@ -2307,7 +2307,8 @@
         "loyalty": "Tu nivel y cashback",
         "admin": "Colas y casos",
         "appearance": "Color de contorno de cada tarjeta",
-        "receipts": "Recibos de tus compras"
+        "receipts": "Recibos de tus compras",
+        "specialist": "Ofrece tus habilidades a los vecinos"
       }
     },
     "appearance": {
@@ -3822,6 +3823,16 @@
     },
     "automation": {
       "subject": "{company}: {rule}"
+    },
+    "specialistMessage": {
+      "toSpecialist": {
+        "subject": "{who} te escribió en Trientes",
+        "body": "Un vecino tiene una pregunta sobre tu trabajo"
+      },
+      "toCustomer": {
+        "subject": "{who} te respondió en Trientes",
+        "body": "El especialista respondió a tu mensaje"
+      }
     }
   },
   "captcha": {
@@ -6096,5 +6107,208 @@
     "calendar": "Añadir al calendario",
     "calendarSaved": "Archivo de calendario guardado",
     "calendarSummary": "Apertura: {name}"
+  },
+  "specialist": {
+    "metaTitle": "{name} — especialista en Trientes",
+    "metaDescription": "{name} acepta trabajos cerca",
+    "notFoundTitle": "Especialista no encontrado",
+    "noSkills": "Oficio no establecido",
+    "since": "En Trientes desde {date}",
+    "openMap": "Mostrar en el mapa",
+    "editMine": "Editar mi perfil de especialista",
+    "aboutHeading": "Acerca de",
+    "whereHeading": "Dónde y cuándo",
+    "zone": "Zona de desplazamiento",
+    "zoneRadius": "{km} km alrededor del centro elegido",
+    "zoneWithLabel": "{km} km alrededor de {place}",
+    "now": "Ahora mismo",
+    "noHours": "Aún no se han establecido horarios de trabajo.",
+    "zoneNote": "El mapa muestra el centro de la zona de desplazamiento, no una dirección del domicilio.",
+    "priceHeading": "Precio",
+    "priceNote": "El importe exacto se acuerda en el lugar antes de iniciar el trabajo.",
+    "ratingHeading": "Valoración y trabajos",
+    "ratingSoon": "Aún no hay valoración: la puntuación se otorga tras un acta de entrega firmada, y aún no hay pedidos abiertos en la plataforma.",
+    "duty": {
+      "free": "Disponible ahora",
+      "busy": "Ocupado",
+      "off_schedule": "Fuera del horario laboral",
+      "unknown": "Disponibilidad no establecida"
+    },
+    "slot": {
+      "morning": "Mañana",
+      "day": "Día",
+      "evening": "Tarde"
+    },
+    "day": {
+      "mon": "Lunes",
+      "tue": "Martes",
+      "wed": "Miércoles",
+      "thu": "Jueves",
+      "fri": "Viernes",
+      "sat": "Sábado",
+      "sun": "Domingo"
+    },
+    "dayShort": {
+      "mon": "Lun",
+      "tue": "Mar",
+      "wed": "Mié",
+      "thu": "Jue",
+      "fri": "Vie",
+      "sat": "Sáb",
+      "sun": "Dom"
+    },
+    "skill": {
+      "plumber": "Fontanero",
+      "electrician": "Electricista",
+      "handyman": "Manitas",
+      "tiler": "Alicatador",
+      "painter": "Pintor",
+      "carpenter": "Carpintero",
+      "furniture": "Montaje de muebles",
+      "locksmith": "Cerrajería",
+      "appliance": "Reparación de electrodomésticos",
+      "cleaning": "Limpieza",
+      "moving": "Ayuda de mudanza",
+      "gardening": "Jardinería",
+      "it": "Ayuda informática",
+      "tutor": "Clases particulares",
+      "beauty": "Servicios de belleza",
+      "other": "Otra cosa"
+    },
+    "write": {
+      "open": "Escribir un mensaje",
+      "openThread": "Abrir la conversación",
+      "signIn": "Inicia sesión para escribir",
+      "placeholder": "Describe el trabajo: qué está mal, dónde y cuándo te conviene.",
+      "send": "Enviar",
+      "cancel": "Cancelar",
+      "hint": "El especialista responde en el panel de Trientes; tu número de teléfono permanece privado.",
+      "err": {
+        "body_required": "Escribe unas palabras sobre el trabajo.",
+        "body_too_long": "El mensaje es demasiado largo.",
+        "daily_limit": "Has alcanzado el límite de mensajes de hoy.",
+        "unanswered_limit": "Espera una respuesta antes de volver a escribir.",
+        "blocked": "El especialista cerró esta conversación.",
+        "profile_off": "Este especialista no está aceptando solicitudes en este momento.",
+        "self_thread": "Este es tu propio perfil.",
+        "unauth": "Inicia sesión para escribir.",
+        "not_found": "Especialista no encontrado.",
+        "reason_required": "Da un motivo breve.",
+        "not_specialist": "Solo el especialista puede hacer eso."
+      }
+    }
+  },
+  "cabinetSpecialist": {
+    "title": "Perfil de especialista",
+    "intro": "Una segunda capa de tu cuenta: actívala y los vecinos te verán en el navegador mientras estés libre. Desactívala cualquier día — tus oficios, zona y horario siguen siendo tuyos.",
+    "save": "Guardar",
+    "saved": "Guardado",
+    "switch": {
+      "heading": "Perfil",
+      "onText": "Activado: los vecinos te ven en el mapa mientras estés libre y dentro de tu horario.",
+      "offText": "Desactivado: no estás en el mapa y las solicitudes no te llegan.",
+      "turnOn": "Activar el perfil de especialista",
+      "turnOff": "Desactivar el perfil",
+      "free": "Disponible ahora",
+      "busy": "Ocupado",
+      "preview": "Ver tu ficha pública"
+    },
+    "skills": {
+      "heading": "Oficios",
+      "hint": "Hasta {max} — elige lo que realmente haces."
+    },
+    "about": {
+      "heading": "Sobre ti",
+      "headline": "Una línea",
+      "headlinePlaceholder": "Fontanería y pequeñas reparaciones, visitas el mismo día",
+      "text": "Descripción",
+      "textPlaceholder": "Qué haces, qué herramientas llevas, cómo trabajas.",
+      "price": "Precio",
+      "pricePlaceholder": "desde 45 EUR, desplazamiento 15 EUR",
+      "priceHint": "Una línea libre, no una cifra: el importe exacto se acuerda en el lugar. Los pedidos y el pago aún no están abiertos."
+    },
+    "zone": {
+      "heading": "Área de servicio",
+      "searchPlaceholder": "Calle, distrito o ciudad",
+      "search": "Buscar en el mapa",
+      "here": "Usar mi ubicación",
+      "statusSearching": "Buscando…",
+      "statusPinned": "El pin está puesto — arrástralo si el centro está en otro lugar.",
+      "statusNone": "No se encontró nada. Prueba con una calle o un distrito.",
+      "statusEmpty": "Aún no hay pin: toca el mapa o busca un lugar.",
+      "noMap": "Este navegador no puede dibujar el mapa; busca el lugar por nombre.",
+      "radius": "Radio",
+      "radiusValue": "{km} km",
+      "label": "Cómo llamar a este lugar",
+      "labelPlaceholder": "Fleischmarkt, distrito de Zizkov",
+      "hint": "El mapa muestra el centro del área, no tu casa: no pedimos en absoluto una dirección de domicilio."
+    },
+    "hours": {
+      "heading": "Horario",
+      "on": "sí",
+      "timezone": "Zona horaria",
+      "timezoneEmpty": "Sin seleccionar",
+      "hint": "Tres partes del día en lugar de horas exactas: un profesional en ruta reserva mañanas y tardes, no cuartos de hora."
+    },
+    "err": {
+      "too_many_skills": "Hasta cinco oficios: más suena a «Lo arreglo todo», es decir, a nada.",
+      "headline_too_long": "La línea de una frase es demasiado larga.",
+      "about_too_long": "La descripción es demasiado larga.",
+      "price_too_long": "La línea de precio es demasiado larga.",
+      "zone_label_too_long": "El nombre del lugar es demasiado largo.",
+      "text_has_link": "Quita el enlace: el texto del perfil no lleva enlaces.",
+      "bad_chars": "Quita los caracteres inusuales.",
+      "zone_invalid": "Coloca el pin en el mapa: ese es el centro de tu zona de desplazamiento.",
+      "radius_invalid": "El radio de desplazamiento es de 1 a 25 km.",
+      "timezone_unknown": "Elige una zona horaria de la lista.",
+      "skills_required": "Elige al menos un oficio.",
+      "zone_required": "Coloca el pin en el mapa: sin una zona de desplazamiento no hay nada que mostrar.",
+      "timezone_required": "Elige tu zona horaria: sin ella no se puede determinar «disponible ahora».",
+      "hours_empty": "Marca al menos una parte del día en el horario.",
+      "unauth": "Vuelve a iniciar sesión."
+    }
+  },
+  "proChats": {
+    "title": "Conversaciones de servicio",
+    "none": "No hay conversaciones todavía. Empiezan desde una ficha de especialista.",
+    "noPreview": "Aún no hay mensajes",
+    "hint": "Una lista para ambos lados: el lado se toma de la propia conversación.",
+    "back": "Conversaciones",
+    "openCard": "Abrir la ficha del especialista",
+    "empty": "Aún no hay mensajes en esta conversación.",
+    "you": "Tú",
+    "withdrawn": "Mensaje retirado",
+    "placeholder": "Escribe un mensaje",
+    "send": "Enviar",
+    "readOnly": "Esta conversación está cerrada por el especialista.",
+    "block": "Cerrar esta conversación",
+    "blockConfirm": "Cerrar",
+    "blockReasonPlaceholder": "Motivo, para tus registros",
+    "cancel": "Cancelar",
+    "unblock": "Reabrir la conversación",
+    "blockedByYou": "Cerraste esta conversación: {reason}",
+    "blockedForYou": "El especialista cerró esta conversación.",
+    "blockedMark": "cerrada",
+    "role": {
+      "SPECIALIST": "Eres el especialista aquí",
+      "CUSTOMER": "Eres el cliente aquí"
+    },
+    "sideName": {
+      "SPECIALIST": "Especialista",
+      "CUSTOMER": "Cliente"
+    },
+    "err": {
+      "body_required": "Escribe unas palabras.",
+      "body_too_long": "El mensaje es demasiado largo.",
+      "daily_limit": "Has alcanzado el límite de mensajes de hoy.",
+      "unanswered_limit": "Espera una respuesta antes de escribir de nuevo.",
+      "blocked": "Esta conversación está cerrada.",
+      "profile_off": "Este especialista no está aceptando solicitudes en este momento.",
+      "self_thread": "Este es tu propio perfil.",
+      "unauth": "Vuelve a iniciar sesión.",
+      "not_found": "Conversación no encontrada.",
+      "reason_required": "Da un motivo breve (al menos tres caracteres).",
+      "not_specialist": "Solo el especialista puede hacer eso."
+    }
   }
 }

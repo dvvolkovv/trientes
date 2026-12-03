@@ -205,6 +205,18 @@ select:focus-visible {
   transition: transform 0.15s ease;
 }
 .cmap-poi-logo:hover { transform: scale(1.12); }
+/* Булавка специалиста (слайс DB): тот же кружок, но крупнее и со снимком
+   человека во всю метку — лицо в контейне 28 px не читается, а заведение по
+   своему знаку узнаётся и мелким. */
+.cmap-pro-logo {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+}
+.cmap-pro-logo img {
+  object-fit: cover;
+}
+
 .cmap-poi-logo img {
   display: block;
   width: 100%;

@@ -133,6 +133,10 @@ test("экраны кабинета предприятия не ездят по 
     "/ru/cabinet/subscriptions",
     // Свои чеки покупателя (слайс CK).
     "/ru/cabinet/receipts",
+    // Профиль специалиста (слайс DB): плитки профессий, редактор графика семь на
+    // три и список часовых поясов — самая плотная сетка личного кабинета.
+    "/ru/cabinet/specialist",
+    "/ru/cabinet/pro-chats",
     "/ru/cabinet/companies",
     "/ru/cabinet/companies/new",
     base,

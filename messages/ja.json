@@ -2307,7 +2307,8 @@
         "loyalty": "あなたのレベルとキャッシュバック",
         "admin": "キューと案件",
         "appearance": "各タイルの枠線の色",
-        "receipts": "購入のレシート"
+        "receipts": "購入のレシート",
+        "specialist": "近隣の人にスキルを提供しましょう"
       }
     },
     "appearance": {
@@ -3822,6 +3823,16 @@
     },
     "automation": {
       "subject": "{company}: {rule}"
+    },
+    "specialistMessage": {
+      "toSpecialist": {
+        "subject": "{who} がTrientesであなたにメッセージを送りました",
+        "body": "近隣のユーザーがあなたの仕事について質問しています。"
+      },
+      "toCustomer": {
+        "subject": "{who} がTrientesであなたに返信しました",
+        "body": "スペシャリストがあなたのメッセージに回答しました。"
+      }
     }
   },
   "captcha": {
@@ -6096,5 +6107,208 @@
     "calendar": "カレンダーに追加",
     "calendarSaved": "カレンダーファイルを保存しました",
     "calendarSummary": "開く: {name}"
+  },
+  "specialist": {
+    "metaTitle": "{name} — Trientesのスペシャリスト",
+    "metaDescription": "{name} は近くの仕事を引き受けます。",
+    "notFoundTitle": "スペシャリストが見つかりません",
+    "noSkills": "職種が未設定",
+    "since": "Trientesでは{date}から",
+    "openMap": "地図で表示",
+    "editMine": "自分のスペシャリストプロフィールを編集",
+    "aboutHeading": "概要",
+    "whereHeading": "どこで・いつ",
+    "zone": "対応エリア",
+    "zoneRadius": "選択した中心から半径{km} km",
+    "zoneWithLabel": "{place}を中心に{km} km",
+    "now": "ただいま",
+    "noHours": "営業時間はまだ設定されていません.",
+    "zoneNote": "地図には自宅住所ではなく、対応エリアの中心が表示されます.",
+    "priceHeading": "料金",
+    "priceNote": "正確な金額は作業開始前に現地で合意します.",
+    "ratingHeading": "評価と依頼",
+    "ratingSoon": "まだ評価はありません: 署名済みの引き渡し書の後にスコアが付与され、プラットフォーム上ではまだ注文は受付開始前です.",
+    "duty": {
+      "free": "現在対応可能",
+      "busy": "対応中",
+      "off_schedule": "営業時間外",
+      "unknown": "稼働状況未設定"
+    },
+    "slot": {
+      "morning": "朝",
+      "day": "日中",
+      "evening": "夕方"
+    },
+    "day": {
+      "mon": "月曜日",
+      "tue": "火曜日",
+      "wed": "水曜日",
+      "thu": "木曜日",
+      "fri": "金曜日",
+      "sat": "土曜日",
+      "sun": "日曜日"
+    },
+    "dayShort": {
+      "mon": "月",
+      "tue": "火",
+      "wed": "水",
+      "thu": "木",
+      "fri": "金",
+      "sat": "土",
+      "sun": "日"
+    },
+    "skill": {
+      "plumber": "配管工",
+      "electrician": "電気技師",
+      "handyman": "便利屋",
+      "tiler": "タイル職人",
+      "painter": "塗装職人",
+      "carpenter": "大工",
+      "furniture": "家具組み立て",
+      "locksmith": "鍵",
+      "appliance": "家電修理",
+      "cleaning": "清掃",
+      "moving": "引っ越し手伝い",
+      "gardening": "ガーデニング",
+      "it": "パソコンサポート",
+      "tutor": "家庭教師",
+      "beauty": "美容サービス",
+      "other": "その他"
+    },
+    "write": {
+      "open": "メッセージを書く",
+      "openThread": "会話を開く",
+      "signIn": "サインインして書く",
+      "placeholder": "依頼内容を説明してください。何が問題か、場所、都合の良い日時。",
+      "send": "送信",
+      "cancel": "キャンセル",
+      "hint": "専門家からの返信はTrientesキャビネットに届きます。あなたの電話番号は非公開のままです。",
+      "err": {
+        "body_required": "依頼内容を少し書いてください。",
+        "body_too_long": "メッセージが長すぎます。",
+        "daily_limit": "本日のメッセージ上限に達しました。",
+        "unanswered_limit": "返信を待ってから再度書いてください。",
+        "blocked": "このやり取りは専門家によって終了されました。",
+        "profile_off": "この専門家は現在依頼を受け付けていません。",
+        "self_thread": "これはあなた自身のプロフィールです。",
+        "unauth": "書き込むにはサインインしてください。",
+        "not_found": "専門家が見つかりません。",
+        "reason_required": "簡単な理由を入力してください。",
+        "not_specialist": "それができるのは専門家のみです。"
+      }
+    }
+  },
+  "cabinetSpecialist": {
+    "title": "専門家プロフィール",
+    "intro": "アカウントの第2レイヤー。オンにすると、空いている間はナビゲーター上で近所の人に表示されます。オフにはいつでもできます—あなたの職種、対応エリア、スケジュールはそのままです。",
+    "save": "保存",
+    "saved": "保存しました",
+    "switch": {
+      "heading": "プロフィール",
+      "onText": "オン: 空いていて予定内の時間は地図上で近所の人に表示されます。",
+      "offText": "オフ: 地図には表示されず、依頼も届きません。",
+      "turnOn": "専門家プロフィールをオンにする",
+      "turnOff": "プロフィールをオフにする",
+      "free": "受付中",
+      "busy": "取り込み中",
+      "preview": "公開カードを表示"
+    },
+    "skills": {
+      "heading": "職種",
+      "hint": "最大{max}件 — 実際に行うものだけを選んでください。"
+    },
+    "about": {
+      "heading": "自己紹介",
+      "headline": "一行",
+      "headlinePlaceholder": "配管工事と小修理、当日訪問可",
+      "text": "説明",
+      "textPlaceholder": "仕事内容、持参する道具、作業の進め方など。",
+      "price": "料金",
+      "pricePlaceholder": "45 EUR〜、出張費 15 EUR",
+      "priceHint": "数字の入力欄ではなく自由記入欄です。正確な金額は現地で合意します。注文や支払いはまだ有効ではありません。"
+    },
+    "zone": {
+      "heading": "対応エリア",
+      "searchPlaceholder": "通り名、地区名、または都市名",
+      "search": "地図で探す",
+      "here": "現在地を使用",
+      "statusSearching": "検索中…",
+      "statusPinned": "ピンを設置しました。中心が別ならドラッグしてください。",
+      "statusNone": "見つかりませんでした。通り名や地区名で試してください。",
+      "statusEmpty": "まだピンがありません。地図をタップするか、場所を検索してください。",
+      "noMap": "このブラウザでは地図を描画できません。名称で場所を検索してください。",
+      "radius": "半径",
+      "radiusValue": "{km} km",
+      "label": "この場所の呼び名",
+      "labelPlaceholder": "Fleischmarkt、Zizkov 地区",
+      "hint": "地図に表示されるのは自宅ではなくエリアの中心です。自宅住所は一切お伺いしません。"
+    },
+    "hours": {
+      "heading": "スケジュール",
+      "on": "はい",
+      "timezone": "タイムゾーン",
+      "timezoneEmpty": "未選択",
+      "hint": "時刻の代わりに一日を3区分で設定します。出張の職人に必要なのは15分刻みではなく、朝・昼・晩です。"
+    },
+    "err": {
+      "too_many_skills": "職種は最大5件まで。多すぎると「何でも直せます＝実は何も特化していない」と受け取られます。",
+      "headline_too_long": "一行説明が長すぎます。",
+      "about_too_long": "説明が長すぎます。",
+      "price_too_long": "料金の記入欄が長すぎます。",
+      "zone_label_too_long": "場所名が長すぎます。",
+      "text_has_link": "リンクを削除してください。プロフィール文にリンクは含められません。",
+      "bad_chars": "特殊な文字を削除してください.",
+      "zone_invalid": "地図上にピンを置いてください。そこが移動範囲の中心です。",
+      "radius_invalid": "移動半径は1〜25kmです。",
+      "timezone_unknown": "リストからタイムゾーンを選択してください。",
+      "skills_required": "少なくとも1つの職種を選んでください。",
+      "zone_required": "地図上にピンを置いてください。移動範囲がなければ表示できるものがありません。",
+      "timezone_required": "自分のタイムゾーンを選んでください。これがないと「現在対応可」を判定できません。",
+      "hours_empty": "スケジュールで、1日のうち少なくとも一部の時間帯をマークしてください。",
+      "unauth": "もう一度サインインしてください。"
+    }
+  },
+  "proChats": {
+    "title": "サービスの会話",
+    "none": "まだ会話はありません。スペシャリストカードから始まります。",
+    "noPreview": "まだメッセージはありません",
+    "hint": "両者共通の一覧です。どちら側かは会話自体から判断します。",
+    "back": "会話",
+    "openCard": "スペシャリストのカードを開く",
+    "empty": "この会話にはまだメッセージがありません。",
+    "you": "あなた",
+    "withdrawn": "メッセージは取り消されました",
+    "placeholder": "メッセージを書く",
+    "send": "送信",
+    "readOnly": "この会話はスペシャリストによって閉じられています。",
+    "block": "この会話を閉じる",
+    "blockConfirm": "閉じる",
+    "blockReasonPlaceholder": "理由（自分用の記録）",
+    "cancel": "キャンセル",
+    "unblock": "会話を再開する",
+    "blockedByYou": "この会話を閉じました: {reason}",
+    "blockedForYou": "スペシャリストがこの会話を閉じました。",
+    "blockedMark": "終了",
+    "role": {
+      "SPECIALIST": "ここではあなたがスペシャリストです",
+      "CUSTOMER": "ここではあなたが依頼者です"
+    },
+    "sideName": {
+      "SPECIALIST": "スペシャリスト",
+      "CUSTOMER": "依頼者"
+    },
+    "err": {
+      "body_required": "数語でもよいので書いてください。",
+      "body_too_long": "メッセージが長すぎます。",
+      "daily_limit": "本日のメッセージ上限に達しました。",
+      "unanswered_limit": "返信を待ってから、もう一度書いてください。",
+      "blocked": "この会話は閉じられています。",
+      "profile_off": "このスペシャリストは今はリクエストを受け付けていません。",
+      "self_thread": "これはあなた自身のプロフィールです。",
+      "unauth": "もう一度サインインしてください.",
+      "not_found": "会話が見つかりません。",
+      "reason_required": "簡潔な理由を入力してください（3文字以上）。",
+      "not_specialist": "スペシャリストのみが実行できます。"
+    }
   }
 }

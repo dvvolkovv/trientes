@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { prisma } from "@/lib/prisma";
 import { readAdPlaceFocus } from "@/lib/company-card/ad-page";
+import { readSpecialistFocus } from "@/lib/specialists/focus";
 import { LIVE_CARD_COMPANY, PUBLIC_COMPANY } from "@/lib/company-visibility";
 import { parseCoinSelector, parsePointId } from "@/lib/crypto-map";
 import { getAcceptanceArea } from "@/lib/coin-card-acceptance";
@@ -137,10 +138,18 @@ export default async function CryptoMapPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ coin?: string; point?: string; product?: string; at?: string; ad?: string; from?: string }>;
+  searchParams: Promise<{
+    coin?: string;
+    point?: string;
+    product?: string;
+    at?: string;
+    ad?: string;
+    pro?: string;
+    from?: string;
+  }>;
 }) {
   const { locale } = await params;
-  const { coin, point, product, at, ad, from } = await searchParams;
+  const { coin, point, product, at, ad, pro, from } = await searchParams;
   setRequestLocale(locale);
 
   const selector = parseCoinSelector(coin);
@@ -178,8 +187,14 @@ export default async function CryptoMapPage({
   // знак предприятия на месте стоит, иначе карта встаёт на пустом поле.
   // `?ad=<id>` — место рекламного материала со знаком предприятия на нём;
   // `?at=` остаётся запасным путём для прежних ссылок, но отметки у него нет.
+  // `?pro=<имя-входа>` — специалист (слайс DB): строки в фиде точек у него нет
+  // (зона выезда, а не адрес), поэтому карточке открываться нечему, но знак на
+  // месте стоит — иначе карта встаёт на пустом поле.
   const focus =
-    (await resolveFocus(point)) ?? (ad ? await readAdPlaceFocus(ad, locale) : null) ?? parseAt(at);
+    (await resolveFocus(point)) ??
+    (ad ? await readAdPlaceFocus(ad, locale) : null) ??
+    (pro ? await readSpecialistFocus(pro, locale) : null) ??
+    parseAt(at);
   // Фильтр по товару (слайс BC): карта садится на полки, где он лежит, а не под ноги
   // нажавшему — единственный магазин может оказаться в другой стране.
   const productArea = product ? await resolveProductArea(product) : null;

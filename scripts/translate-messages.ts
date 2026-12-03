@@ -59,6 +59,10 @@ const GLOSSARY: Record<string, string> = {
     "merchant → продавец; product passport → паспорт товара; offer → предложение",
     "rate (percentage) → ставка; shelf (sales warehouse) → полка",
     "customer → покупатель (never «клиент»); conversation / thread → диалог",
+    // Слайс DB: услуги заказывают, а не покупают — вторая сторона нитки со
+    // специалистом это заказчик, а «свободен сейчас» взято из согласованного макета.
+    "specialist → специалист; in a services thread the other side → заказчик",
+    "available now → свободен сейчас; travel area → зона выезда; trade / skill → профессия",
     // Слайс CM: «Receipts today» перевелось как «Чеки оформления заказа сегодня».
     "receipt (sales document) → чек (never «квитанция», never «оформление заказа»)",
     "pin (marker on the map) → метка (never «пин», never «булавка»)",

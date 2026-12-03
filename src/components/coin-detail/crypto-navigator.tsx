@@ -64,6 +64,7 @@ import { tileOffset, tilePadding } from "@/lib/poi-tile";
 import { CURATED_POIS, type CuratedPoi } from "@/lib/curated-pois";
 import { poiLogoSrc, showsLogoMarker } from "@/lib/poi-markers";
 import { buildLogoMarkerElement } from "@/lib/logo-marker";
+import type { MapSpecialist } from "@/lib/specialists/map";
 import { NavigationController, type NavigationCallbacks, type NavUpdate } from "./navigation-controller";
 import { haversineMeters } from "@/lib/route-geometry";
 import { MapControls } from "@/components/coin-detail/map-controls";
@@ -268,6 +269,13 @@ export default function CryptoNavigator({
   const logoMarkersRef = useRef<{ marker: Marker; poi: Poi; el: HTMLElement }[]>([]);
   /** Знак места из адреса (`focus.mark`): ставится один раз, фильтры его не касаются. */
   const focusMarkRef = useRef<Marker | null>(null);
+  /**
+   * Метки специалистов (слайс DB) — свой набор, а не строки фида точек: у
+   * специалиста зона выезда, а не адрес, и фильтры точек (монета страницы, товар
+   * на полке) к нему не применяются ни одним правилом.
+   */
+  const proMarkersRef = useRef<Marker[]>([]);
+  const proAbortRef = useRef<AbortController | null>(null);
   const destKeyRef = useRef<string | null>(null);
   // Точка, из которой построен нынешний маршрут: по ней видно, переехал ли
   // человек настолько, что маршрут стоит считать заново.
@@ -514,6 +522,43 @@ export default function CryptoNavigator({
     [openPoi, applyLogoMarkerVisibility],
   );
 
+  /**
+   * Метки специалистов: кружок со снимком человека и кольцом цвета своего
+   * источника. Нажатие ведёт в его карточку — это булавка, а не кнопка, и
+   * своего листа в навигаторе у специалиста нет (заказов ещё нет: слайс DB).
+   */
+  const syncProMarkers = useCallback(
+    (map: MlMap, list: MapSpecialist[]) => {
+      proMarkersRef.current.forEach((m) => m.remove());
+      // Специалист, ради которого карту открыли, уже отмечен знаком цели
+      // (`focus.mark`): вторая метка на тех же координатах — это те самые
+      // «сдвоенные точки», которые CU чинил месту рекламного материала.
+      // Цель рисуется и у занятого, а фид отдаёт только свободных, поэтому
+      // лишним оказывается именно фид, а не цель.
+      const focused = focus?.id?.startsWith("pro:") ? focus.id.slice("pro:".length) : null;
+      proMarkersRef.current = list.flatMap((pro) => {
+        if (!Number.isFinite(pro.lat) || !Number.isFinite(pro.lon)) return [];
+        if (focused && pro.username === focused) return [];
+        const { el, img } = buildLogoMarkerElement({
+          logoUrl: pro.avatarUrl,
+          label: pro.name || pro.username,
+          ringColor: BRAND_COLOR.own,
+          href: `/${locale}/pro/${pro.username}`,
+        });
+        el.classList.add("cmap-pro-logo");
+        const marker = new Marker({ element: el, anchor: "center" }).setLngLat([pro.lon, pro.lat]).addTo(map);
+        // Битый снимок метку не убирает: под ней нет круга слоя, и специалист
+        // остался бы на карте ничем не отмечен (правило метки места в CD).
+        img?.addEventListener("error", () => {
+          img.remove();
+          el.textContent = (pro.name || pro.username).trim().slice(0, 1).toUpperCase();
+        });
+        return [marker];
+      });
+    },
+    [locale, focus],
+  );
+
   function applyDesiredMapState(map: MlMap) {
     map.setLayoutProperty("satellite", "visibility", baseRef.current === "satellite" ? "visible" : "none");
     POI_LAYERS.forEach((layer) => {
@@ -547,6 +592,20 @@ export default function CryptoNavigator({
     const controller = new AbortController();
     poiAbortRef.current = controller;
     setLoading(true);
+    // Специалисты в том же кадре — своим запросом (см. разбор у маршрута
+    // `/api/crypto-map/specialists`). Ответ одного не держит другой: сорвалось
+    // чтение специалистов — точки приёма всё равно на карте.
+    proAbortRef.current?.abort();
+    const proController = new AbortController();
+    proAbortRef.current = proController;
+    fetch(`/api/crypto-map/specialists?bbox=${bbox}`, { signal: proController.signal })
+      .then((r) => r.json())
+      .then((res: { specialists?: MapSpecialist[] }) => {
+        if (request !== poiSequenceRef.current || mapRef.current !== map) return;
+        syncProMarkers(map, res.specialists ?? []);
+      })
+      .catch(() => {});
+
     const productQuery = productSlug ? `&product=${encodeURIComponent(productSlug)}` : "";
     fetch(`/api/crypto-map/poi?bbox=${bbox}&coin=${encodeURIComponent(coinId)}&symbol=${encodeURIComponent(symbol)}&locale=${encodeURIComponent(locale)}${productQuery}`, {
       signal: controller.signal,
@@ -598,7 +657,7 @@ export default function CryptoNavigator({
         poiAbortRef.current = null;
         setLoading(false);
       });
-  }, [coinId, symbol, syncLogoMarkers, focus, openPoi]);
+  }, [coinId, symbol, syncLogoMarkers, syncProMarkers, focus, openPoi]);
 
   // Та часть карты, которую видно: на телефоне это прямоугольник окна
   // карточки, каким бы оно сейчас ни было — плиткой в пропорции банковской

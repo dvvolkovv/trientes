@@ -2307,7 +2307,8 @@
         "loyalty": "Your level and cashback",
         "admin": "Queues and cases",
         "appearance": "Outline colour of each tile",
-        "receipts": "Receipts from your purchases"
+        "receipts": "Receipts from your purchases",
+        "specialist": "Offer your skills to neighbours"
       }
     },
     "appearance": {
@@ -3822,6 +3823,16 @@
     },
     "automation": {
       "subject": "{company}: {rule}"
+    },
+    "specialistMessage": {
+      "toSpecialist": {
+        "subject": "{who} wrote to you on Trientes",
+        "body": "A neighbour has a question about your work."
+      },
+      "toCustomer": {
+        "subject": "{who} replied to you on Trientes",
+        "body": "The specialist answered your message."
+      }
     }
   },
   "captcha": {
@@ -6096,5 +6107,208 @@
     "calendar": "Add to calendar",
     "calendarSaved": "Calendar file saved",
     "calendarSummary": "Open: {name}"
+  },
+  "specialist": {
+    "metaTitle": "{name} — specialist on Trientes",
+    "metaDescription": "{name} takes jobs nearby.",
+    "notFoundTitle": "Specialist not found",
+    "noSkills": "Trade not set",
+    "since": "On Trientes since {date}",
+    "openMap": "Show on the map",
+    "editMine": "Edit my specialist profile",
+    "aboutHeading": "About",
+    "whereHeading": "Where and when",
+    "zone": "Travel area",
+    "zoneRadius": "{km} km around the chosen centre",
+    "zoneWithLabel": "{km} km around {place}",
+    "now": "Right now",
+    "noHours": "No working hours set yet.",
+    "zoneNote": "The map shows the centre of the travel area, not a home address.",
+    "priceHeading": "Price",
+    "priceNote": "The exact amount is agreed on site before the work starts.",
+    "ratingHeading": "Rating and jobs",
+    "ratingSoon": "No rating yet: a score is given after a signed handover act, and orders are not open on the platform yet.",
+    "duty": {
+      "free": "Available now",
+      "busy": "Busy",
+      "off_schedule": "Outside working hours",
+      "unknown": "Availability not set"
+    },
+    "slot": {
+      "morning": "Morning",
+      "day": "Daytime",
+      "evening": "Evening"
+    },
+    "day": {
+      "mon": "Monday",
+      "tue": "Tuesday",
+      "wed": "Wednesday",
+      "thu": "Thursday",
+      "fri": "Friday",
+      "sat": "Saturday",
+      "sun": "Sunday"
+    },
+    "dayShort": {
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
+    },
+    "skill": {
+      "plumber": "Plumber",
+      "electrician": "Electrician",
+      "handyman": "Handyman",
+      "tiler": "Tiler",
+      "painter": "Painter",
+      "carpenter": "Carpenter",
+      "furniture": "Furniture assembly",
+      "locksmith": "Locks",
+      "appliance": "Appliance repair",
+      "cleaning": "Cleaning",
+      "moving": "Moving help",
+      "gardening": "Gardening",
+      "it": "Computer help",
+      "tutor": "Tutoring",
+      "beauty": "Beauty services",
+      "other": "Something else"
+    },
+    "write": {
+      "open": "Write a message",
+      "openThread": "Open the conversation",
+      "signIn": "Sign in to write",
+      "placeholder": "Describe the job: what is wrong, where, and when it suits you.",
+      "send": "Send",
+      "cancel": "Cancel",
+      "hint": "The specialist answers in the Trientes cabinet; your phone number stays private.",
+      "err": {
+        "body_required": "Write a few words about the job.",
+        "body_too_long": "The message is too long.",
+        "daily_limit": "You have reached today's message limit.",
+        "unanswered_limit": "Wait for an answer before writing again.",
+        "blocked": "The specialist closed this conversation.",
+        "profile_off": "This specialist is not taking requests right now.",
+        "self_thread": "This is your own profile.",
+        "unauth": "Sign in to write.",
+        "not_found": "Specialist not found.",
+        "reason_required": "Give a short reason.",
+        "not_specialist": "Only the specialist can do that."
+      }
+    }
+  },
+  "cabinetSpecialist": {
+    "title": "Specialist profile",
+    "intro": "A second layer of your account: switch it on, and neighbours see you on the navigator while you are free. Switch it off any day — your trades, area and schedule stay yours.",
+    "save": "Save",
+    "saved": "Saved",
+    "switch": {
+      "heading": "Profile",
+      "onText": "Switched on: neighbours see you on the map while you are free and inside your schedule.",
+      "offText": "Switched off: you are not on the map and requests do not reach you.",
+      "turnOn": "Turn the specialist profile on",
+      "turnOff": "Turn the profile off",
+      "free": "Available now",
+      "busy": "Busy",
+      "preview": "See your public card"
+    },
+    "skills": {
+      "heading": "Trades",
+      "hint": "Up to {max} — pick what you really do."
+    },
+    "about": {
+      "heading": "About you",
+      "headline": "One line",
+      "headlinePlaceholder": "Plumbing and small repairs, same-day visits",
+      "text": "Description",
+      "textPlaceholder": "What you do, what tools you bring, how you work.",
+      "price": "Price",
+      "pricePlaceholder": "from 45 EUR, call-out 15 EUR",
+      "priceHint": "A free line, not a number: the exact amount is agreed on site. Orders and payment are not open yet."
+    },
+    "zone": {
+      "heading": "Travel area",
+      "searchPlaceholder": "Street, district or city",
+      "search": "Find on the map",
+      "here": "Use my position",
+      "statusSearching": "Searching…",
+      "statusPinned": "The pin is set — drag it if the centre is elsewhere.",
+      "statusNone": "Nothing found. Try a street or a district.",
+      "statusEmpty": "No pin yet: tap the map or search for a place.",
+      "noMap": "This browser cannot draw the map; search for the place by name.",
+      "radius": "Radius",
+      "radiusValue": "{km} km",
+      "label": "What to call this place",
+      "labelPlaceholder": "Fleischmarkt, Zizkov district",
+      "hint": "The map shows the centre of the area, not your home: we do not ask for a home address at all."
+    },
+    "hours": {
+      "heading": "Schedule",
+      "on": "yes",
+      "timezone": "Time zone",
+      "timezoneEmpty": "Not chosen",
+      "hint": "Three parts of a day instead of exact hours: a master on the road keeps mornings and evenings, not quarter-hours."
+    },
+    "err": {
+      "too_many_skills": "Up to five trades: more reads as «I fix everything», that is, nothing.",
+      "headline_too_long": "The one-liner is too long.",
+      "about_too_long": "The description is too long.",
+      "price_too_long": "The price line is too long.",
+      "zone_label_too_long": "The place name is too long.",
+      "text_has_link": "Remove the link: profile text carries no links.",
+      "bad_chars": "Remove the unusual characters.",
+      "zone_invalid": "Put the pin on the map: that is the centre of your travel area.",
+      "radius_invalid": "The travel radius is 1 to 25 km.",
+      "timezone_unknown": "Pick a time zone from the list.",
+      "skills_required": "Pick at least one trade.",
+      "zone_required": "Put the pin on the map: without a travel area there is nothing to show.",
+      "timezone_required": "Pick your time zone: without it «available now» cannot be worked out.",
+      "hours_empty": "Mark at least one part of a day in the schedule.",
+      "unauth": "Sign in again."
+    }
+  },
+  "proChats": {
+    "title": "Service conversations",
+    "none": "No conversations yet. They start from a specialist card.",
+    "noPreview": "No messages yet",
+    "hint": "One list for both sides: the side is taken from the conversation itself.",
+    "back": "Conversations",
+    "openCard": "Open the specialist card",
+    "empty": "No messages in this conversation yet.",
+    "you": "You",
+    "withdrawn": "Message withdrawn",
+    "placeholder": "Write a message",
+    "send": "Send",
+    "readOnly": "This conversation is closed by the specialist.",
+    "block": "Close this conversation",
+    "blockConfirm": "Close it",
+    "blockReasonPlaceholder": "Reason, for your records",
+    "cancel": "Cancel",
+    "unblock": "Reopen the conversation",
+    "blockedByYou": "You closed this conversation: {reason}",
+    "blockedForYou": "The specialist closed this conversation.",
+    "blockedMark": "closed",
+    "role": {
+      "SPECIALIST": "You are the specialist here",
+      "CUSTOMER": "You are the customer here"
+    },
+    "sideName": {
+      "SPECIALIST": "Specialist",
+      "CUSTOMER": "Customer"
+    },
+    "err": {
+      "body_required": "Write a few words.",
+      "body_too_long": "The message is too long.",
+      "daily_limit": "You have reached today's message limit.",
+      "unanswered_limit": "Wait for an answer before writing again.",
+      "blocked": "This conversation is closed.",
+      "profile_off": "This specialist is not taking requests right now.",
+      "self_thread": "This is your own profile.",
+      "unauth": "Sign in again.",
+      "not_found": "Conversation not found.",
+      "reason_required": "Give a short reason (at least three characters).",
+      "not_specialist": "Only the specialist can do that."
+    }
   }
 }

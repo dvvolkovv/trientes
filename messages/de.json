@@ -2307,7 +2307,8 @@
         "loyalty": "Ihr Level und Cashback",
         "admin": "Warteschlangen und Fälle",
         "appearance": "Konturfarbe jeder Kachel",
-        "receipts": "Belege Ihrer Einkäufe"
+        "receipts": "Belege Ihrer Einkäufe",
+        "specialist": "Biete deine Fähigkeiten den Nachbarn an"
       }
     },
     "appearance": {
@@ -3822,6 +3823,16 @@
     },
     "automation": {
       "subject": "{company}: {rule}"
+    },
+    "specialistMessage": {
+      "toSpecialist": {
+        "subject": "{who} hat Ihnen auf Trientes geschrieben",
+        "body": "Ein Nachbar hat eine Frage zu Ihrer Arbeit."
+      },
+      "toCustomer": {
+        "subject": "{who} hat Ihnen auf Trientes geantwortet",
+        "body": "Der Spezialist hat auf Ihre Nachricht geantwortet."
+      }
     }
   },
   "captcha": {
@@ -6096,5 +6107,208 @@
     "calendar": "Zum Kalender hinzufügen",
     "calendarSaved": "Kalenderdatei gespeichert",
     "calendarSummary": "Offen: {name}"
+  },
+  "specialist": {
+    "metaTitle": "{name} — Spezialist auf Trientes",
+    "metaDescription": "{name} nimmt Aufträge in der Nähe an.",
+    "notFoundTitle": "Spezialist nicht gefunden",
+    "noSkills": "Tätigkeit nicht festgelegt",
+    "since": "Auf Trientes seit {date}",
+    "openMap": "Auf der Karte anzeigen",
+    "editMine": "Mein Spezialistenprofil bearbeiten",
+    "aboutHeading": "Über",
+    "whereHeading": "Wo und wann",
+    "zone": "Einsatzgebiet",
+    "zoneRadius": "{km} km um das gewählte Zentrum",
+    "zoneWithLabel": "{km} km um {place}",
+    "now": "Jetzt",
+    "noHours": "Noch keine Arbeitszeiten festgelegt.",
+    "zoneNote": "Die Karte zeigt das Zentrum des Einsatzgebiets, nicht die Wohnadresse.",
+    "priceHeading": "Preis",
+    "priceNote": "Der genaue Betrag wird vor Arbeitsbeginn vor Ort vereinbart.",
+    "ratingHeading": "Bewertung und Aufträge",
+    "ratingSoon": "Noch keine Bewertung: Eine Bewertung wird nach einem unterzeichneten Übergabeprotokoll vergeben, und Aufträge sind auf der Plattform noch nicht freigeschaltet.",
+    "duty": {
+      "free": "Jetzt verfügbar",
+      "busy": "Beschäftigt",
+      "off_schedule": "Außerhalb der Arbeitszeit",
+      "unknown": "Verfügbarkeit nicht festgelegt"
+    },
+    "slot": {
+      "morning": "Morgens",
+      "day": "Tagsüber",
+      "evening": "Abends"
+    },
+    "day": {
+      "mon": "Montag",
+      "tue": "Dienstag",
+      "wed": "Mittwoch",
+      "thu": "Donnerstag",
+      "fri": "Freitag",
+      "sat": "Samstag",
+      "sun": "Sonntag"
+    },
+    "dayShort": {
+      "mon": "Mo",
+      "tue": "Di",
+      "wed": "Mi",
+      "thu": "Do",
+      "fri": "Fr",
+      "sat": "Sa",
+      "sun": "So"
+    },
+    "skill": {
+      "plumber": "Klempner",
+      "electrician": "Elektriker",
+      "handyman": "Allrounder",
+      "tiler": "Fliesenleger",
+      "painter": "Maler",
+      "carpenter": "Tischler",
+      "furniture": "Möbelmontage",
+      "locksmith": "Schlüsseldienst",
+      "appliance": "Gerätereparatur",
+      "cleaning": "Reinigung",
+      "moving": "Umzugshilfe",
+      "gardening": "Gartenarbeit",
+      "it": "Computerhilfe",
+      "tutor": "Nachhilfe",
+      "beauty": "Kosmetikdienstleistungen",
+      "other": "Etwas anderes"
+    },
+    "write": {
+      "open": "Nachricht schreiben",
+      "openThread": "Konversation öffnen",
+      "signIn": "Zum Schreiben anmelden",
+      "placeholder": "Beschreiben Sie den Auftrag: was ist kaputt, wo, und wann es Ihnen passt.",
+      "send": "Senden",
+      "cancel": "Abbrechen",
+      "hint": "Der Spezialist antwortet im Trientes-Konto; Ihre Telefonnummer bleibt privat.",
+      "err": {
+        "body_required": "Schreiben Sie ein paar Worte zum Auftrag.",
+        "body_too_long": "Die Nachricht ist zu lang.",
+        "daily_limit": "Sie haben das heutige Nachrichtenlimit erreicht.",
+        "unanswered_limit": "Warte auf eine Antwort, bevor du erneut schreibst.",
+        "blocked": "Der Spezialist hat dieses Gespräch geschlossen.",
+        "profile_off": "Dieser Spezialist nimmt derzeit keine Anfragen an.",
+        "self_thread": "Dies ist dein eigenes Profil.",
+        "unauth": "Melde dich an, um zu schreiben.",
+        "not_found": "Spezialist nicht gefunden.",
+        "reason_required": "Gib einen kurzen Grund an.",
+        "not_specialist": "Das kann nur der Spezialist."
+      }
+    }
+  },
+  "cabinetSpecialist": {
+    "title": "Spezialistenprofil",
+    "intro": "Eine zweite Ebene deines Kontos: Schalte sie ein, und Nachbarn sehen dich im Navigator, solange du frei bist. Schalte sie jederzeit aus — deine Gewerke, dein Gebiet und dein Zeitplan bleiben bei dir.",
+    "save": "Speichern",
+    "saved": "Gespeichert",
+    "switch": {
+      "heading": "Profil",
+      "onText": "Eingeschaltet: Nachbarn sehen dich auf der Karte, solange du frei bist und innerhalb deines Zeitplans.",
+      "offText": "Ausgeschaltet: Du bist nicht auf der Karte, und Anfragen erreichen dich nicht.",
+      "turnOn": "Spezialistenprofil einschalten",
+      "turnOff": "Profil ausschalten",
+      "free": "Jetzt verfügbar",
+      "busy": "Beschäftigt",
+      "preview": "Öffentliche Karte ansehen"
+    },
+    "skills": {
+      "heading": "Gewerke",
+      "hint": "Bis zu {max} — wähle, was du wirklich machst."
+    },
+    "about": {
+      "heading": "Über dich",
+      "headline": "Eine Zeile",
+      "headlinePlaceholder": "Sanitär und kleine Reparaturen, Termine am selben Tag",
+      "text": "Beschreibung",
+      "textPlaceholder": "Was du tust, welche Werkzeuge du mitbringst, wie du arbeitest.",
+      "price": "Preis",
+      "pricePlaceholder": "ab 45 EUR, Anfahrt 15 EUR",
+      "priceHint": "Eine freie Zeile, keine Zahl: Der genaue Betrag wird vor Ort vereinbart. Aufträge und Bezahlung sind noch nicht verfügbar."
+    },
+    "zone": {
+      "heading": "Einsatzgebiet",
+      "searchPlaceholder": "Straße, Bezirk oder Stadt",
+      "search": "Auf der Karte finden",
+      "here": "Meine Position verwenden",
+      "statusSearching": "Suche…",
+      "statusPinned": "Pin gesetzt — zieh ihn, wenn das Zentrum woanders liegt.",
+      "statusNone": "Nichts gefunden. Versuche eine Straße oder einen Bezirk.",
+      "statusEmpty": "Noch kein Pin: Tippe auf die Karte oder suche nach einem Ort.",
+      "noMap": "Dieser Browser kann die Karte nicht darstellen; suche den Ort nach Namen.",
+      "radius": "Radius",
+      "radiusValue": "{km} km",
+      "label": "Wie diesen Ort nennen",
+      "labelPlaceholder": "Fleischmarkt, Bezirk Žižkov",
+      "hint": "Die Karte zeigt die Mitte des Gebiets, nicht Ihr Zuhause: Wir fragen überhaupt nicht nach einer Privatadresse."
+    },
+    "hours": {
+      "heading": "Zeitplan",
+      "on": "ja",
+      "timezone": "Zeitzone",
+      "timezoneEmpty": "Nicht ausgewählt",
+      "hint": "Drei Tagesabschnitte statt exakter Stunden: Ein Meister unterwegs plant Vormittage und Abende, nicht Viertelstunden."
+    },
+    "err": {
+      "too_many_skills": "Bis zu fünf Gewerke: Mehr wirkt wie «Ich repariere alles», also nichts.",
+      "headline_too_long": "Der Einzeiler ist zu lang.",
+      "about_too_long": "Die Beschreibung ist zu lang.",
+      "price_too_long": "Die Preiszeile ist zu lang.",
+      "zone_label_too_long": "Der Ortsname ist zu lang.",
+      "text_has_link": "Entfernen Sie den Link: Profiltexte enthalten keine Links.",
+      "bad_chars": "Entfernen Sie die ungewöhnlichen Zeichen.",
+      "zone_invalid": "Setzen Sie die Stecknadel auf die Karte: Das ist die Mitte Ihres Einsatzgebiets.",
+      "radius_invalid": "Der Fahrtradius beträgt 1 bis 25 km.",
+      "timezone_unknown": "Wählen Sie eine Zeitzone aus der Liste.",
+      "skills_required": "Wählen Sie mindestens ein Gewerk.",
+      "zone_required": "Setzen Sie die Stecknadel auf die Karte: Ohne Einsatzgebiet gibt es nichts zu zeigen.",
+      "timezone_required": "Wählen Sie Ihre Zeitzone: Ohne sie kann «jetzt verfügbar» nicht ermittelt werden.",
+      "hours_empty": "Markieren Sie im Zeitplan mindestens einen Tagesabschnitt.",
+      "unauth": "Melden Sie sich erneut an."
+    }
+  },
+  "proChats": {
+    "title": "Service-Unterhaltungen",
+    "none": "Noch keine Unterhaltungen. Sie beginnen von einer Spezialistenkarte aus.",
+    "noPreview": "Noch keine Nachrichten",
+    "hint": "Eine Liste für beide Seiten: Die Seite ergibt sich aus der Unterhaltung selbst.",
+    "back": "Unterhaltungen",
+    "openCard": "Spezialistenkarte öffnen",
+    "empty": "In dieser Unterhaltung noch keine Nachrichten.",
+    "you": "Sie",
+    "withdrawn": "Nachricht zurückgezogen",
+    "placeholder": "Nachricht schreiben",
+    "send": "Senden",
+    "readOnly": "Diese Unterhaltung wurde vom Spezialisten geschlossen.",
+    "block": "Diese Unterhaltung schließen",
+    "blockConfirm": "Schließen",
+    "blockReasonPlaceholder": "Grund, für Ihre Unterlagen",
+    "cancel": "Abbrechen",
+    "unblock": "Unterhaltung wieder öffnen",
+    "blockedByYou": "Du hast diese Unterhaltung geschlossen: {reason}",
+    "blockedForYou": "Der Spezialist hat diese Unterhaltung geschlossen.",
+    "blockedMark": "geschlossen",
+    "role": {
+      "SPECIALIST": "Du bist hier der Spezialist",
+      "CUSTOMER": "Du bist hier der Kunde"
+    },
+    "sideName": {
+      "SPECIALIST": "Spezialist",
+      "CUSTOMER": "Kunde"
+    },
+    "err": {
+      "body_required": "Schreibe ein paar Worte.",
+      "body_too_long": "Die Nachricht ist zu lang.",
+      "daily_limit": "Du hast das heutige Nachrichtenlimit erreicht.",
+      "unanswered_limit": "Warte auf eine Antwort, bevor du wieder schreibst.",
+      "blocked": "Diese Unterhaltung ist geschlossen.",
+      "profile_off": "Dieser Spezialist nimmt derzeit keine Anfragen an.",
+      "self_thread": "Das ist dein eigenes Profil.",
+      "unauth": "Melde dich erneut an.",
+      "not_found": "Unterhaltung nicht gefunden.",
+      "reason_required": "Gib einen kurzen Grund an (mindestens drei Zeichen).",
+      "not_specialist": "Das kann nur der Spezialist."
+    }
   }
 }

@@ -2307,7 +2307,8 @@
         "loyalty": "Vaša razina i povrat novca",
         "admin": "Redovi i slučajevi",
         "appearance": "Boja obruba svake pločice",
-        "receipts": "Računi za vaše kupnje"
+        "receipts": "Računi za vaše kupnje",
+        "specialist": "Ponudite svoje vještine susjedima"
       }
     },
     "appearance": {
@@ -3822,6 +3823,16 @@
     },
     "automation": {
       "subject": "{company}: {rule}"
+    },
+    "specialistMessage": {
+      "toSpecialist": {
+        "subject": "{who} vam je pisao na Trientesu",
+        "body": "Susjed ima pitanje o vašem radu."
+      },
+      "toCustomer": {
+        "subject": "{who} vam je odgovorio na Trientesu",
+        "body": "Specijalist je odgovorio na vašu poruku."
+      }
     }
   },
   "captcha": {
@@ -6096,5 +6107,208 @@
     "calendar": "Dodati u kalendar",
     "calendarSaved": "Datoteka kalendara spremljena",
     "calendarSummary": "Otvoreno: {name}"
+  },
+  "specialist": {
+    "metaTitle": "{name} — specijalist na Trientesu",
+    "metaDescription": "{name} preuzima poslove u blizini.",
+    "notFoundTitle": "Specijalist nije pronađen",
+    "noSkills": "Zanimanje nije postavljeno",
+    "since": "Na Trientesu od {date}",
+    "openMap": "Prikažite na karti",
+    "editMine": "Uredite moj profil specijalista",
+    "aboutHeading": "O meni",
+    "whereHeading": "Gdje i kada",
+    "zone": "Područje dolaska",
+    "zoneRadius": "{km} km oko odabranog središta",
+    "zoneWithLabel": "{km} km oko {place}",
+    "now": "Upravo sada",
+    "noHours": "Radno vrijeme još nije postavljeno.",
+    "zoneNote": "Karta prikazuje središte područja dolaska, a ne kućnu adresu.",
+    "priceHeading": "Cijena",
+    "priceNote": "Točan iznos dogovara se na licu mjesta prije početka rada.",
+    "ratingHeading": "Ocjena i poslovi",
+    "ratingSoon": "Još nema ocjene: ocjena se dodjeljuje nakon potpisanog primopredajnog zapisnika, a narudžbe još nisu otvorene na platformi.",
+    "duty": {
+      "free": "Dostupno sada",
+      "busy": "Zauzeto",
+      "off_schedule": "Izvan radnog vremena",
+      "unknown": "Dostupnost nije postavljena"
+    },
+    "slot": {
+      "morning": "Jutro",
+      "day": "Dan",
+      "evening": "Večer"
+    },
+    "day": {
+      "mon": "Ponedjeljak",
+      "tue": "Utorak",
+      "wed": "Srijeda",
+      "thu": "Četvrtak",
+      "fri": "Petak",
+      "sat": "Subota",
+      "sun": "Nedjelja"
+    },
+    "dayShort": {
+      "mon": "Pon",
+      "tue": "Uto",
+      "wed": "Sri",
+      "thu": "Čet",
+      "fri": "Pet",
+      "sat": "Sub",
+      "sun": "Ned"
+    },
+    "skill": {
+      "plumber": "Vodoinstalater",
+      "electrician": "Električar",
+      "handyman": "Kućni majstor",
+      "tiler": "Keramičar",
+      "painter": "Soboslikar",
+      "carpenter": "Stolar",
+      "furniture": "Montaža namještaja",
+      "locksmith": "Brave",
+      "appliance": "Popravak kućanskih aparata",
+      "cleaning": "Čišćenje",
+      "moving": "Pomoć pri selidbi",
+      "gardening": "Vrtlarske usluge",
+      "it": "Pomoć s računalom",
+      "tutor": "Instrukcije",
+      "beauty": "Usluge ljepote",
+      "other": "Nešto drugo"
+    },
+    "write": {
+      "open": "Napišite poruku",
+      "openThread": "Otvorite razgovor",
+      "signIn": "Prijavite se za pisanje",
+      "placeholder": "Opišite posao: što nije u redu, gdje i kada vam odgovara.",
+      "send": "Pošalji",
+      "cancel": "Odustani",
+      "hint": "Stručnjak odgovara u Trientes profilu; vaš broj telefona ostaje privatan.",
+      "err": {
+        "body_required": "Napišite nekoliko riječi o poslu.",
+        "body_too_long": "Poruka je preduga.",
+        "daily_limit": "Dosegnuli ste današnje ograničenje poruka.",
+        "unanswered_limit": "Pričekajte odgovor prije ponovnog pisanja.",
+        "blocked": "Stručnjak je zatvorio ovaj razgovor.",
+        "profile_off": "Ovaj stručnjak trenutačno ne prima zahtjeve.",
+        "self_thread": "Ovo je vaš vlastiti profil.",
+        "unauth": "Prijavite se za pisanje.",
+        "not_found": "Stručnjak nije pronađen.",
+        "reason_required": "Navedite kratak razlog.",
+        "not_specialist": "To može učiniti samo stručnjak."
+      }
+    }
+  },
+  "cabinetSpecialist": {
+    "title": "Profil stručnjaka",
+    "intro": "Drugi sloj vašeg računa: uključite ga i susjedi vas vide u navigatoru dok ste slobodni. Isključite ga bilo koji dan — vaše djelatnosti, područje i raspored ostaju vaši.",
+    "save": "Spremi",
+    "saved": "Spremljeno",
+    "switch": {
+      "heading": "Profil",
+      "onText": "Uključeno: susjedi vas vide na karti dok ste slobodni i unutar svog rasporeda.",
+      "offText": "Isključeno: niste na karti i zahtjevi ne stižu do vas.",
+      "turnOn": "Uključite profil stručnjaka",
+      "turnOff": "Isključite profil",
+      "free": "Dostupan sada",
+      "busy": "Zauzet",
+      "preview": "Pogledajte svoju javnu karticu"
+    },
+    "skills": {
+      "heading": "Djelatnosti",
+      "hint": "Do {max} — odaberite što doista radite."
+    },
+    "about": {
+      "heading": "O vama",
+      "headline": "Jedan redak",
+      "headlinePlaceholder": "Vodoinstalaterski radovi i sitni popravci, dolazak isti dan",
+      "text": "Opis",
+      "textPlaceholder": "Što radite, koje alate donosite, kako radite.",
+      "price": "Cijena",
+      "pricePlaceholder": "od 45 EUR, izlazak 15 EUR",
+      "priceHint": "Slobodan tekst, ne broj: točan iznos dogovara se na licu mjesta. Narudžbe i plaćanje još nisu otvoreni."
+    },
+    "zone": {
+      "heading": "Područje dolaska",
+      "searchPlaceholder": "Ulica, četvrt ili grad",
+      "search": "Pronaći na karti",
+      "here": "Upotrijebiti moju lokaciju",
+      "statusSearching": "Pretraživanje…",
+      "statusPinned": "Igla je postavljena — povucite je ako je središte drugdje.",
+      "statusNone": "Ništa nije pronađeno. Pokušajte s ulicom ili četvrti.",
+      "statusEmpty": "Još nema igle: dodirnite kartu ili potražite mjesto.",
+      "noMap": "Ovaj preglednik ne može prikazati kartu; potražite mjesto po nazivu.",
+      "radius": "Radijus",
+      "radiusValue": "{km} km",
+      "label": "Kako nazvati ovo mjesto",
+      "labelPlaceholder": "Fleischmarkt, četvrt Žižkov",
+      "hint": "Karta prikazuje središte područja, ne vaš dom: uopće ne tražimo kućnu adresu."
+    },
+    "hours": {
+      "heading": "Raspored",
+      "on": "da",
+      "timezone": "Vremenska zona",
+      "timezoneEmpty": "Nije odabrano",
+      "hint": "Tri dijela dana umjesto točnih sati: majstor na putu planira jutra i večeri, ne četvrtine sata."
+    },
+    "err": {
+      "too_many_skills": "Do pet zanata: više zvuči kao «Popravljam sve», to jest, ništa.",
+      "headline_too_long": "Jednoredni naslov je predug.",
+      "about_too_long": "Opis je predug.",
+      "price_too_long": "Redak s cijenom je predug.",
+      "zone_label_too_long": "Naziv mjesta je predug.",
+      "text_has_link": "Uklonite poveznicu: tekst profila ne sadrži poveznice.",
+      "bad_chars": "Uklonite neuobičajene znakove.",
+      "zone_invalid": "Stavite iglu na kartu: to je središte vašeg područja dolaska.",
+      "radius_invalid": "Radijus dolaska je 1 do 25 km.",
+      "timezone_unknown": "Odaberite vremensku zonu s popisa.",
+      "skills_required": "Odaberite barem jedan zanat.",
+      "zone_required": "Stavite iglu na kartu: bez područja dolaska nema što prikazati.",
+      "timezone_required": "Odaberite svoju vremensku zonu: bez nje se «dostupan sada» ne može odrediti.",
+      "hours_empty": "Označite barem jedan dio dana u rasporedu.",
+      "unauth": "Prijavite se ponovno."
+    }
+  },
+  "proChats": {
+    "title": "Razgovori o uslugama",
+    "none": "Još nema razgovora. Počinju s kartice stručnjaka.",
+    "noPreview": "Još nema poruka",
+    "hint": "Jedan popis za obje strane: strana se preuzima iz samog razgovora.",
+    "back": "Razgovori",
+    "openCard": "Otvoriti karticu stručnjaka",
+    "empty": "U ovom razgovoru još nema poruka.",
+    "you": "Vi",
+    "withdrawn": "Poruka povučena",
+    "placeholder": "Napišite poruku",
+    "send": "Poslati",
+    "readOnly": "Ovaj je razgovor zatvoren od strane stručnjaka.",
+    "block": "Zatvoriti ovaj razgovor",
+    "blockConfirm": "Zatvoriti",
+    "blockReasonPlaceholder": "Razlog, za vlastitu evidenciju",
+    "cancel": "Odustati",
+    "unblock": "Ponovno otvoriti razgovor",
+    "blockedByYou": "Zatvorili ste ovaj razgovor: {reason}",
+    "blockedForYou": "Stručnjak je zatvorio ovaj razgovor.",
+    "blockedMark": "zatvoreno",
+    "role": {
+      "SPECIALIST": "Ovdje ste stručnjak",
+      "CUSTOMER": "Ovdje ste klijent"
+    },
+    "sideName": {
+      "SPECIALIST": "Stručnjak",
+      "CUSTOMER": "Klijent"
+    },
+    "err": {
+      "body_required": "Napišite nekoliko riječi.",
+      "body_too_long": "Poruka je predugačka.",
+      "daily_limit": "Dostigli ste današnje ograničenje poruka.",
+      "unanswered_limit": "Pričekajte odgovor prije ponovnog pisanja.",
+      "blocked": "Ovaj je razgovor zatvoren.",
+      "profile_off": "Ovaj stručnjak trenutačno ne prima zahtjeve.",
+      "self_thread": "Ovo je vaš vlastiti profil.",
+      "unauth": "Prijavite se ponovno.",
+      "not_found": "Razgovor nije pronađen.",
+      "reason_required": "Navedite kratak razlog (barem tri znaka).",
+      "not_specialist": "To može učiniti samo stručnjak."
+    }
   }
 }

@@ -2307,7 +2307,8 @@
         "loyalty": "Seviyeniz ve nakit iade",
         "admin": "Kuyruklar ve vakalar",
         "appearance": "Her kutucuğun kenarlık rengi",
-        "receipts": "Satın alımlarınızın makbuzları"
+        "receipts": "Satın alımlarınızın makbuzları",
+        "specialist": "Becerilerinizi komşularınıza sunun"
       }
     },
     "appearance": {
@@ -3822,6 +3823,16 @@
     },
     "automation": {
       "subject": "{company}: {rule}"
+    },
+    "specialistMessage": {
+      "toSpecialist": {
+        "subject": "{who} size Trientes üzerinden yazdı",
+        "body": "Bir komşunun işiniz hakkında bir sorusu var."
+      },
+      "toCustomer": {
+        "subject": "{who} size Trientes üzerinden yanıt verdi",
+        "body": "Uzman mesajınızı yanıtladı."
+      }
     }
   },
   "captcha": {
@@ -6096,5 +6107,208 @@
     "calendar": "Takvime ekle",
     "calendarSaved": "Takvim dosyası kaydedildi",
     "calendarSummary": "Açık: {name}"
+  },
+  "specialist": {
+    "metaTitle": "{name} — Trientes'te uzman",
+    "metaDescription": "{name} yakınlarda işleri kabul ediyor.",
+    "notFoundTitle": "Uzman bulunamadı",
+    "noSkills": "Meslek belirlenmedi",
+    "since": "{date} tarihinden beri Trientes'te",
+    "openMap": "Haritada göster",
+    "editMine": "Uzman profilimi düzenle",
+    "aboutHeading": "Hakkında",
+    "whereHeading": "Nerede ve ne zaman",
+    "zone": "Hizmet bölgesi",
+    "zoneRadius": "Seçilen merkezin çevresinde {km} km",
+    "zoneWithLabel": "{place} çevresinde {km} km",
+    "now": "Şu anda",
+    "noHours": "Çalışma saatleri henüz ayarlanmadı.",
+    "zoneNote": "Harita, ev adresini değil, hizmet bölgesinin merkezini gösterir.",
+    "priceHeading": "Fiyat",
+    "priceNote": "Kesin tutar, işe başlamadan önce yerinde kararlaştırılır.",
+    "ratingHeading": "Değerlendirme ve işler",
+    "ratingSoon": "Henüz değerlendirme yok: puan, imzalı teslim tutanağından sonra verilir ve platformda siparişler henüz açık değil.",
+    "duty": {
+      "free": "Şu anda müsait",
+      "busy": "Meşgul",
+      "off_schedule": "Çalışma saatleri dışında",
+      "unknown": "Müsaitlik ayarlanmadı"
+    },
+    "slot": {
+      "morning": "Sabah",
+      "day": "Gündüz",
+      "evening": "Akşam"
+    },
+    "day": {
+      "mon": "Pazartesi",
+      "tue": "Salı",
+      "wed": "Çarşamba",
+      "thu": "Perşembe",
+      "fri": "Cuma",
+      "sat": "Cumartesi",
+      "sun": "Pazar"
+    },
+    "dayShort": {
+      "mon": "Pzt",
+      "tue": "Sal",
+      "wed": "Çar",
+      "thu": "Per",
+      "fri": "Cum",
+      "sat": "Cmt",
+      "sun": "Paz"
+    },
+    "skill": {
+      "plumber": "Tesisatçı",
+      "electrician": "Elektrikçi",
+      "handyman": "Usta",
+      "tiler": "Fayans ustası",
+      "painter": "Boyacı",
+      "carpenter": "Marangoz",
+      "furniture": "Mobilya montajı",
+      "locksmith": "Çilingir",
+      "appliance": "Beyaz eşya tamiri",
+      "cleaning": "Temizlik",
+      "moving": "Taşınma yardımı",
+      "gardening": "Bahçe işleri",
+      "it": "Bilgisayar yardımı",
+      "tutor": "Özel ders",
+      "beauty": "Güzellik hizmetleri",
+      "other": "Başka bir şey"
+    },
+    "write": {
+      "open": "Mesaj yaz",
+      "openThread": "Sohbeti aç",
+      "signIn": "Yazmak için giriş yap",
+      "placeholder": "İşi anlatın: neyin yanlış olduğunu, nerede olduğunu ve size ne zaman uyduğunu.",
+      "send": "Gönder",
+      "cancel": "İptal",
+      "hint": "Uzman, Trientes cabinet içinde yanıt verir; telefon numaranız gizli kalır.",
+      "err": {
+        "body_required": "İş hakkında birkaç kelime yazın.",
+        "body_too_long": "Mesaj çok uzun.",
+        "daily_limit": "Bugünkü mesaj sınırına ulaştınız.",
+        "unanswered_limit": "Tekrar yazmadan önce yanıt bekleyin.",
+        "blocked": "Uzman bu konuşmayı kapattı.",
+        "profile_off": "Bu uzman şu anda istek kabul etmiyor.",
+        "self_thread": "Bu sizin kendi profiliniz.",
+        "unauth": "Yazmak için oturum açın.",
+        "not_found": "Uzman bulunamadı.",
+        "reason_required": "Kısa bir gerekçe verin.",
+        "not_specialist": "Bunu yalnızca uzman yapabilir."
+      }
+    }
+  },
+  "cabinetSpecialist": {
+    "title": "Uzman profili",
+    "intro": "Hesabınızın ikinci katmanı: Açtığınızda, müsaitken komşular sizi navigatörde görür. İstediğiniz gün kapatın — meslekleriniz, bölgeniz ve programınız sizde kalır.",
+    "save": "Kaydet",
+    "saved": "Kaydedildi",
+    "switch": {
+      "heading": "Profil",
+      "onText": "Açık: müsaitken ve programınız dahilindeyken komşular sizi haritada görür.",
+      "offText": "Kapalı: haritada yoksunuz ve istekler size ulaşmaz.",
+      "turnOn": "Uzman profilini aç",
+      "turnOff": "Profili kapat",
+      "free": "Şu anda müsait",
+      "busy": "Meşgul",
+      "preview": "Herkese açık kartınızı görün"
+    },
+    "skills": {
+      "heading": "Meslekler",
+      "hint": "En fazla {max} — gerçekten yaptıklarınızı seçin."
+    },
+    "about": {
+      "heading": "Hakkınızda",
+      "headline": "Tek satır",
+      "headlinePlaceholder": "Sıhhi tesisat ve küçük onarımlar, aynı gün ziyaret",
+      "text": "Açıklama",
+      "textPlaceholder": "Ne yaptığınız, hangi araçları getirdiğiniz, nasıl çalıştığınız.",
+      "price": "Fiyat",
+      "pricePlaceholder": "45 EUR'dan itibaren, çağrı ücreti 15 EUR",
+      "priceHint": "Serbest bir satırdır, sayı değil: net tutar sahada kararlaştırılır. Sipariş ve ödeme henüz açık değil."
+    },
+    "zone": {
+      "heading": "Hizmet alanı",
+      "searchPlaceholder": "Cadde, semt veya şehir",
+      "search": "Haritada bul",
+      "here": "Konumumu kullan",
+      "statusSearching": "Aranıyor…",
+      "statusPinned": "İşaretçi ayarlandı — merkez başka yerdeyse sürükleyin.",
+      "statusNone": "Hiçbir şey bulunamadı. Bir cadde ya da semt deneyin.",
+      "statusEmpty": "Henüz işaretçi yok: haritaya dokunun ya da bir yer arayın.",
+      "noMap": "Bu tarayıcı haritayı çizemiyor; yeri ismiyle arayın.",
+      "radius": "Yarıçap",
+      "radiusValue": "{km} km",
+      "label": "Bu yere ne ad verelim",
+      "labelPlaceholder": "Fleischmarkt, Zizkov semti",
+      "hint": "Harita alanın merkezini gösterir, evinizi değil: ev adresini hiç sormuyoruz."
+    },
+    "hours": {
+      "heading": "Program",
+      "on": "evet",
+      "timezone": "Saat dilimi",
+      "timezoneEmpty": "Seçilmedi",
+      "hint": "Günün belirli saatleri yerine üç bölüm: yolda olan usta çeyrek saatleri değil, sabahları ve akşamları tutar."
+    },
+    "err": {
+      "too_many_skills": "En fazla beş iş: daha fazlası «Her şeyi yaparım», yani hiçbir şey, diye anlaşılır.",
+      "headline_too_long": "Tek satırlık ifade çok uzun.",
+      "about_too_long": "Açıklama çok uzun.",
+      "price_too_long": "Fiyat satırı çok uzun.",
+      "zone_label_too_long": "Yer adı çok uzun.",
+      "text_has_link": "Bağlantıyı kaldırın: profil metninde bağlantı olmaz.",
+      "bad_chars": "Olağandışı karakterleri kaldırın.",
+      "zone_invalid": "Haritaya işaretçiyi koyun: bu, çalışma alanınızın merkezidir.",
+      "radius_invalid": "Gezi yarıçapı 1–25 km'dir.",
+      "timezone_unknown": "Listeden bir saat dilimi seçin.",
+      "skills_required": "En az bir iş seçin.",
+      "zone_required": "Haritaya işaretçiyi koyun: çalışma alanı olmadan gösterilecek bir şey yok.",
+      "timezone_required": "Saat diliminizi seçin: olmadan «şimdi müsait» hesaplanamaz.",
+      "hours_empty": "Programda günün en az bir bölümünü işaretleyin.",
+      "unauth": "Yeniden oturum açın."
+    }
+  },
+  "proChats": {
+    "title": "Hizmet sohbetleri",
+    "none": "Henüz sohbet yok. Bir uzmanın kartından başlarlar.",
+    "noPreview": "Henüz mesaj yok",
+    "hint": "Her iki taraf için tek liste: taraf, sohbetin kendisinden alınır.",
+    "back": "Sohbetler",
+    "openCard": "Uzman kartını aç",
+    "empty": "Bu sohbette henüz mesaj yok.",
+    "you": "Siz",
+    "withdrawn": "Mesaj geri çekildi",
+    "placeholder": "Bir mesaj yaz",
+    "send": "Gönder",
+    "readOnly": "Bu görüşme uzman tarafından kapatıldı.",
+    "block": "Bu görüşmeyi kapat",
+    "blockConfirm": "Kapat",
+    "blockReasonPlaceholder": "Gerekçe, kayıtlarınız için",
+    "cancel": "İptal",
+    "unblock": "Görüşmeyi yeniden aç",
+    "blockedByYou": "Bu görüşmeyi kapattınız: {reason}",
+    "blockedForYou": "Bu görüşmeyi uzman kapattı.",
+    "blockedMark": "kapalı",
+    "role": {
+      "SPECIALIST": "Burada uzmansınız",
+      "CUSTOMER": "Burada müşterisiniz"
+    },
+    "sideName": {
+      "SPECIALIST": "Uzman",
+      "CUSTOMER": "Müşteri"
+    },
+    "err": {
+      "body_required": "Birkaç kelime yazın.",
+      "body_too_long": "Mesaj çok uzun.",
+      "daily_limit": "Bugünün mesaj sınırına ulaştınız.",
+      "unanswered_limit": "Yeniden yazmadan önce yanıt bekleyin.",
+      "blocked": "Bu görüşme kapalı.",
+      "profile_off": "Bu uzman şu anda istek kabul etmiyor.",
+      "self_thread": "Bu sizin kendi profiliniz.",
+      "unauth": "Yeniden oturum açın.",
+      "not_found": "Görüşme bulunamadı.",
+      "reason_required": "Kısa bir gerekçe yazın (en az üç karakter).",
+      "not_specialist": "Bunu yalnızca uzman yapabilir."
+    }
   }
 }
