@@ -4,6 +4,7 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { getViewerCompanyById, canSeeSection, canEditSection } from "@/lib/business";
 import { prisma } from "@/lib/prisma";
 import { editKind } from "@/lib/products/rules";
+import { stewardCompanyId } from "@/lib/products/notify";
 import { readProductHistory, readPendingRevisions } from "@/lib/products/read";
 import { ProductForm } from "@/components/product/product-form";
 import { emptyProduct, type ProductFormValues } from "@/lib/products/form-values";
@@ -18,6 +19,7 @@ import { productLadder, ladderProgress } from "@/lib/products/ladder";
 import { unitsForKind } from "@/lib/products/kinds";
 import { ProductLadder } from "@/components/cabinet/product-ladder";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
+import { ADMIN_BUTTON } from "@/lib/admin-ui";
 
 export const dynamic = "force-dynamic";
 
@@ -42,8 +44,18 @@ export default async function CompanyProductEditor({
   if (!creating && !product) notFound();
 
   if (!canSeeSection(permissions, "products")) notFound();
+  // Чужой черновик этот экран не показывает вовсе: иначе его имя светилось бы в
+  // хлебных крошках, хотя снаружи паспорта нет (слайс DH).
+  if (product && product.publishedAt === null && stewardCompanyId(product) !== company.id) notFound();
   const gate = editKind(
-    product ?? { ownerCompanyId: null, suspendedAt: null, mergedIntoId: null, deletedAt: null },
+    product ?? {
+      ownerCompanyId: null,
+      createdByCompanyId: company.id,
+      publishedAt: null,
+      suspendedAt: null,
+      mergedIntoId: null,
+      deletedAt: null,
+    },
     {
       id: company.id,
       status: company.status,
@@ -139,6 +151,20 @@ export default async function CompanyProductEditor({
         <span>{creating ? t("create") : product!.name}</span>
       </nav>
 
+      {/* Черновик: пока паспорт не опубликован, его видит только команда — и отсюда он
+          уходит в общее облако (слайс DH, ТЗ WPP 9.1). */}
+      {product && product.publishedAt === null ? (
+        <section className="mb-6 rounded-[22px] border border-hairline bg-card p-4">
+          <h2 className="text-sm font-semibold mb-1">{t("draftHeading")}</h2>
+          <p className="text-[13px] text-muted mb-3">{t("draftHint")}</p>
+          {gate === "direct" && product.createdByCompanyId === company.id ? (
+            <Link href={`${companyBase}/products/${product.id}/publish`} className={ADMIN_BUTTON}>
+              {t("publish.open")}
+            </Link>
+          ) : null}
+        </section>
+      ) : null}
+
       {gate === "forbidden" ? (
         <p className="text-sm text-muted border border-hairline rounded-md p-3">{t(`error.forbidden`)}</p>
       ) : (
@@ -148,6 +174,7 @@ export default async function CompanyProductEditor({
           initial={initial}
           mode={creating ? "create" : "edit"}
           willPropose={gate === "revision"}
+          published={product ? product.publishedAt !== null : false}
         />
       )}
 

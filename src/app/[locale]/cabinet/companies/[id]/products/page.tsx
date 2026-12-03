@@ -84,6 +84,8 @@ export default async function CompanyProductsPage({
                   {r.gtin ? <span className="num">{r.gtin} · </span> : null}
                   {t(`category.${r.category}`)}
                   {r.ownerCompanyId === company.id ? <span className="text-accent"> · {t("yours")}</span> : null}
+                  {/* Черновик виден только команде: снаружи такого паспорта нет нигде. */}
+                  {r.publishedAt === null ? <span className="text-accent"> · {t("draft")}</span> : null}
                   {r.suspendedAt ? <span className="text-red-500"> · {t("suspended")}</span> : null}
                 </div>
               </div>

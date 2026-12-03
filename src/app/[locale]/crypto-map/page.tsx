@@ -8,6 +8,7 @@ import { parseSkillFilter } from "@/lib/specialists/directory";
 import { LIVE_CARD_COMPANY, PUBLIC_COMPANY } from "@/lib/company-visibility";
 import { parseCoinSelector, parsePointId } from "@/lib/crypto-map";
 import { getAcceptanceArea } from "@/lib/coin-card-acceptance";
+import { VISIBLE_PRODUCT } from "@/lib/products/read";
 import { readProductOffers } from "@/lib/products/offers-read";
 import type { MapArea, MapFocus } from "@/lib/map-start";
 import { CryptoMapSection } from "@/components/coin-detail/crypto-map-section";
@@ -116,7 +117,9 @@ async function resolveArea(selector: ReturnType<typeof parseCoinSelector>): Prom
 async function resolveProductArea(slug: string): Promise<MapArea | null> {
   try {
     const product = await prisma.product.findFirst({
-      where: { slug, deletedAt: null, suspendedAt: null, mergedIntoId: null },
+      // Правило видимости одно: черновик наружу не идёт, и прямоугольник его полок
+      // камеру карты не наводит (слайс DH).
+      where: { slug, ...VISIBLE_PRODUCT },
       select: { id: true },
     });
     if (!product) return null;

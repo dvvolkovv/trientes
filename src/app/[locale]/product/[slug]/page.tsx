@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { SUPPORTED_LOCALES } from "@/lib/locales";
 import { readProductBySlug } from "@/lib/products/read";
+import { canSeeDraft } from "@/lib/products/draft-access";
 import { tokenizationReadiness } from "@/lib/products/rules";
 import { passportLevel } from "@/lib/products/level";
 import { templateFor } from "@/lib/products/templates";
@@ -25,6 +26,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const title = product.brand ? `${product.name} — ${product.brand}` : product.name;
   return {
     title: { absolute: `${title} · Trientes` },
+    // Черновик поисковым машинам не отдаём: страница и так 404 для чужого, но помета
+    // честнее молчания.
+    robots: product.publishedAt === null ? { index: false, follow: false } : undefined,
     description: product.description.slice(0, 200),
     alternates: {
       canonical: `${SITE}/${locale}/product/${slug}`,
@@ -106,6 +110,10 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
   if (product.mergedIntoId && product.mergedInto) permanentRedirect(`/${locale}/product/${product.mergedInto.slug}`);
   // Снятый надзором паспорт в каталоге не показывается вовсе.
   if (product.suspendedAt) notFound();
+  // Черновик — только своей команде: ей нужно посмотреть страницу покупателя до того, как
+  // она подпишет согласие на публикацию (слайс DH).
+  const draft = product.publishedAt === null;
+  if (draft && !(await canSeeDraft(product))) notFound();
 
   const photos = photosOf(product.photos);
   const attributes = attributesOf(product.attributes);
@@ -142,6 +150,9 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
 
   return (
     <main className="max-w-[1100px] mx-auto px-4 md:px-12 py-10">
+      {draft ? (
+        <p className="mb-6 rounded-md border border-hairline bg-card p-3 text-sm">{t("draftNotice")}</p>
+      ) : null}
       <nav className="text-xs text-muted mb-6">
         <Link href={`/${locale}/products`} className="hover:text-foreground">
           {t("title")}

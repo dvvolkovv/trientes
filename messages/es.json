@@ -3898,6 +3898,24 @@
     "dossierDenied": {
       "text": "Un especialista rechazó tu solicitud de acceso al expediente en Trientes.",
       "subject": "Acceso al expediente rechazado"
+    },
+    "passport": {
+      "published": {
+        "subject": "Pasaporte publicado: {name}",
+        "body": "El pasaporte “{name}” está ahora publicado en la nube global de Trientes. Número de pasaporte: {number}."
+      },
+      "seller_joined": {
+        "subject": "Nuevo vendedor en tu pasaporte: {name}",
+        "body": "Se ha adjuntado una nueva oferta al pasaporte “{name}” ({number}). Vendedor: {actor}."
+      },
+      "revision_proposed": {
+        "subject": "Edición propuesta para {name}",
+        "body": "{actor} propone cambios al pasaporte “{name}” ({number}). Tú decides si aceptarlos."
+      },
+      "claim_requested": {
+        "subject": "Propiedad solicitada para {name}",
+        "body": "{actor} solicita hacerse cargo del pasaporte “{name}” ({number}) como su fabricante. Nuestros moderadores están revisando la solicitud."
+      }
     }
   },
   "captcha": {
@@ -4243,7 +4261,8 @@
     "attrKeyPlaceholder": "Propiedad",
     "attrValuePlaceholder": "Valor",
     "attrUnitPlaceholder": "Unidad",
-    "attrAdd": "Añadir una propiedad"
+    "attrAdd": "Añadir una propiedad",
+    "draftNotice": "Borrador: este pasaporte es visible solo para tu empresa. No aparece en el catálogo ni en la búsqueda hasta que lo publiques en la nube de Trientes."
   },
   "cabinetProducts": {
     "title": "Productos",
@@ -4349,11 +4368,16 @@
       "upload_failed": "Error al cargar.",
       "failed": "No se pudo guardar.",
       "kind_invalid": "Elige el tipo de artículo.",
-      "attr_invalid": "Una de las propiedades no encaja con su campo: un número debe ser un número, y un valor de una lista debe elegirse de la lista."
+      "attr_invalid": "Una de las propiedades no encaja con su campo: un número debe ser un número, y un valor de una lista debe elegirse de la lista.",
+      "gtin_taken_draft": "Este código de barras pertenece al borrador de pasaporte de otra empresa. No podemos mostrarte esa página; escríbenos si crees que el código es tuyo.",
+      "already_published": "Este pasaporte ya está publicado.",
+      "consent_required": "Marca la casilla de consentimiento para publicar.",
+      "incomplete": "Algunos campos obligatorios siguen vacíos."
     },
     "info": {
       "gtin_free": "Aún no hay un pasaporte con este código de barras — eres el primero.",
-      "proposed": "Tu edición fue enviada al fabricante."
+      "proposed": "Tu edición fue enviada al fabricante.",
+      "saved": "Guardado."
     },
     "offerHeading": "Tu oferta",
     "stockHeading": "Tu inventario",
@@ -4405,7 +4429,47 @@
         "paused": "la oferta está pausada"
       }
     },
-    "kindHint": "El tipo determina cómo se mide la disponibilidad y qué botón verá el comprador. Elígelo primero: la plantilla de propiedades de abajo depende de ello."
+    "kindHint": "El tipo determina cómo se mide la disponibilidad y qué botón verá el comprador. Elígelo primero: la plantilla de propiedades de abajo depende de ello.",
+    "draft": "borrador",
+    "draftHeading": "Borrador — solo tu equipo",
+    "draftHint": "Nadie fuera de tu empresa puede ver aún este pasaporte: no aparece en el catálogo, en la búsqueda, en el mapa del sitio ni en ningún escaparate. Publícalo en la nube de Trientes cuando esté listo.",
+    "publish": {
+      "open": "Publicar en la nube de Trientes",
+      "kicker": "Pasaporte mundial",
+      "title": "Publicar en la nube de Trientes",
+      "warning": "Este pasaporte se publicará en la nube global de Trientes. Todo visitante lo verá y otros vendedores podrán adjuntar sus propias ofertas a él.",
+      "number": "Número de pasaporte:",
+      "cloudHeading": "Va a la nube",
+      "cloudField": {
+        "identity": "Nombre, tipo, categoría y marca",
+        "attributes": "Atributos y especificaciones",
+        "media": "Descripción, fotos, video, instrucciones y audio",
+        "documents": "Documentos y confirmaciones",
+        "history": "Número de pasaporte, quién lo creó y el historial de ediciones"
+      },
+      "keptHeading": "Permanece en tu panel",
+      "keptField": {
+        "purchasePrice": "Precio de compra y margen",
+        "suppliers": "Proveedores, órdenes de suministro y contratos",
+        "stock": "Cifras exactas de inventario — los compradores solo ven disponible o no",
+        "internal": "Tareas internas, diario y chat del equipo"
+      },
+      "similarHeading": "Ya existen pasaportes similares",
+      "similarHint": "Comparamos nombres, no cosas: bien podrían ser artículos diferentes. Si uno de ellos es el mismo artículo, adjunta tu propia oferta a él en lugar de crear un segundo pasaporte.",
+      "similarOpen": "Abrir",
+      "similarJoin": "Adjuntar mi oferta",
+      "incompleteHeading": "Aún no hay suficiente para publicar",
+      "fillLink": "Volver al formulario del pasaporte",
+      "consent": "Publico este pasaporte en la nube global de Trientes y entiendo que otros vendedores podrán adjuntar sus ofertas a él.",
+      "noUndo": "Un pasaporte publicado no puede volver a convertirse en borrador: otros vendedores ya pueden depender de él. Solo la plataforma puede retirarlo del catálogo tras una queja.",
+      "sign": "Firmar y publicar",
+      "signing": "Publicando…",
+      "blocked": {
+        "noRight": "Necesitas el permiso de productos en esta empresa para publicar.",
+        "incomplete": "Primero completa lo listado arriba.",
+        "consent": "Marca la casilla de consentimiento de arriba."
+      }
+    }
   },
   "scanner": {
     "open": "Escanear",
@@ -4710,6 +4774,7 @@
       "POINT_UPDATED": "Punto editado",
       "POINT_CLAIMED": "Punto de BTC Map reclamado",
       "PRODUCT_CREATED": "Producto creado",
+      "PRODUCT_PUBLISHED": "Pasaporte publicado en la nube de Trientes",
       "PRODUCT_UPDATED": "Producto editado",
       "PRODUCT_EDIT_REVERTED": "Edición de producto revertida",
       "PRODUCT_CLAIM_SUBMITTED": "Reclamación de fabricante enviada",

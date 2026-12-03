@@ -2638,6 +2638,16 @@ model Product {
   ownerCompanyId     String?
   ownerCompany       Company? @relation("ProductOwner", fields: [ownerCompanyId], references: [id], onDelete: SetNull)
 
+  /// Черновик, пока пусто: такой паспорт видит только команда завёдшего предприятия, а
+  /// снаружи его нет нигде (`VISIBLE_PRODUCT`). Модерации у паспорта по-прежнему нет —
+  /// публикует сам продавец, подписав согласие (слайс DH, ТЗ WPP 9.1).
+  publishedAt           DateTime?
+  /// Кто подписал публикацию. У паспортов, наверстанных миграцией, пусто: подписи не было.
+  publishedById         String?
+  /// Версия правил, с которыми согласились. Страницы правил ещё нет — версия нужна, чтобы
+  /// будущая могла сослаться на то, с чем человек согласился.
+  publishConsentVersion String?
+
   /// Надзор: паспорт снят с каталога до выяснения. Запись остаётся — её видели и по ней
   /// высказались.
   suspendedAt   DateTime?
@@ -2678,6 +2688,7 @@ model Product {
   @@index([createdByCompanyId])
   @@index([suspendedAt])
   @@index([deletedAt])
+  @@index([publishedAt])
 }
 
 /// История правок паспорта: только вставка, как CaseEvent. Откат — новая запись

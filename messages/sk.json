@@ -3898,6 +3898,24 @@
     "dossierDenied": {
       "text": "Špecialista na Trientes zamietol vašu žiadosť o prístup k spisu.",
       "subject": "Prístup k spisu zamietnutý"
+    },
+    "passport": {
+      "published": {
+        "subject": "Pas publikovaný: {name}",
+        "body": "Pas “{name}” je teraz publikovaný v globálnom cloude Trientes. Číslo pasu: {number}."
+      },
+      "seller_joined": {
+        "subject": "Nový predajca na vašom pase: {name}",
+        "body": "K pasu „{name}“ ({number}) bola pripojená nová ponuka. Predajca: {actor}"
+      },
+      "revision_proposed": {
+        "subject": "Navrhnutá úprava pre {name}",
+        "body": "{actor} navrhuje zmeny pre pas “{name}” ({number}). Vy rozhodnete, či ich prijmete."
+      },
+      "claim_requested": {
+        "subject": "Požiadavka na vlastníctvo pre {name}",
+        "body": "{actor} žiada prevziať pas “{name}” ({number}) ako jeho výrobca. Naši moderátori žiadosť posudzujú."
+      }
     }
   },
   "captcha": {
@@ -4135,7 +4153,7 @@
         "0": "Neúplné",
         "1": "Základný",
         "2": "Komerčný",
-        "3": "Expert",
+        "3": "Odborník",
         "4": "Overený"
       },
       "next": "na dosiahnutie L{level} ešte potrebujete",
@@ -4243,7 +4261,8 @@
     "attrKeyPlaceholder": "Vlastnosť",
     "attrValuePlaceholder": "Hodnota",
     "attrUnitPlaceholder": "Jednotka",
-    "attrAdd": "Pridať vlastnosť"
+    "attrAdd": "Pridať vlastnosť",
+    "draftNotice": "Návrh: tento pas je viditeľný len pre vašu spoločnosť. Nie je v katalógu ani vo vyhľadávaní, kým ho nezverejníte v cloude Trientes."
   },
   "cabinetProducts": {
     "title": "Produkty",
@@ -4349,11 +4368,16 @@
       "upload_failed": "Nahrávanie zlyhalo.",
       "failed": "Nepodarilo sa uložiť.",
       "kind_invalid": "Vyberte typ položky.",
-      "attr_invalid": "Jedna z vlastností nezodpovedá svojmu poľu: číslo musí byť číslo a hodnota zo zoznamu musí byť vybratá zo zoznamu."
+      "attr_invalid": "Jedna z vlastností nezodpovedá svojmu poľu: číslo musí byť číslo a hodnota zo zoznamu musí byť vybratá zo zoznamu.",
+      "gtin_taken_draft": "Tento čiarový kód je priradený k návrhu pasu inej spoločnosti. Túto stránku vám nemôžeme zobraziť; napíšte nám, ak si myslíte, že kód je váš.",
+      "already_published": "Tento pas je už zverejnený.",
+      "consent_required": "Na zverejnenie zaškrtnite políčko so súhlasom.",
+      "incomplete": "Niektoré povinné polia sú stále prázdne."
     },
     "info": {
       "gtin_free": "S týmto čiarovým kódom zatiaľ neexistuje žiadny pas — ste prví.",
-      "proposed": "Vaša úprava bola odoslaná výrobcovi."
+      "proposed": "Vaša úprava bola odoslaná výrobcovi.",
+      "saved": "Uložené."
     },
     "offerHeading": "Vaša ponuka",
     "stockHeading": "Vaše zásoby",
@@ -4405,7 +4429,47 @@
         "paused": "ponuka je pozastavená"
       }
     },
-    "kindHint": "Typ určuje, ako sa meria dostupnosť a ktoré tlačidlo kupujúci dostane. Vyberte ho ako prvé: šablóna vlastností nižšie od neho závisí."
+    "kindHint": "Typ určuje, ako sa meria dostupnosť a ktoré tlačidlo kupujúci dostane. Vyberte ho ako prvé: šablóna vlastností nižšie od neho závisí.",
+    "draft": "návrh",
+    "draftHeading": "Návrh — len pre váš tím",
+    "draftHint": "Tento pas zatiaľ nevidí nikto mimo vašej spoločnosti: nie je v katalógu, vo vyhľadávaní, v mape stránok ani na žiadnej výkladnej stránke. Zverejnite ho v cloude Trientes, keď bude pripravený.",
+    "publish": {
+      "open": "Zverejniť v cloude Trientes",
+      "kicker": "Svetový pas",
+      "title": "Zverejniť v cloude Trientes",
+      "warning": "Tento pas bude zverejnený v globálnom cloude Trientes. Uvidí ho každý návštevník a ostatní predajcovia k nemu budú môcť pripojiť svoje vlastné ponuky.",
+      "number": "Číslo pasu:",
+      "cloudHeading": "Ide do cloudu",
+      "cloudField": {
+        "identity": "Názov, typ, kategória a značka",
+        "attributes": "Atribúty a špecifikácie",
+        "media": "Popis, fotografie, video, návody a audio",
+        "documents": "Dokumenty a potvrdenia",
+        "history": "Číslo pasu, kto ho vytvoril a história úprav"
+      },
+      "keptHeading": "Zostáva vo vašom profile",
+      "keptField": {
+        "purchasePrice": "Nákupná cena a marža",
+        "suppliers": "Dodávatelia, objednávky dodávok a zmluvy",
+        "stock": "Presné skladové počty — kupujúci vidia len skladom alebo nie",
+        "internal": "Interné úlohy, denník a tímový chat"
+      },
+      "similarHeading": "Podobné pasy už existujú",
+      "similarHint": "Porovnávame názvy, nie veci: toto môžu byť pokojne odlišné tovary. Ak je niektorý z nich tá istá vec, namiesto vytvárania druhého pasu k nemu pripojte vlastnú ponuku.",
+      "similarOpen": "Otvoriť",
+      "similarJoin": "Pripojiť moju ponuku",
+      "incompleteHeading": "Zatiaľ nie je dosť na zverejnenie",
+      "fillLink": "Späť na formulár pasu",
+      "consent": "Zverejňujem tento pas v globálnom cloude Trientes a chápem, že ostatní predajcovia k nemu budú môcť pripojiť svoje ponuky.",
+      "noUndo": "Zverejnený pas nemožno zmeniť späť na návrh: ostatní predajcovia sa naň už môžu spoliehať. Z katalógu ho môže stiahnuť iba platforma, po podaní sťažnosti.",
+      "sign": "Podpísať a zverejniť",
+      "signing": "Zverejňovanie…",
+      "blocked": {
+        "noRight": "Na zverejnenie potrebujete v tejto spoločnosti oprávnenie pre produkty.",
+        "incomplete": "Najprv vyplňte, čo je uvedené vyššie.",
+        "consent": "Zaškrtnite políčko so súhlasom vyššie."
+      }
+    }
   },
   "scanner": {
     "open": "Skenovať",
@@ -4710,6 +4774,7 @@
       "POINT_UPDATED": "Miesto upravené",
       "POINT_CLAIMED": "Miesto BTC Map nárokované",
       "PRODUCT_CREATED": "Produkt vytvorený",
+      "PRODUCT_PUBLISHED": "Pas zverejnený v cloude Trientes",
       "PRODUCT_UPDATED": "Produkt upravený",
       "PRODUCT_EDIT_REVERTED": "Úprava produktu vrátená",
       "PRODUCT_CLAIM_SUBMITTED": "Nárok výrobcu odoslaný",

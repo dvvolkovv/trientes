@@ -122,10 +122,17 @@ export function validateOffer(input: OfferInput): { ok: true; value: OfferValue 
 export function offerVisible(
   offer: { status: "ACTIVE" | "PAUSED" },
   company: { status: "PENDING" | "APPROVED" | "REJECTED"; suspendedAt: Date | null; deletedAt: Date | null },
-  product: { suspendedAt: Date | null; deletedAt: Date | null; mergedIntoId: string | null },
+  product: {
+    /** Черновик (пусто) наружу не идёт: цена вела бы на страницу, которой снаружи нет. */
+    publishedAt: Date | null;
+    suspendedAt: Date | null;
+    deletedAt: Date | null;
+    mergedIntoId: string | null;
+  },
 ): boolean {
   if (offer.status !== "ACTIVE") return false;
   if (company.status !== "APPROVED" || company.suspendedAt || company.deletedAt) return false;
+  if (!product.publishedAt) return false;
   if (product.suspendedAt || product.deletedAt || product.mergedIntoId) return false;
   return true;
 }

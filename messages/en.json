@@ -3898,6 +3898,24 @@
     "dossierDenied": {
       "text": "A specialist declined your dossier access request on Trientes.",
       "subject": "Dossier access declined"
+    },
+    "passport": {
+      "published": {
+        "subject": "Passport published: {name}",
+        "body": "The passport “{name}” is now published in the global Trientes cloud. Passport number: {number}."
+      },
+      "seller_joined": {
+        "subject": "New seller on your passport: {name}",
+        "body": "A new offer has been attached to the passport “{name}” ({number}). Seller: {actor}."
+      },
+      "revision_proposed": {
+        "subject": "Edit proposed for {name}",
+        "body": "{actor} proposes changes to the passport “{name}” ({number}). You decide whether to accept them."
+      },
+      "claim_requested": {
+        "subject": "Ownership requested for {name}",
+        "body": "{actor} asks to take over the passport “{name}” ({number}) as its manufacturer. Our moderators are reviewing the request."
+      }
     }
   },
   "captcha": {
@@ -4243,7 +4261,8 @@
     "attrKeyPlaceholder": "Property",
     "attrValuePlaceholder": "Value",
     "attrUnitPlaceholder": "Unit",
-    "attrAdd": "Add a property"
+    "attrAdd": "Add a property",
+    "draftNotice": "Draft: this passport is visible only to your company. It is not in the catalogue and not in search until you publish it to the Trientes cloud."
   },
   "cabinetProducts": {
     "title": "Products",
@@ -4349,11 +4368,16 @@
       "upload_failed": "Upload failed.",
       "failed": "Could not save.",
       "kind_invalid": "Pick the type of the item.",
-      "attr_invalid": "One of the properties does not fit its field: a number must be a number, and a value from a list must be chosen from the list."
+      "attr_invalid": "One of the properties does not fit its field: a number must be a number, and a value from a list must be chosen from the list.",
+      "gtin_taken_draft": "This barcode is held by another company's draft passport. We cannot show you that page; write to us if you believe the code is yours.",
+      "already_published": "This passport is already published.",
+      "consent_required": "Tick the consent box to publish.",
+      "incomplete": "Some required fields are still empty."
     },
     "info": {
       "gtin_free": "No passport with this barcode yet — you are the first.",
-      "proposed": "Your edit was sent to the manufacturer."
+      "proposed": "Your edit was sent to the manufacturer.",
+      "saved": "Saved."
     },
     "offerHeading": "Your offer",
     "stockHeading": "Your stock",
@@ -4405,7 +4429,47 @@
         "paused": "the offer is paused"
       }
     },
-    "kindHint": "The type decides how availability is measured and which button the buyer gets. Pick it first: the template of properties below depends on it."
+    "kindHint": "The type decides how availability is measured and which button the buyer gets. Pick it first: the template of properties below depends on it.",
+    "draft": "draft",
+    "draftHeading": "Draft — your team only",
+    "draftHint": "Nobody outside your company can see this passport yet: it is not in the catalogue, in search, on the sitemap or on any shop window. Publish it to the Trientes cloud when it is ready.",
+    "publish": {
+      "open": "Publish to the Trientes cloud",
+      "kicker": "World passport",
+      "title": "Publish to the Trientes cloud",
+      "warning": "This passport will be published in the global Trientes cloud. Every visitor will see it, and other sellers will be able to attach their own offers to it.",
+      "number": "Passport number:",
+      "cloudHeading": "Goes to the cloud",
+      "cloudField": {
+        "identity": "Name, type, category and brand",
+        "attributes": "Attributes and specifications",
+        "media": "Description, photos, video, instructions and audio",
+        "documents": "Documents and confirmations",
+        "history": "Passport number, who created it and the edit history"
+      },
+      "keptHeading": "Stays in your cabinet",
+      "keptField": {
+        "purchasePrice": "Purchase price and margin",
+        "suppliers": "Suppliers, supply orders and contracts",
+        "stock": "Exact stock figures — buyers only see in stock or not",
+        "internal": "Internal tasks, journal and team chat"
+      },
+      "similarHeading": "Similar passports already exist",
+      "similarHint": "We compare names, not things: these may well be different goods. If one of them is the same thing, attach your own offer to it instead of creating a second passport.",
+      "similarOpen": "Open",
+      "similarJoin": "Attach my offer",
+      "incompleteHeading": "Not enough to publish yet",
+      "fillLink": "Back to the passport form",
+      "consent": "I publish this passport in the global Trientes cloud and I understand that other sellers will be able to attach their offers to it.",
+      "noUndo": "A published passport cannot be turned back into a draft: other sellers may already rely on it. Only the platform can take it off the catalogue, after a complaint.",
+      "sign": "Sign and publish",
+      "signing": "Publishing…",
+      "blocked": {
+        "noRight": "You need the products right in this company to publish.",
+        "incomplete": "Fill in what is listed above first.",
+        "consent": "Tick the consent box above."
+      }
+    }
   },
   "scanner": {
     "open": "Scan",
@@ -4710,6 +4774,7 @@
       "POINT_UPDATED": "Point edited",
       "POINT_CLAIMED": "BTC Map point claimed",
       "PRODUCT_CREATED": "Product created",
+      "PRODUCT_PUBLISHED": "Passport published to the Trientes cloud",
       "PRODUCT_UPDATED": "Product edited",
       "PRODUCT_EDIT_REVERTED": "Product edit reverted",
       "PRODUCT_CLAIM_SUBMITTED": "Manufacturer claim submitted",

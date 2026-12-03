@@ -3898,6 +3898,24 @@
     "dossierDenied": {
       "text": "Specijalist je odbio vaš zahtjev za pristup dosjeu na Trientesu.",
       "subject": "Odbijen pristup dosjeu"
+    },
+    "passport": {
+      "published": {
+        "subject": "Putovnica je objavljena: {name}",
+        "body": "Putovnica „{name}” sada je objavljena u globalnom Trientes oblaku. Broj putovnice: {number}."
+      },
+      "seller_joined": {
+        "subject": "Novi trgovac na vašoj putovnici: {name}",
+        "body": "Nova ponuda je priložena putovnici “{name}” ({number}). Prodavatelj: {actor}."
+      },
+      "revision_proposed": {
+        "subject": "Predložena izmjena za {name}",
+        "body": "{actor} predlaže promjene putovnice „{name}” ({number}). Vi odlučujete hoćete li ih prihvatiti."
+      },
+      "claim_requested": {
+        "subject": "Zatraženo vlasništvo za {name}",
+        "body": "{actor} traži preuzimanje putovnice „{name}” ({number}) kao njezin proizvođač. Naši moderatori pregledavaju zahtjev."
+      }
     }
   },
   "captcha": {
@@ -4243,7 +4261,8 @@
     "attrKeyPlaceholder": "Svojstvo",
     "attrValuePlaceholder": "Vrijednost",
     "attrUnitPlaceholder": "Jedinica",
-    "attrAdd": "Dodati svojstvo"
+    "attrAdd": "Dodati svojstvo",
+    "draftNotice": "Nacrt: ova je putovnica vidljiva samo vašoj tvrtki. Nije u katalogu i ne pojavljuje se u pretraživanju dok je ne objavite u Trientes oblaku."
   },
   "cabinetProducts": {
     "title": "Proizvodi",
@@ -4349,11 +4368,16 @@
       "upload_failed": "Prijenos nije uspio.",
       "failed": "Nije moguće spremiti.",
       "kind_invalid": "Odaberite vrstu artikla",
-      "attr_invalid": "Jedno od svojstava ne odgovara svom polju: broj mora biti broj, a vrijednost s popisa mora biti odabrana s popisa."
+      "attr_invalid": "Jedno od svojstava ne odgovara svom polju: broj mora biti broj, a vrijednost s popisa mora biti odabrana s popisa.",
+      "gtin_taken_draft": "Ovaj barkod koristi nacrt putovnice druge tvrtke. Tu vam stranicu ne možemo prikazati; pišite nam ako smatrate da je kod vaš.",
+      "already_published": "Ova je putovnica već objavljena.",
+      "consent_required": "Označite kućicu suglasnosti za objavu.",
+      "incomplete": "Neka obavezna polja još su prazna."
     },
     "info": {
       "gtin_free": "Još nema putovnice s ovim barkodom — vi ste prvi.",
-      "proposed": "Vaša je izmjena poslana proizvođaču."
+      "proposed": "Vaša je izmjena poslana proizvođaču.",
+      "saved": "Spremljeno."
     },
     "offerHeading": "Vaša ponuda",
     "stockHeading": "Vaše zalihe",
@@ -4405,7 +4429,47 @@
         "paused": "ponuda je pauzirana"
       }
     },
-    "kindHint": "Vrsta određuje kako se mjeri dostupnost i koju tipku kupac dobiva. Najprije je odaberite: predložak svojstava ispod ovisi o tome."
+    "kindHint": "Vrsta određuje kako se mjeri dostupnost i koju tipku kupac dobiva. Najprije je odaberite: predložak svojstava ispod ovisi o tome.",
+    "draft": "nacrt",
+    "draftHeading": "Nacrt — samo vaš tim",
+    "draftHint": "Nitko izvan vaše tvrtke još ne može vidjeti ovu putovnicu: nije u katalogu, u pretraživanju, na mapi web-mjesta niti u ijednom izlogu. Objavite ju u oblaku Trientes kada bude spremna.",
+    "publish": {
+      "open": "Objaviti u oblaku Trientes",
+      "kicker": "Svjetska putovnica",
+      "title": "Objaviti u oblaku Trientes",
+      "warning": "Ova putovnica bit će objavljena u globalnom oblaku Trientes. Vidjet će ju svaki posjetitelj, a drugi prodavatelji moći će joj pridružiti vlastite ponude.",
+      "number": "Broj putovnice:",
+      "cloudHeading": "Ide u oblak",
+      "cloudField": {
+        "identity": "Naziv, tip, kategorija i brend",
+        "attributes": "Atributi i specifikacije",
+        "media": "Opis, fotografije, video, upute i audio",
+        "documents": "Dokumenti i potvrde",
+        "history": "Broj putovnice, tko ju je izradio i povijest izmjena"
+      },
+      "keptHeading": "Ostaje u vašem profilu",
+      "keptField": {
+        "purchasePrice": "Nabavna cijena i marža",
+        "suppliers": "Dobavljači, narudžbe nabave i ugovori",
+        "stock": "Točne brojke zaliha — kupci vide samo ima li na zalihi ili ne",
+        "internal": "Unutarnji zadaci, dnevnik i timski chat"
+      },
+      "similarHeading": "Slične putovnice već postoje",
+      "similarHint": "Uspoređujemo nazive, ne stvari: ovo mogu biti i različita dobra. Ako je jedna od njih ista stvar, pridružite joj vlastitu ponudu umjesto da stvarate drugu putovnicu.",
+      "similarOpen": "Otvoriti",
+      "similarJoin": "Pridružiti vlastitu ponudu",
+      "incompleteHeading": "Još nema dovoljno za objavu",
+      "fillLink": "Natrag na obrazac putovnice",
+      "consent": "Objavljujem ovu putovnicu u globalnom oblaku Trientes i razumijem da će drugi prodavatelji moći pridružiti svoje ponude.",
+      "noUndo": "Objavljenu putovnicu nije moguće vratiti u nacrt: drugi prodavatelji se možda već na nju oslanjaju. Samo ju platforma može skinuti s kataloga, nakon pritužbe.",
+      "sign": "Potpisati i objaviti",
+      "signing": "Objavljivanje…",
+      "blocked": {
+        "noRight": "Za objavu trebate pravo za proizvode u ovoj tvrtki.",
+        "incomplete": "Najprije ispuniti što je gore navedeno.",
+        "consent": "Označiti kućicu pristanka iznad."
+      }
+    }
   },
   "scanner": {
     "open": "Skenirati",
@@ -4710,6 +4774,7 @@
       "POINT_UPDATED": "Lokacija uređena",
       "POINT_CLAIMED": "BTC Map lokacija preuzeta",
       "PRODUCT_CREATED": "Proizvod kreiran",
+      "PRODUCT_PUBLISHED": "Putovnica objavljena u oblaku Trientes",
       "PRODUCT_UPDATED": "Proizvod uređen",
       "PRODUCT_EDIT_REVERTED": "Uređivanje proizvoda vraćeno",
       "PRODUCT_CLAIM_SUBMITTED": "Zahtjev proizvođača predan",

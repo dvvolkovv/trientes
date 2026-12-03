@@ -3898,6 +3898,24 @@
     "dossierDenied": {
       "text": "一位专家在 Trientes 拒绝了你的档案访问请求。",
       "subject": "档案访问已被拒绝"
+    },
+    "passport": {
+      "published": {
+        "subject": "护照已发布：{name}",
+        "body": "名为“{name}”的护照现已发布到全球 Trientes 云。护照编号：{number}。"
+      },
+      "seller_joined": {
+        "subject": "你的护照有新卖家：{name}",
+        "body": "一个新报价已附加到护照“{name}” ({number})。卖家：{actor}。"
+      },
+      "revision_proposed": {
+        "subject": "已为 {name} 提出修改",
+        "body": "{actor} 提出了对护照“{name}”（{number}）的更改。是否接受由你决定。"
+      },
+      "claim_requested": {
+        "subject": "已请求“{name}”的所有权",
+        "body": "{actor} 申请以制造商身份接管护照“{name}”（{number}）。我们的审核员正在审核该请求。"
+      }
     }
   },
   "captcha": {
@@ -4243,7 +4261,8 @@
     "attrKeyPlaceholder": "属性",
     "attrValuePlaceholder": "值",
     "attrUnitPlaceholder": "单位",
-    "attrAdd": "添加属性"
+    "attrAdd": "添加属性",
+    "draftNotice": "草稿：此护照仅对你的公司可见。在发布到 Trientes 云之前，它不会出现在目录或搜索中。"
   },
   "cabinetProducts": {
     "title": "产品",
@@ -4349,11 +4368,16 @@
       "upload_failed": "上传失败。",
       "failed": "无法保存。",
       "kind_invalid": "请选择该商品的类型.",
-      "attr_invalid": "有一个属性与其字段不匹配：数字字段必须是数字，列表字段必须从列表中选择。"
+      "attr_invalid": "有一个属性与其字段不匹配：数字字段必须是数字，列表字段必须从列表中选择。",
+      "gtin_taken_draft": "该条形码被其他公司的护照草稿占用。我们无法向你显示该页面；如果你认为此代码属于你，请写信联系我们。",
+      "already_published": "此护照已发布。",
+      "consent_required": "勾选同意框以发布。",
+      "incomplete": "部分必填字段仍为空。"
     },
     "info": {
       "gtin_free": "该条形码尚无护照——您是第一个。",
-      "proposed": "您的编辑已发送给制造商。"
+      "proposed": "您的编辑已发送给制造商。",
+      "saved": "已保存。"
     },
     "offerHeading": "你的报价",
     "stockHeading": "你的库存",
@@ -4405,7 +4429,47 @@
         "paused": "报价已暂停"
       }
     },
-    "kindHint": "类型决定如何衡量可用量，以及买家会看到哪个按钮。请先选择类型：下方的属性模板取决于它。"
+    "kindHint": "类型决定如何衡量可用量，以及买家会看到哪个按钮。请先选择类型：下方的属性模板取决于它。",
+    "draft": "草稿",
+    "draftHeading": "草稿 — 仅你的团队可见",
+    "draftHint": "你公司以外的任何人目前都看不到此护照：它不会出现在目录、搜索、网站地图或任何橱窗中。准备就绪后将其发布到 Trientes 云。",
+    "publish": {
+      "open": "发布到 Trientes 云",
+      "kicker": "全球护照",
+      "title": "发布到 Trientes 云",
+      "warning": "此护照将发布到全球 Trientes 云。所有访问者都能看到它，其他卖家也可以为其附加自己的报价。",
+      "number": "护照编号：",
+      "cloudHeading": "将发布到云端",
+      "cloudField": {
+        "identity": "名称、类型、类别和品牌",
+        "attributes": "属性和规格",
+        "media": "描述、照片、视频、说明书和音频",
+        "documents": "文档和证明",
+        "history": "通行证编号、创建者和编辑历史"
+      },
+      "keptHeading": "保留在你的柜中",
+      "keptField": {
+        "purchasePrice": "进价和利润率",
+        "suppliers": "供应商、采购订单和合同",
+        "stock": "精确库存数量——买家只会看到有货或无货",
+        "internal": "内部任务、日志和团队聊天"
+      },
+      "similarHeading": "已存在相似的通行证",
+      "similarHint": "我们比较的是名称，而不是实物：它们很可能是不同的商品。如果其中有相同的那个，请将你的报价附加到它上，而不是再创建一个通行证。",
+      "similarOpen": "打开",
+      "similarJoin": "附加我的报价",
+      "incompleteHeading": "尚不足以发布",
+      "fillLink": "返回通行证表单",
+      "consent": "我将在全球 Trientes 云中发布此通行证，并理解其他卖家可以将他们的报价附加到它上。",
+      "noUndo": "已发布的通行证不能恢复为草稿：其他卖家可能已经依赖它。只有在收到投诉后，平台才能将其从目录中下架。",
+      "sign": "签名并发布",
+      "signing": "正在发布…",
+      "blocked": {
+        "noRight": "你需要在该公司拥有产品权限才能发布。",
+        "incomplete": "请先填写上面列出的内容。",
+        "consent": "请勾选上面的同意框。"
+      }
+    }
   },
   "scanner": {
     "open": "扫描",
@@ -4710,6 +4774,7 @@
       "POINT_UPDATED": "网点已编辑",
       "POINT_CLAIMED": "已认领 BTC Map 网点",
       "PRODUCT_CREATED": "商品已创建",
+      "PRODUCT_PUBLISHED": "通行证已发布到 Trientes 云",
       "PRODUCT_UPDATED": "商品已编辑",
       "PRODUCT_EDIT_REVERTED": "商品编辑已回退",
       "PRODUCT_CLAIM_SUBMITTED": "制造商认领已提交",

@@ -3898,6 +3898,24 @@
     "dossierDenied": {
       "text": "Ein Spezialist hat deine Anfrage auf Dossierzugriff auf Trientes abgelehnt.",
       "subject": "Dossierzugriff abgelehnt"
+    },
+    "passport": {
+      "published": {
+        "subject": "Produktpass veröffentlicht: {name}",
+        "body": "Der Produktpass “{name}” ist jetzt in der globalen Trientes-Cloud veröffentlicht. Passnummer: {number}."
+      },
+      "seller_joined": {
+        "subject": "Neuer Verkäufer für Ihren Produktpass: {name}",
+        "body": "Ein neues Angebot wurde dem Pass „{name}“ ({number}) hinzugefügt. Verkäufer: {actor}."
+      },
+      "revision_proposed": {
+        "subject": "Änderung vorgeschlagen für {name}",
+        "body": "{actor} schlägt Änderungen am Produktpass “{name}” ({number}) vor. Sie entscheiden, ob Sie sie annehmen."
+      },
+      "claim_requested": {
+        "subject": "Eigentum beantragt für {name}",
+        "body": "{actor} möchte den Produktpass “{name}” ({number}) als Hersteller übernehmen. Unsere Moderatoren prüfen die Anfrage."
+      }
     }
   },
   "captcha": {
@@ -4243,7 +4261,8 @@
     "attrKeyPlaceholder": "Eigenschaft",
     "attrValuePlaceholder": "Wert",
     "attrUnitPlaceholder": "Einheit",
-    "attrAdd": "Eigenschaft hinzufügen"
+    "attrAdd": "Eigenschaft hinzufügen",
+    "draftNotice": "Entwurf: Dieser Produktpass ist nur für Ihr Unternehmen sichtbar. Er erscheint weder im Katalog noch in der Suche, bis Sie ihn in der Trientes-Cloud veröffentlichen."
   },
   "cabinetProducts": {
     "title": "Produkte",
@@ -4349,11 +4368,16 @@
       "upload_failed": "Upload fehlgeschlagen.",
       "failed": "Speichern nicht möglich.",
       "kind_invalid": "Wählen Sie den Artikeltyp.",
-      "attr_invalid": "Eine der Eigenschaften passt nicht zu ihrem Feld: Eine Zahl muss eine Zahl sein, und ein Wert aus einer Liste muss aus der Liste ausgewählt werden."
+      "attr_invalid": "Eine der Eigenschaften passt nicht zu ihrem Feld: Eine Zahl muss eine Zahl sein, und ein Wert aus einer Liste muss aus der Liste ausgewählt werden.",
+      "gtin_taken_draft": "Dieser Barcode wird von einem Entwurfs-Produktpass eines anderen Unternehmens verwendet. Wir können Ihnen diese Seite nicht anzeigen; schreiben Sie uns, wenn Sie glauben, dass der Code Ihnen gehört.",
+      "already_published": "Dieser Produktpass ist bereits veröffentlicht.",
+      "consent_required": "Aktivieren Sie das Zustimmungsfeld, um zu veröffentlichen.",
+      "incomplete": "Einige Pflichtfelder sind noch leer."
     },
     "info": {
       "gtin_free": "Noch kein Pass mit diesem Barcode — Sie sind die/der Erste.",
-      "proposed": "Ihre Änderung wurde an den Hersteller gesendet."
+      "proposed": "Ihre Änderung wurde an den Hersteller gesendet.",
+      "saved": "Gespeichert."
     },
     "offerHeading": "Ihr Angebot",
     "stockHeading": "Ihr Bestand",
@@ -4405,7 +4429,47 @@
         "paused": "das Angebot ist pausiert"
       }
     },
-    "kindHint": "Der Typ bestimmt, wie die Verfügbarkeit gemessen wird und welchen Button der Käufer erhält. Wählen Sie ihn zuerst: Die Vorlage der untenstehenden Eigenschaften hängt davon ab."
+    "kindHint": "Der Typ bestimmt, wie die Verfügbarkeit gemessen wird und welchen Button der Käufer erhält. Wählen Sie ihn zuerst: Die Vorlage der untenstehenden Eigenschaften hängt davon ab.",
+    "draft": "Entwurf",
+    "draftHeading": "Entwurf — nur Ihr Team",
+    "draftHint": "Noch kann außerhalb Ihres Unternehmens niemand diesen Pass sehen: Er ist weder im Katalog, in der Suche, auf der Sitemap noch in einem Schaufenster. Veröffentlichen Sie ihn in der Trientes-Cloud, sobald er fertig ist.",
+    "publish": {
+      "open": "In der Trientes-Cloud veröffentlichen",
+      "kicker": "Weltpass",
+      "title": "In der Trientes-Cloud veröffentlichen",
+      "warning": "Dieser Pass wird in der globalen Trientes-Cloud veröffentlicht. Jeder Besucher wird ihn sehen, und andere Verkäufer können ihre eigenen Angebote daran anhängen.",
+      "number": "Passnummer:",
+      "cloudHeading": "Geht in die Cloud",
+      "cloudField": {
+        "identity": "Name, Typ, Kategorie und Marke",
+        "attributes": "Attribute und Spezifikationen",
+        "media": "Beschreibung, Fotos, Video, Anleitungen und Audio",
+        "documents": "Dokumente und Bestätigungen",
+        "history": "Passnummer, wer ihn erstellt hat und der Bearbeitungsverlauf"
+      },
+      "keptHeading": "Bleibt in Ihrem Bereich",
+      "keptField": {
+        "purchasePrice": "Einkaufspreis und Marge",
+        "suppliers": "Lieferanten, Lieferaufträge und Verträge",
+        "stock": "Exakte Bestandszahlen — Käufer sehen nur auf Lager oder nicht",
+        "internal": "Interne Aufgaben, Journal und Teamchat"
+      },
+      "similarHeading": "Ähnliche Pässe existieren bereits",
+      "similarHint": "Wir vergleichen Namen, nicht Dinge: Das können durchaus unterschiedliche Waren sein. Wenn eine davon dasselbe Produkt ist, hängen Sie Ihr eigenes Angebot daran, statt einen zweiten Pass zu erstellen.",
+      "similarOpen": "Öffnen",
+      "similarJoin": "Mein Angebot anhängen",
+      "incompleteHeading": "Noch nicht genug zum Veröffentlichen",
+      "fillLink": "Zurück zum Passformular",
+      "consent": "Ich veröffentliche diesen Pass in der globalen Trientes-Cloud und verstehe, dass andere Verkäufer ihre Angebote daran anhängen können.",
+      "noUndo": "Ein veröffentlichter Pass kann nicht wieder in einen Entwurf umgewandelt werden: Andere Verkäufer könnten sich bereits darauf verlassen. Nur die Plattform kann ihn nach einer Beschwerde aus dem Katalog nehmen.",
+      "sign": "Signieren und veröffentlichen",
+      "signing": "Veröffentlichen…",
+      "blocked": {
+        "noRight": "Sie benötigen die Produktberechtigung in diesem Unternehmen, um zu veröffentlichen.",
+        "incomplete": "Füllen Sie zuerst aus, was oben aufgelistet ist.",
+        "consent": "Setzen Sie oben das Häkchen für die Einwilligung."
+      }
+    }
   },
   "scanner": {
     "open": "Scannen",
@@ -4710,6 +4774,7 @@
       "POINT_UPDATED": "Verkaufsstelle bearbeitet",
       "POINT_CLAIMED": "BTC Map-Punkt beansprucht",
       "PRODUCT_CREATED": "Produkt erstellt",
+      "PRODUCT_PUBLISHED": "Passport in der Trientes-Cloud veröffentlicht",
       "PRODUCT_UPDATED": "Produkt bearbeitet",
       "PRODUCT_EDIT_REVERTED": "Produktbearbeitung rückgängig gemacht",
       "PRODUCT_CLAIM_SUBMITTED": "Herstelleranspruch eingereicht",

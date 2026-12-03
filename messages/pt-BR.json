@@ -3898,6 +3898,24 @@
     "dossierDenied": {
       "text": "Um especialista recusou sua solicitação de acesso ao dossiê no Trientes.",
       "subject": "Acesso ao dossiê recusado"
+    },
+    "passport": {
+      "published": {
+        "subject": "Passaporte publicado: {name}",
+        "body": "O passaporte “{name}” agora está publicado na nuvem global da Trientes. Número do passaporte: {number}."
+      },
+      "seller_joined": {
+        "subject": "Novo vendedor no seu passaporte: {name}",
+        "body": "Uma nova oferta foi anexada ao passaporte “{name}” ({number}). Vendedor: {actor}."
+      },
+      "revision_proposed": {
+        "subject": "Edição proposta para {name}",
+        "body": "{actor} propõe alterações ao passaporte “{name}” ({number}). Você decide se as aceita."
+      },
+      "claim_requested": {
+        "subject": "Propriedade solicitada para {name}",
+        "body": "{actor} solicita assumir o passaporte “{name}” ({number}) como seu fabricante. Nossos moderadores estão analisando a solicitação."
+      }
     }
   },
   "captcha": {
@@ -4243,7 +4261,8 @@
     "attrKeyPlaceholder": "Propriedade",
     "attrValuePlaceholder": "Valor",
     "attrUnitPlaceholder": "Unidade",
-    "attrAdd": "Adicionar uma propriedade"
+    "attrAdd": "Adicionar uma propriedade",
+    "draftNotice": "Rascunho: este passaporte é visível apenas para sua empresa. Ele não aparece no catálogo nem na busca até que você o publique na nuvem Trientes."
   },
   "cabinetProducts": {
     "title": "Produtos",
@@ -4349,11 +4368,16 @@
       "upload_failed": "Falha no upload.",
       "failed": "Não foi possível salvar.",
       "kind_invalid": "Escolha o tipo do item.",
-      "attr_invalid": "Uma das propriedades não corresponde ao seu campo: um número deve ser um número, e um valor de uma lista deve ser escolhido da lista."
+      "attr_invalid": "Uma das propriedades não corresponde ao seu campo: um número deve ser um número, e um valor de uma lista deve ser escolhido da lista.",
+      "gtin_taken_draft": "Este código de barras está em um passaporte de rascunho de outra empresa. Não podemos mostrar essa página; escreva para nós se você acredita que o código é seu.",
+      "already_published": "Este passaporte já está publicado.",
+      "consent_required": "Marque a caixa de consentimento para publicar.",
+      "incomplete": "Alguns campos obrigatórios ainda estão vazios."
     },
     "info": {
       "gtin_free": "Ainda não há passaporte com esse código de barras — você é o primeiro.",
-      "proposed": "Sua edição foi enviada ao fabricante."
+      "proposed": "Sua edição foi enviada ao fabricante.",
+      "saved": "Salvo."
     },
     "offerHeading": "Sua oferta",
     "stockHeading": "Seu estoque",
@@ -4405,7 +4429,47 @@
         "paused": "a oferta está pausada"
       }
     },
-    "kindHint": "O tipo define como a disponibilidade é medida e qual botão o comprador recebe. Escolha-o primeiro: o modelo de propriedades abaixo depende disso."
+    "kindHint": "O tipo define como a disponibilidade é medida e qual botão o comprador recebe. Escolha-o primeiro: o modelo de propriedades abaixo depende disso.",
+    "draft": "rascunho",
+    "draftHeading": "Rascunho — apenas sua equipe",
+    "draftHint": "Ninguém fora da sua empresa pode ver este passaporte ainda: ele não está no catálogo, na busca, no sitemap nem em nenhuma vitrine. Publique-o na nuvem Trientes quando estiver pronto.",
+    "publish": {
+      "open": "Publicar na nuvem Trientes",
+      "kicker": "Passaporte mundial",
+      "title": "Publicar na nuvem Trientes",
+      "warning": "Este passaporte será publicado na nuvem global da Trientes. Todo visitante o verá, e outros vendedores poderão anexar suas próprias ofertas a ele.",
+      "number": "Número do passaporte:",
+      "cloudHeading": "Vai para a nuvem",
+      "cloudField": {
+        "identity": "Nome, tipo, categoria e marca",
+        "attributes": "Atributos e especificações",
+        "media": "Descrição, fotos, vídeo, instruções e áudio",
+        "documents": "Documentos e confirmações",
+        "history": "Número do passaporte, quem o criou e o histórico de edições"
+      },
+      "keptHeading": "Fica no seu painel",
+      "keptField": {
+        "purchasePrice": "Preço de compra e margem",
+        "suppliers": "Fornecedores, pedidos de fornecimento e contratos",
+        "stock": "Números exatos de estoque — compradores só veem em estoque ou não",
+        "internal": "Tarefas internas, diário e chat da equipe"
+      },
+      "similarHeading": "Já existem passaportes semelhantes",
+      "similarHint": "Comparamos nomes, não coisas: estes podem muito bem ser produtos diferentes. Se um deles for a mesma coisa, anexe sua própria oferta a ele em vez de criar um segundo passaporte.",
+      "similarOpen": "Abrir",
+      "similarJoin": "Anexar minha oferta",
+      "incompleteHeading": "Ainda não é suficiente para publicar",
+      "fillLink": "Voltar ao formulário do passaporte",
+      "consent": "Publico este passaporte na nuvem global da Trientes e entendo que outros vendedores poderão anexar suas ofertas a ele.",
+      "noUndo": "Um passaporte publicado não pode ser revertido para rascunho: outros vendedores podem já depender dele. Apenas a plataforma pode retirá-lo do catálogo, após uma denúncia.",
+      "sign": "Assinar e publicar",
+      "signing": "Publicando…",
+      "blocked": {
+        "noRight": "Você precisa da permissão de produtos nesta empresa para publicar.",
+        "incomplete": "Preencha primeiro o que está listado acima.",
+        "consent": "Marque a caixa de consentimento acima."
+      }
+    }
   },
   "scanner": {
     "open": "Escanear",
@@ -4710,6 +4774,7 @@
       "POINT_UPDATED": "Ponto editado",
       "POINT_CLAIMED": "Ponto do BTC Map reivindicado",
       "PRODUCT_CREATED": "Produto criado",
+      "PRODUCT_PUBLISHED": "Passaporte publicado na nuvem da Trientes",
       "PRODUCT_UPDATED": "Produto editado",
       "PRODUCT_EDIT_REVERTED": "Edição do produto revertida",
       "PRODUCT_CLAIM_SUBMITTED": "Reivindicação de fabricante enviada",

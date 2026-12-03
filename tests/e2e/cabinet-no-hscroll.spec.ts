@@ -39,6 +39,7 @@ const WIDTHS = [280, 320, 390];
 let userId = "";
 let companyId = "";
 let adId = "";
+let productId = "";
 let sessionToken = "";
 
 test.beforeAll(async () => {
@@ -107,6 +108,22 @@ test.beforeAll(async () => {
       publishedAt: new Date(),
     },
   });
+  // Черновик паспорта (слайс DH): экран согласия на публикацию несёт две колонки
+  // перечня полей, список похожих паспортов и список недостающего — самая плотная
+  // страница раздела «Товары», и мерить её надо именно в этом состоянии.
+  const product = await prisma.product.create({
+    data: {
+      slug: `e2e-hscroll-${suffix}`,
+      kind: "GOODS",
+      name: "Временный паспорт проверки ширины экрана",
+      category: "other",
+      language: "ru",
+      description: "Паспорт для проверки того, что экран публикации не уезжает вбок.",
+      createdByCompanyId: company.id,
+    },
+    select: { id: true },
+  });
+  productId = product.id;
   sessionToken = randomBytes(24).toString("hex");
   await prisma.session.create({
     data: { sessionToken, userId: user.id, expires: new Date(Date.now() + 3600_000) },
@@ -114,6 +131,9 @@ test.beforeAll(async () => {
 });
 
 test.afterAll(async () => {
+  // Паспорт каскадом не уходит: он переживает предприятие, которое его завело
+  // (`SET NULL`, правило BB) — убираем руками.
+  if (productId) await prisma.product.delete({ where: { id: productId } }).catch(() => {});
   // Каскад уберёт предприятие, членство и сеанс вместе с записью.
   if (userId) await prisma.user.delete({ where: { id: userId } }).catch(() => {});
   await prisma.$disconnect();
@@ -164,6 +184,9 @@ test("экраны кабинета предприятия не ездят по 
     // Подтверждение личности: шаг посреди этой же работы.
     "/ru/cabinet/reauth",
     `${base}/products`,
+    `${base}/products/${productId}`,
+    // Согласие на публикацию в облако (слайс DH).
+    `${base}/products/${productId}/publish`,
     `${base}/sales`,
     // Отчётность (слайс CL): сводка, выгрузка и ключи API — таблиц на экране больше
     // всего, и сюда же пришёл период с двумя полями даты.

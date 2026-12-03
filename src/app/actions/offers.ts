@@ -7,6 +7,7 @@ import { prisma } from "@/lib/prisma";
 import { canWrite, editorCompany } from "@/lib/products/editor-company";
 import { logCompanyAction } from "@/lib/company-team/journal";
 import { validateOffer, type OfferInput } from "@/lib/products/offers-rules";
+import { notifyPassportEvent, stewardCompanyId } from "@/lib/products/notify";
 
 type Fail = { ok: false; reason: string };
 const fail = (reason: string): Fail => ({ ok: false, reason });
@@ -25,18 +26,31 @@ async function requireUser() {
 export async function saveOffer(companyId: string, productId: string, input: OfferInput) {
   const userId = await requireUser();
   if (!userId) return fail("unauth");
-  if (!canWrite(await editorCompany(companyId, userId), "pricing")) return fail("forbidden");
+  const gate = await editorCompany(companyId, userId);
+  if (!canWrite(gate, "pricing")) return fail("forbidden");
 
   const v = validateOffer(input);
   if (!v.ok) return fail(v.reason);
 
   const product = await prisma.product.findFirst({
     where: { id: productId, deletedAt: null, suspendedAt: null, mergedIntoId: null },
-    select: { id: true, slug: true },
+    select: { id: true, slug: true, name: true, publishedAt: true, ownerCompanyId: true, createdByCompanyId: true },
   });
   // Снятый надзором или слитый паспорт предложения не принимает: цена встала бы на
   // страницу, которой нет.
   if (!product) return fail("product_not_found");
+  const steward = stewardCompanyId(product);
+  // Цену своему черновику продавец ставит заранее — ТЗ 9.1: «при публикации на витрину он
+  // одновременно публикуется в облаке». Чужому черновику — нет: его страницы этот
+  // продавец не видит, но серверное действие вызывается прямым запросом (дыра BA).
+  if (!product.publishedAt && steward !== companyId) return fail("product_not_found");
+
+  // Новый продавец у паспорта — повод уведомить стюарда (ТЗ 9.1). Считаем до записи:
+  // `upsert` уже не скажет, была ли строка.
+  const existed = await prisma.productOffer.findUnique({
+    where: { companyId_productId: { companyId, productId } },
+    select: { id: true },
+  });
 
   const data = {
     price: new Prisma.Decimal(v.value.price),
@@ -61,6 +75,17 @@ export async function saveOffer(companyId: string, productId: string, input: Off
     subject: product.slug,
     meta: { price: v.value.price, currency: v.value.currency, cashbackPercent: v.value.cashbackPercent },
   });
+  if (!existed && steward && steward !== companyId) {
+    await notifyPassportEvent({
+      kind: "seller_joined",
+      companyId: steward,
+      productId,
+      productName: product.name,
+      number: product.slug,
+      actor: gate?.displayName ?? null,
+      excludeUserId: userId,
+    });
+  }
   revalidatePath(`/[locale]/product/${product.slug}`, "page");
   revalidatePath(`/[locale]/companies/${companyId}`, "page");
   return { ok: true as const, id: offer.id, status: offer.status };

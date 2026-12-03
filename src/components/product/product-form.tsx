@@ -31,12 +31,15 @@ export function ProductForm({
   initial,
   mode,
   willPropose,
+  published,
 }: {
   companyId: string;
   locale: string;
   initial: ProductFormValues;
   mode: "create" | "edit";
   willPropose: boolean;
+  /** Опубликован ли паспорт: черновик не выбрасывает автора на публичную страницу. */
+  published: boolean;
 }) {
   const t = useTranslations("cabinetProducts");
   const router = useRouter();
@@ -99,8 +102,14 @@ export function ProductForm({
       return;
     }
     if (r.product) {
-      setDuplicateSlug(r.product.slug);
       setInfo(null);
+      // Код держит и чужой черновик (`gtin @unique` глобален), но его страницы этот
+      // продавец не увидит — значит и ссылки быть не должно (решение DH).
+      if (!r.product.published) {
+        setError("gtin_taken_draft");
+        return;
+      }
+      setDuplicateSlug(r.product.slug);
       return;
     }
     setInfo("gtin_free");
@@ -119,7 +128,21 @@ export function ProductForm({
           router.refresh();
           return;
         }
+        // Заведённый паспорт — черновик, и публичной страницы у него нет: ведём туда,
+        // где его дозаполняют и откуда публикуют (слайс DH). Прежде человека выбрасывало
+        // на страницу покупателя, где править нечем.
+        const id = "id" in r ? (r.id as string) : v.id;
+        if (mode === "create" && id) {
+          router.push(`/${locale}/cabinet/companies/${companyId}/products/${id}`);
+          router.refresh();
+          return;
+        }
         const slug = "slug" in r ? (r.slug as string) : null;
+        if (!published) {
+          setInfo("saved");
+          router.refresh();
+          return;
+        }
         router.push(slug ? `/${locale}/product/${slug}` : `/${locale}/cabinet/companies/${companyId}/products`);
         router.refresh();
         return;
@@ -269,7 +292,9 @@ export function ProductForm({
               if (f) void upload("photo", f);
               e.target.value = "";
             }}
-            className="text-sm"
+            // Поле выбора файла: подпись у браузера своя (по-русски длиннее), и без
+            // ширины оно вылезало за край экрана — тот же замер на 280 px, что в CC.
+            className="w-full max-w-full text-[12px]"
           />
         ) : null}
       </section>
@@ -293,7 +318,9 @@ export function ProductForm({
                 if (f) void upload("video", f);
                 e.target.value = "";
               }}
-              className="text-sm"
+              // Поле выбора файла: подпись у браузера своя (по-русски длиннее), и без
+            // ширины оно вылезало за край экрана — тот же замер на 280 px, что в CC.
+            className="w-full max-w-full text-[12px]"
             />
             <span className="block text-[11px] text-muted">{t("videoHint")}</span>
           </>
@@ -341,7 +368,9 @@ export function ProductForm({
               if (f) void upload("document", f);
               e.target.value = "";
             }}
-            className="text-sm"
+            // Поле выбора файла: подпись у браузера своя (по-русски длиннее), и без
+            // ширины оно вылезало за край экрана — тот же замер на 280 px, что в CC.
+            className="w-full max-w-full text-[12px]"
           />
         ) : null}
       </section>

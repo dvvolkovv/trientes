@@ -3898,6 +3898,24 @@
     "dossierDenied": {
       "text": "Un spécialiste a refusé votre demande d'accès au dossier sur Trientes",
       "subject": "Accès au dossier refusé"
+    },
+    "passport": {
+      "published": {
+        "subject": "Passeport publié : {name}",
+        "body": "Le passeport « {name} » est maintenant publié dans le cloud Trientes mondial. Numéro de passeport : {number}."
+      },
+      "seller_joined": {
+        "subject": "Nouveau vendeur sur votre passeport : {name}",
+        "body": "Une nouvelle offre a été jointe au passeport « {name} » ({number}). Vendeur : {actor}."
+      },
+      "revision_proposed": {
+        "subject": "Modification proposée pour {name}",
+        "body": "{actor} propose des modifications au passeport « {name} » ({number}). À vous de décider si vous les acceptez."
+      },
+      "claim_requested": {
+        "subject": "Demande de propriété pour {name}",
+        "body": "{actor} demande à reprendre le passeport « {name} » ({number}) en tant que fabricant. Nos modérateurs examinent la demande."
+      }
     }
   },
   "captcha": {
@@ -4243,7 +4261,8 @@
     "attrKeyPlaceholder": "Propriété",
     "attrValuePlaceholder": "Valeur",
     "attrUnitPlaceholder": "Unité",
-    "attrAdd": "Ajouter une propriété"
+    "attrAdd": "Ajouter une propriété",
+    "draftNotice": "Brouillon : ce passeport n'est visible que par votre entreprise. Il n'apparaît ni dans le catalogue ni dans la recherche tant que vous ne le publiez pas dans le cloud Trientes."
   },
   "cabinetProducts": {
     "title": "Produits",
@@ -4349,11 +4368,16 @@
       "upload_failed": "Échec du téléversement.",
       "failed": "Impossible d'enregistrer.",
       "kind_invalid": "Choisissez le type de l'article.",
-      "attr_invalid": "L'une des propriétés ne correspond pas à son champ : un nombre doit être un nombre, et une valeur provenant d'une liste doit être choisie dans la liste."
+      "attr_invalid": "L'une des propriétés ne correspond pas à son champ : un nombre doit être un nombre, et une valeur provenant d'une liste doit être choisie dans la liste.",
+      "gtin_taken_draft": "Ce code-barres est associé au passeport brouillon d'une autre entreprise. Nous ne pouvons pas vous montrer cette page ; écrivez-nous si vous pensez que ce code vous appartient.",
+      "already_published": "Ce passeport est déjà publié.",
+      "consent_required": "Cochez la case de consentement pour publier.",
+      "incomplete": "Certains champs obligatoires sont encore vides."
     },
     "info": {
       "gtin_free": "Aucun passeport avec ce code-barres pour le moment — vous êtes le premier.",
-      "proposed": "Votre modification a été envoyée au fabricant."
+      "proposed": "Votre modification a été envoyée au fabricant.",
+      "saved": "Enregistré."
     },
     "offerHeading": "Votre offre",
     "stockHeading": "Votre stock",
@@ -4405,7 +4429,47 @@
         "paused": "l’offre est en pause"
       }
     },
-    "kindHint": "Le type détermine comment la disponibilité est mesurée et quel bouton l'acheteur obtient. Choisissez-le d'abord : le modèle de propriétés ci-dessous en dépend."
+    "kindHint": "Le type détermine comment la disponibilité est mesurée et quel bouton l'acheteur obtient. Choisissez-le d'abord : le modèle de propriétés ci-dessous en dépend.",
+    "draft": "brouillon",
+    "draftHeading": "Brouillon — votre équipe uniquement",
+    "draftHint": "Personne en dehors de votre entreprise ne peut encore voir ce passeport : il n'est pas dans le catalogue, dans la recherche, sur le plan du site ni dans aucune vitrine. Publiez-le dans le cloud Trientes lorsqu'il sera prêt.",
+    "publish": {
+      "open": "Publier dans le cloud Trientes",
+      "kicker": "Passeport mondial",
+      "title": "Publier dans le cloud Trientes",
+      "warning": "Ce passeport sera publié dans le cloud Trientes mondial. Chaque visiteur le verra, et d'autres vendeurs pourront y rattacher leurs propres offres.",
+      "number": "Numéro de passeport :",
+      "cloudHeading": "Va dans le cloud",
+      "cloudField": {
+        "identity": "Nom, type, catégorie et marque",
+        "attributes": "Attributs et spécifications",
+        "media": "Description, photos, vidéo, instructions et audio",
+        "documents": "Documents et confirmations",
+        "history": "Numéro de passeport, auteur et historique des modifications"
+      },
+      "keptHeading": "Reste dans votre cabinet",
+      "keptField": {
+        "purchasePrice": "Prix d’achat et marge",
+        "suppliers": "Fournisseurs, commandes d’approvisionnement et contrats",
+        "stock": "Chiffres de stock exacts — les acheteurs ne voient que en stock ou non",
+        "internal": "Tâches internes, journal et chat d’équipe"
+      },
+      "similarHeading": "Des passeports similaires existent déjà",
+      "similarHint": "Nous comparons les noms, pas les objets : il peut très bien s’agir de produits différents. Si l’un d’eux est le même objet, joignez-y votre propre offre au lieu de créer un deuxième passeport.",
+      "similarOpen": "Ouvrir",
+      "similarJoin": "Joindre mon offre",
+      "incompleteHeading": "Pas assez pour publier pour l’instant",
+      "fillLink": "Retour au formulaire du passeport",
+      "consent": "Je publie ce passeport dans le cloud global de Trientes et je comprends que d’autres vendeurs pourront y joindre leurs offres.",
+      "noUndo": "Un passeport publié ne peut pas être remis en brouillon : d’autres vendeurs s’y fient peut‑être déjà. Seule la plateforme peut le retirer du catalogue, après une réclamation.",
+      "sign": "Signer et publier",
+      "signing": "Publication…",
+      "blocked": {
+        "noRight": "Vous avez besoin du droit Produits dans cette entreprise pour publier.",
+        "incomplete": "Remplissez d’abord ce qui est listé ci‑dessus.",
+        "consent": "Cochez la case de consentement ci‑dessus."
+      }
+    }
   },
   "scanner": {
     "open": "Scanner",
@@ -4710,6 +4774,7 @@
       "POINT_UPDATED": "Point modifié",
       "POINT_CLAIMED": "Point BTC Map revendiqué",
       "PRODUCT_CREATED": "Produit créé",
+      "PRODUCT_PUBLISHED": "Passeport publié dans le cloud Trientes",
       "PRODUCT_UPDATED": "Produit modifié",
       "PRODUCT_EDIT_REVERTED": "Modification de produit annulée",
       "PRODUCT_CLAIM_SUBMITTED": "Revendication de fabricant soumise",

@@ -93,6 +93,10 @@ const GLOSSARY: Record<string, string> = {
     // «локация» рядом с ним читается как вторая сущность.
     "location (point of sale) → точка (never «локация»)",
     "showcase (company storefront page) → витрина; payment acceptance / acquiring → приём платежей",
+    // Слайс DH: черновик паспорта и публикация в облако. «Draft» легко уезжает в
+    // «проект» или «набросок», а Trientes cloud — в «облако Триентес» латиницей.
+    "draft (unpublished passport) → черновик (never «проект», never «набросок»)",
+    "Trientes cloud → облако Trientes; publish → опубликовать; consent → согласие",
   ].join("\n"),
   hr: [
     "Trientes — brand name, never translate.",

@@ -21,6 +21,10 @@ export const READY_DESCRIPTION_CHARS = 120;
 
 export type ProductGate = {
   ownerCompanyId: string | null;
+  /** Кто завёл: у черновика только его команда и правит (слайс DH). */
+  createdByCompanyId: string | null;
+  /** Пусто — черновик. */
+  publishedAt: Date | null;
   suspendedAt: Date | null;
   mergedIntoId: string | null;
   deletedAt: Date | null;
@@ -51,6 +55,14 @@ export function editKind(product: ProductGate, company: EditorCompany | null): E
   if (!can(company.permissions, "products", "EDIT")) return "forbidden";
   // Снятый надзором возвращает сотрудник, а не правка автора; у слитого правят главный.
   if (product.suspendedAt || product.mergedIntoId || product.deletedAt) return "forbidden";
+  // Черновик правит только его команда. Правило BB («бесхозный паспорт правит любое
+  // залистованное предприятие») писалось для паспорта, который уже в общем облаке; до
+  // публикации он не чужой — он никакой, и чужому его не видно (слайс DH). Без этого
+  // условия соседнее предприятие правило бы черновик, которого не должно видеть вовсе.
+  if (!product.publishedAt) {
+    const steward = product.ownerCompanyId ?? product.createdByCompanyId;
+    return steward === company.id ? "direct" : "forbidden";
+  }
   if (!product.ownerCompanyId) return "direct";
   return product.ownerCompanyId === company.id ? "direct" : "revision";
 }

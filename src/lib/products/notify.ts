@@ -1,0 +1,67 @@
+/**
+ * Уведомления по паспорту товара (ТЗ WPP 9.1: «после публикации создатель получает
+ * уведомление с номером паспорта, а далее — когда к паспорту подключается новый продавец,
+ * приходит предложение правки или бренд запрашивает передачу владения»), слайс DH.
+ *
+ * Каналы те же, что у приглашения в команду (`notifyUser`), язык — **кабинета
+ * получателя**, а не страницы автора (прецеденты BF, BQ, DD). Колокольчика в кабинете
+ * мерчанта нет: `AdminNotification` — таблица сотрудников платформы.
+ *
+ * Сбой уведомления работу не роняет (прецеденты `ensureCase` AN и `logCompanyAction` BE):
+ * паспорт дороже письма о нём.
+ */
+import { prisma } from "@/lib/prisma";
+import { notifyUser } from "@/lib/notify";
+import { rawMessage } from "@/lib/messages-raw";
+import { pickLocale } from "@/lib/locales";
+
+const SITE_ORIGIN = process.env.SITE_ORIGIN ?? "https://trientes.org";
+
+export type PassportNotifyKind = "published" | "seller_joined" | "revision_proposed" | "claim_requested";
+
+/**
+ * Стюард паспорта — тот, кто за него отвечает: хозяин-производитель, если он пришёл и
+ * забрал паспорт, иначе завёдшее предприятие. Писать обоим незачем: до передачи владения
+ * хозяина нет вовсе, после — создатель уже не решает ни правок, ни заявок.
+ */
+export function stewardCompanyId(product: {
+  ownerCompanyId: string | null;
+  createdByCompanyId: string | null;
+}): string | null {
+  return product.ownerCompanyId ?? product.createdByCompanyId;
+}
+
+export async function notifyPassportEvent(input: {
+  kind: PassportNotifyKind;
+  companyId: string | null;
+  productId: string;
+  productName: string;
+  /** Номер паспорта — его адрес: идентификатора из контракта у нас нет (решение DH). */
+  number: string;
+  /** Кто это сделал, словами: другое предприятие или наш же сотрудник. */
+  actor?: string | null;
+  /** Автору своего действия не пишем — его id сюда и передаётся. */
+  excludeUserId?: string | null;
+}): Promise<void> {
+  if (!input.companyId) return;
+  try {
+    // Владельцам предприятия: у мерчанта нет роли «ответственный за паспорта», а право
+    // `products` живёт в наборе прав роли — владелец носит его всегда.
+    const owners = await prisma.companyMember.findMany({
+      where: { companyId: input.companyId, role: "OWNER" },
+      select: { userId: true, user: { select: { preferredLocale: true } } },
+    });
+    const targets = owners.filter((m) => m.userId !== input.excludeUserId);
+    if (targets.length === 0) return;
+    for (const member of targets) {
+      const locale = pickLocale(member.user?.preferredLocale ?? null);
+      const url = `${SITE_ORIGIN}/${locale}/cabinet/companies/${input.companyId}/products/${input.productId}`;
+      const vars = { name: input.productName, number: input.number, actor: input.actor ?? "" };
+      const subject = await rawMessage(locale, `notify.passport.${input.kind}.subject`, vars);
+      const body = await rawMessage(locale, `notify.passport.${input.kind}.body`, vars);
+      await notifyUser({ userId: member.userId, subject, text: [body, url].join("\n\n"), url });
+    }
+  } catch (error) {
+    console.error("passport_notify_failed", input.productId, input.kind, error);
+  }
+}

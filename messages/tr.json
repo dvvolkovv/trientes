@@ -3898,6 +3898,24 @@
     "dossierDenied": {
       "text": "Bir uzman, Trientes'teki dosya erişim isteğinizi reddetti.",
       "subject": "Dosya erişimi reddedildi"
+    },
+    "passport": {
+      "published": {
+        "subject": "Pasaport yayınlandı: {name}",
+        "body": "“{name}” adlı pasaport artık küresel Trientes bulutunda yayınlandı. Pasaport numarası: {number}."
+      },
+      "seller_joined": {
+        "subject": "Pasaportunuzda yeni satıcı: {name}",
+        "body": "Pasaport “{name}” ({number}) için yeni bir teklif eklendi. Satıcı: {actor}."
+      },
+      "revision_proposed": {
+        "subject": "{name} için düzenleme önerildi",
+        "body": "{actor}, “{name}” ({number}) pasaportunda değişiklikler öneriyor. Kabul edip etmeyeceğinize siz karar verirsiniz."
+      },
+      "claim_requested": {
+        "subject": "{name} için sahiplik talep edildi",
+        "body": "{actor}, üreticisi olarak “{name}” ({number}) pasaportunu devralmak istiyor. Moderatörlerimiz isteği inceliyor."
+      }
     }
   },
   "captcha": {
@@ -4243,7 +4261,8 @@
     "attrKeyPlaceholder": "Özellik",
     "attrValuePlaceholder": "Değer",
     "attrUnitPlaceholder": "Birim",
-    "attrAdd": "Özellik ekle"
+    "attrAdd": "Özellik ekle",
+    "draftNotice": "Taslak: bu pasaport yalnızca şirketiniz tarafından görülebilir. Trientes bulutunda yayımlayana kadar katalogda ve aramada değildir."
   },
   "cabinetProducts": {
     "title": "Ürünler",
@@ -4349,11 +4368,16 @@
       "upload_failed": "Yükleme başarısız.",
       "failed": "Kaydedilemedi.",
       "kind_invalid": "Ürünün türünü seçin.",
-      "attr_invalid": "Özelliklerden biri alanına uymuyor: sayı bir sayı olmalı ve listedeki bir değer listeden seçilmelidir."
+      "attr_invalid": "Özelliklerden biri alanına uymuyor: sayı bir sayı olmalı ve listedeki bir değer listeden seçilmelidir.",
+      "gtin_taken_draft": "Bu barkod başka bir şirketin taslak pasaportu tarafından tutuluyor. Sayfayı size gösteremiyoruz; kodun size ait olduğuna inanıyorsanız bize yazın.",
+      "already_published": "Bu pasaport zaten yayımlandı.",
+      "consent_required": "Yayımlamak için onay kutusunu işaretleyin.",
+      "incomplete": "Bazı gerekli alanlar hâlâ boş."
     },
     "info": {
       "gtin_free": "Bu barkodla henüz pasaport yok — ilk sizsiniz.",
-      "proposed": "Düzenlemeniz üreticiye gönderildi."
+      "proposed": "Düzenlemeniz üreticiye gönderildi.",
+      "saved": "Kaydedildi."
     },
     "offerHeading": "Teklifiniz",
     "stockHeading": "Stoğunuz",
@@ -4405,7 +4429,47 @@
         "paused": "teklif duraklatıldı"
       }
     },
-    "kindHint": "Tür, müsaitliğin nasıl ölçüleceğini ve alıcının hangi düğmeyi göreceğini belirler. Önce bunu seçin: aşağıdaki özelliklerin şablonu buna bağlıdır."
+    "kindHint": "Tür, müsaitliğin nasıl ölçüleceğini ve alıcının hangi düğmeyi göreceğini belirler. Önce bunu seçin: aşağıdaki özelliklerin şablonu buna bağlıdır.",
+    "draft": "taslak",
+    "draftHeading": "Taslak — yalnızca ekibiniz",
+    "draftHint": "Şirketiniz dışındaki hiç kimse bu pasaportu henüz göremez: katalogda, aramada, site haritasında veya herhangi bir vitrininde değildir. Hazır olduğunda Trientes bulutuna yayımlayın.",
+    "publish": {
+      "open": "Trientes bulutuna yayımla",
+      "kicker": "Dünya pasaportu",
+      "title": "Trientes bulutuna yayımla",
+      "warning": "Bu pasaport küresel Trientes bulutunda yayımlanacak. Her ziyaretçi onu görecek ve diğer satıcılar kendi tekliflerini ona iliştirebilecek.",
+      "number": "Pasaport numarası:",
+      "cloudHeading": "Buluta gider",
+      "cloudField": {
+        "identity": "Ad, tür, kategori ve marka",
+        "attributes": "Öznitelikler ve teknik özellikler",
+        "media": "Açıklama, fotoğraflar, video, talimatlar ve ses",
+        "documents": "Belgeler ve onaylar",
+        "history": "Pasaport numarası, kimin oluşturduğu ve düzenleme geçmişi"
+      },
+      "keptHeading": "Hesabınızda kalır",
+      "keptField": {
+        "purchasePrice": "Alış fiyatı ve marj",
+        "suppliers": "Tedarikçiler, tedarik siparişleri ve sözleşmeler",
+        "stock": "Kesin stok rakamları — alıcılar yalnızca stokta var mı yok mu görür",
+        "internal": "Dahili görevler, günlük ve ekip sohbeti"
+      },
+      "similarHeading": "Benzer pasaportlar zaten mevcut",
+      "similarHint": "Biz adları karşılaştırıyoruz, şeyleri değil: bunlar pekâlâ farklı mallar olabilir. İçlerinden biri aynı şeyse, ikinci bir pasaport oluşturmak yerine kendi teklifinizi ona ekleyin.",
+      "similarOpen": "Aç",
+      "similarJoin": "Teklifimi ekle",
+      "incompleteHeading": "Yayımlamak için henüz yeterli değil",
+      "fillLink": "Pasaport formuna geri dön",
+      "consent": "Bu pasaportu küresel Trientes bulutunda yayımlıyorum ve diğer satıcıların tekliflerini ona ekleyebileceklerini anlıyorum.",
+      "noUndo": "Yayımlanmış bir pasaport taslağa geri çevrilemez: diğer satıcılar ona artık güveniyor olabilir. Yalnızca bir şikâyetin ardından platform onu katalogdan kaldırabilir.",
+      "sign": "İmzala ve yayımla",
+      "signing": "Yayımlanıyor…",
+      "blocked": {
+        "noRight": "Yayımlamak için bu şirkette ürün yetkisine ihtiyacınız var.",
+        "incomplete": "Önce yukarıda listelenenleri doldurun.",
+        "consent": "Yukarıdaki onay kutusunu işaretleyin."
+      }
+    }
   },
   "scanner": {
     "open": "Tara",
@@ -4710,6 +4774,7 @@
       "POINT_UPDATED": "Nokta düzenlendi",
       "POINT_CLAIMED": "BTC Map noktası talep edildi",
       "PRODUCT_CREATED": "Ürün oluşturuldu",
+      "PRODUCT_PUBLISHED": "Pasaport Trientes bulutunda yayımlandı",
       "PRODUCT_UPDATED": "Ürün düzenlendi",
       "PRODUCT_EDIT_REVERTED": "Ürün düzenlemesi geri alındı",
       "PRODUCT_CLAIM_SUBMITTED": "Üretici talebi gönderildi",

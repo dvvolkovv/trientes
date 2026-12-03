@@ -8,9 +8,23 @@ import { prisma } from "@/lib/prisma";
 import { parseGtin } from "@/lib/products/gtin";
 import { isProductCategory } from "@/lib/products/categories";
 import { isProductKind } from "@/lib/products/kinds";
+import { nameTokens, pickSimilar, type SimilarMatch } from "@/lib/products/similar";
 
-/** Паспорт, который показываем снаружи: не снят надзором, не удалён, не признан дублем. */
-export const VISIBLE_PRODUCT = { suspendedAt: null, deletedAt: null, mergedIntoId: null } as const;
+/**
+ * Паспорт, который показываем снаружи: опубликован в облако, не снят надзором, не удалён,
+ * не признан дублем. Правило одно на весь сайт — каталог, страницу, карту сайта, «где
+ * взять», витрину, фильтр карты и места по пути, — как `PUBLIC_COMPANY` у предприятий:
+ * своя копия правила в проекте уже однажды отставала (список локалей, уборка AU).
+ *
+ * `publishedAt` добавлен в слайсе DH: черновик видит только команда завёдшего
+ * предприятия, и этим одним условием он исчезает снаружи везде сразу.
+ */
+export const VISIBLE_PRODUCT = {
+  publishedAt: { not: null },
+  suspendedAt: null,
+  deletedAt: null,
+  mergedIntoId: null,
+} as const;
 
 export const PRODUCT_PAGE_SIZE = 24;
 
@@ -139,6 +153,8 @@ export async function readProductBySlug(slug: string) {
       videoUrl: true,
       documents: true,
       ownerCompanyId: true,
+      createdByCompanyId: true,
+      publishedAt: true,
       suspendedAt: true,
       mergedIntoId: true,
       tokenChain: true,
@@ -193,6 +209,7 @@ export async function readCompanyProducts(companyId: string, take = 100) {
       gtin: true,
       photos: true,
       ownerCompanyId: true,
+      publishedAt: true,
       suspendedAt: true,
       mergedIntoId: true,
       updatedAt: true,
@@ -233,4 +250,31 @@ export async function readPendingRevisions(productId: string) {
       user: { select: { id: true, username: true, name: true } },
     },
   });
+}
+
+/**
+ * Похожие паспорта по имени — для окна публикации (ТЗ WPP 9.1). Выборка только сужает
+ * круг: отбор и порядок считает чистая `pickSimilar`, а не база, потому что «Чай зелёный»
+ * и «Зелёный чай» для `LIKE` разные строки.
+ *
+ * Черновики сюда не попадают (`VISIBLE_PRODUCT`): предлагать подключиться к странице,
+ * которой человек не видит, значило бы вести его в 404.
+ */
+export async function findSimilarProducts(target: {
+  name: string;
+  brand?: string | null;
+  excludeId?: string | null;
+}): Promise<SimilarMatch[]> {
+  const tokens = nameTokens(target.name).sort((a, b) => b.length - a.length).slice(0, 3);
+  if (tokens.length === 0) return [];
+  const candidates = await prisma.product.findMany({
+    where: {
+      ...VISIBLE_PRODUCT,
+      OR: tokens.map((token) => ({ name: { contains: token, mode: "insensitive" as const } })),
+    },
+    orderBy: { updatedAt: "desc" },
+    take: 60,
+    select: { id: true, slug: true, name: true, brand: true, kind: true },
+  });
+  return pickSimilar(candidates, target);
 }

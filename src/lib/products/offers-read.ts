@@ -117,7 +117,7 @@ export async function readProductOffers(productId: string): Promise<WhereToBuy> 
       id: true,
       companyId: true,
       product: {
-        select: { suspendedAt: true, deletedAt: true, mergedIntoId: true, category: true },
+        select: { publishedAt: true, suspendedAt: true, deletedAt: true, mergedIntoId: true, category: true },
       },
       price: true,
       currency: true,
@@ -441,7 +441,7 @@ export async function readPointOffers(
       unit: true,
       status: true,
       product: {
-        select: { slug: true, name: true, suspendedAt: true, deletedAt: true, mergedIntoId: true },
+        select: { slug: true, name: true, publishedAt: true, suspendedAt: true, deletedAt: true, mergedIntoId: true },
       },
       company: {
         select: { status: true, suspendedAt: true, deletedAt: true, publicFields: true },

@@ -16,6 +16,9 @@ import {
   revertPatch,
   withinDailyLimit,
 } from "@/lib/products/rules";
+import { notifyPassportEvent, stewardCompanyId } from "@/lib/products/notify";
+import { PUBLISH_CONSENT_VERSION, publishReadiness } from "@/lib/products/publish";
+import { levelInputOf } from "@/lib/products/level-input";
 import { TRACKED_FIELDS, diffProduct, validateProductInput, type ProductInput, type TrackedField } from "@/lib/products/validate";
 
 type Fail = { ok: false; reason: string };
@@ -45,9 +48,15 @@ export async function findProductByGtin(raw: string) {
   if (!gtin) return { ok: false as const, reason: "gtin_invalid" as const };
   const product = await prisma.product.findFirst({
     where: { gtin, deletedAt: null },
-    select: { id: true, slug: true, name: true, ownerCompanyId: true },
+    select: { id: true, slug: true, name: true, ownerCompanyId: true, publishedAt: true },
   });
-  return { ok: true as const, product: product ?? null };
+  // Штрихкод в базе уникален глобально, поэтому его держит и чужой черновик. Говорим об
+  // этом прямо, но **без ссылки**: страницы чужого черновика спрашивающий не увидит
+  // (решение DH), и ссылка вела бы в 404.
+  return {
+    ok: true as const,
+    product: product ? { ...product, published: product.publishedAt !== null } : null,
+  };
 }
 
 export async function createProduct(companyId: string, input: ProductInput) {
@@ -55,7 +64,16 @@ export async function createProduct(companyId: string, input: ProductInput) {
   if (!userId) return fail("unauth");
   const company = await editorCompany(companyId, userId);
   // У нового паспорта хозяина нет по определению — правило то же, что у правки.
-  if (editKind({ ownerCompanyId: null, suspendedAt: null, mergedIntoId: null, deletedAt: null }, company) === "forbidden") {
+  // Новый паспорт — черновик этого же предприятия: хозяина у него нет по определению.
+  const fresh = {
+    ownerCompanyId: null,
+    createdByCompanyId: companyId,
+    publishedAt: null,
+    suspendedAt: null,
+    mergedIntoId: null,
+    deletedAt: null,
+  };
+  if (editKind(fresh, company) === "forbidden") {
     return fail("forbidden");
   }
 
@@ -70,10 +88,12 @@ export async function createProduct(companyId: string, input: ProductInput) {
   if (v.data.gtin) {
     const taken = await prisma.product.findFirst({
       where: { gtin: v.data.gtin, deletedAt: null },
-      select: { slug: true },
+      select: { slug: true, publishedAt: true },
     });
     // Склейка по штрихкоду и есть смысл кода: второй продавец идёт в существующий
-    // паспорт, а не заводит второй.
+    // паспорт, а не заводит второй. Код, занятый чужим черновиком, — отдельные слова без
+    // ссылки: той страницы спрашивающий не увидит.
+    if (taken && taken.publishedAt === null) return { ok: false as const, reason: "gtin_taken_draft" as const };
     if (taken) return { ok: false as const, reason: "gtin_taken" as const, slug: taken.slug };
   }
 
@@ -105,7 +125,8 @@ export async function createProduct(companyId: string, input: ProductInput) {
   });
 
   await logCompanyAction({ companyId, actorUserId: userId, action: "PRODUCT_CREATED", subject: v.data.name, meta: { slug: product.slug } });
-  revalidatePath("/[locale]/products", "page");
+  // Каталог не освежаем: новый паспорт — черновик, и снаружи его нет (слайс DH). Это
+  // делает `publishProduct`.
   return { ok: true as const, id: product.id, slug: product.slug };
 }
 
@@ -131,8 +152,9 @@ export async function updateProduct(companyId: string, productId: string, input:
   if (v.data.gtin && v.data.gtin !== product.gtin) {
     const taken = await prisma.product.findFirst({
       where: { gtin: v.data.gtin, deletedAt: null, id: { not: productId } },
-      select: { slug: true },
+      select: { slug: true, publishedAt: true },
     });
+    if (taken && taken.publishedAt === null) return { ok: false as const, reason: "gtin_taken_draft" as const };
     if (taken) return { ok: false as const, reason: "gtin_taken" as const, slug: taken.slug };
   }
 
@@ -155,6 +177,17 @@ export async function updateProduct(companyId: string, productId: string, input:
       action: "PRODUCT_UPDATED",
       subject: product.name,
       meta: { kind, fields: changes.map((c) => c.field) },
+    });
+    // До слайса DH предложение правки заводилось молча: хозяин узнавал о нём, только
+    // открыв паспорт в кабинете (ТЗ 9.1 требует уведомления).
+    await notifyPassportEvent({
+      kind: "revision_proposed",
+      companyId: product.ownerCompanyId,
+      productId,
+      productName: product.name,
+      number: product.slug,
+      actor: company?.displayName ?? null,
+      excludeUserId: userId,
     });
     return { ok: true as const, changed: changes.length, kind, revisionId: revision.id };
   }
@@ -264,6 +297,17 @@ export async function submitProductClaim(companyId: string, productId: string, e
     applicantUserId: userId,
   });
   await logCompanyAction({ companyId, actorUserId: userId, action: "PRODUCT_CLAIM_SUBMITTED", subject: product.name });
+  // Дело в очереди `products` решает платформа, но создатель паспорта обязан знать, что
+  // у его карточки просят владение (ТЗ 9.1).
+  await notifyPassportEvent({
+    kind: "claim_requested",
+    companyId: product.createdByCompanyId,
+    productId,
+    productName: product.name,
+    number: product.slug,
+    actor: company.displayName,
+    excludeUserId: userId,
+  });
   return { ok: true as const, id: claim.id };
 }
 
@@ -334,4 +378,72 @@ export async function withdrawRevision(companyId: string, revisionId: string) {
   });
   await logCompanyAction({ companyId, actorUserId: userId, action: "PRODUCT_REVISION_WITHDRAWN", subject: revisionId });
   return { ok: true as const };
+}
+
+/**
+ * Публикация паспорта в облако Trientes (ТЗ WPP 9.1), слайс DH.
+ *
+ * Подписывает **сам продавец**: модерации у паспорта нет и тут (решение BB не
+ * отменяется). Отметка согласия обязательна, её версия и время пишутся в саму строку, а
+ * экран до нажатия говорит, что вернуть паспорт в черновик нельзя: к нему уже могут
+ * подключиться другие продавцы, и снятие — это надзор платформы, а не кнопка продавца.
+ */
+export async function publishProduct(companyId: string, productId: string, consent: boolean) {
+  const userId = await requireUser();
+  if (!userId) return fail("unauth");
+  const [company, product] = await Promise.all([
+    editorCompany(companyId, userId),
+    prisma.product.findUnique({ where: { id: productId } }),
+  ]);
+  if (!product || product.deletedAt) return fail("not_found");
+  // Публикует та команда, которая черновик и завела: снаружи его нет, и чужой об нём не
+  // знает — но серверное действие вызывается прямым запросом (дыра, найденная в BA).
+  const steward = stewardCompanyId(product);
+  if (steward !== companyId) return fail("forbidden");
+  if (editKind(product, company) !== "direct") return fail("forbidden");
+  if (product.publishedAt) return fail("already_published");
+  if (!consent) return fail("consent_required");
+
+  const readiness = publishReadiness(levelInputOf(product));
+  if (!readiness.ready) return { ok: false as const, reason: "incomplete" as const, missing: readiness.missing };
+
+  const now = new Date();
+  await prisma.$transaction([
+    prisma.product.update({
+      where: { id: productId },
+      data: { publishedAt: now, publishedById: userId, publishConsentVersion: PUBLISH_CONSENT_VERSION },
+    }),
+    // Факт публикации — строка неизменяемой истории: через год должно читаться, кто
+    // отдал паспорт в общее облако и когда.
+    prisma.productEdit.create({
+      data: {
+        productId,
+        companyId,
+        userId,
+        field: "published",
+        after: { consentVersion: PUBLISH_CONSENT_VERSION } as never,
+      },
+    }),
+  ]);
+
+  await logCompanyAction({
+    companyId,
+    actorUserId: userId,
+    action: "PRODUCT_PUBLISHED",
+    subject: product.name,
+    meta: { slug: product.slug, consentVersion: PUBLISH_CONSENT_VERSION },
+  });
+  // Нажавшему не пишем — номер он видит на экране; остальные владельцы должны знать, что
+  // паспорт предприятия ушёл в общее облако.
+  await notifyPassportEvent({
+    kind: "published",
+    companyId,
+    productId,
+    productName: product.name,
+    number: product.slug,
+    excludeUserId: userId,
+  });
+  revalidatePath("/[locale]/products", "page");
+  revalidatePath(`/[locale]/product/${product.slug}`, "page");
+  return { ok: true as const, slug: product.slug, publishedAt: now.toISOString() };
 }

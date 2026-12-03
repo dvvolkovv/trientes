@@ -85,7 +85,8 @@ describe("validateOffer", () => {
 });
 
 const liveCompany = { status: "APPROVED" as const, suspendedAt: null, deletedAt: null };
-const liveProduct = { suspendedAt: null, deletedAt: null, mergedIntoId: null };
+// Черновик наружу не идёт (слайс DH): у живого паспорта есть штамп публикации.
+const liveProduct = { publishedAt: new Date("2026-12-01"), suspendedAt: null, deletedAt: null, mergedIntoId: null };
 
 describe("offerVisible", () => {
   it("shows an active offer of a listed company on a live passport", () => {

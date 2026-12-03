@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { LIVE_CARD_COMPANY } from "@/lib/company-visibility";
 import { SUPPORTED_LOCALES, DEFAULT_LOCALE } from "@/lib/locales";
 import { NOT_DELETED } from "@/lib/soft-delete";
+import { VISIBLE_PRODUCT } from "@/lib/products/read";
 
 const SITE = process.env.PUBLIC_ORIGIN ?? "https://trientes.org";
 
@@ -61,10 +62,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       take: 500,
       select: { id: true, updatedAt: true },
     }),
-    // Паспорта товара: снятые надзором, удалённые и признанные дублями в карту сайта не
-    // идут — их страницы отдают 404 и 308.
+    // Паспорта товара: правило видимости одно на весь сайт — черновик, снятый надзором,
+    // удалённый и признанный дублем в карту сайта не идут (их страницы отдают 404 и 308).
     prisma.product.findMany({
-      where: { suspendedAt: null, deletedAt: null, mergedIntoId: null },
+      where: { ...VISIBLE_PRODUCT },
       orderBy: { updatedAt: "desc" },
       take: 500,
       select: { slug: true, updatedAt: true },

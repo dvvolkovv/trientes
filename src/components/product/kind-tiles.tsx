@@ -29,9 +29,12 @@ export function KindTiles({ value, onChange }: { value: string; onChange: (kind:
             aria-pressed={active}
             className={`${ADMIN_TILE_CHOICE} ${active ? "border-accent" : ""} text-left`}
           >
-            <span className="flex items-center gap-2">
+            <span className="flex items-start gap-2">
               <CardIcon name={KIND_SPECS[k].icon} className="h-5 w-5 shrink-0" />
-              <span className="font-medium">{t(`kind.${k}`)}</span>
+              {/* Имя типа переносится: по-русски «Занятие или мероприятие» в колонку
+                  280-пиксельного экрана одной строкой не влезает и уезжало вбок
+                  (найдено измерением, а не глазом). */}
+              <span className="font-medium min-w-0 break-words leading-snug">{t(`kind.${k}`)}</span>
             </span>
             <span className="block text-[11px] text-muted mt-1 leading-snug">{t(`kindAbout.${k}`)}</span>
           </button>

@@ -16,7 +16,16 @@ const listedCompany = {
   deletedAt: null,
   permissions: { products: "EDIT" as const },
 };
-const freeProduct = { ownerCompanyId: null, suspendedAt: null, mergedIntoId: null, deletedAt: null };
+// Опубликованный бесхозный паспорт: именно он правится «любым залистованным». У
+// черновика правило другое (слайс DH) — см. блок ниже.
+const freeProduct = {
+  ownerCompanyId: null,
+  createdByCompanyId: "c9",
+  publishedAt: new Date("2026-12-01"),
+  suspendedAt: null,
+  mergedIntoId: null,
+  deletedAt: null,
+};
 
 describe("editKind", () => {
   it("lets any listed company write straight into an unclaimed passport", () => {
@@ -38,6 +47,14 @@ describe("editKind", () => {
   it("refuses a viewer and a stranger", () => {
     expect(editKind(freeProduct, { ...listedCompany, permissions: { products: "VIEW" } })).toBe("forbidden");
     expect(editKind(freeProduct, null)).toBe("forbidden");
+  });
+
+  it("черновик правит только его команда, а не любое залистованное предприятие", () => {
+    // Правило BB писалось для паспорта, который уже в общем облаке; чужой черновик
+    // соседнее предприятие не видит вовсе, и править его не должно (слайс DH).
+    const draft = { ...freeProduct, publishedAt: null, createdByCompanyId: "c1" };
+    expect(editKind(draft, listedCompany)).toBe("direct");
+    expect(editKind(draft, { ...listedCompany, id: "c2" })).toBe("forbidden");
   });
 
   it("refuses a passport that supervision took off, that is merged or deleted", () => {
