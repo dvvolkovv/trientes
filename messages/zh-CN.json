@@ -2349,7 +2349,8 @@
         "appearance": "每个卡片的描边颜色",
         "receipts": "您的购买收据",
         "specialist": "向邻居提供你的技能",
-        "findPro": "地图上的专家"
+        "findPro": "地图上的专家",
+        "orders": "通话、报价、行动和评分"
       }
     },
     "appearance": {
@@ -3878,6 +3879,10 @@
     "companyInvite": {
       "text": "{company} 邀请你在 Trientes 加入他们的团队。打开你的控制台以接受或拒绝。",
       "subject": "来自{company}的团队邀请"
+    },
+    "serviceOrder": {
+      "subject": "订单 #{number}：{what}",
+      "body": "您的服务订单有更新：{what}."
     }
   },
   "captcha": {
@@ -6179,7 +6184,7 @@
     "priceHeading": "价格",
     "priceNote": "具体金额在开工前于现场协商确定。",
     "ratingHeading": "评分与订单",
-    "ratingSoon": "尚无评分：签署交接单后才会给出评分，且平台上的订单尚未开放。",
+    "ratingSoon": "暂无评分：评分将在签署交接书后给出。",
     "duty": {
       "free": "现在可用",
       "busy": "忙碌",
@@ -6249,7 +6254,9 @@
         "not_specialist": "只有该技师才能执行此操作。"
       }
     },
-    "worksFor": "代表{company}工作"
+    "worksFor": "代表{company}工作",
+    "ratingVotes": "评分数：{votes}",
+    "ordersDone": "已完成订单：{done}"
   },
   "cabinetSpecialist": {
     "title": "技师资料",
@@ -6387,5 +6394,212 @@
     "orderSoonNote": "目前尚无评分 — 评分将在签署验收凭证后给出。",
     "mapFilter": "在地图上：仅显示 {skill}",
     "mapFilterClear": "显示所有人"
+  },
+  "serviceOrder": {
+    "listTitle": "服务订单",
+    "none": "尚无订单。在地图或目录中找到专家并向其发起呼叫.",
+    "back": "订单",
+    "openChat": "打开会话",
+    "openCard": "专家卡片",
+    "openOrder": "打开订单",
+    "timeline": "订单历史",
+    "onBehalf": "代表{company}",
+    "declinedWith": "拒绝原因：{reason}",
+    "noMoneyFooter": "本版本中，款项不经平台流转：报价和凭证在此签署，付款由你们双方直接结算.",
+    "status": {
+      "REQUESTED": "已发送呼叫",
+      "DECLINED": "已拒绝",
+      "CANCELLED": "已取消",
+      "ACCEPTED": "已确认上门",
+      "QUOTED": "报价待签署",
+      "IN_PROGRESS": "工作进行中",
+      "ACT_PENDING": "交接单待签署",
+      "DONE": "已完成",
+      "DISPUTED": "有争议"
+    },
+    "sideOther": {
+      "SPECIALIST": "客户：{who}",
+      "CUSTOMER": "技师：{who}"
+    },
+    "next": {
+      "SPECIALIST": {
+        "REQUESTED": "邻居在呼叫你：请确认上门或拒绝。",
+        "ACCEPTED": "你已确认上门。请在现场记录问题，然后拟定报价。",
+        "QUOTED": "报价等待客户签署。",
+        "IN_PROGRESS": "报价已签署：请开展工作，然后出具交接单。",
+        "ACT_PENDING": "交接单等待客户签署。",
+        "DONE": "交接单已签署。工单已关闭。",
+        "DISPUTED": "客户评分低于80%：该订单被标记为有争议。",
+        "DECLINED": "你已拒绝此呼叫。",
+        "CANCELLED": "订单已取消。"
+      },
+      "CUSTOMER": {
+        "REQUESTED": "等待技师确认上门。",
+        "ACCEPTED": "已确认上门。接下来是现场结论和报价。",
+        "QUOTED": "报价已准备好：请签署或附理由退回。",
+        "IN_PROGRESS": "报价已签署，工作进行中。",
+        "ACT_PENDING": "交接单已准备好：请验收并签署。",
+        "DONE": "交接单已签署。你可以对工作评分。",
+        "DISPUTED": "你的评分低于80%：该订单被标记为有争议。",
+        "DECLINED": "技师已拒绝此呼叫。",
+        "CANCELLED": "订单已取消。"
+      }
+    },
+    "cancelledBy": {
+      "SPECIALIST": "由技师取消",
+      "CUSTOMER": "由客户取消"
+    },
+    "event": {
+      "REQUESTED": "已发出呼叫",
+      "ACCEPTED": "已确认上门",
+      "DECLINED": "已拒绝呼叫",
+      "CANCELLED": "已取消订单",
+      "SURVEYED": "已记录现场勘察结果",
+      "QUOTED": "已出具报价",
+      "QUOTE_SIGNED": "报价已签署",
+      "QUOTE_DECLINED": "报价已退回",
+      "ACT_ISSUED": "已出具交接单",
+      "ACT_SIGNED": "交接单已签署",
+      "RATED": "已评分",
+      "DISPUTED": "已标记为有争议"
+    },
+    "request": {
+      "heading": "需要什么",
+      "address": "上门地址",
+      "when": "期望日期",
+      "created": "呼叫时间"
+    },
+    "call": {
+      "open": "呼叫该专家",
+      "openOrder": "打开当前订单",
+      "signIn": "登录后呼叫",
+      "titleField": "需要做什么",
+      "titlePlaceholder": "厨房水龙头漏水",
+      "details": "详细信息",
+      "detailsPlaceholder": "描述问题：发生了什么、何时发生、已尝试过什么。",
+      "address": "上门地址",
+      "addressPlaceholder": "街道、楼号、房号、门禁码",
+      "when": "期望日期",
+      "send": "发送呼叫",
+      "cancel": "取消",
+      "noMoney": "呼叫免费且不产生任何付款义务：价格将在报价中给出，付款由你们双方直接结算。"
+    },
+    "survey": {
+      "heading": "现场勘察结果",
+      "notes": "问题概述",
+      "placeholder": "你在现场发现了什么：原因、现状、需要更换的项目。",
+      "save": "保存勘察结果",
+      "saved": "已保存。",
+      "hint": "可附加照片和 PDF。报价签署前可编辑勘察结果。",
+      "none": "尚未记录勘察结果。",
+      "locked": "报价已签署：其所依据的勘察结果现已固定。"
+    },
+    "act": {
+      "heading": "交接确认",
+      "notes": "完成内容",
+      "placeholder": "完成了什么、更换了什么、需要告知客户的事项。",
+      "save": "出具确认",
+      "saved": "已出具确认。",
+      "hint": "请附上‘完成后’的照片。该确认将发送给客户签署。",
+      "sign": "签署确认",
+      "signNote": "签署是带时间戳的点击，而非钱包签名，且不会扣费：付款由你们双方直接结算。",
+      "signedAt": "已于{at}签署"
+    },
+    "quote": {
+      "heading": "报价",
+      "none": "尚无报价。",
+      "version": "报价 #{n}",
+      "pending": "等待客户签署",
+      "signedAt": "已于{at}签署",
+      "declinedAt": "已退回：{reason}",
+      "agreed": "总计达成：{sum}",
+      "open": "拟定报价",
+      "openExtra": "为额外工作报价",
+      "namePlaceholder": "工作或材料",
+      "qty": "数量",
+      "price": "价格",
+      "currency": "币种",
+      "total": "合计",
+      "notePlaceholder": "条款：包含内容、不包含内容、所需时长。",
+      "addLine": "添加一行",
+      "removeLine": "移除该行",
+      "issue": "发送以签署",
+      "back": "返回",
+      "sign": "签署报价",
+      "decline": "退回",
+      "declineConfirm": "带理由退回",
+      "signNote": "签署是带时间戳的点击：本版本的支付服务不冻结任何金额。",
+      "noMoneyNote": "合计由我们根据各行计算。不冻结任何金额：客户直接向你付款。",
+      "lineFormat": "{qty} × {price} / {unit}",
+      "openReplace": "重新拟定报价"
+    },
+    "rate": {
+      "heading": "质量评分",
+      "score": "分数，%",
+      "reviewPlaceholder": "简述工作情况：哪些做得好，哪些不足。",
+      "send": "提交评分",
+      "passNote": "80%及以上表示工作被接受。低于80%则将订单标记为争议。评分仅可提交一次。"
+    },
+    "dispute": {
+      "mark": "工作得分低于80%：订单进入争议。",
+      "note": "独立检验员尚未加入平台：该标记对双方可见，分数仍计入评级。"
+    },
+    "actions": {
+      "accept": "确认上门",
+      "decline": "拒绝",
+      "declineConfirm": "带理由拒绝",
+      "reasonPlaceholder": "简述理由",
+      "reasonOptional": "理由（可选）",
+      "back": "返回",
+      "cancelOrder": "取消订单",
+      "cancelConfirm": "取消订单",
+      "companyPick": "以谁的名义接单",
+      "companySelf": "我本人"
+    },
+    "media": {
+      "uploading": "正在上传…",
+      "hint": "最多还能添加{left}个文件，每个不超过8 MB。PNG、JPEG、WebP或PDF。",
+      "full": "已达到此文档的文件上限。"
+    },
+    "err": {
+      "unauth": "请先登录。",
+      "not_found": "未找到该订单。",
+      "not_allowed": "当前订单进度不可进行此步骤。",
+      "reason_required": "用几句话说明原因。",
+      "title_required": "用一行说明需要做什么。",
+      "title_too_long": "把这行缩短。",
+      "details_too_long": "详情过长。",
+      "address_too_long": "地址过长。",
+      "date_invalid": "选择今天或更晚的日期。",
+      "daily_limit": "你今天已经联系了足够多的专家。请明天再试。",
+      "pair_busy": "你与该专家已有一个进行中的订单：请打开它，不要再次呼叫。",
+      "pro_overloaded": "该专家目前有太多进行中的订单。",
+      "profile_off": "该专家目前不接单。",
+      "self_order": "你不能呼叫自己。",
+      "company_not_allowed": "你不能代表该公司接单。",
+      "no_quote": "没有等待签名的报价。",
+      "lines_required": "在报价中至少添加一行。",
+      "too_many_lines": "报价中的行数过多。",
+      "line_name_required": "在每一行写明工作名称。",
+      "line_qty_invalid": "请检查数量：应为大于零的数字。",
+      "line_unit_invalid": "从列表中选择一个单位。",
+      "line_price_invalid": "请检查价格：应为大于零的数字。",
+      "currency_invalid": "从列表中选择一种货币。",
+      "note_too_long": "备注过长。",
+      "notes_required": "请写几句话：空文档无法证明任何事。",
+      "notes_too_long": "文本过长。",
+      "score_invalid": "分数应为0到100的数字。",
+      "review_too_long": "评价过长。",
+      "too_many": "文件数量超出上限。",
+      "too_large": "文件大于 8 MB。",
+      "bad_type": "仅限 PNG、JPEG、WebP 或 PDF。",
+      "bad_kind": "未知文档。",
+      "bad_form": "未收到表单。",
+      "bad_name": "文件名无效。",
+      "no_file": "请选择一个文件。",
+      "forbidden": "此步骤不属于你。",
+      "gone": "文件已不存在。",
+      "upload_failed": "上传失败。请重试。"
+    }
   }
 }

@@ -2349,7 +2349,8 @@
         "appearance": "Konturfarbe jeder Kachel",
         "receipts": "Belege Ihrer Einkäufe",
         "specialist": "Biete deine Fähigkeiten den Nachbarn an",
-        "findPro": "Profis auf der Karte"
+        "findPro": "Profis auf der Karte",
+        "orders": "Anrufe, Angebote, Akten und Scorings"
       }
     },
     "appearance": {
@@ -3878,6 +3879,10 @@
     "companyInvite": {
       "text": "{company} lädt Sie ein, ihrem Team auf Trientes beizutreten. Öffnen Sie Ihren Account, um anzunehmen oder abzulehnen",
       "subject": "Teameinladung von {company}"
+    },
+    "serviceOrder": {
+      "subject": "Auftrag #{number}: {what}",
+      "body": "In Ihrem Serviceauftrag hat sich etwas getan: {what}."
     }
   },
   "captcha": {
@@ -6179,7 +6184,7 @@
     "priceHeading": "Preis",
     "priceNote": "Der genaue Betrag wird vor Arbeitsbeginn vor Ort vereinbart.",
     "ratingHeading": "Bewertung und Aufträge",
-    "ratingSoon": "Noch keine Bewertung: Eine Bewertung wird nach einem unterzeichneten Übergabeprotokoll vergeben, und Aufträge sind auf der Plattform noch nicht freigeschaltet.",
+    "ratingSoon": "Noch keine Bewertungen: Die Bewertung wird vergeben, nachdem das Abnahmeprotokoll unterzeichnet wurde.",
     "duty": {
       "free": "Jetzt verfügbar",
       "busy": "Beschäftigt",
@@ -6249,7 +6254,9 @@
         "not_specialist": "Das kann nur der Spezialist."
       }
     },
-    "worksFor": "Arbeitet im Auftrag von {company}"
+    "worksFor": "Arbeitet im Auftrag von {company}",
+    "ratingVotes": "Bewertungen: {votes}",
+    "ordersDone": "Abgeschlossene Aufträge: {done}"
   },
   "cabinetSpecialist": {
     "title": "Spezialistenprofil",
@@ -6387,5 +6394,212 @@
     "orderSoonNote": "Es gibt noch keine Bewertungen — eine Bewertung gibt es nach einer unterschriebenen Abnahmebescheinigung.",
     "mapFilter": "Auf der Karte: nur {skill}",
     "mapFilterClear": "Alle anzeigen"
+  },
+  "serviceOrder": {
+    "listTitle": "Serviceaufträge",
+    "none": "Noch keine Aufträge. Finde einen Spezialisten auf der Karte oder im Verzeichnis und rufe ihn an.",
+    "back": "Aufträge",
+    "openChat": "Chat öffnen",
+    "openCard": "Profil des Spezialisten",
+    "openOrder": "Auftrag öffnen",
+    "timeline": "Auftragsverlauf",
+    "onBehalf": "Im Namen von {company}",
+    "declinedWith": "Ablehnungsgrund: {reason}",
+    "noMoneyFooter": "In dieser Version läuft kein Geld über die Plattform: Der Kostenvoranschlag und das Abnahmeprotokoll werden hier unterschrieben, die Zahlung regelt ihr direkt untereinander.",
+    "status": {
+      "REQUESTED": "Anfrage gesendet",
+      "DECLINED": "Abgelehnt",
+      "CANCELLED": "Abgebrochen",
+      "ACCEPTED": "Besuch bestätigt",
+      "QUOTED": "Kostenvoranschlag wartet auf Unterschrift",
+      "IN_PROGRESS": "Arbeit läuft",
+      "ACT_PENDING": "Abnahmeprotokoll wartet auf Unterschrift",
+      "DONE": "Erledigt",
+      "DISPUTED": "Strittig"
+    },
+    "sideOther": {
+      "SPECIALIST": "Kunde: {who}",
+      "CUSTOMER": "Spezialist: {who}"
+    },
+    "next": {
+      "SPECIALIST": {
+        "REQUESTED": "Ein Nachbar ruft dich an: Bestätige den Besuch oder lehne ab.",
+        "ACCEPTED": "Sie haben den Termin bestätigt. Protokollieren Sie das Problem vor Ort und erstellen Sie anschließend den Kostenvoranschlag.",
+        "QUOTED": "Der Kostenvoranschlag wartet auf die Unterschrift des Kunden.",
+        "IN_PROGRESS": "Der Kostenvoranschlag ist unterschrieben: Führe die Arbeit aus und erstelle dann das Abnahmeprotokoll.",
+        "ACT_PENDING": "Das Abnahmeprotokoll wartet auf die Unterschrift des Kunden.",
+        "DONE": "Das Abnahmeprotokoll ist unterschrieben. Der Auftrag ist abgeschlossen.",
+        "DISPUTED": "Der Kunde hat die Arbeit mit unter 80 % bewertet: Der Auftrag ist als strittig markiert.",
+        "DECLINED": "Sie haben diese Anfrage abgelehnt.",
+        "CANCELLED": "Der Auftrag ist storniert."
+      },
+      "CUSTOMER": {
+        "REQUESTED": "Warten auf Bestätigung des Besuchs durch den Spezialisten.",
+        "ACCEPTED": "Der Termin ist bestätigt. Als Nächstes folgen die Vor-Ort-Feststellungen und der Kostenvoranschlag.",
+        "QUOTED": "Der Kostenvoranschlag ist fertig: unterschreiben oder mit Begründung zurücksenden.",
+        "IN_PROGRESS": "Der Kostenvoranschlag ist unterschrieben, die Arbeiten laufen.",
+        "ACT_PENDING": "Das Protokoll ist fertig: Prüfen Sie die Arbeit und unterschreiben Sie es.",
+        "DONE": "Das Protokoll ist unterschrieben. Sie können die Arbeit bewerten.",
+        "DISPUTED": "Sie haben die Arbeit mit unter 80 % bewertet: Der Auftrag ist als strittig markiert.",
+        "DECLINED": "Der Spezialist hat diese Anfrage abgelehnt.",
+        "CANCELLED": "Der Auftrag ist storniert."
+      }
+    },
+    "cancelledBy": {
+      "SPECIALIST": "Vom Spezialisten storniert",
+      "CUSTOMER": "Vom Kunden storniert"
+    },
+    "event": {
+      "REQUESTED": "Anfrage gesendet",
+      "ACCEPTED": "Besuch bestätigt",
+      "DECLINED": "Anfrage abgelehnt",
+      "CANCELLED": "Auftrag storniert",
+      "SURVEYED": "Vor-Ort-Feststellungen erfasst",
+      "QUOTED": "Kostenvoranschlag erstellt",
+      "QUOTE_SIGNED": "Kostenvoranschlag unterschrieben",
+      "QUOTE_DECLINED": "Kostenvoranschlag zurückgesendet",
+      "ACT_ISSUED": "Übergabeprotokoll erstellt",
+      "ACT_SIGNED": "Protokoll unterschrieben",
+      "RATED": "Arbeit bewertet",
+      "DISPUTED": "Als strittig markiert"
+    },
+    "request": {
+      "heading": "Was wird benötigt",
+      "address": "Wohin kommen",
+      "when": "Wunschtermin",
+      "created": "Angefragt am"
+    },
+    "call": {
+      "open": "Diesen Spezialisten anfragen",
+      "openOrder": "Aktuellen Auftrag öffnen",
+      "signIn": "Zum Anfragen anmelden",
+      "titleField": "Was ist zu tun",
+      "titlePlaceholder": "Der Küchenwasserhahn tropft",
+      "details": "Details",
+      "detailsPlaceholder": "Beschreiben Sie das Problem: was passiert ist, wann, was Sie bereits versucht haben.",
+      "address": "Wohin kommen",
+      "addressPlaceholder": "Straße, Hausnummer, Wohnung, Zugangscode",
+      "when": "Wunschtermin",
+      "send": "Den Anruf senden",
+      "cancel": "Abbrechen",
+      "noMoney": "Der Anruf ist kostenlos und verpflichtet niemanden zur Zahlung: Der Preis erscheint im Angebot, und die Zahlung wird direkt zwischen Ihnen geregelt."
+    },
+    "survey": {
+      "heading": "Vor-Ort-Feststellungen",
+      "notes": "Was ist das Problem",
+      "placeholder": "Was Sie vor Ort festgestellt haben: Ursache, Zustand, was ersetzt werden muss.",
+      "save": "Feststellungen speichern",
+      "saved": "Gespeichert.",
+      "hint": "Fotos und ein PDF können angehängt werden. Die Feststellungen können bearbeitet werden, bis der Kostenvoranschlag unterschrieben ist.",
+      "none": "Die Feststellungen sind noch nicht erfasst.",
+      "locked": "Der Kostenvoranschlag ist unterschrieben: Die zugrunde liegenden Feststellungen sind nun fixiert."
+    },
+    "act": {
+      "heading": "Übergabeprotokoll",
+      "notes": "Was wurde gemacht",
+      "placeholder": "Was gemacht wurde, was ersetzt wurde, was der Kunde wissen sollte.",
+      "save": "Protokoll ausstellen",
+      "saved": "Das Protokoll ist ausgestellt.",
+      "hint": "Die 'Nachher'-Fotos anhängen. Das Protokoll geht zur Unterschrift an den Kunden.",
+      "sign": "Protokoll unterschreiben",
+      "signNote": "Das Unterzeichnen ist ein Tippen mit Zeitstempel, keine Wallet-Signatur, und es wird nichts berechnet: Die Zahlung wird direkt zwischen Ihnen geregelt.",
+      "signedAt": "Unterschrieben {at}"
+    },
+    "quote": {
+      "heading": "Angebot",
+      "none": "Noch kein Angebot.",
+      "version": "Angebot Nr. {n}",
+      "pending": "Wartet auf die Unterschrift des Kunden",
+      "signedAt": "Unterschrieben {at}",
+      "declinedAt": "Zurückgesendet: {reason}",
+      "agreed": "Insgesamt vereinbart: {sum}",
+      "open": "Angebot erstellen",
+      "openExtra": "Zusatzarbeiten veranschlagen",
+      "namePlaceholder": "Arbeit oder Material",
+      "qty": "Menge",
+      "price": "Preis",
+      "currency": "Währung",
+      "total": "Gesamt",
+      "notePlaceholder": "Bedingungen: was enthalten ist, was nicht, wie lange es dauert.",
+      "addLine": "Position hinzufügen",
+      "removeLine": "Position entfernen",
+      "issue": "Zur Unterschrift senden",
+      "back": "Zurück",
+      "sign": "Angebot unterschreiben",
+      "decline": "Zurücksenden",
+      "declineConfirm": "Mit Begründung zurücksenden",
+      "signNote": "Das Signieren ist ein Tippen mit Zeitstempel: In dieser Version wird im Zahlungsdienst kein Betrag einbehalten.",
+      "noMoneyNote": "Die Gesamtsumme berechnen wir aus den Positionen. Es wird kein Betrag einbehalten: Der Kunde zahlt dir direkt.",
+      "lineFormat": "{qty} × {price} / {unit}",
+      "openReplace": "Kostenvoranschlag neu erstellen"
+    },
+    "rate": {
+      "heading": "Qualitätsbewertung",
+      "score": "Punktzahl, %",
+      "reviewPlaceholder": "Ein paar Worte zur Arbeit: Was lief gut, was nicht.",
+      "send": "Bewertung senden",
+      "passNote": "80 % und mehr bedeutet, die Arbeit ist akzeptiert. Unter 80 % wird der Auftrag als strittig markiert. Die Bewertung wird einmal vergeben."
+    },
+    "dispute": {
+      "mark": "Die Arbeit wurde mit unter 80 % bewertet: Der Auftrag ist strittig.",
+      "note": "Ein unabhängiger Prüfer ist noch nicht Teil der Plattform: Die Markierung bleibt für beide Seiten sichtbar, und die Bewertung zählt weiterhin für das Rating."
+    },
+    "actions": {
+      "accept": "Besuch bestätigen",
+      "decline": "Ablehnen",
+      "declineConfirm": "Mit Begründung ablehnen",
+      "reasonPlaceholder": "Begründung in wenigen Worten",
+      "reasonOptional": "Begründung (optional)",
+      "back": "Zurück",
+      "cancelOrder": "Auftrag stornieren",
+      "cancelConfirm": "Auftrag stornieren",
+      "companyPick": "Auftrag annehmen im Namen von",
+      "companySelf": "Ich selbst"
+    },
+    "media": {
+      "uploading": "Wird hochgeladen…",
+      "hint": "Bis zu {left} weitere Dateien, jeweils 8 MB. PNG, JPEG, WebP oder PDF.",
+      "full": "Das Dateilimit für dieses Dokument ist erreicht."
+    },
+    "err": {
+      "unauth": "Melde dich zuerst an.",
+      "not_found": "Der Auftrag wurde nicht gefunden.",
+      "not_allowed": "Dieser Schritt ist an diesem Punkt des Auftrags nicht verfügbar.",
+      "reason_required": "Nenne den Grund in wenigen Worten.",
+      "title_required": "Schreibe in einer Zeile, was zu tun ist.",
+      "title_too_long": "Verkürze die Zeile.",
+      "details_too_long": "Die Details sind zu lang.",
+      "address_too_long": "Die Adresse ist zu lang.",
+      "date_invalid": "Wähle heute oder einen späteren Tag.",
+      "daily_limit": "Du hast heute genug Spezialisten angerufen. Versuche es morgen erneut.",
+      "pair_busy": "Du hast bereits einen laufenden Auftrag mit diesem Spezialisten: Öffne ihn, statt noch einmal anzurufen.",
+      "pro_overloaded": "Dieser Spezialist hat derzeit zu viele laufende Aufträge.",
+      "profile_off": "Dieser Spezialist nimmt derzeit keine Anrufe an.",
+      "self_order": "Du kannst dich nicht selbst anrufen.",
+      "company_not_allowed": "Du kannst keine Aufträge im Namen dieses Unternehmens annehmen.",
+      "no_quote": "Es liegt kein Angebot zur Unterschrift vor.",
+      "lines_required": "Fügen Sie dem Angebot mindestens eine Position hinzu.",
+      "too_many_lines": "Im Angebot sind zu viele Positionen.",
+      "line_name_required": "Benennen Sie die Leistung in jeder Position.",
+      "line_qty_invalid": "Prüfen Sie die Menge: eine Zahl größer als Null.",
+      "line_unit_invalid": "Wählen Sie eine Einheit aus der Liste.",
+      "line_price_invalid": "Prüfen Sie den Preis: eine Zahl größer als Null.",
+      "currency_invalid": "Wählen Sie eine Währung aus der Liste.",
+      "note_too_long": "Die Notiz ist zu lang.",
+      "notes_required": "Schreiben Sie ein paar Worte: Ein leeres Dokument beweist nichts.",
+      "notes_too_long": "Der Text ist zu lang.",
+      "score_invalid": "Die Bewertung ist eine Zahl von 0 bis 100.",
+      "review_too_long": "Die Bewertung ist zu lang.",
+      "too_many": "Das sind mehr Dateien, als zulässig sind.",
+      "too_large": "Die Datei ist größer als 8 MB.",
+      "bad_type": "Nur PNG, JPEG, WebP oder PDF.",
+      "bad_kind": "Unbekanntes Dokument.",
+      "bad_form": "Das Formular ist nicht eingegangen.",
+      "bad_name": "Ungültiger Dateiname.",
+      "no_file": "Wählen Sie eine Datei.",
+      "forbidden": "Dieser Schritt ist nicht für Sie.",
+      "gone": "Die Datei ist nicht mehr vorhanden.",
+      "upload_failed": "Das Hochladen ist fehlgeschlagen. Versuchen Sie es erneut."
+    }
   }
 }

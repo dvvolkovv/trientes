@@ -2349,7 +2349,8 @@
         "appearance": "Outline colour of each tile",
         "receipts": "Receipts from your purchases",
         "specialist": "Offer your skills to neighbours",
-        "findPro": "Masters on the map"
+        "findPro": "Masters on the map",
+        "orders": "Calls, quotes, acts and scores"
       }
     },
     "appearance": {
@@ -3878,6 +3879,10 @@
     "companyInvite": {
       "text": "{company} invites you to join their team on Trientes. Open your cabinet to accept or decline.",
       "subject": "Team invitation from {company}"
+    },
+    "serviceOrder": {
+      "subject": "Order #{number}: {what}",
+      "body": "Something moved in your service order: {what}."
     }
   },
   "captcha": {
@@ -6179,7 +6184,7 @@
     "priceHeading": "Price",
     "priceNote": "The exact amount is agreed on site before the work starts.",
     "ratingHeading": "Rating and jobs",
-    "ratingSoon": "No rating yet: a score is given after a signed handover act, and orders are not open on the platform yet.",
+    "ratingSoon": "No scores yet: the score is given after the handover act is signed.",
     "duty": {
       "free": "Available now",
       "busy": "Busy",
@@ -6249,7 +6254,9 @@
         "not_specialist": "Only the specialist can do that."
       }
     },
-    "worksFor": "Works on behalf of {company}"
+    "worksFor": "Works on behalf of {company}",
+    "ratingVotes": "Scores: {votes}",
+    "ordersDone": "Orders completed: {done}"
   },
   "cabinetSpecialist": {
     "title": "Specialist profile",
@@ -6387,5 +6394,212 @@
     "orderSoonNote": "There are no ratings yet — a rating is given after a signed acceptance certificate.",
     "mapFilter": "On the map: {skill} only",
     "mapFilterClear": "Show everyone"
+  },
+  "serviceOrder": {
+    "listTitle": "Service orders",
+    "none": "No orders yet. Find a specialist on the map or in the directory and call them.",
+    "back": "Orders",
+    "openChat": "Open the conversation",
+    "openCard": "Specialist's card",
+    "openOrder": "Open the order",
+    "timeline": "Order history",
+    "onBehalf": "On behalf of {company}",
+    "declinedWith": "Reason for declining: {reason}",
+    "noMoneyFooter": "Money does not go through the platform in this release: the quote and the act are signed here, and payment is settled between you directly.",
+    "status": {
+      "REQUESTED": "Call sent",
+      "DECLINED": "Declined",
+      "CANCELLED": "Cancelled",
+      "ACCEPTED": "Visit confirmed",
+      "QUOTED": "Quote awaiting signature",
+      "IN_PROGRESS": "Work under way",
+      "ACT_PENDING": "Act awaiting signature",
+      "DONE": "Done",
+      "DISPUTED": "Disputed"
+    },
+    "sideOther": {
+      "SPECIALIST": "Customer: {who}",
+      "CUSTOMER": "Specialist: {who}"
+    },
+    "next": {
+      "SPECIALIST": {
+        "REQUESTED": "A neighbour is calling you: confirm the visit or decline.",
+        "ACCEPTED": "You confirmed the visit. Record the problem on site, then draw up the quote.",
+        "QUOTED": "The quote is waiting for the customer's signature.",
+        "IN_PROGRESS": "The quote is signed: do the work, then issue the handover act.",
+        "ACT_PENDING": "The act is waiting for the customer's signature.",
+        "DONE": "The act is signed. The job is closed.",
+        "DISPUTED": "The customer scored the work below 80%: the order is marked as disputed.",
+        "DECLINED": "You declined this call.",
+        "CANCELLED": "The order is cancelled."
+      },
+      "CUSTOMER": {
+        "REQUESTED": "Waiting for the specialist to confirm the visit.",
+        "ACCEPTED": "The visit is confirmed. Next come the on-site findings and the quote.",
+        "QUOTED": "The quote is ready: sign it or send it back with a reason.",
+        "IN_PROGRESS": "The quote is signed, the work is under way.",
+        "ACT_PENDING": "The act is ready: check the work and sign it.",
+        "DONE": "The act is signed. You can score the work.",
+        "DISPUTED": "You scored the work below 80%: the order is marked as disputed.",
+        "DECLINED": "The specialist declined this call.",
+        "CANCELLED": "The order is cancelled."
+      }
+    },
+    "cancelledBy": {
+      "SPECIALIST": "Cancelled by the specialist",
+      "CUSTOMER": "Cancelled by the customer"
+    },
+    "event": {
+      "REQUESTED": "Call sent",
+      "ACCEPTED": "Visit confirmed",
+      "DECLINED": "Call declined",
+      "CANCELLED": "Order cancelled",
+      "SURVEYED": "On-site findings recorded",
+      "QUOTED": "Quote issued",
+      "QUOTE_SIGNED": "Quote signed",
+      "QUOTE_DECLINED": "Quote sent back",
+      "ACT_ISSUED": "Handover act issued",
+      "ACT_SIGNED": "Act signed",
+      "RATED": "Work scored",
+      "DISPUTED": "Marked as disputed"
+    },
+    "request": {
+      "heading": "What is needed",
+      "address": "Where to come",
+      "when": "Preferred day",
+      "created": "Called on"
+    },
+    "call": {
+      "open": "Call this specialist",
+      "openOrder": "Open the current order",
+      "signIn": "Sign in to call",
+      "titleField": "What needs doing",
+      "titlePlaceholder": "The kitchen tap is leaking",
+      "details": "Details",
+      "detailsPlaceholder": "Describe the problem: what happened, when, what you have already tried.",
+      "address": "Where to come",
+      "addressPlaceholder": "Street, building, flat, entry code",
+      "when": "Preferred day",
+      "send": "Send the call",
+      "cancel": "Cancel",
+      "noMoney": "The call is free and binds nobody to pay: the price appears in the quote, and payment is settled between you directly."
+    },
+    "survey": {
+      "heading": "On-site findings",
+      "notes": "What is wrong",
+      "placeholder": "What you found on site: the cause, the state of things, what has to be replaced.",
+      "save": "Save the findings",
+      "saved": "Saved.",
+      "hint": "Photos and a PDF can be attached. The findings can be edited until the quote is signed.",
+      "none": "The findings are not recorded yet.",
+      "locked": "The quote is signed: the findings it rests on are fixed now."
+    },
+    "act": {
+      "heading": "Handover act",
+      "notes": "What was done",
+      "placeholder": "What was done, what was replaced, what the customer should know.",
+      "save": "Issue the act",
+      "saved": "The act is issued.",
+      "hint": "Attach the 'after' photos. The act goes to the customer for signature.",
+      "sign": "Sign the act",
+      "signNote": "Signing is a tap with a timestamp, not a wallet signature, and nothing is charged: payment is settled between you directly.",
+      "signedAt": "Signed {at}"
+    },
+    "quote": {
+      "heading": "Quote",
+      "none": "No quote yet.",
+      "version": "Quote #{n}",
+      "pending": "Awaiting the customer's signature",
+      "signedAt": "Signed {at}",
+      "declinedAt": "Sent back: {reason}",
+      "agreed": "Agreed in total: {sum}",
+      "open": "Draw up the quote",
+      "openExtra": "Quote the extra work",
+      "namePlaceholder": "Work or material",
+      "qty": "Qty",
+      "price": "Price",
+      "currency": "Currency",
+      "total": "Total",
+      "notePlaceholder": "Terms: what is included, what is not, how long it takes.",
+      "addLine": "Add a line",
+      "removeLine": "Remove the line",
+      "issue": "Send for signature",
+      "back": "Back",
+      "sign": "Sign the quote",
+      "decline": "Send back",
+      "declineConfirm": "Send back with the reason",
+      "signNote": "Signing is a tap with a timestamp: no amount is held in the payment service in this release.",
+      "noMoneyNote": "The total is counted by us from the lines. No amount is held: the customer pays you directly.",
+      "lineFormat": "{qty} × {price} / {unit}",
+      "openReplace": "Redo the quote"
+    },
+    "rate": {
+      "heading": "Quality score",
+      "score": "Score, %",
+      "reviewPlaceholder": "A few words about the work: what went well, what did not.",
+      "send": "Submit the score",
+      "passNote": "80% and above means the work is accepted. Below 80% the order is marked as disputed. The score is given once."
+    },
+    "dispute": {
+      "mark": "The work is scored below 80%: the order is disputed.",
+      "note": "An independent inspector is not part of the platform yet: the mark stays visible to both sides, and the score still counts towards the rating."
+    },
+    "actions": {
+      "accept": "Confirm the visit",
+      "decline": "Decline",
+      "declineConfirm": "Decline with the reason",
+      "reasonPlaceholder": "Reason in a few words",
+      "reasonOptional": "Reason (optional)",
+      "back": "Back",
+      "cancelOrder": "Cancel the order",
+      "cancelConfirm": "Cancel the order",
+      "companyPick": "Take the order on behalf of",
+      "companySelf": "Myself"
+    },
+    "media": {
+      "uploading": "Uploading…",
+      "hint": "Up to {left} more files, 8 MB each. PNG, JPEG, WebP or PDF.",
+      "full": "The file limit for this document is reached."
+    },
+    "err": {
+      "unauth": "Sign in first.",
+      "not_found": "The order is not found.",
+      "not_allowed": "This step is not available at this point of the order.",
+      "reason_required": "Say the reason in a few words.",
+      "title_required": "Say in one line what needs doing.",
+      "title_too_long": "Make the line shorter.",
+      "details_too_long": "The details are too long.",
+      "address_too_long": "The address is too long.",
+      "date_invalid": "Pick today or a later day.",
+      "daily_limit": "You have called enough specialists today. Try again tomorrow.",
+      "pair_busy": "You already have a live order with this specialist: open it instead of calling again.",
+      "pro_overloaded": "This specialist has too many live orders right now.",
+      "profile_off": "This specialist is not taking calls at the moment.",
+      "self_order": "You cannot call yourself.",
+      "company_not_allowed": "You cannot take orders on behalf of this company.",
+      "no_quote": "There is no quote awaiting a signature.",
+      "lines_required": "Add at least one line to the quote.",
+      "too_many_lines": "There are too many lines in the quote.",
+      "line_name_required": "Name the work in every line.",
+      "line_qty_invalid": "Check the quantity: a number greater than zero.",
+      "line_unit_invalid": "Pick a unit from the list.",
+      "line_price_invalid": "Check the price: a number greater than zero.",
+      "currency_invalid": "Pick a currency from the list.",
+      "note_too_long": "The note is too long.",
+      "notes_required": "Write a few words: an empty document proves nothing.",
+      "notes_too_long": "The text is too long.",
+      "score_invalid": "The score is a number from 0 to 100.",
+      "review_too_long": "The review is too long.",
+      "too_many": "That is more files than fit.",
+      "too_large": "The file is bigger than 8 MB.",
+      "bad_type": "Only PNG, JPEG, WebP or PDF.",
+      "bad_kind": "Unknown document.",
+      "bad_form": "The form did not arrive.",
+      "bad_name": "Bad file name.",
+      "no_file": "Pick a file.",
+      "forbidden": "This step is not yours.",
+      "gone": "The file is gone.",
+      "upload_failed": "The upload failed. Try again."
+    }
   }
 }

@@ -2349,7 +2349,8 @@
         "appearance": "Her kutucuğun kenarlık rengi",
         "receipts": "Satın alımlarınızın makbuzları",
         "specialist": "Becerilerinizi komşularınıza sunun",
-        "findPro": "Haritadaki profesyoneller"
+        "findPro": "Haritadaki profesyoneller",
+        "orders": "Aramalar, kotasyonlar, eylemler ve skorlar"
       }
     },
     "appearance": {
@@ -3878,6 +3879,10 @@
     "companyInvite": {
       "text": "{company}, Trientes'te ekibine katılman için seni davet ediyor. Kabul etmek veya reddetmek için panelini aç.",
       "subject": "{company} tarafından ekip daveti"
+    },
+    "serviceOrder": {
+      "subject": "Sipariş #{number}: {what}",
+      "body": "Hizmet siparişinizde bir şey değişti: {what}."
     }
   },
   "captcha": {
@@ -6179,7 +6184,7 @@
     "priceHeading": "Fiyat",
     "priceNote": "Kesin tutar, işe başlamadan önce yerinde kararlaştırılır.",
     "ratingHeading": "Değerlendirme ve işler",
-    "ratingSoon": "Henüz değerlendirme yok: puan, imzalı teslim tutanağından sonra verilir ve platformda siparişler henüz açık değil.",
+    "ratingSoon": "Henüz puan yok: puan, devir tutanağı imzalandıktan sonra verilir.",
     "duty": {
       "free": "Şu anda müsait",
       "busy": "Meşgul",
@@ -6249,7 +6254,9 @@
         "not_specialist": "Bunu yalnızca uzman yapabilir."
       }
     },
-    "worksFor": "{company} adına çalışıyor"
+    "worksFor": "{company} adına çalışıyor",
+    "ratingVotes": "Puanlar: {votes}",
+    "ordersDone": "Tamamlanan siparişler: {done}"
   },
   "cabinetSpecialist": {
     "title": "Uzman profili",
@@ -6387,5 +6394,212 @@
     "orderSoonNote": "Henüz puanlama yok — imzalı kabul tutanağından sonra puan verilir.",
     "mapFilter": "Haritada: yalnızca {skill}",
     "mapFilterClear": "Herkesi göster"
+  },
+  "serviceOrder": {
+    "listTitle": "Hizmet siparişleri",
+    "none": "Henüz sipariş yok. Haritada veya dizinde bir uzman bulun ve onu çağırın.",
+    "back": "Siparişler",
+    "openChat": "Sohbeti aç",
+    "openCard": "Uzman kartı",
+    "openOrder": "Siparişi aç",
+    "timeline": "Sipariş geçmişi",
+    "onBehalf": "{company} adına",
+    "declinedWith": "Reddetme nedeni: {reason}",
+    "noMoneyFooter": "Para bu sürümde platform üzerinden geçmez: teklif ve tutanak burada imzalanır ve ödeme aranızda doğrudan yapılır",
+    "status": {
+      "REQUESTED": "Çağrı gönderildi",
+      "DECLINED": "Reddedildi",
+      "CANCELLED": "İptal edildi",
+      "ACCEPTED": "Ziyaret onaylandı",
+      "QUOTED": "Teklif imza bekliyor",
+      "IN_PROGRESS": "Çalışma sürüyor",
+      "ACT_PENDING": "Tutanak imza bekliyor",
+      "DONE": "Tamamlandı",
+      "DISPUTED": "İhtilaflı"
+    },
+    "sideOther": {
+      "SPECIALIST": "Müşteri: {who}",
+      "CUSTOMER": "Uzman: {who}"
+    },
+    "next": {
+      "SPECIALIST": {
+        "REQUESTED": "Bir komşu sizi arıyor: ziyareti onaylayın ya da reddedin.",
+        "ACCEPTED": "Ziyareti onayladınız. Sorunu yerinde kaydedin, ardından teklifi hazırlayın.",
+        "QUOTED": "Teklif müşterinin imzasını bekliyor.",
+        "IN_PROGRESS": "Teklif imzalandı: işi yapın, ardından teslim tutanağını düzenleyin.",
+        "ACT_PENDING": "Teslim tutanağı müşterinin imzasını bekliyor.",
+        "DONE": "Teslim tutanağı imzalandı. İş kapatıldı.",
+        "DISPUTED": "Müşteri işi %80'in altında puanladı: sipariş ihtilaflı olarak işaretlendi.",
+        "DECLINED": "Bu çağrıyı reddettiniz.",
+        "CANCELLED": "Sipariş iptal edildi."
+      },
+      "CUSTOMER": {
+        "REQUESTED": "Uzmanın ziyareti onaylaması bekleniyor.",
+        "ACCEPTED": "Ziyaret onaylandı. Sırada yerindeki bulgular ve teklif var.",
+        "QUOTED": "Teklif hazır: imzalayın ya da gerekçeyle geri gönderin.",
+        "IN_PROGRESS": "Teklif imzalandı, iş devam ediyor.",
+        "ACT_PENDING": "Teslim tutanağı hazır: işi kontrol edip imzalayın.",
+        "DONE": "Teslim tutanağı imzalandı. İşi puanlayabilirsiniz.",
+        "DISPUTED": "İşi %80'in altında puanladınız: sipariş ihtilaflı olarak işaretlendi.",
+        "DECLINED": "Uzman bu çağrıyı reddetti.",
+        "CANCELLED": "Sipariş iptal edildi."
+      }
+    },
+    "cancelledBy": {
+      "SPECIALIST": "Uzman tarafından iptal edildi",
+      "CUSTOMER": "Müşteri tarafından iptal edildi"
+    },
+    "event": {
+      "REQUESTED": "Çağrı gönderildi",
+      "ACCEPTED": "Ziyaret onaylandı",
+      "DECLINED": "Çağrı reddedildi",
+      "CANCELLED": "Sipariş iptal edildi",
+      "SURVEYED": "Yerindeki bulgular kaydedildi",
+      "QUOTED": "Teklif düzenlendi",
+      "QUOTE_SIGNED": "Teklif imzalandı",
+      "QUOTE_DECLINED": "Teklif geri gönderildi",
+      "ACT_ISSUED": "Teslim tutanağı düzenlendi",
+      "ACT_SIGNED": "Teslim tutanağı imzalandı",
+      "RATED": "İş puanlandı",
+      "DISPUTED": "İhtilaflı olarak işaretlendi"
+    },
+    "request": {
+      "heading": "Ne gerekiyor",
+      "address": "Nereye gelinsin",
+      "when": "Tercih edilen gün",
+      "created": "Çağrı tarihi"
+    },
+    "call": {
+      "open": "Bu uzmanı ara",
+      "openOrder": "Mevcut siparişi aç",
+      "signIn": "Çağrı için giriş yap",
+      "titleField": "Ne yapılmalı",
+      "titlePlaceholder": "Mutfak musluğu akıtıyor",
+      "details": "Ayrıntılar",
+      "detailsPlaceholder": "Sorunu açıklayın: ne oldu, ne zaman, neleri denediniz.",
+      "address": "Gelinecek adres",
+      "addressPlaceholder": "Cadde, bina, daire, kapı kodu",
+      "when": "Tercih edilen gün",
+      "send": "Çağrıyı gönder",
+      "cancel": "İptal",
+      "noMoney": "Çağrı ücretsizdir ve kimseyi ödeme yapmaya bağlamaz: fiyat teklifte görünür ve ödeme aranızda doğrudan kararlaştırılır."
+    },
+    "survey": {
+      "heading": "Yerindeki bulgular",
+      "notes": "Sorun ne",
+      "placeholder": "Yerinde neler buldunuz: neden, durum, nelerin değiştirilmesi gerektiği.",
+      "save": "Bulguları kaydet",
+      "saved": "Kaydedildi.",
+      "hint": "Fotoğraflar ve bir PDF eklenebilir. Teklif imzalanana kadar bulgular düzenlenebilir.",
+      "none": "Bulgular henüz kaydedilmedi.",
+      "locked": "Teklif imzalandı: dayandığı bulgular artık sabitlendi."
+    },
+    "act": {
+      "heading": "Teslim tutanağı",
+      "notes": "Ne yapıldı",
+      "placeholder": "Neler yapıldı, neler değiştirildi, müşterinin bilmesi gerekenler.",
+      "save": "Tutanağı düzenle",
+      "saved": "Tutanak düzenlendi.",
+      "hint": "'Sonra' fotoğraflarını ekleyin. Tutanak imza için müşteriye gider.",
+      "sign": "Tutanağı imzala",
+      "signNote": "İmzalama, cüzdan imzası değil zaman damgalı bir dokunuşla yapılır ve hiçbir ücret alınmaz: ödeme aranızda doğrudan kararlaştırılır.",
+      "signedAt": "{at} tarihinde imzalandı"
+    },
+    "quote": {
+      "heading": "Teklif",
+      "none": "Henüz teklif yok.",
+      "version": "Teklif #{n}",
+      "pending": "Müşteri imzası bekleniyor",
+      "signedAt": "{at} tarihinde imzalandı",
+      "declinedAt": "Geri gönderildi: {reason}",
+      "agreed": "Toplamda anlaşıldı: {sum}",
+      "open": "Teklifi hazırla",
+      "openExtra": "Ek işi fiyatlandır",
+      "namePlaceholder": "İş veya malzeme",
+      "qty": "Miktar",
+      "price": "Fiyat",
+      "currency": "Para birimi",
+      "total": "Toplam",
+      "notePlaceholder": "Koşullar: neler dahil, neler değil, ne kadar sürer.",
+      "addLine": "Satır ekle",
+      "removeLine": "Satırı kaldır",
+      "issue": "İmzaya gönder",
+      "back": "Geri",
+      "sign": "Teklifi imzala",
+      "decline": "Geri gönder",
+      "declineConfirm": "Nedeni belirterek geri gönder",
+      "signNote": "İmza, zaman damgasıyla bir dokunuştur: bu sürümde ödeme hizmetinde herhangi bir tutar bloke edilmez.",
+      "noMoneyNote": "Toplamı satırlardan biz hesaplarız. Herhangi bir tutar bloke edilmez: müşteri size doğrudan öder.",
+      "lineFormat": "{qty} × {price} / {unit}",
+      "openReplace": "Teklifi yeniden hazırla"
+    },
+    "rate": {
+      "heading": "Kalite puanı",
+      "score": "Puan, %",
+      "reviewPlaceholder": "Çalışma hakkında birkaç söz: neler iyi gitti, neler gitmedi.",
+      "send": "Puanı gönder",
+      "passNote": "%80 ve üzeri, çalışmanın kabul edildiği anlamına gelir. %80'in altı, sipariş ihtilaflı olarak işaretlenir. Puan bir kez verilir."
+    },
+    "dispute": {
+      "mark": "Çalışma %80'in altında puanlandı: sipariş ihtilaflıdır.",
+      "note": "Bağımsız bir denetçi henüz platformun parçası değil: işaret her iki taraf için görünür kalır ve puan derecelendirmeye yine de sayılır."
+    },
+    "actions": {
+      "accept": "Ziyareti onayla",
+      "decline": "Reddet",
+      "declineConfirm": "Nedeni belirterek reddet",
+      "reasonPlaceholder": "Nedeni kısaca",
+      "reasonOptional": "Neden (isteğe bağlı)",
+      "back": "Geri",
+      "cancelOrder": "Siparişi iptal et",
+      "cancelConfirm": "Siparişi iptal et",
+      "companyPick": "Siparişi adına al",
+      "companySelf": "Kendim"
+    },
+    "media": {
+      "uploading": "Yükleniyor…",
+      "hint": "En fazla {left} dosya daha, her biri 8 MB. PNG, JPEG, WebP veya PDF.",
+      "full": "Bu belge için dosya sınırına ulaşıldı."
+    },
+    "err": {
+      "unauth": "Önce oturum açın.",
+      "not_found": "Sipariş bulunamadı.",
+      "not_allowed": "Bu adım, siparişin bu aşamasında kullanılamaz.",
+      "reason_required": "Nedeni kısaca belirtin.",
+      "title_required": "Ne yapılması gerektiğini tek satırda söyleyin.",
+      "title_too_long": "Satırı kısaltın.",
+      "details_too_long": "Ayrıntılar çok uzun.",
+      "address_too_long": "Adres çok uzun.",
+      "date_invalid": "Bugünü veya daha ileri bir günü seçin.",
+      "daily_limit": "Bugün yeterince uzmana çağrı yaptınız. Yarın tekrar deneyin.",
+      "pair_busy": "Bu uzmanla zaten aktif bir siparişiniz var: yeniden aramak yerine onu açın.",
+      "pro_overloaded": "Bu uzmanın şu anda çok fazla aktif siparişi var.",
+      "profile_off": "Bu uzman şu anda çağrı almıyor.",
+      "self_order": "Kendinizi arayamazsınız.",
+      "company_not_allowed": "Bu şirket adına sipariş alamazsınız.",
+      "no_quote": "İmza bekleyen bir teklif yok.",
+      "lines_required": "Teklife en az bir satır ekleyin.",
+      "too_many_lines": "Teklifte çok fazla satır var.",
+      "line_name_required": "Her satıra işin adını yazın.",
+      "line_qty_invalid": "Miktarı kontrol edin: sıfırdan büyük bir sayı.",
+      "line_unit_invalid": "Listeden bir birim seçin.",
+      "line_price_invalid": "Fiyatı kontrol edin: sıfırdan büyük bir sayı.",
+      "currency_invalid": "Listeden bir para birimi seçin.",
+      "note_too_long": "Not çok uzun.",
+      "notes_required": "Birkaç kelime yazın: boş bir belge hiçbir şey kanıtlamaz.",
+      "notes_too_long": "Metin çok uzun.",
+      "score_invalid": "Puan 0 ile 100 arasında bir sayıdır.",
+      "review_too_long": "İnceleme çok uzun.",
+      "too_many": "Bu, sığabileceğinden fazla dosya.",
+      "too_large": "Dosya 8 MB'den büyük.",
+      "bad_type": "Yalnızca PNG, JPEG, WebP veya PDF.",
+      "bad_kind": "Bilinmeyen belge.",
+      "bad_form": "Form ulaşmadı.",
+      "bad_name": "Geçersiz dosya adı.",
+      "no_file": "Bir dosya seçin.",
+      "forbidden": "Bu adım size ait değil.",
+      "gone": "Dosya artık yok.",
+      "upload_failed": "Yükleme başarısız oldu. Tekrar deneyin."
+    }
   }
 }

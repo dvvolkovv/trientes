@@ -131,6 +131,8 @@ model User {
   specialistThreads       SpecialistThread[]       @relation("SpecialistThreadPro")
   specialistRequests      SpecialistThread[]       @relation("SpecialistThreadCustomer")
   specialistMessages      SpecialistMessage[]      @relation("SpecialistMessageAuthor")
+  serviceOrdersTaken      ServiceOrder[]           @relation("ServiceOrderPro")
+  serviceOrdersPlaced     ServiceOrder[]           @relation("ServiceOrderCustomer")
   casesApplied            ComplianceCase[]         @relation("CaseApplicant")
   casesAssigned           ComplianceCase[]         @relation("CaseAssignee")
   caseEvents              CaseEvent[]              @relation("CaseEventActor")
@@ -1021,6 +1023,7 @@ model Company {
   members            CompanyMember[]
   invites            CompanyInvite[]
   memberInvites      CompanyMemberInvite[]
+  serviceOrders      ServiceOrder[]
   legalName          String
   /// Публичные реквизиты (слайс BV): номер в торговом реестре и налоговый номер.
   /// Класс правки — документальный, вместе с `legalName`: номер регистрации это имя
@@ -2898,6 +2901,9 @@ model StockMovement {
   @@index([companyId, createdAt])
   @@index([productId, createdAt])
   @@index([status, companyId])
+  /// Индекс существует в базе с миграции CK, но в схеме объявлен не был —
+  /// расхождение всплыло первым же `migrate diff` (он предлагал его снести).
+  @@index([saleId])
 }
 
 enum OfferStatus {
@@ -3962,6 +3968,10 @@ model SpecialistProfile {
   /// разом: профиль включён, этот выключатель не снят, час попадает в график.
   availableNow Boolean @default(true)
 
+  /// Сквозной номер заказов этого специалиста (слайс DE). Растёт `increment`-ом
+  /// внутри транзакции: два одновременных вызова номера не повторят (приём CK).
+  orderSeq Int @default(0)
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -3999,6 +4009,7 @@ model SpecialistThread {
   lastMessageAt DateTime @default(now())
 
   messages SpecialistMessage[]
+  orders   ServiceOrder[]
 
   @@unique([specialistUserId, customerUserId])
   @@index([specialistUserId, lastMessageAt])
@@ -4022,7 +4033,128 @@ model SpecialistMessage {
   /// (журналы проекта неизменяемы — правило BP).
   deletedAt DateTime?
 
+  /// Карточка события заказа (слайс DE). Второго мессенджера не заводим: нитка
+  /// одна на пару и уже неизменяема, поэтому она же служит заказу журналом —
+  /// приём AQ («состояние читается из журнала, а не из новых колонок»).
+  /// `orderEvent` пуст — это обычное сообщение человека.
+  orderId    String?
+  order      ServiceOrder? @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderEvent String?
+
   createdAt DateTime @default(now())
 
   @@index([threadId, createdAt])
+  @@index([orderId, createdAt])
+}
+
+/// Шаги заказа услуги (слайс DE, ТЗ § «Цикл заказа»). Денег в слайсе нет:
+/// смета подписывается, но сумма не блокируется, акт подписывается, но списания
+/// нет — и каждое такое место говорит это словами.
+enum ServiceOrderStatus {
+  REQUESTED
+  DECLINED
+  CANCELLED
+  ACCEPTED
+  QUOTED
+  IN_PROGRESS
+  ACT_PENDING
+  DONE
+  DISPUTED
+}
+
+model ServiceOrder {
+  id     String @id @default(cuid())
+  /// Номер сквозной по специалисту: заказчик зовёт разных мастеров, и номер
+  /// принадлежит тому, кто ведёт заказ.
+  number Int
+
+  specialistUserId String
+  specialist       User   @relation("ServiceOrderPro", fields: [specialistUserId], references: [id], onDelete: Cascade)
+
+  customerUserId String
+  customer       User   @relation("ServiceOrderCustomer", fields: [customerUserId], references: [id], onDelete: Cascade)
+
+  /// Разговор, в который ложатся карточки шагов. Нитка одна на пару (DB).
+  threadId String
+  thread   SpecialistThread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+
+  /// От имени какого предприятия человек взял заказ — снимок на час вызова
+  /// (слайс DD). Имя хранится рядом: предприятие переименуют, а в заказе должно
+  /// остаться то, что видел заказчик.
+  companyId   String?
+  company     Company? @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  companyName String?
+
+  status ServiceOrderStatus @default(REQUESTED)
+
+  /// Что нужно, подробности, куда ехать и когда удобно. Адрес строкой: координат
+  /// дома мы не просим и не храним.
+  title       String
+  details     String?   @db.Text
+  address     String?
+  preferredAt DateTime?
+
+  acceptedAt    DateTime?
+  declinedAt    DateTime?
+  declineReason String?
+  cancelledAt   DateTime?
+  cancelledBy   SpecialistSide?
+  cancelReason  String?
+
+  /// Дефектовка: заметки и приватные снимки. Дополняется, пока смета не
+  /// подписана; после подписи неизменяема — смета согласована по ней.
+  surveyAt    DateTime?
+  surveyNotes String?   @db.Text
+  surveyMedia Json?
+
+  /// Акт: что сделано и снимки «после». Заметки обязательны, снимки нет —
+  /// услуга без следа существует.
+  actIssuedAt DateTime?
+  actNotes    String?   @db.Text
+  actMedia    Json?
+  actSignedAt DateTime?
+
+  /// Оценка качества 0…100 (ТЗ: рабочий диапазон 80–100). Ставится один раз:
+  /// она уже пошла в рейтинг и в спор.
+  score      Int?
+  reviewText String?  @db.Text
+  reviewMedia Json?
+  ratedAt    DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  quotes   ServiceOrderQuote[]
+  messages SpecialistMessage[]
+
+  @@unique([specialistUserId, number])
+  @@index([customerUserId, createdAt])
+  @@index([specialistUserId, status])
+  @@index([threadId, createdAt])
+}
+
+/// Смета. Подписанная неизменяема, доп. работы — новая версия (ТЗ:
+/// «дополнительные работы оформляются новым согласованием»). Итог работы —
+/// сумма подписанных смет.
+model ServiceOrderQuote {
+  id      String       @id @default(cuid())
+  orderId String
+  order   ServiceOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  version Int
+
+  currency String
+  /// Строки сметы снимком: `[{name, qty, unit, price, sum}]`. Итог считает
+  /// сервер, а не браузер.
+  lines Json
+  total Decimal @db.Decimal(14, 2)
+  note  String? @db.Text
+
+  issuedAt      DateTime  @default(now())
+  signedAt      DateTime?
+  declinedAt    DateTime?
+  declineReason String?
+
+  @@unique([orderId, version])
+  @@index([orderId, issuedAt])
 }

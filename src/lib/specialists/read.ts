@@ -10,7 +10,8 @@
 
 import { prisma } from "@/lib/prisma";
 import { PUBLIC_COMPANY } from "@/lib/company-visibility";
-import { readInternallyBusy } from "@/lib/specialists/internal-busy";
+import { busyOf, readBusyFlags, type BusyFlags } from "@/lib/specialists/busy";
+import { readSpecialistRatings, type SpecialistRating } from "@/lib/orders/stats";
 import type { Bbox } from "@/lib/crypto-map";
 import { parseAvailability, type Availability } from "@/lib/specialists/availability";
 import { dutyState, visibleOnMap, type DutyState } from "@/lib/specialists/profile";
@@ -82,6 +83,12 @@ export type SpecialistCard = {
   since: Date;
   /** «Работает от имени компании X» — ноль, одна или несколько. */
   companies: SpecialistCompanyMark[];
+  /**
+   * Рейтинг и число выполненных заказов (слайс DE). `null` — оценок ещё нет, и
+   * карточка говорит это словами: «0,0 ★» объявляло бы измерение, которого не
+   * было (прецедент `levelFor(null)` в BD).
+   */
+  rating: SpecialistRating | null;
 };
 
 export type SpecialistProfileRow = {
@@ -127,7 +134,8 @@ export function specialistDisplayName(u: {
 export function buildSpecialistCard(
   row: SpecialistProfileRow,
   now: Date,
-  busyInternal = false,
+  busy: BusyFlags = { internal: false, order: false },
+  rating: SpecialistRating | null = null,
 ): SpecialistCard {
   const availability = parseAvailability(row.availability);
   return {
@@ -145,7 +153,7 @@ export function buildSpecialistCard(
     radiusKm: row.radiusKm,
     timezone: row.timezone,
     availability,
-    duty: dutyState({ ...row, availability, busyInternal }, now),
+    duty: dutyState({ ...row, availability, busyInternal: busy.internal, busyOrder: busy.order }, now),
     availableNow: row.availableNow,
     enabled: row.enabled,
     since: row.user.createdAt,
@@ -154,6 +162,7 @@ export function buildSpecialistCard(
       name: m.company.displayName,
       logoUrl: m.company.logoUrl,
     })),
+    rating,
   };
 }
 
@@ -170,8 +179,11 @@ export async function readSpecialistCard(username: string, now = new Date()): Pr
     select: SPECIALIST_CARD_SELECT,
   });
   if (!row || !row.user.username) return null;
-  const busy = await readInternallyBusy([row.user.id]);
-  return buildSpecialistCard(row, now, busy.has(row.user.id));
+  const [busy, ratings] = await Promise.all([
+    readBusyFlags([row.user.id]),
+    readSpecialistRatings([row.user.id]),
+  ]);
+  return buildSpecialistCard(row, now, busyOf(busy, row.user.id), ratings.get(row.user.id) ?? null);
 }
 
 /** Свой профиль в кабинете — он читается и выключенным, и незаполненным. */
@@ -181,8 +193,11 @@ export async function readOwnProfile(userId: string, now = new Date()): Promise<
     select: SPECIALIST_CARD_SELECT,
   });
   if (!row) return null;
-  const busy = await readInternallyBusy([userId]);
-  return buildSpecialistCard(row, now, busy.has(userId));
+  const [busy, ratings] = await Promise.all([
+    readBusyFlags([userId]),
+    readSpecialistRatings([userId]),
+  ]);
+  return buildSpecialistCard(row, now, busyOf(busy, userId), ratings.get(userId) ?? null);
 }
 
 /** Сколько специалистов разом отдаёт кадр карты: столько булавок человек и разберёт. */
@@ -214,10 +229,12 @@ export async function readSpecialistsInBbox(
     take: MAP_SPECIALIST_LIMIT,
     orderBy: { updatedAt: "desc" },
   });
-  const busy = await readInternallyBusy(rows.map((r) => r.user.id));
+  const ids = rows.map((r) => r.user.id);
+  const [busy, ratings] = await Promise.all([readBusyFlags(ids), readSpecialistRatings(ids)]);
   return rows
-    .filter((row) =>
-      visibleOnMap(
+    .filter((row) => {
+      const flags = busyOf(busy, row.user.id);
+      return visibleOnMap(
         {
           enabled: row.enabled,
           zoneLat: row.zoneLat,
@@ -225,10 +242,13 @@ export async function readSpecialistsInBbox(
           availableNow: row.availableNow,
           timezone: row.timezone,
           availability: parseAvailability(row.availability),
-          busyInternal: busy.has(row.user.id),
+          busyInternal: flags.internal,
+          busyOrder: flags.order,
         },
         now,
-      ),
-    )
-    .map((row) => buildSpecialistCard(row, now, busy.has(row.user.id)));
+      );
+    })
+    .map((row) =>
+      buildSpecialistCard(row, now, busyOf(busy, row.user.id), ratings.get(row.user.id) ?? null),
+    );
 }

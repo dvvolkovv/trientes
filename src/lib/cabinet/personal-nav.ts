@@ -42,7 +42,8 @@ export type CabinetCounter =
   | "subscriptions"
   | "alerts"
   | "receipts"
-  | "proChats";
+  | "proChats"
+  | "orders";
 
 export const CABINET_TILES: CabinetTileDef[] = [
   {
@@ -80,6 +81,16 @@ export const CABINET_TILES: CabinetTileDef[] = [
     icon: "🧰",
     labelKey: "cabinetSpecialist.title",
     hintKey: "cabinet.hub.hint.specialist",
+  },
+  // Заказы услуг (слайс DE) стоят перед разговорами: заказ — предмет, который
+  // ведут, а разговор идёт вокруг него.
+  {
+    key: "orders",
+    path: "orders",
+    icon: "📋",
+    labelKey: "serviceOrder.listTitle",
+    hintKey: "cabinet.hub.hint.orders",
+    counter: "orders",
   },
   {
     key: "proChats",

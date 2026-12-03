@@ -29,6 +29,11 @@ export type ProThreadRow = {
   lastMessageAt: Date;
   /** Последнее сообщение одной строкой — список без него не читается глазом. */
   preview: string;
+  /**
+   * Последним в нитке стоит шаг заказа (слайс DE) — тогда список печатает его
+   * словами на своём языке: текст карточки не хранится (решение DE).
+   */
+  previewEvent: string | null;
   unread: boolean;
   blocked: boolean;
 };
@@ -51,7 +56,7 @@ export async function listProThreads(userId: string): Promise<ProThreadRow[]> {
       messages: {
         orderBy: { createdAt: "desc" },
         take: 1,
-        select: { body: true, deletedAt: true },
+        select: { body: true, deletedAt: true, orderEvent: true },
       },
     },
   });
@@ -70,6 +75,7 @@ export async function listProThreads(userId: string): Promise<ProThreadRow[]> {
         otherAvatar: other.image,
         lastMessageAt: row.lastMessageAt,
         preview: last ? (last.deletedAt ? "" : last.body.replace(/\s+/g, " ").slice(0, 120)) : "",
+        previewEvent: last?.orderEvent ?? null,
         unread: unreadFor(row, side),
         blocked: row.blockedAt !== null,
       },
@@ -112,6 +118,10 @@ export type ProThreadView = {
     deleted: boolean;
     createdAt: Date;
     mine: boolean;
+    /** Шаг заказа вместо текста: карточка документа в разговоре (слайс DE). */
+    orderId: string | null;
+    orderEvent: string | null;
+    orderNumber: number | null;
   }[];
 };
 
@@ -129,7 +139,15 @@ export async function readProThread(id: string, userId: string): Promise<ProThre
       messages: {
         orderBy: { createdAt: "asc" },
         take: PRO_PAGE,
-        select: { id: true, side: true, body: true, deletedAt: true, createdAt: true },
+        select: {
+          id: true,
+          side: true,
+          body: true,
+          deletedAt: true,
+          createdAt: true,
+          orderEvent: true,
+          order: { select: { id: true, number: true } },
+        },
       },
     },
   });
@@ -156,6 +174,9 @@ export async function readProThread(id: string, userId: string): Promise<ProThre
       deleted: m.deletedAt !== null,
       createdAt: m.createdAt,
       mine: m.side === side,
+      orderId: m.order?.id ?? null,
+      orderEvent: m.orderEvent,
+      orderNumber: m.order?.number ?? null,
     })),
   };
 }

@@ -41,6 +41,7 @@ export default async function ProThreadPage({
         </Link>
       )}
       <ProThreadView
+        locale={locale}
         threadId={view.id}
         side={view.side}
         blocked={view.blocked}
@@ -52,6 +53,9 @@ export default async function ProThreadPage({
           deleted: m.deleted,
           createdAt: m.createdAt.toISOString(),
           mine: m.mine,
+          orderId: m.orderId,
+          orderEvent: m.orderEvent,
+          orderNumber: m.orderNumber,
         }))}
       />
     </CabinetSectionShell>

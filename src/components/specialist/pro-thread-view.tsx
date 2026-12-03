@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 import {
   blockProThread,
@@ -19,6 +20,10 @@ export type ProMessageRow = {
   deleted: boolean;
   createdAt: string;
   mine: boolean;
+  /** Шаг заказа вместо текста (слайс DE): карточка документа в разговоре. */
+  orderId?: string | null;
+  orderEvent?: string | null;
+  orderNumber?: number | null;
 };
 
 /** Раз в 15 секунд и только пока вкладка видна — вебсокетов в проекте нет (BP). */
@@ -35,6 +40,7 @@ export function ProThreadView({
   blocked,
   blockReason,
   rows,
+  locale,
 }: {
   threadId: string;
   side: ProSide;
@@ -42,8 +48,10 @@ export function ProThreadView({
   /** Причина видна только специалисту: он её и написал (решение BQ). */
   blockReason: string | null;
   rows: ProMessageRow[];
+  locale: string;
 }) {
   const t = useTranslations("proChats");
+  const to = useTranslations("serviceOrder");
   const format = useFormatter();
   const router = useRouter();
   const [body, setBody] = useState("");
@@ -112,7 +120,25 @@ export function ProThreadView({
     <div className="space-y-3">
       <div className="space-y-2">
         {rows.length === 0 && <p className="text-[13px] text-muted">{t("empty")}</p>}
-        {rows.map((row) => (
+        {rows.map((row) =>
+          row.orderEvent && row.orderId ? (
+            // Карточка шага заказа: текста у неё нет — слова подставляет
+            // страница на своём языке (решение DE), а ссылка ведёт в заказ.
+            <Link
+              key={row.id}
+              href={`/${locale}/cabinet/orders/${row.orderId}`}
+              className="block rounded-[16px] border border-accent/40 bg-accent/5 px-3 py-2 transition-colors hover:border-accent"
+            >
+              <div className="mb-1 flex items-center justify-between gap-2 text-[11px] uppercase tracking-wider text-muted">
+                <span className="num">#{row.orderNumber}</span>
+                <span className="num">
+                  {format.dateTime(new Date(row.createdAt), { dateStyle: "short", timeStyle: "short" })}
+                </span>
+              </div>
+              <p className="text-[14px] font-semibold">{to(`event.${row.orderEvent}`)}</p>
+              <p className="text-[12px] text-muted">{to("openOrder")}</p>
+            </Link>
+          ) : (
           <div
             key={row.id}
             className={`rounded-[16px] border px-3 py-2 ${
@@ -129,7 +155,8 @@ export function ProThreadView({
               {row.deleted ? <span className="text-muted">{t("withdrawn")}</span> : row.body}
             </p>
           </div>
-        ))}
+          ),
+        )}
       </div>
 
       {blocked && (

@@ -10,6 +10,8 @@ import { CARD_ACTION, CARD_HEADING, CARD_PANEL } from "@/lib/company-card-ui";
 import { ADMIN_COLUMN } from "@/lib/admin-ui";
 import { CardIcon } from "@/components/company-card/icons";
 import { SpecialistWriteButton } from "@/components/specialist/write-button";
+import { CallSpecialistButton } from "@/components/orders/call-button";
+import { activeOrderIdForPair } from "@/lib/orders/stats";
 import { DutyPill } from "@/components/specialist/duty-pill";
 
 export const dynamic = "force-dynamic";
@@ -59,15 +61,19 @@ export default async function SpecialistCardPage({
 
   const session = await auth();
   const viewerId = (session?.user as { id?: string } | undefined)?.id ?? null;
-  const thread =
-    viewerId && viewerId !== card.userId
-      ? await prisma.specialistThread.findUnique({
+  const outsider = viewerId !== null && viewerId !== card.userId;
+  const [thread, activeOrderId] = await Promise.all([
+    outsider
+      ? prisma.specialistThread.findUnique({
           where: {
-            specialistUserId_customerUserId: { specialistUserId: card.userId, customerUserId: viewerId },
+            specialistUserId_customerUserId: { specialistUserId: card.userId, customerUserId: viewerId! },
           },
           select: { id: true },
         })
-      : null;
+      : Promise.resolve(null),
+    // Живой заказ этой пары: тогда «Вызвать» ведёт в него, а не заводит второй.
+    outsider ? activeOrderIdForPair(card.userId, viewerId!) : Promise.resolve(null),
+  ]);
 
   const week = activeSlots(card.availability);
   const mapHref = card.zoneLat !== null ? `/${locale}/crypto-map?pro=${card.username}` : null;
@@ -139,6 +145,16 @@ export default async function SpecialistCardPage({
           {/* Своей же карточке «написать» не предлагаем: у владельца под ней
               стоит правка профиля, а кнопка «войдите, чтобы написать» на своей
               странице — обманка (правило BI). */}
+          {/* «Вызвать» — главное действие карточки (ТЗ): кнопка заказа стоит
+              впереди разговора, потому что за ней и приходят. */}
+          {viewerId !== card.userId && (
+            <CallSpecialistButton
+              locale={locale}
+              username={card.username}
+              signedIn={Boolean(viewerId)}
+              activeOrderId={activeOrderId}
+            />
+          )}
           {viewerId !== card.userId && (
             <SpecialistWriteButton
               locale={locale}
@@ -214,10 +230,34 @@ export default async function SpecialistCardPage({
         </section>
       )}
 
-      {/* Честно о том, чего ещё нет: рейтинг ставится после подписанного акта. */}
+      {/* Рейтинг (слайс DE): средняя оценка и число выполненных заказов. Оценок
+          нет — говорим это словами: «0,0 ★» объявляло бы измерение, которого не
+          было (прецедент `levelFor(null)` в BD). */}
       <section className={CARD_PANEL}>
         <div className={CARD_HEADING}>{t("specialist.ratingHeading")}</div>
-        <p className="text-[13px] text-muted">{t("specialist.ratingSoon")}</p>
+        {card.rating && card.rating.votes > 0 ? (
+          <>
+            <p className="num text-[22px] font-bold">
+              {card.rating.average.toFixed(1)}
+              <span className="text-accent"> ★</span>
+            </p>
+            <p className="mt-1 text-[13px] text-muted">
+              {t("specialist.ratingVotes", { votes: card.rating.votes })}
+              {/* Ноль выполненных печатаем только когда он не ноль: «Оценок: 1 ·
+                  Выполнено заказов: 0» читается как противоречие, хотя это
+                  честный спорный заказ (правило BD о числе, которого не было). */}
+              {card.rating.done > 0
+                ? ` · ${t("specialist.ordersDone", { done: card.rating.done })}`
+                : ""}
+            </p>
+          </>
+        ) : (
+          <p className="text-[13px] text-muted">
+            {card.rating && card.rating.done > 0
+              ? t("specialist.ordersDone", { done: card.rating.done })
+              : t("specialist.ratingSoon")}
+          </p>
+        )}
       </section>
     </main>
   );

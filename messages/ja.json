@@ -2349,7 +2349,8 @@
         "appearance": "各タイルの枠線の色",
         "receipts": "購入のレシート",
         "specialist": "近隣の人にスキルを提供しましょう",
-        "findPro": "地図でプロを探す"
+        "findPro": "地図でプロを探す",
+        "orders": "コール、見積、書類、スコア"
       }
     },
     "appearance": {
@@ -3878,6 +3879,10 @@
     "companyInvite": {
       "text": "{company} がTrientesのチームにあなたを招待しています。受諾または辞退するにはキャビネットを開いてください",
       "subject": "{company} からのチーム招待"
+    },
+    "serviceOrder": {
+      "subject": "注文 #{number}: {what}",
+      "body": "サービス注文に更新がありました: {what}."
     }
   },
   "captcha": {
@@ -6179,7 +6184,7 @@
     "priceHeading": "料金",
     "priceNote": "正確な金額は作業開始前に現地で合意します.",
     "ratingHeading": "評価と依頼",
-    "ratingSoon": "まだ評価はありません: 署名済みの引き渡し書の後にスコアが付与され、プラットフォーム上ではまだ注文は受付開始前です.",
+    "ratingSoon": "まだスコアはありません: 引き渡し証書に署名後にスコアが付与されます。",
     "duty": {
       "free": "現在対応可能",
       "busy": "対応中",
@@ -6249,7 +6254,9 @@
         "not_specialist": "それができるのは専門家のみです。"
       }
     },
-    "worksFor": "{company} を代表して業務を行う"
+    "worksFor": "{company} を代表して業務を行う",
+    "ratingVotes": "スコア: {votes}",
+    "ordersDone": "完了した注文: {done}"
   },
   "cabinetSpecialist": {
     "title": "専門家プロフィール",
@@ -6387,5 +6394,212 @@
     "orderSoonNote": "まだ評価はありません—署名済みの検収書の後に評価が付きます。",
     "mapFilter": "地図上：{skill}のみ",
     "mapFilterClear": "全員を表示"
+  },
+  "serviceOrder": {
+    "listTitle": "サービス注文",
+    "none": "まだ依頼はありません。地図やディレクトリでスペシャリストを見つけて呼び出してください。",
+    "back": "依頼",
+    "openChat": "会話を開く",
+    "openCard": "スペシャリストのカード",
+    "openOrder": "依頼を開く",
+    "timeline": "依頼履歴",
+    "onBehalf": "{company}名義で",
+    "declinedWith": "辞退の理由: {reason}",
+    "noMoneyFooter": "このリリースでは、資金はプラットフォームを経由しません。見積と引渡し確認書はここで署名し、支払いは当事者間で直接精算します。",
+    "status": {
+      "REQUESTED": "呼び出し済み",
+      "DECLINED": "辞退",
+      "CANCELLED": "キャンセル",
+      "ACCEPTED": "訪問確定",
+      "QUOTED": "見積署名待ち",
+      "IN_PROGRESS": "作業中",
+      "ACT_PENDING": "引渡し確認書の署名待ち",
+      "DONE": "完了",
+      "DISPUTED": "異議あり"
+    },
+    "sideOther": {
+      "SPECIALIST": "顧客: {who}",
+      "CUSTOMER": "スペシャリスト: {who}"
+    },
+    "next": {
+      "SPECIALIST": {
+        "REQUESTED": "隣人があなたを呼んでいます: 訪問を確認するか、辞退してください。",
+        "ACCEPTED": "訪問を確認しました。現地で問題を記録し、その後見積書を作成してください。",
+        "QUOTED": "見積書は顧客の署名待ちです。",
+        "IN_PROGRESS": "見積書に署名されました: 作業を行い、その後引渡し確認書を発行してください。",
+        "ACT_PENDING": "引渡し確認書は顧客の署名待ちです。",
+        "DONE": "引渡し確認書に署名されました。案件はクローズされました。",
+        "DISPUTED": "顧客が作業を80%未満と評価しました: 依頼は異議ありとしてマークされます。",
+        "DECLINED": "この呼び出しを辞退しました。",
+        "CANCELLED": "依頼はキャンセルされました。"
+      },
+      "CUSTOMER": {
+        "REQUESTED": "スペシャリストの訪問確認を待っています。",
+        "ACCEPTED": "訪問が確認されました。次は現地所見の記録と見積書の作成です。",
+        "QUOTED": "見積書が用意できました: 署名するか、理由を添えて差し戻してください。",
+        "IN_PROGRESS": "見積書に署名済み、作業進行中です。",
+        "ACT_PENDING": "引渡し確認書の準備ができました: 作業を確認して署名してください。",
+        "DONE": "引渡し確認書に署名されました。作業を評価できます。",
+        "DISPUTED": "作業を80%未満と評価しました: 依頼は異議ありとしてマークされます。",
+        "DECLINED": "スペシャリストがこの呼び出しを辞退しました。",
+        "CANCELLED": "依頼はキャンセルされました。"
+      }
+    },
+    "cancelledBy": {
+      "SPECIALIST": "スペシャリストによってキャンセル",
+      "CUSTOMER": "顧客によってキャンセル"
+    },
+    "event": {
+      "REQUESTED": "呼び出しを送信",
+      "ACCEPTED": "訪問を確定",
+      "DECLINED": "呼び出しを拒否",
+      "CANCELLED": "依頼をキャンセル",
+      "SURVEYED": "現地所見を記録済み",
+      "QUOTED": "見積書を発行",
+      "QUOTE_SIGNED": "見積書に署名",
+      "QUOTE_DECLINED": "見積書を差し戻し",
+      "ACT_ISSUED": "引渡し書を発行",
+      "ACT_SIGNED": "引渡し書に署名",
+      "RATED": "作業を評価",
+      "DISPUTED": "異議ありに設定"
+    },
+    "request": {
+      "heading": "必要なこと",
+      "address": "訪問先",
+      "when": "希望日",
+      "created": "呼び出し日"
+    },
+    "call": {
+      "open": "この専門家に依頼する",
+      "openOrder": "現在の依頼を開く",
+      "signIn": "サインインして依頼",
+      "titleField": "必要な作業",
+      "titlePlaceholder": "キッチンの蛇口が漏れている",
+      "details": "詳細",
+      "detailsPlaceholder": "問題を説明してください：何が起きたか、いつ起きたか、既に試したこと。",
+      "address": "訪問先住所",
+      "addressPlaceholder": "通り名、建物、部屋番号、エントリーコード",
+      "when": "希望日",
+      "send": "依頼を送信",
+      "cancel": "キャンセル",
+      "noMoney": "依頼は無料で、支払い義務は発生しません：料金は見積書に表示され、支払いは当事者間で直接行われます。"
+    },
+    "survey": {
+      "heading": "現地所見",
+      "notes": "何が問題か",
+      "placeholder": "現場で判明した内容：原因、状況、交換が必要なもの。",
+      "save": "所見を保存",
+      "saved": "保存しました。",
+      "hint": "写真とPDFを添付できます。見積書に署名されるまで、所見は編集できます。",
+      "none": "所見はまだ記録されていません。",
+      "locked": "見積書に署名済みです。根拠となる所見は確定しました。"
+    },
+    "act": {
+      "heading": "引渡し書",
+      "notes": "実施内容",
+      "placeholder": "実施した作業、交換したもの、顧客が知っておくべきこと。",
+      "save": "検収書を発行",
+      "saved": "検収書を発行しました。",
+      "hint": "「アフター」の写真を添付してください。検収書は署名のため顧客に送られます。",
+      "sign": "検収書に署名",
+      "signNote": "署名はタイムスタンプ付きのタップであり、ウォレット署名ではなく、料金は発生しません。支払いはあなた方の間で直接精算されます。",
+      "signedAt": "{at} に署名済み"
+    },
+    "quote": {
+      "heading": "見積書",
+      "none": "まだ見積書がありません。",
+      "version": "見積書 #{n}",
+      "pending": "顧客の署名待ち",
+      "signedAt": "{at} に署名済み",
+      "declinedAt": "差し戻し: {reason}",
+      "agreed": "合意合計: {sum}",
+      "open": "見積書を作成",
+      "openExtra": "追加作業を見積もる",
+      "namePlaceholder": "作業または資材",
+      "qty": "数量",
+      "price": "単価",
+      "currency": "通貨",
+      "total": "合計",
+      "notePlaceholder": "条件: 含まれるもの/含まれないもの、所要時間",
+      "addLine": "行を追加",
+      "removeLine": "行を削除",
+      "issue": "署名用に送信",
+      "back": "戻る",
+      "sign": "見積書に署名",
+      "decline": "差し戻す",
+      "declineConfirm": "理由を付けて差し戻す",
+      "signNote": "署名はタイムスタンプ付きのタップです。このリリースでは決済サービスで金額のホールドは行いません。",
+      "noMoneyNote": "合計は行から当方で集計します。金額のホールドはありません。顧客があなたに直接支払います。",
+      "lineFormat": "{qty} × {price} / {unit}",
+      "openReplace": "見積書を作り直す"
+    },
+    "rate": {
+      "heading": "品質スコア",
+      "score": "スコア（%）",
+      "reviewPlaceholder": "作業について一言: うまくいった点、そうでない点",
+      "send": "スコアを送信",
+      "passNote": "80%以上は作業受領を意味します。80%未満は注文が係争中としてマークされます。スコアは一度だけ付与できます。"
+    },
+    "dispute": {
+      "mark": "スコアが80%未満のため、注文は係争中です。",
+      "note": "独立検査員はまだプラットフォームにいません。マークは双方に表示され続け、スコアは評価に反映されます。"
+    },
+    "actions": {
+      "accept": "訪問を確認",
+      "decline": "辞退",
+      "declineConfirm": "理由を付けて辞退",
+      "reasonPlaceholder": "理由を簡潔に",
+      "reasonOptional": "理由（任意）",
+      "back": "戻る",
+      "cancelOrder": "注文をキャンセル",
+      "cancelConfirm": "注文をキャンセル",
+      "companyPick": "次の名義で受注",
+      "companySelf": "自分"
+    },
+    "media": {
+      "uploading": "アップロード中…",
+      "hint": "あと{left}件まで、各8 MB。PNG、JPEG、WebP または PDF。",
+      "full": "このドキュメントのファイル上限に達しました。"
+    },
+    "err": {
+      "unauth": "先にサインインしてください。",
+      "not_found": "その注文が見つかりません。",
+      "not_allowed": "この段階ではこのステップは利用できません。",
+      "reason_required": "理由を簡潔に書いてください。",
+      "title_required": "必要な作業を1行で書いてください。",
+      "title_too_long": "その行を短くしてください。",
+      "details_too_long": "詳細が長すぎます。",
+      "address_too_long": "住所が長すぎます。",
+      "date_invalid": "今日以降の日付を選んでください。",
+      "daily_limit": "今日はこれ以上スペシャリストを呼べません。明日お試しください。",
+      "pair_busy": "このスペシャリストとの進行中の注文があります。呼び直すのではなく、それを開いてください。",
+      "pro_overloaded": "このスペシャリストは現在、進行中の注文が多すぎます。",
+      "profile_off": "このスペシャリストは現在、呼び出しを受け付けていません。",
+      "self_order": "自分自身を呼び出すことはできません。",
+      "company_not_allowed": "この会社の名義では受注できません。",
+      "no_quote": "署名待ちの見積もりはありません。",
+      "lines_required": "見積もりに少なくとも1行追加してください。",
+      "too_many_lines": "見積もりの行数が多すぎます。",
+      "line_name_required": "各行に作業名を記入してください。",
+      "line_qty_invalid": "数量を確認してください。0より大きい数値です。",
+      "line_unit_invalid": "リストから単位を選んでください。",
+      "line_price_invalid": "価格を確認してください。0より大きい数値です。",
+      "currency_invalid": "リストから通貨を選んでください。",
+      "note_too_long": "メモが長すぎます。",
+      "notes_required": "数行でよいので記入してください。空の書類では何の証明にもなりません。",
+      "notes_too_long": "テキストが長すぎます。",
+      "score_invalid": "スコアは0から100の数値です。",
+      "review_too_long": "レビューが長すぎます。",
+      "too_many": "許可数を超えるファイル数です。",
+      "too_large": "ファイルが8 MBを超えています.",
+      "bad_type": "PNG、JPEG、WebP、またはPDFのみ。",
+      "bad_kind": "不明な書類。",
+      "bad_form": "フォームが届きませんでした。",
+      "bad_name": "無効なファイル名。",
+      "no_file": "ファイルを選択してください。",
+      "forbidden": "この手順はあなたの担当ではありません。",
+      "gone": "ファイルは削除されました。",
+      "upload_failed": "アップロードに失敗しました。もう一度お試しください。"
+    }
   }
 }

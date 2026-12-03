@@ -55,7 +55,9 @@ export default async function ProChatsPage({ params }: { params: Promise<{ local
                   {row.unread && <span className="h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden />}
                 </span>
                 <span className="block truncate text-[12.5px] text-muted">
-                  {row.preview || t("proChats.noPreview")}
+                  {row.previewEvent
+                    ? t(`serviceOrder.event.${row.previewEvent}`)
+                    : row.preview || t("proChats.noPreview")}
                 </span>
                 <span className="num block text-[11px] text-muted">
                   {t(`proChats.role.${row.side}`)} ·{" "}

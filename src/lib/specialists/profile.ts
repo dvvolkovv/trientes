@@ -206,10 +206,16 @@ export function dutyState(
      * предприятия его не касаются.
      */
     busyInternal?: boolean;
+    /**
+     * Взял заказ услуги (слайс DE): активный заказ — та же работа, что внутренняя
+     * задача. Поле своё, а не переиспользованное `busyInternal`: две причины
+     * занятости не одно и то же, даже если наружу обе выглядят как «Занят».
+     */
+    busyOrder?: boolean;
   },
   now: Date,
 ): DutyState {
-  if (p.busyInternal) return "busy";
+  if (p.busyInternal || p.busyOrder) return "busy";
   if (!p.availableNow) return "busy";
   const onDuty = onDutyNow(p.availability, p.timezone, now);
   if (onDuty === null) return "unknown";
@@ -231,6 +237,7 @@ export function visibleOnMap(
     timezone: string | null;
     availability: Availability;
     busyInternal?: boolean;
+    busyOrder?: boolean;
   },
   now: Date,
 ): boolean {

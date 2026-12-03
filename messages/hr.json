@@ -2349,7 +2349,8 @@
         "appearance": "Boja obruba svake pločice",
         "receipts": "Računi za vaše kupnje",
         "specialist": "Ponudite svoje vještine susjedima",
-        "findPro": "Stručnjaci na karti"
+        "findPro": "Stručnjaci na karti",
+        "orders": "Pozivi, ponude, akti i ocjene"
       }
     },
     "appearance": {
@@ -3878,6 +3879,10 @@
     "companyInvite": {
       "text": "{company} poziva vas da se pridružite njihovom timu na Trientesu. Otvorite svoj profil kako biste prihvatili ili odbili",
       "subject": "Poziv u tim od {company}"
+    },
+    "serviceOrder": {
+      "subject": "Narudžba br. {number}: {what}",
+      "body": "Nešto se promijenilo u vašoj narudžbi usluge: {what}."
     }
   },
   "captcha": {
@@ -6179,7 +6184,7 @@
     "priceHeading": "Cijena",
     "priceNote": "Točan iznos dogovara se na licu mjesta prije početka rada.",
     "ratingHeading": "Ocjena i poslovi",
-    "ratingSoon": "Još nema ocjene: ocjena se dodjeljuje nakon potpisanog primopredajnog zapisnika, a narudžbe još nisu otvorene na platformi.",
+    "ratingSoon": "Još nema ocjena: ocjena se daje nakon potpisivanja zapisnika o primopredaji.",
     "duty": {
       "free": "Dostupno sada",
       "busy": "Zauzeto",
@@ -6249,7 +6254,9 @@
         "not_specialist": "To može učiniti samo stručnjak."
       }
     },
-    "worksFor": "Radi u ime {company}"
+    "worksFor": "Radi u ime {company}",
+    "ratingVotes": "Glasova: {votes}",
+    "ordersDone": "Dovršenih narudžbi: {done}"
   },
   "cabinetSpecialist": {
     "title": "Profil stručnjaka",
@@ -6387,5 +6394,212 @@
     "orderSoonNote": "Još nema ocjena — ocjena se daje nakon potpisane potvrde o prihvatu.",
     "mapFilter": "Na karti: samo {skill}",
     "mapFilterClear": "Prikazati sve"
+  },
+  "serviceOrder": {
+    "listTitle": "Narudžbe usluga",
+    "none": "Još nema narudžbi. Pronađite stručnjaka na karti ili u imeniku i nazovite ga.",
+    "back": "Narudžbe",
+    "openChat": "Otvori razgovor",
+    "openCard": "Kartica stručnjaka",
+    "openOrder": "Otvori narudžbu",
+    "timeline": "Povijest narudžbe",
+    "onBehalf": "U ime {company}",
+    "declinedWith": "Razlog odbijanja: {reason}",
+    "noMoneyFooter": "Novac u ovoj verziji ne prolazi kroz platformu: ponuda i zapisnik potpisuju se ovdje, a plaćanje se podmiruje izravno među vama.",
+    "status": {
+      "REQUESTED": "Poziv poslan",
+      "DECLINED": "Odbijeno",
+      "CANCELLED": "Otkazano",
+      "ACCEPTED": "Posjet potvrđen",
+      "QUOTED": "Ponuda čeka potpis",
+      "IN_PROGRESS": "Rad u tijeku",
+      "ACT_PENDING": "Zapisnik čeka potpis",
+      "DONE": "Završeno",
+      "DISPUTED": "Sporno"
+    },
+    "sideOther": {
+      "SPECIALIST": "Kupac: {who}",
+      "CUSTOMER": "Specijalist: {who}"
+    },
+    "next": {
+      "SPECIALIST": {
+        "REQUESTED": "Susjed vas zove: potvrdite posjet ili odbijte.",
+        "ACCEPTED": "Potvrdili ste posjet. Zabilježite problem na licu mjesta, zatim izradite ponudu.",
+        "QUOTED": "Ponuda čeka potpis kupca.",
+        "IN_PROGRESS": "Ponuda je potpisana: obavite radove, zatim izdajte primopredajni zapisnik.",
+        "ACT_PENDING": "Zapisnik čeka potpis kupca.",
+        "DONE": "Zapisnik je potpisan. Posao je zatvoren.",
+        "DISPUTED": "Kupac je ocijenio rad ispod 80 %: narudžba je označena kao sporna.",
+        "DECLINED": "Odbili ste ovaj poziv.",
+        "CANCELLED": "Narudžba je otkazana."
+      },
+      "CUSTOMER": {
+        "REQUESTED": "Čeka se da specijalist potvrdi posjet.",
+        "ACCEPTED": "Posjet je potvrđen. Slijede nalazi na licu mjesta i ponuda.",
+        "QUOTED": "Ponuda je spremna: potpišite je ili vratite uz obrazloženje.",
+        "IN_PROGRESS": "Ponuda je potpisana, rad je u tijeku.",
+        "ACT_PENDING": "Zapisnik je spreman: provjerite rad i potpišite ga.",
+        "DONE": "Zapisnik je potpisan. Možete ocijeniti rad.",
+        "DISPUTED": "Ocijenili ste rad ispod 80 %: narudžba je označena kao sporna.",
+        "DECLINED": "Specijalist je odbio ovaj poziv.",
+        "CANCELLED": "Narudžba je otkazana."
+      }
+    },
+    "cancelledBy": {
+      "SPECIALIST": "Otkazano od strane specijalista",
+      "CUSTOMER": "Otkazano od strane kupca"
+    },
+    "event": {
+      "REQUESTED": "Poziv poslan",
+      "ACCEPTED": "Posjet potvrđen",
+      "DECLINED": "Poziv odbijen",
+      "CANCELLED": "Narudžba otkazana",
+      "SURVEYED": "Nalazi na licu mjesta zabilježeni",
+      "QUOTED": "Ponuda izdana",
+      "QUOTE_SIGNED": "Ponuda potpisana",
+      "QUOTE_DECLINED": "Ponuda vraćena",
+      "ACT_ISSUED": "Primopredajni zapisnik izdan",
+      "ACT_SIGNED": "Zapisnik potpisan",
+      "RATED": "Rad ocijenjen",
+      "DISPUTED": "Označeno spornim"
+    },
+    "request": {
+      "heading": "Što je potrebno",
+      "address": "Gdje doći",
+      "when": "Željeni dan",
+      "created": "Poziv upućen"
+    },
+    "call": {
+      "open": "Pozvati ovog stručnjaka",
+      "openOrder": "Otvoriti trenutačni nalog",
+      "signIn": "Prijavite se za poziv",
+      "titleField": "Što treba učiniti",
+      "titlePlaceholder": "Kuhinjska slavina curi",
+      "details": "Pojedinosti",
+      "detailsPlaceholder": "Opišite problem: što se dogodilo, kada, što ste već pokušali.",
+      "address": "Gdje doći",
+      "addressPlaceholder": "Ulica, zgrada, stan, ulazni kod",
+      "when": "Željeni dan",
+      "send": "Poslati poziv",
+      "cancel": "Odustati",
+      "noMoney": "Poziv je besplatan i nikoga ne obvezuje na plaćanje: cijena se pojavljuje u ponudi, a plaćanje rješavate međusobno izravno."
+    },
+    "survey": {
+      "heading": "Nalazi na licu mjesta",
+      "notes": "Što nije u redu",
+      "placeholder": "Što ste našli na licu mjesta: uzrok, stanje stvari, što treba zamijeniti.",
+      "save": "Spremi nalaze",
+      "saved": "Spremljeno.",
+      "hint": "Fotografije i PDF mogu se priložiti. Nalaze je moguće uređivati do potpisivanja ponude.",
+      "none": "Nalazi još nisu zabilježeni.",
+      "locked": "Ponuda je potpisana: nalazi na kojima se temelji sada su zaključani."
+    },
+    "act": {
+      "heading": "Primopredajni zapisnik",
+      "notes": "Što je učinjeno",
+      "placeholder": "Što je učinjeno, što je zamijenjeno, što bi kupac trebao znati.",
+      "save": "Izdati zapisnik",
+      "saved": "Zapisnik je izdan.",
+      "hint": "Priložite fotografije 'poslije'. Zapisnik ide kupcu na potpis.",
+      "sign": "Potpisati zapisnik",
+      "signNote": "Potpisivanje je dodir s vremenskom oznakom, nije potpis novčanikom i ništa se ne naplaćuje: plaćanje rješavate međusobno izravno.",
+      "signedAt": "Potpisano {at}"
+    },
+    "quote": {
+      "heading": "Ponuda",
+      "none": "Još nema ponude.",
+      "version": "Ponuda #{n}",
+      "pending": "Čeka se potpis klijenta",
+      "signedAt": "Potpisano {at}",
+      "declinedAt": "Vraćeno: {reason}",
+      "agreed": "Ukupno dogovoreno: {sum}",
+      "open": "Izraditi ponudu",
+      "openExtra": "Ponuditi dodatni rad",
+      "namePlaceholder": "Rad ili materijal",
+      "qty": "Količina",
+      "price": "Cijena",
+      "currency": "Valuta",
+      "total": "Ukupno",
+      "notePlaceholder": "Uvjeti: što je uključeno, što nije, koliko traje.",
+      "addLine": "Dodati stavku",
+      "removeLine": "Ukloniti stavku",
+      "issue": "Poslati na potpis",
+      "back": "Natrag",
+      "sign": "Potpisati ponudu",
+      "decline": "Vratiti",
+      "declineConfirm": "Vratiti s razlogom",
+      "signNote": "Potpis je dodir s vremenskom oznakom: u ovom izdanju se u platnoj usluzi ne zadržava nikakav iznos.",
+      "noMoneyNote": "Ukupno računamo iz stavki. Nikakav iznos se ne zadržava: klijent plaća izravno vama.",
+      "lineFormat": "{qty} × {price} / {unit}",
+      "openReplace": "Ponovno izradi ponudu"
+    },
+    "rate": {
+      "heading": "Ocjena kvalitete",
+      "score": "Ocjena, %",
+      "reviewPlaceholder": "Nekoliko riječi o radu: što je prošlo dobro, što nije.",
+      "send": "Predati ocjenu",
+      "passNote": "80% i više znači da je rad prihvaćen. Ispod 80% narudžba se označava kao sporna. Ocjena se daje jednom."
+    },
+    "dispute": {
+      "mark": "Rad je ocijenjen ispod 80%: narudžba je sporna.",
+      "note": "Neovisni inspektor još nije dio platforme: oznaka ostaje vidljiva objema stranama, a ocjena se i dalje uračunava u rejting."
+    },
+    "actions": {
+      "accept": "Potvrditi dolazak",
+      "decline": "Odbiti",
+      "declineConfirm": "Odbiti s razlogom",
+      "reasonPlaceholder": "Razlog u nekoliko riječi",
+      "reasonOptional": "Razlog (neobavezno)",
+      "back": "Natrag",
+      "cancelOrder": "Otkazati narudžbu",
+      "cancelConfirm": "Otkazati narudžbu",
+      "companyPick": "Preuzeti narudžbu u ime",
+      "companySelf": "Osobno"
+    },
+    "media": {
+      "uploading": "Učitavanje…",
+      "hint": "Još najviše {left} datoteka, 8 MB svaka. PNG, JPEG, WebP ili PDF.",
+      "full": "Dosegnuto je ograničenje broja datoteka za ovaj dokument."
+    },
+    "err": {
+      "unauth": "Najprije se prijavite.",
+      "not_found": "Narudžba nije pronađena.",
+      "not_allowed": "Ovaj korak nije dostupan u ovoj fazi narudžbe.",
+      "reason_required": "Navedite razlog u nekoliko riječi.",
+      "title_required": "Navedite u jednom retku što treba učiniti.",
+      "title_too_long": "Skratite redak.",
+      "details_too_long": "Detalji su predugi.",
+      "address_too_long": "Adresa je preduga.",
+      "date_invalid": "Odaberite današnji ili kasniji datum.",
+      "daily_limit": "Danas ste već nazvali dovoljno stručnjaka. Pokušajte ponovno sutra.",
+      "pair_busy": "Već imate aktivnu narudžbu s ovim stručnjakom: otvorite je umjesto da zovete ponovno.",
+      "pro_overloaded": "Ovaj stručnjak trenutačno ima previše aktivnih narudžbi.",
+      "profile_off": "Ovaj stručnjak trenutačno ne prima pozive.",
+      "self_order": "Ne možete nazvati sami sebe.",
+      "company_not_allowed": "Ne možete preuzimati narudžbe u ime ove tvrtke.",
+      "no_quote": "Nema ponude koja čeka potpis.",
+      "lines_required": "Dodajte barem jedan redak u ponudu.",
+      "too_many_lines": "U ponudi ima previše redaka.",
+      "line_name_required": "Navedite naziv posla u svakom retku.",
+      "line_qty_invalid": "Provjerite količinu: broj veći od nule.",
+      "line_unit_invalid": "Odaberite jedinicu s popisa.",
+      "line_price_invalid": "Provjerite cijenu: broj veći od nule.",
+      "currency_invalid": "Odaberite valutu s popisa.",
+      "note_too_long": "Bilješka je preduga.",
+      "notes_required": "Napišite nekoliko riječi: prazan dokument ništa ne dokazuje.",
+      "notes_too_long": "Tekst je predug.",
+      "score_invalid": "Ocjena je broj od 0 do 100.",
+      "review_too_long": "Recenzija je preduga.",
+      "too_many": "To je više datoteka nego što je dopušteno.",
+      "too_large": "Datoteka je veća od 8 MB.",
+      "bad_type": "Samo PNG, JPEG, WebP ili PDF.",
+      "bad_kind": "Nepoznat dokument.",
+      "bad_form": "Obrazac nije zaprimljen.",
+      "bad_name": "Neispravan naziv datoteke.",
+      "no_file": "Odaberite datoteku.",
+      "forbidden": "Ovaj korak nije vaš.",
+      "gone": "Datoteka više ne postoji.",
+      "upload_failed": "Prijenos nije uspio. Pokušajte ponovno."
+    }
   }
 }

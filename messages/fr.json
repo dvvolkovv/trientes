@@ -2349,7 +2349,8 @@
         "appearance": "Couleur du contour de chaque tuile",
         "receipts": "Reçus de vos achats",
         "specialist": "Proposez vos compétences à vos voisins",
-        "findPro": "Pros sur la carte"
+        "findPro": "Pros sur la carte",
+        "orders": "Appels, devis, actes et factures"
       }
     },
     "appearance": {
@@ -3878,6 +3879,10 @@
     "companyInvite": {
       "text": "{company} vous invite à rejoindre son équipe sur Trientes. Ouvrez votre espace pour accepter ou refuser",
       "subject": "Invitation à rejoindre l'équipe de {company}"
+    },
+    "serviceOrder": {
+      "subject": "Commande n°{number} : {what}",
+      "body": "Un changement a eu lieu dans votre commande de service : {what}."
     }
   },
   "captcha": {
@@ -6179,7 +6184,7 @@
     "priceHeading": "Tarif",
     "priceNote": "Le montant exact est convenu sur place avant le début des travaux.",
     "ratingHeading": "Évaluation et missions",
-    "ratingSoon": "Pas encore d’évaluation : une note est attribuée après un procès-verbal de remise signé, et les commandes ne sont pas encore ouvertes sur la plateforme.",
+    "ratingSoon": "Pas encore de notes : la note est attribuée après la signature de l'acte de remise.",
     "duty": {
       "free": "Disponible maintenant",
       "busy": "Occupé",
@@ -6249,7 +6254,9 @@
         "not_specialist": "Seul le spécialiste peut faire cela."
       }
     },
-    "worksFor": "Travaille au nom de {company}"
+    "worksFor": "Travaille au nom de {company}",
+    "ratingVotes": "Notes: {votes}",
+    "ordersDone": "Commandes terminées : {done}"
   },
   "cabinetSpecialist": {
     "title": "Profil du spécialiste",
@@ -6387,5 +6394,212 @@
     "orderSoonNote": "Il n’y a pas encore de notes — une note est donnée après un procès-verbal de réception signé.",
     "mapFilter": "Sur la carte : uniquement {skill}",
     "mapFilterClear": "Afficher tout le monde"
+  },
+  "serviceOrder": {
+    "listTitle": "Commandes de service",
+    "none": "Aucune commande pour le moment. Trouvez un spécialiste sur la carte ou dans l’annuaire et appelez-le.",
+    "back": "Commandes",
+    "openChat": "Ouvrir la conversation",
+    "openCard": "Fiche du spécialiste",
+    "openOrder": "Ouvrir la commande",
+    "timeline": "Historique de la commande",
+    "onBehalf": "Au nom de {company}",
+    "declinedWith": "Raison du refus : {reason}",
+    "noMoneyFooter": "L’argent ne transite pas par la plateforme dans cette version : le devis et l’acte sont signés ici, et le paiement est réglé directement entre vous.",
+    "status": {
+      "REQUESTED": "Appel envoyé",
+      "DECLINED": "Refusé",
+      "CANCELLED": "Annulé",
+      "ACCEPTED": "Visite confirmée",
+      "QUOTED": "Devis en attente de signature",
+      "IN_PROGRESS": "Travaux en cours",
+      "ACT_PENDING": "Acte en attente de signature",
+      "DONE": "Terminé",
+      "DISPUTED": "Contesté"
+    },
+    "sideOther": {
+      "SPECIALIST": "Client : {who}",
+      "CUSTOMER": "Spécialiste : {who}"
+    },
+    "next": {
+      "SPECIALIST": {
+        "REQUESTED": "Un voisin vous appelle : confirmez la visite ou refusez.",
+        "ACCEPTED": "Vous avez confirmé la visite. Constatez le problème sur place, puis établissez le devis.",
+        "QUOTED": "Le devis attend la signature du client.",
+        "IN_PROGRESS": "Le devis est signé : effectuez les travaux, puis émettez l’acte de réception.",
+        "ACT_PENDING": "L’acte attend la signature du client.",
+        "DONE": "L’acte est signé. L’intervention est clôturée.",
+        "DISPUTED": "Le client a noté le travail en dessous de 80 % : la commande est marquée comme contestée.",
+        "DECLINED": "Vous avez refusé cet appel.",
+        "CANCELLED": "La commande est annulée."
+      },
+      "CUSTOMER": {
+        "REQUESTED": "En attente de confirmation de la visite par le spécialiste.",
+        "ACCEPTED": "La visite est confirmée. Viennent ensuite les constatations sur place et le devis.",
+        "QUOTED": "Le devis est prêt : signez-le ou renvoyez-le avec un motif.",
+        "IN_PROGRESS": "Le devis est signé, les travaux sont en cours.",
+        "ACT_PENDING": "L’acte est prêt : vérifiez le travail et signez-le.",
+        "DONE": "L’acte est signé. Vous pouvez noter le travail.",
+        "DISPUTED": "Vous avez noté le travail en dessous de 80 % : la commande est marquée comme contestée.",
+        "DECLINED": "Le spécialiste a refusé cet appel.",
+        "CANCELLED": "La commande est annulée."
+      }
+    },
+    "cancelledBy": {
+      "SPECIALIST": "Annulé par le spécialiste",
+      "CUSTOMER": "Annulé par le client"
+    },
+    "event": {
+      "REQUESTED": "Appel envoyé",
+      "ACCEPTED": "Visite confirmée",
+      "DECLINED": "Appel refusé",
+      "CANCELLED": "Commande annulée",
+      "SURVEYED": "Constatations sur place enregistrées",
+      "QUOTED": "Devis émis",
+      "QUOTE_SIGNED": "Devis signé",
+      "QUOTE_DECLINED": "Devis renvoyé",
+      "ACT_ISSUED": "Acte de remise émis",
+      "ACT_SIGNED": "Acte signé",
+      "RATED": "Travail noté",
+      "DISPUTED": "Marqué comme contesté"
+    },
+    "request": {
+      "heading": "Ce qu'il faut",
+      "address": "Où venir",
+      "when": "Jour préféré",
+      "created": "Appelé le"
+    },
+    "call": {
+      "open": "Appeler ce spécialiste",
+      "openOrder": "Ouvrir la commande en cours",
+      "signIn": "Se connecter pour appeler",
+      "titleField": "Ce qu'il faut faire",
+      "titlePlaceholder": "Le robinet de la cuisine fuit",
+      "details": "Détails",
+      "detailsPlaceholder": "Décrivez le problème : ce qui s'est passé, quand, ce que vous avez déjà essayé.",
+      "address": "Où venir",
+      "addressPlaceholder": "Rue, immeuble, appartement, code d'entrée",
+      "when": "Jour préféré",
+      "send": "Envoyer l'appel",
+      "cancel": "Annuler",
+      "noMoney": "L'appel est gratuit et n'engage personne à payer : le prix figure dans le devis, et le paiement est réglé directement entre vous."
+    },
+    "survey": {
+      "heading": "Constatations sur place",
+      "notes": "Ce qui ne va pas",
+      "placeholder": "Ce que vous avez constaté sur place : la cause, l’état des choses, ce qui doit être remplacé.",
+      "save": "Enregistrer les constatations",
+      "saved": "Enregistré.",
+      "hint": "Des photos et un PDF peuvent être joints. Les constatations peuvent être modifiées jusqu’à la signature du devis.",
+      "none": "Les constatations ne sont pas encore enregistrées.",
+      "locked": "Le devis est signé : les constatations sur lesquelles il repose sont désormais figées."
+    },
+    "act": {
+      "heading": "Acte de remise",
+      "notes": "Ce qui a été fait",
+      "placeholder": "Ce qui a été fait, ce qui a été remplacé, ce que le client doit savoir.",
+      "save": "Émettre l’acte",
+      "saved": "L’acte est émis.",
+      "hint": "Joignez les photos « après ». L’acte est envoyé au client pour signature.",
+      "sign": "Signer l’acte",
+      "signNote": "La signature est un appui avec horodatage, pas une signature de portefeuille, et rien n’est facturé : le paiement se règle directement entre vous.",
+      "signedAt": "Signé {at}"
+    },
+    "quote": {
+      "heading": "Devis",
+      "none": "Pas encore de devis.",
+      "version": "Devis n°{n}",
+      "pending": "En attente de la signature du client",
+      "signedAt": "Signé {at}",
+      "declinedAt": "Renvoyé : {reason}",
+      "agreed": "Total convenu : {sum}",
+      "open": "Établir le devis",
+      "openExtra": "Chiffrer les travaux supplémentaires",
+      "namePlaceholder": "Travail ou matériel",
+      "qty": "Qté",
+      "price": "Prix",
+      "currency": "Devise",
+      "total": "Total",
+      "notePlaceholder": "Conditions : ce qui est inclus, ce qui ne l’est pas, la durée.",
+      "addLine": "Ajouter une ligne",
+      "removeLine": "Supprimer la ligne",
+      "issue": "Envoyer pour signature",
+      "back": "Retour",
+      "sign": "Signer le devis",
+      "decline": "Renvoyer",
+      "declineConfirm": "Renvoyer avec le motif",
+      "signNote": "La signature est un appui avec horodatage : aucun montant n’est immobilisé dans le service de paiement dans cette version.",
+      "noMoneyNote": "Le total est calculé par nos soins à partir des lignes. Aucun montant n’est immobilisé : le client vous paie directement.",
+      "lineFormat": "{qty} × {price} / {unit}",
+      "openReplace": "Refaire le devis"
+    },
+    "rate": {
+      "heading": "Note de qualité",
+      "score": "Note, %",
+      "reviewPlaceholder": "Quelques mots sur le travail : ce qui s’est bien passé, ce qui s’est moins bien passé.",
+      "send": "Envoyer la note",
+      "passNote": "80 % et plus signifie que le travail est accepté. En dessous de 80 % la commande est marquée comme contestée. La note est donnée une seule fois."
+    },
+    "dispute": {
+      "mark": "Le travail est noté en dessous de 80 % : la commande est contestée.",
+      "note": "Un inspecteur indépendant ne fait pas encore partie de la plateforme : la note reste visible pour les deux parties et le score compte toujours pour l’évaluation."
+    },
+    "actions": {
+      "accept": "Confirmer la visite",
+      "decline": "Refuser",
+      "declineConfirm": "Refuser avec motif",
+      "reasonPlaceholder": "Motif en quelques mots",
+      "reasonOptional": "Motif (facultatif)",
+      "back": "Retour",
+      "cancelOrder": "Annuler la commande",
+      "cancelConfirm": "Annuler la commande",
+      "companyPick": "Prendre la commande au nom de",
+      "companySelf": "Moi-même"
+    },
+    "media": {
+      "uploading": "Téléversement…",
+      "hint": "Jusqu’à {left} fichiers supplémentaires, 8 Mo chacun. PNG, JPEG, WebP ou PDF.",
+      "full": "La limite de fichiers pour ce document est atteinte."
+    },
+    "err": {
+      "unauth": "Connectez-vous d’abord.",
+      "not_found": "La commande est introuvable.",
+      "not_allowed": "Cette étape n’est pas disponible à ce stade de la commande.",
+      "reason_required": "Indiquez le motif en quelques mots.",
+      "title_required": "Dites en une ligne ce qu’il faut faire.",
+      "title_too_long": "Raccourcissez la ligne.",
+      "details_too_long": "Les détails sont trop longs.",
+      "address_too_long": "L’adresse est trop longue.",
+      "date_invalid": "Choisissez aujourd’hui ou un jour ultérieur.",
+      "daily_limit": "Vous avez déjà appelé assez de spécialistes aujourd’hui. Réessayez demain.",
+      "pair_busy": "Vous avez déjà une commande en cours avec ce spécialiste : ouvrez-la au lieu de rappeler.",
+      "pro_overloaded": "Ce spécialiste a trop de commandes en cours en ce moment.",
+      "profile_off": "Ce spécialiste ne prend pas d’appels pour le moment.",
+      "self_order": "Vous ne pouvez pas vous appeler vous-même.",
+      "company_not_allowed": "Vous ne pouvez pas prendre de commandes au nom de cette entreprise.",
+      "no_quote": "Il n’y a pas de devis en attente de signature.",
+      "lines_required": "Ajoutez au moins une ligne au devis.",
+      "too_many_lines": "Il y a trop de lignes dans le devis.",
+      "line_name_required": "Nommez le travail dans chaque ligne.",
+      "line_qty_invalid": "Vérifiez la quantité : un nombre supérieur à zéro.",
+      "line_unit_invalid": "Choisissez une unité dans la liste.",
+      "line_price_invalid": "Vérifiez le prix : un nombre supérieur à zéro.",
+      "currency_invalid": "Choisissez une devise dans la liste.",
+      "note_too_long": "La note est trop longue.",
+      "notes_required": "Écrivez quelques mots : un document vide ne prouve rien.",
+      "notes_too_long": "Le texte est trop long.",
+      "score_invalid": "La note est un nombre de 0 à 100.",
+      "review_too_long": "L'avis est trop long.",
+      "too_many": "Il y a plus de fichiers qu'autorisé.",
+      "too_large": "Le fichier dépasse 8 MB.",
+      "bad_type": "Seulement PNG, JPEG, WebP ou PDF.",
+      "bad_kind": "Document inconnu.",
+      "bad_form": "Le formulaire n'est pas arrivé.",
+      "bad_name": "Mauvais nom de fichier.",
+      "no_file": "Choisissez un fichier.",
+      "forbidden": "Cette étape n'est pas la vôtre.",
+      "gone": "Le fichier a disparu.",
+      "upload_failed": "Le téléversement a échoué. Réessayez."
+    }
   }
 }

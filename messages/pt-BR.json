@@ -2349,7 +2349,8 @@
         "appearance": "Cor do contorno de cada bloco",
         "receipts": "Recibos de suas compras",
         "specialist": "Ofereça suas habilidades aos vizinhos",
-        "findPro": "Profissionais no mapa"
+        "findPro": "Profissionais no mapa",
+        "orders": "Chamadas, cotações, atos e pontuações"
       }
     },
     "appearance": {
@@ -3878,6 +3879,10 @@
     "companyInvite": {
       "text": "{company} convida você para participar da equipe deles na Trientes. Abra seu painel para aceitar ou recusar",
       "subject": "Convite para a equipe de {company}"
+    },
+    "serviceOrder": {
+      "subject": "Pedido #{number}: {what}",
+      "body": "Algo mudou no seu pedido de serviço: {what}."
     }
   },
   "captcha": {
@@ -6179,7 +6184,7 @@
     "priceHeading": "Preço",
     "priceNote": "O valor exato é definido no local antes do início do serviço.",
     "ratingHeading": "Avaliação e trabalhos",
-    "ratingSoon": "Ainda sem avaliação: uma nota é atribuída após um termo de entrega assinado, e os pedidos ainda não estão abertos na plataforma.",
+    "ratingSoon": "Ainda sem notas: a nota é atribuída após a assinatura do termo de entrega.",
     "duty": {
       "free": "Disponível agora",
       "busy": "Ocupado",
@@ -6249,7 +6254,9 @@
         "not_specialist": "Apenas o especialista pode fazer isso."
       }
     },
-    "worksFor": "Trabalha em nome de {company}"
+    "worksFor": "Trabalha em nome de {company}",
+    "ratingVotes": "Avaliações: {votes}",
+    "ordersDone": "Serviços concluídos: {done}"
   },
   "cabinetSpecialist": {
     "title": "Perfil de especialista",
@@ -6387,5 +6394,212 @@
     "orderSoonNote": "Ainda não há avaliações — uma avaliação é dada após um certificado de aceitação assinado",
     "mapFilter": "No mapa: apenas {skill}",
     "mapFilterClear": "Mostrar todos"
+  },
+  "serviceOrder": {
+    "listTitle": "Ordens de serviço",
+    "none": "Ainda não há ordens. Encontre um especialista no mapa ou no diretório e chame.",
+    "back": "Ordens",
+    "openChat": "Abrir a conversa",
+    "openCard": "Ficha do especialista",
+    "openOrder": "Abrir a ordem",
+    "timeline": "Histórico da ordem",
+    "onBehalf": "Em nome de {company}",
+    "declinedWith": "Motivo da recusa: {reason}",
+    "noMoneyFooter": "O dinheiro não passa pela plataforma nesta versão: o orçamento e o termo são assinados aqui, e o pagamento é acertado diretamente entre vocês.",
+    "status": {
+      "REQUESTED": "Chamado enviado",
+      "DECLINED": "Recusado",
+      "CANCELLED": "Cancelado",
+      "ACCEPTED": "Visita confirmada",
+      "QUOTED": "Orçamento aguardando assinatura",
+      "IN_PROGRESS": "Trabalho em andamento",
+      "ACT_PENDING": "Termo aguardando assinatura",
+      "DONE": "Concluído",
+      "DISPUTED": "Em disputa"
+    },
+    "sideOther": {
+      "SPECIALIST": "Cliente: {who}",
+      "CUSTOMER": "Especialista: {who}"
+    },
+    "next": {
+      "SPECIALIST": {
+        "REQUESTED": "Um vizinho abriu um chamado para você: confirme a visita ou recuse.",
+        "ACCEPTED": "Você confirmou a visita. Registre o problema no local e depois elabore o orçamento.",
+        "QUOTED": "O orçamento aguarda a assinatura do cliente.",
+        "IN_PROGRESS": "O orçamento foi assinado: faça o trabalho e depois emita o termo de entrega.",
+        "ACT_PENDING": "O termo aguarda a assinatura do cliente.",
+        "DONE": "O termo foi assinado. O serviço está encerrado.",
+        "DISPUTED": "O cliente avaliou o trabalho abaixo de 80%: o pedido foi marcado como em disputa.",
+        "DECLINED": "Você recusou este chamado.",
+        "CANCELLED": "O pedido foi cancelado."
+      },
+      "CUSTOMER": {
+        "REQUESTED": "Aguardando o especialista confirmar a visita.",
+        "ACCEPTED": "A visita está confirmada. Em seguida vêm as constatações no local e o orçamento.",
+        "QUOTED": "O orçamento está pronto: assine-o ou devolva-o com um motivo.",
+        "IN_PROGRESS": "O orçamento foi assinado, o trabalho está em andamento.",
+        "ACT_PENDING": "O termo está pronto: verifique o trabalho e assine.",
+        "DONE": "O termo foi assinado. Você pode avaliar o trabalho.",
+        "DISPUTED": "Você avaliou o trabalho abaixo de 80%: o pedido foi marcado como em disputa.",
+        "DECLINED": "O especialista recusou este chamado.",
+        "CANCELLED": "O pedido foi cancelado."
+      }
+    },
+    "cancelledBy": {
+      "SPECIALIST": "Cancelado pelo especialista",
+      "CUSTOMER": "Cancelado pelo cliente"
+    },
+    "event": {
+      "REQUESTED": "Chamado enviado",
+      "ACCEPTED": "Visita confirmada",
+      "DECLINED": "Chamado recusado",
+      "CANCELLED": "Pedido cancelado",
+      "SURVEYED": "Constatações no local registradas",
+      "QUOTED": "Orçamento emitido",
+      "QUOTE_SIGNED": "Orçamento assinado",
+      "QUOTE_DECLINED": "Orçamento devolvido",
+      "ACT_ISSUED": "Termo de entrega emitido",
+      "ACT_SIGNED": "Termo assinado",
+      "RATED": "Trabalho avaliado",
+      "DISPUTED": "Marcado como em disputa"
+    },
+    "request": {
+      "heading": "O que é necessário",
+      "address": "Onde ir",
+      "when": "Dia preferido",
+      "created": "Chamado em"
+    },
+    "call": {
+      "open": "Chamar este especialista",
+      "openOrder": "Abrir o pedido atual",
+      "signIn": "Entrar para chamar",
+      "titleField": "O que precisa ser feito",
+      "titlePlaceholder": "A torneira da cozinha está vazando",
+      "details": "Detalhes",
+      "detailsPlaceholder": "Descreva o problema: o que aconteceu, quando, o que você já tentou.",
+      "address": "Onde ir",
+      "addressPlaceholder": "Rua, número, apartamento, código de entrada",
+      "when": "Dia preferido",
+      "send": "Enviar o chamado",
+      "cancel": "Cancelar",
+      "noMoney": "O chamado é gratuito e não obriga ninguém a pagar: o preço aparece no orçamento e o pagamento é acertado diretamente entre vocês."
+    },
+    "survey": {
+      "heading": "Constatações no local",
+      "notes": "O que há de errado",
+      "placeholder": "O que você encontrou no local: a causa, o estado das coisas, o que precisa ser substituído.",
+      "save": "Salvar as constatações",
+      "saved": "Salvo.",
+      "hint": "Fotos e um PDF podem ser anexados. As constatações podem ser editadas até a assinatura do orçamento.",
+      "none": "As constatações ainda não foram registradas.",
+      "locked": "O orçamento foi assinado: as constatações em que ele se baseia agora estão fixas."
+    },
+    "act": {
+      "heading": "Auto de entrega",
+      "notes": "O que foi feito",
+      "placeholder": "O que foi feito, o que foi substituído, o que o cliente deve saber.",
+      "save": "Emitir o auto",
+      "saved": "O auto foi emitido.",
+      "hint": "Anexe as fotos de 'depois'. O auto vai para o cliente para assinatura.",
+      "sign": "Assinar o auto",
+      "signNote": "A assinatura é um toque com carimbo de data e hora, não uma assinatura de carteira, e nada é cobrado: o pagamento é acertado diretamente entre vocês.",
+      "signedAt": "Assinado {at}"
+    },
+    "quote": {
+      "heading": "Orçamento",
+      "none": "Ainda não há orçamento.",
+      "version": "Orçamento nº {n}",
+      "pending": "Aguardando a assinatura do cliente",
+      "signedAt": "Assinado {at}",
+      "declinedAt": "Devolvido: {reason}",
+      "agreed": "Acordado no total: {sum}",
+      "open": "Elaborar o orçamento",
+      "openExtra": "Orçar trabalho extra",
+      "namePlaceholder": "Trabalho ou material",
+      "qty": "Qtd",
+      "price": "Preço",
+      "currency": "Moeda",
+      "total": "Total",
+      "notePlaceholder": "Termos: o que está incluído, o que não está, quanto tempo leva.",
+      "addLine": "Adicionar linha",
+      "removeLine": "Remover a linha",
+      "issue": "Enviar para assinatura",
+      "back": "Voltar",
+      "sign": "Assinar o orçamento",
+      "decline": "Enviar de volta",
+      "declineConfirm": "Enviar de volta com o motivo",
+      "signNote": "Assinar é um toque com carimbo de data e hora: nenhum valor é retido no serviço de pagamento nesta versão.",
+      "noMoneyNote": "O total é calculado por nós a partir das linhas. Nenhum valor é retido: o cliente paga você diretamente.",
+      "lineFormat": "{qty} × {price} / {unit}",
+      "openReplace": "Refazer o orçamento"
+    },
+    "rate": {
+      "heading": "Pontuação de qualidade",
+      "score": "Pontuação, %",
+      "reviewPlaceholder": "Algumas palavras sobre o trabalho: o que deu certo, o que não deu.",
+      "send": "Enviar a pontuação",
+      "passNote": "80% ou mais significa que o trabalho foi aceito. Abaixo de 80% o pedido é marcado como em disputa. A pontuação é dada uma vez."
+    },
+    "dispute": {
+      "mark": "O trabalho foi pontuado abaixo de 80%: o pedido está em disputa.",
+      "note": "Um inspetor independente ainda não faz parte da plataforma: a marca fica visível para ambos os lados e a pontuação ainda conta para a classificação."
+    },
+    "actions": {
+      "accept": "Confirmar a visita",
+      "decline": "Recusar",
+      "declineConfirm": "Recusar com o motivo",
+      "reasonPlaceholder": "Motivo em poucas palavras",
+      "reasonOptional": "Motivo (opcional)",
+      "back": "Voltar",
+      "cancelOrder": "Cancelar o pedido",
+      "cancelConfirm": "Cancelar o pedido",
+      "companyPick": "Assumir o pedido em nome de",
+      "companySelf": "Eu"
+    },
+    "media": {
+      "uploading": "Enviando…",
+      "hint": "Até {left} arquivos a mais, 8 MB cada. PNG, JPEG, WebP ou PDF.",
+      "full": "O limite de arquivos para este documento foi atingido."
+    },
+    "err": {
+      "unauth": "Faça login primeiro.",
+      "not_found": "O pedido não foi encontrado.",
+      "not_allowed": "Esta etapa não está disponível neste ponto do pedido.",
+      "reason_required": "Diga o motivo em poucas palavras.",
+      "title_required": "Diga em uma linha o que precisa ser feito.",
+      "title_too_long": "Deixe a linha mais curta.",
+      "details_too_long": "Os detalhes são longos demais.",
+      "address_too_long": "O endereço é longo demais.",
+      "date_invalid": "Escolha hoje ou um dia posterior.",
+      "daily_limit": "Você já chamou especialistas suficientes hoje. Tente novamente amanhã.",
+      "pair_busy": "Você já tem um pedido ativo com este especialista: abra-o em vez de chamar de novo.",
+      "pro_overloaded": "Este especialista tem pedidos ativos demais no momento.",
+      "profile_off": "Este especialista não está atendendo no momento.",
+      "self_order": "Você não pode se chamar.",
+      "company_not_allowed": "Você não pode aceitar pedidos em nome desta empresa.",
+      "no_quote": "Não há um orçamento aguardando assinatura.",
+      "lines_required": "Adicione pelo menos uma linha ao orçamento.",
+      "too_many_lines": "Há linhas demais no orçamento.",
+      "line_name_required": "Dê um nome ao trabalho em cada linha.",
+      "line_qty_invalid": "Verifique a quantidade: um número maior que zero.",
+      "line_unit_invalid": "Escolha uma unidade da lista.",
+      "line_price_invalid": "Verifique o preço: um número maior que zero.",
+      "currency_invalid": "Escolha uma moeda da lista.",
+      "note_too_long": "A observação é longa demais.",
+      "notes_required": "Escreva algumas palavras: um documento em branco não prova nada.",
+      "notes_too_long": "O texto é longo demais.",
+      "score_invalid": "A pontuação é um número de 0 a 100.",
+      "review_too_long": "A avaliação é longa demais.",
+      "too_many": "Há mais arquivos do que cabem.",
+      "too_large": "O arquivo é maior que 8 MB.",
+      "bad_type": "Apenas PNG, JPEG, WebP ou PDF.",
+      "bad_kind": "Documento desconhecido.",
+      "bad_form": "O formulário não chegou.",
+      "bad_name": "Nome de arquivo inválido.",
+      "no_file": "Escolha um arquivo.",
+      "forbidden": "Esta etapa não é sua.",
+      "gone": "O arquivo não existe mais.",
+      "upload_failed": "O upload falhou. Tente novamente."
+    }
   }
 }

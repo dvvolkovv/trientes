@@ -2349,7 +2349,8 @@
         "appearance": "Farba obrysu každej dlaždice",
         "receipts": "Účtenky z vašich nákupov",
         "specialist": "Ponúknite svoje zručnosti susedom",
-        "findPro": "Odborníci na mape"
+        "findPro": "Odborníci na mape",
+        "orders": "Hovory, ponuky, akty a skóre"
       }
     },
     "appearance": {
@@ -3878,6 +3879,10 @@
     "companyInvite": {
       "text": "{company} vás pozýva pridať sa k svojmu tímu na Trientes. Otvorte svoj profil a pozvanie prijmite alebo odmietnite.",
       "subject": "Pozvánka do tímu od {company}"
+    },
+    "serviceOrder": {
+      "subject": "Objednávka #{number}: {what}",
+      "body": "Vo vašej servisnej objednávke sa niečo pohlo: {what}."
     }
   },
   "captcha": {
@@ -6179,7 +6184,7 @@
     "priceHeading": "Cena",
     "priceNote": "Presná suma sa dohodne na mieste pred začiatkom prác.",
     "ratingHeading": "Hodnotenie a zákazky",
-    "ratingSoon": "Zatiaľ žiadne hodnotenie: skóre sa pridelí po podpísaní odovzdávacieho protokolu a objednávky ešte nie sú na platforme otvorené.",
+    "ratingSoon": "Zatiaľ žiadne hodnotenia: hodnotenie sa udeľuje po podpísaní odovzdávacieho protokolu.",
     "duty": {
       "free": "K dispozícii teraz",
       "busy": "Zaneprázdnený",
@@ -6249,7 +6254,9 @@
         "not_specialist": "To môže urobiť iba špecialista."
       }
     },
-    "worksFor": "Pracuje v mene {company}"
+    "worksFor": "Pracuje v mene {company}",
+    "ratingVotes": "Hlasy: {votes}",
+    "ordersDone": "Dokončené objednávky: {done}"
   },
   "cabinetSpecialist": {
     "title": "Profil špecialistu",
@@ -6387,5 +6394,212 @@
     "orderSoonNote": "Hodnotenia zatiaľ nie sú — hodnotenie sa dáva po podpísanom odovzdávacom protokole.",
     "mapFilter": "Na mape: iba {skill}",
     "mapFilterClear": "Zobraziť všetkých"
+  },
+  "serviceOrder": {
+    "listTitle": "Servisné objednávky",
+    "none": "Zatiaľ žiadne objednávky. Nájdite špecialistu na mape alebo v katalógu a zavolajte mu.",
+    "back": "Objednávky",
+    "openChat": "Otvoriť konverzáciu",
+    "openCard": "Karta špecialistu",
+    "openOrder": "Otvoriť objednávku",
+    "timeline": "História objednávky",
+    "onBehalf": "V mene {company}",
+    "declinedWith": "Dôvod odmietnutia: {reason}",
+    "noMoneyFooter": "V tejto verzii peniaze cez platformu neprechádzajú: cenová ponuka a odovzdávací protokol sa podpisujú tu a platbu si vyrovnáte medzi sebou priamo.",
+    "status": {
+      "REQUESTED": "Volanie odoslané",
+      "DECLINED": "Odmietnuté",
+      "CANCELLED": "Zrušené",
+      "ACCEPTED": "Návšteva potvrdená",
+      "QUOTED": "Ponuka čaká na podpis",
+      "IN_PROGRESS": "Práca prebieha",
+      "ACT_PENDING": "Protokol čaká na podpis",
+      "DONE": "Hotovo",
+      "DISPUTED": "V spore"
+    },
+    "sideOther": {
+      "SPECIALIST": "Zákazník: {who}",
+      "CUSTOMER": "Špecialista: {who}"
+    },
+    "next": {
+      "SPECIALIST": {
+        "REQUESTED": "Sused vám volá: potvrďte návštevu alebo ju odmietnite.",
+        "ACCEPTED": "Potvrdili ste návštevu. Na mieste zaznamenajte problém, potom vypracujte cenovú ponuku.",
+        "QUOTED": "Cenová ponuka čaká na podpis zákazníka.",
+        "IN_PROGRESS": "Cenová ponuka je podpísaná: vykonajte práce, potom vystavte odovzdávací protokol.",
+        "ACT_PENDING": "Protokol čaká na podpis zákazníka.",
+        "DONE": "Protokol je podpísaný. Zákazka je uzavretá.",
+        "DISPUTED": "Zákazník ohodnotil prácu pod 80 %: objednávka je označená ako sporná.",
+        "DECLINED": "Túto žiadosť ste odmietli.",
+        "CANCELLED": "Objednávka je zrušená."
+      },
+      "CUSTOMER": {
+        "REQUESTED": "Čaká sa na potvrdenie návštevy špecialistom.",
+        "ACCEPTED": "Návšteva je potvrdená. Nasledovať budú zistenia na mieste a cenová ponuka.",
+        "QUOTED": "Cenová ponuka je pripravená: podpíšte ju alebo ju vráťte s dôvodom.",
+        "IN_PROGRESS": "Cenová ponuka je podpísaná, práce prebiehajú.",
+        "ACT_PENDING": "Protokol je pripravený: skontrolujte prácu a podpíšte ho.",
+        "DONE": "Protokol je podpísaný. Môžete prácu ohodnotiť.",
+        "DISPUTED": "Prácu ste ohodnotili pod 80 %: objednávka je označená ako sporná.",
+        "DECLINED": "Špecialista túto žiadosť odmietol.",
+        "CANCELLED": "Objednávka je zrušená."
+      }
+    },
+    "cancelledBy": {
+      "SPECIALIST": "Zrušené špecialistom",
+      "CUSTOMER": "Zrušené zákazníkom"
+    },
+    "event": {
+      "REQUESTED": "Žiadosť odoslaná",
+      "ACCEPTED": "Návšteva potvrdená",
+      "DECLINED": "Žiadosť odmietnutá",
+      "CANCELLED": "Objednávka zrušená",
+      "SURVEYED": "Zistenia na mieste zaznamenané",
+      "QUOTED": "Cenová ponuka vystavená",
+      "QUOTE_SIGNED": "Cenová ponuka podpísaná",
+      "QUOTE_DECLINED": "Cenová ponuka vrátená",
+      "ACT_ISSUED": "Odovzdávací protokol vystavený",
+      "ACT_SIGNED": "Protokol podpísaný",
+      "RATED": "Práca ohodnotená",
+      "DISPUTED": "Označené ako sporné"
+    },
+    "request": {
+      "heading": "Čo je potrebné",
+      "address": "Kam prísť",
+      "when": "Preferovaný deň",
+      "created": "Zadané dňa"
+    },
+    "call": {
+      "open": "Kontaktovať tohto špecialistu",
+      "openOrder": "Otvoriť aktuálnu objednávku",
+      "signIn": "Prihlásiť sa na kontaktovanie",
+      "titleField": "Čo je potrebné urobiť",
+      "titlePlaceholder": "Tečie kuchynská batéria",
+      "details": "Podrobnosti",
+      "detailsPlaceholder": "Opíšte problém: čo sa stalo, kedy, čo ste už vyskúšali.",
+      "address": "Kam prísť",
+      "addressPlaceholder": "Ulica, číslo domu, byt, vchodový kód",
+      "when": "Preferovaný deň",
+      "send": "Odoslať výjazd",
+      "cancel": "Zrušiť",
+      "noMoney": "Výjazd je bezplatný a nikoho nezaväzuje platiť: cena sa objaví v cenovej ponuke a platbu si medzi sebou vyrovnáte priamo."
+    },
+    "survey": {
+      "heading": "Zistenia na mieste",
+      "notes": "Čo je zle",
+      "placeholder": "Čo ste zistili na mieste: príčina, stav vecí, čo treba vymeniť.",
+      "save": "Uložiť zistenia",
+      "saved": "Uložené.",
+      "hint": "Možno priložiť fotografie a PDF. Zistenia možno upravovať až do podpísania cenovej ponuky.",
+      "none": "Zistenia zatiaľ nie sú zaznamenané.",
+      "locked": "Cenová ponuka je podpísaná: zistenia, z ktorých vychádza, sú teraz pevne dané."
+    },
+    "act": {
+      "heading": "Odovzdávací protokol",
+      "notes": "Čo sa urobilo",
+      "placeholder": "Čo sa urobilo, čo sa vymenilo, čo by mal zákazník vedieť.",
+      "save": "Vystaviť protokol",
+      "saved": "Protokol je vystavený.",
+      "hint": "Priložte fotky „po“. Protokol ide zákazníkovi na podpis.",
+      "sign": "Podpísať protokol",
+      "signNote": "Podpis je ťuknutie s časovou pečiatkou, nie podpis peňaženkou, a nič sa neúčtuje: platbu si medzi sebou vyrovnáte priamo.",
+      "signedAt": "Podpísané {at}"
+    },
+    "quote": {
+      "heading": "Cenová ponuka",
+      "none": "Zatiaľ žiadna cenová ponuka.",
+      "version": "Cenová ponuka č. {n}",
+      "pending": "Čaká sa na podpis zákazníka",
+      "signedAt": "Podpísané {at}",
+      "declinedAt": "Vrátené: {reason}",
+      "agreed": "Dohodnuté celkom: {sum}",
+      "open": "Vypracovať cenovú ponuku",
+      "openExtra": "Oceniť dodatočné práce",
+      "namePlaceholder": "Práca alebo materiál",
+      "qty": "Množ.",
+      "price": "Cena",
+      "currency": "Mena",
+      "total": "Spolu",
+      "notePlaceholder": "Podmienky: čo je zahrnuté, čo nie je, ako dlho to trvá.",
+      "addLine": "Pridať položku",
+      "removeLine": "Odstrániť riadok",
+      "issue": "Odoslať na podpis",
+      "back": "Späť",
+      "sign": "Podpísať ponuku",
+      "decline": "Vrátiť späť",
+      "declineConfirm": "Vrátiť späť s dôvodom",
+      "signNote": "Podpis je klepnutie s časovou pečiatkou: v tejto verzii sa v platobnej službe neblokuje žiadna suma.",
+      "noMoneyNote": "Súčet počítame z riadkov. Žiadna suma sa neblokuje: zákazník vám platí priamo.",
+      "lineFormat": "{qty} × {price} / {unit}",
+      "openReplace": "Prepracovať cenovú ponuku"
+    },
+    "rate": {
+      "heading": "Skóre kvality",
+      "score": "Skóre, %",
+      "reviewPlaceholder": "Pár slov o práci: čo išlo dobre, čo nie.",
+      "send": "Odoslať skóre",
+      "passNote": "80 % a viac znamená, že práca je prijatá. Pod 80 % sa objednávka označí ako sporná. Skóre sa zadáva len raz."
+    },
+    "dispute": {
+      "mark": "Práca je ohodnotená pod 80 %: objednávka je sporná.",
+      "note": "Nezávislý kontrolór zatiaľ nie je súčasťou platformy: známka zostáva viditeľná pre obe strany a skóre sa stále započítava do hodnotenia."
+    },
+    "actions": {
+      "accept": "Potvrdiť návštevu",
+      "decline": "Odmietnuť",
+      "declineConfirm": "Odmietnuť s dôvodom",
+      "reasonPlaceholder": "Dôvod v pár slovách",
+      "reasonOptional": "Dôvod (voliteľné)",
+      "back": "Späť",
+      "cancelOrder": "Zrušiť objednávku",
+      "cancelConfirm": "Zrušiť objednávku",
+      "companyPick": "Prevziať objednávku v mene",
+      "companySelf": "Ja"
+    },
+    "media": {
+      "uploading": "Nahrávam…",
+      "hint": "Až {left} ďalších súborov, každý do 8 MB. PNG, JPEG, WebP alebo PDF.",
+      "full": "Bol dosiahnutý limit súborov pre tento dokument."
+    },
+    "err": {
+      "unauth": "Najprv sa prihláste.",
+      "not_found": "Objednávka sa nenašla.",
+      "not_allowed": "Tento krok nie je v tomto štádiu objednávky dostupný.",
+      "reason_required": "Uveďte dôvod v pár slovách.",
+      "title_required": "V jednom riadku uveďte, čo treba urobiť.",
+      "title_too_long": "Skráťte riadok.",
+      "details_too_long": "Podrobnosti sú príliš dlhé.",
+      "address_too_long": "Adresa je príliš dlhá.",
+      "date_invalid": "Vyberte dnešok alebo neskorší deň.",
+      "daily_limit": "Dnes ste oslovili dosť špecialistov. Skúste znova zajtra.",
+      "pair_busy": "S týmto špecialistom už máte aktívnu objednávku: otvorte ju namiesto ďalšieho volania.",
+      "pro_overloaded": "Tento špecialista má práve príliš veľa aktívnych objednávok.",
+      "profile_off": "Tento špecialista v tejto chvíli neprijíma hovory.",
+      "self_order": "Nemôžete volať sami sebe.",
+      "company_not_allowed": "Nemôžete prijímať objednávky v mene tejto spoločnosti.",
+      "no_quote": "Žiadna cenová ponuka nečaká na podpis.",
+      "lines_required": "Pridajte do cenovej ponuky aspoň jeden riadok.",
+      "too_many_lines": "V cenovej ponuke je príliš veľa riadkov.",
+      "line_name_required": "Pomenujte prácu v každom riadku.",
+      "line_qty_invalid": "Skontrolujte množstvo: číslo väčšie ako nula.",
+      "line_unit_invalid": "Vyberte jednotku zo zoznamu.",
+      "line_price_invalid": "Skontrolujte cenu: číslo väčšie ako nula.",
+      "currency_invalid": "Vyberte menu zo zoznamu.",
+      "note_too_long": "Poznámka je príliš dlhá.",
+      "notes_required": "Napíšte pár slov: prázdny dokument nič nedokazuje.",
+      "notes_too_long": "Text je príliš dlhý.",
+      "score_invalid": "Skóre je číslo od 0 do 100.",
+      "review_too_long": "Recenzia je príliš dlhá.",
+      "too_many": "Je to viac súborov, ako sa zmestí.",
+      "too_large": "Súbor je väčší ako 8 MB.",
+      "bad_type": "Iba PNG, JPEG, WebP alebo PDF.",
+      "bad_kind": "Neznámy dokument.",
+      "bad_form": "Formulár neprišiel.",
+      "bad_name": "Nesprávny názov súboru.",
+      "no_file": "Vyberte súbor.",
+      "forbidden": "Tento krok nie je váš.",
+      "gone": "Súbor už neexistuje.",
+      "upload_failed": "Nahrávanie zlyhalo. Skúste znova."
+    }
   }
 }
