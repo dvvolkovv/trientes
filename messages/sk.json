@@ -1876,7 +1876,8 @@
       "crm": "Zákazníci",
       "automation": "Automatizácia",
       "payments": "Prijímajte platby",
-      "crypto": "Krypto účtovná kniha"
+      "crypto": "Krypto účtovná kniha",
+      "dossiers": "Spisy špecialistov"
     },
     "tileUnit": {
       "points": "{count} na mape",
@@ -1896,7 +1897,8 @@
       "crm": "kupujúci: {count}",
       "automation": "pravidlá: {count}",
       "payments": "platobný odkaz",
-      "crypto": "mince v knihe"
+      "crypto": "mince v knihe",
+      "dossiers": "Otvorené pre vás: {count}"
     },
     "tileEmpty": "zatiaľ nič",
     "tileBadge": {
@@ -2350,7 +2352,8 @@
         "receipts": "Účtenky z vašich nákupov",
         "specialist": "Ponúknite svoje zručnosti susedom",
         "findPro": "Odborníci na mape",
-        "orders": "Hovory, ponuky, akty a skóre"
+        "orders": "Hovory, ponuky, akty a skóre",
+        "dossier": "Diplomy a povolenia, ktoré sprístupníte zamestnávateľom"
       }
     },
     "appearance": {
@@ -3883,6 +3886,18 @@
     "serviceOrder": {
       "subject": "Objednávka #{number}: {what}",
       "body": "Vo vašej servisnej objednávke sa niečo pohlo: {what}."
+    },
+    "dossierRequest": {
+      "text": "{company} žiada o prístup k vášmu spisu na Trientes. Otvorte svoj profil, aby ste povolili všetky dokumenty, vybrané, alebo žiadosť odmietli.",
+      "subject": "Žiadosť o prístup k spisu od {company}"
+    },
+    "dossierGranted": {
+      "text": "Špecialista vám na Trientes sprístupnil svoj spis. Otvorte svoj firemný profil a prečítajte si ho.",
+      "subject": "Prístup k spisu povolený"
+    },
+    "dossierDenied": {
+      "text": "Špecialista na Trientes zamietol vašu žiadosť o prístup k spisu.",
+      "subject": "Prístup k spisu zamietnutý"
     }
   },
   "captcha": {
@@ -4650,7 +4665,8 @@
       "MEMBER_INVITE_DECLINED": "Pozvánka odmietnutá",
       "MEMBER_LEFT": "Člen tímu odišiel",
       "MEMBER_ACTS_FOR_COMPANY_ON": "Môže prijímať objednávky v mene spoločnosti",
-      "MEMBER_ACTS_FOR_COMPANY_OFF": "Už neprijíma objednávky v mene spoločnosti"
+      "MEMBER_ACTS_FOR_COMPANY_OFF": "Už neprijíma objednávky v mene spoločnosti",
+      "DOSSIER_REQUESTED": "Vyžiadaný prístup k dosiu"
     }
   },
   "cabinetTasks": {
@@ -6600,6 +6616,143 @@
       "forbidden": "Tento krok nie je váš.",
       "gone": "Súbor už neexistuje.",
       "upload_failed": "Nahrávanie zlyhalo. Skúste znova."
+    }
+  },
+  "dossier": {
+    "title": "Dosie a prístup",
+    "intro": "Diplomy, certifikáty a povolenia. Nik ich neuvidí, kým sami neudelíte prístup firme.",
+    "privacyNote": "Tieto doklady neoverujeme: platforma zobrazuje to, čo ste priložili. Firma potvrdzuje špecialistu svojou značkou na vašej karte.",
+    "docsHeading": "Vaše doklady",
+    "none": "Zatiaľ žiadne doklady.",
+    "add": "Pridať doklad",
+    "full": "Dosie pojme až {max} dokladov.",
+    "save": "Uložiť",
+    "cancel": "Zrušiť",
+    "delete": "Odstrániť",
+    "confirmDelete": "Ťuknite znova na odstránenie",
+    "openFile": "Otvoriť súbor",
+    "checkLink": "Overiť v registri",
+    "fileHint": "PDF, PNG, JPEG alebo WebP, do 8 MB. Súbor je súkromný a pri úprave sa nenahrádza: ak ho chcete zmeniť, odstráňte doklad a priložte nový.",
+    "kind": {
+      "diploma": "Diplom",
+      "certificate": "Certifikát",
+      "license": "Licencia",
+      "permit": "Pracovné povolenie",
+      "insurance": "Poistenie zodpovednosti",
+      "other": "Iné"
+    },
+    "field": {
+      "kind": "Druh dokumentu",
+      "rubric": "Vlastná rubrika",
+      "title": "Názov",
+      "issuer": "Vydal",
+      "issuedOn": "Vydané dňa",
+      "expiresOn": "Platné do",
+      "linkUrl": "Stránka registra, kde sa dá overiť",
+      "file": "Sken alebo fotografia"
+    },
+    "expiry": {
+      "valid": "platné do {date}",
+      "soon": "vyprší {date}",
+      "expired": "platnosť vypršala {date}"
+    },
+    "err": {
+      "kind_invalid": "Vyberte druh dokumentu.",
+      "rubric_required": "Pomenujte vlastnú rubriku.",
+      "too_long": "Tento riadok je príliš dlhý.",
+      "bad_chars": "Odstráňte nepodporované znaky.",
+      "link_invalid": "Adresa registra musí byť obyčajný odkaz http alebo https a názvy nesmú obsahovať odkazy.",
+      "proof_required": "Priložte súbor alebo uveďte adresu registra: dokument bez jedného z nich nič nedokazuje.",
+      "date_invalid": "Skontrolujte dátum.",
+      "dates_backwards": "Dátum skončenia platnosti nemôže byť skôr ako dátum vydania.",
+      "too_many": "Spis je plný.",
+      "too_large": "Súbor je väčší ako 8 MB.",
+      "bad_type": "Len PDF, PNG, JPEG alebo WebP.",
+      "file_locked": "Tento dokument už má súbor. Odstráňte dokument a priložte nový.",
+      "not_found": "Tento dokument už neexistuje.",
+      "unauth": "Prihláste sa znova.",
+      "bad_form": "Formulár sa k nám nedostal.",
+      "decision_invalid": "Vyberte, čo urobiť so žiadosťou.",
+      "documents_required": "Vyberte aspoň jeden dokument na otvorenie.",
+      "unknown_document": "Jeden z dokumentov už neexistuje — obnovte stránku.",
+      "failed": "Nepodarilo sa uložiť. Skúste znova."
+    },
+    "requestsHeading": "Žiadosti firiem",
+    "requests": {
+      "none": "Žiadna firma si zatiaľ nevyžiadala váš spis.",
+      "asked": "Požiadal {who} dňa {date}",
+      "pick": "Ktoré dokumenty otvoriť",
+      "openAll": "Otvoriť celý spis",
+      "openSelected": "Otvoriť vybrané dokumenty",
+      "openPicked": "Otvoriť zvolené dokumenty",
+      "deny": "Odmietnuť",
+      "block": "Odmietnuť a už sa nepýtať",
+      "widenAll": "Otvoriť namiesto toho celý spis",
+      "changePicked": "Zmeniť, ktoré dokumenty sú otvorené"
+    },
+    "access": {
+      "status": {
+        "REQUESTED": "Čaká sa na vaše rozhodnutie",
+        "GRANTED": "Prístup otvorený",
+        "DENIED": "Odmietnuté",
+        "REVOKED": "Prístup odobratý"
+      },
+      "scope": {
+        "ALL": "Celý spis vrátane dokladov, ktoré pridáte neskôr",
+        "SELECTED": "Len vybrané doklady"
+      },
+      "openDocs": "Sprístupnené doklady: {count}",
+      "revoke": "Odobrať prístup",
+      "revokeConfirm": "Klepnite znova na odobratie",
+      "blocked": "táto spoločnosť nemôže znovu požiadať",
+      "unblock": "Umožniť tejto spoločnosti znovu požiadať"
+    },
+    "log": {
+      "heading": "Kto a kedy nahliadol",
+      "none": "Do vášho spisu ešte nikto nenahliadol.",
+      "opened": "otvoril spis",
+      "doc": "otvoril: {doc}",
+      "times": "krát: {count}",
+      "note": "Opakované zobrazenia v rámci hodiny sa rátajú v jednom riadku."
+    },
+    "request": {
+      "button": "Požiadať o prístup k spisu",
+      "pickCompany": "V mene ktorej spoločnosti",
+      "noteLabel": "Poznámka pre špecialistu (voliteľné)",
+      "send": "Odoslať žiadosť",
+      "sent": "Žiadosť odoslaná. Špecialista rozhodne, čo sprístupní.",
+      "waiting": "Už ste požiadali — čaká sa na špecialistu.",
+      "openDossier": "Otvoriť spis",
+      "hint": "Špecialista vidí, kto požiadal, a môže sprístupniť celý spis, vybrané doklady alebo odmietnuť.",
+      "err": {
+        "no_right": "Potrebujete oprávnenie na nábor v tejto spoločnosti.",
+        "company_not_live": "Len zaradená spoločnosť, ktorá nie je pozastavená, môže požiadať.",
+        "blocked": "Tento špecialista požiadal, aby ho už nekontaktovali.",
+        "already_open": "Tento spis je vám už sprístupnený.",
+        "already_asked": "Už ste požiadali — čaká sa na špecialistu.",
+        "no_dossier": "Tento špecialista ešte nemá v spise žiadne doklady.",
+        "self": "Toto je váš vlastný spis.",
+        "daily_limit": "Dnešné žiadosti sú vyčerpané — ďalšie budú zajtra.",
+        "unauth": "Prihláste sa znova.",
+        "not_found": "Tento špecialista už neexistuje."
+      }
+    },
+    "company": {
+      "title": "Spisy špecialistov",
+      "subtitle": "Čo vám špecialisti sprístupnili: diplomy, certifikáty a povolenia.",
+      "none": "Ešte ste nepožiadali žiadneho špecialistu o jeho spis.",
+      "findPro": "Nájsť špecialistu",
+      "blocked": "nemožno požiadať znova",
+      "openCard": "Otvoriť verejnú kartu",
+      "emptyDossier": "Prístup je otvorený, ale nie sú v ňom žiadne dokumenty.",
+      "note": "Členstvo v tíme nedáva prístup k spisu: špecialista rozhoduje zakaždým.",
+      "viewNote": "Špecialista vidí, kto z vašej spoločnosti nahliadol a kedy.",
+      "status": {
+        "REQUESTED": "Čaká sa na rozhodnutie špecialistu",
+        "GRANTED": "Sprístupnené vám",
+        "DENIED": "Špecialista odmietol",
+        "REVOKED": "Špecialista zrušil prístup"
+      }
     }
   }
 }

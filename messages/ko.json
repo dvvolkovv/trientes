@@ -1876,7 +1876,8 @@
       "crm": "고객",
       "automation": "자동화",
       "payments": "결제 수락",
-      "crypto": "암호화폐 원장"
+      "crypto": "암호화폐 원장",
+      "dossiers": "전문가 서류"
     },
     "tileUnit": {
       "points": "지도에 {count}개",
@@ -1896,7 +1897,8 @@
       "crm": "구매자: {count}",
       "automation": "규칙: {count}",
       "payments": "결제 링크",
-      "crypto": "장부 내 코인"
+      "crypto": "장부 내 코인",
+      "dossiers": "열람 가능: {count}"
     },
     "tileEmpty": "아직 없음",
     "tileBadge": {
@@ -2350,7 +2352,8 @@
         "receipts": "구매 영수증",
         "specialist": "이웃에게 당신의 기술을 제공하세요",
         "findPro": "지도에서 전문가 찾기",
-        "orders": "콜, 견적, 문서 및 점수"
+        "orders": "콜, 견적, 문서 및 점수",
+        "dossier": "고용주에게 공개하는 학위증 및 허가증"
       }
     },
     "appearance": {
@@ -3883,6 +3886,18 @@
     "serviceOrder": {
       "subject": "주문 #{number}: {what}",
       "body": "서비스 주문에 변경이 발생했습니다: {what}."
+    },
+    "dossierRequest": {
+      "text": "{company}에서 Trientes에서 귀하의 dossier에 대한 접근을 요청했습니다. 캐비닛을 열어 모든 문서를 허용하거나, 선택한 문서만 허용하거나, 거부하세요.",
+      "subject": "{company}의 Dossier 접근 요청"
+    },
+    "dossierGranted": {
+      "text": "전문가가 Trientes에서 자신의 dossier를 귀하에게 공개했습니다. 회사 캐비닛을 열어 확인하세요.",
+      "subject": "Dossier 접근 허용"
+    },
+    "dossierDenied": {
+      "text": "전문가가 Trientes에서 귀하의 dossier 접근 요청을 거절했습니다.",
+      "subject": "Dossier 접근 거절"
     }
   },
   "captcha": {
@@ -4650,7 +4665,8 @@
       "MEMBER_INVITE_DECLINED": "초대를 거절함",
       "MEMBER_LEFT": "팀원이 팀을 떠남",
       "MEMBER_ACTS_FOR_COMPANY_ON": "회사 명의로 주문을 받을 수 있음",
-      "MEMBER_ACTS_FOR_COMPANY_OFF": "회사 명의로 더 이상 주문을 받지 않음"
+      "MEMBER_ACTS_FOR_COMPANY_OFF": "회사 명의로 더 이상 주문을 받지 않음",
+      "DOSSIER_REQUESTED": "Dossier 접근 요청됨"
     }
   },
   "cabinetTasks": {
@@ -6600,6 +6616,143 @@
       "forbidden": "이 단계는 귀하의 것이 아닙니다.",
       "gone": "파일이 사라졌습니다.",
       "upload_failed": "업로드에 실패했습니다. 다시 시도하세요."
+    }
+  },
+  "dossier": {
+    "title": "서류와 접근",
+    "intro": "학위증, 자격증, 허가서. 직접 회사에 접근을 열어 줄 때까지 아무도 볼 수 없습니다.",
+    "privacyNote": "우리는 이 서류를 검증하지 않습니다: 플랫폼은 사용자가 첨부한 것만 보여 줍니다. 회사는 귀하의 카드에 자체 표식을 달아 전문가임을 확인합니다.",
+    "docsHeading": "내 서류",
+    "none": "아직 서류가 없습니다.",
+    "add": "서류 추가",
+    "full": "서류함에는 최대 {max}개까지 담을 수 있습니다.",
+    "save": "저장",
+    "cancel": "취소",
+    "delete": "삭제",
+    "confirmDelete": "한 번 더 탭하면 삭제",
+    "openFile": "파일 열기",
+    "checkLink": "등록부에서 확인",
+    "fileHint": "PDF, PNG, JPEG 또는 WebP, 최대 8 MB. 파일은 비공개이며 편집으로 대체되지 않습니다: 변경하려면 서류를 삭제하고 새 파일을 첨부하세요.",
+    "kind": {
+      "diploma": "학위증",
+      "certificate": "자격증",
+      "license": "면허증",
+      "permit": "근로 허가서",
+      "insurance": "배상책임보험",
+      "other": "기타"
+    },
+    "field": {
+      "kind": "서류 종류",
+      "rubric": "사용자 정의 분류",
+      "title": "제목",
+      "issuer": "발급 기관",
+      "issuedOn": "발급일",
+      "expiresOn": "만료일",
+      "linkUrl": "검증 가능한 등록부 페이지",
+      "file": "스캔본 또는 사진"
+    },
+    "expiry": {
+      "valid": "{date}까지 유효",
+      "soon": "{date}에 만료",
+      "expired": "만료됨 {date}"
+    },
+    "err": {
+      "kind_invalid": "서류 종류를 선택하세요.",
+      "rubric_required": "사용자 정의 분류에 이름을 입력하세요.",
+      "too_long": "이 줄이 너무 깁니다.",
+      "bad_chars": "지원되지 않는 문자를 제거하세요.",
+      "link_invalid": "등록부 주소는 http 또는 https의 일반 링크여야 하며, 제목에는 링크를 넣을 수 없습니다.",
+      "proof_required": "파일을 첨부하거나 등록부 주소를 입력하세요: 둘 중 하나도 없으면 서류는 아무것도 입증하지 못합니다.",
+      "date_invalid": "날짜를 확인하세요.",
+      "dates_backwards": "만료일은 발행일보다 빠를 수 없습니다.",
+      "too_many": "서류철이 가득 찼습니다.",
+      "too_large": "파일이 8 MB보다 큽니다.",
+      "bad_type": "PDF, PNG, JPEG 또는 WebP만 가능.",
+      "file_locked": "이 서류에는 이미 파일이 있습니다. 서류를 삭제하고 새 파일을 첨부하세요.",
+      "not_found": "이 서류가 없어졌습니다.",
+      "unauth": "다시 로그인하세요.",
+      "bad_form": "양식이 전달되지 않았습니다.",
+      "decision_invalid": "요청에 대해 무엇을 할지 선택하세요.",
+      "documents_required": "공개할 서류를 하나 이상 선택하세요.",
+      "unknown_document": "서류 중 하나가 없어졌습니다 — 페이지를 새로고침하세요.",
+      "failed": "저장할 수 없습니다. 다시 시도하세요."
+    },
+    "requestsHeading": "회사 요청",
+    "requests": {
+      "none": "아직 어떤 회사도 당신의 서류철을 요청하지 않았습니다.",
+      "asked": "{who}가 {date}에 요청함",
+      "pick": "공개할 서류 선택",
+      "openAll": "서류철 전체 공개",
+      "openSelected": "선택한 서류 공개",
+      "openPicked": "고른 서류 공개",
+      "deny": "거부",
+      "block": "거부하고 다시는 요청 못 하게 하기",
+      "widenAll": "대신 전체 서류철 열기",
+      "changePicked": "열어둘 서류 변경"
+    },
+    "access": {
+      "status": {
+        "REQUESTED": "결정을 기다리는 중",
+        "GRANTED": "접근 허용됨",
+        "DENIED": "거부됨",
+        "REVOKED": "접근 취소됨"
+      },
+      "scope": {
+        "ALL": "나중에 추가하는 서류까지 포함한 서류철 전체",
+        "SELECTED": "선택한 서류만"
+      },
+      "openDocs": "공개된 서류: {count}",
+      "revoke": "접근 취소",
+      "revokeConfirm": "한 번 더 탭하면 취소",
+      "blocked": "이 회사는 다시 요청할 수 없음",
+      "unblock": "이 회사가 다시 요청할 수 있게 허용"
+    },
+    "log": {
+      "heading": "누가 언제 열람했는지",
+      "none": "아직 아무도 당신의 서류철을 열람하지 않았습니다.",
+      "opened": "서류철을 열람함",
+      "doc": "열람: {doc}",
+      "times": "횟수: {count}",
+      "note": "1시간 이내의 반복 열람은 한 줄로 집계됩니다."
+    },
+    "request": {
+      "button": "서류철 접근 요청",
+      "pickCompany": "어느 회사 명의로",
+      "noteLabel": "전문가에게 전하는 말 (선택 사항)",
+      "send": "요청 보내기",
+      "sent": "요청이 전송되었습니다. 공개 범위는 전문가가 결정합니다.",
+      "waiting": "이미 요청했습니다 — 전문가의 응답을 기다리는 중입니다.",
+      "openDossier": "서류철 열기",
+      "hint": "전문가는 누가 요청했는지 확인하며, 전체 서류철을 열지, 선택한 서류만 열지, 거절할지 결정할 수 있습니다.",
+      "err": {
+        "no_right": "이 회사에서 채용 권한이 있어야 합니다.",
+        "company_not_live": "목록에 등재되어 있고 정지되지 않은 회사만 요청할 수 있습니다.",
+        "blocked": "이 전문가는 더 이상 연락받지 않기를 요청했습니다.",
+        "already_open": "이 서류철은 이미 열려 있습니다.",
+        "already_asked": "이미 요청했습니다 — 전문가의 응답을 기다리는 중입니다.",
+        "no_dossier": "이 전문가의 서류철에는 아직 서류가 없습니다.",
+        "self": "이것은 본인의 서류철입니다.",
+        "daily_limit": "오늘의 요청 한도를 모두 사용했습니다 — 다음 요청은 내일 가능합니다.",
+        "unauth": "다시 로그인하세요.",
+        "not_found": "이 전문가는 더 이상 이용할 수 없습니다."
+      }
+    },
+    "company": {
+      "title": "전문가 서류철",
+      "subtitle": "전문가가 당신에게 공개한 것들: 졸업장, 자격증과 허가서.",
+      "none": "아직 어떤 전문가에게도 서류철을 요청하지 않았습니다.",
+      "findPro": "전문가 찾기",
+      "blocked": "다시 요청할 수 없음",
+      "openCard": "공개 카드 열기",
+      "emptyDossier": "접근은 열려 있지만, 그 안에 서류가 없습니다.",
+      "note": "팀 멤버여도 서류철에 접근할 수 없습니다: 매번 공개 여부는 전문가가 결정합니다.",
+      "viewNote": "전문가는 당신의 회사에서 누가 언제 열람했는지 확인합니다.",
+      "status": {
+        "REQUESTED": "전문가의 결정 대기 중",
+        "GRANTED": "귀하에게 열려 있음",
+        "DENIED": "전문가가 거부함",
+        "REVOKED": "전문가가 접근을 취소함"
+      }
     }
   }
 }

@@ -1876,7 +1876,8 @@
       "crm": "Kupci",
       "automation": "Automatizacija",
       "payments": "Prihvaćajte plaćanja",
-      "crypto": "Kripto knjiga"
+      "crypto": "Kripto knjiga",
+      "dossiers": "Specijalistički dosjei"
     },
     "tileUnit": {
       "points": "{count} na karti",
@@ -1896,7 +1897,8 @@
       "crm": "kupci: {count}",
       "automation": "pravila: {count}",
       "payments": "poveznica za plaćanje",
-      "crypto": "kovanice u knjizi"
+      "crypto": "kovanice u knjizi",
+      "dossiers": "Otvoreno za vas: {count}"
     },
     "tileEmpty": "još ništa",
     "tileBadge": {
@@ -2350,7 +2352,8 @@
         "receipts": "Računi za vaše kupnje",
         "specialist": "Ponudite svoje vještine susjedima",
         "findPro": "Stručnjaci na karti",
-        "orders": "Pozivi, ponude, akti i ocjene"
+        "orders": "Pozivi, ponude, akti i ocjene",
+        "dossier": "Diplome i dozvole koje otvarate poslodavcima"
       }
     },
     "appearance": {
@@ -3883,6 +3886,18 @@
     "serviceOrder": {
       "subject": "Narudžba br. {number}: {what}",
       "body": "Nešto se promijenilo u vašoj narudžbi usluge: {what}."
+    },
+    "dossierRequest": {
+      "text": "{company} traži pristup vašem dosjeu na Trientesu. Otvorite profil kako biste odobrili sve dokumente, odabrane ili odbili.",
+      "subject": "Zahtjev za pristup dosjeu od {company}"
+    },
+    "dossierGranted": {
+      "text": "Specijalist vam je otvorio svoj dosje na Trientesu. Otvorite poslovni profil kako biste ga pročitali.",
+      "subject": "Odobren pristup dosjeu"
+    },
+    "dossierDenied": {
+      "text": "Specijalist je odbio vaš zahtjev za pristup dosjeu na Trientesu.",
+      "subject": "Odbijen pristup dosjeu"
     }
   },
   "captcha": {
@@ -4650,7 +4665,8 @@
       "MEMBER_INVITE_DECLINED": "Poziv odbijen",
       "MEMBER_LEFT": "Član tima napustio tim",
       "MEMBER_ACTS_FOR_COMPANY_ON": "Može primati narudžbe u ime tvrtke",
-      "MEMBER_ACTS_FOR_COMPANY_OFF": "Više ne prima narudžbe u ime tvrtke"
+      "MEMBER_ACTS_FOR_COMPANY_OFF": "Više ne prima narudžbe u ime tvrtke",
+      "DOSSIER_REQUESTED": "Zatražen pristup dosjeu"
     }
   },
   "cabinetTasks": {
@@ -6600,6 +6616,143 @@
       "forbidden": "Ovaj korak nije vaš.",
       "gone": "Datoteka više ne postoji.",
       "upload_failed": "Prijenos nije uspio. Pokušajte ponovno."
+    }
+  },
+  "dossier": {
+    "title": "Dosje i pristup",
+    "intro": "Diplome, certifikati i dozvole. Nitko ih ne vidi dok sami ne otvorite pristup nekoj tvrtki.",
+    "privacyNote": "Ne provjeravamo ove dokumente: platforma prikazuje ono što ste priložili. Tvrtka potvrđuje specijalista svojom oznakom na vašoj kartici.",
+    "docsHeading": "Vaši dokumenti",
+    "none": "Još nema dokumenata.",
+    "add": "Dodajte dokument",
+    "full": "Dosje sadrži do {max} dokumenata.",
+    "save": "Spremiti",
+    "cancel": "Odustati",
+    "delete": "Izbrisati",
+    "confirmDelete": "Dodirnite ponovno za brisanje",
+    "openFile": "Otvoriti datoteku",
+    "checkLink": "Provjeriti u registru",
+    "fileHint": "PDF, PNG, JPEG ili WebP, do 8 MB. Datoteka je privatna i ne zamjenjuje se uređivanjem: za izmjenu je izbrišite i priložite novu.",
+    "kind": {
+      "diploma": "Diploma",
+      "certificate": "Certifikat",
+      "license": "Licenca",
+      "permit": "Radna dozvola",
+      "insurance": "Osiguranje od odgovornosti",
+      "other": "Drugo"
+    },
+    "field": {
+      "kind": "Vrsta dokumenta",
+      "rubric": "Vlastita rubrika",
+      "title": "Naslov",
+      "issuer": "Izdavatelj",
+      "issuedOn": "Izdano dana",
+      "expiresOn": "Vrijedi do",
+      "linkUrl": "Stranica registra na kojoj se može provjeriti",
+      "file": "Sken ili fotografija"
+    },
+    "expiry": {
+      "valid": "vrijedi do {date}",
+      "soon": "ističe {date}",
+      "expired": "isteklo {date}"
+    },
+    "err": {
+      "kind_invalid": "Odaberite vrstu dokumenta.",
+      "rubric_required": "Imenujte vlastitu rubriku.",
+      "too_long": "Ovaj je redak predugačak.",
+      "bad_chars": "Uklonite nepodržane znakove.",
+      "link_invalid": "Adresa registra mora biti obična http ili https poveznica, a naslovi ne sadrže poveznice.",
+      "proof_required": "Priložite datoteku ili navedite adresu registra: dokument bez ijednog od toga ništa ne dokazuje.",
+      "date_invalid": "Provjerite datum.",
+      "dates_backwards": "Datum isteka ne može biti raniji od datuma izdavanja.",
+      "too_many": "Dosje je pun.",
+      "too_large": "Datoteka je veća od 8 MB.",
+      "bad_type": "Samo PDF, PNG, JPEG ili WebP.",
+      "file_locked": "Ovaj dokument već ima datoteku. Izbrišite dokument i priložite novi.",
+      "not_found": "Ovaj dokument više ne postoji.",
+      "unauth": "Prijavite se ponovno.",
+      "bad_form": "Obrazac nam nije stigao.",
+      "decision_invalid": "Odaberite što učiniti sa zahtjevom.",
+      "documents_required": "Odaberite barem jedan dokument za otvaranje.",
+      "unknown_document": "Jedan od dokumenata više ne postoji — osvježite stranicu.",
+      "failed": "Nije moguće spremiti. Pokušajte ponovno."
+    },
+    "requestsHeading": "Zahtjevi tvrtki",
+    "requests": {
+      "none": "Nijedna tvrtka još nije zatražila vaš dosje.",
+      "asked": "Zatraženo od {who} dana {date}",
+      "pick": "Koje dokumente otvoriti",
+      "openAll": "Otvoriti cijeli dosje",
+      "openSelected": "Otvoriti odabrane dokumente",
+      "openPicked": "Otvoriti označene dokumente",
+      "deny": "Odbiti",
+      "block": "Odbiti i više ne pitati",
+      "widenAll": "Otvoriti cijeli dosje umjesto toga",
+      "changePicked": "Promijeniti koji su dokumenti otvoreni"
+    },
+    "access": {
+      "status": {
+        "REQUESTED": "Čeka vašu odluku",
+        "GRANTED": "Pristup otvoren",
+        "DENIED": "Odbijeno",
+        "REVOKED": "Pristup opozvan"
+      },
+      "scope": {
+        "ALL": "Cijeli dosje, uključujući dokumente koje dodate kasnije",
+        "SELECTED": "Samo odabrane dokumente"
+      },
+      "openDocs": "Otvoreni dokumenti: {count}",
+      "revoke": "Opozvati pristup",
+      "revokeConfirm": "Dodirnite ponovno za opoziv",
+      "blocked": "ova tvrtka ne može ponovno tražiti",
+      "unblock": "Dopustiti ovoj tvrtki da ponovno traži"
+    },
+    "log": {
+      "heading": "Tko je pregledao i kada",
+      "none": "Nitko još nije pregledao vaš dosje.",
+      "opened": "otvorio dosje",
+      "doc": "otvoreno: {doc}",
+      "times": "puta: {count}",
+      "note": "Ponavljeni pregledi unutar jednog sata zbrajaju se u jedan redak."
+    },
+    "request": {
+      "button": "Zatražiti pristup dosjeu",
+      "pickCompany": "U ime koje tvrtke",
+      "noteLabel": "Poruka za stručnjaka (neobavezno)",
+      "send": "Poslati zahtjev",
+      "sent": "Zahtjev je poslan. Stručnjak odlučuje što otvoriti.",
+      "waiting": "Već ste zatražili — čeka se stručnjak.",
+      "openDossier": "Otvoriti dosje",
+      "hint": "Stručnjak vidi tko je zatražio i može otvoriti cijeli dosje, odabrane dokumente ili odbiti.",
+      "err": {
+        "no_right": "Potrebno je pravo zapošljavanja u ovoj tvrtki.",
+        "company_not_live": "Može zatražiti samo uvrštena tvrtka koja nije suspendirana.",
+        "blocked": "Ovaj je stručnjak zatražio da ga se više ne kontaktira.",
+        "already_open": "Ovaj je dosje već otvoren za vas.",
+        "already_asked": "Već ste zatražili — čeka se stručnjak.",
+        "no_dossier": "Ovaj stručnjak još nema dokumenata u dosjeu.",
+        "self": "Ovo je vaš vlastiti dosje.",
+        "daily_limit": "Današnji su zahtjevi iskorišteni — sljedeći su sutra.",
+        "unauth": "Prijavite se ponovno.",
+        "not_found": "Ovaj stručnjak više nije dostupan."
+      }
+    },
+    "company": {
+      "title": "Dosjei stručnjaka",
+      "subtitle": "Što su vam stručnjaci otvorili: diplome, certifikati i dozvole.",
+      "none": "Još niste zatražili dosje ni od jednog stručnjaka.",
+      "findPro": "Pronaći stručnjaka",
+      "blocked": "ne može se ponovno zatražiti",
+      "openCard": "Otvoriti javnu karticu",
+      "emptyDossier": "Pristup je otvoren, ali u njemu nema dokumenata.",
+      "note": "Članstvo u timu ne daje pristup dosjeu: stručnjak odlučuje svaki put.",
+      "viewNote": "Stručnjak vidi tko je iz vaše tvrtke gledao i kada.",
+      "status": {
+        "REQUESTED": "Čeka se odluka specijalista",
+        "GRANTED": "Otvoreno za vas",
+        "DENIED": "Specijalist je odbio",
+        "REVOKED": "Specijalist je opozvao pristup"
+      }
     }
   }
 }

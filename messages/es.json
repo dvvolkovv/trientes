@@ -1876,7 +1876,8 @@
       "crm": "Clientes",
       "automation": "Automatización",
       "payments": "Aceptar pagos",
-      "crypto": "Libro mayor cripto"
+      "crypto": "Libro mayor cripto",
+      "dossiers": "Expedientes de especialistas"
     },
     "tileUnit": {
       "points": "{count} en el mapa",
@@ -1896,7 +1897,8 @@
       "crm": "compradores: {count}",
       "automation": "reglas: {count}",
       "payments": "enlace de pago",
-      "crypto": "monedas en el libro"
+      "crypto": "monedas en el libro",
+      "dossiers": "Abiertos para ti: {count}"
     },
     "tileEmpty": "nada todavía",
     "tileBadge": {
@@ -2350,7 +2352,8 @@
         "receipts": "Recibos de tus compras",
         "specialist": "Ofrece tus habilidades a los vecinos",
         "findPro": "Profesionales en el mapa",
-        "orders": "Llamadas, cotizaciones, actas y puntuaciones"
+        "orders": "Llamadas, cotizaciones, actas y puntuaciones",
+        "dossier": "Diplomas y permisos que abres a los empleadores"
       }
     },
     "appearance": {
@@ -3883,6 +3886,18 @@
     "serviceOrder": {
       "subject": "Orden #{number}: {what}",
       "body": "Algo cambió en tu orden de servicio: {what}."
+    },
+    "dossierRequest": {
+      "text": "{company} solicita acceso a tu expediente en Trientes. Abre tu panel para permitir todos los documentos, solo algunos, o rechazar.",
+      "subject": "Solicitud de acceso al expediente de parte de {company}"
+    },
+    "dossierGranted": {
+      "text": "Un especialista abrió su expediente para ti en Trientes. Abre el panel de tu empresa para leerlo.",
+      "subject": "Acceso al expediente concedido"
+    },
+    "dossierDenied": {
+      "text": "Un especialista rechazó tu solicitud de acceso al expediente en Trientes.",
+      "subject": "Acceso al expediente rechazado"
     }
   },
   "captcha": {
@@ -4650,7 +4665,8 @@
       "MEMBER_INVITE_DECLINED": "Invitación rechazada",
       "MEMBER_LEFT": "Miembro del equipo abandonó el equipo",
       "MEMBER_ACTS_FOR_COMPANY_ON": "Puede tomar pedidos en nombre de la empresa",
-      "MEMBER_ACTS_FOR_COMPANY_OFF": "Ya no toma pedidos en nombre de la empresa"
+      "MEMBER_ACTS_FOR_COMPANY_OFF": "Ya no toma pedidos en nombre de la empresa",
+      "DOSSIER_REQUESTED": "Acceso al expediente solicitado"
     }
   },
   "cabinetTasks": {
@@ -6600,6 +6616,143 @@
       "forbidden": "Este paso no es tuyo.",
       "gone": "El archivo ya no está.",
       "upload_failed": "La carga falló. Inténtalo de nuevo."
+    }
+  },
+  "dossier": {
+    "title": "Expediente y acceso",
+    "intro": "Diplomas, certificados y permisos. Nadie los ve hasta que tú mismo concedas acceso a una empresa.",
+    "privacyNote": "No verificamos estos documentos: la plataforma muestra lo que adjuntaste. Una empresa confirma a un especialista con su propia marca en tu tarjeta.",
+    "docsHeading": "Tus documentos",
+    "none": "Aún no hay documentos.",
+    "add": "Añadir documento",
+    "full": "El expediente admite hasta {max} documentos.",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "confirmDelete": "Toca de nuevo para eliminar",
+    "openFile": "Abrir archivo",
+    "checkLink": "Verificar en el registro",
+    "fileHint": "PDF, PNG, JPEG o WebP, hasta 8 MB. El archivo es privado y no se sustituye al editar: para cambiarlo, elimina el documento y adjunta uno nuevo.",
+    "kind": {
+      "diploma": "Diploma",
+      "certificate": "Certificado",
+      "license": "Licencia",
+      "permit": "Permiso de trabajo",
+      "insurance": "Seguro de responsabilidad civil",
+      "other": "Otro"
+    },
+    "field": {
+      "kind": "Tipo de documento",
+      "rubric": "Tu propia categoría",
+      "title": "Título",
+      "issuer": "Emitido por",
+      "issuedOn": "Emitido el",
+      "expiresOn": "Válido hasta",
+      "linkUrl": "Página del registro donde puede verificarse",
+      "file": "Escaneo o foto"
+    },
+    "expiry": {
+      "valid": "válido hasta {date}",
+      "soon": "expira {date}",
+      "expired": "vencido {date}"
+    },
+    "err": {
+      "kind_invalid": "Elige el tipo de documento.",
+      "rubric_required": "Indica tu propia categoría.",
+      "too_long": "Esta línea es demasiado larga.",
+      "bad_chars": "Elimina los caracteres no admitidos.",
+      "link_invalid": "La dirección del registro debe ser un enlace http o https simple, y los títulos no llevan enlaces.",
+      "proof_required": "Adjunta un archivo o indica una dirección del registro: un documento sin ninguno de los dos no prueba nada.",
+      "date_invalid": "Revisa la fecha.",
+      "dates_backwards": "La fecha de vencimiento no puede ser anterior a la fecha de emisión.",
+      "too_many": "El expediente está lleno.",
+      "too_large": "El archivo supera los 8 MB.",
+      "bad_type": "Solo PDF, PNG, JPEG o WebP.",
+      "file_locked": "Este documento ya tiene un archivo. Elimina el documento y adjunta uno nuevo.",
+      "not_found": "Este documento ya no existe.",
+      "unauth": "Inicia sesión de nuevo.",
+      "bad_form": "El formulario no nos llegó.",
+      "decision_invalid": "Elige qué hacer con la solicitud.",
+      "documents_required": "Elige al menos un documento para abrir.",
+      "unknown_document": "Uno de los documentos ya no existe — recarga la página.",
+      "failed": "No se pudo guardar. Inténtalo de nuevo."
+    },
+    "requestsHeading": "Solicitudes de empresas",
+    "requests": {
+      "none": "Ninguna empresa ha solicitado tu expediente aún.",
+      "asked": "Solicitado por {who} el {date}",
+      "pick": "Qué documentos abrir",
+      "openAll": "Abrir todo el expediente",
+      "openSelected": "Abrir documentos seleccionados",
+      "openPicked": "Abrir los documentos elegidos",
+      "deny": "Rechazar",
+      "block": "Rechazar y no volver a preguntar",
+      "widenAll": "Abrir todo el expediente en su lugar",
+      "changePicked": "Cambiar qué documentos están abiertos"
+    },
+    "access": {
+      "status": {
+        "REQUESTED": "Esperando tu decisión",
+        "GRANTED": "Acceso abierto",
+        "DENIED": "Rechazado",
+        "REVOKED": "Acceso revocado"
+      },
+      "scope": {
+        "ALL": "Expediente completo, incluidos los documentos que agregues después",
+        "SELECTED": "Solo documentos seleccionados"
+      },
+      "openDocs": "Documentos abiertos: {count}",
+      "revoke": "Revocar acceso",
+      "revokeConfirm": "Toca de nuevo para revocar",
+      "blocked": "esta empresa no puede volver a preguntar",
+      "unblock": "Permitir que esta empresa vuelva a preguntar"
+    },
+    "log": {
+      "heading": "Quién consultó y cuándo",
+      "none": "Nadie ha consultado tu expediente aún.",
+      "opened": "abrió el expediente",
+      "doc": "abrió: {doc}",
+      "times": "veces: {count}",
+      "note": "Las repeticiones dentro de una hora se cuentan en una sola línea."
+    },
+    "request": {
+      "button": "Solicitar acceso al dossier",
+      "pickCompany": "En nombre de qué empresa",
+      "noteLabel": "Un mensaje para el especialista (opcional)",
+      "send": "Enviar la solicitud",
+      "sent": "La solicitud se ha enviado. El especialista decide qué abrir.",
+      "waiting": "Ya has solicitado — a la espera del especialista",
+      "openDossier": "Abrir el dossier",
+      "hint": "El especialista ve quién lo pidió y puede abrir todo el dossier, documentos seleccionados o rechazar.",
+      "err": {
+        "no_right": "Necesitas el permiso de contratación en esta empresa.",
+        "company_not_live": "Solo puede solicitarlo una empresa listada que no esté suspendida.",
+        "blocked": "Este especialista pidió no ser contactado de nuevo.",
+        "already_open": "Este dossier ya está abierto para ti.",
+        "already_asked": "Ya has solicitado — a la espera del especialista.",
+        "no_dossier": "Este especialista aún no tiene documentos en el dossier.",
+        "self": "Este es tu propio dossier.",
+        "daily_limit": "Las solicitudes de hoy se han agotado — las próximas serán mañana.",
+        "unauth": "Vuelve a iniciar sesión.",
+        "not_found": "Este especialista ya no está."
+      }
+    },
+    "company": {
+      "title": "Dossiers de especialistas",
+      "subtitle": "Lo que los especialistas te han abierto: diplomas, certificados y permisos.",
+      "none": "Aún no has pedido el dossier de ningún especialista.",
+      "findPro": "Buscar un especialista",
+      "blocked": "no se puede volver a pedir",
+      "openCard": "Abrir la ficha pública",
+      "emptyDossier": "El acceso está abierto, pero no hay documentos en él.",
+      "note": "Pertenecer al equipo no da acceso al dossier: el especialista decide cada vez.",
+      "viewNote": "El especialista ve quién de tu empresa consultó y cuándo.",
+      "status": {
+        "REQUESTED": "En espera de la decisión del especialista",
+        "GRANTED": "Disponible para ti",
+        "DENIED": "El especialista rechazó",
+        "REVOKED": "El especialista revocó el acceso"
+      }
     }
   }
 }

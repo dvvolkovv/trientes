@@ -133,6 +133,11 @@ model User {
   specialistMessages      SpecialistMessage[]      @relation("SpecialistMessageAuthor")
   serviceOrdersTaken      ServiceOrder[]           @relation("ServiceOrderPro")
   serviceOrdersPlaced     ServiceOrder[]           @relation("ServiceOrderCustomer")
+  /// Закрытое досье и доступы к нему (слайс DF).
+  specialistDocuments     SpecialistDocument[]     @relation("SpecialistDocumentOwner")
+  dossierAccessesOwned    DossierAccess[]          @relation("DossierAccessSpecialist")
+  dossierAccessesAsked    DossierAccess[]          @relation("DossierAccessRequester")
+  dossierViews            DossierView[]            @relation("DossierViewViewer")
   casesApplied            ComplianceCase[]         @relation("CaseApplicant")
   casesAssigned           ComplianceCase[]         @relation("CaseAssignee")
   caseEvents              CaseEvent[]              @relation("CaseEventActor")
@@ -1021,6 +1026,7 @@ model Company {
   ownerUserId        String
   owner              User                  @relation(fields: [ownerUserId], references: [id], onDelete: Cascade)
   members            CompanyMember[]
+  dossierAccesses    DossierAccess[]       @relation("DossierAccessCompany")
   invites            CompanyInvite[]
   memberInvites      CompanyMemberInvite[]
   serviceOrders      ServiceOrder[]
@@ -4116,10 +4122,10 @@ model ServiceOrder {
 
   /// Оценка качества 0…100 (ТЗ: рабочий диапазон 80–100). Ставится один раз:
   /// она уже пошла в рейтинг и в спор.
-  score      Int?
-  reviewText String?  @db.Text
+  score       Int?
+  reviewText  String?   @db.Text
   reviewMedia Json?
-  ratedAt    DateTime?
+  ratedAt     DateTime?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -4146,9 +4152,9 @@ model ServiceOrderQuote {
   currency String
   /// Строки сметы снимком: `[{name, qty, unit, price, sum}]`. Итог считает
   /// сервер, а не браузер.
-  lines Json
-  total Decimal @db.Decimal(14, 2)
-  note  String? @db.Text
+  lines    Json
+  total    Decimal @db.Decimal(14, 2)
+  note     String? @db.Text
 
   issuedAt      DateTime  @default(now())
   signedAt      DateTime?
@@ -4157,4 +4163,138 @@ model ServiceOrderQuote {
 
   @@unique([orderId, version])
   @@index([orderId, issuedAt])
+}
+
+/// Вид доступа к досье (слайс DF, ТЗ § «Закрытое досье и уровни доверия»).
+enum DossierAccessStatus {
+  REQUESTED
+  GRANTED
+  DENIED
+  REVOKED
+}
+
+/// Полностью или выбранные бумаги. `SELECTED` — закреплённый список: документ,
+/// добавленный позже, в частичный доступ **не попадает**, иначе «частично» тихо
+/// расширялось бы без ведома человека.
+enum DossierScope {
+  ALL
+  SELECTED
+}
+
+/// Бумага закрытого досье: диплом, сертификат, допуск, страховка (слайс DF).
+///
+/// Принадлежит человеку, а не предприятию: уход из компании её не трогает
+/// (правило ТЗ «профиль, рейтинг и история работ остаются у человека»). Файл
+/// приватный — корень `SPECIALIST_DOSSIER_ROOT`, отдаёт маршрут с проверкой
+/// живого доступа; публичный `/uploads/` отдаётся nginx без проверки, а здесь
+/// лежат дипломы и допуски (та же причина, что у вложений AO и накладных BI).
+model SpecialistDocument {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation("SpecialistDocumentOwner", fields: [userId], references: [id], onDelete: Cascade)
+
+  /// Вид из реестра `src/lib/specialists/dossier.ts`.
+  kind       String
+  /// Своя рубрика словами при `kind = "other"` — приём `kindCustom` в BV.
+  kindCustom String?
+  title      String?
+
+  /// Наш файл: имя придумываем мы (24 hex + расширение) — это и единственная
+  /// защита пути склейки. Пусто законно: у допуска бывает только адрес реестра.
+  fileName String?
+  filename String?
+  size     Int?
+  mime     String?
+
+  /// Где бумагу можно **проверить**: страница реестра лицензиара. Наш файл
+  /// подтверждает только то, что человек его загрузил, — разные обещания,
+  /// поэтому разные поля (решение BV).
+  linkUrl String?
+
+  issuer    String?
+  issuedOn  DateTime?
+  /// Истёкший срок не скрываем, а подписываем: скрытая бумага читалась бы как
+  /// «её нет», а это факт, который наниматель обязан видеть.
+  expiresOn DateTime?
+
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  grants DossierAccessDocument[]
+  views  DossierView[]
+
+  @@index([userId, sortOrder])
+}
+
+/// Доступ предприятия к досье человека. Одна строка на пару: второй запрос к тому
+/// же человеку — это тот же разговор, а не второй (приём @@unique у дела AN).
+model DossierAccess {
+  id String @id @default(cuid())
+
+  companyId String
+  company   Company @relation("DossierAccessCompany", fields: [companyId], references: [id], onDelete: Cascade)
+
+  specialistUserId String
+  specialist       User   @relation("DossierAccessSpecialist", fields: [specialistUserId], references: [id], onDelete: Cascade)
+
+  status DossierAccessStatus @default(REQUESTED)
+  scope  DossierScope        @default(ALL)
+
+  /// Кто из предприятия просил. SetNull: удаление человека не держит строку
+  /// (урок AU про RESTRICT у `AdminAuditLog.actorId`).
+  requestedById String?
+  requestedBy   User?   @relation("DossierAccessRequester", fields: [requestedById], references: [id], onDelete: SetNull)
+  note          String?
+
+  /// «Отказать и больше не спрашивать»: дверь этому предприятию закрыта, и
+  /// повторный запрос не заводится вовсе. Это и есть та защита, ради которой ТЗ
+  /// ставило «друзей» первым шагом.
+  blocked Boolean @default(false)
+
+  requestedAt DateTime  @default(now())
+  decidedAt   DateTime?
+  revokedAt   DateTime?
+
+  documents DossierAccessDocument[]
+  views     DossierView[]
+
+  @@unique([companyId, specialistUserId])
+  @@index([specialistUserId, status])
+  @@index([companyId, status])
+}
+
+/// Что именно открыто при частичном доступе.
+model DossierAccessDocument {
+  id         String             @id @default(cuid())
+  accessId   String
+  access     DossierAccess      @relation(fields: [accessId], references: [id], onDelete: Cascade)
+  documentId String
+  document   SpecialistDocument @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@unique([accessId, documentId])
+}
+
+/// «Кто и когда смотрел досье» — прямое требование ТЗ, журнал в кабинете человека.
+///
+/// Огрубляется до часа: повтор того же документа тем же человеком обновляет
+/// строку и счётчик, а не плодит их (приём биения дела AN и `lastUsedAt` в CL) —
+/// иначе пролистанный pdf дал бы двадцать строк «смотрел». Строка без документа
+/// значит «заходил, но файлы не открывал»: это отдельный факт.
+model DossierView {
+  id       String        @id @default(cuid())
+  accessId String
+  access   DossierAccess @relation(fields: [accessId], references: [id], onDelete: Cascade)
+
+  viewerUserId String?
+  viewer       User?   @relation("DossierViewViewer", fields: [viewerUserId], references: [id], onDelete: SetNull)
+
+  documentId String?
+  document   SpecialistDocument? @relation(fields: [documentId], references: [id], onDelete: SetNull)
+
+  firstAt DateTime @default(now())
+  lastAt  DateTime @default(now())
+  count   Int      @default(1)
+
+  @@index([accessId, lastAt])
 }

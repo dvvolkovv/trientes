@@ -1876,7 +1876,8 @@
       "crm": "Customers",
       "automation": "Automation",
       "payments": "Accept payments",
-      "crypto": "Crypto ledger"
+      "crypto": "Crypto ledger",
+      "dossiers": "Specialist dossiers"
     },
     "tileUnit": {
       "points": "{count} on the map",
@@ -1896,7 +1897,8 @@
       "crm": "buyers: {count}",
       "automation": "rules: {count}",
       "payments": "payment link",
-      "crypto": "coins in the book"
+      "crypto": "coins in the book",
+      "dossiers": "Open to you: {count}"
     },
     "tileEmpty": "nothing yet",
     "tileBadge": {
@@ -2350,7 +2352,8 @@
         "receipts": "Receipts from your purchases",
         "specialist": "Offer your skills to neighbours",
         "findPro": "Masters on the map",
-        "orders": "Calls, quotes, acts and scores"
+        "orders": "Calls, quotes, acts and scores",
+        "dossier": "Diplomas and permits you open to employers"
       }
     },
     "appearance": {
@@ -3883,6 +3886,18 @@
     "serviceOrder": {
       "subject": "Order #{number}: {what}",
       "body": "Something moved in your service order: {what}."
+    },
+    "dossierRequest": {
+      "text": "{company} asks for access to your dossier on Trientes. Open your cabinet to allow all documents, selected ones, or refuse.",
+      "subject": "Dossier access request from {company}"
+    },
+    "dossierGranted": {
+      "text": "A specialist opened their dossier to you on Trientes. Open your company cabinet to read it.",
+      "subject": "Dossier access granted"
+    },
+    "dossierDenied": {
+      "text": "A specialist declined your dossier access request on Trientes.",
+      "subject": "Dossier access declined"
     }
   },
   "captcha": {
@@ -4650,7 +4665,8 @@
       "MEMBER_INVITE_DECLINED": "Invitation declined",
       "MEMBER_LEFT": "Teammate left the team",
       "MEMBER_ACTS_FOR_COMPANY_ON": "May take orders on behalf of the company",
-      "MEMBER_ACTS_FOR_COMPANY_OFF": "No longer takes orders on behalf of the company"
+      "MEMBER_ACTS_FOR_COMPANY_OFF": "No longer takes orders on behalf of the company",
+      "DOSSIER_REQUESTED": "Dossier access requested"
     }
   },
   "cabinetTasks": {
@@ -6600,6 +6616,143 @@
       "forbidden": "This step is not yours.",
       "gone": "The file is gone.",
       "upload_failed": "The upload failed. Try again."
+    }
+  },
+  "dossier": {
+    "title": "Dossier and access",
+    "intro": "Diplomas, certificates and permits. Nobody sees them until you open access to a company yourself.",
+    "privacyNote": "We do not verify these papers: the platform shows what you attached. A company confirms a specialist with its own mark on your card.",
+    "docsHeading": "Your papers",
+    "none": "No papers yet.",
+    "add": "Add a paper",
+    "full": "The dossier holds up to {max} papers.",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "confirmDelete": "Tap again to delete",
+    "openFile": "Open file",
+    "checkLink": "Verify in the register",
+    "fileHint": "PDF, PNG, JPEG or WebP, up to 8 MB. The file is private and is not replaced by editing: to change it, delete the paper and attach a new one.",
+    "kind": {
+      "diploma": "Diploma",
+      "certificate": "Certificate",
+      "license": "Licence",
+      "permit": "Work permit",
+      "insurance": "Liability insurance",
+      "other": "Other"
+    },
+    "field": {
+      "kind": "Kind of paper",
+      "rubric": "Your own rubric",
+      "title": "Title",
+      "issuer": "Issued by",
+      "issuedOn": "Issued on",
+      "expiresOn": "Valid until",
+      "linkUrl": "Register page where it can be verified",
+      "file": "Scan or photo"
+    },
+    "expiry": {
+      "valid": "valid until {date}",
+      "soon": "expires {date}",
+      "expired": "expired {date}"
+    },
+    "err": {
+      "kind_invalid": "Pick the kind of paper.",
+      "rubric_required": "Name your own rubric.",
+      "too_long": "This line is too long.",
+      "bad_chars": "Remove the unsupported characters.",
+      "link_invalid": "The register address must be a plain http or https link, and titles carry no links.",
+      "proof_required": "Attach a file or give a register address: a paper without either proves nothing.",
+      "date_invalid": "Check the date.",
+      "dates_backwards": "The expiry date cannot be earlier than the issue date.",
+      "too_many": "The dossier is full.",
+      "too_large": "The file is larger than 8 MB.",
+      "bad_type": "Only PDF, PNG, JPEG or WebP.",
+      "file_locked": "This paper already has a file. Delete the paper and attach a new one.",
+      "not_found": "This paper is gone.",
+      "unauth": "Sign in again.",
+      "bad_form": "The form did not reach us.",
+      "decision_invalid": "Pick what to do with the request.",
+      "documents_required": "Pick at least one paper to open.",
+      "unknown_document": "One of the papers is gone — reload the page.",
+      "failed": "Could not save. Try again."
+    },
+    "requestsHeading": "Company requests",
+    "requests": {
+      "none": "No company has asked for your dossier yet.",
+      "asked": "Asked by {who} on {date}",
+      "pick": "Which papers to open",
+      "openAll": "Open the whole dossier",
+      "openSelected": "Open selected papers",
+      "openPicked": "Open the picked papers",
+      "deny": "Refuse",
+      "block": "Refuse and never ask again",
+      "widenAll": "Open the whole dossier instead",
+      "changePicked": "Change which papers are open"
+    },
+    "access": {
+      "status": {
+        "REQUESTED": "Waiting for your decision",
+        "GRANTED": "Access open",
+        "DENIED": "Refused",
+        "REVOKED": "Access revoked"
+      },
+      "scope": {
+        "ALL": "Whole dossier, including papers you add later",
+        "SELECTED": "Selected papers only"
+      },
+      "openDocs": "Papers open: {count}",
+      "revoke": "Revoke access",
+      "revokeConfirm": "Tap again to revoke",
+      "blocked": "this company cannot ask again",
+      "unblock": "Let this company ask again"
+    },
+    "log": {
+      "heading": "Who looked and when",
+      "none": "Nobody has looked at your dossier yet.",
+      "opened": "opened the dossier",
+      "doc": "opened: {doc}",
+      "times": "times: {count}",
+      "note": "Repeat views within an hour are counted in one line."
+    },
+    "request": {
+      "button": "Request dossier access",
+      "pickCompany": "On behalf of which company",
+      "noteLabel": "A word to the specialist (optional)",
+      "send": "Send the request",
+      "sent": "The request is sent. The specialist decides what to open.",
+      "waiting": "You have already asked — waiting for the specialist.",
+      "openDossier": "Open the dossier",
+      "hint": "The specialist sees who asked and may open the whole dossier, selected papers, or refuse.",
+      "err": {
+        "no_right": "You need the hiring right in this company.",
+        "company_not_live": "Only a listed company that is not suspended may ask.",
+        "blocked": "This specialist asked not to be approached again.",
+        "already_open": "This dossier is already open to you.",
+        "already_asked": "You have already asked — waiting for the specialist.",
+        "no_dossier": "This specialist has no papers in the dossier yet.",
+        "self": "This is your own dossier.",
+        "daily_limit": "Today's requests are used up — the next ones are tomorrow.",
+        "unauth": "Sign in again.",
+        "not_found": "This specialist is gone."
+      }
+    },
+    "company": {
+      "title": "Specialist dossiers",
+      "subtitle": "What specialists opened to you: diplomas, certificates and permits.",
+      "none": "You have not asked any specialist for their dossier yet.",
+      "findPro": "Find a specialist",
+      "blocked": "cannot ask again",
+      "openCard": "Open the public card",
+      "emptyDossier": "Access is open, but there are no papers in it.",
+      "note": "Team membership gives no dossier access: the specialist decides every time.",
+      "viewNote": "The specialist sees who from your company looked and when.",
+      "status": {
+        "REQUESTED": "Waiting for the specialist's decision",
+        "GRANTED": "Open to you",
+        "DENIED": "The specialist refused",
+        "REVOKED": "The specialist revoked access"
+      }
     }
   }
 }

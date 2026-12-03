@@ -13,6 +13,8 @@ import { SpecialistWriteButton } from "@/components/specialist/write-button";
 import { CallSpecialistButton } from "@/components/orders/call-button";
 import { activeOrderIdForPair } from "@/lib/orders/stats";
 import { DutyPill } from "@/components/specialist/duty-pill";
+import { DossierRequestButton, type HiringCompany } from "@/components/specialist/dossier-request-button";
+import { readHiringCompanies } from "@/lib/specialists/dossier-read";
 
 export const dynamic = "force-dynamic";
 
@@ -75,6 +77,12 @@ export default async function SpecialistCardPage({
     outsider ? activeOrderIdForPair(card.userId, viewerId!) : Promise.resolve(null),
   ]);
 
+  // Досье (слайс DF): кнопку видит **только** носитель права `hiring` в
+  // залистованном предприятии. Уровень 1 о досье не говорит ничего — ни числа
+  // бумаг, ни их видов, и постороннему тут нет даже намёка.
+  const hiring = outsider
+    ? await readHiringCompanies(viewerId!, card.userId)
+    : { visible: false, blocked: false, companies: [] };
   const week = activeSlots(card.availability);
   const mapHref = card.zoneLat !== null ? `/${locale}/crypto-map?pro=${card.username}` : null;
   const initials = (card.displayName || card.username).trim().slice(0, 1).toUpperCase();
@@ -163,6 +171,14 @@ export default async function SpecialistCardPage({
               threadId={thread?.id ?? null}
             />
           )}
+          {hiring.visible ? (
+            <DossierRequestButton
+              locale={locale}
+              username={card.username}
+              companies={hiring.companies}
+              blockedReason={hiring.blocked ? t("dossier.request.err.daily_limit") : null}
+            />
+          ) : null}
           {mapHref && (
             <Link href={mapHref} className={CARD_ACTION}>
               <CardIcon name="pin" />

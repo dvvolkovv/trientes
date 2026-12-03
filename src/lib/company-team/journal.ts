@@ -132,7 +132,11 @@ export type CompanyAction =
   | "CRYPTO_ADDRESS_ARCHIVED"
   | "CRYPTO_OP_RECORDED"
   | "CRYPTO_OP_DELETED"
-  | "CRYPTO_EXPORTED";
+  | "CRYPTO_EXPORTED"
+  // Слайс DF: запрос доступа к закрытому досье специалиста. Просмотры сюда не
+  // пишутся — у предприятия журнал про «кто что изменил», а «кто смотрел» по ТЗ
+  // принадлежит специалисту и лежит у него.
+  | "DOSSIER_REQUESTED";
 
 export async function logCompanyAction(input: {
   companyId: string;

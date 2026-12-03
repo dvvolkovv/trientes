@@ -1876,7 +1876,8 @@
       "crm": "Clientes",
       "automation": "Automação",
       "payments": "Aceitar pagamentos",
-      "crypto": "Livro-razão cripto"
+      "crypto": "Livro-razão cripto",
+      "dossiers": "Dossiês de especialistas"
     },
     "tileUnit": {
       "points": "{count} no mapa",
@@ -1896,7 +1897,8 @@
       "crm": "compradores: {count}",
       "automation": "regras: {count}",
       "payments": "link de pagamento",
-      "crypto": "moedas no livro-razão"
+      "crypto": "moedas no livro-razão",
+      "dossiers": "Disponíveis para você: {count}"
     },
     "tileEmpty": "ainda nada",
     "tileBadge": {
@@ -2350,7 +2352,8 @@
         "receipts": "Recibos de suas compras",
         "specialist": "Ofereça suas habilidades aos vizinhos",
         "findPro": "Profissionais no mapa",
-        "orders": "Chamadas, cotações, atos e pontuações"
+        "orders": "Chamadas, cotações, atos e pontuações",
+        "dossier": "Diplomas e licenças que você abre para empregadores"
       }
     },
     "appearance": {
@@ -3883,6 +3886,18 @@
     "serviceOrder": {
       "subject": "Pedido #{number}: {what}",
       "body": "Algo mudou no seu pedido de serviço: {what}."
+    },
+    "dossierRequest": {
+      "text": "{company} solicita acesso ao seu dossiê no Trientes. Abra seu gabinete para autorizar todos os documentos, apenas alguns, ou recusar.",
+      "subject": "Solicitação de acesso ao dossiê de {company}"
+    },
+    "dossierGranted": {
+      "text": "Um especialista disponibilizou o próprio dossiê para você no Trientes. Abra o gabinete da sua empresa para lê-lo.",
+      "subject": "Acesso ao dossiê concedido"
+    },
+    "dossierDenied": {
+      "text": "Um especialista recusou sua solicitação de acesso ao dossiê no Trientes.",
+      "subject": "Acesso ao dossiê recusado"
     }
   },
   "captcha": {
@@ -4650,7 +4665,8 @@
       "MEMBER_INVITE_DECLINED": "Convite recusado",
       "MEMBER_LEFT": "Colega saiu da equipe",
       "MEMBER_ACTS_FOR_COMPANY_ON": "Pode aceitar pedidos em nome da empresa",
-      "MEMBER_ACTS_FOR_COMPANY_OFF": "Não aceita mais pedidos em nome da empresa"
+      "MEMBER_ACTS_FOR_COMPANY_OFF": "Não aceita mais pedidos em nome da empresa",
+      "DOSSIER_REQUESTED": "Acesso ao dossiê solicitado"
     }
   },
   "cabinetTasks": {
@@ -6600,6 +6616,143 @@
       "forbidden": "Esta etapa não é sua.",
       "gone": "O arquivo não existe mais.",
       "upload_failed": "O upload falhou. Tente novamente."
+    }
+  },
+  "dossier": {
+    "title": "Dossiê e acesso",
+    "intro": "Diplomas, certificados e licenças. Ninguém os vê até você mesmo conceder acesso a uma empresa.",
+    "privacyNote": "Não verificamos esses documentos: a plataforma mostra o que você anexou. Uma empresa confirma um especialista com seu próprio selo no seu cartão.",
+    "docsHeading": "Seus documentos",
+    "none": "Ainda não há documentos.",
+    "add": "Adicionar documento",
+    "full": "O dossiê comporta até {max} documentos.",
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "delete": "Excluir",
+    "confirmDelete": "Toque de novo para excluir",
+    "openFile": "Abrir arquivo",
+    "checkLink": "Verificar no registro",
+    "fileHint": "PDF, PNG, JPEG ou WebP, até 8 MB. O arquivo é privado e não é substituído ao editar: para alterá-lo, exclua o documento e anexe um novo.",
+    "kind": {
+      "diploma": "Diploma",
+      "certificate": "Certificado",
+      "license": "Licença",
+      "permit": "Permissão de trabalho",
+      "insurance": "Seguro de responsabilidade civil",
+      "other": "Outro"
+    },
+    "field": {
+      "kind": "Tipo de documento",
+      "rubric": "Sua própria categoria",
+      "title": "Título",
+      "issuer": "Emitido por",
+      "issuedOn": "Emitido em",
+      "expiresOn": "Válido até",
+      "linkUrl": "Página do registro onde pode ser verificado",
+      "file": "Digitalização ou foto"
+    },
+    "expiry": {
+      "valid": "válido até {date}",
+      "soon": "expira em {date}",
+      "expired": "vencido {date}"
+    },
+    "err": {
+      "kind_invalid": "Escolha o tipo de documento.",
+      "rubric_required": "Dê um nome à sua própria categoria.",
+      "too_long": "Esta linha é muito longa.",
+      "bad_chars": "Remova os caracteres não suportados.",
+      "link_invalid": "O endereço do registro deve ser um link http ou https simples, e títulos não contêm links.",
+      "proof_required": "Anexe um arquivo ou informe um endereço de registro: um documento sem um ou outro não prova nada.",
+      "date_invalid": "Verifique a data.",
+      "dates_backwards": "A data de validade não pode ser anterior à data de emissão.",
+      "too_many": "O dossiê está cheio.",
+      "too_large": "O arquivo é maior que 8 MB.",
+      "bad_type": "Apenas PDF, PNG, JPEG ou WebP.",
+      "file_locked": "Este documento já tem um arquivo. Exclua o documento e anexe um novo.",
+      "not_found": "Este documento não existe mais.",
+      "unauth": "Faça login novamente.",
+      "bad_form": "O formulário não chegou até nós.",
+      "decision_invalid": "Escolha o que fazer com a solicitação.",
+      "documents_required": "Escolha pelo menos um documento para abrir.",
+      "unknown_document": "Um dos documentos sumiu — recarregue a página.",
+      "failed": "Não foi possível salvar. Tente novamente."
+    },
+    "requestsHeading": "Pedidos de empresas",
+    "requests": {
+      "none": "Nenhuma empresa solicitou seu dossiê ainda.",
+      "asked": "Solicitado por {who} em {date}",
+      "pick": "Quais documentos abrir",
+      "openAll": "Abrir o dossiê inteiro",
+      "openSelected": "Abrir documentos selecionados",
+      "openPicked": "Abrir os documentos escolhidos",
+      "deny": "Recusar",
+      "block": "Recusar e não pedir novamente",
+      "widenAll": "Abrir o dossiê inteiro em vez disso",
+      "changePicked": "Alterar quais documentos estão abertos"
+    },
+    "access": {
+      "status": {
+        "REQUESTED": "Aguardando sua decisão",
+        "GRANTED": "Acesso aberto",
+        "DENIED": "Recusado",
+        "REVOKED": "Acesso revogado"
+      },
+      "scope": {
+        "ALL": "Dossiê inteiro, incluindo documentos que você adicionar depois",
+        "SELECTED": "Apenas documentos selecionados"
+      },
+      "openDocs": "Documentos abertos: {count}",
+      "revoke": "Revogar acesso",
+      "revokeConfirm": "Toque novamente para revogar",
+      "blocked": "esta empresa não pode pedir novamente",
+      "unblock": "Permitir que esta empresa peça novamente"
+    },
+    "log": {
+      "heading": "Quem viu e quando",
+      "none": "Ninguém viu seu dossiê ainda.",
+      "opened": "abriu o dossiê",
+      "doc": "abriu: {doc}",
+      "times": "vezes: {count}",
+      "note": "Visualizações repetidas dentro de uma hora são contadas em uma linha."
+    },
+    "request": {
+      "button": "Solicitar acesso ao dossiê",
+      "pickCompany": "Em nome de qual empresa",
+      "noteLabel": "Um recado para o especialista (opcional)",
+      "send": "Enviar a solicitação",
+      "sent": "A solicitação foi enviada. O especialista decide o que abrir.",
+      "waiting": "Você já solicitou — aguardando o especialista.",
+      "openDossier": "Abrir o dossiê",
+      "hint": "O especialista vê quem pediu e pode abrir o dossiê inteiro, documentos selecionados ou recusar.",
+      "err": {
+        "no_right": "Você precisa da permissão de contratação nesta empresa.",
+        "company_not_live": "Apenas uma empresa listada que não esteja suspensa pode pedir.",
+        "blocked": "Este especialista pediu para não ser contatado novamente.",
+        "already_open": "Este dossiê já está aberto para você.",
+        "already_asked": "Você já pediu — aguardando o especialista.",
+        "no_dossier": "Este especialista ainda não tem documentos no dossiê.",
+        "self": "Este é o seu próprio dossiê.",
+        "daily_limit": "As solicitações de hoje se esgotaram — as próximas são amanhã.",
+        "unauth": "Faça login novamente.",
+        "not_found": "Este especialista não está mais disponível."
+      }
+    },
+    "company": {
+      "title": "Dossiês de especialistas",
+      "subtitle": "O que os especialistas abriram para você: diplomas, certificados e autorizações.",
+      "none": "Você ainda não pediu o dossiê de nenhum especialista.",
+      "findPro": "Encontrar um especialista",
+      "blocked": "não é possível pedir novamente",
+      "openCard": "Abrir a ficha pública",
+      "emptyDossier": "O acesso está aberto, mas não há documentos nele.",
+      "note": "Ser membro da equipe não dá acesso ao dossiê: o especialista decide a cada vez.",
+      "viewNote": "O especialista vê quem da sua empresa consultou e quando.",
+      "status": {
+        "REQUESTED": "Aguardando a decisão do especialista",
+        "GRANTED": "Aberto para você",
+        "DENIED": "O especialista recusou",
+        "REVOKED": "O especialista revogou o acesso"
+      }
     }
   }
 }

@@ -1876,7 +1876,8 @@
       "crm": "Müşteriler",
       "automation": "Otomasyon",
       "payments": "Ödemeleri kabul et",
-      "crypto": "Kripto Defteri"
+      "crypto": "Kripto Defteri",
+      "dossiers": "Uzman dosyaları"
     },
     "tileUnit": {
       "points": "{count} haritada",
@@ -1896,7 +1897,8 @@
       "crm": "alıcılar: {count}",
       "automation": "kurallar: {count}",
       "payments": "ödeme bağlantısı",
-      "crypto": "defterdeki coinler"
+      "crypto": "defterdeki coinler",
+      "dossiers": "Size açık: {count}"
     },
     "tileEmpty": "henüz bir şey yok",
     "tileBadge": {
@@ -2350,7 +2352,8 @@
         "receipts": "Satın alımlarınızın makbuzları",
         "specialist": "Becerilerinizi komşularınıza sunun",
         "findPro": "Haritadaki profesyoneller",
-        "orders": "Aramalar, kotasyonlar, eylemler ve skorlar"
+        "orders": "Aramalar, kotasyonlar, eylemler ve skorlar",
+        "dossier": "İşverenlere açtığınız diplomalar ve izinler"
       }
     },
     "appearance": {
@@ -3883,6 +3886,18 @@
     "serviceOrder": {
       "subject": "Sipariş #{number}: {what}",
       "body": "Hizmet siparişinizde bir şey değişti: {what}."
+    },
+    "dossierRequest": {
+      "text": "{company}, Trientes'te dosyanıza erişim istiyor. Tüm belgelere, seçtiklerinize izin vermek ya da reddetmek için kabininizi açın.",
+      "subject": "{company}'den dosya erişim isteği"
+    },
+    "dossierGranted": {
+      "text": "Bir uzman, Trientes'te dosyasını size açtı. Okumak için şirket kabininizi açın.",
+      "subject": "Dosya erişimi verildi"
+    },
+    "dossierDenied": {
+      "text": "Bir uzman, Trientes'teki dosya erişim isteğinizi reddetti.",
+      "subject": "Dosya erişimi reddedildi"
     }
   },
   "captcha": {
@@ -4650,7 +4665,8 @@
       "MEMBER_INVITE_DECLINED": "Davet reddedildi",
       "MEMBER_LEFT": "Takım üyesi takımdan ayrıldı",
       "MEMBER_ACTS_FOR_COMPANY_ON": "Şirket adına sipariş alabilir",
-      "MEMBER_ACTS_FOR_COMPANY_OFF": "Artık şirket adına sipariş almıyor"
+      "MEMBER_ACTS_FOR_COMPANY_OFF": "Artık şirket adına sipariş almıyor",
+      "DOSSIER_REQUESTED": "Dosyaya erişim talep edildi"
     }
   },
   "cabinetTasks": {
@@ -6600,6 +6616,143 @@
       "forbidden": "Bu adım size ait değil.",
       "gone": "Dosya artık yok.",
       "upload_failed": "Yükleme başarısız oldu. Tekrar deneyin."
+    }
+  },
+  "dossier": {
+    "title": "Dosya ve erişim",
+    "intro": "Diplomalar, sertifikalar ve izinler. Bir şirkete erişimi kendiniz açmadıkça bunları kimse görmez.",
+    "privacyNote": "Bu belgeleri doğrulamıyoruz: platform, eklediklerinizi gösterir. Bir şirket, kartınızda kendi işaretiyle sizi onaylar.",
+    "docsHeading": "Belgeleriniz",
+    "none": "Henüz belge yok.",
+    "add": "Belge ekle",
+    "full": "Dosya en fazla {max} belge tutar.",
+    "save": "Kaydet",
+    "cancel": "İptal",
+    "delete": "Sil",
+    "confirmDelete": "Silmek için yeniden dokunun",
+    "openFile": "Dosyayı aç",
+    "checkLink": "Kayıtta doğrula",
+    "fileHint": "PDF, PNG, JPEG veya WebP, en fazla 8 MB. Dosya gizlidir ve düzenleme ile değiştirilemez: değiştirmek için belgeyi silip yenisini ekleyin.",
+    "kind": {
+      "diploma": "Diploma",
+      "certificate": "Sertifika",
+      "license": "Lisans",
+      "permit": "Çalışma izni",
+      "insurance": "Sorumluluk sigortası",
+      "other": "Diğer"
+    },
+    "field": {
+      "kind": "Belge türü",
+      "rubric": "Kendi başlığınız",
+      "title": "Başlık",
+      "issuer": "Veren",
+      "issuedOn": "Veriliş tarihi",
+      "expiresOn": "Geçerlilik bitişi",
+      "linkUrl": "Doğrulanabileceği kayıt sayfası",
+      "file": "Tarama veya fotoğraf"
+    },
+    "expiry": {
+      "valid": "{date} tarihine kadar geçerli",
+      "soon": "{date} tarihinde sona erer",
+      "expired": "süresi doldu {date}"
+    },
+    "err": {
+      "kind_invalid": "Belge türünü seçin.",
+      "rubric_required": "Kendi başlığınıza ad verin.",
+      "too_long": "Bu satır çok uzun.",
+      "bad_chars": "Desteklenmeyen karakterleri kaldırın.",
+      "link_invalid": "Kayıt adresi düz bir http veya https bağlantısı olmalıdır ve başlıklarda bağlantı olamaz.",
+      "proof_required": "Bir dosya ekleyin veya bir kayıt adresi verin: bunlardan biri olmadan bir belge hiçbir şey kanıtlamaz.",
+      "date_invalid": "Tarihi kontrol edin.",
+      "dates_backwards": "Bitiş tarihi, veriliş tarihinden önce olamaz.",
+      "too_many": "Dosya dolu.",
+      "too_large": "Dosya 8 MB'den büyük.",
+      "bad_type": "Yalnızca PDF, PNG, JPEG veya WebP.",
+      "file_locked": "Bu belgenin zaten bir dosyası var. Belgeyi silip yenisini ekleyin.",
+      "not_found": "Bu belge artık yok.",
+      "unauth": "Yeniden oturum açın.",
+      "bad_form": "Form bize ulaşmadı.",
+      "decision_invalid": "İstekle ne yapılacağını seçin.",
+      "documents_required": "Açmak için en az bir belge seçin.",
+      "unknown_document": "Belgelerden biri yok — sayfayı yeniden yükleyin.",
+      "failed": "Kaydedilemedi. Tekrar deneyin."
+    },
+    "requestsHeading": "Şirket talepleri",
+    "requests": {
+      "none": "Henüz hiçbir şirket dosyanızı talep etmedi.",
+      "asked": "{who} tarafından {date} tarihinde istendi",
+      "pick": "Hangi belgeler açılsın",
+      "openAll": "Dosyanın tamamını aç",
+      "openSelected": "Seçilen belgeleri aç",
+      "openPicked": "Seçilmiş belgeleri aç",
+      "deny": "Reddet",
+      "block": "Reddet ve bir daha sorma",
+      "widenAll": "Bunun yerine tüm dosyayı aç",
+      "changePicked": "Hangi belgelerin açık olduğunu değiştir"
+    },
+    "access": {
+      "status": {
+        "REQUESTED": "Kararınızı bekliyor",
+        "GRANTED": "Erişim açık",
+        "DENIED": "Reddedildi",
+        "REVOKED": "Erişim geri alındı"
+      },
+      "scope": {
+        "ALL": "Daha sonra ekleyeceğiniz belgeler dahil tüm dosya",
+        "SELECTED": "Yalnızca seçilen belgeler"
+      },
+      "openDocs": "Açık belgeler: {count}",
+      "revoke": "Erişimi geri al",
+      "revokeConfirm": "Geri almak için tekrar dokunun",
+      "blocked": "bu şirket tekrar isteyemez",
+      "unblock": "Bu şirketin tekrar istemesine izin ver"
+    },
+    "log": {
+      "heading": "Kim, ne zaman baktı",
+      "none": "Henüz kimse dosyanıza bakmadı.",
+      "opened": "dosyayı açtı",
+      "doc": "açtı: {doc}",
+      "times": "kez: {count}",
+      "note": "Bir saat içindeki tekrar görüntülemeler tek satırda sayılır."
+    },
+    "request": {
+      "button": "Dosyaya erişim iste",
+      "pickCompany": "Hangi şirket adına",
+      "noteLabel": "Uzman için bir not (isteğe bağlı)",
+      "send": "İsteği gönder",
+      "sent": "İstek gönderildi. Ne açılacağına uzman karar verir.",
+      "waiting": "Zaten istediniz — uzman bekleniyor.",
+      "openDossier": "Dosyayı aç",
+      "hint": "Uzman, kimin istediğini görür ve tüm dosyayı, seçilen belgeleri açabilir ya da reddedebilir.",
+      "err": {
+        "no_right": "Bu şirkette işe alım yetkisine ihtiyacınız var.",
+        "company_not_live": "Yalnızca askıya alınmamış, listelenmiş bir şirket istekte bulunabilir.",
+        "blocked": "Bu uzman bir daha kendisiyle iletişime geçilmemesini istedi.",
+        "already_open": "Bu dosya zaten size açık.",
+        "already_asked": "Zaten istediniz — uzman bekleniyor.",
+        "no_dossier": "Bu uzmanın dosyasında henüz belge yok.",
+        "self": "Bu sizin kendi dosyanız.",
+        "daily_limit": "Bugünkü istekler tükendi — yenileri yarın.",
+        "unauth": "Tekrar giriş yapın.",
+        "not_found": "Bu uzman artık yok."
+      }
+    },
+    "company": {
+      "title": "Uzman dosyaları",
+      "subtitle": "Uzmanların size açtıkları: diplomalar, sertifikalar ve izinler.",
+      "none": "Henüz hiçbir uzmandan dosyasını istemediniz.",
+      "findPro": "Uzman bulun",
+      "blocked": "tekrar isteyemezsiniz",
+      "openCard": "Herkese açık kartı aç",
+      "emptyDossier": "Erişim açık, ancak içinde evrak yok.",
+      "note": "Takım üyeliği dosyaya erişim vermez: her seferinde uzman karar verir.",
+      "viewNote": "Uzman, şirketinizden kimin ne zaman baktığını görür.",
+      "status": {
+        "REQUESTED": "Uzmanın kararını bekliyor",
+        "GRANTED": "Size açık",
+        "DENIED": "Uzman reddetti",
+        "REVOKED": "Uzman erişimi iptal etti"
+      }
     }
   }
 }

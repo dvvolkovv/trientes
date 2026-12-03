@@ -136,6 +136,20 @@ async function countTiles(
       })(),
     );
   }
+  if (want.has("dossiers")) {
+    jobs.push(
+      (async () => {
+        // Число — открытые нам досье, значок — ждущие решения специалиста: это
+        // две разные вещи, и «запросов 3» без «открыто 1» не говорит, есть ли
+        // что читать (приём плитки точек).
+        const [open, waiting] = await Promise.all([
+          prisma.dossierAccess.count({ where: { companyId, status: "GRANTED" } }),
+          prisma.dossierAccess.count({ where: { companyId, status: "REQUESTED" } }),
+        ]);
+        out.dossiers = { value: open, badge: waiting > 0 ? String(waiting) : null };
+      })(),
+    );
+  }
   if (want.has("crm")) {
     jobs.push(
       (async () => {

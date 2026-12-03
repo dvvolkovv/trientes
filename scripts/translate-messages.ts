@@ -68,6 +68,11 @@ const GLOSSARY: Record<string, string> = {
     // (болезнь BQ). Акт и смета — тоже слова самого ТЗ.
     "on-site findings → дефектовка; quote (service estimate) → смета",
     "handover act → акт сдачи-приёмки; service order → заказ; call (hire a specialist) → вызов",
+    // Слайс DF: закрытое досье. ТЗ владельца зовёт его досье, а бумаги —
+    // дипломами, сертификатами и допусками; «paper/document» в этом разделе это
+    // бумага или документ, но не «справка» и не «файл».
+    "dossier → досье; work permit → допуск; paper (dossier document) → документ",
+    "grant access → открыть доступ; revoke access → отозвать доступ; hiring → наём",
     // Слайс CM: «Receipts today» перевелось как «Чеки оформления заказа сегодня».
     "receipt (sales document) → чек (never «квитанция», never «оформление заказа»)",
     "pin (marker on the map) → метка (never «пин», never «булавка»)",

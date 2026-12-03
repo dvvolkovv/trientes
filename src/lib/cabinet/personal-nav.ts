@@ -92,6 +92,16 @@ export const CABINET_TILES: CabinetTileDef[] = [
     hintKey: "cabinet.hub.hint.orders",
     counter: "orders",
   },
+  // Закрытое досье (слайс DF, ТЗ § «уровни доверия», уровень 2). Своя плитка, а
+  // не часть профиля специалиста: там живёт то, что видят все, а здесь — то,
+  // чего не видит никто, пока человек сам не откроет.
+  {
+    key: "dossier",
+    path: "dossier",
+    icon: "🎓",
+    labelKey: "dossier.title",
+    hintKey: "cabinet.hub.hint.dossier",
+  },
   {
     key: "proChats",
     path: "pro-chats",
@@ -198,5 +208,6 @@ export const CABINET_HASH_ALIASES: Record<string, string> = {
   subscriptions: "subscriptions",
   interests: "interests",
   specialist: "specialist",
+  dossier: "dossier",
   mfa: "profile#security",
 };

@@ -1876,7 +1876,8 @@
       "crm": "Kunden",
       "automation": "Automatisierung",
       "payments": "Zahlungen akzeptieren",
-      "crypto": "Krypto-Ledger"
+      "crypto": "Krypto-Ledger",
+      "dossiers": "Spezialisten-Dossiers"
     },
     "tileUnit": {
       "points": "{count} auf der Karte",
@@ -1896,7 +1897,8 @@
       "crm": "Käufer: {count}",
       "automation": "Regeln: {count}",
       "payments": "Zahlungslink",
-      "crypto": "Coins im Ledger"
+      "crypto": "Coins im Ledger",
+      "dossiers": "Für Sie offen: {count}"
     },
     "tileEmpty": "noch nichts",
     "tileBadge": {
@@ -2350,7 +2352,8 @@
         "receipts": "Belege Ihrer Einkäufe",
         "specialist": "Biete deine Fähigkeiten den Nachbarn an",
         "findPro": "Profis auf der Karte",
-        "orders": "Anrufe, Angebote, Akten und Scorings"
+        "orders": "Anrufe, Angebote, Akten und Scorings",
+        "dossier": "Diplome und Genehmigungen, die Sie Arbeitgebern freigeben"
       }
     },
     "appearance": {
@@ -3883,6 +3886,18 @@
     "serviceOrder": {
       "subject": "Auftrag #{number}: {what}",
       "body": "In Ihrem Serviceauftrag hat sich etwas getan: {what}."
+    },
+    "dossierRequest": {
+      "text": "{company} bittet um Zugriff auf dein Dossier auf Trientes. Öffne deinen Bereich, um alle Dokumente freizugeben, nur ausgewählte zuzulassen oder abzulehnen.",
+      "subject": "Anfrage auf Dossierzugriff von {company}"
+    },
+    "dossierGranted": {
+      "text": "Ein Spezialist hat dir sein Dossier auf Trientes freigegeben. Öffne deinen Unternehmensbereich, um es zu lesen.",
+      "subject": "Dossierzugriff gewährt"
+    },
+    "dossierDenied": {
+      "text": "Ein Spezialist hat deine Anfrage auf Dossierzugriff auf Trientes abgelehnt.",
+      "subject": "Dossierzugriff abgelehnt"
     }
   },
   "captcha": {
@@ -4650,7 +4665,8 @@
       "MEMBER_INVITE_DECLINED": "Einladung abgelehnt",
       "MEMBER_LEFT": "Teammitglied hat das Team verlassen",
       "MEMBER_ACTS_FOR_COMPANY_ON": "Darf Bestellungen im Namen des Unternehmens annehmen",
-      "MEMBER_ACTS_FOR_COMPANY_OFF": "Nimmt keine Bestellungen mehr im Namen des Unternehmens an"
+      "MEMBER_ACTS_FOR_COMPANY_OFF": "Nimmt keine Bestellungen mehr im Namen des Unternehmens an",
+      "DOSSIER_REQUESTED": "Dossierzugriff angefordert"
     }
   },
   "cabinetTasks": {
@@ -6600,6 +6616,143 @@
       "forbidden": "Dieser Schritt ist nicht für Sie.",
       "gone": "Die Datei ist nicht mehr vorhanden.",
       "upload_failed": "Das Hochladen ist fehlgeschlagen. Versuchen Sie es erneut."
+    }
+  },
+  "dossier": {
+    "title": "Dossier und Zugriff",
+    "intro": "Diplome, Zertifikate und Genehmigungen. Niemand sieht sie, bis du einem Unternehmen selbst Zugriff gewährst.",
+    "privacyNote": "Wir prüfen diese Unterlagen nicht: Die Plattform zeigt, was du angehängt hast. Ein Unternehmen bestätigt eine Fachkraft mit seiner eigenen Kennzeichnung auf deiner Karte.",
+    "docsHeading": "Deine Unterlagen",
+    "none": "Noch keine Unterlagen.",
+    "add": "Unterlage hinzufügen",
+    "full": "Das Dossier fasst bis zu {max} Unterlagen.",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "confirmDelete": "Zum Löschen erneut tippen",
+    "openFile": "Datei öffnen",
+    "checkLink": "Im Register verifizieren",
+    "fileHint": "PDF, PNG, JPEG oder WebP, bis zu 8 MB. Die Datei ist privat und wird durch Bearbeiten nicht ersetzt: Um sie zu ändern, lösche die Unterlage und füge eine neue an.",
+    "kind": {
+      "diploma": "Diplom",
+      "certificate": "Zertifikat",
+      "license": "Lizenz",
+      "permit": "Arbeitserlaubnis",
+      "insurance": "Haftpflichtversicherung",
+      "other": "Sonstiges"
+    },
+    "field": {
+      "kind": "Art des Dokuments",
+      "rubric": "Eigene Rubrik",
+      "title": "Titel",
+      "issuer": "Ausgestellt von",
+      "issuedOn": "Ausgestellt am",
+      "expiresOn": "Gültig bis",
+      "linkUrl": "Registerseite, auf der es verifiziert werden kann",
+      "file": "Scan oder Foto"
+    },
+    "expiry": {
+      "valid": "gültig bis {date}",
+      "soon": "läuft am {date} ab",
+      "expired": "abgelaufen am {date}"
+    },
+    "err": {
+      "kind_invalid": "Wählen Sie die Art des Dokuments.",
+      "rubric_required": "Benennen Sie Ihre eigene Rubrik.",
+      "too_long": "Diese Zeile ist zu lang.",
+      "bad_chars": "Entfernen Sie die nicht unterstützten Zeichen.",
+      "link_invalid": "Die Registeradresse muss ein einfacher http- oder https-Link sein, und Titel enthalten keine Links.",
+      "proof_required": "Fügen Sie eine Datei an oder geben Sie eine Registeradresse an: Ein Dokument ohne eines von beidem beweist nichts.",
+      "date_invalid": "Überprüfen Sie das Datum.",
+      "dates_backwards": "Das Ablaufdatum darf nicht vor dem Ausstellungsdatum liegen.",
+      "too_many": "Das Dossier ist voll.",
+      "too_large": "Die Datei ist größer als 8 MB.",
+      "bad_type": "Nur PDF, PNG, JPEG oder WebP.",
+      "file_locked": "Für dieses Dokument ist bereits eine Datei vorhanden. Löschen Sie das Dokument und fügen Sie eine neue an.",
+      "not_found": "Dieses Dokument ist nicht mehr vorhanden.",
+      "unauth": "Melden Sie sich erneut an.",
+      "bad_form": "Das Formular hat uns nicht erreicht.",
+      "decision_invalid": "Wählen Sie, was mit der Anfrage geschehen soll.",
+      "documents_required": "Wählen Sie mindestens ein Dokument zum Öffnen aus.",
+      "unknown_document": "Eines der Dokumente ist nicht mehr vorhanden — laden Sie die Seite neu.",
+      "failed": "Konnte nicht gespeichert werden. Versuchen Sie es erneut."
+    },
+    "requestsHeading": "Unternehmensanfragen",
+    "requests": {
+      "none": "Kein Unternehmen hat bisher Ihr Dossier angefordert.",
+      "asked": "Angefragt von {who} am {date}",
+      "pick": "Welche Dokumente öffnen",
+      "openAll": "Ganzes Dossier öffnen",
+      "openSelected": "Ausgewählte Dokumente öffnen",
+      "openPicked": "Die ausgewählten Dokumente öffnen",
+      "deny": "Ablehnen",
+      "block": "Ablehnen und nie wieder fragen",
+      "widenAll": "Stattdessen gesamtes Dossier öffnen",
+      "changePicked": "Geöffnete Unterlagen ändern"
+    },
+    "access": {
+      "status": {
+        "REQUESTED": "Wartet auf Ihre Entscheidung",
+        "GRANTED": "Zugang offen",
+        "DENIED": "Abgelehnt",
+        "REVOKED": "Zugang widerrufen"
+      },
+      "scope": {
+        "ALL": "Ganzes Dossier, einschließlich später hinzugefügter Unterlagen",
+        "SELECTED": "Nur ausgewählte Unterlagen"
+      },
+      "openDocs": "Unterlagen offen: {count}",
+      "revoke": "Zugang widerrufen",
+      "revokeConfirm": "Zum Widerrufen erneut tippen",
+      "blocked": "Dieses Unternehmen kann nicht erneut anfragen",
+      "unblock": "Diesem Unternehmen wieder Anfragen erlauben"
+    },
+    "log": {
+      "heading": "Wer angesehen hat und wann",
+      "none": "Niemand hat Ihr Dossier bisher angesehen.",
+      "opened": "hat das Dossier geöffnet",
+      "doc": "geöffnet: {doc}",
+      "times": "Mal: {count}",
+      "note": "Wiederholte Aufrufe innerhalb einer Stunde werden in einer Zeile zusammengezählt."
+    },
+    "request": {
+      "button": "Dossierzugang anfragen",
+      "pickCompany": "Im Namen welchen Unternehmens",
+      "noteLabel": "Ein Wort an den Spezialisten (optional)",
+      "send": "Anfrage senden",
+      "sent": "Die Anfrage ist gesendet. Der Spezialist entscheidet, was geöffnet wird.",
+      "waiting": "Sie haben bereits angefragt — warten auf den Spezialisten.",
+      "openDossier": "Dossier öffnen",
+      "hint": "Der Spezialist sieht, wer angefragt hat, und kann das ganze Dossier, ausgewählte Unterlagen freigeben oder ablehnen.",
+      "err": {
+        "no_right": "Sie benötigen das Einstellungsrecht in diesem Unternehmen.",
+        "company_not_live": "Nur ein gelistetes, nicht ausgesetztes Unternehmen darf anfragen.",
+        "blocked": "Dieser Spezialist hat darum gebeten, nicht erneut kontaktiert zu werden.",
+        "already_open": "Dieses Dossier ist für Sie bereits offen.",
+        "already_asked": "Sie haben bereits angefragt — warten auf den Spezialisten.",
+        "no_dossier": "Dieser Spezialist hat noch keine Unterlagen im Dossier.",
+        "self": "Das ist Ihr eigenes Dossier.",
+        "daily_limit": "Die Anfragen für heute sind aufgebraucht — die nächsten sind morgen.",
+        "unauth": "Melden Sie sich erneut an.",
+        "not_found": "Dieser Spezialist ist nicht mehr verfügbar."
+      }
+    },
+    "company": {
+      "title": "Spezialisten-Dossiers",
+      "subtitle": "Was Spezialisten für Sie geöffnet haben: Diplome, Zertifikate und Genehmigungen.",
+      "none": "Sie haben noch keinen Spezialisten nach seinem Dossier gefragt.",
+      "findPro": "Spezialist finden",
+      "blocked": "kann nicht erneut anfragen",
+      "openCard": "Öffentliches Profil öffnen",
+      "emptyDossier": "Der Zugriff ist offen, aber es sind keine Unterlagen darin.",
+      "note": "Teammitgliedschaft gewährt keinen Zugriff auf das Dossier: Der Spezialist entscheidet jedes Mal.",
+      "viewNote": "Der Spezialist sieht, wer aus Ihrem Unternehmen Einsicht genommen hat und wann.",
+      "status": {
+        "REQUESTED": "Warten auf die Entscheidung des Spezialisten",
+        "GRANTED": "Für Sie freigegeben",
+        "DENIED": "Der Spezialist hat abgelehnt",
+        "REVOKED": "Der Spezialist hat den Zugriff widerrufen"
+      }
     }
   }
 }

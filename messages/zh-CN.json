@@ -1876,7 +1876,8 @@
       "crm": "客户",
       "automation": "自动化",
       "payments": "接受支付",
-      "crypto": "加密账本"
+      "crypto": "加密账本",
+      "dossiers": "专家档案"
     },
     "tileUnit": {
       "points": "地图上{count}个",
@@ -1896,7 +1897,8 @@
       "crm": "买家: {count}",
       "automation": "规则: {count}",
       "payments": "支付链接",
-      "crypto": "账本中的币"
+      "crypto": "账本中的币",
+      "dossiers": "向你开放: {count}"
     },
     "tileEmpty": "尚无内容",
     "tileBadge": {
@@ -2350,7 +2352,8 @@
         "receipts": "您的购买收据",
         "specialist": "向邻居提供你的技能",
         "findPro": "地图上的专家",
-        "orders": "通话、报价、行动和评分"
+        "orders": "通话、报价、行动和评分",
+        "dossier": "你向雇主公开的文凭和许可证"
       }
     },
     "appearance": {
@@ -3883,6 +3886,18 @@
     "serviceOrder": {
       "subject": "订单 #{number}：{what}",
       "body": "您的服务订单有更新：{what}."
+    },
+    "dossierRequest": {
+      "text": "{company} 请求在 Trientes 访问你的档案。打开你的工作台以允许全部文档、仅选定文档，或拒绝。",
+      "subject": "来自 {company} 的档案访问请求"
+    },
+    "dossierGranted": {
+      "text": "一位专家在 Trientes 向你开放了其档案。打开你的公司工作台以查看。",
+      "subject": "已授予档案访问权限"
+    },
+    "dossierDenied": {
+      "text": "一位专家在 Trientes 拒绝了你的档案访问请求。",
+      "subject": "档案访问已被拒绝"
     }
   },
   "captcha": {
@@ -4650,7 +4665,8 @@
       "MEMBER_INVITE_DECLINED": "已拒绝邀请",
       "MEMBER_LEFT": "团队成员已离开团队",
       "MEMBER_ACTS_FOR_COMPANY_ON": "可代表公司接单",
-      "MEMBER_ACTS_FOR_COMPANY_OFF": "不再代表公司接单"
+      "MEMBER_ACTS_FOR_COMPANY_OFF": "不再代表公司接单",
+      "DOSSIER_REQUESTED": "已请求档案访问"
     }
   },
   "cabinetTasks": {
@@ -6600,6 +6616,143 @@
       "forbidden": "此步骤不属于你。",
       "gone": "文件已不存在。",
       "upload_failed": "上传失败。请重试。"
+    }
+  },
+  "dossier": {
+    "title": "档案与访问",
+    "intro": "文凭、证书和许可。除非你亲自向某家公司开放，否则没人能看到。",
+    "privacyNote": "我们不核验这些文件：平台只展示你所附加的内容。公司会在你的卡片上以自有标记确认专家身份。",
+    "docsHeading": "你的文件",
+    "none": "尚无文件",
+    "add": "添加文件",
+    "full": "档案最多可容纳 {max} 份文件。",
+    "save": "保存",
+    "cancel": "取消",
+    "delete": "删除",
+    "confirmDelete": "再次点击以删除",
+    "openFile": "打开文件",
+    "checkLink": "在登记处核验",
+    "fileHint": "PDF、PNG、JPEG 或 WebP，最大 8 MB。该文件为私密，编辑不会替换它：如需更改，请删除该材料并附上新文件。",
+    "kind": {
+      "diploma": "文凭",
+      "certificate": "证书",
+      "license": "执照",
+      "permit": "工作许可",
+      "insurance": "责任保险",
+      "other": "其他"
+    },
+    "field": {
+      "kind": "材料类型",
+      "rubric": "自定义分类",
+      "title": "标题",
+      "issuer": "签发机构",
+      "issuedOn": "签发日期",
+      "expiresOn": "有效期至",
+      "linkUrl": "可核验的登记页面",
+      "file": "扫描件或照片"
+    },
+    "expiry": {
+      "valid": "有效至 {date}",
+      "soon": "将于 {date} 过期",
+      "expired": "已过期 {date}"
+    },
+    "err": {
+      "kind_invalid": "请选择材料类型。",
+      "rubric_required": "请为自定义分类命名。",
+      "too_long": "此行过长。",
+      "bad_chars": "请移除不受支持的字符。",
+      "link_invalid": "登记地址必须是纯 http 或 https 链接，且标题中不得包含链接。",
+      "proof_required": "请附加文件或提供登记地址；二者皆无则该材料无法起到证明作用。",
+      "date_invalid": "请检查日期。",
+      "dates_backwards": "到期日不能早于签发日。",
+      "too_many": "档案已满。",
+      "too_large": "文件大于 8 MB。",
+      "bad_type": "仅支持 PDF、PNG、JPEG 或 WebP。",
+      "file_locked": "该材料已附有文件。请删除该材料并重新附加新文件。",
+      "not_found": "该材料已不存在。",
+      "unauth": "请重新登录。",
+      "bad_form": "表单未送达。",
+      "decision_invalid": "请选择对该请求的处理方式。",
+      "documents_required": "请至少选择一份材料以打开。",
+      "unknown_document": "有一份材料丢失了——请重新加载页面。",
+      "failed": "无法保存。请重试。"
+    },
+    "requestsHeading": "公司请求",
+    "requests": {
+      "none": "还没有公司索取你的档案。",
+      "asked": "由{who}于{date}提出",
+      "pick": "要开放哪些材料",
+      "openAll": "开放整个档案",
+      "openSelected": "开放所选材料",
+      "openPicked": "开放已选材料",
+      "deny": "拒绝",
+      "block": "拒绝并不再接受请求",
+      "widenAll": "改为打开整个档案",
+      "changePicked": "更改要打开的文件"
+    },
+    "access": {
+      "status": {
+        "REQUESTED": "等待你的决定",
+        "GRANTED": "已开放访问",
+        "DENIED": "已拒绝",
+        "REVOKED": "访问已撤销"
+      },
+      "scope": {
+        "ALL": "整个档案，包括你日后新增的材料",
+        "SELECTED": "仅选定的材料"
+      },
+      "openDocs": "已开放材料：{count}",
+      "revoke": "撤销访问",
+      "revokeConfirm": "再次点击以撤销",
+      "blocked": "此公司不能再次请求",
+      "unblock": "允许此公司再次请求"
+    },
+    "log": {
+      "heading": "谁在何时查看过",
+      "none": "还没有人查看过你的档案。",
+      "opened": "打开了档案",
+      "doc": "打开：{doc}",
+      "times": "次数：{count}",
+      "note": "一小时内的重复查看会合并为一条记录。"
+    },
+    "request": {
+      "button": "申请访问档案",
+      "pickCompany": "代表哪家公司",
+      "noteLabel": "给专家的话（可选）",
+      "send": "发送请求",
+      "sent": "请求已发送。由专家决定开放内容。",
+      "waiting": "你已提出请求——等待专家。",
+      "openDossier": "打开档案",
+      "hint": "专家会看到谁提出了请求，并可选择开放整个档案、部分材料，或拒绝。",
+      "err": {
+        "no_right": "你需要在此公司拥有招聘权限。",
+        "company_not_live": "只有已列出且未被暂停的公司可以发起请求。",
+        "blocked": "该专家要求不再被联系。",
+        "already_open": "此档案已对你开放。",
+        "already_asked": "你已经提出了请求——正在等待该专家。",
+        "no_dossier": "该专家的档案中尚无任何资料。",
+        "self": "这是你自己的档案。",
+        "daily_limit": "今天的请求已用完——请明天再发起。",
+        "unauth": "请重新登录。",
+        "not_found": "该专家已不存在。"
+      }
+    },
+    "company": {
+      "title": "专家档案",
+      "subtitle": "专家向你开放的内容：文凭、证书和许可证。",
+      "none": "你尚未向任何专家请求其档案。",
+      "findPro": "查找专家",
+      "blocked": "无法再次请求",
+      "openCard": "打开公开卡片",
+      "emptyDossier": "已开放访问，但其中没有任何资料。",
+      "note": "团队成员资格不授予档案访问权：每次均由专家决定。",
+      "viewNote": "该专家可以看到你公司中谁在何时查看过。",
+      "status": {
+        "REQUESTED": "等待专家的决定",
+        "GRANTED": "已向你开放",
+        "DENIED": "专家已拒绝",
+        "REVOKED": "专家已撤销访问权限"
+      }
     }
   }
 }

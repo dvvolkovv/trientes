@@ -1876,7 +1876,8 @@
       "crm": "Clients",
       "automation": "Automatisation",
       "payments": "Accepter les paiements",
-      "crypto": "Grand livre crypto"
+      "crypto": "Grand livre crypto",
+      "dossiers": "Dossiers de spécialistes"
     },
     "tileUnit": {
       "points": "{count} sur la carte",
@@ -1896,7 +1897,8 @@
       "crm": "acheteurs: {count}",
       "automation": "règles: {count}",
       "payments": "lien de paiement",
-      "crypto": "jetons dans le grand livre"
+      "crypto": "jetons dans le grand livre",
+      "dossiers": "Disponibles pour vous : {count}"
     },
     "tileEmpty": "rien pour l’instant",
     "tileBadge": {
@@ -2350,7 +2352,8 @@
         "receipts": "Reçus de vos achats",
         "specialist": "Proposez vos compétences à vos voisins",
         "findPro": "Pros sur la carte",
-        "orders": "Appels, devis, actes et factures"
+        "orders": "Appels, devis, actes et factures",
+        "dossier": "Diplômes et autorisations que vous rendez visibles aux employeurs"
       }
     },
     "appearance": {
@@ -3883,6 +3886,18 @@
     "serviceOrder": {
       "subject": "Commande n°{number} : {what}",
       "body": "Un changement a eu lieu dans votre commande de service : {what}."
+    },
+    "dossierRequest": {
+      "text": "{company} demande l'accès à votre dossier sur Trientes. Ouvrez votre cabinet pour autoriser tous les documents, une sélection, ou refuser",
+      "subject": "Demande d'accès à votre dossier par {company}"
+    },
+    "dossierGranted": {
+      "text": "Un spécialiste vous a ouvert son dossier sur Trientes. Ouvrez le cabinet de votre entreprise pour le consulter",
+      "subject": "Accès au dossier accordé"
+    },
+    "dossierDenied": {
+      "text": "Un spécialiste a refusé votre demande d'accès au dossier sur Trientes",
+      "subject": "Accès au dossier refusé"
     }
   },
   "captcha": {
@@ -4650,7 +4665,8 @@
       "MEMBER_INVITE_DECLINED": "Invitation refusée",
       "MEMBER_LEFT": "Le membre a quitté l'équipe",
       "MEMBER_ACTS_FOR_COMPANY_ON": "Peut prendre des commandes au nom de l'entreprise",
-      "MEMBER_ACTS_FOR_COMPANY_OFF": "Ne prend plus de commandes au nom de l'entreprise"
+      "MEMBER_ACTS_FOR_COMPANY_OFF": "Ne prend plus de commandes au nom de l'entreprise",
+      "DOSSIER_REQUESTED": "Accès au dossier demandé"
     }
   },
   "cabinetTasks": {
@@ -6600,6 +6616,143 @@
       "forbidden": "Cette étape n'est pas la vôtre.",
       "gone": "Le fichier a disparu.",
       "upload_failed": "Le téléversement a échoué. Réessayez."
+    }
+  },
+  "dossier": {
+    "title": "Dossier et accès",
+    "intro": "Diplômes, certificats et permis. Personne ne les voit tant que vous n’ouvrez pas vous‑même l’accès à une entreprise.",
+    "privacyNote": "Nous ne vérifions pas ces documents : la plateforme affiche ce que vous avez joint. Une entreprise confirme un spécialiste avec sa propre marque sur votre carte.",
+    "docsHeading": "Vos documents",
+    "none": "Aucun document pour l’instant.",
+    "add": "Ajouter un document",
+    "full": "Le dossier peut contenir jusqu’à {max} documents.",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "confirmDelete": "Appuyez de nouveau pour supprimer",
+    "openFile": "Ouvrir le fichier",
+    "checkLink": "Vérifier dans le registre",
+    "fileHint": "PDF, PNG, JPEG ou WebP, jusqu’à 8 Mo. Le fichier est privé et n’est pas remplacé lors de la modification : pour le changer, supprimez le document et joignez‑en un nouveau.",
+    "kind": {
+      "diploma": "Diplôme",
+      "certificate": "Certificat",
+      "license": "Licence",
+      "permit": "Permis de travail",
+      "insurance": "Assurance responsabilité civile",
+      "other": "Autre"
+    },
+    "field": {
+      "kind": "Type de document",
+      "rubric": "Votre propre rubrique",
+      "title": "Titre",
+      "issuer": "Délivré par",
+      "issuedOn": "Délivré le",
+      "expiresOn": "Valable jusqu’au",
+      "linkUrl": "Page de registre où il peut être vérifié",
+      "file": "Scan ou photo"
+    },
+    "expiry": {
+      "valid": "valable jusqu’au {date}",
+      "soon": "expire le {date}",
+      "expired": "expiré le {date}"
+    },
+    "err": {
+      "kind_invalid": "Choisissez le type de pièce.",
+      "rubric_required": "Nommez votre rubrique.",
+      "too_long": "Cette ligne est trop longue.",
+      "bad_chars": "Supprimez les caractères non pris en charge.",
+      "link_invalid": "L’adresse du registre doit être un lien http ou https simple, et les titres ne comportent pas de liens.",
+      "proof_required": "Joignez un fichier ou indiquez une adresse de registre : une pièce sans l’un ou l’autre ne prouve rien.",
+      "date_invalid": "Vérifiez la date.",
+      "dates_backwards": "La date d’expiration ne peut pas être antérieure à la date d’émission.",
+      "too_many": "Le dossier est plein.",
+      "too_large": "Le fichier dépasse 8 Mo.",
+      "bad_type": "PDF, PNG, JPEG ou WebP uniquement.",
+      "file_locked": "Cette pièce a déjà un fichier. Supprimez la pièce et joignez-en un nouveau.",
+      "not_found": "Cette pièce n’existe plus.",
+      "unauth": "Reconnectez-vous.",
+      "bad_form": "Le formulaire ne nous est pas parvenu.",
+      "decision_invalid": "Choisissez quoi faire de la demande.",
+      "documents_required": "Choisissez au moins une pièce à ouvrir.",
+      "unknown_document": "L’une des pièces n’existe plus — rechargez la page.",
+      "failed": "Enregistrement impossible. Réessayez."
+    },
+    "requestsHeading": "Demandes des entreprises",
+    "requests": {
+      "none": "Aucune entreprise n’a encore demandé votre dossier.",
+      "asked": "Demandé par {who} le {date}",
+      "pick": "Quelles pièces ouvrir",
+      "openAll": "Ouvrir tout le dossier",
+      "openSelected": "Ouvrir les pièces sélectionnées",
+      "openPicked": "Ouvrir les pièces choisies",
+      "deny": "Refuser",
+      "block": "Refuser et ne plus jamais demander",
+      "widenAll": "Ouvrir tout le dossier à la place",
+      "changePicked": "Modifier les documents ouverts"
+    },
+    "access": {
+      "status": {
+        "REQUESTED": "En attente de votre décision",
+        "GRANTED": "Accès ouvert",
+        "DENIED": "Refusé",
+        "REVOKED": "Accès révoqué"
+      },
+      "scope": {
+        "ALL": "Dossier entier, y compris les pièces que vous ajouterez plus tard",
+        "SELECTED": "Pièces sélectionnées uniquement"
+      },
+      "openDocs": "Pièces ouvertes : {count}",
+      "revoke": "Révoquer l’accès",
+      "revokeConfirm": "Appuyez à nouveau pour révoquer",
+      "blocked": "cette entreprise ne peut plus demander",
+      "unblock": "Autoriser cette entreprise à redemander"
+    },
+    "log": {
+      "heading": "Qui a consulté et quand",
+      "none": "Personne n'a encore consulté votre dossier.",
+      "opened": "a ouvert le dossier",
+      "doc": "ouvert: {doc}",
+      "times": "fois: {count}",
+      "note": "Les consultations répétées en moins d'une heure sont regroupées sur une seule ligne."
+    },
+    "request": {
+      "button": "Demander l'accès au dossier",
+      "pickCompany": "Au nom de quelle entreprise",
+      "noteLabel": "Un mot pour le spécialiste (facultatif)",
+      "send": "Envoyer la demande",
+      "sent": "La demande est envoyée. Le spécialiste décide quoi ouvrir.",
+      "waiting": "Vous avez déjà demandé — en attente du spécialiste.",
+      "openDossier": "Ouvrir le dossier",
+      "hint": "Le spécialiste voit qui a demandé et peut ouvrir tout le dossier, des documents sélectionnés ou refuser.",
+      "err": {
+        "no_right": "Vous devez avoir le droit d'embauche dans cette entreprise.",
+        "company_not_live": "Seule une entreprise répertoriée et non suspendue peut demander.",
+        "blocked": "Ce spécialiste a demandé à ne plus être sollicité.",
+        "already_open": "Ce dossier vous est déjà ouvert.",
+        "already_asked": "Vous avez déjà demandé — en attente du spécialiste.",
+        "no_dossier": "Ce spécialiste n'a pas encore de documents dans le dossier.",
+        "self": "C'est votre propre dossier.",
+        "daily_limit": "Les demandes d'aujourd'hui sont épuisées — les prochaines demain.",
+        "unauth": "Reconnectez-vous.",
+        "not_found": "Ce spécialiste n'existe plus."
+      }
+    },
+    "company": {
+      "title": "Dossiers des spécialistes",
+      "subtitle": "Ce que les spécialistes vous ont ouvert: diplômes, certificats et permis.",
+      "none": "Vous n'avez encore demandé le dossier d'aucun spécialiste.",
+      "findPro": "Trouver un spécialiste",
+      "blocked": "ne peut pas redemander",
+      "openCard": "Ouvrir la fiche publique",
+      "emptyDossier": "L'accès est ouvert, mais il n'y a aucun document.",
+      "note": "L'appartenance à l'équipe ne donne pas accès au dossier : le spécialiste décide à chaque fois.",
+      "viewNote": "Le spécialiste voit qui, dans votre entreprise, a consulté et quand.",
+      "status": {
+        "REQUESTED": "En attente de la décision du spécialiste",
+        "GRANTED": "Accessible pour vous",
+        "DENIED": "Le spécialiste a refusé",
+        "REVOKED": "Le spécialiste a révoqué l'accès"
+      }
     }
   }
 }
