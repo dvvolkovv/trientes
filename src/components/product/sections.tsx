@@ -1,0 +1,349 @@
+"use client";
+
+import { useState } from "react";
+import { useTranslations } from "next-intl";
+import { PRODUCT_CATEGORIES } from "@/lib/products/categories";
+import { countsPieces } from "@/lib/products/kinds";
+import { DOCUMENT_KINDS } from "@/lib/products/validate";
+import { MAX_DOCS, MAX_PHOTOS } from "@/lib/products/rules";
+import { KindTiles } from "@/components/product/kind-tiles";
+import { AttrFields } from "@/components/product/attr-fields";
+import { DictateButton } from "@/components/product/dictate-button";
+import { BarcodeScanButton } from "@/components/barcode/scan-button";
+import { ADMIN_TILE_CHOICE } from "@/lib/admin-ui";
+import type { ProductFormValues } from "@/lib/products/form-values";
+
+/**
+ * Поля паспорта кусками (слайс DK). Их рисуют **две** двери — полная форма правки
+ * (`product-form.tsx`) и мастер создания в один поток (`wizard.tsx`), — поэтому разметка
+ * живёт здесь одна. Вторая копия полей разошлась бы с первой в первую же правку: ровно
+ * тот дефект, который живой прогон нашёл в BX у двух сборок одной витрины.
+ */
+
+export const INPUT = "w-full bg-card border border-hairline rounded-md px-3 py-2 text-base md:text-sm";
+export const LABEL = "text-[12px] uppercase tracking-[0.14em] text-muted";
+
+export type Setter = <K extends keyof ProductFormValues>(key: K, value: ProductFormValues[K]) => void;
+
+type Base = { v: ProductFormValues; set: Setter };
+
+/** Загрузка медиа: один обработчик на обе двери — адрес маршрута и коды отказа одни. */
+export function useProductMedia(companyId: string, v: ProductFormValues, set: Setter) {
+  const [uploading, setUploading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function upload(slot: "photo" | "video" | "document", file: File) {
+    setUploading(true);
+    setError(null);
+    try {
+      const form = new FormData();
+      form.set("companyId", companyId);
+      form.set("slot", slot);
+      form.set("file", file);
+      const res = await fetch("/api/products/media/upload", { method: "POST", body: form });
+      const data = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
+      if (!res.ok || !data.url) {
+        setError(`upload_${data.error ?? "failed"}`);
+        return;
+      }
+      if (slot === "photo") set("photos", [...v.photos, { url: data.url }].slice(0, MAX_PHOTOS));
+      else if (slot === "video") set("videoUrl", data.url);
+      else set("documents", [...v.documents, { kind: "certificate", url: data.url }].slice(0, MAX_DOCS));
+    } finally {
+      setUploading(false);
+    }
+  }
+
+  return { upload, uploading, mediaError: error, clearMediaError: () => setError(null) };
+}
+
+export function KindSection({ v, set }: Base) {
+  const t = useTranslations("cabinetProducts");
+  return (
+    <section className="space-y-2">
+      <span className={LABEL}>{t("field.kind")}</span>
+      {/* Тип решает единицу продажи и кнопку покупателя, поэтому он первым. */}
+      <KindTiles value={v.kind} onChange={(kind) => set("kind", kind)} />
+      <span className="block text-[11px] text-muted">{t("kindHint")}</span>
+    </section>
+  );
+}
+
+/**
+ * Категория. Плитками, а не списком: выбор подгружает шаблон характеристик, то есть это
+ * решение, а не настройка. Дерева категорий в проекте нет (реестр плоский, 13 ключей), и
+ * поиск по тринадцати словам был бы полем ради поля.
+ */
+export function CategoryTiles({ v, set }: Base) {
+  const t = useTranslations("products");
+  return (
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+      {PRODUCT_CATEGORIES.map((c) => (
+        <button
+          key={c}
+          type="button"
+          onClick={() => set("category", c)}
+          aria-pressed={v.category === c}
+          className={`${ADMIN_TILE_CHOICE} ${v.category === c ? "border-accent" : ""} text-left`}
+        >
+          <span className="font-medium min-w-0 break-words leading-snug">{t(`category.${c}`)}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function CategorySelect({ v, set }: Base) {
+  const t = useTranslations("cabinetProducts");
+  const tp = useTranslations("products");
+  return (
+    <label className="block space-y-1">
+      <span className={LABEL}>{t("field.category")}</span>
+      <select value={v.category} onChange={(e) => set("category", e.target.value)} className={INPUT}>
+        {PRODUCT_CATEGORIES.map((c) => (
+          <option key={c} value={c}>
+            {tp(`category.${c}`)}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+/**
+ * Штрихкод с проверкой «такой паспорт уже есть». Спрашиваем только у того, что лежит на
+ * полке: у занятия и услуги кода не бывает вовсе (правило DG).
+ */
+export function GtinSection({
+  v,
+  set,
+  onCheck,
+  duplicateSlug,
+  locale,
+}: Base & { onCheck: (raw?: string) => void; duplicateSlug: string | null; locale: string }) {
+  const t = useTranslations("cabinetProducts");
+  if (!countsPieces(v.kind)) return null;
+  return (
+    <>
+      <label className="block space-y-1">
+        <span className={LABEL}>{t("field.gtin")}</span>
+        <div className="flex flex-wrap gap-2">
+          <input value={v.gtin} onChange={(e) => set("gtin", e.target.value)} className={INPUT} inputMode="numeric" />
+          {/* Снятый код сразу идёт в проверку: ради неё его и снимали — ответ «паспорт
+              уже есть» нужен до того, как человек начнёт набирать описание. */}
+          <BarcodeScanButton
+            onCode={(code) => {
+              set("gtin", code);
+              onCheck(code);
+            }}
+          />
+          <button
+            type="button"
+            onClick={() => onCheck()}
+            className="h-12 px-4 rounded-md border border-hairline text-sm whitespace-nowrap"
+          >
+            {t("checkGtin")}
+          </button>
+        </div>
+        <span className="block text-[11px] text-muted">{t("gtinHint")}</span>
+      </label>
+
+      {duplicateSlug ? (
+        <p className="text-sm">
+          {t("gtinTaken")}{" "}
+          <a href={`/${locale}/product/${duplicateSlug}`} className="text-accent">
+            {t("openPassport")}
+          </a>
+        </p>
+      ) : null}
+    </>
+  );
+}
+
+export function NameSection({ v, set }: Base) {
+  const t = useTranslations("cabinetProducts");
+  return (
+    <label className="block space-y-1">
+      <span className={LABEL}>{t("field.name")}</span>
+      <input value={v.name} onChange={(e) => set("name", e.target.value)} className={INPUT} maxLength={120} />
+    </label>
+  );
+}
+
+/** Бренд, производитель, язык паспорта. Категория — отдельным куском: у мастера свой шаг. */
+export function OriginSection({ v, set, withCategory }: Base & { withCategory?: boolean }) {
+  const t = useTranslations("cabinetProducts");
+  return (
+    <div className="grid md:grid-cols-2 gap-4">
+      <label className="block space-y-1">
+        <span className={LABEL}>{t("field.brand")}</span>
+        <input value={v.brand} onChange={(e) => set("brand", e.target.value)} className={INPUT} maxLength={120} />
+      </label>
+      <label className="block space-y-1">
+        <span className={LABEL}>{t("field.manufacturerName")}</span>
+        <input
+          value={v.manufacturerName}
+          onChange={(e) => set("manufacturerName", e.target.value)}
+          className={INPUT}
+          maxLength={120}
+        />
+      </label>
+      {withCategory ? <CategorySelect v={v} set={set} /> : null}
+      <label className="block space-y-1">
+        <span className={LABEL}>{t("field.language")}</span>
+        <input value={v.language} onChange={(e) => set("language", e.target.value)} className={INPUT} maxLength={5} />
+        <span className="block text-[11px] text-muted">{t("languageHint")}</span>
+      </label>
+    </div>
+  );
+}
+
+/** Длинные тексты с диктовкой. Какие именно — выбирает дверь: у мастера они на своём шаге. */
+export function TextSection({ v, set, field, rows }: Base & { field: "description" | "usage" | "ingredients"; rows: number }) {
+  const t = useTranslations("cabinetProducts");
+  return (
+    <div className="space-y-2">
+      <label className="block space-y-1">
+        <span className={LABEL}>{t(`field.${field}`)}</span>
+        <textarea value={v[field]} onChange={(e) => set(field, e.target.value)} rows={rows} className={INPUT} />
+      </label>
+      {/* Кнопка диктовки — рядом с полем, а не внутри подписи: нажатие на подпись
+          отдаёт палец полю, и микрофон из неё было бы не нажать. */}
+      <DictateButton language={v.language} value={v[field]} onChange={(next) => set(field, next)} />
+    </div>
+  );
+}
+
+export function AttributesSection({ v, set }: Base) {
+  const t = useTranslations("cabinetProducts");
+  return (
+    <section className="space-y-2">
+      <span className={LABEL}>{t("field.attributes")}</span>
+      {/* Поля шаблона типа и категории; свои пары — ниже, своим разделом (слайс DG). */}
+      <AttrFields kind={v.kind} category={v.category} attributes={v.attributes} onChange={(next) => set("attributes", next)} />
+    </section>
+  );
+}
+
+type Media = { upload: (slot: "photo" | "video" | "document", file: File) => void };
+
+export function PhotosSection({ v, set, upload }: Base & Media) {
+  const t = useTranslations("cabinetProducts");
+  return (
+    <section className="space-y-2">
+      <span className={LABEL}>{t("field.photos")}</span>
+      <div className="flex flex-wrap gap-2">
+        {v.photos.map((p, i) => (
+          <div key={p.url} className="relative">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={p.url} alt="" className="w-20 h-20 object-cover rounded-md border border-hairline" />
+            <button
+              type="button"
+              onClick={() => set("photos", v.photos.filter((_, j) => j !== i))}
+              className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-card border border-hairline text-xs"
+              aria-label={t("remove")}
+            >
+              ✕
+            </button>
+          </div>
+        ))}
+      </div>
+      {v.photos.length < MAX_PHOTOS ? (
+        <input
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          onChange={(e) => {
+            const f = e.target.files?.[0];
+            if (f) upload("photo", f);
+            e.target.value = "";
+          }}
+          // Поле выбора файла: подпись у браузера своя (по-русски длиннее), и без
+          // ширины оно вылезало за край экрана — тот же замер на 280 px, что в CC.
+          className="w-full max-w-full text-[12px]"
+        />
+      ) : null}
+    </section>
+  );
+}
+
+export function VideoSection({ v, set, upload }: Base & Media) {
+  const t = useTranslations("cabinetProducts");
+  return (
+    <section className="space-y-2">
+      <span className={LABEL}>{t("field.video")}</span>
+      {v.videoUrl ? (
+        <div className="space-y-2">
+          <video src={v.videoUrl} controls className="w-full max-w-[320px] rounded-md" />
+          <button type="button" onClick={() => set("videoUrl", null)} className="h-12 px-4 rounded-md border border-hairline text-sm">
+            {t("removeVideo")}
+          </button>
+        </div>
+      ) : (
+        <>
+          <input
+            type="file"
+            accept="video/mp4"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (f) upload("video", f);
+              e.target.value = "";
+            }}
+            className="w-full max-w-full text-[12px]"
+          />
+          <span className="block text-[11px] text-muted">{t("videoHint")}</span>
+        </>
+      )}
+    </section>
+  );
+}
+
+export function DocsSection({ v, set, upload }: Base & Media) {
+  const t = useTranslations("cabinetProducts");
+  return (
+    <section className="space-y-2">
+      <span className={LABEL}>{t("field.documents")}</span>
+      {v.documents.map((d, i) => (
+        <div key={d.url} className="flex gap-2 items-center">
+          <select
+            value={d.kind}
+            onChange={(e) => {
+              const next = [...v.documents];
+              next[i] = { ...next[i], kind: e.target.value };
+              set("documents", next);
+            }}
+            className={INPUT}
+          >
+            {DOCUMENT_KINDS.map((k) => (
+              <option key={k} value={k}>
+                {t(`documentKind.${k}`)}
+              </option>
+            ))}
+          </select>
+          <a href={d.url} target="_blank" rel="noopener noreferrer" className="text-sm text-accent whitespace-nowrap">
+            {t("openFile")}
+          </a>
+          <button
+            type="button"
+            onClick={() => set("documents", v.documents.filter((_, j) => j !== i))}
+            className="h-12 px-3 rounded-md border border-hairline text-sm"
+            aria-label={t("remove")}
+          >
+            ✕
+          </button>
+        </div>
+      ))}
+      {v.documents.length < MAX_DOCS ? (
+        <input
+          type="file"
+          accept="application/pdf,image/png,image/jpeg,image/webp"
+          onChange={(e) => {
+            const f = e.target.files?.[0];
+            if (f) upload("document", f);
+            e.target.value = "";
+          }}
+          className="w-full max-w-full text-[12px]"
+        />
+      ) : null}
+    </section>
+  );
+}

@@ -1,0 +1,626 @@
+"use client";
+
+import { useState, useTransition } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { createProduct, findProductByGtin, publishPreflight, searchProductsToSell, updateProduct } from "@/app/actions/products";
+import { passportLevel } from "@/lib/products/level";
+import { kindSpec, unitsForKind } from "@/lib/products/kinds";
+import {
+  nextStep,
+  prevStep,
+  stepBlocker,
+  stepPosition,
+  wizardSteps,
+  type WizardStep,
+} from "@/lib/products/wizard";
+import { emptyProduct, type ProductFormValues } from "@/lib/products/form-values";
+import { LevelMeter } from "@/components/product/level-meter";
+import { ProductCardView } from "@/components/product/card-view";
+import { PublishPanel, type SimilarRow } from "@/components/product/publish-panel";
+import { OfferForm, type OfferInitial } from "@/components/offers/offer-form";
+import { MovementForm } from "@/components/warehouse/movement-form";
+import { BarcodeScanButton } from "@/components/barcode/scan-button";
+import {
+  AttributesSection,
+  CategoryTiles,
+  DocsSection,
+  GtinSection,
+  INPUT,
+  KindSection,
+  LABEL,
+  NameSection,
+  OriginSection,
+  PhotosSection,
+  TextSection,
+  VideoSection,
+  useProductMedia,
+} from "@/components/product/sections";
+import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
+
+export type WizardTarget = {
+  id: string;
+  slug: string;
+  name: string;
+  brand: string | null;
+  kind: string;
+  category: string;
+  photoUrl: string | null;
+  ownerName: string | null;
+  published: boolean;
+};
+
+export type WizardShelf = { id: string; name: string; kind: string };
+
+type FoundRow = {
+  id: string;
+  slug: string;
+  name: string;
+  brand: string | null;
+  kind: string;
+  category: string;
+  photoUrl: string | null;
+  ownerName: string | null;
+  mine: boolean;
+};
+
+/**
+ * Мастер создания позиции в один поток (ТЗ WPP, раздел 9), слайс DK.
+ *
+ * Мастер — порядок, а не форма: ни одного своего поля и ни одного своего правила. Поля
+ * он берёт из тех же кусков, что страница паспорта (`sections.tsx`), цену — той же
+ * `OfferForm`, приход — той же `MovementForm`, публикацию — той же `PublishPanel`, а
+ * порядок шагов считает чистая `lib/products/wizard.ts`.
+ */
+export function ProductWizard({
+  companyId,
+  locale,
+  companyName,
+  shelves,
+  perms,
+  draft,
+  sell,
+  offer,
+  classOffers,
+  slotCount,
+  stockQty,
+}: {
+  companyId: string;
+  locale: string;
+  companyName: string;
+  shelves: WizardShelf[];
+  perms: { price: boolean; stock: boolean; classes: boolean };
+  /** Возврат в черновик (`?draft=`): паспорт уже заведён, шаги до «Основного» пройдены. */
+  draft: (WizardTarget & { values: ProductFormValues }) | null;
+  /** «Продаю это» (`?sell=`): паспорт чужой, правим только своё предложение. */
+  sell: WizardTarget | null;
+  offer: OfferInitial | null;
+  classOffers: { productId: string; name: string }[];
+  slotCount: number;
+  stockQty: number;
+}) {
+  const t = useTranslations("cabinetProducts");
+  const tp = useTranslations("products");
+  const router = useRouter();
+
+  const target = sell ?? draft;
+  const [mode, setMode] = useState<"create" | "sell">(sell ? "sell" : "create");
+  const [v, setV] = useState<ProductFormValues>(draft?.values ?? emptyProduct(locale));
+  const [passport, setPassport] = useState<{ id: string; slug: string } | null>(
+    target ? { id: target.id, slug: target.slug } : null,
+  );
+  const [sellRow, setSellRow] = useState<WizardTarget | null>(sell);
+  const [step, setStep] = useState<WizardStep>(sell ? "offer" : draft ? "details" : "find");
+  const [error, setError] = useState<string | null>(null);
+  const [savedMark, setSavedMark] = useState(false);
+  const [info, setInfo] = useState<string | null>(null);
+  const [offerDone, setOfferDone] = useState(Boolean(offer?.exists));
+  const [pending, start] = useTransition();
+  const [showPreview, setShowPreview] = useState(false);
+
+  // Поиск паспорта на первом шаге.
+  const [query, setQuery] = useState("");
+  const [found, setFound] = useState<FoundRow[] | null>(null);
+  const [duplicateSlug, setDuplicateSlug] = useState<string | null>(null);
+
+  // Последний шаг: готовность к публикации спрашиваем у сервера теми же правилами, что
+  // у страницы публикации (слайс DH) — второго правила готовности не заводим.
+  const [preflight, setPreflight] = useState<{
+    ready: boolean;
+    missing: string[];
+    similar: SimilarRow[];
+    canSign: boolean;
+    published: boolean;
+    slug: string;
+  } | null>(null);
+
+  const set = <K extends keyof ProductFormValues>(key: K, value: ProductFormValues[K]) =>
+    setV((prev) => ({ ...prev, [key]: value }));
+  const { upload, uploading, mediaError } = useProductMedia(companyId, v, set);
+
+  const shownKind = mode === "sell" ? sellRow?.kind ?? "GOODS" : v.kind;
+  const steps = wizardSteps({
+    mode,
+    kind: shownKind,
+    canPrice: perms.price,
+    canStock: perms.stock && shelves.length > 0,
+    canClasses: perms.classes,
+  });
+  const position = stepPosition(steps, step);
+  const blocker = stepBlocker(step, { name: v.name, passportId: passport?.id ?? null });
+  const companyBase = `/${locale}/cabinet/companies/${companyId}`;
+
+  const level = passportLevel({
+    kind: v.kind,
+    category: v.category,
+    name: v.name,
+    description: v.description,
+    photoCount: v.photos.length,
+    documentCount: v.documents.length,
+    usage: v.usage,
+    hasOrigin: Boolean(v.manufacturerName.trim() || v.brand.trim()),
+    attributes: v.attributes,
+    attestations: 0,
+  });
+
+  /** Уход со шага: где нужно — сначала запись, и только после успеха следующий шаг. */
+  function go(to: WizardStep | null) {
+    if (!to) return;
+    setError(null);
+    setInfo(null);
+    if (to === "finish") {
+      setStep(to);
+      void loadPreflight();
+      return;
+    }
+    setStep(to);
+  }
+
+  async function loadPreflight(id: string | null = passport?.id ?? null) {
+    if (!id) return;
+    const r = await publishPreflight(companyId, id);
+    if (!r.ok) {
+      setError(r.reason);
+      return;
+    }
+    setPreflight({
+      ready: r.ready,
+      missing: [...r.missing],
+      similar: [...r.similar],
+      canSign: r.canSign,
+      published: r.published,
+      slug: r.slug,
+    });
+  }
+
+  /**
+   * Пишет ли этот шаг в паспорт. Тип и категория до появления строки — два нажатия, и
+   * записывать там нечего: `createProduct` отверг бы паспорт без названия
+   * (`name_required`), и человек встал бы на втором шаге с отказом, которого не заслужил
+   * (поймано при сборке мастера). Как только черновик есть, правка типа пишется сразу.
+   */
+  const writes = mode === "create" && (passport !== null || step === "basics");
+
+  /** Шаг «Основное»: здесь черновик и появляется в базе (ТЗ 9: «после этого шага…»). */
+  function saveAndNext() {
+    const to = nextStep(steps, step);
+    if (!writes) {
+      go(to);
+      return;
+    }
+    setError(null);
+    start(async () => {
+      const payload = { ...v, videoUrl: v.videoUrl ?? "" };
+      setSavedMark(false);
+      const r = passport
+        ? await updateProduct(companyId, passport.id, payload)
+        : await createProduct(companyId, payload);
+      if (!r.ok) {
+        if ("slug" in r && r.slug) setDuplicateSlug(r.slug as string);
+        setError(r.reason);
+        return;
+      }
+      if ("id" in r && "slug" in r) {
+        const created = { id: r.id as string, slug: r.slug as string };
+        setPassport(created);
+        setV((prev) => ({ ...prev, id: created.id }));
+        router.refresh();
+        if (to === "finish") {
+          setStep("finish");
+          void loadPreflight(created.id);
+        } else {
+          go(to);
+        }
+        // Отметка ставится **после** перехода: `go` гасит прежние сообщения шага, и
+        // поставленная до него она пропадала — человек не видел, что черновик записан.
+        setSavedMark(true);
+        return;
+      }
+      router.refresh();
+      go(to);
+      setSavedMark(true);
+    });
+  }
+
+  async function runSearch() {
+    setError(null);
+    setDuplicateSlug(null);
+    const r = await searchProductsToSell(companyId, query);
+    if (!r.ok) {
+      setError(r.reason);
+      return;
+    }
+    setFound(r.rows);
+  }
+
+  /** Код с камеры: нашёлся паспорт — ведём в него, а не заводим второй (правило BB). */
+  async function scanned(code: string) {
+    setQuery(code);
+    const r = await findProductByGtin(code);
+    if (!r.ok) {
+      setError(r.reason);
+      return;
+    }
+    if (r.product && !r.product.published) {
+      setError("gtin_taken_draft");
+      return;
+    }
+    if (r.product) {
+      await runSearch();
+      return;
+    }
+    // Свободный код — значит паспорта нет: начинаем новый и подставляем код сразу.
+    setMode("create");
+    setV((prev) => ({ ...prev, gtin: code }));
+    setFound([]);
+    setStep("kind");
+  }
+
+  /** «Проверить» у штрихкода на шаге «Основное»: тот же вопрос, что в полной форме. */
+  async function checkGtinField() {
+    setError(null);
+    setInfo(null);
+    setDuplicateSlug(null);
+    const r = await findProductByGtin(v.gtin);
+    if (!r.ok) {
+      setError(r.reason);
+      return;
+    }
+    if (r.product && !r.product.published) {
+      setError("gtin_taken_draft");
+      return;
+    }
+    if (r.product) {
+      setDuplicateSlug(r.product.slug);
+      return;
+    }
+    // Свободный код — это ответ, а не тишина: нажавший «Проверить» ждёт слов
+    // (поймано живым прогоном; в полной форме этот ответ был с самого начала).
+    setInfo("gtin_free");
+  }
+
+  function pickForSale(row: FoundRow) {
+    setSellRow({ ...row, published: true });
+    setPassport({ id: row.id, slug: row.slug });
+    setMode("sell");
+    setStep("offer");
+  }
+
+  const offerInitial: OfferInitial =
+    offer ?? {
+      price: "",
+      currency: "EUR",
+      unit: unitsForKind(shownKind)[0],
+      cashbackPercent: "",
+      saleRules: "",
+      onlineUrl: "",
+      passVisits: "",
+      passValidDays: "",
+      passAppliesToProductId: "",
+      status: "ACTIVE",
+      exists: false,
+    };
+
+  const previewName = mode === "sell" ? sellRow?.name ?? "" : v.name;
+  const previewKind = shownKind;
+  const previewCategory = mode === "sell" ? sellRow?.category ?? "other" : v.category;
+  const preview = (
+    <div className="space-y-2">
+      <div className="text-[11px] uppercase tracking-[0.2em] text-muted">{t("wizard.preview.heading")}</div>
+      <div className="max-w-[260px]">
+        <ProductCardView
+          name={previewName}
+          namePlaceholder={t("wizard.preview.namePlaceholder")}
+          brand={mode === "sell" ? sellRow?.brand : v.brand || null}
+          photoUrl={mode === "sell" ? sellRow?.photoUrl : v.photos[0]?.url ?? null}
+          icon={kindSpec(previewKind).icon}
+          kindLabel={tp(`kind.${previewKind}`)}
+          categoryLabel={tp(`category.${previewCategory}`)}
+          hasVideo={mode === "create" && Boolean(v.videoUrl)}
+          videoTitle={tp("hasVideo")}
+          ownerLine={
+            mode === "sell" && sellRow?.ownerName ? tp("byManufacturer", { name: sellRow.ownerName }) : null
+          }
+        />
+      </div>
+      <p className="text-[11px] text-muted">{t("wizard.preview.note")}</p>
+      {/* На последнем шаге ссылка на страницу паспорта уже стоит своей кнопкой —
+          две подписи на один адрес в одном состоянии читаются как два разных места
+          (правило AI). */}
+      {passport && step !== "finish" ? (
+        <Link href={`/${locale}/product/${passport.slug}`} target="_blank" className="text-accent text-[12px]">
+          {t("wizard.preview.openPage")}
+        </Link>
+      ) : null}
+    </div>
+  );
+
+  return (
+    <div className="space-y-5">
+      {/* Полоса шагов: номер словами и имена шагов — нажатием можно вернуться назад.
+          Вперёд через полосу не прыгаем: шаг записывает, а не только показывает. */}
+      <div className="space-y-2">
+        <div className="text-[12px] text-muted num">
+          {t("wizard.position", { no: position.no, total: position.total })}
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {steps.map((s, i) => {
+            const current = s === step;
+            const behind = i < position.no - 1;
+            return (
+              <button
+                key={s}
+                type="button"
+                disabled={!behind && !current}
+                onClick={() => (behind ? go(s) : undefined)}
+                aria-current={current ? "step" : undefined}
+                className={`h-9 rounded-full px-3 text-[12px] ${
+                  current
+                    ? "bg-accent text-accent-foreground"
+                    : behind
+                      ? "border border-hairline"
+                      : "border border-hairline text-muted"
+                }`}
+              >
+                {t(`wizard.step.${s}`)}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_260px]">
+        <div className="min-w-0 space-y-5">
+          <h2 className="text-[20px] font-semibold tracking-[-0.02em]">{t(`wizard.step.${step}`)}</h2>
+
+          {step === "find" ? (
+            <div className="space-y-4">
+              <p className="text-[13px] text-muted">{t("wizard.find.hint")}</p>
+              <div className="flex flex-wrap gap-2">
+                <input
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={t("wizard.find.placeholder")}
+                  className={`${INPUT} flex-1 min-w-[160px]`}
+                />
+                <BarcodeScanButton onCode={(code) => void scanned(code)} />
+                <button type="button" onClick={() => void runSearch()} className={ADMIN_BUTTON_SECONDARY}>
+                  {t("wizard.find.search")}
+                </button>
+              </div>
+
+              {found && found.length === 0 ? <p className="text-[13px] text-muted">{t("wizard.find.nothing")}</p> : null}
+
+              {found && found.length > 0 ? (
+                <ul className="space-y-2">
+                  {found.map((row) => (
+                    <li key={row.id} className="rounded-lg border border-hairline p-3">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <div className="min-w-0 flex-1">
+                          <div className="text-sm font-medium">{row.name}</div>
+                          <div className="text-[11px] text-muted">
+                            {tp(`kind.${row.kind}`)} · {tp(`category.${row.category}`)}
+                            {row.brand ? ` · ${row.brand}` : ""}
+                          </div>
+                        </div>
+                        {row.mine ? (
+                          <Link href={`${companyBase}/products/${row.id}`} className="text-accent text-[13px]">
+                            {t("wizard.find.alreadyMine")}
+                          </Link>
+                        ) : (
+                          <button type="button" onClick={() => pickForSale(row)} className={ADMIN_BUTTON_SECONDARY}>
+                            {t("wizard.find.sellThis")}
+                          </button>
+                        )}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+
+              <div className="rounded-lg border border-hairline p-3 space-y-2">
+                <p className="text-[13px]">{t("wizard.find.createHint")}</p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMode("create");
+                    setStep("kind");
+                  }}
+                  className={ADMIN_BUTTON}
+                >
+                  {t("wizard.find.createNew")}
+                </button>
+              </div>
+            </div>
+          ) : null}
+
+          {step === "kind" ? <KindSection v={v} set={set} /> : null}
+
+          {step === "category" ? (
+            <div className="space-y-2">
+              <p className="text-[13px] text-muted">{t("wizard.category.hint")}</p>
+              <CategoryTiles v={v} set={set} />
+            </div>
+          ) : null}
+
+          {step === "basics" ? (
+            <div className="space-y-5">
+              <p className="text-[13px] text-muted">{t("wizard.basics.hint")}</p>
+              <NameSection v={v} set={set} />
+              <OriginSection v={v} set={set} />
+              <GtinSection v={v} set={set} onCheck={() => void checkGtinField()} duplicateSlug={duplicateSlug} locale={locale} />
+              <PhotosSection v={v} set={set} upload={upload} />
+            </div>
+          ) : null}
+
+          {step === "details" ? (
+            <div className="space-y-5">
+              <LevelMeter result={level} />
+              <TextSection v={v} set={set} field="description" rows={5} />
+              <TextSection v={v} set={set} field="usage" rows={3} />
+              <TextSection v={v} set={set} field="ingredients" rows={3} />
+              <AttributesSection v={v} set={set} />
+              <VideoSection v={v} set={set} upload={upload} />
+              <DocsSection v={v} set={set} upload={upload} />
+            </div>
+          ) : null}
+
+          {step === "offer" && passport ? (
+            <div className="space-y-4">
+              <p className="text-[13px] text-muted">{t("wizard.offer.hint")}</p>
+              {/* Та же форма, что на странице паспорта; «дальше» мастер делает сам, как
+                  только цена сохранена (иначе человек ушёл бы, ничего не записав). */}
+              <OfferForm
+                companyId={companyId}
+                productId={passport.id}
+                productKind={shownKind}
+                classOffers={classOffers}
+                initial={offerInitial}
+                onSaved={() => {
+                  setOfferDone(true);
+                  go(nextStep(steps, "offer"));
+                }}
+              />
+            </div>
+          ) : null}
+
+          {step === "stock" && passport ? (
+            <div className="space-y-4">
+              {kindSpec(shownKind).meter === "pieces" ? (
+                <>
+                  <p className="text-[13px] text-muted">{t("wizard.stock.piecesHint")}</p>
+                  {stockQty !== 0 ? (
+                    <p className="text-[13px] num">{t("wizard.stock.current", { qty: stockQty })}</p>
+                  ) : null}
+                  <MovementForm
+                    companyId={companyId}
+                    warehouses={shelves}
+                    products={[{ id: passport.id, name: v.name || sellRow?.name || "—" }]}
+                    fixedKind="RECEIPT"
+                    // Умолчание — полка, а не оптовый склад: шаг обещает «будет в
+                    // наличии», а приход на склад покупателю ничего не обещает —
+                    // в наличии считаются только полки (правило BC). Поймано живым
+                    // прогоном: по порядку выборки первым стоял оптовый склад.
+                    defaultWarehouseId={(shelves.find((w) => w.kind === "SHELF") ?? shelves[0])?.id}
+                  />
+                </>
+              ) : (
+                <>
+                  <p className="text-[13px] text-muted">{t("wizard.stock.slotsHint")}</p>
+                  <p className="text-[13px] num">{t("wizard.stock.slotCount", { count: slotCount })}</p>
+                  <Link href={`${companyBase}/classes`} className={ADMIN_BUTTON_SECONDARY}>
+                    {t("wizard.stock.toSchedule")}
+                  </Link>
+                </>
+              )}
+            </div>
+          ) : null}
+
+          {step === "finish" && passport ? (
+            <div className="space-y-4">
+              {preflight === null ? (
+                <p className="text-[13px] text-muted">{t("wizard.finish.loading")}</p>
+              ) : preflight.published ? (
+                <div className="space-y-3">
+                  <p className="text-sm">{t("wizard.finish.publishedHint")}</p>
+                  <div className="flex flex-wrap gap-2">
+                    <Link href={`/${locale}/product/${preflight.slug}`} className={ADMIN_BUTTON}>
+                      {t("wizard.finish.viewAsBuyer")}
+                    </Link>
+                    <Link href={`${companyBase}/products/${passport.id}`} className={ADMIN_BUTTON_SECONDARY}>
+                      {t("wizard.finish.toPassport")}
+                    </Link>
+                  </div>
+                </div>
+              ) : (
+                <PublishPanel
+                  companyId={companyId}
+                  productId={passport.id}
+                  locale={locale}
+                  slug={preflight.slug}
+                  ready={preflight.ready}
+                  missing={preflight.missing}
+                  similar={preflight.similar}
+                  canSign={preflight.canSign}
+                />
+              )}
+            </div>
+          ) : null}
+
+          {error ? <p className="text-red-500 text-[13px]">{t(`error.${error}`)}</p> : null}
+          {mediaError ? <p className="text-red-500 text-[13px]">{t(`error.${mediaError}`)}</p> : null}
+          {info ? <p className="text-accent text-[13px]">{t(`info.${info}`)}</p> : null}
+          {savedMark ? <p className="text-accent text-[13px]">{t("wizard.draftSaved")}</p> : null}
+
+          {/* Кнопки шага. Первый шаг ведут свои кнопки («Продаю это» / «Создать новый»),
+              последний — подпись публикации: лишняя «Дальше» там обещала бы шаг, которого
+              нет. */}
+          {step !== "find" && step !== "finish" ? (
+            <div className="flex flex-wrap gap-2 pt-2">
+              {prevStep(steps, step) ? (
+                <button type="button" onClick={() => go(prevStep(steps, step))} className={ADMIN_BUTTON_SECONDARY}>
+                  {t("wizard.back")}
+                </button>
+              ) : null}
+              <button
+                type="button"
+                onClick={step === "offer" ? () => go(nextStep(steps, step)) : saveAndNext}
+                disabled={pending || uploading || Boolean(blocker)}
+                className={ADMIN_BUTTON}
+              >
+                {pending
+                  ? t("saving")
+                  : step === "offer"
+                    ? // «Пропустить» у шага, где цена уже сохранена, было бы подписью-ложью
+                      // (находка живого прогона BF у кнопки возврата задачи).
+                      offerDone
+                      ? t("wizard.next")
+                      : t("wizard.skip")
+                    : writes
+                      ? t("wizard.saveNext")
+                      : t("wizard.next")}
+              </button>
+            </div>
+          ) : null}
+
+          {blocker ? <p className="text-[12px] text-muted">{t(`wizard.blocked.${blocker}`)}</p> : null}
+        </div>
+
+        {/* Предпросмотр: на компьютере стоит рядом, на телефоне открывается кнопкой — так
+            в ТЗ, и иначе он съедал бы экран, на котором заполняют поля. */}
+        <aside className="hidden lg:block">
+          <div className="sticky top-6">{preview}</div>
+        </aside>
+        <div className="lg:hidden">
+          <button type="button" onClick={() => setShowPreview((s) => !s)} className={ADMIN_BUTTON_SECONDARY}>
+            {showPreview ? t("wizard.preview.hide") : t("wizard.preview.show")}
+          </button>
+          {showPreview ? <div className="mt-3">{preview}</div> : null}
+        </div>
+      </div>
+
+      <p className="text-[11px] text-muted">{t("wizard.companyNote", { company: companyName })}</p>
+    </div>
+  );
+}

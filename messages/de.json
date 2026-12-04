@@ -799,7 +799,7 @@
         "set": {
           "OK": "OK",
           "FAIL": "Fehler",
-          "NA": "N/A"
+          "NA": "k. A."
         },
         "notePlaceholder": "Warum? Erforderlich bei «Problem» oder «nicht zutreffend»",
         "checkedBy": "{name}",
@@ -4464,7 +4464,7 @@
         "paused": "das Angebot ist pausiert"
       }
     },
-    "kindHint": "Der Typ bestimmt, wie die Verfügbarkeit gemessen wird und welchen Button der Käufer erhält. Wählen Sie ihn zuerst: Die Vorlage der untenstehenden Eigenschaften hängt davon ab.",
+    "kindHint": "Der Typ entscheidet, wie die Verfügbarkeit gemessen wird und welchen Button der Käufer bekommt. Wählen Sie ihn zuerst: Die Vorlage der Eigenschaften hängt davon ab.",
     "draft": "Entwurf",
     "draftHeading": "Entwurf — nur Ihr Team",
     "draftHint": "Noch kann außerhalb Ihres Unternehmens niemand diesen Pass sehen: Er ist weder im Katalog, in der Suche, auf der Sitemap noch in einem Schaufenster. Veröffentlichen Sie ihn in der Trientes-Cloud, sobald er fertig ist.",
@@ -4504,6 +4504,73 @@
         "incomplete": "Füllen Sie zuerst aus, was oben aufgelistet ist.",
         "consent": "Setzen Sie oben das Häkchen für die Einwilligung."
       }
+    },
+    "wizard": {
+      "title": "Neuer Artikel",
+      "kicker": "Schritt für Schritt",
+      "subtitle": "Produktpass, Preis und Verfügbarkeit in einem Ablauf. Der Entwurf wird währenddessen gespeichert.",
+      "position": "Schritt {no} von {total}",
+      "continue": "Im Assistenten fortfahren",
+      "next": "Weiter",
+      "back": "Zurück",
+      "skip": "Diesen Schritt überspringen",
+      "draftSaved": "Entwurf gespeichert.",
+      "companyNote": "Alles hier wird für {company} gespeichert.",
+      "step": {
+        "find": "Vorhandenes finden",
+        "kind": "Artikeltyp",
+        "category": "Kategorie",
+        "basics": "Grundlagen",
+        "details": "Details und Beschreibung",
+        "offer": "Mein Angebot",
+        "stock": "Verfügbarkeit",
+        "finish": "Vorschau und veröffentlichen"
+      },
+      "blocked": {
+        "name": "Gib zuerst einen Namen ein — ein Pass ohne Namen kann nicht gespeichert werden",
+        "passport": "Speichere zuerst die Grundlagen: Dieser Schritt schreibt in den Pass"
+      },
+      "find": {
+        "hint": "Es könnte bereits ein Pass in der Trientes-Cloud existieren — dann fügst du nur dein eigenes Angebot hinzu statt eines zweiten Passes",
+        "placeholder": "Name, Marke oder Barcode",
+        "search": "Suchen",
+        "nothing": "Nichts gefunden. Erstelle unten einen neuen Pass",
+        "sellThis": "Das verkaufe ich",
+        "alreadyMine": "Du verkaufst es bereits",
+        "createHint": "Diesen Pass gibt es noch nicht? Erstelle einen neuen — er gehört dir zum Ausfüllen",
+        "createNew": "Neuen Pass erstellen"
+      },
+      "category": {
+        "hint": "Die Kategorie bestimmt, welche Merkmale als Nächstes abgefragt werden"
+      },
+      "basics": {
+        "hint": "Name, Herkunft und ein Titelbild. Nach diesem Schritt kann der Pass bereits veröffentlicht werden"
+      },
+      "offer": {
+        "hint": "Preis, Einheit und Cashback gehören nur dir: Der Pass bleibt geteilt"
+      },
+      "stock": {
+        "piecesHint": "Lege den ersten Bestand in ein Regal — so wird der Artikel als verfügbar angezeigt",
+        "current": "Jetzt in deinen Regalen: {qty}",
+        "slotsHint": "Die Verfügbarkeit einer Klasse ist ihr Zeitplan: Plätze werden pro Sitzung gezählt",
+        "slotCount": "Sitzungen im Zeitplan: {count}",
+        "toSchedule": "Zeitplan öffnen"
+      },
+      "finish": {
+        "loading": "Pass wird geprüft…",
+        "publishedHint": "Der Pass ist in der Trientes-Cloud veröffentlicht und dein Angebot steht im Schaufenster",
+        "viewAsBuyer": "Als Käufer ansehen",
+        "toPassport": "Pass im Cabinet öffnen"
+      },
+      "preview": {
+        "heading": "So sieht es der Käufer",
+        "namePlaceholder": "Noch kein Name",
+        "note": "Die Karte im Katalog. Die ganze Seite öffnet sich über den Link unten",
+        "openPage": "Pass-Seite öffnen",
+        "show": "Vorschau",
+        "hide": "Vorschau ausblenden"
+      },
+      "saveNext": "Speichern und weiter"
     }
   },
   "scanner": {

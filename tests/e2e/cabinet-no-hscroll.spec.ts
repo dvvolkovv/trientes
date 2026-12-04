@@ -185,6 +185,10 @@ test("экраны кабинета предприятия не ездят по 
     "/ru/cabinet/reauth",
     `${base}/products`,
     `${base}/products/${productId}`,
+    // Мастер создания в один поток (слайс DK): полоса шагов, плитки типов и категорий
+    // и предпросмотр на одном экране — самая широкая сетка раздела «Товары».
+    `${base}/products/new`,
+    `${base}/products/new?draft=${productId}`,
     // Согласие на публикацию в облако (слайс DH).
     `${base}/products/${productId}/publish`,
     `${base}/sales`,

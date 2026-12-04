@@ -1,0 +1,78 @@
+import Link from "next/link";
+import { CardIcon, type CardIconName } from "@/components/company-card/icons";
+
+/**
+ * Карточка позиции в том виде, в каком её видит покупатель в каталоге. Один автор
+ * разметки на две двери: публичный каталог `/products` и живой предпросмотр мастера
+ * создания (слайс DK). Нарисовать карточку второй раз — это ровно тот дефект, который
+ * живой прогон нашёл в BX у двух сборок одной витрины.
+ *
+ * Без хуков и без `"use client"`: подписи приходят параметрами, потому что каталог —
+ * серверная страница на 24 карточки, и делать её клиентской ради предпросмотра в
+ * кабинете незачем.
+ */
+export type ProductCardViewProps = {
+  name: string;
+  brand?: string | null;
+  photoUrl?: string | null;
+  icon: CardIconName;
+  kindLabel: string;
+  categoryLabel: string;
+  hasVideo?: boolean;
+  videoTitle?: string;
+  /** «Производитель: …» — строка целиком, чтобы падеж собирала вызывающая сторона. */
+  ownerLine?: string | null;
+  href?: string;
+  /** Заглушка вместо имени, пока его не набрали: в предпросмотре карточка живая. */
+  namePlaceholder?: string;
+};
+
+export function ProductCardView({
+  name,
+  brand,
+  photoUrl,
+  icon,
+  kindLabel,
+  categoryLabel,
+  hasVideo,
+  videoTitle,
+  ownerLine,
+  href,
+  namePlaceholder,
+}: ProductCardViewProps) {
+  const body = (
+    <>
+      <div className="aspect-square bg-hairline/30 flex items-center justify-center overflow-hidden">
+        {photoUrl ? (
+          // Чужих хостов тут не бывает: адрес проверен при записи (isOwnMediaUrl).
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={photoUrl} alt={name} className="w-full h-full object-cover" loading="lazy" />
+        ) : (
+          // Знак типа позиции вместо эмодзи-коробки: у занятия коробки нет.
+          <CardIcon name={icon} className="h-8 w-8 opacity-40" />
+        )}
+      </div>
+      <div className="p-3">
+        <div className={`text-sm font-medium leading-tight mb-1 ${name.trim() ? "" : "text-muted"}`}>
+          {name.trim() || namePlaceholder || ""}
+        </div>
+        {brand ? <div className="text-xs text-muted">{brand}</div> : null}
+        <div className="text-[11px] text-muted mt-2 flex items-center gap-2">
+          <span>{kindLabel}</span>
+          <span>·</span>
+          <span>{categoryLabel}</span>
+          {hasVideo ? <span title={videoTitle}>🎬</span> : null}
+        </div>
+        {ownerLine ? <div className="text-[11px] text-accent mt-1">{ownerLine}</div> : null}
+      </div>
+    </>
+  );
+
+  const shell = "border border-hairline rounded-lg overflow-hidden bg-card";
+  if (!href) return <div className={shell}>{body}</div>;
+  return (
+    <Link href={href} className={`${shell} block hover:border-accent transition-colors`}>
+      {body}
+    </Link>
+  );
+}

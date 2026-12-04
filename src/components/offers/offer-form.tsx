@@ -33,6 +33,7 @@ export function OfferForm({
   initial,
   productKind = "GOODS",
   classOffers = [],
+  onSaved,
 }: {
   companyId: string;
   productId: string;
@@ -41,6 +42,12 @@ export function OfferForm({
   productKind?: string;
   /** Занятия этого же предприятия: к одному из них абонемент можно сузить (ТЗ 11). */
   classOffers?: { productId: string; name: string }[];
+  /**
+   * Мастер создания (слайс DK) ведёт человека дальше сам, как только цена сохранена:
+   * иначе на шаге стояли бы две кнопки — «сохранить» и «дальше», — и человек уходил бы
+   * со шага, ничего не записав.
+   */
+  onSaved?: () => void;
 }) {
   const t = useTranslations("offers");
   const router = useRouter();
@@ -68,6 +75,7 @@ export function OfferForm({
       if (r.ok) {
         setSaved(true);
         router.refresh();
+        onSaved?.();
       } else {
         setError(r.reason ?? "failed");
       }

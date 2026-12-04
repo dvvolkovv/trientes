@@ -58,7 +58,6 @@ export type ValidationReason =
   | "attr_invalid"
   | "language_invalid"
   | "gtin_invalid"
-  | "description_required"
   | "description_too_long"
   | "text_too_long"
   | "too_many_photos"
@@ -109,7 +108,10 @@ export function validateProductInput(input: ProductInput): { ok: true; data: Pro
   }
 
   const description = text(input.description);
-  if (!description) return { ok: false, reason: "description_required" };
+  // Описание обязательным **не** является, и это починка, найденная мастером (слайс DK):
+  // DG объявил первый уровень как «название, категория, обложка», DH разрешил публиковать
+  // именно на L1 — а форма не давала даже сохранить шаг «Основное». Описание остаётся
+  // требованием второго уровня (≥120 знаков), где и было.
   if (description.length > MAX_DESCRIPTION) return { ok: false, reason: "description_too_long" };
 
   const usage = text(input.usage);

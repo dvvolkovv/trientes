@@ -19,15 +19,22 @@ export function MovementForm({
   warehouses,
   products,
   defaultWarehouseId,
+  fixedKind,
 }: {
   companyId: string;
   warehouses: MoveWarehouse[];
   products: MoveProduct[];
   defaultWarehouseId?: string;
+  /**
+   * Мастер создания (слайс DK) кладёт первый приход на полку: вид движения и товар там
+   * уже известны, и выбор из четырёх видов был бы вопросом, на который человек ответа не
+   * ждёт. Сама запись остаётся этой же формой — второго автора движения не заводим.
+   */
+  fixedKind?: string;
 }) {
   const t = useTranslations("warehouses");
   const router = useRouter();
-  const [kind, setKind] = useState<string>("RECEIPT");
+  const [kind, setKind] = useState<string>(fixedKind ?? "RECEIPT");
   const [productId, setProductId] = useState(products[0]?.id ?? "");
   const [fromId, setFromId] = useState(defaultWarehouseId ?? "");
   const [toId, setToId] = useState(defaultWarehouseId ?? "");
@@ -49,31 +56,35 @@ export function MovementForm({
 
   return (
     <div className="border border-hairline rounded-lg p-4 space-y-3">
-      <h2 className="text-sm font-medium">{t("moveHeading")}</h2>
+      {fixedKind ? null : <h2 className="text-sm font-medium">{t("moveHeading")}</h2>}
 
       <div className="grid md:grid-cols-2 gap-3">
-        <label className="block space-y-1">
-          <span className={label}>{t("moveKind")}</span>
-          <select value={kind} onChange={(e) => setKind(e.target.value)} className={field}>
-            {MOVE_KINDS.map((k) => (
-              <option key={k} value={k}>
-                {t(`moveKinds.${k}`)}
-              </option>
-            ))}
-          </select>
-        </label>
+        {fixedKind ? null : (
+          <label className="block space-y-1">
+            <span className={label}>{t("moveKind")}</span>
+            <select value={kind} onChange={(e) => setKind(e.target.value)} className={field}>
+              {MOVE_KINDS.map((k) => (
+                <option key={k} value={k}>
+                  {t(`moveKinds.${k}`)}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
 
-        <label className="block space-y-1">
-          <span className={label}>{t("product")}</span>
-          <select value={productId} onChange={(e) => setProductId(e.target.value)} className={field}>
-            {products.length === 0 ? <option value="">{t("noProducts")}</option> : null}
-            {products.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.name}
-              </option>
-            ))}
-          </select>
-        </label>
+        {fixedKind && products.length === 1 ? null : (
+          <label className="block space-y-1">
+            <span className={label}>{t("product")}</span>
+            <select value={productId} onChange={(e) => setProductId(e.target.value)} className={field}>
+              {products.length === 0 ? <option value="">{t("noProducts")}</option> : null}
+              {products.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
 
         {needsFrom ? (
           <label className="block space-y-1">

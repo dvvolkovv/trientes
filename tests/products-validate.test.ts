@@ -27,7 +27,15 @@ describe("validateProductInput", () => {
     expect(validateProductInput({ ...base, name: "  " })).toEqual({ ok: false, reason: "name_required" });
     expect(validateProductInput({ ...base, category: "weapons" })).toEqual({ ok: false, reason: "category_invalid" });
     expect(validateProductInput({ ...base, language: "xx" })).toEqual({ ok: false, reason: "language_invalid" });
-    expect(validateProductInput({ ...base, description: "" })).toEqual({ ok: false, reason: "description_required" });
+  });
+
+  it("saves a passport without a description: that is a second-level requirement", () => {
+    // Найдено мастером (DK): L1 — «название, категория, обложка», и публикация DH идёт
+    // ровно на L1, а форма прежде не давала сохранить шаг «Основное» без описания.
+    const r = validateProductInput({ ...base, description: "" });
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.data.description).toBe("");
   });
 
   it("takes media only from our own upload root", () => {

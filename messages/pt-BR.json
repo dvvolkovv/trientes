@@ -4464,7 +4464,7 @@
         "paused": "a oferta está pausada"
       }
     },
-    "kindHint": "O tipo define como a disponibilidade é medida e qual botão o comprador recebe. Escolha-o primeiro: o modelo de propriedades abaixo depende disso.",
+    "kindHint": "O tipo determina como a disponibilidade é medida e qual botão o comprador recebe. Escolha-o primeiro: o modelo de propriedades depende disso",
     "draft": "rascunho",
     "draftHeading": "Rascunho — apenas sua equipe",
     "draftHint": "Ninguém fora da sua empresa pode ver este passaporte ainda: ele não está no catálogo, na busca, no sitemap nem em nenhuma vitrine. Publique-o na nuvem Trientes quando estiver pronto.",
@@ -4504,6 +4504,73 @@
         "incomplete": "Preencha primeiro o que está listado acima.",
         "consent": "Marque a caixa de consentimento acima."
       }
+    },
+    "wizard": {
+      "title": "Novo item",
+      "kicker": "Passo a passo",
+      "subtitle": "Passaporte, preço e disponibilidade em um só fluxo. O rascunho é salvo conforme você avança.",
+      "position": "Etapa {no} de {total}",
+      "continue": "Continuar no assistente",
+      "next": "Continuar",
+      "back": "Voltar",
+      "skip": "Pular esta etapa",
+      "draftSaved": "Rascunho salvo.",
+      "companyNote": "Tudo aqui é salvo para {company}.",
+      "step": {
+        "find": "Encontrar existente",
+        "kind": "Tipo de item",
+        "category": "Categoria",
+        "basics": "Básico",
+        "details": "Detalhes e descrição",
+        "offer": "Minha oferta",
+        "stock": "Disponibilidade",
+        "finish": "Pré-visualizar e publicar"
+      },
+      "blocked": {
+        "name": "Digite um nome primeiro — um passaporte sem nome não pode ser salvo.",
+        "passport": "Salve o básico primeiro: esta etapa grava no passaporte."
+      },
+      "find": {
+        "hint": "Um passaporte pode já existir na nuvem Trientes — então você só adiciona sua própria oferta em vez de um segundo passaporte.",
+        "placeholder": "Nome, marca ou código de barras",
+        "search": "Pesquisar",
+        "nothing": "Nada encontrado. Crie um novo passaporte abaixo.",
+        "sellThis": "Vendo isso",
+        "alreadyMine": "Você já vende isso",
+        "createHint": "Ainda não existe esse passaporte? Crie um novo — ele é seu para preencher.",
+        "createNew": "Criar um novo passaporte"
+      },
+      "category": {
+        "hint": "A categoria decide quais características serão solicitadas a seguir."
+      },
+      "basics": {
+        "hint": "Nome, origem e uma foto de capa. Após esta etapa, o passaporte já pode ser publicado."
+      },
+      "offer": {
+        "hint": "Preço, unidade e cashback são só seus: o passaporte permanece compartilhado."
+      },
+      "stock": {
+        "piecesHint": "Coloque a primeira unidade em uma prateleira — é isso que faz o item aparecer como em estoque.",
+        "current": "Nas suas prateleiras agora: {qty}",
+        "slotsHint": "A disponibilidade de uma aula é o seu cronograma: vagas são contadas por sessão.",
+        "slotCount": "Sessões no cronograma: {count}",
+        "toSchedule": "Abrir o cronograma"
+      },
+      "finish": {
+        "loading": "Verificando o passaporte…",
+        "publishedHint": "O passaporte é publicado na nuvem Trientes e sua oferta está na vitrine.",
+        "viewAsBuyer": "Ver como comprador",
+        "toPassport": "Abrir o passaporte no painel"
+      },
+      "preview": {
+        "heading": "Como o comprador vê",
+        "namePlaceholder": "Ainda sem nome",
+        "note": "O cartão no catálogo. A página completa abre pelo link abaixo.",
+        "openPage": "Abrir a página do passaporte",
+        "show": "Prévia",
+        "hide": "Ocultar prévia"
+      },
+      "saveNext": "Salvar e continuar"
     }
   },
   "scanner": {

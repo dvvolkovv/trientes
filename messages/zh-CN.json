@@ -4464,7 +4464,7 @@
         "paused": "报价已暂停"
       }
     },
-    "kindHint": "类型决定如何衡量可用量，以及买家会看到哪个按钮。请先选择类型：下方的属性模板取决于它。",
+    "kindHint": "类型决定可用性如何衡量，以及买家将看到哪个按钮。请先选择类型：属性模板取决于它。",
     "draft": "草稿",
     "draftHeading": "草稿 — 仅你的团队可见",
     "draftHint": "你公司以外的任何人目前都看不到此护照：它不会出现在目录、搜索、网站地图或任何橱窗中。准备就绪后将其发布到 Trientes 云。",
@@ -4504,6 +4504,73 @@
         "incomplete": "请先填写上面列出的内容。",
         "consent": "请勾选上面的同意框。"
       }
+    },
+    "wizard": {
+      "title": "新商品",
+      "kicker": "分步进行",
+      "subtitle": "产品护照、价格和库存在一个流程中完成。草稿会在操作过程中自动保存.",
+      "position": "第{no}步，共{total}步",
+      "continue": "在向导中继续",
+      "next": "继续",
+      "back": "返回",
+      "skip": "跳过此步骤",
+      "draftSaved": "草稿已保存.",
+      "companyNote": "此处的所有内容都会为{company}保存.",
+      "step": {
+        "find": "查找现有项",
+        "kind": "商品类型",
+        "category": "类别",
+        "basics": "基础信息",
+        "details": "详细信息与描述",
+        "offer": "我的报价",
+        "stock": "库存情况",
+        "finish": "预览并发布"
+      },
+      "blocked": {
+        "name": "请先输入名称——没有名称的产品护照无法保存.",
+        "passport": "请先保存基础信息：此步骤会写入产品护照."
+      },
+      "find": {
+        "hint": "Trientes 云中可能已存在产品护照——此时只需添加你自己的报价，而不是再创建一个产品护照.",
+        "placeholder": "名称、品牌或条码",
+        "search": "搜索",
+        "nothing": "未找到。可在下方创建新护照",
+        "sellThis": "我卖这个",
+        "alreadyMine": "你已在出售",
+        "createHint": "还没有这样的护照？创建一个新的——由你来填写",
+        "createNew": "创建新护照"
+      },
+      "category": {
+        "hint": "类别决定接下来要填写的特性"
+      },
+      "basics": {
+        "hint": "名称、来源和封面照片。完成这一步后即可发布护照"
+      },
+      "offer": {
+        "hint": "价格、单位和返现仅属于你；护照仍是共享的"
+      },
+      "stock": {
+        "piecesHint": "把第一批库存放上货架——这会让该商品显示为有货",
+        "current": "你货架上的现有数量：{qty}",
+        "slotsHint": "课程的可用性即其日程：席位按每个场次计数",
+        "slotCount": "日程中的场次：{count}",
+        "toSchedule": "打开日程"
+      },
+      "finish": {
+        "loading": "正在检查护照…",
+        "publishedHint": "护照已发布到 Trientes 云端，你的报价已在橱窗展示",
+        "viewAsBuyer": "以买家视角查看",
+        "toPassport": "在工作台中打开护照"
+      },
+      "preview": {
+        "heading": "买家看到的样子",
+        "namePlaceholder": "尚无名称",
+        "note": "目录中的卡片。通过下方链接可打开完整页面",
+        "openPage": "打开护照页面",
+        "show": "预览",
+        "hide": "隐藏预览"
+      },
+      "saveNext": "保存并继续"
     }
   },
   "scanner": {

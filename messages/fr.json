@@ -4464,7 +4464,7 @@
         "paused": "l’offre est en pause"
       }
     },
-    "kindHint": "Le type détermine comment la disponibilité est mesurée et quel bouton l'acheteur obtient. Choisissez-le d'abord : le modèle de propriétés ci-dessous en dépend.",
+    "kindHint": "Le type détermine comment la disponibilité est mesurée et quel bouton l’acheteur voit. Choisissez-le d’abord : le modèle des propriétés en dépend",
     "draft": "brouillon",
     "draftHeading": "Brouillon — votre équipe uniquement",
     "draftHint": "Personne en dehors de votre entreprise ne peut encore voir ce passeport : il n'est pas dans le catalogue, dans la recherche, sur le plan du site ni dans aucune vitrine. Publiez-le dans le cloud Trientes lorsqu'il sera prêt.",
@@ -4504,6 +4504,73 @@
         "incomplete": "Remplissez d’abord ce qui est listé ci‑dessus.",
         "consent": "Cochez la case de consentement ci‑dessus."
       }
+    },
+    "wizard": {
+      "title": "Nouvel article",
+      "kicker": "Étape par étape",
+      "subtitle": "Passeport, prix et disponibilité dans un seul parcours. Le brouillon est enregistré au fur et à mesure.",
+      "position": "Étape {no} sur {total}",
+      "continue": "Continuer dans l'assistant",
+      "next": "Continuer",
+      "back": "Retour",
+      "skip": "Passer cette étape",
+      "draftSaved": "Brouillon enregistré.",
+      "companyNote": "Tout ici est enregistré pour {company}.",
+      "step": {
+        "find": "Trouver un article existant",
+        "kind": "Type d'article",
+        "category": "Catégorie",
+        "basics": "Bases",
+        "details": "Détails et description",
+        "offer": "Mon offre",
+        "stock": "Disponibilité",
+        "finish": "Aperçu et publication"
+      },
+      "blocked": {
+        "name": "Saisissez d'abord un nom — un passeport sans nom ne peut pas être enregistré.",
+        "passport": "Enregistrez d'abord les bases : cette étape écrit dans le passeport."
+      },
+      "find": {
+        "hint": "Un passeport existe peut-être déjà dans le cloud Trientes — vous n'ajoutez alors que votre propre offre au lieu d'un deuxième passeport.",
+        "placeholder": "Nom, marque ou code-barres",
+        "search": "Rechercher",
+        "nothing": "Rien trouvé. Créez un nouveau passeport ci-dessous.",
+        "sellThis": "Je vends ceci",
+        "alreadyMine": "Vous le vendez déjà",
+        "createHint": "Pas encore de passeport de ce type ? Créez-en un nouveau — il vous appartient de le compléter.",
+        "createNew": "Créer un nouveau passeport"
+      },
+      "category": {
+        "hint": "La catégorie détermine quelles caractéristiques seront demandées ensuite."
+      },
+      "basics": {
+        "hint": "Nom, origine et une photo de couverture. Après cette étape, le passeport peut déjà être publié."
+      },
+      "offer": {
+        "hint": "Le prix, l’unité et le cashback n’engagent que vous : le passeport reste partagé."
+      },
+      "stock": {
+        "piecesHint": "Mettez le premier stock en rayon — c’est cela qui fait apparaître l’article comme en stock.",
+        "current": "Sur vos rayons maintenant : {qty}",
+        "slotsHint": "La disponibilité d’un cours dépend de son planning : les places sont comptées par séance.",
+        "slotCount": "Séances au planning : {count}",
+        "toSchedule": "Ouvrir le planning"
+      },
+      "finish": {
+        "loading": "Vérification du passeport…",
+        "publishedHint": "Le passeport est publié dans le cloud Trientes et votre offre est en vitrine.",
+        "viewAsBuyer": "Voir comme un acheteur",
+        "toPassport": "Ouvrir le passeport dans le cabinet"
+      },
+      "preview": {
+        "heading": "Tel que l’acheteur le voit",
+        "namePlaceholder": "Pas encore de nom",
+        "note": "La carte dans le catalogue. La page complète s’ouvre via le lien ci-dessous.",
+        "openPage": "Ouvrir la page du passeport",
+        "show": "Aperçu",
+        "hide": "Masquer l’aperçu"
+      },
+      "saveNext": "Enregistrer et continuer"
     }
   },
   "scanner": {

@@ -178,7 +178,7 @@
     "website": "Web-stranica",
     "explorer": "Istraživač",
     "whitepaper": "Bijela knjiga",
-    "github": "GitHub",
+    "github": "GitGitHub",
     "twitter": "Twitter",
     "reddit": "Reddit",
     "simple": "Jednostavno",
@@ -4464,7 +4464,7 @@
         "paused": "ponuda je pauzirana"
       }
     },
-    "kindHint": "Vrsta određuje kako se mjeri dostupnost i koju tipku kupac dobiva. Najprije je odaberite: predložak svojstava ispod ovisi o tome.",
+    "kindHint": "Vrsta određuje kako se mjeri dostupnost i koji gumb kupac dobiva. Najprije je odaberite: predložak svojstava ovisi o tome.",
     "draft": "nacrt",
     "draftHeading": "Nacrt — samo vaš tim",
     "draftHint": "Nitko izvan vaše tvrtke još ne može vidjeti ovu putovnicu: nije u katalogu, u pretraživanju, na mapi web-mjesta niti u ijednom izlogu. Objavite ju u oblaku Trientes kada bude spremna.",
@@ -4504,6 +4504,73 @@
         "incomplete": "Najprije ispuniti što je gore navedeno.",
         "consent": "Označiti kućicu pristanka iznad."
       }
+    },
+    "wizard": {
+      "title": "Novi artikl",
+      "kicker": "Korak po korak",
+      "subtitle": "Putovnica, cijena i dostupnost u jednom tijeku. Nacrt se sprema kako napredujete.",
+      "position": "Korak {no} od {total}",
+      "continue": "Nastavi u čarobnjaku",
+      "next": "Nastavi",
+      "back": "Natrag",
+      "skip": "Preskoči ovaj korak",
+      "draftSaved": "Nacrt je spremljen.",
+      "companyNote": "Sve se ovdje sprema za {company}.",
+      "step": {
+        "find": "Pronaći postojeće",
+        "kind": "Vrsta artikla",
+        "category": "Kategorija",
+        "basics": "Osnove",
+        "details": "Pojedinosti i opis",
+        "offer": "Moja ponuda",
+        "stock": "Dostupnost",
+        "finish": "Pregled i objava"
+      },
+      "blocked": {
+        "name": "Prvo unijeti naziv — putovnicu bez njega nije moguće spremiti.",
+        "passport": "Najprije spremiti osnove: ovaj korak zapisuje u putovnicu."
+      },
+      "find": {
+        "hint": "Putovnica možda već postoji u oblaku Trientes — tada dodati samo vlastitu ponudu umjesto druge putovnice.",
+        "placeholder": "Naziv, brend ili barkod",
+        "search": "Pretražiti",
+        "nothing": "Ništa nije pronađeno. U nastavku stvoriti novu putovnicu.",
+        "sellThis": "Prodajem ovo",
+        "alreadyMine": "To već prodajete",
+        "createHint": "Još nema takve putovnice? Stvoriti novu — vaša je za ispunjavanje.",
+        "createNew": "Stvoriti novu putovnicu"
+      },
+      "category": {
+        "hint": "Kategorija određuje koja se svojstva traže dalje."
+      },
+      "basics": {
+        "hint": "Naziv, podrijetlo i naslovna fotografija. Nakon ovog koraka putovnica se već može objaviti."
+      },
+      "offer": {
+        "hint": "Cijena, jedinica i povrat novca su samo vaši: putovnica ostaje zajednička."
+      },
+      "stock": {
+        "piecesHint": "Staviti prvu zalihu na policu — time će se artikl prikazati kao dostupan.",
+        "current": "Na vašim policama sada: {qty}",
+        "slotsHint": "Dostupnost tečaja je njegov raspored: mjesta se broje po terminu.",
+        "slotCount": "Termina u rasporedu: {count}",
+        "toSchedule": "Otvoriti raspored"
+      },
+      "finish": {
+        "loading": "Provjera putovnice…",
+        "publishedHint": "Putovnica je objavljena u oblaku Trientes, a vaša ponuda je u izlogu.",
+        "viewAsBuyer": "Pogledati kao kupac",
+        "toPassport": "Otvoriti putovnicu u profilu"
+      },
+      "preview": {
+        "heading": "Kako to vidi kupac",
+        "namePlaceholder": "Još bez naziva",
+        "note": "Kartica u katalogu. Cijela stranica otvara se putem poveznice ispod.",
+        "openPage": "Otvoriti stranicu putovnice",
+        "show": "Pregled",
+        "hide": "Sakriti pregled"
+      },
+      "saveNext": "Spremi i nastavi"
     }
   },
   "scanner": {

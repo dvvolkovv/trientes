@@ -7,6 +7,9 @@ import { editKind } from "@/lib/products/rules";
 import { stewardCompanyId } from "@/lib/products/notify";
 import { readProductHistory, readPendingRevisions } from "@/lib/products/read";
 import { ProductForm } from "@/components/product/product-form";
+import { ProductWizard, type WizardTarget } from "@/components/product/wizard";
+import { readWarehouses } from "@/lib/warehouse/read";
+import { VISIBLE_PRODUCT, firstPhotoUrl } from "@/lib/products/read";
 import { emptyProduct, type ProductFormValues } from "@/lib/products/form-values";
 import { ProductHistory } from "@/components/product/history";
 import { RevisionsInbox } from "@/components/product/revisions-inbox";
@@ -19,7 +22,7 @@ import { productLadder, ladderProgress } from "@/lib/products/ladder";
 import { unitsForKind } from "@/lib/products/kinds";
 import { ProductLadder } from "@/components/cabinet/product-ladder";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
-import { ADMIN_BUTTON } from "@/lib/admin-ui";
+import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
 
 export const dynamic = "force-dynamic";
 
@@ -29,13 +32,16 @@ export const dynamic = "force-dynamic";
  */
 export default async function CompanyProductEditor({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string; id: string; productId: string }>;
+  searchParams: Promise<{ draft?: string; sell?: string }>;
 }) {
   const { locale, id, productId } = await params;
+  const sp = await searchParams;
   setRequestLocale(locale);
   const t = await getTranslations("cabinetProducts");
-  const { userId, company, permissions } = await getViewerCompanyById(id);
+  const { userId, company, permissions, pointScope } = await getViewerCompanyById(id);
   if (!userId) redirect(`/${locale}/login`);
   if (!company) notFound();
 
@@ -44,6 +50,23 @@ export default async function CompanyProductEditor({
   if (!creating && !product) notFound();
 
   if (!canSeeSection(permissions, "products")) notFound();
+
+  // Заведение идёт мастером в один поток (слайс DK): адрес тот же, на который ведёт
+  // кнопка «Добавить» — двух дверей к созданию не держим (правило BW).
+  if (creating) {
+    if (!canEditSection(permissions, "products")) notFound();
+    return (
+      <ProductWizardScreen
+        locale={locale}
+        company={company}
+        permissions={permissions}
+        pointScope={pointScope}
+        draftId={sp.draft ?? null}
+        sellId={sp.sell ?? null}
+      />
+    );
+  }
+
   // Чужой черновик этот экран не показывает вовсе: иначе его имя светилось бы в
   // хлебных крошках, хотя снаружи паспорта нет (слайс DH).
   if (product && product.publishedAt === null && stewardCompanyId(product) !== company.id) notFound();
@@ -163,7 +186,7 @@ export default async function CompanyProductEditor({
           {t("title")}
         </Link>
         <span className="mx-2">/</span>
-        <span>{creating ? t("create") : product!.name}</span>
+        <span>{product!.name}</span>
       </nav>
 
       {/* Черновик: пока паспорт не опубликован, его видит только команда — и отсюда он
@@ -173,9 +196,16 @@ export default async function CompanyProductEditor({
           <h2 className="text-sm font-semibold mb-1">{t("draftHeading")}</h2>
           <p className="text-[13px] text-muted mb-3">{t("draftHint")}</p>
           {gate === "direct" && product.createdByCompanyId === company.id ? (
-            <Link href={`${companyBase}/products/${product.id}/publish`} className={ADMIN_BUTTON}>
-              {t("publish.open")}
-            </Link>
+            <div className="flex flex-wrap gap-2">
+              {/* Черновик лежит в базе, поэтому «вернуться к нему с любого устройства»
+                  (ТЗ 9) — это адрес, а не состояние браузера (слайс DK). */}
+              <Link href={`${companyBase}/products/new?draft=${product.id}`} className={ADMIN_BUTTON_SECONDARY}>
+                {t("wizard.continue")}
+              </Link>
+              <Link href={`${companyBase}/products/${product.id}/publish`} className={ADMIN_BUTTON}>
+                {t("publish.open")}
+              </Link>
+            </div>
           ) : null}
         </section>
       ) : null}
@@ -187,7 +217,7 @@ export default async function CompanyProductEditor({
           companyId={company.id}
           locale={locale}
           initial={initial}
-          mode={creating ? "create" : "edit"}
+          mode="edit"
           willPropose={gate === "revision"}
           published={product ? product.publishedAt !== null : false}
         />
@@ -311,6 +341,163 @@ export default async function CompanyProductEditor({
           />
         </section>
       ) : null}
+    </main>
+  );
+}
+
+type ViewerCompany = NonNullable<Awaited<ReturnType<typeof getViewerCompanyById>>["company"]>;
+type ViewerPermissions = Awaited<ReturnType<typeof getViewerCompanyById>>["permissions"];
+
+/**
+ * Экран мастера: читает всё, что мастеру нужно знать о предприятии (полки, занятия,
+ * черновик или чужой паспорт), и отдаёт порядок шагов самому мастеру. Правила — в
+ * `lib/products/wizard.ts`, поля — в `components/product/sections.tsx`.
+ */
+async function ProductWizardScreen({
+  locale,
+  company,
+  permissions,
+  pointScope,
+  draftId,
+  sellId,
+}: {
+  locale: string;
+  company: ViewerCompany;
+  permissions: ViewerPermissions;
+  pointScope: readonly string[];
+  draftId: string | null;
+  sellId: string | null;
+}) {
+  const t = await getTranslations("cabinetProducts");
+  const listed = company.status === "APPROVED" && !company.suspendedAt;
+  const companyBase = `/${locale}/cabinet/companies/${company.id}`;
+
+  // Возврат в черновик (`?draft=`) — только в свой: чужого снаружи нет вовсе (DH).
+  const draftRow = draftId
+    ? await prisma.product.findFirst({ where: { id: draftId, deletedAt: null, publishedAt: null } })
+    : null;
+  const draft = draftRow && stewardCompanyId(draftRow) === company.id ? draftRow : null;
+
+  // «Продаю это» (`?sell=`) — только опубликованный паспорт: подключиться к странице,
+  // которой человек не видит, нельзя.
+  const sellRow = sellId
+    ? await prisma.product.findFirst({ where: { id: sellId, ...VISIBLE_PRODUCT } })
+    : null;
+
+  const current = draft ?? sellRow;
+  const [warehouses, offer, stock, classOffers, slotCount] = await Promise.all([
+    readWarehouses(company.id, pointScope),
+    current ? readOfferForCabinet(company.id, current.id) : null,
+    current ? readStockByProduct(company.id, current.id) : null,
+    prisma.productOffer
+      .findMany({
+        where: { companyId: company.id, product: { kind: "CLASS", deletedAt: null } },
+        select: { productId: true, product: { select: { name: true } } },
+        orderBy: { updatedAt: "desc" },
+        take: 100,
+      })
+      .then((rows) => rows.map((o) => ({ productId: o.productId, name: o.product.name }))),
+    current ? prisma.classSlot.count({ where: { companyId: company.id, productId: current.id } }) : 0,
+  ]);
+
+  const asTarget = (row: NonNullable<typeof current>): WizardTarget => ({
+    id: row.id,
+    slug: row.slug,
+    name: row.name,
+    brand: row.brand,
+    kind: row.kind,
+    category: row.category,
+    photoUrl: firstPhotoUrl(row.photos),
+    ownerName: null,
+    published: row.publishedAt !== null,
+  });
+
+  return (
+    <main className="max-w-[1100px] mx-auto px-4 md:px-12 py-10">
+      <div className="mb-4">
+        <CabinetBackButton locale={locale} />
+      </div>
+      <nav className="text-xs text-muted mb-6">
+        <Link href={`${companyBase}/products`} className="hover:text-foreground">
+          {t("title")}
+        </Link>
+        <span className="mx-2">/</span>
+        <span>{t("wizard.title")}</span>
+      </nav>
+
+      <header className="mb-6">
+        <div className="num mb-2 text-[11px] uppercase tracking-[0.3em] text-muted">{t("wizard.kicker")}</div>
+        <h1 className="text-[26px] font-bold tracking-[-0.03em] sm:text-[32px]">{t("wizard.title")}</h1>
+        <p className="mt-2 text-sm text-muted">{t("wizard.subtitle")}</p>
+      </header>
+
+      {/* Залистованность — то же условие, что у кнопки «Добавить» в списке: предприятие
+          на модерации витрины не наполняет. */}
+      {listed ? (
+        <ProductWizard
+          companyId={company.id}
+          locale={locale}
+          companyName={company.displayName}
+          // Полки первыми: шаг «Наличие» обещает покупателю «в наличии», а это считается
+          // только по полкам (правило BC) — оптовый склад остаётся в списке.
+          shelves={warehouses
+            .filter((w) => !w.archivedAt)
+            .map((w) => ({ id: w.id, name: w.name, kind: w.kind }))
+            .sort((a, b) => (a.kind === "SHELF" ? 0 : 1) - (b.kind === "SHELF" ? 0 : 1))}
+          perms={{
+            price: canEditSection(permissions, "pricing"),
+            stock: canEditSection(permissions, "warehouses"),
+            classes: canSeeSection(permissions, "classes"),
+          }}
+          draft={
+            draft
+              ? {
+                  ...asTarget(draft),
+                  values: {
+                    id: draft.id,
+                    name: draft.name,
+                    kind: draft.kind,
+                    brand: draft.brand ?? "",
+                    manufacturerName: draft.manufacturerName ?? "",
+                    category: draft.category,
+                    language: draft.language,
+                    gtin: draft.gtin ?? "",
+                    description: draft.description,
+                    usage: draft.usage ?? "",
+                    ingredients: draft.ingredients ?? "",
+                    attributes: Array.isArray(draft.attributes) ? (draft.attributes as ProductFormValues["attributes"]) : [],
+                    photos: Array.isArray(draft.photos) ? (draft.photos as ProductFormValues["photos"]) : [],
+                    videoUrl: draft.videoUrl,
+                    documents: Array.isArray(draft.documents) ? (draft.documents as ProductFormValues["documents"]) : [],
+                  },
+                }
+              : null
+          }
+          sell={sellRow && !draft ? asTarget(sellRow) : null}
+          offer={
+            offer
+              ? {
+                  price: String(offer.price),
+                  currency: offer.currency,
+                  unit: offer.unit,
+                  cashbackPercent: offer.cashbackPercent === null ? "" : String(offer.cashbackPercent),
+                  saleRules: offer.saleRules ?? "",
+                  onlineUrl: offer.onlineUrl ?? "",
+                  passVisits: offer.passVisits === null ? "" : String(offer.passVisits),
+                  passValidDays: offer.passValidDays === null ? "" : String(offer.passValidDays),
+                  passAppliesToProductId: offer.passAppliesToProductId ?? "",
+                  status: offer.status,
+                  exists: true,
+                }
+              : null
+          }
+          classOffers={classOffers}
+          slotCount={slotCount}
+          stockQty={stock?.byWarehouse.reduce((sum, row) => sum + row.qty, 0) ?? 0}
+        />
+      ) : (
+        <p className="text-sm text-muted border border-hairline rounded-md p-3">{t("notListed")}</p>
+      )}
     </main>
   );
 }

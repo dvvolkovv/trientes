@@ -4464,7 +4464,7 @@
         "paused": "teklif duraklatıldı"
       }
     },
-    "kindHint": "Tür, müsaitliğin nasıl ölçüleceğini ve alıcının hangi düğmeyi göreceğini belirler. Önce bunu seçin: aşağıdaki özelliklerin şablonu buna bağlıdır.",
+    "kindHint": "Tür, kullanılabilirliğin nasıl ölçüldüğünü ve alıcının hangi butonu göreceğini belirler. Önce bunu seçin: özellikler şablonu buna bağlıdır",
     "draft": "taslak",
     "draftHeading": "Taslak — yalnızca ekibiniz",
     "draftHint": "Şirketiniz dışındaki hiç kimse bu pasaportu henüz göremez: katalogda, aramada, site haritasında veya herhangi bir vitrininde değildir. Hazır olduğunda Trientes bulutuna yayımlayın.",
@@ -4504,6 +4504,73 @@
         "incomplete": "Önce yukarıda listelenenleri doldurun.",
         "consent": "Yukarıdaki onay kutusunu işaretleyin."
       }
+    },
+    "wizard": {
+      "title": "Yeni ürün",
+      "kicker": "Adım adım",
+      "subtitle": "Pasaport, fiyat ve uygunluk tek akışta. Taslak siz ilerledikçe kaydedilir.",
+      "position": "Toplam {total} adımın {no}. adımı",
+      "continue": "Sihirbazda devam et",
+      "next": "Devam et",
+      "back": "Geri",
+      "skip": "Bu adımı atla",
+      "draftSaved": "Taslak kaydedildi.",
+      "companyNote": "Buradaki her şey {company} için kaydedilir.",
+      "step": {
+        "find": "Mevcut olanı bul",
+        "kind": "Ürün türü",
+        "category": "Kategori",
+        "basics": "Temel bilgiler",
+        "details": "Ayrıntılar ve açıklama",
+        "offer": "Teklifim",
+        "stock": "Uygunluk",
+        "finish": "Önizle ve yayımla"
+      },
+      "blocked": {
+        "name": "Önce bir ad girin — adı olmayan bir pasaport kaydedilemez.",
+        "passport": "Önce temel bilgileri kaydedin: bu adım pasaporta yazar."
+      },
+      "find": {
+        "hint": "Trientes bulutunda bir pasaport zaten mevcut olabilir — o zaman ikinci bir pasaport yerine yalnızca kendi teklifinizi eklersiniz.",
+        "placeholder": "Ad, marka veya barkod",
+        "search": "Ara",
+        "nothing": "Hiçbir şey bulunamadı. Aşağıda yeni bir pasaport oluşturun.",
+        "sellThis": "Bunu satıyorum",
+        "alreadyMine": "Bunu zaten satıyorsunuz",
+        "createHint": "Böyle bir pasaport henüz yok mu? Yeni bir tane oluşturun — doldurması size ait.",
+        "createNew": "Yeni bir pasaport oluştur"
+      },
+      "category": {
+        "hint": "Kategori, sonraki adımda hangi özelliklerin sorulacağını belirler."
+      },
+      "basics": {
+        "hint": "Ad, menşei ve kapak fotoğrafı. Bu adımdan sonra pasaport artık yayımlanabilir."
+      },
+      "offer": {
+        "hint": "Fiyat, birim ve cashback yalnızca size aittir: pasaport paylaşımlı kalır."
+      },
+      "stock": {
+        "piecesHint": "İlk stoğu bir rafa koyun — ürünü stokta gösteren şey budur.",
+        "current": "Şu anda raflarınızda: {qty}",
+        "slotsHint": "Bir sınıfın müsaitliği programıdır: kontenjanlar oturum başına sayılır",
+        "slotCount": "Programdaki oturumlar: {count}",
+        "toSchedule": "Programı aç"
+      },
+      "finish": {
+        "loading": "Pasaport kontrol ediliyor…",
+        "publishedHint": "Pasaport Trientes bulutunda yayımlandı ve teklifiniz vitrinde",
+        "viewAsBuyer": "Alıcı olarak gör",
+        "toPassport": "Pasaportu panelde aç"
+      },
+      "preview": {
+        "heading": "Alıcının gördüğü gibi",
+        "namePlaceholder": "Henüz adı yok",
+        "note": "Katalogdaki kart. Tam sayfa aşağıdaki bağlantıdan açılır.",
+        "openPage": "Pasaport sayfasını aç",
+        "show": "Önizleme",
+        "hide": "Önizlemeyi gizle"
+      },
+      "saveNext": "Kaydet ve devam et"
     }
   },
   "scanner": {

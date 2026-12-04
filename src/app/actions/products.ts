@@ -17,6 +17,7 @@ import {
   withinDailyLimit,
 } from "@/lib/products/rules";
 import { notifyPassportEvent, stewardCompanyId } from "@/lib/products/notify";
+import { findSimilarProducts, readCatalog } from "@/lib/products/read";
 import { PUBLISH_CONSENT_VERSION, publishReadiness } from "@/lib/products/publish";
 import { levelInputOf } from "@/lib/products/level-input";
 import { TRACKED_FIELDS, diffProduct, validateProductInput, type ProductInput, type TrackedField } from "@/lib/products/validate";
@@ -56,6 +57,47 @@ export async function findProductByGtin(raw: string) {
   return {
     ok: true as const,
     product: product ? { ...product, published: product.publishedAt !== null } : null,
+  };
+}
+
+/**
+ * Поиск паспорта в облаке для шага 1 мастера (ТЗ WPP 9.1, путь «Добавить существующий»).
+ *
+ * Отдельное действие, а не публичный каталог: мастеру нужно знать, нет ли у этого
+ * предприятия предложения к найденному паспорту — иначе «Продаю это» вело бы туда, где
+ * цена уже стоит. Черновиков тут нет по построению (`VISIBLE_PRODUCT`): подключиться к
+ * странице, которой человек не видит, нельзя.
+ */
+export async function searchProductsToSell(companyId: string, q: string) {
+  const userId = await requireUser();
+  if (!userId) return fail("unauth");
+  const company = await editorCompany(companyId, userId);
+  if (!company || !can(company.permissions, "products", "EDIT")) return fail("forbidden");
+
+  const query = (q ?? "").trim();
+  if (query.length < 2) return { ok: true as const, rows: [] };
+
+  const { rows } = await readCatalog({ q: query, page: 1 });
+  const mine = rows.length
+    ? await prisma.productOffer.findMany({
+        where: { companyId, productId: { in: rows.map((r) => r.id) } },
+        select: { productId: true },
+      })
+    : [];
+  const mineIds = new Set(mine.map((m) => m.productId));
+  return {
+    ok: true as const,
+    rows: rows.slice(0, 12).map((r) => ({
+      id: r.id,
+      slug: r.slug,
+      name: r.name,
+      brand: r.brand,
+      kind: r.kind,
+      category: r.category,
+      photoUrl: r.photoUrl,
+      ownerName: r.ownerName,
+      mine: mineIds.has(r.id),
+    })),
   };
 }
 
@@ -378,6 +420,37 @@ export async function withdrawRevision(companyId: string, revisionId: string) {
   });
   await logCompanyAction({ companyId, actorUserId: userId, action: "PRODUCT_REVISION_WITHDRAWN", subject: revisionId });
   return { ok: true as const };
+}
+
+/**
+ * Что показать на последнем шаге мастера (слайс DK): готов ли паспорт к публикации, чего
+ * не хватает и нет ли похожих. Те же функции, что у страницы публикации
+ * (`publishReadiness`, `findSimilarProducts`) — второго правила готовности не заводим.
+ */
+export async function publishPreflight(companyId: string, productId: string) {
+  const userId = await requireUser();
+  if (!userId) return fail("unauth");
+  const [company, product] = await Promise.all([
+    editorCompany(companyId, userId),
+    prisma.product.findFirst({ where: { id: productId, deletedAt: null } }),
+  ]);
+  if (!product) return fail("not_found");
+  // Чужой черновик этот ответ не описывает: снаружи его нет вовсе (решение DH).
+  if (!product.publishedAt && stewardCompanyId(product) !== companyId) return fail("not_found");
+
+  const readiness = publishReadiness(levelInputOf(product));
+  const similar = product.publishedAt
+    ? []
+    : await findSimilarProducts({ name: product.name, brand: product.brand, excludeId: product.id });
+  return {
+    ok: true as const,
+    slug: product.slug,
+    published: product.publishedAt !== null,
+    ready: readiness.ready,
+    missing: readiness.missing,
+    canSign: editKind(product, company) === "direct" && stewardCompanyId(product) === companyId,
+    similar: similar.map((r) => ({ id: r.id, slug: r.slug, name: r.name, brand: r.brand })),
+  };
 }
 
 /**

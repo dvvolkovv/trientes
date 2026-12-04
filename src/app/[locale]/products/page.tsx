@@ -4,9 +4,9 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { SUPPORTED_LOCALES } from "@/lib/locales";
 import { PRODUCT_CATEGORIES } from "@/lib/products/categories";
 import { PRODUCT_KINDS, kindSpec } from "@/lib/products/kinds";
-import { CardIcon } from "@/components/company-card/icons";
 import { readCatalog } from "@/lib/products/read";
 import { ProductBarcodeSearch } from "@/components/product/barcode-search";
+import { ProductCardView } from "@/components/product/card-view";
 
 export const dynamic = "force-dynamic";
 
@@ -107,35 +107,19 @@ export default async function ProductCatalog({
       ) : (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {rows.map((r) => (
-            <Link
+            <ProductCardView
               key={r.id}
               href={`/${locale}/product/${r.slug}`}
-              className="border border-hairline rounded-lg overflow-hidden bg-card hover:border-accent transition-colors"
-            >
-              <div className="aspect-square bg-hairline/30 flex items-center justify-center overflow-hidden">
-                {r.photoUrl ? (
-                  // Чужих хостов тут не бывает: адрес проверен при записи (isOwnMediaUrl).
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={r.photoUrl} alt={r.name} className="w-full h-full object-cover" loading="lazy" />
-                ) : (
-                  // Знак типа позиции вместо эмодзи-коробки: у занятия коробки нет.
-                  <CardIcon name={kindSpec(r.kind).icon} className="h-8 w-8 opacity-40" />
-                )}
-              </div>
-              <div className="p-3">
-                <div className="text-sm font-medium leading-tight mb-1">{r.name}</div>
-                {r.brand ? <div className="text-xs text-muted">{r.brand}</div> : null}
-                <div className="text-[11px] text-muted mt-2 flex items-center gap-2">
-                  <span>{t(`kind.${r.kind}`)}</span>
-                  <span>·</span>
-                  <span>{t(`category.${r.category}`)}</span>
-                  {r.hasVideo ? <span title={t("hasVideo")}>🎬</span> : null}
-                </div>
-                {r.ownerName ? (
-                  <div className="text-[11px] text-accent mt-1">{t("byManufacturer", { name: r.ownerName })}</div>
-                ) : null}
-              </div>
-            </Link>
+              name={r.name}
+              brand={r.brand}
+              photoUrl={r.photoUrl}
+              icon={kindSpec(r.kind).icon}
+              kindLabel={t(`kind.${r.kind}`)}
+              categoryLabel={t(`category.${r.category}`)}
+              hasVideo={r.hasVideo}
+              videoTitle={t("hasVideo")}
+              ownerLine={r.ownerName ? t("byManufacturer", { name: r.ownerName }) : null}
+            />
           ))}
         </div>
       )}

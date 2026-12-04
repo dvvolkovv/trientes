@@ -4464,7 +4464,7 @@
         "paused": "ponuka je pozastavená"
       }
     },
-    "kindHint": "Typ určuje, ako sa meria dostupnosť a ktoré tlačidlo kupujúci dostane. Vyberte ho ako prvé: šablóna vlastností nižšie od neho závisí.",
+    "kindHint": "Typ určuje, ako sa meria dostupnosť a ktoré tlačidlo kupujúci dostane. Najprv ho vyberte: šablóna vlastností od neho závisí",
     "draft": "návrh",
     "draftHeading": "Návrh — len pre váš tím",
     "draftHint": "Tento pas zatiaľ nevidí nikto mimo vašej spoločnosti: nie je v katalógu, vo vyhľadávaní, v mape stránok ani na žiadnej výkladnej stránke. Zverejnite ho v cloude Trientes, keď bude pripravený.",
@@ -4504,6 +4504,73 @@
         "incomplete": "Najprv vyplňte, čo je uvedené vyššie.",
         "consent": "Zaškrtnite políčko so súhlasom vyššie."
       }
+    },
+    "wizard": {
+      "title": "Nová položka",
+      "kicker": "Krok za krokom",
+      "subtitle": "Pas, cena a dostupnosť v jednom postupe. Koncept sa priebežne ukladá.",
+      "position": "Krok {no} z {total}",
+      "continue": "Pokračovať v sprievodcovi",
+      "next": "Pokračovať",
+      "back": "Späť",
+      "skip": "Preskočiť tento krok",
+      "draftSaved": "Koncept uložený.",
+      "companyNote": "Všetko sa tu ukladá pre {company}.",
+      "step": {
+        "find": "Nájsť existujúci",
+        "kind": "Typ položky",
+        "category": "Kategória",
+        "basics": "Základné údaje",
+        "details": "Detaily a popis",
+        "offer": "Moja ponuka",
+        "stock": "Dostupnosť",
+        "finish": "Náhľad a publikovanie"
+      },
+      "blocked": {
+        "name": "Najprv zadajte názov — pas bez neho nemožno uložiť.",
+        "passport": "Najprv uložte základy: tento krok zapisuje do pasu."
+      },
+      "find": {
+        "hint": "Pas môže už existovať v cloude Trientes — potom pridáte len vlastnú ponuku namiesto druhého pasu.",
+        "placeholder": "Názov, značka alebo čiarový kód",
+        "search": "Hľadať",
+        "nothing": "Nenašlo sa nič. Nižšie vytvorte nový pas.",
+        "sellThis": "Toto predávam",
+        "alreadyMine": "Už to predávate",
+        "createHint": "Taký pas ešte nie je? Vytvorte nový — je na vás ho vyplniť.",
+        "createNew": "Vytvoriť nový pas"
+      },
+      "category": {
+        "hint": "Kategória určuje, ktoré vlastnosti sa budú vyžadovať ďalej."
+      },
+      "basics": {
+        "hint": "Názov, pôvod a titulná fotka. Po tomto kroku možno pas už publikovať."
+      },
+      "offer": {
+        "hint": "Cena, jednotka a cashback sú len vaše: pas zostáva zdieľaný."
+      },
+      "stock": {
+        "piecesHint": "Umiestnite prvé zásoby na poličku — tým sa položka zobrazí ako skladom.",
+        "current": "Na vašich poličkách teraz: {qty}",
+        "slotsHint": "Dostupnosť kurzu je jeho rozvrh: miesta sa počítajú na reláciu.",
+        "slotCount": "Relácie v rozvrhu: {count}",
+        "toSchedule": "Otvoriť rozvrh"
+      },
+      "finish": {
+        "loading": "Kontroluje sa pas…",
+        "publishedHint": "Pas je publikovaný v cloude Trientes a vaša ponuka je vo výklade.",
+        "viewAsBuyer": "Zobraziť ako kupujúci",
+        "toPassport": "Otvoriť pas v profile"
+      },
+      "preview": {
+        "heading": "Ako to vidí kupujúci",
+        "namePlaceholder": "Zatiaľ bez názvu",
+        "note": "Karta v katalógu. Celá stránka sa otvorí cez odkaz nižšie.",
+        "openPage": "Otvoriť stránku pasu",
+        "show": "Náhľad",
+        "hide": "Skryť náhľad"
+      },
+      "saveNext": "Uložiť a pokračovať"
     }
   },
   "scanner": {

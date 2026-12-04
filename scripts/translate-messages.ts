@@ -109,6 +109,15 @@ const GLOSSARY: Record<string, string> = {
     // «проект» или «набросок», а Trientes cloud — в «облако Триентес» латиницей.
     "draft (unpublished passport) → черновик (never «проект», never «набросок»)",
     "Trientes cloud → облако Trientes; publish → опубликовать; consent → согласие",
+    // Слайс DK: мастер создания. «Wizard» нельзя переводить «волшебником», а шаг
+    // «Availability» — это наличие (ТЗ), не «доступность»: доступность у нас про
+    // права доступа. «Item type» — тип позиции, как в реестре DG.
+    "wizard (step-by-step form) → мастер (never «волшебник», never «помощник»)",
+    "availability (stock or schedule) → наличие (never «доступность»)",
+    "item type → тип позиции; basics (first wizard step) → основное",
+    // Там же: «Preview and publish» прогон перевёл как «Предпросмотр и опубликовать» —
+    // в названии шага обе части обязаны быть существительными.
+    "preview and publish (step name) → предпросмотр и публикация",
   ].join("\n"),
   hr: [
     "Trientes — brand name, never translate.",
