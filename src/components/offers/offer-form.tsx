@@ -16,6 +16,10 @@ export type OfferInitial = {
   onlineUrl: string;
   status: "ACTIVE" | "PAUSED";
   exists: boolean;
+  /** Условия абонемента (слайс DJ): пусто у любого другого типа и у безлимита. */
+  passVisits: string;
+  passValidDays: string;
+  passAppliesToProductId: string;
 };
 
 /**
@@ -28,12 +32,15 @@ export function OfferForm({
   productId,
   initial,
   productKind = "GOODS",
+  classOffers = [],
 }: {
   companyId: string;
   productId: string;
   initial: OfferInitial;
   /** Тип позиции паспорта (слайс DG): он решает, какие единицы предлагать первыми. */
   productKind?: string;
+  /** Занятия этого же предприятия: к одному из них абонемент можно сузить (ТЗ 11). */
+  classOffers?: { productId: string; name: string }[];
 }) {
   const t = useTranslations("offers");
   const router = useRouter();
@@ -43,6 +50,9 @@ export function OfferForm({
   const [cashback, setCashback] = useState(initial.cashbackPercent);
   const [rules, setRules] = useState(initial.saleRules);
   const [url, setUrl] = useState(initial.onlineUrl);
+  const [passVisits, setPassVisits] = useState(initial.passVisits);
+  const [passValidDays, setPassValidDays] = useState(initial.passValidDays);
+  const [passAppliesTo, setPassAppliesTo] = useState(initial.passAppliesToProductId);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
   const [pending, start] = useTransition();
@@ -123,6 +133,47 @@ export function OfferForm({
         <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://" className={field} />
       </label>
 
+      {productKind === "PASS" ? (
+        <div className="space-y-3 rounded-md border border-hairline p-3">
+          <p className="text-[12.5px] font-semibold">{t("pass.heading")}</p>
+          <div className="grid grid-cols-2 gap-3">
+            <label className="block space-y-1">
+              <span className={label}>{t("pass.visits")}</span>
+              <input
+                value={passVisits}
+                onChange={(e) => setPassVisits(e.target.value)}
+                inputMode="numeric"
+                className={field}
+              />
+            </label>
+            <label className="block space-y-1">
+              <span className={label}>{t("pass.validDays")}</span>
+              <input
+                value={passValidDays}
+                onChange={(e) => setPassValidDays(e.target.value)}
+                inputMode="numeric"
+                className={field}
+              />
+            </label>
+          </div>
+          {classOffers.length > 0 ? (
+            <label className="block space-y-1">
+              <span className={label}>{t("pass.appliesTo")}</span>
+              <select value={passAppliesTo} onChange={(e) => setPassAppliesTo(e.target.value)} className={field}>
+                <option value="">{t("pass.anyClass")}</option>
+                {classOffers.map((o) => (
+                  <option key={o.productId} value={o.productId}>
+                    {o.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ) : null}
+          {/* Пустое поле — «не ограничено», а не ноль: ноль значил бы «нет посещений». */}
+          <p className="text-[11px] text-muted">{t("pass.note")}</p>
+        </div>
+      ) : null}
+
       <label className="block space-y-1">
         <span className={label}>{t("saleRules")}</span>
         <textarea value={rules} onChange={(e) => setRules(e.target.value)} rows={3} maxLength={2000} className={field} />
@@ -141,6 +192,9 @@ export function OfferForm({
                 cashbackPercent: cashback,
                 onlineUrl: url,
                 saleRules: rules,
+                passVisits,
+                passValidDays,
+                passAppliesToProductId: passAppliesTo,
               }),
             )
           }

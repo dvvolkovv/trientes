@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { readProductSchedule } from "@/lib/classes/read";
 import { formatSlotTime, MAX_USER_FUTURE_BOOKINGS } from "@/lib/classes/rules";
 import { BookSlotButton } from "@/components/classes/book-button";
+import { readUsablePassesForProduct } from "@/lib/passes/read";
 
 /**
  * Раздел «Расписание и запись» на паспорте занятия (слайс DI, ТЗ WPP 11).
@@ -41,6 +42,22 @@ export async function ClassSchedule({
       ])
     : [[], 0];
   const booked = new Set(mine.map((b) => b.slotId));
+
+  // Годные абонементы человека на это занятие (слайс DJ, ТЗ 11 «оплачивает или списывает
+  // с абонемента»). Читаются один раз на раздел: предприятие у слотов одного предложения
+  // одно, и запрос на строку был бы тем же дефектом, что в AD.
+  const companyId = slots[0]?.companyId ?? null;
+  const passes =
+    userId && companyId
+      ? await readUsablePassesForProduct({ userId, companyId, productId })
+      : [];
+  const passOptions = passes.map((p) => ({
+    id: p.id,
+    label:
+      p.totalVisits === null
+        ? `#${p.number} ${p.productName}`
+        : `#${p.number} ${p.productName} · ${p.visitsLeft}`,
+  }));
 
   return (
     <section className="mt-10">
@@ -115,7 +132,12 @@ export async function ClassSchedule({
                       {t("book.blocked.sign_in")}
                     </Link>
                   ) : (
-                    <BookSlotButton slotId={slot.id} locale={locale} disabledReason={blocked} />
+                    <BookSlotButton
+                      slotId={slot.id}
+                      locale={locale}
+                      disabledReason={blocked}
+                      passes={passOptions}
+                    />
                   )}
                 </div>
               </li>

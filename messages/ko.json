@@ -1878,7 +1878,8 @@
       "payments": "결제 수락",
       "crypto": "암호화폐 원장",
       "dossiers": "전문가 서류",
-      "classes": "수업 일정"
+      "classes": "수업 일정",
+      "passes": "패스"
     },
     "tileUnit": {
       "points": "지도에 {count}개",
@@ -1900,7 +1901,8 @@
       "payments": "결제 링크",
       "crypto": "장부 내 코인",
       "dossiers": "열람 가능: {count}",
-      "classes": "예정"
+      "classes": "예정",
+      "passes": "활성"
     },
     "tileEmpty": "아직 없음",
     "tileBadge": {
@@ -2113,7 +2115,8 @@
       }
     },
     "acceptsCrypto": "암호화폐 결제를 받습니다",
-    "acquiringCoinsHint": "결제 수납이 연결되어 있어 코인 목록은 결제 서비스에서 가져옵니다. 코인을 직접 선택하지 않습니다: 실제로 구매자가 결제할 수 있는 코인을 서비스가 결정하며, 귀하의 카드에는 그것이 그대로 표시됩니다."
+    "acquiringCoinsHint": "결제 수납이 연결되어 있어 코인 목록은 결제 서비스에서 가져옵니다. 코인을 직접 선택하지 않습니다: 실제로 구매자가 결제할 수 있는 코인을 서비스가 결정하며, 귀하의 카드에는 그것이 그대로 표시됩니다.",
+    "tile": {}
   },
   "cabinet": {
     "kicker": "섹션 · 캐비닛",
@@ -2356,7 +2359,8 @@
         "findPro": "지도에서 전문가 찾기",
         "orders": "콜, 견적, 문서 및 점수",
         "dossier": "고용주에게 공개하는 학위증 및 허가증",
-        "classes": "예약한 수업과 해당 티켓"
+        "classes": "예약한 수업과 해당 티켓",
+        "passes": "활성화한 패스"
       }
     },
     "appearance": {
@@ -3929,6 +3933,21 @@
         "subject": "수업 진행 담당자로 배정되었습니다",
         "body": "{company}이(가) 당신을 “{name}” 진행 담당자로 배정했습니다. 수업 수: {count}. 첫 수업: {when}."
       }
+    },
+    "passes": {
+      "issued": {
+        "subject": "귀하의 {company} 이용권",
+        "body": "{company}의 패스: {name} ({terms}).\n\n활성화 코드: {code}\n\nTrientes 캐비닛에서 활성화하세요 — 그 순간부터 유효 기간이 시작됩니다. 코드는 {until}까지 유효합니다."
+      },
+      "visit": {
+        "subject": "이용권에 방문이 기록되었습니다",
+        "body": "{company}에서 귀하의 패스 «{name}»에 방문이 집계되었습니다. 남은 방문: {left}."
+      },
+      "terms": {
+        "unlimited": "무제한 방문",
+        "visits": "{count}회 방문",
+        "days": "활성화 후 {count}일"
+      }
     }
   },
   "captcha": {
@@ -4132,7 +4151,10 @@
         "m": "m",
         "m2": "m²",
         "hour": "시간",
-        "service": "서비스"
+        "service": "서비스",
+        "place": "좌석",
+        "visit": "회 방문",
+        "license": "라이선스"
       },
       "returns": "반품",
       "returnDays": "{days}일",
@@ -4550,10 +4572,21 @@
       "url_invalid": "링크는 http:// 또는 https://로 시작해야 합니다.",
       "product_not_found": "이 패스포트는 삭제되었거나 중단되었거나 다른 패스포트에 병합되었습니다.",
       "not_found": "변경할 오퍼가 없습니다.",
-      "failed": "저장할 수 없습니다."
+      "failed": "저장할 수 없습니다.",
+      "visits_invalid": "방문 수: 정수, 또는 비워 두면 무제한.",
+      "valid_days_invalid": "유효기간: 일 수는 정수, 또는 비워 두면 됨.",
+      "pass_target_invalid": "귀사에서 운영하는 클래스를 선택하세요."
     },
     "unitsForKind": "이 유형에 맞음",
-    "unitsAll": "모든 단위"
+    "unitsAll": "모든 단위",
+    "pass": {
+      "heading": "패스 조건",
+      "visits": "방문 수(비워 두면 — 무제한)",
+      "validDays": "유효 기간, 활성화 후 일수",
+      "appliesTo": "해당 클래스에 적용",
+      "anyClass": "이 회사의 모든 클래스",
+      "note": "빈 칸은 0이 아니라 ‘제한 없음’을 의미합니다. 기간은 구매자가 패스를 활성화한 때부터 시작됩니다."
+    }
   },
   "warehouses": {
     "title": "창고",
@@ -5739,7 +5772,13 @@
     },
     "openCustomer": "고객 카드",
     "payAddress": "수신 주소",
-    "payTxHash": "트랜잭션 해시"
+    "payTxHash": "트랜잭션 해시",
+    "passHeading": "패스 구매자",
+    "passEmail": "구매자 이메일",
+    "passName": "발급 대상자 (활성화 전에 패스에 기재된 구매자 이름)",
+    "passHint": "패스는 판매와 함께 발급되며 활성화 코드는 즉시 이메일로 전송됩니다. 이메일이 없으면 — 아래 코드를 구매자에게 전달하세요.",
+    "passCodes": "활성화 코드",
+    "passCodesHint": "한 번만 표시됨: 해시만 저장됩니다. 구매자는 본인 계정에서 패스를 활성화합니다."
   },
   "receipt": {
     "title": "영수증",
@@ -6984,7 +7023,7 @@
     "inTimezone": "장소의 현지 시간 ({tz})",
     "seatsLeft": "{capacity} 중 {left} 자리 남음",
     "seatsNone": "남은 자리 없음",
-    "more": "앞으로 예정된 수업 {count}개 더 있음",
+    "more": "앞으로 더 많은 수업: {count}",
     "payNote": "예약하면 자리를 확보합니다. 결제는 플랫폼 밖에서 판매자가 처리합니다.",
     "book": {
       "action": "자리 예약",
@@ -7005,8 +7044,17 @@
         "slot_full": "방금 마지막 자리가 예약되었습니다",
         "slot_started": "이 수업은 이미 시작되었습니다",
         "slot_cancelled": "이 수업은 취소되었습니다",
-        "too_many": "이미 향후 예약이 20건 있습니다"
-      }
+        "too_many": "이미 향후 예약이 20건 있습니다",
+        "pass_not_found": "해당 패스는 사용자 소유가 아니거나 다른 회사의 것입니다.",
+        "not_activated": "패스가 아직 활성화되지 않았습니다.",
+        "expired": "패스가 만료되었습니다.",
+        "used_up": "해당 패스에 남은 방문 수가 없습니다.",
+        "cancelled": "패스가 취소되었습니다.",
+        "too_soon": "몇 분 전에 방문이 이미 집계되었습니다.",
+        "wrong_product": "이 패스는 다른 클래스용입니다.",
+        "not_active": "패스가 활성 상태가 아닙니다."
+      },
+      "withPass": "내 패스 사용({pass})"
     },
     "ticket": {
       "title": "수업 티켓",
@@ -7144,6 +7192,197 @@
         "already_started": "수업이 이미 시작되었습니다"
       },
       "started": "수업은 이미 시작되었습니다 — 진행됐든 아니든, 그 사실을 가장 정직하게 보여 주는 것은 출석 기록입니다."
+    }
+  },
+  "passes": {
+    "state": {
+      "ISSUED": "미활성화",
+      "ACTIVE": "활성",
+      "EXPIRED": "만료",
+      "USED_UP": "모든 방문 사용됨",
+      "CANCELLED": "취소됨"
+    },
+    "card": {
+      "holder": "소지자",
+      "period": "유효기간",
+      "visits": "방문",
+      "visitsOf": "{total} 중 {left} 남음",
+      "unlimitedUsed": "무제한 · {used}회 사용됨",
+      "number": "번호",
+      "qrHint": "입장 시 이 코드를 보여주세요",
+      "appliesTo": "적용 대상",
+      "noPeriod": "활성화 시 시작"
+    },
+    "activate": {
+      "title": "이용권 활성화",
+      "subtitle": "판매자가 보낸 이메일의 활성화 코드를 입력하세요.",
+      "label": "활성화 코드",
+      "submit": "활성화",
+      "sending": "활성화 중…",
+      "hint": "유효 기간은 이용권이 판매된 시점이 아니라 활성화한 시점부터 시작됩니다.",
+      "myPasses": "내 이용권",
+      "error": {
+        "unauth": "먼저 로그인하세요 — 이용권은 내 보관함에 저장됩니다.",
+        "code_invalid": "Trientes 코드가 아닙니다. 형식은 TRN-XXXX-XXXX입니다.",
+        "not_found": "이 코드의 이용권이 없습니다. 판매자가 보낸 메일을 확인하세요.",
+        "already_activated": "이 이용권은 이미 활성화되었습니다.",
+        "cancelled": "판매자가 이 이용권을 취소했습니다.",
+        "activation_expired": "코드가 만료되었습니다 — 판매자에게 새 코드를 요청하세요.",
+        "too_many": "이 계정에 활성화된 이용권이 너무 많습니다.",
+        "forbidden": "허용되지 않습니다."
+      }
+    },
+    "mine": {
+      "title": "내 이용권",
+      "subtitle": "직접 활성화한 이용권입니다. 입장 시 카드를 보여주세요.",
+      "empty": "아직 이용권이 없습니다. 위에 활성화 코드를 입력하세요."
+    },
+    "mark": {
+      "heading": "방문 체크인",
+      "submit": "방문 처리",
+      "sending": "저장 중…",
+      "note": "메모(선택)",
+      "doneLeft": "방문 처리됨 · {left} 남음",
+      "doneUnlimited": "방문 처리됨",
+      "blocked": {
+        "not_activated": "보유자가 아직 이 이용권을 활성화하지 않았습니다.",
+        "expired": "이용권이 만료되었습니다.",
+        "used_up": "모든 방문 횟수를 사용했습니다.",
+        "cancelled": "이용권이 취소되었습니다.",
+        "too_soon": "방문이 몇 분 전에 이미 처리되었습니다.",
+        "wrong_product": "이 이용권은 다른 수업용입니다.",
+        "not_active": "이용권이 활성 상태가 아닙니다."
+      },
+      "error": {
+        "unauth": "먼저 로그인하세요.",
+        "forbidden": "이 회사의 방문을 체크인할 수 없습니다.",
+        "not_found": "패스를 찾을 수 없습니다.",
+        "not_activated": "보유자가 아직 이 패스를 활성화하지 않았습니다.",
+        "expired": "패스가 만료되었습니다.",
+        "used_up": "모든 방문 횟수를 사용했습니다.",
+        "cancelled": "패스가 취소되었습니다.",
+        "too_soon": "몇 분 전에 방문이 기록되었습니다 — 아래 기록을 확인하세요.",
+        "wrong_product": "이 패스는 다른 수업용입니다.",
+        "not_active": "패스가 활성 상태가 아닙니다."
+      }
+    },
+    "revert": {
+      "open": "이 방문 되돌리기",
+      "reason": "이유",
+      "submit": "되돌리기",
+      "sending": "저장 중…",
+      "error": {
+        "unauth": "먼저 로그인하세요.",
+        "forbidden": "허용되지 않습니다.",
+        "not_found": "방문을 찾을 수 없습니다.",
+        "reason_required": "간단히 이유를 적어 주세요.",
+        "already_reverted": "이 방문은 이미 되돌려졌습니다."
+      }
+    },
+    "history": {
+      "heading": "방문: {count}",
+      "empty": "아직 방문이 없습니다.",
+      "atDoor": "입구에서 체크인함",
+      "reverted": "되돌림",
+      "reason": "이유: {reason}",
+      "auto": {
+        "booking_cancelled": "예약이 취소됨",
+        "slot_cancelled": "수업이 판매자에 의해 취소되었습니다"
+      }
+    },
+    "cancelledWith": "판매자가 이 패스를 취소함: {reason}",
+    "staffOnlyHistory": "방문 일자는 회사 직원에게만 표시됩니다.",
+    "openInCabinet": "내 캐비닛에서 열기",
+    "openPassport": "패스 설명 열기",
+    "payOutside": "결제는 플랫폼 밖에서 판매자가 처리합니다."
+  },
+  "cabinetPasses": {
+    "title": "패스",
+    "subtitle": "내가 발급한 패스: 활성화 코드, 방문, 유효기간.",
+    "notListed": "회사가 아직 등록되지 않아 구매자가 패스를 볼 수 없습니다.",
+    "empty": "여기에 아직 패스가 없습니다.",
+    "noHolder": "아직 활성화되지 않음",
+    "filter": {
+      "all": "전체",
+      "issued": "활성화 대기",
+      "active": "활성",
+      "closed": "종료"
+    },
+    "row": {
+      "state": "상태",
+      "visits": "방문",
+      "issued": "발급",
+      "email": "코드 수신인",
+      "codePrefix": "코드 접두사",
+      "sale": "판매",
+      "openSale": "영수증 열기",
+      "cancelReason": "취소 사유"
+    },
+    "issue": {
+      "heading": "수동으로 패스 발급",
+      "tillHint": "계산대에서의 판매는 패스를 자동으로 발급하고 코드를 이메일로 보냅니다. 종이로 판매했거나 증정한 패스에는 이 양식을 사용하세요.",
+      "product": "패스",
+      "defaults": "오퍼 조건: {visits}, {days}",
+      "unlimited": "무제한 방문",
+      "noExpiry": "만료 없음",
+      "visits": "방문 횟수(비워두면 무제한)",
+      "validDays": "유효 기간(일)",
+      "email": "구매자 이메일",
+      "name": "발급 대상자 (활성화 전에 패스에 표시되는 구매자 이름)",
+      "count": "수량",
+      "submit": "발급",
+      "sending": "발급 중…",
+      "noOffers": "먼저 패스 항목을 추가하세요: «Pass» 종류의 패스포트에 가격을 설정하세요.",
+      "codesTitle": "활성화 코드",
+      "codesOnce": "코드는 한 번만 표시되며 해시만 저장됩니다.",
+      "emailSent": "{email}로 이메일 발송됨.",
+      "emailNotSent": "이메일이 발송되지 않았습니다 — 구매자에게 코드를 직접 전달하세요.",
+      "error": {
+        "unauth": "먼저 로그인하세요.",
+        "forbidden": "이 회사에 대해 패스를 발급할 수 없습니다.",
+        "not_found": "찾을 수 없음.",
+        "offer_not_found": "이 패스포트에 대한 활성 오퍼가 없습니다.",
+        "not_a_pass": "이 항목은 패스가 아닙니다.",
+        "visits_invalid": "방문 횟수: 정수이거나, 비워두면 무제한.",
+        "valid_days_invalid": "유효 기간: 일수는 정수이거나 비워두세요.",
+        "email_invalid": "이메일 주소 형식이 올바르지 않습니다.",
+        "count_invalid": "수량: 1부터 20까지.",
+        "name_too_long": "이름이 너무 깁니다.",
+        "daily_limit": "일일 패스 발급 한도에 도달했습니다."
+      },
+      "daysValue": "{count}일",
+      "visitsValue": "{count}회 방문"
+    },
+    "reissue": {
+      "heading": "코드 다시 보내기",
+      "email": "이메일",
+      "submit": "새 코드 발급",
+      "sending": "전송 중…",
+      "replaced": "이전 코드는 더 이상 작동하지 않습니다.",
+      "emailSent": "{email}로 이메일 발송됨.",
+      "emailNotSent": "이메일이 발송되지 않았습니다 — 구매자에게 코드를 직접 전달하세요.",
+      "error": {
+        "unauth": "먼저 로그인하세요.",
+        "forbidden": "권한이 없습니다.",
+        "not_found": "패스를 찾을 수 없습니다.",
+        "already_activated": "해당 패스는 이미 활성화되었습니다 — 소지자의 보관함에 있습니다.",
+        "cancelled": "패스가 취소되었습니다.",
+        "email_invalid": "해당 이메일 주소가 올바르지 않아 보입니다."
+      }
+    },
+    "cancel": {
+      "heading": "패스 취소",
+      "open": "패스 취소",
+      "reason": "이유 — 소지자가 보게 됩니다",
+      "submit": "취소",
+      "sending": "취소하는 중…",
+      "error": {
+        "unauth": "먼저 로그인하세요.",
+        "forbidden": "권한이 없습니다.",
+        "not_found": "패스를 찾을 수 없습니다.",
+        "already_cancelled": "이미 취소되었습니다.",
+        "reason_required": "짧게 이유를 적어 주세요."
+      }
     }
   }
 }

@@ -8,6 +8,7 @@
  */
 import { CURRENCIES } from "@/lib/currency";
 import { safeHttpUrl } from "@/lib/safe-url";
+import { validateOfferPass } from "@/lib/passes/rules";
 
 /**
  * Валюта цены — фиатная часть того же списка, что сайт уже умеет показывать. Второй
@@ -64,6 +65,11 @@ export type OfferInput = {
   cashbackPercent: string;
   onlineUrl: string | null;
   saleRules: string | null;
+  /// Условия абонемента (слайс DJ) — у предложения, а не у паспорта: обязательство
+  /// исполняет продавец. Пусто у позиции не-абонемента и у безлимита.
+  passVisits?: string;
+  passValidDays?: string;
+  passAppliesToProductId?: string | null;
 };
 
 export type OfferValue = {
@@ -73,9 +79,19 @@ export type OfferValue = {
   cashbackPercent: number | null;
   onlineUrl: string | null;
   saleRules: string | null;
+  passVisits: number | null;
+  passValidDays: number | null;
+  passAppliesToProductId: string | null;
 };
 
-export type OfferReason = "price_invalid" | "currency_invalid" | "unit_invalid" | "cashback_invalid" | "url_invalid";
+export type OfferReason =
+  | "price_invalid"
+  | "currency_invalid"
+  | "unit_invalid"
+  | "cashback_invalid"
+  | "url_invalid"
+  | "visits_invalid"
+  | "valid_days_invalid";
 
 export function validateOffer(input: OfferInput): { ok: true; value: OfferValue } | { ok: false; reason: OfferReason } {
   const price = parseAmount(input.price);
@@ -101,6 +117,15 @@ export function validateOffer(input: OfferInput): { ok: true; value: OfferValue 
   if (onlineRaw && !onlineUrl) return { ok: false, reason: "url_invalid" };
 
   const rules = (input.saleRules ?? "").trim();
+
+  // Пределы абонемента живут в своём модуле и читаются отсюда импортом: второй список
+  // чисел разошёлся бы с первым (болезнь списка локалей из уборки AU).
+  const pass = validateOfferPass({
+    visits: input.passVisits ?? "",
+    validDays: input.passValidDays ?? "",
+  });
+  if (!pass.ok) return { ok: false, reason: pass.reason };
+
   return {
     ok: true,
     value: {
@@ -110,6 +135,9 @@ export function validateOffer(input: OfferInput): { ok: true; value: OfferValue 
       cashbackPercent,
       onlineUrl,
       saleRules: rules ? rules.slice(0, MAX_SALE_RULES) : null,
+      passVisits: pass.value.visits,
+      passValidDays: pass.value.validDays,
+      passAppliesToProductId: (input.passAppliesToProductId ?? "").trim() || null,
     },
   };
 }

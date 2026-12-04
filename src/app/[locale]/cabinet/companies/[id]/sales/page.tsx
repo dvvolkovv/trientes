@@ -71,6 +71,7 @@ export default async function CompanySalesPage({
             listPrice: i.listPrice,
             cashbackPercent: i.cashbackPercent,
             service: i.stock === null,
+            pass: i.kind === "PASS",
           }))}
           stock={stock}
         />

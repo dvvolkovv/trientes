@@ -22,6 +22,7 @@ import {
   type SeriesReason,
 } from "@/lib/classes/rules";
 import { generateTicketToken, hashTicketToken, ticketUrl } from "@/lib/classes/ticket";
+import { AUTO_REVERT_REASONS, markAllowed, type MarkReason } from "@/lib/passes/rules";
 import { pickLocale } from "@/lib/locales";
 import { notifyInstructorAssigned, notifySlotCancelled } from "@/lib/classes/notify";
 
@@ -233,16 +234,31 @@ export async function cancelClassSlot(input: {
   const reason = input.reason.trim();
   if (reason.length < MIN_REASON) return { ok: false, reason: "reason_required" };
 
-  await prisma.$transaction([
-    prisma.classSlot.update({
+  await prisma.$transaction(async (tx) => {
+    await tx.classSlot.update({
       where: { id: slot.id },
       data: { status: "CANCELLED", cancelReason: reason, cancelledAt: new Date() },
-    }),
-    prisma.classBooking.updateMany({
+    });
+    await tx.classBooking.updateMany({
       where: { slotId: slot.id, status: "BOOKED" },
       data: { status: "CANCELLED", cancelledAt: new Date(), cancelledBySeller: true },
-    }),
-  ]);
+    });
+    // Занятие отменил продавец — значит посещения, списанные с абонементов на него,
+    // возвращаются всем (слайс DJ): человек не виноват, что занятие не состоялось.
+    const visits = await tx.passVisit.findMany({
+      where: { slotId: slot.id, revertedAt: null },
+      select: { id: true, passId: true },
+    });
+    for (const v of visits) {
+      const reverted = await tx.passVisit.updateMany({
+        where: { id: v.id, revertedAt: null },
+        data: { revertedAt: new Date(), revertReason: AUTO_REVERT_REASONS[1] },
+      });
+      if (reverted.count > 0) {
+        await tx.pass.update({ where: { id: v.passId }, data: { usedVisits: { decrement: 1 } } });
+      }
+    }
+  });
 
   await logCompanyAction({
     companyId: slot.companyId,
@@ -326,7 +342,16 @@ export async function markClassAttendance(input: {
  */
 export async function bookClassSlot(input: {
   slotId: string;
-}): Promise<{ ok: true; ticket: string } | Fail<"slot_cancelled" | "slot_started" | "slot_full" | "already_booked" | "too_many">> {
+  /**
+   * Записаться **по абонементу** (слайс DJ, ТЗ 11 «оплачивает или списывает с
+   * абонемента»). Посещение списывается при записи: место занято, и покрыть его обязан
+   * абонемент. Отмена записи возвращает посещение; неявка — нет: место держали.
+   */
+  passId?: string | null;
+}): Promise<
+  | { ok: true; ticket: string; passLeft?: number | null }
+  | Fail<"slot_cancelled" | "slot_started" | "slot_full" | "already_booked" | "too_many" | MarkReason | "pass_not_found">
+> {
   const userId = await viewer();
   if (!userId) return { ok: false, reason: "unauth" };
 
@@ -338,6 +363,8 @@ export async function bookClassSlot(input: {
       startsAt: true,
       capacity: true,
       bookedSeats: true,
+      companyId: true,
+      productId: true,
       offer: {
         select: {
           status: true,
@@ -369,7 +396,45 @@ export async function bookClassSlot(input: {
   });
   if (!allowed.ok) return { ok: false, reason: allowed.reason };
 
+  // Абонемент сверяется **до** записи, чтобы отказать словами, ничего не записав; решающей
+  // проверкой остаётся получившееся число внутри транзакции (приём BC/DI).
+  let pass: {
+    id: string;
+    status: "ISSUED" | "ACTIVE" | "CANCELLED";
+    totalVisits: number | null;
+    usedVisits: number;
+    expiresAt: Date | null;
+    activationExpiresAt: Date;
+    appliesToProductId: string | null;
+  } | null = null;
+  if (input.passId) {
+    pass = await prisma.pass.findFirst({
+      // Абонемент — свой, этого же предприятия: чужое занятие им не оплачивается.
+      where: { id: input.passId, holderUserId: userId, companyId: slot.companyId },
+      select: {
+        id: true,
+        status: true,
+        totalVisits: true,
+        usedVisits: true,
+        expiresAt: true,
+        activationExpiresAt: true,
+        appliesToProductId: true,
+      },
+    });
+    if (!pass) return { ok: false, reason: "pass_not_found" };
+    const okPass = markAllowed(pass, {
+      now: new Date(),
+      // Запись на занятие — не вход в зал: две записи подряд на разные занятия законны,
+      // поэтому окно двойного нажатия тут не считается.
+      lastVisitAt: null,
+      productId: slot.productId,
+      appliesToProductId: pass.appliesToProductId,
+    });
+    if (!okPass.ok) return { ok: false, reason: okPass.reason };
+  }
+
   const token = generateTicketToken();
+  let passLeft: number | null | undefined;
   try {
     await prisma.$transaction(async (tx) => {
       const updated = await tx.classSlot.update({
@@ -382,8 +447,9 @@ export async function bookClassSlot(input: {
       if (updated.bookedSeats > updated.capacity || updated.status !== "SCHEDULED") {
         throw new Error("slot_full");
       }
+      let bookingId: string;
       if (mine) {
-        await tx.classBooking.update({
+        const row = await tx.classBooking.update({
           where: { id: mine.id },
           data: {
             status: "BOOKED",
@@ -393,21 +459,50 @@ export async function bookClassSlot(input: {
             markedAt: null,
             markedById: null,
           },
+          select: { id: true },
         });
+        bookingId = row.id;
       } else {
-        await tx.classBooking.create({
+        const row = await tx.classBooking.create({
           data: { slotId: slot.id, userId, ticketHash: hashTicketToken(token) },
+          select: { id: true },
         });
+        bookingId = row.id;
+      }
+
+      if (pass) {
+        const after = await tx.pass.update({
+          where: { id: pass.id },
+          data: { usedVisits: { increment: 1 } },
+          select: { usedVisits: true, totalVisits: true, status: true, expiresAt: true },
+        });
+        // Та же проверка после применения, что у кассы и у склада: `UPDATE … increment`
+        // строку блокирует, поэтому две одновременные записи последним посещением не
+        // пройдут обе.
+        const now2 = new Date();
+        if (
+          after.status !== "ACTIVE" ||
+          (after.totalVisits !== null && after.usedVisits > after.totalVisits) ||
+          (after.expiresAt && after.expiresAt.getTime() <= now2.getTime())
+        ) {
+          throw new Error("used_up");
+        }
+        await tx.passVisit.create({
+          data: { passId: pass.id, slotId: slot.id, bookingId, at: now2, markedById: userId },
+        });
+        passLeft = after.totalVisits === null ? null : Math.max(0, after.totalVisits - after.usedVisits);
       }
     });
   } catch (e) {
     if (e instanceof Error && e.message === "slot_full") return { ok: false, reason: "slot_full" };
+    if (e instanceof Error && e.message === "used_up") return { ok: false, reason: "used_up" };
     throw e;
   }
 
   revalidatePath(`/product/${slot.offer.product.slug}`);
   revalidatePath("/cabinet/classes");
-  return { ok: true, ticket: token };
+  if (pass) revalidatePath("/cabinet/passes");
+  return { ok: true, ticket: token, passLeft };
 }
 
 /** Снять свою запись — до начала занятия. Освободившееся место возвращается в слот. */
@@ -429,20 +524,37 @@ export async function cancelClassBooking(input: {
   if (!booking || booking.userId !== userId) return { ok: false, reason: "not_found" };
   if (!cancelBookingAllowed(booking, booking.slot, new Date())) return { ok: false, reason: "too_late" };
 
-  await prisma.$transaction([
-    prisma.classBooking.update({
+  await prisma.$transaction(async (tx) => {
+    await tx.classBooking.update({
       where: { id: booking.id },
       data: { status: "CANCELLED", cancelledAt: new Date(), cancelledBySeller: false },
-    }),
+    });
     // Счётчик не уходит в минус: отрицательных занятых мест не бывает, а расхождение
     // здесь означало бы дефект, а не состояние (правило сверки остатков BC).
-    prisma.classSlot.update({
+    await tx.classSlot.update({
       where: { id: booking.slot.id },
       data: { bookedSeats: { decrement: booking.slot.bookedSeats > 0 ? 1 : 0 } },
-    }),
-  ]);
+    });
+    // Посещение, которым была покрыта запись, возвращается в абонемент (слайс DJ):
+    // человек передумал до начала, место освободилось. Неявка посещение **не**
+    // возвращает — место держали. Пометка, а не удаление строки: журналы неизменяемы.
+    const visit = await tx.passVisit.findFirst({
+      where: { bookingId: booking.id, revertedAt: null },
+      select: { id: true, passId: true },
+    });
+    if (visit) {
+      const reverted = await tx.passVisit.updateMany({
+        where: { id: visit.id, revertedAt: null },
+        data: { revertedAt: new Date(), revertReason: AUTO_REVERT_REASONS[0] },
+      });
+      if (reverted.count > 0) {
+        await tx.pass.update({ where: { id: visit.passId }, data: { usedVisits: { decrement: 1 } } });
+      }
+    }
+  });
 
   revalidatePath("/cabinet/classes");
+  revalidatePath("/cabinet/passes");
   return { ok: true };
 }
 

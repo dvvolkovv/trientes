@@ -1,7 +1,9 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   CASHBACK_MAX,
   OFFER_CURRENCIES,
+  OFFER_UNITS,
   availabilityOf,
   isServiceUnit,
   offerVisible,
@@ -45,8 +47,23 @@ describe("validateOffer", () => {
         cashbackPercent: 5,
         onlineUrl: "https://shop.example.org/item",
         saleRules: null,
+        // Условия абонемента (слайс DJ): у обычного товара их нет, и это null, а не ноль.
+        passVisits: null,
+        passValidDays: null,
+        passAppliesToProductId: null,
       },
     });
+  });
+
+  it("принимает условия абонемента и отвергает ноль посещений", () => {
+    const pass = { ...offer, unit: "visit", passVisits: "10", passValidDays: "60" };
+    const ok = validateOffer(pass);
+    expect(ok.ok && ok.value.passVisits).toBe(10);
+    expect(ok.ok && ok.value.passValidDays).toBe(60);
+    // Пустое поле — «не ограничено», ноль — негодное значение (правило BD).
+    const unlimited = validateOffer({ ...pass, passVisits: "" });
+    expect(unlimited.ok && unlimited.value.passVisits).toBeNull();
+    expect(validateOffer({ ...pass, passVisits: "0" })).toEqual({ ok: false, reason: "visits_invalid" });
   });
 
   it("keeps the currency inside the list the site already shows", () => {
@@ -127,5 +144,26 @@ describe("isServiceUnit", () => {
 
   it("товарные единицы услугой не считает — иначе остаток перестал бы считаться", () => {
     for (const unit of ["pcs", "pack", "kg", "l", "m2"]) expect(isServiceUnit(unit)).toBe(false);
+  });
+});
+
+describe("слова единиц измерения", () => {
+  it("у каждой единицы есть подпись и в форме продавца, и в разделе «где взять»", () => {
+    // Живой прогон DJ нашёл это в логе прода: слайс DG завёл `place`, `visit` и
+    // `license`, подписи им дал только в `offers.units`, и раздел «где взять» на
+    // паспорте занятия **падал** с `MISSING_MESSAGE` на любом языке, кроме английского.
+    // Граница тут, а не в глазах: новая единица без слов не должна компилироваться мимо.
+    const en = JSON.parse(readFileSync("messages/en.json", "utf8")) as {
+      offers: { units: Record<string, string> };
+      products: { whereToBuy: { units: Record<string, string> } };
+    };
+    for (const unit of OFFER_UNITS) {
+      expect(en.offers.units[unit], `offers.units.${unit}`).toBeTruthy();
+      expect(en.products.whereToBuy.units[unit], `products.whereToBuy.units.${unit}`).toBeTruthy();
+    }
+    // И наоборот: слов для исчезнувших единиц не держим.
+    for (const key of Object.keys(en.products.whereToBuy.units)) {
+      expect(OFFER_UNITS as readonly string[], `stale unit ${key}`).toContain(key);
+    }
   });
 });

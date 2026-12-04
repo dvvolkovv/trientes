@@ -1878,7 +1878,8 @@
       "payments": "Ödemeleri kabul et",
       "crypto": "Kripto Defteri",
       "dossiers": "Uzman dosyaları",
-      "classes": "Ders programı"
+      "classes": "Ders programı",
+      "passes": "Geçişler"
     },
     "tileUnit": {
       "points": "{count} haritada",
@@ -1900,7 +1901,8 @@
       "payments": "ödeme bağlantısı",
       "crypto": "defterdeki coinler",
       "dossiers": "Size açık: {count}",
-      "classes": "yaklaşan"
+      "classes": "yaklaşan",
+      "passes": "aktif"
     },
     "tileEmpty": "henüz bir şey yok",
     "tileBadge": {
@@ -2113,7 +2115,8 @@
       }
     },
     "acceptsCrypto": "Kripto para ile ödemeyi kabul ediyoruz",
-    "acquiringCoinsHint": "Ödeme kabulü bağlandığı için coin listesi ödeme hizmetinden gelir. Coinleri siz seçmezsiniz: alıcının gerçekte hangi coinlerle ödeyebileceğine hizmet karar verir ve kartınız da tam olarak bunu gösterir."
+    "acquiringCoinsHint": "Ödeme kabulü bağlandığı için coin listesi ödeme hizmetinden gelir. Coinleri siz seçmezsiniz: alıcının gerçekte hangi coinlerle ödeyebileceğine hizmet karar verir ve kartınız da tam olarak bunu gösterir.",
+    "tile": {}
   },
   "cabinet": {
     "kicker": "Bölüm · Kabin",
@@ -2356,7 +2359,8 @@
         "findPro": "Haritadaki profesyoneller",
         "orders": "Aramalar, kotasyonlar, eylemler ve skorlar",
         "dossier": "İşverenlere açtığınız diplomalar ve izinler",
-        "classes": "Rezerve ettiğiniz dersler ve bunlara ait biletler"
+        "classes": "Rezerve ettiğiniz dersler ve bunlara ait biletler",
+        "passes": "Etkinleştirdiğiniz geçişler"
       }
     },
     "appearance": {
@@ -3929,6 +3933,21 @@
         "subject": "Dersleri yürütmek üzere görevlendirildiniz",
         "body": "{company}, “{name}”i yürütmeniz için sizi görevlendirdi. Ders sayısı: {count}. İlki: {when}."
       }
+    },
+    "passes": {
+      "issued": {
+        "subject": "{company} için geçişiniz",
+        "body": "{company} tarafından verilen geçiş: {name} ({terms}).\n\nAktivasyon kodu: {code}\n\nBunu Trientes panelinizde etkinleştirin — geçerlilik süresi o anda başlar. Kod {until} tarihine kadar geçerlidir."
+      },
+      "visit": {
+        "subject": "Geçişiniz için bir ziyaret sayıldı",
+        "body": "{company} bünyesinde «{name}» geçişiniz için bir ziyaret sayıldı. Kalan ziyaret: {left}."
+      },
+      "terms": {
+        "unlimited": "sınırsız ziyaret",
+        "visits": "{count} ziyaret",
+        "days": "Aktivasyondan itibaren {count} gün"
+      }
     }
   },
   "captcha": {
@@ -4132,7 +4151,10 @@
         "m": "m",
         "m2": "m²",
         "hour": "saat",
-        "service": "hizmet"
+        "service": "hizmet",
+        "place": "yer",
+        "visit": "ziyaret",
+        "license": "lisans"
       },
       "returns": "İadeler",
       "returnDays": "{days} gün",
@@ -4550,10 +4572,21 @@
       "url_invalid": "Bağlantı http:// veya https:// ile başlamalı.",
       "product_not_found": "Bu pasaport silinmiş, askıya alınmış ya da başkasıyla birleştirilmiş.",
       "not_found": "Değiştirilecek ilan yok.",
-      "failed": "Kaydedilemedi."
+      "failed": "Kaydedilemedi.",
+      "visits_invalid": "Ziyaret sayısı: tam sayı olmalı, sınırsız için boş bırakın.",
+      "valid_days_invalid": "Geçerlilik: gün cinsinden tam sayı olmalı veya boş bırakın.",
+      "pass_target_invalid": "Şirketinizin yürüttüğü bir sınıf seçin."
     },
     "unitsForKind": "Bu türe uygun",
-    "unitsAll": "Tüm birimler"
+    "unitsAll": "Tüm birimler",
+    "pass": {
+      "heading": "Kart koşulları",
+      "visits": "Ziyaret sayısı (boş — sınırsız)",
+      "validDays": "Geçerlilik, aktivasyondan itibaren gün",
+      "appliesTo": "Bu sınıfa uygulanır",
+      "anyClass": "Bu şirketin herhangi bir sınıfı",
+      "note": "Boş alan «sınırsız» demektir, sıfır değil. Süre, alıcı kartı etkinleştirdiğinde başlar."
+    }
   },
   "warehouses": {
     "title": "Depolar",
@@ -5739,7 +5772,13 @@
     },
     "openCustomer": "Müşteri kartı",
     "payAddress": "Alıcı adresi",
-    "payTxHash": "İşlem hash'i"
+    "payTxHash": "İşlem hash'i",
+    "passHeading": "Kart alıcısı",
+    "passEmail": "Alıcının e-postası",
+    "passName": "Verildiği kişi (aktivasyondan önce geçişte alıcının adı)",
+    "passHint": "Kart satışla birlikte düzenlenir ve etkinleştirme kodu hemen e-postayla gönderilir. E-posta yoksa — aşağıdaki kodu alıcıya verin.",
+    "passCodes": "Aktivasyon kodları",
+    "passCodesHint": "Yalnızca bir kez gösterilir: yalnızca karma saklanır. Alıcı kartı kendi panelinden etkinleştirir."
   },
   "receipt": {
     "title": "Fiş",
@@ -6984,7 +7023,7 @@
     "inTimezone": "Mekanın yerel saati ({tz})",
     "seatsLeft": "{capacity} yerden {left} yer kaldı",
     "seatsNone": "Yer kalmadı",
-    "more": "{count} ders daha ileride",
+    "more": "Önümüzde daha fazla ders: {count}",
     "payNote": "Rezervasyon bir yeri tutar. Ödeme satıcı tarafından, platform dışında yapılır.",
     "book": {
       "action": "Yer ayırt",
@@ -7005,8 +7044,17 @@
         "slot_full": "Az önce biri son yeri aldı",
         "slot_started": "Bu ders zaten başladı",
         "slot_cancelled": "Bu ders iptal edildi",
-        "too_many": "Zaten 20 yaklaşan rezervasyonunuz var"
-      }
+        "too_many": "Zaten 20 yaklaşan rezervasyonunuz var",
+        "pass_not_found": "Bu kart sizin değil ya da başka bir şirkete ait.",
+        "not_activated": "Kart henüz etkinleştirilmedi.",
+        "expired": "Kartın süresi doldu.",
+        "used_up": "Kartta hiç giriş kalmadı.",
+        "cancelled": "Kart iptal edildi.",
+        "too_soon": "Birkaç dakika önce bir giriş sayıldı.",
+        "wrong_product": "Bu kart başka bir ders içindir.",
+        "not_active": "Kart aktif değil."
+      },
+      "withPass": "Kartımı kullan ({pass})"
     },
     "ticket": {
       "title": "Ders bileti",
@@ -7144,6 +7192,197 @@
         "already_started": "Ders zaten başladı"
       },
       "started": "Ders zaten başladı — ya gerçekleşti ya da gerçekleşmedi ve bunun dürüst kaydı yoklama kayıtlarıdır."
+    }
+  },
+  "passes": {
+    "state": {
+      "ISSUED": "Etkinleştirilmedi",
+      "ACTIVE": "Aktif",
+      "EXPIRED": "Süresi doldu",
+      "USED_UP": "Tüm girişler kullanıldı",
+      "CANCELLED": "İptal edildi"
+    },
+    "card": {
+      "holder": "Sahibi",
+      "period": "Geçerlilik",
+      "visits": "Girişler",
+      "visitsOf": "{total} üzerinden {left} kaldı",
+      "unlimitedUsed": "Sınırsız · {used} kullanıldı",
+      "number": "No.",
+      "qrHint": "Bu kodu girişte gösterin",
+      "appliesTo": "Geçerli olduğu",
+      "noPeriod": "Etkinleştirildiğinde başlar"
+    },
+    "activate": {
+      "title": "Kartı etkinleştir",
+      "subtitle": "Satıcının e-postasındaki aktivasyon kodunu girin.",
+      "label": "Aktivasyon kodu",
+      "submit": "Etkinleştir",
+      "sending": "Etkinleştiriliyor…",
+      "hint": "Geçerlilik süresi, geçişi siz etkinleştirdiğiniz anda başlar, satıldığı anda değil.",
+      "myPasses": "Geçişlerim",
+      "error": {
+        "unauth": "Önce oturum açın — geçiş hesabınızda saklanır.",
+        "code_invalid": "Bu bir Trientes kodu değil. Şuna benzer: TRN-XXXX-XXXX.",
+        "not_found": "Bu kodla geçiş yok. Satıcının mektubunu kontrol edin.",
+        "already_activated": "Bu geçiş zaten etkinleştirildi.",
+        "cancelled": "Satıcı bu geçişi iptal etti.",
+        "activation_expired": "Kodun süresi doldu — satıcıdan yenisini isteyin.",
+        "too_many": "Bu hesapta çok fazla etkin geçiş var.",
+        "forbidden": "İzin yok."
+      }
+    },
+    "mine": {
+      "title": "Geçişlerim",
+      "subtitle": "Etkinleştirdiğiniz geçişler. Girişte kartı gösterin.",
+      "empty": "Henüz geçiş yok. Yukarıya bir etkinleştirme kodu girin."
+    },
+    "mark": {
+      "heading": "Bir ziyareti kaydet",
+      "submit": "Ziyareti say",
+      "sending": "Kaydediliyor…",
+      "note": "Not (isteğe bağlı)",
+      "doneLeft": "Ziyaret sayıldı · {left} kaldı",
+      "doneUnlimited": "Ziyaret sayıldı",
+      "blocked": {
+        "not_activated": "Sahibi bu geçişi henüz etkinleştirmedi.",
+        "expired": "Geçişin süresi doldu.",
+        "used_up": "Tüm ziyaretler kullanıldı.",
+        "cancelled": "Geçiş iptal edildi.",
+        "too_soon": "Birkaç dakika önce bir ziyaret sayıldı.",
+        "wrong_product": "Bu geçiş başka bir sınıf içindir.",
+        "not_active": "Geçiş etkin değil."
+      },
+      "error": {
+        "unauth": "Önce oturum açın.",
+        "forbidden": "Bu şirket için ziyaretleri kaydedemezsiniz.",
+        "not_found": "Geçiş bulunamadı.",
+        "not_activated": "Sahibi bu geçişi henüz etkinleştirmedi.",
+        "expired": "Geçişin süresi doldu.",
+        "used_up": "Tüm ziyaretler kullanıldı.",
+        "cancelled": "Geçiş iptal edildi.",
+        "too_soon": "Birkaç dakika önce bir ziyaret sayıldı — aşağıdaki geçmişi kontrol edin.",
+        "wrong_product": "Bu geçiş başka bir sınıf içindir.",
+        "not_active": "Geçiş etkin değil."
+      }
+    },
+    "revert": {
+      "open": "Bu ziyareti geri al",
+      "reason": "Neden",
+      "submit": "Geri al",
+      "sending": "Kaydediliyor…",
+      "error": {
+        "unauth": "Önce oturum açın.",
+        "forbidden": "İzin verilmiyor.",
+        "not_found": "Ziyaret bulunamadı.",
+        "reason_required": "Kısaca nedenini belirtin.",
+        "already_reverted": "Bu ziyaret zaten geri alındı."
+      }
+    },
+    "history": {
+      "heading": "Ziyaretler: {count}",
+      "empty": "Henüz ziyaret yok.",
+      "atDoor": "Girişte kayıt yapıldı",
+      "reverted": "Geri alındı",
+      "reason": "Neden: {reason}",
+      "auto": {
+        "booking_cancelled": "rezervasyon iptal edildi",
+        "slot_cancelled": "ders satıcı tarafından iptal edildi"
+      }
+    },
+    "cancelledWith": "Satıcı bu geçişi iptal etti: {reason}",
+    "staffOnlyHistory": "Ziyaret tarihleri şirket personeline gösterilir.",
+    "openInCabinet": "Panelimde aç",
+    "openPassport": "Geçiş açıklamasını aç",
+    "payOutside": "Ödeme platform dışında, satıcı tarafından gerçekleştirilir."
+  },
+  "cabinetPasses": {
+    "title": "Geçişler",
+    "subtitle": "Sizin düzenlediğiniz geçişler: aktivasyon kodları, ziyaretler ve geçerlilik.",
+    "notListed": "Şirket henüz listelenmedi, bu yüzden alıcılar geçişleri göremez.",
+    "empty": "Burada henüz geçiş yok.",
+    "noHolder": "Henüz etkinleştirilmedi",
+    "filter": {
+      "all": "Tümü",
+      "issued": "Etkinleştirme bekliyor",
+      "active": "Aktif",
+      "closed": "Kapalı"
+    },
+    "row": {
+      "state": "Durum",
+      "visits": "Ziyaretler",
+      "issued": "Düzenlendi",
+      "email": "Kod şu adrese gönderildi",
+      "codePrefix": "Kod şu ile başlıyor",
+      "sale": "Satış",
+      "openSale": "Makbuzu aç",
+      "cancelReason": "İptal nedeni"
+    },
+    "issue": {
+      "heading": "Elle geçiş düzenle",
+      "tillHint": "Kasadaki bir satış, geçişi kendiliğinden düzenler ve kodu e-postayla gönderir. Bu formu kâğıt üzerinde satılan veya hediye edilen geçişler için kullanın.",
+      "product": "Geçiş",
+      "defaults": "Teklif koşulları: {visits}, {days}",
+      "unlimited": "sınırsız ziyaret",
+      "noExpiry": "süresiz",
+      "visits": "Ziyaret sayısı (boş — sınırsız)",
+      "validDays": "Geçerlilik süresi, gün",
+      "email": "Alıcının e-postası",
+      "name": "Verildiği kişi (aktivasyondan önce geçişte alıcının adı)",
+      "count": "Kaç adet",
+      "submit": "Düzenle",
+      "sending": "Düzenleniyor…",
+      "noOffers": "Önce bir geçiş pozisyonu ekleyin: fiyatınızı içeren «Pass» türünde bir pasaport.",
+      "codesTitle": "Aktivasyon kodları",
+      "codesOnce": "Kodlar yalnızca bir kez gösterilir — yalnızca hash'leri saklanır.",
+      "emailSent": "{email} adresine e-posta gönderildi.",
+      "emailNotSent": "E-posta gönderilemedi — kodu alıcıya kendiniz verin.",
+      "error": {
+        "unauth": "Önce oturum açın.",
+        "forbidden": "Bu şirket için geçiş düzenleyemezsiniz.",
+        "not_found": "Bulunamadı.",
+        "offer_not_found": "Bu pasaport için etkin teklif yok.",
+        "not_a_pass": "Bu pozisyon bir geçiş değil.",
+        "visits_invalid": "Ziyaret: tam sayı olmalı ya da sınırsız için boş bırakın.",
+        "valid_days_invalid": "Geçerlilik: gün cinsinden tam sayı ya da boş bırakın.",
+        "email_invalid": "Bu e-posta adresi doğru görünmüyor.",
+        "count_invalid": "Kaç adet: 1 ile 20 arasında.",
+        "name_too_long": "Ad çok uzun.",
+        "daily_limit": "Düzenlenen geçişlerde günlük sınıra ulaşıldı."
+      },
+      "daysValue": "{count} gün",
+      "visitsValue": "{count} ziyaret"
+    },
+    "reissue": {
+      "heading": "Kodu yeniden gönder",
+      "email": "E-posta",
+      "submit": "Yeni bir kod düzenle",
+      "sending": "Gönderiliyor…",
+      "replaced": "Önceki kod artık çalışmıyor.",
+      "emailSent": "{email} adresine e-posta gönderildi.",
+      "emailNotSent": "E-posta gönderilemedi — kodu alıcıya kendiniz verin.",
+      "error": {
+        "unauth": "Önce oturum açın.",
+        "forbidden": "İzin verilmiyor.",
+        "not_found": "Geçiş bulunamadı.",
+        "already_activated": "Geçiş zaten etkinleştirildi — sahibinin panelinde bulunuyor.",
+        "cancelled": "Geçiş iptal edildi.",
+        "email_invalid": "Bu e-posta adresi doğru görünmüyor."
+      }
+    },
+    "cancel": {
+      "heading": "Geçişi iptal et",
+      "open": "Geçişi iptal et",
+      "reason": "Neden — sahibi bunu görecek",
+      "submit": "İptal et",
+      "sending": "İptal ediliyor…",
+      "error": {
+        "unauth": "Önce oturum açın.",
+        "forbidden": "İzin verilmiyor.",
+        "not_found": "Geçiş bulunamadı.",
+        "already_cancelled": "Zaten iptal edildi.",
+        "reason_required": "Kısaca nedenini belirtin."
+      }
     }
   }
 }

@@ -99,6 +99,14 @@ export async function readProductSchedule(
     status: "SCHEDULED" as const,
     startsAt: { gt: now },
     offer: { status: "ACTIVE" as const, company: { ...PUBLIC_COMPANY }, product: { ...VISIBLE_PRODUCT } },
+    // Зал — часть условия, а не только фильтр в коде ниже: иначе `count` считает и те
+    // занятия, которые список выбросит, и страница говорит «занятий нет» вместе с «ещё
+    // одно впереди» (поймано живым прогоном DJ). Правило по-прежнему живёт в коде, а
+    // условие запроса — его ускорение (приём `offerVisible` в BC).
+    OR: [
+      { online: true },
+      { point: { status: "APPROVED" as const, suspendedAt: null, deletedAt: null } },
+    ],
   };
   const [rows, total] = await Promise.all([
     prisma.classSlot.findMany({ where, orderBy: [{ startsAt: "asc" }], take, select: SLOT_SELECT }),

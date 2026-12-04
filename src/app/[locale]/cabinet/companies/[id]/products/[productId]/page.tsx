@@ -95,6 +95,21 @@ export default async function CompanyProductEditor({
       ])
     : [[], [], null, null, null];
 
+  // Занятия этого предприятия — чтобы абонемент можно было сузить до одного из них
+  // (слайс DJ, ТЗ 11 «ссылается на паспорт занятия»). Спрашиваем только у абонемента:
+  // у прочих типов этот список ничего не значит.
+  const classOffers =
+    product && product.kind === "PASS"
+      ? (
+          await prisma.productOffer.findMany({
+            where: { companyId: company.id, product: { kind: "CLASS", deletedAt: null } },
+            select: { productId: true, product: { select: { name: true } } },
+            orderBy: { updatedAt: "desc" },
+            take: 100,
+          })
+        ).map((o) => ({ productId: o.productId, name: o.product.name }))
+      : [];
+
   // Какая ставка действует на самом деле: продавец вписал пусто, а сверху могла стоять
   // ставка категории или «на всё» — не сказать об этом значит дать ему удивиться на
   // странице покупателя.
@@ -204,6 +219,7 @@ export default async function CompanyProductEditor({
             companyId={company.id}
             productId={product.id}
             productKind={product.kind}
+            classOffers={classOffers}
             initial={{
               price: offer ? String(offer.price) : "",
               currency: offer?.currency ?? "EUR",
@@ -212,6 +228,9 @@ export default async function CompanyProductEditor({
               cashbackPercent: offer?.cashbackPercent === null || offer === null ? "" : String(offer.cashbackPercent),
               saleRules: offer?.saleRules ?? "",
               onlineUrl: offer?.onlineUrl ?? "",
+              passVisits: offer?.passVisits === null || offer === null ? "" : String(offer.passVisits),
+              passValidDays: offer?.passValidDays === null || offer === null ? "" : String(offer.passValidDays),
+              passAppliesToProductId: offer?.passAppliesToProductId ?? "",
               status: offer?.status ?? "ACTIVE",
               exists: Boolean(offer),
             }}

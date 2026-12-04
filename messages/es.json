@@ -1878,7 +1878,8 @@
       "payments": "Aceptar pagos",
       "crypto": "Libro mayor cripto",
       "dossiers": "Expedientes de especialistas",
-      "classes": "Horario de clases"
+      "classes": "Horario de clases",
+      "passes": "Pases"
     },
     "tileUnit": {
       "points": "{count} en el mapa",
@@ -1900,7 +1901,8 @@
       "payments": "enlace de pago",
       "crypto": "monedas en el libro",
       "dossiers": "Abiertos para ti: {count}",
-      "classes": "próximas"
+      "classes": "próximas",
+      "passes": "activos"
     },
     "tileEmpty": "nada todavía",
     "tileBadge": {
@@ -2113,7 +2115,8 @@
       }
     },
     "acceptsCrypto": "Aceptamos pagos en criptomonedas",
-    "acquiringCoinsHint": "La aceptación de pagos está habilitada, por lo que la lista de monedas proviene del servicio de pagos. No eliges monedas: el servicio decide con qué puede pagar realmente el comprador, y tu tarjeta muestra exactamente eso"
+    "acquiringCoinsHint": "La aceptación de pagos está habilitada, por lo que la lista de monedas proviene del servicio de pagos. No eliges monedas: el servicio decide con qué puede pagar realmente el comprador, y tu tarjeta muestra exactamente eso",
+    "tile": {}
   },
   "cabinet": {
     "kicker": "Sección · Panel",
@@ -2356,7 +2359,8 @@
         "findPro": "Profesionales en el mapa",
         "orders": "Llamadas, cotizaciones, actas y puntuaciones",
         "dossier": "Diplomas y permisos que abres a los empleadores",
-        "classes": "Clases que reservaste y sus entradas"
+        "classes": "Clases que reservaste y sus entradas",
+        "passes": "Pases que activaste"
       }
     },
     "appearance": {
@@ -3929,6 +3933,21 @@
         "subject": "Se te ha asignado impartir clases",
         "body": "{company} te asignó para impartir “{name}”. Clases: {count}. La primera: {when}."
       }
+    },
+    "passes": {
+      "issued": {
+        "subject": "Tu pase en {company}",
+        "body": "Un pase de {company}: {name} ({terms}).\n\nCódigo de activación: {code}\n\nActívalo en tu panel de Trientes — el período de validez comienza en ese momento. El código funciona hasta {until}."
+      },
+      "visit": {
+        "subject": "Se registró una visita en tu pase",
+        "body": "Se registró una visita en tu pase «{name}» en {company}. Visitas restantes: {left}."
+      },
+      "terms": {
+        "unlimited": "visitas ilimitadas",
+        "visits": "{count} visitas",
+        "days": "{count} días desde la activación"
+      }
     }
   },
   "captcha": {
@@ -4132,7 +4151,10 @@
         "m": "m",
         "m2": "m²",
         "hour": "hora",
-        "service": "servicio"
+        "service": "servicio",
+        "place": "lugar",
+        "visit": "visita",
+        "license": "licencia"
       },
       "returns": "Devoluciones",
       "returnDays": "{days} días",
@@ -4550,10 +4572,21 @@
       "url_invalid": "El enlace debe comenzar con http:// o https://.",
       "product_not_found": "Este pasaporte ha desaparecido, está suspendido o se ha fusionado con otro.",
       "not_found": "No hay ninguna oferta para cambiar.",
-      "failed": "No se pudo guardar."
+      "failed": "No se pudo guardar.",
+      "visits_invalid": "Visitas: un número entero, o vacío para ilimitadas.",
+      "valid_days_invalid": "Validez: un número entero de días, o vacío.",
+      "pass_target_invalid": "Elige una clase que gestione tu empresa."
     },
     "unitsForKind": "Compatible con este tipo",
-    "unitsAll": "Todas las unidades"
+    "unitsAll": "Todas las unidades",
+    "pass": {
+      "heading": "Términos del pase",
+      "visits": "Visitas (vacío — ilimitado)",
+      "validDays": "Válido durante, días desde la activación",
+      "appliesTo": "Se aplica a la clase",
+      "anyClass": "Cualquier clase de esta empresa",
+      "note": "Un campo vacío significa «sin límite», no cero. El período comienza cuando el comprador activa el pase."
+    }
   },
   "warehouses": {
     "title": "Almacenes",
@@ -5739,7 +5772,13 @@
     },
     "openCustomer": "Ficha del cliente",
     "payAddress": "Dirección de recepción",
-    "payTxHash": "Hash de la transacción"
+    "payTxHash": "Hash de la transacción",
+    "passHeading": "Comprador del pase",
+    "passEmail": "Correo electrónico del comprador",
+    "passName": "Emitido a (nombre del comprador en el pase antes de la activación)",
+    "passHint": "El pase se emite con la venta y el código de activación se envía por correo electrónico de inmediato. Sin correo — entrega el código de abajo al comprador.",
+    "passCodes": "Códigos de activación",
+    "passCodesHint": "Se muestran una vez: solo se guarda el hash. El comprador activa el pase en su panel."
   },
   "receipt": {
     "title": "Recibo",
@@ -6984,7 +7023,7 @@
     "inTimezone": "Hora local del lugar ({tz})",
     "seatsLeft": "{left} de {capacity} plazas disponibles",
     "seatsNone": "No quedan plazas",
-    "more": "Otras {count} clases más adelante",
+    "more": "Más clases por delante: {count}",
     "payNote": "La reserva guarda una plaza. El pago lo gestiona el vendedor, fuera de la plataforma.",
     "book": {
       "action": "Reservar una plaza",
@@ -7005,8 +7044,17 @@
         "slot_full": "Alguien tomó la última plaza hace un momento",
         "slot_started": "Esta clase ya ha comenzado",
         "slot_cancelled": "Esta clase fue cancelada",
-        "too_many": "Ya tienes 20 reservas próximas"
-      }
+        "too_many": "Ya tienes 20 reservas próximas",
+        "pass_not_found": "Ese pase no es tuyo o pertenece a otra empresa.",
+        "not_activated": "El pase aún no está activado.",
+        "expired": "El pase ha expirado.",
+        "used_up": "No quedan visitas en el pase.",
+        "cancelled": "El pase fue cancelado.",
+        "too_soon": "Se contó una visita hace unos minutos.",
+        "wrong_product": "Este pase es para otra clase.",
+        "not_active": "El pase no está activo."
+      },
+      "withPass": "Usar mi pase ({pass})"
     },
     "ticket": {
       "title": "Ticket de clase",
@@ -7144,6 +7192,197 @@
         "already_started": "La clase ya ha comenzado"
       },
       "started": "La clase ya ha comenzado — o bien se llevó a cabo o no, y el registro fiel de ello son las marcas de asistencia."
+    }
+  },
+  "passes": {
+    "state": {
+      "ISSUED": "No activado",
+      "ACTIVE": "Activo",
+      "EXPIRED": "Vencido",
+      "USED_UP": "Todas las visitas usadas",
+      "CANCELLED": "Cancelado"
+    },
+    "card": {
+      "holder": "Titular",
+      "period": "Válido",
+      "visits": "Visitas",
+      "visitsOf": "{left} de {total} restantes",
+      "unlimitedUsed": "Ilimitado · {used} usadas",
+      "number": "N.º",
+      "qrHint": "Muestra este código en la entrada",
+      "appliesTo": "Aplica a",
+      "noPeriod": "Comienza al activarse"
+    },
+    "activate": {
+      "title": "Activar un pase",
+      "subtitle": "Ingresa el código de activación del correo del vendedor.",
+      "label": "Código de activación",
+      "submit": "Activar",
+      "sending": "Activando…",
+      "hint": "La vigencia inicia en el momento en que lo activas, no cuando se vendió el pase.",
+      "myPasses": "Mis pases",
+      "error": {
+        "unauth": "Inicia sesión primero — el pase se guarda en tu cuenta.",
+        "code_invalid": "Ese no es un código de Trientes. Tiene el formato TRN-XXXX-XXXX.",
+        "not_found": "No hay un pase con este código. Revisa el correo del vendedor.",
+        "already_activated": "Este pase ya fue activado.",
+        "cancelled": "El vendedor canceló este pase.",
+        "activation_expired": "El código ha vencido — pide uno nuevo al vendedor.",
+        "too_many": "Demasiados pases activos en esta cuenta.",
+        "forbidden": "No permitido."
+      }
+    },
+    "mine": {
+      "title": "Mis pases",
+      "subtitle": "Pases que activaste. Muestra la tarjeta en la entrada.",
+      "empty": "Aún no hay pases. Ingresa un código de activación arriba."
+    },
+    "mark": {
+      "heading": "Registrar una visita",
+      "submit": "Contar una visita",
+      "sending": "Guardando…",
+      "note": "Nota (opcional)",
+      "doneLeft": "Visita contabilizada · quedan {left}",
+      "doneUnlimited": "Visita contabilizada",
+      "blocked": {
+        "not_activated": "El titular aún no ha activado este pase.",
+        "expired": "El pase ha expirado.",
+        "used_up": "Se han usado todas las visitas.",
+        "cancelled": "El pase fue cancelado.",
+        "too_soon": "Se contó una visita hace unos minutos.",
+        "wrong_product": "Este pase es para otra clase.",
+        "not_active": "El pase no está activo."
+      },
+      "error": {
+        "unauth": "Inicia sesión primero.",
+        "forbidden": "No puedes registrar visitas para esta empresa.",
+        "not_found": "Pase no encontrado.",
+        "not_activated": "El titular aún no ha activado este pase.",
+        "expired": "El pase ha expirado.",
+        "used_up": "Se han usado todas las visitas.",
+        "cancelled": "El pase fue cancelado.",
+        "too_soon": "Se contó una visita hace unos minutos — revisa el historial abajo.",
+        "wrong_product": "Este pase es para otra clase.",
+        "not_active": "El pase no está activo."
+      }
+    },
+    "revert": {
+      "open": "Deshacer esta visita",
+      "reason": "Por qué",
+      "submit": "Deshacer",
+      "sending": "Guardando…",
+      "error": {
+        "unauth": "Inicia sesión primero.",
+        "forbidden": "No permitido.",
+        "not_found": "Visita no encontrada.",
+        "reason_required": "Explica por qué en pocas palabras.",
+        "already_reverted": "Esta visita ya está deshecha."
+      }
+    },
+    "history": {
+      "heading": "Visitas: {count}",
+      "empty": "Aún no hay visitas.",
+      "atDoor": "Registrado en la entrada",
+      "reverted": "Deshecha",
+      "reason": "Motivo: {reason}",
+      "auto": {
+        "booking_cancelled": "la reserva fue cancelada",
+        "slot_cancelled": "la clase fue cancelada por el vendedor"
+      }
+    },
+    "cancelledWith": "El vendedor canceló este pase: {reason}",
+    "staffOnlyHistory": "Las fechas de visita se muestran al personal de la empresa.",
+    "openInCabinet": "Abrir en mi panel",
+    "openPassport": "Abrir la descripción del pase",
+    "payOutside": "El pago lo gestiona el vendedor, fuera de la plataforma."
+  },
+  "cabinetPasses": {
+    "title": "Pases",
+    "subtitle": "Pases que emitiste: códigos de activación, visitas y validez.",
+    "notListed": "La empresa aún no está listada, así que los compradores no pueden ver los pases.",
+    "empty": "Aún no hay pases aquí.",
+    "noHolder": "Aún no activado",
+    "filter": {
+      "all": "Todos",
+      "issued": "Pendiente de activación",
+      "active": "Activo",
+      "closed": "Cerrado"
+    },
+    "row": {
+      "state": "Estado",
+      "visits": "Visitas",
+      "issued": "Emitido",
+      "email": "Código enviado a",
+      "codePrefix": "El código empieza por",
+      "sale": "Venta",
+      "openSale": "Abrir el recibo",
+      "cancelReason": "Cancelado porque"
+    },
+    "issue": {
+      "heading": "Emitir un pase a mano",
+      "tillHint": "Una venta en la caja emite el pase por sí sola y envía el código por email. Usa este formulario para pases vendidos en papel o regalados.",
+      "product": "Pase",
+      "defaults": "Condiciones de la oferta: {visits}, {days}",
+      "unlimited": "visitas ilimitadas",
+      "noExpiry": "sin vencimiento",
+      "visits": "Visitas (vacío — ilimitadas)",
+      "validDays": "Válido por, días",
+      "email": "Email del comprador",
+      "name": "Emitido a (nombre del comprador en el pase antes de la activación)",
+      "count": "Cuántos",
+      "submit": "Emitir",
+      "sending": "Emitiendo…",
+      "noOffers": "Añade primero una posición de pase: un pasaporte del tipo «Pass» con tu precio.",
+      "codesTitle": "Códigos de activación",
+      "codesOnce": "Los códigos se muestran una sola vez — solo se guarda su hash.",
+      "emailSent": "Enviado por email a {email}.",
+      "emailNotSent": "El email no se envió — entrega tú mismo el código al comprador.",
+      "error": {
+        "unauth": "Inicia sesión primero.",
+        "forbidden": "No puedes emitir pases para esta empresa.",
+        "not_found": "No encontrado.",
+        "offer_not_found": "No hay una oferta activa para este pasaporte.",
+        "not_a_pass": "Esta posición no es un pase.",
+        "visits_invalid": "Visitas: un número entero, o déjalo vacío para ilimitadas.",
+        "valid_days_invalid": "Validez: un número entero de días, o déjalo vacío.",
+        "email_invalid": "Esa dirección de email no parece correcta.",
+        "count_invalid": "Cuántos: de 1 a 20.",
+        "name_too_long": "El nombre es demasiado largo.",
+        "daily_limit": "Se alcanzó el límite diario de pases emitidos."
+      },
+      "daysValue": "{count} días",
+      "visitsValue": "{count} visitas"
+    },
+    "reissue": {
+      "heading": "Enviar el código de nuevo",
+      "email": "Correo electrónico",
+      "submit": "Emitir un nuevo código",
+      "sending": "Enviando…",
+      "replaced": "El código anterior ya no funciona.",
+      "emailSent": "Enviado por correo electrónico a {email}.",
+      "emailNotSent": "El correo no se envió — entrega tú mismo el código al comprador.",
+      "error": {
+        "unauth": "Inicia sesión primero.",
+        "forbidden": "No permitido.",
+        "not_found": "Pase no encontrado.",
+        "already_activated": "El pase ya está activado — está en el panel del titular.",
+        "cancelled": "El pase fue cancelado.",
+        "email_invalid": "Esa dirección de correo electrónico no parece correcta."
+      }
+    },
+    "cancel": {
+      "heading": "Cancelar el pase",
+      "open": "Cancelar el pase",
+      "reason": "Motivo — el titular lo verá",
+      "submit": "Cancelar",
+      "sending": "Cancelando…",
+      "error": {
+        "unauth": "Inicia sesión primero.",
+        "forbidden": "No permitido.",
+        "not_found": "Pase no encontrado.",
+        "already_cancelled": "Ya cancelado.",
+        "reason_required": "Indica el motivo en pocas palabras."
+      }
     }
   }
 }

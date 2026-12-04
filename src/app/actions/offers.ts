@@ -45,6 +45,20 @@ export async function saveOffer(companyId: string, productId: string, input: Off
   // продавец не видит, но серверное действие вызывается прямым запросом (дыра BA).
   if (!product.publishedAt && steward !== companyId) return fail("product_not_found");
 
+  // Сужение абонемента — только на занятие, которое это же предприятие и ведёт: ссылка
+  // на чужое занятие обещала бы покупателю вход туда, куда продавец его не пустит.
+  if (v.value.passAppliesToProductId) {
+    const target = await prisma.productOffer.findFirst({
+      where: {
+        companyId,
+        productId: v.value.passAppliesToProductId,
+        product: { kind: "CLASS", deletedAt: null },
+      },
+      select: { id: true },
+    });
+    if (!target) return fail("pass_target_invalid");
+  }
+
   // Новый продавец у паспорта — повод уведомить стюарда (ТЗ 9.1). Считаем до записи:
   // `upsert` уже не скажет, была ли строка.
   const existed = await prisma.productOffer.findUnique({
@@ -59,6 +73,9 @@ export async function saveOffer(companyId: string, productId: string, input: Off
     cashbackPercent: v.value.cashbackPercent === null ? null : new Prisma.Decimal(v.value.cashbackPercent),
     saleRules: v.value.saleRules,
     onlineUrl: v.value.onlineUrl,
+    passVisits: v.value.passVisits,
+    passValidDays: v.value.passValidDays,
+    passAppliesToProductId: v.value.passAppliesToProductId,
   };
 
   const offer = await prisma.productOffer.upsert({

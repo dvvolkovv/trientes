@@ -26,6 +26,8 @@ export type TillItem = {
   cashbackPercent: number | null;
   /** Услуга: остатка у неё нет вовсе, и это не ноль. */
   service: boolean;
+  /** Абонемент (слайс DJ): продажа такой строки выпускает его и шлёт код письмом. */
+  pass: boolean;
 };
 
 export type TillShelf = { id: string; name: string; pointName: string | null };
@@ -70,12 +72,25 @@ export function TillForm({
   const [payAddress, setPayAddress] = useState("");
   const [payTxHash, setPayTxHash] = useState("");
   const [note, setNote] = useState("");
+  const [passEmail, setPassEmail] = useState("");
+  const [passName, setPassName] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [done, setDone] = useState<{ number: number; url: string; id: string } | null>(null);
+  const [done, setDone] = useState<{
+    number: number;
+    url: string;
+    id: string;
+    passCodes: { number: number; code: string; name: string }[];
+  } | null>(null);
   const [pending, start] = useTransition();
 
   const byId = useMemo(() => new Map(items.map((i) => [i.productId, i])), [items]);
   const chosen = useMemo(() => new Set(lines.map((l) => l.productId)), [lines]);
+  // Поля покупателя показываются только когда в чеке есть абонемент: спрашивать адрес у
+  // продажи пачки чая незачем (правило BI «обманка хуже отказа»).
+  const hasPass = useMemo(
+    () => lines.some((l) => items.find((i) => i.productId === l.productId)?.pass),
+    [lines, items],
+  );
   // Уже набранное в подсказках не предлагается: второй раз тот же товар — это
   // количество в его строке, а не вторая строка (правило `duplicate_line`).
   const found = useMemo(() => {
@@ -139,14 +154,18 @@ export function TillForm({
         payTxHash: payment === "CRYPTO" ? payTxHash : null,
         payNote: null,
         note: note || null,
+        passEmail: passEmail || null,
+        passName: passName || null,
       });
       if (!res.ok) {
         setError(res.reason);
         return;
       }
-      setDone({ number: res.number, url: res.url, id: res.id });
+      setDone({ number: res.number, url: res.url, id: res.id, passCodes: res.passCodes });
       setLines([]);
       setNote("");
+      setPassEmail("");
+      setPassName("");
       setCoin("");
       setRate("");
       setCoinAmount("");
@@ -172,6 +191,20 @@ export function TillForm({
           />
         </div>
         <p className="mt-2 break-all text-[11px] leading-snug text-muted">{done.url}</p>
+
+        {done.passCodes.length > 0 ? (
+          <div className="mt-3 space-y-1 rounded-[12px] border border-accent/40 p-3">
+            <p className="text-[13px] font-semibold">{t("passCodes")}</p>
+            <ul className="space-y-1">
+              {done.passCodes.map((c) => (
+                <li key={c.number} className="num text-[15px] tracking-[0.12em]">
+                  #{c.number} · {c.code}
+                </li>
+              ))}
+            </ul>
+            <p className="text-[12px] leading-snug text-muted">{t("passCodesHint")}</p>
+          </div>
+        ) : null}
         <div className="mt-3 flex flex-wrap gap-2">
           <Link
             href={`/${locale}/cabinet/companies/${companyId}/sales/${done.id}`}
@@ -356,6 +389,28 @@ export function TillForm({
             />
           </label>
           <p className="text-[11.5px] leading-snug text-muted">{t("coinStated")}</p>
+        </div>
+      ) : null}
+
+      {hasPass ? (
+        <div className="mt-3 space-y-2 rounded-[12px] border border-hairline p-3">
+          <p className="text-[12.5px] font-semibold">{t("passHeading")}</p>
+          <label className="block space-y-1">
+            <span className={label}>{t("passEmail")}</span>
+            <input
+              value={passEmail}
+              onChange={(e) => setPassEmail(e.target.value)}
+              inputMode="email"
+              autoCapitalize="none"
+              spellCheck={false}
+              className={field}
+            />
+          </label>
+          <label className="block space-y-1">
+            <span className={label}>{t("passName")}</span>
+            <input value={passName} onChange={(e) => setPassName(e.target.value)} className={field} />
+          </label>
+          <p className="text-[11.5px] leading-snug text-muted">{t("passHint")}</p>
         </div>
       ) : null}
 

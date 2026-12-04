@@ -1878,7 +1878,8 @@
       "payments": "Prihvaćajte plaćanja",
       "crypto": "Kripto knjiga",
       "dossiers": "Specijalistički dosjei",
-      "classes": "Raspored termina"
+      "classes": "Raspored termina",
+      "passes": "Propusnice"
     },
     "tileUnit": {
       "points": "{count} na karti",
@@ -1900,7 +1901,8 @@
       "payments": "poveznica za plaćanje",
       "crypto": "kovanice u knjizi",
       "dossiers": "Otvoreno za vas: {count}",
-      "classes": "nadolazeće"
+      "classes": "nadolazeće",
+      "passes": "aktivno"
     },
     "tileEmpty": "još ništa",
     "tileBadge": {
@@ -2113,7 +2115,8 @@
       }
     },
     "acceptsCrypto": "Prihvaćamo plaćanje kriptovalutom",
-    "acquiringCoinsHint": "Prihvat plaćanja je povezan, pa popis kovanica dolazi od usluge plaćanja. Ne birate kovanice: usluga odlučuje čime kupac zapravo može platiti, a vaša kartica prikazuje upravo to."
+    "acquiringCoinsHint": "Prihvat plaćanja je povezan, pa popis kovanica dolazi od usluge plaćanja. Ne birate kovanice: usluga odlučuje čime kupac zapravo može platiti, a vaša kartica prikazuje upravo to.",
+    "tile": {}
   },
   "cabinet": {
     "kicker": "Odjeljak · Profil",
@@ -2356,7 +2359,8 @@
         "findPro": "Stručnjaci na karti",
         "orders": "Pozivi, ponude, akti i ocjene",
         "dossier": "Diplome i dozvole koje otvarate poslodavcima",
-        "classes": "Tečajevi koje ste rezervirali i ulaznice za njih"
+        "classes": "Tečajevi koje ste rezervirali i ulaznice za njih",
+        "passes": "Propusnice koje ste aktivirali"
       }
     },
     "appearance": {
@@ -3929,6 +3933,21 @@
         "subject": "Dodijeljeni ste za vođenje satova",
         "body": "{company} vam je dodijelio vođenje „{name}”. Sati: {count}. Prvi: {when}."
       }
+    },
+    "passes": {
+      "issued": {
+        "subject": "Vaša propusnica kod {company}",
+        "body": "Propusnica od {company}: {name} ({terms}).\n\nAktivacijski kod: {code}\n\nAktivirajte je u svom Trientes profilu — razdoblje valjanosti počinje u tom trenutku. Kod vrijedi do {until}."
+      },
+      "visit": {
+        "subject": "Na vašoj propusnici evidentiran je posjet",
+        "body": "Posjet je evidentiran na vašoj propusnici «{name}» kod {company}. Preostalih posjeta: {left}."
+      },
+      "terms": {
+        "unlimited": "neograničeni posjeti",
+        "visits": "{count} posjeta",
+        "days": "{count} dana od aktivacije"
+      }
     }
   },
   "captcha": {
@@ -4132,7 +4151,10 @@
         "m": "m",
         "m2": "m²",
         "hour": "sat",
-        "service": "usluga"
+        "service": "usluga",
+        "place": "lokacija",
+        "visit": "posjet",
+        "license": "licenca"
       },
       "returns": "Povrat",
       "returnDays": "{days} dana",
@@ -4550,10 +4572,21 @@
       "url_invalid": "Poveznica mora počinjati s http:// ili https://.",
       "product_not_found": "Ova putovnica je uklonjena, suspendirana ili spojena s drugom.",
       "not_found": "Nema ponude za izmjenu.",
-      "failed": "Spremanje nije uspjelo."
+      "failed": "Spremanje nije uspjelo.",
+      "visits_invalid": "Posjeti: cijeli broj ili prazno za neograničeno.",
+      "valid_days_invalid": "Valjanost: cijeli broj dana ili prazno.",
+      "pass_target_invalid": "Odaberite sat koji vaša tvrtka održava."
     },
     "unitsForKind": "Odgovara ovoj vrsti",
-    "unitsAll": "Sve jedinice"
+    "unitsAll": "Sve jedinice",
+    "pass": {
+      "heading": "Uvjeti propusnice",
+      "visits": "Posjeti (prazno — neograničeno)",
+      "validDays": "Vrijedi, dana od aktivacije",
+      "appliesTo": "Vrijedi za sat",
+      "anyClass": "Bilo koji sat ove tvrtke",
+      "note": "Prazno polje znači «nije ograničeno», ne nula. Razdoblje počinje kada kupac aktivira propusnicu."
+    }
   },
   "warehouses": {
     "title": "Skladišta",
@@ -5739,7 +5772,13 @@
     },
     "openCustomer": "Kartica kupca",
     "payAddress": "Adresa za primanje",
-    "payTxHash": "Hash transakcije"
+    "payTxHash": "Hash transakcije",
+    "passHeading": "Kupac propusnice",
+    "passEmail": "E-mail kupca",
+    "passName": "Izdano na (ime kupca na propusnici prije aktivacije)",
+    "passHint": "Propusnica se izdaje pri prodaji i aktivacijski kod se odmah šalje e-mailom. Nema e-maila — predati kupcu kod u nastavku.",
+    "passCodes": "Aktivacijski kodovi",
+    "passCodesHint": "Prikazano jednom: pohranjuje se samo hash. Kupac aktivira propusnicu u svom profilu."
   },
   "receipt": {
     "title": "Račun",
@@ -6980,11 +7019,11 @@
   "classes": {
     "heading": "Raspored i rezervacije",
     "empty": "Još nema objavljenih termina. Kod nastave raspored je njezina dostupnost: kad prodavatelj doda termine, pojavit će se ovdje.",
-    "online": "Online",
+    "online": "Na mreži",
     "inTimezone": "Lokalno vrijeme lokacije ({tz})",
     "seatsLeft": "{left} od {capacity} mjesta preostalo",
     "seatsNone": "Nema slobodnih mjesta",
-    "more": "Još {count} termina unaprijed",
+    "more": "Još predavanja: {count}",
     "payNote": "Rezervacija zadržava mjesto. Plaćanje obavlja prodavatelj, izvan platforme.",
     "book": {
       "action": "Rezervirajte mjesto",
@@ -7005,8 +7044,17 @@
         "slot_full": "Netko je upravo uzeo zadnje mjesto",
         "slot_started": "Ovaj termin je već započeo",
         "slot_cancelled": "Ovaj termin je otkazan",
-        "too_many": "Već imate 20 nadolazećih rezervacija"
-      }
+        "too_many": "Već imate 20 nadolazećih rezervacija",
+        "pass_not_found": "Ta propusnica nije vaša ili pripada drugoj tvrtki.",
+        "not_activated": "Propusnica još nije aktivirana.",
+        "expired": "Propusnica je istekla.",
+        "used_up": "Nema preostalih posjeta na propusnici.",
+        "cancelled": "Propusnica je otkazana.",
+        "too_soon": "Prije nekoliko minuta je zabilježen posjet.",
+        "wrong_product": "Ova je propusnica za drugi sat.",
+        "not_active": "Propusnica nije aktivna."
+      },
+      "withPass": "Upotrijebiti moju propusnicu ({pass})"
     },
     "ticket": {
       "title": "Ulaznica za termin",
@@ -7063,7 +7111,7 @@
     "notListed": "Dok kartica trgovine ne bude odobrena, raspored ostaje unutar poslovnog profila: kupci još ne vide ove satove.",
     "onlyMine": "Vidite satove koje ste dodijeljeni voditi.",
     "empty": "Nema zakazanih satova.",
-    "online": "Online",
+    "online": "Na mreži",
     "cancelled": "Otkazano",
     "seats": "{booked} od {capacity} rezervirano · {left} preostalo",
     "inTimezone": "Lokalno vrijeme lokacije ({tz})",
@@ -7090,7 +7138,7 @@
     "form": {
       "product": "Tečaj",
       "place": "Mjesto održavanja",
-      "online": "Online",
+      "online": "Na mreži",
       "timezone": "Vremenska zona",
       "timezoneFromPoint": "Vremena se čitaju u vremenskoj zoni mjesta održavanja: {tz}",
       "startDay": "Prvi datum",
@@ -7144,6 +7192,197 @@
         "already_started": "Nastava je već započela"
       },
       "started": "Nastava je već započela — ili se održala ili nije, a vjerodostojan zapis o tome su oznake prisutnosti."
+    }
+  },
+  "passes": {
+    "state": {
+      "ISSUED": "Nije aktivirana",
+      "ACTIVE": "Aktivna",
+      "EXPIRED": "Istekla",
+      "USED_UP": "Svi posjeti iskorišteni",
+      "CANCELLED": "Otkazano"
+    },
+    "card": {
+      "holder": "Nositelj",
+      "period": "Vrijedi",
+      "visits": "Posjeti",
+      "visitsOf": "Preostalo {left} od {total}",
+      "unlimitedUsed": "Neograničeno · iskorišteno {used}",
+      "number": "Br.",
+      "qrHint": "Pokažite ovaj kod na ulazu",
+      "appliesTo": "Vrijedi za",
+      "noPeriod": "Počinje kad se aktivira"
+    },
+    "activate": {
+      "title": "Aktivirati propusnicu",
+      "subtitle": "Unesite aktivacijski kod iz e‑pošte prodavatelja.",
+      "label": "Aktivacijski kod",
+      "submit": "Aktivirati",
+      "sending": "Aktiviranje…",
+      "hint": "Razdoblje valjanosti počinje u trenutku aktivacije, ne kada je propusnica prodana.",
+      "myPasses": "Moje propusnice",
+      "error": {
+        "unauth": "Prijavite se prvo — propusnica se pohranjuje u vašem profilu.",
+        "code_invalid": "To nije Trientes kod. Izgleda kao TRN-XXXX-XXXX.",
+        "not_found": "Nema propusnice s tim kodom. Provjerite e‑poruku od prodavatelja.",
+        "already_activated": "Ova je propusnica već aktivirana.",
+        "cancelled": "Prodavatelj je otkazao ovu propusnicu.",
+        "activation_expired": "Kod je istekao — zatražite od prodavatelja novi.",
+        "too_many": "Previše aktivnih propusnica na ovom računu.",
+        "forbidden": "Nije dopušteno."
+      }
+    },
+    "mine": {
+      "title": "Moje propusnice",
+      "subtitle": "Propusnice koje ste aktivirali. Pokažite karticu na ulazu.",
+      "empty": "Još nema propusnica. Unesite gore aktivacijski kod."
+    },
+    "mark": {
+      "heading": "Evidentirati posjet",
+      "submit": "Evidentirati posjet",
+      "sending": "Spremanje…",
+      "note": "Bilješka (neobavezno)",
+      "doneLeft": "Posjet evidentiran · preostalo {left}",
+      "doneUnlimited": "Posjet evidentiran",
+      "blocked": {
+        "not_activated": "Nositelj još nije aktivirao ovu propusnicu.",
+        "expired": "Propusnica je istekla.",
+        "used_up": "Svi su posjeti iskorišteni.",
+        "cancelled": "Propusnica je otkazana.",
+        "too_soon": "Posjet je evidentiran prije nekoliko minuta.",
+        "wrong_product": "Ova propusnica je za drugi tečaj",
+        "not_active": "Propusnica nije aktivna"
+      },
+      "error": {
+        "unauth": "Najprije se prijavite.",
+        "forbidden": "Ne možete evidentirati posjete za ovu tvrtku.",
+        "not_found": "Propusnica nije pronađena.",
+        "not_activated": "Nositelj još nije aktivirao ovu propusnicu.",
+        "expired": "Propusnica je istekla.",
+        "used_up": "Svi su posjeti iskorišteni.",
+        "cancelled": "Propusnica je otkazana.",
+        "too_soon": "Posjet je evidentiran prije nekoliko minuta — provjerite povijest dolje.",
+        "wrong_product": "Ova propusnica je za drugi tečaj.",
+        "not_active": "Propusnica nije aktivna."
+      }
+    },
+    "revert": {
+      "open": "Poništiti ovaj posjet",
+      "reason": "Zašto",
+      "submit": "Poništiti",
+      "sending": "Spremanje…",
+      "error": {
+        "unauth": "Najprije se prijavite.",
+        "forbidden": "Nije dopušteno.",
+        "not_found": "Posjet nije pronađen.",
+        "reason_required": "Ukratko navedite razlog.",
+        "already_reverted": "Ovaj posjet je već poništen."
+      }
+    },
+    "history": {
+      "heading": "Posjeti: {count}",
+      "empty": "Još nema posjeta.",
+      "atDoor": "Prijavljeno na ulazu",
+      "reverted": "Poništeno",
+      "reason": "Razlog: {reason}",
+      "auto": {
+        "booking_cancelled": "rezervacija je otkazana",
+        "slot_cancelled": "termin je otkazan od strane prodavatelja"
+      }
+    },
+    "cancelledWith": "Prodavatelj je otkazao ovu propusnicu: {reason}",
+    "staffOnlyHistory": "Datumi posjeta prikazani su osoblju tvrtke.",
+    "openInCabinet": "Otvoriti u mom profilu",
+    "openPassport": "Otvoriti opis propusnice",
+    "payOutside": "Plaćanje obavlja prodavatelj, izvan platforme."
+  },
+  "cabinetPasses": {
+    "title": "Propusnice",
+    "subtitle": "Propusnice koje ste izdali: aktivacijski kodovi, posjeti i valjanost.",
+    "notListed": "Tvrtka još nije uvrštena, pa kupci ne mogu vidjeti propusnice.",
+    "empty": "Ovdje još nema propusnica.",
+    "noHolder": "Još nije aktivirano",
+    "filter": {
+      "all": "Sve",
+      "issued": "Čeka aktivaciju",
+      "active": "Aktivne",
+      "closed": "Zatvorene"
+    },
+    "row": {
+      "state": "Status",
+      "visits": "Posjeti",
+      "issued": "Izdano",
+      "email": "Kod poslan na",
+      "codePrefix": "Kod počinje s",
+      "sale": "Prodaja",
+      "openSale": "Otvori račun",
+      "cancelReason": "Otkazano zbog"
+    },
+    "issue": {
+      "heading": "Izdati propusnicu ručno",
+      "tillHint": "Prodaja na blagajni sama izdaje propusnicu i šalje kod e‑poštom. Upotrijebite ovaj obrazac za propusnice prodane na papiru ili poklonjene.",
+      "product": "Propusnica",
+      "defaults": "Uvjeti ponude: {visits}, {days}",
+      "unlimited": "neograničeni posjeti",
+      "noExpiry": "bez isteka",
+      "visits": "Posjeti (prazno — neograničeno)",
+      "validDays": "Vrijedi, dana",
+      "email": "E-mail kupca",
+      "name": "Izdano na ime (ime kupca na propusnici prije aktivacije)",
+      "count": "Koliko",
+      "submit": "Izdati",
+      "sending": "Izdavanje…",
+      "noOffers": "Najprije dodati stavku propusnice: 'passport' vrste «Pass» s vašom cijenom.",
+      "codesTitle": "Aktivacijski kodovi",
+      "codesOnce": "Kodovi se prikazuju jednom — pohranjuje se samo njihov hash.",
+      "emailSent": "Poslano e‑poštom na {email}.",
+      "emailNotSent": "E-mail nije poslan — kod predajte kupcu sami.",
+      "error": {
+        "unauth": "Najprije se prijavite.",
+        "forbidden": "Ne možete izdavati propusnice za ovu tvrtku.",
+        "not_found": "Nije pronađeno.",
+        "offer_not_found": "Nema aktivne ponude za ovaj passport.",
+        "not_a_pass": "Ova stavka nije propusnica.",
+        "visits_invalid": "Posjeti: cijeli broj ili ostavite prazno za neograničeno.",
+        "valid_days_invalid": "Valjanost: cijeli broj dana ili ostavite prazno.",
+        "email_invalid": "Ta e-mail adresa ne izgleda ispravno.",
+        "count_invalid": "Koliko: od 1 do 20.",
+        "name_too_long": "Ime je predugačko.",
+        "daily_limit": "Dostignut je dnevni limit izdanih propusnica."
+      },
+      "daysValue": "{count} dana",
+      "visitsValue": "{count} posjeta"
+    },
+    "reissue": {
+      "heading": "Ponovno poslati kod",
+      "email": "E-mail",
+      "submit": "Izdati novi kod",
+      "sending": "Slanje…",
+      "replaced": "Prethodni kod više ne radi.",
+      "emailSent": "Poslano e-poštom na {email}.",
+      "emailNotSent": "Poruka e-poštom nije poslana — predajte kod kupcu sami.",
+      "error": {
+        "unauth": "Najprije se prijavite.",
+        "forbidden": "Nije dopušteno.",
+        "not_found": "Propusnica nije pronađena.",
+        "already_activated": "Propusnica je već aktivirana — nalazi se u profilu nositelja.",
+        "cancelled": "Propusnica je poništena.",
+        "email_invalid": "Ta adresa e-pošte ne izgleda ispravno."
+      }
+    },
+    "cancel": {
+      "heading": "Poništiti propusnicu",
+      "open": "Poništiti propusnicu",
+      "reason": "Zašto — nositelj će to vidjeti",
+      "submit": "Poništiti",
+      "sending": "Poništavanje…",
+      "error": {
+        "unauth": "Najprije se prijavite.",
+        "forbidden": "Nije dopušteno.",
+        "not_found": "Propusnica nije pronađena.",
+        "already_cancelled": "Već poništena.",
+        "reason_required": "Navedite razlog u nekoliko riječi."
+      }
     }
   }
 }

@@ -20,6 +20,11 @@ import {
   type SaleLineInput,
 } from "@/lib/sales/rules";
 import { generateReceiptToken, hashReceiptToken, receiptExpiry, receiptUrl } from "@/lib/sales/token";
+import { issuePassesTx } from "@/lib/passes/issue";
+import { notifyPassIssued } from "@/lib/passes/notify";
+import { MAX_PASSES_PER_SALE_LINE, activationExpiry } from "@/lib/passes/rules";
+import { rawMessage } from "@/lib/messages-raw";
+import { pickLocale } from "@/lib/locales";
 
 type Fail = { ok: false; reason: string };
 const fail = (reason: string): Fail => ({ ok: false, reason });
@@ -32,6 +37,13 @@ async function requireUser() {
 export type SaleFormInput = {
   warehouseId: string | null;
   lines: SaleLineInput[];
+  /**
+   * Адрес покупателя для абонемента (слайс DJ): продажа строки типа `PASS` выпускает
+   * абонемент сама и письмо с кодом уходит сразу — у кассира нет второго нажатия,
+   * которое можно забыть. Нет адреса — код виден продавцу на экране и в кабинете.
+   */
+  passEmail?: string | null;
+  passName?: string | null;
   payment: string;
   payCoin: string | null;
   payRate: string | null;
@@ -108,6 +120,14 @@ export async function recordSale(companyId: string, locale: string, input: SaleF
   const token = generateReceiptToken();
 
   const applied: AppliedDelta[] = [];
+  const issuedPasses: {
+    id: string;
+    number: number;
+    code: string;
+    productName: string;
+    totalVisits: number | null;
+    validDays: number | null;
+  }[] = [];
   try {
     const created = await prisma.$transaction(async (tx) => {
       // Номер — `increment` по строке предприятия: строка блокируется, два кассира
@@ -169,6 +189,34 @@ export async function recordSale(companyId: string, locale: string, input: SaleF
         });
         applied.push(...(await applyDeltas(tx, d.productId, [{ warehouseId: warehouse!.id, delta: -d.qty }], "ISSUE")));
       }
+
+      // Абонементы: «деньги попали» — это тот же факт, что записанный чек, и выпуск идёт
+      // в его транзакции. Половина факта (чек без абонемента) хуже, чем ни одной.
+      // Количество в строке — число абонементов: продали три — выпускаем три.
+      for (const line of sale.lines) {
+        const offer = offers.find((o) => o.productId === line.productId);
+        if (!offer || offer.kind !== "PASS") continue;
+        const count = Math.min(Math.round(line.qty), MAX_PASSES_PER_SALE_LINE);
+        if (count < 1) continue;
+        issuedPasses.push(
+          ...(await issuePassesTx(
+            tx,
+            {
+              companyId,
+              productId: offer.productId,
+              offerId: offer.offerId,
+              totalVisits: offer.passVisits,
+              validDays: offer.passValidDays,
+              appliesToProductId: offer.passAppliesToProductId,
+              issuedToName: input.passName?.trim() || null,
+              issuedToEmail: input.passEmail?.trim() || null,
+              saleId: row.id,
+              issuedById: userId,
+            },
+            count,
+          )).map((p) => ({ ...p, productName: offer.name, totalVisits: offer.passVisits, validDays: offer.passValidDays })),
+        );
+      }
       return row;
     });
 
@@ -202,12 +250,58 @@ export async function recordSale(companyId: string, locale: string, input: SaleF
       },
     });
     await emitStockCrossings({ companyId, actorUserId: userId, applied });
+
+    // Письма — **после коммита**: откатившаяся продажа не должна рассылать коды к
+    // абонементам, которых нет. Сбой письма продажу не роняет: код виден продавцу в
+    // кабинете, и он назовёт его голосом (приём `ensureCase` AN).
+    if (issuedPasses.length > 0) {
+      const email = input.passEmail?.trim() || null;
+      let emailed = false;
+      if (email) {
+        const locale2 = pickLocale(locale);
+        for (const pass of issuedPasses) {
+          const terms = [
+            pass.totalVisits === null
+              ? await rawMessage(locale2, "notify.passes.terms.unlimited", {})
+              : await rawMessage(locale2, "notify.passes.terms.visits", { count: String(pass.totalVisits) }),
+            ...(pass.validDays === null
+              ? []
+              : [await rawMessage(locale2, "notify.passes.terms.days", { count: String(pass.validDays) })]),
+          ].join(" · ");
+          const sent = await notifyPassIssued({
+            email,
+            locale,
+            code: pass.code,
+            companyName: gate!.displayName ?? "",
+            productName: pass.productName,
+            terms,
+            activationExpiresAt: activationExpiry(),
+          });
+          emailed = emailed || sent.ok;
+        }
+      }
+      await logCompanyAction({
+        companyId,
+        actorUserId: userId,
+        action: "PASS_ISSUED",
+        subject: `#${created.number}`,
+        meta: { count: issuedPasses.length, emailed, numbers: issuedPasses.map((p) => p.number) },
+      });
+      revalidatePath(`/[locale]/cabinet/companies/${companyId}/passes`, "page");
+    }
     revalidatePath(`/[locale]/cabinet/companies/${companyId}/sales`, "page");
     for (const l of sale.lines) {
       const offer = offers.find((o) => o.productId === l.productId);
       if (offer) revalidatePath(`/[locale]/product/${offer.slug}`, "page");
     }
-    return { ok: true as const, id: created.id, number: created.number, url: receiptUrl(locale, token) };
+    return {
+      ok: true as const,
+      id: created.id,
+      number: created.number,
+      url: receiptUrl(locale, token),
+      // Коды показываются **один раз**, здесь: дальше в базе только их хеш.
+      passCodes: issuedPasses.map((p) => ({ number: p.number, code: p.code, name: p.productName })),
+    };
   } catch (err) {
     if (err instanceof NegativeBalance) return fail("insufficient_stock");
     throw err;

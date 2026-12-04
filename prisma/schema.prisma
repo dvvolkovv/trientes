@@ -138,6 +138,9 @@ model User {
   classSlotsCreated       ClassSlot[]              @relation("ClassSlotAuthor")
   classBookings           ClassBooking[]           @relation("ClassBookingUser")
   classMarks              ClassBooking[]           @relation("ClassBookingMarker")
+  passesHeld              Pass[]                   @relation("PassHolder")
+  passesIssued            Pass[]                   @relation("PassIssuedBy")
+  passVisitsMarked        PassVisit[]              @relation("PassVisitMarker")
   /// Закрытое досье и доступы к нему (слайс DF).
   specialistDocuments     SpecialistDocument[]     @relation("SpecialistDocumentOwner")
   dossierAccessesOwned    DossierAccess[]          @relation("DossierAccessSpecialist")
@@ -1161,6 +1164,11 @@ model Company {
   /// Сброса по годам нет — он требует второго счётчика, а год виден в дате чека.
   saleSeq Int    @default(0)
   sales   Sale[]
+
+  /// Абонементы, выпущенные предприятием (слайс DJ). Счётчик номеров — сквозной, как
+  /// `saleSeq` у чеков: растёт `increment`-ом внутри транзакции выпуска.
+  passSeq Int    @default(0)
+  passes  Pass[] @relation("PassIssuer")
 
   // Поставки (BI). «Заказы нам» читаются через `Supplier.supplierCompany`: заказ
   // принадлежит покупателю, а поставщик — его адресат, а не второй владелец.
@@ -2682,6 +2690,9 @@ model Product {
   revisions    ProductRevision[]
   reports      ProductReport[]
   offers       ProductOffer[]
+  passes       Pass[]            @relation("PassProduct")
+  passesFor    Pass[]            @relation("PassAppliesTo")
+  offerPassFor ProductOffer[]    @relation("OfferPassAppliesTo")
   classSlots   ClassSlot[]
   balances     StockBalance[]
   tasks        CompanyTask[]
@@ -2998,6 +3009,22 @@ model ProductOffer {
   onlineUrl String?
 
   status OfferStatus @default(ACTIVE)
+
+  /// Условия абонемента (слайс DJ) — у предложения, а не у паспорта: обязательство
+  /// «десять посещений за шестьдесят дней» исполняет продавец, а паспорт правит любое
+  /// залистованное предприятие (BB), и сосед менял бы чужое обязательство. Атрибуты
+  /// паспорта остаются описанием и подсказывают форме умолчания.
+  /// `passVisits = null` — безлимит (не ноль: ноль значил бы «посещений не осталось»).
+  passVisits             Int?
+  /// Срок действия в днях **с активации**: считай с продажи — и у подарочного абонемента
+  /// украдена треть срока. Пусто — без срока.
+  passValidDays          Int?
+  /// Сужение до одного паспорта занятия (ТЗ 11 «ссылается на паспорт занятия»). Пусто —
+  /// любые занятия того же предприятия. Чужие занятия абонементом не оплачиваются.
+  passAppliesToProductId String?
+  passAppliesTo          Product? @relation("OfferPassAppliesTo", fields: [passAppliesToProductId], references: [id], onDelete: SetNull)
+
+  passes Pass[] @relation("PassOffer")
 
   /// Расписание занятий этого предложения (слайс DI): у занятия расписание и есть наличие.
   slots ClassSlot[]
@@ -3511,6 +3538,9 @@ model Sale {
 
   lines     SaleLine[]
   movements StockMovement[] @relation("MovementSale")
+  /// Абонементы, выпущенные этой продажей (слайс DJ): «деньги попали» — это факт,
+  /// который заявил кассир, и выпуск идёт в той же транзакции.
+  passes    Pass[]          @relation("PassSale")
 
   @@unique([companyId, number])
   @@index([companyId, createdAt])
@@ -4389,7 +4419,9 @@ model ClassSlot {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  bookings ClassBooking[]
+  bookings   ClassBooking[]
+  /// Посещения, списанные с абонементов на этом занятии (слайс DJ).
+  passVisits PassVisit[]    @relation("PassVisitSlot")
 
   @@index([offerId, startsAt])
   @@index([productId, status, startsAt])
@@ -4428,6 +4460,10 @@ model ClassBooking {
 
   createdAt DateTime @default(now())
 
+  /// Посещение абонемента, которым покрыта эта запись (слайс DJ). Отмена записи
+  /// возвращает посещение; неявка — нет: место держали.
+  passVisit PassVisit[] @relation("PassVisitBooking")
+
   @@unique([slotId, userId])
   @@index([userId, createdAt])
   @@index([slotId, status])
@@ -4438,4 +4474,113 @@ enum ClassBookingStatus {
   CANCELLED
   ATTENDED
   NO_SHOW
+}
+
+/// Абонемент (слайс DJ, ТЗ WPP 4 и 11). Выпускается продажей в кассе или рукой продавца,
+/// попадает человеку письмом с кодом активации, после активации становится карточкой с QR.
+///
+/// Условия — **снимок** на момент выпуска: продавец поменяет предложение завтра, а
+/// выпущенный абонемент неизменяем (дословно строка чека CK).
+model Pass {
+  id        String  @id @default(cuid())
+  companyId String
+  company   Company @relation("PassIssuer", fields: [companyId], references: [id], onDelete: Cascade)
+
+  /// Номер в сквозной нумерации предприятия (`Company.passSeq`).
+  number Int
+
+  /// Паспорт абонемента и предложение, по которому он продан. Предложение могут убрать —
+  /// связь рвётся, а абонемент остаётся: обязательство продавца от этого не исчезает.
+  productId String
+  product   Product       @relation("PassProduct", fields: [productId], references: [id], onDelete: Cascade)
+  offerId   String?
+  offer     ProductOffer? @relation("PassOffer", fields: [offerId], references: [id], onDelete: SetNull)
+
+  /// Снимок условий. `totalVisits = null` — безлимит (не ноль: ноль значил бы «кончился»).
+  totalVisits Int?
+  usedVisits  Int  @default(0)
+  /// Срок действия в днях с активации. Пусто — без срока.
+  validDays   Int?
+
+  /// Сужение до одного паспорта занятия. Пусто — любые занятия выпустившего предприятия.
+  appliesToProductId String?
+  appliesTo          Product? @relation("PassAppliesTo", fields: [appliesToProductId], references: [id], onDelete: SetNull)
+
+  /// Код активации — предъявитель: в базе только sha256 плюс первые знаки для опознания
+  /// продавцом (приём ключа API CL). Повторная отправка письма выдаёт новый код и гасит
+  /// прежний (прецедент сброса пароля).
+  activationHash      String   @unique
+  activationPrefix    String
+  /// Год на активацию: бессрочный код держал бы обязательство продавца вечно.
+  activationExpiresAt DateTime
+
+  /// Кому выписан со слов продавца: служит письму и опознанию до активации. Имя на
+  /// карточке берётся из учётной записи активировавшего, а не отсюда.
+  issuedToName  String?
+  issuedToEmail String?
+
+  holderUserId String?
+  holder       User?     @relation("PassHolder", fields: [holderUserId], references: [id], onDelete: SetNull)
+  activatedAt  DateTime?
+  /// Считается при активации из `validDays`; дальше не пересчитывается.
+  expiresAt    DateTime?
+
+  /// Предъявитель QR: та же схема, что у билета DI и копии чека CK.
+  tokenHash String @unique
+
+  status       PassStatus @default(ISSUED)
+  cancelReason String?
+  cancelledAt  DateTime?
+
+  /// Продажа, которой выпущен (если выпуск шёл кассой).
+  saleId String?
+  sale   Sale?   @relation("PassSale", fields: [saleId], references: [id], onDelete: SetNull)
+
+  issuedById String?
+  issuedBy   User?   @relation("PassIssuedBy", fields: [issuedById], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  visits PassVisit[]
+
+  @@unique([companyId, number])
+  @@index([companyId, createdAt])
+  @@index([holderUserId, createdAt])
+  @@index([productId, createdAt])
+}
+
+/// Посещение, списанное с абонемента. Остаток хранится счётчиком рядом с ёмкостью, а эти
+/// строки объясняют, откуда он взялся (приём остатка склада BC). Отменённое посещение
+/// остаётся строкой с пометкой: журналы проекта неизменяемы.
+model PassVisit {
+  id     String @id @default(cuid())
+  passId String
+  pass   Pass   @relation(fields: [passId], references: [id], onDelete: Cascade)
+
+  at DateTime @default(now())
+
+  /// Списано записью на занятие — тогда видны слот и запись; списано сканированием у
+  /// входа — пусто.
+  slotId    String?
+  slot      ClassSlot?    @relation("PassVisitSlot", fields: [slotId], references: [id], onDelete: SetNull)
+  bookingId String?
+  booking   ClassBooking? @relation("PassVisitBooking", fields: [bookingId], references: [id], onDelete: SetNull)
+
+  markedById String?
+  markedBy   User?   @relation("PassVisitMarker", fields: [markedById], references: [id], onDelete: SetNull)
+
+  note String?
+
+  revertedAt   DateTime?
+  revertReason String?
+
+  @@index([passId, at])
+  @@index([slotId])
+}
+
+enum PassStatus {
+  ISSUED
+  ACTIVE
+  CANCELLED
 }

@@ -1878,7 +1878,8 @@
       "payments": "接受支付",
       "crypto": "加密账本",
       "dossiers": "专家档案",
-      "classes": "课程表"
+      "classes": "课程表",
+      "passes": "通行证"
     },
     "tileUnit": {
       "points": "地图上{count}个",
@@ -1900,7 +1901,8 @@
       "payments": "支付链接",
       "crypto": "账本中的币",
       "dossiers": "向你开放: {count}",
-      "classes": "即将开始"
+      "classes": "即将开始",
+      "passes": "在用"
     },
     "tileEmpty": "尚无内容",
     "tileBadge": {
@@ -2113,7 +2115,8 @@
       }
     },
     "acceptsCrypto": "我们接受加密货币付款",
-    "acquiringCoinsHint": "已连接支付受理功能，因此币种列表来自支付服务。你不选择币种：由该服务决定买家实际可用的支付币种，你的卡片会如实显示这些。"
+    "acquiringCoinsHint": "已连接支付受理功能，因此币种列表来自支付服务。你不选择币种：由该服务决定买家实际可用的支付币种，你的卡片会如实显示这些。",
+    "tile": {}
   },
   "cabinet": {
     "kicker": "板块 · 个人中心",
@@ -2356,7 +2359,8 @@
         "findPro": "地图上的专家",
         "orders": "通话、报价、行动和评分",
         "dossier": "你向雇主公开的文凭和许可证",
-        "classes": "你预订的课程及其票券"
+        "classes": "你预订的课程及其票券",
+        "passes": "你已激活的通行证"
       }
     },
     "appearance": {
@@ -3929,6 +3933,21 @@
         "subject": "已指派你负责开课",
         "body": "{company} 指派你负责“{name}”。课次数量：{count}。第一节：{when}。"
       }
+    },
+    "passes": {
+      "issued": {
+        "subject": "您在{company}的通行证",
+        "body": "来自 {company} 的通行证：{name}（{terms}）。\n\n激活码：{code}\n\n请在 Trientes 控制台中激活—有效期自激活时开始。该代码有效至 {until}。"
+      },
+      "visit": {
+        "subject": "您的通行证记录了一次到访",
+        "body": "您在 {company} 的通行证«{name}»已记录一次到访。剩余次数：{left}。"
+      },
+      "terms": {
+        "unlimited": "不限次数",
+        "visits": "{count} 次",
+        "days": "自激活起 {count} 天"
+      }
     }
   },
   "captcha": {
@@ -4132,7 +4151,10 @@
         "m": "米",
         "m2": "平方米",
         "hour": "小时",
-        "service": "项服务"
+        "service": "项服务",
+        "place": "地点",
+        "visit": "访问",
+        "license": "许可证"
       },
       "returns": "退货",
       "returnDays": "{days} 天",
@@ -4550,10 +4572,21 @@
       "url_invalid": "链接必须以 http:// 或 https:// 开头。",
       "product_not_found": "此护照已删除、已暂停或已与其他合并。",
       "not_found": "没有可更改的报价。",
-      "failed": "无法保存。"
+      "failed": "无法保存。",
+      "visits_invalid": "到访次数：必须为整数，或留空表示不限。",
+      "valid_days_invalid": "有效期：必须为整数天数，或留空。",
+      "pass_target_invalid": "请选择贵公司开设的课程。"
     },
     "unitsForKind": "适用于此类型",
-    "unitsAll": "所有单位"
+    "unitsAll": "所有单位",
+    "pass": {
+      "heading": "通行证条款",
+      "visits": "到访次数（留空——不限）",
+      "validDays": "有效期，自激活起的天数",
+      "appliesTo": "适用于该课程",
+      "anyClass": "该公司的任意课程",
+      "note": "空白表示“无限制”，不是零。有效期自买家激活通行证时开始。"
+    }
   },
   "warehouses": {
     "title": "仓库",
@@ -5739,7 +5772,13 @@
     },
     "openCustomer": "客户卡片",
     "payAddress": "收款地址",
-    "payTxHash": "交易哈希"
+    "payTxHash": "交易哈希",
+    "passHeading": "通行证购买者",
+    "passEmail": "购买者的邮箱",
+    "passName": "发放给（激活前通行证上的买家姓名）",
+    "passHint": "通行证随销售一并发放，激活码会立刻通过电子邮件发送。未收邮件——将下面的代码提供给买家",
+    "passCodes": "激活码",
+    "passCodesHint": "仅显示一次：仅存储哈希。买家在其个人中心激活通行证"
   },
   "receipt": {
     "title": "收据",
@@ -6984,7 +7023,7 @@
     "inTimezone": "场地当地时间（{tz}）",
     "seatsLeft": "剩余名额 {left}/{capacity}",
     "seatsNone": "名额已满",
-    "more": "还有 {count} 节更靠后的课程",
+    "more": "后续还有更多课程: {count}",
     "payNote": "预订会为你保留名额。付款由卖家在平台外处理。",
     "book": {
       "action": "预订名额",
@@ -7005,8 +7044,17 @@
         "slot_full": "刚有人抢走了最后一个名额",
         "slot_started": "本课程已开始",
         "slot_cancelled": "本课程已取消",
-        "too_many": "你已有 20 个即将到来的预订"
-      }
+        "too_many": "你已有 20 个即将到来的预订",
+        "pass_not_found": "该通行证不属于你，或属于另一家公司",
+        "not_activated": "该通行证尚未激活",
+        "expired": "该通行证已过期",
+        "used_up": "通行证已无可用次数",
+        "cancelled": "该通行证已被取消",
+        "too_soon": "几分钟前已计入一次到访",
+        "wrong_product": "该通行证适用于其他课程",
+        "not_active": "该通行证未处于有效状态"
+      },
+      "withPass": "使用我的通行证 ({pass})"
     },
     "ticket": {
       "title": "课程票",
@@ -7144,6 +7192,197 @@
         "already_started": "课程已开始"
       },
       "started": "课程已开始 — 无论是否已举行，其如实记录以出勤标记为准。"
+    }
+  },
+  "passes": {
+    "state": {
+      "ISSUED": "未激活",
+      "ACTIVE": "有效",
+      "EXPIRED": "已过期",
+      "USED_UP": "次数已用完",
+      "CANCELLED": "已取消"
+    },
+    "card": {
+      "holder": "持有人",
+      "period": "有效期",
+      "visits": "次数",
+      "visitsOf": "剩余 {left}/{total}",
+      "unlimitedUsed": "不限次 · 已用 {used}",
+      "number": "编号",
+      "qrHint": "在入口出示此码",
+      "appliesTo": "适用于",
+      "noPeriod": "激活后开始"
+    },
+    "activate": {
+      "title": "激活通行证",
+      "subtitle": "输入卖家邮件中的激活码",
+      "label": "激活码",
+      "submit": "激活",
+      "sending": "正在激活…",
+      "hint": "有效期自你激活时开始，而非售出时",
+      "myPasses": "我的通行证",
+      "error": {
+        "unauth": "请先登录——通行证将存入你的个人中心",
+        "code_invalid": "这不是 Trientes 代码。格式类似 TRN-XXXX-XXXX",
+        "not_found": "没有与此代码匹配的通行证。请检查卖家发送的邮件。",
+        "already_activated": "此通行证已被激活。",
+        "cancelled": "卖家已取消此通行证。",
+        "activation_expired": "代码已过期—向卖家索取新的代码。",
+        "too_many": "此账户的有效通行证过多。",
+        "forbidden": "不允许。"
+      }
+    },
+    "mine": {
+      "title": "我的通行证",
+      "subtitle": "你已激活的通行证。入场时出示通行卡。",
+      "empty": "尚无通行证。在上方输入激活码。"
+    },
+    "mark": {
+      "heading": "登记一次到访",
+      "submit": "计入一次到访",
+      "sending": "正在保存…",
+      "note": "备注（可选）",
+      "doneLeft": "已计入到访 · 还剩{left}次",
+      "doneUnlimited": "已计入到访",
+      "blocked": {
+        "not_activated": "持有人尚未激活此通行证。",
+        "expired": "通行证已过期。",
+        "used_up": "到访次数已用完。",
+        "cancelled": "通行证已被取消。",
+        "too_soon": "几分钟前已计入过一次到访。",
+        "wrong_product": "此通行证适用于其他课程。",
+        "not_active": "通行证未激活。"
+      },
+      "error": {
+        "unauth": "请先登录。",
+        "forbidden": "你无法为该公司登记到访。",
+        "not_found": "未找到通行证。",
+        "not_activated": "持有人尚未激活此通行证。",
+        "expired": "通行证已过期。",
+        "used_up": "到访次数已用完。",
+        "cancelled": "通行证已被取消。",
+        "too_soon": "几分钟前已计入过一次到访—请查看下方历史记录。",
+        "wrong_product": "此通行证适用于其他课程。",
+        "not_active": "通行证未激活。"
+      }
+    },
+    "revert": {
+      "open": "撤销此次到访",
+      "reason": "原因",
+      "submit": "撤销",
+      "sending": "正在保存…",
+      "error": {
+        "unauth": "请先登录。",
+        "forbidden": "不允许。",
+        "not_found": "未找到到访记录。",
+        "reason_required": "请用几句话说明原因。",
+        "already_reverted": "本次到访已撤销."
+      }
+    },
+    "history": {
+      "heading": "到访: {count}",
+      "empty": "尚无到访.",
+      "atDoor": "在入口处已签到",
+      "reverted": "已撤销",
+      "reason": "原因: {reason}",
+      "auto": {
+        "booking_cancelled": "预订已取消",
+        "slot_cancelled": "课程已被卖家取消"
+      }
+    },
+    "cancelledWith": "卖家已取消此通行证: {reason}",
+    "staffOnlyHistory": "到访日期仅对公司员工可见.",
+    "openInCabinet": "在我的账户中打开",
+    "openPassport": "打开通行证说明",
+    "payOutside": "付款由卖家在平台外处理."
+  },
+  "cabinetPasses": {
+    "title": "通行证",
+    "subtitle": "你已发放的通行证: 激活码、到访与有效期.",
+    "notListed": "公司尚未上架，买家无法看到通行证.",
+    "empty": "这里还没有通行证.",
+    "noHolder": "尚未激活",
+    "filter": {
+      "all": "全部",
+      "issued": "待激活",
+      "active": "有效",
+      "closed": "已关闭"
+    },
+    "row": {
+      "state": "状态",
+      "visits": "到访",
+      "issued": "发放时间",
+      "email": "激活码已发送至",
+      "codePrefix": "代码开头为",
+      "sale": "销售",
+      "openSale": "打开收据",
+      "cancelReason": "取消原因"
+    },
+    "issue": {
+      "heading": "手动发放通行证",
+      "tillHint": "在收银台的销售会自动发放通行证并通过电子邮件发送激活码。此表用于纸质售出或赠送的通行证.",
+      "product": "通行证",
+      "defaults": "提供条款: {visits}, {days}",
+      "unlimited": "到访不限次",
+      "noExpiry": "无到期",
+      "visits": "到访次数（留空 — 不限）",
+      "validDays": "有效天数",
+      "email": "买家邮箱",
+      "name": "发放给（激活前通行证上的买家姓名）",
+      "count": "数量",
+      "submit": "发放",
+      "sending": "正在发放…",
+      "noOffers": "请先添加一个通行证：选择“Pass”类型的护照并设置你的价格",
+      "codesTitle": "激活码",
+      "codesOnce": "这些激活码只显示一次——系统只会保存其哈希值",
+      "emailSent": "已发送到 {email}",
+      "emailNotSent": "邮件未发出——请自行将激活码提供给买家",
+      "error": {
+        "unauth": "请先登录",
+        "forbidden": "你不能为此公司发放通行证",
+        "not_found": "未找到",
+        "offer_not_found": "此护照没有有效的报价",
+        "not_a_pass": "此仓位不是通行证",
+        "visits_invalid": "访问次数：填入整数，或留空表示不限",
+        "valid_days_invalid": "有效期：填入天数的整数，或留空",
+        "email_invalid": "这个邮箱地址看起来不正确",
+        "count_invalid": "数量：1 到 20",
+        "name_too_long": "名称过长",
+        "daily_limit": "已达到每日通行证发放上限"
+      },
+      "daysValue": "{count} 天",
+      "visitsValue": "{count} 次访问"
+    },
+    "reissue": {
+      "heading": "再次发送激活码",
+      "email": "邮箱",
+      "submit": "发放新激活码",
+      "sending": "正在发送…",
+      "replaced": "先前的激活码已失效",
+      "emailSent": "已发送到 {email}",
+      "emailNotSent": "邮件未发出——请自行将激活码提供给买家",
+      "error": {
+        "unauth": "请先登录",
+        "forbidden": "不允许",
+        "not_found": "未找到通行证",
+        "already_activated": "该通行证已被激活——它已在持有者的账户中",
+        "cancelled": "该通行证已被取消",
+        "email_invalid": "这个邮箱地址看起来不正确"
+      }
+    },
+    "cancel": {
+      "heading": "取消通行证",
+      "open": "取消通行证",
+      "reason": "原因——持有者可见",
+      "submit": "取消",
+      "sending": "正在取消…",
+      "error": {
+        "unauth": "请先登录",
+        "forbidden": "不允许",
+        "not_found": "未找到通行证",
+        "already_cancelled": "已取消",
+        "reason_required": "请简要说明原因"
+      }
     }
   }
 }

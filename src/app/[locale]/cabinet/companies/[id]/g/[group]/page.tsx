@@ -164,6 +164,29 @@ async function countTiles(
       })(),
     );
   }
+  if (want.has("passes")) {
+    jobs.push(
+      (async () => {
+        // Число — живые абонементы (активированные и ещё годные), значок — ждущие
+        // активации: это две разные вещи, и «всего 40» не говорит, сколько пропусков
+        // сейчас ходит в зал (приём плитки точек и досье).
+        const now = new Date();
+        const [active, waiting] = await Promise.all([
+          prisma.pass.count({
+            where: {
+              companyId,
+              status: "ACTIVE",
+              OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],
+            },
+          }),
+          prisma.pass.count({
+            where: { companyId, status: "ISSUED", activationExpiresAt: { gt: now } },
+          }),
+        ]);
+        out.passes = { value: active, badge: waiting > 0 ? String(waiting) : null };
+      })(),
+    );
+  }
   if (want.has("sales")) {
     jobs.push(
       (async () => {

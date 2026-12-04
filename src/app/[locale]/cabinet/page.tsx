@@ -33,7 +33,7 @@ export default async function CabinetPage({ params }: { params: Promise<{ locale
   const isStaff = isStaffRole(user.role as ViewerRole);
   const userId = user.id;
 
-  const [cases, companies, coins, exchanges, messages, unread, subscriptions, priceAlerts, geoAlerts, receipts, proChats, orders, classes, companyInvites] =
+  const [cases, companies, coins, exchanges, messages, unread, subscriptions, priceAlerts, geoAlerts, receipts, proChats, orders, classes, passes, companyInvites] =
     await Promise.all([
       prisma.complianceCase.count({ where: { applicantUserId: userId } }),
       prisma.companyMember.count({ where: { userId } }),
@@ -66,6 +66,9 @@ export default async function CabinetPage({ params }: { params: Promise<{ locale
       }),
       // Записи на занятия (слайс DI): свои, включая прошедшие — это история человека.
       prisma.classBooking.count({ where: { userId } }),
+      // Абонементы (слайс DJ): активированные на этого человека, включая исчерпанные —
+      // карточка остаётся его историей, как и запись на занятие.
+      prisma.pass.count({ where: { holderUserId: userId } }),
       // Приглашения в команду ждут ответа (слайс DD): значок на плитке, иначе
       // человек узнает о приглашении только из письма, а письмо теряется.
       countPendingCompanyInvites(userId),
@@ -83,6 +86,7 @@ export default async function CabinetPage({ params }: { params: Promise<{ locale
     proChats,
     orders,
     classes,
+    passes,
   };
 
   return (

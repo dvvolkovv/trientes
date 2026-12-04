@@ -1878,7 +1878,8 @@
       "payments": "Accept payments",
       "crypto": "Crypto ledger",
       "dossiers": "Specialist dossiers",
-      "classes": "Class schedule"
+      "classes": "Class schedule",
+      "passes": "Passes"
     },
     "tileUnit": {
       "points": "{count} on the map",
@@ -1900,7 +1901,8 @@
       "payments": "payment link",
       "crypto": "coins in the book",
       "dossiers": "Open to you: {count}",
-      "classes": "upcoming"
+      "classes": "upcoming",
+      "passes": "active"
     },
     "tileEmpty": "nothing yet",
     "tileBadge": {
@@ -2113,7 +2115,8 @@
       }
     },
     "acceptsCrypto": "We accept payment in cryptocurrency",
-    "acquiringCoinsHint": "Payment acceptance is connected, so the coin list comes from the payment service. You do not pick coins: the service decides what a buyer can actually pay with, and your card shows exactly that."
+    "acquiringCoinsHint": "Payment acceptance is connected, so the coin list comes from the payment service. You do not pick coins: the service decides what a buyer can actually pay with, and your card shows exactly that.",
+    "tile": {}
   },
   "cabinet": {
     "kicker": "Section · Cabinet",
@@ -2356,7 +2359,8 @@
         "findPro": "Masters on the map",
         "orders": "Calls, quotes, acts and scores",
         "dossier": "Diplomas and permits you open to employers",
-        "classes": "Classes you booked and the tickets for them"
+        "classes": "Classes you booked and the tickets for them",
+        "passes": "Passes you activated"
       }
     },
     "appearance": {
@@ -3929,6 +3933,21 @@
         "subject": "You are assigned to run classes",
         "body": "{company} assigned you to run “{name}”. Classes: {count}. The first one: {when}."
       }
+    },
+    "passes": {
+      "issued": {
+        "subject": "Your pass at {company}",
+        "body": "A pass from {company}: {name} ({terms}).\n\nActivation code: {code}\n\nActivate it in your Trientes cabinet — the validity period starts at that moment. The code works until {until}."
+      },
+      "visit": {
+        "subject": "A visit was counted on your pass",
+        "body": "A visit was counted on your pass «{name}» at {company}. Visits left: {left}."
+      },
+      "terms": {
+        "unlimited": "unlimited visits",
+        "visits": "{count} visits",
+        "days": "{count} days from activation"
+      }
     }
   },
   "captcha": {
@@ -4132,7 +4151,10 @@
         "m": "m",
         "m2": "m²",
         "hour": "hour",
-        "service": "service"
+        "service": "service",
+        "place": "place",
+        "visit": "visit",
+        "license": "license"
       },
       "returns": "Returns",
       "returnDays": "{days} days",
@@ -4550,10 +4572,21 @@
       "url_invalid": "The link must start with http:// or https://.",
       "product_not_found": "This passport is gone, suspended, or merged into another one.",
       "not_found": "No offer to change.",
-      "failed": "Could not save."
+      "failed": "Could not save.",
+      "visits_invalid": "Visits: a whole number, or empty for unlimited.",
+      "valid_days_invalid": "Validity: a whole number of days, or empty.",
+      "pass_target_invalid": "Pick a class your company runs."
     },
     "unitsForKind": "Fits this type",
-    "unitsAll": "All units"
+    "unitsAll": "All units",
+    "pass": {
+      "heading": "Pass terms",
+      "visits": "Visits (empty — unlimited)",
+      "validDays": "Valid for, days from activation",
+      "appliesTo": "Applies to the class",
+      "anyClass": "Any class of this company",
+      "note": "An empty field means «not limited», not zero. The period starts when the buyer activates the pass."
+    }
   },
   "warehouses": {
     "title": "Warehouses",
@@ -5739,7 +5772,13 @@
     },
     "openCustomer": "Customer card",
     "payAddress": "Receiving address",
-    "payTxHash": "Transaction hash"
+    "payTxHash": "Transaction hash",
+    "passHeading": "Pass buyer",
+    "passEmail": "Buyer's email",
+    "passName": "Issued to (buyer's name on the pass before activation)",
+    "passHint": "The pass is issued with the sale and the activation code is emailed right away. No email — give the code below to the buyer.",
+    "passCodes": "Activation codes",
+    "passCodesHint": "Shown once: only the hash is stored. The buyer activates the pass in their cabinet."
   },
   "receipt": {
     "title": "Receipt",
@@ -6984,7 +7023,7 @@
     "inTimezone": "Local time of the venue ({tz})",
     "seatsLeft": "{left} of {capacity} places left",
     "seatsNone": "No places left",
-    "more": "{count} more classes further ahead",
+    "more": "More classes ahead: {count}",
     "payNote": "Booking holds a place. Payment is handled by the seller, outside the platform.",
     "book": {
       "action": "Book a place",
@@ -7005,8 +7044,17 @@
         "slot_full": "Someone took the last place a moment ago",
         "slot_started": "This class has already started",
         "slot_cancelled": "This class was cancelled",
-        "too_many": "You already hold 20 upcoming bookings"
-      }
+        "too_many": "You already hold 20 upcoming bookings",
+        "pass_not_found": "That pass is not yours or belongs to another company.",
+        "not_activated": "The pass is not activated yet.",
+        "expired": "The pass has expired.",
+        "used_up": "No visits left on the pass.",
+        "cancelled": "The pass was cancelled.",
+        "too_soon": "A visit was counted a few minutes ago.",
+        "wrong_product": "This pass is for another class.",
+        "not_active": "The pass is not active."
+      },
+      "withPass": "Use my pass ({pass})"
     },
     "ticket": {
       "title": "Class ticket",
@@ -7144,6 +7192,197 @@
         "already_started": "The class has already started"
       },
       "started": "The class has already started — it either took place or it did not, and the honest record of that is the attendance marks."
+    }
+  },
+  "passes": {
+    "state": {
+      "ISSUED": "Not activated",
+      "ACTIVE": "Active",
+      "EXPIRED": "Expired",
+      "USED_UP": "All visits used",
+      "CANCELLED": "Cancelled"
+    },
+    "card": {
+      "holder": "Holder",
+      "period": "Valid",
+      "visits": "Visits",
+      "visitsOf": "{left} of {total} left",
+      "unlimitedUsed": "Unlimited · {used} used",
+      "number": "No.",
+      "qrHint": "Show this code at the entrance",
+      "appliesTo": "Applies to",
+      "noPeriod": "Starts when activated"
+    },
+    "activate": {
+      "title": "Activate a pass",
+      "subtitle": "Enter the activation code from the seller's email.",
+      "label": "Activation code",
+      "submit": "Activate",
+      "sending": "Activating…",
+      "hint": "The validity period starts the moment you activate, not when the pass was sold.",
+      "myPasses": "My passes",
+      "error": {
+        "unauth": "Sign in first — the pass is stored in your cabinet.",
+        "code_invalid": "That is not a Trientes code. It looks like TRN-XXXX-XXXX.",
+        "not_found": "No pass with this code. Check the letter from the seller.",
+        "already_activated": "This pass has already been activated.",
+        "cancelled": "The seller cancelled this pass.",
+        "activation_expired": "The code has expired — ask the seller for a new one.",
+        "too_many": "Too many active passes on this account.",
+        "forbidden": "Not allowed."
+      }
+    },
+    "mine": {
+      "title": "My passes",
+      "subtitle": "Passes you activated. Show the card at the entrance.",
+      "empty": "No passes yet. Enter an activation code above."
+    },
+    "mark": {
+      "heading": "Check in a visit",
+      "submit": "Count a visit",
+      "sending": "Saving…",
+      "note": "Note (optional)",
+      "doneLeft": "Visit counted · {left} left",
+      "doneUnlimited": "Visit counted",
+      "blocked": {
+        "not_activated": "The holder has not activated this pass yet.",
+        "expired": "The pass has expired.",
+        "used_up": "All visits have been used.",
+        "cancelled": "The pass was cancelled.",
+        "too_soon": "A visit was counted a few minutes ago.",
+        "wrong_product": "This pass is for another class.",
+        "not_active": "The pass is not active."
+      },
+      "error": {
+        "unauth": "Sign in first.",
+        "forbidden": "You cannot check in visits for this company.",
+        "not_found": "Pass not found.",
+        "not_activated": "The holder has not activated this pass yet.",
+        "expired": "The pass has expired.",
+        "used_up": "All visits have been used.",
+        "cancelled": "The pass was cancelled.",
+        "too_soon": "A visit was counted a few minutes ago — check the history below.",
+        "wrong_product": "This pass is for another class.",
+        "not_active": "The pass is not active."
+      }
+    },
+    "revert": {
+      "open": "Undo this visit",
+      "reason": "Why",
+      "submit": "Undo",
+      "sending": "Saving…",
+      "error": {
+        "unauth": "Sign in first.",
+        "forbidden": "Not allowed.",
+        "not_found": "Visit not found.",
+        "reason_required": "Say why in a few words.",
+        "already_reverted": "This visit is already undone."
+      }
+    },
+    "history": {
+      "heading": "Visits: {count}",
+      "empty": "No visits yet.",
+      "atDoor": "Checked in at the entrance",
+      "reverted": "Undone",
+      "reason": "Reason: {reason}",
+      "auto": {
+        "booking_cancelled": "the booking was cancelled",
+        "slot_cancelled": "the class was cancelled by the seller"
+      }
+    },
+    "cancelledWith": "The seller cancelled this pass: {reason}",
+    "staffOnlyHistory": "Visit dates are shown to the company's staff.",
+    "openInCabinet": "Open in my cabinet",
+    "openPassport": "Open the pass description",
+    "payOutside": "Payment is handled by the seller, outside the platform."
+  },
+  "cabinetPasses": {
+    "title": "Passes",
+    "subtitle": "Passes you issued: activation codes, visits and validity.",
+    "notListed": "The company is not listed yet, so buyers cannot see the passes.",
+    "empty": "No passes here yet.",
+    "noHolder": "Not activated yet",
+    "filter": {
+      "all": "All",
+      "issued": "Awaiting activation",
+      "active": "Active",
+      "closed": "Closed"
+    },
+    "row": {
+      "state": "State",
+      "visits": "Visits",
+      "issued": "Issued",
+      "email": "Code sent to",
+      "codePrefix": "Code starts with",
+      "sale": "Sale",
+      "openSale": "Open the receipt",
+      "cancelReason": "Cancelled because"
+    },
+    "issue": {
+      "heading": "Issue a pass by hand",
+      "tillHint": "A sale at the till issues the pass on its own and emails the code. Use this form for passes sold on paper or given away.",
+      "product": "Pass",
+      "defaults": "Offer terms: {visits}, {days}",
+      "unlimited": "unlimited visits",
+      "noExpiry": "no expiry",
+      "visits": "Visits (empty — unlimited)",
+      "validDays": "Valid for, days",
+      "email": "Buyer's email",
+      "name": "Issued to (buyer's name on the pass before activation)",
+      "count": "How many",
+      "submit": "Issue",
+      "sending": "Issuing…",
+      "noOffers": "Add a pass position first: a passport of the «Pass» kind with your price.",
+      "codesTitle": "Activation codes",
+      "codesOnce": "The codes are shown once — only their hash is stored.",
+      "emailSent": "Emailed to {email}.",
+      "emailNotSent": "The email did not go out — give the code to the buyer yourself.",
+      "error": {
+        "unauth": "Sign in first.",
+        "forbidden": "You cannot issue passes for this company.",
+        "not_found": "Not found.",
+        "offer_not_found": "No active offer for this passport.",
+        "not_a_pass": "This position is not a pass.",
+        "visits_invalid": "Visits: a whole number, or leave it empty for unlimited.",
+        "valid_days_invalid": "Validity: a whole number of days, or leave it empty.",
+        "email_invalid": "That email address does not look right.",
+        "count_invalid": "How many: from 1 to 20.",
+        "name_too_long": "The name is too long.",
+        "daily_limit": "Daily limit of issued passes reached."
+      },
+      "daysValue": "{count} days",
+      "visitsValue": "{count} visits"
+    },
+    "reissue": {
+      "heading": "Send the code again",
+      "email": "Email",
+      "submit": "Issue a new code",
+      "sending": "Sending…",
+      "replaced": "The previous code no longer works.",
+      "emailSent": "Emailed to {email}.",
+      "emailNotSent": "The email did not go out — give the code to the buyer yourself.",
+      "error": {
+        "unauth": "Sign in first.",
+        "forbidden": "Not allowed.",
+        "not_found": "Pass not found.",
+        "already_activated": "The pass is already activated — it lives in the holder's cabinet.",
+        "cancelled": "The pass was cancelled.",
+        "email_invalid": "That email address does not look right."
+      }
+    },
+    "cancel": {
+      "heading": "Cancel the pass",
+      "open": "Cancel the pass",
+      "reason": "Why — the holder will see it",
+      "submit": "Cancel",
+      "sending": "Cancelling…",
+      "error": {
+        "unauth": "Sign in first.",
+        "forbidden": "Not allowed.",
+        "not_found": "Pass not found.",
+        "already_cancelled": "Already cancelled.",
+        "reason_required": "Say why in a few words."
+      }
     }
   }
 }

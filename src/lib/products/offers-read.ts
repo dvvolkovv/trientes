@@ -325,6 +325,12 @@ export async function readOfferForCabinet(companyId: string, productId: string) 
       cashbackPercent: true,
       saleRules: true,
       onlineUrl: true,
+      // Условия абонемента (слайс DJ): они принадлежат предложению, потому что
+      // обязательство исполняет продавец, а паспорт правит любое залистованное
+      // предприятие (BB).
+      passVisits: true,
+      passValidDays: true,
+      passAppliesToProductId: true,
       status: true,
       updatedAt: true,
     },

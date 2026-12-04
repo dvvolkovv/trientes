@@ -18,6 +18,12 @@ export type TillProduct = OfferedProduct & {
   slug: string;
   stock: number | null;
   category: string;
+  /** Тип позиции (DG): касса выпускает абонемент только у `PASS` (слайс DJ). */
+  kind: string;
+  offerId: string;
+  passVisits: number | null;
+  passValidDays: number | null;
+  passAppliesToProductId: string | null;
 };
 
 export async function readTillProducts(
@@ -39,7 +45,11 @@ export async function readTillProducts(
         currency: true,
         unit: true,
         cashbackPercent: true,
-        product: { select: { name: true, slug: true, category: true } },
+        id: true,
+        passVisits: true,
+        passValidDays: true,
+        passAppliesToProductId: true,
+        product: { select: { name: true, slug: true, category: true, kind: true } },
       },
     }),
     readCompanyRates(companyId),
@@ -70,6 +80,11 @@ export async function readTillProducts(
       listPrice: Number(o.price),
       cashbackPercent: rate?.percent ?? null,
       stock: isService(o.unit) ? null : (stock.get(o.productId) ?? 0),
+      kind: o.product.kind,
+      offerId: o.id,
+      passVisits: o.passVisits,
+      passValidDays: o.passValidDays,
+      passAppliesToProductId: o.passAppliesToProductId,
     };
   });
 }

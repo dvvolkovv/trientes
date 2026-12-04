@@ -1878,7 +1878,8 @@
       "payments": "Prijímajte platby",
       "crypto": "Krypto účtovná kniha",
       "dossiers": "Spisy špecialistov",
-      "classes": "Rozvrh kurzov"
+      "classes": "Rozvrh kurzov",
+      "passes": "Preukazy"
     },
     "tileUnit": {
       "points": "{count} na mape",
@@ -1900,7 +1901,8 @@
       "payments": "platobný odkaz",
       "crypto": "mince v knihe",
       "dossiers": "Otvorené pre vás: {count}",
-      "classes": "nadchádzajúce"
+      "classes": "nadchádzajúce",
+      "passes": "aktívne"
     },
     "tileEmpty": "zatiaľ nič",
     "tileBadge": {
@@ -2113,7 +2115,8 @@
       }
     },
     "acceptsCrypto": "Prijímame platby kryptomenami",
-    "acquiringCoinsHint": "Prijímanie platieb je napojené, preto zoznam mincí prichádza z platobnej služby. Mince nevyberáte: služba rozhoduje, čím kupujúci môže skutočne zaplatiť, a vaša karta to zobrazuje presne tak."
+    "acquiringCoinsHint": "Prijímanie platieb je napojené, preto zoznam mincí prichádza z platobnej služby. Mince nevyberáte: služba rozhoduje, čím kupujúci môže skutočne zaplatiť, a vaša karta to zobrazuje presne tak.",
+    "tile": {}
   },
   "cabinet": {
     "kicker": "Sekcia · Profil",
@@ -2356,7 +2359,8 @@
         "findPro": "Odborníci na mape",
         "orders": "Hovory, ponuky, akty a skóre",
         "dossier": "Diplomy a povolenia, ktoré sprístupníte zamestnávateľom",
-        "classes": "Kurzy, ktoré ste si rezervovali, a vstupenky na ne"
+        "classes": "Kurzy, ktoré ste si rezervovali, a vstupenky na ne",
+        "passes": "Preukazy, ktoré ste aktivovali"
       }
     },
     "appearance": {
@@ -3929,6 +3933,21 @@
         "subject": "Boli ste priradení na vedenie hodín",
         "body": "{company} vás priradil(a) na vedenie „{name}“. Hodín: {count}. Prvá: {when}."
       }
+    },
+    "passes": {
+      "issued": {
+        "subject": "Vaša permanentka v {company}",
+        "body": "Permanentka od {company}: {name} ({terms}).\n\nAktivačný kód: {code}\n\nAktivujte ju vo svojom profile Trientes — platnosť sa začne v tom momente. Kód funguje do {until}."
+      },
+      "visit": {
+        "subject": "Na vašej permanentke bola započítaná návšteva",
+        "body": "Návšteva bola započítaná na vašej permanentke «{name}» u {company}. Zostáva návštev: {left}."
+      },
+      "terms": {
+        "unlimited": "neobmedzený počet návštev",
+        "visits": "{count} návštev",
+        "days": "{count} dní od aktivácie"
+      }
     }
   },
   "captcha": {
@@ -4132,7 +4151,10 @@
         "m": "m",
         "m2": "m²",
         "hour": "hodina",
-        "service": "služba"
+        "service": "služba",
+        "place": "miesto",
+        "visit": "návšteva",
+        "license": "licencia"
       },
       "returns": "Vrátenie tovaru",
       "returnDays": "{days} dní",
@@ -4550,10 +4572,21 @@
       "url_invalid": "Odkaz sa musí začínať na http:// alebo https://.",
       "product_not_found": "Tento pas už neexistuje, je pozastavený alebo zlúčený do iného.",
       "not_found": "Žiadna ponuka na zmenu.",
-      "failed": "Nepodarilo sa uložiť."
+      "failed": "Nepodarilo sa uložiť.",
+      "visits_invalid": "Návštevy: celé číslo, alebo prázdne pre neobmedzené.",
+      "valid_days_invalid": "Platnosť: celé číslo dní, alebo prázdne.",
+      "pass_target_invalid": "Vyberte triedu, ktorú vaša spoločnosť vedie."
     },
     "unitsForKind": "Hodí sa pre tento typ",
-    "unitsAll": "Všetky jednotky"
+    "unitsAll": "Všetky jednotky",
+    "pass": {
+      "heading": "Podmienky permanentky",
+      "visits": "Návštevy (prázdne — neobmedzené)",
+      "validDays": "Platné, dní od aktivácie",
+      "appliesTo": "Vzťahuje sa na triedu",
+      "anyClass": "Akákoľvek trieda tejto spoločnosti",
+      "note": "Prázdne pole znamená „neobmedzené“, nie nulu. Obdobie sa začína, keď kupujúci aktivuje permanentku."
+    }
   },
   "warehouses": {
     "title": "Sklady",
@@ -5739,7 +5772,13 @@
     },
     "openCustomer": "Karta zákazníka",
     "payAddress": "Prijímacia adresa",
-    "payTxHash": "Hash transakcie"
+    "payTxHash": "Hash transakcie",
+    "passHeading": "Kupujúci permanentky",
+    "passEmail": "E-mail kupujúceho",
+    "passName": "Vystavené pre (meno kupujúceho na preukaze pred aktiváciou)",
+    "passHint": "Permanentka sa vystaví pri predaji a aktivačný kód sa okamžite odošle e-mailom. Bez e-mailu — odovzdajte kupujúcemu kód nižšie.",
+    "passCodes": "Aktivačné kódy",
+    "passCodesHint": "Zobrazené len raz: ukladá sa iba hash. Kupujúci aktivuje permanentku vo svojom profile."
   },
   "receipt": {
     "title": "Účtenka",
@@ -6984,7 +7023,7 @@
     "inTimezone": "Miestny čas miesta ({tz})",
     "seatsLeft": "{left} z {capacity} miest zostáva",
     "seatsNone": "Žiadne voľné miesta",
-    "more": "{count} ďalších hodín ďalej",
+    "more": "Ďalších hodín: {count}",
     "payNote": "Rezervácia podrží miesto. Platbu rieši predajca mimo platformy.",
     "book": {
       "action": "Rezervovať miesto",
@@ -7005,8 +7044,17 @@
         "slot_full": "Niekto práve obsadil posledné miesto",
         "slot_started": "Táto hodina sa už začala",
         "slot_cancelled": "Táto hodina bola zrušená",
-        "too_many": "Už máte 20 nadchádzajúcich rezervácií"
-      }
+        "too_many": "Už máte 20 nadchádzajúcich rezervácií",
+        "pass_not_found": "Tá permanentka nie je vaša alebo patrí inej spoločnosti.",
+        "not_activated": "Permanentka ešte nie je aktivovaná.",
+        "expired": "Permanentke vypršala platnosť.",
+        "used_up": "Na permanentke nezostali žiadne návštevy.",
+        "cancelled": "Permanentka bola zrušená.",
+        "too_soon": "Pred niekoľkými minútami bola započítaná návšteva.",
+        "wrong_product": "Táto permanentka je pre iný kurz.",
+        "not_active": "Permanentka nie je aktívna."
+      },
+      "withPass": "Použiť moju permanentku ({pass})"
     },
     "ticket": {
       "title": "Lístok na hodinu",
@@ -7144,6 +7192,197 @@
         "already_started": "Hodina sa už začala"
       },
       "started": "Hodina sa už začala — buď sa uskutočnila, alebo nie, a poctivým záznamom o tom sú záznamy dochádzky."
+    }
+  },
+  "passes": {
+    "state": {
+      "ISSUED": "Neaktivovaná",
+      "ACTIVE": "Aktívna",
+      "EXPIRED": "Vypršaná",
+      "USED_UP": "Všetky návštevy použité",
+      "CANCELLED": "Zrušená"
+    },
+    "card": {
+      "holder": "Držiteľ",
+      "period": "Platnosť",
+      "visits": "Návštevy",
+      "visitsOf": "Zostáva {left} z {total}",
+      "unlimitedUsed": "Neobmedzené · využitých {used}",
+      "number": "Č.",
+      "qrHint": "Ukážte tento kód pri vstupe",
+      "appliesTo": "Platí pre",
+      "noPeriod": "Začína po aktivácii"
+    },
+    "activate": {
+      "title": "Aktivovať permanentku",
+      "subtitle": "Zadajte aktivačný kód z e-mailu od predajcu.",
+      "label": "Aktivačný kód",
+      "submit": "Aktivovať",
+      "sending": "Aktivuje sa…",
+      "hint": "Doba platnosti začína v momente aktivácie, nie pri predaji permanentky.",
+      "myPasses": "Moje permanentky",
+      "error": {
+        "unauth": "Najprv sa prihláste — permanentka je uložená vo vašom profile.",
+        "code_invalid": "To nie je kód Trientes. Vyzerá ako TRN-XXXX-XXXX.",
+        "not_found": "Žiadna permanentka s týmto kódom. Skontrolujte list od predajcu.",
+        "already_activated": "Táto permanentka už bola aktivovaná.",
+        "cancelled": "Predajca zrušil túto permanentku.",
+        "activation_expired": "Platnosť kódu vypršala — požiadajte predajcu o nový.",
+        "too_many": "Príliš veľa aktívnych permanentiek na tomto účte.",
+        "forbidden": "Nie je povolené."
+      }
+    },
+    "mine": {
+      "title": "Moje permanentky",
+      "subtitle": "Permanentky, ktoré ste aktivovali. Kartu ukážte pri vstupe.",
+      "empty": "Zatiaľ žiadne permanentky. Zadajte aktivačný kód vyššie."
+    },
+    "mark": {
+      "heading": "Zaevidovať návštevu",
+      "submit": "Započítať návštevu",
+      "sending": "Ukladá sa…",
+      "note": "Poznámka (nepovinné)",
+      "doneLeft": "Návšteva započítaná · zostáva {left}",
+      "doneUnlimited": "Návšteva započítaná",
+      "blocked": {
+        "not_activated": "Držiteľ ešte neaktivoval túto permanentku.",
+        "expired": "Platnosť permanentky vypršala.",
+        "used_up": "Všetky návštevy boli vyčerpané.",
+        "cancelled": "Permanentka bola zrušená.",
+        "too_soon": "Pred pár minútami bola započítaná návšteva.",
+        "wrong_product": "Táto permanentka je na iný kurz.",
+        "not_active": "Permanentka nie je aktívna."
+      },
+      "error": {
+        "unauth": "Najprv sa prihláste.",
+        "forbidden": "Nemôžete zaevidovať návštevy pre túto spoločnosť.",
+        "not_found": "Permanentka sa nenašla.",
+        "not_activated": "Držiteľ ešte neaktivoval túto permanentku.",
+        "expired": "Platnosť permanentky vypršala.",
+        "used_up": "Všetky návštevy boli vyčerpané.",
+        "cancelled": "Permanentka bola zrušená.",
+        "too_soon": "Pred pár minútami už bola návšteva započítaná — skontrolujte históriu nižšie.",
+        "wrong_product": "Táto permanentka je na iný kurz.",
+        "not_active": "Permanentka nie je aktívna."
+      }
+    },
+    "revert": {
+      "open": "Vrátiť späť túto návštevu",
+      "reason": "Dôvod",
+      "submit": "Vrátiť späť",
+      "sending": "Ukladá sa…",
+      "error": {
+        "unauth": "Najprv sa prihláste.",
+        "forbidden": "Nie je povolené.",
+        "not_found": "Návšteva sa nenašla.",
+        "reason_required": "Uveďte stručný dôvod.",
+        "already_reverted": "Táto návšteva už bola vrátená späť."
+      }
+    },
+    "history": {
+      "heading": "Návštevy: {count}",
+      "empty": "Zatiaľ žiadne návštevy.",
+      "atDoor": "Zaznamenané pri vstupe",
+      "reverted": "Vrátené späť",
+      "reason": "Dôvod: {reason}",
+      "auto": {
+        "booking_cancelled": "rezervácia bola zrušená",
+        "slot_cancelled": "lekcia bola zrušená predajcom"
+      }
+    },
+    "cancelledWith": "Predajca zrušil tento poukaz: {reason}",
+    "staffOnlyHistory": "Dátumy návštev sa zobrazujú personálu spoločnosti.",
+    "openInCabinet": "Otvoriť v mojom profile",
+    "openPassport": "Otvoriť popis poukazu",
+    "payOutside": "Platbu zabezpečuje predajca mimo platformy."
+  },
+  "cabinetPasses": {
+    "title": "Poukazy",
+    "subtitle": "Vami vydané poukazy: aktivačné kódy, návštevy a platnosť.",
+    "notListed": "Spoločnosť ešte nie je zaradená, takže kupujúci nevidia poukazy.",
+    "empty": "Zatiaľ tu nie sú žiadne poukazy.",
+    "noHolder": "Zatiaľ neaktivovaný",
+    "filter": {
+      "all": "Všetky",
+      "issued": "Čaká na aktiváciu",
+      "active": "Aktívne",
+      "closed": "Uzavreté"
+    },
+    "row": {
+      "state": "Stav",
+      "visits": "Návštevy",
+      "issued": "Vystavené",
+      "email": "Kód odoslaný na",
+      "codePrefix": "Kód začína na",
+      "sale": "Predaj",
+      "openSale": "Otvoriť účtenku",
+      "cancelReason": "Zrušené, pretože"
+    },
+    "issue": {
+      "heading": "Vystaviť poukaz ručne",
+      "tillHint": "Predaj pri pokladni vystaví poukaz automaticky a pošle kód e‑mailom. Tento formulár použite pre poukazy predané na papieri alebo darované.",
+      "product": "Poukaz",
+      "defaults": "Podmienky ponuky: {visits}, {days}",
+      "unlimited": "neobmedzené návštevy",
+      "noExpiry": "bez expirácie",
+      "visits": "Návštevy (prázdne — neobmedzené)",
+      "validDays": "Platnosť v dňoch",
+      "email": "E‑mail kupujúceho",
+      "name": "Vystavené pre (meno kupujúceho na preukaze pred aktiváciou)",
+      "count": "Koľko",
+      "submit": "Vystaviť",
+      "sending": "Vystavovanie…",
+      "noOffers": "Najprv pridajte položku passu: pas typu „Pass“ s vašou cenou.",
+      "codesTitle": "Aktivačné kódy",
+      "codesOnce": "Kódy sa zobrazia len raz — ukladá sa iba ich hash.",
+      "emailSent": "Odoslané na e-mail {email}.",
+      "emailNotSent": "E-mail neodišiel — odovzdajte kód kupujúcemu sami.",
+      "error": {
+        "unauth": "Najprv sa prihláste.",
+        "forbidden": "Nemôžete vystavovať passy pre túto spoločnosť.",
+        "not_found": "Nenájdené.",
+        "offer_not_found": "Pre tento pas nie je aktívna ponuka.",
+        "not_a_pass": "Táto položka nie je pass.",
+        "visits_invalid": "Návštevy: celé číslo, alebo nechajte prázdne pre neobmedzené.",
+        "valid_days_invalid": "Platnosť: celý počet dní, alebo nechajte prázdne.",
+        "email_invalid": "Tá e-mailová adresa nevyzerá správne.",
+        "count_invalid": "Koľko: od 1 do 20.",
+        "name_too_long": "Názov je príliš dlhý.",
+        "daily_limit": "Dosiahnutý denný limit vystavených passov."
+      },
+      "daysValue": "{count} dní",
+      "visitsValue": "{count} návštev"
+    },
+    "reissue": {
+      "heading": "Znova odoslať kód",
+      "email": "E-mail",
+      "submit": "Vystaviť nový kód",
+      "sending": "Odosielanie…",
+      "replaced": "Predchádzajúci kód už nefunguje.",
+      "emailSent": "Odoslané na e-mail {email}.",
+      "emailNotSent": "E-mail neodišiel — odovzdajte kód kupujúcemu sami.",
+      "error": {
+        "unauth": "Najprv sa prihláste.",
+        "forbidden": "Nie je povolené.",
+        "not_found": "Pass sa nenašiel.",
+        "already_activated": "Pass je už aktivovaný — nachádza sa v profile držiteľa.",
+        "cancelled": "Pass bol zrušený.",
+        "email_invalid": "Tá e-mailová adresa nevyzerá správne."
+      }
+    },
+    "cancel": {
+      "heading": "Zrušiť pass",
+      "open": "Zrušiť pass",
+      "reason": "Dôvod — uvidí ho držiteľ",
+      "submit": "Zrušiť",
+      "sending": "Zrušovanie…",
+      "error": {
+        "unauth": "Najprv sa prihláste.",
+        "forbidden": "Nie je povolené.",
+        "not_found": "Pass sa nenašiel.",
+        "already_cancelled": "Už zrušené.",
+        "reason_required": "Uveďte dôvod v niekoľkých slovách."
+      }
     }
   }
 }

@@ -1878,7 +1878,8 @@
       "payments": "決済を受け付ける",
       "crypto": "暗号台帳",
       "dossiers": "専門家資料",
-      "classes": "クラススケジュール"
+      "classes": "クラススケジュール",
+      "passes": "パス"
     },
     "tileUnit": {
       "points": "{count}件（地図上）",
@@ -1900,7 +1901,8 @@
       "payments": "支払いリンク",
       "crypto": "台帳内のコイン",
       "dossiers": "あなたに公開: {count}",
-      "classes": "開催予定"
+      "classes": "開催予定",
+      "passes": "有効"
     },
     "tileEmpty": "まだありません",
     "tileBadge": {
@@ -2113,7 +2115,8 @@
       }
     },
     "acceptsCrypto": "暗号資産での支払いを受け付けています",
-    "acquiringCoinsHint": "決済の受け入れが連携されているため、コイン一覧は決済サービスに基づきます。コインを選択することはできません。購入者が実際に支払える通貨はそのサービスが決定し、あなたのカードにはその内容が正確に表示されます。"
+    "acquiringCoinsHint": "決済の受け入れが連携されているため、コイン一覧は決済サービスに基づきます。コインを選択することはできません。購入者が実際に支払える通貨はそのサービスが決定し、あなたのカードにはその内容が正確に表示されます。",
+    "tile": {}
   },
   "cabinet": {
     "kicker": "セクション · キャビネット",
@@ -2356,7 +2359,8 @@
         "findPro": "地図でプロを探す",
         "orders": "コール、見積、書類、スコア",
         "dossier": "雇用主に公開する学位証明書や許可証",
-        "classes": "あなたが予約したクラスとそのチケット"
+        "classes": "あなたが予約したクラスとそのチケット",
+        "passes": "有効化したパス"
       }
     },
     "appearance": {
@@ -3929,6 +3933,21 @@
         "subject": "あなたがクラスの担当に割り当てられました",
         "body": "{company} が「{name}」の運営をあなたに割り当てました。クラス数: {count}。初回: {when}。"
       }
+    },
+    "passes": {
+      "issued": {
+        "subject": "あなたの{company}でのパス",
+        "body": "{company} からのパス: {name}（{terms}）。\n\n有効化コード: {code}\n\nTrientes キャビネットで有効化してください — その時点から有効期間が開始します。コードは {until} まで有効です。"
+      },
+      "visit": {
+        "subject": "あなたのパスで訪問がカウントされました",
+        "body": "あなたのパス「{name}」で、{company} の訪問がカウントされました。残りの訪問回数: {left}."
+      },
+      "terms": {
+        "unlimited": "訪問無制限",
+        "visits": "{count}回の訪問",
+        "days": "有効化から{count}日"
+      }
     }
   },
   "captcha": {
@@ -4132,7 +4151,10 @@
         "m": "m",
         "m2": "m\u0000b2",
         "hour": "時間",
-        "service": "サービス"
+        "service": "サービス",
+        "place": "か所",
+        "visit": "回",
+        "license": "ライセンス"
       },
       "returns": "返品",
       "returnDays": "{days}日",
@@ -4550,10 +4572,21 @@
       "url_invalid": "リンクは http:// または https:// で始まる必要があります。",
       "product_not_found": "このパスポートは削除されたか、停止中か、別のものに統合されました。",
       "not_found": "変更するオファーがありません。",
-      "failed": "保存できませんでした。"
+      "failed": "保存できませんでした。",
+      "visits_invalid": "利用回数: 整数、または空欄で無制限.",
+      "valid_days_invalid": "有効期間: 日数は整数、または空欄.",
+      "pass_target_invalid": "自社が開催するクラスを選択してください."
     },
     "unitsForKind": "この種類に適合",
-    "unitsAll": "すべての単位"
+    "unitsAll": "すべての単位",
+    "pass": {
+      "heading": "パスの条件",
+      "visits": "利用回数（空欄 — 無制限）",
+      "validDays": "有効期間（有効化からの日数）",
+      "appliesTo": "適用クラス",
+      "anyClass": "この会社の任意のクラス",
+      "note": "空欄は「無制限」を意味し、ゼロではありません。期間は購入者がパスを有効化した時点から開始します."
+    }
   },
   "warehouses": {
     "title": "倉庫",
@@ -5739,7 +5772,13 @@
     },
     "openCustomer": "顧客カード",
     "payAddress": "受取用アドレス",
-    "payTxHash": "取引ハッシュ"
+    "payTxHash": "取引ハッシュ",
+    "passHeading": "パス購入者",
+    "passEmail": "購入者のメールアドレス",
+    "passName": "発行先（有効化前のパス上の購入者名）",
+    "passHint": "パスは販売と同時に発行され、アクティベーションコードが直ちにメール送信されます。メールがない場合は、以下のコードを購入者に渡してください.",
+    "passCodes": "アクティベーションコード",
+    "passCodesHint": "表示は一度きり: ハッシュのみが保存されます。購入者は自分のキャビネットでパスを有効化します."
   },
   "receipt": {
     "title": "レシート",
@@ -6984,7 +7023,7 @@
     "inTimezone": "会場の現地時間 ({tz})",
     "seatsLeft": "残り {left}/{capacity} 席",
     "seatsNone": "残席なし",
-    "more": "さらに先に {count} 件のクラス",
+    "more": "この先にさらに{count}クラス",
     "payNote": "予約すると席が確保されます。支払いはプラットフォーム外で販売者が対応します",
     "book": {
       "action": "予約する",
@@ -7005,8 +7044,17 @@
         "slot_full": "先ほど最後の席が埋まりました",
         "slot_started": "このクラスはすでに開始しています",
         "slot_cancelled": "このクラスはキャンセルされました",
-        "too_many": "今後の予約を20件保持しています"
-      }
+        "too_many": "今後の予約を20件保持しています",
+        "pass_not_found": "そのパスはあなたのものではないか、別の会社のものです.",
+        "not_activated": "そのパスはまだ有効化されていません.",
+        "expired": "そのパスは有効期限切れです.",
+        "used_up": "そのパスの残り利用回数はありません.",
+        "cancelled": "そのパスはキャンセルされました.",
+        "too_soon": "数分前に1回の利用が計上されました.",
+        "wrong_product": "このパスは別のクラス用です.",
+        "not_active": "そのパスは有効ではありません."
+      },
+      "withPass": "自分のパスを使う ({pass})"
     },
     "ticket": {
       "title": "クラスチケット",
@@ -7144,6 +7192,197 @@
         "already_started": "クラスはすでに始まっています"
       },
       "started": "クラスはすでに始まっています — 開催されたのか開催されなかったのか、その事実を正しく示すのは出欠記録です"
+    }
+  },
+  "passes": {
+    "state": {
+      "ISSUED": "未有効化",
+      "ACTIVE": "有効",
+      "EXPIRED": "期限切れ",
+      "USED_UP": "利用回数を使い切り",
+      "CANCELLED": "キャンセル済み"
+    },
+    "card": {
+      "holder": "保有者",
+      "period": "有効期間",
+      "visits": "訪問数",
+      "visitsOf": "{total} 回中 残り {left} 回",
+      "unlimitedUsed": "無制限 · {used} 回使用済み",
+      "number": "番号",
+      "qrHint": "入口でこのコードを提示してください",
+      "appliesTo": "対象",
+      "noPeriod": "有効化時に開始"
+    },
+    "activate": {
+      "title": "パスを有効化",
+      "subtitle": "販売者のメールに記載の有効化コードを入力してください。",
+      "label": "有効化コード",
+      "submit": "有効化",
+      "sending": "有効化中…",
+      "hint": "有効期間は販売時ではなく有効化した時点から始まります。",
+      "myPasses": "マイパス",
+      "error": {
+        "unauth": "まずサインインしてください — パスはあなたのアカウントに保存されます。",
+        "code_invalid": "それはTrientesのコードではありません。TRN-XXXX-XXXXの形式です。",
+        "not_found": "このコードのパスはありません。販売者からのメールを確認してください。",
+        "already_activated": "このパスはすでに有効化されています。",
+        "cancelled": "販売者がこのパスを取り消しました。",
+        "activation_expired": "コードの有効期限が切れています — 販売者に新しいコードを依頼してください。",
+        "too_many": "このアカウントでアクティブなパスが多すぎます。",
+        "forbidden": "許可されていません。"
+      }
+    },
+    "mine": {
+      "title": "マイパス",
+      "subtitle": "あなたが有効化したパス。入場時にこのカードを提示してください。",
+      "empty": "まだパスがありません。上で有効化コードを入力してください。"
+    },
+    "mark": {
+      "heading": "訪問を記録",
+      "submit": "訪問をカウント",
+      "sending": "保存中…",
+      "note": "メモ（任意）",
+      "doneLeft": "訪問をカウントしました · 残り {left}",
+      "doneUnlimited": "訪問をカウントしました",
+      "blocked": {
+        "not_activated": "保有者はまだこのパスを有効化していません。",
+        "expired": "このパスの有効期限が切れています。",
+        "used_up": "すべての訪問回数を使い切りました。",
+        "cancelled": "このパスは取り消されました。",
+        "too_soon": "数分前に訪問がカウントされました。",
+        "wrong_product": "このパスは別のクラス用です。",
+        "not_active": "このパスはアクティブではありません。"
+      },
+      "error": {
+        "unauth": "まずサインインしてください.",
+        "forbidden": "この会社の来訪をチェックインすることはできません.",
+        "not_found": "パスが見つかりません.",
+        "not_activated": "保有者はまだこのパスを有効化していません.",
+        "expired": "このパスは有効期限切れです.",
+        "used_up": "このパスの訪問回数はすべて使用済みです.",
+        "cancelled": "このパスはキャンセルされました.",
+        "too_soon": "数分前に来訪がカウントされました — 下の履歴を確認してください.",
+        "wrong_product": "このパスは別のクラス用です.",
+        "not_active": "このパスは有効ではありません."
+      }
+    },
+    "revert": {
+      "open": "この来訪を取り消す",
+      "reason": "理由",
+      "submit": "取り消す",
+      "sending": "保存中…",
+      "error": {
+        "unauth": "まずサインインしてください.",
+        "forbidden": "許可されていません.",
+        "not_found": "来訪が見つかりません.",
+        "reason_required": "理由を簡単に書いてください.",
+        "already_reverted": "この来訪はすでに取り消されています."
+      }
+    },
+    "history": {
+      "heading": "来訪: {count}",
+      "empty": "まだ来訪はありません.",
+      "atDoor": "入口でチェックイン",
+      "reverted": "取り消し済み",
+      "reason": "理由: {reason}",
+      "auto": {
+        "booking_cancelled": "予約はキャンセルされました",
+        "slot_cancelled": "クラスは販売者によりキャンセルされました"
+      }
+    },
+    "cancelledWith": "販売者がこのパスをキャンセルしました: {reason}",
+    "staffOnlyHistory": "来訪日付は会社のスタッフに表示されます.",
+    "openInCabinet": "マイキャビネットで開く",
+    "openPassport": "パスの説明を開く",
+    "payOutside": "支払いはプラットフォーム外で販売者が対応します."
+  },
+  "cabinetPasses": {
+    "title": "パス",
+    "subtitle": "あなたが発行したパス: アクティベーションコード、来訪、有効期間.",
+    "notListed": "会社はまだ掲載されていないため、購入者はパスを閲覧できません.",
+    "empty": "ここにはまだパスがありません.",
+    "noHolder": "まだ有効化されていません",
+    "filter": {
+      "all": "すべて",
+      "issued": "有効化待ち",
+      "active": "有効",
+      "closed": "終了"
+    },
+    "row": {
+      "state": "状態",
+      "visits": "来訪",
+      "issued": "発行済み",
+      "email": "コードの送信先",
+      "codePrefix": "コードの先頭",
+      "sale": "販売",
+      "openSale": "レシートを開く",
+      "cancelReason": "キャンセル理由"
+    },
+    "issue": {
+      "heading": "パスを手動で発行",
+      "tillHint": "レジでの販売ではパスは自動発行され、コードがメール送信されます。紙で販売した場合や配布した場合はこのフォームを使用してください。",
+      "product": "パス",
+      "defaults": "オファー条件: {visits}, {days}",
+      "unlimited": "訪問回数無制限",
+      "noExpiry": "有効期限なし",
+      "visits": "訪問回数（空欄 — 無制限）",
+      "validDays": "有効日数",
+      "email": "購入者のメールアドレス",
+      "name": "発行先（有効化前のパスに表示される購入者名）",
+      "count": "数量",
+      "submit": "発行",
+      "sending": "発行中…",
+      "noOffers": "まずパスの品目を追加してください: 種別「Pass」のパスポートに価格を設定します。",
+      "codesTitle": "アクティベーションコード",
+      "codesOnce": "コードは一度だけ表示されます — ハッシュのみが保存されます。",
+      "emailSent": "{email} にメール送信しました。",
+      "emailNotSent": "メールは送信されませんでした — 購入者に直接コードを渡してください。",
+      "error": {
+        "unauth": "先にサインインしてください。",
+        "forbidden": "この会社のパスを発行する権限がありません。",
+        "not_found": "見つかりません。",
+        "offer_not_found": "このパスポートに有効なオファーがありません。",
+        "not_a_pass": "このポジションはパスではありません。",
+        "visits_invalid": "訪問回数: 整数、または無制限なら空欄にしてください。",
+        "valid_days_invalid": "有効期間: 日数を整数で入力するか、空欄にしてください。",
+        "email_invalid": "メールアドレスの形式が正しくありません。",
+        "count_invalid": "数量: 1〜20。",
+        "name_too_long": "名前が長すぎます。",
+        "daily_limit": "発行できるパスの1日の上限に達しました。"
+      },
+      "daysValue": "{count}日",
+      "visitsValue": "{count}回の訪問"
+    },
+    "reissue": {
+      "heading": "コードを再送する",
+      "email": "メールアドレス",
+      "submit": "新しいコードを発行",
+      "sending": "送信中…",
+      "replaced": "以前のコードは無効になりました.",
+      "emailSent": "{email} にメールを送信しました。",
+      "emailNotSent": "メールは送信されませんでした—購入者にコードを自分で渡してください。",
+      "error": {
+        "unauth": "まずサインインしてください。",
+        "forbidden": "許可されていません。",
+        "not_found": "パスが見つかりません。",
+        "already_activated": "そのパスは既に有効化されています—保有者のキャビネットにあります。",
+        "cancelled": "パスはキャンセルされました。",
+        "email_invalid": "そのメールアドレスは正しくないようです。"
+      }
+    },
+    "cancel": {
+      "heading": "パスをキャンセル",
+      "open": "パスをキャンセル",
+      "reason": "理由—保有者に表示されます",
+      "submit": "キャンセル",
+      "sending": "キャンセル中…",
+      "error": {
+        "unauth": "まずサインインしてください。",
+        "forbidden": "許可されていません。",
+        "not_found": "パスが見つかりません。",
+        "already_cancelled": "すでにキャンセル済みです。",
+        "reason_required": "簡潔に理由を書いてください。"
+      }
     }
   }
 }
