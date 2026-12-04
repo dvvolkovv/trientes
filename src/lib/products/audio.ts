@@ -146,10 +146,10 @@ export function isOwnProductMedia(url: string, companyId: string): boolean {
  * Каналы баннера-экрана (ТЗ 10.1). Пустой канал не рисуется вовсе: кнопка, за которой
  * нет материала, — обещание, а не кнопка (правило BI).
  *
- * «Отзывы» и «3D/AR» ТЗ называет, и их здесь нет честно: отзывов в проекте нет ни
- * одной строкой, модели 3D тоже. Заводить вместе с содержимым.
+ * «Отзывы» появились в слайсе DM вместе с самими отзывами — ровно та кнопка, за которой
+ * в DL не было содержимого. «3D/AR» по-прежнему нет честно: ни одной модели в проекте.
  */
-export const SCREEN_CHANNELS = ["overview", "listen", "usage", "manual", "promo"] as const;
+export const SCREEN_CHANNELS = ["overview", "listen", "usage", "manual", "reviews", "promo"] as const;
 export type ScreenChannel = (typeof SCREEN_CHANNELS)[number];
 
 export function isScreenChannel(v: unknown): v is ScreenChannel {
@@ -162,6 +162,7 @@ export function screenChannels(input: {
   audioCount: number;
   hasUsage: boolean;
   manualCount: number;
+  reviewPhotoCount?: number;
   promoCount: number;
 }): ScreenChannel[] {
   const out: ScreenChannel[] = [];
@@ -169,6 +170,7 @@ export function screenChannels(input: {
   if (input.audioCount > 0) out.push("listen");
   if (input.hasUsage) out.push("usage");
   if (input.manualCount > 0) out.push("manual");
+  if ((input.reviewPhotoCount ?? 0) > 0) out.push("reviews");
   if (input.promoCount > 0) out.push("promo");
   return out;
 }

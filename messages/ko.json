@@ -1026,7 +1026,8 @@
         "REVIEW_DUE": "정기 심사 기한 도래",
         "ACCESS_REVIEW_DUE": "직원 접근 권한 검토 기한",
         "PRODUCT_REPORTED": "제품 패스포트에 대한 새 신고",
-        "DOMAIN_CLAIM_ENGINEERING": "프로젝트가 API 연결을 요청"
+        "DOMAIN_CLAIM_ENGINEERING": "프로젝트가 API 연결을 요청",
+        "REVIEW_REPORTED": "판매자가 고객 리뷰를 신고함"
       }
     },
     "movedToQueues": {
@@ -1879,7 +1880,8 @@
       "crypto": "암호화폐 원장",
       "dossiers": "전문가 서류",
       "classes": "수업 일정",
-      "passes": "패스"
+      "passes": "패스",
+      "reviews": "리뷰 및 질문"
     },
     "tileUnit": {
       "points": "지도에 {count}개",
@@ -1902,7 +1904,8 @@
       "crypto": "장부 내 코인",
       "dossiers": "열람 가능: {count}",
       "classes": "예정",
-      "passes": "활성"
+      "passes": "활성",
+      "reviews": "리뷰"
     },
     "tileEmpty": "아직 없음",
     "tileBadge": {
@@ -3948,6 +3951,26 @@
         "visits": "{count}회 방문",
         "days": "활성화 후 {count}일"
       }
+    },
+    "productReview": {
+      "toSeller": {
+        "subject": "새 리뷰: {product}",
+        "body": "구매자가 {product}을(를) 5점 만점에 {stars}점으로 평가했습니다."
+      },
+      "toAuthor": {
+        "subject": "{company}가 회원님의 리뷰에 답변함",
+        "body": "{company}가 회원님의 {product} 리뷰에 답변했습니다."
+      }
+    },
+    "productQuestion": {
+      "toParticipant": {
+        "subject": "새 질문: {product}",
+        "body": "구매자가 {product}에 대해 질문했습니다."
+      },
+      "toAsker": {
+        "subject": "{company}가 회원님의 질문에 답변함",
+        "body": "{company}가 회원님의 {product} 관련 질문에 답변했습니다."
+      }
     }
   },
   "captcha": {
@@ -4305,7 +4328,8 @@
         "listen": "듣기",
         "usage": "사용 방법",
         "manual": "매뉴얼",
-        "promo": "프로모션"
+        "promo": "프로모션",
+        "reviews": "리뷰"
       },
       "chapter": {
         "WHAT": "무엇인지",
@@ -4326,6 +4350,103 @@
       "close": "닫기",
       "termsRead": "기기에서 읽어주기",
       "termsStop": "정지"
+    },
+    "reviews": {
+      "heading": "리뷰 및 질문",
+      "count": "검증된 리뷰: {count}",
+      "none": "아직 리뷰가 없습니다 — 여기에서 구매한 사람들이 작성합니다.",
+      "needPurchase": "후기는 이 제품을 구매한 사람들이 작성합니다. 위의 판매자 중 한 곳에서 구매하면 여기에 양식이 표시됩니다.",
+      "loginToReview": "후기 작성이나 질문을 하려면 로그인하세요",
+      "formTitle": "내 후기",
+      "formEditTitle": "내 후기 수정",
+      "sellerLabel": "어느 판매자에 대한 내용인가요",
+      "sellerFixed": "{company}에서 구매함",
+      "starsLabel": "내 평점",
+      "starAria": "5점 만점에 {n}점",
+      "starsRequired": "별 1개부터 5개까지 중에서 평점을 선택하세요.",
+      "bodyPlaceholder": "어땠나요? 별점만 남겨도 됩니다.",
+      "addPhoto": "+ 사진",
+      "uploading": "업로드 중…",
+      "removePhoto": "사진 삭제",
+      "send": "후기 게시",
+      "saveEdit": "변경사항 저장",
+      "deleteMine": "내 후기 삭제",
+      "saved": "저장되었습니다.",
+      "lockedByReply": "판매자가 답글을 남겨 이제 내용이 고정되었습니다. 내 후기는 여전히 삭제할 수 있습니다.",
+      "replyOpen": "{company}로 답글하기",
+      "replySend": "답글 게시",
+      "replySaved": "답글이 게시되었습니다.",
+      "replyBy": "{company}의 답글",
+      "reportOpen": "이 후기 신고",
+      "reportHint": "무엇이 문제인지 알려주세요. 후기는 계속 표시되며 — 모더레이터가 결정합니다.",
+      "reportSend": "모더레이터에게 보내기",
+      "reportSent": "모더레이터에게 전송되었습니다.",
+      "reportedNotice": "이 후기를 신고했습니다; 모더레이터가 검토 중입니다.",
+      "hideOpen": "숨기기 (모더레이터)",
+      "hideSend": "후기 숨기기",
+      "unhide": "다시 표시",
+      "moderated": "완료되었습니다.",
+      "hiddenNotice": "모더레이터가 숨김",
+      "cancel": "취소",
+      "proof": {
+        "SALE": "{company}에서 검증된 구매",
+        "BOOKING": "{company}에서 수강",
+        "PASS": "{company} 패스 이용"
+      },
+      "errors": {
+        "not_purchased": "이 상품을 구매한 사람만 후기를 작성할 수 있습니다.",
+        "stars_invalid": "별 1개부터 5개까지 중에서 평점을 선택하세요.",
+        "body_too_long": "텍스트가 너무 깁니다.",
+        "too_many_photos": "사진은 최대 네 장까지입니다.",
+        "already_replied": "판매자가 답글을 달았습니다 — 이제 텍스트를 변경할 수 없습니다.",
+        "product_unavailable": "이 패스포트는 리뷰를 받을 수 없습니다.",
+        "unauth": "먼저 로그인하세요.",
+        "reason_too_short": "무엇이 문제인지 간단히 적어주세요.",
+        "already_reported": "이미 이 리뷰를 신고했습니다.",
+        "body_required": "먼저 내용을 작성하세요.",
+        "bad_type": "PNG, JPEG 또는 WebP만 가능합니다.",
+        "too_large": "파일이 너무 큽니다.",
+        "upload": "사진이 업로드되지 않았습니다.",
+        "failed": "저장할 수 없습니다. 다시 시도하세요."
+      },
+      "replyLabel": "상점의 답글",
+      "replyPlaceholder": "구매자에게 답변하세요 — 공개됩니다.",
+      "reportLabel": "이 리뷰의 문제점",
+      "reportPlaceholder": "무엇이 잘못되었는지 적어주세요 — 운영자가 확인합니다.",
+      "hideLabel": "숨기는 이유",
+      "hidePlaceholder": "이유, 작성자가 볼 수 있습니다."
+    },
+    "questions": {
+      "heading": "질문과 답변",
+      "none": "아직 질문이 없습니다.",
+      "formTitle": "이 항목에 대해 질문하기",
+      "placeholder": "무엇이 궁금하신가요?",
+      "send": "질문하기",
+      "sent": "전송됨. 이 상품의 판매자들이 질문을 확인합니다.",
+      "loginToAsk": "질문하려면 로그인하세요",
+      "answerOpen": "답변하기",
+      "answerSend": "답변 게시",
+      "answerSaved": "답변이 게시되었습니다.",
+      "answerHidden": "중재자가 숨김",
+      "deleteMine": "내 질문 삭제",
+      "deleted": "삭제되었습니다.",
+      "hideOpen": "숨기기(중재자)",
+      "hideSend": "질문 숨기기",
+      "hidden": "숨김되었습니다.",
+      "hiddenNotice": "중재자가 숨김",
+      "cancel": "취소",
+      "errors": {
+        "body_required": "먼저 질문을 작성하세요.",
+        "body_too_long": "질문이 너무 깁니다.",
+        "daily_limit": "오늘은 이미 많이 질문하셨습니다 — 내일 다시 오세요.",
+        "already_answered": "이미 답변되었으므로 그대로 유지됩니다.",
+        "reason_too_short": "무엇이 문제인지 간단히 적어주세요.",
+        "failed": "보낼 수 없습니다. 다시 시도하세요."
+      },
+      "answerLabel": "답변",
+      "answerPlaceholder": "질문에 답하세요 — 공개됩니다.",
+      "hideLabel": "숨기는 이유",
+      "hidePlaceholder": "숨기는 이유."
     }
   },
   "cabinetProducts": {
@@ -5069,7 +5190,16 @@
       "CLASS_ATTENDANCE_MARKED": "출석 처리됨",
       "PRODUCT_VOICED": "패스포트 챕터에 음성 녹음됨",
       "PRODUCT_AUDIO_SET": "패스포트 챕터에 자체 녹음 첨부됨",
-      "PRODUCT_AUDIO_REMOVED": "패스포트 챕터 녹음 제거됨"
+      "PRODUCT_AUDIO_REMOVED": "패스포트 챕터 녹음 제거됨",
+      "REVIEW_REPLIED": "고객 리뷰에 답변함",
+      "REVIEW_REPORTED": "리뷰가 중재자에게 신고됨",
+      "QUESTION_ANSWERED": "구매자 질문에 답변함",
+      "PASS_ISSUED": "패스 발급됨",
+      "PASS_CODE_REISSUED": "새 활성화 코드 발송됨",
+      "PASS_ACTIVATED": "패스가 소지자에 의해 활성화됨",
+      "PASS_VISIT_MARKED": "패스 방문 집계됨",
+      "PASS_VISIT_REVERTED": "패스 방문 되돌림",
+      "PASS_CANCELLED": "패스 취소됨"
     }
   },
   "cabinetTasks": {
@@ -7532,5 +7662,21 @@
         "reason_required": "짧게 이유를 적어 주세요."
       }
     }
+  },
+  "cabinetReviews": {
+    "title": "리뷰 및 질문",
+    "subtitle": "당신이 판매하는 것에 대해 구매자들이 하는 말과 그에 대해 묻는 것.",
+    "reviewsCount": "귀하의 오퍼에 대한 리뷰: {count}",
+    "noReviews": "아직 리뷰가 없습니다.",
+    "unanswered": "답변 대기 — 리뷰: {reviews}, 질문: {questions}",
+    "reviewsHeading": "리뷰",
+    "reviewsEmpty": "아직 리뷰가 없습니다. 당신에게서 구매한 사람들이 작성합니다.",
+    "questionsHeading": "질문",
+    "questionsEmpty": "아직 당신의 상품에 대한 질문이 없습니다.",
+    "needsReply": "응답 필요",
+    "needsAnswer": "답변 필요",
+    "reported": "신고됨",
+    "hidden": "숨김",
+    "answerHint": "답변은 공개되므로 상품 페이지에서 작성합니다 — 항목을 탭하여 열어주세요."
   }
 }

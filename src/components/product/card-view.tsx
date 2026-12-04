@@ -25,6 +25,11 @@ export type ProductCardViewProps = {
   href?: string;
   /** Заглушка вместо имени, пока его не набрали: в предпросмотре карточка живая. */
   namePlaceholder?: string;
+  /**
+   * Средняя оценка покупателей и число голосов (слайс DM). `null` — отзывов нет вовсе,
+   * и строки тоже нет: «0,0 ★» объявляло бы измерение, которого не было (правило BD).
+   */
+  rating?: { average: number; count: number } | null;
 };
 
 export function ProductCardView({
@@ -39,6 +44,7 @@ export function ProductCardView({
   ownerLine,
   href,
   namePlaceholder,
+  rating,
 }: ProductCardViewProps) {
   const body = (
     <>
@@ -63,6 +69,14 @@ export function ProductCardView({
           <span>{categoryLabel}</span>
           {hasVideo ? <span title={videoTitle}>🎬</span> : null}
         </div>
+        {rating ? (
+          <div className="text-[11px] text-muted mt-1 num">
+            <span className="text-accent" aria-hidden>
+              ★
+            </span>{" "}
+            {rating.average.toFixed(1)} · {rating.count}
+          </div>
+        ) : null}
         {ownerLine ? <div className="text-[11px] text-accent mt-1">{ownerLine}</div> : null}
       </div>
     </>

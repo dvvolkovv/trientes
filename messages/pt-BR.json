@@ -1026,7 +1026,8 @@
         "REVIEW_DUE": "Revisão periódica pendente",
         "ACCESS_REVIEW_DUE": "Revisão de acesso da equipe pendente",
         "PRODUCT_REPORTED": "Novo relatório sobre um passaporte de produto",
-        "DOMAIN_CLAIM_ENGINEERING": "Um projeto nos pede para conectar sua API"
+        "DOMAIN_CLAIM_ENGINEERING": "Um projeto nos pede para conectar sua API",
+        "REVIEW_REPORTED": "Um vendedor reportou uma avaliação de cliente"
       }
     },
     "movedToQueues": {
@@ -1879,7 +1880,8 @@
       "crypto": "Livro-razão cripto",
       "dossiers": "Dossiês de especialistas",
       "classes": "Agenda de aulas",
-      "passes": "Passes"
+      "passes": "Passes",
+      "reviews": "Avaliações e perguntas"
     },
     "tileUnit": {
       "points": "{count} no mapa",
@@ -1902,7 +1904,8 @@
       "crypto": "moedas no livro-razão",
       "dossiers": "Disponíveis para você: {count}",
       "classes": "próximas",
-      "passes": "ativos"
+      "passes": "ativos",
+      "reviews": "avaliações"
     },
     "tileEmpty": "ainda nada",
     "tileBadge": {
@@ -3948,6 +3951,26 @@
         "visits": "{count} visitas",
         "days": "{count} dias a partir da ativação"
       }
+    },
+    "productReview": {
+      "toSeller": {
+        "subject": "Nova avaliação: {product}",
+        "body": "Um comprador avaliou {product} com {stars} de 5."
+      },
+      "toAuthor": {
+        "subject": "{company} respondeu à sua avaliação",
+        "body": "{company} respondeu à sua avaliação de {product}."
+      }
+    },
+    "productQuestion": {
+      "toParticipant": {
+        "subject": "Nova pergunta: {product}",
+        "body": "Um comprador perguntou sobre {product}."
+      },
+      "toAsker": {
+        "subject": "{company} respondeu à sua pergunta",
+        "body": "{company} respondeu à sua pergunta sobre {product}."
+      }
     }
   },
   "captcha": {
@@ -4305,7 +4328,8 @@
         "listen": "Ouvir",
         "usage": "Como usar",
         "manual": "Manual",
-        "promo": "Oferta"
+        "promo": "Oferta",
+        "reviews": "Avaliações"
       },
       "chapter": {
         "WHAT": "O que é isso",
@@ -4326,6 +4350,103 @@
       "close": "Fechar",
       "termsRead": "Ler pelo dispositivo",
       "termsStop": "Parar"
+    },
+    "reviews": {
+      "heading": "Avaliações e perguntas",
+      "count": "Avaliações verificadas: {count}",
+      "none": "Ainda não há avaliações — elas são escritas por pessoas que compraram isso aqui",
+      "needPurchase": "As avaliações são escritas por quem comprou. Compre de um dos vendedores acima e o formulário aparecerá aqui",
+      "loginToReview": "Entre para deixar uma avaliação ou fazer uma pergunta",
+      "formTitle": "Sua avaliação",
+      "formEditTitle": "Editar sua avaliação",
+      "sellerLabel": "Sobre qual vendedor",
+      "sellerFixed": "Comprado de {company}",
+      "starsLabel": "Sua nota",
+      "starAria": "{n} de 5",
+      "starsRequired": "Escolha uma nota de uma a cinco estrelas",
+      "bodyPlaceholder": "Como foi? Você pode deixar só as estrelas",
+      "addPhoto": "+ Foto",
+      "uploading": "Enviando…",
+      "removePhoto": "Remover foto",
+      "send": "Publicar avaliação",
+      "saveEdit": "Salvar alterações",
+      "deleteMine": "Excluir minha avaliação",
+      "saved": "Salvo.",
+      "lockedByReply": "O vendedor respondeu, então o texto agora está fixo. Você ainda pode excluir sua avaliação.",
+      "replyOpen": "Responder como {company}",
+      "replySend": "Publicar resposta",
+      "replySaved": "Resposta publicada.",
+      "replyBy": "Resposta de {company}",
+      "reportOpen": "Denunciar esta avaliação",
+      "reportHint": "Diga o que há de errado. A avaliação permanece visível — um moderador decide.",
+      "reportSend": "Enviar ao moderador",
+      "reportSent": "Enviado a um moderador.",
+      "reportedNotice": "Você denunciou esta avaliação; um moderador está analisando.",
+      "hideOpen": "Ocultar (moderador)",
+      "hideSend": "Ocultar avaliação",
+      "unhide": "Mostrar novamente",
+      "moderated": "Concluído.",
+      "hiddenNotice": "Ocultada por um moderador",
+      "cancel": "Cancelar",
+      "proof": {
+        "SALE": "Compra verificada de {company}",
+        "BOOKING": "Aula frequentada na {company}",
+        "PASS": "Passe na {company}"
+      },
+      "errors": {
+        "not_purchased": "Apenas quem comprou isto pode avaliá-lo.",
+        "stars_invalid": "Escolha uma nota de uma a cinco estrelas.",
+        "body_too_long": "O texto é muito longo.",
+        "too_many_photos": "Quatro fotos é o limite.",
+        "already_replied": "O vendedor respondeu — o texto não pode ser alterado agora.",
+        "product_unavailable": "Este passe não está aberto a avaliações.",
+        "unauth": "Faça login primeiro.",
+        "reason_too_short": "Diga em poucas palavras o que está errado.",
+        "already_reported": "Você já denunciou esta avaliação.",
+        "body_required": "Escreva algo primeiro.",
+        "bad_type": "Apenas PNG, JPEG ou WebP.",
+        "too_large": "O arquivo é muito grande.",
+        "upload": "A foto não foi enviada.",
+        "failed": "Não foi possível salvar. Tente novamente."
+      },
+      "replyLabel": "Sua resposta como loja",
+      "replyPlaceholder": "Responda ao comprador — isto é público.",
+      "reportLabel": "O que há de errado com esta avaliação",
+      "reportPlaceholder": "Diga o que há de errado — um moderador vai ler.",
+      "hideLabel": "Por que você a oculta",
+      "hidePlaceholder": "Motivo, visível para o autor."
+    },
+    "questions": {
+      "heading": "Perguntas e respostas",
+      "none": "Ainda não há perguntas.",
+      "formTitle": "Pergunte sobre isto",
+      "placeholder": "O que você gostaria de saber?",
+      "send": "Perguntar",
+      "sent": "Enviada. Os vendedores deste item verão sua pergunta.",
+      "loginToAsk": "Faça login para fazer uma pergunta",
+      "answerOpen": "Responder",
+      "answerSend": "Publicar resposta",
+      "answerSaved": "Resposta publicada.",
+      "answerHidden": "ocultado por um moderador",
+      "deleteMine": "Excluir minha pergunta",
+      "deleted": "Excluído.",
+      "hideOpen": "Ocultar (moderador)",
+      "hideSend": "Ocultar pergunta",
+      "hidden": "Ocultado.",
+      "hiddenNotice": "Ocultado por um moderador",
+      "cancel": "Cancelar",
+      "errors": {
+        "body_required": "Escreva sua pergunta primeiro.",
+        "body_too_long": "A pergunta é muito longa.",
+        "daily_limit": "Você já perguntou muito hoje — volte amanhã.",
+        "already_answered": "Já foi respondida, então permanece.",
+        "reason_too_short": "Diga em poucas palavras o que está errado.",
+        "failed": "Não foi possível enviar. Tente novamente."
+      },
+      "answerLabel": "Sua resposta",
+      "answerPlaceholder": "Responda à pergunta — isto é público.",
+      "hideLabel": "Por que você a oculta",
+      "hidePlaceholder": "Motivo para ocultar."
     }
   },
   "cabinetProducts": {
@@ -5069,7 +5190,16 @@
       "CLASS_ATTENDANCE_MARKED": "Presença registrada",
       "PRODUCT_VOICED": "Capítulo do passaporte narrado",
       "PRODUCT_AUDIO_SET": "Gravação própria anexada a um capítulo do passaporte",
-      "PRODUCT_AUDIO_REMOVED": "Gravação do capítulo do passaporte removida"
+      "PRODUCT_AUDIO_REMOVED": "Gravação do capítulo do passaporte removida",
+      "REVIEW_REPLIED": "Respondeu a uma avaliação de cliente",
+      "REVIEW_REPORTED": "Avaliação denunciada a um moderador",
+      "QUESTION_ANSWERED": "Respondeu à pergunta de um comprador",
+      "PASS_ISSUED": "Passe emitido",
+      "PASS_CODE_REISSUED": "Novo código de ativação enviado",
+      "PASS_ACTIVATED": "Passe ativado pelo titular",
+      "PASS_VISIT_MARKED": "Visita do passe contabilizada",
+      "PASS_VISIT_REVERTED": "Visita do passe revertida",
+      "PASS_CANCELLED": "Passe cancelado"
     }
   },
   "cabinetTasks": {
@@ -7532,5 +7662,21 @@
         "reason_required": "Diga o motivo em poucas palavras."
       }
     }
+  },
+  "cabinetReviews": {
+    "title": "Avaliações e perguntas",
+    "subtitle": "O que os compradores dizem sobre o que você vende e o que perguntam sobre isso.",
+    "reviewsCount": "Avaliações sobre suas ofertas: {count}",
+    "noReviews": "Ainda não há avaliações.",
+    "unanswered": "Aguardando resposta — avaliações: {reviews}, perguntas: {questions}",
+    "reviewsHeading": "Avaliações",
+    "reviewsEmpty": "Ainda não há avaliações. Elas são escritas por quem comprou de você.",
+    "questionsHeading": "Perguntas",
+    "questionsEmpty": "Ainda não há perguntas sobre seus itens.",
+    "needsReply": "precisa de resposta",
+    "needsAnswer": "precisa de uma resposta",
+    "reported": "denunciado",
+    "hidden": "oculto",
+    "answerHint": "As respostas são públicas, então você as escreve na página do item — toque em uma linha para abri-la."
   }
 }

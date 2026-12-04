@@ -1026,7 +1026,8 @@
         "REVIEW_DUE": "定期審査の期限到来",
         "ACCESS_REVIEW_DUE": "スタッフのアクセス権レビューの期限",
         "PRODUCT_REPORTED": "プロダクトパスポートへの新しいレポート",
-        "DOMAIN_CLAIM_ENGINEERING": "プロジェクトがAPI接続を依頼"
+        "DOMAIN_CLAIM_ENGINEERING": "プロジェクトがAPI接続を依頼",
+        "REVIEW_REPORTED": "販売者がカスタマーレビューを通報"
       }
     },
     "movedToQueues": {
@@ -1879,7 +1880,8 @@
       "crypto": "暗号台帳",
       "dossiers": "専門家資料",
       "classes": "クラススケジュール",
-      "passes": "パス"
+      "passes": "パス",
+      "reviews": "レビューと質問"
     },
     "tileUnit": {
       "points": "{count}件（地図上）",
@@ -1902,7 +1904,8 @@
       "crypto": "台帳内のコイン",
       "dossiers": "あなたに公開: {count}",
       "classes": "開催予定",
-      "passes": "有効"
+      "passes": "有効",
+      "reviews": "レビュー"
     },
     "tileEmpty": "まだありません",
     "tileBadge": {
@@ -3948,6 +3951,26 @@
         "visits": "{count}回の訪問",
         "days": "有効化から{count}日"
       }
+    },
+    "productReview": {
+      "toSeller": {
+        "subject": "新しいレビュー: {product}",
+        "body": "購入者が{product}を5点満点中{stars}で評価しました。"
+      },
+      "toAuthor": {
+        "subject": "{company}があなたのレビューに返信しました",
+        "body": "{company}があなたの{product}のレビューに返信しました。"
+      }
+    },
+    "productQuestion": {
+      "toParticipant": {
+        "subject": "新しい質問: {product}",
+        "body": "購入者が{product}について質問しています。"
+      },
+      "toAsker": {
+        "subject": "{company}があなたの質問に回答しました",
+        "body": "{company}があなたの{product}に関する質問に回答しました。"
+      }
     }
   },
   "captcha": {
@@ -4305,7 +4328,8 @@
         "listen": "聴く",
         "usage": "使い方",
         "manual": "マニュアル",
-        "promo": "オファー"
+        "promo": "オファー",
+        "reviews": "レビュー"
       },
       "chapter": {
         "WHAT": "これは何か",
@@ -4326,6 +4350,103 @@
       "close": "閉じる",
       "termsRead": "端末で読み上げる",
       "termsStop": "停止"
+    },
+    "reviews": {
+      "heading": "レビューと質問",
+      "count": "認証済みレビュー: {count}",
+      "none": "まだレビューはありません—ここで購入した人が書きます。",
+      "needPurchase": "レビューは購入した人が書きます。上の販売者から購入すると、ここにフォームが表示されます。",
+      "loginToReview": "サインインしてレビューや質問を投稿",
+      "formTitle": "あなたのレビュー",
+      "formEditTitle": "自分のレビューを編集",
+      "sellerLabel": "どの販売者についてですか",
+      "sellerFixed": "{company}で購入",
+      "starsLabel": "あなたの評価",
+      "starAria": "5段階中{n}",
+      "starsRequired": "1〜5の星で評価を選択してください.",
+      "bodyPlaceholder": "どんな感じでしたか？星だけでも構いません.",
+      "addPhoto": "+ 写真",
+      "uploading": "アップロード中…",
+      "removePhoto": "写真を削除",
+      "send": "レビューを公開",
+      "saveEdit": "変更を保存",
+      "deleteMine": "自分のレビューを削除",
+      "saved": "保存しました.",
+      "lockedByReply": "販売者が返信したため、本文はロックされました。レビューは削除できます.",
+      "replyOpen": "{company}として返信",
+      "replySend": "返信を公開",
+      "replySaved": "返信を公開しました.",
+      "replyBy": "{company}からの返信",
+      "reportOpen": "このレビューを報告",
+      "reportHint": "問題点を教えてください。レビューは表示されたままです—モデレーターが判断します.",
+      "reportSend": "モデレーターに送信",
+      "reportSent": "モデレーターに送信しました.",
+      "reportedNotice": "このレビューを報告しました。モデレーターが確認中です.",
+      "hideOpen": "非表示（モデレーター）",
+      "hideSend": "レビューを非表示",
+      "unhide": "再表示",
+      "moderated": "完了しました.",
+      "hiddenNotice": "モデレーターにより非表示",
+      "cancel": "キャンセル",
+      "proof": {
+        "SALE": "{company}からの購入を確認済み",
+        "BOOKING": "{company} のクラスを受講",
+        "PASS": "{company} のパス"
+      },
+      "errors": {
+        "not_purchased": "購入者のみがレビューできます。",
+        "stars_invalid": "星1〜5の評価を選んでください。",
+        "body_too_long": "本文が長すぎます。",
+        "too_many_photos": "写真は4枚までです。",
+        "already_replied": "販売者が返信しました—今はテキストを変更できません。",
+        "product_unavailable": "このパスポートはレビューを受け付けていません。",
+        "unauth": "先にサインインしてください。",
+        "reason_too_short": "問題点を短く述べてください。",
+        "already_reported": "このレビューは既に報告済みです。",
+        "body_required": "先に何か書いてください。",
+        "bad_type": "PNG、JPEG、またはWebPのみ。",
+        "too_large": "ファイルが大きすぎます。",
+        "upload": "写真をアップロードできませんでした。",
+        "failed": "保存できませんでした。もう一度お試しください。"
+      },
+      "replyLabel": "ショップとしての返信",
+      "replyPlaceholder": "購入者に回答してください — これは公開されます。",
+      "reportLabel": "このレビューの問題点",
+      "reportPlaceholder": "何が問題かを書いてください — モデレーターが確認します。",
+      "hideLabel": "非表示にする理由",
+      "hidePlaceholder": "理由（著者に表示されます）。"
+    },
+    "questions": {
+      "heading": "質問と回答",
+      "none": "まだ質問はありません。",
+      "formTitle": "これについて質問",
+      "placeholder": "何を知りたいですか？",
+      "send": "質問する",
+      "sent": "送信しました。この商品の販売者にあなたの質問が表示されます。",
+      "loginToAsk": "質問するにはサインインしてください",
+      "answerOpen": "回答",
+      "answerSend": "回答を公開",
+      "answerSaved": "回答を公開しました。",
+      "answerHidden": "モデレーターにより非表示",
+      "deleteMine": "自分の質問を削除",
+      "deleted": "削除しました。",
+      "hideOpen": "非表示（モデレーター）",
+      "hideSend": "質問を非表示",
+      "hidden": "非表示にしました。",
+      "hiddenNotice": "モデレーターにより非表示",
+      "cancel": "キャンセル",
+      "errors": {
+        "body_required": "先に質問を書いてください。",
+        "body_too_long": "質問が長すぎます。",
+        "daily_limit": "今日は質問しすぎています—明日また来てください。",
+        "already_answered": "すでに回答済みのため、そのまま残ります。",
+        "reason_too_short": "問題点を短く述べてください。",
+        "failed": "送信できませんでした。もう一度お試しください."
+      },
+      "answerLabel": "あなたの回答",
+      "answerPlaceholder": "質問に回答してください — これは公開されます。",
+      "hideLabel": "非表示にする理由",
+      "hidePlaceholder": "非表示の理由。"
     }
   },
   "cabinetProducts": {
@@ -5069,7 +5190,16 @@
       "CLASS_ATTENDANCE_MARKED": "出席が記録されました",
       "PRODUCT_VOICED": "パスポートの章を音声化",
       "PRODUCT_AUDIO_SET": "パスポートの章に自分の録音を添付",
-      "PRODUCT_AUDIO_REMOVED": "パスポートの章の録音を削除"
+      "PRODUCT_AUDIO_REMOVED": "パスポートの章の録音を削除",
+      "REVIEW_REPLIED": "購入者のレビューに返信しました",
+      "REVIEW_REPORTED": "レビューをモデレーターに通報しました",
+      "QUESTION_ANSWERED": "購入者の質問に回答しました",
+      "PASS_ISSUED": "パスを発行しました",
+      "PASS_CODE_REISSUED": "新しいアクティベーションコードを送信しました",
+      "PASS_ACTIVATED": "保有者がパスを有効化しました",
+      "PASS_VISIT_MARKED": "パスの訪問をカウントしました",
+      "PASS_VISIT_REVERTED": "パスの訪問を取り消しました",
+      "PASS_CANCELLED": "パスをキャンセルしました"
     }
   },
   "cabinetTasks": {
@@ -7532,5 +7662,21 @@
         "reason_required": "簡潔に理由を書いてください。"
       }
     }
+  },
+  "cabinetReviews": {
+    "title": "レビューと質問",
+    "subtitle": "あなたの販売商品についての購入者の感想と質問です。",
+    "reviewsCount": "あなたのオファーに関するレビュー: {count}",
+    "noReviews": "まだレビューはありません。",
+    "unanswered": "返信待ち — レビュー: {reviews}, 質問: {questions}",
+    "reviewsHeading": "レビュー",
+    "reviewsEmpty": "まだレビューはありません。レビューは、あなたから購入した人が書きます。",
+    "questionsHeading": "質問",
+    "questionsEmpty": "あなたのアイテムについての質問はまだありません。",
+    "needsReply": "返信が必要",
+    "needsAnswer": "回答が必要",
+    "reported": "通報済み",
+    "hidden": "非表示",
+    "answerHint": "回答は公開されます。商品のページで作成するので、行をタップして開いてください。"
   }
 }

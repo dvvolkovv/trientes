@@ -1026,7 +1026,8 @@
         "REVIEW_DUE": "Periyodik inceleme zamanı geldi",
         "ACCESS_REVIEW_DUE": "Personel erişim incelemesi zamanı",
         "PRODUCT_REPORTED": "Bir ürün pasaportu hakkında yeni rapor",
-        "DOMAIN_CLAIM_ENGINEERING": "Bir proje, API’lerini bağlamamızı istiyor"
+        "DOMAIN_CLAIM_ENGINEERING": "Bir proje, API’lerini bağlamamızı istiyor",
+        "REVIEW_REPORTED": "Bir satıcı bir müşteri incelemesini bildiriyor"
       }
     },
     "movedToQueues": {
@@ -1879,7 +1880,8 @@
       "crypto": "Kripto Defteri",
       "dossiers": "Uzman dosyaları",
       "classes": "Ders programı",
-      "passes": "Geçişler"
+      "passes": "Geçişler",
+      "reviews": "İncelemeler ve sorular"
     },
     "tileUnit": {
       "points": "{count} haritada",
@@ -1902,7 +1904,8 @@
       "crypto": "defterdeki coinler",
       "dossiers": "Size açık: {count}",
       "classes": "yaklaşan",
-      "passes": "aktif"
+      "passes": "aktif",
+      "reviews": "inceleme"
     },
     "tileEmpty": "henüz bir şey yok",
     "tileBadge": {
@@ -3948,6 +3951,26 @@
         "visits": "{count} ziyaret",
         "days": "Aktivasyondan itibaren {count} gün"
       }
+    },
+    "productReview": {
+      "toSeller": {
+        "subject": "Yeni inceleme: {product}",
+        "body": "Bir alıcı {product} için 5 üzerinden {stars} puan verdi."
+      },
+      "toAuthor": {
+        "subject": "{company} incelemenize yanıt verdi",
+        "body": "{company} {product} hakkındaki incelemenize yanıt verdi."
+      }
+    },
+    "productQuestion": {
+      "toParticipant": {
+        "subject": "Yeni soru: {product}",
+        "body": "Bir alıcı {product} hakkında soru soruyor."
+      },
+      "toAsker": {
+        "subject": "{company} sorunuza yanıt verdi",
+        "body": "{company}, {product} hakkındaki sorunuzu yanıtladı."
+      }
     }
   },
   "captcha": {
@@ -4305,7 +4328,8 @@
         "listen": "Dinle",
         "usage": "Nasıl kullanılır",
         "manual": "Kılavuz",
-        "promo": "Teklif"
+        "promo": "Teklif",
+        "reviews": "Değerlendirmeler"
       },
       "chapter": {
         "WHAT": "Bu nedir",
@@ -4326,6 +4350,103 @@
       "close": "Kapat",
       "termsRead": "Cihazla oku",
       "termsStop": "Durdur"
+    },
+    "reviews": {
+      "heading": "Değerlendirmeler ve sorular",
+      "count": "Doğrulanmış incelemeler: {count}",
+      "none": "Henüz değerlendirme yok — burada bunu satın alan kişiler yazar.",
+      "needPurchase": "Değerlendirmeler bunu satın alan kişiler tarafından yazılır. Yukarıdaki satıcılardan birinden satın alın, form burada görünecek.",
+      "loginToReview": "Değerlendirme bırakmak veya soru sormak için giriş yapın",
+      "formTitle": "Değerlendirmeniz",
+      "formEditTitle": "Değerlendirmenizi düzenleyin",
+      "sellerLabel": "Bu hangi satıcıyla ilgili",
+      "sellerFixed": "{company}’den satın alındı",
+      "starsLabel": "Puanınız",
+      "starAria": "5 üzerinden {n}",
+      "starsRequired": "Bir ile beş yıldız arasında bir puan seçin.",
+      "bodyPlaceholder": "Nasıldı? Yalnızca yıldız bırakabilirsiniz.",
+      "addPhoto": "+ Fotoğraf",
+      "uploading": "Yükleniyor…",
+      "removePhoto": "Fotoğrafı kaldır",
+      "send": "Değerlendirmeyi yayınla",
+      "saveEdit": "Değişiklikleri kaydet",
+      "deleteMine": "Değerlendirmemi sil",
+      "saved": "Kaydedildi.",
+      "lockedByReply": "Satıcı yanıt verdi, bu yüzden metin artık sabit. Yine de değerlendirmenizi silebilirsiniz.",
+      "replyOpen": "{company} olarak yanıtla",
+      "replySend": "Yanıtı yayınla",
+      "replySaved": "Yanıt yayınlandı.",
+      "replyBy": "{company}'den yanıt",
+      "reportOpen": "Bu değerlendirmeyi bildir",
+      "reportHint": "Neyin yanlış olduğunu bize söyleyin. Değerlendirme görünür kalır — karar moderatöre aittir.",
+      "reportSend": "Moderatöre gönder",
+      "reportSent": "Bir moderatöre gönderildi.",
+      "reportedNotice": "Bu değerlendirmeyi bildirdiniz; bir moderatör inceliyor.",
+      "hideOpen": "Gizle (moderatör)",
+      "hideSend": "Değerlendirmeyi gizle",
+      "unhide": "Yeniden göster",
+      "moderated": "Bitti.",
+      "hiddenNotice": "Bir moderatör tarafından gizlendi",
+      "cancel": "İptal",
+      "proof": {
+        "SALE": "{company}'den doğrulanmış satın alma",
+        "BOOKING": "Derse {company} adresinde katıldı",
+        "PASS": "{company} geçişi"
+      },
+      "errors": {
+        "not_purchased": "Bunu satın alanlar değerlendirme yazabilir.",
+        "stars_invalid": "Bir ile beş yıldız arasında bir puan seçin.",
+        "body_too_long": "Metin çok uzun.",
+        "too_many_photos": "En fazla dört fotoğraf.",
+        "already_replied": "Satıcı yanıtladı — metin artık değiştirilemez.",
+        "product_unavailable": "Bu pasaport değerlendirmelere açık değil.",
+        "unauth": "Önce oturum açın.",
+        "reason_too_short": "Kısaca neyin yanlış olduğunu söyleyin.",
+        "already_reported": "Bu değerlendirmeyi zaten bildirdiniz.",
+        "body_required": "Önce bir şeyler yazın.",
+        "bad_type": "Yalnızca PNG, JPEG veya WebP.",
+        "too_large": "Dosya çok büyük.",
+        "upload": "Fotoğraf yüklenmedi.",
+        "failed": "Kaydedilemedi. Tekrar deneyin."
+      },
+      "replyLabel": "Mağaza olarak yanıtınız",
+      "replyPlaceholder": "Alıcıya yanıt verin — bu herkese açıktır.",
+      "reportLabel": "Bu incelemede ne sorun var",
+      "reportPlaceholder": "Neyin yanlış olduğunu belirtin — bir moderatör bunu okuyacaktır.",
+      "hideLabel": "Neden gizliyorsunuz",
+      "hidePlaceholder": "Gerekçe, yazara görünür."
+    },
+    "questions": {
+      "heading": "Sorular ve yanıtlar",
+      "none": "Henüz soru yok.",
+      "formTitle": "Bunun hakkında soru sor",
+      "placeholder": "Ne öğrenmek istersiniz?",
+      "send": "Sor",
+      "sent": "Gönderildi. Bu ürünün satıcıları sorunuzu görecek.",
+      "loginToAsk": "Soru sormak için oturum açın",
+      "answerOpen": "Yanıtla",
+      "answerSend": "Yanıtı yayınla",
+      "answerSaved": "Yanıt yayınlandı.",
+      "answerHidden": "bir moderatör tarafından gizlendi",
+      "deleteMine": "Sorumu sil",
+      "deleted": "Silindi.",
+      "hideOpen": "Gizle (moderatör)",
+      "hideSend": "Soruyu gizle",
+      "hidden": "Gizlendi.",
+      "hiddenNotice": "Bir moderatör tarafından gizlendi",
+      "cancel": "İptal",
+      "errors": {
+        "body_required": "Önce sorunuzu yazın.",
+        "body_too_long": "Soru çok uzun.",
+        "daily_limit": "Bugün çok soru sordunuz — yarın tekrar gelin.",
+        "already_answered": "Zaten yanıtlandı, bu yüzden kalıyor.",
+        "reason_too_short": "Kısaca neyin yanlış olduğunu söyleyin.",
+        "failed": "Gönderilemedi. Tekrar deneyin."
+      },
+      "answerLabel": "Yanıtınız",
+      "answerPlaceholder": "Soruyu yanıtlayın — bu herkese açıktır.",
+      "hideLabel": "Neden gizliyorsunuz",
+      "hidePlaceholder": "Gizleme gerekçesi."
     }
   },
   "cabinetProducts": {
@@ -5069,7 +5190,16 @@
       "CLASS_ATTENDANCE_MARKED": "Yoklama işaretlendi",
       "PRODUCT_VOICED": "Pasaport bölümü seslendirildi",
       "PRODUCT_AUDIO_SET": "Pasaport bölümüne kendi kaydı eklendi",
-      "PRODUCT_AUDIO_REMOVED": "Pasaport bölümünün kaydı kaldırıldı"
+      "PRODUCT_AUDIO_REMOVED": "Pasaport bölümünün kaydı kaldırıldı",
+      "REVIEW_REPLIED": "Müşteri incelemesine yanıt verildi",
+      "REVIEW_REPORTED": "İnceleme moderatöre bildirildi",
+      "QUESTION_ANSWERED": "Bir alıcının sorusu yanıtlandı",
+      "PASS_ISSUED": "Geçiş verildi",
+      "PASS_CODE_REISSUED": "Yeni aktivasyon kodu gönderildi",
+      "PASS_ACTIVATED": "Geçiş sahibi tarafından etkinleştirildi",
+      "PASS_VISIT_MARKED": "Geçiş ziyareti sayıldı",
+      "PASS_VISIT_REVERTED": "Geçiş ziyareti geri alındı",
+      "PASS_CANCELLED": "Geçiş iptal edildi"
     }
   },
   "cabinetTasks": {
@@ -7532,5 +7662,21 @@
         "reason_required": "Kısaca nedenini belirtin."
       }
     }
+  },
+  "cabinetReviews": {
+    "title": "İncelemeler ve sorular",
+    "subtitle": "Sattıkların hakkında alıcıların ne söylediği ve bununla ilgili ne sordukları.",
+    "reviewsCount": "Teklifleriniz hakkındaki incelemeler: {count}",
+    "noReviews": "Henüz inceleme yok.",
+    "unanswered": "Yanıt bekleyen — incelemeler: {reviews}, sorular: {questions}",
+    "reviewsHeading": "İncelemeler",
+    "reviewsEmpty": "Henüz inceleme yok. Bunları senden satın alan kişiler yazar.",
+    "questionsHeading": "Sorular",
+    "questionsEmpty": "Ürünlerin hakkında henüz soru yok.",
+    "needsReply": "yanıt bekliyor",
+    "needsAnswer": "cevap bekliyor",
+    "reported": "bildirildi",
+    "hidden": "gizli",
+    "answerHint": "Yanıtlar herkese açıktır, bu yüzden onları ürün sayfasında yazarsın — açmak için bir satıra dokun."
   }
 }

@@ -1026,7 +1026,8 @@
         "REVIEW_DUE": "Periodic review is due",
         "ACCESS_REVIEW_DUE": "Staff access review due",
         "PRODUCT_REPORTED": "New report on a product passport",
-        "DOMAIN_CLAIM_ENGINEERING": "A project asks us to connect their API"
+        "DOMAIN_CLAIM_ENGINEERING": "A project asks us to connect their API",
+        "REVIEW_REPORTED": "A seller reports a customer review"
       }
     },
     "movedToQueues": {
@@ -1879,7 +1880,8 @@
       "crypto": "Crypto ledger",
       "dossiers": "Specialist dossiers",
       "classes": "Class schedule",
-      "passes": "Passes"
+      "passes": "Passes",
+      "reviews": "Reviews and questions"
     },
     "tileUnit": {
       "points": "{count} on the map",
@@ -1902,7 +1904,8 @@
       "crypto": "coins in the book",
       "dossiers": "Open to you: {count}",
       "classes": "upcoming",
-      "passes": "active"
+      "passes": "active",
+      "reviews": "reviews"
     },
     "tileEmpty": "nothing yet",
     "tileBadge": {
@@ -3948,6 +3951,26 @@
         "visits": "{count} visits",
         "days": "{count} days from activation"
       }
+    },
+    "productReview": {
+      "toSeller": {
+        "subject": "New review: {product}",
+        "body": "A buyer rated {product} {stars} out of 5."
+      },
+      "toAuthor": {
+        "subject": "{company} replied to your review",
+        "body": "{company} replied to your review of {product}."
+      }
+    },
+    "productQuestion": {
+      "toParticipant": {
+        "subject": "New question: {product}",
+        "body": "A buyer asks about {product}."
+      },
+      "toAsker": {
+        "subject": "{company} answered your question",
+        "body": "{company} answered your question about {product}."
+      }
     }
   },
   "captcha": {
@@ -4305,7 +4328,8 @@
         "listen": "Listen",
         "usage": "How to use",
         "manual": "Manual",
-        "promo": "Offer"
+        "promo": "Offer",
+        "reviews": "Reviews"
       },
       "chapter": {
         "WHAT": "What this is",
@@ -4326,6 +4350,103 @@
       "close": "Close",
       "termsRead": "Read it out",
       "termsStop": "Stop"
+    },
+    "reviews": {
+      "heading": "Reviews and questions",
+      "count": "Verified reviews: {count}",
+      "none": "No reviews yet — they are written by people who bought this here.",
+      "needPurchase": "Reviews are written by people who bought this. Buy it from one of the sellers above and the form will appear here.",
+      "loginToReview": "Sign in to leave a review or ask a question",
+      "formTitle": "Your review",
+      "formEditTitle": "Edit your review",
+      "sellerLabel": "Which seller is this about",
+      "sellerFixed": "Bought from {company}",
+      "starsLabel": "Your rating",
+      "starAria": "{n} out of 5",
+      "starsRequired": "Pick a rating from one to five stars.",
+      "bodyPlaceholder": "What was it like? You can leave stars only.",
+      "addPhoto": "+ Photo",
+      "uploading": "Uploading…",
+      "removePhoto": "Remove photo",
+      "send": "Publish review",
+      "saveEdit": "Save changes",
+      "deleteMine": "Delete my review",
+      "saved": "Saved.",
+      "lockedByReply": "The seller has replied, so the text is fixed now. You can still delete your review.",
+      "replyOpen": "Reply as {company}",
+      "replySend": "Publish reply",
+      "replySaved": "Reply published.",
+      "replyBy": "Reply from {company}",
+      "reportOpen": "Report this review",
+      "reportHint": "Tell us what is wrong with it. The review stays visible — a moderator decides.",
+      "reportSend": "Send to moderator",
+      "reportSent": "Sent to a moderator.",
+      "reportedNotice": "You have reported this review; a moderator is looking at it.",
+      "hideOpen": "Hide (moderator)",
+      "hideSend": "Hide review",
+      "unhide": "Show again",
+      "moderated": "Done.",
+      "hiddenNotice": "Hidden by a moderator",
+      "cancel": "Cancel",
+      "proof": {
+        "SALE": "Verified purchase from {company}",
+        "BOOKING": "Class attended at {company}",
+        "PASS": "Pass at {company}"
+      },
+      "errors": {
+        "not_purchased": "Only people who bought this can review it.",
+        "stars_invalid": "Pick a rating from one to five stars.",
+        "body_too_long": "The text is too long.",
+        "too_many_photos": "Four photos is the limit.",
+        "already_replied": "The seller has replied — the text cannot be changed now.",
+        "product_unavailable": "This passport is not open for reviews.",
+        "unauth": "Sign in first.",
+        "reason_too_short": "Say in a few words what is wrong.",
+        "already_reported": "You have already reported this review.",
+        "body_required": "Write something first.",
+        "bad_type": "Only PNG, JPEG or WebP.",
+        "too_large": "The file is too large.",
+        "upload": "The photo did not upload.",
+        "failed": "Could not save. Try again."
+      },
+      "replyLabel": "Your reply as the shop",
+      "replyPlaceholder": "Answer the buyer — this is public.",
+      "reportLabel": "What is wrong with this review",
+      "reportPlaceholder": "Say what is wrong — a moderator will read it.",
+      "hideLabel": "Why you hide it",
+      "hidePlaceholder": "Reason, visible to the author."
+    },
+    "questions": {
+      "heading": "Questions and answers",
+      "none": "No questions yet.",
+      "formTitle": "Ask about this",
+      "placeholder": "What would you like to know?",
+      "send": "Ask",
+      "sent": "Sent. Sellers of this item will see your question.",
+      "loginToAsk": "Sign in to ask a question",
+      "answerOpen": "Answer",
+      "answerSend": "Publish answer",
+      "answerSaved": "Answer published.",
+      "answerHidden": "hidden by a moderator",
+      "deleteMine": "Delete my question",
+      "deleted": "Deleted.",
+      "hideOpen": "Hide (moderator)",
+      "hideSend": "Hide question",
+      "hidden": "Hidden.",
+      "hiddenNotice": "Hidden by a moderator",
+      "cancel": "Cancel",
+      "errors": {
+        "body_required": "Write your question first.",
+        "body_too_long": "The question is too long.",
+        "daily_limit": "You have asked a lot today — come back tomorrow.",
+        "already_answered": "It has been answered already, so it stays.",
+        "reason_too_short": "Say in a few words what is wrong.",
+        "failed": "Could not send. Try again."
+      },
+      "answerLabel": "Your answer",
+      "answerPlaceholder": "Answer the question — this is public.",
+      "hideLabel": "Why you hide it",
+      "hidePlaceholder": "Reason for hiding."
     }
   },
   "cabinetProducts": {
@@ -5069,7 +5190,16 @@
       "CLASS_ATTENDANCE_MARKED": "Attendance marked",
       "PRODUCT_VOICED": "Passport chapter voiced",
       "PRODUCT_AUDIO_SET": "Own recording attached to a passport chapter",
-      "PRODUCT_AUDIO_REMOVED": "Passport chapter recording removed"
+      "PRODUCT_AUDIO_REMOVED": "Passport chapter recording removed",
+      "REVIEW_REPLIED": "Replied to a customer review",
+      "REVIEW_REPORTED": "Review reported to a moderator",
+      "QUESTION_ANSWERED": "Answered a buyer's question",
+      "PASS_ISSUED": "Pass issued",
+      "PASS_CODE_REISSUED": "New activation code sent",
+      "PASS_ACTIVATED": "Pass activated by the holder",
+      "PASS_VISIT_MARKED": "Pass visit counted",
+      "PASS_VISIT_REVERTED": "Pass visit reverted",
+      "PASS_CANCELLED": "Pass cancelled"
     }
   },
   "cabinetTasks": {
@@ -7532,5 +7662,21 @@
         "reason_required": "Say why in a few words."
       }
     }
+  },
+  "cabinetReviews": {
+    "title": "Reviews and questions",
+    "subtitle": "What buyers say about what you sell, and what they ask about it.",
+    "reviewsCount": "Reviews about your offers: {count}",
+    "noReviews": "No reviews yet.",
+    "unanswered": "Waiting for a reply — reviews: {reviews}, questions: {questions}",
+    "reviewsHeading": "Reviews",
+    "reviewsEmpty": "No reviews yet. They are written by people who bought from you.",
+    "questionsHeading": "Questions",
+    "questionsEmpty": "No questions about your items yet.",
+    "needsReply": "needs a reply",
+    "needsAnswer": "needs an answer",
+    "reported": "reported",
+    "hidden": "hidden",
+    "answerHint": "Answers are public, so you write them on the item page — tap a row to open it."
   }
 }

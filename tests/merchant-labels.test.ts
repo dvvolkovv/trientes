@@ -54,6 +54,11 @@ const ACTIONS: CompanyAction[] = [
   "WEBHOOK_CREATED", "WEBHOOK_TOGGLED", "WEBHOOK_DELETED",
   // Слайс DI: расписание занятий.
   "CLASS_SLOTS_CREATED", "CLASS_SLOT_CANCELLED", "CLASS_ATTENDANCE_MARKED",
+  // Слайс DJ: абонементы.
+  "PASS_ISSUED", "PASS_CODE_REISSUED", "PASS_ACTIVATED", "PASS_VISIT_MARKED",
+  "PASS_VISIT_REVERTED", "PASS_CANCELLED",
+  // Слайс DM: отзывы и вопросы покупателей.
+  "REVIEW_REPLIED", "REVIEW_REPORTED", "QUESTION_ANSWERED",
 ];
 
 describe("подписи разделов и журнала", () => {

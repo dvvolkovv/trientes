@@ -1026,7 +1026,8 @@
         "REVIEW_DUE": "Termín periodickej kontroly",
         "ACCESS_REVIEW_DUE": "Termín kontroly prístupov personálu",
         "PRODUCT_REPORTED": "Nové nahlásenie k produktovému pasu",
-        "DOMAIN_CLAIM_ENGINEERING": "Projekt nás žiada o pripojenie ich API"
+        "DOMAIN_CLAIM_ENGINEERING": "Projekt nás žiada o pripojenie ich API",
+        "REVIEW_REPORTED": "Predávajúci nahlásil recenziu zákazníka"
       }
     },
     "movedToQueues": {
@@ -1879,7 +1880,8 @@
       "crypto": "Krypto účtovná kniha",
       "dossiers": "Spisy špecialistov",
       "classes": "Rozvrh kurzov",
-      "passes": "Preukazy"
+      "passes": "Preukazy",
+      "reviews": "Recenzie a otázky"
     },
     "tileUnit": {
       "points": "{count} na mape",
@@ -1902,7 +1904,8 @@
       "crypto": "mince v knihe",
       "dossiers": "Otvorené pre vás: {count}",
       "classes": "nadchádzajúce",
-      "passes": "aktívne"
+      "passes": "aktívne",
+      "reviews": "recenzie"
     },
     "tileEmpty": "zatiaľ nič",
     "tileBadge": {
@@ -3948,6 +3951,26 @@
         "visits": "{count} návštev",
         "days": "{count} dní od aktivácie"
       }
+    },
+    "productReview": {
+      "toSeller": {
+        "subject": "Nová recenzia: {product}",
+        "body": "Kupujúci ohodnotil {product} {stars} z 5."
+      },
+      "toAuthor": {
+        "subject": "{company} odpovedala na vašu recenziu",
+        "body": "{company} odpovedala na vašu recenziu k produktu {product}."
+      }
+    },
+    "productQuestion": {
+      "toParticipant": {
+        "subject": "Nová otázka: {product}",
+        "body": "Kupujúci sa pýta na {product}."
+      },
+      "toAsker": {
+        "subject": "{company} odpovedala na vašu otázku",
+        "body": "{company} odpovedala na vašu otázku o {product}."
+      }
     }
   },
   "captcha": {
@@ -4305,7 +4328,8 @@
         "listen": "Počúvať",
         "usage": "Ako používať",
         "manual": "Príručka",
-        "promo": "Ponuka"
+        "promo": "Ponuka",
+        "reviews": "Recenzie"
       },
       "chapter": {
         "WHAT": "Čo to je",
@@ -4326,6 +4350,103 @@
       "close": "Zavrieť",
       "termsRead": "Prečítať zariadením",
       "termsStop": "Zastaviť"
+    },
+    "reviews": {
+      "heading": "Recenzie a otázky",
+      "count": "Overené recenzie: {count}",
+      "none": "Zatiaľ žiadne recenzie — píšu ich ľudia, ktorí to tu kúpili.",
+      "needPurchase": "Recenzie píšu ľudia, ktorí to kúpili. Kúpte si to od niektorého z predajcov vyššie a formulár sa tu zobrazí.",
+      "loginToReview": "Prihláste sa, aby ste mohli napísať recenziu alebo položiť otázku",
+      "formTitle": "Vaša recenzia",
+      "formEditTitle": "Upraviť vašu recenziu",
+      "sellerLabel": "Ktorého predajcu sa to týka",
+      "sellerFixed": "Kúpené od {company}",
+      "starsLabel": "Vaše hodnotenie",
+      "starAria": "{n} z 5",
+      "starsRequired": "Vyberte hodnotenie od jednej do piatich hviezdičiek.",
+      "bodyPlaceholder": "Aké to bolo? Môžete nechať iba hviezdičky.",
+      "addPhoto": "+ Fotka",
+      "uploading": "Nahráva sa…",
+      "removePhoto": "Odstrániť fotku",
+      "send": "Zverejniť recenziu",
+      "saveEdit": "Uložiť zmeny",
+      "deleteMine": "Vymazať moju recenziu",
+      "saved": "Uložené.",
+      "lockedByReply": "Predajca odpovedal, takže text je teraz uzamknutý. Stále môžete svoju recenziu vymazať.",
+      "replyOpen": "Odpovedať ako {company}",
+      "replySend": "Zverejniť odpoveď",
+      "replySaved": "Odpoveď zverejnená.",
+      "replyBy": "Odpoveď od {company}",
+      "reportOpen": "Nahlásiť túto recenziu",
+      "reportHint": "Napíšte, čo je na nej zlé. Recenzia zostane viditeľná — rozhodne moderátor.",
+      "reportSend": "Poslať moderátorovi",
+      "reportSent": "Odoslané moderátorovi.",
+      "reportedNotice": "Nahlásili ste túto recenziu; moderátor ju preveruje.",
+      "hideOpen": "Skryť (moderátor)",
+      "hideSend": "Skryť recenziu",
+      "unhide": "Zobraziť znova",
+      "moderated": "Hotovo.",
+      "hiddenNotice": "Skryté moderátorom",
+      "cancel": "Zrušiť",
+      "proof": {
+        "SALE": "Overený nákup od {company}",
+        "BOOKING": "Absolvovaná hodina v {company}",
+        "PASS": "Permanentka v {company}"
+      },
+      "errors": {
+        "not_purchased": "Recenziu môžu napísať len tí, čo si to kúpili.",
+        "stars_invalid": "Vyberte hodnotenie od jednej do piatich hviezdičiek.",
+        "body_too_long": "Text je príliš dlhý.",
+        "too_many_photos": "Maximálne štyri fotky.",
+        "already_replied": "Predávajúci odpovedal — text teraz nemožno zmeniť.",
+        "product_unavailable": "Tento pas nie je otvorený na recenzie.",
+        "unauth": "Najprv sa prihláste.",
+        "reason_too_short": "Stručne uveďte, čo je zle.",
+        "already_reported": "Túto recenziu ste už nahlásili.",
+        "body_required": "Najprv niečo napíšte.",
+        "bad_type": "Len PNG, JPEG alebo WebP.",
+        "too_large": "Súbor je príliš veľký.",
+        "upload": "Fotku sa nepodarilo nahrať.",
+        "failed": "Nepodarilo sa uložiť. Skúste znova."
+      },
+      "replyLabel": "Vaša odpoveď ako obchod",
+      "replyPlaceholder": "Odpovedzte kupujúcemu — toto je verejné.",
+      "reportLabel": "Čo je na tejto recenzii zlé",
+      "reportPlaceholder": "Uveďte, v čom je problém — prečíta si to moderátor.",
+      "hideLabel": "Prečo to skrývate",
+      "hidePlaceholder": "Dôvod, viditeľný pre autora."
+    },
+    "questions": {
+      "heading": "Otázky a odpovede",
+      "none": "Zatiaľ žiadne otázky.",
+      "formTitle": "Opýtať sa na toto",
+      "placeholder": "Čo by ste chceli vedieť?",
+      "send": "Opýtať sa",
+      "sent": "Odoslané. Predajcovia tejto položky uvidia vašu otázku.",
+      "loginToAsk": "Prihláste sa, aby ste mohli položiť otázku",
+      "answerOpen": "Odpovedať",
+      "answerSend": "Zverejniť odpoveď",
+      "answerSaved": "Odpoveď zverejnená.",
+      "answerHidden": "skryté moderátorom",
+      "deleteMine": "Vymazať moju otázku",
+      "deleted": "Vymazané.",
+      "hideOpen": "Skryť (moderátor)",
+      "hideSend": "Skryť otázku",
+      "hidden": "Skryté.",
+      "hiddenNotice": "Skryté moderátorom",
+      "cancel": "Zrušiť",
+      "errors": {
+        "body_required": "Najprv napíšte svoju otázku.",
+        "body_too_long": "Otázka je príliš dlhá.",
+        "daily_limit": "Dnes ste sa pýtali veľa — vráťte sa zajtra.",
+        "already_answered": "Už bolo zodpovedané, takže zostáva.",
+        "reason_too_short": "V niekoľkých slovách uveďte, v čom je problém.",
+        "failed": "Nepodarilo sa odoslať. Skúste znova."
+      },
+      "answerLabel": "Vaša odpoveď",
+      "answerPlaceholder": "Odpovedzte na otázku — toto je verejné.",
+      "hideLabel": "Prečo to skrývate",
+      "hidePlaceholder": "Dôvod skrytia."
     }
   },
   "cabinetProducts": {
@@ -5069,7 +5190,16 @@
       "CLASS_ATTENDANCE_MARKED": "Účasť označená",
       "PRODUCT_VOICED": "Kapitola pasu nahovorená",
       "PRODUCT_AUDIO_SET": "Kapitole pasu pripojená vlastná nahrávka",
-      "PRODUCT_AUDIO_REMOVED": "Odstránená nahrávka kapitoly pasu"
+      "PRODUCT_AUDIO_REMOVED": "Odstránená nahrávka kapitoly pasu",
+      "REVIEW_REPLIED": "Odpovedané na recenziu zákazníka",
+      "REVIEW_REPORTED": "Recenzia nahlásená moderátorovi",
+      "QUESTION_ANSWERED": "Zodpovedaná otázka kupujúceho",
+      "PASS_ISSUED": "Pass vydaný",
+      "PASS_CODE_REISSUED": "Odoslaný nový aktivačný kód",
+      "PASS_ACTIVATED": "Pass aktivovaný držiteľom",
+      "PASS_VISIT_MARKED": "Návšteva s Passom započítaná",
+      "PASS_VISIT_REVERTED": "Započítanie návštevy s Passom vrátené",
+      "PASS_CANCELLED": "Pass zrušený"
     }
   },
   "cabinetTasks": {
@@ -7532,5 +7662,21 @@
         "reason_required": "Uveďte dôvod v niekoľkých slovách."
       }
     }
+  },
+  "cabinetReviews": {
+    "title": "Recenzie a otázky",
+    "subtitle": "Čo kupujúci hovoria o tom, čo predávate, a čo sa na to pýtajú.",
+    "reviewsCount": "Recenzie o vašich ponukách: {count}",
+    "noReviews": "Zatiaľ žiadne recenzie.",
+    "unanswered": "Čakajú na odpoveď — recenzie: {reviews}, otázky: {questions}",
+    "reviewsHeading": "Recenzie",
+    "reviewsEmpty": "Zatiaľ žiadne recenzie. Píšu ich ľudia, ktorí u vás nakúpili.",
+    "questionsHeading": "Otázky",
+    "questionsEmpty": "Zatiaľ žiadne otázky k vašim položkám.",
+    "needsReply": "potrebuje reakciu",
+    "needsAnswer": "potrebuje odpoveď",
+    "reported": "nahlásené",
+    "hidden": "skryté",
+    "answerHint": "Odpovede sú verejné, preto ich píšte na stránke položky — ťuknite na riadok a otvoríte ju."
   }
 }

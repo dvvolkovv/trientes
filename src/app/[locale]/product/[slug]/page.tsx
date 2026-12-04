@@ -15,6 +15,8 @@ import { initialChannel, screenChannels } from "@/lib/products/audio";
 import { readProductOffers } from "@/lib/products/offers-read";
 import { readProductPromos } from "@/lib/promos/read";
 import { ProductReportDialog } from "@/components/product/report-dialog";
+import { ReviewsSection } from "@/components/product/reviews-section";
+import { readReviewPhotos } from "@/lib/reviews/read";
 import { WhereToBuy } from "@/components/product/where-to-buy";
 import { ClassSchedule } from "@/components/classes/schedule";
 import { kindSpec } from "@/lib/products/kinds";
@@ -147,10 +149,12 @@ export default async function ProductPage({
 
   // Баннер-экран (ТЗ 10.1): каналы считает чистая функция, пустых не бывает.
   const asked = (await searchParams)["screen"];
-  const [audioStates, promos, offers] = await Promise.all([
+  const [audioStates, promos, offers, reviewPhotos] = await Promise.all([
     readAudioState(product.id, product),
     readProductPromos(product.id),
     readProductOffers(product.id),
+    // Фото покупателей — канал «Отзывы» баннер-экрана (ТЗ 10.1, слайс DM).
+    readReviewPhotos(product.id),
   ]);
   const chapters = playable(audioStates);
   const manuals = documents.filter((d) => d.kind === "manual");
@@ -179,6 +183,7 @@ export default async function ProductPage({
     audioCount: chapters.length,
     hasUsage: Boolean(product.usage?.trim()),
     manualCount: manuals.length,
+    reviewPhotoCount: reviewPhotos.length,
     promoCount: promos.length,
   });
   const channel = initialChannel(channels, typeof asked === "string" ? asked : null);
@@ -250,6 +255,7 @@ export default async function ProductPage({
               image: !m.url.endsWith(".pdf"),
             }))}
             promos={promos.map((p) => ({ id: p.id, title: p.title, body: p.body }))}
+            reviewPhotos={reviewPhotos}
             terms={termsText}
             productName={product.name}
             language={product.language}
@@ -384,6 +390,11 @@ export default async function ProductPage({
 
       {/* Где взять — предложения продавцов и полки с остатком (слайс BC). */}
       <WhereToBuy productId={product.id} slug={product.slug} locale={locale} />
+
+      {/* Блок 8 карточки (ТЗ WPP 10): отзывы и вопросы — после «где взять», до
+          служебных разделов. Черновик их не показывает: снаружи его нет, а своей
+          команде обсуждать нечего. */}
+      {!draft ? <ReviewsSection productId={product.id} slug={product.slug} locale={locale} /> : null}
 
       <section className="mt-10 border border-hairline rounded-lg p-4">
         <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-2">{t("tokenHeading")}</h2>

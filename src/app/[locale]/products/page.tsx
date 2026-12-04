@@ -7,6 +7,7 @@ import { PRODUCT_KINDS, kindSpec } from "@/lib/products/kinds";
 import { readCatalog } from "@/lib/products/read";
 import { ProductBarcodeSearch } from "@/components/product/barcode-search";
 import { ProductCardView } from "@/components/product/card-view";
+import { readReviewSummaries } from "@/lib/reviews/read";
 
 export const dynamic = "force-dynamic";
 
@@ -44,6 +45,9 @@ export default async function ProductCatalog({
   const category = (sp.category ?? "").trim();
   const kind = (sp.kind ?? "").trim();
   const { rows, total, page, pages } = await readCatalog({ q, category, kind, page: Number(sp.page ?? "1") });
+  // Средние оценки — одним запросом на страницу, а не на карточку: запрос на строку это
+  // ровно тот дефект производительности, который живой прогон нашёл в AD.
+  const ratings = await readReviewSummaries(rows.map((r) => r.id));
 
   const query = (next: Record<string, string | number>) => {
     const u = new URLSearchParams();
@@ -119,6 +123,10 @@ export default async function ProductCatalog({
               hasVideo={r.hasVideo}
               videoTitle={t("hasVideo")}
               ownerLine={r.ownerName ? t("byManufacturer", { name: r.ownerName }) : null}
+              rating={(() => {
+                const sum = ratings.get(r.id);
+                return sum && sum.average !== null ? { average: sum.average, count: sum.count } : null;
+              })()}
             />
           ))}
         </div>

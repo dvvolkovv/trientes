@@ -154,7 +154,14 @@ export type CompanyAction =
   | "PASS_ACTIVATED"
   | "PASS_VISIT_MARKED"
   | "PASS_VISIT_REVERTED"
-  | "PASS_CANCELLED";
+  | "PASS_CANCELLED"
+  // Слайс DM: отзывы и вопросы покупателей. Сами отзывы в журнал не идут — их пишет
+  // покупатель, а журнал предприятия про «кто у нас что сделал»; идут ответы магазина
+  // и жалоба на отзыв (это обращение к платформе, и по журналу должно читаться, кто его
+  // отправил).
+  | "REVIEW_REPLIED"
+  | "REVIEW_REPORTED"
+  | "QUESTION_ANSWERED";
 
 export async function logCompanyAction(input: {
   companyId: string;

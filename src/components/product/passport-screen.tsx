@@ -29,12 +29,15 @@ export type ScreenPhoto = { url: string; label?: string };
 export type ScreenChapter = { chapter: string; url: string; text: string; generated: boolean };
 export type ScreenManual = { url: string; label: string; image: boolean };
 export type ScreenPromo = { id: string; title: string; body: string };
+/** Фото покупателей (слайс DM): канал «Отзывы» из ТЗ 10.1. */
+export type ScreenReviewPhoto = { url: string; author: string };
 
 const ICON: Record<ScreenChannel, CardIconName> = {
   overview: "image",
   listen: "speak",
   usage: "list",
   manual: "book",
+  reviews: "star",
   promo: "tag",
 };
 
@@ -51,6 +54,7 @@ export function PassportScreen({
   usage,
   manuals,
   promos,
+  reviewPhotos = [],
   terms,
   productName,
   language,
@@ -64,6 +68,7 @@ export function PassportScreen({
   usage: string | null;
   manuals: readonly ScreenManual[];
   promos: readonly ScreenPromo[];
+  reviewPhotos?: readonly ScreenReviewPhoto[];
   /** Условия у продавца: готовая строка с живыми числами. Пусто — главы нет. */
   terms: string | null;
   productName: string;
@@ -223,6 +228,33 @@ export function PassportScreen({
             )}
           </div>
         ) : null}
+
+        {channel === "reviews" ? (
+
+          <div className="absolute inset-0 overflow-y-auto p-2">
+
+            <div className="grid grid-cols-2 gap-2 md:grid-cols-3">
+
+              {reviewPhotos.map((p) => (
+
+                <figure key={p.url} className="overflow-hidden rounded-md">
+
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+
+                  <img src={p.url} alt="" className="h-28 w-full object-cover" />
+
+                  <figcaption className="px-1 py-0.5 text-[11px] text-muted">{p.author}</figcaption>
+
+                </figure>
+
+              ))}
+
+            </div>
+
+          </div>
+
+        ) : null}
+
 
         {channel === "promo" ? (
           <div className="absolute inset-0 overflow-y-auto p-4 md:p-6">

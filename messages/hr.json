@@ -1026,7 +1026,8 @@
         "REVIEW_DUE": "Dospio je periodični pregled",
         "ACCESS_REVIEW_DUE": "Dospio pregled pristupa osoblja",
         "PRODUCT_REPORTED": "Novo izvješće o putovnici proizvoda",
-        "DOMAIN_CLAIM_ENGINEERING": "Projekt traži da povežemo njihov API"
+        "DOMAIN_CLAIM_ENGINEERING": "Projekt traži da povežemo njihov API",
+        "REVIEW_REPORTED": "Prodavatelj prijavljuje recenziju kupca"
       }
     },
     "movedToQueues": {
@@ -1879,7 +1880,8 @@
       "crypto": "Kripto knjiga",
       "dossiers": "Specijalistički dosjei",
       "classes": "Raspored termina",
-      "passes": "Propusnice"
+      "passes": "Propusnice",
+      "reviews": "Recenzije i pitanja"
     },
     "tileUnit": {
       "points": "{count} na karti",
@@ -1902,7 +1904,8 @@
       "crypto": "kovanice u knjizi",
       "dossiers": "Otvoreno za vas: {count}",
       "classes": "nadolazeće",
-      "passes": "aktivno"
+      "passes": "aktivno",
+      "reviews": "recenzije"
     },
     "tileEmpty": "još ništa",
     "tileBadge": {
@@ -3948,6 +3951,26 @@
         "visits": "{count} posjeta",
         "days": "{count} dana od aktivacije"
       }
+    },
+    "productReview": {
+      "toSeller": {
+        "subject": "Nova recenzija: {product}",
+        "body": "Kupac je ocijenio {product} ocjenom {stars} od 5."
+      },
+      "toAuthor": {
+        "subject": "{company} je odgovorilo na vašu recenziju",
+        "body": "{company} je odgovorilo na vašu recenziju za {product}."
+      }
+    },
+    "productQuestion": {
+      "toParticipant": {
+        "subject": "Novo pitanje: {product}",
+        "body": "Kupac postavlja pitanje o {product}."
+      },
+      "toAsker": {
+        "subject": "{company} je odgovorilo na vaše pitanje",
+        "body": "{company} je odgovorilo na vaše pitanje o {product}."
+      }
     }
   },
   "captcha": {
@@ -4305,7 +4328,8 @@
         "listen": "Slušanje",
         "usage": "Kako koristiti",
         "manual": "Priručnik",
-        "promo": "Ponuda"
+        "promo": "Ponuda",
+        "reviews": "Recenzije"
       },
       "chapter": {
         "WHAT": "Što je to",
@@ -4326,6 +4350,103 @@
       "close": "Zatvori",
       "termsRead": "Pročitaj uređajem",
       "termsStop": "Zaustavi"
+    },
+    "reviews": {
+      "heading": "Recenzije i pitanja",
+      "count": "Provjerene recenzije: {count}",
+      "none": "Još nema recenzija — pišu ih osobe koje su ovo ovdje kupile.",
+      "needPurchase": "Recenzije pišu osobe koje su ovo kupile. Kupite to od jednog od prodavača iznad i obrazac će se pojaviti ovdje.",
+      "loginToReview": "Prijavite se kako biste ostavili recenziju ili postavili pitanje",
+      "formTitle": "Vaša recenzija",
+      "formEditTitle": "Uredite svoju recenziju",
+      "sellerLabel": "Na kojeg se trgovca ovo odnosi",
+      "sellerFixed": "Kupljeno od {company}",
+      "starsLabel": "Vaša ocjena",
+      "starAria": "{n} od 5",
+      "starsRequired": "Odaberite ocjenu od jedne do pet zvjezdica.",
+      "bodyPlaceholder": "Kakvo je bilo? Možete ostaviti samo zvjezdice.",
+      "addPhoto": "+ Fotografija",
+      "uploading": "Učitavanje…",
+      "removePhoto": "Ukloniti fotografiju",
+      "send": "Objaviti recenziju",
+      "saveEdit": "Spremiti promjene",
+      "deleteMine": "Izbrisati moju recenziju",
+      "saved": "Spremljeno.",
+      "lockedByReply": "Trgovac je odgovorio, pa je tekst sada zaključan. I dalje možete izbrisati svoju recenziju.",
+      "replyOpen": "Odgovoriti kao {company}",
+      "replySend": "Objaviti odgovor",
+      "replySaved": "Odgovor objavljen.",
+      "replyBy": "Odgovor od {company}",
+      "reportOpen": "Prijaviti ovu recenziju",
+      "reportHint": "Recite nam što s njom nije u redu. Recenzija ostaje vidljiva — moderator odlučuje.",
+      "reportSend": "Poslati moderatoru",
+      "reportSent": "Poslano moderatoru.",
+      "reportedNotice": "Prijavili ste ovu recenziju; moderator je pregledava.",
+      "hideOpen": "Sakriti (moderator)",
+      "hideSend": "Sakriti recenziju",
+      "unhide": "Prikazati ponovno",
+      "moderated": "Gotovo.",
+      "hiddenNotice": "Sakriveno od moderatora",
+      "cancel": "Odustati",
+      "proof": {
+        "SALE": "Potvrđena kupnja od {company}",
+        "BOOKING": "Pohađan sat kod {company}",
+        "PASS": "Propusnica kod {company}"
+      },
+      "errors": {
+        "not_purchased": "Samo osobe koje su ovo kupile mogu ostaviti recenziju.",
+        "stars_invalid": "Odaberite ocjenu od jedne do pet zvjezdica.",
+        "body_too_long": "Tekst je predug.",
+        "too_many_photos": "Ograničenje je četiri fotografije.",
+        "already_replied": "Trgovac je odgovorio — tekst se sada ne može mijenjati.",
+        "product_unavailable": "Ova putovnica nije otvorena za recenzije.",
+        "unauth": "Prijavite se prvo.",
+        "reason_too_short": "Ukratko recite što nije u redu.",
+        "already_reported": "Već ste prijavili ovu recenziju.",
+        "body_required": "Najprije nešto napišite.",
+        "bad_type": "Samo PNG, JPEG ili WebP.",
+        "too_large": "Datoteka je prevelika.",
+        "upload": "Fotografija nije prenesena.",
+        "failed": "Spremanje nije uspjelo. Pokušajte ponovno."
+      },
+      "replyLabel": "Vaš odgovor kao trgovac",
+      "replyPlaceholder": "Odgovorite kupcu — ovo je javno.",
+      "reportLabel": "Što nije u redu s ovom recenzijom",
+      "reportPlaceholder": "Navedite što nije u redu — moderator će to pročitati.",
+      "hideLabel": "Zašto to skrivate",
+      "hidePlaceholder": "Razlog, vidljiv autoru."
+    },
+    "questions": {
+      "heading": "Pitanja i odgovori",
+      "none": "Još nema pitanja.",
+      "formTitle": "Pitajte o ovome",
+      "placeholder": "Što biste željeli znati?",
+      "send": "Pitajte",
+      "sent": "Poslano. Prodavatelji ovog artikla vidjet će vaše pitanje",
+      "loginToAsk": "Prijavite se da biste postavili pitanje",
+      "answerOpen": "Odgovorite",
+      "answerSend": "Objavite odgovor",
+      "answerSaved": "Odgovor je objavljen.",
+      "answerHidden": "skriveno od moderatora",
+      "deleteMine": "Izbrišite moje pitanje",
+      "deleted": "Izbrisano.",
+      "hideOpen": "Sakrijte (moderator)",
+      "hideSend": "Sakrijte pitanje",
+      "hidden": "Skriveno.",
+      "hiddenNotice": "Skriveno od moderatora",
+      "cancel": "Odustanite",
+      "errors": {
+        "body_required": "Najprije napišite svoje pitanje.",
+        "body_too_long": "Pitanje je predugačko.",
+        "daily_limit": "Danas ste postavili mnogo pitanja — vratite se sutra.",
+        "already_answered": "Već je odgovoreno, pa ostaje.",
+        "reason_too_short": "Ukratko recite što nije u redu.",
+        "failed": "Slanje nije uspjelo. Pokušajte ponovno."
+      },
+      "answerLabel": "Vaš odgovor",
+      "answerPlaceholder": "Odgovorite na pitanje — ovo je javno.",
+      "hideLabel": "Zašto to skrivate",
+      "hidePlaceholder": "Razlog skrivanja."
     }
   },
   "cabinetProducts": {
@@ -5069,7 +5190,16 @@
       "CLASS_ATTENDANCE_MARKED": "Prisustvo označeno",
       "PRODUCT_VOICED": "Poglavlje putovnice ozvučeno",
       "PRODUCT_AUDIO_SET": "Vlastita snimka priložena poglavlju putovnice",
-      "PRODUCT_AUDIO_REMOVED": "Snimka poglavlja putovnice uklonjena"
+      "PRODUCT_AUDIO_REMOVED": "Snimka poglavlja putovnice uklonjena",
+      "REVIEW_REPLIED": "Odgovoreno na recenziju kupca",
+      "REVIEW_REPORTED": "Recenzija prijavljena moderatoru",
+      "QUESTION_ANSWERED": "Odgovoreno na pitanje kupca",
+      "PASS_ISSUED": "Propusnica izdana",
+      "PASS_CODE_REISSUED": "Poslan novi aktivacijski kod",
+      "PASS_ACTIVATED": "Propusnicu aktivirao nositelj",
+      "PASS_VISIT_MARKED": "Posjet na propusnicu evidentiran",
+      "PASS_VISIT_REVERTED": "Posjet na propusnicu poništen",
+      "PASS_CANCELLED": "Propusnica otkazana"
     }
   },
   "cabinetTasks": {
@@ -7532,5 +7662,21 @@
         "reason_required": "Navedite razlog u nekoliko riječi."
       }
     }
+  },
+  "cabinetReviews": {
+    "title": "Recenzije i pitanja",
+    "subtitle": "Što kupci kažu o onome što prodajete i što o tome pitaju.",
+    "reviewsCount": "Recenzije o vašim ponudama: {count}",
+    "noReviews": "Još nema recenzija.",
+    "unanswered": "Čekaju odgovor — recenzije: {reviews}, pitanja: {questions}",
+    "reviewsHeading": "Recenzije",
+    "reviewsEmpty": "Još nema recenzija. Pišu ih ljudi koji su kupovali od vas.",
+    "questionsHeading": "Pitanja",
+    "questionsEmpty": "Još nema pitanja o vašim artiklima.",
+    "needsReply": "treba odgovor",
+    "needsAnswer": "treba odgovor",
+    "reported": "prijavljeno",
+    "hidden": "skriveno",
+    "answerHint": "Odgovori su javni, zato ih pišite na stranici artikla — dodirnite redak da biste ga otvorili."
   }
 }

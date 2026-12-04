@@ -1026,7 +1026,8 @@
         "REVIEW_DUE": "Regelmäßige Überprüfung fällig",
         "ACCESS_REVIEW_DUE": "Überprüfung der Mitarbeiterzugriffe fällig",
         "PRODUCT_REPORTED": "Neuer Bericht zu einem Produktpass",
-        "DOMAIN_CLAIM_ENGINEERING": "Ein Projekt bittet uns, seine API anzubinden"
+        "DOMAIN_CLAIM_ENGINEERING": "Ein Projekt bittet uns, seine API anzubinden",
+        "REVIEW_REPORTED": "Ein Verkäufer meldet eine Kundenbewertung"
       }
     },
     "movedToQueues": {
@@ -1879,7 +1880,8 @@
       "crypto": "Krypto-Ledger",
       "dossiers": "Spezialisten-Dossiers",
       "classes": "Kursplan",
-      "passes": "Pässe"
+      "passes": "Pässe",
+      "reviews": "Bewertungen und Fragen"
     },
     "tileUnit": {
       "points": "{count} auf der Karte",
@@ -1902,7 +1904,8 @@
       "crypto": "Coins im Ledger",
       "dossiers": "Für Sie offen: {count}",
       "classes": "bevorstehend",
-      "passes": "aktiv"
+      "passes": "aktiv",
+      "reviews": "Bewertungen"
     },
     "tileEmpty": "noch nichts",
     "tileBadge": {
@@ -3948,6 +3951,26 @@
         "visits": "{count} Besuche",
         "days": "{count} Tage ab Aktivierung"
       }
+    },
+    "productReview": {
+      "toSeller": {
+        "subject": "Neue Bewertung: {product}",
+        "body": "Ein Käufer hat {product} mit {stars} von 5 bewertet."
+      },
+      "toAuthor": {
+        "subject": "{company} hat auf Ihre Bewertung geantwortet",
+        "body": "{company} hat auf Ihre Bewertung zu {product} geantwortet."
+      }
+    },
+    "productQuestion": {
+      "toParticipant": {
+        "subject": "Neue Frage: {product}",
+        "body": "Ein Käufer stellt eine Frage zu {product}."
+      },
+      "toAsker": {
+        "subject": "{company} hat Ihre Frage beantwortet",
+        "body": "{company} hat Ihre Frage zu {product} beantwortet."
+      }
     }
   },
   "captcha": {
@@ -4305,7 +4328,8 @@
         "listen": "Anhören",
         "usage": "Verwendung",
         "manual": "Handbuch",
-        "promo": "Angebot"
+        "promo": "Angebot",
+        "reviews": "Bewertungen"
       },
       "chapter": {
         "WHAT": "Was das ist",
@@ -4326,6 +4350,103 @@
       "close": "Schließen",
       "termsRead": "Mit dem Gerät vorlesen",
       "termsStop": "Stopp"
+    },
+    "reviews": {
+      "heading": "Bewertungen und Fragen",
+      "count": "Verifizierte Bewertungen: {count}",
+      "none": "Noch keine Bewertungen — sie werden von Personen verfasst, die dies hier gekauft haben.",
+      "needPurchase": "Bewertungen werden von Personen verfasst, die dies gekauft haben. Kaufen Sie es bei einem der obigen Verkäufer, dann erscheint das Formular hier.",
+      "loginToReview": "Melden Sie sich an, um eine Bewertung zu hinterlassen oder eine Frage zu stellen",
+      "formTitle": "Ihre Bewertung",
+      "formEditTitle": "Ihre Bewertung bearbeiten",
+      "sellerLabel": "Auf welchen Verkäufer bezieht sich das",
+      "sellerFixed": "Gekauft bei {company}",
+      "starsLabel": "Deine Bewertung",
+      "starAria": "{n} von 5",
+      "starsRequired": "Wähle eine Bewertung von einem bis fünf Sternen.",
+      "bodyPlaceholder": "Wie war es? Du kannst auch nur Sterne vergeben.",
+      "addPhoto": "+ Foto",
+      "uploading": "Wird hochgeladen…",
+      "removePhoto": "Foto entfernen",
+      "send": "Bewertung veröffentlichen",
+      "saveEdit": "Änderungen speichern",
+      "deleteMine": "Meine Bewertung löschen",
+      "saved": "Gespeichert.",
+      "lockedByReply": "Der Verkäufer hat geantwortet, daher ist der Text jetzt gesperrt. Du kannst deine Bewertung trotzdem löschen.",
+      "replyOpen": "Antworten als {company}",
+      "replySend": "Antwort veröffentlichen",
+      "replySaved": "Antwort veröffentlicht.",
+      "replyBy": "Antwort von {company}",
+      "reportOpen": "Diese Bewertung melden",
+      "reportHint": "Sag uns, was daran falsch ist. Die Bewertung bleibt sichtbar — ein Moderator entscheidet.",
+      "reportSend": "An Moderator senden",
+      "reportSent": "An einen Moderator gesendet.",
+      "reportedNotice": "Du hast diese Bewertung gemeldet; ein Moderator schaut sie sich an.",
+      "hideOpen": "Ausblenden (Moderator)",
+      "hideSend": "Bewertung ausblenden",
+      "unhide": "Wieder anzeigen",
+      "moderated": "Erledigt.",
+      "hiddenNotice": "Von einem Moderator ausgeblendet",
+      "cancel": "Abbrechen",
+      "proof": {
+        "SALE": "Verifizierter Kauf bei {company}",
+        "BOOKING": "Kurs besucht bei {company}",
+        "PASS": "Pass bei {company}"
+      },
+      "errors": {
+        "not_purchased": "Nur wer dies gekauft hat, kann es bewerten.",
+        "stars_invalid": "Wähle eine Bewertung von einem bis fünf Sternen.",
+        "body_too_long": "Der Text ist zu lang.",
+        "too_many_photos": "Vier Fotos sind das Limit.",
+        "already_replied": "Der Verkäufer hat geantwortet — der Text kann jetzt nicht geändert werden.",
+        "product_unavailable": "Dieser Pass ist nicht für Bewertungen freigegeben.",
+        "unauth": "Melde dich zuerst an.",
+        "reason_too_short": "Sag in wenigen Worten, was nicht stimmt.",
+        "already_reported": "Du hast diese Bewertung bereits gemeldet.",
+        "body_required": "Schreiben Sie zuerst etwas.",
+        "bad_type": "Nur PNG, JPEG oder WebP.",
+        "too_large": "Die Datei ist zu groß.",
+        "upload": "Das Foto wurde nicht hochgeladen.",
+        "failed": "Konnte nicht gespeichert werden. Versuchen Sie es erneut."
+      },
+      "replyLabel": "Ihre Antwort als Shop",
+      "replyPlaceholder": "Antworten Sie dem Käufer — dies ist öffentlich.",
+      "reportLabel": "Was ist an dieser Bewertung falsch",
+      "reportPlaceholder": "Sagen Sie, was falsch ist — ein Moderator wird es lesen.",
+      "hideLabel": "Warum Sie es verbergen",
+      "hidePlaceholder": "Grund, für den Autor sichtbar."
+    },
+    "questions": {
+      "heading": "Fragen und Antworten",
+      "none": "Noch keine Fragen.",
+      "formTitle": "Dazu eine Frage stellen",
+      "placeholder": "Was möchten Sie wissen?",
+      "send": "Fragen",
+      "sent": "Gesendet. Verkäufer dieses Artikels werden Ihre Frage sehen.",
+      "loginToAsk": "Melden Sie sich an, um eine Frage zu stellen",
+      "answerOpen": "Antworten",
+      "answerSend": "Antwort veröffentlichen",
+      "answerSaved": "Antwort veröffentlicht.",
+      "answerHidden": "von einem Moderator ausgeblendet",
+      "deleteMine": "Meine Frage löschen",
+      "deleted": "Gelöscht.",
+      "hideOpen": "Ausblenden (Moderator)",
+      "hideSend": "Frage ausblenden",
+      "hidden": "Ausgeblendet.",
+      "hiddenNotice": "Von einem Moderator ausgeblendet",
+      "cancel": "Abbrechen",
+      "errors": {
+        "body_required": "Schreiben Sie zuerst Ihre Frage.",
+        "body_too_long": "Die Frage ist zu lang.",
+        "daily_limit": "Sie haben heute viele Fragen gestellt — kommen Sie morgen wieder.",
+        "already_answered": "Sie wurde bereits beantwortet, daher bleibt sie.",
+        "reason_too_short": "Sagen Sie in wenigen Worten, was nicht stimmt.",
+        "failed": "Konnte nicht gesendet werden. Versuchen Sie es erneut."
+      },
+      "answerLabel": "Ihre Antwort",
+      "answerPlaceholder": "Beantworten Sie die Frage — dies ist öffentlich.",
+      "hideLabel": "Warum Sie es verbergen",
+      "hidePlaceholder": "Grund für das Verbergen."
     }
   },
   "cabinetProducts": {
@@ -5069,7 +5190,16 @@
       "CLASS_ATTENDANCE_MARKED": "Anwesenheit erfasst",
       "PRODUCT_VOICED": "Passkapitel vertont",
       "PRODUCT_AUDIO_SET": "Eigene Aufnahme an ein Passkapitel angehängt",
-      "PRODUCT_AUDIO_REMOVED": "Aufnahme des Passkapitels entfernt"
+      "PRODUCT_AUDIO_REMOVED": "Aufnahme des Passkapitels entfernt",
+      "REVIEW_REPLIED": "Auf eine Kundenbewertung geantwortet",
+      "REVIEW_REPORTED": "Bewertung an einen Moderator gemeldet",
+      "QUESTION_ANSWERED": "Frage eines Käufers beantwortet",
+      "PASS_ISSUED": "Pass ausgestellt",
+      "PASS_CODE_REISSUED": "Neuen Aktivierungscode gesendet",
+      "PASS_ACTIVATED": "Pass vom Inhaber aktiviert",
+      "PASS_VISIT_MARKED": "Pass-Besuch gezählt",
+      "PASS_VISIT_REVERTED": "Pass-Besuch rückgängig gemacht",
+      "PASS_CANCELLED": "Pass storniert"
     }
   },
   "cabinetTasks": {
@@ -7532,5 +7662,21 @@
         "reason_required": "Sagen Sie in wenigen Worten, warum."
       }
     }
+  },
+  "cabinetReviews": {
+    "title": "Bewertungen und Fragen",
+    "subtitle": "Was Käufer über das sagen, was du verkaufst, und was sie dazu fragen.",
+    "reviewsCount": "Bewertungen zu Ihren Angeboten: {count}",
+    "noReviews": "Noch keine Bewertungen.",
+    "unanswered": "Warten auf Antwort — Bewertungen: {reviews}, Fragen: {questions}",
+    "reviewsHeading": "Bewertungen",
+    "reviewsEmpty": "Noch keine Bewertungen. Sie werden von Leuten geschrieben, die bei dir gekauft haben.",
+    "questionsHeading": "Fragen",
+    "questionsEmpty": "Noch keine Fragen zu deinen Artikeln.",
+    "needsReply": "braucht eine Rückmeldung",
+    "needsAnswer": "braucht eine Antwort",
+    "reported": "gemeldet",
+    "hidden": "ausgeblendet",
+    "answerHint": "Antworten sind öffentlich, daher schreibst du sie auf der Artikelseite — tippe eine Zeile an, um sie zu öffnen."
   }
 }

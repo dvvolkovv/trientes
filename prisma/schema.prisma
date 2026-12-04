@@ -168,6 +168,14 @@ model User {
   caseDocumentVerdicts    CaseDocument[]           @relation("CaseDocumentVerdictUser")
   productEdits            ProductEdit[]            @relation("ProductEditAuthor")
   productAudio            ProductAudio[]           @relation("ProductAudioAuthor")
+  productReviews          ProductReview[]          @relation("ProductReviewAuthor")
+  reviewReplies           ProductReview[]          @relation("ProductReviewReplier")
+  reviewReports           ProductReview[]          @relation("ProductReviewReporter")
+  reviewsHidden           ProductReview[]          @relation("ProductReviewHider")
+  productQuestions        ProductQuestion[]        @relation("ProductQuestionAuthor")
+  questionsHidden         ProductQuestion[]        @relation("ProductQuestionHider")
+  questionAnswers         ProductQuestionAnswer[]  @relation("ProductAnswerAuthor")
+  answersHidden           ProductQuestionAnswer[]  @relation("ProductAnswerHider")
   productClaims           ProductClaim[]           @relation("ProductClaimant")
   productClaimsDecided    ProductClaim[]           @relation("ProductClaimDecider")
   productRevisions        ProductRevision[]        @relation("ProductRevisionAuthor")
@@ -1170,6 +1178,8 @@ model Company {
   /// `saleSeq` у чеков: растёт `increment`-ом внутри транзакции выпуска.
   passSeq Int    @default(0)
   passes  Pass[] @relation("PassIssuer")
+  reviews               ProductReview[]         @relation("CompanyReviews")
+  questionAnswers       ProductQuestionAnswer[] @relation("CompanyQuestionAnswers")
 
   // Поставки (BI). «Заказы нам» читаются через `Supplier.supplierCompany`: заказ
   // принадлежит покупателю, а поставщик — его адресат, а не второй владелец.
@@ -2135,6 +2145,10 @@ enum AdminNotificationKind {
   // специалистам: «поженить их API с нашим» (слайс CI). Говорит не о деле
   // вообще, а о деле, которому нужен инженер, поэтому адресат — владельцы.
   DOMAIN_CLAIM_ENGINEERING
+  /// Продавец пожаловался на отзыв покупателя (слайс DM). Скрывает отзыв только
+  /// модератор: жалуется заинтересованная сторона, и скрытие по её слову было бы
+  /// цензурой отзывов (разбор спеки, § 2.6).
+  REVIEW_REPORTED
 }
 
 /// Объекты, права на которые доказываются письмом с домена (слайс CI).
@@ -2704,6 +2718,8 @@ model Product {
   reorderRules ReorderRule[]
   saleLines    SaleLine[]
   audio        ProductAudio[]
+  reviews      ProductReview[]
+  questions    ProductQuestion[]
 
   @@index([category, createdAt])
   @@index([ownerCompanyId])
@@ -3543,6 +3559,7 @@ model Sale {
   /// Абонементы, выпущенные этой продажей (слайс DJ): «деньги попали» — это факт,
   /// который заявил кассир, и выпуск идёт в той же транзакции.
   passes    Pass[]          @relation("PassSale")
+  reviews   ProductReview[] @relation("SaleReview")
 
   @@unique([companyId, number])
   @@index([companyId, createdAt])
@@ -4462,6 +4479,8 @@ model ClassBooking {
 
   createdAt DateTime @default(now())
 
+  reviews ProductReview[] @relation("BookingReview")
+
   /// Посещение абонемента, которым покрыта эта запись (слайс DJ). Отмена записи
   /// возвращает посещение; неявка — нет: место держали.
   passVisit PassVisit[] @relation("PassVisitBooking")
@@ -4545,6 +4564,7 @@ model Pass {
   updatedAt DateTime @updatedAt
 
   visits PassVisit[]
+  reviews ProductReview[] @relation("PassReview")
 
   @@unique([companyId, number])
   @@index([companyId, createdAt])
@@ -4630,4 +4650,135 @@ model ProductAudio {
 
   @@unique([productId, chapter])
   @@index([productId])
+}
+
+
+/// Чем подтверждена покупка, давшая право на отзыв (слайс DM, ТЗ WPP раздел 6:
+/// «покупатель — пользователь с подтверждённой покупкой»). Снимок, а не вычисление:
+/// чек потом отменят, запись снимут, а факт «человек это получил» останется.
+enum ReviewProof {
+  SALE
+  BOOKING
+  PASS
+}
+
+/// Отзыв покупателя о позиции **у конкретного продавца** (слайс DM, ТЗ WPP 5 и 10).
+///
+/// Паспорт — карточка мира, общая всем продавцам (BB), поэтому отзыв без продавца
+/// смешал бы качество у двадцати магазинов; ТЗ в примере йоги говорит прямо: «отзыв
+/// инструктору и студии». Обе оси выводятся из факта покупки, а не спрашиваются.
+///
+/// Один отзыв человека на позицию у продавца: купивший чай трижды пишет один отзыв, а
+/// три отзыва одного человека о той же вещи у того же продавца — накрутка средней.
+model ProductReview {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  /// Предприятие, у которого куплено. Каскад: исчезло предприятие — исчезла и оценка
+  /// его работы; сам паспорт переживает продавца (правило BB), а отзыв о продавце нет.
+  companyId String
+  company   Company @relation("CompanyReviews", fields: [companyId], references: [id], onDelete: Cascade)
+
+  userId String
+  user   User   @relation("ProductReviewAuthor", fields: [userId], references: [id], onDelete: Cascade)
+
+  /// Звёзды 1…5 — шкала монеты (AX) вместе с её правилами: целые, полузвёзд нет.
+  stars Int
+  /// Текст необязателен: оценка без слов — тоже отзыв, и требовать сочинение значило бы
+  /// терять голоса молчаливых.
+  body  String? @db.Text
+  /// Фото покупателя: `[{ url }]`, до четырёх. Лежат в том же корне, что медиа паспорта
+  /// — новый корень это каталог, который надо воссоздавать при переносе машины.
+  photos Json?
+
+  /// Снимок подтверждения и ссылка на сам факт (для разбора; рвётся, а не каскадит).
+  proof       ReviewProof
+  purchasedAt DateTime?
+  saleId      String?
+  sale        Sale?         @relation("SaleReview", fields: [saleId], references: [id], onDelete: SetNull)
+  bookingId   String?
+  booking     ClassBooking? @relation("BookingReview", fields: [bookingId], references: [id], onDelete: SetNull)
+  passId      String?
+  pass        Pass?         @relation("PassReview", fields: [passId], references: [id], onDelete: SetNull)
+
+  /// Ответ продавца — один и колонками: магазин отвечает одним голосом (правило BQ),
+  /// и имя сотрудника наружу не идёт. Пока ответа нет, автор вправе править свой отзыв.
+  replyBody     String?   @db.Text
+  replyAt       DateTime?
+  replyByUserId String?
+  replyBy       User?     @relation("ProductReviewReplier", fields: [replyByUserId], references: [id], onDelete: SetNull)
+
+  /// Жалоба продавца. Отзыв она **не гасит** — зовёт сотрудника платформы (§ 2.6).
+  reportedAt     DateTime?
+  reportReason   String?
+  reportedById   String?
+  reportedBy     User?     @relation("ProductReviewReporter", fields: [reportedById], references: [id], onDelete: SetNull)
+
+  /// Скрытие модератором платформы: с причиной и автором, строка остаётся.
+  hiddenAt     DateTime?
+  hiddenReason String?
+  hiddenById   String?
+  hiddenBy     User?     @relation("ProductReviewHider", fields: [hiddenById], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, productId, companyId])
+  @@index([productId, createdAt])
+  @@index([companyId, createdAt])
+  @@index([userId, createdAt])
+}
+
+/// Публичный вопрос о позиции (слайс DM, ТЗ 23.1 «Вопросы и ответы — покупатели ↔ все
+/// участники паспорта, публичный блок карточки»).
+///
+/// Покупки не требует: вопрос задают **до** неё, и требование убило бы смысл. Вход
+/// обязателен — анонимная дверь это дверь без обратного адреса (правило BQ).
+model ProductQuestion {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  userId String
+  user   User   @relation("ProductQuestionAuthor", fields: [userId], references: [id], onDelete: Cascade)
+
+  body String @db.Text
+
+  hiddenAt     DateTime?
+  hiddenReason String?
+  hiddenById   String?
+  hiddenBy     User?     @relation("ProductQuestionHider", fields: [hiddenById], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+
+  answers ProductQuestionAnswer[]
+
+  @@index([productId, createdAt])
+  @@index([userId, createdAt])
+}
+
+/// Ответ участника паспорта на вопрос. Строками, а не колонкой: ТЗ говорит «ответы
+/// участников» — продавец и производитель отвечают каждый за себя.
+model ProductQuestionAnswer {
+  id         String          @id @default(cuid())
+  questionId String
+  question   ProductQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  /// От имени кого ответ. Человек-автор хранится для разбора, наружу не показывается.
+  companyId String
+  company   Company @relation("CompanyQuestionAnswers", fields: [companyId], references: [id], onDelete: Cascade)
+  userId    String?
+  user      User?   @relation("ProductAnswerAuthor", fields: [userId], references: [id], onDelete: SetNull)
+
+  body String @db.Text
+
+  hiddenAt     DateTime?
+  hiddenReason String?
+  hiddenById   String?
+  hiddenBy     User?     @relation("ProductAnswerHider", fields: [hiddenById], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+
+  @@index([questionId, createdAt])
+  @@index([companyId, createdAt])
 }

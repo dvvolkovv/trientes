@@ -15,6 +15,7 @@ const TELEGRAM_LINE: Record<AdminNotificationKind, string> = {
   ACCESS_REVIEW_DUE: "🔑 Staff access review due",
   PRODUCT_REPORTED: "📦 New report on a product passport",
   DOMAIN_CLAIM_ENGINEERING: "🔌 A project asks us to connect their API",
+  REVIEW_REPORTED: "⭐ A seller reports a customer review",
 };
 
 export type RaiseInput = {

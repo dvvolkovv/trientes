@@ -1026,7 +1026,8 @@
         "REVIEW_DUE": "定期审核到期",
         "ACCESS_REVIEW_DUE": "员工权限复审到期",
         "PRODUCT_REPORTED": "产品护照的新报告",
-        "DOMAIN_CLAIM_ENGINEERING": "有项目请求我们接入其 API"
+        "DOMAIN_CLAIM_ENGINEERING": "有项目请求我们接入其 API",
+        "REVIEW_REPORTED": "卖家举报了一条客户评价"
       }
     },
     "movedToQueues": {
@@ -1879,7 +1880,8 @@
       "crypto": "加密账本",
       "dossiers": "专家档案",
       "classes": "课程表",
-      "passes": "通行证"
+      "passes": "通行证",
+      "reviews": "评价与问题"
     },
     "tileUnit": {
       "points": "地图上{count}个",
@@ -1902,7 +1904,8 @@
       "crypto": "账本中的币",
       "dossiers": "向你开放: {count}",
       "classes": "即将开始",
-      "passes": "在用"
+      "passes": "在用",
+      "reviews": "评价"
     },
     "tileEmpty": "尚无内容",
     "tileBadge": {
@@ -3948,6 +3951,26 @@
         "visits": "{count} 次",
         "days": "自激活起 {count} 天"
       }
+    },
+    "productReview": {
+      "toSeller": {
+        "subject": "新评论：{product}",
+        "body": "一位买家将{product}评为{stars}/5。"
+      },
+      "toAuthor": {
+        "subject": "{company}回复了你的评论",
+        "body": "{company}回复了你对{product}的评论。"
+      }
+    },
+    "productQuestion": {
+      "toParticipant": {
+        "subject": "新问题：{product}",
+        "body": "一位买家询问了{product}。"
+      },
+      "toAsker": {
+        "subject": "{company}回答了你的问题",
+        "body": "{company}回答了你关于{product}的问题。"
+      }
     }
   },
   "captcha": {
@@ -4305,7 +4328,8 @@
         "listen": "收听",
         "usage": "如何使用",
         "manual": "手册",
-        "promo": "优惠"
+        "promo": "优惠",
+        "reviews": "评论"
       },
       "chapter": {
         "WHAT": "这是什么",
@@ -4326,6 +4350,103 @@
       "close": "关闭",
       "termsRead": "用设备朗读",
       "termsStop": "停止"
+    },
+    "reviews": {
+      "heading": "评论与问答",
+      "count": "已验证评价：{count}",
+      "none": "还没有评论——评论由在此处购买过的人撰写。",
+      "needPurchase": "评论由购买过此商品的人撰写。请从上方任一卖家购买，表单将出现在此处。",
+      "loginToReview": "登录以撰写评论或提问",
+      "formTitle": "你的评论",
+      "formEditTitle": "编辑你的评论",
+      "sellerLabel": "这是关于哪位卖家",
+      "sellerFixed": "从{company}购买",
+      "starsLabel": "你的评分",
+      "starAria": "满分5分中的{n}分",
+      "starsRequired": "请选择一到五星的评分.",
+      "bodyPlaceholder": "感觉如何？你也可以只打星.",
+      "addPhoto": "+ 照片",
+      "uploading": "正在上传…",
+      "removePhoto": "移除照片",
+      "send": "发布评价",
+      "saveEdit": "保存更改",
+      "deleteMine": "删除我的评价",
+      "saved": "已保存.",
+      "lockedByReply": "卖家已回复，因此文本已固定。你仍然可以删除你的评价.",
+      "replyOpen": "以{company}的身份回复",
+      "replySend": "发布回复",
+      "replySaved": "回复已发布.",
+      "replyBy": "来自{company}的回复",
+      "reportOpen": "举报此评价",
+      "reportHint": "请说明其中的问题。评价将继续可见——由管理员裁定.",
+      "reportSend": "发送给管理员",
+      "reportSent": "已发送给管理员.",
+      "reportedNotice": "你已举报此评价；管理员正在查看.",
+      "hideOpen": "隐藏（管理员）",
+      "hideSend": "隐藏评价",
+      "unhide": "再次显示",
+      "moderated": "完成.",
+      "hiddenNotice": "已被管理员隐藏",
+      "cancel": "取消",
+      "proof": {
+        "SALE": "已验证在{company}购买",
+        "BOOKING": "在{company}上过课",
+        "PASS": "在{company}的通行证"
+      },
+      "errors": {
+        "not_purchased": "仅购买过的用户可评价.",
+        "stars_invalid": "请选择一到五星的评分.",
+        "body_too_long": "文本过长.",
+        "too_many_photos": "最多四张照片.",
+        "already_replied": "卖家已回复——现在无法更改文本.",
+        "product_unavailable": "此护照未开放评价.",
+        "unauth": "请先登录.",
+        "reason_too_short": "请简要说明问题所在.",
+        "already_reported": "你已举报过此评价.",
+        "body_required": "请先写点内容.",
+        "bad_type": "仅支持 PNG、JPEG 或 WebP.",
+        "too_large": "文件过大.",
+        "upload": "照片未上传。",
+        "failed": "无法保存。请重试。"
+      },
+      "replyLabel": "您作为商家的回复",
+      "replyPlaceholder": "回复买家—这是公开的。",
+      "reportLabel": "这条评论有什么问题",
+      "reportPlaceholder": "说明哪里有问题—版主会阅读。",
+      "hideLabel": "你为什么要隐藏它",
+      "hidePlaceholder": "原因，作者可见。"
+    },
+    "questions": {
+      "heading": "问答",
+      "none": "还没有问题。",
+      "formTitle": "就此提问",
+      "placeholder": "你想了解什么？",
+      "send": "提问",
+      "sent": "已发送。此商品的卖家将看到你的问题。",
+      "loginToAsk": "登录后提问",
+      "answerOpen": "回答",
+      "answerSend": "发布回答",
+      "answerSaved": "已发布回答。",
+      "answerHidden": "已被版主隐藏",
+      "deleteMine": "删除我的问题",
+      "deleted": "已删除。",
+      "hideOpen": "隐藏（版主）",
+      "hideSend": "隐藏问题",
+      "hidden": "已隐藏。",
+      "hiddenNotice": "由版主隐藏",
+      "cancel": "取消",
+      "errors": {
+        "body_required": "请先写下你的问题。",
+        "body_too_long": "问题过长。",
+        "daily_limit": "你今天提了很多问题 — 明天再来吧。",
+        "already_answered": "已有人回答，因此将保留。",
+        "reason_too_short": "请简单说明哪里不对。",
+        "failed": "无法发送。请重试。"
+      },
+      "answerLabel": "您的回答",
+      "answerPlaceholder": "回答该问题—这是公开的。",
+      "hideLabel": "你为什么要隐藏它",
+      "hidePlaceholder": "隐藏的原因。"
     }
   },
   "cabinetProducts": {
@@ -5069,7 +5190,16 @@
       "CLASS_ATTENDANCE_MARKED": "已标记出勤",
       "PRODUCT_VOICED": "已为护照章节配音",
       "PRODUCT_AUDIO_SET": "已将自有录音附加到护照章节",
-      "PRODUCT_AUDIO_REMOVED": "已移除护照章节录音"
+      "PRODUCT_AUDIO_REMOVED": "已移除护照章节录音",
+      "REVIEW_REPLIED": "已回复客户评价",
+      "REVIEW_REPORTED": "已将评价举报给版主",
+      "QUESTION_ANSWERED": "已回答买家的问题",
+      "PASS_ISSUED": "已发放通行证",
+      "PASS_CODE_REISSUED": "已发送新的激活码",
+      "PASS_ACTIVATED": "持有人已激活通行证",
+      "PASS_VISIT_MARKED": "已记录通行证到访",
+      "PASS_VISIT_REVERTED": "已撤销通行证到访",
+      "PASS_CANCELLED": "已取消通行证"
     }
   },
   "cabinetTasks": {
@@ -7532,5 +7662,21 @@
         "reason_required": "请简要说明原因"
       }
     }
+  },
+  "cabinetReviews": {
+    "title": "评价与提问",
+    "subtitle": "买家对你所售商品的评价，以及他们提出的问题。",
+    "reviewsCount": "关于你的报价的评价：{count}",
+    "noReviews": "暂时没有评价。",
+    "unanswered": "等待回复 — 评价：{reviews}，问题：{questions}",
+    "reviewsHeading": "评价",
+    "reviewsEmpty": "还没有评价。这些由从你这里购买的买家撰写。",
+    "questionsHeading": "提问",
+    "questionsEmpty": "还没有关于你商品的提问。",
+    "needsReply": "需要回复",
+    "needsAnswer": "需要解答",
+    "reported": "已举报",
+    "hidden": "已隐藏",
+    "answerHint": "回答是公开的，因此需要在商品页面撰写——点按行以打开。"
   }
 }
