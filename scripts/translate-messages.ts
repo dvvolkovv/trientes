@@ -68,6 +68,7 @@ const GLOSSARY: Record<string, string> = {
     // (болезнь BQ). Акт и смета — тоже слова самого ТЗ.
     "on-site findings → дефектовка; quote (service estimate) → смета",
     "handover act → акт сдачи-приёмки; service order → заказ; call (hire a specialist) → вызов",
+    "listing (a private ad on the map) → объявление, never «листинг»; mini passport → мини-паспорт",
     // Слайс DJ: абонемент, его код и посещения. «Pass» нельзя переводить «пропуском» —
     // пропуск это бумажка на вход, а тут оплаченное право ходить; «visit» строго
     // «посещение», иначе на карточке и в письме окажутся два разных слова (болезнь BQ).

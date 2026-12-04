@@ -1027,7 +1027,8 @@
         "ACCESS_REVIEW_DUE": "Termín kontroly prístupov personálu",
         "PRODUCT_REPORTED": "Nové nahlásenie k produktovému pasu",
         "DOMAIN_CLAIM_ENGINEERING": "Projekt nás žiada o pripojenie ich API",
-        "REVIEW_REPORTED": "Predávajúci nahlásil recenziu zákazníka"
+        "REVIEW_REPORTED": "Predávajúci nahlásil recenziu zákazníka",
+        "MINI_REPORTED": "Nahlásenie súkromného zaradenia"
       }
     },
     "movedToQueues": {
@@ -2363,7 +2364,8 @@
         "orders": "Hovory, ponuky, akty a skóre",
         "dossier": "Diplomy a povolenia, ktoré sprístupníte zamestnávateľom",
         "classes": "Kurzy, ktoré ste si rezervovali, a vstupenky na ne",
-        "passes": "Preukazy, ktoré ste aktivovali"
+        "passes": "Preukazy, ktoré ste aktivovali",
+        "minis": "Predajte niečo svoje v okolí"
       }
     },
     "appearance": {
@@ -3971,6 +3973,10 @@
         "subject": "{company} odpovedala na vašu otázku",
         "body": "{company} odpovedala na vašu otázku o {product}."
       }
+    },
+    "miniExpired": {
+      "subject": "Vaše zaradenie „{title}“ vypršalo",
+      "body": "Vami zvolená doba uplynula, takže zaradenie sa už nezobrazuje na mape. Môžete ho obnoviť jedným ťuknutím"
     }
   },
   "captcha": {
@@ -4177,7 +4183,8 @@
         "service": "služba",
         "place": "miesto",
         "visit": "návšteva",
-        "license": "licencia"
+        "license": "licencia",
+        "portion": "porcia"
       },
       "returns": "Vrátenie tovaru",
       "returnDays": "{days} dní",
@@ -4826,7 +4833,8 @@
       "service": "služba",
       "place": "miesto",
       "visit": "návšteva",
-      "license": "licencia"
+      "license": "licencia",
+      "portion": "porcia"
     },
     "error": {
       "unauth": "Najprv sa prihláste.",
@@ -7678,5 +7686,231 @@
     "reported": "nahlásené",
     "hidden": "skryté",
     "answerHint": "Odpovede sú verejné, preto ich píšte na stránke položky — ťuknite na riadok a otvoríte ju."
+  },
+  "cabinetMini": {
+    "title": "Moje zaradenia",
+    "intro": "Predajte niečo vlastné susedom: domáce pečenie, zelenina zo záhrady, prebytočné veci. Nie je potrebná žiadna firma.",
+    "create": "Zverejniť zaradenie",
+    "createTitle": "Nové zaradenie",
+    "createIntro": "Tri kroky: odfoťte to, napíšte, čo to je, nastavte cenu a spôsob prevzatia.",
+    "liveCount": "Aktívne teraz: {live} z {max}",
+    "empty": "Zatiaľ žiadne zaradenia.",
+    "until": "Zobrazené do {date}",
+    "rules": "Platba a odovzdanie prebiehajú priamo s kupujúcim: platforma peniaze neberie ani ich nedrží. Ak predávate pravidelne, otvorte špecialistický profil alebo zaregistrujte firmu.",
+    "openPublic": "Otvoriť verejnú stránku",
+    "movedLink": "Presunuté do plného pasu — pozrite si katalóg produktov",
+    "suspendedReason": "Stiahnuté platformou: {reason}",
+    "next": "Ďalej",
+    "saveNext": "Uložiť a pokračovať",
+    "saveDraft": "Uložiť ako koncept",
+    "savedDraft": "Koncept uložený",
+    "publish": "Zverejniť",
+    "republish": "Uložiť a zverejniť znova",
+    "publishHint": "Zverejnené zaradenie je viditeľné pre susedov na mape po dobu, ktorú ste zvolili. Koncept vidíte iba vy.",
+    "state": {
+      "DRAFT": "Koncept — viditeľný len pre vás",
+      "LIVE": "Aktívne na mape",
+      "EXPIRED": "Platnosť vypršala",
+      "SOLD_OUT": "Všetko predané",
+      "SUSPENDED": "Stiahnuté platformou",
+      "MOVED": "Presunuté do plného pasu"
+    },
+    "step": {
+      "photos": "Odfotiť",
+      "words": "Povedať alebo napísať, čo to je",
+      "price": "Cena a prevzatie"
+    },
+    "field": {
+      "words": "Vlastnými slovami",
+      "wordsPlaceholder": "Domáce paradajky, bez chémie, asi 5 kg",
+      "title": "Názov",
+      "description": "Popis",
+      "category": "Kategória",
+      "unit": "Jednotka",
+      "price": "Cena",
+      "quantity": "Koľko je k dispozícii",
+      "negotiable": "Cena dohodou",
+      "handover": "Ako prevziať",
+      "zone": "Kde predávate",
+      "term": "Zobraziť počas"
+    },
+    "handover": {
+      "pickup": "Osobný odber",
+      "meet": "Stretnutie niekde",
+      "delivery": "Doručím osobne"
+    },
+    "term": {
+      "days": "{days} dní"
+    },
+    "homeFood": {
+      "notice": "Domáce jedlo a nápoje sú v každej krajine regulované inak: v niektorých ich predaj vyžaduje registráciu alebo je obmedzený. Nepoznáme vaše miestne pravidlá — overte si ich sami.",
+      "ack": "Prečítal(a) som si to a preberám zodpovednosť"
+    },
+    "assist": {
+      "ask": "Napíšte to za mňa",
+      "working": "Píšem...",
+      "hint": "Povedzte alebo napíšte pár viet - asistent ich premení na popis a navrhne kategóriu a jednotku. Všetko môžete potom upraviť: zaradenie je vaše, nie asistentovo.",
+      "priceHint": "Podobné zaradenia v okolí pýtajú okolo {price} {currency} (na základe {count}).",
+      "err": {
+        "not_configured": "Asistent je tu vypnutý - vyplňte polia sami.",
+        "empty": "Najprv povedzte alebo napíšte pár viet.",
+        "upstream": "Asistent neodpovedal. Vyplňte polia sami.",
+        "timeout": "Asistentu to trvalo príliš dlho. Vyplňte polia sami.",
+        "unreadable": "Asistent odpovedal niečo, čo sme nevedeli prečítať. Vyplňte polia sami.",
+        "daily_limit": "Dnešné požiadavky na asistenta ste už využili.",
+        "unauth": "Prihláste sa znova.",
+        "bad_body": "Niečo sa pokazilo - skúste znova."
+      }
+    },
+    "media": {
+      "addPhoto": "Pridať fotky",
+      "addVideo": "Pridať krátke video",
+      "replaceVideo": "Nahradiť video",
+      "removeVideo": "Odstrániť video",
+      "remove": "Odstrániť fotku {no}",
+      "videoAdded": "Video priložené.",
+      "full": "Maximum je {max} fotiek.",
+      "hint": "Až {max} fotiek a jedno krátke video. Prvú fotku uvidia susedia na mape.",
+      "err": {
+        "too_many": "Vybrali ste viac, než sa zmestí: je miesto pre {room}.",
+        "too_large": "Súbor je príliš veľký.",
+        "bad_type": "Len fotografie PNG, JPEG alebo WebP a video MP4.",
+        "no_file": "Nebol vybraný žiadny súbor.",
+        "bad_form": "Niečo sa pokazilo - skúste znova.",
+        "forbidden": "Toto zaradenie nie je vaše.",
+        "unauth": "Prihláste sa znova.",
+        "daily_limit": "Dnes ste nahrali veľa - skúste znova zajtra.",
+        "upstream": "Nahrávanie zlyhalo - skúste znova."
+      }
+    },
+    "actions": {
+      "title": "Čo urobiť s týmto zaradením",
+      "renewTitle": "Obnoviť na",
+      "renewDays": "{days} dní",
+      "markSold": "Označiť ako všetko vypredané",
+      "unmarkSold": "Vrátiť späť na mapu",
+      "moveHint": "Ak máte firmu, presuňte toto zaradenie do plného produktového pasu: fotky, názov, popis a cena sa prenesú.",
+      "moveTo": "Presunúť do {company}",
+      "delete": "Vymazať zaradenie",
+      "deleteConfirm": "Ťuknite znova na vymazanie",
+      "err": {
+        "unauth": "Prihláste sa znova.",
+        "not_found": "Zaradenie sa nenašlo.",
+        "forbidden": "Nedá sa to urobiť s týmto zaradením.",
+        "already_moved": "Zaradenie už bolo presunuté do produktového pasu.",
+        "company_invalid": "Táto spoločnosť nemôže prijať toto zaradenie.",
+        "live_limit": "Už máte maximálny počet aktívnych zaradení.",
+        "upstream": "Nedalo sa uložiť - skúste znova."
+      }
+    },
+    "zone": {
+      "searchPlaceholder": "Ulica, štvrť alebo mesto",
+      "search": "Nájsť na mape",
+      "here": "Použiť moju polohu",
+      "statusSearching": "Vyhľadávanie...",
+      "statusPinned": "Špendlík umiestnený.",
+      "statusNone": "Pod týmto názvom sa nič nenašlo.",
+      "statusEmpty": "Zatiaľ žiadny špendlík: ťuknite na mapu alebo vyhľadajte miesto.",
+      "noMap": "Tento prehliadač nedokáže zobraziť mapu; vyhľadajte miesto podľa názvu.",
+      "radius": "Polomer",
+      "radiusValue": "{km} km",
+      "label": "Ako nazvať toto miesto",
+      "labelPlaceholder": "Štvrť Žižkov, pri tržnici",
+      "hint": "Mapa zobrazuje oblasť, kde predávate, nie váš domov: domácu adresu vôbec nevyžadujeme. Kupujúcemu napíšte presné miesto stretnutia v chate."
+    },
+    "err": {
+      "unauth": "Prosím, prihláste sa znova.",
+      "not_found": "Zaradenie nebolo nájdené.",
+      "forbidden": "Toto nie je možné s týmto zaradením.",
+      "already_moved": "Zaradenie už bolo presunuté do pasu.",
+      "daily_limit": "Dnes ste už pridali dosť zaradení - skúste znova zajtra.",
+      "moderation_flagged": "Automatická kontrola zamietla tento text alebo fotku. Zmeňte zaradenie alebo nám napíšte.",
+      "title_required": "Zadajte názov zaradenia.",
+      "title_too_long": "Názov je príliš dlhý.",
+      "description_too_long": "Popis je príliš dlhý.",
+      "category_invalid": "Vyberte kategóriu.",
+      "unit_invalid": "Vyberte jednotku.",
+      "quantity_invalid": "Zadajte dostupné množstvo ako číslo.",
+      "price_invalid": "Zadajte cenu ako číslo, napríklad 12.50.",
+      "currency_invalid": "Vyberte menu, ktorú podporujeme.",
+      "zone_invalid": "Umiestnite špendlík tam, kde predávate.",
+      "zone_required": "Umiestnite špendlík tam, kde predávate.",
+      "zone_label_too_long": "Názov miesta je príliš dlhý.",
+      "radius_invalid": "Vyberte polomer medzi 1 a 25 km.",
+      "term_invalid": "Vyberte, ako dlho sa má zaradenie zobrazovať.",
+      "photos_too_many": "Je príliš veľa fotiek.",
+      "photo_required": "Pridajte aspoň jednu fotku.",
+      "handover_required": "Zvoľte aspoň jeden spôsob prevzatia.",
+      "price_required": "Nastavte cenu alebo ju označte ako dohodou.",
+      "home_food_ack": "Potvrďte, že ste si prečítali poznámku o miestnych pravidlách.",
+      "live_limit": "Už máte maximálny počet aktívnych zaradení. Najprv jedno obnovte alebo zatvorte.",
+      "media_not_ours": "Tento súbor nie je náš - nahrajte fotku znova.",
+      "text_has_link": "Odstráňte odkaz z textu: zaradenia neobsahujú odkazy.",
+      "bad_chars": "Text obsahuje znaky, ktoré nemôžeme prijať.",
+      "company_invalid": "Táto spoločnosť nemôže prijať toto zaradenie."
+    }
+  },
+  "mini": {
+    "kicker": "Súkromné zaradenie",
+    "negotiable": "Cena dohodou",
+    "quantity": "{qty} {unit} k dispozícii",
+    "payHint": "Platba a odovzdanie prebiehajú priamo s predávajúcim: platforma peniaze neinkasuje ani nedrží.",
+    "about": "O tomto",
+    "where": "Kde si to vyzdvihnúť",
+    "zone": "V okruhu asi {km} km odtiaľto",
+    "zoneWithLabel": "Asi {km} km okolo {label}",
+    "zoneHint": "Mapa zobrazuje oblasť predávajúceho, nie presnú adresu: o miesto stretnutia požiadajte v chate.",
+    "openMap": "Zobraziť na mape",
+    "seller": "Predávajúci",
+    "noRating": "Súkromní predávajúci tu zatiaľ nemajú hodnotenie: predaje neprebiehajú cez platformu, takže nemáme čo započítať.",
+    "edit": "Upraviť zaradenie",
+    "write": {
+      "signIn": "Prihláste sa na písanie",
+      "open": "Napísať predávajúcemu",
+      "openThread": "Otvoriť konverzáciu",
+      "placeholder": "Dobrý deň! Je to ešte k dispozícii?",
+      "send": "Odoslať",
+      "cancel": "Zrušiť",
+      "hint": "Konverzácia sa otvorí vo vašom profile; predávajúci odpovie tam.",
+      "err": {
+        "unauth": "Prihláste sa znova, prosím.",
+        "not_found": "Toto zaradenie už nie je k dispozícii.",
+        "blocked": "Predávajúci túto konverzáciu uzavrel.",
+        "profile_off": "Toto zaradenie už nie je k dispozícii.",
+        "self_thread": "Toto je vaše vlastné zaradenie.",
+        "body_required": "Napíšte pár slov.",
+        "body_too_long": "Správa je príliš dlhá.",
+        "daily_limit": "Dnes ste poslali veľa správ - skúste to znova zajtra.",
+        "unanswered_limit": "Pred ďalším písaním počkajte na odpoveď.",
+        "reason_required": "Stručne uveďte dôvod.",
+        "not_specialist": "Toto sa tu nedá urobiť."
+      }
+    },
+    "report": {
+      "title": "Je s týmto zaradením niečo zle?",
+      "open": "Nahlásiť problém",
+      "placeholder": "Stručne napíšte, čo je zle",
+      "send": "Odoslať hlásenie",
+      "cancel": "Zrušiť",
+      "sent": "Ďakujeme – naši moderátori sa na to pozrú.",
+      "staffTitle": "Moderátor platformy",
+      "staffPlaceholder": "Prečo sa zaradenie odstraňuje",
+      "suspend": "Odstrániť zaradenie",
+      "restore": "Obnoviť zaradenie",
+      "err": {
+        "unauth": "Na nahlásenie sa prihláste.",
+        "not_found": "Toto zaradenie už nie je k dispozícii.",
+        "reason_required": "Stručne uveďte, čo je zle.",
+        "forbidden": "Toto tu nie je možné vykonať.",
+        "upstream": "Nepodarilo sa odoslať – skúste znova."
+      },
+      "staffErr": {
+        "unauth": "Prihláste sa prosím znova.",
+        "not_found": "Zaradenie sa nenašlo.",
+        "reason_required": "Stručne uveďte, prečo sa zaradenie odstraňuje.",
+        "forbidden": "Nemáte oprávnenie moderovať zaradenia.",
+        "upstream": "Nepodarilo sa uložiť - skúste znova."
+      }
+    }
   }
 }

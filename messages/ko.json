@@ -1027,7 +1027,8 @@
         "ACCESS_REVIEW_DUE": "직원 접근 권한 검토 기한",
         "PRODUCT_REPORTED": "제품 패스포트에 대한 새 신고",
         "DOMAIN_CLAIM_ENGINEERING": "프로젝트가 API 연결을 요청",
-        "REVIEW_REPORTED": "판매자가 고객 리뷰를 신고함"
+        "REVIEW_REPORTED": "판매자가 고객 리뷰를 신고함",
+        "MINI_REPORTED": "개인 등록에 대한 신고"
       }
     },
     "movedToQueues": {
@@ -2363,7 +2364,8 @@
         "orders": "콜, 견적, 문서 및 점수",
         "dossier": "고용주에게 공개하는 학위증 및 허가증",
         "classes": "예약한 수업과 해당 티켓",
-        "passes": "활성화한 패스"
+        "passes": "활성화한 패스",
+        "minis": "내 물건을 가까운 곳에서 판매하세요"
       }
     },
     "appearance": {
@@ -3971,6 +3973,10 @@
         "subject": "{company}가 회원님의 질문에 답변함",
         "body": "{company}가 회원님의 {product} 관련 질문에 답변했습니다."
       }
+    },
+    "miniExpired": {
+      "subject": "귀하의 등록 “{title}”이(가) 만료되었습니다",
+      "body": "선택하신 기간이 만료되어 해당 등록이 지도에 더 이상 표시되지 않습니다. 탭 한 번으로 갱신할 수 있습니다."
     }
   },
   "captcha": {
@@ -4177,7 +4183,8 @@
         "service": "서비스",
         "place": "좌석",
         "visit": "회 방문",
-        "license": "라이선스"
+        "license": "라이선스",
+        "portion": "1인분"
       },
       "returns": "반품",
       "returnDays": "{days}일",
@@ -4826,7 +4833,8 @@
       "service": "서비스",
       "place": "장소",
       "visit": "방문",
-      "license": "라이선스"
+      "license": "라이선스",
+      "portion": "인분"
     },
     "error": {
       "unauth": "먼저 로그인하세요.",
@@ -7678,5 +7686,231 @@
     "reported": "신고됨",
     "hidden": "숨김",
     "answerHint": "답변은 공개되므로 상품 페이지에서 작성합니다 — 항목을 탭하여 열어주세요."
+  },
+  "cabinetMini": {
+    "title": "내 게시물",
+    "intro": "이웃에게 직접 물건을 팔아보세요: 홈베이킹, 텃밭 채소, 남는 물건. 회사는 필요 없습니다.",
+    "create": "상품 등록",
+    "createTitle": "새 등록글",
+    "createIntro": "세 단계: 사진을 찍고, 무엇인지 말하고, 가격과 수령 방법을 정하세요.",
+    "liveCount": "현재 공개: {live}/{max}",
+    "empty": "아직 등록글이 없습니다.",
+    "until": "{date}까지 표시",
+    "rules": "결제와 전달은 구매자와 직접 진행합니다: 플랫폼은 돈을 받거나 보관하지 않습니다. 정기적으로 판매한다면 전문가 프로필을 열거나 회사를 등록하세요.",
+    "openPublic": "공개 페이지 열기",
+    "movedLink": "전체 패스포트로 이동됨 — 상품 카탈로그에서 보기",
+    "suspendedReason": "플랫폼에서 내림: {reason}",
+    "next": "다음",
+    "saveNext": "저장하고 계속",
+    "saveDraft": "초안으로 저장",
+    "savedDraft": "초안이 저장됨",
+    "publish": "게시",
+    "republish": "저장하고 다시 게시",
+    "publishHint": "게시된 등록글은 선택한 기간 동안 지도에서 이웃에게 보입니다. 초안은 본인에게만 보입니다.",
+    "state": {
+      "DRAFT": "초안 — 본인에게만 보입니다",
+      "LIVE": "지도에 공개 중",
+      "EXPIRED": "기간이 만료됨",
+      "SOLD_OUT": "모두 판매됨",
+      "SUSPENDED": "플랫폼에서 내림",
+      "MOVED": "전체 패스포트로 이동됨"
+    },
+    "step": {
+      "photos": "사진 찍기",
+      "words": "무엇인지 말하거나 작성하기",
+      "price": "가격 및 수령"
+    },
+    "field": {
+      "words": "자신의 말로",
+      "wordsPlaceholder": "직접 재배한 토마토, 무농약, 약 5kg",
+      "title": "이름",
+      "description": "설명",
+      "category": "카테고리",
+      "unit": "단위",
+      "price": "가격",
+      "quantity": "보유 수량",
+      "negotiable": "가격 협의 가능",
+      "handover": "수령 방법",
+      "zone": "판매 지역",
+      "term": "노출 기간"
+    },
+    "handover": {
+      "pickup": "직접 수령",
+      "meet": "만나서 거래",
+      "delivery": "직접 배송"
+    },
+    "term": {
+      "days": "{days}일"
+    },
+    "homeFood": {
+      "notice": "집에서 만든 음식과 음료는 나라별로 규제가 다릅니다: 어떤 곳에서는 판매에 등록이 필요하거나 제한됩니다. 저희는 회원님의 지역 규정을 알지 못합니다 — 직접 확인하세요.",
+      "ack": "읽었으며 책임을 지겠습니다"
+    },
+    "assist": {
+      "ask": "대신 작성",
+      "working": "작성 중...",
+      "hint": "몇 마디 말하거나 입력하세요 - 보조 기능이 이를 설명으로 바꾸고 카테고리와 단위를 제안합니다. 이후에는 모두 수정할 수 있습니다: 게시물은 보조 기능의 것이 아니라 회원님의 것입니다.",
+      "priceHint": "주변의 유사한 게시물은 약 {price} {currency}를 제시합니다 ({count} 기준).",
+      "err": {
+        "not_configured": "여기서는 보조 기능이 꺼져 있습니다 - 직접 입력하세요.",
+        "empty": "먼저 몇 마디 말하거나 입력하세요.",
+        "upstream": "보조 기능이 응답하지 않았습니다. 직접 입력하세요.",
+        "timeout": "보조 기능이 너무 오래 걸렸습니다. 직접 입력하세요.",
+        "unreadable": "보조 기능이 읽을 수 없는 답변을 보냈습니다. 직접 입력하세요.",
+        "daily_limit": "오늘의 보조 기능 요청 한도를 모두 사용했습니다.",
+        "unauth": "다시 로그인하세요.",
+        "bad_body": "문제가 발생했습니다 - 다시 시도하세요."
+      }
+    },
+    "media": {
+      "addPhoto": "사진 추가",
+      "addVideo": "짧은 동영상 추가",
+      "replaceVideo": "동영상 교체",
+      "removeVideo": "동영상 제거",
+      "remove": "사진 {no} 제거",
+      "videoAdded": "동영상을 첨부했습니다.",
+      "full": "최대 {max}장의 사진.",
+      "hint": "최대 {max}장의 사진과 짧은 동영상 1개까지. 첫 번째 사진이 지도에서 이웃에게 보이는 이미지입니다.",
+      "err": {
+        "too_many": "선택한 개수가 초과되었습니다: {room}개까지 가능합니다.",
+        "too_large": "파일이 너무 큽니다.",
+        "bad_type": "PNG, JPEG 또는 WebP 사진과 MP4 동영상만 가능합니다.",
+        "no_file": "선택된 파일이 없습니다.",
+        "bad_form": "문제가 발생했습니다 - 다시 시도하세요.",
+        "forbidden": "이 게시물은 본인 소유가 아닙니다.",
+        "unauth": "다시 로그인하세요.",
+        "daily_limit": "오늘 업로드를 많이 하셨습니다 - 내일 다시 시도하세요.",
+        "upstream": "업로드에 실패했습니다 - 다시 시도하세요."
+      }
+    },
+    "actions": {
+      "title": "이 등록으로 무엇을 하시겠습니까",
+      "renewTitle": "연장",
+      "renewDays": "{days}일",
+      "markSold": "모두 판매됨으로 표시",
+      "unmarkSold": "지도에 다시 올리기",
+      "moveHint": "회사 계정이 있다면, 이 등록을 전체 제품 패스포트로 이동하세요: 사진, 이름, 설명, 가격이 함께 옮겨집니다.",
+      "moveTo": "{company}로 이동",
+      "delete": "등록 삭제",
+      "deleteConfirm": "삭제하려면 한 번 더 탭하세요",
+      "err": {
+        "unauth": "다시 로그인하세요.",
+        "not_found": "등록을 찾을 수 없습니다.",
+        "forbidden": "이 등록으로는 그렇게 할 수 없습니다.",
+        "already_moved": "이 등록은 이미 패스포트로 이동되었습니다.",
+        "company_invalid": "해당 회사는 이 등록을 가져올 수 없습니다.",
+        "live_limit": "이미 활성 등록이 최대입니다.",
+        "upstream": "저장할 수 없습니다 - 다시 시도하세요."
+      }
+    },
+    "zone": {
+      "searchPlaceholder": "거리, 지구 또는 도시",
+      "search": "지도에서 찾기",
+      "here": "내 위치 사용",
+      "statusSearching": "검색 중...",
+      "statusPinned": "핀을 놓았습니다.",
+      "statusNone": "해당 이름으로는 아무것도 찾지 못했습니다.",
+      "statusEmpty": "아직 핀이 없습니다: 지도를 탭하거나 장소를 검색하세요.",
+      "noMap": "이 브라우저는 지도를 표시할 수 없습니다; 장소를 이름으로 검색하세요.",
+      "radius": "반경",
+      "radiusValue": "{km} km",
+      "label": "이곳을 무엇이라 부를까요",
+      "labelPlaceholder": "지슈코프 지구, 시장 근처",
+      "hint": "지도에는 집이 아니라 판매하시는 지역이 표시됩니다: 저희는 집 주소를 전혀 요청하지 않습니다. 정확한 만남 위치는 채팅에서 구매자에게 알려주세요."
+    },
+    "err": {
+      "unauth": "다시 로그인하세요.",
+      "not_found": "등록을 찾을 수 없습니다.",
+      "forbidden": "이 등록으로는 그렇게 할 수 없습니다.",
+      "already_moved": "이 등록은 이미 패스포트로 이동되었습니다.",
+      "daily_limit": "오늘은 충분한 등록을 올리셨습니다 - 내일 다시 시도하세요.",
+      "moderation_flagged": "자동 검사가 이 텍스트나 사진을 거부했습니다. 등록을 수정하시거나 저희에게 문의하세요.",
+      "title_required": "등록에 이름을 지정하세요.",
+      "title_too_long": "이름이 너무 깁니다.",
+      "description_too_long": "설명이 너무 깁니다.",
+      "category_invalid": "카테고리를 선택하세요.",
+      "unit_invalid": "단위를 선택하세요.",
+      "quantity_invalid": "사용 가능한 수량을 숫자로 입력하세요.",
+      "price_invalid": "가격을 숫자로 입력하세요(예: 12.50).",
+      "currency_invalid": "지원하는 통화를 선택하세요.",
+      "zone_invalid": "판매할 위치에 핀을 놓으세요.",
+      "zone_required": "판매할 위치에 핀을 놓으세요.",
+      "zone_label_too_long": "장소 이름이 너무 깁니다.",
+      "radius_invalid": "반경을 1~25km 사이로 선택하세요.",
+      "term_invalid": "게시글을 표시할 기간을 선택하세요.",
+      "photos_too_many": "사진이 너무 많습니다.",
+      "photo_required": "사진을 최소 한 장 추가하세요.",
+      "handover_required": "수령 방법을 최소 한 가지 선택하세요.",
+      "price_required": "가격을 입력하거나 협의 가능으로 표시하세요.",
+      "home_food_ack": "지역 규정에 대한 안내를 읽었음을 확인하세요.",
+      "live_limit": "현재 활성 게시글이 최대치입니다. 먼저 하나를 갱신하거나 종료하세요.",
+      "media_not_ours": "해당 파일은 당사 파일이 아닙니다 - 사진을 다시 업로드하세요.",
+      "text_has_link": "본문에서 링크를 제거하세요: 게시글에는 링크를 포함할 수 없습니다.",
+      "bad_chars": "텍스트에 허용되지 않는 문자가 포함되어 있습니다.",
+      "company_invalid": "해당 회사는 이 게시글을 처리할 수 없습니다."
+    }
+  },
+  "mini": {
+    "kicker": "개인 게시글",
+    "negotiable": "가격 협의 가능",
+    "quantity": "재고 {qty} {unit}",
+    "payHint": "결제와 수령은 판매자와 직접 진행됩니다: 플랫폼은 돈을 받거나 보관하지 않습니다.",
+    "about": "상세 정보",
+    "where": "수령 위치",
+    "zone": "여기서 약 {km}km 이내",
+    "zoneWithLabel": "{label}을(를) 중심으로 약 {km}km",
+    "zoneHint": "지도에는 정확한 주소가 아니라 판매자의 대략적인 범위가 표시됩니다: 만남 위치는 채팅으로 문의하세요.",
+    "openMap": "지도에서 보기",
+    "seller": "판매자",
+    "noRating": "개인 판매자는 여기에서 아직 평점이 없습니다: 거래가 플랫폼을 거치지 않아 저희가 집계할 수 있는 항목이 없습니다.",
+    "edit": "게시글 수정",
+    "write": {
+      "signIn": "작성하려면 로그인",
+      "open": "판매자에게 메시지",
+      "openThread": "대화 열기",
+      "placeholder": "안녕하세요! 아직 구매 가능할까요?",
+      "send": "보내기",
+      "cancel": "취소",
+      "hint": "대화는 내 캐비닛에서 열립니다; 판매자가 그곳에서 답변합니다.",
+      "err": {
+        "unauth": "다시 로그인하세요.",
+        "not_found": "이 게시글은 더 이상 이용할 수 없습니다.",
+        "blocked": "판매자가 이 대화를 종료했습니다.",
+        "profile_off": "이 게시글은 더 이상 이용할 수 없습니다.",
+        "self_thread": "이것은 본인의 게시글입니다.",
+        "body_required": "몇 마디 적어 주세요.",
+        "body_too_long": "메시지가 너무 깁니다.",
+        "daily_limit": "오늘 메시지를 많이 보냈습니다 - 내일 다시 시도하세요.",
+        "unanswered_limit": "다시 쓰기 전에 답장을 기다려 주세요.",
+        "reason_required": "간단히 이유를 적어 주세요.",
+        "not_specialist": "여기에서는 그렇게 할 수 없습니다."
+      }
+    },
+    "report": {
+      "title": "이 게시글에 문제가 있나요?",
+      "open": "문제 신고",
+      "placeholder": "무엇이 문제인지 간단히 적어 주세요",
+      "send": "신고 보내기",
+      "cancel": "취소",
+      "sent": "감사합니다 - 모더레이터가 검토하겠습니다.",
+      "staffTitle": "플랫폼 모더레이터",
+      "staffPlaceholder": "게시글을 내리는 이유",
+      "suspend": "게시글 내리기",
+      "restore": "게시글 복구",
+      "err": {
+        "unauth": "신고하려면 로그인해 주세요.",
+        "not_found": "이 게시글은 더 이상 이용할 수 없습니다.",
+        "reason_required": "무엇이 문제인지 간단히 적어 주세요.",
+        "forbidden": "여기에서는 그렇게 할 수 없습니다.",
+        "upstream": "보내지 못했습니다 - 다시 시도하세요."
+      },
+      "staffErr": {
+        "unauth": "다시 로그인하세요.",
+        "not_found": "해당 리스팅을 찾을 수 없습니다.",
+        "reason_required": "리스팅을 내리는 이유를 간단히 적어 주세요.",
+        "forbidden": "리스팅을 관리할 권한이 없습니다.",
+        "upstream": "저장할 수 없습니다 - 다시 시도하세요."
+      }
+    }
   }
 }

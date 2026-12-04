@@ -127,6 +127,8 @@ model User {
   companyDeletionApprovals CompanyDeletionApproval[] @relation("CompanyDeletionVoter")
 
   /// Профиль специалиста и его переписка (слайс DB).
+  miniPassports           MiniPassport[]           @relation("MiniPassportAuthor")
+  minisSuspended          MiniPassport[]           @relation("MiniPassportSuspender")
   specialistProfile       SpecialistProfile?       @relation("SpecialistProfileUser")
   specialistThreads       SpecialistThread[]       @relation("SpecialistThreadPro")
   specialistRequests      SpecialistThread[]       @relation("SpecialistThreadCustomer")
@@ -2149,6 +2151,9 @@ enum AdminNotificationKind {
   /// модератор: жалуется заинтересованная сторона, и скрытие по её слову было бы
   /// цензурой отзывов (разбор спеки, § 2.6).
   REVIEW_REPORTED
+  /// Жалоба на мини-паспорт частного лица (слайс DN). Своей таблицы жалоб нет, пока
+  /// их не было ни одной (правило AT); снимает объявление модератор очереди `products`.
+  MINI_REPORTED
 }
 
 /// Объекты, права на которые доказываются письмом с домена (слайс CI).
@@ -4781,4 +4786,87 @@ model ProductQuestionAnswer {
 
   @@index([questionId, createdAt])
   @@index([companyId, createdAt])
+}
+
+/// Мини-паспорт частного лица (ТЗ WPP раздел 20), слайс DN.
+///
+/// Своя таблица, а не `Product` с флагом: тот — карточка мира с чужими продавцами,
+/// заявкой производителя, слиянием дублей и публикацией в облако (DH), а это объявление
+/// одного человека на две недели в своей зоне. ТЗ само делит их таблицей 20.2.
+///
+/// Статусного enum нет: состояние считает чистая `miniState` из штампов (прецеденты
+/// `offerVisible` BC и `EXPIRED` абонемента DJ). Истёкший срок гасит объявление сам —
+/// проверкой в запросе, а не прогоном (правило AS о праве с истёкшим сроком).
+model MiniPassport {
+  id           String @id @default(cuid())
+  authorUserId String
+  author       User   @relation("MiniPassportAuthor", fields: [authorUserId], references: [id], onDelete: Cascade)
+
+  title       String
+  description String? @db.Text
+
+  /// Категория из `PRODUCT_CATEGORIES` и единица из подмножества `OFFER_UNITS`:
+  /// второго реестра под те же вещи не заводим (болезнь списка локалей, уборка AU).
+  categoryKey String
+  unit        String
+
+  quantity Decimal? @db.Decimal(12, 3)
+
+  /// Цена фиксированная либо договорная (ТЗ 20.1). Договорная — это отсутствие цены,
+  /// а не ноль: ноль читался бы как «отдаю бесплатно».
+  price       Decimal? @db.Decimal(12, 2)
+  currency    String   @default("EUR")
+  negotiable  Boolean  @default(false)
+
+  /// Способ получения ключами реестра: самовывоз, встреча, доставка самим продавцом.
+  handover String[]
+
+  /// Зона жизни, а не адрес (ТЗ 20.3): центр, радиус и свободная подпись места.
+  /// Точного адреса не спрашиваем вовсе — место встречи продавец называет в разговоре.
+  zoneLat   Float?
+  zoneLon   Float?
+  zoneLabel String?
+  radiusKm  Int     @default(5)
+
+  /// Фото ссылками (до пяти) и одно видео. Корень — тот же, что у медиа паспорта:
+  /// новый корень это каталог, который надо воссоздавать при переносе машины (DM).
+  photos   Json?
+  videoUrl String?
+
+  /// Выбранный срок жизни в днях (7 / 14 / 30) и его конец. Продление считает срок
+  /// от сегодня, а не прибавляет к прошедшему.
+  termDays    Int       @default(14)
+  publishedAt DateTime?
+  expiresAt   DateTime?
+
+  /// Весть «срок вышел, продлить?» пишется один раз (правило AO об одном поводе).
+  expiryNotifiedAt DateTime?
+
+  soldOutAt DateTime?
+
+  /// Исход ИИ-модерации: `clean` | `unchecked` | `flagged`. Молчание службы дверь не
+  /// запирает (правило AR), но зовёт модератора.
+  moderation     String?
+  moderationNote String?
+
+  /// Домашняя еда: отметка «ознакомлен с местными правилами» (ТЗ 20.3). Страновых
+  /// профилей у нас нет, и текст предупреждения общий — так и сказано на экране.
+  homeFoodAck Boolean @default(false)
+
+  /// Надзор платформы: снимает модератор очереди `products` по жалобе (приём DM).
+  suspendedAt   DateTime?
+  suspendReason String?
+  suspendedById String?
+  suspendedBy   User?     @relation("MiniPassportSuspender", fields: [suspendedById], references: [id], onDelete: SetNull)
+
+  /// Перенос в полный паспорт — один шаг и только вперёд (ТЗ 20.4).
+  movedToProductId String?
+  movedAt          DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([authorUserId, createdAt])
+  @@index([publishedAt, expiresAt])
+  @@index([categoryKey, publishedAt])
 }

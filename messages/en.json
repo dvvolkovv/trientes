@@ -1027,7 +1027,8 @@
         "ACCESS_REVIEW_DUE": "Staff access review due",
         "PRODUCT_REPORTED": "New report on a product passport",
         "DOMAIN_CLAIM_ENGINEERING": "A project asks us to connect their API",
-        "REVIEW_REPORTED": "A seller reports a customer review"
+        "REVIEW_REPORTED": "A seller reports a customer review",
+        "MINI_REPORTED": "Report on a private listing"
       }
     },
     "movedToQueues": {
@@ -2363,7 +2364,8 @@
         "orders": "Calls, quotes, acts and scores",
         "dossier": "Diplomas and permits you open to employers",
         "classes": "Classes you booked and the tickets for them",
-        "passes": "Passes you activated"
+        "passes": "Passes you activated",
+        "minis": "Sell something of your own nearby"
       }
     },
     "appearance": {
@@ -3971,6 +3973,10 @@
         "subject": "{company} answered your question",
         "body": "{company} answered your question about {product}."
       }
+    },
+    "miniExpired": {
+      "subject": "Your listing “{title}” has expired",
+      "body": "The term you chose has run out, so the listing is no longer shown on the map. You can renew it in one tap."
     }
   },
   "captcha": {
@@ -4177,7 +4183,8 @@
         "service": "service",
         "place": "place",
         "visit": "visit",
-        "license": "license"
+        "license": "license",
+        "portion": "portion"
       },
       "returns": "Returns",
       "returnDays": "{days} days",
@@ -4826,7 +4833,8 @@
       "service": "service",
       "place": "place",
       "visit": "visit",
-      "license": "license"
+      "license": "license",
+      "portion": "portion"
     },
     "error": {
       "unauth": "Sign in first.",
@@ -7678,5 +7686,231 @@
     "reported": "reported",
     "hidden": "hidden",
     "answerHint": "Answers are public, so you write them on the item page — tap a row to open it."
+  },
+  "cabinetMini": {
+    "title": "My listings",
+    "intro": "Sell something of your own to neighbours: home baking, vegetables from the garden, spare things. No company needed.",
+    "create": "Post a listing",
+    "createTitle": "New listing",
+    "createIntro": "Three steps: photograph it, say what it is, set the price and how to collect.",
+    "liveCount": "Live now: {live} of {max}",
+    "empty": "No listings yet.",
+    "until": "Shown until {date}",
+    "rules": "Payment and handover happen directly with the buyer: the platform does not take the money and does not hold it. If you sell regularly, open a specialist profile or register a company.",
+    "openPublic": "Open the public page",
+    "movedLink": "Moved into a full passport — see the product catalogue",
+    "suspendedReason": "Taken down by the platform: {reason}",
+    "next": "Next",
+    "saveNext": "Save and continue",
+    "saveDraft": "Save as draft",
+    "savedDraft": "Draft saved",
+    "publish": "Publish",
+    "republish": "Save and publish again",
+    "publishHint": "A published listing is visible to neighbours on the map for the term you chose. A draft is visible only to you.",
+    "state": {
+      "DRAFT": "Draft — only you can see it",
+      "LIVE": "Live on the map",
+      "EXPIRED": "Term has run out",
+      "SOLD_OUT": "All sold",
+      "SUSPENDED": "Taken down by the platform",
+      "MOVED": "Moved into a full passport"
+    },
+    "step": {
+      "photos": "Photograph it",
+      "words": "Say or write what it is",
+      "price": "Price and collection"
+    },
+    "field": {
+      "words": "Your own words",
+      "wordsPlaceholder": "Home-grown tomatoes, no chemicals, about 5 kg",
+      "title": "Name",
+      "description": "Description",
+      "category": "Category",
+      "unit": "Unit",
+      "price": "Price",
+      "quantity": "How much is available",
+      "negotiable": "Price is negotiable",
+      "handover": "How to collect",
+      "zone": "Where you sell",
+      "term": "Show for"
+    },
+    "handover": {
+      "pickup": "Pick-up",
+      "meet": "Meet somewhere",
+      "delivery": "I deliver myself"
+    },
+    "term": {
+      "days": "{days} days"
+    },
+    "homeFood": {
+      "notice": "Home-made food and drink is regulated differently in every country: in some, selling it requires registration or is limited. We do not know your local rules — check them yourself.",
+      "ack": "I have read this and take responsibility"
+    },
+    "assist": {
+      "ask": "Write it for me",
+      "working": "Writing...",
+      "hint": "Say or type a couple of phrases - the assistant turns them into a description and suggests a category and a unit. You can edit everything afterwards: the listing is yours, not the assistant's.",
+      "priceHint": "Nearby, similar listings ask around {price} {currency} (based on {count}).",
+      "err": {
+        "not_configured": "The assistant is switched off here - fill the fields in yourself.",
+        "empty": "Say or type a couple of phrases first.",
+        "upstream": "The assistant did not answer. Fill the fields in yourself.",
+        "timeout": "The assistant took too long. Fill the fields in yourself.",
+        "unreadable": "The assistant answered something we could not read. Fill the fields in yourself.",
+        "daily_limit": "You have used today's assistant requests.",
+        "unauth": "Please sign in again.",
+        "bad_body": "Something went wrong - try again."
+      }
+    },
+    "media": {
+      "addPhoto": "Add photos",
+      "addVideo": "Add a short video",
+      "replaceVideo": "Replace the video",
+      "removeVideo": "Remove the video",
+      "remove": "Remove photo {no}",
+      "videoAdded": "Video attached.",
+      "full": "The maximum is {max} photos.",
+      "hint": "Up to {max} photos and one short video. The first photo is what neighbours see on the map.",
+      "err": {
+        "too_many": "You picked more than fits: there is room for {room}.",
+        "too_large": "The file is too large.",
+        "bad_type": "Only PNG, JPEG or WebP photos and MP4 video.",
+        "no_file": "No file was chosen.",
+        "bad_form": "Something went wrong - try again.",
+        "forbidden": "This listing is not yours.",
+        "unauth": "Please sign in again.",
+        "daily_limit": "You have uploaded a lot today - try again tomorrow.",
+        "upstream": "Upload failed - try again."
+      }
+    },
+    "actions": {
+      "title": "What to do with this listing",
+      "renewTitle": "Renew for",
+      "renewDays": "{days} days",
+      "markSold": "Mark as all sold",
+      "unmarkSold": "Put it back on the map",
+      "moveHint": "If you have a company, move this listing into a full product passport: the photos, name, description and price come along.",
+      "moveTo": "Move into {company}",
+      "delete": "Delete the listing",
+      "deleteConfirm": "Tap again to delete",
+      "err": {
+        "unauth": "Please sign in again.",
+        "not_found": "The listing was not found.",
+        "forbidden": "This cannot be done with this listing.",
+        "already_moved": "The listing has already been moved into a passport.",
+        "company_invalid": "That company cannot take the listing.",
+        "live_limit": "You already have the maximum number of live listings.",
+        "upstream": "Could not save - try again."
+      }
+    },
+    "zone": {
+      "searchPlaceholder": "Street, district or city",
+      "search": "Find on the map",
+      "here": "Use my location",
+      "statusSearching": "Searching...",
+      "statusPinned": "Pin placed.",
+      "statusNone": "Nothing found by that name.",
+      "statusEmpty": "No pin yet: tap the map or search for a place.",
+      "noMap": "This browser cannot draw the map; search for the place by name.",
+      "radius": "Radius",
+      "radiusValue": "{km} km",
+      "label": "What to call this place",
+      "labelPlaceholder": "Zizkov district, near the market",
+      "hint": "The map shows the area where you sell, not your home: we do not ask for a home address at all. Tell the buyer the exact meeting point in the chat."
+    },
+    "err": {
+      "unauth": "Please sign in again.",
+      "not_found": "The listing was not found.",
+      "forbidden": "This cannot be done with this listing.",
+      "already_moved": "The listing has already been moved into a passport.",
+      "daily_limit": "You have posted enough listings today - try again tomorrow.",
+      "moderation_flagged": "Automatic checking refused this text or photo. Change the listing or write to us.",
+      "title_required": "Give the listing a name.",
+      "title_too_long": "The name is too long.",
+      "description_too_long": "The description is too long.",
+      "category_invalid": "Choose a category.",
+      "unit_invalid": "Choose a unit.",
+      "quantity_invalid": "Enter how much is available as a number.",
+      "price_invalid": "Enter the price as a number, for example 12.50.",
+      "currency_invalid": "Choose a currency we support.",
+      "zone_invalid": "Place the pin where you sell.",
+      "zone_required": "Place the pin where you sell.",
+      "zone_label_too_long": "The place name is too long.",
+      "radius_invalid": "Choose a radius between 1 and 25 km.",
+      "term_invalid": "Choose how long to show the listing.",
+      "photos_too_many": "There are too many photos.",
+      "photo_required": "Add at least one photo.",
+      "handover_required": "Choose at least one way to collect.",
+      "price_required": "Set a price or mark it as negotiable.",
+      "home_food_ack": "Confirm that you have read the note about local rules.",
+      "live_limit": "You already have the maximum number of live listings. Renew or close one of them first.",
+      "media_not_ours": "That file is not ours - upload the photo again.",
+      "text_has_link": "Remove the link from the text: listings do not carry links.",
+      "bad_chars": "The text contains characters we cannot accept.",
+      "company_invalid": "That company cannot take the listing."
+    }
+  },
+  "mini": {
+    "kicker": "Private listing",
+    "negotiable": "Price negotiable",
+    "quantity": "{qty} {unit} available",
+    "payHint": "Payment and handover happen directly with the seller: the platform does not take the money and does not hold it.",
+    "about": "About this",
+    "where": "Where to collect it",
+    "zone": "Within about {km} km of here",
+    "zoneWithLabel": "About {km} km around {label}",
+    "zoneHint": "The map shows the seller's area, not an exact address: ask for the meeting point in the chat.",
+    "openMap": "Show on the map",
+    "seller": "Seller",
+    "noRating": "Private sellers have no rating here yet: sales do not go through the platform, so there is nothing we could count.",
+    "edit": "Edit the listing",
+    "write": {
+      "signIn": "Sign in to write",
+      "open": "Write to the seller",
+      "openThread": "Open the conversation",
+      "placeholder": "Hello! Is this still available?",
+      "send": "Send",
+      "cancel": "Cancel",
+      "hint": "The conversation opens in your cabinet; the seller answers there.",
+      "err": {
+        "unauth": "Please sign in again.",
+        "not_found": "This listing is no longer available.",
+        "blocked": "The seller has closed this conversation.",
+        "profile_off": "This listing is no longer available.",
+        "self_thread": "This is your own listing.",
+        "body_required": "Write a few words.",
+        "body_too_long": "The message is too long.",
+        "daily_limit": "You have sent a lot of messages today - try again tomorrow.",
+        "unanswered_limit": "Wait for an answer before writing again.",
+        "reason_required": "Say briefly why.",
+        "not_specialist": "This cannot be done here."
+      }
+    },
+    "report": {
+      "title": "Something wrong with this listing?",
+      "open": "Report a problem",
+      "placeholder": "Say briefly what is wrong",
+      "send": "Send the report",
+      "cancel": "Cancel",
+      "sent": "Thank you - our moderators will look at it.",
+      "staffTitle": "Platform moderator",
+      "staffPlaceholder": "Why the listing is being taken down",
+      "suspend": "Take the listing down",
+      "restore": "Put the listing back",
+      "err": {
+        "unauth": "Please sign in to report.",
+        "not_found": "This listing is no longer available.",
+        "reason_required": "Say briefly what is wrong.",
+        "forbidden": "This cannot be done here.",
+        "upstream": "Could not send - try again."
+      },
+      "staffErr": {
+        "unauth": "Please sign in again.",
+        "not_found": "The listing was not found.",
+        "reason_required": "Say briefly why the listing is being taken down.",
+        "forbidden": "You have no right to moderate listings.",
+        "upstream": "Could not save - try again."
+      }
+    }
   }
 }

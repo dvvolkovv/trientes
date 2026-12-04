@@ -1027,7 +1027,8 @@
         "ACCESS_REVIEW_DUE": "员工权限复审到期",
         "PRODUCT_REPORTED": "产品护照的新报告",
         "DOMAIN_CLAIM_ENGINEERING": "有项目请求我们接入其 API",
-        "REVIEW_REPORTED": "卖家举报了一条客户评价"
+        "REVIEW_REPORTED": "卖家举报了一条客户评价",
+        "MINI_REPORTED": "对私人挂牌的举报"
       }
     },
     "movedToQueues": {
@@ -2363,7 +2364,8 @@
         "orders": "通话、报价、行动和评分",
         "dossier": "你向雇主公开的文凭和许可证",
         "classes": "你预订的课程及其票券",
-        "passes": "你已激活的通行证"
+        "passes": "你已激活的通行证",
+        "minis": "在附近卖点自己的东西"
       }
     },
     "appearance": {
@@ -3971,6 +3973,10 @@
         "subject": "{company}回答了你的问题",
         "body": "{company}回答了你关于{product}的问题。"
       }
+    },
+    "miniExpired": {
+      "subject": "您的列表“{title}”已过期",
+      "body": "您选择的期限已到，因此该列表不再显示在地图上。您可以一键续期。"
     }
   },
   "captcha": {
@@ -4177,7 +4183,8 @@
         "service": "项服务",
         "place": "地点",
         "visit": "访问",
-        "license": "许可证"
+        "license": "许可证",
+        "portion": "份"
       },
       "returns": "退货",
       "returnDays": "{days} 天",
@@ -4826,7 +4833,8 @@
       "service": "服务",
       "place": "个位置",
       "visit": "次访问",
-      "license": "份许可"
+      "license": "份许可",
+      "portion": "份"
     },
     "error": {
       "unauth": "请先登录。",
@@ -7678,5 +7686,231 @@
     "reported": "已举报",
     "hidden": "已隐藏",
     "answerHint": "回答是公开的，因此需要在商品页面撰写——点按行以打开。"
+  },
+  "cabinetMini": {
+    "title": "我的列表",
+    "intro": "把自己的东西卖给邻居：自制烘焙、花园蔬菜、闲置物品。无需公司。",
+    "create": "发布信息",
+    "createTitle": "新列表",
+    "createIntro": "三步：拍照、说明是什么、设置价格和取货方式。",
+    "liveCount": "当前上线：{live}/{max}",
+    "empty": "尚无列表。",
+    "until": "显示至{date}",
+    "rules": "付款和交接由您与买家直接进行：平台不收款也不托管。若您经常性销售，请开通专业档案或注册公司。",
+    "openPublic": "打开公开页面",
+    "movedLink": "已移入完整护照 — 查看产品目录",
+    "suspendedReason": "被平台下架：{reason}",
+    "next": "下一步",
+    "saveNext": "保存并继续",
+    "saveDraft": "保存为草稿",
+    "savedDraft": "草稿已保存",
+    "publish": "发布",
+    "republish": "保存并重新发布",
+    "publishHint": "已发布的条目会在你选择的期限内对地图上的邻居可见。草稿仅对你可见。",
+    "state": {
+      "DRAFT": "草稿 — 仅你可见",
+      "LIVE": "在地图上可见",
+      "EXPIRED": "期限已结束",
+      "SOLD_OUT": "已全部售出",
+      "SUSPENDED": "被平台下架",
+      "MOVED": "已移入完整档案"
+    },
+    "step": {
+      "photos": "拍照",
+      "words": "说或写它是什么",
+      "price": "价格与取货"
+    },
+    "field": {
+      "words": "你的描述",
+      "wordsPlaceholder": "自家种的西红柿，无化学品，大约5公斤",
+      "title": "名称",
+      "description": "描述",
+      "category": "类别",
+      "unit": "单位",
+      "price": "价格",
+      "quantity": "可提供数量",
+      "negotiable": "价格可议",
+      "handover": "如何取货",
+      "zone": "售卖范围",
+      "term": "展示时长"
+    },
+    "handover": {
+      "pickup": "自取",
+      "meet": "约见交接",
+      "delivery": "我送货"
+    },
+    "term": {
+      "days": "{days} 天"
+    },
+    "homeFood": {
+      "notice": "自制食品和饮品在各国的监管不同：在一些国家，售卖它需要登记或受限制。我们不了解你的当地规定——请自行查阅。",
+      "ack": "我已阅读并承担责任"
+    },
+    "assist": {
+      "ask": "帮我写",
+      "working": "正在撰写...",
+      "hint": "说或输入几句话——助手会将其整理成描述，并建议类别和单位。之后你可以全部编辑：这是你的上架信息，不是助手的。",
+      "priceHint": "附近类似的列表要价约为 {price} {currency}（基于 {count}）。",
+      "err": {
+        "not_configured": "此处已关闭助手功能——请自行填写字段。",
+        "empty": "先说几句话或先输入几句话。",
+        "upstream": "助手没有回应。请自行填写各个字段。",
+        "timeout": "助手响应超时。请自行填写各个字段。",
+        "unreadable": "助手给出的内容无法读取。请自行填写各个字段。",
+        "daily_limit": "你已用完今日的助手请求。",
+        "unauth": "请重新登录。",
+        "bad_body": "出现问题 - 请重试。"
+      }
+    },
+    "media": {
+      "addPhoto": "添加照片",
+      "addVideo": "添加短视频",
+      "replaceVideo": "更换视频",
+      "removeVideo": "移除视频",
+      "remove": "移除照片 {no}",
+      "videoAdded": "已附加视频。",
+      "full": "最多 {max} 张照片。",
+      "hint": "最多 {max} 张照片和 1 个短视频。地图上邻居首先看到的是第一张照片。",
+      "err": {
+        "too_many": "你选择的数量超出限制：还可添加 {room} 个。",
+        "too_large": "文件过大。",
+        "bad_type": "仅支持 PNG、JPEG 或 WebP 照片及 MP4 视频。",
+        "no_file": "未选择文件。",
+        "bad_form": "出现问题 - 请重试。",
+        "forbidden": "此条目不属于你。",
+        "unauth": "请重新登录。",
+        "daily_limit": "你今天已上传很多 - 请明天再试。",
+        "upstream": "上传失败 - 请重试。"
+      }
+    },
+    "actions": {
+      "title": "对此条目要做什么",
+      "renewTitle": "续期",
+      "renewDays": "{days} 天",
+      "markSold": "标记为全部售出",
+      "unmarkSold": "重新在地图上显示",
+      "moveHint": "如果你有公司账号，可将此条目移入完整的产品护照：照片、名称、描述和价格会一并带过去。",
+      "moveTo": "移入 {company}",
+      "delete": "删除此条目",
+      "deleteConfirm": "再次点击以删除",
+      "err": {
+        "unauth": "请重新登录。",
+        "not_found": "未找到该条目。",
+        "forbidden": "此条目无法执行该操作。",
+        "already_moved": "此条目已移入护照。",
+        "company_invalid": "该公司无法接收此条目。",
+        "live_limit": "你的上线条目数量已达上限。",
+        "upstream": "无法保存 - 请重试."
+      }
+    },
+    "zone": {
+      "searchPlaceholder": "街道、区或城市",
+      "search": "在地图上查找",
+      "here": "使用我的位置",
+      "statusSearching": "正在搜索...",
+      "statusPinned": "已放置图钉.",
+      "statusNone": "未找到该名称的地点.",
+      "statusEmpty": "还没有图钉：点按地图或搜索地点.",
+      "noMap": "此浏览器无法绘制地图；请按名称搜索地点.",
+      "radius": "半径",
+      "radiusValue": "{km} 公里",
+      "label": "给这个地点起个名字",
+      "labelPlaceholder": "Zizkov 区，靠近市场",
+      "hint": "地图显示的是你出售的范围，而不是你的住址；我们完全不要求提供家庭住址。请在聊天中告知买家准确的会面地点."
+    },
+    "err": {
+      "unauth": "请重新登录.",
+      "not_found": "未找到该发布.",
+      "forbidden": "此发布无法执行该操作.",
+      "already_moved": "该发布已被移入护照.",
+      "daily_limit": "你今天发布数量已达上限 - 请明天再试.",
+      "moderation_flagged": "自动检查拒绝了此文本或照片。请修改发布，或联系我们.",
+      "title_required": "给发布起个名字.",
+      "title_too_long": "名称过长.",
+      "description_too_long": "描述过长.",
+      "category_invalid": "请选择类别.",
+      "unit_invalid": "请选择计量单位.",
+      "quantity_invalid": "以数字填写可提供的数量.",
+      "price_invalid": "以数字填写价格，例如 12.50.",
+      "currency_invalid": "请选择我们支持的货币.",
+      "zone_invalid": "请在你销售的地点放置图钉.",
+      "zone_required": "请在你销售的地点放置图钉.",
+      "zone_label_too_long": "地点名称过长.",
+      "radius_invalid": "请选择 1 到 25 公里之间的半径.",
+      "term_invalid": "请选择发布展示的时长.",
+      "photos_too_many": "照片过多.",
+      "photo_required": "请至少添加一张照片.",
+      "handover_required": "至少选择一种交接方式.",
+      "price_required": "设定价格，或标记为可议价.",
+      "home_food_ack": "请确认你已阅读关于当地规定的说明.",
+      "live_limit": "你的在售发布已达上限。请先续期或关闭其中一条.",
+      "media_not_ours": "该文件不属于我们 - 请重新上传照片.",
+      "text_has_link": "请从文本中移除链接：发布中不允许包含链接.",
+      "bad_chars": "文本包含我们无法接受的字符。",
+      "company_invalid": "该公司无法接受此挂牌。"
+    }
+  },
+  "mini": {
+    "kicker": "私人挂牌",
+    "negotiable": "价格可议",
+    "quantity": "可提供 {qty} {unit}",
+    "payHint": "付款与交接直接与卖家进行：平台不收款也不托管。",
+    "about": "关于此项",
+    "where": "到哪里取货",
+    "zone": "距此约 {km} 公里范围内",
+    "zoneWithLabel": "以 {label} 为中心约 {km} 公里范围",
+    "zoneHint": "地图显示的是卖家的大致区域，不是准确地址：请在聊天中询问会面地点。",
+    "openMap": "在地图上显示",
+    "seller": "卖家",
+    "noRating": "私人卖家在此尚无评分：交易不经由平台进行，因此我们无从统计。",
+    "edit": "编辑该挂牌",
+    "write": {
+      "signIn": "登录后可留言",
+      "open": "联系卖家",
+      "openThread": "打开会话",
+      "placeholder": "你好！这还在吗？",
+      "send": "发送",
+      "cancel": "取消",
+      "hint": "会话会在你的个人中心中打开；卖家会在那里回复。",
+      "err": {
+        "unauth": "请重新登录。",
+        "not_found": "此挂牌已不可用。",
+        "blocked": "卖家已关闭此会话。",
+        "profile_off": "此挂牌已不可用。",
+        "self_thread": "这是你自己的挂牌。",
+        "body_required": "写几句话。",
+        "body_too_long": "消息太长。",
+        "daily_limit": "你今天已发送很多消息——请明天再试。",
+        "unanswered_limit": "等待回复后再写。",
+        "reason_required": "简单说说原因。",
+        "not_specialist": "这里无法处理此事。"
+      }
+    },
+    "report": {
+      "title": "此挂牌有问题吗？",
+      "open": "报告问题",
+      "placeholder": "简要说明问题",
+      "send": "发送报告",
+      "cancel": "取消",
+      "sent": "谢谢——我们的版主会查看。",
+      "staffTitle": "平台版主",
+      "staffPlaceholder": "为什么要下架该条目",
+      "suspend": "下架该条目",
+      "restore": "重新上架该条目",
+      "err": {
+        "unauth": "请登录后举报。",
+        "not_found": "此条目已不可用。",
+        "reason_required": "请简要说明问题所在。",
+        "forbidden": "此处无法执行该操作。",
+        "upstream": "发送失败 - 请重试。"
+      },
+      "staffErr": {
+        "unauth": "请重新登录。",
+        "not_found": "未找到该列表。",
+        "reason_required": "请简要说明下架该列表的原因。",
+        "forbidden": "您无权审核列表。",
+        "upstream": "无法保存—请重试。"
+      }
+    }
   }
 }

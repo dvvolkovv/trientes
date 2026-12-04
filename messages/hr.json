@@ -1027,7 +1027,8 @@
         "ACCESS_REVIEW_DUE": "Dospio pregled pristupa osoblja",
         "PRODUCT_REPORTED": "Novo izvješće o putovnici proizvoda",
         "DOMAIN_CLAIM_ENGINEERING": "Projekt traži da povežemo njihov API",
-        "REVIEW_REPORTED": "Prodavatelj prijavljuje recenziju kupca"
+        "REVIEW_REPORTED": "Prodavatelj prijavljuje recenziju kupca",
+        "MINI_REPORTED": "Prijava privatnog uvrštenja"
       }
     },
     "movedToQueues": {
@@ -2363,7 +2364,8 @@
         "orders": "Pozivi, ponude, akti i ocjene",
         "dossier": "Diplome i dozvole koje otvarate poslodavcima",
         "classes": "Tečajevi koje ste rezervirali i ulaznice za njih",
-        "passes": "Propusnice koje ste aktivirali"
+        "passes": "Propusnice koje ste aktivirali",
+        "minis": "Prodajte nešto svoje u blizini"
       }
     },
     "appearance": {
@@ -3971,6 +3973,10 @@
         "subject": "{company} je odgovorilo na vaše pitanje",
         "body": "{company} je odgovorilo na vaše pitanje o {product}."
       }
+    },
+    "miniExpired": {
+      "subject": "Vaše uvrštenje “{title}” je isteklo",
+      "body": "Rok koji ste odabrali je istekao, tako da se uvrštenje više ne prikazuje na karti. Možete ga obnoviti jednim dodirom."
     }
   },
   "captcha": {
@@ -4177,7 +4183,8 @@
         "service": "usluga",
         "place": "lokacija",
         "visit": "posjet",
-        "license": "licenca"
+        "license": "licenca",
+        "portion": "porcija"
       },
       "returns": "Povrat",
       "returnDays": "{days} dana",
@@ -4826,7 +4833,8 @@
       "service": "usluga",
       "place": "mjesto",
       "visit": "posjet",
-      "license": "licenca"
+      "license": "licenca",
+      "portion": "porcija"
     },
     "error": {
       "unauth": "Najprije se prijavite.",
@@ -7678,5 +7686,231 @@
     "reported": "prijavljeno",
     "hidden": "skriveno",
     "answerHint": "Odgovori su javni, zato ih pišite na stranici artikla — dodirnite redak da biste ga otvorili."
+  },
+  "cabinetMini": {
+    "title": "Moja uvrštenja",
+    "intro": "Prodajte nešto svoje susjedima: domaće pekarske proizvode, povrće iz vrta, suvišne stvari. Nije potrebna tvrtka.",
+    "create": "Objavite uvrštenje",
+    "createTitle": "Novo uvrštenje",
+    "createIntro": "Tri koraka: fotografirati, reći što je to, postaviti cijenu i kako preuzeti.",
+    "liveCount": "Trenutno aktivno: {live} od {max}",
+    "empty": "Još nema uvrštenja.",
+    "until": "Prikazano do {date}",
+    "rules": "Plaćanje i predaja odvijaju se izravno s kupcem: platforma ne prima novac i ne zadržava ga. Ako prodajete redovito, otvorite specijalistički profil ili registrirajte tvrtku.",
+    "openPublic": "Otvorite javnu stranicu",
+    "movedLink": "Premješteno u punu putovnicu — pogledajte katalog proizvoda",
+    "suspendedReason": "Uklonjeno od strane platforme: {reason}",
+    "next": "Dalje",
+    "saveNext": "Spremite i nastavite",
+    "saveDraft": "Spremite kao nacrt",
+    "savedDraft": "Nacrt je spremljen",
+    "publish": "Objavite",
+    "republish": "Spremite i ponovno objavite",
+    "publishHint": "Objavljeno uvrštenje vidljivo je susjedima na karti za rok koji ste odabrali. Nacrt je vidljiv samo vama.",
+    "state": {
+      "DRAFT": "Nacrt — samo ga vi vidite",
+      "LIVE": "Aktivno na karti",
+      "EXPIRED": "Rok je istekao",
+      "SOLD_OUT": "Sve prodano",
+      "SUSPENDED": "Uklonjeno od strane platforme",
+      "MOVED": "Premješteno u punu putovnicu"
+    },
+    "step": {
+      "photos": "Fotografirati",
+      "words": "Reći ili napisati što je to",
+      "price": "Cijena i preuzimanje"
+    },
+    "field": {
+      "words": "Vlastitim riječima",
+      "wordsPlaceholder": "Domaće rajčice, bez kemije, oko 5 kg",
+      "title": "Naziv",
+      "description": "Opis",
+      "category": "Kategorija",
+      "unit": "Jedinica",
+      "price": "Cijena",
+      "quantity": "Koliko je dostupno",
+      "negotiable": "Cijena po dogovoru",
+      "handover": "Kako preuzeti",
+      "zone": "Gdje prodajete",
+      "term": "Prikazivati tijekom"
+    },
+    "handover": {
+      "pickup": "Preuzimanje",
+      "meet": "Naći se negdje",
+      "delivery": "Dostavljam osobno"
+    },
+    "term": {
+      "days": "{days} dana"
+    },
+    "homeFood": {
+      "notice": "Domaća hrana i piće su regulirani različito u svakoj zemlji: u nekima prodaja zahtijeva registraciju ili je ograničena. Ne znamo vaša lokalna pravila — provjerite ih sami.",
+      "ack": "Pročitao/la sam ovo i preuzimam odgovornost"
+    },
+    "assist": {
+      "ask": "Napišite umjesto mene",
+      "working": "Pisanje...",
+      "hint": "Recite ili upišite nekoliko fraza — asistent ih pretvara u opis i predlaže kategoriju i jedinicu. Sve možete urediti poslije: uvrštenje je vaše, ne asistentovo.",
+      "priceHint": "U blizini, slična uvrštenja traže oko {price} {currency} (na temelju {count}).",
+      "err": {
+        "not_configured": "Asistent je ovdje isključen - ispunite polja sami.",
+        "empty": "Najprije recite ili upišite nekoliko fraza.",
+        "upstream": "Asistent nije odgovorio. Ispunite polja sami.",
+        "timeout": "Asistentu je trebalo predugo. Ispunite polja sami.",
+        "unreadable": "Asistent je odgovorio nečim što nismo mogli pročitati. Ispunite polja sami.",
+        "daily_limit": "Iskoristili ste današnje zahtjeve za asistentom.",
+        "unauth": "Prijavite se ponovno.",
+        "bad_body": "Nešto je pošlo po zlu - pokušajte ponovno."
+      }
+    },
+    "media": {
+      "addPhoto": "Dodajte fotografije",
+      "addVideo": "Dodajte kratak video",
+      "replaceVideo": "Zamijenite video",
+      "removeVideo": "Uklonite video",
+      "remove": "Uklonite fotografiju {no}",
+      "videoAdded": "Video je priložen.",
+      "full": "Najviše {max} fotografija.",
+      "hint": "Do {max} fotografija i jedan kratak video. Prvu fotografiju susjedi vide na karti.",
+      "err": {
+        "too_many": "Odabrali ste više nego što stane: ima mjesta za {room}.",
+        "too_large": "Datoteka je prevelika.",
+        "bad_type": "Samo fotografije PNG, JPEG ili WebP i video MP4.",
+        "no_file": "Nije odabrana nijedna datoteka.",
+        "bad_form": "Nešto je pošlo po zlu - pokušajte ponovno.",
+        "forbidden": "Ovo uvrštenje nije vaše.",
+        "unauth": "Prijavite se ponovno.",
+        "daily_limit": "Danas ste učitali mnogo - pokušajte sutra.",
+        "upstream": "Prijenos nije uspio - pokušajte ponovno."
+      }
+    },
+    "actions": {
+      "title": "Što učiniti s ovim uvrštenjem",
+      "renewTitle": "Obnoviti na",
+      "renewDays": "{days} dana",
+      "markSold": "Označiti kao sve prodano",
+      "unmarkSold": "Vratiti na kartu",
+      "moveHint": "Ako imate tvrtku, premjestite ovo uvrštenje u potpunu proizvodnu putovnicu: fotografije, naziv, opis i cijena prenijet će se.",
+      "moveTo": "Premjestiti u {company}",
+      "delete": "Izbrisati uvrštenje",
+      "deleteConfirm": "Dodirnite ponovno za brisanje",
+      "err": {
+        "unauth": "Prijavite se ponovno.",
+        "not_found": "Uvrštenje nije pronađeno.",
+        "forbidden": "To se ne može učiniti s ovim uvrštenjem.",
+        "already_moved": "Uvrštenje je već premješteno u proizvodnu putovnicu.",
+        "company_invalid": "Ta tvrtka ne može preuzeti uvrštenje.",
+        "live_limit": "Već imate maksimalan broj aktivnih uvrštenja.",
+        "upstream": "Nije moguće spremiti - pokušajte ponovno."
+      }
+    },
+    "zone": {
+      "searchPlaceholder": "Ulica, kvart ili grad",
+      "search": "Pronaći na karti",
+      "here": "Upotrijebiti moju lokaciju",
+      "statusSearching": "Pretraživanje...",
+      "statusPinned": "Oznaka postavljena.",
+      "statusNone": "Ništa nije pronađeno pod tim nazivom.",
+      "statusEmpty": "Još nema oznake: dodirnite kartu ili pretražite mjesto.",
+      "noMap": "Ovaj preglednik ne može prikazati kartu; potražite mjesto po nazivu.",
+      "radius": "Polumjer",
+      "radiusValue": "{km} km",
+      "label": "Kako nazvati ovo mjesto",
+      "labelPlaceholder": "Žižkov kvart, blizu tržnice",
+      "hint": "Karta prikazuje područje na kojem prodajete, ne vaš dom: uopće ne tražimo kućnu adresu. Recite kupcu točno mjesto sastanka u chatu."
+    },
+    "err": {
+      "unauth": "Prijavite se ponovno.",
+      "not_found": "Uvrštenje nije pronađeno.",
+      "forbidden": "To se ne može učiniti s ovim uvrštenjem.",
+      "already_moved": "Uvrštenje je već premješteno u proizvodnu putovnicu.",
+      "daily_limit": "Danas ste objavili dovoljno uvrštenja - pokušajte ponovno sutra.",
+      "moderation_flagged": "Automatska provjera odbila je ovaj tekst ili fotografiju. Promijenite uvrštenje ili nam pišite.",
+      "title_required": "Dajte uvrštenju naziv.",
+      "title_too_long": "Naziv je predug.",
+      "description_too_long": "Opis je predug.",
+      "category_invalid": "Odaberite kategoriju.",
+      "unit_invalid": "Odaberite jedinicu.",
+      "quantity_invalid": "Unesite koliko je dostupno kao broj.",
+      "price_invalid": "Unesite cijenu kao broj, na primjer 12.50.",
+      "currency_invalid": "Odaberite valutu koju podržavamo.",
+      "zone_invalid": "Postavite oznaku tamo gdje prodajete.",
+      "zone_required": "Postavite oznaku tamo gdje prodajete.",
+      "zone_label_too_long": "Naziv mjesta je predug.",
+      "radius_invalid": "Odaberite radijus između 1 i 25 km.",
+      "term_invalid": "Odaberite koliko dugo prikazivati uvrštenje.",
+      "photos_too_many": "Previše je fotografija.",
+      "photo_required": "Dodajte barem jednu fotografiju.",
+      "handover_required": "Odaberite barem jedan način preuzimanja.",
+      "price_required": "Postavite cijenu ili označite da je po dogovoru.",
+      "home_food_ack": "Potvrdite da ste pročitali napomenu o lokalnim pravilima.",
+      "live_limit": "Već imate maksimalan broj aktivnih uvrštenja. Najprije obnovite ili zatvorite jedno od njih.",
+      "media_not_ours": "Ta datoteka nije naša – ponovno prenesite fotografiju.",
+      "text_has_link": "Uklonite poveznicu iz teksta: uvrštenja ne sadrže poveznice.",
+      "bad_chars": "Tekst sadrži znakove koje ne možemo prihvatiti.",
+      "company_invalid": "Ta tvrtka ne može preuzeti uvrštenje."
+    }
+  },
+  "mini": {
+    "kicker": "Privatno uvrštenje",
+    "negotiable": "Cijena po dogovoru",
+    "quantity": "{qty} {unit} dostupno",
+    "payHint": "Plaćanje i primopredaja odvijaju se izravno s prodavateljem: platforma ne prima novac i ne drži ga.",
+    "about": "O ovome",
+    "where": "Gdje preuzeti",
+    "zone": "Unutar otprilike {km} km odavde",
+    "zoneWithLabel": "Otprilike {km} km oko {label}",
+    "zoneHint": "Karta prikazuje područje prodavatelja, ne točnu adresu: zatražite mjesto susreta u chatu.",
+    "openMap": "Prikažite na karti",
+    "seller": "Prodavatelj",
+    "noRating": "Privatni prodavatelji ovdje još nemaju ocjene: prodaja ne ide preko platforme, pa nemamo što brojiti.",
+    "edit": "Uredite uvrštenje",
+    "write": {
+      "signIn": "Prijavite se za pisanje",
+      "open": "Napišite prodavatelju",
+      "openThread": "Otvorite razgovor",
+      "placeholder": "Pozdrav! Je li ovo još dostupno?",
+      "send": "Pošaljite",
+      "cancel": "Odustanite",
+      "hint": "Razgovor se otvara u vašem profilu; prodavatelj ondje odgovara.",
+      "err": {
+        "unauth": "Prijavite se ponovno.",
+        "not_found": "Ovo uvrštenje više nije dostupno.",
+        "blocked": "Prodavatelj je zatvorio ovaj razgovor.",
+        "profile_off": "Ovo uvrštenje više nije dostupno.",
+        "self_thread": "Ovo je vaše vlastito uvrštenje.",
+        "body_required": "Napišite nekoliko riječi.",
+        "body_too_long": "Poruka je preduga.",
+        "daily_limit": "Danas ste poslali mnogo poruka - pokušajte ponovno sutra.",
+        "unanswered_limit": "Pričekajte odgovor prije nego što ponovno pišete.",
+        "reason_required": "Ukratko navedite razlog.",
+        "not_specialist": "To se ovdje ne može učiniti."
+      }
+    },
+    "report": {
+      "title": "Nešto nije u redu s ovim uvrštenjem?",
+      "open": "Prijavite problem",
+      "placeholder": "Ukratko navedite što nije u redu",
+      "send": "Pošaljite prijavu",
+      "cancel": "Odustati",
+      "sent": "Hvala - naši će moderatori to pregledati.",
+      "staffTitle": "Moderator platforme",
+      "staffPlaceholder": "Zašto se uvrštenje uklanja",
+      "suspend": "Ukloniti uvrštenje",
+      "restore": "Vratiti uvrštenje",
+      "err": {
+        "unauth": "Molimo, prijavite se kako biste prijavili.",
+        "not_found": "Ovo uvrštenje više nije dostupno.",
+        "reason_required": "Ukratko navedite što nije u redu.",
+        "forbidden": "To se ovdje ne može učiniti.",
+        "upstream": "Nije moguće poslati - pokušajte ponovno."
+      },
+      "staffErr": {
+        "unauth": "Prijavite se ponovno.",
+        "not_found": "Uvrštenje nije pronađeno.",
+        "reason_required": "Ukratko navedite zašto se uvrštenje uklanja.",
+        "forbidden": "Nemate pravo moderirati uvrštenja.",
+        "upstream": "Nije moguće spremiti - pokušajte ponovno."
+      }
+    }
   }
 }

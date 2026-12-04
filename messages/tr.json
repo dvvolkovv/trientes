@@ -1027,7 +1027,8 @@
         "ACCESS_REVIEW_DUE": "Personel erişim incelemesi zamanı",
         "PRODUCT_REPORTED": "Bir ürün pasaportu hakkında yeni rapor",
         "DOMAIN_CLAIM_ENGINEERING": "Bir proje, API’lerini bağlamamızı istiyor",
-        "REVIEW_REPORTED": "Bir satıcı bir müşteri incelemesini bildiriyor"
+        "REVIEW_REPORTED": "Bir satıcı bir müşteri incelemesini bildiriyor",
+        "MINI_REPORTED": "Özel bir listeleme raporu"
       }
     },
     "movedToQueues": {
@@ -2363,7 +2364,8 @@
         "orders": "Aramalar, kotasyonlar, eylemler ve skorlar",
         "dossier": "İşverenlere açtığınız diplomalar ve izinler",
         "classes": "Rezerve ettiğiniz dersler ve bunlara ait biletler",
-        "passes": "Etkinleştirdiğiniz geçişler"
+        "passes": "Etkinleştirdiğiniz geçişler",
+        "minis": "Yakınında kendine ait bir şey sat"
       }
     },
     "appearance": {
@@ -3971,6 +3973,10 @@
         "subject": "{company} sorunuza yanıt verdi",
         "body": "{company}, {product} hakkındaki sorunuzu yanıtladı."
       }
+    },
+    "miniExpired": {
+      "subject": "“{title}” ilanınızın süresi doldu",
+      "body": "Seçtiğiniz süre doldu, bu nedenle ilan artık haritada gösterilmiyor. Tek dokunuşla yenileyebilirsiniz."
     }
   },
   "captcha": {
@@ -4177,7 +4183,8 @@
         "service": "hizmet",
         "place": "yer",
         "visit": "ziyaret",
-        "license": "lisans"
+        "license": "lisans",
+        "portion": "porsiyon"
       },
       "returns": "İadeler",
       "returnDays": "{days} gün",
@@ -4826,7 +4833,8 @@
       "service": "hizmet",
       "place": "yer",
       "visit": "ziyaret",
-      "license": "lisans"
+      "license": "lisans",
+      "portion": "porsiyon"
     },
     "error": {
       "unauth": "Önce oturum açın.",
@@ -7678,5 +7686,231 @@
     "reported": "bildirildi",
     "hidden": "gizli",
     "answerHint": "Yanıtlar herkese açıktır, bu yüzden onları ürün sayfasında yazarsın — açmak için bir satıra dokun."
+  },
+  "cabinetMini": {
+    "title": "İlanlarım",
+    "intro": "Komşularına kendine ait bir şeyler sat: ev yapımı hamur işleri, bahçeden sebzeler, fazla eşyalar. Şirket gerekmez.",
+    "create": "İlan ver",
+    "createTitle": "Yeni ilan",
+    "createIntro": "Üç adım: fotoğrafını çekin, ne olduğunu söyleyin, fiyatı ve teslim alma şeklini belirleyin.",
+    "liveCount": "Şu anda yayında: {max} içinden {live}",
+    "empty": "Henüz ilan yok.",
+    "until": "{date} tarihine kadar gösterilir",
+    "rules": "Ödeme ve teslimat alıcıyla doğrudan yapılır: platform parayı almaz ve tutmaz. Düzenli satış yapıyorsanız, uzman profili açın veya bir şirket kaydedin.",
+    "openPublic": "Genel sayfayı aç",
+    "movedLink": "Tam pasaporta taşındı — ürün kataloğuna bak",
+    "suspendedReason": "Platform tarafından kaldırıldı: {reason}",
+    "next": "İleri",
+    "saveNext": "Kaydet ve devam et",
+    "saveDraft": "Taslak olarak kaydet",
+    "savedDraft": "Taslak kaydedildi",
+    "publish": "Yayınla",
+    "republish": "Kaydet ve yeniden yayınla",
+    "publishHint": "Yayınlanan ilan, seçtiğiniz süre boyunca haritada komşulara görünür. Taslak yalnızca size görünür.",
+    "state": {
+      "DRAFT": "Taslak — yalnızca siz görebilirsiniz",
+      "LIVE": "Haritada yayında",
+      "EXPIRED": "Süre doldu",
+      "SOLD_OUT": "Hepsi satıldı",
+      "SUSPENDED": "Platform tarafından kaldırıldı",
+      "MOVED": "Tam pasaporta taşındı"
+    },
+    "step": {
+      "photos": "Fotoğrafını çek",
+      "words": "Ne olduğunu söyle ya da yaz",
+      "price": "Fiyat ve teslim alma"
+    },
+    "field": {
+      "words": "Kendi sözlerin",
+      "wordsPlaceholder": "Evde yetişmiş domates, kimyasal yok, yaklaşık 5 kg",
+      "title": "Ad",
+      "description": "Açıklama",
+      "category": "Kategori",
+      "unit": "Birim",
+      "price": "Fiyat",
+      "quantity": "Ne kadar var",
+      "negotiable": "Fiyat pazarlığa açık",
+      "handover": "Nasıl teslim alınacak",
+      "zone": "Nerede satıyorsun",
+      "term": "Gösterim süresi"
+    },
+    "handover": {
+      "pickup": "Teslim alma",
+      "meet": "Bir yerde buluşma",
+      "delivery": "Kendim teslim ederim"
+    },
+    "term": {
+      "days": "{days} gün"
+    },
+    "homeFood": {
+      "notice": "Ev yapımı yiyecek ve içecek her ülkede farklı şekilde düzenlenir: bazı yerlerde satışı için kayıt gerekir veya sınırlıdır. Yerel kurallarınızı bilmiyoruz — kendiniz kontrol edin.",
+      "ack": "Bunu okudum ve sorumluluğu kabul ediyorum"
+    },
+    "assist": {
+      "ask": "Benim için yaz",
+      "working": "Yazıyor...",
+      "hint": "Birkaç cümle söyleyin ya da yazın - asistan bunları bir açıklamaya çevirir ve bir kategori ile birim önerir. Sonrasında her şeyi düzenleyebilirsiniz: ilan sizin, asistanın değil.",
+      "priceHint": "Yakındaki benzer ilanlar yaklaşık {price} {currency} istiyor ({count} temel alınarak).",
+      "err": {
+        "not_configured": "Asistan burada kapalı - alanları kendiniz doldurun.",
+        "empty": "Önce birkaç cümle söyleyin ya da yazın.",
+        "upstream": "Asistan yanıt vermedi. Alanları kendiniz doldurun.",
+        "timeout": "Asistan çok gecikti. Alanları kendiniz doldurun.",
+        "unreadable": "Asistan, okuyamadığımız bir şey yanıtladı. Alanları kendiniz doldurun.",
+        "daily_limit": "Bugünkü asistan isteklerinizi kullandınız.",
+        "unauth": "Lütfen tekrar oturum açın.",
+        "bad_body": "Bir şeyler ters gitti - tekrar deneyin."
+      }
+    },
+    "media": {
+      "addPhoto": "Fotoğraflar ekle",
+      "addVideo": "Kısa bir video ekle",
+      "replaceVideo": "Videoyu değiştir",
+      "removeVideo": "Videoyu kaldır",
+      "remove": "Fotoğraf {no} öğesini kaldır",
+      "videoAdded": "Video eklendi.",
+      "full": "En fazla {max} fotoğraf.",
+      "hint": "En fazla {max} fotoğraf ve bir kısa video. İlk fotoğrafı komşular haritada görür.",
+      "err": {
+        "too_many": "Sığandan fazlasını seçtiniz: {room} kadar yer var.",
+        "too_large": "Dosya çok büyük.",
+        "bad_type": "Yalnızca PNG, JPEG veya WebP fotoğraflar ve MP4 video.",
+        "no_file": "Dosya seçilmedi.",
+        "bad_form": "Bir şeyler ters gitti - tekrar deneyin.",
+        "forbidden": "Bu ilan sizin değil.",
+        "unauth": "Lütfen tekrar oturum açın.",
+        "daily_limit": "Bugün çok yükleme yaptınız - yarın tekrar deneyin.",
+        "upstream": "Yükleme başarısız oldu - tekrar deneyin."
+      }
+    },
+    "actions": {
+      "title": "Bu ilanla yapılacaklar",
+      "renewTitle": "Şunun için yenile",
+      "renewDays": "{days} gün",
+      "markSold": "Tümü satıldı olarak işaretle",
+      "unmarkSold": "Haritaya geri koy",
+      "moveHint": "Bir şirketiniz varsa, bu ilanı tam bir ürün pasaportuna taşıyın: fotoğraflar, ad, açıklama ve fiyat birlikte gelir.",
+      "moveTo": "{company} içine taşı",
+      "delete": "İlanı sil",
+      "deleteConfirm": "Silmek için tekrar dokunun",
+      "err": {
+        "unauth": "Lütfen tekrar oturum açın.",
+        "not_found": "İlan bulunamadı.",
+        "forbidden": "Bu ilanla bu yapılamaz.",
+        "already_moved": "İlan zaten bir pasaporta taşındı.",
+        "company_invalid": "Bu şirket ilanı alamaz.",
+        "live_limit": "Zaten en fazla sayıda yayındaki ilana sahipsiniz.",
+        "upstream": "Kaydedilemedi - tekrar deneyin."
+      }
+    },
+    "zone": {
+      "searchPlaceholder": "Sokak, ilçe veya şehir",
+      "search": "Haritada bul",
+      "here": "Konumumu kullan",
+      "statusSearching": "Aranıyor...",
+      "statusPinned": "Pin yerleştirildi.",
+      "statusNone": "Bu adla hiçbir şey bulunamadı.",
+      "statusEmpty": "Henüz pin yok: haritaya dokunun veya bir yer arayın.",
+      "noMap": "Bu tarayıcı haritayı çizemiyor; yeri adıyla arayın.",
+      "radius": "Yarıçap",
+      "radiusValue": "{km} km",
+      "label": "Bu yere ne ad verilsin",
+      "labelPlaceholder": "Zizkov semti, pazarın yakınında",
+      "hint": "Harita, evinizi değil, satış yaptığınız bölgeyi gösterir: ev adresi hiç istemiyoruz. Alıcıya kesin buluşma noktasını sohbette söyleyin."
+    },
+    "err": {
+      "unauth": "Lütfen yeniden oturum açın.",
+      "not_found": "İlan bulunamadı.",
+      "forbidden": "Bu ilanla bu yapılamaz.",
+      "already_moved": "İlan zaten bir pasaporta taşındı.",
+      "daily_limit": "Bugün yeterince ilan paylaştınız - yarın tekrar deneyin.",
+      "moderation_flagged": "Otomatik kontrol bu metni veya fotoğrafı reddetti. İlanı değiştirin ya da bize yazın.",
+      "title_required": "İlana bir ad verin.",
+      "title_too_long": "Ad çok uzun.",
+      "description_too_long": "Açıklama çok uzun.",
+      "category_invalid": "Bir kategori seçin.",
+      "unit_invalid": "Bir birim seçin.",
+      "quantity_invalid": "Mevcut miktarı sayı olarak girin.",
+      "price_invalid": "Fiyatı sayı olarak girin, örneğin 12.50.",
+      "currency_invalid": "Desteklediğimiz bir para birimi seçin.",
+      "zone_invalid": "Satış yaptığınız yere pini yerleştirin.",
+      "zone_required": "Satış yaptığınız yere pini yerleştirin.",
+      "zone_label_too_long": "Yer adı çok uzun.",
+      "radius_invalid": "1 ile 25 km arasında bir yarıçap seçin.",
+      "term_invalid": "İlanın ne kadar süre gösterileceğini seçin.",
+      "photos_too_many": "Çok fazla fotoğraf var.",
+      "photo_required": "En az bir fotoğraf ekleyin.",
+      "handover_required": "En az bir teslim alma yöntemi seçin.",
+      "price_required": "Bir fiyat belirleyin ya da pazarlığa açık olarak işaretleyin.",
+      "home_food_ack": "Yerel kurallarla ilgili notu okuduğunuzu onaylayın.",
+      "live_limit": "Zaten en fazla sayıda aktif ilanınız var. Önce birini yenileyin ya da kapatın.",
+      "media_not_ours": "Bu dosya bize ait değil - fotoğrafı yeniden yükleyin.",
+      "text_has_link": "Metinden bağlantıyı kaldırın: ilanlarda bağlantı bulunmaz.",
+      "bad_chars": "Metinde kabul edemeyeceğimiz karakterler var.",
+      "company_invalid": "Bu şirket ilanı alamaz."
+    }
+  },
+  "mini": {
+    "kicker": "Özel ilan",
+    "negotiable": "Fiyat pazarlığa açık",
+    "quantity": "{qty} {unit} mevcut",
+    "payHint": "Ödeme ve teslimat doğrudan satıcıyla gerçekleşir: platform parayı almaz ve tutmaz.",
+    "about": "Hakkında",
+    "where": "Nereden teslim alınır",
+    "zone": "Buradan yaklaşık {km} km içinde",
+    "zoneWithLabel": "{label} çevresinde yaklaşık {km} km",
+    "zoneHint": "Harita kesin adresi değil, satıcının bölgesini gösterir: buluşma noktasını sohbette sorun.",
+    "openMap": "Haritada göster",
+    "seller": "Satıcı",
+    "noRating": "Özel satıcıların burada henüz derecelendirmesi yok: satışlar platformdan geçmediği için ölçebileceğimiz bir şey yok.",
+    "edit": "İlanı düzenle",
+    "write": {
+      "signIn": "Yazmak için oturum açın",
+      "open": "Satıcıya yaz",
+      "openThread": "Sohbeti aç",
+      "placeholder": "Merhaba! Bu hala mevcut mu?",
+      "send": "Gönder",
+      "cancel": "İptal",
+      "hint": "Sohbet panelinizde açılır; satıcı oradan yanıtlar.",
+      "err": {
+        "unauth": "Lütfen yeniden oturum açın.",
+        "not_found": "Bu ilan artık mevcut değil.",
+        "blocked": "Satıcı bu sohbeti kapattı.",
+        "profile_off": "Bu ilan artık mevcut değil.",
+        "self_thread": "Bu, sizin kendi ilanınız.",
+        "body_required": "Birkaç kelime yazın.",
+        "body_too_long": "Mesaj çok uzun.",
+        "daily_limit": "Bugün çok mesaj gönderdiniz - yarın tekrar deneyin.",
+        "unanswered_limit": "Tekrar yazmadan önce yanıt bekleyin.",
+        "reason_required": "Kısaca nedenini söyleyin.",
+        "not_specialist": "Bu burada yapılamaz."
+      }
+    },
+    "report": {
+      "title": "Bu ilanda bir sorun mu var?",
+      "open": "Bir sorun bildir",
+      "placeholder": "Kısaca neyin yanlış olduğunu belirt",
+      "send": "Raporu gönder",
+      "cancel": "İptal",
+      "sent": "Teşekkürler - moderatörlerimiz inceleyecek.",
+      "staffTitle": "Platform moderatörü",
+      "staffPlaceholder": "İlanın neden kaldırıldığı",
+      "suspend": "İlanı kaldır",
+      "restore": "İlanı geri getir",
+      "err": {
+        "unauth": "Bildirmek için lütfen giriş yapın.",
+        "not_found": "Bu ilan artık mevcut değil.",
+        "reason_required": "Kısaca neyin yanlış olduğunu belirt.",
+        "forbidden": "Bu burada yapılamaz.",
+        "upstream": "Gönderilemedi - tekrar deneyin."
+      },
+      "staffErr": {
+        "unauth": "Lütfen tekrar oturum açın.",
+        "not_found": "İlan bulunamadı.",
+        "reason_required": "İlanın neden kaldırıldığını kısaca belirtin.",
+        "forbidden": "İlanları denetleme yetkiniz yok.",
+        "upstream": "Kaydedilemedi - tekrar deneyin."
+      }
+    }
   }
 }

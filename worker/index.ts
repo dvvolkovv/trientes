@@ -45,6 +45,7 @@ import { refreshAcquiringTerms } from "../src/lib/pay-link/terms-cache";
 import { runCompanyReviewSweep } from "../src/lib/cases/company-review-sweep";
 import { runReorderSweep } from "../src/lib/supply/reorder-sweep";
 import { runStaffAccessReviewSweep } from "../src/lib/staff-access-sweep";
+import { runMiniExpirySweep } from "../src/lib/mini/expiry";
 import { runWebhookSweep } from "../src/lib/automation/deliver";
 import { startBinance, stopBinance } from "./binance";
 import { syncSanctions } from "../src/lib/sanctions/ofac";
@@ -397,6 +398,25 @@ async function runRevisionExpiry() {
     }
   } catch (err) {
     console.error("[worker] coin revision expiry failed:", err);
+  }
+}
+
+/**
+ * Весть автору истёкшего мини-паспорта (слайс DN). Прогон **ничего не снимает**:
+ * истёкшее объявление гасит себя само проверкой в запросе (правило AS), и работа прогона
+ * — сказать человеку, что срок вышел и его можно продлить одним нажатием.
+ */
+async function runMiniExpiryJob() {
+  const t0 = Date.now();
+  try {
+    const stats = await runMiniExpirySweep();
+    if (stats.checked > 0) {
+      console.log(
+        `[worker] mini expiry ok: ${stats.notified} notified, ${stats.failed} failed, ${stats.checked} checked in ${Date.now() - t0}ms`,
+      );
+    }
+  } catch (err) {
+    console.error("[worker] mini expiry sweep failed:", err);
   }
 }
 
@@ -934,6 +954,8 @@ async function main() {
   // Пересмотр доступа — рядом с пересмотром предприятий: обе ревизии суточные,
   // обе адресованы владельцу, и читать их удобнее одним утром.
   cron.schedule("45 5 * * *", () => void runStaffAccessReviewJob());
+  // Мини-паспорта: весть об истёкшем сроке (слайс DN). Раз в сутки — срок меряется днями.
+  cron.schedule("55 5 * * *", () => void runMiniExpiryJob());
   // Прогрев переводов: дважды в сутки, чтобы правка карточки доехала до всех
   // локалей раньше, чем в неё зайдёт первый посетитель или робот.
   cron.schedule("25 3,15 * * *", () => void runProseWarmup());

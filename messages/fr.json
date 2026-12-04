@@ -1027,7 +1027,8 @@
         "ACCESS_REVIEW_DUE": "Révision des accès du personnel à effectuer",
         "PRODUCT_REPORTED": "Nouveau signalement sur un passeport produit",
         "DOMAIN_CLAIM_ENGINEERING": "Un projet nous demande de connecter leur API",
-        "REVIEW_REPORTED": "Un vendeur signale un avis client"
+        "REVIEW_REPORTED": "Un vendeur signale un avis client",
+        "MINI_REPORTED": "Signalement d'une annonce privée"
       }
     },
     "movedToQueues": {
@@ -2363,7 +2364,8 @@
         "orders": "Appels, devis, actes et factures",
         "dossier": "Diplômes et autorisations que vous rendez visibles aux employeurs",
         "classes": "Les cours que vous avez réservés et leurs billets",
-        "passes": "Passes que vous avez activés"
+        "passes": "Passes que vous avez activés",
+        "minis": "Vendez quelque chose près de chez vous"
       }
     },
     "appearance": {
@@ -3971,6 +3973,10 @@
         "subject": "{company} a répondu à votre question",
         "body": "{company} a répondu à votre question à propos de {product}."
       }
+    },
+    "miniExpired": {
+      "subject": "Votre annonce « {title} » a expiré",
+      "body": "La durée que vous avez choisie est écoulée, l'annonce n'est donc plus affichée sur la carte. Vous pouvez la renouveler en un appui."
     }
   },
   "captcha": {
@@ -4177,7 +4183,8 @@
         "service": "prestation",
         "place": "place",
         "visit": "visite",
-        "license": "licence"
+        "license": "licence",
+        "portion": "portion"
       },
       "returns": "Retours",
       "returnDays": "{days} jours",
@@ -4826,7 +4833,8 @@
       "service": "prestation",
       "place": "place",
       "visit": "visite",
-      "license": "licence"
+      "license": "licence",
+      "portion": "portion"
     },
     "error": {
       "unauth": "Connectez-vous d’abord.",
@@ -7678,5 +7686,231 @@
     "reported": "signalé",
     "hidden": "masqué",
     "answerHint": "Les réponses sont publiques, vous les écrivez donc sur la page de l'article — touchez une ligne pour l'ouvrir."
+  },
+  "cabinetMini": {
+    "title": "Mes annonces",
+    "intro": "Vendez quelque chose de vous-même à vos voisins : pâtisseries maison, légumes du jardin, objets en trop. Aucune entreprise nécessaire.",
+    "create": "Publier une annonce",
+    "createTitle": "Nouvelle annonce",
+    "createIntro": "Trois étapes : prenez une photo, dites ce que c'est, fixez le prix et la façon de récupérer.",
+    "liveCount": "En ligne maintenant : {live} sur {max}",
+    "empty": "Aucune annonce pour l'instant.",
+    "until": "Affiché jusqu'au {date}",
+    "rules": "Le paiement et la remise ont lieu directement avec l'acheteur : la plateforme ne prend pas l'argent et ne le conserve pas. Si vous vendez régulièrement, ouvrez un profil de spécialiste ou enregistrez une entreprise.",
+    "openPublic": "Ouvrir la page publique",
+    "movedLink": "Transféré vers un passeport complet — voir le catalogue de produits",
+    "suspendedReason": "Retiré par la plateforme : {reason}",
+    "next": "Suivant",
+    "saveNext": "Enregistrer et continuer",
+    "saveDraft": "Enregistrer comme brouillon",
+    "savedDraft": "Brouillon enregistré",
+    "publish": "Publier",
+    "republish": "Enregistrer et republier",
+    "publishHint": "Une annonce publiée est visible des voisins sur la carte pendant la durée que vous avez choisie. Un brouillon n'est visible que par vous.",
+    "state": {
+      "DRAFT": "Brouillon — vous seul pouvez le voir",
+      "LIVE": "Visible sur la carte",
+      "EXPIRED": "La durée est écoulée",
+      "SOLD_OUT": "Tout vendu",
+      "SUSPENDED": "Retiré par la plateforme",
+      "MOVED": "Transféré vers un passeport complet"
+    },
+    "step": {
+      "photos": "Photographiez-le",
+      "words": "Dites ou écrivez ce que c'est",
+      "price": "Prix et retrait"
+    },
+    "field": {
+      "words": "Vos propres mots",
+      "wordsPlaceholder": "Tomates du jardin, sans produits chimiques, environ 5 kg",
+      "title": "Nom",
+      "description": "Description",
+      "category": "Catégorie",
+      "unit": "Unité",
+      "price": "Prix",
+      "quantity": "Quantité disponible",
+      "negotiable": "Prix négociable",
+      "handover": "Comment récupérer",
+      "zone": "Où vous vendez",
+      "term": "Afficher pendant"
+    },
+    "handover": {
+      "pickup": "Retrait sur place",
+      "meet": "Rendez-vous quelque part",
+      "delivery": "Je livre moi-même"
+    },
+    "term": {
+      "days": "{days} jours"
+    },
+    "homeFood": {
+      "notice": "Les aliments et boissons faits maison sont réglementés différemment selon les pays : dans certains, leur vente nécessite un enregistrement ou est limitée. Nous ne connaissons pas vos règles locales — vérifiez-les vous-même.",
+      "ack": "J'ai lu et j'en assume la responsabilité"
+    },
+    "assist": {
+      "ask": "Rédige-le pour moi",
+      "working": "Rédaction...",
+      "hint": "Dites ou tapez deux ou trois phrases - l'assistant les transforme en une description et propose une catégorie et une unité. Vous pouvez tout modifier ensuite : l'annonce est la vôtre, pas celle de l'assistant.",
+      "priceHint": "À proximité, des annonces similaires demandent environ {price} {currency} (sur la base de {count}).",
+      "err": {
+        "not_configured": "L’assistant est désactivé ici - remplissez les champs vous-même.",
+        "empty": "Dites ou tapez d’abord quelques phrases.",
+        "upstream": "L’assistant n’a pas répondu. Remplissez les champs vous-même.",
+        "timeout": "L’assistant a pris trop de temps. Remplissez les champs vous-même.",
+        "unreadable": "L’assistant a répondu quelque chose que nous n’avons pas pu lire. Remplissez les champs vous-même.",
+        "daily_limit": "Vous avez utilisé toutes les demandes d’aujourd’hui pour l’assistant.",
+        "unauth": "Veuillez vous reconnecter.",
+        "bad_body": "Un problème est survenu - réessayez."
+      }
+    },
+    "media": {
+      "addPhoto": "Ajouter des photos",
+      "addVideo": "Ajouter une courte vidéo",
+      "replaceVideo": "Remplacer la vidéo",
+      "removeVideo": "Supprimer la vidéo",
+      "remove": "Supprimer la photo {no}",
+      "videoAdded": "Vidéo ajoutée.",
+      "full": "Le maximum est de {max} photos.",
+      "hint": "Jusqu’à {max} photos et une courte vidéo. La première photo est celle que les voisins voient sur la carte.",
+      "err": {
+        "too_many": "Vous avez choisi plus que la limite : il reste de la place pour {room}.",
+        "too_large": "Le fichier est trop volumineux.",
+        "bad_type": "Uniquement des photos PNG, JPEG ou WebP et des vidéos MP4.",
+        "no_file": "Aucun fichier n’a été choisi.",
+        "bad_form": "Un problème est survenu - réessayez.",
+        "forbidden": "Cette annonce ne vous appartient pas.",
+        "unauth": "Veuillez vous reconnecter.",
+        "daily_limit": "Vous avez beaucoup mis en ligne aujourd’hui - réessayez demain.",
+        "upstream": "Échec de la mise en ligne - réessayez."
+      }
+    },
+    "actions": {
+      "title": "Que faire avec cette annonce",
+      "renewTitle": "Renouveler pour",
+      "renewDays": "{days} jours",
+      "markSold": "Marquer comme tout vendu",
+      "unmarkSold": "Remettre sur la carte",
+      "moveHint": "Si vous avez une entreprise, déplacez cette annonce vers un passeport produit complet : les photos, le nom, la description et le prix suivent.",
+      "moveTo": "Déplacer vers {company}",
+      "delete": "Supprimer l’annonce",
+      "deleteConfirm": "Appuyez à nouveau pour supprimer",
+      "err": {
+        "unauth": "Veuillez vous reconnecter.",
+        "not_found": "Annonce introuvable.",
+        "forbidden": "Impossible avec cette annonce.",
+        "already_moved": "L’annonce a déjà été déplacée dans un passeport.",
+        "company_invalid": "Cette entreprise ne peut pas accueillir cette annonce.",
+        "live_limit": "Vous avez déjà le nombre maximal d’annonces actives.",
+        "upstream": "Impossible d’enregistrer - réessayez."
+      }
+    },
+    "zone": {
+      "searchPlaceholder": "Rue, quartier ou ville",
+      "search": "Rechercher sur la carte",
+      "here": "Utiliser ma position",
+      "statusSearching": "Recherche...",
+      "statusPinned": "Épingle placée.",
+      "statusNone": "Aucun résultat pour ce nom.",
+      "statusEmpty": "Aucune épingle pour l’instant : touchez la carte ou recherchez un lieu.",
+      "noMap": "Ce navigateur ne peut pas afficher la carte ; recherchez l’endroit par son nom.",
+      "radius": "Rayon",
+      "radiusValue": "{km} km",
+      "label": "Comment nommer ce lieu",
+      "labelPlaceholder": "Quartier Žižkov, près du marché",
+      "hint": "La carte montre la zone où vous vendez, pas votre domicile : nous ne demandons jamais d’adresse personnelle. Indiquez à l’acheteur le point de rendez-vous exact dans le chat."
+    },
+    "err": {
+      "unauth": "Veuillez vous reconnecter.",
+      "not_found": "L’annonce est introuvable.",
+      "forbidden": "Cette opération est impossible avec cette annonce.",
+      "already_moved": "L’annonce a déjà été déplacée dans un passeport.",
+      "daily_limit": "Vous avez publié assez d’annonces aujourd’hui - réessayez demain.",
+      "moderation_flagged": "Le contrôle automatique a refusé ce texte ou cette photo. Modifiez l’annonce ou écrivez-nous.",
+      "title_required": "Donnez un nom à l’annonce.",
+      "title_too_long": "Le nom est trop long.",
+      "description_too_long": "La description est trop longue.",
+      "category_invalid": "Choisissez une catégorie.",
+      "unit_invalid": "Choisissez une unité.",
+      "quantity_invalid": "Indiquez la quantité disponible sous forme de nombre.",
+      "price_invalid": "Saisissez le prix sous forme de nombre, par exemple 12,50.",
+      "currency_invalid": "Choisissez une devise que nous prenons en charge.",
+      "zone_invalid": "Placez l’épingle à l’endroit où vous vendez.",
+      "zone_required": "Placez l’épingle à l’endroit où vous vendez.",
+      "zone_label_too_long": "Le nom du lieu est trop long.",
+      "radius_invalid": "Choisissez un rayon entre 1 et 25 km.",
+      "term_invalid": "Choisissez la durée d’affichage de l’annonce.",
+      "photos_too_many": "Il y a trop de photos.",
+      "photo_required": "Ajoutez au moins une photo.",
+      "handover_required": "Choisissez au moins un mode de retrait.",
+      "price_required": "Indiquez un prix ou marquez-le comme négociable.",
+      "home_food_ack": "Confirmez que vous avez lu la note sur les règles locales.",
+      "live_limit": "Vous avez déjà le nombre maximal d’annonces actives. Renouvelez ou fermez-en une d’abord.",
+      "media_not_ours": "Ce fichier n’est pas à nous - envoyez la photo à nouveau.",
+      "text_has_link": "Supprimez le lien du texte : les annonces ne comportent pas de liens.",
+      "bad_chars": "Le texte contient des caractères que nous ne pouvons pas accepter.",
+      "company_invalid": "Cette entreprise ne peut pas prendre l'annonce."
+    }
+  },
+  "mini": {
+    "kicker": "Annonce privée",
+    "negotiable": "Prix négociable",
+    "quantity": "{qty} {unit} disponibles",
+    "payHint": "Paiement et remise s'effectuent directement avec le vendeur : la plateforme ne prend pas l'argent et ne le conserve pas.",
+    "about": "À propos de ceci",
+    "where": "Où le récupérer",
+    "zone": "Dans un rayon d'environ {km} km d'ici",
+    "zoneWithLabel": "Environ {km} km autour de {label}",
+    "zoneHint": "La carte montre la zone du vendeur, pas une adresse exacte : demandez le point de rendez-vous dans le chat.",
+    "openMap": "Afficher sur la carte",
+    "seller": "Vendeur",
+    "noRating": "Les vendeurs particuliers n'ont pas encore de note ici : les ventes ne passent pas par la plateforme, il n'y a donc rien que nous puissions comptabiliser.",
+    "edit": "Modifier l'annonce",
+    "write": {
+      "signIn": "Connectez-vous pour écrire",
+      "open": "Écrire au vendeur",
+      "openThread": "Ouvrir la conversation",
+      "placeholder": "Bonjour ! Est-ce toujours disponible ?",
+      "send": "Envoyer",
+      "cancel": "Annuler",
+      "hint": "La conversation s'ouvre dans votre espace ; le vendeur y répond.",
+      "err": {
+        "unauth": "Veuillez vous reconnecter.",
+        "not_found": "Cette annonce n'est plus disponible.",
+        "blocked": "Le vendeur a fermé cette conversation.",
+        "profile_off": "Cette annonce n'est plus disponible.",
+        "self_thread": "Ceci est votre propre annonce.",
+        "body_required": "Écrivez quelques mots.",
+        "body_too_long": "Le message est trop long.",
+        "daily_limit": "Vous avez envoyé beaucoup de messages aujourd'hui - réessayez demain.",
+        "unanswered_limit": "Attendez une réponse avant de réécrire.",
+        "reason_required": "Dites brièvement pourquoi.",
+        "not_specialist": "Cela ne peut pas se faire ici."
+      }
+    },
+    "report": {
+      "title": "Un problème avec cette annonce ?",
+      "open": "Signaler un problème",
+      "placeholder": "Dites brièvement ce qui ne va pas",
+      "send": "Envoyer le signalement",
+      "cancel": "Annuler",
+      "sent": "Merci - nos modérateurs vont l'examiner.",
+      "staffTitle": "Modérateur de la plateforme",
+      "staffPlaceholder": "Pourquoi l'annonce est retirée",
+      "suspend": "Retirer l'annonce",
+      "restore": "Rétablir l'annonce",
+      "err": {
+        "unauth": "Veuillez vous connecter pour signaler.",
+        "not_found": "Cette annonce n'est plus disponible.",
+        "reason_required": "Indiquez brièvement ce qui ne va pas.",
+        "forbidden": "Cela ne peut pas être fait ici.",
+        "upstream": "Envoi impossible - réessayez."
+      },
+      "staffErr": {
+        "unauth": "Veuillez vous reconnecter.",
+        "not_found": "L'annonce est introuvable.",
+        "reason_required": "Indiquez brièvement pourquoi l'annonce est retirée.",
+        "forbidden": "Vous n'avez pas le droit de modérer les annonces.",
+        "upstream": "Enregistrement impossible - réessayez."
+      }
+    }
   }
 }

@@ -37,11 +37,18 @@ const FALLBACK: [number, number] = [14.4212535, 50.0874654];
 export function ZoneField({
   value,
   onChange,
+  /**
+   * Откуда брать подписи. Поле одно на зону выезда мастера (DB) и зону жизни
+   * мини-паспорта (DN) — это одно и то же расстояние по земле, — а слова у них
+   * свои: «куда выезжаю» и «где продаю» это разные обещания.
+   */
+  ns = "cabinetSpecialist.zone",
 }: {
   value: ZoneValue;
   onChange: (patch: Partial<ZoneValue>) => void;
+  ns?: string;
 }) {
-  const t = useTranslations("cabinetSpecialist.zone");
+  const t = useTranslations(ns);
   const boxRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MlMap | null>(null);
   const markerRef = useRef<Marker | null>(null);

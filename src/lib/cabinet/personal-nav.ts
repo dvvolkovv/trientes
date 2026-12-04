@@ -45,7 +45,8 @@ export type CabinetCounter =
   | "proChats"
   | "orders"
   | "classes"
-  | "passes";
+  | "passes"
+  | "minis";
 
 export const CABINET_TILES: CabinetTileDef[] = [
   {
@@ -103,6 +104,17 @@ export const CABINET_TILES: CabinetTileDef[] = [
     icon: "🎓",
     labelKey: "dossier.title",
     hintKey: "cabinet.hub.hint.dossier",
+  },
+  // Мини-паспорта частного лица (слайс DN, ТЗ WPP раздел 20): объявление за 1–2
+  // минуты из личного кабинета. Стоит рядом с профилем специалиста: это тоже «что я
+  // предлагаю соседям», только вещью, а не работой.
+  {
+    key: "minis",
+    path: "mini",
+    icon: "🥕",
+    labelKey: "cabinetMini.title",
+    hintKey: "cabinet.hub.hint.minis",
+    counter: "minis",
   },
   {
     key: "proChats",
@@ -231,5 +243,6 @@ export const CABINET_HASH_ALIASES: Record<string, string> = {
   interests: "interests",
   specialist: "specialist",
   dossier: "dossier",
+  mini: "mini",
   mfa: "profile#security",
 };

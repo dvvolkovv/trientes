@@ -15,6 +15,7 @@ import {
   type ProPostReason,
 } from "@/lib/specialists/messages";
 import { specialistDisplayName } from "@/lib/specialists/read";
+import { miniState } from "@/lib/mini/rules";
 
 const SITE_ORIGIN = process.env.SITE_ORIGIN ?? "https://trientes.org";
 /** Сколько знаков сообщения уходит в уведомление: остальное человек прочтёт в нитке. */
@@ -151,6 +152,114 @@ export async function writeToSpecialist(
   });
   await notifyOther({
     userId: pro.id,
+    fromName: me ? specialistDisplayName(me) || (me.username ?? "") : "",
+    threadId: saved.id,
+    body: body.trim(),
+    key: "toSpecialist",
+  });
+
+  revalidatePath("/", "layout");
+  return { ok: true, threadId: saved.id };
+}
+
+/**
+ * Написать продавцу мини-паспорта (слайс DN). Своего мессенджера не заводим: нитка
+ * «человек ↔ человек» уже есть, одна на пару, со своим непрочитанным и блокировкой.
+ *
+ * От `writeToSpecialist` эта дверь отличается **только тем, чем она открывается**: там
+ * это включённый профиль специалиста, здесь — живое объявление. Пределы, блокировка и
+ * уведомления те же, и считаются тем же `validateCustomerPost`: разговор один и тот же
+ * по природе, и расхождение потолков читалось бы как случайность.
+ */
+export async function writeToMiniSeller(
+  miniIdRaw: unknown,
+  bodyRaw: unknown,
+): Promise<ProMessageResult> {
+  const userId = await requireUserId();
+  if (!userId) return { ok: false, reason: "unauth" };
+  const miniId = typeof miniIdRaw === "string" ? miniIdRaw.trim() : "";
+  const body = typeof bodyRaw === "string" ? bodyRaw.slice(0, PRO_BODY_CHARS + 1) : "";
+  if (!miniId) return { ok: false, reason: "not_found" };
+
+  const mini = await prisma.miniPassport.findUnique({
+    where: { id: miniId },
+    select: {
+      id: true,
+      publishedAt: true,
+      expiresAt: true,
+      soldOutAt: true,
+      suspendedAt: true,
+      movedToProductId: true,
+      author: {
+        select: { id: true, firstName: true, lastName: true, name: true, username: true },
+      },
+    },
+  });
+  // Снятое, проданное и истёкшее объявление новый разговор не открывает: публичного у
+  // него больше нет ничего (то же, что выключенный профиль в `writeToSpecialist`).
+  if (!mini || miniState(mini) !== "LIVE") return { ok: false, reason: "not_found" };
+
+  const seller = mini.author;
+  const thread = await prisma.specialistThread.findUnique({
+    where: { specialistUserId_customerUserId: { specialistUserId: seller.id, customerUserId: userId } },
+    select: { id: true, blockedAt: true },
+  });
+
+  const [todayCount, lastMessages] = await Promise.all([
+    prisma.specialistMessage.count({
+      where: { authorUserId: userId, side: "CUSTOMER", createdAt: { gte: startOfToday() } },
+    }),
+    thread
+      ? prisma.specialistMessage.findMany({
+          where: { threadId: thread.id },
+          orderBy: { createdAt: "desc" },
+          take: 20,
+          select: { side: true },
+        })
+      : Promise.resolve([] as { side: "SPECIALIST" | "CUSTOMER" }[]),
+  ]);
+
+  let unanswered = 0;
+  for (const m of lastMessages) {
+    if (m.side !== "CUSTOMER") break;
+    unanswered += 1;
+  }
+
+  const check = validateCustomerPost(body, {
+    blocked: thread?.blockedAt != null,
+    // Дверь открыло живое объявление — именно это здесь значит «профиль включён».
+    profileEnabled: true,
+    threadExists: thread !== null,
+    self: seller.id === userId,
+    todayCount,
+    unansweredCount: unanswered,
+  });
+  if (!check.ok) return { ok: false, reason: check.reason };
+
+  const now = new Date();
+  const saved = await prisma.$transaction(async (tx) => {
+    const row =
+      thread ??
+      (await tx.specialistThread.create({
+        data: { specialistUserId: seller.id, customerUserId: userId },
+        select: { id: true, blockedAt: true },
+      }));
+    await tx.specialistMessage.create({
+      data: { threadId: row.id, side: "CUSTOMER", authorUserId: userId, body: body.trim() },
+    });
+    await tx.specialistThread.update({
+      where: { id: row.id },
+      data: { lastMessageAt: now, customerReadAt: now },
+    });
+    return row;
+  });
+
+  const me = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { firstName: true, lastName: true, name: true, username: true },
+  });
+  await notifyOther({
+    userId: seller.id,
     fromName: me ? specialistDisplayName(me) || (me.username ?? "") : "",
     threadId: saved.id,
     body: body.trim(),

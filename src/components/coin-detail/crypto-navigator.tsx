@@ -65,6 +65,7 @@ import { CURATED_POIS, type CuratedPoi } from "@/lib/curated-pois";
 import { poiLogoSrc, showsLogoMarker } from "@/lib/poi-markers";
 import { buildLogoMarkerElement } from "@/lib/logo-marker";
 import type { MapSpecialist } from "@/lib/specialists/map";
+import type { MapMini } from "@/lib/mini/map";
 import { NavigationController, type NavigationCallbacks, type NavUpdate } from "./navigation-controller";
 import { haversineMeters } from "@/lib/route-geometry";
 import { MapControls } from "@/components/coin-detail/map-controls";
@@ -282,6 +283,8 @@ export default function CryptoNavigator({
    */
   const proMarkersRef = useRef<Marker[]>([]);
   const proAbortRef = useRef<AbortController | null>(null);
+  const miniMarkersRef = useRef<Marker[]>([]);
+  const miniAbortRef = useRef<AbortController | null>(null);
   const destKeyRef = useRef<string | null>(null);
   // Точка, из которой построен нынешний маршрут: по ней видно, переехал ли
   // человек настолько, что маршрут стоит считать заново.
@@ -565,6 +568,42 @@ export default function CryptoNavigator({
     [locale, focus],
   );
 
+  /**
+   * Метки мини-паспортов частных лиц (слайс DN): кружок с кадром товара, а не с лицом
+   * продавца — соседи ищут помидоры, а не человека. Нажатие ведёт на страницу
+   * объявления; своего листа в навигаторе у объявления нет (брони и оплаты нет).
+   */
+  const syncMiniMarkers = useCallback(
+    (map: MlMap, list: MapMini[]) => {
+      miniMarkersRef.current.forEach((m) => m.remove());
+      // Объявление, ради которого карту открыли, уже отмечено знаком цели: вторая
+      // метка на тех же координатах — те самые «сдвоенные точки» (CU и DB).
+      const focused = focus?.id?.startsWith("mini:") ? focus.id.slice("mini:".length) : null;
+      miniMarkersRef.current = list.flatMap((mini) => {
+        if (!Number.isFinite(mini.lat) || !Number.isFinite(mini.lon)) return [];
+        if (focused && mini.id === focused) return [];
+        const { el, img } = buildLogoMarkerElement({
+          logoUrl: mini.photoUrl,
+          label: mini.title,
+          ringColor: BRAND_COLOR.own,
+          href: `/${locale}/mini/${mini.id}`,
+        });
+        el.classList.add("cmap-pro-logo");
+        const marker = new Marker({ element: el, anchor: "center" })
+          .setLngLat([mini.lon, mini.lat])
+          .addTo(map);
+        // Битый кадр метку не убирает: под ней нет круга слоя, и объявление осталось бы
+        // на карте ничем не отмечено (правило метки места в CD).
+        img?.addEventListener("error", () => {
+          img.remove();
+          el.textContent = mini.title.trim().slice(0, 1).toUpperCase();
+        });
+        return [marker];
+      });
+    },
+    [locale, focus],
+  );
+
   function applyDesiredMapState(map: MlMap) {
     map.setLayoutProperty("satellite", "visibility", baseRef.current === "satellite" ? "visible" : "none");
     POI_LAYERS.forEach((layer) => {
@@ -610,6 +649,19 @@ export default function CryptoNavigator({
       .then((res: { specialists?: MapSpecialist[] }) => {
         if (request !== poiSequenceRef.current || mapRef.current !== map) return;
         syncProMarkers(map, res.specialists ?? []);
+      })
+      .catch(() => {});
+
+    // Мини-паспорта — третий запрос того же кадра (слайс DN). Свой, а не поле в фиде
+    // точек: у объявления зона жизни, а не адрес, и фильтры точек к нему не применяются.
+    miniAbortRef.current?.abort();
+    const miniController = new AbortController();
+    miniAbortRef.current = miniController;
+    fetch(`/api/crypto-map/minis?bbox=${bbox}`, { signal: miniController.signal })
+      .then((r) => r.json())
+      .then((res: { minis?: MapMini[] }) => {
+        if (request !== poiSequenceRef.current || mapRef.current !== map) return;
+        syncMiniMarkers(map, res.minis ?? []);
       })
       .catch(() => {});
 
@@ -664,7 +716,7 @@ export default function CryptoNavigator({
         poiAbortRef.current = null;
         setLoading(false);
       });
-  }, [coinId, symbol, syncLogoMarkers, syncProMarkers, focus, openPoi]);
+  }, [coinId, symbol, syncLogoMarkers, syncProMarkers, syncMiniMarkers, focus, openPoi]);
 
   // Та часть карты, которую видно: на телефоне это прямоугольник окна
   // карточки, каким бы оно сейчас ни было — плиткой в пропорции банковской

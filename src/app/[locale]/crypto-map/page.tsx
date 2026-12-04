@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { prisma } from "@/lib/prisma";
 import { readAdPlaceFocus } from "@/lib/company-card/ad-page";
 import { readSpecialistFocus } from "@/lib/specialists/focus";
+import { readMiniFocus } from "@/lib/mini/focus";
 import { parseSkillFilter } from "@/lib/specialists/directory";
 import { LIVE_CARD_COMPANY, PUBLIC_COMPANY } from "@/lib/company-visibility";
 import { parseCoinSelector, parsePointId } from "@/lib/crypto-map";
@@ -150,12 +151,13 @@ export default async function CryptoMapPage({
     at?: string;
     ad?: string;
     pro?: string;
+    mini?: string;
     skill?: string;
     from?: string;
   }>;
 }) {
   const { locale } = await params;
-  const { coin, point, product, at, ad, pro, skill, from } = await searchParams;
+  const { coin, point, product, at, ad, pro, mini, skill, from } = await searchParams;
   setRequestLocale(locale);
 
   const selector = parseCoinSelector(coin);
@@ -200,6 +202,9 @@ export default async function CryptoMapPage({
     (await resolveFocus(point)) ??
     (ad ? await readAdPlaceFocus(ad, locale) : null) ??
     (pro ? await readSpecialistFocus(pro, locale) : null) ??
+    // `?mini=<id>` — зона мини-паспорта (слайс DN): та же причина, что у специалиста —
+    // строки в фиде точек у объявления нет, но знак на месте стоять обязан.
+    (mini ? await readMiniFocus(mini, locale) : null) ??
     parseAt(at);
   // Фильтр по товару (слайс BC): карта садится на полки, где он лежит, а не под ноги
   // нажавшему — единственный магазин может оказаться в другой стране.
