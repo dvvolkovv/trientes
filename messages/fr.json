@@ -34,7 +34,7 @@
       "company": "Entreprise"
     },
     "machineTranslated": "traduction automatique",
-    "showOriginal": "original",
+    "showOriginal": "d'origine",
     "kicker": {
       "section": "Section",
       "newsflow": "Flux d'actualités",
@@ -2870,6 +2870,7 @@
       "none": "aucune transaction au cours des 24 dernières heures",
       "via": "via {coin}",
       "quiet": "Paires sans transactions au cours des 24 dernières heures : {count}",
+      "quietAt": "vérifié {at}",
       "readAt": "lu {at}"
     },
     "audit": {

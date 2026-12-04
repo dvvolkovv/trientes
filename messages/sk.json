@@ -2870,6 +2870,7 @@
       "none": "žiadne obchody za posledných 24 hodín",
       "via": "cez {coin}",
       "quiet": "Páry bez obchodov za posledných 24 hodín: {count}",
+      "quietAt": "skontrolované {at}",
       "readAt": "načítané {at}"
     },
     "audit": {

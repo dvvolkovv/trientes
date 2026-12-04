@@ -19,7 +19,13 @@
  * в строке — представитель.
  */
 
-import { readPairPrice, readSwapRegistry, type DexReadError, type FetchLike } from "@/lib/trientes-dex";
+import {
+  readPairPrice,
+  readSwapRegistry,
+  type DexReadError,
+  type DexRegistry,
+  type FetchLike,
+} from "@/lib/trientes-dex";
 import { USD_QUOTES } from "@/lib/quote-usd";
 import {
   dexVolumeUsd,
@@ -28,6 +34,7 @@ import {
   type DexCoinVolume,
   type DexVolumeCache,
 } from "@/lib/coin-card-dex-volume";
+import { countActive } from "@/lib/dex-pair-activity";
 
 /** Адрес сайта: и обмен, и служба заявок стоят за ним же. */
 export const DEX_ORIGIN = process.env.PUBLIC_ORIGIN ?? "https://trientes.org";
@@ -104,8 +111,14 @@ function pairLabel(
 export async function readOwnDexMarket(
   card: DexMarketCard,
   fetchImpl: FetchLike = fetch,
+  /**
+   * Уже прочитанный реестр. Он один на весь обмен, и читать его на каждую
+   * карточку — девять одинаковых чтений за прогон вместо одного (живой замер
+   * 4 декабря: 45 вызовов узла вместо пяти). Не передан — читаем сами.
+   */
+  known?: DexRegistry,
 ): Promise<DexMarketResult> {
-  const registry = await readSwapRegistry(fetchImpl);
+  const registry = known ?? (await readSwapRegistry(fetchImpl));
   if ("error" in registry) return { fact: null, error: registry.error };
 
   const symbol = card.symbol.trim().toUpperCase();
@@ -181,6 +194,9 @@ export type DexMarketStats = {
   /** Пар сорвалось и пар не спрошено по бюджету прогона — молчать о них нельзя. */
   volumeFailed: number;
   volumeSkipped: number;
+  /** Запросов ряда ушло к службе и сколько пар карты считаются активными. */
+  volumeReads: number;
+  volumeActive: number;
 };
 
 /**
@@ -193,9 +209,8 @@ async function writeDexVolumes(args: {
   cardId: string;
   volume: DexCoinVolume;
   priceUsd: number | null;
-  now: Date;
 }): Promise<void> {
-  const { prisma, cardId, volume, priceUsd, now } = args;
+  const { prisma, cardId, volume, priceUsd } = args;
   for (const p of volume.pairs) {
     const data = {
       side: p.side,
@@ -203,7 +218,10 @@ async function writeDexVolumes(args: {
       via: p.via,
       coinVolume: p.coinVolume,
       volumeUsd: dexVolumeUsd(p.coinVolume, priceUsd),
-      readAt: now,
+      // Штамп — время чтения **этой** пары, а не прогона: молчащая пара взята
+      // из карты получасовой давности, и выдать её за свежее чтение значило бы
+      // соврать о свежести ровно там, где человек её и смотрит.
+      readAt: new Date(p.readAt),
     };
     await prisma.coinCardDexVolume.upsert({
       where: { cardId_pair: { cardId, pair: p.pair } },
@@ -246,6 +264,8 @@ export async function syncOwnDexMarkets(args: {
     volumeTraded: 0,
     volumeFailed: 0,
     volumeSkipped: 0,
+    volumeReads: 0,
+    volumeActive: 0,
   };
 
   const cards = await prisma.coinCard.findMany({
@@ -254,8 +274,16 @@ export async function syncOwnDexMarkets(args: {
     take: 500,
   });
 
+  // Реестр обмена — один на все карточки: он описывает сам обмен, а не монету.
+  const registry = await readSwapRegistry(fetchImpl);
+  if ("error" in registry) {
+    stats.failed = cards.length;
+    stats.errors[registry.error] = cards.length;
+    return stats;
+  }
+
   for (const card of cards) {
-    const res = await readOwnDexMarket(card, fetchImpl);
+    const res = await readOwnDexMarket(card, fetchImpl, registry);
     if (res.error) {
       // Нет пары — это не сбой карточки, а норма: таких карточек большинство.
       if (res.error !== "pair_not_found") {
@@ -285,7 +313,7 @@ export async function syncOwnDexMarkets(args: {
     if (volume.complete) {
       stats.volumePairs += volume.pairs.length;
       stats.volumeTraded += volume.traded;
-      await writeDexVolumes({ prisma, cardId: card.id, volume, priceUsd: res.fact.priceUsd, now });
+      await writeDexVolumes({ prisma, cardId: card.id, volume, priceUsd: res.fact.priceUsd });
     }
     const existing = await prisma.coinCardMarket.findFirst({
       where: { cardId: card.id, kind: "DEX", exchangeName: OWN_DEX_NAME },
@@ -326,5 +354,7 @@ export async function syncOwnDexMarkets(args: {
     }
     stats.written++;
   }
+  stats.volumeReads = cache.reads;
+  stats.volumeActive = countActive(cache.store);
   return stats;
 }

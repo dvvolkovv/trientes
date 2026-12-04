@@ -73,9 +73,15 @@ async function main(): Promise<void> {
     return;
   }
   // Срез полей у прогона свой — Prisma-клиент шире его PrismaLike.
+  //
+  // Бюджет поднят: его потолок в 24 чтения сторожит прогон воркера, который
+  // ходит раз в две минуты и опирается на карту окон. Человек, запустивший
+  // посев руками, ждёт полного обхода, а не обрезанного — пусть он и займёт
+  // пять минут при пределе чужой стороны в 30 запросов в минуту.
   const stats = await syncOwnDexMarkets({
     prisma: prisma as unknown as PrismaLike,
     cardId: cardArg,
+    maxReads: 400,
   });
   console.log("записано рынков:", stats.written, "сбоев:", stats.failed, stats.errors);
   console.log(

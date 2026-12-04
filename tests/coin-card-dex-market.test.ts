@@ -179,6 +179,8 @@ describe("syncOwnDexMarkets", () => {
       volumeTraded: 0,
       volumeFailed: 0,
       volumeSkipped: 0,
+      volumeReads: 0,
+      volumeActive: 0,
     });
     expect(writes).toHaveLength(0);
   });

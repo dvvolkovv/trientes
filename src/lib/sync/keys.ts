@@ -20,6 +20,10 @@ export const KEYS = {
   // спрос бывает и о том, что нам так и не отдали.
   marketsAsked: "snapshot:markets:asked",
   tickers: (id: string) => `tickers:${id}`,
+  // Окна суточного объёма по парам нашего обмена. Переживает перезапуск воркера:
+  // без карты каждый прогон читал бы все сто три пары заново, а пределы чужой
+  // стороны этого не дают (`dex-pair-activity.ts`).
+  dexWindows: "dex:volume:windows",
 } as const;
 
 // TTLs sized to outlive the worker sync cadence (10/30/30 min on CoinGecko Free tier).
@@ -35,6 +39,7 @@ export const TTL = {
   markets: 86400,
   marketsAsked: 86400 * 7,  // 7d — очередь должна помнить спросы дольше, чем живёт само табло          // 24h — quotes are delayed anyway; survives an upstream outage, board shows its own asOf stamp
   tickers: 900,            // 15 min — bounds CoinGecko /tickers calls on the free tier
+  dexWindows: 86400 * 2,   // 2d — дольше получасового срока молчащей пары и переживает простой
 } as const;
 
 export const HISTORY_KEY = (id: string, timeframe: string) => `coin:history:${id}:${timeframe}`;

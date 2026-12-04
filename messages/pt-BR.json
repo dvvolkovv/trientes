@@ -2870,6 +2870,7 @@
       "none": "nenhuma negociação nas últimas 24 horas",
       "via": "via {coin}",
       "quiet": "Pares sem negociações nas últimas 24 horas: {count}",
+      "quietAt": "verificado em {at}",
       "readAt": "lido {at}"
     },
     "audit": {

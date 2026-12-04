@@ -2870,6 +2870,7 @@
       "none": "直近24時間に取引なし",
       "via": "{coin}経由",
       "quiet": "直近24時間に取引のなかったペア: {count}",
+      "quietAt": "確認日時: {at}",
       "readAt": "取得 {at}"
     },
     "audit": {

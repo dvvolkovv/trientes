@@ -2870,6 +2870,7 @@
       "none": "nema trgovanja u posljednja 24 sata",
       "via": "putem {coin}",
       "quiet": "Parovi bez trgovanja u posljednja 24 sata: {count}",
+      "quietAt": "provjereno {at}",
       "readAt": "očitano {at}"
     },
     "audit": {
@@ -4290,7 +4291,7 @@
       "where": {
         "onsite": "kod prodavatelja",
         "visit": "kod vas",
-        "online": "online"
+        "online": "na mreži"
       },
       "level": {
         "beginner": "početnik",
@@ -4299,7 +4300,7 @@
       },
       "format": {
         "studio": "u studiju",
-        "online": "online"
+        "online": "na mreži"
       },
       "transferable": {
         "yes": "da",

@@ -2870,6 +2870,7 @@
       "none": "son 24 saatte işlem yok",
       "via": "{coin} üzerinden",
       "quiet": "Son 24 saatte işlem olmayan pariteler: {count}",
+      "quietAt": "kontrol edildi {at}",
       "readAt": "{at} tarihinde okundu"
     },
     "audit": {

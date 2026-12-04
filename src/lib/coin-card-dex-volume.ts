@@ -16,6 +16,11 @@
  * запросов в минуту. Обход идёт по одному с паузой, бюджет назван вслух, и
  * обрезанный обход объём не перезаписывает: заниженная сумма хуже вчерашней
  * верной.
+ *
+ * Поэтому же обход **не читает всё подряд**: окно пары живёт в карте
+ * `dex-pair-activity.ts` со своим сроком — активная пара две минуты, молчащая
+ * полчаса. Обычный прогон тратит десяток запросов вместо ста трёх, и благодаря
+ * этому ходит раз в две минуты, а не раз в час.
  */
 
 import {
@@ -27,13 +32,32 @@ import {
   type DexPair,
   type DexPairWindow,
 } from "@/lib/dex-candles";
+import {
+  isWindowFresh,
+  lastTradeAtOf,
+  type DexWindowEntry,
+  type DexWindowStore,
+} from "@/lib/dex-pair-activity";
 import type { FetchLike } from "@/lib/trientes-dex";
 
-/** Пауза между запросами к службе: 27 в минуту при её пределе 30. */
-export const DEX_VOLUME_PACE_MS = 2_200;
+/**
+ * Пауза между запросами к службе: 20 в минуту при её пределе 30.
+ *
+ * Прежние 2,2 с (27 в минуту) оставляли живым людям на `/exchange` три запроса
+ * в минуту из тридцати, и всё время обхода их графики упирались в 429. Теперь
+ * прогон берёт две трети зоны, а не девять десятых, — и ходит он чаще, потому
+ * что молчащие пары спрашиваются редко (`dex-pair-activity.ts`).
+ */
+export const DEX_VOLUME_PACE_MS = 3_000;
 
-/** Сколько запросов ряда допустимо за один прогон. Сверх — обход обрезан. */
-export const DEX_VOLUME_MAX_READS = 160;
+/**
+ * Сколько запросов ряда допустимо за один прогон. Сверх — обход обрезан.
+ *
+ * При прогоне раз в две минуты это потолок, а не норма: обычный прогон читает
+ * десяток активных пар, остальные берёт из кэша. Потолок сторожит случай, когда
+ * активных пар станет много: обход обрежется и скажет это числом.
+ */
+export const DEX_VOLUME_MAX_READS = 24;
 
 /** Срок одного запроса: служба своя и отвечает за доли секунды. */
 export const DEX_VOLUME_TIMEOUT_MS = 8_000;
@@ -54,13 +78,18 @@ export type DexCoinPair = {
   via: string | null;
   /** Объём за окно **в монете карточки**; ноль — сделок не было. */
   coinVolume: number;
+  /**
+   * Когда это окно прочитано, мс эпохи. Штамп строки разбивки — он, а не время
+   * прогона: молчащая пара взята из кэша, и выдавать её за свежее чтение нельзя.
+   */
+  readAt: number;
 };
 
 export type DexCoinVolume = {
   pairs: DexCoinPair[];
   /** Сумма по парам, в монете карточки. */
   coinVolume: number;
-  /** Пар спрошено, пар с сделками, пар сорвалось, пар не спрошено по бюджету. */
+  /** Пар разобрано (чтением или из карты), с сделками, сбоев, пропусков. */
   asked: number;
   traded: number;
   failed: number;
@@ -106,12 +135,20 @@ export function dexVolumeUsd(coinVolume: number, priceUsd: number | null | undef
 export type DexVolumeCache = {
   pairs: DexPair[] | null;
   /** Прочитанное окно пары; `null` — пара сорвалась (ряда нет или служба молчит). */
-  windows: Map<string, DexPairWindow | null>;
+  windows: Map<string, DexWindowEntry | null>;
   reads: number;
+  /**
+   * Карта окон, переживающая прогон: молчащая пара читается раз в полчаса, и
+   * между прогонами её окно берётся отсюда. Пустая карта — обычное начало, а не
+   * сбой: первый прогон прочитает всё, что уложится в бюджет.
+   */
+  store: DexWindowStore;
+  /** Ключи, прочитанные **у службы** в этом прогоне: их и надо сохранить. */
+  touched: Set<string>;
 };
 
-export function newDexVolumeCache(): DexVolumeCache {
-  return { pairs: null, windows: new Map(), reads: 0 };
+export function newDexVolumeCache(store: DexWindowStore = {}): DexVolumeCache {
+  return { pairs: null, windows: new Map(), reads: 0, store, touched: new Set() };
 }
 
 const sleep = (ms: number) => (ms > 0 ? new Promise((r) => setTimeout(r, ms)) : Promise.resolve());
@@ -137,21 +174,31 @@ async function readPairList(
   }
 }
 
-/** Окно одной пары. Сорвалось — `null`, и это не ноль. */
+/** Окно одной пары вместе с её активностью. Сорвалось — `null`, и это не ноль. */
 async function readPairWindow(
   pair: DexPair,
   fetchImpl: FetchLike,
   origin: string,
   now: Date,
   windowMs: number,
-): Promise<DexPairWindow | null> {
+): Promise<DexWindowEntry | null> {
   try {
     const res = await fetchImpl(`${origin}${DEX_CANDLES_API}/${pair.key}/1h`, {
       signal: AbortSignal.timeout(DEX_VOLUME_TIMEOUT_MS),
     });
     if (!res.ok) return null;
     const parsed = parseDexCandles(await res.json(), { pair, interval: "1h" });
-    return parsed ? windowVolumes(parsed.candles, now, windowMs) : null;
+    if (!parsed) return null;
+    const window = windowVolumes(parsed.candles, now, windowMs);
+    if (!window) return null;
+    // Активность берётся из того же ответа: ряд уходит на двадцать пять суток,
+    // и второго запроса ради признака «торговала ли пара» не нужно.
+    return {
+      base: window.base,
+      quote: window.quote,
+      lastTradeAt: lastTradeAtOf(parsed.candles),
+      readAt: now.getTime(),
+    };
   } catch {
     return null;
   }
@@ -203,14 +250,28 @@ export async function readCoinDexVolume(args: {
   for (const pair of mine) {
     let window = cache.windows.get(pair.key);
     if (window === undefined) {
-      if (cache.reads >= maxReads) {
-        skipped++;
-        continue;
+      // Карта прошлых прогонов: годное окно спрашивать незачем. Срок у неё свой
+      // у каждой пары — по её активности, а не один на всех.
+      const kept = cache.store[pair.key];
+      if (kept && isWindowFresh(kept, now.getTime())) {
+        window = kept;
+        cache.windows.set(pair.key, window);
+      } else {
+        if (cache.reads >= maxReads) {
+          skipped++;
+          continue;
+        }
+        if (cache.reads > 0) await sleep(paceMs);
+        cache.reads++;
+        window = await readPairWindow(pair, fetchImpl, args.origin, now, windowMs);
+        cache.windows.set(pair.key, window);
+        // Сорвавшееся чтение в карту не кладём: прежняя запись честнее пустоты,
+        // а её срок сам позовёт прочитать снова.
+        if (window) {
+          cache.store[pair.key] = window;
+          cache.touched.add(pair.key);
+        }
       }
-      if (cache.reads > 0) await sleep(paceMs);
-      cache.reads++;
-      window = await readPairWindow(pair, fetchImpl, args.origin, now, windowMs);
-      cache.windows.set(pair.key, window);
     }
     if (!window) {
       failed++;
@@ -223,6 +284,7 @@ export async function readCoinDexVolume(args: {
       counter: pair.side === "base" ? pair.quote : pair.base,
       via: pair.via,
       coinVolume: coinVolumeOf(window, pair.side),
+      readAt: window.readAt,
     });
   }
 

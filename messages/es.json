@@ -2870,6 +2870,7 @@
       "none": "sin operaciones en las últimas 24 horas",
       "via": "a través de {coin}",
       "quiet": "Pares sin operaciones en las últimas 24 horas: {count}",
+      "quietAt": "comprobado {at}",
       "readAt": "leído {at}"
     },
     "audit": {

@@ -2870,6 +2870,7 @@
       "none": "지난 24시간 동안 거래 없음",
       "via": "{coin}을 통해",
       "quiet": "지난 24시간 동안 거래가 없는 페어: {count}",
+      "quietAt": "{at} 확인됨",
       "readAt": "{at}에 읽음"
     },
     "audit": {

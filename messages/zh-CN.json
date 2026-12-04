@@ -2870,6 +2870,7 @@
       "none": "过去24小时内无交易",
       "via": "通过{coin}",
       "quiet": "过去24小时无交易的交易对：{count}",
+      "quietAt": "已于 {at} 检查",
       "readAt": "读取于{at}"
     },
     "audit": {

@@ -2870,6 +2870,7 @@
       "none": "no trades over the last 24 hours",
       "via": "through {coin}",
       "quiet": "Pairs without trades over the last 24 hours: {count}",
+      "quietAt": "checked {at}",
       "readAt": "read {at}"
     },
     "audit": {

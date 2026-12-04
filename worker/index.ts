@@ -14,6 +14,7 @@ import { fetchCoinPaprikaExchanges, fetchCoinPaprikaExchangeDetail } from "../sr
 import { fetchCoinloreExchanges, fetchCoinlorePairs } from "../src/lib/coinlore";
 import { CpHttpError, CpQuotaBlockedError } from "../src/lib/coinpaprika-http";
 import { RUN_COINPAPRIKA, RUN_COINLORE, recordRun } from "../src/lib/sync/run-state";
+import { KEYS, TTL } from "../src/lib/sync/keys";
 import { installQuotaCounter } from "../src/lib/quota/install";
 import { planRun } from "../src/lib/quota/plan";
 import { QUOTA_SERVICES } from "../src/lib/quota/budget";
@@ -32,6 +33,8 @@ import { ALL_CEX_IDS, getSnapshots } from "../src/lib/cex-snapshot";
 import { seedCardMarkets } from "../src/lib/coin-card-market-seed";
 import { fetchLlamaPrices } from "../src/lib/defillama";
 import { syncOwnDexMarkets } from "../src/lib/coin-card-dex-market";
+import { newDexVolumeCache } from "../src/lib/coin-card-dex-volume";
+import { parseWindowStore, type DexWindowStore } from "../src/lib/dex-pair-activity";
 import { expireStaleClaims } from "../src/lib/coin-card-claim";
 import { syncChainFacts } from "../src/lib/coin-card-chain-facts";
 import { syncCardSupply } from "../src/lib/coin-card-supply";
@@ -759,24 +762,60 @@ async function runListingSweepJob() {
  * иначе новый рынок простоит без цены до следующего десятиминутного прогона.
  */
 /**
- * Рынок нашего собственного обмена. Чаще раза в час незачем: цену пишет не
- * биржевой снимок, а сеть, и она отвечает на каждый запрос заново — а индекс
- * всё равно пересчитывается прогоном `runCardMarketSync` каждые десять минут.
+ * Рынок нашего собственного обмена: цена и суточный объём по всем парам монеты.
+ *
+ * Ходит раз в две минуты, а не раз в час, как было до 4 декабря. Часовой шаг
+ * был виден глазом: обмен USDC→TAL в 17:00 попал в карточку в 17:50, а рядом
+ * всё это время стояли $508 от сделки, уже выпавшей из суточного окна. Чаще
+ * ходить мешал бюджет чужой стороны (зона `swap_candles` на rpc2 — 30 запросов
+ * в минуту, а пар у карточек сто три); теперь окно каждой пары живёт со своим
+ * сроком по её активности, и обычный прогон тратит десяток запросов из
+ * двадцати четырёх допустимых.
+ *
+ * Прогон идёт дольше шага расписания при холодной карте, поэтому стоит
+ * сторож: два обхода разом поделили бы бюджет и оба обрезались бы.
  */
+let ownDexRunning = false;
+
 async function runOwnDexMarketJob() {
+  if (ownDexRunning) return;
+  ownDexRunning = true;
   const t0 = Date.now();
   try {
-    const stats = await syncOwnDexMarkets({ prisma: prisma as never });
-    if (stats.written > 0 || stats.failed > 0) {
+    // Карта окон прошлых прогонов. Её нет (Redis лёг, ключ истёк) — прогон
+    // читает сам, просто упирается в бюджет: это медленнее, а не неверно.
+    let store: DexWindowStore = {};
+    try {
+      const cached = await redis.get(KEYS.dexWindows);
+      store = parseWindowStore(cached ? JSON.parse(cached) : null);
+    } catch {
+      store = {};
+    }
+    const cache = newDexVolumeCache(store);
+    const stats = await syncOwnDexMarkets({ prisma: prisma as never, cache });
+    // Сохраняем всю карту, а не только прочитанное: иначе запись о молчащей
+    // паре терялась бы, и её срок в полчаса не значил бы ничего.
+    if (cache.touched.size > 0) {
+      try {
+        await redis.set(KEYS.dexWindows, JSON.stringify(cache.store), "EX", TTL.dexWindows);
+      } catch {
+        // Не сохранилось — следующий прогон прочитает заново. Работу не роняем.
+      }
+    }
+    // Молчит прогон, которому нечего сказать: строка о девяти карточках без
+    // единого чтения каждые две минуты утопила бы лог (правило слайса AA).
+    if (stats.failed > 0 || stats.volumeReads > 0) {
       console.log(
         `[worker] own-dex markets ok: ${stats.written} written, ${stats.failed} failed ` +
           `${JSON.stringify(stats.errors)}; volume: ${stats.volumeTraded}/${stats.volumePairs} ` +
-          `pairs traded, ${stats.volumeFailed} failed, ${stats.volumeSkipped} skipped ` +
-          `in ${Date.now() - t0}ms`,
+          `pairs traded, ${stats.volumeReads} read, ${stats.volumeActive} active, ` +
+          `${stats.volumeFailed} failed, ${stats.volumeSkipped} skipped in ${Date.now() - t0}ms`,
       );
     }
   } catch (err) {
     console.error("[worker] own-dex markets failed:", err);
+  } finally {
+    ownDexRunning = false;
   }
 }
 
@@ -972,7 +1011,7 @@ async function main() {
   // с опорной из последнего снимка, и без свежей опоры он отказывается сеять.
   cron.schedule("12 * * * *", () => void runCardedCoinPriceSync());
   cron.schedule("40 4 * * *", () => void runCardMarketSeedJob());
-  cron.schedule("50 * * * *", () => void runOwnDexMarketJob());
+  cron.schedule("*/2 * * * *", () => void runOwnDexMarketJob());
   cron.schedule("0 4 * * *", () => void runCleanup());
   // Отчёт здоровья — в 06:00 UTC (09:00 МСК): после всех ночных прогонов, чтобы
   // их свежесть считалась по уже прошедшим, а не по ещё не начавшимся.

@@ -216,3 +216,73 @@ describe("readCoinDexVolume", () => {
     expect(calls).toHaveLength(6);
   });
 });
+
+/**
+ * Карта окон между прогонами. Ровно она позволила ходить раз в две минуты
+ * вместо раза в час: читается только то, чей срок вышел.
+ */
+describe("карта окон между прогонами", () => {
+  it("годное окно из карты не спрашивается у службы, и штамп строки — прежний", async () => {
+    const { fetchImpl, calls } = serviceOf(ALL_TAL);
+    const readAt = NOW.getTime() - 60_000;
+    // Молчащая пара прочитана минуту назад: её срок — полчаса.
+    const cache = newDexVolumeCache({
+      "TAL-USDT": { base: 0, quote: 0, lastTradeAt: null, readAt },
+    });
+    const res = await readCoinDexVolume({
+      symbol: "TAL",
+      cache,
+      fetchImpl,
+      origin: "https://x",
+      now: NOW,
+      paceMs: 0,
+    });
+    expect(calls.some((c) => c.includes("TAL-USDT/1h"))).toBe(false);
+    expect(res.complete).toBe(true);
+    // Штамп строки — время того чтения, а не прогона: иначе блок обещал бы
+    // свежесть, которой у этой пары нет.
+    expect(res.pairs.find((p) => p.key === "TAL-USDT")?.readAt).toBe(readAt);
+  });
+
+  it("торговавшая пара перечитывается через две минуты, молчащая ждёт полчаса", async () => {
+    const { fetchImpl, calls } = serviceOf(ALL_TAL);
+    const fiveMinAgo = NOW.getTime() - 5 * 60_000;
+    const cache = newDexVolumeCache({
+      "TRI-TAL": { base: 5, quote: 0.5, lastTradeAt: fiveMinAgo, readAt: fiveMinAgo },
+      "TAL-USDT": { base: 0, quote: 0, lastTradeAt: null, readAt: fiveMinAgo },
+    });
+    await readCoinDexVolume({
+      symbol: "TAL",
+      cache,
+      fetchImpl,
+      origin: "https://x",
+      now: NOW,
+      paceMs: 0,
+    });
+    const asked = calls.filter((c) => c.includes("/1h"));
+    expect(asked.some((c) => c.includes("TRI-TAL"))).toBe(true);
+    expect(asked.some((c) => c.includes("TAL-USDT"))).toBe(false);
+  });
+
+  it("прочитанное ложится в карту, сорвавшееся — нет", async () => {
+    // У `TAL-USDC` ряда нет: служба отвечает 404. Такую пару в карту класть
+    // нельзя — иначе её сбой застыл бы в ней на полчаса.
+    const series = { ...ALL_TAL } as Record<string, number[]>;
+    delete series["TAL-USDC"];
+    const { fetchImpl } = serviceOf(series);
+    const cache = newDexVolumeCache();
+    await readCoinDexVolume({
+      symbol: "TAL",
+      cache,
+      fetchImpl,
+      origin: "https://x",
+      now: NOW,
+      paceMs: 0,
+    });
+    expect(Object.keys(cache.store).sort()).toEqual(["TAL-DOT", "TAL-USDT", "TRI-TAL", "ZEC-TAL"]);
+    expect(cache.store["TAL-USDC"]).toBeUndefined();
+    // Активность снята из того же ответа: у `TRI-TAL` сделки были, у `TAL-USDT` нет.
+    expect(cache.store["TRI-TAL"].lastTradeAt).not.toBeNull();
+    expect(cache.store["TAL-USDT"].lastTradeAt).toBeNull();
+  });
+});

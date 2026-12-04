@@ -41,15 +41,23 @@ export async function DexVolumeBlock({
   // стояли бы два числа одного смысла, посчитанных по-разному.
   const usdRows = rows.filter((r) => r.volumeUsd != null);
   const usdTotal = usdRows.length > 0 ? usdRows.reduce((s, r) => s + (r.volumeUsd ?? 0), 0) : null;
-  const at = new Date(
-    rows.reduce<Date>((max, r) => {
-      const d = new Date(r.readAt);
-      return d > max ? d : max;
-    }, new Date(0)),
-  )
-    .toISOString()
-    .slice(0, 16)
-    .replace("T", " ");
+  // Пары читаются с разным сроком: торговавшие — раз в две минуты, молчащие —
+  // раз в полчаса (`dex-pair-activity.ts`). Поэтому один штамп на весь блок
+  // соврал бы в одну из двух сторон: по самому свежему чтению — о молчащих, по
+  // самому ветхому — о показанных числах. Штампа два, и каждый о своём.
+  const stamp = (d: Date) => d.toISOString().slice(0, 16).replace("T", " ");
+  const oldestOf = (list: DexVolumeRow[]): Date | null =>
+    list.length === 0
+      ? null
+      : list
+          .map((r) => new Date(r.readAt))
+          .reduce((min, d) => (d < min ? d : min));
+
+  const quiet = rows.filter((r) => r.coinVolume <= 0);
+  // Свежесть показанных чисел — по самому ветхому из них: сумма верна на тот
+  // миг, когда прочитано последнее её слагаемое.
+  const at = stamp(oldestOf(traded) ?? oldestOf(rows) ?? new Date());
+  const quietAt = oldestOf(quiet);
 
   const amount = (value: number) => `${formatFeeAmount(value, 4)} ${symbol.toUpperCase()}`;
 
@@ -99,9 +107,10 @@ export async function DexVolumeBlock({
         </ul>
       )}
 
-      {traded.length > 0 && traded.length < rows.length && (
+      {quiet.length > 0 && (
         <p className="text-[11px] text-muted mt-2">
-          {t("quiet", { count: rows.length - traded.length })}
+          {t("quiet", { count: quiet.length })}
+          {quietAt && <span className="num"> · {t("quietAt", { at: stamp(quietAt) })} UTC</span>}
         </p>
       )}
       <p className="text-[11px] text-muted mt-2 num">{t("readAt", { at })} UTC</p>
