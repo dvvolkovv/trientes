@@ -167,6 +167,7 @@ model User {
   caseChecks              CaseCheck[]              @relation("CaseCheckUser")
   caseDocumentVerdicts    CaseDocument[]           @relation("CaseDocumentVerdictUser")
   productEdits            ProductEdit[]            @relation("ProductEditAuthor")
+  productAudio            ProductAudio[]           @relation("ProductAudioAuthor")
   productClaims           ProductClaim[]           @relation("ProductClaimant")
   productClaimsDecided    ProductClaim[]           @relation("ProductClaimDecider")
   productRevisions        ProductRevision[]        @relation("ProductRevisionAuthor")
@@ -2702,6 +2703,7 @@ model Product {
   supplyLines  SupplyOrderLine[]
   reorderRules ReorderRule[]
   saleLines    SaleLine[]
+  audio        ProductAudio[]
 
   @@index([category, createdAt])
   @@index([ownerCompanyId])
@@ -4583,4 +4585,49 @@ enum PassStatus {
   ISSUED
   ACTIVE
   CANCELLED
+}
+
+/// Главы аудиоверсии паспорта (ТЗ WPP 5.1). Четвёртой главы ТЗ — «Условия у продавца» —
+/// здесь нет намеренно: её текст это живые числа предложения (цена, кэшбэк, адрес), они
+/// меняются каждый день, и платный файл при каждой правке цены был бы либо сожжёнными
+/// деньгами, либо устаревшей записью. Она читается голосом устройства (слайс DL).
+enum ProductAudioChapter {
+  WHAT
+  WHO
+  HOW
+}
+
+/// Запись одной главы аудиоверсии паспорта (слайс DL).
+///
+/// Строка на главу, а не одно поле на паспорт: правка «для кого» переозвучивает одну
+/// главу, а не три, — платим за изменённое. Файл лежит в том же корне, что фото и видео
+/// паспорта, и дальше его отдаёт nginx: ни один показ страницы в чужую службу не ходит.
+model ProductAudio {
+  id        String              @id @default(cuid())
+  productId String
+  product   Product             @relation(fields: [productId], references: [id], onDelete: Cascade)
+  chapter   ProductAudioChapter
+
+  url String
+  /// Наш синтез (`true`) или своя запись автора (`false`). Своя сильнее: синтез её не
+  /// перетирает (правило BY/BZ).
+  generated Boolean @default(true)
+  voice     String?
+  style     String?
+  /// Отпечаток текста, по которому записана глава. Разошёлся — на экране честная строка
+  /// «записано по более раннему тексту»; молча переозвучивать нельзя (чужие деньги),
+  /// молча оставлять расхождение — тем более.
+  textHash  String?
+  /// Язык записи — язык паспорта, а не покупателя: описания мы не переводим (решение BB).
+  language  String  @default("en")
+  bytes     Int?
+
+  createdById String?
+  createdBy   User?   @relation("ProductAudioAuthor", fields: [createdById], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([productId, chapter])
+  @@index([productId])
 }

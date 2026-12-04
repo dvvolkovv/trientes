@@ -131,6 +131,15 @@ export const ALL_ATTR_KEYS: readonly string[] = Array.from(
   ]),
 ).sort();
 
+/** Единицы шаблонов — их печатает страница и произносит синтез аудиоверсии (DL). */
+export const ALL_ATTR_UNITS: readonly string[] = Array.from(
+  new Set(
+    [...Object.values(BY_KIND).flat(), ...Object.values(BY_CATEGORY).flat()]
+      .map((f) => f.unit)
+      .filter((u): u is string => Boolean(u)),
+  ),
+).sort();
+
 /** Все значения закрытых списков — им тоже нужны слова. */
 export const ALL_ATTR_OPTIONS: readonly { key: string; option: string }[] = Array.from(
   new Map(

@@ -1,15 +1,19 @@
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
-import { setRequestLocale, getTranslations } from "next-intl/server";
+import { setRequestLocale, getTranslations, getFormatter } from "next-intl/server";
 import { SUPPORTED_LOCALES } from "@/lib/locales";
 import { readProductBySlug } from "@/lib/products/read";
 import { canSeeDraft } from "@/lib/products/draft-access";
 import { tokenizationReadiness } from "@/lib/products/rules";
 import { passportLevel } from "@/lib/products/level";
 import { templateFor } from "@/lib/products/templates";
-import { ProductGallery, type GalleryPhoto } from "@/components/product/gallery";
+import { PassportScreen, type ScreenPhoto } from "@/components/product/passport-screen";
 import { SpeakButton } from "@/components/product/speak-button";
+import { readAudioState, playable } from "@/lib/products/audio-read";
+import { initialChannel, screenChannels } from "@/lib/products/audio";
+import { readProductOffers } from "@/lib/products/offers-read";
+import { readProductPromos } from "@/lib/promos/read";
 import { ProductReportDialog } from "@/components/product/report-dialog";
 import { WhereToBuy } from "@/components/product/where-to-buy";
 import { ClassSchedule } from "@/components/classes/schedule";
@@ -40,9 +44,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   };
 }
 
-function photosOf(raw: unknown): GalleryPhoto[] {
+function photosOf(raw: unknown): ScreenPhoto[] {
   if (!Array.isArray(raw)) return [];
-  const out: GalleryPhoto[] = [];
+  const out: ScreenPhoto[] = [];
   for (const row of raw) {
     const r = (row ?? {}) as Record<string, unknown>;
     if (typeof r.url === "string" && r.url.startsWith("/uploads/products/")) {
@@ -50,6 +54,19 @@ function photosOf(raw: unknown): GalleryPhoto[] {
     }
   }
   return out;
+}
+
+/** Деньги словами страницы; форматтер — чужой код, и цифры важнее оформления. */
+function moneyOf(
+  format: { number: (v: number, opts?: Record<string, unknown>) => string },
+  price: number,
+  currency: string,
+): string {
+  try {
+    return format.number(price, { style: "currency", currency });
+  } catch {
+    return `${price} ${currency}`;
+  }
 }
 
 function attributesOf(raw: unknown): { key: string; value: string; unit?: string }[] {
@@ -102,10 +119,16 @@ function attrValueLabel(
   return `${value} ${unit}`;
 }
 
-export default async function ProductPage({ params }: { params: Promise<Params> }) {
+export default async function ProductPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<Params>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations("products");
+  const [t, format] = await Promise.all([getTranslations("products"), getFormatter()]);
 
   const product = await readProductBySlug(slug);
   if (!product) notFound();
@@ -121,6 +144,44 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
   const photos = photosOf(product.photos);
   const attributes = attributesOf(product.attributes);
   const documents = documentsOf(product.documents);
+
+  // Баннер-экран (ТЗ 10.1): каналы считает чистая функция, пустых не бывает.
+  const asked = (await searchParams)["screen"];
+  const [audioStates, promos, offers] = await Promise.all([
+    readAudioState(product.id, product),
+    readProductPromos(product.id),
+    readProductOffers(product.id),
+  ]);
+  const chapters = playable(audioStates);
+  const manuals = documents.filter((d) => d.kind === "manual");
+  // Глава «Условия у продавца» — живые числа предложения, поэтому синтезом её не
+  // записываем (решение DL): текст собирается здесь, на языке страницы, и читается
+  // голосом устройства.
+  const first = offers.offers[0] ?? null;
+  const termsText = first
+    ? [
+        t("screen.termsSeller", { name: first.companyName }),
+        t("screen.termsPrice", {
+          // Цена — в валюте продавца и форматом страницы: «20 EUR» читается голосом
+          // как «двадцать и-ю-эр», а не как деньги.
+          price: moneyOf(format, first.price, first.currency),
+          unit: t(`whereToBuy.units.${first.unit}`),
+        }),
+        first.cashbackPercent !== null ? t("screen.termsCashback", { percent: first.cashbackPercent }) : null,
+        first.places[0]?.city ? t("screen.termsPlace", { place: first.places[0].city }) : null,
+      ]
+        .filter(Boolean)
+        .join(". ")
+    : null;
+  const channels = screenChannels({
+    photoCount: photos.length,
+    hasVideo: Boolean(product.videoUrl),
+    audioCount: chapters.length,
+    hasUsage: Boolean(product.usage?.trim()),
+    manualCount: manuals.length,
+    promoCount: promos.length,
+  });
+  const channel = initialChannel(channels, typeof asked === "string" ? asked : null);
 
   // Уровень полноты L1–L4 (ТЗ WPP, раздел 5): бейдж покупателю и список недостающего
   // продавцу в кабинете считает одна и та же чистая функция.
@@ -170,7 +231,35 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
       </nav>
 
       <div className="grid md:grid-cols-2 gap-8">
-        <ProductGallery photos={photos} videoUrl={product.videoUrl} name={product.name} closeLabel={t("close")} />
+        {channel ? (
+          <PassportScreen
+            channels={channels}
+            initial={channel}
+            photos={photos}
+            videoUrl={product.videoUrl}
+            chapters={chapters.map((c) => ({
+              chapter: c.chapter,
+              url: c.row!.url,
+              text: c.text,
+              generated: c.row!.generated,
+            }))}
+            usage={product.usage}
+            manuals={manuals.map((m) => ({
+              url: m.url,
+              label: m.label ?? t(`documentKind.${m.kind}`),
+              image: !m.url.endsWith(".pdf"),
+            }))}
+            promos={promos.map((p) => ({ id: p.id, title: p.title, body: p.body }))}
+            terms={termsText}
+            productName={product.name}
+            language={product.language}
+            locale={locale}
+          />
+        ) : (
+          <div className="flex aspect-[4/3] items-center justify-center rounded-lg bg-hairline/30 text-5xl opacity-40">
+            📦
+          </div>
+        )}
 
         <div>
           <div className="mb-2 flex flex-wrap items-center gap-2">
@@ -206,12 +295,17 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
           ) : null}
 
           <div className="flex flex-wrap gap-2 mb-6">
-            <SpeakButton
-              text={`${product.name}. ${product.description}${product.usage ? `. ${product.usage}` : ""}`}
-              lang={product.language}
-              label={t("listen")}
-              stopLabel={t("listenStop")}
-            />
+            {/* Запасной путь: записанных глав нет — читает голос устройства, как было
+                до слайса DL. Есть главы — канал «Послушать» в экране сильнее, и вторая
+                кнопка с тем же словом была бы неоднозначной (правило AI). */}
+            {chapters.length === 0 ? (
+              <SpeakButton
+                text={`${product.name}. ${product.description}${product.usage ? `. ${product.usage}` : ""}`}
+                lang={product.language}
+                label={t("listen")}
+                stopLabel={t("listenStop")}
+              />
+            ) : null}
             {!product.ownerCompanyId ? (
               <Link
                 href={`/${locale}/product/${product.slug}/claim`}
@@ -227,7 +321,10 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
             <p className="whitespace-pre-line leading-relaxed">{product.description}</p>
           </section>
 
-          {product.usage ? (
+          {/* Применение переехало каналом экрана (ТЗ 10.1, слайс DL): тот же текст
+              вторым разделом ниже — дубль, а «один факт — одно место» (правило CV).
+              Канала нет только когда применение не заполнено. */}
+          {product.usage && !channels.includes("usage") ? (
             <section className="mb-6">
               <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-2">{t("usageHeading")}</h2>
               <p className="whitespace-pre-line leading-relaxed">{product.usage}</p>
@@ -246,12 +343,16 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
       {attributes.length > 0 ? (
         <section className="mt-10">
           <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("attributesHeading")}</h2>
-          <table className="w-full text-sm border border-hairline rounded-lg overflow-hidden">
+          {/* `table-fixed` и перенос по словам: длинное значение иначе не даёт таблице
+              сжаться, и страница ехала вбок на 280 px (измерение, не глаз). */}
+          <table className="w-full table-fixed text-sm border border-hairline rounded-lg overflow-hidden">
             <tbody>
               {attributes.map((a) => (
                 <tr key={a.key} className="border-b border-hairline last:border-0">
-                  <td className="px-3 py-2 text-muted w-1/3">{attrLabels.has(a.key) ? t(`attr.${a.key}`) : a.key}</td>
-                  <td className="px-3 py-2 num">{attrValueLabel(a, t)}</td>
+                  <td className="px-3 py-2 text-muted w-1/3 break-words">
+                    {attrLabels.has(a.key) ? t(`attr.${a.key}`) : a.key}
+                  </td>
+                  <td className="px-3 py-2 num break-words">{attrValueLabel(a, t)}</td>
                 </tr>
               ))}
             </tbody>

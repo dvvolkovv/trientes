@@ -4297,7 +4297,36 @@
     "attrValuePlaceholder": "Valor",
     "attrUnitPlaceholder": "Unidad",
     "attrAdd": "Añadir una propiedad",
-    "draftNotice": "Borrador: este pasaporte es visible solo para tu empresa. No aparece en el catálogo ni en la búsqueda hasta que lo publiques en la nube de Trientes."
+    "draftNotice": "Borrador: este pasaporte es visible solo para tu empresa. No aparece en el catálogo ni en la búsqueda hasta que lo publiques en la nube de Trientes.",
+    "screen": {
+      "tabs": "Qué muestra la pantalla",
+      "channel": {
+        "overview": "Resumen",
+        "listen": "Escuchar",
+        "usage": "Cómo usar",
+        "manual": "Manual",
+        "promo": "Oferta"
+      },
+      "chapter": {
+        "WHAT": "Qué es",
+        "WHO": "Para quién es",
+        "HOW": "Cómo usarlo",
+        "TERMS": "Condiciones del vendedor"
+      },
+      "photos": "Fotos",
+      "video": "Video",
+      "manualHint": "El manual es un archivo PDF — ábrelo con el botón de abajo.",
+      "voiceSynth": "Narrado por Trientes, idioma del pasaporte: {lang}",
+      "voiceOwn": "Grabado por el autor",
+      "termsDevice": "Las condiciones del vendedor las lee tu dispositivo: los precios cambian a diario, así que no conservamos una grabación de ellos.",
+      "termsSeller": "Vendido por {name}",
+      "termsPrice": "Precio {price} por {unit}",
+      "termsCashback": "Cashback {percent} %",
+      "termsPlace": "Disponible en {place}",
+      "close": "Cerrar",
+      "termsRead": "Leer con el dispositivo",
+      "termsStop": "Detener"
+    }
   },
   "cabinetProducts": {
     "title": "Productos",
@@ -4571,6 +4600,55 @@
         "hide": "Ocultar vista previa"
       },
       "saveNext": "Guardar y continuar"
+    },
+    "audio": {
+      "heading": "Versión de audio",
+      "hint": "Los capítulos se locutan uno por uno en el idioma del pasaporte ({lang}): pagamos por cada grabación, así que editar un capítulo no vuelve a grabar los demás. Las condiciones del vendedor no se graban — los precios cambian a diario, y el dispositivo del comprador los lee en voz alta en su lugar.",
+      "empty": "Completa primero la descripción — aún no hay nada para leer.",
+      "voice": "Voz",
+      "style": "Estilo",
+      "styleName": {
+        "calm": "Tranquila",
+        "bright": "Brillante",
+        "solemn": "Solemne"
+      },
+      "chapter": {
+        "WHAT": "Qué es esto",
+        "WHO": "Para quién es",
+        "HOW": "Cómo usarlo"
+      },
+      "chapterEmpty": "Aún no hay nada para leer en este capítulo.",
+      "noRecord": "Aún no hay grabación — el dispositivo del comprador leerá el texto en voz alta.",
+      "madeBySynth": "Locutado por Trientes, voz {voice}",
+      "madeByAuthor": "Tu propia grabación",
+      "staleText": "grabado a partir de un texto anterior",
+      "voiceIt": "Locutar este capítulo",
+      "again": "Grabar de nuevo",
+      "uploadOwn": "Subir tu grabación",
+      "remove": "Eliminar",
+      "working": "Grabando…",
+      "saved": "Guardado",
+      "error": {
+        "voice_not_configured": "La síntesis de voz no está configurada en este servidor.",
+        "voice_too_long": "El texto del capítulo es demasiado largo para leerlo — acórtalo.",
+        "voice_empty": "No hay nada para leer en este capítulo.",
+        "voice_upstream": "No se pudo grabar el capítulo. Inténtalo de nuevo en unos minutos.",
+        "voice_timeout": "El servicio de voz no respondió a tiempo. Inténtalo de nuevo.",
+        "voice_daily_limit": "Se han agotado las grabaciones de hoy — las próximas estarán disponibles mañana.",
+        "chapter_empty": "No hay nada para leer en este capítulo.",
+        "bad_chapter": "Capítulo desconocido.",
+        "bad_url": "La grabación debe ser un archivo subido a Trientes.",
+        "own_recording_kept": "Se conserva tu propia grabación: elimínala primero si quieres la nuestra.",
+        "forbidden": "No tienes permiso para editar este pasaporte.",
+        "unauth": "Vuelve a iniciar sesión — la sesión ha caducado.",
+        "not_found": "Pasaporte no encontrado.",
+        "upload_failed": "No se pudo subir el archivo.",
+        "too_large": "El archivo es demasiado grande.",
+        "bad_type": "Solo archivos de audio MP3, M4A u OGG.",
+        "save_failed": "No se pudo guardar. Inténtalo de nuevo."
+      },
+      "kb": "KB",
+      "ownKeeps": "Aquí se usa su propia grabación. Quítela si prefiere la nuestra."
     }
   },
   "scanner": {
@@ -4988,7 +5066,10 @@
       "DOSSIER_REQUESTED": "Acceso al expediente solicitado",
       "CLASS_SLOTS_CREATED": "Clases añadidas al horario",
       "CLASS_SLOT_CANCELLED": "Clase cancelada",
-      "CLASS_ATTENDANCE_MARKED": "Asistencia registrada"
+      "CLASS_ATTENDANCE_MARKED": "Asistencia registrada",
+      "PRODUCT_VOICED": "Capítulo del pasaporte locutado",
+      "PRODUCT_AUDIO_SET": "Grabación propia adjunta a un capítulo del pasaporte",
+      "PRODUCT_AUDIO_REMOVED": "Grabación del capítulo del pasaporte eliminada"
     }
   },
   "cabinetTasks": {

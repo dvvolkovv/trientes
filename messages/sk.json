@@ -4297,7 +4297,36 @@
     "attrValuePlaceholder": "Hodnota",
     "attrUnitPlaceholder": "Jednotka",
     "attrAdd": "Pridať vlastnosť",
-    "draftNotice": "Návrh: tento pas je viditeľný len pre vašu spoločnosť. Nie je v katalógu ani vo vyhľadávaní, kým ho nezverejníte v cloude Trientes."
+    "draftNotice": "Návrh: tento pas je viditeľný len pre vašu spoločnosť. Nie je v katalógu ani vo vyhľadávaní, kým ho nezverejníte v cloude Trientes.",
+    "screen": {
+      "tabs": "Čo zobrazuje obrazovka",
+      "channel": {
+        "overview": "Prehľad",
+        "listen": "Počúvať",
+        "usage": "Ako používať",
+        "manual": "Príručka",
+        "promo": "Ponuka"
+      },
+      "chapter": {
+        "WHAT": "Čo to je",
+        "WHO": "Pre koho to je",
+        "HOW": "Ako to používať",
+        "TERMS": "Podmienky predajcu"
+      },
+      "photos": "Fotky",
+      "video": "Video",
+      "manualHint": "Príručka je PDF súbor — otvorte ju tlačidlom nižšie.",
+      "voiceSynth": "Nahovorené Trientes, jazyk pasu: {lang}",
+      "voiceOwn": "Nahrané autorom",
+      "termsDevice": "Podmienky predajcu číta vaše zariadenie: ceny sa denne menia, preto ich nahrávku neuchovávame.",
+      "termsSeller": "Predáva {name}",
+      "termsPrice": "Cena {price} za {unit}",
+      "termsCashback": "Cashback {percent} %",
+      "termsPlace": "Dostupné v {place}",
+      "close": "Zavrieť",
+      "termsRead": "Prečítať zariadením",
+      "termsStop": "Zastaviť"
+    }
   },
   "cabinetProducts": {
     "title": "Produkty",
@@ -4571,6 +4600,55 @@
         "hide": "Skryť náhľad"
       },
       "saveNext": "Uložiť a pokračovať"
+    },
+    "audio": {
+      "heading": "Audio verzia",
+      "hint": "Kapitoly sa nahovárajú postupne v jazyku pasu ({lang}): platíme za každú nahrávku, takže úprava jednej kapitoly neznamená nové nahratie ostatných. Podmienky predajcu sa nenahrávajú — ceny sa denne menia a namiesto toho ich nahlas prečíta zariadenie kupujúceho.",
+      "empty": "Najprv vyplňte popis — zatiaľ nie je čo nahovoriť.",
+      "voice": "Hlas",
+      "style": "Podanie",
+      "styleName": {
+        "calm": "Pokojné",
+        "bright": "Jasné",
+        "solemn": "Slávnostné"
+      },
+      "chapter": {
+        "WHAT": "Čo to je",
+        "WHO": "Pre koho to je",
+        "HOW": "Ako to používať"
+      },
+      "chapterEmpty": "V tejto kapitole zatiaľ nie je čo nahovoriť.",
+      "noRecord": "Zatiaľ žiadna nahrávka — zariadenie kupujúceho prečíta text nahlas.",
+      "madeBySynth": "Nahovorené Trientes, hlas {voice}",
+      "madeByAuthor": "Vaša vlastná nahrávka",
+      "staleText": "nahrané zo staršieho textu",
+      "voiceIt": "Nahovoriť túto kapitolu",
+      "again": "Nahrať znova",
+      "uploadOwn": "Nahrať vlastnú nahrávku",
+      "remove": "Odstrániť",
+      "working": "Nahrávanie…",
+      "saved": "Uložené",
+      "error": {
+        "voice_not_configured": "Syntéza reči nie je na tomto serveri nastavená.",
+        "voice_too_long": "Text kapitoly je príliš dlhý na prečítať nahlas — skráťte ho.",
+        "voice_empty": "V tejto kapitole nie je čo čítať nahlas.",
+        "voice_upstream": "Kapitolu sa nepodarilo nahovoriť. Skúste to o pár minút znova.",
+        "voice_timeout": "Rečová služba neodpovedala včas. Skúste to znova.",
+        "voice_daily_limit": "Dnešné nahrávky sú vyčerpané — ďalšie budú dostupné zajtra.",
+        "chapter_empty": "V tejto kapitole nie je čo čítať nahlas.",
+        "bad_chapter": "Neznáma kapitola.",
+        "bad_url": "Nahrávka musí byť súbor nahratý do Trientes.",
+        "own_recording_kept": "Vaša vlastná nahrávka zostáva: ak chcete našu, najprv ju odstráňte.",
+        "forbidden": "Nemáte oprávnenie upravovať tento pas.",
+        "unauth": "Prihláste sa znova — relácia vypršala.",
+        "not_found": "Pas sa nenašiel.",
+        "upload_failed": "Súbor sa nepodarilo nahrať.",
+        "too_large": "Súbor je príliš veľký.",
+        "bad_type": "Len zvukové súbory MP3, M4A alebo OGG.",
+        "save_failed": "Nepodarilo sa uložiť. Skúste to znova."
+      },
+      "kb": "KB",
+      "ownKeeps": "Tu sa prehráva vaša nahrávka. Odstráňte ju, ak chcete našu."
     }
   },
   "scanner": {
@@ -4988,7 +5066,10 @@
       "DOSSIER_REQUESTED": "Vyžiadaný prístup k dosiu",
       "CLASS_SLOTS_CREATED": "Hodiny pridané do rozvrhu",
       "CLASS_SLOT_CANCELLED": "Hodina zrušená",
-      "CLASS_ATTENDANCE_MARKED": "Účasť označená"
+      "CLASS_ATTENDANCE_MARKED": "Účasť označená",
+      "PRODUCT_VOICED": "Kapitola pasu nahovorená",
+      "PRODUCT_AUDIO_SET": "Kapitole pasu pripojená vlastná nahrávka",
+      "PRODUCT_AUDIO_REMOVED": "Odstránená nahrávka kapitoly pasu"
     }
   },
   "cabinetTasks": {

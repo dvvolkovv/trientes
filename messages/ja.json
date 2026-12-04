@@ -4297,7 +4297,36 @@
     "attrValuePlaceholder": "値",
     "attrUnitPlaceholder": "単位",
     "attrAdd": "プロパティを追加",
-    "draftNotice": "下書き: このパスポートはあなたの会社にのみ表示されます。Trientesクラウドに公開するまで、カタログや検索には表示されません。"
+    "draftNotice": "下書き: このパスポートはあなたの会社にのみ表示されます。Trientesクラウドに公開するまで、カタログや検索には表示されません。",
+    "screen": {
+      "tabs": "画面に表示される内容",
+      "channel": {
+        "overview": "概要",
+        "listen": "聴く",
+        "usage": "使い方",
+        "manual": "マニュアル",
+        "promo": "オファー"
+      },
+      "chapter": {
+        "WHAT": "これは何か",
+        "WHO": "誰のためのものか",
+        "HOW": "どのように使うか",
+        "TERMS": "販売条件"
+      },
+      "photos": "写真",
+      "video": "動画",
+      "manualHint": "マニュアルはPDFファイルです — 下のボタンで開いてください.",
+      "voiceSynth": "Trientesによる音声化、パスポートの言語：{lang}",
+      "voiceOwn": "著者による録音",
+      "termsDevice": "販売条件はお使いの端末が読み上げます：価格は日々変動するため、録音は保存しません.",
+      "termsSeller": "販売元 {name}",
+      "termsPrice": "価格 {price}/{unit}",
+      "termsCashback": "キャッシュバック {percent}%",
+      "termsPlace": "{place}で利用可能",
+      "close": "閉じる",
+      "termsRead": "端末で読み上げる",
+      "termsStop": "停止"
+    }
   },
   "cabinetProducts": {
     "title": "製品",
@@ -4571,6 +4600,55 @@
         "hide": "プレビューを隠す"
       },
       "saveNext": "保存して続行"
+    },
+    "audio": {
+      "heading": "音声版",
+      "hint": "各章はパスポートの言語（{lang}）で順に音声化されます：録音ごとの課金のため、ある章を編集しても他の章は再録されません。販売条件は録音されません — 価格は日々変動し、代わりに購入者の端末が読み上げます.",
+      "empty": "まず説明を入力してください — まだ読み上げる内容がありません.",
+      "voice": "声",
+      "style": "話し方",
+      "styleName": {
+        "calm": "落ち着いた",
+        "bright": "明るい",
+        "solemn": "厳粛な"
+      },
+      "chapter": {
+        "WHAT": "これは何か",
+        "WHO": "対象者",
+        "HOW": "使い方"
+      },
+      "chapterEmpty": "この章にはまだ読み上げる内容がありません.",
+      "noRecord": "まだ録音がありません — 購入者の端末がテキストを読み上げます.",
+      "madeBySynth": "Trientesによる音声化、声 {voice}",
+      "madeByAuthor": "あなた自身の録音",
+      "staleText": "以前のテキストからの録音",
+      "voiceIt": "この章を音声化",
+      "again": "録り直す",
+      "uploadOwn": "録音をアップロード",
+      "remove": "削除",
+      "working": "録音中…",
+      "saved": "保存しました",
+      "error": {
+        "voice_not_configured": "このサーバーでは音声合成が設定されていません.",
+        "voice_too_long": "章のテキストが長すぎて読み上げできません — 短くしてください.",
+        "voice_empty": "この章には読み上げる内容がありません.",
+        "voice_upstream": "章を録音できませんでした。数分後にもう一度お試しください.",
+        "voice_timeout": "音声サービスの応答がタイムアウトしました。もう一度お試しください.",
+        "voice_daily_limit": "本日の録音枠は使い切りました — 次は明日利用できます.",
+        "chapter_empty": "この章には読み上げる内容がありません。",
+        "bad_chapter": "不明な章です。",
+        "bad_url": "録音はTrientesにアップロードされたファイルである必要があります。",
+        "own_recording_kept": "ご自身の録音は残ります。こちらのものにしたい場合は、先に削除してください。",
+        "forbidden": "このパスポートを編集する権限がありません。",
+        "unauth": "再度サインインしてください — セッションの有効期限が切れています。",
+        "not_found": "パスポートが見つかりません。",
+        "upload_failed": "ファイルをアップロードできませんでした。",
+        "too_large": "ファイルサイズが大きすぎます。",
+        "bad_type": "MP3、M4A、またはOGGの音声ファイルのみです。",
+        "save_failed": "保存できませんでした。もう一度お試しください。"
+      },
+      "kb": "KB",
+      "ownKeeps": "ここではご自身の録音が使われています。こちらの音声にする場合は削除してください。"
     }
   },
   "scanner": {
@@ -4988,7 +5066,10 @@
       "DOSSIER_REQUESTED": "ドシエへのアクセスをリクエスト",
       "CLASS_SLOTS_CREATED": "スケジュールにクラスが追加されました",
       "CLASS_SLOT_CANCELLED": "クラスがキャンセルされました",
-      "CLASS_ATTENDANCE_MARKED": "出席が記録されました"
+      "CLASS_ATTENDANCE_MARKED": "出席が記録されました",
+      "PRODUCT_VOICED": "パスポートの章を音声化",
+      "PRODUCT_AUDIO_SET": "パスポートの章に自分の録音を添付",
+      "PRODUCT_AUDIO_REMOVED": "パスポートの章の録音を削除"
     }
   },
   "cabinetTasks": {

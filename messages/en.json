@@ -4297,7 +4297,36 @@
     "attrValuePlaceholder": "Value",
     "attrUnitPlaceholder": "Unit",
     "attrAdd": "Add a property",
-    "draftNotice": "Draft: this passport is visible only to your company. It is not in the catalogue and not in search until you publish it to the Trientes cloud."
+    "draftNotice": "Draft: this passport is visible only to your company. It is not in the catalogue and not in search until you publish it to the Trientes cloud.",
+    "screen": {
+      "tabs": "What the screen shows",
+      "channel": {
+        "overview": "Overview",
+        "listen": "Listen",
+        "usage": "How to use",
+        "manual": "Manual",
+        "promo": "Offer"
+      },
+      "chapter": {
+        "WHAT": "What this is",
+        "WHO": "Who it is for",
+        "HOW": "How to use it",
+        "TERMS": "Seller terms"
+      },
+      "photos": "Photos",
+      "video": "Video",
+      "manualHint": "The manual is a PDF file — open it with the button below.",
+      "voiceSynth": "Voiced by Trientes, language of the passport: {lang}",
+      "voiceOwn": "Recorded by the author",
+      "termsDevice": "Seller terms are read by your device: prices change daily, so we do not keep a recording of them.",
+      "termsSeller": "Sold by {name}",
+      "termsPrice": "Price {price} per {unit}",
+      "termsCashback": "Cashback {percent}%",
+      "termsPlace": "Available in {place}",
+      "close": "Close",
+      "termsRead": "Read it out",
+      "termsStop": "Stop"
+    }
   },
   "cabinetProducts": {
     "title": "Products",
@@ -4571,6 +4600,55 @@
         "hide": "Hide preview"
       },
       "saveNext": "Save and continue"
+    },
+    "audio": {
+      "heading": "Audio version",
+      "hint": "Chapters are voiced one by one in the language of the passport ({lang}): we pay per recording, so editing one chapter does not re-record the others. Seller terms are not recorded — prices change daily, and a buyer's device reads them aloud instead.",
+      "empty": "Fill in the description first — there is nothing to read out yet.",
+      "voice": "Voice",
+      "style": "Delivery",
+      "styleName": {
+        "calm": "Calm",
+        "bright": "Bright",
+        "solemn": "Solemn"
+      },
+      "chapter": {
+        "WHAT": "What this is",
+        "WHO": "Who it is for",
+        "HOW": "How to use it"
+      },
+      "chapterEmpty": "Nothing to read out in this chapter yet.",
+      "noRecord": "No recording yet — the buyer's device will read the text aloud.",
+      "madeBySynth": "Voiced by Trientes, voice {voice}",
+      "madeByAuthor": "Your own recording",
+      "staleText": "recorded from an earlier text",
+      "voiceIt": "Voice this chapter",
+      "again": "Record again",
+      "uploadOwn": "Upload your recording",
+      "remove": "Remove",
+      "working": "Recording…",
+      "saved": "Saved",
+      "error": {
+        "voice_not_configured": "Speech synthesis is not set up on this server.",
+        "voice_too_long": "The chapter text is too long to read out — shorten it.",
+        "voice_empty": "There is nothing to read out in this chapter.",
+        "voice_upstream": "Could not record the chapter. Try again in a few minutes.",
+        "voice_timeout": "The speech service did not answer in time. Try again.",
+        "voice_daily_limit": "Today's recordings are used up — the next ones are available tomorrow.",
+        "chapter_empty": "There is nothing to read out in this chapter.",
+        "bad_chapter": "Unknown chapter.",
+        "bad_url": "A recording must be a file uploaded to Trientes.",
+        "own_recording_kept": "Your own recording stays: remove it first if you want ours.",
+        "forbidden": "You do not have the right to edit this passport.",
+        "unauth": "Sign in again — the session has expired.",
+        "not_found": "Passport not found.",
+        "upload_failed": "Could not upload the file.",
+        "too_large": "The file is too large.",
+        "bad_type": "Only MP3, M4A or OGG audio files.",
+        "save_failed": "Could not save. Try again."
+      },
+      "kb": "KB",
+      "ownKeeps": "Your own recording is used here. Remove it if you want ours instead."
     }
   },
   "scanner": {
@@ -4988,7 +5066,10 @@
       "DOSSIER_REQUESTED": "Dossier access requested",
       "CLASS_SLOTS_CREATED": "Classes added to the schedule",
       "CLASS_SLOT_CANCELLED": "Class cancelled",
-      "CLASS_ATTENDANCE_MARKED": "Attendance marked"
+      "CLASS_ATTENDANCE_MARKED": "Attendance marked",
+      "PRODUCT_VOICED": "Passport chapter voiced",
+      "PRODUCT_AUDIO_SET": "Own recording attached to a passport chapter",
+      "PRODUCT_AUDIO_REMOVED": "Passport chapter recording removed"
     }
   },
   "cabinetTasks": {

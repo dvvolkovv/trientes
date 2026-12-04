@@ -4297,7 +4297,36 @@
     "attrValuePlaceholder": "Wert",
     "attrUnitPlaceholder": "Einheit",
     "attrAdd": "Eigenschaft hinzufügen",
-    "draftNotice": "Entwurf: Dieser Produktpass ist nur für Ihr Unternehmen sichtbar. Er erscheint weder im Katalog noch in der Suche, bis Sie ihn in der Trientes-Cloud veröffentlichen."
+    "draftNotice": "Entwurf: Dieser Produktpass ist nur für Ihr Unternehmen sichtbar. Er erscheint weder im Katalog noch in der Suche, bis Sie ihn in der Trientes-Cloud veröffentlichen.",
+    "screen": {
+      "tabs": "Was der Bildschirm zeigt",
+      "channel": {
+        "overview": "Übersicht",
+        "listen": "Anhören",
+        "usage": "Verwendung",
+        "manual": "Handbuch",
+        "promo": "Angebot"
+      },
+      "chapter": {
+        "WHAT": "Was das ist",
+        "WHO": "Für wen es ist",
+        "HOW": "Wie es verwendet wird",
+        "TERMS": "Verkaufsbedingungen"
+      },
+      "photos": "Fotos",
+      "video": "Video",
+      "manualHint": "Das Handbuch ist eine PDF-Datei — öffnen Sie es mit der Schaltfläche unten.",
+      "voiceSynth": "Vertont von Trientes, Sprache des Passes: {lang}",
+      "voiceOwn": "Vom Autor aufgenommen",
+      "termsDevice": "Die Verkaufsbedingungen werden von Ihrem Gerät vorgelesen: Preise ändern sich täglich, daher speichern wir keine Aufzeichnung davon.",
+      "termsSeller": "Verkauft von {name}",
+      "termsPrice": "Preis {price} pro {unit}",
+      "termsCashback": "Cashback {percent} %",
+      "termsPlace": "Verfügbar in {place}",
+      "close": "Schließen",
+      "termsRead": "Mit dem Gerät vorlesen",
+      "termsStop": "Stopp"
+    }
   },
   "cabinetProducts": {
     "title": "Produkte",
@@ -4320,7 +4349,7 @@
       "manufacturerName": "Hersteller",
       "category": "Kategorie",
       "language": "Beschreibungssprache",
-      "gtin": "Barcode",
+      "gtin": "Strichcode",
       "description": "Beschreibung",
       "usage": "Wie es verwendet wird",
       "ingredients": "Zusammensetzung",
@@ -4571,6 +4600,55 @@
         "hide": "Vorschau ausblenden"
       },
       "saveNext": "Speichern und weiter"
+    },
+    "audio": {
+      "heading": "Audio-Version",
+      "hint": "Die Kapitel werden nacheinander in der Sprache des Passes ({lang}) vertont: Wir bezahlen pro Aufnahme, daher wird beim Bearbeiten eines Kapitels der Rest nicht neu aufgenommen. Verkaufsbedingungen werden nicht aufgenommen — die Preise ändern sich täglich, und das Gerät des Käufers liest sie stattdessen vor.",
+      "empty": "Füllen Sie zuerst die Beschreibung aus — es gibt noch nichts vorzulesen.",
+      "voice": "Stimme",
+      "style": "Sprechweise",
+      "styleName": {
+        "calm": "Ruhig",
+        "bright": "Lebhaft",
+        "solemn": "Feierlich"
+      },
+      "chapter": {
+        "WHAT": "Was das ist",
+        "WHO": "Für wen es ist",
+        "HOW": "Wie man es benutzt"
+      },
+      "chapterEmpty": "In diesem Kapitel gibt es noch nichts vorzulesen.",
+      "noRecord": "Noch keine Aufnahme — das Gerät des Käufers liest den Text stattdessen vor.",
+      "madeBySynth": "Vertont von Trientes, Stimme {voice}",
+      "madeByAuthor": "Eigene Aufnahme",
+      "staleText": "aus einem früheren Text aufgenommen",
+      "voiceIt": "Dieses Kapitel vertonen",
+      "again": "Erneut aufnehmen",
+      "uploadOwn": "Eigene Aufnahme hochladen",
+      "remove": "Entfernen",
+      "working": "Wird aufgenommen…",
+      "saved": "Gespeichert",
+      "error": {
+        "voice_not_configured": "Sprachsynthese ist auf diesem Server nicht eingerichtet.",
+        "voice_too_long": "Der Kapiteltext ist zu lang zum Vorlesen — kürzen Sie ihn.",
+        "voice_empty": "In diesem Kapitel gibt es nichts vorzulesen.",
+        "voice_upstream": "Das Kapitel konnte nicht aufgenommen werden. Versuchen Sie es in ein paar Minuten erneut.",
+        "voice_timeout": "Der Sprachdienst hat nicht rechtzeitig geantwortet. Versuchen Sie es erneut.",
+        "voice_daily_limit": "Das heutige Aufnahmekontingent ist aufgebraucht — weitere sind morgen verfügbar.",
+        "chapter_empty": "In diesem Kapitel gibt es nichts vorzulesen.",
+        "bad_chapter": "Unbekanntes Kapitel.",
+        "bad_url": "Eine Aufnahme muss eine bei Trientes hochgeladene Datei sein.",
+        "own_recording_kept": "Ihre eigene Aufnahme bleibt bestehen: Entfernen Sie sie zuerst, wenn Sie unsere möchten.",
+        "forbidden": "Sie haben keine Berechtigung, diesen Pass zu bearbeiten.",
+        "unauth": "Melden Sie sich erneut an — die Sitzung ist abgelaufen.",
+        "not_found": "Pass nicht gefunden.",
+        "upload_failed": "Die Datei konnte nicht hochgeladen werden.",
+        "too_large": "Die Datei ist zu groß.",
+        "bad_type": "Nur MP3-, M4A- oder OGG-Audiodateien.",
+        "save_failed": "Konnte nicht speichern. Versuche es erneut."
+      },
+      "kb": "KB",
+      "ownKeeps": "Hier läuft Ihre eigene Aufnahme. Entfernen Sie sie, wenn Sie unsere Vertonung möchten."
     }
   },
   "scanner": {
@@ -4988,7 +5066,10 @@
       "DOSSIER_REQUESTED": "Dossierzugriff angefordert",
       "CLASS_SLOTS_CREATED": "Zeitfenster zum Kursplan hinzugefügt",
       "CLASS_SLOT_CANCELLED": "Zeitfenster abgesagt",
-      "CLASS_ATTENDANCE_MARKED": "Anwesenheit erfasst"
+      "CLASS_ATTENDANCE_MARKED": "Anwesenheit erfasst",
+      "PRODUCT_VOICED": "Passkapitel vertont",
+      "PRODUCT_AUDIO_SET": "Eigene Aufnahme an ein Passkapitel angehängt",
+      "PRODUCT_AUDIO_REMOVED": "Aufnahme des Passkapitels entfernt"
     }
   },
   "cabinetTasks": {

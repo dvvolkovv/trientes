@@ -4297,7 +4297,36 @@
     "attrValuePlaceholder": "Valeur",
     "attrUnitPlaceholder": "Unité",
     "attrAdd": "Ajouter une propriété",
-    "draftNotice": "Brouillon : ce passeport n'est visible que par votre entreprise. Il n'apparaît ni dans le catalogue ni dans la recherche tant que vous ne le publiez pas dans le cloud Trientes."
+    "draftNotice": "Brouillon : ce passeport n'est visible que par votre entreprise. Il n'apparaît ni dans le catalogue ni dans la recherche tant que vous ne le publiez pas dans le cloud Trientes.",
+    "screen": {
+      "tabs": "Ce que l'écran affiche",
+      "channel": {
+        "overview": "Aperçu",
+        "listen": "Écouter",
+        "usage": "Mode d'emploi",
+        "manual": "Manuel",
+        "promo": "Offre"
+      },
+      "chapter": {
+        "WHAT": "De quoi il s'agit",
+        "WHO": "À qui cela s'adresse",
+        "HOW": "Comment l'utiliser",
+        "TERMS": "Conditions du vendeur"
+      },
+      "photos": "Photos",
+      "video": "Vidéo",
+      "manualHint": "Le manuel est un fichier PDF — ouvrez-le avec le bouton ci-dessous.",
+      "voiceSynth": "Voix synthétisée par Trientes, langue du passeport : {lang}",
+      "voiceOwn": "Enregistré par l'auteur",
+      "termsDevice": "Les conditions du vendeur sont lues par votre appareil : les prix changent quotidiennement, nous n'en conservons donc pas d'enregistrement.",
+      "termsSeller": "Vendu par {name}",
+      "termsPrice": "Prix {price} par {unit}",
+      "termsCashback": "Cashback {percent} %",
+      "termsPlace": "Disponible à {place}",
+      "close": "Fermer",
+      "termsRead": "Lire par l'appareil",
+      "termsStop": "Arrêter"
+    }
   },
   "cabinetProducts": {
     "title": "Produits",
@@ -4571,6 +4600,55 @@
         "hide": "Masquer l’aperçu"
       },
       "saveNext": "Enregistrer et continuer"
+    },
+    "audio": {
+      "heading": "Version audio",
+      "hint": "Les chapitres sont mis en voix un par un dans la langue du passeport ({lang}) : nous payons par enregistrement, donc modifier un chapitre ne réenregistre pas les autres. Les conditions du vendeur ne sont pas enregistrées — les prix changent chaque jour, et l’appareil de l’acheteur les lit à voix haute à la place.",
+      "empty": "Renseignez d’abord la description — il n’y a encore rien à lire.",
+      "voice": "Voix",
+      "style": "Interprétation",
+      "styleName": {
+        "calm": "Calme",
+        "bright": "Vive",
+        "solemn": "Solemnel"
+      },
+      "chapter": {
+        "WHAT": "Ce que c’est",
+        "WHO": "Pour qui c’est",
+        "HOW": "Comment l’utiliser"
+      },
+      "chapterEmpty": "Rien à lire dans ce chapitre pour l’instant.",
+      "noRecord": "Pas encore d’enregistrement — l’appareil de l’acheteur lira le texte à voix haute.",
+      "madeBySynth": "Mis en voix par Trientes, voix {voice}",
+      "madeByAuthor": "Votre propre enregistrement",
+      "staleText": "enregistré à partir d’un texte antérieur",
+      "voiceIt": "Mettre ce chapitre en voix",
+      "again": "Réenregistrer",
+      "uploadOwn": "Téléverser votre enregistrement",
+      "remove": "Supprimer",
+      "working": "Enregistrement…",
+      "saved": "Enregistré",
+      "error": {
+        "voice_not_configured": "La synthèse vocale n’est pas configurée sur ce serveur.",
+        "voice_too_long": "Le texte du chapitre est trop long pour être lu — raccourcissez-le.",
+        "voice_empty": "Il n’y a rien à lire dans ce chapitre.",
+        "voice_upstream": "Impossible d’enregistrer le chapitre. Réessayez dans quelques minutes.",
+        "voice_timeout": "Le service vocal n’a pas répondu à temps. Réessayez.",
+        "voice_daily_limit": "Les enregistrements du jour sont épuisés — les suivants seront disponibles demain.",
+        "chapter_empty": "Il n’y a rien à lire dans ce chapitre.",
+        "bad_chapter": "Chapitre inconnu.",
+        "bad_url": "Un enregistrement doit être un fichier téléversé sur Trientes.",
+        "own_recording_kept": "Votre propre enregistrement est conservé : supprimez-le d’abord si vous voulez le nôtre.",
+        "forbidden": "Vous n’avez pas le droit de modifier ce passeport.",
+        "unauth": "Reconnectez-vous — la session a expiré.",
+        "not_found": "Passeport introuvable.",
+        "upload_failed": "Impossible de téléverser le fichier.",
+        "too_large": "Le fichier est trop volumineux.",
+        "bad_type": "Uniquement des fichiers audio MP3, M4A ou OGG.",
+        "save_failed": "Impossible d’enregistrer. Réessayez."
+      },
+      "kb": "KB",
+      "ownKeeps": "C'est votre propre enregistrement qui est utilisé ici. Retirez-le si vous préférez le nôtre."
     }
   },
   "scanner": {
@@ -4988,7 +5066,10 @@
       "DOSSIER_REQUESTED": "Accès au dossier demandé",
       "CLASS_SLOTS_CREATED": "Cours ajoutés au planning",
       "CLASS_SLOT_CANCELLED": "Cours annulé",
-      "CLASS_ATTENDANCE_MARKED": "Présence enregistrée"
+      "CLASS_ATTENDANCE_MARKED": "Présence enregistrée",
+      "PRODUCT_VOICED": "Chapitre du passeport vocalisé",
+      "PRODUCT_AUDIO_SET": "Enregistrement personnel joint à un chapitre du passeport",
+      "PRODUCT_AUDIO_REMOVED": "Enregistrement du chapitre du passeport supprimé"
     }
   },
   "cabinetTasks": {

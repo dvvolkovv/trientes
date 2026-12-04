@@ -4297,7 +4297,36 @@
     "attrValuePlaceholder": "Vrijednost",
     "attrUnitPlaceholder": "Jedinica",
     "attrAdd": "Dodati svojstvo",
-    "draftNotice": "Nacrt: ova je putovnica vidljiva samo vašoj tvrtki. Nije u katalogu i ne pojavljuje se u pretraživanju dok je ne objavite u Trientes oblaku."
+    "draftNotice": "Nacrt: ova je putovnica vidljiva samo vašoj tvrtki. Nije u katalogu i ne pojavljuje se u pretraživanju dok je ne objavite u Trientes oblaku.",
+    "screen": {
+      "tabs": "Što zaslon prikazuje",
+      "channel": {
+        "overview": "Pregled",
+        "listen": "Slušanje",
+        "usage": "Kako koristiti",
+        "manual": "Priručnik",
+        "promo": "Ponuda"
+      },
+      "chapter": {
+        "WHAT": "Što je to",
+        "WHO": "Za koga je",
+        "HOW": "Kako se koristi",
+        "TERMS": "Uvjeti prodavatelja"
+      },
+      "photos": "Fotografije",
+      "video": "Video",
+      "manualHint": "Priručnik je PDF datoteka — otvorite ga pomoću gumba u nastavku.",
+      "voiceSynth": "Izgovara Trientes, jezik putovnice: {lang}",
+      "voiceOwn": "Snimio autor",
+      "termsDevice": "Uvjeti prodavatelja čita vaš uređaj: cijene se mijenjaju svakodnevno, pa ne čuvamo njihov snimljeni zapis.",
+      "termsSeller": "Prodaje {name}",
+      "termsPrice": "Cijena {price} po {unit}",
+      "termsCashback": "Povrat {percent} %",
+      "termsPlace": "Dostupno u {place}",
+      "close": "Zatvori",
+      "termsRead": "Pročitaj uređajem",
+      "termsStop": "Zaustavi"
+    }
   },
   "cabinetProducts": {
     "title": "Proizvodi",
@@ -4571,6 +4600,55 @@
         "hide": "Sakriti pregled"
       },
       "saveNext": "Spremi i nastavi"
+    },
+    "audio": {
+      "heading": "Audio verzija",
+      "hint": "Poglavlja se ozvučuju jedno po jedno na jeziku putovnice ({lang}): plaćamo po snimci, stoga uređivanje jednog poglavlja ne presnimava ostala. Uvjeti prodavatelja se ne snimaju — cijene se mijenjaju svakodnevno, a uređaj kupca ih umjesto toga čita naglas.",
+      "empty": "Najprije ispunite opis — još nema ničega za čitanje naglas.",
+      "voice": "Glas",
+      "style": "Izvedba",
+      "styleName": {
+        "calm": "Smireno",
+        "bright": "Vedro",
+        "solemn": "Svečano"
+      },
+      "chapter": {
+        "WHAT": "Što je ovo",
+        "WHO": "Za koga je",
+        "HOW": "Kako to koristiti"
+      },
+      "chapterEmpty": "U ovom poglavlju još nema ničega za čitanje naglas.",
+      "noRecord": "Još nema snimke — uređaj kupca pročitat će tekst naglas.",
+      "madeBySynth": "Ozvučio Trientes, glas {voice}",
+      "madeByAuthor": "Vaša vlastita snimka",
+      "staleText": "snimljeno iz ranijeg teksta",
+      "voiceIt": "Ozvučiti ovo poglavlje",
+      "again": "Ponovno snimiti",
+      "uploadOwn": "Otpremiti vlastitu snimku",
+      "remove": "Ukloniti",
+      "working": "Snimanje…",
+      "saved": "Spremljeno",
+      "error": {
+        "voice_not_configured": "Sinteza govora nije postavljena na ovom poslužitelju.",
+        "voice_too_long": "Tekst poglavlja predugačak je za čitanje naglas — skratite ga.",
+        "voice_empty": "U ovom poglavlju nema ničega za čitanje naglas.",
+        "voice_upstream": "Nije moguće snimiti poglavlje. Pokušajte ponovno za nekoliko minuta.",
+        "voice_timeout": "Usluga govora nije odgovorila na vrijeme. Pokušajte ponovno.",
+        "voice_daily_limit": "Današnje su snimke potrošene — sljedeće su dostupne sutra.",
+        "chapter_empty": "U ovom poglavlju nema ničega za čitanje naglas.",
+        "bad_chapter": "Nepoznato poglavlje.",
+        "bad_url": "Snimka mora biti datoteka otpremljena na Trientes.",
+        "own_recording_kept": "Vaša vlastita snimka ostaje: najprije je uklonite ako želite našu.",
+        "forbidden": "Nemate pravo uređivati ovu putovnicu.",
+        "unauth": "Prijavite se ponovno — sesija je istekla.",
+        "not_found": "Putovnica nije pronađena.",
+        "upload_failed": "Nije moguće otpremiti datoteku.",
+        "too_large": "Datoteka je prevelika.",
+        "bad_type": "Samo MP3, M4A ili OGG audio datoteke.",
+        "save_failed": "Spremanje nije uspjelo. Pokušajte ponovno."
+      },
+      "kb": "KB",
+      "ownKeeps": "Ovdje se koristi vaša snimka. Uklonite je ako želite našu."
     }
   },
   "scanner": {
@@ -4988,7 +5066,10 @@
       "DOSSIER_REQUESTED": "Zatražen pristup dosjeu",
       "CLASS_SLOTS_CREATED": "Sati dodani u raspored",
       "CLASS_SLOT_CANCELLED": "Sat otkazan",
-      "CLASS_ATTENDANCE_MARKED": "Prisustvo označeno"
+      "CLASS_ATTENDANCE_MARKED": "Prisustvo označeno",
+      "PRODUCT_VOICED": "Poglavlje putovnice ozvučeno",
+      "PRODUCT_AUDIO_SET": "Vlastita snimka priložena poglavlju putovnice",
+      "PRODUCT_AUDIO_REMOVED": "Snimka poglavlja putovnice uklonjena"
     }
   },
   "cabinetTasks": {

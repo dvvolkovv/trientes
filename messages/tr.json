@@ -4297,7 +4297,36 @@
     "attrValuePlaceholder": "Değer",
     "attrUnitPlaceholder": "Birim",
     "attrAdd": "Özellik ekle",
-    "draftNotice": "Taslak: bu pasaport yalnızca şirketiniz tarafından görülebilir. Trientes bulutunda yayımlayana kadar katalogda ve aramada değildir."
+    "draftNotice": "Taslak: bu pasaport yalnızca şirketiniz tarafından görülebilir. Trientes bulutunda yayımlayana kadar katalogda ve aramada değildir.",
+    "screen": {
+      "tabs": "Ekranda görünenler",
+      "channel": {
+        "overview": "Genel bakış",
+        "listen": "Dinle",
+        "usage": "Nasıl kullanılır",
+        "manual": "Kılavuz",
+        "promo": "Teklif"
+      },
+      "chapter": {
+        "WHAT": "Bu nedir",
+        "WHO": "Kimin için",
+        "HOW": "Nasıl kullanılır",
+        "TERMS": "Satıcı koşulları"
+      },
+      "photos": "Fotoğraflar",
+      "video": "Video",
+      "manualHint": "Kılavuz bir PDF dosyasıdır — aşağıdaki düğmeyle açın.",
+      "voiceSynth": "Trientes tarafından seslendirildi, pasaportun dili: {lang}",
+      "voiceOwn": "Yazar tarafından kaydedildi",
+      "termsDevice": "Satıcı koşulları cihazınız tarafından okunur: fiyatlar günlük değiştiğinden, bunların kaydını tutmuyoruz.",
+      "termsSeller": "{name} tarafından satılıyor",
+      "termsPrice": "Fiyat {unit} başına {price}",
+      "termsCashback": "Nakit iade {percent}%",
+      "termsPlace": "{place} konumunda mevcut",
+      "close": "Kapat",
+      "termsRead": "Cihazla oku",
+      "termsStop": "Durdur"
+    }
   },
   "cabinetProducts": {
     "title": "Ürünler",
@@ -4571,6 +4600,55 @@
         "hide": "Önizlemeyi gizle"
       },
       "saveNext": "Kaydet ve devam et"
+    },
+    "audio": {
+      "heading": "Sesli sürüm",
+      "hint": "Bölümler, pasaportun dilinde ({lang}) tek tek seslendiriliyor: kayıt başına ödeme yapıyoruz, bu yüzden bir bölümü düzenlemek diğerlerini yeniden kaydetmez. Satıcı koşulları kaydedilmez — fiyatlar günlük değişir ve bunun yerine alıcının cihazı onları sesli okur.",
+      "empty": "Önce açıklamayı doldurun — henüz okunacak bir şey yok.",
+      "voice": "Ses",
+      "style": "Anlatım",
+      "styleName": {
+        "calm": "Sakin",
+        "bright": "Canlı",
+        "solemn": "Ağırbaşlı"
+      },
+      "chapter": {
+        "WHAT": "Bu nedir",
+        "WHO": "Kimin için",
+        "HOW": "Nasıl kullanılır"
+      },
+      "chapterEmpty": "Bu bölümde henüz okunacak bir şey yok.",
+      "noRecord": "Henüz kayıt yok — alıcının cihazı metni sesli okuyacak.",
+      "madeBySynth": "Trientes tarafından seslendirildi, ses {voice}",
+      "madeByAuthor": "Kendi kaydınız",
+      "staleText": "önceki bir metinden kaydedildi",
+      "voiceIt": "Bu bölümü seslendir",
+      "again": "Yeniden kaydet",
+      "uploadOwn": "Kendi kaydını yükle",
+      "remove": "Kaldır",
+      "working": "Kaydediliyor…",
+      "saved": "Kaydedildi",
+      "error": {
+        "voice_not_configured": "Konuşma sentezi bu sunucuda ayarlanmadı.",
+        "voice_too_long": "Bölüm metni okunamayacak kadar uzun — kısaltın.",
+        "voice_empty": "Bu bölümde okunacak bir şey yok.",
+        "voice_upstream": "Bölüm seslendirilemedi. Birkaç dakika sonra yeniden deneyin.",
+        "voice_timeout": "Konuşma hizmeti zamanında yanıt vermedi. Yeniden deneyin.",
+        "voice_daily_limit": "Bugünkü kayıtlar tükendi — yenileri yarın kullanılabilir.",
+        "chapter_empty": "Bu bölümde okunacak bir şey yok.",
+        "bad_chapter": "Bilinmeyen bölüm.",
+        "bad_url": "Bir kayıt, Trientes'e yüklenmiş bir dosya olmalıdır.",
+        "own_recording_kept": "Kendi kaydınız kalır: bizimkini istiyorsanız önce onu kaldırın.",
+        "forbidden": "Bu pasaportu düzenleme yetkiniz yok.",
+        "unauth": "Yeniden oturum açın — oturumun süresi doldu.",
+        "not_found": "Pasaport bulunamadı.",
+        "upload_failed": "Dosya yüklenemedi.",
+        "too_large": "Dosya çok büyük.",
+        "bad_type": "Yalnızca MP3, M4A veya OGG ses dosyaları.",
+        "save_failed": "Kaydedilemedi. Yeniden deneyin."
+      },
+      "kb": "KB",
+      "ownKeeps": "Burada sizin kendi kaydınız çalıyor. Bizim seslendirmemizi istiyorsanız onu kaldırın."
     }
   },
   "scanner": {
@@ -4988,7 +5066,10 @@
       "DOSSIER_REQUESTED": "Dosyaya erişim talep edildi",
       "CLASS_SLOTS_CREATED": "Dersler programa eklendi",
       "CLASS_SLOT_CANCELLED": "Ders iptal edildi",
-      "CLASS_ATTENDANCE_MARKED": "Yoklama işaretlendi"
+      "CLASS_ATTENDANCE_MARKED": "Yoklama işaretlendi",
+      "PRODUCT_VOICED": "Pasaport bölümü seslendirildi",
+      "PRODUCT_AUDIO_SET": "Pasaport bölümüne kendi kaydı eklendi",
+      "PRODUCT_AUDIO_REMOVED": "Pasaport bölümünün kaydı kaldırıldı"
     }
   },
   "cabinetTasks": {

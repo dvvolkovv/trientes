@@ -4297,7 +4297,36 @@
     "attrValuePlaceholder": "값",
     "attrUnitPlaceholder": "단위",
     "attrAdd": "속성 추가",
-    "draftNotice": "초안: 이 패스포트는 귀사에게만 보입니다. Trientes 클라우드에 게시하기 전까지는 카탈로그와 검색에 노출되지 않습니다."
+    "draftNotice": "초안: 이 패스포트는 귀사에게만 보입니다. Trientes 클라우드에 게시하기 전까지는 카탈로그와 검색에 노출되지 않습니다.",
+    "screen": {
+      "tabs": "화면에 표시되는 내용",
+      "channel": {
+        "overview": "개요",
+        "listen": "듣기",
+        "usage": "사용 방법",
+        "manual": "매뉴얼",
+        "promo": "프로모션"
+      },
+      "chapter": {
+        "WHAT": "무엇인지",
+        "WHO": "누구를 위한지",
+        "HOW": "어떻게 사용하는지",
+        "TERMS": "판매자 약관"
+      },
+      "photos": "사진",
+      "video": "동영상",
+      "manualHint": "매뉴얼은 PDF 파일입니다 — 아래 버튼으로 여세요.",
+      "voiceSynth": "Trientes로 음성 합성, 패스포트의 언어: {lang}",
+      "voiceOwn": "작성자가 녹음함",
+      "termsDevice": "판매자 약관은 사용자의 기기에서 읽어 줍니다: 가격은 매일 변하므로 기록을 보관하지 않습니다.",
+      "termsSeller": "판매자 {name}",
+      "termsPrice": "가격 {price} / {unit}",
+      "termsCashback": "캐시백 {percent}%",
+      "termsPlace": "{place}에서 이용 가능",
+      "close": "닫기",
+      "termsRead": "기기에서 읽어주기",
+      "termsStop": "정지"
+    }
   },
   "cabinetProducts": {
     "title": "제품",
@@ -4571,6 +4600,55 @@
         "hide": "미리보기 숨기기"
       },
       "saveNext": "저장하고 계속"
+    },
+    "audio": {
+      "heading": "오디오 버전",
+      "hint": "장들은 패스포트의 언어({lang})로 하나씩 음성화됩니다: 녹음 1건마다 비용을 지불하므로, 한 장을 편집해도 다른 장은 다시 녹음되지 않습니다. 판매자 약관은 녹음하지 않습니다 — 가격은 매일 변하며, 대신 구매자의 기기가 이를 음성으로 읽어 줍니다.",
+      "empty": "먼저 설명을 작성하세요 — 아직 읽어 줄 내용이 없습니다.",
+      "voice": "음성",
+      "style": "낭독 방식",
+      "styleName": {
+        "calm": "차분한",
+        "bright": "밝은",
+        "solemn": "엄숙한"
+      },
+      "chapter": {
+        "WHAT": "무엇인지",
+        "WHO": "누구를 위한 것인지",
+        "HOW": "사용 방법"
+      },
+      "chapterEmpty": "이 장에는 아직 읽어 줄 내용이 없습니다.",
+      "noRecord": "아직 녹음이 없습니다 — 구매자의 기기가 텍스트를 음성으로 읽어 줍니다.",
+      "madeBySynth": "Trientes가 음성화, 보이스 {voice}",
+      "madeByAuthor": "직접 녹음",
+      "staleText": "이전 텍스트에서 녹음됨",
+      "voiceIt": "이 장 음성화",
+      "again": "다시 녹음",
+      "uploadOwn": "내 녹음 업로드",
+      "remove": "삭제",
+      "working": "녹음 중…",
+      "saved": "저장됨",
+      "error": {
+        "voice_not_configured": "이 서버에는 음성 합성이 설정되어 있지 않습니다.",
+        "voice_too_long": "이 장의 텍스트가 너무 길어 읽을 수 없습니다 — 줄여 주세요.",
+        "voice_empty": "이 장에는 읽어 줄 내용이 없습니다.",
+        "voice_upstream": "이 장을 녹음할 수 없습니다. 몇 분 후 다시 시도하세요.",
+        "voice_timeout": "음성 서비스가 제때 응답하지 않았습니다. 다시 시도하세요.",
+        "voice_daily_limit": "오늘의 녹음 한도가 소진되었습니다 — 내일부터 가능합니다.",
+        "chapter_empty": "이 장에는 읽어 줄 내용이 없습니다.",
+        "bad_chapter": "알 수 없는 장입니다.",
+        "bad_url": "녹음 파일은 Trientes에 업로드된 파일이어야 합니다.",
+        "own_recording_kept": "직접 녹음이 유지됩니다: 당사 녹음을 원하시면 먼저 제거하세요.",
+        "forbidden": "이 패스포트를 편집할 권한이 없습니다.",
+        "unauth": "다시 로그인하세요 — 세션이 만료되었습니다.",
+        "not_found": "패스포트를 찾을 수 없습니다.",
+        "upload_failed": "파일을 업로드할 수 없습니다.",
+        "too_large": "파일이 너무 큽니다.",
+        "bad_type": "MP3, M4A 또는 OGG 오디오 파일만 가능합니다.",
+        "save_failed": "저장할 수 없습니다. 다시 시도하세요."
+      },
+      "kb": "KB",
+      "ownKeeps": "여기에는 직접 올린 녹음이 사용됩니다. 저희 음성을 원하시면 삭제하세요."
     }
   },
   "scanner": {
@@ -4988,7 +5066,10 @@
       "DOSSIER_REQUESTED": "Dossier 접근 요청됨",
       "CLASS_SLOTS_CREATED": "일정에 수업이 추가됨",
       "CLASS_SLOT_CANCELLED": "수업 취소됨",
-      "CLASS_ATTENDANCE_MARKED": "출석 처리됨"
+      "CLASS_ATTENDANCE_MARKED": "출석 처리됨",
+      "PRODUCT_VOICED": "패스포트 챕터에 음성 녹음됨",
+      "PRODUCT_AUDIO_SET": "패스포트 챕터에 자체 녹음 첨부됨",
+      "PRODUCT_AUDIO_REMOVED": "패스포트 챕터 녹음 제거됨"
     }
   },
   "cabinetTasks": {

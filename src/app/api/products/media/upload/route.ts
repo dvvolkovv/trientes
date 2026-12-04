@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { MAX_DOC_BYTES, MAX_PHOTO_BYTES, MAX_VIDEO_BYTES, isMp4 } from "@/lib/products/rules";
+import { MAX_AUDIO_BYTES } from "@/lib/products/audio";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -25,7 +26,19 @@ const IMAGE: Record<string, string> = {
   "image/webp": "webp",
 };
 
-type Slot = "photo" | "video" | "document";
+/**
+ * Звук своей записи (слайс DL): заявленный тип содержимым не проверяем — контейнеров
+ * много, а играет его сам браузер. То же решение, что у озвучки рекламы (BZ).
+ */
+const AUDIO: Record<string, string> = {
+  "audio/mpeg": "mp3",
+  "audio/mp3": "mp3",
+  "audio/mp4": "m4a",
+  "audio/x-m4a": "m4a",
+  "audio/ogg": "ogg",
+};
+
+type Slot = "photo" | "video" | "document" | "audio";
 
 export async function POST(req: Request) {
   const session = await auth();
@@ -38,7 +51,7 @@ export async function POST(req: Request) {
   const companyId = String(form.get("companyId") ?? "");
   if (!companyId) return NextResponse.json({ error: "company_required" }, { status: 400 });
   const slot = String(form.get("slot") ?? "photo") as Slot;
-  if (slot !== "photo" && slot !== "video" && slot !== "document") {
+  if (slot !== "photo" && slot !== "video" && slot !== "document" && slot !== "audio") {
     return NextResponse.json({ error: "bad_slot" }, { status: 400 });
   }
 
@@ -76,6 +89,10 @@ export async function POST(req: Request) {
     // Содержимое, а не заявленный тип: файл потом отдаёт nginx.
     if (!isMp4(bytes.subarray(0, 16))) return NextResponse.json({ error: "bad_type" }, { status: 400 });
     ext = "mp4";
+  } else if (slot === "audio") {
+    // Длительность не проверяем — `ffprobe` на машине нет (правило BB); предел в байтах.
+    if (bytes.length > MAX_AUDIO_BYTES) return NextResponse.json({ error: "too_large" }, { status: 400 });
+    ext = AUDIO[file.type] ?? null;
   } else {
     if (bytes.length > MAX_DOC_BYTES) return NextResponse.json({ error: "too_large" }, { status: 400 });
     // svg в белый список не входит: это исполняемая разметка.

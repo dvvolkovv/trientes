@@ -21,6 +21,8 @@ import { effectiveCashback } from "@/lib/loyalty/rates";
 import { productLadder, ladderProgress } from "@/lib/products/ladder";
 import { unitsForKind } from "@/lib/products/kinds";
 import { ProductLadder } from "@/components/cabinet/product-ladder";
+import { ProductAudioStudio } from "@/components/product/audio-studio";
+import { readAudioState } from "@/lib/products/audio-read";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
 
@@ -237,6 +239,28 @@ export default async function CompanyProductEditor({
             }}
           />
         </div>
+      ) : null}
+
+      {/* Аудиоверсия паспорта по главам (ТЗ WPP 5.1, слайс DL). Охраняется правом на
+          паспорт, а не на рекламу: это описание вещи, а не обращение к покупателю. */}
+      {product && gate === "direct" ? (
+        <section className="mt-10 border border-hairline rounded-lg p-4">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("audio.heading")}</h2>
+          <ProductAudioStudio
+            companyId={company.id}
+            productId={product.id}
+            language={product.language}
+            chapters={(await readAudioState(product.id, product)).map((c) => ({
+              chapter: c.chapter,
+              text: c.text,
+              url: c.row?.url ?? null,
+              generated: c.row?.generated ?? true,
+              voice: c.row?.voice ?? null,
+              stale: c.stale,
+              bytes: c.row?.bytes ?? null,
+            }))}
+          />
+        </section>
       ) : null}
 
       {/* Предложение охраняется разделом «цена и кэшбэк», а не правом на паспорт:

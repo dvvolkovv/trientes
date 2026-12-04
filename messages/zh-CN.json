@@ -4297,7 +4297,36 @@
     "attrValuePlaceholder": "值",
     "attrUnitPlaceholder": "单位",
     "attrAdd": "添加属性",
-    "draftNotice": "草稿：此护照仅对你的公司可见。在发布到 Trientes 云之前，它不会出现在目录或搜索中。"
+    "draftNotice": "草稿：此护照仅对你的公司可见。在发布到 Trientes 云之前，它不会出现在目录或搜索中。",
+    "screen": {
+      "tabs": "屏幕展示内容",
+      "channel": {
+        "overview": "概览",
+        "listen": "收听",
+        "usage": "如何使用",
+        "manual": "手册",
+        "promo": "优惠"
+      },
+      "chapter": {
+        "WHAT": "这是什么",
+        "WHO": "适合谁",
+        "HOW": "如何使用它",
+        "TERMS": "卖家条款"
+      },
+      "photos": "照片",
+      "video": "视频",
+      "manualHint": "手册为 PDF 文件—请用下方按钮打开",
+      "voiceSynth": "由 Trientes 合成配音，护照语言：{lang}",
+      "voiceOwn": "作者录制",
+      "termsDevice": "卖家条款由你的设备朗读：价格每日变动，因此我们不保留其录音",
+      "termsSeller": "由{name}销售",
+      "termsPrice": "价格 {price} / {unit}",
+      "termsCashback": "返现 {percent}%",
+      "termsPlace": "在{place}有售",
+      "close": "关闭",
+      "termsRead": "用设备朗读",
+      "termsStop": "停止"
+    }
   },
   "cabinetProducts": {
     "title": "产品",
@@ -4571,6 +4600,55 @@
         "hide": "隐藏预览"
       },
       "saveNext": "保存并继续"
+    },
+    "audio": {
+      "heading": "音频版",
+      "hint": "各章节按护照语言（{lang}）逐一配音：我们按次付费，因此编辑一章并不会重新录制其他章节。卖家条款不录制—价格每日变化，改由买家的设备朗读",
+      "empty": "请先填写描述——目前还没有可朗读的内容。",
+      "voice": "声音",
+      "style": "风格",
+      "styleName": {
+        "calm": "平静",
+        "bright": "明快",
+        "solemn": "庄重"
+      },
+      "chapter": {
+        "WHAT": "这是什么",
+        "WHO": "适合谁",
+        "HOW": "如何使用"
+      },
+      "chapterEmpty": "本章节暂无可朗读内容。",
+      "noRecord": "尚无录音——买家的设备将朗读文本。",
+      "madeBySynth": "由 Trientes 配音，声音 {voice}",
+      "madeByAuthor": "你的录音",
+      "staleText": "基于较早文本录制",
+      "voiceIt": "为本章节配音",
+      "again": "重新录制",
+      "uploadOwn": "上传你的录音",
+      "remove": "移除",
+      "working": "录制中…",
+      "saved": "已保存",
+      "error": {
+        "voice_not_configured": "此服务器未配置语音合成。",
+        "voice_too_long": "章节文本过长，无法朗读——请缩短。",
+        "voice_empty": "本章节无可朗读内容。",
+        "voice_upstream": "无法为该章节配音。请几分钟后重试。",
+        "voice_timeout": "语音服务未及时响应。请重试。",
+        "voice_daily_limit": "今日配音额度已用尽——明天再试。",
+        "chapter_empty": "本章节无可朗读内容。",
+        "bad_chapter": "未知章节。",
+        "bad_url": "录音必须是上传到 Trientes 的文件。",
+        "own_recording_kept": "你的自有录音将保留：若要使用我们的，请先移除它。",
+        "forbidden": "你无权编辑此护照。",
+        "unauth": "请重新登录——会话已过期。",
+        "not_found": "未找到护照。",
+        "upload_failed": "无法上传文件。",
+        "too_large": "文件过大。",
+        "bad_type": "仅支持 MP3、M4A 或 OGG 音频文件。",
+        "save_failed": "无法保存。请重试。"
+      },
+      "kb": "KB",
+      "ownKeeps": "这里使用的是您自己的录音。若想改用我们的配音，请先删除。"
     }
   },
   "scanner": {
@@ -4988,7 +5066,10 @@
       "DOSSIER_REQUESTED": "已请求档案访问",
       "CLASS_SLOTS_CREATED": "已将课程添加到日程",
       "CLASS_SLOT_CANCELLED": "课程已取消",
-      "CLASS_ATTENDANCE_MARKED": "已标记出勤"
+      "CLASS_ATTENDANCE_MARKED": "已标记出勤",
+      "PRODUCT_VOICED": "已为护照章节配音",
+      "PRODUCT_AUDIO_SET": "已将自有录音附加到护照章节",
+      "PRODUCT_AUDIO_REMOVED": "已移除护照章节录音"
     }
   },
   "cabinetTasks": {
