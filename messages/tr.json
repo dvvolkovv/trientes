@@ -4510,6 +4510,34 @@
         "reason_too_short": "Neden kaldırdığınızı birkaç kelimeyle söyleyin.",
         "unauth": "Lütfen oturum açın."
       }
+    },
+    "buy": {
+      "seller": "Satan",
+      "coins": "Şunlarla ödeyebilirsiniz",
+      "coinsNote": "Ödeme platform dışında, satıcı tarafından yapılır.",
+      "more": "Daha fazla teklif: {count}",
+      "action": {
+        "book": "Yer ayırt",
+        "order": "Satıcıdan sipariş ver",
+        "where": "Nereden alınır"
+      }
+    },
+    "nearby": {
+      "heading": "Yakınlarda nerede",
+      "mapLabel": "Teklifler haritası",
+      "showDistance": "Mesafeyi göster",
+      "locating": "Konumunuzu buluyoruz…",
+      "denied": "Konumunuza erişim olmadan mesafeyi ölçemiyoruz — liste olduğu gibi kalır.",
+      "route": "Rota",
+      "meters": "{value} m",
+      "km": "{value} km"
+    },
+    "story": {
+      "heading": "Pasaport geçmişi",
+      "created": "{date} tarihinde pasaport oluşturuldu",
+      "createdBy": "Pasaport {date} tarihinde oluşturuldu · {company}",
+      "edits": "Kaydedilen düzenlemeler: {count}",
+      "note": "Geçmiş işletmeleri ve tarihleri gösterir: bir düzenleme, bir üye tarafından bir işletme adına yapılır."
     }
   },
   "cabinetProducts": {

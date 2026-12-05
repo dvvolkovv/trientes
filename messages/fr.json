@@ -4510,6 +4510,34 @@
         "reason_too_short": "Dites en quelques mots pourquoi vous le retirez.",
         "unauth": "Veuillez vous connecter."
       }
+    },
+    "buy": {
+      "seller": "Vendu par",
+      "coins": "Avec quoi vous pouvez payer",
+      "coinsNote": "Le paiement est géré par le vendeur, en dehors de la plateforme.",
+      "more": "Plus d'offres : {count}",
+      "action": {
+        "book": "Réserver une place",
+        "order": "Commander auprès d'un vendeur",
+        "where": "Où acheter"
+      }
+    },
+    "nearby": {
+      "heading": "À proximité",
+      "mapLabel": "Carte des offres",
+      "showDistance": "Afficher la distance",
+      "locating": "Recherche de votre position…",
+      "denied": "Sans accès à votre position, nous ne pouvons pas mesurer la distance — la liste reste telle quelle.",
+      "route": "Itinéraire",
+      "meters": "{value} m",
+      "km": "{value} km"
+    },
+    "story": {
+      "heading": "Historique du passeport",
+      "created": "Passeport créé le {date}",
+      "createdBy": "Passeport créé le {date} · {company}",
+      "edits": "Modifications enregistrées : {count}",
+      "note": "L'historique affiche les entreprises et les dates : une modification est effectuée par un membre au nom d'une entreprise."
     }
   },
   "cabinetProducts": {

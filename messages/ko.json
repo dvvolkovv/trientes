@@ -4510,6 +4510,34 @@
         "reason_too_short": "내리는 이유를 몇 마디로 적어 주세요.",
         "unauth": "로그인해 주세요."
       }
+    },
+    "buy": {
+      "seller": "판매자",
+      "coins": "결제 가능한 코인",
+      "coinsNote": "결제는 플랫폼 외부에서 판매자가 처리합니다",
+      "more": "더 많은 제안: {count}",
+      "action": {
+        "book": "예약하기",
+        "order": "판매자에게 주문",
+        "where": "구매처"
+      }
+    },
+    "nearby": {
+      "heading": "가까운 곳",
+      "mapLabel": "판매처 지도",
+      "showDistance": "거리 표시",
+      "locating": "현재 위치 확인 중…",
+      "denied": "위치 접근이 없으면 거리를 측정할 수 없어 — 목록은 그대로 유지됩니다",
+      "route": "경로",
+      "meters": "{value} m",
+      "km": "{value} km"
+    },
+    "story": {
+      "heading": "패스포트 이력",
+      "created": "패스포트가 {date}에 생성됨",
+      "createdBy": "{date}에 패스포트 생성 · {company}",
+      "edits": "기록된 수정: {count}",
+      "note": "기록에는 업체와 날짜가 표시됩니다: 수정은 구성원이 업체를 대신해 수행합니다."
     }
   },
   "cabinetProducts": {

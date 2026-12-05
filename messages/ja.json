@@ -4510,6 +4510,34 @@
         "reason_too_short": "外す理由を簡潔に記入してください。",
         "unauth": "サインインしてください。"
       }
+    },
+    "buy": {
+      "seller": "販売者",
+      "coins": "支払いに使える通貨",
+      "coinsNote": "支払いはプラットフォーム外で販売者が処理します。",
+      "more": "他のオファー: {count}",
+      "action": {
+        "book": "予約する",
+        "order": "販売者から注文",
+        "where": "購入先"
+      }
+    },
+    "nearby": {
+      "heading": "近くの場所",
+      "mapLabel": "オファーの地図",
+      "showDistance": "距離を表示",
+      "locating": "現在地を特定しています…",
+      "denied": "位置情報へのアクセスがないと距離を測定できません—一覧はそのままです。",
+      "route": "ルート",
+      "meters": "{value} m",
+      "km": "{value} km"
+    },
+    "story": {
+      "heading": "パスポート履歴",
+      "created": "パスポートは{date}に作成されました",
+      "createdBy": "{date}にパスポートを作成 · {company}",
+      "edits": "記録された編集: {count}",
+      "note": "履歴には事業者と日付が表示されます：編集は事業者を代表するメンバーによって行われます。"
     }
   },
   "cabinetProducts": {

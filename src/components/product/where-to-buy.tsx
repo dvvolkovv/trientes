@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
-import { readProductOffers } from "@/lib/products/offers-read";
+import type { WhereToBuy as WhereToBuyData } from "@/lib/products/offers-read";
 import { readProductPromos } from "@/lib/promos/read";
 import { countryName } from "@/lib/countries";
 
@@ -19,16 +19,23 @@ export async function WhereToBuy({
   productId,
   slug,
   locale,
+  data,
 }: {
   productId: string;
   slug: string;
   locale: string;
+  /**
+   * Предложения читает страница и передаёт их сюда (слайс DS). Прежде раздел читал их
+   * сам, и живой прогон показал цену второго чтения: при входе с витрины предприятия
+   * (`?from=`) блок цены называл одного продавца, а первая строка списка — другого.
+   * Один автор порядка на странице (правило BI).
+   */
+  data: WhereToBuyData;
 }) {
-  const [t, tp, format, data, promos] = await Promise.all([
+  const [t, tp, format, promos] = await Promise.all([
     getTranslations("products.whereToBuy"),
     getTranslations("promos"),
     getFormatter(),
-    readProductOffers(productId),
     // Акция продавца стоит у его же строки: обещание относится к товару, и место ему
     // там, где товар (то же решение, что ставка кэшбэка в BD).
     readProductPromos(productId),

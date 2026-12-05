@@ -23,6 +23,15 @@ import { WhereToBuy } from "@/components/product/where-to-buy";
 import { ClassSchedule } from "@/components/classes/schedule";
 import { kindSpec } from "@/lib/products/kinds";
 import { isProductCategory } from "@/lib/products/categories";
+import { BuyBar, BuyBox } from "@/components/product/buy-box";
+import { Nearby } from "@/components/product/nearby";
+import { PassportStory } from "@/components/product/passport-story";
+import { ShareButton } from "@/components/share-button";
+import { QrButton } from "@/components/qr-button";
+import { primaryAction } from "@/lib/products/buy-box";
+import { nearbyPlaces } from "@/lib/products/nearby";
+import { readOfferCoins } from "@/lib/products/offer-coins";
+import { CARD_ACTION } from "@/lib/company-card-ui";
 
 export const dynamic = "force-dynamic";
 
@@ -154,11 +163,15 @@ export default async function ProductPage({
   const documents = documentsOf(product.documents);
 
   // Баннер-экран (ТЗ 10.1): каналы считает чистая функция, пустых не бывает.
-  const asked = (await searchParams)["screen"];
+  const query = await searchParams;
+  const asked = query["screen"];
+  // Первая строка раздела 10: пришёл с витрины предприятия — его предложение первым.
+  // Чужой или снятый адрес порядка не меняет, а не отдаёт пустую страницу.
+  const fromCompany = typeof query["from"] === "string" ? query["from"] : null;
   const [audioStates, promos, offers, reviewPhotos] = await Promise.all([
     readAudioState(product.id, product),
     readProductPromos(product.id),
-    readProductOffers(product.id),
+    readProductOffers(product.id, { firstCompanyId: fromCompany }),
     // Фото покупателей — канал «Отзывы» баннер-экрана (ТЗ 10.1, слайс DM).
     readReviewPhotos(product.id),
   ]);
@@ -168,6 +181,13 @@ export default async function ProductPage({
   // записываем (решение DL): текст собирается здесь, на языке страницы, и читается
   // голосом устройства.
   const first = offers.offers[0] ?? null;
+  // Блоки 3–5 карточки покупателя: монеты читаются только у ведущего предложения
+  // (запрос на каждого из пятидесяти продавцов рисовал бы страницу вдвое дольше),
+  // действие — чистой функцией по типу позиции, места — с координатами.
+  const coins = first ? await readOfferCoins(first) : [];
+  const action = primaryAction({ kind: product.kind, offerCount: offers.offers.length });
+  const places = nearbyPlaces(offers.offers);
+  const shareUrl = `${SITE}/${locale}/product/${product.slug}`;
   const termsText = first
     ? [
         t("screen.termsSeller", { name: first.companyName }),
@@ -224,7 +244,13 @@ export default async function ProductPage({
   });
 
   return (
-    <main className="max-w-[1100px] mx-auto px-4 md:px-12 py-10">
+    <main
+      className={`max-w-[1100px] mx-auto px-4 md:px-12 py-10 ${
+        // Закреплённая снизу полоса закрывала бы последний раздел: отступ ровно под неё
+        // и только на телефоне, где полоса есть.
+        action ? "pb-28 md:pb-10" : ""
+      }`}
+    >
       {draft ? (
         <p className="mb-6 rounded-md border border-hairline bg-card p-3 text-sm">{t("draftNotice")}</p>
       ) : null}
@@ -306,7 +332,12 @@ export default async function ProductPage({
             </p>
           ) : null}
 
-          <div className="flex flex-wrap gap-2 mb-6">
+          {/* Ряд действий карточки: озвучка (если записей нет), заявка на владение,
+              «Поделиться» и QR (ТЗ 23.2). Сетка в два столбца — четыре кнопки во всю
+              ширину заняли бы экран телефона целиком; окна «поделиться» и QR
+              раскрываются под ними на оба столбца. Вид — те же `CARD_ACTION`, что у
+              карточки предприятия: второго набора правил вида не заводим (AU). */}
+          <div className="mb-6 grid grid-cols-2 gap-2">
             {/* Запасной путь: записанных глав нет — читает голос устройства, как было
                 до слайса DL. Есть главы — канал «Послушать» в экране сильнее, и вторая
                 кнопка с тем же словом была бы неоднозначной (правило AI). */}
@@ -319,15 +350,43 @@ export default async function ProductPage({
               />
             ) : null}
             {!product.ownerCompanyId ? (
-              <Link
-                href={`/${locale}/product/${product.slug}/claim`}
-                className="h-12 px-4 rounded-md border border-hairline text-sm font-medium flex items-center hover:border-accent"
-              >
+              <Link href={`/${locale}/product/${product.slug}/claim`} className={CARD_ACTION}>
                 {t("claimButton")}
               </Link>
             ) : null}
+            {/* Адресный `?screen=` остаётся для ссылки «сразу на инструкцию», но
+                человек делится товаром, а не каналом. Черновиком делиться нечем:
+                снаружи его нет (слайс DH). */}
+            {!draft ? (
+              <>
+                <ShareButton
+                  payload={{ title: product.name, text: product.name, url: shareUrl }}
+                  className={CARD_ACTION}
+                  panelClassName="col-span-2 bg-card"
+                />
+                <QrButton text={shareUrl} className={CARD_ACTION} panelClassName="col-span-2 bg-card" />
+              </>
+            ) : null}
           </div>
 
+          {/* Блоки 3 и 4 (ТЗ 10): цена с кэшбэком и монетами, затем главное действие.
+              Описание уехало **под** них: на десктопе блоки 1–5 обязаны быть видны без
+              прокрутки, а три абзаца описания их вытесняли. */}
+          <BuyBox
+            locale={locale}
+            offer={first}
+            offerCount={offers.offers.length}
+            coins={coins}
+            action={action}
+          />
+
+          {/* Блок 5: где есть рядом — расстояние, наличие, маршрут. */}
+          <Nearby places={places} locale={locale} slug={product.slug} />
+        </div>
+      </div>
+
+      {/* Блок 6: описание и характеристики. */}
+      <div className="mt-10 max-w-[760px]">
           <section className="mb-6">
             <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-2">{t("descriptionHeading")}</h2>
             <p className="whitespace-pre-line leading-relaxed">{product.description}</p>
@@ -349,7 +408,6 @@ export default async function ProductPage({
               <p className="whitespace-pre-line leading-relaxed">{product.ingredients}</p>
             </section>
           ) : null}
-        </div>
       </div>
 
       {attributes.length > 0 ? (
@@ -391,11 +449,14 @@ export default async function ProductPage({
           Раздел стоит перед «где взять»: человек пришёл записаться, а цена и место
           продавца названы в самой строке расписания. */}
       {kindSpec(product.kind).meter === "slots" ? (
-        <ClassSchedule productId={product.id} slug={product.slug} locale={locale} />
+        // Привязка `#schedule` — цель главного действия «Записаться» (ТЗ 10, блок 4).
+        <div id="schedule" className="scroll-mt-24">
+          <ClassSchedule productId={product.id} slug={product.slug} locale={locale} />
+        </div>
       ) : null}
 
       {/* Где взять — предложения продавцов и полки с остатком (слайс BC). */}
-      <WhereToBuy productId={product.id} slug={product.slug} locale={locale} />
+      <WhereToBuy productId={product.id} slug={product.slug} locale={locale} data={offers} />
 
       {/* Блок 8 карточки (ТЗ WPP 10): отзывы и вопросы — после «где взять», до
           служебных разделов. Черновик их не показывает: снаружи его нет, а своей
@@ -460,6 +521,12 @@ export default async function ProductPage({
           }}
         />
       </section>
+
+      {/* Блок 9 (ТЗ 10): история паспорта — предприятия и даты, без имён людей. */}
+      <PassportStory productId={product.id} />
+
+      {/* На телефоне главное действие закреплено внизу экрана (ТЗ 10). */}
+      <BuyBar offer={first} action={action} />
     </main>
   );
 }

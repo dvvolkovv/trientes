@@ -4510,6 +4510,34 @@
         "reason_too_short": "Sagen Sie in wenigen Worten, warum Sie es entfernen.",
         "unauth": "Bitte melden Sie sich an."
       }
+    },
+    "buy": {
+      "seller": "Verkauft von",
+      "coins": "Womit Sie bezahlen können",
+      "coinsNote": "Zahlung wird vom Verkäufer abgewickelt, außerhalb der Plattform.",
+      "more": "Weitere Angebote: {count}",
+      "action": {
+        "book": "Platz buchen",
+        "order": "Bei einem Verkäufer bestellen",
+        "where": "Wo kaufen"
+      }
+    },
+    "nearby": {
+      "heading": "In der Nähe",
+      "mapLabel": "Karte der Angebote",
+      "showDistance": "Entfernung anzeigen",
+      "locating": "Standort wird ermittelt…",
+      "denied": "Ohne Zugriff auf Ihren Standort können wir die Entfernung nicht messen — die Liste bleibt unverändert.",
+      "route": "Route",
+      "meters": "{value} m",
+      "km": "{value} km"
+    },
+    "story": {
+      "heading": "Pass-Verlauf",
+      "created": "Pass am {date} erstellt",
+      "createdBy": "Pass erstellt am {date} · {company}",
+      "edits": "Erfasste Bearbeitungen: {count}",
+      "note": "Der Verlauf zeigt Unternehmen und Daten: Eine Bearbeitung wird von einem Mitglied im Namen eines Unternehmens vorgenommen."
     }
   },
   "cabinetProducts": {

@@ -4510,6 +4510,34 @@
         "reason_too_short": "Di en pocas palabras por qué lo retiras.",
         "unauth": "Por favor, inicia sesión."
       }
+    },
+    "buy": {
+      "seller": "Vendido por",
+      "coins": "Con qué puedes pagar",
+      "coinsNote": "El pago lo gestiona el vendedor, fuera de la plataforma.",
+      "more": "Más ofertas: {count}",
+      "action": {
+        "book": "Reservar una plaza",
+        "order": "Pedir a un vendedor",
+        "where": "Dónde comprar"
+      }
+    },
+    "nearby": {
+      "heading": "Dónde está cerca",
+      "mapLabel": "Mapa de las ofertas",
+      "showDistance": "Mostrar distancia",
+      "locating": "Buscando tu ubicación…",
+      "denied": "Sin acceso a tu ubicación no podemos medir la distancia — la lista se mantiene como estaba.",
+      "route": "Ruta",
+      "meters": "{value} m",
+      "km": "{value} km"
+    },
+    "story": {
+      "heading": "Historial del pasaporte",
+      "created": "Pasaporte creado el {date}",
+      "createdBy": "Pasaporte creado el {date} · {company}",
+      "edits": "Ediciones registradas: {count}",
+      "note": "El historial muestra empresas y fechas: un miembro realiza una edición en nombre de una empresa."
     }
   },
   "cabinetProducts": {

@@ -4510,6 +4510,34 @@
         "reason_too_short": "U nekoliko riječi navedite zašto ga uklanjate.",
         "unauth": "Prijavite se."
       }
+    },
+    "buy": {
+      "seller": "Prodaje",
+      "coins": "Čime možete platiti",
+      "coinsNote": "Plaćanje vodi prodavatelj, izvan platforme",
+      "more": "Još ponuda: {count}",
+      "action": {
+        "book": "Rezervirati mjesto",
+        "order": "Naručiti od prodavatelja",
+        "where": "Gdje kupiti"
+      }
+    },
+    "nearby": {
+      "heading": "Gdje je u blizini",
+      "mapLabel": "Karta ponuda",
+      "showDistance": "Prikazati udaljenost",
+      "locating": "Pronalaženje vaše lokacije…",
+      "denied": "Bez pristupa vašoj lokaciji ne možemo izmjeriti udaljenost — popis ostaje kakav je bio.",
+      "route": "Ruta",
+      "meters": "{value} m",
+      "km": "{value} km"
+    },
+    "story": {
+      "heading": "Povijest putovnice",
+      "created": "Putovnica izrađena {date}",
+      "createdBy": "Putovnica je kreirana {date} · {company}",
+      "edits": "Zabilježena uređivanja: {count}",
+      "note": "Povijest prikazuje tvrtke i datume: uređivanje obavlja član u ime tvrtke"
     }
   },
   "cabinetProducts": {

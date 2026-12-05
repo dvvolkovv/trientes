@@ -7,7 +7,7 @@ import { prisma } from "@/lib/prisma";
 import { readAdMeta, readAdPage } from "@/lib/company-card/ad-page";
 import { readFollow } from "@/lib/promos/read";
 import { AdDetail } from "@/components/company-card/ad-detail";
-import { PlaceMap } from "@/components/company-card/place-map";
+import { PlaceMap } from "@/components/map/place-map";
 import { FollowButton } from "@/components/company/follow-button";
 import { MessageStoreButton } from "@/components/customer-messages/message-store-button";
 import { AdPreviewBar } from "@/components/ads/ad-preview-bar";

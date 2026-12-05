@@ -27,6 +27,7 @@ import type { AcceptedCoin } from "@/lib/crypto-map";
 import { payHref } from "@/lib/pay-link/parse";
 import { readAcquiringTerms } from "@/lib/pay-link/terms-cache";
 import { resolveAcquiringCoins } from "@/lib/pay-link/acquiring-coins";
+import { coinSourceFor } from "@/lib/company-card/accepted-coins";
 
 export type CardHours = {
   week: WeekHours | null;
@@ -362,17 +363,18 @@ export async function buildCompanyCard({
    * Служба молчит и прежнего списка нет — блок монет не показываем: пустое
    * место честнее отметок, которые не работают.
    */
-  const acquiring =
-    show.coins && company.payLink && company.payLink.hiddenAt === null
-      ? await readAcquiringTerms()
-      : null;
+  const livePayLink = Boolean(company.payLink && company.payLink.hiddenAt === null);
+  const acquiring = show.coins && livePayLink ? await readAcquiringTerms() : null;
+  // Правило «откуда монеты» живёт отдельно (`coinSourceFor`): его читает и блок цены на
+  // карточке товара (слайс DS), а своя копия там разошлась бы с этой.
+  const source = coinSourceFor({ hasLivePayLink: livePayLink, acquiringKnown: acquiring !== null });
   const coins: AcceptedCoin[] = !show.coins
     ? []
-    : acquiring
-      ? await resolveAcquiringCoins(acquiring.terms.coins)
-      : company.payLink && company.payLink.hiddenAt === null
-        ? []
-        : coinsByIds(company.acceptedCoinIds, company.acceptedCardIds);
+    : source === "acquiring"
+      ? await resolveAcquiringCoins(acquiring!.terms.coins)
+      : source === "declared"
+        ? coinsByIds(company.acceptedCoinIds, company.acceptedCardIds)
+        : [];
 
   // Материалы баннера: опубликованные и идущие сейчас. Привязка к снятому товару или
   // снятой точке гасит **действие**, а не материал (правило BG).

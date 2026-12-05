@@ -91,6 +91,10 @@ const GLOSSARY: Record<string, string> = {
     // по-русски «не плательщик НДС», иначе читается как «не зарегистрирован» вообще.
     "tax → налог; tax rate → ставка налога; VAT → НДС; tax regime → налоговый режим",
     "net (amount before tax) → база; not registered for VAT → не плательщик НДС",
+    // Слайс DS: в проекте предприятие называется предприятием (а не «компанией»), и
+    // «где есть рядом» — слова самого ТЗ: «доступно рядом» читалось бы как про товар,
+    // а речь о месте.
+    "business / company → предприятие; nearby (places with the item) → где есть рядом",
     // Слайс CM: «Receipts today» перевелось как «Чеки оформления заказа сегодня».
     "receipt (sales document) → чек (never «квитанция», never «оформление заказа»)",
     "pin (marker on the map) → метка (never «пин», never «булавка»)",

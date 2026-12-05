@@ -4510,6 +4510,34 @@
         "reason_too_short": "V niekoľkých slovách uveďte, prečo ho sťahujete.",
         "unauth": "Prihláste sa, prosím."
       }
+    },
+    "buy": {
+      "seller": "Predáva",
+      "coins": "Čím môžete zaplatiť",
+      "coinsNote": "Platbu spracúva predajca, mimo platformy.",
+      "more": "Ďalšie ponuky: {count}",
+      "action": {
+        "book": "Rezervovať miesto",
+        "order": "Objednať od predajcu",
+        "where": "Kde kúpiť"
+      }
+    },
+    "nearby": {
+      "heading": "Kde je to v okolí",
+      "mapLabel": "Mapa ponúk",
+      "showDistance": "Zobraziť vzdialenosť",
+      "locating": "Zisťujeme vašu polohu…",
+      "denied": "Bez prístupu k vašej polohe nemôžeme merať vzdialenosť — zoznam zostáva nezmenený.",
+      "route": "Trasa",
+      "meters": "{value} m",
+      "km": "{value} km"
+    },
+    "story": {
+      "heading": "História pasu",
+      "created": "Pas vytvorený dňa {date}",
+      "createdBy": "Pas vytvorený dňa {date} · {company}",
+      "edits": "Zaznamenané úpravy: {count}",
+      "note": "História zobrazuje firmy a dátumy: úpravu vykoná člen v mene firmy."
     }
   },
   "cabinetProducts": {

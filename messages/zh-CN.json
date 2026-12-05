@@ -4510,6 +4510,34 @@
         "reason_too_short": "请简要说明你为何将其下架.",
         "unauth": "请登录."
       }
+    },
+    "buy": {
+      "seller": "销售方",
+      "coins": "可用支付币种",
+      "coinsNote": "支付由卖家在平台外处理。",
+      "more": "更多报价：{count}",
+      "action": {
+        "book": "预订名额",
+        "order": "向卖家下单",
+        "where": "在哪里买"
+      }
+    },
+    "nearby": {
+      "heading": "附近位置",
+      "mapLabel": "报价地图",
+      "showDistance": "显示距离",
+      "locating": "正在定位…",
+      "denied": "若无法访问你的位置，我们无法测量距离——列表将保持不变。",
+      "route": "路线",
+      "meters": "{value} 米",
+      "km": "{value} 公里"
+    },
+    "story": {
+      "heading": "护照历史",
+      "created": "护照创建于 {date}",
+      "createdBy": "护照创建于{date} · {company}",
+      "edits": "已记录的编辑：{count}",
+      "note": "历史显示企业和日期：修改由成员代表某个企业进行。"
     }
   },
   "cabinetProducts": {

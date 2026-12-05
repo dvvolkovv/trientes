@@ -4510,6 +4510,34 @@
         "reason_too_short": "Say in a few words why you are taking it off.",
         "unauth": "Please sign in."
       }
+    },
+    "buy": {
+      "seller": "Sold by",
+      "coins": "What you can pay with",
+      "coinsNote": "Payment is handled by the seller, outside the platform.",
+      "more": "More offers: {count}",
+      "action": {
+        "book": "Book a place",
+        "order": "Order from a seller",
+        "where": "Where to buy"
+      }
+    },
+    "nearby": {
+      "heading": "Where it is nearby",
+      "mapLabel": "Map of the offers",
+      "showDistance": "Show distance",
+      "locating": "Finding where you are…",
+      "denied": "Without access to your location we cannot measure the distance — the list stays as it was.",
+      "route": "Route",
+      "meters": "{value} m",
+      "km": "{value} km"
+    },
+    "story": {
+      "heading": "Passport history",
+      "created": "Passport created on {date}",
+      "createdBy": "Passport created on {date} · {company}",
+      "edits": "Edits recorded: {count}",
+      "note": "The history shows businesses and dates: an edit is made by a member on behalf of a business."
     }
   },
   "cabinetProducts": {

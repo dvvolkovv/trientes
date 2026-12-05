@@ -13,6 +13,7 @@ import { availabilityOf, isServiceUnit, offerVisible } from "@/lib/products/offe
 import { readCategoryRates, readCompanyRates } from "@/lib/loyalty/read";
 import { effectiveCashback, type CashbackSource } from "@/lib/loyalty/rates";
 import { publicFieldOn } from "@/lib/company-public-fields";
+import { orderOffers } from "@/lib/products/buy-box";
 
 /** Полка, на которой товар лежит: место, куда покупатель может прийти. */
 export type SellerPlace = {
@@ -60,6 +61,17 @@ export type SellerOffer = {
   /** Хоть где-то на полке есть. У услуги — `null`: полки у неё нет по построению. */
   inStock: boolean | null;
   places: SellerPlace[];
+  /**
+   * Чем у этого продавца можно заплатить (блок 3 карточки, ТЗ WPP 10). Здесь лежит
+   * только **откуда брать** список: у продавца с живой ссылкой оплаты монеты называет
+   * служба эквайринга, без неё — его собственные отметки (решение CU, правило
+   * `coinSourceFor`). Сами монеты словами читает `readOfferCoins` — и только у
+   * ведущего предложения: запрос на каждого из пятидесяти продавцов рисовал бы
+   * страницу вдвое дольше.
+   */
+  payLinkLive: boolean;
+  acceptedCoinIds: string[];
+  acceptedCardIds: string[];
 };
 
 export type WhereToBuy = {
@@ -103,7 +115,10 @@ const LIVE_SHELF = {
  * Сторонний склад здесь не показывается никогда — это чужое плечо логистики, а не
  * место, куда можно прийти (решение спеки, раздел 3.1).
  */
-export async function readProductOffers(productId: string): Promise<WhereToBuy> {
+export async function readProductOffers(
+  productId: string,
+  opts: { firstCompanyId?: string | null } = {},
+): Promise<WhereToBuy> {
   const offers = await prisma.productOffer.findMany({
     where: {
       productId,
@@ -137,6 +152,9 @@ export async function readProductOffers(productId: string): Promise<WhereToBuy> 
           returnPolicy: true,
           returnDays: true,
           publicFields: true,
+          acceptedCoinIds: true,
+          acceptedCardIds: true,
+          payLink: { select: { hiddenAt: true } },
           warehouses: {
             where: LIVE_SHELF,
             select: {
@@ -223,6 +241,9 @@ export async function readProductOffers(productId: string): Promise<WhereToBuy> 
         showReturns: publicFieldOn(o.company.publicFields, "returnPolicy"),
         inStock: service ? null : places.some((p) => p.inStock === true),
         places: service ? places : places.filter((p) => p.inStock === true),
+        payLinkLive: Boolean(o.company.payLink && o.company.payLink.hiddenAt === null),
+        acceptedCoinIds: o.company.acceptedCoinIds,
+        acceptedCardIds: o.company.acceptedCardIds,
       };
     });
 
@@ -243,7 +264,9 @@ export async function readProductOffers(productId: string): Promise<WhereToBuy> 
       })),
   );
 
-  return { offers: rows, area };
+  // Первым — предложение того предприятия, с витрины которого пришёл покупатель
+  // (ТЗ WPP 10, первая строка). Правило чистое и накрыто тестом.
+  return { offers: orderOffers(rows, opts.firstCompanyId ?? null), area };
 }
 
 export type ShowcaseOffer = {
