@@ -40,6 +40,7 @@ let userId = "";
 let companyId = "";
 let adId = "";
 let productId = "";
+let variantId = "";
 let sessionToken = "";
 
 test.beforeAll(async () => {
@@ -116,7 +117,9 @@ test.beforeAll(async () => {
       slug: `e2e-hscroll-${suffix}`,
       kind: "GOODS",
       name: "Временный паспорт проверки ширины экрана",
-      category: "other",
+      // Одежда, а не «прочее»: у неё в шаблоне две оси вариантов (слайс DT), и раздел
+      // «Варианты» мерится в самом плотном своём виде — плитки осей и список.
+      category: "clothing",
       language: "ru",
       description: "Паспорт для проверки того, что экран публикации не уезжает вбок.",
       createdByCompanyId: company.id,
@@ -124,6 +127,26 @@ test.beforeAll(async () => {
     select: { id: true },
   });
   productId = product.id;
+  // Вариант модели (слайс DT): на его странице стоит раздел «Это вариант» с полями
+  // значений осей, а на странице модели — список вариантов с кнопками.
+  const variant = await prisma.product.create({
+    data: {
+      slug: `e2e-hscroll-${suffix}-m`,
+      kind: "GOODS",
+      name: "Временный паспорт проверки ширины экрана · M · красный",
+      category: "clothing",
+      language: "ru",
+      description: "",
+      parentId: product.id,
+      variantValues: [
+        { key: "size", value: "M" },
+        { key: "color", value: "красный" },
+      ],
+      createdByCompanyId: company.id,
+    },
+    select: { id: true },
+  });
+  variantId = variant.id;
   sessionToken = randomBytes(24).toString("hex");
   await prisma.session.create({
     data: { sessionToken, userId: user.id, expires: new Date(Date.now() + 3600_000) },
@@ -133,6 +156,7 @@ test.beforeAll(async () => {
 test.afterAll(async () => {
   // Паспорт каскадом не уходит: он переживает предприятие, которое его завело
   // (`SET NULL`, правило BB) — убираем руками.
+  if (variantId) await prisma.product.delete({ where: { id: variantId } }).catch(() => {});
   if (productId) await prisma.product.delete({ where: { id: productId } }).catch(() => {});
   // Каскад уберёт предприятие, членство и сеанс вместе с записью.
   if (userId) await prisma.user.delete({ where: { id: userId } }).catch(() => {});
@@ -185,6 +209,8 @@ test("экраны кабинета предприятия не ездят по 
     "/ru/cabinet/reauth",
     `${base}/products`,
     `${base}/products/${productId}`,
+    // Страница варианта (слайс DT): раздел «Это вариант» со значениями осей.
+    `${base}/products/${variantId}`,
     // Мастер создания в один поток (слайс DK): полоса шагов, плитки типов и категорий
     // и предпросмотр на одном экране — самая широкая сетка раздела «Товары».
     `${base}/products/new`,

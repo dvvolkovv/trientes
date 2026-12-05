@@ -4295,7 +4295,8 @@
       "volume": "Volume",
       "warrantyMonths": "Warranty",
       "weight": "Weight",
-      "where": "Where it happens"
+      "where": "Where it happens",
+      "memory": "Memory"
     },
     "attrOption": {
       "licenseType": {
@@ -4339,7 +4340,8 @@
       "visit": "visits",
       "%": "%",
       "W": "W",
-      "V": "V"
+      "V": "V",
+      "GB": "GB"
     },
     "attrNotSet": "Not specified",
     "attrExtra": "Your own properties",
@@ -4538,6 +4540,11 @@
       "createdBy": "Passport created on {date} · {company}",
       "edits": "Edits recorded: {count}",
       "note": "The history shows businesses and dates: an edit is made by a member on behalf of a business."
+    },
+    "variants": {
+      "count": "Variants: {count}",
+      "choose": "Pick a variant",
+      "model": "Model"
     }
   },
   "cabinetProducts": {
@@ -4649,7 +4656,8 @@
       "already_published": "This passport is already published.",
       "consent_required": "Tick the consent box to publish.",
       "incomplete": "Some required fields are still empty.",
-      "ai_blocked": "The AI check says this cannot be published — see the remarks above."
+      "ai_blocked": "The AI check says this cannot be published — see the remarks above.",
+      "variant_follows_parent": "A variant is published together with its model."
     },
     "info": {
       "gtin_free": "No passport with this barcode yet — you are the first.",
@@ -4746,7 +4754,8 @@
         "incomplete": "Fill in what is listed above first.",
         "consent": "Tick the consent box above.",
         "ai": "The AI check says this cannot be published — fix the remarks above and check again."
-      }
+      },
+      "withVariants": "Variants of this model go to the cloud with the same signature: {count}."
     },
     "wizard": {
       "title": "New item",
@@ -4889,6 +4898,47 @@
         "unchecked": "The check did not happen — the service did not answer. Publishing is still allowed, and a moderator will take a look."
       },
       "photoUnreadable": "One of the photos could not be read by the service — only the text was checked."
+    },
+    "variants": {
+      "heading": "Variants",
+      "hint": "A variant is the same model in another size, colour or volume. It gets its own barcode, photos, stock and price, while the description and documents come from the model.",
+      "empty": "No variants yet — this passport is a single position.",
+      "addHeading": "Add a variant",
+      "add": "Add variant",
+      "save": "Save variant",
+      "saved": "Variant saved",
+      "pickAxes": "Pick what the variants differ by — up to {max}.",
+      "axesFixed": "Variants of this model differ by: {axes}",
+      "customAxis": "Something else",
+      "customAxisPlaceholder": "Name it, e.g. Length",
+      "gtin": "Barcode of this variant",
+      "gtinHint": "Optional. Each variant has its own code; without a code the variant still works.",
+      "goesLive": "The model is published, so the variant goes to the cloud right away — the consent you signed for the model covers it.",
+      "goesDraft": "The model is still a draft, so the variant stays a draft too and is published together with the model, with one signature.",
+      "live": "Published",
+      "draftRow": "Draft",
+      "full": "A model can hold up to {max} variants added by hand.",
+      "ownHeading": "This is a variant",
+      "ofModel": "Variant of model",
+      "inherits": "Description, usage, documents and photos are read from the model: edit them there once instead of in every variant.",
+      "error": {
+        "unauth": "Sign in first.",
+        "forbidden": "Variants of this model are added by its manufacturer.",
+        "not_found": "Passport not found.",
+        "parent_is_variant": "A variant cannot have variants of its own.",
+        "axes_required": "Pick at least one axis and fill in its value.",
+        "axes_too_many": "Two axes at most.",
+        "axes_mismatch": "Variants of this model already use other axes — fill in the same ones.",
+        "value_required": "Fill in the value of every axis.",
+        "value_too_long": "The value is too long.",
+        "label_required": "Name your own axis.",
+        "variant_duplicate": "A variant with these values already exists.",
+        "too_many_variants": "This model already holds the maximum number of variants.",
+        "gtin_invalid": "This barcode does not pass the check digit.",
+        "gtin_taken": "This barcode already belongs to another passport.",
+        "gtin_taken_draft": "This barcode is held by a passport that is still a draft.",
+        "daily_limit": "Daily limit of new passports reached — continue tomorrow."
+      }
     }
   },
   "scanner": {

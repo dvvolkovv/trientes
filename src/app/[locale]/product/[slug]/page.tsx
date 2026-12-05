@@ -9,6 +9,15 @@ import { hasQueueAccess } from "@/lib/authz/guard";
 import { tokenizationReadiness } from "@/lib/products/rules";
 import { passportLevel } from "@/lib/products/level";
 import { templateFor } from "@/lib/products/templates";
+import { VariantPicker, type PickerAxis } from "@/components/product/variant-picker";
+import {
+  CUSTOM_AXIS,
+  axesOf,
+  axisKey,
+  axisOptions,
+  pickVariant,
+  valueOfAxis,
+} from "@/lib/products/variants";
 import { PassportScreen, type ScreenPhoto } from "@/components/product/passport-screen";
 import { SpeakButton } from "@/components/product/speak-button";
 import { readAudioState, playable } from "@/lib/products/audio-read";
@@ -232,6 +241,34 @@ export default async function ProductPage({
   // говорит, а у шаблонного поля подпись есть на всех языках.
   const attrLabels = new Map(templateFor(product.kind, product.category).map((f) => [f.key, f] as const));
 
+  // Переключатель вариантов (ТЗ WPP 12.1, слайс DT). Оси задал первый вариант модели,
+  // подписи считает страница — она знает язык и шаблон, а второй разбор шаблона в
+  // браузере разошёлся бы с первым.
+  const familyAxes = axesOf(product.family);
+  const pickerAxes: PickerAxis[] = familyAxes.map((axis) => {
+    const field = attrLabels.get(axis.key);
+    const title =
+      axis.key === CUSTOM_AXIS
+        ? (axis.label ?? "")
+        : field
+          ? t(`attr.${axis.key}`)
+          : axis.key;
+    const currentValue = valueOfAxis(product.variantValues, axis);
+    return {
+      key: axisKey(axis),
+      label: title,
+      options: axisOptions(product.family, axis).map((value) => {
+        const target = pickVariant(product.family, axis, value, product.variantValues);
+        return {
+          value,
+          label: attrValueLabel({ key: axis.key, value, unit: field?.unit }, t),
+          href: `/${locale}/product/${target?.slug ?? product.slug}`,
+          current: currentValue === value,
+        };
+      }),
+    };
+  });
+
   const readiness = tokenizationReadiness({
     kind: product.kind,
     name: product.name,
@@ -368,6 +405,22 @@ export default async function ProductPage({
               </>
             ) : null}
           </div>
+
+          {/* Блок «вариант» (ТЗ 12.1): переключатель стоит над ценой — у размеров она
+              разная, и выбрать вариант надо прежде, чем читать цену. */}
+          <VariantPicker
+            axes={pickerAxes}
+            model={
+              product.parent
+                ? {
+                    name: product.parent.name,
+                    href: `/${locale}/product/${product.parent.slug}`,
+                    label: t("variants.model"),
+                  }
+                : null
+            }
+            hint={!product.parentId && pickerAxes.length > 0 ? t("variants.choose") : null}
+          />
 
           {/* Блоки 3 и 4 (ТЗ 10): цена с кэшбэком и монетами, затем главное действие.
               Описание уехало **под** них: на десктопе блоки 1–5 обязаны быть видны без

@@ -27,6 +27,7 @@ export function PublishPanel({
   canSign,
   fillHref,
   aiCheck,
+  draftVariants,
 }: {
   companyId: string;
   productId: string;
@@ -40,6 +41,11 @@ export function PublishPanel({
   fillHref?: string;
   /** Записанная ИИ-проверка (слайс DQ): её же переиспользует подпись, если вход не менялся. */
   aiCheck?: StoredAiCheck | null;
+  /**
+   * Сколько черновых вариантов уйдёт в облако этой же подписью (слайс DT). Молчать об
+   * этом нельзя: подписывают то, что прочитали.
+   */
+  draftVariants?: number;
 }) {
   const t = useTranslations("cabinetProducts");
   const tp = useTranslations("products");
@@ -55,6 +61,9 @@ export function PublishPanel({
       <p className="mt-2 text-[13px] text-muted">
         {t("publish.number")} <span className="num">{slug}</span>
       </p>
+      {draftVariants && draftVariants > 0 ? (
+        <p className="mt-2 text-[13px] text-muted">{t("publish.withVariants", { count: draftVariants })}</p>
+      ) : null}
 
       <section className="mt-4 grid gap-3 sm:grid-cols-2">
         <div className="rounded-[22px] border border-hairline bg-card p-4">

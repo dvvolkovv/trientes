@@ -123,6 +123,7 @@ export default async function ProductCatalog({
               hasVideo={r.hasVideo}
               videoTitle={t("hasVideo")}
               ownerLine={r.ownerName ? t("byManufacturer", { name: r.ownerName }) : null}
+              variantsLine={r.variantCount > 0 ? t("variants.count", { count: r.variantCount }) : null}
               rating={(() => {
                 const sum = ratings.get(r.id);
                 return sum && sum.average !== null ? { average: sum.average, count: sum.count } : null;

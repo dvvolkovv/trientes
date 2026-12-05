@@ -32,6 +32,12 @@ export type AttrField = {
   options?: readonly string[];
   /** Уровень полноты, на котором поле становится обязательным (ТЗ, раздел 5). */
   level: 1 | 2 | 3;
+  /**
+   * Поле годится осью вариантов (ТЗ 12.1, слайс DT): по нему модель разветвляется на
+   * размеры, цвета, объёмы. Осями объявлены только те, по которым товар действительно
+   * расходится; у категории без осей ось задаётся своим названием.
+   */
+  axis?: true;
 };
 
 /** Поля по типу позиции — они осмысленны у любой категории этого типа. */
@@ -42,7 +48,7 @@ const BY_KIND: Record<ProductKind, readonly AttrField[]> = {
     { key: "countryOfOrigin", type: "text", level: 3 },
   ],
   DIGITAL: [
-    { key: "licenseType", type: "select", options: ["personal", "commercial", "team"], level: 2 },
+    { key: "licenseType", type: "select", options: ["personal", "commercial", "team"], level: 2, axis: true },
     { key: "delivery", type: "select", options: ["code", "download", "account"], level: 2 },
     { key: "platform", type: "text", level: 2 },
   ],
@@ -69,8 +75,9 @@ const BY_KIND: Record<ProductKind, readonly AttrField[]> = {
     { key: "capacity", type: "number", unit: "person", level: 2 },
   ],
   PASS: [
-    { key: "visits", type: "number", unit: "visit", level: 2 },
-    { key: "validDays", type: "number", unit: "day", level: 2 },
+    { key: "visits", type: "number", unit: "visit", level: 2, axis: true },
+    // «Длительность абонемента» из ТЗ 12.1 — это и есть ось: 1 / 6 / 12 месяцев.
+    { key: "validDays", type: "number", unit: "day", level: 2, axis: true },
     { key: "transferable", type: "select", options: ["yes", "no"], level: 3 },
   ],
 };
@@ -78,29 +85,31 @@ const BY_KIND: Record<ProductKind, readonly AttrField[]> = {
 /** Уточнение по категории — поверх типа. Заведены те, где спрашивать нечего иное. */
 const BY_CATEGORY: Record<string, readonly AttrField[]> = {
   food: [
-    { key: "netWeight", type: "number", unit: "g", level: 2 },
+    { key: "netWeight", type: "number", unit: "g", level: 2, axis: true },
     { key: "shelfLife", type: "number", unit: "day", level: 2 },
     { key: "storage", type: "text", level: 3 },
     { key: "allergens", type: "text", level: 3 },
   ],
   drinks: [
-    { key: "volume", type: "number", unit: "ml", level: 2 },
+    { key: "volume", type: "number", unit: "ml", level: 2, axis: true },
     { key: "abv", type: "number", unit: "%", level: 2 },
     { key: "storage", type: "text", level: 3 },
   ],
   electronics: [
+    // «Объём памяти» из ТЗ 12.1 — ось электроники.
+    { key: "memory", type: "number", unit: "GB", level: 3, axis: true },
     { key: "power", type: "number", unit: "W", level: 2 },
     { key: "voltage", type: "number", unit: "V", level: 2 },
     { key: "warrantyMonths", type: "number", unit: "mo", level: 3 },
   ],
   clothing: [
-    { key: "size", type: "text", level: 2 },
-    { key: "color", type: "text", level: 2 },
+    { key: "size", type: "text", level: 2, axis: true },
+    { key: "color", type: "text", level: 2, axis: true },
     { key: "material", type: "text", level: 2 },
     { key: "care", type: "text", level: 3 },
   ],
   beauty: [
-    { key: "volume", type: "number", unit: "ml", level: 2 },
+    { key: "volume", type: "number", unit: "ml", level: 2, axis: true },
     { key: "skinType", type: "text", level: 2 },
     { key: "allergens", type: "text", level: 3 },
   ],
@@ -113,12 +122,12 @@ const BY_CATEGORY: Record<string, readonly AttrField[]> = {
     { key: "partNumber", type: "text", level: 2 },
   ],
   materials: [
-    { key: "dimensions", type: "text", level: 2 },
+    { key: "dimensions", type: "text", level: 2, axis: true },
     { key: "material", type: "text", level: 2 },
   ],
-  home: [{ key: "dimensions", type: "text", level: 2 }],
+  home: [{ key: "dimensions", type: "text", level: 2, axis: true }],
   industrial: [{ key: "standard", type: "text", level: 3 }],
-  agriculture: [{ key: "netWeight", type: "number", unit: "kg", level: 2 }],
+  agriculture: [{ key: "netWeight", type: "number", unit: "kg", level: 2, axis: true }],
   services: [],
   other: [],
 };
@@ -204,4 +213,13 @@ export function missingTemplateFields(
 /** Единица поля шаблона: её печатает страница, а продавец не набирает руками. */
 export function unitOfField(kind: string, category: string, key: string): string | undefined {
   return templateFor(kind, category).find((f) => f.key === key)?.unit;
+}
+
+/**
+ * Оси, по которым модель этой категории разветвляется на варианты (ТЗ 12.1). Пусто —
+ * ось задаётся своим названием: закрытый список без двери наружу был бы тупиком у
+ * «прочего» (приём своей рубрики документов BV).
+ */
+export function axisFieldsFor(kind: string, category: string): AttrField[] {
+  return templateFor(kind, category).filter((f) => f.axis === true);
 }

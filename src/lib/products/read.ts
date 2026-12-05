@@ -9,6 +9,7 @@ import { parseGtin } from "@/lib/products/gtin";
 import { isProductCategory } from "@/lib/products/categories";
 import { isProductKind } from "@/lib/products/kinds";
 import { nameTokens, pickSimilar, type SimilarMatch } from "@/lib/products/similar";
+import { inheritProduct, parseVariantValues, sortVariants } from "@/lib/products/variants";
 
 /**
  * Паспорт, который показываем снаружи: опубликован в облако, не снят надзором, не удалён,
@@ -39,6 +40,8 @@ export type CatalogCard = {
   photoUrl: string | null;
   hasVideo: boolean;
   ownerName: string | null;
+  /** Сколько вариантов у модели (ТЗ 12.1): карточка варианта в каталоге не стоит. */
+  variantCount: number;
 };
 
 type PhotoRow = { url?: unknown; label?: unknown };
@@ -58,6 +61,13 @@ export async function readCatalog(opts: {
   category?: string;
   kind?: string;
   page?: number;
+  /**
+   * Варианты в списке. Публичный каталог их не показывает, а «продаю это» в мастере —
+   * показывает: цена принадлежит варианту, и продавец подключается именно к нему. Имя
+   * варианта собрано из имени модели и значений осей, поэтому строка сама говорит, какой
+   * это размер.
+   */
+  includeVariants?: boolean;
 }): Promise<{ rows: CatalogCard[]; total: number; page: number; pages: number }> {
   const page = Math.max(1, Math.floor(opts.page ?? 1));
   const q = (opts.q ?? "").trim();
@@ -66,10 +76,15 @@ export async function readCatalog(opts: {
   // Выдуманный тип — это «без отбора», а не пустой список: ссылку правят руками, и пустая
   // страница читалась бы как «таких позиций нет» (правило DC).
   if (opts.kind && isProductKind(opts.kind)) where.kind = opts.kind;
+  // Каталог показывает только модели: двенадцать размеров одной футболки двенадцатью
+  // карточками — шум, а не каталог (слайс DT). Исключение — поиск по штрихкоду: у
+  // варианта свой код, и сканер (BB-2) ищет именно его.
+  const byGtin = q ? parseGtin(q) : null;
+  if (!byGtin && !opts.includeVariants) where.parentId = null;
   if (q) {
     // Набранное может быть штрихкодом: тогда ищем точно по нему, а не подстрокой — у
     // кода нет «похожих», и частичное совпадение показало бы чужой товар.
-    const gtin = parseGtin(q);
+    const gtin = byGtin;
     where.OR = gtin
       ? [{ gtin }]
       : [
@@ -97,6 +112,7 @@ export async function readCatalog(opts: {
         photos: true,
         videoUrl: true,
         ownerCompany: { select: { displayName: true, status: true, suspendedAt: true, deletedAt: true } },
+        _count: { select: { variants: { where: { deletedAt: null, suspendedAt: null } } } },
       },
     }),
   ]);
@@ -115,6 +131,7 @@ export async function readCatalog(opts: {
       gtin: r.gtin,
       photoUrl: firstPhotoUrl(r.photos),
       hasVideo: Boolean(r.videoUrl),
+      variantCount: r._count.variants,
       // Производителя называем только живого: снятое надзором предприятие не светится
       // нигде, и паспорт — не исключение.
       ownerName:
@@ -159,15 +176,43 @@ export async function readProductBySlug(slug: string) {
       mergedIntoId: true,
       tokenChain: true,
       tokenAsset: true,
+      parentId: true,
+      variantValues: true,
       createdAt: true,
       updatedAt: true,
       mergedInto: { select: { slug: true } },
+      // Модель варианта: из неё берутся общие поля при чтении — записанные в строку
+      // варианта они замерли бы на дне заведения (слайс DT, разбор AP).
+      parent: {
+        select: {
+          id: true,
+          slug: true,
+          name: true,
+          brand: true,
+          manufacturerName: true,
+          description: true,
+          usage: true,
+          ingredients: true,
+          attributes: true,
+          photos: true,
+          videoUrl: true,
+          documents: true,
+        },
+      },
+      variants: {
+        where: { deletedAt: null, suspendedAt: null },
+        select: { id: true, slug: true, name: true, gtin: true, variantValues: true, publishedAt: true },
+      },
       ownerCompany: {
         select: { id: true, displayName: true, logoUrl: true, status: true, suspendedAt: true, deletedAt: true },
       },
     },
   });
   if (!product) return null;
+  const values = parseVariantValues(product.variantValues);
+  // Общие поля модели и значения осей поверх характеристик — одним правилом на всю
+  // страницу: вторая копия наследования разошлась бы с первой (урок BX).
+  const effective = inheritProduct(product, product.parent, values);
   const owner =
     product.ownerCompany &&
     product.ownerCompany.status === "APPROVED" &&
@@ -175,7 +220,28 @@ export async function readProductBySlug(slug: string) {
     !product.ownerCompany.deletedAt
       ? product.ownerCompany
       : null;
-  return { ...product, owner };
+  // Братья по модели — чипы переключателя: у варианта это соседи, у модели её варианты.
+  const family = product.parentId
+    ? await prisma.product.findMany({
+        where: { parentId: product.parentId, deletedAt: null, suspendedAt: null },
+        select: { id: true, slug: true, name: true, gtin: true, variantValues: true, publishedAt: true },
+      })
+    : product.variants;
+  return {
+    ...effective,
+    owner,
+    variantValues: values,
+    family: sortVariants(
+      family.map((v) => ({
+        id: v.id,
+        slug: v.slug,
+        name: v.name,
+        gtin: v.gtin,
+        published: v.publishedAt !== null,
+        values: parseVariantValues(v.variantValues),
+      })),
+    ),
+  };
 }
 
 export async function readProductById(id: string) {
@@ -212,10 +278,18 @@ export async function readCompanyProducts(companyId: string, take = 100) {
       publishedAt: true,
       suspendedAt: true,
       mergedIntoId: true,
+      parentId: true,
+      variantValues: true,
       updatedAt: true,
+      parent: { select: { slug: true, name: true, photos: true } },
     },
   });
-  return rows.map((r) => ({ ...r, photoUrl: firstPhotoUrl(r.photos) }));
+  return rows.map((r) => ({
+    ...r,
+    // Фото у варианта обычно своего нет — у двенадцати размеров одна фотография.
+    photoUrl: firstPhotoUrl(r.photos) ?? firstPhotoUrl(r.parent?.photos),
+    values: parseVariantValues(r.variantValues),
+  }));
 }
 
 /** История правок паспорта — читается рассказом, поэтому с автором и предприятием. */
@@ -270,6 +344,9 @@ export async function findSimilarProducts(target: {
   const candidates = await prisma.product.findMany({
     where: {
       ...VISIBLE_PRODUCT,
+      // Свои же варианты похожими не считаются: они повторяют имя модели по построению,
+      // и список «похожих» заполнился бы ими (слайс DT).
+      parentId: null,
       OR: tokens.map((token) => ({ name: { contains: token, mode: "insensitive" as const } })),
     },
     orderBy: { updatedAt: "desc" },

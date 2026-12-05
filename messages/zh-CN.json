@@ -4295,7 +4295,8 @@
       "volume": "容量",
       "warrantyMonths": "保修期",
       "weight": "重量",
-      "where": "进行地点"
+      "where": "进行地点",
+      "memory": "内存"
     },
     "attrOption": {
       "licenseType": {
@@ -4339,7 +4340,8 @@
       "visit": "次",
       "%": "%",
       "W": "瓦",
-      "V": "伏"
+      "V": "伏",
+      "GB": "GB"
     },
     "attrNotSet": "未指定",
     "attrExtra": "自定义属性",
@@ -4538,6 +4540,11 @@
       "createdBy": "护照创建于{date} · {company}",
       "edits": "已记录的编辑：{count}",
       "note": "历史显示企业和日期：修改由成员代表某个企业进行。"
+    },
+    "variants": {
+      "count": "变体：{count}",
+      "choose": "选择一个变体",
+      "model": "型号"
     }
   },
   "cabinetProducts": {
@@ -4649,7 +4656,8 @@
       "already_published": "此护照已发布。",
       "consent_required": "勾选同意框以发布。",
       "incomplete": "部分必填字段仍为空。",
-      "ai_blocked": "AI 检查显示此内容不可发布—请查看上方备注."
+      "ai_blocked": "AI 检查显示此内容不可发布—请查看上方备注.",
+      "variant_follows_parent": "变体与其型号一起发布"
     },
     "info": {
       "gtin_free": "该条形码尚无护照——您是第一个。",
@@ -4746,7 +4754,8 @@
         "incomplete": "请先填写上面列出的内容。",
         "consent": "请勾选上面的同意框。",
         "ai": "AI 检查显示此内容不可发布—请修复上方备注后再次检查."
-      }
+      },
+      "withVariants": "此型号的变体将以相同签名上传到云端：{count}。"
     },
     "wizard": {
       "title": "新商品",
@@ -4889,6 +4898,47 @@
         "unchecked": "未进行检查 — 服务未响应。仍允许发布，审核员会查看"
       },
       "photoUnreadable": "服务无法读取其中一张照片——仅检查了文本。"
+    },
+    "variants": {
+      "heading": "变体",
+      "hint": "变体是在相同型号下的不同尺寸、颜色或容量。它有自己的条码、照片、库存和价格，而描述和文档来自该型号。",
+      "empty": "尚无变体——此护照为单一品项",
+      "addHeading": "添加变体",
+      "add": "添加变体",
+      "save": "保存变体",
+      "saved": "变体已保存",
+      "pickAxes": "选择变体的差异项——最多 {max} 个。",
+      "axesFixed": "此型号的变体差异项：{axes}",
+      "customAxis": "其他",
+      "customAxisPlaceholder": "命名，例如 Length",
+      "gtin": "此变体的条码",
+      "gtinHint": "可选。每个变体都有自己的编码；没有编码也可正常使用。",
+      "goesLive": "该型号已发布，因此该变体会立即上云——你为该型号签署的同意已涵盖它。",
+      "goesDraft": "该型号仍为草稿，因此该变体也将保持草稿状态，并与该型号一并发布，只需一次签名。",
+      "live": "已发布",
+      "draftRow": "草稿",
+      "full": "一个型号最多可手动添加 {max} 个变体。",
+      "ownHeading": "这是一个变体",
+      "ofModel": "型号的变体",
+      "inherits": "说明、用途、文档和照片从该型号读取：在那里编辑一次即可，无需在每个变体中分别修改。",
+      "error": {
+        "unauth": "请先登录。",
+        "forbidden": "此型号的变体由其制造商添加。",
+        "not_found": "未找到护照。",
+        "parent_is_variant": "变体不能再拥有自己的变体。",
+        "axes_required": "请选择至少一个轴并填写其值。",
+        "axes_too_many": "最多两个轴。",
+        "axes_mismatch": "此型号的变体已使用其他轴 — 请填写相同的轴。",
+        "value_required": "请填写每个轴的值。",
+        "value_too_long": "该值过长。",
+        "label_required": "请为自定义轴命名。",
+        "variant_duplicate": "具有这些值的变体已存在。",
+        "too_many_variants": "此型号的变体数量已达上限。",
+        "gtin_invalid": "此条码未通过校验位。",
+        "gtin_taken": "此条码已属于另一份护照。",
+        "gtin_taken_draft": "此条码被一份仍为草稿的护照占用。",
+        "daily_limit": "已达到新护照的每日上限 — 请明天继续。"
+      }
     }
   },
   "scanner": {

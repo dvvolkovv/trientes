@@ -4295,7 +4295,8 @@
       "volume": "Objem",
       "warrantyMonths": "Záruka",
       "weight": "Hmotnosť",
-      "where": "Kde prebieha"
+      "where": "Kde prebieha",
+      "memory": "Pamäť"
     },
     "attrOption": {
       "licenseType": {
@@ -4339,7 +4340,8 @@
       "visit": "návštevy",
       "%": "%",
       "W": "W",
-      "V": "V"
+      "V": "V",
+      "GB": "GB"
     },
     "attrNotSet": "Neuvedené",
     "attrExtra": "Vaše vlastné vlastnosti",
@@ -4538,6 +4540,11 @@
       "createdBy": "Pas vytvorený dňa {date} · {company}",
       "edits": "Zaznamenané úpravy: {count}",
       "note": "História zobrazuje firmy a dátumy: úpravu vykoná člen v mene firmy."
+    },
+    "variants": {
+      "count": "Varianty: {count}",
+      "choose": "Vyberte variant",
+      "model": "Model"
     }
   },
   "cabinetProducts": {
@@ -4649,7 +4656,8 @@
       "already_published": "Tento pas je už zverejnený.",
       "consent_required": "Na zverejnenie zaškrtnite políčko so súhlasom.",
       "incomplete": "Niektoré povinné polia sú stále prázdne.",
-      "ai_blocked": "Kontrola AI uvádza, že toto nemožno zverejniť — pozrite si pripomienky vyššie."
+      "ai_blocked": "Kontrola AI uvádza, že toto nemožno zverejniť — pozrite si pripomienky vyššie.",
+      "variant_follows_parent": "Variant sa zverejňuje spolu so svojím modelom."
     },
     "info": {
       "gtin_free": "S týmto čiarovým kódom zatiaľ neexistuje žiadny pas — ste prví.",
@@ -4746,7 +4754,8 @@
         "incomplete": "Najprv vyplňte, čo je uvedené vyššie.",
         "consent": "Zaškrtnite políčko so súhlasom vyššie.",
         "ai": "Kontrola AI uvádza, že toto nemožno zverejniť — opravte pripomienky vyššie a skontrolujte znova."
-      }
+      },
+      "withVariants": "Varianty tohto modelu sa nahrajú do cloudu s rovnakým podpisom: {count}."
     },
     "wizard": {
       "title": "Nová položka",
@@ -4889,6 +4898,47 @@
         "unchecked": "Kontrola neprebehla — služba neodpovedala. Zverejnenie je stále povolené a moderátor sa na to pozrie."
       },
       "photoUnreadable": "Jednu z fotografií sa službe nepodarilo prečítať — skontrolovaný bol iba text."
+    },
+    "variants": {
+      "heading": "Varianty",
+      "hint": "Variant je ten istý model v inej veľkosti, farbe alebo objeme. Má vlastný čiarový kód, fotky, sklad a cenu, zatiaľ čo popis a dokumenty sa preberajú z modelu.",
+      "empty": "Zatiaľ žiadne varianty — tento pas je jedna položka.",
+      "addHeading": "Pridať variant",
+      "add": "Pridať variant",
+      "save": "Uložiť variant",
+      "saved": "Variant uložený",
+      "pickAxes": "Vyberte, v čom sa varianty líšia — najviac {max}.",
+      "axesFixed": "Varianty tohto modelu sa líšia podľa: {axes}",
+      "customAxis": "Niečo iné",
+      "customAxisPlaceholder": "Pomenujte to, napr. Dĺžka",
+      "gtin": "Čiarový kód tohto variantu",
+      "gtinHint": "Voliteľné. Každý variant má vlastný kód; aj bez kódu bude variant fungovať.",
+      "goesLive": "Model je zverejnený, takže variant ide hneď do cloudu — súhlas, ktorý ste podpísali pre model, sa naň vzťahuje.",
+      "goesDraft": "Model je zatiaľ koncept, takže variant zostáva tiež ako koncept a zverejní sa spolu s modelom, s jedným podpisom.",
+      "live": "Zverejnené",
+      "draftRow": "Koncept",
+      "full": "Model môže obsahovať najviac {max} ručne pridaných variantov.",
+      "ownHeading": "Toto je variant",
+      "ofModel": "Variant modelu",
+      "inherits": "Popis, použitie, dokumenty a fotky sa preberajú z modelu: upravte ich tam raz namiesto v každom variante.",
+      "error": {
+        "unauth": "Najprv sa prihláste.",
+        "forbidden": "Varianty tohto modelu pridáva jeho výrobca.",
+        "not_found": "Pas sa nenašiel.",
+        "parent_is_variant": "Variant nemôže mať vlastné varianty.",
+        "axes_required": "Vyberte aspoň jednu os a vyplňte jej hodnotu.",
+        "axes_too_many": "Najviac dve osi.",
+        "axes_mismatch": "Varianty tohto modelu už používajú iné osi — vyplňte tie isté.",
+        "value_required": "Vyplňte hodnotu každej osi.",
+        "value_too_long": "Hodnota je príliš dlhá.",
+        "label_required": "Pomenujte vlastnú os.",
+        "variant_duplicate": "Variant s týmito hodnotami už existuje.",
+        "too_many_variants": "Tento model už má maximálny počet variantov.",
+        "gtin_invalid": "Tento čiarový kód neprejde kontrolnou číslicou.",
+        "gtin_taken": "Tento čiarový kód už patrí inému pasu.",
+        "gtin_taken_draft": "Tento čiarový kód je priradený k pasu, ktorý je ešte v koncepte.",
+        "daily_limit": "Denný limit nových pasov dosiahnutý — pokračujte zajtra."
+      }
     }
   },
   "scanner": {

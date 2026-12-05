@@ -26,6 +26,9 @@ import { readAudioState } from "@/lib/products/audio-read";
 import { readStoredCheck } from "@/lib/products/ai-check-run";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
+import { VariantsManager, VariantValuesForm, type AxisFieldView, type VariantRow } from "@/components/product/variants-manager";
+import { CUSTOM_AXIS, axesOf, parseVariantValues, sortVariants } from "@/lib/products/variants";
+import { axisFieldsFor } from "@/lib/products/templates";
 
 export const dynamic = "force-dynamic";
 
@@ -183,6 +186,63 @@ export default async function CompanyProductEditor({
     : null;
   const companyBase = `/${locale}/cabinet/companies/${company.id}`;
 
+  // Варианты модели (ТЗ WPP 12.1, слайс DT). Подписи осей — из шаблона, то есть из
+  // области `products`: ключ `netWeight` продавцу говорит не больше, чем покупателю.
+  const tp = await getTranslations("products");
+  const axisFields: AxisFieldView[] = product
+    ? axisFieldsFor(product.kind, product.category).map((f) => ({
+        key: f.key,
+        label: tp(`attr.${f.key}`),
+        type: f.type,
+        unit: f.unit ? tp(`attrUnit.${f.unit}`) : undefined,
+        options: f.options?.map((o) => ({ value: o, label: tp(`attrOption.${f.key}.${o}`) })),
+      }))
+    : [];
+  const axisTitle = (axis: { key: string; label?: string }): string =>
+    axis.key === CUSTOM_AXIS ? (axis.label ?? "") : (axisFields.find((f) => f.key === axis.key)?.label ?? axis.key);
+  const valuesLabelOf = (values: { key: string; label?: string; value: string }[]): string =>
+    values
+      .map((v) => {
+        const field = axisFields.find((f) => f.key === v.key);
+        return `${axisTitle(v)}: ${v.value}${field?.unit ? ` ${field.unit}` : ""}`;
+      })
+      .join(" · ");
+
+  const variantRows = product && !product.parentId
+    ? await prisma.product.findMany({
+        where: { parentId: product.id, deletedAt: null },
+        select: { id: true, slug: true, name: true, gtin: true, publishedAt: true, variantValues: true },
+        orderBy: { createdAt: "asc" },
+      })
+    : [];
+  const variantOffers = variantRows.length
+    ? await prisma.productOffer.findMany({
+        where: { companyId: company.id, productId: { in: variantRows.map((v) => v.id) } },
+        select: { productId: true, price: true, currency: true },
+      })
+    : [];
+  const variantPriceOf = new Map(variantOffers.map((o) => [o.productId, `${o.price} ${o.currency}`]));
+  const variants: VariantRow[] = sortVariants(
+    variantRows.map((v) => ({ ...v, values: parseVariantValues(v.variantValues) })),
+  ).map((v) => ({
+    id: v.id,
+    slug: v.slug,
+    name: v.name,
+    gtin: v.gtin,
+    published: v.publishedAt !== null,
+    values: v.values,
+    valuesLabel: valuesLabelOf(v.values),
+    editHref: `${companyBase}/products/${v.id}`,
+    priceLabel: variantPriceOf.get(v.id) ?? null,
+  }));
+  const ownValues = product ? parseVariantValues(product.variantValues) : [];
+  const parentRow = product?.parentId
+    ? await prisma.product.findFirst({
+        where: { id: product.parentId, deletedAt: null },
+        select: { id: true, slug: true, name: true },
+      })
+    : null;
+
   return (
     <main className="max-w-[900px] mx-auto px-4 md:px-12 py-10">
       <div className="mb-4">
@@ -209,9 +269,13 @@ export default async function CompanyProductEditor({
               <Link href={`${companyBase}/products/new?draft=${product.id}`} className={ADMIN_BUTTON_SECONDARY}>
                 {t("wizard.continue")}
               </Link>
-              <Link href={`${companyBase}/products/${product.id}/publish`} className={ADMIN_BUTTON}>
-                {t("publish.open")}
-              </Link>
+              {/* Вариант своей подписи не требует: он уходит в облако вместе с моделью
+                  (слайс DT). Кнопки нет вовсе, а не погашена (правило BI). */}
+              {product.parentId ? null : (
+                <Link href={`${companyBase}/products/${product.id}/publish`} className={ADMIN_BUTTON}>
+                  {t("publish.open")}
+                </Link>
+              )}
             </div>
           ) : null}
         </section>
@@ -350,6 +414,46 @@ export default async function CompanyProductEditor({
               {t("toWarehouses")}
             </Link>
           </div>
+        </section>
+      ) : null}
+
+      {/* Варианты модели (ТЗ WPP 12.1, слайс DT): у модели — список и заведение, у
+          варианта — ссылка вверх и значения его осей. */}
+      {product && gate === "direct" && !product.parentId ? (
+        <section className="mt-10 border border-hairline rounded-lg p-4">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("variants.heading")}</h2>
+          <p className="text-[13px] text-muted mb-3">{t("variants.hint")}</p>
+          <VariantsManager
+            companyId={company.id}
+            parentId={product.id}
+            locale={locale}
+            axisFields={axisFields}
+            axes={axesOf(variants).map((a) => ({ ...a, title: axisTitle(a) }))}
+            rows={variants}
+            published={product.publishedAt !== null}
+          />
+        </section>
+      ) : null}
+
+      {product && parentRow ? (
+        <section className="mt-10 border border-hairline rounded-lg p-4">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("variants.ownHeading")}</h2>
+          <p className="text-[13px] text-muted mb-3">
+            {t("variants.ofModel")}:{" "}
+            <Link href={`${companyBase}/products/${parentRow.id}`} className="text-accent">
+              {parentRow.name}
+            </Link>
+          </p>
+          {gate === "direct" ? (
+            <VariantValuesForm
+              companyId={company.id}
+              variantId={product.id}
+              axes={ownValues.map((v) => ({ key: v.key, label: v.label, title: axisTitle(v) }))}
+              axisFields={axisFields}
+              initial={ownValues}
+            />
+          ) : null}
+          <p className="mt-3 text-[12px] text-muted">{t("variants.inherits")}</p>
         </section>
       ) : null}
 

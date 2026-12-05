@@ -55,6 +55,11 @@ export default async function PublishPassportPage({
   // Записанную проверку читаем, а не заказываем: открытие окна публикации не должно
   // стоить денег само по себе (правило BH).
   const ai = await readStoredCheck(product, locale);
+  // Подпись публикует и черновые варианты модели (слайс DT) — значит, их надо назвать
+  // до нажатия: подписывают то, что прочитали.
+  const draftVariants = await prisma.product.count({
+    where: { parentId: product.id, publishedAt: null, deletedAt: null },
+  });
 
   return (
     <main className={`${ADMIN_COLUMN} py-10`}>
@@ -84,6 +89,7 @@ export default async function PublishPassportPage({
         similar={similar.map((r) => ({ id: r.id, slug: r.slug, name: r.name, brand: r.brand }))}
         canSign={canSign}
         fillHref={base}
+        draftVariants={draftVariants}
         aiCheck={
           ai
             ? {

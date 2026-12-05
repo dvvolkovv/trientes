@@ -1,0 +1,253 @@
+/**
+ * Варианты товара (ТЗ WPP 12.1), слайс DT. Спека
+ * `docs/superpowers/specs/2026-12-05-wpp-product-variants-design.md`.
+ *
+ * Вариант — такая же строка `Product` с `parentId`: у него свой штрихкод, фото, остаток,
+ * цена в предложении, отзывы и чеки, и отдельная таблица потребовала бы второй оси в
+ * полутора десятках мест (правило BI «у числа один автор»). Здесь — только чистые
+ * правила: что принимается в оси, как собирается имя, что наследуется от модели и какой
+ * вариант открывается при нажатии на чип. Выборка базы — ускорение этих правил, а не они
+ * сами.
+ */
+
+/** Руками больше не заводят: пачкой — массовая загрузка номенклатуры (ТЗ 12.2). */
+export const MAX_VARIANTS = 24;
+/**
+ * Третья ось — это матрица в сотню строк, которую руками не заполняют. Две оси (размер ×
+ * цвет) и есть то, что ТЗ перечисляет примерами.
+ */
+export const MAX_VARIANT_AXES = 2;
+/** Своя ось: у категории без осей шаблона иначе был бы тупик (приём своей рубрики BV). */
+export const CUSTOM_AXIS = "custom";
+export const MAX_AXIS_LABEL = 40;
+export const MAX_AXIS_VALUE = 60;
+
+export type VariantValue = { key: string; label?: string; value: string };
+
+/**
+ * Ключ оси для сравнения. Своя ось опознаётся по названию **без учёта регистра**:
+ * «Длительность» и «длительность» — одна ось, иначе опечатка делит варианты модели
+ * надвое (тот же разбор, что `docRubricKey` в BV).
+ */
+export function axisKey(axis: { key: string; label?: string | null }): string {
+  if (axis.key !== CUSTOM_AXIS) return axis.key;
+  return `${CUSTOM_AXIS}:${(axis.label ?? "").trim().toLowerCase()}`;
+}
+
+/** Значения осей из JSONB: негодная строка выбрасывается, а не делает вариант безосевым. */
+export function parseVariantValues(raw: unknown): VariantValue[] {
+  if (!Array.isArray(raw)) return [];
+  const out: VariantValue[] = [];
+  for (const row of raw) {
+    if (!row || typeof row !== "object") continue;
+    const r = row as Record<string, unknown>;
+    const key = typeof r.key === "string" ? r.key.trim() : "";
+    const value = typeof r.value === "string" ? r.value.trim() : "";
+    const label = typeof r.label === "string" ? r.label.trim() : "";
+    if (!key || !value) continue;
+    out.push(label ? { key, label, value } : { key, value });
+    if (out.length >= MAX_VARIANT_AXES) break;
+  }
+  return out;
+}
+
+/** Отпечаток комбинации: по нему и ловится второй вариант «M» у той же модели. */
+export function comboKey(values: readonly VariantValue[]): string {
+  return values
+    .map((v) => `${axisKey(v)}=${v.value.trim().toLowerCase()}`)
+    .sort()
+    .join("|");
+}
+
+/** Оси модели: их задаёт первый вариант, и порядок тоже его. */
+export function axesOf(variants: readonly { values: VariantValue[] }[]): { key: string; label?: string }[] {
+  const first = variants.find((v) => v.values.length > 0);
+  if (!first) return [];
+  return first.values.map((v) => (v.label ? { key: v.key, label: v.label } : { key: v.key }));
+}
+
+export type VariantCheckInput = {
+  /** Оси уже заведённых вариантов — пусто, если вариант первый. */
+  axes: readonly { key: string; label?: string }[];
+  existing: readonly { id: string; values: VariantValue[] }[];
+  values: readonly VariantValue[];
+  /** Правится существующий вариант: его прежняя комбинация повтором не считается. */
+  selfId?: string | null;
+};
+
+export type VariantCheckFail =
+  | "axes_required"
+  | "axes_too_many"
+  | "axes_mismatch"
+  | "value_required"
+  | "value_too_long"
+  | "label_required"
+  | "variant_duplicate"
+  | "too_many_variants";
+
+export function checkVariantValues(input: VariantCheckInput): { ok: true; values: VariantValue[] } | { ok: false; reason: VariantCheckFail } {
+  const values = input.values.map((v) => ({
+    key: v.key,
+    label: v.label?.trim() ? v.label.trim().slice(0, MAX_AXIS_LABEL) : undefined,
+    value: v.value.trim(),
+  }));
+  if (values.length === 0) return { ok: false, reason: "axes_required" };
+  if (values.length > MAX_VARIANT_AXES) return { ok: false, reason: "axes_too_many" };
+  // Своя ось без названия — ось без вопроса: покупатель увидел бы чипы без подписи.
+  if (values.some((v) => v.key === CUSTOM_AXIS && !v.label)) return { ok: false, reason: "label_required" };
+  // «Размер: ничего» вариантом не является.
+  if (values.some((v) => !v.value)) return { ok: false, reason: "value_required" };
+  if (values.some((v) => v.value.length > MAX_AXIS_VALUE)) return { ok: false, reason: "value_too_long" };
+
+  const fresh = input.existing.filter((e) => e.id !== input.selfId);
+  if (input.selfId == null && input.existing.length >= MAX_VARIANTS) {
+    return { ok: false, reason: "too_many_variants" };
+  }
+  // Набор осей задаёт первый вариант: иначе переключатель «100 г | красный» не значит
+  // ничего, и покупателю нечего выбирать.
+  if (input.axes.length > 0) {
+    const want = input.axes.map(axisKey).sort().join("|");
+    const got = values.map(axisKey).sort().join("|");
+    if (want !== got) return { ok: false, reason: "axes_mismatch" };
+  }
+  const combo = comboKey(values);
+  if (fresh.some((e) => comboKey(e.values) === combo)) return { ok: false, reason: "variant_duplicate" };
+  return { ok: true, values };
+}
+
+/**
+ * Имя варианта собирается само: «Чай зелёный · 100 г». Продавцу не предлагают набрать
+ * имя заново — он уже назвал модель, а разночтение («Чай 100г» против «чай, 100 гр»)
+ * делает из одной модели две в любом списке.
+ */
+export function variantName(parentName: string, values: readonly VariantValue[]): string {
+  const tail = values.map((v) => v.value.trim()).filter(Boolean).join(" · ");
+  return tail ? `${parentName.trim()} · ${tail}` : parentName.trim();
+}
+
+const collator = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
+
+/** Порядок вариантов: по значениям осей с числами по-человечески («2 ГБ» перед «16 ГБ»). */
+export function sortVariants<T extends { values: VariantValue[] }>(variants: readonly T[]): T[] {
+  return [...variants].sort((a, b) => {
+    const len = Math.max(a.values.length, b.values.length);
+    for (let i = 0; i < len; i += 1) {
+      const diff = collator.compare(a.values[i]?.value ?? "", b.values[i]?.value ?? "");
+      if (diff !== 0) return diff;
+    }
+    return 0;
+  });
+}
+
+/** Значение варианта по оси — его и показывает чип. */
+export function valueOfAxis(values: readonly VariantValue[], axis: { key: string; label?: string }): string | null {
+  const key = axisKey(axis);
+  return values.find((v) => axisKey(v) === key)?.value ?? null;
+}
+
+/**
+ * Куда ведёт нажатие на чип. При двух осях сперва ищем вариант с нажатым значением и
+ * прежним значением второй оси; нет такой комбинации — первый вариант с нажатым
+ * значением. Вести в 404 нельзя: сочетания «XL красный» у продавца может не быть вовсе.
+ */
+export function pickVariant<T extends { values: VariantValue[] }>(
+  variants: readonly T[],
+  axis: { key: string; label?: string },
+  value: string,
+  current: readonly VariantValue[],
+): T | null {
+  const sorted = sortVariants(variants);
+  const key = axisKey(axis);
+  const others = current.filter((v) => axisKey(v) !== key);
+  const exact = sorted.find(
+    (v) =>
+      valueOfAxis(v.values, axis) === value &&
+      others.every((o) => valueOfAxis(v.values, o) === o.value),
+  );
+  return exact ?? sorted.find((v) => valueOfAxis(v.values, axis) === value) ?? null;
+}
+
+/** Все значения оси у модели, в порядке показа и без повторов. */
+export function axisOptions(
+  variants: readonly { values: VariantValue[] }[],
+  axis: { key: string; label?: string },
+): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const v of sortVariants(variants)) {
+    const value = valueOfAxis(v.values, axis);
+    if (!value || seen.has(value.toLowerCase())) continue;
+    seen.add(value.toLowerCase());
+    out.push(value);
+  }
+  return out;
+}
+
+export type InheritableProduct = {
+  brand: string | null;
+  manufacturerName: string | null;
+  description: string;
+  usage: string | null;
+  ingredients: string | null;
+  attributes: unknown;
+  photos: unknown;
+  videoUrl: string | null;
+  documents: unknown;
+};
+
+const nonEmptyText = (v: string | null | undefined): boolean => Boolean(v && v.trim());
+const nonEmptyList = (v: unknown): boolean => Array.isArray(v) && v.length > 0;
+
+/**
+ * Общие поля от модели: своё непустое значение варианта сильнее, иначе родительское
+ * (тот же порядок, которым BD выбирает ставку, а BX — часы точки). Наследование идёт
+ * **при чтении**: запиши родительские значения в строку варианта при заведении — и
+ * правка описания модели не дойдёт ни до одного варианта (разбор AP).
+ */
+export function inheritProduct<T extends InheritableProduct>(
+  variant: T,
+  parent: InheritableProduct | null,
+  values: readonly VariantValue[] = [],
+): T {
+  if (!parent) return { ...variant, attributes: mergeAttributes(variant.attributes, values) };
+  return {
+    ...variant,
+    brand: nonEmptyText(variant.brand) ? variant.brand : parent.brand,
+    manufacturerName: nonEmptyText(variant.manufacturerName) ? variant.manufacturerName : parent.manufacturerName,
+    description: nonEmptyText(variant.description) ? variant.description : parent.description,
+    usage: nonEmptyText(variant.usage) ? variant.usage : parent.usage,
+    ingredients: nonEmptyText(variant.ingredients) ? variant.ingredients : parent.ingredients,
+    photos: nonEmptyList(variant.photos) ? variant.photos : parent.photos,
+    videoUrl: nonEmptyText(variant.videoUrl) ? variant.videoUrl : parent.videoUrl,
+    documents: nonEmptyList(variant.documents) ? variant.documents : parent.documents,
+    attributes: mergeAttributes(nonEmptyList(variant.attributes) ? variant.attributes : parent.attributes, values),
+  };
+}
+
+export type Attr = { key: string; value: string; unit?: string };
+
+/**
+ * Характеристики варианта: шаблонные пары модели плюс значения осей поверх одноимённых.
+ * Так «Размер: M» стоит в таблице характеристик, а не только в переключателе.
+ */
+export function mergeAttributes(raw: unknown, values: readonly VariantValue[]): Attr[] {
+  const base: Attr[] = Array.isArray(raw)
+    ? (raw as Record<string, unknown>[])
+        .filter((r) => r && typeof r.key === "string" && typeof r.value === "string")
+        .map((r) => ({
+          key: String(r.key),
+          value: String(r.value),
+          unit: typeof r.unit === "string" ? r.unit : undefined,
+        }))
+    : [];
+  const out = [...base];
+  for (const v of values) {
+    // Своя ось своего поля шаблона не имеет — она и становится свободной парой с
+    // набранным названием.
+    const key = v.key === CUSTOM_AXIS ? (v.label ?? CUSTOM_AXIS) : v.key;
+    const at = out.findIndex((a) => a.key === key);
+    if (at >= 0) out[at] = { ...out[at], value: v.value };
+    else out.push({ key, value: v.value });
+  }
+  return out;
+}

@@ -4295,7 +4295,8 @@
       "volume": "Volumen",
       "warrantyMonths": "Garantía",
       "weight": "Peso",
-      "where": "Dónde se realiza"
+      "where": "Dónde se realiza",
+      "memory": "Memoria"
     },
     "attrOption": {
       "licenseType": {
@@ -4339,7 +4340,8 @@
       "visit": "visitas",
       "%": "%",
       "W": "W",
-      "V": "V"
+      "V": "V",
+      "GB": "GB"
     },
     "attrNotSet": "Sin especificar",
     "attrExtra": "Tus propias propiedades",
@@ -4538,6 +4540,11 @@
       "createdBy": "Pasaporte creado el {date} · {company}",
       "edits": "Ediciones registradas: {count}",
       "note": "El historial muestra empresas y fechas: un miembro realiza una edición en nombre de una empresa."
+    },
+    "variants": {
+      "count": "Variantes: {count}",
+      "choose": "Elige una variante",
+      "model": "Modelo"
     }
   },
   "cabinetProducts": {
@@ -4649,7 +4656,8 @@
       "already_published": "Este pasaporte ya está publicado.",
       "consent_required": "Marca la casilla de consentimiento para publicar.",
       "incomplete": "Algunos campos obligatorios siguen vacíos.",
-      "ai_blocked": "La comprobación de AI indica que no se puede publicar — consulta las observaciones arriba."
+      "ai_blocked": "La comprobación de AI indica que no se puede publicar — consulta las observaciones arriba.",
+      "variant_follows_parent": "Una variante se publica junto con su modelo."
     },
     "info": {
       "gtin_free": "Aún no hay un pasaporte con este código de barras — eres el primero.",
@@ -4746,7 +4754,8 @@
         "incomplete": "Primero completa lo listado arriba.",
         "consent": "Marca la casilla de consentimiento de arriba.",
         "ai": "La comprobación de AI indica que no se puede publicar — corrige las observaciones arriba y vuelve a comprobar."
-      }
+      },
+      "withVariants": "Las variantes de este modelo van a la nube con la misma firma: {count}."
     },
     "wizard": {
       "title": "Nuevo artículo",
@@ -4889,6 +4898,47 @@
         "unchecked": "La verificación no se realizó — el servicio no respondió. La publicación sigue permitida y un moderador la revisará."
       },
       "photoUnreadable": "Una de las fotos no pudo ser leída por el servicio — solo se verificó el texto."
+    },
+    "variants": {
+      "heading": "Variantes",
+      "hint": "Una variante es el mismo modelo en otro tamaño, color o volumen. Tiene su propio código de barras, fotos, inventario y precio, mientras que la descripción y los documentos provienen del modelo.",
+      "empty": "Aún no hay variantes — este pasaporte es una sola posición.",
+      "addHeading": "Agregar una variante",
+      "add": "Agregar variante",
+      "save": "Guardar variante",
+      "saved": "Variante guardada",
+      "pickAxes": "Elige por qué difieren las variantes — hasta {max}.",
+      "axesFixed": "Las variantes de este modelo difieren por: {axes}",
+      "customAxis": "Otra cosa",
+      "customAxisPlaceholder": "Ponle nombre, p. ej., Longitud",
+      "gtin": "Código de barras de esta variante",
+      "gtinHint": "Opcional. Cada variante tiene su propio código; sin un código la variante sigue funcionando.",
+      "goesLive": "El modelo está publicado, por lo que la variante se sube a la nube de inmediato — el consentimiento que firmaste para el modelo la cubre.",
+      "goesDraft": "El modelo aún es un borrador, así que la variante también permanece como borrador y se publica junto con el modelo, con una sola firma.",
+      "live": "Publicado",
+      "draftRow": "Borrador",
+      "full": "Un modelo puede contener hasta {max} variantes añadidas manualmente.",
+      "ownHeading": "Esta es una variante",
+      "ofModel": "Variante del modelo",
+      "inherits": "La descripción, el uso, los documentos y las fotos se leen del modelo: edítalos allí una vez en lugar de en cada variante.",
+      "error": {
+        "unauth": "Inicia sesión primero.",
+        "forbidden": "Las variantes de este modelo las añade su fabricante.",
+        "not_found": "Pasaporte no encontrado.",
+        "parent_is_variant": "Una variante no puede tener variantes propias.",
+        "axes_required": "Elige al menos un eje y completa su valor.",
+        "axes_too_many": "Dos ejes como máximo.",
+        "axes_mismatch": "Las variantes de este modelo ya usan otros ejes — completa los mismos.",
+        "value_required": "Completa el valor de cada eje.",
+        "value_too_long": "El valor es demasiado largo.",
+        "label_required": "Nombra tu propio eje.",
+        "variant_duplicate": "Ya existe una variante con estos valores.",
+        "too_many_variants": "Este modelo ya tiene el número máximo de variantes.",
+        "gtin_invalid": "Este código de barras no pasa el dígito de control.",
+        "gtin_taken": "Este código de barras ya pertenece a otro pasaporte.",
+        "gtin_taken_draft": "Este código de barras lo tiene un pasaporte que aún es un borrador.",
+        "daily_limit": "Se alcanzó el límite diario de pasaportes nuevos — continúa mañana."
+      }
     }
   },
   "scanner": {

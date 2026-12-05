@@ -4295,7 +4295,8 @@
       "volume": "Volumen",
       "warrantyMonths": "Jamstvo",
       "weight": "Težina",
-      "where": "Gdje se održava"
+      "where": "Gdje se održava",
+      "memory": "Memorija"
     },
     "attrOption": {
       "licenseType": {
@@ -4339,7 +4340,8 @@
       "visit": "posjeta",
       "%": "%",
       "W": "W",
-      "V": "V"
+      "V": "V",
+      "GB": "GB"
     },
     "attrNotSet": "Nije navedeno",
     "attrExtra": "Vlastita svojstva",
@@ -4538,6 +4540,11 @@
       "createdBy": "Putovnica je kreirana {date} · {company}",
       "edits": "Zabilježena uređivanja: {count}",
       "note": "Povijest prikazuje tvrtke i datume: uređivanje obavlja član u ime tvrtke"
+    },
+    "variants": {
+      "count": "Varijante: {count}",
+      "choose": "Odaberite varijantu",
+      "model": "Model"
     }
   },
   "cabinetProducts": {
@@ -4649,7 +4656,8 @@
       "already_published": "Ova je putovnica već objavljena.",
       "consent_required": "Označite kućicu suglasnosti za objavu.",
       "incomplete": "Neka obavezna polja još su prazna.",
-      "ai_blocked": "AI provjera kaže da se ovo ne može objaviti — pogledajte primjedbe iznad."
+      "ai_blocked": "AI provjera kaže da se ovo ne može objaviti — pogledajte primjedbe iznad.",
+      "variant_follows_parent": "Varijanta se objavljuje zajedno s modelom"
     },
     "info": {
       "gtin_free": "Još nema putovnice s ovim barkodom — vi ste prvi.",
@@ -4746,7 +4754,8 @@
         "incomplete": "Najprije ispuniti što je gore navedeno.",
         "consent": "Označiti kućicu pristanka iznad.",
         "ai": "AI provjera kaže da se ovo ne može objaviti — ispravite primjedbe iznad i ponovno provjerite."
-      }
+      },
+      "withVariants": "Varijante ovog modela idu u oblak s istim potpisom: {count}."
     },
     "wizard": {
       "title": "Novi artikl",
@@ -4889,6 +4898,47 @@
         "unchecked": "Provjera se nije dogodila — usluga nije odgovorila. Objavljivanje je i dalje dopušteno, a moderator će pregledati."
       },
       "photoUnreadable": "Jedna od fotografija nije mogla biti pročitana od strane servisa — provjeren je samo tekst."
+    },
+    "variants": {
+      "heading": "Varijante",
+      "hint": "Varijanta je isti model u drugoj veličini, boji ili volumenu. Dobiva vlastiti barkod, fotografije, zalihe i cijenu, dok opis i dokumenti dolaze iz modela.",
+      "empty": "Još nema varijanti — ova putovnica je pojedinačna stavka",
+      "addHeading": "Dodajte varijantu",
+      "add": "Dodaj varijantu",
+      "save": "Spremi varijantu",
+      "saved": "Varijanta je spremljena",
+      "pickAxes": "Odaberite po čemu se varijante razlikuju — do {max}.",
+      "axesFixed": "Varijante ovog modela razlikuju se po: {axes}",
+      "customAxis": "Nešto drugo",
+      "customAxisPlaceholder": "Imenujte je, npr. Duljina",
+      "gtin": "Barkod ove varijante",
+      "gtinHint": "Neobavezno. Svaka varijanta ima svoj kod; i bez koda varijanta radi.",
+      "goesLive": "Model je objavljen, pa se varijanta odmah prenosi u oblak — privola koju ste potpisali za model to pokriva.",
+      "goesDraft": "Model je još nacrt, pa varijanta također ostaje nacrt i objavljuje se zajedno s modelom, jednim potpisom.",
+      "live": "Objavljeno",
+      "draftRow": "Nacrt",
+      "full": "Model može sadržavati do {max} varijanti dodanih ručno.",
+      "ownHeading": "Ovo je varijanta",
+      "ofModel": "Varijanta modela",
+      "inherits": "Opis, uporaba, dokumenti i fotografije čitaju se iz modela: uredite ih ondje jednom, umjesto u svakoj varijanti.",
+      "error": {
+        "unauth": "Najprije se prijavite.",
+        "forbidden": "Varijante ovog modela dodaje njegov proizvođač.",
+        "not_found": "Putovnica nije pronađena.",
+        "parent_is_variant": "Varijanta ne može imati vlastite varijante.",
+        "axes_required": "Odaberite najmanje jednu os i ispunite njezinu vrijednost.",
+        "axes_too_many": "Najviše dvije osi.",
+        "axes_mismatch": "Varijante ovog modela već koriste druge osi — ispunite iste osi.",
+        "value_required": "Ispunite vrijednost svake osi.",
+        "value_too_long": "Vrijednost je preduga.",
+        "label_required": "Imenujte vlastitu os.",
+        "variant_duplicate": "Varijanta s tim vrijednostima već postoji.",
+        "too_many_variants": "Ovaj model već sadrži najveći broj varijanti.",
+        "gtin_invalid": "Ovaj barkod ne prolazi provjeru kontrolne znamenke.",
+        "gtin_taken": "Ovaj barkod već pripada drugoj putovnici.",
+        "gtin_taken_draft": "Ovaj barkod drži putovnica koja je još u nacrtu.",
+        "daily_limit": "Dosegnut je dnevni limit novih putovnica — nastavite sutra."
+      }
     }
   },
   "scanner": {

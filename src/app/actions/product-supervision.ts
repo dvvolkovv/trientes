@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
+import { cascadeSupervision } from "@/lib/products/variant-sync";
 import { requireAnyQueue } from "@/lib/authz/guard";
 import { logAdminAction } from "@/lib/admin/audit";
 
@@ -106,16 +107,17 @@ export async function suspendProduct(input: { productId: string; reason: string 
   const product = await prisma.product.findFirst({ where: { id: input.productId, deletedAt: null } });
   if (!product) return { ok: false, reason: "not_found" };
 
-  await prisma.product.update({
-    where: { id: product.id },
-    data: { suspendedAt: new Date(), suspendReason: reason.slice(0, 500), suspendedById: admin.userId },
-  });
+  const data = { suspendedAt: new Date(), suspendReason: reason.slice(0, 500), suspendedById: admin.userId };
+  await prisma.product.update({ where: { id: product.id }, data });
+  // Снятие модели снимает и её варианты: это одно решение модератора, а не тринадцать, и
+  // оставленный вариант возвращал бы снятое своей страницей (слайс DT).
+  const variants = product.parentId ? 0 : await cascadeSupervision(product.id, data);
   await logAdminAction({
     actorId: admin.userId,
     action: "SUSPEND_PRODUCT",
     targetType: "Product",
     targetId: product.id,
-    details: { reason: reason.slice(0, 500) },
+    details: { reason: reason.slice(0, 500), variants },
   });
   revalidatePath("/", "layout");
   return { ok: true };
@@ -129,15 +131,15 @@ export async function unsuspendProduct(input: { productId: string }): Promise<Su
   const product = await prisma.product.findFirst({ where: { id: input.productId, deletedAt: null } });
   if (!product) return { ok: false, reason: "not_found" };
 
-  await prisma.product.update({
-    where: { id: product.id },
-    data: { suspendedAt: null, suspendReason: null, suspendedById: null },
-  });
+  const clear = { suspendedAt: null, suspendReason: null, suspendedById: null };
+  await prisma.product.update({ where: { id: product.id }, data: clear });
+  const variants = product.parentId ? 0 : await cascadeSupervision(product.id, clear);
   await logAdminAction({
     actorId: admin.userId,
     action: "UNSUSPEND_PRODUCT",
     targetType: "Product",
     targetId: product.id,
+    details: { variants },
   });
   revalidatePath("/", "layout");
   return { ok: true };

@@ -4295,7 +4295,8 @@
       "volume": "Volumen",
       "warrantyMonths": "Garantie",
       "weight": "Gewicht",
-      "where": "Wo es stattfindet"
+      "where": "Wo es stattfindet",
+      "memory": "Speicher"
     },
     "attrOption": {
       "licenseType": {
@@ -4339,7 +4340,8 @@
       "visit": "Besuche",
       "%": "%",
       "W": "W",
-      "V": "V"
+      "V": "V",
+      "GB": "GB"
     },
     "attrNotSet": "Nicht angegeben",
     "attrExtra": "Eigene Eigenschaften",
@@ -4538,6 +4540,11 @@
       "createdBy": "Pass erstellt am {date} · {company}",
       "edits": "Erfasste Bearbeitungen: {count}",
       "note": "Der Verlauf zeigt Unternehmen und Daten: Eine Bearbeitung wird von einem Mitglied im Namen eines Unternehmens vorgenommen."
+    },
+    "variants": {
+      "count": "Varianten: {count}",
+      "choose": "Variante auswählen",
+      "model": "Modell"
     }
   },
   "cabinetProducts": {
@@ -4649,7 +4656,8 @@
       "already_published": "Dieser Produktpass ist bereits veröffentlicht.",
       "consent_required": "Aktivieren Sie das Zustimmungsfeld, um zu veröffentlichen.",
       "incomplete": "Einige Pflichtfelder sind noch leer.",
-      "ai_blocked": "Die KI-Prüfung sagt, dass dies nicht veröffentlicht werden kann — siehe die Anmerkungen oben."
+      "ai_blocked": "Die KI-Prüfung sagt, dass dies nicht veröffentlicht werden kann — siehe die Anmerkungen oben.",
+      "variant_follows_parent": "Eine Variante wird zusammen mit ihrem Modell veröffentlicht."
     },
     "info": {
       "gtin_free": "Noch kein Pass mit diesem Barcode — Sie sind die/der Erste.",
@@ -4746,7 +4754,8 @@
         "incomplete": "Füllen Sie zuerst aus, was oben aufgelistet ist.",
         "consent": "Setzen Sie oben das Häkchen für die Einwilligung.",
         "ai": "Die KI-Prüfung sagt, dass dies nicht veröffentlicht werden kann — beheben Sie die Anmerkungen oben und prüfen Sie erneut."
-      }
+      },
+      "withVariants": "Varianten dieses Modells gehen mit derselben Signatur in die Cloud: {count}."
     },
     "wizard": {
       "title": "Neuer Artikel",
@@ -4889,6 +4898,47 @@
         "unchecked": "Die Prüfung fand nicht statt — der Dienst hat nicht geantwortet. Die Veröffentlichung ist weiterhin erlaubt, und ein Moderator wird es sich ansehen."
       },
       "photoUnreadable": "Eines der Fotos konnte vom Dienst nicht gelesen werden — es wurde nur der Text geprüft."
+    },
+    "variants": {
+      "heading": "Varianten",
+      "hint": "Eine Variante ist dasselbe Modell in einer anderen Größe, Farbe oder einem anderen Volumen. Sie erhält einen eigenen Barcode, eigene Fotos, eigenen Bestand und eigenen Preis, während die Beschreibung und die Dokumente vom Modell stammen.",
+      "empty": "Noch keine Varianten — dieser Produktpass ist eine Einzelposition.",
+      "addHeading": "Variante hinzufügen",
+      "add": "Variante hinzufügen",
+      "save": "Variante speichern",
+      "saved": "Variante gespeichert",
+      "pickAxes": "Wähle, worin sich die Varianten unterscheiden — bis zu {max}.",
+      "axesFixed": "Varianten dieses Modells unterscheiden sich nach: {axes}",
+      "customAxis": "Etwas anderes",
+      "customAxisPlaceholder": "Benennen Sie es, z. B. Länge",
+      "gtin": "Barcode dieser Variante",
+      "gtinHint": "Optional. Jede Variante hat ihren eigenen Code; ohne Code funktioniert die Variante trotzdem.",
+      "goesLive": "Das Modell ist veröffentlicht, daher geht die Variante sofort in die Cloud — die von Ihnen unterzeichnete Einwilligung für das Modell deckt sie ab.",
+      "goesDraft": "Das Modell ist noch ein Entwurf, daher bleibt die Variante ebenfalls ein Entwurf und wird zusammen mit dem Modell veröffentlicht, mit einer Unterschrift.",
+      "live": "Veröffentlicht",
+      "draftRow": "Entwurf",
+      "full": "Ein Modell kann bis zu {max} manuell hinzugefügte Varianten enthalten.",
+      "ownHeading": "Dies ist eine Variante",
+      "ofModel": "Variante des Modells",
+      "inherits": "Beschreibung, Nutzung, Dokumente und Fotos werden aus dem Modell übernommen: Bearbeiten Sie sie dort einmal statt in jeder Variante.",
+      "error": {
+        "unauth": "Melden Sie sich zuerst an.",
+        "forbidden": "Varianten dieses Modells werden von seinem Hersteller hinzugefügt.",
+        "not_found": "Pass nicht gefunden.",
+        "parent_is_variant": "Eine Variante kann keine eigenen Varianten haben.",
+        "axes_required": "Wählen Sie mindestens eine Achse und geben Sie ihren Wert ein.",
+        "axes_too_many": "Höchstens zwei Achsen.",
+        "axes_mismatch": "Varianten dieses Modells verwenden bereits andere Achsen — geben Sie dieselben an.",
+        "value_required": "Geben Sie den Wert jeder Achse ein.",
+        "value_too_long": "Der Wert ist zu lang.",
+        "label_required": "Benennen Sie Ihre eigene Achse.",
+        "variant_duplicate": "Eine Variante mit diesen Werten existiert bereits.",
+        "too_many_variants": "Dieses Modell enthält bereits die maximale Anzahl an Varianten.",
+        "gtin_invalid": "Dieser Barcode besteht die Prüfziffer nicht.",
+        "gtin_taken": "Dieser Barcode gehört bereits zu einem anderen Pass.",
+        "gtin_taken_draft": "Dieser Barcode ist bereits einem Pass zugeordnet, der noch ein Entwurf ist.",
+        "daily_limit": "Tageslimit neuer Pässe erreicht — fahren Sie morgen fort."
+      }
     }
   },
   "scanner": {

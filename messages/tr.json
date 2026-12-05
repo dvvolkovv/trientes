@@ -4295,7 +4295,8 @@
       "volume": "Hacim",
       "warrantyMonths": "Garanti",
       "weight": "Ağırlık",
-      "where": "Nerede gerçekleşir"
+      "where": "Nerede gerçekleşir",
+      "memory": "Bellek"
     },
     "attrOption": {
       "licenseType": {
@@ -4339,7 +4340,8 @@
       "visit": "ziyaret",
       "%": "%",
       "W": "W",
-      "V": "V"
+      "V": "V",
+      "GB": "GB"
     },
     "attrNotSet": "Belirtilmedi",
     "attrExtra": "Kendi özellikleriniz",
@@ -4538,6 +4540,11 @@
       "createdBy": "Pasaport {date} tarihinde oluşturuldu · {company}",
       "edits": "Kaydedilen düzenlemeler: {count}",
       "note": "Geçmiş işletmeleri ve tarihleri gösterir: bir düzenleme, bir üye tarafından bir işletme adına yapılır."
+    },
+    "variants": {
+      "count": "Varyantlar: {count}",
+      "choose": "Bir varyant seç",
+      "model": "Model"
     }
   },
   "cabinetProducts": {
@@ -4649,7 +4656,8 @@
       "already_published": "Bu pasaport zaten yayımlandı.",
       "consent_required": "Yayımlamak için onay kutusunu işaretleyin.",
       "incomplete": "Bazı gerekli alanlar hâlâ boş.",
-      "ai_blocked": "Yapay zeka kontrolü bunun yayınlanamayacağını söylüyor — yukarıdaki notlara bakın."
+      "ai_blocked": "Yapay zeka kontrolü bunun yayınlanamayacağını söylüyor — yukarıdaki notlara bakın.",
+      "variant_follows_parent": "Bir varyant modeliyle birlikte yayımlanır."
     },
     "info": {
       "gtin_free": "Bu barkodla henüz pasaport yok — ilk sizsiniz.",
@@ -4746,7 +4754,8 @@
         "incomplete": "Önce yukarıda listelenenleri doldurun.",
         "consent": "Yukarıdaki onay kutusunu işaretleyin.",
         "ai": "Yapay zeka kontrolü bunun yayınlanamayacağını söylüyor — yukarıdaki notları düzeltin ve yeniden kontrol edin."
-      }
+      },
+      "withVariants": "Bu modelin varyantları aynı imza ile buluta yüklenir: {count}."
     },
     "wizard": {
       "title": "Yeni ürün",
@@ -4889,6 +4898,47 @@
         "unchecked": "Kontrol gerçekleşmedi — servis yanıt vermedi. Yayınlamaya hâlâ izin veriliyor ve bir moderatör göz atacak."
       },
       "photoUnreadable": "Fotoğraflardan biri servis tarafından okunamadı — yalnızca metin kontrol edildi"
+    },
+    "variants": {
+      "heading": "Varyantlar",
+      "hint": "Bir varyant, aynı modelin başka bir boyut, renk veya hacimde olan halidir. Kendi barkodu, fotoğrafları, stoğu ve fiyatı olur; açıklama ve belgeler ise modelden gelir.",
+      "empty": "Henüz varyant yok — bu pasaport tek bir öğe.",
+      "addHeading": "Bir varyant ekle",
+      "add": "Varyant ekle",
+      "save": "Varyantı kaydet",
+      "saved": "Varyant kaydedildi",
+      "pickAxes": "Varyantların neye göre farklılaştığını seçin — en fazla {max}.",
+      "axesFixed": "Bu modelin varyantları şu konularda farklılaşır: {axes}",
+      "customAxis": "Başka bir şey",
+      "customAxisPlaceholder": "Ad verin, örn. Uzunluk",
+      "gtin": "Bu varyantın barkodu",
+      "gtinHint": "İsteğe bağlı. Her varyantın kendi kodu vardır; kod olmadan da varyant çalışır.",
+      "goesLive": "Model yayımlandı, bu yüzden varyant hemen buluta gider — model için imzaladığınız onay bunu kapsar.",
+      "goesDraft": "Model hâlâ taslak, bu yüzden varyant da taslak olarak kalır ve tek imzayla modelle birlikte yayımlanır.",
+      "live": "Yayımlandı",
+      "draftRow": "Taslak",
+      "full": "Bir modele elle en fazla {max} varyant eklenebilir.",
+      "ownHeading": "Bu bir varyant",
+      "ofModel": "Modelin varyantı",
+      "inherits": "Açıklama, kullanım, belgeler ve fotoğraflar modelden alınır: her varyantta ayrı ayrı değil, onları orada bir kez düzenleyin.",
+      "error": {
+        "unauth": "Önce oturum açın.",
+        "forbidden": "Bu modelin varyantları, üreticisi tarafından eklenir.",
+        "not_found": "Pasaport bulunamadı.",
+        "parent_is_variant": "Bir varyantın kendi varyantları olamaz.",
+        "axes_required": "En az bir eksen seçin ve değerini girin.",
+        "axes_too_many": "En fazla iki eksen.",
+        "axes_mismatch": "Bu modelin varyantları zaten başka eksenler kullanıyor — aynılarını girin.",
+        "value_required": "Her eksenin değerini girin.",
+        "value_too_long": "Değer çok uzun.",
+        "label_required": "Kendi ekseninize ad verin.",
+        "variant_duplicate": "Bu değerlere sahip bir varyant zaten mevcut.",
+        "too_many_variants": "Bu model zaten azami sayıda varyant içeriyor.",
+        "gtin_invalid": "Bu barkod kontrol basamağı doğrulamasını geçmiyor.",
+        "gtin_taken": "Bu barkod zaten başka bir pasaporta ait.",
+        "gtin_taken_draft": "Bu barkod hâlâ taslak olan bir pasaportta bulunuyor.",
+        "daily_limit": "Yeni pasaportlar için günlük sınır doldu — yarın devam edin."
+      }
     }
   },
   "scanner": {

@@ -2705,6 +2705,17 @@ model Product {
   mergedInto   Product?  @relation("ProductMerge", fields: [mergedIntoId], references: [id], onDelete: SetNull)
   merged       Product[] @relation("ProductMerge")
 
+  /// Модель-родитель (ТЗ WPP 12.1, слайс DT). Вариант — такая же строка паспорта: у него
+  /// свой штрихкод, свои фото, остаток, цена в предложении, отзывы и чеки, и отдельная
+  /// таблица вариантов потребовала бы второй оси в полутора десятках мест. Связь рвётся,
+  /// а не каскадит: вариант переживает снос модели, как паспорт переживает предприятие.
+  parentId String?
+  parent   Product?  @relation("ProductVariants", fields: [parentId], references: [id], onDelete: SetNull)
+  variants Product[] @relation("ProductVariants")
+  /// [{ key, label?, value }] — значения осей этого варианта. Набор осей задаёт первый
+  /// вариант модели; у остальных он тот же, иначе переключатель не значит ничего.
+  variantValues Json?
+
   /// Токен, выпущенный сетью. Сайт его не выпускает — только показывает.
   tokenChain String?
   tokenAsset String?
@@ -2743,6 +2754,7 @@ model Product {
   @@index([suspendedAt])
   @@index([deletedAt])
   @@index([publishedAt])
+  @@index([parentId])
 }
 
 /// История правок паспорта: только вставка, как CaseEvent. Откат — новая запись

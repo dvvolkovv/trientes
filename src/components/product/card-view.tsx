@@ -30,6 +30,8 @@ export type ProductCardViewProps = {
    * и строки тоже нет: «0,0 ★» объявляло бы измерение, которого не было (правило BD).
    */
   rating?: { average: number; count: number } | null;
+  /** «Вариантов: N» (слайс DT): карточки вариантов в каталоге не стоят, модель — стоит. */
+  variantsLine?: string | null;
 };
 
 export function ProductCardView({
@@ -45,6 +47,7 @@ export function ProductCardView({
   href,
   namePlaceholder,
   rating,
+  variantsLine,
 }: ProductCardViewProps) {
   const body = (
     <>
@@ -77,6 +80,7 @@ export function ProductCardView({
             {rating.average.toFixed(1)} · {rating.count}
           </div>
         ) : null}
+        {variantsLine ? <div className="text-[11px] text-muted mt-1">{variantsLine}</div> : null}
         {ownerLine ? <div className="text-[11px] text-accent mt-1">{ownerLine}</div> : null}
       </div>
     </>

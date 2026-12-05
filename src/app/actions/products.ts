@@ -17,6 +17,7 @@ import {
   withinDailyLimit,
 } from "@/lib/products/rules";
 import { notifyPassportEvent, stewardCompanyId } from "@/lib/products/notify";
+import { syncVariantsToParent } from "@/lib/products/variant-sync";
 import { findSimilarProducts, readCatalog } from "@/lib/products/read";
 import { PUBLISH_CONSENT_VERSION, publishReadiness } from "@/lib/products/publish";
 import { blocksPublication, callsModerator } from "@/lib/products/ai-check";
@@ -81,7 +82,7 @@ export async function searchProductsToSell(companyId: string, q: string) {
   const query = (q ?? "").trim();
   if (query.length < 2) return { ok: true as const, rows: [] };
 
-  const { rows } = await readCatalog({ q: query, page: 1 });
+  const { rows } = await readCatalog({ q: query, page: 1, includeVariants: true });
   const mine = rows.length
     ? await prisma.productOffer.findMany({
         where: { companyId, productId: { in: rows.map((r) => r.id) } },
@@ -244,13 +245,24 @@ export async function updateProduct(companyId: string, productId: string, input:
   if (!withinDailyLimit(editsToday, DAILY_EDITS)) return fail("daily_limit");
 
   await applyFields(productId, companyId, userId, changes, null);
-  await logCompanyAction({
-    companyId,
-    actorUserId: userId,
-    action: "PRODUCT_UPDATED",
-    subject: product.name,
-    meta: { kind, fields: changes.map((c) => c.field) },
-  });
+  // Варианты — та же модель по определению: тип, категория и язык у них общие, а имя
+  // собрано из имени модели (слайс DT). Правка модели переносится на них записью, а не
+  // чтением, потому что по этим колонкам идут отборы каталога.
+  if (!product.parentId && changes.some((c) => ["name", "kind", "category", "language"].includes(String(c.field)))) {
+    const after = new Map(changes.map((c) => [String(c.field), c.after]));
+    await syncVariantsToParent({
+      id: productId,
+      name: String(after.get("name") ?? product.name),
+      kind: String(after.get("kind") ?? product.kind),
+      category: String(after.get("category") ?? product.category),
+      language: String(after.get("language") ?? product.language),
+    }).catch((err) => {
+      // Сбой согласования правку модели не роняет: имя варианта поправит следующая
+      // правка, а отказ оставил бы продавца без сохранения (прецедент AN).
+      console.error("[product-variants] sync failed:", err);
+      return 0;
+    });
+  }
   revalidatePath(`/[locale]/product/${product.slug}`, "page");
   return { ok: true as const, changed: changes.length, kind };
 }
@@ -441,6 +453,8 @@ export async function publishPreflight(companyId: string, productId: string, loc
   if (!product) return fail("not_found");
   // Чужой черновик этот ответ не описывает: снаружи его нет вовсе (решение DH).
   if (!product.publishedAt && stewardCompanyId(product) !== companyId) return fail("not_found");
+  // Вариант своей подписи не требует: он уходит в облако вместе с моделью (слайс DT).
+  if (product.parentId) return fail("variant_follows_parent");
 
   const readiness = publishReadiness(levelInputOf(product));
   const similar = product.publishedAt
@@ -496,6 +510,7 @@ export async function publishProduct(
   if (steward !== companyId) return fail("forbidden");
   if (editKind(product, company) !== "direct") return fail("forbidden");
   if (product.publishedAt) return fail("already_published");
+  if (product.parentId) return fail("variant_follows_parent");
   if (!consent) return fail("consent_required");
 
   const readiness = publishReadiness(levelInputOf(product));
@@ -533,6 +548,14 @@ export async function publishProduct(
   await prisma.$transaction([
     prisma.product.update({
       where: { id: productId },
+      data: { publishedAt: now, publishedById: userId, publishConsentVersion: PUBLISH_CONSENT_VERSION },
+    }),
+    // Черновые варианты уходят в облако той же подписью: она дана модели и её общим
+    // полям, а вариант добавляет к ним значения осей, штрихкод и фото (ТЗ 12.2 говорит
+    // то же про пакет — одно предупреждение и одна подпись). Из этого же следует
+    // инвариант «родитель опубликован не меньше варианта».
+    prisma.product.updateMany({
+      where: { parentId: productId, publishedAt: null, deletedAt: null },
       data: { publishedAt: now, publishedById: userId, publishConsentVersion: PUBLISH_CONSENT_VERSION },
     }),
     // Факт публикации — строка неизменяемой истории: через год должно читаться, кто

@@ -25,6 +25,9 @@ export type CompanyAction =
   // Слайс DQ: ИИ-проверка паспорта. По этой строке считается суточный предел — своей
   // таблицы под счётчик не заводим (решение BZ).
   | "PRODUCT_AI_CHECKED"
+  // Слайс DT: варианты модели (ТЗ 12.1).
+  | "PRODUCT_VARIANT_ADDED"
+  | "PRODUCT_VARIANT_UPDATED"
   | "PRODUCT_AUDIO_SET"
   | "PRODUCT_AUDIO_REMOVED"
   | "OFFER_SAVED"
