@@ -23,6 +23,7 @@ import { unitsForKind } from "@/lib/products/kinds";
 import { ProductLadder } from "@/components/cabinet/product-ladder";
 import { ProductAudioStudio } from "@/components/product/audio-studio";
 import { readAudioState } from "@/lib/products/audio-read";
+import { readStoredCheck } from "@/lib/products/ai-check-run";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
 
@@ -119,6 +120,10 @@ export default async function CompanyProductEditor({
         readCompanyRates(company.id),
       ])
     : [[], [], null, null, null];
+
+  // Записанная ИИ-проверка (слайс DQ): страница её только читает — платный вызов на
+  // отрисовку не делаем (правило BH «страницу не рисует сетевой запрос»).
+  const storedAi = product ? await readStoredCheck(product, locale) : null;
 
   // Занятия этого предприятия — чтобы абонемент можно было сузить до одного из них
   // (слайс DJ, ТЗ 11 «ссылается на паспорт занятия»). Спрашиваем только у абонемента:
@@ -222,6 +227,17 @@ export default async function CompanyProductEditor({
           mode="edit"
           willPropose={gate === "revision"}
           published={product ? product.publishedAt !== null : false}
+          aiCheck={
+            storedAi
+              ? {
+                  verdict: storedAi.verdict,
+                  findings: storedAi.findings,
+                  note: storedAi.note,
+                  stale: !storedAi.fresh,
+                  checkedAt: storedAi.checkedAt.toISOString(),
+                }
+              : null
+          }
         />
       )}
 

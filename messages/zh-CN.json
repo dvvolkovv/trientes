@@ -1028,7 +1028,8 @@
         "PRODUCT_REPORTED": "产品护照的新报告",
         "DOMAIN_CLAIM_ENGINEERING": "有项目请求我们接入其 API",
         "REVIEW_REPORTED": "卖家举报了一条客户评价",
-        "MINI_REPORTED": "对私人挂牌的举报"
+        "MINI_REPORTED": "对私人挂牌的举报",
+        "PASSPORT_AI_REVIEW": "AI 检查请求人工审核护照"
       }
     },
     "movedToQueues": {
@@ -4455,6 +4456,41 @@
       "answerPlaceholder": "回答该问题—这是公开的。",
       "hideLabel": "你为什么要隐藏它",
       "hidePlaceholder": "隐藏的原因。"
+    },
+    "aiField": {
+      "name": "名称",
+      "category": "类别",
+      "kind": "商品类型",
+      "description": "描述",
+      "usage": "使用方法",
+      "ingredients": "成分",
+      "attributes": "属性",
+      "photos": "照片",
+      "documents": "文档",
+      "general": "产品护照整体"
+    },
+    "aiModerator": {
+      "title": "AI 检查 — 供审核员使用",
+      "note": "服务备注:",
+      "suspended": "此产品护照已从目录中下架。",
+      "suspendOpen": "从目录下架",
+      "suspend": "下架",
+      "restore": "恢复上架",
+      "cancel": "取消",
+      "working": "处理中…",
+      "reasonLabel": "原因(卖家可见)",
+      "verdict": {
+        "PASS": "可发布",
+        "REVIEW": "需要人工查看",
+        "BLOCK": "不可发布",
+        "UNCHECKED": "未进行检查"
+      },
+      "error": {
+        "forbidden": "你无权访问此队列.",
+        "not_found": "此护照已不存在.",
+        "reason_too_short": "请简要说明你为何将其下架.",
+        "unauth": "请登录."
+      }
     }
   },
   "cabinetProducts": {
@@ -4565,7 +4601,8 @@
       "gtin_taken_draft": "该条形码被其他公司的护照草稿占用。我们无法向你显示该页面；如果你认为此代码属于你，请写信联系我们。",
       "already_published": "此护照已发布。",
       "consent_required": "勾选同意框以发布。",
-      "incomplete": "部分必填字段仍为空。"
+      "incomplete": "部分必填字段仍为空。",
+      "ai_blocked": "AI 检查显示此内容不可发布—请查看上方备注."
     },
     "info": {
       "gtin_free": "该条形码尚无护照——您是第一个。",
@@ -4660,7 +4697,8 @@
       "blocked": {
         "noRight": "你需要在该公司拥有产品权限才能发布。",
         "incomplete": "请先填写上面列出的内容。",
-        "consent": "请勾选上面的同意框。"
+        "consent": "请勾选上面的同意框。",
+        "ai": "AI 检查显示此内容不可发布—请修复上方备注后再次检查."
       }
     },
     "wizard": {
@@ -4778,6 +4816,32 @@
       },
       "kb": "KB",
       "ownKeeps": "这里使用的是您自己的录音。若想改用我们的配音，请先删除。"
+    },
+    "ai": {
+      "title": "AI 检查",
+      "hint": "仅供参考，并不保证合规：有关有争议护照的最终判定由人工审核员做出.",
+      "check": "运行 AI 检查",
+      "again": "再次检查",
+      "checking": "正在检查…",
+      "cached": "自上次检查以来没有变化，因此未发出新请求.",
+      "needDraft": "请先保存名称 — 检查会读取已保存的护照.",
+      "stale": "结果已过期",
+      "blockedNoWords": "审核服务表示此文本或照片不能发布",
+      "counts": "必须修复：{block} · 需要人工：{review} · 次要：{note}",
+      "field": {
+        "general": "护照整体"
+      },
+      "verdict": {
+        "PASS": "可发布",
+        "REVIEW": "将由审核员查看",
+        "BLOCK": "不可发布",
+        "UNCHECKED": "未检查"
+      },
+      "none": {
+        "clean": "无备注.",
+        "unchecked": "未进行检查 — 服务未响应。仍允许发布，审核员会查看"
+      },
+      "photoUnreadable": "服务无法读取其中一张照片——仅检查了文本。"
     }
   },
   "scanner": {
@@ -5208,7 +5272,8 @@
       "PASS_ACTIVATED": "持有人已激活通行证",
       "PASS_VISIT_MARKED": "已记录通行证到访",
       "PASS_VISIT_REVERTED": "已撤销通行证到访",
-      "PASS_CANCELLED": "已取消通行证"
+      "PASS_CANCELLED": "已取消通行证",
+      "PRODUCT_AI_CHECKED": "护照已通过 AI 检查"
     }
   },
   "cabinetTasks": {

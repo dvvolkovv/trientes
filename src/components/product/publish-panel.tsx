@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { CLOUD_FIELD_KEYS, KEPT_FIELD_KEYS } from "@/lib/products/publish";
 import { PublishConsent } from "@/components/product/publish-consent";
+import { AiCheckPanel, useAiCheck, type StoredAiCheck } from "@/components/product/ai-check";
 
 export type SimilarRow = { id: string; slug: string; name: string; brand: string | null };
 
@@ -25,6 +26,7 @@ export function PublishPanel({
   similar,
   canSign,
   fillHref,
+  aiCheck,
 }: {
   companyId: string;
   productId: string;
@@ -36,9 +38,15 @@ export function PublishPanel({
   canSign: boolean;
   /** Куда ведёт «дозаполнить»: у страницы это паспорт, у мастера — предыдущий шаг. */
   fillHref?: string;
+  /** Записанная ИИ-проверка (слайс DQ): её же переиспользует подпись, если вход не менялся. */
+  aiCheck?: StoredAiCheck | null;
 }) {
   const t = useTranslations("cabinetProducts");
   const tp = useTranslations("products");
+  // Проверку можно сделать до подписи, а можно не делать: публикация всё равно спросит
+  // её сама (ТЗ 13.1) — и отдаст из кэша, если вход не изменился, то есть лишнего вызова
+  // нажатие «Проверить» не создаёт.
+  const ai = useAiCheck(companyId, productId, aiCheck ?? null, locale);
   return (
     <div>
       <p className="text-sm">{t("publish.warning")}</p>
@@ -113,7 +121,19 @@ export function PublishPanel({
       )}
 
       <div className="mt-6">
-        <PublishConsent companyId={companyId} productId={productId} locale={locale} ready={ready} canSign={canSign} />
+        <AiCheckPanel ai={ai} />
+      </div>
+
+      <div className="mt-6">
+        <PublishConsent
+          companyId={companyId}
+          productId={productId}
+          locale={locale}
+          ready={ready}
+          canSign={canSign}
+          aiBlocked={ai.verdict === "BLOCK" && !ai.stale}
+          onAiBlocked={ai.run}
+        />
       </div>
     </div>
   );

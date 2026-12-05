@@ -11,6 +11,7 @@ import { stewardCompanyId } from "@/lib/products/notify";
 import { ADMIN_COLUMN } from "@/lib/admin-ui";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { PublishPanel } from "@/components/product/publish-panel";
+import { readStoredCheck } from "@/lib/products/ai-check-run";
 
 export const dynamic = "force-dynamic";
 
@@ -51,6 +52,9 @@ export default async function PublishPassportPage({
   const readiness = publishReadiness(levelInputOf(product));
   const similar = await findSimilarProducts({ name: product.name, brand: product.brand, excludeId: product.id });
   const canSign = editKind(product, editor) === "direct";
+  // Записанную проверку читаем, а не заказываем: открытие окна публикации не должно
+  // стоить денег само по себе (правило BH).
+  const ai = await readStoredCheck(product, locale);
 
   return (
     <main className={`${ADMIN_COLUMN} py-10`}>
@@ -80,6 +84,17 @@ export default async function PublishPassportPage({
         similar={similar.map((r) => ({ id: r.id, slug: r.slug, name: r.name, brand: r.brand }))}
         canSign={canSign}
         fillHref={base}
+        aiCheck={
+          ai
+            ? {
+                verdict: ai.verdict,
+                findings: ai.findings,
+                note: ai.note,
+                stale: !ai.fresh,
+                checkedAt: ai.checkedAt.toISOString(),
+              }
+            : null
+        }
       />
     </main>
   );

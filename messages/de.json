@@ -1028,7 +1028,8 @@
         "PRODUCT_REPORTED": "Neuer Bericht zu einem Produktpass",
         "DOMAIN_CLAIM_ENGINEERING": "Ein Projekt bittet uns, seine API anzubinden",
         "REVIEW_REPORTED": "Ein Verkäufer meldet eine Kundenbewertung",
-        "MINI_REPORTED": "Meldung zu einem privaten Listing"
+        "MINI_REPORTED": "Meldung zu einem privaten Listing",
+        "PASSPORT_AI_REVIEW": "KI-Prüfung erfordert menschliche Prüfung eines Passes"
       }
     },
     "movedToQueues": {
@@ -4067,7 +4068,7 @@
     "byManufacturer": "Bestätigt von {name}",
     "manufacturerStated": "Vom Hersteller angegeben: {name}",
     "noManufacturer": "Kein Hersteller hat diesen Pass bisher bestätigt",
-    "gtin": "Barcode",
+    "gtin": "Strichcode",
     "listen": "Beschreibung anhören",
     "listenStop": "Stopp",
     "claimButton": "Das ist unser Produkt",
@@ -4455,6 +4456,41 @@
       "answerPlaceholder": "Beantworten Sie die Frage — dies ist öffentlich.",
       "hideLabel": "Warum Sie es verbergen",
       "hidePlaceholder": "Grund für das Verbergen."
+    },
+    "aiField": {
+      "name": "Name",
+      "category": "Kategorie",
+      "kind": "Artikeltyp",
+      "description": "Beschreibung",
+      "usage": "Anwendung",
+      "ingredients": "Zutaten",
+      "attributes": "Attribute",
+      "photos": "Fotos",
+      "documents": "Dokumente",
+      "general": "Der Pass als Ganzes"
+    },
+    "aiModerator": {
+      "title": "KI-Prüfung — für Moderatoren",
+      "note": "Servicehinweis:",
+      "suspended": "Dieser Pass ist aus dem Katalog genommen.",
+      "suspendOpen": "Aus dem Katalog nehmen",
+      "suspend": "Entfernen",
+      "restore": "Wiederherstellen",
+      "cancel": "Abbrechen",
+      "working": "Wird bearbeitet…",
+      "reasonLabel": "Grund (der Verkäufer sieht ihn)",
+      "verdict": {
+        "PASS": "Bereit zur Veröffentlichung",
+        "REVIEW": "Benötigt einen menschlichen Blick",
+        "BLOCK": "Nicht veröffentlichbar",
+        "UNCHECKED": "Die Prüfung hat nicht stattgefunden"
+      },
+      "error": {
+        "forbidden": "Sie haben keine Berechtigung für diese Warteschlange.",
+        "not_found": "Dieser Pass ist nicht mehr vorhanden.",
+        "reason_too_short": "Sagen Sie in wenigen Worten, warum Sie es entfernen.",
+        "unauth": "Bitte melden Sie sich an."
+      }
     }
   },
   "cabinetProducts": {
@@ -4565,7 +4601,8 @@
       "gtin_taken_draft": "Dieser Barcode wird von einem Entwurfs-Produktpass eines anderen Unternehmens verwendet. Wir können Ihnen diese Seite nicht anzeigen; schreiben Sie uns, wenn Sie glauben, dass der Code Ihnen gehört.",
       "already_published": "Dieser Produktpass ist bereits veröffentlicht.",
       "consent_required": "Aktivieren Sie das Zustimmungsfeld, um zu veröffentlichen.",
-      "incomplete": "Einige Pflichtfelder sind noch leer."
+      "incomplete": "Einige Pflichtfelder sind noch leer.",
+      "ai_blocked": "Die KI-Prüfung sagt, dass dies nicht veröffentlicht werden kann — siehe die Anmerkungen oben."
     },
     "info": {
       "gtin_free": "Noch kein Pass mit diesem Barcode — Sie sind die/der Erste.",
@@ -4660,7 +4697,8 @@
       "blocked": {
         "noRight": "Sie benötigen die Produktberechtigung in diesem Unternehmen, um zu veröffentlichen.",
         "incomplete": "Füllen Sie zuerst aus, was oben aufgelistet ist.",
-        "consent": "Setzen Sie oben das Häkchen für die Einwilligung."
+        "consent": "Setzen Sie oben das Häkchen für die Einwilligung.",
+        "ai": "Die KI-Prüfung sagt, dass dies nicht veröffentlicht werden kann — beheben Sie die Anmerkungen oben und prüfen Sie erneut."
       }
     },
     "wizard": {
@@ -4778,6 +4816,32 @@
       },
       "kb": "KB",
       "ownKeeps": "Hier läuft Ihre eigene Aufnahme. Entfernen Sie sie, wenn Sie unsere Vertonung möchten."
+    },
+    "ai": {
+      "title": "KI-Prüfung",
+      "hint": "Ein Hinweis, keine Garantie auf Konformität: Das letzte Wort bei einem strittigen Pass hat ein menschlicher Moderator.",
+      "check": "KI-Prüfung ausführen",
+      "again": "Erneut prüfen",
+      "checking": "Prüfung läuft…",
+      "cached": "Seit der letzten Prüfung hat sich nichts geändert, daher wurde keine neue Anfrage gestellt.",
+      "needDraft": "Speichern Sie zuerst den Namen — die Prüfung liest den gespeicherten Pass.",
+      "stale": "the result is out of date",
+      "blockedNoWords": "Der Moderationsdienst sagt, dass dieser Text oder dieses Foto nicht veröffentlicht werden kann.",
+      "counts": "Muss behoben werden: {block} · braucht einen Menschen: {review} · geringfügig: {note}",
+      "field": {
+        "general": "Der Pass als Ganzes"
+      },
+      "verdict": {
+        "PASS": "Bereit zur Veröffentlichung",
+        "REVIEW": "Ein Moderator wird es sich ansehen",
+        "BLOCK": "Kann nicht veröffentlicht werden",
+        "UNCHECKED": "Nicht geprüft"
+      },
+      "none": {
+        "clean": "Keine Anmerkungen.",
+        "unchecked": "Die Prüfung fand nicht statt — der Dienst hat nicht geantwortet. Die Veröffentlichung ist weiterhin erlaubt, und ein Moderator wird es sich ansehen."
+      },
+      "photoUnreadable": "Eines der Fotos konnte vom Dienst nicht gelesen werden — es wurde nur der Text geprüft."
     }
   },
   "scanner": {
@@ -5208,7 +5272,8 @@
       "PASS_ACTIVATED": "Pass vom Inhaber aktiviert",
       "PASS_VISIT_MARKED": "Pass-Besuch gezählt",
       "PASS_VISIT_REVERTED": "Pass-Besuch rückgängig gemacht",
-      "PASS_CANCELLED": "Pass storniert"
+      "PASS_CANCELLED": "Pass storniert",
+      "PRODUCT_AI_CHECKED": "Reisepass von KI geprüft"
     }
   },
   "cabinetTasks": {

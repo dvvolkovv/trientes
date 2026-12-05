@@ -17,6 +17,7 @@ const TELEGRAM_LINE: Record<AdminNotificationKind, string> = {
   DOMAIN_CLAIM_ENGINEERING: "🔌 A project asks us to connect their API",
   REVIEW_REPORTED: "⭐ A seller reports a customer review",
   MINI_REPORTED: "🥕 New report on a private listing",
+  PASSPORT_AI_REVIEW: "🤖 AI check asks for a human look at a passport",
 };
 
 export type RaiseInput = {

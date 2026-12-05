@@ -19,6 +19,10 @@ import {
 import { notifyPassportEvent, stewardCompanyId } from "@/lib/products/notify";
 import { findSimilarProducts, readCatalog } from "@/lib/products/read";
 import { PUBLISH_CONSENT_VERSION, publishReadiness } from "@/lib/products/publish";
+import { blocksPublication, callsModerator } from "@/lib/products/ai-check";
+import { ensureAiCheck, readStoredCheck } from "@/lib/products/ai-check-run";
+import { notifyStaffAboutAiCheck } from "@/lib/products/ai-staff-notify";
+import { pickLocale } from "@/lib/locales";
 import { levelInputOf } from "@/lib/products/level-input";
 import { TRACKED_FIELDS, diffProduct, validateProductInput, type ProductInput, type TrackedField } from "@/lib/products/validate";
 
@@ -427,7 +431,7 @@ export async function withdrawRevision(companyId: string, revisionId: string) {
  * не хватает и нет ли похожих. Те же функции, что у страницы публикации
  * (`publishReadiness`, `findSimilarProducts`) — второго правила готовности не заводим.
  */
-export async function publishPreflight(companyId: string, productId: string) {
+export async function publishPreflight(companyId: string, productId: string, localeRaw?: unknown) {
   const userId = await requireUser();
   if (!userId) return fail("unauth");
   const [company, product] = await Promise.all([
@@ -442,6 +446,9 @@ export async function publishPreflight(companyId: string, productId: string) {
   const similar = product.publishedAt
     ? []
     : await findSimilarProducts({ name: product.name, brand: product.brand, excludeId: product.id });
+  // Записанная ИИ-проверка — чтением, а не вызовом: окно публикации не должно стоить
+  // денег само по себе (правило BH «страницу не рисует сетевой запрос»).
+  const ai = await readStoredCheck(product, pickLocale(localeRaw));
   return {
     ok: true as const,
     slug: product.slug,
@@ -450,6 +457,15 @@ export async function publishPreflight(companyId: string, productId: string) {
     missing: readiness.missing,
     canSign: editKind(product, company) === "direct" && stewardCompanyId(product) === companyId,
     similar: similar.map((r) => ({ id: r.id, slug: r.slug, name: r.name, brand: r.brand })),
+    ai: ai
+      ? {
+          verdict: ai.verdict,
+          findings: ai.findings,
+          note: ai.note,
+          stale: !ai.fresh,
+          checkedAt: ai.checkedAt.toISOString(),
+        }
+      : null,
   };
 }
 
@@ -461,7 +477,12 @@ export async function publishPreflight(companyId: string, productId: string) {
  * экран до нажатия говорит, что вернуть паспорт в черновик нельзя: к нему уже могут
  * подключиться другие продавцы, и снятие — это надзор платформы, а не кнопка продавца.
  */
-export async function publishProduct(companyId: string, productId: string, consent: boolean) {
+export async function publishProduct(
+  companyId: string,
+  productId: string,
+  consent: boolean,
+  localeRaw?: unknown,
+) {
   const userId = await requireUser();
   if (!userId) return fail("unauth");
   const [company, product] = await Promise.all([
@@ -480,6 +501,34 @@ export async function publishProduct(companyId: string, productId: string, conse
   const readiness = publishReadiness(levelInputOf(product));
   if (!readiness.ready) return { ok: false as const, reason: "incomplete" as const, missing: readiness.missing };
 
+  // ИИ-проверка на публикации обязательна (ТЗ WPP 13.1). Платим только за изменившийся
+  // вход: проверил кнопкой и опубликовал — это один вызов, а не два (кэш по отпечатку).
+  const locale = pickLocale(localeRaw);
+  const usedToday = await prisma.companyActionLog.count({
+    where: { companyId, action: "PRODUCT_AI_CHECKED", createdAt: { gte: dayAgo() } },
+  });
+  const ai = await ensureAiCheck({ product, locale, userId, usedToday }).catch((err) => {
+    // Сбой нашего же кода проверки публикацию не роняет: он означает «не проверено», а
+    // запирать дверь из-за своей ошибки — худший из исходов (правило AR).
+    console.error("[product-ai] check failed:", err);
+    return { outcome: { verdict: "UNCHECKED" as const, findings: [], note: "internal", model: "none" }, cached: false };
+  });
+  if (!ai.cached) {
+    await logCompanyAction({
+      companyId,
+      actorUserId: userId,
+      action: "PRODUCT_AI_CHECKED",
+      subject: product.name,
+      meta: { verdict: ai.outcome.verdict, findings: ai.outcome.findings.length, note: ai.outcome.note, onPublish: true },
+    });
+  }
+  // Запрет — единственный исход, который держит публикацию. «Нужен человек» и «не
+  // проверено» публикацию пропускают и зовут модератора: паспорт заводит залистованное
+  // предприятие, уже прошедшее живого человека, а у модератора есть кнопка снятия (§ 2.2).
+  if (blocksPublication(ai.outcome.verdict)) {
+    return { ok: false as const, reason: "ai_blocked" as const, findings: ai.outcome.findings };
+  }
+
   const now = new Date();
   await prisma.$transaction([
     prisma.product.update({
@@ -487,17 +536,21 @@ export async function publishProduct(companyId: string, productId: string, conse
       data: { publishedAt: now, publishedById: userId, publishConsentVersion: PUBLISH_CONSENT_VERSION },
     }),
     // Факт публикации — строка неизменяемой истории: через год должно читаться, кто
-    // отдал паспорт в общее облако и когда.
+    // отдал паспорт в общее облако и когда — и с каким исходом ИИ-проверки.
     prisma.productEdit.create({
       data: {
         productId,
         companyId,
         userId,
         field: "published",
-        after: { consentVersion: PUBLISH_CONSENT_VERSION } as never,
+        after: { consentVersion: PUBLISH_CONSENT_VERSION, aiVerdict: ai.outcome.verdict } as never,
       },
     }),
   ]);
+
+  if (callsModerator(ai.outcome.verdict)) {
+    await notifyStaffAboutAiCheck(product.id, product.name, ai.outcome, product.slug);
+  }
 
   await logCompanyAction({
     companyId,

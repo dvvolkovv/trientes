@@ -1028,7 +1028,8 @@
         "PRODUCT_REPORTED": "Novo izvješće o putovnici proizvoda",
         "DOMAIN_CLAIM_ENGINEERING": "Projekt traži da povežemo njihov API",
         "REVIEW_REPORTED": "Prodavatelj prijavljuje recenziju kupca",
-        "MINI_REPORTED": "Prijava privatnog uvrštenja"
+        "MINI_REPORTED": "Prijava privatnog uvrštenja",
+        "PASSPORT_AI_REVIEW": "AI provjera traži ljudski pregled putovnice"
       }
     },
     "movedToQueues": {
@@ -4455,6 +4456,41 @@
       "answerPlaceholder": "Odgovorite na pitanje — ovo je javno.",
       "hideLabel": "Zašto to skrivate",
       "hidePlaceholder": "Razlog skrivanja."
+    },
+    "aiField": {
+      "name": "Naziv",
+      "category": "Kategorija",
+      "kind": "Vrsta artikla",
+      "description": "Opis",
+      "usage": "Kako koristiti",
+      "ingredients": "Sastojci",
+      "attributes": "Atributi",
+      "photos": "Fotografije",
+      "documents": "Dokumenti",
+      "general": "Putovnica u cjelini"
+    },
+    "aiModerator": {
+      "title": "AI provjera — za moderatore",
+      "note": "Napomena usluge:",
+      "suspended": "Ova je putovnica skinuta s kataloga",
+      "suspendOpen": "Skinuti s kataloga",
+      "suspend": "Skinuti",
+      "restore": "Vratiti u katalog",
+      "cancel": "Odustati",
+      "working": "Radi…",
+      "reasonLabel": "Razlog (vidjet će ga prodavatelj)",
+      "verdict": {
+        "PASS": "Spremno za objavu",
+        "REVIEW": "Potreban je ljudski pregled",
+        "BLOCK": "Nije za objavu",
+        "UNCHECKED": "Provjera nije obavljena"
+      },
+      "error": {
+        "forbidden": "Nemate pravo pristupa ovom redu.",
+        "not_found": "Ova putovnica više ne postoji.",
+        "reason_too_short": "U nekoliko riječi navedite zašto ga uklanjate.",
+        "unauth": "Prijavite se."
+      }
     }
   },
   "cabinetProducts": {
@@ -4565,7 +4601,8 @@
       "gtin_taken_draft": "Ovaj barkod koristi nacrt putovnice druge tvrtke. Tu vam stranicu ne možemo prikazati; pišite nam ako smatrate da je kod vaš.",
       "already_published": "Ova je putovnica već objavljena.",
       "consent_required": "Označite kućicu suglasnosti za objavu.",
-      "incomplete": "Neka obavezna polja još su prazna."
+      "incomplete": "Neka obavezna polja još su prazna.",
+      "ai_blocked": "AI provjera kaže da se ovo ne može objaviti — pogledajte primjedbe iznad."
     },
     "info": {
       "gtin_free": "Još nema putovnice s ovim barkodom — vi ste prvi.",
@@ -4660,7 +4697,8 @@
       "blocked": {
         "noRight": "Za objavu trebate pravo za proizvode u ovoj tvrtki.",
         "incomplete": "Najprije ispuniti što je gore navedeno.",
-        "consent": "Označiti kućicu pristanka iznad."
+        "consent": "Označiti kućicu pristanka iznad.",
+        "ai": "AI provjera kaže da se ovo ne može objaviti — ispravite primjedbe iznad i ponovno provjerite."
       }
     },
     "wizard": {
@@ -4778,6 +4816,32 @@
       },
       "kb": "KB",
       "ownKeeps": "Ovdje se koristi vaša snimka. Uklonite je ako želite našu."
+    },
+    "ai": {
+      "title": "AI provjera",
+      "hint": "Samo savjet, ne jamstvo usklađenosti: zadnju riječ o osporenoj putovnici ima ljudski moderator.",
+      "check": "Pokrenuti AI provjeru",
+      "again": "Ponovno provjeriti",
+      "checking": "Provjera…",
+      "cached": "Ništa se nije promijenilo od zadnje provjere, pa novi zahtjev nije poslan.",
+      "needDraft": "Najprije spremite naziv — provjera čita spremljenu putovnicu.",
+      "stale": "rezultat je zastario",
+      "blockedNoWords": "Usluga moderiranja navodi da se ovaj tekst ili fotografija ne može objaviti.",
+      "counts": "Obvezno ispraviti: {block} · treba čovjeka: {review} · manje: {note}",
+      "field": {
+        "general": "Putovnica u cjelini"
+      },
+      "verdict": {
+        "PASS": "Spremno za objavu",
+        "REVIEW": "Moderator će pregledati",
+        "BLOCK": "Ne može se objaviti",
+        "UNCHECKED": "Nije provjereno"
+      },
+      "none": {
+        "clean": "Nema primjedbi.",
+        "unchecked": "Provjera se nije dogodila — usluga nije odgovorila. Objavljivanje je i dalje dopušteno, a moderator će pregledati."
+      },
+      "photoUnreadable": "Jedna od fotografija nije mogla biti pročitana od strane servisa — provjeren je samo tekst."
     }
   },
   "scanner": {
@@ -5208,7 +5272,8 @@
       "PASS_ACTIVATED": "Propusnicu aktivirao nositelj",
       "PASS_VISIT_MARKED": "Posjet na propusnicu evidentiran",
       "PASS_VISIT_REVERTED": "Posjet na propusnicu poništen",
-      "PASS_CANCELLED": "Propusnica otkazana"
+      "PASS_CANCELLED": "Propusnica otkazana",
+      "PRODUCT_AI_CHECKED": "Putovnicu provjerio AI"
     }
   },
   "cabinetTasks": {

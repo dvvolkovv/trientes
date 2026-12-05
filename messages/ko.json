@@ -1028,7 +1028,8 @@
         "PRODUCT_REPORTED": "제품 패스포트에 대한 새 신고",
         "DOMAIN_CLAIM_ENGINEERING": "프로젝트가 API 연결을 요청",
         "REVIEW_REPORTED": "판매자가 고객 리뷰를 신고함",
-        "MINI_REPORTED": "개인 등록에 대한 신고"
+        "MINI_REPORTED": "개인 등록에 대한 신고",
+        "PASSPORT_AI_REVIEW": "AI 검토가 여권에 대한 사람의 확인을 요청합니다"
       }
     },
     "movedToQueues": {
@@ -4455,6 +4456,41 @@
       "answerPlaceholder": "질문에 답하세요 — 공개됩니다.",
       "hideLabel": "숨기는 이유",
       "hidePlaceholder": "숨기는 이유."
+    },
+    "aiField": {
+      "name": "이름",
+      "category": "카테고리",
+      "kind": "상품 유형",
+      "description": "설명",
+      "usage": "사용 방법",
+      "ingredients": "성분",
+      "attributes": "속성",
+      "photos": "사진",
+      "documents": "문서",
+      "general": "패스포트 전체"
+    },
+    "aiModerator": {
+      "title": "AI 검사 — 중재자용",
+      "note": "서비스 노트:",
+      "suspended": "이 패스포트는 카탈로그에서 제외되었습니다.",
+      "suspendOpen": "카탈로그에서 제외",
+      "suspend": "내리기",
+      "restore": "복원",
+      "cancel": "취소",
+      "working": "작업 중…",
+      "reasonLabel": "사유(판매자에게 표시됨)",
+      "verdict": {
+        "PASS": "게시할 준비됨",
+        "REVIEW": "사람 검토 필요",
+        "BLOCK": "게시 불가",
+        "UNCHECKED": "검사가 이루어지지 않음"
+      },
+      "error": {
+        "forbidden": "이 대기열에 대한 권한이 없습니다.",
+        "not_found": "이 패스포트는 사라졌습니다.",
+        "reason_too_short": "내리는 이유를 몇 마디로 적어 주세요.",
+        "unauth": "로그인해 주세요."
+      }
     }
   },
   "cabinetProducts": {
@@ -4565,7 +4601,8 @@
       "gtin_taken_draft": "이 바코드는 다른 회사의 초안 패스포트에 의해 점유되어 있습니다. 해당 페이지를 보여드릴 수 없습니다; 이 코드가 귀사의 것이라고 생각하시면 저희에게 연락해 주세요.",
       "already_published": "이 패스포트는 이미 게시되었습니다.",
       "consent_required": "게시하려면 동의 체크박스를 선택하세요.",
-      "incomplete": "일부 필수 항목이 아직 비어 있습니다."
+      "incomplete": "일부 필수 항목이 아직 비어 있습니다.",
+      "ai_blocked": "AI 검사에서 게시할 수 없다고 판단했습니다 — 위의 의견을 확인하세요."
     },
     "info": {
       "gtin_free": "이 바코드의 패스포트는 아직 없습니다 — 귀하가 처음입니다.",
@@ -4660,7 +4697,8 @@
       "blocked": {
         "noRight": "게시하려면 이 회사에서 제품 권한이 필요합니다.",
         "incomplete": "먼저 위에 나열된 항목을 입력하세요.",
-        "consent": "위의 동의 체크박스를 선택하세요."
+        "consent": "위의 동의 체크박스를 선택하세요.",
+        "ai": "AI 검사에서 게시할 수 없다고 판단했습니다 — 위의 의견을 수정하고 다시 확인하세요."
       }
     },
     "wizard": {
@@ -4778,6 +4816,32 @@
       },
       "kb": "KB",
       "ownKeeps": "여기에는 직접 올린 녹음이 사용됩니다. 저희 음성을 원하시면 삭제하세요."
+    },
+    "ai": {
+      "title": "AI 검사",
+      "hint": "힌트이며 준수 보장은 아닙니다: 분쟁된 패스포트의 최종 결정은 사람 모더레이터에게 있습니다.",
+      "check": "AI 검사 실행",
+      "again": "다시 검사",
+      "checking": "검사 중…",
+      "cached": "마지막 검사 이후 변경 사항이 없어 새 요청을 보내지 않았습니다.",
+      "needDraft": "먼저 이름을 저장하세요 — 검사는 저장된 패스포트를 읽습니다.",
+      "stale": "결과가 최신이 아닙니다",
+      "blockedNoWords": "모더레이션 서비스에 따르면 이 텍스트 또는 사진은 게시할 수 없습니다.",
+      "counts": "수정 필요: {block} · 사람 검토: {review} · 경미함: {note}",
+      "field": {
+        "general": "패스포트 전체"
+      },
+      "verdict": {
+        "PASS": "게시할 준비됨",
+        "REVIEW": "모더레이터가 확인합니다",
+        "BLOCK": "게시할 수 없음",
+        "UNCHECKED": "검사하지 않음"
+      },
+      "none": {
+        "clean": "의견 없음.",
+        "unchecked": "검사가 이루어지지 않았습니다 — 서비스가 응답하지 않았습니다. 게시는 여전히 허용되며, 모더레이터가 검토할 것입니다."
+      },
+      "photoUnreadable": "서비스가 사진 중 하나를 읽지 못해 — 텍스트만 확인되었습니다."
     }
   },
   "scanner": {
@@ -5208,7 +5272,8 @@
       "PASS_ACTIVATED": "패스가 소지자에 의해 활성화됨",
       "PASS_VISIT_MARKED": "패스 방문 집계됨",
       "PASS_VISIT_REVERTED": "패스 방문 되돌림",
-      "PASS_CANCELLED": "패스 취소됨"
+      "PASS_CANCELLED": "패스 취소됨",
+      "PRODUCT_AI_CHECKED": "패스포트가 AI로 검사됨"
     }
   },
   "cabinetTasks": {

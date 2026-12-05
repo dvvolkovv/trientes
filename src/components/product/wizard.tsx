@@ -37,6 +37,7 @@ import {
   VideoSection,
   useProductMedia,
 } from "@/components/product/sections";
+import { AiCheckPanel, AiFindingsProvider, useAiCheck, type StoredAiCheck } from "@/components/product/ai-check";
 import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
 
 export type WizardTarget = {
@@ -133,10 +134,18 @@ export function ProductWizard({
     canSign: boolean;
     published: boolean;
     slug: string;
+    ai: StoredAiCheck | null;
   } | null>(null);
 
-  const set = <K extends keyof ProductFormValues>(key: K, value: ProductFormValues[K]) =>
+  // Паспорт у мастера появляется на шаге «Основное», поэтому проверка до него недоступна
+  // и говорит это словами (правило BG), а не гаснет молча.
+  const ai = useAiCheck(companyId, passport?.id ?? null, null, locale);
+
+  const set = <K extends keyof ProductFormValues>(key: K, value: ProductFormValues[K]) => {
+    // Правка поля устаревает прежнюю ИИ-проверку: замечание относилось к другому тексту.
+    ai.markStale();
     setV((prev) => ({ ...prev, [key]: value }));
+  };
   const { upload, uploading, mediaError } = useProductMedia(companyId, v, set);
 
   const shownKind = mode === "sell" ? sellRow?.kind ?? "GOODS" : v.kind;
@@ -179,7 +188,7 @@ export function ProductWizard({
 
   async function loadPreflight(id: string | null = passport?.id ?? null) {
     if (!id) return;
-    const r = await publishPreflight(companyId, id);
+    const r = await publishPreflight(companyId, id, locale);
     if (!r.ok) {
       setError(r.reason);
       return;
@@ -191,6 +200,7 @@ export function ProductWizard({
       canSign: r.canSign,
       published: r.published,
       slug: r.slug,
+      ai: r.ai,
     });
   }
 
@@ -357,6 +367,7 @@ export function ProductWizard({
   );
 
   return (
+    <AiFindingsProvider findings={ai.findings}>
     <div className="space-y-5">
       {/* Полоса шагов: номер словами и имена шагов — нажатием можно вернуться назад.
           Вперёд через полосу не прыгаем: шаг записывает, а не только показывает. */}
@@ -477,6 +488,9 @@ export function ProductWizard({
           {step === "details" ? (
             <div className="space-y-5">
               <LevelMeter result={level} />
+              {/* ИИ-проверка здесь, а не на первом шаге: до описания и характеристик ей
+                  нечего читать (ТЗ 13.1 проверяет смысл, а не наличие названия). */}
+              <AiCheckPanel ai={ai} />
               <TextSection v={v} set={set} field="description" rows={5} />
               <TextSection v={v} set={set} field="usage" rows={3} />
               <TextSection v={v} set={set} field="ingredients" rows={3} />
@@ -563,6 +577,7 @@ export function ProductWizard({
                   missing={preflight.missing}
                   similar={preflight.similar}
                   canSign={preflight.canSign}
+                  aiCheck={preflight.ai}
                 />
               )}
             </div>
@@ -622,5 +637,6 @@ export function ProductWizard({
 
       <p className="text-[11px] text-muted">{t("wizard.companyNote", { company: companyName })}</p>
     </div>
+    </AiFindingsProvider>
   );
 }

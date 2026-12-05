@@ -170,6 +170,7 @@ model User {
   caseDocumentVerdicts    CaseDocument[]           @relation("CaseDocumentVerdictUser")
   productEdits            ProductEdit[]            @relation("ProductEditAuthor")
   productAudio            ProductAudio[]           @relation("ProductAudioAuthor")
+  productAiChecks         ProductAiCheck[]
   productReviews          ProductReview[]          @relation("ProductReviewAuthor")
   reviewReplies           ProductReview[]          @relation("ProductReviewReplier")
   reviewReports           ProductReview[]          @relation("ProductReviewReporter")
@@ -1178,10 +1179,10 @@ model Company {
 
   /// Абонементы, выпущенные предприятием (слайс DJ). Счётчик номеров — сквозной, как
   /// `saleSeq` у чеков: растёт `increment`-ом внутри транзакции выпуска.
-  passSeq Int    @default(0)
-  passes  Pass[] @relation("PassIssuer")
-  reviews               ProductReview[]         @relation("CompanyReviews")
-  questionAnswers       ProductQuestionAnswer[] @relation("CompanyQuestionAnswers")
+  passSeq         Int                     @default(0)
+  passes          Pass[]                  @relation("PassIssuer")
+  reviews         ProductReview[]         @relation("CompanyReviews")
+  questionAnswers ProductQuestionAnswer[] @relation("CompanyQuestionAnswers")
 
   // Поставки (BI). «Заказы нам» читаются через `Supplier.supplierCompany`: заказ
   // принадлежит покупателю, а поставщик — его адресат, а не второй владелец.
@@ -2154,6 +2155,10 @@ enum AdminNotificationKind {
   /// Жалоба на мини-паспорт частного лица (слайс DN). Своей таблицы жалоб нет, пока
   /// их не было ни одной (правило AT); снимает объявление модератор очереди `products`.
   MINI_REPORTED
+  /// ИИ-проверка паспорта сказала «нужен человек» или не состоялась вовсе (слайс DQ,
+  /// ТЗ WPP 13.1). Публикацию залистованного предприятия мы не держим, поэтому исход
+  /// `REVIEW` уходит звонком модератору очереди `products`, а не делом.
+  PASSPORT_AI_REVIEW
 }
 
 /// Объекты, права на которые доказываются письмом с домена (слайс CI).
@@ -2725,6 +2730,7 @@ model Product {
   audio        ProductAudio[]
   reviews      ProductReview[]
   questions    ProductQuestion[]
+  aiCheck      ProductAiCheck?
 
   @@index([category, createdAt])
   @@index([ownerCompanyId])
@@ -4568,7 +4574,7 @@ model Pass {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  visits PassVisit[]
+  visits  PassVisit[]
   reviews ProductReview[] @relation("PassReview")
 
   @@unique([companyId, number])
@@ -4633,7 +4639,7 @@ model ProductAudio {
   product   Product             @relation(fields: [productId], references: [id], onDelete: Cascade)
   chapter   ProductAudioChapter
 
-  url String
+  url       String
   /// Наш синтез (`true`) или своя запись автора (`false`). Своя сильнее: синтез её не
   /// перетирает (правило BY/BZ).
   generated Boolean @default(true)
@@ -4656,7 +4662,6 @@ model ProductAudio {
   @@unique([productId, chapter])
   @@index([productId])
 }
-
 
 /// Чем подтверждена покупка, давшая право на отзыв (слайс DM, ТЗ WPP раздел 6:
 /// «покупатель — пользователь с подтверждённой покупкой»). Снимок, а не вычисление:
@@ -4688,10 +4693,10 @@ model ProductReview {
   user   User   @relation("ProductReviewAuthor", fields: [userId], references: [id], onDelete: Cascade)
 
   /// Звёзды 1…5 — шкала монеты (AX) вместе с её правилами: целые, полузвёзд нет.
-  stars Int
+  stars  Int
   /// Текст необязателен: оценка без слов — тоже отзыв, и требовать сочинение значило бы
   /// терять голоса молчаливых.
-  body  String? @db.Text
+  body   String? @db.Text
   /// Фото покупателя: `[{ url }]`, до четырёх. Лежат в том же корне, что медиа паспорта
   /// — новый корень это каталог, который надо воссоздавать при переносе машины.
   photos Json?
@@ -4714,10 +4719,10 @@ model ProductReview {
   replyBy       User?     @relation("ProductReviewReplier", fields: [replyByUserId], references: [id], onDelete: SetNull)
 
   /// Жалоба продавца. Отзыв она **не гасит** — зовёт сотрудника платформы (§ 2.6).
-  reportedAt     DateTime?
-  reportReason   String?
-  reportedById   String?
-  reportedBy     User?     @relation("ProductReviewReporter", fields: [reportedById], references: [id], onDelete: SetNull)
+  reportedAt   DateTime?
+  reportReason String?
+  reportedById String?
+  reportedBy   User?     @relation("ProductReviewReporter", fields: [reportedById], references: [id], onDelete: SetNull)
 
   /// Скрытие модератором платформы: с причиной и автором, строка остаётся.
   hiddenAt     DateTime?
@@ -4788,6 +4793,45 @@ model ProductQuestionAnswer {
   @@index([companyId, createdAt])
 }
 
+/// Исход ИИ-проверки паспорта (ТЗ WPP 13.1), слайс DQ. Три исхода ТЗ плюс честный
+/// четвёртый: `UNCHECKED` — служба молчит, ключа нет или выбран суточный предел. Он
+/// дверь не запирает (правило капчи AR), а зовёт модератора.
+enum ProductAiVerdict {
+  PASS
+  REVIEW
+  BLOCK
+  UNCHECKED
+}
+
+/// Последняя ИИ-проверка паспорта (слайс DQ). Одна строка на паспорт: история проверок
+/// — это история **предложений** ИИ, а решения человека лежат в `ProductEdit`.
+model ProductAiCheck {
+  id        String  @id @default(cuid())
+  productId String  @unique
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  /// Отпечаток входа (поля + язык + кадры). Не сошёлся — проверка устарела, и публикация
+  /// спрашивает заново; сошёлся — повторный платный вызов не делается (приём BZ/DL).
+  inputHash String
+  verdict   ProductAiVerdict
+  /// [{ field, severity, message }] — замечание привязано к полю (ТЗ: «рядом с полем»).
+  findings  Json
+  /// Служебная причина, когда проверка не состоялась: `http 429`, `not_configured`…
+  note      String?
+  model     String
+  /// Язык замечаний: их читает автор, а не покупатель.
+  locale    String
+
+  /// Кто нажал «Проверить». Пусто — проверку сделала сама публикация.
+  checkedById String?
+  checkedBy   User?   @relation(fields: [checkedById], references: [id], onDelete: SetNull)
+
+  checkedAt DateTime @default(now())
+  createdAt DateTime @default(now())
+
+  @@index([verdict, checkedAt])
+}
+
 /// Мини-паспорт частного лица (ТЗ WPP раздел 20), слайс DN.
 ///
 /// Своя таблица, а не `Product` с флагом: тот — карточка мира с чужими продавцами,
@@ -4814,9 +4858,9 @@ model MiniPassport {
 
   /// Цена фиксированная либо договорная (ТЗ 20.1). Договорная — это отсутствие цены,
   /// а не ноль: ноль читался бы как «отдаю бесплатно».
-  price       Decimal? @db.Decimal(12, 2)
-  currency    String   @default("EUR")
-  negotiable  Boolean  @default(false)
+  price      Decimal? @db.Decimal(12, 2)
+  currency   String   @default("EUR")
+  negotiable Boolean  @default(false)
 
   /// Способ получения ключами реестра: самовывоз, встреча, доставка самим продавцом.
   handover String[]

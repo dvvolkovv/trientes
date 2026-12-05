@@ -10,6 +10,7 @@ import { KindTiles } from "@/components/product/kind-tiles";
 import { AttrFields } from "@/components/product/attr-fields";
 import { DictateButton } from "@/components/product/dictate-button";
 import { BarcodeScanButton } from "@/components/barcode/scan-button";
+import { FieldFindings } from "@/components/product/ai-check";
 import { ADMIN_TILE_CHOICE } from "@/lib/admin-ui";
 import type { ProductFormValues } from "@/lib/products/form-values";
 
@@ -65,6 +66,7 @@ export function KindSection({ v, set }: Base) {
       {/* Тип решает единицу продажи и кнопку покупателя, поэтому он первым. */}
       <KindTiles value={v.kind} onChange={(kind) => set("kind", kind)} />
       <span className="block text-[11px] text-muted">{t("kindHint")}</span>
+      <FieldFindings field="kind" />
     </section>
   );
 }
@@ -89,6 +91,9 @@ export function CategoryTiles({ v, set }: Base) {
           <span className="font-medium min-w-0 break-words leading-snug">{t(`category.${c}`)}</span>
         </button>
       ))}
+      <div className="col-span-full">
+        <FieldFindings field="category" />
+      </div>
     </div>
   );
 }
@@ -106,6 +111,7 @@ export function CategorySelect({ v, set }: Base) {
           </option>
         ))}
       </select>
+      <FieldFindings field="category" />
     </label>
   );
 }
@@ -166,6 +172,7 @@ export function NameSection({ v, set }: Base) {
     <label className="block space-y-1">
       <span className={LABEL}>{t("field.name")}</span>
       <input value={v.name} onChange={(e) => set("name", e.target.value)} className={INPUT} maxLength={120} />
+      <FieldFindings field="name" />
     </label>
   );
 }
@@ -210,6 +217,7 @@ export function TextSection({ v, set, field, rows }: Base & { field: "descriptio
       {/* Кнопка диктовки — рядом с полем, а не внутри подписи: нажатие на подпись
           отдаёт палец полю, и микрофон из неё было бы не нажать. */}
       <DictateButton language={v.language} value={v[field]} onChange={(next) => set(field, next)} />
+      <FieldFindings field={field} />
     </div>
   );
 }
@@ -221,6 +229,7 @@ export function AttributesSection({ v, set }: Base) {
       <span className={LABEL}>{t("field.attributes")}</span>
       {/* Поля шаблона типа и категории; свои пары — ниже, своим разделом (слайс DG). */}
       <AttrFields kind={v.kind} category={v.category} attributes={v.attributes} onChange={(next) => set("attributes", next)} />
+      <FieldFindings field="attributes" />
     </section>
   );
 }
@@ -262,6 +271,7 @@ export function PhotosSection({ v, set, upload }: Base & Media) {
           className="w-full max-w-full text-[12px]"
         />
       ) : null}
+      <FieldFindings field="photos" />
     </section>
   );
 }
@@ -344,6 +354,7 @@ export function DocsSection({ v, set, upload }: Base & Media) {
           className="w-full max-w-full text-[12px]"
         />
       ) : null}
+      <FieldFindings field="documents" />
     </section>
   );
 }

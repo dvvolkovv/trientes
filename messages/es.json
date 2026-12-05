@@ -1028,7 +1028,8 @@
         "PRODUCT_REPORTED": "Nuevo informe sobre un pasaporte de producto",
         "DOMAIN_CLAIM_ENGINEERING": "Un proyecto nos pide conectar su API",
         "REVIEW_REPORTED": "Un vendedor reporta una reseña de cliente",
-        "MINI_REPORTED": "Informe sobre un listado privado"
+        "MINI_REPORTED": "Informe sobre un listado privado",
+        "PASSPORT_AI_REVIEW": "La verificación de IA solicita una revisión humana de un pasaporte"
       }
     },
     "movedToQueues": {
@@ -4455,6 +4456,41 @@
       "answerPlaceholder": "Responde a la pregunta — esto es público.",
       "hideLabel": "Por qué la ocultas",
       "hidePlaceholder": "Motivo para ocultarla."
+    },
+    "aiField": {
+      "name": "Nombre",
+      "category": "Categoría",
+      "kind": "Tipo de artículo",
+      "description": "Descripción",
+      "usage": "Cómo usar",
+      "ingredients": "Ingredientes",
+      "attributes": "Atributos",
+      "photos": "Fotos",
+      "documents": "Documentos",
+      "general": "El pasaporte en su conjunto"
+    },
+    "aiModerator": {
+      "title": "Revisión de IA — para moderadores",
+      "note": "Nota del servicio:",
+      "suspended": "Este pasaporte está fuera del catálogo.",
+      "suspendOpen": "Sacar del catálogo",
+      "suspend": "Sacarlo",
+      "restore": "Reintegrarlo",
+      "cancel": "Cancelar",
+      "working": "Trabajando…",
+      "reasonLabel": "Motivo (el vendedor lo verá)",
+      "verdict": {
+        "PASS": "Listo para publicar",
+        "REVIEW": "Necesita una revisión humana",
+        "BLOCK": "No publicable",
+        "UNCHECKED": "La comprobación no se realizó"
+      },
+      "error": {
+        "forbidden": "No tienes permisos para esta cola.",
+        "not_found": "Este pasaporte ya no existe.",
+        "reason_too_short": "Di en pocas palabras por qué lo retiras.",
+        "unauth": "Por favor, inicia sesión."
+      }
     }
   },
   "cabinetProducts": {
@@ -4565,7 +4601,8 @@
       "gtin_taken_draft": "Este código de barras pertenece al borrador de pasaporte de otra empresa. No podemos mostrarte esa página; escríbenos si crees que el código es tuyo.",
       "already_published": "Este pasaporte ya está publicado.",
       "consent_required": "Marca la casilla de consentimiento para publicar.",
-      "incomplete": "Algunos campos obligatorios siguen vacíos."
+      "incomplete": "Algunos campos obligatorios siguen vacíos.",
+      "ai_blocked": "La comprobación de AI indica que no se puede publicar — consulta las observaciones arriba."
     },
     "info": {
       "gtin_free": "Aún no hay un pasaporte con este código de barras — eres el primero.",
@@ -4660,7 +4697,8 @@
       "blocked": {
         "noRight": "Necesitas el permiso de productos en esta empresa para publicar.",
         "incomplete": "Primero completa lo listado arriba.",
-        "consent": "Marca la casilla de consentimiento de arriba."
+        "consent": "Marca la casilla de consentimiento de arriba.",
+        "ai": "La comprobación de AI indica que no se puede publicar — corrige las observaciones arriba y vuelve a comprobar."
       }
     },
     "wizard": {
@@ -4778,6 +4816,32 @@
       },
       "kb": "KB",
       "ownKeeps": "Aquí se usa su propia grabación. Quítela si prefiere la nuestra."
+    },
+    "ai": {
+      "title": "Comprobación de AI",
+      "hint": "Una pista, no una garantía de conformidad: la última palabra sobre un pasaporte en disputa la tiene un moderador humano.",
+      "check": "Ejecutar la comprobación de AI",
+      "again": "Comprobar de nuevo",
+      "checking": "Comprobando…",
+      "cached": "Nada cambió desde la última comprobación, así que no se hizo una nueva solicitud.",
+      "needDraft": "Guarda primero el nombre — la comprobación lee el pasaporte guardado.",
+      "stale": "el resultado está desactualizado",
+      "blockedNoWords": "El servicio de moderación indica que este texto o foto no puede publicarse.",
+      "counts": "Debe corregirse: {block} · necesita revisión humana: {review} · menor: {note}",
+      "field": {
+        "general": "El pasaporte en su conjunto"
+      },
+      "verdict": {
+        "PASS": "Listo para publicar",
+        "REVIEW": "Un moderador lo revisará",
+        "BLOCK": "No se puede publicar",
+        "UNCHECKED": "No comprobado"
+      },
+      "none": {
+        "clean": "Sin observaciones.",
+        "unchecked": "La verificación no se realizó — el servicio no respondió. La publicación sigue permitida y un moderador la revisará."
+      },
+      "photoUnreadable": "Una de las fotos no pudo ser leída por el servicio — solo se verificó el texto."
     }
   },
   "scanner": {
@@ -5208,7 +5272,8 @@
       "PASS_ACTIVATED": "Pase activado por el titular",
       "PASS_VISIT_MARKED": "Visita del pase contabilizada",
       "PASS_VISIT_REVERTED": "Visita del pase revertida",
-      "PASS_CANCELLED": "Pase cancelado"
+      "PASS_CANCELLED": "Pase cancelado",
+      "PRODUCT_AI_CHECKED": "Pasaporte comprobado por AI"
     }
   },
   "cabinetTasks": {

@@ -1028,7 +1028,8 @@
         "PRODUCT_REPORTED": "Nové nahlásenie k produktovému pasu",
         "DOMAIN_CLAIM_ENGINEERING": "Projekt nás žiada o pripojenie ich API",
         "REVIEW_REPORTED": "Predávajúci nahlásil recenziu zákazníka",
-        "MINI_REPORTED": "Nahlásenie súkromného zaradenia"
+        "MINI_REPORTED": "Nahlásenie súkromného zaradenia",
+        "PASSPORT_AI_REVIEW": "Kontrola AI žiada ľudské posúdenie pasu"
       }
     },
     "movedToQueues": {
@@ -4455,6 +4456,41 @@
       "answerPlaceholder": "Odpovedzte na otázku — toto je verejné.",
       "hideLabel": "Prečo to skrývate",
       "hidePlaceholder": "Dôvod skrytia."
+    },
+    "aiField": {
+      "name": "Názov",
+      "category": "Kategória",
+      "kind": "Typ položky",
+      "description": "Popis",
+      "usage": "Ako používať",
+      "ingredients": "Zloženie",
+      "attributes": "Atribúty",
+      "photos": "Fotky",
+      "documents": "Dokumenty",
+      "general": "Pas ako celok"
+    },
+    "aiModerator": {
+      "title": "Kontrola AI — pre moderátorov",
+      "note": "Servisná poznámka:",
+      "suspended": "Tento pas je mimo katalógu.",
+      "suspendOpen": "Stiahnuť z katalógu",
+      "suspend": "Stiahnuť",
+      "restore": "Vrátiť späť",
+      "cancel": "Zrušiť",
+      "working": "Prebieha…",
+      "reasonLabel": "Dôvod (uvidí ho predajca)",
+      "verdict": {
+        "PASS": "Pripravené na zverejnenie",
+        "REVIEW": "Vyžaduje ľudskú kontrolu",
+        "BLOCK": "Nemožno zverejniť",
+        "UNCHECKED": "Kontrola neprebehla"
+      },
+      "error": {
+        "forbidden": "Nemáte oprávnenie na tento front.",
+        "not_found": "Tento pas už neexistuje.",
+        "reason_too_short": "V niekoľkých slovách uveďte, prečo ho sťahujete.",
+        "unauth": "Prihláste sa, prosím."
+      }
     }
   },
   "cabinetProducts": {
@@ -4565,7 +4601,8 @@
       "gtin_taken_draft": "Tento čiarový kód je priradený k návrhu pasu inej spoločnosti. Túto stránku vám nemôžeme zobraziť; napíšte nám, ak si myslíte, že kód je váš.",
       "already_published": "Tento pas je už zverejnený.",
       "consent_required": "Na zverejnenie zaškrtnite políčko so súhlasom.",
-      "incomplete": "Niektoré povinné polia sú stále prázdne."
+      "incomplete": "Niektoré povinné polia sú stále prázdne.",
+      "ai_blocked": "Kontrola AI uvádza, že toto nemožno zverejniť — pozrite si pripomienky vyššie."
     },
     "info": {
       "gtin_free": "S týmto čiarovým kódom zatiaľ neexistuje žiadny pas — ste prví.",
@@ -4660,7 +4697,8 @@
       "blocked": {
         "noRight": "Na zverejnenie potrebujete v tejto spoločnosti oprávnenie pre produkty.",
         "incomplete": "Najprv vyplňte, čo je uvedené vyššie.",
-        "consent": "Zaškrtnite políčko so súhlasom vyššie."
+        "consent": "Zaškrtnite políčko so súhlasom vyššie.",
+        "ai": "Kontrola AI uvádza, že toto nemožno zverejniť — opravte pripomienky vyššie a skontrolujte znova."
       }
     },
     "wizard": {
@@ -4778,6 +4816,32 @@
       },
       "kb": "KB",
       "ownKeeps": "Tu sa prehráva vaša nahrávka. Odstráňte ju, ak chcete našu."
+    },
+    "ai": {
+      "title": "Kontrola AI",
+      "hint": "Pomôcka, nie záruka súladu: posledné slovo pri spornom pase má ľudský moderátor.",
+      "check": "Spustiť kontrolu AI",
+      "again": "Skontrolovať znova",
+      "checking": "Kontroluje sa…",
+      "cached": "Od poslednej kontroly sa nič nezmenilo, preto nebola odoslaná nová žiadosť.",
+      "needDraft": "Najprv uložte názov — kontrola číta uložený pas.",
+      "stale": "výsledok je neaktuálny",
+      "blockedNoWords": "Služba moderovania uvádza, že tento text alebo fotografiu nie je možné zverejniť.",
+      "counts": "Nutné opraviť: {block} · potrebuje človeka: {review} · drobné: {note}",
+      "field": {
+        "general": "Pas ako celok"
+      },
+      "verdict": {
+        "PASS": "Pripravené na zverejnenie",
+        "REVIEW": "Moderátor sa na to pozrie",
+        "BLOCK": "Nedá sa zverejniť",
+        "UNCHECKED": "Neskontrolované"
+      },
+      "none": {
+        "clean": "Bez pripomienok.",
+        "unchecked": "Kontrola neprebehla — služba neodpovedala. Zverejnenie je stále povolené a moderátor sa na to pozrie."
+      },
+      "photoUnreadable": "Jednu z fotografií sa službe nepodarilo prečítať — skontrolovaný bol iba text."
     }
   },
   "scanner": {
@@ -5208,7 +5272,8 @@
       "PASS_ACTIVATED": "Pass aktivovaný držiteľom",
       "PASS_VISIT_MARKED": "Návšteva s Passom započítaná",
       "PASS_VISIT_REVERTED": "Započítanie návštevy s Passom vrátené",
-      "PASS_CANCELLED": "Pass zrušený"
+      "PASS_CANCELLED": "Pass zrušený",
+      "PRODUCT_AI_CHECKED": "Pas skontrolovaný AI"
     }
   },
   "cabinetTasks": {

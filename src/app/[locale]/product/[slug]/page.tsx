@@ -5,6 +5,7 @@ import { setRequestLocale, getTranslations, getFormatter } from "next-intl/serve
 import { SUPPORTED_LOCALES } from "@/lib/locales";
 import { readProductBySlug } from "@/lib/products/read";
 import { canSeeDraft } from "@/lib/products/draft-access";
+import { hasQueueAccess } from "@/lib/authz/guard";
 import { tokenizationReadiness } from "@/lib/products/rules";
 import { passportLevel } from "@/lib/products/level";
 import { templateFor } from "@/lib/products/templates";
@@ -16,6 +17,7 @@ import { readProductOffers } from "@/lib/products/offers-read";
 import { readProductPromos } from "@/lib/promos/read";
 import { ProductReportDialog } from "@/components/product/report-dialog";
 import { ReviewsSection } from "@/components/product/reviews-section";
+import { AiModeratorBlock } from "@/components/product/ai-moderator-block";
 import { readReviewPhotos } from "@/lib/reviews/read";
 import { WhereToBuy } from "@/components/product/where-to-buy";
 import { ClassSchedule } from "@/components/classes/schedule";
@@ -136,8 +138,12 @@ export default async function ProductPage({
   if (!product) notFound();
   // Дубль ведёт на главный паспорт: две страницы одного товара разошлись бы содержимым.
   if (product.mergedIntoId && product.mergedInto) permanentRedirect(`/${locale}/product/${product.mergedInto.slug}`);
-  // Снятый надзором паспорт в каталоге не показывается вовсе.
-  if (product.suspendedAt) notFound();
+  // Снятый надзором паспорт в каталоге не показывается вовсе — **кроме** модератора той
+  // очереди, которая его снимала: иначе снятие необратимо через интерфейс, потому что
+  // кнопка «Вернуть» живёт на этой же странице (поймано живым прогоном DQ). Тот же приём,
+  // что у снятого мини-объявления в DN.
+  const moderator = await hasQueueAccess("products", "VIEW");
+  if (product.suspendedAt && !moderator) notFound();
   // Черновик — только своей команде: ей нужно посмотреть страницу покупателя до того, как
   // она подпишет согласие на публикацию (слайс DH).
   const draft = product.publishedAt === null;
@@ -395,6 +401,13 @@ export default async function ProductPage({
           служебных разделов. Черновик их не показывает: снаружи его нет, а своей
           команде обсуждать нечего. */}
       {!draft ? <ReviewsSection productId={product.id} slug={product.slug} locale={locale} /> : null}
+
+      {/* Исход ИИ-проверки и кнопка снятия — только модератору очереди `products`
+          (слайс DQ): `REVIEW` публикацию не держит, значит звонок обязан вести туда,
+          где решение можно принять. */}
+      <div className="mt-8">
+        <AiModeratorBlock productId={product.id} />
+      </div>
 
       <section className="mt-10 border border-hairline rounded-lg p-4">
         <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-2">{t("tokenHeading")}</h2>

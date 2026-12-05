@@ -1028,7 +1028,8 @@
         "PRODUCT_REPORTED": "プロダクトパスポートへの新しいレポート",
         "DOMAIN_CLAIM_ENGINEERING": "プロジェクトがAPI接続を依頼",
         "REVIEW_REPORTED": "販売者がカスタマーレビューを通報",
-        "MINI_REPORTED": "プライベートリスティングの報告"
+        "MINI_REPORTED": "プライベートリスティングの報告",
+        "PASSPORT_AI_REVIEW": "AIチェックがパスポートの人手確認を要請"
       }
     },
     "movedToQueues": {
@@ -4455,6 +4456,41 @@
       "answerPlaceholder": "質問に回答してください — これは公開されます。",
       "hideLabel": "非表示にする理由",
       "hidePlaceholder": "非表示の理由。"
+    },
+    "aiField": {
+      "name": "名前",
+      "category": "カテゴリ",
+      "kind": "アイテム種別",
+      "description": "説明",
+      "usage": "使い方",
+      "ingredients": "成分",
+      "attributes": "属性",
+      "photos": "写真",
+      "documents": "書類",
+      "general": "パスポート全体"
+    },
+    "aiModerator": {
+      "title": "AIチェック — モデレーター向け",
+      "note": "サービス注記:",
+      "suspended": "このパスポートはカタログから外されています",
+      "suspendOpen": "カタログから外す",
+      "suspend": "外す",
+      "restore": "戻す",
+      "cancel": "キャンセル",
+      "working": "処理中…",
+      "reasonLabel": "理由（出品者に表示されます）",
+      "verdict": {
+        "PASS": "公開可能",
+        "REVIEW": "人の確認が必要",
+        "BLOCK": "公開不可",
+        "UNCHECKED": "未チェック"
+      },
+      "error": {
+        "forbidden": "このキューに対する権限がありません。",
+        "not_found": "このパスポートは存在しません。",
+        "reason_too_short": "外す理由を簡潔に記入してください。",
+        "unauth": "サインインしてください。"
+      }
     }
   },
   "cabinetProducts": {
@@ -4565,7 +4601,8 @@
       "gtin_taken_draft": "このバーコードは他社の下書きパスポートで使用されています。そのページを表示することはできません。コードがあなたのものだと思われる場合はご連絡ください。",
       "already_published": "このパスポートはすでに公開されています。",
       "consent_required": "公開するには同意欄にチェックを入れてください。",
-      "incomplete": "必須項目の一部が未入力です。"
+      "incomplete": "必須項目の一部が未入力です。",
+      "ai_blocked": "AIチェックにより公開不可と判定されました — 上の指摘をご確認ください。"
     },
     "info": {
       "gtin_free": "このバーコードのパスポートはまだありません — あなたが最初です。",
@@ -4660,7 +4697,8 @@
       "blocked": {
         "noRight": "公開には、この会社での商品権限が必要です。",
         "incomplete": "まずは上記の項目を入力してください。",
-        "consent": "上の同意欄にチェックを入れてください。"
+        "consent": "上の同意欄にチェックを入れてください。",
+        "ai": "AIチェックにより公開不可と判定されました — 上の指摘を修正して再チェックしてください。"
       }
     },
     "wizard": {
@@ -4778,6 +4816,32 @@
       },
       "kb": "KB",
       "ownKeeps": "ここではご自身の録音が使われています。こちらの音声にする場合は削除してください。"
+    },
+    "ai": {
+      "title": "AIチェック",
+      "hint": "準拠を保証するものではない参考情報です：争いのあるパスポートの最終判断は人間のモデレーターに委ねられます。",
+      "check": "AIチェックを実行",
+      "again": "もう一度チェック",
+      "checking": "チェック中…",
+      "cached": "前回のチェック以降に変更がないため、新規リクエストは行われませんでした。",
+      "needDraft": "まず名前を保存してください — チェックは保存済みのパスポートを読み込みます。",
+      "stale": "結果が古くなっています",
+      "blockedNoWords": "モデレーションサービスによれば、このテキストまたは写真は公開できません。",
+      "counts": "要修正: {block} · 人の確認が必要: {review} · 軽微: {note}",
+      "field": {
+        "general": "パスポート全体"
+      },
+      "verdict": {
+        "PASS": "公開可能",
+        "REVIEW": "モデレーターが確認します",
+        "BLOCK": "公開できません",
+        "UNCHECKED": "未チェック"
+      },
+      "none": {
+        "clean": "指摘はありません。",
+        "unchecked": "確認は行われませんでした—サービスが応答しませんでした。公開は引き続き可能で、モデレーターが確認します。"
+      },
+      "photoUnreadable": "写真のうち1枚はサービスで読み取れなかったため—テキストのみを確認しました."
     }
   },
   "scanner": {
@@ -5208,7 +5272,8 @@
       "PASS_ACTIVATED": "保有者がパスを有効化しました",
       "PASS_VISIT_MARKED": "パスの訪問をカウントしました",
       "PASS_VISIT_REVERTED": "パスの訪問を取り消しました",
-      "PASS_CANCELLED": "パスをキャンセルしました"
+      "PASS_CANCELLED": "パスをキャンセルしました",
+      "PRODUCT_AI_CHECKED": "パスポートはAIにより確認済み"
     }
   },
   "cabinetTasks": {

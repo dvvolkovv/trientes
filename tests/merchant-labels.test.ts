@@ -59,6 +59,8 @@ const ACTIONS: CompanyAction[] = [
   "PASS_VISIT_REVERTED", "PASS_CANCELLED",
   // Слайс DM: отзывы и вопросы покупателей.
   "REVIEW_REPLIED", "REVIEW_REPORTED", "QUESTION_ANSWERED",
+  // Слайс DQ: ИИ-проверка паспорта.
+  "PRODUCT_AI_CHECKED",
 ];
 
 describe("подписи разделов и журнала", () => {

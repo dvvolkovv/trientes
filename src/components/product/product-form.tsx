@@ -18,6 +18,7 @@ import {
   VideoSection,
   useProductMedia,
 } from "@/components/product/sections";
+import { AiCheckPanel, AiFindingsProvider, useAiCheck, type StoredAiCheck } from "@/components/product/ai-check";
 import type { ProductFormValues } from "@/lib/products/form-values";
 
 export type { ProductFormValues };
@@ -37,6 +38,7 @@ export function ProductForm({
   mode,
   willPropose,
   published,
+  aiCheck = null,
 }: {
   companyId: string;
   locale: string;
@@ -45,6 +47,8 @@ export function ProductForm({
   willPropose: boolean;
   /** Опубликован ли паспорт: черновик не выбрасывает автора на публичную страницу. */
   published: boolean;
+  /** Последняя ИИ-проверка из базы (слайс DQ): страница её не заказывает, а читает. */
+  aiCheck?: StoredAiCheck | null;
 }) {
   const t = useTranslations("cabinetProducts");
   const router = useRouter();
@@ -54,8 +58,14 @@ export function ProductForm({
   const [duplicateSlug, setDuplicateSlug] = useState<string | null>(null);
   const [pending, start] = useTransition();
 
-  const set = <K extends keyof ProductFormValues>(key: K, value: ProductFormValues[K]) =>
+  const ai = useAiCheck(companyId, initial.id ?? null, aiCheck, locale);
+
+  const set = <K extends keyof ProductFormValues>(key: K, value: ProductFormValues[K]) => {
+    // Правка поля устаревает прежний результат проверки: замечание относилось к другому
+    // тексту, и молчаливое «проверено» было бы неправдой (приём отпечатка DL).
+    ai.markStale();
     setV((prev) => ({ ...prev, [key]: value }));
+  };
 
   const { upload, uploading, mediaError } = useProductMedia(companyId, v, set);
 
@@ -139,10 +149,13 @@ export function ProductForm({
   const shown = error ?? mediaError;
 
   return (
-    <div className="space-y-5 max-w-[720px]">
+    <AiFindingsProvider findings={ai.findings}>
+      <div className="space-y-5 max-w-[720px]">
       {willPropose ? <p className="text-sm text-muted border border-hairline rounded-md p-3">{t("willPropose")}</p> : null}
 
       <LevelMeter result={level} />
+
+      <AiCheckPanel ai={ai} />
 
       <KindSection v={v} set={set} />
       <GtinSection v={v} set={set} onCheck={(raw) => void checkGtin(raw)} duplicateSlug={duplicateSlug} locale={locale} />
@@ -166,7 +179,8 @@ export function ProductForm({
         className="w-full h-12 rounded-md bg-accent text-accent-foreground text-sm font-medium disabled:opacity-50"
       >
         {pending ? t("saving") : willPropose ? t("propose") : t("save")}
-      </button>
-    </div>
+        </button>
+      </div>
+    </AiFindingsProvider>
   );
 }

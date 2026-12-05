@@ -22,6 +22,9 @@ export type CompanyAction =
   | "PRODUCT_REVISION_DECIDED"
   | "PRODUCT_REVISION_WITHDRAWN"
   | "PRODUCT_VOICED"
+  // Слайс DQ: ИИ-проверка паспорта. По этой строке считается суточный предел — своей
+  // таблицы под счётчик не заводим (решение BZ).
+  | "PRODUCT_AI_CHECKED"
   | "PRODUCT_AUDIO_SET"
   | "PRODUCT_AUDIO_REMOVED"
   | "OFFER_SAVED"

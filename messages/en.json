@@ -1028,7 +1028,8 @@
         "PRODUCT_REPORTED": "New report on a product passport",
         "DOMAIN_CLAIM_ENGINEERING": "A project asks us to connect their API",
         "REVIEW_REPORTED": "A seller reports a customer review",
-        "MINI_REPORTED": "Report on a private listing"
+        "MINI_REPORTED": "Report on a private listing",
+        "PASSPORT_AI_REVIEW": "AI check asks for a human look at a passport"
       }
     },
     "movedToQueues": {
@@ -4455,6 +4456,41 @@
       "answerPlaceholder": "Answer the question — this is public.",
       "hideLabel": "Why you hide it",
       "hidePlaceholder": "Reason for hiding."
+    },
+    "aiField": {
+      "name": "Name",
+      "category": "Category",
+      "kind": "Item type",
+      "description": "Description",
+      "usage": "How to use",
+      "ingredients": "Ingredients",
+      "attributes": "Attributes",
+      "photos": "Photos",
+      "documents": "Documents",
+      "general": "The passport as a whole"
+    },
+    "aiModerator": {
+      "title": "AI check — for moderators",
+      "note": "Service note:",
+      "suspended": "This passport is off the catalogue.",
+      "suspendOpen": "Take off the catalogue",
+      "suspend": "Take it off",
+      "restore": "Put it back",
+      "cancel": "Cancel",
+      "working": "Working…",
+      "reasonLabel": "Reason (the seller will see it)",
+      "verdict": {
+        "PASS": "Ready to publish",
+        "REVIEW": "Needs a human look",
+        "BLOCK": "Not publishable",
+        "UNCHECKED": "The check did not happen"
+      },
+      "error": {
+        "forbidden": "You do not have the right for this queue.",
+        "not_found": "This passport is gone.",
+        "reason_too_short": "Say in a few words why you are taking it off.",
+        "unauth": "Please sign in."
+      }
     }
   },
   "cabinetProducts": {
@@ -4565,7 +4601,8 @@
       "gtin_taken_draft": "This barcode is held by another company's draft passport. We cannot show you that page; write to us if you believe the code is yours.",
       "already_published": "This passport is already published.",
       "consent_required": "Tick the consent box to publish.",
-      "incomplete": "Some required fields are still empty."
+      "incomplete": "Some required fields are still empty.",
+      "ai_blocked": "The AI check says this cannot be published — see the remarks above."
     },
     "info": {
       "gtin_free": "No passport with this barcode yet — you are the first.",
@@ -4660,7 +4697,8 @@
       "blocked": {
         "noRight": "You need the products right in this company to publish.",
         "incomplete": "Fill in what is listed above first.",
-        "consent": "Tick the consent box above."
+        "consent": "Tick the consent box above.",
+        "ai": "The AI check says this cannot be published — fix the remarks above and check again."
       }
     },
     "wizard": {
@@ -4778,6 +4816,32 @@
       },
       "kb": "KB",
       "ownKeeps": "Your own recording is used here. Remove it if you want ours instead."
+    },
+    "ai": {
+      "title": "AI check",
+      "hint": "A hint, not a guarantee of compliance: the final word on a disputed passport belongs to a human moderator.",
+      "check": "Run the AI check",
+      "again": "Check again",
+      "checking": "Checking…",
+      "cached": "Nothing changed since the last check, so no new request was made.",
+      "needDraft": "Save the name first — the check reads the saved passport.",
+      "stale": "the result is out of date",
+      "blockedNoWords": "The moderation service says this text or photo cannot be published.",
+      "counts": "Must fix: {block} · needs a human: {review} · minor: {note}",
+      "field": {
+        "general": "The passport as a whole"
+      },
+      "verdict": {
+        "PASS": "Ready to publish",
+        "REVIEW": "A moderator will take a look",
+        "BLOCK": "Cannot be published",
+        "UNCHECKED": "Not checked"
+      },
+      "none": {
+        "clean": "No remarks.",
+        "unchecked": "The check did not happen — the service did not answer. Publishing is still allowed, and a moderator will take a look."
+      },
+      "photoUnreadable": "One of the photos could not be read by the service — only the text was checked."
     }
   },
   "scanner": {
@@ -5208,7 +5272,8 @@
       "PASS_ACTIVATED": "Pass activated by the holder",
       "PASS_VISIT_MARKED": "Pass visit counted",
       "PASS_VISIT_REVERTED": "Pass visit reverted",
-      "PASS_CANCELLED": "Pass cancelled"
+      "PASS_CANCELLED": "Pass cancelled",
+      "PRODUCT_AI_CHECKED": "Passport checked by AI"
     }
   },
   "cabinetTasks": {

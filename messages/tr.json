@@ -1028,7 +1028,8 @@
         "PRODUCT_REPORTED": "Bir ürün pasaportu hakkında yeni rapor",
         "DOMAIN_CLAIM_ENGINEERING": "Bir proje, API’lerini bağlamamızı istiyor",
         "REVIEW_REPORTED": "Bir satıcı bir müşteri incelemesini bildiriyor",
-        "MINI_REPORTED": "Özel bir listeleme raporu"
+        "MINI_REPORTED": "Özel bir listeleme raporu",
+        "PASSPORT_AI_REVIEW": "Yapay zekâ kontrolü pasaport için insan incelemesi istiyor"
       }
     },
     "movedToQueues": {
@@ -4455,6 +4456,41 @@
       "answerPlaceholder": "Soruyu yanıtlayın — bu herkese açıktır.",
       "hideLabel": "Neden gizliyorsunuz",
       "hidePlaceholder": "Gizleme gerekçesi."
+    },
+    "aiField": {
+      "name": "Ad",
+      "category": "Kategori",
+      "kind": "Öğe türü",
+      "description": "Açıklama",
+      "usage": "Nasıl kullanılır",
+      "ingredients": "İçindekiler",
+      "attributes": "Özellikler",
+      "photos": "Fotoğraflar",
+      "documents": "Belgeler",
+      "general": "Pasaportun tamamı"
+    },
+    "aiModerator": {
+      "title": "Yapay zeka kontrolü — moderatörler için",
+      "note": "Servis notu:",
+      "suspended": "Bu pasaport katalogdan kaldırıldı.",
+      "suspendOpen": "Katalogdan kaldır",
+      "suspend": "Kaldır",
+      "restore": "Geri ekle",
+      "cancel": "İptal",
+      "working": "Çalışıyor…",
+      "reasonLabel": "Gerekçe (satıcı bunu görecek)",
+      "verdict": {
+        "PASS": "Yayınlamaya hazır",
+        "REVIEW": "İnsan incelemesi gerekiyor",
+        "BLOCK": "Yayınlanamaz",
+        "UNCHECKED": "Kontrol gerçekleşmedi"
+      },
+      "error": {
+        "forbidden": "Bu kuyruk için yetkiniz yok.",
+        "not_found": "Bu pasaport artık yok.",
+        "reason_too_short": "Neden kaldırdığınızı birkaç kelimeyle söyleyin.",
+        "unauth": "Lütfen oturum açın."
+      }
     }
   },
   "cabinetProducts": {
@@ -4565,7 +4601,8 @@
       "gtin_taken_draft": "Bu barkod başka bir şirketin taslak pasaportu tarafından tutuluyor. Sayfayı size gösteremiyoruz; kodun size ait olduğuna inanıyorsanız bize yazın.",
       "already_published": "Bu pasaport zaten yayımlandı.",
       "consent_required": "Yayımlamak için onay kutusunu işaretleyin.",
-      "incomplete": "Bazı gerekli alanlar hâlâ boş."
+      "incomplete": "Bazı gerekli alanlar hâlâ boş.",
+      "ai_blocked": "Yapay zeka kontrolü bunun yayınlanamayacağını söylüyor — yukarıdaki notlara bakın."
     },
     "info": {
       "gtin_free": "Bu barkodla henüz pasaport yok — ilk sizsiniz.",
@@ -4660,7 +4697,8 @@
       "blocked": {
         "noRight": "Yayımlamak için bu şirkette ürün yetkisine ihtiyacınız var.",
         "incomplete": "Önce yukarıda listelenenleri doldurun.",
-        "consent": "Yukarıdaki onay kutusunu işaretleyin."
+        "consent": "Yukarıdaki onay kutusunu işaretleyin.",
+        "ai": "Yapay zeka kontrolü bunun yayınlanamayacağını söylüyor — yukarıdaki notları düzeltin ve yeniden kontrol edin."
       }
     },
     "wizard": {
@@ -4778,6 +4816,32 @@
       },
       "kb": "KB",
       "ownKeeps": "Burada sizin kendi kaydınız çalıyor. Bizim seslendirmemizi istiyorsanız onu kaldırın."
+    },
+    "ai": {
+      "title": "Yapay zeka kontrolü",
+      "hint": "Bir ipucu, bir uygunluk garantisi değil: itiraz edilen bir pasaport hakkında son söz bir insan moderatöre aittir.",
+      "check": "YZ kontrolünü başlat",
+      "again": "Yeniden kontrol et",
+      "checking": "Kontrol ediliyor…",
+      "cached": "Son kontrolden bu yana hiçbir şey değişmedi, bu yüzden yeni bir istek yapılmadı.",
+      "needDraft": "Önce adı kaydedin — kontrol kaydedilmiş pasaportu okur.",
+      "stale": "sonuç güncel değil",
+      "blockedNoWords": "Moderasyon servisi bu metnin veya fotoğrafın yayınlanamayacağını söylüyor.",
+      "counts": "Düzeltilmeli: {block} · insan incelemesi gerekir: {review} · önemsiz: {note}",
+      "field": {
+        "general": "Pasaportun bütünü"
+      },
+      "verdict": {
+        "PASS": "Yayımlamaya hazır",
+        "REVIEW": "Bir moderatör göz atacak",
+        "BLOCK": "Yayımlanamaz",
+        "UNCHECKED": "Kontrol edilmedi"
+      },
+      "none": {
+        "clean": "Uyarı yok.",
+        "unchecked": "Kontrol gerçekleşmedi — servis yanıt vermedi. Yayınlamaya hâlâ izin veriliyor ve bir moderatör göz atacak."
+      },
+      "photoUnreadable": "Fotoğraflardan biri servis tarafından okunamadı — yalnızca metin kontrol edildi"
     }
   },
   "scanner": {
@@ -5208,7 +5272,8 @@
       "PASS_ACTIVATED": "Geçiş sahibi tarafından etkinleştirildi",
       "PASS_VISIT_MARKED": "Geçiş ziyareti sayıldı",
       "PASS_VISIT_REVERTED": "Geçiş ziyareti geri alındı",
-      "PASS_CANCELLED": "Geçiş iptal edildi"
+      "PASS_CANCELLED": "Geçiş iptal edildi",
+      "PRODUCT_AI_CHECKED": "Pasaport yapay zekâ tarafından kontrol edildi"
     }
   },
   "cabinetTasks": {

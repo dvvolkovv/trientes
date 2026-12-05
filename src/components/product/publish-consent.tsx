@@ -19,12 +19,18 @@ export function PublishConsent({
   locale,
   ready,
   canSign,
+  aiBlocked,
+  onAiBlocked,
 }: {
   companyId: string;
   productId: string;
   locale: string;
   ready: boolean;
   canSign: boolean;
+  /** ИИ-проверка сказала «нельзя»: кнопка гаснет со своими словами, а не молча (BG). */
+  aiBlocked?: boolean;
+  /** Публикация упёрлась в запрет ИИ: показать замечания, а не одну строку отказа. */
+  onAiBlocked?: () => void;
 }) {
   const t = useTranslations("cabinetProducts");
   const router = useRouter();
@@ -32,18 +38,21 @@ export function PublishConsent({
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
 
-  const blocked = !canSign ? "noRight" : !ready ? "incomplete" : !consent ? "consent" : null;
+  const blocked = !canSign ? "noRight" : !ready ? "incomplete" : aiBlocked ? "ai" : !consent ? "consent" : null;
 
   function sign() {
     setError(null);
     start(async () => {
-      const r = await publishProduct(companyId, productId, consent);
+      const r = await publishProduct(companyId, productId, consent, locale);
       if (r.ok) {
         router.push(`/${locale}/cabinet/companies/${companyId}/products/${productId}`);
         router.refresh();
         return;
       }
       setError(r.reason);
+      // Запрет пришёл от самой публикации: подтянем замечания в панель выше. Платного
+      // вызова это не стоит — проверка только что записана, и отпечаток сойдётся.
+      if (r.reason === "ai_blocked") onAiBlocked?.();
     });
   }
 
@@ -64,7 +73,11 @@ export function PublishConsent({
         {pending ? t("publish.signing") : t("publish.sign")}
       </button>
       {blocked ? <p className="text-[12px] text-muted">{t(`publish.blocked.${blocked}`)}</p> : null}
-      {error ? <p className="text-[13px] text-accent">{t(`error.${error}`)}</p> : null}
+      {/* Две строки об одном не печатаем: подпись под погасшей кнопкой уже сказала,
+          что проверка запрещает публикацию. */}
+      {error && !(error === "ai_blocked" && blocked === "ai") ? (
+        <p className="text-[13px] text-accent">{t(`error.${error}`)}</p>
+      ) : null}
     </section>
   );
 }

@@ -1028,7 +1028,8 @@
         "PRODUCT_REPORTED": "Nouveau signalement sur un passeport produit",
         "DOMAIN_CLAIM_ENGINEERING": "Un projet nous demande de connecter leur API",
         "REVIEW_REPORTED": "Un vendeur signale un avis client",
-        "MINI_REPORTED": "Signalement d'une annonce privée"
+        "MINI_REPORTED": "Signalement d'une annonce privée",
+        "PASSPORT_AI_REVIEW": "La vérification IA demande un examen humain d'un passeport"
       }
     },
     "movedToQueues": {
@@ -4455,6 +4456,41 @@
       "answerPlaceholder": "Répondez à la question — c’est public.",
       "hideLabel": "Pourquoi vous le masquez",
       "hidePlaceholder": "Raison du masquage."
+    },
+    "aiField": {
+      "name": "Nom",
+      "category": "Catégorie",
+      "kind": "Type d'article",
+      "description": "Description",
+      "usage": "Mode d'emploi",
+      "ingredients": "Ingrédients",
+      "attributes": "Attributs",
+      "photos": "Photos",
+      "documents": "Documents",
+      "general": "Le passeport dans son ensemble"
+    },
+    "aiModerator": {
+      "title": "Vérification IA — pour les modérateurs",
+      "note": "Note de service:",
+      "suspended": "Ce passeport est retiré du catalogue.",
+      "suspendOpen": "Retirer du catalogue",
+      "suspend": "Retirer",
+      "restore": "Remettre",
+      "cancel": "Annuler",
+      "working": "En cours…",
+      "reasonLabel": "Motif (le vendeur le verra)",
+      "verdict": {
+        "PASS": "Prêt à publier",
+        "REVIEW": "Nécessite un examen humain",
+        "BLOCK": "Non publiable",
+        "UNCHECKED": "La vérification n’a pas eu lieu"
+      },
+      "error": {
+        "forbidden": "Vous n'avez pas les droits pour cette file.",
+        "not_found": "Ce passeport n'existe plus.",
+        "reason_too_short": "Dites en quelques mots pourquoi vous le retirez.",
+        "unauth": "Veuillez vous connecter."
+      }
     }
   },
   "cabinetProducts": {
@@ -4565,7 +4601,8 @@
       "gtin_taken_draft": "Ce code-barres est associé au passeport brouillon d'une autre entreprise. Nous ne pouvons pas vous montrer cette page ; écrivez-nous si vous pensez que ce code vous appartient.",
       "already_published": "Ce passeport est déjà publié.",
       "consent_required": "Cochez la case de consentement pour publier.",
-      "incomplete": "Certains champs obligatoires sont encore vides."
+      "incomplete": "Certains champs obligatoires sont encore vides.",
+      "ai_blocked": "Le contrôle par IA indique que cela ne peut pas être publié — voyez les remarques ci‑dessus."
     },
     "info": {
       "gtin_free": "Aucun passeport avec ce code-barres pour le moment — vous êtes le premier.",
@@ -4660,7 +4697,8 @@
       "blocked": {
         "noRight": "Vous avez besoin du droit Produits dans cette entreprise pour publier.",
         "incomplete": "Remplissez d’abord ce qui est listé ci‑dessus.",
-        "consent": "Cochez la case de consentement ci‑dessus."
+        "consent": "Cochez la case de consentement ci‑dessus.",
+        "ai": "Le contrôle par IA indique que cela ne peut pas être publié — corrigez les remarques ci‑dessus et relancez la vérification."
       }
     },
     "wizard": {
@@ -4778,6 +4816,32 @@
       },
       "kb": "Ko",
       "ownKeeps": "C'est votre propre enregistrement qui est utilisé ici. Retirez-le si vous préférez le nôtre."
+    },
+    "ai": {
+      "title": "Contrôle par IA",
+      "hint": "Un indice, pas une garantie de conformité : en cas de litige sur un passeport, la décision finale revient à un modérateur humain.",
+      "check": "Lancer le contrôle IA",
+      "again": "Vérifier à nouveau",
+      "checking": "Vérification…",
+      "cached": "Rien n’a changé depuis le dernier contrôle, donc aucune nouvelle requête n’a été effectuée.",
+      "needDraft": "Enregistrez d’abord le nom — le contrôle lit le passeport enregistré.",
+      "stale": "le résultat n'est plus à jour",
+      "blockedNoWords": "Le service de modération indique que ce texte ou cette photo ne peut pas être publié.",
+      "counts": "À corriger : {block} · nécessite un humain : {review} · mineur : {note}",
+      "field": {
+        "general": "Le passeport dans son ensemble"
+      },
+      "verdict": {
+        "PASS": "Prêt à être publié",
+        "REVIEW": "Un modérateur va examiner",
+        "BLOCK": "Ne peut pas être publié",
+        "UNCHECKED": "Non vérifié"
+      },
+      "none": {
+        "clean": "Aucune remarque.",
+        "unchecked": "La vérification n'a pas eu lieu — le service n'a pas répondu. La publication reste autorisée et un modérateur y jettera un coup d'œil."
+      },
+      "photoUnreadable": "L’un des clichés n’a pas pu être lu par le service — seul le texte a été vérifié."
     }
   },
   "scanner": {
@@ -5208,7 +5272,8 @@
       "PASS_ACTIVATED": "Pass activé par le titulaire",
       "PASS_VISIT_MARKED": "Visite du pass comptabilisée",
       "PASS_VISIT_REVERTED": "Visite du pass annulée",
-      "PASS_CANCELLED": "Pass annulé"
+      "PASS_CANCELLED": "Pass annulé",
+      "PRODUCT_AI_CHECKED": "Passeport vérifié par IA"
     }
   },
   "cabinetTasks": {
