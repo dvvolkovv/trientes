@@ -114,6 +114,7 @@ export type CompanyAction =
   | "DOCUMENT_UNPUBLISHED"
   | "DOCUMENT_DELETED"
   | "PUBLIC_FIELDS_SET"
+  | "TAX_REGIME_SET"
   // Слайс CK: касса. Чек неизменяем, поэтому «правки» среди кодов нет — только запись
   // и отмена со встречным движением.
   | "SALE_RECORDED"

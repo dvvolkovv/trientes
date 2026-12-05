@@ -2099,6 +2099,25 @@
       "alwaysPublic": "Immer öffentlich: Anzeigename, rechtlicher Name, Land und Stadt, Art des Geschäfts und Branche sowie die Adressen deiner Standorte — sie werden auf der Karte angezeigt.",
       "err": "Konnte nicht gespeichert werden. Versuchen Sie es erneut."
     },
+    "tax": {
+      "title": "Steuer",
+      "subtitle": "Was Ihre Belege über Steuern aussagen. Das Regime hat Vorrang vor dem Satz eines einzelnen Artikels: Stellen Sie „nicht registriert“ ein und Belege zeigen sofort keine Steuer mehr an.",
+      "regime": {
+        "UNSPECIFIED": "Nicht festgelegt",
+        "VAT": "Für MwSt registriert",
+        "NOT_VAT": "Nicht registriert"
+      },
+      "regimeHint": {
+        "UNSPECIFIED": "Belege schweigen zur Steuer",
+        "VAT": "Belege weisen die Steuer getrennt vom Preis aus",
+        "NOT_VAT": "Belege sagen, dass keine Steuer erhoben wird"
+      },
+      "numberOn": "Steuernummer auf Belegen",
+      "numberMissing": "Noch keine Steuernummer — fügen Sie sie in den Firmendaten hinzu, eine MwSt-Rechnung muss den Zahler nennen.",
+      "ratesHint": "Übliche Sätze in Ihrem Land: {rates} (geprüft {date})",
+      "disclaimer": "Sie wählen das Regime und die Sätze; die Plattform erledigt die Berechnung und erteilt keine Steuerberatung.",
+      "err": "Konnte nicht gespeichert werden. Versuchen Sie es erneut."
+    },
     "attention": {
       "title": "Erfordert Ihre Aufmerksamkeit",
       "customers": "Kundennachrichten"
@@ -4825,7 +4844,7 @@
       "checking": "Prüfung läuft…",
       "cached": "Seit der letzten Prüfung hat sich nichts geändert, daher wurde keine neue Anfrage gestellt.",
       "needDraft": "Speichern Sie zuerst den Namen — die Prüfung liest den gespeicherten Pass.",
-      "stale": "the result is out of date",
+      "stale": "Das Ergebnis ist veraltet",
       "blockedNoWords": "Der Moderationsdienst sagt, dass dieser Text oder dieses Foto nicht veröffentlicht werden kann.",
       "counts": "Muss behoben werden: {block} · braucht einen Menschen: {review} · geringfügig: {note}",
       "field": {
@@ -4875,6 +4894,11 @@
     "unit": "Pro",
     "cashback": "Cashback, %",
     "cashbackNote": "Der Cashback-Satz ist Ihr Versprechen an den Käufer. Die Gutschrift beginnt, sobald Zahlungen über die Plattform-Wallet live sind.",
+    "tax": "Steuersatz, %",
+    "taxNote": "Der obige Preis enthält diese Steuer; der Beleg weist sie getrennt aus. Den Steuersatz wählen Sie selbst — wir erteilen keine Steuerberatung.",
+    "taxHint": "Übliche Sätze in Ihrem Land, geprüft {date}",
+    "taxNotRegistered": "Sie sind als nicht für die Umsatzsteuer registriert vermerkt, daher weisen Belege keine Steuer aus. Ändern Sie dies auf der Unternehmenskarte.",
+    "taxRegimeUnset": "Das Steuerregime ist nicht festgelegt, daher weisen Belege keine Steuer aus. Legen Sie es auf der Unternehmenskarte fest.",
     "onlineUrl": "Link zu diesem Artikel in Ihrem Webshop",
     "saleRules": "Verkaufsbedingungen",
     "publish": "Angebot veröffentlichen",
@@ -4914,7 +4938,8 @@
       "failed": "Konnte nicht gespeichert werden.",
       "visits_invalid": "Besuche: eine ganze Zahl oder leer für unbegrenzt.",
       "valid_days_invalid": "Gültigkeit: eine ganze Anzahl von Tagen oder leer.",
-      "pass_target_invalid": "Wählen Sie eine Klasse, die Ihr Unternehmen anbietet."
+      "pass_target_invalid": "Wählen Sie eine Klasse, die Ihr Unternehmen anbietet.",
+      "tax_invalid": "Geben Sie den Steuersatz als Zahl unter 100 ein, z. B. 20 oder 13,5."
     },
     "unitsForKind": "Passt zu diesem Typ",
     "unitsAll": "Alle Einheiten",
@@ -5223,6 +5248,7 @@
       "DOCUMENT_UNPUBLISHED": "Dokument von der öffentlichen Seite entfernt",
       "DOCUMENT_DELETED": "Öffentliches Dokument gelöscht",
       "PUBLIC_FIELDS_SET": "Geändert, was Kunden sehen",
+      "TAX_REGIME_SET": "Steuerregime geändert",
       "AD_CREATED": "Banner-Element erstellt",
       "AD_UPDATED": "Banner-Element aktualisiert",
       "AD_PUBLISHED": "Banner-Element veröffentlicht",
@@ -6075,6 +6101,7 @@
     "discount": "Rabatt",
     "total": "Gesamt",
     "cashback": "Cashback",
+    "tax": "Steuer enthalten",
     "record": "Beleg erfassen",
     "saving": "Wird erfasst…",
     "doneHeading": "Beleg Nr. {number} erfasst",
@@ -6143,6 +6170,12 @@
     "wasPrice": "Regalpreis {price}",
     "discount": "Rabatt",
     "total": "Gesamt",
+    "lineTax": "inkl. Steuer {percent} % — {amount}",
+    "taxRate": "Steuer {percent} %",
+    "taxTotal": "Gesamtsteuer",
+    "taxNetAndAmount": "netto {net} + Steuer {amount}",
+    "taxNotRegistered": "Der Verkäufer ist nicht für die Umsatzsteuer registriert, daher wird auf diesem Beleg keine Steuer erhoben.",
+    "taxNumber": "Steuernummer",
     "payment": "Bezahlt mit",
     "paymentKind": {
       "CASH": "Bar",
@@ -6199,9 +6232,15 @@
       "listTotal": "Zu Listenpreisen",
       "discount": "Gewährte Rabatte",
       "cashback": "Deklarierter Cashback",
+      "tax": "Steuer",
+      "net": "Umsatz vor Steuern",
       "cancelled": "Stornierte Belege"
     },
     "cashbackNote": "Cashback ist hier das, was Sie zugesagt haben, nicht ausgezahltes Geld: Die Plattform hat noch kein Wallet.",
+    "byTaxRate": "Nach Steuersatz",
+    "taxRate": "Steuer {percent} %",
+    "taxNetAndAmount": "netto {net} + Steuer {amount}",
+    "taxNote": "Es gelten die auf dem jeweiligen Beleg zum Verkaufszeitpunkt angegebenen Sätze.",
     "feesNote": "Die Plattform erhebt keine Gebühr auf Ihre Verkäufe, daher gibt es keine Gebühren-Spalte. Die Zahlung selbst erfolgt außerhalb der Plattform.",
     "byDay": "Nach Tag",
     "byPayment": "Nach Zahlungsmethode",

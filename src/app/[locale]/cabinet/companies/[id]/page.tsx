@@ -22,6 +22,7 @@ import { AttentionBlock } from "@/components/business/attention-block";
 import { companyAttention } from "@/lib/cabinet/company-attention";
 import { mapPresence } from "@/lib/cabinet/map-presence";
 import { PublicFieldsForm } from "@/components/business/public-fields-form";
+import { TaxRegimeForm } from "@/components/business/tax-regime-form";
 import { parsePublicFields } from "@/lib/company-public-fields";
 import { parseWeekHours } from "@/lib/opening-hours";
 import { industry as industryOf } from "@/lib/industries";
@@ -291,6 +292,14 @@ export default async function CompanyManagementPage({
               <PublicFieldsForm
                 companyId={company.id}
                 initial={parsePublicFields(company.publicFields, { hasPhysicalPoints: physicalPoints > 0 })}
+              />
+              {/* Налоговый режим (слайс DR): он сильнее ставки позиции, поэтому стоит
+                  в карточке предприятия, а не в каждом предложении. */}
+              <TaxRegimeForm
+                companyId={company.id}
+                initial={company.taxRegime}
+                countryCode={company.countryCode}
+                taxNumber={company.taxNumber}
               />
             </>
           ) : null}

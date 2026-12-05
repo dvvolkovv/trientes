@@ -2099,6 +2099,25 @@
       "alwaysPublic": "Vždy verejné: zobrazované meno, právny názov, krajina a mesto, typ podnikania a odvetvie a adresy vašich miest — sú na mape.",
       "err": "Nepodarilo sa uložiť. Skúste znova."
     },
+    "tax": {
+      "title": "Daň",
+      "subtitle": "Čo vaše účtenky hovoria o dani. Režim má prednosť pred sadzbou jednej položky: nastavte „neregistrované“ a účtenky okamžite prestanú zobrazovať daň.",
+      "regime": {
+        "UNSPECIFIED": "Nenastavené",
+        "VAT": "Registrované pre DPH",
+        "NOT_VAT": "Neregistrované"
+      },
+      "regimeHint": {
+        "UNSPECIFIED": "Účtenky neuvádzajú daň",
+        "VAT": "Účtenky uvádzajú daň oddelene od ceny",
+        "NOT_VAT": "Účtenky uvádzajú, že sa daň neúčtuje"
+      },
+      "numberOn": "Daňové číslo na účtenkách",
+      "numberMissing": "Zatiaľ žiadne daňové číslo — pridajte ho v údajoch o spoločnosti, účtenka s DPH musí uvádzať platiteľa.",
+      "ratesHint": "Bežné sadzby vo vašej krajine: {rates} (overené {date})",
+      "disclaimer": "Režim a sadzby volíte vy; platforma vykoná výpočty a neposkytuje daňové poradenstvo.",
+      "err": "Nepodarilo sa uložiť. Skúste znova."
+    },
     "attention": {
       "title": "Vyžaduje vašu pozornosť",
       "customers": "Správy od zákazníkov"
@@ -4875,6 +4894,11 @@
     "unit": "Za",
     "cashback": "Cashback, %",
     "cashbackNote": "Sadzba cashbacku je váš sľub kupujúcemu. Pripisovanie sa začne, keď bude platba cez peňaženku platformy aktívna.",
+    "tax": "Sadzba dane, %",
+    "taxNote": "Cena vyššie zahŕňa túto daň; na účtenke je uvedená samostatne. Sadzbu si volíte vy — neposkytujeme daňové poradenstvo.",
+    "taxHint": "Bežné sadzby vo vašej krajine, overené {date}",
+    "taxNotRegistered": "Máte označené, že nie ste registrovaní pre DPH, preto účtenky neobsahujú daň. Zmeňte to na karte firmy.",
+    "taxRegimeUnset": "Daňový režim nie je nastavený, preto účtenky neobsahujú daň. Nastavte ho na karte firmy.",
     "onlineUrl": "Odkaz na túto položku vo vašom e-shope",
     "saleRules": "Podmienky predaja",
     "publish": "Zverejniť ponuku",
@@ -4914,7 +4938,8 @@
       "failed": "Nepodarilo sa uložiť.",
       "visits_invalid": "Návštevy: celé číslo, alebo prázdne pre neobmedzené.",
       "valid_days_invalid": "Platnosť: celé číslo dní, alebo prázdne.",
-      "pass_target_invalid": "Vyberte triedu, ktorú vaša spoločnosť vedie."
+      "pass_target_invalid": "Vyberte triedu, ktorú vaša spoločnosť vedie.",
+      "tax_invalid": "Zadajte sadzbu dane ako číslo menšie než 100, napríklad 20 alebo 13.5."
     },
     "unitsForKind": "Hodí sa pre tento typ",
     "unitsAll": "Všetky jednotky",
@@ -5223,6 +5248,7 @@
       "DOCUMENT_UNPUBLISHED": "Dokument odstránený z verejnej stránky",
       "DOCUMENT_DELETED": "Verejný dokument vymazaný",
       "PUBLIC_FIELDS_SET": "Zmenené to, čo vidia zákazníci",
+      "TAX_REGIME_SET": "Zmenil sa daňový režim",
       "AD_CREATED": "Položka banneru vytvorená",
       "AD_UPDATED": "Položka banneru aktualizovaná",
       "AD_PUBLISHED": "Položka banneru zverejnená",
@@ -6075,6 +6101,7 @@
     "discount": "Zľava",
     "total": "Spolu",
     "cashback": "Cashback",
+    "tax": "Vrátane dane",
     "record": "Zaznamenať účtenku",
     "saving": "Ukladanie…",
     "doneHeading": "Účtenka č. {number} zaznamenaná",
@@ -6143,6 +6170,12 @@
     "wasPrice": "regálová cena {price}",
     "discount": "Zľava",
     "total": "Spolu",
+    "lineTax": "vrátane dane {percent} % — {amount}",
+    "taxRate": "Daň {percent} %",
+    "taxTotal": "Daň spolu",
+    "taxNetAndAmount": "netto {net} + daň {amount}",
+    "taxNotRegistered": "Predávajúci nie je platiteľom DPH, preto sa na tomto doklade neúčtuje žiadna daň.",
+    "taxNumber": "DIČ",
     "payment": "Zaplatené",
     "paymentKind": {
       "CASH": "Hotovosť",
@@ -6199,9 +6232,15 @@
       "listTotal": "Podľa cenníka",
       "discount": "Poskytnuté zľavy",
       "cashback": "Deklarovaný cashback",
+      "tax": "Daň",
+      "net": "Tržby bez dane",
       "cancelled": "Stornované účtenky"
     },
     "cashbackNote": "Cashback je tu to, čo ste sľúbili, nie vyplatené peniaze: platforma zatiaľ nemá peňaženku.",
+    "byTaxRate": "Podľa daňovej sadzby",
+    "taxRate": "Daň {percent} %",
+    "taxNetAndAmount": "netto {net} + daň {amount}",
+    "taxNote": "Sadzby sú tie uvedené na každom doklade v čase predaja.",
     "feesNote": "Platforma si z vašich predajov neberie žiadny poplatok, preto tu nie je stĺpec s poplatkami. Samotná platba prebieha mimo platformy.",
     "byDay": "Podľa dňa",
     "byPayment": "Podľa spôsobu platby",

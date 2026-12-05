@@ -2099,6 +2099,25 @@
       "alwaysPublic": "Her zaman herkese açık: görünen ad, resmî ad, ülke ve şehir, işletme türü ve sektör, ayrıca noktalarınızın adresleri — haritada gösterilir.",
       "err": "Kaydedilemedi. Tekrar deneyin."
     },
+    "tax": {
+      "title": "Vergi",
+      "subtitle": "Fişleriniz vergi hakkında ne söylüyor. Rejim, tek bir kalemin oranından üstündür: “kayıtlı değil” olarak ayarlayın ve fişler anında vergiyi göstermeyi bırakır.",
+      "regime": {
+        "UNSPECIFIED": "Ayarlanmadı",
+        "VAT": "KDV'ye kayıtlı",
+        "NOT_VAT": "Kayıtlı değil"
+      },
+      "regimeHint": {
+        "UNSPECIFIED": "Fişler vergi hakkında sessiz kalır",
+        "VAT": "Makbuzlar vergiyi fiyattan ayırır",
+        "NOT_VAT": "Makbuzlarda vergi alınmadığı belirtilir"
+      },
+      "numberOn": "Makbuzlarda vergi numarası",
+      "numberMissing": "Henüz vergi numarası yok — şirket bilgilerine ekleyin, KDV makbuzunda ödeyen belirtilmelidir.",
+      "ratesHint": "Ülkenizdeki yaygın oranlar: {rates} (kontrol edildi {date})",
+      "disclaimer": "Rejimi ve oranları siz seçersiniz; platform yalnızca hesaplamayı yapar ve vergi danışmanlığı vermez.",
+      "err": "Kaydedilemedi. Tekrar deneyin."
+    },
     "attention": {
       "title": "Dikkatinizi gerektiriyor",
       "customers": "Müşteri mesajları"
@@ -4875,6 +4894,11 @@
     "unit": "Başına",
     "cashback": "Nakit iade, %",
     "cashbackNote": "Cashback oranı, alıcıya verdiğiniz taahhüttür. Tahakkuk, platform cüzdanı üzerinden ödeme etkin olduğunda başlar.",
+    "tax": "Vergi oranı, %",
+    "taxNote": "Yukarıdaki fiyata bu vergi dahildir; fişte ayrıca gösterilir. Oranı siz belirlersiniz — vergi danışmanlığı vermiyoruz.",
+    "taxHint": "Ülkenizdeki yaygın oranlar, {date} tarihinde kontrol edildi",
+    "taxNotRegistered": "KDV'ye kayıtlı değil olarak işaretlendiniz, bu nedenle fişlerde vergi gösterilmez. Bunu şirket kartından değiştirin.",
+    "taxRegimeUnset": "Vergi rejimi ayarlanmadığı için fişlerde vergi gösterilmez. Bunu şirket kartından ayarlayın.",
     "onlineUrl": "Bu ürünün web mağazanızdaki bağlantısı",
     "saleRules": "Satış koşulları",
     "publish": "Teklifi yayınla",
@@ -4914,7 +4938,8 @@
       "failed": "Kaydedilemedi.",
       "visits_invalid": "Ziyaret sayısı: tam sayı olmalı, sınırsız için boş bırakın.",
       "valid_days_invalid": "Geçerlilik: gün cinsinden tam sayı olmalı veya boş bırakın.",
-      "pass_target_invalid": "Şirketinizin yürüttüğü bir sınıf seçin."
+      "pass_target_invalid": "Şirketinizin yürüttüğü bir sınıf seçin.",
+      "tax_invalid": "Vergi oranını 100'ün altında bir sayı olarak girin, örneğin 20 veya 13.5."
     },
     "unitsForKind": "Bu türe uygun",
     "unitsAll": "Tüm birimler",
@@ -5223,6 +5248,7 @@
       "DOCUMENT_UNPUBLISHED": "Belge herkese açık sayfadan kaldırıldı",
       "DOCUMENT_DELETED": "Herkese açık belge silindi",
       "PUBLIC_FIELDS_SET": "Müşterilerin gördükleri değiştirildi",
+      "TAX_REGIME_SET": "Vergi rejimi değiştirildi",
       "AD_CREATED": "Banner öğesi oluşturuldu",
       "AD_UPDATED": "Banner öğesi güncellendi",
       "AD_PUBLISHED": "Banner öğesi yayımlandı",
@@ -6075,6 +6101,7 @@
     "discount": "İndirim",
     "total": "Toplam",
     "cashback": "Nakit iadesi",
+    "tax": "Vergi dahil",
     "record": "Fişi kaydet",
     "saving": "Kaydediliyor…",
     "doneHeading": "Fiş No. {number} kaydedildi",
@@ -6143,6 +6170,12 @@
     "wasPrice": "raf fiyatı {price}",
     "discount": "İndirim",
     "total": "Toplam",
+    "lineTax": "vergi dahil {percent} % — {amount}",
+    "taxRate": "Vergi {percent} %",
+    "taxTotal": "Toplam vergi",
+    "taxNetAndAmount": "net {net} + vergi {amount}",
+    "taxNotRegistered": "Satıcı KDV'ye kayıtlı değildir, bu nedenle bu makbuzda vergi alınmaz.",
+    "taxNumber": "Vergi numarası",
     "payment": "Şununla ödendi",
     "paymentKind": {
       "CASH": "Nakit",
@@ -6199,9 +6232,15 @@
       "listTotal": "Liste fiyatlarıyla",
       "discount": "Verilen indirimler",
       "cashback": "Beyan edilen cashback",
+      "tax": "Vergi",
+      "net": "Vergi öncesi gelir",
       "cancelled": "İptal edilen fişler"
     },
     "cashbackNote": "Buradaki cashback, ödediğiniz para değil; söz verdiğiniz tutardır: platformun henüz cüzdanı yok.",
+    "byTaxRate": "Vergi oranına göre",
+    "taxRate": "Vergi {percent} %",
+    "taxNetAndAmount": "net {net} + vergi {amount}",
+    "taxNote": "Oranlar, satış anında her makbuzda belirtilen oranlardır.",
     "feesNote": "Platform satışlarınızdan ücret almaz, bu yüzden bir ücret sütunu yoktur. Ödemenin kendisi platform dışında gerçekleşir.",
     "byDay": "Güne göre",
     "byPayment": "Ödeme yöntemine göre",

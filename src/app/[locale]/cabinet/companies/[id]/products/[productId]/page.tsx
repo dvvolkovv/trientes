@@ -290,12 +290,15 @@ export default async function CompanyProductEditor({
             productId={product.id}
             productKind={product.kind}
             classOffers={classOffers}
+            taxRegime={company.taxRegime}
+            countryCode={company.countryCode}
             initial={{
               price: offer ? String(offer.price) : "",
               currency: offer?.currency ?? "EUR",
               // Умолчание единицы — из типа позиции: у занятия это место, не штука.
               unit: offer?.unit ?? unitsForKind(product.kind)[0],
               cashbackPercent: offer?.cashbackPercent === null || offer === null ? "" : String(offer.cashbackPercent),
+              taxPercent: offer?.taxPercent === null || offer === null ? "" : String(offer.taxPercent),
               saleRules: offer?.saleRules ?? "",
               onlineUrl: offer?.onlineUrl ?? "",
               passVisits: offer?.passVisits === null || offer === null ? "" : String(offer.passVisits),
@@ -521,6 +524,7 @@ async function ProductWizardScreen({
                   currency: offer.currency,
                   unit: offer.unit,
                   cashbackPercent: offer.cashbackPercent === null ? "" : String(offer.cashbackPercent),
+                  taxPercent: offer.taxPercent === null ? "" : String(offer.taxPercent),
                   saleRules: offer.saleRules ?? "",
                   onlineUrl: offer.onlineUrl ?? "",
                   passVisits: offer.passVisits === null ? "" : String(offer.passVisits),

@@ -16,6 +16,7 @@ import {
   type SaleLineValue,
 } from "@/lib/sales/rules";
 import { parseAmount } from "@/lib/products/offers-rules";
+import { lineTax, type TaxRegime } from "@/lib/tax/vat";
 
 export type TillItem = {
   productId: string;
@@ -24,6 +25,8 @@ export type TillItem = {
   currency: string;
   listPrice: number;
   cashbackPercent: number | null;
+  /** Ставка налога, включённого в цену (слайс DR). Пусто — налога в строке нет. */
+  taxPercent: number | null;
   /** Услуга: остатка у неё нет вовсе, и это не ноль. */
   service: boolean;
   /** Абонемент (слайс DJ): продажа такой строки выпускает его и шлёт код письмом. */
@@ -48,11 +51,14 @@ export function TillForm({
   shelves,
   items,
   stock,
+  taxRegime,
 }: {
   companyId: string;
   locale: string;
   shelves: TillShelf[];
   items: TillItem[];
+  /** Режим продавца (слайс DR): он сильнее ставки позиции. */
+  taxRegime: TaxRegime;
   /** Остатки по полкам: `stock[полка][товар]`. */
   stock: Record<string, Record<string, number>>;
 }) {
@@ -110,6 +116,9 @@ export function TillForm({
       const typed = l.price.trim();
       const price = typed ? (parseAmount(typed) ?? item.listPrice) : item.listPrice;
       const sum = Math.round(price * qty * 100) / 100;
+      // Налог предпросмотра считает то же правило, что пишет чек; режим предприятия
+      // приходит пропсом, и у неплательщика налога нет вовсе (слайс DR).
+      const tax = lineTax(sum, item.taxPercent ?? null, taxRegime);
       values.push({
         productId: item.productId,
         name: item.name,
@@ -119,12 +128,14 @@ export function TillForm({
         price: Math.min(price, item.listPrice),
         cashbackPercent: item.cashbackPercent,
         cashbackAmount: item.cashbackPercent ? Math.round(((sum * item.cashbackPercent) / 100) * 100) / 100 : 0,
+        taxPercent: tax.percent,
+        taxAmount: tax.tax,
         stocked: !isService(item.unit),
       });
     }
     const currency = values[0] ? byId.get(values[0].productId)!.currency : (items[0]?.currency ?? "EUR");
     return saleTotals(currency, values);
-  }, [lines, byId, items]);
+  }, [lines, byId, items, taxRegime]);
 
   const money = (value: number) =>
     new Intl.NumberFormat(locale, { style: "currency", currency: preview.currency }).format(value);
@@ -430,6 +441,12 @@ export function TillForm({
           <dt>{t("total")}</dt>
           <dd className="num">{money(preview.total)}</dd>
         </div>
+        {preview.taxTotal > 0 ? (
+          <div className="flex justify-between gap-3 text-[12.5px]">
+            <dt className="text-muted">{t("tax")}</dt>
+            <dd className="num text-muted">{money(preview.taxTotal)}</dd>
+          </div>
+        ) : null}
         {preview.cashbackTotal > 0 ? (
           <div className="flex justify-between gap-3">
             <dt className="text-muted">{t("cashback")}</dt>

@@ -121,6 +121,14 @@ export default async function CompanyReportsPage({
                 { key: "listTotal", value: money(c.listTotal, c.currency) },
                 { key: "discount", value: money(c.discount, c.currency) },
                 { key: "cashback", value: money(c.cashback, c.currency) },
+                // Налог и база (слайс DR): плитки стоят только когда налог посчитан —
+                // нулевая плитка читалась бы как измеренный ноль (правило BD).
+                ...(c.tax > 0
+                  ? [
+                      { key: "tax", value: money(c.tax, c.currency) },
+                      { key: "net", value: money(c.net, c.currency) },
+                    ]
+                  : []),
                 {
                   key: "cancelled",
                   value: `${c.cancelledCount} · ${money(c.cancelledTotal, c.currency)}`,
@@ -132,6 +140,26 @@ export default async function CompanyReportsPage({
                 </div>
               ))}
             </dl>
+
+            {c.byTaxRate.length > 0 ? (
+              <div className="mt-3 rounded-[12px] border border-hairline bg-card p-3">
+                <p className="text-[11.5px] uppercase tracking-[0.16em] text-muted">{t("byTaxRate")}</p>
+                <ul className="mt-2 space-y-1 text-[12.5px]">
+                  {c.byTaxRate.map((row) => (
+                    <li key={row.percent} className="flex justify-between gap-3">
+                      <span className="text-muted num">{t("taxRate", { percent: row.percent })}</span>
+                      <span className="num">
+                        {t("taxNetAndAmount", {
+                          net: money(row.net, c.currency),
+                          amount: money(row.tax, c.currency),
+                        })}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-2 text-[11.5px] leading-snug text-muted">{t("taxNote")}</p>
+              </div>
+            ) : null}
 
             <p className="mt-2 text-[11.5px] leading-snug text-muted">{t("cashbackNote")}</p>
             <p className="mt-1 text-[11.5px] leading-snug text-muted">{t("feesNote")}</p>

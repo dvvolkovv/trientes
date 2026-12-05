@@ -2099,6 +2099,25 @@
       "alwaysPublic": "Siempre públicos: nombre para mostrar, razón social, país y ciudad, tipo de negocio e industria, y las direcciones de tus puntos — aparecen en el mapa.",
       "err": "No se pudo guardar. Inténtalo de nuevo."
     },
+    "tax": {
+      "title": "Impuestos",
+      "subtitle": "Lo que dicen tus recibos sobre los impuestos. El régimen prevalece sobre la tasa de un solo artículo: establece “no registrado” y los recibos dejarán de mostrar impuestos de inmediato.",
+      "regime": {
+        "UNSPECIFIED": "No establecido",
+        "VAT": "Registrado para el IVA",
+        "NOT_VAT": "No registrado"
+      },
+      "regimeHint": {
+        "UNSPECIFIED": "Los recibos no mencionan impuestos",
+        "VAT": "Los recibos desglosan el impuesto del precio",
+        "NOT_VAT": "Los recibos indican que no se cobra impuesto"
+      },
+      "numberOn": "Número fiscal en los recibos",
+      "numberMissing": "Aún no hay número fiscal — añádelo en los datos de la empresa, un recibo con IVA debe identificar al pagador.",
+      "ratesHint": "Tipos habituales en tu país: {rates} (comprobado {date})",
+      "disclaimer": "Tú eliges el régimen y los tipos; la plataforma hace los cálculos y no ofrece asesoramiento fiscal.",
+      "err": "No se pudo guardar. Inténtalo de nuevo."
+    },
     "attention": {
       "title": "Requiere tu atención",
       "customers": "Mensajes de clientes"
@@ -4875,6 +4894,11 @@
     "unit": "Por",
     "cashback": "Reembolso, %",
     "cashbackNote": "La tasa de cashback es tu promesa al comprador. La acumulación comienza cuando el pago a través del monedero de la plataforma esté activo.",
+    "tax": "Tasa de impuesto, %",
+    "taxNote": "El precio anterior incluye este impuesto; el recibo lo desglosa. La tasa la eliges tú — no ofrecemos asesoramiento fiscal.",
+    "taxHint": "Tarifas habituales en tu país, verificadas el {date}",
+    "taxNotRegistered": "Apareces como no registrado para el IVA, por lo que los recibos no muestran impuesto. Cambia esto en la ficha de la empresa.",
+    "taxRegimeUnset": "El régimen fiscal no está configurado, por lo que los recibos no muestran impuesto. Establécelo en la ficha de la empresa.",
     "onlineUrl": "Enlace a este artículo en tu tienda online",
     "saleRules": "Términos de venta",
     "publish": "Publicar la oferta",
@@ -4914,7 +4938,8 @@
       "failed": "No se pudo guardar.",
       "visits_invalid": "Visitas: un número entero, o vacío para ilimitadas.",
       "valid_days_invalid": "Validez: un número entero de días, o vacío.",
-      "pass_target_invalid": "Elige una clase que gestione tu empresa."
+      "pass_target_invalid": "Elige una clase que gestione tu empresa.",
+      "tax_invalid": "Introduce el tipo impositivo como un número inferior a 100, por ejemplo 20 o 13,5."
     },
     "unitsForKind": "Compatible con este tipo",
     "unitsAll": "Todas las unidades",
@@ -5223,6 +5248,7 @@
       "DOCUMENT_UNPUBLISHED": "Documento retirado de la página pública",
       "DOCUMENT_DELETED": "Documento público eliminado",
       "PUBLIC_FIELDS_SET": "Se cambió lo que ven los clientes",
+      "TAX_REGIME_SET": "Se cambió el régimen fiscal",
       "AD_CREATED": "Elemento de banner creado",
       "AD_UPDATED": "Elemento de banner actualizado",
       "AD_PUBLISHED": "Elemento de banner publicado",
@@ -6075,6 +6101,7 @@
     "discount": "Descuento",
     "total": "Total",
     "cashback": "Reembolso",
+    "tax": "Impuestos incluidos",
     "record": "Registrar recibo",
     "saving": "Registrando…",
     "doneHeading": "Recibo n.º {number} registrado",
@@ -6143,6 +6170,12 @@
     "wasPrice": "precio en estante {price}",
     "discount": "Descuento",
     "total": "Total",
+    "lineTax": "incl. imp. {percent} % — {amount}",
+    "taxRate": "Impuesto {percent} %",
+    "taxTotal": "Total de impuestos",
+    "taxNetAndAmount": "neto {net} + impuesto {amount}",
+    "taxNotRegistered": "El vendedor no está registrado para el IVA, por lo que en este recibo no se cobra impuesto.",
+    "taxNumber": "Número fiscal",
     "payment": "Pagado con",
     "paymentKind": {
       "CASH": "Efectivo",
@@ -6199,9 +6232,15 @@
       "listTotal": "A precios de lista",
       "discount": "Descuentos aplicados",
       "cashback": "Cashback declarado",
+      "tax": "Impuesto",
+      "net": "Ingresos antes de impuestos",
       "cancelled": "Recibos anulados"
     },
     "cashbackNote": "Aquí el cashback es lo prometido, no dinero pagado: la plataforma aún no tiene monedero.",
+    "byTaxRate": "Por tipo impositivo",
+    "taxRate": "Impuesto {percent} %",
+    "taxNetAndAmount": "neto {net} + impuesto {amount}",
+    "taxNote": "Los tipos son los indicados en cada recibo en el momento de la venta.",
     "feesNote": "La plataforma no cobra comisión por tus ventas, así que no hay columna de comisión. El pago en sí ocurre fuera de la plataforma.",
     "byDay": "Por día",
     "byPayment": "Por método de pago",

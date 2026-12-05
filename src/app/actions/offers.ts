@@ -71,6 +71,9 @@ export async function saveOffer(companyId: string, productId: string, input: Off
     currency: v.value.currency,
     unit: v.value.unit,
     cashbackPercent: v.value.cashbackPercent === null ? null : new Prisma.Decimal(v.value.cashbackPercent),
+    // Ставка налога (слайс DR) — заявление продавца: платформа налогового права не
+    // исполняет и консультаций не даёт, но арифметику считает и печатает в чеке.
+    taxPercent: v.value.taxPercent === null ? null : new Prisma.Decimal(v.value.taxPercent),
     saleRules: v.value.saleRules,
     onlineUrl: v.value.onlineUrl,
     passVisits: v.value.passVisits,
@@ -90,7 +93,12 @@ export async function saveOffer(companyId: string, productId: string, input: Off
     actorUserId: userId,
     action: "OFFER_SAVED",
     subject: product.slug,
-    meta: { price: v.value.price, currency: v.value.currency, cashbackPercent: v.value.cashbackPercent },
+    meta: {
+      price: v.value.price,
+      currency: v.value.currency,
+      cashbackPercent: v.value.cashbackPercent,
+      taxPercent: v.value.taxPercent,
+    },
   });
   if (!existed && steward && steward !== companyId) {
     await notifyPassportEvent({

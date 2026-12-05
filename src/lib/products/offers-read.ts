@@ -323,6 +323,8 @@ export async function readOfferForCabinet(companyId: string, productId: string) 
       currency: true,
       unit: true,
       cashbackPercent: true,
+      /// Ставка налога, включённого в цену (слайс DR).
+      taxPercent: true,
       saleRules: true,
       onlineUrl: true,
       // Условия абонемента (слайс DJ): они принадлежат предложению, потому что
@@ -340,6 +342,7 @@ export async function readOfferForCabinet(companyId: string, productId: string) 
     ...offer,
     price: Number(offer.price),
     cashbackPercent: offer.cashbackPercent === null ? null : Number(offer.cashbackPercent),
+    taxPercent: offer.taxPercent === null ? null : Number(offer.taxPercent),
   };
 }
 

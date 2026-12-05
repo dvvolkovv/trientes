@@ -2099,6 +2099,25 @@
       "alwaysPublic": "Sempre público: nome exibido, razão social, país e cidade, tipo de negócio e setor, e os endereços dos seus pontos — eles aparecem no mapa.",
       "err": "Não foi possível salvar. Tente novamente."
     },
+    "tax": {
+      "title": "Imposto",
+      "subtitle": "O que seus recibos dizem sobre impostos. O regime prevalece sobre a alíquota de um item isolado: defina “não registrado” e os recibos param de mostrar imposto na hora",
+      "regime": {
+        "UNSPECIFIED": "Não definido",
+        "VAT": "Registrado para IVA",
+        "NOT_VAT": "Não registrado"
+      },
+      "regimeHint": {
+        "UNSPECIFIED": "Recibos não mencionam imposto",
+        "VAT": "Recibos separam o imposto do preço",
+        "NOT_VAT": "Recibos indicam que nenhum imposto é cobrado"
+      },
+      "numberOn": "Número fiscal nos recibos",
+      "numberMissing": "Ainda sem número fiscal — adicione-o nos dados da empresa, um recibo de IVA precisa identificar o pagador",
+      "ratesHint": "Alíquotas usuais no seu país: {rates} (verificado em {date})",
+      "disclaimer": "Você escolhe o regime e as alíquotas; a plataforma faz a aritmética e não oferece aconselhamento fiscal",
+      "err": "Não foi possível salvar. Tente novamente"
+    },
     "attention": {
       "title": "Requer sua atenção",
       "customers": "Mensagens de clientes"
@@ -4875,6 +4894,11 @@
     "unit": "Por",
     "cashback": "Cashback, %",
     "cashbackNote": "A taxa de cashback é sua promessa ao comprador. A contabilização começa quando o pagamento pela carteira da plataforma estiver ativo.",
+    "tax": "Alíquota de imposto, %",
+    "taxNote": "O preço acima inclui este imposto; o recibo o discrimina. A alíquota é você quem escolhe — não oferecemos aconselhamento fiscal.",
+    "taxHint": "Alíquotas usuais no seu país, verificadas em {date}",
+    "taxNotRegistered": "Você está marcado como não registrado para IVA, portanto os recibos não mostram imposto. Altere isso no cartão da empresa.",
+    "taxRegimeUnset": "O regime tributário não está definido, portanto os recibos não mostram imposto. Defina-o no cartão da empresa.",
     "onlineUrl": "Link para este item na sua loja online",
     "saleRules": "Termos de venda",
     "publish": "Publicar a oferta",
@@ -4914,7 +4938,8 @@
       "failed": "Não foi possível salvar.",
       "visits_invalid": "Visitas: um número inteiro, ou vazio para ilimitado.",
       "valid_days_invalid": "Validade: um número inteiro de dias, ou vazio.",
-      "pass_target_invalid": "Escolha uma aula que sua empresa oferece."
+      "pass_target_invalid": "Escolha uma aula que sua empresa oferece.",
+      "tax_invalid": "Insira a alíquota como um número abaixo de 100, por exemplo 20 ou 13,5."
     },
     "unitsForKind": "Compatível com este tipo",
     "unitsAll": "Todas as unidades",
@@ -5223,6 +5248,7 @@
       "DOCUMENT_UNPUBLISHED": "Documento removido da página pública",
       "DOCUMENT_DELETED": "Documento público excluído",
       "PUBLIC_FIELDS_SET": "Alterado o que os clientes veem",
+      "TAX_REGIME_SET": "Alterou o regime tributário",
       "AD_CREATED": "Item de banner criado",
       "AD_UPDATED": "Item de banner atualizado",
       "AD_PUBLISHED": "Item de banner publicado",
@@ -6075,6 +6101,7 @@
     "discount": "Desconto",
     "total": "Total",
     "cashback": "Cashback",
+    "tax": "Impostos incluídos",
     "record": "Registrar recibo",
     "saving": "Registrando…",
     "doneHeading": "Recibo nº {number} registrado",
@@ -6143,6 +6170,12 @@
     "wasPrice": "preço de prateleira {price}",
     "discount": "Desconto",
     "total": "Total",
+    "lineTax": "incl. imposto {percent} % — {amount}",
+    "taxRate": "Imposto {percent} %",
+    "taxTotal": "Total de impostos",
+    "taxNetAndAmount": "líquido {net} + imposto {amount}",
+    "taxNotRegistered": "O vendedor não está registrado no IVA, portanto nenhum imposto é cobrado neste recibo.",
+    "taxNumber": "Número fiscal",
     "payment": "Pago com",
     "paymentKind": {
       "CASH": "Dinheiro",
@@ -6199,9 +6232,15 @@
       "listTotal": "A preços de tabela",
       "discount": "Descontos concedidos",
       "cashback": "Cashback declarado",
+      "tax": "Imposto",
+      "net": "Receita antes de impostos",
       "cancelled": "Recibos cancelados"
     },
     "cashbackNote": "Cashback aqui é o que você prometeu, não o dinheiro pago: a plataforma ainda não tem carteira.",
+    "byTaxRate": "Por alíquota de imposto",
+    "taxRate": "Imposto {percent} %",
+    "taxNetAndAmount": "líquido {net} + imposto {amount}",
+    "taxNote": "As alíquotas são as indicadas em cada recibo no momento da venda.",
     "feesNote": "A plataforma não cobra taxa nas suas vendas, então não há coluna de taxa. O pagamento em si acontece fora da plataforma.",
     "byDay": "Por dia",
     "byPayment": "Por forma de pagamento",

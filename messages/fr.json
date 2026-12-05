@@ -2099,6 +2099,25 @@
       "alwaysPublic": "Toujours publics : nom d’affichage, raison sociale, pays et ville, type d’entreprise et secteur, ainsi que les adresses de vos points — ils apparaissent sur la carte.",
       "err": "Enregistrement impossible. Réessayez."
     },
+    "tax": {
+      "title": "Taxe",
+      "subtitle": "Ce que disent vos reçus à propos des taxes. Le régime l’emporte sur le taux d’un article isolé : définissez « non enregistré » et les reçus cessent aussitôt d’indiquer la taxe.",
+      "regime": {
+        "UNSPECIFIED": "Non défini",
+        "VAT": "Enregistré à la TVA",
+        "NOT_VAT": "Non enregistré"
+      },
+      "regimeHint": {
+        "UNSPECIFIED": "Les reçus restent muets sur la taxe",
+        "VAT": "Les reçus distinguent la taxe du prix",
+        "NOT_VAT": "Les reçus indiquent qu’aucune taxe n’est facturée"
+      },
+      "numberOn": "Numéro fiscal sur les reçus",
+      "numberMissing": "Pas encore de numéro fiscal — ajoutez-le dans les informations de l’entreprise, un reçu TVA doit nommer le payeur.",
+      "ratesHint": "Taux usuels dans votre pays : {rates} (vérifiés {date})",
+      "disclaimer": "Vous choisissez le régime et les taux ; la plateforme fait le calcul et ne donne aucun conseil fiscal.",
+      "err": "Enregistrement impossible. Réessayez."
+    },
     "attention": {
       "title": "Nécessite votre attention",
       "customers": "Messages des clients"
@@ -4875,6 +4894,11 @@
     "unit": "Par",
     "cashback": "Cashback, %",
     "cashbackNote": "Le taux de cashback est votre engagement envers l’acheteur. L’accumulation commence dès que le paiement via le portefeuille de la plateforme est activé.",
+    "tax": "Taux d'imposition, %",
+    "taxNote": "Le prix ci-dessus inclut cette taxe ; le reçu la détaille séparément. Le taux est à votre choix — nous ne fournissons aucun conseil fiscal.",
+    "taxHint": "Taux habituels dans votre pays, vérifiés {date}",
+    "taxNotRegistered": "Vous êtes marqué comme non inscrit à la TVA, donc les reçus n'affichent aucune taxe. Modifiez ceci sur la fiche de l'entreprise.",
+    "taxRegimeUnset": "Le régime fiscal n'est pas défini, donc les reçus n'affichent aucune taxe. Définissez-le sur la fiche de l'entreprise.",
     "onlineUrl": "Lien vers cet article dans votre boutique en ligne",
     "saleRules": "Conditions de vente",
     "publish": "Publier l’offre",
@@ -4914,7 +4938,8 @@
       "failed": "Impossible d’enregistrer.",
       "visits_invalid": "Visites : un nombre entier, ou vide pour illimité.",
       "valid_days_invalid": "Validité : un nombre entier de jours, ou vide.",
-      "pass_target_invalid": "Choisissez une classe organisée par votre entreprise."
+      "pass_target_invalid": "Choisissez une classe organisée par votre entreprise.",
+      "tax_invalid": "Saisissez le taux de taxe comme un nombre inférieur à 100, par exemple 20 ou 13,5."
     },
     "unitsForKind": "Convient à ce type",
     "unitsAll": "Toutes les unités",
@@ -5223,6 +5248,7 @@
       "DOCUMENT_UNPUBLISHED": "Document retiré de la page publique",
       "DOCUMENT_DELETED": "Document public supprimé",
       "PUBLIC_FIELDS_SET": "Changé ce que voient les clients",
+      "TAX_REGIME_SET": "Régime fiscal modifié",
       "AD_CREATED": "Élément de bannière créé",
       "AD_UPDATED": "Élément de bannière mis à jour",
       "AD_PUBLISHED": "Élément de bannière publié",
@@ -6075,6 +6101,7 @@
     "discount": "Remise",
     "total": "Total",
     "cashback": "Cashback",
+    "tax": "Taxes incluses",
     "record": "Enregistrer le reçu",
     "saving": "Enregistrement…",
     "doneHeading": "Reçu n° {number} enregistré",
@@ -6143,6 +6170,12 @@
     "wasPrice": "prix en rayon {price}",
     "discount": "Remise",
     "total": "Total",
+    "lineTax": "incl. taxe {percent} % — {amount}",
+    "taxRate": "Taxe {percent} %",
+    "taxTotal": "Total des taxes",
+    "taxNetAndAmount": "net {net} + taxe {amount}",
+    "taxNotRegistered": "Le vendeur n'est pas inscrit à la TVA, donc aucune taxe n'est facturée sur ce reçu.",
+    "taxNumber": "Numéro fiscal",
     "payment": "Payé avec",
     "paymentKind": {
       "CASH": "Espèces",
@@ -6199,9 +6232,15 @@
       "listTotal": "Aux prix catalogue",
       "discount": "Remises accordées",
       "cashback": "Cashback déclaré",
+      "tax": "Taxes",
+      "net": "Revenu hors taxes",
       "cancelled": "Reçus annulés"
     },
     "cashbackNote": "Ici, le cashback correspond à ce que vous avez promis, pas à de l'argent versé: la plateforme n'a pas encore de portefeuille.",
+    "byTaxRate": "Par taux de taxe",
+    "taxRate": "Taxe {percent} %",
+    "taxNetAndAmount": "net {net} + taxe {amount}",
+    "taxNote": "Les taux sont ceux indiqués sur chaque reçu au moment de la vente.",
     "feesNote": "La plateforme ne prend aucun frais sur vos ventes, il n'y a donc pas de colonne de frais. Le paiement lui-même a lieu en dehors de la plateforme.",
     "byDay": "Par jour",
     "byPayment": "Par mode de paiement",

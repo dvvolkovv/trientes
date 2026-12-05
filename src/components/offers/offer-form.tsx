@@ -6,12 +6,15 @@ import { useTranslations } from "next-intl";
 import { deleteOffer, saveOffer, setOfferStatus } from "@/app/actions/offers";
 import { OFFER_CURRENCIES, OFFER_UNITS } from "@/lib/products/offers-rules";
 import { unitsForKind } from "@/lib/products/kinds";
+import { countryTaxHint, type TaxRegime } from "@/lib/tax/vat";
 
 export type OfferInitial = {
   price: string;
   currency: string;
   unit: string;
   cashbackPercent: string;
+  /** Ставка налога, включённого в цену (слайс DR). Пусто — ставки нет. */
+  taxPercent: string;
   saleRules: string;
   onlineUrl: string;
   status: "ACTIVE" | "PAUSED";
@@ -33,11 +36,17 @@ export function OfferForm({
   initial,
   productKind = "GOODS",
   classOffers = [],
+  taxRegime = "UNSPECIFIED",
+  countryCode = null,
   onSaved,
 }: {
   companyId: string;
   productId: string;
   initial: OfferInitial;
+  /** Режим продавца (слайс DR): у неплательщика поля ставки нет вовсе. */
+  taxRegime?: TaxRegime;
+  /** Страна предприятия — для подсказок обычных ставок; не закон, а подсказка. */
+  countryCode?: string | null;
   /** Тип позиции паспорта (слайс DG): он решает, какие единицы предлагать первыми. */
   productKind?: string;
   /** Занятия этого же предприятия: к одному из них абонемент можно сузить (ТЗ 11). */
@@ -55,6 +64,7 @@ export function OfferForm({
   const [currency, setCurrency] = useState(initial.currency);
   const [unit, setUnit] = useState(initial.unit);
   const [cashback, setCashback] = useState(initial.cashbackPercent);
+  const [tax, setTax] = useState(initial.taxPercent);
   const [rules, setRules] = useState(initial.saleRules);
   const [url, setUrl] = useState(initial.onlineUrl);
   const [passVisits, setPassVisits] = useState(initial.passVisits);
@@ -64,6 +74,7 @@ export function OfferForm({
   const [saved, setSaved] = useState(false);
   const [pending, start] = useTransition();
 
+  const hint = countryTaxHint(countryCode);
   const field = "w-full bg-card border border-hairline rounded-md px-3 py-2 text-sm";
   const label = "text-[12px] uppercase tracking-[0.14em] text-muted";
 
@@ -136,6 +147,44 @@ export function OfferForm({
       {/* Ставка — обещание продавца, а не наша выплата: кошелька и эквайринга ещё нет. */}
       <p className="text-[11px] text-muted">{t("cashbackNote")}</p>
 
+      {/* Налог (слайс DR). У неплательщика поля нет вовсе: он его не считает, и
+          кнопка-обманка хуже отказа (правило BI). Режим меняется на карточке
+          предприятия, и на это указано словами. */}
+      {taxRegime === "VAT" ? (
+        <div className="space-y-2 rounded-md border border-hairline p-3">
+          <label className="block space-y-1">
+            <span className={label}>{t("tax")}</span>
+            <input
+              value={tax}
+              onChange={(e) => setTax(e.target.value)}
+              inputMode="decimal"
+              placeholder="—"
+              className={`${field} num`}
+            />
+          </label>
+          {hint ? (
+            <div className="flex flex-wrap items-center gap-2">
+              {hint.rates.map((r) => (
+                <button
+                  key={r}
+                  type="button"
+                  onClick={() => setTax(String(r))}
+                  className="h-9 rounded-full border border-hairline px-3 text-[12.5px] num hover:border-accent/60"
+                >
+                  {r} %
+                </button>
+              ))}
+              <span className="text-[11px] text-muted">{t("taxHint", { date: hint.checkedOn })}</span>
+            </div>
+          ) : null}
+          <p className="text-[11px] leading-snug text-muted">{t("taxNote")}</p>
+        </div>
+      ) : (
+        <p className="text-[11px] leading-snug text-muted">
+          {taxRegime === "NOT_VAT" ? t("taxNotRegistered") : t("taxRegimeUnset")}
+        </p>
+      )}
+
       <label className="block space-y-1">
         <span className={label}>{t("onlineUrl")}</span>
         <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://" className={field} />
@@ -198,6 +247,7 @@ export function OfferForm({
                 currency,
                 unit,
                 cashbackPercent: cashback,
+                taxPercent: tax,
                 onlineUrl: url,
                 saleRules: rules,
                 passVisits,

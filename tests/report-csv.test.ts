@@ -47,7 +47,9 @@ describe("выгрузка CSV", () => {
     const rows = receiptsCsv([sale], "UTC").replace(CSV_BOM, "").trim().split("\r\n");
     expect(rows[0].split(",")).toEqual([...RECEIPT_COLUMNS]);
     // Разбор строки с кавычками делаем грубо: важно, что скидка 10 и день местный.
-    expect(rows[1]).toContain("100,90,10,4.5,CASH");
+    // Налог у этого чека не считался (режим не назван), поэтому столбцы налога нулевые,
+    // а база равна итогу — слайс DR.
+    expect(rows[1]).toContain("100,90,10,4.5,0,90,CASH");
     expect(rows[1]).toContain("2026-11-25");
     expect(rows[1]).toContain('"Shop ""Centre"", Prague"');
   });

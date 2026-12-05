@@ -24,6 +24,9 @@ export type ReportLine = {
   price: number;
   cashbackPercent: number | null;
   cashbackAmount: number;
+  /** Снимок налога строки (слайс DR). */
+  taxPercent?: number | null;
+  taxAmount?: number;
 };
 
 export type ReportSale = {
@@ -34,6 +37,8 @@ export type ReportSale = {
   listTotal: number;
   total: number;
   cashbackTotal: number;
+  /** Налог чека (слайс DR): база считается вычитанием, третьим числом не хранится. */
+  taxTotal?: number;
   payment: string;
   status: "COMPLETED" | "CANCELLED";
   cancelReason: string | null;
@@ -59,6 +64,10 @@ export type CurrencyReport = {
   listTotal: number;
   discount: number;
   cashback: number;
+  /** Налог и база выручки (слайс DR) плюс разбивка по ставкам — её требует документ. */
+  tax: number;
+  net: number;
+  byTaxRate: { percent: number; revenue: number; net: number; tax: number }[];
   cancelledCount: number;
   cancelledTotal: number;
   byPayment: Bucket[];
@@ -111,6 +120,7 @@ export function aggregateSales(
       cashier: Map<string, Bucket>;
       day: Map<string, DayBucket>;
       product: Map<string, ProductBucket>;
+      taxRate: Map<number, { percent: number; revenue: number; net: number; tax: number }>;
     }
   >();
 
@@ -125,6 +135,9 @@ export function aggregateSales(
           listTotal: 0,
           discount: 0,
           cashback: 0,
+          tax: 0,
+          net: 0,
+          byTaxRate: [],
           cancelledCount: 0,
           cancelledTotal: 0,
           byPayment: [],
@@ -138,6 +151,7 @@ export function aggregateSales(
         cashier: new Map(),
         day: new Map(),
         product: new Map(),
+        taxRate: new Map(),
       };
       byCurrency.set(sale.currency, slot);
     }
@@ -155,6 +169,7 @@ export function aggregateSales(
     r.revenue += sale.total;
     r.listTotal += sale.listTotal;
     r.cashback += sale.cashbackTotal;
+    r.tax += sale.taxTotal ?? 0;
 
     bump(slot.payment, sale.payment, sale.payment, sale.total, true);
     bump(slot.point, sale.pointId ?? "", sale.pointName ?? "", sale.total, true);
@@ -175,6 +190,18 @@ export function aggregateSales(
       row.revenue += line.qty * line.price;
       row.cashback += line.cashbackAmount;
       slot.product.set(key, row);
+
+      // Разбивка по ставкам собирается из снимков строк: ставка завтра изменится, а
+      // чек неизменяем (правило CK).
+      const percent = line.taxPercent ?? null;
+      if (percent !== null) {
+        const sum = line.qty * line.price;
+        const taxRow = slot.taxRate.get(percent) ?? { percent, revenue: 0, net: 0, tax: 0 };
+        taxRow.revenue += sum;
+        taxRow.tax += line.taxAmount ?? 0;
+        taxRow.net += sum - (line.taxAmount ?? 0);
+        slot.taxRate.set(percent, taxRow);
+      }
     }
   }
 
@@ -187,6 +214,17 @@ export function aggregateSales(
     // с первыми двумя (решение CK).
     r.discount = round2(r.listTotal - r.revenue);
     r.cashback = round2(r.cashback);
+    r.tax = round2(r.tax);
+    r.net = round2(r.revenue - r.tax);
+    r.byTaxRate = [...slot.taxRate.values()]
+      .map((row) => ({
+        percent: row.percent,
+        revenue: round2(row.revenue),
+        net: round2(row.net),
+        tax: round2(row.tax),
+      }))
+      // Стандартная ставка первой, как в документе.
+      .sort((a, b) => b.percent - a.percent);
     r.cancelledTotal = round2(r.cancelledTotal);
     const fix = (b: Bucket) => ({ ...b, revenue: round2(b.revenue) });
     r.byPayment = [...slot.payment.values()].map(fix).sort((a, b) => b.revenue - a.revenue);

@@ -87,6 +87,11 @@ export function ReceiptView({
               </div>
               <div className="shrink-0 text-right">
                 <span className="block num">{money(sum)}</span>
+                {line.taxPercent !== null ? (
+                  <span className="block text-[11px] text-muted num">
+                    {t("lineTax", { percent: line.taxPercent, amount: money(line.taxAmount) })}
+                  </span>
+                ) : null}
                 {listSum > sum ? (
                   <span className="block text-[11px] text-muted num line-through">{money(listSum)}</span>
                 ) : null}
@@ -107,6 +112,20 @@ export function ReceiptView({
           <dt>{t("total")}</dt>
           <dd className="num">{money(receipt.total)}</dd>
         </div>
+        {receipt.taxByRate.map((row) => (
+          <div key={row.percent} className="flex justify-between gap-3 text-[12.5px]">
+            <dt className="text-muted">{t("taxRate", { percent: row.percent })}</dt>
+            <dd className="num text-muted">
+              {t("taxNetAndAmount", { net: money(row.net), amount: money(row.tax) })}
+            </dd>
+          </div>
+        ))}
+        {receipt.taxTotal > 0 ? (
+          <div className="flex justify-between gap-3 text-[12.5px]">
+            <dt className="text-muted">{t("taxTotal")}</dt>
+            <dd className="num text-muted">{t("taxNetAndAmount", { net: money(receipt.net), amount: money(receipt.taxTotal) })}</dd>
+          </div>
+        ) : null}
         <div className="flex justify-between gap-3">
           <dt className="text-muted">{t("payment")}</dt>
           <dd>{t(`paymentKind.${receipt.payment}`)}</dd>
@@ -121,6 +140,18 @@ export function ReceiptView({
           </div>
         ) : null}
       </dl>
+
+      {/* Режим продавца сильнее ставки позиции (слайс DR). Неплательщик говорит это
+          словами: молчание тут создавало бы впечатление в обе стороны — ровно то, чего
+          BN не позволил сделать с политикой возврата. «Не названо» молчит: мы не знаем. */}
+      {receipt.taxRegime === "NOT_VAT" ? (
+        <p className="mt-2 text-[11.5px] leading-snug text-muted">{t("taxNotRegistered")}</p>
+      ) : null}
+      {receipt.taxNumber ? (
+        <p className="num mt-1 text-[11.5px] leading-snug text-muted">
+          {t("taxNumber")}: {receipt.taxNumber}
+        </p>
+      ) : null}
 
       {receipt.payCoin ? <p className="mt-2 text-[11.5px] leading-snug text-muted">{t("coinStated")}</p> : null}
 

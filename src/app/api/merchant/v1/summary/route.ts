@@ -45,6 +45,14 @@ export async function GET(req: Request) {
       list_total: c.listTotal,
       discount: c.discount,
       cashback_declared: c.cashback,
+      tax_total: c.tax,
+      net_total: c.net,
+      by_tax_rate: c.byTaxRate.map((r) => ({
+        tax_percent: r.percent,
+        revenue: r.revenue,
+        net_total: r.net,
+        tax_total: r.tax,
+      })),
       cancelled_count: c.cancelledCount,
       cancelled_total: c.cancelledTotal,
       by_payment_method: c.byPayment.map((b) => ({ payment_method: b.key, receipts: b.receipts, revenue: b.revenue })),
@@ -57,6 +65,7 @@ export async function GET(req: Request) {
       fees: "platform takes no fee on sales; payment happens outside the platform",
       cashback: "declared, not credited: the platform has no wallet",
       refunds: "a cancelled receipt is the only kind of refund recorded",
+      tax: "rate and regime are stated by the seller; prices include tax and the tax is split out of them",
     },
   });
 }

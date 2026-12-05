@@ -86,6 +86,11 @@ const GLOSSARY: Record<string, string> = {
     // бумага или документ, но не «справка» и не «файл».
     "dossier → досье; work permit → допуск; paper (dossier document) → документ",
     "grant access → открыть доступ; revoke access → отозвать доступ; hiring → наём",
+    // Слайс DR: налог в чеке. «Tax regime» это именно режим (а не «система» и не
+    // «статус»), «net» рядом с налогом — база, а не «нетто»; «not registered for VAT»
+    // по-русски «не плательщик НДС», иначе читается как «не зарегистрирован» вообще.
+    "tax → налог; tax rate → ставка налога; VAT → НДС; tax regime → налоговый режим",
+    "net (amount before tax) → база; not registered for VAT → не плательщик НДС",
     // Слайс CM: «Receipts today» перевелось как «Чеки оформления заказа сегодня».
     "receipt (sales document) → чек (never «квитанция», never «оформление заказа»)",
     "pin (marker on the map) → метка (never «пин», never «булавка»)",

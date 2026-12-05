@@ -49,6 +49,9 @@ describe("чек кассы", () => {
       total: 200,
       discount: 0,
       cashbackTotal: 10,
+      // Режим предприятия в этом чеке не назван — налог не считается (слайс DR).
+      taxTotal: 0,
+      net: 200,
     });
     expect(res.value.lines[0].cashbackPercent).toBe(5);
   });
@@ -172,6 +175,8 @@ describe("чек кассы", () => {
       price: 0.1,
       cashbackPercent: null,
       cashbackAmount: 0,
+      taxPercent: null,
+      taxAmount: 0,
       stocked: true,
     };
     expect(saleTotals("EUR", [line, line]).total).toBe(0.6);
@@ -238,5 +243,50 @@ describe("отмена чека", () => {
       ok: false,
       reason: "already_cancelled",
     });
+  });
+});
+
+describe("налог в чеке кассы (слайс DR)", () => {
+  const taxed = {
+    offers: [
+      {
+        productId: "p-tea",
+        name: "Чай",
+        unit: "pcs",
+        currency: "EUR",
+        listPrice: 120,
+        cashbackPercent: null,
+        taxPercent: 20,
+      },
+    ],
+    salesToday: 0,
+  };
+  const line = { lines: [{ productId: "p-tea", qty: "1", price: "" }] };
+
+  it("у плательщика налог выделяется из цены и сходится с итогом", () => {
+    const res = validateSale({ ...base, ...line }, { ...taxed, taxRegime: "VAT" as const });
+    expect(res.ok).toBe(true);
+    if (!res.ok) return;
+    expect(res.value.lines[0].taxPercent).toBe(20);
+    expect(res.value.lines[0].taxAmount).toBe(20);
+    expect(res.value.totals.total).toBe(120);
+    expect(res.value.totals.taxTotal).toBe(20);
+    expect(res.value.totals.net).toBe(100);
+  });
+
+  it("у неплательщика налога нет, хотя ставка у предложения осталась", () => {
+    const res = validateSale({ ...base, ...line }, { ...taxed, taxRegime: "NOT_VAT" as const });
+    expect(res.ok).toBe(true);
+    if (!res.ok) return;
+    expect(res.value.lines[0].taxPercent).toBeNull();
+    expect(res.value.totals.taxTotal).toBe(0);
+    expect(res.value.totals.net).toBe(120);
+  });
+
+  it("без названного режима налог не считается: мы не знаем", () => {
+    const res = validateSale({ ...base, ...line }, taxed);
+    expect(res.ok).toBe(true);
+    if (!res.ok) return;
+    expect(res.value.totals.taxTotal).toBe(0);
   });
 });

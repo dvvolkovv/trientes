@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { effectiveCashback } from "@/lib/loyalty/rates";
 import { readCompanyRates } from "@/lib/loyalty/read";
 import { isService, type OfferedProduct } from "@/lib/sales/rules";
+import { taxSummary, type TaxRegime } from "@/lib/tax/vat";
 
 /**
  * Что касса умеет продать: товар с живым предложением этого предприятия. Ставка
@@ -45,6 +46,7 @@ export async function readTillProducts(
         currency: true,
         unit: true,
         cashbackPercent: true,
+        taxPercent: true,
         id: true,
         passVisits: true,
         passValidDays: true,
@@ -79,6 +81,7 @@ export async function readTillProducts(
       currency: o.currency,
       listPrice: Number(o.price),
       cashbackPercent: rate?.percent ?? null,
+      taxPercent: o.taxPercent === null ? null : Number(o.taxPercent),
       stock: isService(o.unit) ? null : (stock.get(o.productId) ?? 0),
       kind: o.product.kind,
       offerId: o.id,
@@ -119,6 +122,9 @@ export type ReceiptLine = {
   price: number;
   cashbackPercent: number | null;
   cashbackAmount: number;
+  /** Снимок налога строки (слайс DR); `null` — ставки не было или продавец не плательщик. */
+  taxPercent: number | null;
+  taxAmount: number;
   productSlug: string | null;
 };
 
@@ -131,6 +137,13 @@ export type Receipt = {
   total: number;
   discount: number;
   cashbackTotal: number;
+  /** Налог чека (слайс DR): сумма, база, режим продавца на день продажи и его номер. */
+  taxTotal: number;
+  net: number;
+  taxRegime: TaxRegime;
+  taxNumber: string | null;
+  /** Разбивка по ставкам — её требует документ с НДС в ЕС; считается из строк. */
+  taxByRate: { percent: number; gross: number; net: number; tax: number }[];
   payment: "CASH" | "CARD" | "TRANSFER" | "CRYPTO" | "OTHER";
   payCoin: string | null;
   payRate: number | null;
@@ -164,6 +177,9 @@ const RECEIPT_SELECT = {
   listTotal: true,
   total: true,
   cashbackTotal: true,
+  taxTotal: true,
+  taxRegime: true,
+  taxNumber: true,
   payment: true,
   payCoin: true,
   payRate: true,
@@ -190,6 +206,8 @@ const RECEIPT_SELECT = {
       price: true,
       cashbackPercent: true,
       cashbackAmount: true,
+      taxPercent: true,
+      taxAmount: true,
       product: { select: { slug: true } },
     },
   },
@@ -203,6 +221,9 @@ type Row = {
   listTotal: unknown;
   total: unknown;
   cashbackTotal: unknown;
+  taxTotal: unknown;
+  taxRegime: TaxRegime;
+  taxNumber: string | null;
   payment: "CASH" | "CARD" | "TRANSFER" | "CRYPTO" | "OTHER";
   payCoin: string | null;
   payRate: unknown;
@@ -228,6 +249,8 @@ type Row = {
     price: unknown;
     cashbackPercent: unknown;
     cashbackAmount: unknown;
+    taxPercent: unknown;
+    taxAmount: unknown;
     product: { slug: string } | null;
   }[];
 };
@@ -235,6 +258,7 @@ type Row = {
 function shape(row: Row): Receipt {
   const listTotal = Number(row.listTotal);
   const total = Number(row.total);
+  const taxTotal = Number(row.taxTotal);
   return {
     id: row.id,
     number: row.number,
@@ -245,6 +269,19 @@ function shape(row: Row): Receipt {
     // Скидка выводится, а не хранится: третье число разошлось бы с первыми двумя.
     discount: Math.round((listTotal - total) * 100) / 100,
     cashbackTotal: Number(row.cashbackTotal),
+    taxTotal,
+    net: Math.round((total - taxTotal) * 100) / 100,
+    taxRegime: row.taxRegime,
+    taxNumber: row.taxNumber,
+    // Разбивка собирается из снимков строк, а не считается заново по сегодняшним
+    // ставкам: чек неизменяем (правило CK).
+    taxByRate: taxSummary(
+      row.lines.map((l) => ({
+        sum: Math.round(Number(l.price) * Number(l.qty) * 100) / 100,
+        taxPercent: l.taxPercent === null ? null : Number(l.taxPercent),
+      })),
+      row.taxRegime,
+    ).byRate,
     payment: row.payment,
     payCoin: row.payCoin,
     payRate: row.payRate === null ? null : Number(row.payRate),
@@ -273,6 +310,8 @@ function shape(row: Row): Receipt {
       price: Number(l.price),
       cashbackPercent: l.cashbackPercent === null ? null : Number(l.cashbackPercent),
       cashbackAmount: Number(l.cashbackAmount),
+      taxPercent: l.taxPercent === null ? null : Number(l.taxPercent),
+      taxAmount: Number(l.taxAmount),
       productSlug: l.product?.slug ?? null,
     })),
   };

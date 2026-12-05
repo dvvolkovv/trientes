@@ -323,6 +323,7 @@ export function ProductWizard({
       currency: "EUR",
       unit: unitsForKind(shownKind)[0],
       cashbackPercent: "",
+      taxPercent: "",
       saleRules: "",
       onlineUrl: "",
       passVisits: "",

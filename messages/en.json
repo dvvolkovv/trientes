@@ -2099,6 +2099,25 @@
       "alwaysPublic": "Always public: display name, legal name, country and city, kind of business and industry, and the addresses of your points — they stand on the map.",
       "err": "Could not save. Try again."
     },
+    "tax": {
+      "title": "Tax",
+      "subtitle": "What your receipts say about tax. The regime outranks the rate of a single item: set “not registered” and receipts stop showing tax at once.",
+      "regime": {
+        "UNSPECIFIED": "Not set",
+        "VAT": "Registered for VAT",
+        "NOT_VAT": "Not registered"
+      },
+      "regimeHint": {
+        "UNSPECIFIED": "Receipts stay silent about tax",
+        "VAT": "Receipts split the tax out of the price",
+        "NOT_VAT": "Receipts say that no tax is charged"
+      },
+      "numberOn": "Tax number in receipts",
+      "numberMissing": "No tax number yet — add it in the company details, a VAT receipt has to name the payer.",
+      "ratesHint": "Usual rates in your country: {rates} (checked {date})",
+      "disclaimer": "You choose the regime and the rates; the platform does the arithmetic and gives no tax advice.",
+      "err": "Could not save. Try again."
+    },
     "attention": {
       "title": "Needs your attention",
       "customers": "Customer messages"
@@ -4875,6 +4894,11 @@
     "unit": "Per",
     "cashback": "Cashback, %",
     "cashbackNote": "The cashback rate is your promise to the buyer. Accrual starts once payment through the platform wallet is live.",
+    "tax": "Tax rate, %",
+    "taxNote": "The price above includes this tax; the receipt splits it out. The rate is yours to choose — we give no tax advice.",
+    "taxHint": "Usual rates in your country, checked {date}",
+    "taxNotRegistered": "You are marked as not registered for VAT, so receipts show no tax. Change this on the company card.",
+    "taxRegimeUnset": "Tax regime is not set, so receipts show no tax. Set it on the company card.",
     "onlineUrl": "Link to this item in your web shop",
     "saleRules": "Terms of sale",
     "publish": "Publish the offer",
@@ -4914,7 +4938,8 @@
       "failed": "Could not save.",
       "visits_invalid": "Visits: a whole number, or empty for unlimited.",
       "valid_days_invalid": "Validity: a whole number of days, or empty.",
-      "pass_target_invalid": "Pick a class your company runs."
+      "pass_target_invalid": "Pick a class your company runs.",
+      "tax_invalid": "Enter the tax rate as a number below 100, for example 20 or 13.5."
     },
     "unitsForKind": "Fits this type",
     "unitsAll": "All units",
@@ -5223,6 +5248,7 @@
       "DOCUMENT_UNPUBLISHED": "Document removed from the public page",
       "DOCUMENT_DELETED": "Public document deleted",
       "PUBLIC_FIELDS_SET": "Changed what customers see",
+      "TAX_REGIME_SET": "Changed the tax regime",
       "AD_CREATED": "Banner item created",
       "AD_UPDATED": "Banner item updated",
       "AD_PUBLISHED": "Banner item published",
@@ -6075,6 +6101,7 @@
     "discount": "Discount",
     "total": "Total",
     "cashback": "Cashback",
+    "tax": "Tax included",
     "record": "Record receipt",
     "saving": "Recording…",
     "doneHeading": "Receipt No. {number} recorded",
@@ -6143,6 +6170,12 @@
     "wasPrice": "shelf price {price}",
     "discount": "Discount",
     "total": "Total",
+    "lineTax": "incl. tax {percent} % — {amount}",
+    "taxRate": "Tax {percent} %",
+    "taxTotal": "Tax total",
+    "taxNetAndAmount": "net {net} + tax {amount}",
+    "taxNotRegistered": "The seller is not registered for VAT, so no tax is charged on this receipt.",
+    "taxNumber": "Tax number",
     "payment": "Paid with",
     "paymentKind": {
       "CASH": "Cash",
@@ -6199,9 +6232,15 @@
       "listTotal": "At list prices",
       "discount": "Discounts given",
       "cashback": "Cashback declared",
+      "tax": "Tax",
+      "net": "Revenue before tax",
       "cancelled": "Cancelled receipts"
     },
     "cashbackNote": "Cashback here is what you promised, not money paid out: the platform has no wallet yet.",
+    "byTaxRate": "By tax rate",
+    "taxRate": "Tax {percent} %",
+    "taxNetAndAmount": "net {net} + tax {amount}",
+    "taxNote": "Rates are the ones stated on each receipt at the time of sale.",
     "feesNote": "The platform takes no fee on your sales, so there is no fee column. Payment itself happens outside the platform.",
     "byDay": "By day",
     "byPayment": "By payment method",

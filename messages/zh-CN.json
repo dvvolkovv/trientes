@@ -2099,6 +2099,25 @@
       "alwaysPublic": "始终公开：显示名称、法定名称、国家和城市、业务类型和行业，以及网点地址——它们会显示在地图上。",
       "err": "无法保存。请重试。"
     },
+    "tax": {
+      "title": "税务",
+      "subtitle": "你的收据如何体现税务。税制优先于单个商品的税率：将其设为“未注册”，收据将立即不再显示税款。",
+      "regime": {
+        "UNSPECIFIED": "未设置",
+        "VAT": "已注册增值税",
+        "NOT_VAT": "未注册"
+      },
+      "regimeHint": {
+        "UNSPECIFIED": "收据不显示任何税务信息",
+        "VAT": "收据会将税额从价格中分列显示",
+        "NOT_VAT": "收据会注明不收取税款"
+      },
+      "numberOn": "在收据中显示税号",
+      "numberMissing": "尚无税号 — 请在公司详情中添加，增值税收据必须注明纳税人",
+      "ratesHint": "你所在国家的常见税率：{rates}（已于 {date} 检查）",
+      "disclaimer": "你自行选择税制和税率；平台仅进行计算，不提供税务建议。",
+      "err": "无法保存。请重试。"
+    },
     "attention": {
       "title": "需要您的关注",
       "customers": "客户消息"
@@ -4875,6 +4894,11 @@
     "unit": "每",
     "cashback": "返现，%",
     "cashbackNote": "返现比例是您对买家的承诺。通过平台钱包的支付上线后开始计提。",
+    "tax": "税率，%",
+    "taxNote": "上面的价格已包含此税；收据会单独列出。税率由你自行选择——我们不提供税务建议。",
+    "taxHint": "你所在国家的常见税率，已于 {date} 核对",
+    "taxNotRegistered": "你被标记为未注册增值税，因此收据将不显示税额。可在公司卡片中更改。",
+    "taxRegimeUnset": "未设置税制，因此收据将不显示税额。请在公司卡片中设置。",
     "onlineUrl": "您网店中该商品的链接",
     "saleRules": "销售条款",
     "publish": "发布报价",
@@ -4914,7 +4938,8 @@
       "failed": "无法保存。",
       "visits_invalid": "到访次数：必须为整数，或留空表示不限。",
       "valid_days_invalid": "有效期：必须为整数天数，或留空。",
-      "pass_target_invalid": "请选择贵公司开设的课程。"
+      "pass_target_invalid": "请选择贵公司开设的课程。",
+      "tax_invalid": "请输入小于 100 的税率数字，例如 20 或 13.5。"
     },
     "unitsForKind": "适用于此类型",
     "unitsAll": "所有单位",
@@ -5223,6 +5248,7 @@
       "DOCUMENT_UNPUBLISHED": "文档已从公共页面移除",
       "DOCUMENT_DELETED": "已删除公共文档",
       "PUBLIC_FIELDS_SET": "已更改客户可见内容",
+      "TAX_REGIME_SET": "已更改税制",
       "AD_CREATED": "横幅条目已创建",
       "AD_UPDATED": "横幅条目已更新",
       "AD_PUBLISHED": "横幅条目已发布",
@@ -6075,6 +6101,7 @@
     "discount": "折扣",
     "total": "总计",
     "cashback": "返现",
+    "tax": "已含税",
     "record": "记录收据",
     "saving": "记录中…",
     "doneHeading": "收据编号 {number} 已记录",
@@ -6143,6 +6170,12 @@
     "wasPrice": "标价 {price}",
     "discount": "折扣",
     "total": "合计",
+    "lineTax": "含税 {percent} % — {amount}",
+    "taxRate": "税率 {percent} %",
+    "taxTotal": "税额合计",
+    "taxNetAndAmount": "净额 {net} + 税额 {amount}",
+    "taxNotRegistered": "卖方未注册增值税（VAT），因此本收据不收取税款。",
+    "taxNumber": "税号",
     "payment": "支付方式",
     "paymentKind": {
       "CASH": "现金",
@@ -6199,9 +6232,15 @@
       "listTotal": "按标价",
       "discount": "已给折扣",
       "cashback": "已承诺返现",
+      "tax": "税额",
+      "net": "税前收入",
       "cancelled": "作废收据"
     },
     "cashbackNote": "这里的返现指你承诺的金额，而非已支付的款项：平台尚无钱包功能。",
+    "byTaxRate": "按税率",
+    "taxRate": "税率 {percent} %",
+    "taxNetAndAmount": "净额 {net} + 税额 {amount}",
+    "taxNote": "税率以销售时每张收据上标注的为准。",
     "feesNote": "平台不对你的销售收取费用，因此没有费用列。付款本身在平台外完成。",
     "byDay": "按日",
     "byPayment": "按支付方式",

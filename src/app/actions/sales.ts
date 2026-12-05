@@ -82,9 +82,12 @@ export async function recordSale(companyId: string, locale: string, input: SaleF
 
   const startOfDay = new Date();
   startOfDay.setUTCHours(0, 0, 0, 0);
-  const [offers, salesToday] = await Promise.all([
+  const [offers, salesToday, taxOwner] = await Promise.all([
     readTillProducts(companyId, warehouse?.id ?? null),
     prisma.sale.count({ where: { companyId, createdAt: { gte: startOfDay } } }),
+    // Режим и номер плательщика — снимок дня продажи: завтра продавец снимется с учёта,
+    // а чек останется прежним (слайс DR).
+    prisma.company.findUnique({ where: { id: companyId }, select: { taxRegime: true, taxNumber: true } }),
   ]);
 
   const parsed = validateSale(
@@ -98,7 +101,7 @@ export async function recordSale(companyId: string, locale: string, input: SaleF
       payTxHash: input.payTxHash,
       hasShelf: Boolean(warehouse),
     },
-    { offers, salesToday },
+    { offers, salesToday, taxRegime: taxOwner?.taxRegime ?? "UNSPECIFIED" },
   );
   if (!parsed.ok) return fail(parsed.reason);
   const sale = parsed.value;
@@ -147,6 +150,11 @@ export async function recordSale(companyId: string, locale: string, input: SaleF
           listTotal: new Prisma.Decimal(sale.totals.listTotal),
           total: new Prisma.Decimal(sale.totals.total),
           cashbackTotal: new Prisma.Decimal(sale.totals.cashbackTotal),
+          taxTotal: new Prisma.Decimal(sale.totals.taxTotal),
+          taxRegime: taxOwner?.taxRegime ?? "UNSPECIFIED",
+          // Номер печатается только у плательщика: документ с НДС обязан называть
+          // плательщика, а у неплательщика печатать его незачем.
+          taxNumber: taxOwner?.taxRegime === "VAT" ? (taxOwner.taxNumber ?? null) : null,
           payment: sale.payment,
           payCoin: sale.payCoin,
           payRate: sale.payRate === null ? null : new Prisma.Decimal(sale.payRate),
@@ -168,6 +176,8 @@ export async function recordSale(companyId: string, locale: string, input: SaleF
               price: new Prisma.Decimal(l.price),
               cashbackPercent: l.cashbackPercent === null ? null : new Prisma.Decimal(l.cashbackPercent),
               cashbackAmount: new Prisma.Decimal(l.cashbackAmount),
+              taxPercent: l.taxPercent === null ? null : new Prisma.Decimal(l.taxPercent),
+              taxAmount: new Prisma.Decimal(l.taxAmount),
             })),
           },
         },

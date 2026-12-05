@@ -68,6 +68,8 @@ export async function GET(req: Request) {
       total: s.total,
       discount: Math.round((s.listTotal - s.total) * 100) / 100,
       cashback_declared: s.cashbackTotal,
+      tax_total: s.taxTotal ?? 0,
+      net_total: Math.round((s.total - (s.taxTotal ?? 0)) * 100) / 100,
       payment_method: s.payment,
       pay_coin: s.payCoin,
       pay_rate: s.payRate,
@@ -85,6 +87,8 @@ export async function GET(req: Request) {
         price: l.price,
         cashback_percent: l.cashbackPercent,
         cashback_declared: l.cashbackAmount,
+        tax_percent: l.taxPercent ?? null,
+        tax_amount: l.taxAmount ?? 0,
       })),
     })),
     // Комиссий в ответе нет ни одной: своей комиссии с продажи мы не берём, оплата идёт
@@ -93,6 +97,7 @@ export async function GET(req: Request) {
       fees: "platform takes no fee on sales; payment happens outside the platform",
       cashback: "declared, not credited: the platform has no wallet",
       refunds: "a cancelled receipt is the only kind of refund recorded",
+      tax: "rate and regime are stated by the seller; prices include tax and the tax is split out of them",
     },
   });
 }

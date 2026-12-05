@@ -2099,6 +2099,25 @@
       "alwaysPublic": "Uvijek javno: prikazani naziv, pravni naziv, država i grad, vrsta poslovanja i industrija, te adrese vaših lokacija — one se prikazuju na karti.",
       "err": "Nije moguće spremiti. Pokušajte ponovno."
     },
+    "tax": {
+      "title": "Porez",
+      "subtitle": "Što vaši računi govore o porezu. Režim ima prednost nad stopom pojedine stavke: postavite „nije registrirano” i računi odmah prestaju prikazivati porez.",
+      "regime": {
+        "UNSPECIFIED": "Nije postavljeno",
+        "VAT": "Registriran za PDV",
+        "NOT_VAT": "Nije registrirano"
+      },
+      "regimeHint": {
+        "UNSPECIFIED": "Računi ne spominju porez",
+        "VAT": "Računi prikazuju porez odvojeno od cijene",
+        "NOT_VAT": "Računi navode da se porez ne obračunava"
+      },
+      "numberOn": "Porezni broj na računima",
+      "numberMissing": "Još nema poreznog broja — dodajte ga u podacima o tvrtki, račun s PDV-om mora navesti obveznika.",
+      "ratesHint": "Uobičajene stope u vašoj zemlji: {rates} (provjereno {date})",
+      "disclaimer": "Vi birate režim i stope; platforma radi izračune i ne daje porezne savjete.",
+      "err": "Nije moguće spremiti. Pokušajte ponovno."
+    },
     "attention": {
       "title": "Zahtijeva vašu pozornost",
       "customers": "Poruke kupaca"
@@ -4875,6 +4894,11 @@
     "unit": "Po",
     "cashback": "Povrat novca, %",
     "cashbackNote": "Stopa cashbacka vaša je obveza prema kupcu. Obračun počinje kada je omogućeno plaćanje putem novčanika platforme.",
+    "tax": "Porezna stopa, %",
+    "taxNote": "Gornja cijena uključuje ovaj porez; račun ga iskazuje odvojeno. Stopa je vaš izbor — ne pružamo porezne savjete.",
+    "taxHint": "Uobičajene stope u vašoj zemlji, provjereno {date}",
+    "taxNotRegistered": "Označeni ste kao neregistrirani za PDV, stoga računi ne prikazuju porez. Promijenite to na kartici tvrtke.",
+    "taxRegimeUnset": "Porezni režim nije postavljen, zato računi ne prikazuju porez. Postavite ga na kartici tvrtke.",
     "onlineUrl": "Poveznica na ovaj artikl u vašoj web trgovini",
     "saleRules": "Uvjeti prodaje",
     "publish": "Objaviti ponudu",
@@ -4914,7 +4938,8 @@
       "failed": "Spremanje nije uspjelo.",
       "visits_invalid": "Posjeti: cijeli broj ili prazno za neograničeno.",
       "valid_days_invalid": "Valjanost: cijeli broj dana ili prazno.",
-      "pass_target_invalid": "Odaberite sat koji vaša tvrtka održava."
+      "pass_target_invalid": "Odaberite sat koji vaša tvrtka održava.",
+      "tax_invalid": "Unesite poreznu stopu kao broj manji od 100, na primjer 20 ili 13.5."
     },
     "unitsForKind": "Odgovara ovoj vrsti",
     "unitsAll": "Sve jedinice",
@@ -5223,6 +5248,7 @@
       "DOCUMENT_UNPUBLISHED": "Dokument uklonjen s javne stranice",
       "DOCUMENT_DELETED": "Javni dokument izbrisan",
       "PUBLIC_FIELDS_SET": "Promijenjeno što kupci vide",
+      "TAX_REGIME_SET": "Promijenjen porezni režim",
       "AD_CREATED": "Stvorena stavka bannera",
       "AD_UPDATED": "Ažurirana stavka bannera",
       "AD_PUBLISHED": "Objavljena stavka bannera",
@@ -6075,6 +6101,7 @@
     "discount": "Popust",
     "total": "Ukupno",
     "cashback": "Povrat novca",
+    "tax": "Uključen porez",
     "record": "Evidentirati račun",
     "saving": "Evidentiranje…",
     "doneHeading": "Račun br. {number} evidentiran",
@@ -6143,6 +6170,12 @@
     "wasPrice": "cijena na polici {price}",
     "discount": "Popust",
     "total": "Ukupno",
+    "lineTax": "uklj. porez {percent} % — {amount}",
+    "taxRate": "Porez {percent} %",
+    "taxTotal": "Ukupno poreza",
+    "taxNetAndAmount": "neto {net} + porez {amount}",
+    "taxNotRegistered": "Prodavatelj nije registriran za PDV, stoga se na ovom računu ne zaračunava porez.",
+    "taxNumber": "Porezni broj",
     "payment": "Plaćeno s",
     "paymentKind": {
       "CASH": "Gotovina",
@@ -6199,9 +6232,15 @@
       "listTotal": "Po cjeniku",
       "discount": "Odobreni popusti",
       "cashback": "Prijavljen cashback",
+      "tax": "Porez",
+      "net": "Prihod prije poreza",
       "cancelled": "Stornirani računi"
     },
     "cashbackNote": "Cashback ovdje je ono što ste obećali, a ne isplaćen novac: platforma još nema novčanik.",
+    "byTaxRate": "Prema poreznoj stopi",
+    "taxRate": "Porez {percent} %",
+    "taxNetAndAmount": "neto {net} + porez {amount}",
+    "taxNote": "Stope su one navedene na svakom računu u trenutku prodaje.",
     "feesNote": "Platforma ne uzima naknadu na vašu prodaju, zato nema stupca za naknadu. Samo plaćanje odvija se izvan platforme.",
     "byDay": "Po danu",
     "byPayment": "Po načinu plaćanja",

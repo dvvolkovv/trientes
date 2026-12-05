@@ -8,6 +8,7 @@
  */
 import { CASHBACK_MAX, CASHBACK_MIN, OFFER_CURRENCIES, isServiceUnit, parseAmount } from "@/lib/products/offers-rules";
 import { checkAddress, checkTxHash } from "@/lib/crypto-ledger/address";
+import { lineTax, type TaxRegime } from "@/lib/tax/vat";
 
 export const SALE_PAYMENTS = ["CASH", "CARD", "TRANSFER", "CRYPTO", "OTHER"] as const;
 export type SalePayment = (typeof SALE_PAYMENTS)[number];
@@ -66,6 +67,8 @@ export type OfferedProduct = {
   listPrice: number;
   /** Действующая ставка: товар → категория → предприятие (`effectiveCashback`). */
   cashbackPercent: number | null;
+  /** Ставка налога, включённого в цену (слайс DR). Пусто — налога в строке нет. */
+  taxPercent?: number | null;
 };
 
 export type SaleLineValue = {
@@ -77,6 +80,12 @@ export type SaleLineValue = {
   price: number;
   cashbackPercent: number | null;
   cashbackAmount: number;
+  /**
+   * Снимок налога строки (слайс DR): ставка и выделенная из суммы сумма налога. Режим
+   * предприятия сильнее ставки позиции, поэтому `null` стоит и у неплательщика.
+   */
+  taxPercent: number | null;
+  taxAmount: number;
   /** Товарная строка списывается с полки; услуга — нет. */
   stocked: boolean;
 };
@@ -87,6 +96,9 @@ export type SaleTotals = {
   total: number;
   discount: number;
   cashbackTotal: number;
+  /** Налог, выделенный из суммы чека, и база под ним (слайс DR). */
+  taxTotal: number;
+  net: number;
 };
 
 export type SaleReason =
@@ -148,7 +160,7 @@ function parsePayNumber(raw: string | null): number | null {
  */
 export function validateSale(
   input: SaleInput,
-  ctx: { offers: readonly OfferedProduct[]; salesToday: number },
+  ctx: { offers: readonly OfferedProduct[]; salesToday: number; taxRegime?: TaxRegime },
 ): { ok: true; value: SaleValue } | Bad {
   if (!isSalePayment(input.payment)) return { ok: false, reason: "payment_invalid" };
   if (ctx.salesToday >= DAILY_SALES) return { ok: false, reason: "daily_limit" };
@@ -186,6 +198,8 @@ export function validateSale(
     const sum = round2(price * qty);
     const rate = offer.cashbackPercent;
     const rateOk = rate !== null && rate >= CASHBACK_MIN && rate <= CASHBACK_MAX;
+    // Налог считается строкой: сумма строк обязана сойтись с итогом до копейки.
+    const tax = lineTax(sum, offer.taxPercent ?? null, ctx.taxRegime ?? "UNSPECIFIED");
     lines.push({
       productId: offer.productId,
       name: offer.name,
@@ -195,6 +209,8 @@ export function validateSale(
       price,
       cashbackPercent: rateOk ? rate : null,
       cashbackAmount: rateOk ? round2((sum * rate!) / 100) : 0,
+      taxPercent: tax.percent,
+      taxAmount: tax.tax,
       stocked: !isService(offer.unit),
     });
   }
@@ -258,12 +274,22 @@ export function saleTotals(currency: string, lines: readonly SaleLineValue[]): S
   let listTotal = 0;
   let total = 0;
   let cashbackTotal = 0;
+  let taxTotal = 0;
   for (const l of lines) {
     listTotal = round2(listTotal + round2(l.listPrice * l.qty));
     total = round2(total + round2(l.price * l.qty));
     cashbackTotal = round2(cashbackTotal + l.cashbackAmount);
+    taxTotal = round2(taxTotal + l.taxAmount);
   }
-  return { currency, listTotal, total, discount: round2(listTotal - total), cashbackTotal };
+  return {
+    currency,
+    listTotal,
+    total,
+    discount: round2(listTotal - total),
+    cashbackTotal,
+    taxTotal,
+    net: round2(total - taxTotal),
+  };
 }
 
 /** Что уходит с полки: только товарные строки, по одному движению на строку. */

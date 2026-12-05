@@ -6,6 +6,7 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { editorCompany } from "@/lib/products/editor-company";
 import { logCompanyAction } from "@/lib/company-team/journal";
+import { isTaxRegime } from "@/lib/tax/vat";
 import {
   AD_DOCS_MAX,
 } from "@/lib/ads/rules";
@@ -287,6 +288,37 @@ export async function saveCompanyPublicFields(
     actorUserId: gate.userId,
     action: "PUBLIC_FIELDS_SET",
     subject: company.displayName,
+  });
+  revalidatePath("/", "layout");
+  return { ok: true as const };
+}
+
+/**
+ * Налоговый режим продавца (слайс DR, ТЗ § 17). Правит тот, кто правит карточку
+ * (`card: EDIT`), а не только владелец: это не получатель денег, как ссылка оплаты в CP,
+ * а свойство документа, которое ведёт бухгалтер предприятия.
+ *
+ * Платформа налогового права не исполняет: режим и ставки заявляет продавец, и на экране
+ * это сказано словами. Прежние чеки правка не меняет — у них свой снимок режима.
+ */
+export async function setCompanyTaxRegime(companyId: string, regime: string) {
+  const gate = await gateFor(companyId);
+  if (!gate.ok) return { ok: false as const, reason: gate.userId ? ("not_found" as const) : ("unauth" as const) };
+  if (!isTaxRegime(regime)) return { ok: false as const, reason: "regime_invalid" as const };
+
+  const company = await prisma.company.findFirst({
+    where: { id: companyId, ...NOT_DELETED },
+    select: { id: true, displayName: true },
+  });
+  if (!company) return { ok: false as const, reason: "not_found" as const };
+
+  await prisma.company.update({ where: { id: company.id }, data: { taxRegime: regime } });
+  await logCompanyAction({
+    companyId,
+    actorUserId: gate.userId,
+    action: "TAX_REGIME_SET",
+    subject: company.displayName,
+    meta: { regime },
   });
   revalidatePath("/", "layout");
   return { ok: true as const };

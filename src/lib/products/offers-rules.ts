@@ -9,6 +9,7 @@
 import { CURRENCIES } from "@/lib/currency";
 import { safeHttpUrl } from "@/lib/safe-url";
 import { validateOfferPass } from "@/lib/passes/rules";
+import { parseTaxPercent } from "@/lib/tax/vat";
 
 /**
  * Валюта цены — фиатная часть того же списка, что сайт уже умеет показывать. Второй
@@ -66,6 +67,9 @@ export type OfferInput = {
   currency: string;
   unit: string;
   cashbackPercent: string;
+  /// Ставка налога, включённого в цену (слайс DR). Пусто — ставки нет, и чек о налоге
+  /// молчит: «не указано» и «ноль» это разные вещи.
+  taxPercent?: string;
   onlineUrl: string | null;
   saleRules: string | null;
   /// Условия абонемента (слайс DJ) — у предложения, а не у паспорта: обязательство
@@ -80,6 +84,7 @@ export type OfferValue = {
   currency: string;
   unit: string;
   cashbackPercent: number | null;
+  taxPercent: number | null;
   onlineUrl: string | null;
   saleRules: string | null;
   passVisits: number | null;
@@ -92,6 +97,7 @@ export type OfferReason =
   | "currency_invalid"
   | "unit_invalid"
   | "cashback_invalid"
+  | "tax_invalid"
   | "url_invalid"
   | "visits_invalid"
   | "valid_days_invalid";
@@ -115,6 +121,11 @@ export function validateOffer(input: OfferInput): { ok: true; value: OfferValue 
     cashbackPercent = parsed;
   }
 
+  // Ставку налога разбирает свой модуль: правило одно и на предложение, и на кассу
+  // (вторая копия разошлась бы с первой — болезнь списка локалей из уборки AU).
+  const tax = parseTaxPercent(input.taxPercent ?? "");
+  if (!tax.ok) return { ok: false, reason: "tax_invalid" };
+
   const onlineRaw = (input.onlineUrl ?? "").trim();
   const onlineUrl = onlineRaw ? safeHttpUrl(onlineRaw) : null;
   if (onlineRaw && !onlineUrl) return { ok: false, reason: "url_invalid" };
@@ -136,6 +147,7 @@ export function validateOffer(input: OfferInput): { ok: true; value: OfferValue 
       currency: input.currency,
       unit: input.unit,
       cashbackPercent,
+      taxPercent: tax.value,
       onlineUrl,
       saleRules: rules ? rules.slice(0, MAX_SALE_RULES) : null,
       passVisits: pass.value.visits,

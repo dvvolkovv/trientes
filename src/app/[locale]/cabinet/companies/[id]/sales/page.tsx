@@ -70,10 +70,12 @@ export default async function CompanySalesPage({
             currency: i.currency,
             listPrice: i.listPrice,
             cashbackPercent: i.cashbackPercent,
+            taxPercent: i.taxPercent ?? null,
             service: i.stock === null,
             pass: i.kind === "PASS",
           }))}
           stock={stock}
+          taxRegime={company.taxRegime}
         />
       ) : (
         <p className="rounded-[12px] border border-hairline bg-card p-3 text-[12.5px] leading-snug text-muted">

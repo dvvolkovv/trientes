@@ -45,6 +45,7 @@ describe("validateOffer", () => {
         currency: "EUR",
         unit: "pcs",
         cashbackPercent: 5,
+        taxPercent: null,
         onlineUrl: "https://shop.example.org/item",
         saleRules: null,
         // Условия абонемента (слайс DJ): у обычного товара их нет, и это null, а не ноль.
@@ -165,5 +166,29 @@ describe("слова единиц измерения", () => {
     for (const key of Object.keys(en.products.whereToBuy.units)) {
       expect(OFFER_UNITS as readonly string[], `stale unit ${key}`).toContain(key);
     }
+  });
+});
+
+describe("ставка налога в предложении (слайс DR)", () => {
+  const offer = {
+    price: "100",
+    currency: "EUR",
+    unit: "pcs",
+    cashbackPercent: "",
+    onlineUrl: null,
+    saleRules: null,
+  };
+
+  it("принимается число до сотни, пустое поле значит «ставки нет»", () => {
+    expect(validateOffer({ ...offer, taxPercent: "20" })).toMatchObject({ ok: true });
+    const res = validateOffer({ ...offer, taxPercent: "13,5" });
+    expect(res.ok && res.value.taxPercent).toBe(13.5);
+    const none = validateOffer({ ...offer, taxPercent: "" });
+    expect(none.ok && none.value.taxPercent).toBeNull();
+  });
+
+  it("негодная ставка отвергается своими словами", () => {
+    expect(validateOffer({ ...offer, taxPercent: "2000" })).toEqual({ ok: false, reason: "tax_invalid" });
+    expect(validateOffer({ ...offer, taxPercent: "-5" })).toEqual({ ok: false, reason: "tax_invalid" });
   });
 });

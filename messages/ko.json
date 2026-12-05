@@ -2099,6 +2099,25 @@
       "alwaysPublic": "항상 공개: 표시 이름, 법적 명칭, 국가와 도시, 업종과 산업, 그리고 지점 주소 — 지도에 표시됩니다.",
       "err": "저장할 수 없습니다. 다시 시도하세요."
     },
+    "tax": {
+      "title": "세금",
+      "subtitle": "영수증의 세금 표시에 대해 알려줍니다. 단일 품목의 세율보다 제도가 우선합니다: “not registered”로 설정하면 영수증에 세금이 즉시 표시되지 않습니다.",
+      "regime": {
+        "UNSPECIFIED": "미설정",
+        "VAT": "부가세 등록됨",
+        "NOT_VAT": "미등록"
+      },
+      "regimeHint": {
+        "UNSPECIFIED": "영수증에 세금 관련 표기가 없습니다",
+        "VAT": "영수증에서 세금을 가격에서 분리해 표시합니다",
+        "NOT_VAT": "영수증에 세금이 부과되지 않는다고 표시합니다"
+      },
+      "numberOn": "영수증에 세금 번호 표시",
+      "numberMissing": "아직 세금 번호가 없습니다 — 회사 상세에서 추가하세요. 부가세 영수증에는 납세자 표기가 필요합니다.",
+      "ratesHint": "해당 국가의 일반 세율: {rates} (확인일 {date})",
+      "disclaimer": "제도와 세율은 사용자가 선택하며, 플랫폼은 계산만 수행하고 세무 자문을 제공하지 않습니다.",
+      "err": "저장할 수 없습니다. 다시 시도하세요."
+    },
     "attention": {
       "title": "주의가 필요합니다",
       "customers": "고객 메시지"
@@ -4875,6 +4894,11 @@
     "unit": "단위당",
     "cashback": "캐시백, %",
     "cashbackNote": "캐시백 비율은 구매자에게 한 약속입니다. 플랫폼 지갑을 통한 결제가 활성화되면 적립이 시작됩니다.",
+    "tax": "세율, %",
+    "taxNote": "위 가격에는 이 세금이 포함되어 있으며, 영수증에는 별도로 표시됩니다. 세율은 귀하가 선택합니다 — 우리는 세무 자문을 제공하지 않습니다.",
+    "taxHint": "귀하의 국가의 통상적인 세율, {date} 기준 확인",
+    "taxNotRegistered": "부가가치세 미등록으로 표시되어 있어 영수증에 세금이 표시되지 않습니다. 회사 카드에서 변경하세요.",
+    "taxRegimeUnset": "과세 체계가 설정되지 않아 영수증에 세금이 표시되지 않습니다. 회사 카드에서 설정하세요.",
     "onlineUrl": "내 웹샵의 이 상품 링크",
     "saleRules": "판매 조건",
     "publish": "오퍼 게시",
@@ -4914,7 +4938,8 @@
       "failed": "저장할 수 없습니다.",
       "visits_invalid": "방문 수: 정수, 또는 비워 두면 무제한.",
       "valid_days_invalid": "유효기간: 일 수는 정수, 또는 비워 두면 됨.",
-      "pass_target_invalid": "귀사에서 운영하는 클래스를 선택하세요."
+      "pass_target_invalid": "귀사에서 운영하는 클래스를 선택하세요.",
+      "tax_invalid": "세율을 100 미만의 숫자로 입력하세요(예: 20 또는 13.5)."
     },
     "unitsForKind": "이 유형에 맞음",
     "unitsAll": "모든 단위",
@@ -5223,6 +5248,7 @@
       "DOCUMENT_UNPUBLISHED": "공개 페이지에서 문서가 제거됨",
       "DOCUMENT_DELETED": "공개 문서가 삭제됨",
       "PUBLIC_FIELDS_SET": "고객이 보는 내용 변경",
+      "TAX_REGIME_SET": "과세 체계를 변경함",
       "AD_CREATED": "배너 항목이 생성됨",
       "AD_UPDATED": "배너 항목이 업데이트됨",
       "AD_PUBLISHED": "배너 항목이 게시됨",
@@ -6075,6 +6101,7 @@
     "discount": "할인",
     "total": "합계",
     "cashback": "캐시백",
+    "tax": "세금 포함",
     "record": "영수증 기록",
     "saving": "기록하는 중…",
     "doneHeading": "영수증 번호 {number} 기록됨",
@@ -6143,6 +6170,12 @@
     "wasPrice": "진열가 {price}",
     "discount": "할인",
     "total": "합계",
+    "lineTax": "세금 포함 {percent} % — {amount}",
+    "taxRate": "세금 {percent} %",
+    "taxTotal": "세금 합계",
+    "taxNetAndAmount": "순액 {net} + 세금 {amount}",
+    "taxNotRegistered": "판매자가 부가가치세에 등록되어 있지 않으므로 이 영수증에는 세금이 부과되지 않습니다.",
+    "taxNumber": "세금 번호",
     "payment": "결제 수단",
     "paymentKind": {
       "CASH": "현금",
@@ -6199,9 +6232,15 @@
       "listTotal": "정가 기준",
       "discount": "제공한 할인",
       "cashback": "선언한 캐시백",
+      "tax": "세금",
+      "net": "세전 매출",
       "cancelled": "취소된 영수증"
     },
     "cashbackNote": "여기의 캐시백은 실제 지급금이 아니라 약속한 금액입니다: 플랫폼에는 아직 지갑이 없습니다.",
+    "byTaxRate": "세율별",
+    "taxRate": "세금 {percent} %",
+    "taxNetAndAmount": "순액 {net} + 세금 {amount}",
+    "taxNote": "세율은 판매 시점의 각 영수증에 기재된 값을 따릅니다.",
     "feesNote": "플랫폼은 판매에 수수료를 부과하지 않으므로 수수료 열이 없습니다. 결제는 플랫폼 밖에서 이뤄집니다.",
     "byDay": "일별",
     "byPayment": "결제수단별",
