@@ -4755,7 +4755,8 @@
         "consent": "Tick the consent box above.",
         "ai": "The AI check says this cannot be published — fix the remarks above and check again."
       },
-      "withVariants": "Variants of this model go to the cloud with the same signature: {count}."
+      "withVariants": "Variants of this model go to the cloud with the same signature: {count}.",
+      "signedInBatch": "The consent for this passport was already signed with the upload batch — one signature covers the whole file."
     },
     "wizard": {
       "title": "New item",
@@ -4939,7 +4940,8 @@
         "gtin_taken_draft": "This barcode is held by a passport that is still a draft.",
         "daily_limit": "Daily limit of new passports reached — continue tomorrow."
       }
-    }
+    },
+    "importLink": "Bulk upload"
   },
   "scanner": {
     "open": "Scan",
@@ -5377,7 +5379,9 @@
       "PASS_VISIT_MARKED": "Pass visit counted",
       "PASS_VISIT_REVERTED": "Pass visit reverted",
       "PASS_CANCELLED": "Pass cancelled",
-      "PRODUCT_AI_CHECKED": "Passport checked by AI"
+      "PRODUCT_AI_CHECKED": "Passport checked by AI",
+      "PRODUCTS_IMPORTED": "Catalogue uploaded in bulk",
+      "PRODUCTS_EXPORTED": "Catalogue exported"
     }
   },
   "cabinetTasks": {
@@ -8094,6 +8098,141 @@
         "forbidden": "You have no right to moderate listings.",
         "upstream": "Could not save - try again."
       }
+    }
+  },
+  "cabinetImport": {
+    "title": "Bulk catalogue upload",
+    "subtitle": "Upload your whole range from a spreadsheet: rows are matched to existing passports, new ones are created in one batch with a single signature.",
+    "notListed": "Your company must be listed before it can upload a catalogue.",
+    "empty": "No batch yet. Pick a file above to start.",
+    "template": "Download template",
+    "exportCatalog": "Export my catalogue",
+    "exportHint": "The export uses exactly the columns the upload accepts: export, fix a column, upload again.",
+    "upload": {
+      "heading": "File",
+      "formatHint": "CSV with a header row. Excel and Numbers save CSV themselves; comma, semicolon and tab separators are all read. The file must be UTF-8.",
+      "limits": "Up to {rows} rows and {kb} KB per file.",
+      "noPrices": "You have no right to prices, so a file with price columns will be refused. Upload the range without them.",
+      "stockHint": "Stock is not imported: quantities are written by warehouse movements, and a figure written past them would leave the stock audit without an explanation."
+    },
+    "columns": {
+      "heading": "Columns and allowed values",
+      "hint": "product_slug, sku, gtin, name, kind (GOODS, DIGITAL, SERVICE, CLASS, BOOKING, PASS), brand, manufacturer, category (food, drinks, electronics, clothing, home, beauty, health, auto, industrial, materials, agriculture, services, other), language, description, usage, ingredients, attributes, price, currency, unit, cashback_percent, tax_percent, sale_rules, online_url. Unknown columns are ignored.",
+      "attrHint": "Properties go in one cell as key=value;key=value, with the unit after a bar: weight=250|g. A JSON array is accepted too."
+    },
+    "batch": {
+      "heading": "Batch",
+      "attach": "To attach to existing passports: {count}",
+      "create": "New passports to create: {count}",
+      "pending": "Waiting for your decision: {count}",
+      "errors": "Rows we cannot take: {count}",
+      "applied": "Already applied: {count}",
+      "cancel": "Discard this batch",
+      "status": {
+        "PARSED": "read, waiting for your signature",
+        "APPLIED": "applied",
+        "CANCELLED": "discarded"
+      }
+    },
+    "match": {
+      "SLUG": "Found by passport number",
+      "GTIN": "Found by barcode",
+      "SKU": "Found by your article number",
+      "NAME": "Similar name found — your call",
+      "NEW": "New passport",
+      "ERROR": "Cannot take this row"
+    },
+    "decision": {
+      "PENDING": "No decision yet",
+      "ATTACH": "Will attach your offer",
+      "CREATE": "Will create a new passport",
+      "SKIP": "Will be skipped"
+    },
+    "row": {
+      "line": "Line {line}",
+      "disputed": "A passport with a similar name already exists. Attach your offer to it, or create your own.",
+      "attachTo": "Attach to “{name}”",
+      "create": "Create a new passport",
+      "skip": "Skip"
+    },
+    "outcome": {
+      "attached": "Offer attached",
+      "created": "Passport created as a draft",
+      "created_with_offer": "Passport created as a draft, offer attached",
+      "no_price": "Nothing to write: no price in the row",
+      "sku_taken": "That article number is already on another of your offers",
+      "pricing_forbidden": "Price not written: you have no right to prices",
+      "product_unavailable": "That passport does not take offers",
+      "not_found": "Passport not found",
+      "gtin_taken": "That barcode already belongs to another passport",
+      "gtin_taken_draft": "That barcode is held by someone else's draft",
+      "currency_required": "Price given without a currency",
+      "price_invalid": "Price not understood",
+      "currency_invalid": "Unknown currency",
+      "unit_invalid": "Unknown unit",
+      "cashback_invalid": "Cashback rate out of range",
+      "tax_invalid": "Tax rate out of range",
+      "url_invalid": "Link not understood"
+    },
+    "consent": {
+      "heading": "One warning, one signature",
+      "text": "New passports in this batch go into the shared Trientes cloud: other sellers will be able to attach their own offers to them.",
+      "draftsHint": "Passports created from the file stay drafts — a passport needs at least one photo to go public. Your signature counts for them too: after the first photo publishing takes one tap, with no second consent. Drafts in this batch: {count}",
+      "label": "I have read what goes into the cloud and I sign this batch.",
+      "apply": "Sign and apply the batch",
+      "applying": "Applying…",
+      "blocked": {
+        "notListed": "Your company must be listed first.",
+        "nothing": "Nothing to apply: decide the disputed rows or upload another file.",
+        "consent": "Tick the consent box above."
+      }
+    },
+    "error": {
+      "unauth": "Please sign in again.",
+      "forbidden": "You have no right to edit product passports.",
+      "not_listed": "Your company must be listed first.",
+      "empty": "The file has no rows.",
+      "encoding": "The file is not UTF-8. Save it again as CSV UTF-8.",
+      "no_header": "No header row found: the first line must name the columns.",
+      "no_columns": "None of the columns is familiar. Download the template and use its header.",
+      "too_many_rows": "Too many rows in one file.",
+      "file_too_big": "The file is too large.",
+      "pricing_forbidden": "The file has price columns and you have no right to prices.",
+      "closed": "This batch is already closed.",
+      "already_applied": "That row has already been applied.",
+      "candidate_unknown": "That passport was not among the suggestions for this row.",
+      "decision_invalid": "Unknown decision.",
+      "not_found": "Not found.",
+      "consent_required": "Tick the consent box above.",
+      "row_empty": "The row has neither a key nor a name.",
+      "duplicate_in_file": "The same key appears twice in this file.",
+      "slug_not_found": "No passport with that number.",
+      "product_unavailable": "That passport does not take offers.",
+      "gtin_invalid": "The barcode fails its check digit.",
+      "gtin_taken_draft": "That barcode is held by someone else's draft.",
+      "sku_invalid": "The article number is too long or has control characters.",
+      "attributes_invalid": "The properties cell is not understood. Use key=value;key=value.",
+      "name_required": "No name in the row.",
+      "name_too_long": "The name is too long.",
+      "category_invalid": "Unknown category.",
+      "kind_invalid": "Unknown item kind.",
+      "attr_invalid": "A property value does not match the category template.",
+      "language_invalid": "Unknown description language.",
+      "description_too_long": "The description is too long.",
+      "text_too_long": "A text field is too long.",
+      "too_many_photos": "Too many photos.",
+      "too_many_documents": "Too many documents.",
+      "bad_media_url": "Media links are not accepted in the file.",
+      "bad_document_kind": "Unknown document kind.",
+      "currency_required": "Price given without a currency.",
+      "price_invalid": "Price not understood.",
+      "currency_invalid": "Unknown currency.",
+      "unit_invalid": "Unknown unit.",
+      "cashback_invalid": "Cashback rate out of range.",
+      "tax_invalid": "Tax rate out of range.",
+      "url_invalid": "Link not understood.",
+      "visits_invalid": "Pass visits not understood.",
+      "valid_days_invalid": "Pass validity not understood."
     }
   }
 }

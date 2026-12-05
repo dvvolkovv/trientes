@@ -4755,7 +4755,8 @@
         "consent": "上の同意欄にチェックを入れてください。",
         "ai": "AIチェックにより公開不可と判定されました — 上の指摘を修正して再チェックしてください。"
       },
-      "withVariants": "このモデルのバリアントは、同一の署名でクラウドにアップロードされます: {count}。"
+      "withVariants": "このモデルのバリアントは、同一の署名でクラウドにアップロードされます: {count}。",
+      "signedInBatch": "このパスポートに関する同意は、アップロードバッチで既に署名済みです—1つの署名でファイル全体を網羅します。"
     },
     "wizard": {
       "title": "新規商品",
@@ -4939,7 +4940,8 @@
         "gtin_taken_draft": "このバーコードは、まだ下書き状態のパスポートに紐づいています",
         "daily_limit": "新規パスポートの1日あたりの上限に達しました — 続きは明日行ってください"
       }
-    }
+    },
+    "importLink": "一括アップロード"
   },
   "scanner": {
     "open": "スキャン",
@@ -5377,7 +5379,9 @@
       "PASS_VISIT_MARKED": "パスの訪問をカウントしました",
       "PASS_VISIT_REVERTED": "パスの訪問を取り消しました",
       "PASS_CANCELLED": "パスをキャンセルしました",
-      "PRODUCT_AI_CHECKED": "パスポートはAIにより確認済み"
+      "PRODUCT_AI_CHECKED": "パスポートはAIにより確認済み",
+      "PRODUCTS_IMPORTED": "カタログを一括アップロードしました",
+      "PRODUCTS_EXPORTED": "カタログをエクスポートしました"
     }
   },
   "cabinetTasks": {
@@ -8094,6 +8098,141 @@
         "forbidden": "掲載を管理する権限がありません。",
         "upstream": "保存できませんでした - もう一度お試しください。"
       }
+    }
+  },
+  "cabinetImport": {
+    "title": "カタログの一括アップロード",
+    "subtitle": "スプレッドシートから全商品をアップロードできます。行は既存のパスポートに照合され、新規は単一の署名で一括作成されます。",
+    "notListed": "カタログをアップロードするには、まず御社を掲載する必要があります。",
+    "empty": "まだバッチがありません。上でファイルを選択して開始してください。",
+    "template": "テンプレートをダウンロード",
+    "exportCatalog": "自分のカタログをエクスポート",
+    "exportHint": "エクスポートはアップロードが受け付ける列と完全に同一です。エクスポートし、列を修正して、再度アップロードしてください。",
+    "upload": {
+      "heading": "ファイル",
+      "formatHint": "ヘッダー行付きのCSV。ExcelとNumbersはCSVとして保存できます。カンマ、セミコロン、タブ区切りに対応します。ファイルはUTF-8である必要があります。",
+      "limits": "1ファイルあたり最大{rows}行、{kb} KBまで。",
+      "noPrices": "価格への権限がないため、価格列を含むファイルは拒否されます。価格列なしで品揃えをアップロードしてください。",
+      "stockHint": "在庫はインポートされません。数量は倉庫の入出庫で記録され、それを上書きする数値は在庫監査の根拠を失わせます。"
+    },
+    "columns": {
+      "heading": "列と許可される値",
+      "hint": "product_slug, sku, gtin, name, kind (GOODS, DIGITAL, SERVICE, CLASS, BOOKING, PASS), brand, manufacturer, category (food, drinks, electronics, clothing, home, beauty, health, auto, industrial, materials, agriculture, services, other), language, description, usage, ingredients, attributes, price, currency, unit, cashback_percent, tax_percent, sale_rules, online_url. 不明な列は無視されます。",
+      "attrHint": "属性は1つのセルに key=value;key=value の形式で記入します。単位はバーの後に付けます: weight=250|g。JSON配列も受け付けます。"
+    },
+    "batch": {
+      "heading": "バッチ",
+      "attach": "既存のパスポートに紐付け: {count}",
+      "create": "新規作成するパスポート: {count}",
+      "pending": "あなたの決定待ち: {count}",
+      "errors": "受け付けられない行: {count}",
+      "applied": "すでに適用済み: {count}",
+      "cancel": "このバッチを破棄",
+      "status": {
+        "PARSED": "読み取り済み、あなたの署名待ち",
+        "APPLIED": "適用済み",
+        "CANCELLED": "破棄済み"
+      }
+    },
+    "match": {
+      "SLUG": "パスポート番号で一致",
+      "GTIN": "バーコードで一致",
+      "SKU": "自社の品番で一致",
+      "NAME": "類似名が見つかりました — 判断してください",
+      "NEW": "新規パスポート",
+      "ERROR": "この行は受け付けられません"
+    },
+    "decision": {
+      "PENDING": "まだ決定がありません",
+      "ATTACH": "あなたのオファーを紐付けます",
+      "CREATE": "新しいパスポートを作成します",
+      "SKIP": "スキップします"
+    },
+    "row": {
+      "line": "行 {line}",
+      "disputed": "似た名前のパスポートが既に存在します。あなたのオファーをそれに紐付けるか、自分のものを作成してください。",
+      "attachTo": "「{name}」に紐付け",
+      "create": "新しいパスポートを作成",
+      "skip": "スキップ"
+    },
+    "outcome": {
+      "attached": "オファーを紐付けました",
+      "created": "パスポートを下書きとして作成しました",
+      "created_with_offer": "パスポートを下書きとして作成し、オファーを紐付けました",
+      "no_price": "書き込むものがありません。行に価格がありません",
+      "sku_taken": "その品番はあなたの別のオファーで既に使用されています",
+      "pricing_forbidden": "価格は書き込まれませんでした。価格を設定する権限がありません",
+      "product_unavailable": "そのパスポートはオファーを受け付けていません",
+      "not_found": "パスポートが見つかりません",
+      "gtin_taken": "そのバーコードは既に別のパスポートに属しています",
+      "gtin_taken_draft": "そのバーコードは他者の下書きにより保持されています",
+      "currency_required": "通貨指定のない価格です",
+      "price_invalid": "価格を解釈できません",
+      "currency_invalid": "不明な通貨です",
+      "unit_invalid": "不明な単位です",
+      "cashback_invalid": "キャッシュバック率が範囲外です",
+      "tax_invalid": "税率が範囲外です",
+      "url_invalid": "リンクを解釈できません"
+    },
+    "consent": {
+      "heading": "警告は一度、署名は一度",
+      "text": "このバッチで新規作成されるパスポートは共有のTrientesクラウドに入ります。他の販売者が自分のオファーを紐付けられるようになります。",
+      "draftsHint": "ファイルから作成されたパスポートは下書きのままです — 公開には少なくとも1枚の写真が必要です。あなたの署名はそれらにも有効です。最初の写真の後は、追加の同意なしにワンタップで公開できます。このバッチ内の下書き: {count}",
+      "label": "クラウドに入る内容を確認し、このバッチに署名します。",
+      "apply": "署名してバッチを適用",
+      "applying": "適用中…",
+      "blocked": {
+        "notListed": "まず御社を掲載する必要があります。",
+        "nothing": "適用するものがありません。争議中の行を決めるか、別のファイルをアップロードしてください。",
+        "consent": "上の同意欄にチェックを入れてください。"
+      }
+    },
+    "error": {
+      "unauth": "もう一度サインインしてください。",
+      "forbidden": "製品パスポートを編集する権限がありません。",
+      "not_listed": "まず御社を掲載する必要があります。",
+      "empty": "ファイルに行がありません。",
+      "encoding": "ファイルはUTF-8ではありません。CSV UTF-8として保存し直してください。",
+      "no_header": "ヘッダー行が見つかりません: 1 行目で列名を指定してください.",
+      "no_columns": "どの列も認識できません. テンプレートをダウンロードし、そのヘッダーを使用してください.",
+      "too_many_rows": "1 つのファイルの行数が多すぎます.",
+      "file_too_big": "ファイルが大きすぎます.",
+      "pricing_forbidden": "ファイルに価格の列がありますが、あなたには価格への権限がありません.",
+      "closed": "このバッチはすでにクローズされています.",
+      "already_applied": "その行はすでに適用されています.",
+      "candidate_unknown": "そのパスポートはこの行の提案に含まれていません.",
+      "decision_invalid": "不明な決定.",
+      "not_found": "見つかりません.",
+      "consent_required": "上の同意欄にチェックを入れてください.",
+      "row_empty": "その行にはキーも名前もありません.",
+      "duplicate_in_file": "同じキーがこのファイル内で 2 回出現します.",
+      "slug_not_found": "その番号のパスポートはありません.",
+      "product_unavailable": "そのパスポートは出品を受け付けていません.",
+      "gtin_invalid": "バーコードのチェックディジット検証に失敗しました.",
+      "gtin_taken_draft": "そのバーコードは他者の下書きに確保されています.",
+      "sku_invalid": "品番が長すぎるか制御文字を含みます.",
+      "attributes_invalid": "プロパティのセルを解釈できません. key=value;key=value を使用してください.",
+      "name_required": "行に名前がありません.",
+      "name_too_long": "名前が長すぎます.",
+      "category_invalid": "不明なカテゴリ.",
+      "kind_invalid": "不明なアイテム種別.",
+      "attr_invalid": "プロパティ値がカテゴリのテンプレートに一致しません.",
+      "language_invalid": "不明な説明言語.",
+      "description_too_long": "説明が長すぎます.",
+      "text_too_long": "テキストフィールドが長すぎます.",
+      "too_many_photos": "写真が多すぎます.",
+      "too_many_documents": "書類が多すぎます.",
+      "bad_media_url": "ファイル内のメディアリンクは受け付けられません.",
+      "bad_document_kind": "不明なドキュメント種別.",
+      "currency_required": "通貨なしの価格が指定されています.",
+      "price_invalid": "価格を解釈できません.",
+      "currency_invalid": "不明な通貨.",
+      "unit_invalid": "不明な単位.",
+      "cashback_invalid": "キャッシュバック率が範囲外です.",
+      "tax_invalid": "税率が範囲外です.",
+      "url_invalid": "リンクを解釈できません.",
+      "visits_invalid": "パスの訪問回数を解釈できません.",
+      "valid_days_invalid": "パスの有効期間を解釈できません."
     }
   }
 }

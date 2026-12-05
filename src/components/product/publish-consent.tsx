@@ -21,6 +21,7 @@ export function PublishConsent({
   canSign,
   aiBlocked,
   onAiBlocked,
+  signedInBatch,
 }: {
   companyId: string;
   productId: string;
@@ -31,10 +32,16 @@ export function PublishConsent({
   aiBlocked?: boolean;
   /** Публикация упёрлась в запрет ИИ: показать замечания, а не одну строку отказа. */
   onAiBlocked?: () => void;
+  /**
+   * Согласие уже подписано — пакетом загрузки (слайс DU): версия записана паспорту при
+   * создании. Второй раз одно и то же согласие не спрашиваем, но говорим, что оно есть:
+   * молча отмеченная галочка читалась бы как чужая подпись.
+   */
+  signedInBatch?: boolean;
 }) {
   const t = useTranslations("cabinetProducts");
   const router = useRouter();
-  const [consent, setConsent] = useState(false);
+  const [consent, setConsent] = useState(Boolean(signedInBatch));
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
 
@@ -67,6 +74,7 @@ export function PublishConsent({
         />
         <span>{t("publish.consent")}</span>
       </label>
+      {signedInBatch ? <p className="text-[12px] text-muted">{t("publish.signedInBatch")}</p> : null}
       {/* Возврата в черновик нет, и сказать это надо до нажатия, а не после. */}
       <p className="text-[12px] text-muted">{t("publish.noUndo")}</p>
       <button type="button" onClick={sign} disabled={pending || Boolean(blocked)} className={ADMIN_BUTTON}>

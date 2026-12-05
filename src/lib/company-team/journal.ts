@@ -168,7 +168,12 @@ export type CompanyAction =
   // отправил).
   | "REVIEW_REPLIED"
   | "REVIEW_REPORTED"
-  | "QUESTION_ANSWERED";
+  | "QUESTION_ANSWERED"
+  // Слайс DU: массовая загрузка номенклатуры. Пишется сам пакет (кто и когда залил, с
+  // какими числами) и выгрузка номенклатуры: вынос данных за пределы платформы — другое
+  // действие, чем их чтение (решение CL об экспорте чеков).
+  | "PRODUCTS_IMPORTED"
+  | "PRODUCTS_EXPORTED";
 
 export async function logCompanyAction(input: {
   companyId: string;

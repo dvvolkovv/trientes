@@ -4755,7 +4755,8 @@
         "consent": "Marque a caixa de consentimento acima.",
         "ai": "A verificação por IA indica que isto não pode ser publicado — corrija as observações acima e verifique novamente."
       },
-      "withVariants": "As variantes deste modelo vão para a nuvem com a mesma assinatura: {count}."
+      "withVariants": "As variantes deste modelo vão para a nuvem com a mesma assinatura: {count}.",
+      "signedInBatch": "O consentimento para este passaporte já foi assinado junto com o lote de upload — uma única assinatura cobre o arquivo inteiro."
     },
     "wizard": {
       "title": "Novo item",
@@ -4939,7 +4940,8 @@
         "gtin_taken_draft": "Este código de barras pertence a um passaporte que ainda é rascunho.",
         "daily_limit": "Limite diário de novos passaportes atingido — continue amanhã."
       }
-    }
+    },
+    "importLink": "Upload em massa"
   },
   "scanner": {
     "open": "Escanear",
@@ -5377,7 +5379,9 @@
       "PASS_VISIT_MARKED": "Visita do passe contabilizada",
       "PASS_VISIT_REVERTED": "Visita do passe revertida",
       "PASS_CANCELLED": "Passe cancelado",
-      "PRODUCT_AI_CHECKED": "Passaporte verificado por IA"
+      "PRODUCT_AI_CHECKED": "Passaporte verificado por IA",
+      "PRODUCTS_IMPORTED": "Catálogo enviado em massa",
+      "PRODUCTS_EXPORTED": "Catálogo exportado"
     }
   },
   "cabinetTasks": {
@@ -8094,6 +8098,141 @@
         "forbidden": "Você não tem permissão para moderar anúncios.",
         "upstream": "Não foi possível salvar - tente novamente."
       }
+    }
+  },
+  "cabinetImport": {
+    "title": "Envio em lote do catálogo",
+    "subtitle": "Envie toda a sua linha a partir de uma planilha: as linhas são associadas a passaportes existentes; novos são criados em um único lote com uma única assinatura.",
+    "notListed": "Sua empresa deve estar listada antes de poder enviar um catálogo.",
+    "empty": "Nenhum lote ainda. Escolha um arquivo acima para começar.",
+    "template": "Baixar modelo",
+    "exportCatalog": "Exportar meu catálogo",
+    "exportHint": "A exportação usa exatamente as colunas que o envio aceita: exporte, corrija uma coluna, envie novamente.",
+    "upload": {
+      "heading": "Arquivo",
+      "formatHint": "CSV com uma linha de cabeçalho. Excel e Numbers salvam CSV nativamente; separadores vírgula, ponto e vírgula e tabulação são lidos. O arquivo deve ser UTF-8.",
+      "limits": "Até {rows} linhas e {kb} KB por arquivo.",
+      "noPrices": "Você não tem permissão para preços, então um arquivo com colunas de preço será recusado. Envie a linha sem elas.",
+      "stockHint": "Estoque não é importado: quantidades são registradas por movimentos de armazém e um número escrito por cima deixaria a auditoria de estoque sem explicação."
+    },
+    "columns": {
+      "heading": "Colunas e valores permitidos",
+      "hint": "product_slug, sku, gtin, name, kind (GOODS, DIGITAL, SERVICE, CLASS, BOOKING, PASS), brand, manufacturer, category (food, drinks, electronics, clothing, home, beauty, health, auto, industrial, materials, agriculture, services, other), language, description, usage, ingredients, attributes, price, currency, unit, cashback_percent, tax_percent, sale_rules, online_url. Colunas desconhecidas são ignoradas.",
+      "attrHint": "Propriedades vão em uma única célula como chave=valor;chave=valor, com a unidade após uma barra: weight=250|g. Um array JSON também é aceito."
+    },
+    "batch": {
+      "heading": "Lote",
+      "attach": "Para anexar a passaportes existentes: {count}",
+      "create": "Novos passaportes a criar: {count}",
+      "pending": "Aguardando sua decisão: {count}",
+      "errors": "Linhas que não podemos aceitar: {count}",
+      "applied": "Já aplicado: {count}",
+      "cancel": "Descartar este lote",
+      "status": {
+        "PARSED": "lido, aguardando sua assinatura",
+        "APPLIED": "aplicado",
+        "CANCELLED": "descartado"
+      }
+    },
+    "match": {
+      "SLUG": "Encontrado pelo número do passaporte",
+      "GTIN": "Encontrado pelo código de barras",
+      "SKU": "Encontrado pelo seu SKU",
+      "NAME": "Nome semelhante encontrado — você decide",
+      "NEW": "Novo passaporte",
+      "ERROR": "Não é possível aceitar esta linha"
+    },
+    "decision": {
+      "PENDING": "Ainda sem decisão",
+      "ATTACH": "Vai anexar sua oferta",
+      "CREATE": "Vai criar um novo passaporte",
+      "SKIP": "Será ignorado"
+    },
+    "row": {
+      "line": "Linha {line}",
+      "disputed": "Já existe um passaporte com nome semelhante. Anexe sua oferta a ele ou crie o seu.",
+      "attachTo": "Anexar a “{name}”",
+      "create": "Criar um novo passaporte",
+      "skip": "Ignorar"
+    },
+    "outcome": {
+      "attached": "Oferta anexada",
+      "created": "Passaporte criado como rascunho",
+      "created_with_offer": "Passaporte criado como rascunho, oferta anexada",
+      "no_price": "Nada a escrever: sem preço na linha",
+      "sku_taken": "Esse número de artigo já está em outra de suas ofertas",
+      "pricing_forbidden": "Preço não escrito: você não tem permissão para preços",
+      "product_unavailable": "Esse passaporte não aceita ofertas",
+      "not_found": "Passaporte não encontrado",
+      "gtin_taken": "Esse código de barras já pertence a outro passaporte",
+      "gtin_taken_draft": "Esse código de barras está vinculado ao rascunho de outra pessoa",
+      "currency_required": "Preço informado sem moeda",
+      "price_invalid": "Preço não compreendido",
+      "currency_invalid": "Moeda desconhecida",
+      "unit_invalid": "Unidade desconhecida",
+      "cashback_invalid": "Taxa de cashback fora do intervalo",
+      "tax_invalid": "Alíquota de imposto fora do intervalo",
+      "url_invalid": "Link não compreendido"
+    },
+    "consent": {
+      "heading": "Um aviso, uma assinatura",
+      "text": "Novos passaportes neste lote vão para a nuvem compartilhada da Trientes: outros vendedores poderão anexar suas próprias ofertas a eles.",
+      "draftsHint": "Passaportes criados a partir do arquivo permanecem como rascunhos — um passaporte precisa de pelo menos uma foto para se tornar público. Sua assinatura vale para eles também: após a primeira foto a publicação exige um toque, sem um segundo consentimento. Rascunhos neste lote: {count}",
+      "label": "Li o que vai para a nuvem e assino este lote.",
+      "apply": "Assinar e aplicar o lote",
+      "applying": "Aplicando…",
+      "blocked": {
+        "notListed": "Sua empresa deve ser listada primeiro.",
+        "nothing": "Nada a aplicar: decida as linhas em disputa ou envie outro arquivo.",
+        "consent": "Marque a caixa de consentimento acima."
+      }
+    },
+    "error": {
+      "unauth": "Faça login novamente.",
+      "forbidden": "Você não tem permissão para editar passaportes de produto.",
+      "not_listed": "Sua empresa deve ser listada primeiro.",
+      "empty": "O arquivo não tem linhas.",
+      "encoding": "O arquivo não é UTF-8. Salve-o novamente como CSV UTF-8.",
+      "no_header": "Nenhuma linha de cabeçalho encontrada: a primeira linha deve nomear as colunas.",
+      "no_columns": "Nenhuma das colunas é familiar. Baixe o modelo e use seu cabeçalho.",
+      "too_many_rows": "Muitas linhas em um arquivo.",
+      "file_too_big": "O arquivo é grande demais.",
+      "pricing_forbidden": "O arquivo tem colunas de preço e você não tem permissão para preços.",
+      "closed": "Este lote já está fechado.",
+      "already_applied": "Essa linha já foi aplicada.",
+      "candidate_unknown": "Esse passaporte não estava entre as sugestões para esta linha.",
+      "decision_invalid": "Decisão desconhecida.",
+      "not_found": "Não encontrado.",
+      "consent_required": "Marque a caixa de consentimento acima.",
+      "row_empty": "A linha não tem chave nem nome.",
+      "duplicate_in_file": "A mesma chave aparece duas vezes neste arquivo.",
+      "slug_not_found": "Nenhum passaporte com esse número.",
+      "product_unavailable": "Esse passaporte não recebe ofertas.",
+      "gtin_invalid": "O código de barras não passa no dígito verificador.",
+      "gtin_taken_draft": "Esse código de barras está retido pelo rascunho de outra pessoa.",
+      "sku_invalid": "O número do artigo é muito longo ou tem caracteres de controle.",
+      "attributes_invalid": "A célula de propriedades não é compreendida. Use chave=valor;chave=valor.",
+      "name_required": "Não há nome na linha.",
+      "name_too_long": "O nome é muito longo.",
+      "category_invalid": "Categoria desconhecida.",
+      "kind_invalid": "Tipo de item desconhecido.",
+      "attr_invalid": "Um valor de propriedade não corresponde ao modelo da categoria.",
+      "language_invalid": "Idioma da descrição desconhecido.",
+      "description_too_long": "A descrição é muito longa.",
+      "text_too_long": "Um campo de texto é muito longo.",
+      "too_many_photos": "Muitas fotos.",
+      "too_many_documents": "Muitos documentos.",
+      "bad_media_url": "Links de mídia não são aceitos no arquivo.",
+      "bad_document_kind": "Tipo de documento desconhecido.",
+      "currency_required": "Preço informado sem moeda.",
+      "price_invalid": "Preço não entendido.",
+      "currency_invalid": "Moeda desconhecida.",
+      "unit_invalid": "Unidade desconhecida.",
+      "cashback_invalid": "Taxa de cashback fora do intervalo.",
+      "tax_invalid": "Alíquota de imposto fora do intervalo.",
+      "url_invalid": "Link não entendido.",
+      "visits_invalid": "Visitas do passe não entendidas.",
+      "valid_days_invalid": "Validade do passe não entendida."
     }
   }
 }

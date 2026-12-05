@@ -90,6 +90,9 @@ export default async function PublishPassportPage({
         canSign={canSign}
         fillHref={base}
         draftVariants={draftVariants}
+        // Согласие, подписанное пакетом загрузки (слайс DU): второй раз то же согласие
+        // не спрашиваем, но на экране говорим, что оно есть.
+        signedInBatch={product.publishConsentVersion !== null}
         aiCheck={
           ai
             ? {

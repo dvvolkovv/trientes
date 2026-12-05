@@ -61,6 +61,8 @@ const ACTIONS: CompanyAction[] = [
   "REVIEW_REPLIED", "REVIEW_REPORTED", "QUESTION_ANSWERED",
   // Слайс DQ: ИИ-проверка паспорта.
   "PRODUCT_AI_CHECKED",
+  // Слайс DU: массовая загрузка номенклатуры и обратная выгрузка.
+  "PRODUCTS_IMPORTED", "PRODUCTS_EXPORTED",
 ];
 
 describe("подписи разделов и журнала", () => {

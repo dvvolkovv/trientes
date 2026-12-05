@@ -4755,7 +4755,8 @@
         "consent": "请勾选上面的同意框。",
         "ai": "AI 检查显示此内容不可发布—请修复上方备注后再次检查."
       },
-      "withVariants": "此型号的变体将以相同签名上传到云端：{count}。"
+      "withVariants": "此型号的变体将以相同签名上传到云端：{count}。",
+      "signedInBatch": "该护照的同意已随同上传批次签署——一个签名覆盖整个文件。"
     },
     "wizard": {
       "title": "新商品",
@@ -4939,7 +4940,8 @@
         "gtin_taken_draft": "此条码被一份仍为草稿的护照占用。",
         "daily_limit": "已达到新护照的每日上限 — 请明天继续。"
       }
-    }
+    },
+    "importLink": "批量上传"
   },
   "scanner": {
     "open": "扫描",
@@ -5377,7 +5379,9 @@
       "PASS_VISIT_MARKED": "已记录通行证到访",
       "PASS_VISIT_REVERTED": "已撤销通行证到访",
       "PASS_CANCELLED": "已取消通行证",
-      "PRODUCT_AI_CHECKED": "护照已通过 AI 检查"
+      "PRODUCT_AI_CHECKED": "护照已通过 AI 检查",
+      "PRODUCTS_IMPORTED": "已批量上传目录",
+      "PRODUCTS_EXPORTED": "已导出目录"
     }
   },
   "cabinetTasks": {
@@ -8094,6 +8098,141 @@
         "forbidden": "您无权审核列表。",
         "upstream": "无法保存—请重试。"
       }
+    }
+  },
+  "cabinetImport": {
+    "title": "目录批量上传",
+    "subtitle": "从电子表格上传你的全部商品：各行将匹配到现有护照，新的会以单次签名在同一批次创建。",
+    "notListed": "你的公司必须先被列入名录后才能上传目录。",
+    "empty": "尚无批次。先在上方选择一个文件开始。",
+    "template": "下载模板",
+    "exportCatalog": "导出我的目录",
+    "exportHint": "导出使用与上传完全相同的列：先导出，修正某一列，再重新上传。",
+    "upload": {
+      "heading": "文件",
+      "formatHint": "带表头行的 CSV。Excel 和 Numbers 可直接另存为 CSV；逗号、分号和制表符分隔符都可读取。文件必须为 UTF-8。",
+      "limits": "每个文件最多 {rows} 行且不超过 {kb} KB。",
+      "noPrices": "你没有价格权限，因此包含价格列的文件会被拒绝。请上传不含价格列的商品范围。",
+      "stockHint": "库存不会被导入：数量由仓库出入库记录产生，若直接覆盖为某个数值，将使库存稽核缺乏依据。"
+    },
+    "columns": {
+      "heading": "列及允许值",
+      "hint": "product_slug, sku, gtin, name, kind (GOODS, DIGITAL, SERVICE, CLASS, BOOKING, PASS), brand, manufacturer, category (food, drinks, electronics, clothing, home, beauty, health, auto, industrial, materials, agriculture, services, other), language, description, usage, ingredients, attributes, price, currency, unit, cashback_percent, tax_percent, sale_rules, online_url. 未知列将被忽略.",
+      "attrHint": "属性放在同一个单元格，格式为 key=value;key=value，单位在竖线后：weight=250|g. 也可接受 JSON 数组."
+    },
+    "batch": {
+      "heading": "批次",
+      "attach": "将附加到现有护照：{count}",
+      "create": "将创建的新护照：{count}",
+      "pending": "等待你的决定：{count}",
+      "errors": "无法接收的行：{count}",
+      "applied": "已应用：{count}",
+      "cancel": "丢弃此批次",
+      "status": {
+        "PARSED": "已读取，等待你的签名",
+        "APPLIED": "已应用",
+        "CANCELLED": "已丢弃"
+      }
+    },
+    "match": {
+      "SLUG": "按护照编号找到",
+      "GTIN": "按条码找到",
+      "SKU": "按你的货号找到",
+      "NAME": "发现相似名称 — 由你决定",
+      "NEW": "新护照",
+      "ERROR": "无法接收此行"
+    },
+    "decision": {
+      "PENDING": "尚未决定",
+      "ATTACH": "将附加你的报价",
+      "CREATE": "将创建新护照",
+      "SKIP": "将被跳过"
+    },
+    "row": {
+      "line": "第{line}行",
+      "disputed": "已存在名称相似的护照。将你的报价附加到它，或创建你自己的。",
+      "attachTo": "附加到“{name}”",
+      "create": "创建新护照",
+      "skip": "跳过"
+    },
+    "outcome": {
+      "attached": "已附加报价",
+      "created": "护照已创建为草稿",
+      "created_with_offer": "护照已创建为草稿，并已附加报价",
+      "no_price": "无可写入：该行没有价格",
+      "sku_taken": "该货号已用于你的另一条报价",
+      "pricing_forbidden": "未写入价格：你没有价格权限",
+      "product_unavailable": "该护照不接受报价",
+      "not_found": "未找到护照",
+      "gtin_taken": "该条码已属于另一个护照",
+      "gtin_taken_draft": "该条码被他人的草稿占用",
+      "currency_required": "给出了价格但没有货币",
+      "price_invalid": "无法识别价格",
+      "currency_invalid": "未知货币",
+      "unit_invalid": "未知单位",
+      "cashback_invalid": "返现率超出范围",
+      "tax_invalid": "税率超出范围",
+      "url_invalid": "无法识别的链接"
+    },
+    "consent": {
+      "heading": "一则警告，一次签署",
+      "text": "此批次中的新护照将进入共享的 Trientes 云：其他卖家将能够为其附加自己的报价。",
+      "draftsHint": "由文件创建的护照将保持为草稿——护照至少需要一张照片才能公开。你的签署对它们同样有效：添加第一张照片后，发布只需点一下，无需再次同意。本批次的草稿：{count}",
+      "label": "我已阅读将进入云端的内容，并签署此批次。",
+      "apply": "签署并应用此批次",
+      "applying": "正在应用…",
+      "blocked": {
+        "notListed": "你的公司必须先被列出。",
+        "nothing": "无可应用：请先处理有争议的行，或上传另一份文件。",
+        "consent": "勾选上面的同意复选框。"
+      }
+    },
+    "error": {
+      "unauth": "请重新登录。",
+      "forbidden": "你无权编辑产品护照。",
+      "not_listed": "你的公司必须先被列出。",
+      "empty": "文件没有任何行。",
+      "encoding": "文件不是 UTF-8。请另存为 CSV UTF-8。",
+      "no_header": "未找到表头行：第一行必须给出列名。",
+      "no_columns": "没有任何可识别的列。请下载模板并使用其表头。",
+      "too_many_rows": "单个文件的行数过多。",
+      "file_too_big": "文件过大。",
+      "pricing_forbidden": "文件包含价格列，而你无权查看价格。",
+      "closed": "此批次已关闭。",
+      "already_applied": "该行已被应用。",
+      "candidate_unknown": "该护照不在此行的建议项中。",
+      "decision_invalid": "未知决定。",
+      "not_found": "未找到。",
+      "consent_required": "勾选上面的同意复选框。",
+      "row_empty": "该行既无键也无名称。",
+      "duplicate_in_file": "此文件中存在重复的键。",
+      "slug_not_found": "没有该编号的护照。",
+      "product_unavailable": "该护照不接受报价。",
+      "gtin_invalid": "条码未通过校验位。",
+      "gtin_taken_draft": "该条码正被他人的草稿占用。",
+      "sku_invalid": "货号过长或包含控制字符。",
+      "attributes_invalid": "无法识别属性单元格。请使用 key=value;key=value。",
+      "name_required": "该行没有名称。",
+      "name_too_long": "名称过长。",
+      "category_invalid": "未知类别。",
+      "kind_invalid": "未知项目类型。",
+      "attr_invalid": "属性值与类别模板不匹配。",
+      "language_invalid": "未知描述语言。",
+      "description_too_long": "描述过长。",
+      "text_too_long": "文本字段过长。",
+      "too_many_photos": "照片过多。",
+      "too_many_documents": "文档过多。",
+      "bad_media_url": "文件中不接受媒体链接。",
+      "bad_document_kind": "未知文档类型。",
+      "currency_required": "价格未提供货币。",
+      "price_invalid": "价格无法识别。",
+      "currency_invalid": "未知货币。",
+      "unit_invalid": "未知单位。",
+      "cashback_invalid": "返现率超出范围。",
+      "tax_invalid": "税率超出范围。",
+      "url_invalid": "链接无法识别。",
+      "visits_invalid": "通行次数无法识别。",
+      "valid_days_invalid": "通行有效期无法识别。"
     }
   }
 }

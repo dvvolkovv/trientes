@@ -4755,7 +4755,8 @@
         "consent": "Zaškrtnite políčko so súhlasom vyššie.",
         "ai": "Kontrola AI uvádza, že toto nemožno zverejniť — opravte pripomienky vyššie a skontrolujte znova."
       },
-      "withVariants": "Varianty tohto modelu sa nahrajú do cloudu s rovnakým podpisom: {count}."
+      "withVariants": "Varianty tohto modelu sa nahrajú do cloudu s rovnakým podpisom: {count}.",
+      "signedInBatch": "Súhlas pre tento pas už bol podpísaný spolu s dávkou nahrávania — jeden podpis sa vzťahuje na celý súbor"
     },
     "wizard": {
       "title": "Nová položka",
@@ -4939,7 +4940,8 @@
         "gtin_taken_draft": "Tento čiarový kód je priradený k pasu, ktorý je ešte v koncepte.",
         "daily_limit": "Denný limit nových pasov dosiahnutý — pokračujte zajtra."
       }
-    }
+    },
+    "importLink": "Hromadné nahratie"
   },
   "scanner": {
     "open": "Skenovať",
@@ -5377,7 +5379,9 @@
       "PASS_VISIT_MARKED": "Návšteva s Passom započítaná",
       "PASS_VISIT_REVERTED": "Započítanie návštevy s Passom vrátené",
       "PASS_CANCELLED": "Pass zrušený",
-      "PRODUCT_AI_CHECKED": "Pas skontrolovaný AI"
+      "PRODUCT_AI_CHECKED": "Pas skontrolovaný AI",
+      "PRODUCTS_IMPORTED": "Katalóg bol hromadne nahratý",
+      "PRODUCTS_EXPORTED": "Katalóg bol exportovaný"
     }
   },
   "cabinetTasks": {
@@ -8094,6 +8098,141 @@
         "forbidden": "Nemáte oprávnenie moderovať zaradenia.",
         "upstream": "Nepodarilo sa uložiť - skúste znova."
       }
+    }
+  },
+  "cabinetImport": {
+    "title": "Hromadné nahratie katalógu",
+    "subtitle": "Nahrajte celý sortiment z tabuľky: riadky sa spárujú s existujúcimi pasportmi, nové sa vytvoria v jednej dávke s jedným podpisom.",
+    "notListed": "Vaša spoločnosť musí byť zaradená, aby mohla nahrať katalóg.",
+    "empty": "Zatiaľ žiadna dávka. Na začiatok vyberte súbor vyššie.",
+    "template": "Stiahnuť šablónu",
+    "exportCatalog": "Exportovať môj katalóg",
+    "exportHint": "Export používa presne tie stĺpce, ktoré prijíma nahrávanie: exportujte, opravte stĺpec, nahrajte znova",
+    "upload": {
+      "heading": "Súbor",
+      "formatHint": "CSV s hlavičkovým riadkom. Excel a Numbers vedia uložiť CSV; oddeľovače čiarka, bodkočiarka aj tabulátor sa načítajú. Súbor musí byť UTF-8",
+      "limits": "Až {rows} riadkov a {kb} KB na súbor",
+      "noPrices": "Nemáte právo na ceny, preto bude súbor so stĺpcami cien odmietnutý. Nahrajte rozsah bez nich",
+      "stockHint": "Sklad nie je importovaný: množstvá sa zapisujú skladovými pohybmi a číslo zapísané mimo nich by zanechalo audit zásob bez vysvetlenia"
+    },
+    "columns": {
+      "heading": "Stĺpce a povolené hodnoty",
+      "hint": "product_slug, sku, gtin, name, kind (GOODS, DIGITAL, SERVICE, CLASS, BOOKING, PASS), brand, manufacturer, category (food, drinks, electronics, clothing, home, beauty, health, auto, industrial, materials, agriculture, services, other), language, description, usage, ingredients, attributes, price, currency, unit, cashback_percent, tax_percent, sale_rules, online_url. Neznáme stĺpce sa ignorujú",
+      "attrHint": "Vlastnosti patria do jednej bunky ako key=value;key=value, s jednotkou za zvislou čiarou: weight=250|g. Akceptuje sa aj JSON pole"
+    },
+    "batch": {
+      "heading": "Dávka",
+      "attach": "Pripojiť k existujúcim pasom: {count}",
+      "create": "Nové pasy na vytvorenie: {count}",
+      "pending": "Čaká na vaše rozhodnutie: {count}",
+      "errors": "Riadky, ktoré nemôžeme prijať: {count}",
+      "applied": "Už aplikované: {count}",
+      "cancel": "Zahodiť túto dávku",
+      "status": {
+        "PARSED": "prečítané, čaká na váš podpis",
+        "APPLIED": "aplikované",
+        "CANCELLED": "zahodené"
+      }
+    },
+    "match": {
+      "SLUG": "Nájdené podľa čísla pasu",
+      "GTIN": "Nájdené podľa čiarového kódu",
+      "SKU": "Nájdené podľa vášho čísla artiklu",
+      "NAME": "Nájdený podobný názov — je to na vás",
+      "NEW": "Nový pas",
+      "ERROR": "Tento riadok nemôžeme prijať"
+    },
+    "decision": {
+      "PENDING": "Zatiaľ bez rozhodnutia",
+      "ATTACH": "Pripojí vašu ponuku",
+      "CREATE": "Vytvorí nový pas",
+      "SKIP": "Bude preskočené"
+    },
+    "row": {
+      "line": "Riadok {line}",
+      "disputed": "Pas s podobným názvom už existuje. Pripojte k nemu svoju ponuku alebo vytvorte vlastný",
+      "attachTo": "Pripojiť k „{name}”",
+      "create": "Vytvoriť nový pas",
+      "skip": "Preskočiť"
+    },
+    "outcome": {
+      "attached": "Ponuka pripojená",
+      "created": "Pas vytvorený ako koncept",
+      "created_with_offer": "Pas vytvorený ako koncept, ponuka pripojená",
+      "no_price": "Niet čo zapísať: v riadku nie je cena",
+      "sku_taken": "Toto číslo artiklu už je na inej z vašich ponúk",
+      "pricing_forbidden": "Cena nezapísaná: nemáte oprávnenie na ceny",
+      "product_unavailable": "Tento pas neprijíma ponuky",
+      "not_found": "Pas nebol nájdený",
+      "gtin_taken": "Tento čiarový kód už patrí inému pasu",
+      "gtin_taken_draft": "Tento čiarový kód patrí konceptu niekoho iného",
+      "currency_required": "Cena uvedená bez meny",
+      "price_invalid": "Cena nerozpoznaná",
+      "currency_invalid": "Neznáma mena",
+      "unit_invalid": "Neznáma jednotka",
+      "cashback_invalid": "Sadzba cashbacku mimo rozsah",
+      "tax_invalid": "Daňová sadzba mimo rozsah",
+      "url_invalid": "Odkaz nerozpoznaný"
+    },
+    "consent": {
+      "heading": "Jedno upozornenie, jeden podpis",
+      "text": "Nové pasy v tejto dávke pôjdu do zdieľaného cloudu Trientes: iní predajcovia k nim budú môcť pripojiť svoje ponuky.",
+      "draftsHint": "Pasy vytvorené zo súboru zostanú koncepty — pas potrebuje aspoň jednu fotografiu, aby bol verejný. Váš podpis platí aj pre ne: po prvej fotografii sa zverejnenie vykoná jedným klepnutím, bez druhého súhlasu. Koncepty v tejto dávke: {count}",
+      "label": "Prečítal(a) som si, čo ide do cloudu, a túto dávku podpisujem.",
+      "apply": "Podpísať a aplikovať dávku",
+      "applying": "Aplikuje sa…",
+      "blocked": {
+        "notListed": "Vaša spoločnosť musí byť najprv zaradená.",
+        "nothing": "Nič na aplikovanie: rozhodnite sporné riadky alebo nahrajte iný súbor.",
+        "consent": "Zaškrtnite políčko so súhlasom vyššie."
+      }
+    },
+    "error": {
+      "unauth": "Prosím, prihláste sa znova.",
+      "forbidden": "Nemáte oprávnenie upravovať pasy produktov.",
+      "not_listed": "Vaša spoločnosť musí byť najprv zaradená.",
+      "empty": "Súbor neobsahuje žiadne riadky.",
+      "encoding": "Súbor nie je v UTF-8. Uložte ho znova ako CSV UTF-8.",
+      "no_header": "Nenašla sa hlavička: prvý riadok musí obsahovať názvy stĺpcov.",
+      "no_columns": "Žiadny zo stĺpcov nie je známy. Stiahnite si šablónu a použite jej hlavičku.",
+      "too_many_rows": "Príliš veľa riadkov v jednom súbore.",
+      "file_too_big": "Súbor je príliš veľký.",
+      "pricing_forbidden": "Súbor obsahuje cenové stĺpce a nemáte oprávnenie na ceny.",
+      "closed": "Táto dávka je už uzavretá.",
+      "already_applied": "Tento riadok už bol aplikovaný.",
+      "candidate_unknown": "Tento pas nebol medzi návrhmi pre tento riadok.",
+      "decision_invalid": "Neznáme rozhodnutie.",
+      "not_found": "Nenašlo sa.",
+      "consent_required": "Zaškrtnite políčko so súhlasom vyššie.",
+      "row_empty": "Riadok nemá ani kľúč, ani názov.",
+      "duplicate_in_file": "Rovnaký kľúč sa v tomto súbore vyskytuje dvakrát.",
+      "slug_not_found": "Žiadny pas s týmto číslom.",
+      "product_unavailable": "Tento pas neprijíma ponuky.",
+      "gtin_invalid": "Čiarový kód neprešiel kontrolou kontrolnej číslice.",
+      "gtin_taken_draft": "Tento čiarový kód je obsadený konceptom niekoho iného.",
+      "sku_invalid": "Číslo položky je príliš dlhé alebo obsahuje riadiace znaky.",
+      "attributes_invalid": "Bunka vlastností nie je zrozumiteľná. Použite key=value;key=value.",
+      "name_required": "V riadku chýba názov.",
+      "name_too_long": "Názov je príliš dlhý.",
+      "category_invalid": "Neznáma kategória.",
+      "kind_invalid": "Neznámy typ položky.",
+      "attr_invalid": "Hodnota vlastnosti nezodpovedá šablóne kategórie.",
+      "language_invalid": "Neznámy jazyk popisu.",
+      "description_too_long": "Popis je príliš dlhý.",
+      "text_too_long": "Textové pole je príliš dlhé.",
+      "too_many_photos": "Príliš veľa fotografií.",
+      "too_many_documents": "Príliš veľa dokumentov.",
+      "bad_media_url": "Odkazy na médiá sa v súbore neprijímajú.",
+      "bad_document_kind": "Neznámy typ dokumentu.",
+      "currency_required": "Cena uvedená bez meny.",
+      "price_invalid": "Cena nie je zrozumiteľná.",
+      "currency_invalid": "Neznáma mena.",
+      "unit_invalid": "Neznáma jednotka.",
+      "cashback_invalid": "Sadzba cashbacku je mimo rozsahu.",
+      "tax_invalid": "Sadzba dane je mimo rozsahu.",
+      "url_invalid": "Odkaz nie je zrozumiteľný.",
+      "visits_invalid": "Návštevy preukazu nie sú zrozumiteľné.",
+      "valid_days_invalid": "Platnosť preukazu nie je zrozumiteľná."
     }
   }
 }

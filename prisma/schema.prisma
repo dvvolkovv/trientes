@@ -183,6 +183,8 @@ model User {
   productClaimsDecided    ProductClaim[]           @relation("ProductClaimDecider")
   productRevisions        ProductRevision[]        @relation("ProductRevisionAuthor")
   productRevisionsDecided ProductRevision[]        @relation("ProductRevisionDecider")
+  productImports          ProductImport[]          @relation("ProductImportAuthor")
+  productImportsSigned    ProductImport[]          @relation("ProductImportSigner")
   companyRevisions        CompanyRevision[]        @relation("CompanyRevisionAuthor")
   companyRevisionsDecided CompanyRevision[]        @relation("CompanyRevisionDecider")
   companyDocuments        CompanyDocument[]        @relation("CompanyDocumentUploader")
@@ -1159,6 +1161,7 @@ model Company {
   warehouses       Warehouse[]
   stockMovements   StockMovement[]
   productOffers    ProductOffer[]
+  productImports   ProductImport[]
 
   /// Ставка кэшбэка «на всё» — слово продавца, а не наша выплата: начисление появится
   /// вместе с эквайрингом. Пусто значит «ставки нет», а не «ноль процентов».
@@ -2747,6 +2750,7 @@ model Product {
   reviews      ProductReview[]
   questions    ProductQuestion[]
   aiCheck      ProductAiCheck?
+  importRows   ProductImportRow[] @relation("ImportRowProduct")
 
   @@index([category, createdAt])
   @@index([ownerCompanyId])
@@ -3051,6 +3055,12 @@ model ProductOffer {
   productId String
   product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
 
+  /// Артикул **этого продавца** (слайс DU, ТЗ WPP 12.2): у одной бутылки воды у двух
+  /// продавцов два разных артикула, и колонка в паспорте мира означала бы, что второй
+  /// переписывает номенклатуру первого. Он же ключ повторной загрузки того же файла:
+  /// без него второй импорт завёл бы дубли.
+  sku      String?
+
   price    Decimal @db.Decimal(18, 2)
   /// Фиатная часть того же списка валют, что показывает сайт. В валюту сайта цена не
   /// пересчитывается: пересчёт обещал бы платёж, которого не будет (прецедент — слайс AV).
@@ -3095,8 +3105,98 @@ model ProductOffer {
   updatedAt DateTime @updatedAt
 
   @@unique([companyId, productId])
+  @@unique([companyId, sku])
   @@index([productId, status])
   @@index([companyId, status])
+}
+
+/// Пакет загрузки номенклатуры (ТЗ WPP 12.2), слайс DU. Строка не удаляется: по ней
+/// должно читаться, что и когда предприятие залило. Новый файл гасит **непримененный**
+/// пакет — двух открытых не бывает, иначе человек применяет не тот, который читал.
+model ProductImport {
+  id          String  @id @default(cuid())
+  companyId   String
+  company     Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  createdById String?
+  createdBy   User?   @relation("ProductImportAuthor", fields: [createdById], references: [id], onDelete: SetNull)
+
+  fileName String
+  rowCount Int
+
+  status ProductImportStatus @default(PARSED)
+
+  /// Одна подпись на пакет (ТЗ 12.2). Версия та же, что у публикации одного паспорта
+  /// (`PUBLISH_CONSENT_VERSION`): согласие одно, и второй его редакции не бывает.
+  consentVersion String?
+  signedById     String?
+  signedBy       User?     @relation("ProductImportSigner", fields: [signedById], references: [id], onDelete: SetNull)
+  signedAt       DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  rows ProductImportRow[]
+
+  @@index([companyId, createdAt])
+}
+
+/// Строка файла: как пришла, с чем сопоставилась, что решил человек и что получилось.
+model ProductImportRow {
+  id       String        @id @default(cuid())
+  importId String
+  import   ProductImport @relation(fields: [importId], references: [id], onDelete: Cascade)
+
+  lineNo Int
+  /// Строка как пришла (столбец → значение): по ней человек узнаёт свою позицию, даже
+  /// когда разбор отказал.
+  raw    Json
+
+  match ImportRowMatch
+  /// Найденный паспорт — по номеру, штрихкоду или своему артикулу. Связь рвётся, а не
+  /// каскадит: пакет переживает снос паспорта, как история правок.
+  productId String?
+  product   Product? @relation("ImportRowProduct", fields: [productId], references: [id], onDelete: SetNull)
+  /// Похожие по имени: [{ id, slug, name, score }] — спорную строку решает человек.
+  candidates Json?
+  /// Код отказа разбора: `gtin_invalid`, `category_invalid`, `sku_duplicate`…
+  error      String?
+
+  decision ImportRowDecision @default(PENDING)
+
+  appliedAt       DateTime?
+  /// Что получилось: `created` / `attached` / `skipped` / код отказа. Исход строки виден
+  /// человеку: пакет без исходов неотлаживаем.
+  outcome         String?
+  resultProductId String?
+
+  @@unique([importId, lineNo])
+  @@index([importId, match])
+}
+
+/// `PARSED` — разобран и ждёт решений и подписи; `APPLIED` — применён целиком;
+/// `CANCELLED` — отменён человеком или вытеснен новым файлом.
+enum ProductImportStatus {
+  PARSED
+  APPLIED
+  CANCELLED
+}
+
+/// Чем строка сопоставилась. `NAME` — спорная: имя ключом не является (правило CJ), и
+/// такую строку решает человек. `ERROR` — разбор отказал, причина в `error`.
+enum ImportRowMatch {
+  SLUG
+  GTIN
+  SKU
+  NAME
+  NEW
+  ERROR
+}
+
+enum ImportRowDecision {
+  PENDING
+  ATTACH
+  CREATE
+  SKIP
 }
 
 /// Подписка человека на магазин (ТЗ 4.2 «избранное»). Строка создаётся нажатием

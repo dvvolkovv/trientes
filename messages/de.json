@@ -4755,7 +4755,8 @@
         "consent": "Setzen Sie oben das Häkchen für die Einwilligung.",
         "ai": "Die KI-Prüfung sagt, dass dies nicht veröffentlicht werden kann — beheben Sie die Anmerkungen oben und prüfen Sie erneut."
       },
-      "withVariants": "Varianten dieses Modells gehen mit derselben Signatur in die Cloud: {count}."
+      "withVariants": "Varianten dieses Modells gehen mit derselben Signatur in die Cloud: {count}.",
+      "signedInBatch": "Die Einwilligung für diesen Pass wurde bereits mit dem Upload-Batch unterzeichnet — eine Unterschrift deckt die gesamte Datei ab."
     },
     "wizard": {
       "title": "Neuer Artikel",
@@ -4939,7 +4940,8 @@
         "gtin_taken_draft": "Dieser Barcode ist bereits einem Pass zugeordnet, der noch ein Entwurf ist.",
         "daily_limit": "Tageslimit neuer Pässe erreicht — fahren Sie morgen fort."
       }
-    }
+    },
+    "importLink": "Massen-Upload"
   },
   "scanner": {
     "open": "Scannen",
@@ -5377,7 +5379,9 @@
       "PASS_VISIT_MARKED": "Pass-Besuch gezählt",
       "PASS_VISIT_REVERTED": "Pass-Besuch rückgängig gemacht",
       "PASS_CANCELLED": "Pass storniert",
-      "PRODUCT_AI_CHECKED": "Reisepass von KI geprüft"
+      "PRODUCT_AI_CHECKED": "Reisepass von KI geprüft",
+      "PRODUCTS_IMPORTED": "Katalog stapelweise hochgeladen",
+      "PRODUCTS_EXPORTED": "Katalog exportiert"
     }
   },
   "cabinetTasks": {
@@ -8094,6 +8098,141 @@
         "forbidden": "Keine Berechtigung, Einträge zu moderieren.",
         "upstream": "Konnte nicht gespeichert werden - bitte erneut versuchen."
       }
+    }
+  },
+  "cabinetImport": {
+    "title": "Stapel-Upload des Katalogs",
+    "subtitle": "Laden Sie Ihr gesamtes Sortiment aus einer Tabelle hoch: Zeilen werden vorhandenen Pässen zugeordnet, neue werden in einem einzigen Stapel mit einer einzigen Signatur erstellt.",
+    "notListed": "Ihr Unternehmen muss gelistet sein, bevor es einen Katalog hochladen kann.",
+    "empty": "Noch kein Stapel. Wählen Sie oben eine Datei aus, um zu starten.",
+    "template": "Vorlage herunterladen",
+    "exportCatalog": "Meinen Katalog exportieren",
+    "exportHint": "Der Export nutzt genau die Spalten, die der Upload akzeptiert: exportieren, eine Spalte korrigieren, erneut hochladen.",
+    "upload": {
+      "heading": "Datei",
+      "formatHint": "CSV mit Kopfzeile. Excel und Numbers speichern selbst als CSV; Komma-, Semikolon- und Tabulator-Trennzeichen werden alle gelesen. Die Datei muss UTF-8 sein.",
+      "limits": "Bis zu {rows} Zeilen und {kb} KB pro Datei.",
+      "noPrices": "Sie haben kein Preisrecht, daher wird eine Datei mit Preisspalten abgelehnt. Laden Sie die Daten ohne sie hoch.",
+      "stockHint": "Bestand wird nicht importiert: Mengen werden durch Lagerbewegungen geschrieben, und eine Zahl, die daran vorbeigeschrieben würde, ließe die Bestandsprüfung ohne Erklärung zurück."
+    },
+    "columns": {
+      "heading": "Spalten und zulässige Werte",
+      "hint": "product_slug, sku, gtin, name, kind (GOODS, DIGITAL, SERVICE, CLASS, BOOKING, PASS), brand, manufacturer, category (food, drinks, electronics, clothing, home, beauty, health, auto, industrial, materials, agriculture, services, other), language, description, usage, ingredients, attributes, price, currency, unit, cashback_percent, tax_percent, sale_rules, online_url. Unbekannte Spalten werden ignoriert.",
+      "attrHint": "Eigenschaften stehen in einer Zelle als key=value;key=value, mit der Einheit nach einem Strich: weight=250|g. Ein JSON-Array wird ebenfalls akzeptiert."
+    },
+    "batch": {
+      "heading": "Stapel",
+      "attach": "Zum Anfügen an bestehende Pässe: {count}",
+      "create": "Neue Pässe zu erstellen: {count}",
+      "pending": "Wartet auf Ihre Entscheidung: {count}",
+      "errors": "Zeilen, die wir nicht übernehmen können: {count}",
+      "applied": "Bereits angewendet: {count}",
+      "cancel": "Diesen Stapel verwerfen",
+      "status": {
+        "PARSED": "eingelesen, wartet auf Ihre Signatur",
+        "APPLIED": "angewendet",
+        "CANCELLED": "verworfen"
+      }
+    },
+    "match": {
+      "SLUG": "Nach Passnummer gefunden",
+      "GTIN": "Nach Barcode gefunden",
+      "SKU": "Nach Ihrer Artikelnummer gefunden",
+      "NAME": "Ähnlicher Name gefunden — Ihre Entscheidung",
+      "NEW": "Neuer Pass",
+      "ERROR": "Diese Zeile können wir nicht übernehmen"
+    },
+    "decision": {
+      "PENDING": "Noch keine Entscheidung",
+      "ATTACH": "Ihr Angebot wird angehängt",
+      "CREATE": "Ein neuer Pass wird erstellt",
+      "SKIP": "Wird übersprungen"
+    },
+    "row": {
+      "line": "Zeile {line}",
+      "disputed": "Ein Pass mit ähnlichem Namen existiert bereits. Hängen Sie Ihr Angebot daran an, oder erstellen Sie einen eigenen.",
+      "attachTo": "An „{name}“ anhängen",
+      "create": "Neuen Pass erstellen",
+      "skip": "Überspringen"
+    },
+    "outcome": {
+      "attached": "Angebot angehängt",
+      "created": "Pass als Entwurf erstellt",
+      "created_with_offer": "Pass als Entwurf erstellt, Angebot angehängt",
+      "no_price": "Nichts zu schreiben: kein Preis in der Zeile",
+      "sku_taken": "Diese Artikelnummer ist bereits bei einem anderen Ihrer Angebote",
+      "pricing_forbidden": "Preis nicht geschrieben: Sie haben kein Preisrecht",
+      "product_unavailable": "Dieser Produktpass nimmt keine Angebote an",
+      "not_found": "Produktpass nicht gefunden",
+      "gtin_taken": "Dieser Barcode gehört bereits zu einem anderen Produktpass",
+      "gtin_taken_draft": "Dieser Barcode ist vom Entwurf eines anderen belegt",
+      "currency_required": "Preis ohne Währung angegeben",
+      "price_invalid": "Preis nicht erkannt",
+      "currency_invalid": "Unbekannte Währung",
+      "unit_invalid": "Unbekannte Einheit",
+      "cashback_invalid": "Cashback-Satz außerhalb des zulässigen Bereichs",
+      "tax_invalid": "Steuersatz außerhalb des zulässigen Bereichs",
+      "url_invalid": "Link nicht erkannt"
+    },
+    "consent": {
+      "heading": "Eine Warnung, eine Unterschrift",
+      "text": "Neue Produktpässe in diesem Stapel gehen in die gemeinsame Trientes-Cloud: Andere Verkäufer können ihre eigenen Angebote daran anhängen.",
+      "draftsHint": "Aus der Datei erstellte Produktpässe bleiben Entwürfe — ein Produktpass benötigt mindestens ein Foto, um veröffentlicht zu werden. Ihre Unterschrift gilt auch für sie: Nach dem ersten Foto erfolgt die Veröffentlichung mit einem Tippen, ohne zweite Zustimmung. Entwürfe in diesem Stapel: {count}",
+      "label": "Ich habe gelesen, was in die Cloud gelangt, und ich unterzeichne diesen Stapel.",
+      "apply": "Stapel unterzeichnen und anwenden",
+      "applying": "Wird angewendet…",
+      "blocked": {
+        "notListed": "Ihr Unternehmen muss zuerst gelistet sein.",
+        "nothing": "Nichts anzuwenden: Entscheiden Sie die strittigen Zeilen oder laden Sie eine andere Datei hoch.",
+        "consent": "Kreuzen Sie das Zustimmungsfeld oben an."
+      }
+    },
+    "error": {
+      "unauth": "Bitte melden Sie sich erneut an.",
+      "forbidden": "Sie haben kein Recht, Produktpässe zu bearbeiten.",
+      "not_listed": "Ihr Unternehmen muss zuerst gelistet sein.",
+      "empty": "Die Datei enthält keine Zeilen.",
+      "encoding": "Die Datei ist nicht UTF-8. Speichern Sie sie erneut als CSV UTF-8.",
+      "no_header": "Keine Kopfzeile gefunden: Die erste Zeile muss die Spalten benennen.",
+      "no_columns": "Keine der Spalten ist bekannt. Laden Sie die Vorlage herunter und verwenden Sie deren Kopfzeile.",
+      "too_many_rows": "Zu viele Zeilen in einer Datei.",
+      "file_too_big": "Die Datei ist zu groß.",
+      "pricing_forbidden": "Die Datei enthält Preisspalten und Sie haben keine Berechtigung für Preise.",
+      "closed": "Dieser Stapel ist bereits geschlossen.",
+      "already_applied": "Diese Zeile wurde bereits angewendet.",
+      "candidate_unknown": "Dieser Produktpass war nicht unter den Vorschlägen für diese Zeile.",
+      "decision_invalid": "Unbekannte Entscheidung.",
+      "not_found": "Nicht gefunden.",
+      "consent_required": "Kreuzen Sie das Zustimmungsfeld oben an.",
+      "row_empty": "Die Zeile hat weder einen Schlüssel noch einen Namen.",
+      "duplicate_in_file": "Der gleiche Schlüssel kommt in dieser Datei doppelt vor.",
+      "slug_not_found": "Kein Produktpass mit dieser Nummer.",
+      "product_unavailable": "Dieser Produktpass nimmt keine Angebote an.",
+      "gtin_invalid": "Die Prüfziffer des Barcodes ist ungültig.",
+      "gtin_taken_draft": "Dieser Barcode ist in einem Entwurf eines anderen belegt.",
+      "sku_invalid": "Die Artikelnummer ist zu lang oder enthält Steuerzeichen.",
+      "attributes_invalid": "Die Eigenschaften-Zelle wird nicht verstanden. Verwenden Sie key=value;key=value.",
+      "name_required": "Kein Name in der Zeile.",
+      "name_too_long": "Der Name ist zu lang.",
+      "category_invalid": "Unbekannte Kategorie.",
+      "kind_invalid": "Unbekannte Artikelart.",
+      "attr_invalid": "Ein Eigenschaftswert entspricht nicht der Kategorievorlage.",
+      "language_invalid": "Unbekannte Beschreibungssprache.",
+      "description_too_long": "Die Beschreibung ist zu lang.",
+      "text_too_long": "Ein Textfeld ist zu lang.",
+      "too_many_photos": "Zu viele Fotos.",
+      "too_many_documents": "Zu viele Dokumente.",
+      "bad_media_url": "Medienlinks werden in der Datei nicht akzeptiert.",
+      "bad_document_kind": "Unbekannte Dokumentart.",
+      "currency_required": "Preis ohne Währung angegeben.",
+      "price_invalid": "Preis nicht verstanden.",
+      "currency_invalid": "Unbekannte Währung.",
+      "unit_invalid": "Unbekannte Einheit.",
+      "cashback_invalid": "Cashback-Rate außerhalb des gültigen Bereichs.",
+      "tax_invalid": "Steuersatz außerhalb des gültigen Bereichs.",
+      "url_invalid": "Link nicht verstanden.",
+      "visits_invalid": "Pass-Besuche nicht verstanden.",
+      "valid_days_invalid": "Pass-Gültigkeit nicht verstanden."
     }
   }
 }

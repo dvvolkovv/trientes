@@ -52,12 +52,22 @@ export default async function CompanyProductsPage({
       {!listed ? (
         <p className="text-sm text-muted border border-hairline rounded-md p-3 mb-6">{t("notListed")}</p>
       ) : editable ? (
-        <Link
-          href={`/${locale}/cabinet/companies/${company.id}/products/new`}
-          className="inline-flex items-center justify-center h-12 px-4 rounded-md bg-accent text-accent-foreground text-sm font-medium mb-6"
-        >
-          {t("create")}
-        </Link>
+        <div className="grid gap-2 sm:grid-cols-2 mb-6">
+          <Link
+            href={`/${locale}/cabinet/companies/${company.id}/products/new`}
+            className="inline-flex items-center justify-center h-12 px-4 rounded-md bg-accent text-accent-foreground text-sm font-medium"
+          >
+            {t("create")}
+          </Link>
+          {/* Пачкой — вторая дверь к той же номенклатуре, и она нужна: триста раз пройти
+              мастер нельзя (слайс DU, ТЗ WPP 12.2). */}
+          <Link
+            href={`/${locale}/cabinet/companies/${company.id}/products/import`}
+            className="inline-flex items-center justify-center h-12 px-4 rounded-md border border-hairline bg-card text-sm font-medium"
+          >
+            {t("importLink")}
+          </Link>
+        </div>
       ) : null}
 
       {incoming > 0 ? (

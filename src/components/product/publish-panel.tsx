@@ -28,6 +28,7 @@ export function PublishPanel({
   fillHref,
   aiCheck,
   draftVariants,
+  signedInBatch,
 }: {
   companyId: string;
   productId: string;
@@ -46,6 +47,8 @@ export function PublishPanel({
    * этом нельзя: подписывают то, что прочитали.
    */
   draftVariants?: number;
+  /** Согласие подписано пакетом загрузки (слайс DU): второй подписи не просим. */
+  signedInBatch?: boolean;
 }) {
   const t = useTranslations("cabinetProducts");
   const tp = useTranslations("products");
@@ -142,6 +145,7 @@ export function PublishPanel({
           canSign={canSign}
           aiBlocked={ai.verdict === "BLOCK" && !ai.stale}
           onAiBlocked={ai.run}
+          signedInBatch={signedInBatch}
         />
       </div>
     </div>

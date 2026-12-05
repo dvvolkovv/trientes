@@ -4755,7 +4755,8 @@
         "consent": "Yukarıdaki onay kutusunu işaretleyin.",
         "ai": "Yapay zeka kontrolü bunun yayınlanamayacağını söylüyor — yukarıdaki notları düzeltin ve yeniden kontrol edin."
       },
-      "withVariants": "Bu modelin varyantları aynı imza ile buluta yüklenir: {count}."
+      "withVariants": "Bu modelin varyantları aynı imza ile buluta yüklenir: {count}.",
+      "signedInBatch": "Bu pasaport için onay zaten yükleme partisiyle imzalandı — tek bir imza tüm dosyayı kapsar."
     },
     "wizard": {
       "title": "Yeni ürün",
@@ -4939,7 +4940,8 @@
         "gtin_taken_draft": "Bu barkod hâlâ taslak olan bir pasaportta bulunuyor.",
         "daily_limit": "Yeni pasaportlar için günlük sınır doldu — yarın devam edin."
       }
-    }
+    },
+    "importLink": "Toplu yükleme"
   },
   "scanner": {
     "open": "Tara",
@@ -5377,7 +5379,9 @@
       "PASS_VISIT_MARKED": "Geçiş ziyareti sayıldı",
       "PASS_VISIT_REVERTED": "Geçiş ziyareti geri alındı",
       "PASS_CANCELLED": "Geçiş iptal edildi",
-      "PRODUCT_AI_CHECKED": "Pasaport yapay zekâ tarafından kontrol edildi"
+      "PRODUCT_AI_CHECKED": "Pasaport yapay zekâ tarafından kontrol edildi",
+      "PRODUCTS_IMPORTED": "Katalog toplu olarak yüklendi",
+      "PRODUCTS_EXPORTED": "Katalog dışa aktarıldı"
     }
   },
   "cabinetTasks": {
@@ -8094,6 +8098,141 @@
         "forbidden": "İlanları denetleme yetkiniz yok.",
         "upstream": "Kaydedilemedi - tekrar deneyin."
       }
+    }
+  },
+  "cabinetImport": {
+    "title": "Toplu katalog yükleme",
+    "subtitle": "Tüm ürün yelpazenizi bir hesap tablosundan yükleyin: satırlar mevcut pasaportlarla eşleştirilir, yenileri tek bir imzayla tek seferde oluşturulur.",
+    "notListed": "Şirketinizin bir katalog yükleyebilmesi için önce listelenmesi gerekir.",
+    "empty": "Henüz bir toplu işlem yok. Başlamak için yukarıdan bir dosya seçin.",
+    "template": "Şablonu indir",
+    "exportCatalog": "Kataloğumu dışa aktar",
+    "exportHint": "Dışa aktarma, yüklemenin kabul ettiği sütunların aynısını kullanır: dışa aktarın, bir sütunu düzeltin, tekrar yükleyin.",
+    "upload": {
+      "heading": "Dosya",
+      "formatHint": "Başlık satırlı CSV. Excel ve Numbers CSV'yi kendileri kaydeder; virgül, noktalı virgül ve sekme ayırıcıları okunur. Dosya UTF-8 olmalıdır.",
+      "limits": "Dosya başına en fazla {rows} satır ve {kb} KB.",
+      "noPrices": "Fiyatlara erişim yetkiniz yok, bu nedenle fiyat sütunları olan bir dosya reddedilir. Onlar olmadan yükleyin.",
+      "stockHint": "Stok içe aktarılmaz: miktarlar depo hareketleriyle kaydedilir ve onların üstünden yazılan bir değer stok denetimini açıklamasız bırakır."
+    },
+    "columns": {
+      "heading": "Sütunlar ve izin verilen değerler",
+      "hint": "product_slug, sku, gtin, name, kind (GOODS, DIGITAL, SERVICE, CLASS, BOOKING, PASS), brand, manufacturer, category (food, drinks, electronics, clothing, home, beauty, health, auto, industrial, materials, agriculture, services, other), language, description, usage, ingredients, attributes, price, currency, unit, cashback_percent, tax_percent, sale_rules, online_url. Bilinmeyen sütunlar yok sayılır.",
+      "attrHint": "Özellikler tek bir hücrede anahtar=değer;anahtar=değer olarak yazılır, birim dikey çizgiden sonra gelir: weight=250|g. JSON dizisi de kabul edilir."
+    },
+    "batch": {
+      "heading": "Toplu işlem",
+      "attach": "Mevcut pasaportlara eklenecek: {count}",
+      "create": "Oluşturulacak yeni pasaportlar: {count}",
+      "pending": "Kararınızı bekliyor: {count}",
+      "errors": "Alamadığımız satırlar: {count}",
+      "applied": "Zaten uygulanan: {count}",
+      "cancel": "Bu toplu işlemi iptal et",
+      "status": {
+        "PARSED": "okundu, imzanızı bekliyor",
+        "APPLIED": "uygulandı",
+        "CANCELLED": "iptal edildi"
+      }
+    },
+    "match": {
+      "SLUG": "Pasaport numarasına göre bulundu",
+      "GTIN": "Barkoda göre bulundu",
+      "SKU": "SKU'nuzla bulundu",
+      "NAME": "Benzer ad bulundu — karar sizin",
+      "NEW": "Yeni pasaport",
+      "ERROR": "Bu satırı alamıyoruz"
+    },
+    "decision": {
+      "PENDING": "Henüz karar yok",
+      "ATTACH": "Teklifiniz eklenecek",
+      "CREATE": "Yeni bir pasaport oluşturulacak",
+      "SKIP": "Atlanacak"
+    },
+    "row": {
+      "line": "Satır {line}",
+      "disputed": "Benzer adlı bir pasaport zaten var. Teklifinizi ona ekleyin ya da kendi pasaportunuzu oluşturun.",
+      "attachTo": "“{name}”e ekle",
+      "create": "Yeni bir pasaport oluştur",
+      "skip": "Atla"
+    },
+    "outcome": {
+      "attached": "Teklif eklendi",
+      "created": "Pasaport taslak olarak oluşturuldu",
+      "created_with_offer": "Pasaport taslak olarak oluşturuldu, teklif eklendi",
+      "no_price": "Yazılacak bir şey yok: satırda fiyat yok",
+      "sku_taken": "Bu stok kodu diğer tekliflerinden birinde zaten kullanılıyor",
+      "pricing_forbidden": "Fiyat yazılmadı: fiyatlara yetkiniz yok",
+      "product_unavailable": "Bu pasaport teklif kabul etmiyor",
+      "not_found": "Pasaport bulunamadı",
+      "gtin_taken": "Bu barkod başka bir pasaporta ait",
+      "gtin_taken_draft": "Bu barkod başkasının taslağında tutuluyor",
+      "currency_required": "Para birimi olmadan fiyat verilmiş",
+      "price_invalid": "Fiyat anlaşılamadı",
+      "currency_invalid": "Bilinmeyen para birimi",
+      "unit_invalid": "Bilinmeyen birim",
+      "cashback_invalid": "Cashback oranı aralık dışında",
+      "tax_invalid": "Vergi oranı aralık dışında",
+      "url_invalid": "Bağlantı anlaşılamadı"
+    },
+    "consent": {
+      "heading": "Bir uyarı, bir imza",
+      "text": "Bu partideki yeni pasaportlar paylaşılan Trientes bulutuna gider: diğer satıcılar kendi tekliflerini onlara ekleyebilecek.",
+      "draftsHint": "Dosyadan oluşturulan pasaportlar taslak olarak kalır — bir pasaportun herkese açılması için en az bir fotoğrafa ihtiyacı vardır. Sizin imzanız onlar için de geçerlidir: ilk fotoğraftan sonra yayımlamak ikinci onay olmadan tek dokunuşla olur. Bu partideki taslaklar: {count}",
+      "label": "Buluta nelerin gittiğini okudum ve bu partiyi imzalıyorum.",
+      "apply": "Partiyi imzala ve uygula",
+      "applying": "Uygulanıyor…",
+      "blocked": {
+        "notListed": "Şirketiniz önce listelenmelidir.",
+        "nothing": "Uygulanacak bir şey yok: ihtilaflı satırlar için karar verin ya da başka bir dosya yükleyin.",
+        "consent": "Yukarıdaki onay kutusunu işaretleyin."
+      }
+    },
+    "error": {
+      "unauth": "Lütfen yeniden oturum açın.",
+      "forbidden": "Ürün pasaportlarını düzenleme yetkiniz yok.",
+      "not_listed": "Şirketiniz önce listelenmelidir.",
+      "empty": "Dosyada satır yok.",
+      "encoding": "Dosya UTF-8 değil. Onu CSV UTF-8 olarak yeniden kaydedin.",
+      "no_header": "Başlık satırı bulunamadı: ilk satır sütunları adlandırmalıdır.",
+      "no_columns": "Sütunların hiçbiri tanıdık değil. Şablonu indirin ve başlığını kullanın.",
+      "too_many_rows": "Bir dosyada çok fazla satır var.",
+      "file_too_big": "Dosya çok büyük.",
+      "pricing_forbidden": "Dosyada fiyat sütunları var ve fiyatlara yetkiniz yok.",
+      "closed": "Bu parti zaten kapatıldı.",
+      "already_applied": "Bu satır zaten uygulandı.",
+      "candidate_unknown": "Bu pasaport bu satır için öneriler arasında değildi.",
+      "decision_invalid": "Bilinmeyen karar.",
+      "not_found": "Bulunamadı.",
+      "consent_required": "Yukarıdaki onay kutusunu işaretleyin.",
+      "row_empty": "Satırda ne anahtar ne de ad var.",
+      "duplicate_in_file": "Aynı anahtar bu dosyada iki kez görünüyor.",
+      "slug_not_found": "Bu numarayla pasaport yok.",
+      "product_unavailable": "Bu pasaport teklif kabul etmiyor.",
+      "gtin_invalid": "Barkodun kontrol basamağı hatalı.",
+      "gtin_taken_draft": "Bu barkod başkasının taslağında tutuluyor.",
+      "sku_invalid": "Stok kodu çok uzun veya kontrol karakterleri içeriyor.",
+      "attributes_invalid": "Özellikler hücresi anlaşılamadı. key=value;key=value kullanın.",
+      "name_required": "Satırda ad yok.",
+      "name_too_long": "Ad çok uzun.",
+      "category_invalid": "Bilinmeyen kategori.",
+      "kind_invalid": "Bilinmeyen öğe türü.",
+      "attr_invalid": "Bir özellik değeri kategori şablonuyla eşleşmiyor.",
+      "language_invalid": "Bilinmeyen açıklama dili.",
+      "description_too_long": "Açıklama çok uzun.",
+      "text_too_long": "Bir metin alanı çok uzun.",
+      "too_many_photos": "Çok fazla fotoğraf.",
+      "too_many_documents": "Çok fazla belge.",
+      "bad_media_url": "Medya bağlantıları dosyada kabul edilmez.",
+      "bad_document_kind": "Bilinmeyen belge türü.",
+      "currency_required": "Para birimi belirtilmeden fiyat verilmiş.",
+      "price_invalid": "Fiyat anlaşılamadı.",
+      "currency_invalid": "Bilinmeyen para birimi.",
+      "unit_invalid": "Bilinmeyen birim.",
+      "cashback_invalid": "Geri ödeme oranı aralık dışında.",
+      "tax_invalid": "Vergi oranı aralık dışında.",
+      "url_invalid": "Bağlantı anlaşılamadı.",
+      "visits_invalid": "Geçiş ziyaretleri anlaşılamadı.",
+      "valid_days_invalid": "Geçiş geçerliliği anlaşılamadı."
     }
   }
 }

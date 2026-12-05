@@ -4755,7 +4755,8 @@
         "consent": "Cochez la case de consentement ci‑dessus.",
         "ai": "Le contrôle par IA indique que cela ne peut pas être publié — corrigez les remarques ci‑dessus et relancez la vérification."
       },
-      "withVariants": "Les variantes de ce modèle vont dans le cloud avec la même signature : {count}."
+      "withVariants": "Les variantes de ce modèle vont dans le cloud avec la même signature : {count}.",
+      "signedInBatch": "Le consentement pour ce passeport a déjà été signé avec le lot de téléversement — une seule signature couvre l'ensemble du fichier."
     },
     "wizard": {
       "title": "Nouvel article",
@@ -4939,7 +4940,8 @@
         "gtin_taken_draft": "Ce code-barres est détenu par un passeport qui est encore un brouillon.",
         "daily_limit": "Limite quotidienne de nouveaux passeports atteinte — reprenez demain."
       }
-    }
+    },
+    "importLink": "Importation en masse"
   },
   "scanner": {
     "open": "Scanner",
@@ -5377,7 +5379,9 @@
       "PASS_VISIT_MARKED": "Visite du pass comptabilisée",
       "PASS_VISIT_REVERTED": "Visite du pass annulée",
       "PASS_CANCELLED": "Pass annulé",
-      "PRODUCT_AI_CHECKED": "Passeport vérifié par IA"
+      "PRODUCT_AI_CHECKED": "Passeport vérifié par IA",
+      "PRODUCTS_IMPORTED": "Catalogue téléversé en masse",
+      "PRODUCTS_EXPORTED": "Catalogue exporté"
     }
   },
   "cabinetTasks": {
@@ -5572,7 +5576,7 @@
       "daily_cap": "Le quota d'envoi d'aujourd'hui est épuisé — le prochain demain.",
       "not_listed": "La boutique n'est pas sur la vitrine, donc les envois sont désactivés."
     },
-    "segmentLabel": "Audience",
+    "segmentLabel": "Public",
     "segmentAll": "Tous les abonnés",
     "sendToSegment": "Envoyer à : {segment}",
     "segment": {
@@ -8094,6 +8098,141 @@
         "forbidden": "Vous n'avez pas le droit de modérer les annonces.",
         "upstream": "Enregistrement impossible - réessayez."
       }
+    }
+  },
+  "cabinetImport": {
+    "title": "Importation groupée du catalogue",
+    "subtitle": "Importez toute votre gamme depuis une feuille de calcul : les lignes sont mises en correspondance avec les passeports existants, les nouveaux sont créés en un seul lot avec une signature unique.",
+    "notListed": "Votre entreprise doit être répertoriée avant de pouvoir importer un catalogue.",
+    "empty": "Aucun lot pour l’instant. Choisissez un fichier ci-dessus pour commencer.",
+    "template": "Télécharger le modèle",
+    "exportCatalog": "Exporter mon catalogue",
+    "exportHint": "L’export utilise exactement les colonnes acceptées par l’import : exportez, corrigez une colonne, importez de nouveau.",
+    "upload": {
+      "heading": "Fichier",
+      "formatHint": "CSV avec une ligne d’en-tête. Excel et Numbers enregistrent en CSV ; les séparateurs virgule, point-virgule et tabulation sont tous pris en charge. Le fichier doit être en UTF-8.",
+      "limits": "Jusqu’à {rows} lignes et {kb} KB par fichier.",
+      "noPrices": "Vous n’avez pas droit aux prix, donc un fichier avec des colonnes de prix sera refusé. Importez l’ensemble sans elles.",
+      "stockHint": "Le stock n’est pas importé : les quantités sont écrites par les mouvements d’entrepôt, et une valeur écrite par-dessus laisserait l’audit de stock sans explication."
+    },
+    "columns": {
+      "heading": "Colonnes et valeurs autorisées",
+      "hint": "product_slug, sku, gtin, name, kind (GOODS, DIGITAL, SERVICE, CLASS, BOOKING, PASS), brand, manufacturer, category (food, drinks, electronics, clothing, home, beauty, health, auto, industrial, materials, agriculture, services, other), language, description, usage, ingredients, attributes, price, currency, unit, cashback_percent, tax_percent, sale_rules, online_url. Les colonnes inconnues sont ignorées.",
+      "attrHint": "Les propriétés vont dans une seule cellule sous la forme clé=valeur;clé=valeur, avec l’unité après une barre : weight=250|g. Un tableau JSON est également accepté."
+    },
+    "batch": {
+      "heading": "Lot",
+      "attach": "À joindre à des passeports existants : {count}",
+      "create": "Nouveaux passeports à créer : {count}",
+      "pending": "En attente de votre décision : {count}",
+      "errors": "Lignes que nous ne pouvons pas accepter : {count}",
+      "applied": "Déjà appliquées : {count}",
+      "cancel": "Abandonner ce lot",
+      "status": {
+        "PARSED": "lu, en attente de votre signature",
+        "APPLIED": "appliqué",
+        "CANCELLED": "abandonné"
+      }
+    },
+    "match": {
+      "SLUG": "Trouvé par numéro de passeport",
+      "GTIN": "Trouvé par code-barres",
+      "SKU": "Trouvé par votre référence",
+      "NAME": "Nom similaire trouvé — à vous de décider",
+      "NEW": "Nouveau passeport",
+      "ERROR": "Impossible d’accepter cette ligne"
+    },
+    "decision": {
+      "PENDING": "Aucune décision pour l’instant",
+      "ATTACH": "Votre offre sera jointe",
+      "CREATE": "Un nouveau passeport sera créé",
+      "SKIP": "Sera ignorée"
+    },
+    "row": {
+      "line": "Ligne {line}",
+      "disputed": "Un passeport avec un nom similaire existe déjà. Joignez-y votre offre, ou créez le vôtre.",
+      "attachTo": "Joindre à « {name} »",
+      "create": "Créer un nouveau passeport",
+      "skip": "Ignorer"
+    },
+    "outcome": {
+      "attached": "Offre jointe",
+      "created": "Passeport créé comme brouillon",
+      "created_with_offer": "Passeport créé comme brouillon, offre jointe",
+      "no_price": "Rien à écrire : aucun prix dans la ligne",
+      "sku_taken": "Ce numéro d'article figure déjà sur une autre de vos offres",
+      "pricing_forbidden": "Prix non écrit : vous n'avez pas les droits sur les prix",
+      "product_unavailable": "Ce passeport n'accepte pas d'offres",
+      "not_found": "Passeport introuvable",
+      "gtin_taken": "Ce code-barres appartient déjà à un autre passeport",
+      "gtin_taken_draft": "Ce code-barres est détenu par le brouillon de quelqu'un d'autre",
+      "currency_required": "Prix indiqué sans devise",
+      "price_invalid": "Prix non reconnu",
+      "currency_invalid": "Devise inconnue",
+      "unit_invalid": "Unité inconnue",
+      "cashback_invalid": "Taux de cashback hors plage",
+      "tax_invalid": "Taux de taxe hors plage",
+      "url_invalid": "Lien non reconnu"
+    },
+    "consent": {
+      "heading": "Un avertissement, une signature",
+      "text": "Les nouveaux passeports de ce lot vont dans le cloud partagé Trientes : d'autres vendeurs pourront y rattacher leurs propres offres.",
+      "draftsHint": "Les passeports créés à partir du fichier restent des brouillons — un passeport a besoin d'au moins une photo pour devenir public. Votre signature vaut aussi pour eux : après la première photo la publication se fait en un seul appui, sans second consentement. Brouillons dans ce lot : {count}",
+      "label": "J'ai lu ce qui va dans le cloud et je signe ce lot.",
+      "apply": "Signer et appliquer le lot",
+      "applying": "Application…",
+      "blocked": {
+        "notListed": "Votre entreprise doit d'abord être référencée.",
+        "nothing": "Rien à appliquer : tranchez les lignes en litige ou importez un autre fichier.",
+        "consent": "Cochez la case de consentement ci-dessus."
+      }
+    },
+    "error": {
+      "unauth": "Veuillez vous reconnecter.",
+      "forbidden": "Vous n'avez pas le droit de modifier les passeports produit.",
+      "not_listed": "Votre entreprise doit d'abord être référencée.",
+      "empty": "Le fichier ne contient aucune ligne.",
+      "encoding": "Le fichier n'est pas en UTF-8. Enregistrez-le de nouveau en CSV UTF-8.",
+      "no_header": "Aucune ligne d'en-tête trouvée : la première ligne doit nommer les colonnes.",
+      "no_columns": "Aucune des colonnes n'est reconnue. Téléchargez le modèle et utilisez son en-tête.",
+      "too_many_rows": "Trop de lignes dans un seul fichier.",
+      "file_too_big": "Le fichier est trop volumineux.",
+      "pricing_forbidden": "Le fichier contient des colonnes de prix et vous n'avez pas les droits sur les prix.",
+      "closed": "Ce lot est déjà clôturé.",
+      "already_applied": "Cette ligne a déjà été appliquée.",
+      "candidate_unknown": "Ce passeport ne figurait pas parmi les suggestions pour cette ligne.",
+      "decision_invalid": "Décision inconnue.",
+      "not_found": "Introuvable.",
+      "consent_required": "Cochez la case de consentement ci-dessus.",
+      "row_empty": "La ligne n'a ni clé ni nom.",
+      "duplicate_in_file": "La même clé apparaît deux fois dans ce fichier.",
+      "slug_not_found": "Aucun passeport avec ce numéro.",
+      "product_unavailable": "Ce passeport n'accepte pas les offres.",
+      "gtin_invalid": "Le code-barres ne passe pas la vérification du chiffre de contrôle.",
+      "gtin_taken_draft": "Ce code-barres est réservé par le brouillon de quelqu'un d'autre.",
+      "sku_invalid": "Le numéro d'article est trop long ou contient des caractères de contrôle.",
+      "attributes_invalid": "La cellule des propriétés n'est pas comprise. Utilisez clé=valeur;clé=valeur.",
+      "name_required": "Aucun nom dans la ligne.",
+      "name_too_long": "Le nom est trop long.",
+      "category_invalid": "Catégorie inconnue.",
+      "kind_invalid": "Type d'article inconnu.",
+      "attr_invalid": "Une valeur de propriété ne correspond pas au modèle de la catégorie.",
+      "language_invalid": "Langue de description inconnue.",
+      "description_too_long": "La description est trop longue.",
+      "text_too_long": "Un champ texte est trop long.",
+      "too_many_photos": "Trop de photos.",
+      "too_many_documents": "Trop de documents.",
+      "bad_media_url": "Les liens média ne sont pas acceptés dans le fichier.",
+      "bad_document_kind": "Type de document inconnu.",
+      "currency_required": "Prix indiqué sans devise.",
+      "price_invalid": "Prix non reconnu.",
+      "currency_invalid": "Devise inconnue.",
+      "unit_invalid": "Unité inconnue.",
+      "cashback_invalid": "Taux de cashback hors limites.",
+      "tax_invalid": "Taux de taxe hors limites.",
+      "url_invalid": "Lien non reconnu.",
+      "visits_invalid": "Visites du pass non reconnues.",
+      "valid_days_invalid": "Validité du pass non reconnue."
     }
   }
 }

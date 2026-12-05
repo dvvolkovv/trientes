@@ -4755,7 +4755,8 @@
         "consent": "Označiti kućicu pristanka iznad.",
         "ai": "AI provjera kaže da se ovo ne može objaviti — ispravite primjedbe iznad i ponovno provjerite."
       },
-      "withVariants": "Varijante ovog modela idu u oblak s istim potpisom: {count}."
+      "withVariants": "Varijante ovog modela idu u oblak s istim potpisom: {count}.",
+      "signedInBatch": "Suglasnost za ovu putovnicu već je potpisana zajedno s paketom učitavanja — jedan potpis pokriva cijelu datoteku."
     },
     "wizard": {
       "title": "Novi artikl",
@@ -4939,7 +4940,8 @@
         "gtin_taken_draft": "Ovaj barkod drži putovnica koja je još u nacrtu.",
         "daily_limit": "Dosegnut je dnevni limit novih putovnica — nastavite sutra."
       }
-    }
+    },
+    "importLink": "Skupno učitavanje"
   },
   "scanner": {
     "open": "Skenirati",
@@ -5377,7 +5379,9 @@
       "PASS_VISIT_MARKED": "Posjet na propusnicu evidentiran",
       "PASS_VISIT_REVERTED": "Posjet na propusnicu poništen",
       "PASS_CANCELLED": "Propusnica otkazana",
-      "PRODUCT_AI_CHECKED": "Putovnicu provjerio AI"
+      "PRODUCT_AI_CHECKED": "Putovnicu provjerio AI",
+      "PRODUCTS_IMPORTED": "Katalog skupno učitan",
+      "PRODUCTS_EXPORTED": "Katalog izvezen"
     }
   },
   "cabinetTasks": {
@@ -8094,6 +8098,141 @@
         "forbidden": "Nemate pravo moderirati uvrštenja.",
         "upstream": "Nije moguće spremiti - pokušajte ponovno."
       }
+    }
+  },
+  "cabinetImport": {
+    "title": "Masovno učitavanje kataloga",
+    "subtitle": "Učitati cijeli asortiman iz proračunske tablice: retci se uparuju s postojećim putovnicama, novi se stvaraju u jednoj seriji s jednim potpisom.",
+    "notListed": "Vaša tvrtka mora biti uvrštena prije nego što može učitati katalog.",
+    "empty": "Još nema serije. Odaberite datoteku iznad za početak.",
+    "template": "Preuzeti predložak",
+    "exportCatalog": "Izvesti moj katalog",
+    "exportHint": "Izvoz koristi točno one stupce koje učitavanje prihvaća: izvesti, ispraviti stupac, ponovno učitati.",
+    "upload": {
+      "heading": "Datoteka",
+      "formatHint": "CSV s retkom zaglavlja. Excel i Numbers sami spremaju CSV; čitaju se razdjeljnici zarez, točka-zarez i tabulator. Datoteka mora biti UTF-8.",
+      "limits": "Do {rows} redaka i {kb} KB po datoteci.",
+      "noPrices": "Nemate ovlasti za cijene, pa će datoteka sa stupcima cijena biti odbijena. Učitajte asortiman bez njih.",
+      "stockHint": "Zaliha se ne uvozi: količine se evidentiraju skladišnim kretanjima, a brojka upisana mimo njih ostavila bi reviziju zaliha bez objašnjenja."
+    },
+    "columns": {
+      "heading": "Stupci i dopuštene vrijednosti",
+      "hint": "product_slug, sku, gtin, name, kind (GOODS, DIGITAL, SERVICE, CLASS, BOOKING, PASS), brand, manufacturer, category (food, drinks, electronics, clothing, home, beauty, health, auto, industrial, materials, agriculture, services, other), language, description, usage, ingredients, attributes, price, currency, unit, cashback_percent, tax_percent, sale_rules, online_url. Nepoznati stupci se ignoriraju.",
+      "attrHint": "Svojstva idu u jednu ćeliju kao key=value;key=value, s jedinicom nakon crte: weight=250|g. Prihvaća se i JSON niz."
+    },
+    "batch": {
+      "heading": "Serija",
+      "attach": "Pridružiti postojećim putovnicama: {count}",
+      "create": "Nove putovnice za izradu: {count}",
+      "pending": "Čeka vašu odluku: {count}",
+      "errors": "Retci koje ne možemo prihvatiti: {count}",
+      "applied": "Već primijenjeno: {count}",
+      "cancel": "Odbaciti ovu seriju",
+      "status": {
+        "PARSED": "pročitano, čeka vaš potpis",
+        "APPLIED": "primijenjeno",
+        "CANCELLED": "odbačeno"
+      }
+    },
+    "match": {
+      "SLUG": "Pronađeno prema broju putovnice",
+      "GTIN": "Pronađeno prema crtičnom kodu",
+      "SKU": "Pronađeno prema vašoj šifri artikla",
+      "NAME": "Pronađen sličan naziv — na vama je odluka",
+      "NEW": "Nova putovnica",
+      "ERROR": "Ne možemo prihvatiti ovaj redak"
+    },
+    "decision": {
+      "PENDING": "Još nema odluke",
+      "ATTACH": "Pridružit ćemo vašu ponudu",
+      "CREATE": "Stvorit će se nova putovnica",
+      "SKIP": "Bit će preskočeno"
+    },
+    "row": {
+      "line": "Redak {line}",
+      "disputed": "Putovnica sa sličnim nazivom već postoji. Pridružite joj svoju ponudu ili stvorite vlastitu.",
+      "attachTo": "Pridružiti uz “{name}”",
+      "create": "Stvoriti novu putovnicu",
+      "skip": "Preskočiti"
+    },
+    "outcome": {
+      "attached": "Ponuda pridružena",
+      "created": "Putovnica stvorena kao nacrt",
+      "created_with_offer": "Putovnica stvorena kao nacrt, ponuda pridružena",
+      "no_price": "Ništa za zapisati: nema cijene u retku",
+      "sku_taken": "Ta šifra artikla već je na jednoj od vaših ponuda",
+      "pricing_forbidden": "Cijena nije zapisana: nemate pravo na cijene",
+      "product_unavailable": "Ta putovnica ne prima ponude",
+      "not_found": "Putovnica nije pronađena",
+      "gtin_taken": "Taj barkod već pripada drugoj putovnici",
+      "gtin_taken_draft": "Taj barkod pripada tuđem nacrtu",
+      "currency_required": "Cijena navedena bez valute",
+      "price_invalid": "Cijena nije prepoznata",
+      "currency_invalid": "Nepoznata valuta",
+      "unit_invalid": "Nepoznata jedinica",
+      "cashback_invalid": "Stopa povrata novca izvan raspona",
+      "tax_invalid": "Porezna stopa izvan raspona",
+      "url_invalid": "Poveznica nije prepoznata"
+    },
+    "consent": {
+      "heading": "Jedno upozorenje, jedan potpis",
+      "text": "Nove putovnice u ovoj seriji idu u zajednički Trientes oblak: drugi će prodavatelji moći pridružiti svoje ponude njima.",
+      "draftsHint": "Putovnice stvorene iz datoteke ostaju nacrti — putovnici je potrebna najmanje jedna fotografija da bi postala javna. Vaš potpis vrijedi i za njih: nakon prve fotografije objava se obavlja jednim dodirom, bez drugog pristanka. Nacrta u ovoj seriji: {count}",
+      "label": "Pročitao/la sam što ide u oblak i potpisujem ovu seriju",
+      "apply": "Potpisati i primijeniti seriju",
+      "applying": "Primjenjuje se…",
+      "blocked": {
+        "notListed": "Vaša tvrtka mora biti najprije uvrštena.",
+        "nothing": "Ništa za primijeniti: razriješite sporne retke ili učitajte drugu datoteku.",
+        "consent": "Označite kućicu pristanka iznad."
+      }
+    },
+    "error": {
+      "unauth": "Prijavite se ponovno.",
+      "forbidden": "Nemate pravo uređivati putovnice proizvoda.",
+      "not_listed": "Vaša tvrtka mora biti najprije uvrštena.",
+      "empty": "Datoteka nema redaka.",
+      "encoding": "Datoteka nije UTF-8. Spremite je ponovno kao CSV UTF-8.",
+      "no_header": "Zaglavni redak nije pronađen: prvi red mora imenovati stupce.",
+      "no_columns": "Nijedan stupac nije prepoznat. Preuzmite predložak i upotrijebite njegovo zaglavlje.",
+      "too_many_rows": "Previše redaka u jednoj datoteci.",
+      "file_too_big": "Datoteka je prevelika.",
+      "pricing_forbidden": "Datoteka ima stupce s cijenama, a nemate pravo na pristup cijenama.",
+      "closed": "Ova serija je već zatvorena.",
+      "already_applied": "Taj redak je već primijenjen.",
+      "candidate_unknown": "Ta putovnica nije bila među prijedlozima za ovaj redak.",
+      "decision_invalid": "Nepoznata odluka.",
+      "not_found": "Nije pronađeno.",
+      "consent_required": "Označiti kućicu za privolu iznad.",
+      "row_empty": "Redak nema ni ključ ni naziv.",
+      "duplicate_in_file": "Isti ključ pojavljuje se dvaput u ovoj datoteci.",
+      "slug_not_found": "Nema putovnice s tim brojem.",
+      "product_unavailable": "Ta putovnica ne prima ponude.",
+      "gtin_invalid": "Barkod ne prolazi kontrolnu znamenku.",
+      "gtin_taken_draft": "Taj barkod je rezerviran u tuđem nacrtu.",
+      "sku_invalid": "Šifra artikla je preduga ili sadrži kontrolne znakove.",
+      "attributes_invalid": "Ćelija svojstava nije prepoznata. Upotrijebiti ključ=vrijednost;ključ=vrijednost.",
+      "name_required": "U retku nema naziva.",
+      "name_too_long": "Naziv je predug.",
+      "category_invalid": "Nepoznata kategorija.",
+      "kind_invalid": "Nepoznata vrsta stavke.",
+      "attr_invalid": "Vrijednost svojstva ne odgovara predlošku kategorije.",
+      "language_invalid": "Nepoznat jezik opisa.",
+      "description_too_long": "Opis je predug.",
+      "text_too_long": "Tekstualno polje je predugo.",
+      "too_many_photos": "Previše fotografija.",
+      "too_many_documents": "Previše dokumenata.",
+      "bad_media_url": "Poveznice na medije nisu prihvaćene u datoteci.",
+      "bad_document_kind": "Nepoznata vrsta dokumenta.",
+      "currency_required": "Cijena navedena bez valute.",
+      "price_invalid": "Cijena nije prepoznata.",
+      "currency_invalid": "Nepoznata valuta.",
+      "unit_invalid": "Nepoznata jedinica.",
+      "cashback_invalid": "Stopa povrata novca izvan dopuštenog raspona.",
+      "tax_invalid": "Porezna stopa izvan dopuštenog raspona.",
+      "url_invalid": "Poveznica nije prepoznata.",
+      "visits_invalid": "Posjete propusnice nisu prepoznate.",
+      "valid_days_invalid": "Valjanost propusnice nije prepoznata."
     }
   }
 }
