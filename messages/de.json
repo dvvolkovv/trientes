@@ -1251,7 +1251,7 @@
       "formatsHint": "Schwimmen hat kein Online-Format, und das vermerkt das Verzeichnis. Heute hat ein Pass noch ein Format; die Einschränkung greift mit dem Formatschalter in der Passkarte.",
       "format": {
         "onsite": "Vor Ort",
-        "online": "Online live",
+        "online": "Live online",
         "course": "Videokurs"
       },
       "styles": "Stile",
@@ -4359,7 +4359,6 @@
       "fits": "Passend für",
       "forWhom": "Für wen",
       "form": "Form",
-      "format": "Format",
       "includes": "Lieferumfang",
       "level": "Stufe",
       "licenseType": "Lizenz",
@@ -4418,10 +4417,6 @@
         "beginner": "Anfänger",
         "intermediate": "Mittelstufe",
         "advanced": "Fortgeschritten"
-      },
-      "format": {
-        "studio": "im Studio",
-        "online": "online"
       },
       "transferable": {
         "yes": "ja",
@@ -4640,7 +4635,8 @@
       "action": {
         "book": "Platz buchen",
         "order": "Bei einem Verkäufer bestellen",
-        "where": "Wo kaufen"
+        "where": "Wo kaufen",
+        "book_online": "Live-Kurs buchen"
       }
     },
     "nearby": {
@@ -4687,7 +4683,21 @@
       "hint": "Dieser Pass hat keinen Hersteller, daher kann nur die Plattform ihn einstellen oder einen Rückruf ausrufen."
     },
     "allRubrics": "Alle Rubriken",
-    "rubricPath": "Rubrik"
+    "rubricPath": "Rubrik",
+    "format": {
+      "axis": "Format",
+      "onsite": "Im Studio",
+      "online": "Live online",
+      "course": "Videokurs"
+    },
+    "formatHint": {
+      "onsite": "Ein Kurs an deinem Veranstaltungsort: Zeitplan, Plätze, Check-in.",
+      "online": "Ein Live-Kurs online: Zeitplan und ein Stream-Link.",
+      "course": "Aufgezeichnete Lektionen, die Käufer jederzeit ansehen."
+    },
+    "formats": {
+      "overridden": "Für dieses Format geändert: {fields}"
+    }
   },
   "cabinetProducts": {
     "title": "Produkte",
@@ -4720,7 +4730,12 @@
       "video": "Video",
       "documents": "Dokumente",
       "kind": "Artikeltyp",
-      "rubric": "Rubrik des Kurses"
+      "rubric": "Rubrik des Kurses",
+      "published": "In der Trientes-Cloud veröffentlicht",
+      "general": "Passdaten",
+      "variant_created": "Variante hinzugefügt",
+      "variant_values": "Variantenoptionen",
+      "format": "Format"
     },
     "category": {
       "food": "Lebensmittel",
@@ -4920,7 +4935,8 @@
         "details": "Details und Beschreibung",
         "offer": "Mein Angebot",
         "stock": "Verfügbarkeit",
-        "finish": "Vorschau und veröffentlichen"
+        "finish": "Vorschau und veröffentlichen",
+        "formats": "Formate"
       },
       "blocked": {
         "name": "Gib zuerst einen Namen ein — ein Pass ohne Namen kann nicht gespeichert werden",
@@ -4966,7 +4982,15 @@
         "show": "Vorschau",
         "hide": "Vorschau ausblenden"
       },
-      "saveNext": "Speichern und weiter"
+      "saveNext": "Speichern und weiter",
+      "formats": {
+        "hint": "Eine Klasse, bis zu drei Formate. Wähle, was du tatsächlich anbietest — es werden nur die für diese Richtung erlaubten Formate angezeigt",
+        "save": "Diese Formate erstellen",
+        "pickOne": "Wähle mindestens ein Format",
+        "ready": "Erstellt",
+        "tabsHint": "Jedes Format hat eigenen Preis, Cashback und Zeitplan — öffne es, um sie auszufüllen",
+        "toTab": "Öffne «{name}»: Preis und Zeitplan"
+      }
     },
     "audio": {
       "heading": "Audio-Version",
@@ -5081,8 +5105,13 @@
         "gtin_invalid": "Dieser Barcode besteht die Prüfziffer nicht.",
         "gtin_taken": "Dieser Barcode gehört bereits zu einem anderen Pass.",
         "gtin_taken_draft": "Dieser Barcode ist bereits einem Pass zugeordnet, der noch ein Entwurf ist.",
-        "daily_limit": "Tageslimit neuer Pässe erreicht — fahren Sie morgen fort."
-      }
+        "daily_limit": "Tageslimit neuer Pässe erreicht — fahren Sie morgen fort.",
+        "format_invalid": "Wähle ein Format aus der Liste",
+        "format_not_allowed": "Diese Richtung erlaubt dieses Format nicht",
+        "formats_required": "Wähle mindestens ein Format",
+        "formats_single": "Diese Richtung erlaubt nur ein einzelnes Format, daher gibt es nichts zum Wechseln"
+      },
+      "formatAxisHint": "«Format» ist eine reservierte Achse: Kurse im Studio und online bleiben Dienstleistungen, ein Videokurs wird zum digitalen Produkt"
     },
     "importLink": "Massen-Upload",
     "lifecycle": {

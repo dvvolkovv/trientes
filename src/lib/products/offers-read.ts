@@ -9,7 +9,15 @@ import { PUBLIC_COMPANY } from "@/lib/company-visibility";
 import { areaOf } from "@/lib/coin-card-acceptance";
 import type { MapArea } from "@/lib/map-start";
 import { firstPhotoUrl, VISIBLE_PRODUCT } from "@/lib/products/read";
-import { SELLABLE_OFFER, availabilityOf, isServiceUnit, offerVisible } from "@/lib/products/offers-rules";
+import {
+  SELLABLE_OFFER,
+  SERVICE_UNIT_LIST,
+  availabilityOf,
+  isServiceUnit,
+  offerVisible,
+} from "@/lib/products/offers-rules";
+import { formatOf, showsPhysicalPlaces } from "@/lib/products/formats";
+import { parseVariantValues } from "@/lib/products/variants";
 import { readCategoryRates, readCompanyRates } from "@/lib/loyalty/read";
 import { effectiveCashback, type CashbackSource } from "@/lib/loyalty/rates";
 import { publicFieldOn } from "@/lib/company-public-fields";
@@ -131,7 +139,14 @@ export async function readProductOffers(
       id: true,
       companyId: true,
       product: {
-        select: { publishedAt: true, suspendedAt: true, deletedAt: true, mergedIntoId: true, category: true },
+        select: {
+          publishedAt: true,
+          suspendedAt: true,
+          deletedAt: true,
+          mergedIntoId: true,
+          category: true,
+          variantValues: true,
+        },
       },
       price: true,
       currency: true,
@@ -217,7 +232,11 @@ export async function readProductOffers(
         lon: pt.lon,
         inStock: null,
       }));
-      const places = service ? servicePlaces : shelfPlaces;
+      // Место из точек предприятия есть только у очного вида (ТЗ: «на карте
+      // показывается только очный формат»). Онлайн-занятие и видеокурс точек не
+      // получают вовсе — иначе карточка обещала бы приход по адресу (слайс DY).
+      const onsite = showsPhysicalPlaces(formatOf(parseVariantValues(o.product.variantValues)));
+      const places = service ? (onsite ? servicePlaces : []) : shelfPlaces;
       const cashback = effectiveCashback({
         offer: o.cashbackPercent === null ? null : Number(o.cashbackPercent),
         category: categoryRates.get(o.companyId) ?? null,
@@ -376,9 +395,12 @@ export async function readOfferForCabinet(companyId: string, productId: string) 
 export async function pointIdsWithProduct(slug: string): Promise<string[]> {
   const product = await prisma.product.findFirst({
     where: { slug, ...VISIBLE_PRODUCT },
-    select: { id: true },
+    select: { id: true, variantValues: true },
   });
   if (!product) return [];
+  // Онлайн-вид и видеокурс на карте не показываются: у них нет места по построению, и
+  // булавка обещала бы приход по адресу (ТЗ, «Витрина, оплата, навигатор»).
+  if (!showsPhysicalPlaces(formatOf(parseVariantValues(product.variantValues)))) return [];
   // Услуга лежит не на полке, а в месте продавца: иначе фильтр по товару у продавца
   // услуг отдавал бы пустую карту, то есть «нигде» вместо «вот где».
   const servicePoints = await prisma.companyPoint.findMany({
@@ -387,7 +409,7 @@ export async function pointIdsWithProduct(slug: string): Promise<string[]> {
       company: {
         ...PUBLIC_COMPANY,
         productOffers: {
-          some: { productId: product.id, ...SELLABLE_OFFER, unit: { in: ["service", "hour"] } },
+          some: { productId: product.id, ...SELLABLE_OFFER, unit: { in: SERVICE_UNIT_LIST } },
         },
       },
     },
@@ -459,7 +481,7 @@ export async function readPointOffers(
       // Товар — через полку этой точки; услуга — вся, что есть у предприятия.
       OR: [
         ...(productIds.length > 0 ? [{ productId: { in: productIds } }] : []),
-        { unit: { in: ["service", "hour"] }, ...SELLABLE_OFFER },
+        { unit: { in: SERVICE_UNIT_LIST }, ...SELLABLE_OFFER },
       ],
     },
     orderBy: [{ updatedAt: "desc" }],

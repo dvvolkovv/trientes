@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -20,6 +20,8 @@ import { LevelMeter } from "@/components/product/level-meter";
 import { ProductCardView } from "@/components/product/card-view";
 import { PublishPanel, type SimilarRow } from "@/components/product/publish-panel";
 import { OfferForm, type OfferInitial } from "@/components/offers/offer-form";
+import { createProductFormats, listProductFormats } from "@/app/actions/product-variants";
+import { FORMAT_ORDER, isProductFormat } from "@/lib/products/formats";
 import { MovementForm } from "@/components/warehouse/movement-form";
 import { BarcodeScanButton } from "@/components/barcode/scan-button";
 import {
@@ -39,7 +41,7 @@ import {
   useProductMedia,
 } from "@/components/product/sections";
 import { AiCheckPanel, AiFindingsProvider, useAiCheck, type StoredAiCheck } from "@/components/product/ai-check";
-import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
+import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY, ADMIN_TILE_CHOICE } from "@/lib/admin-ui";
 import { findRubricById, rubricFields, type RubricNode } from "@/lib/rubrics/tree";
 
 export type WizardTarget = {
@@ -126,6 +128,9 @@ export function ProductWizard({
   const [offerDone, setOfferDone] = useState(Boolean(offer?.exists));
   const [pending, start] = useTransition();
   const [showPreview, setShowPreview] = useState(false);
+  // Виды занятия (слайс DY): плитки выбора и уже заведённые виды этого паспорта.
+  const [pickedFormats, setPickedFormats] = useState<string[]>([]);
+  const [madeFormats, setMadeFormats] = useState<{ format: string; slug: string; id: string }[]>([]);
 
   // Поиск паспорта на первом шаге.
   const [query, setQuery] = useState("");
@@ -156,12 +161,16 @@ export function ProductWizard({
   const { upload, uploading, mediaError } = useProductMedia(companyId, v, set);
 
   const shownKind = mode === "sell" ? sellRow?.kind ?? "GOODS" : v.kind;
+  // Допустимые виды называет направление справочника (слайс DX): плавание онлайн не
+  // предлагается вовсе.
+  const allowedFormats = (chosenRubric?.formats ?? []).filter(isProductFormat);
   const steps = wizardSteps({
     mode,
     kind: shownKind,
     canPrice: perms.price,
     canStock: perms.stock && shelves.length > 0,
     canClasses: perms.classes,
+    formatsAllowed: allowedFormats,
   });
   const position = stepPosition(steps, step);
   const blocker = stepBlocker(step, { name: v.name, passportId: passport?.id ?? null });
@@ -191,6 +200,36 @@ export function ProductWizard({
       return;
     }
     setStep(to);
+  }
+
+  // Виды, заведённые раньше (возврат в черновик через `?draft=`): их надо показать, а не
+  // предлагать завести второй раз.
+  useEffect(() => {
+    if (step !== "formats" || !passport) return;
+    let alive = true;
+    void listProductFormats(companyId, passport.id).then((r) => {
+      if (alive && r.ok) setMadeFormats(r.rows);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [step, passport, companyId]);
+
+  /** Завести выбранные виды. Уже заведённый вид действие пропускает — мастер проходят
+   *  частями, и второе нажатие не должно ронять работу. */
+  function saveFormats() {
+    if (!passport) return;
+    setError(null);
+    start(async () => {
+      const r = await createProductFormats(companyId, passport.id, pickedFormats);
+      if (!r.ok) {
+        setError(r.reason);
+        return;
+      }
+      const made = await listProductFormats(companyId, passport.id);
+      if (made.ok) setMadeFormats(made.rows);
+      setSavedMark(true);
+    });
   }
 
   async function loadPreflight(id: string | null = passport?.id ?? null) {
@@ -509,6 +548,63 @@ export function ProductWizard({
               <AttributesSection v={v} set={set} rubricFields={rFields} />
               <VideoSection v={v} set={set} upload={upload} />
               <DocsSection v={v} set={set} upload={upload} />
+            </div>
+          ) : null}
+
+          {step === "formats" && passport ? (
+            <div className="space-y-4">
+              <p className="text-[13px] text-muted">{t("wizard.formats.hint")}</p>
+              <div className="grid grid-cols-1 gap-2">
+                {FORMAT_ORDER.filter((f) => allowedFormats.includes(f)).map((f) => {
+                  const on = pickedFormats.includes(f) || madeFormats.some((m) => m.format === f);
+                  const made = madeFormats.find((m) => m.format === f);
+                  return (
+                    <button
+                      key={f}
+                      type="button"
+                      onClick={() => {
+                        if (made) return;
+                        setError(null);
+                        setPickedFormats((prev) =>
+                          prev.includes(f) ? prev.filter((x) => x !== f) : [...prev, f],
+                        );
+                      }}
+                      className={`${ADMIN_TILE_CHOICE} ${on ? "border-accent" : ""}`}
+                    >
+                      <span className="block text-[14px] font-semibold">{tp(`format.${f}`)}</span>
+                      <span className="block text-[12px] text-muted">{tp(`formatHint.${f}`)}</span>
+                      {made ? (
+                        <span className="mt-1 block text-[11px] text-accent">{t("wizard.formats.ready")}</span>
+                      ) : null}
+                    </button>
+                  );
+                })}
+              </div>
+              <button
+                type="button"
+                onClick={saveFormats}
+                disabled={pending || pickedFormats.length === 0}
+                className={ADMIN_BUTTON}
+              >
+                {t("wizard.formats.save")}
+              </button>
+              {pickedFormats.length === 0 && madeFormats.length === 0 ? (
+                <p className="text-[12px] text-muted">{t("wizard.formats.pickOne")}</p>
+              ) : null}
+              {madeFormats.length > 0 ? (
+                <div className="space-y-2">
+                  <p className="text-[13px]">{t("wizard.formats.tabsHint")}</p>
+                  {madeFormats.map((m) => (
+                    <Link
+                      key={m.id}
+                      href={`${companyBase}/products/${m.id}`}
+                      className={`${ADMIN_BUTTON_SECONDARY} block`}
+                    >
+                      {t("wizard.formats.toTab", { name: tp(`format.${m.format}`) })}
+                    </Link>
+                  ))}
+                </div>
+              ) : null}
             </div>
           ) : null}
 

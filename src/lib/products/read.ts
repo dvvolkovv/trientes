@@ -10,7 +10,8 @@ import { isProductCategory } from "@/lib/products/categories";
 import { isProductKind } from "@/lib/products/kinds";
 import { nameTokens, pickSimilar, type SimilarMatch } from "@/lib/products/similar";
 import { productLifecycle } from "@/lib/products/lifecycle";
-import { inheritProduct, parseVariantValues, sortVariants } from "@/lib/products/variants";
+import { inheritProduct, overriddenFields, parseVariantValues, sortVariants } from "@/lib/products/variants";
+import { defaultFormatVariant, formatsOffered, type ProductFormat } from "@/lib/products/formats";
 
 /**
  * Паспорт, который показываем снаружи: опубликован в облако, не снят надзором, не удалён,
@@ -43,6 +44,10 @@ export type CatalogCard = {
   ownerName: string | null;
   /** Сколько вариантов у модели (ТЗ 12.1): карточка варианта в каталоге не стоит. */
   variantCount: number;
+  /** Виды занятия (слайс DY), в порядке переключателя: «В студии · Онлайн». */
+  formats: ProductFormat[];
+  /** Вид по умолчанию: ссылка карточки ведёт прямо на него, без лишнего перехода. */
+  defaultSlug: string | null;
   /**
    * Пометка жизненного цикла (ТЗ 12.3, слайс DV). Отозванный паспорт из каталога **не
    * убираем** — сведение об отзыве нужно именно тому, кто вещь ищет или уже купил, — но
@@ -140,6 +145,13 @@ export async function readCatalog(opts: {
         rubricStyleIds: true,
         ownerCompany: { select: { displayName: true, status: true, suspendedAt: true, deletedAt: true } },
         _count: { select: { variants: { where: { deletedAt: null, suspendedAt: null } } } },
+        // Виды модели нужны карточке каталога: ТЗ требует выводить паспорт **одной**
+        // карточкой с переключателем, а не тремя позициями, и ссылка ведёт сразу на вид
+        // по умолчанию — иначе каждый вход в карточку стоил бы лишнего перехода.
+        variants: {
+          where: { deletedAt: null, suspendedAt: null },
+          select: { slug: true, variantValues: true, publishedAt: true },
+        },
       },
     }),
   ]);
@@ -159,6 +171,15 @@ export async function readCatalog(opts: {
       photoUrl: firstPhotoUrl(r.photos),
       hasVideo: Boolean(r.videoUrl),
       variantCount: r._count.variants,
+      formats: formatsOffered(r.variants.map((v) => ({ values: parseVariantValues(v.variantValues) }))),
+      defaultSlug:
+        defaultFormatVariant(
+          r.variants.map((v) => ({
+            slug: v.slug,
+            values: parseVariantValues(v.variantValues),
+            published: v.publishedAt !== null,
+          })),
+        )?.slug ?? null,
       rubricId: r.rubricId,
       rubricStyleIds: r.rubricStyleIds,
       // Правило одно и чистое: своя копия порядка тяжести разошлась бы со страницей.
@@ -276,6 +297,9 @@ export async function readProductBySlug(slug: string) {
   // Общие поля модели и значения осей поверх характеристик — одним правилом на всю
   // страницу: вторая копия наследования разошлась бы с первой (урок BX).
   const effective = inheritProduct(product, product.parent, values);
+  // Что вид переопределил у ядра — считается **до** наследования: после него своё и
+  // родительское значение уже не различить (критерий приёмки 4 ТЗ, слайс DY).
+  const overridden = overriddenFields(product, product.parent);
   const owner =
     product.ownerCompany &&
     product.ownerCompany.status === "APPROVED" &&
@@ -293,6 +317,7 @@ export async function readProductBySlug(slug: string) {
   return {
     ...effective,
     owner,
+    overridden,
     variantValues: values,
     family: sortVariants(
       family.map((v) => ({

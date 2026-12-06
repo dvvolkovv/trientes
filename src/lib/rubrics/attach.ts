@@ -6,7 +6,7 @@
  */
 import { prisma } from "@/lib/prisma";
 import type { AttrField } from "@/lib/products/attr-field";
-import { MAX_PRODUCT_STYLES, parseCustomFields, rubricFields } from "@/lib/rubrics/tree";
+import { MAX_PRODUCT_STYLES, isRubricFormat, parseCustomFields, rubricFields } from "@/lib/rubrics/tree";
 
 export type RubricAttachReason =
   | "rubric_not_found"
@@ -87,4 +87,15 @@ export async function readRubricFields(rubricId: string | null): Promise<AttrFie
   });
   if (!row) return [];
   return rubricFields({ fieldKeys: row.fieldKeys, customFields: parseCustomFields(row.customFields) ?? [] });
+}
+
+/**
+ * Виды, разрешённые направлением (слайс DY). Рубрики нет — видов нет: ось видов
+ * появляется только у занятия с направлением из справочника, потому что «плавание
+ * онлайн» запрещает именно справочник (DX).
+ */
+export async function readRubricFormats(rubricId: string | null): Promise<string[]> {
+  if (!rubricId) return [];
+  const row = await prisma.rubric.findUnique({ where: { id: rubricId }, select: { formats: true } });
+  return (row?.formats ?? []).filter(isRubricFormat);
 }

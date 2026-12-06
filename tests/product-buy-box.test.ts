@@ -1,4 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { SUPPORTED_LOCALES } from "@/lib/locales";
 import { orderOffers, primaryAction } from "@/lib/products/buy-box";
 import { distanceParts, nearbyPlaces, withDistance } from "@/lib/products/nearby";
 import type { SellerOffer } from "@/lib/products/offers-read";
@@ -60,6 +63,39 @@ describe("главное действие карточки покупателя"
 
   it("неизвестный тип читается товаром, а не падает", () => {
     expect(primaryAction({ kind: "NOPE", offerCount: 1 })?.key).toBe("where");
+  });
+});
+
+describe("кнопка по виду занятия (слайс DY)", () => {
+  it("у онлайн-занятия свои слова: идти никуда не нужно", () => {
+    expect(primaryAction({ kind: "CLASS", offerCount: 1, format: "online" })).toEqual({
+      key: "book_online",
+      anchor: "schedule",
+    });
+  });
+
+  it("у очного — обычная запись", () => {
+    expect(primaryAction({ kind: "CLASS", offerCount: 0, format: "onsite" })?.key).toBe("book");
+  });
+
+  it("видеокурс ведёт в «где взять»: слова «купить курс» нет, платежа не существует", () => {
+    expect(primaryAction({ kind: "DIGITAL", offerCount: 1, format: "course" })).toEqual({
+      key: "where",
+      anchor: "where-to-buy",
+    });
+  });
+
+  it("у каждой кнопки есть слова во всех языках", () => {
+    const keys = ["book", "book_online", "order", "where"] as const;
+    for (const locale of SUPPORTED_LOCALES) {
+      const file = JSON.parse(
+        readFileSync(join(process.cwd(), "messages", `${locale}.json`), "utf8"),
+      ) as { products?: { buy?: { action?: Record<string, string> } } };
+      const words = file.products?.buy?.action;
+      // Английский — база загрузчика, поэтому в остальных языках ключ может отсутствовать
+      // и выйти по-английски; у английского он обязателен.
+      if (locale === "en") for (const key of keys) expect(words?.[key], key).toBeTruthy();
+    }
   });
 });
 

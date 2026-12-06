@@ -33,6 +33,8 @@ import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
 import { VariantsManager, VariantValuesForm, type AxisFieldView, type VariantRow } from "@/components/product/variants-manager";
 import { CUSTOM_AXIS, axesOf, parseVariantValues, sortVariants } from "@/lib/products/variants";
 import { axisFieldsFor } from "@/lib/products/templates";
+import { FORMAT_AXIS, FORMAT_ORDER, offersFormats } from "@/lib/products/formats";
+import { readRubricFormats } from "@/lib/rubrics/attach";
 
 export const dynamic = "force-dynamic";
 
@@ -199,14 +201,33 @@ export default async function CompanyProductEditor({
   // Варианты модели (ТЗ WPP 12.1, слайс DT). Подписи осей — из шаблона, то есть из
   // области `products`: ключ `netWeight` продавцу говорит не больше, чем покупателю.
   const tp = await getTranslations("products");
+  // Виды занятия — заповедная ось (слайс DY): её значения называет справочник рубрик, а
+  // не продавец, и она стоит первой, потому что из вида следует тип позиции.
+  const allowedFormats = product ? await readRubricFormats(product.rubricId) : [];
+  const formatAxisField: AxisFieldView[] = offersFormats(allowedFormats)
+    ? [
+        {
+          key: FORMAT_AXIS,
+          label: tp("format.axis"),
+          type: "select",
+          options: FORMAT_ORDER.filter((f) => allowedFormats.includes(f)).map((f) => ({
+            value: f,
+            label: tp(`format.${f}`),
+          })),
+        },
+      ]
+    : [];
   const axisFields: AxisFieldView[] = product
-    ? axisFieldsFor(product.kind, product.category).map((f) => ({
-        key: f.key,
-        label: tp(`attr.${f.key}`),
-        type: f.type,
-        unit: f.unit ? tp(`attrUnit.${f.unit}`) : undefined,
-        options: f.options?.map((o) => ({ value: o, label: tp(`attrOption.${f.key}.${o}`) })),
-      }))
+    ? [
+        ...formatAxisField,
+        ...axisFieldsFor(product.kind, product.category).map((f) => ({
+          key: f.key,
+          label: tp(`attr.${f.key}`),
+          type: f.type,
+          unit: f.unit ? tp(`attrUnit.${f.unit}`) : undefined,
+          options: f.options?.map((o) => ({ value: o, label: tp(`attrOption.${f.key}.${o}`) })),
+        })),
+      ]
     : [];
   const axisTitle = (axis: { key: string; label?: string }): string =>
     axis.key === CUSTOM_AXIS ? (axis.label ?? "") : (axisFields.find((f) => f.key === axis.key)?.label ?? axis.key);
@@ -214,7 +235,10 @@ export default async function CompanyProductEditor({
     values
       .map((v) => {
         const field = axisFields.find((f) => f.key === v.key);
-        return `${axisTitle(v)}: ${v.value}${field?.unit ? ` ${field.unit}` : ""}`;
+        // У закрытого списка в базе лежит ключ (`onsite`), и печатать его продавцу
+        // нельзя — он читает те же слова, что покупатель (правило DG).
+        const value = field?.options?.find((o) => o.value === v.value)?.label ?? v.value;
+        return `${axisTitle(v)}: ${value}${field?.unit ? ` ${field.unit}` : ""}`;
       })
       .join(" · ");
 

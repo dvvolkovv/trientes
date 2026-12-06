@@ -84,9 +84,13 @@ export default async function ProductCatalog({
           name="q"
           defaultValue={q}
           placeholder={t("searchPlaceholder")}
-          className="flex-1 min-w-[200px] bg-card border border-hairline rounded-md px-3 py-2 text-sm"
+          className="flex-1 min-w-0 basis-40 bg-card border border-hairline rounded-md px-3 py-2 text-base md:text-sm"
         />
-        <select name="kind" defaultValue={kind} className="bg-card border border-hairline rounded-md px-3 py-2 text-base md:text-sm">
+        <select
+          name="kind"
+          defaultValue={kind}
+          className="min-w-0 max-w-full flex-1 basis-32 bg-card border border-hairline rounded-md px-3 py-2 text-base md:text-sm"
+        >
           <option value="">{t("allKinds")}</option>
           {PRODUCT_KINDS.map((k) => (
             <option key={k} value={k}>
@@ -97,7 +101,7 @@ export default async function ProductCatalog({
         <select
           name="category"
           defaultValue={category}
-          className="bg-card border border-hairline rounded-md px-3 py-2 text-sm"
+          className="min-w-0 max-w-full flex-1 basis-32 bg-card border border-hairline rounded-md px-3 py-2 text-base md:text-sm"
         >
           <option value="">{t("allCategories")}</option>
           {PRODUCT_CATEGORIES.map((c) => (
@@ -112,7 +116,7 @@ export default async function ProductCatalog({
           <select
             name="rubric"
             defaultValue={rubricSlug}
-            className="bg-card border border-hairline rounded-md px-3 py-2 text-base md:text-sm"
+            className="min-w-0 max-w-full flex-1 basis-32 bg-card border border-hairline rounded-md px-3 py-2 text-base md:text-sm"
           >
             <option value="">{t("allRubrics")}</option>
             {rubricTree.map((section) => (
@@ -148,7 +152,9 @@ export default async function ProductCatalog({
           {rows.map((r) => (
             <ProductCardView
               key={r.id}
-              href={`/${locale}/product/${r.slug}`}
+              // Ссылка ведёт сразу на вид по умолчанию (слайс DY): модель с осью видов
+              // всё равно отдала бы 307 на него, и лишний переход тут ни к чему.
+              href={`/${locale}/product/${r.defaultSlug ?? r.slug}`}
               name={r.name}
               brand={r.brand}
               photoUrl={r.photoUrl}
@@ -163,7 +169,15 @@ export default async function ProductCatalog({
               hasVideo={r.hasVideo}
               videoTitle={t("hasVideo")}
               ownerLine={r.ownerName ? t("byManufacturer", { name: r.ownerName }) : null}
-              variantsLine={r.variantCount > 0 ? t("variants.count", { count: r.variantCount }) : null}
+              // У занятия в карточке стоят его виды («В студии · Онлайн»), а у товара —
+              // число вариантов: это разные вопросы, и слова у них свои.
+              variantsLine={
+                r.formats.length > 0
+                  ? r.formats.map((f) => t(`format.${f}`)).join(" · ")
+                  : r.variantCount > 0
+                    ? t("variants.count", { count: r.variantCount })
+                    : null
+              }
               lifecycle={
                 r.lifecycle === "ACTIVE"
                   ? null

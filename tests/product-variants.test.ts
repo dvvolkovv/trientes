@@ -18,6 +18,7 @@ import {
   axisKey,
   axisOptions,
   checkVariantValues,
+  overriddenFields,
   comboKey,
   inheritProduct,
   mergeAttributes,
@@ -272,4 +273,84 @@ describe("слова вариантов на всех языках", () => {
       }
     });
   }
+});
+
+describe("ось видов — заповедная (слайс DY)", () => {
+  const base = { axes: [] as { key: string }[], existing: [] as { id: string; values: never[] }[] };
+
+  it("значение вида берётся из закрытого списка, а не со слов продавца", () => {
+    const bad = checkVariantValues({
+      ...base,
+      values: [{ key: "format", value: "zoom" }],
+      allowedFormats: ["onsite", "online"],
+    });
+    expect(bad).toEqual({ ok: false, reason: "format_invalid" });
+  });
+
+  it("вид, не разрешённый направлением, отвергается вслух", () => {
+    const bad = checkVariantValues({
+      ...base,
+      values: [{ key: "format", value: "online" }],
+      allowedFormats: ["onsite"],
+    });
+    expect(bad).toEqual({ ok: false, reason: "format_not_allowed" });
+  });
+
+  it("разрешённый вид принимается", () => {
+    const ok = checkVariantValues({
+      ...base,
+      values: [{ key: "format", value: "course" }],
+      allowedFormats: ["onsite", "online", "course"],
+    });
+    expect(ok.ok).toBe(true);
+  });
+
+  it("без списка разрешённых видов ось видов не заводится вовсе", () => {
+    const bad = checkVariantValues({ ...base, values: [{ key: "format", value: "onsite" }] });
+    expect(bad).toEqual({ ok: false, reason: "format_not_allowed" });
+  });
+
+  it("обычная ось списка видов не требует", () => {
+    const ok = checkVariantValues({ ...base, values: [{ key: "size", value: "M" }] });
+    expect(ok.ok).toBe(true);
+  });
+});
+
+describe("переопределение ядра во вкладке вида (критерий 4 ТЗ)", () => {
+  const core = {
+    brand: "Sangita",
+    manufacturerName: null,
+    description: "Хатха-йога для начинающих",
+    usage: null,
+    ingredients: null,
+    attributes: [],
+    photos: [{ url: "/uploads/products/a.jpg" }],
+    videoUrl: null,
+    documents: [],
+  };
+
+  it("своё непустое значение вида названо полем", () => {
+    const own = { ...core, description: "То же занятие в прямом эфире", photos: [] };
+    expect(overriddenFields(own, core)).toEqual(["description"]);
+  });
+
+  it("унаследованное значение переопределением не считается", () => {
+    expect(overriddenFields({ ...core, photos: [] }, core)).toEqual([]);
+  });
+
+  it("у модели переопределять нечего", () => {
+    expect(overriddenFields(core, null)).toEqual([]);
+  });
+});
+
+describe("имя вида читается словами, а не ключом (находка живого прогона DY)", () => {
+  it("подпись значения подставляется, когда её дали", () => {
+    const values = [{ key: "format", value: "onsite" }];
+    const words = (v: { key: string; value: string }) => (v.value === "onsite" ? "В студии" : v.value);
+    expect(variantName("Хатха-йога", values, words)).toBe("Хатха-йога · В студии");
+  });
+
+  it("без подписи значение идёт как есть: у размера оно и есть слово", () => {
+    expect(variantName("Чай", [{ key: "size", value: "100 г" }])).toBe("Чай · 100 г");
+  });
 });

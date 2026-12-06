@@ -4359,7 +4359,6 @@
       "fits": "Fits",
       "forWhom": "Who it is for",
       "form": "Form",
-      "format": "Format",
       "includes": "What is included",
       "level": "Level",
       "licenseType": "Licence",
@@ -4418,10 +4417,6 @@
         "beginner": "beginner",
         "intermediate": "intermediate",
         "advanced": "advanced"
-      },
-      "format": {
-        "studio": "in the studio",
-        "online": "online"
       },
       "transferable": {
         "yes": "yes",
@@ -4640,7 +4635,8 @@
       "action": {
         "book": "Book a place",
         "order": "Order from a seller",
-        "where": "Where to buy"
+        "where": "Where to buy",
+        "book_online": "Book the live class"
       }
     },
     "nearby": {
@@ -4687,7 +4683,21 @@
       "hint": "This passport has no manufacturer, so only the platform can discontinue it or declare a recall."
     },
     "allRubrics": "All rubrics",
-    "rubricPath": "Rubric"
+    "rubricPath": "Rubric",
+    "format": {
+      "axis": "Format",
+      "onsite": "In studio",
+      "online": "Online live",
+      "course": "Video course"
+    },
+    "formatHint": {
+      "onsite": "A class at your venue: schedule, seats, check-in.",
+      "online": "A live class online: schedule and a stream link.",
+      "course": "Recorded lessons a buyer watches any time."
+    },
+    "formats": {
+      "overridden": "Changed for this format: {fields}"
+    }
   },
   "cabinetProducts": {
     "title": "Products",
@@ -4720,7 +4730,12 @@
       "video": "Video",
       "documents": "Documents",
       "kind": "Type of item",
-      "rubric": "Rubric of the class"
+      "rubric": "Rubric of the class",
+      "published": "Published to the Trientes cloud",
+      "general": "Passport details",
+      "variant_created": "Variant added",
+      "variant_values": "Variant options",
+      "format": "Format"
     },
     "category": {
       "food": "Food",
@@ -4920,7 +4935,8 @@
         "details": "Details and description",
         "offer": "My offer",
         "stock": "Availability",
-        "finish": "Preview and publish"
+        "finish": "Preview and publish",
+        "formats": "Formats"
       },
       "blocked": {
         "name": "Enter a name first — a passport without one cannot be saved.",
@@ -4966,7 +4982,15 @@
         "show": "Preview",
         "hide": "Hide preview"
       },
-      "saveNext": "Save and continue"
+      "saveNext": "Save and continue",
+      "formats": {
+        "hint": "One class, up to three formats. Pick what you actually run — only the formats allowed for this direction are shown.",
+        "save": "Create these formats",
+        "pickOne": "Pick at least one format.",
+        "ready": "Created",
+        "tabsHint": "Each format keeps its own price, cashback and schedule — open it to fill them in.",
+        "toTab": "Open «{name}»: price and schedule"
+      }
     },
     "audio": {
       "heading": "Audio version",
@@ -5081,8 +5105,13 @@
         "gtin_invalid": "This barcode does not pass the check digit.",
         "gtin_taken": "This barcode already belongs to another passport.",
         "gtin_taken_draft": "This barcode is held by a passport that is still a draft.",
-        "daily_limit": "Daily limit of new passports reached — continue tomorrow."
-      }
+        "daily_limit": "Daily limit of new passports reached — continue tomorrow.",
+        "format_invalid": "Pick a format from the list.",
+        "format_not_allowed": "This direction does not allow that format.",
+        "formats_required": "Pick at least one format.",
+        "formats_single": "This direction allows a single format, so there is nothing to switch between."
+      },
+      "formatAxisHint": "«Format» is a reserved axis: in-studio and online classes stay services, a video course becomes a digital product."
     },
     "importLink": "Bulk upload",
     "lifecycle": {

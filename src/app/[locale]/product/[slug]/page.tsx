@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound, permanentRedirect, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { setRequestLocale, getTranslations, getFormatter } from "next-intl/server";
 import { SUPPORTED_LOCALES } from "@/lib/locales";
@@ -12,6 +12,13 @@ import { tokenizationReadiness } from "@/lib/products/rules";
 import { passportLevel } from "@/lib/products/level";
 import { templateFor } from "@/lib/products/templates";
 import { VariantPicker, type PickerAxis } from "@/components/product/variant-picker";
+import { FormatSwitch, type FormatOption } from "@/components/product/format-switch";
+import {
+  FORMAT_AXIS,
+  defaultFormatVariant,
+  formatOf,
+  formatsOffered,
+} from "@/lib/products/formats";
 import {
   CUSTOM_AXIS,
   axesOf,
@@ -154,12 +161,19 @@ export default async function ProductPage({
 }) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
-  const [t, format] = await Promise.all([getTranslations("products"), getFormatter()]);
+  // Подписи полей — из области кабинета, как в истории паспорта: набор тот же, и вторая
+  // копия пятнадцати строк разошлась бы с первой (болезнь списка локалей, AU).
+  const [t, tf, format] = await Promise.all([
+    getTranslations("products"),
+    getTranslations("cabinetProducts"),
+    getFormatter(),
+  ]);
 
   const product = await readProductBySlug(slug);
   if (!product) notFound();
   // Дубль ведёт на главный паспорт: две страницы одного товара разошлись бы содержимым.
   if (product.mergedIntoId && product.mergedInto) permanentRedirect(`/${locale}/product/${product.mergedInto.slug}`);
+
   // Снятый надзором паспорт в каталоге не показывается вовсе — **кроме** модератора той
   // очереди, которая его снимала: иначе снятие необратимо через интерфейс, потому что
   // кнопка «Вернуть» живёт на этой же странице (поймано живым прогоном DQ). Тот же приём,
@@ -171,12 +185,34 @@ export default async function ProductPage({
   const draft = product.publishedAt === null;
   if (draft && !(await canSeeDraft(product))) notFound();
 
+  const query = await searchParams;
+  // Виды занятия (слайс DY). Черновой вид в переключатель не идёт: снаружи его нет
+  // (решение DH), и сегмент вёл бы в 404 — свою команду это не касается, ей черновик
+  // показывается целиком.
+  const family = draft || moderator ? product.family : product.family.filter((v) => v.published);
+  const familyFormats = formatsOffered(family);
+  const myFormat = formatOf(product.variantValues);
+  // `?variant=` — та самая «своя ссылка у вида» из ТЗ: принимаем и слаг вида, и ключ
+  // формата, и ведём на канонический адрес вида — иначе у страницы два адреса и дубль
+  // в выдаче.
+  const askedVariant = typeof query["variant"] === "string" ? query["variant"].trim() : "";
+  if (askedVariant) {
+    const target = family.find((v) => v.slug === askedVariant || formatOf(v.values) === askedVariant);
+    if (target && target.slug !== product.slug) redirect(`/${locale}/product/${target.slug}`);
+  }
+  // Модель с осью видов — ядро без цены и кнопки, а ТЗ требует записи за ≤4 шага: сразу
+  // открываем вид по умолчанию. Код 307, не 308: вид по умолчанию меняется, когда
+  // продавец включает и выключает виды, а постоянный редирект браузер кэширует навсегда.
+  if (!product.parentId && familyFormats.length > 0) {
+    const fallback = defaultFormatVariant(family);
+    if (fallback) redirect(`/${locale}/product/${fallback.slug}`);
+  }
+
   const photos = photosOf(product.photos);
   const attributes = attributesOf(product.attributes);
   const documents = documentsOf(product.documents);
 
   // Баннер-экран (ТЗ 10.1): каналы считает чистая функция, пустых не бывает.
-  const query = await searchParams;
   const asked = query["screen"];
   // Первая строка раздела 10: пришёл с витрины предприятия — его предложение первым.
   // Чужой или снятый адрес порядка не меняет, а не отдаёт пустую страницу.
@@ -198,7 +234,11 @@ export default async function ProductPage({
   // (запрос на каждого из пятидесяти продавцов рисовал бы страницу вдвое дольше),
   // действие — чистой функцией по типу позиции, места — с координатами.
   const coins = first ? await readOfferCoins(first) : [];
-  const action = primaryAction({ kind: product.kind, offerCount: offers.offers.length });
+  const action = primaryAction({
+    kind: product.kind,
+    offerCount: offers.offers.length,
+    format: myFormat,
+  });
   const places = nearbyPlaces(offers.offers);
   const shareUrl = `${SITE}/${locale}/product/${product.slug}`;
   const termsText = first
@@ -260,7 +300,16 @@ export default async function ProductPage({
   // Переключатель вариантов (ТЗ WPP 12.1, слайс DT). Оси задал первый вариант модели,
   // подписи считает страница — она знает язык и шаблон, а второй разбор шаблона в
   // браузере разошёлся бы с первым.
-  const familyAxes = axesOf(product.family);
+  const familyAxes = axesOf(family).filter((axis) => axis.key !== FORMAT_AXIS);
+  const formatOptions: FormatOption[] = familyFormats.map((f) => {
+    const target = family.find((v) => formatOf(v.values) === f);
+    return {
+      format: f,
+      label: t(`format.${f}`),
+      href: `/${locale}/product/${target?.slug ?? product.slug}`,
+      current: f === myFormat,
+    };
+  });
   const pickerAxes: PickerAxis[] = familyAxes.map((axis) => {
     const field = attrLabels.get(axis.key);
     const title =
@@ -273,8 +322,8 @@ export default async function ProductPage({
     return {
       key: axisKey(axis),
       label: title,
-      options: axisOptions(product.family, axis).map((value) => {
-        const target = pickVariant(product.family, axis, value, product.variantValues);
+      options: axisOptions(family, axis).map((value) => {
+        const target = pickVariant(family, axis, value, product.variantValues);
         return {
           value,
           label: attrValueLabel({ key: axis.key, value, unit: field?.unit }, t),
@@ -441,6 +490,20 @@ export default async function ProductPage({
               </>
             ) : null}
           </div>
+
+          {/* Виды занятия (ТЗ «Переключатель в карточке»): сегменты с фиксированными
+              словами стоят выше чипов — вид меняет цену, кнопку и детали, а размер
+              только цену. */}
+          <FormatSwitch
+            options={formatOptions}
+            hint={
+              product.overridden.length > 0
+                ? t("formats.overridden", {
+                    fields: product.overridden.map((f) => tf(`field.${f}`)).join(", "),
+                  })
+                : null
+            }
+          />
 
           {/* Блок «вариант» (ТЗ 12.1): переключатель стоит над ценой — у размеров она
               разная, и выбрать вариант надо прежде, чем читать цену. */}

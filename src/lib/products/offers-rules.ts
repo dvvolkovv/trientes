@@ -45,6 +45,13 @@ export function isServiceUnit(unit: string): boolean {
   return SERVICE_UNITS.has(unit);
 }
 
+/**
+ * Тот же набор для условий запроса. Выборки писали его руками (`["service", "hour"]`) —
+ * и занятие с единицей «место» на карте не находилось вовсе, хотя место у него есть:
+ * поймано живым прогоном DY. Список один, копий больше нет.
+ */
+export const SERVICE_UNIT_LIST: string[] = [...SERVICE_UNITS];
+
 /** Ставка ниже — это не кэшбэк, выше — почти наверняка набрали 500 вместо 5,00. */
 export const CASHBACK_MIN = 0.1;
 export const CASHBACK_MAX = 50;

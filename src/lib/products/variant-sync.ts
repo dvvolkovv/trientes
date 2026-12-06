@@ -5,6 +5,8 @@
  * «Чай · 100 г» после переименования модели осталось бы от прежнего товара.
  */
 import { prisma } from "@/lib/prisma";
+import { formatOf, kindForFormat } from "@/lib/products/formats";
+import { variantValueWords } from "@/lib/products/format-words";
 import { parseVariantValues, variantName } from "@/lib/products/variants";
 
 export async function syncVariantsToParent(parent: {
@@ -19,25 +21,29 @@ export async function syncVariantsToParent(parent: {
 }): Promise<number> {
   const variants = await prisma.product.findMany({
     where: { parentId: parent.id, deletedAt: null },
-    select: { id: true, name: true, variantValues: true },
+    select: { id: true, name: true, kind: true, variantValues: true },
   });
   if (variants.length === 0) return 0;
+  // Тип позиции у вида **свой**: он следует из вида (очно и онлайн — занятие, видеокурс —
+  // цифровой товар, слайс DY). До DY тип переносился от модели, и «очно» с «видеокурсом»
+  // в одном паспорте были несовместимы по построению.
   await prisma.product.updateMany({
     where: { parentId: parent.id, deletedAt: null },
     data: {
-      kind: parent.kind as never,
       category: parent.category,
       language: parent.language,
       ...(parent.rubricId === undefined ? {} : { rubricId: parent.rubricId }),
       ...(parent.rubricStyleIds === undefined ? {} : { rubricStyleIds: parent.rubricStyleIds }),
     },
   });
-  let renamed = 0;
+  const words = await variantValueWords(parent.language);
   for (const v of variants) {
-    const want = variantName(parent.name, parseVariantValues(v.variantValues));
-    if (want === v.name) continue;
-    await prisma.product.update({ where: { id: v.id }, data: { name: want } });
-    renamed += 1;
+    const values = parseVariantValues(v.variantValues);
+    const format = formatOf(values);
+    const kind = format ? kindForFormat(format) : parent.kind;
+    const name = variantName(parent.name, values, words);
+    if (kind === v.kind && name === v.name) continue;
+    await prisma.product.update({ where: { id: v.id }, data: { kind: kind as never, name } });
   }
   return variants.length;
 }

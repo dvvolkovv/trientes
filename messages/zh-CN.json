@@ -4359,7 +4359,6 @@
       "fits": "适配",
       "forWhom": "适用人群",
       "form": "形式",
-      "format": "格式",
       "includes": "包含内容",
       "level": "等级",
       "licenseType": "许可证",
@@ -4418,10 +4417,6 @@
         "beginner": "初级",
         "intermediate": "中级",
         "advanced": "高级"
-      },
-      "format": {
-        "studio": "在工作室",
-        "online": "在线"
       },
       "transferable": {
         "yes": "是",
@@ -4640,7 +4635,8 @@
       "action": {
         "book": "预订名额",
         "order": "向卖家下单",
-        "where": "在哪里买"
+        "where": "在哪里买",
+        "book_online": "预订直播课程"
       }
     },
     "nearby": {
@@ -4687,7 +4683,21 @@
       "hint": "此产品档案无制造商，因此只有平台可以将其停产或宣布召回。"
     },
     "allRubrics": "所有栏目",
-    "rubricPath": "栏目"
+    "rubricPath": "栏目",
+    "format": {
+      "axis": "形式",
+      "onsite": "线下",
+      "online": "在线直播",
+      "course": "视频课程"
+    },
+    "formatHint": {
+      "onsite": "在您场地开课：日程、座位、签到。",
+      "online": "在线直播课程：日程和直播链接。",
+      "course": "录制课程，买家可随时观看。"
+    },
+    "formats": {
+      "overridden": "对此形式已更改：{fields}"
+    }
   },
   "cabinetProducts": {
     "title": "产品",
@@ -4720,7 +4730,12 @@
       "video": "视频",
       "documents": "文档",
       "kind": "商品类型",
-      "rubric": "课程栏目"
+      "rubric": "课程栏目",
+      "published": "已发布到 Trientes 云",
+      "general": "护照信息",
+      "variant_created": "已添加变体",
+      "variant_values": "变体选项",
+      "format": "形式"
     },
     "category": {
       "food": "食品",
@@ -4920,7 +4935,8 @@
         "details": "详细信息与描述",
         "offer": "我的报价",
         "stock": "库存情况",
-        "finish": "预览并发布"
+        "finish": "预览并发布",
+        "formats": "形式"
       },
       "blocked": {
         "name": "请先输入名称——没有名称的产品护照无法保存.",
@@ -4966,7 +4982,15 @@
         "show": "预览",
         "hide": "隐藏预览"
       },
-      "saveNext": "保存并继续"
+      "saveNext": "保存并继续",
+      "formats": {
+        "hint": "一门课程，最多三种形式。请选择实际开设的形式——仅显示此方向允许的形式。",
+        "save": "创建这些形式",
+        "pickOne": "至少选择一种形式.",
+        "ready": "已创建",
+        "tabsHint": "每种形式都有各自的价格、返现和日程——打开以填写。",
+        "toTab": "打开「{name}」：价格与日程"
+      }
     },
     "audio": {
       "heading": "音频版",
@@ -5081,8 +5105,13 @@
         "gtin_invalid": "此条码未通过校验位。",
         "gtin_taken": "此条码已属于另一份护照。",
         "gtin_taken_draft": "此条码被一份仍为草稿的护照占用。",
-        "daily_limit": "已达到新护照的每日上限 — 请明天继续。"
-      }
+        "daily_limit": "已达到新护照的每日上限 — 请明天继续。",
+        "format_invalid": "从列表中选择一种格式。",
+        "format_not_allowed": "此方向不允许该格式。",
+        "formats_required": "至少选择一种格式。",
+        "formats_single": "此方向仅允许单一格式，因此无可切换。"
+      },
+      "formatAxisHint": "«Format» 是保留轴：线下和线上课程仍为服务，视频课程将变为数字产品。"
     },
     "importLink": "批量上传",
     "lifecycle": {

@@ -1956,7 +1956,7 @@
       "crypto": "Livro-razão cripto",
       "dossiers": "Dossiês de especialistas",
       "classes": "Agenda de aulas",
-      "passes": "Passes",
+      "passes": "Cartões",
       "reviews": "Avaliações e perguntas"
     },
     "tileUnit": {
@@ -4359,7 +4359,6 @@
       "fits": "Compatível com",
       "forWhom": "Para quem é",
       "form": "Forma",
-      "format": "Formato",
       "includes": "O que está incluído",
       "level": "Nível",
       "licenseType": "Licença",
@@ -4418,10 +4417,6 @@
         "beginner": "iniciante",
         "intermediate": "intermediário",
         "advanced": "avançado"
-      },
-      "format": {
-        "studio": "no estúdio",
-        "online": "online"
       },
       "transferable": {
         "yes": "sim",
@@ -4640,7 +4635,8 @@
       "action": {
         "book": "Reservar lugar",
         "order": "Comprar do vendedor",
-        "where": "Onde comprar"
+        "where": "Onde comprar",
+        "book_online": "Reservar a aula ao vivo"
       }
     },
     "nearby": {
@@ -4687,7 +4683,21 @@
       "hint": "Este passaporte não tem fabricante; portanto, somente a plataforma pode descontinuá-lo ou declarar um recall."
     },
     "allRubrics": "Todas as rubricas",
-    "rubricPath": "Rubrica"
+    "rubricPath": "Rubrica",
+    "format": {
+      "axis": "Formato",
+      "onsite": "No estúdio",
+      "online": "Ao vivo online",
+      "course": "Curso em vídeo"
+    },
+    "formatHint": {
+      "onsite": "Uma aula no seu local: agenda, vagas, check-in.",
+      "online": "Uma aula ao vivo online: agenda e um link da transmissão.",
+      "course": "Aulas gravadas que o comprador assiste a qualquer momento."
+    },
+    "formats": {
+      "overridden": "Alterado para este formato: {fields}"
+    }
   },
   "cabinetProducts": {
     "title": "Produtos",
@@ -4720,7 +4730,12 @@
       "video": "Vídeo",
       "documents": "Documentos",
       "kind": "Tipo de item",
-      "rubric": "Rubrica da aula"
+      "rubric": "Rubrica da aula",
+      "published": "Publicado na nuvem Trientes",
+      "general": "Detalhes do passaporte",
+      "variant_created": "Variação adicionada",
+      "variant_values": "Opções da variação",
+      "format": "Formato"
     },
     "category": {
       "food": "Alimentos",
@@ -4920,7 +4935,8 @@
         "details": "Detalhes e descrição",
         "offer": "Minha oferta",
         "stock": "Disponibilidade",
-        "finish": "Pré-visualizar e publicar"
+        "finish": "Pré-visualizar e publicar",
+        "formats": "Formatos"
       },
       "blocked": {
         "name": "Digite um nome primeiro — um passaporte sem nome não pode ser salvo.",
@@ -4966,7 +4982,15 @@
         "show": "Prévia",
         "hide": "Ocultar prévia"
       },
-      "saveNext": "Salvar e continuar"
+      "saveNext": "Salvar e continuar",
+      "formats": {
+        "hint": "Uma aula, até três formatos. Escolha o que você realmente oferece — apenas os formatos permitidos para esta categoria são mostrados.",
+        "save": "Criar esses formatos",
+        "pickOne": "Escolha pelo menos um formato.",
+        "ready": "Criado",
+        "tabsHint": "Cada formato tem seu próprio preço, cashback e agenda — abra para preenchê-los.",
+        "toTab": "Abrir «{name}»: preço e agenda"
+      }
     },
     "audio": {
       "heading": "Versão em áudio",
@@ -5081,8 +5105,13 @@
         "gtin_invalid": "Este código de barras não passa no dígito verificador.",
         "gtin_taken": "Este código de barras já pertence a outro passaporte.",
         "gtin_taken_draft": "Este código de barras pertence a um passaporte que ainda é rascunho.",
-        "daily_limit": "Limite diário de novos passaportes atingido — continue amanhã."
-      }
+        "daily_limit": "Limite diário de novos passaportes atingido — continue amanhã.",
+        "format_invalid": "Escolha um formato da lista.",
+        "format_not_allowed": "Esta categoria não permite esse formato.",
+        "formats_required": "Escolha pelo menos um formato.",
+        "formats_single": "Esta categoria permite apenas um formato, portanto não há nada para alternar."
+      },
+      "formatAxisHint": "«Formato» é um eixo reservado: aulas presenciais e online continuam sendo serviços, um curso em vídeo se torna um produto digital."
     },
     "importLink": "Upload em massa",
     "lifecycle": {

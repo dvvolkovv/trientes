@@ -43,11 +43,12 @@ const BY_KIND: Record<ProductKind, readonly AttrField[]> = {
   ],
   CLASS: [
     // Минимум шаблона «Занятие» из раздела 11 ТЗ: стиль, уровень, длительность, язык,
-    // максимум участников, формат, что взять с собой, противопоказания.
+    // максимум участников, что взять с собой, противопоказания. Формата тут нет
+    // намеренно: он стал осью паспорта (слайс DY), и два автора одного факта расошлись
+    // бы — продавец объявил бы вид «онлайн» и характеристику «в студии» (правило BI).
     { key: "style", type: "text", level: 2 },
     { key: "level", type: "select", options: ["beginner", "intermediate", "advanced"], level: 2 },
     { key: "duration", type: "number", unit: "min", level: 2 },
-    { key: "format", type: "select", options: ["studio", "online"], level: 2 },
     { key: "capacity", type: "number", unit: "place", level: 2 },
     { key: "forWhom", type: "text", level: 2 },
     { key: "bringWith", type: "text", level: 3 },

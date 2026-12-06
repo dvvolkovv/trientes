@@ -11,9 +11,20 @@
  * (ТЗ 6.1), модели которого в проекте нет вовсе, а шаг без единого действия — обещание,
  * а не шаг (правило BI «обманка хуже отказа»).
  */
+import { offersFormats } from "@/lib/products/formats";
 import { kindSpec } from "@/lib/products/kinds";
 
-export const WIZARD_STEPS = ["find", "kind", "category", "basics", "details", "offer", "stock", "finish"] as const;
+export const WIZARD_STEPS = [
+  "find",
+  "kind",
+  "category",
+  "basics",
+  "details",
+  "formats",
+  "offer",
+  "stock",
+  "finish",
+] as const;
 export type WizardStep = (typeof WIZARD_STEPS)[number];
 
 export type WizardMode = "create" | "sell";
@@ -28,7 +39,21 @@ export type WizardContext = {
   canStock: boolean;
   /** Право на раздел «Расписание занятий» (слайс DI) — шаг слотов у занятия. */
   canClasses: boolean;
+  /**
+   * Виды, разрешённые направлением справочника (слайс DX). Два и больше — у паспорта
+   * появляется шаг видов, и тогда цена с расписанием принадлежат **виду**, а не ядру
+   * (ТЗ: «каждая вкладка хранит только свои поля, цену и наличие»).
+   */
+  formatsAllowed?: readonly string[];
 };
+
+/**
+ * Есть ли шаг видов. Направление с одним разрешённым видом его не получает: переключатель
+ * с одной кнопкой — обманка (правило BI), а паспорт сам и есть этот вид.
+ */
+export function formatsStepApplies(ctx: WizardContext): boolean {
+  return ctx.mode === "create" && offersFormats(ctx.formatsAllowed ?? []);
+}
 
 /**
  * Есть ли шаг наличия. У типа, наличие которого не меряется вовсе (цифровой товар,
@@ -47,14 +72,27 @@ export function wizardSteps(ctx: WizardContext): WizardStep[] {
   const out: WizardStep[] = ["find"];
   // Чужой паспорт мастер не правит: его свойства — дело хозяина, а наше дело цена.
   if (ctx.mode === "create") out.push("kind", "category", "basics", "details");
-  if (ctx.canPrice) out.push("offer");
-  if (stockStepApplies(ctx)) out.push("stock");
+  if (formatsStepApplies(ctx)) {
+    // У паспорта с видами цена и расписание задаются у каждого вида: предложение у
+    // самого ядра означало бы две цены на одно занятие (правило BI «у числа один
+    // автор»). Поэтому вместо шагов цены и наличия — шаг видов со ссылками в них.
+    out.push("formats");
+  } else {
+    if (ctx.canPrice) out.push("offer");
+    if (stockStepApplies(ctx)) out.push("stock");
+  }
   out.push("finish");
   return out;
 }
 
 /** Шаги, которым нужна уже заведённая строка паспорта: до неё им нечего сохранять. */
-const NEEDS_PASSPORT: ReadonlySet<WizardStep> = new Set<WizardStep>(["details", "offer", "stock", "finish"]);
+const NEEDS_PASSPORT: ReadonlySet<WizardStep> = new Set<WizardStep>([
+  "details",
+  "formats",
+  "offer",
+  "stock",
+  "finish",
+]);
 
 export function needsPassport(step: WizardStep): boolean {
   return NEEDS_PASSPORT.has(step);

@@ -4359,7 +4359,6 @@
       "fits": "Odgovara",
       "forWhom": "Za koga je",
       "form": "Oblik",
-      "format": "Format",
       "includes": "Što je uključeno",
       "level": "Razina",
       "licenseType": "Licenca",
@@ -4418,10 +4417,6 @@
         "beginner": "početnik",
         "intermediate": "srednji",
         "advanced": "napredni"
-      },
-      "format": {
-        "studio": "u studiju",
-        "online": "na mreži"
       },
       "transferable": {
         "yes": "da",
@@ -4640,7 +4635,8 @@
       "action": {
         "book": "Rezervirati mjesto",
         "order": "Naručiti od prodavatelja",
-        "where": "Gdje kupiti"
+        "where": "Gdje kupiti",
+        "book_online": "Rezervirati nastavu uživo"
       }
     },
     "nearby": {
@@ -4687,7 +4683,21 @@
       "hint": "Ova putovnica nema proizvođača, stoga samo platforma može prekinuti proizvodnju ili proglasiti opoziv."
     },
     "allRubrics": "Sve rubrike",
-    "rubricPath": "Rubrika"
+    "rubricPath": "Rubrika",
+    "format": {
+      "axis": "Format",
+      "onsite": "U studiju",
+      "online": "Online uživo",
+      "course": "Video tečaj"
+    },
+    "formatHint": {
+      "onsite": "Nastava u vašem prostoru: raspored, mjesta, prijava.",
+      "online": "Nastava uživo online: raspored i poveznica za prijenos.",
+      "course": "Snimljene lekcije koje kupac može gledati u bilo koje vrijeme."
+    },
+    "formats": {
+      "overridden": "Promijenjeno za ovaj format: {fields}"
+    }
   },
   "cabinetProducts": {
     "title": "Proizvodi",
@@ -4720,7 +4730,12 @@
       "video": "Videozapis",
       "documents": "Dokumenti",
       "kind": "Vrsta artikla",
-      "rubric": "Rubrika tečaja"
+      "rubric": "Rubrika tečaja",
+      "published": "Objavljeno u Trientes oblaku",
+      "general": "Podaci putovnice",
+      "variant_created": "Varijanta dodana",
+      "variant_values": "Opcije varijante",
+      "format": "Format"
     },
     "category": {
       "food": "Hrana",
@@ -4920,7 +4935,8 @@
         "details": "Pojedinosti i opis",
         "offer": "Moja ponuda",
         "stock": "Dostupnost",
-        "finish": "Pregled i objava"
+        "finish": "Pregled i objava",
+        "formats": "Formati"
       },
       "blocked": {
         "name": "Prvo unijeti naziv — putovnicu bez njega nije moguće spremiti.",
@@ -4966,7 +4982,15 @@
         "show": "Pregled",
         "hide": "Sakriti pregled"
       },
-      "saveNext": "Spremi i nastavi"
+      "saveNext": "Spremi i nastavi",
+      "formats": {
+        "hint": "Jedan tečaj, do tri formata. Odaberite ono što doista vodite — prikazuju se samo formati dopušteni za ovaj smjer.",
+        "save": "Stvorite ove formate",
+        "pickOne": "Odaberite barem jedan format.",
+        "ready": "Stvoreno",
+        "tabsHint": "Svaki format ima vlastitu cijenu, povrat novca i raspored — otvorite ga da ih popunite.",
+        "toTab": "Otvorite «{name}»: cijena i raspored"
+      }
     },
     "audio": {
       "heading": "Audio verzija",
@@ -5081,8 +5105,13 @@
         "gtin_invalid": "Ovaj barkod ne prolazi provjeru kontrolne znamenke.",
         "gtin_taken": "Ovaj barkod već pripada drugoj putovnici.",
         "gtin_taken_draft": "Ovaj barkod drži putovnica koja je još u nacrtu.",
-        "daily_limit": "Dosegnut je dnevni limit novih putovnica — nastavite sutra."
-      }
+        "daily_limit": "Dosegnut je dnevni limit novih putovnica — nastavite sutra.",
+        "format_invalid": "Odaberite format s popisa.",
+        "format_not_allowed": "Ovaj smjer ne dopušta taj format.",
+        "formats_required": "Odaberite barem jedan format.",
+        "formats_single": "Ovaj smjer dopušta samo jedan format, pa se nema između čega prebacivati."
+      },
+      "formatAxisHint": "«Format» je rezervirana os: nastava u studiju i online nastava ostaju usluge, video tečaj postaje digitalni proizvod."
     },
     "importLink": "Skupno učitavanje",
     "lifecycle": {

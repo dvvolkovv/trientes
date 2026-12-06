@@ -4359,7 +4359,6 @@
       "fits": "Vhodné pre",
       "forWhom": "Pre koho je určené",
       "form": "Forma",
-      "format": "Formát",
       "includes": "Čo je súčasťou",
       "level": "Úroveň",
       "licenseType": "Licencia",
@@ -4418,10 +4417,6 @@
         "beginner": "začiatočník",
         "intermediate": "stredne pokročilý",
         "advanced": "pokročilý"
-      },
-      "format": {
-        "studio": "v štúdiu",
-        "online": "online"
       },
       "transferable": {
         "yes": "áno",
@@ -4640,7 +4635,8 @@
       "action": {
         "book": "Rezervovať miesto",
         "order": "Objednať od predajcu",
-        "where": "Kde kúpiť"
+        "where": "Kde kúpiť",
+        "book_online": "Zarezervovať živú lekciu"
       }
     },
     "nearby": {
@@ -4687,7 +4683,21 @@
       "hint": "Tento pas nemá výrobcu, takže iba platforma môže ukončiť jeho výrobu alebo vyhlásiť stiahnutie."
     },
     "allRubrics": "Všetky rubriky",
-    "rubricPath": "Rubrika"
+    "rubricPath": "Rubrika",
+    "format": {
+      "axis": "Formát",
+      "onsite": "V štúdiu",
+      "online": "Online naživo",
+      "course": "Videokurz"
+    },
+    "formatHint": {
+      "onsite": "Hodina vo vašich priestoroch: rozvrh, miesta, check-in.",
+      "online": "Živá hodina online: rozvrh a odkaz na stream.",
+      "course": "Nahraté lekcie, ktoré si kupujúci pozrie kedykoľvek."
+    },
+    "formats": {
+      "overridden": "Zmenené pre tento formát: {fields}"
+    }
   },
   "cabinetProducts": {
     "title": "Produkty",
@@ -4720,7 +4730,12 @@
       "video": "Video",
       "documents": "Dokumenty",
       "kind": "Typ položky",
-      "rubric": "Rubrika kurzu"
+      "rubric": "Rubrika kurzu",
+      "published": "Zverejnené v cloude Trientes",
+      "general": "Údaje pasu",
+      "variant_created": "Varianta pridaná",
+      "variant_values": "Možnosti variantu",
+      "format": "Formát"
     },
     "category": {
       "food": "Potraviny",
@@ -4920,7 +4935,8 @@
         "details": "Detaily a popis",
         "offer": "Moja ponuka",
         "stock": "Dostupnosť",
-        "finish": "Náhľad a publikovanie"
+        "finish": "Náhľad a publikovanie",
+        "formats": "Formáty"
       },
       "blocked": {
         "name": "Najprv zadajte názov — pas bez neho nemožno uložiť.",
@@ -4966,7 +4982,15 @@
         "show": "Náhľad",
         "hide": "Skryť náhľad"
       },
-      "saveNext": "Uložiť a pokračovať"
+      "saveNext": "Uložiť a pokračovať",
+      "formats": {
+        "hint": "Jedna hodina, najviac tri formáty. Vyberte to, čo skutočne robíte — zobrazia sa iba formáty povolené pre tento smer.",
+        "save": "Vytvoriť tieto formáty",
+        "pickOne": "Vyberte aspoň jeden formát.",
+        "ready": "Vytvorené",
+        "tabsHint": "Každý formát má vlastnú cenu, cashback a rozvrh — otvorte ho a vyplňte ich.",
+        "toTab": "Otvoriť «{name}»: cena a rozvrh"
+      }
     },
     "audio": {
       "heading": "Audio verzia",
@@ -5081,8 +5105,13 @@
         "gtin_invalid": "Tento čiarový kód neprejde kontrolnou číslicou.",
         "gtin_taken": "Tento čiarový kód už patrí inému pasu.",
         "gtin_taken_draft": "Tento čiarový kód je priradený k pasu, ktorý je ešte v koncepte.",
-        "daily_limit": "Denný limit nových pasov dosiahnutý — pokračujte zajtra."
-      }
+        "daily_limit": "Denný limit nových pasov dosiahnutý — pokračujte zajtra.",
+        "format_invalid": "Vyberte formát zo zoznamu.",
+        "format_not_allowed": "Tento smer tento formát nepovoľuje.",
+        "formats_required": "Vyberte aspoň jeden formát.",
+        "formats_single": "Tento smer povoľuje len jeden formát, takže nie je medzi čím prepínať."
+      },
+      "formatAxisHint": "«Formát» je vyhradená os: hodiny v štúdiu a online zostávajú službami, videokurz je digitálny produkt."
     },
     "importLink": "Hromadné nahratie",
     "lifecycle": {

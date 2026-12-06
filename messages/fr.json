@@ -4359,7 +4359,6 @@
       "fits": "Convient à",
       "forWhom": "Pour qui",
       "form": "Forme",
-      "format": "Format",
       "includes": "Ce qui est inclus",
       "level": "Niveau",
       "licenseType": "Licence",
@@ -4418,10 +4417,6 @@
         "beginner": "débutant",
         "intermediate": "intermédiaire",
         "advanced": "avancé"
-      },
-      "format": {
-        "studio": "en studio",
-        "online": "en ligne"
       },
       "transferable": {
         "yes": "oui",
@@ -4640,7 +4635,8 @@
       "action": {
         "book": "Réserver une place",
         "order": "Commander auprès d'un vendeur",
-        "where": "Où acheter"
+        "where": "Où acheter",
+        "book_online": "Réserver le cours en direct"
       }
     },
     "nearby": {
@@ -4687,7 +4683,21 @@
       "hint": "Ce passeport n’a pas de fabricant, donc seule la plateforme peut le marquer comme arrêté ou déclarer un rappel"
     },
     "allRubrics": "Toutes les rubriques",
-    "rubricPath": "Rubrique"
+    "rubricPath": "Rubrique",
+    "format": {
+      "axis": "Format",
+      "onsite": "En studio",
+      "online": "En ligne en direct",
+      "course": "Cours vidéo"
+    },
+    "formatHint": {
+      "onsite": "Un cours dans vos locaux: horaires, places, enregistrement.",
+      "online": "Un cours en direct en ligne: horaires et lien de diffusion.",
+      "course": "Leçons enregistrées qu’un acheteur peut regarder à tout moment."
+    },
+    "formats": {
+      "overridden": "Modifié pour ce format: {fields}"
+    }
   },
   "cabinetProducts": {
     "title": "Produits",
@@ -4720,7 +4730,12 @@
       "video": "Vidéo",
       "documents": "Documents",
       "kind": "Type d'article",
-      "rubric": "Rubrique de la classe"
+      "rubric": "Rubrique de la classe",
+      "published": "Publié sur le cloud Trientes",
+      "general": "Informations du passeport",
+      "variant_created": "Variante ajoutée",
+      "variant_values": "Options de variante",
+      "format": "Format"
     },
     "category": {
       "food": "Alimentation",
@@ -4920,7 +4935,8 @@
         "details": "Détails et description",
         "offer": "Mon offre",
         "stock": "Disponibilité",
-        "finish": "Aperçu et publication"
+        "finish": "Aperçu et publication",
+        "formats": "Formats"
       },
       "blocked": {
         "name": "Saisissez d'abord un nom — un passeport sans nom ne peut pas être enregistré.",
@@ -4966,7 +4982,15 @@
         "show": "Aperçu",
         "hide": "Masquer l’aperçu"
       },
-      "saveNext": "Enregistrer et continuer"
+      "saveNext": "Enregistrer et continuer",
+      "formats": {
+        "hint": "Une classe, jusqu’à trois formats. Choisissez ce que vous proposez réellement — seuls les formats autorisés pour cette direction sont affichés.",
+        "save": "Créer ces formats",
+        "pickOne": "Choisissez au moins un format.",
+        "ready": "Créés",
+        "tabsHint": "Chaque format conserve son propre prix, cashback et planning — ouvrez-le pour les renseigner.",
+        "toTab": "Ouvrir «{name}»: prix et planning"
+      }
     },
     "audio": {
       "heading": "Version audio",
@@ -5081,8 +5105,13 @@
         "gtin_invalid": "Ce code-barres ne passe pas le chiffre de contrôle.",
         "gtin_taken": "Ce code-barres appartient déjà à un autre passeport.",
         "gtin_taken_draft": "Ce code-barres est détenu par un passeport qui est encore un brouillon.",
-        "daily_limit": "Limite quotidienne de nouveaux passeports atteinte — reprenez demain."
-      }
+        "daily_limit": "Limite quotidienne de nouveaux passeports atteinte — reprenez demain.",
+        "format_invalid": "Choisissez un format dans la liste.",
+        "format_not_allowed": "Cette direction n’autorise pas ce format.",
+        "formats_required": "Choisissez au moins un format.",
+        "formats_single": "Cette direction n’autorise qu’un seul format, donc aucun basculement possible."
+      },
+      "formatAxisHint": "«Format» est un axe réservé : les cours en studio et en ligne restent des services, un cours vidéo devient un produit numérique."
     },
     "importLink": "Importation en masse",
     "lifecycle": {

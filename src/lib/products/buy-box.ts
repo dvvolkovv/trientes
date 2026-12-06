@@ -6,6 +6,7 @@
  * столбце и закреплённая снизу полоса на телефоне. Вторая копия правила в браузере
  * разошлась бы с первой — живой прогон BX уже показал цену двух сборок одной витрины.
  */
+import { formatActionKey, type ProductFormat } from "@/lib/products/formats";
 import { kindSpec } from "@/lib/products/kinds";
 
 /**
@@ -15,13 +16,16 @@ import { kindSpec } from "@/lib/products/kinds";
  * настоящая (слайс DI).
  * `order` — заказать у продавца: услуга и бронь ресурса продаются разговором, брони
  * ресурса в проекте нет вовсе.
- * `where` — у кого купить: товар, цифровой товар, абонемент.
+ * `book_online` — записаться на трансляцию: то же действие, но слова свои, потому что
+ * идти никуда не нужно (ТЗ конструктора занятий, «Переключатель в карточке»).
+ * `where` — у кого купить: товар, цифровой товар, абонемент. Видеокурс попадает сюда
+ * же: ТЗ просит «Купить курс», а платежа по позиции не существует (слайс DY).
  *
  * Слова «Купить» среди ключей нет намеренно: платежа по позиции не существует ни
  * одного (живой запрос к службе оплаты 5 декабря), а кнопка, за которой нет оплаты,
  * хуже её отсутствия (правило BI).
  */
-export type PrimaryActionKey = "book" | "order" | "where";
+export type PrimaryActionKey = "book" | "book_online" | "order" | "where";
 
 export type PrimaryAction = {
   key: PrimaryActionKey;
@@ -39,11 +43,16 @@ export type PrimaryAction = {
 export function primaryAction({
   kind,
   offerCount,
+  format = null,
 }: {
   kind: string;
   offerCount: number;
+  /** Вид занятия (слайс DY): от него зависят слова на кнопке, но не само действие. */
+  format?: ProductFormat | null;
 }): PrimaryAction | null {
-  if (kindSpec(kind).meter === "slots") return { key: "book", anchor: "schedule" };
+  if (kindSpec(kind).meter === "slots") {
+    return { key: formatActionKey(format) ?? "book", anchor: "schedule" };
+  }
   if (offerCount === 0) return null;
   return kind === "SERVICE" || kind === "BOOKING"
     ? { key: "order", anchor: "where-to-buy" }

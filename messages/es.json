@@ -4359,7 +4359,6 @@
       "fits": "Compatibilidad",
       "forWhom": "Para quién",
       "form": "Forma",
-      "format": "Formato",
       "includes": "Qué incluye",
       "level": "Nivel",
       "licenseType": "Licencia",
@@ -4418,10 +4417,6 @@
         "beginner": "principiante",
         "intermediate": "intermedio",
         "advanced": "avanzado"
-      },
-      "format": {
-        "studio": "en el estudio",
-        "online": "en línea"
       },
       "transferable": {
         "yes": "sí",
@@ -4640,7 +4635,8 @@
       "action": {
         "book": "Reservar una plaza",
         "order": "Pedir a un vendedor",
-        "where": "Dónde comprar"
+        "where": "Dónde comprar",
+        "book_online": "Reservar la clase en vivo"
       }
     },
     "nearby": {
@@ -4687,7 +4683,21 @@
       "hint": "Este pasaporte no tiene fabricante, así que solo la plataforma puede descatalogarlo o declarar una retirada"
     },
     "allRubrics": "Todas las rúbricas",
-    "rubricPath": "Rúbrica"
+    "rubricPath": "Rúbrica",
+    "format": {
+      "axis": "Formato",
+      "onsite": "En el estudio",
+      "online": "En línea en vivo",
+      "course": "Curso en video"
+    },
+    "formatHint": {
+      "onsite": "Una clase en tu sede: horario, asientos, registro.",
+      "online": "Una clase en vivo en línea: horario y un enlace de transmisión.",
+      "course": "Lecciones grabadas que un comprador ve en cualquier momento."
+    },
+    "formats": {
+      "overridden": "Cambiado para este formato: {fields}"
+    }
   },
   "cabinetProducts": {
     "title": "Productos",
@@ -4720,7 +4730,12 @@
       "video": "Vídeo",
       "documents": "Documentos",
       "kind": "Tipo de artículo",
-      "rubric": "Rúbrica de la clase"
+      "rubric": "Rúbrica de la clase",
+      "published": "Publicado en la nube de Trientes",
+      "general": "Datos del pasaporte",
+      "variant_created": "Variante añadida",
+      "variant_values": "Opciones de variante",
+      "format": "Formato"
     },
     "category": {
       "food": "Alimentos",
@@ -4920,7 +4935,8 @@
         "details": "Detalles y descripción",
         "offer": "Mi oferta",
         "stock": "Disponibilidad",
-        "finish": "Previsualizar y publicar"
+        "finish": "Previsualizar y publicar",
+        "formats": "Formatos"
       },
       "blocked": {
         "name": "Introduce primero un nombre — un pasaporte sin él no se puede guardar.",
@@ -4966,7 +4982,15 @@
         "show": "Vista previa",
         "hide": "Ocultar vista previa"
       },
-      "saveNext": "Guardar y continuar"
+      "saveNext": "Guardar y continuar",
+      "formats": {
+        "hint": "Una clase, hasta tres formatos. Elige lo que realmente ofreces — solo se muestran los formatos permitidos para esta dirección.",
+        "save": "Crear estos formatos",
+        "pickOne": "Elige al menos un formato.",
+        "ready": "Creado",
+        "tabsHint": "Cada formato mantiene su propio precio, cashback y horario — ábrelo para completarlos.",
+        "toTab": "Abrir «{name}»: precio y horario"
+      }
     },
     "audio": {
       "heading": "Versión de audio",
@@ -5081,8 +5105,13 @@
         "gtin_invalid": "Este código de barras no pasa el dígito de control.",
         "gtin_taken": "Este código de barras ya pertenece a otro pasaporte.",
         "gtin_taken_draft": "Este código de barras lo tiene un pasaporte que aún es un borrador.",
-        "daily_limit": "Se alcanzó el límite diario de pasaportes nuevos — continúa mañana."
-      }
+        "daily_limit": "Se alcanzó el límite diario de pasaportes nuevos — continúa mañana.",
+        "format_invalid": "Elige un formato de la lista.",
+        "format_not_allowed": "Esta dirección no permite ese formato.",
+        "formats_required": "Elige al menos un formato.",
+        "formats_single": "Esta dirección permite un único formato, por lo que no hay nada entre lo que alternar."
+      },
+      "formatAxisHint": "«Formato» es un eje reservado: las clases en estudio y en línea siguen siendo servicios, un curso en video se convierte en un producto digital."
     },
     "importLink": "Carga masiva",
     "lifecycle": {

@@ -77,7 +77,10 @@ describe("шаблон атрибутов", () => {
 
   it("шаблон занятия несёт минимум из раздела 11 ТЗ", () => {
     const keys = templateFor("CLASS", "services").map((f) => f.key);
-    for (const k of ["style", "level", "duration", "format", "capacity", "forWhom"]) expect(keys).toContain(k);
+    // `format` из шаблона ушёл в слайсе DY: вид стал осью паспорта, и держать оба
+    // значило бы иметь двух авторов одного факта — продавец объявил бы вид «онлайн» и
+    // характеристику «в студии» (правило BI).
+    for (const k of ["style", "level", "duration", "capacity", "forWhom"]) expect(keys).toContain(k);
   });
 
   it("число проверяется числом, закрытый список — своим значением", () => {

@@ -99,6 +99,10 @@ const GLOSSARY: Record<string, string> = {
     "section (top level of the rubric tree) → раздел; direction (second level) → направление",
     "style (third level, e.g. hatha yoga) → стиль; field template → шаблон полей",
     "field library → библиотека полей; format (on site / online / video course) → вид",
+    // Слайс DY: три вида в одном паспорте. Слова переключателя названы в самом ТЗ, и
+    // «формат» в них не входит: у нас это «вид занятия» (решение DX выше).
+    "in studio → в студии; online live → онлайн live; video course → видеокурс",
+    "tab (a format inside one passport) → вкладка вида; switcher → переключатель",
     // Живой прогон DX: «catalogue» в разделе рубрик перевелось «номенклатурой» —
     // слово из глоссария DU про массовую загрузку. Публичный каталог это каталог.
     "catalogue (the public product catalogue) → каталог (номенклатура — только про массовую загрузку)",

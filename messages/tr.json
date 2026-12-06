@@ -4359,7 +4359,6 @@
       "fits": "Uyumlu olduğu",
       "forWhom": "Kimler için",
       "form": "Biçim",
-      "format": "Biçim",
       "includes": "Neler dahil",
       "level": "Seviye",
       "licenseType": "Lisans",
@@ -4418,10 +4417,6 @@
         "beginner": "başlangıç",
         "intermediate": "orta",
         "advanced": "ileri"
-      },
-      "format": {
-        "studio": "stüdyoda",
-        "online": "çevrimiçi"
       },
       "transferable": {
         "yes": "evet",
@@ -4640,7 +4635,8 @@
       "action": {
         "book": "Yer ayırt",
         "order": "Satıcıdan sipariş ver",
-        "where": "Nereden alınır"
+        "where": "Nereden alınır",
+        "book_online": "Canlı dersi ayırt"
       }
     },
     "nearby": {
@@ -4687,7 +4683,21 @@
       "hint": "Bu pasaportun bir üreticisi yok, bu yüzden yalnızca platform bunun üretimini durdurabilir veya geri çağırma ilan edebilir."
     },
     "allRubrics": "Tüm rubrikler",
-    "rubricPath": "Rubrik"
+    "rubricPath": "Rubrik",
+    "format": {
+      "axis": "Biçim",
+      "onsite": "Stüdyoda",
+      "online": "Çevrimiçi canlı",
+      "course": "Video kursu"
+    },
+    "formatHint": {
+      "onsite": "Mekânınızda bir ders: program, yerler, yoklama.",
+      "online": "Çevrimiçi canlı ders: program ve yayın bağlantısı.",
+      "course": "Alıcının istediği zaman izlediği kaydedilmiş dersler."
+    },
+    "formats": {
+      "overridden": "Bu biçim için değiştirildi: {fields}"
+    }
   },
   "cabinetProducts": {
     "title": "Ürünler",
@@ -4720,7 +4730,12 @@
       "video": "Video",
       "documents": "Belgeler",
       "kind": "Ürün türü",
-      "rubric": "Sınıfın rubriği"
+      "rubric": "Sınıfın rubriği",
+      "published": "Trientes bulutuna yayımlandı",
+      "general": "Pasaport bilgileri",
+      "variant_created": "Varyant eklendi",
+      "variant_values": "Varyant seçenekleri",
+      "format": "Biçim"
     },
     "category": {
       "food": "Gıda",
@@ -4920,7 +4935,8 @@
         "details": "Ayrıntılar ve açıklama",
         "offer": "Teklifim",
         "stock": "Uygunluk",
-        "finish": "Önizle ve yayımla"
+        "finish": "Önizle ve yayımla",
+        "formats": "Biçimler"
       },
       "blocked": {
         "name": "Önce bir ad girin — adı olmayan bir pasaport kaydedilemez.",
@@ -4966,7 +4982,15 @@
         "show": "Önizleme",
         "hide": "Önizlemeyi gizle"
       },
-      "saveNext": "Kaydet ve devam et"
+      "saveNext": "Kaydet ve devam et",
+      "formats": {
+        "hint": "Tek bir ders, en fazla üç biçim. Gerçekte yürüttüklerinizi seçin — bu yön için izin verilen biçimler gösterilir.",
+        "save": "Bu biçimleri oluştur",
+        "pickOne": "En az bir biçim seçin.",
+        "ready": "Oluşturuldu",
+        "tabsHint": "Her biçimin kendi fiyatı, cashback ve programı vardır — doldurmak için açın.",
+        "toTab": "«{name}» öğesini aç: fiyat ve program"
+      }
     },
     "audio": {
       "heading": "Sesli sürüm",
@@ -5081,8 +5105,13 @@
         "gtin_invalid": "Bu barkod kontrol basamağı doğrulamasını geçmiyor.",
         "gtin_taken": "Bu barkod zaten başka bir pasaporta ait.",
         "gtin_taken_draft": "Bu barkod hâlâ taslak olan bir pasaportta bulunuyor.",
-        "daily_limit": "Yeni pasaportlar için günlük sınır doldu — yarın devam edin."
-      }
+        "daily_limit": "Yeni pasaportlar için günlük sınır doldu — yarın devam edin.",
+        "format_invalid": "Listeden bir biçim seçin.",
+        "format_not_allowed": "Bu yön o biçime izin vermiyor.",
+        "formats_required": "En az bir biçim seçin.",
+        "formats_single": "Bu yön yalnızca tek bir biçime izin verir, dolayısıyla geçiş yapacak bir şey yok."
+      },
+      "formatAxisHint": "«Biçim» ayrılmış bir eksendir: stüdyoda ve çevrimiçi dersler hizmet olarak kalır, bir video kursu ise dijital ürüne dönüşür."
     },
     "importLink": "Toplu yükleme",
     "lifecycle": {

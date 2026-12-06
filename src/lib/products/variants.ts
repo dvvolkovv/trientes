@@ -10,6 +10,8 @@
  * сами.
  */
 
+import { FORMAT_AXIS, isProductFormat } from "@/lib/products/formats";
+
 /** Руками больше не заводят: пачкой — массовая загрузка номенклатуры (ТЗ 12.2). */
 export const MAX_VARIANTS = 24;
 /**
@@ -73,6 +75,11 @@ export type VariantCheckInput = {
   values: readonly VariantValue[];
   /** Правится существующий вариант: его прежняя комбинация повтором не считается. */
   selfId?: string | null;
+  /**
+   * Виды, разрешённые направлением рубрики (слайс DX). Пусто — ось видов у этой модели
+   * не заводится вовсе: плавание онлайн обещать нельзя (слайс DY).
+   */
+  allowedFormats?: readonly string[];
 };
 
 export type VariantCheckFail =
@@ -83,7 +90,9 @@ export type VariantCheckFail =
   | "value_too_long"
   | "label_required"
   | "variant_duplicate"
-  | "too_many_variants";
+  | "too_many_variants"
+  | "format_invalid"
+  | "format_not_allowed";
 
 export function checkVariantValues(input: VariantCheckInput): { ok: true; values: VariantValue[] } | { ok: false; reason: VariantCheckFail } {
   const values = input.values.map((v) => ({
@@ -110,6 +119,14 @@ export function checkVariantValues(input: VariantCheckInput): { ok: true; values
     const got = values.map(axisKey).sort().join("|");
     if (want !== got) return { ok: false, reason: "axes_mismatch" };
   }
+  // Ось видов заповедная: её значения — закрытый список, а не слово продавца, потому
+  // что из вида следует тип позиции, кнопка покупателя и место на карте (слайс DY).
+  const format = values.find((v) => v.key === FORMAT_AXIS);
+  if (format) {
+    if (!isProductFormat(format.value)) return { ok: false, reason: "format_invalid" };
+    const allowed = (input.allowedFormats ?? []).filter(isProductFormat);
+    if (!allowed.includes(format.value)) return { ok: false, reason: "format_not_allowed" };
+  }
   const combo = comboKey(values);
   if (fresh.some((e) => comboKey(e.values) === combo)) return { ok: false, reason: "variant_duplicate" };
   return { ok: true, values };
@@ -120,8 +137,17 @@ export function checkVariantValues(input: VariantCheckInput): { ok: true; values
  * имя заново — он уже назвал модель, а разночтение («Чай 100г» против «чай, 100 гр»)
  * делает из одной модели две в любом списке.
  */
-export function variantName(parentName: string, values: readonly VariantValue[]): string {
-  const tail = values.map((v) => v.value.trim()).filter(Boolean).join(" · ");
+export function variantName(
+  parentName: string,
+  values: readonly VariantValue[],
+  /**
+   * Как показать значение оси. У обычной оси значение и есть слово («M», «100 г»), а у
+   * заповедной оси видов в базе лежит ключ (`onsite`), и в имени он читался бы мусором —
+   * поймано живым прогоном DY. Слова берёт `variantValueWords` на языке паспорта.
+   */
+  show: (value: VariantValue) => string = (v) => v.value,
+): string {
+  const tail = values.map((v) => show(v).trim()).filter(Boolean).join(" · ");
   return tail ? `${parentName.trim()} · ${tail}` : parentName.trim();
 }
 
@@ -222,6 +248,27 @@ export function inheritProduct<T extends InheritableProduct>(
     documents: nonEmptyList(variant.documents) ? variant.documents : parent.documents,
     attributes: mergeAttributes(nonEmptyList(variant.attributes) ? variant.attributes : parent.attributes, values),
   };
+}
+
+/**
+ * Поля ядра, которые вид переопределил (критерий приёмки 4 ТЗ: «переопределение поля во
+ * вкладке помечено»). Считается по тому же правилу, которым идёт наследование: своё
+ * непустое значение сильнее родительского. `attributes` в список не входит — значения
+ * осей ложатся в характеристики всегда, и пометка стояла бы у каждого вида.
+ */
+export function overriddenFields(variant: InheritableProduct, parent: InheritableProduct | null): string[] {
+  if (!parent) return [];
+  const out: string[] = [];
+  const text: (keyof InheritableProduct)[] = ["brand", "manufacturerName", "description", "usage", "ingredients", "videoUrl"];
+  for (const key of text) {
+    const own = variant[key];
+    if (nonEmptyText(own as string | null) && own !== parent[key]) out.push(String(key));
+  }
+  const lists: (keyof InheritableProduct)[] = ["photos", "documents"];
+  for (const key of lists) {
+    if (nonEmptyList(variant[key])) out.push(String(key));
+  }
+  return out;
 }
 
 export type Attr = { key: string; value: string; unit?: string };

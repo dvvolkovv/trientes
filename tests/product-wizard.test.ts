@@ -82,3 +82,31 @@ describe("words", () => {
     expect(Object.keys(w.step).filter((k) => !(WIZARD_STEPS as readonly string[]).includes(k))).toEqual([]);
   });
 });
+
+describe("шаг видов в мастере (слайс DY)", () => {
+  const base = { mode: "create" as const, kind: "CLASS", canPrice: true, canStock: true, canClasses: true };
+
+  it("направление с двумя видами даёт шаг видов вместо шагов цены и наличия", () => {
+    const steps = wizardSteps({ ...base, formatsAllowed: ["onsite", "online"] });
+    expect(steps).toContain("formats");
+    // Цена и расписание принадлежат виду, а не ядру: иначе у одного занятия две цены.
+    expect(steps).not.toContain("offer");
+    expect(steps).not.toContain("stock");
+  });
+
+  it("направление с одним видом шага не получает: переключать нечего", () => {
+    const steps = wizardSteps({ ...base, formatsAllowed: ["onsite"] });
+    expect(steps).not.toContain("formats");
+    expect(steps).toContain("offer");
+  });
+
+  it("в режиме «продаю это» видов не заводят: паспорт чужой", () => {
+    const steps = wizardSteps({ ...base, mode: "sell", formatsAllowed: ["onsite", "online", "course"] });
+    expect(steps).not.toContain("formats");
+  });
+
+  it("шагу видов нужна уже заведённая строка паспорта", () => {
+    expect(stepBlocker("formats", { name: "Йога", passportId: null })).toBe("passport");
+    expect(stepBlocker("formats", { name: "Йога", passportId: "p1" })).toBeNull();
+  });
+});

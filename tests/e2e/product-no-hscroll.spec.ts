@@ -1,0 +1,30 @@
+/**
+ * Узкий экран на публичных страницах паспорта (слайс DY).
+ *
+ * Кабинет накрыт `cabinet-no-hscroll`, а карточка покупателя — нет, и живой прогон DY
+ * нашёл на 280 px прокрутку вбок у фильтров каталога: длинное имя опции растягивало сам
+ * `select`. Дефект старше слайса, поэтому граница ставится здесь, а не в кабинетном
+ * тесте: у карточки покупателя теперь свой переключатель видов, и мерить её надо.
+ *
+ * 280 px — не придуманная ширина: текстовое увеличение Safari («Aa» 150 % на iPhone 15)
+ * даёт эффективные 262–280 px (разбор BX).
+ */
+import { expect, test } from "@playwright/test";
+
+const BASE = process.env.E2E_BASE_URL ?? "https://trientes.org";
+
+const PAGES = ["/ru/products", "/ru/products?q=yoga", "/en/products"];
+
+for (const width of [280, 320, 390]) {
+  test(`публичный каталог не едет вбок на ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of PAGES) {
+      await page.goto(`${BASE}${path}`, { waitUntil: "domcontentloaded" });
+      const sizes = await page.evaluate(() => ({
+        scroll: document.documentElement.scrollWidth,
+        client: document.documentElement.clientWidth,
+      }));
+      expect(sizes.scroll, `${path} на ${width} px`).toBeLessThanOrEqual(sizes.client);
+    }
+  });
+}
