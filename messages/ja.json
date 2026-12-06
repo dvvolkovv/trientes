@@ -301,7 +301,8 @@
       "analytics": "アナリティクス",
       "coinCards": "コインカード",
       "queues": "キュー",
-      "staff": "スタッフ"
+      "staff": "スタッフ",
+      "rubrics": "ルーブリック"
     },
     "status": {
       "PENDING": "審査中",
@@ -1211,6 +1212,80 @@
       "title": "セクションの色",
       "subtitle": "各セクションに自分が認識しやすい枠線の色を設定してください。選択はあなただけのものです — 他のスタッフは各自の設定を保持します。",
       "reset": "すべての色をリセット"
+    },
+    "rubrics": {
+      "title": "ルーブリックディレクトリ",
+      "subtitle": "クラス用のセクション、方向、スタイル: スポーツ、文化、教育。",
+      "about": "方向はコードではなくここで追加し、作成ウィザードとカタログに即時に反映されます。フィールドのテンプレートは下のライブラリから選びます—ライブラリ内の各フィールドには既にサイトの全言語での文言があります。足りないものは独自フィールドとして追加し、その名称は翻訳せず、入力したとおりに表示されます。",
+      "empty": "ディレクトリは空です。まずはセクションから始めましょう—例: 「スポーツとフィットネス」。",
+      "addSection": "セクションを追加",
+      "addDirection": "方向を追加",
+      "addStyle": "スタイルを追加",
+      "edit": "編集",
+      "save": "保存",
+      "cancel": "キャンセル",
+      "archive": "アーカイブ",
+      "restore": "復元",
+      "archived": "アーカイブ済み",
+      "moveUp": "上へ移動",
+      "moveDown": "下へ移動",
+      "slug": "リンク用キー",
+      "slugHint": "半角英字、数字、ハイフン: カタログのリンクに使用されます（?rubric=yoga）。",
+      "nameEn": "英語名",
+      "nameEnHint": "必須: 欠けている翻訳の代用として、メッセージローダーと同じ動作をします。",
+      "nameLocal": "このインターフェース言語（{locale}）での名称",
+      "nace": "NACE / NOGA コード",
+      "naceHint": "自由記述 — 公的な登録簿との照合は行いません。",
+      "category": "カタログのカテゴリ",
+      "categoryHint": "方向を選ぶと、このカテゴリがパスポートに反映されます。カタログは1つの軸を保持し、細目でそれを精緻化します。",
+      "fields": "フィールドのテンプレート",
+      "fieldsHint": "この分野の出品者に何を尋ねるかを選びます。ヨガ教室にはマット、水泳教室にはプールが必要です。",
+      "customFields": "独自フィールド",
+      "customHint": "ライブラリにない項目用。名称は翻訳せず、入力したとおりに表示されます。",
+      "customLabel": "フィールド名",
+      "customUnit": "単位（任意）",
+      "customOptions": "値（カンマ区切り）",
+      "customAdd": "フィールドを追加",
+      "customRemove": "削除",
+      "formats": "許可する形式",
+      "formatsHint": "水泳にはオンライン形式がなく、ディレクトリはそれを保持します。現在パスポートはまだ1つの形式のみですが、パスポートカードで形式を切り替えると制限が有効になります。",
+      "format": {
+        "onsite": "現地",
+        "online": "オンライン配信",
+        "course": "ビデオコース"
+      },
+      "styles": "スタイル",
+      "stylesEmpty": "スタイルなし — この分野では尋ねる項目はありません。",
+      "summary": "スタイル: {styles} · フィールド: {fields} · 形式: {formats}",
+      "usage": "パスポート: {count}",
+      "type": {
+        "text": "テキスト",
+        "number": "数値",
+        "select": "リスト"
+      },
+      "error": {
+        "failed": "保存できませんでした。",
+        "unauth": "もう一度サインインしてください。",
+        "no_access": "ディレクトリを管理できるのは所有者のみです。",
+        "slug_invalid": "キーは半角英字・数字・ハイフンで、2〜40文字にしてください。",
+        "slug_taken": "そのキーは他の細目が使用しています。",
+        "level_invalid": "不明なディレクトリ階層です。",
+        "parent_required": "この階層には親が必要です。",
+        "parent_forbidden": "セクションに親はありません。",
+        "parent_not_found": "親の細目が見つかりません。",
+        "parent_level": "親の階層が正しくありません。",
+        "parent_archived": "親の細目はアーカイブされています。",
+        "name_required": "英語名を80文字以内で入力してください。",
+        "nace_too_long": "NACE コードが長すぎます。",
+        "category_invalid": "カタログのカテゴリを選択してください.",
+        "fields_invalid": "テンプレートフィールドのうち1つがライブラリにありません。",
+        "custom_invalid": "独自フィールドを確認してください: 名前は必須で、リストには値が必要です。",
+        "formats_invalid": "少なくとも1つの形式を選択してください。",
+        "not_found": "そのルーブリックは存在しません。",
+        "already_archived": "すでにアーカイブ済みです。",
+        "not_archived": "アーカイブされていません。",
+        "no_neighbour": "すでに端にあります。"
+      }
     }
   },
   "exchanges": {
@@ -4310,7 +4385,18 @@
       "warrantyMonths": "保証期間",
       "weight": "重量",
       "where": "実施場所",
-      "memory": "メモリ"
+      "memory": "メモリ",
+      "classLanguage": "授業の言語",
+      "poolName": "プール",
+      "poolDepth": "水深",
+      "swimCapRequired": "スイムキャップ必須",
+      "cefrLevel": "CEFRレベル",
+      "teachingLanguage": "指導言語",
+      "partnerNeeded": "パートナーが必要",
+      "footwear": "シューズ",
+      "ageFrom": "開始年齢",
+      "ageTo": "終了年齢",
+      "lessonsCount": "レッスン数"
     },
     "attrOption": {
       "licenseType": {
@@ -4340,6 +4426,22 @@
       "transferable": {
         "yes": "はい",
         "no": "いいえ"
+      },
+      "swimCapRequired": {
+        "yes": "はい",
+        "no": "いいえ"
+      },
+      "partnerNeeded": {
+        "yes": "はい",
+        "no": "いいえ"
+      },
+      "cefrLevel": {
+        "a1": "A1 — 初級",
+        "a2": "A2 — 基礎",
+        "b1": "B1 — 中級",
+        "b2": "B2 — 中上級",
+        "c1": "C1 — 上級",
+        "c2": "C2 — 熟達"
       }
     },
     "attrUnit": {
@@ -4355,7 +4457,10 @@
       "%": "%",
       "W": "W",
       "V": "V",
-      "GB": "GB"
+      "GB": "GB",
+      "m": "m",
+      "year": "年",
+      "lesson": "レッスン"
     },
     "attrNotSet": "未指定",
     "attrExtra": "独自のプロパティ",
@@ -4580,7 +4685,9 @@
     "lifecycleModerator": {
       "title": "ライフサイクル — モデレーター向け",
       "hint": "このパスポートにはメーカーが設定されていないため、生産終了やリコール宣言はプラットフォームのみが行えます。"
-    }
+    },
+    "allRubrics": "すべてのルーブリック",
+    "rubricPath": "ルーブリック"
   },
   "cabinetProducts": {
     "title": "製品",
@@ -4612,7 +4719,8 @@
       "videoUrl": "動画",
       "video": "動画",
       "documents": "ドキュメント",
-      "kind": "アイテムの種類"
+      "kind": "アイテムの種類",
+      "rubric": "クラスのルーブリック"
     },
     "category": {
       "food": "食品",
@@ -5068,7 +5176,12 @@
         "offer_not_found": "この商品のあなたの価格は設定されていません。",
         "failed": "保存できませんでした。もう一度お試しください。"
       }
-    }
+    },
+    "rubricHint": "セクション › 方向性 › スタイル。方向性を選ぶと、ディレクトリで保持しているそのフィールドテンプレートが読み込まれ、カタログのカテゴリーが入力されます。",
+    "rubricSearch": "方向性を検索 — たとえば“yoga”",
+    "rubricStyles": "スタイル — 該当するものを複数選択",
+    "rubricClear": "別のルーブリックを選択",
+    "rubricNothing": "見つかりませんでした。ディレクトリにまだない方向性はTrientesが追加します — ご連絡ください。"
   },
   "scanner": {
     "open": "スキャン",

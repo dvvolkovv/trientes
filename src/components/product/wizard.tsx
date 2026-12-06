@@ -32,6 +32,7 @@ import {
   LABEL,
   NameSection,
   OriginSection,
+  RubricSection,
   PhotosSection,
   TextSection,
   VideoSection,
@@ -39,6 +40,7 @@ import {
 } from "@/components/product/sections";
 import { AiCheckPanel, AiFindingsProvider, useAiCheck, type StoredAiCheck } from "@/components/product/ai-check";
 import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
+import { findRubricById, rubricFields, type RubricNode } from "@/lib/rubrics/tree";
 
 export type WizardTarget = {
   id: string;
@@ -86,6 +88,7 @@ export function ProductWizard({
   classOffers,
   slotCount,
   stockQty,
+  rubricTree = [],
 }: {
   companyId: string;
   locale: string;
@@ -100,6 +103,8 @@ export function ProductWizard({
   classOffers: { productId: string; name: string }[];
   slotCount: number;
   stockQty: number;
+  /** Живое дерево справочника рубрик (слайс DX). */
+  rubricTree?: RubricNode[];
 }) {
   const t = useTranslations("cabinetProducts");
   const tp = useTranslations("products");
@@ -108,6 +113,8 @@ export function ProductWizard({
   const target = sell ?? draft;
   const [mode, setMode] = useState<"create" | "sell">(sell ? "sell" : "create");
   const [v, setV] = useState<ProductFormValues>(draft?.values ?? emptyProduct(locale));
+  const chosenRubric = findRubricById(rubricTree, v.rubricId);
+  const rFields = chosenRubric ? rubricFields(chosenRubric) : [];
   const [passport, setPassport] = useState<{ id: string; slug: string } | null>(
     target ? { id: target.id, slug: target.slug } : null,
   );
@@ -470,9 +477,13 @@ export function ProductWizard({
           {step === "kind" ? <KindSection v={v} set={set} /> : null}
 
           {step === "category" ? (
-            <div className="space-y-2">
+            <div className="space-y-4">
               <p className="text-[13px] text-muted">{t("wizard.category.hint")}</p>
-              <CategoryTiles v={v} set={set} />
+              {/* Сперва рубрика (ТЗ: шаг 1 мастера — раздел › направление › стиль), и
+                  только если её не выбрали — плитки категорий: у направления категория
+                  своя, и спрашивать её второй раз значило бы иметь две правды об одном. */}
+              <RubricSection v={v} set={set} tree={rubricTree} locale={locale} />
+              {v.rubricId ? null : <CategoryTiles v={v} set={set} />}
             </div>
           ) : null}
 
@@ -495,7 +506,7 @@ export function ProductWizard({
               <TextSection v={v} set={set} field="description" rows={5} />
               <TextSection v={v} set={set} field="usage" rows={3} />
               <TextSection v={v} set={set} field="ingredients" rows={3} />
-              <AttributesSection v={v} set={set} />
+              <AttributesSection v={v} set={set} rubricFields={rFields} />
               <VideoSection v={v} set={set} upload={upload} />
               <DocsSection v={v} set={set} upload={upload} />
             </div>

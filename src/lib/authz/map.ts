@@ -82,6 +82,7 @@ export const ACCESS_MAP: Requirement[] = [
   { key: "adminCompanyCard", need: "VIEW", queues: ["companies"] },
 
   { key: "adminStaff", need: "owner", queues: [] },
+  { key: "adminRubrics", need: "owner", queues: [] },
   { key: "staffAccess", need: "owner", queues: [] },
   { key: "staffInvites", need: "owner", queues: [] },
   { key: "adminUsers", need: "owner", queues: [] },

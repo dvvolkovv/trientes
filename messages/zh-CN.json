@@ -301,7 +301,8 @@
       "analytics": "分析",
       "coinCards": "币种卡片",
       "queues": "队列",
-      "staff": "员工"
+      "staff": "员工",
+      "rubrics": "分类"
     },
     "status": {
       "PENDING": "待审核",
@@ -1211,6 +1212,80 @@
       "title": "版块颜色",
       "subtitle": "为每个部分指定一个你能识别的描边颜色。选择仅对你生效——其他员工保留各自的设置。",
       "reset": "重置所有颜色"
+    },
+    "rubrics": {
+      "title": "分类目录",
+      "subtitle": "用于课程的分区、方向和风格：体育、文化、教育。",
+      "about": "方向在这里添加，而不是在代码中，并会立即出现在创建向导和目录中。字段模板从下面的库中选择——库中的每个字段已包含所有站点语言的措辞；缺少的内容可作为自定义字段添加，其名称将按你输入的原样显示，不做翻译。",
+      "empty": "目录为空。先从一个分区开始——例如“运动与健身”。",
+      "addSection": "添加分区",
+      "addDirection": "添加方向",
+      "addStyle": "添加风格",
+      "edit": "编辑",
+      "save": "保存",
+      "cancel": "取消",
+      "archive": "归档",
+      "restore": "恢复",
+      "archived": "已归档",
+      "moveUp": "上移",
+      "moveDown": "下移",
+      "slug": "链接键",
+      "slugHint": "拉丁字母、数字和连字符：用于目录链接中（?rubric=yoga）。",
+      "nameEn": "英文名称",
+      "nameEnHint": "必填：在缺少翻译时代替显示，与消息加载器的行为一致。",
+      "nameLocal": "此界面语言（{locale}）中的名称",
+      "nace": "NACE / NOGA 代码",
+      "naceHint": "自由文本——我们不会与任何国家登记册进行校验。",
+      "category": "目录类别",
+      "categoryHint": "选择方向会将此类别写入护照：目录只保留一个维度，细分项加以完善。",
+      "fields": "字段模板",
+      "fieldsHint": "选择该方向向卖家询问的内容。瑜伽课需要垫子，游泳课需要泳池。",
+      "customFields": "自定义字段",
+      "customHint": "用于库中没有的内容。名称按你输入的原样显示，不会被翻译。",
+      "customLabel": "字段名称",
+      "customUnit": "单位（可选）",
+      "customOptions": "取值，逗号分隔",
+      "customAdd": "添加字段",
+      "customRemove": "移除",
+      "formats": "允许的形式",
+      "formatsHint": "游泳没有在线形式，目录会记录这一点。当前护照仍只能有一种形式；限制会在护照卡的形式切换启用后生效。",
+      "format": {
+        "onsite": "现场",
+        "online": "在线直播",
+        "course": "视频课程"
+      },
+      "styles": "风格",
+      "stylesEmpty": "无风格——此方向没有可询问的内容。",
+      "summary": "风格: {styles} · 字段: {fields} · 形式: {formats}",
+      "usage": "护照: {count}",
+      "type": {
+        "text": "文本",
+        "number": "数字",
+        "select": "列表"
+      },
+      "error": {
+        "failed": "无法保存。",
+        "unauth": "请重新登录。",
+        "no_access": "只有所有者可以维护目录。",
+        "slug_invalid": "键必须为拉丁字母、数字或连字符，长度为2到40个字符。",
+        "slug_taken": "该键已被其他细分占用。",
+        "level_invalid": "未知的目录层级。",
+        "parent_required": "此层级需要父级。",
+        "parent_forbidden": "版块没有父级。",
+        "parent_not_found": "父级细分已不存在。",
+        "parent_level": "父级的层级不正确。",
+        "parent_archived": "父级细分已归档。",
+        "name_required": "请提供英文名称，最多80个字符。",
+        "nace_too_long": "NACE 代码过长。",
+        "category_invalid": "请选择目录类别。",
+        "fields_invalid": "模板字段中有一项不在库中。",
+        "custom_invalid": "请检查你的自定义字段：名称必填，列表需提供取值。",
+        "formats_invalid": "请至少选择一种格式。",
+        "not_found": "该分类已不存在。",
+        "already_archived": "已归档。",
+        "not_archived": "未归档。",
+        "no_neighbour": "已在边缘位置。"
+      }
     }
   },
   "exchanges": {
@@ -4310,7 +4385,18 @@
       "warrantyMonths": "保修期",
       "weight": "重量",
       "where": "进行地点",
-      "memory": "内存"
+      "memory": "内存",
+      "classLanguage": "课程语言",
+      "poolName": "泳池",
+      "poolDepth": "深度",
+      "swimCapRequired": "需要泳帽",
+      "cefrLevel": "CEFR 等级",
+      "teachingLanguage": "授课语言",
+      "partnerNeeded": "需要搭档",
+      "footwear": "鞋类",
+      "ageFrom": "最低年龄",
+      "ageTo": "最高年龄",
+      "lessonsCount": "课时数"
     },
     "attrOption": {
       "licenseType": {
@@ -4340,6 +4426,22 @@
       "transferable": {
         "yes": "是",
         "no": "否"
+      },
+      "swimCapRequired": {
+        "yes": "是",
+        "no": "否"
+      },
+      "partnerNeeded": {
+        "yes": "是",
+        "no": "否"
+      },
+      "cefrLevel": {
+        "a1": "A1 — 初学者",
+        "a2": "A2 — 基础",
+        "b1": "B1 — 中级",
+        "b2": "B2 — 中高级",
+        "c1": "C1 — 高级",
+        "c2": "C2 — 精通"
       }
     },
     "attrUnit": {
@@ -4355,7 +4457,10 @@
       "%": "%",
       "W": "瓦",
       "V": "伏",
-      "GB": "GB"
+      "GB": "GB",
+      "m": "米",
+      "year": "岁",
+      "lesson": "课时"
     },
     "attrNotSet": "未指定",
     "attrExtra": "自定义属性",
@@ -4580,7 +4685,9 @@
     "lifecycleModerator": {
       "title": "生命周期—供版主使用",
       "hint": "此产品档案无制造商，因此只有平台可以将其停产或宣布召回。"
-    }
+    },
+    "allRubrics": "所有栏目",
+    "rubricPath": "栏目"
   },
   "cabinetProducts": {
     "title": "产品",
@@ -4612,7 +4719,8 @@
       "videoUrl": "视频",
       "video": "视频",
       "documents": "文档",
-      "kind": "商品类型"
+      "kind": "商品类型",
+      "rubric": "课程栏目"
     },
     "category": {
       "food": "食品",
@@ -5068,7 +5176,12 @@
         "offer_not_found": "你尚未为此商品设置价格。",
         "failed": "无法保存。请重试。"
       }
-    }
+    },
+    "rubricHint": "板块 › 方向 › 风格。选择方向会加载目录为其保存的字段模板，并填写目录类别。",
+    "rubricSearch": "搜索方向 — 例如“yoga”",
+    "rubricStyles": "风格 — 可多选",
+    "rubricClear": "选择其他栏目",
+    "rubricNothing": "未找到。目录中尚未收录的方向将由 Trientes 添加 — 请写信联系我们。"
   },
   "scanner": {
     "open": "扫描",

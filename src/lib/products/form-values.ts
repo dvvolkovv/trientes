@@ -20,6 +20,9 @@ export type ProductFormValues = {
   photos: { url: string; label?: string }[];
   videoUrl: string | null;
   documents: { kind: string; url: string; label?: string }[];
+  /** Направление справочника рубрик (слайс DX) и отмеченные стили этого направления. */
+  rubricId: string | null;
+  rubricStyleIds: string[];
 };
 
 export function emptyProduct(language: string): ProductFormValues {
@@ -38,5 +41,7 @@ export function emptyProduct(language: string): ProductFormValues {
     photos: [],
     videoUrl: null,
     documents: [],
+    rubricId: null,
+    rubricStyleIds: [],
   };
 }

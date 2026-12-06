@@ -26,6 +26,7 @@ import { notifyStaffAboutAiCheck } from "@/lib/products/ai-staff-notify";
 import { pickLocale } from "@/lib/locales";
 import { levelInputOf } from "@/lib/products/level-input";
 import { TRACKED_FIELDS, diffProduct, validateProductInput, type ProductInput, type TrackedField } from "@/lib/products/validate";
+import { resolveRubricAttach } from "@/lib/rubrics/attach";
 
 type Fail = { ok: false; reason: string };
 const fail = (reason: string): Fail => ({ ok: false, reason });
@@ -124,7 +125,15 @@ export async function createProduct(companyId: string, input: ProductInput) {
     return fail("forbidden");
   }
 
-  const v = validateProductInput(input);
+  // Рубрика разрешается **до** проверки: от неё зависят и шаблон характеристик, и
+  // категория каталога (выбор направления её подставляет — ось не раздваивается).
+  const rubric = await resolveRubricAttach(input.rubricId, input.rubricStyleIds);
+  if (!rubric.ok) return fail(rubric.reason);
+
+  const v = validateProductInput(
+    { ...input, category: rubric.data.categoryKey ?? input.category },
+    rubric.data.fields,
+  );
   if (!v.ok) return fail(v.reason);
 
   const madeToday = await prisma.product.count({
@@ -163,6 +172,8 @@ export async function createProduct(companyId: string, input: ProductInput) {
       photos: v.data.photos,
       videoUrl: v.data.videoUrl,
       documents: v.data.documents,
+      rubricId: v.data.rubricId,
+      rubricStyleIds: v.data.rubricStyleIds,
     },
     select: { id: true, slug: true },
   });
@@ -193,7 +204,13 @@ export async function updateProduct(companyId: string, productId: string, input:
   const kind = editKind(product, company);
   if (kind === "forbidden") return fail("forbidden");
 
-  const v = validateProductInput(input);
+  const rubric = await resolveRubricAttach(input.rubricId, input.rubricStyleIds, product.rubricId);
+  if (!rubric.ok) return fail(rubric.reason);
+
+  const v = validateProductInput(
+    { ...input, category: rubric.data.categoryKey ?? input.category },
+    rubric.data.fields,
+  );
   if (!v.ok) return fail(v.reason);
 
   if (v.data.gtin && v.data.gtin !== product.gtin) {
@@ -248,7 +265,10 @@ export async function updateProduct(companyId: string, productId: string, input:
   // Варианты — та же модель по определению: тип, категория и язык у них общие, а имя
   // собрано из имени модели (слайс DT). Правка модели переносится на них записью, а не
   // чтением, потому что по этим колонкам идут отборы каталога.
-  if (!product.parentId && changes.some((c) => ["name", "kind", "category", "language"].includes(String(c.field)))) {
+  if (
+    !product.parentId &&
+    changes.some((c) => ["name", "kind", "category", "language", "rubricId", "rubricStyleIds"].includes(String(c.field)))
+  ) {
     const after = new Map(changes.map((c) => [String(c.field), c.after]));
     await syncVariantsToParent({
       id: productId,
@@ -256,6 +276,8 @@ export async function updateProduct(companyId: string, productId: string, input:
       kind: String(after.get("kind") ?? product.kind),
       category: String(after.get("category") ?? product.category),
       language: String(after.get("language") ?? product.language),
+      rubricId: (after.get("rubricId") as string | null | undefined) ?? product.rubricId,
+      rubricStyleIds: (after.get("rubricStyleIds") as string[] | undefined) ?? product.rubricStyleIds,
     }).catch((err) => {
       // Сбой согласования правку модели не роняет: имя варианта поправит следующая
       // правка, а отказ оставил бы продавца без сохранения (прецедент AN).
@@ -278,7 +300,10 @@ async function applyFields(
   const data: Record<string, unknown> = {};
   for (const c of changes) {
     if (!(TRACKED_FIELDS as readonly string[]).includes(c.field)) continue;
-    data[c.field] = c.after ?? null;
+    // Список стилей — колонка-массив: `null` Postgres в неё не примет, а «стилей нет»
+    // это пустой список (откат правки рубрики через историю приходит с `null`).
+    if (c.field === "rubricStyleIds") data[c.field] = Array.isArray(c.after) ? c.after : [];
+    else data[c.field] = c.after ?? null;
   }
   await prisma.$transaction([
     prisma.product.update({ where: { id: productId }, data }),

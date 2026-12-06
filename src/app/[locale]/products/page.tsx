@@ -8,12 +8,14 @@ import { readCatalog } from "@/lib/products/read";
 import { ProductBarcodeSearch } from "@/components/product/barcode-search";
 import { ProductCardView } from "@/components/product/card-view";
 import { readReviewSummaries } from "@/lib/reviews/read";
+import { readRubricTree } from "@/lib/rubrics/read";
+import { findRubricById, pathOf, resolveRubricFilter, rubricName } from "@/lib/rubrics/tree";
 
 export const dynamic = "force-dynamic";
 
 const SITE = "https://trientes.org";
 
-type SearchParams = { q?: string; category?: string; kind?: string; page?: string };
+type SearchParams = { q?: string; category?: string; kind?: string; rubric?: string; page?: string };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -44,7 +46,17 @@ export default async function ProductCatalog({
   const q = (sp.q ?? "").trim();
   const category = (sp.category ?? "").trim();
   const kind = (sp.kind ?? "").trim();
-  const { rows, total, page, pages } = await readCatalog({ q, category, kind, page: Number(sp.page ?? "1") });
+  const rubricSlug = (sp.rubric ?? "").trim();
+  // Дерево читается всегда: по нему же собираются подписи путей в карточках.
+  const rubricTree = await readRubricTree();
+  const rubricFilter = rubricSlug ? resolveRubricFilter(rubricTree, rubricSlug) : null;
+  const { rows, total, page, pages } = await readCatalog({
+    q,
+    category,
+    kind,
+    rubric: rubricFilter,
+    page: Number(sp.page ?? "1"),
+  });
   // Средние оценки — одним запросом на страницу, а не на карточку: запрос на строку это
   // ровно тот дефект производительности, который живой прогон нашёл в AD.
   const ratings = await readReviewSummaries(rows.map((r) => r.id));
@@ -54,6 +66,7 @@ export default async function ProductCatalog({
     if (q) u.set("q", q);
     if (category) u.set("category", category);
     if (kind) u.set("kind", kind);
+    if (rubricSlug) u.set("rubric", rubricSlug);
     for (const [k, v] of Object.entries(next)) u.set(k, String(v));
     return `?${u.toString()}`;
   };
@@ -93,6 +106,28 @@ export default async function ProductCatalog({
             </option>
           ))}
         </select>
+        {/* Рубрика — третий отбор каталога (слайс DX): раздел берёт все свои
+            направления, направление — себя, стиль — паспорта с отмеченным стилем. */}
+        {rubricTree.length ? (
+          <select
+            name="rubric"
+            defaultValue={rubricSlug}
+            className="bg-card border border-hairline rounded-md px-3 py-2 text-base md:text-sm"
+          >
+            <option value="">{t("allRubrics")}</option>
+            {rubricTree.map((section) => (
+              <optgroup key={section.id} label={rubricName(section.names, locale)}>
+                <option value={section.slug}>{rubricName(section.names, locale)}</option>
+                {section.children.map((direction) => (
+                  <option key={direction.id} value={direction.slug}>
+                    {"\u00a0\u00a0"}
+                    {rubricName(direction.names, locale)}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+        ) : null}
         <button type="submit" className="px-4 py-2 rounded-md bg-accent text-accent-foreground text-sm font-medium">
           {t("search")}
         </button>
@@ -119,7 +154,12 @@ export default async function ProductCatalog({
               photoUrl={r.photoUrl}
               icon={kindSpec(r.kind).icon}
               kindLabel={t(`kind.${r.kind}`)}
-              categoryLabel={t(`category.${r.category}`)}
+              // Путь рубрики вместо категории: «Спорт и фитнес › Йога» говорит о занятии
+              // больше, чем «Услуги», а у товара рубрики нет и остаётся категория.
+              categoryLabel={(() => {
+                const node = findRubricById(rubricTree, r.rubricId);
+                return node ? pathOf(rubricTree, node, locale).join(" › ") : t(`category.${r.category}`);
+              })()}
               hasVideo={r.hasVideo}
               videoTitle={t("hasVideo")}
               ownerLine={r.ownerName ? t("byManufacturer", { name: r.ownerName }) : null}

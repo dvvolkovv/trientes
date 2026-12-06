@@ -17,28 +17,12 @@
  */
 import { isProductCategory } from "@/lib/products/categories";
 import { isProductKind, type ProductKind } from "@/lib/products/kinds";
+import { RUBRIC_FIELD_LIBRARY } from "@/lib/rubrics/field-library";
 
-/**
- * `select` — закрытый список: у «уровня занятия» три значения во всём мире, и свободная
- * строка тут означала бы, что фильтр по уровню не построить никогда.
- */
-export type AttrType = "text" | "number" | "select";
-
-export type AttrField = {
-  key: string;
-  type: AttrType;
-  /** Единица печатается рядом со значением и не набирается руками. */
-  unit?: string;
-  options?: readonly string[];
-  /** Уровень полноты, на котором поле становится обязательным (ТЗ, раздел 5). */
-  level: 1 | 2 | 3;
-  /**
-   * Поле годится осью вариантов (ТЗ 12.1, слайс DT): по нему модель разветвляется на
-   * размеры, цвета, объёмы. Осями объявлены только те, по которым товар действительно
-   * расходится; у категории без осей ось задаётся своим названием.
-   */
-  axis?: true;
-};
+// Тип поля живёт отдельным модулем: его читают оба реестра — этот и библиотека полей
+// рубрик (слайс DX), — и обратный импорт замкнул бы круг.
+export type { AttrField, AttrType } from "@/lib/products/attr-field";
+import type { AttrField } from "@/lib/products/attr-field";
 
 /** Поля по типу позиции — они осмысленны у любой категории этого типа. */
 const BY_KIND: Record<ProductKind, readonly AttrField[]> = {
@@ -133,28 +117,27 @@ const BY_CATEGORY: Record<string, readonly AttrField[]> = {
 };
 
 /** Все ключи шаблонов — по ним тест требует подписи на каждом языке. */
-export const ALL_ATTR_KEYS: readonly string[] = Array.from(
-  new Set([
-    ...Object.values(BY_KIND).flatMap((f) => f.map((x) => x.key)),
-    ...Object.values(BY_CATEGORY).flatMap((f) => f.map((x) => x.key)),
-  ]),
-).sort();
+const ALL_FIELDS: readonly AttrField[] = [
+  ...Object.values(BY_KIND).flat(),
+  ...Object.values(BY_CATEGORY).flat(),
+  // Библиотека полей рубрик (DX) — те же подписи, тот же тест границы: поле, выбранное
+  // администратором справочника, обязано прийти со словами на всех языках.
+  ...RUBRIC_FIELD_LIBRARY,
+];
+
+export const ALL_ATTR_KEYS: readonly string[] = Array.from(new Set(ALL_FIELDS.map((f) => f.key))).sort();
 
 /** Единицы шаблонов — их печатает страница и произносит синтез аудиоверсии (DL). */
 export const ALL_ATTR_UNITS: readonly string[] = Array.from(
-  new Set(
-    [...Object.values(BY_KIND).flat(), ...Object.values(BY_CATEGORY).flat()]
-      .map((f) => f.unit)
-      .filter((u): u is string => Boolean(u)),
-  ),
+  new Set(ALL_FIELDS.map((f) => f.unit).filter((u): u is string => Boolean(u))),
 ).sort();
 
 /** Все значения закрытых списков — им тоже нужны слова. */
 export const ALL_ATTR_OPTIONS: readonly { key: string; option: string }[] = Array.from(
   new Map(
-    [...Object.values(BY_KIND).flat(), ...Object.values(BY_CATEGORY).flat()]
-      .filter((f) => f.options)
-      .flatMap((f) => f.options!.map((o) => [`${f.key}.${o}`, { key: f.key, option: o }] as const)),
+    ALL_FIELDS.filter((f) => f.options).flatMap((f) =>
+      f.options!.map((o) => [`${f.key}.${o}`, { key: f.key, option: o }] as const),
+    ),
   ).values(),
 );
 
@@ -162,11 +145,19 @@ export const ALL_ATTR_OPTIONS: readonly { key: string; option: string }[] = Arra
  * Шаблон позиции: поля типа, затем уточнения категории. Повтор ключа не плодится —
  * побеждает тот, который ближе к позиции (категория сильнее типа).
  */
-export function templateFor(kind: string, category: string): AttrField[] {
+export function templateFor(kind: string, category: string, rubricFields: readonly AttrField[] = []): AttrField[] {
   const byKind = isProductKind(kind) ? BY_KIND[kind] : BY_KIND.GOODS;
   const byCategory = isProductCategory(category) ? (BY_CATEGORY[category] ?? []) : [];
-  const seen = new Set(byCategory.map((f) => f.key));
-  return [...byCategory, ...byKind.filter((f) => !seen.has(f.key))];
+  // Рубрика ближе к позиции, чем категория, а категория — чем тип: у йоги спрашивают
+  // коврик, у плавания — бассейн, и общий ключ не дублируется (порядок BD).
+  const out: AttrField[] = [];
+  const seen = new Set<string>();
+  for (const field of [...rubricFields, ...byCategory, ...byKind]) {
+    if (seen.has(field.key)) continue;
+    seen.add(field.key);
+    out.push(field);
+  }
+  return out;
 }
 
 export type AttrValue = { key: string; value: string; unit?: string };
@@ -185,8 +176,13 @@ export function checkAttrValue(field: AttrField, value: string): boolean {
 }
 
 /** Первая негодная строка шаблона — её ключ и уходит в отказ формы. */
-export function badTemplateAttr(kind: string, category: string, attrs: readonly AttrValue[]): string | null {
-  const fields = new Map(templateFor(kind, category).map((f) => [f.key, f]));
+export function badTemplateAttr(
+  kind: string,
+  category: string,
+  attrs: readonly AttrValue[],
+  rubricFields: readonly AttrField[] = [],
+): string | null {
+  const fields = new Map(templateFor(kind, category, rubricFields).map((f) => [f.key, f]));
   for (const a of attrs) {
     const field = fields.get(a.key);
     if (field && !checkAttrValue(field, a.value)) return a.key;
@@ -203,16 +199,22 @@ export function missingTemplateFields(
   category: string,
   attrs: readonly AttrValue[],
   level: 1 | 2 | 3,
+  rubricFields: readonly AttrField[] = [],
 ): string[] {
   const filled = new Set(attrs.filter((a) => a.value.trim()).map((a) => a.key));
-  return templateFor(kind, category)
+  return templateFor(kind, category, rubricFields)
     .filter((f) => f.level <= level && !filled.has(f.key))
     .map((f) => f.key);
 }
 
 /** Единица поля шаблона: её печатает страница, а продавец не набирает руками. */
-export function unitOfField(kind: string, category: string, key: string): string | undefined {
-  return templateFor(kind, category).find((f) => f.key === key)?.unit;
+export function unitOfField(
+  kind: string,
+  category: string,
+  key: string,
+  rubricFields: readonly AttrField[] = [],
+): string | undefined {
+  return templateFor(kind, category, rubricFields).find((f) => f.key === key)?.unit;
 }
 
 /**

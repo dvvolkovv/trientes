@@ -19,6 +19,8 @@ export const ADMIN_TABS: AdminTab[] = [
   { key: "fintech", path: "fintech", queues: ["fintech"] },
   { key: "exchanges", path: "exchanges", queues: ["exchanges"] },
   { key: "coins", path: "coins", owner: true },
+  // Справочник рубрик (слайс DX): управление системой, а не очередь дел.
+  { key: "rubrics", path: "rubrics", owner: true },
   { key: "users", path: "users", owner: true },
   { key: "audit", path: "audit", owner: true },
   { key: "analytics", path: "analytics", owner: true },

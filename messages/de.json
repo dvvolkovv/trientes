@@ -301,7 +301,8 @@
       "analytics": "Analytik",
       "coinCards": "Coin-Karten",
       "queues": "Warteschlangen",
-      "staff": "Team"
+      "staff": "Team",
+      "rubrics": "Rubriken"
     },
     "status": {
       "PENDING": "Wartend",
@@ -1211,6 +1212,80 @@
       "title": "Abschnittsfarben",
       "subtitle": "Gib jedem Abschnitt eine Rahmenfarbe, die du wiedererkennst. Die Wahl liegt nur bei dir — andere Mitarbeitende behalten ihre eigene.",
       "reset": "Alle Farben zurücksetzen"
+    },
+    "rubrics": {
+      "title": "Rubrikverzeichnis",
+      "subtitle": "Abschnitte, Richtungen und Stile für Klassen: Sport, Kultur, Bildung.",
+      "about": "Eine Richtung wird hier hinzugefügt, nicht im Code, und erscheint sofort im Erstellungsassistenten und im Katalog. Feldvorlagen werden aus der Bibliothek unten gewählt — jedes Bibliotheksfeld hat bereits Formulierungen in allen Site-Sprachen; fehlende Felder fügen Sie als eigenes Feld hinzu, und dessen Name wird genau so angezeigt, wie Sie ihn eingegeben haben, ohne Übersetzung.",
+      "empty": "Das Verzeichnis ist leer. Beginnen Sie mit einem Abschnitt — zum Beispiel „Sport und Fitness“.",
+      "addSection": "Abschnitt hinzufügen",
+      "addDirection": "Richtung hinzufügen",
+      "addStyle": "Stil hinzufügen",
+      "edit": "Bearbeiten",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "archive": "Archivieren",
+      "restore": "Wiederherstellen",
+      "archived": "archiviert",
+      "moveUp": "Nach oben verschieben",
+      "moveDown": "Nach unten verschieben",
+      "slug": "Schlüssel für Links",
+      "slugHint": "Lateinische Buchstaben, Ziffern und Bindestriche: steht in Katalog-Links (?rubric=yoga).",
+      "nameEn": "Name auf Englisch",
+      "nameEnHint": "Erforderlich: dient als Ersatz für eine fehlende Übersetzung, genau wie der Nachrichtenlader.",
+      "nameLocal": "Name in dieser Oberflächensprache ({locale})",
+      "nace": "NACE-/NOGA-Code",
+      "naceHint": "Freitext — wir prüfen ihn nicht gegen ein staatliches Register.",
+      "category": "Katalogkategorie",
+      "categoryHint": "Die Auswahl der Richtung trägt diese Kategorie in den Pass ein: Der Katalog behält eine Achse bei, und die Rubrik verfeinert sie.",
+      "fields": "Feldvorlage",
+      "fieldsHint": "Lege fest, was Anbieter in dieser Richtung abgefragt werden. Ein Yogakurs braucht eine Matte, ein Schwimmkurs einen Pool.",
+      "customFields": "Eigene Felder",
+      "customHint": "Für Dinge, die die Bibliothek nicht enthält. Der Name wird genau wie eingegeben angezeigt, ohne Übersetzung.",
+      "customLabel": "Feldname",
+      "customUnit": "Einheit (optional)",
+      "customOptions": "Werte, durch Komma getrennt",
+      "customAdd": "Feld hinzufügen",
+      "customRemove": "Entfernen",
+      "formats": "Erlaubte Formate",
+      "formatsHint": "Schwimmen hat kein Online-Format, und das vermerkt das Verzeichnis. Heute hat ein Pass noch ein Format; die Einschränkung greift mit dem Formatschalter in der Passkarte.",
+      "format": {
+        "onsite": "Vor Ort",
+        "online": "Online live",
+        "course": "Videokurs"
+      },
+      "styles": "Stile",
+      "stylesEmpty": "Keine Stile — es gibt in dieser Richtung nichts zu erfragen.",
+      "summary": "Stile: {styles} · Felder: {fields} · Formate: {formats}",
+      "usage": "Pässe: {count}",
+      "type": {
+        "text": "Text",
+        "number": "Zahl",
+        "select": "Liste"
+      },
+      "error": {
+        "failed": "Konnte nicht speichern.",
+        "unauth": "Melde dich erneut an.",
+        "no_access": "Nur der Eigentümer verwaltet das Verzeichnis.",
+        "slug_invalid": "Der Schlüssel muss aus lateinischen Buchstaben, Ziffern oder Bindestrichen bestehen, 2 bis 40 Zeichen.",
+        "slug_taken": "Dieser Schlüssel ist bereits von einer anderen Rubrik vergeben.",
+        "level_invalid": "Unbekannte Ebene des Verzeichnisses.",
+        "parent_required": "Diese Ebene benötigt ein übergeordnetes Element.",
+        "parent_forbidden": "Eine Sektion hat kein übergeordnetes Element.",
+        "parent_not_found": "Die übergeordnete Rubrik ist nicht mehr vorhanden.",
+        "parent_level": "Die übergeordnete Rubrik hat die falsche Ebene.",
+        "parent_archived": "Die übergeordnete Rubrik ist archiviert.",
+        "name_required": "Gib den englischen Namen an, bis zu 80 Zeichen.",
+        "nace_too_long": "Der NACE-Code ist zu lang.",
+        "category_invalid": "Wähle die Katalogkategorie.",
+        "fields_invalid": "Eines der Vorlagenfelder ist nicht in der Bibliothek.",
+        "custom_invalid": "Prüfe deine eigenen Felder: Ein Name ist erforderlich, und eine Liste benötigt Werte.",
+        "formats_invalid": "Wähle mindestens ein Format.",
+        "not_found": "Diese Rubrik ist nicht mehr vorhanden.",
+        "already_archived": "Sie ist bereits archiviert.",
+        "not_archived": "Sie ist nicht archiviert.",
+        "no_neighbour": "Es ist bereits am Rand."
+      }
     }
   },
   "exchanges": {
@@ -4310,7 +4385,18 @@
       "warrantyMonths": "Garantie",
       "weight": "Gewicht",
       "where": "Wo es stattfindet",
-      "memory": "Speicher"
+      "memory": "Speicher",
+      "classLanguage": "Sprache der Klasse",
+      "poolName": "Pool",
+      "poolDepth": "Tiefe",
+      "swimCapRequired": "Badekappe erforderlich",
+      "cefrLevel": "GER-Niveau",
+      "teachingLanguage": "Unterrichtssprache",
+      "partnerNeeded": "Partner erforderlich",
+      "footwear": "Schuhwerk",
+      "ageFrom": "Alter ab",
+      "ageTo": "Alter bis",
+      "lessonsCount": "Anzahl der Lektionen"
     },
     "attrOption": {
       "licenseType": {
@@ -4340,6 +4426,22 @@
       "transferable": {
         "yes": "ja",
         "no": "nein"
+      },
+      "swimCapRequired": {
+        "yes": "ja",
+        "no": "nein"
+      },
+      "partnerNeeded": {
+        "yes": "ja",
+        "no": "nein"
+      },
+      "cefrLevel": {
+        "a1": "A1 — Anfänger",
+        "a2": "A2 — Elementar",
+        "b1": "B1 — Mittelstufe",
+        "b2": "B2 — Obere Mittelstufe",
+        "c1": "C1 — Fortgeschritten",
+        "c2": "C2 — Kompetent"
       }
     },
     "attrUnit": {
@@ -4355,7 +4457,10 @@
       "%": "%",
       "W": "W",
       "V": "V",
-      "GB": "GB"
+      "GB": "GB",
+      "m": "m",
+      "year": "Jahre",
+      "lesson": "Lektionen"
     },
     "attrNotSet": "Nicht angegeben",
     "attrExtra": "Eigene Eigenschaften",
@@ -4580,7 +4685,9 @@
     "lifecycleModerator": {
       "title": "Lebenszyklus — für Moderatoren",
       "hint": "Dieser Pass hat keinen Hersteller, daher kann nur die Plattform ihn einstellen oder einen Rückruf ausrufen."
-    }
+    },
+    "allRubrics": "Alle Rubriken",
+    "rubricPath": "Rubrik"
   },
   "cabinetProducts": {
     "title": "Produkte",
@@ -4612,7 +4719,8 @@
       "videoUrl": "Video-URL",
       "video": "Video",
       "documents": "Dokumente",
-      "kind": "Artikeltyp"
+      "kind": "Artikeltyp",
+      "rubric": "Rubrik des Kurses"
     },
     "category": {
       "food": "Lebensmittel",
@@ -5068,7 +5176,12 @@
         "offer_not_found": "Sie haben keinen Preis für diesen Artikel.",
         "failed": "Konnte nicht gespeichert werden. Versuchen Sie es erneut."
       }
-    }
+    },
+    "rubricHint": "Rubrik › Richtung › Stil. Die Auswahl einer Richtung lädt die Feldvorlage, die das Verzeichnis dafür bereithält, und füllt die Katalogkategorie aus.",
+    "rubricSearch": "Suche nach einer Richtung — zum Beispiel “yoga”",
+    "rubricStyles": "Stile — wähle so viele aus, wie zutreffen",
+    "rubricClear": "Andere Rubrik wählen",
+    "rubricNothing": "Nichts gefunden. Eine Richtung, die noch nicht im Verzeichnis steht, wird von Trientes hinzugefügt — schreib uns."
   },
   "scanner": {
     "open": "Scannen",

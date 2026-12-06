@@ -13,6 +13,7 @@ import {
   KindSection,
   NameSection,
   OriginSection,
+  RubricSection,
   PhotosSection,
   TextSection,
   VideoSection,
@@ -20,6 +21,7 @@ import {
 } from "@/components/product/sections";
 import { AiCheckPanel, AiFindingsProvider, useAiCheck, type StoredAiCheck } from "@/components/product/ai-check";
 import type { ProductFormValues } from "@/lib/products/form-values";
+import { findRubricById, rubricFields, type RubricNode } from "@/lib/rubrics/tree";
 
 export type { ProductFormValues };
 
@@ -39,6 +41,7 @@ export function ProductForm({
   willPropose,
   published,
   aiCheck = null,
+  rubricTree = [],
 }: {
   companyId: string;
   locale: string;
@@ -49,6 +52,8 @@ export function ProductForm({
   published: boolean;
   /** Последняя ИИ-проверка из базы (слайс DQ): страница её не заказывает, а читает. */
   aiCheck?: StoredAiCheck | null;
+  /** Живое дерево справочника рубрик (слайс DX). Пусто — куска рубрики нет вовсе. */
+  rubricTree?: RubricNode[];
 }) {
   const t = useTranslations("cabinetProducts");
   const router = useRouter();
@@ -68,6 +73,11 @@ export function ProductForm({
   };
 
   const { upload, uploading, mediaError } = useProductMedia(companyId, v, set);
+
+  // Шаблон выбранного направления: он сильнее категории, и считается в браузере по тому
+  // же чистому правилу, которым сервер проверяет присланные значения.
+  const chosenRubric = findRubricById(rubricTree, v.rubricId);
+  const rFields = chosenRubric ? rubricFields(chosenRubric) : [];
 
   /**
    * Уровень считается на каждый набранный знак: человек должен видеть, что именно
@@ -160,11 +170,14 @@ export function ProductForm({
       <KindSection v={v} set={set} />
       <GtinSection v={v} set={set} onCheck={(raw) => void checkGtin(raw)} duplicateSlug={duplicateSlug} locale={locale} />
       <NameSection v={v} set={set} />
-      <OriginSection v={v} set={set} withCategory />
+      <RubricSection v={v} set={set} tree={rubricTree} locale={locale} />
+      {/* Категория спрашивается, только когда рубрика не выбрана: у направления она своя
+          и подставляется сервером — ось каталога не раздваивается (слайс DX). */}
+      <OriginSection v={v} set={set} withCategory={!v.rubricId} />
       <TextSection v={v} set={set} field="description" rows={5} />
       <TextSection v={v} set={set} field="usage" rows={3} />
       <TextSection v={v} set={set} field="ingredients" rows={3} />
-      <AttributesSection v={v} set={set} />
+      <AttributesSection v={v} set={set} rubricFields={rFields} />
       <PhotosSection v={v} set={set} upload={upload} />
       <VideoSection v={v} set={set} upload={upload} />
       <DocsSection v={v} set={set} upload={upload} />

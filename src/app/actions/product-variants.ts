@@ -124,6 +124,8 @@ export async function createProductVariant(
       kind: parent.kind,
       category: parent.category,
       language: parent.language,
+      rubricId: parent.rubricId,
+      rubricStyleIds: parent.rubricStyleIds,
       gtin,
       description: "",
       publishedAt: parent.publishedAt,

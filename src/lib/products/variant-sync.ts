@@ -13,6 +13,9 @@ export async function syncVariantsToParent(parent: {
   kind: string;
   category: string;
   language: string;
+  /** Рубрика — свойство вещи, а не её размера: у вариантов она та же (слайс DX). */
+  rubricId?: string | null;
+  rubricStyleIds?: string[];
 }): Promise<number> {
   const variants = await prisma.product.findMany({
     where: { parentId: parent.id, deletedAt: null },
@@ -21,7 +24,13 @@ export async function syncVariantsToParent(parent: {
   if (variants.length === 0) return 0;
   await prisma.product.updateMany({
     where: { parentId: parent.id, deletedAt: null },
-    data: { kind: parent.kind as never, category: parent.category, language: parent.language },
+    data: {
+      kind: parent.kind as never,
+      category: parent.category,
+      language: parent.language,
+      ...(parent.rubricId === undefined ? {} : { rubricId: parent.rubricId }),
+      ...(parent.rubricStyleIds === undefined ? {} : { rubricStyleIds: parent.rubricStyleIds }),
+    },
   });
   let renamed = 0;
   for (const v of variants) {

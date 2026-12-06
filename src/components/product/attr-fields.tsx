@@ -61,14 +61,17 @@ export function AttrFields({
   category,
   attributes,
   onChange,
+  rubricFields = [],
 }: {
   kind: string;
   category: string;
   attributes: ProductFormValues["attributes"];
   onChange: (next: ProductFormValues["attributes"]) => void;
+  /** Шаблон выбранного направления справочника (слайс DX) — он сильнее категории. */
+  rubricFields?: readonly AttrField[];
 }) {
   const t = useTranslations("products");
-  const fields = templateFor(kind, category);
+  const fields = templateFor(kind, category, rubricFields);
   const keys = new Set(fields.map((f) => f.key));
   const extras = attributes.filter((a) => !keys.has(a.key));
 
@@ -93,7 +96,9 @@ export function AttrFields({
       {fields.map((f) => (
         <label key={f.key} className="block space-y-1">
           <span className={LABEL}>
-            {t(`attr.${f.key}`)}
+            {/* Своё поле справочника (слайс DX) приходит с названием словами: перевода
+                по ключу у него нет и быть не может — так и сказано администратору. */}
+            {f.label ?? t(`attr.${f.key}`)}
             {f.unit ? <span className="normal-case tracking-normal text-muted"> · {t(`attrUnit.${f.unit}`)}</span> : null}
           </span>
           {f.type === "select" ? (
@@ -101,7 +106,7 @@ export function AttrFields({
               <option value="">{t("attrNotSet")}</option>
               {(f.options ?? []).map((o) => (
                 <option key={o} value={o}>
-                  {t(`attrOption.${f.key}.${o}`)}
+                  {f.label ? o : t(`attrOption.${f.key}.${o}`)}
                 </option>
               ))}
             </select>

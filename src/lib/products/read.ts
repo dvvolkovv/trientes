@@ -49,6 +49,9 @@ export type CatalogCard = {
    * молчать о нём в карточке нельзя.
    */
   lifecycle: "ACTIVE" | "RECALLED" | "DISCONTINUED" | "REPLACED";
+  /** Направление справочника рубрик (слайс DX): карточка печатает путь, а не категорию. */
+  rubricId: string | null;
+  rubricStyleIds: string[];
 };
 
 type PhotoRow = { url?: unknown; label?: unknown };
@@ -75,6 +78,12 @@ export async function readCatalog(opts: {
    * это размер.
    */
   includeVariants?: boolean;
+  /**
+   * Отбор по рубрике (слайс DX): раздел означает «все его направления», направление —
+   * себя, стиль — паспорта направления с отмеченным стилем. Разрешает его чистая
+   * `resolveRubricFilter`; выдуманный ключ отбором не считается (правило DC).
+   */
+  rubric?: { directionIds: string[]; styleId: string | null } | null;
 }): Promise<{ rows: CatalogCard[]; total: number; page: number; pages: number }> {
   const page = Math.max(1, Math.floor(opts.page ?? 1));
   const q = (opts.q ?? "").trim();
@@ -83,6 +92,12 @@ export async function readCatalog(opts: {
   // Выдуманный тип — это «без отбора», а не пустой список: ссылку правят руками, и пустая
   // страница читалась бы как «таких позиций нет» (правило DC).
   if (opts.kind && isProductKind(opts.kind)) where.kind = opts.kind;
+  if (opts.rubric) {
+    // Пустой список направлений означает «ни одного», а не «все»: у раздела без
+    // направлений паспортов нет (тот же разбор, что у фильтра товара на карте, BC).
+    where.rubricId = { in: opts.rubric.directionIds };
+    if (opts.rubric.styleId) where.rubricStyleIds = { has: opts.rubric.styleId };
+  }
   // Каталог показывает только модели: двенадцать размеров одной футболки двенадцатью
   // карточками — шум, а не каталог (слайс DT). Исключение — поиск по штрихкоду: у
   // варианта свой код, и сканер (BB-2) ищет именно его.
@@ -121,6 +136,8 @@ export async function readCatalog(opts: {
         recallActiveAt: true,
         discontinuedAt: true,
         replacedByProductId: true,
+        rubricId: true,
+        rubricStyleIds: true,
         ownerCompany: { select: { displayName: true, status: true, suspendedAt: true, deletedAt: true } },
         _count: { select: { variants: { where: { deletedAt: null, suspendedAt: null } } } },
       },
@@ -142,6 +159,8 @@ export async function readCatalog(opts: {
       photoUrl: firstPhotoUrl(r.photos),
       hasVideo: Boolean(r.videoUrl),
       variantCount: r._count.variants,
+      rubricId: r.rubricId,
+      rubricStyleIds: r.rubricStyleIds,
       // Правило одно и чистое: своя копия порядка тяжести разошлась бы со страницей.
       lifecycle: productLifecycle({
         suspendedAt: null,
@@ -205,6 +224,10 @@ export async function readProductBySlug(slug: string) {
         take: 1,
         select: { id: true, mode: true, scope: true, batches: true, reason: true, instruction: true, createdAt: true },
       },
+      // Рубрика (слайс DX): путь печатается в хлебных крошках, а шаблон направления
+      // даёт подписи характеристикам, которых нет ни в типе, ни в категории.
+      rubricId: true,
+      rubricStyleIds: true,
       tokenChain: true,
       tokenAsset: true,
       parentId: true,

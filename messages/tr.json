@@ -301,7 +301,8 @@
       "analytics": "Analitik",
       "coinCards": "Coin kartları",
       "queues": "Kuyruklar",
-      "staff": "Personel"
+      "staff": "Personel",
+      "rubrics": "Bölümler"
     },
     "status": {
       "PENDING": "Beklemede",
@@ -1211,6 +1212,80 @@
       "title": "Bölüm renkleri",
       "subtitle": "Her bölüme tanıyacağınız bir kenarlık rengi verin. Seçim yalnızca size ait — diğer personel kendi seçimini korur.",
       "reset": "Tüm renkleri sıfırla"
+    },
+    "rubrics": {
+      "title": "Bölüm dizini",
+      "subtitle": "Sınıflar için bölümler, yönler ve stiller: spor, kültür, eğitim.",
+      "about": "Bir yön burada, kodda değil eklenir ve hemen oluşturma sihirbazında ve katalogda görünür. Alan şablonları aşağıdaki kitaplıktan seçilir — kitaplıktaki her alanın sitedeki tüm dillerde hazır metni vardır; eksik olanı kendi alanınız olarak eklersiniz ve adı çevirisiz, yazdığınız gibi aynen gösterilir.",
+      "empty": "Dizin boş. Bir bölümle başlayın — örneğin “Spor ve fitness”.",
+      "addSection": "Bölüm ekle",
+      "addDirection": "Yön ekle",
+      "addStyle": "Stil ekle",
+      "edit": "Düzenle",
+      "save": "Kaydet",
+      "cancel": "İptal",
+      "archive": "Arşivle",
+      "restore": "Geri yükle",
+      "archived": "arşivlendi",
+      "moveUp": "Yukarı taşı",
+      "moveDown": "Aşağı taşı",
+      "slug": "Bağlantılar için anahtar",
+      "slugHint": "Latin harfler, rakamlar ve tireler: katalog bağlantılarında kullanılır (?rubric=yoga).",
+      "nameEn": "İngilizce ad",
+      "nameEnHint": "Zorunlu: eksik çevirinin yerine geçer, tıpkı mesaj yükleyicisinin yaptığı gibi.",
+      "nameLocal": "Bu arayüz dilinde ad ({locale})",
+      "nace": "NACE / NOGA kodu",
+      "naceHint": "Serbest metin — herhangi bir devlet siciline karşı kontrol etmiyoruz.",
+      "category": "Katalog kategorisi",
+      "categoryHint": "Yönü seçmek bu kategoriyi pasaporta işler: katalog tek bir ekseni tutar ve rubrik onu ayrıntılandırır.",
+      "fields": "Alan şablonu",
+      "fieldsHint": "Bu yöndeki satıcılara nelerin sorulacağını seçin. Bir yoga dersi mata, bir yüzme dersi havuza ihtiyaç duyar.",
+      "customFields": "Kendi alanlarınız",
+      "customHint": "Kitaplıkta olmayanlar için. Ad, çevrilmeden, yazdığınız gibi gösterilir.",
+      "customLabel": "Alan adı",
+      "customUnit": "Birim (isteğe bağlı)",
+      "customOptions": "Değerler, virgülle ayrılmış",
+      "customAdd": "Alan ekle",
+      "customRemove": "Kaldır",
+      "formats": "İzin verilen formatlar",
+      "formatsHint": "Yüzmenin çevrimiçi formatı yoktur ve dizin bunu kayda geçirir. Bugün pasaport hâlâ tek bir formata sahiptir; kısıtlama pasaport kartındaki format anahtarıyla çalışmaya başlar.",
+      "format": {
+        "onsite": "Yerinde",
+        "online": "Çevrimiçi canlı",
+        "course": "Video kursu"
+      },
+      "styles": "Stiller",
+      "stylesEmpty": "Stil yok — bu yön için sorulacak bir şey yok.",
+      "summary": "stiller: {styles} · alanlar: {fields} · formatlar: {formats}",
+      "usage": "pasaportlar: {count}",
+      "type": {
+        "text": "metin",
+        "number": "sayı",
+        "select": "liste"
+      },
+      "error": {
+        "failed": "Kaydedilemedi.",
+        "unauth": "Yeniden oturum açın.",
+        "no_access": "Dizini yalnızca sahibi yönetir.",
+        "slug_invalid": "Anahtar latin harflerden, rakamlardan veya tirelerden oluşmalı, 2 ila 40 karakter.",
+        "slug_taken": "Bu anahtar başka bir rubrik tarafından zaten alınmış.",
+        "level_invalid": "Bilinmeyen dizin seviyesi.",
+        "parent_required": "Bu seviye bir üst gerektirir.",
+        "parent_forbidden": "Bir bölümün üstü yoktur.",
+        "parent_not_found": "Üst rubrik bulunamadı.",
+        "parent_level": "Üst, yanlış seviyede.",
+        "parent_archived": "Üst rubrik arşivlendi.",
+        "name_required": "İngilizce ad verin, en fazla 80 karakter.",
+        "nace_too_long": "NACE kodu çok uzun.",
+        "category_invalid": "Katalog kategorisini seçin.",
+        "fields_invalid": "Şablon alanlarından biri kitaplıkta yok.",
+        "custom_invalid": "Kendi alanlarınızı kontrol edin: ad zorunludur ve bir listenin değerleri olmalıdır.",
+        "formats_invalid": "En az bir biçim seçin.",
+        "not_found": "O rubrik artık yok.",
+        "already_archived": "Zaten arşivlendi.",
+        "not_archived": "Arşivlenmemiş.",
+        "no_neighbour": "Zaten kenarda."
+      }
     }
   },
   "exchanges": {
@@ -4310,7 +4385,18 @@
       "warrantyMonths": "Garanti",
       "weight": "Ağırlık",
       "where": "Nerede gerçekleşir",
-      "memory": "Bellek"
+      "memory": "Bellek",
+      "classLanguage": "Dersin dili",
+      "poolName": "Havuz",
+      "poolDepth": "Derinlik",
+      "swimCapRequired": "Bone zorunlu",
+      "cefrLevel": "CEFR seviyesi",
+      "teachingLanguage": "Öğretim dili",
+      "partnerNeeded": "Partner gerekli",
+      "footwear": "Ayakkabı",
+      "ageFrom": "Başlangıç yaşı",
+      "ageTo": "Bitiş yaşı",
+      "lessonsCount": "Ders sayısı"
     },
     "attrOption": {
       "licenseType": {
@@ -4340,6 +4426,22 @@
       "transferable": {
         "yes": "evet",
         "no": "hayır"
+      },
+      "swimCapRequired": {
+        "yes": "evet",
+        "no": "hayır"
+      },
+      "partnerNeeded": {
+        "yes": "evet",
+        "no": "hayır"
+      },
+      "cefrLevel": {
+        "a1": "A1 — başlangıç",
+        "a2": "A2 — temel",
+        "b1": "B1 — orta",
+        "b2": "B2 — orta-üst",
+        "c1": "C1 — ileri",
+        "c2": "C2 — yetkin"
       }
     },
     "attrUnit": {
@@ -4355,7 +4457,10 @@
       "%": "%",
       "W": "W",
       "V": "V",
-      "GB": "GB"
+      "GB": "GB",
+      "m": "m",
+      "year": "yıl",
+      "lesson": "ders"
     },
     "attrNotSet": "Belirtilmedi",
     "attrExtra": "Kendi özellikleriniz",
@@ -4580,7 +4685,9 @@
     "lifecycleModerator": {
       "title": "Yaşam döngüsü — moderatörler için",
       "hint": "Bu pasaportun bir üreticisi yok, bu yüzden yalnızca platform bunun üretimini durdurabilir veya geri çağırma ilan edebilir."
-    }
+    },
+    "allRubrics": "Tüm rubrikler",
+    "rubricPath": "Rubrik"
   },
   "cabinetProducts": {
     "title": "Ürünler",
@@ -4612,7 +4719,8 @@
       "videoUrl": "Video",
       "video": "Video",
       "documents": "Belgeler",
-      "kind": "Ürün türü"
+      "kind": "Ürün türü",
+      "rubric": "Sınıfın rubriği"
     },
     "category": {
       "food": "Gıda",
@@ -5068,7 +5176,12 @@
         "offer_not_found": "Bu ürün için bir fiyatınız yok.",
         "failed": "Kaydedilemedi. Yeniden deneyin."
       }
-    }
+    },
+    "rubricHint": "Bölüm › yön › stil. Bir yön seçmek, dizinin bunun için tuttuğu alan şablonunu yükler ve katalog kategorisini doldurur",
+    "rubricSearch": "Bir yön ara — örneğin “yoga”",
+    "rubricStyles": "Stiller — geçerli olanları seç",
+    "rubricClear": "Başka bir rubrik seç",
+    "rubricNothing": "Hiçbir şey bulunamadı. Dizde henüz olmayan bir yön Trientes tarafından eklenir — bize yazın"
   },
   "scanner": {
     "open": "Tara",

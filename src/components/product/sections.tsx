@@ -7,6 +7,9 @@ import { countsPieces } from "@/lib/products/kinds";
 import { DOCUMENT_KINDS } from "@/lib/products/validate";
 import { MAX_DOCS, MAX_PHOTOS } from "@/lib/products/rules";
 import { KindTiles } from "@/components/product/kind-tiles";
+import { RubricPicker } from "@/components/product/rubric-picker";
+import type { AttrField } from "@/lib/products/attr-field";
+import type { RubricNode } from "@/lib/rubrics/tree";
 import { AttrFields } from "@/components/product/attr-fields";
 import { DictateButton } from "@/components/product/dictate-button";
 import { BarcodeScanButton } from "@/components/barcode/scan-button";
@@ -222,13 +225,37 @@ export function TextSection({ v, set, field, rows }: Base & { field: "descriptio
   );
 }
 
-export function AttributesSection({ v, set }: Base) {
+/**
+ * Рубрика занятия (слайс DX). Отдельным куском, как категория: её выбор подставляет
+ * категорию каталога и меняет состав полей характеристик, то есть это решение, а не
+ * настройка. Справочник пуст — куска нет вовсе (правило BI «обманка хуже отказа»).
+ */
+export function RubricSection({ v, set, tree, locale }: Base & { tree: RubricNode[]; locale: string }) {
+  return (
+    <RubricPicker
+      tree={tree}
+      locale={locale}
+      rubricId={v.rubricId}
+      styleIds={v.rubricStyleIds}
+      onPick={(id) => set("rubricId", id)}
+      onStyles={(ids) => set("rubricStyleIds", ids)}
+    />
+  );
+}
+
+export function AttributesSection({ v, set, rubricFields }: Base & { rubricFields?: readonly AttrField[] }) {
   const t = useTranslations("cabinetProducts");
   return (
     <section className="space-y-2">
       <span className={LABEL}>{t("field.attributes")}</span>
-      {/* Поля шаблона типа и категории; свои пары — ниже, своим разделом (слайс DG). */}
-      <AttrFields kind={v.kind} category={v.category} attributes={v.attributes} onChange={(next) => set("attributes", next)} />
+      {/* Поля шаблона рубрики, типа и категории; свои пары — ниже (слайсы DG и DX). */}
+      <AttrFields
+        kind={v.kind}
+        category={v.category}
+        attributes={v.attributes}
+        onChange={(next) => set("attributes", next)}
+        rubricFields={rubricFields}
+      />
       <FieldFindings field="attributes" />
     </section>
   );

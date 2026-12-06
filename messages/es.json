@@ -301,7 +301,8 @@
       "analytics": "Analítica",
       "coinCards": "Fichas de monedas",
       "queues": "Colas",
-      "staff": "Equipo"
+      "staff": "Equipo",
+      "rubrics": "Rúbricas"
     },
     "status": {
       "PENDING": "Pendiente",
@@ -1211,6 +1212,80 @@
       "title": "Colores de las secciones",
       "subtitle": "Asigna a cada sección un color de contorno que reconocerás. La elección es solo tuya — el resto del personal mantiene la suya.",
       "reset": "Restablecer todos los colores"
+    },
+    "rubrics": {
+      "title": "Directorio de rúbricas",
+      "subtitle": "Secciones, direcciones y estilos para clases: deporte, cultura, educación.",
+      "about": "Aquí se añade una dirección, no en el código, y aparece de inmediato en el asistente de creación y en el catálogo. Las plantillas de campos se eligen de la biblioteca de abajo — cada campo de la biblioteca ya tiene redacción en todos los idiomas del sitio; lo que falte lo añades como un campo propio, y su nombre se muestra exactamente como lo escribiste, sin traducción.",
+      "empty": "El directorio está vacío. Empieza con una sección — por ejemplo “Deporte y fitness”.",
+      "addSection": "Añadir sección",
+      "addDirection": "Añadir dirección",
+      "addStyle": "Añadir estilo",
+      "edit": "Editar",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "archive": "Archivar",
+      "restore": "Restaurar",
+      "archived": "archivado",
+      "moveUp": "Subir",
+      "moveDown": "Bajar",
+      "slug": "Clave para enlaces",
+      "slugHint": "Letras latinas, dígitos y guiones: va en los enlaces del catálogo (?rubric=yoga).",
+      "nameEn": "Nombre en inglés",
+      "nameEnHint": "Obligatorio: sustituye una traducción faltante, exactamente como lo hace el cargador de mensajes.",
+      "nameLocal": "Nombre en este idioma de la interfaz ({locale})",
+      "nace": "Código NACE / NOGA",
+      "naceHint": "Texto libre — no lo comprobamos con ningún registro estatal.",
+      "category": "Categoría del catálogo",
+      "categoryHint": "Al elegir la dirección se rellena esta categoría en el pasaporte: el catálogo mantiene un eje, y la rúbrica lo precisa.",
+      "fields": "Plantilla de campos",
+      "fieldsHint": "Elige qué se les pide a los vendedores de esta dirección. Una clase de yoga necesita una esterilla, una clase de natación necesita una piscina.",
+      "customFields": "Tus propios campos",
+      "customHint": "Para lo que no tenga la biblioteca. El nombre se muestra tal como lo escribiste, sin traducción.",
+      "customLabel": "Nombre del campo",
+      "customUnit": "Unidad (opcional)",
+      "customOptions": "Valores, separados por comas",
+      "customAdd": "Añadir un campo",
+      "customRemove": "Eliminar",
+      "formats": "Formatos permitidos",
+      "formatsHint": "La natación no tiene formato en línea, y el directorio lo refleja. Hoy un pasaporte aún tiene un solo formato; la restricción empieza a aplicarse con el selector de formato en la tarjeta del pasaporte.",
+      "format": {
+        "onsite": "Presencial",
+        "online": "En línea en vivo",
+        "course": "Curso en video"
+      },
+      "styles": "Estilos",
+      "stylesEmpty": "Sin estilos — no hay nada que preguntar para esta dirección.",
+      "summary": "estilos: {styles} · campos: {fields} · formatos: {formats}",
+      "usage": "pasaportes: {count}",
+      "type": {
+        "text": "texto",
+        "number": "número",
+        "select": "lista"
+      },
+      "error": {
+        "failed": "No se pudo guardar.",
+        "unauth": "Vuelve a iniciar sesión.",
+        "no_access": "Solo el propietario mantiene el directorio.",
+        "slug_invalid": "La clave debe contener letras latinas, dígitos o guiones, de 2 a 40 caracteres.",
+        "slug_taken": "Esa clave ya está ocupada por otra rúbrica.",
+        "level_invalid": "Nivel del directorio desconocido.",
+        "parent_required": "Este nivel necesita un padre.",
+        "parent_forbidden": "Una sección no tiene padre.",
+        "parent_not_found": "La rúbrica padre ya no existe.",
+        "parent_level": "El padre es de un nivel incorrecto.",
+        "parent_archived": "La rúbrica padre está archivada.",
+        "name_required": "Indica el nombre en inglés, hasta 80 caracteres.",
+        "nace_too_long": "El código NACE es demasiado largo.",
+        "category_invalid": "Elige la categoría del catálogo.",
+        "fields_invalid": "Uno de los campos de la plantilla no está en la biblioteca.",
+        "custom_invalid": "Revisa tus campos propios: se requiere un nombre y una lista necesita valores.",
+        "formats_invalid": "Elige al menos un formato.",
+        "not_found": "Esa rúbrica ya no existe.",
+        "already_archived": "Ya está archivada.",
+        "not_archived": "No está archivada.",
+        "no_neighbour": "Ya está en el extremo."
+      }
     }
   },
   "exchanges": {
@@ -4310,7 +4385,18 @@
       "warrantyMonths": "Garantía",
       "weight": "Peso",
       "where": "Dónde se realiza",
-      "memory": "Memoria"
+      "memory": "Memoria",
+      "classLanguage": "Idioma de la clase",
+      "poolName": "Piscina",
+      "poolDepth": "Profundidad",
+      "swimCapRequired": "Gorro de natación obligatorio",
+      "cefrLevel": "Nivel CEFR",
+      "teachingLanguage": "Idioma de enseñanza",
+      "partnerNeeded": "Se requiere pareja",
+      "footwear": "Calzado",
+      "ageFrom": "Edad desde",
+      "ageTo": "Edad hasta",
+      "lessonsCount": "Número de lecciones"
     },
     "attrOption": {
       "licenseType": {
@@ -4340,6 +4426,22 @@
       "transferable": {
         "yes": "sí",
         "no": "no"
+      },
+      "swimCapRequired": {
+        "yes": "sí",
+        "no": "no"
+      },
+      "partnerNeeded": {
+        "yes": "sí",
+        "no": "no"
+      },
+      "cefrLevel": {
+        "a1": "A1 — principiante",
+        "a2": "A2 — elemental",
+        "b1": "B1 — intermedio",
+        "b2": "B2 — intermedio superior",
+        "c1": "C1 — avanzado",
+        "c2": "C2 — competente"
       }
     },
     "attrUnit": {
@@ -4355,7 +4457,10 @@
       "%": "%",
       "W": "W",
       "V": "V",
-      "GB": "GB"
+      "GB": "GB",
+      "m": "m",
+      "year": "años",
+      "lesson": "lecciones"
     },
     "attrNotSet": "Sin especificar",
     "attrExtra": "Tus propias propiedades",
@@ -4580,7 +4685,9 @@
     "lifecycleModerator": {
       "title": "Ciclo de vida — para moderadores",
       "hint": "Este pasaporte no tiene fabricante, así que solo la plataforma puede descatalogarlo o declarar una retirada"
-    }
+    },
+    "allRubrics": "Todas las rúbricas",
+    "rubricPath": "Rúbrica"
   },
   "cabinetProducts": {
     "title": "Productos",
@@ -4612,7 +4719,8 @@
       "videoUrl": "Vídeo",
       "video": "Vídeo",
       "documents": "Documentos",
-      "kind": "Tipo de artículo"
+      "kind": "Tipo de artículo",
+      "rubric": "Rúbrica de la clase"
     },
     "category": {
       "food": "Alimentos",
@@ -5068,7 +5176,12 @@
         "offer_not_found": "No tienes precio para este artículo.",
         "failed": "No se pudo guardar. Inténtalo de nuevo."
       }
-    }
+    },
+    "rubricHint": "Sección › dirección › estilo. Al elegir una dirección se carga la plantilla de campos que el directorio guarda para ella y se completa la categoría del catálogo.",
+    "rubricSearch": "Busca una dirección — por ejemplo “yoga”",
+    "rubricStyles": "Estilos — elige todos los que apliquen",
+    "rubricClear": "Elige otra rúbrica",
+    "rubricNothing": "No se encontró nada. Si una dirección aún no está en el directorio, Trientes la añadirá — escríbenos."
   },
   "scanner": {
     "open": "Escanear",

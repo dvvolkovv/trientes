@@ -301,7 +301,8 @@
       "analytics": "Analytics",
       "coinCards": "Coin cards",
       "queues": "Queues",
-      "staff": "Staff"
+      "staff": "Staff",
+      "rubrics": "Rubrics"
     },
     "status": {
       "PENDING": "Pending",
@@ -1211,6 +1212,80 @@
       "title": "Section colours",
       "subtitle": "Give each section an outline colour you will recognise. The choice is yours alone — other staff keep their own.",
       "reset": "Reset all colours"
+    },
+    "rubrics": {
+      "title": "Rubric directory",
+      "subtitle": "Sections, directions and styles for classes: sport, culture, education.",
+      "about": "A direction is added here, not in code, and it shows up in the creation wizard and in the catalogue right away. Field templates are picked from the library below — every library field already has wording in all site languages; what is missing you add as your own field, and its name is shown exactly as you typed it, without translation.",
+      "empty": "The directory is empty. Start with a section — for example “Sport and fitness”.",
+      "addSection": "Add a section",
+      "addDirection": "Add a direction",
+      "addStyle": "Add a style",
+      "edit": "Edit",
+      "save": "Save",
+      "cancel": "Cancel",
+      "archive": "Archive",
+      "restore": "Restore",
+      "archived": "archived",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "slug": "Key for links",
+      "slugHint": "Latin letters, digits and hyphens: it goes into catalogue links (?rubric=yoga).",
+      "nameEn": "Name in English",
+      "nameEnHint": "Required: it stands in for a missing translation, exactly as the message loader does.",
+      "nameLocal": "Name in this interface language ({locale})",
+      "nace": "NACE / NOGA code",
+      "naceHint": "Free text — we do not check it against any state register.",
+      "category": "Catalogue category",
+      "categoryHint": "Picking the direction fills this category into the passport: the catalogue keeps one axis, and the rubric refines it.",
+      "fields": "Field template",
+      "fieldsHint": "Pick what sellers of this direction are asked. A yoga class needs a mat, a swimming class needs a pool.",
+      "customFields": "Your own fields",
+      "customHint": "For what the library does not have. The name is shown as you typed it, without translation.",
+      "customLabel": "Field name",
+      "customUnit": "Unit (optional)",
+      "customOptions": "Values, comma separated",
+      "customAdd": "Add a field",
+      "customRemove": "Remove",
+      "formats": "Formats allowed",
+      "formatsHint": "Swimming has no online format, and the directory holds that. Today a passport still has one format; the restriction starts working with the format switch in the passport card.",
+      "format": {
+        "onsite": "On site",
+        "online": "Online live",
+        "course": "Video course"
+      },
+      "styles": "Styles",
+      "stylesEmpty": "No styles — there is nothing to ask about for this direction.",
+      "summary": "styles: {styles} · fields: {fields} · formats: {formats}",
+      "usage": "passports: {count}",
+      "type": {
+        "text": "text",
+        "number": "number",
+        "select": "list"
+      },
+      "error": {
+        "failed": "Could not save.",
+        "unauth": "Sign in again.",
+        "no_access": "Only the owner keeps the directory.",
+        "slug_invalid": "The key must be latin letters, digits or hyphens, 2 to 40 characters.",
+        "slug_taken": "That key is already taken by another rubric.",
+        "level_invalid": "Unknown level of the directory.",
+        "parent_required": "This level needs a parent.",
+        "parent_forbidden": "A section has no parent.",
+        "parent_not_found": "The parent rubric is gone.",
+        "parent_level": "The parent is of the wrong level.",
+        "parent_archived": "The parent rubric is archived.",
+        "name_required": "Give the English name, up to 80 characters.",
+        "nace_too_long": "The NACE code is too long.",
+        "category_invalid": "Pick the catalogue category.",
+        "fields_invalid": "One of the template fields is not in the library.",
+        "custom_invalid": "Check your own fields: a name is required, and a list needs values.",
+        "formats_invalid": "Pick at least one format.",
+        "not_found": "That rubric is gone.",
+        "already_archived": "It is already archived.",
+        "not_archived": "It is not archived.",
+        "no_neighbour": "It is already at the edge."
+      }
     }
   },
   "exchanges": {
@@ -4310,7 +4385,18 @@
       "warrantyMonths": "Warranty",
       "weight": "Weight",
       "where": "Where it happens",
-      "memory": "Memory"
+      "memory": "Memory",
+      "classLanguage": "Language of the class",
+      "poolName": "Pool",
+      "poolDepth": "Depth",
+      "swimCapRequired": "Swimming cap required",
+      "cefrLevel": "CEFR level",
+      "teachingLanguage": "Language of instruction",
+      "partnerNeeded": "Partner needed",
+      "footwear": "Footwear",
+      "ageFrom": "Age from",
+      "ageTo": "Age to",
+      "lessonsCount": "Number of lessons"
     },
     "attrOption": {
       "licenseType": {
@@ -4340,6 +4426,22 @@
       "transferable": {
         "yes": "yes",
         "no": "no"
+      },
+      "swimCapRequired": {
+        "yes": "yes",
+        "no": "no"
+      },
+      "partnerNeeded": {
+        "yes": "yes",
+        "no": "no"
+      },
+      "cefrLevel": {
+        "a1": "A1 — beginner",
+        "a2": "A2 — elementary",
+        "b1": "B1 — intermediate",
+        "b2": "B2 — upper intermediate",
+        "c1": "C1 — advanced",
+        "c2": "C2 — proficient"
       }
     },
     "attrUnit": {
@@ -4355,7 +4457,10 @@
       "%": "%",
       "W": "W",
       "V": "V",
-      "GB": "GB"
+      "GB": "GB",
+      "m": "m",
+      "year": "years",
+      "lesson": "lessons"
     },
     "attrNotSet": "Not specified",
     "attrExtra": "Your own properties",
@@ -4580,7 +4685,9 @@
     "lifecycleModerator": {
       "title": "Lifecycle — for moderators",
       "hint": "This passport has no manufacturer, so only the platform can discontinue it or declare a recall."
-    }
+    },
+    "allRubrics": "All rubrics",
+    "rubricPath": "Rubric"
   },
   "cabinetProducts": {
     "title": "Products",
@@ -4612,7 +4719,8 @@
       "videoUrl": "Video",
       "video": "Video",
       "documents": "Documents",
-      "kind": "Type of item"
+      "kind": "Type of item",
+      "rubric": "Rubric of the class"
     },
     "category": {
       "food": "Food",
@@ -5068,7 +5176,12 @@
         "offer_not_found": "You have no price for this item.",
         "failed": "Could not save. Try again."
       }
-    }
+    },
+    "rubricHint": "Section › direction › style. Picking a direction loads the field template the directory keeps for it, and fills in the catalogue category.",
+    "rubricSearch": "Search a direction — for example “yoga”",
+    "rubricStyles": "Styles — pick as many as apply",
+    "rubricClear": "Pick another rubric",
+    "rubricNothing": "Nothing found. A direction that is not in the directory yet is added by Trientes — write to us."
   },
   "scanner": {
     "open": "Scan",

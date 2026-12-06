@@ -301,7 +301,8 @@
       "analytics": "Analytika",
       "coinCards": "Karty mincí",
       "queues": "Fronty",
-      "staff": "Tím"
+      "staff": "Tím",
+      "rubrics": "Rubriky"
     },
     "status": {
       "PENDING": "Čakajúce",
@@ -1211,6 +1212,80 @@
       "title": "Farby sekcií",
       "subtitle": "Každej sekcii priraďte obrysovú farbu, ktorú ľahko rozpoznáte. Voľba je len na vás — ostatní členovia tímu majú vlastné.",
       "reset": "Resetovať všetky farby"
+    },
+    "rubrics": {
+      "title": "Adresár rubrík",
+      "subtitle": "Sekcie, smery a štýly pre triedy: šport, kultúra, vzdelávanie.",
+      "about": "Smer sa pridáva tu, nie v kóde, a hneď sa zobrazí v sprievodcovi vytvorením aj v katalógu. Šablóny polí sa vyberajú z knižnice nižšie — každé knižničné pole už má znenie vo všetkých jazykoch webu; čo chýba, pridáte ako vlastné pole a jeho názov sa zobrazí presne tak, ako ste ho zadali, bez prekladu.",
+      "empty": "Adresár je prázdny. Začnite sekciou — napríklad „Šport a fitness“.",
+      "addSection": "Pridať sekciu",
+      "addDirection": "Pridať zameranie",
+      "addStyle": "Pridať štýl",
+      "edit": "Upraviť",
+      "save": "Uložiť",
+      "cancel": "Zrušiť",
+      "archive": "Archivovať",
+      "restore": "Obnoviť",
+      "archived": "archivované",
+      "moveUp": "Posunúť nahor",
+      "moveDown": "Posunúť nadol",
+      "slug": "Kľúč pre odkazy",
+      "slugHint": "Latinské písmená, číslice a spojovníky: použije sa v odkazoch katalógu (?rubric=yoga).",
+      "nameEn": "Názov v angličtine",
+      "nameEnHint": "Povinné: zastupuje chýbajúci preklad, presne ako načítač správ.",
+      "nameLocal": "Názov v tomto jazyku rozhrania ({locale})",
+      "nace": "Kód NACE / NOGA",
+      "naceHint": "Voľný text — nekontrolujeme ho podľa žiadneho štátneho registra.",
+      "category": "Kategória katalógu",
+      "categoryHint": "Výber zamerania vyplní túto kategóriu do pasu: katalóg má jednu os a rubrika ju spresňuje.",
+      "fields": "Šablóna polí",
+      "fieldsHint": "Zvoľte, na čo sa predajcov tohto zamerania pýtame. Hodina jogy potrebuje podložku, hodina plávania potrebuje bazén.",
+      "customFields": "Vlastné polia",
+      "customHint": "Na to, čo knižnica nemá. Názov sa zobrazí presne tak, ako ste ho zadali, bez prekladu.",
+      "customLabel": "Názov poľa",
+      "customUnit": "Jednotka (voliteľné)",
+      "customOptions": "Hodnoty, oddelené čiarkou",
+      "customAdd": "Pridať pole",
+      "customRemove": "Odstrániť",
+      "formats": "Povolené formáty",
+      "formatsHint": "Plávanie nemá online formát a katalóg to zachytáva. Dnes má pas stále jeden formát; obmedzenie začne fungovať s prepínačom formátu v karte pasu.",
+      "format": {
+        "onsite": "Na mieste",
+        "online": "Online naživo",
+        "course": "Videokurz"
+      },
+      "styles": "Štýly",
+      "stylesEmpty": "Žiadne štýly — pri tomto zameraní sa niet na čo pýtať.",
+      "summary": "štýly: {styles} · polia: {fields} · formáty: {formats}",
+      "usage": "pasov: {count}",
+      "type": {
+        "text": "text",
+        "number": "číslo",
+        "select": "zoznam"
+      },
+      "error": {
+        "failed": "Nepodarilo sa uložiť.",
+        "unauth": "Prihláste sa znova.",
+        "no_access": "Iba vlastník spravuje adresár.",
+        "slug_invalid": "Kľúč musí obsahovať latinské písmená, číslice alebo pomlčky, 2 až 40 znakov.",
+        "slug_taken": "Tento kľúč už používa iná rubrika.",
+        "level_invalid": "Neznáma úroveň adresára.",
+        "parent_required": "Táto úroveň vyžaduje nadradenú položku.",
+        "parent_forbidden": "Sekcia nemá nadradenú položku.",
+        "parent_not_found": "Nadradená rubrika už neexistuje.",
+        "parent_level": "Nadradená položka má nesprávnu úroveň.",
+        "parent_archived": "Nadradená rubrika je archivovaná.",
+        "name_required": "Zadajte anglický názov, najviac 80 znakov.",
+        "nace_too_long": "Kód NACE je príliš dlhý.",
+        "category_invalid": "Vyberte kategóriu katalógu.",
+        "fields_invalid": "Jedno z polí šablóny nie je v knižnici.",
+        "custom_invalid": "Skontrolujte vlastné polia: názov je povinný a zoznam musí mať hodnoty.",
+        "formats_invalid": "Vyberte aspoň jeden formát.",
+        "not_found": "Tá rubrika už neexistuje.",
+        "already_archived": "Už je archivovaná.",
+        "not_archived": "Nie je archivovaná.",
+        "no_neighbour": "Už je na okraji."
+      }
     }
   },
   "exchanges": {
@@ -4310,7 +4385,18 @@
       "warrantyMonths": "Záruka",
       "weight": "Hmotnosť",
       "where": "Kde prebieha",
-      "memory": "Pamäť"
+      "memory": "Pamäť",
+      "classLanguage": "Jazyk kurzu",
+      "poolName": "Bazén",
+      "poolDepth": "Hĺbka",
+      "swimCapRequired": "Povinná plavecká čiapka",
+      "cefrLevel": "Úroveň CEFR",
+      "teachingLanguage": "Jazyk výučby",
+      "partnerNeeded": "Potrebný partner",
+      "footwear": "Obuv",
+      "ageFrom": "Vek od",
+      "ageTo": "Vek do",
+      "lessonsCount": "Počet lekcií"
     },
     "attrOption": {
       "licenseType": {
@@ -4340,6 +4426,22 @@
       "transferable": {
         "yes": "áno",
         "no": "nie"
+      },
+      "swimCapRequired": {
+        "yes": "áno",
+        "no": "nie"
+      },
+      "partnerNeeded": {
+        "yes": "áno",
+        "no": "nie"
+      },
+      "cefrLevel": {
+        "a1": "A1 — začiatočník",
+        "a2": "A2 — elementárny",
+        "b1": "B1 — stredne pokročilý",
+        "b2": "B2 — vyššie stredne pokročilý",
+        "c1": "C1 — pokročilý",
+        "c2": "C2 — expert"
       }
     },
     "attrUnit": {
@@ -4355,7 +4457,10 @@
       "%": "%",
       "W": "W",
       "V": "V",
-      "GB": "GB"
+      "GB": "GB",
+      "m": "m",
+      "year": "roky",
+      "lesson": "lekcie"
     },
     "attrNotSet": "Neuvedené",
     "attrExtra": "Vaše vlastné vlastnosti",
@@ -4580,7 +4685,9 @@
     "lifecycleModerator": {
       "title": "Životný cyklus — pre moderátorov",
       "hint": "Tento pas nemá výrobcu, takže iba platforma môže ukončiť jeho výrobu alebo vyhlásiť stiahnutie."
-    }
+    },
+    "allRubrics": "Všetky rubriky",
+    "rubricPath": "Rubrika"
   },
   "cabinetProducts": {
     "title": "Produkty",
@@ -4612,7 +4719,8 @@
       "videoUrl": "Video",
       "video": "Video",
       "documents": "Dokumenty",
-      "kind": "Typ položky"
+      "kind": "Typ položky",
+      "rubric": "Rubrika kurzu"
     },
     "category": {
       "food": "Potraviny",
@@ -5068,7 +5176,12 @@
         "offer_not_found": "Pre túto položku nemáte cenu.",
         "failed": "Nepodarilo sa uložiť. Skúste znova."
       }
-    }
+    },
+    "rubricHint": "Sekcia › smer › štýl. Výber smeru načíta šablónu polí, ktorú preň adresár uchováva, a vyplní kategóriu katalógu",
+    "rubricSearch": "Hľadajte smer — napríklad „joga“",
+    "rubricStyles": "Štýly — vyberte ľubovoľný počet",
+    "rubricClear": "Vyberte inú rubriku",
+    "rubricNothing": "Nič sa nenašlo. Smer, ktorý ešte nie je v adresári, pridáva Trientes — napíšte nám"
   },
   "scanner": {
     "open": "Skenovať",

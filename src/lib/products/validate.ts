@@ -7,6 +7,8 @@ import { SUPPORTED_LOCALES, type Locale } from "@/lib/locales";
 import { isProductCategory } from "@/lib/products/categories";
 import { isProductKind, type ProductKind } from "@/lib/products/kinds";
 import { badTemplateAttr } from "@/lib/products/templates";
+import type { AttrField } from "@/lib/products/attr-field";
+import { MAX_PRODUCT_STYLES } from "@/lib/rubrics/tree";
 import { parseGtin } from "@/lib/products/gtin";
 import { MAX_DOCS, MAX_PHOTOS, cleanAttributes, type ProductAttribute } from "@/lib/products/rules";
 
@@ -31,6 +33,8 @@ export type ProductInput = {
   photos?: unknown;
   videoUrl?: unknown;
   documents?: unknown;
+  rubricId?: unknown;
+  rubricStyleIds?: unknown;
 };
 
 export type ProductData = {
@@ -48,6 +52,9 @@ export type ProductData = {
   photos: ProductPhoto[];
   videoUrl: string | null;
   documents: ProductDocument[];
+  /** Направление справочника рубрик (слайс DX). Пусто — «не указано», а не «прочее». */
+  rubricId: string | null;
+  rubricStyleIds: string[];
 };
 
 export type ValidationReason =
@@ -63,7 +70,9 @@ export type ValidationReason =
   | "too_many_photos"
   | "too_many_documents"
   | "bad_media_url"
-  | "bad_document_kind";
+  | "bad_document_kind"
+  | "rubric_invalid"
+  | "too_many_styles";
 
 const MAX_NAME = 120;
 const MAX_SHORT = 120;
@@ -83,7 +92,15 @@ export function isOwnMediaUrl(v: unknown): v is string {
   return typeof v === "string" && /^\/uploads\/products\/[A-Za-z0-9_-]+\/[A-Za-z0-9]+\.[a-z0-9]{2,4}$/.test(v);
 }
 
-export function validateProductInput(input: ProductInput): { ok: true; data: ProductData } | { ok: false; reason: ValidationReason } {
+/**
+ * `rubricFields` — шаблон выбранного направления справочника: его значения проверяются
+ * так же, как поля шаблона по типу и категории. Поля приходят параметром, а не читаются
+ * здесь: валидатор чистый, а справочник живёт в базе (слайс DX).
+ */
+export function validateProductInput(
+  input: ProductInput,
+  rubricFields: readonly AttrField[] = [],
+): { ok: true; data: ProductData } | { ok: false; reason: ValidationReason } {
   const name = text(input.name);
   if (!name) return { ok: false, reason: "name_required" };
   if (name.length > MAX_NAME) return { ok: false, reason: "name_too_long" };
@@ -149,8 +166,24 @@ export function validateProductInput(input: ProductInput): { ok: true; data: Pro
   const attributes = cleanAttributes(input.attributes);
   // Значение поля шаблона проверяется по шаблону: число числом, закрытый список своим
   // значением. Молча выброшенная характеристика через месяц читается как «не указана».
-  const badAttr = badTemplateAttr(kindRaw, category, attributes);
+  const badAttr = badTemplateAttr(kindRaw, category, attributes, rubricFields);
   if (badAttr) return { ok: false, reason: "attr_invalid" };
+
+  // Рубрика: форма проверяется здесь, существование и принадлежность стилей направлению —
+  // запросом в действии (так же проверяется занятый штрихкод).
+  const rubricRaw = text(input.rubricId);
+  if (rubricRaw && !/^[a-z0-9]{20,32}$/.test(rubricRaw)) return { ok: false, reason: "rubric_invalid" };
+  const stylesRaw = Array.isArray(input.rubricStyleIds) ? input.rubricStyleIds : [];
+  const rubricStyleIds: string[] = [];
+  for (const raw of stylesRaw) {
+    const id = text(raw);
+    if (!id) continue;
+    if (!/^[a-z0-9]{20,32}$/.test(id)) return { ok: false, reason: "rubric_invalid" };
+    if (!rubricStyleIds.includes(id)) rubricStyleIds.push(id);
+  }
+  if (rubricStyleIds.length > MAX_PRODUCT_STYLES) return { ok: false, reason: "too_many_styles" };
+  // Стиль без направления ничего не значит: путь рубрики собирается от раздела.
+  if (!rubricRaw && rubricStyleIds.length) return { ok: false, reason: "rubric_invalid" };
 
   return {
     ok: true,
@@ -169,6 +202,8 @@ export function validateProductInput(input: ProductInput): { ok: true; data: Pro
       photos,
       videoUrl: videoRaw || null,
       documents,
+      rubricId: rubricRaw || null,
+      rubricStyleIds,
     },
   };
 }
@@ -189,6 +224,8 @@ export const TRACKED_FIELDS = [
   "photos",
   "videoUrl",
   "documents",
+  "rubricId",
+  "rubricStyleIds",
 ] as const;
 
 export type TrackedField = (typeof TRACKED_FIELDS)[number];

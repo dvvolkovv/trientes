@@ -301,7 +301,8 @@
       "analytics": "Analyse",
       "coinCards": "Fiches de monnaies",
       "queues": "Files d'attente",
-      "staff": "Équipe"
+      "staff": "Équipe",
+      "rubrics": "Rubriques"
     },
     "status": {
       "PENDING": "En attente",
@@ -1211,6 +1212,80 @@
       "title": "Couleurs des sections",
       "subtitle": "Donnez à chaque section une couleur de contour que vous reconnaîtrez. Le choix vous appartient — les autres membres du personnel conservent les leurs.",
       "reset": "Réinitialiser toutes les couleurs"
+    },
+    "rubrics": {
+      "title": "Répertoire des rubriques",
+      "subtitle": "Sections, orientations et styles pour les cours : sport, culture, éducation.",
+      "about": "Une orientation est ajoutée ici, et non dans le code, et elle apparaît immédiatement dans l’assistant de création et dans le catalogue. Les modèles de champs sont choisis dans la bibliothèque ci‑dessous — chaque champ de la bibliothèque possède déjà un libellé dans toutes les langues du site ; ce qui manque, vous l’ajoutez comme champ propre, et son nom s’affiche exactement tel que saisi, sans traduction.",
+      "empty": "Le répertoire est vide. Commencez par une section — par exemple « Sport et fitness ».",
+      "addSection": "Ajouter une section",
+      "addDirection": "Ajouter une orientation",
+      "addStyle": "Ajouter un style",
+      "edit": "Modifier",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "archive": "Archiver",
+      "restore": "Restaurer",
+      "archived": "archivé",
+      "moveUp": "Déplacer vers le haut",
+      "moveDown": "Déplacer vers le bas",
+      "slug": "Clé pour les liens",
+      "slugHint": "Lettres latines, chiffres et tirets : il va dans les liens du catalogue (?rubric=yoga).",
+      "nameEn": "Nom en anglais",
+      "nameEnHint": "Obligatoire : il remplace une traduction manquante, exactement comme le chargeur de messages.",
+      "nameLocal": "Nom dans la langue de cette interface ({locale})",
+      "nace": "Code NACE / NOGA",
+      "naceHint": "Texte libre — nous ne le vérifions auprès d’aucun registre d’État.",
+      "category": "Catégorie du catalogue",
+      "categoryHint": "Choisir l’orientation remplit cette catégorie dans le passeport: le catalogue conserve un seul axe, et la rubrique le précise.",
+      "fields": "Modèle de champs",
+      "fieldsHint": "Choisissez ce que l’on demande aux vendeurs de cette orientation. Un cours de yoga a besoin d’un tapis, un cours de natation d’une piscine.",
+      "customFields": "Vos propres champs",
+      "customHint": "Pour ce qui n’est pas dans la bibliothèque. Le nom est affiché tel que vous l’avez saisi, sans traduction.",
+      "customLabel": "Nom du champ",
+      "customUnit": "Unité (facultatif)",
+      "customOptions": "Valeurs, séparées par des virgules",
+      "customAdd": "Ajouter un champ",
+      "customRemove": "Supprimer",
+      "formats": "Formats autorisés",
+      "formatsHint": "La natation n’a pas de format en ligne, et l’annuaire le reflète. Aujourd’hui un passeport a encore un format ; la restriction s’applique avec le commutateur de format dans la fiche du passeport.",
+      "format": {
+        "onsite": "Sur place",
+        "online": "En direct en ligne",
+        "course": "Cours vidéo"
+      },
+      "styles": "Styles",
+      "stylesEmpty": "Aucun style — il n’y a rien à demander pour cette direction.",
+      "summary": "styles: {styles} · champs: {fields} · formats: {formats}",
+      "usage": "passeports: {count}",
+      "type": {
+        "text": "texte",
+        "number": "nombre",
+        "select": "liste"
+      },
+      "error": {
+        "failed": "Enregistrement impossible.",
+        "unauth": "Reconnectez-vous.",
+        "no_access": "Seul le propriétaire gère l’annuaire.",
+        "slug_invalid": "La clé doit contenir des lettres latines, des chiffres ou des tirets, de 2 à 40 caractères.",
+        "slug_taken": "Cette clé est déjà utilisée par une autre rubrique.",
+        "level_invalid": "Niveau d’annuaire inconnu.",
+        "parent_required": "Ce niveau nécessite un parent.",
+        "parent_forbidden": "Une section n’a pas de parent.",
+        "parent_not_found": "La rubrique parente a disparu.",
+        "parent_level": "Le parent est d’un niveau incorrect.",
+        "parent_archived": "La rubrique parente est archivée.",
+        "name_required": "Indiquez le nom anglais, jusqu’à 80 caractères.",
+        "nace_too_long": "Le code NACE est trop long.",
+        "category_invalid": "Choisissez la catégorie du catalogue.",
+        "fields_invalid": "L’un des champs du modèle n’est pas dans la bibliothèque.",
+        "custom_invalid": "Vérifiez vos champs personnalisés : un nom est requis, et une liste doit avoir des valeurs.",
+        "formats_invalid": "Sélectionnez au moins un format.",
+        "not_found": "Cette rubrique a disparu.",
+        "already_archived": "Elle est déjà archivée.",
+        "not_archived": "Elle n’est pas archivée.",
+        "no_neighbour": "Elle est déjà en bout de liste."
+      }
     }
   },
   "exchanges": {
@@ -4310,7 +4385,18 @@
       "warrantyMonths": "Garantie",
       "weight": "Poids",
       "where": "Où cela a lieu",
-      "memory": "Mémoire"
+      "memory": "Mémoire",
+      "classLanguage": "Langue du cours",
+      "poolName": "Piscine",
+      "poolDepth": "Profondeur",
+      "swimCapRequired": "Bonnet de bain obligatoire",
+      "cefrLevel": "Niveau CECRL",
+      "teachingLanguage": "Langue d'enseignement",
+      "partnerNeeded": "Partenaire requis",
+      "footwear": "Chaussures",
+      "ageFrom": "Âge minimum",
+      "ageTo": "Âge maximum",
+      "lessonsCount": "Nombre de cours"
     },
     "attrOption": {
       "licenseType": {
@@ -4340,6 +4426,22 @@
       "transferable": {
         "yes": "oui",
         "no": "non"
+      },
+      "swimCapRequired": {
+        "yes": "oui",
+        "no": "non"
+      },
+      "partnerNeeded": {
+        "yes": "oui",
+        "no": "non"
+      },
+      "cefrLevel": {
+        "a1": "A1 — débutant",
+        "a2": "A2 — élémentaire",
+        "b1": "B1 — intermédiaire",
+        "b2": "B2 — intermédiaire supérieur",
+        "c1": "C1 — avancé",
+        "c2": "C2 — maîtrise"
       }
     },
     "attrUnit": {
@@ -4355,7 +4457,10 @@
       "%": "%",
       "W": "W",
       "V": "V",
-      "GB": "GB"
+      "GB": "GB",
+      "m": "m",
+      "year": "ans",
+      "lesson": "leçons"
     },
     "attrNotSet": "Non spécifié",
     "attrExtra": "Vos propres propriétés",
@@ -4580,7 +4685,9 @@
     "lifecycleModerator": {
       "title": "Cycle de vie — pour les modérateurs",
       "hint": "Ce passeport n’a pas de fabricant, donc seule la plateforme peut le marquer comme arrêté ou déclarer un rappel"
-    }
+    },
+    "allRubrics": "Toutes les rubriques",
+    "rubricPath": "Rubrique"
   },
   "cabinetProducts": {
     "title": "Produits",
@@ -4612,7 +4719,8 @@
       "videoUrl": "Vidéo",
       "video": "Vidéo",
       "documents": "Documents",
-      "kind": "Type d'article"
+      "kind": "Type d'article",
+      "rubric": "Rubrique de la classe"
     },
     "category": {
       "food": "Alimentation",
@@ -5068,7 +5176,12 @@
         "offer_not_found": "Vous n'avez pas de prix pour cet article",
         "failed": "Enregistrement impossible. Réessayez"
       }
-    }
+    },
+    "rubricHint": "Section › direction › style. Choisir une direction charge le modèle de champ que le répertoire lui associe et renseigne la catégorie du catalogue.",
+    "rubricSearch": "Rechercher une thématique — par exemple « yoga »",
+    "rubricStyles": "Styles — sélectionnez tous ceux qui s’appliquent",
+    "rubricClear": "Choisir une autre rubrique",
+    "rubricNothing": "Aucun résultat. Une thématique qui n’est pas encore dans l’annuaire est ajoutée par Trientes — écrivez‑nous."
   },
   "scanner": {
     "open": "Scanner",

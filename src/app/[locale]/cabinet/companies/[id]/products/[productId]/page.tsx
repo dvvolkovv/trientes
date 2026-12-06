@@ -11,6 +11,7 @@ import { ProductWizard, type WizardTarget } from "@/components/product/wizard";
 import { readWarehouses } from "@/lib/warehouse/read";
 import { VISIBLE_PRODUCT, firstPhotoUrl } from "@/lib/products/read";
 import { emptyProduct, type ProductFormValues } from "@/lib/products/form-values";
+import { readRubricTree } from "@/lib/rubrics/read";
 import { ProductHistory } from "@/components/product/history";
 import { RevisionsInbox } from "@/components/product/revisions-inbox";
 import { OfferForm } from "@/components/offers/offer-form";
@@ -114,8 +115,14 @@ export default async function CompanyProductEditor({
         photos: Array.isArray(product.photos) ? (product.photos as ProductFormValues["photos"]) : [],
         videoUrl: product.videoUrl,
         documents: Array.isArray(product.documents) ? (product.documents as ProductFormValues["documents"]) : [],
+        rubricId: product.rubricId,
+        rubricStyleIds: product.rubricStyleIds,
       }
     : emptyProduct(locale);
+
+  // Живое дерево справочника: архивные направления продавцу не предлагаются, а
+  // привязанное архивное остаётся видимым в самой форме (`resolveRubricAttach`).
+  const rubricTree = await readRubricTree();
 
   const [history, revisions, offer, stock, rates] = product
     ? await Promise.all([
@@ -312,6 +319,7 @@ export default async function CompanyProductEditor({
         <ProductForm
           companyId={company.id}
           locale={locale}
+          rubricTree={rubricTree}
           initial={initial}
           mode="edit"
           willPropose={gate === "revision"}
@@ -587,6 +595,7 @@ async function ProductWizardScreen({
     : null;
 
   const current = draft ?? sellRow;
+  const rubricTree = await readRubricTree();
   const [warehouses, offer, stock, classOffers, slotCount] = await Promise.all([
     readWarehouses(company.id, pointScope),
     current ? readOfferForCabinet(company.id, current.id) : null,
@@ -639,6 +648,7 @@ async function ProductWizardScreen({
         <ProductWizard
           companyId={company.id}
           locale={locale}
+          rubricTree={rubricTree}
           companyName={company.displayName}
           // Полки первыми: шаг «Наличие» обещает покупателю «в наличии», а это считается
           // только по полкам (правило BC) — оптовый склад остаётся в списке.
@@ -671,6 +681,8 @@ async function ProductWizardScreen({
                     photos: Array.isArray(draft.photos) ? (draft.photos as ProductFormValues["photos"]) : [],
                     videoUrl: draft.videoUrl,
                     documents: Array.isArray(draft.documents) ? (draft.documents as ProductFormValues["documents"]) : [],
+                    rubricId: draft.rubricId,
+                    rubricStyleIds: draft.rubricStyleIds,
                   },
                 }
               : null

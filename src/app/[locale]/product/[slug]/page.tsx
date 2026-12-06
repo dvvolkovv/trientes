@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import { setRequestLocale, getTranslations, getFormatter } from "next-intl/server";
 import { SUPPORTED_LOCALES } from "@/lib/locales";
 import { readProductBySlug } from "@/lib/products/read";
+import { readRubricTree } from "@/lib/rubrics/read";
+import { findRubricById, pathOf, rubricFields, rubricName } from "@/lib/rubrics/tree";
 import { canSeeDraft } from "@/lib/products/draft-access";
 import { hasQueueAccess } from "@/lib/authz/guard";
 import { tokenizationReadiness } from "@/lib/products/rules";
@@ -241,7 +243,19 @@ export default async function ProductPage({
   });
   // Подпись характеристики берётся из шаблона: ключ `netWeight` покупателю ничего не
   // говорит, а у шаблонного поля подпись есть на всех языках.
-  const attrLabels = new Map(templateFor(product.kind, product.category).map((f) => [f.key, f] as const));
+  // Шаблон направления сильнее категории (слайс DX): у йоги спрашивают коврик, у
+  // плавания — бассейн, и подпись такого поля берётся из справочника.
+  const rubricTree = product.rubricId ? await readRubricTree({ includeArchived: true }) : [];
+  const rubricNode = findRubricById(rubricTree, product.rubricId);
+  const rubricPath = rubricNode ? pathOf(rubricTree, rubricNode, locale) : [];
+  const rubricStyleNames = rubricNode
+    ? rubricNode.children.filter((s) => product.rubricStyleIds.includes(s.id)).map((s) => rubricName(s.names, locale))
+    : [];
+  const attrLabels = new Map(
+    templateFor(product.kind, product.category, rubricNode ? rubricFields(rubricNode) : []).map(
+      (f) => [f.key, f] as const,
+    ),
+  );
 
   // Переключатель вариантов (ТЗ WPP 12.1, слайс DT). Оси задал первый вариант модели,
   // подписи считает страница — она знает язык и шаблон, а второй разбор шаблона в
@@ -317,7 +331,13 @@ export default async function ProductPage({
         {/* Категория из закрытого реестра переводится; незнакомая печатается как есть,
             а не точечным путём ключа — строка в базе могла пережить правку реестра
             (правило журнала: незнакомый код показывается как есть). */}
-        <span>{isProductCategory(product.category) ? t(`category.${product.category}`) : product.category}</span>
+        {rubricPath.length ? (
+          <Link href={`/${locale}/products?rubric=${rubricNode!.slug}`} className="hover:text-foreground">
+            {[...rubricPath, ...rubricStyleNames].join(" › ")}
+          </Link>
+        ) : (
+          <span>{isProductCategory(product.category) ? t(`category.${product.category}`) : product.category}</span>
+        )}
       </nav>
 
       <div className="grid md:grid-cols-2 gap-8">
@@ -489,7 +509,7 @@ export default async function ProductPage({
               {attributes.map((a) => (
                 <tr key={a.key} className="border-b border-hairline last:border-0">
                   <td className="px-3 py-2 text-muted w-1/3 break-words">
-                    {attrLabels.has(a.key) ? t(`attr.${a.key}`) : a.key}
+                    {attrLabels.get(a.key)?.label ?? (attrLabels.has(a.key) ? t(`attr.${a.key}`) : a.key)}
                   </td>
                   <td className="px-3 py-2 num break-words">{attrValueLabel(a, t)}</td>
                 </tr>

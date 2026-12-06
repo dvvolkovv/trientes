@@ -914,6 +914,12 @@ enum AdminAction {
   REVERT_PRODUCT_EDIT
   APPROVE_COMPANY_REVISION
   REJECT_COMPANY_REVISION
+  // Слайс DX: справочник рубрик ведёт владелец — правка меняет форму заведения паспорта
+  // у всех продавцов сразу, то есть это управление системой, а не работа по заявке.
+  CREATE_RUBRIC
+  UPDATE_RUBRIC
+  ARCHIVE_RUBRIC
+  RESTORE_RUBRIC
   APPROVE_COMPANY_AD
   REJECT_COMPANY_AD
 }
@@ -2759,6 +2765,15 @@ model Product {
   /// вариант модели; у остальных он тот же, иначе переключатель не значит ничего.
   variantValues Json?
 
+  /// Рубрика занятия — **направление** справочника (ТЗ конструктора занятий, слайс DX).
+  /// Раздел выводится из родителя: вторая колонка под него означала бы две правды об
+  /// одном. Связь рвётся, а не каскадит: паспорт мира переживает справочник.
+  rubricId       String?
+  rubric         Rubric?  @relation("ProductRubric", fields: [rubricId], references: [id], onDelete: SetNull)
+  /// Стили выбранного направления — несколько (так в ТЗ), и все обязаны быть его детьми:
+  /// иначе путь рубрики читался бы как «Йога › Сальса».
+  rubricStyleIds String[]
+
   /// Токен, выпущенный сетью. Сайт его не выпускает — только показывает.
   tokenChain String?
   tokenAsset String?
@@ -2801,10 +2816,67 @@ model Product {
   @@index([publishedAt])
   @@index([parentId])
   @@index([recallActiveAt])
+  @@index([rubricId])
 }
 
 /// История правок паспорта: только вставка, как CaseEvent. Откат — новая запись
 /// (`revertOfId`), а не удаление старой: кто что написал, должно читаться и потом.
+/// Уровень рубрики (ТЗ конструктора занятий: раздел → направление → стиль).
+enum RubricLevel {
+  SECTION
+  DIRECTION
+  STYLE
+}
+
+/// Справочник рубрик — дерево в базе, одной таблицей с самосвязью (приём `Product.parentId`
+/// у вариантов DT). В базе он затем, что ТЗ требует заводить новое направление **записью
+/// в справочнике, а не кодом**; поля шаблона при этом направление выбирает из библиотеки
+/// в коде — полю нужны слова на двенадцати языках, а строка из базы выходит на экран
+/// пустой (болезнь уборки AU). Ведёт справочник владелец (`requireOwner`).
+model Rubric {
+  id       String      @id @default(cuid())
+  /// Ключ для адресов (`?rubric=yoga`): cuid в ссылке каталога ничего не говорит.
+  slug     String      @unique
+  level    RubricLevel
+  parentId String?
+  parent   Rubric?     @relation("RubricTree", fields: [parentId], references: [id], onDelete: Restrict)
+  children Rubric[]    @relation("RubricTree")
+
+  /// Карта локалей: `{ "en": "Yoga", "ru": "Йога" }`. Английское имя обязательно — им
+  /// подменяется отсутствующий перевод, как делает загрузчик переводов.
+  names Json
+
+  /// Код NACE/NOGA строкой, без проверки по государственному реестру (прецеденты BV и DR).
+  naceCode String?
+
+  /// Категория каталога, которую подставляет выбор направления: второй оси у каталога не
+  /// появляется, рубрика — уточнение внутри категории. У раздела и стиля пусто.
+  categoryKey String?
+
+  /// Ключи полей из библиотеки (`src/lib/rubrics/field-library.ts`) — шаблон направления.
+  fieldKeys String[]
+  /// [{ key, label, type, unit?, options? }] — свои поля администратора. Название
+  /// показывается как есть, без перевода, и это сказано на экране (приём «своей рубрики» BV).
+  customFields Json?
+
+  /// Допустимые виды: `onsite | online | course`. Колонка заведена слайсом DX, читать её
+  /// начинает слайс трёх видов в одном паспорте — так и написано в экране администратора.
+  formats String[]
+
+  sortOrder Int @default(0)
+  /// Архив, а не удаление: по архивному направлению остаются живые паспорта (правило BC).
+  archivedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  products Product[] @relation("ProductRubric")
+
+  @@index([level, sortOrder])
+  @@index([parentId, sortOrder])
+  @@index([archivedAt])
+}
+
 model ProductEdit {
   id        String  @id @default(cuid())
   productId String

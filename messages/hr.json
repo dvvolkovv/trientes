@@ -301,7 +301,8 @@
       "analytics": "Analitika",
       "coinCards": "Kartice kovanica",
       "queues": "Redovi",
-      "staff": "Osoblje"
+      "staff": "Osoblje",
+      "rubrics": "Rubrike"
     },
     "status": {
       "PENDING": "Na čekanju",
@@ -1211,6 +1212,80 @@
       "title": "Boje odjeljaka",
       "subtitle": "Dodijelite svakom odjeljku boju obruba koju ćete prepoznati. Izbor je samo vaš — ostalo osoblje zadržava svoje.",
       "reset": "Resetirajte sve boje"
+    },
+    "rubrics": {
+      "title": "Direktorij rubrika",
+      "subtitle": "Odjeljci, smjerovi i stilovi za klase: sport, kultura, obrazovanje.",
+      "about": "Smjer se dodaje ovdje, ne u kodu, i odmah se pojavljuje u čarobnjaku za izradu i u katalogu. Predlošci polja odabiru se iz biblioteke ispod — svako polje iz biblioteke već ima sročene tekstove na svim jezicima stranice; ono što nedostaje dodajte kao vlastito polje, a njegovo se ime prikazuje točno onako kako ste ga upisali, bez prijevoda.",
+      "empty": "Direktorij je prazan. Započnite s odjeljkom — primjerice “Sport i fitness”.",
+      "addSection": "Dodaj odjeljak",
+      "addDirection": "Dodaj smjer",
+      "addStyle": "Dodaj stil",
+      "edit": "Uredi",
+      "save": "Spremi",
+      "cancel": "Odustani",
+      "archive": "Arhiviraj",
+      "restore": "Vrati",
+      "archived": "arhivirano",
+      "moveUp": "Pomakni gore",
+      "moveDown": "Pomakni dolje",
+      "slug": "Ključ za poveznice",
+      "slugHint": "Latinična slova, znamenke i crtice: ide u poveznice kataloga (?rubric=yoga).",
+      "nameEn": "Naziv na engleskom",
+      "nameEnHint": "Obavezno: koristi se umjesto nedostajućeg prijevoda, točno kao učitavač poruka.",
+      "nameLocal": "Naziv na jeziku ovog sučelja ({locale})",
+      "nace": "Šifra NACE / NOGA",
+      "naceHint": "Slobodan tekst — ne provjeravamo ga prema ikakvom državnom registru.",
+      "category": "Kategorija kataloga",
+      "categoryHint": "Odabirom smjera ova se kategorija upisuje u putovnicu: katalog zadržava jednu os, a rubrika ju dodatno precizira.",
+      "fields": "Predložak polja",
+      "fieldsHint": "Odaberite što se traži od prodavatelja ovog smjera. Sat joge treba prostirku, sat plivanja treba bazen.",
+      "customFields": "Vlastita polja",
+      "customHint": "Za ono što knjižnica nema. Naziv se prikazuje kako ste ga unijeli, bez prijevoda.",
+      "customLabel": "Naziv polja",
+      "customUnit": "Jedinica (neobavezno)",
+      "customOptions": "Vrijednosti, odvojene zarezom",
+      "customAdd": "Dodaj polje",
+      "customRemove": "Ukloni",
+      "formats": "Dopušteni formati",
+      "formatsHint": "Plivanje nema online format, i katalog to bilježi. Danas putovnica još uvijek ima jedan format; ograničenje počinje vrijediti s preklopnikom formata na kartici putovnice.",
+      "format": {
+        "onsite": "Na lokaciji",
+        "online": "Online uživo",
+        "course": "Video tečaj"
+      },
+      "styles": "Stilovi",
+      "stylesEmpty": "Nema stilova — za ovaj smjer nema što pitati.",
+      "summary": "stilovi: {styles} · polja: {fields} · formati: {formats}",
+      "usage": "putovnice: {count}",
+      "type": {
+        "text": "tekst",
+        "number": "broj",
+        "select": "popis"
+      },
+      "error": {
+        "failed": "Spremanje nije uspjelo.",
+        "unauth": "Prijavite se ponovno.",
+        "no_access": "Samo vlasnik upravlja katalogom.",
+        "slug_invalid": "Ključ mora sadržavati latinična slova, znamenke ili crtice, 2 do 40 znakova.",
+        "slug_taken": "Taj je ključ već zauzet drugom rubrikom.",
+        "level_invalid": "Nepoznata razina direktorija.",
+        "parent_required": "Ova razina treba nadređenu rubriku.",
+        "parent_forbidden": "Odjeljak nema nadređenu rubriku.",
+        "parent_not_found": "Nadređena rubrika više ne postoji.",
+        "parent_level": "Nadređena rubrika je na pogrešnoj razini.",
+        "parent_archived": "Nadređena rubrika je arhivirana.",
+        "name_required": "Unesite engleski naziv, do 80 znakova.",
+        "nace_too_long": "NACE kod je predug.",
+        "category_invalid": "Odaberite kategoriju kataloga.",
+        "fields_invalid": "Jedno od polja predloška nije u biblioteci.",
+        "custom_invalid": "Provjerite vlastita polja: naziv je obvezan, a popis mora imati vrijednosti.",
+        "formats_invalid": "Odaberite barem jedan format.",
+        "not_found": "Ta rubrika više ne postoji.",
+        "already_archived": "Već je arhivirano.",
+        "not_archived": "Nije arhivirano.",
+        "no_neighbour": "Već je na rubu."
+      }
     }
   },
   "exchanges": {
@@ -4310,7 +4385,18 @@
       "warrantyMonths": "Jamstvo",
       "weight": "Težina",
       "where": "Gdje se održava",
-      "memory": "Memorija"
+      "memory": "Memorija",
+      "classLanguage": "Jezik tečaja",
+      "poolName": "Bazen",
+      "poolDepth": "Dubina",
+      "swimCapRequired": "Obvezna kapica za plivanje",
+      "cefrLevel": "Razina CEFR",
+      "teachingLanguage": "Jezik nastave",
+      "partnerNeeded": "Potreban partner",
+      "footwear": "Obuća",
+      "ageFrom": "Dob od",
+      "ageTo": "Dob do",
+      "lessonsCount": "Broj lekcija"
     },
     "attrOption": {
       "licenseType": {
@@ -4340,6 +4426,22 @@
       "transferable": {
         "yes": "da",
         "no": "ne"
+      },
+      "swimCapRequired": {
+        "yes": "da",
+        "no": "ne"
+      },
+      "partnerNeeded": {
+        "yes": "da",
+        "no": "ne"
+      },
+      "cefrLevel": {
+        "a1": "A1 — početnik",
+        "a2": "A2 — osnovni",
+        "b1": "B1 — srednji",
+        "b2": "B2 — viši srednji",
+        "c1": "C1 — napredni",
+        "c2": "C2 — vrsni"
       }
     },
     "attrUnit": {
@@ -4355,7 +4457,10 @@
       "%": "%",
       "W": "W",
       "V": "V",
-      "GB": "GB"
+      "GB": "GB",
+      "m": "m",
+      "year": "godina",
+      "lesson": "lekcija"
     },
     "attrNotSet": "Nije navedeno",
     "attrExtra": "Vlastita svojstva",
@@ -4580,7 +4685,9 @@
     "lifecycleModerator": {
       "title": "Životni ciklus — za moderatore",
       "hint": "Ova putovnica nema proizvođača, stoga samo platforma može prekinuti proizvodnju ili proglasiti opoziv."
-    }
+    },
+    "allRubrics": "Sve rubrike",
+    "rubricPath": "Rubrika"
   },
   "cabinetProducts": {
     "title": "Proizvodi",
@@ -4612,7 +4719,8 @@
       "videoUrl": "Video URL",
       "video": "Videozapis",
       "documents": "Dokumenti",
-      "kind": "Vrsta artikla"
+      "kind": "Vrsta artikla",
+      "rubric": "Rubrika tečaja"
     },
     "category": {
       "food": "Hrana",
@@ -5068,7 +5176,12 @@
         "offer_not_found": "Nemate cijenu za ovaj artikl",
         "failed": "Spremanje nije uspjelo. Pokušajte ponovno"
       }
-    }
+    },
+    "rubricHint": "Odjeljak › smjer › stil. Odabirom smjera učitava se predložak polja koji imenik za njega čuva i popunjava se kategorija kataloga.",
+    "rubricSearch": "Pretražiti smjer — na primjer „yoga”",
+    "rubricStyles": "Stilovi — odabrati sve koji se primjenjuju",
+    "rubricClear": "Odabrati drugu rubriku",
+    "rubricNothing": "Ništa nije pronađeno. Smjer koji još nije u imeniku dodaje Trientes — pišite nam."
   },
   "scanner": {
     "open": "Skenirati",
