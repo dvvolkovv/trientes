@@ -2456,7 +2456,8 @@
         "dossier": "고용주에게 공개하는 학위증 및 허가증",
         "classes": "예약한 수업과 해당 티켓",
         "passes": "활성화한 패스",
-        "minis": "내 물건을 가까운 곳에서 판매하세요"
+        "minis": "내 물건을 가까운 곳에서 판매하세요",
+        "courses": "구매한 비디오 강좌"
       }
     },
     "appearance": {
@@ -4105,6 +4106,12 @@
         "subject": "리콜 해제: {name}",
         "body": "제조사가 {name}에 대한 리콜을 해제했습니다. 다시 판매할 수 있습니다."
       }
+    },
+    "courses": {
+      "newLesson": {
+        "subject": "«{course}»의 새 강의",
+        "body": "«{course}» 코스에 새 강의가 추가되었습니다: {lesson}."
+      }
     }
   },
   "captcha": {
@@ -5324,7 +5331,8 @@
       "platform_name_required": "사용하는 플랫폼의 이름을 입력하세요.",
       "live_url_invalid": "스트림 링크는 https://로 시작해야 합니다.",
       "opens_invalid": "시작 전 분: 0에서 1440 사이의 정수.",
-      "cancel_cutoff_invalid": "무료 취소: 1~168시간(정수 시간)"
+      "cancel_cutoff_invalid": "무료 취소: 1~168시간(정수 시간)",
+      "course_not_yours": "강좌 소유자만 판매할 수 있습니다: 강의는 해당 소유자의 파일입니다."
     },
     "unitsForKind": "이 유형에 맞음",
     "unitsAll": "모든 단위",
@@ -5352,6 +5360,12 @@
       "cutoff": "무료 취소, 시작 전 시간",
       "policy": "취소 규정을 직접 설명하세요",
       "note": "수업 시작 전에는 언제든지 취소할 수 있습니다 — 빈자리를 묶어두는 것보다 비워두는 편이 낫습니다. 늦은 취소는 표시되며, 플랫폼 밖에서는 귀하의 규정이 적용됩니다: 플랫폼은 돈을 보관하지 않고 수수료를 부과하지 않습니다."
+    },
+    "course": {
+      "heading": "비디오 강좌 접근",
+      "accessDays": "접근, 일수",
+      "deviceLimit": "기기",
+      "note": "비우면 제한 없음: 종료일 없이 접근 가능하며 기기 수 제한이 없습니다. 구매자는 접근이 열렸을 때 적용되던 조건을 유지합니다."
     }
   },
   "warehouses": {
@@ -5713,7 +5727,12 @@
       "PRODUCT_RECALL_CHECKED": "리콜 대상 배치를 보유하지 않음이 확인됨",
       "PRODUCT_VARIANT_ADDED": "변형 추가됨",
       "PRODUCT_VARIANT_UPDATED": "변형 업데이트됨",
-      "CLASS_SLOTS_CANCELLED": "일정 기간 수업이 취소됨"
+      "CLASS_SLOTS_CANCELLED": "일정 기간 수업이 취소됨",
+      "COURSE_LESSON_ADDED": "강좌 강의가 추가됨",
+      "COURSE_LESSON_UPDATED": "강좌 강의가 수정됨",
+      "COURSE_LESSON_DELETED": "강좌 강의가 제거됨",
+      "COURSE_ACCESS_GRANTED": "강좌 접근 권한 부여됨",
+      "COURSE_ACCESS_REVOKED": "강좌 접근 권한 회수됨"
     }
   },
   "cabinetTasks": {
@@ -8664,6 +8683,139 @@
       "url_invalid": "링크를 이해하지 못했습니다.",
       "visits_invalid": "패스 방문 횟수를 이해하지 못했습니다.",
       "valid_days_invalid": "패스 유효기간을 이해하지 못했습니다."
+    }
+  },
+  "course": {
+    "title": "강좌 강의",
+    "summary": "강의: {lessons} · 총 {minutes}분",
+    "partialDuration": "모든 강의에 길이 정보가 있지는 않음",
+    "minutes": "{n}분",
+    "noDuration": "길이 정보 없음",
+    "free": "무료 강의",
+    "watch": "시청",
+    "watchFree": "무료 강의 시청",
+    "locked": "아래 판매자에게서 구매 후 이용 가능.",
+    "soon": "동영상이 아직 업로드되지 않았습니다.",
+    "loading": "불러오는 중…",
+    "linkTtl": "재생 링크는 약 6시간 동안만 동작하고, 그 후에는 페이지를 새로고침하세요.",
+    "noAccess": "이 강좌에 대한 접근 권한이 아직 없습니다. 무료 강의는 모두에게 열려 있습니다.",
+    "accessUntil": "접근 권한이 {date}까지 있습니다 — {company}에서 열어 주었습니다.",
+    "accessForever": "접근 권한에 시간 제한이 없습니다 — {company}에서 열어 주었습니다.",
+    "accessExpired": "이 강좌에 대한 접근 권한이 종료되었습니다.",
+    "accessRevoked": "판매자가 접근 권한을 닫았습니다. 사유: {reason}",
+    "deviceNote": "사용 중인 기기: {limit} 중 {used}. 내 캐비닛에서 기기 연결을 해제할 수 있습니다.",
+    "receiptClaim": "이 영수증에는 동영상 강좌({n})가 포함되어 있습니다. 영수증을 내 계정에 저장하면 강좌가 내 캐비닛에서 열립니다.",
+    "receiptMine": "이 영수증의 동영상 강좌({n})가 내 캐비닛에서 열려 있습니다.",
+    "watchError": {
+      "no_video": "동영상이 아직 업로드되지 않았습니다.",
+      "need_access": "이 강좌를 보유한 계정으로 로그인하세요.",
+      "access_expired": "이 코스에 대한 접근이 종료되었습니다.",
+      "access_revoked": "판매자가 접근을 닫았습니다.",
+      "device_limit": "기기 제한에 도달했습니다. 여기에서 시청하려면 내 계정에서 기기 연결을 해제하세요.",
+      "not_configured": "이 서버에는 아직 비디오 재생이 설정되지 않았습니다.",
+      "not_found": "강의를 찾을 수 없습니다.",
+      "bad_request": "강의를 찾을 수 없습니다.",
+      "watch_failed": "비디오를 가져올 수 없습니다. 다시 시도하세요."
+    }
+  },
+  "myCourses": {
+    "title": "내 코스",
+    "subtitle": "구매한 비디오 코스입니다. 영수증을 계정에 저장하거나 판매자가 권한을 부여하면 접근이 열립니다.",
+    "empty": "아직 코스가 없습니다.",
+    "lessons": "강의: {n} · {minutes}분",
+    "openPassport": "코스 페이지 열기",
+    "state": {
+      "live": "접근 가능",
+      "expired": "접근 종료",
+      "revoked": "판매자가 접근을 종료함"
+    },
+    "devices": {
+      "title": "내 기기",
+      "limit": "사용한 기기: {used}/{limit}",
+      "noLimit": "판매자가 기기 제한을 설정하지 않았습니다.",
+      "soft": "코스를 연 브라우저를 기기로 계산합니다. 브라우저 데이터를 지우거나 다른 브라우저를 사용하면 새 기기로 계산됩니다.",
+      "empty": "기기 기록이 아직 없습니다.",
+      "unknown": "알 수 없는 기기",
+      "lastSeen": "{date}에 마지막으로 열림",
+      "unlink": "이 기기 연결 해제",
+      "unlinking": "연결 해제 중…"
+    }
+  },
+  "cabinetCourses": {
+    "studio": {
+      "heading": "코스 강의",
+      "intro": "강의는 패스포트의 일부입니다: 구매자는 코스 페이지에서 이를 보고, 내 계정에서 시청합니다.",
+      "protection": "보호 수준에 대해 솔직히 말하면: 재생 링크는 서명되며 약 6시간 동안 유효합니다. 복사 방지는 없습니다 — 구매자 손을 떠난 링크도 만료될 때까지 작동합니다.",
+      "notConfigured": "이 서버에는 비디오 재생이 설정되지 않았습니다: 관리자에게 COURSE_LINK_SECRET을 요청하세요.",
+      "terms": "접근 조건은 귀하의 오퍼에서 정해집니다: 일수 {days} (0 — 기간 제한 없음), 기기 {limit} (0 — 제한 없음).",
+      "minutes": "{n}분",
+      "noDuration": "길이 정보 없음",
+      "free": "무료 강의",
+      "noVideo": "비디오 없음",
+      "up": "위로 이동",
+      "down": "아래로 이동",
+      "addVideo": "비디오 업로드",
+      "replaceVideo": "비디오 교체",
+      "uploading": "업로드 중…",
+      "uploaded": "비디오 업로드됨",
+      "edit": "강의 편집",
+      "remove": "강의 삭제",
+      "deleted": "강의가 삭제됨",
+      "addTitle": "새 강의",
+      "editTitle": "강의 편집",
+      "titleField": "강의 제목",
+      "noteField": "다루는 내용(선택 사항)",
+      "minutesField": "길이, 분(직접 기재)",
+      "freeField": "무료 미리보기 강의 — 누구나 볼 수 있음",
+      "add": "강의 추가",
+      "saveEdit": "강의 저장",
+      "cancelEdit": "편집 취소",
+      "saving": "저장 중…",
+      "saved": "저장됨",
+      "tooMany": "한 강좌에서 강의 수 한도에 도달했습니다.",
+      "accessTitle": "접근 권한 보유자",
+      "accessIntro": "구매자는 영수증을 계정에 저장하면 접근 권한을 얻습니다. 선물이나 서면 판매용으로 사용자명이나 이메일로 권한을 부여할 수도 있습니다.",
+      "whoField": "사용자명 또는 이메일",
+      "grant": "접근 권한 부여",
+      "granted": "접근 권한이 부여됨",
+      "noGrants": "아직 부여된 접근 권한이 없습니다.",
+      "saleNo": "영수증 #{n}",
+      "devicesUsed": "기기 {n}/{limit} (0 — 무제한)",
+      "reasonField": "접근 권한을 종료하는 이유",
+      "revoke": "접근 권한 종료",
+      "confirmRevoke": "종료 확인",
+      "revoked": "접근 권한 종료됨",
+      "state": {
+        "live": "열림",
+        "expired": "종료됨",
+        "revoked": "닫힘"
+      },
+      "source": {
+        "SALE": "영수증에서",
+        "MANUAL": "수동 부여"
+      },
+      "error": {
+        "title_required": "강의에 제목을 지정하세요.",
+        "title_long": "제목이 너무 깁니다.",
+        "note_long": "설명이 너무 깁니다.",
+        "duration_invalid": "길이는 분 단위의 정수여야 합니다.",
+        "too_many_lessons": "이 강좌는 이미 최대 강의 수에 도달했습니다.",
+        "not_found": "찾을 수 없습니다.",
+        "edge": "이 강의는 이미 목록의 끝에 있습니다.",
+        "forbidden": "이 강좌를 편집할 수 없습니다.",
+        "not_a_course": "강의는 디지털 강좌에 속합니다.",
+        "identifier_required": "사용자 이름이나 이메일을 입력하세요.",
+        "person_not_found": "해당 사용자 이름이나 이메일의 계정이 없습니다.",
+        "already_granted": "이 사람은 이미 액세스 권한이 있습니다.",
+        "reason_required": "액세스를 종료하는 이유를 간단히 적어 주세요.",
+        "too_large": "파일이 허용하는 크기보다 큽니다.",
+        "bad_type": "MP4 동영상만 허용됩니다.",
+        "daily_limit": "하루 업로드 한도에 도달했습니다 — 내일 다시 시도하세요.",
+        "upload_failed": "업로드에 실패했습니다. 다시 시도하세요.",
+        "write_failed": "파일을 저장할 수 없습니다.",
+        "unauth": "다시 로그인하세요.",
+        "failed": "저장할 수 없습니다."
+      }
     }
   }
 }

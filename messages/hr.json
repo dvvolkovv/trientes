@@ -2456,7 +2456,8 @@
         "dossier": "Diplome i dozvole koje otvarate poslodavcima",
         "classes": "Tečajevi koje ste rezervirali i ulaznice za njih",
         "passes": "Propusnice koje ste aktivirali",
-        "minis": "Prodajte nešto svoje u blizini"
+        "minis": "Prodajte nešto svoje u blizini",
+        "courses": "Video tečajevi koje ste kupili"
       }
     },
     "appearance": {
@@ -4105,6 +4106,12 @@
         "subject": "Opoziv ukinut: {name}",
         "body": "Proizvođač je ukinuo opoziv za {name}. Možete ga ponovno prodavati."
       }
+    },
+    "courses": {
+      "newLesson": {
+        "subject": "Nova lekcija u «{course}»",
+        "body": "Pojavila se nova lekcija na tečaju «{course}»: {lesson}."
+      }
     }
   },
   "captcha": {
@@ -5324,7 +5331,8 @@
       "platform_name_required": "Navedite platformu koju koristite.",
       "live_url_invalid": "Poveznica prijenosa mora počinjati s https://.",
       "opens_invalid": "Minuta prije početka: cijeli broj od 0 do 1440.",
-      "cancel_cutoff_invalid": "Besplatno otkazivanje: u cijelim satima od 1 do 168"
+      "cancel_cutoff_invalid": "Besplatno otkazivanje: u cijelim satima od 1 do 168",
+      "course_not_yours": "Samo vlasnik tečaja može ga prodavati: lekcije su njihove datoteke."
     },
     "unitsForKind": "Odgovara ovoj vrsti",
     "unitsAll": "Sve jedinice",
@@ -5352,6 +5360,12 @@
       "cutoff": "Besplatno otkazivanje, sati prije početka",
       "policy": "Vaša pravila otkazivanja vlastitim riječima",
       "note": "Rezervaciju je uvijek moguće otkazati prije početka sata — mrtvo mjesto je gore od oslobođenog. Kasnije otkazivanje se označava za vas, a vaša pravila vrijede izvan platforme: platforma ne drži novac i ne naplaćuje naknadu."
+    },
+    "course": {
+      "heading": "Pristup video tečaju",
+      "accessDays": "Pristup, dana",
+      "deviceLimit": "Uređaji",
+      "note": "Prazno znači bez ograničenja: pristup bez krajnjeg datuma i bilo koji broj uređaja. Kupac zadržava uvjete koji su vrijedili kada je pristup otvoren."
     }
   },
   "warehouses": {
@@ -5713,7 +5727,12 @@
       "PRODUCT_RECALL_CHECKED": "Potvrđeno da se ne posjeduje nijedna od opozvanih serija",
       "PRODUCT_VARIANT_ADDED": "Varijanta dodana",
       "PRODUCT_VARIANT_UPDATED": "Varijanta ažurirana",
-      "CLASS_SLOTS_CANCELLED": "Satovi otkazani za razdoblje"
+      "CLASS_SLOTS_CANCELLED": "Satovi otkazani za razdoblje",
+      "COURSE_LESSON_ADDED": "Dodana lekcija tečaja",
+      "COURSE_LESSON_UPDATED": "Uređena lekcija tečaja",
+      "COURSE_LESSON_DELETED": "Uklonjena lekcija tečaja",
+      "COURSE_ACCESS_GRANTED": "Odobren pristup tečaju",
+      "COURSE_ACCESS_REVOKED": "Opozvan pristup tečaju"
     }
   },
   "cabinetTasks": {
@@ -8664,6 +8683,139 @@
       "url_invalid": "Poveznica nije prepoznata.",
       "visits_invalid": "Posjete propusnice nisu prepoznate.",
       "valid_days_invalid": "Valjanost propusnice nije prepoznata."
+    }
+  },
+  "course": {
+    "title": "Lekcije tečaja",
+    "summary": "Lekcije: {lessons} · ukupno {minutes} min",
+    "partialDuration": "trajanje nije navedeno za svaku lekciju",
+    "minutes": "{n} min",
+    "noDuration": "trajanje nije navedeno",
+    "free": "besplatna lekcija",
+    "watch": "Gledati",
+    "watchFree": "Gledati besplatnu lekciju",
+    "locked": "Dostupno nakon kupnje od prodavatelja u nastavku.",
+    "soon": "Video još nije učitan.",
+    "loading": "Učitavanje…",
+    "linkTtl": "Poveznica za reprodukciju vrijedi oko šest sati, zatim ponovno učitajte stranicu.",
+    "noAccess": "Još nemate pristup ovom tečaju. Besplatna lekcija otvorena je svima.",
+    "accessUntil": "Imate pristup do {date} — otvorio je {company}.",
+    "accessForever": "Imate pristup bez vremenskog ograničenja — otvorio je {company}.",
+    "accessExpired": "Vaš pristup ovom tečaju je istekao.",
+    "accessRevoked": "Prodavatelj je zatvorio vaš pristup. Razlog: {reason}",
+    "deviceNote": "Iskorišteni uređaji: {used} od {limit}. Uređaj možete odspojiti u profilu.",
+    "receiptClaim": "Ova potvrda uključuje video tečajeve ({n}). Spremite potvrdu na svoj račun i tečajevi će se otvoriti u vašem profilu.",
+    "receiptMine": "Video tečajevi s ovog računa ({n}) dostupni su u vašem profilu.",
+    "watchError": {
+      "no_video": "Video još nije učitan.",
+      "need_access": "Prijavite se računom koji je vlasnik ovog tečaja.",
+      "access_expired": "Vaš pristup ovom tečaju je istekao.",
+      "access_revoked": "Prodavatelj je zatvorio vaš pristup.",
+      "device_limit": "Dosegli ste ograničenje uređaja. Odspojite uređaj u profilu da biste gledali ovdje.",
+      "not_configured": "Reprodukcija videa još nije postavljena na ovom poslužitelju.",
+      "not_found": "Lekcija nije pronađena.",
+      "bad_request": "Lekcija nije pronađena.",
+      "watch_failed": "Nije moguće dohvatiti video. Pokušajte ponovno."
+    }
+  },
+  "myCourses": {
+    "title": "Moji tečajevi",
+    "subtitle": "Kupljeni video tečajevi. Pristup se otvara kada račun spremite na svoj korisnički račun ili kada ga odobri prodavatelj.",
+    "empty": "Još nema tečajeva.",
+    "lessons": "Lekcije: {n} · {minutes} min",
+    "openPassport": "Otvorite stranicu tečaja",
+    "state": {
+      "live": "Pristup otvoren",
+      "expired": "Pristup istekao",
+      "revoked": "Pristup zatvoren od strane prodavatelja"
+    },
+    "devices": {
+      "title": "Vaši uređaji",
+      "limit": "Upotrijebljeni uređaji: {used} od {limit}",
+      "noLimit": "Prodavatelj nije postavio ograničenje uređaja.",
+      "soft": "Brojimo preglednike u kojima ste otvorili tečaj. Brisanje podataka preglednika ili korištenje drugog preglednika računa se kao novi uređaj.",
+      "empty": "Još nema evidentiranih uređaja.",
+      "unknown": "Nepoznat uređaj",
+      "lastSeen": "Posljednji put otvoreno {date}",
+      "unlink": "Odspojite ovaj uređaj",
+      "unlinking": "Odspajanje…"
+    }
+  },
+  "cabinetCourses": {
+    "studio": {
+      "heading": "Lekcije tečaja",
+      "intro": "Lekcije su dio putovnice: kupac ih vidi na stranici tečaja i gleda u profilu.",
+      "protection": "Pošteno o zaštiti: poveznica za reprodukciju je potpisana i traje oko šest sati. Nema zaštite od kopiranja — poveznica koja napusti ruke kupca vrijedi dok ne istekne.",
+      "notConfigured": "Reprodukcija videa nije postavljena na ovom poslužitelju: zatražite od administratora COURSE_LINK_SECRET.",
+      "terms": "Uvjeti pristupa proizlaze iz vaše ponude: dana {days} (0 — bez vremenskog ograničenja), uređaja {limit} (0 — bez ograničenja).",
+      "minutes": "{n} min",
+      "noDuration": "trajanje nije navedeno",
+      "free": "besplatna lekcija",
+      "noVideo": "nema videa",
+      "up": "Pomaknite gore",
+      "down": "Pomaknite dolje",
+      "addVideo": "Prenesite video",
+      "replaceVideo": "Zamijenite video",
+      "uploading": "Učitavanje…",
+      "uploaded": "Video je učitan",
+      "edit": "Urediti lekciju",
+      "remove": "Ukloniti lekciju",
+      "deleted": "Lekcija uklonjena",
+      "addTitle": "Nova lekcija",
+      "editTitle": "Urediti lekciju",
+      "titleField": "Naslov lekcije",
+      "noteField": "Što pokriva (neobavezno)",
+      "minutesField": "Trajanje, u minutama (navodite sami)",
+      "freeField": "Besplatna pregledna lekcija — svatko je može gledati",
+      "add": "Dodati lekciju",
+      "saveEdit": "Spremiti lekciju",
+      "cancelEdit": "Otkazati uređivanje",
+      "saving": "Spremanje…",
+      "saved": "Spremljeno",
+      "tooMany": "Dosegnuli ste ograničenje broja lekcija u jednom tečaju.",
+      "accessTitle": "Tko ima pristup",
+      "accessIntro": "Kupci dobivaju pristup kada spreme račun na svoj profil. Pristup možete dodijeliti i po korisničkom imenu ili e-pošti — za poklon ili prodaju na papiru.",
+      "whoField": "Korisničko ime ili e-pošta",
+      "grant": "Dodijeliti pristup",
+      "granted": "Pristup dodijeljen",
+      "noGrants": "Još nema dodijeljenog pristupa.",
+      "saleNo": "račun #{n}",
+      "devicesUsed": "uređaji {n} od {limit} (0 — bez ograničenja)",
+      "reasonField": "Zašto zatvarate pristup",
+      "revoke": "Zatvoriti pristup",
+      "confirmRevoke": "Potvrditi zatvaranje",
+      "revoked": "Pristup zatvoren",
+      "state": {
+        "live": "otvoren",
+        "expired": "završio",
+        "revoked": "zatvoren"
+      },
+      "source": {
+        "SALE": "iz računa",
+        "MANUAL": "ručno dodijeljen"
+      },
+      "error": {
+        "title_required": "Dajte lekciji naslov.",
+        "title_long": "Naslov je predugačak.",
+        "note_long": "Opis je predugačak.",
+        "duration_invalid": "Trajanje mora biti cijeli broj minuta.",
+        "too_many_lessons": "Ovaj tečaj već ima maksimalan broj lekcija.",
+        "not_found": "Nije pronađeno.",
+        "edge": "Ova lekcija je već na rubu popisa.",
+        "forbidden": "Ne možete uređivati ovaj tečaj.",
+        "not_a_course": "Lekcije pripadaju digitalnom tečaju.",
+        "identifier_required": "Unesite korisničko ime ili e‑poštu.",
+        "person_not_found": "Nema računa s tim korisničkim imenom ili adresom e‑pošte.",
+        "already_granted": "Ova osoba već ima pristup.",
+        "reason_required": "Ukratko navedite zašto zatvarate pristup.",
+        "too_large": "Datoteka je veća nego što prihvaćamo.",
+        "bad_type": "Prihvaćen je samo MP4 videozapis.",
+        "daily_limit": "Dnevni limit prijenosa dosegnut — pokušajte ponovno sutra.",
+        "upload_failed": "Prijenos nije uspio. Pokušajte ponovno.",
+        "write_failed": "Nije bilo moguće spremiti datoteku.",
+        "unauth": "Prijavite se ponovno.",
+        "failed": "Nije bilo moguće spremiti."
+      }
     }
   }
 }

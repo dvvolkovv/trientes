@@ -381,6 +381,8 @@ export function ProductWizard({
       liveOpensMin: "",
       cancelCutoffHours: "",
       cancelPolicy: "",
+      courseAccessDays: "",
+      courseDeviceLimit: "",
       status: "ACTIVE",
       exists: false,
     };

@@ -191,6 +191,12 @@ export const COMPANY_ACTIONS = [
   // действие, чем их чтение (решение CL об экспорте чеков).
   "PRODUCTS_IMPORTED",
   "PRODUCTS_EXPORTED",
+  // Видеокурс (слайс EC): уроки и выданные доступы.
+  "COURSE_LESSON_ADDED",
+  "COURSE_LESSON_UPDATED",
+  "COURSE_LESSON_DELETED",
+  "COURSE_ACCESS_GRANTED",
+  "COURSE_ACCESS_REVOKED",
 ] as const;
 
 export type CompanyAction = (typeof COMPANY_ACTIONS)[number];

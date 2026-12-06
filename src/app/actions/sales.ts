@@ -21,6 +21,7 @@ import {
 } from "@/lib/sales/rules";
 import { generateReceiptToken, hashReceiptToken, receiptExpiry, receiptUrl } from "@/lib/sales/token";
 import { issuePassesTx } from "@/lib/passes/issue";
+import { grantCourseAccessForSaleTx, revokeCourseAccessForSaleTx } from "@/lib/courses/access";
 import { notifyPassIssued } from "@/lib/passes/notify";
 import { MAX_PASSES_PER_SALE_LINE, activationExpiry } from "@/lib/passes/rules";
 import { rawMessage } from "@/lib/messages-raw";
@@ -371,6 +372,9 @@ export async function cancelSale(companyId: string, saleId: string, reason: stri
       });
       await applyDeltas(tx, m.productId, [{ warehouseId: sale.warehouseId, delta: Number(m.qty) }], "RECEIPT");
     }
+    // Отмена чека отзывает доступы к видеокурсам этой продажи (слайс EC): продажа
+    // отменена — значит обещание снято. Выданное рукой не трогаем: оно не от этого чека.
+    await revokeCourseAccessForSaleTx(tx, sale.id, note);
     return true;
   });
   if (!applied) return fail("already_cancelled");
@@ -441,8 +445,19 @@ export async function claimReceipt(token: string) {
     data: { buyerUserId: userId, buyerClaimedAt: new Date() },
   });
   if (claimed.count === 0) return fail("already_claimed");
+
+  // Привязка чека — единственный миг, когда покупатель называет себя, поэтому именно она
+  // открывает доступ к купленным видеокурсам (слайс EC). Второго кода активации, как у
+  // абонемента DJ, курсу не нужно: чек уже предъявитель с QR и уже умеет привязку.
+  const courses = await grantCourseAccessForSaleTx(prisma, sale.id, userId).catch((e) => {
+    // Сбой выдачи привязку не роняет: чек уже привязан, а доступ подберёт повторный
+    // заход — выдача идемпотентна (приём `ensureCase` в AN).
+    console.error("course_grant_on_claim_failed", e);
+    return [];
+  });
+  if (courses.length > 0) revalidatePath("/[locale]/cabinet/courses", "page");
   revalidatePath("/[locale]/cabinet/receipts", "page");
-  return { ok: true as const, id: sale.id };
+  return { ok: true as const, id: sale.id, courses: courses.length };
 }
 
 /**

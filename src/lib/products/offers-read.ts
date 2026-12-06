@@ -381,6 +381,9 @@ export async function readOfferForCabinet(companyId: string, productId: string) 
       // Срок и правила отмены записи (слайс EA): у каждого вида услуги свои.
       cancelCutoffHours: true,
       cancelPolicy: true,
+      // Условия доступа к видеокурсу (слайс EC): срок и число устройств.
+      courseAccessDays: true,
+      courseDeviceLimit: true,
       status: true,
       recallHoldAt: true,
       updatedAt: true,

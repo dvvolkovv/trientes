@@ -2456,7 +2456,8 @@
         "dossier": "Diplomas and permits you open to employers",
         "classes": "Classes you booked and the tickets for them",
         "passes": "Passes you activated",
-        "minis": "Sell something of your own nearby"
+        "minis": "Sell something of your own nearby",
+        "courses": "Video courses you bought"
       }
     },
     "appearance": {
@@ -4105,6 +4106,12 @@
         "subject": "Recall lifted: {name}",
         "body": "The manufacturer has lifted the recall on {name}. You can sell it again."
       }
+    },
+    "courses": {
+      "newLesson": {
+        "subject": "New lesson in «{course}»",
+        "body": "A new lesson has appeared in the course «{course}»: {lesson}."
+      }
     }
   },
   "captcha": {
@@ -5324,7 +5331,8 @@
       "platform_name_required": "Name the platform you use.",
       "live_url_invalid": "The stream link must start with https://.",
       "opens_invalid": "Minutes before the start: a whole number from 0 to 1440.",
-      "cancel_cutoff_invalid": "Free cancellation: whole hours from 1 to 168"
+      "cancel_cutoff_invalid": "Free cancellation: whole hours from 1 to 168",
+      "course_not_yours": "Only the course owner can sell it: the lessons are their files."
     },
     "unitsForKind": "Fits this type",
     "unitsAll": "All units",
@@ -5352,6 +5360,12 @@
       "cutoff": "Free cancellation, hours before the start",
       "policy": "Your cancellation rules in your own words",
       "note": "Booking can always be cancelled before the class starts — a dead place is worse than a freed one. A later cancellation is marked for you, and your rules apply outside the platform: the platform holds no money and charges no fee."
+    },
+    "course": {
+      "heading": "Video course access",
+      "accessDays": "Access, days",
+      "deviceLimit": "Devices",
+      "note": "Empty means no limit: access without an end date and any number of devices. The buyer keeps the terms that were in force when access was opened."
     }
   },
   "warehouses": {
@@ -5713,7 +5727,12 @@
       "PRODUCT_RECALL_CHECKED": "Confirmed none of the recalled batches are held",
       "PRODUCT_VARIANT_ADDED": "Variant added",
       "PRODUCT_VARIANT_UPDATED": "Variant updated",
-      "CLASS_SLOTS_CANCELLED": "Classes cancelled for a period"
+      "CLASS_SLOTS_CANCELLED": "Classes cancelled for a period",
+      "COURSE_LESSON_ADDED": "Course lesson added",
+      "COURSE_LESSON_UPDATED": "Course lesson edited",
+      "COURSE_LESSON_DELETED": "Course lesson removed",
+      "COURSE_ACCESS_GRANTED": "Course access granted",
+      "COURSE_ACCESS_REVOKED": "Course access revoked"
     }
   },
   "cabinetTasks": {
@@ -8664,6 +8683,139 @@
       "url_invalid": "Link not understood.",
       "visits_invalid": "Pass visits not understood.",
       "valid_days_invalid": "Pass validity not understood."
+    }
+  },
+  "course": {
+    "title": "Course lessons",
+    "summary": "Lessons: {lessons} · {minutes} min in total",
+    "partialDuration": "length not given for every lesson",
+    "minutes": "{n} min",
+    "noDuration": "length not given",
+    "free": "free lesson",
+    "watch": "Watch",
+    "watchFree": "Watch the free lesson",
+    "locked": "Available after purchase from a seller below.",
+    "soon": "Video not uploaded yet.",
+    "loading": "Loading…",
+    "linkTtl": "The playback link works for about six hours, then reload the page.",
+    "noAccess": "You do not have access to this course yet. The free lesson is open to everyone.",
+    "accessUntil": "You have access until {date} — opened by {company}.",
+    "accessForever": "You have access with no time limit — opened by {company}.",
+    "accessExpired": "Your access to this course has ended.",
+    "accessRevoked": "The seller closed your access. Reason: {reason}",
+    "deviceNote": "Devices used: {used} of {limit}. You can unlink a device in your cabinet.",
+    "receiptClaim": "This receipt includes video courses ({n}). Save the receipt to your account and the courses open in your cabinet.",
+    "receiptMine": "Video courses from this receipt ({n}) are open in your cabinet.",
+    "watchError": {
+      "no_video": "Video not uploaded yet.",
+      "need_access": "Sign in with the account that owns this course.",
+      "access_expired": "Your access to this course has ended.",
+      "access_revoked": "The seller closed your access.",
+      "device_limit": "You have reached the device limit. Unlink a device in your cabinet to watch here.",
+      "not_configured": "Video playback is not set up on this server yet.",
+      "not_found": "Lesson not found.",
+      "bad_request": "Lesson not found.",
+      "watch_failed": "Could not get the video. Try again."
+    }
+  },
+  "myCourses": {
+    "title": "My courses",
+    "subtitle": "Video courses you bought. Access opens when you save the receipt to your account, or when the seller grants it.",
+    "empty": "No courses yet.",
+    "lessons": "Lessons: {n} · {minutes} min",
+    "openPassport": "Open the course page",
+    "state": {
+      "live": "Access open",
+      "expired": "Access ended",
+      "revoked": "Access closed by the seller"
+    },
+    "devices": {
+      "title": "Your devices",
+      "limit": "Devices used: {used} of {limit}",
+      "noLimit": "The seller set no device limit.",
+      "soft": "We count browsers in which you opened the course. Clearing browser data or using another browser counts as a new device.",
+      "empty": "No devices recorded yet.",
+      "unknown": "Unknown device",
+      "lastSeen": "Last opened {date}",
+      "unlink": "Unlink this device",
+      "unlinking": "Unlinking…"
+    }
+  },
+  "cabinetCourses": {
+    "studio": {
+      "heading": "Course lessons",
+      "intro": "Lessons are part of the passport: the buyer sees them on the course page and watches them in the cabinet.",
+      "protection": "Honest about strength: the playback link is signed and lasts about six hours. There is no copy protection — a link that leaves the buyer's hands works until it expires.",
+      "notConfigured": "Video playback is not set up on this server: ask the administrator for COURSE_LINK_SECRET.",
+      "terms": "Access terms come from your offer: days {days} (0 — no time limit), devices {limit} (0 — no limit).",
+      "minutes": "{n} min",
+      "noDuration": "length not given",
+      "free": "free lesson",
+      "noVideo": "no video",
+      "up": "Move up",
+      "down": "Move down",
+      "addVideo": "Upload video",
+      "replaceVideo": "Replace video",
+      "uploading": "Uploading…",
+      "uploaded": "Video uploaded",
+      "edit": "Edit lesson",
+      "remove": "Remove lesson",
+      "deleted": "Lesson removed",
+      "addTitle": "New lesson",
+      "editTitle": "Edit lesson",
+      "titleField": "Lesson title",
+      "noteField": "What it covers (optional)",
+      "minutesField": "Length, minutes (you state it)",
+      "freeField": "Free preview lesson — anyone can watch it",
+      "add": "Add lesson",
+      "saveEdit": "Save lesson",
+      "cancelEdit": "Cancel editing",
+      "saving": "Saving…",
+      "saved": "Saved",
+      "tooMany": "You have reached the limit of lessons in one course.",
+      "accessTitle": "Who has access",
+      "accessIntro": "Buyers get access when they save the receipt to their account. You can also grant it by username or email — for a gift or a sale on paper.",
+      "whoField": "Username or email",
+      "grant": "Grant access",
+      "granted": "Access granted",
+      "noGrants": "No access granted yet.",
+      "saleNo": "receipt #{n}",
+      "devicesUsed": "devices {n} of {limit} (0 — no limit)",
+      "reasonField": "Why you are closing access",
+      "revoke": "Close access",
+      "confirmRevoke": "Confirm closing",
+      "revoked": "Access closed",
+      "state": {
+        "live": "open",
+        "expired": "ended",
+        "revoked": "closed"
+      },
+      "source": {
+        "SALE": "from a receipt",
+        "MANUAL": "granted by hand"
+      },
+      "error": {
+        "title_required": "Give the lesson a title.",
+        "title_long": "The title is too long.",
+        "note_long": "The description is too long.",
+        "duration_invalid": "Length must be a whole number of minutes.",
+        "too_many_lessons": "This course already has the maximum number of lessons.",
+        "not_found": "Not found.",
+        "edge": "This lesson is already at the edge of the list.",
+        "forbidden": "You cannot edit this course.",
+        "not_a_course": "Lessons belong to a digital course.",
+        "identifier_required": "Type a username or email.",
+        "person_not_found": "No account with that username or email.",
+        "already_granted": "This person already has access.",
+        "reason_required": "Briefly say why you are closing access.",
+        "too_large": "The file is larger than we accept.",
+        "bad_type": "Only MP4 video is accepted.",
+        "daily_limit": "Daily upload limit reached — try again tomorrow.",
+        "upload_failed": "Upload failed. Try again.",
+        "write_failed": "Could not save the file.",
+        "unauth": "Sign in again.",
+        "failed": "Could not save."
+      }
     }
   }
 }

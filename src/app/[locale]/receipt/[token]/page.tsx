@@ -5,6 +5,7 @@ import { auth } from "@/auth";
 import { readSaleByTokenHash } from "@/lib/sales/read";
 import { hashReceiptToken } from "@/lib/sales/token";
 import { ReceiptView } from "@/components/sales/receipt-view";
+import { courseLinesOfSale } from "@/lib/courses/access";
 import { ClaimReceipt } from "@/components/sales/claim-receipt";
 
 export const dynamic = "force-dynamic";
@@ -29,6 +30,8 @@ export default async function ReceiptPage({
   const session = await auth();
   const userId = (session?.user as { id?: string } | undefined)?.id ?? null;
   const mine = Boolean(userId && receipt.buyerUserId === userId);
+  const courses = await courseLinesOfSale(receipt.id);
+  const tCourse = await getTranslations("course");
 
   return (
     <main className="mx-auto w-full max-w-[520px] overflow-x-clip px-4 py-8 md:px-6">
@@ -38,6 +41,15 @@ export default async function ReceiptPage({
       </header>
 
       <ReceiptView receipt={receipt} locale={locale} />
+
+      {/* Видеокурсы чека (слайс EC): доступ открывает **привязка** — единственный миг,
+          когда покупатель называет себя. Строка стоит до кнопки привязки: иначе человек
+          не поймёт, зачем привязывать чек. */}
+      {courses.length > 0 ? (
+        <p className="mt-3 text-[12.5px] leading-snug text-muted">
+          {mine ? tCourse("receiptMine", { n: courses.length }) : tCourse("receiptClaim", { n: courses.length })}
+        </p>
+      ) : null}
 
       {mine ? (
         <p className="mt-3 text-[12.5px] leading-snug text-muted">{t("alreadyMine")}</p>

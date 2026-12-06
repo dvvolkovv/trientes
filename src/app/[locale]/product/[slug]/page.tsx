@@ -35,6 +35,8 @@ import { readProductOffers } from "@/lib/products/offers-read";
 import { readProductPromos } from "@/lib/promos/read";
 import { ProductReportDialog } from "@/components/product/report-dialog";
 import { ReviewsSection } from "@/components/product/reviews-section";
+import { CourseSection } from "@/components/product/course-section";
+import { isCourseKind } from "@/lib/courses/rules";
 import { AiModeratorBlock } from "@/components/product/ai-moderator-block";
 import { LifecycleBanner } from "@/components/product/lifecycle-banner";
 import { LifecycleModeratorBlock } from "@/components/product/lifecycle-moderator-block";
@@ -606,6 +608,11 @@ export default async function ProductPage({
           <ClassSchedule productId={product.id} slug={product.slug} locale={locale} />
         </div>
       ) : null}
+
+      {/* Уроки видеокурса (слайс EC): бесплатное превью смотрят все, остальное — по
+          доступу. Раздел стоит перед «где взять» по той же причине, что расписание:
+          сперва что внутри, потом у кого купить. */}
+      {isCourseKind(product.kind) ? <CourseSection productId={product.id} locale={locale} /> : null}
 
       {/* Где взять — предложения продавцов и полки с остатком (слайс BC). */}
       <WhereToBuy productId={product.id} slug={product.slug} locale={locale} data={offers} />

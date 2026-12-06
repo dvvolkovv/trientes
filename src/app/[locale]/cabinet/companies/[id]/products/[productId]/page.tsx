@@ -31,6 +31,10 @@ import { readStoredCheck } from "@/lib/products/ai-check-run";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
 import { VariantsManager, VariantValuesForm, type AxisFieldView, type VariantRow } from "@/components/product/variants-manager";
+import { CourseStudio } from "@/components/product/course-studio";
+import { readCourseGrants, readLessons } from "@/lib/courses/read";
+import { isCourseKind } from "@/lib/courses/rules";
+import { courseLinkConfigured } from "@/lib/courses/sign";
 import { CUSTOM_AXIS, axesOf, parseVariantValues, sortVariants } from "@/lib/products/variants";
 import { axisFieldsFor } from "@/lib/products/templates";
 import { FORMAT_AXIS, FORMAT_ORDER, offersFormats } from "@/lib/products/formats";
@@ -53,6 +57,7 @@ export default async function CompanyProductEditor({
   const sp = await searchParams;
   setRequestLocale(locale);
   const t = await getTranslations("cabinetProducts");
+  const tc = await getTranslations("cabinetCourses.studio");
   const { userId, company, permissions, pointScope } = await getViewerCompanyById(id);
   if (!userId) redirect(`/${locale}/login`);
   if (!company) notFound();
@@ -447,6 +452,10 @@ export default async function CompanyProductEditor({
               cancelCutoffHours:
                 offer?.cancelCutoffHours === null || offer === null ? "" : String(offer.cancelCutoffHours),
               cancelPolicy: offer?.cancelPolicy ?? "",
+              courseAccessDays:
+                offer?.courseAccessDays === null || offer === null ? "" : String(offer.courseAccessDays),
+              courseDeviceLimit:
+                offer?.courseDeviceLimit === null || offer === null ? "" : String(offer.courseDeviceLimit),
               status: offer?.status ?? "ACTIVE",
               exists: Boolean(offer),
             }}
@@ -525,6 +534,33 @@ export default async function CompanyProductEditor({
             axes={axesOf(variants).map((a) => ({ ...a, title: axisTitle(a) }))}
             rows={variants}
             published={product.publishedAt !== null}
+          />
+        </section>
+      ) : null}
+
+      {/* Уроки видеокурса (слайс EC). Раздел виден у цифровой позиции и правится тем же
+          правом, что паспорт напрямую: файл нельзя положить «на рассмотрение хозяину» —
+          он уже занял место на диске. */}
+      {product && isCourseKind(product.kind) && gate === "direct" ? (
+        <section className="mt-10 border border-hairline rounded-lg p-4">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{tc("heading")}</h2>
+          <CourseStudio
+            companyId={company.id}
+            productId={product.id}
+            lessons={await readLessons(product.id)}
+            grants={(await readCourseGrants(company.id, product.id)).map((g) => ({
+              id: g.id,
+              username: g.username,
+              source: g.source,
+              state: g.state,
+              expiresAt: g.expiresAt ? g.expiresAt.toISOString() : null,
+              deviceLimit: g.deviceLimit,
+              devices: g.devices,
+              saleNumber: g.saleNumber,
+            }))}
+            accessDays={offer?.courseAccessDays ?? null}
+            deviceLimit={offer?.courseDeviceLimit ?? null}
+            linkConfigured={courseLinkConfigured()}
           />
         </section>
       ) : null}
@@ -737,6 +773,8 @@ async function ProductWizardScreen({
                   liveUrl: offer.liveUrl ?? "",
                   liveOpensMin: offer.liveOpensMin === null ? "" : String(offer.liveOpensMin),
                   cancelCutoffHours: offer.cancelCutoffHours === null ? "" : String(offer.cancelCutoffHours),
+                  courseAccessDays: offer.courseAccessDays === null ? "" : String(offer.courseAccessDays),
+                  courseDeviceLimit: offer.courseDeviceLimit === null ? "" : String(offer.courseDeviceLimit),
                   cancelPolicy: offer.cancelPolicy ?? "",
                   status: offer.status,
                   exists: true,

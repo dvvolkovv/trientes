@@ -32,6 +32,9 @@ export type OfferInitial = {
   /** Срок и правила отмены записи (слайс EA). У каждого вида услуги — свои. */
   cancelCutoffHours: string;
   cancelPolicy: string;
+  /** Условия доступа к видеокурсу (слайс EC). Пусто — без срока и без ограничения. */
+  courseAccessDays: string;
+  courseDeviceLimit: string;
 };
 
 /**
@@ -84,6 +87,8 @@ export function OfferForm({
   const [liveUrl, setLiveUrl] = useState(initial.liveUrl);
   const [liveOpensMin, setLiveOpensMin] = useState(initial.liveOpensMin);
   const [cancelCutoff, setCancelCutoff] = useState(initial.cancelCutoffHours);
+  const [courseDays, setCourseDays] = useState(initial.courseAccessDays);
+  const [courseDevices, setCourseDevices] = useState(initial.courseDeviceLimit);
   const [cancelPolicy, setCancelPolicy] = useState(initial.cancelPolicy);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
@@ -204,6 +209,35 @@ export function OfferForm({
         <span className={label}>{t("onlineUrl")}</span>
         <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://" className={field} />
       </label>
+
+      {/* Доступ к видеокурсу (слайс EC): срок и число устройств. У позиции другого типа
+          полей нет вовсе — обманка хуже отказа (правило BI). */}
+      {productKind === "DIGITAL" ? (
+        <div className="space-y-3 rounded-md border border-hairline p-3">
+          <p className="text-[12.5px] font-semibold">{t("course.heading")}</p>
+          <div className="grid grid-cols-2 gap-3">
+            <label className="block space-y-1">
+              <span className={label}>{t("course.accessDays")}</span>
+              <input
+                value={courseDays}
+                onChange={(e) => setCourseDays(e.target.value)}
+                inputMode="numeric"
+                className={field}
+              />
+            </label>
+            <label className="block space-y-1">
+              <span className={label}>{t("course.deviceLimit")}</span>
+              <input
+                value={courseDevices}
+                onChange={(e) => setCourseDevices(e.target.value)}
+                inputMode="numeric"
+                className={field}
+              />
+            </label>
+          </div>
+          <p className="text-[11px] text-muted">{t("course.note")}</p>
+        </div>
+      ) : null}
 
       {productKind === "PASS" ? (
         <div className="space-y-3 rounded-md border border-hairline p-3">
@@ -354,6 +388,8 @@ export function OfferForm({
                 liveUrl,
                 liveOpensMin,
                 cancelCutoffHours: cancelCutoff,
+                courseAccessDays: courseDays,
+                courseDeviceLimit: courseDevices,
                 cancelPolicy,
               }),
             )

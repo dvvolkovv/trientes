@@ -46,6 +46,7 @@ export type CabinetCounter =
   | "orders"
   | "classes"
   | "passes"
+  | "courses"
   | "minis";
 
 export const CABINET_TILES: CabinetTileDef[] = [
@@ -172,6 +173,17 @@ export const CABINET_TILES: CabinetTileDef[] = [
     labelKey: "passes.mine.title",
     hintKey: "cabinet.hub.hint.passes",
     counter: "passes",
+  },
+  // Видеокурсы (слайс EC): доступ рождается из привязанного чека или руки продавца.
+  // Плитка рядом с абонементами — это та же купленная услуга, только смотреть её можно
+  // откуда угодно.
+  {
+    key: "courses",
+    path: "courses",
+    icon: "▶",
+    labelKey: "myCourses.title",
+    hintKey: "cabinet.hub.hint.courses",
+    counter: "courses",
   },
   // Чеки покупок (слайс CK): их привязывает сам покупатель, перейдя по ссылке
   // продавца. Плитка стоит рядом с кэшбэком — это про одни и те же покупки.

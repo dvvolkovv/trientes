@@ -59,6 +59,9 @@ describe("validateOffer", () => {
       // Срок отмены записи (слайс EA): молчание продавца правилом не является.
       cancelCutoffHours: null,
       cancelPolicy: null,
+      // Условия видеокурса (слайс EC): пусто — без срока и без ограничения устройств.
+      courseAccessDays: null,
+      courseDeviceLimit: null,
       },
     });
   });

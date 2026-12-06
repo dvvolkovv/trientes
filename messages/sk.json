@@ -2456,7 +2456,8 @@
         "dossier": "Diplomy a povolenia, ktoré sprístupníte zamestnávateľom",
         "classes": "Kurzy, ktoré ste si rezervovali, a vstupenky na ne",
         "passes": "Preukazy, ktoré ste aktivovali",
-        "minis": "Predajte niečo svoje v okolí"
+        "minis": "Predajte niečo svoje v okolí",
+        "courses": "Videokurzy, ktoré ste si kúpili"
       }
     },
     "appearance": {
@@ -4105,6 +4106,12 @@
         "subject": "Stiahnutie zrušené: {name}",
         "body": "Výrobca zrušil stiahnutie {name}. Môžete ho opäť predávať."
       }
+    },
+    "courses": {
+      "newLesson": {
+        "subject": "Nová lekcia v «{course}»",
+        "body": "V kurze «{course}» sa objavila nová lekcia: {lesson}."
+      }
     }
   },
   "captcha": {
@@ -5324,7 +5331,8 @@
       "platform_name_required": "Uveďte názov platformy, ktorú používate.",
       "live_url_invalid": "Odkaz na stream musí začínať na https://.",
       "opens_invalid": "Minúty pred začiatkom: celé číslo od 0 do 1440.",
-      "cancel_cutoff_invalid": "Bezplatné zrušenie: celé hodiny od 1 do 168"
+      "cancel_cutoff_invalid": "Bezplatné zrušenie: celé hodiny od 1 do 168",
+      "course_not_yours": "Predávať ho môže iba vlastník kurzu: lekcie sú jeho súbory."
     },
     "unitsForKind": "Hodí sa pre tento typ",
     "unitsAll": "Všetky jednotky",
@@ -5352,6 +5360,12 @@
       "cutoff": "Bezplatné zrušenie, hodiny pred začiatkom",
       "policy": "Vaše pravidlá zrušenia vlastnými slovami",
       "note": "Rezerváciu je vždy možné zrušiť pred začiatkom lekcie — mŕtve miesto je horšie ako uvoľnené. Neskoršie zrušenie sa vám označí a mimo platformy platia vaše pravidlá: platforma nedrží žiadne peniaze a neúčtuje žiadny poplatok."
+    },
+    "course": {
+      "heading": "Prístup k videokurzu",
+      "accessDays": "Prístup, dni",
+      "deviceLimit": "Zariadenia",
+      "note": "Prázdne znamená bez obmedzenia: prístup bez dátumu ukončenia a neobmedzený počet zariadení. Kupujúci si zachová podmienky, ktoré platili pri otvorení prístupu."
     }
   },
   "warehouses": {
@@ -5713,7 +5727,12 @@
       "PRODUCT_RECALL_CHECKED": "Potvrdené, že v ponuke nie je žiadna zo stiahnutých šarží",
       "PRODUCT_VARIANT_ADDED": "Variant pridaný",
       "PRODUCT_VARIANT_UPDATED": "Variant aktualizovaný",
-      "CLASS_SLOTS_CANCELLED": "Hodiny zrušené na obdobie"
+      "CLASS_SLOTS_CANCELLED": "Hodiny zrušené na obdobie",
+      "COURSE_LESSON_ADDED": "Pridaná lekcia kurzu",
+      "COURSE_LESSON_UPDATED": "Upravená lekcia kurzu",
+      "COURSE_LESSON_DELETED": "Odstránená lekcia kurzu",
+      "COURSE_ACCESS_GRANTED": "Udelený prístup ku kurzu",
+      "COURSE_ACCESS_REVOKED": "Zrušený prístup ku kurzu"
     }
   },
   "cabinetTasks": {
@@ -8664,6 +8683,139 @@
       "url_invalid": "Odkaz nie je zrozumiteľný.",
       "visits_invalid": "Návštevy preukazu nie sú zrozumiteľné.",
       "valid_days_invalid": "Platnosť preukazu nie je zrozumiteľná."
+    }
+  },
+  "course": {
+    "title": "Lekcie kurzu",
+    "summary": "Lekcie: {lessons} · {minutes} min spolu",
+    "partialDuration": "dĺžka nie je uvedená pri každej lekcii",
+    "minutes": "{n} min",
+    "noDuration": "dĺžka nie je uvedená",
+    "free": "bezplatná lekcia",
+    "watch": "Prehrať",
+    "watchFree": "Prehrať bezplatnú lekciu",
+    "locked": "Dostupné po zakúpení u predajcu nižšie.",
+    "soon": "Video ešte nebolo nahrané.",
+    "loading": "Načítava sa…",
+    "linkTtl": "Odkaz na prehrávanie funguje približne šesť hodín, potom znova načítajte stránku.",
+    "noAccess": "K tomuto kurzu zatiaľ nemáte prístup. Bezplatná lekcia je otvorená pre všetkých.",
+    "accessUntil": "Prístup máte do {date} — sprístupnila spoločnosť {company}.",
+    "accessForever": "Máte prístup bez časového obmedzenia — sprístupnila spoločnosť {company}.",
+    "accessExpired": "Váš prístup k tomuto kurzu sa skončil.",
+    "accessRevoked": "Predajca vám zrušil prístup. Dôvod: {reason}",
+    "deviceNote": "Využité zariadenia: {used} z {limit}. Zariadenie môžete odpojiť vo svojom profile.",
+    "receiptClaim": "Táto účtenka obsahuje videokurzy ({n}). Uložte si účtenku do svojho účtu a kurzy sa otvoria vo vašom profile.",
+    "receiptMine": "Videokurzy z tejto účtenky ({n}) sú otvorené vo vašom profile.",
+    "watchError": {
+      "no_video": "Video ešte nebolo nahrané.",
+      "need_access": "Prihláste sa do účtu, ktorý vlastní tento kurz.",
+      "access_expired": "Váš prístup k tomuto kurzu sa skončil.",
+      "access_revoked": "Predajca vám zrušil prístup.",
+      "device_limit": "Dosiahli ste limit zariadení. Odpojte zariadenie vo svojom profile, aby ste tu mohli pozerať.",
+      "not_configured": "Prehrávanie videa na tomto serveri ešte nie je nastavené.",
+      "not_found": "Lekcia sa nenašla.",
+      "bad_request": "Lekcia sa nenašla.",
+      "watch_failed": "Video sa nepodarilo získať. Skúste to znova."
+    }
+  },
+  "myCourses": {
+    "title": "Moje kurzy",
+    "subtitle": "Videokurzy, ktoré ste si zakúpili. Prístup sa otvorí, keď si účtenku uložíte do svojho účtu alebo keď vám ho udelí predajca.",
+    "empty": "Zatiaľ žiadne kurzy.",
+    "lessons": "Lekcie: {n} · {minutes} min",
+    "openPassport": "Otvoriť stránku kurzu",
+    "state": {
+      "live": "Prístup otvorený",
+      "expired": "Prístup ukončený",
+      "revoked": "Prístup uzavretý predajcom"
+    },
+    "devices": {
+      "title": "Vaše zariadenia",
+      "limit": "Použité zariadenia: {used} z {limit}",
+      "noLimit": "Predajca nenastavil žiadny limit zariadení.",
+      "soft": "Počítame prehliadače, v ktorých ste kurz otvorili. Vymazanie údajov prehliadača alebo použitie iného prehliadača sa počíta ako nové zariadenie.",
+      "empty": "Zatiaľ nie sú zaznamenané žiadne zariadenia.",
+      "unknown": "Neznáme zariadenie",
+      "lastSeen": "Naposledy otvorené {date}",
+      "unlink": "Odpojiť toto zariadenie",
+      "unlinking": "Odpájanie…"
+    }
+  },
+  "cabinetCourses": {
+    "studio": {
+      "heading": "Lekcie kurzu",
+      "intro": "Lekcie sú súčasťou pasu: kupujúci ich vidí na stránke kurzu a pozerá si ich v profile.",
+      "protection": "Úprimne o odolnosti: odkaz na prehrávanie je podpísaný a platí približne šesť hodín. Ochrana proti kopírovaniu neexistuje — odkaz, ktorý sa dostane mimo rúk kupujúceho, funguje až do vypršania.",
+      "notConfigured": "Prehrávanie videa nie je na tomto serveri nastavené: požiadajte správcu o COURSE_LINK_SECRET.",
+      "terms": "Podmienky prístupu vychádzajú z vašej ponuky: dni {days} (0 — bez časového limitu), zariadenia {limit} (0 — bez limitu).",
+      "minutes": "{n} min",
+      "noDuration": "dĺžka neudaná",
+      "free": "bezplatná lekcia",
+      "noVideo": "bez videa",
+      "up": "Posunúť vyššie",
+      "down": "Posunúť nižšie",
+      "addVideo": "Nahrať video",
+      "replaceVideo": "Nahradiť video",
+      "uploading": "Nahrávanie…",
+      "uploaded": "Video nahrané",
+      "edit": "Upraviť lekciu",
+      "remove": "Odstrániť lekciu",
+      "deleted": "Lekcia odstránená",
+      "addTitle": "Nová lekcia",
+      "editTitle": "Upraviť lekciu",
+      "titleField": "Názov lekcie",
+      "noteField": "Čo zahŕňa (voliteľné)",
+      "minutesField": "Dĺžka, minúty (udávate vy)",
+      "freeField": "Bezplatná ukážková lekcia — môže ju pozerať ktokoľvek",
+      "add": "Pridať lekciu",
+      "saveEdit": "Uložiť lekciu",
+      "cancelEdit": "Zrušiť úpravy",
+      "saving": "Ukladá sa…",
+      "saved": "Uložené",
+      "tooMany": "Dosiahli ste limit lekcií v jednom kurze.",
+      "accessTitle": "Kto má prístup",
+      "accessIntro": "Kupujúci získajú prístup, keď si uložia účtenku do svojho účtu. Prístup môžete udeliť aj podľa používateľského mena alebo emailu — pre darček alebo predaj na papieri.",
+      "whoField": "Používateľské meno alebo email",
+      "grant": "Udeliť prístup",
+      "granted": "Prístup udelený",
+      "noGrants": "Zatiaľ nebol udelený žiadny prístup.",
+      "saleNo": "účtenka č. {n}",
+      "devicesUsed": "{n} zariadení z {limit} (0 — bez limitu)",
+      "reasonField": "Prečo zatvárate prístup",
+      "revoke": "Zatvoriť prístup",
+      "confirmRevoke": "Potvrdiť zatvorenie",
+      "revoked": "Prístup zatvorený",
+      "state": {
+        "live": "otvorené",
+        "expired": "ukončené",
+        "revoked": "zatvorené"
+      },
+      "source": {
+        "SALE": "z účtenky",
+        "MANUAL": "udelené ručne"
+      },
+      "error": {
+        "title_required": "Dajte lekcii názov.",
+        "title_long": "Názov je príliš dlhý.",
+        "note_long": "Popis je príliš dlhý.",
+        "duration_invalid": "Dĺžka musí byť celé číslo minút.",
+        "too_many_lessons": "Tento kurz už má maximálny počet lekcií.",
+        "not_found": "Nenájdené.",
+        "edge": "Táto lekcia je už na okraji zoznamu.",
+        "forbidden": "Tento kurz nemôžete upravovať.",
+        "not_a_course": "Lekcie patria k digitálnemu kurzu.",
+        "identifier_required": "Zadajte používateľské meno alebo email.",
+        "person_not_found": "Žiadny účet s týmto používateľským menom alebo emailom.",
+        "already_granted": "Táto osoba už má prístup.",
+        "reason_required": "Stručne uveďte, prečo zatvárate prístup.",
+        "too_large": "Súbor je väčší, ako akceptujeme.",
+        "bad_type": "Akceptuje sa len video MP4.",
+        "daily_limit": "Denný limit nahrávania dosiahnutý — skúste znova zajtra.",
+        "upload_failed": "Nahrávanie zlyhalo. Skúste znova.",
+        "write_failed": "Súbor sa nepodarilo uložiť.",
+        "unauth": "Prihláste sa znova.",
+        "failed": "Nepodarilo sa uložiť."
+      }
     }
   }
 }

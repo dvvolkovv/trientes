@@ -48,6 +48,8 @@ model User {
   /// молча. Сообщение о самой смене уходит на **старый** канал.
   contactChangedAt    DateTime?
   createdAt           DateTime             @default(now())
+  courseAccess        CourseAccess[]       @relation("CourseAccessUser")
+  courseGrants        CourseAccess[]       @relation("CourseAccessGrantedBy")
   accounts            Account[]
   sessions            Session[]
   watchlist           Watchlist[]
@@ -1154,6 +1156,7 @@ model Company {
   reviewer           User?                 @relation("CompanyReviewer", fields: [reviewedById], references: [id])
   reviewedAt         DateTime?
   createdAt          DateTime              @default(now())
+  courseAccess       CourseAccess[]        @relation("CompanyCourseAccess")
   updatedAt          DateTime              @updatedAt
   points             CompanyPoint[]
 
@@ -2809,6 +2812,8 @@ model Product {
   aiCheck      ProductAiCheck?
   importRows   ProductImportRow[] @relation("ImportRowProduct")
   recalls      ProductRecall[]
+  lessons      CourseLesson[]
+  courseAccess CourseAccess[]
 
   @@index([category, createdAt])
   @@index([ownerCompanyId])
@@ -3321,6 +3326,18 @@ model ProductOffer {
   /// Правила отмены словами продавца: штраф, перенос, возврат. Своего числа штрафа мы не
   /// считаем и не показываем — платежа по позиции нет ни одного (решения CK, BD).
   cancelPolicy      String? @db.Text
+
+  /// Условия доступа к видеокурсу (слайс EC, ТЗ конструктора занятий, «Доступ» у вида
+  /// «Видеокурс»). Пусто — доступ без срока («навсегда» в словах ТЗ); считается **с
+  /// выдачи**, а не с продажи: курс открывают сразу, кода активации у него нет (решение
+  /// EC — доступ рождается из привязанного чека).
+  courseAccessDays  Int?
+  /// Сколько устройств может смотреть. Пусто — без ограничения (не ноль: ноль значил бы
+  /// «ни одного», дословно правило `passVisits = null`). Учёт мягкий и назван таким на
+  /// экране: ключ устройства живёт в cookie, его очистка считается новым устройством.
+  courseDeviceLimit Int?
+
+  courseAccess CourseAccess[]
 
   /// Расписание занятий этого предложения (слайс DI): у занятия расписание и есть наличие.
   slots ClassSlot[]
@@ -3928,7 +3945,8 @@ model Sale {
   createdById String?
   createdBy   User?   @relation("SaleAuthor", fields: [createdById], references: [id], onDelete: SetNull)
 
-  createdAt DateTime @default(now())
+  createdAt    DateTime       @default(now())
+  courseAccess CourseAccess[] @relation("SaleCourseAccess")
 
   lines     SaleLine[]
   movements StockMovement[] @relation("MovementSale")
@@ -5353,4 +5371,112 @@ model MiniPassport {
   @@index([authorUserId, createdAt])
   @@index([publishedAt, expiresAt])
   @@index([categoryKey, publishedAt])
+}
+
+/// Урок видеокурса (слайс EC, ТЗ конструктора занятий: «плеер Trientes, загрузка видео,
+/// превью-урок бесплатно»). Урок — часть **вещи**, поэтому висит на паспорте варианта
+/// курса и правится тем же правом, что паспорт; файл лежит в приватном корне
+/// `COURSE_MEDIA_ROOT` и отдаётся nginx по подписанной ссылке (Node не умеет `Range`).
+model CourseLesson {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  /// Порядок в курсе. Правится обменом соседей, как кадры баннера (CE): перетаскивание
+  /// мышью пальцем не работает.
+  position Int
+  title    String
+  note     String? @db.Text
+
+  /// Путь под приватным корнем — только имя файла, которое придумали мы. Пусто —
+  /// урок заведён, видео ещё не загружено (черновик внутри курса).
+  videoPath   String?
+  /// Минуты со слов продавца: `ffprobe` на машине нет, и измерять нам нечем (правило BB).
+  durationMin Int?
+
+  /// Бесплатный урок-превью: смотрят все, включая не вошедших. Бесплатное значит
+  /// бесплатное, а вход ради него отпугнул бы (решение EC).
+  freePreview Boolean @default(false)
+
+  /// Весть «появился новый урок» уходит владельцам живых доступов **один раз**: письмо
+  /// на каждую правку названия — спам, которым мы портим домен (правила BG, BP, BQ).
+  notifiedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([productId, position])
+}
+
+enum CourseAccessSource {
+  /// Привязанный чек кассы: единственный миг, когда покупатель называет себя (решение EC).
+  SALE
+  /// Рука продавца по имени входа: подарок, продажа по бумаге, перенос.
+  MANUAL
+}
+
+/// Доступ человека к видеокурсу (слайс EC). Платежа по позиции нет ни одного, поэтому
+/// «покупка» здесь — факт продажи со слов кассира, как чек CK, запись DI и абонемент DJ.
+model CourseAccess {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User    @relation("CourseAccessUser", fields: [userId], references: [id], onDelete: Cascade)
+
+  /// Кто открыл доступ: продавец курса. Нужен, чтобы он же мог его отозвать и увидеть
+  /// список выданного.
+  companyId String
+  company   Company @relation("CompanyCourseAccess", fields: [companyId], references: [id], onDelete: Cascade)
+
+  source CourseAccessSource
+  saleId String?
+  sale   Sale?              @relation("SaleCourseAccess", fields: [saleId], references: [id], onDelete: SetNull)
+
+  /// По какому предложению выдан: продавец меняет условия, а снимок срока и лимита лежит
+  /// здесь же. Пусто — предложение убрано, снимок остаётся (правило CK).
+  offerId String?
+  offer   ProductOffer? @relation(fields: [offerId], references: [id], onDelete: SetNull)
+
+  /// Снимок условий на миг выдачи (приём снимка ставки кэшбэка в CK): продавец поменяет
+  /// условие, а обещание выданному доступу остаётся.
+  expiresAt   DateTime?
+  deviceLimit Int?
+
+  grantedById String?
+  grantedBy   User?   @relation("CourseAccessGrantedBy", fields: [grantedById], references: [id], onDelete: SetNull)
+
+  revokedAt     DateTime?
+  revokedReason String?
+
+  devices CourseDevice[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([productId, userId])
+  @@index([userId, createdAt])
+  @@index([companyId, createdAt])
+  @@index([productId, revokedAt])
+}
+
+/// Устройство, на котором открывали курс (слайс EC). Учёт мягкий: ключ живёт в cookie
+/// `course_dev`, очистка данных браузера считается новым устройством — так и написано на
+/// экране. Это ограничитель для честного человека, а не защита (честность про силу
+/// взята у капчи AR).
+model CourseDevice {
+  id       String       @id @default(cuid())
+  accessId String
+  access   CourseAccess @relation(fields: [accessId], references: [id], onDelete: Cascade)
+
+  /// sha256 ключа из cookie: дамп таблицы не должен давать чужое устройство.
+  keyHash String
+  /// Ярлык для человека, чтобы он понимал, что отвязывает: «Chrome, Android».
+  label   String?
+
+  firstSeenAt DateTime @default(now())
+  lastSeenAt  DateTime @default(now())
+
+  @@unique([accessId, keyHash])
+  @@index([accessId, lastSeenAt])
 }

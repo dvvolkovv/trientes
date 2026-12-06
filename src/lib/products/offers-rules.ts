@@ -6,6 +6,7 @@
  * В паспорт товара они не кладутся: иначе второй продавец той же бутылки воды обязан
  * завести второй паспорт, и карточка мира распадается на карточки магазинов.
  */
+import { parseCourseTerms, type CourseTermsReason } from "@/lib/courses/rules";
 import { CURRENCIES } from "@/lib/currency";
 import { safeHttpUrl } from "@/lib/safe-url";
 import { validateOfferPass } from "@/lib/passes/rules";
@@ -97,6 +98,10 @@ export type OfferInput = {
   /// является (прецедент «пустое поле снимает ставку, а не пишет ноль» в BD).
   cancelCutoffHours?: string | null;
   cancelPolicy?: string | null;
+  /// Условия доступа к видеокурсу (слайс EC). Пусто — доступ без срока и без ограничения
+  /// устройств: «навсегда» и «сколько угодно» выражаются именно пустотой.
+  courseAccessDays?: string | null;
+  courseDeviceLimit?: string | null;
 };
 
 export type OfferValue = {
@@ -116,6 +121,8 @@ export type OfferValue = {
   liveOpensMin: number | null;
   cancelCutoffHours: number | null;
   cancelPolicy: string | null;
+  courseAccessDays: number | null;
+  courseDeviceLimit: number | null;
 };
 
 export type OfferReason =
@@ -128,6 +135,7 @@ export type OfferReason =
   | "visits_invalid"
   | "valid_days_invalid"
   | "cancel_cutoff_invalid"
+  | CourseTermsReason
   | LiveReason;
 
 export function validateOffer(input: OfferInput): { ok: true; value: OfferValue } | { ok: false; reason: OfferReason } {
@@ -190,6 +198,10 @@ export function validateOffer(input: OfferInput): { ok: true; value: OfferValue 
     }
     cancelCutoffHours = parsed;
   }
+  // Условия видеокурса (слайс EC): срок доступа и число устройств.
+  const course = parseCourseTerms(input.courseAccessDays ?? "", input.courseDeviceLimit ?? "");
+  if (!course.ok) return { ok: false, reason: course.reason };
+
   const policy = (input.cancelPolicy ?? "").trim();
 
   return {
@@ -211,6 +223,8 @@ export function validateOffer(input: OfferInput): { ok: true; value: OfferValue 
       liveOpensMin: live.value.opensMin,
       cancelCutoffHours,
       cancelPolicy: policy ? policy.slice(0, MAX_CANCEL_POLICY) : null,
+      courseAccessDays: course.terms.accessDays,
+      courseDeviceLimit: course.terms.deviceLimit,
     },
   };
 }

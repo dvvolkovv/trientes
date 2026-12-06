@@ -2456,7 +2456,8 @@
         "dossier": "Diplomas y permisos que abres a los empleadores",
         "classes": "Clases que reservaste y sus entradas",
         "passes": "Pases que activaste",
-        "minis": "Vende algo tuyo cerca"
+        "minis": "Vende algo tuyo cerca",
+        "courses": "Cursos en video que compraste"
       }
     },
     "appearance": {
@@ -4105,6 +4106,12 @@
         "subject": "Retiro levantado: {name}",
         "body": "El fabricante ha levantado el retiro de {name}. Puedes venderlo de nuevo."
       }
+    },
+    "courses": {
+      "newLesson": {
+        "subject": "Nueva lección en «{course}»",
+        "body": "Ha aparecido una nueva lección en el curso «{course}»: {lesson}."
+      }
     }
   },
   "captcha": {
@@ -5324,7 +5331,8 @@
       "platform_name_required": "Indica la plataforma que usas.",
       "live_url_invalid": "El enlace de la transmisión debe empezar por https://.",
       "opens_invalid": "Minutos antes del inicio: un número entero de 0 a 1440.",
-      "cancel_cutoff_invalid": "Cancelación gratuita: horas enteras de 1 a 168"
+      "cancel_cutoff_invalid": "Cancelación gratuita: horas enteras de 1 a 168",
+      "course_not_yours": "Solo el propietario del curso puede venderlo: las lecciones son sus archivos."
     },
     "unitsForKind": "Compatible con este tipo",
     "unitsAll": "Todas las unidades",
@@ -5352,6 +5360,12 @@
       "cutoff": "Cancelación gratuita, horas antes del inicio",
       "policy": "Tus reglas de cancelación en tus propias palabras",
       "note": "La reserva siempre puede cancelarse antes de que empiece la clase — un asiento muerto es peor que uno liberado. Una cancelación tardía queda señalada para ti, y tus reglas aplican fuera de la plataforma: la plataforma no retiene dinero ni cobra comisión."
+    },
+    "course": {
+      "heading": "Acceso al curso en video",
+      "accessDays": "Acceso, días",
+      "deviceLimit": "Dispositivos",
+      "note": "Vacío significa sin límite: acceso sin fecha de finalización y cualquier cantidad de dispositivos. El comprador conserva las condiciones que estaban vigentes cuando se abrió el acceso."
     }
   },
   "warehouses": {
@@ -5713,7 +5727,12 @@
       "PRODUCT_RECALL_CHECKED": "Confirmado que no se poseen lotes retirados",
       "PRODUCT_VARIANT_ADDED": "Variante añadida",
       "PRODUCT_VARIANT_UPDATED": "Variante actualizada",
-      "CLASS_SLOTS_CANCELLED": "Clases canceladas por un período"
+      "CLASS_SLOTS_CANCELLED": "Clases canceladas por un período",
+      "COURSE_LESSON_ADDED": "Lección del curso agregada",
+      "COURSE_LESSON_UPDATED": "Lección del curso editada",
+      "COURSE_LESSON_DELETED": "Lección del curso eliminada",
+      "COURSE_ACCESS_GRANTED": "Acceso al curso concedido",
+      "COURSE_ACCESS_REVOKED": "Acceso al curso revocado"
     }
   },
   "cabinetTasks": {
@@ -8664,6 +8683,139 @@
       "url_invalid": "Enlace no entendido.",
       "visits_invalid": "Visitas del pase no entendidas.",
       "valid_days_invalid": "Validez del pase no entendida."
+    }
+  },
+  "course": {
+    "title": "Lecciones del curso",
+    "summary": "Lecciones: {lessons} · {minutes} min en total",
+    "partialDuration": "no se indica la duración de todas las lecciones",
+    "minutes": "{n} min",
+    "noDuration": "no se indica la duración",
+    "free": "lección gratuita",
+    "watch": "Ver",
+    "watchFree": "Ver la lección gratuita",
+    "locked": "Disponible tras la compra a un vendedor más abajo.",
+    "soon": "El video aún no se ha subido.",
+    "loading": "Cargando…",
+    "linkTtl": "El enlace de reproducción funciona durante unas seis horas, luego vuelve a cargar la página.",
+    "noAccess": "Aún no tienes acceso a este curso. La lección gratuita está abierta para todos.",
+    "accessUntil": "Tienes acceso hasta {date} — concedido por {company}.",
+    "accessForever": "Tienes acceso sin límite de tiempo — concedido por {company}.",
+    "accessExpired": "Tu acceso a este curso ha finalizado.",
+    "accessRevoked": "El vendedor cerró tu acceso. Motivo: {reason}",
+    "deviceNote": "Dispositivos usados: {used} de {limit}. Puedes desvincular un dispositivo en tu panel.",
+    "receiptClaim": "Este recibo incluye cursos en vídeo ({n}). Guarda el recibo en tu cuenta y los cursos se abrirán en tu panel.",
+    "receiptMine": "Los cursos en vídeo de este recibo ({n}) están abiertos en tu panel.",
+    "watchError": {
+      "no_video": "El vídeo aún no se ha subido.",
+      "need_access": "Inicia sesión con la cuenta que posee este curso.",
+      "access_expired": "Tu acceso a este curso ha finalizado.",
+      "access_revoked": "El vendedor cerró tu acceso.",
+      "device_limit": "Has alcanzado el límite de dispositivos. Desvincula un dispositivo en tu panel para mirar aquí.",
+      "not_configured": "La reproducción de vídeo aún no está configurada en este servidor.",
+      "not_found": "Lección no encontrada.",
+      "bad_request": "Lección no encontrada.",
+      "watch_failed": "No se pudo obtener el vídeo. Inténtalo de nuevo."
+    }
+  },
+  "myCourses": {
+    "title": "Mis cursos",
+    "subtitle": "Cursos en vídeo que compraste. El acceso se abre cuando guardas el recibo en tu cuenta, o cuando el vendedor lo concede.",
+    "empty": "Aún no hay cursos.",
+    "lessons": "Lecciones: {n} · {minutes} min",
+    "openPassport": "Abrir la página del curso",
+    "state": {
+      "live": "Acceso abierto",
+      "expired": "Acceso finalizado",
+      "revoked": "Acceso cerrado por el vendedor"
+    },
+    "devices": {
+      "title": "Tus dispositivos",
+      "limit": "Dispositivos usados: {used} de {limit}",
+      "noLimit": "El vendedor no estableció límite de dispositivos.",
+      "soft": "Contamos los navegadores en los que abriste el curso. Borrar los datos del navegador o usar otro navegador cuenta como un dispositivo nuevo.",
+      "empty": "Aún no hay dispositivos registrados.",
+      "unknown": "Dispositivo desconocido",
+      "lastSeen": "Última apertura {date}",
+      "unlink": "Desvincular este dispositivo",
+      "unlinking": "Desvinculando…"
+    }
+  },
+  "cabinetCourses": {
+    "studio": {
+      "heading": "Lecciones del curso",
+      "intro": "Las lecciones forman parte del pasaporte: el comprador las ve en la página del curso y las ve en el panel.",
+      "protection": "Honestos sobre la solidez: el enlace de reproducción está firmado y dura unas seis horas. No hay protección contra copias — un enlace que sale de manos del comprador funciona hasta que caduque.",
+      "notConfigured": "La reproducción de vídeo no está configurada en este servidor: pide al administrador COURSE_LINK_SECRET.",
+      "terms": "Las condiciones de acceso provienen de tu oferta: días {days} (0 — sin límite de tiempo), dispositivos {limit} (0 — sin límite).",
+      "minutes": "{n} min",
+      "noDuration": "duración no indicada",
+      "free": "lección gratuita",
+      "noVideo": "sin video",
+      "up": "Subir",
+      "down": "Bajar",
+      "addVideo": "Subir video",
+      "replaceVideo": "Reemplazar video",
+      "uploading": "Subiendo…",
+      "uploaded": "Video subido",
+      "edit": "Editar lección",
+      "remove": "Eliminar lección",
+      "deleted": "Lección eliminada",
+      "addTitle": "Nueva lección",
+      "editTitle": "Editar lección",
+      "titleField": "Título de la lección",
+      "noteField": "Qué incluye (opcional)",
+      "minutesField": "Duración, minutos (la indicas tú)",
+      "freeField": "Lección de vista previa gratuita — cualquiera puede verla",
+      "add": "Agregar lección",
+      "saveEdit": "Guardar lección",
+      "cancelEdit": "Cancelar edición",
+      "saving": "Guardando…",
+      "saved": "Guardado",
+      "tooMany": "Has alcanzado el límite de lecciones en un curso.",
+      "accessTitle": "Quién tiene acceso",
+      "accessIntro": "Los compradores obtienen acceso cuando guardan el recibo en su cuenta. También puedes otorgarlo por nombre de usuario o correo electrónico — para un regalo o una venta en papel.",
+      "whoField": "Nombre de usuario o correo electrónico",
+      "grant": "Conceder acceso",
+      "granted": "Acceso concedido",
+      "noGrants": "Aún no se ha concedido acceso.",
+      "saleNo": "recibo #{n}",
+      "devicesUsed": "dispositivos {n} de {limit} (0 — sin límite)",
+      "reasonField": "Por qué cierras el acceso",
+      "revoke": "Cerrar acceso",
+      "confirmRevoke": "Confirmar cierre",
+      "revoked": "Acceso cerrado",
+      "state": {
+        "live": "abierto",
+        "expired": "finalizado",
+        "revoked": "cerrado"
+      },
+      "source": {
+        "SALE": "de un recibo",
+        "MANUAL": "concedido manualmente"
+      },
+      "error": {
+        "title_required": "Indica un título para la lección.",
+        "title_long": "El título es demasiado largo.",
+        "note_long": "La descripción es demasiado larga.",
+        "duration_invalid": "La duración debe ser un número entero de minutos.",
+        "too_many_lessons": "Este curso ya tiene el número máximo de lecciones.",
+        "not_found": "No encontrado.",
+        "edge": "Esta lección ya está en el extremo de la lista.",
+        "forbidden": "No puedes editar este curso.",
+        "not_a_course": "Las lecciones pertenecen a un curso digital.",
+        "identifier_required": "Escribe un nombre de usuario o correo electrónico.",
+        "person_not_found": "No hay ninguna cuenta con ese nombre de usuario o correo electrónico.",
+        "already_granted": "Esta persona ya tiene acceso.",
+        "reason_required": "Indica brevemente por qué estás cerrando el acceso.",
+        "too_large": "El archivo es más grande de lo que aceptamos.",
+        "bad_type": "Solo se acepta video MP4.",
+        "daily_limit": "Límite diario de subida alcanzado — inténtalo de nuevo mañana.",
+        "upload_failed": "La subida falló. Inténtalo de nuevo.",
+        "write_failed": "No se pudo guardar el archivo.",
+        "unauth": "Vuelve a iniciar sesión.",
+        "failed": "No se pudo guardar."
+      }
     }
   }
 }

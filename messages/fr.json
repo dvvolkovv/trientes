@@ -2456,7 +2456,8 @@
         "dossier": "Diplômes et autorisations que vous rendez visibles aux employeurs",
         "classes": "Les cours que vous avez réservés et leurs billets",
         "passes": "Passes que vous avez activés",
-        "minis": "Vendez quelque chose près de chez vous"
+        "minis": "Vendez quelque chose près de chez vous",
+        "courses": "Cours vidéo que vous avez achetés"
       }
     },
     "appearance": {
@@ -4105,6 +4106,12 @@
         "subject": "Rappel levé : {name}",
         "body": "Le fabricant a levé le rappel concernant {name}. Vous pouvez le vendre de nouveau."
       }
+    },
+    "courses": {
+      "newLesson": {
+        "subject": "Nouvelle leçon dans «{course}»",
+        "body": "Une nouvelle leçon est apparue dans le cours «{course}» : {lesson}."
+      }
     }
   },
   "captcha": {
@@ -5324,7 +5331,8 @@
       "platform_name_required": "Indiquez le nom de la plateforme que vous utilisez.",
       "live_url_invalid": "Le lien du flux doit commencer par https://.",
       "opens_invalid": "Minutes avant le début : un nombre entier de 0 à 1440.",
-      "cancel_cutoff_invalid": "Annulation gratuite : heures entières de 1 à 168"
+      "cancel_cutoff_invalid": "Annulation gratuite : heures entières de 1 à 168",
+      "course_not_yours": "Seul le propriétaire du cours peut le vendre : les leçons sont ses fichiers"
     },
     "unitsForKind": "Convient à ce type",
     "unitsAll": "Toutes les unités",
@@ -5352,6 +5360,12 @@
       "cutoff": "Annulation gratuite, heures avant le début",
       "policy": "Vos règles d’annulation avec vos propres mots",
       "note": "La réservation peut toujours être annulée avant le début du cours — une place morte est pire qu’une place libérée. Une annulation plus tardive est signalée pour vous, et vos règles s’appliquent en dehors de la plateforme : la plateforme ne détient pas d’argent et ne facture aucun frais"
+    },
+    "course": {
+      "heading": "Accès au cours vidéo",
+      "accessDays": "Accès, jours",
+      "deviceLimit": "Appareils",
+      "note": "Vide signifie sans limite : accès sans date de fin et avec n'importe quel nombre d'appareils. L'acheteur conserve les conditions en vigueur lors de l'ouverture de l'accès"
     }
   },
   "warehouses": {
@@ -5713,7 +5727,12 @@
       "PRODUCT_RECALL_CHECKED": "Confirmé qu'aucun des lots rappelés n'est détenu",
       "PRODUCT_VARIANT_ADDED": "Variante ajoutée",
       "PRODUCT_VARIANT_UPDATED": "Variante mise à jour",
-      "CLASS_SLOTS_CANCELLED": "Cours annulés pour une période"
+      "CLASS_SLOTS_CANCELLED": "Cours annulés pour une période",
+      "COURSE_LESSON_ADDED": "Leçon de cours ajoutée",
+      "COURSE_LESSON_UPDATED": "Leçon de cours modifiée",
+      "COURSE_LESSON_DELETED": "Leçon de cours supprimée",
+      "COURSE_ACCESS_GRANTED": "Accès au cours accordé",
+      "COURSE_ACCESS_REVOKED": "Accès au cours révoqué"
     }
   },
   "cabinetTasks": {
@@ -8664,6 +8683,139 @@
       "url_invalid": "Lien non reconnu.",
       "visits_invalid": "Visites du pass non reconnues.",
       "valid_days_invalid": "Validité du pass non reconnue."
+    }
+  },
+  "course": {
+    "title": "Leçons du cours",
+    "summary": "Leçons : {lessons} · {minutes} min au total",
+    "partialDuration": "durée non indiquée pour chaque leçon",
+    "minutes": "{n} min",
+    "noDuration": "durée non indiquée",
+    "free": "leçon gratuite",
+    "watch": "Regarder",
+    "watchFree": "Regarder la leçon gratuite",
+    "locked": "Disponible après achat auprès d’un vendeur ci‑dessous.",
+    "soon": "Vidéo non encore mise en ligne.",
+    "loading": "Chargement…",
+    "linkTtl": "Le lien de lecture fonctionne environ six heures, puis rechargez la page.",
+    "noAccess": "Vous n’avez pas encore accès à ce cours. La leçon gratuite est ouverte à tous.",
+    "accessUntil": "Vous avez accès jusqu’au {date} — accès ouvert par {company}.",
+    "accessForever": "Vous avez un accès sans limite de temps — accès ouvert par {company}.",
+    "accessExpired": "Votre accès à ce cours a pris fin.",
+    "accessRevoked": "Le vendeur a fermé votre accès. Raison : {reason}",
+    "deviceNote": "Appareils utilisés : {used} sur {limit}. Vous pouvez dissocier un appareil dans votre espace.",
+    "receiptClaim": "Ce reçu inclut des cours vidéo ({n}). Enregistrez le reçu sur votre compte et les cours s’ouvriront dans votre espace.",
+    "receiptMine": "Les cours vidéo de ce reçu ({n}) sont ouverts dans votre espace.",
+    "watchError": {
+      "no_video": "Vidéo non encore mise en ligne.",
+      "need_access": "Connectez‑vous avec le compte qui possède ce cours.",
+      "access_expired": "Votre accès à ce cours a pris fin.",
+      "access_revoked": "Le vendeur a fermé votre accès.",
+      "device_limit": "Vous avez atteint la limite d’appareils. Dissociez un appareil dans votre espace pour regarder ici.",
+      "not_configured": "La lecture vidéo n’est pas encore configurée sur ce serveur.",
+      "not_found": "Leçon introuvable.",
+      "bad_request": "Leçon introuvable.",
+      "watch_failed": "Impossible d’obtenir la vidéo. Réessayez."
+    }
+  },
+  "myCourses": {
+    "title": "Mes cours",
+    "subtitle": "Cours vidéo que vous avez achetés. L’accès s’ouvre lorsque vous enregistrez le reçu sur votre compte, ou lorsque le vendeur vous l’accorde.",
+    "empty": "Aucun cours pour le moment.",
+    "lessons": "Leçons : {n} · {minutes} min",
+    "openPassport": "Ouvrir la page du cours",
+    "state": {
+      "live": "Accès ouvert",
+      "expired": "Accès terminé",
+      "revoked": "Accès fermé par le vendeur"
+    },
+    "devices": {
+      "title": "Vos appareils",
+      "limit": "Appareils utilisés: {used} sur {limit}",
+      "noLimit": "Le vendeur n’a défini aucune limite d’appareils.",
+      "soft": "Nous comptons les navigateurs dans lesquels vous avez ouvert le cours. Effacer les données du navigateur ou utiliser un autre navigateur compte comme un nouvel appareil.",
+      "empty": "Aucun appareil enregistré pour le moment.",
+      "unknown": "Appareil inconnu",
+      "lastSeen": "Dernière ouverture {date}",
+      "unlink": "Dissocier cet appareil",
+      "unlinking": "Dissociation…"
+    }
+  },
+  "cabinetCourses": {
+    "studio": {
+      "heading": "Leçons du cours",
+      "intro": "Les leçons font partie du passeport: l’acheteur les voit sur la page du cours et les regarde dans l’espace.",
+      "protection": "Transparents sur la robustesse: le lien de lecture est signé et dure environ six heures. Il n’y a pas de protection contre la copie — un lien qui quitte les mains de l’acheteur fonctionne jusqu’à son expiration.",
+      "notConfigured": "La lecture vidéo n’est pas configurée sur ce serveur: demandez à l’administrateur COURSE_LINK_SECRET.",
+      "terms": "Les conditions d’accès proviennent de votre offre: jours {days} (0 — pas de limite de temps), appareils {limit} (0 — pas de limite).",
+      "minutes": "{n} min",
+      "noDuration": "durée non indiquée",
+      "free": "leçon gratuite",
+      "noVideo": "aucune vidéo",
+      "up": "Déplacer vers le haut",
+      "down": "Déplacer vers le bas",
+      "addVideo": "Téléverser une vidéo",
+      "replaceVideo": "Remplacer la vidéo",
+      "uploading": "Téléversement…",
+      "uploaded": "Vidéo téléversée",
+      "edit": "Modifier la leçon",
+      "remove": "Supprimer la leçon",
+      "deleted": "Leçon supprimée",
+      "addTitle": "Nouvelle leçon",
+      "editTitle": "Modifier la leçon",
+      "titleField": "Titre de la leçon",
+      "noteField": "Ce qu’elle couvre (facultatif)",
+      "minutesField": "Durée, en minutes (à renseigner)",
+      "freeField": "Leçon d’aperçu gratuite — tout le monde peut la regarder",
+      "add": "Ajouter une leçon",
+      "saveEdit": "Enregistrer la leçon",
+      "cancelEdit": "Annuler la modification",
+      "saving": "Enregistrement…",
+      "saved": "Enregistré",
+      "tooMany": "Vous avez atteint la limite de leçons dans un cours.",
+      "accessTitle": "Qui a accès",
+      "accessIntro": "Les acheteurs obtiennent l'accès lorsqu'ils enregistrent le reçu sur leur compte. Vous pouvez aussi l'accorder par nom d'utilisateur ou par e-mail — pour un cadeau ou une vente sur papier.",
+      "whoField": "Nom d'utilisateur ou e-mail",
+      "grant": "Accorder l'accès",
+      "granted": "Accès accordé",
+      "noGrants": "Aucun accès accordé pour l'instant.",
+      "saleNo": "reçu n°{n}",
+      "devicesUsed": "appareils {n} sur {limit} (0 — pas de limite)",
+      "reasonField": "Pourquoi vous fermez l'accès",
+      "revoke": "Fermer l'accès",
+      "confirmRevoke": "Confirmer la fermeture",
+      "revoked": "Accès fermé",
+      "state": {
+        "live": "ouvert",
+        "expired": "terminé",
+        "revoked": "fermé"
+      },
+      "source": {
+        "SALE": "depuis un reçu",
+        "MANUAL": "accordé manuellement"
+      },
+      "error": {
+        "title_required": "Donnez un titre à la leçon.",
+        "title_long": "Le titre est trop long.",
+        "note_long": "La description est trop longue.",
+        "duration_invalid": "La durée doit être un nombre entier de minutes.",
+        "too_many_lessons": "Ce cours a déjà le nombre maximum de leçons.",
+        "not_found": "Introuvable.",
+        "edge": "Cette leçon est déjà en bout de liste.",
+        "forbidden": "Vous ne pouvez pas modifier ce cours.",
+        "not_a_course": "Les leçons appartiennent à un cours numérique.",
+        "identifier_required": "Saisissez un nom d'utilisateur ou un e-mail.",
+        "person_not_found": "Aucun compte avec ce nom d'utilisateur ou cet e-mail.",
+        "already_granted": "Cette personne a déjà accès.",
+        "reason_required": "Indiquez brièvement pourquoi vous fermez l'accès.",
+        "too_large": "Le fichier est plus volumineux que ce que nous acceptons.",
+        "bad_type": "Seule la vidéo MP4 est acceptée.",
+        "daily_limit": "Limite quotidienne de téléversement atteinte — réessayez demain.",
+        "upload_failed": "Échec du téléversement. Réessayez.",
+        "write_failed": "Impossible d'enregistrer le fichier.",
+        "unauth": "Connectez-vous à nouveau.",
+        "failed": "Impossible d'enregistrer."
+      }
     }
   }
 }

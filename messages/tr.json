@@ -2456,7 +2456,8 @@
         "dossier": "İşverenlere açtığınız diplomalar ve izinler",
         "classes": "Rezerve ettiğiniz dersler ve bunlara ait biletler",
         "passes": "Etkinleştirdiğiniz geçişler",
-        "minis": "Yakınında kendine ait bir şey sat"
+        "minis": "Yakınında kendine ait bir şey sat",
+        "courses": "Satın aldığınız video kursları"
       }
     },
     "appearance": {
@@ -4105,6 +4106,12 @@
         "subject": "Geri çağırma kaldırıldı: {name}",
         "body": "Üretici {name} üzerindeki geri çağırmayı kaldırdı. Yeniden satabilirsiniz."
       }
+    },
+    "courses": {
+      "newLesson": {
+        "subject": "«{course}» kursunda yeni ders",
+        "body": "«{course}» kursunda yeni bir ders yayınlandı: {lesson}."
+      }
     }
   },
   "captcha": {
@@ -5324,7 +5331,8 @@
       "platform_name_required": "Kullandığınız platformun adını belirtin.",
       "live_url_invalid": "Yayın bağlantısı https:// ile başlamalıdır.",
       "opens_invalid": "Başlangıçtan önceki dakika: 0 ile 1440 arasında tam sayı.",
-      "cancel_cutoff_invalid": "Ücretsiz iptal: 1 ile 168 arasında tam saatler"
+      "cancel_cutoff_invalid": "Ücretsiz iptal: 1 ile 168 arasında tam saatler",
+      "course_not_yours": "Bunu yalnızca kurs sahibi satabilir: dersler onun dosyalarıdır."
     },
     "unitsForKind": "Bu türe uygun",
     "unitsAll": "Tüm birimler",
@@ -5352,6 +5360,12 @@
       "cutoff": "Ücretsiz iptal, başlangıçtan önceki saatler",
       "policy": "İptal kurallarınız kendi sözlerinizle",
       "note": "Ders başlamadan önce rezervasyon her zaman iptal edilebilir — ölü bir yer, boş olandan daha kötüdür. Daha geç bir iptal sizin için işaretlenir ve kurallarınız platform dışında geçerlidir: platform para tutmaz ve ücret almaz"
+    },
+    "course": {
+      "heading": "Video kurs erişimi",
+      "accessDays": "Erişim, gün",
+      "deviceLimit": "Cihazlar",
+      "note": "Boş, sınır olmadığı anlamına gelir: bitiş tarihi olmadan ve sınırsız sayıda cihazda erişim. Alıcıya, erişim açıldığında yürürlükte olan koşullar uygulanır."
     }
   },
   "warehouses": {
@@ -5713,7 +5727,12 @@
       "PRODUCT_RECALL_CHECKED": "Geri çağrılan partilerden hiçbirinin elde tutulmadığı doğrulandı",
       "PRODUCT_VARIANT_ADDED": "Varyant eklendi",
       "PRODUCT_VARIANT_UPDATED": "Varyant güncellendi",
-      "CLASS_SLOTS_CANCELLED": "Bir dönem için dersler iptal edildi"
+      "CLASS_SLOTS_CANCELLED": "Bir dönem için dersler iptal edildi",
+      "COURSE_LESSON_ADDED": "Kurs dersi eklendi",
+      "COURSE_LESSON_UPDATED": "Kurs dersi düzenlendi",
+      "COURSE_LESSON_DELETED": "Kurs dersi kaldırıldı",
+      "COURSE_ACCESS_GRANTED": "Kurs erişimi verildi",
+      "COURSE_ACCESS_REVOKED": "Kurs erişimi geri alındı"
     }
   },
   "cabinetTasks": {
@@ -8664,6 +8683,139 @@
       "url_invalid": "Bağlantı anlaşılamadı.",
       "visits_invalid": "Geçiş ziyaretleri anlaşılamadı.",
       "valid_days_invalid": "Geçiş geçerliliği anlaşılamadı."
+    }
+  },
+  "course": {
+    "title": "Kurs dersleri",
+    "summary": "Dersler: {lessons} · toplam {minutes} dk",
+    "partialDuration": "her ders için süre verilmemiş",
+    "minutes": "{n} dk",
+    "noDuration": "süre verilmemiş",
+    "free": "ücretsiz ders",
+    "watch": "İzle",
+    "watchFree": "Ücretsiz dersi izle",
+    "locked": "Aşağıdaki bir satıcıdan satın aldıktan sonra kullanılabilir.",
+    "soon": "Video henüz yüklenmedi.",
+    "loading": "Yükleniyor…",
+    "linkTtl": "Oynatma bağlantısı yaklaşık altı saat çalışır, sonra sayfayı yenileyin.",
+    "noAccess": "Bu kursa henüz erişiminiz yok. Ücretsiz ders herkese açıktır.",
+    "accessUntil": "Erişiminiz {date} tarihine kadar — {company} tarafından açıldı.",
+    "accessForever": "Süresiz erişiminiz var — {company} tarafından açıldı.",
+    "accessExpired": "Bu kurstaki erişiminiz sona erdi.",
+    "accessRevoked": "Satıcı erişiminizi kapattı. Gerekçe: {reason}",
+    "deviceNote": "Kullanılan cihazlar: {used} / {limit}. Bir cihazın bağlantısını panelinizde kaldırabilirsiniz.",
+    "receiptClaim": "Bu makbuz video kursları içerir ({n}). Makbuzu hesabınıza kaydedin ve kurslar panelinizde açılır.",
+    "receiptMine": "Bu makbuzdaki video kursları ({n}) panelinizde açıktır.",
+    "watchError": {
+      "no_video": "Video henüz yüklenmedi.",
+      "need_access": "Bu kursa sahip olan hesapla oturum açın.",
+      "access_expired": "Bu kurstaki erişiminiz sona erdi.",
+      "access_revoked": "Satıcı erişiminizi kapattı.",
+      "device_limit": "Cihaz sınırına ulaştınız. Buradan izlemek için bir cihazın bağlantısını panelinizde kaldırın.",
+      "not_configured": "Bu sunucuda video oynatma henüz ayarlanmadı.",
+      "not_found": "Ders bulunamadı.",
+      "bad_request": "Ders bulunamadı.",
+      "watch_failed": "Video alınamadı. Tekrar deneyin."
+    }
+  },
+  "myCourses": {
+    "title": "Kurslarım",
+    "subtitle": "Satın aldığınız video kursları. Erişim, makbuzu hesabınıza kaydettiğinizde veya satıcı verdiğinde açılır.",
+    "empty": "Henüz kurs yok.",
+    "lessons": "Dersler: {n} · {minutes} dk",
+    "openPassport": "Kurs sayfasını aç",
+    "state": {
+      "live": "Erişim açık",
+      "expired": "Erişim sona erdi",
+      "revoked": "Erişim satıcı tarafından kapatıldı"
+    },
+    "devices": {
+      "title": "Cihazlarınız",
+      "limit": "Kullanılan cihazlar: {used} / {limit}",
+      "noLimit": "Satıcı cihaz sınırı koymadı.",
+      "soft": "Kursu açtığınız tarayıcıları sayıyoruz. Tarayıcı verilerini temizlemek veya başka bir tarayıcı kullanmak yeni bir cihaz sayılır.",
+      "empty": "Henüz kayıtlı cihaz yok.",
+      "unknown": "Bilinmeyen cihaz",
+      "lastSeen": "Son açılış {date}",
+      "unlink": "Bu cihazın bağlantısını kes",
+      "unlinking": "Bağlantı kesiliyor…"
+    }
+  },
+  "cabinetCourses": {
+    "studio": {
+      "heading": "Kurs dersleri",
+      "intro": "Dersler pasaportun bir parçasıdır: alıcı onları kurs sayfasında görür ve panelde izler.",
+      "protection": "Güç konusunda dürüstüz: oynatma bağlantısı imzalanır ve yaklaşık altı saat sürer. Kopya koruması yok — alıcının elinden çıkan bir bağlantı, süresi dolana kadar çalışır.",
+      "notConfigured": "Bu sunucuda video oynatma ayarlanmadı: yöneticiden COURSE_LINK_SECRET isteyin.",
+      "terms": "Erişim koşulları teklifinizden gelir: gün {days} (0 — zaman sınırı yok), cihaz {limit} (0 — sınır yok).",
+      "minutes": "{n} dk",
+      "noDuration": "süre belirtilmemiş",
+      "free": "ücretsiz ders",
+      "noVideo": "video yok",
+      "up": "Yukarı taşı",
+      "down": "Aşağı taşı",
+      "addVideo": "Video yükle",
+      "replaceVideo": "Videoyu değiştir",
+      "uploading": "Yükleniyor…",
+      "uploaded": "Video yüklendi",
+      "edit": "Dersi düzenle",
+      "remove": "Dersi kaldır",
+      "deleted": "Ders kaldırıldı",
+      "addTitle": "Yeni ders",
+      "editTitle": "Dersi düzenle",
+      "titleField": "Ders başlığı",
+      "noteField": "Ne içerdiği (isteğe bağlı)",
+      "minutesField": "Süre, dakika (siz belirlersiniz)",
+      "freeField": "Ücretsiz önizleme dersi — herkes izleyebilir",
+      "add": "Ders ekle",
+      "saveEdit": "Dersi kaydet",
+      "cancelEdit": "Düzenlemeyi iptal et",
+      "saving": "Kaydediliyor…",
+      "saved": "Kaydedildi",
+      "tooMany": "Bir kurstaki ders sınırına ulaştınız.",
+      "accessTitle": "Kimlerin erişimi var",
+      "accessIntro": "Alıcılar, makbuzu hesaplarına kaydettiklerinde erişim kazanır. Ayrıca kullanıcı adı veya e-posta ile verebilirsiniz — hediye ya da kâğıt üzerindeki bir satış için.",
+      "whoField": "Kullanıcı adı veya e-posta",
+      "grant": "Erişim ver",
+      "granted": "Erişim verildi",
+      "noGrants": "Henüz erişim verilmedi.",
+      "saleNo": "makbuz #{n}",
+      "devicesUsed": "cihaz {n} / {limit} (0 — limitsiz)",
+      "reasonField": "Erişimi neden kapatıyorsunuz",
+      "revoke": "Erişimi kapat",
+      "confirmRevoke": "Kapatmayı onayla",
+      "revoked": "Erişim kapatıldı",
+      "state": {
+        "live": "açık",
+        "expired": "sona erdi",
+        "revoked": "kapalı"
+      },
+      "source": {
+        "SALE": "makbuzdan",
+        "MANUAL": "elle verildi"
+      },
+      "error": {
+        "title_required": "Derse bir başlık verin.",
+        "title_long": "Başlık çok uzun.",
+        "note_long": "Açıklama çok uzun.",
+        "duration_invalid": "Süre dakika cinsinden tam sayı olmalı.",
+        "too_many_lessons": "Bu kursta zaten azami ders sayısı var.",
+        "not_found": "Bulunamadı.",
+        "edge": "Bu ders zaten listenin sınırında.",
+        "forbidden": "Bu kursu düzenleyemezsiniz.",
+        "not_a_course": "Dersler bir dijital kursa aittir.",
+        "identifier_required": "Bir kullanıcı adı veya e-posta yazın.",
+        "person_not_found": "Bu kullanıcı adı veya e-posta ile hesap yok.",
+        "already_granted": "Bu kişinin zaten erişimi var.",
+        "reason_required": "Kısaca erişimi neden kapattığınızı söyleyin.",
+        "too_large": "Dosya, kabul ettiğimizden daha büyük.",
+        "bad_type": "Yalnızca MP4 video kabul edilir.",
+        "daily_limit": "Günlük yükleme sınırına ulaşıldı — yarın tekrar deneyin.",
+        "upload_failed": "Yükleme başarısız. Tekrar deneyin.",
+        "write_failed": "Dosya kaydedilemedi.",
+        "unauth": "Yeniden oturum açın.",
+        "failed": "Kaydedilemedi."
+      }
     }
   }
 }

@@ -8,6 +8,7 @@ import { canWrite, editorCompany } from "@/lib/products/editor-company";
 import { logCompanyAction } from "@/lib/company-team/journal";
 import { validateOffer, type OfferInput } from "@/lib/products/offers-rules";
 import { notifyPassportEvent, stewardCompanyId } from "@/lib/products/notify";
+import { courseOfferAllowed } from "@/lib/courses/rules";
 
 type Fail = { ok: false; reason: string };
 const fail = (reason: string): Fail => ({ ok: false, reason });
@@ -53,6 +54,29 @@ export async function saveOffer(companyId: string, productId: string, input: Off
   // продавец не видит, но серверное действие вызывается прямым запросом (дыра BA).
   if (!product.publishedAt && steward !== companyId) return fail("product_not_found");
 
+  // Курс продаёт только хозяин паспорта или тот, кто его создал (слайс EC): сосед,
+  // подключившийся к курсу, продавал бы **чужое видео** и забирал деньги. Это
+  // единственное место, где подключение к паспорту мира ограничено, и ограничено оно там,
+  // где товар — сам файл.
+  const course = await prisma.product.findUnique({
+    where: { id: productId },
+    select: { kind: true, _count: { select: { lessons: true } } },
+  });
+  if (
+    course &&
+    !courseOfferAllowed(
+      {
+        kind: course.kind,
+        lessonCount: course._count.lessons,
+        ownerCompanyId: product.ownerCompanyId,
+        createdByCompanyId: product.createdByCompanyId,
+      },
+      companyId,
+    )
+  ) {
+    return fail("course_not_yours");
+  }
+
   // Сужение абонемента — только на занятие, которое это же предприятие и ведёт: ссылка
   // на чужое занятие обещала бы покупателю вход туда, куда продавец его не пустит.
   if (v.value.passAppliesToProductId) {
@@ -97,6 +121,10 @@ export async function saveOffer(companyId: string, productId: string, input: Off
     // критерий приёмки ТЗ «правила отмены задаются по каждому формату отдельно».
     cancelCutoffHours: v.value.cancelCutoffHours,
     cancelPolicy: v.value.cancelPolicy,
+    // Срок доступа и число устройств у видеокурса (слайс EC). Снимок этих чисел ложится
+    // на выданный доступ: условие продавец меняет, обещание выданному остаётся.
+    courseAccessDays: v.value.courseAccessDays,
+    courseDeviceLimit: v.value.courseDeviceLimit,
   };
 
   // Предложение, заведённое **после** объявления отзыва, получает hold сразу: иначе

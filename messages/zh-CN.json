@@ -2456,7 +2456,8 @@
         "dossier": "你向雇主公开的文凭和许可证",
         "classes": "你预订的课程及其票券",
         "passes": "你已激活的通行证",
-        "minis": "在附近卖点自己的东西"
+        "minis": "在附近卖点自己的东西",
+        "courses": "你购买的视频课程"
       }
     },
     "appearance": {
@@ -4105,6 +4106,12 @@
         "subject": "召回已解除：{name}",
         "body": "制造商已解除对{name}的召回。你可以重新销售。"
       }
+    },
+    "courses": {
+      "newLesson": {
+        "subject": "《{course}》有新课程",
+        "body": "课程《{course}》新增了一节课：{lesson}。"
+      }
     }
   },
   "captcha": {
@@ -5324,7 +5331,8 @@
       "platform_name_required": "请填写你使用的平台名称。",
       "live_url_invalid": "直播链接必须以 https:// 开头。",
       "opens_invalid": "开始前的分钟数：0 到 1440 的整数。",
-      "cancel_cutoff_invalid": "可免费取消：1 到 168 个整小时"
+      "cancel_cutoff_invalid": "可免费取消：1 到 168 个整小时",
+      "course_not_yours": "只有课程所有者可以出售：课程中的课件是其文件。"
     },
     "unitsForKind": "适用于此类型",
     "unitsAll": "所有单位",
@@ -5352,6 +5360,12 @@
       "cutoff": "免费取消，开课前的小时数",
       "policy": "用你自己的话描述取消规则",
       "note": "在课程开始前，预订始终可以取消——死位不如腾出的好。较晚的取消会为你做标记，你的规则在平台外生效：平台不代管资金，也不收取费用。"
+    },
+    "course": {
+      "heading": "视频课程访问权限",
+      "accessDays": "访问天数",
+      "deviceLimit": "设备数",
+      "note": "留空表示不限：访问无截止日期，设备数量不限。买家将保留开通访问时生效的条款。"
     }
   },
   "warehouses": {
@@ -5713,7 +5727,12 @@
       "PRODUCT_RECALL_CHECKED": "已确认未持有任何被召回的批次",
       "PRODUCT_VARIANT_ADDED": "已添加变体",
       "PRODUCT_VARIANT_UPDATED": "已更新变体",
-      "CLASS_SLOTS_CANCELLED": "一段时间内的课程已取消"
+      "CLASS_SLOTS_CANCELLED": "一段时间内的课程已取消",
+      "COURSE_LESSON_ADDED": "已添加课程课时",
+      "COURSE_LESSON_UPDATED": "已编辑课程课时",
+      "COURSE_LESSON_DELETED": "已移除课程课时",
+      "COURSE_ACCESS_GRANTED": "已授予课程访问权限",
+      "COURSE_ACCESS_REVOKED": "已撤销课程访问权限"
     }
   },
   "cabinetTasks": {
@@ -8664,6 +8683,139 @@
       "url_invalid": "链接无法识别。",
       "visits_invalid": "通行次数无法识别。",
       "valid_days_invalid": "通行有效期无法识别。"
+    }
+  },
+  "course": {
+    "title": "课程课时",
+    "summary": "课时: {lessons} · 总计 {minutes} 分钟",
+    "partialDuration": "并非每个课时都提供时长",
+    "minutes": "{n} 分钟",
+    "noDuration": "未提供时长",
+    "free": "免费课时",
+    "watch": "观看",
+    "watchFree": "观看免费课时",
+    "locked": "从下方卖家购买后可用.",
+    "soon": "视频尚未上传.",
+    "loading": "正在加载…",
+    "linkTtl": "播放链接约在六小时内有效，之后请重新加载页面.",
+    "noAccess": "你尚未获得此课程的访问权限。免费课时对所有人开放.",
+    "accessUntil": "你可访问至 {date} — 由 {company} 开通.",
+    "accessForever": "你拥有不限时访问权限 — 由 {company} 开通.",
+    "accessExpired": "你对本课程的访问已结束.",
+    "accessRevoked": "卖家已关闭你的访问。原因：{reason}",
+    "deviceNote": "已用设备：{used}/{limit}。你可以在你的账户中解绑设备.",
+    "receiptClaim": "此收据包含视频课程（{n}）。将收据保存到你的账户，课程会在你的账户中开放.",
+    "receiptMine": "此收据中的视频课程（{n}）已在你的账户中开放.",
+    "watchError": {
+      "no_video": "视频尚未上传.",
+      "need_access": "使用拥有此课程的账户登录.",
+      "access_expired": "你对本课程的访问已结束.",
+      "access_revoked": "卖家已关闭你的访问.",
+      "device_limit": "你已达到设备数量上限。请在你的账户中解绑设备后再在此观看.",
+      "not_configured": "此服务器尚未设置视频播放.",
+      "not_found": "未找到课时.",
+      "bad_request": "未找到课时.",
+      "watch_failed": "无法获取视频。请重试."
+    }
+  },
+  "myCourses": {
+    "title": "我的课程",
+    "subtitle": "你购买的视频课程。保存收据到你的账户后，或当卖家授予时，将开通访问权限.",
+    "empty": "还没有课程.",
+    "lessons": "课时: {n} · {minutes} 分钟",
+    "openPassport": "打开课程页面",
+    "state": {
+      "live": "访问已开通",
+      "expired": "访问已结束",
+      "revoked": "卖家已关闭访问"
+    },
+    "devices": {
+      "title": "你的设备",
+      "limit": "已用设备：{used}/{limit}",
+      "noLimit": "卖家未设置设备数量限制.",
+      "soft": "我们按你打开课程的浏览器来计数。清除浏览器数据或使用另一款浏览器将被视为一台新设备。",
+      "empty": "尚未记录任何设备。",
+      "unknown": "未知设备",
+      "lastSeen": "上次打开 {date}",
+      "unlink": "取消关联此设备",
+      "unlinking": "正在取消关联…"
+    }
+  },
+  "cabinetCourses": {
+    "studio": {
+      "heading": "课程课时",
+      "intro": "课时是课程说明的一部分：买家在课程页面能看到它们，并在个人中心中观看。",
+      "protection": "坦诚其强弱：播放链接已签名，约可持续六小时。没有复制保护—一旦链接离开买家之手，在过期前依然有效。",
+      "notConfigured": "此服务器未设置视频播放：请向管理员索取 COURSE_LINK_SECRET。",
+      "terms": "访问条件来自你的要约：天数 {days}（0—无时间限制），设备 {limit}（0—无限制）。",
+      "minutes": "{n} 分钟",
+      "noDuration": "未提供时长",
+      "free": "免费课时",
+      "noVideo": "无视频",
+      "up": "上移",
+      "down": "下移",
+      "addVideo": "上传视频",
+      "replaceVideo": "替换视频",
+      "uploading": "正在上传…",
+      "uploaded": "视频已上传",
+      "edit": "编辑课时",
+      "remove": "移除课时",
+      "deleted": "课时已移除",
+      "addTitle": "新建课时",
+      "editTitle": "编辑课时",
+      "titleField": "课时标题",
+      "noteField": "涵盖内容（可选）",
+      "minutesField": "时长，分钟（由你填写）",
+      "freeField": "免费试看课时—任何人都可观看",
+      "add": "添加课时",
+      "saveEdit": "保存课时",
+      "cancelEdit": "取消编辑",
+      "saving": "正在保存…",
+      "saved": "已保存",
+      "tooMany": "你已达到单个课程的课时数量上限。",
+      "accessTitle": "谁拥有访问权限",
+      "accessIntro": "买家在将收据保存到其账户后获得访问权限。你也可以按用户名或邮箱授予—用于赠送或线下成交。",
+      "whoField": "用户名或邮箱",
+      "grant": "授予访问权限",
+      "granted": "已授予访问权限",
+      "noGrants": "尚未授予访问权限。",
+      "saleNo": "收据 #{n}",
+      "devicesUsed": "设备 {n}/{limit}（0 — 无限制）",
+      "reasonField": "你为何要关闭访问权限",
+      "revoke": "关闭访问",
+      "confirmRevoke": "确认关闭",
+      "revoked": "访问已关闭",
+      "state": {
+        "live": "开放",
+        "expired": "已结束",
+        "revoked": "已关闭"
+      },
+      "source": {
+        "SALE": "来自收据",
+        "MANUAL": "手动授予"
+      },
+      "error": {
+        "title_required": "请为课程设置标题。",
+        "title_long": "标题过长。",
+        "note_long": "描述过长。",
+        "duration_invalid": "时长必须是整分钟。",
+        "too_many_lessons": "本课程的课时数已达上限。",
+        "not_found": "未找到。",
+        "edge": "该课已在列表尽头。",
+        "forbidden": "你不能编辑此课程。",
+        "not_a_course": "课时属于数字课程的一部分。",
+        "identifier_required": "请输入用户名或邮箱。",
+        "person_not_found": "没有使用该用户名或邮箱的账户。",
+        "already_granted": "此人已拥有访问权限。",
+        "reason_required": "请简要说明你为何要关闭访问权限。",
+        "too_large": "文件大小超出接受范围。",
+        "bad_type": "仅接受 MP4 视频。",
+        "daily_limit": "已达每日上传上限 — 请明天再试。",
+        "upload_failed": "上传失败。请重试。",
+        "write_failed": "无法保存该文件。",
+        "unauth": "请重新登录。",
+        "failed": "无法保存。"
+      }
     }
   }
 }
