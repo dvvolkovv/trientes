@@ -4,18 +4,42 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { SUPPORTED_LOCALES } from "@/lib/locales";
 import { PRODUCT_CATEGORIES } from "@/lib/products/categories";
 import { PRODUCT_KINDS, kindSpec } from "@/lib/products/kinds";
-import { readCatalog } from "@/lib/products/read";
+import { readCatalog, readCatalogFacets } from "@/lib/products/read";
 import { ProductBarcodeSearch } from "@/components/product/barcode-search";
 import { ProductCardView } from "@/components/product/card-view";
 import { readReviewSummaries } from "@/lib/reviews/read";
 import { readRubricTree } from "@/lib/rubrics/read";
-import { findRubricById, pathOf, resolveRubricFilter, rubricName } from "@/lib/rubrics/tree";
+import {
+  findRubricById,
+  findRubricBySlug,
+  pathOf,
+  resolveRubricFilter,
+  rubricFields,
+  rubricName,
+} from "@/lib/rubrics/tree";
+import { FORMAT_ORDER } from "@/lib/products/formats";
+import {
+  ATTR_PARAM_PREFIX,
+  catalogTemplateFields,
+  hasAnyFilter,
+  parseCatalogFilters,
+  priceNeedsCurrency,
+} from "@/lib/products/filters";
 
 export const dynamic = "force-dynamic";
 
 const SITE = "https://trientes.org";
 
-type SearchParams = { q?: string; category?: string; kind?: string; rubric?: string; page?: string };
+/**
+ * Параметры открытые: слайс EB добавил `format`, `lang`, `priceMax`, `cur`, `cashback` и
+ * поля шаблона приставкой `attr.` — перечислять каждое поле в типе означало бы править
+ * его при каждом новом поле справочника.
+ */
+type SearchParams = Record<string, string | string[] | undefined>;
+
+function one(raw: string | string[] | undefined): string {
+  return (Array.isArray(raw) ? (raw[0] ?? "") : (raw ?? "")).trim();
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -43,33 +67,72 @@ export default async function ProductCatalog({
   setRequestLocale(locale);
   const t = await getTranslations("products");
 
-  const q = (sp.q ?? "").trim();
-  const category = (sp.category ?? "").trim();
-  const kind = (sp.kind ?? "").trim();
-  const rubricSlug = (sp.rubric ?? "").trim();
+  const q = one(sp.q);
+  const category = one(sp.category);
+  const kind = one(sp.kind);
+  const rubricSlug = one(sp.rubric);
   // Дерево читается всегда: по нему же собираются подписи путей в карточках.
   const rubricTree = await readRubricTree();
   const rubricFilter = rubricSlug ? resolveRubricFilter(rubricTree, rubricSlug) : null;
+
+  // Фильтры шаблона (ТЗ: «плюс фильтры шаблона — уровень, язык, цена, кэшбэк») берутся
+  // из того самого шаблона, которым спрашивают продавца. Направление даёт свои поля;
+  // раздел — нет: у двух его направлений шаблоны разные, и общий фильтр был бы ложью.
+  const picked = rubricSlug ? findRubricBySlug(rubricTree, rubricSlug) : null;
+  const direction =
+    picked?.level === "DIRECTION" ? picked : picked?.level === "STYLE" ? findRubricById(rubricTree, picked.parentId) : null;
+  const formatRaw = one(sp.format);
+  const templateFields = catalogTemplateFields({
+    kind,
+    format: FORMAT_ORDER.find((f) => f === formatRaw) ?? null,
+    category: category || direction?.categoryKey || null,
+    rubricFields: direction ? rubricFields(direction) : [],
+  });
+  const filters = parseCatalogFilters(sp, templateFields);
+  const needCurrency = priceNeedsCurrency(sp);
+  const facets = await readCatalogFacets();
+
   const { rows, total, page, pages } = await readCatalog({
     q,
     category,
     kind,
     rubric: rubricFilter,
-    page: Number(sp.page ?? "1"),
+    filters,
+    page: Number(one(sp.page) || "1"),
   });
   // Средние оценки — одним запросом на страницу, а не на карточку: запрос на строку это
   // ровно тот дефект производительности, который живой прогон нашёл в AD.
   const ratings = await readReviewSummaries(rows.map((r) => r.id));
 
-  const query = (next: Record<string, string | number>) => {
+  // Ссылка строится из **всех** набранных параметров, а не из перечисленных руками:
+  // иначе нажатие на вид молча сбрасывало бы поля шаблона, которые человек уже выбрал.
+  const query = (next: Record<string, string | number | null>) => {
     const u = new URLSearchParams();
-    if (q) u.set("q", q);
-    if (category) u.set("category", category);
-    if (kind) u.set("kind", kind);
-    if (rubricSlug) u.set("rubric", rubricSlug);
-    for (const [k, v] of Object.entries(next)) u.set(k, String(v));
-    return `?${u.toString()}`;
+    for (const [k, v] of Object.entries(sp)) {
+      if (k === "page") continue;
+      const value = one(v);
+      if (value) u.set(k, value);
+    }
+    for (const [k, v] of Object.entries(next)) {
+      if (v === null || v === "") u.delete(k);
+      else u.set(k, String(v));
+    }
+    const text = u.toString();
+    return text ? `?${text}` : "?";
   };
+
+  const languageLabel = (code: string) => {
+    try {
+      // Названия языков знает платформа: своя таблица отстала бы в тот же месяц, когда
+      // паспорт заведут на языке, которого нет среди наших локалей (разбор BN о поясах).
+      return new Intl.DisplayNames([locale], { type: "language" }).of(code) ?? code;
+    } catch {
+      return code;
+    }
+  };
+
+  const PILL = "min-h-11 px-3 py-2 rounded-md border text-sm flex items-center";
+  const FIELD = "min-w-0 max-w-full flex-1 basis-32 bg-card border border-hairline rounded-md px-3 py-2 text-base md:text-sm";
 
   return (
     <main className="max-w-[1100px] mx-auto px-4 md:px-12 py-12">
@@ -79,7 +142,31 @@ export default async function ProductCatalog({
         <p className="text-muted">{t("subtitle")}</p>
       </header>
 
-      <form action="" method="get" className="flex flex-wrap gap-2 mb-8">
+      {/* Вид — отбор «сразу на входе» (ТЗ): три плитки, а не строка в выпадающем списке.
+          Слово «рядом» на плитке не пишем: координат человека мы не храним (решение BG),
+          расстояние считает его же телефон на странице позиции (слайс DS). */}
+      <div className="mb-2 flex flex-wrap gap-2">
+        <Link
+          href={query({ format: null, page: null })}
+          className={`${PILL} ${filters.format ? "border-hairline text-muted" : "border-accent bg-accent text-accent-foreground font-medium"}`}
+        >
+          {t("filters.allFormats")}
+        </Link>
+        {FORMAT_ORDER.map((f) => (
+          <Link
+            key={f}
+            href={query({ format: filters.format === f ? null : f, page: null })}
+            className={`${PILL} ${filters.format === f ? "border-accent bg-accent text-accent-foreground font-medium" : "border-hairline"}`}
+          >
+            {t(`format.${f}`)}
+          </Link>
+        ))}
+      </div>
+      <p className="text-[11px] text-muted mb-6">
+        {filters.format === "onsite" ? t("filters.onsiteNote") : t("filters.formatNote")}
+      </p>
+
+      <form action="" method="get" className="flex flex-wrap gap-2 mb-3">
         <input
           name="q"
           defaultValue={q}
@@ -132,10 +219,83 @@ export default async function ProductCatalog({
             ))}
           </select>
         ) : null}
+        {/* Вид выбран плитками выше — форма несёт его скрытым полем, иначе поиск по слову
+            молча сбрасывал бы отбор, который человек уже сделал. */}
+        {filters.format ? <input type="hidden" name="format" value={filters.format} /> : null}
+
+        {/* Поля шаблона: фильтром годится только закрытый список — «средний уровень»
+            продавец напишет двадцатью написаниями (разбор в `products/filters.ts`). */}
+        {templateFields.map((field) => (
+          <select
+            key={field.key}
+            name={`${ATTR_PARAM_PREFIX}${field.key}`}
+            defaultValue={filters.attrs.find((a) => a.key === field.key)?.value ?? ""}
+            className={FIELD}
+            aria-label={field.label ?? t(`attr.${field.key}`)}
+          >
+            <option value="">{field.label ?? t(`attr.${field.key}`)}</option>
+            {(field.options ?? []).map((o) => (
+              <option key={o} value={o}>
+                {field.label ? o : t(`attrOption.${field.key}.${o}`)}
+              </option>
+            ))}
+          </select>
+        ))}
+
+        {/* Языки и валюты — те, что в каталоге есть: пустой выбор это обманка (BI). */}
+        {facets.languages.length > 1 ? (
+          <select name="lang" defaultValue={filters.language ?? ""} className={FIELD} aria-label={t("filters.language")}>
+            <option value="">{t("filters.anyLanguage")}</option>
+            {facets.languages.map((code) => (
+              <option key={code} value={code}>
+                {languageLabel(code)}
+              </option>
+            ))}
+          </select>
+        ) : null}
+
+        {facets.currencies.length ? (
+          <>
+            <input
+              name="priceMax"
+              defaultValue={one(sp.priceMax)}
+              inputMode="decimal"
+              placeholder={t("filters.priceMax")}
+              aria-label={t("filters.priceMax")}
+              className="min-w-0 basis-24 flex-1 bg-card border border-hairline rounded-md px-3 py-2 text-base md:text-sm"
+            />
+            <select name="cur" defaultValue={filters.priceCurrency ?? ""} className={FIELD} aria-label={t("filters.currency")}>
+              <option value="">{t("filters.currency")}</option>
+              {facets.currencies.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+          </>
+        ) : null}
+
+        <label className="min-h-11 px-3 py-2 rounded-md border border-hairline flex items-center gap-2 text-sm">
+          <input type="checkbox" name="cashback" value="1" defaultChecked={filters.cashbackOnly} className="w-4 h-4" />
+          {t("filters.cashback")}
+        </label>
+
         <button type="submit" className="px-4 py-2 rounded-md bg-accent text-accent-foreground text-sm font-medium">
           {t("search")}
         </button>
       </form>
+
+      {/* Цена без валюты условием не является — суммы разных валют не складываются
+          (решения CK и CL), и молчать об этом значило бы показать отбор, которого нет. */}
+      {needCurrency ? <p className="text-xs text-accent mb-3">{t("filters.currencyNeeded")}</p> : null}
+      {filters.cashbackOnly ? <p className="text-[11px] text-muted mb-3">{t("filters.cashbackNote")}</p> : null}
+      {hasAnyFilter(filters) ? (
+        <p className="mb-5">
+          <Link href={query({ format: null, lang: null, priceMax: null, cur: null, cashback: null, page: null, ...Object.fromEntries(templateFields.map((f) => [`${ATTR_PARAM_PREFIX}${f.key}`, null])) })} className="text-xs underline">
+            {t("filters.reset")}
+          </Link>
+        </p>
+      ) : null}
 
       {/* Камерой — отдельно от формы поиска: снятый код ведёт прямо в паспорт, а не в
           список совпадений, и перезагружать страницу для этого незачем. */}

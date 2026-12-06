@@ -4715,6 +4715,19 @@
     },
     "formats": {
       "overridden": "Bu biçim için değiştirildi: {fields}"
+    },
+    "filters": {
+      "allFormats": "Tüm formatlar",
+      "formatNote": "Format, pasaportta satıcı tarafından belirtilir: bir mekanda ders, canlı çevrimiçi ders veya kaydedilmiş kurs.",
+      "onsiteNote": "Mekanda dersler. Mekana olan mesafe, pasaport sayfasında kendi telefonunuz tarafından ölçülür.",
+      "language": "Pasaport dili",
+      "anyLanguage": "Herhangi bir dil",
+      "priceMax": "En fazla fiyat",
+      "currency": "Para birimi",
+      "currencyNeeded": "Fiyat için bir para birimi seçin: farklı para birimlerindeki tutarlar toplanmaz.",
+      "cashback": "Nakit iade ile",
+      "cashbackNote": "Kendi oranına veya mağaza genelinde bir orana sahip satıcılar. Yalnızca tek bir kategori için belirlenen oran burada sayılmaz.",
+      "reset": "Filtreleri sıfırla"
     }
   },
   "cabinetProducts": {

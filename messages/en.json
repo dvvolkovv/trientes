@@ -4715,6 +4715,19 @@
     },
     "formats": {
       "overridden": "Changed for this format: {fields}"
+    },
+    "filters": {
+      "allFormats": "All formats",
+      "formatNote": "The format is stated by the seller on the passport: a class at a venue, a live online class or a recorded course.",
+      "onsiteNote": "Classes at a venue. The distance to the place is measured by your own phone on the passport page.",
+      "language": "Passport language",
+      "anyLanguage": "Any language",
+      "priceMax": "Price up to",
+      "currency": "Currency",
+      "currencyNeeded": "Pick a currency for the price: amounts in different currencies do not add up.",
+      "cashback": "With cashback",
+      "cashbackNote": "Sellers with their own rate or a shop-wide rate. A rate set for one category only is not counted here.",
+      "reset": "Reset filters"
     }
   },
   "cabinetProducts": {

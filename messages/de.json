@@ -4715,6 +4715,19 @@
     },
     "formats": {
       "overridden": "Für dieses Format geändert: {fields}"
+    },
+    "filters": {
+      "allFormats": "Alle Formate",
+      "formatNote": "Das Format wird vom Verkäufer im Pass angegeben: ein Kurs vor Ort, ein Live-Online-Kurs oder ein aufgezeichneter Kurs.",
+      "onsiteNote": "Kurse vor Ort. Die Entfernung zum Ort wird auf der Pass-Seite von Ihrem eigenen Telefon gemessen.",
+      "language": "Pass-Sprache",
+      "anyLanguage": "Beliebige Sprache",
+      "priceMax": "Preis bis",
+      "currency": "Währung",
+      "currencyNeeded": "Wählen Sie eine Währung für den Preis: Beträge in unterschiedlichen Währungen werden nicht zusammengerechnet.",
+      "cashback": "Mit Cashback",
+      "cashbackNote": "Verkäufer mit eigenem Prozentsatz oder einem shopweiten Prozentsatz. Ein nur für eine Kategorie festgelegter Prozentsatz wird hier nicht berücksichtigt.",
+      "reset": "Filter zurücksetzen"
     }
   },
   "cabinetProducts": {

@@ -4715,6 +4715,19 @@
     },
     "formats": {
       "overridden": "Zmenené pre tento formát: {fields}"
+    },
+    "filters": {
+      "allFormats": "Všetky formáty",
+      "formatNote": "Formát uvádza predajca v pase: hodina na mieste, živá online hodina alebo nahratý kurz.",
+      "onsiteNote": "Hodiny na mieste. Vzdialenosť k miestu sa meria vaším vlastným telefónom na stránke pasu.",
+      "language": "Jazyk pasu",
+      "anyLanguage": "Ľubovoľný jazyk",
+      "priceMax": "Cena do",
+      "currency": "Mena",
+      "currencyNeeded": "Vyberte menu pre cenu: sumy v rôznych menách sa nesčítavajú.",
+      "cashback": "S cashbackom",
+      "cashbackNote": "Predajcovia s vlastnou sadzbou alebo celopredajňovou sadzbou. Sadzba nastavená iba pre jednu kategóriu sa tu nezapočítava.",
+      "reset": "Resetovať filtre"
     }
   },
   "cabinetProducts": {

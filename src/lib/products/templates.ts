@@ -143,14 +143,18 @@ export const ALL_ATTR_OPTIONS: readonly { key: string; option: string }[] = Arra
 );
 
 /**
- * Шаблон позиции: поля типа, затем уточнения категории. Повтор ключа не плодится —
- * побеждает тот, который ближе к позиции (категория сильнее типа).
+ * Шаблон по тем частям, которые известны. Нужен каталогу (слайс EB): там тип бывает не
+ * выбран вовсе, и подставлять за человека `GOODS` значило бы предложить ему фильтры
+ * товара на странице, где он ищет занятие. Порядок тот же: рубрика ближе к позиции, чем
+ * категория, а категория — чем тип (порядок BD), общий ключ не дублируется.
  */
-export function templateFor(kind: string, category: string, rubricFields: readonly AttrField[] = []): AttrField[] {
-  const byKind = isProductKind(kind) ? BY_KIND[kind] : BY_KIND.GOODS;
-  const byCategory = isProductCategory(category) ? (BY_CATEGORY[category] ?? []) : [];
-  // Рубрика ближе к позиции, чем категория, а категория — чем тип: у йоги спрашивают
-  // коврик, у плавания — бассейн, и общий ключ не дублируется (порядок BD).
+export function templateForPartial(
+  kind: ProductKind | null,
+  category: string | null,
+  rubricFields: readonly AttrField[] = [],
+): AttrField[] {
+  const byKind = kind ? BY_KIND[kind] : [];
+  const byCategory = category && isProductCategory(category) ? (BY_CATEGORY[category] ?? []) : [];
   const out: AttrField[] = [];
   const seen = new Set<string>();
   for (const field of [...rubricFields, ...byCategory, ...byKind]) {
@@ -159,6 +163,14 @@ export function templateFor(kind: string, category: string, rubricFields: readon
     out.push(field);
   }
   return out;
+}
+
+/**
+ * Шаблон позиции: поля типа, затем уточнения категории. Неизвестный тип читается как
+ * товар — у заведения паспорта тип всегда есть, и форма без полей была бы пустой.
+ */
+export function templateFor(kind: string, category: string, rubricFields: readonly AttrField[] = []): AttrField[] {
+  return templateForPartial(isProductKind(kind) ? kind : "GOODS", category, rubricFields);
 }
 
 export type AttrValue = { key: string; value: string; unit?: string };

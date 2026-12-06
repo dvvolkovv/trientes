@@ -4715,6 +4715,19 @@
     },
     "formats": {
       "overridden": "Alterado para este formato: {fields}"
+    },
+    "filters": {
+      "allFormats": "Todos os formatos",
+      "formatNote": "O formato é informado pelo vendedor no passaporte: uma aula em um local, uma aula online ao vivo ou um curso gravado.",
+      "onsiteNote": "Aulas em um local. A distância até o lugar é medida pelo seu próprio telefone na página do passaporte.",
+      "language": "Idioma do passaporte",
+      "anyLanguage": "Qualquer idioma",
+      "priceMax": "Preço até",
+      "currency": "Moeda",
+      "currencyNeeded": "Escolha uma moeda para o preço: valores em moedas diferentes não se somam.",
+      "cashback": "Com cashback",
+      "cashbackNote": "Vendedores com sua própria taxa ou uma taxa válida para toda a loja. Uma taxa definida apenas para uma categoria não é considerada aqui.",
+      "reset": "Redefinir filtros"
     }
   },
   "cabinetProducts": {

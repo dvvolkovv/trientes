@@ -4715,6 +4715,19 @@
     },
     "formats": {
       "overridden": "Promijenjeno za ovaj format: {fields}"
+    },
+    "filters": {
+      "allFormats": "Svi formati",
+      "formatNote": "Format navodi prodavatelj u putovnici: nastava na lokaciji, online uživo ili snimljeni tečaj.",
+      "onsiteNote": "Nastava na lokaciji. Udaljenost do mjesta mjeri se vašim telefonom na stranici putovnice.",
+      "language": "Jezik putovnice",
+      "anyLanguage": "Bilo koji jezik",
+      "priceMax": "Cijena do",
+      "currency": "Valuta",
+      "currencyNeeded": "Odaberite valutu za cijenu: iznosi u različitim valutama ne zbrajaju se.",
+      "cashback": "S povratom novca",
+      "cashbackNote": "Prodavatelji s vlastitom stopom ili stopom za cijelu trgovinu. Stopa postavljena samo za jednu kategoriju ovdje se ne računa.",
+      "reset": "Poništi filtre"
     }
   },
   "cabinetProducts": {

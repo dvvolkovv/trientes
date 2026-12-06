@@ -4715,6 +4715,19 @@
     },
     "formats": {
       "overridden": "对此形式已更改：{fields}"
+    },
+    "filters": {
+      "allFormats": "所有形式",
+      "formatNote": "形式由卖家在护照中注明：线下场地授课、在线直播课或录播课程。",
+      "onsiteNote": "线下场地授课。到场地的距离将由你自己的手机在护照页面测量。",
+      "language": "护照语言",
+      "anyLanguage": "任意语言",
+      "priceMax": "最高价格",
+      "currency": "货币",
+      "currencyNeeded": "请选择用于定价的货币：不同货币的金额不能相加。",
+      "cashback": "含返现",
+      "cashbackNote": "卖家设置了自有返现比例或全店返现比例。仅针对某一分类设置的比例不计入此处。",
+      "reset": "重置筛选"
     }
   },
   "cabinetProducts": {

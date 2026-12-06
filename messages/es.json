@@ -4715,6 +4715,19 @@
     },
     "formats": {
       "overridden": "Cambiado para este formato: {fields}"
+    },
+    "filters": {
+      "allFormats": "Todos los formatos",
+      "formatNote": "El formato lo indica el vendedor en el pasaporte: una clase en un lugar, una clase en vivo en línea o un curso grabado.",
+      "onsiteNote": "Clases en un lugar. La distancia al sitio se mide con tu propio teléfono en la página del pasaporte.",
+      "language": "Idioma del pasaporte",
+      "anyLanguage": "Cualquier idioma",
+      "priceMax": "Precio hasta",
+      "currency": "Moneda",
+      "currencyNeeded": "Elige una moneda para el precio: los importes en distintas monedas no se suman.",
+      "cashback": "Con cashback",
+      "cashbackNote": "Vendedores con su propia tasa o una tasa para toda la tienda. Una tasa establecida solo para una categoría no se cuenta aquí.",
+      "reset": "Restablecer filtros"
     }
   },
   "cabinetProducts": {

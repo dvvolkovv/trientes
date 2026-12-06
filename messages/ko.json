@@ -4715,6 +4715,19 @@
     },
     "formats": {
       "overridden": "이 형식에 대해 변경됨: {fields}"
+    },
+    "filters": {
+      "allFormats": "모든 형식",
+      "formatNote": "형식은 판매자가 패스포트에 명시합니다: 장소 수업, 실시간 온라인 수업 또는 녹화 강좌.",
+      "onsiteNote": "현장 수업입니다. 해당 장소까지의 거리는 패스포트 페이지에서 본인 휴대폰으로 측정됩니다.",
+      "language": "패스포트 언어",
+      "anyLanguage": "모든 언어",
+      "priceMax": "최대 가격",
+      "currency": "통화",
+      "currencyNeeded": "가격에 사용할 통화를 선택하세요: 서로 다른 통화의 금액은 합산되지 않습니다.",
+      "cashback": "캐시백 포함",
+      "cashbackNote": "개별 비율이나 전체 상점 공통 비율을 제공하는 판매자. 특정 한 카테고리에만 설정된 비율은 여기에는 포함되지 않습니다.",
+      "reset": "필터 초기화"
     }
   },
   "cabinetProducts": {

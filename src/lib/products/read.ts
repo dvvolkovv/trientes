@@ -11,7 +11,10 @@ import { isProductKind } from "@/lib/products/kinds";
 import { nameTokens, pickSimilar, type SimilarMatch } from "@/lib/products/similar";
 import { productLifecycle } from "@/lib/products/lifecycle";
 import { inheritProduct, overriddenFields, parseVariantValues, sortVariants } from "@/lib/products/variants";
-import { defaultFormatVariant, formatsOffered, type ProductFormat } from "@/lib/products/formats";
+import { FORMAT_AXIS, defaultFormatVariant, formatsOffered, type ProductFormat } from "@/lib/products/formats";
+import { NO_FILTERS, type CatalogFilters } from "@/lib/products/filters";
+import { OFFER_CURRENCIES, SELLABLE_OFFER } from "@/lib/products/offers-rules";
+import { PUBLIC_COMPANY } from "@/lib/company-visibility";
 
 /**
  * Паспорт, который показываем снаружи: опубликован в облако, не снят надзором, не удалён,
@@ -89,6 +92,12 @@ export async function readCatalog(opts: {
    * `resolveRubricFilter`; выдуманный ключ отбором не считается (правило DC).
    */
   rubric?: { directionIds: string[]; styleId: string | null } | null;
+  /**
+   * Отбор по виду, полям шаблона, языку, цене и кэшбэку (слайс EB). Разбирает его чистая
+   * `parseCatalogFilters`: негодное значение сюда не доходит, то есть «без отбора» и
+   * «набрали ерунду» для запроса одно и то же (правило DC).
+   */
+  filters?: CatalogFilters;
 }): Promise<{ rows: CatalogCard[]; total: number; page: number; pages: number }> {
   const page = Math.max(1, Math.floor(opts.page ?? 1));
   const q = (opts.q ?? "").trim();
@@ -108,6 +117,50 @@ export async function readCatalog(opts: {
   // варианта свой код, и сканер (BB-2) ищет именно его.
   const byGtin = q ? parseGtin(q) : null;
   if (!byGtin && !opts.includeVariants) where.parentId = null;
+  // Отбор слайса EB. Условия складываются в `AND`, потому что `OR` в этом же `where`
+  // уже занят поиском по слову: второй `OR` перезаписал бы первый (та же ловушка, о
+  // которой предупреждает `LIVE_CARD_COMPANY`).
+  const f = opts.filters ?? NO_FILTERS;
+  const and: Prisma.ProductWhereInput[] = [];
+  const liveVariant = { deletedAt: null, suspendedAt: null, publishedAt: { not: null } } as const;
+  if (f.format) {
+    // Вид — значение заповедной оси в `variantValues` (слайс DY), то есть jsonb: отбор
+    // идёт containment'ом по частичному объекту, а не разбором строки в коде. Совпасть
+    // может сама строка (когда смотрим на вид) или любой живой вид модели.
+    const hasFormat = { array_contains: [{ key: FORMAT_AXIS, value: f.format }] };
+    and.push({ OR: [{ variantValues: hasFormat }, { variants: { some: { ...liveVariant, variantValues: hasFormat } } }] });
+  }
+  for (const attr of f.attrs) {
+    // Характеристики вид наследует от ядра (слайс DT), поэтому совпадение у ядра
+    // засчитывается всем его видам; переопределённое значение вида — тоже совпадение.
+    const hasAttr = { array_contains: [{ key: attr.key, value: attr.value }] };
+    and.push({ OR: [{ attributes: hasAttr }, { variants: { some: { ...liveVariant, attributes: hasAttr } } }] });
+  }
+  if (f.language) where.language = f.language;
+  if (f.priceMax !== null && f.priceCurrency) {
+    // Цена принадлежит предложению продавца, а предложение висит на ядре или на виде.
+    // Считаем только то, чем **можно** торговать: снятое надзором предприятие и
+    // остановленное отзывом партии предложение ценой каталога не являются.
+    const offer: Prisma.ProductOfferWhereInput = {
+      ...SELLABLE_OFFER,
+      company: { ...PUBLIC_COMPANY },
+      currency: f.priceCurrency,
+      price: { lte: f.priceMax },
+    };
+    and.push({ OR: [{ offers: { some: offer } }, { variants: { some: { ...liveVariant, offers: { some: offer } } } }] });
+  }
+  if (f.cashbackOnly) {
+    // Ставка предложения или базовая ставка предприятия. Ставку **категории** (BD) этот
+    // отбор не видит: она зависит от категории самого паспорта, а вложенное условие
+    // внешнюю строку не читает, — то есть найденное это нижняя граница (правило BL).
+    const offer: Prisma.ProductOfferWhereInput = {
+      ...SELLABLE_OFFER,
+      company: { ...PUBLIC_COMPANY },
+      OR: [{ cashbackPercent: { not: null } }, { company: { cashbackBasePercent: { not: null } } }],
+    };
+    and.push({ OR: [{ offers: { some: offer } }, { variants: { some: { ...liveVariant, offers: { some: offer } } } }] });
+  }
+  if (and.length) where.AND = and;
   if (q) {
     // Набранное может быть штрихкодом: тогда ищем точно по нему, а не подстрокой — у
     // кода нет «похожих», и частичное совпадение показало бы чужой товар.
@@ -196,6 +249,33 @@ export async function readCatalog(opts: {
           ? r.ownerCompany.displayName
           : null,
     })),
+  };
+}
+
+/**
+ * Значения, которые в каталоге **есть**: языки паспортов и валюты живых предложений.
+ * Пустой выбор в фильтре — обманка (правило BI), а своего списка языков мы не держим
+ * вовсе: в мире их больше, чем наших двенадцати локалей, и чешская студия иначе не могла
+ * бы сказать, на каком языке ведёт занятие.
+ */
+export async function readCatalogFacets(): Promise<{ languages: string[]; currencies: string[] }> {
+  const [langs, currencies] = await Promise.all([
+    prisma.product.groupBy({ by: ["language"], where: { ...VISIBLE_PRODUCT, parentId: null }, _count: true }),
+    prisma.productOffer.groupBy({
+      by: ["currency"],
+      where: { ...SELLABLE_OFFER, company: { ...PUBLIC_COMPANY }, product: { ...VISIBLE_PRODUCT } },
+      _count: true,
+    }),
+  ]);
+  return {
+    languages: langs.map((l) => l.language).filter(Boolean).sort(),
+    // Валюта, которой в списке цен нет, в выбор не идёт: отбор её всё равно не примет
+    // (правило DC), а предложенный и ничего не делающий выбор — обманка (правило BI).
+    // Поймано живым прогоном: в базе лежала строка с валютой вне списка.
+    currencies: currencies
+      .map((c) => c.currency)
+      .filter((c): c is string => Boolean(c) && (OFFER_CURRENCIES as readonly string[]).includes(c))
+      .sort(),
   };
 }
 

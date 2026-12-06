@@ -4715,6 +4715,19 @@
     },
     "formats": {
       "overridden": "Modifié pour ce format: {fields}"
+    },
+    "filters": {
+      "allFormats": "Tous les formats",
+      "formatNote": "Le format est indiqué par le vendeur sur le passeport : un cours dans un lieu, un cours en ligne en direct ou un cours enregistré.",
+      "onsiteNote": "Cours dans un lieu. La distance jusqu'au lieu est mesurée par votre propre téléphone sur la page du passeport.",
+      "language": "Langue du passeport",
+      "anyLanguage": "Toute langue",
+      "priceMax": "Prix jusqu'à",
+      "currency": "Devise",
+      "currencyNeeded": "Choisissez une devise pour le prix : les montants dans des devises différentes ne s'additionnent pas.",
+      "cashback": "Avec cashback",
+      "cashbackNote": "Vendeurs avec leur propre taux ou un taux valable pour toute la boutique. Un taux défini pour une seule catégorie n'est pas compté ici.",
+      "reset": "Réinitialiser les filtres"
     }
   },
   "cabinetProducts": {

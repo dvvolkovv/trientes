@@ -13,7 +13,14 @@ import { expect, test } from "@playwright/test";
 
 const BASE = process.env.E2E_BASE_URL ?? "https://trientes.org";
 
-const PAGES = ["/ru/products", "/ru/products?q=yoga", "/en/products"];
+const PAGES = [
+  "/ru/products",
+  "/ru/products?q=yoga",
+  // Фильтры слайса EB: плитки видов, поля шаблона, язык, цена с валютой и кэшбэк разом —
+  // именно на них живой прогон мерил ширину, и держать это должен тест, а не память.
+  "/ru/products?kind=CLASS&format=onsite&attr.level=beginner&lang=ru&priceMax=15&cur=EUR&cashback=1",
+  "/en/products",
+];
 
 for (const width of [280, 320, 390]) {
   test(`публичный каталог не едет вбок на ${width} px`, async ({ page }) => {
