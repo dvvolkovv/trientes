@@ -1764,7 +1764,6 @@
     "viewPublic": "Ver página pública",
     "photos": "Fotos do local",
     "photo": "Foto",
-    "ownListing": "Listagem própria",
     "pointHiddenUntilCompanyApproved": "A empresa ainda está em análise: o ponto não aparecerá no mapa nem no contador até ela ser aprovada.",
     "delete": {
       "point": "Excluir",
@@ -2122,10 +2121,7 @@
       "title": "Requer sua atenção",
       "customers": "Mensagens de clientes"
     },
-    "coinSearch": "Buscar moedas",
-    "coinSearchEmpty": "Nada encontrado. Tente o ticker",
-    "companyCoinsHint": "Pontos sem seleção própria herdam essas moedas. Alterar o conjunto vai para um moderador",
-    "coinsInherited": "Nada selecionado — este ponto mostra o conjunto da empresa: {coins}",
+    "coinsFromAcquiringHint": "Quais moedas exatamente um comprador pode usar para pagar são determinadas pelo serviço de pagamento, não por você. Conecte a aceitação de pagamentos e seu cartão mostrará sua lista em tempo real — até lá ele dirá simplesmente: aceitamos cripto.",
     "paymentMethods": "Outras formas de pagar",
     "bannerPreview": "É assim que os visitantes veem seu banner. Ao tocar nele, o item é aberto.",
     "dashboard": {
@@ -6007,7 +6003,7 @@
       "placeHere": "Local"
     },
     "coinsFromAcquiring": "Esta lista vem da aceitação de pagamentos da Trientes: você pode pagar com essas moedas aqui mesmo.",
-    "coinsFromSeller": "O vendedor informa essas moedas. O pagamento é efetuado fora da plataforma.",
+    "cryptoNoList": "O vendedor aceita cripto. O pagamento é liquidado fora da plataforma; a lista exata de moedas aparecerá aqui assim que o vendedor conectar a aceitação de pagamentos da Trientes",
     "coinsStale": "O serviço de pagamento não está respondendo no momento, portanto esta lista pode estar desatualizada.",
     "coinsTitle": "Com o que você pode pagar",
     "coinsCount": "Moedas: {count}"

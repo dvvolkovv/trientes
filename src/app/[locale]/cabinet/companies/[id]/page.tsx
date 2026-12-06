@@ -186,11 +186,8 @@ export default async function CompanyManagementPage({
             backHref={base}
             initialHours={officeHours}
             initialTimezone={company.timezone}
-            coins={coinOpts.map((c) => ({ id: c.id, symbol: c.symbol, name: c.name, logoUrl: c.logoUrl }))}
-            cards={cardOpts.map((c) => ({ id: c.id, symbol: c.symbol, name: c.name, logoUrl: c.logoUrl }))}
-            initialCoinIds={company.acceptedCoinIds}
+            initialAcceptsCrypto={company.acceptsCrypto}
             initialPaymentMethods={company.paymentMethods}
-            initialCardIds={company.acceptedCardIds}
             acquiringCoins={acquiringCoins}
             initial={{
               legalName: company.legalName, displayName: company.displayName,

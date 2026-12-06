@@ -157,10 +157,10 @@ export default async function PublicCompanyPage({
         {card.coins.length > 0 || card.payments.length > 0 ? (
           <div className="px-5 pb-5">
             <CardPayWays
+              acceptsCrypto={card.acceptsCrypto}
               coins={card.coins}
               payments={card.payments}
               locale={locale}
-              from={card.coinsFrom}
               stale={card.coinsStale}
             />
           </div>

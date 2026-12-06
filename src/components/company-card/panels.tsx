@@ -78,42 +78,48 @@ export function CardIdentity({ card, compact = false }: { card: CompanyCardView;
 }
 
 /**
- * Способы оплаты — плитками, и **перечень монет живёт здесь же** (просьба
- * владельца 2 декабря, вечер).
+ * Способы оплаты — плитками, и **перечень монет живёт здесь же** (решение
+ * владельца 6 декабря).
  *
- * У карточки и витрины разные вопросы, и это решение собрано из двух его
- * замечаний подряд. Утром: россыпь из двадцати трёх значков занимала пол-экрана
- * карточки и отвечала не на тот вопрос — «чем вообще тут платят» показывают
- * плитки. Вечером: список монет уехал на витрину, а витрина — это товары и
- * услуги, и платёжным справочником быть не должна. Поэтому монеты вернулись в
- * карточку, но **свёрнутыми**: плитка «криптовалюта» их раскрывает и сворачивает
- * на месте, никуда не уводя. Так один факт стоит ровно в одном месте и первый
- * экран не съеден.
+ * Способов четыре: криптовалюта, наличные, платёжная карта, банковский
+ * перевод. Про крипту карточка утверждает ровно один факт — «берём», — а
+ * **какими монетами, говорит служба оплаты**: прежде предприниматель отмечал
+ * монеты сам, и в карточке стояли SOL, XMR и XRP, которых эквайринг не
+ * принимает вовсе. Поэтому плитка «криптовалюта» раскрывается только когда
+ * список пришёл от службы; без приёма платежей она стоит плиткой без списка, и
+ * под ней сказано словами, что подробности появятся с подключением.
+ *
+ * Монеты раскрываются **на месте**: утром 2 декабря россыпь из двадцати трёх
+ * значков занимала пол-экрана, вечером список уехал на витрину — а витрина это
+ * товары и услуги, не платёжный справочник. Свёрнутый список оставляет один
+ * факт в одном месте и не съедает первый экран.
  */
 export function CardPayWays({
+  acceptsCrypto,
   coins,
   payments,
   locale,
-  from,
   stale = false,
 }: {
+  /** Факт приёма крипты: плитка стоит от него, а не от длины списка монет. */
+  acceptsCrypto: boolean;
+  /** Монеты службы оплаты; пусто — подробностей нет. */
   coins: AcceptedCoin[];
   payments: string[];
   /** Нужен ссылкам на страницы монет. */
   locale: string;
-  from?: "acquiring" | "declared";
   stale?: boolean;
 }) {
   const t = useTranslations("companyCard");
   const [open, setOpen] = useState(false);
-  const hasCrypto = coins.length > 0;
+  const hasList = coins.length > 0;
   const ways: { key: string; icon: CardIconName; label: string; note?: string }[] = [];
-  if (hasCrypto) {
+  if (acceptsCrypto) {
     ways.push({
       key: "crypto",
       icon: "crypto",
       label: t("payment.crypto"),
-      note: t("coinsCount", { count: coins.length }),
+      note: hasList ? t("coinsCount", { count: coins.length }) : undefined,
     });
   }
   for (const key of payments) {
@@ -130,7 +136,7 @@ export function CardPayWays({
           «последний лишний». */}
       <div className={`grid gap-2 ${ways.length === 4 ? "grid-cols-2" : "grid-cols-3"}`}>
         {ways.map((w) =>
-          w.key === "crypto" ? (
+          w.key === "crypto" && hasList ? (
             <button
               key={w.key}
               type="button"
@@ -148,22 +154,22 @@ export function CardPayWays({
               ) : null}
             </button>
           ) : (
-            <div key={w.key} className={tile}>
+            <div key={w.key} className={tile} data-testid={w.key === "crypto" ? "pay-way-crypto" : undefined}>
               <CardIcon name={w.icon} className="h-[22px] w-[22px] text-muted-strong" />
               {w.label}
             </div>
           ),
         )}
       </div>
-      {hasCrypto && open ? (
+      {hasList && open ? (
         <div className="mt-2.5 rounded-[16px] border border-hairline bg-bg-tint p-3" data-testid="card-coins">
           <CoinChips coins={coins} locale={locale} />
         </div>
       ) : null}
-      {hasCrypto ? (
+      {acceptsCrypto ? (
         <p className="mt-2.5 text-[12px] leading-snug text-muted">
-          {from === "acquiring" ? t("coinsFromAcquiring") : t("coinsFromSeller")}
-          {from === "acquiring" && stale ? ` ${t("coinsStale")}` : ""}
+          {hasList ? t("coinsFromAcquiring") : t("cryptoNoList")}
+          {hasList && stale ? ` ${t("coinsStale")}` : ""}
         </p>
       ) : null}
     </div>

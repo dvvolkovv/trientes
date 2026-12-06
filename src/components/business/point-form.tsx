@@ -18,7 +18,7 @@ import { HoursEditor } from "@/components/business/hours-editor";
 import { MERCHANT_CATEGORIES } from "@/lib/merchant-categories";
 import { defaultWeek, isEmptyWeek, type WeekHours } from "@/lib/opening-hours";
 import { timezoneForCountry } from "@/lib/timezones";
-import { CoinPicker } from "@/components/business/coin-picker";
+
 
 
 const PRAGUE: [number, number] = [14.4212535, 50.0874654];
@@ -73,27 +73,18 @@ function addrFilledEnough(a: Addr): boolean {
 export function PointForm({
   companyId,
   companyStatus,
-  coins,
-  cards,
-  initialCardIds = [],
   companyAddress,
   editing,
   companyHours,
   companyTimezone,
-  inheritedLabel,
 }: {
   companyId: string;
   companyStatus: "PENDING" | "APPROVED" | "REJECTED";
-  coins: PointFormCoin[];
-  cards: PointFormCard[];
-  initialCardIds?: string[];
   companyAddress: Addr;
   editing?: PointFormInitial;
   /** Часы конторы (слайс BU): их можно **скопировать** в точку, но не наследовать. */
   companyHours?: WeekHours | null;
   companyTimezone?: string | null;
-  /** Монеты предприятия словами: их точка унаследует, пока не выбрала своих. */
-  inheritedLabel?: string;
 }) {
   const t = useTranslations("business");
   const containerRef = useRef<HTMLDivElement>(null);
@@ -114,10 +105,7 @@ export function PointForm({
       : EMPTY_ADDR,
   );
   const [useCompanyAddr, setUseCompanyAddr] = useState(false);
-  const [accepted, setAccepted] = useState<string[]>(editing?.acceptedCoinIds ?? []);
-  const [acceptedCards, setAcceptedCards] = useState<string[]>(
-    editing ? editing.acceptedCardIds : initialCardIds,
-  );
+
   const [photos, setPhotos] = useState<{ url: string; label: string | null }[]>(editing?.photos ?? []);
   // Вид заведения и расписание (слайс BN). Часы заводятся только по просьбе: форма
   // без них короче, а пустое расписание ничего не обещает.
@@ -257,7 +245,6 @@ export function PointForm({
     start(async () => {
       const payload = {
         type, name, ...addr, lat: pos?.[1] ?? null, lon: pos?.[0] ?? null,
-        acceptedCoinIds: accepted, acceptedCardIds: acceptedCards,
         photos,
         category: category || null,
         hours: hours && !isEmptyWeek(hours) ? hours : null,
@@ -276,7 +263,7 @@ export function PointForm({
       const res = await submitCompanyPoint(companyId, payload);
       if (res.ok) {
         setMsg(t("pointSubmitted"));
-        setName(""); setAddr(EMPTY_ADDR); setAccepted([]); setAcceptedCards([]);
+        setName(""); setAddr(EMPTY_ADDR);
         setUseCompanyAddr(false); setPhotos([]); setHours(null); setCategory("");
         if (markerRef.current) { markerRef.current.remove(); markerRef.current = null; }
         updatePos(null);
@@ -438,33 +425,6 @@ export function PointForm({
         )}
       </div>
 
-      <div className="text-[12px] text-muted">{t("acceptedCoins")}:</div>
-      {/* Монеты предприятия: пустой выбор точки означает «как у предприятия»
-          (слайс BX), и человек должен видеть, что именно он унаследует. */}
-      {accepted.length === 0 && acceptedCards.length === 0 && inheritedLabel ? (
-        <p className="text-[12px] text-muted">{t("coinsInherited", { coins: inheritedLabel })}</p>
-      ) : null}
-      <CoinPicker
-        coins={coins}
-        selected={accepted}
-        onToggle={(id) => setAccepted((a) => (a.includes(id) ? a.filter((x) => x !== id) : [...a, id]))}
-        searchLabel={t("coinSearch")}
-        emptyLabel={t("coinSearchEmpty")}
-      />
-      {cards.length > 0 && (
-        <>
-          <div className="text-[12px] text-muted">{t("ownListing")}:</div>
-          <CoinPicker
-            coins={cards}
-            selected={acceptedCards}
-            onToggle={(id) =>
-              setAcceptedCards((a) => (a.includes(id) ? a.filter((x) => x !== id) : [...a, id]))
-            }
-            searchLabel={t("coinSearch")}
-            emptyLabel={t("coinSearchEmpty")}
-          />
-        </>
-      )}
       <div className="text-[12px] text-muted">{t("photos")} <span className="opacity-60">({photos.length}/5)</span></div>
       <div className="flex flex-wrap gap-2">
         {photos.map((p, i) => (

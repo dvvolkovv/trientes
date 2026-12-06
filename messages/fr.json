@@ -1764,7 +1764,6 @@
     "viewPublic": "Voir la page publique",
     "photos": "Photos du lieu",
     "photo": "Photo",
-    "ownListing": "Listing propre",
     "pointHiddenUntilCompanyApproved": "L'entreprise est encore en validation : le point n'apparaîtra ni sur la carte ni dans le compteur avant son approbation.",
     "delete": {
       "point": "Supprimer",
@@ -2122,10 +2121,7 @@
       "title": "Nécessite votre attention",
       "customers": "Messages des clients"
     },
-    "coinSearch": "Rechercher des cryptomonnaies",
-    "coinSearchEmpty": "Aucun résultat. Essayez le ticker.",
-    "companyCoinsHint": "Les points sans sélection propre héritent de ces cryptomonnaies. La modification de l'ensemble est transmise à un modérateur.",
-    "coinsInherited": "Aucune sélection — ce point affiche l'ensemble de l'entreprise : {coins}",
+    "coinsFromAcquiringHint": "Les pièces avec lesquelles un acheteur peut payer sont déterminées par le service de paiement, pas par vous. Connectez l’acceptation des paiements et votre fiche affichera sa liste en temps réel — d’ici là, elle indiquera simplement : nous acceptons la crypto.",
     "paymentMethods": "Autres moyens de payer",
     "bannerPreview": "Voici comment les visiteurs voient votre bannière. Un appui ouvre l'élément.",
     "dashboard": {
@@ -6007,7 +6003,7 @@
       "placeHere": "Emplacement"
     },
     "coinsFromAcquiring": "Cette liste provient du service d'acceptation de paiements Trientes : vous pouvez payer avec ces cryptos ici même.",
-    "coinsFromSeller": "Le vendeur indique ces cryptos. Le paiement est effectué en dehors de la plateforme.",
+    "cryptoNoList": "Le vendeur accepte la crypto. Le paiement est effectué en dehors de la plateforme ; la liste exacte des cryptomonnaies apparaîtra ici une fois que le vendeur aura activé l’acceptation des paiements Trientes.",
     "coinsStale": "Le service de paiement ne répond pas pour le moment, cette liste peut donc être obsolète.",
     "coinsTitle": "Moyens de paiement acceptés",
     "coinsCount": "Jetons: {count}"

@@ -206,16 +206,6 @@ export async function submitCompanyPoint(
   });
   if (pending >= MAX_PENDING_POINTS) return { ok: false as const, reason: "too_many_pending" as const };
 
-  // Заявить приём можно только одобренной карточки: иначе точка указывала бы
-  // на листинг, которого публично не существует.
-  if (v.data.acceptedCardIds.length > 0) {
-    const approved = await prisma.coinCard.count({
-      where: { id: { in: v.data.acceptedCardIds }, status: "APPROVED" },
-    });
-    if (approved !== v.data.acceptedCardIds.length) {
-      return { ok: false as const, reason: "coin_not_selectable" as const };
-    }
-  }
   const point = await prisma.companyPoint.create({
     data: {
       companyId: company.id,
@@ -230,8 +220,6 @@ export async function submitCompanyPoint(
       houseNumber: v.data.houseNumber,
       postalCode: v.data.postalCode,
       address: v.data.address,
-      acceptedCoinIds: v.data.acceptedCoinIds,
-      acceptedCardIds: v.data.acceptedCardIds,
       logoUrl: v.data.logoUrl,
       photos: v.data.photos.length ? (v.data.photos as unknown as Prisma.InputJsonValue) : undefined,
       openingHours: v.data.openingHours,
@@ -280,27 +268,16 @@ export async function updateCompanyPoint(
   const v = validateCompanyPoint(input);
   if (!v.ok) return { ok: false as const, reason: v.reason };
 
-  if (v.data.acceptedCardIds.length > 0) {
-    const approved = await prisma.coinCard.count({
-      where: { id: { in: v.data.acceptedCardIds }, status: "APPROVED" },
-    });
-    if (approved !== v.data.acceptedCardIds.length) {
-      return { ok: false as const, reason: "coin_not_selectable" as const };
-    }
-  }
-
   const needsModeration = pointEditNeedsModeration(
     {
       type: point.type, name: point.name, countryCode: point.countryCode, city: point.city,
       street: point.street, houseNumber: point.houseNumber, postalCode: point.postalCode,
       lat: point.lat, lon: point.lon,
-      acceptedCoinIds: point.acceptedCoinIds, acceptedCardIds: point.acceptedCardIds,
     },
     {
       type: v.data.type, name: v.data.name, countryCode: v.data.countryCode, city: v.data.city,
       street: v.data.street, houseNumber: v.data.houseNumber, postalCode: v.data.postalCode,
       lat: v.data.lat, lon: v.data.lon,
-      acceptedCoinIds: v.data.acceptedCoinIds, acceptedCardIds: v.data.acceptedCardIds,
     },
   );
 
@@ -318,8 +295,6 @@ export async function updateCompanyPoint(
       houseNumber: v.data.houseNumber,
       postalCode: v.data.postalCode,
       address: v.data.address,
-      acceptedCoinIds: v.data.acceptedCoinIds,
-      acceptedCardIds: v.data.acceptedCardIds,
       logoUrl: v.data.logoUrl,
       photos: v.data.photos.length ? (v.data.photos as unknown as Prisma.InputJsonValue) : undefined,
       openingHours: v.data.openingHours,

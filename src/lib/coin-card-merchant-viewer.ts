@@ -10,6 +10,7 @@ import {
   type MerchantCta,
 } from "@/lib/coin-card-merchant-cta";
 import { NOT_DELETED } from "@/lib/soft-delete";
+import { LIVE_PAY_LINK, acquiringAcceptsSymbol } from "@/lib/pay-link/acquiring-acceptance";
 
 /**
  * Без кеша — состояние зависит от сессии, а число точек должно обновляться
@@ -29,13 +30,22 @@ export async function getMerchantCta(cardId: string): Promise<MerchantCta> {
   if (memberships.length === 0) return { kind: "register_company" };
 
   const companyIds = memberships.map((m) => m.company.id);
+  // Принимает ли службу оплаты сама монета (решение владельца 6 декабря): нет —
+  // ни одна точка принимающей не считается, сколько бы их ни было.
+  const card = await prisma.coinCard.findUnique({ where: { id: cardId }, select: { symbol: true } });
+  const accepted = await acquiringAcceptsSymbol(card?.symbol ?? null);
   // Одним запросом: сколько точек каждой компании уже принимают эту карточку.
   const grouped = await prisma.companyPoint.groupBy({
     by: ["companyId"],
-    where: { companyId: { in: companyIds }, acceptedCardIds: { has: cardId }, ...NOT_DELETED },
+    // Приём монеты доказывает служба оплаты (решение владельца 6 декабря): точка
+    // считается принимающей, когда у предприятия живая ссылка приёма платежей и
+    // служба эту монету принимает. Своих отметок у точек больше нет.
+    where: { companyId: { in: companyIds }, company: { ...LIVE_PAY_LINK }, ...NOT_DELETED },
     _count: { _all: true },
   });
-  const byCompany = new Map(grouped.map((g) => [g.companyId, g._count._all]));
+  const byCompany = accepted
+    ? new Map(grouped.map((g) => [g.companyId, g._count._all]))
+    : new Map<string, number>();
 
   const rows: MerchantCompany[] = memberships.map((m) => ({
     id: m.company.id,

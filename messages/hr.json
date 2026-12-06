@@ -1764,7 +1764,6 @@
     "viewPublic": "Prikažite javnu stranicu",
     "photos": "Fotografije izloga",
     "photo": "Fotografija",
-    "ownListing": "Vlastito uvrštenje",
     "pointHiddenUntilCompanyApproved": "Ova tvrtka je još u pregledu: lokacija se neće prikazivati na karti niti u brojaču dok tvrtka ne bude odobrena.",
     "delete": {
       "point": "Izbrišite",
@@ -2122,10 +2121,7 @@
       "title": "Zahtijeva vašu pozornost",
       "customers": "Poruke kupaca"
     },
-    "coinSearch": "Pretražiti kovanice",
-    "coinSearchEmpty": "Ništa nije pronađeno. Pokušajte s tickerom.",
-    "companyCoinsHint": "Lokacije bez vlastitog odabira nasljeđuju ove kovanice. Promjena skupa ide moderatoru.",
-    "coinsInherited": "Ništa nije odabrano — ova lokacija prikazuje skup tvrtke: {coins}",
+    "coinsFromAcquiringHint": "O tome s kojim točno kovanicama kupac može platiti odlučuje pružatelj plaćanja, ne vi. Povežite prihvat plaćanja i vaša će kartica prikazati njegov trenutni popis — do tada će samo pisati: prihvaćamo kripto.",
     "paymentMethods": "Drugi načini plaćanja",
     "bannerPreview": "Ovako posjetitelji vide vaš banner. Dodirom se otvara stavka.",
     "dashboard": {
@@ -6007,7 +6003,7 @@
       "placeHere": "Lokacija"
     },
     "coinsFromAcquiring": "Ovaj popis dolazi iz usluge prihvata plaćanja Trientes: možete platiti ovim kovanicama izravno ovdje.",
-    "coinsFromSeller": "Prodavatelj navodi ove kovanice. Plaćanje se podmiruje izvan platforme.",
+    "cryptoNoList": "Prodavatelj prihvaća kripto. Plaćanje se podmiruje izvan platforme; točan popis kovanica pojavit će se ovdje kada prodavatelj poveže Trientes za prihvat plaćanja",
     "coinsStale": "Usluga plaćanja trenutačno ne odgovara, stoga ovaj popis može biti zastario.",
     "coinsTitle": "Čime možete platiti",
     "coinsCount": "Kovanice: {count}"

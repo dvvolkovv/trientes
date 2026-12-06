@@ -1764,7 +1764,6 @@
     "viewPublic": "공개 페이지 보기",
     "photos": "매장 사진",
     "photo": "사진",
-    "ownListing": "자체 상장",
     "pointHiddenUntilCompanyApproved": "이 회사는 아직 심사 중입니다. 승인될 때까지 지점은 지도와 집계에 표시되지 않습니다.",
     "delete": {
       "point": "삭제",
@@ -2122,10 +2121,7 @@
       "title": "주의가 필요합니다",
       "customers": "고객 메시지"
     },
-    "coinSearch": "코인 검색",
-    "coinSearchEmpty": "찾은 항목이 없습니다. 티커로 시도해 보세요.",
-    "companyCoinsHint": "개별 선택이 없는 지점은 이 코인들을 따릅니다. 세트 변경은 모더레이터에게 전달됩니다.",
-    "coinsInherited": "선택된 항목이 없음 — 이 지점은 회사 세트를 표시합니다: {coins}",
+    "coinsFromAcquiringHint": "구매자가 정확히 어떤 코인으로 결제할 수 있는지는 귀하가 아니라 결제 서비스가 결정합니다. 결제 수납을 연동하면 카드에 실시간 목록이 표시됩니다 — 그전까지는 간단히 이렇게 표시됩니다: 암호화폐를 받습니다",
     "paymentMethods": "다른 결제 수단",
     "bannerPreview": "방문자가 배너를 이렇게 봅니다. 탭하면 항목이 열립니다.",
     "dashboard": {
@@ -6007,7 +6003,7 @@
       "placeHere": "위치"
     },
     "coinsFromAcquiring": "이 목록은 Trientes 결제 수납에서 가져온 것입니다: 여기에서 바로 이 코인들로 결제할 수 있습니다.",
-    "coinsFromSeller": "판매자가 이 코인들을 명시했습니다. 결제는 플랫폼 밖에서 정산됩니다.",
+    "cryptoNoList": "판매자는 암호화폐 결제를 받습니다. 결제는 플랫폼 외부에서 정산되며; 판매자가 Trientes 결제 수락을 연결하면 정확한 코인 목록이 여기에 표시됩니다.",
     "coinsStale": "결제 서비스가 현재 응답하지 않아 이 목록이 오래되었을 수 있습니다.",
     "coinsTitle": "결제 가능한 코인",
     "coinsCount": "코인: {count}"

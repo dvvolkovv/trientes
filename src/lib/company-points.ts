@@ -6,7 +6,10 @@ import { readPointOffers } from "@/lib/products/offers-read";
 import { localizedProse } from "@/lib/localized-prose";
 import type { AcceptedCoin, Bbox, CoinSelector, Poi, PoiLayer, Social } from "@/lib/crypto-map";
 import { effectiveCategory } from "@/lib/merchant-categories";
-import { inheritedCoins, inheritedHours } from "@/lib/company-inherit";
+import { inheritedHours } from "@/lib/company-inherit";
+import { LIVE_PAY_LINK, acquiringSymbols, livePayLink } from "@/lib/pay-link/acquiring-acceptance";
+import { resolveAcquiringCoins } from "@/lib/pay-link/acquiring-coins";
+import { readAcquiringTerms } from "@/lib/pay-link/terms-cache";
 import { parsePublicFields, publicFieldOn, type PublicFields } from "@/lib/company-public-fields";
 
 // Shape returned by the prisma query in fetchApprovedPointsInBbox (point + its company).
@@ -17,7 +20,7 @@ export type PointWithCompany = Prisma.CompanyPointGetPayload<{
         displayName: true; logoUrl: true; website: true; socials: true;
         description: true; email: true; phone: true; category: true;
         hours: true; timezone: true; publicFields: true;
-        acceptedCoinIds: true; acceptedCardIds: true;
+        acceptsCrypto: true; payLink: { select: { hiddenAt: true } };
         returnPolicy: true; returnDays: true;
         registrationNumber: true; taxNumber: true;
       };
@@ -34,7 +37,10 @@ export const POI_COMPANY_SELECT = {
   displayName: true, logoUrl: true, website: true, socials: true,
   description: true, email: true, phone: true, category: true,
   hours: true, timezone: true, publicFields: true,
-  acceptedCoinIds: true, acceptedCardIds: true,
+  // Монеты больше не заявляются (решение владельца 6 декабря): у предприятия
+  // остался факт приёма, а список отдаёт служба оплаты — значит фиду нужна
+  // ссылка оплаты, а не прежние отметки.
+  acceptsCrypto: true, payLink: { select: { hiddenAt: true } },
   returnPolicy: true, returnDays: true,
   registrationNumber: true, taxNumber: true,
 } as const;
@@ -67,14 +73,6 @@ function asSocials(raw: unknown): Social[] {
   return out;
 }
 
-/** Тикеры, имена и логотипы для чипсов — один справочник на весь ответ фида. */
-export type CoinRegistry = {
-  coins: Map<string, { symbol: string; name: string; logoUrl: string | null; slug: string }>;
-  cards: Map<string, { symbol: string; name: string; logoUrl: string | null; slug: string }>;
-};
-
-export const EMPTY_COIN_REGISTRY: CoinRegistry = { coins: new Map(), cards: new Map() };
-
 /** Не больше пяти, как в форме точки, и только http(s) — те же правила, что у `socials`. */
 function asPhotos(raw: unknown): string[] {
   if (!Array.isArray(raw)) return [];
@@ -98,37 +96,14 @@ function asPhotos(raw: unknown): string[] {
 }
 
 /**
- * Монеты, которые компания заявила у этой точки. Монета, которой нет в
- * справочнике, выпадает молча: чипс без тикера и логотипа ничего не сообщает.
+ * Монеты службы оплаты для точки (решение владельца 6 декабря).
+ *
+ * `null` — у предприятия нет живого приёма платежей или служба молчит: тогда
+ * карточка говорит «берём криптовалюту» и ни одной монеты не называет. Прежний
+ * справочник заявленных монет убран целиком: отметки продавца публично больше
+ * не читаются нигде.
  */
-function acceptedCoinsFor(sets: { coins: string[]; cards: string[] }, registry: CoinRegistry): AcceptedCoin[] {
-  const out: AcceptedCoin[] = [];
-  for (const id of sets.coins) {
-    const row = registry.coins.get(id);
-    if (!row) continue;
-    out.push({
-      key: id,
-      symbol: row.symbol.toUpperCase(),
-      name: row.name,
-      logoUrl: row.logoUrl,
-      slug: row.slug,
-      own: false,
-    });
-  }
-  for (const id of sets.cards) {
-    const row = registry.cards.get(id);
-    if (!row) continue;
-    out.push({
-      key: id,
-      symbol: row.symbol.toUpperCase(),
-      name: row.name,
-      logoUrl: row.logoUrl,
-      slug: row.slug,
-      own: true,
-    });
-  }
-  return out;
-}
+export type AcquiringFeed = { coins: AcceptedCoin[]; acceptsSelected: boolean } | null;
 
 /**
  * Точка предприятия в том же виде `Poi`, что и точка зеркала BTC Map, — чтобы
@@ -146,7 +121,7 @@ function acceptedCoinsFor(sets: { coins: string[]; cards: string[] }, registry: 
 export function companyPointToPoi(
   p: PointWithCompany,
   selector: CoinSelector,
-  registry: CoinRegistry = EMPTY_COIN_REGISTRY,
+  acquiring: AcquiringFeed = null,
 ): Poi {
   const show: PublicFields = parsePublicFields(p.company.publicFields, {
     // У точки на карте адрес и так виден, поэтому контекст «точки есть»: иначе
@@ -165,12 +140,11 @@ export function companyPointToPoi(
         { hours: p.company.hours, timezone: p.company.timezone },
       )
     : ({ hours: null, timezone: null, from: null } as ReturnType<typeof inheritedHours>);
-  const coins = show.coins
-    ? inheritedCoins(
-        { coins: p.acceptedCoinIds ?? [], cards: p.acceptedCardIds ?? [] },
-        { coins: p.company.acceptedCoinIds ?? [], cards: p.company.acceptedCardIds ?? [] },
-      )
-    : ({ coins: [], cards: [], from: null } as ReturnType<typeof inheritedCoins>);
+  // Приём крипты — один факт предприятия, а подробности приходят от службы
+  // оплаты. Выключатель витрины «монеты» гасит и то и другое.
+  const payLinkLive = livePayLink(p.company);
+  const acceptsCrypto = show.coins && (p.company.acceptsCrypto || payLinkLive);
+  const feed = show.coins && payLinkLive ? acquiring : null;
   const website = show.website ? (p.website ?? p.company.website ?? null) : null;
   const description = show.description ? (p.description ?? p.company.description ?? null) : null;
   return {
@@ -191,15 +165,14 @@ export function companyPointToPoi(
     hoursFrom: hours.from,
     address: p.address,
     lightning: false,
-    // Своя карточка и монета CoinGecko живут в разных пространствах id, поэтому
-    // сверяются с разными массивами и никогда не путаются между собой.
-    coinSpecific:
-      selector.kind === "card"
-        ? coins.cards.includes(selector.cardId)
-        : coins.coins.includes(selector.coinId.toLowerCase()),
-    acceptedCoins: acceptedCoinsFor(coins, registry),
-    // Своя точка называет монеты по именам, поэтому «какая-то крипта» ей не нужна.
-    acceptedGeneric: false,
+    // «Принимают выбранную монету» — факт службы оплаты, а не отметка
+    // продавца: толщина каёмки булавки обещает приём, и обещать его словом
+    // продавца мы больше не станем.
+    coinSpecific: feed?.acceptsSelected ?? false,
+    acceptedCoins: feed?.coins ?? [],
+    // Монет не называем — значит честное «какая-то крипта»: раньше у своей
+    // точки всегда был список, теперь его может не быть вовсе.
+    acceptedGeneric: acceptsCrypto,
     photos,
     website,
     openingHours: show.hours ? p.openingHours : null,
@@ -296,6 +269,33 @@ export async function fetchClaimedOsmKeysInBbox(bbox: Bbox): Promise<Set<string>
   return new Set(rows.map((r) => r.osmId).filter((v): v is string => Boolean(v)));
 }
 
+/**
+ * Принимает ли служба оплаты выбранную монету. Тикер берётся из нашего каталога
+ * (карточка или строка монеты), сверка — по тикеру, как в `resolveAcquiringCoins`.
+ *
+ * Молчание службы считается «нет»: обещать приём, не зная списка, нельзя.
+ */
+async function acquiringAcceptsSelector(selector: CoinSelector): Promise<boolean> {
+  const symbols = await acquiringSymbols();
+  if (!symbols || symbols.size === 0) return false;
+  const row =
+    selector.kind === "card"
+      ? await prisma.coinCard.findUnique({ where: { id: selector.cardId }, select: { symbol: true } })
+      : await prisma.coin.findUnique({ where: { id: selector.coinId }, select: { symbol: true } });
+  return row ? symbols.has(row.symbol.toUpperCase()) : false;
+}
+
+/** Монеты службы словами плюс признак «выбранная среди них». */
+async function readAcquiringFeed(selector: CoinSelector): Promise<AcquiringFeed> {
+  const read = await readAcquiringTerms();
+  if (!read) return null;
+  const [coins, acceptsSelected] = await Promise.all([
+    resolveAcquiringCoins(read.terms.coins),
+    acquiringAcceptsSelector(selector),
+  ]);
+  return { coins, acceptsSelected };
+}
+
 export async function fetchApprovedPointsInBbox(
   bbox: Bbox,
   selector: CoinSelector,
@@ -308,34 +308,26 @@ export async function fetchApprovedPointsInBbox(
   locale?: string,
 ): Promise<Poi[]> {
   if (onlyPointIds && onlyPointIds.length === 0) return [];
+  // Режим карточки: «все точки с флажком» для своего листинга бесполезны — его
+  // принимают единицы, — поэтому фид оставляет только те, где эту монету
+  // действительно принимают.
+  //
+  // Решение владельца 6 декабря: приём доказывает **служба оплаты**, а не
+  // отметка продавца. Служба монету не принимает (или молчит) — точек нет ни
+  // одной: это честнее булавки, обещающей приём, которого нет. Фильтр по товару
+  // монету не применяет вовсе (правило BC).
+  const cardMode = selector.kind === "card" && !onlyPointIds;
+  if (cardMode && !(await acquiringAcceptsSelector(selector))) return [];
   const rows = await prisma.companyPoint.findMany({
     where: {
       status: "APPROVED",
-      company: PUBLIC_COMPANY,
+      company: cardMode ? { ...PUBLIC_COMPANY, ...LIVE_PAY_LINK } : PUBLIC_COMPANY,
       deletedAt: null,
       // Снятая надзором точка с карты уходит; статус APPROVED при этом цел.
       suspendedAt: null,
       lat: { gte: bbox.minLat, lte: bbox.maxLat },
       lon: { gte: bbox.minLon, lte: bbox.maxLon },
       ...(onlyPointIds ? { id: { in: [...onlyPointIds] } } : {}),
-      // Монета при фильтре по товару не применяется: человек ищет товар, а чем за него
-      // заплатить — отдельный вопрос, и ответ на него стоит в карточке точки.
-      //
-      // Слайс BX: точка **без своего набора** принимает то, что заявило предприятие,
-      // — и отбор обязан это учитывать, иначе унаследованная монета видна в
-      // карточке, но точка не попадает в выборку «показывать только с этой монетой».
-      ...(selector.kind === "card" && !onlyPointIds
-        ? {
-            OR: [
-              { acceptedCardIds: { has: selector.cardId } },
-              {
-                acceptedCardIds: { isEmpty: true },
-                acceptedCoinIds: { isEmpty: true },
-                company: { acceptedCardIds: { has: selector.cardId } },
-              },
-            ],
-          }
-        : {}),
     },
     take: 500,
     include: {
@@ -346,42 +338,14 @@ export async function fetchApprovedPointsInBbox(
       },
     },
   });
-  // Один запрос на весь кадр, а не на точку: в кадре бывает двести точек, и
-  // справочник на каждую превратил бы фид в двести запросов.
-  // Справочник собирается по **унаследованному** набору: монета предприятия,
-  // которой нет ни у одной точки своим списком, иначе выпала бы из справочника и
-  // чипс в карточке не нарисовался бы вовсе.
-  const sets = rows.map((r) =>
-    inheritedCoins(
-      { coins: r.acceptedCoinIds ?? [], cards: r.acceptedCardIds ?? [] },
-      { coins: r.company.acceptedCoinIds ?? [], cards: r.company.acceptedCardIds ?? [] },
-    ),
-  );
-  const coinIds = Array.from(new Set(sets.flatMap((s) => s.coins)));
-  const cardIds = Array.from(new Set(sets.flatMap((s) => s.cards)));
-  const [coinRows, cardRows] = await Promise.all([
-    coinIds.length
-      ? prisma.coin.findMany({
-          where: { id: { in: coinIds } },
-          select: { id: true, symbol: true, name: true, logoUrl: true, slug: true },
-        })
-      : Promise.resolve([]),
-    cardIds.length
-      ? prisma.coinCard.findMany({
-          where: { id: { in: cardIds }, status: "APPROVED" },
-          select: { id: true, symbol: true, name: true, logoUrl: true, slug: true },
-        })
-      : Promise.resolve([]),
-  ]);
-  const registry: CoinRegistry = {
-    coins: new Map(
-      coinRows.map((c) => [c.id, { symbol: c.symbol, name: c.name, logoUrl: c.logoUrl, slug: c.slug }]),
-    ),
-    cards: new Map(
-      cardRows.map((c) => [c.id, { symbol: c.symbol, name: c.name, logoUrl: c.logoUrl, slug: c.slug }]),
-    ),
-  };
-  const pois = rows.map((r) => companyPointToPoi(r, selector, registry));
+  // Монеты службы — один список на весь кадр, а не на точку: в кадре бывает
+  // двести точек, и запрос на каждую превратил бы фид в двести запросов (дефект
+  // производительности AD). Список один и тот же у всех предприятий: служба
+  // принимает то, что принимает.
+  const acquiringFeed: AcquiringFeed = rows.some((r) => livePayLink(r.company))
+    ? await readAcquiringFeed(selector)
+    : null;
+  const pois = rows.map((r) => companyPointToPoi(r, selector, acquiringFeed));
   // Описание на языке страницы (слайс BX). Прежде карточка с карты показывала
   // немецкий текст там, где витрина того же предприятия показывала русский: один
   // текст не может быть переведён в одном месте и не переведён в другом. Берём

@@ -7,7 +7,6 @@ import { isIndustry, INDUSTRY_CUSTOM_MAX } from "@/lib/industries";
 import { isLogoFit, isLogoShape } from "@/lib/company-logo";
 import { hasLink } from "@/lib/promos/rules";
 import { normalizeRequisite } from "@/lib/company-requisites";
-import { splitIdList } from "@/lib/id-list";
 import { parsePaymentMethods } from "@/lib/payment-methods";
 
 const POINT_TYPES = ["SHOP", "ATM", "POS", "SALES_OFFICE", "COMPANY", "ONLINE"] as const;
@@ -131,11 +130,13 @@ export type CompanyProfileInput = {
   /** Слайс BV: публичные реквизиты. Класс правки — документальный. */
   registrationNumber?: string | null;
   taxNumber?: string | null;
-  /** Слайс BX: набор монет предприятия, который наследуют его точки. */
-  acceptedCoinIds?: string[] | null;
+  /**
+   * Принимает ли предприятие криптовалюту (решение владельца 6 декабря). Набор
+   * монет не спрашивается вовсе: его отдаёт служба оплаты.
+   */
+  acceptsCrypto?: boolean | null;
   /** Способы оплаты помимо монет (слайс BY): свободное поле, реестр закрытый. */
   paymentMethods?: string[] | null;
-  acceptedCardIds?: string[] | null;
 };
 export type ValidatedProfile = {
   legalName: string; displayName: string; description: string | null;
@@ -147,8 +148,8 @@ export type ValidatedProfile = {
   logoShape: string | null; logoFit: string | null;
   hours: WeekHours | null; timezone: string | null;
   registrationNumber: string | null; taxNumber: string | null;
-  /** Слайс BX: набор монет предприятия, который наследуют его точки. */
-  acceptedCoinIds: string[]; acceptedCardIds: string[]; paymentMethods: string[];
+  /** Факт приёма крипты (решение владельца 6 декабря) вместо набора монет. */
+  acceptsCrypto: boolean; paymentMethods: string[];
 };
 export type ProfileResult =
   | { ok: true; data: ValidatedProfile }
@@ -246,8 +247,7 @@ export function validateCompanyProfile(input: CompanyProfileInput): ProfileResul
       registrationNumber: reg.value, taxNumber: tax.value,
       // Набор монет предприятия (слайс BX). Ключи чистим тем же правилом, что в
       // правке: пустые строки и повторы до базы доезжать не должны.
-      acceptedCoinIds: [...new Set(splitIdList(input.acceptedCoinIds))],
-      acceptedCardIds: [...new Set(splitIdList(input.acceptedCardIds))],
+      acceptsCrypto: Boolean(input.acceptsCrypto),
       // Способы оплаты (слайс BY): выдуманный ключ выбрасывается молча — реестр
       // закрытый, а на витрине он был бы пустым чипом.
       paymentMethods: parsePaymentMethods(input.paymentMethods),
@@ -267,8 +267,6 @@ export type CompanyPointInput = {
   houseNumber?: string | null;
   postalCode?: string | null;
   address?: string | null;
-  acceptedCoinIds?: string[] | null;
-  acceptedCardIds?: string[] | null;
   logoUrl?: string | null;
   photos?: { url: string; label?: string | null }[] | null;
   openingHours?: string | null;
@@ -286,7 +284,9 @@ export type ValidatedPoint = {
   lat: number | null; lon: number | null;
   countryCode: string | null; city: string | null; street: string | null;
   houseNumber: string | null; postalCode: string | null;
-  address: string | null; acceptedCoinIds: string[]; acceptedCardIds: string[];
+  // Монеты у точки не заявляются (решение владельца 6 декабря): приём крипты —
+  // факт предприятия, а список монет отдаёт служба оплаты.
+  address: string | null;
   logoUrl: string | null;
   photos: PointPhoto[];
   openingHours: string | null; phone: string | null; website: string | null;
@@ -360,14 +360,6 @@ export function validateCompanyPoint(input: CompanyPointInput): PointResult {
   if (website === "invalid") return { ok: false, reason: "website_invalid" };
   const logoUrl = normalizeOwnOrRemoteUrl(input.logoUrl);
   if (logoUrl === "invalid") return { ok: false, reason: "logo_invalid" };
-  const acceptedCoinIds = Array.from(
-    new Set((input.acceptedCoinIds ?? []).map((c) => c.trim().toLowerCase()).filter(Boolean)),
-  );
-  // Id карточки — это cuid, регистр значащий. В отличие от id CoinGecko его
-  // нельзя приводить к нижнему регистру: ссылка перестанет совпадать.
-  const acceptedCardIds = Array.from(
-    new Set((input.acceptedCardIds ?? []).map((c) => String(c).trim()).filter(Boolean)),
-  ).slice(0, MAX_ACCEPTED_CARDS);
   const structured: StructuredAddress = {
     countryCode: normalizeCountryCode(input.countryCode),
     city: t(input.city), street: t(input.street),
@@ -411,7 +403,7 @@ export function validateCompanyPoint(input: CompanyPointInput): PointResult {
     ok: true,
     data: {
       type, name, description: t(input.description), lat, lon, ...structured, address,
-      acceptedCoinIds, acceptedCardIds, logoUrl,
+      logoUrl,
       photos: sanitizePointPhotos(input.photos),
       openingHours: t(input.openingHours), phone: t(input.phone), website,
       hours, timezone, category: rawCategory,

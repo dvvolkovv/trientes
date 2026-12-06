@@ -8,7 +8,7 @@ import { useTranslations } from "next-intl";
 import { addStaticMapAttribution, MAPLIBRE_ATTRIBUTION_OPTIONS } from "@/lib/maplibre-attribution";
 import { tryCreateMap } from "@/lib/maplibre-map";
 import { basemapStyle } from "@/lib/basemap";
-import { CoinPicker, type PickerCoin } from "@/components/business/coin-picker";
+import type { PickerCoin } from "@/components/business/coin-picker";
 import { PAYMENT_METHODS } from "@/lib/payment-methods";
 import { placeQueryOrder } from "@/lib/geocode-place";
 import { hasCyrillic } from "@/lib/translit";
@@ -405,17 +405,6 @@ export function AdPlaceField({
             );
           })}
         </div>
-        <CoinPicker
-          coins={[...cards, ...coins]}
-          selected={[...value.placeAcceptedCardIds, ...value.placeAcceptedCoinIds]}
-          onToggle={(id) => {
-            const isCard = cards.some((c) => c.id === id);
-            if (isCard) onChange({ placeAcceptedCardIds: toggle(value.placeAcceptedCardIds, id) });
-            else onChange({ placeAcceptedCoinIds: toggle(value.placeAcceptedCoinIds, id) });
-          }}
-          searchLabel={t("placeCoinSearch")}
-          emptyLabel={t("placeCoinEmpty")}
-        />
       </div>
     </div>
   );

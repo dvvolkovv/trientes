@@ -60,7 +60,6 @@ export function PoiPaneCard({
   const tcp = useTranslations("companyPublic");
   const website = safeHttpUrl(poi.website);
   const photo = usePoiPhoto(poi, website);
-  const hasAccepted = poi.acceptedCoins.length > 0 || poi.acceptedGeneric || poi.lightning;
   const [photoOpen, setPhotoOpen] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
   // Жалоба — только на нашу точку: чужую мы снять не можем (см. reportablePointId).
@@ -75,6 +74,12 @@ export function PoiPaneCard({
   // фиде несёт префикс `company/`, в карточке он без него.
   const thisPointId = poi.id.startsWith("company/") ? poi.id.slice("company/".length) : null;
   const otherPoints = (card?.points ?? []).filter((p) => p.id !== thisPointId);
+  // Наша точка: приём крипты — факт карточки предприятия (решение владельца
+  // 6 декабря). Точка зеркала BTC Map карточки не имеет, и там остаются теги
+  // OSM: это чужой факт о месте, а не отметка нашего продавца.
+  const hasAccepted = card
+    ? card.acceptsCrypto
+    : poi.acceptedCoins.length > 0 || poi.acceptedGeneric || poi.lightning;
 
   return (
     <div className="pb-4">
@@ -141,11 +146,15 @@ export function PoiPaneCard({
                 с подключённым приёмом платежей список приходит от службы оплаты,
                 и отметки точки тогда не читаются вовсе — иначе на одной карточке
                 два списка, и один из них врёт. */}
+            {/* Монеты — только от службы оплаты (решение владельца 6 декабря).
+                У точки зеркала BTC Map карточки предприятия нет вовсе, и там
+                список приходит из тегов OSM: это чужой факт о месте, а не
+                отметка нашего продавца, и его мы по-прежнему передаём. */}
             <CardPayWays
-              coins={card?.coinsFrom === "acquiring" ? card.coins : poi.acceptedCoins}
+              acceptsCrypto={card ? card.acceptsCrypto : poi.acceptedGeneric || poi.acceptedCoins.length > 0}
+              coins={card ? card.coins : poi.acceptedCoins}
               payments={card?.payments ?? []}
               locale={locale}
-              from={card?.coinsFrom}
               stale={card?.coinsStale ?? false}
             />
             {(poi.acceptedGeneric && poi.acceptedCoins.length === 0) || poi.lightning ? (

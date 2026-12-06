@@ -1764,7 +1764,6 @@
     "viewPublic": "View public page",
     "photos": "Storefront photos",
     "photo": "Photo",
-    "ownListing": "Self-listed",
     "pointHiddenUntilCompanyApproved": "This company is still under review: the location will not appear on the map or in the counter until the company is approved.",
     "delete": {
       "point": "Delete",
@@ -2122,10 +2121,7 @@
       "title": "Needs your attention",
       "customers": "Customer messages"
     },
-    "coinSearch": "Search coins",
-    "coinSearchEmpty": "Nothing found. Try the ticker.",
-    "companyCoinsHint": "Points without their own selection inherit these coins. Changing the set goes to a moderator.",
-    "coinsInherited": "Nothing selected — this point shows the company set: {coins}",
+    "coinsFromAcquiringHint": "Which coins exactly a buyer can pay with is decided by the payment service, not by you. Connect payment acceptance and your card will show its live list — until then it says simply: we accept crypto.",
     "paymentMethods": "Other ways to pay",
     "bannerPreview": "This is how visitors see your banner. Tapping it opens the item.",
     "dashboard": {
@@ -6007,7 +6003,7 @@
       "placeHere": "Location"
     },
     "coinsFromAcquiring": "This list comes from Trientes payment acceptance: you can pay with these coins right here.",
-    "coinsFromSeller": "The seller states these coins. Payment is settled outside the platform.",
+    "cryptoNoList": "The seller accepts crypto. Payment is settled outside the platform; the exact list of coins appears here once the seller connects Trientes payment acceptance.",
     "coinsStale": "The payment service is not answering right now, so this list may be out of date.",
     "coinsTitle": "What you can pay with",
     "coinsCount": "Coins: {count}"

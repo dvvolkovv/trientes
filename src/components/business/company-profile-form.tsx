@@ -12,7 +12,7 @@ import { LOGO_FITS, LOGO_SHAPES, logoBoxClass, logoImageClass } from "@/lib/comp
 import { HoursEditor } from "@/components/business/hours-editor";
 import { defaultWeek, isEmptyWeek, type WeekHours } from "@/lib/opening-hours";
 import { timezoneForCountry } from "@/lib/timezones";
-import { CoinPicker, type PickerCoin } from "@/components/business/coin-picker";
+
 import { PAYMENT_METHODS } from "@/lib/payment-methods";
 
 type Initial = {
@@ -50,11 +50,8 @@ export function CompanyProfileForm({
   backHref,
   initialHours,
   initialTimezone,
-  coins,
-  cards,
-  initialCoinIds,
+  initialAcceptsCrypto = false,
   initialPaymentMethods,
-  initialCardIds,
   acquiringCoins = [],
 }: {
   companyId: string;
@@ -64,17 +61,14 @@ export function CompanyProfileForm({
   /** Часы конторы (слайс BU). Расписание строкой не правится, поэтому своё поле. */
   initialHours?: WeekHours | null;
   initialTimezone?: string | null;
-  /** Монеты каталога и одобренные собственные листинги (слайс BX). */
-  coins: PickerCoin[];
-  cards: PickerCoin[];
-  initialCoinIds?: string[];
-  initialCardIds?: string[];
+  /** Принимает ли предприятие криптовалюту — один факт вместо набора монет. */
+  initialAcceptsCrypto?: boolean;
   /** Способы оплаты помимо монет (слайс BY): свободное поле. */
   initialPaymentMethods?: string[];
   /**
    * Тикеры, которые принимает эквайринг (ТЗ § 1). Непустой список означает, что
-   * приём платежей подключён: тогда монеты не отмечаются вовсе — их называет
-   * служба оплаты, и отметки продавца покупателю не показываются.
+   * приём платежей подключён: тогда карточка называет монеты словами службы.
+   * Пусто — приём не подключён, и подробностей у нас нет.
    */
   acquiringCoins?: string[];
 }) {
@@ -89,16 +83,11 @@ export function CompanyProfileForm({
   const [docs, setDocs] = useState<Doc[]>([]);
   const [uploading, setUploading] = useState(false);
   const [logoUploading, setLogoUploading] = useState(false);
-  // Монеты предприятия (слайс BX): их наследуют точки без своего набора. Поле
-  // модерируемое — поэтому уходит тем же путём, что витринное имя.
-  const [pickedCoins, setPickedCoins] = useState<string[]>(initialCoinIds ?? []);
-  const [pickedCards, setPickedCards] = useState<string[]>(initialCardIds ?? []);
-  // Принимает ли предприятие криптовалюту вообще (ТЗ § 1) — первый и единственный
-  // вопрос ранних шагов. Включённым считается то, что уже сказано данными:
-  // отмеченные монеты или подключённый приём платежей.
-  const [acceptsCrypto, setAcceptsCrypto] = useState(
-    (initialCoinIds?.length ?? 0) > 0 || (initialCardIds?.length ?? 0) > 0 || acquiringCoins.length > 0,
-  );
+  // Принимает ли предприятие криптовалюту — **единственный** вопрос про крипту
+  // (решение владельца 6 декабря). Выбор монет убран: чем именно можно
+  // заплатить, знает только служба оплаты, а отметки продавца были обещанием,
+  // которое он исполнить не мог.
+  const [acceptsCrypto, setAcceptsCrypto] = useState(initialAcceptsCrypto);
   // Способы оплаты помимо монет (слайс BY) — свободное поле, применяется сразу.
   const [payments, setPayments] = useState<string[]>(initialPaymentMethods ?? []);
   const [hours, setHours] = useState<WeekHours | null>(initialHours ?? null);
@@ -171,8 +160,7 @@ export function CompanyProfileForm({
           // Пустое расписание — это «часов нет», а не семь закрытых дней.
           hours: hours && !isEmptyWeek(hours) ? hours : null,
           timezone: timezone || null,
-          acceptedCoinIds: pickedCoins,
-          acceptedCardIds: pickedCards,
+          acceptsCrypto,
           paymentMethods: payments,
         },
         docs,
@@ -215,26 +203,16 @@ export function CompanyProfileForm({
           <label className={label} htmlFor="company-description">{t("description")}</label>
           <textarea id="company-description" className={input} value={f.description} onChange={set("description")} rows={4} />
         </div>
-        {/* Монеты предприятия (слайс BX, упрощение по ТЗ § 1).
-            Первый шаг — один переключатель: принимаете ли вы криптовалюту
-            вообще. Выбор монет за ним, потому что на ранних шагах он и был
-            лишним: предприниматель отмечал монеты из полного списка, а
-            заплатить ими было нельзя. У магазина с подключённым приёмом
-            платежей выбора нет вовсе — список отдаёт служба оплаты. */}
+        {/* Приём криптовалюты — один переключатель (решение владельца 6 декабря).
+            Набора монет здесь больше нет: его отдаёт служба оплаты, и пока
+            приём платежей не подключён, карточка говорит ровно «берём
+            криптовалюту». Подключён — рядом стоит живой список службы, и он
+            обновляется сам. */}
         <div className="space-y-2">
           <span className={label}>{t("acceptedCoins")}</span>
           <button
             type="button"
-            onClick={() => {
-              const next = !acceptsCrypto;
-              setAcceptsCrypto(next);
-              // Выключили — отметки снимаются: «принимаем, но ни одной монеты»
-              // это не состояние, а забытая галочка.
-              if (!next) {
-                setPickedCoins([]);
-                setPickedCards([]);
-              }
-            }}
+            onClick={() => setAcceptsCrypto((v) => !v)}
             disabled={pending}
             aria-pressed={acceptsCrypto}
             className={`flex min-h-[44px] w-full items-center justify-between gap-3 rounded-[14px] border px-3.5 text-[13px] font-semibold transition-colors ${
@@ -244,49 +222,27 @@ export function CompanyProfileForm({
             <span>{t("acceptsCrypto")}</span>
             <span aria-hidden>{acceptsCrypto ? "✓" : "—"}</span>
           </button>
-          {acceptsCrypto && acquiringCoins.length > 0 ? (
+          {acceptsCrypto ? (
             <div className="rounded-[14px] border border-hairline bg-bg-tint p-3">
-              <p className="text-[12px] text-muted-strong">{t("acquiringCoinsHint")}</p>
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                {acquiringCoins.map((symbol) => (
-                  <span
-                    key={symbol}
-                    className="num rounded-full border border-hairline bg-card px-2.5 py-1 text-[12px] font-semibold"
-                  >
-                    {symbol}
-                  </span>
-                ))}
-              </div>
+              <p className="text-[12px] text-muted-strong">
+                {acquiringCoins.length > 0 ? t("acquiringCoinsHint") : t("coinsFromAcquiringHint")}
+              </p>
+              {acquiringCoins.length > 0 ? (
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {acquiringCoins.map((symbol) => (
+                    <span
+                      key={symbol}
+                      className="num rounded-full border border-hairline bg-card px-2.5 py-1 text-[12px] font-semibold"
+                    >
+                      {symbol}
+                    </span>
+                  ))}
+                </div>
+              ) : null}
             </div>
           ) : null}
         </div>
-        <div className={acceptsCrypto && acquiringCoins.length === 0 ? "space-y-2" : "hidden"}>
-          <p className="text-[11px] text-muted">{t("companyCoinsHint")}</p>
-          <CoinPicker
-            coins={coins}
-            selected={pickedCoins}
-            onToggle={(id) =>
-              setPickedCoins((a) => (a.includes(id) ? a.filter((x) => x !== id) : [...a, id]))
-            }
-            searchLabel={t("coinSearch")}
-            emptyLabel={t("coinSearchEmpty")}
-            disabled={pending}
-          />
-          {cards.length > 0 ? (
-            <>
-              <span className={label}>{t("ownListing")}</span>
-              <CoinPicker
-                coins={cards}
-                selected={pickedCards}
-                onToggle={(id) =>
-                  setPickedCards((a) => (a.includes(id) ? a.filter((x) => x !== id) : [...a, id]))
-                }
-                searchLabel={t("coinSearch")}
-                emptyLabel={t("coinSearchEmpty")}
-                disabled={pending}
-              />
-            </>
-          ) : null}
+        <div className="space-y-2">
           {/* Чем ещё платят (слайс BY). Свободное поле: оно не фильтрует карту и
               не меняет ни места, ни хозяина — а неправда ловится жалобой. */}
           <span className={label}>{t("paymentMethods")}</span>

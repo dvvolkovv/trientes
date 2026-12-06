@@ -1764,7 +1764,6 @@
     "viewPublic": "Genel sayfayı aç",
     "photos": "İşyeri fotoğrafları",
     "photo": "Fotoğraf",
-    "ownListing": "Kendi listelemesi",
     "pointHiddenUntilCompanyApproved": "Şirket hâlâ incelemede: onaylanana kadar nokta haritada ve sayaçta görünmez.",
     "delete": {
       "point": "Sil",
@@ -2122,10 +2121,7 @@
       "title": "Dikkatinizi gerektiriyor",
       "customers": "Müşteri mesajları"
     },
-    "coinSearch": "Coinleri ara",
-    "coinSearchEmpty": "Hiçbir şey bulunamadı. Ticker'ı deneyin.",
-    "companyCoinsHint": "Kendi seçimi olmayan noktalar bu coinleri devralır. Seti değiştirmek moderatöre gider.",
-    "coinsInherited": "Hiçbir şey seçilmedi — bu nokta şirket setini gösterir: {coins}",
+    "coinsFromAcquiringHint": "Bir alıcının tam olarak hangi coinlerle ödeme yapabileceğine ödeme hizmeti karar verir, siz değil. Ödeme kabulünü bağlayın, kartınız canlı listesini gösterecek — o zamana kadar yalnızca şunu yazar: kripto kabul ediyoruz",
     "paymentMethods": "Diğer ödeme yöntemleri",
     "bannerPreview": "Ziyaretçiler afişinizi bu şekilde görür. Üzerine dokunmak öğeyi açar.",
     "dashboard": {
@@ -6007,7 +6003,7 @@
       "placeHere": "Konum"
     },
     "coinsFromAcquiring": "Bu liste Trientes ödeme kabulünden gelir: bu coinlerle burada ödeme yapabilirsiniz.",
-    "coinsFromSeller": "Satıcı bu coinleri belirtir. Ödeme platform dışında gerçekleşir.",
+    "cryptoNoList": "Satıcı kripto kabul ediyor. Ödeme platform dışında sonuçlandırılır; satıcı Trientes ödeme kabulünü bağladığında coinlerin kesin listesi burada görünecektir.",
     "coinsStale": "Ödeme hizmeti şu anda yanıt vermiyor, bu nedenle bu liste güncel olmayabilir.",
     "coinsTitle": "Neyle ödeme yapabilirsiniz",
     "coinsCount": "Coinler: {count}"

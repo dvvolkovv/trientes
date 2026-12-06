@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { orderOffers, primaryAction } from "@/lib/products/buy-box";
 import { distanceParts, nearbyPlaces, withDistance } from "@/lib/products/nearby";
-import { coinSourceFor } from "@/lib/company-card/accepted-coins";
 import type { SellerOffer } from "@/lib/products/offers-read";
 
 function offer(part: Partial<SellerOffer> & { companyId: string }): SellerOffer {
@@ -22,8 +21,7 @@ function offer(part: Partial<SellerOffer> & { companyId: string }): SellerOffer 
     inStock: true,
     places: [],
     payLinkLive: false,
-    acceptedCoinIds: [],
-    acceptedCardIds: [],
+    acceptsCrypto: false,
     ...part,
   } as SellerOffer;
 }
@@ -124,19 +122,5 @@ describe("где есть рядом", () => {
     expect(distanceParts(4)).toEqual({ unit: "m", value: 10 });
     expect(distanceParts(3200)).toEqual({ unit: "km", value: 3.2 });
     expect(distanceParts(41_500)).toEqual({ unit: "km", value: 42 });
-  });
-});
-
-describe("откуда берутся монеты продавца", () => {
-  it("нет ссылки оплаты — его отметки", () => {
-    expect(coinSourceFor({ hasLivePayLink: false, acquiringKnown: false })).toBe("declared");
-  });
-
-  it("живая ссылка — список службы", () => {
-    expect(coinSourceFor({ hasLivePayLink: true, acquiringKnown: true })).toBe("acquiring");
-  });
-
-  it("живая ссылка, а служба молчит — ничего: отметки продавца тут уже не работают", () => {
-    expect(coinSourceFor({ hasLivePayLink: true, acquiringKnown: false })).toBe("none");
   });
 });

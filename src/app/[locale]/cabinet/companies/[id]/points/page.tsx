@@ -58,19 +58,6 @@ export default async function CompanyPointsPage({
     status: p.status,
     rejectReason: p.rejectReason,
   }));
-  const coinOpts = coins.map((c) => ({ id: c.id, symbol: c.symbol, name: c.name, logoUrl: c.logoUrl }));
-  // Что точка унаследует, если своих монет не выберет (слайс BX). Тикерами, а не
-  // ключами: ключ `binancecoin` человеку ничего не говорит.
-  const inheritedSymbols = [
-    ...coins.filter((c) => company.acceptedCoinIds.includes(c.id)).map((c) => c.symbol.toUpperCase()),
-    ...cards.filter((c) => company.acceptedCardIds.includes(c.id)).map((c) => c.symbol.toUpperCase()),
-  ];
-  const inheritedLabel = inheritedSymbols.length > 0 ? inheritedSymbols.join(", ") : undefined;
-  const cardOpts = cards.map((c) => ({ id: c.id, symbol: c.symbol, name: c.name, logoUrl: c.logoUrl }));
-  // Префилл приходит по ссылке с карточки монеты. Непонятный id молча
-  // игнорируется — иначе кнопка «я принимаю» могла бы проставить что угодно.
-  const prefillCards = cardParam && cardOpts.some((c) => c.id === cardParam) ? [cardParam] : [];
-
   // Правка существующей точки идёт той же формой: ?edit=<id> наполняет её
   // текущими значениями. Чужой или удалённый id молча игнорируется.
   const editingRow = editParam ? points.find((p) => p.id === editParam) : undefined;
@@ -134,10 +121,6 @@ export default async function CompanyPointsPage({
           <PointForm
             companyId={company.id}
             companyStatus={company.status}
-            coins={coinOpts}
-            inheritedLabel={inheritedLabel}
-            cards={cardOpts}
-            initialCardIds={prefillCards}
             editing={editing}
             companyHours={parseWeekHours(company.hours)}
             companyTimezone={company.timezone}

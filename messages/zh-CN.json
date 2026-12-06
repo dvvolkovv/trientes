@@ -1764,7 +1764,6 @@
     "viewPublic": "查看公开页面",
     "photos": "店面照片",
     "photo": "照片",
-    "ownListing": "自主上架",
     "pointHiddenUntilCompanyApproved": "该公司仍在审核中：通过审核前，网点不会出现在地图和计数中。",
     "delete": {
       "point": "删除",
@@ -2122,10 +2121,7 @@
       "title": "需要您的关注",
       "customers": "客户消息"
     },
-    "coinSearch": "搜索币种",
-    "coinSearchEmpty": "未找到。试试使用代号",
-    "companyCoinsHint": "未单独选择的网点将继承这些币种。更改该集合将提交给审核员",
-    "coinsInherited": "未选择任何项 — 此网点显示公司集合：{coins}",
+    "coinsFromAcquiringHint": "买家具体可以使用哪些币种由支付服务决定，而不是由您决定。连接收款后，您的卡片将显示其实时列表——在此之前将仅显示：我们接受加密货币。",
     "paymentMethods": "其他支付方式",
     "bannerPreview": "这是访客看到你的横幅的样子。点击它会打开该条目。",
     "dashboard": {
@@ -6007,7 +6003,7 @@
       "placeHere": "位置"
     },
     "coinsFromAcquiring": "此列表来自 Trientes 的收款服务：你可以在此直接使用这些币种付款。",
-    "coinsFromSeller": "卖家声明支持这些币种。付款在平台外结算。",
+    "cryptoNoList": "卖家接受加密货币。具体支持哪些币种将在接入 Trientes 收款后显示—目前付款在平台外结算。",
     "coinsStale": "支付服务目前没有响应，因此此列表可能不是最新。",
     "coinsTitle": "支持的支付方式",
     "coinsCount": "币种：{count}"

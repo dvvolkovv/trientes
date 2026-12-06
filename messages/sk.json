@@ -1764,7 +1764,6 @@
     "viewPublic": "Zobraziť verejnú stránku",
     "photos": "Fotky prevádzky",
     "photo": "Fotka",
-    "ownListing": "Samostatne pridané",
     "pointHiddenUntilCompanyApproved": "Táto spoločnosť je ešte v kontrolnom procese: miesto sa nezobrazí na mape ani v počítadlách, kým nebude spoločnosť schválená.",
     "delete": {
       "point": "Odstrániť",
@@ -2122,10 +2121,7 @@
       "title": "Vyžaduje vašu pozornosť",
       "customers": "Správy od zákazníkov"
     },
-    "coinSearch": "Hľadať mince",
-    "coinSearchEmpty": "Nenašlo sa nič. Skúste ticker.",
-    "companyCoinsHint": "Miesta bez vlastného výberu zdedia tieto mince. Zmena sady ide moderátorovi.",
-    "coinsInherited": "Nič nie je vybrané — toto miesto zobrazuje sadu spoločnosti: {coins}",
+    "coinsFromAcquiringHint": "O tom, ktorými mincami môže kupujúci presne zaplatiť, rozhoduje platobná služba, nie vy. Pripojte prijímanie platieb a vaša karta zobrazí aktuálny zoznam tejto služby — dovtedy bude jednoducho uvádzať: prijímame krypto.",
     "paymentMethods": "Iné spôsoby platby",
     "bannerPreview": "Takto návštevníci vidia váš banner. Ťuknutím sa položka otvorí",
     "dashboard": {
@@ -6007,7 +6003,7 @@
       "placeHere": "Miesto"
     },
     "coinsFromAcquiring": "Tento zoznam pochádza z akceptácie platieb Trientes: môžete tu priamo zaplatiť týmito mincami",
-    "coinsFromSeller": "Predávajúci uvádza tieto mince. Platba prebieha mimo platformy",
+    "cryptoNoList": "Predajca prijíma krypto. Platba prebieha mimo platformy; presný zoznam mincí sa tu zobrazí, keď predajca pripojí prijímanie platieb Trientes.",
     "coinsStale": "Platobná služba momentálne neodpovedá, takže tento zoznam môže byť neaktuálny",
     "coinsTitle": "Čím môžete platiť",
     "coinsCount": "Mince: {count}"

@@ -1,6 +1,7 @@
 import type { PointType } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { PUBLIC_COMPANY } from "@/lib/company-visibility";
+import { LIVE_PAY_LINK, acquiringAcceptsSymbol } from "@/lib/pay-link/acquiring-acceptance";
 import type { MapArea } from "@/lib/map-start";
 
 /** Шесть точек превью — ровно столько, сколько требует спека F1. */
@@ -100,17 +101,29 @@ export function aggregateAcceptance(
 
 /**
  * Точки, которые монете можно приписать: одобренные, живой компании, не снятые
- * надзором. Те же правила, что в POI-фиде (`fetchApprovedPointsInBbox`):
- * карточка не должна называть место, которого на карте нет.
+ * надзором, **с подключённым приёмом платежей**. Те же правила, что в POI-фиде
+ * (`fetchApprovedPointsInBbox`): карточка не должна называть место, которого на
+ * карте нет.
+ *
+ * Решение владельца 6 декабря: приём монеты доказывает служба оплаты, а не
+ * отметка продавца. Поэтому у этой выборки два условия, и второе — вне запроса:
+ * служба обязана принимать саму монету (`acceptedByAcquiring`), иначе точек нет
+ * ни одной. Так карточка монеты и карточка предприятия говорят одно и то же:
+ * прежде «Sangita принимает TAL» стояло на одной и отсутствовало на другой.
  */
-function visiblePointsWhere(cardId: string) {
+function visiblePointsWhere() {
   return {
     status: "APPROVED" as const,
-    company: { ...PUBLIC_COMPANY },
+    company: { ...PUBLIC_COMPANY, ...LIVE_PAY_LINK },
     deletedAt: null,
     suspendedAt: null,
-    acceptedCardIds: { has: cardId },
   };
+}
+
+/** Принимает ли служба оплаты монету этой карточки. Молчание — «нет». */
+async function acceptedByAcquiring(cardId: string): Promise<boolean> {
+  const card = await prisma.coinCard.findUnique({ where: { id: cardId }, select: { symbol: true } });
+  return acquiringAcceptsSymbol(card?.symbol ?? null);
 }
 
 /**
@@ -119,8 +132,9 @@ function visiblePointsWhere(cardId: string) {
  * считается внутри карточки и наружу не выходит.
  */
 export async function getAcceptanceArea(cardId: string): Promise<MapArea | null> {
+  if (!(await acceptedByAcquiring(cardId))) return null;
   const rows = await prisma.companyPoint.findMany({
-    where: { ...visiblePointsWhere(cardId), lat: { not: null }, lon: { not: null } },
+    where: { ...visiblePointsWhere(), lat: { not: null }, lon: { not: null } },
     take: ACCEPTANCE_SCAN_LIMIT,
     select: { lat: true, lon: true },
   });
@@ -140,7 +154,8 @@ export async function getAcceptanceArea(cardId: string): Promise<MapArea | null>
  * быть видно на карточке сразу, как и в POI-фиде.
  */
 export async function getAcceptanceSummary(cardId: string): Promise<AcceptanceSummary> {
-  const where = visiblePointsWhere(cardId);
+  if (!(await acceptedByAcquiring(cardId))) return aggregateAcceptance([], 0);
+  const where = visiblePointsWhere();
   const [total, rows] = await Promise.all([
     prisma.companyPoint.count({ where }),
     prisma.companyPoint.findMany({

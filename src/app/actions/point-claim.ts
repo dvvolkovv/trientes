@@ -61,14 +61,11 @@ export async function claimOsmPoint(companyId: string, osmKey: string): Promise<
   if (pending >= MAX_PENDING_POINTS) return { ok: false, reason: "too_many_pending" };
 
   const pre = claimPrefillFromTags((mirror.tags ?? {}) as Record<string, string>);
-  // Монеты из тегов — это id каталога CoinGecko; в поле точки идут только те,
-  // что у нас есть, иначе на карточке повисла бы ссылка в никуда.
-  const known = pre.acceptedCoinIds.length
-    ? await prisma.coin.findMany({
-        where: { id: { in: pre.acceptedCoinIds } },
-        select: { id: true },
-      })
-    : [];
+  // Монеты из тегов в точку больше не переносятся (решение владельца 6 декабря):
+  // набор монет отдаёт служба оплаты, а теги OSM говорили лишь о том, что место
+  // брало крипту. Поэтому у предприятия ставится сам факт приёма — он и виден
+  // в карточке плиткой «криптовалюта».
+  const tookCrypto = pre.acceptedCoinIds.length > 0;
 
   const v = validateCompanyPoint({
     type: pre.type,
@@ -86,10 +83,14 @@ export async function claimOsmPoint(companyId: string, osmKey: string): Promise<
     openingHours: pre.openingHours,
     phone: pre.phone,
     website: pre.website,
-    acceptedCoinIds: known.map((c) => c.id),
-    acceptedCardIds: [],
   });
   if (!v.ok) return { ok: false, reason: v.reason };
+
+  // Место брало крипту по тегам OSM — значит предприятие её принимает: один
+  // факт вместо списка монет. Уже отмеченное не снимаем.
+  if (tookCrypto) {
+    await prisma.company.update({ where: { id: company.id }, data: { acceptsCrypto: true } });
+  }
 
   const point = await prisma.companyPoint.create({
     data: {
@@ -106,8 +107,6 @@ export async function claimOsmPoint(companyId: string, osmKey: string): Promise<
       houseNumber: v.data.houseNumber,
       postalCode: v.data.postalCode,
       address: v.data.address,
-      acceptedCoinIds: v.data.acceptedCoinIds,
-      acceptedCardIds: [],
       openingHours: v.data.openingHours,
       phone: v.data.phone,
       website: v.data.website,

@@ -27,7 +27,7 @@ import type { AcceptedCoin } from "@/lib/crypto-map";
 import { payHref } from "@/lib/pay-link/parse";
 import { readAcquiringTerms } from "@/lib/pay-link/terms-cache";
 import { resolveAcquiringCoins } from "@/lib/pay-link/acquiring-coins";
-import { coinSourceFor } from "@/lib/company-card/accepted-coins";
+import { livePayLink } from "@/lib/pay-link/acquiring-acceptance";
 
 export type CardHours = {
   week: WeekHours | null;
@@ -147,14 +147,20 @@ export type CompanyCardView = {
   hours: CardHours | null;
   points: CardPoint[];
   onlinePoints: { id: string; name: string; website: string | null; hours: CardHours | null }[];
-  coins: AcceptedCoin[];
   /**
-   * Откуда взялся список монет (ТЗ § 1). `acquiring` — его отдала служба
-   * оплаты: этими монетами **действительно можно заплатить**, и отметки
-   * продавца при этом не читаются вовсе. `declared` — слово продавца: приём
-   * платежей не подключён, крипту он берёт своим кошельком вне платформы.
+   * Принимает ли предприятие криптовалюту (решение владельца 6 декабря). Один
+   * факт вместо набора монет: отметки продавца мы больше не спрашиваем и не
+   * показываем — чем можно заплатить, знает только служба оплаты.
    */
-  coinsFrom: "acquiring" | "declared";
+  acceptsCrypto: boolean;
+  /**
+   * Монеты службы оплаты — и только они. Пусто означает «подробностей нет»:
+   * приём платежей не подключён или служба молчит. Прежние отметки продавца
+   * (`acceptedCoinIds`) публично не читаются нигде.
+   */
+  coins: AcceptedCoin[];
+  /** Откуда взялся список: другого источника, кроме службы, у него нет. */
+  coinsFrom: "acquiring" | null;
   /** Список взят из страховки: служба молчит, а ветхий честнее пустого блока. */
   coinsStale: boolean;
   payments: PaymentMethodKey[];
@@ -276,16 +282,7 @@ export async function buildCompanyCard({
   const liveAds = takeAdsWithinSlides(
     company.ads.filter((a) => a.id === previewAdId || adInWindow(a, now)),
   );
-  const wantedCoinIds = [
-    ...(show.coins ? company.acceptedCoinIds : []),
-    ...liveAds.flatMap((a) => a.placeAcceptedCoinIds),
-  ];
-  const wantedCardIds = [
-    ...(show.coins ? company.acceptedCardIds : []),
-    ...liveAds.flatMap((a) => a.placeAcceptedCardIds),
-  ];
-
-  const [onlineStockShelves, offers, coinRows, cardRows] = await Promise.all([
+  const [onlineStockShelves, offers] = await Promise.all([
     prisma.warehouse.count({
       where: {
         companyId: company.id, kind: "SHELF", online: true, archivedAt: null,
@@ -293,18 +290,6 @@ export async function buildCompanyCard({
       },
     }),
     show.products ? readCompanyOffers(company.id) : Promise.resolve([] as ShowcaseOffer[]),
-    wantedCoinIds.length
-      ? prisma.coin.findMany({
-          where: { id: { in: [...new Set(wantedCoinIds)] } },
-          select: { id: true, symbol: true, name: true, logoUrl: true, slug: true },
-        })
-      : Promise.resolve([]),
-    wantedCardIds.length
-      ? prisma.coinCard.findMany({
-          where: { id: { in: [...new Set(wantedCardIds)] }, status: "APPROVED" },
-          select: { id: true, symbol: true, name: true, logoUrl: true, slug: true },
-        })
-      : Promise.resolve([]),
   ]);
 
   const about = await localizedProse({
@@ -340,20 +325,6 @@ export async function buildCompanyCard({
       };
     });
 
-  /** Монета словами по ключу: один набор строк на предприятие и на места материалов. */
-  const coinsByIds = (coinIds: string[], cardIds: string[]): AcceptedCoin[] => [
-    ...coinRows
-      .filter((c) => coinIds.includes(c.id))
-      .map((c) => ({
-        key: c.id, symbol: c.symbol.toUpperCase(), name: c.name, logoUrl: c.logoUrl, slug: c.slug, own: false,
-      })),
-    ...cardRows
-      .filter((c) => cardIds.includes(c.id))
-      .map((c) => ({
-        key: c.id, symbol: c.symbol.toUpperCase(), name: c.name, logoUrl: c.logoUrl, slug: c.slug, own: true,
-      })),
-  ];
-
   /**
    * Монеты карточки (ТЗ § 1). У магазина с подключённым приёмом платежей
    * список приходит **от эквайринга**: предприниматель монеты не отмечает, а
@@ -363,18 +334,13 @@ export async function buildCompanyCard({
    * Служба молчит и прежнего списка нет — блок монет не показываем: пустое
    * место честнее отметок, которые не работают.
    */
-  const livePayLink = Boolean(company.payLink && company.payLink.hiddenAt === null);
-  const acquiring = show.coins && livePayLink ? await readAcquiringTerms() : null;
-  // Правило «откуда монеты» живёт отдельно (`coinSourceFor`): его читает и блок цены на
-  // карточке товара (слайс DS), а своя копия там разошлась бы с этой.
-  const source = coinSourceFor({ hasLivePayLink: livePayLink, acquiringKnown: acquiring !== null });
-  const coins: AcceptedCoin[] = !show.coins
-    ? []
-    : source === "acquiring"
-      ? await resolveAcquiringCoins(acquiring!.terms.coins)
-      : source === "declared"
-        ? coinsByIds(company.acceptedCoinIds, company.acceptedCardIds)
-        : [];
+  const payLinkLive = livePayLink(company);
+  const acquiring = show.coins && payLinkLive ? await readAcquiringTerms() : null;
+  const coins: AcceptedCoin[] = acquiring ? await resolveAcquiringCoins(acquiring.terms.coins) : [];
+  // Плитка «криптовалюта» стоит от самого факта приёма, а не от длины списка:
+  // предприятие без эквайринга крипту берёт своим кошельком, и промолчать об
+  // этом значило бы скрыть способ оплаты (разбор BN о политике возврата).
+  const acceptsCrypto = show.coins && (company.acceptsCrypto || payLinkLive);
 
   // Материалы баннера: опубликованные и идущие сейчас. Привязка к снятому товару или
   // снятой точке гасит **действие**, а не материал (правило BG).
@@ -425,7 +391,9 @@ export async function buildCompanyCard({
                 address: a.placeAddress,
                 lat: a.placeLat,
                 lon: a.placeLon,
-                coins: coinsByIds(a.placeAcceptedCoinIds, a.placeAcceptedCardIds),
+                // Монеты места — те же, что у предприятия: платит одна и та же
+                // служба, а свой набор у места был бы вторым заявлением о том же.
+                coins,
                 payments: parsePaymentMethods(a.placePaymentMethods),
               }
             : null,
@@ -474,8 +442,9 @@ export async function buildCompanyCard({
       website: show.website ? p.website : null,
       hours: show.hours ? hoursOf(parseWeekHours(p.hours), p.timezone, now, false) : null,
     })),
+    acceptsCrypto,
     coins,
-    coinsFrom: company.payLink && company.payLink.hiddenAt === null ? "acquiring" : "declared",
+    coinsFrom: coins.length > 0 ? "acquiring" : null,
     coinsStale: acquiring?.stale ?? false,
     offers,
     showPromos: show.promos,

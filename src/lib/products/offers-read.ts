@@ -62,16 +62,15 @@ export type SellerOffer = {
   inStock: boolean | null;
   places: SellerPlace[];
   /**
-   * Чем у этого продавца можно заплатить (блок 3 карточки, ТЗ WPP 10). Здесь лежит
-   * только **откуда брать** список: у продавца с живой ссылкой оплаты монеты называет
-   * служба эквайринга, без неё — его собственные отметки (решение CU, правило
-   * `coinSourceFor`). Сами монеты словами читает `readOfferCoins` — и только у
-   * ведущего предложения: запрос на каждого из пятидесяти продавцов рисовал бы
-   * страницу вдвое дольше.
+   * Чем у этого продавца можно заплатить (блок 3 карточки, ТЗ WPP 10). Монеты
+   * называет **только служба оплаты** (решение владельца 6 декабря), поэтому здесь
+   * лежит один признак — есть ли живая ссылка приёма платежей. Сами монеты словами
+   * читает `readOfferCoins`, и только у ведущего предложения: запрос на каждого из
+   * пятидесяти продавцов рисовал бы страницу вдвое дольше.
    */
   payLinkLive: boolean;
-  acceptedCoinIds: string[];
-  acceptedCardIds: string[];
+  /** Продавец принимает криптовалюту — один факт вместо набора монет. */
+  acceptsCrypto: boolean;
 };
 
 export type WhereToBuy = {
@@ -153,8 +152,7 @@ export async function readProductOffers(
           returnPolicy: true,
           returnDays: true,
           publicFields: true,
-          acceptedCoinIds: true,
-          acceptedCardIds: true,
+          acceptsCrypto: true,
           payLink: { select: { hiddenAt: true } },
           warehouses: {
             where: LIVE_SHELF,
@@ -243,8 +241,7 @@ export async function readProductOffers(
         inStock: service ? null : places.some((p) => p.inStock === true),
         places: service ? places : places.filter((p) => p.inStock === true),
         payLinkLive: Boolean(o.company.payLink && o.company.payLink.hiddenAt === null),
-        acceptedCoinIds: o.company.acceptedCoinIds,
-        acceptedCardIds: o.company.acceptedCardIds,
+        acceptsCrypto: o.company.acceptsCrypto,
       };
     });
 
