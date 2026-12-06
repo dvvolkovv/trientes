@@ -1,0 +1,47 @@
+/**
+ * Уборка за живым прогоном слайса DZ: всё, что завёл `dz-live-seed.ts`.
+ *
+ *   npx tsx scripts/dz-live-clean.ts
+ */
+import { prisma } from "../src/lib/prisma";
+
+const TAG = "dzlive";
+
+async function main() {
+  const users = await prisma.user.findMany({ where: { username: { startsWith: TAG } }, select: { id: true } });
+  const companies = await prisma.company.findMany({ where: { legalName: { startsWith: TAG } }, select: { id: true } });
+  const products = await prisma.product.findMany({ where: { slug: { startsWith: TAG } }, select: { id: true } });
+  const companyIds = companies.map((c) => c.id);
+  const userIds = users.map((u) => u.id);
+  const productIds = products.map((p) => p.id);
+
+  await prisma.$transaction([
+    // Записи уходят каскадом за слотом, но снимаем явно: уборка должна читаться по
+    // строкам, а не надеяться на каскад.
+    prisma.classBooking.deleteMany({ where: { slot: { companyId: { in: companyIds } } } }),
+    prisma.classSlot.deleteMany({ where: { companyId: { in: companyIds } } }),
+    prisma.productOffer.deleteMany({ where: { companyId: { in: companyIds } } }),
+    prisma.productEdit.deleteMany({ where: { productId: { in: productIds } } }),
+    prisma.product.deleteMany({ where: { id: { in: productIds } } }),
+    prisma.companyActionLog.deleteMany({ where: { companyId: { in: companyIds } } }),
+    prisma.companyMemberPoint.deleteMany({ where: { member: { companyId: { in: companyIds } } } }),
+    prisma.companyPoint.deleteMany({ where: { companyId: { in: companyIds } } }),
+    prisma.companyMember.deleteMany({ where: { companyId: { in: companyIds } } }),
+    prisma.companyTeamRole.deleteMany({ where: { companyId: { in: companyIds } } }),
+    prisma.complianceCase.deleteMany({ where: { subjectId: { in: [...companyIds, ...productIds] } } }),
+    prisma.company.deleteMany({ where: { id: { in: companyIds } } }),
+    prisma.specialistProfile.deleteMany({ where: { userId: { in: userIds } } }),
+    prisma.session.deleteMany({ where: { userId: { in: userIds } } }),
+    prisma.account.deleteMany({ where: { userId: { in: userIds } } }),
+    prisma.user.deleteMany({ where: { id: { in: userIds } } }),
+  ]);
+
+  console.log(`убрано: предприятий ${companies.length}, паспортов ${products.length}, записей ${users.length}`);
+  await prisma.$disconnect();
+}
+
+main().catch(async (e) => {
+  console.error(e);
+  await prisma.$disconnect();
+  process.exit(1);
+});

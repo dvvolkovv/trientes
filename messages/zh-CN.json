@@ -4029,6 +4029,12 @@
       "assigned": {
         "subject": "已指派你负责开课",
         "body": "{company} 指派你负责“{name}”。课次数量：{count}。第一节：{when}。"
+      },
+      "reminder": {
+        "subject": "提醒：{name} 于 {when}",
+        "body": "{company} · “{name}”\n{when}\n{place}",
+        "link": "直播链接：{url}",
+        "linkSoon": "开播链接会在开始前 {min} 分钟出现在你的个人中心。"
       }
     },
     "passes": {
@@ -5288,7 +5294,11 @@
       "visits_invalid": "到访次数：必须为整数，或留空表示不限。",
       "valid_days_invalid": "有效期：必须为整数天数，或留空。",
       "pass_target_invalid": "请选择贵公司开设的课程。",
-      "tax_invalid": "请输入小于 100 的税率数字，例如 20 或 13.5。"
+      "tax_invalid": "请输入小于 100 的税率数字，例如 20 或 13.5。",
+      "platform_invalid": "从列表中选择一个平台。",
+      "platform_name_required": "请填写你使用的平台名称。",
+      "live_url_invalid": "直播链接必须以 https:// 开头。",
+      "opens_invalid": "开始前的分钟数：0 到 1440 的整数。"
     },
     "unitsForKind": "适用于此类型",
     "unitsAll": "所有单位",
@@ -5299,6 +5309,17 @@
       "appliesTo": "适用于该课程",
       "anyClass": "该公司的任意课程",
       "note": "空白表示“无限制”，不是零。有效期自买家激活通行证时开始。"
+    },
+    "live": {
+      "heading": "在线直播",
+      "platform": "平台",
+      "noPlatform": "未指定",
+      "otherPlatform": "其他平台",
+      "platformName": "平台名称",
+      "opensMin": "链接开放，开播前的分钟数",
+      "url": "永久房间链接",
+      "note": "该链接仅对已预约的人可见，且除非你设置了自定义分钟数，否则只会在开始前 {min} 分钟显示。可以在排期表单中为某一堂课单独设置链接，并优先于此处的设置。",
+      "noOwnPlatform": "Trientes 目前尚无自有视频通话功能，因此直播将在外部平台进行。"
     }
   },
   "warehouses": {
@@ -7852,6 +7873,20 @@
         "too_late": "课程已开始—无法释放名额",
         "cancelled": "此预订已取消"
       }
+    },
+    "seatsAny": "名额不限",
+    "live": {
+      "heading": "直播",
+      "join": "加入直播",
+      "state": {
+        "early": "开播链接将在课程开始前 {min} 分钟出现在此处。",
+        "ended": "直播已结束，链接已关闭。",
+        "no_link": "卖家尚未提供直播链接。",
+        "cancelled": "课程已取消，因此没有链接。"
+      },
+      "publicHint": "在线课程：开播链接会在开始前 {min} 分钟出现在你的个人中心。",
+      "publicNoLink": "在线课程：卖家尚未提供开播链接。",
+      "ticketHint": "开播链接将在开始前 {min} 分钟出现在你的个人中心“我的课程”下——不在此票面上。"
     }
   },
   "cabinetClasses": {
@@ -7921,8 +7956,13 @@
         "weeks_invalid": "周数应在 1 到 8 之间",
         "weekdays_invalid": "请检查所选的星期",
         "past": "该时间已过去",
-        "series_empty": "此系列的每节课程都已在过去"
-      }
+        "series_empty": "此系列的每节课程都已在过去",
+        "live_url_invalid": "直播链接必须以https://开头。"
+      },
+      "capacityAny": "不限",
+      "unlimited": "名额不限（仅限网络课程）",
+      "liveUrl": "本次课程的直播链接",
+      "liveUrlHint": "留空以使用“My offer”中的永久房间。"
     },
     "cancelSlot": {
       "heading": "取消此课程",
@@ -7941,7 +7981,10 @@
         "already_started": "课程已开始"
       },
       "started": "课程已开始 — 无论是否已举行，其如实记录以出勤标记为准。"
-    }
+    },
+    "seatsUnlimited": "已预订：{booked} · 名额不限",
+    "liveUrlShown": "直播链接：{url}",
+    "liveUrlMissing": "没有直播链接 — 此课程和你的要约中都没有。"
   },
   "passes": {
     "state": {

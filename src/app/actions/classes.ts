@@ -22,6 +22,7 @@ import {
   type SeriesReason,
 } from "@/lib/classes/rules";
 import { generateTicketToken, hashTicketToken, ticketUrl } from "@/lib/classes/ticket";
+import { validateLive } from "@/lib/classes/live";
 import { AUTO_REVERT_REASONS, markAllowed, type MarkReason } from "@/lib/passes/rules";
 import { pickLocale } from "@/lib/locales";
 import { notifyInstructorAssigned, notifySlotCancelled } from "@/lib/classes/notify";
@@ -55,7 +56,14 @@ async function scheduleGate(companyId: string) {
   };
 }
 
-export type CreateSlotsReason = SeriesReason | "offer_not_found" | "not_a_class" | "place_invalid" | "instructor_invalid" | "too_many_slots";
+export type CreateSlotsReason =
+  | SeriesReason
+  | "offer_not_found"
+  | "not_a_class"
+  | "place_invalid"
+  | "instructor_invalid"
+  | "too_many_slots"
+  | "live_url_invalid";
 
 /**
  * Поставить занятие или серию занятий.
@@ -70,13 +78,20 @@ export async function createClassSlots(input: {
   startDay: string;
   time: string;
   durationMin: number;
-  capacity: number;
+  /** `null` — без ограничения мест; законно только у онлайн-занятия (слайс DZ). */
+  capacity: number | null;
   weekdays: string[];
   weeks: number;
   pointId: string | null;
   online: boolean;
   timezone: string | null;
   instructorUserId: string | null;
+  /**
+   * Ссылка на трансляцию **этих** занятий (слайс DZ). Пусто — берётся постоянная комната
+   * предложения; своя у занятия сильнее. Наружу не отдаётся: её видит только владелец
+   * живой записи и только в окне раскрытия.
+   */
+  liveUrl?: string | null;
   note: string | null;
 }): Promise<{ ok: true; created: number } | Fail<CreateSlotsReason>> {
   const g = await scheduleGate(input.companyId);
@@ -128,12 +143,18 @@ export async function createClassSlots(input: {
     if (!member) return { ok: false, reason: "instructor_invalid" };
   }
 
+  // Ссылка занятия разбирается тем же модулем, что комната предложения: правило одно
+  // (только https, парсером адресов, а не регуляркой — правило CP).
+  const live = validateLive({ platform: null, platformCustom: null, url: input.liveUrl ?? null, opensMin: null });
+  if (!live.ok) return { ok: false, reason: "live_url_invalid" };
+
   const planned = expandSeries(
     {
       startDay: input.startDay,
       time: input.time,
       durationMin: input.durationMin,
       capacity: input.capacity,
+      online: input.online,
       timezone,
       weekdays: input.weekdays,
       weeks: input.weeks,
@@ -161,6 +182,7 @@ export async function createClassSlots(input: {
       capacity: input.capacity,
       pointId,
       online: input.online,
+      liveUrl: live.value.url,
       instructorUserId: input.instructorUserId,
       note,
       createdById: g.userId,
@@ -445,7 +467,8 @@ export async function bookClassSlot(input: {
       });
       // Проверка после применения: `UPDATE … increment` строку блокирует, поэтому два
       // одновременных нажатия на последнее место не пройдут оба.
-      if (updated.bookedSeats > updated.capacity || updated.status !== "SCHEDULED") {
+      // Безлимитное занятие переполнить нельзя: проверять нечего (слайс DZ).
+      if ((updated.capacity !== null && updated.bookedSeats > updated.capacity) || updated.status !== "SCHEDULED") {
         throw new Error("slot_full");
       }
       let bookingId: string;

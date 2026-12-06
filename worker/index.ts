@@ -49,6 +49,7 @@ import { runCompanyReviewSweep } from "../src/lib/cases/company-review-sweep";
 import { runReorderSweep } from "../src/lib/supply/reorder-sweep";
 import { runStaffAccessReviewSweep } from "../src/lib/staff-access-sweep";
 import { runMiniExpirySweep } from "../src/lib/mini/expiry";
+import { runClassReminders } from "../src/lib/classes/reminders";
 import { runWebhookSweep } from "../src/lib/automation/deliver";
 import { startBinance, stopBinance } from "./binance";
 import { syncSanctions } from "../src/lib/sanctions/ofac";
@@ -409,6 +410,25 @@ async function runRevisionExpiry() {
  * истёкшее объявление гасит себя само проверкой в запросе (правило AS), и работа прогона
  * — сказать человеку, что срок вышел и его можно продлить одним нажатием.
  */
+/**
+ * Напоминания о занятиях (слайс DZ). Шаг десять минут: время напоминания зависит от вида
+ * (очно — за два часа, онлайн — в момент раскрытия ссылки), и часовой шаг опоздал бы к
+ * онлайн-занятию почти всегда. Молчит, когда напоминать некому (правило AA).
+ */
+async function runClassReminderJob() {
+  const t0 = Date.now();
+  try {
+    const stats = await runClassReminders();
+    if (stats.due > 0) {
+      console.log(
+        `[worker] class reminders ok: ${stats.sent} sent, ${stats.failed} failed, ${stats.taken} taken, ${stats.due} due in ${Date.now() - t0}ms`,
+      );
+    }
+  } catch (err) {
+    console.error("[worker] class reminders failed:", err);
+  }
+}
+
 async function runMiniExpiryJob() {
   const t0 = Date.now();
   try {
@@ -995,6 +1015,7 @@ async function main() {
   cron.schedule("45 5 * * *", () => void runStaffAccessReviewJob());
   // Мини-паспорта: весть об истёкшем сроке (слайс DN). Раз в сутки — срок меряется днями.
   cron.schedule("55 5 * * *", () => void runMiniExpiryJob());
+  cron.schedule("*/10 * * * *", () => void runClassReminderJob());
   // Прогрев переводов: дважды в сутки, чтобы правка карточки доехала до всех
   // локалей раньше, чем в неё зайдёт первый посетитель или робот.
   cron.schedule("25 3,15 * * *", () => void runProseWarmup());

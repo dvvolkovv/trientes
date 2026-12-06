@@ -5,6 +5,7 @@ import { getViewerCompanyById, canEditSection } from "@/lib/business";
 import { pointScopeAllows } from "@/lib/company-team/permissions";
 import { readSlotForCabinet } from "@/lib/classes/read";
 import { canMarkAttendance, formatSlotTime, seatsLeft, slotCancellable, slotManagedBy } from "@/lib/classes/rules";
+import { liveUrlOf } from "@/lib/classes/live";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { CancelSlot } from "@/components/classes/cancel-slot";
 import { MarkAttendance } from "@/components/classes/mark-attendance";
@@ -65,10 +66,21 @@ export default async function ClassSlotPage({
         <p className="num mt-2 text-[13px]">
           {slot.status === "CANCELLED"
             ? t("cancelled")
-            : t("seats", { booked: slot.bookedSeats, capacity: slot.capacity, left: seatsLeft(slot) })}
+            : slot.capacity === null
+              ? t("seatsUnlimited", { booked: slot.bookedSeats })
+              : t("seats", { booked: slot.bookedSeats, capacity: slot.capacity, left: seatsLeft(slot) ?? 0 })}
         </p>
         {slot.cancelReason ? (
           <p className="mt-1 text-[13px] text-muted">{t("cancelSlot.reasonShown", { reason: slot.cancelReason })}</p>
+        ) : null}
+        {/* Продавцу ссылка видна всегда: он её и завёл. Своя ссылка занятия сильнее
+            постоянной комнаты предложения (слайс DZ). */}
+        {slot.online ? (
+          <p className="mt-2 break-all text-[12.5px] text-muted">
+            {liveUrlOf(slot, slot.offer)
+              ? t("liveUrlShown", { url: liveUrlOf(slot, slot.offer) ?? "" })
+              : t("liveUrlMissing")}
+          </p>
         ) : null}
         {slot.note ? <p className="mt-2 whitespace-pre-line text-[13px]">{slot.note}</p> : null}
       </header>

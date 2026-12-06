@@ -9,6 +9,7 @@
 import { CURRENCIES } from "@/lib/currency";
 import { safeHttpUrl } from "@/lib/safe-url";
 import { validateOfferPass } from "@/lib/passes/rules";
+import { validateLive, type LiveReason } from "@/lib/classes/live";
 import { parseTaxPercent } from "@/lib/tax/vat";
 
 /**
@@ -84,6 +85,12 @@ export type OfferInput = {
   passVisits?: string;
   passValidDays?: string;
   passAppliesToProductId?: string | null;
+  /// Онлайн live (слайс DZ): платформа, постоянная комната продавца и окно раскрытия
+  /// ссылки. Пусто у позиции, у которой онлайн-занятий не бывает.
+  livePlatform?: string | null;
+  livePlatformCustom?: string | null;
+  liveUrl?: string | null;
+  liveOpensMin?: string | null;
 };
 
 export type OfferValue = {
@@ -97,6 +104,10 @@ export type OfferValue = {
   passVisits: number | null;
   passValidDays: number | null;
   passAppliesToProductId: string | null;
+  livePlatform: string | null;
+  livePlatformCustom: string | null;
+  liveUrl: string | null;
+  liveOpensMin: number | null;
 };
 
 export type OfferReason =
@@ -107,7 +118,8 @@ export type OfferReason =
   | "tax_invalid"
   | "url_invalid"
   | "visits_invalid"
-  | "valid_days_invalid";
+  | "valid_days_invalid"
+  | LiveReason;
 
 export function validateOffer(input: OfferInput): { ok: true; value: OfferValue } | { ok: false; reason: OfferReason } {
   const price = parseAmount(input.price);
@@ -147,6 +159,16 @@ export function validateOffer(input: OfferInput): { ok: true; value: OfferValue 
   });
   if (!pass.ok) return { ok: false, reason: pass.reason };
 
+  // Трансляция (слайс DZ) — тем же приёмом: правило живёт в своём модуле, потому что его
+  // читают и расписание, и кабинет записавшегося, и прогон напоминаний.
+  const live = validateLive({
+    platform: input.livePlatform ?? null,
+    platformCustom: input.livePlatformCustom ?? null,
+    url: input.liveUrl ?? null,
+    opensMin: input.liveOpensMin ?? null,
+  });
+  if (!live.ok) return { ok: false, reason: live.reason };
+
   return {
     ok: true,
     value: {
@@ -160,6 +182,10 @@ export function validateOffer(input: OfferInput): { ok: true; value: OfferValue 
       passVisits: pass.value.visits,
       passValidDays: pass.value.validDays,
       passAppliesToProductId: (input.passAppliesToProductId ?? "").trim() || null,
+      livePlatform: live.value.platform,
+      livePlatformCustom: live.value.platformCustom,
+      liveUrl: live.value.url,
+      liveOpensMin: live.value.opensMin,
     },
   };
 }

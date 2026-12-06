@@ -65,7 +65,12 @@ export type SeriesInput = {
   /** Время начала «ЧЧ:ММ» в поясе слота. */
   time: string;
   durationMin: number;
-  capacity: number;
+  /**
+   * Мест на занятии; `null` — без ограничения, и только у онлайна (слайс DZ, ТЗ «мест на
+   * слот (опционально)»): в зал бесконечно людей не впустишь.
+   */
+  capacity: number | null;
+  online: boolean;
   timezone: string;
   /** Пусто — одно занятие в `startDay`; иначе дни недели на `weeks` недель вперёд. */
   weekdays: readonly string[];
@@ -103,7 +108,11 @@ export function expandSeries(
   if (!Number.isInteger(input.durationMin) || input.durationMin < MIN_MINUTES || input.durationMin > MAX_MINUTES) {
     return { ok: false, reason: "duration_invalid" };
   }
-  if (!Number.isInteger(input.capacity) || input.capacity < 1 || input.capacity > MAX_CAPACITY) {
+  if (input.capacity === null) {
+    // Безлимит — свойство онлайн-занятия. У очного ёмкость остаётся обязательной: зал
+    // конечен, и «мест без ограничения» в нём было бы обещанием, которого не сдержать.
+    if (!input.online) return { ok: false, reason: "capacity_invalid" };
+  } else if (!Number.isInteger(input.capacity) || input.capacity < 1 || input.capacity > MAX_CAPACITY) {
     return { ok: false, reason: "capacity_invalid" };
   }
   if (!input.timezone || !opts.knownTimezone(input.timezone)) return { ok: false, reason: "timezone_invalid" };
@@ -142,13 +151,19 @@ export function expandSeries(
 export type SlotView = {
   status: "SCHEDULED" | "CANCELLED";
   startsAt: Date;
-  capacity: number;
+  /** `null` — мест без ограничения (слайс DZ). */
+  capacity: number | null;
   bookedSeats: number;
 };
 
 export type BookingStatus = "BOOKED" | "CANCELLED" | "ATTENDED" | "NO_SHOW";
 
-export function seatsLeft(slot: SlotView): number {
+/**
+ * Сколько мест осталось. `null` означает «без ограничения» и **не** ноль: ноль здесь
+ * значил бы «мест не осталось», то есть ровно обратное (приём `passVisits` в DJ).
+ */
+export function seatsLeft(slot: SlotView): number | null {
+  if (slot.capacity === null) return null;
   return Math.max(0, slot.capacity - slot.bookedSeats);
 }
 
@@ -162,7 +177,8 @@ export function bookingAllowed(
   if (slot.status !== "SCHEDULED") return { ok: false, reason: "slot_cancelled" };
   if (slot.startsAt.getTime() <= ctx.now.getTime()) return { ok: false, reason: "slot_started" };
   if (ctx.alreadyBooked) return { ok: false, reason: "already_booked" };
-  if (seatsLeft(slot) <= 0) return { ok: false, reason: "slot_full" };
+  const left = seatsLeft(slot);
+  if (left !== null && left <= 0) return { ok: false, reason: "slot_full" };
   if (ctx.futureBookings >= MAX_USER_FUTURE_BOOKINGS) return { ok: false, reason: "too_many" };
   return { ok: true };
 }

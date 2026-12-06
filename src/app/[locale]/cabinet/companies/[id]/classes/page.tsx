@@ -120,7 +120,9 @@ export default async function CompanyClassesPage({
                     <span className="num text-[13px]">
                       {slot.status === "CANCELLED"
                         ? t("cancelled")
-                        : t("seats", { booked: slot.bookedSeats, capacity: slot.capacity, left: seatsLeft(slot) })}
+                        : slot.capacity === null
+                          ? t("seatsUnlimited", { booked: slot.bookedSeats })
+                          : t("seats", { booked: slot.bookedSeats, capacity: slot.capacity, left: seatsLeft(slot) ?? 0 })}
                     </span>
                   </div>
                   <div className="mt-1 truncate text-[13px]">{slot.productName}</div>

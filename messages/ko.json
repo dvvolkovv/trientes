@@ -4029,6 +4029,12 @@
       "assigned": {
         "subject": "수업 진행 담당자로 배정되었습니다",
         "body": "{company}이(가) 당신을 “{name}” 진행 담당자로 배정했습니다. 수업 수: {count}. 첫 수업: {when}."
+      },
+      "reminder": {
+        "subject": "알림: {when}에 {name}",
+        "body": "{company} · “{name}”\n{when}\n{place}",
+        "link": "스트림 링크: {url}",
+        "linkSoon": "스트림 링크는 시작 {min}분 전에 내 계정에 표시됩니다."
       }
     },
     "passes": {
@@ -5288,7 +5294,11 @@
       "visits_invalid": "방문 수: 정수, 또는 비워 두면 무제한.",
       "valid_days_invalid": "유효기간: 일 수는 정수, 또는 비워 두면 됨.",
       "pass_target_invalid": "귀사에서 운영하는 클래스를 선택하세요.",
-      "tax_invalid": "세율을 100 미만의 숫자로 입력하세요(예: 20 또는 13.5)."
+      "tax_invalid": "세율을 100 미만의 숫자로 입력하세요(예: 20 또는 13.5).",
+      "platform_invalid": "목록에서 플랫폼을 선택하세요.",
+      "platform_name_required": "사용하는 플랫폼의 이름을 입력하세요.",
+      "live_url_invalid": "스트림 링크는 https://로 시작해야 합니다.",
+      "opens_invalid": "시작 전 분: 0에서 1440 사이의 정수."
     },
     "unitsForKind": "이 유형에 맞음",
     "unitsAll": "모든 단위",
@@ -5299,6 +5309,17 @@
       "appliesTo": "해당 클래스에 적용",
       "anyClass": "이 회사의 모든 클래스",
       "note": "빈 칸은 0이 아니라 ‘제한 없음’을 의미합니다. 기간은 구매자가 패스를 활성화한 때부터 시작됩니다."
+    },
+    "live": {
+      "heading": "온라인 스트림",
+      "platform": "플랫폼",
+      "noPlatform": "지정되지 않음",
+      "otherPlatform": "다른 플랫폼",
+      "platformName": "플랫폼 이름",
+      "opensMin": "링크 공개 시점(시작 전 분)",
+      "url": "영구 방 링크",
+      "note": "링크는 예약한 사람에게만 표시되며, 사용자 지정 분 수를 설정하지 않는 한 시작 {min}분 전에만 표시됩니다. 특정 수업 하나에 대한 링크는 일정 양식에서 설정할 수 있으며 여기에서 설정한 값보다 우선합니다.",
+      "noOwnPlatform": "Trientes에는 아직 자체 영상통화 기능이 없어, 스트림은 외부 플랫폼에서 진행됩니다."
     }
   },
   "warehouses": {
@@ -7852,6 +7873,20 @@
         "too_late": "수업이 이미 시작되어 자리를 해제할 수 없습니다",
         "cancelled": "이 예약은 취소되었습니다"
       }
+    },
+    "seatsAny": "인원 제한 없음",
+    "live": {
+      "heading": "라이브 스트림",
+      "join": "스트림 참여",
+      "state": {
+        "early": "수업 시작 {min}분 전에 링크가 여기 표시됩니다.",
+        "ended": "스트림이 종료되어 링크가 닫혔습니다.",
+        "no_link": "판매자가 아직 스트림 링크를 제공하지 않았습니다.",
+        "cancelled": "수업이 취소되어 링크가 없습니다."
+      },
+      "publicHint": "온라인 수업: 시작 {min}분 전에 스트림 링크가 내 계정에 표시됩니다.",
+      "publicNoLink": "온라인 수업: 판매자가 아직 스트림 링크를 제공하지 않았습니다.",
+      "ticketHint": "스트림 링크는 시작 {min}분 전에 내 계정의 “내 수업”에 있습니다 — 이 티켓에는 없습니다."
     }
   },
   "cabinetClasses": {
@@ -7921,8 +7956,13 @@
         "weeks_invalid": "주 수는 1~8 사이여야 합니다",
         "weekdays_invalid": "선택한 요일을 확인하세요",
         "past": "그 시간은 이미 지났습니다",
-        "series_empty": "이 시리즈의 모든 수업이 이미 지났습니다"
-      }
+        "series_empty": "이 시리즈의 모든 수업이 이미 지났습니다",
+        "live_url_invalid": "스트림 링크는 https://로 시작해야 합니다."
+      },
+      "capacityAny": "제한 없음",
+      "unlimited": "인원 제한 없음(온라인 수업만 해당)",
+      "liveUrl": "이 수업의 스트림 링크",
+      "liveUrlHint": "“내 제안”의 영구 방을 사용하려면 비워 두세요."
     },
     "cancelSlot": {
       "heading": "이 수업 취소",
@@ -7941,7 +7981,10 @@
         "already_started": "수업이 이미 시작되었습니다"
       },
       "started": "수업은 이미 시작되었습니다 — 진행됐든 아니든, 그 사실을 가장 정직하게 보여 주는 것은 출석 기록입니다."
-    }
+    },
+    "seatsUnlimited": "예약: {booked} · 인원 제한 없음",
+    "liveUrlShown": "스트림 링크: {url}",
+    "liveUrlMissing": "스트림 링크가 없습니다 — 이 수업에도, 내 제안에도 없습니다."
   },
   "passes": {
     "state": {

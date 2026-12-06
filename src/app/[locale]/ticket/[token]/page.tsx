@@ -87,6 +87,14 @@ export default async function TicketPage({
             {company.displayName}
           </Link>
         </p>
+        {/* Ссылки на трансляцию в билете нет по построению (слайс DZ): билет —
+            предъявитель, и ссылка уехала бы вместе со скриншотом. Сказано, где её взять. */}
+        {slot.live ? (
+          <p className="mt-2 text-[12.5px] leading-snug text-muted">
+            {slot.live.platformLabel ? `${slot.live.platformLabel} · ` : ""}
+            {slot.live.hasUrl ? t("live.ticketHint", { min: slot.live.opensMin }) : t("live.publicNoLink")}
+          </p>
+        ) : null}
         <p className="num mt-3 text-[13px]">{t("ticket.holder", { name: holder })}</p>
         <p className="mt-1 text-[13px] font-semibold">{attendedLabel}</p>
         {slot.cancelReason ? (

@@ -440,6 +440,10 @@ export default async function CompanyProductEditor({
               passVisits: offer?.passVisits === null || offer === null ? "" : String(offer.passVisits),
               passValidDays: offer?.passValidDays === null || offer === null ? "" : String(offer.passValidDays),
               passAppliesToProductId: offer?.passAppliesToProductId ?? "",
+              livePlatform: offer?.livePlatform ?? "",
+              livePlatformCustom: offer?.livePlatformCustom ?? "",
+              liveUrl: offer?.liveUrl ?? "",
+              liveOpensMin: offer?.liveOpensMin === null || offer === null ? "" : String(offer.liveOpensMin),
               status: offer?.status ?? "ACTIVE",
               exists: Boolean(offer),
             }}
@@ -725,6 +729,10 @@ async function ProductWizardScreen({
                   passVisits: offer.passVisits === null ? "" : String(offer.passVisits),
                   passValidDays: offer.passValidDays === null ? "" : String(offer.passValidDays),
                   passAppliesToProductId: offer.passAppliesToProductId ?? "",
+                  livePlatform: offer.livePlatform ?? "",
+                  livePlatformCustom: offer.livePlatformCustom ?? "",
+                  liveUrl: offer.liveUrl ?? "",
+                  liveOpensMin: offer.liveOpensMin === null ? "" : String(offer.liveOpensMin),
                   status: offer.status,
                   exists: true,
                 }

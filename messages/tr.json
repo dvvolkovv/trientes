@@ -4029,6 +4029,12 @@
       "assigned": {
         "subject": "Dersleri yürütmek üzere görevlendirildiniz",
         "body": "{company}, “{name}”i yürütmeniz için sizi görevlendirdi. Ders sayısı: {count}. İlki: {when}."
+      },
+      "reminder": {
+        "subject": "Hatırlatma: {when} tarihinde {name}",
+        "body": "{company} · “{name}”\n{when}\n{place}",
+        "link": "Yayın bağlantısı: {url}",
+        "linkSoon": "Yayın bağlantısı, başlangıçtan {min} dk önce panelinizde görünür."
       }
     },
     "passes": {
@@ -5288,7 +5294,11 @@
       "visits_invalid": "Ziyaret sayısı: tam sayı olmalı, sınırsız için boş bırakın.",
       "valid_days_invalid": "Geçerlilik: gün cinsinden tam sayı olmalı veya boş bırakın.",
       "pass_target_invalid": "Şirketinizin yürüttüğü bir sınıf seçin.",
-      "tax_invalid": "Vergi oranını 100'ün altında bir sayı olarak girin, örneğin 20 veya 13.5."
+      "tax_invalid": "Vergi oranını 100'ün altında bir sayı olarak girin, örneğin 20 veya 13.5.",
+      "platform_invalid": "Listeden bir platform seçin.",
+      "platform_name_required": "Kullandığınız platformun adını belirtin.",
+      "live_url_invalid": "Yayın bağlantısı https:// ile başlamalıdır.",
+      "opens_invalid": "Başlangıçtan önceki dakika: 0 ile 1440 arasında tam sayı."
     },
     "unitsForKind": "Bu türe uygun",
     "unitsAll": "Tüm birimler",
@@ -5299,6 +5309,17 @@
       "appliesTo": "Bu sınıfa uygulanır",
       "anyClass": "Bu şirketin herhangi bir sınıfı",
       "note": "Boş alan «sınırsız» demektir, sıfır değil. Süre, alıcı kartı etkinleştirdiğinde başlar."
+    },
+    "live": {
+      "heading": "Çevrimiçi yayın",
+      "platform": "Platform",
+      "noPlatform": "Belirtilmedi",
+      "otherPlatform": "Diğer platform",
+      "platformName": "Platform adı",
+      "opensMin": "Bağlantı açılır, başlangıçtan önce dakika",
+      "url": "Kalıcı oda bağlantısı",
+      "note": "Bağlantı yalnızca rezervasyon yapan kişilere gösterilir ve kendi sürenizi belirlemediğiniz sürece başlangıçtan yalnızca {min} min önce gösterilir. Belirli bir ders için bağlantı program formunda ayarlanabilir ve bunun üzerinde önceliğe sahiptir.",
+      "noOwnPlatform": "Trientes'in henüz kendi görüntülü görüşmesi yok, bu nedenle yayın harici bir platformda yapılır."
     }
   },
   "warehouses": {
@@ -7852,6 +7873,20 @@
         "too_late": "Ders zaten başladı — yer artık boşaltılamaz",
         "cancelled": "Bu rezervasyon iptal edildi"
       }
+    },
+    "seatsAny": "Yerler sınırlı değil",
+    "live": {
+      "heading": "Canlı yayın",
+      "join": "Yayına katıl",
+      "state": {
+        "early": "Bağlantı, ders başlamadan {min} min önce burada görünür.",
+        "ended": "Yayın bitti, bu yüzden bağlantı kapalı.",
+        "no_link": "Satıcı henüz bir yayın bağlantısı vermedi.",
+        "cancelled": "Ders iptal edildi, bu yüzden bağlantı yok."
+      },
+      "publicHint": "Çevrimiçi ders: akış bağlantısı başlangıçtan {min} dk önce hesabınızda görünür.",
+      "publicNoLink": "Çevrimiçi ders: satıcı henüz bir akış bağlantısı vermedi.",
+      "ticketHint": "Akış bağlantısı, hesabınızda “Derslerim” altında, başlangıçtan {min} dk önce — bu bilette değil."
     }
   },
   "cabinetClasses": {
@@ -7921,8 +7956,13 @@
         "weeks_invalid": "Hafta sayısı 1 ile 8 arasında olmalı",
         "weekdays_invalid": "Seçilen hafta günlerini kontrol edin",
         "past": "Bu zaman zaten geçti",
-        "series_empty": "Bu serideki tüm dersler geçmişte"
-      }
+        "series_empty": "Bu serideki tüm dersler geçmişte",
+        "live_url_invalid": "Yayın bağlantısı https:// ile başlamalıdır."
+      },
+      "capacityAny": "Sınırlı değil",
+      "unlimited": "Yerler sınırlı değil (yalnızca çevrimiçi dersler)",
+      "liveUrl": "Bu dersler için yayın bağlantısı",
+      "liveUrlHint": "“Teklifim”deki kalıcı odayı kullanmak için boş bırakın."
     },
     "cancelSlot": {
       "heading": "Bu dersi iptal et",
@@ -7941,7 +7981,10 @@
         "already_started": "Ders zaten başladı"
       },
       "started": "Ders zaten başladı — ya gerçekleşti ya da gerçekleşmedi ve bunun dürüst kaydı yoklama kayıtlarıdır."
-    }
+    },
+    "seatsUnlimited": "Rezerve: {booked} · yerler sınırlı değil",
+    "liveUrlShown": "Yayın bağlantısı: {url}",
+    "liveUrlMissing": "Yayın bağlantısı yok — ne bu derste ne de teklifinizde."
   },
   "passes": {
     "state": {

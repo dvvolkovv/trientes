@@ -373,6 +373,11 @@ export async function readOfferForCabinet(companyId: string, productId: string) 
       passVisits: true,
       passValidDays: true,
       passAppliesToProductId: true,
+      // Онлайн live (слайс DZ): комната продавца, платформа и окно раскрытия ссылки.
+      livePlatform: true,
+      livePlatformCustom: true,
+      liveUrl: true,
+      liveOpensMin: true,
       status: true,
       recallHoldAt: true,
       updatedAt: true,

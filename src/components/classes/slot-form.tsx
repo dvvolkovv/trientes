@@ -42,6 +42,9 @@ export function SlotForm({
   const [time, setTime] = useState("19:00");
   const [duration, setDuration] = useState("60");
   const [capacity, setCapacity] = useState("12");
+  /** Безлимит — свойство онлайн-занятия (слайс DZ): в зал бесконечно людей не впустишь. */
+  const [unlimited, setUnlimited] = useState(false);
+  const [liveUrl, setLiveUrl] = useState("");
   const [weekdays, setWeekdays] = useState<string[]>([]);
   const [weeks, setWeeks] = useState("4");
   const [timezone, setTimezone] = useState(defaultTimezone);
@@ -146,11 +149,38 @@ export function SlotForm({
             type="number"
             inputMode="numeric"
             className={field}
-            value={capacity}
+            value={unlimited ? "" : capacity}
+            disabled={unlimited}
+            placeholder={unlimited ? t("form.capacityAny") : undefined}
             onChange={(e) => setCapacity(e.target.value)}
           />
         </label>
       </div>
+
+      {/* Мест без ограничения — только у онлайна (слайс DZ, ТЗ «мест на слот
+          (опционально)»). У очного занятия зал конечен, и такая галочка была бы
+          обещанием, которого не сдержать, — поэтому её там нет вовсе (правило BI). */}
+      {online ? (
+        <label className="flex items-start gap-2 text-[13px]">
+          <input
+            type="checkbox"
+            checked={unlimited}
+            onChange={(e) => setUnlimited(e.target.checked)}
+            className="mt-1 h-4 w-4"
+          />
+          <span>{t("form.unlimited")}</span>
+        </label>
+      ) : null}
+
+      {/* Ссылка этого занятия сильнее постоянной комнаты предложения: своя ссылка у
+          каждого эфира — обычное дело. Раскрывается записавшемуся за N минут до начала. */}
+      {online ? (
+        <label className="block space-y-1">
+          <span className={label}>{t("form.liveUrl")}</span>
+          <input className={field} value={liveUrl} onChange={(e) => setLiveUrl(e.target.value)} placeholder="https://" />
+          <span className="block text-[12px] text-muted">{t("form.liveUrlHint")}</span>
+        </label>
+      ) : null}
 
       <div className="space-y-2">
         <span className={label}>{t("form.repeat")}</span>
@@ -217,13 +247,14 @@ export function SlotForm({
               startDay,
               time,
               durationMin: Number(duration),
-              capacity: Number(capacity),
+              capacity: online && unlimited ? null : Number(capacity),
               weekdays,
               weeks: Number(weeks),
               pointId: online ? null : placeId,
               online,
               timezone,
               instructorUserId: instructor || null,
+              liveUrl: online ? liveUrl.trim() || null : null,
               note: note.trim() || null,
             });
             if (r.ok) {

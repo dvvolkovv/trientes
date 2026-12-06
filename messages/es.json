@@ -4029,6 +4029,12 @@
       "assigned": {
         "subject": "Se te ha asignado impartir clases",
         "body": "{company} te asignó para impartir “{name}”. Clases: {count}. La primera: {when}."
+      },
+      "reminder": {
+        "subject": "Recordatorio: {name} a {when}",
+        "body": "{company} · “{name}”\n{when}\n{place}",
+        "link": "Enlace de la transmisión: {url}",
+        "linkSoon": "El enlace de la transmisión aparece en tu panel {min} min antes del inicio"
       }
     },
     "passes": {
@@ -5288,7 +5294,11 @@
       "visits_invalid": "Visitas: un número entero, o vacío para ilimitadas.",
       "valid_days_invalid": "Validez: un número entero de días, o vacío.",
       "pass_target_invalid": "Elige una clase que gestione tu empresa.",
-      "tax_invalid": "Introduce el tipo impositivo como un número inferior a 100, por ejemplo 20 o 13,5."
+      "tax_invalid": "Introduce el tipo impositivo como un número inferior a 100, por ejemplo 20 o 13,5.",
+      "platform_invalid": "Elige una plataforma de la lista.",
+      "platform_name_required": "Indica la plataforma que usas.",
+      "live_url_invalid": "El enlace de la transmisión debe empezar por https://.",
+      "opens_invalid": "Minutos antes del inicio: un número entero de 0 a 1440."
     },
     "unitsForKind": "Compatible con este tipo",
     "unitsAll": "Todas las unidades",
@@ -5299,6 +5309,17 @@
       "appliesTo": "Se aplica a la clase",
       "anyClass": "Cualquier clase de esta empresa",
       "note": "Un campo vacío significa «sin límite», no cero. El período comienza cuando el comprador activa el pase."
+    },
+    "live": {
+      "heading": "Transmisión en línea",
+      "platform": "Plataforma",
+      "noPlatform": "No especificado",
+      "otherPlatform": "Otra plataforma",
+      "platformName": "Nombre de la plataforma",
+      "opensMin": "El enlace se abre, minutos antes del inicio",
+      "url": "Enlace permanente de la sala",
+      "note": "El enlace se muestra solo a quienes reservaron, y solo {min} min antes del inicio a menos que establezcas tu propio número. Un enlace para una clase específica puede configurarse en el formulario del horario y tiene prioridad sobre este.",
+      "noOwnPlatform": "Trientes aún no tiene videollamadas propias, por lo que la transmisión se realiza en una plataforma externa."
     }
   },
   "warehouses": {
@@ -7852,6 +7873,20 @@
         "too_late": "La clase ya ha comenzado — no se puede liberar la plaza",
         "cancelled": "Esta reserva fue cancelada"
       }
+    },
+    "seatsAny": "Las plazas no están limitadas",
+    "live": {
+      "heading": "Transmisión en vivo",
+      "join": "Unirse a la transmisión",
+      "state": {
+        "early": "El enlace aparece aquí {min} min antes de que comience la clase.",
+        "ended": "La transmisión ha terminado, por lo que el enlace está cerrado.",
+        "no_link": "El vendedor aún no ha proporcionado un enlace de transmisión.",
+        "cancelled": "La clase fue cancelada, por lo que no hay enlace."
+      },
+      "publicHint": "Clase en línea: el enlace de la transmisión aparece en tu panel {min} min antes del inicio.",
+      "publicNoLink": "Clase en línea: el vendedor aún no ha proporcionado un enlace de transmisión.",
+      "ticketHint": "El enlace de la transmisión está en tu panel, en “Mis clases”, {min} min antes del inicio — no en este ticket."
     }
   },
   "cabinetClasses": {
@@ -7921,8 +7956,13 @@
         "weeks_invalid": "Las semanas deben estar entre 1 y 8",
         "weekdays_invalid": "Revisa los días de la semana elegidos",
         "past": "Esa hora ya pasó",
-        "series_empty": "Todas las clases de esta serie quedan en el pasado"
-      }
+        "series_empty": "Todas las clases de esta serie quedan en el pasado",
+        "live_url_invalid": "El enlace de la transmisión debe empezar con https://."
+      },
+      "capacityAny": "Sin límite",
+      "unlimited": "Las plazas no están limitadas (solo clases en línea)",
+      "liveUrl": "Enlace de transmisión para estas clases",
+      "liveUrlHint": "Déjalo vacío para usar la sala permanente de “Mi oferta”."
     },
     "cancelSlot": {
       "heading": "Cancelar esta clase",
@@ -7941,7 +7981,10 @@
         "already_started": "La clase ya ha comenzado"
       },
       "started": "La clase ya ha comenzado — o bien se llevó a cabo o no, y el registro fiel de ello son las marcas de asistencia."
-    }
+    },
+    "seatsUnlimited": "Reservadas: {booked} · plazas no limitadas",
+    "liveUrlShown": "Enlace de transmisión: {url}",
+    "liveUrlMissing": "Sin enlace de transmisión — ni en esta clase ni en tu oferta."
   },
   "passes": {
     "state": {

@@ -72,7 +72,7 @@ export async function ClassSchedule({
               ? "sign_in"
               : booked.has(slot.id)
                 ? "already_booked"
-                : slot.seatsLeft <= 0
+                : slot.seatsLeft !== null && slot.seatsLeft <= 0
                   ? "slot_full"
                   : futureCount >= MAX_USER_FUTURE_BOOKINGS
                     ? "too_many"
@@ -100,6 +100,17 @@ export async function ClassSchedule({
                     (slot.placeName ?? "—")
                   )}
                 </p>
+                {/* Онлайн live (слайс DZ): платформа и правило раскрытия названы публично,
+                    а самой ссылки здесь нет — она есть сама услуга, и записавшийся берёт
+                    её в своём кабинете. */}
+                {slot.live ? (
+                  <p className="text-[12.5px] text-muted mt-1">
+                    {slot.live.platformLabel ? `${slot.live.platformLabel} · ` : ""}
+                    {slot.live.hasUrl
+                      ? t("live.publicHint", { min: slot.live.opensMin })
+                      : t("live.publicNoLink")}
+                  </p>
+                ) : null}
                 <p className="text-[13px] text-muted mt-1">
                   <Link href={`/${locale}/companies/${slot.companyId}`} className="hover:text-foreground">
                     {slot.companyName}
@@ -119,9 +130,11 @@ export async function ClassSchedule({
                 </p>
                 {slot.note ? <p className="text-[13px] mt-2 whitespace-pre-line">{slot.note}</p> : null}
                 <p className="num text-[13px] mt-2">
-                  {slot.seatsLeft > 0
-                    ? t("seatsLeft", { left: slot.seatsLeft, capacity: slot.capacity })
-                    : t("seatsNone")}
+                  {slot.seatsLeft === null
+                    ? t("seatsAny")
+                    : slot.seatsLeft > 0
+                      ? t("seatsLeft", { left: slot.seatsLeft, capacity: slot.capacity ?? 0 })
+                      : t("seatsNone")}
                 </p>
                 <div className="mt-3">
                   {blocked === "sign_in" ? (

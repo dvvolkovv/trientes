@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { deleteOffer, saveOffer, setOfferStatus } from "@/app/actions/offers";
 import { OFFER_CURRENCIES, OFFER_UNITS } from "@/lib/products/offers-rules";
-import { unitsForKind } from "@/lib/products/kinds";
+import { kindSpec, unitsForKind } from "@/lib/products/kinds";
+import { LIVE_OPENS_DEFAULT_MIN, LIVE_PLATFORMS } from "@/lib/classes/live";
 import { countryTaxHint, type TaxRegime } from "@/lib/tax/vat";
 
 export type OfferInitial = {
@@ -23,6 +24,11 @@ export type OfferInitial = {
   passVisits: string;
   passValidDays: string;
   passAppliesToProductId: string;
+  /** Онлайн live (слайс DZ): платформа, комната продавца и окно раскрытия ссылки. */
+  livePlatform: string;
+  livePlatformCustom: string;
+  liveUrl: string;
+  liveOpensMin: string;
 };
 
 /**
@@ -70,6 +76,10 @@ export function OfferForm({
   const [passVisits, setPassVisits] = useState(initial.passVisits);
   const [passValidDays, setPassValidDays] = useState(initial.passValidDays);
   const [passAppliesTo, setPassAppliesTo] = useState(initial.passAppliesToProductId);
+  const [livePlatform, setLivePlatform] = useState(initial.livePlatform);
+  const [livePlatformCustom, setLivePlatformCustom] = useState(initial.livePlatformCustom);
+  const [liveUrl, setLiveUrl] = useState(initial.liveUrl);
+  const [liveOpensMin, setLiveOpensMin] = useState(initial.liveOpensMin);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
   const [pending, start] = useTransition();
@@ -231,6 +241,56 @@ export function OfferForm({
         </div>
       ) : null}
 
+      {/* Онлайн live (слайс DZ). Блок показывается у любого занятия: онлайн-слот ставится
+          и в расписании очного вида, поэтому правило одно — «наличие мерится слотами», а
+          не «вид варианта online». Ссылка раскрывается записавшемуся за N минут до
+          начала и только в его кабинете (`liveAccess`). */}
+      {kindSpec(productKind).meter === "slots" ? (
+        <div className="space-y-3 rounded-md border border-hairline p-3">
+          <p className="text-[12.5px] font-semibold">{t("live.heading")}</p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label className="block space-y-1">
+              <span className={label}>{t("live.platform")}</span>
+              <select value={livePlatform} onChange={(e) => setLivePlatform(e.target.value)} className={field}>
+                <option value="">{t("live.noPlatform")}</option>
+                {LIVE_PLATFORMS.map((pl) => (
+                  <option key={pl.key} value={pl.key}>
+                    {pl.key === "other" ? t("live.otherPlatform") : pl.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="block space-y-1">
+              <span className={label}>{t("live.opensMin")}</span>
+              <input
+                value={liveOpensMin}
+                onChange={(e) => setLiveOpensMin(e.target.value)}
+                inputMode="numeric"
+                placeholder={String(LIVE_OPENS_DEFAULT_MIN)}
+                className={`${field} num`}
+              />
+            </label>
+          </div>
+          {livePlatform === "other" ? (
+            <label className="block space-y-1">
+              <span className={label}>{t("live.platformName")}</span>
+              <input
+                value={livePlatformCustom}
+                onChange={(e) => setLivePlatformCustom(e.target.value)}
+                className={field}
+              />
+            </label>
+          ) : null}
+          <label className="block space-y-1">
+            <span className={label}>{t("live.url")}</span>
+            <input value={liveUrl} onChange={(e) => setLiveUrl(e.target.value)} placeholder="https://" className={field} />
+          </label>
+          <p className="text-[11px] leading-snug text-muted">{t("live.note", { min: LIVE_OPENS_DEFAULT_MIN })}</p>
+          {/* Своего видеозвонка у платформы нет — и это сказано, а не умолчано. */}
+          <p className="text-[11px] leading-snug text-muted">{t("live.noOwnPlatform")}</p>
+        </div>
+      ) : null}
+
       <label className="block space-y-1">
         <span className={label}>{t("saleRules")}</span>
         <textarea value={rules} onChange={(e) => setRules(e.target.value)} rows={3} maxLength={2000} className={field} />
@@ -253,6 +313,10 @@ export function OfferForm({
                 passVisits,
                 passValidDays,
                 passAppliesToProductId: passAppliesTo,
+                livePlatform,
+                livePlatformCustom,
+                liveUrl,
+                liveOpensMin,
               }),
             )
           }

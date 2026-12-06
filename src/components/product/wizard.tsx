@@ -375,6 +375,10 @@ export function ProductWizard({
       passVisits: "",
       passValidDays: "",
       passAppliesToProductId: "",
+      livePlatform: "",
+      livePlatformCustom: "",
+      liveUrl: "",
+      liveOpensMin: "",
       status: "ACTIVE",
       exists: false,
     };

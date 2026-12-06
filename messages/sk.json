@@ -4029,6 +4029,12 @@
       "assigned": {
         "subject": "Boli ste priradení na vedenie hodín",
         "body": "{company} vás priradil(a) na vedenie „{name}“. Hodín: {count}. Prvá: {when}."
+      },
+      "reminder": {
+        "subject": "Pripomienka: {name} o {when}",
+        "body": "{company} · “{name}”\n{when}\n{place}",
+        "link": "Odkaz na stream: {url}",
+        "linkSoon": "Odkaz na stream sa zobrazí vo vašom profile {min} min pred začiatkom."
       }
     },
     "passes": {
@@ -5288,7 +5294,11 @@
       "visits_invalid": "Návštevy: celé číslo, alebo prázdne pre neobmedzené.",
       "valid_days_invalid": "Platnosť: celé číslo dní, alebo prázdne.",
       "pass_target_invalid": "Vyberte triedu, ktorú vaša spoločnosť vedie.",
-      "tax_invalid": "Zadajte sadzbu dane ako číslo menšie než 100, napríklad 20 alebo 13.5."
+      "tax_invalid": "Zadajte sadzbu dane ako číslo menšie než 100, napríklad 20 alebo 13.5.",
+      "platform_invalid": "Vyberte platformu zo zoznamu.",
+      "platform_name_required": "Uveďte názov platformy, ktorú používate.",
+      "live_url_invalid": "Odkaz na stream musí začínať na https://.",
+      "opens_invalid": "Minúty pred začiatkom: celé číslo od 0 do 1440."
     },
     "unitsForKind": "Hodí sa pre tento typ",
     "unitsAll": "Všetky jednotky",
@@ -5299,6 +5309,17 @@
       "appliesTo": "Vzťahuje sa na triedu",
       "anyClass": "Akákoľvek trieda tejto spoločnosti",
       "note": "Prázdne pole znamená „neobmedzené“, nie nulu. Obdobie sa začína, keď kupujúci aktivuje permanentku."
+    },
+    "live": {
+      "heading": "Online prenos",
+      "platform": "Platforma",
+      "noPlatform": "Neuvedené",
+      "otherPlatform": "Iná platforma",
+      "platformName": "Názov platformy",
+      "opensMin": "Odkaz sa sprístupní, minút pred začiatkom",
+      "url": "Trvalý odkaz na miestnosť",
+      "note": "Odkaz sa zobrazuje len ľuďom, ktorí si rezervovali, a len {min} min pred začiatkom, pokiaľ nenastavíte vlastné číslo. Odkaz pre jednu konkrétnu hodinu možno nastaviť vo formulári rozvrhu a má prednosť pred týmto.",
+      "noOwnPlatform": "Trientes zatiaľ nemá vlastné videohovory, preto stream prebieha na externej platforme."
     }
   },
   "warehouses": {
@@ -7852,6 +7873,20 @@
         "too_late": "Hodina sa už začala — miesto nemožno uvoľniť",
         "cancelled": "Táto rezervácia bola zrušená"
       }
+    },
+    "seatsAny": "Miesta nie sú obmedzené",
+    "live": {
+      "heading": "Živý prenos",
+      "join": "Pripojiť sa k prenosu",
+      "state": {
+        "early": "Odkaz sa tu zobrazí {min} min pred začiatkom hodiny.",
+        "ended": "Prenos sa skončil, odkaz je preto uzavretý.",
+        "no_link": "Predajca ešte neposkytol odkaz na prenos.",
+        "cancelled": "Lekcia bola zrušená, takže nie je žiadny odkaz."
+      },
+      "publicHint": "Online hodina: odkaz na stream sa zobrazí vo vašom profile {min} min pred začiatkom.",
+      "publicNoLink": "Online hodina: predajca zatiaľ neposkytol odkaz na stream.",
+      "ticketHint": "Odkaz na stream je vo vašom profile v časti „Moje hodiny“ {min} min pred začiatkom — nie na tomto lístku."
     }
   },
   "cabinetClasses": {
@@ -7921,8 +7956,13 @@
         "weeks_invalid": "Týždne musia byť medzi 1 a 8",
         "weekdays_invalid": "Skontrolujte zvolené dni v týždni",
         "past": "Tento čas už uplynul",
-        "series_empty": "Každá lekcia tejto série spadá do minulosti"
-      }
+        "series_empty": "Každá lekcia tejto série spadá do minulosti",
+        "live_url_invalid": "Odkaz na prenos musí začínať na https://."
+      },
+      "capacityAny": "Neobmedzené",
+      "unlimited": "Miesta nie sú obmedzené (iba online lekcie)",
+      "liveUrl": "Odkaz na prenos pre tieto lekcie",
+      "liveUrlHint": "Nechajte prázdne, ak chcete použiť trvalú miestnosť z „Mojej ponuky“."
     },
     "cancelSlot": {
       "heading": "Zrušiť túto lekciu",
@@ -7941,7 +7981,10 @@
         "already_started": "Hodina sa už začala"
       },
       "started": "Hodina sa už začala — buď sa uskutočnila, alebo nie, a poctivým záznamom o tom sú záznamy dochádzky."
-    }
+    },
+    "seatsUnlimited": "Rezervované: {booked} · miesta nie sú obmedzené",
+    "liveUrlShown": "Odkaz na prenos: {url}",
+    "liveUrlMissing": "Žiadny odkaz na prenos — ani pri tejto lekcii, ani vo vašej ponuke."
   },
   "passes": {
     "state": {

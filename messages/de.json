@@ -4029,6 +4029,12 @@
       "assigned": {
         "subject": "Sie wurden zur Durchführung von Kursen eingeteilt",
         "body": "{company} hat Sie zur Durchführung von „{name}“ eingeteilt. Kurse: {count}. Der erste: {when}."
+      },
+      "reminder": {
+        "subject": "Erinnerung: {name} um {when}",
+        "body": "{company} · “{name}”\n{when}\n{place}",
+        "link": "Stream-Link: {url}",
+        "linkSoon": "Der Stream-Link erscheint in deinem Bereich {min} Min vor dem Start."
       }
     },
     "passes": {
@@ -5288,7 +5294,11 @@
       "visits_invalid": "Besuche: eine ganze Zahl oder leer für unbegrenzt.",
       "valid_days_invalid": "Gültigkeit: eine ganze Anzahl von Tagen oder leer.",
       "pass_target_invalid": "Wählen Sie eine Klasse, die Ihr Unternehmen anbietet.",
-      "tax_invalid": "Geben Sie den Steuersatz als Zahl unter 100 ein, z. B. 20 oder 13,5."
+      "tax_invalid": "Geben Sie den Steuersatz als Zahl unter 100 ein, z. B. 20 oder 13,5.",
+      "platform_invalid": "Wähle eine Plattform aus der Liste.",
+      "platform_name_required": "Gib die verwendete Plattform an.",
+      "live_url_invalid": "Der Stream-Link muss mit https:// beginnen.",
+      "opens_invalid": "Minuten vor Beginn: eine ganze Zahl von 0 bis 1440."
     },
     "unitsForKind": "Passt zu diesem Typ",
     "unitsAll": "Alle Einheiten",
@@ -5299,6 +5309,17 @@
       "appliesTo": "Gilt für die Klasse",
       "anyClass": "Beliebige Klasse dieses Unternehmens",
       "note": "Ein leeres Feld bedeutet „nicht begrenzt“, nicht null. Der Zeitraum beginnt, wenn der Käufer den Pass aktiviert."
+    },
+    "live": {
+      "heading": "Online-Stream",
+      "platform": "Plattform",
+      "noPlatform": "Nicht angegeben",
+      "otherPlatform": "Andere Plattform",
+      "platformName": "Plattformname",
+      "opensMin": "Link öffnet, Minuten vor Beginn",
+      "url": "Permanenter Raumlink",
+      "note": "Der Link wird nur für Personen angezeigt, die gebucht haben, und nur {min} Min vor dem Start, es sei denn, du legst eine eigene Zahl fest. Ein Link für einen bestimmten Kurs kann im Terminformular festgelegt werden und hat Vorrang vor diesem.",
+      "noOwnPlatform": "Trientes hat noch keine eigenen Videoanrufe, daher läuft der Stream auf einer externen Plattform."
     }
   },
   "warehouses": {
@@ -7852,6 +7873,20 @@
         "too_late": "Der Kurs hat bereits begonnen — der Platz kann nicht freigegeben werden",
         "cancelled": "Diese Buchung wurde storniert"
       }
+    },
+    "seatsAny": "Plätze sind nicht begrenzt",
+    "live": {
+      "heading": "Livestream",
+      "join": "Dem Stream beitreten",
+      "state": {
+        "early": "Der Link erscheint hier {min} Min. bevor der Kurs beginnt.",
+        "ended": "Der Stream ist vorbei, daher ist der Link geschlossen.",
+        "no_link": "Der Verkäufer hat noch keinen Stream-Link angegeben.",
+        "cancelled": "Der Kurs wurde abgesagt, daher gibt es keinen Link."
+      },
+      "publicHint": "Online-Kurs: Der Stream-Link erscheint in deinem Bereich {min} Min. vor dem Start.",
+      "publicNoLink": "Online-Kurs: Der Verkäufer hat noch keinen Stream-Link angegeben.",
+      "ticketHint": "Der Stream-Link befindet sich in deinem Bereich unter „Meine Kurse“ {min} Min. vor dem Start — nicht auf diesem Ticket."
     }
   },
   "cabinetClasses": {
@@ -7921,8 +7956,13 @@
         "weeks_invalid": "Wochen müssen zwischen 1 und 8 liegen",
         "weekdays_invalid": "Gewählte Wochentage prüfen",
         "past": "Diese Zeit ist bereits vergangen",
-        "series_empty": "Jeder Kurs dieser Serie liegt in der Vergangenheit"
-      }
+        "series_empty": "Jeder Kurs dieser Serie liegt in der Vergangenheit",
+        "live_url_invalid": "Der Stream-Link muss mit https:// beginnen."
+      },
+      "capacityAny": "Nicht begrenzt",
+      "unlimited": "Plätze sind nicht begrenzt (nur Online-Kurse)",
+      "liveUrl": "Stream-Link für diese Kurse",
+      "liveUrlHint": "Leer lassen, um den permanenten Raum aus „Mein Angebot“ zu verwenden."
     },
     "cancelSlot": {
       "heading": "Diesen Kurs stornieren",
@@ -7941,7 +7981,10 @@
         "already_started": "Der Kurs hat bereits begonnen"
       },
       "started": "Der Kurs hat bereits begonnen — er hat entweder stattgefunden oder nicht, und die ehrliche Aufzeichnung davon sind die Anwesenheitsvermerke."
-    }
+    },
+    "seatsUnlimited": "Gebucht: {booked} · Plätze nicht begrenzt",
+    "liveUrlShown": "Stream-Link: {url}",
+    "liveUrlMissing": "Kein Stream-Link — weder bei diesem Kurs noch in Ihrem Angebot."
   },
   "passes": {
     "state": {

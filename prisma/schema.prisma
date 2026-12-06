@@ -3094,6 +3094,7 @@ model Warehouse {
   point   CompanyPoint? @relation(fields: [pointId], references: [id], onDelete: SetNull)
   online  Boolean       @default(false)
 
+
   countryCode String?
   address     String?
   note        String? @db.Text
@@ -3298,6 +3299,18 @@ model ProductOffer {
   passAppliesTo          Product? @relation("OfferPassAppliesTo", fields: [passAppliesToProductId], references: [id], onDelete: SetNull)
 
   passes Pass[] @relation("PassOffer")
+
+  /// Онлайн live (слайс DZ, ТЗ конструктора занятий «Поля по видам» → «Платформа»,
+  /// «Доступ»). Платформа — ключ реестра `src/lib/classes/live.ts`; `other` несёт своё
+  /// название в `livePlatformCustom` (приём своей рубрики BV и своей оси DT).
+  livePlatform       String?
+  livePlatformCustom String?
+  /// Постоянная комната продавца. Ссылка **конкретного** занятия живёт у слота и сильнее
+  /// этой: два разных факта — два места (правило BI «у числа один автор»).
+  liveUrl            String?
+  /// За сколько минут до начала ссылка раскрывается записавшемуся. Пусто — умолчание
+  /// `LIVE_OPENS_DEFAULT_MIN`. Ноль законен («ровно к началу»).
+  liveOpensMin       Int?
 
   /// Расписание занятий этого предложения (слайс DI): у занятия расписание и есть наличие.
   slots ClassSlot[]
@@ -4768,7 +4781,10 @@ model ClassSlot {
   /// (разбор BN о часах работы). Покупателю время показывается в этом поясе с подписью.
   timezone String
 
-  capacity    Int
+  /// Мест на занятии. `null` — **без ограничения**, и только у онлайн-занятия (ТЗ: «мест
+  /// на слот (опционально)»): в зал бесконечно людей не впустишь. Ноль значением не
+  /// годится — он значил бы «мест не осталось» (дословно приём `passVisits = null` в DJ).
+  capacity    Int?
   /// Занятые места — счётчик рядом с ёмкостью. Проверка идёт дважды: до записи, чтобы
   /// отказать словами, и после `increment` внутри транзакции, потому что проверка «до»
   /// под двумя одновременными записями пропускает обе (приём `applyDeltas` в BC).
@@ -4779,6 +4795,11 @@ model ClassSlot {
   pointId String?
   point   CompanyPoint? @relation(fields: [pointId], references: [id], onDelete: SetNull)
   online  Boolean       @default(false)
+
+  /// Ссылка на трансляцию **этого** занятия (слайс DZ). Пусто — берётся постоянная
+  /// комната предложения. Наружу не отдаётся ни фидом, ни страницей, ни билетом: её
+  /// видит только владелец живой записи и только в окне раскрытия (`liveAccess`).
+  liveUrl String?
 
   /// Назначенный исполнитель — член команды. Своё ведёт без права `classes` (правило BF),
   /// а покупателю его имя названо только при двух согласиях (`companyMarkVisible`, DD).
@@ -4836,6 +4857,11 @@ model ClassBooking {
   markedById String?
   markedBy   User?     @relation("ClassBookingMarker", fields: [markedById], references: [id], onDelete: SetNull)
 
+  /// Напоминание о занятии отправлено (слайс DZ). Штамп на **записи**, а не на слоте:
+  /// записавшийся за минуту до рассылки иначе не получил бы его вовсе. Один раз на запись
+  /// — два письма об одном занятии это спам (правила BG, BP, BQ).
+  remindedAt DateTime?
+
   createdAt DateTime @default(now())
 
   reviews ProductReview[] @relation("BookingReview")
@@ -4847,6 +4873,7 @@ model ClassBooking {
   @@unique([slotId, userId])
   @@index([userId, createdAt])
   @@index([slotId, status])
+  @@index([status, remindedAt])
 }
 
 enum ClassBookingStatus {

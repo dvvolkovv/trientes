@@ -4029,6 +4029,12 @@
       "assigned": {
         "subject": "You are assigned to run classes",
         "body": "{company} assigned you to run “{name}”. Classes: {count}. The first one: {when}."
+      },
+      "reminder": {
+        "subject": "Reminder: {name} at {when}",
+        "body": "{company} · “{name}”\n{when}\n{place}",
+        "link": "Stream link: {url}",
+        "linkSoon": "The stream link appears in your cabinet {min} min before the start."
       }
     },
     "passes": {
@@ -5288,7 +5294,11 @@
       "visits_invalid": "Visits: a whole number, or empty for unlimited.",
       "valid_days_invalid": "Validity: a whole number of days, or empty.",
       "pass_target_invalid": "Pick a class your company runs.",
-      "tax_invalid": "Enter the tax rate as a number below 100, for example 20 or 13.5."
+      "tax_invalid": "Enter the tax rate as a number below 100, for example 20 or 13.5.",
+      "platform_invalid": "Pick a platform from the list.",
+      "platform_name_required": "Name the platform you use.",
+      "live_url_invalid": "The stream link must start with https://.",
+      "opens_invalid": "Minutes before the start: a whole number from 0 to 1440."
     },
     "unitsForKind": "Fits this type",
     "unitsAll": "All units",
@@ -5299,6 +5309,17 @@
       "appliesTo": "Applies to the class",
       "anyClass": "Any class of this company",
       "note": "An empty field means «not limited», not zero. The period starts when the buyer activates the pass."
+    },
+    "live": {
+      "heading": "Online stream",
+      "platform": "Platform",
+      "noPlatform": "Not specified",
+      "otherPlatform": "Another platform",
+      "platformName": "Platform name",
+      "opensMin": "Link opens, minutes before start",
+      "url": "Permanent room link",
+      "note": "The link is shown only to people who booked, and only {min} min before the start unless you set your own number. A link for one particular class can be set in the schedule form and wins over this one.",
+      "noOwnPlatform": "Trientes has no video calls of its own yet, so the stream runs on an outside platform."
     }
   },
   "warehouses": {
@@ -7852,6 +7873,20 @@
         "too_late": "The class has already started — the place cannot be released",
         "cancelled": "This booking was cancelled"
       }
+    },
+    "seatsAny": "Places are not limited",
+    "live": {
+      "heading": "Live stream",
+      "join": "Join the stream",
+      "state": {
+        "early": "The link appears here {min} min before the class starts.",
+        "ended": "The stream is over, so the link is closed.",
+        "no_link": "The seller has not given a stream link yet.",
+        "cancelled": "The class was cancelled, so there is no link."
+      },
+      "publicHint": "Online class: the stream link appears in your cabinet {min} min before the start.",
+      "publicNoLink": "Online class: the seller has not given a stream link yet.",
+      "ticketHint": "The stream link is in your cabinet, under “My classes”, {min} min before the start — not on this ticket."
     }
   },
   "cabinetClasses": {
@@ -7921,8 +7956,13 @@
         "weeks_invalid": "Weeks should be between 1 and 8",
         "weekdays_invalid": "Check the chosen weekdays",
         "past": "That time has already passed",
-        "series_empty": "Every class of this series falls in the past"
-      }
+        "series_empty": "Every class of this series falls in the past",
+        "live_url_invalid": "The stream link must start with https://."
+      },
+      "capacityAny": "Not limited",
+      "unlimited": "Places are not limited (online classes only)",
+      "liveUrl": "Stream link for these classes",
+      "liveUrlHint": "Leave empty to use the permanent room from “My offer”."
     },
     "cancelSlot": {
       "heading": "Cancel this class",
@@ -7941,7 +7981,10 @@
         "already_started": "The class has already started"
       },
       "started": "The class has already started — it either took place or it did not, and the honest record of that is the attendance marks."
-    }
+    },
+    "seatsUnlimited": "Booked: {booked} · places not limited",
+    "liveUrlShown": "Stream link: {url}",
+    "liveUrlMissing": "No stream link — neither on this class nor in your offer."
   },
   "passes": {
     "state": {

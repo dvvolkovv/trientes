@@ -4029,6 +4029,12 @@
       "assigned": {
         "subject": "Dodijeljeni ste za vođenje satova",
         "body": "{company} vam je dodijelio vođenje „{name}”. Sati: {count}. Prvi: {when}."
+      },
+      "reminder": {
+        "subject": "Podsjetnik: {name} u {when}",
+        "body": "{company} · “{name}”\n{when}\n{place}",
+        "link": "Poveznica za prijenos: {url}",
+        "linkSoon": "Poveznica za prijenos pojavljuje se u vašem profilu {min} min prije početka."
       }
     },
     "passes": {
@@ -5288,7 +5294,11 @@
       "visits_invalid": "Posjeti: cijeli broj ili prazno za neograničeno.",
       "valid_days_invalid": "Valjanost: cijeli broj dana ili prazno.",
       "pass_target_invalid": "Odaberite sat koji vaša tvrtka održava.",
-      "tax_invalid": "Unesite poreznu stopu kao broj manji od 100, na primjer 20 ili 13.5."
+      "tax_invalid": "Unesite poreznu stopu kao broj manji od 100, na primjer 20 ili 13.5.",
+      "platform_invalid": "Odaberite platformu s popisa.",
+      "platform_name_required": "Navedite platformu koju koristite.",
+      "live_url_invalid": "Poveznica prijenosa mora počinjati s https://.",
+      "opens_invalid": "Minuta prije početka: cijeli broj od 0 do 1440."
     },
     "unitsForKind": "Odgovara ovoj vrsti",
     "unitsAll": "Sve jedinice",
@@ -5299,6 +5309,17 @@
       "appliesTo": "Vrijedi za sat",
       "anyClass": "Bilo koji sat ove tvrtke",
       "note": "Prazno polje znači «nije ograničeno», ne nula. Razdoblje počinje kada kupac aktivira propusnicu."
+    },
+    "live": {
+      "heading": "Online prijenos",
+      "platform": "Platforma",
+      "noPlatform": "Nije navedeno",
+      "otherPlatform": "Druga platforma",
+      "platformName": "Naziv platforme",
+      "opensMin": "Poveznica se otvara, minuta prije početka",
+      "url": "Trajna poveznica sobe",
+      "note": "Poveznica se prikazuje samo osobama koje su rezervirale, i to samo {min} min prije početka, osim ako ne postavite vlastiti broj minuta. Poveznica za pojedinačni sat može se postaviti u obrascu rasporeda i ima prednost nad ovom.",
+      "noOwnPlatform": "Trientes još nema vlastite video pozive, pa se prijenos odvija na vanjskoj platformi."
     }
   },
   "warehouses": {
@@ -7852,6 +7873,20 @@
         "too_late": "Sat je već započeo — mjesto se ne može osloboditi",
         "cancelled": "Ova je rezervacija otkazana"
       }
+    },
+    "seatsAny": "Mjesta nisu ograničena",
+    "live": {
+      "heading": "Prijenos uživo",
+      "join": "Pridružite se prijenosu",
+      "state": {
+        "early": "Poveznica se pojavljuje ovdje {min} min prije početka predavanja.",
+        "ended": "Prijenos je završen, stoga je poveznica zatvorena.",
+        "no_link": "Prodavatelj još nije dao poveznicu za prijenos.",
+        "cancelled": "Nastava je otkazana, stoga nema poveznice."
+      },
+      "publicHint": "Online predavanje: poveznica na stream pojavljuje se u vašem profilu {min} min prije početka.",
+      "publicNoLink": "Online predavanje: prodavatelj još nije dao poveznicu na stream.",
+      "ticketHint": "Poveznica na stream nalazi se u vašem profilu, pod „Moja predavanja“, {min} min prije početka — ne na ovoj ulaznici."
     }
   },
   "cabinetClasses": {
@@ -7921,8 +7956,13 @@
         "weeks_invalid": "Broj tjedana treba biti između 1 i 8",
         "weekdays_invalid": "Provjeriti odabrane dane u tjednu",
         "past": "To vrijeme je već prošlo",
-        "series_empty": "Svi termini ove serije su već prošli"
-      }
+        "series_empty": "Svi termini ove serije su već prošli",
+        "live_url_invalid": "Poveznica prijenosa mora počinjati s https://."
+      },
+      "capacityAny": "Nije ograničeno",
+      "unlimited": "Mjesta nisu ograničena (samo online nastava)",
+      "liveUrl": "Poveznica za prijenos za ovu nastavu",
+      "liveUrlHint": "Ostavite prazno kako biste koristili trajnu sobu iz “Moje ponude”."
     },
     "cancelSlot": {
       "heading": "Otkazati ovaj termin",
@@ -7941,7 +7981,10 @@
         "already_started": "Nastava je već započela"
       },
       "started": "Nastava je već započela — ili se održala ili nije, a vjerodostojan zapis o tome su oznake prisutnosti."
-    }
+    },
+    "seatsUnlimited": "Rezervirano: {booked} · mjesta nisu ograničena",
+    "liveUrlShown": "Poveznica za prijenos: {url}",
+    "liveUrlMissing": "Nema poveznice za prijenos — ni za ovu nastavu ni u vašoj ponudi."
   },
   "passes": {
     "state": {

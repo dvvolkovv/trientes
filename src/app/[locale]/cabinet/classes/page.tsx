@@ -3,6 +3,7 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { requireCabinetUser } from "@/lib/cabinet/viewer";
 import { readMyBookings } from "@/lib/classes/read";
 import { cancelBookingAllowed, formatSlotTime } from "@/lib/classes/rules";
+import { liveAccess, livePlatformLabel, opensMinutesOf } from "@/lib/classes/live";
 import { CabinetSectionShell } from "@/components/cabinet/section-shell";
 import { CancelBooking } from "@/components/classes/cancel-booking";
 import { ShowTicket } from "@/components/classes/show-ticket";
@@ -38,6 +39,13 @@ export default async function MyClassesPage({ params }: { params: Promise<{ loca
             const slot = row.slot;
             const when = formatSlotTime(slot, locale);
             const past = slot.startsAt.getTime() <= now.getTime();
+            // Ссылка на трансляцию (слайс DZ) попадает в разметку **только** когда окно
+            // раскрытия открыто: правило одно (`liveAccess`) на кабинет, билет и прогон
+            // напоминаний, и смотрит её здесь сам владелец записи.
+            const access = liveAccess(slot, slot.offer, row, now);
+            const live = access.state === "not_online" ? null : access;
+            const platform = livePlatformLabel(slot.offer.livePlatform, slot.offer.livePlatformCustom);
+            const openMin = opensMinutesOf(slot.offer);
             const state =
               row.status === "ATTENDED"
                 ? t("ticket.state.attended")
@@ -74,6 +82,26 @@ export default async function MyClassesPage({ params }: { params: Promise<{ loca
                   </Link>
                 </p>
                 <p className="mt-2 text-[13px] font-semibold">{state}</p>
+                {live ? (
+                  <div className="mt-2 rounded-[14px] border border-hairline p-3">
+                    <p className="text-[12px] uppercase tracking-[0.14em] text-muted">
+                      {t("live.heading")}
+                      {platform ? ` · ${platform}` : ""}
+                    </p>
+                    {live.state === "open" ? (
+                      <a
+                        href={live.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-2 flex h-12 items-center justify-center rounded-md bg-accent px-4 text-sm font-medium text-accent-foreground"
+                      >
+                        {t("live.join")}
+                      </a>
+                    ) : (
+                      <p className="mt-1 text-[13px] text-muted">{t(`live.state.${live.state}`, { min: openMin })}</p>
+                    )}
+                  </div>
+                ) : null}
                 {slot.cancelReason ? (
                   <p className="mt-1 text-[13px] text-muted">{t("ticket.reason", { reason: slot.cancelReason })}</p>
                 ) : null}

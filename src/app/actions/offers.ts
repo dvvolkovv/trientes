@@ -87,6 +87,12 @@ export async function saveOffer(companyId: string, productId: string, input: Off
     passVisits: v.value.passVisits,
     passValidDays: v.value.passValidDays,
     passAppliesToProductId: v.value.passAppliesToProductId,
+    // Онлайн live (слайс DZ): комната продавца, платформа и окно раскрытия. Ссылка
+    // конкретного занятия живёт у слота и сильнее этой.
+    livePlatform: v.value.livePlatform,
+    livePlatformCustom: v.value.livePlatformCustom,
+    liveUrl: v.value.liveUrl,
+    liveOpensMin: v.value.liveOpensMin,
   };
 
   // Предложение, заведённое **после** объявления отзыва, получает hold сразу: иначе

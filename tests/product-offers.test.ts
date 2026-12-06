@@ -52,6 +52,10 @@ describe("validateOffer", () => {
         passVisits: null,
         passValidDays: null,
         passAppliesToProductId: null,
+      livePlatform: null,
+      livePlatformCustom: null,
+      liveUrl: null,
+      liveOpensMin: null,
       },
     });
   });

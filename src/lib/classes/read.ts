@@ -9,6 +9,7 @@ import { VISIBLE_PRODUCT } from "@/lib/products/read";
 import { SELLABLE_OFFER, offerVisible } from "@/lib/products/offers-rules";
 import { companyMarkVisible } from "@/lib/specialists/company-link";
 import { PUBLIC_SLOTS_SHOWN, seatsLeft } from "@/lib/classes/rules";
+import { livePlatformLabel, liveUrlOf, opensMinutesOf } from "@/lib/classes/live";
 
 export type PublicSlot = {
   id: string;
@@ -22,9 +23,15 @@ export type PublicSlot = {
   startsAt: Date;
   endsAt: Date;
   timezone: string;
-  capacity: number;
-  seatsLeft: number;
+  capacity: number | null;
+  /** `null` — мест без ограничения (слайс DZ), а не «мест нет». */
+  seatsLeft: number | null;
   online: boolean;
+  /**
+   * Онлайн live наружу: платформа и правило раскрытия (слайс DZ). **Самой ссылки здесь
+   * нет и быть не может** — она есть сама услуга, и публичная страница её не несёт.
+   */
+  live: { platformLabel: string | null; opensMin: number; hasUrl: boolean } | null;
   placeName: string | null;
   placeCity: string | null;
   pointId: string | null;
@@ -48,6 +55,7 @@ const SLOT_SELECT = {
   capacity: true,
   bookedSeats: true,
   online: true,
+  liveUrl: true,
   note: true,
   status: true,
   instructorUserId: true,
@@ -67,6 +75,10 @@ const SLOT_SELECT = {
       unit: true,
       status: true,
       recallHoldAt: true,
+      liveUrl: true,
+      liveOpensMin: true,
+      livePlatform: true,
+      livePlatformCustom: true,
       company: {
         select: {
           id: true,
@@ -153,6 +165,15 @@ export async function readProductSchedule(
         capacity: r.capacity,
         seatsLeft: seatsLeft(r),
         online: r.online,
+        live: r.online
+          ? {
+              platformLabel: livePlatformLabel(r.offer.livePlatform, r.offer.livePlatformCustom),
+              opensMin: opensMinutesOf(r.offer),
+              // «Ссылка придёт за 15 минут» говорится только когда ссылка вообще есть:
+              // иначе это обещание, которого продавец не давал (правило BI).
+              hasUrl: Boolean(liveUrlOf(r, r.offer)),
+            }
+          : null,
         placeName: r.point?.name ?? null,
         placeCity: r.point?.city ?? null,
         pointId: r.point?.id ?? null,
@@ -173,11 +194,13 @@ export type CabinetSlot = {
   startsAt: Date;
   endsAt: Date;
   timezone: string;
-  capacity: number;
+  capacity: number | null;
   bookedSeats: number;
   status: "SCHEDULED" | "CANCELLED";
   cancelReason: string | null;
   online: boolean;
+  /** Ссылка этого занятия — продавцу видна всегда: он её и завёл. */
+  liveUrl: string | null;
   pointId: string | null;
   placeName: string | null;
   instructorUserId: string | null;
@@ -216,6 +239,7 @@ export async function readCompanySchedule(
       status: true,
       cancelReason: true,
       online: true,
+      liveUrl: true,
       note: true,
       point: { select: { id: true, name: true } },
       instructor: { select: { id: true, name: true, username: true } },
@@ -235,6 +259,7 @@ export async function readCompanySchedule(
     status: r.status,
     cancelReason: r.cancelReason,
     online: r.online,
+    liveUrl: r.liveUrl,
     pointId: r.point?.id ?? null,
     placeName: r.point?.name ?? null,
     instructorUserId: r.instructor?.id ?? null,
@@ -259,8 +284,10 @@ export async function readSlotForCabinet(slotId: string) {
       status: true,
       cancelReason: true,
       online: true,
+      liveUrl: true,
       note: true,
       instructorUserId: true,
+      offer: { select: { liveUrl: true, liveOpensMin: true, livePlatform: true, livePlatformCustom: true } },
       point: { select: { id: true, name: true, city: true } },
       instructor: { select: { name: true, username: true } },
       product: { select: { name: true, slug: true } },
@@ -299,6 +326,7 @@ export async function readMyBookings(userId: string, take = 50) {
           status: true,
           cancelReason: true,
           online: true,
+          liveUrl: true,
           capacity: true,
           bookedSeats: true,
           point: { select: { id: true, name: true, city: true } },
@@ -307,6 +335,12 @@ export async function readMyBookings(userId: string, take = 50) {
             select: {
               price: true,
               currency: true,
+              // Онлайн live (слайс DZ): правило раскрытия считает `liveAccess`, и ссылка
+              // попадает в разметку только когда окно открыто.
+              liveUrl: true,
+              liveOpensMin: true,
+              livePlatform: true,
+              livePlatformCustom: true,
               company: { select: { id: true, displayName: true, logoUrl: true } },
             },
           },
@@ -317,9 +351,16 @@ export async function readMyBookings(userId: string, take = 50) {
   return rows;
 }
 
-/** Билет по токену: читает тот, у кого ссылка (предъявитель, как копия чека CK). */
+/**
+ * Билет по токену: читает тот, у кого ссылка (предъявитель, как копия чека CK).
+ *
+ * **Ссылки на трансляцию здесь нет по построению** (слайс DZ): билет открывает тот, у
+ * кого URL, и ссылка уехала бы вместе со скриншотом. Вместо неё — платформа и правило
+ * раскрытия, то есть ровно то, что и так напечатано на публичной странице; саму ссылку
+ * записавшийся берёт в своём кабинете.
+ */
 export async function readBookingByTicket(hash: string) {
-  return prisma.classBooking.findUnique({
+  const row = await prisma.classBooking.findUnique({
     where: { ticketHash: hash },
     select: {
       id: true,
@@ -340,12 +381,38 @@ export async function readBookingByTicket(hash: string) {
           capacity: true,
           bookedSeats: true,
           online: true,
+          liveUrl: true,
           instructorUserId: true,
           point: { select: { name: true, city: true } },
           product: { select: { name: true, slug: true } },
-          offer: { select: { company: { select: { id: true, displayName: true, logoUrl: true } } } },
+          offer: {
+            select: {
+              liveOpensMin: true,
+              livePlatform: true,
+              livePlatformCustom: true,
+              liveUrl: true,
+              company: { select: { id: true, displayName: true, logoUrl: true } },
+            },
+          },
         },
       },
     },
   });
+  if (!row) return null;
+  const { offer, liveUrl, ...slot } = row.slot;
+  const { liveUrl: offerLiveUrl, livePlatform, livePlatformCustom, liveOpensMin, ...offerRest } = offer;
+  return {
+    ...row,
+    slot: {
+      ...slot,
+      offer: offerRest,
+      live: slot.online
+        ? {
+            platformLabel: livePlatformLabel(livePlatform, livePlatformCustom),
+            opensMin: opensMinutesOf({ liveOpensMin }),
+            hasUrl: Boolean(liveUrlOf({ liveUrl }, { liveUrl: offerLiveUrl })),
+          }
+        : null,
+    },
+  };
 }

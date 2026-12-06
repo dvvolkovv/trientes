@@ -4029,6 +4029,12 @@
       "assigned": {
         "subject": "Você foi designado(a) para conduzir aulas",
         "body": "{company} designou você para conduzir “{name}”. Aulas: {count}. A primeira: {when}."
+      },
+      "reminder": {
+        "subject": "Lembrete: {name} às {when}",
+        "body": "{company} · “{name}”\n{when}\n{place}",
+        "link": "Link da transmissão: {url}",
+        "linkSoon": "O link da transmissão aparece no seu painel {min} min antes do início."
       }
     },
     "passes": {
@@ -5288,7 +5294,11 @@
       "visits_invalid": "Visitas: um número inteiro, ou vazio para ilimitado.",
       "valid_days_invalid": "Validade: um número inteiro de dias, ou vazio.",
       "pass_target_invalid": "Escolha uma aula que sua empresa oferece.",
-      "tax_invalid": "Insira a alíquota como um número abaixo de 100, por exemplo 20 ou 13,5."
+      "tax_invalid": "Insira a alíquota como um número abaixo de 100, por exemplo 20 ou 13,5.",
+      "platform_invalid": "Escolha uma plataforma da lista.",
+      "platform_name_required": "Informe o nome da plataforma que você usa.",
+      "live_url_invalid": "O link da transmissão deve começar com https://.",
+      "opens_invalid": "Minutos antes do início: um número inteiro de 0 a 1440."
     },
     "unitsForKind": "Compatível com este tipo",
     "unitsAll": "Todas as unidades",
@@ -5299,6 +5309,17 @@
       "appliesTo": "Aplica-se à aula",
       "anyClass": "Qualquer aula desta empresa",
       "note": "Um campo vazio significa «sem limite», não zero. O período começa quando o comprador ativa o passe."
+    },
+    "live": {
+      "heading": "Transmissão online",
+      "platform": "Plataforma",
+      "noPlatform": "Não especificado",
+      "otherPlatform": "Outra plataforma",
+      "platformName": "Nome da plataforma",
+      "opensMin": "Abertura do link, minutos antes do início",
+      "url": "Link permanente da sala",
+      "note": "O link é mostrado apenas para as pessoas que reservaram, e somente {min} min antes do início, a menos que você defina seu próprio número. Um link para uma aula específica pode ser definido no formulário de agenda e tem precedência sobre este.",
+      "noOwnPlatform": "A Trientes ainda não possui videochamadas próprias, então a transmissão ocorre em uma plataforma externa"
     }
   },
   "warehouses": {
@@ -7852,6 +7873,20 @@
         "too_late": "A aula já começou — a vaga não pode ser liberada",
         "cancelled": "Esta reserva foi cancelada"
       }
+    },
+    "seatsAny": "Vagas não são limitadas",
+    "live": {
+      "heading": "Transmissão ao vivo",
+      "join": "Entrar na transmissão",
+      "state": {
+        "early": "O link aparece aqui {min} min antes da aula começar.",
+        "ended": "A transmissão terminou, então o link foi fechado.",
+        "no_link": "O vendedor ainda não forneceu um link para a transmissão.",
+        "cancelled": "A aula foi cancelada, então não há link."
+      },
+      "publicHint": "Aula online: o link da transmissão aparece no seu painel {min} min antes do início.",
+      "publicNoLink": "Aula online: o vendedor ainda não forneceu um link de transmissão.",
+      "ticketHint": "O link da transmissão fica no seu painel, em “Minhas aulas”, {min} min antes do início — não neste ingresso."
     }
   },
   "cabinetClasses": {
@@ -7921,8 +7956,13 @@
         "weeks_invalid": "As semanas devem estar entre 1 e 8",
         "weekdays_invalid": "Confira os dias da semana escolhidos",
         "past": "Esse horário já passou",
-        "series_empty": "Todas as aulas desta série já ocorreram"
-      }
+        "series_empty": "Todas as aulas desta série já ocorreram",
+        "live_url_invalid": "O link da transmissão deve começar com https://."
+      },
+      "capacityAny": "Não limitado",
+      "unlimited": "As vagas não são limitadas (somente aulas online)",
+      "liveUrl": "Link da transmissão para estas aulas",
+      "liveUrlHint": "Deixe em branco para usar a sala permanente de “Minha oferta”."
     },
     "cancelSlot": {
       "heading": "Cancelar esta aula",
@@ -7941,7 +7981,10 @@
         "already_started": "A aula já começou"
       },
       "started": "A aula já começou — ela ocorreu ou não, e o registro fiel disso são as marcações de presença"
-    }
+    },
+    "seatsUnlimited": "Reservadas: {booked} · vagas não são limitadas",
+    "liveUrlShown": "Link da transmissão: {url}",
+    "liveUrlMissing": "Sem link da transmissão — nem nesta aula nem na sua oferta."
   },
   "passes": {
     "state": {
