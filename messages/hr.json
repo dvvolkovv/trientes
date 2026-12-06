@@ -3998,6 +3998,24 @@
     "miniExpired": {
       "subject": "Vaše uvrštenje “{title}” je isteklo",
       "body": "Rok koji ste odabrali je istekao, tako da se uvrštenje više ne prikazuje na karti. Možete ga obnoviti jednim dodirom."
+    },
+    "recall": {
+      "recall_seller_withdraw": {
+        "subject": "Opoziv: prestanite prodavati {name}",
+        "body": "Proizvođač je opozvao {name}. Serije: {batches}. Razlog: {reason}. Uputa za kupce: {instruction}\n\nVaša je cijena skinuta s police. Ako nijedna od opozvanih serija nije na vašoj polici, otvorite stavku u svom profilu i potvrdite provjeru — vaša se cijena vraća."
+      },
+      "recall_seller_block": {
+        "subject": "Opoziv: prodaja {name} je blokirana",
+        "body": "Proizvođač je blokirao prodaju {name}. Serije: {batches}. Razlog: {reason}. Uputa za kupce: {instruction}\n\nVaša cijena ostaje skinuta s police dok proizvođač ne ukine opoziv."
+      },
+      "buyer": {
+        "subject": "Obavijest o opozivu: {name}",
+        "body": "Proizvođač je opozvao {name}. Serije: {batches}. Razlog: {reason}.\n\nŠto učiniti: {instruction}\n\nBrojevi serija su ispisani na ambalaži — usporedite ih, molimo. Ovo primate jer ste ovaj artikl kupili ili rezervirali na Trientes."
+      },
+      "lifted": {
+        "subject": "Opoziv ukinut: {name}",
+        "body": "Proizvođač je ukinuo opoziv za {name}. Možete ga ponovno prodavati."
+      }
     }
   },
   "captcha": {
@@ -4545,6 +4563,27 @@
       "count": "Varijante: {count}",
       "choose": "Odaberite varijantu",
       "model": "Model"
+    },
+    "lifecycle": {
+      "recallTitle": "Opoziv: proizvođač je povukao ovaj artikl iz prodaje",
+      "recallBlockTitle": "Opoziv: proizvođač je blokirao prodaju ovog artikla",
+      "batches": "Serije",
+      "allBatches": "Sve serije",
+      "reason": "Razlog",
+      "instruction": "Što učiniti",
+      "recallSalesStopped": "Prodaja je zaustavljena. Prodavati smije samo prodavatelj koji je potvrdio da nijedna od opozvanih serija nije na njegovoj polici. Brojevi serija ispisani su na pakiranju — usporedite ih sami.",
+      "replacedBy": "Noviji model zamijenio je ovaj:",
+      "discontinued": "Više se ne proizvodi. Prodavači i dalje mogu prodavati preostale zalihe.",
+      "mark": {
+        "RECALLED": "Opozvano",
+        "DISCONTINUED": "Ne proizvodi se",
+        "REPLACED": "Postoji noviji model"
+      },
+      "recallSalesBlocked": "Prodaja je posvuda blokirana dok proizvođač ne ukine opoziv. Brojevi serija ispisani su na pakiranju — usporedite ih sami."
+    },
+    "lifecycleModerator": {
+      "title": "Životni ciklus — za moderatore",
+      "hint": "Ova putovnica nema proizvođača, stoga samo platforma može prekinuti proizvodnju ili proglasiti opoziv."
     }
   },
   "cabinetProducts": {
@@ -4941,7 +4980,99 @@
         "daily_limit": "Dosegnut je dnevni limit novih putovnica — nastavite sutra."
       }
     },
-    "importLink": "Skupno učitavanje"
+    "importLink": "Skupno učitavanje",
+    "lifecycle": {
+      "heading": "Životni ciklus i opoziv",
+      "intro": "Samo vi, kao proizvođač koji posjeduje ovu putovnicu, možete to navesti. Prekid proizvodnje ne sprječava nikoga da prodaje preostale zalihe; opoziv zaustavlja prodaju posvuda.",
+      "introModerator": "Ova putovnica nema proizvođača, pa to umjesto njega navodi platforma. Prekid proizvodnje ne sprječava prodaju preostalih zaliha; povlačenje proizvoda zaustavlja prodaju posvuda",
+      "activeWithdraw": "Opoziv aktivan: povučeno iz prodaje",
+      "activeBlock": "Opoziv aktivan: prodaja blokirana",
+      "allBatches": "Sve serije",
+      "liftReasonLabel": "Zašto ukidate opoziv",
+      "liftReasonPlaceholder": "Uzrok otklonjen, serije uništene, lažna uzbuna…",
+      "liftButton": "Ukinuti opoziv",
+      "declareHeading": "Opoziv serije",
+      "declareIntro": "Prodavači odmah prestaju s prodajom, a kupci ovog proizvoda dobivaju vašu uputu.",
+      "modeLabel": "Učinak na prodaju",
+      "mode": {
+        "WITHDRAW": "Povući iz prodaje",
+        "BLOCK": "Blokirati prodaju"
+      },
+      "modeHint": {
+        "WITHDRAW": "Prodavač može nastaviti nakon što potvrdi da ne drži nijednu od opozvanih serija.",
+        "BLOCK": "Nitko ne može nastaviti dok ne ukinete opoziv."
+      },
+      "scopeLabel": "Koje serije",
+      "scope": {
+        "ALL": "Sve serije",
+        "BATCHES": "Navedene serije"
+      },
+      "batchesLabel": "Brojevi serija ili serijski brojevi",
+      "batchesPlaceholder": "L-2411, L-2412",
+      "reasonLabel": "Što nije u redu",
+      "instructionLabel": "Što kupci trebaju učiniti",
+      "instructionPlaceholder": "Prestanite ga koristiti i vratite ga u trgovinu",
+      "declareWarning": "Ne znamo koja je serija na polici kojeg prodavača, stoga se prodaja zaustavlja za proizvod kao cjelinu. Brojevi serija ulaze u obavijest koju vaši kupci primaju.",
+      "declareButton": "Proglasiti opoziv",
+      "discontinuedHeading": "Više se ne proizvodi",
+      "discontinuedIntro": "Navodi da je proizvodnja završila. Prodavači nastavljaju prodavati svoje preostale zalihe — to je zakonito i mi im robu ne oduzimamo.",
+      "discontinuedOn": "Označiti kao ukinuto",
+      "discontinuedOff": "Još u proizvodnji",
+      "discontinuedNoteLabel": "Napomena za kupce",
+      "discontinuedNotePlaceholder": "Neobvezna napomena",
+      "replacementHeading": "Zamijenjeno novijim modelom",
+      "replacementIntro": "Ova stranica ostaje aktivna — kupcima koji već posjeduju proizvod ona je potrebna. Noviji model je prikazan kao poveznica.",
+      "replacementLabel": "Adresa ili barkod novijeg modela",
+      "replacementPlaceholder": "adresa putovnice, id ili barkod",
+      "replacementSave": "Uputi na noviji model",
+      "replacementClear": "Ukloni poveznicu",
+      "error": {
+        "unauth": "Prijavite se najprije.",
+        "forbidden": "Samo proizvođač koji posjeduje ovu putovnicu to može učiniti.",
+        "not_found": "Ova putovnica više ne postoji.",
+        "mode_invalid": "Odaberite kako povlačenje utječe na prodaju.",
+        "scope_invalid": "Odaberite koje serije povlačenje obuhvaća.",
+        "batches_required": "Navedite serije ili serijske brojeve koji se povlače.",
+        "reason_required": "Navedite ukratko što nije u redu.",
+        "lift_reason_required": "Navedite ukratko zašto ukidate opoziv.",
+        "instruction_required": "Recite kupcima što učiniti s proizvodom.",
+        "recall_active": "Povlačenje je već aktivno za ovu putovnicu. Ukinite ga prije proglašavanja drugog.",
+        "already_lifted": "Ovo je povlačenje već ukinuto.",
+        "replace_self": "Putovnica ne može zamijeniti samu sebe.",
+        "replace_chain": "Taj je model već zamijenjen ili spojen — uputite na trenutačni.",
+        "replace_draft": "Na toj adresi ili barkodu nije pronađena nijedna objavljena putovnica.",
+        "failed": "Nije moguće spremiti. Pokušajte ponovno."
+      },
+      "done": {
+        "declared": "Povlačenje je proglašeno. Prodavatelji i kupci su obaviješteni.",
+        "lifted": "Povlačenje je ukinuto. Prodavatelji ponovno mogu prodavati.",
+        "discontinued": "Označeno kao da se više ne proizvodi.",
+        "discontinue_cleared": "Označeno kao da je i dalje u proizvodnji.",
+        "replaced": "Noviji model je sada povezan.",
+        "replacement_cleared": "Poveznica je uklonjena."
+      }
+    },
+    "recallNotice": {
+      "heading": "Proizvođač je povukao ovaj proizvod",
+      "batches": "Serije",
+      "allBatches": "Sve serije",
+      "heldWithdraw": "Vaša je cijena skinuta s police dok je povlačenje aktivno.",
+      "heldBlock": "Vaša je cijena skinuta s police i ne može se vratiti dok proizvođač ne ukine povlačenje.",
+      "cleared": "Potvrdili ste provjeru, pa se vaša cijena vraća na policu.",
+      "checkHint": "Ako nijedna od povučenih serija nije na vašoj polici, izjavite to — vaša se cijena vraća, a vaša izjava se bilježi uz vaše ime.",
+      "noteLabel": "Bilješka o vašoj provjeri",
+      "notePlaceholder": "Provjerena polica, samo serije L-2301",
+      "checkButton": "Nijedna od opozvanih serija nije na mojoj polici",
+      "checkDone": "Zabilježeno. Vaša se cijena vraća na policu.",
+      "error": {
+        "unauth": "Prijavite se najprije.",
+        "forbidden": "Za ovo trebate dopuštenje za cijenu i povrat novca.",
+        "not_found": "Ovo povlačenje više ne postoji.",
+        "recall_blocks": "Proizvođač je blokirao prodaju: samo ukidanje opoziva vraća vašu cijenu",
+        "offer_not_found": "Nemate cijenu za ovaj artikl",
+        "failed": "Spremanje nije uspjelo. Pokušajte ponovno"
+      }
+    }
   },
   "scanner": {
     "open": "Skenirati",
@@ -5381,7 +5512,14 @@
       "PASS_CANCELLED": "Propusnica otkazana",
       "PRODUCT_AI_CHECKED": "Putovnicu provjerio AI",
       "PRODUCTS_IMPORTED": "Katalog skupno učitan",
-      "PRODUCTS_EXPORTED": "Katalog izvezen"
+      "PRODUCTS_EXPORTED": "Katalog izvezen",
+      "PRODUCT_DISCONTINUED": "Putovnica označena kao da se više ne proizvodi",
+      "PRODUCT_DISCONTINUE_CLEARED": "Putovnica označena kao da je i dalje u proizvodnji",
+      "PRODUCT_REPLACED": "Putovnica povezana s novijim modelom",
+      "PRODUCT_REPLACEMENT_CLEARED": "Uklonjena veza na noviji model",
+      "PRODUCT_RECALL_DECLARED": "Proglašen opoziv serije",
+      "PRODUCT_RECALL_LIFTED": "Opoziv serije ukinut",
+      "PRODUCT_RECALL_CHECKED": "Potvrđeno da se ne posjeduje nijedna od opozvanih serija"
     }
   },
   "cabinetTasks": {

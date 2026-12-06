@@ -3998,6 +3998,24 @@
     "miniExpired": {
       "subject": "Dein Eintrag „{title}“ ist abgelaufen",
       "body": "Die von dir gewählte Laufzeit ist abgelaufen, daher wird der Eintrag nicht mehr auf der Karte angezeigt. Du kannst ihn mit einem Tipp verlängern."
+    },
+    "recall": {
+      "recall_seller_withdraw": {
+        "subject": "Rückruf: Verkauf von {name} stoppen",
+        "body": "Der Hersteller hat {name} zurückgerufen. Chargen: {batches}. Grund: {reason}. Anleitung für Käufer: {instruction}\n\nDein Preis ist aus dem Regal. Wenn keine der zurückgerufenen Chargen in deinem Regal ist, öffne den Artikel in deinem Schrank und bestätige die Prüfung — dein Preis kehrt zurück."
+      },
+      "recall_seller_block": {
+        "subject": "Rückruf: Verkäufe von {name} sind blockiert",
+        "body": "Der Hersteller hat den Verkauf von {name} blockiert. Chargen: {batches}. Grund: {reason}. Anleitung für Käufer: {instruction}\n\nDein Preis bleibt aus dem Regal, bis der Hersteller den Rückruf aufhebt."
+      },
+      "buyer": {
+        "subject": "Rückrufhinweis: {name}",
+        "body": "Der Hersteller hat {name} zurückgerufen. Chargen: {batches}. Grund: {reason}.\n\nWas zu tun ist: {instruction}\n\nChargennummern sind auf der Verpackung aufgedruckt — bitte vergleichen Sie sie. Sie erhalten diese Nachricht, weil Sie diesen Artikel auf Trientes gekauft oder reserviert haben."
+      },
+      "lifted": {
+        "subject": "Rückruf aufgehoben: {name}",
+        "body": "Der Hersteller hat den Rückruf für {name} aufgehoben. Du kannst es wieder verkaufen."
+      }
     }
   },
   "captcha": {
@@ -4545,6 +4563,27 @@
       "count": "Varianten: {count}",
       "choose": "Variante auswählen",
       "model": "Modell"
+    },
+    "lifecycle": {
+      "recallTitle": "Rückruf: Der Hersteller hat diesen Artikel aus dem Verkauf genommen",
+      "recallBlockTitle": "Rückruf: Der Hersteller hat den Verkauf dieses Artikels blockiert",
+      "batches": "Chargen",
+      "allBatches": "Alle Chargen",
+      "reason": "Grund",
+      "instruction": "Was zu tun ist",
+      "recallSalesStopped": "Der Verkauf ist eingestellt. Nur ein Verkäufer, der bestätigt hat, dass sich keine der zurückgerufenen Chargen in seinem Regal befindet, darf es verkaufen. Chargennummern sind auf der Verpackung aufgedruckt — vergleichen Sie selbst.",
+      "replacedBy": "Ein neueres Modell hat dieses ersetzt:",
+      "discontinued": "Nicht mehr produziert. Händler dürfen Restbestände weiterhin verkaufen.",
+      "mark": {
+        "RECALLED": "Zurückgerufen",
+        "DISCONTINUED": "Eingestellt",
+        "REPLACED": "Neueres Modell vorhanden"
+      },
+      "recallSalesBlocked": "Der Verkauf ist überall blockiert, bis der Hersteller den Rückruf aufhebt. Chargennummern sind auf der Verpackung aufgedruckt — vergleichen Sie selbst."
+    },
+    "lifecycleModerator": {
+      "title": "Lebenszyklus — für Moderatoren",
+      "hint": "Dieser Pass hat keinen Hersteller, daher kann nur die Plattform ihn einstellen oder einen Rückruf ausrufen."
     }
   },
   "cabinetProducts": {
@@ -4941,7 +4980,99 @@
         "daily_limit": "Tageslimit neuer Pässe erreicht — fahren Sie morgen fort."
       }
     },
-    "importLink": "Massen-Upload"
+    "importLink": "Massen-Upload",
+    "lifecycle": {
+      "heading": "Lebenszyklus und Rückruf",
+      "intro": "Nur Sie, als Hersteller, der diesen Pass besitzt, können dies festlegen. Eine Einstellung hindert niemanden am Verkauf von Restbeständen; ein Rückruf stoppt den Verkauf überall.",
+      "introModerator": "Dieser Pass hat keinen Hersteller, daher zeigt die Plattform stattdessen dies an. Die Einstellung des Produkts hindert niemanden daran, verbleibende Bestände zu verkaufen; ein Rückruf stoppt den Verkauf überall.",
+      "activeWithdraw": "Rückruf aktiv: aus dem Verkauf genommen",
+      "activeBlock": "Rückruf aktiv: Verkauf blockiert",
+      "allBatches": "Alle Chargen",
+      "liftReasonLabel": "Warum Sie den Rückruf aufheben",
+      "liftReasonPlaceholder": "Ursache behoben, Chargen vernichtet, Fehlalarm…",
+      "liftButton": "Rückruf aufheben",
+      "declareHeading": "Chargenrückruf",
+      "declareIntro": "Händler stellen den Verkauf sofort ein und Käufer dieses Artikels erhalten Ihre Anweisung.",
+      "modeLabel": "Auswirkung auf den Verkauf",
+      "mode": {
+        "WITHDRAW": "Aus dem Verkauf nehmen",
+        "BLOCK": "Verkauf blockieren"
+      },
+      "modeHint": {
+        "WITHDRAW": "Ein Händler darf den Verkauf wieder aufnehmen, sobald er bestätigt, keine der zurückgerufenen Chargen zu besitzen.",
+        "BLOCK": "Niemand kann den Verkauf wieder aufnehmen, bis Sie den Rückruf aufheben."
+      },
+      "scopeLabel": "Welche Chargen",
+      "scope": {
+        "ALL": "Alle Chargen",
+        "BATCHES": "Aufgelistete Chargen"
+      },
+      "batchesLabel": "Chargen- oder Seriennummern",
+      "batchesPlaceholder": "L-2411, L-2412",
+      "reasonLabel": "Was ist das Problem",
+      "instructionLabel": "Was Käufer tun sollen",
+      "instructionPlaceholder": "Nicht weiter verwenden und in das Geschäft zurückbringen",
+      "declareWarning": "Wir wissen nicht, welche Charge bei welchem Händler im Regal steht, daher wird der Verkauf des Artikels insgesamt gestoppt. Die Chargennummern erscheinen in der Mitteilung, die Ihre Käufer erhalten.",
+      "declareButton": "Den Rückruf erklären",
+      "discontinuedHeading": "Nicht mehr produziert",
+      "discontinuedIntro": "Besagt, dass die Produktion beendet ist. Händler verkaufen ihre Restbestände weiter — das ist rechtmäßig, und wir nehmen ihnen die Ware nicht weg.",
+      "discontinuedOn": "Als eingestellt markieren",
+      "discontinuedOff": "Noch in Produktion",
+      "discontinuedNoteLabel": "Hinweis für Käufer",
+      "discontinuedNotePlaceholder": "Optionaler Hinweis",
+      "replacementHeading": "Ersetzt durch ein neueres Modell",
+      "replacementIntro": "Diese Seite bleibt online — Käufer, die den Artikel bereits besitzen, benötigen sie. Das neuere Modell wird als Link angezeigt.",
+      "replacementLabel": "Adresse oder Barcode des neueren Modells",
+      "replacementPlaceholder": "Passadresse, ID oder Barcode",
+      "replacementSave": "Auf das neuere Modell verweisen",
+      "replacementClear": "Link entfernen",
+      "error": {
+        "unauth": "Melde dich zuerst an.",
+        "forbidden": "Nur der Hersteller, dem dieser Pass gehört, kann das tun.",
+        "not_found": "Dieser Pass existiert nicht mehr.",
+        "mode_invalid": "Wähle, wie sich der Rückruf auf Verkäufe auswirkt.",
+        "scope_invalid": "Wähle, welche Chargen der Rückruf umfasst.",
+        "batches_required": "Liste die zurückgerufenen Chargen- oder Seriennummern auf.",
+        "reason_required": "Erkläre in wenigen Worten, was nicht stimmt.",
+        "lift_reason_required": "Sagen Sie in wenigen Worten, warum Sie den Rückruf aufheben.",
+        "instruction_required": "Sag Käufern, was sie mit dem Artikel tun sollen.",
+        "recall_active": "Für diesen Pass ist bereits ein Rückruf aktiv. Hebe ihn auf, bevor du einen weiteren meldest.",
+        "already_lifted": "Dieser Rückruf wurde bereits aufgehoben.",
+        "replace_self": "Ein Pass kann sich nicht selbst ersetzen.",
+        "replace_chain": "Dieses Modell wurde bereits ersetzt oder zusammengeführt — verweise auf das aktuelle.",
+        "replace_draft": "Unter dieser Adresse oder diesem Barcode wurde kein veröffentlichter Pass gefunden.",
+        "failed": "Konnte nicht gespeichert werden. Versuche es erneut."
+      },
+      "done": {
+        "declared": "Rückruf gemeldet. Verkäufer und Käufer wurden benachrichtigt.",
+        "lifted": "Rückruf aufgehoben. Verkäufer können wieder verkaufen.",
+        "discontinued": "Als nicht mehr produziert markiert.",
+        "discontinue_cleared": "Als weiterhin in Produktion markiert.",
+        "replaced": "Das neuere Modell ist jetzt verlinkt.",
+        "replacement_cleared": "Der Link wurde entfernt."
+      }
+    },
+    "recallNotice": {
+      "heading": "Der Hersteller hat diesen Artikel zurückgerufen",
+      "batches": "Chargen",
+      "allBatches": "Alle Chargen",
+      "heldWithdraw": "Dein Preis ist während des aktiven Rückrufs aus dem Regal.",
+      "heldBlock": "Dein Preis ist aus dem Regal und kann erst wiederhergestellt werden, wenn der Hersteller den Rückruf aufhebt.",
+      "cleared": "Du hast die Prüfung bestätigt, daher ist dein Preis wieder im Regal.",
+      "checkHint": "Wenn keine der zurückgerufenen Chargen in deinem Regal liegt, sag es — dein Preis kehrt zurück und deine Aussage wird unter deinem Namen vermerkt.",
+      "noteLabel": "Notiz zu deiner Prüfung",
+      "notePlaceholder": "Regal geprüft, nur Chargen L-2301",
+      "checkButton": "Keine der zurückgerufenen Chargen befindet sich in meinem Regal",
+      "checkDone": "Erfasst. Dein Preis ist wieder im Regal.",
+      "error": {
+        "unauth": "Melde dich zuerst an.",
+        "forbidden": "Dafür benötigst du die Berechtigung für Preis und Cashback.",
+        "not_found": "Dieser Rückruf existiert nicht mehr.",
+        "recall_blocks": "Der Hersteller hat den Verkauf gesperrt: Nur das Aufheben des Rückrufs stellt Ihren Preis wieder her.",
+        "offer_not_found": "Sie haben keinen Preis für diesen Artikel.",
+        "failed": "Konnte nicht gespeichert werden. Versuchen Sie es erneut."
+      }
+    }
   },
   "scanner": {
     "open": "Scannen",
@@ -5381,7 +5512,14 @@
       "PASS_CANCELLED": "Pass storniert",
       "PRODUCT_AI_CHECKED": "Reisepass von KI geprüft",
       "PRODUCTS_IMPORTED": "Katalog stapelweise hochgeladen",
-      "PRODUCTS_EXPORTED": "Katalog exportiert"
+      "PRODUCTS_EXPORTED": "Katalog exportiert",
+      "PRODUCT_DISCONTINUED": "Pass als nicht mehr produziert markiert",
+      "PRODUCT_DISCONTINUE_CLEARED": "Pass als weiterhin in Produktion markiert",
+      "PRODUCT_REPLACED": "Pass auf ein neueres Modell verwiesen",
+      "PRODUCT_REPLACEMENT_CLEARED": "Link zum neueren Modell entfernt",
+      "PRODUCT_RECALL_DECLARED": "Chargenrückruf erklärt",
+      "PRODUCT_RECALL_LIFTED": "Chargenrückruf aufgehoben",
+      "PRODUCT_RECALL_CHECKED": "Bestätigt, dass keine der zurückgerufenen Chargen vorrätig ist"
     }
   },
   "cabinetTasks": {

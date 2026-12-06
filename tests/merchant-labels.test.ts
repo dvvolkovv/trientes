@@ -63,9 +63,22 @@ const ACTIONS: CompanyAction[] = [
   "PRODUCT_AI_CHECKED",
   // Слайс DU: массовая загрузка номенклатуры и обратная выгрузка.
   "PRODUCTS_IMPORTED", "PRODUCTS_EXPORTED",
+  // Слайс DV: жизненный цикл паспорта и отзыв партии.
+  "PRODUCT_DISCONTINUED", "PRODUCT_DISCONTINUE_CLEARED", "PRODUCT_REPLACED",
+  "PRODUCT_REPLACEMENT_CLEARED", "PRODUCT_RECALL_DECLARED", "PRODUCT_RECALL_LIFTED",
+  "PRODUCT_RECALL_CHECKED",
 ];
 
 describe("подписи разделов и журнала", () => {
+  it("у раздела жизненного цикла заголовок и кнопка подписаны по-разному", () => {
+    // Живой прогон DV: раскрытие «Объявить отзыв партии» и кнопка внутри него носили
+    // одно слово — нажатие по нему неоднозначно и для человека, и для e2e (правило AI).
+    const lc = (en as Record<string, any>).cabinetProducts.lifecycle as Record<string, string>;
+    expect(lc.declareHeading).not.toBe(lc.declareButton);
+    expect(lc.discontinuedHeading).not.toBe(lc.discontinuedOn);
+    expect(lc.replacementHeading).not.toBe(lc.replacementSave);
+  });
+
   it("у каждого раздела прав есть название в переводах", () => {
     const labels = (en as Record<string, any>).cabinetTeam.roles.sections as Record<string, string>;
     for (const section of TEAM_SECTIONS) expect(labels[section], section).toBeTruthy();

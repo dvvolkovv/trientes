@@ -2,6 +2,7 @@
  * Чтение для кассы и чеков. Правила — в `rules.ts`, здесь только выборка.
  */
 import { prisma } from "@/lib/prisma";
+import { SELLABLE_OFFER } from "@/lib/products/offers-rules";
 import { effectiveCashback } from "@/lib/loyalty/rates";
 import { readCompanyRates } from "@/lib/loyalty/read";
 import { isService, type OfferedProduct } from "@/lib/sales/rules";
@@ -35,7 +36,9 @@ export async function readTillProducts(
     prisma.productOffer.findMany({
       where: {
         companyId,
-        status: "ACTIVE",
+        // Отозванную вещь продать нельзя — `recallHoldAt` держит предложение, пока отзыв
+        // жив или пока продавец не подтвердил проверку партий (слайс DV).
+        ...SELLABLE_OFFER,
         product: { deletedAt: null, mergedIntoId: null, suspendedAt: null },
       },
       orderBy: { product: { name: "asc" } },

@@ -14,6 +14,9 @@ import { emptyProduct, type ProductFormValues } from "@/lib/products/form-values
 import { ProductHistory } from "@/components/product/history";
 import { RevisionsInbox } from "@/components/product/revisions-inbox";
 import { OfferForm } from "@/components/offers/offer-form";
+import { LifecycleTools } from "@/components/product/lifecycle-tools";
+import { RecallSellerNotice } from "@/components/product/recall-seller-notice";
+import { canSellerClearHold } from "@/lib/products/lifecycle";
 import { readOfferForCabinet } from "@/lib/products/offers-read";
 import { readStockByProduct } from "@/lib/warehouse/read";
 import { readCompanyRates } from "@/lib/loyalty/read";
@@ -243,6 +246,28 @@ export default async function CompanyProductEditor({
       })
     : null;
 
+  // Жизненный цикл (ТЗ 12.3, слайс DV): живой отзыв у паспорта один, и он же объясняет
+  // продавцу, почему его цена ушла с витрины.
+  const [activeRecall, replacement] = product
+    ? await Promise.all([
+        prisma.productRecall.findFirst({
+          // У варианта строка отзыва лежит у модели — она же держит его предложение.
+          where: {
+            liftedAt: null,
+            productId: product.parentId ? { in: [product.id, product.parentId] } : product.id,
+          },
+          orderBy: { createdAt: "desc" },
+          select: { id: true, mode: true, scope: true, batches: true, reason: true, instruction: true },
+        }),
+        product.replacedByProductId
+          ? prisma.product.findFirst({
+              where: { id: product.replacedByProductId, deletedAt: null },
+              select: { slug: true, name: true },
+            })
+          : null,
+      ])
+    : [null, null];
+
   return (
     <main className="max-w-[900px] mx-auto px-4 md:px-12 py-10">
       <div className="mb-4">
@@ -343,6 +368,21 @@ export default async function CompanyProductEditor({
         </section>
       ) : null}
 
+      {/* Отзыв партии глазами продавца (слайс DV): цена ушла с витрины не по его паузе, и
+          сказать об этом надо там, где он её правит (правило BG — кнопка не гаснет молча). */}
+      {product && activeRecall && offer ? (
+        <RecallSellerNotice
+          recallId={activeRecall.id}
+          companyId={company.id}
+          mode={activeRecall.mode}
+          batches={activeRecall.scope === "BATCHES" ? activeRecall.batches : null}
+          reason={activeRecall.reason}
+          instruction={activeRecall.instruction}
+          held={offer.recallHoldAt !== null}
+          canClear={canSellerClearHold({ mode: activeRecall.mode, liftedAt: null }) && canEditSection(permissions, "pricing")}
+        />
+      ) : null}
+
       {/* Предложение охраняется разделом «цена и кэшбэк», а не правом на паспорт:
           маркетолог правит цену, не правя свойств вещи, и наоборот (слайс BE). */}
       {product && canEditSection(permissions, "pricing") ? (
@@ -415,6 +455,21 @@ export default async function CompanyProductEditor({
             </Link>
           </div>
         </section>
+      ) : null}
+
+      {/* Жизненный цикл и отзыв партии (ТЗ WPP 12.3, слайс DV) — только **хозяину**
+          паспорта: бесхозный правит любое залистованное предприятие, и дать любому из
+          них погасить предложения всех остальных значит вручить оружие конкуренту. */}
+      {product && product.ownerCompanyId === company.id && canEditSection(permissions, "products") ? (
+        <LifecycleTools
+          productId={product.id}
+          companyId={company.id}
+          discontinued={product.discontinuedAt !== null}
+          discontinuedNote={product.discontinuedNote}
+          replacement={replacement}
+          recall={activeRecall}
+          actor="OWNER"
+        />
       ) : null}
 
       {/* Варианты модели (ТЗ WPP 12.1, слайс DT): у модели — список и заведение, у

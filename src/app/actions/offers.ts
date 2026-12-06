@@ -34,7 +34,15 @@ export async function saveOffer(companyId: string, productId: string, input: Off
 
   const product = await prisma.product.findFirst({
     where: { id: productId, deletedAt: null, suspendedAt: null, mergedIntoId: null },
-    select: { id: true, slug: true, name: true, publishedAt: true, ownerCompanyId: true, createdByCompanyId: true },
+    select: {
+      id: true,
+      slug: true,
+      name: true,
+      publishedAt: true,
+      ownerCompanyId: true,
+      createdByCompanyId: true,
+      recallActiveAt: true,
+    },
   });
   // Снятый надзором или слитый паспорт предложения не принимает: цена встала бы на
   // страницу, которой нет.
@@ -81,10 +89,13 @@ export async function saveOffer(companyId: string, productId: string, input: Off
     passAppliesToProductId: v.value.passAppliesToProductId,
   };
 
+  // Предложение, заведённое **после** объявления отзыва, получает hold сразу: иначе
+  // отзыв обходится новой строкой цены (слайс DV).
+  const hold = product.recallActiveAt ? { recallHoldAt: product.recallActiveAt } : {};
   const offer = await prisma.productOffer.upsert({
     where: { companyId_productId: { companyId, productId } },
-    create: { companyId, productId, ...data },
-    update: data,
+    create: { companyId, productId, ...data, ...hold },
+    update: { ...data, ...hold },
     select: { id: true, status: true },
   });
 

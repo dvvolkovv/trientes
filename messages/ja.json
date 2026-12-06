@@ -3998,6 +3998,24 @@
     "miniExpired": {
       "subject": "あなたの掲載“{title}”の有効期限が切れました",
       "body": "選択した掲載期間が終了したため、マップに表示されなくなりました。ワンタップで更新できます。"
+    },
+    "recall": {
+      "recall_seller_withdraw": {
+        "subject": "リコール: {name}の販売を停止",
+        "body": "メーカーが{name}をリコールしました。ロット: {batches}。理由: {reason}。購入者向け案内: {instruction}\n\nあなたの価格は棚落ちとなります。リコール対象ロットが棚にない場合は、キャビネットで当該商品を開き、確認を確定すると価格が元に戻ります"
+      },
+      "recall_seller_block": {
+        "subject": "リコール: {name}の販売がブロックされています",
+        "body": "メーカーが{name}の販売をブロックしました。ロット: {batches}。理由: {reason}。購入者向け案内: {instruction}\n\nメーカーがリコールを解除するまで、あなたの価格は棚落ちのままです"
+      },
+      "buyer": {
+        "subject": "リコール通知: {name}",
+        "body": "メーカーが{name}をリコールしました。ロット: {batches}。理由: {reason}。\n\n対応方法: {instruction}\n\nロット番号はパッケージに印字されています—照合してください。これは、あなたがTrientesでこの商品を購入または予約したために送信されています"
+      },
+      "lifted": {
+        "subject": "リコール解除: {name}",
+        "body": "メーカーが{name}のリコールを解除しました。再び販売できます"
+      }
     }
   },
   "captcha": {
@@ -4545,6 +4563,27 @@
       "count": "バリエーション: {count}",
       "choose": "バリエーションを選択",
       "model": "モデル"
+    },
+    "lifecycle": {
+      "recallTitle": "リコール: メーカーがこの商品の販売から撤去しました",
+      "recallBlockTitle": "リコール: メーカーがこの商品の販売を停止しました",
+      "batches": "ロット",
+      "allBatches": "すべてのロット",
+      "reason": "理由",
+      "instruction": "対応方法",
+      "recallSalesStopped": "販売は停止されています。リコール対象のロットが棚にないことを確認した販売者のみ販売できます。ロット番号はパッケージに印字されています—ご自身で照合してください。",
+      "replacedBy": "新しいモデルに置き換えられました:",
+      "discontinued": "生産は終了しました。販売者は残在庫を引き続き販売できます。",
+      "mark": {
+        "RECALLED": "リコール",
+        "DISCONTINUED": "生産終了",
+        "REPLACED": "新モデルあり"
+      },
+      "recallSalesBlocked": "メーカーがリコールを解除するまで、販売は全面的に禁止されています。ロット番号はパッケージに印字されています—ご自身で照合してください。"
+    },
+    "lifecycleModerator": {
+      "title": "ライフサイクル — モデレーター向け",
+      "hint": "このパスポートにはメーカーが設定されていないため、生産終了やリコール宣言はプラットフォームのみが行えます。"
     }
   },
   "cabinetProducts": {
@@ -4941,7 +4980,99 @@
         "daily_limit": "新規パスポートの1日あたりの上限に達しました — 続きは明日行ってください"
       }
     },
-    "importLink": "一括アップロード"
+    "importLink": "一括アップロード",
+    "lifecycle": {
+      "heading": "ライフサイクルとリコール",
+      "intro": "このパスポートの保有メーカーであるあなたのみが設定できます。生産終了は残在庫の販売を止めませんが、リコールはすべての販売を停止します。",
+      "introModerator": "このパスポートには製造者がいないため、代わりにプラットフォームがこう表示します。生産終了にしても在庫品の販売は誰も止められませんが、リコールはすべての場所で販売を停止させます。",
+      "activeWithdraw": "リコール実施中: 販売から撤去",
+      "activeBlock": "リコール実施中: 販売停止",
+      "allBatches": "すべてのロット",
+      "liftReasonLabel": "リコール解除の理由",
+      "liftReasonPlaceholder": "原因を解消、該当ロットを廃棄、誤報だった…",
+      "liftButton": "リコールを解除",
+      "declareHeading": "ロット回収",
+      "declareIntro": "販売者は直ちに販売を停止し、この商品の購入者にはあなたの指示が届きます。",
+      "modeLabel": "販売への影響",
+      "mode": {
+        "WITHDRAW": "販売から撤去",
+        "BLOCK": "販売をブロック"
+      },
+      "modeHint": {
+        "WITHDRAW": "販売者は、リコール対象ロットを保有していないと確認すれば再開できます。",
+        "BLOCK": "あなたがリコールを解除するまで、誰も再開できません。"
+      },
+      "scopeLabel": "対象ロット",
+      "scope": {
+        "ALL": "すべてのロット",
+        "BATCHES": "指定ロット"
+      },
+      "batchesLabel": "ロットまたはシリアル番号",
+      "batchesPlaceholder": "L-2411, L-2412",
+      "reasonLabel": "不具合内容",
+      "instructionLabel": "購入者が取るべき行動",
+      "instructionPlaceholder": "使用を中止し、購入店に返品してください",
+      "declareWarning": "どの販売者の棚にどのロットがあるかは分からないため、商品全体の販売を停止します。ロット番号は購入者への通知に記載されます。",
+      "declareButton": "リコールを宣言",
+      "discontinuedHeading": "生産終了",
+      "discontinuedIntro": "生産が終了したことを示します。販売者は在庫を引き続き販売できます—それは適法であり、当社が商品を回収することはありません。",
+      "discontinuedOn": "生産終了にする",
+      "discontinuedOff": "生産中",
+      "discontinuedNoteLabel": "購入者へのメモ",
+      "discontinuedNotePlaceholder": "任意のメモ",
+      "replacementHeading": "新しいモデルに置き換え",
+      "replacementIntro": "このページは公開のままです—すでにこの商品を所有している購入者に必要だからです。新しいモデルはリンクとして表示されます。",
+      "replacementLabel": "新しいモデルのアドレスまたはバーコード",
+      "replacementPlaceholder": "パスポートのアドレス、ID、またはバーコード",
+      "replacementSave": "新しいモデルを指定",
+      "replacementClear": "リンクを削除",
+      "error": {
+        "unauth": "先にサインインしてください。",
+        "forbidden": "このパスポートの所有メーカーだけが実行できます。",
+        "not_found": "このパスポートは存在しません。",
+        "mode_invalid": "リコールが販売にどう影響するかを選択してください。",
+        "scope_invalid": "リコールの対象ロットを選択してください。",
+        "batches_required": "リコール対象のロット番号またはシリアル番号を記載してください。",
+        "reason_required": "問題点を簡潔に記述してください。",
+        "lift_reason_required": "リコールを解除する理由を簡潔に説明してください。",
+        "instruction_required": "購入者に商品の取り扱い指示を記載してください。",
+        "recall_active": "このパスポートには既にリコールが有効です。新たに宣言する前に解除してください。",
+        "already_lifted": "このリコールはすでに解除されています。",
+        "replace_self": "パスポートは自分自身を置き換えることはできません。",
+        "replace_chain": "そのモデルはすでに置き換えまたは統合されています—現在のものを指定してください。",
+        "replace_draft": "そのアドレスまたはバーコードの公開済みパスポートが見つかりません。",
+        "failed": "保存できませんでした。もう一度お試しください。"
+      },
+      "done": {
+        "declared": "リコールを宣言しました。販売者と購入者に通知しました。",
+        "lifted": "リコールを解除しました。販売者は再び販売できます。",
+        "discontinued": "生産終了としてマークしました。",
+        "discontinue_cleared": "生産中としてマークしました。",
+        "replaced": "新しいモデルをリンクしました。",
+        "replacement_cleared": "リンクを削除しました。"
+      }
+    },
+    "recallNotice": {
+      "heading": "メーカーがこの商品をリコールしました",
+      "batches": "ロット",
+      "allBatches": "すべてのロット",
+      "heldWithdraw": "リコールが有効な間、あなたの価格は棚から外れます。",
+      "heldBlock": "あなたの価格は棚から外れており、メーカーがリコールを解除するまで復元できません。",
+      "cleared": "確認が完了したため、あなたの価格は棚に戻りました。",
+      "checkHint": "リコール対象ロットが棚にない場合は申告してください—価格は元に戻り、申告はあなたの名義で記録されます。",
+      "noteLabel": "確認についてのメモ",
+      "notePlaceholder": "棚を確認、ロットはL-2301のみ",
+      "checkButton": "リコール対象ロットは棚にありません",
+      "checkDone": "記録しました。あなたの価格は棚に戻りました。",
+      "error": {
+        "unauth": "先にサインインしてください。",
+        "forbidden": "これには価格とキャッシュバックの権限が必要です。",
+        "not_found": "このリコールは既に存在しません。",
+        "recall_blocks": "メーカーが販売を停止しました：リコールが解除されない限り価格は戻りません。",
+        "offer_not_found": "この商品のあなたの価格は設定されていません。",
+        "failed": "保存できませんでした。もう一度お試しください。"
+      }
+    }
   },
   "scanner": {
     "open": "スキャン",
@@ -5381,7 +5512,14 @@
       "PASS_CANCELLED": "パスをキャンセルしました",
       "PRODUCT_AI_CHECKED": "パスポートはAIにより確認済み",
       "PRODUCTS_IMPORTED": "カタログを一括アップロードしました",
-      "PRODUCTS_EXPORTED": "カタログをエクスポートしました"
+      "PRODUCTS_EXPORTED": "カタログをエクスポートしました",
+      "PRODUCT_DISCONTINUED": "パスポートを生産終了としてマーク",
+      "PRODUCT_DISCONTINUE_CLEARED": "パスポートを生産継続としてマーク",
+      "PRODUCT_REPLACED": "パスポートを新モデルに指すよう設定",
+      "PRODUCT_REPLACEMENT_CLEARED": "新モデルへのリンクを削除",
+      "PRODUCT_RECALL_DECLARED": "ロットのリコールを宣言",
+      "PRODUCT_RECALL_LIFTED": "ロットのリコールを解除",
+      "PRODUCT_RECALL_CHECKED": "リコール対象ロットの在庫なしを確認"
     }
   },
   "cabinetTasks": {

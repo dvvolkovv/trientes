@@ -32,6 +32,12 @@ export type ProductCardViewProps = {
   rating?: { average: number; count: number } | null;
   /** «Вариантов: N» (слайс DT): карточки вариантов в каталоге не стоят, модель — стоит. */
   variantsLine?: string | null;
+  /**
+   * Пометка жизненного цикла (слайс DV): отозванная партия — красным, снято с
+   * производства и заменено новой моделью — приглушённо. Три разные вещи и три голоса:
+   * отзыв про опасность, прочее — про сведение (правило `LifecycleBanner`).
+   */
+  lifecycle?: { label: string; loud: boolean } | null;
 };
 
 export function ProductCardView({
@@ -48,6 +54,7 @@ export function ProductCardView({
   namePlaceholder,
   rating,
   variantsLine,
+  lifecycle,
 }: ProductCardViewProps) {
   const body = (
     <>
@@ -66,6 +73,11 @@ export function ProductCardView({
           {name.trim() || namePlaceholder || ""}
         </div>
         {brand ? <div className="text-xs text-muted">{brand}</div> : null}
+        {lifecycle ? (
+          <div className={`mt-1 text-[11px] font-semibold ${lifecycle.loud ? "text-danger" : "text-muted"}`}>
+            {lifecycle.label}
+          </div>
+        ) : null}
         <div className="text-[11px] text-muted mt-2 flex items-center gap-2">
           <span>{kindLabel}</span>
           <span>·</span>

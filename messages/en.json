@@ -3998,6 +3998,24 @@
     "miniExpired": {
       "subject": "Your listing “{title}” has expired",
       "body": "The term you chose has run out, so the listing is no longer shown on the map. You can renew it in one tap."
+    },
+    "recall": {
+      "recall_seller_withdraw": {
+        "subject": "Recall: stop selling {name}",
+        "body": "The manufacturer has recalled {name}. Batches: {batches}. Reason: {reason}. Instruction for buyers: {instruction}\n\nYour price is off the shelf. If none of the recalled batches are on your shelf, open the item in your cabinet and confirm the check — your price goes back."
+      },
+      "recall_seller_block": {
+        "subject": "Recall: sales of {name} are blocked",
+        "body": "The manufacturer has blocked sales of {name}. Batches: {batches}. Reason: {reason}. Instruction for buyers: {instruction}\n\nYour price stays off the shelf until the manufacturer lifts the recall."
+      },
+      "buyer": {
+        "subject": "Recall notice: {name}",
+        "body": "The manufacturer has recalled {name}. Batches: {batches}. Reason: {reason}.\n\nWhat to do: {instruction}\n\nBatch numbers are printed on the packaging — please compare them. You are receiving this because you bought or booked this item on Trientes."
+      },
+      "lifted": {
+        "subject": "Recall lifted: {name}",
+        "body": "The manufacturer has lifted the recall on {name}. You can sell it again."
+      }
     }
   },
   "captcha": {
@@ -4545,6 +4563,27 @@
       "count": "Variants: {count}",
       "choose": "Pick a variant",
       "model": "Model"
+    },
+    "lifecycle": {
+      "recallTitle": "Recall: the manufacturer has withdrawn this item from sale",
+      "recallBlockTitle": "Recall: the manufacturer has blocked sales of this item",
+      "batches": "Batches",
+      "allBatches": "All batches",
+      "reason": "Reason",
+      "instruction": "What to do",
+      "recallSalesStopped": "Sales are stopped. Only a seller who has confirmed that none of the recalled batches are on their shelf may sell it. Batch numbers are printed on the packaging — compare them yourself.",
+      "replacedBy": "A newer model has replaced this one:",
+      "discontinued": "No longer produced. Sellers may still sell remaining stock.",
+      "mark": {
+        "RECALLED": "Recalled",
+        "DISCONTINUED": "Discontinued",
+        "REPLACED": "Newer model exists"
+      },
+      "recallSalesBlocked": "Sales are blocked everywhere until the manufacturer lifts the recall. Batch numbers are printed on the packaging — compare them yourself."
+    },
+    "lifecycleModerator": {
+      "title": "Lifecycle — for moderators",
+      "hint": "This passport has no manufacturer, so only the platform can discontinue it or declare a recall."
     }
   },
   "cabinetProducts": {
@@ -4941,7 +4980,99 @@
         "daily_limit": "Daily limit of new passports reached — continue tomorrow."
       }
     },
-    "importLink": "Bulk upload"
+    "importLink": "Bulk upload",
+    "lifecycle": {
+      "heading": "Lifecycle and recall",
+      "intro": "Only you, as the manufacturer who owns this passport, can say this. Discontinuing does not stop anyone from selling remaining stock; a recall does stop sales everywhere.",
+      "introModerator": "This passport has no manufacturer, so the platform says this instead. Discontinuing does not stop anyone from selling remaining stock; a recall does stop sales everywhere.",
+      "activeWithdraw": "Recall active: withdrawn from sale",
+      "activeBlock": "Recall active: sales blocked",
+      "allBatches": "All batches",
+      "liftReasonLabel": "Why you are lifting the recall",
+      "liftReasonPlaceholder": "Cause fixed, batches destroyed, false alarm…",
+      "liftButton": "Lift the recall",
+      "declareHeading": "Batch recall",
+      "declareIntro": "Sellers stop selling immediately and buyers of this item get your instruction.",
+      "modeLabel": "Effect on sales",
+      "mode": {
+        "WITHDRAW": "Withdraw from sale",
+        "BLOCK": "Block sales"
+      },
+      "modeHint": {
+        "WITHDRAW": "A seller may resume once they confirm they hold none of the recalled batches.",
+        "BLOCK": "Nobody can resume until you lift the recall."
+      },
+      "scopeLabel": "Which batches",
+      "scope": {
+        "ALL": "All batches",
+        "BATCHES": "Listed batches"
+      },
+      "batchesLabel": "Batch or serial numbers",
+      "batchesPlaceholder": "L-2411, L-2412",
+      "reasonLabel": "What is wrong",
+      "instructionLabel": "What buyers should do",
+      "instructionPlaceholder": "Stop using it and return it to the shop",
+      "declareWarning": "We do not know which batch sits on each seller's shelf, so sales stop for the item as a whole. Batch numbers go into the notice your buyers receive.",
+      "declareButton": "Declare the recall",
+      "discontinuedHeading": "No longer produced",
+      "discontinuedIntro": "Says that production has ended. Sellers keep selling their remaining stock — that is lawful, and we do not take their goods away.",
+      "discontinuedOn": "Mark as discontinued",
+      "discontinuedOff": "Still in production",
+      "discontinuedNoteLabel": "Note for buyers",
+      "discontinuedNotePlaceholder": "Optional note",
+      "replacementHeading": "Replaced by a newer model",
+      "replacementIntro": "This page stays live — buyers who already own the item need it. The newer model is shown as a link.",
+      "replacementLabel": "Address or barcode of the newer model",
+      "replacementPlaceholder": "passport address, id or barcode",
+      "replacementSave": "Point to the newer model",
+      "replacementClear": "Remove the link",
+      "error": {
+        "unauth": "Sign in first.",
+        "forbidden": "Only the manufacturer who owns this passport can do this.",
+        "not_found": "This passport no longer exists.",
+        "mode_invalid": "Pick how the recall affects sales.",
+        "scope_invalid": "Pick which batches the recall covers.",
+        "batches_required": "List the batch or serial numbers being recalled.",
+        "reason_required": "Say in a few words what is wrong.",
+        "lift_reason_required": "Say in a few words why you are lifting the recall.",
+        "instruction_required": "Tell buyers what to do with the item.",
+        "recall_active": "A recall is already active for this passport. Lift it before declaring another.",
+        "already_lifted": "This recall has already been lifted.",
+        "replace_self": "A passport cannot replace itself.",
+        "replace_chain": "That model is already replaced or merged — point to the current one.",
+        "replace_draft": "No published passport found at that address or barcode.",
+        "failed": "Could not save. Try again."
+      },
+      "done": {
+        "declared": "Recall declared. Sellers and buyers have been notified.",
+        "lifted": "Recall lifted. Sellers can sell again.",
+        "discontinued": "Marked as no longer produced.",
+        "discontinue_cleared": "Marked as still in production.",
+        "replaced": "The newer model is now linked.",
+        "replacement_cleared": "The link is removed."
+      }
+    },
+    "recallNotice": {
+      "heading": "The manufacturer has recalled this item",
+      "batches": "Batches",
+      "allBatches": "All batches",
+      "heldWithdraw": "Your price is off the shelf while the recall is active.",
+      "heldBlock": "Your price is off the shelf and cannot be restored until the manufacturer lifts the recall.",
+      "cleared": "You confirmed the check, so your price is back on the shelf.",
+      "checkHint": "If none of the recalled batches are on your shelf, say so — your price goes back and your statement is recorded against your name.",
+      "noteLabel": "Note about your check",
+      "notePlaceholder": "Checked the shelf, batches L-2301 only",
+      "checkButton": "None of the recalled batches are on my shelf",
+      "checkDone": "Recorded. Your price is back on the shelf.",
+      "error": {
+        "unauth": "Sign in first.",
+        "forbidden": "You need the price and cashback permission for this.",
+        "not_found": "This recall no longer exists.",
+        "recall_blocks": "The manufacturer blocked sales: only lifting the recall brings your price back.",
+        "offer_not_found": "You have no price for this item.",
+        "failed": "Could not save. Try again."
+      }
+    }
   },
   "scanner": {
     "open": "Scan",
@@ -5381,7 +5512,14 @@
       "PASS_CANCELLED": "Pass cancelled",
       "PRODUCT_AI_CHECKED": "Passport checked by AI",
       "PRODUCTS_IMPORTED": "Catalogue uploaded in bulk",
-      "PRODUCTS_EXPORTED": "Catalogue exported"
+      "PRODUCTS_EXPORTED": "Catalogue exported",
+      "PRODUCT_DISCONTINUED": "Passport marked as no longer produced",
+      "PRODUCT_DISCONTINUE_CLEARED": "Passport marked as still in production",
+      "PRODUCT_REPLACED": "Passport pointed to a newer model",
+      "PRODUCT_REPLACEMENT_CLEARED": "Newer-model link removed",
+      "PRODUCT_RECALL_DECLARED": "Batch recall declared",
+      "PRODUCT_RECALL_LIFTED": "Batch recall lifted",
+      "PRODUCT_RECALL_CHECKED": "Confirmed none of the recalled batches are held"
     }
   },
   "cabinetTasks": {

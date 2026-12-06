@@ -36,7 +36,7 @@
     "machineTranslated": "traduction automatique",
     "showOriginal": "d'origine",
     "kicker": {
-      "section": "Section",
+      "section": "Rubrique",
       "newsflow": "Flux d'actualités",
       "signIn": "Se connecter",
       "newRequest": "Nouvelle demande",
@@ -190,7 +190,7 @@
     "reducedGranularity": "Données limitées : cette pièce n'est pas sur Binance, affichage des bougies journalières",
     "ma": "MM",
     "ema": "MME",
-    "bollinger": "Bollinger",
+    "bollinger": "Bandes de Bollinger",
     "rsi": "RSI",
     "macd": "MACD",
     "high": "Haut",
@@ -3998,6 +3998,24 @@
     "miniExpired": {
       "subject": "Votre annonce « {title} » a expiré",
       "body": "La durée que vous avez choisie est écoulée, l'annonce n'est donc plus affichée sur la carte. Vous pouvez la renouveler en un appui."
+    },
+    "recall": {
+      "recall_seller_withdraw": {
+        "subject": "Rappel : arrêtez de vendre {name}",
+        "body": "Le fabricant a rappelé {name}. Lots : {batches}. Raison : {reason}. Consigne pour les acheteurs : {instruction}\n\nVotre prix est retiré du rayon. Si aucun des lots rappelés n’est sur votre rayon, ouvrez l’article dans votre espace et confirmez la vérification — votre prix sera rétabli."
+      },
+      "recall_seller_block": {
+        "subject": "Rappel : les ventes de {name} sont bloquées",
+        "body": "Le fabricant a bloqué les ventes de {name}. Lots : {batches}. Raison : {reason}. Consigne pour les acheteurs : {instruction}\n\nVotre prix reste retiré du rayon jusqu’à ce que le fabricant lève le rappel."
+      },
+      "buyer": {
+        "subject": "Avis de rappel : {name}",
+        "body": "Le fabricant a rappelé {name}. Lots : {batches}. Raison : {reason}.\n\nÀ faire : {instruction}\n\nLes numéros de lot sont imprimés sur l’emballage — veuillez les comparer. Vous recevez ceci parce que vous avez acheté ou réservé cet article sur Trientes."
+      },
+      "lifted": {
+        "subject": "Rappel levé : {name}",
+        "body": "Le fabricant a levé le rappel concernant {name}. Vous pouvez le vendre de nouveau."
+      }
     }
   },
   "captcha": {
@@ -4545,6 +4563,27 @@
       "count": "Variantes : {count}",
       "choose": "Choisir une variante",
       "model": "Modèle"
+    },
+    "lifecycle": {
+      "recallTitle": "Rappel : le fabricant a retiré cet article de la vente",
+      "recallBlockTitle": "Rappel : le fabricant a bloqué les ventes de cet article",
+      "batches": "Lots",
+      "allBatches": "Tous les lots",
+      "reason": "Motif",
+      "instruction": "Que faire",
+      "recallSalesStopped": "Les ventes sont interrompues. Seul un vendeur ayant confirmé qu'aucun des lots rappelés n'est sur son étagère peut le vendre. Les numéros de lot sont imprimés sur l'emballage — comparez-les vous-même.",
+      "replacedBy": "Un modèle plus récent a remplacé celui-ci :",
+      "discontinued": "N’est plus fabriqué. Les vendeurs peuvent encore écouler les stocks restants.",
+      "mark": {
+        "RECALLED": "Rappelé",
+        "DISCONTINUED": "Arrêté",
+        "REPLACED": "Modèle plus récent disponible"
+      },
+      "recallSalesBlocked": "Les ventes sont bloquées partout jusqu'à ce que le fabricant lève le rappel. Les numéros de lot sont imprimés sur l'emballage — comparez-les vous-même."
+    },
+    "lifecycleModerator": {
+      "title": "Cycle de vie — pour les modérateurs",
+      "hint": "Ce passeport n’a pas de fabricant, donc seule la plateforme peut le marquer comme arrêté ou déclarer un rappel"
     }
   },
   "cabinetProducts": {
@@ -4941,7 +4980,99 @@
         "daily_limit": "Limite quotidienne de nouveaux passeports atteinte — reprenez demain."
       }
     },
-    "importLink": "Importation en masse"
+    "importLink": "Importation en masse",
+    "lifecycle": {
+      "heading": "Cycle de vie et rappel",
+      "intro": "Seul vous, en tant que fabricant propriétaire de ce passeport, pouvez l’indiquer. Mettre fin à la production n’empêche pas la vente des stocks restants ; un rappel, lui, bloque les ventes partout.",
+      "introModerator": "Ce passeport n'a pas de fabricant, la plateforme l'indique donc à la place. L'arrêt de fabrication n'empêche pas la vente des stocks restants ; un rappel stoppe les ventes partout.",
+      "activeWithdraw": "Rappel actif : retiré de la vente",
+      "activeBlock": "Rappel actif : ventes bloquées",
+      "allBatches": "Tous les lots",
+      "liftReasonLabel": "Pourquoi vous levez le rappel",
+      "liftReasonPlaceholder": "Cause corrigée, lots détruits, fausse alerte…",
+      "liftButton": "Lever le rappel",
+      "declareHeading": "Rappel de lot",
+      "declareIntro": "Les vendeurs cessent immédiatement la vente et les acheteurs de cet article reçoivent vos instructions.",
+      "modeLabel": "Effet sur les ventes",
+      "mode": {
+        "WITHDRAW": "Retirer de la vente",
+        "BLOCK": "Bloquer les ventes"
+      },
+      "modeHint": {
+        "WITHDRAW": "Un vendeur peut reprendre une fois qu’il confirme ne détenir aucun des lots rappelés.",
+        "BLOCK": "Personne ne peut reprendre avant que vous ne leviez le rappel."
+      },
+      "scopeLabel": "Quels lots",
+      "scope": {
+        "ALL": "Tous les lots",
+        "BATCHES": "Lots listés"
+      },
+      "batchesLabel": "Numéros de lot ou de série",
+      "batchesPlaceholder": "L-2411, L-2412",
+      "reasonLabel": "Quel est le problème",
+      "instructionLabel": "Ce que les acheteurs doivent faire",
+      "instructionPlaceholder": "Cessez de l’utiliser et rapportez-le au magasin",
+      "declareWarning": "Nous ne savons pas quel lot se trouve chez chaque vendeur, donc les ventes s’arrêtent pour l’article dans son ensemble. Les numéros de lot figurent dans l’avis que reçoivent vos acheteurs.",
+      "declareButton": "Déclarer le rappel",
+      "discontinuedHeading": "N’est plus produit",
+      "discontinuedIntro": "Indique que la production a pris fin. Les vendeurs continuent de vendre leurs stocks restants — c’est légal, et nous ne leur retirons pas leurs marchandises.",
+      "discontinuedOn": "Marquer comme arrêté",
+      "discontinuedOff": "Toujours en production",
+      "discontinuedNoteLabel": "Note pour les acheteurs",
+      "discontinuedNotePlaceholder": "Note facultative",
+      "replacementHeading": "Remplacé par un modèle plus récent",
+      "replacementIntro": "Cette page reste en ligne — les acheteurs qui possèdent déjà l’article en ont besoin. Le nouveau modèle est indiqué sous forme de lien.",
+      "replacementLabel": "Adresse ou code-barres du nouveau modèle",
+      "replacementPlaceholder": "adresse de passeport, identifiant ou code-barres",
+      "replacementSave": "Pointer vers le nouveau modèle",
+      "replacementClear": "Supprimer le lien",
+      "error": {
+        "unauth": "Connectez-vous d’abord.",
+        "forbidden": "Seul le fabricant propriétaire de ce passeport peut le faire.",
+        "not_found": "Ce passeport n’existe plus.",
+        "mode_invalid": "Choisissez comment le rappel affecte les ventes.",
+        "scope_invalid": "Choisissez quels lots le rappel couvre.",
+        "batches_required": "Indiquez les numéros de lot ou de série rappelés.",
+        "reason_required": "Expliquez en quelques mots ce qui ne va pas.",
+        "lift_reason_required": "Dites en quelques mots pourquoi vous levez le rappel.",
+        "instruction_required": "Indiquez aux acheteurs quoi faire de l’article.",
+        "recall_active": "Un rappel est déjà actif pour ce passeport. Levez-le avant d’en déclarer un autre.",
+        "already_lifted": "Ce rappel a déjà été levé.",
+        "replace_self": "Un passeport ne peut pas se remplacer lui-même.",
+        "replace_chain": "Ce modèle est déjà remplacé ou fusionné — pointez vers le modèle actuel.",
+        "replace_draft": "Aucun passeport publié trouvé à cette adresse ou à ce code-barres.",
+        "failed": "Enregistrement impossible. Réessayez."
+      },
+      "done": {
+        "declared": "Rappel déclaré. Les vendeurs et les acheteurs ont été informés.",
+        "lifted": "Rappel levé. Les vendeurs peuvent à nouveau vendre.",
+        "discontinued": "Marqué comme n’étant plus produit.",
+        "discontinue_cleared": "Marqué comme toujours en production.",
+        "replaced": "Le nouveau modèle est maintenant lié.",
+        "replacement_cleared": "Le lien est supprimé."
+      }
+    },
+    "recallNotice": {
+      "heading": "Le fabricant a rappelé cet article",
+      "batches": "Lots",
+      "allBatches": "Tous les lots",
+      "heldWithdraw": "Votre prix est retiré des rayons pendant la durée du rappel.",
+      "heldBlock": "Votre prix est retiré des rayons et ne peut pas être rétabli tant que le fabricant n’a pas levé le rappel.",
+      "cleared": "Vous avez confirmé la vérification, votre prix est donc remis en rayon.",
+      "checkHint": "Si aucun des lots rappelés n’est sur votre rayon, indiquez-le — votre prix sera remis en rayon et votre déclaration sera enregistrée à votre nom.",
+      "noteLabel": "Note au sujet de votre vérification",
+      "notePlaceholder": "Rayon vérifié, lots L-2301 uniquement",
+      "checkButton": "Aucun des lots rappelés n'est sur mon étagère",
+      "checkDone": "Enregistré. Votre prix est remis en rayon.",
+      "error": {
+        "unauth": "Connectez-vous d’abord.",
+        "forbidden": "Vous avez besoin de l’autorisation prix et cashback pour cela.",
+        "not_found": "Ce rappel n’existe plus.",
+        "recall_blocks": "Le fabricant a bloqué les ventes : seule la levée du rappel remettra votre prix en rayon.",
+        "offer_not_found": "Vous n'avez pas de prix pour cet article",
+        "failed": "Enregistrement impossible. Réessayez"
+      }
+    }
   },
   "scanner": {
     "open": "Scanner",
@@ -5381,7 +5512,14 @@
       "PASS_CANCELLED": "Pass annulé",
       "PRODUCT_AI_CHECKED": "Passeport vérifié par IA",
       "PRODUCTS_IMPORTED": "Catalogue téléversé en masse",
-      "PRODUCTS_EXPORTED": "Catalogue exporté"
+      "PRODUCTS_EXPORTED": "Catalogue exporté",
+      "PRODUCT_DISCONTINUED": "Passeport marqué comme n'étant plus produit",
+      "PRODUCT_DISCONTINUE_CLEARED": "Passeport marqué comme toujours en production",
+      "PRODUCT_REPLACED": "Passeport redirigé vers un modèle plus récent",
+      "PRODUCT_REPLACEMENT_CLEARED": "Lien vers le modèle plus récent supprimé",
+      "PRODUCT_RECALL_DECLARED": "Rappel de lot déclaré",
+      "PRODUCT_RECALL_LIFTED": "Rappel de lot levé",
+      "PRODUCT_RECALL_CHECKED": "Confirmé qu'aucun des lots rappelés n'est détenu"
     }
   },
   "cabinetTasks": {

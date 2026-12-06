@@ -28,6 +28,15 @@ export type CompanyAction =
   // Слайс DT: варианты модели (ТЗ 12.1).
   | "PRODUCT_VARIANT_ADDED"
   | "PRODUCT_VARIANT_UPDATED"
+  // Слайс DV: жизненный цикл паспорта и отзыв партии (ТЗ 12.3). Снятие с производства
+  // предложений не гасит, отзыв — гасит: он единственный про опасность.
+  | "PRODUCT_DISCONTINUED"
+  | "PRODUCT_DISCONTINUE_CLEARED"
+  | "PRODUCT_REPLACED"
+  | "PRODUCT_REPLACEMENT_CLEARED"
+  | "PRODUCT_RECALL_DECLARED"
+  | "PRODUCT_RECALL_LIFTED"
+  | "PRODUCT_RECALL_CHECKED"
   | "PRODUCT_AUDIO_SET"
   | "PRODUCT_AUDIO_REMOVED"
   | "OFFER_SAVED"

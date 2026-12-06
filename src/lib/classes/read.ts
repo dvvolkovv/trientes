@@ -6,7 +6,7 @@
 import { prisma } from "@/lib/prisma";
 import { PUBLIC_COMPANY } from "@/lib/company-visibility";
 import { VISIBLE_PRODUCT } from "@/lib/products/read";
-import { offerVisible } from "@/lib/products/offers-rules";
+import { SELLABLE_OFFER, offerVisible } from "@/lib/products/offers-rules";
 import { companyMarkVisible } from "@/lib/specialists/company-link";
 import { PUBLIC_SLOTS_SHOWN, seatsLeft } from "@/lib/classes/rules";
 
@@ -66,6 +66,7 @@ const SLOT_SELECT = {
       currency: true,
       unit: true,
       status: true,
+      recallHoldAt: true,
       company: {
         select: {
           id: true,
@@ -98,7 +99,7 @@ export async function readProductSchedule(
     productId,
     status: "SCHEDULED" as const,
     startsAt: { gt: now },
-    offer: { status: "ACTIVE" as const, company: { ...PUBLIC_COMPANY }, product: { ...VISIBLE_PRODUCT } },
+    offer: { ...SELLABLE_OFFER, company: { ...PUBLIC_COMPANY }, product: { ...VISIBLE_PRODUCT } },
     // Зал — часть условия, а не только фильтр в коде ниже: иначе `count` считает и те
     // занятия, которые список выбросит, и страница говорит «занятий нет» вместе с «ещё
     // одно впереди» (поймано живым прогоном DJ). Правило по-прежнему живёт в коде, а

@@ -97,6 +97,11 @@ export default async function CompanyProductsPage({
                   {/* Черновик виден только команде: снаружи такого паспорта нет нигде. */}
                   {r.publishedAt === null ? <span className="text-accent"> · {t("draft")}</span> : null}
                   {r.suspendedAt ? <span className="text-red-500"> · {t("suspended")}</span> : null}
+                  {/* Отзыв партии гасит торговлю — молчать о нём в списке нельзя (слайс DV). */}
+                  {r.recallActiveAt ? <span className="text-danger"> · {t("lifecycle.activeWithdraw")}</span> : null}
+                  {!r.recallActiveAt && r.discontinuedAt ? (
+                    <span className="text-muted"> · {t("lifecycle.discontinuedHeading")}</span>
+                  ) : null}
                 </div>
               </div>
               <Link

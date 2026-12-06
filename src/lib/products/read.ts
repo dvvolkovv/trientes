@@ -9,6 +9,7 @@ import { parseGtin } from "@/lib/products/gtin";
 import { isProductCategory } from "@/lib/products/categories";
 import { isProductKind } from "@/lib/products/kinds";
 import { nameTokens, pickSimilar, type SimilarMatch } from "@/lib/products/similar";
+import { productLifecycle } from "@/lib/products/lifecycle";
 import { inheritProduct, parseVariantValues, sortVariants } from "@/lib/products/variants";
 
 /**
@@ -42,6 +43,12 @@ export type CatalogCard = {
   ownerName: string | null;
   /** Сколько вариантов у модели (ТЗ 12.1): карточка варианта в каталоге не стоит. */
   variantCount: number;
+  /**
+   * Пометка жизненного цикла (ТЗ 12.3, слайс DV). Отозванный паспорт из каталога **не
+   * убираем** — сведение об отзыве нужно именно тому, кто вещь ищет или уже купил, — но
+   * молчать о нём в карточке нельзя.
+   */
+  lifecycle: "ACTIVE" | "RECALLED" | "DISCONTINUED" | "REPLACED";
 };
 
 type PhotoRow = { url?: unknown; label?: unknown };
@@ -111,6 +118,9 @@ export async function readCatalog(opts: {
         gtin: true,
         photos: true,
         videoUrl: true,
+        recallActiveAt: true,
+        discontinuedAt: true,
+        replacedByProductId: true,
         ownerCompany: { select: { displayName: true, status: true, suspendedAt: true, deletedAt: true } },
         _count: { select: { variants: { where: { deletedAt: null, suspendedAt: null } } } },
       },
@@ -132,6 +142,13 @@ export async function readCatalog(opts: {
       photoUrl: firstPhotoUrl(r.photos),
       hasVideo: Boolean(r.videoUrl),
       variantCount: r._count.variants,
+      // Правило одно и чистое: своя копия порядка тяжести разошлась бы со страницей.
+      lifecycle: productLifecycle({
+        suspendedAt: null,
+        recallActiveAt: r.recallActiveAt,
+        discontinuedAt: r.discontinuedAt,
+        replacedByProductId: r.replacedByProductId,
+      }) as CatalogCard["lifecycle"],
       // Производителя называем только живого: снятое надзором предприятие не светится
       // нигде, и паспорт — не исключение.
       ownerName:
@@ -174,6 +191,20 @@ export async function readProductBySlug(slug: string) {
       publishedAt: true,
       suspendedAt: true,
       mergedIntoId: true,
+      // Жизненный цикл (ТЗ 12.3, слайс DV): снято с производства, заменено новой моделью,
+      // отозвана партия. Снятие с производства торговлю не гасит — страница просто
+      // говорит о нём; отзыв гасит и несёт инструкцию покупателю.
+      discontinuedAt: true,
+      discontinuedNote: true,
+      replacedByProductId: true,
+      recallActiveAt: true,
+      replacedBy: { select: { slug: true, name: true, publishedAt: true } },
+      recalls: {
+        where: { liftedAt: null },
+        orderBy: { createdAt: "desc" as const },
+        take: 1,
+        select: { id: true, mode: true, scope: true, batches: true, reason: true, instruction: true, createdAt: true },
+      },
       tokenChain: true,
       tokenAsset: true,
       parentId: true,
@@ -188,6 +219,15 @@ export async function readProductBySlug(slug: string) {
           id: true,
           slug: true,
           name: true,
+          // Отзыв объявляется на паспорт и каскадит на варианты (слайс DV), а строка
+          // лежит у модели: без неё страница варианта молчала бы об отзыве, хотя
+          // торговля им уже остановлена.
+          recalls: {
+            where: { liftedAt: null },
+            orderBy: { createdAt: "desc" as const },
+            take: 1,
+            select: { id: true, mode: true, scope: true, batches: true, reason: true, instruction: true, createdAt: true },
+          },
           brand: true,
           manufacturerName: true,
           description: true,
@@ -278,6 +318,10 @@ export async function readCompanyProducts(companyId: string, take = 100) {
       publishedAt: true,
       suspendedAt: true,
       mergedIntoId: true,
+      // Жизненный цикл (слайс DV): продавцу надо видеть в списке, что вещь отозвана, —
+      // иначе он ищет пропавшую цену на витрине и не находит причины.
+      recallActiveAt: true,
+      discontinuedAt: true,
       parentId: true,
       variantValues: true,
       updatedAt: true,

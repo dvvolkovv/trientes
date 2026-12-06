@@ -9,7 +9,7 @@ import { PUBLIC_COMPANY } from "@/lib/company-visibility";
 import { areaOf } from "@/lib/coin-card-acceptance";
 import type { MapArea } from "@/lib/map-start";
 import { firstPhotoUrl, VISIBLE_PRODUCT } from "@/lib/products/read";
-import { availabilityOf, isServiceUnit, offerVisible } from "@/lib/products/offers-rules";
+import { SELLABLE_OFFER, availabilityOf, isServiceUnit, offerVisible } from "@/lib/products/offers-rules";
 import { readCategoryRates, readCompanyRates } from "@/lib/loyalty/read";
 import { effectiveCashback, type CashbackSource } from "@/lib/loyalty/rates";
 import { publicFieldOn } from "@/lib/company-public-fields";
@@ -122,7 +122,7 @@ export async function readProductOffers(
   const offers = await prisma.productOffer.findMany({
     where: {
       productId,
-      status: "ACTIVE",
+      ...SELLABLE_OFFER,
       company: { ...PUBLIC_COMPANY },
       product: { ...VISIBLE_PRODUCT },
     },
@@ -141,6 +141,7 @@ export async function readProductOffers(
       saleRules: true,
       onlineUrl: true,
       status: true,
+      recallHoldAt: true,
       company: {
         select: {
           displayName: true,
@@ -287,7 +288,7 @@ export type ShowcaseOffer = {
 /** Витрина предприятия: его живые предложения по живым паспортам. */
 export async function readCompanyOffers(companyId: string, take = 24): Promise<ShowcaseOffer[]> {
   const offers = await prisma.productOffer.findMany({
-    where: { companyId, status: "ACTIVE", product: { ...VISIBLE_PRODUCT } },
+    where: { companyId, ...SELLABLE_OFFER, product: { ...VISIBLE_PRODUCT } },
     orderBy: [{ updatedAt: "desc" }],
     take,
     select: {
@@ -357,6 +358,7 @@ export async function readOfferForCabinet(companyId: string, productId: string) 
       passValidDays: true,
       passAppliesToProductId: true,
       status: true,
+      recallHoldAt: true,
       updatedAt: true,
     },
   });
@@ -388,7 +390,7 @@ export async function pointIdsWithProduct(slug: string): Promise<string[]> {
       company: {
         ...PUBLIC_COMPANY,
         productOffers: {
-          some: { productId: product.id, status: "ACTIVE", unit: { in: ["service", "hour"] } },
+          some: { productId: product.id, ...SELLABLE_OFFER, unit: { in: ["service", "hour"] } },
         },
       },
     },
@@ -404,7 +406,7 @@ export async function pointIdsWithProduct(slug: string): Promise<string[]> {
         pointId: { not: null },
         company: {
           ...PUBLIC_COMPANY,
-          productOffers: { some: { productId: product.id, status: "ACTIVE" } },
+          productOffers: { some: { productId: product.id, ...SELLABLE_OFFER } },
         },
       },
     },
@@ -460,7 +462,7 @@ export async function readPointOffers(
       // Товар — через полку этой точки; услуга — вся, что есть у предприятия.
       OR: [
         ...(productIds.length > 0 ? [{ productId: { in: productIds } }] : []),
-        { unit: { in: ["service", "hour"] }, status: "ACTIVE" as const },
+        { unit: { in: ["service", "hour"] }, ...SELLABLE_OFFER },
       ],
     },
     orderBy: [{ updatedAt: "desc" }],
@@ -472,6 +474,7 @@ export async function readPointOffers(
       currency: true,
       unit: true,
       status: true,
+      recallHoldAt: true,
       product: {
         select: { slug: true, name: true, publishedAt: true, suspendedAt: true, deletedAt: true, mergedIntoId: true },
       },

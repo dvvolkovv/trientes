@@ -3998,6 +3998,24 @@
     "miniExpired": {
       "subject": "Seu anúncio “{title}” expirou",
       "body": "O período que você escolheu terminou, então o anúncio não é mais exibido no mapa. Você pode renová-lo com um toque"
+    },
+    "recall": {
+      "recall_seller_withdraw": {
+        "subject": "Recall: pare de vender {name}",
+        "body": "O fabricante fez recall de {name}. Lotes: {batches}. Motivo: {reason}. Instrução para compradores: {instruction}\n\nSeu preço está fora da prateleira. Se nenhum dos lotes em recall estiver na sua prateleira, abra o item no seu painel e confirme a verificação — seu preço volta."
+      },
+      "recall_seller_block": {
+        "subject": "Recall: as vendas de {name} estão bloqueadas",
+        "body": "O fabricante bloqueou as vendas de {name}. Lotes: {batches}. Motivo: {reason}. Instrução para compradores: {instruction}\n\nSeu preço permanece fora da prateleira até o fabricante encerrar o recall."
+      },
+      "buyer": {
+        "subject": "Aviso de recall: {name}",
+        "body": "O fabricante fez recall de {name}. Lotes: {batches}. Motivo: {reason}.\n\nO que fazer: {instruction}\n\nOs números dos lotes estão impressos na embalagem — por favor, compare-os. Você está recebendo isto porque comprou ou reservou este item na Trientes."
+      },
+      "lifted": {
+        "subject": "Recall revogado: {name}",
+        "body": "O fabricante revogou o recall de {name}. Você pode vendê-lo novamente."
+      }
     }
   },
   "captcha": {
@@ -4545,6 +4563,27 @@
       "count": "Variantes: {count}",
       "choose": "Escolha uma variante",
       "model": "Modelo"
+    },
+    "lifecycle": {
+      "recallTitle": "Recall: o fabricante retirou este item de venda",
+      "recallBlockTitle": "Recall: o fabricante bloqueou as vendas deste item",
+      "batches": "Lotes",
+      "allBatches": "Todos os lotes",
+      "reason": "Motivo",
+      "instruction": "O que fazer",
+      "recallSalesStopped": "As vendas estão suspensas. Apenas um vendedor que tenha confirmado que nenhum dos lotes em recall está na sua prateleira pode vendê-lo. Os números dos lotes estão impressos na embalagem — compare-os você mesmo.",
+      "replacedBy": "Um modelo mais novo substituiu este:",
+      "discontinued": "Não é mais produzido. Os vendedores ainda podem vender o estoque remanescente.",
+      "mark": {
+        "RECALLED": "Recolhido",
+        "DISCONTINUED": "Descontinuado",
+        "REPLACED": "Existe modelo mais novo"
+      },
+      "recallSalesBlocked": "As vendas estão bloqueadas em todos os lugares até que o fabricante encerre o recall. Os números dos lotes estão impressos na embalagem — compare-os você mesmo."
+    },
+    "lifecycleModerator": {
+      "title": "Ciclo de vida — para moderadores",
+      "hint": "Este passaporte não tem fabricante; portanto, somente a plataforma pode descontinuá-lo ou declarar um recall."
     }
   },
   "cabinetProducts": {
@@ -4941,7 +4980,99 @@
         "daily_limit": "Limite diário de novos passaportes atingido — continue amanhã."
       }
     },
-    "importLink": "Upload em massa"
+    "importLink": "Upload em massa",
+    "lifecycle": {
+      "heading": "Ciclo de vida e recall",
+      "intro": "Apenas você, como o fabricante que detém este passaporte, pode declarar isso. Descontinuar não impede ninguém de vender o estoque remanescente; um recall interrompe as vendas em todos os lugares.",
+      "introModerator": "Este passaporte não possui fabricante, então a plataforma exibe isto em seu lugar. A descontinuação não impede ninguém de vender o estoque restante; um recall interrompe as vendas em todos os lugares.",
+      "activeWithdraw": "Recall ativo: retirado de venda",
+      "activeBlock": "Recall ativo: vendas bloqueadas",
+      "allBatches": "Todos os lotes",
+      "liftReasonLabel": "Por que você está suspendendo o recall",
+      "liftReasonPlaceholder": "Problema resolvido, lotes destruídos, falso alarme…",
+      "liftButton": "Suspender o recall",
+      "declareHeading": "Recolhimento de lote",
+      "declareIntro": "Vendedores param de vender imediatamente e compradores deste item recebem sua instrução.",
+      "modeLabel": "Efeito nas vendas",
+      "mode": {
+        "WITHDRAW": "Retirar da venda",
+        "BLOCK": "Bloquear vendas"
+      },
+      "modeHint": {
+        "WITHDRAW": "Um vendedor pode retomar assim que confirmar que não possui nenhum dos lotes recolhidos.",
+        "BLOCK": "Ninguém pode retomar até você suspender o recall."
+      },
+      "scopeLabel": "Quais lotes",
+      "scope": {
+        "ALL": "Todos os lotes",
+        "BATCHES": "Lotes listados"
+      },
+      "batchesLabel": "Números de lote ou de série",
+      "batchesPlaceholder": "L-2411, L-2412",
+      "reasonLabel": "O que há de errado",
+      "instructionLabel": "O que os compradores devem fazer",
+      "instructionPlaceholder": "Pare de usar e devolva na loja",
+      "declareWarning": "Não sabemos qual lote está na prateleira de cada vendedor, então as vendas param para o item como um todo. Os números de lote vão no aviso que seus compradores recebem.",
+      "declareButton": "Declarar o recall",
+      "discontinuedHeading": "Não é mais produzido",
+      "discontinuedIntro": "Indica que a produção terminou. Os vendedores continuam vendendo seu estoque restante — isso é legal, e não retiramos seus produtos.",
+      "discontinuedOn": "Marcar como descontinuado",
+      "discontinuedOff": "Ainda em produção",
+      "discontinuedNoteLabel": "Nota para compradores",
+      "discontinuedNotePlaceholder": "Nota opcional",
+      "replacementHeading": "Substituído por um modelo mais novo",
+      "replacementIntro": "Esta página permanece ativa — compradores que já possuem o item precisam dela. O modelo mais novo é mostrado como um link.",
+      "replacementLabel": "Endereço ou código de barras do modelo mais novo",
+      "replacementPlaceholder": "endereço do passaporte, id ou código de barras",
+      "replacementSave": "Apontar para o modelo mais novo",
+      "replacementClear": "Remover o link",
+      "error": {
+        "unauth": "Faça login primeiro.",
+        "forbidden": "Apenas o fabricante que possui este passaporte pode fazer isso.",
+        "not_found": "Este passaporte não existe mais.",
+        "mode_invalid": "Escolha como o recall afeta as vendas.",
+        "scope_invalid": "Escolha quais lotes o recall abrange.",
+        "batches_required": "Liste os números de lote ou de série que estão em recall.",
+        "reason_required": "Diga em poucas palavras o que há de errado.",
+        "lift_reason_required": "Diga em poucas palavras por que você está encerrando o recall",
+        "instruction_required": "Diga aos compradores o que fazer com o item.",
+        "recall_active": "Já há um recall ativo para este passaporte. Encerre-o antes de declarar outro.",
+        "already_lifted": "Este recall já foi encerrado.",
+        "replace_self": "Um passaporte não pode substituir a si mesmo.",
+        "replace_chain": "Esse modelo já foi substituído ou mesclado — aponte para o atual.",
+        "replace_draft": "Nenhum passaporte publicado encontrado nesse endereço ou código de barras.",
+        "failed": "Não foi possível salvar. Tente novamente."
+      },
+      "done": {
+        "declared": "Recall declarado. Vendedores e compradores foram notificados.",
+        "lifted": "Recall encerrado. Vendedores podem vender novamente.",
+        "discontinued": "Marcado como fora de produção.",
+        "discontinue_cleared": "Marcado como ainda em produção.",
+        "replaced": "O modelo mais novo agora está vinculado.",
+        "replacement_cleared": "O vínculo foi removido."
+      }
+    },
+    "recallNotice": {
+      "heading": "O fabricante fez recall deste item",
+      "batches": "Lotes",
+      "allBatches": "Todos os lotes",
+      "heldWithdraw": "Seu preço está fora da prateleira enquanto o recall estiver ativo.",
+      "heldBlock": "Seu preço está fora da prateleira e não pode ser restaurado até o fabricante encerrar o recall.",
+      "cleared": "Você confirmou a verificação, então seu preço voltou à prateleira.",
+      "checkHint": "Se nenhum dos lotes em recall estiver na sua prateleira, diga isso — seu preço volta e sua declaração fica registrada em seu nome.",
+      "noteLabel": "Observação sobre sua verificação",
+      "notePlaceholder": "Verifiquei a prateleira, apenas lotes L-2301",
+      "checkButton": "Nenhum dos lotes em recall está na minha prateleira",
+      "checkDone": "Registrado. Seu preço voltou à prateleira.",
+      "error": {
+        "unauth": "Entre primeiro.",
+        "forbidden": "Você precisa da permissão de preço e cashback para isso.",
+        "not_found": "Este recall não existe mais.",
+        "recall_blocks": "O fabricante bloqueou as vendas: só encerrar o recall traz seu preço de volta.",
+        "offer_not_found": "Você não tem preço para este item.",
+        "failed": "Não foi possível salvar. Tente novamente."
+      }
+    }
   },
   "scanner": {
     "open": "Escanear",
@@ -5381,7 +5512,14 @@
       "PASS_CANCELLED": "Passe cancelado",
       "PRODUCT_AI_CHECKED": "Passaporte verificado por IA",
       "PRODUCTS_IMPORTED": "Catálogo enviado em massa",
-      "PRODUCTS_EXPORTED": "Catálogo exportado"
+      "PRODUCTS_EXPORTED": "Catálogo exportado",
+      "PRODUCT_DISCONTINUED": "Passaporte marcado como fora de produção",
+      "PRODUCT_DISCONTINUE_CLEARED": "Passaporte marcado como ainda em produção",
+      "PRODUCT_REPLACED": "O passaporte apontou para um modelo mais novo",
+      "PRODUCT_REPLACEMENT_CLEARED": "Link para modelo mais novo removido",
+      "PRODUCT_RECALL_DECLARED": "Recall do lote declarado",
+      "PRODUCT_RECALL_LIFTED": "Recall do lote revogado",
+      "PRODUCT_RECALL_CHECKED": "Confirmado que nenhum dos lotes recolhidos está em posse"
     }
   },
   "cabinetTasks": {

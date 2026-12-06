@@ -27,6 +27,8 @@ import { readProductPromos } from "@/lib/promos/read";
 import { ProductReportDialog } from "@/components/product/report-dialog";
 import { ReviewsSection } from "@/components/product/reviews-section";
 import { AiModeratorBlock } from "@/components/product/ai-moderator-block";
+import { LifecycleBanner } from "@/components/product/lifecycle-banner";
+import { LifecycleModeratorBlock } from "@/components/product/lifecycle-moderator-block";
 import { readReviewPhotos } from "@/lib/reviews/read";
 import { WhereToBuy } from "@/components/product/where-to-buy";
 import { ClassSchedule } from "@/components/classes/schedule";
@@ -291,6 +293,20 @@ export default async function ProductPage({
       {draft ? (
         <p className="mb-6 rounded-md border border-hairline bg-card p-3 text-sm">{t("draftNotice")}</p>
       ) : null}
+      {/* Состояние паспорта (ТЗ 12.3): отзыв партии громко и с инструкцией, снятие с
+          производства — спокойной строкой, замена — ссылкой. Выше описания и цены:
+          «не используйте эту вещь» человек обязан увидеть до того, как решит купить. */}
+      <LifecycleBanner
+        view={{
+          locale,
+          discontinuedAt: product.discontinuedAt,
+          discontinuedNote: product.discontinuedNote,
+          replacedBy: product.replacedBy,
+          // У варианта строка отзыва лежит у модели: отзыв объявляется на паспорт и
+          // каскадит на варианты (слайс DV).
+          recall: product.recalls[0] ?? product.parent?.recalls[0] ?? null,
+        }}
+      />
       <nav className="text-xs text-muted mb-6">
         <Link href={`/${locale}/products`} className="hover:text-foreground">
           {t("title")}
@@ -521,6 +537,8 @@ export default async function ProductPage({
           где решение можно принять. */}
       <div className="mt-8">
         <AiModeratorBlock productId={product.id} />
+        {/* Отзыв бесхозного паспорта объявляет платформа (слайс DV). */}
+        <LifecycleModeratorBlock productId={product.id} />
       </div>
 
       <section className="mt-10 border border-hairline rounded-lg p-4">

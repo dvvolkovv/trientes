@@ -3998,6 +3998,24 @@
     "miniExpired": {
       "subject": "Tu anuncio “{title}” ha caducado",
       "body": "El plazo que elegiste se ha terminado, por lo que el anuncio ya no se muestra en el mapa. Puedes renovarlo con un toque"
+    },
+    "recall": {
+      "recall_seller_withdraw": {
+        "subject": "Retiro: deja de vender {name}",
+        "body": "El fabricante ha retirado {name}. Lotes: {batches}. Motivo: {reason}. Instrucción para compradores: {instruction}\n\nTu precio se ha retirado del listado. Si ninguno de los lotes retirados está en tu listado, abre el artículo en tu panel y confirma la verificación — tu precio volverá."
+      },
+      "recall_seller_block": {
+        "subject": "Retiro: las ventas de {name} están bloqueadas",
+        "body": "El fabricante ha bloqueado las ventas de {name}. Lotes: {batches}. Motivo: {reason}. Instrucción para compradores: {instruction}\n\nTu precio permanecerá fuera del listado hasta que el fabricante levante el retiro."
+      },
+      "buyer": {
+        "subject": "Aviso de retiro: {name}",
+        "body": "El fabricante ha retirado {name}. Lotes: {batches}. Motivo: {reason}.\n\nQué hacer: {instruction}\n\nLos números de lote figuran en el envase — por favor compáralos. Recibes este aviso porque compraste o reservaste este artículo en Trientes."
+      },
+      "lifted": {
+        "subject": "Retiro levantado: {name}",
+        "body": "El fabricante ha levantado el retiro de {name}. Puedes venderlo de nuevo."
+      }
     }
   },
   "captcha": {
@@ -4545,6 +4563,27 @@
       "count": "Variantes: {count}",
       "choose": "Elige una variante",
       "model": "Modelo"
+    },
+    "lifecycle": {
+      "recallTitle": "Retiro: el fabricante ha retirado este artículo de la venta",
+      "recallBlockTitle": "Retiro: el fabricante ha bloqueado las ventas de este artículo",
+      "batches": "Lotes",
+      "allBatches": "Todos los lotes",
+      "reason": "Motivo",
+      "instruction": "Qué hacer",
+      "recallSalesStopped": "Las ventas están detenidas. Solo un vendedor que haya confirmado que ninguno de los lotes retirados está en su estantería puede venderlo. Los números de lote están impresos en el empaque — compáralos tú mismo.",
+      "replacedBy": "Un modelo más nuevo ha reemplazado a este:",
+      "discontinued": "Ya no se produce. Es posible que los vendedores sigan vendiendo existencias restantes",
+      "mark": {
+        "RECALLED": "Retirado",
+        "DISCONTINUED": "Descatalogado",
+        "REPLACED": "Existe un modelo más nuevo"
+      },
+      "recallSalesBlocked": "Las ventas están bloqueadas en todas partes hasta que el fabricante levante la retirada. Los números de lote están impresos en el empaque — compáralos tú mismo."
+    },
+    "lifecycleModerator": {
+      "title": "Ciclo de vida — para moderadores",
+      "hint": "Este pasaporte no tiene fabricante, así que solo la plataforma puede descatalogarlo o declarar una retirada"
     }
   },
   "cabinetProducts": {
@@ -4941,7 +4980,99 @@
         "daily_limit": "Se alcanzó el límite diario de pasaportes nuevos — continúa mañana."
       }
     },
-    "importLink": "Carga masiva"
+    "importLink": "Carga masiva",
+    "lifecycle": {
+      "heading": "Ciclo de vida y retirada",
+      "intro": "Solo tú, como fabricante que posee este pasaporte, puedes decirlo. Marcar como descatalogado no impide que nadie venda el stock restante; una retirada sí detiene las ventas en todas partes",
+      "introModerator": "Este pasaporte no tiene fabricante, así que la plataforma dice esto en su lugar. La descontinuación no impide que nadie venda el stock restante; un retiro sí detiene las ventas en todas partes.",
+      "activeWithdraw": "Retirada activa: retirado de la venta",
+      "activeBlock": "Retirada activa: ventas bloqueadas",
+      "allBatches": "Todos los lotes",
+      "liftReasonLabel": "Por qué estás levantando la retirada",
+      "liftReasonPlaceholder": "Causa solucionada, lotes destruidos, falsa alarma…",
+      "liftButton": "Levantar la retirada",
+      "declareHeading": "Retirada de lote",
+      "declareIntro": "Los vendedores dejan de vender de inmediato y los compradores de este artículo reciben tus instrucciones",
+      "modeLabel": "Efecto en las ventas",
+      "mode": {
+        "WITHDRAW": "Retirar de la venta",
+        "BLOCK": "Bloquear ventas"
+      },
+      "modeHint": {
+        "WITHDRAW": "Un vendedor puede reanudar una vez que confirme que no posee ninguno de los lotes retirados",
+        "BLOCK": "Nadie puede reanudar hasta que levantes la retirada"
+      },
+      "scopeLabel": "Qué lotes",
+      "scope": {
+        "ALL": "Todos los lotes",
+        "BATCHES": "Lotes indicados"
+      },
+      "batchesLabel": "Números de lote o de serie",
+      "batchesPlaceholder": "L-2411, L-2412",
+      "reasonLabel": "Qué está mal",
+      "instructionLabel": "Qué deben hacer los compradores",
+      "instructionPlaceholder": "Deja de usarlo y devuélvelo a la tienda",
+      "declareWarning": "No sabemos qué lote hay en la estantería de cada vendedor, así que las ventas se detienen para el artículo como un todo. Los números de lote van en el aviso que reciben tus compradores",
+      "declareButton": "Declarar la retirada",
+      "discontinuedHeading": "Ya no se produce",
+      "discontinuedIntro": "Indica que la producción ha terminado. Los vendedores siguen vendiendo su stock restante — es legal y no les retiramos su mercancía",
+      "discontinuedOn": "Marcar como descatalogado",
+      "discontinuedOff": "Aún en producción",
+      "discontinuedNoteLabel": "Nota para los compradores",
+      "discontinuedNotePlaceholder": "Nota opcional",
+      "replacementHeading": "Sustituido por un modelo más nuevo",
+      "replacementIntro": "Esta página sigue activa: los compradores que ya tienen el artículo la necesitan. El modelo más nuevo se muestra como un enlace.",
+      "replacementLabel": "Dirección o código de barras del modelo más nuevo",
+      "replacementPlaceholder": "dirección del pasaporte, id o código de barras",
+      "replacementSave": "Apuntar al modelo más nuevo",
+      "replacementClear": "Quitar el enlace",
+      "error": {
+        "unauth": "Inicia sesión primero.",
+        "forbidden": "Solo el fabricante propietario de este pasaporte puede hacer esto.",
+        "not_found": "Este pasaporte ya no existe.",
+        "mode_invalid": "Elige cómo la retirada afecta a las ventas.",
+        "scope_invalid": "Elige qué lotes cubre la retirada.",
+        "batches_required": "Indica los números de lote o de serie que se retiran.",
+        "reason_required": "Di en pocas palabras qué está mal.",
+        "lift_reason_required": "Diga en pocas palabras por qué está levantando la retirada.",
+        "instruction_required": "Indica a los compradores qué hacer con el artículo.",
+        "recall_active": "Ya hay una retirada activa para este pasaporte. Levántala antes de declarar otra.",
+        "already_lifted": "Esta retirada ya se ha levantado.",
+        "replace_self": "Un pasaporte no puede sustituirse a sí mismo.",
+        "replace_chain": "Ese modelo ya está sustituido o fusionado: apunta al actual.",
+        "replace_draft": "No se encontró ningún pasaporte publicado en esa dirección o código de barras.",
+        "failed": "No se pudo guardar. Inténtalo de nuevo."
+      },
+      "done": {
+        "declared": "Retirada declarada. Se ha notificado a vendedores y compradores.",
+        "lifted": "Retirada levantada. Los vendedores pueden vender de nuevo.",
+        "discontinued": "Marcado como fuera de producción.",
+        "discontinue_cleared": "Marcado como aún en producción.",
+        "replaced": "El modelo más nuevo ahora está enlazado.",
+        "replacement_cleared": "El enlace se ha eliminado."
+      }
+    },
+    "recallNotice": {
+      "heading": "El fabricante ha retirado este artículo",
+      "batches": "Lotes",
+      "allBatches": "Todos los lotes",
+      "heldWithdraw": "Tu precio está fuera del estante mientras la retirada esté activa.",
+      "heldBlock": "Tu precio está fuera del estante y no puede restablecerse hasta que el fabricante levante la retirada.",
+      "cleared": "Confirmaste la verificación, así que tu precio ha vuelto al estante.",
+      "checkHint": "Si ninguno de los lotes retirados está en tu estante, indícalo: tu precio vuelve y tu declaración se registra a tu nombre.",
+      "noteLabel": "Nota sobre tu verificación",
+      "notePlaceholder": "Estante comprobado, solo lotes L-2301",
+      "checkButton": "Ninguno de los lotes retirados está en mi estantería",
+      "checkDone": "Registrado. Tu precio ha vuelto al estante.",
+      "error": {
+        "unauth": "Inicia sesión primero.",
+        "forbidden": "Necesitas el permiso de precio y cashback para esto.",
+        "not_found": "Este retiro ya no existe.",
+        "recall_blocks": "El fabricante bloqueó las ventas: solo al levantar el retiro se restaura tu precio.",
+        "offer_not_found": "No tienes precio para este artículo.",
+        "failed": "No se pudo guardar. Inténtalo de nuevo."
+      }
+    }
   },
   "scanner": {
     "open": "Escanear",
@@ -5381,7 +5512,14 @@
       "PASS_CANCELLED": "Pase cancelado",
       "PRODUCT_AI_CHECKED": "Pasaporte comprobado por AI",
       "PRODUCTS_IMPORTED": "Catálogo cargado en lote",
-      "PRODUCTS_EXPORTED": "Catálogo exportado"
+      "PRODUCTS_EXPORTED": "Catálogo exportado",
+      "PRODUCT_DISCONTINUED": "Pasaporte marcado como fuera de producción",
+      "PRODUCT_DISCONTINUE_CLEARED": "Pasaporte marcado como aún en producción",
+      "PRODUCT_REPLACED": "Pasaporte vinculado a un modelo más nuevo",
+      "PRODUCT_REPLACEMENT_CLEARED": "Enlace al modelo más nuevo eliminado",
+      "PRODUCT_RECALL_DECLARED": "Retiro de lote declarado",
+      "PRODUCT_RECALL_LIFTED": "Retiro de lote levantado",
+      "PRODUCT_RECALL_CHECKED": "Confirmado que no se poseen lotes retirados"
     }
   },
   "cabinetTasks": {
@@ -6647,7 +6785,7 @@
     "frozenUntil": "Has cambiado el email o Telegram de tu cuenta recientemente, así que los enlaces de pago están congelados hasta {when}. Esto te protege si alguien más entró en tu cuenta.",
     "reauth": "Confirma que eres tú",
     "journalTitle": "Historial de cambios",
-    "journalBySystem": "Trientes",
+    "journalBySystem": "Por sistema",
     "journal": {
       "SET": "Enlace establecido",
       "SCHEDULED": "Cambio programado",

@@ -3998,6 +3998,24 @@
     "miniExpired": {
       "subject": "您的列表“{title}”已过期",
       "body": "您选择的期限已到，因此该列表不再显示在地图上。您可以一键续期。"
+    },
+    "recall": {
+      "recall_seller_withdraw": {
+        "subject": "召回：停止销售{name}",
+        "body": "制造商已召回{name}。批次：{batches}。原因：{reason}。给买家的指引：{instruction}\n\n你的报价已下架。若你货架上不含任何被召回的批次，请在你的后台中打开该商品并确认检查——你的报价将恢复上架。"
+      },
+      "recall_seller_block": {
+        "subject": "召回：{name}的销售已被阻止",
+        "body": "制造商已阻止{name}的销售。批次：{batches}。原因：{reason}。给买家的指引：{instruction}\n\n在制造商解除召回之前，你的报价将保持下架。"
+      },
+      "buyer": {
+        "subject": "召回通知：{name}",
+        "body": "制造商已召回{name}。批次：{batches}。原因：{reason}。\n\n如何处理：{instruction}\n\n批号印在包装上——请进行比对。你收到此通知是因为你在 Trientes 上购买或预订了该商品。"
+      },
+      "lifted": {
+        "subject": "召回已解除：{name}",
+        "body": "制造商已解除对{name}的召回。你可以重新销售。"
+      }
     }
   },
   "captcha": {
@@ -4545,6 +4563,27 @@
       "count": "变体：{count}",
       "choose": "选择一个变体",
       "model": "型号"
+    },
+    "lifecycle": {
+      "recallTitle": "召回：制造商已将此商品撤出销售",
+      "recallBlockTitle": "召回：制造商已阻止此商品的销售",
+      "batches": "批次",
+      "allBatches": "所有批次",
+      "reason": "原因",
+      "instruction": "该怎么做",
+      "recallSalesStopped": "已停止销售。仅限已确认其货架上没有被召回批次的卖家可进行销售。批次号印在包装上——请自行核对。",
+      "replacedBy": "已由更新型号替代：",
+      "discontinued": "已停产。卖家仍可销售剩余库存。",
+      "mark": {
+        "RECALLED": "已召回",
+        "DISCONTINUED": "已停产",
+        "REPLACED": "有更新型号"
+      },
+      "recallSalesBlocked": "在制造商解除召回之前，所有渠道均暂停销售。批次号印在包装上——请自行核对。"
+    },
+    "lifecycleModerator": {
+      "title": "生命周期—供版主使用",
+      "hint": "此产品档案无制造商，因此只有平台可以将其停产或宣布召回。"
     }
   },
   "cabinetProducts": {
@@ -4941,7 +4980,99 @@
         "daily_limit": "已达到新护照的每日上限 — 请明天继续。"
       }
     },
-    "importLink": "批量上传"
+    "importLink": "批量上传",
+    "lifecycle": {
+      "heading": "生命周期与召回",
+      "intro": "只有作为持有此通行证的制造商的你才能做出此声明。停产并不会阻止任何人售卖剩余库存；而召回会在各处停止销售。",
+      "introModerator": "此护照没有制造商，因此平台改为显示此内容。停产并不会阻止任何人销售剩余库存；而召回会在各处停止销售。",
+      "activeWithdraw": "召回进行中：已从销售中撤下",
+      "activeBlock": "召回进行中：销售已阻止",
+      "allBatches": "所有批次",
+      "liftReasonLabel": "解除召回的原因",
+      "liftReasonPlaceholder": "原因已消除、批次已销毁、误报……",
+      "liftButton": "解除召回",
+      "declareHeading": "批次召回",
+      "declareIntro": "卖家将立即停止销售，此商品的买家会收到你的指示。",
+      "modeLabel": "对销售的影响",
+      "mode": {
+        "WITHDRAW": "从销售中撤下",
+        "BLOCK": "阻止销售"
+      },
+      "modeHint": {
+        "WITHDRAW": "卖家在确认其不持有任何被召回的批次后可恢复销售。",
+        "BLOCK": "在你解除召回之前，任何人都不能恢复销售。"
+      },
+      "scopeLabel": "涉及哪些批次",
+      "scope": {
+        "ALL": "所有批次",
+        "BATCHES": "列出的批次"
+      },
+      "batchesLabel": "批次号或序列号",
+      "batchesPlaceholder": "L-2411, L-2412",
+      "reasonLabel": "问题是什么",
+      "instructionLabel": "买家应当如何处理",
+      "instructionPlaceholder": "停止使用并将其退回商店",
+      "declareWarning": "我们无法知道每个卖家货架上的批次，因此该商品将整体停止销售。批次号将包含在买家收到的通知中。",
+      "declareButton": "发布召回",
+      "discontinuedHeading": "不再生产",
+      "discontinuedIntro": "表示生产已结束。卖家会继续售卖其剩余库存——这是合法的，我们不会将其商品移除。",
+      "discontinuedOn": "标记为已停产",
+      "discontinuedOff": "仍在生产",
+      "discontinuedNoteLabel": "给买家的说明",
+      "discontinuedNotePlaceholder": "可选说明",
+      "replacementHeading": "由更新型号替代",
+      "replacementIntro": "此页面将保持可用——已拥有该商品的买家仍然需要它。新型号将以链接形式显示。",
+      "replacementLabel": "新型号的地址或条码",
+      "replacementPlaceholder": "通行证地址、id 或条码",
+      "replacementSave": "指向新型号",
+      "replacementClear": "移除链接",
+      "error": {
+        "unauth": "请先登录。",
+        "forbidden": "只有持有此通行证的制造商才能执行此操作。",
+        "not_found": "该产品护照已不存在。",
+        "mode_invalid": "请选择召回如何影响销售。",
+        "scope_invalid": "请选择召回涵盖哪些批次。",
+        "batches_required": "列出被召回的批次或序列号。",
+        "reason_required": "请用几句话说明问题。",
+        "lift_reason_required": "请用几句话说明你为何要撤销召回。",
+        "instruction_required": "告诉买家该如何处理该商品。",
+        "recall_active": "此产品护照已有正在进行的召回。请先解除再发起新的召回。",
+        "already_lifted": "此召回已被解除。",
+        "replace_self": "产品护照不能替换自身。",
+        "replace_chain": "该型号已被替换或合并——请指向当前的那个。",
+        "replace_draft": "在该地址或条码未找到已发布的产品护照。",
+        "failed": "无法保存。请重试。"
+      },
+      "done": {
+        "declared": "已宣布召回。已通知卖家和买家。",
+        "lifted": "召回已解除。卖家可以重新销售。",
+        "discontinued": "已标记为停产。",
+        "discontinue_cleared": "已标记为仍在生产。",
+        "replaced": "已链接到更新型号。",
+        "replacement_cleared": "该链接已移除。"
+      }
+    },
+    "recallNotice": {
+      "heading": "制造商已召回此商品",
+      "batches": "批次",
+      "allBatches": "所有批次",
+      "heldWithdraw": "召回期间你的价格已下架。",
+      "heldBlock": "你的价格已下架，且在制造商解除召回前无法恢复上架。",
+      "cleared": "你已完成检查，你的价格已恢复上架。",
+      "checkHint": "如果被召回的批次都不在你的货架上，请如实声明——你的价格会恢复上架，你的声明将记名存档。",
+      "noteLabel": "关于你检查的备注",
+      "notePlaceholder": "已检查货架，仅有 L-2301 批次",
+      "checkButton": "我的货架上没有被召回的批次",
+      "checkDone": "已记录。你的价格已恢复上架。",
+      "error": {
+        "unauth": "请先登录。",
+        "forbidden": "你需要价格与返现权限。",
+        "not_found": "此次召回已不存在。",
+        "recall_blocks": "制造商已阻止销售：只有解除召回才能让你的价格恢复上架。",
+        "offer_not_found": "你尚未为此商品设置价格。",
+        "failed": "无法保存。请重试。"
+      }
+    }
   },
   "scanner": {
     "open": "扫描",
@@ -5381,7 +5512,14 @@
       "PASS_CANCELLED": "已取消通行证",
       "PRODUCT_AI_CHECKED": "护照已通过 AI 检查",
       "PRODUCTS_IMPORTED": "已批量上传目录",
-      "PRODUCTS_EXPORTED": "已导出目录"
+      "PRODUCTS_EXPORTED": "已导出目录",
+      "PRODUCT_DISCONTINUED": "已将产品护照标记为停产",
+      "PRODUCT_DISCONTINUE_CLEARED": "已将产品护照标记为仍在生产",
+      "PRODUCT_REPLACED": "产品护照已指向更新型号",
+      "PRODUCT_REPLACEMENT_CLEARED": "已移除更新型号链接",
+      "PRODUCT_RECALL_DECLARED": "已宣布批次召回",
+      "PRODUCT_RECALL_LIFTED": "批次召回已解除",
+      "PRODUCT_RECALL_CHECKED": "已确认未持有任何被召回的批次"
     }
   },
   "cabinetTasks": {

@@ -368,6 +368,7 @@ export async function bookClassSlot(input: {
       offer: {
         select: {
           status: true,
+          recallHoldAt: true,
           company: { select: { status: true, suspendedAt: true, deletedAt: true } },
           product: { select: { publishedAt: true, suspendedAt: true, deletedAt: true, mergedIntoId: true, slug: true } },
         },

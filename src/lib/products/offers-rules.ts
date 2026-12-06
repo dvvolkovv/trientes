@@ -158,12 +158,29 @@ export function validateOffer(input: OfferInput): { ok: true; value: OfferValue 
 }
 
 /**
+ * Предложение, которым можно торговать, условием запроса. Та же мысль, что `offerVisible`
+ * ниже, только для `where`: правило одно, а условие — его ускорение. `recallHoldAt`
+ * добавлен в слайсе DV: живой отзыв партии держит предложение, и это единственное
+ * состояние паспорта, которое гасит торговлю.
+ */
+export const SELLABLE_OFFER = { status: "ACTIVE", recallHoldAt: null } as const;
+
+/**
  * Предложение видно снаружи, когда живы все три: само предложение, предприятие и
  * паспорт. Своей модерации у предложения нет — его публикует уже залистованное
  * предприятие, а снимают те надзоры, которые в проекте уже есть.
  */
 export function offerVisible(
-  offer: { status: "ACTIVE" | "PAUSED" },
+  offer: {
+    status: "ACTIVE" | "PAUSED";
+    /**
+     * Отзыв партии (слайс DV): торговля остановлена, пока он жив или пока продавец не
+     * подтвердил проверку партий. Поле **обязательное**, а не опциональное: забытый
+     * `select` тихо пропускал бы отозванную вещь на витрину, а должен падать на сборке
+     * (то же правило, которым `canWrite` требует раздел).
+     */
+    recallHoldAt: Date | null;
+  },
   company: { status: "PENDING" | "APPROVED" | "REJECTED"; suspendedAt: Date | null; deletedAt: Date | null },
   product: {
     /** Черновик (пусто) наружу не идёт: цена вела бы на страницу, которой снаружи нет. */
@@ -174,6 +191,7 @@ export function offerVisible(
   },
 ): boolean {
   if (offer.status !== "ACTIVE") return false;
+  if (offer.recallHoldAt) return false;
   if (company.status !== "APPROVED" || company.suspendedAt || company.deletedAt) return false;
   if (!product.publishedAt) return false;
   if (product.suspendedAt || product.deletedAt || product.mergedIntoId) return false;

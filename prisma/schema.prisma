@@ -189,6 +189,8 @@ model User {
   companyRevisionsDecided CompanyRevision[]        @relation("CompanyRevisionDecider")
   companyDocuments        CompanyDocument[]        @relation("CompanyDocumentUploader")
   productReports          ProductReport[]          @relation("ProductReporter")
+  recallsDeclared         ProductRecall[]          @relation("RecallAuthor")
+  recallChecks            ProductRecallCheck[]     @relation("RecallCheckAuthor")
   stockMovements          StockMovement[]          @relation("StockMovementAuthor")
   companyFollows          CompanyFollow[]          @relation("CompanyFollower")
   promoSends              PromoSend[]              @relation("PromoSender")
@@ -901,6 +903,14 @@ enum AdminAction {
   SUSPEND_PRODUCT
   UNSUSPEND_PRODUCT
   MERGE_PRODUCT
+  // Слайс DV: жизненный цикл паспорта и отзыв партии у бесхозного паспорта — его
+  // объявляет платформа: у вещи без хозяина производителя нет, а любой из её продавцов
+  // гасил бы торговлю остальных (ТЗ 12.3).
+  DISCONTINUE_PRODUCT
+  UNDISCONTINUE_PRODUCT
+  REPLACE_PRODUCT
+  DECLARE_PRODUCT_RECALL
+  LIFT_PRODUCT_RECALL
   REVERT_PRODUCT_EDIT
   APPROVE_COMPANY_REVISION
   REJECT_COMPANY_REVISION
@@ -1065,7 +1075,7 @@ model Company {
   /// учёта и забыл почистить ставки — чек всё равно не печатает НДС, которого продавец
   /// не платит. Умолчание `UNSPECIFIED`: объявить живое предприятие плательщиком за
   /// него нельзя, и тогда чек о налоге молчит.
-  taxRegime          TaxRegime @default(UNSPECIFIED)
+  taxRegime          TaxRegime             @default(UNSPECIFIED)
   displayName        String
   logoUrl            String?
   /// Как показывать логотип (слайс BU): `square` | `rounded` | `circle` и
@@ -1153,15 +1163,17 @@ model Company {
 
   deletionRequests CompanyDeletionRequest[]
 
-  productsCreated  Product[]         @relation("ProductCreator")
-  productsOwned    Product[]         @relation("ProductOwner")
-  productEdits     ProductEdit[]     @relation("ProductEditCompany")
-  productClaims    ProductClaim[]    @relation("ProductClaimCompany")
-  productRevisions ProductRevision[] @relation("ProductRevisionCompany")
+  productsCreated  Product[]            @relation("ProductCreator")
+  productsOwned    Product[]            @relation("ProductOwner")
+  productEdits     ProductEdit[]        @relation("ProductEditCompany")
+  productClaims    ProductClaim[]       @relation("ProductClaimCompany")
+  productRevisions ProductRevision[]    @relation("ProductRevisionCompany")
   warehouses       Warehouse[]
   stockMovements   StockMovement[]
   productOffers    ProductOffer[]
   productImports   ProductImport[]
+  recallsDeclared  ProductRecall[]      @relation("RecallCompany")
+  recallChecks     ProductRecallCheck[] @relation("RecallCheckCompany")
 
   /// Ставка кэшбэка «на всё» — слово продавца, а не наша выплата: начисление появится
   /// вместе с эквайрингом. Пусто значит «ставки нет», а не «ноль процентов».
@@ -2708,13 +2720,32 @@ model Product {
   mergedInto   Product?  @relation("ProductMerge", fields: [mergedIntoId], references: [id], onDelete: SetNull)
   merged       Product[] @relation("ProductMerge")
 
+  /// Снят с производства (ТЗ WPP 12.3, слайс DV). **Предложения продавцов это не гасит**:
+  /// торговать остатками законно, и гаси их — продавец с полным складом потерял бы товар
+  /// по слову производителя, который ему ничего не возмещает. Свободное поле: строка на
+  /// карточке и пометка в каталоге, не больше.
+  discontinuedAt   DateTime?
+  discontinuedNote String?
+
+  /// Заменён новой моделью — **не слияние**: `mergedIntoId` говорит «это была одна и та же
+  /// вещь» и уводит 308-м, а замена говорит «это другая вещь, вот следующая», и старая
+  /// страница обязана жить: по ней есть чеки, отзывы и инструкция у тех, кто вещь купил.
+  replacedByProductId String?
+  replacedBy          Product?  @relation("ProductReplacement", fields: [replacedByProductId], references: [id], onDelete: SetNull)
+  replaces            Product[] @relation("ProductReplacement")
+
+  /// Свёртка «есть живой отзыв партии». Второе поле рядом с `ProductRecall` и с другой
+  /// ролью: плашка покупателю, пометка в каталоге и hold у предложения, **заведённого
+  /// после** объявления — иначе отзыв обходится новым предложением.
+  recallActiveAt DateTime?
+
   /// Модель-родитель (ТЗ WPP 12.1, слайс DT). Вариант — такая же строка паспорта: у него
   /// свой штрихкод, свои фото, остаток, цена в предложении, отзывы и чеки, и отдельная
   /// таблица вариантов потребовала бы второй оси в полутора десятках мест. Связь рвётся,
   /// а не каскадит: вариант переживает снос модели, как паспорт переживает предприятие.
-  parentId String?
-  parent   Product?  @relation("ProductVariants", fields: [parentId], references: [id], onDelete: SetNull)
-  variants Product[] @relation("ProductVariants")
+  parentId      String?
+  parent        Product?  @relation("ProductVariants", fields: [parentId], references: [id], onDelete: SetNull)
+  variants      Product[] @relation("ProductVariants")
   /// [{ key, label?, value }] — значения осей этого варианта. Набор осей задаёт первый
   /// вариант модели; у остальных он тот же, иначе переключатель не значит ничего.
   variantValues Json?
@@ -2734,9 +2765,9 @@ model Product {
   revisions    ProductRevision[]
   reports      ProductReport[]
   offers       ProductOffer[]
-  passes       Pass[]            @relation("PassProduct")
-  passesFor    Pass[]            @relation("PassAppliesTo")
-  offerPassFor ProductOffer[]    @relation("OfferPassAppliesTo")
+  passes       Pass[]             @relation("PassProduct")
+  passesFor    Pass[]             @relation("PassAppliesTo")
+  offerPassFor ProductOffer[]     @relation("OfferPassAppliesTo")
   classSlots   ClassSlot[]
   balances     StockBalance[]
   tasks        CompanyTask[]
@@ -2751,6 +2782,7 @@ model Product {
   questions    ProductQuestion[]
   aiCheck      ProductAiCheck?
   importRows   ProductImportRow[] @relation("ImportRowProduct")
+  recalls      ProductRecall[]
 
   @@index([category, createdAt])
   @@index([ownerCompanyId])
@@ -2759,6 +2791,7 @@ model Product {
   @@index([deletedAt])
   @@index([publishedAt])
   @@index([parentId])
+  @@index([recallActiveAt])
 }
 
 /// История правок паспорта: только вставка, как CaseEvent. Откат — новая запись
@@ -2870,6 +2903,86 @@ model ProductReport {
 
   @@index([productId, createdAt])
   @@index([reporterIpHash, productId, createdAt])
+}
+
+// ───────────────────── Отзыв партии и жизненный цикл паспорта (слайс DV) ─────────────────────
+// Спека `docs/superpowers/specs/2026-12-06-wpp-lifecycle-recall-design.md`, ТЗ WPP 12.3.
+
+enum RecallMode {
+  /// «Снять с продажи»: предложения гаснут у всех, но продавец вправе вернуть своё,
+  /// подтвердив проверку партий (`ProductRecallCheck`) — его заявление под его подписью.
+  WITHDRAW
+  /// «Заблокировать продажу»: гаснет жёстко, вернуть нельзя до отмены отзыва. Кнопки
+  /// проверки у продавца нет вовсе — обманка хуже отказа (правило BI).
+  BLOCK
+}
+
+enum RecallScope {
+  /// Все выпуски позиции.
+  ALL
+  /// Перечисленные партии или серии — строкой, как их печатает производитель. Разбирать
+  /// её на числа незачем: в остатках и чеках партий у нас нет вовсе (решение BC), и
+  /// сверяет её человек по упаковке.
+  BATCHES
+}
+
+/// Отзыв партии: объявляет хозяин паспорта (производитель, прошедший заявку BB), а у
+/// бесхозного — модератор очереди `products`. Строка не удаляется: отозванное обещание
+/// люди получили, и отмена отзыва — это `liftedAt`, а не снос записи.
+model ProductRecall {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  /// Кто объявил. Пусто у объявления модератором платформы: предприятия за ним нет.
+  companyId String?
+  company   Company? @relation("RecallCompany", fields: [companyId], references: [id], onDelete: SetNull)
+  userId    String?
+  user      User?    @relation("RecallAuthor", fields: [userId], references: [id], onDelete: SetNull)
+
+  mode  RecallMode
+  scope RecallScope
+
+  /// Партии или серии, как их называет производитель. Пусто при `scope = ALL`.
+  batches     String? @db.Text
+  reason      String  @db.Text
+  /// Что делать покупателю: вернуть в магазин, прекратить использование, обменять.
+  instruction String  @db.Text
+
+  /// Сколько покупателей оповестили при объявлении — число, а не список: оповещение
+  /// одноразовое, а список покупателей это уже CRM (CN).
+  noticedBuyers Int @default(0)
+
+  liftedAt   DateTime?
+  liftedById String?
+  liftReason String?   @db.Text
+
+  createdAt DateTime @default(now())
+
+  checks ProductRecallCheck[]
+
+  @@index([productId, createdAt])
+  @@index([liftedAt])
+}
+
+/// «Проверил, отозванных партий у меня нет» — заявление продавца, снимающее hold с его
+/// предложения при виде `WITHDRAW`. Одно на отзыв и продавца: второе ничего не добавляет.
+model ProductRecallCheck {
+  id       String        @id @default(cuid())
+  recallId String
+  recall   ProductRecall @relation(fields: [recallId], references: [id], onDelete: Cascade)
+
+  companyId String
+  company   Company @relation("RecallCheckCompany", fields: [companyId], references: [id], onDelete: Cascade)
+  userId    String?
+  user      User?   @relation("RecallCheckAuthor", fields: [userId], references: [id], onDelete: SetNull)
+
+  note String? @db.Text
+
+  createdAt DateTime @default(now())
+
+  @@unique([recallId, companyId])
+  @@index([companyId, createdAt])
 }
 
 // ───────────────────────── Склады, остатки и предложения (слайс BC) ─────────────────────────
@@ -3059,7 +3172,7 @@ model ProductOffer {
   /// продавцов два разных артикула, и колонка в паспорте мира означала бы, что второй
   /// переписывает номенклатуру первого. Он же ключ повторной загрузки того же файла:
   /// без него второй импорт завёл бы дубли.
-  sku      String?
+  sku String?
 
   price    Decimal @db.Decimal(18, 2)
   /// Фиатная часть того же списка валют, что показывает сайт. В валюту сайта цена не
@@ -3075,12 +3188,19 @@ model ProductOffer {
   /// заплатил бы больше, чем обещала витрина. Пусто — ставки нет, и чек о налоге молчит:
   /// «не указано» и «ноль» это разные вещи. Число заявляет продавец; реестр ставок по
   /// странам в `src/lib/tax/vat.ts` — подсказка со штампом даты, а не закон.
-  taxPercent      Decimal? @db.Decimal(4, 1)
+  taxPercent Decimal? @db.Decimal(4, 1)
 
   saleRules String? @db.Text
   onlineUrl String?
 
   status OfferStatus @default(ACTIVE)
+
+  /// Отзыв партии держит это предложение (слайс DV). Свёртка на самом предложении, а не
+  /// четвёртый аргумент `offerVisible`: функция осталась чистой, а условия запроса её
+  /// ускоряют (тот же приём, что хранимый `StockBalance` при живых движениях).
+  /// Снимают: подтверждение проверки продавцом (только при виде `WITHDRAW`) и отмена
+  /// отзыва (всем сразу). Автор значения один — действия отзыва.
+  recallHoldAt DateTime?
 
   /// Условия абонемента (слайс DJ) — у предложения, а не у паспорта: обязательство
   /// «десять посещений за шестьдесят дней» исполняет продавец, а паспорт правит любое
@@ -3108,6 +3228,7 @@ model ProductOffer {
   @@unique([companyId, sku])
   @@index([productId, status])
   @@index([companyId, status])
+  @@index([recallHoldAt])
 }
 
 /// Пакет загрузки номенклатуры (ТЗ WPP 12.2), слайс DU. Строка не удаляется: по ней
@@ -3151,11 +3272,11 @@ model ProductImportRow {
   /// когда разбор отказал.
   raw    Json
 
-  match ImportRowMatch
+  match      ImportRowMatch
   /// Найденный паспорт — по номеру, штрихкоду или своему артикулу. Связь рвётся, а не
   /// каскадит: пакет переживает снос паспорта, как история правок.
-  productId String?
-  product   Product? @relation("ImportRowProduct", fields: [productId], references: [id], onDelete: SetNull)
+  productId  String?
+  product    Product?       @relation("ImportRowProduct", fields: [productId], references: [id], onDelete: SetNull)
   /// Похожие по имени: [{ id, slug, name, score }] — спорную строку решает человек.
   candidates Json?
   /// Код отказа разбора: `gtin_invalid`, `category_invalid`, `sku_duplicate`…
@@ -3666,9 +3787,9 @@ model Sale {
   /// Налог, выделенный из суммы чека (слайс DR), и снимок того, кем продавец был в день
   /// продажи: ставка и режим завтра изменятся, а чек неизменяем. Номер плательщика
   /// печатается в документе с НДС — документ обязан называть плательщика.
-  taxTotal      Decimal   @default(0) @db.Decimal(18, 2)
-  taxRegime     TaxRegime @default(UNSPECIFIED)
-  taxNumber     String?
+  taxTotal  Decimal   @default(0) @db.Decimal(18, 2)
+  taxRegime TaxRegime @default(UNSPECIFIED)
+  taxNumber String?
 
   payment SalePayment
 
@@ -3742,8 +3863,8 @@ model SaleLine {
   /// Снимок ставки и выделенного налога строки (слайс DR). Округление по строке, а не по
   /// чеку: строка — то, что человек проверяет глазами, и сумма строк обязана сойтись с
   /// итогом до копейки.
-  taxPercent      Decimal? @db.Decimal(4, 1)
-  taxAmount       Decimal  @default(0) @db.Decimal(18, 2)
+  taxPercent Decimal? @db.Decimal(4, 1)
+  taxAmount  Decimal  @default(0) @db.Decimal(18, 2)
 
   @@index([saleId])
   @@index([productId])

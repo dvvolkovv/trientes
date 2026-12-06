@@ -3998,6 +3998,24 @@
     "miniExpired": {
       "subject": "“{title}” ilanınızın süresi doldu",
       "body": "Seçtiğiniz süre doldu, bu nedenle ilan artık haritada gösterilmiyor. Tek dokunuşla yenileyebilirsiniz."
+    },
+    "recall": {
+      "recall_seller_withdraw": {
+        "subject": "Geri çağırma: {name} satışını durdur",
+        "body": "Üretici {name}'i geri çağırdı. Partiler: {batches}. Gerekçe: {reason}. Alıcılar için talimat: {instruction}\n\nFiyatınız raftan indirildi. Geri çağrılan partilerden hiçbiri rafınızda yoksa, panelinizde ürünü açın ve kontrolü onaylayın — fiyatınız geri gelir."
+      },
+      "recall_seller_block": {
+        "subject": "Geri çağırma: {name} satışları engellendi",
+        "body": "Üretici {name} satışlarını engelledi. Partiler: {batches}. Gerekçe: {reason}. Alıcılar için talimat: {instruction}\n\nÜretici geri çağırmayı kaldırana kadar fiyatınız rafta olmayacak."
+      },
+      "buyer": {
+        "subject": "Geri çağırma bildirimi: {name}",
+        "body": "Üretici {name}'i geri çağırdı. Partiler: {batches}. Gerekçe: {reason}.\n\nYapılacaklar: {instruction}\n\nParti numaraları ambalajın üzerinde yazılıdır — lütfen karşılaştırın. Bunu Trientes üzerinde bu ürünü satın aldığınız veya rezerve ettiğiniz için alıyorsunuz."
+      },
+      "lifted": {
+        "subject": "Geri çağırma kaldırıldı: {name}",
+        "body": "Üretici {name} üzerindeki geri çağırmayı kaldırdı. Yeniden satabilirsiniz."
+      }
     }
   },
   "captcha": {
@@ -4545,6 +4563,27 @@
       "count": "Varyantlar: {count}",
       "choose": "Bir varyant seç",
       "model": "Model"
+    },
+    "lifecycle": {
+      "recallTitle": "Geri çağırma: üretici bu ürünü satıştan çekti",
+      "recallBlockTitle": "Geri çağırma: üretici bu ürünün satışlarını engelledi",
+      "batches": "Partiler",
+      "allBatches": "Tüm partiler",
+      "reason": "Neden",
+      "instruction": "Ne yapmalı",
+      "recallSalesStopped": "Satışlar durduruldu. Yalnızca geri çağrılan partilerin hiçbirinin rafında olmadığını teyit eden satıcı bunu satabilir. Parti numaraları ambalajın üzerinde yazılıdır — kendiniz karşılaştırın.",
+      "replacedBy": "Bu modelin yerini daha yeni bir model aldı:",
+      "discontinued": "Artık üretilmiyor. Satıcılar ellerindeki kalan stoğu hâlâ satabilir.",
+      "mark": {
+        "RECALLED": "Geri çağrıldı",
+        "DISCONTINUED": "Üretimi durduruldu",
+        "REPLACED": "Daha yeni model mevcut"
+      },
+      "recallSalesBlocked": "Üretici geri çağırmayı kaldırana kadar satışlar her yerde engellendi. Parti numaraları ambalajın üzerinde yazılıdır — kendiniz karşılaştırın."
+    },
+    "lifecycleModerator": {
+      "title": "Yaşam döngüsü — moderatörler için",
+      "hint": "Bu pasaportun bir üreticisi yok, bu yüzden yalnızca platform bunun üretimini durdurabilir veya geri çağırma ilan edebilir."
     }
   },
   "cabinetProducts": {
@@ -4941,7 +4980,99 @@
         "daily_limit": "Yeni pasaportlar için günlük sınır doldu — yarın devam edin."
       }
     },
-    "importLink": "Toplu yükleme"
+    "importLink": "Toplu yükleme",
+    "lifecycle": {
+      "heading": "Yaşam döngüsü ve geri çağırma",
+      "intro": "Bu pasaportun sahibi olan üretici olarak bunu yalnızca siz söyleyebilirsiniz. Üretimi durdurmak kimsenin elindeki kalan stoğu satmasını engellemez; bir geri çağırma ise satışları her yerde durdurur.",
+      "introModerator": "Bu pasaportun bir üreticisi yok; bu nedenle platform bunun yerine bunu belirtir. Üretimi sonlandırmak, elde kalan stokların satışını durdurmaz; bir geri çağırma ise satışları her yerde durdurur.",
+      "activeWithdraw": "Geri çağırma etkin: satıştan çekildi",
+      "activeBlock": "Geri çağırma etkin: satışlar engellendi",
+      "allBatches": "Tüm partiler",
+      "liftReasonLabel": "Geri çağırmayı neden kaldırıyorsunuz",
+      "liftReasonPlaceholder": "Neden giderildi, partiler imha edildi, yanlış alarm…",
+      "liftButton": "Geri çağırmayı kaldır",
+      "declareHeading": "Parti geri çağırma",
+      "declareIntro": "Satıcılar derhal satışı durdurur ve bu ürünü alanlar talimatınızı alır.",
+      "modeLabel": "Satışlara etkisi",
+      "mode": {
+        "WITHDRAW": "Satıştan çek",
+        "BLOCK": "Satışları engelle"
+      },
+      "modeHint": {
+        "WITHDRAW": "Bir satıcı, geri çağrılan partilerden hiçbirine sahip olmadığını onayladığında yeniden satışa başlayabilir.",
+        "BLOCK": "Geri çağırmayı kaldırana kadar hiç kimse yeniden başlayamaz."
+      },
+      "scopeLabel": "Hangi partiler",
+      "scope": {
+        "ALL": "Tüm partiler",
+        "BATCHES": "Listelenen partiler"
+      },
+      "batchesLabel": "Parti veya seri numaraları",
+      "batchesPlaceholder": "L-2411, L-2412",
+      "reasonLabel": "Sorun nedir",
+      "instructionLabel": "Alıcıların ne yapması gerekir",
+      "instructionPlaceholder": "Kullanmayı bırakın ve mağazaya iade edin",
+      "declareWarning": "Hangi satıcının rafında hangi partinin bulunduğunu bilmiyoruz; bu nedenle ürün genelinde satış durur. Parti numaraları, alıcılarınıza giden bildirimde yer alır.",
+      "declareButton": "Geri çağırmayı ilan et",
+      "discontinuedHeading": "Artık üretilmiyor",
+      "discontinuedIntro": "Üretimin sona erdiğini belirtir. Satıcılar kalan stoklarını satmaya devam eder — bu yasaldır ve mallarını ellerinden almayız.",
+      "discontinuedOn": "Üretimi durduruldu olarak işaretle",
+      "discontinuedOff": "Hâlâ üretimde",
+      "discontinuedNoteLabel": "Alıcılar için not",
+      "discontinuedNotePlaceholder": "İsteğe bağlı not",
+      "replacementHeading": "Daha yeni bir modelle değiştirildi",
+      "replacementIntro": "Bu sayfa yayında kalır — ürüne zaten sahip olan alıcıların buna ihtiyacı vardır. Daha yeni model bir bağlantı olarak gösterilir.",
+      "replacementLabel": "Daha yeni modelin adresi veya barkodu",
+      "replacementPlaceholder": "pasaport adresi, id veya barkod",
+      "replacementSave": "Daha yeni modele yönlendir",
+      "replacementClear": "Bağlantıyı kaldır",
+      "error": {
+        "unauth": "Önce oturum açın.",
+        "forbidden": "Bunu yalnızca bu pasaportun sahibi olan üretici yapabilir.",
+        "not_found": "Bu pasaport artık mevcut değil.",
+        "mode_invalid": "Geri çağırmanın satışları nasıl etkilediğini seçin.",
+        "scope_invalid": "Geri çağırmanın hangi partileri kapsadığını seçin.",
+        "batches_required": "Geri çağrılan parti veya seri numaralarını listeleyin.",
+        "reason_required": "Kısaca neyin yanlış olduğunu belirtin.",
+        "lift_reason_required": "Geri çağırmayı neden kaldırdığınızı birkaç kelimeyle açıklayın.",
+        "instruction_required": "Alıcılara ürünle ne yapmaları gerektiğini söyleyin.",
+        "recall_active": "Bu pasaport için zaten bir geri çağırma aktif. Yenisini ilan etmeden önce bunu kaldırın.",
+        "already_lifted": "Bu geri çağırma zaten kaldırıldı.",
+        "replace_self": "Bir pasaport kendisinin yerine geçemez.",
+        "replace_chain": "O model zaten değiştirildi veya birleştirildi — güncel olana işaret edin.",
+        "replace_draft": "Bu adreste veya barkodda yayımlanmış pasaport bulunamadı.",
+        "failed": "Kaydedilemedi. Yeniden deneyin."
+      },
+      "done": {
+        "declared": "Geri çağırma ilan edildi. Satıcılar ve alıcılar bilgilendirildi.",
+        "lifted": "Geri çağırma kaldırıldı. Satıcılar yeniden satış yapabilir.",
+        "discontinued": "Artık üretilmiyor olarak işaretlendi.",
+        "discontinue_cleared": "Hâlâ üretimde olarak işaretlendi.",
+        "replaced": "Daha yeni model artık bağlantılı.",
+        "replacement_cleared": "Bağlantı kaldırıldı."
+      }
+    },
+    "recallNotice": {
+      "heading": "Üretici bu ürünü geri çağırdı",
+      "batches": "Partiler",
+      "allBatches": "Tüm partiler",
+      "heldWithdraw": "Geri çağırma aktifken fiyatınız raftan kaldırılmıştır.",
+      "heldBlock": "Fiyatınız raftan kaldırıldı ve üretici geri çağırmayı kaldırana kadar geri getirilemez.",
+      "cleared": "Kontrolü onayladınız, bu yüzden fiyatınız yeniden rafta.",
+      "checkHint": "Geri çağrılan partilerin hiçbiri rafınızda değilse bunu belirtin — fiyatınız geri gelir ve beyanınız adınızla kaydedilir.",
+      "noteLabel": "Kontrolünüzle ilgili not",
+      "notePlaceholder": "Rafı kontrol ettim, yalnızca L-2301 partileri",
+      "checkButton": "Geri çağrılan partilerin hiçbiri rafımda değil",
+      "checkDone": "Kaydedildi. Fiyatınız yeniden rafta.",
+      "error": {
+        "unauth": "Önce oturum açın.",
+        "forbidden": "Bunun için fiyat ve cashback iznine ihtiyacınız var.",
+        "not_found": "Bu geri çağırma artık mevcut değil.",
+        "recall_blocks": "Üretici satışları engelledi: Fiyatınız yalnızca geri çağırma kaldırılırsa geri gelir.",
+        "offer_not_found": "Bu ürün için bir fiyatınız yok.",
+        "failed": "Kaydedilemedi. Yeniden deneyin."
+      }
+    }
   },
   "scanner": {
     "open": "Tara",
@@ -5381,7 +5512,14 @@
       "PASS_CANCELLED": "Geçiş iptal edildi",
       "PRODUCT_AI_CHECKED": "Pasaport yapay zekâ tarafından kontrol edildi",
       "PRODUCTS_IMPORTED": "Katalog toplu olarak yüklendi",
-      "PRODUCTS_EXPORTED": "Katalog dışa aktarıldı"
+      "PRODUCTS_EXPORTED": "Katalog dışa aktarıldı",
+      "PRODUCT_DISCONTINUED": "Pasaport artık üretilmiyor olarak işaretlendi",
+      "PRODUCT_DISCONTINUE_CLEARED": "Pasaport hâlâ üretimde olarak işaretlendi",
+      "PRODUCT_REPLACED": "Pasaport daha yeni bir modele yönlendirildi",
+      "PRODUCT_REPLACEMENT_CLEARED": "Daha yeni model bağlantısı kaldırıldı",
+      "PRODUCT_RECALL_DECLARED": "Parti geri çağırması ilan edildi",
+      "PRODUCT_RECALL_LIFTED": "Parti geri çağırması kaldırıldı",
+      "PRODUCT_RECALL_CHECKED": "Geri çağrılan partilerden hiçbirinin elde tutulmadığı doğrulandı"
     }
   },
   "cabinetTasks": {
