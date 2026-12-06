@@ -183,10 +183,44 @@ export function bookingAllowed(
   return { ok: true };
 }
 
+/** Срок своевременной отмены, часов до начала: верх — неделя, ниже уже не срок. */
+export const CANCEL_CUTOFF_MAX_HOURS = 168;
+export const MAX_CANCEL_POLICY = 1000;
+
 /**
- * Можно ли человеку снять свою запись. Порога «не позже чем за N часов» нет намеренно:
- * порог существует ради денег — удержать плату за срыв, — а платежа по позиции у нас нет
- * ни одного, и запрет отменить за час сделал бы место мёртвым вместо освободившегося.
+ * Мгновение, до которого отмена считается своевременной (слайс EA). `null` — срока нет,
+ * и тогда любая отмена своевременна: молчание продавца правилом не является (прецедент
+ * «пустое поле снимает ставку, а не пишет ноль» в BD).
+ */
+export function cancelCutoffAt(
+  slot: { startsAt: Date },
+  cutoffHours: number | null | undefined,
+): Date | null {
+  if (cutoffHours === null || cutoffHours === undefined) return null;
+  if (!Number.isFinite(cutoffHours) || cutoffHours <= 0) return null;
+  return new Date(slot.startsAt.getTime() - cutoffHours * 3_600_000);
+}
+
+/**
+ * Поздняя ли отмена. Значение ложится **снимком** на саму запись: срок продавец меняет, а
+ * то, что отмена была поздней, — неизменяемый факт (приём снимка ставки кэшбэка в CK).
+ */
+export function isLateCancel(
+  slot: { startsAt: Date },
+  cutoffHours: number | null | undefined,
+  now: Date,
+): boolean {
+  const at = cancelCutoffAt(slot, cutoffHours);
+  if (!at) return false;
+  return now.getTime() > at.getTime();
+}
+
+/**
+ * Можно ли человеку снять свою запись. Порога-**запрета** «не позже чем за N часов» нет
+ * намеренно: порог существует ради денег — удержать плату за срыв, — а платежа по позиции
+ * у нас нет ни одного, и запрет отменить за час сделал бы место мёртвым вместо
+ * освободившегося. Срок отмены (слайс EA) поэтому **предупреждает и помечает**, а не
+ * запирает дверь: решение DI тут сохранено в главном.
  */
 export function cancelBookingAllowed(
   booking: { status: BookingStatus },

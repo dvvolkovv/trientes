@@ -4035,6 +4035,18 @@
         "body": "{company} · “{name}”\n{when}\n{place}",
         "link": "Yayın bağlantısı: {url}",
         "linkSoon": "Yayın bağlantısı, başlangıçtan {min} dk önce panelinizde görünür."
+      },
+      "cancelledBatch": {
+        "subject": "Sınıflar iptal edildi: {name}",
+        "body": "{company}, {from} ile {to} arasında “{name}” sınıflarını iptal etti. Rezervasyonlarınız iptal edildi: {count}.\n\nSebep: {reason}"
+      },
+      "waitlistOffer": {
+        "subject": "Bir yer boşaldı: {name}",
+        "body": "“{name}”de ({company}), {when} için bir yer boşaldı.\n\n{until} tarihine kadar sizin için ayrıldı. Panelinizden alın, yoksa kuyruktaki sıradaki kişiye gider."
+      },
+      "waitlistCancelled": {
+        "subject": "Sınıf iptal edildi: {name}",
+        "body": "“{name}” ({company}) için {when} tarihinde kuyruğundaydınız. {company} bu sınıfı iptal etti, bu nedenle kuyruk kapatıldı.\n\nSebep: {reason}"
       }
     },
     "passes": {
@@ -5298,7 +5310,8 @@
       "platform_invalid": "Listeden bir platform seçin.",
       "platform_name_required": "Kullandığınız platformun adını belirtin.",
       "live_url_invalid": "Yayın bağlantısı https:// ile başlamalıdır.",
-      "opens_invalid": "Başlangıçtan önceki dakika: 0 ile 1440 arasında tam sayı."
+      "opens_invalid": "Başlangıçtan önceki dakika: 0 ile 1440 arasında tam sayı.",
+      "cancel_cutoff_invalid": "Ücretsiz iptal: 1 ile 168 arasında tam saatler"
     },
     "unitsForKind": "Bu türe uygun",
     "unitsAll": "Tüm birimler",
@@ -5320,6 +5333,12 @@
       "url": "Kalıcı oda bağlantısı",
       "note": "Bağlantı yalnızca rezervasyon yapan kişilere gösterilir ve kendi sürenizi belirlemediğiniz sürece başlangıçtan yalnızca {min} min önce gösterilir. Belirli bir ders için bağlantı program formunda ayarlanabilir ve bunun üzerinde önceliğe sahiptir.",
       "noOwnPlatform": "Trientes'in henüz kendi görüntülü görüşmesi yok, bu nedenle yayın harici bir platformda yapılır."
+    },
+    "cancel": {
+      "heading": "Rezervasyonların iptali",
+      "cutoff": "Ücretsiz iptal, başlangıçtan önceki saatler",
+      "policy": "İptal kurallarınız kendi sözlerinizle",
+      "note": "Ders başlamadan önce rezervasyon her zaman iptal edilebilir — ölü bir yer, boş olandan daha kötüdür. Daha geç bir iptal sizin için işaretlenir ve kurallarınız platform dışında geçerlidir: platform para tutmaz ve ücret almaz"
     }
   },
   "warehouses": {
@@ -5678,7 +5697,10 @@
       "PRODUCT_REPLACEMENT_CLEARED": "Daha yeni model bağlantısı kaldırıldı",
       "PRODUCT_RECALL_DECLARED": "Parti geri çağırması ilan edildi",
       "PRODUCT_RECALL_LIFTED": "Parti geri çağırması kaldırıldı",
-      "PRODUCT_RECALL_CHECKED": "Geri çağrılan partilerden hiçbirinin elde tutulmadığı doğrulandı"
+      "PRODUCT_RECALL_CHECKED": "Geri çağrılan partilerden hiçbirinin elde tutulmadığı doğrulandı",
+      "PRODUCT_VARIANT_ADDED": "Varyant eklendi",
+      "PRODUCT_VARIANT_UPDATED": "Varyant güncellendi",
+      "CLASS_SLOTS_CANCELLED": "Bir dönem için dersler iptal edildi"
     }
   },
   "cabinetTasks": {
@@ -7887,7 +7909,51 @@
       "publicHint": "Çevrimiçi ders: akış bağlantısı başlangıçtan {min} dk önce hesabınızda görünür.",
       "publicNoLink": "Çevrimiçi ders: satıcı henüz bir akış bağlantısı vermedi.",
       "ticketHint": "Akış bağlantısı, hesabınızda “Derslerim” altında, başlangıçtan {min} dk önce — bu bilette değil."
-    }
+    },
+    "cancelBy": "Ücretsiz iptal {at} tarihine kadar (başlangıçtan {hours} sa önce)",
+    "cancel": {
+      "freeUntil": "Ücretsiz iptal {at} tarihine kadar",
+      "lateNow": "Şimdi iptal etmek geç: satıcı kendi kurallarını uygulayabilir. Ödeme platform dışında, satıcı tarafından gerçekleştirilir.",
+      "wasLate": "Ücretsiz iptal süresi geçtikten sonra iptal edildi"
+    },
+    "waitlist": {
+      "heading": "Yer bekleniyor",
+      "join": "Bekleme listesine katıl",
+      "joining": "Katılıyor…",
+      "hint": "Biri iptal ederse, yer 60 dakika boyunca sizin için tutulur ve size yazarız.",
+      "queue": "Yer bekleyen sayısı: {count}",
+      "position": "Kuyruktaki sıranız: {position}",
+      "offered": "Sizin için {until} saatine kadar bir yer tutuldu — alın, yoksa sıradaki kişiye geçer",
+      "accept": "Yeri al",
+      "accepting": "Alınıyor…",
+      "leave": "Kuyruktan ayrıl",
+      "blocked": {
+        "no_capacity": "Burada yerler sınırlı değil — sadece rezervasyon yap",
+        "slot_cancelled": "Bu ders iptal edildi",
+        "slot_started": "Bu ders zaten başladı",
+        "seats_available": "Boş yerler var — sadece rezervasyon yap",
+        "already_booked": "Bu ders için rezervasyonunuz var",
+        "already_waiting": "Zaten kuyruktasınız",
+        "too_many": "Zaten 10 ders için bekliyorsunuz — başka birine katılmak için bir kuyruktan ayrılın",
+        "slot_crowded": "Bu dersin kuyruğu dolu"
+      },
+      "error": {
+        "unauth": "Önce giriş yapın",
+        "forbidden": "Burada bekleme listesi kullanılamıyor",
+        "not_found": "Bu ders artık satışta değil",
+        "no_capacity": "Burada yerler sınırlı değil — sadece rezervasyon yap",
+        "slot_cancelled": "Bu ders iptal edildi",
+        "slot_started": "Bu ders zaten başladı",
+        "seats_available": "Az önce bir yer boşaldı — rezerve edin",
+        "already_booked": "Bu ders için zaten rezervasyonunuz var",
+        "already_waiting": "Zaten kuyruktasınız",
+        "too_many": "Zaten 10 ders için bekliyorsunuz",
+        "slot_crowded": "Bu ders için kuyruk dolu",
+        "not_waiting": "Artık bu kuyrukta değilsiniz",
+        "offer_expired": "Ayırtma süresi doldu — yer sıradaki kişiye geçti"
+      }
+    },
+    "cancelNoFree": "Ücretsiz iptal hakkı kalmadı: ders {hours} saatlik son tarihten daha erken başlıyor"
   },
   "cabinetClasses": {
     "title": "Ders programı",
@@ -7984,7 +8050,40 @@
     },
     "seatsUnlimited": "Rezerve: {booked} · yerler sınırlı değil",
     "liveUrlShown": "Yayın bağlantısı: {url}",
-    "liveUrlMissing": "Yayın bağlantısı yok — ne bu derste ne de teklifinizde."
+    "liveUrlMissing": "Yayın bağlantısı yok — ne bu derste ne de teklifinizde.",
+    "waiting": "beklemede: {count}",
+    "waitlistHeading": "Bekleme listesi · {count}",
+    "waitlistOffered": "Onlar için yer tutuldu",
+    "waitlistPosition": "Kuyrukta: {position}",
+    "lateCancel": "Ücretsiz iptal süresinden sonra iptal edildi",
+    "range": {
+      "heading": "Bir dönem için dersleri iptal et",
+      "hint": "Tatiller, ara, kapalı stüdyo: tek dönem, tek neden, kişi başına tek mesaj",
+      "product": "Ders",
+      "from": "Başlangıç",
+      "to": "Bitiş",
+      "timezoneNote": "Günler, her dersin yerel saatine göre sayılır",
+      "check": "Nelerin bu aralığa girdiğini kontrol et",
+      "checking": "Kontrol ediliyor…",
+      "preview": "İptal edilecek dersler: {slots} · rezervasyonlar: {bookings} · bekleyenler: {waiting} · gün: {days}",
+      "reason": "Etkilenen herkes için neden",
+      "reasonNote": "Neden, rezervasyonu olan herkese ve şirket günlüğüne gider",
+      "submit": "Bu dersleri iptal et",
+      "sending": "İptal ediliyor…",
+      "done": "İptal edildi: {cancelled} · bilgilendirilen kişiler: {notified}",
+      "error": {
+        "unauth": "Önce giriş yapın",
+        "forbidden": "Takvimi yönetme yetkiniz yok",
+        "not_found": "Bulunamadı",
+        "offer_not_found": "Bu şirket o dersi satmıyor",
+        "day_invalid": "Her iki tarihi de seçin",
+        "range_backwards": "Dönemin bitişi başlangıcından önce",
+        "range_too_long": "Dönem 90 günden uzun",
+        "reason_required": "Derslerin neden iptal edildiğini kısaca belirtin",
+        "range_empty": "Bu döneme denk gelen yaklaşan ders yok",
+        "too_many": "Bu döneme 100'den fazla ders denk geliyor — dönemi bölün"
+      }
+    }
   },
   "passes": {
     "state": {

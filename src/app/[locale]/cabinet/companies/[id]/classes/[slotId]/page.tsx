@@ -5,6 +5,7 @@ import { getViewerCompanyById, canEditSection } from "@/lib/business";
 import { pointScopeAllows } from "@/lib/company-team/permissions";
 import { readSlotForCabinet } from "@/lib/classes/read";
 import { canMarkAttendance, formatSlotTime, seatsLeft, slotCancellable, slotManagedBy } from "@/lib/classes/rules";
+import { queuePosition } from "@/lib/classes/waitlist";
 import { liveUrlOf } from "@/lib/classes/live";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { CancelSlot } from "@/components/classes/cancel-slot";
@@ -109,6 +110,9 @@ export default async function ClassSlotPage({
                           : t("state.booked")}
                   </span>
                 </div>
+                {b.status === "CANCELLED" && b.lateCancel ? (
+                  <p className="mt-1 text-[12.5px] text-muted">{t("lateCancel")}</p>
+                ) : null}
                 {canMarkAttendance(b, slot, now) ? (
                   <div className="mt-2">
                     <MarkAttendance bookingId={b.id} current={b.status} />
@@ -119,6 +123,30 @@ export default async function ClassSlotPage({
           </ul>
         )}
       </section>
+
+      {/* Очередь на место (слайс EA): продавцу видно, сколько людей ждёт и кто именно —
+          `@именами входа`, как записавшиеся (наружу человек виден именем входа, BT). */}
+      {slot.waitlist.length > 0 ? (
+        <section className="mb-8">
+          <h2 className="mb-3 text-xs uppercase tracking-[0.2em] text-muted">
+            {t("waitlistHeading", { count: slot.waitlist.length })}
+          </h2>
+          <ul className="flex flex-col gap-2">
+            {slot.waitlist.map((w) => (
+              <li key={w.id} className="rounded-[18px] border border-hairline bg-card p-3">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <span className="num text-sm font-semibold">@{w.user.username ?? w.user.name ?? "—"}</span>
+                  <span className="text-[13px]">
+                    {w.status === "OFFERED"
+                      ? t("waitlistOffered")
+                      : t("waitlistPosition", { position: queuePosition(slot.waitlist, w.id) ?? 1 })}
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       {slot.status === "SCHEDULED" ? (
         <section className="rounded-[22px] border border-hairline bg-card p-4">

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { COMPANY_ACTIONS } from "@/lib/company-team/journal";
 import en from "../messages/en.json";
 import { TEAM_SECTIONS, ROLE_TEMPLATES } from "@/lib/company-team/permissions";
-import type { CompanyAction } from "@/lib/company-team/journal";
 import { COMPANY_TILES, COMPANY_GROUPS } from "@/lib/cabinet/company-nav";
 import { MERCHANT_CATEGORIES } from "@/lib/merchant-categories";
 import { WEEK_DAYS } from "@/lib/opening-hours";
@@ -15,59 +15,6 @@ import { PUBLIC_FIELD_KEYS } from "@/lib/company-public-fields";
  * «новому коду положены слова» для разделов прав, шаблонов ролей и журнала.
  */
 
-// Список читается из типа `CompanyAction` руками: тип в рантайме не существует, а
-// сверять коды с базой нельзя — журнал неизменяем и старый код обязан остаться читаемым.
-const ACTIONS: CompanyAction[] = [
-  "PROFILE_SAVED", "PROFILE_CHANGES_SUBMITTED", "POINT_SUBMITTED", "POINT_UPDATED", "POINT_CLAIMED",
-  "PRODUCT_CREATED", "PRODUCT_PUBLISHED", "PRODUCT_UPDATED", "PRODUCT_EDIT_REVERTED", "PRODUCT_CLAIM_SUBMITTED",
-  "PRODUCT_REVISION_DECIDED", "PRODUCT_REVISION_WITHDRAWN",
-  "PRODUCT_VOICED", "PRODUCT_AUDIO_SET", "PRODUCT_AUDIO_REMOVED",
-  "OFFER_SAVED", "OFFER_STATUS_SET", "OFFER_DELETED",
-  "CASHBACK_BASE_SET", "CASHBACK_CATEGORY_SET", "TAX_REGIME_SET",
-  "WAREHOUSE_CREATED", "WAREHOUSE_RENAMED", "WAREHOUSE_ARCHIVED", "WAREHOUSE_RESTORED",
-  "MOVEMENT_RECORDED", "MOVEMENT_RECEIVED", "MOVEMENT_CANCELLED",
-  "MEMBER_ADDED", "MEMBER_ROLE_SET", "MEMBER_POINTS_SET", "MEMBER_REMOVED",
-  "MEMBER_INVITED", "MEMBER_INVITE_REVOKED", "MEMBER_INVITE_ACCEPTED", "MEMBER_INVITE_DECLINED",
-  "MEMBER_LEFT", "MEMBER_ACTS_FOR_COMPANY_ON", "MEMBER_ACTS_FOR_COMPANY_OFF",
-  "TEAM_ROLE_SAVED", "TEAM_ROLE_DELETED",
-  "INVITE_CREATED", "INVITE_REVOKED", "INVITE_ACCEPTED",
-  "TASK_CREATED", "TASK_UPDATED", "TASK_STATUS_SET", "TASK_CANCELLED", "TASK_COMMENTED",
-  "PROMO_CREATED", "PROMO_UPDATED", "PROMO_ARCHIVED", "PROMO_SENT", "PROMO_RESTORED",
-  "AD_CREATED", "AD_UPDATED", "AD_PUBLISHED", "AD_ARCHIVED", "AD_VOICED",
-  "AD_SUBMITTED", "AD_WITHDRAWN", "AD_CHANGES_SUBMITTED", "AD_APPROVED", "AD_REJECTED",
-  "AD_DELETED",
-  "SUPPLIER_SAVED", "SUPPLIER_ARCHIVED", "SUPPLIER_RESTORED",
-  "ORDER_CREATED", "ORDER_SENT", "ORDER_CONFIRMED", "ORDER_DECLINED", "ORDER_SHIPPED",
-  "ORDER_RECEIVED", "ORDER_CLOSED", "ORDER_CANCELLED", "ORDER_DOC_ADDED",
-  "REORDER_RULE_SAVED", "REORDER_RULE_DELETED",
-  "CHAT_MESSAGE_DELETED",
-  "CUSTOMER_REPLIED", "CUSTOMER_BLOCKED", "CUSTOMER_UNBLOCKED", "CUSTOMER_MESSAGE_DELETED",
-  "DOCUMENT_ADDED", "DOCUMENT_UPDATED", "DOCUMENT_PUBLISHED", "DOCUMENT_UNPUBLISHED", "DOCUMENT_DELETED",
-  "PUBLIC_FIELDS_SET",
-  "SALE_RECORDED", "SALE_CANCELLED",
-  "REPORT_EXPORTED", "API_KEY_CREATED", "API_KEY_REVOKED",
-  "CRYPTO_ADDRESS_ADDED", "CRYPTO_ADDRESS_ARCHIVED", "CRYPTO_OP_RECORDED", "CRYPTO_OP_DELETED",
-  "CRYPTO_EXPORTED",
-  // Слайс DF: запрос доступа к закрытому досье специалиста.
-  "DOSSIER_REQUESTED",
-  "RULE_SAVED", "RULE_TOGGLED", "RULE_DELETED",
-  "WEBHOOK_CREATED", "WEBHOOK_TOGGLED", "WEBHOOK_DELETED",
-  // Слайс DI: расписание занятий.
-  "CLASS_SLOTS_CREATED", "CLASS_SLOT_CANCELLED", "CLASS_ATTENDANCE_MARKED",
-  // Слайс DJ: абонементы.
-  "PASS_ISSUED", "PASS_CODE_REISSUED", "PASS_ACTIVATED", "PASS_VISIT_MARKED",
-  "PASS_VISIT_REVERTED", "PASS_CANCELLED",
-  // Слайс DM: отзывы и вопросы покупателей.
-  "REVIEW_REPLIED", "REVIEW_REPORTED", "QUESTION_ANSWERED",
-  // Слайс DQ: ИИ-проверка паспорта.
-  "PRODUCT_AI_CHECKED",
-  // Слайс DU: массовая загрузка номенклатуры и обратная выгрузка.
-  "PRODUCTS_IMPORTED", "PRODUCTS_EXPORTED",
-  // Слайс DV: жизненный цикл паспорта и отзыв партии.
-  "PRODUCT_DISCONTINUED", "PRODUCT_DISCONTINUE_CLEARED", "PRODUCT_REPLACED",
-  "PRODUCT_REPLACEMENT_CLEARED", "PRODUCT_RECALL_DECLARED", "PRODUCT_RECALL_LIFTED",
-  "PRODUCT_RECALL_CHECKED",
-];
 
 describe("подписи разделов и журнала", () => {
   it("у раздела жизненного цикла заголовок и кнопка подписаны по-разному", () => {
@@ -167,11 +114,11 @@ describe("подписи разделов и журнала", () => {
 
   it("у каждого кода журнала есть фраза", () => {
     const labels = (en as Record<string, any>).cabinetJournal.actions as Record<string, string>;
-    for (const action of ACTIONS) expect(labels[action], action).toBeTruthy();
+    for (const action of COMPANY_ACTIONS) expect(labels[action], action).toBeTruthy();
   });
 
   it("в переводах нет фраз для кодов, которых в коде больше нет", () => {
     const labels = (en as Record<string, any>).cabinetJournal.actions as Record<string, string>;
-    expect(Object.keys(labels).filter((k) => !ACTIONS.includes(k as CompanyAction))).toEqual([]);
+    expect(Object.keys(labels).filter((k) => !(COMPANY_ACTIONS as readonly string[]).includes(k))).toEqual([]);
   });
 });

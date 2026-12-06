@@ -4035,6 +4035,18 @@
         "body": "{company} · “{name}”\n{when}\n{place}",
         "link": "直播链接：{url}",
         "linkSoon": "开播链接会在开始前 {min} 分钟出现在你的个人中心。"
+      },
+      "cancelledBatch": {
+        "subject": "课程已取消：{name}",
+        "body": "{company} 取消了 {from} 至 {to} 期间的“{name}”课程。你被取消的预订：{count}。\n\n原因：{reason}"
+      },
+      "waitlistOffer": {
+        "subject": "有空位了：{name}",
+        "body": "“{name}”（{company}）出现空位，时间：{when}。\n\n我们为你保留至 {until}。请在你的个人中心领取，否则将转给队列中的下一个人。"
+      },
+      "waitlistCancelled": {
+        "subject": "课程已取消：{name}",
+        "body": "你曾排队等待“{name}”（{company}），时间：{when}。{company} 已取消此课程，队列已关闭。\n\n原因：{reason}"
       }
     },
     "passes": {
@@ -5298,7 +5310,8 @@
       "platform_invalid": "从列表中选择一个平台。",
       "platform_name_required": "请填写你使用的平台名称。",
       "live_url_invalid": "直播链接必须以 https:// 开头。",
-      "opens_invalid": "开始前的分钟数：0 到 1440 的整数。"
+      "opens_invalid": "开始前的分钟数：0 到 1440 的整数。",
+      "cancel_cutoff_invalid": "可免费取消：1 到 168 个整小时"
     },
     "unitsForKind": "适用于此类型",
     "unitsAll": "所有单位",
@@ -5320,6 +5333,12 @@
       "url": "永久房间链接",
       "note": "该链接仅对已预约的人可见，且除非你设置了自定义分钟数，否则只会在开始前 {min} 分钟显示。可以在排期表单中为某一堂课单独设置链接，并优先于此处的设置。",
       "noOwnPlatform": "Trientes 目前尚无自有视频通话功能，因此直播将在外部平台进行。"
+    },
+    "cancel": {
+      "heading": "取消预订",
+      "cutoff": "免费取消，开课前的小时数",
+      "policy": "用你自己的话描述取消规则",
+      "note": "在课程开始前，预订始终可以取消——死位不如腾出的好。较晚的取消会为你做标记，你的规则在平台外生效：平台不代管资金，也不收取费用。"
     }
   },
   "warehouses": {
@@ -5678,7 +5697,10 @@
       "PRODUCT_REPLACEMENT_CLEARED": "已移除更新型号链接",
       "PRODUCT_RECALL_DECLARED": "已宣布批次召回",
       "PRODUCT_RECALL_LIFTED": "批次召回已解除",
-      "PRODUCT_RECALL_CHECKED": "已确认未持有任何被召回的批次"
+      "PRODUCT_RECALL_CHECKED": "已确认未持有任何被召回的批次",
+      "PRODUCT_VARIANT_ADDED": "已添加变体",
+      "PRODUCT_VARIANT_UPDATED": "已更新变体",
+      "CLASS_SLOTS_CANCELLED": "一段时间内的课程已取消"
     }
   },
   "cabinetTasks": {
@@ -7887,7 +7909,51 @@
       "publicHint": "在线课程：开播链接会在开始前 {min} 分钟出现在你的个人中心。",
       "publicNoLink": "在线课程：卖家尚未提供开播链接。",
       "ticketHint": "开播链接将在开始前 {min} 分钟出现在你的个人中心“我的课程”下——不在此票面上。"
-    }
+    },
+    "cancelBy": "可免费取消至 {at}（开课前 {hours} 小时）",
+    "cancel": {
+      "freeUntil": "可免费取消至 {at}",
+      "lateNow": "现在取消已超过时限：卖家可能会适用其自定规则。付款由卖家处理，发生在平台之外。",
+      "wasLate": "在免费取消截止时间后取消"
+    },
+    "waitlist": {
+      "heading": "等候名额",
+      "join": "加入等候名单",
+      "joining": "正在加入…",
+      "hint": "若有人取消，我们会为你保留该名额60分钟，并联系你。",
+      "queue": "等候名额：{count}",
+      "position": "你在队列中的位置：{position}",
+      "offered": "我们为你保留名额至{until} — 请领取，否则将转给下一位",
+      "accept": "领取名额",
+      "accepting": "正在领取…",
+      "leave": "离开队列",
+      "blocked": {
+        "no_capacity": "此处名额不限 — 直接预订即可",
+        "slot_cancelled": "该课程已取消",
+        "slot_started": "该课程已开始",
+        "seats_available": "有空余名额 — 直接预订即可",
+        "already_booked": "你已预订此课程",
+        "already_waiting": "你已在队列中",
+        "too_many": "你已在等待10个课程 — 退出一个队列后再加入新的",
+        "slot_crowded": "此课程的队列已满"
+      },
+      "error": {
+        "unauth": "请先登录",
+        "forbidden": "此处不提供等候名单",
+        "not_found": "该课程已停止售卖",
+        "no_capacity": "此处名额不限 — 直接预订即可",
+        "slot_cancelled": "该课程已取消",
+        "slot_started": "该课程已开始",
+        "seats_available": "刚有名额空出 — 立即预订",
+        "already_booked": "你已预订此课程",
+        "already_waiting": "你已在队列中",
+        "too_many": "你已在等待10个课程",
+        "slot_crowded": "此课程的队列已满",
+        "not_waiting": "你已不在此队列中",
+        "offer_expired": "保留已过期 — 名额已转给下一位"
+      }
+    },
+    "cancelNoFree": "已无法免费取消：距离开课不足{hours}小时"
   },
   "cabinetClasses": {
     "title": "课程日程",
@@ -7984,7 +8050,40 @@
     },
     "seatsUnlimited": "已预订：{booked} · 名额不限",
     "liveUrlShown": "直播链接：{url}",
-    "liveUrlMissing": "没有直播链接 — 此课程和你的要约中都没有。"
+    "liveUrlMissing": "没有直播链接 — 此课程和你的要约中都没有。",
+    "waiting": "等待中：{count}",
+    "waitlistHeading": "等候名单 · {count}",
+    "waitlistOffered": "已为其保留名额",
+    "waitlistPosition": "队列位置：{position}",
+    "lateCancel": "在免费取消截止时间后取消",
+    "range": {
+      "heading": "按时间段取消课程",
+      "hint": "假期、休息、场馆关闭：一个时间段、一个原因、每人一条消息。",
+      "product": "课程",
+      "from": "从",
+      "to": "到",
+      "timezoneNote": "天数按每门课程的本地时间计算。",
+      "check": "检查包含项",
+      "checking": "正在检查…",
+      "preview": "将取消的课程：{slots} · 预订：{bookings} · 候补：{waiting} · 天数：{days}",
+      "reason": "给所有受影响者的原因",
+      "reasonNote": "该原因将发送给所有已预订的人，并记录到公司日志中。",
+      "submit": "取消这些课程",
+      "sending": "正在取消…",
+      "done": "已取消：{cancelled} · 已通知人数：{notified}",
+      "error": {
+        "unauth": "请先登录",
+        "forbidden": "您没有管理日程的权限",
+        "not_found": "未找到",
+        "offer_not_found": "该公司未售卖该课程",
+        "day_invalid": "请选择两个日期",
+        "range_backwards": "时间段的结束早于开始",
+        "range_too_long": "时间段长于90天",
+        "reason_required": "请简要说明取消课程的原因",
+        "range_empty": "此时间段内没有即将开始的课程",
+        "too_many": "超过100门课程落入范围 — 请拆分时间段"
+      }
+    }
   },
   "passes": {
     "state": {

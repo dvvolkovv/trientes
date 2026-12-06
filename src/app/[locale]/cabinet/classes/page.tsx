@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { requireCabinetUser } from "@/lib/cabinet/viewer";
-import { readMyBookings } from "@/lib/classes/read";
-import { cancelBookingAllowed, formatSlotTime } from "@/lib/classes/rules";
+import { readMyBookings, readMyWaitlist } from "@/lib/classes/read";
+import { cancelBookingAllowed, cancelCutoffAt, formatSlotTime, isLateCancel } from "@/lib/classes/rules";
+import { queuePosition } from "@/lib/classes/waitlist";
 import { liveAccess, livePlatformLabel, opensMinutesOf } from "@/lib/classes/live";
 import { CabinetSectionShell } from "@/components/cabinet/section-shell";
 import { CancelBooking } from "@/components/classes/cancel-booking";
 import { ShowTicket } from "@/components/classes/show-ticket";
+import { WaitlistEntryActions } from "@/components/classes/waitlist-entry";
 
 export const dynamic = "force-dynamic";
 
@@ -19,8 +21,18 @@ export default async function MyClassesPage({ params }: { params: Promise<{ loca
   setRequestLocale(locale);
   const user = await requireCabinetUser(locale);
   const t = await getTranslations("classes");
-  const rows = await readMyBookings(user.id);
+  const [rows, waits] = await Promise.all([readMyBookings(user.id), readMyWaitlist(user.id)]);
   const now = new Date();
+
+  const stamp = (at: Date, tz: string) =>
+    new Intl.DateTimeFormat(locale, {
+      timeZone: tz,
+      day: "2-digit",
+      month: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).format(at);
 
   return (
     <CabinetSectionShell
@@ -29,6 +41,51 @@ export default async function MyClassesPage({ params }: { params: Promise<{ loca
       title={t("myBookings.title")}
       backLabel={t("myBookings.back")}
     >
+      {/* Лист ожидания (слайс EA) — своим разделом над записями: здесь ждут ответа, а не
+          смотрят историю. Закрытые и прошедшие строки не показываются: это служебное
+          состояние очереди, а не история человека. */}
+      {waits.length > 0 ? (
+        <section className="mb-6">
+          <h2 className="mb-3 text-xs uppercase tracking-[0.2em] text-muted">{t("waitlist.heading")}</h2>
+          <ul className="flex flex-col gap-3">
+            {waits.map((w) => {
+              const when = formatSlotTime(w.slot, locale);
+              return (
+                <li key={w.id} className="rounded-[22px] border border-hairline bg-card p-4">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <Link
+                      href={`/${locale}/product/${w.slot.product.slug}`}
+                      className="text-[15px] font-semibold hover:text-accent"
+                    >
+                      {w.slot.product.name}
+                    </Link>
+                    <span className="num text-sm">
+                      {Number(w.slot.offer.price)} {w.slot.offer.currency}
+                    </span>
+                  </div>
+                  <p className="num mt-1 text-[14px]">
+                    {when.day} · {when.time}
+                  </p>
+                  <p className="text-[12px] text-muted">{t("inTimezone", { tz: w.slot.timezone })}</p>
+                  <p className="mt-2 text-[13px]">
+                    {w.slot.online ? t("online") : (w.slot.point?.name ?? "—")}
+                    {w.slot.point?.city ? ` · ${w.slot.point.city}` : ""}
+                  </p>
+                  <p className="mt-2 text-[13px] font-semibold">
+                    {w.status === "OFFERED" && w.holdUntil
+                      ? t("waitlist.offered", { until: stamp(w.holdUntil, w.slot.timezone) })
+                      : t("waitlist.position", { position: queuePosition(w.slot.waitlist, w.id) ?? 1 })}
+                  </p>
+                  <div className="mt-3">
+                    <WaitlistEntryActions entryId={w.id} offered={w.status === "OFFERED"} locale={locale} />
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ) : null}
+
       {rows.length === 0 ? (
         <p className="rounded-[22px] border border-hairline bg-card p-4 text-sm text-muted">
           {t("myBookings.empty")}
@@ -105,11 +162,31 @@ export default async function MyClassesPage({ params }: { params: Promise<{ loca
                 {slot.cancelReason ? (
                   <p className="mt-1 text-[13px] text-muted">{t("ticket.reason", { reason: slot.cancelReason })}</p>
                 ) : null}
+                {/* Отмена записи (слайс EA): до срока — своевременная, после — поздняя, и
+                    сказано это **до** нажатия. Отменить можно всегда до начала: решение DI
+                    («мёртвое место хуже освободившегося») тут сохранено. */}
+                {row.status === "CANCELLED" && row.lateCancel ? (
+                  <p className="mt-1 text-[12.5px] text-muted">{t("cancel.wasLate")}</p>
+                ) : null}
                 {row.status === "BOOKED" && slot.status === "SCHEDULED" ? (
-                  <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                    <ShowTicket bookingId={row.id} locale={locale} />
-                    {cancelBookingAllowed(row, slot, now) ? <CancelBooking bookingId={row.id} /> : null}
-                  </div>
+                  <>
+                    {slot.offer.cancelCutoffHours ? (
+                      <p className="mt-2 text-[12.5px] text-muted">
+                        {isLateCancel(slot, slot.offer.cancelCutoffHours, now)
+                          ? t("cancel.lateNow")
+                          : t("cancel.freeUntil", {
+                              at: stamp(cancelCutoffAt(slot, slot.offer.cancelCutoffHours) ?? slot.startsAt, slot.timezone),
+                            })}
+                      </p>
+                    ) : null}
+                    {slot.offer.cancelPolicy ? (
+                      <p className="mt-1 whitespace-pre-line text-[12.5px]">{slot.offer.cancelPolicy}</p>
+                    ) : null}
+                    <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                      <ShowTicket bookingId={row.id} locale={locale} />
+                      {cancelBookingAllowed(row, slot, now) ? <CancelBooking bookingId={row.id} /> : null}
+                    </div>
+                  </>
                 ) : null}
               </li>
             );

@@ -29,6 +29,9 @@ export type OfferInitial = {
   livePlatformCustom: string;
   liveUrl: string;
   liveOpensMin: string;
+  /** Срок и правила отмены записи (слайс EA). У каждого вида услуги — свои. */
+  cancelCutoffHours: string;
+  cancelPolicy: string;
 };
 
 /**
@@ -80,6 +83,8 @@ export function OfferForm({
   const [livePlatformCustom, setLivePlatformCustom] = useState(initial.livePlatformCustom);
   const [liveUrl, setLiveUrl] = useState(initial.liveUrl);
   const [liveOpensMin, setLiveOpensMin] = useState(initial.liveOpensMin);
+  const [cancelCutoff, setCancelCutoff] = useState(initial.cancelCutoffHours);
+  const [cancelPolicy, setCancelPolicy] = useState(initial.cancelPolicy);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
   const [pending, start] = useTransition();
@@ -291,6 +296,37 @@ export function OfferForm({
         </div>
       ) : null}
 
+      {/* Срок отмены записи (слайс EA). Он **не запрещает** отменить — отменить можно
+          всегда до начала, освободившееся место лучше мёртвого (решение DI), — а помечает
+          позднюю отмену и предупреждает человека словами ещё до записи. Штрафа числом мы
+          не считаем: платежа по позиции нет ни одного (решения CK, BD). */}
+      {kindSpec(productKind).meter === "slots" ? (
+        <div className="space-y-3 rounded-md border border-hairline p-3">
+          <p className="text-[12.5px] font-semibold">{t("cancel.heading")}</p>
+          <label className="block space-y-1">
+            <span className={label}>{t("cancel.cutoff")}</span>
+            <input
+              value={cancelCutoff}
+              onChange={(e) => setCancelCutoff(e.target.value)}
+              inputMode="numeric"
+              placeholder="24"
+              className={`${field} num`}
+            />
+          </label>
+          <label className="block space-y-1">
+            <span className={label}>{t("cancel.policy")}</span>
+            <textarea
+              value={cancelPolicy}
+              onChange={(e) => setCancelPolicy(e.target.value)}
+              rows={3}
+              maxLength={1000}
+              className={field}
+            />
+          </label>
+          <p className="text-[11px] leading-snug text-muted">{t("cancel.note")}</p>
+        </div>
+      ) : null}
+
       <label className="block space-y-1">
         <span className={label}>{t("saleRules")}</span>
         <textarea value={rules} onChange={(e) => setRules(e.target.value)} rows={3} maxLength={2000} className={field} />
@@ -317,6 +353,8 @@ export function OfferForm({
                 livePlatformCustom,
                 liveUrl,
                 liveOpensMin,
+                cancelCutoffHours: cancelCutoff,
+                cancelPolicy,
               }),
             )
           }

@@ -444,6 +444,9 @@ export default async function CompanyProductEditor({
               livePlatformCustom: offer?.livePlatformCustom ?? "",
               liveUrl: offer?.liveUrl ?? "",
               liveOpensMin: offer?.liveOpensMin === null || offer === null ? "" : String(offer.liveOpensMin),
+              cancelCutoffHours:
+                offer?.cancelCutoffHours === null || offer === null ? "" : String(offer.cancelCutoffHours),
+              cancelPolicy: offer?.cancelPolicy ?? "",
               status: offer?.status ?? "ACTIVE",
               exists: Boolean(offer),
             }}
@@ -733,6 +736,8 @@ async function ProductWizardScreen({
                   livePlatformCustom: offer.livePlatformCustom ?? "",
                   liveUrl: offer.liveUrl ?? "",
                   liveOpensMin: offer.liveOpensMin === null ? "" : String(offer.liveOpensMin),
+                  cancelCutoffHours: offer.cancelCutoffHours === null ? "" : String(offer.cancelCutoffHours),
+                  cancelPolicy: offer.cancelPolicy ?? "",
                   status: offer.status,
                   exists: true,
                 }

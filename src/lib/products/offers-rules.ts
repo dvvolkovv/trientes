@@ -10,6 +10,7 @@ import { CURRENCIES } from "@/lib/currency";
 import { safeHttpUrl } from "@/lib/safe-url";
 import { validateOfferPass } from "@/lib/passes/rules";
 import { validateLive, type LiveReason } from "@/lib/classes/live";
+import { CANCEL_CUTOFF_MAX_HOURS, MAX_CANCEL_POLICY } from "@/lib/classes/rules";
 import { parseTaxPercent } from "@/lib/tax/vat";
 
 /**
@@ -91,6 +92,11 @@ export type OfferInput = {
   livePlatformCustom?: string | null;
   liveUrl?: string | null;
   liveOpensMin?: string | null;
+  /// Срок своевременной отмены записи и правила отмены словами продавца (слайс EA).
+  /// Пусто — срока нет, и любая отмена своевременна: молчание продавца правилом не
+  /// является (прецедент «пустое поле снимает ставку, а не пишет ноль» в BD).
+  cancelCutoffHours?: string | null;
+  cancelPolicy?: string | null;
 };
 
 export type OfferValue = {
@@ -108,6 +114,8 @@ export type OfferValue = {
   livePlatformCustom: string | null;
   liveUrl: string | null;
   liveOpensMin: number | null;
+  cancelCutoffHours: number | null;
+  cancelPolicy: string | null;
 };
 
 export type OfferReason =
@@ -119,6 +127,7 @@ export type OfferReason =
   | "url_invalid"
   | "visits_invalid"
   | "valid_days_invalid"
+  | "cancel_cutoff_invalid"
   | LiveReason;
 
 export function validateOffer(input: OfferInput): { ok: true; value: OfferValue } | { ok: false; reason: OfferReason } {
@@ -169,6 +178,20 @@ export function validateOffer(input: OfferInput): { ok: true; value: OfferValue 
   });
   if (!live.ok) return { ok: false, reason: live.reason };
 
+  // Срок своевременной отмены (слайс EA). Он не запрещает отменить — отменить можно всегда
+  // до начала (решение DI), — а помечает позднюю отмену снимком на записи и предупреждает
+  // человека словами ещё до записи.
+  const cutoffRaw = (input.cancelCutoffHours ?? "").trim();
+  let cancelCutoffHours: number | null = null;
+  if (cutoffRaw) {
+    const parsed = Number(cutoffRaw);
+    if (!Number.isInteger(parsed) || parsed < 1 || parsed > CANCEL_CUTOFF_MAX_HOURS) {
+      return { ok: false, reason: "cancel_cutoff_invalid" };
+    }
+    cancelCutoffHours = parsed;
+  }
+  const policy = (input.cancelPolicy ?? "").trim();
+
   return {
     ok: true,
     value: {
@@ -186,6 +209,8 @@ export function validateOffer(input: OfferInput): { ok: true; value: OfferValue 
       livePlatformCustom: live.value.platformCustom,
       liveUrl: live.value.url,
       liveOpensMin: live.value.opensMin,
+      cancelCutoffHours,
+      cancelPolicy: policy ? policy.slice(0, MAX_CANCEL_POLICY) : null,
     },
   };
 }

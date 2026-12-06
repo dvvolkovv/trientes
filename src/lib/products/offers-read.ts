@@ -378,6 +378,9 @@ export async function readOfferForCabinet(companyId: string, productId: string) 
       livePlatformCustom: true,
       liveUrl: true,
       liveOpensMin: true,
+      // Срок и правила отмены записи (слайс EA): у каждого вида услуги свои.
+      cancelCutoffHours: true,
+      cancelPolicy: true,
       status: true,
       recallHoldAt: true,
       updatedAt: true,

@@ -50,6 +50,7 @@ import { runReorderSweep } from "../src/lib/supply/reorder-sweep";
 import { runStaffAccessReviewSweep } from "../src/lib/staff-access-sweep";
 import { runMiniExpirySweep } from "../src/lib/mini/expiry";
 import { runClassReminders } from "../src/lib/classes/reminders";
+import { runClassWaitlistSweep } from "../src/lib/classes/waitlist-sweep";
 import { runWebhookSweep } from "../src/lib/automation/deliver";
 import { startBinance, stopBinance } from "./binance";
 import { syncSanctions } from "../src/lib/sanctions/ofac";
@@ -426,6 +427,25 @@ async function runClassReminderJob() {
     }
   } catch (err) {
     console.error("[worker] class reminders failed:", err);
+  }
+}
+
+/**
+ * Истёкшие удержания листа ожидания (слайс EA). Шаг пять минут: удержание живёт час, и
+ * место, не занятое в срок, обязано уйти следующему, пока занятие не началось. Молчит,
+ * когда делать нечего (правило AA).
+ */
+async function runClassWaitlistJob() {
+  const t0 = Date.now();
+  try {
+    const stats = await runClassWaitlistSweep();
+    if (stats.expired > 0 || stats.failed > 0) {
+      console.log(
+        `[worker] class waitlist ok: ${stats.expired} expired, ${stats.passedOn} passed on, ${stats.released} released, ${stats.failed} failed in ${Date.now() - t0}ms`,
+      );
+    }
+  } catch (err) {
+    console.error("[worker] class waitlist failed:", err);
   }
 }
 
@@ -1016,6 +1036,7 @@ async function main() {
   // Мини-паспорта: весть об истёкшем сроке (слайс DN). Раз в сутки — срок меряется днями.
   cron.schedule("55 5 * * *", () => void runMiniExpiryJob());
   cron.schedule("*/10 * * * *", () => void runClassReminderJob());
+  cron.schedule("*/5 * * * *", () => void runClassWaitlistJob());
   // Прогрев переводов: дважды в сутки, чтобы правка карточки доехала до всех
   // локалей раньше, чем в неё зайдёт первый посетитель или робот.
   cron.schedule("25 3,15 * * *", () => void runProseWarmup());

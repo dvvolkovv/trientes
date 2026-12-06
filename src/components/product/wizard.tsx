@@ -379,6 +379,8 @@ export function ProductWizard({
       livePlatformCustom: "",
       liveUrl: "",
       liveOpensMin: "",
+      cancelCutoffHours: "",
+      cancelPolicy: "",
       status: "ACTIVE",
       exists: false,
     };

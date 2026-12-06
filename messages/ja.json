@@ -4035,6 +4035,18 @@
         "body": "{company} · 「{name}」\n{when}\n{place}",
         "link": "配信リンク: {url}",
         "linkSoon": "開始の{min}分前にマイページに配信リンクが表示されます。"
+      },
+      "cancelledBatch": {
+        "subject": "クラスが中止されました: {name}",
+        "body": "{company} は {from} から {to} の間の「{name}」のクラスを中止しました。あなたの予約は {count} 件がキャンセルされました。\n\n理由: {reason}"
+      },
+      "waitlistOffer": {
+        "subject": "空きが出ました: {name}",
+        "body": "「{name}」（{company}）に空きが出ました、{when}。\n\n{until} まであなたのために確保されています。マイページで確保してください。そうでない場合は順番待ちの次の方に回ります。"
+      },
+      "waitlistCancelled": {
+        "subject": "クラスが中止されました: {name}",
+        "body": "あなたは「{name}」（{company}）、{when} の順番待ちにいました。{company} がこのクラスを中止したため、順番待ちは終了しました。\n\n理由: {reason}"
       }
     },
     "passes": {
@@ -5298,7 +5310,8 @@
       "platform_invalid": "リストからプラットフォームを選んでください。",
       "platform_name_required": "利用するプラットフォーム名を入力してください。",
       "live_url_invalid": "配信リンクは https:// で始まっている必要があります。",
-      "opens_invalid": "開始前の分数: 0〜1440 の整数。"
+      "opens_invalid": "開始前の分数: 0〜1440 の整数。",
+      "cancel_cutoff_invalid": "無料キャンセル: 1〜168の整数時間"
     },
     "unitsForKind": "この種類に適合",
     "unitsAll": "すべての単位",
@@ -5320,6 +5333,12 @@
       "url": "常設ルームのリンク",
       "note": "リンクは予約した人にのみ表示され、独自の数値を設定しない限り、開始{min}分前にのみ表示されます。特定のクラス用のリンクはスケジュールフォームで設定でき、こちらより優先されます。",
       "noOwnPlatform": "Trientes にはまだ自前のビデオ通話機能がないため、配信は外部プラットフォームで行われます。"
+    },
+    "cancel": {
+      "heading": "予約のキャンセル",
+      "cutoff": "無料キャンセル（開始前の時間）",
+      "policy": "あなたの言葉でキャンセル規定",
+      "note": "予約はクラス開始前ならいつでもキャンセルできます—死に枠より解放の方が良いです。遅いキャンセルにはあなた向けにマークが付き、あなたの規定はプラットフォーム外で適用されます：プラットフォームは資金を保持せず、手数料も請求しません"
     }
   },
   "warehouses": {
@@ -5678,7 +5697,10 @@
       "PRODUCT_REPLACEMENT_CLEARED": "新モデルへのリンクを削除",
       "PRODUCT_RECALL_DECLARED": "ロットのリコールを宣言",
       "PRODUCT_RECALL_LIFTED": "ロットのリコールを解除",
-      "PRODUCT_RECALL_CHECKED": "リコール対象ロットの在庫なしを確認"
+      "PRODUCT_RECALL_CHECKED": "リコール対象ロットの在庫なしを確認",
+      "PRODUCT_VARIANT_ADDED": "バリエーションが追加された",
+      "PRODUCT_VARIANT_UPDATED": "バリエーションが更新された",
+      "CLASS_SLOTS_CANCELLED": "一定期間のクラスがキャンセルされた"
     }
   },
   "cabinetTasks": {
@@ -7887,7 +7909,51 @@
       "publicHint": "オンラインクラス：配信リンクは開始{min}分前にマイページに表示されます。",
       "publicNoLink": "オンラインクラス：販売者はまだ配信リンクを提供していません。",
       "ticketHint": "配信リンクは開始{min}分前にマイページの「マイクラス」に表示されます—このチケットにはありません。"
-    }
+    },
+    "cancelBy": "無料でキャンセル可 {at} まで（開始{hours}時間前）",
+    "cancel": {
+      "freeUntil": "無料でキャンセル可 {at} まで",
+      "lateNow": "今のキャンセルは期限後です：販売者が独自の規定を適用する場合があります。支払いはプラットフォーム外で販売者が処理します",
+      "wasLate": "無料キャンセル期限後にキャンセル済み"
+    },
+    "waitlist": {
+      "heading": "空き待ち",
+      "join": "空き待ちリストに参加",
+      "joining": "参加中…",
+      "hint": "誰かがキャンセルすると、席を60分間確保し、こちらから連絡します",
+      "queue": "空き待ち: {count}",
+      "position": "あなたの順番: {position}",
+      "offered": "あなたのための席は{until}まで確保されています—受け取らない場合は次の人へ回ります",
+      "accept": "席を取る",
+      "accepting": "確保中…",
+      "leave": "待機列から抜ける",
+      "blocked": {
+        "no_capacity": "ここは定員制ではありません—そのまま予約してください",
+        "slot_cancelled": "このクラスはキャンセルされました",
+        "slot_started": "このクラスはすでに始まっています",
+        "seats_available": "空きがあります—そのまま予約してください",
+        "already_booked": "あなたはこのクラスを予約済みです",
+        "already_waiting": "すでに待機列にいます",
+        "too_many": "すでに10件のクラスを待機中です—別の待機列を抜けてから参加してください",
+        "slot_crowded": "このクラスの待機列は満員です"
+      },
+      "error": {
+        "unauth": "まずサインインしてください",
+        "forbidden": "ここではウェイティングリストは利用できません",
+        "not_found": "このクラスは販売終了しました",
+        "no_capacity": "席数に制限はありません — そのまま予約してください",
+        "slot_cancelled": "このクラスは中止されました",
+        "slot_started": "このクラスはすでに開始しています",
+        "seats_available": "空きが出ました — 予約してください",
+        "already_booked": "このクラスはすでに予約済みです",
+        "already_waiting": "すでにこの順番待ちに入っています",
+        "too_many": "すでに10件のクラスを順番待ちしています",
+        "slot_crowded": "このクラスの順番待ちは満員です",
+        "not_waiting": "この順番待ちにはもう含まれていません",
+        "offer_expired": "保留の期限が切れました — 席は次の方に回りました"
+      }
+    },
+    "cancelNoFree": "無料キャンセルは不可：クラス開始まで{hours}時間未満のため"
   },
   "cabinetClasses": {
     "title": "クラスのスケジュール",
@@ -7984,7 +8050,40 @@
     },
     "seatsUnlimited": "予約済み: {booked} · 定員なし",
     "liveUrlShown": "配信リンク: {url}",
-    "liveUrlMissing": "配信リンクがありません—このクラスにもあなたのオファーにもありません"
+    "liveUrlMissing": "配信リンクがありません—このクラスにもあなたのオファーにもありません",
+    "waiting": "待機中: {count}",
+    "waitlistHeading": "ウェイティングリスト · {count}",
+    "waitlistOffered": "その人のために席を確保",
+    "waitlistPosition": "順番: {position}",
+    "lateCancel": "無料キャンセル期限後にキャンセル",
+    "range": {
+      "heading": "期間を指定してクラスをキャンセル",
+      "hint": "休暇・休業・スタジオ閉鎖など: 期間は1つ・理由は1つ・1人につきメッセージ1通。",
+      "product": "クラス",
+      "from": "開始日",
+      "to": "終了日",
+      "timezoneNote": "日付は各クラスのローカル時間で計算されます。",
+      "check": "対象を確認",
+      "checking": "確認中…",
+      "preview": "キャンセル対象クラス: {slots} · 予約: {bookings} · 待機: {waiting} · 日数: {days}",
+      "reason": "対象者全員への理由",
+      "reasonNote": "理由は予約者全員に送られ、会社の記録にも残ります。",
+      "submit": "これらのクラスをキャンセル",
+      "sending": "キャンセル中…",
+      "done": "キャンセル済み: {cancelled} · 通知済み人数: {notified}",
+      "error": {
+        "unauth": "まずサインインしてください",
+        "forbidden": "スケジュールを操作する権限がありません",
+        "not_found": "見つかりません",
+        "offer_not_found": "この会社はそのクラスを販売していません",
+        "day_invalid": "両方の日付を選択してください",
+        "range_backwards": "期間の終了が開始より前になっています",
+        "range_too_long": "期間が90日を超えています",
+        "reason_required": "クラスをキャンセルする理由を簡潔に記入してください",
+        "range_empty": "この期間に該当する今後のクラスはありません",
+        "too_many": "100件を超えるクラスが該当しています — 期間を分割してください"
+      }
+    }
   },
   "passes": {
     "state": {

@@ -93,6 +93,10 @@ export async function saveOffer(companyId: string, productId: string, input: Off
     livePlatformCustom: v.value.livePlatformCustom,
     liveUrl: v.value.liveUrl,
     liveOpensMin: v.value.liveOpensMin,
+    // Срок и правила отмены записи (слайс EA). У каждого вида услуги (DY) они свои: это
+    // критерий приёмки ТЗ «правила отмены задаются по каждому формату отдельно».
+    cancelCutoffHours: v.value.cancelCutoffHours,
+    cancelPolicy: v.value.cancelPolicy,
   };
 
   // Предложение, заведённое **после** объявления отзыва, получает hold сразу: иначе

@@ -4035,6 +4035,18 @@
         "body": "{company} · “{name}”\n{when}\n{place}",
         "link": "Stream-Link: {url}",
         "linkSoon": "Der Stream-Link erscheint in deinem Bereich {min} Min vor dem Start."
+      },
+      "cancelledBatch": {
+        "subject": "Kurse abgesagt: {name}",
+        "body": "{company} hat die Kurse „{name}“ zwischen {from} und {to} abgesagt. Ihre Buchungen wurden storniert: {count}.\n\nGrund: {reason}"
+      },
+      "waitlistOffer": {
+        "subject": "Ein Platz ist frei geworden: {name}",
+        "body": "Ein Platz ist bei „{name}“ ({company}) frei geworden, {when}.\n\nEr ist bis {until} für Sie reserviert. Nehmen Sie ihn in Ihrem Konto an, sonst geht er an die nächste Person in der Warteschlange."
+      },
+      "waitlistCancelled": {
+        "subject": "Kurs abgesagt: {name}",
+        "body": "Sie standen für „{name}” ({company}) in der Warteschlange, {when}. {company} hat diesen Kurs abgesagt, daher ist die Warteschlange geschlossen.\n\nGrund: {reason}"
       }
     },
     "passes": {
@@ -5298,7 +5310,8 @@
       "platform_invalid": "Wähle eine Plattform aus der Liste.",
       "platform_name_required": "Gib die verwendete Plattform an.",
       "live_url_invalid": "Der Stream-Link muss mit https:// beginnen.",
-      "opens_invalid": "Minuten vor Beginn: eine ganze Zahl von 0 bis 1440."
+      "opens_invalid": "Minuten vor Beginn: eine ganze Zahl von 0 bis 1440.",
+      "cancel_cutoff_invalid": "Kostenlose Stornierung: ganze Stunden von 1 bis 168"
     },
     "unitsForKind": "Passt zu diesem Typ",
     "unitsAll": "Alle Einheiten",
@@ -5320,6 +5333,12 @@
       "url": "Permanenter Raumlink",
       "note": "Der Link wird nur für Personen angezeigt, die gebucht haben, und nur {min} Min vor dem Start, es sei denn, du legst eine eigene Zahl fest. Ein Link für einen bestimmten Kurs kann im Terminformular festgelegt werden und hat Vorrang vor diesem.",
       "noOwnPlatform": "Trientes hat noch keine eigenen Videoanrufe, daher läuft der Stream auf einer externen Plattform."
+    },
+    "cancel": {
+      "heading": "Stornierung von Buchungen",
+      "cutoff": "Kostenlose Stornierung, Stunden vor Beginn",
+      "policy": "Ihre Stornoregeln in Ihren eigenen Worten",
+      "note": "Eine Buchung kann stets vor Beginn des Kurses storniert werden — ein toter Platz ist schlimmer als ein freier. Eine spätere Stornierung wird für Sie markiert, und Ihre Regeln gelten außerhalb der Plattform: Die Plattform verwahrt kein Geld und erhebt keine Gebühr."
     }
   },
   "warehouses": {
@@ -5678,7 +5697,10 @@
       "PRODUCT_REPLACEMENT_CLEARED": "Link zum neueren Modell entfernt",
       "PRODUCT_RECALL_DECLARED": "Chargenrückruf erklärt",
       "PRODUCT_RECALL_LIFTED": "Chargenrückruf aufgehoben",
-      "PRODUCT_RECALL_CHECKED": "Bestätigt, dass keine der zurückgerufenen Chargen vorrätig ist"
+      "PRODUCT_RECALL_CHECKED": "Bestätigt, dass keine der zurückgerufenen Chargen vorrätig ist",
+      "PRODUCT_VARIANT_ADDED": "Variante hinzugefügt",
+      "PRODUCT_VARIANT_UPDATED": "Variante aktualisiert",
+      "CLASS_SLOTS_CANCELLED": "Kurse für einen Zeitraum storniert"
     }
   },
   "cabinetTasks": {
@@ -7887,7 +7909,51 @@
       "publicHint": "Online-Kurs: Der Stream-Link erscheint in deinem Bereich {min} Min. vor dem Start.",
       "publicNoLink": "Online-Kurs: Der Verkäufer hat noch keinen Stream-Link angegeben.",
       "ticketHint": "Der Stream-Link befindet sich in deinem Bereich unter „Meine Kurse“ {min} Min. vor dem Start — nicht auf diesem Ticket."
-    }
+    },
+    "cancelBy": "Kostenlose Stornierung bis {at} ({hours} Std. vor Beginn)",
+    "cancel": {
+      "freeUntil": "Kostenlose Stornierung bis {at}",
+      "lateNow": "Eine Stornierung jetzt ist verspätet: Der Verkäufer kann eigene Regeln anwenden. Die Zahlung wird vom Verkäufer außerhalb der Plattform abgewickelt.",
+      "wasLate": "Nach Ablauf der kostenlosen Stornierungsfrist storniert"
+    },
+    "waitlist": {
+      "heading": "Warten auf einen Platz",
+      "join": "Auf die Warteliste",
+      "joining": "Beitreten…",
+      "hint": "Wenn jemand storniert, wird der Platz 60 Minuten für dich reserviert und wir schreiben dir.",
+      "queue": "Warten auf einen Platz: {count}",
+      "position": "Dein Platz in der Warteschlange: {position}",
+      "offered": "Ein Platz ist bis {until} für dich reserviert — nimm ihn an, sonst geht er an die nächste Person",
+      "accept": "Platz annehmen",
+      "accepting": "Annehmen…",
+      "leave": "Warteschlange verlassen",
+      "blocked": {
+        "no_capacity": "Die Plätze sind hier nicht begrenzt — buche einfach",
+        "slot_cancelled": "Dieser Kurs wurde abgesagt",
+        "slot_started": "Dieser Kurs hat bereits begonnen",
+        "seats_available": "Es sind freie Plätze vorhanden — buche einfach",
+        "already_booked": "Du bist für diesen Kurs gebucht",
+        "already_waiting": "Du bist bereits in der Warteschlange",
+        "too_many": "Du wartest bereits auf 10 Kurse — verlasse eine Warteschlange, um einer anderen beizutreten",
+        "slot_crowded": "Die Warteschlange für diesen Kurs ist voll"
+      },
+      "error": {
+        "unauth": "Melde dich zuerst an",
+        "forbidden": "Die Warteliste ist hier nicht verfügbar",
+        "not_found": "Dieser Kurs ist nicht mehr im Verkauf",
+        "no_capacity": "Die Plätze sind hier nicht begrenzt — buche einfach",
+        "slot_cancelled": "Dieser Kurs wurde abgesagt",
+        "slot_started": "Dieser Kurs hat bereits begonnen",
+        "seats_available": "Ein Platz ist gerade frei geworden — buche ihn",
+        "already_booked": "Du bist bereits für diesen Kurs gebucht",
+        "already_waiting": "Du bist bereits in der Warteschlange",
+        "too_many": "Du wartest bereits auf 10 Kurse",
+        "slot_crowded": "Die Warteschlange für diesen Kurs ist voll",
+        "not_waiting": "Du bist nicht mehr in dieser Warteschlange",
+        "offer_expired": "Die Reservierung ist abgelaufen — der Platz ging an die nächste Person"
+      }
+    },
+    "cancelNoFree": "Keine kostenlose Stornierung mehr möglich: Der Kurs beginnt früher als die Frist von {hours} h"
   },
   "cabinetClasses": {
     "title": "Kursplan",
@@ -7984,7 +8050,40 @@
     },
     "seatsUnlimited": "Gebucht: {booked} · Plätze nicht begrenzt",
     "liveUrlShown": "Stream-Link: {url}",
-    "liveUrlMissing": "Kein Stream-Link — weder bei diesem Kurs noch in Ihrem Angebot."
+    "liveUrlMissing": "Kein Stream-Link — weder bei diesem Kurs noch in Ihrem Angebot.",
+    "waiting": "wartend: {count}",
+    "waitlistHeading": "Warteliste · {count}",
+    "waitlistOffered": "Platz für sie reserviert",
+    "waitlistPosition": "In der Warteliste: {position}",
+    "lateCancel": "Nach Ablauf der kostenlosen Stornofrist storniert",
+    "range": {
+      "heading": "Kurse für einen Zeitraum stornieren",
+      "hint": "Feiertage, eine Pause, ein geschlossenes Studio: ein Zeitraum, ein Grund, eine Nachricht pro Person.",
+      "product": "Kurs",
+      "from": "Von",
+      "to": "Bis",
+      "timezoneNote": "Tage werden in der lokalen Zeit jedes Kurses gezählt.",
+      "check": "Prüfen, was hineinfällt",
+      "checking": "Wird geprüft…",
+      "preview": "Zu stornierende Kurse: {slots} · Buchungen: {bookings} · Wartende: {waiting} · Tage: {days}",
+      "reason": "Grund für alle Betroffenen",
+      "reasonNote": "Der Grund geht an alle mit Buchung und ins Firmenjournal.",
+      "submit": "Diese Kurse stornieren",
+      "sending": "Wird storniert…",
+      "done": "Storniert: {cancelled} · Personen benachrichtigt: {notified}",
+      "error": {
+        "unauth": "Zuerst anmelden",
+        "forbidden": "Keine Berechtigung, den Plan zu verwalten",
+        "not_found": "Nicht gefunden",
+        "offer_not_found": "Dieses Unternehmen bietet diesen Kurs nicht an",
+        "day_invalid": "Beide Termine auswählen",
+        "range_backwards": "Das Ende des Zeitraums liegt vor dessen Beginn",
+        "range_too_long": "Der Zeitraum ist länger als 90 Tage",
+        "reason_required": "Kurz angeben, warum die Kurse storniert werden",
+        "range_empty": "Keine bevorstehenden Kurse fallen in diesen Zeitraum",
+        "too_many": "Mehr als 100 Kurse fallen hinein — Zeitraum aufteilen"
+      }
+    }
   },
   "passes": {
     "state": {

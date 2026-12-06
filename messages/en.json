@@ -4035,6 +4035,18 @@
         "body": "{company} · “{name}”\n{when}\n{place}",
         "link": "Stream link: {url}",
         "linkSoon": "The stream link appears in your cabinet {min} min before the start."
+      },
+      "cancelledBatch": {
+        "subject": "Classes cancelled: {name}",
+        "body": "{company} cancelled classes “{name}” between {from} and {to}. Your bookings cancelled: {count}.\n\nReason: {reason}"
+      },
+      "waitlistOffer": {
+        "subject": "A place freed up: {name}",
+        "body": "A place freed up at “{name}” ({company}), {when}.\n\nIt is held for you until {until}. Take it in your cabinet, otherwise it goes to the next person in the queue."
+      },
+      "waitlistCancelled": {
+        "subject": "Class cancelled: {name}",
+        "body": "You were in the queue for “{name}” ({company}), {when}. {company} cancelled this class, so the queue is closed.\n\nReason: {reason}"
       }
     },
     "passes": {
@@ -5298,7 +5310,8 @@
       "platform_invalid": "Pick a platform from the list.",
       "platform_name_required": "Name the platform you use.",
       "live_url_invalid": "The stream link must start with https://.",
-      "opens_invalid": "Minutes before the start: a whole number from 0 to 1440."
+      "opens_invalid": "Minutes before the start: a whole number from 0 to 1440.",
+      "cancel_cutoff_invalid": "Free cancellation: whole hours from 1 to 168"
     },
     "unitsForKind": "Fits this type",
     "unitsAll": "All units",
@@ -5320,6 +5333,12 @@
       "url": "Permanent room link",
       "note": "The link is shown only to people who booked, and only {min} min before the start unless you set your own number. A link for one particular class can be set in the schedule form and wins over this one.",
       "noOwnPlatform": "Trientes has no video calls of its own yet, so the stream runs on an outside platform."
+    },
+    "cancel": {
+      "heading": "Cancellation of bookings",
+      "cutoff": "Free cancellation, hours before the start",
+      "policy": "Your cancellation rules in your own words",
+      "note": "Booking can always be cancelled before the class starts — a dead place is worse than a freed one. A later cancellation is marked for you, and your rules apply outside the platform: the platform holds no money and charges no fee."
     }
   },
   "warehouses": {
@@ -5678,7 +5697,10 @@
       "PRODUCT_REPLACEMENT_CLEARED": "Newer-model link removed",
       "PRODUCT_RECALL_DECLARED": "Batch recall declared",
       "PRODUCT_RECALL_LIFTED": "Batch recall lifted",
-      "PRODUCT_RECALL_CHECKED": "Confirmed none of the recalled batches are held"
+      "PRODUCT_RECALL_CHECKED": "Confirmed none of the recalled batches are held",
+      "PRODUCT_VARIANT_ADDED": "Variant added",
+      "PRODUCT_VARIANT_UPDATED": "Variant updated",
+      "CLASS_SLOTS_CANCELLED": "Classes cancelled for a period"
     }
   },
   "cabinetTasks": {
@@ -7887,7 +7909,51 @@
       "publicHint": "Online class: the stream link appears in your cabinet {min} min before the start.",
       "publicNoLink": "Online class: the seller has not given a stream link yet.",
       "ticketHint": "The stream link is in your cabinet, under “My classes”, {min} min before the start — not on this ticket."
-    }
+    },
+    "cancelBy": "Free cancellation until {at} ({hours} h before the start)",
+    "cancel": {
+      "freeUntil": "Free cancellation until {at}",
+      "lateNow": "Cancelling now is late: the seller may apply their own rules. Payment is handled by the seller, outside the platform.",
+      "wasLate": "Cancelled after the free-cancellation deadline"
+    },
+    "waitlist": {
+      "heading": "Waiting for a place",
+      "join": "Join the waiting list",
+      "joining": "Joining…",
+      "hint": "If someone cancels, the place is held for you for 60 minutes and we write to you.",
+      "queue": "Waiting for a place: {count}",
+      "position": "Your place in the queue: {position}",
+      "offered": "A place is held for you until {until} — take it or it goes to the next person",
+      "accept": "Take the place",
+      "accepting": "Taking…",
+      "leave": "Leave the queue",
+      "blocked": {
+        "no_capacity": "Places here are not limited — just book",
+        "slot_cancelled": "This class was cancelled",
+        "slot_started": "This class has already started",
+        "seats_available": "There are free places — just book",
+        "already_booked": "You are booked for this class",
+        "already_waiting": "You are already in the queue",
+        "too_many": "You are already waiting for 10 classes — leave one queue to join another",
+        "slot_crowded": "The queue for this class is full"
+      },
+      "error": {
+        "unauth": "Sign in first",
+        "forbidden": "The waiting list is not available here",
+        "not_found": "This class is no longer on sale",
+        "no_capacity": "Places here are not limited — just book",
+        "slot_cancelled": "This class was cancelled",
+        "slot_started": "This class has already started",
+        "seats_available": "A place has just freed up — book it",
+        "already_booked": "You are already booked for this class",
+        "already_waiting": "You are already in the queue",
+        "too_many": "You are already waiting for 10 classes",
+        "slot_crowded": "The queue for this class is full",
+        "not_waiting": "You are not in this queue any more",
+        "offer_expired": "The hold has expired — the place went to the next person"
+      }
+    },
+    "cancelNoFree": "No free cancellation left: the class starts sooner than the {hours} h deadline"
   },
   "cabinetClasses": {
     "title": "Class schedule",
@@ -7984,7 +8050,40 @@
     },
     "seatsUnlimited": "Booked: {booked} · places not limited",
     "liveUrlShown": "Stream link: {url}",
-    "liveUrlMissing": "No stream link — neither on this class nor in your offer."
+    "liveUrlMissing": "No stream link — neither on this class nor in your offer.",
+    "waiting": "waiting: {count}",
+    "waitlistHeading": "Waiting list · {count}",
+    "waitlistOffered": "Place held for them",
+    "waitlistPosition": "In the queue: {position}",
+    "lateCancel": "Cancelled after the free-cancellation deadline",
+    "range": {
+      "heading": "Cancel classes for a period",
+      "hint": "Holidays, a break, a closed studio: one period, one reason, one message per person.",
+      "product": "Class",
+      "from": "From",
+      "to": "To",
+      "timezoneNote": "Days are counted in the local time of each class.",
+      "check": "Check what falls in",
+      "checking": "Checking…",
+      "preview": "Classes to cancel: {slots} · bookings: {bookings} · on the waiting list: {waiting} · days: {days}",
+      "reason": "Reason for everyone affected",
+      "reasonNote": "The reason goes to everyone booked and into the company journal.",
+      "submit": "Cancel these classes",
+      "sending": "Cancelling…",
+      "done": "Cancelled: {cancelled} · people notified: {notified}",
+      "error": {
+        "unauth": "Sign in first",
+        "forbidden": "You do not have the right to run the schedule",
+        "not_found": "Not found",
+        "offer_not_found": "This company does not sell that class",
+        "day_invalid": "Pick both dates",
+        "range_backwards": "The end of the period is before its start",
+        "range_too_long": "The period is longer than 90 days",
+        "reason_required": "Say briefly why the classes are cancelled",
+        "range_empty": "No upcoming classes fall into this period",
+        "too_many": "More than 100 classes fall in — split the period"
+      }
+    }
   },
   "passes": {
     "state": {

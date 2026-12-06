@@ -4035,6 +4035,18 @@
         "body": "{company} · “{name}”\n{when}\n{place}",
         "link": "스트림 링크: {url}",
         "linkSoon": "스트림 링크는 시작 {min}분 전에 내 계정에 표시됩니다."
+      },
+      "cancelledBatch": {
+        "subject": "수업 취소됨: {name}",
+        "body": "{company}에서 {from}부터 {to}까지 “{name}” 수업을 취소했습니다. 취소된 예약: {count}.\n\n사유: {reason}"
+      },
+      "waitlistOffer": {
+        "subject": "자리가 났습니다: {name}",
+        "body": "“{name}”({company})에 자리가 났습니다, {when}.\n\n{until}까지 귀하를 위해 확보됩니다. 내 캐비닛에서 받아가세요, 그렇지 않으면 대기열의 다음 사람에게 넘어갑니다."
+      },
+      "waitlistCancelled": {
+        "subject": "수업 취소: {name}",
+        "body": "귀하는 “{name}”({company}) 대기열에 있었습니다, {when}. {company}에서 이 수업을 취소하여 대기열이 종료되었습니다.\n\n사유: {reason}"
       }
     },
     "passes": {
@@ -5298,7 +5310,8 @@
       "platform_invalid": "목록에서 플랫폼을 선택하세요.",
       "platform_name_required": "사용하는 플랫폼의 이름을 입력하세요.",
       "live_url_invalid": "스트림 링크는 https://로 시작해야 합니다.",
-      "opens_invalid": "시작 전 분: 0에서 1440 사이의 정수."
+      "opens_invalid": "시작 전 분: 0에서 1440 사이의 정수.",
+      "cancel_cutoff_invalid": "무료 취소: 1~168시간(정수 시간)"
     },
     "unitsForKind": "이 유형에 맞음",
     "unitsAll": "모든 단위",
@@ -5320,6 +5333,12 @@
       "url": "영구 방 링크",
       "note": "링크는 예약한 사람에게만 표시되며, 사용자 지정 분 수를 설정하지 않는 한 시작 {min}분 전에만 표시됩니다. 특정 수업 하나에 대한 링크는 일정 양식에서 설정할 수 있으며 여기에서 설정한 값보다 우선합니다.",
       "noOwnPlatform": "Trientes에는 아직 자체 영상통화 기능이 없어, 스트림은 외부 플랫폼에서 진행됩니다."
+    },
+    "cancel": {
+      "heading": "예약 취소",
+      "cutoff": "무료 취소, 시작 전 시간",
+      "policy": "취소 규정을 직접 설명하세요",
+      "note": "수업 시작 전에는 언제든지 취소할 수 있습니다 — 빈자리를 묶어두는 것보다 비워두는 편이 낫습니다. 늦은 취소는 표시되며, 플랫폼 밖에서는 귀하의 규정이 적용됩니다: 플랫폼은 돈을 보관하지 않고 수수료를 부과하지 않습니다."
     }
   },
   "warehouses": {
@@ -5678,7 +5697,10 @@
       "PRODUCT_REPLACEMENT_CLEARED": "새 모델 링크가 제거됨",
       "PRODUCT_RECALL_DECLARED": "배치 리콜 선언됨",
       "PRODUCT_RECALL_LIFTED": "배치 리콜 해제됨",
-      "PRODUCT_RECALL_CHECKED": "리콜 대상 배치를 보유하지 않음이 확인됨"
+      "PRODUCT_RECALL_CHECKED": "리콜 대상 배치를 보유하지 않음이 확인됨",
+      "PRODUCT_VARIANT_ADDED": "변형 추가됨",
+      "PRODUCT_VARIANT_UPDATED": "변형 업데이트됨",
+      "CLASS_SLOTS_CANCELLED": "일정 기간 수업이 취소됨"
     }
   },
   "cabinetTasks": {
@@ -7887,7 +7909,51 @@
       "publicHint": "온라인 수업: 시작 {min}분 전에 스트림 링크가 내 계정에 표시됩니다.",
       "publicNoLink": "온라인 수업: 판매자가 아직 스트림 링크를 제공하지 않았습니다.",
       "ticketHint": "스트림 링크는 시작 {min}분 전에 내 계정의 “내 수업”에 있습니다 — 이 티켓에는 없습니다."
-    }
+    },
+    "cancelBy": "무료 취소 마감 {at} (시작 {hours}시간 전)",
+    "cancel": {
+      "freeUntil": "무료 취소 마감 {at}",
+      "lateNow": "지금 취소하기엔 늦었습니다: 판매자가 자체 규정을 적용할 수 있습니다. 결제는 플랫폼 밖에서 판매자가 처리합니다.",
+      "wasLate": "무료 취소 마감 후에 취소됨"
+    },
+    "waitlist": {
+      "heading": "자리 대기",
+      "join": "대기목록 참여",
+      "joining": "참여 중…",
+      "hint": "누군가가 취소하면, 자리를 60분 동안 보류해 드리고 연락드립니다.",
+      "queue": "자리 대기: {count}",
+      "position": "대기 순번: {position}",
+      "offered": "{until}까지 자리가 보류됩니다 — 지금 잡지 않으면 다음 사람에게 넘어갑니다",
+      "accept": "자리 잡기",
+      "accepting": "수락 중…",
+      "leave": "대기열 나가기",
+      "blocked": {
+        "no_capacity": "여긴 좌석이 제한되지 않습니다 — 그냥 예약하세요",
+        "slot_cancelled": "이 수업은 취소되었습니다",
+        "slot_started": "이 수업은 이미 시작되었습니다",
+        "seats_available": "빈자리가 있습니다 — 그냥 예약하세요",
+        "already_booked": "이 수업을 이미 예약했습니다",
+        "already_waiting": "이미 대기 중입니다",
+        "too_many": "이미 10개의 수업을 대기 중입니다 — 다른 대기열에 참여하려면 하나를 나가세요",
+        "slot_crowded": "이 수업의 대기열이 가득 찼습니다"
+      },
+      "error": {
+        "unauth": "먼저 로그인하세요",
+        "forbidden": "여기서는 대기 목록을 사용할 수 없습니다",
+        "not_found": "이 수업은 더 이상 판매 중이 아닙니다",
+        "no_capacity": "여기는 자리 제한이 없습니다 — 바로 예약하세요",
+        "slot_cancelled": "이 수업은 취소되었습니다",
+        "slot_started": "이 수업은 이미 시작되었습니다",
+        "seats_available": "방금 자리가 났습니다 — 예약하세요",
+        "already_booked": "이미 이 수업을 예약하셨습니다",
+        "already_waiting": "이미 대기열에 있습니다",
+        "too_many": "이미 10개의 수업을 대기 중입니다",
+        "slot_crowded": "이 수업의 대기열이 가득 찼습니다",
+        "not_waiting": "더 이상 이 대기열에 있지 않습니다",
+        "offer_expired": "보류 시간이 만료되었습니다 — 자리가 다음 사람에게 넘어갔습니다"
+      }
+    },
+    "cancelNoFree": "무료 취소 불가: 수업 시작이 {hours} h 마감 시한보다 임박합니다"
   },
   "cabinetClasses": {
     "title": "수업 일정",
@@ -7984,7 +8050,40 @@
     },
     "seatsUnlimited": "예약: {booked} · 인원 제한 없음",
     "liveUrlShown": "스트림 링크: {url}",
-    "liveUrlMissing": "스트림 링크가 없습니다 — 이 수업에도, 내 제안에도 없습니다."
+    "liveUrlMissing": "스트림 링크가 없습니다 — 이 수업에도, 내 제안에도 없습니다.",
+    "waiting": "대기: {count}",
+    "waitlistHeading": "대기 목록 · {count}",
+    "waitlistOffered": "해당 인원을 위해 자리 보류",
+    "waitlistPosition": "대기 순번: {position}",
+    "lateCancel": "무료 취소 마감 이후에 취소됨",
+    "range": {
+      "heading": "기간별로 수업 취소",
+      "hint": "휴일, 휴식, 스튜디오 휴업: 한 기간, 한 가지 이유, 1인당 한 메시지.",
+      "product": "수업",
+      "from": "시작",
+      "to": "종료",
+      "timezoneNote": "일수는 각 수업의 현지 시간으로 계산됩니다.",
+      "check": "무엇이 포함되는지 확인",
+      "checking": "확인 중…",
+      "preview": "취소할 수업: {slots} · 예약: {bookings} · 대기: {waiting} · 일수: {days}",
+      "reason": "영향받는 모든 사람에게 보낼 이유",
+      "reasonNote": "이유는 모든 예약자에게 전송되고 회사 저널에 기록됩니다.",
+      "submit": "이 수업들 취소",
+      "sending": "취소 중…",
+      "done": "취소됨: {cancelled} · 알림 발송 인원: {notified}",
+      "error": {
+        "unauth": "먼저 로그인하세요",
+        "forbidden": "일정을 운영할 권한이 없습니다",
+        "not_found": "찾을 수 없음",
+        "offer_not_found": "이 회사는 해당 수업을 판매하지 않습니다",
+        "day_invalid": "두 날짜를 모두 선택하세요",
+        "range_backwards": "기간의 종료가 시작보다 이전입니다",
+        "range_too_long": "기간이 90일을 초과합니다",
+        "reason_required": "수업을 취소하는 이유를 간단히 적어주세요",
+        "range_empty": "예정된 수업이 이 기간에 해당하지 않습니다",
+        "too_many": "100개가 넘는 수업이 포함됩니다 — 기간을 나누세요"
+      }
+    }
   },
   "passes": {
     "state": {

@@ -56,6 +56,9 @@ describe("validateOffer", () => {
       livePlatformCustom: null,
       liveUrl: null,
       liveOpensMin: null,
+      // Срок отмены записи (слайс EA): молчание продавца правилом не является.
+      cancelCutoffHours: null,
+      cancelPolicy: null,
       },
     });
   });

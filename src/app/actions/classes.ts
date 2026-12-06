@@ -17,15 +17,25 @@ import {
   canMarkAttendance,
   cancelBookingAllowed,
   expandSeries,
+  isLateCancel,
   slotCancellable,
   slotManagedBy,
   type SeriesReason,
 } from "@/lib/classes/rules";
+import { MAX_RANGE_CANCEL, rangeContains, rangeWindow, slotLocalDay, validateRange, type RangeReason } from "@/lib/classes/range";
+import { offerAcceptable, waitlistAllowed, type WaitlistReason } from "@/lib/classes/waitlist";
+import { handoffSeat } from "@/lib/classes/handoff";
 import { generateTicketToken, hashTicketToken, ticketUrl } from "@/lib/classes/ticket";
 import { validateLive } from "@/lib/classes/live";
 import { AUTO_REVERT_REASONS, markAllowed, type MarkReason } from "@/lib/passes/rules";
 import { pickLocale } from "@/lib/locales";
-import { notifyInstructorAssigned, notifySlotCancelled } from "@/lib/classes/notify";
+import {
+  notifyInstructorAssigned,
+  notifySlotCancelled,
+  notifySlotsCancelledBatch,
+  notifyWaitlistCancelled,
+  notifyWaitlistOffer,
+} from "@/lib/classes/notify";
 
 /**
  * Расписание занятий (слайс DI, ТЗ WPP 4/7/11).
@@ -239,6 +249,8 @@ export async function cancelClassSlot(input: {
       product: { select: { name: true } },
       company: { select: { displayName: true } },
       bookings: { where: { status: "BOOKED" }, select: { id: true, userId: true } },
+      /// Ждущие места (слайс EA): им причитается своя весть — записи у них не было.
+      waitlist: { where: { status: { in: ["WAITING", "OFFERED"] } }, select: { id: true, userId: true } },
     },
   });
   if (!slot) return { ok: false, reason: "not_found" };
@@ -264,6 +276,12 @@ export async function cancelClassSlot(input: {
     await tx.classBooking.updateMany({
       where: { slotId: slot.id, status: "BOOKED" },
       data: { status: "CANCELLED", cancelledAt: new Date(), cancelledBySeller: true },
+    });
+    // Очередь гаснет вместе с занятием (слайс EA): обещанное место относилось именно к
+    // нему, и держать его дальше нечему.
+    await tx.classWaitlist.updateMany({
+      where: { slotId: slot.id, status: { in: ["WAITING", "OFFERED"] } },
+      data: { status: "EXPIRED", holdUntil: null },
     });
     // Занятие отменил продавец — значит посещения, списанные с абонементов на него,
     // возвращаются всем (слайс DJ): человек не виноват, что занятие не состоялось.
@@ -291,6 +309,13 @@ export async function cancelClassSlot(input: {
 
   await notifySlotCancelled({
     userIds: slot.bookings.map((b) => b.userId),
+    productName: slot.product.name,
+    companyName: slot.company.displayName,
+    slot: { startsAt: slot.startsAt, endsAt: slot.endsAt, timezone: slot.timezone },
+    reason,
+  });
+  await notifyWaitlistCancelled({
+    userIds: slot.waitlist.map((w) => w.userId),
     productName: slot.product.name,
     companyName: slot.company.displayName,
     slot: { startsAt: slot.startsAt, endsAt: slot.endsAt, timezone: slot.timezone },
@@ -494,6 +519,14 @@ export async function bookClassSlot(input: {
         bookingId = row.id;
       }
 
+      // Своя строка очереди закрывается записью (слайс EA): место получено, ждать нечего.
+      // Если это принятое приглашение — она уже `CONVERTED`, и условие по статусу её не
+      // тронет второй раз.
+      await tx.classWaitlist.updateMany({
+        where: { slotId: slot.id, userId, status: { in: ["WAITING", "OFFERED"] } },
+        data: { status: "CONVERTED", holdUntil: null },
+      });
+
       if (pass) {
         const after = await tx.pass.update({
           where: { id: pass.id },
@@ -532,7 +565,7 @@ export async function bookClassSlot(input: {
 /** Снять свою запись — до начала занятия. Освободившееся место возвращается в слот. */
 export async function cancelClassBooking(input: {
   bookingId: string;
-}): Promise<{ ok: true } | Fail<"too_late">> {
+}): Promise<{ ok: true; late: boolean } | Fail<"too_late">> {
   const userId = await viewer();
   if (!userId) return { ok: false, reason: "unauth" };
 
@@ -542,23 +575,49 @@ export async function cancelClassBooking(input: {
       id: true,
       userId: true,
       status: true,
-      slot: { select: { id: true, status: true, startsAt: true, capacity: true, bookedSeats: true } },
+      slot: {
+        select: {
+          id: true,
+          status: true,
+          startsAt: true,
+          endsAt: true,
+          timezone: true,
+          capacity: true,
+          bookedSeats: true,
+          product: { select: { name: true } },
+          company: { select: { displayName: true } },
+          offer: { select: { cancelCutoffHours: true } },
+        },
+      },
     },
   });
   if (!booking || booking.userId !== userId) return { ok: false, reason: "not_found" };
-  if (!cancelBookingAllowed(booking, booking.slot, new Date())) return { ok: false, reason: "too_late" };
+  const now = new Date();
+  if (!cancelBookingAllowed(booking, booking.slot, now)) return { ok: false, reason: "too_late" };
+
+  // Поздняя отмена не запрещается, а помечается снимком (слайс EA): отменить можно всегда
+  // до начала — освободившееся место лучше мёртвого (решение DI), — а продавец по этой
+  // пометке применяет своё правило, вне платформы.
+  const late = isLateCancel(booking.slot, booking.slot.offer.cancelCutoffHours, now);
+  let handoff: { userId: string; holdUntil: Date } | null = null;
 
   await prisma.$transaction(async (tx) => {
     await tx.classBooking.update({
       where: { id: booking.id },
-      data: { status: "CANCELLED", cancelledAt: new Date(), cancelledBySeller: false },
+      data: { status: "CANCELLED", cancelledAt: now, cancelledBySeller: false, lateCancel: late },
     });
-    // Счётчик не уходит в минус: отрицательных занятых мест не бывает, а расхождение
-    // здесь означало бы дефект, а не состояние (правило сверки остатков BC).
-    await tx.classSlot.update({
-      where: { id: booking.slot.id },
-      data: { bookedSeats: { decrement: booking.slot.bookedSeats > 0 ? 1 : 0 } },
-    });
+    // Место идёт первому в очереди, и тогда счётчик **не уменьшается**: оно перешло из
+    // записи в удержание, то есть занято по-прежнему (слайс EA). Передать некому —
+    // освобождаем обычным путём; счётчик не уходит в минус (правило сверки BC).
+    const seat = await handoffSeat(tx, booking.slot, now);
+    if (seat.kind === "offered") {
+      handoff = { userId: seat.userId, holdUntil: seat.holdUntil };
+    } else {
+      await tx.classSlot.update({
+        where: { id: booking.slot.id },
+        data: { bookedSeats: { decrement: booking.slot.bookedSeats > 0 ? 1 : 0 } },
+      });
+    }
     // Посещение, которым была покрыта запись, возвращается в абонемент (слайс DJ):
     // человек передумал до начала, место освободилось. Неявка посещение **не**
     // возвращает — место держали. Пометка, а не удаление строки: журналы неизменяемы.
@@ -577,9 +636,20 @@ export async function cancelClassBooking(input: {
     }
   });
 
+  if (handoff) {
+    const seat: { userId: string; holdUntil: Date } = handoff;
+    await notifyWaitlistOffer({
+      userId: seat.userId,
+      productName: booking.slot.product.name,
+      companyName: booking.slot.company.displayName,
+      slot: booking.slot,
+      holdUntil: seat.holdUntil,
+    });
+  }
+
   revalidatePath("/cabinet/classes");
   revalidatePath("/cabinet/passes");
-  return { ok: true };
+  return { ok: true, late };
 }
 
 /**
@@ -610,4 +680,398 @@ export async function issueTicketLink(input: {
     data: { ticketHash: hashTicketToken(token) },
   });
   return { ok: true, url: ticketUrl(pickLocale(input.locale), token) };
+}
+
+/**
+ * Исключения серии — снятие занятий **за период** (слайс EA, ТЗ «Расписание: слоты,
+ * повторы, исключения»).
+ *
+ * Диапазон — слепое действие: человек не видит, что попадёт, поэтому форма сперва
+ * спрашивает числа (`previewClassSlotRange`), и только потом даёт кнопку. Решающий счёт
+ * идёт здесь: между предпросмотром и нажатием слот мог появиться.
+ */
+export type RangeCancelReason = RangeReason | "offer_not_found" | "reason_required" | "range_empty" | "too_many";
+
+/** Что попадёт в период: занятий, записей и ждущих. Чтение, ничего не меняет. */
+export async function previewClassSlotRange(input: {
+  companyId: string;
+  productId: string;
+  from: string;
+  to: string;
+}): Promise<
+  | { ok: true; slots: number; bookings: number; waiting: number; days: number }
+  | Fail<RangeReason | "offer_not_found">
+> {
+  const g = await scheduleGate(input.companyId);
+  if (!g.userId) return { ok: false, reason: "unauth" };
+  if (!g.company || !g.canEdit) return { ok: false, reason: "forbidden" };
+  const range = validateRange(input.from, input.to);
+  if (!range.ok) return { ok: false, reason: range.reason };
+
+  const picked = await pickSlotsInRange(g, input.productId, range.value.from, range.value.to);
+  if (!picked.ok) return { ok: false, reason: picked.reason };
+  return {
+    ok: true,
+    slots: picked.slots.length,
+    bookings: picked.slots.reduce((n, s) => n + s.bookings.length, 0),
+    waiting: picked.slots.reduce((n, s) => n + s.waitlist.length, 0),
+    days: range.value.days,
+  };
+}
+
+/**
+ * Отбор занятий периода. **День считается в поясе самого занятия** (разбор BN, дословно
+ * повторён в DI): у слотов одного предложения пояса бывают разные, поэтому запрос сужает
+ * широким окном, а точный день решает чистая `slotLocalDay` в коде.
+ */
+async function pickSlotsInRange(
+  g: Awaited<ReturnType<typeof scheduleGate>>,
+  productId: string,
+  from: string,
+  to: string,
+) {
+  const offer = await prisma.productOffer.findUnique({
+    where: { companyId_productId: { companyId: g.company!.id, productId } },
+    select: { id: true, product: { select: { name: true } }, company: { select: { displayName: true } } },
+  });
+  if (!offer) return { ok: false as const, reason: "offer_not_found" as const };
+
+  const window = rangeWindow(from, to);
+  const rows = await prisma.classSlot.findMany({
+    where: {
+      offerId: offer.id,
+      status: "SCHEDULED",
+      startsAt: { gt: new Date(), gte: window.gte, lt: window.lt },
+    },
+    orderBy: { startsAt: "asc" },
+    select: {
+      id: true,
+      startsAt: true,
+      endsAt: true,
+      timezone: true,
+      status: true,
+      pointId: true,
+      instructorUserId: true,
+      bookings: { where: { status: "BOOKED" }, select: { userId: true } },
+      waitlist: { where: { status: { in: ["WAITING", "OFFERED"] } }, select: { userId: true } },
+    },
+  });
+
+  const slots = rows.filter(
+    (r) =>
+      rangeContains(slotLocalDay(r.startsAt, r.timezone), from, to) &&
+      // Участок по точкам сужает и пачку: иначе кладовщик одной точки снял бы занятия
+      // чужого зала (правило BE).
+      pointScopeAllows(g.scope, r.pointId),
+  );
+  return { ok: true as const, offer, slots };
+}
+
+export async function cancelClassSlotRange(input: {
+  companyId: string;
+  productId: string;
+  from: string;
+  to: string;
+  reason: string;
+}): Promise<{ ok: true; cancelled: number; notified: number } | Fail<RangeCancelReason>> {
+  const g = await scheduleGate(input.companyId);
+  if (!g.userId) return { ok: false, reason: "unauth" };
+  if (!g.company || !g.canEdit) return { ok: false, reason: "forbidden" };
+  const range = validateRange(input.from, input.to);
+  if (!range.ok) return { ok: false, reason: range.reason };
+  const reason = input.reason.trim();
+  if (reason.length < MIN_REASON) return { ok: false, reason: "reason_required" };
+
+  const picked = await pickSlotsInRange(g, input.productId, range.value.from, range.value.to);
+  if (!picked.ok) return { ok: false, reason: picked.reason };
+  if (picked.slots.length === 0) return { ok: false, reason: "range_empty" };
+  if (picked.slots.length > MAX_RANGE_CANCEL) return { ok: false, reason: "too_many" };
+
+  const ids = picked.slots.map((s) => s.id);
+  const now = new Date();
+  await prisma.$transaction(async (tx) => {
+    await tx.classSlot.updateMany({
+      where: { id: { in: ids }, status: "SCHEDULED" },
+      data: { status: "CANCELLED", cancelReason: reason, cancelledAt: now },
+    });
+    await tx.classBooking.updateMany({
+      where: { slotId: { in: ids }, status: "BOOKED" },
+      data: { status: "CANCELLED", cancelledAt: now, cancelledBySeller: true },
+    });
+    await tx.classWaitlist.updateMany({
+      where: { slotId: { in: ids }, status: { in: ["WAITING", "OFFERED"] } },
+      data: { status: "EXPIRED", holdUntil: null },
+    });
+    // Посещения абонементов возвращаются по всем снятым занятиям — человек не виноват,
+    // что студия закрылась на праздники (правило DJ, то же, что у одиночной отмены).
+    const visits = await tx.passVisit.findMany({
+      where: { slotId: { in: ids }, revertedAt: null },
+      select: { id: true, passId: true },
+    });
+    for (const v of visits) {
+      const reverted = await tx.passVisit.updateMany({
+        where: { id: v.id, revertedAt: null },
+        data: { revertedAt: now, revertReason: AUTO_REVERT_REASONS[1] },
+      });
+      if (reverted.count > 0) {
+        await tx.pass.update({ where: { id: v.passId }, data: { usedVisits: { decrement: 1 } } });
+      }
+    }
+  });
+
+  await logCompanyAction({
+    companyId: g.company.id,
+    actorUserId: g.userId,
+    action: "CLASS_SLOTS_CANCELLED",
+    subject: `${picked.offer.product.name} · ${range.value.from}…${range.value.to} · ${picked.slots.length}`,
+  });
+
+  // Одна весть на человека, а не весть на занятие: пачка из восьми занятий у пяти
+  // записавшихся — сорок писем об одном решении студии (правило BG/BP/BQ).
+  const perUser = new Map<string, number>();
+  for (const slot of picked.slots) {
+    for (const b of slot.bookings) perUser.set(b.userId, (perUser.get(b.userId) ?? 0) + 1);
+  }
+  await notifySlotsCancelledBatch({
+    perUser,
+    productName: picked.offer.product.name,
+    companyName: picked.offer.company.displayName,
+    from: range.value.from,
+    to: range.value.to,
+    reason,
+  });
+  const waiting = new Set<string>();
+  for (const slot of picked.slots) for (const w of slot.waitlist) waiting.add(w.userId);
+  if (waiting.size > 0) {
+    await notifyWaitlistCancelled({
+      userIds: [...waiting],
+      productName: picked.offer.product.name,
+      companyName: picked.offer.company.displayName,
+      slot: picked.slots[0],
+      reason,
+    });
+  }
+
+  revalidatePath(`/cabinet/companies/${g.company.id}/classes`);
+  return { ok: true, cancelled: picked.slots.length, notified: perUser.size };
+}
+
+/**
+ * Встать в лист ожидания (слайс EA).
+ *
+ * Лист — очередь на **освободившееся** место, поэтому встают в него только там, где мест
+ * нет: при свободном месте надо записываться, и правило отвечает это словами.
+ */
+export async function joinClassWaitlist(input: {
+  slotId: string;
+}): Promise<{ ok: true; position: number } | Fail<WaitlistReason>> {
+  const userId = await viewer();
+  if (!userId) return { ok: false, reason: "unauth" };
+
+  const slot = await prisma.classSlot.findUnique({
+    where: { id: input.slotId },
+    select: {
+      id: true,
+      status: true,
+      startsAt: true,
+      capacity: true,
+      bookedSeats: true,
+      offer: {
+        select: {
+          status: true,
+          recallHoldAt: true,
+          company: { select: { status: true, suspendedAt: true, deletedAt: true } },
+          product: { select: { publishedAt: true, suspendedAt: true, deletedAt: true, mergedIntoId: true, slug: true } },
+        },
+      },
+    },
+  });
+  if (!slot) return { ok: false, reason: "not_found" };
+  // Видимость та же, что у записи: снятое надзором предприятие и черновой паспорт
+  // очередей не предлагают.
+  if (!offerVisible(slot.offer, slot.offer.company, slot.offer.product)) return { ok: false, reason: "not_found" };
+
+  const [mine, myEntry, userEntries, slotEntries] = await Promise.all([
+    prisma.classBooking.findUnique({
+      where: { slotId_userId: { slotId: slot.id, userId } },
+      select: { status: true },
+    }),
+    prisma.classWaitlist.findUnique({
+      where: { slotId_userId: { slotId: slot.id, userId } },
+      select: { id: true, status: true },
+    }),
+    prisma.classWaitlist.count({
+      where: { userId, status: { in: ["WAITING", "OFFERED"] }, slot: { status: "SCHEDULED", startsAt: { gt: new Date() } } },
+    }),
+    prisma.classWaitlist.count({ where: { slotId: slot.id, status: { in: ["WAITING", "OFFERED"] } } }),
+  ]);
+
+  const allowed = waitlistAllowed(slot, {
+    now: new Date(),
+    alreadyBooked: Boolean(mine && mine.status !== "CANCELLED"),
+    alreadyWaiting: Boolean(myEntry && (myEntry.status === "WAITING" || myEntry.status === "OFFERED")),
+    userEntries,
+    slotEntries,
+  });
+  if (!allowed.ok) return { ok: false, reason: allowed.reason };
+
+  // Строка **не удаляется** при уходе (по ней читается, кому место предлагалось), поэтому
+  // возвращение в очередь это обновление прежней строки с новым временем постановки:
+  // ушедший и вернувшийся встаёт в конец, а не на своё прежнее место.
+  const now = new Date();
+  if (myEntry) {
+    await prisma.classWaitlist.update({
+      where: { id: myEntry.id },
+      data: { status: "WAITING", createdAt: now, offeredAt: null, holdUntil: null, leftAt: null },
+    });
+  } else {
+    await prisma.classWaitlist.create({ data: { slotId: slot.id, userId } });
+  }
+
+  revalidatePath(`/product/${slot.offer.product.slug}`);
+  revalidatePath("/cabinet/classes");
+  return { ok: true, position: slotEntries + 1 };
+}
+
+/** Уйти из очереди. Строка остаётся: по ней читается, кому место предлагалось. */
+export async function leaveClassWaitlist(input: {
+  entryId: string;
+}): Promise<{ ok: true } | Fail<"not_waiting">> {
+  const userId = await viewer();
+  if (!userId) return { ok: false, reason: "unauth" };
+  const entry = await prisma.classWaitlist.findUnique({
+    where: { id: input.entryId },
+    select: { id: true, userId: true, status: true, slotId: true, slot: { select: { id: true, status: true, startsAt: true, bookedSeats: true } } },
+  });
+  if (!entry || entry.userId !== userId) return { ok: false, reason: "not_found" };
+  if (entry.status !== "WAITING" && entry.status !== "OFFERED") return { ok: false, reason: "not_waiting" };
+
+  const now = new Date();
+  let handoff: { userId: string; holdUntil: Date } | null = null;
+  const wasOffered = entry.status === "OFFERED";
+  await prisma.$transaction(async (tx) => {
+    const left = await tx.classWaitlist.updateMany({
+      where: { id: entry.id, status: { in: ["WAITING", "OFFERED"] } },
+      data: { status: "LEFT", leftAt: now, holdUntil: null },
+    });
+    if (left.count === 0) return;
+    // Ушёл тот, кому место было обещано — значит место снова свободно: идёт следующему
+    // или возвращается в слот. Ждущий, просто покинувший очередь, мест не держал.
+    if (wasOffered) {
+      const seat = await handoffSeat(tx, entry.slot, now);
+      if (seat.kind === "offered") {
+        handoff = { userId: seat.userId, holdUntil: seat.holdUntil };
+      } else {
+        await tx.classSlot.update({
+          where: { id: entry.slot.id },
+          data: { bookedSeats: { decrement: entry.slot.bookedSeats > 0 ? 1 : 0 } },
+        });
+      }
+    }
+  });
+
+  if (handoff) {
+    const seat: { userId: string; holdUntil: Date } = handoff;
+    const full = await prisma.classSlot.findUnique({
+      where: { id: entry.slot.id },
+      select: {
+        startsAt: true,
+        endsAt: true,
+        timezone: true,
+        product: { select: { name: true } },
+        company: { select: { displayName: true } },
+      },
+    });
+    if (full) {
+      await notifyWaitlistOffer({
+        userId: seat.userId,
+        productName: full.product.name,
+        companyName: full.company.displayName,
+        slot: full,
+        holdUntil: seat.holdUntil,
+      });
+    }
+  }
+
+  revalidatePath("/cabinet/classes");
+  return { ok: true };
+}
+
+/**
+ * Занять обещанное место (слайс EA).
+ *
+ * `bookedSeats` **не меняется**: место уже числится занятым с мгновения передачи. Гонку
+ * двух нажатий и истёкшее на секунду удержание снимает условный `updateMany` — иначе
+ * человек молча получил бы запись на место, которое ушло следующему.
+ */
+export async function acceptClassWaitlistOffer(input: {
+  entryId: string;
+}): Promise<{ ok: true; ticket: string } | Fail<"offer_expired" | "already_booked">> {
+  const userId = await viewer();
+  if (!userId) return { ok: false, reason: "unauth" };
+  const entry = await prisma.classWaitlist.findUnique({
+    where: { id: input.entryId },
+    select: {
+      id: true,
+      userId: true,
+      status: true,
+      holdUntil: true,
+      slot: {
+        select: {
+          id: true,
+          status: true,
+          startsAt: true,
+          capacity: true,
+          bookedSeats: true,
+          offer: { select: { product: { select: { slug: true } } } },
+        },
+      },
+    },
+  });
+  if (!entry || entry.userId !== userId) return { ok: false, reason: "not_found" };
+  if (!offerAcceptable(entry, entry.slot, new Date())) return { ok: false, reason: "offer_expired" };
+
+  const existing = await prisma.classBooking.findUnique({
+    where: { slotId_userId: { slotId: entry.slot.id, userId } },
+    select: { id: true, status: true },
+  });
+  if (existing && existing.status !== "CANCELLED") return { ok: false, reason: "already_booked" };
+
+  const token = generateTicketToken();
+  const now = new Date();
+  try {
+    await prisma.$transaction(async (tx) => {
+      const taken = await tx.classWaitlist.updateMany({
+        where: { id: entry.id, status: "OFFERED", holdUntil: { gt: now } },
+        data: { status: "CONVERTED", holdUntil: null },
+      });
+      if (taken.count === 0) throw new Error("offer_expired");
+      if (existing) {
+        await tx.classBooking.update({
+          where: { id: existing.id },
+          data: {
+            status: "BOOKED",
+            ticketHash: hashTicketToken(token),
+            cancelledAt: null,
+            cancelledBySeller: false,
+            lateCancel: false,
+            markedAt: null,
+            markedById: null,
+            remindedAt: null,
+          },
+        });
+      } else {
+        await tx.classBooking.create({
+          data: { slotId: entry.slot.id, userId, ticketHash: hashTicketToken(token) },
+        });
+      }
+    });
+  } catch (e) {
+    if (e instanceof Error && e.message === "offer_expired") return { ok: false, reason: "offer_expired" };
+    throw e;
+  }
+
+  revalidatePath(`/product/${entry.slot.offer.product.slug}`);
+  revalidatePath("/cabinet/classes");
+  return { ok: true, ticket: token };
 }

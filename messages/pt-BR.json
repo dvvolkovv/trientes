@@ -4035,6 +4035,18 @@
         "body": "{company} · “{name}”\n{when}\n{place}",
         "link": "Link da transmissão: {url}",
         "linkSoon": "O link da transmissão aparece no seu painel {min} min antes do início."
+      },
+      "cancelledBatch": {
+        "subject": "Aulas canceladas: {name}",
+        "body": "{company} cancelou as aulas “{name}” entre {from} e {to}. Suas reservas canceladas: {count}.\n\nMotivo: {reason}"
+      },
+      "waitlistOffer": {
+        "subject": "Uma vaga ficou disponível: {name}",
+        "body": "Uma vaga ficou disponível em “{name}” ({company}), {when}.\n\nEla está reservada para você até {until}. Aceite no seu painel, caso contrário irá para a próxima pessoa na fila."
+      },
+      "waitlistCancelled": {
+        "subject": "Aula cancelada: {name}",
+        "body": "Você estava na fila para “{name}” ({company}), {when}. {company} cancelou esta aula, portanto a fila está encerrada.\n\nMotivo: {reason}"
       }
     },
     "passes": {
@@ -5298,7 +5310,8 @@
       "platform_invalid": "Escolha uma plataforma da lista.",
       "platform_name_required": "Informe o nome da plataforma que você usa.",
       "live_url_invalid": "O link da transmissão deve começar com https://.",
-      "opens_invalid": "Minutos antes do início: um número inteiro de 0 a 1440."
+      "opens_invalid": "Minutos antes do início: um número inteiro de 0 a 1440.",
+      "cancel_cutoff_invalid": "Cancelamento gratuito: horas inteiras de 1 a 168"
     },
     "unitsForKind": "Compatível com este tipo",
     "unitsAll": "Todas as unidades",
@@ -5320,6 +5333,12 @@
       "url": "Link permanente da sala",
       "note": "O link é mostrado apenas para as pessoas que reservaram, e somente {min} min antes do início, a menos que você defina seu próprio número. Um link para uma aula específica pode ser definido no formulário de agenda e tem precedência sobre este.",
       "noOwnPlatform": "A Trientes ainda não possui videochamadas próprias, então a transmissão ocorre em uma plataforma externa"
+    },
+    "cancel": {
+      "heading": "Cancelamento de reservas",
+      "cutoff": "Cancelamento gratuito, horas antes do início",
+      "policy": "Suas regras de cancelamento com suas próprias palavras",
+      "note": "A reserva pode sempre ser cancelada antes do início da aula — um lugar morto é pior do que um liberado. Um cancelamento tardio fica marcado para você, e suas regras se aplicam fora da plataforma: a plataforma não retém dinheiro e não cobra taxa."
     }
   },
   "warehouses": {
@@ -5678,7 +5697,10 @@
       "PRODUCT_REPLACEMENT_CLEARED": "Link para modelo mais novo removido",
       "PRODUCT_RECALL_DECLARED": "Recall do lote declarado",
       "PRODUCT_RECALL_LIFTED": "Recall do lote revogado",
-      "PRODUCT_RECALL_CHECKED": "Confirmado que nenhum dos lotes recolhidos está em posse"
+      "PRODUCT_RECALL_CHECKED": "Confirmado que nenhum dos lotes recolhidos está em posse",
+      "PRODUCT_VARIANT_ADDED": "Variante adicionada",
+      "PRODUCT_VARIANT_UPDATED": "Variante atualizada",
+      "CLASS_SLOTS_CANCELLED": "Aulas canceladas por um período"
     }
   },
   "cabinetTasks": {
@@ -7887,7 +7909,51 @@
       "publicHint": "Aula online: o link da transmissão aparece no seu painel {min} min antes do início.",
       "publicNoLink": "Aula online: o vendedor ainda não forneceu um link de transmissão.",
       "ticketHint": "O link da transmissão fica no seu painel, em “Minhas aulas”, {min} min antes do início — não neste ingresso."
-    }
+    },
+    "cancelBy": "Cancelamento grátis até {at} ({hours} h antes do início)",
+    "cancel": {
+      "freeUntil": "Cancelamento grátis até {at}",
+      "lateNow": "Cancelar agora é tarde: o vendedor pode aplicar suas próprias regras. O pagamento é feito pelo vendedor, fora da plataforma.",
+      "wasLate": "Cancelado após o prazo de cancelamento grátis"
+    },
+    "waitlist": {
+      "heading": "Aguardando vaga",
+      "join": "Entrar na lista de espera",
+      "joining": "Entrando…",
+      "hint": "Se alguém cancelar, a vaga fica reservada para você por 60 minutos e avisaremos você.",
+      "queue": "Aguardando vaga: {count}",
+      "position": "Sua posição na fila: {position}",
+      "offered": "Uma vaga está reservada para você até {until} — aceite a vaga ou ela irá para a próxima pessoa",
+      "accept": "Aceitar a vaga",
+      "accepting": "Aceitando…",
+      "leave": "Sair da fila",
+      "blocked": {
+        "no_capacity": "As vagas aqui não são limitadas — é só reservar",
+        "slot_cancelled": "Esta aula foi cancelada",
+        "slot_started": "Esta aula já começou",
+        "seats_available": "Há vagas disponíveis — é só reservar",
+        "already_booked": "Você já reservou esta aula",
+        "already_waiting": "Você já está na fila",
+        "too_many": "Você já está aguardando 10 aulas — saia de uma fila para entrar em outra",
+        "slot_crowded": "A fila para esta aula está cheia"
+      },
+      "error": {
+        "unauth": "Faça login primeiro",
+        "forbidden": "A lista de espera não está disponível aqui",
+        "not_found": "Esta aula não está mais à venda",
+        "no_capacity": "As vagas aqui não são limitadas — é só reservar",
+        "slot_cancelled": "Esta aula foi cancelada",
+        "slot_started": "Esta aula já começou",
+        "seats_available": "Acabou de abrir uma vaga — reserve",
+        "already_booked": "Você já reservou esta aula",
+        "already_waiting": "Você já está na fila",
+        "too_many": "Você já está aguardando por 10 aulas",
+        "slot_crowded": "A fila desta aula está cheia",
+        "not_waiting": "Você não está mais nesta fila",
+        "offer_expired": "A reserva temporária expirou — a vaga foi para a próxima pessoa"
+      }
+    },
+    "cancelNoFree": "Não há mais cancelamento gratuito: a aula começa antes do prazo de {hours} h"
   },
   "cabinetClasses": {
     "title": "Agenda de aulas",
@@ -7984,7 +8050,40 @@
     },
     "seatsUnlimited": "Reservadas: {booked} · vagas não são limitadas",
     "liveUrlShown": "Link da transmissão: {url}",
-    "liveUrlMissing": "Sem link da transmissão — nem nesta aula nem na sua oferta."
+    "liveUrlMissing": "Sem link da transmissão — nem nesta aula nem na sua oferta.",
+    "waiting": "na fila: {count}",
+    "waitlistHeading": "Lista de espera · {count}",
+    "waitlistOffered": "Vaga reservada para a pessoa",
+    "waitlistPosition": "Na fila: {position}",
+    "lateCancel": "Cancelado após o prazo de cancelamento gratuito",
+    "range": {
+      "heading": "Cancelar aulas por um período",
+      "hint": "Férias, uma pausa, um estúdio fechado: um período, um motivo, uma mensagem por pessoa.",
+      "product": "Aula",
+      "from": "De",
+      "to": "Até",
+      "timezoneNote": "Os dias são contados no horário local de cada aula.",
+      "check": "Conferir o que entra",
+      "checking": "Verificando…",
+      "preview": "Aulas a cancelar: {slots} · reservas: {bookings} · na fila: {waiting} · dias: {days}",
+      "reason": "Motivo para todos os afetados",
+      "reasonNote": "O motivo vai para todos com reserva e para o diário da empresa.",
+      "submit": "Cancelar estas aulas",
+      "sending": "Cancelando…",
+      "done": "Canceladas: {cancelled} · pessoas notificadas: {notified}",
+      "error": {
+        "unauth": "Faça login primeiro",
+        "forbidden": "Você não tem permissão para operar a agenda",
+        "not_found": "Não encontrado",
+        "offer_not_found": "Esta empresa não vende essa aula",
+        "day_invalid": "Selecione ambas as datas",
+        "range_backwards": "O fim do período é anterior ao início",
+        "range_too_long": "O período é maior que 90 dias",
+        "reason_required": "Diga brevemente por que as aulas foram canceladas",
+        "range_empty": "Nenhuma aula futura se enquadra neste período",
+        "too_many": "Mais de 100 aulas se enquadram — divida o período"
+      }
+    }
   },
   "passes": {
     "state": {
@@ -8089,7 +8188,7 @@
     "payOutside": "O pagamento é feito pelo vendedor, fora da plataforma."
   },
   "cabinetPasses": {
-    "title": "Passes",
+    "title": "Pacotes",
     "subtitle": "Passes que você emitiu: códigos de ativação, visitas e validade.",
     "notListed": "A empresa ainda não está listada, então os compradores não podem ver os passes.",
     "empty": "Ainda não há passes aqui.",

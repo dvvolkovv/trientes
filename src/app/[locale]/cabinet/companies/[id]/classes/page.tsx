@@ -10,6 +10,7 @@ import { readCompanySchedule } from "@/lib/classes/read";
 import { formatSlotTime, seatsLeft } from "@/lib/classes/rules";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { SlotForm, type ClassOfferOption } from "@/components/classes/slot-form";
+import { CancelClassRange } from "@/components/classes/cancel-range";
 
 export const dynamic = "force-dynamic";
 
@@ -78,6 +79,17 @@ export default async function CompanyClassesPage({
     .filter((o) => kindSpec(o.product.kind).meter === "slots")
     .map((o) => ({ productId: o.productId, name: o.product.name, places }));
 
+  // Ждущие места (слайс EA) — одним `groupBy` на экран, а не запросом на строку (дефект
+  // производительности AD).
+  const waitRows = slots.length
+    ? await prisma.classWaitlist.groupBy({
+        by: ["slotId"],
+        where: { slotId: { in: slots.map((s) => s.id) }, status: { in: ["WAITING", "OFFERED"] } },
+        _count: { _all: true },
+      })
+    : [];
+  const waitingOf = new Map(waitRows.map((w) => [w.slotId, w._count._all]));
+
   const listed = company.status === "APPROVED" && !company.suspendedAt;
   const base = `/${locale}/cabinet/companies/${company.id}`;
 
@@ -130,6 +142,7 @@ export default async function CompanyClassesPage({
                     {slot.online ? t("online") : (slot.placeName ?? "—")}
                     {slot.instructorName ? ` · ${slot.instructorName}` : ""}
                     {` · ${slot.timezone}`}
+                    {waitingOf.get(slot.id) ? ` · ${t("waiting", { count: waitingOf.get(slot.id) ?? 0 })}` : ""}
                   </div>
                 </Link>
               </li>
@@ -137,6 +150,18 @@ export default async function CompanyClassesPage({
           })}
         </ul>
       )}
+
+      {/* Исключения серии (слайс EA): «с 24 по 31 декабря занятий нет» — одно действие,
+          один период, одна причина и одна весть человеку. Галочки у каждого занятия
+          отвергнуты: при потолке 200 слотов отпуск на две недели это сорок галочек. */}
+      {canEdit && offers.length > 0 ? (
+        <div className="mb-8">
+          <CancelClassRange
+            companyId={company.id}
+            products={offers.map((o) => ({ id: o.productId, name: o.name }))}
+          />
+        </div>
+      ) : null}
 
       {canEdit ? (
         <section className="rounded-[22px] border border-hairline bg-card p-4">

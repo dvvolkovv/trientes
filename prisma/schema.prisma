@@ -140,6 +140,8 @@ model User {
   classSlotsCreated       ClassSlot[]              @relation("ClassSlotAuthor")
   classBookings           ClassBooking[]           @relation("ClassBookingUser")
   classMarks              ClassBooking[]           @relation("ClassBookingMarker")
+  /// Очередь на освободившееся место (слайс EA).
+  classWaitlist           ClassWaitlist[]          @relation("ClassWaitlistUser")
   passesHeld              Pass[]                   @relation("PassHolder")
   passesIssued            Pass[]                   @relation("PassIssuedBy")
   passVisitsMarked        PassVisit[]              @relation("PassVisitMarker")
@@ -2854,7 +2856,7 @@ model Rubric {
   categoryKey String?
 
   /// Ключи полей из библиотеки (`src/lib/rubrics/field-library.ts`) — шаблон направления.
-  fieldKeys String[]
+  fieldKeys    String[]
   /// [{ key, label, type, unit?, options? }] — свои поля администратора. Название
   /// показывается как есть, без перевода, и это сказано на экране (приём «своей рубрики» BV).
   customFields Json?
@@ -2863,7 +2865,7 @@ model Rubric {
   /// начинает слайс трёх видов в одном паспорте — так и написано в экране администратора.
   formats String[]
 
-  sortOrder Int @default(0)
+  sortOrder  Int       @default(0)
   /// Архив, а не удаление: по архивному направлению остаются живые паспорта (правило BC).
   archivedAt DateTime?
 
@@ -3094,7 +3096,6 @@ model Warehouse {
   point   CompanyPoint? @relation(fields: [pointId], references: [id], onDelete: SetNull)
   online  Boolean       @default(false)
 
-
   countryCode String?
   address     String?
   note        String? @db.Text
@@ -3311,6 +3312,15 @@ model ProductOffer {
   /// За сколько минут до начала ссылка раскрывается записавшемуся. Пусто — умолчание
   /// `LIVE_OPENS_DEFAULT_MIN`. Ноль законен («ровно к началу»).
   liveOpensMin       Int?
+
+  /// Срок своевременной отмены записи, часов до начала (слайс EA, ТЗ «Отмена: срок
+  /// бесплатной отмены, штраф»). Отменить можно **всегда** до начала — освободившееся
+  /// место лучше мёртвого (решение DI), — но отмена позже этого срока помечается на
+  /// записи снимком `lateCancel`, и человек предупреждён словами. Пусто — срока нет.
+  cancelCutoffHours Int?
+  /// Правила отмены словами продавца: штраф, перенос, возврат. Своего числа штрафа мы не
+  /// считаем и не показываем — платежа по позиции нет ни одного (решения CK, BD).
+  cancelPolicy      String? @db.Text
 
   /// Расписание занятий этого предложения (слайс DI): у занятия расписание и есть наличие.
   slots ClassSlot[]
@@ -4788,7 +4798,7 @@ model ClassSlot {
   /// Занятые места — счётчик рядом с ёмкостью. Проверка идёт дважды: до записи, чтобы
   /// отказать словами, и после `increment` внутри транзакции, потому что проверка «до»
   /// под двумя одновременными записями пропускает обе (приём `applyDeltas` в BC).
-  bookedSeats Int @default(0)
+  bookedSeats Int  @default(0)
 
   /// Зал: своя одобренная точка предприятия. Связь рвётся, а не каскадит — снос точки не
   /// должен стирать проведённые занятия и их записи.
@@ -4819,8 +4829,10 @@ model ClassSlot {
   updatedAt DateTime @updatedAt
 
   bookings   ClassBooking[]
+  /// Очередь на освободившееся место (слайс EA).
+  waitlist   ClassWaitlist[]
   /// Посещения, списанные с абонементов на этом занятии (слайс DJ).
-  passVisits PassVisit[]    @relation("PassVisitSlot")
+  passVisits PassVisit[]     @relation("PassVisitSlot")
 
   @@index([offerId, startsAt])
   @@index([productId, status, startsAt])
@@ -4852,6 +4864,10 @@ model ClassBooking {
   cancelledAt       DateTime?
   /// Отменил продавец (слот снят) или сам человек: покупателю это разные вести.
   cancelledBySeller Boolean   @default(false)
+  /// Отмена позже срока своевременной отмены (слайс EA). **Снимок**, а не вывод задним
+  /// числом: срок продавец меняет, а то, что отмена была поздней, — неизменяемый факт
+  /// (приём снимка ставки кэшбэка в CK).
+  lateCancel        Boolean   @default(false)
 
   markedAt   DateTime?
   markedById String?
@@ -4881,6 +4897,55 @@ enum ClassBookingStatus {
   CANCELLED
   ATTENDED
   NO_SHOW
+}
+
+/// Очередь на освободившееся место (слайс EA, ТЗ конструктора занятий «Вместимость: мест
+/// на слот, лист ожидания»).
+///
+/// Лист — это **удержание места**, а не рассылка «место освободилось»: отменённая запись
+/// не возвращает место в общий доступ, а передаётся первому в очереди на
+/// `WAITLIST_HOLD_MIN` минут. Поэтому `ClassSlot.bookedSeats` при передаче не меняется —
+/// у числа занятых мест один автор (правило BI), и второго счётчика «удержано» не
+/// появилось.
+model ClassWaitlist {
+  id     String    @id @default(cuid())
+  slotId String
+  slot   ClassSlot @relation(fields: [slotId], references: [id], onDelete: Cascade)
+  userId String
+  user   User      @relation("ClassWaitlistUser", fields: [userId], references: [id], onDelete: Cascade)
+
+  status ClassWaitlistStatus @default(WAITING)
+
+  /// Когда место обещано этому человеку и до какого мгновения оно за ним держится.
+  /// Удержание не длиннее, чем до начала занятия; ближе `WAITLIST_MIN_HOLD_MIN` минут к
+  /// началу передачи не делаем вовсе — иначе удержание убивает место вместо того, чтобы
+  /// отдать его тому, кто смотрит на страницу сейчас.
+  offeredAt DateTime?
+  holdUntil DateTime?
+
+  /// Ушёл сам. Строка не удаляется: по ней читается, кому место предлагалось.
+  leftAt DateTime?
+
+  /// Порядок очереди — время постановки: он понятен человеку и не зависит от наших правил.
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([slotId, userId])
+  @@index([slotId, status, createdAt])
+  @@index([userId, status])
+  @@index([status, holdUntil])
+}
+
+enum ClassWaitlistStatus {
+  WAITING
+  /// Место обещано и держится до `holdUntil`.
+  OFFERED
+  /// Человек занял обещанное место — у него есть запись.
+  CONVERTED
+  /// Ушёл сам.
+  LEFT
+  /// Удержание истекло: место ушло следующему или вернулось в слот.
+  EXPIRED
 }
 
 /// Абонемент (слайс DJ, ТЗ WPP 4 и 11). Выпускается продажей в кассе или рукой продавца,

@@ -4035,6 +4035,18 @@
         "body": "{company} · “{name}”\n{when}\n{place}",
         "link": "Poveznica za prijenos: {url}",
         "linkSoon": "Poveznica za prijenos pojavljuje se u vašem profilu {min} min prije početka."
+      },
+      "cancelledBatch": {
+        "subject": "Satovi otkazani: {name}",
+        "body": "{company} je otkazao satove „{name}” između {from} i {to}. Vaše rezervacije su otkazane: {count}.\n\nRazlog: {reason}"
+      },
+      "waitlistOffer": {
+        "subject": "Oslobodilo se mjesto: {name}",
+        "body": "Oslobodilo se mjesto na „{name}” ({company}), {when}.\n\nZadržano je za vas do {until}. Preuzmite ga u profilu, inače ide sljedećoj osobi u redu."
+      },
+      "waitlistCancelled": {
+        "subject": "Sat otkazan: {name}",
+        "body": "Bili ste u redu čekanja za „{name}” ({company}), {when}. {company} je otkazao ovaj sat, pa je red zatvoren.\n\nRazlog: {reason}"
       }
     },
     "passes": {
@@ -5298,7 +5310,8 @@
       "platform_invalid": "Odaberite platformu s popisa.",
       "platform_name_required": "Navedite platformu koju koristite.",
       "live_url_invalid": "Poveznica prijenosa mora počinjati s https://.",
-      "opens_invalid": "Minuta prije početka: cijeli broj od 0 do 1440."
+      "opens_invalid": "Minuta prije početka: cijeli broj od 0 do 1440.",
+      "cancel_cutoff_invalid": "Besplatno otkazivanje: u cijelim satima od 1 do 168"
     },
     "unitsForKind": "Odgovara ovoj vrsti",
     "unitsAll": "Sve jedinice",
@@ -5320,6 +5333,12 @@
       "url": "Trajna poveznica sobe",
       "note": "Poveznica se prikazuje samo osobama koje su rezervirale, i to samo {min} min prije početka, osim ako ne postavite vlastiti broj minuta. Poveznica za pojedinačni sat može se postaviti u obrascu rasporeda i ima prednost nad ovom.",
       "noOwnPlatform": "Trientes još nema vlastite video pozive, pa se prijenos odvija na vanjskoj platformi."
+    },
+    "cancel": {
+      "heading": "Otkazivanje rezervacija",
+      "cutoff": "Besplatno otkazivanje, sati prije početka",
+      "policy": "Vaša pravila otkazivanja vlastitim riječima",
+      "note": "Rezervaciju je uvijek moguće otkazati prije početka sata — mrtvo mjesto je gore od oslobođenog. Kasnije otkazivanje se označava za vas, a vaša pravila vrijede izvan platforme: platforma ne drži novac i ne naplaćuje naknadu."
     }
   },
   "warehouses": {
@@ -5678,7 +5697,10 @@
       "PRODUCT_REPLACEMENT_CLEARED": "Uklonjena veza na noviji model",
       "PRODUCT_RECALL_DECLARED": "Proglašen opoziv serije",
       "PRODUCT_RECALL_LIFTED": "Opoziv serije ukinut",
-      "PRODUCT_RECALL_CHECKED": "Potvrđeno da se ne posjeduje nijedna od opozvanih serija"
+      "PRODUCT_RECALL_CHECKED": "Potvrđeno da se ne posjeduje nijedna od opozvanih serija",
+      "PRODUCT_VARIANT_ADDED": "Varijanta dodana",
+      "PRODUCT_VARIANT_UPDATED": "Varijanta ažurirana",
+      "CLASS_SLOTS_CANCELLED": "Satovi otkazani za razdoblje"
     }
   },
   "cabinetTasks": {
@@ -7887,7 +7909,51 @@
       "publicHint": "Online predavanje: poveznica na stream pojavljuje se u vašem profilu {min} min prije početka.",
       "publicNoLink": "Online predavanje: prodavatelj još nije dao poveznicu na stream.",
       "ticketHint": "Poveznica na stream nalazi se u vašem profilu, pod „Moja predavanja“, {min} min prije početka — ne na ovoj ulaznici."
-    }
+    },
+    "cancelBy": "Besplatno otkazivanje do {at} ({hours} h prije početka)",
+    "cancel": {
+      "freeUntil": "Besplatno otkazivanje do {at}",
+      "lateNow": "Sada je kasno za otkazivanje: prodavatelj može primijeniti vlastita pravila. Plaćanje vodi prodavatelj, izvan platforme.",
+      "wasLate": "Otkazano nakon roka za besplatno otkazivanje"
+    },
+    "waitlist": {
+      "heading": "Čekanje na mjesto",
+      "join": "Pridružite se listi čekanja",
+      "joining": "Pridruživanje…",
+      "hint": "Ako netko otkaže, mjesto se čuva za vas 60 minuta i javimo vam se.",
+      "queue": "Čekanje na mjesto: {count}",
+      "position": "Vaše mjesto u redu: {position}",
+      "offered": "Mjesto je rezervirano za vas do {until} — preuzmite ga ili ide sljedećoj osobi",
+      "accept": "Preuzmite mjesto",
+      "accepting": "Preuzimanje…",
+      "leave": "Napustite red",
+      "blocked": {
+        "no_capacity": "Ovdje mjesta nisu ograničena — samo rezervirajte",
+        "slot_cancelled": "Ovaj sat je otkazan",
+        "slot_started": "Ovaj sat je već započeo",
+        "seats_available": "Ima slobodnih mjesta — samo rezervirajte",
+        "already_booked": "Već ste rezervirali ovaj sat",
+        "already_waiting": "Već ste u redu",
+        "too_many": "Već čekate na 10 satova — napustite jedan red da biste se pridružili drugome",
+        "slot_crowded": "Red za ovaj sat je pun"
+      },
+      "error": {
+        "unauth": "Najprije se prijavite",
+        "forbidden": "Lista čekanja ovdje nije dostupna",
+        "not_found": "Ovaj sat više nije u prodaji",
+        "no_capacity": "Mjesta ovdje nisu ograničena — samo rezervirajte",
+        "slot_cancelled": "Ovaj sat je otkazan",
+        "slot_started": "Ovaj sat je već započeo",
+        "seats_available": "Upravo se oslobodilo mjesto — rezervirajte ga",
+        "already_booked": "Već imate rezervaciju za ovaj sat",
+        "already_waiting": "Već ste u redu čekanja",
+        "too_many": "Već čekate za 10 sati",
+        "slot_crowded": "Red čekanja za ovaj sat je pun",
+        "not_waiting": "Više niste u ovom redu",
+        "offer_expired": "Privremena rezervacija je istekla — mjesto je prešlo na sljedeću osobu"
+      }
+    },
+    "cancelNoFree": "Nema besplatnog otkazivanja: sat počinje prije roka od {hours} h"
   },
   "cabinetClasses": {
     "title": "Raspored satova",
@@ -7984,7 +8050,40 @@
     },
     "seatsUnlimited": "Rezervirano: {booked} · mjesta nisu ograničena",
     "liveUrlShown": "Poveznica za prijenos: {url}",
-    "liveUrlMissing": "Nema poveznice za prijenos — ni za ovu nastavu ni u vašoj ponudi."
+    "liveUrlMissing": "Nema poveznice za prijenos — ni za ovu nastavu ni u vašoj ponudi.",
+    "waiting": "na čekanju: {count}",
+    "waitlistHeading": "Lista čekanja · {count}",
+    "waitlistOffered": "Mjesto im je zadržano",
+    "waitlistPosition": "U redu čekanja: {position}",
+    "lateCancel": "Otkazano nakon roka za besplatno otkazivanje",
+    "range": {
+      "heading": "Otkazati sate za razdoblje",
+      "hint": "Praznici, pauza, zatvoren studio: jedno razdoblje, jedan razlog, jedna poruka po osobi.",
+      "product": "Sat",
+      "from": "Od",
+      "to": "Do",
+      "timezoneNote": "Dani se računaju u lokalnom vremenu svakog sata.",
+      "check": "Provjeriti što ulazi",
+      "checking": "Provjera…",
+      "preview": "Sati za otkazivanje: {slots} · rezervacije: {bookings} · na čekanju: {waiting} · dana: {days}",
+      "reason": "Razlog za sve pogođene",
+      "reasonNote": "Razlog ide svima s rezervacijom i u dnevnik tvrtke.",
+      "submit": "Otkazati ove sate",
+      "sending": "Otkazivanje…",
+      "done": "Otkazano: {cancelled} · obaviještenih osoba: {notified}",
+      "error": {
+        "unauth": "Najprije se prijavite",
+        "forbidden": "Nemate pravo upravljati rasporedom",
+        "not_found": "Nije pronađeno",
+        "offer_not_found": "Ova tvrtka ne nudi taj sat",
+        "day_invalid": "Odaberite oba datuma",
+        "range_backwards": "Kraj razdoblja je prije početka",
+        "range_too_long": "Razdoblje je dulje od 90 dana",
+        "reason_required": "Navedite ukratko zašto su sati otkazani",
+        "range_empty": "U ovom razdoblju nema nadolazećih tečajeva",
+        "too_many": "U ovom razdoblju je više od 100 tečajeva — podijelite razdoblje"
+      }
+    }
   },
   "passes": {
     "state": {

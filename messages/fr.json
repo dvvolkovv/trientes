@@ -4032,9 +4032,21 @@
       },
       "reminder": {
         "subject": "Rappel: {name} à {when}",
-        "body": "{company} · “{name}”\n{when}\n{place}",
+        "body": "{company} · « {name} »\n{when}\n{place}",
         "link": "Lien du stream: {url}",
         "linkSoon": "Le lien du flux apparaît dans votre espace {min} min avant le début"
+      },
+      "cancelledBatch": {
+        "subject": "Cours annulés : {name}",
+        "body": "{company} a annulé les cours “{name}” entre {from} et {to}. Vos réservations ont été annulées : {count}.\n\nRaison : {reason}"
+      },
+      "waitlistOffer": {
+        "subject": "Une place s’est libérée : {name}",
+        "body": "Une place s’est libérée à “{name}” ({company}), {when}.\n\nElle est réservée pour vous jusqu’à {until}. Prenez-la dans votre espace, sinon elle ira à la personne suivante dans la file."
+      },
+      "waitlistCancelled": {
+        "subject": "Cours annulé : {name}",
+        "body": "Vous étiez en file d’attente pour “{name}” ({company}), {when}. {company} a annulé ce cours, la file est donc close.\n\nRaison : {reason}"
       }
     },
     "passes": {
@@ -5298,7 +5310,8 @@
       "platform_invalid": "Choisissez une plateforme dans la liste.",
       "platform_name_required": "Indiquez le nom de la plateforme que vous utilisez.",
       "live_url_invalid": "Le lien du flux doit commencer par https://.",
-      "opens_invalid": "Minutes avant le début : un nombre entier de 0 à 1440."
+      "opens_invalid": "Minutes avant le début : un nombre entier de 0 à 1440.",
+      "cancel_cutoff_invalid": "Annulation gratuite : heures entières de 1 à 168"
     },
     "unitsForKind": "Convient à ce type",
     "unitsAll": "Toutes les unités",
@@ -5320,6 +5333,12 @@
       "url": "Lien permanent de la salle",
       "note": "Le lien est affiché uniquement aux personnes ayant réservé, et seulement {min} min avant le début, à moins que vous ne définissiez votre propre valeur. Un lien pour un cours particulier peut être défini dans le formulaire de planning et prévaut sur celui-ci.",
       "noOwnPlatform": "Trientes n’a pas encore d’appels vidéo propres, la diffusion se fait donc sur une plateforme externe."
+    },
+    "cancel": {
+      "heading": "Annulation des réservations",
+      "cutoff": "Annulation gratuite, heures avant le début",
+      "policy": "Vos règles d’annulation avec vos propres mots",
+      "note": "La réservation peut toujours être annulée avant le début du cours — une place morte est pire qu’une place libérée. Une annulation plus tardive est signalée pour vous, et vos règles s’appliquent en dehors de la plateforme : la plateforme ne détient pas d’argent et ne facture aucun frais"
     }
   },
   "warehouses": {
@@ -5678,7 +5697,10 @@
       "PRODUCT_REPLACEMENT_CLEARED": "Lien vers le modèle plus récent supprimé",
       "PRODUCT_RECALL_DECLARED": "Rappel de lot déclaré",
       "PRODUCT_RECALL_LIFTED": "Rappel de lot levé",
-      "PRODUCT_RECALL_CHECKED": "Confirmé qu'aucun des lots rappelés n'est détenu"
+      "PRODUCT_RECALL_CHECKED": "Confirmé qu'aucun des lots rappelés n'est détenu",
+      "PRODUCT_VARIANT_ADDED": "Variante ajoutée",
+      "PRODUCT_VARIANT_UPDATED": "Variante mise à jour",
+      "CLASS_SLOTS_CANCELLED": "Cours annulés pour une période"
     }
   },
   "cabinetTasks": {
@@ -7887,7 +7909,51 @@
       "publicHint": "Cours en ligne : le lien du flux apparaît dans votre espace {min} min avant le début.",
       "publicNoLink": "Cours en ligne : le vendeur n’a pas encore fourni de lien de diffusion.",
       "ticketHint": "Le lien de diffusion se trouve dans votre espace, sous « Mes cours », {min} min avant le début — pas sur ce billet."
-    }
+    },
+    "cancelBy": "Annulation gratuite jusqu’au {at} ({hours} h avant le début)",
+    "cancel": {
+      "freeUntil": "Annulation gratuite jusqu’au {at}",
+      "lateNow": "Annuler maintenant est tardif : le vendeur peut appliquer ses propres règles. Le paiement est géré par le vendeur, hors plateforme.",
+      "wasLate": "Annulé après la date limite d’annulation gratuite"
+    },
+    "waitlist": {
+      "heading": "En attente d’une place",
+      "join": "Rejoindre la liste d’attente",
+      "joining": "Inscription…",
+      "hint": "Si quelqu’un annule, la place est réservée pour vous pendant 60 minutes et nous vous écrivons.",
+      "queue": "En attente d’une place : {count}",
+      "position": "Votre place dans la file d’attente : {position}",
+      "offered": "Une place est réservée pour vous jusqu’à {until} — prenez-la ou elle ira à la personne suivante",
+      "accept": "Prendre la place",
+      "accepting": "Acceptation…",
+      "leave": "Quitter la file d’attente",
+      "blocked": {
+        "no_capacity": "Les places ne sont pas limitées ici — réservez simplement",
+        "slot_cancelled": "Ce cours a été annulé",
+        "slot_started": "Ce cours a déjà commencé",
+        "seats_available": "Des places sont disponibles — réservez simplement",
+        "already_booked": "Vous êtes inscrit à ce cours",
+        "already_waiting": "Vous êtes déjà dans la file d’attente",
+        "too_many": "Vous attendez déjà pour 10 cours — quittez une file pour en rejoindre une autre",
+        "slot_crowded": "La file d’attente pour ce cours est complète"
+      },
+      "error": {
+        "unauth": "Connectez-vous d’abord",
+        "forbidden": "La liste d’attente n’est pas disponible ici",
+        "not_found": "Ce cours n’est plus en vente",
+        "no_capacity": "Les places ne sont pas limitées ici — réservez simplement",
+        "slot_cancelled": "Ce cours a été annulé",
+        "slot_started": "Ce cours a déjà commencé",
+        "seats_available": "Une place vient de se libérer — réservez-la",
+        "already_booked": "Vous êtes déjà inscrit à ce cours",
+        "already_waiting": "Vous êtes déjà dans la file d’attente",
+        "too_many": "Vous attendez déjà pour 10 cours",
+        "slot_crowded": "La file d’attente pour ce cours est complète",
+        "not_waiting": "Vous n’êtes plus dans cette file d’attente",
+        "offer_expired": "La réservation a expiré — la place a été attribuée à la personne suivante"
+      }
+    },
+    "cancelNoFree": "Plus d'annulation gratuite possible : le cours commence avant l'échéance de {hours} h"
   },
   "cabinetClasses": {
     "title": "Planning des cours",
@@ -7984,7 +8050,40 @@
     },
     "seatsUnlimited": "Réservé: {booked} · places non limitées",
     "liveUrlShown": "Lien de diffusion: {url}",
-    "liveUrlMissing": "Aucun lien de diffusion — ni sur ce cours ni dans votre offre."
+    "liveUrlMissing": "Aucun lien de diffusion — ni sur ce cours ni dans votre offre.",
+    "waiting": "en attente : {count}",
+    "waitlistHeading": "Liste d’attente · {count}",
+    "waitlistOffered": "Place réservée pour eux",
+    "waitlistPosition": "Dans la file d’attente : {position}",
+    "lateCancel": "Annulé après la date limite d’annulation gratuite",
+    "range": {
+      "heading": "Annuler des cours pour une période",
+      "hint": "Vacances, pause, studio fermé : une période, une raison, un message par personne.",
+      "product": "Cours",
+      "from": "De",
+      "to": "À",
+      "timezoneNote": "Les jours sont comptés dans le fuseau horaire local de chaque cours.",
+      "check": "Vérifier ce qui est inclus",
+      "checking": "Vérification…",
+      "preview": "Cours à annuler : {slots} · réservations : {bookings} · en attente : {waiting} · jours : {days}",
+      "reason": "Raison pour toutes les personnes concernées",
+      "reasonNote": "La raison est envoyée à toutes les personnes réservées et ajoutée au journal de l’entreprise.",
+      "submit": "Annuler ces cours",
+      "sending": "Annulation…",
+      "done": "Annulés : {cancelled} · personnes averties : {notified}",
+      "error": {
+        "unauth": "Connectez-vous d’abord",
+        "forbidden": "Vous n’avez pas le droit de gérer le planning",
+        "not_found": "Introuvable",
+        "offer_not_found": "Cette entreprise ne vend pas ce cours",
+        "day_invalid": "Choisissez les deux dates",
+        "range_backwards": "La fin de la période est antérieure à son début",
+        "range_too_long": "La période dépasse 90 jours",
+        "reason_required": "Indiquez brièvement pourquoi les cours sont annulés",
+        "range_empty": "Aucun cours à venir ne tombe dans cette période",
+        "too_many": "Plus de 100 cours sont concernés — scindez la période"
+      }
+    }
   },
   "passes": {
     "state": {

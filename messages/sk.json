@@ -4035,6 +4035,18 @@
         "body": "{company} · “{name}”\n{when}\n{place}",
         "link": "Odkaz na stream: {url}",
         "linkSoon": "Odkaz na stream sa zobrazí vo vašom profile {min} min pred začiatkom."
+      },
+      "cancelledBatch": {
+        "subject": "Zrušené hodiny: {name}",
+        "body": "{company} zrušila hodiny “{name}” medzi {from} a {to}. Vaše rezervácie zrušené: {count}.\n\nDôvod: {reason}"
+      },
+      "waitlistOffer": {
+        "subject": "Uvoľnilo sa miesto: {name}",
+        "body": "Uvoľnilo sa miesto na “{name}” ({company}), {when}.\n\nDržíme ho pre vás do {until}. Vezmite si ho vo vašom profile, inak prejde na ďalšiu osobu vo fronte."
+      },
+      "waitlistCancelled": {
+        "subject": "Zrušená hodina: {name}",
+        "body": "Boli ste vo fronte na “{name}” ({company}), {when}. {company} zrušila túto hodinu, takže front je uzavretý.\n\nDôvod: {reason}"
       }
     },
     "passes": {
@@ -5298,7 +5310,8 @@
       "platform_invalid": "Vyberte platformu zo zoznamu.",
       "platform_name_required": "Uveďte názov platformy, ktorú používate.",
       "live_url_invalid": "Odkaz na stream musí začínať na https://.",
-      "opens_invalid": "Minúty pred začiatkom: celé číslo od 0 do 1440."
+      "opens_invalid": "Minúty pred začiatkom: celé číslo od 0 do 1440.",
+      "cancel_cutoff_invalid": "Bezplatné zrušenie: celé hodiny od 1 do 168"
     },
     "unitsForKind": "Hodí sa pre tento typ",
     "unitsAll": "Všetky jednotky",
@@ -5320,6 +5333,12 @@
       "url": "Trvalý odkaz na miestnosť",
       "note": "Odkaz sa zobrazuje len ľuďom, ktorí si rezervovali, a len {min} min pred začiatkom, pokiaľ nenastavíte vlastné číslo. Odkaz pre jednu konkrétnu hodinu možno nastaviť vo formulári rozvrhu a má prednosť pred týmto.",
       "noOwnPlatform": "Trientes zatiaľ nemá vlastné videohovory, preto stream prebieha na externej platforme."
+    },
+    "cancel": {
+      "heading": "Zrušenie rezervácií",
+      "cutoff": "Bezplatné zrušenie, hodiny pred začiatkom",
+      "policy": "Vaše pravidlá zrušenia vlastnými slovami",
+      "note": "Rezerváciu je vždy možné zrušiť pred začiatkom lekcie — mŕtve miesto je horšie ako uvoľnené. Neskoršie zrušenie sa vám označí a mimo platformy platia vaše pravidlá: platforma nedrží žiadne peniaze a neúčtuje žiadny poplatok."
     }
   },
   "warehouses": {
@@ -5678,7 +5697,10 @@
       "PRODUCT_REPLACEMENT_CLEARED": "Prepojenie na novší model odstránené",
       "PRODUCT_RECALL_DECLARED": "Vyhlásené stiahnutie šarží",
       "PRODUCT_RECALL_LIFTED": "Stiahnutie šarží zrušené",
-      "PRODUCT_RECALL_CHECKED": "Potvrdené, že v ponuke nie je žiadna zo stiahnutých šarží"
+      "PRODUCT_RECALL_CHECKED": "Potvrdené, že v ponuke nie je žiadna zo stiahnutých šarží",
+      "PRODUCT_VARIANT_ADDED": "Variant pridaný",
+      "PRODUCT_VARIANT_UPDATED": "Variant aktualizovaný",
+      "CLASS_SLOTS_CANCELLED": "Hodiny zrušené na obdobie"
     }
   },
   "cabinetTasks": {
@@ -7887,7 +7909,51 @@
       "publicHint": "Online hodina: odkaz na stream sa zobrazí vo vašom profile {min} min pred začiatkom.",
       "publicNoLink": "Online hodina: predajca zatiaľ neposkytol odkaz na stream.",
       "ticketHint": "Odkaz na stream je vo vašom profile v časti „Moje hodiny“ {min} min pred začiatkom — nie na tomto lístku."
-    }
+    },
+    "cancelBy": "Bezplatné zrušenie do {at} ({hours} h pred začiatkom)",
+    "cancel": {
+      "freeUntil": "Bezplatné zrušenie do {at}",
+      "lateNow": "Zrušenie teraz je neskoro: predajca môže uplatniť svoje vlastné pravidlá. Platba prebieha u predajcu, mimo platformy.",
+      "wasLate": "Zrušené po termíne bezplatného zrušenia"
+    },
+    "waitlist": {
+      "heading": "Čakanie na miesto",
+      "join": "Pridať sa na čakací zoznam",
+      "joining": "Pridáva sa…",
+      "hint": "Ak niekto zruší, miesto sa vám podrží na 60 minút a napíšeme vám.",
+      "queue": "Čakanie na miesto: {count}",
+      "position": "Vaše poradie vo fronte: {position}",
+      "offered": "Miesto je pre vás podržané do {until} — využite ho, inak prejde na ďalšiu osobu",
+      "accept": "Zobrať miesto",
+      "accepting": "Preberá sa…",
+      "leave": "Opustiť front",
+      "blocked": {
+        "no_capacity": "Miesta tu nie sú obmedzené — jednoducho si rezervujte",
+        "slot_cancelled": "Táto lekcia bola zrušená",
+        "slot_started": "Táto lekcia sa už začala",
+        "seats_available": "Sú voľné miesta — stačí si rezervovať",
+        "already_booked": "Máte rezerváciu na túto lekciu",
+        "already_waiting": "Už ste vo fronte",
+        "too_many": "Už čakáte na 10 lekcií — opustite jednu frontu, aby ste sa mohli pridať do inej",
+        "slot_crowded": "Front na túto lekciu je plný"
+      },
+      "error": {
+        "unauth": "Najprv sa prihláste",
+        "forbidden": "Čakací zoznam tu nie je k dispozícii",
+        "not_found": "Táto lekcia sa už nepredáva",
+        "no_capacity": "Miesta tu nie sú obmedzené — jednoducho si rezervujte",
+        "slot_cancelled": "Táto lekcia bola zrušená",
+        "slot_started": "Táto lekcia sa už začala",
+        "seats_available": "Práve sa uvoľnilo miesto — rezervujte si ho",
+        "already_booked": "Už máte rezerváciu na túto lekciu",
+        "already_waiting": "Už ste vo fronte",
+        "too_many": "Už čakáte na 10 lekcií",
+        "slot_crowded": "Front na túto lekciu je plný",
+        "not_waiting": "Už v tejto fronte nie ste",
+        "offer_expired": "Podržanie vypršalo — miesto prešlo na ďalšiu osobu"
+      }
+    },
+    "cancelNoFree": "Žiadne bezplatné zrušenie nezostalo: lekcia sa začína skôr než lehota {hours} h"
   },
   "cabinetClasses": {
     "title": "Rozvrh hodín",
@@ -7984,7 +8050,40 @@
     },
     "seatsUnlimited": "Rezervované: {booked} · miesta nie sú obmedzené",
     "liveUrlShown": "Odkaz na prenos: {url}",
-    "liveUrlMissing": "Žiadny odkaz na prenos — ani pri tejto lekcii, ani vo vašej ponuke."
+    "liveUrlMissing": "Žiadny odkaz na prenos — ani pri tejto lekcii, ani vo vašej ponuke.",
+    "waiting": "čakajúci: {count}",
+    "waitlistHeading": "Čakací zoznam · {count}",
+    "waitlistOffered": "Miesto pre nich podržané",
+    "waitlistPosition": "Vo fronte: {position}",
+    "lateCancel": "Zrušené po termíne bezplatného zrušenia",
+    "range": {
+      "heading": "Zrušiť hodiny v období",
+      "hint": "Prázdniny, prestávka, zatvorené štúdio: jedno obdobie, jeden dôvod, jedna správa na osobu.",
+      "product": "Hodina",
+      "from": "Od",
+      "to": "Do",
+      "timezoneNote": "Dni sa rátajú v miestnom čase každej hodiny.",
+      "check": "Skontrolovať, čo spadá do obdobia",
+      "checking": "Kontroluje sa…",
+      "preview": "Hodiny na zrušenie: {slots} · rezervácie: {bookings} · čakajúci: {waiting} · dni: {days}",
+      "reason": "Dôvod pre všetkých dotknutých",
+      "reasonNote": "Dôvod ide všetkým s rezerváciou aj do denníka spoločnosti.",
+      "submit": "Zrušiť tieto hodiny",
+      "sending": "Ruší sa…",
+      "done": "Zrušené: {cancelled} · upozornených: {notified}",
+      "error": {
+        "unauth": "Najprv sa prihláste",
+        "forbidden": "Nemáte oprávnenie spravovať rozvrh",
+        "not_found": "Nenašlo sa",
+        "offer_not_found": "Táto spoločnosť tú hodinu neponúka",
+        "day_invalid": "Vyberte oba dátumy",
+        "range_backwards": "Koniec obdobia je pred jeho začiatkom",
+        "range_too_long": "Obdobie je dlhšie ako 90 dní",
+        "reason_required": "Stručne uveďte, prečo sú hodiny zrušené",
+        "range_empty": "Do tohto obdobia nespadajú žiadne nadchádzajúce hodiny",
+        "too_many": "Spadá viac ako 100 hodín — rozdeľte obdobie"
+      }
+    }
   },
   "passes": {
     "state": {

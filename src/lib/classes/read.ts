@@ -43,6 +43,14 @@ export type PublicSlot = {
   instructorName: string | null;
   instructorUsername: string | null;
   note: string | null;
+  /**
+   * Срок своевременной отмены и правила продавца словами (слайс EA). Человек видит их
+   * **до** записи: срок, о котором узнаёшь при отмене, сроком не является.
+   */
+  cancelCutoffHours: number | null;
+  cancelPolicy: string | null;
+  /** Сколько человек ждёт освободившееся место. Ноль — очереди нет. */
+  waiting: number;
 };
 
 const SLOT_SELECT = {
@@ -79,6 +87,8 @@ const SLOT_SELECT = {
       liveOpensMin: true,
       livePlatform: true,
       livePlatformCustom: true,
+      cancelCutoffHours: true,
+      cancelPolicy: true,
       company: {
         select: {
           id: true,
@@ -135,6 +145,17 @@ export async function readProductSchedule(
     : [];
   const markOf = new Map(marks.map((m) => [`${m.companyId}:${m.userId}`, m.canActForCompany]));
 
+  // Очередь на место (слайс EA) — одним `groupBy` на всю выборку, а не запросом на строку:
+  // у студии расписание на месяц это сотня слотов (дефект производительности AD).
+  const waitingRows = rows.length
+    ? await prisma.classWaitlist.groupBy({
+        by: ["slotId"],
+        where: { slotId: { in: rows.map((r) => r.id) }, status: { in: ["WAITING", "OFFERED"] } },
+        _count: { _all: true },
+      })
+    : [];
+  const waitingOf = new Map(waitingRows.map((w) => [w.slotId, w._count._all]));
+
   const slots = rows
     .filter((r) => offerVisible(r.offer, r.offer.company, r.offer.product))
     // Зал, снятый надзором или удалённый, занятие не представляет: место названо было бы
@@ -180,6 +201,9 @@ export async function readProductSchedule(
         instructorName: named ? (r.instructor?.name ?? r.instructor?.username ?? null) : null,
         instructorUsername: named ? (r.instructor?.username ?? null) : null,
         note: r.note,
+        cancelCutoffHours: r.offer.cancelCutoffHours,
+        cancelPolicy: r.offer.cancelPolicy,
+        waiting: waitingOf.get(r.id) ?? 0,
       };
     });
 
@@ -287,7 +311,16 @@ export async function readSlotForCabinet(slotId: string) {
       liveUrl: true,
       note: true,
       instructorUserId: true,
-      offer: { select: { liveUrl: true, liveOpensMin: true, livePlatform: true, livePlatformCustom: true } },
+      offer: {
+        select: {
+          liveUrl: true,
+          liveOpensMin: true,
+          livePlatform: true,
+          livePlatformCustom: true,
+          cancelCutoffHours: true,
+          cancelPolicy: true,
+        },
+      },
       point: { select: { id: true, name: true, city: true } },
       instructor: { select: { name: true, username: true } },
       product: { select: { name: true, slug: true } },
@@ -300,6 +333,20 @@ export async function readSlotForCabinet(slotId: string) {
           markedAt: true,
           cancelledAt: true,
           cancelledBySeller: true,
+          lateCancel: true,
+          user: { select: { id: true, username: true, name: true } },
+        },
+      },
+      /// Очередь (слайс EA): продавцу видно, сколько людей ждёт и кто именно — `@именами
+      /// входа`, как записавшиеся (наружу человек виден именем входа, решение BT).
+      waitlist: {
+        where: { status: { in: ["WAITING", "OFFERED"] } },
+        orderBy: [{ createdAt: "asc" }],
+        select: {
+          id: true,
+          status: true,
+          createdAt: true,
+          holdUntil: true,
           user: { select: { id: true, username: true, name: true } },
         },
       },
@@ -317,6 +364,7 @@ export async function readMyBookings(userId: string, take = 50) {
       id: true,
       status: true,
       cancelledBySeller: true,
+      lateCancel: true,
       slot: {
         select: {
           id: true,
@@ -341,6 +389,10 @@ export async function readMyBookings(userId: string, take = 50) {
               liveOpensMin: true,
               livePlatform: true,
               livePlatformCustom: true,
+              // Срок отмены (слайс EA): человек видит его **до** нажатия «Отменить», а не
+              // узнаёт о последствиях после.
+              cancelCutoffHours: true,
+              cancelPolicy: true,
               company: { select: { id: true, displayName: true, logoUrl: true } },
             },
           },
@@ -349,6 +401,58 @@ export async function readMyBookings(userId: string, take = 50) {
     },
   });
   return rows;
+}
+
+/**
+ * Мои очереди (слайс EA): где я жду место и где оно мне обещано.
+ *
+ * Прошедшие и закрытые строки не показываются: это не история человека, а служебное
+ * состояние очереди — в отличие от записей, где прошедшее занятие есть его история.
+ */
+export async function readMyWaitlist(userId: string, take = 30) {
+  return prisma.classWaitlist.findMany({
+    where: {
+      userId,
+      status: { in: ["WAITING", "OFFERED"] },
+      slot: { status: "SCHEDULED", startsAt: { gt: new Date() } },
+    },
+    orderBy: [{ slot: { startsAt: "asc" } }],
+    take,
+    select: {
+      id: true,
+      status: true,
+      createdAt: true,
+      holdUntil: true,
+      slot: {
+        select: {
+          id: true,
+          startsAt: true,
+          endsAt: true,
+          timezone: true,
+          status: true,
+          capacity: true,
+          bookedSeats: true,
+          online: true,
+          point: { select: { name: true, city: true } },
+          product: { select: { name: true, slug: true } },
+          offer: {
+            select: {
+              price: true,
+              currency: true,
+              company: { select: { id: true, displayName: true } },
+            },
+          },
+          // Место в очереди считается по живым строкам этого занятия (`queuePosition`):
+          // обещанное кому-то место занимает первую позицию, иначе второй читал бы «вы
+          // первый» при живом приглашении у другого.
+          waitlist: {
+            where: { status: { in: ["WAITING", "OFFERED"] } },
+            select: { id: true, status: true, createdAt: true },
+          },
+        },
+      },
+    },
+  });
 }
 
 /**

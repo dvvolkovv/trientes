@@ -81,3 +81,120 @@ export async function notifyInstructorAssigned(input: {
     console.error("class_assign_notify_failed", e);
   }
 }
+
+/**
+ * Снятие занятий **за период** (слайс EA): одна весть на человека, а не весть на занятие.
+ * Пачка из восьми занятий у пяти записавшихся — сорок писем об одном решении студии, и
+ * правило BG/BP/BQ («шестнадцать вестей об одном расписании это спам») тут нарушается
+ * грубее всего.
+ */
+export async function notifySlotsCancelledBatch(input: {
+  /** Сколько занятий снято у каждого человека. */
+  perUser: ReadonlyMap<string, number>;
+  productName: string;
+  companyName: string;
+  from: string;
+  to: string;
+  reason: string;
+}): Promise<void> {
+  if (input.perUser.size === 0) return;
+  try {
+    const people = await prisma.user.findMany({
+      where: { id: { in: [...input.perUser.keys()] } },
+      select: { id: true, preferredLocale: true },
+    });
+    for (const person of people) {
+      const locale = pickLocale(person.preferredLocale ?? null);
+      const vars = {
+        name: input.productName,
+        company: input.companyName,
+        count: input.perUser.get(person.id) ?? 0,
+        from: input.from,
+        to: input.to,
+        reason: input.reason,
+      };
+      const subject = await rawMessage(locale, "notify.classes.cancelledBatch.subject", vars);
+      const body = await rawMessage(locale, "notify.classes.cancelledBatch.body", vars);
+      const url = `${SITE_ORIGIN}/${locale}/cabinet/classes`;
+      await notifyUser({ userId: person.id, subject, text: [body, url].join("\n\n"), url });
+    }
+  } catch (e) {
+    console.error("class_cancel_batch_notify_failed", e);
+  }
+}
+
+/**
+ * Место освободилось и обещано **этому** человеку (слайс EA). Весть несёт срок удержания:
+ * обещание без срока читается как «место ваше навсегда», а оно уйдёт следующему.
+ */
+export async function notifyWaitlistOffer(input: {
+  userId: string;
+  productName: string;
+  companyName: string;
+  slot: { startsAt: Date; endsAt: Date; timezone: string };
+  holdUntil: Date;
+}): Promise<void> {
+  try {
+    const person = await prisma.user.findUnique({
+      where: { id: input.userId },
+      select: { preferredLocale: true },
+    });
+    const locale = pickLocale(person?.preferredLocale ?? null);
+    const when = formatSlotTime(input.slot, locale);
+    const until = new Intl.DateTimeFormat(locale, {
+      timeZone: input.slot.timezone,
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).format(input.holdUntil);
+    const vars = {
+      name: input.productName,
+      company: input.companyName,
+      when: `${when.day} ${when.time} (${input.slot.timezone})`,
+      until: `${until} (${input.slot.timezone})`,
+    };
+    const subject = await rawMessage(locale, "notify.classes.waitlistOffer.subject", vars);
+    const body = await rawMessage(locale, "notify.classes.waitlistOffer.body", vars);
+    const url = `${SITE_ORIGIN}/${locale}/cabinet/classes`;
+    await notifyUser({ userId: input.userId, subject, text: [body, url].join("\n\n"), url });
+  } catch (e) {
+    console.error("class_waitlist_offer_notify_failed", e);
+  }
+}
+
+/**
+ * Занятие снято, а человек стоял **в очереди** (слайс EA). Своими словами, а не вестью
+ * об отменённой записи: записи у него не было, и подменять одно другим нельзя (прецедент
+ * AO «заявителю статус пишется другими словами»).
+ */
+export async function notifyWaitlistCancelled(input: {
+  userIds: readonly string[];
+  productName: string;
+  companyName: string;
+  slot: { startsAt: Date; endsAt: Date; timezone: string };
+  reason: string;
+}): Promise<void> {
+  if (input.userIds.length === 0) return;
+  try {
+    const people = await prisma.user.findMany({
+      where: { id: { in: [...input.userIds] } },
+      select: { id: true, preferredLocale: true },
+    });
+    for (const person of people) {
+      const locale = pickLocale(person.preferredLocale ?? null);
+      const when = formatSlotTime(input.slot, locale);
+      const vars = {
+        name: input.productName,
+        company: input.companyName,
+        when: `${when.day} ${when.time} (${input.slot.timezone})`,
+        reason: input.reason,
+      };
+      const subject = await rawMessage(locale, "notify.classes.waitlistCancelled.subject", vars);
+      const body = await rawMessage(locale, "notify.classes.waitlistCancelled.body", vars);
+      const url = `${SITE_ORIGIN}/${locale}/cabinet/classes`;
+      await notifyUser({ userId: person.id, subject, text: [body, url].join("\n\n"), url });
+    }
+  } catch (e) {
+    console.error("class_waitlist_cancel_notify_failed", e);
+  }
+}

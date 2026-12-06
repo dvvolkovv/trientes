@@ -3,8 +3,11 @@ import { getTranslations } from "next-intl/server";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { readProductSchedule } from "@/lib/classes/read";
-import { formatSlotTime, MAX_USER_FUTURE_BOOKINGS } from "@/lib/classes/rules";
+import { cancelCutoffAt, formatSlotTime, isLateCancel, MAX_USER_FUTURE_BOOKINGS } from "@/lib/classes/rules";
+import { queuePosition, waitlistAllowed } from "@/lib/classes/waitlist";
 import { BookSlotButton } from "@/components/classes/book-button";
+import { WaitlistButton } from "@/components/classes/waitlist-button";
+import { WaitlistEntryActions } from "@/components/classes/waitlist-entry";
 import { readUsablePassesForProduct } from "@/lib/passes/read";
 
 /**
@@ -15,6 +18,20 @@ import { readUsablePassesForProduct } from "@/lib/passes/read";
  * наличие (ТЗ 7), поэтому пустое расписание говорит это словами, а не прячется: «нет
  * опубликованных занятий» — честный ответ, а молчание читалось бы как «тут ничего нет».
  */
+/** Час удержания и час «бесплатно до» — в поясе занятия: оно происходит там (разбор BN). */
+function freeUntilLabel(at: Date | null, timezone: string, locale: string): string {
+  if (!at) return "—";
+  const fmt = new Intl.DateTimeFormat(locale, {
+    timeZone: timezone,
+    day: "2-digit",
+    month: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  });
+  return fmt.format(at);
+}
+
 export async function ClassSchedule({
   productId,
   slug,
@@ -30,7 +47,7 @@ export async function ClassSchedule({
   const userId = (session?.user as { id?: string } | undefined)?.id ?? null;
 
   // Свои записи и общее число будущих — одним запросом на весь раздел, а не на строку.
-  const [mine, futureCount] = userId
+  const [mine, futureCount, myWaits, waitCount] = userId
     ? await Promise.all([
         prisma.classBooking.findMany({
           where: { userId, slotId: { in: slots.map((s) => s.id) }, status: { not: "CANCELLED" } },
@@ -39,9 +56,40 @@ export async function ClassSchedule({
         prisma.classBooking.count({
           where: { userId, status: "BOOKED", slot: { startsAt: { gt: new Date() }, status: "SCHEDULED" } },
         }),
+        // Мои строки очереди (слайс EA) — одним запросом на раздел, а не на строку
+        // (дефект производительности AD).
+        prisma.classWaitlist.findMany({
+          where: {
+            userId,
+            slotId: { in: slots.map((s) => s.id) },
+            status: { in: ["WAITING", "OFFERED"] },
+          },
+          select: {
+            id: true,
+            slotId: true,
+            status: true,
+            holdUntil: true,
+            slot: {
+              select: {
+                waitlist: {
+                  where: { status: { in: ["WAITING", "OFFERED"] } },
+                  select: { id: true, status: true, createdAt: true },
+                },
+              },
+            },
+          },
+        }),
+        prisma.classWaitlist.count({
+          where: {
+            userId,
+            status: { in: ["WAITING", "OFFERED"] },
+            slot: { status: "SCHEDULED", startsAt: { gt: new Date() } },
+          },
+        }),
       ])
-    : [[], 0];
+    : [[], 0, [], 0];
   const booked = new Set(mine.map((b) => b.slotId));
+  const waitOf = new Map(myWaits.map((w) => [w.slotId, w]));
 
   // Годные абонементы человека на это занятие (слайс DJ, ТЗ 11 «оплачивает или списывает
   // с абонемента»). Читаются один раз на раздел: предприятие у слотов одного предложения
@@ -68,6 +116,20 @@ export async function ClassSchedule({
         <ul className="flex flex-col gap-3">
           {slots.map((slot) => {
             const when = formatSlotTime(slot, locale);
+            const mySeat = waitOf.get(slot.id) ?? null;
+            const cancelPassed = isLateCancel(slot, slot.cancelCutoffHours, new Date());
+            // Правило очереди одно (`waitlistAllowed`) на экран и на действие: вторая
+            // копия в браузере разошлась бы с первой (прецедент BF).
+            const wait = waitlistAllowed(
+              { status: "SCHEDULED", startsAt: slot.startsAt, capacity: slot.capacity, bookedSeats: (slot.capacity ?? 0) - (slot.seatsLeft ?? 0) },
+              {
+                now: new Date(),
+                alreadyBooked: booked.has(slot.id),
+                alreadyWaiting: Boolean(mySeat),
+                userEntries: waitCount,
+                slotEntries: slot.waiting,
+              },
+            );
             const blocked = !userId
               ? "sign_in"
               : booked.has(slot.id)
@@ -136,6 +198,28 @@ export async function ClassSchedule({
                       ? t("seatsLeft", { left: slot.seatsLeft, capacity: slot.capacity ?? 0 })
                       : t("seatsNone")}
                 </p>
+                {/* Срок отмены (слайс EA) — **до** записи: срок, о котором узнаёшь при
+                    отмене, сроком не является. Штрафа числом мы не считаем и не
+                    показываем: платежа по позиции нет ни одного (решения CK, BD). */}
+                {slot.cancelCutoffHours ? (
+                  <p className="text-[12px] text-muted mt-1">
+                    {/* Найдено живым прогоном: у занятия, до начала которого осталось
+                        меньше срока, «бесплатная отмена до <вчера>» читается как обещание
+                        на прошедший час. Бесплатной отмены тут нет вовсе, и так и сказано. */}
+                    {cancelPassed
+                      ? t("cancelNoFree", { hours: slot.cancelCutoffHours })
+                      : t("cancelBy", {
+                          hours: slot.cancelCutoffHours,
+                          at: freeUntilLabel(cancelCutoffAt(slot, slot.cancelCutoffHours), slot.timezone, locale),
+                        })}
+                  </p>
+                ) : null}
+                {slot.cancelPolicy ? (
+                  <p className="text-[12px] mt-1 whitespace-pre-line">{slot.cancelPolicy}</p>
+                ) : null}
+                {slot.waiting > 0 ? (
+                  <p className="text-[12px] text-muted mt-1">{t("waitlist.queue", { count: slot.waiting })}</p>
+                ) : null}
                 <div className="mt-3">
                   {blocked === "sign_in" ? (
                     <Link
@@ -153,6 +237,34 @@ export async function ClassSchedule({
                     />
                   )}
                 </div>
+                {/* Лист ожидания (слайс EA). Моя строка очереди сильнее кнопки: если я уже
+                    стою — вижу место в очереди, а при живом приглашении — кнопку «занять
+                    место». Своё место в очереди считает `queuePosition`: обещанное кому-то
+                    место занимает первую позицию, иначе второй читал бы «вы первый». */}
+                {userId && mySeat ? (
+                  <div className="mt-3 rounded-[14px] border border-hairline p-3">
+                    <p className="text-[12.5px] font-semibold">
+                      {mySeat.status === "OFFERED" && mySeat.holdUntil
+                        ? t("waitlist.offered", {
+                            until: freeUntilLabel(mySeat.holdUntil, slot.timezone, locale),
+                          })
+                        : t("waitlist.position", {
+                            position: queuePosition(mySeat.slot.waitlist, mySeat.id) ?? 1,
+                          })}
+                    </p>
+                    <div className="mt-2">
+                      <WaitlistEntryActions
+                        entryId={mySeat.id}
+                        offered={mySeat.status === "OFFERED"}
+                        locale={locale}
+                      />
+                    </div>
+                  </div>
+                ) : userId && wait.ok ? (
+                  <div className="mt-3">
+                    <WaitlistButton slotId={slot.id} />
+                  </div>
+                ) : null}
               </li>
             );
           })}

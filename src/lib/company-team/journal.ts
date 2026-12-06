@@ -8,181 +8,192 @@
  */
 import { prisma } from "@/lib/prisma";
 
-export type CompanyAction =
-  | "PROFILE_SAVED"
-  | "PROFILE_CHANGES_SUBMITTED"
-  | "POINT_SUBMITTED"
-  | "POINT_UPDATED"
-  | "POINT_CLAIMED"
-  | "PRODUCT_CREATED"
-  | "PRODUCT_PUBLISHED"
-  | "PRODUCT_UPDATED"
-  | "PRODUCT_EDIT_REVERTED"
-  | "PRODUCT_CLAIM_SUBMITTED"
-  | "PRODUCT_REVISION_DECIDED"
-  | "PRODUCT_REVISION_WITHDRAWN"
-  | "PRODUCT_VOICED"
+/**
+ * Коды журнала — **реестр**, а не только тип: подпись каждому требует тест границы
+ * (`tests/merchant-labels.test.ts`), и своя копия списка в тесте уже однажды отстала —
+ * новый код слайса EA вышел бы на экран кодом (болезнь «TASK_CREATED кодом» из BF и
+ * «своей копии списка локалей» из AU).
+ */
+export const COMPANY_ACTIONS = [
+  "PROFILE_SAVED",
+  "PROFILE_CHANGES_SUBMITTED",
+  "POINT_SUBMITTED",
+  "POINT_UPDATED",
+  "POINT_CLAIMED",
+  "PRODUCT_CREATED",
+  "PRODUCT_PUBLISHED",
+  "PRODUCT_UPDATED",
+  "PRODUCT_EDIT_REVERTED",
+  "PRODUCT_CLAIM_SUBMITTED",
+  "PRODUCT_REVISION_DECIDED",
+  "PRODUCT_REVISION_WITHDRAWN",
+  "PRODUCT_VOICED",
   // Слайс DQ: ИИ-проверка паспорта. По этой строке считается суточный предел — своей
   // таблицы под счётчик не заводим (решение BZ).
-  | "PRODUCT_AI_CHECKED"
+  "PRODUCT_AI_CHECKED",
   // Слайс DT: варианты модели (ТЗ 12.1).
-  | "PRODUCT_VARIANT_ADDED"
-  | "PRODUCT_VARIANT_UPDATED"
+  "PRODUCT_VARIANT_ADDED",
+  "PRODUCT_VARIANT_UPDATED",
   // Слайс DV: жизненный цикл паспорта и отзыв партии (ТЗ 12.3). Снятие с производства
   // предложений не гасит, отзыв — гасит: он единственный про опасность.
-  | "PRODUCT_DISCONTINUED"
-  | "PRODUCT_DISCONTINUE_CLEARED"
-  | "PRODUCT_REPLACED"
-  | "PRODUCT_REPLACEMENT_CLEARED"
-  | "PRODUCT_RECALL_DECLARED"
-  | "PRODUCT_RECALL_LIFTED"
-  | "PRODUCT_RECALL_CHECKED"
-  | "PRODUCT_AUDIO_SET"
-  | "PRODUCT_AUDIO_REMOVED"
-  | "OFFER_SAVED"
-  | "OFFER_STATUS_SET"
-  | "OFFER_DELETED"
-  | "CASHBACK_BASE_SET"
-  | "CASHBACK_CATEGORY_SET"
-  | "WAREHOUSE_CREATED"
-  | "WAREHOUSE_RENAMED"
-  | "WAREHOUSE_ARCHIVED"
-  | "WAREHOUSE_RESTORED"
-  | "MOVEMENT_RECORDED"
-  | "MOVEMENT_RECEIVED"
-  | "MOVEMENT_CANCELLED"
-  | "MEMBER_ADDED"
-  | "MEMBER_ROLE_SET"
-  | "MEMBER_POINTS_SET"
-  | "MEMBER_REMOVED"
+  "PRODUCT_DISCONTINUED",
+  "PRODUCT_DISCONTINUE_CLEARED",
+  "PRODUCT_REPLACED",
+  "PRODUCT_REPLACEMENT_CLEARED",
+  "PRODUCT_RECALL_DECLARED",
+  "PRODUCT_RECALL_LIFTED",
+  "PRODUCT_RECALL_CHECKED",
+  "PRODUCT_AUDIO_SET",
+  "PRODUCT_AUDIO_REMOVED",
+  "OFFER_SAVED",
+  "OFFER_STATUS_SET",
+  "OFFER_DELETED",
+  "CASHBACK_BASE_SET",
+  "CASHBACK_CATEGORY_SET",
+  "WAREHOUSE_CREATED",
+  "WAREHOUSE_RENAMED",
+  "WAREHOUSE_ARCHIVED",
+  "WAREHOUSE_RESTORED",
+  "MOVEMENT_RECORDED",
+  "MOVEMENT_RECEIVED",
+  "MOVEMENT_CANCELLED",
+  "MEMBER_ADDED",
+  "MEMBER_ROLE_SET",
+  "MEMBER_POINTS_SET",
+  "MEMBER_REMOVED",
   // Слайс DD: приглашение по имени входа ждёт согласия человека, и право
   // «работать от имени компании» включается отдельно от роли.
-  | "MEMBER_INVITED"
-  | "MEMBER_INVITE_REVOKED"
-  | "MEMBER_INVITE_ACCEPTED"
-  | "MEMBER_INVITE_DECLINED"
-  | "MEMBER_LEFT"
-  | "MEMBER_ACTS_FOR_COMPANY_ON"
-  | "MEMBER_ACTS_FOR_COMPANY_OFF"
-  | "TEAM_ROLE_SAVED"
-  | "TEAM_ROLE_DELETED"
-  | "INVITE_CREATED"
-  | "INVITE_REVOKED"
-  | "INVITE_ACCEPTED"
-  | "TASK_CREATED"
-  | "TASK_UPDATED"
-  | "TASK_STATUS_SET"
-  | "TASK_CANCELLED"
-  | "TASK_COMMENTED"
-  | "PROMO_CREATED"
-  | "PROMO_UPDATED"
-  | "PROMO_ARCHIVED"
-  | "PROMO_SENT"
-  | "PROMO_RESTORED"
+  "MEMBER_INVITED",
+  "MEMBER_INVITE_REVOKED",
+  "MEMBER_INVITE_ACCEPTED",
+  "MEMBER_INVITE_DECLINED",
+  "MEMBER_LEFT",
+  "MEMBER_ACTS_FOR_COMPANY_ON",
+  "MEMBER_ACTS_FOR_COMPANY_OFF",
+  "TEAM_ROLE_SAVED",
+  "TEAM_ROLE_DELETED",
+  "INVITE_CREATED",
+  "INVITE_REVOKED",
+  "INVITE_ACCEPTED",
+  "TASK_CREATED",
+  "TASK_UPDATED",
+  "TASK_STATUS_SET",
+  "TASK_CANCELLED",
+  "TASK_COMMENTED",
+  "PROMO_CREATED",
+  "PROMO_UPDATED",
+  "PROMO_ARCHIVED",
+  "PROMO_SENT",
+  "PROMO_RESTORED",
   // Слайс BY: рекламный материал баннера карточки.
-  | "AD_CREATED"
-  | "AD_UPDATED"
-  | "AD_PUBLISHED"
-  | "AD_ARCHIVED"
+  "AD_CREATED",
+  "AD_UPDATED",
+  "AD_PUBLISHED",
+  "AD_ARCHIVED",
   // Слайс BZ: озвучка материала нашим синтезом — платный вызов наружу, и по журналу
   // же считается суточный потолок: своей таблицы под один счётчик не заводим.
-  | "AD_VOICED"
+  "AD_VOICED",
   // Слайс CC: материал публикует модератор. `AD_PUBLISHED` остаётся — журнал
   // неизменяем, и прежняя строка обязана остаться читаемой.
-  | "AD_SUBMITTED"
-  | "AD_WITHDRAWN"
-  | "AD_CHANGES_SUBMITTED"
-  | "AD_APPROVED"
-  | "AD_REJECTED"
+  "AD_SUBMITTED",
+  "AD_WITHDRAWN",
+  "AD_CHANGES_SUBMITTED",
+  "AD_APPROVED",
+  "AD_REJECTED",
   // Слайс CF: удаление материала. Строка журнала переживает сам материал — «что
   // обещали» остаётся читаемым, исчезает только показ.
-  | "AD_DELETED"
-  | "SUPPLIER_SAVED"
-  | "SUPPLIER_ARCHIVED"
-  | "SUPPLIER_RESTORED"
-  | "ORDER_CREATED"
-  | "ORDER_SENT"
-  | "ORDER_CONFIRMED"
-  | "ORDER_DECLINED"
-  | "ORDER_SHIPPED"
-  | "ORDER_RECEIVED"
-  | "ORDER_CLOSED"
-  | "ORDER_CANCELLED"
-  | "ORDER_DOC_ADDED"
-  | "REORDER_RULE_SAVED"
-  | "REORDER_RULE_DELETED"
+  "AD_DELETED",
+  "SUPPLIER_SAVED",
+  "SUPPLIER_ARCHIVED",
+  "SUPPLIER_RESTORED",
+  "ORDER_CREATED",
+  "ORDER_SENT",
+  "ORDER_CONFIRMED",
+  "ORDER_DECLINED",
+  "ORDER_SHIPPED",
+  "ORDER_RECEIVED",
+  "ORDER_CLOSED",
+  "ORDER_CANCELLED",
+  "ORDER_DOC_ADDED",
+  "REORDER_RULE_SAVED",
+  "REORDER_RULE_DELETED",
   // Отзыв **чужого** сообщения в общем чате (BP). Своё человек убирает молча: журнал
   // про управление, а не про разговор.
-  | "CHAT_MESSAGE_DELETED"
-  | "CUSTOMER_REPLIED"
-  | "CUSTOMER_BLOCKED"
-  | "CUSTOMER_UNBLOCKED"
-  | "CUSTOMER_MESSAGE_DELETED"
+  "CHAT_MESSAGE_DELETED",
+  "CUSTOMER_REPLIED",
+  "CUSTOMER_BLOCKED",
+  "CUSTOMER_UNBLOCKED",
+  "CUSTOMER_MESSAGE_DELETED",
   // Слайс BU: публичные документы и настройка публичности карточки.
-  | "DOCUMENT_ADDED"
+  "DOCUMENT_ADDED",
   // Слайс BV: правка названия, рубрики и ссылки документа.
-  | "DOCUMENT_UPDATED"
-  | "DOCUMENT_PUBLISHED"
-  | "DOCUMENT_UNPUBLISHED"
-  | "DOCUMENT_DELETED"
-  | "PUBLIC_FIELDS_SET"
-  | "TAX_REGIME_SET"
+  "DOCUMENT_UPDATED",
+  "DOCUMENT_PUBLISHED",
+  "DOCUMENT_UNPUBLISHED",
+  "DOCUMENT_DELETED",
+  "PUBLIC_FIELDS_SET",
+  "TAX_REGIME_SET",
   // Слайс CK: касса. Чек неизменяем, поэтому «правки» среди кодов нет — только запись
   // и отмена со встречным движением.
-  | "SALE_RECORDED"
-  | "SALE_CANCELLED"
+  "SALE_RECORDED",
+  "SALE_CANCELLED",
   // Слайс CL: отчётность. Выгрузка — вынос данных за пределы платформы, и журнал
   // отвечает на вопрос «кто и когда унёс»; ключ API — выдача доступа мимо кабинета.
   // Слайс CO: автоматизация. Сами срабатывания правил в журнал **не пишутся** — журнал
   // про «кто, что изменил», а правило срабатывает сотнями раз в сутки и вытеснило бы из
   // него людей; срабатывания видны своей строкой у правила.
-  | "RULE_SAVED"
-  | "RULE_TOGGLED"
-  | "RULE_DELETED"
+  "RULE_SAVED",
+  "RULE_TOGGLED",
+  "RULE_DELETED",
   // Слайс DI: расписание занятий — слоты, отмена и отметка прихода.
-  | "CLASS_SLOTS_CREATED"
-  | "CLASS_SLOT_CANCELLED"
-  | "CLASS_ATTENDANCE_MARKED"
-  | "WEBHOOK_CREATED"
-  | "WEBHOOK_TOGGLED"
-  | "WEBHOOK_DELETED"
-  | "REPORT_EXPORTED"
-  | "API_KEY_CREATED"
-  | "API_KEY_REVOKED"
+  "CLASS_SLOTS_CREATED",
+  "CLASS_SLOT_CANCELLED",
+  /// Снятие занятий за период — исключения серии (слайс EA).
+  "CLASS_SLOTS_CANCELLED",
+  "CLASS_ATTENDANCE_MARKED",
+  "WEBHOOK_CREATED",
+  "WEBHOOK_TOGGLED",
+  "WEBHOOK_DELETED",
+  "REPORT_EXPORTED",
+  "API_KEY_CREATED",
+  "API_KEY_REVOKED",
   // Слайс CR: криптоучёт. Записи книги — не «кто что изменил», а факты о монете, и
   // живут они своей строкой; в журнал идут только заведение адреса (им отмечается,
   // куда предприятие ждёт деньги), запись операции и выгрузка книги наружу.
-  | "CRYPTO_ADDRESS_ADDED"
-  | "CRYPTO_ADDRESS_ARCHIVED"
-  | "CRYPTO_OP_RECORDED"
-  | "CRYPTO_OP_DELETED"
-  | "CRYPTO_EXPORTED"
+  "CRYPTO_ADDRESS_ADDED",
+  "CRYPTO_ADDRESS_ARCHIVED",
+  "CRYPTO_OP_RECORDED",
+  "CRYPTO_OP_DELETED",
+  "CRYPTO_EXPORTED",
   // Слайс DF: запрос доступа к закрытому досье специалиста. Просмотры сюда не
   // пишутся — у предприятия журнал про «кто что изменил», а «кто смотрел» по ТЗ
   // принадлежит специалисту и лежит у него.
-  | "DOSSIER_REQUESTED"
+  "DOSSIER_REQUESTED",
   // Слайс DJ: абонементы. Выпуск, повторный код, активация покупателем, посещение и его
   // отмена. Активация — действие **покупателя**, но в журнал предприятия она идёт: это
   // изменение состояния его обязательства, и продавцу надо видеть, когда абонемент ушёл
   // в руки.
-  | "PASS_ISSUED"
-  | "PASS_CODE_REISSUED"
-  | "PASS_ACTIVATED"
-  | "PASS_VISIT_MARKED"
-  | "PASS_VISIT_REVERTED"
-  | "PASS_CANCELLED"
+  "PASS_ISSUED",
+  "PASS_CODE_REISSUED",
+  "PASS_ACTIVATED",
+  "PASS_VISIT_MARKED",
+  "PASS_VISIT_REVERTED",
+  "PASS_CANCELLED",
   // Слайс DM: отзывы и вопросы покупателей. Сами отзывы в журнал не идут — их пишет
   // покупатель, а журнал предприятия про «кто у нас что сделал»; идут ответы магазина
   // и жалоба на отзыв (это обращение к платформе, и по журналу должно читаться, кто его
   // отправил).
-  | "REVIEW_REPLIED"
-  | "REVIEW_REPORTED"
-  | "QUESTION_ANSWERED"
+  "REVIEW_REPLIED",
+  "REVIEW_REPORTED",
+  "QUESTION_ANSWERED",
   // Слайс DU: массовая загрузка номенклатуры. Пишется сам пакет (кто и когда залил, с
   // какими числами) и выгрузка номенклатуры: вынос данных за пределы платформы — другое
   // действие, чем их чтение (решение CL об экспорте чеков).
-  | "PRODUCTS_IMPORTED"
-  | "PRODUCTS_EXPORTED";
+  "PRODUCTS_IMPORTED",
+  "PRODUCTS_EXPORTED",
+] as const;
+
+export type CompanyAction = (typeof COMPANY_ACTIONS)[number];
 
 export async function logCompanyAction(input: {
   companyId: string;
