@@ -173,6 +173,9 @@ model User {
   caseChecks               CaseCheck[]              @relation("CaseCheckUser")
   caseDocumentVerdicts     CaseDocument[]           @relation("CaseDocumentVerdictUser")
   productEdits             ProductEdit[]            @relation("ProductEditAuthor")
+  sellerAccessRequests     SellerAccessRequest[]    @relation("SellerAccessRequester")
+  sellerAccessDecisions    SellerAccessRequest[]    @relation("SellerAccessDecider")
+  dealersAdded             CompanyDealer[]          @relation("DealerAddedBy")
   productMemberInvites     ProductMemberInvite[]    @relation("ProductMemberInviteTarget")
   productMemberInvitesSent ProductMemberInvite[]    @relation("ProductMemberInviteAuthor")
   productMembersInvited    ProductMember[]          @relation("ProductMemberInviter")
@@ -1072,52 +1075,57 @@ enum PointType {
 }
 
 model Company {
-  id                 String                @id @default(cuid())
-  ownerUserId        String
-  owner              User                  @relation(fields: [ownerUserId], references: [id], onDelete: Cascade)
-  members            CompanyMember[]
-  dossierAccesses    DossierAccess[]       @relation("DossierAccessCompany")
-  invites            CompanyInvite[]
-  memberInvites      CompanyMemberInvite[]
-  serviceOrders      ServiceOrder[]
-  classSlots         ClassSlot[]
-  legalName          String
+  id                  String                @id @default(cuid())
+  ownerUserId         String
+  owner               User                  @relation(fields: [ownerUserId], references: [id], onDelete: Cascade)
+  members             CompanyMember[]
+  dossierAccesses     DossierAccess[]       @relation("DossierAccessCompany")
+  invites             CompanyInvite[]
+  memberInvites       CompanyMemberInvite[]
+  serviceOrders       ServiceOrder[]
+  classSlots          ClassSlot[]
+  legalName           String
   /// Публичные реквизиты (слайс BV): номер в торговом реестре и налоговый номер.
   /// Класс правки — документальный, вместе с `legalName`: номер регистрации это имя
   /// лица на языке реестра, и правка его словом заявителя означала бы, что одобренную
   /// проверку можно переписать на другое лицо. Формат не проверяем — их десятки видов
   /// по странам, и своя таблица отстала бы в тот же месяц.
-  registrationNumber String?
-  taxNumber          String?
+  registrationNumber  String?
+  taxNumber           String?
   /// Налоговый режим продавца (слайс DR, ТЗ § 17). Сильнее ставки позиции: снялся с
   /// учёта и забыл почистить ставки — чек всё равно не печатает НДС, которого продавец
   /// не платит. Умолчание `UNSPECIFIED`: объявить живое предприятие плательщиком за
   /// него нельзя, и тогда чек о налоге молчит.
-  taxRegime          TaxRegime             @default(UNSPECIFIED)
-  displayName        String
-  logoUrl            String?
+  taxRegime           TaxRegime             @default(UNSPECIFIED)
+  /// Режим доступа продавцов, который ставится **новым** паспортам этого предприятия
+  /// (ТЗ WPP 9.2 «для каждого паспорта или для всех сразу», слайс EF). Умолчание —
+  /// открытый: политика каталога не меняется молча. Живых паспортов эта колонка не
+  /// трогает — у них режим свой.
+  sellerAccessDefault SellerAccessMode      @default(OPEN)
+  displayName         String
+  logoUrl             String?
   /// Как показывать логотип (слайс BU): `square` | `rounded` | `circle` и
   /// `contain` | `cover`. Правило вида одно на кабинет, витрину и каталог —
   /// `src/lib/company-logo.ts`; пусто значит умолчание реестра.
-  logoShape          String?
-  logoFit            String?
-  description        String?               @db.Text
+  logoShape           String?
+  logoFit             String?
+  description         String?               @db.Text
   /// Вид заведения из реестра `src/lib/merchant-categories.ts` (слайс BN). Уточнение
   /// у точки сильнее: `effectiveCategory`. Свободное поле — вид не меняет ни места,
   /// ни принимаемых монет, ни хозяина.
-  category           String?
+  category            String?
   /// Отрасль (слайс BU) — ключ реестра `src/lib/industries.ts`. Вторая ось, а не
   /// расширение видов заведения: у вида висит интерес маршрута (BK) и цвет
   /// булавки (AY), и «нефтепереработка» как интерес не значит ничего.
-  industry           String?
+  industry            String?
   /// Своя рубрика словами. Фильтром не является: фильтр по свободному тексту —
   /// это тысяча рубрик по одной штуке.
-  industryCustom     String?
+  industryCustom      String?
   /// Часы **конторы**: когда отвечает телефон, почта и человек. Своё расписание
   /// точки сильнее (правило BN), но точка **без** своего берёт эти (слайс BX):
   /// пустота означает «как у предприятия», а не «часов нет».
-  hours              Json?
-  timezone           String?
+  hours               Json?
+  timezone            String?
   /// Набор монет предприятия (слайс BX). Точка без своего набора наследует его.
   /// Поле **модерируемое**: смена монет у точки возвращает её в очередь, и молчаливая
   /// правка наследуемого набора была бы обходом того же правила.
@@ -1129,44 +1137,44 @@ model Company {
   //
   // Колонки acceptedCoinIds/acceptedCardIds оставлены как след прежних отметок:
   // снос колонки стёр бы данные, а решение обратимо. Публично они не читаются.
-  acceptsCrypto      Boolean               @default(false)
-  acceptedCoinIds    String[]              @default([])
-  acceptedCardIds    String[]              @default([])
+  acceptsCrypto       Boolean               @default(false)
+  acceptedCoinIds     String[]              @default([])
+  acceptedCardIds     String[]              @default([])
   /// Способы оплаты помимо монет (слайс BY): `cash`, `card`, `transfer`. Свободное
   /// поле, как часы и вид заведения: фильтром карты не служит, места и хозяина не
   /// меняет, а злоупотребление ловится жалобой. Монеты остаются модерируемыми — их
   /// читает фид и по ним ищут.
-  paymentMethods     String[]              @default([])
+  paymentMethods      String[]              @default([])
   /// Что показывать на витрине **и в карточке с карты** (слайс BX): phone, email,
   /// preciseAddress, hours, documents, description, returnPolicy, photos, coins,
   /// socials, website, products, promos. Пусто читается как умолчание реестра,
   /// поэтому у нынешних предприятий не меняется ничего.
-  publicFields       Json?
+  publicFields        Json?
   /// Политика возврата. ТЗ § 3.1 требует показывать её покупателю; не указана —
   /// так и пишем, промолчать значит создать впечатление, которого мы не вправе
   /// создавать.
-  returnPolicy       String?               @db.Text
-  returnDays         Int?
-  country            String?
-  countryCode        String?
-  city               String?
-  street             String?
-  houseNumber        String?
-  postalCode         String?
-  address            String?
-  phone              String?
-  email              String?
-  website            String?
-  socials            Json?
-  status             RequestStatus         @default(PENDING)
-  rejectionReason    String?
-  reviewedById       String?
-  reviewer           User?                 @relation("CompanyReviewer", fields: [reviewedById], references: [id])
-  reviewedAt         DateTime?
-  createdAt          DateTime              @default(now())
-  courseAccess       CourseAccess[]        @relation("CompanyCourseAccess")
-  updatedAt          DateTime              @updatedAt
-  points             CompanyPoint[]
+  returnPolicy        String?               @db.Text
+  returnDays          Int?
+  country             String?
+  countryCode         String?
+  city                String?
+  street              String?
+  houseNumber         String?
+  postalCode          String?
+  address             String?
+  phone               String?
+  email               String?
+  website             String?
+  socials             Json?
+  status              RequestStatus         @default(PENDING)
+  rejectionReason     String?
+  reviewedById        String?
+  reviewer            User?                 @relation("CompanyReviewer", fields: [reviewedById], references: [id])
+  reviewedAt          DateTime?
+  createdAt           DateTime              @default(now())
+  courseAccess        CourseAccess[]        @relation("CompanyCourseAccess")
+  updatedAt           DateTime              @updatedAt
+  points              CompanyPoint[]
 
   kybStatus          KybStatus @default(NONE)
   kybDocuments       Json? // [{ kind, url, label }]
@@ -1191,20 +1199,20 @@ model Company {
 
   deletionRequests CompanyDeletionRequest[]
 
-  productsCreated    Product[]            @relation("ProductCreator")
-  productsOwned      Product[]            @relation("ProductOwner")
-  productEdits       ProductEdit[]        @relation("ProductEditCompany")
-  productClaims      ProductClaim[]       @relation("ProductClaimCompany")
-  productRevisions   ProductRevision[]    @relation("ProductRevisionCompany")
-  productMemberships ProductMember[]      @relation("ProductMemberCompany")
-  blockChanges       ProductBlockChange[] @relation("BlockChangeCompany")
+  productsCreated    Product[]             @relation("ProductCreator")
+  productsOwned      Product[]             @relation("ProductOwner")
+  productEdits       ProductEdit[]         @relation("ProductEditCompany")
+  productClaims      ProductClaim[]        @relation("ProductClaimCompany")
+  productRevisions   ProductRevision[]     @relation("ProductRevisionCompany")
+  productMemberships ProductMember[]       @relation("ProductMemberCompany")
+  blockChanges       ProductBlockChange[]  @relation("BlockChangeCompany")
   blockVersions      ProductBlockVersion[] @relation("BlockVersionCompany")
   warehouses         Warehouse[]
   stockMovements     StockMovement[]
   productOffers      ProductOffer[]
   productImports     ProductImport[]
-  recallsDeclared    ProductRecall[]      @relation("RecallCompany")
-  recallChecks       ProductRecallCheck[] @relation("RecallCheckCompany")
+  recallsDeclared    ProductRecall[]       @relation("RecallCompany")
+  recallChecks       ProductRecallCheck[]  @relation("RecallCheckCompany")
 
   /// Ставка кэшбэка «на всё» — слово продавца, а не наша выплата: начисление появится
   /// вместе с эквайрингом. Пусто значит «ставки нет», а не «ноль процентов».
@@ -1271,6 +1279,9 @@ model Company {
 
   /// Криптоучёт (слайс CR, ТЗ 6.8): адреса получения и книга операций в монете и
   /// фиате. Приход из кассы строкой операции не дублируется — у числа один автор.
+  accessRequests   SellerAccessRequest[]    @relation("SellerAccessApplicant")
+  dealerList       CompanyDealer[]          @relation("DealerListOwner")
+  dealerFor        CompanyDealer[]          @relation("DealerListMember")
   cryptoAddresses  CompanyCryptoAddress[]
   cryptoOperations CompanyCryptoOperation[]
 
@@ -2790,6 +2801,13 @@ model Product {
   /// иначе путь рубрики читался бы как «Йога › Сальса».
   rubricStyleIds String[]
 
+  /// Режим доступа продавцов к этому паспорту (ТЗ WPP 9.2, слайс EF). Умолчание —
+  /// **открытый**, а не «по заявке», как в ТЗ: открытый доступ в проде с слайса BB, на нём
+  /// стоит наполнение каталога, и менять политику каталога молча нельзя. Режим включает
+  /// хозяин паспорта для себя (приём EE «очередь появляется назначением»); у
+  /// опубликованного бесхозного паспорта режимом не управляет никто.
+  sellerAccess SellerAccessMode @default(OPEN)
+
   /// Токен, выпущенный сетью. Сайт его не выпускает — только показывает.
   tokenChain String?
   tokenAsset String?
@@ -2800,33 +2818,34 @@ model Product {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  edits         ProductEdit[]
-  claims        ProductClaim[]
-  revisions     ProductRevision[]
-  reports       ProductReport[]
-  offers        ProductOffer[]
-  passes        Pass[]                @relation("PassProduct")
-  passesFor     Pass[]                @relation("PassAppliesTo")
-  offerPassFor  ProductOffer[]        @relation("OfferPassAppliesTo")
-  classSlots    ClassSlot[]
-  balances      StockBalance[]
-  tasks         CompanyTask[]
-  movements     StockMovement[]
-  promos        MerchantPromo[]
-  ads           CompanyAd[]
-  supplyLines   SupplyOrderLine[]
-  reorderRules  ReorderRule[]
-  saleLines     SaleLine[]
-  audio         ProductAudio[]
-  reviews       ProductReview[]
-  questions     ProductQuestion[]
-  aiCheck       ProductAiCheck?
-  importRows    ProductImportRow[]    @relation("ImportRowProduct")
-  recalls       ProductRecall[]
-  lessons       CourseLesson[]
-  courseAccess  CourseAccess[]
-  members       ProductMember[]
-  memberInvites ProductMemberInvite[]
+  edits          ProductEdit[]
+  claims         ProductClaim[]
+  revisions      ProductRevision[]
+  reports        ProductReport[]
+  offers         ProductOffer[]
+  passes         Pass[]                 @relation("PassProduct")
+  passesFor      Pass[]                 @relation("PassAppliesTo")
+  offerPassFor   ProductOffer[]         @relation("OfferPassAppliesTo")
+  classSlots     ClassSlot[]
+  balances       StockBalance[]
+  tasks          CompanyTask[]
+  movements      StockMovement[]
+  promos         MerchantPromo[]
+  ads            CompanyAd[]
+  supplyLines    SupplyOrderLine[]
+  reorderRules   ReorderRule[]
+  saleLines      SaleLine[]
+  audio          ProductAudio[]
+  reviews        ProductReview[]
+  questions      ProductQuestion[]
+  aiCheck        ProductAiCheck?
+  importRows     ProductImportRow[]     @relation("ImportRowProduct")
+  recalls        ProductRecall[]
+  lessons        CourseLesson[]
+  courseAccess   CourseAccess[]
+  members        ProductMember[]
+  memberInvites  ProductMemberInvite[]
+  accessRequests SellerAccessRequest[]
   blockApprovers ProductBlockApprover[]
   blockChanges   ProductBlockChange[]
   blockVersions  ProductBlockVersion[]
@@ -3378,6 +3397,13 @@ model ProductOffer {
   /// отзыва (всем сразу). Автор значения один — действия отзыва.
   recallHoldAt DateTime?
 
+  /// Хозяин паспорта отозвал разрешение на продажу (ТЗ WPP 9.2, слайс EF). Свёртка на
+  /// самом предложении — дословно приём `recallHoldAt` в DV: `offerVisible` остаётся
+  /// чистой, а условие запроса её ускоряет. Предложение при отзыве **не удаляется**:
+  /// разрешение бывает возвращено, а удаление стёрло бы цену, артикул, ставку налога и
+  /// условия абонемента продавца.
+  accessRevokedAt DateTime?
+
   /// Условия абонемента (слайс DJ) — у предложения, а не у паспорта: обязательство
   /// «десять посещений за шестьдесят дней» исполняет продавец, а паспорт правит любое
   /// залистованное предприятие (BB), и сосед менял бы чужое обязательство. Атрибуты
@@ -3438,6 +3464,7 @@ model ProductOffer {
   @@index([productId, status])
   @@index([companyId, status])
   @@index([recallHoldAt])
+  @@index([accessRevokedAt])
 }
 
 /// Пакет загрузки номенклатуры (ТЗ WPP 12.2), слайс DU. Строка не удаляется: по ней
@@ -5640,11 +5667,11 @@ model ProductBlockChange {
   /// хранится, потому что предложений по полям в проекте нет вовсе (решение DQ).
   aiVerdict String?
 
-  status BlockChangeStatus @default(PENDING)
+  status    BlockChangeStatus @default(PENDING)
   /// Шаг, который ждёт решения сейчас.
-  step   Int               @default(1)
+  step      Int               @default(1)
   /// [{ step, userId, name, at, decision, comment }] — неизменяемый след согласования.
-  decisions Json @default("[]")
+  decisions Json              @default("[]")
 
   comment    String?
   closedAt   DateTime?
@@ -5681,12 +5708,99 @@ model ProductBlockVersion {
 
   aiVerdict String?
   /// Слепок шагов согласования с решениями и комментариями.
-  approvals Json @default("[]")
+  approvals Json    @default("[]")
   /// Пусто — блок закреплён без согласования (очереди у него не было).
-  changeId String?
+  changeId  String?
 
   createdAt DateTime @default(now())
 
   @@unique([productId, block, version])
   @@index([productId, createdAt])
+}
+
+/// Режим доступа продавцов к паспорту (ТЗ WPP 9.2, слайс EF).
+enum SellerAccessMode {
+  /// Подключение сразу, хозяину уведомление (поведение до слайса).
+  OPEN
+  /// Заявка в очередь хозяина; до одобрения предложения нет.
+  ON_REQUEST
+  /// Дилер из списка хозяина подключается сразу, остальным автоотказ.
+  AUTHORIZED
+}
+
+enum SellerAccessStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+/// Заявка продавца на подключение к паспорту и решение хозяина по ней.
+///
+/// Строка одна на пару (приём участия ED и дела AN): повторная заявка после отказа
+/// **переписывает** её, а прежнее решение остаётся в журнале предприятия
+/// (`CompanyActionLog` неизменяем и уже есть — приём AQ «состояние читается из журнала»).
+/// Отказ навсегда означал бы, что одно «нет» закрывает продавцу товар на годы.
+model SellerAccessRequest {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  companyId String
+  company   Company @relation("SellerAccessApplicant", fields: [companyId], references: [id], onDelete: Cascade)
+
+  requestedById String?
+  requestedBy   User?   @relation("SellerAccessRequester", fields: [requestedById], references: [id], onDelete: SetNull)
+
+  /// Заявленные условия продавца словами (ТЗ 9.2). Платформа их **не проверяет** и
+  /// говорит это рядом с полем: «не ниже рекомендованной цены» — это ценовая политика
+  /// раздела 18, своего числа RRP у нас нет. Монеты не спрашиваем вовсе: их называет
+  /// служба оплаты, а не продавец (решение DW).
+  price           Decimal? @db.Decimal(18, 2)
+  currency        String?
+  unit            String?
+  cashbackPercent Decimal? @db.Decimal(5, 2)
+  note            String?  @db.Text
+
+  status         SellerAccessStatus @default(PENDING)
+  decidedAt      DateTime?
+  decidedById    String?
+  decidedBy      User?              @relation("SellerAccessDecider", fields: [decidedById], references: [id], onDelete: SetNull)
+  /// Причина отказа или пояснение к одобрению с условиями — видна продавцу.
+  decisionReason String?            @db.Text
+  /// «Одобрено с условиями» (ТЗ 9.2): текст условий хозяина. Платформа их не контролирует.
+  conditions     String?            @db.Text
+
+  /// Разрешение отозвано хозяином: предложение гаснет `ProductOffer.accessRevokedAt`.
+  revokedAt    DateTime?
+  revokeReason String?   @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([productId, companyId])
+  @@index([productId, status])
+  @@index([companyId, createdAt])
+}
+
+/// Список дилеров предприятия — он же правило автоодобрения из ТЗ 9.2 для режима
+/// «только авторизованные». Список принадлежит **предприятию-хозяину, а не паспорту**:
+/// дилер у бренда один на всю номенклатуру, и копия списка у каждого паспорта разошлась
+/// бы с первой (болезнь своей копии, уборка AU).
+///
+/// Автоодобрения «по рейтингу выше заданного» нет: рейтинга предприятия в данных не
+/// существует ни одним полем, а объявлять измерение, которого не было, нельзя (BD).
+model CompanyDealer {
+  id              String  @id @default(cuid())
+  ownerCompanyId  String
+  ownerCompany    Company @relation("DealerListOwner", fields: [ownerCompanyId], references: [id], onDelete: Cascade)
+  dealerCompanyId String
+  dealerCompany   Company @relation("DealerListMember", fields: [dealerCompanyId], references: [id], onDelete: Cascade)
+
+  note      String?
+  addedById String?
+  addedBy   User?   @relation("DealerAddedBy", fields: [addedById], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+
+  @@unique([ownerCompanyId, dealerCompanyId])
+  @@index([dealerCompanyId])
 }

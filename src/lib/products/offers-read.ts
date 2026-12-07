@@ -156,6 +156,7 @@ export async function readProductOffers(
       onlineUrl: true,
       status: true,
       recallHoldAt: true,
+      accessRevokedAt: true,
       company: {
         select: {
           displayName: true,
@@ -386,6 +387,7 @@ export async function readOfferForCabinet(companyId: string, productId: string) 
       courseDeviceLimit: true,
       status: true,
       recallHoldAt: true,
+      accessRevokedAt: true,
       updatedAt: true,
     },
   });
@@ -505,6 +507,7 @@ export async function readPointOffers(
       unit: true,
       status: true,
       recallHoldAt: true,
+      accessRevokedAt: true,
       product: {
         select: { slug: true, name: true, publishedAt: true, suspendedAt: true, deletedAt: true, mergedIntoId: true },
       },

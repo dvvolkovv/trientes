@@ -4021,6 +4021,22 @@
       "claim_requested": {
         "subject": "Eigentum beantragt für {name}",
         "body": "{actor} möchte den Produktpass “{name}” ({number}) als Hersteller übernehmen. Unsere Moderatoren prüfen die Anfrage."
+      },
+      "access_requested": {
+        "subject": "Ein Verkäufer bittet darum, {name} zu verkaufen",
+        "body": "{actor} bittet um die Erlaubnis, Ihren Pass {name} ({number}) zu verkaufen. Öffnen Sie den Pass, um zu genehmigen oder abzulehnen."
+      },
+      "access_approved": {
+        "subject": "Sie dürfen {name} verkaufen",
+        "body": "{actor} hat Ihren Antrag, {name} zu verkaufen ({number}), genehmigt. Legen Sie Ihren Preis auf der Pass-Seite fest."
+      },
+      "access_rejected": {
+        "subject": "Antrag zum Verkauf von {name} abgelehnt",
+        "body": "{actor} hat Ihren Antrag, {name} zu verkaufen ({number}), abgelehnt. Der Grund steht auf der Pass-Seite."
+      },
+      "access_revoked": {
+        "subject": "Berechtigung zum Verkauf von {name} entzogen",
+        "body": "{actor} hat Ihre Berechtigung, {name} zu verkaufen ({number}), entzogen. Ihr Angebot wurde aus dem Regal genommen; der Grund steht auf der Pass-Seite."
       }
     },
     "classes": {
@@ -5033,7 +5049,9 @@
         "sellThis": "Das verkaufe ich",
         "alreadyMine": "Du verkaufst es bereits",
         "createHint": "Diesen Pass gibt es noch nicht? Erstelle einen neuen — er gehört dir zum Ausfüllen",
-        "createNew": "Neuen Pass erstellen"
+        "createNew": "Neuen Pass erstellen",
+        "askAccess": "Berechtigung anfragen",
+        "dealersOnly": "Nur autorisierte Händler"
       },
       "category": {
         "hint": "Die Kategorie bestimmt, welche Merkmale als Nächstes abgefragt werden"
@@ -5378,7 +5396,7 @@
       "assignTitle": "Prüfer zuweisen",
       "identifierLabel": "Benutzername oder E-Mail",
       "identifierPlaceholder": "benutzername",
-      "blockLabel": "Block",
+      "blockLabel": "Blockieren",
       "stepLabel": "Freigabeschritt",
       "stepHint": "Schritt 1 wird zuerst geprüft. Der höchste Schritt sperrt die Version.",
       "daysLabel": "Gültig für, Tage",
@@ -5443,6 +5461,119 @@
         "not_author": "Nur der Autor kann eine Änderung zurückziehen.",
         "patch_invalid": "Die gespeicherte Änderung kann nicht mehr gelesen werden. Bitte erstelle sie erneut.",
         "failed": "Speichern fehlgeschlagen."
+      }
+    },
+    "access": {
+      "heading": "Verkäuferzugriff",
+      "selfHeading": "Verkaufsberechtigung",
+      "mode": {
+        "OPEN": {
+          "label": "Offen",
+          "hint": "Jeder gelistete Verkäufer hängt sofort ein Angebot an; Sie erhalten eine Benachrichtigung."
+        },
+        "ON_REQUEST": {
+          "label": "Auf Anfrage",
+          "hint": "Ein Verkäufer fragt zuerst an; Sie genehmigen oder lehnen in der Warteschlange unten ab."
+        },
+        "AUTHORIZED": {
+          "label": "Nur autorisierte Händler",
+          "hint": "Nur Verkäufer auf Ihrer Händlerliste können ein Angebot anhängen; alle anderen werden automatisch abgelehnt."
+        }
+      },
+      "applyToNew": "Diesen Modus auch für Pässe verwenden, die ich ab jetzt erstelle",
+      "modeNote": "Bereits angehängte Verkäufer bleiben im Regal: Der Modus entscheidet, wer als Nächstes dazukommt, nicht wer entfernt wird.",
+      "dealers": {
+        "heading": "Händlerliste",
+        "hint": "Die Liste gehört Ihrem Unternehmen, nicht einem einzelnen Pass: Ein Händler einer Marke ist Händler für das gesamte Sortiment.",
+        "empty": "Noch keine Händler — in diesem Modus kann niemand ein Angebot anhängen.",
+        "remove": "Von der Liste entfernen",
+        "addLabel": "Händler hinzufügen",
+        "placeholder": "Firmenname oder Seiten-ID",
+        "add": "Hinzufügen",
+        "added": "Hinzugefügt: {name}"
+      },
+      "queue": {
+        "heading": "Ausstehende Anfragen",
+        "empty": "Keine ausstehenden Anfragen.",
+        "who": "Land: {country} · aktive Verkaufsstellen: {points}",
+        "terms": "Verlangt {price} {currency} / {unit} · Cashback {cashback}%",
+        "termsNote": "Diese Konditionen sind die eigenen Angaben des Verkäufers. Die Plattform überwacht sie nicht.",
+        "approve": "Genehmigen",
+        "approveWithConditions": "Mit Bedingungen genehmigen",
+        "conditionsPlaceholder": "Zum Beispiel: nur in eigenen Filialen, nicht unter dem empfohlenen Preis",
+        "conditionsSave": "Mit diesen Bedingungen genehmigen",
+        "reject": "Ablehnen",
+        "reasonPlaceholder": "Sagen Sie warum — der Verkäufer wird es lesen",
+        "rejectConfirm": "Mit dieser Begründung ablehnen"
+      },
+      "granted": {
+        "heading": "Getroffene Entscheidungen",
+        "approved": "Genehmigt — der Verkäufer darf diesen Pass verkaufen.",
+        "approvedWith": "Genehmigt mit Bedingungen: {conditions}",
+        "rejected": "Abgelehnt: {reason}",
+        "revoked": "Berechtigung entzogen: {reason}",
+        "revoke": "Berechtigung entziehen",
+        "revokeHint": "Ihr Angebot verschwindet sofort aus dem Regal. Der von ihnen eingegebene Preis, die Artikelnummer und die Konditionen bleiben bestehen — geben Sie die Berechtigung zurück und das Angebot kehrt zurück.",
+        "revokeConfirm": "Mit dieser Begründung entziehen",
+        "restore": "Berechtigung zurückgeben"
+      },
+      "self": {
+        "allow": {
+          "title": "Sie dürfen diesen Pass verkaufen",
+          "hint": "Legen Sie unten Ihren Preis fest."
+        },
+        "request": {
+          "title": "Der Hersteller entscheidet, wer diesen Pass verkauft",
+          "hint": "Bitten Sie um Erlaubnis: Nennen Sie die Konditionen, die Sie anbieten möchten."
+        },
+        "pending": {
+          "title": "Ihre Anfrage liegt dem Hersteller vor",
+          "hint": "Es gibt keine Frist für die Antwort — die Entscheidung erscheint hier."
+        },
+        "rejected": {
+          "title": "Der Hersteller hat Ihre Anfrage abgelehnt",
+          "hint": "Sie können erneut fragen — sagen Sie, was sich geändert hat."
+        },
+        "revoked": {
+          "title": "Die Erlaubnis wurde entzogen",
+          "hint": "Ihr Angebot wurde aus dem Regal genommen. Sie können erneut fragen."
+        },
+        "deny": {
+          "title": "Dieser Pass wird nur von autorisierten Händlern verkauft",
+          "hint": "Bitten Sie den Hersteller, Ihr Unternehmen auf seine Händlerliste zu setzen — hier gibt es nichts anzufordern."
+        },
+        "conditions": "Bedingungen des Herstellers: {conditions}",
+        "reason": "Grund: {reason}",
+        "formHint": "Diese Zahlen sind das, was Sie anbieten möchten. Es sind Ihre Angaben — die Plattform prüft sie nicht gegen einen empfohlenen Preis.",
+        "price": "Preis",
+        "currency": "Währung",
+        "unit": "Einheit",
+        "cashback": "Cashback, %",
+        "note": "Eine Notiz für den Hersteller",
+        "send": "Anfrage senden",
+        "ask": "Um Erlaubnis bitten",
+        "askAgain": "Erneut fragen"
+      },
+      "error": {
+        "unauth": "Melden Sie sich zuerst an.",
+        "forbidden": "Dazu haben Sie hier kein Recht.",
+        "not_found": "Nicht gefunden.",
+        "not_steward": "Nur der Eigentümer dieses Passes entscheidet, wer ihn verkauft.",
+        "not_pending": "Über diese Anfrage wurde bereits entschieden.",
+        "mode_invalid": "Unbekannter Modus.",
+        "already_allowed": "Sie dürfen diesen Pass bereits verkaufen.",
+        "already_pending": "Ihre Anfrage liegt dem Hersteller bereits vor.",
+        "not_authorized": "Dieser Pass wird nur von autorisierten Händlern verkauft.",
+        "reason_required": "Sagen Sie warum, zumindest in ein paar Worten.",
+        "dealer_not_found": "Kein gelistetes Unternehmen mit diesem Namen oder dieser ID.",
+        "dealer_ambiguous": "Mehr als ein Unternehmen passt zu diesem Namen — verwenden Sie die ID aus der Seitenadresse.",
+        "dealer_self": "Das ist Ihr eigenes Unternehmen.",
+        "too_many_dealers": "Die Händlerliste ist voll.",
+        "access_request_required": "Bitten Sie zuerst den Hersteller um Erlaubnis.",
+        "access_pending": "Ihre Anfrage liegt noch beim Hersteller.",
+        "access_rejected": "Der Hersteller hat Ihre Anfrage abgelehnt.",
+        "access_revoked": "Der Hersteller hat Ihre Berechtigung zurückgezogen.",
+        "access_not_authorized": "Dieser Pass wird nur von autorisierten Händlern verkauft."
       }
     }
   },
@@ -5528,7 +5659,12 @@
       "live_url_invalid": "Der Stream-Link muss mit https:// beginnen.",
       "opens_invalid": "Minuten vor Beginn: eine ganze Zahl von 0 bis 1440.",
       "cancel_cutoff_invalid": "Kostenlose Stornierung: ganze Stunden von 1 bis 168",
-      "course_not_yours": "Nur der Eigentümer des Kurses kann ihn verkaufen: Die Lektionen sind dessen Dateien."
+      "course_not_yours": "Nur der Eigentümer des Kurses kann ihn verkaufen: Die Lektionen sind dessen Dateien.",
+      "access_request_required": "Der Hersteller entscheidet, wer diesen Pass verkauft — bitten Sie auf der Pass-Seite um Erlaubnis.",
+      "access_pending": "Ihre Anfrage, diesen Pass zu verkaufen, liegt noch beim Hersteller.",
+      "access_rejected": "Der Hersteller hat Ihre Anfrage, diesen Pass zu verkaufen, abgelehnt.",
+      "access_revoked": "Der Hersteller hat Ihre Berechtigung, diesen Pass zu verkaufen, zurückgezogen.",
+      "access_not_authorized": "Dieser Pass wird nur von autorisierten Händlern verkauft."
     },
     "unitsForKind": "Passt zu diesem Typ",
     "unitsAll": "Alle Einheiten",
@@ -5941,7 +6077,15 @@
       "BLOCK_CHANGE_RETURNED": "Block-Änderung zur Überarbeitung zurückgesendet",
       "BLOCK_CHANGE_WITHDRAWN": "Block-Änderung vom Autor zurückgezogen",
       "BLOCK_VERSION_LOCKED": "Block-Version gesperrt",
-      "BLOCK_VERSIONS_EXPORTED": "Block-Versionsprotokoll exportiert"
+      "BLOCK_VERSIONS_EXPORTED": "Block-Versionsprotokoll exportiert",
+      "SELLER_ACCESS_MODE_SET": "Verkäufer-Zugriffsmodus geändert",
+      "SELLER_ACCESS_REQUESTED": "Verkaufserlaubnis angefordert",
+      "SELLER_ACCESS_APPROVED": "Verkäufer genehmigt",
+      "SELLER_ACCESS_REJECTED": "Verkäufer abgelehnt",
+      "SELLER_ACCESS_REVOKED": "Verkäuferberechtigung entzogen",
+      "SELLER_ACCESS_RESTORED": "Verkäuferberechtigung wiederhergestellt",
+      "DEALER_ADDED": "Händler zur Liste hinzugefügt",
+      "DEALER_REMOVED": "Händler von der Liste entfernt"
     }
   },
   "cabinetTasks": {
@@ -8831,7 +8975,8 @@
       "unit_invalid": "Unbekannte Einheit",
       "cashback_invalid": "Cashback-Satz außerhalb des zulässigen Bereichs",
       "tax_invalid": "Steuersatz außerhalb des zulässigen Bereichs",
-      "url_invalid": "Link nicht erkannt"
+      "url_invalid": "Link nicht erkannt",
+      "access_denied": "Angebot nicht verknüpft: Der Hersteller entscheidet, wer diesen Pass verkauft"
     },
     "consent": {
       "heading": "Eine Warnung, eine Unterschrift",

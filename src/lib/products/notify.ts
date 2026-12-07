@@ -17,7 +17,20 @@ import { pickLocale } from "@/lib/locales";
 
 const SITE_ORIGIN = process.env.SITE_ORIGIN ?? "https://trientes.org";
 
-export type PassportNotifyKind = "published" | "seller_joined" | "revision_proposed" | "claim_requested";
+export type PassportNotifyKind =
+  | "published"
+  | "seller_joined"
+  | "revision_proposed"
+  | "claim_requested"
+  /**
+   * Разрешение производителя на продажу (слайс EF, ТЗ WPP 9.2). Первые четыре вида пишут
+   * стюарду паспорта, эти три — **продавцу**: решение по его заявке касается его витрины.
+   * Адресат определяется тем, какой `companyId` передан, а не видом вести.
+   */
+  | "access_requested"
+  | "access_approved"
+  | "access_rejected"
+  | "access_revoked";
 
 /**
  * Стюард паспорта — тот, кто за него отвечает: хозяин-производитель, если он пришёл и

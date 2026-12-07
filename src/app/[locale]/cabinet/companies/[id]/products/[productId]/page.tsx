@@ -11,6 +11,10 @@ import { readProductInvites, readProductMembers } from "@/lib/products/member-re
 import { readLiveApprovers } from "@/lib/products/approval-read";
 import { MembersManager } from "@/components/product/members-manager";
 import { MemberSelfBlock } from "@/components/product/member-self";
+import { AccessManager } from "@/components/product/access-manager";
+import { AccessSelfBlock } from "@/components/product/access-self";
+import { sellerAccessActor } from "@/lib/products/seller-access";
+import { readAccessQueue, readDealers, readSellerAccess } from "@/lib/products/seller-access-read";
 import { readProductHistory, readPendingRevisions } from "@/lib/products/read";
 import { ProductForm } from "@/components/product/product-form";
 import { ProductWizard, type WizardTarget } from "@/components/product/wizard";
@@ -197,6 +201,25 @@ export default async function CompanyProductEditor({
       : null;
 
   const owned = product?.ownerCompanyId === company.id;
+
+  // Разрешение производителя на продажу (слайс EF, ТЗ WPP 9.2). Два разных вопроса: кто
+  // распоряжается доступом к этому паспорту (режим, дилеры, очередь) и что доступно
+  // **нам** как продавцу. Правило одно — `sellerAccessActor`/`sellerAccessDecision`.
+  const accessProduct = product
+    ? {
+        id: product.id,
+        slug: product.slug,
+        name: product.name,
+        ownerCompanyId: product.ownerCompanyId,
+        createdByCompanyId: product.createdByCompanyId,
+        publishedAt: product.publishedAt,
+        sellerAccess: product.sellerAccess,
+      }
+    : null;
+  const accessActor = accessProduct ? sellerAccessActor(accessProduct) === company.id : false;
+  const accessView = accessProduct && !accessActor ? await readSellerAccess(accessProduct, company.id) : null;
+  const accessQueue = accessProduct && accessActor ? await readAccessQueue(accessProduct.id) : [];
+  const dealers = accessActor && accessProduct?.sellerAccess === "AUTHORIZED" ? await readDealers(company.id) : [];
 
   // Лестница настройки (слайс BM): две дешёвые выборки сверх уже прочитанного —
   // живые акции с этим товаром и правила автозаказа по нему.
@@ -445,9 +468,38 @@ export default async function CompanyProductEditor({
         />
       ) : null}
 
+      {/* Свой доступ к чужому паспорту (слайс EF). Стоит **над** ценой: пока разрешения
+          нет, форма цены была бы обманкой — действие её всё равно отвергнет (правило BI).
+          У отозванного разрешения форма остаётся: продавец правит своё, но на витрине
+          этого не видно, и об этом сказано строкой.
+
+          Одобренное **с условиями** разрешение блок тоже показывает: условия — часть
+          решения производителя, и после одобрения они пропадали с экрана совсем
+          (поймано живым прогоном). */}
+      {product &&
+      accessView &&
+      (accessView.state !== "allow" || accessView.request?.conditions) &&
+      canEditSection(permissions, "pricing") ? (
+        <section className="mt-10 border border-hairline rounded-lg p-4">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("access.selfHeading")}</h2>
+          <AccessSelfBlock
+            companyId={company.id}
+            productId={product.id}
+            state={accessView.state}
+            conditions={accessView.request?.conditions ?? null}
+            decisionReason={accessView.request?.decisionReason ?? null}
+            revokeReason={accessView.request?.revokeReason ?? null}
+            priceHint={offer ? String(offer.price) : ""}
+            currencyHint={offer?.currency ?? "EUR"}
+            unitHint={offer?.unit ?? undefined}
+            cashbackHint={offer?.cashbackPercent === null || offer === null ? "" : String(offer.cashbackPercent)}
+          />
+        </section>
+      ) : null}
+
       {/* Предложение охраняется разделом «цена и кэшбэк», а не правом на паспорт:
           маркетолог правит цену, не правя свойств вещи, и наоборот (слайс BE). */}
-      {product && canEditSection(permissions, "pricing") ? (
+      {product && canEditSection(permissions, "pricing") && (accessView === null || accessView.state === "allow" || offer !== null) ? (
         <section className="mt-10 border border-hairline rounded-lg p-4">
           <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("offerHeading")}</h2>
           {/* Цена и ставка — свойства продавца, а не паспорта: правятся там же, где товар. */}
@@ -633,6 +685,37 @@ export default async function CompanyProductEditor({
           >
             {t("approval.open")}
           </Link>
+        </section>
+      ) : null}
+
+      {/* Доступ продавцов (слайс EF, ТЗ WPP 9.2). Раздел только у распоряжающегося: у
+          опубликованного бесхозного паспорта режимом не управляет никто. */}
+      {product && accessActor && canEditSection(permissions, "products") ? (
+        <section className="mt-10 border border-hairline rounded-lg p-4">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("access.heading")}</h2>
+          <AccessManager
+            companyId={company.id}
+            productId={product.id}
+            mode={product.sellerAccess}
+            requests={accessQueue.map((r) => ({
+              id: r.id,
+              companyName: r.companyName,
+              countryCode: r.countryCode,
+              pointCount: r.pointCount,
+              status: r.status,
+              price: r.price,
+              currency: r.currency,
+              unit: r.unit,
+              cashbackPercent: r.cashbackPercent,
+              note: r.note,
+              conditions: r.conditions,
+              decisionReason: r.decisionReason,
+              revoked: r.revokedAt !== null,
+              revokeReason: r.revokeReason,
+              hasOffer: r.hasOffer,
+            }))}
+            dealers={dealers.map((d) => ({ id: d.id, companyName: d.companyName, note: d.note }))}
+          />
         </section>
       ) : null}
 

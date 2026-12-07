@@ -2,6 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { Prisma } from "@prisma/client";
+import { sellerAccessAllows } from "@/lib/products/seller-access";
+import { readAccessProduct, readSellerAccess } from "@/lib/products/seller-access-read";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { slugCandidates, slugify } from "@/lib/slugify";
@@ -384,6 +386,21 @@ async function attachOffer(
     return written ? "attached" : "sku_taken";
   }
   if (!canPrice) return "pricing_forbidden";
+
+  // Режим доступа (слайс EF): файл — такая же дверь к записи предложения, как форма, и
+  // обойти им разрешение производителя нельзя. Правку уже выданного предложения не
+  // держим: разрешение у продавца есть.
+  const already = await prisma.productOffer.findUnique({
+    where: { companyId_productId: { companyId, productId } },
+    select: { id: true },
+  });
+  if (!already) {
+    const accessProduct = await readAccessProduct(productId);
+    if (accessProduct) {
+      const view = await readSellerAccess(accessProduct, companyId);
+      if (!sellerAccessAllows(view.state)) return "access_denied";
+    }
+  }
 
   const data = {
     price: new Prisma.Decimal(row.offer.price),

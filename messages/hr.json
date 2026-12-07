@@ -4021,6 +4021,22 @@
       "claim_requested": {
         "subject": "Zatraženo vlasništvo za {name}",
         "body": "{actor} traži preuzimanje putovnice „{name}” ({number}) kao njezin proizvođač. Naši moderatori pregledavaju zahtjev."
+      },
+      "access_requested": {
+        "subject": "Prodavač traži dopuštenje za prodaju {name}",
+        "body": "{actor} traži dopuštenje za prodaju vaše putovnice {name} ({number}). Otvorite putovnicu da odobrite ili odbijete."
+      },
+      "access_approved": {
+        "subject": "Smijete prodati {name}",
+        "body": "{actor} je odobrio vaš zahtjev za prodaju {name} ({number}). Postavite svoju cijenu na stranici putovnice."
+      },
+      "access_rejected": {
+        "subject": "Zahtjev za prodaju {name} odbijen",
+        "body": "{actor} je odbio vaš zahtjev za prodaju {name} ({number}). Razlog je na stranici putovnice."
+      },
+      "access_revoked": {
+        "subject": "Dopuštenje za prodaju {name} povučeno",
+        "body": "{actor} je povukao vaše dopuštenje za prodaju {name} ({number}). Vaša ponuda je uklonjena; razlog je na stranici putovnice."
       }
     },
     "classes": {
@@ -5033,7 +5049,9 @@
         "sellThis": "Prodajem ovo",
         "alreadyMine": "To već prodajete",
         "createHint": "Još nema takve putovnice? Stvoriti novu — vaša je za ispunjavanje.",
-        "createNew": "Stvoriti novu putovnicu"
+        "createNew": "Stvoriti novu putovnicu",
+        "askAccess": "Zatražiti dopuštenje",
+        "dealersOnly": "Samo ovlašteni distributeri"
       },
       "category": {
         "hint": "Kategorija određuje koja se svojstva traže dalje."
@@ -5444,6 +5462,119 @@
         "patch_invalid": "Spremljena izmjena više se ne može pročitati. Molimo izradite je ponovno.",
         "failed": "Nije moguće spremiti."
       }
+    },
+    "access": {
+      "heading": "Pristup prodavatelja",
+      "selfHeading": "Dopuštenje za prodaju",
+      "mode": {
+        "OPEN": {
+          "label": "Otvoreno",
+          "hint": "Bilo koji uvršteni prodavatelj odmah priloži ponudu; dobivate obavijest."
+        },
+        "ON_REQUEST": {
+          "label": "Na zahtjev",
+          "hint": "Prodavatelj najprije zatraži; odobravate ili odbijate u redu čekanja dolje."
+        },
+        "AUTHORIZED": {
+          "label": "Samo ovlašteni distributeri",
+          "hint": "Samo prodavatelji s vašeg popisa distributera mogu priložiti; svi ostali se automatski odbijaju."
+        }
+      },
+      "applyToNew": "Također primijeniti ovaj način na putovnice koje ubuduće izradim",
+      "modeNote": "Prodavatelji koji su već pridruženi ostaju na polici: način određuje tko se sljedeći može pridružiti, a ne tko se uklanja.",
+      "dealers": {
+        "heading": "Popis distributera",
+        "hint": "Popis pripada vašoj tvrtki, a ne jednoj putovnici: distributer brenda je distributer za cijeli asortiman.",
+        "empty": "Još nema distributera — u ovom načinu nitko ne može priložiti ponudu.",
+        "remove": "Ukloniti s popisa",
+        "addLabel": "Dodati distributera",
+        "placeholder": "Naziv tvrtke ili ID njezine stranice",
+        "add": "Dodati",
+        "added": "Dodano: {name}"
+      },
+      "queue": {
+        "heading": "Zahtjevi na čekanju",
+        "empty": "Nema zahtjeva na čekanju.",
+        "who": "Zemlja: {country} · aktivne prodajne lokacije: {points}",
+        "terms": "Traži {price} {currency} / {unit} · povrat {cashback}%",
+        "termsNote": "Ove uvjete naveo je sam prodavatelj. Platforma ih ne nadzire.",
+        "approve": "Odobriti",
+        "approveWithConditions": "Odobriti uz uvjete",
+        "conditionsPlaceholder": "Na primjer: samo u vlastitim trgovinama, ne ispod preporučene cijene",
+        "conditionsSave": "Odobriti s ovim uvjetima",
+        "reject": "Odbiti",
+        "reasonPlaceholder": "Navedite razlog — prodavatelj će ga pročitati",
+        "rejectConfirm": "Odbiti s ovim razlogom"
+      },
+      "granted": {
+        "heading": "Donesene odluke",
+        "approved": "Odobreno — prodavatelj smije prodavati ovu putovnicu.",
+        "approvedWith": "Odobreno uz uvjete: {conditions}",
+        "rejected": "Odbijeno: {reason}",
+        "revoked": "Dopuštenje povučeno: {reason}",
+        "revoke": "Povući dopuštenje",
+        "revokeHint": "Njihova ponuda odmah silazi s police. Cijena, kataloški broj i uneseni uvjeti ostaju — vratite dopuštenje i ponuda se vraća.",
+        "revokeConfirm": "Povući s ovim razlogom",
+        "restore": "Vratite dopuštenje"
+      },
+      "self": {
+        "allow": {
+          "title": "Možete prodavati ovu putovnicu",
+          "hint": "Ispod postavite svoju cijenu."
+        },
+        "request": {
+          "title": "Proizvođač odlučuje tko ovo prodaje",
+          "hint": "Zatražite dopuštenje: navedite uvjete koje planirate ponuditi."
+        },
+        "pending": {
+          "title": "Vaš je zahtjev kod proizvođača",
+          "hint": "Nema roka za odgovor — odluku ćete vidjeti ovdje."
+        },
+        "rejected": {
+          "title": "Proizvođač je odbio vaš zahtjev",
+          "hint": "Možete ponovno zatražiti — navedite što se promijenilo."
+        },
+        "revoked": {
+          "title": "Dopuštenje je povučeno",
+          "hint": "Vaša je ponuda uklonjena. Možete ponovno zatražiti."
+        },
+        "deny": {
+          "title": "Ovu putovnicu prodaju samo ovlašteni distributeri",
+          "hint": "Zatražite od proizvođača da vašu tvrtku stavi na svoj popis distributera — ovdje se nema što zahtijevati."
+        },
+        "conditions": "Uvjeti proizvođača: {conditions}",
+        "reason": "Razlog: {reason}",
+        "formHint": "Ovi brojevi su ono što planirate ponuditi. To su vaše riječi — platforma ih ne provjerava u odnosu na preporučenu cijenu.",
+        "price": "Cijena",
+        "currency": "Valuta",
+        "unit": "Jedinica",
+        "cashback": "Povrat novca, %",
+        "note": "Napomena za proizvođača",
+        "send": "Pošaljite zahtjev",
+        "ask": "Zatražite dopuštenje",
+        "askAgain": "Zatražite ponovno"
+      },
+      "error": {
+        "unauth": "Najprije se prijavite.",
+        "forbidden": "Nemate pravo to ovdje učiniti.",
+        "not_found": "Nije pronađeno.",
+        "not_steward": "Samo vlasnik ove putovnice odlučuje tko je prodaje.",
+        "not_pending": "O tom je zahtjevu već odlučeno.",
+        "mode_invalid": "Nepoznat način rada.",
+        "already_allowed": "Već možete prodavati ovu putovnicu.",
+        "already_pending": "Vaš je zahtjev već kod proizvođača.",
+        "not_authorized": "Ovu putovnicu prodaju samo ovlašteni distributeri.",
+        "reason_required": "Navedite zašto, barem u nekoliko riječi.",
+        "dealer_not_found": "Nema uvrštene tvrtke s tim nazivom ili ID-om.",
+        "dealer_ambiguous": "Više od jedne tvrtke odgovara tom nazivu — upotrijebite ID iz adrese njezine stranice.",
+        "dealer_self": "To je vaša vlastita tvrtka.",
+        "too_many_dealers": "Popis distributera je pun.",
+        "access_request_required": "Najprije zatražite dopuštenje od proizvođača.",
+        "access_pending": "Vaš je zahtjev još uvijek kod proizvođača.",
+        "access_rejected": "Proizvođač je odbio vaš zahtjev.",
+        "access_revoked": "Proizvođač je povukao vaše dopuštenje.",
+        "access_not_authorized": "Ova se putovnica prodaje isključivo preko ovlaštenih distributera."
+      }
     }
   },
   "scanner": {
@@ -5528,7 +5659,12 @@
       "live_url_invalid": "Poveznica prijenosa mora počinjati s https://.",
       "opens_invalid": "Minuta prije početka: cijeli broj od 0 do 1440.",
       "cancel_cutoff_invalid": "Besplatno otkazivanje: u cijelim satima od 1 do 168",
-      "course_not_yours": "Samo vlasnik tečaja može ga prodavati: lekcije su njihove datoteke."
+      "course_not_yours": "Samo vlasnik tečaja može ga prodavati: lekcije su njihove datoteke.",
+      "access_request_required": "Proizvođač odlučuje tko prodaje ovu putovnicu — zatražite dopuštenje na stranici putovnice.",
+      "access_pending": "Vaš zahtjev za prodaju ove putovnice još je u obradi kod proizvođača.",
+      "access_rejected": "Proizvođač je odbio vaš zahtjev za prodaju ove putovnice.",
+      "access_revoked": "Proizvođač je povukao vaše dopuštenje za prodaju ove putovnice.",
+      "access_not_authorized": "Ova se putovnica prodaje isključivo preko ovlaštenih distributera."
     },
     "unitsForKind": "Odgovara ovoj vrsti",
     "unitsAll": "Sve jedinice",
@@ -5941,7 +6077,15 @@
       "BLOCK_CHANGE_RETURNED": "Izmjena bloka vraćena na doradu",
       "BLOCK_CHANGE_WITHDRAWN": "Izmjena bloka povučena od strane autora",
       "BLOCK_VERSION_LOCKED": "Verzija bloka zaključana",
-      "BLOCK_VERSIONS_EXPORTED": "Dnevnik verzija bloka izvezen"
+      "BLOCK_VERSIONS_EXPORTED": "Dnevnik verzija bloka izvezen",
+      "SELLER_ACCESS_MODE_SET": "Promijenjen način pristupa prodavatelja",
+      "SELLER_ACCESS_REQUESTED": "Zatraženo dopuštenje za prodaju",
+      "SELLER_ACCESS_APPROVED": "Prodavatelj odobren",
+      "SELLER_ACCESS_REJECTED": "Prodavatelj odbijen",
+      "SELLER_ACCESS_REVOKED": "Povučeno dopuštenje prodavatelju",
+      "SELLER_ACCESS_RESTORED": "Vraćeno dopuštenje prodavatelju",
+      "DEALER_ADDED": "Distributer dodan na popis",
+      "DEALER_REMOVED": "Distributer uklonjen s popisa"
     }
   },
   "cabinetTasks": {
@@ -8831,7 +8975,8 @@
       "unit_invalid": "Nepoznata jedinica",
       "cashback_invalid": "Stopa povrata novca izvan raspona",
       "tax_invalid": "Porezna stopa izvan raspona",
-      "url_invalid": "Poveznica nije prepoznata"
+      "url_invalid": "Poveznica nije prepoznata",
+      "access_denied": "Ponuda nije priložena: proizvođač odlučuje tko prodaje tu putovnicu"
     },
     "consent": {
       "heading": "Jedno upozorenje, jedan potpis",

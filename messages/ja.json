@@ -4021,6 +4021,22 @@
       "claim_requested": {
         "subject": "所有権のリクエスト: {name}",
         "body": "{actor} が、製造者としてパスポート「{name}」({number}) の引き継ぎを申請しています。弊社のモデレーターがこのリクエストを審査中です。"
+      },
+      "access_requested": {
+        "subject": "販売者が{name}の販売を申請",
+        "body": "{actor}があなたのパスポート{name} ({number}) の販売許可を求めています。承認または却下するにはパスポートを開いてください。"
+      },
+      "access_approved": {
+        "subject": "あなたは{name}を販売できます",
+        "body": "{actor}があなたの{name} ({number}) の販売申請を承認しました。パスポートのページで価格を設定してください。"
+      },
+      "access_rejected": {
+        "subject": "{name}の販売申請は却下されました",
+        "body": "{actor}があなたの{name} ({number}) の販売申請を却下しました。理由はパスポートのページにあります。"
+      },
+      "access_revoked": {
+        "subject": "{name}の販売許可が取り消されました",
+        "body": "{actor}があなたの{name} ({number}) の販売許可を取り消しました。あなたのオファーは掲載停止されました。理由はパスポートのページにあります。"
       }
     },
     "classes": {
@@ -5033,7 +5049,9 @@
         "sellThis": "これを販売する",
         "alreadyMine": "既に販売中",
         "createHint": "そのようなパスポートはまだありませんか？新規作成しましょう—内容はあなたが記入します。",
-        "createNew": "新しいパスポートを作成"
+        "createNew": "新しいパスポートを作成",
+        "askAccess": "許可を求める",
+        "dealersOnly": "正規販売店のみ"
       },
       "category": {
         "hint": "カテゴリによって、この後に尋ねる特性が決まります。"
@@ -5444,6 +5462,119 @@
         "patch_invalid": "保存された編集が読み取れなくなりました。もう一度作成してください。",
         "failed": "保存できませんでした。"
       }
+    },
+    "access": {
+      "heading": "販売者アクセス",
+      "selfHeading": "販売許可",
+      "mode": {
+        "OPEN": {
+          "label": "公開",
+          "hint": "掲載中の販売者は即時にオファーを紐付けます。通知が届きます。"
+        },
+        "ON_REQUEST": {
+          "label": "リクエスト制",
+          "hint": "まず販売者が申請します。以下のキューで承認または却下します。"
+        },
+        "AUTHORIZED": {
+          "label": "認定ディーラーのみ",
+          "hint": "ディーラー一覧にある販売者だけが紐付けできます。その他は自動的に却下されます。"
+        }
+      },
+      "applyToNew": "今後作成するパスポートにもこのモードを適用する",
+      "modeNote": "すでに紐付いている販売者は棚に残ります：モードは次に参加できる相手を決めるもので、誰を外すかではありません。",
+      "dealers": {
+        "heading": "ディーラー一覧",
+        "hint": "この一覧は特定のパスポートではなく御社に属します。あるブランドのディーラーは、その全ラインアップのディーラーです。",
+        "empty": "まだディーラーがいません—このモードでは誰もオファーを紐付けできません。",
+        "remove": "一覧から削除",
+        "addLabel": "ディーラーを追加",
+        "placeholder": "会社名またはページID",
+        "add": "追加",
+        "added": "追加しました: {name}"
+      },
+      "queue": {
+        "heading": "保留中のリクエスト",
+        "empty": "保留中のリクエストはありません。",
+        "who": "国: {country} · 稼働中の販売拠点: {points}",
+        "terms": "希望条件 {price} {currency} / {unit} · キャッシュバック {cashback}%",
+        "termsNote": "これらの条件は販売者の自己申告です。プラットフォームは監督しません。",
+        "approve": "承認",
+        "approveWithConditions": "条件付きで承認",
+        "conditionsPlaceholder": "例: 自社店舗のみ、推奨価格未満では販売しない",
+        "conditionsSave": "この条件で承認",
+        "reject": "却下",
+        "reasonPlaceholder": "理由を記入 — 販売者が読みます",
+        "rejectConfirm": "この理由で却下"
+      },
+      "granted": {
+        "heading": "決定済み",
+        "approved": "承認済み — 販売者はこのパスポートを販売できます。",
+        "approvedWith": "条件付きで承認: {conditions}",
+        "rejected": "却下: {reason}",
+        "revoked": "許可を撤回: {reason}",
+        "revoke": "許可を撤回",
+        "revokeHint": "そのオファーは即座に棚から下ります。入力された価格、品番、条件は保持されます—許可を戻せばオファーは復帰します。",
+        "revokeConfirm": "この理由で撤回",
+        "restore": "許可を戻す"
+      },
+      "self": {
+        "allow": {
+          "title": "このパスポートを販売できます",
+          "hint": "下で価格を設定してください。"
+        },
+        "request": {
+          "title": "販売可否はメーカーが決めます",
+          "hint": "許可を申請してください: 提示予定の条件を伝えましょう。"
+        },
+        "pending": {
+          "title": "申請はメーカーに届いています",
+          "hint": "回答に期限はありません—ここで決定が確認できます。"
+        },
+        "rejected": {
+          "title": "メーカーがあなたの申請を却下しました",
+          "hint": "再申請できます—何が変わったかを伝えてください。"
+        },
+        "revoked": {
+          "title": "許可が撤回されました",
+          "hint": "あなたのオファーは棚から外れています。再申請できます。"
+        },
+        "deny": {
+          "title": "このパスポートは認定販売店のみが販売します",
+          "hint": "メーカーに連絡して貴社を販売店リストに追加してもらってください—ここから申請はできません。"
+        },
+        "conditions": "メーカーの条件: {conditions}",
+        "reason": "理由: {reason}",
+        "formHint": "これらの数値はあなたが提示する予定のものです。これはあなたの申告であり—プラットフォームは推奨価格と照合しません。",
+        "price": "価格",
+        "currency": "通貨",
+        "unit": "単位",
+        "cashback": "キャッシュバック, %",
+        "note": "メーカーへのメモ",
+        "send": "申請を送信",
+        "ask": "許可を申請",
+        "askAgain": "再申請"
+      },
+      "error": {
+        "unauth": "先にサインインしてください。",
+        "forbidden": "ここでそれを行う権限がありません。",
+        "not_found": "見つかりません。",
+        "not_steward": "このパスポートの販売者を決められるのは所有者のみです。",
+        "not_pending": "その申請はすでに決定済みです。",
+        "mode_invalid": "不明なモード。",
+        "already_allowed": "このパスポートはすでに販売可能です。",
+        "already_pending": "あなたの申請はすでにメーカーにあります。",
+        "not_authorized": "このパスポートは認定販売店のみが販売します。",
+        "reason_required": "理由を、少なくとも短く述べてください.",
+        "dealer_not_found": "その名前またはIDの掲載企業はありません.",
+        "dealer_ambiguous": "同名の企業が複数あります — ページアドレスのIDを使用してください.",
+        "dealer_self": "それはあなた自身の会社です.",
+        "too_many_dealers": "販売店リストは上限に達しています.",
+        "access_request_required": "まずメーカーに許可を求めてください.",
+        "access_pending": "あなたの申請はまだメーカーで審査中です.",
+        "access_rejected": "メーカーはあなたの申請を却下しました.",
+        "access_revoked": "メーカーがあなたの許可を取り消しました.",
+        "access_not_authorized": "このパスポートは認定販売店のみが販売します."
+      }
     }
   },
   "scanner": {
@@ -5528,7 +5659,12 @@
       "live_url_invalid": "配信リンクは https:// で始まっている必要があります。",
       "opens_invalid": "開始前の分数: 0〜1440 の整数。",
       "cancel_cutoff_invalid": "無料キャンセル: 1〜168の整数時間",
-      "course_not_yours": "販売できるのはコースの所有者のみです：レッスンは所有者のファイルです。"
+      "course_not_yours": "販売できるのはコースの所有者のみです：レッスンは所有者のファイルです。",
+      "access_request_required": "そのパスポートを誰が販売できるかはメーカーが決定します — パスポートのページで許可を申請してください.",
+      "access_pending": "このパスポートの販売申請は、まだメーカーで審査中です.",
+      "access_rejected": "メーカーはこのパスポートの販売申請を却下しました.",
+      "access_revoked": "メーカーがこのパスポートを販売する許可を取り消しました.",
+      "access_not_authorized": "このパスポートは認定販売店のみが販売します."
     },
     "unitsForKind": "この種類に適合",
     "unitsAll": "すべての単位",
@@ -5941,7 +6077,15 @@
       "BLOCK_CHANGE_RETURNED": "ブロックの編集を修正のため差し戻し",
       "BLOCK_CHANGE_WITHDRAWN": "ブロックの編集を作成者が取り下げ",
       "BLOCK_VERSION_LOCKED": "ブロックのバージョンをロック",
-      "BLOCK_VERSIONS_EXPORTED": "ブロックのバージョン履歴をエクスポート"
+      "BLOCK_VERSIONS_EXPORTED": "ブロックのバージョン履歴をエクスポート",
+      "SELLER_ACCESS_MODE_SET": "販売者アクセスモードを変更",
+      "SELLER_ACCESS_REQUESTED": "販売許可を申請",
+      "SELLER_ACCESS_APPROVED": "販売者を承認",
+      "SELLER_ACCESS_REJECTED": "販売者を却下",
+      "SELLER_ACCESS_REVOKED": "販売者の許可を取り消し",
+      "SELLER_ACCESS_RESTORED": "販売者の許可を復元",
+      "DEALER_ADDED": "販売店をリストに追加",
+      "DEALER_REMOVED": "販売店をリストから削除"
     }
   },
   "cabinetTasks": {
@@ -8831,7 +8975,8 @@
       "unit_invalid": "不明な単位です",
       "cashback_invalid": "キャッシュバック率が範囲外です",
       "tax_invalid": "税率が範囲外です",
-      "url_invalid": "リンクを解釈できません"
+      "url_invalid": "リンクを解釈できません",
+      "access_denied": "オファーは添付されませんでした: そのパスポートを誰が販売できるかはメーカーが決定します"
     },
     "consent": {
       "heading": "警告は一度、署名は一度",

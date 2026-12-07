@@ -2,6 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { Prisma } from "@prisma/client";
+import { sellerAccessAllows, sellerAccessFailCode } from "@/lib/products/seller-access";
+import { readAccessProduct, readSellerAccess } from "@/lib/products/seller-access-read";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { canWrite, editorCompany } from "@/lib/products/editor-company";
@@ -97,6 +99,21 @@ export async function saveOffer(companyId: string, productId: string, input: Off
     where: { companyId_productId: { companyId, productId } },
     select: { id: true },
   });
+
+  // Разрешение производителя на продажу (слайс EF, ТЗ WPP 9.2). Калитка стоит **перед
+  // записью**, а не на экране: серверное действие вызывается прямым запросом (дыра BA), и
+  // той же калиткой защищены шаг мастера DK и применение массовой загрузки DU — иначе
+  // режим обходится файлом (дословно дефект DV, где отзыв обходился новой строкой цены).
+  //
+  // Правка **уже выданного** предложения проверку проходит: разрешение у продавца есть, а
+  // отозванное держит `accessRevokedAt`, и цена отозванного на витрину всё равно не идёт.
+  if (!existed) {
+    const accessProduct = await readAccessProduct(productId);
+    if (accessProduct) {
+      const view = await readSellerAccess(accessProduct, companyId);
+      if (!sellerAccessAllows(view.state)) return fail(sellerAccessFailCode(view.state));
+    }
+  }
 
   const data = {
     price: new Prisma.Decimal(v.value.price),

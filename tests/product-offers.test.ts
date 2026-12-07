@@ -118,22 +118,22 @@ const liveProduct = { publishedAt: new Date("2026-12-01"), suspendedAt: null, de
 
 describe("offerVisible", () => {
   it("shows an active offer of a listed company on a live passport", () => {
-    expect(offerVisible({ status: "ACTIVE", recallHoldAt: null }, liveCompany, liveProduct)).toBe(true);
+    expect(offerVisible({ status: "ACTIVE", recallHoldAt: null, accessRevokedAt: null }, liveCompany, liveProduct)).toBe(true);
   });
 
   it("hides a paused offer: out of stock is the seller's own word", () => {
-    expect(offerVisible({ status: "PAUSED", recallHoldAt: null }, liveCompany, liveProduct)).toBe(false);
+    expect(offerVisible({ status: "PAUSED", recallHoldAt: null, accessRevokedAt: null }, liveCompany, liveProduct)).toBe(false);
   });
 
   it("hides offers of a company under supervision or not yet listed", () => {
-    expect(offerVisible({ status: "ACTIVE", recallHoldAt: null }, { ...liveCompany, suspendedAt: new Date() }, liveProduct)).toBe(false);
-    expect(offerVisible({ status: "ACTIVE", recallHoldAt: null }, { ...liveCompany, status: "PENDING" }, liveProduct)).toBe(false);
-    expect(offerVisible({ status: "ACTIVE", recallHoldAt: null }, { ...liveCompany, deletedAt: new Date() }, liveProduct)).toBe(false);
+    expect(offerVisible({ status: "ACTIVE", recallHoldAt: null, accessRevokedAt: null }, { ...liveCompany, suspendedAt: new Date() }, liveProduct)).toBe(false);
+    expect(offerVisible({ status: "ACTIVE", recallHoldAt: null, accessRevokedAt: null }, { ...liveCompany, status: "PENDING" }, liveProduct)).toBe(false);
+    expect(offerVisible({ status: "ACTIVE", recallHoldAt: null, accessRevokedAt: null }, { ...liveCompany, deletedAt: new Date() }, liveProduct)).toBe(false);
   });
 
   it("hides offers on a suspended or merged passport", () => {
-    expect(offerVisible({ status: "ACTIVE", recallHoldAt: null }, liveCompany, { ...liveProduct, suspendedAt: new Date() })).toBe(false);
-    expect(offerVisible({ status: "ACTIVE", recallHoldAt: null }, liveCompany, { ...liveProduct, mergedIntoId: "x" })).toBe(false);
+    expect(offerVisible({ status: "ACTIVE", recallHoldAt: null, accessRevokedAt: null }, liveCompany, { ...liveProduct, suspendedAt: new Date() })).toBe(false);
+    expect(offerVisible({ status: "ACTIVE", recallHoldAt: null, accessRevokedAt: null }, liveCompany, { ...liveProduct, mergedIntoId: "x" })).toBe(false);
   });
 });
 

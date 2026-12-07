@@ -235,7 +235,7 @@ export function validateOffer(input: OfferInput): { ok: true; value: OfferValue 
  * добавлен в слайсе DV: живой отзыв партии держит предложение, и это единственное
  * состояние паспорта, которое гасит торговлю.
  */
-export const SELLABLE_OFFER = { status: "ACTIVE", recallHoldAt: null } as const;
+export const SELLABLE_OFFER = { status: "ACTIVE", recallHoldAt: null, accessRevokedAt: null } as const;
 
 /**
  * Предложение видно снаружи, когда живы все три: само предложение, предприятие и
@@ -252,6 +252,12 @@ export function offerVisible(
      * (то же правило, которым `canWrite` требует раздел).
      */
     recallHoldAt: Date | null;
+    /**
+     * Хозяин паспорта отозвал разрешение на продажу (слайс EF, ТЗ WPP 9.2). Второе
+     * состояние, которое гасит торговлю, и тоже обязательное поле: забытый `select`
+     * тихо пропускал бы отозванное предложение на витрину.
+     */
+    accessRevokedAt: Date | null;
   },
   company: { status: "PENDING" | "APPROVED" | "REJECTED"; suspendedAt: Date | null; deletedAt: Date | null },
   product: {
@@ -264,6 +270,7 @@ export function offerVisible(
 ): boolean {
   if (offer.status !== "ACTIVE") return false;
   if (offer.recallHoldAt) return false;
+  if (offer.accessRevokedAt) return false;
   if (company.status !== "APPROVED" || company.suspendedAt || company.deletedAt) return false;
   if (!product.publishedAt) return false;
   if (product.suspendedAt || product.deletedAt || product.mergedIntoId) return false;

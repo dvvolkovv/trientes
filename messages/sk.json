@@ -4021,6 +4021,22 @@
       "claim_requested": {
         "subject": "Požiadavka na vlastníctvo pre {name}",
         "body": "{actor} žiada prevziať pas “{name}” ({number}) ako jeho výrobca. Naši moderátori žiadosť posudzujú."
+      },
+      "access_requested": {
+        "subject": "Predajca žiada o možnosť predávať {name}",
+        "body": "{actor} žiada o povolenie predávať váš pas {name} ({number}). Otvorte pas a žiadosť schváľte alebo zamietnite."
+      },
+      "access_approved": {
+        "subject": "Môžete predávať {name}",
+        "body": "{actor} schválil vašu žiadosť o predaj {name} ({number}). Nastavte si cenu na stránke pasu."
+      },
+      "access_rejected": {
+        "subject": "Žiadosť o predaj {name} zamietnutá",
+        "body": "{actor} zamietol vašu žiadosť o predaj {name} ({number}). Dôvod nájdete na stránke pasu."
+      },
+      "access_revoked": {
+        "subject": "Povolenie predávať {name} odňaté",
+        "body": "{actor} odňal vaše povolenie predávať {name} ({number}). Vaša ponuka bola stiahnutá z ponuky; dôvod je na stránke pasu."
       }
     },
     "classes": {
@@ -5033,7 +5049,9 @@
         "sellThis": "Toto predávam",
         "alreadyMine": "Už to predávate",
         "createHint": "Taký pas ešte nie je? Vytvorte nový — je na vás ho vyplniť.",
-        "createNew": "Vytvoriť nový pas"
+        "createNew": "Vytvoriť nový pas",
+        "askAccess": "Požiadať o povolenie",
+        "dealersOnly": "Len autorizovaní predajcovia"
       },
       "category": {
         "hint": "Kategória určuje, ktoré vlastnosti sa budú vyžadovať ďalej."
@@ -5444,6 +5462,119 @@
         "patch_invalid": "Uloženú úpravu už nie je možné prečítať. Prosím, vytvorte ju znova.",
         "failed": "Nepodarilo sa uložiť."
       }
+    },
+    "access": {
+      "heading": "Prístup predajcov",
+      "selfHeading": "Povolenie na predaj",
+      "mode": {
+        "OPEN": {
+          "label": "Otvorené",
+          "hint": "Každý zaradený predajca okamžite pripojí ponuku; dostanete upozornenie."
+        },
+        "ON_REQUEST": {
+          "label": "Na žiadosť",
+          "hint": "Predajca najprv požiada; vo fronte nižšie žiadosť schválite alebo zamietnete."
+        },
+        "AUTHORIZED": {
+          "label": "Len autorizovaní predajcovia",
+          "hint": "Ponuku môžu pripojiť iba predajcovia z vášho zoznamu predajcov; všetci ostatní sú automaticky zamietnutí."
+        }
+      },
+      "applyToNew": "Použiť tento režim aj pre pasy, ktoré odteraz vytvorím",
+      "modeNote": "Už pripojení predajcovia zostávajú na polici: režim rozhoduje o tom, kto sa pripojí ďalej, nie o tom, kto bude vyradený.",
+      "dealers": {
+        "heading": "Zoznam predajcov",
+        "hint": "Zoznam patrí vašej spoločnosti, nie jednému pasu: predajca značky je predajcom pre celý sortiment.",
+        "empty": "Zatiaľ žiadni predajcovia — v tomto režime nemôže nik pripojiť ponuku.",
+        "remove": "Odstrániť zo zoznamu",
+        "addLabel": "Pridať predajcu",
+        "placeholder": "Názov spoločnosti alebo id jej stránky",
+        "add": "Pridať",
+        "added": "Pridané: {name}"
+      },
+      "queue": {
+        "heading": "Čakajúce žiadosti",
+        "empty": "Žiadne žiadosti nečakajú.",
+        "who": "Krajina: {country} · aktívne predajné miesta: {points}",
+        "terms": "Žiada {price} {currency} / {unit} · cashback {cashback}%",
+        "termsNote": "Tieto podmienky sú vlastné slová predajcu. Platforma ich nekontroluje.",
+        "approve": "Schváliť",
+        "approveWithConditions": "Schváliť s podmienkami",
+        "conditionsPlaceholder": "Napríklad: len vo vlastných predajniach, nie pod odporúčanú cenu",
+        "conditionsSave": "Schváliť s týmito podmienkami",
+        "reject": "Zamietnuť",
+        "reasonPlaceholder": "Uveďte dôvod — predajca si to prečíta",
+        "rejectConfirm": "Zamietnuť s týmto dôvodom"
+      },
+      "granted": {
+        "heading": "Prijaté rozhodnutia",
+        "approved": "Schválené — predajca môže predávať tento pas.",
+        "approvedWith": "Schválené s podmienkami: {conditions}",
+        "rejected": "Zamietnuté: {reason}",
+        "revoked": "Povolenie odňaté: {reason}",
+        "revoke": "Odňať povolenie",
+        "revokeHint": "Ich ponuka okamžite zmizne z poličky. Cena, katalógové číslo a podmienky, ktoré zadali, zostanú — vrátite povolenie a ponuka sa obnoví.",
+        "revokeConfirm": "Odňať s týmto dôvodom",
+        "restore": "Vrátiť povolenie"
+      },
+      "self": {
+        "allow": {
+          "title": "Môžete predávať tento pas",
+          "hint": "Nižšie nastavte svoju cenu."
+        },
+        "request": {
+          "title": "Výrobca rozhoduje, kto toto predáva",
+          "hint": "Požiadajte o povolenie: uveďte podmienky, ktoré plánujete ponúknuť."
+        },
+        "pending": {
+          "title": "Vaša žiadosť je u výrobcu",
+          "hint": "Na odpoveď nie je stanovený termín — rozhodnutie uvidíte tu."
+        },
+        "rejected": {
+          "title": "Výrobca vašu žiadosť zamietol",
+          "hint": "Môžete požiadať znova — uveďte, čo sa zmenilo."
+        },
+        "revoked": {
+          "title": "Povolenie bolo odňaté",
+          "hint": "Vaša ponuka je stiahnutá z poličky. Môžete požiadať znova."
+        },
+        "deny": {
+          "title": "Tento pas predávajú iba autorizovaní predajcovia",
+          "hint": "Požiadajte výrobcu, aby vašu spoločnosť pridal na svoj zoznam predajcov — tu nie je o čo žiadať."
+        },
+        "conditions": "Podmienky výrobcu: {conditions}",
+        "reason": "Dôvod: {reason}",
+        "formHint": "Tieto čísla sú to, čo plánujete ponúknuť. Sú to vaše slová — platforma ich neporovnáva so žiadnou odporúčanou cenou.",
+        "price": "Cena",
+        "currency": "Mena",
+        "unit": "Jednotka",
+        "cashback": "Cashback, %",
+        "note": "Poznámka pre výrobcu",
+        "send": "Odoslať žiadosť",
+        "ask": "Požiadať o povolenie",
+        "askAgain": "Požiadať znova"
+      },
+      "error": {
+        "unauth": "Najprv sa prihláste.",
+        "forbidden": "Tu na to nemáte oprávnenie.",
+        "not_found": "Nenašlo sa.",
+        "not_steward": "O tom, kto ho predáva, rozhoduje iba vlastník tohto pasu.",
+        "not_pending": "O tejto žiadosti už bolo rozhodnuté.",
+        "mode_invalid": "Neznámy režim.",
+        "already_allowed": "Tento pas už môžete predávať.",
+        "already_pending": "Vaša žiadosť je už u výrobcu.",
+        "not_authorized": "Tento pas predávajú iba autorizovaní predajcovia.",
+        "reason_required": "Uveďte dôvod, aspoň v niekoľkých slovách.",
+        "dealer_not_found": "Žiadna zaradená spoločnosť s takým názvom alebo id.",
+        "dealer_ambiguous": "Na tento názov odpovedá viac ako jedna spoločnosť — použite id z adresy jej stránky.",
+        "dealer_self": "To je vaša vlastná spoločnosť.",
+        "too_many_dealers": "Zoznam predajcov je plný.",
+        "access_request_required": "Najprv požiadajte výrobcu o povolenie.",
+        "access_pending": "Vaša žiadosť je stále u výrobcu.",
+        "access_rejected": "Výrobca vašu žiadosť zamietol.",
+        "access_revoked": "Výrobca vaše povolenie odvolal.",
+        "access_not_authorized": "Tento pas predávajú iba autorizovaní predajcovia."
+      }
     }
   },
   "scanner": {
@@ -5528,7 +5659,12 @@
       "live_url_invalid": "Odkaz na stream musí začínať na https://.",
       "opens_invalid": "Minúty pred začiatkom: celé číslo od 0 do 1440.",
       "cancel_cutoff_invalid": "Bezplatné zrušenie: celé hodiny od 1 do 168",
-      "course_not_yours": "Predávať ho môže iba vlastník kurzu: lekcie sú jeho súbory."
+      "course_not_yours": "Predávať ho môže iba vlastník kurzu: lekcie sú jeho súbory.",
+      "access_request_required": "O tom, kto predáva tento pas, rozhoduje výrobca — požiadajte o povolenie na stránke pasu.",
+      "access_pending": "Vaša žiadosť predávať tento pas je stále u výrobcu.",
+      "access_rejected": "Výrobca zamietol vašu žiadosť predávať tento pas.",
+      "access_revoked": "Výrobca odvolal vaše povolenie predávať tento pas.",
+      "access_not_authorized": "Tento pas predávajú iba autorizovaní predajcovia."
     },
     "unitsForKind": "Hodí sa pre tento typ",
     "unitsAll": "Všetky jednotky",
@@ -5941,7 +6077,15 @@
       "BLOCK_CHANGE_RETURNED": "Úprava bloku vrátená na úpravy",
       "BLOCK_CHANGE_WITHDRAWN": "Úprava bloku stiahnutá autorom",
       "BLOCK_VERSION_LOCKED": "Verzia bloku uzamknutá",
-      "BLOCK_VERSIONS_EXPORTED": "Protokol verzií blokov exportovaný"
+      "BLOCK_VERSIONS_EXPORTED": "Protokol verzií blokov exportovaný",
+      "SELLER_ACCESS_MODE_SET": "Režim prístupu predajcu zmenený",
+      "SELLER_ACCESS_REQUESTED": "Vyžiadané povolenie predávať",
+      "SELLER_ACCESS_APPROVED": "Predajca schválený",
+      "SELLER_ACCESS_REJECTED": "Predajca zamietnutý",
+      "SELLER_ACCESS_REVOKED": "Povolenie predajcu odvolané",
+      "SELLER_ACCESS_RESTORED": "Oprávnenie predajcu obnovené",
+      "DEALER_ADDED": "Dealer pridaný do zoznamu",
+      "DEALER_REMOVED": "Dealer odstránený zo zoznamu"
     }
   },
   "cabinetTasks": {
@@ -8831,7 +8975,8 @@
       "unit_invalid": "Neznáma jednotka",
       "cashback_invalid": "Sadzba cashbacku mimo rozsah",
       "tax_invalid": "Daňová sadzba mimo rozsah",
-      "url_invalid": "Odkaz nerozpoznaný"
+      "url_invalid": "Odkaz nerozpoznaný",
+      "access_denied": "Ponuka nepripojená: výrobca rozhoduje, kto predáva ten pas"
     },
     "consent": {
       "heading": "Jedno upozornenie, jeden podpis",

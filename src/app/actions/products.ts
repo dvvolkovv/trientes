@@ -25,6 +25,7 @@ import { ensureAiCheck, readStoredCheck } from "@/lib/products/ai-check-run";
 import { notifyStaffAboutAiCheck } from "@/lib/products/ai-staff-notify";
 import { pickLocale } from "@/lib/locales";
 import { levelInputOf } from "@/lib/products/level-input";
+import { sellerAccessActor, sellerAccessDecision } from "@/lib/products/seller-access";
 import { TRACKED_FIELDS, diffProduct, validateProductInput, type ProductInput, type TrackedField } from "@/lib/products/validate";
 import { BLOCK_LABEL_KEY, blocksOutside } from "@/lib/products/blocks";
 import { applyProductFields } from "@/lib/products/apply-fields";
@@ -96,9 +97,63 @@ export async function searchProductsToSell(companyId: string, q: string) {
       })
     : [];
   const mineIds = new Set(mine.map((m) => m.productId));
+
+  // Режим доступа каждой находки (слайс EF, ТЗ WPP 9.2): паспорт с закрытым режимом
+  // ведёт не на шаг цены, а на заявку — кнопка, за которой стоит отказ, была бы
+  // обманкой (правило BI). Считаем **одним запросом на весь список**, а не на строку:
+  // запрос на карточку уже однажды ронял страницу (дефект производительности AD).
+  const shown = rows.slice(0, 12);
+  const gates = shown.length
+    ? await prisma.product.findMany({
+        where: { id: { in: shown.map((r) => r.id) } },
+        select: {
+          id: true,
+          ownerCompanyId: true,
+          createdByCompanyId: true,
+          publishedAt: true,
+          sellerAccess: true,
+        },
+      })
+    : [];
+  const actors = new Set(gates.map((g) => sellerAccessActor(g)).filter((x): x is string => x !== null));
+  const [requests, dealerOf] = await Promise.all([
+    shown.length
+      ? prisma.sellerAccessRequest.findMany({
+          where: { companyId, productId: { in: shown.map((r) => r.id) } },
+          select: {
+            productId: true,
+            status: true,
+            decisionReason: true,
+            conditions: true,
+            revokedAt: true,
+            revokeReason: true,
+          },
+        })
+      : Promise.resolve([]),
+    actors.size
+      ? prisma.companyDealer.findMany({
+          where: { dealerCompanyId: companyId, ownerCompanyId: { in: [...actors] } },
+          select: { ownerCompanyId: true },
+        })
+      : Promise.resolve([]),
+  ]);
+  const requestBy = new Map(requests.map((r) => [r.productId, r]));
+  const dealerFor = new Set(dealerOf.map((d) => d.ownerCompanyId));
+  const accessBy = new Map(
+    gates.map((g) => [
+      g.id,
+      sellerAccessDecision({
+        product: g,
+        companyId,
+        isDealer: dealerFor.has(sellerAccessActor(g) ?? ""),
+        request: requestBy.get(g.id) ?? null,
+      }),
+    ]),
+  );
+
   return {
     ok: true as const,
-    rows: rows.slice(0, 12).map((r) => ({
+    rows: shown.map((r) => ({
       id: r.id,
       slug: r.slug,
       name: r.name,
@@ -108,6 +163,7 @@ export async function searchProductsToSell(companyId: string, q: string) {
       photoUrl: r.photoUrl,
       ownerName: r.ownerName,
       mine: mineIds.has(r.id),
+      access: accessBy.get(r.id) ?? "allow",
     })),
   };
 }

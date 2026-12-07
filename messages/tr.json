@@ -4021,6 +4021,22 @@
       "claim_requested": {
         "subject": "{name} için sahiplik talep edildi",
         "body": "{actor}, üreticisi olarak “{name}” ({number}) pasaportunu devralmak istiyor. Moderatörlerimiz isteği inceliyor."
+      },
+      "access_requested": {
+        "subject": "Bir satıcı {name}'i satmak için izin istiyor",
+        "body": "{actor}, {name} ({number}) pasaportunuzu satmak için izin istiyor. Onaylamak veya reddetmek için pasaportu açın."
+      },
+      "access_approved": {
+        "subject": "{name}'i satabilirsiniz",
+        "body": "{actor}, {name} ({number})'i satma isteğinizi onayladı. Fiyatınızı pasaport sayfasında belirleyin."
+      },
+      "access_rejected": {
+        "subject": "{name}'i satma isteği reddedildi",
+        "body": "{actor}, {name} ({number})'i satma isteğinizi reddetti. Gerekçe pasaport sayfasında."
+      },
+      "access_revoked": {
+        "subject": "{name}'i satma izni geri çekildi",
+        "body": "{actor}, {name} ({number})'i satma izninizi geri çekti. Teklifiniz yayından kaldırıldı; gerekçe pasaport sayfasında."
       }
     },
     "classes": {
@@ -5033,7 +5049,9 @@
         "sellThis": "Bunu satıyorum",
         "alreadyMine": "Bunu zaten satıyorsunuz",
         "createHint": "Böyle bir pasaport henüz yok mu? Yeni bir tane oluşturun — doldurması size ait.",
-        "createNew": "Yeni bir pasaport oluştur"
+        "createNew": "Yeni bir pasaport oluştur",
+        "askAccess": "İzin iste",
+        "dealersOnly": "Yalnızca yetkili bayiler"
       },
       "category": {
         "hint": "Kategori, sonraki adımda hangi özelliklerin sorulacağını belirler."
@@ -5444,6 +5462,119 @@
         "patch_invalid": "Kaydedilen düzenleme artık okunamıyor. Lütfen yeniden oluşturun.",
         "failed": "Kaydedilemedi."
       }
+    },
+    "access": {
+      "heading": "Satıcı erişimi",
+      "selfHeading": "Satış izni",
+      "mode": {
+        "OPEN": {
+          "label": "Açık",
+          "hint": "Listelenen herhangi bir satıcı anında bir teklif ekler; size bir bildirim gelir."
+        },
+        "ON_REQUEST": {
+          "label": "İstek üzerine",
+          "hint": "Bir satıcı önce talepte bulunur; aşağıdaki kuyrukta onaylar veya reddedersiniz."
+        },
+        "AUTHORIZED": {
+          "label": "Yalnızca yetkili bayiler",
+          "hint": "Yalnızca bayi listenizdeki satıcılar ekleyebilir; diğerlerinin tümü otomatik olarak reddedilir."
+        }
+      },
+      "applyToNew": "Bundan sonra oluşturacağım pasaportlar için de bu modu kullan",
+      "modeNote": "Önceden eklenmiş satıcılar rafta kalır: mod, sırada kimin katılacağını belirler; kimi çıkaracağını değil.",
+      "dealers": {
+        "heading": "Bayi listesi",
+        "hint": "Liste bir pasaporta değil, şirketinize aittir: bir markanın bayisi, tüm ürün gamının bayisidir.",
+        "empty": "Henüz bayi yok — bu modda hiç kimse teklif ekleyemez.",
+        "remove": "Listeden kaldır",
+        "addLabel": "Bir bayi ekle",
+        "placeholder": "Şirket adı veya sayfa kimliği",
+        "add": "Ekle",
+        "added": "Eklendi: {name}"
+      },
+      "queue": {
+        "heading": "Bekleyen istekler",
+        "empty": "Bekleyen istek yok.",
+        "who": "Ülke: {country} · aktif satış noktası: {points}",
+        "terms": "İstiyor: {price} {currency} / {unit} · nakit iade {cashback}%",
+        "termsNote": "Bu şartlar satıcının kendi ifadeleridir. Platform bunları denetlemez.",
+        "approve": "Onayla",
+        "approveWithConditions": "Koşullarla onayla",
+        "conditionsPlaceholder": "Örneğin: yalnızca kendi mağazalarınızda, önerilen fiyatın altına inmeden",
+        "conditionsSave": "Bu koşullarla onayla",
+        "reject": "Reddet",
+        "reasonPlaceholder": "Nedenini söyle — satıcı bunu okuyacak",
+        "rejectConfirm": "Bu nedenle reddet"
+      },
+      "granted": {
+        "heading": "Verilen kararlar",
+        "approved": "Onaylandı — satıcı bu pasaportu satabilir.",
+        "approvedWith": "Koşullarla onaylandı: {conditions}",
+        "rejected": "Reddedildi: {reason}",
+        "revoked": "İzin geri çekildi: {reason}",
+        "revoke": "İzni geri çek",
+        "revokeHint": "Teklifleri anında raftan kalkar. Yazdıkları fiyat, ürün numarası ve koşullar kalır — izni geri verirseniz teklif geri döner.",
+        "revokeConfirm": "Bu nedenle geri çek",
+        "restore": "İzni geri ver"
+      },
+      "self": {
+        "allow": {
+          "title": "Bu pasaportu satabilirsiniz",
+          "hint": "Fiyatınızı aşağıda belirleyin."
+        },
+        "request": {
+          "title": "Bunu kimin satacağına üretici karar verir",
+          "hint": "İzin isteyin: sunmayı planladığınız koşulları belirtin."
+        },
+        "pending": {
+          "title": "Talebiniz üreticide",
+          "hint": "Yanıt için bir son tarih yoktur — kararı burada göreceksiniz."
+        },
+        "rejected": {
+          "title": "Üretici talebinizi reddetti",
+          "hint": "Tekrar isteyebilirsiniz — neyin değiştiğini belirtin."
+        },
+        "revoked": {
+          "title": "İzin geri çekildi",
+          "hint": "Teklifiniz raftan kalktı. Tekrar isteyebilirsiniz."
+        },
+        "deny": {
+          "title": "Bu pasaport yalnızca yetkili bayiler tarafından satılır",
+          "hint": "Üreticiden şirketinizi bayi listesine eklemesini isteyin — burada istenecek bir şey yok."
+        },
+        "conditions": "Üreticinin koşulları: {conditions}",
+        "reason": "Gerekçe: {reason}",
+        "formHint": "Bu rakamlar sunmayı planladıklarınız. Bunlar sizin sözleriniz — platform bunları herhangi bir önerilen fiyata göre kontrol etmez.",
+        "price": "Fiyat",
+        "currency": "Para birimi",
+        "unit": "Birim",
+        "cashback": "Geri ödeme, %",
+        "note": "Üretici için bir not",
+        "send": "Talebi gönder",
+        "ask": "İzin iste",
+        "askAgain": "Tekrar iste"
+      },
+      "error": {
+        "unauth": "Önce giriş yapın.",
+        "forbidden": "Bunu burada yapma yetkiniz yok.",
+        "not_found": "Bulunamadı.",
+        "not_steward": "Bu pasaportun sahibi, onu kimin satacağına karar verir.",
+        "not_pending": "Bu talep hakkında zaten karar verildi.",
+        "mode_invalid": "Bilinmeyen mod.",
+        "already_allowed": "Bu pasaportu zaten satabilirsiniz.",
+        "already_pending": "Talebiniz zaten üreticide.",
+        "not_authorized": "Bu pasaport yalnızca yetkili bayiler tarafından satılır.",
+        "reason_required": "Nedenini, en az birkaç kelimeyle belirtin.",
+        "dealer_not_found": "Bu ada veya id'ye sahip listelenmiş bir şirket yok.",
+        "dealer_ambiguous": "Bu ada birden fazla şirket karşılık geliyor — sayfa adresindeki id'yi kullanın.",
+        "dealer_self": "Bu sizin kendi şirketiniz.",
+        "too_many_dealers": "Bayi listesi dolu.",
+        "access_request_required": "Önce üreticiden izin isteyin.",
+        "access_pending": "Talebiniz hâlâ üreticide.",
+        "access_rejected": "Üretici talebinizi reddetti.",
+        "access_revoked": "Üretici izninizi geri çekti.",
+        "access_not_authorized": "Bu pasaport yalnızca yetkili bayiler tarafından satılır."
+      }
     }
   },
   "scanner": {
@@ -5528,7 +5659,12 @@
       "live_url_invalid": "Yayın bağlantısı https:// ile başlamalıdır.",
       "opens_invalid": "Başlangıçtan önceki dakika: 0 ile 1440 arasında tam sayı.",
       "cancel_cutoff_invalid": "Ücretsiz iptal: 1 ile 168 arasında tam saatler",
-      "course_not_yours": "Bunu yalnızca kurs sahibi satabilir: dersler onun dosyalarıdır."
+      "course_not_yours": "Bunu yalnızca kurs sahibi satabilir: dersler onun dosyalarıdır.",
+      "access_request_required": "Bu pasaportu kimin satacağına üretici karar verir — pasaport sayfasında izin isteyin.",
+      "access_pending": "Bu pasaportu satma talebiniz hâlâ üreticide.",
+      "access_rejected": "Üretici bu pasaportu satma talebinizi reddetti.",
+      "access_revoked": "Üretici bu pasaportu satma izninizi geri çekti.",
+      "access_not_authorized": "Bu pasaport yalnızca yetkili bayiler tarafından satılır."
     },
     "unitsForKind": "Bu türe uygun",
     "unitsAll": "Tüm birimler",
@@ -5941,7 +6077,15 @@
       "BLOCK_CHANGE_RETURNED": "Blok düzenlemesi değişiklik için geri gönderildi",
       "BLOCK_CHANGE_WITHDRAWN": "Blok düzenlemesi yazar tarafından geri çekildi",
       "BLOCK_VERSION_LOCKED": "Blok sürümü kilitlendi",
-      "BLOCK_VERSIONS_EXPORTED": "Blok sürüm günlüğü dışa aktarıldı"
+      "BLOCK_VERSIONS_EXPORTED": "Blok sürüm günlüğü dışa aktarıldı",
+      "SELLER_ACCESS_MODE_SET": "Satıcı erişim modu değiştirildi",
+      "SELLER_ACCESS_REQUESTED": "Satış izni talep edildi",
+      "SELLER_ACCESS_APPROVED": "Satıcı onaylandı",
+      "SELLER_ACCESS_REJECTED": "Satıcı reddedildi",
+      "SELLER_ACCESS_REVOKED": "Satıcı izni geri çekildi",
+      "SELLER_ACCESS_RESTORED": "Satıcı izni geri verildi",
+      "DEALER_ADDED": "Bayi listeye eklendi",
+      "DEALER_REMOVED": "Bayi listeden çıkarıldı"
     }
   },
   "cabinetTasks": {
@@ -8831,7 +8975,8 @@
       "unit_invalid": "Bilinmeyen birim",
       "cashback_invalid": "Cashback oranı aralık dışında",
       "tax_invalid": "Vergi oranı aralık dışında",
-      "url_invalid": "Bağlantı anlaşılamadı"
+      "url_invalid": "Bağlantı anlaşılamadı",
+      "access_denied": "Teklif eklenmedi: o pasaportu kimin satacağına üretici karar verir"
     },
     "consent": {
       "heading": "Bir uyarı, bir imza",

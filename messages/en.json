@@ -4021,6 +4021,22 @@
       "claim_requested": {
         "subject": "Ownership requested for {name}",
         "body": "{actor} asks to take over the passport “{name}” ({number}) as its manufacturer. Our moderators are reviewing the request."
+      },
+      "access_requested": {
+        "subject": "A seller asks to sell {name}",
+        "body": "{actor} asks for permission to sell your passport {name} ({number}). Open the passport to approve or decline."
+      },
+      "access_approved": {
+        "subject": "You may sell {name}",
+        "body": "{actor} approved your request to sell {name} ({number}). Set your price on the passport page."
+      },
+      "access_rejected": {
+        "subject": "Request to sell {name} declined",
+        "body": "{actor} declined your request to sell {name} ({number}). The reason is on the passport page."
+      },
+      "access_revoked": {
+        "subject": "Permission to sell {name} withdrawn",
+        "body": "{actor} withdrew your permission to sell {name} ({number}). Your offer is off the shelf; the reason is on the passport page."
       }
     },
     "classes": {
@@ -5033,7 +5049,9 @@
         "sellThis": "I sell this",
         "alreadyMine": "You already sell it",
         "createHint": "No such passport yet? Create a new one — it is yours to fill in.",
-        "createNew": "Create a new passport"
+        "createNew": "Create a new passport",
+        "askAccess": "Ask for permission",
+        "dealersOnly": "Authorised dealers only"
       },
       "category": {
         "hint": "The category decides which characteristics are asked for next."
@@ -5444,6 +5462,119 @@
         "patch_invalid": "The saved edit can no longer be read. Please make it again.",
         "failed": "Could not save."
       }
+    },
+    "access": {
+      "heading": "Seller access",
+      "selfHeading": "Permission to sell",
+      "mode": {
+        "OPEN": {
+          "label": "Open",
+          "hint": "Any listed seller attaches an offer at once; you get a notice."
+        },
+        "ON_REQUEST": {
+          "label": "By request",
+          "hint": "A seller asks first; you approve or decline in the queue below."
+        },
+        "AUTHORIZED": {
+          "label": "Authorised dealers only",
+          "hint": "Only sellers on your dealer list attach; everyone else is declined automatically."
+        }
+      },
+      "applyToNew": "Also use this mode for passports I create from now on",
+      "modeNote": "Sellers already attached stay on the shelf: the mode decides who joins next, not who is pushed off.",
+      "dealers": {
+        "heading": "Dealer list",
+        "hint": "The list belongs to your company, not to one passport: a dealer of a brand is a dealer for the whole range.",
+        "empty": "No dealers yet — in this mode nobody can attach an offer.",
+        "remove": "Remove from list",
+        "addLabel": "Add a dealer",
+        "placeholder": "Company name or its page id",
+        "add": "Add",
+        "added": "Added: {name}"
+      },
+      "queue": {
+        "heading": "Requests waiting",
+        "empty": "No requests waiting.",
+        "who": "Country: {country} · live points of sale: {points}",
+        "terms": "Asks for {price} {currency} / {unit} · cashback {cashback}%",
+        "termsNote": "These terms are the seller's own words. The platform does not police them.",
+        "approve": "Approve",
+        "approveWithConditions": "Approve with conditions",
+        "conditionsPlaceholder": "For example: only in your own stores, not below the recommended price",
+        "conditionsSave": "Approve with these conditions",
+        "reject": "Decline",
+        "reasonPlaceholder": "Say why — the seller will read it",
+        "rejectConfirm": "Decline with this reason"
+      },
+      "granted": {
+        "heading": "Decisions made",
+        "approved": "Approved — the seller may sell this passport.",
+        "approvedWith": "Approved with conditions: {conditions}",
+        "rejected": "Declined: {reason}",
+        "revoked": "Permission withdrawn: {reason}",
+        "revoke": "Withdraw permission",
+        "revokeHint": "Their offer leaves the shelf at once. The price, article number and terms they typed stay — give the permission back and the offer returns.",
+        "revokeConfirm": "Withdraw with this reason",
+        "restore": "Give the permission back"
+      },
+      "self": {
+        "allow": {
+          "title": "You may sell this passport",
+          "hint": "Set your price below."
+        },
+        "request": {
+          "title": "The manufacturer decides who sells this",
+          "hint": "Ask for permission: say the terms you plan to offer."
+        },
+        "pending": {
+          "title": "Your request is with the manufacturer",
+          "hint": "There is no deadline for the answer — you will see the decision here."
+        },
+        "rejected": {
+          "title": "The manufacturer declined your request",
+          "hint": "You may ask again — say what has changed."
+        },
+        "revoked": {
+          "title": "The permission was withdrawn",
+          "hint": "Your offer is off the shelf. You may ask again."
+        },
+        "deny": {
+          "title": "This passport is sold by authorised dealers only",
+          "hint": "Ask the manufacturer to put your company on their dealer list — there is nothing to request here."
+        },
+        "conditions": "Conditions of the manufacturer: {conditions}",
+        "reason": "Reason: {reason}",
+        "formHint": "These numbers are what you plan to offer. They are your words — the platform does not check them against any recommended price.",
+        "price": "Price",
+        "currency": "Currency",
+        "unit": "Unit",
+        "cashback": "Cashback, %",
+        "note": "A note for the manufacturer",
+        "send": "Send the request",
+        "ask": "Ask for permission",
+        "askAgain": "Ask again"
+      },
+      "error": {
+        "unauth": "Sign in first.",
+        "forbidden": "You have no right to do that here.",
+        "not_found": "Not found.",
+        "not_steward": "Only the owner of this passport decides who sells it.",
+        "not_pending": "That request has already been decided.",
+        "mode_invalid": "Unknown mode.",
+        "already_allowed": "You may already sell this passport.",
+        "already_pending": "Your request is already with the manufacturer.",
+        "not_authorized": "This passport is sold by authorised dealers only.",
+        "reason_required": "Say why, in a few words at least.",
+        "dealer_not_found": "No listed company with that name or id.",
+        "dealer_ambiguous": "More than one company answers that name — use the id from its page address.",
+        "dealer_self": "That is your own company.",
+        "too_many_dealers": "The dealer list is full.",
+        "access_request_required": "Ask the manufacturer for permission first.",
+        "access_pending": "Your request is still with the manufacturer.",
+        "access_rejected": "The manufacturer declined your request.",
+        "access_revoked": "The manufacturer withdrew your permission.",
+        "access_not_authorized": "This passport is sold by authorised dealers only."
+      }
     }
   },
   "scanner": {
@@ -5528,7 +5659,12 @@
       "live_url_invalid": "The stream link must start with https://.",
       "opens_invalid": "Minutes before the start: a whole number from 0 to 1440.",
       "cancel_cutoff_invalid": "Free cancellation: whole hours from 1 to 168",
-      "course_not_yours": "Only the course owner can sell it: the lessons are their files."
+      "course_not_yours": "Only the course owner can sell it: the lessons are their files.",
+      "access_request_required": "The manufacturer decides who sells this passport — ask for permission on the passport page.",
+      "access_pending": "Your request to sell this passport is still with the manufacturer.",
+      "access_rejected": "The manufacturer declined your request to sell this passport.",
+      "access_revoked": "The manufacturer withdrew your permission to sell this passport.",
+      "access_not_authorized": "This passport is sold by authorised dealers only."
     },
     "unitsForKind": "Fits this type",
     "unitsAll": "All units",
@@ -5941,7 +6077,15 @@
       "BLOCK_CHANGE_RETURNED": "Block edit sent back for changes",
       "BLOCK_CHANGE_WITHDRAWN": "Block edit withdrawn by the author",
       "BLOCK_VERSION_LOCKED": "Block version locked",
-      "BLOCK_VERSIONS_EXPORTED": "Block version log exported"
+      "BLOCK_VERSIONS_EXPORTED": "Block version log exported",
+      "SELLER_ACCESS_MODE_SET": "Seller access mode changed",
+      "SELLER_ACCESS_REQUESTED": "Permission to sell requested",
+      "SELLER_ACCESS_APPROVED": "Seller approved",
+      "SELLER_ACCESS_REJECTED": "Seller declined",
+      "SELLER_ACCESS_REVOKED": "Seller permission withdrawn",
+      "SELLER_ACCESS_RESTORED": "Seller permission restored",
+      "DEALER_ADDED": "Dealer added to the list",
+      "DEALER_REMOVED": "Dealer removed from the list"
     }
   },
   "cabinetTasks": {
@@ -8831,7 +8975,8 @@
       "unit_invalid": "Unknown unit",
       "cashback_invalid": "Cashback rate out of range",
       "tax_invalid": "Tax rate out of range",
-      "url_invalid": "Link not understood"
+      "url_invalid": "Link not understood",
+      "access_denied": "Offer not attached: the manufacturer decides who sells that passport"
     },
     "consent": {
       "heading": "One warning, one signature",

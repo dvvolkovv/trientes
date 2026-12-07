@@ -212,6 +212,16 @@ export const COMPANY_ACTIONS = [
   "COURSE_LESSON_DELETED",
   "COURSE_ACCESS_GRANTED",
   "COURSE_ACCESS_REVOKED",
+  // Разрешение производителя на продажу (слайс EF, ТЗ WPP 9.2): режим доступа к паспорту,
+  // заявки продавцов, решения хозяина и список дилеров.
+  "SELLER_ACCESS_MODE_SET",
+  "SELLER_ACCESS_REQUESTED",
+  "SELLER_ACCESS_APPROVED",
+  "SELLER_ACCESS_REJECTED",
+  "SELLER_ACCESS_REVOKED",
+  "SELLER_ACCESS_RESTORED",
+  "DEALER_ADDED",
+  "DEALER_REMOVED",
 ] as const;
 
 export type CompanyAction = (typeof COMPANY_ACTIONS)[number];

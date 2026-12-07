@@ -65,6 +65,10 @@ const GLOSSARY: Record<string, string> = {
     "lock a version → закрепить версию (never «заблокировать»); locked version → закреплённая версия",
     "reviewer / approver (block approval) → согласующий; approval step → шаг согласования",
     "hash → хэш (never «хеш»); snapshot → снимок",
+    // Слайс EF (разрешение производителя на продажу): «request» в этой линии — **заявка**
+    // (так в ТЗ и так во всём проекте: заявка на владение, заявка на листинг), а не
+    // «запрос»; «permission» — разрешение, «dealer» — дилер.
+    "request (to sell a passport) → заявка, never «запрос»; permission → разрешение; dealer → дилер",
     // Слайс DB: услуги заказывают, а не покупают — вторая сторона нитки со
     // специалистом это заказчик, а «свободен сейчас» взято из согласованного макета.
     "specialist → специалист; in a services thread the other side → заказчик",

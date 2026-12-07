@@ -4021,6 +4021,22 @@
       "claim_requested": {
         "subject": "Demande de propriété pour {name}",
         "body": "{actor} demande à reprendre le passeport « {name} » ({number}) en tant que fabricant. Nos modérateurs examinent la demande."
+      },
+      "access_requested": {
+        "subject": "Un vendeur demande à vendre {name}",
+        "body": "{actor} demande l'autorisation de vendre votre passeport {name} ({number}). Ouvrez le passeport pour approuver ou refuser."
+      },
+      "access_approved": {
+        "subject": "Vous pouvez vendre {name}",
+        "body": "{actor} a approuvé votre demande de vendre {name} ({number}). Définissez votre prix sur la page du passeport."
+      },
+      "access_rejected": {
+        "subject": "Demande de vente de {name} refusée",
+        "body": "{actor} a refusé votre demande de vendre {name} ({number}). Le motif figure sur la page du passeport."
+      },
+      "access_revoked": {
+        "subject": "Autorisation de vendre {name} retirée",
+        "body": "{actor} a retiré votre autorisation de vendre {name} ({number}). Votre offre est retirée; le motif figure sur la page du passeport."
       }
     },
     "classes": {
@@ -5033,7 +5049,9 @@
         "sellThis": "Je vends ceci",
         "alreadyMine": "Vous le vendez déjà",
         "createHint": "Pas encore de passeport de ce type ? Créez-en un nouveau — il vous appartient de le compléter.",
-        "createNew": "Créer un nouveau passeport"
+        "createNew": "Créer un nouveau passeport",
+        "askAccess": "Demander l'accès",
+        "dealersOnly": "Revendeurs agréés uniquement"
       },
       "category": {
         "hint": "La catégorie détermine quelles caractéristiques seront demandées ensuite."
@@ -5444,6 +5462,119 @@
         "patch_invalid": "La modification enregistrée n'est plus lisible. Veuillez la refaire",
         "failed": "Enregistrement impossible"
       }
+    },
+    "access": {
+      "heading": "Accès vendeur",
+      "selfHeading": "Autorisation de vente",
+      "mode": {
+        "OPEN": {
+          "label": "Ouvert",
+          "hint": "Tout vendeur répertorié peut ajouter une offre immédiatement; vous recevez une notification"
+        },
+        "ON_REQUEST": {
+          "label": "Sur demande",
+          "hint": "Un vendeur demande d'abord; vous approuvez ou refusez dans la file ci-dessous"
+        },
+        "AUTHORIZED": {
+          "label": "Concessionnaires autorisés uniquement",
+          "hint": "Seuls les vendeurs de votre liste de concessionnaires peuvent ajouter une offre; tous les autres sont refusés automatiquement"
+        }
+      },
+      "applyToNew": "Utiliser aussi ce mode pour les passeports que je crée désormais",
+      "modeNote": "Les vendeurs déjà rattachés restent en rayon : le mode décide qui peut rejoindre ensuite, pas qui est écarté.",
+      "dealers": {
+        "heading": "Liste des concessionnaires",
+        "hint": "La liste appartient à votre entreprise, pas à un seul passeport : un concessionnaire d'une marque est concessionnaire pour toute la gamme.",
+        "empty": "Aucun concessionnaire pour l'instant — dans ce mode, personne ne peut ajouter une offre.",
+        "remove": "Retirer de la liste",
+        "addLabel": "Ajouter un concessionnaire",
+        "placeholder": "Nom de l'entreprise ou l'identifiant de sa page",
+        "add": "Ajouter",
+        "added": "Ajouté : {name}"
+      },
+      "queue": {
+        "heading": "Demandes en attente",
+        "empty": "Aucune demande en attente.",
+        "who": "Pays : {country} · points de vente actifs : {points}",
+        "terms": "Demande {price} {currency} / {unit} · cashback {cashback}%",
+        "termsNote": "Ces conditions sont les propres termes du vendeur. La plateforme ne les contrôle pas.",
+        "approve": "Approuver",
+        "approveWithConditions": "Approuver avec conditions",
+        "conditionsPlaceholder": "Par exemple : uniquement dans vos propres magasins, pas en dessous du prix recommandé",
+        "conditionsSave": "Approuver avec ces conditions",
+        "reject": "Refuser",
+        "reasonPlaceholder": "Expliquez pourquoi — le vendeur le lira",
+        "rejectConfirm": "Refuser avec ce motif"
+      },
+      "granted": {
+        "heading": "Décisions prises",
+        "approved": "Approuvé — le vendeur peut vendre ce passeport.",
+        "approvedWith": "Approuvé avec conditions : {conditions}",
+        "rejected": "Refusé : {reason}",
+        "revoked": "Autorisation retirée : {reason}",
+        "revoke": "Retirer l'autorisation",
+        "revokeHint": "Leur offre quitte immédiatement le rayon. Le prix, la référence et les conditions qu’ils ont saisis restent — rendez l’autorisation et l’offre reviendra.",
+        "revokeConfirm": "Retirer pour ce motif",
+        "restore": "Rendre l’autorisation"
+      },
+      "self": {
+        "allow": {
+          "title": "Vous pouvez vendre ce passeport",
+          "hint": "Indiquez votre prix ci-dessous."
+        },
+        "request": {
+          "title": "Le fabricant décide qui le vend",
+          "hint": "Demandez l’autorisation : indiquez les conditions que vous comptez proposer."
+        },
+        "pending": {
+          "title": "Votre demande est chez le fabricant",
+          "hint": "Aucun délai pour la réponse — vous verrez la décision ici."
+        },
+        "rejected": {
+          "title": "Le fabricant a refusé votre demande",
+          "hint": "Vous pouvez redemander — dites ce qui a changé."
+        },
+        "revoked": {
+          "title": "L’autorisation a été retirée",
+          "hint": "Votre offre est retirée du rayon. Vous pouvez redemander."
+        },
+        "deny": {
+          "title": "Ce passeport est vendu uniquement par des revendeurs agréés",
+          "hint": "Demandez au fabricant d’inscrire votre entreprise sur sa liste de revendeurs — il n’y a rien à demander ici."
+        },
+        "conditions": "Conditions du fabricant : {conditions}",
+        "reason": "Motif : {reason}",
+        "formHint": "Ces chiffres sont ce que vous comptez proposer. Ce sont vos déclarations — la plateforme ne les compare à aucun prix recommandé.",
+        "price": "Prix",
+        "currency": "Devise",
+        "unit": "Unité",
+        "cashback": "Cashback, %",
+        "note": "Une note pour le fabricant",
+        "send": "Envoyer la demande",
+        "ask": "Demander l’autorisation",
+        "askAgain": "Redemander"
+      },
+      "error": {
+        "unauth": "Connectez-vous d’abord.",
+        "forbidden": "Vous n’avez pas le droit de faire cela ici.",
+        "not_found": "Introuvable.",
+        "not_steward": "Seul le propriétaire de ce passeport décide qui le vend.",
+        "not_pending": "Cette demande a déjà été tranchée.",
+        "mode_invalid": "Mode inconnu.",
+        "already_allowed": "Vous pouvez déjà vendre ce passeport.",
+        "already_pending": "Votre demande est déjà chez le fabricant.",
+        "not_authorized": "Ce passeport est vendu uniquement par des revendeurs agréés.",
+        "reason_required": "Dites pourquoi, en quelques mots au moins.",
+        "dealer_not_found": "Aucune société répertoriée avec ce nom ou cet identifiant.",
+        "dealer_ambiguous": "Plus d’une société correspond à ce nom — utilisez l’identifiant de l’adresse de sa page.",
+        "dealer_self": "C’est votre propre société.",
+        "too_many_dealers": "La liste des revendeurs est pleine.",
+        "access_request_required": "Demandez d'abord l'autorisation au fabricant.",
+        "access_pending": "Votre demande est toujours en attente auprès du fabricant.",
+        "access_rejected": "Le fabricant a refusé votre demande.",
+        "access_revoked": "Le fabricant a retiré votre autorisation.",
+        "access_not_authorized": "Ce passeport est vendu uniquement par des revendeurs autorisés."
+      }
     }
   },
   "scanner": {
@@ -5528,7 +5659,12 @@
       "live_url_invalid": "Le lien du flux doit commencer par https://.",
       "opens_invalid": "Minutes avant le début : un nombre entier de 0 à 1440.",
       "cancel_cutoff_invalid": "Annulation gratuite : heures entières de 1 à 168",
-      "course_not_yours": "Seul le propriétaire du cours peut le vendre : les leçons sont ses fichiers"
+      "course_not_yours": "Seul le propriétaire du cours peut le vendre : les leçons sont ses fichiers",
+      "access_request_required": "Le fabricant décide qui vend ce passeport — demandez l'autorisation sur la page du passeport.",
+      "access_pending": "Votre demande de vendre ce passeport est toujours en attente auprès du fabricant.",
+      "access_rejected": "Le fabricant a refusé votre demande de vendre ce passeport.",
+      "access_revoked": "Le fabricant a retiré votre autorisation de vendre ce passeport.",
+      "access_not_authorized": "Ce passeport est vendu uniquement par des revendeurs autorisés."
     },
     "unitsForKind": "Convient à ce type",
     "unitsAll": "Toutes les unités",
@@ -5941,7 +6077,15 @@
       "BLOCK_CHANGE_RETURNED": "Modification du bloc renvoyée pour modifications",
       "BLOCK_CHANGE_WITHDRAWN": "Modification du bloc retirée par l'auteur",
       "BLOCK_VERSION_LOCKED": "Version du bloc verrouillée",
-      "BLOCK_VERSIONS_EXPORTED": "Journal des versions du bloc exporté"
+      "BLOCK_VERSIONS_EXPORTED": "Journal des versions du bloc exporté",
+      "SELLER_ACCESS_MODE_SET": "Mode d'accès vendeur modifié",
+      "SELLER_ACCESS_REQUESTED": "Autorisation de vente demandée",
+      "SELLER_ACCESS_APPROVED": "Vendeur approuvé",
+      "SELLER_ACCESS_REJECTED": "Vendeur refusé",
+      "SELLER_ACCESS_REVOKED": "Autorisation du vendeur retirée",
+      "SELLER_ACCESS_RESTORED": "Autorisation du vendeur rétablie",
+      "DEALER_ADDED": "Revendeur ajouté à la liste",
+      "DEALER_REMOVED": "Revendeur supprimé de la liste"
     }
   },
   "cabinetTasks": {
@@ -8831,7 +8975,8 @@
       "unit_invalid": "Unité inconnue",
       "cashback_invalid": "Taux de cashback hors plage",
       "tax_invalid": "Taux de taxe hors plage",
-      "url_invalid": "Lien non reconnu"
+      "url_invalid": "Lien non reconnu",
+      "access_denied": "Offre non rattachée: le fabricant décide qui vend ce passeport"
     },
     "consent": {
       "heading": "Un avertissement, une signature",

@@ -24,6 +24,7 @@ import { createProductFormats, listProductFormats } from "@/app/actions/product-
 import { FORMAT_ORDER, isProductFormat } from "@/lib/products/formats";
 import { MovementForm } from "@/components/warehouse/movement-form";
 import { BarcodeScanButton } from "@/components/barcode/scan-button";
+import { AccessSelfBlock } from "@/components/product/access-self";
 import {
   AttributesSection,
   CategoryTiles,
@@ -55,6 +56,8 @@ export type WizardTarget = {
   photoUrl: string | null;
   ownerName: string | null;
   published: boolean;
+  /** Состояние доступа к паспорту (слайс EF): пока не `allow`, шаг цены — это заявка. */
+  access?: string;
 };
 
 export type WizardShelf = { id: string; name: string; kind: string };
@@ -69,6 +72,11 @@ type FoundRow = {
   photoUrl: string | null;
   ownerName: string | null;
   mine: boolean;
+  /**
+   * Состояние доступа к этому паспорту (слайс EF): `allow` — подключайся, прочее — нужно
+   * разрешение производителя, и тогда шаг цены подменяется заявкой.
+   */
+  access?: string;
 };
 
 /**
@@ -497,7 +505,14 @@ export function ProductWizard({
                           </Link>
                         ) : (
                           <button type="button" onClick={() => pickForSale(row)} className={ADMIN_BUTTON_SECONDARY}>
-                            {t("wizard.find.sellThis")}
+                            {/* Подпись по состоянию: у «только авторизованных дилеров»
+                                просить нечем, и «попросить разрешение» там было бы
+                                подписью-ложью (поймано живым прогоном EF). */}
+                            {row.access === "deny"
+                              ? t("wizard.find.dealersOnly")
+                              : row.access && row.access !== "allow"
+                                ? t("wizard.find.askAccess")
+                                : t("wizard.find.sellThis")}
                           </button>
                         )}
                       </div>
@@ -629,7 +644,22 @@ export function ProductWizard({
             </div>
           ) : null}
 
-          {step === "offer" && passport ? (
+          {/* Разрешение производителя (слайс EF): пока его нет, вместо формы цены стоит
+              заявка — иначе человек заполнил бы форму, которую действие отвергнет. */}
+          {step === "offer" && passport && sellRow?.access && sellRow.access !== "allow" ? (
+            <div className="space-y-4">
+              <AccessSelfBlock
+                companyId={companyId}
+                productId={passport.id}
+                state={sellRow.access as never}
+                conditions={null}
+                decisionReason={null}
+                revokeReason={null}
+              />
+            </div>
+          ) : null}
+
+          {step === "offer" && passport && !(sellRow?.access && sellRow.access !== "allow") ? (
             <div className="space-y-4">
               <p className="text-[13px] text-muted">{t("wizard.offer.hint")}</p>
               {/* Та же форма, что на странице паспорта; «дальше» мастер делает сам, как

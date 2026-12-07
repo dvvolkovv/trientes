@@ -416,6 +416,7 @@ export async function bookClassSlot(input: {
         select: {
           status: true,
           recallHoldAt: true,
+          accessRevokedAt: true,
           company: { select: { status: true, suspendedAt: true, deletedAt: true } },
           product: { select: { publishedAt: true, suspendedAt: true, deletedAt: true, mergedIntoId: true, slug: true } },
         },
@@ -880,6 +881,7 @@ export async function joinClassWaitlist(input: {
         select: {
           status: true,
           recallHoldAt: true,
+          accessRevokedAt: true,
           company: { select: { status: true, suspendedAt: true, deletedAt: true } },
           product: { select: { publishedAt: true, suspendedAt: true, deletedAt: true, mergedIntoId: true, slug: true } },
         },

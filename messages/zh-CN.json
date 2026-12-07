@@ -4021,6 +4021,22 @@
       "claim_requested": {
         "subject": "已请求“{name}”的所有权",
         "body": "{actor} 申请以制造商身份接管护照“{name}”（{number}）。我们的审核员正在审核该请求。"
+      },
+      "access_requested": {
+        "subject": "有卖家请求销售{name}",
+        "body": "{actor}请求获得销售你的通行证{name}（{number}）的权限。打开该通行证以批准或拒绝。"
+      },
+      "access_approved": {
+        "subject": "你可以销售{name}",
+        "body": "{actor}已批准你销售{name}（{number}）的请求。在通行证页面设置你的价格。"
+      },
+      "access_rejected": {
+        "subject": "销售{name}的请求已被拒绝",
+        "body": "{actor}已拒绝你销售{name}（{number}）的请求。原因见通行证页面。"
+      },
+      "access_revoked": {
+        "subject": "销售{name}的权限已被收回",
+        "body": "{actor}已收回你销售{name}（{number}）的权限。你的报价已下架；原因见通行证页面。"
       }
     },
     "classes": {
@@ -5033,7 +5049,9 @@
         "sellThis": "我卖这个",
         "alreadyMine": "你已在出售",
         "createHint": "还没有这样的护照？创建一个新的——由你来填写",
-        "createNew": "创建新护照"
+        "createNew": "创建新护照",
+        "askAccess": "请求权限",
+        "dealersOnly": "仅限授权经销商"
       },
       "category": {
         "hint": "类别决定接下来要填写的特性"
@@ -5444,6 +5462,119 @@
         "patch_invalid": "已保存的编辑已无法读取。请重新创建。",
         "failed": "无法保存。"
       }
+    },
+    "access": {
+      "heading": "卖家访问权限",
+      "selfHeading": "销售权限",
+      "mode": {
+        "OPEN": {
+          "label": "开放",
+          "hint": "任何已列出的卖家可立即添加报价；你会收到通知"
+        },
+        "ON_REQUEST": {
+          "label": "需申请",
+          "hint": "卖家需先发起请求；你可在下方队列中批准或拒绝"
+        },
+        "AUTHORIZED": {
+          "label": "仅限授权经销商",
+          "hint": "仅你经销商名单中的卖家可添加报价；其他人将被自动拒绝"
+        }
+      },
+      "applyToNew": "今后我新建的通行证也使用此模式",
+      "modeNote": "已关联的卖家将继续在货架上：该模式决定接下来谁可以加入，而不是谁被移除。",
+      "dealers": {
+        "heading": "经销商列表",
+        "hint": "该列表归您的公司所有，而非某一张护照：某品牌的经销商即该品牌全系列的经销商。",
+        "empty": "尚无经销商——在此模式下无人可提交报价。",
+        "remove": "从列表移除",
+        "addLabel": "添加经销商",
+        "placeholder": "公司名称或其页面id",
+        "add": "添加",
+        "added": "已添加：{name}"
+      },
+      "queue": {
+        "heading": "待处理请求",
+        "empty": "暂无待处理请求。",
+        "who": "国家：{country} · 在营销售点：{points}",
+        "terms": "申请 {price} {currency} / {unit} · 返现 {cashback}%",
+        "termsNote": "这些条款为卖家自行陈述。平台不进行监管。",
+        "approve": "批准",
+        "approveWithConditions": "有条件批准",
+        "conditionsPlaceholder": "例如：仅限自有门店，不得低于建议价",
+        "conditionsSave": "按此条件批准",
+        "reject": "拒绝",
+        "reasonPlaceholder": "说明原因——卖家会看到",
+        "rejectConfirm": "以此理由拒绝"
+      },
+      "granted": {
+        "heading": "已作出的决定",
+        "approved": "已批准——卖家可以销售此护照。",
+        "approvedWith": "有条件批准：{conditions}",
+        "rejected": "已拒绝：{reason}",
+        "revoked": "已撤销权限：{reason}",
+        "revoke": "撤销权限",
+        "revokeHint": "其报价将立即下架。其填写的价格、货号与条款会保留——恢复权限后该报价将重新上架。",
+        "revokeConfirm": "以此理由撤销",
+        "restore": "恢复权限"
+      },
+      "self": {
+        "allow": {
+          "title": "您可以销售此护照",
+          "hint": "在下方设置您的价格。"
+        },
+        "request": {
+          "title": "由制造商决定谁可销售此护照",
+          "hint": "申请权限：说明您计划提供的条款。"
+        },
+        "pending": {
+          "title": "您的申请已提交给制造商",
+          "hint": "答复暂无截止期限——您将在此看到决定。"
+        },
+        "rejected": {
+          "title": "制造商已拒绝您的申请",
+          "hint": "您可以再次申请——说明发生了哪些变化。"
+        },
+        "revoked": {
+          "title": "权限已被撤销",
+          "hint": "您的报价已下架。您可以再次申请。"
+        },
+        "deny": {
+          "title": "该商品仅限授权经销商销售",
+          "hint": "请联系制造商将贵公司加入其经销商名单——此处无需提交任何请求。"
+        },
+        "conditions": "制造商的条件：{conditions}",
+        "reason": "原因：{reason}",
+        "formHint": "这些数字是您计划提供的报价。它们仅代表您的说明——平台不会将其与任何建议价格进行校对。",
+        "price": "价格",
+        "currency": "货币",
+        "unit": "单位",
+        "cashback": "返现，%",
+        "note": "给制造商的备注",
+        "send": "发送请求",
+        "ask": "请求许可",
+        "askAgain": "再次请求"
+      },
+      "error": {
+        "unauth": "请先登录。",
+        "forbidden": "您无权在此执行该操作。",
+        "not_found": "未找到。",
+        "not_steward": "仅该商品的所有者可决定谁能销售。",
+        "not_pending": "该请求已被处理。",
+        "mode_invalid": "未知模式。",
+        "already_allowed": "您可能已被允许销售该商品。",
+        "already_pending": "您的请求已提交给制造商。",
+        "not_authorized": "该商品仅限授权经销商销售。",
+        "reason_required": "请简要说明原因。",
+        "dealer_not_found": "未找到该名称或id的在列公司。",
+        "dealer_ambiguous": "有不止一家公司使用该名称——请使用其页面地址中的id。",
+        "dealer_self": "那是您自己的公司。",
+        "too_many_dealers": "经销商名单已满。",
+        "access_request_required": "请先向制造商申请许可。",
+        "access_pending": "您的请求仍在制造商处。",
+        "access_rejected": "制造商已拒绝您的请求。",
+        "access_revoked": "制造商已撤销您的许可。",
+        "access_not_authorized": "该商品仅限授权经销商销售。"
+      }
     }
   },
   "scanner": {
@@ -5528,7 +5659,12 @@
       "live_url_invalid": "直播链接必须以 https:// 开头。",
       "opens_invalid": "开始前的分钟数：0 到 1440 的整数。",
       "cancel_cutoff_invalid": "可免费取消：1 到 168 个整小时",
-      "course_not_yours": "只有课程所有者可以出售：课程中的课件是其文件。"
+      "course_not_yours": "只有课程所有者可以出售：课程中的课件是其文件。",
+      "access_request_required": "制造商决定谁能销售该商品——请在商品页面申请许可。",
+      "access_pending": "您销售该商品的请求仍在制造商处。",
+      "access_rejected": "制造商已拒绝您销售该商品的请求。",
+      "access_revoked": "制造商已撤销您销售该商品的许可。",
+      "access_not_authorized": "该商品仅限授权经销商销售。"
     },
     "unitsForKind": "适用于此类型",
     "unitsAll": "所有单位",
@@ -5941,7 +6077,15 @@
       "BLOCK_CHANGE_RETURNED": "区块编辑已退回修改",
       "BLOCK_CHANGE_WITHDRAWN": "区块编辑已被作者撤回",
       "BLOCK_VERSION_LOCKED": "区块版本已锁定",
-      "BLOCK_VERSIONS_EXPORTED": "区块版本日志已导出"
+      "BLOCK_VERSIONS_EXPORTED": "区块版本日志已导出",
+      "SELLER_ACCESS_MODE_SET": "卖家访问模式已更改",
+      "SELLER_ACCESS_REQUESTED": "已请求销售许可",
+      "SELLER_ACCESS_APPROVED": "卖家已获批准",
+      "SELLER_ACCESS_REJECTED": "卖家已拒绝",
+      "SELLER_ACCESS_REVOKED": "卖家权限已撤销",
+      "SELLER_ACCESS_RESTORED": "卖家权限已恢复",
+      "DEALER_ADDED": "经销商已加入列表",
+      "DEALER_REMOVED": "经销商已从列表移除"
     }
   },
   "cabinetTasks": {
@@ -8831,7 +8975,8 @@
       "unit_invalid": "未知单位",
       "cashback_invalid": "返现率超出范围",
       "tax_invalid": "税率超出范围",
-      "url_invalid": "无法识别的链接"
+      "url_invalid": "无法识别的链接",
+      "access_denied": "未附加报价：由制造商决定谁可以销售该护照"
     },
     "consent": {
       "heading": "一则警告，一次签署",

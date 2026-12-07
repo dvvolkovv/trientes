@@ -326,6 +326,9 @@ describe("слова", () => {
     const outcomes = [
       "attached", "created", "created_with_offer", "no_price", "sku_taken", "pricing_forbidden",
       "product_unavailable", "not_found", "gtin_taken", "gtin_taken_draft",
+      // Слайс EF: файл — такая же дверь к записи предложения, как форма, и режим
+      // доступа производителя обойти им нельзя.
+      "access_denied",
     ];
     for (const code of outcomes) expect(dict.outcome[code], code).toBeTruthy();
   });

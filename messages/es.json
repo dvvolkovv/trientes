@@ -4021,6 +4021,22 @@
       "claim_requested": {
         "subject": "Propiedad solicitada para {name}",
         "body": "{actor} solicita hacerse cargo del pasaporte “{name}” ({number}) como su fabricante. Nuestros moderadores están revisando la solicitud."
+      },
+      "access_requested": {
+        "subject": "Un vendedor solicita vender {name}",
+        "body": "{actor} solicita permiso para vender tu pasaporte {name} ({number}). Abre el pasaporte para aprobar o rechazar."
+      },
+      "access_approved": {
+        "subject": "Puedes vender {name}",
+        "body": "{actor} aprobó tu solicitud para vender {name} ({number}). Establece tu precio en la página del pasaporte."
+      },
+      "access_rejected": {
+        "subject": "Solicitud para vender {name} rechazada",
+        "body": "{actor} rechazó tu solicitud para vender {name} ({number}). El motivo está en la página del pasaporte."
+      },
+      "access_revoked": {
+        "subject": "Permiso para vender {name} revocado",
+        "body": "{actor} retiró tu permiso para vender {name} ({number}). Tu oferta dejó de estar disponible; el motivo está en la página del pasaporte."
       }
     },
     "classes": {
@@ -5033,7 +5049,9 @@
         "sellThis": "Vendo esto",
         "alreadyMine": "Ya lo vendes",
         "createHint": "¿Aún no existe ese pasaporte? Crea uno nuevo — es tuyo para completar.",
-        "createNew": "Crear un nuevo pasaporte"
+        "createNew": "Crear un nuevo pasaporte",
+        "askAccess": "Solicitar permiso",
+        "dealersOnly": "Solo distribuidores autorizados"
       },
       "category": {
         "hint": "La categoría decide qué características se piden a continuación."
@@ -5444,6 +5462,119 @@
         "patch_invalid": "La edición guardada ya no se puede leer. Vuelve a crearla.",
         "failed": "No se pudo guardar."
       }
+    },
+    "access": {
+      "heading": "Acceso de vendedores",
+      "selfHeading": "Permiso para vender",
+      "mode": {
+        "OPEN": {
+          "label": "Abierto",
+          "hint": "Cualquier vendedor listado adjunta una oferta de inmediato; recibes un aviso."
+        },
+        "ON_REQUEST": {
+          "label": "A solicitud",
+          "hint": "Un vendedor solicita primero; apruebas o rechazas en la cola de abajo."
+        },
+        "AUTHORIZED": {
+          "label": "Solo distribuidores autorizados",
+          "hint": "Solo los vendedores de tu lista de distribuidores se adjuntan; los demás se rechazan automáticamente."
+        }
+      },
+      "applyToNew": "Usar también este modo para los pasaportes que cree a partir de ahora",
+      "modeNote": "Los vendedores ya adjuntos se quedan en la estantería: el modo decide quién se suma después, no a quién se retira.",
+      "dealers": {
+        "heading": "Lista de distribuidores",
+        "hint": "La lista pertenece a tu empresa, no a un pasaporte: un distribuidor de una marca lo es para toda la gama.",
+        "empty": "Aún no hay distribuidores — en este modo nadie puede adjuntar una oferta.",
+        "remove": "Eliminar de la lista",
+        "addLabel": "Añadir un distribuidor",
+        "placeholder": "Nombre de la empresa o su id de página",
+        "add": "Añadir",
+        "added": "Añadido: {name}"
+      },
+      "queue": {
+        "heading": "Solicitudes en espera",
+        "empty": "No hay solicitudes en espera.",
+        "who": "País: {country} · puntos de venta activos: {points}",
+        "terms": "Pide {price} {currency} / {unit} · cashback {cashback}%",
+        "termsNote": "Estas condiciones son palabras del propio vendedor. La plataforma no las supervisa.",
+        "approve": "Aprobar",
+        "approveWithConditions": "Aprobar con condiciones",
+        "conditionsPlaceholder": "Por ejemplo: solo en tus propias tiendas, no por debajo del precio recomendado",
+        "conditionsSave": "Aprobar con estas condiciones",
+        "reject": "Rechazar",
+        "reasonPlaceholder": "Di por qué — el vendedor lo leerá",
+        "rejectConfirm": "Rechazar con este motivo"
+      },
+      "granted": {
+        "heading": "Decisiones tomadas",
+        "approved": "Aprobado — el vendedor puede vender este pasaporte.",
+        "approvedWith": "Aprobado con condiciones: {conditions}",
+        "rejected": "Rechazado: {reason}",
+        "revoked": "Permiso retirado: {reason}",
+        "revoke": "Retirar permiso",
+        "revokeHint": "Su oferta se retira de inmediato. El precio, el número de artículo y las condiciones que escribieron se conservan — devuelve el permiso y la oferta vuelve.",
+        "revokeConfirm": "Retirar con este motivo",
+        "restore": "Devolver el permiso"
+      },
+      "self": {
+        "allow": {
+          "title": "Puedes vender este pasaporte",
+          "hint": "Indica tu precio a continuación."
+        },
+        "request": {
+          "title": "El fabricante decide quién lo vende",
+          "hint": "Pide permiso: indica las condiciones que planeas ofrecer."
+        },
+        "pending": {
+          "title": "Tu solicitud está con el fabricante",
+          "hint": "No hay plazo para la respuesta — verás la decisión aquí."
+        },
+        "rejected": {
+          "title": "El fabricante rechazó tu solicitud",
+          "hint": "Puedes pedir de nuevo — indica qué ha cambiado."
+        },
+        "revoked": {
+          "title": "El permiso fue retirado",
+          "hint": "Tu oferta se ha retirado. Puedes pedir de nuevo."
+        },
+        "deny": {
+          "title": "Este pasaporte se vende solo por distribuidores autorizados",
+          "hint": "Pide al fabricante que agregue tu empresa a su lista de distribuidores — aquí no hay nada que solicitar."
+        },
+        "conditions": "Condiciones del fabricante: {conditions}",
+        "reason": "Motivo: {reason}",
+        "formHint": "Estos números son lo que planeas ofrecer. Son tus palabras — la plataforma no los contrasta con ningún precio recomendado.",
+        "price": "Precio",
+        "currency": "Moneda",
+        "unit": "Unidad",
+        "cashback": "Reembolso, %",
+        "note": "Una nota para el fabricante",
+        "send": "Enviar la solicitud",
+        "ask": "Pedir permiso",
+        "askAgain": "Pedir de nuevo"
+      },
+      "error": {
+        "unauth": "Inicia sesión primero.",
+        "forbidden": "No tienes derecho a hacer eso aquí.",
+        "not_found": "No encontrado.",
+        "not_steward": "Solo el propietario de este pasaporte decide quién lo vende.",
+        "not_pending": "Esa solicitud ya fue decidida.",
+        "mode_invalid": "Modo desconocido.",
+        "already_allowed": "Ya puedes vender este pasaporte.",
+        "already_pending": "Tu solicitud ya está con el fabricante.",
+        "not_authorized": "Este pasaporte se vende solo por distribuidores autorizados.",
+        "reason_required": "Di por qué, al menos en pocas palabras.",
+        "dealer_not_found": "No hay empresa listada con ese nombre o id.",
+        "dealer_ambiguous": "Más de una empresa responde a ese nombre — usa el id de la dirección de su página.",
+        "dealer_self": "Esa es tu propia empresa.",
+        "too_many_dealers": "La lista de distribuidores está llena.",
+        "access_request_required": "Primero pide permiso al fabricante.",
+        "access_pending": "Tu solicitud sigue con el fabricante.",
+        "access_rejected": "El fabricante rechazó tu solicitud.",
+        "access_revoked": "El fabricante retiró tu permiso.",
+        "access_not_authorized": "Este pasaporte se vende solo a través de distribuidores autorizados."
+      }
     }
   },
   "scanner": {
@@ -5528,7 +5659,12 @@
       "live_url_invalid": "El enlace de la transmisión debe empezar por https://.",
       "opens_invalid": "Minutos antes del inicio: un número entero de 0 a 1440.",
       "cancel_cutoff_invalid": "Cancelación gratuita: horas enteras de 1 a 168",
-      "course_not_yours": "Solo el propietario del curso puede venderlo: las lecciones son sus archivos."
+      "course_not_yours": "Solo el propietario del curso puede venderlo: las lecciones son sus archivos.",
+      "access_request_required": "El fabricante decide quién vende este pasaporte — pide permiso en la página del pasaporte.",
+      "access_pending": "Tu solicitud para vender este pasaporte sigue con el fabricante.",
+      "access_rejected": "El fabricante rechazó tu solicitud para vender este pasaporte.",
+      "access_revoked": "El fabricante retiró tu permiso para vender este pasaporte.",
+      "access_not_authorized": "Este pasaporte se vende solo a través de distribuidores autorizados."
     },
     "unitsForKind": "Compatible con este tipo",
     "unitsAll": "Todas las unidades",
@@ -5941,7 +6077,15 @@
       "BLOCK_CHANGE_RETURNED": "Edición de bloque devuelta para cambios",
       "BLOCK_CHANGE_WITHDRAWN": "Edición de bloque retirada por el autor",
       "BLOCK_VERSION_LOCKED": "Versión del bloque bloqueada",
-      "BLOCK_VERSIONS_EXPORTED": "Registro de versiones del bloque exportado"
+      "BLOCK_VERSIONS_EXPORTED": "Registro de versiones del bloque exportado",
+      "SELLER_ACCESS_MODE_SET": "Modo de acceso del vendedor cambiado",
+      "SELLER_ACCESS_REQUESTED": "Permiso para vender solicitado",
+      "SELLER_ACCESS_APPROVED": "Vendedor aprobado",
+      "SELLER_ACCESS_REJECTED": "Vendedor rechazado",
+      "SELLER_ACCESS_REVOKED": "Permiso del vendedor retirado",
+      "SELLER_ACCESS_RESTORED": "Permiso del vendedor restaurado",
+      "DEALER_ADDED": "Distribuidor añadido a la lista",
+      "DEALER_REMOVED": "Distribuidor eliminado de la lista"
     }
   },
   "cabinetTasks": {
@@ -8831,7 +8975,8 @@
       "unit_invalid": "Unidad desconocida",
       "cashback_invalid": "Tasa de cashback fuera de rango",
       "tax_invalid": "Tasa de impuesto fuera de rango",
-      "url_invalid": "Enlace no reconocido"
+      "url_invalid": "Enlace no reconocido",
+      "access_denied": "Oferta no asociada: el fabricante decide quién vende ese pasaporte"
     },
     "consent": {
       "heading": "Una advertencia, una firma",
