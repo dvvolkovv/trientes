@@ -309,6 +309,9 @@ export async function readProductBySlug(slug: string) {
       documents: true,
       // Экспортный контроль (слайс EG, ТЗ WPP 9.3): покупателю показываются ограничения,
       // которые объявил производитель. Пустого блока на странице не бывает.
+      // Группы ограничений (слайс EH): по ним считаются возрастная заслонка и калитка
+      // лицензии, и они же показываются покупателю строкой.
+      restrictions: true,
       exportClass: true,
       exportCodes: true,
       exportBannedCountries: true,

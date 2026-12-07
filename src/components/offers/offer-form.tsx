@@ -59,6 +59,7 @@ export function OfferForm({
   countryCode = null,
   onSaved,
   scope = null,
+  licenseHold = null,
 }: {
   companyId: string;
   productId: string;
@@ -89,6 +90,13 @@ export function OfferForm({
     hold: boolean;
     holdReason: string | null;
   } | null;
+  /**
+   * Лицензия на ограниченную группу (слайс EH, ТЗ WPP 12.4): у паспорта отмечены
+   * алкоголь, табак или лекарства, а у предприятия нет ни одной опубликованной бумаги
+   * рубрики «лицензия». Предложение гаснет, и это сказано словами со ссылкой туда, где
+   * бумагу загружают, — обманки «кнопка есть, а торговли нет» не заводим (правило BI).
+   */
+  licenseHold?: { hold: boolean; docsHref: string } | null;
 }) {
   const t = useTranslations("offers");
   const router = useRouter();
@@ -443,6 +451,14 @@ export function OfferForm({
               </p>
             ) : null}
           </div>
+        ) : null}
+        {licenseHold?.hold ? (
+          <p className="text-[12.5px] font-semibold leading-snug text-red-500">
+            {t("licenseHold.text")}{" "}
+            <a href={licenseHold.docsHref} className="underline">
+              {t("licenseHold.link")}
+            </a>
+          </p>
         ) : null}
       </div>
 

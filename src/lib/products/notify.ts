@@ -37,7 +37,20 @@ export type PassportNotifyKind =
    * прогон пересчёта была бы спамом (правила BG и BP).
    */
   | "export_hold"
-  | "export_hold_lifted";
+  | "export_hold_lifted"
+  /**
+   * Лицензия на ограниченную группу (слайс EH, ТЗ WPP 12.4): предложение погасло, пока у
+   * продавца нет опубликованной лицензии, или снова продаётся. Пишется **продавцу** и
+   * только на смену состояния.
+   */
+  | "license_hold"
+  | "license_hold_lifted"
+  /**
+   * Жалоба на паспорт (слайс EH, ТЗ WPP 12.4: «автор получает уведомление и может
+   * ответить»). Пишется стюарду **один раз на дело**, а не на каждую жалобу, и ведёт в
+   * нитку дела, где ответ уже построен (AO).
+   */
+  | "reported";
 
 /**
  * Стюард паспорта — тот, кто за него отвечает: хозяин-производитель, если он пришёл и
@@ -62,6 +75,12 @@ export async function notifyPassportEvent(input: {
   actor?: string | null;
   /** Автору своего действия не пишем — его id сюда и передаётся. */
   excludeUserId?: string | null;
+  /**
+   * Куда вести вместо кабинетной страницы паспорта: у вести о жалобе (EH) ответ живёт в
+   * нитке дела, и ссылка в кабинет означала бы «мы вам написали, ищите сами».
+   * Путь без языка — язык подставляется кабинетом получателя.
+   */
+  urlPath?: string;
 }): Promise<void> {
   if (!input.companyId) return;
   try {
@@ -75,7 +94,9 @@ export async function notifyPassportEvent(input: {
     if (targets.length === 0) return;
     for (const member of targets) {
       const locale = pickLocale(member.user?.preferredLocale ?? null);
-      const url = `${SITE_ORIGIN}/${locale}/cabinet/companies/${input.companyId}/products/${input.productId}`;
+      const url = input.urlPath
+        ? `${SITE_ORIGIN}/${locale}${input.urlPath}`
+        : `${SITE_ORIGIN}/${locale}/cabinet/companies/${input.companyId}/products/${input.productId}`;
       const vars = { name: input.productName, number: input.number, actor: input.actor ?? "" };
       const subject = await rawMessage(locale, `notify.passport.${input.kind}.subject`, vars);
       const body = await rawMessage(locale, `notify.passport.${input.kind}.body`, vars);

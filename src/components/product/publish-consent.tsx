@@ -22,6 +22,7 @@ export function PublishConsent({
   aiBlocked,
   onAiBlocked,
   signedInBatch,
+  bannedGroup = false,
 }: {
   companyId: string;
   productId: string;
@@ -38,6 +39,8 @@ export function PublishConsent({
    * молча отмеченная галочка читалась бы как чужая подпись.
    */
   signedInBatch?: boolean;
+  /** У паспорта отмечена запрещённая группа: публикации не будет (слайс EH). */
+  bannedGroup?: boolean;
 }) {
   const t = useTranslations("cabinetProducts");
   const router = useRouter();
@@ -45,7 +48,19 @@ export function PublishConsent({
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
 
-  const blocked = !canSign ? "noRight" : !ready ? "incomplete" : aiBlocked ? "ai" : !consent ? "consent" : null;
+  // Запрещённая группа держит публикацию наглухо (слайс EH, ТЗ WPP 12.4) — и кнопка
+  // гаснет **со словами**, а не молча: та же находка, что погасшая кнопка рассылки в BG.
+  const blocked = !canSign
+    ? "noRight"
+    : bannedGroup
+      ? "banned"
+      : !ready
+        ? "incomplete"
+        : aiBlocked
+          ? "ai"
+          : !consent
+            ? "consent"
+            : null;
 
   function sign() {
     setError(null);

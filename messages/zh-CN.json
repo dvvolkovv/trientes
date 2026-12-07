@@ -1151,7 +1151,8 @@
       "numbers": {
         "points": "地图上的地点",
         "reports": "报告，90 天",
-        "warnings": "警告"
+        "warnings": "警告",
+        "strikes": "已下架"
       },
       "supervision": {
         "title": "监管",
@@ -1196,6 +1197,9 @@
         "reason_too_short": "请至少写上几个词。",
         "not_found": "该商家已不存在。",
         "failed": "无法完成此操作。请重试。"
+      },
+      "strikes": {
+        "over": "当前处于监管中 — 对象：{count}（护照：{products}，网点：{points}）。窗口：{days} 天。是否暂停该公司由人工决定；平台不会基于计时器自动执行。"
       }
     },
     "points": {
@@ -4045,6 +4049,18 @@
       "export_hold_lifted": {
         "subject": "{name}已重新上架",
         "body": "你为{name}（{number}）的报价已重新上架：你选择的国家中至少有一个现在被允许。"
+      },
+      "license_hold": {
+        "subject": "您的报价已被隐藏：需要许可证",
+        "body": "“{name}” ({number}) 属于受限分组。请在您的公司页面发布许可证文件，您的报价将恢复显示。"
+      },
+      "license_hold_lifted": {
+        "subject": "您的报价已重新上架",
+        "body": "许可证已通过，您针对“{name}” ({number}) 的报价再次对买家可见。"
+      },
+      "reported": {
+        "subject": "有买家举报了您的护照",
+        "body": "有人举报了“{name}” ({number})。打开案件阅读报告并回复——您的答复将发送给版主。"
       }
     },
     "classes": {
@@ -4689,7 +4705,8 @@
       "attributes": "属性",
       "photos": "照片",
       "documents": "文档",
-      "general": "产品护照整体"
+      "general": "产品护照整体",
+      "restrictions": "受限群组"
     },
     "aiModerator": {
       "title": "AI 检查 — 供审核员使用",
@@ -4809,6 +4826,26 @@
       "kyc": "买家必须通过身份验证。",
       "endUse": "卖家必须提供最终用途声明。",
       "note": "以上为制造商声明。对全面禁运国家/地区的销售将由平台一律拦截，与上述声明无关。"
+    },
+    "restrictions": {
+      "heading": "受限群组",
+      "note": "卖家声明了这些分组。我们不验证许可证或文件——由版主和买家举报来完成。",
+      "key": {
+        "weapons": "武器和弹药 — 在 Trientes 上禁止",
+        "drugs": "毒品 — 在 Trientes 上禁止",
+        "counterfeit": "假冒商品 — 在 Trientes 上禁止",
+        "hazardous": "危险物质 — 在 Trientes 上禁止",
+        "alcohol": "酒精 — 仅持牌卖家可售，18+",
+        "tobacco": "烟草 — 仅持牌卖家可售，18+",
+        "medicine": "药品 — 仅持牌卖家可售"
+      }
+    },
+    "age": {
+      "title": "本页面仅限 {age}+ 浏览",
+      "text": "“{name}” 属于年龄受限分组。请确认您的年龄以打开页面。",
+      "confirm": "我已年满 {age} 岁",
+      "leave": "返回",
+      "notice": "这是您自己的确认，而不是文件核验：Trientes 不会存储您的出生日期。"
     }
   },
   "cabinetProducts": {
@@ -4850,7 +4887,8 @@
       "format": "形式",
       "member_added": "已添加参与者",
       "member_blocks": "参与者区块已更改",
-      "member_removed": "已移除参与者"
+      "member_removed": "已移除参与者",
+      "restrictions": "受限分组"
     },
     "category": {
       "food": "食品",
@@ -4932,7 +4970,8 @@
       "ai_blocked": "AI 检查显示此内容不可发布—请查看上方备注.",
       "variant_follows_parent": "变体与其型号一起发布",
       "blocks_forbidden": "你是此处护照的参与者，但这些区块对你未开放：{blocks}。",
-      "not_steward": "只有该护照的所有者可以邀请参与者。"
+      "not_steward": "只有该护照的所有者可以邀请参与者。",
+      "restricted_banned": "已标记为禁发分组：此护照无法发布。"
     },
     "info": {
       "gtin_free": "该条形码尚无护照——您是第一个。",
@@ -5030,7 +5069,8 @@
         "noRight": "你需要在该公司拥有产品权限才能发布。",
         "incomplete": "请先填写上面列出的内容。",
         "consent": "请勾选上面的同意框。",
-        "ai": "AI 检查显示此内容不可发布—请修复上方备注后再次检查."
+        "ai": "AI 检查显示此内容不可发布—请修复上方备注后再次检查.",
+        "banned": "已标记为禁发分组——无法发布。"
       },
       "withVariants": "此型号的变体将以相同签名上传到云端：{count}。",
       "signedInBatch": "该护照的同意已随同上传批次签署——一个签名覆盖整个文件。"
@@ -5686,6 +5726,13 @@
         "age_invalid": "最低年龄：1 到 120 的整数.",
         "country_overlap": "同一国家不能既禁售又逐案审核——请为其选择一种状态."
       }
+    },
+    "restrictions": {
+      "heading": "受限群组",
+      "restrictedHint": "若您的条目属于此处请勾选：这些分组仅在持有销售许可时可销售，且其中部分仅限向成年人销售。",
+      "bannedHint": "这些分组在 Trientes 上完全不可发布。选中其一后，该护照将从目录下架。",
+      "bannedWarning": "禁发分组不可发布：该护照将保持为草稿，已发布的会立刻从目录下架。",
+      "licenseWarning": "要销售此项，需在公司页面发布许可文件——否则您的价格将保持隐藏。"
     }
   },
   "scanner": {
@@ -5835,6 +5882,10 @@
       "OFFLINE": "线下网点",
       "EXPORT": "出口",
       "hint": "线下网点我们会与你获批网点核对；线上和出口为你自行声明。"
+    },
+    "licenseHold": {
+      "text": "您的价格已被隐藏：该护照包含受限分组，而贵公司尚未发布许可。",
+      "link": "添加许可文件"
     }
   },
   "warehouses": {

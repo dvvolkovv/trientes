@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { Prisma } from "@prisma/client";
 import { applyOfferHold } from "@/lib/export-control/apply";
+import { applyLicenseHold } from "@/lib/products/license-hold";
 import { sellerAccessAllows, sellerAccessFailCode } from "@/lib/products/seller-access";
 import { readAccessProduct, readSellerAccess } from "@/lib/products/seller-access-read";
 import { auth } from "@/auth";
@@ -164,6 +165,11 @@ export async function saveOffer(companyId: string, productId: string, input: Off
   // предложение, заведённое в стране, которую производитель запретил, получает hold
   // сразу — иначе запрет обходится новой строкой цены (дословно дефект DV).
   const holdState = await applyOfferHold(productId, companyId);
+  // Лицензия на ограниченную группу (слайс EH) — тем же правилом и в той же двери:
+  // предложение алкоголя у продавца без опубликованной лицензии гаснет сразу.
+  await applyLicenseHold(productId, companyId).catch((err: unknown) =>
+    console.error("[restrictions] license hold failed:", err),
+  );
 
   await logCompanyAction({
     companyId,

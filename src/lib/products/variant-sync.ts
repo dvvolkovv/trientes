@@ -18,6 +18,8 @@ export async function syncVariantsToParent(parent: {
   /** Рубрика — свойство вещи, а не её размера: у вариантов она та же (слайс DX). */
   rubricId?: string | null;
   rubricStyleIds?: string[];
+  /** Группы ограничений — тоже свойство вещи, а не размера (слайс EH). */
+  restrictions?: string[];
 }): Promise<number> {
   const variants = await prisma.product.findMany({
     where: { parentId: parent.id, deletedAt: null },
@@ -34,6 +36,7 @@ export async function syncVariantsToParent(parent: {
       language: parent.language,
       ...(parent.rubricId === undefined ? {} : { rubricId: parent.rubricId }),
       ...(parent.rubricStyleIds === undefined ? {} : { rubricStyleIds: parent.rubricStyleIds }),
+      ...(parent.restrictions === undefined ? {} : { restrictions: parent.restrictions }),
     },
   });
   const words = await variantValueWords(parent.language);

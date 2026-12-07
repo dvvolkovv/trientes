@@ -19,6 +19,7 @@ import { emptyProduct, type ProductFormValues } from "@/lib/products/form-values
 import { LevelMeter } from "@/components/product/level-meter";
 import { ProductCardView } from "@/components/product/card-view";
 import { PublishPanel, type SimilarRow } from "@/components/product/publish-panel";
+import { hasBanned } from "@/lib/products/restrictions";
 import { OfferForm, type OfferInitial } from "@/components/offers/offer-form";
 import { createProductFormats, listProductFormats } from "@/app/actions/product-variants";
 import { FORMAT_ORDER, isProductFormat } from "@/lib/products/formats";
@@ -35,6 +36,7 @@ import {
   LABEL,
   NameSection,
   OriginSection,
+  RestrictionsSection,
   RubricSection,
   PhotosSection,
   TextSection,
@@ -560,6 +562,10 @@ export function ProductWizard({
               <NameSection v={v} set={set} />
               <OriginSection v={v} set={set} />
               <GtinSection v={v} set={set} onCheck={() => void checkGtinField()} duplicateSlug={duplicateSlug} locale={locale} />
+              {/* Группы ограничений (слайс EH) спрашиваются на том же шаге, где тип и
+                  категория: запрещённая группа держит публикацию, и человек должен
+                  узнать об этом до того, как наберёт весь паспорт. */}
+              <RestrictionsSection v={v} set={set} />
               <PhotosSection v={v} set={set} upload={upload} />
             </div>
           ) : null}
@@ -741,6 +747,7 @@ export function ProductWizard({
                   similar={preflight.similar}
                   canSign={preflight.canSign}
                   aiCheck={preflight.ai}
+                  bannedGroup={hasBanned(v.restrictions)}
                 />
               )}
             </div>

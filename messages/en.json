@@ -1151,7 +1151,8 @@
       "numbers": {
         "points": "Places on the map",
         "reports": "Reports, 90 days",
-        "warnings": "Warnings"
+        "warnings": "Warnings",
+        "strikes": "Taken down"
       },
       "supervision": {
         "title": "Supervision",
@@ -1196,6 +1197,9 @@
         "reason_too_short": "Please write at least a few words.",
         "not_found": "This business no longer exists.",
         "failed": "Could not do that. Please try again."
+      },
+      "strikes": {
+        "over": "Under supervision now — objects: {count} (passports: {products}, points: {points}). Window: {days} days. Suspending the company is a human decision; the platform never does it on a timer."
       }
     },
     "points": {
@@ -4045,6 +4049,18 @@
       "export_hold_lifted": {
         "subject": "{name} is on sale again",
         "body": "Your offer for {name} ({number}) is back on the shelf: at least one of your countries is allowed now."
+      },
+      "license_hold": {
+        "subject": "Your offer is hidden: a licence is required",
+        "body": "“{name}” ({number}) belongs to a restricted group. Publish a licence document on your company page and the offer comes back."
+      },
+      "license_hold_lifted": {
+        "subject": "Your offer is on sale again",
+        "body": "The licence has been accepted, and your offer for “{name}” ({number}) is visible to buyers again."
+      },
+      "reported": {
+        "subject": "A buyer reported your passport",
+        "body": "Someone reported “{name}” ({number}). Open the case to read the report and answer — your reply goes to the moderator."
       }
     },
     "classes": {
@@ -4689,7 +4705,8 @@
       "attributes": "Attributes",
       "photos": "Photos",
       "documents": "Documents",
-      "general": "The passport as a whole"
+      "general": "The passport as a whole",
+      "restrictions": "Restricted groups"
     },
     "aiModerator": {
       "title": "AI check — for moderators",
@@ -4809,6 +4826,26 @@
       "kyc": "The buyer has to pass an identity check.",
       "endUse": "The seller has to provide an end-use statement.",
       "note": "These are the manufacturer's statements. Sales to countries under a comprehensive embargo are blocked by the platform regardless of them."
+    },
+    "restrictions": {
+      "heading": "Restricted groups",
+      "note": "The seller declares these groups. We do not verify licences or documents — a moderator and buyer reports do.",
+      "key": {
+        "weapons": "Weapons and ammunition — banned on Trientes",
+        "drugs": "Narcotic substances — banned on Trientes",
+        "counterfeit": "Counterfeit goods — banned on Trientes",
+        "hazardous": "Hazardous substances — banned on Trientes",
+        "alcohol": "Alcohol — sold only by a seller with a licence, 18+",
+        "tobacco": "Tobacco — sold only by a seller with a licence, 18+",
+        "medicine": "Medicines — sold only by a seller with a licence"
+      }
+    },
+    "age": {
+      "title": "This page is for {age}+ only",
+      "text": "“{name}” belongs to an age-restricted group. Confirm your age to open the page.",
+      "confirm": "I am {age} or older",
+      "leave": "Take me back",
+      "notice": "This is your own confirmation, not a document check: Trientes does not store your date of birth."
     }
   },
   "cabinetProducts": {
@@ -4850,7 +4887,8 @@
       "format": "Format",
       "member_added": "participant added",
       "member_blocks": "participant blocks changed",
-      "member_removed": "participant removed"
+      "member_removed": "participant removed",
+      "restrictions": "Restricted groups"
     },
     "category": {
       "food": "Food",
@@ -4932,7 +4970,8 @@
       "ai_blocked": "The AI check says this cannot be published — see the remarks above.",
       "variant_follows_parent": "A variant is published together with its model.",
       "blocks_forbidden": "You are a passport participant here, and these blocks are not open to you: {blocks}.",
-      "not_steward": "Only the owner of the passport invites participants."
+      "not_steward": "Only the owner of the passport invites participants.",
+      "restricted_banned": "A banned group is marked: this passport cannot be published."
     },
     "info": {
       "gtin_free": "No passport with this barcode yet — you are the first.",
@@ -5030,7 +5069,8 @@
         "noRight": "You need the products right in this company to publish.",
         "incomplete": "Fill in what is listed above first.",
         "consent": "Tick the consent box above.",
-        "ai": "The AI check says this cannot be published — fix the remarks above and check again."
+        "ai": "The AI check says this cannot be published — fix the remarks above and check again.",
+        "banned": "A banned group is marked — publication is not possible."
       },
       "withVariants": "Variants of this model go to the cloud with the same signature: {count}.",
       "signedInBatch": "The consent for this passport was already signed with the upload batch — one signature covers the whole file."
@@ -5686,6 +5726,13 @@
         "age_invalid": "Minimum age: a whole number from 1 to 120.",
         "country_overlap": "A country cannot be both banned and reviewed case by case — pick one answer for it."
       }
+    },
+    "restrictions": {
+      "heading": "Restricted groups",
+      "restrictedHint": "Mark it if your item belongs here: these groups are sold only with a seller licence, and some of them only to adults.",
+      "bannedHint": "These groups cannot be published on Trientes at all. Mark one and the passport goes off the catalogue.",
+      "bannedWarning": "A banned group cannot be published: the passport stays a draft, and a published one is taken off the catalogue right away.",
+      "licenseWarning": "To sell this you need a published licence document on your company page — otherwise your price stays hidden."
     }
   },
   "scanner": {
@@ -5835,6 +5882,10 @@
       "OFFLINE": "Physical points",
       "EXPORT": "Export",
       "hint": "Physical points we check against your approved points; online and export stay your own statement."
+    },
+    "licenseHold": {
+      "text": "Your price is hidden: this passport has a restricted group, and your company has no published licence.",
+      "link": "Add a licence document"
     }
   },
   "warehouses": {

@@ -6,6 +6,7 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { editorCompany } from "@/lib/products/editor-company";
 import { logCompanyAction } from "@/lib/company-team/journal";
+import { applyCompanyLicenseHolds } from "@/lib/products/license-hold";
 import { isTaxRegime } from "@/lib/tax/vat";
 import {
   AD_DOCS_MAX,
@@ -115,6 +116,13 @@ export async function addCompanyDocument(
     action: "DOCUMENT_ADDED",
     subject,
   });
+  // Лицензия, загруженная и сразу опубликованная, возвращает торговлю ограниченной
+  // группой тем же нажатием (слайс EH).
+  if (rubric.kind === "license" && adId === null && doc !== null) {
+    await applyCompanyLicenseHolds(companyId).catch((err: unknown) =>
+      console.error("[restrictions] company license holds failed:", err),
+    );
+  }
   revalidatePath("/", "layout");
   return { ok: true as const, id: doc.id };
 }
@@ -155,6 +163,11 @@ export async function updateCompanyDocument(
     action: "DOCUMENT_UPDATED",
     subject,
   });
+  // Правка умеет сменить рубрику: бумага перестала быть лицензией — торговля
+  // ограниченной группой останавливается, стала ею — возвращается (слайс EH).
+  await applyCompanyLicenseHolds(doc.companyId).catch((err: unknown) =>
+    console.error("[restrictions] company license holds failed:", err),
+  );
   revalidatePath("/", "layout");
   return { ok: true as const };
 }
@@ -217,6 +230,14 @@ export async function setCompanyDocumentPublished(documentId: string, published:
     action: published ? "DOCUMENT_PUBLISHED" : "DOCUMENT_UNPUBLISHED",
     subject,
   });
+  // Лицензия — калитка торговли ограниченной группой (слайс EH, ТЗ WPP 12.4): её
+  // публикация должна возвращать предложения тем же нажатием, а снятие — останавливать,
+  // не дожидаясь ночного прогона.
+  if (doc.kind === "license" && doc.adId === null) {
+    await applyCompanyLicenseHolds(doc.companyId).catch((err: unknown) =>
+      console.error("[restrictions] company license holds failed:", err),
+    );
+  }
   revalidatePath("/", "layout");
   return { ok: true as const };
 }
@@ -250,6 +271,11 @@ export async function deleteCompanyDocument(documentId: string) {
     action: "DOCUMENT_DELETED",
     subject,
   });
+  if (doc.kind === "license" && doc.adId === null) {
+    await applyCompanyLicenseHolds(doc.companyId).catch((err: unknown) =>
+      console.error("[restrictions] company license holds failed:", err),
+    );
+  }
   revalidatePath("/", "layout");
   return { ok: true as const };
 }

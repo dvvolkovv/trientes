@@ -14,6 +14,8 @@ import { MemberSelfBlock } from "@/components/product/member-self";
 import { AccessManager } from "@/components/product/access-manager";
 import { ExportControlForm } from "@/components/product/export-control-form";
 import { readExportBlock, readOfferScope } from "@/lib/export-control/read";
+import { needsSellerLicense } from "@/lib/products/restrictions";
+import { hasLicenseDoc } from "@/lib/products/license-hold";
 import { AccessSelfBlock } from "@/components/product/access-self";
 import { sellerAccessActor } from "@/lib/products/seller-access";
 import { readAccessQueue, readDealers, readSellerAccess } from "@/lib/products/seller-access-read";
@@ -154,6 +156,7 @@ export default async function CompanyProductEditor({
         documents: Array.isArray(product.documents) ? (product.documents as ProductFormValues["documents"]) : [],
         rubricId: product.rubricId,
         rubricStyleIds: product.rubricStyleIds,
+        restrictions: product.restrictions,
       }
     : emptyProduct(locale);
 
@@ -228,6 +231,15 @@ export default async function CompanyProductEditor({
   // Страны и состояние жёсткого фильтра у **своего** предложения: погасшее предложение
   // обязано объяснять себя словами (правило BG).
   const offerScope = product && offer ? await readOfferScope(product.id, company.id) : null;
+  // Лицензия на ограниченную группу (слайс EH): погасшее предложение обязано объяснять
+  // себя словами и вести туда, где бумагу загружают (правило BG).
+  const licenseHold =
+    product && offer && needsSellerLicense(product.restrictions)
+      ? {
+          hold: !(await hasLicenseDoc(company.id)),
+          docsHref: `/${locale}/cabinet/companies/${company.id}`,
+        }
+      : null;
   // Продавцу (не стюарду) запреты производителя тоже видны: просить разрешение там, где
   // его не дадут по построению, значило бы поставить обманку (правило BI).
   const publicExport = product && !accessActor ? await readExportBlock(product.id) : exportBlock;
@@ -557,6 +569,7 @@ export default async function CompanyProductEditor({
               sellChannels: offerScope?.channels ?? [],
             }}
             scope={offerScope}
+            licenseHold={licenseHold}
           />
 
           {effective && effective.source !== "offer" ? (
@@ -964,6 +977,7 @@ async function ProductWizardScreen({
                     documents: Array.isArray(draft.documents) ? (draft.documents as ProductFormValues["documents"]) : [],
                     rubricId: draft.rubricId,
                     rubricStyleIds: draft.rubricStyleIds,
+                    restrictions: draft.restrictions,
                   },
                 }
               : null

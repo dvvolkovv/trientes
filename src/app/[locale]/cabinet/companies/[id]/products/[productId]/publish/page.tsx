@@ -11,6 +11,7 @@ import { stewardCompanyId } from "@/lib/products/notify";
 import { ADMIN_COLUMN } from "@/lib/admin-ui";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { PublishPanel } from "@/components/product/publish-panel";
+import { hasBanned } from "@/lib/products/restrictions";
 import { readStoredCheck } from "@/lib/products/ai-check-run";
 
 export const dynamic = "force-dynamic";
@@ -89,6 +90,7 @@ export default async function PublishPassportPage({
         similar={similar.map((r) => ({ id: r.id, slug: r.slug, name: r.name, brand: r.brand }))}
         canSign={canSign}
         fillHref={base}
+        bannedGroup={hasBanned(product.restrictions)}
         draftVariants={draftVariants}
         // Согласие, подписанное пакетом загрузки (слайс DU): второй раз то же согласие
         // не спрашиваем, но на экране говорим, что оно есть.

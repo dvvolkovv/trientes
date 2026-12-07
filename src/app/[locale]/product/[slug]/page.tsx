@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import Link from "next/link";
 import { notFound, permanentRedirect, redirect } from "next/navigation";
 import type { Metadata } from "next";
@@ -55,6 +56,13 @@ import { primaryAction } from "@/lib/products/buy-box";
 import { nearbyPlaces } from "@/lib/products/nearby";
 import { readOfferCoins } from "@/lib/products/offer-coins";
 import { CARD_ACTION } from "@/lib/company-card-ui";
+import { AgeGate } from "@/components/product/age-gate";
+import {
+  AGE_COOKIE,
+  ageConfirmed,
+  ageThreshold,
+  parseConfirmedAge,
+} from "@/lib/products/restrictions";
 
 export const dynamic = "force-dynamic";
 
@@ -187,6 +195,27 @@ export default async function ProductPage({
   // она подпишет согласие на публикацию (слайс DH).
   const draft = product.publishedAt === null;
   if (draft && !(await canSeeDraft(product))) notFound();
+
+  // Возрастная заслонка (ТЗ WPP 12.4, слайс EH): порог — наибольший из порогов групп и
+  // заявления производителя (`exportMinAge`, EG). Читаем cookie на сервере — страница
+  // `force-dynamic`, поэтому до подтверждения содержимое не отдаётся вовсе. Это
+  // подтверждение, а не проверка документа, и так сказано на экране.
+  const ageLimit = ageThreshold(product.restrictions, product.exportMinAge);
+  if (ageLimit !== null) {
+    const jar = await cookies();
+    if (!ageConfirmed(ageLimit, parseConfirmedAge(jar.get(AGE_COOKIE)?.value))) {
+      return (
+        <AgeGate
+          threshold={ageLimit}
+          title={t("age.title", { age: ageLimit })}
+          text={t("age.text", { name: product.name })}
+          confirm={t("age.confirm", { age: ageLimit })}
+          leave={t("age.leave")}
+          notice={t("age.notice")}
+        />
+      );
+    }
+  }
 
   const query = await searchParams;
   // Виды занятия (слайс DY). Черновой вид в переключатель не идёт: снаружи его нет
@@ -608,6 +637,21 @@ export default async function ProductPage({
             {product.exportNote ? <li className="text-muted">{product.exportNote}</li> : null}
           </ul>
           <p className="text-[12px] text-muted mt-3">{t("export.note")}</p>
+        </section>
+      ) : null}
+
+      {/* Группы ограничений (ТЗ WPP 12.4, слайс EH). Покупателю это честная строка о
+          том, чем товар является, а не предупреждение о нашей проверке: лицензию
+          продавца и возраст заявляет он сам, а судит их модератор и жалоба. */}
+      {product.restrictions.length > 0 ? (
+        <section className="mt-10 rounded-lg border border-hairline p-4">
+          <h2 className="mb-3 text-xs uppercase tracking-[0.2em] text-muted">{t("restrictions.heading")}</h2>
+          <ul className="flex flex-col gap-2 text-[13px]">
+            {product.restrictions.map((key) => (
+              <li key={key}>{t(`restrictions.key.${key}`)}</li>
+            ))}
+          </ul>
+          <p className="mt-3 text-[12px] text-muted">{t("restrictions.note")}</p>
         </section>
       ) : null}
 

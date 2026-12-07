@@ -16,6 +16,12 @@ import { BarcodeScanButton } from "@/components/barcode/scan-button";
 import { FieldFindings } from "@/components/product/ai-check";
 import { ADMIN_TILE_CHOICE } from "@/lib/admin-ui";
 import type { ProductFormValues } from "@/lib/products/form-values";
+import {
+  RESTRICTION_KEYS,
+  hasBanned,
+  needsSellerLicense,
+  restrictionsOfLevel,
+} from "@/lib/products/restrictions";
 
 /**
  * Поля паспорта кусками (слайс DK). Их рисуют **две** двери — полная форма правки
@@ -382,6 +388,66 @@ export function DocsSection({ v, set, upload }: Base & Media) {
         />
       ) : null}
       <FieldFindings field="documents" />
+    </section>
+  );
+}
+
+/**
+ * Группы ограничений (ТЗ WPP 12.4, слайс EH). Плитками, как тип и категория: это решение
+ * о сути вещи, а не настройка. Запрещённые и ограниченные стоят **разными рядами** со
+ * своими словами: у них разные последствия, и один список читался бы как «это всё
+ * нельзя».
+ *
+ * Вопрос задаётся вслух, а не угадывается нами: своего распознавателя запрещённого по
+ * словам описания у нас нет, и ложный запрет хуже пропущенного паспорта (разбор DQ).
+ */
+export function RestrictionsSection({ v, set }: Base) {
+  const t = useTranslations("cabinetProducts");
+  const tp = useTranslations("products");
+  const picked = new Set(v.restrictions);
+
+  function toggle(key: string) {
+    const next = picked.has(key) ? v.restrictions.filter((k) => k !== key) : [...v.restrictions, key];
+    set("restrictions", RESTRICTION_KEYS.filter((k) => next.includes(k)));
+  }
+
+  const row = (level: "banned" | "restricted") => (
+    <div className="space-y-1.5">
+      <span className="block text-[11px] text-muted">{t(`restrictions.${level}Hint`)}</span>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+        {restrictionsOfLevel(level).map((spec) => (
+          <button
+            key={spec.key}
+            type="button"
+            onClick={() => toggle(spec.key)}
+            aria-pressed={picked.has(spec.key)}
+            className={`${ADMIN_TILE_CHOICE} ${picked.has(spec.key) ? "border-accent" : ""} text-left`}
+          >
+            <span className="min-w-0 break-words font-medium leading-snug">
+              {tp(`restrictions.key.${spec.key}`)}
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+
+  return (
+    <section className="space-y-3">
+      <span className={LABEL}>{t("restrictions.heading")}</span>
+      {row("restricted")}
+      {row("banned")}
+      {picked.size > 0 && hasBanned(v.restrictions) ? (
+        <p className="rounded-md border border-down/40 bg-down/10 p-2.5 text-[12px] leading-snug text-down">
+          {t("restrictions.bannedWarning")}
+        </p>
+      ) : null}
+      {needsSellerLicense(v.restrictions) ? (
+        <p className="rounded-md border border-hairline bg-card-alt p-2.5 text-[12px] leading-snug text-muted-strong">
+          {t("restrictions.licenseWarning")}
+        </p>
+      ) : null}
+      <FieldFindings field="restrictions" />
     </section>
   );
 }

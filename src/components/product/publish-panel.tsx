@@ -29,6 +29,7 @@ export function PublishPanel({
   aiCheck,
   draftVariants,
   signedInBatch,
+  bannedGroup,
 }: {
   companyId: string;
   productId: string;
@@ -49,6 +50,8 @@ export function PublishPanel({
   draftVariants?: number;
   /** Согласие подписано пакетом загрузки (слайс DU): второй подписи не просим. */
   signedInBatch?: boolean;
+  /** Отмечена запрещённая группа (слайс EH): публикации не будет, и это сказано словами. */
+  bannedGroup?: boolean;
 }) {
   const t = useTranslations("cabinetProducts");
   const tp = useTranslations("products");
@@ -146,6 +149,7 @@ export function PublishPanel({
           aiBlocked={ai.verdict === "BLOCK" && !ai.stale}
           onAiBlocked={ai.run}
           signedInBatch={signedInBatch}
+          bannedGroup={bannedGroup}
         />
       </div>
     </div>

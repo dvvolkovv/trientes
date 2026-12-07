@@ -1151,7 +1151,8 @@
       "numbers": {
         "points": "Orte auf der Karte",
         "reports": "Meldungen, 90 Tage",
-        "warnings": "Verwarnungen"
+        "warnings": "Verwarnungen",
+        "strikes": "Entfernt"
       },
       "supervision": {
         "title": "Überwachung",
@@ -1196,6 +1197,9 @@
         "reason_too_short": "Bitte schreiben Sie mindestens ein paar Wörter.",
         "not_found": "Dieses Unternehmen existiert nicht mehr.",
         "failed": "Das konnte nicht ausgeführt werden. Bitte versuchen Sie es erneut."
+      },
+      "strikes": {
+        "over": "Jetzt unter Aufsicht — Objekte: {count} (Pässe: {products}, Punkte: {points}). Zeitraum: {days} Tage. Das Aussetzen des Unternehmens ist eine menschliche Entscheidung; die Plattform macht das niemals per Timer."
       }
     },
     "points": {
@@ -4045,6 +4049,18 @@
       "export_hold_lifted": {
         "subject": "{name} ist wieder im Verkauf",
         "body": "Dein Angebot für {name} ({number}) steht wieder im Regal: Mindestens eines deiner Länder ist jetzt zulässig."
+      },
+      "license_hold": {
+        "subject": "Ihr Angebot ist verborgen: Eine Lizenz ist erforderlich",
+        "body": "„{name}“ ({number}) gehört zu einer eingeschränkten Gruppe. Veröffentlichen Sie ein Lizenzdokument auf Ihrer Unternehmensseite, dann erscheint das Angebot wieder."
+      },
+      "license_hold_lifted": {
+        "subject": "Ihr Angebot ist wieder im Verkauf",
+        "body": "Die Lizenz wurde akzeptiert, und Ihr Angebot für „{name}“ ({number}) ist wieder für Käufer sichtbar."
+      },
+      "reported": {
+        "subject": "Ein Käufer hat Ihren Pass gemeldet",
+        "body": "Jemand hat „{name}“ ({number}) gemeldet. Öffnen Sie den Fall, um den Bericht zu lesen und zu antworten — Ihre Antwort geht an den Moderator."
       }
     },
     "classes": {
@@ -4058,7 +4074,7 @@
       },
       "reminder": {
         "subject": "Erinnerung: {name} um {when}",
-        "body": "{company} · “{name}”\n{when}\n{place}",
+        "body": "{company} · „{name}“\n{when}\n{place}",
         "link": "Stream-Link: {url}",
         "linkSoon": "Der Stream-Link erscheint in deinem Bereich {min} Min vor dem Start."
       },
@@ -4689,7 +4705,8 @@
       "attributes": "Attribute",
       "photos": "Fotos",
       "documents": "Dokumente",
-      "general": "Der Pass als Ganzes"
+      "general": "Der Pass als Ganzes",
+      "restrictions": "Eingeschränkte Gruppen"
     },
     "aiModerator": {
       "title": "KI-Prüfung — für Moderatoren",
@@ -4809,6 +4826,26 @@
       "kyc": "Der Käufer muss eine Identitätsprüfung bestehen.",
       "endUse": "Der Verkäufer muss eine Endverbleibserklärung vorlegen.",
       "note": "Dies sind die Angaben des Herstellers. Verkäufe in Länder mit umfassendem Embargo werden von der Plattform unabhängig davon blockiert."
+    },
+    "restrictions": {
+      "heading": "Eingeschränkte Gruppen",
+      "note": "Der Verkäufer deklariert diese Gruppen. Wir prüfen keine Lizenzen oder Dokumente — ein Moderator und Meldungen von Käufern tun das.",
+      "key": {
+        "weapons": "Waffen und Munition — auf Trientes verboten",
+        "drugs": "Betäubungsmittel — auf Trientes verboten",
+        "counterfeit": "Gefälschte Waren — auf Trientes verboten",
+        "hazardous": "Gefährliche Stoffe — auf Trientes verboten",
+        "alcohol": "Alkohol — Verkauf nur durch einen Verkäufer mit Lizenz, ab 18",
+        "tobacco": "Tabak — wird nur von einem Verkäufer mit Lizenz verkauft, 18+",
+        "medicine": "Arzneimittel — werden nur von einem Verkäufer mit Lizenz verkauft"
+      }
+    },
+    "age": {
+      "title": "Diese Seite ist nur für {age}+",
+      "text": "„{name}“ gehört zu einer altersbeschränkten Gruppe. Bestätigen Sie Ihr Alter, um die Seite zu öffnen.",
+      "confirm": "Ich bin {age} oder älter",
+      "leave": "Zurück",
+      "notice": "Das ist Ihre eigene Bestätigung, keine Dokumentenprüfung: Trientes speichert Ihr Geburtsdatum nicht."
     }
   },
   "cabinetProducts": {
@@ -4850,7 +4887,8 @@
       "format": "Format",
       "member_added": "Teilnehmer hinzugefügt",
       "member_blocks": "Blöcke des Teilnehmers geändert",
-      "member_removed": "Teilnehmer entfernt"
+      "member_removed": "Teilnehmer entfernt",
+      "restrictions": "Eingeschränkte Gruppen"
     },
     "category": {
       "food": "Lebensmittel",
@@ -4932,7 +4970,8 @@
       "ai_blocked": "Die KI-Prüfung sagt, dass dies nicht veröffentlicht werden kann — siehe die Anmerkungen oben.",
       "variant_follows_parent": "Eine Variante wird zusammen mit ihrem Modell veröffentlicht.",
       "blocks_forbidden": "Sie sind hier ein Pass-Teilnehmer, und diese Blöcke sind für Sie nicht freigegeben: {blocks}.",
-      "not_steward": "Nur der Eigentümer des Passes lädt Teilnehmer ein."
+      "not_steward": "Nur der Eigentümer des Passes lädt Teilnehmer ein.",
+      "restricted_banned": "Eine verbotene Gruppe ist markiert: Dieser Pass kann nicht veröffentlicht werden."
     },
     "info": {
       "gtin_free": "Noch kein Pass mit diesem Barcode — Sie sind die/der Erste.",
@@ -5030,7 +5069,8 @@
         "noRight": "Sie benötigen die Produktberechtigung in diesem Unternehmen, um zu veröffentlichen.",
         "incomplete": "Füllen Sie zuerst aus, was oben aufgelistet ist.",
         "consent": "Setzen Sie oben das Häkchen für die Einwilligung.",
-        "ai": "Die KI-Prüfung sagt, dass dies nicht veröffentlicht werden kann — beheben Sie die Anmerkungen oben und prüfen Sie erneut."
+        "ai": "Die KI-Prüfung sagt, dass dies nicht veröffentlicht werden kann — beheben Sie die Anmerkungen oben und prüfen Sie erneut.",
+        "banned": "Eine verbotene Gruppe ist markiert — Veröffentlichung ist nicht möglich."
       },
       "withVariants": "Varianten dieses Modells gehen mit derselben Signatur in die Cloud: {count}.",
       "signedInBatch": "Die Einwilligung für diesen Pass wurde bereits mit dem Upload-Batch unterzeichnet — eine Unterschrift deckt die gesamte Datei ab."
@@ -5686,6 +5726,13 @@
         "age_invalid": "Mindestalter: eine ganze Zahl von 1 bis 120.",
         "country_overlap": "Ein Land kann nicht zugleich gesperrt und fallweise geprüft sein — wählen Sie eine der beiden Optionen."
       }
+    },
+    "restrictions": {
+      "heading": "Eingeschränkte Gruppen",
+      "restrictedHint": "Markieren Sie dies, wenn Ihr Artikel hierher gehört: Diese Gruppen werden nur mit Verkäuferlizenz verkauft, einige davon nur an Erwachsene.",
+      "bannedHint": "Diese Gruppen können auf Trientes überhaupt nicht veröffentlicht werden. Markieren Sie eine, und der Pass wird aus dem Katalog entfernt.",
+      "bannedWarning": "Eine verbotene Gruppe kann nicht veröffentlicht werden: Der Pass bleibt ein Entwurf, und ein bereits veröffentlichter wird sofort aus dem Katalog entfernt.",
+      "licenseWarning": "Zum Verkauf benötigen Sie ein veröffentlichtes Lizenzdokument auf Ihrer Unternehmensseite — andernfalls bleibt Ihr Preis verborgen."
     }
   },
   "scanner": {
@@ -5835,6 +5882,10 @@
       "OFFLINE": "Physische Standorte",
       "EXPORT": "Export",
       "hint": "Physische Standorte gleichen wir mit Ihren freigegebenen Standorten ab; Online und Export bleiben Ihre eigene Angabe"
+    },
+    "licenseHold": {
+      "text": "Ihr Preis ist verborgen: Dieser Pass hat eine eingeschränkte Gruppe, und Ihr Unternehmen hat keine veröffentlichte Lizenz.",
+      "link": "Lizenzdokument hinzufügen"
     }
   },
   "warehouses": {

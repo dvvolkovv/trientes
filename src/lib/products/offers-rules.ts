@@ -256,7 +256,13 @@ export function validateOffer(input: OfferInput): { ok: true; value: OfferValue 
  * добавлен в слайсе DV: живой отзыв партии держит предложение, и это единственное
  * состояние паспорта, которое гасит торговлю.
  */
-export const SELLABLE_OFFER = { status: "ACTIVE", recallHoldAt: null, accessRevokedAt: null, exportHoldAt: null } as const;
+export const SELLABLE_OFFER = {
+  status: "ACTIVE",
+  recallHoldAt: null,
+  accessRevokedAt: null,
+  exportHoldAt: null,
+  licenseHoldAt: null,
+} as const;
 
 /**
  * Предложение видно снаружи, когда живы все три: само предложение, предприятие и
@@ -286,6 +292,12 @@ export function offerVisible(
      * пропускал бы запрещённую продажу на витрину.
      */
     exportHoldAt: Date | null;
+    /**
+     * Ограниченная группа у паспорта и ни одной опубликованной лицензии у продавца
+     * (слайс EH, ТЗ WPP 12.4). Четвёртое состояние, гасящее торговлю, и тоже обязательное
+     * поле: забытый `select` тихо пропускал бы продажу алкоголя без лицензии на витрину.
+     */
+    licenseHoldAt: Date | null;
   },
   company: { status: "PENDING" | "APPROVED" | "REJECTED"; suspendedAt: Date | null; deletedAt: Date | null },
   product: {
@@ -300,6 +312,7 @@ export function offerVisible(
   if (offer.recallHoldAt) return false;
   if (offer.accessRevokedAt) return false;
   if (offer.exportHoldAt) return false;
+  if (offer.licenseHoldAt) return false;
   if (company.status !== "APPROVED" || company.suspendedAt || company.deletedAt) return false;
   if (!product.publishedAt) return false;
   if (product.suspendedAt || product.deletedAt || product.mergedIntoId) return false;

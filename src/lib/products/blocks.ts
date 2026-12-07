@@ -15,7 +15,19 @@ export type ProductBlock = (typeof PRODUCT_BLOCKS)[number];
 
 /** Поля паспорта по блокам. Разбивка не по форме экрана, а по тому, кому что доверяют. */
 export const BLOCK_FIELDS: Record<ProductBlock, readonly TrackedField[]> = {
-  general: ["name", "kind", "brand", "manufacturerName", "category", "language", "gtin", "rubricId", "rubricStyleIds"],
+  general: [
+    "name",
+    "kind",
+    "brand",
+    "manufacturerName",
+    "category",
+    "language",
+    "gtin",
+    "rubricId",
+    "rubricStyleIds",
+    // Группа ограничений (EH) — утверждение о сути вещи, а не о её описании или кадрах.
+    "restrictions",
+  ],
   description: ["description", "usage", "ingredients"],
   attributes: ["attributes"],
   media: ["photos", "videoUrl"],

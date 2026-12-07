@@ -5,6 +5,7 @@ import { appendCaseEvent } from "@/lib/cases/journal";
 import { raiseAndNotify } from "@/lib/cases/admin-notify";
 import { PER_IP_COOLDOWN_SECONDS, reporterIpHash, tooSoon } from "@/lib/points/report-rules";
 import { VISIBLE_PRODUCT } from "@/lib/products/read";
+import { notifyPassportEvent, stewardCompanyId } from "@/lib/products/notify";
 
 export const COMMENT_MAX = 1000;
 
@@ -58,7 +59,14 @@ export async function submitProductReport(input: {
 
   const product = await prisma.product.findFirst({
     where: { id: parsed.productId, ...VISIBLE_PRODUCT },
-    select: { id: true, name: true, ownerCompany: { select: { ownerUserId: true } } },
+    select: {
+      id: true,
+      name: true,
+      slug: true,
+      ownerCompanyId: true,
+      createdByCompanyId: true,
+      ownerCompany: { select: { ownerUserId: true } },
+    },
   });
   if (!product) return { ok: false, reason: "not_found" };
 
@@ -125,6 +133,20 @@ export async function submitProductReport(input: {
         title: `A product passport was reported: ${product.name}`,
       });
     }
+
+    // И автору паспорта (ТЗ WPP 12.4: «автор получает уведомление и может ответить»),
+    // слайс EH. До него дело заводилось молча: владелец узнавал о жалобе, только открыв
+    // кабинет. Ведём **в нитку дела** — там ответ и построен (AO); один раз на дело, а не
+    // на каждую жалобу (правила BG и BP). У бесхозного паспорта адресата нет, и это
+    // честно: дело ведёт сотрудник сам.
+    await notifyPassportEvent({
+      kind: "reported",
+      companyId: stewardCompanyId(product),
+      productId: product.id,
+      productName: product.name,
+      number: product.slug,
+      urlPath: `/cabinet/cases/${caseId}`,
+    });
   }
 
   return { ok: true };

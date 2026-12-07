@@ -36,7 +36,7 @@ const MAX_MESSAGE = 240;
  * отвечает на другой вопрос, и кэш его держать не должен (поймано живым прогоном DQ:
  * после правки промпта карточка осталась с прежним «нельзя публиковать»).
  */
-const PROMPT_VERSION = "dq-2";
+const PROMPT_VERSION = "eh-1";
 /** Суточный предел на предприятие: счёт по журналу (`PRODUCT_AI_CHECKED`), приём BZ/DL. */
 export const DAILY_AI_CHECKS = 30;
 
@@ -53,6 +53,10 @@ export const FINDING_FIELDS = [
   "attributes",
   "photos",
   "documents",
+  // Группы ограничений (слайс EH): ровно пример ТЗ 13.1 — «похоже на товар с возрастным
+  // ограничением, нужна лицензия продавца». Замечание должно встать под тем полем, где
+  // его чинят, а не в общем списке.
+  "restrictions",
   "general",
 ] as const;
 export type FindingField = (typeof FINDING_FIELDS)[number];
@@ -85,6 +89,8 @@ export type AiCheckSubject = {
   attributes?: { key: string; value: string; unit?: string | null }[];
   photoUrls?: string[];
   language?: string | null;
+  /** Группы, которые продавец отметил сам (слайс EH): ИИ видит их и не советует дважды. */
+  restrictions?: string[];
 };
 
 function fieldOf(raw: unknown): FindingField {
@@ -127,6 +133,7 @@ export function aiCheckHash(subject: AiCheckSubject, locale: string): string {
     subject.ingredients ?? "",
     (subject.attributes ?? []).map((a) => `${a.key}=${a.value}${a.unit ? ` ${a.unit}` : ""}`).join("|"),
     (subject.photoUrls ?? []).join("|"),
+    (subject.restrictions ?? []).join("|"),
     subject.language ?? "",
     locale,
     MODEL,
@@ -191,6 +198,7 @@ function systemPrompt(locale: string): string {
     "3) недоказанные обещания — лечение, гарантированный результат, «самый лучший»;",
     "4) отсутствие нужного предупреждения там, где оно очевидно требуется;",
     "5) признаки запрещённого или ограниченного товара (возраст, лицензия, оружие, лекарства);",
+    "   если продавец такую группу не отметил — ставь замечание полю restrictions;",
     "6) возможный товар двойного назначения — как подсказку проверить класс экспортного контроля;",
     "7) на фотографиях: чужие водяные знаки, скриншоты чужих магазинов, посторонний товар.",
     "Верни строго JSON без пояснений и без markdown:",
@@ -223,6 +231,9 @@ export function subjectAsText(subject: AiCheckSubject): string {
   if (subject.ingredients) lines.push(`Состав: ${subject.ingredients}`);
   for (const a of subject.attributes ?? []) {
     lines.push(`Характеристика: ${a.key} = ${a.value}${a.unit ? ` ${a.unit}` : ""}`);
+  }
+  if ((subject.restrictions ?? []).length > 0) {
+    lines.push(`Продавец отметил группы ограничений: ${(subject.restrictions ?? []).join(", ")}`);
   }
   return lines.join("\n");
 }

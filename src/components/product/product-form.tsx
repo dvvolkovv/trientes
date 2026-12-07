@@ -13,6 +13,7 @@ import {
   KindSection,
   NameSection,
   OriginSection,
+  RestrictionsSection,
   RubricSection,
   PhotosSection,
   TextSection,
@@ -213,6 +214,9 @@ export function ProductForm({
         {/* Категория спрашивается, только когда рубрика не выбрана: у направления она своя
             и подставляется сервером — ось каталога не раздваивается (слайс DX). */}
         <OriginSection v={v} set={set} withCategory={!v.rubricId} />
+        {/* Группы ограничений (слайс EH) — в блоке «Основное»: это утверждение о сути
+            вещи, а не о её описании или кадрах. */}
+        <RestrictionsSection v={v} set={set} />
       </Block>
       <Block open={opened("description")}>
         <TextSection v={v} set={set} field="description" rows={5} />

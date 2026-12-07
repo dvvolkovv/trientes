@@ -7,6 +7,9 @@ import { ensureCase } from "@/lib/cases/ensure";
 import { slugCandidates, slugify } from "@/lib/slugify";
 import { parseGtin } from "@/lib/products/gtin";
 import { editorCompany, passportMembership } from "@/lib/products/editor-company";
+import { hasBanned } from "@/lib/products/restrictions";
+import { enforceBannedRestriction } from "@/lib/products/restriction-enforce";
+import { applyProductLicenseHolds } from "@/lib/products/license-hold";
 import { logCompanyAction } from "@/lib/company-team/journal";
 import { can } from "@/lib/company-team/permissions";
 import {
@@ -400,7 +403,11 @@ export async function updateProduct(companyId: string, productId: string, input:
   // чтением, потому что по этим колонкам идут отборы каталога.
   if (
     !product.parentId &&
-    applied.some((c) => ["name", "kind", "category", "language", "rubricId", "rubricStyleIds"].includes(String(c.field)))
+    applied.some((c) =>
+      ["name", "kind", "category", "language", "rubricId", "rubricStyleIds", "restrictions"].includes(
+        String(c.field),
+      ),
+    )
   ) {
     const after = new Map(applied.map((c) => [String(c.field), c.after]));
     await syncVariantsToParent({
@@ -411,12 +418,43 @@ export async function updateProduct(companyId: string, productId: string, input:
       language: String(after.get("language") ?? product.language),
       rubricId: (after.get("rubricId") as string | null | undefined) ?? product.rubricId,
       rubricStyleIds: (after.get("rubricStyleIds") as string[] | undefined) ?? product.rubricStyleIds,
+      restrictions: (after.get("restrictions") as string[] | undefined) ?? product.restrictions,
     }).catch((err) => {
       // Сбой согласования правку модели не роняет: имя варианта поправит следующая
       // правка, а отказ оставил бы продавца без сохранения (прецедент AN).
       console.error("[product-variants] sync failed:", err);
       return 0;
     });
+  }
+  // Группы ограничений (ТЗ WPP 12.4, слайс EH). Признак — свойство вещи, поэтому
+  // наследуется вариантом записью; запрещённая группа у опубликованного паспорта снимает
+  // его с витрины, а ограниченная меняет доступность предложений всех продавцов разом,
+  // и оставить расчёт до ночи значило бы продавать без лицензии там, где её потребовали.
+  if (applied.some((c) => String(c.field) === "restrictions")) {
+    const after = applied.find((c) => String(c.field) === "restrictions");
+    const keys = Array.isArray(after?.after) ? (after?.after as string[]) : [];
+    const enforced = await enforceBannedRestriction({
+      product: {
+        id: product.id,
+        name: product.name,
+        slug: product.slug,
+        parentId: product.parentId,
+        publishedAt: product.publishedAt,
+        suspendedAt: product.suspendedAt,
+      },
+      restrictions: keys,
+      actorUserId: userId,
+    }).catch((err) => {
+      console.error("[restrictions] enforce failed:", err);
+      return { suspended: false, keys: [] as string[] };
+    });
+    await applyProductLicenseHolds(productId).catch((err: unknown) =>
+      console.error("[restrictions] license holds failed:", err),
+    );
+    if (enforced.suspended) {
+      revalidatePath("/", "layout");
+      return { ok: true as const, changed: applied.length, kind, queued, suspended: enforced.keys };
+    }
   }
   revalidatePath(`/[locale]/product/${product.slug}`, "page");
   return { ok: true as const, changed: applied.length, kind, queued };
@@ -643,6 +681,11 @@ export async function publishProduct(
 
   const readiness = publishReadiness(levelInputOf(product));
   if (!readiness.ready) return { ok: false as const, reason: "incomplete" as const, missing: readiness.missing };
+
+  // Запрещённая группа держит публикацию (ТЗ WPP 12.4, слайс EH). Черновик при этом
+  // остаётся: данные его, пусть лежат — снаружи их всё равно нет.
+  const banned = hasBanned(product.restrictions);
+  if (banned) return { ok: false as const, reason: "restricted_banned" as const };
 
   // ИИ-проверка на публикации обязательна (ТЗ WPP 13.1). Платим только за изменившийся
   // вход: проверил кнопкой и опубликовал — это один вызов, а не два (кэш по отпечатку).

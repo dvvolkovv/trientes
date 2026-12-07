@@ -122,17 +122,17 @@ const liveProduct = { publishedAt: new Date("2026-12-01"), suspendedAt: null, de
 
 describe("offerVisible", () => {
   it("shows an active offer of a listed company on a live passport", () => {
-    expect(offerVisible({ status: "ACTIVE", recallHoldAt: null, accessRevokedAt: null, exportHoldAt: null }, liveCompany, liveProduct)).toBe(true);
+    expect(offerVisible({ status: "ACTIVE", recallHoldAt: null, accessRevokedAt: null, exportHoldAt: null, licenseHoldAt: null }, liveCompany, liveProduct)).toBe(true);
   });
 
   it("hides a paused offer: out of stock is the seller's own word", () => {
-    expect(offerVisible({ status: "PAUSED", recallHoldAt: null, accessRevokedAt: null, exportHoldAt: null }, liveCompany, liveProduct)).toBe(false);
+    expect(offerVisible({ status: "PAUSED", recallHoldAt: null, accessRevokedAt: null, exportHoldAt: null, licenseHoldAt: null }, liveCompany, liveProduct)).toBe(false);
   });
 
   it("hides offers of a company under supervision or not yet listed", () => {
-    expect(offerVisible({ status: "ACTIVE", recallHoldAt: null, accessRevokedAt: null, exportHoldAt: null }, { ...liveCompany, suspendedAt: new Date() }, liveProduct)).toBe(false);
-    expect(offerVisible({ status: "ACTIVE", recallHoldAt: null, accessRevokedAt: null, exportHoldAt: null }, { ...liveCompany, status: "PENDING" }, liveProduct)).toBe(false);
-    expect(offerVisible({ status: "ACTIVE", recallHoldAt: null, accessRevokedAt: null, exportHoldAt: null }, { ...liveCompany, deletedAt: new Date() }, liveProduct)).toBe(false);
+    expect(offerVisible({ status: "ACTIVE", recallHoldAt: null, accessRevokedAt: null, exportHoldAt: null, licenseHoldAt: null }, { ...liveCompany, suspendedAt: new Date() }, liveProduct)).toBe(false);
+    expect(offerVisible({ status: "ACTIVE", recallHoldAt: null, accessRevokedAt: null, exportHoldAt: null, licenseHoldAt: null }, { ...liveCompany, status: "PENDING" }, liveProduct)).toBe(false);
+    expect(offerVisible({ status: "ACTIVE", recallHoldAt: null, accessRevokedAt: null, exportHoldAt: null, licenseHoldAt: null }, { ...liveCompany, deletedAt: new Date() }, liveProduct)).toBe(false);
   });
 
   it("скрывает предложение под жёстким фильтром стран (слайс EG)", () => {
@@ -140,7 +140,7 @@ describe("offerVisible", () => {
     // страна продавца под эмбарго. Решение производителя её не отменяет.
     expect(
       offerVisible(
-        { status: "ACTIVE", recallHoldAt: null, accessRevokedAt: null, exportHoldAt: new Date() },
+        { status: "ACTIVE", recallHoldAt: null, accessRevokedAt: null, exportHoldAt: new Date(), licenseHoldAt: null },
         liveCompany,
         liveProduct,
       ),
@@ -148,8 +148,8 @@ describe("offerVisible", () => {
   });
 
   it("hides offers on a suspended or merged passport", () => {
-    expect(offerVisible({ status: "ACTIVE", recallHoldAt: null, accessRevokedAt: null, exportHoldAt: null }, liveCompany, { ...liveProduct, suspendedAt: new Date() })).toBe(false);
-    expect(offerVisible({ status: "ACTIVE", recallHoldAt: null, accessRevokedAt: null, exportHoldAt: null }, liveCompany, { ...liveProduct, mergedIntoId: "x" })).toBe(false);
+    expect(offerVisible({ status: "ACTIVE", recallHoldAt: null, accessRevokedAt: null, exportHoldAt: null, licenseHoldAt: null }, liveCompany, { ...liveProduct, suspendedAt: new Date() })).toBe(false);
+    expect(offerVisible({ status: "ACTIVE", recallHoldAt: null, accessRevokedAt: null, exportHoldAt: null, licenseHoldAt: null }, liveCompany, { ...liveProduct, mergedIntoId: "x" })).toBe(false);
   });
 });
 

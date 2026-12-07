@@ -1151,7 +1151,8 @@
       "numbers": {
         "points": "Haritadaki noktalar",
         "reports": "Raporlar, 90 gün",
-        "warnings": "Uyarılar"
+        "warnings": "Uyarılar",
+        "strikes": "Kaldırıldı"
       },
       "supervision": {
         "title": "Denetim",
@@ -1196,6 +1197,9 @@
         "reason_too_short": "Lütfen en az birkaç kelime yazın.",
         "not_found": "Bu işletme artık yok.",
         "failed": "Bu yapılamadı. Lütfen tekrar deneyin."
+      },
+      "strikes": {
+        "over": "Bu şirkete ait {count} nesne şu anda denetim altında ({products} pasaport, {points} puan, son {days} gün içinde kaldırıldı). Şirketi askıya alma insan kararına bağlıdır — platform bunu zamanlayıcıyla yapmaz"
       }
     },
     "points": {
@@ -4045,6 +4049,18 @@
       "export_hold_lifted": {
         "subject": "{name} yeniden satışta",
         "body": "{name} ({number}) için teklifiniz tekrar satışta: ülkelerinizden en az biri artık uygun."
+      },
+      "license_hold": {
+        "subject": "Teklifiniz gizlendi: lisans gerekli",
+        "body": "“{name}” ({number}) kısıtlı bir gruba ait. Şirket sayfanızda bir lisans belgesi yayınlayın, teklif geri gelir."
+      },
+      "license_hold_lifted": {
+        "subject": "Teklifiniz yeniden satışta",
+        "body": "Lisans kabul edildi ve “{name}” ({number}) için teklifiniz alıcılara yeniden görünür."
+      },
+      "reported": {
+        "subject": "Bir alıcı pasaportunuzu bildirdi",
+        "body": "Birisi “{name}” ({number}) için bildirim yaptı. Raporu okumak ve yanıtlamak için dosyayı açın — yanıtınız moderatöre gider."
       }
     },
     "classes": {
@@ -4689,7 +4705,8 @@
       "attributes": "Özellikler",
       "photos": "Fotoğraflar",
       "documents": "Belgeler",
-      "general": "Pasaportun tamamı"
+      "general": "Pasaportun tamamı",
+      "restrictions": "Kısıtlı gruplar"
     },
     "aiModerator": {
       "title": "Yapay zeka kontrolü — moderatörler için",
@@ -4809,6 +4826,26 @@
       "kyc": "Alıcı kimlik kontrolünü geçmeli.",
       "endUse": "Satıcı bir nihai kullanım beyanı sağlamalı.",
       "note": "Bunlar üreticinin beyanlarıdır. Kapsamlı ambargo altındaki ülkelere satışlar, bunlardan bağımsız olarak platform tarafından engellenir."
+    },
+    "restrictions": {
+      "heading": "Kısıtlı gruplar",
+      "note": "Bu grupları satıcı beyan eder. Lisansları veya belgeleri doğrulamıyoruz — bunu bir moderatör ve alıcı raporları yapar.",
+      "key": {
+        "weapons": "Silahlar ve mühimmat — Trientes'te yasaktır",
+        "drugs": "Uyuşturucu maddeler — Trientes'te yasaktır",
+        "counterfeit": "Sahte ürünler — Trientes'te yasaktır",
+        "hazardous": "Tehlikeli maddeler — Trientes'te yasaktır",
+        "alcohol": "Alkol — yalnızca lisanslı satıcı tarafından satılır, 18+",
+        "tobacco": "Tütün — yalnızca lisanslı satıcı tarafından satılır, 18+",
+        "medicine": "İlaçlar — yalnızca lisanslı satıcı tarafından satılır"
+      }
+    },
+    "age": {
+      "title": "Bu sayfa yalnızca {age}+ içindir",
+      "text": "“{name}” yaş kısıtlamalı bir gruba aittir. Sayfayı açmak için yaşınızı doğrulayın.",
+      "confirm": "{age} veya daha büyüğüm",
+      "leave": "Beni geri götür",
+      "notice": "Bu, belge kontrolü değil, kendi beyanınızdır: Trientes doğum tarihinizi saklamaz."
     }
   },
   "cabinetProducts": {
@@ -4850,7 +4887,8 @@
       "format": "Biçim",
       "member_added": "katılımcı eklendi",
       "member_blocks": "katılımcı blokları değiştirildi",
-      "member_removed": "katılımcı kaldırıldı"
+      "member_removed": "katılımcı kaldırıldı",
+      "restrictions": "Kısıtlı gruplar"
     },
     "category": {
       "food": "Gıda",
@@ -4932,7 +4970,8 @@
       "ai_blocked": "Yapay zeka kontrolü bunun yayınlanamayacağını söylüyor — yukarıdaki notlara bakın.",
       "variant_follows_parent": "Bir varyant modeliyle birlikte yayımlanır.",
       "blocks_forbidden": "Burada bir pasaport katılımcısısınız ve bu bloklar size açık değil: {blocks}.",
-      "not_steward": "Yalnızca pasaportun sahibi katılımcıları davet eder."
+      "not_steward": "Yalnızca pasaportun sahibi katılımcıları davet eder.",
+      "restricted_banned": "Yasaklı bir grup işaretlenmiş: bu pasaport yayımlanamaz."
     },
     "info": {
       "gtin_free": "Bu barkodla henüz pasaport yok — ilk sizsiniz.",
@@ -5030,7 +5069,8 @@
         "noRight": "Yayımlamak için bu şirkette ürün yetkisine ihtiyacınız var.",
         "incomplete": "Önce yukarıda listelenenleri doldurun.",
         "consent": "Yukarıdaki onay kutusunu işaretleyin.",
-        "ai": "Yapay zeka kontrolü bunun yayınlanamayacağını söylüyor — yukarıdaki notları düzeltin ve yeniden kontrol edin."
+        "ai": "Yapay zeka kontrolü bunun yayınlanamayacağını söylüyor — yukarıdaki notları düzeltin ve yeniden kontrol edin.",
+        "banned": "Yasaklı bir grup işaretlenmiş — yayımlama mümkün değil."
       },
       "withVariants": "Bu modelin varyantları aynı imza ile buluta yüklenir: {count}.",
       "signedInBatch": "Bu pasaport için onay zaten yükleme partisiyle imzalandı — tek bir imza tüm dosyayı kapsar."
@@ -5686,6 +5726,13 @@
         "age_invalid": "Asgari yaş: 1 ile 120 arasında tam sayı.",
         "country_overlap": "Bir ülke hem yasaklı hem de vaka bazında incelenemez — onun için tek bir yanıt seçin."
       }
+    },
+    "restrictions": {
+      "heading": "Kısıtlı gruplar",
+      "restrictedHint": "Ürününüz buraya aitse işaretleyin: bu gruplar yalnızca satıcı lisansı ile satılır ve bazılarında yalnızca yetişkinlere satış yapılır.",
+      "bannedHint": "Bu gruplar Trientes'te hiçbir şekilde yayımlanamaz. Birini işaretlerseniz pasaport katalogdan kaldırılır.",
+      "bannedWarning": "Yasaklı bir grup yayımlanamaz: pasaport taslak olarak kalır ve yayımlanmışsa hemen katalogdan kaldırılır.",
+      "licenseWarning": "Bunu satmak için şirket sayfanızda yayımlanmış bir lisans belgesine ihtiyacınız var — aksi halde fiyatınız gizli kalır."
     }
   },
   "scanner": {
@@ -5835,6 +5882,10 @@
       "OFFLINE": "Fiziksel noktalar",
       "EXPORT": "İhracat",
       "hint": "Fiziksel noktaları onaylanmış noktalarınıza göre kontrol ederiz; online ve ihracat sizin beyanınızdır."
+    },
+    "licenseHold": {
+      "text": "Fiyatınız gizli: bu pasaport kısıtlı bir gruba ait ve şirketinizin yayımlanmış bir lisansı yok.",
+      "link": "Lisans belgesi ekle"
     }
   },
   "warehouses": {

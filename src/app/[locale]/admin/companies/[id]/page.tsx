@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { prisma } from "@/lib/prisma";
+import { STRIKE_WINDOW_DAYS, countCompanyStrikes } from "@/lib/compliance/strikes";
 import { AdminNav } from "@/components/admin/nav";
 import { CaseSection } from "@/components/admin/case-section";
 import { CompanySupervision, type SupervisionLabels } from "@/components/admin/company-supervision";
@@ -66,7 +67,7 @@ export default async function AdminCompanyPage({
 
   const now = new Date();
   const since = new Date(now.getTime() - REPORT_WINDOW_DAYS * 86_400_000);
-  const [reports, warnings] = await Promise.all([
+  const [reports, warnings, strikes] = await Promise.all([
     company.points.length
       ? prisma.pointReport.count({
           where: { pointId: { in: company.points.map((p) => p.id) }, createdAt: { gte: since } },
@@ -75,6 +76,9 @@ export default async function AdminCompanyPage({
     c
       ? prisma.caseEvent.count({ where: { caseId: c.id, kind: "COMPANY_WARNED" } })
       : Promise.resolve(0),
+    // Повторные нарушения (ТЗ WPP 12.4, слайс EH): снятые надзором паспорта и точки за
+    // полгода. Число, а не автоматика: предприятие снимает человек (правило AR).
+    countCompanyStrikes(company.id, now),
   ]);
 
   const onMap = company.points.filter(
@@ -110,6 +114,7 @@ export default async function AdminCompanyPage({
     { label: t("company.numbers.points"), value: String(onMap) },
     { label: t("company.numbers.reports"), value: String(reports) },
     { label: t("company.numbers.warnings"), value: String(warnings) },
+    { label: t("company.numbers.strikes"), value: String(strikes.total) },
   ];
 
   let sectionNo = 0;
@@ -143,7 +148,18 @@ export default async function AdminCompanyPage({
         </div>
       </header>
 
-      <div className="mb-4 grid grid-cols-3 gap-2.5">
+      {strikes.overThreshold ? (
+        <p className="mb-4 rounded-[14px] border border-down/40 bg-down/10 p-3 text-[12.5px] leading-snug text-down">
+          {t("company.strikes.over", {
+            count: strikes.total,
+            days: STRIKE_WINDOW_DAYS,
+            products: strikes.products,
+            points: strikes.points,
+          })}
+        </p>
+      ) : null}
+
+      <div className="mb-4 grid grid-cols-2 gap-2.5">
         {numbers.map((n) => (
           <div key={n.label} className="rounded-[14px] border border-hairline bg-card p-3">
             <div className="mb-1 text-[9.5px] uppercase leading-tight tracking-[0.18em] text-muted">

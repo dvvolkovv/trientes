@@ -10,6 +10,7 @@ import { badTemplateAttr } from "@/lib/products/templates";
 import type { AttrField } from "@/lib/products/attr-field";
 import { MAX_PRODUCT_STYLES } from "@/lib/rubrics/tree";
 import { parseGtin } from "@/lib/products/gtin";
+import { cleanRestrictions } from "@/lib/products/restrictions";
 import { MAX_DOCS, MAX_PHOTOS, cleanAttributes, type ProductAttribute } from "@/lib/products/rules";
 
 export const DOCUMENT_KINDS = ["certificate", "datasheet", "manual", "declaration", "other"] as const;
@@ -35,6 +36,7 @@ export type ProductInput = {
   documents?: unknown;
   rubricId?: unknown;
   rubricStyleIds?: unknown;
+  restrictions?: unknown;
 };
 
 export type ProductData = {
@@ -55,6 +57,12 @@ export type ProductData = {
   /** Направление справочника рубрик (слайс DX). Пусто — «не указано», а не «прочее». */
   rubricId: string | null;
   rubricStyleIds: string[];
+  /**
+   * Запрещённые и ограниченные группы (ТЗ WPP 12.4, слайс EH). Негодный ключ просто
+   * отбрасывается, а не отвергает сохранение: это набор галочек закрытого реестра, и
+   * выдуманное значение в нём означает устаревшую форму, а не ложь продавца.
+   */
+  restrictions: string[];
 };
 
 export type ValidationReason =
@@ -204,6 +212,7 @@ export function validateProductInput(
       documents,
       rubricId: rubricRaw || null,
       rubricStyleIds,
+      restrictions: cleanRestrictions(input.restrictions),
     },
   };
 }
@@ -226,6 +235,7 @@ export const TRACKED_FIELDS = [
   "documents",
   "rubricId",
   "rubricStyleIds",
+  "restrictions",
 ] as const;
 
 export type TrackedField = (typeof TRACKED_FIELDS)[number];

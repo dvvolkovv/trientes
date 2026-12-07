@@ -23,6 +23,8 @@ export type ProductFormValues = {
   /** Направление справочника рубрик (слайс DX) и отмеченные стили этого направления. */
   rubricId: string | null;
   rubricStyleIds: string[];
+  /** Запрещённые и ограниченные группы (ТЗ WPP 12.4, слайс EH). */
+  restrictions: string[];
 };
 
 export function emptyProduct(language: string): ProductFormValues {
@@ -43,5 +45,6 @@ export function emptyProduct(language: string): ProductFormValues {
     documents: [],
     rubricId: null,
     rubricStyleIds: [],
+    restrictions: [],
   };
 }

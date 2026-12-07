@@ -1151,7 +1151,8 @@
       "numbers": {
         "points": "Miesta na mape",
         "reports": "Nahlásenia, 90 dní",
-        "warnings": "Upozornenia"
+        "warnings": "Upozornenia",
+        "strikes": "Odstránené"
       },
       "supervision": {
         "title": "Dohľad",
@@ -1196,6 +1197,9 @@
         "reason_too_short": "Napíšte aspoň pár slov.",
         "not_found": "Táto firma už neexistuje.",
         "failed": "Túto akciu sa nepodarilo vykonať. Skúste to znova."
+      },
+      "strikes": {
+        "over": "Aktuálne pod dohľadom — objekty: {count} (pasporty: {products}, miesta: {points}). Obdobie: {days} dní. Pozastavenie spoločnosti je ľudské rozhodnutie; platforma to nikdy nerobí na základe časovača."
       }
     },
     "points": {
@@ -4045,6 +4049,18 @@
       "export_hold_lifted": {
         "subject": "{name} je opäť v predaji",
         "body": "Vaša ponuka pre {name} ({number}) je späť v predaji: aspoň jedna z vašich krajín je teraz povolená."
+      },
+      "license_hold": {
+        "subject": "Vaša ponuka je skrytá: vyžaduje sa licencia",
+        "body": "„{name}“ ({number}) patrí do obmedzenej skupiny. Zverejnite licenčný dokument na stránke vašej spoločnosti a ponuka sa znovu zobrazí."
+      },
+      "license_hold_lifted": {
+        "subject": "Vaša ponuka je opäť v predaji",
+        "body": "Licencia bola akceptovaná a vaša ponuka pre „{name}“ ({number}) je opäť viditeľná pre kupujúcich."
+      },
+      "reported": {
+        "subject": "Kupujúci nahlásil váš pas",
+        "body": "Niekto nahlásil „{name}“ ({number}). Otvorte prípad, prečítajte si hlásenie a odpovedzte — vaša odpoveď pôjde moderátorovi."
       }
     },
     "classes": {
@@ -4058,7 +4074,7 @@
       },
       "reminder": {
         "subject": "Pripomienka: {name} o {when}",
-        "body": "{company} · “{name}”\n{when}\n{place}",
+        "body": "{company} · „{name}”\n{when}\n{place}",
         "link": "Odkaz na stream: {url}",
         "linkSoon": "Odkaz na stream sa zobrazí vo vašom profile {min} min pred začiatkom."
       },
@@ -4689,7 +4705,8 @@
       "attributes": "Atribúty",
       "photos": "Fotky",
       "documents": "Dokumenty",
-      "general": "Pas ako celok"
+      "general": "Pas ako celok",
+      "restrictions": "Obmedzené skupiny"
     },
     "aiModerator": {
       "title": "Kontrola AI — pre moderátorov",
@@ -4809,6 +4826,26 @@
       "kyc": "Kupujúci musí prejsť kontrolou identity.",
       "endUse": "Predávajúci musí poskytnúť vyhlásenie o konečnom použití.",
       "note": "Toto sú vyhlásenia výrobcu. Predaj do krajín pod komplexným embargom platforma blokuje bez ohľadu na ne."
+    },
+    "restrictions": {
+      "heading": "Obmedzené skupiny",
+      "note": "Tieto skupiny uvádza predávajúci. Licencie ani dokumenty neoverujeme — robí tak moderátor a nahlásenia kupujúcich.",
+      "key": {
+        "weapons": "Zbrane a munícia — zakázané na Trientes",
+        "drugs": "Narkotiká — zakázané na Trientes",
+        "counterfeit": "Falšovaný tovar — zakázaný na Trientes",
+        "hazardous": "Nebezpečné látky — zakázané na Trientes",
+        "alcohol": "Alkohol — predaj len s licenciou, 18+",
+        "tobacco": "Tabak — predaj len s licenciou, 18+",
+        "medicine": "Lieky — predaj len s licenciou"
+      }
+    },
+    "age": {
+      "title": "Táto stránka je len pre {age}+",
+      "text": "„{name}“ patrí do vekovo obmedzenej skupiny. Na otvorenie stránky potvrďte svoj vek.",
+      "confirm": "Mám {age} alebo viac",
+      "leave": "Späť",
+      "notice": "Toto je vaše vlastné potvrdenie, nie kontrola dokladov: Trientes neukladá váš dátum narodenia."
     }
   },
   "cabinetProducts": {
@@ -4850,7 +4887,8 @@
       "format": "Formát",
       "member_added": "účastník pridaný",
       "member_blocks": "bloky účastníka zmenené",
-      "member_removed": "účastník odstránený"
+      "member_removed": "účastník odstránený",
+      "restrictions": "Obmedzené skupiny"
     },
     "category": {
       "food": "Potraviny",
@@ -4932,7 +4970,8 @@
       "ai_blocked": "Kontrola AI uvádza, že toto nemožno zverejniť — pozrite si pripomienky vyššie.",
       "variant_follows_parent": "Variant sa zverejňuje spolu so svojím modelom.",
       "blocks_forbidden": "Ste tu účastníkom pasu a tieto bloky nie sú pre vás otvorené: {blocks}.",
-      "not_steward": "Účastníkov pozýva iba vlastník pasu."
+      "not_steward": "Účastníkov pozýva iba vlastník pasu.",
+      "restricted_banned": "Je označená zakázaná skupina: tento pas nie je možné publikovať."
     },
     "info": {
       "gtin_free": "S týmto čiarovým kódom zatiaľ neexistuje žiadny pas — ste prví.",
@@ -5030,7 +5069,8 @@
         "noRight": "Na zverejnenie potrebujete v tejto spoločnosti oprávnenie pre produkty.",
         "incomplete": "Najprv vyplňte, čo je uvedené vyššie.",
         "consent": "Zaškrtnite políčko so súhlasom vyššie.",
-        "ai": "Kontrola AI uvádza, že toto nemožno zverejniť — opravte pripomienky vyššie a skontrolujte znova."
+        "ai": "Kontrola AI uvádza, že toto nemožno zverejniť — opravte pripomienky vyššie a skontrolujte znova.",
+        "banned": "Je označená zakázaná skupina — publikovanie nie je možné."
       },
       "withVariants": "Varianty tohto modelu sa nahrajú do cloudu s rovnakým podpisom: {count}.",
       "signedInBatch": "Súhlas pre tento pas už bol podpísaný spolu s dávkou nahrávania — jeden podpis sa vzťahuje na celý súbor"
@@ -5686,6 +5726,13 @@
         "age_invalid": "Minimálny vek: celé číslo od 1 do 120.",
         "country_overlap": "Krajina nemôže byť zároveň zakázaná aj posudzovaná prípad od prípadu — vyberte pre ňu jednu odpoveď."
       }
+    },
+    "restrictions": {
+      "heading": "Obmedzené skupiny",
+      "restrictedHint": "Označte to, ak vaša položka sem patrí: tieto skupiny sa predávajú len s licenciou predajcu a niektoré z nich iba plnoletým.",
+      "bannedHint": "Tieto skupiny sa na Trientes vôbec nemôžu zverejniť. Označte ju a pas sa vyradí z katalógu.",
+      "bannedWarning": "Zakázanú skupinu nemožno zverejniť: pas zostane ako návrh a už zverejnený sa okamžite stiahne z katalógu.",
+      "licenseWarning": "Na predaj tohto potrebujete zverejnený licenčný dokument na stránke vašej firmy — inak vaša cena zostane skrytá."
     }
   },
   "scanner": {
@@ -5835,6 +5882,10 @@
       "OFFLINE": "Fyzické miesta",
       "EXPORT": "Export",
       "hint": "Fyzické miesta porovnávame s vašimi schválenými miestami; online a export zostávajú vaším vlastným vyhlásením."
+    },
+    "licenseHold": {
+      "text": "Vaša cena je skrytá: tento pas má obmedzenú skupinu a vaša firma nemá zverejnenú licenciu.",
+      "link": "Pridať licenčný dokument"
     }
   },
   "warehouses": {

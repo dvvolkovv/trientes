@@ -165,6 +165,7 @@ export async function readProductOffers(
       recallHoldAt: true,
       accessRevokedAt: true,
       exportHoldAt: true,
+      licenseHoldAt: true,
       sellCountries: true,
       company: {
         select: {
@@ -405,6 +406,7 @@ export async function readOfferForCabinet(companyId: string, productId: string) 
       recallHoldAt: true,
       accessRevokedAt: true,
       exportHoldAt: true,
+      licenseHoldAt: true,
       updatedAt: true,
     },
   });
@@ -526,6 +528,7 @@ export async function readPointOffers(
       recallHoldAt: true,
       accessRevokedAt: true,
       exportHoldAt: true,
+      licenseHoldAt: true,
       product: {
         select: { slug: true, name: true, publishedAt: true, suspendedAt: true, deletedAt: true, mergedIntoId: true },
       },

@@ -1151,7 +1151,8 @@
       "numbers": {
         "points": "Lugares en el mapa",
         "reports": "Informes, 90 días",
-        "warnings": "Advertencias"
+        "warnings": "Advertencias",
+        "strikes": "Retirados"
       },
       "supervision": {
         "title": "Supervisión",
@@ -1196,6 +1197,9 @@
         "reason_too_short": "Escribe al menos unas pocas palabras.",
         "not_found": "Este negocio ya no existe.",
         "failed": "No se pudo hacer eso. Inténtalo de nuevo."
+      },
+      "strikes": {
+        "over": "Ahora bajo supervisión — objetos: {count} (pasaportes: {products}, puntos: {points}). Ventana: {days} días. Suspender a la empresa es una decisión humana; la plataforma nunca lo hace con un temporizador."
       }
     },
     "points": {
@@ -4045,6 +4049,18 @@
       "export_hold_lifted": {
         "subject": "{name} vuelve a estar a la venta",
         "body": "Tu oferta de {name} ({number}) vuelve a estar a la venta: al menos uno de tus países ahora está permitido."
+      },
+      "license_hold": {
+        "subject": "Tu oferta está oculta: se requiere una licencia",
+        "body": "“{name}” ({number}) pertenece a un grupo restringido. Publica un documento de licencia en la página de tu empresa y la oferta vuelve."
+      },
+      "license_hold_lifted": {
+        "subject": "Tu oferta está a la venta otra vez",
+        "body": "La licencia ha sido aceptada y tu oferta de “{name}” ({number}) vuelve a ser visible para los compradores."
+      },
+      "reported": {
+        "subject": "Un comprador denunció tu pasaporte",
+        "body": "Alguien denunció “{name}” ({number}). Abre el caso para leer el informe y responder — tu respuesta irá al moderador."
       }
     },
     "classes": {
@@ -4689,7 +4705,8 @@
       "attributes": "Atributos",
       "photos": "Fotos",
       "documents": "Documentos",
-      "general": "El pasaporte en su conjunto"
+      "general": "El pasaporte en su conjunto",
+      "restrictions": "Grupos restringidos"
     },
     "aiModerator": {
       "title": "Revisión de IA — para moderadores",
@@ -4809,6 +4826,26 @@
       "kyc": "El comprador debe superar una verificación de identidad.",
       "endUse": "El vendedor debe proporcionar una declaración de uso final.",
       "note": "Estas son declaraciones del fabricante. La plataforma bloquea las ventas a países bajo embargo integral, con independencia de ellas."
+    },
+    "restrictions": {
+      "heading": "Grupos restringidos",
+      "note": "El vendedor declara estos grupos. Nosotros no verificamos licencias ni documentos — lo hacen un moderador y los reportes de los compradores.",
+      "key": {
+        "weapons": "Armas y municiones — prohibidos en Trientes",
+        "drugs": "Sustancias narcóticas — prohibidas en Trientes",
+        "counterfeit": "Productos falsificados — prohibidos en Trientes",
+        "hazardous": "Sustancias peligrosas — prohibidas en Trientes",
+        "alcohol": "Alcohol — se vende solo por un vendedor con licencia, 18+",
+        "tobacco": "Tabaco — se vende solo por un vendedor con licencia, 18+",
+        "medicine": "Medicamentos — se venden solo por un vendedor con licencia"
+      }
+    },
+    "age": {
+      "title": "Esta página es solo para {age}+",
+      "text": "“{name}” pertenece a un grupo con restricción de edad. Confirma tu edad para abrir la página.",
+      "confirm": "Tengo {age} o más",
+      "leave": "Volver",
+      "notice": "Esta es tu propia confirmación, no una verificación de documentos: Trientes no almacena tu fecha de nacimiento."
     }
   },
   "cabinetProducts": {
@@ -4850,7 +4887,8 @@
       "format": "Formato",
       "member_added": "participante añadido",
       "member_blocks": "bloques del participante cambiados",
-      "member_removed": "participante eliminado"
+      "member_removed": "participante eliminado",
+      "restrictions": "Grupos restringidos"
     },
     "category": {
       "food": "Alimentos",
@@ -4932,7 +4970,8 @@
       "ai_blocked": "La comprobación de AI indica que no se puede publicar — consulta las observaciones arriba.",
       "variant_follows_parent": "Una variante se publica junto con su modelo.",
       "blocks_forbidden": "Aquí eres participante del pasaporte y estos bloques no están abiertos para ti: {blocks}.",
-      "not_steward": "Solo el propietario del pasaporte invita a participantes."
+      "not_steward": "Solo el propietario del pasaporte invita a participantes.",
+      "restricted_banned": "Se ha marcado un grupo prohibido: este pasaporte no se puede publicar."
     },
     "info": {
       "gtin_free": "Aún no hay un pasaporte con este código de barras — eres el primero.",
@@ -5030,7 +5069,8 @@
         "noRight": "Necesitas el permiso de productos en esta empresa para publicar.",
         "incomplete": "Primero completa lo listado arriba.",
         "consent": "Marca la casilla de consentimiento de arriba.",
-        "ai": "La comprobación de AI indica que no se puede publicar — corrige las observaciones arriba y vuelve a comprobar."
+        "ai": "La comprobación de AI indica que no se puede publicar — corrige las observaciones arriba y vuelve a comprobar.",
+        "banned": "Se ha marcado un grupo prohibido — no es posible publicar."
       },
       "withVariants": "Las variantes de este modelo van a la nube con la misma firma: {count}.",
       "signedInBatch": "El consentimiento para este pasaporte ya se firmó con el lote de carga — una sola firma cubre todo el archivo."
@@ -5686,6 +5726,13 @@
         "age_invalid": "Edad mínima: un número entero de 1 a 120.",
         "country_overlap": "Un país no puede estar tanto prohibido como revisado caso por caso — elija una sola opción para él."
       }
+    },
+    "restrictions": {
+      "heading": "Grupos restringidos",
+      "restrictedHint": "Márcalo si tu artículo pertenece aquí: estos grupos se venden solo con licencia de vendedor, y algunos de ellos solo a adultos.",
+      "bannedHint": "Estos grupos no se pueden publicar en Trientes en absoluto. Si marcas uno, el pasaporte se quita del catálogo.",
+      "bannedWarning": "Un grupo prohibido no se puede publicar: el pasaporte se mantiene como borrador, y uno ya publicado se retira del catálogo de inmediato.",
+      "licenseWarning": "Para vender esto necesitas un documento de licencia publicado en la página de tu empresa — de lo contrario, tu precio permanecerá oculto."
     }
   },
   "scanner": {
@@ -5835,6 +5882,10 @@
       "OFFLINE": "Puntos físicos",
       "EXPORT": "Exportación",
       "hint": "Los puntos físicos los verificamos con tus puntos aprobados; online y exportación quedan como tu propia declaración."
+    },
+    "licenseHold": {
+      "text": "Tu precio está oculto: este pasaporte tiene un grupo restringido y tu empresa no tiene una licencia publicada.",
+      "link": "Añadir un documento de licencia"
     }
   },
   "warehouses": {

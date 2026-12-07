@@ -5,6 +5,7 @@ import { Prisma } from "@prisma/client";
 import { sellerAccessAllows } from "@/lib/products/seller-access";
 import { readAccessProduct, readSellerAccess } from "@/lib/products/seller-access-read";
 import { applyOfferHold } from "@/lib/export-control/apply";
+import { applyLicenseHold } from "@/lib/products/license-hold";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { slugCandidates, slugify } from "@/lib/slugify";
@@ -422,6 +423,8 @@ async function attachOffer(
     // но запрет производителя относится и к предложению, пришедшему файлом — иначе
     // правило обходится массовой загрузкой (дословно разбор «две двери» в EF).
     await applyOfferHold(productId, companyId);
+    // И лицензия на ограниченную группу (слайс EH): правило обходилось бы файлом.
+    await applyLicenseHold(productId, companyId);
     return "attached";
   } catch (err) {
     // Артикул уникален у продавца: один и тот же номер на двух позициях — ошибка

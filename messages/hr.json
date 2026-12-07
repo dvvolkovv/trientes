@@ -1151,7 +1151,8 @@
       "numbers": {
         "points": "Lokacije na karti",
         "reports": "Prijave, 90 dana",
-        "warnings": "Upozorenja"
+        "warnings": "Upozorenja",
+        "strikes": "Uklonjeno"
       },
       "supervision": {
         "title": "Nadzor",
@@ -1196,6 +1197,9 @@
         "reason_too_short": "Napišite barem nekoliko riječi.",
         "not_found": "Ovaj poslovni subjekt više ne postoji.",
         "failed": "Nije uspjelo. Pokušajte ponovno."
+      },
+      "strikes": {
+        "over": "Sada pod nadzorom — objekti: {count} (putovnice: {products}, lokacije: {points}). Razdoblje: {days} dana. Suspendiranje tvrtke je ljudska odluka; platforma to nikada ne čini po rasporedu."
       }
     },
     "points": {
@@ -4045,6 +4049,18 @@
       "export_hold_lifted": {
         "subject": "{name} je ponovno u prodaji",
         "body": "Vaša ponuda za {name} ({number}) ponovno je na polici: barem jedna od vaših zemalja je sada dopuštena."
+      },
+      "license_hold": {
+        "subject": "Vaša ponuda je skrivena: potrebna je licenca",
+        "body": "“{name}” ({number}) pripada ograničenoj skupini. Objavite dokument licence na stranici svoje tvrtke i ponuda će se ponovno pojaviti."
+      },
+      "license_hold_lifted": {
+        "subject": "Vaša je ponuda ponovno u prodaji",
+        "body": "Licenca je prihvaćena i vaša ponuda za “{name}” ({number}) ponovno je vidljiva kupcima."
+      },
+      "reported": {
+        "subject": "Kupac je prijavio vašu putovnicu",
+        "body": "Netko je prijavio “{name}” ({number}). Otvorite predmet kako biste pročitali prijavu i odgovorili — vaš odgovor ide moderatoru."
       }
     },
     "classes": {
@@ -4689,7 +4705,8 @@
       "attributes": "Atributi",
       "photos": "Fotografije",
       "documents": "Dokumenti",
-      "general": "Putovnica u cjelini"
+      "general": "Putovnica u cjelini",
+      "restrictions": "Ograničene skupine"
     },
     "aiModerator": {
       "title": "AI provjera — za moderatore",
@@ -4809,6 +4826,26 @@
       "kyc": "Kupac mora proći provjeru identiteta.",
       "endUse": "Prodavatelj mora dostaviti izjavu o krajnjoj uporabi.",
       "note": "Ovo su izjave proizvođača. Prodaju u zemlje pod sveobuhvatnim embargom platforma blokira bez obzira na njih."
+    },
+    "restrictions": {
+      "heading": "Ograničene skupine",
+      "note": "Prodavatelj navodi ove skupine. Mi ne provjeravamo licence ni dokumente — to čine moderator i prijave kupaca.",
+      "key": {
+        "weapons": "Oružje i streljivo — zabranjeno na Trientes",
+        "drugs": "Narkotičke tvari — zabranjeno na Trientes",
+        "counterfeit": "Krivotvorena roba — zabranjeno na Trientes",
+        "hazardous": "Opasne tvari — zabranjeno na Trientes",
+        "alcohol": "Alkohol — prodaja samo kod prodavatelja s licencom, 18+",
+        "tobacco": "Duhan — prodaja samo kod prodavatelja s licencom, 18+",
+        "medicine": "Lijekovi — prodaja samo kod prodavatelja s licencom"
+      }
+    },
+    "age": {
+      "title": "Ova je stranica samo za {age}+",
+      "text": "„{name}” pripada skupini s dobnim ograničenjem. Potvrdite svoju dob da biste otvorili stranicu.",
+      "confirm": "Imam {age} ili više",
+      "leave": "Vrati me natrag",
+      "notice": "Ovo je vlastita potvrda, a ne provjera dokumenta: Trientes ne pohranjuje vaš datum rođenja."
     }
   },
   "cabinetProducts": {
@@ -4850,7 +4887,8 @@
       "format": "Format",
       "member_added": "sudionik dodan",
       "member_blocks": "blokovi sudionika promijenjeni",
-      "member_removed": "sudionik uklonjen"
+      "member_removed": "sudionik uklonjen",
+      "restrictions": "Ograničene skupine"
     },
     "category": {
       "food": "Hrana",
@@ -4932,7 +4970,8 @@
       "ai_blocked": "AI provjera kaže da se ovo ne može objaviti — pogledajte primjedbe iznad.",
       "variant_follows_parent": "Varijanta se objavljuje zajedno s modelom",
       "blocks_forbidden": "Ovdje ste sudionik putovnice i ovi blokovi vam nisu otvoreni: {blocks}.",
-      "not_steward": "Samo vlasnik putovnice poziva sudionike."
+      "not_steward": "Samo vlasnik putovnice poziva sudionike.",
+      "restricted_banned": "Označena je zabranjena skupina: ova se putovnica ne može objaviti."
     },
     "info": {
       "gtin_free": "Još nema putovnice s ovim barkodom — vi ste prvi.",
@@ -5030,7 +5069,8 @@
         "noRight": "Za objavu trebate pravo za proizvode u ovoj tvrtki.",
         "incomplete": "Najprije ispuniti što je gore navedeno.",
         "consent": "Označiti kućicu pristanka iznad.",
-        "ai": "AI provjera kaže da se ovo ne može objaviti — ispravite primjedbe iznad i ponovno provjerite."
+        "ai": "AI provjera kaže da se ovo ne može objaviti — ispravite primjedbe iznad i ponovno provjerite.",
+        "banned": "Označena je zabranjena skupina — objava nije moguća."
       },
       "withVariants": "Varijante ovog modela idu u oblak s istim potpisom: {count}.",
       "signedInBatch": "Suglasnost za ovu putovnicu već je potpisana zajedno s paketom učitavanja — jedan potpis pokriva cijelu datoteku."
@@ -5686,6 +5726,13 @@
         "age_invalid": "Minimalna dob: cijeli broj od 1 do 120.",
         "country_overlap": "Zemlja ne može biti i zabranjena i razmatrana od slučaja do slučaja — odaberite jedan odgovor za nju."
       }
+    },
+    "restrictions": {
+      "heading": "Ograničene skupine",
+      "restrictedHint": "Označite ako vaš artikl ovdje pripada: ove se skupine prodaju samo uz licencu prodavatelja, a neke samo odraslima.",
+      "bannedHint": "Ove se skupine uopće ne mogu objaviti na Trientes. Označite jednu i putovnica se uklanja iz kataloga.",
+      "bannedWarning": "Zabranjena se skupina ne može objaviti: putovnica ostaje nacrt, a već objavljena odmah se uklanja iz kataloga.",
+      "licenseWarning": "Za prodaju ovoga potreban je objavljen dokument licence na stranici vaše tvrtke — inače vaša cijena ostaje skrivena."
     }
   },
   "scanner": {
@@ -5835,6 +5882,10 @@
       "OFFLINE": "Fizičke lokacije",
       "EXPORT": "Izvoz",
       "hint": "Fizične lokacije provjeravamo prema vašim odobrenim lokacijama; online i izvoz ostaju vaša vlastita izjava"
+    },
+    "licenseHold": {
+      "text": "Vaša je cijena skrivena: ova putovnica ima ograničenu skupinu, a vaša tvrtka nema objavljenu licencu.",
+      "link": "Dodati dokument licence"
     }
   },
   "warehouses": {

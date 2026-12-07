@@ -44,6 +44,7 @@ type ProductFields = Pick<
   | "attributes"
   | "photos"
   | "language"
+  | "restrictions"
 >;
 
 export function subjectOf(product: ProductFields): AiCheckSubject {
@@ -64,6 +65,7 @@ export function subjectOf(product: ProductFields): AiCheckSubject {
     attributes: cleanAttributes(product.attributes),
     photoUrls: urls,
     language: product.language,
+    restrictions: product.restrictions,
   };
 }
 
