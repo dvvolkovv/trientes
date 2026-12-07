@@ -28,6 +28,7 @@ export function AdVoiceField({
   onGenerated,
   onUploaded,
   onRemove,
+  rights,
 }: {
   companyId: string;
   title: string;
@@ -39,6 +40,11 @@ export function AdVoiceField({
   onGenerated: (v: { url: string; voice: string; textHash: string }) => void;
   onUploaded: (url: string) => void;
   onRemove: () => void;
+  /**
+   * Согласие на права медиа (слайс EK) — одно на форму материала: галочка у каждого поля
+   * превратилась бы в шум, поэтому сюда она приходит сверху, а не живёт своей копией.
+   */
+  rights: boolean;
 }) {
   const t = useTranslations("cabinetAds");
   const [voice, setVoice] = useState<string>(AD_VOICE_DEFAULT);
@@ -88,6 +94,7 @@ export function AdVoiceField({
       form.set("companyId", companyId);
       form.set("slot", "audio");
       form.set("file", file);
+      form.set("rights", "1");
       const res = await fetch("/api/ads/media/upload", { method: "POST", body: form });
       const data = (await res.json().catch(() => null)) as { ok?: boolean; url?: string; error?: string } | null;
       if (!res.ok || !data?.ok || !data.url) {
@@ -136,7 +143,7 @@ export function AdVoiceField({
         <button type="button" className={button} onClick={generate} disabled={busy}>
           {busy ? "…" : audioUrl && audioGenerated ? t("voiceRedo") : t("voiceMake")}
         </button>
-        <button type="button" className={button} onClick={() => fileRef.current?.click()} disabled={busy}>
+        <button type="button" className={button} onClick={() => fileRef.current?.click()} disabled={busy || !rights}>
           {t("uploadAudio")}
         </button>
         {audioUrl ? (

@@ -41,6 +41,13 @@ type Base = { v: ProductFormValues; set: Setter };
 export function useProductMedia(companyId: string, v: ProductFormValues, set: Setter) {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  /**
+   * Согласие на права (ТЗ ядра 12.7, слайс EK). Одно на форму: галочка у каждого поля
+   * превратилась бы в шум, а форма и есть один сеанс загрузки. Поля выбора файла без
+   * неё погашены, и маршрут отвечает `rights_required` — экран без серверной проверки
+   * защитой не является (дыра BA).
+   */
+  const [rights, setRights] = useState(false);
 
   async function upload(slot: "photo" | "video" | "document", file: File) {
     setUploading(true);
@@ -50,6 +57,7 @@ export function useProductMedia(companyId: string, v: ProductFormValues, set: Se
       form.set("companyId", companyId);
       form.set("slot", slot);
       form.set("file", file);
+      form.set("rights", "1");
       const res = await fetch("/api/products/media/upload", { method: "POST", body: form });
       const data = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
       if (!res.ok || !data.url) {
@@ -64,7 +72,14 @@ export function useProductMedia(companyId: string, v: ProductFormValues, set: Se
     }
   }
 
-  return { upload, uploading, mediaError: error, clearMediaError: () => setError(null) };
+  return {
+    upload,
+    uploading,
+    rights,
+    setRights,
+    mediaError: error,
+    clearMediaError: () => setError(null),
+  };
 }
 
 export function KindSection({ v, set }: Base) {
@@ -267,9 +282,13 @@ export function AttributesSection({ v, set, rubricFields }: Base & { rubricField
   );
 }
 
-type Media = { upload: (slot: "photo" | "video" | "document", file: File) => void };
+type Media = {
+  upload: (slot: "photo" | "video" | "document", file: File) => void;
+  /** Согласие на права дано — иначе поле выбора файла погашено (слайс EK). */
+  rights: boolean;
+};
 
-export function PhotosSection({ v, set, upload }: Base & Media) {
+export function PhotosSection({ v, set, upload, rights }: Base & Media) {
   const t = useTranslations("cabinetProducts");
   return (
     <section className="space-y-2">
@@ -293,6 +312,7 @@ export function PhotosSection({ v, set, upload }: Base & Media) {
       {v.photos.length < MAX_PHOTOS ? (
         <input
           type="file"
+          disabled={!rights}
           accept="image/png,image/jpeg,image/webp"
           onChange={(e) => {
             const f = e.target.files?.[0];
@@ -309,7 +329,7 @@ export function PhotosSection({ v, set, upload }: Base & Media) {
   );
 }
 
-export function VideoSection({ v, set, upload }: Base & Media) {
+export function VideoSection({ v, set, upload, rights }: Base & Media) {
   const t = useTranslations("cabinetProducts");
   return (
     <section className="space-y-2">
@@ -325,6 +345,7 @@ export function VideoSection({ v, set, upload }: Base & Media) {
         <>
           <input
             type="file"
+            disabled={!rights}
             accept="video/mp4"
             onChange={(e) => {
               const f = e.target.files?.[0];
@@ -340,7 +361,7 @@ export function VideoSection({ v, set, upload }: Base & Media) {
   );
 }
 
-export function DocsSection({ v, set, upload }: Base & Media) {
+export function DocsSection({ v, set, upload, rights }: Base & Media) {
   const t = useTranslations("cabinetProducts");
   return (
     <section className="space-y-2">
@@ -378,6 +399,7 @@ export function DocsSection({ v, set, upload }: Base & Media) {
       {v.documents.length < MAX_DOCS ? (
         <input
           type="file"
+          disabled={!rights}
           accept="application/pdf,image/png,image/jpeg,image/webp"
           onChange={(e) => {
             const f = e.target.files?.[0];

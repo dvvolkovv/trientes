@@ -63,6 +63,37 @@ export async function loadSubject(
         ],
       };
     }
+    // Жалоба правообладателя: «объект» дела — сама жалоба, и смотреть в ней надо
+    // довод о правах и то, где стоял материал (слайс EK).
+    case "MEDIA_CLAIM": {
+      const claim = await prisma.mediaClaim.findUnique({
+        where: { id: subjectId },
+        select: {
+          path: true,
+          basis: true,
+          status: true,
+          claimantName: true,
+          claimantEmail: true,
+          claimantOrg: true,
+          asset: { select: { surface: true, kind: true, uploaderUserId: true } },
+        },
+      });
+      if (!claim) return null;
+      return {
+        title: claim.path.slice(claim.path.lastIndexOf("/") + 1),
+        // Разговор идёт с загрузившим: заявителю жалобы мы не пишем (правило AQ).
+        applicantUserId: claim.asset?.uploaderUserId ?? null,
+        href: null,
+        fields: [
+          { label: "path", value: claim.path },
+          { label: "basis", value: claim.basis },
+          { label: "claimant", value: `${claim.claimantName} <${claim.claimantEmail}>` },
+          { label: "claimantOrg", value: text(claim.claimantOrg) },
+          { label: "surface", value: claim.asset ? `${claim.asset.surface}/${claim.asset.kind}` : "—" },
+          { label: "status", value: claim.status },
+        ],
+      };
+    }
     case "COMPANY":
     case "KYB": {
       const c = await prisma.company.findUnique({ where: { id: subjectId } });

@@ -85,7 +85,8 @@
       "hint": "让他们用手机摄像头对准此码——即可打开邀请。",
       "close": "关闭"
     },
-    "specialists": "专家"
+    "specialists": "专家",
+    "mediaClaim": "媒体权利"
   },
   "home": {
     "title": "欢迎",
@@ -623,7 +624,8 @@
         "pointReports": "点位报告",
         "products": "产品护照",
         "ads": "横幅广告",
-        "domainClaims": "域名认领"
+        "domainClaims": "域名认领",
+        "mediaClaims": "媒体权利"
       },
       "unread": "{count} 条未读",
       "spam": {
@@ -707,7 +709,9 @@
         "productClaimed": "有制造商认领了该护照",
         "productSuspended": "已将该护照从目录中移除",
         "productRestored": "已将该护照恢复到目录",
-        "productMerged": "已将该护照标记为重复"
+        "productMerged": "已将该护照标记为重复",
+        "mediaHeld": "权利人对一个媒体文件提出了权利主张 — 已被隐藏",
+        "mediaRestored": "主张被驳回 — 该素材已恢复"
       },
       "thread": {
         "title": "往来通信",
@@ -783,7 +787,12 @@
         "promoTermsClear": "促销码及其条款清晰明了",
         "domainProofReadable": "来信中的域名证明可读，且属于我们的服务器",
         "senderRepresentsProject": "发件人确实代表该项目，而不只是该邮箱",
-        "targetsMatchDomain": "所有选中的页面都属于此域名"
+        "targetsMatchDomain": "所有选中的页面都属于此域名",
+        "claimantIdentified": "权利人已提供其姓名及联系方式",
+        "rightsEvidence": "有可核查的权利依据",
+        "materialMatchesClaim": "被主张的文件与争议对象一致",
+        "uploaderAnswered": "上传者已回复",
+        "noAbuseSigns": "无表单被滥用的迹象"
       },
       "checklist": {
         "title": "检查",
@@ -877,7 +886,8 @@
           "invalid": "该申请按现状无法发布。",
           "no_targets": "在上面的部分至少勾选一个页面。",
           "email_failed": "欢迎信未能发送—没有移交任何内容。",
-          "already_decided": "该认领已作出决定。"
+          "already_decided": "该认领已作出决定。",
+          "reason_required": "请写明原因——上传文件的人会阅读"
         },
         "pointReport": {
           "approve": "确认举报——将该地点从地图移除",
@@ -903,6 +913,10 @@
         "domainClaim": {
           "approve": "移交这些页面(发送欢迎信)",
           "reject": "拒绝该认领"
+        },
+        "mediaClaim": {
+          "approve": "支持该主张 — 文件保持隐藏",
+          "reject": "驳回该主张 — 恢复文件"
         }
       },
       "reports": {
@@ -1011,6 +1025,46 @@
           "forbidden": "你无权访问此队列。",
           "failed": "无法保存。"
         }
+      },
+      "media": {
+        "title": "该素材",
+        "summary": "{basis} — 文件已被隐藏",
+        "hiddenNow": "该文件已隐藏，且不再对外提供",
+        "hiddenHint": "对象中的引用已被移除，文件已移出公共根目录。若驳回主张，两者都会恢复；若支持，则保持现状",
+        "material": "被主张的素材",
+        "openFile": "打开文件",
+        "noFile": "收到主张时磁盘上已无该文件 — 其引用可能先前已被手动移除",
+        "uploaderUnknown": "未知 — 该文件早于同意登记簿",
+        "noConsent": "无同意记录",
+        "noRefs": "没有任何对象引用该文件 — 仅文件本身被隐藏",
+        "field": {
+          "path": "地址",
+          "basis": "主张为",
+          "claimant": "权利人",
+          "signature": "签名",
+          "uploader": "上传者",
+          "consent": "授权版本",
+          "statement": "为何属于其所有",
+          "where": "曾放置位置"
+        },
+        "basis": {
+          "OWN_PHOTO": "其照片",
+          "OWN_VIDEO": "其视频",
+          "OWN_AUDIO": "其音频",
+          "TRADEMARK": "其商标",
+          "OTHER": "其他权利"
+        },
+        "refs": {
+          "PRODUCT_PHOTO": "护照照片",
+          "PRODUCT_VIDEO": "护照视频",
+          "PRODUCT_AUDIO": "护照音频章节",
+          "REVIEW_PHOTO": "客户评价照片",
+          "MINI_PHOTO": "私密列表照片",
+          "MINI_VIDEO": "私密列表视频",
+          "AD_SLIDE": "横幅帧",
+          "AD_AUDIO": "横幅配音",
+          "COURSE_VIDEO": "课程课时视频"
+        }
       }
     },
     "bell": {
@@ -1030,7 +1084,8 @@
         "DOMAIN_CLAIM_ENGINEERING": "有项目请求我们接入其 API",
         "REVIEW_REPORTED": "卖家举报了一条客户评价",
         "MINI_REPORTED": "对私人挂牌的举报",
-        "PASSPORT_AI_REVIEW": "AI 检查请求人工审核护照"
+        "PASSPORT_AI_REVIEW": "AI 检查请求人工审核护照",
+        "MEDIA_CLAIMED": "权利人对一份媒体文件提出主张"
       }
     },
     "movedToQueues": {
@@ -4189,6 +4244,20 @@
         "subject": "版本已锁定：{name}",
         "body": "通行证“{name}”的模块“{block}”已获批准，其版本现已成为生效版本。"
       }
+    },
+    "media": {
+      "held": {
+        "subject": "在我们审查权利主张期间，您的文件 {file} 已被隐藏",
+        "body": "一位权利人称文件 {file} 属于他们。版主审核期间，我们已将其从页面下线 — 这是媒体权利方面的规则，并非针对您的裁定。您可以在案件帖中答复；如果该主张站不住脚，文件会恢复。"
+      },
+      "restored": {
+        "subject": "关于 {file} 的权利主张已被驳回",
+        "body": "针对文件 {file} 的主张未被支持。该素材已回到页面上。"
+      },
+      "upheld": {
+        "subject": "关于{file}的权利申诉已被支持 — 该文件将保持下线",
+        "body": "一位版主查看了针对文件{file}的申诉并予以支持，因此该文件将继续不在页面上显示。原因：{reason}"
+      }
     }
   },
   "captcha": {
@@ -4605,7 +4674,8 @@
       "termsPlace": "在{place}有售",
       "close": "关闭",
       "termsRead": "用设备朗读",
-      "termsStop": "停止"
+      "termsStop": "停止",
+      "rightsClaim": "对此素材的权利主张"
     },
     "reviews": {
       "heading": "评论与问答",
@@ -4988,7 +5058,8 @@
       "variant_follows_parent": "变体与其型号一起发布",
       "blocks_forbidden": "你是此处护照的参与者，但这些区块对你未开放：{blocks}。",
       "not_steward": "只有该护照的所有者可以邀请参与者。",
-      "restricted_banned": "已标记为禁发分组：此护照无法发布。"
+      "restricted_banned": "已标记为禁发分组：此护照无法发布。",
+      "upload_rights_required": "上传前请勾选权利声明。"
     },
     "info": {
       "gtin_free": "该条形码尚无护照——您是第一个。",
@@ -6971,7 +7042,8 @@
       "payload_invalid": "待处理的更改已无法通过检查。请让卖家重新提交。",
       "reason_too_short": "请用文字说明原因。",
       "not_pending": "此项目没有需要决定的内容。",
-      "slides_too_many": "每个条目最多 8 张幻灯片。"
+      "slides_too_many": "每个条目最多 8 张幻灯片。",
+      "rights_required": "上传前请勾选权利声明。"
     },
     "fieldEventEnd": "活动结束",
     "eventEndHint": "单日活动请留空。",
@@ -7072,7 +7144,8 @@
       "rejectedReason": "原因：{reason}",
       "submit": "提交审核",
       "withdraw": "从审核中撤回"
-    }
+    },
+    "rightsClaim": "对此素材的权利主张"
   },
   "forProjects": {
     "kicker": "面向项目",
@@ -9065,7 +9138,8 @@
         "forbidden": "此条目不属于你。",
         "unauth": "请重新登录。",
         "daily_limit": "你今天已上传很多 - 请明天再试。",
-        "upstream": "上传失败 - 请重试。"
+        "upstream": "上传失败 - 请重试。",
+        "rights_required": "上传前请勾选权利声明。"
       }
     },
     "actions": {
@@ -9463,7 +9537,8 @@
         "upload_failed": "上传失败。请重试。",
         "write_failed": "无法保存该文件。",
         "unauth": "请重新登录。",
-        "failed": "无法保存。"
+        "failed": "无法保存。",
+        "rights_required": "上传前请勾选权利声明。"
       }
     }
   },
@@ -9490,6 +9565,57 @@
       "no_products_right": "你在该公司无产品编辑权限。",
       "forbidden": "权限不足。",
       "failed": "无法保存。"
+    }
+  },
+  "mediaRights": {
+    "consent": "我确认我拥有此文件的权利或已获准发布，并同意Trientes云展示并翻译该文件。上传他人的素材可能会在权利人投诉后被下架。"
+  },
+  "mediaClaim": {
+    "title": "媒体文件权利申诉",
+    "subtitle": "致权利人：告诉我们哪个文件属于您，在版主审核期间我们会先将其下架。",
+    "howItWorks": "接下来会发生什么：文件会立即被隐藏——从页面上消失并停止分发。上传者会立刻收到通知并可作出答复。版主将在三个工作日内作出决定：若支持申诉，文件将保持下架；若驳回，文件将恢复。明知虚假的申诉本身即构成违规。",
+    "preview": "您所申诉的文件",
+    "pathHint": "粘贴该文件的地址：长按照片并选择“复制图片地址”。仅可申诉托管在 trientes.org 上的文件。",
+    "field": {
+      "path": "文件地址",
+      "name": "您的姓名",
+      "email": "联系方式邮箱",
+      "org": "公司或机构（如有）",
+      "basis": "申诉事项",
+      "statement": "为何属于您",
+      "signature": "签名 — 输入您的姓名"
+    },
+    "basis": {
+      "OWN_PHOTO": "我的照片",
+      "OWN_VIDEO": "我的视频",
+      "OWN_AUDIO": "我的音频",
+      "TRADEMARK": "我的商标或标识",
+      "OTHER": "其他权利"
+    },
+    "statementHint": "原件发布在哪里、何时制作、由谁制作——任何可供核实的信息。",
+    "declaration": "我在自担责任的前提下声明，上述信息属实，且我为权利人或被其授权代理。",
+    "send": "提交申诉",
+    "sending": "正在提交…",
+    "sentTitle": "申诉已受理，文件已被隐藏",
+    "sentBody": "版主将在三个工作日内审核。我们不会就结果单独回复：若申诉成立，文件将继续下架；若被驳回，文件将恢复。",
+    "noReply": "我们不会通过电子邮件回复申诉——邮箱仅用于版主需要向您询问时联系。",
+    "err": {
+      "path_unknown": "我们无法识别该地址。请复制托管在 trientes.org 上的文件本身的地址。",
+      "name_required": "请输入您的姓名。",
+      "email_invalid": "请输入我们可以联系到您的邮箱。",
+      "basis_invalid": "请选择申诉事项。",
+      "statement_required": "请简要说明该文件为何属于您。",
+      "statement_too_long": "文本过长。",
+      "signature_required": "请输入您的姓名作为签名。",
+      "declaration_required": "请勾选声明——申诉是一份声明，而不是一次点击。",
+      "already_held": "该文件已因先前的申诉被隐藏——无需再提交。",
+      "too_soon": "您今天已对该文件发起申诉。",
+      "too_many": "今天该地址的申诉次数过多。请明天再试。",
+      "captcha_required": "拼合标记以证明您不是机器人。",
+      "captcha_invalid": "标记尚未就位。",
+      "captcha_too_fast": "太快了——请重新放置标记。",
+      "captcha_expired": "验证已过期——请重新放置标记。",
+      "failed": "出现问题。请重试。"
     }
   }
 }

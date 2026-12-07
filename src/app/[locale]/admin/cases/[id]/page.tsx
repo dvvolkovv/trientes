@@ -16,6 +16,7 @@ import { CaseDecision } from "@/components/admin/case-decision";
 import { CaseReports } from "@/components/admin/case-reports";
 import { CaseAd } from "@/components/admin/case-ad";
 import { CaseDomainClaim } from "@/components/admin/case-domain-claim";
+import { CaseMediaClaim } from "@/components/admin/case-media-claim";
 import { buildCompanyCard, type CardAd } from "@/lib/company-card/view";
 import { adDiff, readPendingPayload } from "@/lib/ads/moderation";
 import { CaseThread } from "@/components/cases/case-thread";
@@ -123,6 +124,23 @@ export default async function AdminCasePage({
           include: {
             emails: { orderBy: { receivedAt: "asc" }, take: 50 },
             targets: { orderBy: { createdAt: "asc" } },
+          },
+        })
+      : null;
+
+  // Жалоба правообладателя: сам материал, довод и где он стоял (слайс EK).
+  const mediaClaim =
+    c.subjectType === "MEDIA_CLAIM"
+      ? await prisma.mediaClaim.findUnique({
+          where: { id: c.subjectId },
+          include: {
+            asset: {
+              select: {
+                surface: true,
+                consentVersion: true,
+                uploader: { select: { name: true, username: true } },
+              },
+            },
           },
         })
       : null;
@@ -342,6 +360,14 @@ export default async function AdminCasePage({
                 approve: t("case.decision.companyRevision.approve"),
                 reject: t("case.decision.companyRevision.reject"),
               }
+          : c.subjectType === "MEDIA_CLAIM"
+            ? {
+                // «Одобрить» значит «жалоба правообладателя подтверждена, материал
+                // остаётся скрытым»; безымянное «одобрить» читалось бы как «одобрить
+                // материал» (слайс EK).
+                approve: t("case.decision.mediaClaim.approve"),
+                reject: t("case.decision.mediaClaim.reject"),
+              }
             : { approve: t("case.decision.approve"), reject: t("case.decision.reject") };
 
   let sectionNo = 0;
@@ -356,7 +382,11 @@ export default async function AdminCasePage({
         <div className="num mb-2 text-[10px] uppercase tracking-[0.3em] text-muted">
           {t(`queues.names.${queueKey}`)}
         </div>
-        <h1 className="mb-2 text-[22px] font-bold leading-tight tracking-[-0.02em]">{c.title}</h1>
+        {/* Заголовок бывает длинной строкой без пробелов — имя файла в жалобе
+            правообладателя (слайс EK). Перенос по знакам, а не прокрутка вбок. */}
+        <h1 className="mb-2 break-words text-[22px] font-bold leading-tight tracking-[-0.02em]">
+          {c.title}
+        </h1>
         <div className="flex flex-wrap justify-center gap-1.5">
           <span className="rounded-full bg-card-alt px-2 py-1 text-[10px] font-semibold text-muted-strong">
             {t(`case.status.${c.status}`)}
@@ -436,8 +466,11 @@ export default async function AdminCasePage({
                   key={f.label}
                   className="flex justify-between gap-3 border-b border-hairline py-2 last:border-b-0"
                 >
-                  <dt className="text-[11px] uppercase tracking-wider text-muted">{f.label}</dt>
-                  <dd className="text-right text-[12.5px]">{f.value}</dd>
+                  <dt className="shrink-0 text-[11px] uppercase tracking-wider text-muted">{f.label}</dt>
+                  {/* Значение бывает длинной строкой без пробелов — путь файла в жалобе
+                      правообладателя (слайс EK) растягивал страницу на 92 px (замер на
+                      390 px). Перенос по знакам, а не прокрутка вбок. */}
+                  <dd className="min-w-0 break-all text-right text-[12.5px]">{f.value}</dd>
                 </div>
               ))}
             </dl>
@@ -465,6 +498,41 @@ export default async function AdminCasePage({
             open
           >
             <CaseAd ad={adView.ad} diff={adView.diff} revision={adView.revision} />
+          </CaseSection>
+        ) : null}
+
+        {mediaClaim ? (
+          <CaseSection
+            n={nextNo()}
+            title={t("case.media.title")}
+            summary={t("case.media.summary", { basis: t(`case.media.basis.${mediaClaim.basis}`) })}
+            open
+          >
+            <CaseMediaClaim
+              claim={{
+                id: mediaClaim.id,
+                path: mediaClaim.path,
+                basis: mediaClaim.basis,
+                status: mediaClaim.status,
+                claimantName: mediaClaim.claimantName,
+                claimantEmail: mediaClaim.claimantEmail,
+                claimantOrg: mediaClaim.claimantOrg,
+                statement: mediaClaim.statement,
+                signature: mediaClaim.signature,
+                createdAt: mediaClaim.createdAt.toISOString(),
+                surface: mediaClaim.asset?.surface ?? null,
+                uploader:
+                  mediaClaim.asset?.uploader?.name ?? mediaClaim.asset?.uploader?.username ?? null,
+                consentVersion: mediaClaim.asset?.consentVersion ?? null,
+                refs: Array.isArray(mediaClaim.removed)
+                  ? (mediaClaim.removed as { kind: string; id: string }[]).map((r) => ({
+                      kind: String(r.kind),
+                      id: String(r.id),
+                    }))
+                  : [],
+                hasFile: mediaClaim.quarantinePath !== null,
+              }}
+            />
           </CaseSection>
         ) : null}
 
@@ -687,20 +755,12 @@ export default async function AdminCasePage({
                   not_reviewed: t("case.decision.blockers.not_reviewed"),
                   same_person: t("case.decision.blockers.same_person"),
                 },
+                // Словарь берётся целиком из переводов, а не перечисляется руками:
+                // забытый код решения показывался бы как «не удалось сохранить», и
+                // проверяющий нажимал бы кнопку снова (дефект, который AS уже чинил
+                // однажды, и живой прогон EK нашёл его снова у `reason_required`).
                 errors: {
-                  reason_too_short: t("case.decision.errors.reason_too_short"),
-                  case_closed: t("case.decision.errors.case_closed"),
-                  not_found: t("case.decision.errors.not_found"),
-                  not_pending: t("case.decision.errors.not_pending"),
-                  // Отказ самого объекта: заявка не готова к публикации. Живой
-                  // прогон 18.11 показал его как «не удалось сохранить» —
-                  // проверяющий нажимал кнопку снова, а дело было в заявке.
-                  too_incomplete: t("case.decision.errors.too_incomplete"),
-                  logo_required: t("case.decision.errors.logo_required"),
-                  slug_taken: t("case.decision.errors.slug_taken"),
-                  already_verified: t("case.decision.errors.already_verified"),
-                  invalid: t("case.decision.errors.invalid"),
-                  failed: t("case.decision.errors.failed"),
+                  ...(t.raw("case.decision.errors") as Record<string, string>),
                   unauth: t("case.decision.errors.failed"),
                   no_access: t("case.decision.errors.failed"),
                   forbidden: t("case.decision.errors.failed"),

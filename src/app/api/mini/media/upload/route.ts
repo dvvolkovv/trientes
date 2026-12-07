@@ -6,6 +6,8 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { redis } from "@/lib/redis";
 import { MINI_PHOTO_BYTES, MINI_VIDEO_BYTES } from "@/lib/mini/rules";
+import { registerMediaAsset } from "@/lib/media/consent";
+import { rightsConfirmed } from "@/lib/media/rights";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -73,6 +75,13 @@ export async function POST(req: Request) {
   const form = await req.formData().catch(() => null);
   if (!form) return NextResponse.json({ error: "bad_form" }, { status: 400 });
 
+
+  // Согласие на права (ТЗ ядра 12.7, слайс EK). Нет флага — дверь закрыта: забытый вызов
+  // должен падать, а не грузить молча (правило BE).
+  if (!rightsConfirmed(form.get("rights"))) {
+    return NextResponse.json({ error: "rights_required" }, { status: 400 });
+  }
+
   // Объявление называть не обязательно (кадры приходят до записи), но если назвали —
   // оно должно быть своим: чужое читается как несуществующее.
   const miniId = String(form.get("miniId") ?? "");
@@ -104,5 +113,13 @@ export async function POST(req: Request) {
   const name = `mp-${randomBytes(12).toString("hex")}.${ext}`;
   await mkdir(ROOT, { recursive: true });
   await writeFile(join(ROOT, name), bytes);
-  return NextResponse.json({ url: `/uploads/products/${name}` });
+  const url = `/uploads/products/${name}`;
+  await registerMediaAsset({
+    path: url,
+    kind: kind === "video" ? "VIDEO" : "PHOTO",
+    surface: "MINI",
+    userId,
+    bytes: bytes.length,
+  });
+  return NextResponse.json({ url });
 }

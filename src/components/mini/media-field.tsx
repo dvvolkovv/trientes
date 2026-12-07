@@ -4,6 +4,7 @@ import { useRef, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { CARD_ACTION } from "@/lib/company-card-ui";
 import { MINI_PHOTOS_MAX } from "@/lib/mini/rules";
+import { MediaRightsConsent } from "@/components/media/rights-consent";
 
 /**
  * Первый шаг мастера (ТЗ 20.1): «сфотографировать».
@@ -31,6 +32,9 @@ export function MiniMediaField({
   const photoInput = useRef<HTMLInputElement | null>(null);
   const videoInput = useRef<HTMLInputElement | null>(null);
   const [err, setErr] = useState<string | null>(null);
+  // Согласие на права (слайс EK): без него кнопки загрузки погашены, а маршрут отвечает
+  // `rights_required` — экран без серверной проверки защитой не является (дыра BA).
+  const [rights, setRights] = useState(false);
   const [pending, start] = useTransition();
 
   const room = MINI_PHOTOS_MAX - photos.length;
@@ -39,6 +43,7 @@ export function MiniMediaField({
     const form = new FormData();
     form.set("file", file);
     form.set("kind", kind);
+    form.set("rights", "1");
     if (miniId) form.set("miniId", miniId);
     const res = await fetch("/api/mini/media/upload", { method: "POST", body: form });
     const json = (await res.json().catch(() => null)) as { url?: string; error?: string } | null;
@@ -124,10 +129,12 @@ export function MiniMediaField({
         }}
       />
 
+      <MediaRightsConsent checked={rights} onChange={setRights} disabled={pending} />
+
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
-          disabled={pending || room <= 0}
+          disabled={pending || room <= 0 || !rights}
           onClick={() => photoInput.current?.click()}
           className={CARD_ACTION}
         >
@@ -135,7 +142,7 @@ export function MiniMediaField({
         </button>
         <button
           type="button"
-          disabled={pending}
+          disabled={pending || !rights}
           onClick={() => videoInput.current?.click()}
           className={CARD_ACTION}
         >

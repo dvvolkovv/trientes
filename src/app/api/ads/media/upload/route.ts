@@ -6,6 +6,8 @@ import { auth } from "@/auth";
 import { canWrite, editorCompany } from "@/lib/products/editor-company";
 import { MAX_AD_AUDIO_BYTES, MAX_AD_IMAGE_BYTES, MAX_AD_SLIDES, MAX_AD_VIDEO_BYTES } from "@/lib/ads/rules";
 import { isMp4 } from "@/lib/products/rules";
+import { registerMediaAsset } from "@/lib/media/consent";
+import { rightsConfirmed } from "@/lib/media/rights";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -50,6 +52,12 @@ export async function POST(req: Request) {
 
   const companyId = String(form.get("companyId") ?? "");
   if (!companyId) return NextResponse.json({ error: "company_required" }, { status: 400 });
+  // Согласие на права (ТЗ ядра 12.7, слайс EK). Нет флага — дверь закрыта: забытый вызов
+  // должен падать, а не грузить молча (правило BE).
+  if (!rightsConfirmed(form.get("rights"))) {
+    return NextResponse.json({ error: "rights_required" }, { status: 400 });
+  }
+
   const slot = String(form.get("slot") ?? "image") as Slot;
   if (slot !== "image" && slot !== "video" && slot !== "audio") {
     return NextResponse.json({ error: "bad_slot" }, { status: 400 });
@@ -94,7 +102,16 @@ export async function POST(req: Request) {
     const dir = join(ROOT, companyId);
     await mkdir(dir, { recursive: true });
     await writeFile(join(dir, `${id}.${ext}`), bytes);
-    urls.push(`/uploads/ads/${companyId}/${id}.${ext}`);
+    const url = `/uploads/ads/${companyId}/${id}.${ext}`;
+    await registerMediaAsset({
+      path: url,
+      kind: slot === "video" ? "VIDEO" : slot === "audio" ? "AUDIO" : "PHOTO",
+      surface: "AD",
+      userId,
+      companyId,
+      bytes: bytes.length,
+    });
+    urls.push(url);
   }
 
   // `url` — первый адрес: его читают прежние вызовы (заставка, звук), и переписывать

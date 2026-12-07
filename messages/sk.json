@@ -85,7 +85,8 @@
       "hint": "Nech namieria fotoaparát svojho telefónu na tento kód — otvorí pozvánku.",
       "close": "Zavrieť"
     },
-    "specialists": "Špecialisti"
+    "specialists": "Špecialisti",
+    "mediaClaim": "Mediálne práva"
   },
   "home": {
     "title": "Vitajte",
@@ -623,7 +624,8 @@
         "pointReports": "Nahlásenia miest",
         "products": "Produktové pasy",
         "ads": "Banerové reklamy",
-        "domainClaims": "Nároky na doménu"
+        "domainClaims": "Nároky na doménu",
+        "mediaClaims": "Mediálne práva"
       },
       "unread": "{count} neprečítaných",
       "spam": {
@@ -707,7 +709,9 @@
         "productClaimed": "výrobca si nárokoval pas",
         "productSuspended": "odstránil pas z katalógu",
         "productRestored": "vrátil pas do katalógu",
-        "productMerged": "označil pas za duplikát"
+        "productMerged": "označil pas za duplikát",
+        "mediaHeld": "Držiteľ práv uplatnil nárok na mediálny súbor — bol skrytý",
+        "mediaRestored": "Nárok bol zamietnutý — materiál je späť"
       },
       "thread": {
         "title": "Korešpondencia",
@@ -783,7 +787,12 @@
         "promoTermsClear": "Promo kód a jeho podmienky sú jasné",
         "domainProofReadable": "Dôkaz o doméne v e-maile je čitateľný a patrí nášmu serveru",
         "senderRepresentsProject": "Odosielateľ skutočne zastupuje projekt, nie iba mailovú schránku",
-        "targetsMatchDomain": "Každá vybraná stránka patrí tejto doméne"
+        "targetsMatchDomain": "Každá vybraná stránka patrí tejto doméne",
+        "claimantIdentified": "Držiteľ práv uviedol svoju totožnosť a spôsob kontaktu",
+        "rightsEvidence": "Existuje overiteľný dôkaz o právach",
+        "materialMatchesClaim": "Nárokovaný súbor je tým, ktorý je predmetom sporu",
+        "uploaderAnswered": "Osoba, ktorá ho nahrala, odpovedala",
+        "noAbuseSigns": "Žiadne známky zneužívania formulára"
       },
       "checklist": {
         "title": "Kontroly",
@@ -877,7 +886,8 @@
           "invalid": "Žiadosť sa v aktuálnej podobe nedá zverejniť.",
           "no_targets": "Zaškrtnite aspoň jednu stránku v sekcii vyššie.",
           "email_failed": "Uvítací e‑mail sa nepodarilo odoslať — nič nebolo odovzdané.",
-          "already_decided": "O nároku už bolo rozhodnuté."
+          "already_decided": "O nároku už bolo rozhodnuté.",
+          "reason_required": "Napíšte dôvod — osoba, ktorá nahrala súbor, si ho prečíta"
         },
         "pointReport": {
           "approve": "Potvrdiť nahlásenia — odstrániť miesto z mapy",
@@ -903,6 +913,10 @@
         "domainClaim": {
           "approve": "Odovzdať stránky (odošle uvítací e‑mail)",
           "reject": "Zamietnuť nárok"
+        },
+        "mediaClaim": {
+          "approve": "Potvrdiť nárok — súbor zostane skrytý",
+          "reject": "Zamietnuť nárok — vrátiť súbor späť"
         }
       },
       "reports": {
@@ -1011,6 +1025,46 @@
           "forbidden": "Nemáte oprávnenie k tejto fronte.",
           "failed": "Nepodarilo sa uložiť."
         }
+      },
+      "media": {
+        "title": "Materiál",
+        "summary": "{basis} — súbor je skrytý",
+        "hiddenNow": "Súbor je skrytý a neposkytuje sa",
+        "hiddenHint": "Odkaz bol odstránený z objektu a súbor bol presunutý mimo verejného koreňa. Zamietnite nárok a oboje sa vrátia; potvrďte ho a zostanú tak, ako sú.",
+        "material": "Materiál predmetom nároku",
+        "openFile": "Otvoriť súbor",
+        "noFile": "Súbor nebol na disku, keď nárok dorazil — odkaz mohol byť skôr ručne odstránený.",
+        "uploaderUnknown": "neznáme — súbor je starší ako register súhlasov",
+        "noConsent": "bez záznamu o súhlase",
+        "noRefs": "Na súbor neodkazoval žiadny objekt — skrytý bol len samotný súbor.",
+        "field": {
+          "path": "Adresa",
+          "basis": "Nárokované ako",
+          "claimant": "Držiteľ práv",
+          "signature": "Podpis",
+          "uploader": "Nahrávajúci",
+          "consent": "Verzia súhlasu",
+          "statement": "Prečo im patrí",
+          "where": "Kde bolo umiestnené"
+        },
+        "basis": {
+          "OWN_PHOTO": "Ich fotografia",
+          "OWN_VIDEO": "Ich video",
+          "OWN_AUDIO": "Ich audio",
+          "TRADEMARK": "Ich ochranná známka",
+          "OTHER": "Iné právo"
+        },
+        "refs": {
+          "PRODUCT_PHOTO": "Fotografia pasu",
+          "PRODUCT_VIDEO": "Video pasu",
+          "PRODUCT_AUDIO": "Zvuková kapitola pasu",
+          "REVIEW_PHOTO": "Fotografia zákazníckej recenzie",
+          "MINI_PHOTO": "Fotografia súkromného zaradenia",
+          "MINI_VIDEO": "Video súkromného zaradenia",
+          "AD_SLIDE": "Snímka bannera",
+          "AD_AUDIO": "Hlasový komentár bannera",
+          "COURSE_VIDEO": "Video lekcie kurzu"
+        }
       }
     },
     "bell": {
@@ -1030,7 +1084,8 @@
         "DOMAIN_CLAIM_ENGINEERING": "Projekt nás žiada o pripojenie ich API",
         "REVIEW_REPORTED": "Predávajúci nahlásil recenziu zákazníka",
         "MINI_REPORTED": "Nahlásenie súkromného zaradenia",
-        "PASSPORT_AI_REVIEW": "Kontrola AI žiada ľudské posúdenie pasu"
+        "PASSPORT_AI_REVIEW": "Kontrola AI žiada ľudské posúdenie pasu",
+        "MEDIA_CLAIMED": "Držiteľ práv si nárokuje mediálny súbor"
       }
     },
     "movedToQueues": {
@@ -4189,6 +4244,20 @@
         "subject": "Verzia je uzamknutá: {name}",
         "body": "Blok “{block}” pasu “{name}” bol schválený a jeho verzia je teraz aktívna."
       }
+    },
+    "media": {
+      "held": {
+        "subject": "Váš súbor {file} je skrytý, kým preverujeme nárok na práva",
+        "body": "Držiteľ práv tvrdí, že súbor {file} je jeho. Dočasne sme ho stiahli zo stránok, kým ho skontroluje moderátor — to je pravidlo pre práva k médiám, nie rozhodnutie proti vám. Môžete odpovedať vo vlákne prípadu; ak sa nárok nepotvrdí, súbor sa vráti."
+      },
+      "restored": {
+        "subject": "Nárok na práva k {file} bol zamietnutý",
+        "body": "Nárok k súboru {file} sa nepotvrdil. Materiál je späť na stránke."
+      },
+      "upheld": {
+        "subject": "Nárok na práva k {file} bol potvrdený — súbor zostáva odstránený",
+        "body": "Moderátor preskúmal nárok k súboru {file} a potvrdil ho, takže súbor zostáva zo stránok. Dôvod: {reason}"
+      }
     }
   },
   "captcha": {
@@ -4605,7 +4674,8 @@
       "termsPlace": "Dostupné v {place}",
       "close": "Zavrieť",
       "termsRead": "Prečítať zariadením",
-      "termsStop": "Zastaviť"
+      "termsStop": "Zastaviť",
+      "rightsClaim": "Nárok na práva k tomuto materiálu"
     },
     "reviews": {
       "heading": "Recenzie a otázky",
@@ -4988,7 +5058,8 @@
       "variant_follows_parent": "Variant sa zverejňuje spolu so svojím modelom.",
       "blocks_forbidden": "Ste tu účastníkom pasu a tieto bloky nie sú pre vás otvorené: {blocks}.",
       "not_steward": "Účastníkov pozýva iba vlastník pasu.",
-      "restricted_banned": "Je označená zakázaná skupina: tento pas nie je možné publikovať."
+      "restricted_banned": "Je označená zakázaná skupina: tento pas nie je možné publikovať.",
+      "upload_rights_required": "Pred nahraním začiarknite vyhlásenie o právach."
     },
     "info": {
       "gtin_free": "S týmto čiarovým kódom zatiaľ neexistuje žiadny pas — ste prví.",
@@ -6971,7 +7042,8 @@
       "payload_invalid": "Čakajúce zmeny už neprechádzajú kontrolami. Požiadajte predajcu, aby ich znova odoslal",
       "reason_too_short": "Uveďte dôvod slovami",
       "not_pending": "Pri tejto položke nie je o čom rozhodnúť",
-      "slides_too_many": "Maximálne 8 snímok na položku."
+      "slides_too_many": "Maximálne 8 snímok na položku.",
+      "rights_required": "Pred nahraním zaškrtnite vyhlásenie o právach."
     },
     "fieldEventEnd": "Koniec podujatia",
     "eventEndHint": "Pri jednodňovom podujatí nechajte prázdne.",
@@ -7072,7 +7144,8 @@
       "rejectedReason": "Dôvod: {reason}",
       "submit": "Odoslať na kontrolu",
       "withdraw": "Stiahnuť z kontroly"
-    }
+    },
+    "rightsClaim": "Nárok na práva k tomuto materiálu"
   },
   "forProjects": {
     "kicker": "Pre projekty",
@@ -9065,7 +9138,8 @@
         "forbidden": "Toto zaradenie nie je vaše.",
         "unauth": "Prihláste sa znova.",
         "daily_limit": "Dnes ste nahrali veľa - skúste znova zajtra.",
-        "upstream": "Nahrávanie zlyhalo - skúste znova."
+        "upstream": "Nahrávanie zlyhalo - skúste znova.",
+        "rights_required": "Pred nahraním zaškrtnite vyhlásenie o právach."
       }
     },
     "actions": {
@@ -9463,7 +9537,8 @@
         "upload_failed": "Nahrávanie zlyhalo. Skúste znova.",
         "write_failed": "Súbor sa nepodarilo uložiť.",
         "unauth": "Prihláste sa znova.",
-        "failed": "Nepodarilo sa uložiť."
+        "failed": "Nepodarilo sa uložiť.",
+        "rights_required": "Pred nahraním zaškrtnite vyhlásenie o právach."
       }
     }
   },
@@ -9490,6 +9565,57 @@
       "no_products_right": "V tej spoločnosti nemáte oprávnenie upravovať produkty.",
       "forbidden": "Nedostatočné oprávnenia.",
       "failed": "Nepodarilo sa uložiť."
+    }
+  },
+  "mediaRights": {
+    "consent": "Potvrdzujem, že mám práva k tomuto súboru alebo povolenie ho zverejniť, a povoľujem cloudu Trientes jeho zobrazenie a preklad. Nahratie cudzieho materiálu môže viesť k jeho odstráneniu na základe nároku držiteľa práv."
+  },
+  "mediaClaim": {
+    "title": "Nárok na práva k mediálnemu súboru",
+    "subtitle": "Pre držiteľov práv: povedzte nám, ktorý súbor je váš, a my ho dočasne zneprístupníme, kým ho preverí moderátor.",
+    "howItWorks": "Čo nasleduje: súbor sa okamžite skryje — zmizne zo stránok a prestane sa poskytovať. Osobe, ktorá ho nahrala, sa hneď odošle oznámenie a môže odpovedať. Moderátor rozhodne do troch pracovných dní: nárok sa uzná a súbor zostane skrytý, alebo sa zamietne a súbor sa vráti. Vedomé podanie nepravdivého nároku je samo o sebe porušením.",
+    "preview": "Súbor, na ktorý uplatňujete nárok",
+    "pathHint": "Vložte adresu súboru: dlhšie podržte prst na fotografii a vyberte «Kopírovať adresu obrázka». Nárokovať možno len súbory hostované na trientes.org.",
+    "field": {
+      "path": "Adresa súboru",
+      "name": "Vaše meno",
+      "email": "Email na kontakt",
+      "org": "Spoločnosť alebo agentúra (ak je)",
+      "basis": "Čo si nárokujete",
+      "statement": "Prečo je váš",
+      "signature": "Podpis — napíšte svoje meno"
+    },
+    "basis": {
+      "OWN_PHOTO": "Moja fotografia",
+      "OWN_VIDEO": "Moje video",
+      "OWN_AUDIO": "Moje audio",
+      "TRADEMARK": "Moja ochranná známka alebo logo",
+      "OTHER": "Iné právo"
+    },
+    "statementHint": "Kde je originál zverejnený, kedy bol vytvorený, kto ho vytvoril — čokoľvek, čo možno overiť.",
+    "declaration": "Vyhlasujem na vlastnú zodpovednosť, že vyššie uvedené informácie sú pravdivé a že som držiteľ práv alebo konám v ich mene.",
+    "send": "Odoslať nárok",
+    "sending": "Odosielanie…",
+    "sentTitle": "Nárok bol prijatý a súbor je skrytý",
+    "sentBody": "Moderátor sa tým bude zaoberať do troch pracovných dní. O výsledku neodpovedáme: ak je nárok uznaný, súbor zostane mimo stránky, ak je zamietnutý, vráti sa späť.",
+    "noReply": "Na nároky neodpovedáme e‑mailom — adresa je tam len pre prípad, že sa vás moderátor potrebuje na niečo spýtať.",
+    "err": {
+      "path_unknown": "Túto adresu nepoznáme. Skopírujte adresu samotného súboru, ktorý je hosťovaný na trientes.org.",
+      "name_required": "Zadajte svoje meno.",
+      "email_invalid": "Zadajte e‑mail, na ktorom vás zastihneme.",
+      "basis_invalid": "Vyberte, čo si nárokujete.",
+      "statement_required": "V pár slovách uveďte, prečo je súbor váš.",
+      "statement_too_long": "Text je príliš dlhý.",
+      "signature_required": "Zadajte svoje meno ako podpis.",
+      "declaration_required": "Zaškrtnite vyhlásenie — nárok je vyhlásenie, nie klik.",
+      "already_held": "Tento súbor je už skrytý na základe skoršieho nároku — nič ďalšie netreba.",
+      "too_soon": "Už ste dnes uplatnili nárok na tento súbor.",
+      "too_many": "Z tejto adresy dnes prišlo príliš veľa nárokov. Skúste znova zajtra.",
+      "captcha_required": "Zložte značku, aby ste ukázali, že nie ste robot.",
+      "captcha_invalid": "Značka ešte nie je na mieste.",
+      "captcha_too_fast": "Bolo to príliš rýchle — zložte značku znova.",
+      "captcha_expired": "Overenie vypršalo — zložte značku znova.",
+      "failed": "Niečo sa pokazilo. Skúste znova."
     }
   }
 }

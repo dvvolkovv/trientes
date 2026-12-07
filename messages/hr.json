@@ -85,7 +85,8 @@
       "hint": "Neka usmjere kameru telefona na ovaj kod — otvorit će se pozivnica.",
       "close": "Zatvori"
     },
-    "specialists": "Stručnjaci"
+    "specialists": "Stručnjaci",
+    "mediaClaim": "Autorska prava"
   },
   "home": {
     "title": "Dobrodošli",
@@ -623,7 +624,8 @@
         "pointReports": "Izvješća o lokacijama",
         "products": "Putovnice proizvoda",
         "ads": "Baner oglasi",
-        "domainClaims": "Zahtjevi za domenu"
+        "domainClaims": "Zahtjevi za domenu",
+        "mediaClaims": "Autorska prava"
       },
       "unread": "{count} nepročitanih",
       "spam": {
@@ -707,7 +709,9 @@
         "productClaimed": "proizvođač je preuzeo vlasništvo nad putovnicom",
         "productSuspended": "uklonjena putovnica iz kataloga",
         "productRestored": "vraćena putovnica u katalog",
-        "productMerged": "označena putovnica kao duplikat"
+        "productMerged": "označena putovnica kao duplikat",
+        "mediaHeld": "Nositelj prava je prijavio medijsku datoteku — ona je skrivena",
+        "mediaRestored": "Zahtjev je odbijen — materijal je vraćen"
       },
       "thread": {
         "title": "Korespondencija",
@@ -783,7 +787,12 @@
         "promoTermsClear": "Promotivni kod i njegovi uvjeti su jasni",
         "domainProofReadable": "Dokaz domene u e-poruci je čitljiv i pripada našem poslužitelju",
         "senderRepresentsProject": "Pošiljatelj doista predstavlja projekt, a ne samo adresu e-pošte",
-        "targetsMatchDomain": "Svaka odabrana stranica pripada ovoj domeni"
+        "targetsMatchDomain": "Svaka odabrana stranica pripada ovoj domeni",
+        "claimantIdentified": "Nositelj prava je naveo svoj identitet i način kontaktiranja",
+        "rightsEvidence": "Postoji provjerljiv dokaz o pravima",
+        "materialMatchesClaim": "Prijavljena datoteka je ona koja je predmet spora",
+        "uploaderAnswered": "Osoba koja ju je prenijela odgovorila je",
+        "noAbuseSigns": "Nema znakova zlouporabe obrasca"
       },
       "checklist": {
         "title": "Provjere",
@@ -877,7 +886,8 @@
           "invalid": "Prijavu nije moguće objaviti u ovom obliku.",
           "no_targets": "Označite barem jednu stranicu u odjeljku iznad.",
           "email_failed": "Pozdravno pismo nije bilo moguće poslati — ništa nije predano.",
-          "already_decided": "Zahtjev je već riješen."
+          "already_decided": "Zahtjev je već riješen.",
+          "reason_required": "Napišite razlog — osoba koja je prenijela datoteku će ga pročitati"
         },
         "pointReport": {
           "approve": "Potvrditi prijave — ukloniti lokaciju s karte",
@@ -903,6 +913,10 @@
         "domainClaim": {
           "approve": "Predajte stranice (šalje pozdravno pismo)",
           "reject": "Odbijte zahtjev"
+        },
+        "mediaClaim": {
+          "approve": "Potvrditi zahtjev — datoteka ostaje skrivena",
+          "reject": "Odbiti zahtjev — vratiti datoteku"
         }
       },
       "reports": {
@@ -1011,6 +1025,46 @@
           "forbidden": "Nemate pravo pristupa ovom redu.",
           "failed": "Nije moguće spremiti."
         }
+      },
+      "media": {
+        "title": "Materijal",
+        "summary": "{basis} — datoteka je skrivena",
+        "hiddenNow": "Datoteka je skrivena i se ne poslužuje",
+        "hiddenHint": "Referenca je uklonjena iz objekta, a datoteka premještena iz javnog korijena. Odbacite zahtjev i oboje će se vratiti; potvrdite ga i ostat će kako jest.",
+        "material": "Materijal na koji se zahtjev odnosi",
+        "openFile": "Otvoriti datoteku",
+        "noFile": "Datoteka nije bila na disku kada je zahtjev stigao — referenca je možda ranije ručno uklonjena.",
+        "uploaderUnknown": "nepoznato — datoteka je starija od registra pristanka",
+        "noConsent": "nema evidentiranog pristanka",
+        "noRefs": "Na datoteku se nije pozivao nijedan objekt — skrivena je samo sama datoteka.",
+        "field": {
+          "path": "Adresa",
+          "basis": "Prijavljeno kao",
+          "claimant": "Nositelj prava",
+          "signature": "Potpis",
+          "uploader": "Otpremio",
+          "consent": "Verzija pristanka",
+          "statement": "Zašto je njihovo",
+          "where": "Gdje je stajalo"
+        },
+        "basis": {
+          "OWN_PHOTO": "Njihova fotografija",
+          "OWN_VIDEO": "Njihov video",
+          "OWN_AUDIO": "Njihov audio",
+          "TRADEMARK": "Njihov žig",
+          "OTHER": "Drugo pravo"
+        },
+        "refs": {
+          "PRODUCT_PHOTO": "Fotografija putovnice",
+          "PRODUCT_VIDEO": "Video putovnice",
+          "PRODUCT_AUDIO": "Audio poglavlje putovnice",
+          "REVIEW_PHOTO": "Fotografija recenzije korisnika",
+          "MINI_PHOTO": "Fotografija privatnog uvrštenja",
+          "MINI_VIDEO": "Video privatnog uvrštenja",
+          "AD_SLIDE": "Kadar bannera",
+          "AD_AUDIO": "Govorna pratnja bannera",
+          "COURSE_VIDEO": "Video lekcije tečaja"
+        }
       }
     },
     "bell": {
@@ -1030,7 +1084,8 @@
         "DOMAIN_CLAIM_ENGINEERING": "Projekt traži da povežemo njihov API",
         "REVIEW_REPORTED": "Prodavatelj prijavljuje recenziju kupca",
         "MINI_REPORTED": "Prijava privatnog uvrštenja",
-        "PASSPORT_AI_REVIEW": "AI provjera traži ljudski pregled putovnice"
+        "PASSPORT_AI_REVIEW": "AI provjera traži ljudski pregled putovnice",
+        "MEDIA_CLAIMED": "Nositelj prava polaže pravo na medijsku datoteku"
       }
     },
     "movedToQueues": {
@@ -4189,6 +4244,20 @@
         "subject": "Verzija je zaključana: {name}",
         "body": "Blok “{block}” putovnice “{name}” je odobren i ta je verzija sada aktivna."
       }
+    },
+    "media": {
+      "held": {
+        "subject": "Vaša datoteka {file} je skrivena dok razmatramo zahtjev za prava",
+        "body": "Nositelj prava tvrdi da je datoteka {file} njihova. Uklonili smo je sa stranica dok je moderator ne pregleda — to je pravilo za prava na medijima, a ne odluka protiv vas. Možete odgovoriti u niti predmeta; ako se zahtjev ne potvrdi, datoteka će se vratiti."
+      },
+      "restored": {
+        "subject": "Zahtjev za prava na {file} je odbačen",
+        "body": "Zahtjev na datoteku {file} nije se potvrdio. Materijal je vraćen na stranicu."
+      },
+      "upheld": {
+        "subject": "Zahtjev za prava na {file} je potvrđen — datoteka ostaje uklonjena",
+        "body": "Moderator je pregledao zahtjev za datoteku {file} i potvrdio ga, pa datoteka ostaje uklonjena sa stranica. Razlog: {reason}"
+      }
     }
   },
   "captcha": {
@@ -4605,7 +4674,8 @@
       "termsPlace": "Dostupno u {place}",
       "close": "Zatvori",
       "termsRead": "Pročitaj uređajem",
-      "termsStop": "Zaustavi"
+      "termsStop": "Zaustavi",
+      "rightsClaim": "Zahtjev za prava na ovom materijalu"
     },
     "reviews": {
       "heading": "Recenzije i pitanja",
@@ -4988,7 +5058,8 @@
       "variant_follows_parent": "Varijanta se objavljuje zajedno s modelom",
       "blocks_forbidden": "Ovdje ste sudionik putovnice i ovi blokovi vam nisu otvoreni: {blocks}.",
       "not_steward": "Samo vlasnik putovnice poziva sudionike.",
-      "restricted_banned": "Označena je zabranjena skupina: ova se putovnica ne može objaviti."
+      "restricted_banned": "Označena je zabranjena skupina: ova se putovnica ne može objaviti.",
+      "upload_rights_required": "Označite izjavu o pravima prije učitavanja."
     },
     "info": {
       "gtin_free": "Još nema putovnice s ovim barkodom — vi ste prvi.",
@@ -6971,7 +7042,8 @@
       "payload_invalid": "Promjene na čekanju više ne prolaze provjere. Zamolite prodavatelja da ih ponovno pošalje.",
       "reason_too_short": "Napišite razlog riječima.",
       "not_pending": "Nema o čemu odlučiti za ovu stavku.",
-      "slides_too_many": "Do 8 slajdova po stavci."
+      "slides_too_many": "Do 8 slajdova po stavci.",
+      "rights_required": "Označite izjavu o pravima prije učitavanja."
     },
     "fieldEventEnd": "Završetak događaja",
     "eventEndHint": "Ostavite prazno za jednodnevni događaj.",
@@ -7072,7 +7144,8 @@
       "rejectedReason": "Razlog: {reason}",
       "submit": "Poslati na pregled",
       "withdraw": "Povući s pregleda"
-    }
+    },
+    "rightsClaim": "Zahtjev za prava na ovom materijalu"
   },
   "forProjects": {
     "kicker": "Za projekte",
@@ -9065,7 +9138,8 @@
         "forbidden": "Ovo uvrštenje nije vaše.",
         "unauth": "Prijavite se ponovno.",
         "daily_limit": "Danas ste učitali mnogo - pokušajte sutra.",
-        "upstream": "Prijenos nije uspio - pokušajte ponovno."
+        "upstream": "Prijenos nije uspio - pokušajte ponovno.",
+        "rights_required": "Označite izjavu o pravima prije učitavanja."
       }
     },
     "actions": {
@@ -9463,7 +9537,8 @@
         "upload_failed": "Prijenos nije uspio. Pokušajte ponovno.",
         "write_failed": "Nije bilo moguće spremiti datoteku.",
         "unauth": "Prijavite se ponovno.",
-        "failed": "Nije bilo moguće spremiti."
+        "failed": "Nije bilo moguće spremiti.",
+        "rights_required": "Označite izjavu o pravima prije učitavanja."
       }
     }
   },
@@ -9490,6 +9565,57 @@
       "no_products_right": "U toj tvrtki nemate pravo uređivati proizvode.",
       "forbidden": "Nedovoljno prava.",
       "failed": "Nije moguće spremiti."
+    }
+  },
+  "mediaRights": {
+    "consent": "Potvrđujem da posjedujem prava na ovu datoteku ili imam dopuštenje za njezino objavljivanje te dopuštam oblaku Trientes da je prikazuje i prevodi. Učitavanje tuđeg materijala može dovesti do uklanjanja na zahtjev nositelja prava."
+  },
+  "mediaClaim": {
+    "title": "Zahtjev za prava na medijskoj datoteci",
+    "subtitle": "Za nositelje prava: recite nam koja je datoteka vaša i uklonit ćemo je dok je moderator ne pregleda.",
+    "howItWorks": "Što se događa dalje: datoteka se odmah skriva — nestaje sa stranica i prestaje se posluživati. Osoba koja ju je učitala odmah je obaviještena i može odgovoriti. Moderator odlučuje u roku od tri radna dana: zahtjev se usvaja i datoteka ostaje uklonjena ili se odbija i datoteka se vraća. Namjerno lažni zahtjev predstavlja kršenje.",
+    "preview": "Datoteka na koju podnosite zahtjev",
+    "pathHint": "Zalijepite adresu datoteke: dugo pritisnite fotografiju i odaberite «Kopiraj adresu slike». Zahtjev je moguć samo za datoteke smještene na trientes.org.",
+    "field": {
+      "path": "Adresa datoteke",
+      "name": "Vaše ime",
+      "email": "Email za kontakt",
+      "org": "Tvrtka ili agencija (ako postoji)",
+      "basis": "Osnova zahtjeva",
+      "statement": "Zašto je vaše",
+      "signature": "Potpis — upišite svoje ime"
+    },
+    "basis": {
+      "OWN_PHOTO": "Moja fotografija",
+      "OWN_VIDEO": "Moj videozapis",
+      "OWN_AUDIO": "Moj audiozapis",
+      "TRADEMARK": "Moj zaštitni znak ili logo",
+      "OTHER": "Drugo pravo"
+    },
+    "statementHint": "Gdje je izvorno objavljeno, kada je izrađeno, tko ga je izradio — bilo što što se može provjeriti.",
+    "declaration": "Izjavljujem, pod svojom odgovornošću, da su gornji podaci istiniti i da sam nositelj prava ili djelujem u njihovo ime.",
+    "send": "Pošaljite zahtjev",
+    "sending": "Slanje…",
+    "sentTitle": "Zahtjev je prihvaćen i datoteka je skrivena",
+    "sentBody": "Moderator će ga pregledati u roku od tri radna dana. Ne javljamo ishod: ako je zahtjev uvažen, datoteka ostaje uklonjena sa stranice, ako je odbijen vraća se.",
+    "noReply": "Na zahtjeve ne odgovaramo e‑poštom — adresa služi samo ako vam moderator treba nešto pitati.",
+    "err": {
+      "path_unknown": "Ne prepoznajemo ovu adresu. Kopirajte adresu same datoteke, smještene na trientes.org.",
+      "name_required": "Upišite svoje ime.",
+      "email_invalid": "Upišite adresu e‑pošte na kojoj vas možemo kontaktirati.",
+      "basis_invalid": "Odaberite na što polažete pravo.",
+      "statement_required": "U nekoliko riječi recite zašto je datoteka vaša.",
+      "statement_too_long": "Tekst je predugačak.",
+      "signature_required": "Upišite svoje ime kao potpis.",
+      "declaration_required": "Označite izjavu — zahtjev je izjava, a ne klik.",
+      "already_held": "Ova je datoteka već skrivena ranijim zahtjevom — ništa više nije potrebno.",
+      "too_soon": "Za ovu ste datoteku već danas podnijeli zahtjev.",
+      "too_many": "Previše zahtjeva s ove adrese danas. Pokušajte ponovno sutra.",
+      "captcha_required": "Sastavite oznaku kako biste pokazali da niste robot.",
+      "captcha_invalid": "Oznaka još nije na mjestu.",
+      "captcha_too_fast": "Bilo je prebrzo — ponovno sastavite oznaku.",
+      "captcha_expired": "Provjera je istekla — ponovno sastavite oznaku.",
+      "failed": "Nešto je pošlo po zlu. Pokušajte ponovno."
     }
   }
 }

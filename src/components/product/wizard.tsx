@@ -48,6 +48,7 @@ import { AiCheckPanel, AiFindingsProvider, useAiCheck, type StoredAiCheck } from
 import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY, ADMIN_TILE_CHOICE } from "@/lib/admin-ui";
 import { MemberInviteForm } from "@/components/product/members-manager";
 import { findRubricById, rubricFields, type RubricNode } from "@/lib/rubrics/tree";
+import { MediaRightsConsent } from "@/components/media/rights-consent";
 
 export type WizardTarget = {
   id: string;
@@ -170,7 +171,7 @@ export function ProductWizard({
     ai.markStale();
     setV((prev) => ({ ...prev, [key]: value }));
   };
-  const { upload, uploading, mediaError } = useProductMedia(companyId, v, set);
+  const { upload, uploading, rights, setRights, mediaError } = useProductMedia(companyId, v, set);
 
   const shownKind = mode === "sell" ? sellRow?.kind ?? "GOODS" : v.kind;
   // Допустимые виды называет направление справочника (слайс DX): плавание онлайн не
@@ -574,7 +575,9 @@ export function ProductWizard({
                   узнать об этом до того, как наберёт весь паспорт. */}
               <RestrictionsSection v={v} set={set} />
               <WarrantySection v={v} set={set} />
-              <PhotosSection v={v} set={set} upload={upload} />
+              {/* Согласие на права — одно на форму (слайс EK). */}
+              <MediaRightsConsent checked={rights} onChange={setRights} disabled={uploading} />
+              <PhotosSection v={v} set={set} upload={upload} rights={rights} />
             </div>
           ) : null}
 
@@ -588,8 +591,9 @@ export function ProductWizard({
               <TextSection v={v} set={set} field="usage" rows={3} />
               <TextSection v={v} set={set} field="ingredients" rows={3} />
               <AttributesSection v={v} set={set} rubricFields={rFields} />
-              <VideoSection v={v} set={set} upload={upload} />
-              <DocsSection v={v} set={set} upload={upload} />
+              <MediaRightsConsent checked={rights} onChange={setRights} disabled={uploading} />
+              <VideoSection v={v} set={set} upload={upload} rights={rights} />
+              <DocsSection v={v} set={set} upload={upload} rights={rights} />
             </div>
           ) : null}
 

@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
 import { deleteLesson, grantCourseAccess, moveLesson, revokeCourseAccess, saveLesson } from "@/app/actions/courses";
 import { MAX_LESSONS, MAX_LESSON_BYTES } from "@/lib/courses/rules";
+import { MediaRightsConsent } from "@/components/media/rights-consent";
 
 /**
  * Уроки курса и выданные доступы глазами продавца (слайс EC).
@@ -68,6 +69,11 @@ export function CourseStudio({
   const [reason, setReason] = useState("");
   const fileRef = useRef<HTMLInputElement | null>(null);
   const [uploadFor, setUploadFor] = useState<string | null>(null);
+  /**
+   * Согласие на права (слайс EK). У курса оно особенно к месту: уроки — файлы продавца,
+   * и продавать курс вправе только их владелец (правило EC).
+   */
+  const [rights, setRights] = useState(false);
 
   const field = "w-full rounded-md border border-hairline bg-card px-3 py-2 text-sm";
   const label = "mb-1 block text-[11px] uppercase tracking-wider text-muted";
@@ -107,7 +113,7 @@ export function CourseStudio({
     setDone(null);
     try {
       const res = await fetch(
-        `/api/course-video/upload?companyId=${encodeURIComponent(companyId)}&lessonId=${encodeURIComponent(lessonId)}`,
+        `/api/course-video/upload?companyId=${encodeURIComponent(companyId)}&lessonId=${encodeURIComponent(lessonId)}&rights=1`,
         { method: "POST", body: file, headers: { "content-type": "application/octet-stream" } },
       );
       const data = (await res.json().catch(() => ({}))) as { error?: string };
@@ -169,7 +175,7 @@ export function CourseStudio({
               <button
                 type="button"
                 className={ADMIN_BUTTON_SECONDARY}
-                disabled={busy !== null}
+                disabled={busy !== null || !rights}
                 onClick={() => {
                   setUploadFor(l.id);
                   fileRef.current?.click();
@@ -203,6 +209,10 @@ export function CourseStudio({
           </li>
         ))}
       </ul>
+
+      <div className="mt-3">
+        <MediaRightsConsent checked={rights} onChange={setRights} disabled={busy !== null} />
+      </div>
 
       <input
         ref={fileRef}

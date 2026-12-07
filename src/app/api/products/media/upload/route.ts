@@ -6,6 +6,8 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { MAX_DOC_BYTES, MAX_PHOTO_BYTES, MAX_VIDEO_BYTES, isMp4 } from "@/lib/products/rules";
 import { MAX_AUDIO_BYTES } from "@/lib/products/audio";
+import { registerMediaAsset } from "@/lib/media/consent";
+import { rightsConfirmed } from "@/lib/media/rights";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -47,6 +49,13 @@ export async function POST(req: Request) {
 
   const form = await req.formData().catch(() => null);
   if (!form) return NextResponse.json({ error: "bad_form" }, { status: 400 });
+
+
+  // Согласие на права (ТЗ ядра 12.7, слайс EK). Нет флага — дверь закрыта: забытый вызов
+  // должен падать, а не грузить молча (правило BE).
+  if (!rightsConfirmed(form.get("rights"))) {
+    return NextResponse.json({ error: "rights_required" }, { status: 400 });
+  }
 
   const companyId = String(form.get("companyId") ?? "");
   if (!companyId) return NextResponse.json({ error: "company_required" }, { status: 400 });
@@ -109,9 +118,19 @@ export async function POST(req: Request) {
   await mkdir(dir, { recursive: true });
   await writeFile(join(dir, `${id}.${ext}`), bytes);
 
+  const url = `/uploads/products/${companyId}/${id}.${ext}`;
+  await registerMediaAsset({
+    path: url,
+    kind: slot === "video" ? "VIDEO" : slot === "audio" ? "AUDIO" : slot === "document" ? "DOCUMENT" : "PHOTO",
+    surface: "PRODUCT",
+    userId,
+    companyId,
+    bytes: bytes.length,
+  });
+
   return NextResponse.json({
     ok: true,
-    url: `/uploads/products/${companyId}/${id}.${ext}`,
+    url,
     size: bytes.length,
     filename: file.name,
   });

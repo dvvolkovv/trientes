@@ -37,6 +37,7 @@ export const SUBJECT_QUEUES: Record<CaseSubjectType, QueueKey[]> = {
   PRODUCT_REPORT: ["products"],
   COMPANY_AD: ["ads"],
   DOMAIN_CLAIM: ["domainClaims"],
+  MEDIA_CLAIM: ["mediaClaims"],
 };
 
 export const ACCESS_MAP: Requirement[] = [
@@ -73,6 +74,7 @@ export const ACCESS_MAP: Requirement[] = [
   { key: "coinRequestDecision", need: "APPROVE", queues: ["coinRequests"] },
   { key: "adDecision", need: "APPROVE", queues: ["ads"] },
   { key: "domainClaimDecision", need: "APPROVE", queues: ["domainClaims"] },
+  { key: "mediaClaimDecision", need: "APPROVE", queues: ["mediaClaims"] },
 
   { key: "adminHistoryCoinCards", need: "VIEW", queues: ["coinCards"] },
   { key: "adminHistoryBusiness", need: "VIEW", queues: ["companies", "points", "kyb"] },

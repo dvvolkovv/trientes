@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { AD_VOICES, AD_VOICE_STYLES, AD_VOICE_DEFAULT, AD_VOICE_STYLE_DEFAULT } from "@/lib/ads/rules";
 import { removeProductAudio, setProductAudio } from "@/app/actions/product-audio";
 import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
+import { MediaRightsConsent } from "@/components/media/rights-consent";
 
 /**
  * Студия аудиоверсии паспорта (ТЗ WPP 5.1), слайс DL.
@@ -63,6 +64,8 @@ export function ProductAudioStudio({
   const [, start] = useTransition();
   const fileRef = useRef<HTMLInputElement | null>(null);
   const [uploadFor, setUploadFor] = useState<string | null>(null);
+  /** Согласие на права для своей записи (слайс EK): синтезу оно не нужно, файлу нужно. */
+  const [rights, setRights] = useState(false);
 
   const field = "w-full rounded-md border border-hairline bg-card px-3 py-2 text-sm";
   const label = "mb-1 block text-[11px] uppercase tracking-wider text-muted";
@@ -117,6 +120,7 @@ export function ProductAudioStudio({
       form.set("companyId", companyId);
       form.set("slot", "audio");
       form.set("file", file);
+      form.set("rights", "1");
       const res = await fetch("/api/products/media/upload", { method: "POST", body: form });
       const data = (await res.json().catch(() => null)) as
         | { ok?: boolean; url?: string; size?: number; error?: string }
@@ -227,7 +231,7 @@ export function ProductAudioStudio({
               <button
                 type="button"
                 className={ADMIN_BUTTON_SECONDARY}
-                disabled={busy === c.chapter}
+                disabled={busy === c.chapter || !rights}
                 onClick={() => {
                   setUploadFor(c.chapter);
                   fileRef.current?.click();
@@ -251,6 +255,10 @@ export function ProductAudioStudio({
           </li>
         ))}
       </ul>
+
+      <div className="mt-3">
+        <MediaRightsConsent checked={rights} onChange={setRights} disabled={busy !== null} />
+      </div>
 
       <input
         ref={fileRef}

@@ -58,6 +58,8 @@ const KEYS: Record<CaseEventKind, string> = {
   PRODUCT_SUSPENDED: "productSuspended",
   PRODUCT_RESTORED: "productRestored",
   PRODUCT_MERGED: "productMerged",
+  MEDIA_HELD: "mediaHeld",
+  MEDIA_RESTORED: "mediaRestored",
 };
 
 /** Событие → ключ перевода `admin.case.journal.<key>` и его параметры. */

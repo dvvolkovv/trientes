@@ -24,6 +24,7 @@ import {
 import { AiCheckPanel, AiFindingsProvider, useAiCheck, type StoredAiCheck } from "@/components/product/ai-check";
 import type { ProductFormValues } from "@/lib/products/form-values";
 import { findRubricById, rubricFields, type RubricNode } from "@/lib/rubrics/tree";
+import { MediaRightsConsent } from "@/components/media/rights-consent";
 
 export type { ProductFormValues };
 
@@ -84,7 +85,7 @@ export function ProductForm({
     setV((prev) => ({ ...prev, [key]: value }));
   };
 
-  const { upload, uploading, mediaError } = useProductMedia(companyId, v, set);
+  const { upload, uploading, rights, setRights, mediaError } = useProductMedia(companyId, v, set);
 
   // Шаблон выбранного направления: он сильнее категории, и считается в браузере по тому
   // же чистому правилу, которым сервер проверяет присланные значения.
@@ -230,11 +231,15 @@ export function ProductForm({
         <AttributesSection v={v} set={set} rubricFields={rFields} />
       </Block>
       <Block open={opened("media")}>
-        <PhotosSection v={v} set={set} upload={upload} />
-        <VideoSection v={v} set={set} upload={upload} />
+        {/* Согласие на права — одно на форму (слайс EK): без него поля выбора файла
+            погашены, и маршрут загрузки отвечает `rights_required`. */}
+        <MediaRightsConsent checked={rights} onChange={setRights} disabled={uploading} />
+        <PhotosSection v={v} set={set} upload={upload} rights={rights} />
+        <VideoSection v={v} set={set} upload={upload} rights={rights} />
       </Block>
       <Block open={opened("documents")}>
-        <DocsSection v={v} set={set} upload={upload} />
+        <MediaRightsConsent checked={rights} onChange={setRights} disabled={uploading} />
+        <DocsSection v={v} set={set} upload={upload} rights={rights} />
       </Block>
 
       {shown ? (

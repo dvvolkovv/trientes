@@ -4,6 +4,7 @@ import { useRef, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { saveReview, deleteReview } from "@/app/actions/reviews";
 import { ADMIN_BUTTON } from "@/lib/admin-ui";
+import { MediaRightsConsent } from "@/components/media/rights-consent";
 
 /**
  * Форма отзыва покупателя (слайс DM). Показывается **только** тому, у кого есть
@@ -46,6 +47,8 @@ export function ReviewForm({
   const [stars, setStars] = useState(existing?.stars ?? 0);
   const [body, setBody] = useState(existing?.body ?? "");
   const [photos, setPhotos] = useState<{ url: string }[]>(existing?.photos ?? []);
+  /** Согласие на права (слайс EK): без него кадр не грузится и маршрут его не примет. */
+  const [rights, setRights] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -70,6 +73,7 @@ export function ReviewForm({
         const form = new FormData();
         form.set("productId", productId);
         form.set("file", file);
+        form.set("rights", "1");
         const res = await fetch("/api/review-photo/upload", { method: "POST", body: form });
         const data = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
         if (!res.ok || !data.url) {
@@ -183,18 +187,25 @@ export function ReviewForm({
       ) : null}
 
       {!locked ? (
-        <div className="flex flex-wrap gap-2 mb-3">
-          <label className={`${ADMIN_BUTTON} cursor-pointer`}>
-            {uploading ? t("uploading") : t("addPhoto")}
-            <input
-              ref={fileRef}
-              type="file"
-              accept="image/png,image/jpeg,image/webp"
-              multiple
-              className="hidden"
-              onChange={(e) => void addPhotos(e.target.files)}
-            />
-          </label>
+        <div className="space-y-2 mb-3">
+          <MediaRightsConsent checked={rights} onChange={setRights} disabled={uploading} />
+          <div className="flex flex-wrap gap-2">
+            {rights ? (
+              <label className={`${ADMIN_BUTTON} cursor-pointer`}>
+                {uploading ? t("uploading") : t("addPhoto")}
+                <input
+                  ref={fileRef}
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  multiple
+                  className="hidden"
+                  onChange={(e) => void addPhotos(e.target.files)}
+                />
+              </label>
+            ) : (
+              <span className={`${ADMIN_BUTTON} opacity-50`}>{t("addPhoto")}</span>
+            )}
+          </div>
         </div>
       ) : null}
 

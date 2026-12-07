@@ -314,6 +314,24 @@ export function PassportScreen({
         </div>
       ) : null}
 
+      {/*
+        Права на материал (ТЗ ядра 12.7, слайс EK). Ссылка несёт **показанный сейчас**
+        кадр, а не первый: правообладатель заявляет права на то, что видит, и
+        подставленный не тот файл скрыл бы невиновный кадр.
+      */}
+      {channel === "overview" && (playingVideo ? videoUrl : photos[photo]?.url) ? (
+        <div className="mt-2">
+          <Link
+            href={`/${locale}/media-claim?a=${encodeURIComponent(
+              (playingVideo ? videoUrl : photos[photo]?.url) ?? "",
+            )}`}
+            className="text-[11.5px] text-muted underline decoration-dotted"
+          >
+            {t("rightsClaim")}
+          </Link>
+        </div>
+      ) : null}
+
       {channel === "listen" ? (
         <div className="mt-3">
           <div className="flex flex-wrap gap-2">

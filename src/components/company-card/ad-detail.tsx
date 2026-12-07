@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 import type { CardAd } from "@/lib/company-card/view";
 import { adSlides } from "@/lib/ads/rules";
 
@@ -22,6 +22,7 @@ export function AdDetail({ ad }: { ad: CardAd }) {
   const t = useTranslations("companyCard");
   const ta = useTranslations("adPage");
   const format = useFormatter();
+  const locale = useLocale();
   const [playing, setPlaying] = useState(false);
   /** Какой кадр открыт: ролик играет только у него (слайс CE). */
   const [frame, setFrame] = useState(0);
@@ -152,6 +153,20 @@ export function AdDetail({ ad }: { ad: CardAd }) {
                 className={`h-[7px] rounded-full transition-all ${i === frame ? "w-[18px] bg-accent" : "w-[7px] bg-card-alt"}`}
               />
             ))}
+          </div>
+        ) : null}
+        {/*
+          Права на материал (ТЗ ядра 12.7, слайс EK): ссылка несёт **показанный сейчас**
+          кадр — правообладатель заявляет права на то, что видит.
+        */}
+        {slides[frame]?.url ? (
+          <div className="mt-2">
+            <a
+              href={`/${locale}/media-claim?a=${encodeURIComponent(slides[frame].url)}`}
+              className="text-[11.5px] text-muted underline decoration-dotted"
+            >
+              {ta("rightsClaim")}
+            </a>
           </div>
         ) : null}
       </div>

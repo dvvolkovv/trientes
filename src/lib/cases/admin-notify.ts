@@ -18,6 +18,7 @@ const TELEGRAM_LINE: Record<AdminNotificationKind, string> = {
   REVIEW_REPORTED: "⭐ A seller reports a customer review",
   MINI_REPORTED: "🥕 New report on a private listing",
   PASSPORT_AI_REVIEW: "🤖 AI check asks for a human look at a passport",
+  MEDIA_CLAIMED: "⚖️ A rights holder claims a media file — it is already hidden",
 };
 
 export type RaiseInput = {

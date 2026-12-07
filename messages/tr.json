@@ -85,7 +85,8 @@
       "hint": "Telefonlarının kamerasını bu koda doğrultmalarını söyleyin — daveti açar",
       "close": "Kapat"
     },
-    "specialists": "Uzmanlar"
+    "specialists": "Uzmanlar",
+    "mediaClaim": "Medya hakları"
   },
   "home": {
     "title": "Hoş geldiniz",
@@ -623,7 +624,8 @@
         "pointReports": "Nokta raporları",
         "products": "Ürün pasaportları",
         "ads": "Banner reklamları",
-        "domainClaims": "Alan adı talepleri"
+        "domainClaims": "Alan adı talepleri",
+        "mediaClaims": "Medya hakları"
       },
       "unread": "{count} okunmamış",
       "spam": {
@@ -707,7 +709,9 @@
         "productClaimed": "bir üretici pasaportu talep etti",
         "productSuspended": "pasaportu katalogdan kaldırdı",
         "productRestored": "pasaportu kataloğa geri koydu",
-        "productMerged": "pasaportu mükerrer olarak işaretledi"
+        "productMerged": "pasaportu mükerrer olarak işaretledi",
+        "mediaHeld": "Bir hak sahibi bir medya dosyası için talepte bulundu — gizlendi",
+        "mediaRestored": "Talep reddedildi — materyal geri döndü"
       },
       "thread": {
         "title": "Yazışma",
@@ -783,7 +787,12 @@
         "promoTermsClear": "Promosyon kodu ve koşulları net",
         "domainProofReadable": "Mektuptaki alan adı kanıtı okunabilir ve sunucumuza ait",
         "senderRepresentsProject": "Gönderen yalnızca posta kutusu adına değil, gerçekten proje adına konuşuyor",
-        "targetsMatchDomain": "Seçilen her sayfa bu alan adına ait"
+        "targetsMatchDomain": "Seçilen her sayfa bu alan adına ait",
+        "claimantIdentified": "Hak sahibi kimliğini ve kendisine ulaşma yolunu bildirdi",
+        "rightsEvidence": "Haklara ilişkin doğrulanabilir bir gerekçe var",
+        "materialMatchesClaim": "Talep edilen dosya, ihtilaf konusu olan dosyanın kendisi",
+        "uploaderAnswered": "Yükleyen kişi yanıt verdi",
+        "noAbuseSigns": "Formun suistimal edildiğine dair bir belirti yok"
       },
       "checklist": {
         "title": "Kontroller",
@@ -877,7 +886,8 @@
           "invalid": "Başvuru mevcut hâliyle yayımlanamaz.",
           "no_targets": "Yukarıdaki bölümde en az bir sayfayı işaretleyin.",
           "email_failed": "Hoş geldin mektubu gönderilemedi — hiçbir şey devredilmedi.",
-          "already_decided": "Talep zaten karara bağlandı."
+          "already_decided": "Talep zaten karara bağlandı.",
+          "reason_required": "Bir neden yazın — dosyayı yükleyen kişi bunu okuyacak"
         },
         "pointReport": {
           "approve": "Raporları onayla — yeri haritadan kaldır",
@@ -903,6 +913,10 @@
         "domainClaim": {
           "approve": "Sayfaları devret (hoş geldin mektubunu gönderir)",
           "reject": "Talebi reddet"
+        },
+        "mediaClaim": {
+          "approve": "Talebi onayla — dosya gizli kalır",
+          "reject": "Talebi reddet — dosyayı geri getir"
         }
       },
       "reports": {
@@ -1011,6 +1025,46 @@
           "forbidden": "Bu kuyruğa erişim yetkiniz yok.",
           "failed": "Kaydedilemedi."
         }
+      },
+      "media": {
+        "title": "Materyal",
+        "summary": "{basis} — dosya gizli",
+        "hiddenNow": "Dosya gizli ve sunulmuyor",
+        "hiddenHint": "Referans nesneden kaldırıldı ve dosya genel kök dizinin dışına taşındı. Talebi reddederseniz ikisi de geri gelir; onaylarsanız olduğu gibi kalırlar.",
+        "material": "Hak talebi altındaki materyal",
+        "openFile": "Dosyayı aç",
+        "noFile": "Talep geldiğinde dosya diskte yoktu — referans daha önce elle kaldırılmış olabilir.",
+        "uploaderUnknown": "bilinmiyor — dosya onay kayıt defterinden daha eski",
+        "noConsent": "kayıtlarda onay yok",
+        "noRefs": "Dosyaya hiçbir nesne tarafından atıfta bulunulmadı — yalnızca dosyanın kendisi gizlendi",
+        "field": {
+          "path": "Adres",
+          "basis": "Şu olarak iddia edildi",
+          "claimant": "Hak sahibi",
+          "signature": "İmza",
+          "uploader": "Yükleyen",
+          "consent": "Onay sürümü",
+          "statement": "Neden onlara ait",
+          "where": "Nerede yer alıyordu"
+        },
+        "basis": {
+          "OWN_PHOTO": "Kendilerine ait fotoğraf",
+          "OWN_VIDEO": "Kendilerine ait video",
+          "OWN_AUDIO": "Kendilerine ait ses",
+          "TRADEMARK": "Kendilerine ait ticari marka",
+          "OTHER": "Diğer hak"
+        },
+        "refs": {
+          "PRODUCT_PHOTO": "Pasaport fotoğrafı",
+          "PRODUCT_VIDEO": "Pasaport videosu",
+          "PRODUCT_AUDIO": "Pasaport ses bölümü",
+          "REVIEW_PHOTO": "Müşteri inceleme fotoğrafı",
+          "MINI_PHOTO": "Özel ilan fotoğrafı",
+          "MINI_VIDEO": "Özel ilan videosu",
+          "AD_SLIDE": "Banner karesi",
+          "AD_AUDIO": "Banner seslendirmesi",
+          "COURSE_VIDEO": "Kurs ders videosu"
+        }
       }
     },
     "bell": {
@@ -1030,7 +1084,8 @@
         "DOMAIN_CLAIM_ENGINEERING": "Bir proje, API’lerini bağlamamızı istiyor",
         "REVIEW_REPORTED": "Bir satıcı bir müşteri incelemesini bildiriyor",
         "MINI_REPORTED": "Özel bir listeleme raporu",
-        "PASSPORT_AI_REVIEW": "Yapay zekâ kontrolü pasaport için insan incelemesi istiyor"
+        "PASSPORT_AI_REVIEW": "Yapay zekâ kontrolü pasaport için insan incelemesi istiyor",
+        "MEDIA_CLAIMED": "Bir hak sahibi bir medya dosyası üzerinde hak iddia ediyor"
       }
     },
     "movedToQueues": {
@@ -4189,6 +4244,20 @@
         "subject": "Sürüm kilitlendi: {name}",
         "body": "“{name}” pasaportunun “{block}” bloğu onaylandı ve sürümü artık yayındaki sürüm."
       }
+    },
+    "media": {
+      "held": {
+        "subject": "Hak talebini incelerken {file} dosyanız gizlendi",
+        "body": "Bir hak sahibi {file} dosyasının kendilerine ait olduğunu söylüyor. Bir moderatör inceleyene kadar onu sayfalardan kaldırdık — bu, medya hakları kuralıdır, size karşı verilmiş bir karar değildir. Vaka dizisinde yanıt verebilirsiniz; talep geçerli sayılmazsa dosya geri gelir."
+      },
+      "restored": {
+        "subject": "{file} üzerindeki hak talebi reddedildi",
+        "body": "{file} dosyasına yönelik talep geçerli bulunmadı. İçerik sayfaya geri döndü."
+      },
+      "upheld": {
+        "subject": "{file} üzerindeki hak talebi onaylandı — dosya kaldırılmış durumda kalıyor",
+        "body": "Bir moderatör {file} dosyasına yönelik talebi inceledi ve onayladı, bu yüzden dosya sayfalarda görünmüyor. Gerekçe: {reason}"
+      }
     }
   },
   "captcha": {
@@ -4605,7 +4674,8 @@
       "termsPlace": "{place} konumunda mevcut",
       "close": "Kapat",
       "termsRead": "Cihazla oku",
-      "termsStop": "Durdur"
+      "termsStop": "Durdur",
+      "rightsClaim": "Bu materyal üzerinde hak iddiası"
     },
     "reviews": {
       "heading": "Değerlendirmeler ve sorular",
@@ -4988,7 +5058,8 @@
       "variant_follows_parent": "Bir varyant modeliyle birlikte yayımlanır.",
       "blocks_forbidden": "Burada bir pasaport katılımcısısınız ve bu bloklar size açık değil: {blocks}.",
       "not_steward": "Yalnızca pasaportun sahibi katılımcıları davet eder.",
-      "restricted_banned": "Yasaklı bir grup işaretlenmiş: bu pasaport yayımlanamaz."
+      "restricted_banned": "Yasaklı bir grup işaretlenmiş: bu pasaport yayımlanamaz.",
+      "upload_rights_required": "Yüklemeden önce hak bildirimi kutusunu işaretleyin."
     },
     "info": {
       "gtin_free": "Bu barkodla henüz pasaport yok — ilk sizsiniz.",
@@ -6971,7 +7042,8 @@
       "payload_invalid": "Bekleyen değişiklikler artık denetimlerden geçmiyor. Satıcıdan bunları yeniden göndermesini isteyin",
       "reason_too_short": "Nedeni sözcüklerle yazın",
       "not_pending": "Bu öğeyle ilgili karar verilecek bir şey yok",
-      "slides_too_many": "Öğe başına en fazla 8 slayt."
+      "slides_too_many": "Öğe başına en fazla 8 slayt.",
+      "rights_required": "Yüklemeden önce hak bildirimi kutusunu işaretleyin."
     },
     "fieldEventEnd": "Etkinlik bitişi",
     "eventEndHint": "Tek günlük etkinlik için boş bırakın.",
@@ -7072,7 +7144,8 @@
       "rejectedReason": "Gerekçe: {reason}",
       "submit": "İncelemeye gönder",
       "withdraw": "İncelemeden geri çek"
-    }
+    },
+    "rightsClaim": "Bu materyal üzerinde hak iddiası"
   },
   "forProjects": {
     "kicker": "Projeler için",
@@ -9065,7 +9138,8 @@
         "forbidden": "Bu ilan sizin değil.",
         "unauth": "Lütfen tekrar oturum açın.",
         "daily_limit": "Bugün çok yükleme yaptınız - yarın tekrar deneyin.",
-        "upstream": "Yükleme başarısız oldu - tekrar deneyin."
+        "upstream": "Yükleme başarısız oldu - tekrar deneyin.",
+        "rights_required": "Yüklemeden önce haklar beyanını işaretleyin."
       }
     },
     "actions": {
@@ -9463,7 +9537,8 @@
         "upload_failed": "Yükleme başarısız. Tekrar deneyin.",
         "write_failed": "Dosya kaydedilemedi.",
         "unauth": "Yeniden oturum açın.",
-        "failed": "Kaydedilemedi."
+        "failed": "Kaydedilemedi.",
+        "rights_required": "Yüklemeden önce haklar beyanını işaretleyin."
       }
     }
   },
@@ -9490,6 +9565,57 @@
       "no_products_right": "O şirkette ürünleri düzenleme yetkiniz yok.",
       "forbidden": "Yeterli yetkiniz yok.",
       "failed": "Kaydedilemedi."
+    }
+  },
+  "mediaRights": {
+    "consent": "Bu dosyanın haklarına sahip olduğumu veya yayımlama iznim olduğunu onaylıyor ve Trientes bulutunun bunu göstermesine ve çevirmesine izin veriyorum. Başkasına ait materyali yüklemek, hak sahibinin talebi üzerine kaldırılmasına yol açabilir."
+  },
+  "mediaClaim": {
+    "title": "Bir medya dosyası üzerinde hak iddiası",
+    "subtitle": "Hak sahipleri için: Hangi dosyanın size ait olduğunu bize bildirin; bir moderatör incelerken onu yayından kaldıracağız.",
+    "howItWorks": "Sonra ne olur: Dosya derhal gizlenir — sayfalardan kaybolur ve sunulması durur. Yükleyen kişi anında haberdar edilir ve yanıt verebilir. Bir moderatör üç iş günü içinde karar verir: İddia kabul edilir ve dosya yayından kalkmış halde kalır ya da reddedilir ve dosya geri gelir. Kasten asılsız bir iddia başlı başına bir ihlaldir.",
+    "preview": "Hak iddia ettiğiniz dosya",
+    "pathHint": "Dosyanın adresini yapıştırın: fotoğrafa uzun basın ve «Resim adresini kopyala»yı seçin. Yalnızca trientes.org üzerinde barındırılan dosyalar için talepte bulunulabilir.",
+    "field": {
+      "path": "Dosyanın adresi",
+      "name": "Adınız",
+      "email": "Size ulaşabileceğimiz e-posta",
+      "org": "Şirket veya ajans (varsa)",
+      "basis": "Ne iddia ediyorsunuz",
+      "statement": "Neden size ait",
+      "signature": "İmza — adınızı yazın"
+    },
+    "basis": {
+      "OWN_PHOTO": "Fotoğrafım",
+      "OWN_VIDEO": "Videom",
+      "OWN_AUDIO": "Ses kaydım",
+      "TRADEMARK": "Ticari markam veya logom",
+      "OTHER": "Diğer hak"
+    },
+    "statementHint": "Orijinalin nerede yayımlandığı, ne zaman yapıldığı, kimin yaptığı — birinin doğrulayabileceği herhangi bir bilgi.",
+    "declaration": "Yukarıdaki bilgilerin doğru olduğunu ve hak sahibi olduğumu ya da onun adına hareket ettiğimi kendi sorumluluğum altında beyan ediyorum.",
+    "send": "İddia gönder",
+    "sending": "Gönderiliyor…",
+    "sentTitle": "İddia kabul edildi ve dosya gizlendi",
+    "sentBody": "Bir moderatör üç iş günü içinde inceleyecek. Sonuç hakkında geri dönüş yapmıyoruz: İddia kabul edilirse dosya sayfadan uzak kalır, reddedilirse geri gelir.",
+    "noReply": "İddialara e-posta ile yanıt vermiyoruz — bu adres yalnızca bir moderatörün size bir şey sorması gerekirse kullanılır.",
+    "err": {
+      "path_unknown": "Bu adresi tanımıyoruz. trientes.org üzerinde barındırılan dosyanın kendi adresini kopyalayın.",
+      "name_required": "Adınızı yazın.",
+      "email_invalid": "Size ulaşabileceğimiz bir e-posta yazın.",
+      "basis_invalid": "Ne talep ettiğinizi seçin.",
+      "statement_required": "Dosyanın neden size ait olduğunu birkaç kelimeyle söyleyin.",
+      "statement_too_long": "Metin çok uzun.",
+      "signature_required": "İmza olarak adınızı yazın.",
+      "declaration_required": "Beyanı işaretleyin — talep bir beyanattır, tıklama değil.",
+      "already_held": "Bu dosya zaten önceki bir taleple gizlendi — başka bir şeye gerek yok.",
+      "too_soon": "Bugün bu dosyayı zaten talep ettiniz.",
+      "too_many": "Bugün bu adresten çok fazla talep var. Yarın tekrar deneyin.",
+      "captcha_required": "Robot olmadığınızı göstermek için işareti birleştirin.",
+      "captcha_invalid": "İşaret henüz yerinde değil.",
+      "captcha_too_fast": "Bu çok hızlıydı — işareti yeniden birleştirin.",
+      "captcha_expired": "Doğrulamanın süresi doldu — işareti yeniden birleştirin.",
+      "failed": "Bir şeyler ters gitti. Tekrar deneyin."
     }
   }
 }

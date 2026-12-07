@@ -35,6 +35,7 @@ export const ADMIN_SECTIONS = [
   { key: "products", labelKey: "queues.names.products" },
   { key: "ads", labelKey: "queues.names.ads" },
   { key: "domainClaims", labelKey: "queues.names.domainClaims" },
+  { key: "mediaClaims", labelKey: "queues.names.mediaClaims" },
 ] as const satisfies readonly { key: string; labelKey: string }[];
 
 /** Ключи реестра для проверки на запись и чтение. */

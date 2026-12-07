@@ -103,6 +103,16 @@ export async function Footer() {
                   {t("request")}
                 </Link>
               </li>
+              {/* Права на медиа (ТЗ ядра 12.7, слайс EK): одна дверь на все поверхности —
+                  правообладатель приходит со стороны, и в подвале её ищут первым делом. */}
+              <li>
+                <Link
+                  href={`/${locale}/media-claim`}
+                  className="text-muted hover:text-foreground transition-colors"
+                >
+                  {t("mediaClaim")}
+                </Link>
+              </li>
             </ul>
           </div>
 

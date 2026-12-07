@@ -23,7 +23,8 @@ export async function logAdminAction(input: {
     | "Product"
     | "ProductClaim"
     | "CompanyAd"
-    | "Rubric";
+    | "Rubric"
+    | "MediaClaim";
   targetId: string;
   details?: Record<string, unknown>;
 }): Promise<void> {

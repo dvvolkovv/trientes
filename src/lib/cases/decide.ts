@@ -10,6 +10,7 @@ import { approveRequest, rejectRequest } from "@/app/actions/admin-requests";
 import { approveKyb, rejectKyb } from "@/app/actions/kyb";
 import { clearPointReview, suspendPoint } from "@/app/actions/point-supervision";
 import { approveDomainClaim, rejectDomainClaim } from "@/app/actions/domain-claims";
+import { approveMediaClaim, rejectMediaClaimCase } from "@/app/actions/media-claims";
 import {
   approveProductClaim,
   rejectProductClaim,
@@ -124,6 +125,15 @@ export async function applyDecision(input: {
       // оставляет в карусели прежний, уже одобренный материал.
       return normalize(
         approve ? await approveAd({ adId: subjectId }) : await rejectAd({ adId: subjectId, reason, silent }),
+      );
+    case "MEDIA_CLAIM":
+      // «Одобрено» значит «жалоба правообладателя подтверждена»: материал остаётся
+      // скрытым, а файл — в карантине (стирать нельзя, решение бывает оспорено).
+      // «Отклонено» — ссылки и файл возвращаются на место.
+      return normalize(
+        approve
+          ? await approveMediaClaim(subjectId, reason)
+          : await rejectMediaClaimCase(subjectId, reason),
       );
     case "PRODUCT_REPORT":
       // «Одобрено» значит «жалоба подтверждена»: паспорт уходит из каталога.

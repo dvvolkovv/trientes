@@ -40,6 +40,15 @@ export const CHECKLISTS: Record<CaseSubjectType, CheckDef[]> = {
     { key: "sanctionsScreened", required: true },
     { key: "websiteLive", required: false },
   ],
+  // Права на медиа: материал уже скрыт, и вопрос у проверяющего один — довод о правах.
+  // Ответ автора необязателен: он мог промолчать, и молчание решения не держит.
+  MEDIA_CLAIM: [
+    { key: "claimantIdentified", required: true },
+    { key: "rightsEvidence", required: true },
+    { key: "materialMatchesClaim", required: true },
+    { key: "uploaderAnswered", required: false },
+    { key: "noAbuseSigns", required: false },
+  ],
   PRODUCT_REPORT: [
     { key: "reportReproduced", required: true },
     { key: "passportMatchesSource", required: true },

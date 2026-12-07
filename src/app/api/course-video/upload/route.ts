@@ -11,6 +11,8 @@ import { editKind } from "@/lib/products/rules";
 import { COURSE_MEDIA_ROOT, isMp4Head, lessonFilePath, newLessonFileName } from "@/lib/courses/media";
 import { DAILY_LESSON_UPLOADS, MAX_LESSON_BYTES, isCourseKind } from "@/lib/courses/rules";
 import { notifyNewLesson } from "@/lib/courses/notify";
+import { registerMediaAsset } from "@/lib/media/consent";
+import { rightsConfirmed } from "@/lib/media/rights";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -35,6 +37,12 @@ export async function POST(req: Request) {
   const companyId = url.searchParams.get("companyId") ?? "";
   const lessonId = url.searchParams.get("lessonId") ?? "";
   if (!companyId || !lessonId) return NextResponse.json({ error: "bad_request" }, { status: 400 });
+
+  // Согласие на права (ТЗ ядра 12.7, слайс EK). Тело запроса — сам файл, поэтому флаг
+  // приходит в адресе, а не полем формы; дверь без него закрыта (правило BE).
+  if (!rightsConfirmed(url.searchParams.get("rights"))) {
+    return NextResponse.json({ error: "rights_required" }, { status: 400 });
+  }
 
   const gate = await editorCompany(companyId, userId);
   if (!canWrite(gate, "products")) return NextResponse.json({ error: "forbidden" }, { status: 403 });
@@ -121,6 +129,14 @@ export async function POST(req: Request) {
   // Прежний файл этого урока уходит: показывается всё равно один (приём аватара BT).
   const prev = lesson.videoPath ? lessonFilePath(lesson.videoPath) : null;
   await prisma.courseLesson.update({ where: { id: lesson.id }, data: { videoPath: name } });
+  await registerMediaAsset({
+    path: `/course-media/${name}`,
+    kind: "VIDEO",
+    surface: "COURSE",
+    userId,
+    companyId,
+    bytes,
+  });
   if (prev && prev !== path) await unlink(prev).catch(() => {});
 
   // Весть «появился новый урок» уходит, когда урок **стал смотрибельным**, а не когда

@@ -85,7 +85,8 @@
       "hint": "Lass sie ihre Handykamera auf diesen Code richten — er öffnet die Einladung",
       "close": "Schließen"
     },
-    "specialists": "Spezialisten"
+    "specialists": "Spezialisten",
+    "mediaClaim": "Medienrechte"
   },
   "home": {
     "title": "Willkommen",
@@ -623,7 +624,8 @@
         "pointReports": "Punktmeldungen",
         "products": "Produktpässe",
         "ads": "Banneranzeigen",
-        "domainClaims": "Domain-Ansprüche"
+        "domainClaims": "Domain-Ansprüche",
+        "mediaClaims": "Medienrechte"
       },
       "unread": "{count} ungelesen",
       "spam": {
@@ -707,7 +709,9 @@
         "productClaimed": "ein Hersteller hat den Pass beansprucht",
         "productSuspended": "den Pass aus dem Katalog entfernt",
         "productRestored": "den Pass in den Katalog zurückgestellt",
-        "productMerged": "den Pass als Duplikat markiert"
+        "productMerged": "den Pass als Duplikat markiert",
+        "mediaHeld": "Ein Rechteinhaber hat eine Mediendatei beansprucht — sie wurde verborgen",
+        "mediaRestored": "Der Anspruch wurde abgewiesen — das Material ist wieder da"
       },
       "thread": {
         "title": "Korrespondenz",
@@ -783,7 +787,12 @@
         "promoTermsClear": "Der Promo-Code und seine Bedingungen sind klar",
         "domainProofReadable": "Der Domain-Nachweis im Schreiben ist lesbar und gehört zu unserem Server",
         "senderRepresentsProject": "Der Absender spricht wirklich für das Projekt, nicht nur für das Postfach",
-        "targetsMatchDomain": "Jede ausgewählte Seite gehört zu dieser Domain"
+        "targetsMatchDomain": "Jede ausgewählte Seite gehört zu dieser Domain",
+        "claimantIdentified": "Der Rechteinhaber hat sich benannt und eine Kontaktmöglichkeit angegeben",
+        "rightsEvidence": "Es gibt ein überprüfbares Argument zu den Rechten",
+        "materialMatchesClaim": "Die beanspruchte Datei ist die strittige",
+        "uploaderAnswered": "Die hochladende Person hat geantwortet",
+        "noAbuseSigns": "Keine Anzeichen für Missbrauch des Formulars"
       },
       "checklist": {
         "title": "Prüfungen",
@@ -877,7 +886,8 @@
           "invalid": "Der Antrag kann in diesem Zustand nicht veröffentlicht werden.",
           "no_targets": "Setze oben bei mindestens einer Seite ein Häkchen.",
           "email_failed": "Der Willkommensbrief konnte nicht gesendet werden — es wurde nichts übergeben.",
-          "already_decided": "Der Anspruch wurde bereits entschieden."
+          "already_decided": "Der Anspruch wurde bereits entschieden.",
+          "reason_required": "Schreibe einen Grund — die Person, die die Datei hochgeladen hat, wird ihn lesen"
         },
         "pointReport": {
           "approve": "Meldungen bestätigen — Ort von der Karte entfernen",
@@ -903,6 +913,10 @@
         "domainClaim": {
           "approve": "Seiten übergeben (sendet den Willkommensbrief)",
           "reject": "Anspruch ablehnen"
+        },
+        "mediaClaim": {
+          "approve": "Dem Anspruch stattgeben — die Datei bleibt verborgen",
+          "reject": "Anspruch abweisen — Datei wiederherstellen"
         }
       },
       "reports": {
@@ -1011,6 +1025,46 @@
           "forbidden": "Du hast keine Berechtigung für diese Warteschlange.",
           "failed": "Konnte nicht gespeichert werden."
         }
+      },
+      "media": {
+        "title": "Das Material",
+        "summary": "{basis} — die Datei ist verborgen",
+        "hiddenNow": "Die Datei ist verborgen und wird nicht ausgeliefert",
+        "hiddenHint": "Die Referenz wurde vom Objekt entfernt und die Datei aus dem öffentlichen Root verschoben. Weisen Sie den Anspruch zurück und beides kommt zurück; bestätigen Sie ihn und sie bleiben wie sie sind.",
+        "material": "Beanspruchtes Material",
+        "openFile": "Datei öffnen",
+        "noFile": "Die Datei war beim Eingang des Anspruchs nicht auf dem Datenträger — die Referenz wurde möglicherweise zuvor manuell entfernt.",
+        "uploaderUnknown": "unbekannt — die Datei ist älter als das Zustimmungsregister",
+        "noConsent": "keine vorliegende Zustimmung",
+        "noRefs": "Die Datei wurde von keinem Objekt referenziert — nur die Datei selbst wurde verborgen.",
+        "field": {
+          "path": "Adresse",
+          "basis": "Beansprucht als",
+          "claimant": "Rechteinhaber",
+          "signature": "Unterschrift",
+          "uploader": "Hochgeladen von",
+          "consent": "Zustimmungsversion",
+          "statement": "Warum sie deren Eigentum ist",
+          "where": "Wo sie stand"
+        },
+        "basis": {
+          "OWN_PHOTO": "Deren Foto",
+          "OWN_VIDEO": "Deren Video",
+          "OWN_AUDIO": "Deren Audio",
+          "TRADEMARK": "Deren Marke",
+          "OTHER": "Anderes Recht"
+        },
+        "refs": {
+          "PRODUCT_PHOTO": "Passfoto",
+          "PRODUCT_VIDEO": "Passvideo",
+          "PRODUCT_AUDIO": "Pass-Audiokapitel",
+          "REVIEW_PHOTO": "Foto der Kundenbewertung",
+          "MINI_PHOTO": "Foto des privaten Inserats",
+          "MINI_VIDEO": "Video des privaten Inserats",
+          "AD_SLIDE": "Banner-Frame",
+          "AD_AUDIO": "Banner-Voice-over",
+          "COURSE_VIDEO": "Video der Kurslektion"
+        }
       }
     },
     "bell": {
@@ -1030,7 +1084,8 @@
         "DOMAIN_CLAIM_ENGINEERING": "Ein Projekt bittet uns, seine API anzubinden",
         "REVIEW_REPORTED": "Ein Verkäufer meldet eine Kundenbewertung",
         "MINI_REPORTED": "Meldung zu einem privaten Listing",
-        "PASSPORT_AI_REVIEW": "KI-Prüfung erfordert menschliche Prüfung eines Passes"
+        "PASSPORT_AI_REVIEW": "KI-Prüfung erfordert menschliche Prüfung eines Passes",
+        "MEDIA_CLAIMED": "Ein Rechteinhaber beansprucht eine Mediendatei"
       }
     },
     "movedToQueues": {
@@ -4189,6 +4244,20 @@
         "subject": "Die Version ist gesperrt: {name}",
         "body": "Der Block „{block}“ des Passes „{name}“ wurde genehmigt, und diese Version ist jetzt live."
       }
+    },
+    "media": {
+      "held": {
+        "subject": "Ihre Datei {file} ist ausgeblendet, während wir einen Rechteanspruch prüfen",
+        "body": "Ein Rechteinhaber behauptet, die Datei {file} gehöre ihm. Wir haben sie von den Seiten genommen, während ein Moderator sie prüft — das ist die Regel für Medienrechte, keine Entscheidung gegen Sie. Sie können im Fall-Thread antworten; wenn der Anspruch nicht Bestand hat, kommt die Datei zurück."
+      },
+      "restored": {
+        "subject": "Der Rechteanspruch auf {file} wurde abgewiesen",
+        "body": "Der Anspruch auf die Datei {file} hatte keinen Bestand. Das Material ist wieder auf der Seite."
+      },
+      "upheld": {
+        "subject": "Der Rechteanspruch für {file} wurde bestätigt — die Datei bleibt entfernt",
+        "body": "Ein Moderator hat die Meldung zur Datei {file} geprüft und bestätigt, daher bleibt die Datei von den Seiten entfernt. Grund: {reason}"
+      }
     }
   },
   "captcha": {
@@ -4605,7 +4674,8 @@
       "termsPlace": "Verfügbar in {place}",
       "close": "Schließen",
       "termsRead": "Mit dem Gerät vorlesen",
-      "termsStop": "Stopp"
+      "termsStop": "Stopp",
+      "rightsClaim": "Rechteanspruch für dieses Material"
     },
     "reviews": {
       "heading": "Bewertungen und Fragen",
@@ -4988,7 +5058,8 @@
       "variant_follows_parent": "Eine Variante wird zusammen mit ihrem Modell veröffentlicht.",
       "blocks_forbidden": "Sie sind hier ein Pass-Teilnehmer, und diese Blöcke sind für Sie nicht freigegeben: {blocks}.",
       "not_steward": "Nur der Eigentümer des Passes lädt Teilnehmer ein.",
-      "restricted_banned": "Eine verbotene Gruppe ist markiert: Dieser Pass kann nicht veröffentlicht werden."
+      "restricted_banned": "Eine verbotene Gruppe ist markiert: Dieser Pass kann nicht veröffentlicht werden.",
+      "upload_rights_required": "Setzen Sie vor dem Hochladen das Häkchen bei der Rechteerklärung."
     },
     "info": {
       "gtin_free": "Noch kein Pass mit diesem Barcode — Sie sind die/der Erste.",
@@ -6971,7 +7042,8 @@
       "payload_invalid": "Die ausstehenden Änderungen bestehen die Prüfungen nicht mehr. Bitte den Verkäufer, sie erneut einzureichen.",
       "reason_too_short": "Schreibe den Grund in Worten.",
       "not_pending": "Zu diesem Eintrag gibt es nichts zu entscheiden.",
-      "slides_too_many": "Bis zu 8 Folien pro Eintrag."
+      "slides_too_many": "Bis zu 8 Folien pro Eintrag.",
+      "rights_required": "Setze vor dem Hochladen ein Häkchen bei der Rechteerklärung."
     },
     "fieldEventEnd": "Ende der Veranstaltung",
     "eventEndHint": "Für eine eintägige Veranstaltung leer lassen.",
@@ -7072,7 +7144,8 @@
       "rejectedReason": "Grund: {reason}",
       "submit": "Zur Prüfung einreichen",
       "withdraw": "Aus der Prüfung zurückziehen"
-    }
+    },
+    "rightsClaim": "Rechteanspruch an diesem Material"
   },
   "forProjects": {
     "kicker": "Für Projekte",
@@ -9065,7 +9138,8 @@
         "forbidden": "Dieses Inserat gehört nicht Ihnen.",
         "unauth": "Bitte melden Sie sich erneut an.",
         "daily_limit": "Sie haben heute viel hochgeladen - versuchen Sie es morgen erneut.",
-        "upstream": "Hochladen fehlgeschlagen - versuchen Sie es erneut."
+        "upstream": "Hochladen fehlgeschlagen - versuchen Sie es erneut.",
+        "rights_required": "Kreuzen Sie die Rechteerklärung vor dem Hochladen an."
       }
     },
     "actions": {
@@ -9463,7 +9537,8 @@
         "upload_failed": "Upload fehlgeschlagen. Versuchen Sie es erneut.",
         "write_failed": "Die Datei konnte nicht gespeichert werden.",
         "unauth": "Melden Sie sich erneut an.",
-        "failed": "Konnte nicht speichern."
+        "failed": "Konnte nicht speichern.",
+        "rights_required": "Kreuzen Sie die Rechteerklärung vor dem Hochladen an."
       }
     }
   },
@@ -9490,6 +9565,57 @@
       "no_products_right": "In diesem Unternehmen hast du keine Berechtigung, Produkte zu bearbeiten.",
       "forbidden": "Nicht genügend Rechte.",
       "failed": "Konnte nicht speichern."
+    }
+  },
+  "mediaRights": {
+    "consent": "Ich bestätige, dass ich die Rechte an dieser Datei halte oder die Erlaubnis zur Veröffentlichung habe, und ich erlaube der Trientes Cloud, sie anzuzeigen und zu übersetzen. Das Hochladen fremden Materials kann zur Entfernung auf Anspruch eines Rechteinhabers führen."
+  },
+  "mediaClaim": {
+    "title": "Rechteanspruch auf eine Mediendatei",
+    "subtitle": "Für Rechteinhaber: Sagen Sie uns, welche Datei Ihnen gehört, und wir nehmen sie offline, während ein Moderator sie prüft.",
+    "howItWorks": "Was als Nächstes passiert: Die Datei wird sofort verborgen — sie verschwindet von den Seiten und wird nicht mehr ausgeliefert. Die Person, die sie hochgeladen hat, wird umgehend benachrichtigt und kann antworten. Ein Moderator entscheidet innerhalb von drei Werktagen: Der Anspruch wird bestätigt und die Datei bleibt entfernt, oder er wird abgewiesen und die Datei kommt zurück. Eine wissentlich falsche Behauptung ist selbst ein Verstoß.",
+    "preview": "Die Datei, die Sie beanspruchen",
+    "pathHint": "Fügen Sie die Adresse der Datei ein: Lange auf das Foto drücken und «Bildadresse kopieren» wählen. Nur Dateien, die auf trientes.org gehostet werden, können beansprucht werden.",
+    "field": {
+      "path": "Adresse der Datei",
+      "name": "Ihr Name",
+      "email": "E-Mail, unter der wir Sie erreichen",
+      "org": "Firma oder Agentur (falls vorhanden)",
+      "basis": "Was Sie beanspruchen",
+      "statement": "Warum sie Ihnen gehört",
+      "signature": "Unterschrift — tippen Sie Ihren Namen"
+    },
+    "basis": {
+      "OWN_PHOTO": "Mein Foto",
+      "OWN_VIDEO": "Mein Video",
+      "OWN_AUDIO": "Meine Audiodatei",
+      "TRADEMARK": "Meine Marke oder mein Logo",
+      "OTHER": "Anderes Recht"
+    },
+    "statementHint": "Wo das Original veröffentlicht ist, wann es erstellt wurde, wer es erstellt hat — alles, was man überprüfen kann.",
+    "declaration": "Ich erkläre in eigener Verantwortung, dass die obigen Angaben wahr sind und dass ich der Rechteinhaber bin oder in dessen Namen handle.",
+    "send": "Anspruch senden",
+    "sending": "Wird gesendet…",
+    "sentTitle": "Der Anspruch ist angenommen und die Datei ist verborgen",
+    "sentBody": "Ein Moderator wird dies innerhalb von drei Werktagen prüfen. Wir teilen das Ergebnis nicht mit: Wird der Anspruch bestätigt, bleibt die Datei offline, wird er abgewiesen, erscheint die Datei wieder.",
+    "noReply": "Wir antworten nicht per E-Mail auf Ansprüche — die Adresse dient nur dazu, falls ein Moderator Ihnen etwas fragen muss.",
+    "err": {
+      "path_unknown": "Wir erkennen diese Adresse nicht. Kopieren Sie die Adresse der Datei selbst, die auf trientes.org gehostet wird.",
+      "name_required": "Geben Sie Ihren Namen ein.",
+      "email_invalid": "Geben Sie eine E-Mail-Adresse an, unter der wir Sie erreichen können.",
+      "basis_invalid": "Wählen Sie, was Sie beanspruchen.",
+      "statement_required": "Beschreiben Sie in wenigen Worten, warum die Datei Ihnen gehört.",
+      "statement_too_long": "Der Text ist zu lang.",
+      "signature_required": "Geben Sie Ihren Namen als Unterschrift ein.",
+      "declaration_required": "Kreuzen Sie die Erklärung an — ein Anspruch ist eine Erklärung, kein Klick.",
+      "already_held": "Diese Datei ist bereits durch einen früheren Anspruch ausgeblendet — es ist nichts Weiteres nötig.",
+      "too_soon": "Sie haben diese Datei heute bereits beansprucht.",
+      "too_many": "Zu viele Ansprüche von dieser Adresse heute. Versuchen Sie es morgen noch einmal.",
+      "captcha_required": "Setzen Sie die Markierung zusammen, um zu zeigen, dass Sie kein Roboter sind.",
+      "captcha_invalid": "Die Markierung ist noch nicht an der richtigen Stelle.",
+      "captcha_too_fast": "Das ging zu schnell — setzen Sie die Markierung erneut zusammen.",
+      "captcha_expired": "Die Prüfung ist abgelaufen — setzen Sie die Markierung erneut zusammen.",
+      "failed": "Etwas ist schiefgelaufen. Versuchen Sie es noch einmal."
     }
   }
 }

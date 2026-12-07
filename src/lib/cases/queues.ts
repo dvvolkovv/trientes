@@ -12,7 +12,8 @@ export type QueueKey =
   | "pointReports"
   | "products"
   | "ads"
-  | "domainClaims";
+  | "domainClaims"
+  | "mediaClaims";
 
 export type QueueDef = {
   key: QueueKey;
@@ -43,6 +44,9 @@ export const QUEUES: QueueDef[] = [
   // и решают, кому отдать карточку, а не правят объект (мотив AS — работу можно
   // поручить тому, кому незачем видеть KYB-документы).
   { key: "domainClaims", subjectTypes: ["DOMAIN_CLAIM"], icon: "✉️" },
+  // Права на медиа — своя плитка (мотив AS): посмотреть спорный кадр и прочесть довод о
+  // правах можно поручить человеку, которому незачем видеть KYB-документы и реквизиты.
+  { key: "mediaClaims", subjectTypes: ["MEDIA_CLAIM"], icon: "⚖️" },
 ];
 
 export function queueOfSubject(subjectType: CaseSubjectType): QueueDef | null {

@@ -85,7 +85,8 @@
       "hint": "Peça que apontem a câmera do celular para este código — ele abre o convite",
       "close": "Fechar"
     },
-    "specialists": "Especialistas"
+    "specialists": "Especialistas",
+    "mediaClaim": "Direitos de mídia"
   },
   "home": {
     "title": "Bem-vindo",
@@ -623,7 +624,8 @@
         "pointReports": "Relatórios de pontos",
         "products": "Passaportes de produtos",
         "ads": "Anúncios de banner",
-        "domainClaims": "Reivindicações de domínio"
+        "domainClaims": "Reivindicações de domínio",
+        "mediaClaims": "Direitos de mídia"
       },
       "unread": "{count} não lidas",
       "spam": {
@@ -707,7 +709,9 @@
         "productClaimed": "um fabricante reivindicou o passaporte",
         "productSuspended": "retirou o passaporte do catálogo",
         "productRestored": "recolocou o passaporte no catálogo",
-        "productMerged": "marcou o passaporte como duplicado"
+        "productMerged": "marcou o passaporte como duplicado",
+        "mediaHeld": "Um detentor de direitos reivindicou um arquivo de mídia — ele foi ocultado",
+        "mediaRestored": "A reivindicação foi rejeitada — o material voltou"
       },
       "thread": {
         "title": "Correspondência",
@@ -783,7 +787,12 @@
         "promoTermsClear": "O código promocional e seus termos estão claros",
         "domainProofReadable": "A prova de domínio na carta é legível e pertence ao nosso servidor",
         "senderRepresentsProject": "O remetente realmente representa o projeto, não apenas a caixa de correio",
-        "targetsMatchDomain": "Cada página selecionada pertence a este domínio"
+        "targetsMatchDomain": "Cada página selecionada pertence a este domínio",
+        "claimantIdentified": "O detentor dos direitos se identificou e forneceu uma forma de contato",
+        "rightsEvidence": "Há um argumento verificável sobre os direitos",
+        "materialMatchesClaim": "O arquivo reivindicado é o que está em disputa",
+        "uploaderAnswered": "A pessoa que o enviou respondeu",
+        "noAbuseSigns": "Não há sinais de abuso do formulário"
       },
       "checklist": {
         "title": "Verificações",
@@ -877,7 +886,8 @@
           "invalid": "A inscrição não pode ser publicada como está.",
           "no_targets": "Marque ao menos uma página na seção acima.",
           "email_failed": "A carta de boas-vindas não pôde ser enviada — nada foi entregue.",
-          "already_decided": "A reivindicação já foi decidida."
+          "already_decided": "A reivindicação já foi decidida.",
+          "reason_required": "Escreva um motivo — a pessoa que enviou o arquivo vai lê-lo"
         },
         "pointReport": {
           "approve": "Confirmar relatos — remover o local do mapa",
@@ -903,6 +913,10 @@
         "domainClaim": {
           "approve": "Entregar as páginas (envia a carta de boas-vindas)",
           "reject": "Rejeitar a solicitação"
+        },
+        "mediaClaim": {
+          "approve": "Manter a reivindicação — o arquivo permanece oculto",
+          "reject": "Rejeitar a reivindicação — restaurar o arquivo"
         }
       },
       "reports": {
@@ -1011,6 +1025,46 @@
           "forbidden": "Você não tem permissão para esta fila",
           "failed": "Não foi possível salvar"
         }
+      },
+      "media": {
+        "title": "O material",
+        "summary": "{basis} — o arquivo está oculto",
+        "hiddenNow": "O arquivo está oculto e não está sendo servido",
+        "hiddenHint": "A referência foi removida do objeto e o arquivo foi movido para fora da raiz pública. Rejeite a reivindicação e ambos voltam; mantenha-a e eles permanecem como estão.",
+        "material": "Material sob reivindicação",
+        "openFile": "Abrir o arquivo",
+        "noFile": "O arquivo não estava no disco quando a reivindicação chegou — a referência pode ter sido removida manualmente antes.",
+        "uploaderUnknown": "desconhecido — o arquivo é mais antigo que o registro de consentimento",
+        "noConsent": "nenhum consentimento registrado",
+        "noRefs": "O arquivo não foi referenciado por nenhum objeto — apenas o próprio arquivo foi ocultado.",
+        "field": {
+          "path": "Endereço",
+          "basis": "Reivindicado como",
+          "claimant": "Titular dos direitos",
+          "signature": "Assinatura",
+          "uploader": "Enviado por",
+          "consent": "Versão do consentimento",
+          "statement": "Por que é deles",
+          "where": "Onde estava"
+        },
+        "basis": {
+          "OWN_PHOTO": "Foto deles",
+          "OWN_VIDEO": "Vídeo deles",
+          "OWN_AUDIO": "Áudio deles",
+          "TRADEMARK": "Marca registrada deles",
+          "OTHER": "Outro direito"
+        },
+        "refs": {
+          "PRODUCT_PHOTO": "Foto do passaporte",
+          "PRODUCT_VIDEO": "Vídeo do passaporte",
+          "PRODUCT_AUDIO": "Capítulo de áudio do passaporte",
+          "REVIEW_PHOTO": "Foto de avaliação do cliente",
+          "MINI_PHOTO": "Foto de anúncio privado",
+          "MINI_VIDEO": "Vídeo de anúncio privado",
+          "AD_SLIDE": "Quadro do banner",
+          "AD_AUDIO": "Narração do banner",
+          "COURSE_VIDEO": "Vídeo de aula do curso"
+        }
       }
     },
     "bell": {
@@ -1030,7 +1084,8 @@
         "DOMAIN_CLAIM_ENGINEERING": "Um projeto nos pede para conectar sua API",
         "REVIEW_REPORTED": "Um vendedor reportou uma avaliação de cliente",
         "MINI_REPORTED": "Denúncia em uma listagem privada",
-        "PASSPORT_AI_REVIEW": "Checagem de IA solicita revisão humana de um passaporte"
+        "PASSPORT_AI_REVIEW": "Checagem de IA solicita revisão humana de um passaporte",
+        "MEDIA_CLAIMED": "Um titular de direitos reivindica um arquivo de mídia"
       }
     },
     "movedToQueues": {
@@ -4189,6 +4244,20 @@
         "subject": "A versão está bloqueada: {name}",
         "body": "O bloco “{block}” do passaporte “{name}” foi aprovado e sua versão agora é a ativa."
       }
+    },
+    "media": {
+      "held": {
+        "subject": "Seu arquivo {file} está oculto enquanto analisamos uma reivindicação de direitos",
+        "body": "Um detentor de direitos afirma que o arquivo {file} é dele. Retiramos o arquivo das páginas enquanto um moderador o analisa — essa é a regra para direitos sobre mídia, não uma decisão contra você. Você pode responder no tópico do caso; se a reivindicação não se sustentar, o arquivo volta."
+      },
+      "restored": {
+        "subject": "A reivindicação de direitos sobre {file} foi rejeitada",
+        "body": "A reivindicação sobre o arquivo {file} não se sustentou. O material voltou para a página."
+      },
+      "upheld": {
+        "subject": "A reivindicação de direitos sobre {file} foi mantida — o arquivo permanece indisponível",
+        "body": "Um moderador analisou a reivindicação sobre o arquivo {file} e a manteve, então o arquivo permanece fora das páginas. Motivo: {reason}"
+      }
     }
   },
   "captcha": {
@@ -4605,7 +4674,8 @@
       "termsPlace": "Disponível em {place}",
       "close": "Fechar",
       "termsRead": "Ler pelo dispositivo",
-      "termsStop": "Parar"
+      "termsStop": "Parar",
+      "rightsClaim": "Reivindicação de direitos sobre este material"
     },
     "reviews": {
       "heading": "Avaliações e perguntas",
@@ -4988,7 +5058,8 @@
       "variant_follows_parent": "Uma variante é publicada junto com seu modelo",
       "blocks_forbidden": "Você é participante do passaporte aqui e estes blocos não estão abertos para você: {blocks}.",
       "not_steward": "Somente o proprietário do passaporte convida participantes.",
-      "restricted_banned": "Um grupo proibido está marcado: este passaporte não pode ser publicado"
+      "restricted_banned": "Um grupo proibido está marcado: este passaporte não pode ser publicado",
+      "upload_rights_required": "Marque a declaração de direitos antes de enviar"
     },
     "info": {
       "gtin_free": "Ainda não há passaporte com esse código de barras — você é o primeiro.",
@@ -6971,7 +7042,8 @@
       "payload_invalid": "As alterações pendentes não passam mais nas verificações. Peça ao vendedor para reenviá-las.",
       "reason_too_short": "Escreva o motivo em palavras.",
       "not_pending": "Não há nada a decidir sobre este item.",
-      "slides_too_many": "Até 8 slides por item."
+      "slides_too_many": "Até 8 slides por item.",
+      "rights_required": "Marque a declaração de direitos antes de enviar."
     },
     "fieldEventEnd": "Fim do evento",
     "eventEndHint": "Deixe em branco para um evento de um dia.",
@@ -7072,7 +7144,8 @@
       "rejectedReason": "Motivo: {reason}",
       "submit": "Enviar para revisão",
       "withdraw": "Retirar da revisão"
-    }
+    },
+    "rightsClaim": "Reivindicação de direitos sobre este material"
   },
   "forProjects": {
     "kicker": "Para projetos",
@@ -9065,7 +9138,8 @@
         "forbidden": "Este anúncio não é seu.",
         "unauth": "Faça login novamente, por favor.",
         "daily_limit": "Você enviou muitos arquivos hoje - tente novamente amanhã.",
-        "upstream": "Falha no upload - tente novamente."
+        "upstream": "Falha no upload - tente novamente.",
+        "rights_required": "Marque a declaração de direitos antes de enviar."
       }
     },
     "actions": {
@@ -9463,7 +9537,8 @@
         "upload_failed": "O upload falhou. Tente novamente.",
         "write_failed": "Não foi possível salvar o arquivo.",
         "unauth": "Faça login novamente.",
-        "failed": "Não foi possível salvar."
+        "failed": "Não foi possível salvar.",
+        "rights_required": "Marque a declaração de direitos antes de enviar."
       }
     }
   },
@@ -9490,6 +9565,57 @@
       "no_products_right": "Nessa empresa você não tem permissão para editar produtos.",
       "forbidden": "Permissões insuficientes.",
       "failed": "Não foi possível salvar."
+    }
+  },
+  "mediaRights": {
+    "consent": "Confirmo que detenho os direitos deste arquivo ou tenho permissão para publicá-lo, e autorizo a nuvem Trientes a exibi-lo e traduzi-lo. Enviar material de outra pessoa pode levar à remoção mediante reivindicação do titular dos direitos."
+  },
+  "mediaClaim": {
+    "title": "Reivindicação de direitos sobre um arquivo de mídia",
+    "subtitle": "Para detentores de direitos: diga qual arquivo é seu e nós o removeremos enquanto um moderador analisa.",
+    "howItWorks": "O que acontece em seguida: o arquivo é ocultado imediatamente — desaparece das páginas e deixa de ser servido. A pessoa que o enviou é avisada na hora e pode responder. Um moderador decide em até três dias úteis: a reivindicação é acolhida e o arquivo permanece removido, ou é rejeitada e o arquivo volta. Uma reivindicação sabidamente falsa também é uma violação.",
+    "preview": "O arquivo que você está reivindicando",
+    "pathHint": "Cole o endereço do arquivo: toque e segure a foto e escolha «Copiar endereço da imagem». Só podem ser reivindicados arquivos hospedados em trientes.org.",
+    "field": {
+      "path": "Endereço do arquivo",
+      "name": "Seu nome",
+      "email": "Email para entrarmos em contato",
+      "org": "Empresa ou agência (se houver)",
+      "basis": "O que você reivindica",
+      "statement": "Por que ele é seu",
+      "signature": "Assinatura — digite seu nome"
+    },
+    "basis": {
+      "OWN_PHOTO": "Minha foto",
+      "OWN_VIDEO": "Meu vídeo",
+      "OWN_AUDIO": "Meu áudio",
+      "TRADEMARK": "Minha marca registrada ou logotipo",
+      "OTHER": "Outro direito"
+    },
+    "statementHint": "Onde o original foi publicado, quando foi feito, quem o fez — qualquer coisa que uma pessoa possa verificar.",
+    "declaration": "Declaro, sob minha responsabilidade, que as informações acima são verdadeiras e que sou o titular dos direitos ou atuo em seu nome.",
+    "send": "Enviar a reivindicação",
+    "sending": "Enviando…",
+    "sentTitle": "A reivindicação foi aceita e o arquivo está oculto",
+    "sentBody": "Um moderador analisará em até três dias úteis. Nós não respondemos sobre o resultado: se a reivindicação for acolhida, o arquivo permanece fora da página; se for rejeitada, ele volta.",
+    "noReply": "Não respondemos a reivindicações por email — o endereço serve apenas caso um moderador precise lhe perguntar algo.",
+    "err": {
+      "path_unknown": "Não reconhecemos este endereço. Copie o endereço do próprio arquivo, hospedado em trientes.org.",
+      "name_required": "Digite seu nome.",
+      "email_invalid": "Digite um email pelo qual possamos contatar você.",
+      "basis_invalid": "Escolha o que você está reivindicando.",
+      "statement_required": "Diga em poucas palavras por que o arquivo é seu.",
+      "statement_too_long": "O texto é muito longo.",
+      "signature_required": "Digite seu nome como assinatura.",
+      "declaration_required": "Marque a declaração — uma reivindicação é uma declaração, não um clique.",
+      "already_held": "Este arquivo já está oculto por uma reivindicação anterior — nada mais é necessário.",
+      "too_soon": "Você já reivindicou este arquivo hoje.",
+      "too_many": "Reivindicações demais deste endereço hoje. Tente novamente amanhã.",
+      "captcha_required": "Monte a marca para mostrar que você não é um robô.",
+      "captcha_invalid": "A marca ainda não está no lugar.",
+      "captcha_too_fast": "Foi rápido demais — monte a marca novamente.",
+      "captcha_expired": "A verificação expirou — monte a marca novamente.",
+      "failed": "Algo deu errado. Tente novamente."
     }
   }
 }

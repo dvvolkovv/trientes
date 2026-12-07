@@ -19,6 +19,7 @@ import { AdBanner } from "@/components/company-card/ad-banner";
 import type { CardAd } from "@/lib/company-card/view";
 import { AdVoiceField } from "@/components/ads/ad-voice-field";
 import type { PickerCoin } from "@/components/business/coin-picker";
+import { MediaRightsConsent } from "@/components/media/rights-consent";
 
 export type AdFormValues = AdInput & { id?: string };
 
@@ -76,6 +77,8 @@ export function AdForm({
   const [v, setV] = useState<AdFormValues>(initial ?? { ...EMPTY, language: defaultLanguage });
   const [error, setError] = useState<string | null>(null);
   const [uploading, setUploading] = useState<string | null>(null);
+  /** Согласие на права медиа (слайс EK): одно на форму материала. */
+  const [rights, setRights] = useState(false);
   const [pending, start] = useTransition();
   // Блок «Где это» раскрыт, когда место уже есть или когда действие ведёт на него:
   // выбор «вести на место материала» обязан показать поля адреса, а не отправить
@@ -177,6 +180,7 @@ export function AdForm({
       form.set("companyId", companyId);
       form.set("slot", slot);
       for (const f of files) form.append("file", f);
+      form.set("rights", "1");
       const res = await fetch("/api/ads/media/upload", { method: "POST", body: form });
       const data = (await res.json().catch(() => null)) as
         | { ok?: boolean; url?: string; urls?: string[]; error?: string }
@@ -359,14 +363,20 @@ export function AdForm({
             правый край, и самое частое действие пришлось бы искать прокруткой (поймано
             живым прогоном CF).
           */}
+          {/* Согласие на права (слайс EK): ролик и кадр — самое уязвимое место, и без
+              галочки кнопки добавления погашены, а маршрут отвечает `rights_required`. */}
+          <div className="mt-1.5">
+            <MediaRightsConsent checked={rights} onChange={setRights} disabled={uploading !== null} />
+          </div>
+
           <div className="mt-1.5 flex flex-wrap gap-1.5">
             <button type="button" onClick={() => imageRef.current?.click()}
-              disabled={uploading !== null || slidesFull}
+              disabled={uploading !== null || slidesFull || !rights}
               className="h-11 rounded-[10px] border border-hairline bg-card px-3 text-[12px] font-semibold disabled:opacity-40">
               {uploading === "slides" ? "…" : `+ ${t("slideImage")}`}
             </button>
             <button type="button" onClick={() => videoRef.current?.click()}
-              disabled={uploading !== null || slidesFull}
+              disabled={uploading !== null || slidesFull || !rights}
               className="h-11 rounded-[10px] border border-hairline bg-card px-3 text-[12px] font-semibold disabled:opacity-40">
               + {t("slideVideo")}
             </button>
@@ -382,7 +392,7 @@ export function AdForm({
                 </button>
                 {slides[cur]?.kind === "VIDEO" ? (
                   <button type="button" onClick={() => { setPosterFor(cur); posterRef.current?.click(); }}
-                    disabled={uploading !== null}
+                    disabled={uploading !== null || !rights}
                     className="h-11 rounded-[10px] border border-hairline px-3 text-[12px] disabled:opacity-40">
                     {uploading === `poster:${cur}` ? "…" : t("uploadPoster")}
                   </button>
@@ -463,6 +473,7 @@ export function AdForm({
 
         {/* Голос материала: наша запись, своя запись или синтез браузера (слайс BZ). */}
         <AdVoiceField
+          rights={rights}
           companyId={companyId}
           title={v.title}
           body={v.body ?? ""}

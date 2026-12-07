@@ -119,6 +119,9 @@ model User {
   coinCardClaims           CoinCardClaim[]           @relation("CoinCardClaimant")
   domainClaimsDecided      DomainClaim[]             @relation("DomainClaimDecider")
   domainClaimEmails        DomainClaimEmail[]        @relation("DomainClaimEmailAuthor")
+  mediaAssetsUploaded      MediaAsset[]              @relation("MediaAssetUploader")
+  mediaClaimsFiled         MediaClaim[]              @relation("MediaClaimReporter")
+  mediaClaimsDecided       MediaClaim[]              @relation("MediaClaimDecider")
   domainClaimInvites       DomainClaimInvite[]       @relation("DomainClaimInviteAcceptor")
   coinCardsReviewed        CoinCard[]                @relation("CoinCardReviewer")
   coinCardMemberships      CoinCardMember[]          @relation("CoinCardMemberUser")
@@ -937,6 +940,8 @@ enum AdminAction {
   RESTORE_RUBRIC
   APPROVE_COMPANY_AD
   REJECT_COMPANY_AD
+  APPROVE_MEDIA_CLAIM
+  REJECT_MEDIA_CLAIM
 }
 
 model AdminAuditLog {
@@ -1290,6 +1295,7 @@ model Company {
   @@index([kybStatus])
   @@index([deletedAt])
   @@index([suspendedAt])
+  mediaAssets MediaAsset[] @relation("MediaAssetCompany")
 }
 
 /// Правка карточки предприятия, ждущая решения модератора.
@@ -2110,6 +2116,9 @@ enum CaseSubjectType {
   COMPANY_REVISION
   COMPANY_AD
   DOMAIN_CLAIM
+  /// Жалоба правообладателя на материал (слайс EK). Объект дела — сама жалоба:
+  /// у одного материала бывает несколько жалоб во времени.
+  MEDIA_CLAIM
 }
 
 enum CaseStatus {
@@ -2164,6 +2173,9 @@ enum CaseEventKind {
   PRODUCT_SUSPENDED
   PRODUCT_RESTORED
   PRODUCT_MERGED
+  /// Материал скрыт по жалобе правообладателя и возвращён по решению (слайс EK).
+  MEDIA_HELD
+  MEDIA_RESTORED
 }
 
 enum CaseTimeSource {
@@ -2221,6 +2233,8 @@ enum AdminNotificationKind {
   /// ТЗ WPP 13.1). Публикацию залистованного предприятия мы не держим, поэтому исход
   /// `REVIEW` уходит звонком модератору очереди `products`, а не делом.
   PASSPORT_AI_REVIEW
+  /// Правообладатель заявил права на материал — он уже скрыт (слайс EK).
+  MEDIA_CLAIMED
 }
 
 /// Объекты, права на которые доказываются письмом с домена (слайс CI).
@@ -5964,4 +5978,131 @@ model OfferCountryTerms {
 
   @@unique([offerId, country])
   @@index([country])
+}
+
+// ---------------------------------------------------------------------------------
+// Права на медиа (ТЗ ядра 12.7, слайс EK)
+// ---------------------------------------------------------------------------------
+
+/// Вид файла. Дробить на «фото паспорта» и «фото отзыва» незачем: где лежит ссылка,
+/// находит `findMediaRefs`, а права на снимок одни и те же.
+enum MediaAssetKind {
+  PHOTO
+  VIDEO
+  AUDIO
+  DOCUMENT
+}
+
+/// Откуда пришёл файл. Нужно человеку в деле («кадр рекламы» против «фото отзыва»),
+/// а не правилам: правила смотрят на ссылки.
+enum MediaAssetSurface {
+  PRODUCT
+  REVIEW
+  MINI
+  AD
+  COURSE
+}
+
+/// Загруженный участником публичный файл и его согласие на права (ТЗ 12.7).
+///
+/// Согласие записывается на **сам файл**, а не на форму объекта: кадры приходят раньше
+/// записи (мини-паспорт DN грузит их до объявления, мастер DK — до паспорта). Текст
+/// согласия живёт в галочке, а не на странице правил, которой в проекте нет (решение DH);
+/// версия пишется, чтобы будущая страница могла сослаться на то, с чем согласились.
+model MediaAsset {
+  id String @id @default(cuid())
+
+  /// Путь внутри нашей выдачи: `/uploads/products/<companyId>/<32hex>.jpg`.
+  path String         @unique
+  kind MediaAssetKind
+  surface MediaAssetSurface
+
+  /// Кто загрузил. `SetNull`: учётная запись уходит, а след согласия остаётся —
+  /// иначе дамп таблицы перестал бы отвечать на «кто это принёс» (прецедент BE).
+  uploaderUserId String?
+  uploader       User?   @relation("MediaAssetUploader", fields: [uploaderUserId], references: [id], onDelete: SetNull)
+  /// Предприятие, от имени которого загрузили (у отзыва и мини-паспорта его нет).
+  companyId String?
+  company   Company? @relation("MediaAssetCompany", fields: [companyId], references: [id], onDelete: SetNull)
+
+  consentVersion String
+  consentAt      DateTime @default(now())
+  bytes          Int?
+
+  /// Скрыт по жалобе правообладателя. Само скрытие делает `applyMediaHold`: ссылка
+  /// снимается у объекта, файл уезжает в карантин. Поле тут — чтобы повторная жалоба
+  /// на тот же материал отвечала «уже скрыт», а не плодила дела.
+  heldAt DateTime?
+
+  createdAt DateTime @default(now())
+  claims    MediaClaim[]
+
+  @@index([companyId, createdAt])
+  @@index([heldAt])
+}
+
+/// На что заявляет права правообладатель.
+enum MediaClaimBasis {
+  OWN_PHOTO
+  OWN_VIDEO
+  OWN_AUDIO
+  TRADEMARK
+  OTHER
+}
+
+enum MediaClaimStatus {
+  /// Материал скрыт, дело в очереди.
+  HELD
+  /// Жалоба подтверждена: материал остаётся скрытым.
+  UPHELD
+  /// Жалоба не подтвердилась: материал возвращён.
+  REJECTED
+}
+
+/// Жалоба правообладателя на материал (ТЗ 12.7).
+///
+/// Путь хранится строкой, а не только связью: материал, загруженный до слайса, в реестре
+/// не числится, и жалоба на него всё равно принимается (задним числом согласие не
+/// приписываем — прецеденты AR, DR, DV).
+model MediaClaim {
+  id   String @id @default(cuid())
+  path String
+
+  assetId String?
+  asset   MediaAsset? @relation(fields: [assetId], references: [id], onDelete: SetNull)
+
+  claimantName  String
+  claimantEmail String
+  claimantOrg   String?
+  basis         MediaClaimBasis
+  /// Довод словами: где опубликован оригинал, когда снят, кем. Обязателен — путь без
+  /// довода не даёт проверяющему ничего.
+  statement String @db.Text
+  /// Подпись: заявление под свою ответственность, а не нажатие. Кошельком не
+  /// подписывается — такой службы у нас нет (решение DE).
+  signature String
+
+  reporterIpHash String
+  reporterUserId String?
+  reporter       User?   @relation("MediaClaimReporter", fields: [reporterUserId], references: [id], onDelete: SetNull)
+
+  status MediaClaimStatus @default(HELD)
+  heldAt DateTime?
+
+  /// Снимок убранных ссылок: вид, объект, поле и номер места. Возврат точный, а не
+  /// «как-нибудь» (тот же приём, что `pendingPayload` в CC).
+  removed Json?
+  /// Куда уехал файл. Пусто — файла на диске не нашлось, и это не сбой: ссылку уже
+  /// могли убрать руками.
+  quarantinePath String?
+
+  decidedAt      DateTime?
+  decidedById    String?
+  decidedBy      User?     @relation("MediaClaimDecider", fields: [decidedById], references: [id], onDelete: SetNull)
+  decisionReason String?   @db.Text
+
+  createdAt DateTime @default(now())
+
+  @@index([path, createdAt])
+  @@index([status, createdAt])
 }

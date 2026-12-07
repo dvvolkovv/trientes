@@ -6,6 +6,8 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { purchasesOf, ripe } from "@/lib/reviews/eligibility";
 import { REVIEW_PHOTO_BYTES } from "@/lib/reviews/rules";
+import { registerMediaAsset } from "@/lib/media/consent";
+import { rightsConfirmed } from "@/lib/media/rights";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -54,6 +56,13 @@ export async function POST(req: Request) {
   const form = await req.formData().catch(() => null);
   if (!form) return NextResponse.json({ error: "bad_form" }, { status: 400 });
 
+
+  // Согласие на права (ТЗ ядра 12.7, слайс EK). Нет флага — дверь закрыта: забытый вызов
+  // должен падать, а не грузить молча (правило BE).
+  if (!rightsConfirmed(form.get("rights"))) {
+    return NextResponse.json({ error: "rights_required" }, { status: 400 });
+  }
+
   const productId = String(form.get("productId") ?? "");
   if (!productId) return NextResponse.json({ error: "product_required" }, { status: 400 });
 
@@ -80,5 +89,7 @@ export async function POST(req: Request) {
   const name = `rv-${randomBytes(12).toString("hex")}.${ext}`;
   await mkdir(ROOT, { recursive: true });
   await writeFile(join(ROOT, name), bytes);
-  return NextResponse.json({ url: `/uploads/products/${name}` });
+  const url = `/uploads/products/${name}`;
+  await registerMediaAsset({ path: url, kind: "PHOTO", surface: "REVIEW", userId, bytes: bytes.length });
+  return NextResponse.json({ url });
 }

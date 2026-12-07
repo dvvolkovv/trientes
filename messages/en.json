@@ -85,7 +85,8 @@
       "hint": "Let them point their phone camera at this code — it opens the invitation.",
       "close": "Close"
     },
-    "specialists": "Specialists"
+    "specialists": "Specialists",
+    "mediaClaim": "Media rights"
   },
   "home": {
     "title": "Welcome",
@@ -623,7 +624,8 @@
         "pointReports": "Point reports",
         "products": "Product passports",
         "ads": "Banner ads",
-        "domainClaims": "Domain claims"
+        "domainClaims": "Domain claims",
+        "mediaClaims": "Media rights"
       },
       "unread": "{count} unread",
       "spam": {
@@ -707,7 +709,9 @@
         "productClaimed": "a manufacturer claimed the passport",
         "productSuspended": "took the passport off the catalogue",
         "productRestored": "returned the passport to the catalogue",
-        "productMerged": "marked the passport a duplicate"
+        "productMerged": "marked the passport a duplicate",
+        "mediaHeld": "A rights holder claimed a media file — it was hidden",
+        "mediaRestored": "The claim was dismissed — the material is back"
       },
       "thread": {
         "title": "Correspondence",
@@ -783,7 +787,12 @@
         "promoTermsClear": "The promo code and its terms are clear",
         "domainProofReadable": "The domain proof in the letter is readable and belongs to our server",
         "senderRepresentsProject": "The sender really speaks for the project, not just for the mailbox",
-        "targetsMatchDomain": "Every selected page belongs to this domain"
+        "targetsMatchDomain": "Every selected page belongs to this domain",
+        "claimantIdentified": "The rights holder named themselves and a way to reach them",
+        "rightsEvidence": "There is a checkable argument about the rights",
+        "materialMatchesClaim": "The claimed file is the one in dispute",
+        "uploaderAnswered": "The person who uploaded it answered",
+        "noAbuseSigns": "No signs that the form is being abused"
       },
       "checklist": {
         "title": "Checks",
@@ -877,7 +886,8 @@
           "invalid": "The application cannot be published as it stands.",
           "no_targets": "Tick at least one page in the section above.",
           "email_failed": "The welcome letter could not be sent — nothing was handed over.",
-          "already_decided": "The claim has already been decided."
+          "already_decided": "The claim has already been decided.",
+          "reason_required": "Write a reason — the person who uploaded the file will read it"
         },
         "pointReport": {
           "approve": "Confirm reports — take the place off the map",
@@ -903,6 +913,10 @@
         "domainClaim": {
           "approve": "Hand the pages over (sends the welcome letter)",
           "reject": "Turn the claim down"
+        },
+        "mediaClaim": {
+          "approve": "Uphold the claim — the file stays hidden",
+          "reject": "Dismiss the claim — put the file back"
         }
       },
       "reports": {
@@ -1011,6 +1025,46 @@
           "forbidden": "You have no right to this queue.",
           "failed": "Could not save."
         }
+      },
+      "media": {
+        "title": "The material",
+        "summary": "{basis} — the file is hidden",
+        "hiddenNow": "The file is hidden and is not being served",
+        "hiddenHint": "The reference was removed from the object and the file moved out of the public root. Dismiss the claim and both come back; uphold it and they stay as they are.",
+        "material": "Material under claim",
+        "openFile": "Open the file",
+        "noFile": "The file was not on disk when the claim arrived — the reference may have been removed by hand earlier.",
+        "uploaderUnknown": "unknown — the file is older than the consent registry",
+        "noConsent": "no consent on record",
+        "noRefs": "The file was not referenced by any object — only the file itself was hidden.",
+        "field": {
+          "path": "Address",
+          "basis": "Claimed as",
+          "claimant": "Rights holder",
+          "signature": "Signature",
+          "uploader": "Uploaded by",
+          "consent": "Consent version",
+          "statement": "Why it is theirs",
+          "where": "Where it stood"
+        },
+        "basis": {
+          "OWN_PHOTO": "Their photo",
+          "OWN_VIDEO": "Their video",
+          "OWN_AUDIO": "Their audio",
+          "TRADEMARK": "Their trademark",
+          "OTHER": "Other right"
+        },
+        "refs": {
+          "PRODUCT_PHOTO": "Passport photo",
+          "PRODUCT_VIDEO": "Passport video",
+          "PRODUCT_AUDIO": "Passport audio chapter",
+          "REVIEW_PHOTO": "Customer review photo",
+          "MINI_PHOTO": "Private listing photo",
+          "MINI_VIDEO": "Private listing video",
+          "AD_SLIDE": "Banner frame",
+          "AD_AUDIO": "Banner voice-over",
+          "COURSE_VIDEO": "Course lesson video"
+        }
       }
     },
     "bell": {
@@ -1030,7 +1084,8 @@
         "DOMAIN_CLAIM_ENGINEERING": "A project asks us to connect their API",
         "REVIEW_REPORTED": "A seller reports a customer review",
         "MINI_REPORTED": "Report on a private listing",
-        "PASSPORT_AI_REVIEW": "AI check asks for a human look at a passport"
+        "PASSPORT_AI_REVIEW": "AI check asks for a human look at a passport",
+        "MEDIA_CLAIMED": "A rights holder claims a media file"
       }
     },
     "movedToQueues": {
@@ -4189,6 +4244,20 @@
         "subject": "The version is locked: {name}",
         "body": "The block “{block}” of the passport “{name}” was approved, and its version is now the live one."
       }
+    },
+    "media": {
+      "held": {
+        "subject": "Your file {file} is hidden while we look at a rights claim",
+        "body": "A rights holder says the file {file} is theirs. We have taken it off the pages while a moderator looks at it — that is the rule for media rights, not a decision against you. You can answer in the case thread; if the claim does not hold up, the file comes back."
+      },
+      "restored": {
+        "subject": "The rights claim on {file} was dismissed",
+        "body": "The claim on the file {file} did not hold up. The material is back on the page."
+      },
+      "upheld": {
+        "subject": "The rights claim on {file} was upheld — the file stays down",
+        "body": "A moderator looked at the claim on the file {file} and upheld it, so the file stays off the pages. Reason: {reason}"
+      }
     }
   },
   "captcha": {
@@ -4605,7 +4674,8 @@
       "termsPlace": "Available in {place}",
       "close": "Close",
       "termsRead": "Read it out",
-      "termsStop": "Stop"
+      "termsStop": "Stop",
+      "rightsClaim": "Rights claim on this material"
     },
     "reviews": {
       "heading": "Reviews and questions",
@@ -4988,7 +5058,8 @@
       "variant_follows_parent": "A variant is published together with its model.",
       "blocks_forbidden": "You are a passport participant here, and these blocks are not open to you: {blocks}.",
       "not_steward": "Only the owner of the passport invites participants.",
-      "restricted_banned": "A banned group is marked: this passport cannot be published."
+      "restricted_banned": "A banned group is marked: this passport cannot be published.",
+      "upload_rights_required": "Tick the rights statement before uploading."
     },
     "info": {
       "gtin_free": "No passport with this barcode yet — you are the first.",
@@ -6971,7 +7042,8 @@
       "payload_invalid": "The pending changes no longer pass the checks. Ask the seller to re-submit them.",
       "reason_too_short": "Write the reason in words.",
       "not_pending": "There is nothing to decide on this item.",
-      "slides_too_many": "Up to 8 slides per item — you picked more than fits. Choose fewer files."
+      "slides_too_many": "Up to 8 slides per item — you picked more than fits. Choose fewer files.",
+      "rights_required": "Tick the rights statement before uploading."
     },
     "fieldEventEnd": "Event ends",
     "eventEndHint": "Leave empty for a one-day event.",
@@ -7072,7 +7144,8 @@
       "rejectedReason": "Reason: {reason}",
       "submit": "Send for review",
       "withdraw": "Withdraw from review"
-    }
+    },
+    "rightsClaim": "Rights claim on this material"
   },
   "forProjects": {
     "kicker": "For projects",
@@ -9065,7 +9138,8 @@
         "forbidden": "This listing is not yours.",
         "unauth": "Please sign in again.",
         "daily_limit": "You have uploaded a lot today - try again tomorrow.",
-        "upstream": "Upload failed - try again."
+        "upstream": "Upload failed - try again.",
+        "rights_required": "Tick the rights statement before uploading."
       }
     },
     "actions": {
@@ -9463,7 +9537,8 @@
         "upload_failed": "Upload failed. Try again.",
         "write_failed": "Could not save the file.",
         "unauth": "Sign in again.",
-        "failed": "Could not save."
+        "failed": "Could not save.",
+        "rights_required": "Tick the rights statement before uploading."
       }
     }
   },
@@ -9490,6 +9565,57 @@
       "no_products_right": "In that company you have no right to edit products.",
       "forbidden": "Not enough rights.",
       "failed": "Could not save."
+    }
+  },
+  "mediaRights": {
+    "consent": "I confirm that I hold the rights to this file or have permission to publish it, and I let the Trientes cloud show and translate it. Uploading someone else's material can get it taken down on a rights holder's claim."
+  },
+  "mediaClaim": {
+    "title": "Rights claim on a media file",
+    "subtitle": "For rights holders: tell us which file is yours and we will take it down while a moderator looks at it.",
+    "howItWorks": "What happens next: the file is hidden right away — it disappears from the pages and stops being served. The person who uploaded it is told at once and may answer. A moderator decides within three business days: the claim is upheld and the file stays down, or it is dismissed and the file comes back. A knowingly false claim is itself a violation.",
+    "preview": "The file you are claiming",
+    "pathHint": "Paste the address of the file: long-press the photo and pick «Copy image address». Only files hosted on trientes.org can be claimed.",
+    "field": {
+      "path": "Address of the file",
+      "name": "Your name",
+      "email": "Email for us to reach you",
+      "org": "Company or agency (if any)",
+      "basis": "What you claim",
+      "statement": "Why it is yours",
+      "signature": "Signature — type your name"
+    },
+    "basis": {
+      "OWN_PHOTO": "My photo",
+      "OWN_VIDEO": "My video",
+      "OWN_AUDIO": "My audio",
+      "TRADEMARK": "My trademark or logo",
+      "OTHER": "Other right"
+    },
+    "statementHint": "Where the original is published, when it was made, who made it — anything a person can check.",
+    "declaration": "I state, under my own responsibility, that the information above is true and that I am the rights holder or act on their behalf.",
+    "send": "Send the claim",
+    "sending": "Sending…",
+    "sentTitle": "The claim is accepted and the file is hidden",
+    "sentBody": "A moderator will look at it within three business days. We do not write back about the outcome: if the claim is upheld the file stays off the page, if it is dismissed it comes back.",
+    "noReply": "We do not reply to claims by email — the address is only there in case a moderator has to ask you something.",
+    "err": {
+      "path_unknown": "We do not recognise this address. Copy the address of the file itself, hosted on trientes.org.",
+      "name_required": "Type your name.",
+      "email_invalid": "Type an email we can reach you at.",
+      "basis_invalid": "Pick what you claim.",
+      "statement_required": "Say in a few words why the file is yours.",
+      "statement_too_long": "The text is too long.",
+      "signature_required": "Type your name as a signature.",
+      "declaration_required": "Tick the statement — a claim is a declaration, not a click.",
+      "already_held": "This file is already hidden by an earlier claim — nothing more is needed.",
+      "too_soon": "You have already claimed this file today.",
+      "too_many": "Too many claims from this address today. Try again tomorrow.",
+      "captcha_required": "Assemble the mark to show you are not a robot.",
+      "captcha_invalid": "The mark is not in place yet.",
+      "captcha_too_fast": "That was too fast — assemble the mark again.",
+      "captcha_expired": "The check has expired — assemble the mark again.",
+      "failed": "Something went wrong. Try again."
     }
   }
 }
