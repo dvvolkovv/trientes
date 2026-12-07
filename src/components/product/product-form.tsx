@@ -42,6 +42,7 @@ export function ProductForm({
   published,
   aiCheck = null,
   rubricTree = [],
+  memberBlocks = null,
 }: {
   companyId: string;
   locale: string;
@@ -54,6 +55,12 @@ export function ProductForm({
   aiCheck?: StoredAiCheck | null;
   /** Живое дерево справочника рубрик (слайс DX). Пусто — куска рубрики нет вовсе. */
   rubricTree?: RubricNode[];
+  /**
+   * Блоки, открытые участнику паспорта (слайс ED). `null` — правит стюард, все поля его.
+   * Поля чужих блоков показываются **только для чтения**: они нужны участнику как
+   * контекст, а активное поле, правка которого отвергается, — обманка (правило BI).
+   */
+  memberBlocks?: string[] | null;
 }) {
   const t = useTranslations("cabinetProducts");
   const router = useRouter();
@@ -61,6 +68,8 @@ export function ProductForm({
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
   const [duplicateSlug, setDuplicateSlug] = useState<string | null>(null);
+  /** Блоки, в которые участнику правка не разрешена: их названия идут в текст отказа. */
+  const [blockedBlocks, setBlockedBlocks] = useState<string[]>([]);
   const [pending, start] = useTransition();
 
   const ai = useAiCheck(companyId, initial.id ?? null, aiCheck, locale);
@@ -123,6 +132,7 @@ export function ProductForm({
     setError(null);
     setInfo(null);
     setDuplicateSlug(null);
+    setBlockedBlocks([]);
     start(async () => {
       const payload = { ...v, videoUrl: v.videoUrl ?? "" };
       const r = mode === "create" ? await createProduct(companyId, payload) : await updateProduct(companyId, v.id!, payload);
@@ -152,37 +162,67 @@ export function ProductForm({
         return;
       }
       if ("slug" in r && r.slug) setDuplicateSlug(r.slug as string);
+      // Отказ по блокам называет блоки словами: без подстановки на экране оставались
+      // фигурные скобки (поймано живым прогоном ED).
+      setBlockedBlocks("blocks" in r && Array.isArray(r.blocks) ? (r.blocks as string[]) : []);
       setError(r.reason);
     });
   }
 
   const shown = error ?? mediaError;
+  /** Открыт ли блок этому человеку: у стюарда открыты все. */
+  const opened = (block: string) => !memberBlocks || memberBlocks.includes(block);
 
   return (
     <AiFindingsProvider findings={ai.findings}>
       <div className="space-y-5 max-w-[720px]">
       {willPropose ? <p className="text-sm text-muted border border-hairline rounded-md p-3">{t("willPropose")}</p> : null}
+      {memberBlocks ? (
+        <p className="text-sm text-muted border border-hairline rounded-md p-3">
+          {t("members.formNote", {
+            blocks: memberBlocks.map((b) => t(`blocks.${b}`)).join(" · "),
+          })}
+        </p>
+      ) : null}
 
       <LevelMeter result={level} />
 
       <AiCheckPanel ai={ai} />
 
-      <KindSection v={v} set={set} />
-      <GtinSection v={v} set={set} onCheck={(raw) => void checkGtin(raw)} duplicateSlug={duplicateSlug} locale={locale} />
-      <NameSection v={v} set={set} />
-      <RubricSection v={v} set={set} tree={rubricTree} locale={locale} />
-      {/* Категория спрашивается, только когда рубрика не выбрана: у направления она своя
-          и подставляется сервером — ось каталога не раздваивается (слайс DX). */}
-      <OriginSection v={v} set={set} withCategory={!v.rubricId} />
-      <TextSection v={v} set={set} field="description" rows={5} />
-      <TextSection v={v} set={set} field="usage" rows={3} />
-      <TextSection v={v} set={set} field="ingredients" rows={3} />
-      <AttributesSection v={v} set={set} rubricFields={rFields} />
-      <PhotosSection v={v} set={set} upload={upload} />
-      <VideoSection v={v} set={set} upload={upload} />
-      <DocsSection v={v} set={set} upload={upload} />
+      {/* Блок закрыт участнику — `fieldset disabled` гасит все поля внутри разом, и
+          второго правила вида заводить не нужно. */}
+      <Block open={opened("general")}>
+        <KindSection v={v} set={set} />
+        <GtinSection v={v} set={set} onCheck={(raw) => void checkGtin(raw)} duplicateSlug={duplicateSlug} locale={locale} />
+        <NameSection v={v} set={set} />
+        <RubricSection v={v} set={set} tree={rubricTree} locale={locale} />
+        {/* Категория спрашивается, только когда рубрика не выбрана: у направления она своя
+            и подставляется сервером — ось каталога не раздваивается (слайс DX). */}
+        <OriginSection v={v} set={set} withCategory={!v.rubricId} />
+      </Block>
+      <Block open={opened("description")}>
+        <TextSection v={v} set={set} field="description" rows={5} />
+        <TextSection v={v} set={set} field="usage" rows={3} />
+        <TextSection v={v} set={set} field="ingredients" rows={3} />
+      </Block>
+      <Block open={opened("attributes")}>
+        <AttributesSection v={v} set={set} rubricFields={rFields} />
+      </Block>
+      <Block open={opened("media")}>
+        <PhotosSection v={v} set={set} upload={upload} />
+        <VideoSection v={v} set={set} upload={upload} />
+      </Block>
+      <Block open={opened("documents")}>
+        <DocsSection v={v} set={set} upload={upload} />
+      </Block>
 
-      {shown ? <p className="text-red-500 text-[13px]">{t(`error.${shown}`)}</p> : null}
+      {shown ? (
+        <p className="text-red-500 text-[13px]">
+          {shown === "blocks_forbidden"
+            ? t("error.blocks_forbidden", { blocks: blockedBlocks.map((b) => t(`blocks.${b}`)).join(" · ") })
+            : t(`error.${shown}`)}
+        </p>
+      ) : null}
       {info ? <p className="text-accent text-[13px]">{t(`info.${info}`)}</p> : null}
 
       <button
@@ -195,5 +235,15 @@ export function ProductForm({
         </button>
       </div>
     </AiFindingsProvider>
+  );
+}
+
+/** Группа полей одного блока паспорта. Закрытая — только для чтения. */
+function Block({ open, children }: { open: boolean; children: React.ReactNode }) {
+  if (open) return <div className="space-y-5">{children}</div>;
+  return (
+    <fieldset disabled className="space-y-5 opacity-60">
+      {children}
+    </fieldset>
   );
 }

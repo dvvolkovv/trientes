@@ -69,6 +69,13 @@ const GLOSSARY: Record<string, string> = {
     "on-site findings → дефектовка; quote (service estimate) → смета",
     "handover act → акт сдачи-приёмки; service order → заказ; call (hire a specialist) → вызов",
     "listing (a private ad on the map) → объявление, never «листинг»; mini passport → мини-паспорт",
+    // Слайс ED: участники паспорта (ТЗ 6 и 6.1). «Steward/owner of the passport» —
+    // строго «владелец паспорта»: «куратор» в проекте занят карточками монет, и одно
+    // слово на две вещи читалось бы как чужая роль (болезнь BQ). Раздел кабинета зовётся
+    // «Товары», а не «Продукты», и предприятие у нас проходит модерацию, а не «публикуется».
+    "passport steward / passport owner → владелец паспорта (never «куратор»)",
+    "passport participant → участник паспорта; block (part of a passport) → блок",
+    "Products section → раздел «Товары»; listed company → предприятие, прошедшее модерацию",
     // Слайс DV: отзыв партии (ТЗ 12.3). «Recall» нельзя переводить «отзывом» в смысле
     // мнения покупателя — это слово занято отзывами DM, и одно слово на две вещи
     // читалось бы как «покупатель написал отзыв» (болезнь BQ). «Batch» строго партия:

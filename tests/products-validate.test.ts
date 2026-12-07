@@ -70,8 +70,10 @@ describe("diffProduct", () => {
   it("sees a changed list of attributes and ignores an unchanged one", () => {
     const attrs = [{ key: "Вес", value: "1", unit: "кг" }];
     expect(diffProduct({ attributes: attrs }, { attributes: attrs })).toEqual([]);
+    // Снятие всех характеристик остаётся правкой, но «пусто» приводится к `null`:
+    // пустой список и отсутствие значения — одно и то же (починка, найденная в ED).
     expect(diffProduct({ attributes: attrs }, { attributes: [] })).toEqual([
-      { field: "attributes", before: attrs, after: [] },
+      { field: "attributes", before: attrs, after: null },
     ]);
   });
 });
@@ -93,5 +95,18 @@ describe("diffProduct and the order of keys", () => {
     expect(
       diffProduct({ attributes: [{ key: "Объём", value: "0,5" }] }, { attributes: [{ key: "Объём", value: "1,0" }] }).length,
     ).toBe(1);
+  });
+});
+
+describe("пустой список не считается правкой", () => {
+  it("null в базе и [] из формы — одно и то же", () => {
+    // Найдено живым прогоном ED: ложная правка «documents» попадала в блок, не открытый
+    // участнику паспорта, и сохранение описания отвергалось.
+    expect(diffProduct({ documents: null, photos: null }, { documents: [], photos: [] })).toEqual([]);
+    expect(diffProduct({ attributes: [] }, { attributes: null })).toEqual([]);
+    // Настоящее появление строки правкой остаётся.
+    expect(
+      diffProduct({ documents: null }, { documents: [{ kind: "cert", url: "/uploads/products/c1/a.pdf" }] }).map((c) => c.field),
+    ).toEqual(["documents"]);
   });
 });

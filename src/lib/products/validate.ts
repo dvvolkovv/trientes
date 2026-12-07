@@ -262,9 +262,23 @@ export function diffProduct(
 ): { field: TrackedField; before: unknown; after: unknown }[] {
   const out: { field: TrackedField; before: unknown; after: unknown }[] = [];
   for (const field of TRACKED_FIELDS) {
-    const a = before[field] ?? null;
-    const b = after[field] ?? null;
+    const a = emptyAsNull(before[field]);
+    const b = emptyAsNull(after[field]);
     if (canonical(a) !== canonical(b)) out.push({ field, before: a, after: b });
   }
   return out;
+}
+
+/**
+ * Пустой список и отсутствие значения — одно и то же: в базе у паспорта без документов
+ * стоит `null`, а форма всегда присылает `[]`, и без этой нормализации каждое первое
+ * сохранение писало в историю ложную правку «документы изменились».
+ *
+ * Найдено живым прогоном ED: у участника паспорта та же ложная правка попадала в блок,
+ * который ему не открыт, и сохранение описания отвергалось с «вам не открыты документы».
+ */
+function emptyAsNull(v: unknown): unknown {
+  if (v === undefined || v === null) return null;
+  if (Array.isArray(v) && v.length === 0) return null;
+  return v;
 }

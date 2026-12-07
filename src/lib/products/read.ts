@@ -5,6 +5,7 @@
  */
 import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import { memberProductIds } from "@/lib/products/member-read";
 import { parseGtin } from "@/lib/products/gtin";
 import { isProductCategory } from "@/lib/products/categories";
 import { isProductKind } from "@/lib/products/kinds";
@@ -418,14 +419,19 @@ export async function readProductById(id: string) {
 
 /** Паспорта, к которым предприятие прикасалось: свои заведённые и свои правленные. */
 export async function readCompanyProducts(companyId: string, take = 100) {
-  const touched = await prisma.productEdit.findMany({
-    where: { companyId },
-    distinct: ["productId"],
-    orderBy: { createdAt: "desc" },
-    select: { productId: true },
-    take,
-  });
-  const ids = new Set<string>(touched.map((t) => t.productId));
+  const [touched, joined] = await Promise.all([
+    prisma.productEdit.findMany({
+      where: { companyId },
+      distinct: ["productId"],
+      orderBy: { createdAt: "desc" },
+      select: { productId: true },
+      take,
+    }),
+    // Паспорта, к которым предприятие подключено участником (слайс ED): без этой строки
+    // приглашённый не добрался бы до паспорта из своего кабинета вовсе.
+    memberProductIds(companyId, take),
+  ]);
+  const ids = new Set<string>([...touched.map((t) => t.productId), ...joined]);
   const rows = await prisma.product.findMany({
     where: {
       deletedAt: null,

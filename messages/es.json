@@ -2457,7 +2457,8 @@
         "classes": "Clases que reservaste y sus entradas",
         "passes": "Pases que activaste",
         "minis": "Vende algo tuyo cerca",
-        "courses": "Cursos en video que compraste"
+        "courses": "Cursos en video que compraste",
+        "productInvites": "Invitaciones para completar el pasaporte de otra persona"
       }
     },
     "appearance": {
@@ -4112,6 +4113,24 @@
         "subject": "Nueva lección en «{course}»",
         "body": "Ha aparecido una nueva lección en el curso «{course}»: {lesson}."
       }
+    },
+    "productMember": {
+      "invited": {
+        "subject": "Has sido invitado al pasaporte \"{product}\"",
+        "text": "{steward} te invita a ayudar a completar el pasaporte \"{product}\". Bloques ofrecidos: {blocks}. Abre tu cuenta para aceptar y elegir cuál de tus empresas se une"
+      },
+      "joined": {
+        "subject": "Nuevo participante en \"{product}\"",
+        "text": "{company} aceptó la invitación y ahora edita el pasaporte \"{product}\""
+      },
+      "left": {
+        "subject": "La participación en \"{product}\" terminó",
+        "text": "{company} ya no participa en el pasaporte \"{product}\""
+      },
+      "revoked": {
+        "subject": "Acceso a \"{product}\" revocado",
+        "text": "Tu acceso al pasaporte \"{product}\" fue revocado. Motivo: {reason}"
+      }
     }
   },
   "captcha": {
@@ -4773,7 +4792,10 @@
       "general": "Datos del pasaporte",
       "variant_created": "Variante añadida",
       "variant_values": "Opciones de variante",
-      "format": "Formato"
+      "format": "Formato",
+      "member_added": "participante añadido",
+      "member_blocks": "bloques del participante cambiados",
+      "member_removed": "participante eliminado"
     },
     "category": {
       "food": "Alimentos",
@@ -4853,7 +4875,9 @@
       "consent_required": "Marca la casilla de consentimiento para publicar.",
       "incomplete": "Algunos campos obligatorios siguen vacíos.",
       "ai_blocked": "La comprobación de AI indica que no se puede publicar — consulta las observaciones arriba.",
-      "variant_follows_parent": "Una variante se publica junto con su modelo."
+      "variant_follows_parent": "Una variante se publica junto con su modelo.",
+      "blocks_forbidden": "Aquí eres participante del pasaporte y estos bloques no están abiertos para ti: {blocks}.",
+      "not_steward": "Solo el propietario del pasaporte invita a participantes."
     },
     "info": {
       "gtin_free": "Aún no hay un pasaporte con este código de barras — eres el primero.",
@@ -4974,7 +4998,8 @@
         "offer": "Mi oferta",
         "stock": "Disponibilidad",
         "finish": "Previsualizar y publicar",
-        "formats": "Formatos"
+        "formats": "Formatos",
+        "members": "Participantes"
       },
       "blocked": {
         "name": "Introduce primero un nombre — un pasaporte sin él no se puede guardar.",
@@ -5028,6 +5053,10 @@
         "ready": "Creado",
         "tabsHint": "Cada formato mantiene su propio precio, cashback y horario — ábrelo para completarlos.",
         "toTab": "Abrir «{name}»: precio y horario"
+      },
+      "members": {
+        "hint": "Invita a una empresa de confianza para ayudar a completar este pasaporte — una agencia de contenidos, un responsable de producto, un socio. Solo editarán los bloques que abras, y nada más del pasaporte cambia de manos.",
+        "skip": "Este paso es opcional: la mayoría de los vendedores completan el pasaporte por sí mismos. Puedes invitar participantes más tarde desde la página del pasaporte."
       }
     },
     "audio": {
@@ -5248,7 +5277,59 @@
     "rubricSearch": "Busca una dirección — por ejemplo “yoga”",
     "rubricStyles": "Estilos — elige todos los que apliquen",
     "rubricClear": "Elige otra rúbrica",
-    "rubricNothing": "No se encontró nada. Si una dirección aún no está en el directorio, Trientes la añadirá — escríbenos."
+    "rubricNothing": "No se encontró nada. Si una dirección aún no está en el directorio, Trientes la añadirá — escríbenos.",
+    "blocks": {
+      "general": "Básicos",
+      "description": "Descripción",
+      "attributes": "Especificaciones",
+      "media": "Fotos y video",
+      "documents": "Documentos"
+    },
+    "members": {
+      "heading": "Participantes del pasaporte",
+      "mineHeading": "Tu participación",
+      "intro": "Invita a una empresa de tu confianza para completar este pasaporte: editará directamente los bloques que abras, sin que tengas que aprobar cada cambio. Todo lo demás —publicación, variantes, propiedad del pasaporte— sigue estando en tus manos.",
+      "empty": "Aún no hay participantes.",
+      "blocksLine": "Ediciones: {blocks}",
+      "revoked": "Acceso revocado. Motivo: {reason}",
+      "until": "Acceso hasta {date}",
+      "editBlocks": "Cambiar bloques",
+      "restore": "Reabrir acceso",
+      "revoke": "Revocar acceso",
+      "revokeConfirm": "Revocar",
+      "reasonPlaceholder": "¿Por qué estás revocando el acceso?",
+      "cancel": "Cancelar",
+      "saveBlocks": "Guardar bloques",
+      "invitePending": "Invitado: {blocks}. En espera de respuesta hasta {date}",
+      "dropInvite": "Retirar invitación",
+      "inviteHeading": "Invitar a un participante",
+      "inviteHint": "Introduce el nombre de usuario de la persona a la que invitas. Esa persona elige cuál de sus empresas se une al pasaporte: la participante es una empresa, y su propio panel decide qué miembros de su personal trabajan en el pasaporte. Si la persona no tiene una empresa propia, invítala a tu equipo y asígnale un rol que solo abra la sección Productos.",
+      "identifierPlaceholder": "usuario o correo electrónico",
+      "daysLabel": "Periodo de acceso en días (deja en blanco para no tener límite)",
+      "daysPlaceholder": "por ejemplo 90",
+      "inviteAction": "Enviar invitación",
+      "mineLine": "El propietario de este pasaporte te abrió estos bloques: {blocks}",
+      "mineHint": "Se rechazan los cambios en otros bloques — pertenecen al propietario del pasaporte.",
+      "leave": "Salir de este pasaporte",
+      "leaveConfirm": "Pulsa de nuevo para salir",
+      "errors": {
+        "unauth": "Por favor, inicia sesión.",
+        "not_found": "No encontrado.",
+        "forbidden": "Permisos insuficientes.",
+        "not_steward": "Solo el propietario del pasaporte invita a participantes.",
+        "blocks_required": "Elige al menos un bloque: el acceso sin bloques es, en otras palabras, una negativa.",
+        "days_invalid": "Introduce el periodo de acceso como un número entero de días, de 1 a 730.",
+        "user_not_found": "No hay ninguna cuenta con ese usuario o correo electrónico.",
+        "self_invite": "No puedes invitarte a ti mismo.",
+        "too_many_members": "Este pasaporte ya tiene el número máximo de participantes.",
+        "too_many_invites": "Demasiadas invitaciones están esperando respuesta.",
+        "not_pending": "Esta invitación ya ha sido respondida.",
+        "reason_required": "Di brevemente por qué estás revocando el acceso.",
+        "failed": "No se pudo guardar."
+      },
+      "inviteSent": "Invitación enviada. Espera respuesta durante 14 días.",
+      "formNote": "Participas en este pasaporte y estos bloques están abiertos para ti: {blocks}. El resto se muestra solo como referencia — lo edita el propietario del pasaporte."
+    }
   },
   "scanner": {
     "open": "Escanear",
@@ -5732,7 +5813,12 @@
       "COURSE_LESSON_UPDATED": "Lección del curso editada",
       "COURSE_LESSON_DELETED": "Lección del curso eliminada",
       "COURSE_ACCESS_GRANTED": "Acceso al curso concedido",
-      "COURSE_ACCESS_REVOKED": "Acceso al curso revocado"
+      "COURSE_ACCESS_REVOKED": "Acceso al curso revocado",
+      "PRODUCT_MEMBER_INVITED": "Participante del pasaporte invitado",
+      "PRODUCT_MEMBER_JOINED": "Se unió a un pasaporte como participante",
+      "PRODUCT_MEMBER_BLOCKS": "Bloques del participante cambiados",
+      "PRODUCT_MEMBER_REVOKED": "Acceso del participante revocado",
+      "PRODUCT_MEMBER_LEFT": "Abandonó un pasaporte"
     }
   },
   "cabinetTasks": {
@@ -8816,6 +8902,31 @@
         "unauth": "Vuelve a iniciar sesión.",
         "failed": "No se pudo guardar."
       }
+    }
+  },
+  "cabinetProductInvites": {
+    "title": "Invitaciones de pasaporte",
+    "intro": "El propietario de un pasaporte te invita a ayudar a completarlo. El participante es una empresa, así que elige cuál de las tuyas se une — su nombre aparecerá en el registro del pasaporte.",
+    "empty": "No hay invitaciones en espera.",
+    "from": "De {steward}, invitado por @{by}",
+    "blocks": "Bloques abiertos para ti: {blocks}",
+    "until": "Responde antes de {date}",
+    "openPassport": "Abrir el pasaporte",
+    "draftNote": "Este pasaporte aún es un borrador: todavía no es público.",
+    "chooseCompany": "Unirse como",
+    "noCompany": "Ninguna de tus empresas puede unirse: debe ser una empresa que haya pasado nuestra moderación y en la que puedas editar productos. Pídele al propietario del pasaporte que, en su lugar, te invite a su propio equipo.",
+    "accept": "Aceptar",
+    "decline": "Rechazar",
+    "errors": {
+      "unauth": "Por favor, inicia sesión.",
+      "not_found": "No encontrado.",
+      "not_pending": "Esta invitación ya ha sido respondida.",
+      "company_required": "Elige qué empresa se une.",
+      "not_member": "No eres miembro de esa empresa.",
+      "company_not_listed": "Esa empresa aún no ha pasado nuestra moderación o está suspendida.",
+      "no_products_right": "En esa empresa no tienes permiso para editar productos.",
+      "forbidden": "Permisos insuficientes.",
+      "failed": "No se pudo guardar."
     }
   }
 }

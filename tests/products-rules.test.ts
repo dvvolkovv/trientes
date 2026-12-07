@@ -29,39 +29,39 @@ const freeProduct = {
 
 describe("editKind", () => {
   it("lets any listed company write straight into an unclaimed passport", () => {
-    expect(editKind(freeProduct, listedCompany)).toBe("direct");
+    expect(editKind(freeProduct, listedCompany, null)).toBe("direct");
   });
 
   it("lets the owner write straight, and others only propose", () => {
     const owned = { ...freeProduct, ownerCompanyId: "c1" };
-    expect(editKind(owned, listedCompany)).toBe("direct");
-    expect(editKind(owned, { ...listedCompany, id: "c2" })).toBe("revision");
+    expect(editKind(owned, listedCompany, null)).toBe("direct");
+    expect(editKind(owned, { ...listedCompany, id: "c2" }, null)).toBe("revision");
   });
 
   it("refuses a company that has not passed our moderation or is off the shelf", () => {
-    expect(editKind(freeProduct, { ...listedCompany, status: "PENDING" })).toBe("forbidden");
-    expect(editKind(freeProduct, { ...listedCompany, suspendedAt: new Date() })).toBe("forbidden");
-    expect(editKind(freeProduct, { ...listedCompany, deletedAt: new Date() })).toBe("forbidden");
+    expect(editKind(freeProduct, { ...listedCompany, status: "PENDING" }, null)).toBe("forbidden");
+    expect(editKind(freeProduct, { ...listedCompany, suspendedAt: new Date() }, null)).toBe("forbidden");
+    expect(editKind(freeProduct, { ...listedCompany, deletedAt: new Date() }, null)).toBe("forbidden");
   });
 
   it("refuses a viewer and a stranger", () => {
-    expect(editKind(freeProduct, { ...listedCompany, permissions: { products: "VIEW" } })).toBe("forbidden");
-    expect(editKind(freeProduct, null)).toBe("forbidden");
+    expect(editKind(freeProduct, { ...listedCompany, permissions: { products: "VIEW" } }, null)).toBe("forbidden");
+    expect(editKind(freeProduct, null, null)).toBe("forbidden");
   });
 
   it("черновик правит только его команда, а не любое залистованное предприятие", () => {
     // Правило BB писалось для паспорта, который уже в общем облаке; чужой черновик
     // соседнее предприятие не видит вовсе, и править его не должно (слайс DH).
     const draft = { ...freeProduct, publishedAt: null, createdByCompanyId: "c1" };
-    expect(editKind(draft, listedCompany)).toBe("direct");
-    expect(editKind(draft, { ...listedCompany, id: "c2" })).toBe("forbidden");
+    expect(editKind(draft, listedCompany, null)).toBe("direct");
+    expect(editKind(draft, { ...listedCompany, id: "c2" }, null)).toBe("forbidden");
   });
 
   it("refuses a passport that supervision took off, that is merged or deleted", () => {
     // Снятый возвращает сотрудник, а не правка; у слитого правят главный.
-    expect(editKind({ ...freeProduct, suspendedAt: new Date() }, listedCompany)).toBe("forbidden");
-    expect(editKind({ ...freeProduct, mergedIntoId: "p9" }, listedCompany)).toBe("forbidden");
-    expect(editKind({ ...freeProduct, deletedAt: new Date() }, listedCompany)).toBe("forbidden");
+    expect(editKind({ ...freeProduct, suspendedAt: new Date() }, listedCompany, null)).toBe("forbidden");
+    expect(editKind({ ...freeProduct, mergedIntoId: "p9" }, listedCompany, null)).toBe("forbidden");
+    expect(editKind({ ...freeProduct, deletedAt: new Date() }, listedCompany, null)).toBe("forbidden");
   });
 });
 

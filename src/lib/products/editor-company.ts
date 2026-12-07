@@ -17,6 +17,7 @@ import {
   permissionsFor,
 } from "@/lib/company-team/permissions";
 import type { EditorCompany } from "@/lib/products/rules";
+import { activeMembership } from "@/lib/products/members";
 
 export type CompanyGate = EditorCompany & {
   displayName: string;
@@ -75,4 +76,23 @@ export function canSee(company: CompanyGate | null, section: TeamSection): boole
   if (!company) return false;
   if (company.deletedAt) return false;
   return can(company.permissions, section, "VIEW");
+}
+
+/**
+ * Живое участие предприятия в этом паспорте (слайс ED). Читается из базы на каждом
+ * вызове — отозванный доступ и истёкший срок действуют тем же запросом, без перезахода
+ * (дословно приём AS).
+ */
+export async function passportMembership(
+  productId: string,
+  companyId: string | null,
+): Promise<{ blocks: string[] } | null> {
+  if (!companyId) return null;
+  const row = await prisma.productMember.findUnique({
+    where: { productId_companyId: { productId, companyId } },
+    select: { blocks: true, expiresAt: true, revokedAt: true, companyId: true },
+  });
+  if (!row) return null;
+  const live = activeMembership([row], companyId, new Date());
+  return live ? { blocks: live.blocks } : null;
 }

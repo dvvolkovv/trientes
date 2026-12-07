@@ -2457,7 +2457,8 @@
         "classes": "예약한 수업과 해당 티켓",
         "passes": "활성화한 패스",
         "minis": "내 물건을 가까운 곳에서 판매하세요",
-        "courses": "구매한 비디오 강좌"
+        "courses": "구매한 비디오 강좌",
+        "productInvites": "다른 사람의 패스포트를 작성하도록 하는 초대"
       }
     },
     "appearance": {
@@ -4112,6 +4113,24 @@
         "subject": "«{course}»의 새 강의",
         "body": "«{course}» 코스에 새 강의가 추가되었습니다: {lesson}."
       }
+    },
+    "productMember": {
+      "invited": {
+        "subject": "패스포트 \"{product}\"에 초대되었습니다",
+        "text": "{steward}가 패스포트 \"{product}\" 작성을 돕도록 당신을 초대했습니다. 제안된 블록: {blocks}. 수락하고 어떤 회사가 참여할지 선택하려면 캐비닛을 여세요."
+      },
+      "joined": {
+        "subject": "\"{product}\"에 새로운 참가자",
+        "text": "{company}가 초대를 수락했고 이제 패스포트 \"{product}\"를 편집합니다."
+      },
+      "left": {
+        "subject": "\"{product}\"의 참여가 종료됨",
+        "text": "{company}는 더 이상 패스포트 \"{product}\"에 참여하지 않습니다."
+      },
+      "revoked": {
+        "subject": "\"{product}\"에 대한 접근 권한이 취소됨",
+        "text": "패스포트 \"{product}\"에 대한 귀하의 접근 권한이 취소되었습니다. 사유: {reason}"
+      }
     }
   },
   "captcha": {
@@ -4773,7 +4792,10 @@
       "general": "여권 정보",
       "variant_created": "변형이 추가됨",
       "variant_values": "변형 옵션",
-      "format": "형식"
+      "format": "형식",
+      "member_added": "참가자 추가됨",
+      "member_blocks": "참가자 블록이 변경됨",
+      "member_removed": "참가자 제거됨"
     },
     "category": {
       "food": "식품",
@@ -4853,7 +4875,9 @@
       "consent_required": "게시하려면 동의 체크박스를 선택하세요.",
       "incomplete": "일부 필수 항목이 아직 비어 있습니다.",
       "ai_blocked": "AI 검사에서 게시할 수 없다고 판단했습니다 — 위의 의견을 확인하세요.",
-      "variant_follows_parent": "변형은 모델과 함께 게시됩니다."
+      "variant_follows_parent": "변형은 모델과 함께 게시됩니다.",
+      "blocks_forbidden": "여기서 당신은 이 패스포트의 참가자이며, 다음 블록에는 접근할 수 없습니다: {blocks}.",
+      "not_steward": "패스포트의 소유자만 참가자를 초대할 수 있습니다."
     },
     "info": {
       "gtin_free": "이 바코드의 패스포트는 아직 없습니다 — 귀하가 처음입니다.",
@@ -4974,7 +4998,8 @@
         "offer": "내 제안",
         "stock": "재고",
         "finish": "미리보기 및 게시",
-        "formats": "형식"
+        "formats": "형식",
+        "members": "참가자"
       },
       "blocked": {
         "name": "먼저 이름을 입력하세요 — 이름 없는 패스포트는 저장할 수 없습니다.",
@@ -5028,6 +5053,10 @@
         "ready": "생성됨",
         "tabsHint": "각 형식은 자체 가격, 캐시백, 일정이 있습니다 — 열어서 입력하세요.",
         "toTab": "«{name}» 열기: 가격 및 일정"
+      },
+      "members": {
+        "hint": "이 패스포트를 작성하는 데 도움을 줄 신뢰할 수 있는 회사를 초대하세요 — 콘텐츠 에이전시, 프로덕트 매니저, 파트너 등. 그들은 당신이 열어 둔 블록만 편집하며, 그 외 패스포트의 소유나 권한은 바뀌지 않습니다.",
+        "skip": "이 단계는 선택 사항입니다: 대부분의 판매자는 스스로 패스포트를 작성합니다. 참가자는 나중에 패스포트 페이지에서 초대할 수 있습니다."
       }
     },
     "audio": {
@@ -5248,7 +5277,59 @@
     "rubricSearch": "방향을 검색 — 예: “yoga”",
     "rubricStyles": "스타일 — 해당하는 만큼 선택",
     "rubricClear": "다른 루브릭 선택",
-    "rubricNothing": "결과가 없습니다. 디렉터리에 아직 없는 방향은 Trientes가 추가합니다 — 문의해 주세요."
+    "rubricNothing": "결과가 없습니다. 디렉터리에 아직 없는 방향은 Trientes가 추가합니다 — 문의해 주세요.",
+    "blocks": {
+      "general": "기본",
+      "description": "설명",
+      "attributes": "사양",
+      "media": "사진 및 동영상",
+      "documents": "문서"
+    },
+    "members": {
+      "heading": "패스포트 참가자",
+      "mineHeading": "내 참여",
+      "intro": "신뢰하는 회사를 이 패스포트를 채우도록 초대하세요: 당신이 연 블록을 그 회사가 직접 편집하며, 모든 변경 사항을 당신이 승인할 필요는 없습니다. 그 외 — 게시, 변형, 패스포트의 소유권 — 은 당신에게 남습니다.",
+      "empty": "아직 참가자가 없습니다.",
+      "blocksLine": "편집: {blocks}",
+      "revoked": "접근이 취소됨. 사유: {reason}",
+      "until": "{date}까지 접근 가능",
+      "editBlocks": "블록 변경",
+      "restore": "다시 접근 허용",
+      "revoke": "접근 취소",
+      "revokeConfirm": "취소",
+      "reasonPlaceholder": "왜 접근을 취소하나요?",
+      "cancel": "취소",
+      "saveBlocks": "블록 저장",
+      "invitePending": "초대됨: {blocks}. {date}까지 응답 대기",
+      "dropInvite": "초대 철회",
+      "inviteHeading": "참가자 초대",
+      "inviteHint": "초대할 사람의 사용자명을 입력하세요. 어떤 회사가 이 패스포트에 참가할지는 그들이 선택합니다: 참가자는 회사이며, 해당 회사의 캐비닛이 어떤 직원이 패스포트 작업을 할지 결정합니다. 그 사람이 자신의 회사를 갖고 있지 않다면, 대신 팀으로 초대하고 제품 섹션만 열 수 있는 역할을 부여하세요.",
+      "identifierPlaceholder": "사용자명 또는 이메일",
+      "daysLabel": "접근 기간(일) (제한 없음은 비워 두세요)",
+      "daysPlaceholder": "예: 90",
+      "inviteAction": "초대 보내기",
+      "mineLine": "이 패스포트의 소유자가 다음 블록을 당신에게 열어두었습니다: {blocks}",
+      "mineHint": "다른 블록에 대한 변경은 거부됩니다 — 해당 블록들은 패스포트 소유자에게 속합니다.",
+      "leave": "이 패스포트 나가기",
+      "leaveConfirm": "한 번 더 누르면 나갑니다",
+      "errors": {
+        "unauth": "로그인해 주세요.",
+        "not_found": "찾을 수 없습니다.",
+        "forbidden": "권한이 부족합니다.",
+        "not_steward": "패스포트의 소유자만 참가자를 초대할 수 있습니다.",
+        "blocks_required": "최소 한 개의 블록을 선택하세요: 블록 없이 접근을 부여하는 것은 곧 거절과 같습니다.",
+        "days_invalid": "접근 기간을 1~730 사이의 정수 일수로 입력하세요.",
+        "user_not_found": "해당 사용자명 또는 이메일의 계정이 없습니다.",
+        "self_invite": "자신을 초대할 수 없습니다.",
+        "too_many_members": "이 패스포트는 이미 참가자 수가 최대입니다.",
+        "too_many_invites": "응답 대기 중인 초대가 너무 많습니다.",
+        "not_pending": "이 초대에는 이미 응답했습니다.",
+        "reason_required": "접근을 취소하는 이유를 간단히 적어 주세요.",
+        "failed": "저장할 수 없습니다."
+      },
+      "inviteSent": "초대를 보냈습니다. 14일 동안 응답을 기다립니다.",
+      "formNote": "귀하는 이 패스포트에 참여하고 있으며, 다음 블록이 열려 있습니다: {blocks}. 나머지는 참고용으로만 표시되며 — 패스포트 소유자가 편집합니다."
+    }
   },
   "scanner": {
     "open": "스캔",
@@ -5732,7 +5813,12 @@
       "COURSE_LESSON_UPDATED": "강좌 강의가 수정됨",
       "COURSE_LESSON_DELETED": "강좌 강의가 제거됨",
       "COURSE_ACCESS_GRANTED": "강좌 접근 권한 부여됨",
-      "COURSE_ACCESS_REVOKED": "강좌 접근 권한 회수됨"
+      "COURSE_ACCESS_REVOKED": "강좌 접근 권한 회수됨",
+      "PRODUCT_MEMBER_INVITED": "패스포트 참가자 초대됨",
+      "PRODUCT_MEMBER_JOINED": "패스포트에 참가자로 참여함",
+      "PRODUCT_MEMBER_BLOCKS": "참가자 블록이 변경됨",
+      "PRODUCT_MEMBER_REVOKED": "참가자 접근 권한이 취소됨",
+      "PRODUCT_MEMBER_LEFT": "패스포트를 떠남"
     }
   },
   "cabinetTasks": {
@@ -8816,6 +8902,31 @@
         "unauth": "다시 로그인하세요.",
         "failed": "저장할 수 없습니다."
       }
+    }
+  },
+  "cabinetProductInvites": {
+    "title": "패스포트 초대",
+    "intro": "패스포트의 소유자가 내용을 채우는 것을 도와 달라고 초대했습니다. 참가자는 회사이므로, 참여할 당신의 회사 중 하나를 선택하세요 — 그 회사 이름이 패스포트 저널에 기록됩니다.",
+    "empty": "대기 중인 초대가 없습니다.",
+    "from": "보낸 사람 {steward}, 초대한 사람 @{by}",
+    "blocks": "열려 있는 블록: {blocks}",
+    "until": "{date}까지 응답",
+    "openPassport": "패스포트 열기",
+    "draftNote": "이 패스포트는 아직 초안입니다: 아직 공개되지 않았습니다.",
+    "chooseCompany": "다음으로 참여",
+    "noCompany": "귀하의 어떤 회사도 참여할 수 없습니다: 우리 심사를 통과했고 당신이 제품을 편집할 수 있는 회사여야 합니다. 대신 패스포트 소유자에게 그들의 팀으로 초대해 달라고 요청하세요.",
+    "accept": "수락",
+    "decline": "거절",
+    "errors": {
+      "unauth": "로그인하세요.",
+      "not_found": "찾을 수 없습니다.",
+      "not_pending": "이 초대는 이미 응답되었습니다.",
+      "company_required": "참여할 회사를 선택하세요.",
+      "not_member": "해당 회사의 구성원이 아닙니다.",
+      "company_not_listed": "해당 회사는 아직 우리 심사를 통과하지 않았거나, 정지된 상태입니다.",
+      "no_products_right": "해당 회사에서 제품을 편집할 권한이 없습니다.",
+      "forbidden": "권한이 부족합니다.",
+      "failed": "저장할 수 없습니다."
     }
   }
 }

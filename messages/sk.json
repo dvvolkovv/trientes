@@ -2457,7 +2457,8 @@
         "classes": "Kurzy, ktoré ste si rezervovali, a vstupenky na ne",
         "passes": "Preukazy, ktoré ste aktivovali",
         "minis": "Predajte niečo svoje v okolí",
-        "courses": "Videokurzy, ktoré ste si kúpili"
+        "courses": "Videokurzy, ktoré ste si kúpili",
+        "productInvites": "Pozvánky na vyplnenie niekoho iného pasu"
       }
     },
     "appearance": {
@@ -4112,6 +4113,24 @@
         "subject": "Nová lekcia v «{course}»",
         "body": "V kurze «{course}» sa objavila nová lekcia: {lesson}."
       }
+    },
+    "productMember": {
+      "invited": {
+        "subject": "Ste pozvaní do pasu \"{product}\"",
+        "text": "{steward} vás pozýva pomôcť vyplniť pas \"{product}\". Ponúkané bloky: {blocks}. Otvorte svoj profil, aby ste pozvanie prijali a vybrali, ktorá z vašich spoločností sa pripojí."
+      },
+      "joined": {
+        "subject": "Nový účastník v \"{product}\"",
+        "text": "{company} prijala pozvanie a teraz upravuje pas \"{product}\"."
+      },
+      "left": {
+        "subject": "Účasť v \"{product}\" ukončená",
+        "text": "{company} sa už nepodieľa na pase \"{product}\"."
+      },
+      "revoked": {
+        "subject": "Prístup k \"{product}\" odobratý",
+        "text": "Váš prístup k pasu \"{product}\" bol odobratý. Dôvod: {reason}"
+      }
     }
   },
   "captcha": {
@@ -4773,7 +4792,10 @@
       "general": "Údaje pasu",
       "variant_created": "Varianta pridaná",
       "variant_values": "Možnosti variantu",
-      "format": "Formát"
+      "format": "Formát",
+      "member_added": "účastník pridaný",
+      "member_blocks": "bloky účastníka zmenené",
+      "member_removed": "účastník odstránený"
     },
     "category": {
       "food": "Potraviny",
@@ -4853,7 +4875,9 @@
       "consent_required": "Na zverejnenie zaškrtnite políčko so súhlasom.",
       "incomplete": "Niektoré povinné polia sú stále prázdne.",
       "ai_blocked": "Kontrola AI uvádza, že toto nemožno zverejniť — pozrite si pripomienky vyššie.",
-      "variant_follows_parent": "Variant sa zverejňuje spolu so svojím modelom."
+      "variant_follows_parent": "Variant sa zverejňuje spolu so svojím modelom.",
+      "blocks_forbidden": "Ste tu účastníkom pasu a tieto bloky nie sú pre vás otvorené: {blocks}.",
+      "not_steward": "Účastníkov pozýva iba vlastník pasu."
     },
     "info": {
       "gtin_free": "S týmto čiarovým kódom zatiaľ neexistuje žiadny pas — ste prví.",
@@ -4974,7 +4998,8 @@
         "offer": "Moja ponuka",
         "stock": "Dostupnosť",
         "finish": "Náhľad a publikovanie",
-        "formats": "Formáty"
+        "formats": "Formáty",
+        "members": "Účastníci"
       },
       "blocked": {
         "name": "Najprv zadajte názov — pas bez neho nemožno uložiť.",
@@ -5028,6 +5053,10 @@
         "ready": "Vytvorené",
         "tabsHint": "Každý formát má vlastnú cenu, cashback a rozvrh — otvorte ho a vyplňte ich.",
         "toTab": "Otvoriť «{name}»: cena a rozvrh"
+      },
+      "members": {
+        "hint": "Pozvite spoločnosť, ktorej dôverujete, aby pomohla vyplniť tento pas — obsahovú agentúru, produktového manažéra, partnera. Upravujú iba bloky, ktoré im otvoríte, a nič iné ohľadom pasu nemení vlastníctvo.",
+        "skip": "Tento krok je voliteľný: väčšina predajcov vypĺňa pas sama. Účastníkov môžete pozvať neskôr zo stránky pasu."
       }
     },
     "audio": {
@@ -5248,7 +5277,59 @@
     "rubricSearch": "Hľadajte smer — napríklad „joga“",
     "rubricStyles": "Štýly — vyberte ľubovoľný počet",
     "rubricClear": "Vyberte inú rubriku",
-    "rubricNothing": "Nič sa nenašlo. Smer, ktorý ešte nie je v adresári, pridáva Trientes — napíšte nám"
+    "rubricNothing": "Nič sa nenašlo. Smer, ktorý ešte nie je v adresári, pridáva Trientes — napíšte nám",
+    "blocks": {
+      "general": "Základy",
+      "description": "Popis",
+      "attributes": "Špecifikácie",
+      "media": "Fotky a video",
+      "documents": "Dokumenty"
+    },
+    "members": {
+      "heading": "Účastníci pasu",
+      "mineHeading": "Vaša účasť",
+      "intro": "Pozvite spoločnosť, ktorej dôverujete, aby vyplnila tento pas: bude priamo upravovať bloky, ktoré jej otvoríte, bez toho, aby ste schvaľovali každú zmenu. Všetko ostatné — publikovanie, varianty, vlastníctvo pasu — zostáva u vás.",
+      "empty": "Zatiaľ žiadni účastníci.",
+      "blocksLine": "Úpravy: {blocks}",
+      "revoked": "Prístup odobratý. Dôvod: {reason}",
+      "until": "Prístup do {date}",
+      "editBlocks": "Zmeniť bloky",
+      "restore": "Znova otvoriť prístup",
+      "revoke": "Odobrať prístup",
+      "revokeConfirm": "Odobrať",
+      "reasonPlaceholder": "Prečo odoberáte prístup?",
+      "cancel": "Zrušiť",
+      "saveBlocks": "Uložiť bloky",
+      "invitePending": "Pozvané: {blocks}. Čaká sa na odpoveď do {date}",
+      "dropInvite": "Stiahnuť pozvanie",
+      "inviteHeading": "Pozvať účastníka",
+      "inviteHint": "Zadajte používateľské meno osoby, ktorú pozývate. Táto osoba si vyberie, ktorá z jej spoločností sa pripojí k pasu: účastníkom je spoločnosť a jej vlastný profil rozhoduje, ktorí z jej pracovníkov pracujú na pase. Ak osoba nemá vlastnú spoločnosť, pozvite ju namiesto toho do svojho tímu a priraďte jej rolu, ktorá otvára iba sekciu Produkty.",
+      "identifierPlaceholder": "používateľské meno alebo e‑mail",
+      "daysLabel": "Obdobie prístupu v dňoch (nechajte prázdne bez obmedzenia)",
+      "daysPlaceholder": "napríklad 90",
+      "inviteAction": "Odoslať pozvanie",
+      "mineLine": "Vlastník tohto pasu vám otvoril tieto bloky: {blocks}",
+      "mineHint": "Zmeny iných blokov sa zamietnu — patria vlastníkovi pasu.",
+      "leave": "Opustiť tento pas",
+      "leaveConfirm": "Stlačte znova pre odchod",
+      "errors": {
+        "unauth": "Prosím, prihláste sa.",
+        "not_found": "Nenašlo sa.",
+        "forbidden": "Nedostatočné oprávnenia.",
+        "not_steward": "Účastníkov pozýva iba vlastník pasu.",
+        "blocks_required": "Vyberte aspoň jeden blok: prístup bez blokov je inými slovami odmietnutie.",
+        "days_invalid": "Zadajte obdobie prístupu ako celé číslo dní, od 1 do 730.",
+        "user_not_found": "Účet s týmto používateľským menom alebo e‑mailom neexistuje.",
+        "self_invite": "Nemôžete pozvať sami seba.",
+        "too_many_members": "Tento pas už má maximálny počet účastníkov.",
+        "too_many_invites": "Príliš veľa pozvaní čaká na odpoveď.",
+        "not_pending": "Na toto pozvanie už bolo odpovedané.",
+        "reason_required": "Stručne uveďte, prečo odoberáte prístup.",
+        "failed": "Nepodarilo sa uložiť."
+      },
+      "inviteSent": "Pozvanie odoslané. Čaká na odpoveď 14 dní.",
+      "formNote": "Podieľate sa na tomto pase a tieto bloky sú pre vás otvorené: {blocks}. Zvyšok je zobrazený len na nahliadnutie — upravuje ho vlastník pasu."
+    }
   },
   "scanner": {
     "open": "Skenovať",
@@ -5732,7 +5813,12 @@
       "COURSE_LESSON_UPDATED": "Upravená lekcia kurzu",
       "COURSE_LESSON_DELETED": "Odstránená lekcia kurzu",
       "COURSE_ACCESS_GRANTED": "Udelený prístup ku kurzu",
-      "COURSE_ACCESS_REVOKED": "Zrušený prístup ku kurzu"
+      "COURSE_ACCESS_REVOKED": "Zrušený prístup ku kurzu",
+      "PRODUCT_MEMBER_INVITED": "Účastník pasu pozvaný",
+      "PRODUCT_MEMBER_JOINED": "Pripojenie k pasu ako účastník",
+      "PRODUCT_MEMBER_BLOCKS": "Bloky účastníka zmenené",
+      "PRODUCT_MEMBER_REVOKED": "Prístup účastníka odobratý",
+      "PRODUCT_MEMBER_LEFT": "Opustenie pasu"
     }
   },
   "cabinetTasks": {
@@ -8816,6 +8902,31 @@
         "unauth": "Prihláste sa znova.",
         "failed": "Nepodarilo sa uložiť."
       }
+    }
+  },
+  "cabinetProductInvites": {
+    "title": "Pozvánky do pasu",
+    "intro": "Vlastník pasu vás pozýva pomôcť ho vyplniť. Účastníkom je spoločnosť, takže vyberte, ktorá z vašich sa pripojí — jej názov sa zapíše do denníka pasu.",
+    "empty": "Žiadne čakajúce pozvánky.",
+    "from": "Od {steward}, pozvanie od @{by}",
+    "blocks": "Bloky otvorené pre vás: {blocks}",
+    "until": "Odpovedzte do {date}",
+    "openPassport": "Otvoriť pas",
+    "draftNote": "Tento pas je stále návrh: ešte nie je verejný.",
+    "chooseCompany": "Pripojiť sa ako",
+    "noCompany": "Žiadna z vašich spoločností sa nemôže pripojiť: musí to byť spoločnosť, ktorá prešla našou moderáciou a kde môžete upravovať produkty. Požiadajte namiesto toho vlastníka pasu, aby vás pozval do svojho tímu.",
+    "accept": "Prijať",
+    "decline": "Odmietnuť",
+    "errors": {
+      "unauth": "Prosím, prihláste sa.",
+      "not_found": "Nenájdené.",
+      "not_pending": "Na túto pozvánku už bolo odpovedané.",
+      "company_required": "Vyberte, ktorá firma sa pripojí.",
+      "not_member": "Nie ste členom tej spoločnosti.",
+      "company_not_listed": "Táto spoločnosť zatiaľ neprešla našou moderáciou alebo je pozastavená.",
+      "no_products_right": "V tej spoločnosti nemáte oprávnenie upravovať produkty.",
+      "forbidden": "Nedostatočné oprávnenia.",
+      "failed": "Nepodarilo sa uložiť."
     }
   }
 }

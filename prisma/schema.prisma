@@ -129,84 +129,87 @@ model User {
   companyDeletionApprovals CompanyDeletionApproval[] @relation("CompanyDeletionVoter")
 
   /// Профиль специалиста и его переписка (слайс DB).
-  miniPassports           MiniPassport[]           @relation("MiniPassportAuthor")
-  minisSuspended          MiniPassport[]           @relation("MiniPassportSuspender")
-  specialistProfile       SpecialistProfile?       @relation("SpecialistProfileUser")
-  specialistThreads       SpecialistThread[]       @relation("SpecialistThreadPro")
-  specialistRequests      SpecialistThread[]       @relation("SpecialistThreadCustomer")
-  specialistMessages      SpecialistMessage[]      @relation("SpecialistMessageAuthor")
-  serviceOrdersTaken      ServiceOrder[]           @relation("ServiceOrderPro")
-  serviceOrdersPlaced     ServiceOrder[]           @relation("ServiceOrderCustomer")
+  miniPassports            MiniPassport[]           @relation("MiniPassportAuthor")
+  minisSuspended           MiniPassport[]           @relation("MiniPassportSuspender")
+  specialistProfile        SpecialistProfile?       @relation("SpecialistProfileUser")
+  specialistThreads        SpecialistThread[]       @relation("SpecialistThreadPro")
+  specialistRequests       SpecialistThread[]       @relation("SpecialistThreadCustomer")
+  specialistMessages       SpecialistMessage[]      @relation("SpecialistMessageAuthor")
+  serviceOrdersTaken       ServiceOrder[]           @relation("ServiceOrderPro")
+  serviceOrdersPlaced      ServiceOrder[]           @relation("ServiceOrderCustomer")
   /// Расписание занятий и записи на них (слайс DI).
-  classSlotsLed           ClassSlot[]              @relation("ClassSlotInstructor")
-  classSlotsCreated       ClassSlot[]              @relation("ClassSlotAuthor")
-  classBookings           ClassBooking[]           @relation("ClassBookingUser")
-  classMarks              ClassBooking[]           @relation("ClassBookingMarker")
+  classSlotsLed            ClassSlot[]              @relation("ClassSlotInstructor")
+  classSlotsCreated        ClassSlot[]              @relation("ClassSlotAuthor")
+  classBookings            ClassBooking[]           @relation("ClassBookingUser")
+  classMarks               ClassBooking[]           @relation("ClassBookingMarker")
   /// Очередь на освободившееся место (слайс EA).
-  classWaitlist           ClassWaitlist[]          @relation("ClassWaitlistUser")
-  passesHeld              Pass[]                   @relation("PassHolder")
-  passesIssued            Pass[]                   @relation("PassIssuedBy")
-  passVisitsMarked        PassVisit[]              @relation("PassVisitMarker")
+  classWaitlist            ClassWaitlist[]          @relation("ClassWaitlistUser")
+  passesHeld               Pass[]                   @relation("PassHolder")
+  passesIssued             Pass[]                   @relation("PassIssuedBy")
+  passVisitsMarked         PassVisit[]              @relation("PassVisitMarker")
   /// Закрытое досье и доступы к нему (слайс DF).
-  specialistDocuments     SpecialistDocument[]     @relation("SpecialistDocumentOwner")
-  dossierAccessesOwned    DossierAccess[]          @relation("DossierAccessSpecialist")
-  dossierAccessesAsked    DossierAccess[]          @relation("DossierAccessRequester")
-  dossierViews            DossierView[]            @relation("DossierViewViewer")
-  casesApplied            ComplianceCase[]         @relation("CaseApplicant")
-  casesAssigned           ComplianceCase[]         @relation("CaseAssignee")
-  caseEvents              CaseEvent[]              @relation("CaseEventActor")
-  caseTimeEntries         CaseTimeEntry[]          @relation("CaseTimeUser")
-  caseMessages            CaseMessage[]            @relation("CaseMessageAuthor")
-  adminNotifications      AdminNotification[]      @relation("AdminNotificationUser")
-  staffMember             StaffMember?
-  staffGrants             StaffGrant[]
-  staffGrantsMade         StaffGrant[]             @relation("StaffGrantGranter")
-  staffInvitesMade        StaffInvite[]            @relation("StaffInviteCreator")
-  staffInvitesGot         StaffInvite[]            @relation("StaffInviteAcceptor")
-  staffMembersInvited     StaffMember[]            @relation("StaffMemberInviter")
-  staffAccessRevoked      StaffMember[]            @relation("StaffMemberRevoker")
-  mfa                     StaffMfa?
-  mfaDisabled             StaffMfa[]               @relation("StaffMfaDisabler")
-  pointReports            PointReport[]            @relation("PointReporter")
-  casesReviewed           ComplianceCase[]         @relation("CaseReviewer")
-  casesApproved           ComplianceCase[]         @relation("CaseApprover")
-  caseChecks              CaseCheck[]              @relation("CaseCheckUser")
-  caseDocumentVerdicts    CaseDocument[]           @relation("CaseDocumentVerdictUser")
-  productEdits            ProductEdit[]            @relation("ProductEditAuthor")
-  productAudio            ProductAudio[]           @relation("ProductAudioAuthor")
-  productAiChecks         ProductAiCheck[]
-  productReviews          ProductReview[]          @relation("ProductReviewAuthor")
-  reviewReplies           ProductReview[]          @relation("ProductReviewReplier")
-  reviewReports           ProductReview[]          @relation("ProductReviewReporter")
-  reviewsHidden           ProductReview[]          @relation("ProductReviewHider")
-  productQuestions        ProductQuestion[]        @relation("ProductQuestionAuthor")
-  questionsHidden         ProductQuestion[]        @relation("ProductQuestionHider")
-  questionAnswers         ProductQuestionAnswer[]  @relation("ProductAnswerAuthor")
-  answersHidden           ProductQuestionAnswer[]  @relation("ProductAnswerHider")
-  productClaims           ProductClaim[]           @relation("ProductClaimant")
-  productClaimsDecided    ProductClaim[]           @relation("ProductClaimDecider")
-  productRevisions        ProductRevision[]        @relation("ProductRevisionAuthor")
-  productRevisionsDecided ProductRevision[]        @relation("ProductRevisionDecider")
-  productImports          ProductImport[]          @relation("ProductImportAuthor")
-  productImportsSigned    ProductImport[]          @relation("ProductImportSigner")
-  companyRevisions        CompanyRevision[]        @relation("CompanyRevisionAuthor")
-  companyRevisionsDecided CompanyRevision[]        @relation("CompanyRevisionDecider")
-  companyDocuments        CompanyDocument[]        @relation("CompanyDocumentUploader")
-  productReports          ProductReport[]          @relation("ProductReporter")
-  recallsDeclared         ProductRecall[]          @relation("RecallAuthor")
-  recallChecks            ProductRecallCheck[]     @relation("RecallCheckAuthor")
-  stockMovements          StockMovement[]          @relation("StockMovementAuthor")
-  companyFollows          CompanyFollow[]          @relation("CompanyFollower")
-  promoSends              PromoSend[]              @relation("PromoSender")
-  promoDeliveries         PromoDelivery[]          @relation("PromoRecipient")
-  promoClicks             PromoClick[]             @relation("PromoClicker")
-  supplyOrders            SupplyOrder[]            @relation("SupplyOrderAuthor")
-  payLinksSet             CompanyPayLink[]         @relation("PayLinkInstaller")
-  payLinkChanges          CompanyPayLinkChange[]   @relation("PayLinkChangeActor")
-  payLinkPending          CompanyPayLinkPending[]  @relation("PayLinkPendingRequester")
-  payLinkCodes            CompanyPayLinkCode[]     @relation("PayLinkCodeUser")
-  cryptoAddresses         CompanyCryptoAddress[]   @relation("CryptoAddressAuthor")
-  cryptoOperations        CompanyCryptoOperation[] @relation("CryptoOpAuthor")
+  specialistDocuments      SpecialistDocument[]     @relation("SpecialistDocumentOwner")
+  dossierAccessesOwned     DossierAccess[]          @relation("DossierAccessSpecialist")
+  dossierAccessesAsked     DossierAccess[]          @relation("DossierAccessRequester")
+  dossierViews             DossierView[]            @relation("DossierViewViewer")
+  casesApplied             ComplianceCase[]         @relation("CaseApplicant")
+  casesAssigned            ComplianceCase[]         @relation("CaseAssignee")
+  caseEvents               CaseEvent[]              @relation("CaseEventActor")
+  caseTimeEntries          CaseTimeEntry[]          @relation("CaseTimeUser")
+  caseMessages             CaseMessage[]            @relation("CaseMessageAuthor")
+  adminNotifications       AdminNotification[]      @relation("AdminNotificationUser")
+  staffMember              StaffMember?
+  staffGrants              StaffGrant[]
+  staffGrantsMade          StaffGrant[]             @relation("StaffGrantGranter")
+  staffInvitesMade         StaffInvite[]            @relation("StaffInviteCreator")
+  staffInvitesGot          StaffInvite[]            @relation("StaffInviteAcceptor")
+  staffMembersInvited      StaffMember[]            @relation("StaffMemberInviter")
+  staffAccessRevoked       StaffMember[]            @relation("StaffMemberRevoker")
+  mfa                      StaffMfa?
+  mfaDisabled              StaffMfa[]               @relation("StaffMfaDisabler")
+  pointReports             PointReport[]            @relation("PointReporter")
+  casesReviewed            ComplianceCase[]         @relation("CaseReviewer")
+  casesApproved            ComplianceCase[]         @relation("CaseApprover")
+  caseChecks               CaseCheck[]              @relation("CaseCheckUser")
+  caseDocumentVerdicts     CaseDocument[]           @relation("CaseDocumentVerdictUser")
+  productEdits             ProductEdit[]            @relation("ProductEditAuthor")
+  productMemberInvites     ProductMemberInvite[]    @relation("ProductMemberInviteTarget")
+  productMemberInvitesSent ProductMemberInvite[]    @relation("ProductMemberInviteAuthor")
+  productMembersInvited    ProductMember[]          @relation("ProductMemberInviter")
+  productAudio             ProductAudio[]           @relation("ProductAudioAuthor")
+  productAiChecks          ProductAiCheck[]
+  productReviews           ProductReview[]          @relation("ProductReviewAuthor")
+  reviewReplies            ProductReview[]          @relation("ProductReviewReplier")
+  reviewReports            ProductReview[]          @relation("ProductReviewReporter")
+  reviewsHidden            ProductReview[]          @relation("ProductReviewHider")
+  productQuestions         ProductQuestion[]        @relation("ProductQuestionAuthor")
+  questionsHidden          ProductQuestion[]        @relation("ProductQuestionHider")
+  questionAnswers          ProductQuestionAnswer[]  @relation("ProductAnswerAuthor")
+  answersHidden            ProductQuestionAnswer[]  @relation("ProductAnswerHider")
+  productClaims            ProductClaim[]           @relation("ProductClaimant")
+  productClaimsDecided     ProductClaim[]           @relation("ProductClaimDecider")
+  productRevisions         ProductRevision[]        @relation("ProductRevisionAuthor")
+  productRevisionsDecided  ProductRevision[]        @relation("ProductRevisionDecider")
+  productImports           ProductImport[]          @relation("ProductImportAuthor")
+  productImportsSigned     ProductImport[]          @relation("ProductImportSigner")
+  companyRevisions         CompanyRevision[]        @relation("CompanyRevisionAuthor")
+  companyRevisionsDecided  CompanyRevision[]        @relation("CompanyRevisionDecider")
+  companyDocuments         CompanyDocument[]        @relation("CompanyDocumentUploader")
+  productReports           ProductReport[]          @relation("ProductReporter")
+  recallsDeclared          ProductRecall[]          @relation("RecallAuthor")
+  recallChecks             ProductRecallCheck[]     @relation("RecallCheckAuthor")
+  stockMovements           StockMovement[]          @relation("StockMovementAuthor")
+  companyFollows           CompanyFollow[]          @relation("CompanyFollower")
+  promoSends               PromoSend[]              @relation("PromoSender")
+  promoDeliveries          PromoDelivery[]          @relation("PromoRecipient")
+  promoClicks              PromoClick[]             @relation("PromoClicker")
+  supplyOrders             SupplyOrder[]            @relation("SupplyOrderAuthor")
+  payLinksSet              CompanyPayLink[]         @relation("PayLinkInstaller")
+  payLinkChanges           CompanyPayLinkChange[]   @relation("PayLinkChangeActor")
+  payLinkPending           CompanyPayLinkPending[]  @relation("PayLinkPendingRequester")
+  payLinkCodes             CompanyPayLinkCode[]     @relation("PayLinkCodeUser")
+  cryptoAddresses          CompanyCryptoAddress[]   @relation("CryptoAddressAuthor")
+  cryptoOperations         CompanyCryptoOperation[] @relation("CryptoOpAuthor")
 }
 
 model PushSubscription {
@@ -1183,17 +1186,18 @@ model Company {
 
   deletionRequests CompanyDeletionRequest[]
 
-  productsCreated  Product[]            @relation("ProductCreator")
-  productsOwned    Product[]            @relation("ProductOwner")
-  productEdits     ProductEdit[]        @relation("ProductEditCompany")
-  productClaims    ProductClaim[]       @relation("ProductClaimCompany")
-  productRevisions ProductRevision[]    @relation("ProductRevisionCompany")
-  warehouses       Warehouse[]
-  stockMovements   StockMovement[]
-  productOffers    ProductOffer[]
-  productImports   ProductImport[]
-  recallsDeclared  ProductRecall[]      @relation("RecallCompany")
-  recallChecks     ProductRecallCheck[] @relation("RecallCheckCompany")
+  productsCreated    Product[]            @relation("ProductCreator")
+  productsOwned      Product[]            @relation("ProductOwner")
+  productEdits       ProductEdit[]        @relation("ProductEditCompany")
+  productClaims      ProductClaim[]       @relation("ProductClaimCompany")
+  productRevisions   ProductRevision[]    @relation("ProductRevisionCompany")
+  productMemberships ProductMember[]      @relation("ProductMemberCompany")
+  warehouses         Warehouse[]
+  stockMovements     StockMovement[]
+  productOffers      ProductOffer[]
+  productImports     ProductImport[]
+  recallsDeclared    ProductRecall[]      @relation("RecallCompany")
+  recallChecks       ProductRecallCheck[] @relation("RecallCheckCompany")
 
   /// Ставка кэшбэка «на всё» — слово продавца, а не наша выплата: начисление появится
   /// вместе с эквайрингом. Пусто значит «ставки нет», а не «ноль процентов».
@@ -2789,31 +2793,33 @@ model Product {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  edits        ProductEdit[]
-  claims       ProductClaim[]
-  revisions    ProductRevision[]
-  reports      ProductReport[]
-  offers       ProductOffer[]
-  passes       Pass[]             @relation("PassProduct")
-  passesFor    Pass[]             @relation("PassAppliesTo")
-  offerPassFor ProductOffer[]     @relation("OfferPassAppliesTo")
-  classSlots   ClassSlot[]
-  balances     StockBalance[]
-  tasks        CompanyTask[]
-  movements    StockMovement[]
-  promos       MerchantPromo[]
-  ads          CompanyAd[]
-  supplyLines  SupplyOrderLine[]
-  reorderRules ReorderRule[]
-  saleLines    SaleLine[]
-  audio        ProductAudio[]
-  reviews      ProductReview[]
-  questions    ProductQuestion[]
-  aiCheck      ProductAiCheck?
-  importRows   ProductImportRow[] @relation("ImportRowProduct")
-  recalls      ProductRecall[]
-  lessons      CourseLesson[]
-  courseAccess CourseAccess[]
+  edits         ProductEdit[]
+  claims        ProductClaim[]
+  revisions     ProductRevision[]
+  reports       ProductReport[]
+  offers        ProductOffer[]
+  passes        Pass[]                @relation("PassProduct")
+  passesFor     Pass[]                @relation("PassAppliesTo")
+  offerPassFor  ProductOffer[]        @relation("OfferPassAppliesTo")
+  classSlots    ClassSlot[]
+  balances      StockBalance[]
+  tasks         CompanyTask[]
+  movements     StockMovement[]
+  promos        MerchantPromo[]
+  ads           CompanyAd[]
+  supplyLines   SupplyOrderLine[]
+  reorderRules  ReorderRule[]
+  saleLines     SaleLine[]
+  audio         ProductAudio[]
+  reviews       ProductReview[]
+  questions     ProductQuestion[]
+  aiCheck       ProductAiCheck?
+  importRows    ProductImportRow[]    @relation("ImportRowProduct")
+  recalls       ProductRecall[]
+  lessons       CourseLesson[]
+  courseAccess  CourseAccess[]
+  members       ProductMember[]
+  memberInvites ProductMemberInvite[]
 
   @@index([category, createdAt])
   @@index([ownerCompanyId])
@@ -2963,6 +2969,78 @@ model ProductRevision {
 
   @@index([productId, status])
   @@index([companyId, createdAt])
+}
+
+/// Участник паспорта (ТЗ WPP 6 и 6.1, слайс ED): предприятие, которому **владелец
+/// паспорта** доверил править названные блоки напрямую. Без этой строки чужое
+/// залистованное предприятие правит паспорт с хозяином только предложением правки
+/// (`ProductRevision`), и производитель, нанявший агентство заполнять карточки, обязан
+/// принимать каждую их правку руками.
+///
+/// Участник — **организация, а не человек**: так в ТЗ 6.1 дословно («внутри сам решает,
+/// сколько у него специалистов»), а внутренний уровень прав у нас уже есть — конструктор
+/// ролей BE. Приглашение при этом адресуется человеку по имени входа (ТЗ: «по никнейму»),
+/// и он выбирает, каким своим предприятием войти.
+model ProductMember {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  companyId String
+  company   Company @relation("ProductMemberCompany", fields: [companyId], references: [id], onDelete: Cascade)
+
+  /// Блоки паспорта из реестра `src/lib/products/blocks.ts`. Правка вне них отвергается
+  /// вслух, а не обрезается молча: молчаливое обрезание читается как «сохранили всё».
+  blocks String[]
+
+  /// Срок доступа (ТЗ 13.3 «роли можно ограничить сроком»). Истёкший гасит правило само,
+  /// проверкой в коде, а не прогоном: прогон мог бы не состояться (приём AS).
+  expiresAt DateTime?
+
+  invitedById String?
+  invitedBy   User?   @relation("ProductMemberInviter", fields: [invitedById], references: [id], onDelete: SetNull)
+
+  /// Отзыв строку не удаляет: кому и когда доверяли — факт, и отзыв его не отменяет.
+  revokedAt    DateTime?
+  revokeReason String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([productId, companyId])
+  @@index([companyId, createdAt])
+}
+
+/// Приглашение в участники паспорта. Адресовано человеку (ТЗ: «по никнейму»), принимая,
+/// он называет своё предприятие — участником становится оно. Без согласия привязки нет:
+/// то же решение, что у приглашения в команду предприятия (слайс DD).
+model ProductMemberInvite {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User    @relation("ProductMemberInviteTarget", fields: [userId], references: [id], onDelete: Cascade)
+
+  blocks    String[]
+  expiresAt DateTime
+
+  /// Срок доступа в сутках, названный стюардом в форме приглашения. Хранится **здесь**, а
+  /// считается от принятия: срок доступа начинается, когда доступ начался (дословно решение
+  /// DJ о сроке абонемента). Живой прогон ED поймал обратное: без этой колонки форма
+  /// обещала «доступ на 90 дней», а участие заводилось бессрочным.
+  accessDays Int?
+
+  invitedById String?
+  invitedBy   User?   @relation("ProductMemberInviteAuthor", fields: [invitedById], references: [id], onDelete: SetNull)
+
+  acceptedAt          DateTime?
+  acceptedByCompanyId String?
+  declinedAt          DateTime?
+  revokedAt           DateTime?
+
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([productId, createdAt])
 }
 
 enum ProductReportReason {

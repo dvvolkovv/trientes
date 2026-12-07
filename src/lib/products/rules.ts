@@ -41,12 +41,26 @@ export type EditorCompany = {
 };
 
 /**
- * `direct` — правка пишется сразу; `revision` — становится предложением правки хозяину;
- * `forbidden` — не правит вовсе.
+ * `direct` — правка пишется сразу; `member` — то же, но **только в открытые участнику
+ * блоки** (слайс ED); `revision` — становится предложением правки хозяину; `forbidden` —
+ * не правит вовсе.
+ *
+ * Исход `member` заведён отдельным нарочно: все прежние проверки в проекте написаны как
+ * `=== "direct"`, и участник паспорта ими **не проходит** — то есть публикация, варианты,
+ * заявка на владение и решения по предложениям остаются у стюарда по построению, а не
+ * по тому, что кто-то вспомнил добавить условие (fail-closed, как обязательный раздел у
+ * `canWrite` в BE).
  */
-export type EditKind = "direct" | "revision" | "forbidden";
+export type EditKind = "direct" | "member" | "revision" | "forbidden";
 
-export function editKind(product: ProductGate, company: EditorCompany | null): EditKind {
+/** Живое участие предприятия в этом паспорте — `activeMembership` из `members.ts`. */
+export type PassportMembership = { blocks: string[] };
+
+export function editKind(
+  product: ProductGate,
+  company: EditorCompany | null,
+  membership: PassportMembership | null,
+): EditKind {
   if (!company) return "forbidden";
   // Правит только предприятие, прошедшее нашу модерацию и не снятое надзором: это и есть
   // защита паспорта вместо очереди на каждую правку.
@@ -61,14 +75,24 @@ export function editKind(product: ProductGate, company: EditorCompany | null): E
   // условия соседнее предприятие правило бы черновик, которого не должно видеть вовсе.
   if (!product.publishedAt) {
     const steward = product.ownerCompanyId ?? product.createdByCompanyId;
-    return steward === company.id ? "direct" : "forbidden";
+    if (steward === company.id) return "direct";
+    // Участника зовёт сам стюард, в том числе помочь набрать черновик (ТЗ WPP 6.1).
+    return membership ? "member" : "forbidden";
   }
+  if (product.ownerCompanyId === company.id) return "direct";
+  // Подключённый владельцем участник правит прямо — в этом и смысл подключения: иначе
+  // производитель, нанявший агентство, принимал бы каждую его правку руками.
+  if (membership) return "member";
   if (!product.ownerCompanyId) return "direct";
-  return product.ownerCompanyId === company.id ? "direct" : "revision";
+  return "revision";
 }
 
-export function canEditProduct(product: ProductGate, company: EditorCompany | null): boolean {
-  return editKind(product, company) !== "forbidden";
+export function canEditProduct(
+  product: ProductGate,
+  company: EditorCompany | null,
+  membership: PassportMembership | null,
+): boolean {
+  return editKind(product, company, membership) !== "forbidden";
 }
 
 export type ReadinessInput = {

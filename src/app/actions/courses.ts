@@ -49,7 +49,7 @@ async function courseGate(companyId: string, productId: string, userId: string) 
     },
   });
   if (!product) return { ok: false as const, reason: "not_found" };
-  if (editKind(product, gate) !== "direct") return { ok: false as const, reason: "forbidden" };
+  if (editKind(product, gate, null) !== "direct") return { ok: false as const, reason: "forbidden" };
   if (!isCourseKind(product.kind)) return { ok: false as const, reason: "not_a_course" };
   return { ok: true as const, product, gate };
 }

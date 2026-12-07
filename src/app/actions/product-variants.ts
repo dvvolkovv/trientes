@@ -90,7 +90,7 @@ export async function createProductVariant(
   const { parent, variants } = family;
   // Варианты меняют форму карточки мира, то есть это правка, а не предложение правки:
   // чужому хозяйскому паспорту — отказ вслух.
-  if (editKind(parent, company) !== "direct") return fail("forbidden");
+  if (editKind(parent, company, null) !== "direct") return fail("forbidden");
   // Цепочка означала бы переключатель, ведущий в переключатель (запрет цепочек, BB).
   if (parent.parentId) return fail("parent_is_variant");
 
@@ -182,7 +182,7 @@ export async function setVariantValues(companyId: string, variantId: string, val
   if (!variant || !variant.parentId) return fail("not_found");
   const [company, family] = await Promise.all([editorCompany(companyId, userId), loadFamily(variant.parentId)]);
   if (!family) return fail("not_found");
-  if (editKind(family.parent, company) !== "direct") return fail("forbidden");
+  if (editKind(family.parent, company, null) !== "direct") return fail("forbidden");
 
   const allowedFormats = await readRubricFormats(family.parent.rubricId);
   const checked = checkVariantValues({
@@ -274,7 +274,7 @@ export async function listProductFormats(companyId: string, parentId: string) {
   if (!userId) return fail("unauth");
   const [company, family] = await Promise.all([editorCompany(companyId, userId), loadFamily(parentId)]);
   if (!family) return fail("not_found");
-  if (editKind(family.parent, company) !== "direct") return fail("forbidden");
+  if (editKind(family.parent, company, null) !== "direct") return fail("forbidden");
   const rows = await prisma.product.findMany({
     where: { parentId, deletedAt: null },
     select: { id: true, slug: true, variantValues: true },

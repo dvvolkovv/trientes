@@ -5,6 +5,11 @@ import { getViewerCompanyById, canSeeSection, canEditSection } from "@/lib/busin
 import { prisma } from "@/lib/prisma";
 import { editKind } from "@/lib/products/rules";
 import { stewardCompanyId } from "@/lib/products/notify";
+import { passportMembership } from "@/lib/products/editor-company";
+import { canInviteMembers } from "@/lib/products/members";
+import { readProductInvites, readProductMembers } from "@/lib/products/member-read";
+import { MembersManager } from "@/components/product/members-manager";
+import { MemberSelfBlock } from "@/components/product/member-self";
 import { readProductHistory, readPendingRevisions } from "@/lib/products/read";
 import { ProductForm } from "@/components/product/product-form";
 import { ProductWizard, type WizardTarget } from "@/components/product/wizard";
@@ -84,9 +89,14 @@ export default async function CompanyProductEditor({
     );
   }
 
+  // Участие в паспорте (слайс ED): подключённое стюардом предприятие правит открытые ему
+  // блоки — и видит паспорт, даже если он ещё черновик, потому что звали его помочь.
+  const membership = product ? await passportMembership(product.id, company.id) : null;
   // Чужой черновик этот экран не показывает вовсе: иначе его имя светилось бы в
   // хлебных крошках, хотя снаружи паспорта нет (слайс DH).
-  if (product && product.publishedAt === null && stewardCompanyId(product) !== company.id) notFound();
+  if (product && product.publishedAt === null && stewardCompanyId(product) !== company.id && !membership) {
+    notFound();
+  }
   const gate = editKind(
     product ?? {
       ownerCompanyId: null,
@@ -103,6 +113,14 @@ export default async function CompanyProductEditor({
       deletedAt: company.deletedAt,
       permissions,
     },
+    membership,
+  );
+
+  // Звать участников вправе только стюард (слайс ED): у опубликованного бесхозного
+  // паспорта приглашать некому — там и так правит любое залистованное предприятие.
+  const canInvite = Boolean(product) && canInviteMembers(
+    product ?? { ownerCompanyId: null, createdByCompanyId: company.id, publishedAt: null },
+    company.id,
   );
 
   const initial: ProductFormValues = product
@@ -352,6 +370,7 @@ export default async function CompanyProductEditor({
           initial={initial}
           mode="edit"
           willPropose={gate === "revision"}
+          memberBlocks={gate === "member" ? (membership?.blocks ?? []) : null}
           published={product ? product.publishedAt !== null : false}
           aiCheck={
             storedAi
@@ -584,6 +603,41 @@ export default async function CompanyProductEditor({
             />
           ) : null}
           <p className="mt-3 text-[12px] text-muted">{t("variants.inherits")}</p>
+        </section>
+      ) : null}
+
+      {product && canInvite ? (
+        <section className="mt-10 border border-hairline rounded-lg p-4">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("members.heading")}</h2>
+          <MembersManager
+            companyId={company.id}
+            productId={product.id}
+            members={(await readProductMembers(product.id)).map((m) => ({
+              id: m.id,
+              companyName: m.companyName,
+              blocks: m.blocks,
+              expiresAt: m.expiresAt ? m.expiresAt.toLocaleDateString(locale) : null,
+              live: m.live,
+              revokeReason: m.revokeReason,
+            }))}
+            invites={(await readProductInvites(product.id)).map((i) => ({
+              id: i.id,
+              username: i.username,
+              blocks: i.blocks,
+              expiresAt: i.expiresAt.toLocaleDateString(locale),
+            }))}
+          />
+        </section>
+      ) : null}
+
+      {product && membership ? (
+        <section className="mt-10 border border-hairline rounded-lg p-4">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("members.mineHeading")}</h2>
+          <MemberSelfBlock
+            companyId={company.id}
+            productId={product.id}
+            blocks={membership.blocks}
+          />
         </section>
       ) : null}
 

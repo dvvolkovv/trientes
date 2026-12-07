@@ -2457,7 +2457,8 @@
         "classes": "Tečajevi koje ste rezervirali i ulaznice za njih",
         "passes": "Propusnice koje ste aktivirali",
         "minis": "Prodajte nešto svoje u blizini",
-        "courses": "Video tečajevi koje ste kupili"
+        "courses": "Video tečajevi koje ste kupili",
+        "productInvites": "Pozivnice za popunjavanje tuđe putovnice"
       }
     },
     "appearance": {
@@ -4112,6 +4113,24 @@
         "subject": "Nova lekcija u «{course}»",
         "body": "Pojavila se nova lekcija na tečaju «{course}»: {lesson}."
       }
+    },
+    "productMember": {
+      "invited": {
+        "subject": "Pozvani ste u putovnicu \"{product}\"",
+        "text": "{steward} vas poziva da pomognete ispuniti putovnicu \"{product}\". Ponuđeni blokovi: {blocks}. Otvorite svoj profil kako biste prihvatili i odabrali koja se od vaših tvrtki pridružuje"
+      },
+      "joined": {
+        "subject": "Novi sudionik u \"{product}\"",
+        "text": "{company} je prihvatila poziv i sada uređuje putovnicu \"{product}\"."
+      },
+      "left": {
+        "subject": "Sudjelovanje u \"{product}\" je završilo",
+        "text": "{company} više ne sudjeluje u putovnici \"{product}\"."
+      },
+      "revoked": {
+        "subject": "Pristup \"{product}\" opozvan",
+        "text": "Vaš pristup putovnici \"{product}\" je opozvan. Razlog: {reason}"
+      }
     }
   },
   "captcha": {
@@ -4773,7 +4792,10 @@
       "general": "Podaci putovnice",
       "variant_created": "Varijanta dodana",
       "variant_values": "Opcije varijante",
-      "format": "Format"
+      "format": "Format",
+      "member_added": "sudionik dodan",
+      "member_blocks": "blokovi sudionika promijenjeni",
+      "member_removed": "sudionik uklonjen"
     },
     "category": {
       "food": "Hrana",
@@ -4853,7 +4875,9 @@
       "consent_required": "Označite kućicu suglasnosti za objavu.",
       "incomplete": "Neka obavezna polja još su prazna.",
       "ai_blocked": "AI provjera kaže da se ovo ne može objaviti — pogledajte primjedbe iznad.",
-      "variant_follows_parent": "Varijanta se objavljuje zajedno s modelom"
+      "variant_follows_parent": "Varijanta se objavljuje zajedno s modelom",
+      "blocks_forbidden": "Ovdje ste sudionik putovnice i ovi blokovi vam nisu otvoreni: {blocks}.",
+      "not_steward": "Samo vlasnik putovnice poziva sudionike."
     },
     "info": {
       "gtin_free": "Još nema putovnice s ovim barkodom — vi ste prvi.",
@@ -4974,7 +4998,8 @@
         "offer": "Moja ponuda",
         "stock": "Dostupnost",
         "finish": "Pregled i objava",
-        "formats": "Formati"
+        "formats": "Formati",
+        "members": "Sudionici"
       },
       "blocked": {
         "name": "Prvo unijeti naziv — putovnicu bez njega nije moguće spremiti.",
@@ -5028,6 +5053,10 @@
         "ready": "Stvoreno",
         "tabsHint": "Svaki format ima vlastitu cijenu, povrat novca i raspored — otvorite ga da ih popunite.",
         "toTab": "Otvorite «{name}»: cijena i raspored"
+      },
+      "members": {
+        "hint": "Pozovite tvrtku kojoj vjerujete da pomogne ispuniti ovu putovnicu — sadržajnu agenciju, voditelja proizvoda, partnera. Uređuju samo blokove koje otvorite, a ništa drugo u vezi s putovnicom ne mijenja vlasnika.",
+        "skip": "Ovaj je korak opcionalan: većina prodavatelja putovnicu ispunjava sama. Sudionike možete pozvati kasnije sa stranice putovnice."
       }
     },
     "audio": {
@@ -5248,7 +5277,59 @@
     "rubricSearch": "Pretražiti smjer — na primjer „yoga”",
     "rubricStyles": "Stilovi — odabrati sve koji se primjenjuju",
     "rubricClear": "Odabrati drugu rubriku",
-    "rubricNothing": "Ništa nije pronađeno. Smjer koji još nije u imeniku dodaje Trientes — pišite nam."
+    "rubricNothing": "Ništa nije pronađeno. Smjer koji još nije u imeniku dodaje Trientes — pišite nam.",
+    "blocks": {
+      "general": "Osnove",
+      "description": "Opis",
+      "attributes": "Specifikacije",
+      "media": "Fotografije i video",
+      "documents": "Dokumenti"
+    },
+    "members": {
+      "heading": "Sudionici putovnice",
+      "mineHeading": "Vaše sudjelovanje",
+      "intro": "Pozovite tvrtku kojoj vjerujete da ispuni ovu putovnicu: ona izravno uređuje blokove koje otvorite, bez vašeg odobravanja svake promjene. Sve ostalo — objava, varijante, vlasništvo nad putovnicom — ostaje kod vas.",
+      "empty": "Još nema sudionika.",
+      "blocksLine": "Uređivanja: {blocks}",
+      "revoked": "Pristup opozvan. Razlog: {reason}",
+      "until": "Pristup do {date}",
+      "editBlocks": "Promijenite blokove",
+      "restore": "Ponovno otvorite pristup",
+      "revoke": "Opozovite pristup",
+      "revokeConfirm": "Opozovite",
+      "reasonPlaceholder": "Zašto opozivate pristup?",
+      "cancel": "Odustanite",
+      "saveBlocks": "Spremite blokove",
+      "invitePending": "Pozvano: {blocks}. Čeka se odgovor do {date}",
+      "dropInvite": "Povucite poziv",
+      "inviteHeading": "Pozovite sudionika",
+      "inviteHint": "Unesite korisničko ime osobe koju pozivate. Ona bira koja od njezinih tvrtki pristupa putovnici: sudionik je tvrtka, a njezin vlastiti profil odlučuje koji njezini zaposlenici rade na putovnici. Ako osoba nema vlastitu tvrtku, pozovite je umjesto toga u svoj tim i dodijelite joj ulogu koja otvara samo odjeljak Proizvodi.",
+      "identifierPlaceholder": "korisničko ime ili e-mail",
+      "daysLabel": "Razdoblje pristupa u danima (ostavite prazno za neograničeno)",
+      "daysPlaceholder": "na primjer 90",
+      "inviteAction": "Pošaljite poziv",
+      "mineLine": "Vlasnik ove putovnice otvorio vam je ove blokove: {blocks}",
+      "mineHint": "Promjene na drugim blokovima se odbijaju — pripadaju vlasniku putovnice.",
+      "leave": "Napustite ovu putovnicu",
+      "leaveConfirm": "Pritisnite ponovno za napuštanje",
+      "errors": {
+        "unauth": "Prijavite se.",
+        "not_found": "Nije pronađeno.",
+        "forbidden": "Nedovoljno ovlasti.",
+        "not_steward": "Samo vlasnik putovnice poziva sudionike.",
+        "blocks_required": "Odaberite barem jedan blok: pristup bez blokova drugim riječima znači odbijanje.",
+        "days_invalid": "Unesite razdoblje pristupa kao cijeli broj dana, od 1 do 730.",
+        "user_not_found": "Nema računa s tim korisničkim imenom ili e‑poštom.",
+        "self_invite": "Ne možete pozvati sami sebe.",
+        "too_many_members": "Ova putovnica već ima maksimalan broj sudionika.",
+        "too_many_invites": "Previše pozivnica čeka odgovor.",
+        "not_pending": "Na ovu je pozivnicu već odgovoreno.",
+        "reason_required": "Ukratko navedite zašto opozivate pristup.",
+        "failed": "Nije bilo moguće spremiti."
+      },
+      "inviteSent": "Pozivnica poslana. Čeka odgovor 14 dana.",
+      "formNote": "Sudjelujete u ovoj putovnici i ovi su vam blokovi otvoreni: {blocks}. Ostalo je prikazano samo informativno — vlasnik putovnice to uređuje."
+    }
   },
   "scanner": {
     "open": "Skenirati",
@@ -5732,7 +5813,12 @@
       "COURSE_LESSON_UPDATED": "Uređena lekcija tečaja",
       "COURSE_LESSON_DELETED": "Uklonjena lekcija tečaja",
       "COURSE_ACCESS_GRANTED": "Odobren pristup tečaju",
-      "COURSE_ACCESS_REVOKED": "Opozvan pristup tečaju"
+      "COURSE_ACCESS_REVOKED": "Opozvan pristup tečaju",
+      "PRODUCT_MEMBER_INVITED": "Pozvan sudionik putovnice",
+      "PRODUCT_MEMBER_JOINED": "Pridružen putovnici kao sudionik",
+      "PRODUCT_MEMBER_BLOCKS": "Promijenjeni blokovi sudionika",
+      "PRODUCT_MEMBER_REVOKED": "Opozvan pristup sudionika",
+      "PRODUCT_MEMBER_LEFT": "Napustio putovnicu"
     }
   },
   "cabinetTasks": {
@@ -8816,6 +8902,31 @@
         "unauth": "Prijavite se ponovno.",
         "failed": "Nije bilo moguće spremiti."
       }
+    }
+  },
+  "cabinetProductInvites": {
+    "title": "Pozivnice za putovnicu",
+    "intro": "Vlasnik putovnice vas poziva da pomognete ispuniti je. Sudionik je tvrtka, stoga odaberite koja od vaših se pridružuje — njezino ime ulazi u dnevnik putovnice.",
+    "empty": "Nema pozivnica na čekanju.",
+    "from": "Od {steward}, pozvao/la @{by}",
+    "blocks": "Blokovi otvoreni za vas: {blocks}",
+    "until": "Odgovoriti do {date}",
+    "openPassport": "Otvoriti putovnicu",
+    "draftNote": "Ova putovnica je još nacrt: još nije javna.",
+    "chooseCompany": "Pridružiti se kao",
+    "noCompany": "Nijedna od vaših tvrtki se ne može pridružiti: mora to biti tvrtka koja je prošla našu moderaciju i u kojoj smijete uređivati proizvode. Zamolite vlasnika putovnice da vas umjesto toga pozove u svoj tim.",
+    "accept": "Prihvatiti",
+    "decline": "Odbiti",
+    "errors": {
+      "unauth": "Prijavite se.",
+      "not_found": "Nije pronađeno.",
+      "not_pending": "Na ovaj je poziv već odgovoreno.",
+      "company_required": "Odaberite koja se tvrtka pridružuje.",
+      "not_member": "Niste član te tvrtke.",
+      "company_not_listed": "Ta tvrtka još nije prošla našu moderaciju ili je suspendirana.",
+      "no_products_right": "U toj tvrtki nemate pravo uređivati proizvode.",
+      "forbidden": "Nedovoljno prava.",
+      "failed": "Nije moguće spremiti."
     }
   }
 }

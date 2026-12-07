@@ -51,7 +51,7 @@ export default async function PublishPassportPage({
 
   const readiness = publishReadiness(levelInputOf(product));
   const similar = await findSimilarProducts({ name: product.name, brand: product.brand, excludeId: product.id });
-  const canSign = editKind(product, editor) === "direct";
+  const canSign = editKind(product, editor, null) === "direct";
   // Записанную проверку читаем, а не заказываем: открытие окна публикации не должно
   // стоить денег само по себе (правило BH).
   const ai = await readStoredCheck(product, locale);

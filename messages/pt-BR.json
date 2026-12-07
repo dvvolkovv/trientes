@@ -2457,7 +2457,8 @@
         "classes": "Aulas que você reservou e os ingressos delas",
         "passes": "Passes que você ativou",
         "minis": "Venda algo seu por perto",
-        "courses": "Cursos em vídeo que você comprou"
+        "courses": "Cursos em vídeo que você comprou",
+        "productInvites": "Convites para preencher o passaporte de outra pessoa"
       }
     },
     "appearance": {
@@ -4112,6 +4113,24 @@
         "subject": "Nova aula em «{course}»",
         "body": "Uma nova aula apareceu no curso «{course}»: {lesson}."
       }
+    },
+    "productMember": {
+      "invited": {
+        "subject": "Você foi convidado para o passaporte \"{product}\"",
+        "text": "{steward} convida você a ajudar a preencher o passaporte \"{product}\". Blocos oferecidos: {blocks}. Abra seu painel para aceitar e escolher qual das suas empresas participa."
+      },
+      "joined": {
+        "subject": "Novo participante no \"{product}\"",
+        "text": "{company} aceitou o convite e agora edita o passaporte \"{product}\"."
+      },
+      "left": {
+        "subject": "A participação em \"{product}\" terminou",
+        "text": "{company} não participa mais do passaporte \"{product}\"."
+      },
+      "revoked": {
+        "subject": "Acesso a \"{product}\" revogado",
+        "text": "Seu acesso ao passaporte \"{product}\" foi revogado. Motivo: {reason}"
+      }
     }
   },
   "captcha": {
@@ -4773,7 +4792,10 @@
       "general": "Detalhes do passaporte",
       "variant_created": "Variação adicionada",
       "variant_values": "Opções da variação",
-      "format": "Formato"
+      "format": "Formato",
+      "member_added": "participante adicionado",
+      "member_blocks": "blocos do participante alterados",
+      "member_removed": "participante removido"
     },
     "category": {
       "food": "Alimentos",
@@ -4853,7 +4875,9 @@
       "consent_required": "Marque a caixa de consentimento para publicar.",
       "incomplete": "Alguns campos obrigatórios ainda estão vazios.",
       "ai_blocked": "A verificação por IA indica que isto não pode ser publicado — veja as observações acima.",
-      "variant_follows_parent": "Uma variante é publicada junto com seu modelo"
+      "variant_follows_parent": "Uma variante é publicada junto com seu modelo",
+      "blocks_forbidden": "Você é participante do passaporte aqui e estes blocos não estão abertos para você: {blocks}.",
+      "not_steward": "Somente o proprietário do passaporte convida participantes."
     },
     "info": {
       "gtin_free": "Ainda não há passaporte com esse código de barras — você é o primeiro.",
@@ -4974,7 +4998,8 @@
         "offer": "Minha oferta",
         "stock": "Disponibilidade",
         "finish": "Pré-visualizar e publicar",
-        "formats": "Formatos"
+        "formats": "Formatos",
+        "members": "Participantes"
       },
       "blocked": {
         "name": "Digite um nome primeiro — um passaporte sem nome não pode ser salvo.",
@@ -5028,6 +5053,10 @@
         "ready": "Criado",
         "tabsHint": "Cada formato tem seu próprio preço, cashback e agenda — abra para preenchê-los.",
         "toTab": "Abrir «{name}»: preço e agenda"
+      },
+      "members": {
+        "hint": "Convide uma empresa de confiança para ajudar a preencher este passaporte — uma agência de conteúdo, um gerente de produto, um parceiro. Ela edita apenas os blocos que você liberar, e nada mais sobre o passaporte muda de mãos.",
+        "skip": "Esta etapa é opcional: a maioria dos vendedores preenche o passaporte por conta própria. Você pode convidar participantes depois, na página do passaporte."
       }
     },
     "audio": {
@@ -5248,7 +5277,59 @@
     "rubricSearch": "Pesquise uma direção — por exemplo “yoga”",
     "rubricStyles": "Estilos — escolha quantos se aplicarem",
     "rubricClear": "Escolher outra rubrica",
-    "rubricNothing": "Nada encontrado. Uma direção que ainda não está no diretório é adicionada pela Trientes — escreva para nós"
+    "rubricNothing": "Nada encontrado. Uma direção que ainda não está no diretório é adicionada pela Trientes — escreva para nós",
+    "blocks": {
+      "general": "Básico",
+      "description": "Descrição",
+      "attributes": "Especificações",
+      "media": "Fotos e vídeo",
+      "documents": "Documentos"
+    },
+    "members": {
+      "heading": "Participantes do passaporte",
+      "mineHeading": "Sua participação",
+      "intro": "Convide uma empresa de sua confiança para preencher este passaporte: ela edita diretamente os blocos que você abrir, sem que você precise aprovar cada alteração. Todo o restante — publicação, variantes, propriedade do passaporte — permanece com você.",
+      "empty": "Ainda não há participantes.",
+      "blocksLine": "Edições: {blocks}",
+      "revoked": "Acesso revogado. Motivo: {reason}",
+      "until": "Acesso até {date}",
+      "editBlocks": "Alterar blocos",
+      "restore": "Reabrir acesso",
+      "revoke": "Revogar acesso",
+      "revokeConfirm": "Revogar",
+      "reasonPlaceholder": "Por que você está revogando o acesso?",
+      "cancel": "Cancelar",
+      "saveBlocks": "Salvar blocos",
+      "invitePending": "Convidado: {blocks}. Aguardando resposta até {date}",
+      "dropInvite": "Cancelar convite",
+      "inviteHeading": "Convidar um participante",
+      "inviteHint": "Informe o nome de usuário da pessoa que você está convidando. Ela escolhe qual de suas empresas entra no passaporte: o participante é uma empresa, e seu próprio painel decide quais de seus funcionários trabalham no passaporte. Se a pessoa não tiver uma empresa própria, convide-a para sua equipe e dê a ela uma função que abra apenas a seção Produtos.",
+      "identifierPlaceholder": "nome de usuário ou e-mail",
+      "daysLabel": "Período de acesso em dias (deixe em branco para ilimitado)",
+      "daysPlaceholder": "por exemplo, 90",
+      "inviteAction": "Enviar convite",
+      "mineLine": "O proprietário deste passaporte abriu estes blocos para você: {blocks}",
+      "mineHint": "Alterações em outros blocos são recusadas — eles pertencem ao proprietário do passaporte.",
+      "leave": "Sair deste passaporte",
+      "leaveConfirm": "Pressione novamente para sair",
+      "errors": {
+        "unauth": "Por favor, faça login.",
+        "not_found": "Não encontrado.",
+        "forbidden": "Permissões insuficientes.",
+        "not_steward": "Somente o proprietário do passaporte convida participantes.",
+        "blocks_required": "Escolha pelo menos um bloco: acesso sem blocos é, em outras palavras, uma recusa.",
+        "days_invalid": "Insira o período de acesso como um número inteiro de dias, de 1 a 730.",
+        "user_not_found": "Nenhuma conta com esse nome de usuário ou e-mail.",
+        "self_invite": "Você não pode se convidar.",
+        "too_many_members": "Este passaporte já tem o número máximo de participantes.",
+        "too_many_invites": "Convites demais estão aguardando uma resposta.",
+        "not_pending": "Este convite já foi respondido.",
+        "reason_required": "Diga brevemente por que você está revogando o acesso.",
+        "failed": "Não foi possível salvar."
+      },
+      "inviteSent": "Convite enviado. Ele aguarda resposta por 14 dias.",
+      "formNote": "Você participa deste passaporte e estes blocos estão abertos para você: {blocks}. O restante é exibido apenas para referência — o proprietário do passaporte o edita."
+    }
   },
   "scanner": {
     "open": "Escanear",
@@ -5732,7 +5813,12 @@
       "COURSE_LESSON_UPDATED": "Aula do curso editada",
       "COURSE_LESSON_DELETED": "Aula do curso removida",
       "COURSE_ACCESS_GRANTED": "Acesso ao curso concedido",
-      "COURSE_ACCESS_REVOKED": "Acesso ao curso revogado"
+      "COURSE_ACCESS_REVOKED": "Acesso ao curso revogado",
+      "PRODUCT_MEMBER_INVITED": "Participante do passaporte convidado",
+      "PRODUCT_MEMBER_JOINED": "Ingressou em um passaporte como participante",
+      "PRODUCT_MEMBER_BLOCKS": "Blocos do participante alterados",
+      "PRODUCT_MEMBER_REVOKED": "Acesso do participante revogado",
+      "PRODUCT_MEMBER_LEFT": "Saiu de um passaporte"
     }
   },
   "cabinetTasks": {
@@ -8816,6 +8902,31 @@
         "unauth": "Faça login novamente.",
         "failed": "Não foi possível salvar."
       }
+    }
+  },
+  "cabinetProductInvites": {
+    "title": "Convites de passaporte",
+    "intro": "O proprietário de um passaporte convida você a ajudar a preenchê-lo. O participante é uma empresa, então escolha qual das suas participa — o nome dela vai para o registro do passaporte.",
+    "empty": "Nenhum convite aguardando.",
+    "from": "De {steward}, convidado por @{by}",
+    "blocks": "Blocos abertos para você: {blocks}",
+    "until": "Responda até {date}",
+    "openPassport": "Abrir o passaporte",
+    "draftNote": "Este passaporte ainda é um rascunho: ainda não é público.",
+    "chooseCompany": "Entrar como",
+    "noCompany": "Nenhuma das suas empresas pode participar: precisa ser uma empresa que tenha passado pela nossa moderação e na qual você possa editar produtos. Peça ao proprietário do passaporte que convide você para a própria equipe.",
+    "accept": "Aceitar",
+    "decline": "Recusar",
+    "errors": {
+      "unauth": "Faça login.",
+      "not_found": "Não encontrado.",
+      "not_pending": "Este convite já foi respondido.",
+      "company_required": "Escolha qual empresa participará.",
+      "not_member": "Você não é membro dessa empresa.",
+      "company_not_listed": "Essa empresa ainda não passou pela nossa moderação ou está suspensa.",
+      "no_products_right": "Nessa empresa você não tem permissão para editar produtos.",
+      "forbidden": "Permissões insuficientes.",
+      "failed": "Não foi possível salvar."
     }
   }
 }

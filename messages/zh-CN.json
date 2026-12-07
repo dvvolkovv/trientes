@@ -2457,7 +2457,8 @@
         "classes": "你预订的课程及其票券",
         "passes": "你已激活的通行证",
         "minis": "在附近卖点自己的东西",
-        "courses": "你购买的视频课程"
+        "courses": "你购买的视频课程",
+        "productInvites": "填写他人护照的邀请"
       }
     },
     "appearance": {
@@ -4112,6 +4113,24 @@
         "subject": "《{course}》有新课程",
         "body": "课程《{course}》新增了一节课：{lesson}。"
       }
+    },
+    "productMember": {
+      "invited": {
+        "subject": "你被邀请加入护照\"{product}\"",
+        "text": "{steward} 邀请你协助填写护照\"{product}\"。提供的区块：{blocks}。打开你的控制台以接受并选择由你的哪家公司加入。"
+      },
+      "joined": {
+        "subject": "\"{product}\"中有新参与者",
+        "text": "{company} 已接受邀请，现在可以编辑护照\"{product}\"。"
+      },
+      "left": {
+        "subject": "对\"{product}\"的参与已结束",
+        "text": "{company} 不再参与护照\"{product}\"。"
+      },
+      "revoked": {
+        "subject": "对\"{product}\"的访问已被撤销",
+        "text": "你对护照\"{product}\"的访问已被撤销。原因：{reason}"
+      }
     }
   },
   "captcha": {
@@ -4773,7 +4792,10 @@
       "general": "护照信息",
       "variant_created": "已添加变体",
       "variant_values": "变体选项",
-      "format": "形式"
+      "format": "形式",
+      "member_added": "已添加参与者",
+      "member_blocks": "参与者区块已更改",
+      "member_removed": "已移除参与者"
     },
     "category": {
       "food": "食品",
@@ -4853,7 +4875,9 @@
       "consent_required": "勾选同意框以发布。",
       "incomplete": "部分必填字段仍为空。",
       "ai_blocked": "AI 检查显示此内容不可发布—请查看上方备注.",
-      "variant_follows_parent": "变体与其型号一起发布"
+      "variant_follows_parent": "变体与其型号一起发布",
+      "blocks_forbidden": "你是此处护照的参与者，但这些区块对你未开放：{blocks}。",
+      "not_steward": "只有该护照的所有者可以邀请参与者。"
     },
     "info": {
       "gtin_free": "该条形码尚无护照——您是第一个。",
@@ -4974,7 +4998,8 @@
         "offer": "我的报价",
         "stock": "库存情况",
         "finish": "预览并发布",
-        "formats": "形式"
+        "formats": "形式",
+        "members": "参与者"
       },
       "blocked": {
         "name": "请先输入名称——没有名称的产品护照无法保存.",
@@ -5028,6 +5053,10 @@
         "ready": "已创建",
         "tabsHint": "每种形式都有各自的价格、返现和日程——打开以填写。",
         "toTab": "打开「{name}」：价格与日程"
+      },
+      "members": {
+        "hint": "邀请你信任的公司来协助填写此护照——内容代理、产品经理、合作伙伴。他们只能编辑你开放的区块，护照的其他内容不会易手。",
+        "skip": "此步骤为可选：大多数卖家会自行填写护照。你可以稍后在护照页面邀请参与者。"
       }
     },
     "audio": {
@@ -5248,7 +5277,59 @@
     "rubricSearch": "搜索方向 — 例如“yoga”",
     "rubricStyles": "风格 — 可多选",
     "rubricClear": "选择其他栏目",
-    "rubricNothing": "未找到。目录中尚未收录的方向将由 Trientes 添加 — 请写信联系我们。"
+    "rubricNothing": "未找到。目录中尚未收录的方向将由 Trientes 添加 — 请写信联系我们。",
+    "blocks": {
+      "general": "基础",
+      "description": "描述",
+      "attributes": "规格",
+      "media": "照片和视频",
+      "documents": "文档"
+    },
+    "members": {
+      "heading": "护照参与者",
+      "mineHeading": "您的参与",
+      "intro": "邀请你信任的公司来填写此护照：它可以直接编辑你开放的区块，而无需你逐条批准每次更改。其他一切——发布、变体、护照的所有权——仍由你掌控。",
+      "empty": "尚无参与者。",
+      "blocksLine": "编辑：{blocks}",
+      "revoked": "访问已撤销。原因：{reason}",
+      "until": "访问有效期至{date}",
+      "editBlocks": "更改区块",
+      "restore": "重新开放访问",
+      "revoke": "撤销访问",
+      "revokeConfirm": "撤销",
+      "reasonPlaceholder": "为什么要撤销访问？",
+      "cancel": "取消",
+      "saveBlocks": "保存区块",
+      "invitePending": "已邀请：{blocks}。等待回复至{date}",
+      "dropInvite": "撤回邀请",
+      "inviteHeading": "邀请参与者",
+      "inviteHint": "输入你要邀请的那个人的用户名。由他们选择其名下哪家公司加入该护照：参与方是公司，其自己的控制台将决定由哪些员工参与该护照的工作。若该人没有自己的公司，请改为将其邀请到你的团队中，并仅授予可打开产品部分的角色。",
+      "identifierPlaceholder": "用户名或邮箱",
+      "daysLabel": "访问时长（天）（留空则不限）",
+      "daysPlaceholder": "例如 90",
+      "inviteAction": "发送邀请",
+      "mineLine": "该护照的所有者已向你开放这些区块：{blocks}",
+      "mineHint": "对其他区块的更改将被拒绝——它们属于护照所有者。",
+      "leave": "退出此护照",
+      "leaveConfirm": "再次点击以退出",
+      "errors": {
+        "unauth": "请先登录。",
+        "not_found": "未找到。",
+        "forbidden": "权限不足。",
+        "not_steward": "只有该护照的所有者可以邀请参与者。",
+        "blocks_required": "至少选择一个区块：不开放任何区块等同于拒绝访问。",
+        "days_invalid": "以天为单位输入访问时长的整数，范围为 1 到 730。",
+        "user_not_found": "没有使用该用户名或邮箱的账户。",
+        "self_invite": "不能邀请自己。",
+        "too_many_members": "此护照的参与者数量已达上限。",
+        "too_many_invites": "等待回复的邀请过多。",
+        "not_pending": "该邀请已被答复。",
+        "reason_required": "请简要说明撤销访问权限的原因。",
+        "failed": "无法保存。"
+      },
+      "inviteSent": "已发送邀请。将等待回复14天。",
+      "formNote": "你参与了此护照，这些模块对你开放：{blocks}。其余内容仅供参考——由护照所有者编辑。"
+    }
   },
   "scanner": {
     "open": "扫描",
@@ -5732,7 +5813,12 @@
       "COURSE_LESSON_UPDATED": "已编辑课程课时",
       "COURSE_LESSON_DELETED": "已移除课程课时",
       "COURSE_ACCESS_GRANTED": "已授予课程访问权限",
-      "COURSE_ACCESS_REVOKED": "已撤销课程访问权限"
+      "COURSE_ACCESS_REVOKED": "已撤销课程访问权限",
+      "PRODUCT_MEMBER_INVITED": "已邀请通行证参与方",
+      "PRODUCT_MEMBER_JOINED": "以参与方身份加入通行证",
+      "PRODUCT_MEMBER_BLOCKS": "参与方模块已变更",
+      "PRODUCT_MEMBER_REVOKED": "已撤销参与方访问权限",
+      "PRODUCT_MEMBER_LEFT": "已退出通行证"
     }
   },
   "cabinetTasks": {
@@ -8816,6 +8902,31 @@
         "unauth": "请重新登录。",
         "failed": "无法保存。"
       }
+    }
+  },
+  "cabinetProductInvites": {
+    "title": "通行证邀请",
+    "intro": "护照的所有者邀请你协助填写。参与方是公司，因此请选择你名下要加入的公司——其名称将记录在护照日志中。",
+    "empty": "暂无待处理邀请。",
+    "from": "来自{steward}，邀请人@{by}",
+    "blocks": "向你开放的模块：{blocks}",
+    "until": "请在{date}前答复",
+    "openPassport": "打开通行证",
+    "draftNote": "该通行证仍为草稿：尚未公开。",
+    "chooseCompany": "加入为",
+    "noCompany": "你名下没有可加入的公司：必须是已通过我们审核且你可以编辑其产品的公司。请改为让护照所有者把你邀请到他们的团队中。",
+    "accept": "接受",
+    "decline": "拒绝",
+    "errors": {
+      "unauth": "请先登录。",
+      "not_found": "未找到。",
+      "not_pending": "此邀请已被答复。",
+      "company_required": "请选择加入的公司。",
+      "not_member": "你不是该公司的成员。",
+      "company_not_listed": "该公司尚未通过我们的审核，或已被暂停。",
+      "no_products_right": "你在该公司无产品编辑权限。",
+      "forbidden": "权限不足。",
+      "failed": "无法保存。"
     }
   }
 }

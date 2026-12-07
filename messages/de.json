@@ -2457,7 +2457,8 @@
         "classes": "Gebuchte Kurse und die dazugehörigen Tickets",
         "passes": "Pässe, die du aktiviert hast",
         "minis": "Verkaufe etwas Eigenes in deiner Nähe",
-        "courses": "Gekaufte Videokurse"
+        "courses": "Gekaufte Videokurse",
+        "productInvites": "Einladungen, den Pass einer anderen Person auszufüllen"
       }
     },
     "appearance": {
@@ -4112,6 +4113,24 @@
         "subject": "Neue Lektion in «{course}»",
         "body": "Im Kurs «{course}» ist eine neue Lektion erschienen: {lesson}."
       }
+    },
+    "productMember": {
+      "invited": {
+        "subject": "Sie sind zum Pass \"{product}\" eingeladen",
+        "text": "{steward} lädt Sie ein, beim Ausfüllen des Passes \"{product}\" zu helfen. Vorgeschlagene Blöcke: {blocks}. Öffnen Sie Ihr Cabinet, um anzunehmen und auszuwählen, welches Ihrer Unternehmen beitritt."
+      },
+      "joined": {
+        "subject": "Neuer Teilnehmer in \"{product}\"",
+        "text": "{company} hat die Einladung angenommen und bearbeitet nun den Pass \"{product}\"."
+      },
+      "left": {
+        "subject": "Teilnahme an \"{product}\" beendet",
+        "text": "{company} nimmt nicht mehr am Pass \"{product}\" teil."
+      },
+      "revoked": {
+        "subject": "Zugriff auf \"{product}\" entzogen",
+        "text": "Ihr Zugriff auf den Pass \"{product}\" wurde entzogen. Grund: {reason}"
+      }
     }
   },
   "captcha": {
@@ -4773,7 +4792,10 @@
       "general": "Passdaten",
       "variant_created": "Variante hinzugefügt",
       "variant_values": "Variantenoptionen",
-      "format": "Format"
+      "format": "Format",
+      "member_added": "Teilnehmer hinzugefügt",
+      "member_blocks": "Blöcke des Teilnehmers geändert",
+      "member_removed": "Teilnehmer entfernt"
     },
     "category": {
       "food": "Lebensmittel",
@@ -4853,7 +4875,9 @@
       "consent_required": "Aktivieren Sie das Zustimmungsfeld, um zu veröffentlichen.",
       "incomplete": "Einige Pflichtfelder sind noch leer.",
       "ai_blocked": "Die KI-Prüfung sagt, dass dies nicht veröffentlicht werden kann — siehe die Anmerkungen oben.",
-      "variant_follows_parent": "Eine Variante wird zusammen mit ihrem Modell veröffentlicht."
+      "variant_follows_parent": "Eine Variante wird zusammen mit ihrem Modell veröffentlicht.",
+      "blocks_forbidden": "Sie sind hier ein Pass-Teilnehmer, und diese Blöcke sind für Sie nicht freigegeben: {blocks}.",
+      "not_steward": "Nur der Eigentümer des Passes lädt Teilnehmer ein."
     },
     "info": {
       "gtin_free": "Noch kein Pass mit diesem Barcode — Sie sind die/der Erste.",
@@ -4974,7 +4998,8 @@
         "offer": "Mein Angebot",
         "stock": "Verfügbarkeit",
         "finish": "Vorschau und veröffentlichen",
-        "formats": "Formate"
+        "formats": "Formate",
+        "members": "Teilnehmer"
       },
       "blocked": {
         "name": "Gib zuerst einen Namen ein — ein Pass ohne Namen kann nicht gespeichert werden",
@@ -5028,6 +5053,10 @@
         "ready": "Erstellt",
         "tabsHint": "Jedes Format hat eigenen Preis, Cashback und Zeitplan — öffne es, um sie auszufüllen",
         "toTab": "Öffne «{name}»: Preis und Zeitplan"
+      },
+      "members": {
+        "hint": "Laden Sie ein vertrauenswürdiges Unternehmen ein, beim Ausfüllen dieses Passes zu helfen — z. B. eine Content-Agentur, einen Product Manager, einen Partner. Es bearbeitet nur die von Ihnen geöffneten Blöcke, und sonst wechselt nichts am Pass den Besitzer.",
+        "skip": "Dieser Schritt ist optional: Die meisten Verkäufer füllen den Pass selbst aus. Sie können Teilnehmer später über die Pass-Seite einladen."
       }
     },
     "audio": {
@@ -5248,7 +5277,59 @@
     "rubricSearch": "Suche nach einer Richtung — zum Beispiel “yoga”",
     "rubricStyles": "Stile — wähle so viele aus, wie zutreffen",
     "rubricClear": "Andere Rubrik wählen",
-    "rubricNothing": "Nichts gefunden. Eine Richtung, die noch nicht im Verzeichnis steht, wird von Trientes hinzugefügt — schreib uns."
+    "rubricNothing": "Nichts gefunden. Eine Richtung, die noch nicht im Verzeichnis steht, wird von Trientes hinzugefügt — schreib uns.",
+    "blocks": {
+      "general": "Grundlagen",
+      "description": "Beschreibung",
+      "attributes": "Spezifikationen",
+      "media": "Fotos und Video",
+      "documents": "Dokumente"
+    },
+    "members": {
+      "heading": "Pass-Teilnehmer",
+      "mineHeading": "Ihre Teilnahme",
+      "intro": "Laden Sie ein Unternehmen Ihres Vertrauens ein, diesen Pass auszufüllen: Es bearbeitet die von Ihnen freigegebenen Blöcke direkt, ohne dass Sie jede Änderung genehmigen müssen. Alles andere — Veröffentlichung, Varianten, Eigentum am Pass — bleibt bei Ihnen.",
+      "empty": "Noch keine Teilnehmer.",
+      "blocksLine": "Bearbeitet: {blocks}",
+      "revoked": "Zugriff widerrufen. Grund: {reason}",
+      "until": "Zugriff bis {date}",
+      "editBlocks": "Blöcke ändern",
+      "restore": "Zugriff erneut freigeben",
+      "revoke": "Zugriff widerrufen",
+      "revokeConfirm": "Widerrufen",
+      "reasonPlaceholder": "Warum widerrufen Sie den Zugriff?",
+      "cancel": "Abbrechen",
+      "saveBlocks": "Blöcke speichern",
+      "invitePending": "Eingeladen: {blocks}. Warten auf eine Antwort bis {date}",
+      "dropInvite": "Einladung zurückziehen",
+      "inviteHeading": "Teilnehmer einladen",
+      "inviteHint": "Geben Sie den Benutzernamen der Person ein, die Sie einladen. Sie wählt, welches ihrer Unternehmen dem Pass beitritt: Der Teilnehmer ist ein Unternehmen, und dessen eigenes Cabinet entscheidet, welche seiner Mitarbeitenden am Pass arbeiten. Hat die Person kein eigenes Unternehmen, laden Sie sie stattdessen in Ihr Team ein und geben Sie ihr eine Rolle, die nur den Bereich Produkte öffnet.",
+      "identifierPlaceholder": "Benutzername oder E‑Mail",
+      "daysLabel": "Zugriffszeitraum in Tagen (leer lassen für keine Begrenzung)",
+      "daysPlaceholder": "zum Beispiel 90",
+      "inviteAction": "Einladung senden",
+      "mineLine": "Der Eigentümer dieses Passes hat Ihnen diese Blöcke freigegeben: {blocks}",
+      "mineHint": "Änderungen an anderen Blöcke werden abgelehnt — sie gehören dem Eigentümer des Passes.",
+      "leave": "Diesen Pass verlassen",
+      "leaveConfirm": "Zum Verlassen erneut drücken",
+      "errors": {
+        "unauth": "Bitte melden Sie sich an.",
+        "not_found": "Nicht gefunden.",
+        "forbidden": "Nicht genügend Rechte.",
+        "not_steward": "Nur der Eigentümer des Passes lädt Teilnehmer ein.",
+        "blocks_required": "Wählen Sie mindestens einen Block: Zugriff ohne Blöcke ist, anders ausgedrückt, eine Ablehnung.",
+        "days_invalid": "Geben Sie den Zugriffszeitraum als ganze Anzahl von Tagen ein, von 1 bis 730.",
+        "user_not_found": "Kein Konto mit diesem Benutzernamen oder dieser E-Mail-Adresse.",
+        "self_invite": "Sie können sich nicht selbst einladen.",
+        "too_many_members": "Dieser Pass hat bereits die maximale Anzahl an Teilnehmern.",
+        "too_many_invites": "Zu viele Einladungen warten auf eine Antwort.",
+        "not_pending": "Diese Einladung wurde bereits beantwortet.",
+        "reason_required": "Sagen Sie kurz, warum Sie den Zugriff widerrufen.",
+        "failed": "Konnte nicht gespeichert werden."
+      },
+      "inviteSent": "Einladung gesendet. Sie wartet 14 Tage auf eine Antwort.",
+      "formNote": "Sie nehmen an diesem Pass teil, und diese Blöcke sind für Sie offen: {blocks}. Der Rest wird nur zu Ihrer Information angezeigt — der Passinhaber bearbeitet ihn."
+    }
   },
   "scanner": {
     "open": "Scannen",
@@ -5732,7 +5813,12 @@
       "COURSE_LESSON_UPDATED": "Kurslektion bearbeitet",
       "COURSE_LESSON_DELETED": "Kurslektion entfernt",
       "COURSE_ACCESS_GRANTED": "Kurszugang gewährt",
-      "COURSE_ACCESS_REVOKED": "Kurszugang entzogen"
+      "COURSE_ACCESS_REVOKED": "Kurszugang entzogen",
+      "PRODUCT_MEMBER_INVITED": "Pass-Teilnehmer eingeladen",
+      "PRODUCT_MEMBER_JOINED": "Einem Pass als Teilnehmer beigetreten",
+      "PRODUCT_MEMBER_BLOCKS": "Blöcke des Teilnehmers geändert",
+      "PRODUCT_MEMBER_REVOKED": "Zugriff des Teilnehmers widerrufen",
+      "PRODUCT_MEMBER_LEFT": "Einen Pass verlassen"
     }
   },
   "cabinetTasks": {
@@ -8816,6 +8902,31 @@
         "unauth": "Melden Sie sich erneut an.",
         "failed": "Konnte nicht speichern."
       }
+    }
+  },
+  "cabinetProductInvites": {
+    "title": "Pass-Einladungen",
+    "intro": "Der Inhaber eines Passes lädt dich ein, beim Ausfüllen zu helfen. Der Teilnehmer ist ein Unternehmen, daher wähle, welches deiner Unternehmen beitritt — dessen Name wird in das Passprotokoll eingetragen.",
+    "empty": "Keine ausstehenden Einladungen.",
+    "from": "Von {steward}, eingeladen von @{by}",
+    "blocks": "Für dich offene Blöcke: {blocks}",
+    "until": "Antworte bis {date}",
+    "openPassport": "Pass öffnen",
+    "draftNote": "Dieser Pass ist noch ein Entwurf: Er ist noch nicht öffentlich.",
+    "chooseCompany": "Beitreten als",
+    "noCompany": "Keines deiner Unternehmen kann beitreten: Es muss ein Unternehmen sein, das unsere Moderation bestanden hat und in dem du Produkte bearbeiten darfst. Bitte den Passinhaber stattdessen, dich in sein eigenes Team einzuladen.",
+    "accept": "Annehmen",
+    "decline": "Ablehnen",
+    "errors": {
+      "unauth": "Bitte melde dich an.",
+      "not_found": "Nicht gefunden.",
+      "not_pending": "Diese Einladung wurde bereits beantwortet.",
+      "company_required": "Wähle, welches Unternehmen beitritt.",
+      "not_member": "Du bist kein Mitglied dieses Unternehmens.",
+      "company_not_listed": "Dieses Unternehmen hat unsere Moderation noch nicht bestanden oder es ist gesperrt.",
+      "no_products_right": "In diesem Unternehmen hast du keine Berechtigung, Produkte zu bearbeiten.",
+      "forbidden": "Nicht genügend Rechte.",
+      "failed": "Konnte nicht speichern."
     }
   }
 }

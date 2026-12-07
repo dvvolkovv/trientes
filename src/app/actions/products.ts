@@ -6,7 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { ensureCase } from "@/lib/cases/ensure";
 import { slugCandidates, slugify } from "@/lib/slugify";
 import { parseGtin } from "@/lib/products/gtin";
-import { editorCompany } from "@/lib/products/editor-company";
+import { editorCompany, passportMembership } from "@/lib/products/editor-company";
 import { logCompanyAction } from "@/lib/company-team/journal";
 import { can } from "@/lib/company-team/permissions";
 import {
@@ -26,6 +26,7 @@ import { notifyStaffAboutAiCheck } from "@/lib/products/ai-staff-notify";
 import { pickLocale } from "@/lib/locales";
 import { levelInputOf } from "@/lib/products/level-input";
 import { TRACKED_FIELDS, diffProduct, validateProductInput, type ProductInput, type TrackedField } from "@/lib/products/validate";
+import { blocksOutside } from "@/lib/products/blocks";
 import { resolveRubricAttach } from "@/lib/rubrics/attach";
 
 type Fail = { ok: false; reason: string };
@@ -121,7 +122,8 @@ export async function createProduct(companyId: string, input: ProductInput) {
     mergedIntoId: null,
     deletedAt: null,
   };
-  if (editKind(fresh, company) === "forbidden") {
+  // Нового паспорта ещё нет, участия в нём быть не может.
+  if (editKind(fresh, company, null) === "forbidden") {
     return fail("forbidden");
   }
 
@@ -201,7 +203,10 @@ export async function updateProduct(companyId: string, productId: string, input:
     prisma.product.findUnique({ where: { id: productId } }),
   ]);
   if (!product) return fail("not_found");
-  const kind = editKind(product, company);
+  // Участие в паспорте (слайс ED): подключённое владельцем предприятие правит прямо, но
+  // только открытые ему блоки — проверка ниже, после подсчёта изменившихся полей.
+  const membership = await passportMembership(productId, company?.id ?? null);
+  const kind = editKind(product, company, membership);
   if (kind === "forbidden") return fail("forbidden");
 
   const rubric = await resolveRubricAttach(input.rubricId, input.rubricStyleIds, product.rubricId);
@@ -224,6 +229,14 @@ export async function updateProduct(companyId: string, productId: string, input:
 
   const changes = diffProduct(product as unknown as Record<string, unknown>, v.data as unknown as Record<string, unknown>);
   if (changes.length === 0) return { ok: true as const, changed: 0, kind };
+
+  // Участник правит только открытые ему блоки, и чужое поле отвергается **вслух**: форма
+  // присылает весь паспорт, и обрезанное сохранение читалось бы как «сохранили всё»
+  // (правило BK). Отвечаем блоками, а не полями: человеку сказано, чего ему не открыли.
+  if (kind === "member") {
+    const outside = blocksOutside(changes.map((c) => String(c.field)), membership?.blocks ?? []);
+    if (outside.length > 0) return { ok: false as const, reason: "blocks_forbidden" as const, blocks: outside };
+  }
 
   if (kind === "revision") {
     const revision = await prisma.productRevision.create({
@@ -337,7 +350,7 @@ export async function revertProductEdit(companyId: string, editId: string) {
     prisma.product.findUnique({ where: { id: edit.productId } }),
   ]);
   if (!product) return fail("not_found");
-  if (editKind(product, company) !== "direct") return fail("forbidden");
+  if (editKind(product, company, null) !== "direct") return fail("forbidden");
 
   const patch = revertPatch(edit);
   await applyFields(edit.productId, companyId, userId, [{ field: patch.field, before: edit.after, after: patch.after }], edit.id);
@@ -412,7 +425,7 @@ export async function decideRevision(companyId: string, revisionId: string, acce
   if (!product) return fail("not_found");
   // Решает только хозяин: у паспорта без хозяина предложений не бывает.
   if (product.ownerCompanyId !== companyId) return fail("forbidden");
-  if (editKind(product, company) !== "direct") return fail("forbidden");
+  if (editKind(product, company, null) !== "direct") return fail("forbidden");
 
   if (!accept) {
     const note = (reason ?? "").trim();
@@ -494,7 +507,7 @@ export async function publishPreflight(companyId: string, productId: string, loc
     published: product.publishedAt !== null,
     ready: readiness.ready,
     missing: readiness.missing,
-    canSign: editKind(product, company) === "direct" && stewardCompanyId(product) === companyId,
+    canSign: editKind(product, company, null) === "direct" && stewardCompanyId(product) === companyId,
     similar: similar.map((r) => ({ id: r.id, slug: r.slug, name: r.name, brand: r.brand })),
     ai: ai
       ? {
@@ -533,7 +546,7 @@ export async function publishProduct(
   // знает — но серверное действие вызывается прямым запросом (дыра, найденная в BA).
   const steward = stewardCompanyId(product);
   if (steward !== companyId) return fail("forbidden");
-  if (editKind(product, company) !== "direct") return fail("forbidden");
+  if (editKind(product, company, null) !== "direct") return fail("forbidden");
   if (product.publishedAt) return fail("already_published");
   if (product.parentId) return fail("variant_follows_parent");
   if (!consent) return fail("consent_required");

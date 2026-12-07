@@ -60,7 +60,7 @@ export async function POST(req: Request) {
     },
   });
   if (!lesson) return NextResponse.json({ error: "not_found" }, { status: 404 });
-  if (editKind(lesson.product, gate) !== "direct" || !isCourseKind(lesson.product.kind)) {
+  if (editKind(lesson.product, gate, null) !== "direct" || !isCourseKind(lesson.product.kind)) {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });
   }
 

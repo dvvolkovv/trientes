@@ -4,7 +4,7 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { can } from "@/lib/company-team/permissions";
 import { logCompanyAction } from "@/lib/company-team/journal";
-import { editorCompany } from "@/lib/products/editor-company";
+import { editorCompany, passportMembership } from "@/lib/products/editor-company";
 import { editKind } from "@/lib/products/rules";
 import { ensureAiCheck } from "@/lib/products/ai-check-run";
 import type { AiFinding, AiVerdict } from "@/lib/products/ai-check";
@@ -39,7 +39,9 @@ export async function checkProductWithAi(
   if (!company || !can(company.permissions, "products", "EDIT")) return { ok: false, reason: "forbidden" };
   // Правило доступа то же, что у правки: кто не вправе править паспорт, тому и проверять
   // нечего — проверка относится к полям, которых он не меняет.
-  if (editKind(product, company) === "forbidden") return { ok: false, reason: "forbidden" };
+  // Участник паспорта (ED) проверку зовёт: он правит содержание, по нему и проверка.
+  const membership = await passportMembership(productId, company?.id ?? null);
+  if (editKind(product, company, membership) === "forbidden") return { ok: false, reason: "forbidden" };
 
   const usedToday = await prisma.companyActionLog.count({
     where: { companyId, action: "PRODUCT_AI_CHECKED", createdAt: { gte: new Date(Date.now() - 86_400_000) } },

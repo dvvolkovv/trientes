@@ -45,6 +45,13 @@ export const COMPANY_ACTIONS = [
   "PRODUCT_RECALL_CHECKED",
   "PRODUCT_AUDIO_SET",
   "PRODUCT_AUDIO_REMOVED",
+  // Слайс ED: участники паспорта (ТЗ 6 и 6.1). Участник — предприятие, приглашение
+  // адресовано человеку по имени входа, принимает он от имени своего предприятия.
+  "PRODUCT_MEMBER_INVITED",
+  "PRODUCT_MEMBER_JOINED",
+  "PRODUCT_MEMBER_BLOCKS",
+  "PRODUCT_MEMBER_REVOKED",
+  "PRODUCT_MEMBER_LEFT",
   "OFFER_SAVED",
   "OFFER_STATUS_SET",
   "OFFER_DELETED",

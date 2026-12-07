@@ -4,7 +4,8 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
-import { canWrite, editorCompany } from "@/lib/products/editor-company";
+import { canWrite, editorCompany, passportMembership } from "@/lib/products/editor-company";
+import { editKind } from "@/lib/products/rules";
 import { logCompanyAction } from "@/lib/company-team/journal";
 import { AD_VOICE_DEFAULT, AD_VOICE_STYLE_DEFAULT, isAdVoice, isAdVoiceStyle } from "@/lib/ads/rules";
 import { PRODUCT_VOICE_PER_DAY, audioTextHash, isAudioChapter } from "@/lib/products/audio";
@@ -48,9 +49,20 @@ export async function POST(req: Request) {
     select: {
       id: true, name: true, brand: true, description: true, usage: true,
       kind: true, category: true, attributes: true, language: true,
+      ownerCompanyId: true, createdByCompanyId: true, publishedAt: true,
+      suspendedAt: true, mergedIntoId: true, deletedAt: true,
     },
   });
   if (!product) return NextResponse.json({ error: "not_found" }, { status: 404 });
+
+  // Та же починка, что у действия записи (слайс ED): прежде синтез стоил денег любому
+  // залистованному предприятию на любом видимом паспорте.
+  const membership = await passportMembership(product.id, gate?.id ?? null);
+  const kind = editKind(product, gate, membership);
+  if (kind === "forbidden" || kind === "revision") return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  if (kind === "member" && !(membership?.blocks ?? []).includes("media")) {
+    return NextResponse.json({ error: "blocks_forbidden" }, { status: 403 });
+  }
 
   const states = await readAudioState(product.id, product);
   const state = states.find((s) => s.chapter === body.chapter);

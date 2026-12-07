@@ -2,6 +2,7 @@ import Link from "next/link";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { prisma } from "@/lib/prisma";
 import { countPendingCompanyInvites } from "@/lib/cabinet/company-invites";
+import { countMyProductInvites } from "@/lib/products/member-read";
 import { isStaffRole, type ViewerRole } from "@/lib/authz/policy";
 import { requireCabinetUser } from "@/lib/cabinet/viewer";
 import { readViewerSectionColors } from "@/lib/admin-appearance";
@@ -33,7 +34,7 @@ export default async function CabinetPage({ params }: { params: Promise<{ locale
   const isStaff = isStaffRole(user.role as ViewerRole);
   const userId = user.id;
 
-  const [cases, companies, coins, exchanges, messages, unread, subscriptions, priceAlerts, geoAlerts, receipts, proChats, orders, classes, passes, courses, minis, companyInvites] =
+  const [cases, companies, coins, exchanges, messages, unread, subscriptions, priceAlerts, geoAlerts, receipts, proChats, orders, classes, passes, courses, minis, companyInvites, productInvites] =
     await Promise.all([
       prisma.complianceCase.count({ where: { applicantUserId: userId } }),
       prisma.companyMember.count({ where: { userId } }),
@@ -78,6 +79,9 @@ export default async function CabinetPage({ params }: { params: Promise<{ locale
       // Приглашения в команду ждут ответа (слайс DD): значок на плитке, иначе
       // человек узнает о приглашении только из письма, а письмо теряется.
       countPendingCompanyInvites(userId),
+      // Приглашения в участники паспорта (слайс ED): то же, что приглашения в команду, —
+      // без значка человек узнал бы о них только из письма.
+      countMyProductInvites(userId),
     ]);
 
   const counts: Record<CabinetCounter, number> = {
@@ -95,6 +99,7 @@ export default async function CabinetPage({ params }: { params: Promise<{ locale
     passes,
     courses,
     minis,
+    productInvites,
   };
 
   return (
@@ -173,7 +178,9 @@ export default async function CabinetPage({ params }: { params: Promise<{ locale
                 ? `🔔 ${unread}`
                 : tile.key === "companies" && companyInvites > 0
                   ? `🔔 ${companyInvites}`
-                  : null
+                  : tile.key === "productInvites" && productInvites > 0
+                    ? `🔔 ${productInvites}`
+                    : null
             }
             colorHex={sectionColorHex(colors, cabinetColorKey(tile.key))}
           />

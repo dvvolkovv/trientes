@@ -15,7 +15,19 @@ const all = { mode: "create" as const, kind: "GOODS", canPrice: true, canStock: 
 
 describe("wizardSteps", () => {
   it("walks the whole flow when the person may do everything", () => {
-    expect(wizardSteps(all)).toEqual(["find", "kind", "category", "basics", "details", "offer", "stock", "finish"]);
+    // Шаг «Участники» (ТЗ 9, пункт 6) появился в слайсе ED: до него рабочего
+    // пространства паспорта в проекте не было вовсе.
+    expect(wizardSteps(all)).toEqual([
+      "find",
+      "kind",
+      "category",
+      "basics",
+      "details",
+      "members",
+      "offer",
+      "stock",
+      "finish",
+    ]);
   });
 
   it("skips the passport steps when the person sells someone else's passport", () => {

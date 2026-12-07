@@ -42,6 +42,7 @@ import {
 } from "@/components/product/sections";
 import { AiCheckPanel, AiFindingsProvider, useAiCheck, type StoredAiCheck } from "@/components/product/ai-check";
 import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY, ADMIN_TILE_CHOICE } from "@/lib/admin-ui";
+import { MemberInviteForm } from "@/components/product/members-manager";
 import { findRubricById, rubricFields, type RubricNode } from "@/lib/rubrics/tree";
 
 export type WizardTarget = {
@@ -559,6 +560,18 @@ export function ProductWizard({
             </div>
           ) : null}
 
+          {step === "members" && passport ? (
+            <div className="space-y-4">
+              <p className="text-[13px] text-muted">{t("wizard.members.hint")}</p>
+              <MemberInviteForm
+                companyId={companyId}
+                productId={passport.id}
+                onDone={() => router.refresh()}
+              />
+              <p className="text-[12.5px] text-muted">{t("wizard.members.skip")}</p>
+            </div>
+          ) : null}
+
           {step === "formats" && passport ? (
             <div className="space-y-4">
               <p className="text-[13px] text-muted">{t("wizard.formats.hint")}</p>
@@ -716,7 +729,7 @@ export function ProductWizard({
               ) : null}
               <button
                 type="button"
-                onClick={step === "offer" ? () => go(nextStep(steps, step)) : saveAndNext}
+                onClick={step === "offer" || step === "members" ? () => go(nextStep(steps, step)) : saveAndNext}
                 disabled={pending || uploading || Boolean(blocker)}
                 className={ADMIN_BUTTON}
               >

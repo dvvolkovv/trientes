@@ -7,9 +7,10 @@
  * проверку делают те же серверные действия (`createProduct`, `saveOffer`, `recordMovement`,
  * `publishProduct`). Вторая копия правил разошлась бы с первой в первую же правку.
  *
- * Шагов восемь, а не девять: «Участники» из ТЗ — это рабочее пространство паспорта
- * (ТЗ 6.1), модели которого в проекте нет вовсе, а шаг без единого действия — обещание,
- * а не шаг (правило BI «обманка хуже отказа»).
+ * Шаг «Участники» (ТЗ 9, пункт 6) появился в слайсе ED: до него рабочего пространства
+ * паспорта (ТЗ 6.1) в проекте не было вовсе, и шаг без единого действия был бы
+ * обещанием, а не шагом (правило BI «обманка хуже отказа»). Он необязательный, и это
+ * сказано на самом шаге: большинство паспортов продавец заполняет сам.
  */
 import { offersFormats } from "@/lib/products/formats";
 import { kindSpec } from "@/lib/products/kinds";
@@ -20,6 +21,7 @@ export const WIZARD_STEPS = [
   "category",
   "basics",
   "details",
+  "members",
   "formats",
   "offer",
   "stock",
@@ -71,7 +73,7 @@ export function stockStepApplies(ctx: WizardContext): boolean {
 export function wizardSteps(ctx: WizardContext): WizardStep[] {
   const out: WizardStep[] = ["find"];
   // Чужой паспорт мастер не правит: его свойства — дело хозяина, а наше дело цена.
-  if (ctx.mode === "create") out.push("kind", "category", "basics", "details");
+  if (ctx.mode === "create") out.push("kind", "category", "basics", "details", "members");
   if (formatsStepApplies(ctx)) {
     // У паспорта с видами цена и расписание задаются у каждого вида: предложение у
     // самого ядра означало бы две цены на одно занятие (правило BI «у числа один
@@ -88,6 +90,7 @@ export function wizardSteps(ctx: WizardContext): WizardStep[] {
 /** Шаги, которым нужна уже заведённая строка паспорта: до неё им нечего сохранять. */
 const NEEDS_PASSPORT: ReadonlySet<WizardStep> = new Set<WizardStep>([
   "details",
+  "members",
   "formats",
   "offer",
   "stock",

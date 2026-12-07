@@ -2457,7 +2457,8 @@
         "classes": "Classes you booked and the tickets for them",
         "passes": "Passes you activated",
         "minis": "Sell something of your own nearby",
-        "courses": "Video courses you bought"
+        "courses": "Video courses you bought",
+        "productInvites": "Invitations to fill in someone else’s passport"
       }
     },
     "appearance": {
@@ -4112,6 +4113,24 @@
         "subject": "New lesson in «{course}»",
         "body": "A new lesson has appeared in the course «{course}»: {lesson}."
       }
+    },
+    "productMember": {
+      "invited": {
+        "subject": "You are invited to the passport \"{product}\"",
+        "text": "{steward} invites you to help fill in the passport \"{product}\". Blocks offered: {blocks}. Open your cabinet to accept and choose which of your companies joins."
+      },
+      "joined": {
+        "subject": "New participant in \"{product}\"",
+        "text": "{company} accepted the invitation and now edits the passport \"{product}\"."
+      },
+      "left": {
+        "subject": "Participation in \"{product}\" ended",
+        "text": "{company} no longer participates in the passport \"{product}\"."
+      },
+      "revoked": {
+        "subject": "Access to \"{product}\" revoked",
+        "text": "Your access to the passport \"{product}\" was revoked. Reason: {reason}"
+      }
     }
   },
   "captcha": {
@@ -4773,7 +4792,10 @@
       "general": "Passport details",
       "variant_created": "Variant added",
       "variant_values": "Variant options",
-      "format": "Format"
+      "format": "Format",
+      "member_added": "participant added",
+      "member_blocks": "participant blocks changed",
+      "member_removed": "participant removed"
     },
     "category": {
       "food": "Food",
@@ -4853,7 +4875,9 @@
       "consent_required": "Tick the consent box to publish.",
       "incomplete": "Some required fields are still empty.",
       "ai_blocked": "The AI check says this cannot be published — see the remarks above.",
-      "variant_follows_parent": "A variant is published together with its model."
+      "variant_follows_parent": "A variant is published together with its model.",
+      "blocks_forbidden": "You are a passport participant here, and these blocks are not open to you: {blocks}.",
+      "not_steward": "Only the owner of the passport invites participants."
     },
     "info": {
       "gtin_free": "No passport with this barcode yet — you are the first.",
@@ -4974,7 +4998,8 @@
         "offer": "My offer",
         "stock": "Availability",
         "finish": "Preview and publish",
-        "formats": "Formats"
+        "formats": "Formats",
+        "members": "Participants"
       },
       "blocked": {
         "name": "Enter a name first — a passport without one cannot be saved.",
@@ -5028,6 +5053,10 @@
         "ready": "Created",
         "tabsHint": "Each format keeps its own price, cashback and schedule — open it to fill them in.",
         "toTab": "Open «{name}»: price and schedule"
+      },
+      "members": {
+        "hint": "Invite a company you trust to help fill in this passport — a content agency, a product manager, a partner. They edit only the blocks you open, and nothing else about the passport changes hands.",
+        "skip": "This step is optional: most sellers fill the passport in themselves. You can invite participants later from the passport page."
       }
     },
     "audio": {
@@ -5248,7 +5277,59 @@
     "rubricSearch": "Search a direction — for example “yoga”",
     "rubricStyles": "Styles — pick as many as apply",
     "rubricClear": "Pick another rubric",
-    "rubricNothing": "Nothing found. A direction that is not in the directory yet is added by Trientes — write to us."
+    "rubricNothing": "Nothing found. A direction that is not in the directory yet is added by Trientes — write to us.",
+    "blocks": {
+      "general": "Basics",
+      "description": "Description",
+      "attributes": "Specifications",
+      "media": "Photos and video",
+      "documents": "Documents"
+    },
+    "members": {
+      "heading": "Passport participants",
+      "mineHeading": "Your participation",
+      "intro": "Invite a company you trust to fill in this passport: it edits the blocks you open directly, without you approving every change. Everything else — publishing, variants, ownership of the passport — stays with you.",
+      "empty": "No participants yet.",
+      "blocksLine": "Edits: {blocks}",
+      "revoked": "Access revoked. Reason: {reason}",
+      "until": "Access until {date}",
+      "editBlocks": "Change blocks",
+      "restore": "Open access again",
+      "revoke": "Revoke access",
+      "revokeConfirm": "Revoke",
+      "reasonPlaceholder": "Why are you revoking access?",
+      "cancel": "Cancel",
+      "saveBlocks": "Save blocks",
+      "invitePending": "Invited: {blocks}. Waiting for an answer until {date}",
+      "dropInvite": "Withdraw invitation",
+      "inviteHeading": "Invite a participant",
+      "inviteHint": "Enter the username of the person you are inviting. They choose which of their companies joins the passport: the participant is a company, and its own cabinet decides which of its staff work on the passport. If the person has no company of their own, invite them into your team instead and give them a role that opens the Products section only.",
+      "identifierPlaceholder": "username or email",
+      "daysLabel": "Access period in days (leave empty for no limit)",
+      "daysPlaceholder": "for example 90",
+      "inviteAction": "Send invitation",
+      "mineLine": "The owner of this passport opened these blocks to you: {blocks}",
+      "mineHint": "Changes to other blocks are refused — they belong to the passport owner.",
+      "leave": "Leave this passport",
+      "leaveConfirm": "Press again to leave",
+      "errors": {
+        "unauth": "Please sign in.",
+        "not_found": "Not found.",
+        "forbidden": "Not enough rights.",
+        "not_steward": "Only the owner of the passport invites participants.",
+        "blocks_required": "Choose at least one block: access with no blocks is a refusal in other words.",
+        "days_invalid": "Enter the access period as a whole number of days, from 1 to 730.",
+        "user_not_found": "No account with that username or email.",
+        "self_invite": "You cannot invite yourself.",
+        "too_many_members": "This passport already has the maximum number of participants.",
+        "too_many_invites": "Too many invitations are waiting for an answer.",
+        "not_pending": "This invitation has already been answered.",
+        "reason_required": "Say briefly why you are revoking access.",
+        "failed": "Could not save."
+      },
+      "inviteSent": "Invitation sent. It waits for an answer for 14 days.",
+      "formNote": "You take part in this passport, and these blocks are open to you: {blocks}. The rest is shown for reference only — the passport owner edits it."
+    }
   },
   "scanner": {
     "open": "Scan",
@@ -5732,7 +5813,12 @@
       "COURSE_LESSON_UPDATED": "Course lesson edited",
       "COURSE_LESSON_DELETED": "Course lesson removed",
       "COURSE_ACCESS_GRANTED": "Course access granted",
-      "COURSE_ACCESS_REVOKED": "Course access revoked"
+      "COURSE_ACCESS_REVOKED": "Course access revoked",
+      "PRODUCT_MEMBER_INVITED": "Passport participant invited",
+      "PRODUCT_MEMBER_JOINED": "Joined a passport as participant",
+      "PRODUCT_MEMBER_BLOCKS": "Participant blocks changed",
+      "PRODUCT_MEMBER_REVOKED": "Participant access revoked",
+      "PRODUCT_MEMBER_LEFT": "Left a passport"
     }
   },
   "cabinetTasks": {
@@ -8816,6 +8902,31 @@
         "unauth": "Sign in again.",
         "failed": "Could not save."
       }
+    }
+  },
+  "cabinetProductInvites": {
+    "title": "Passport invitations",
+    "intro": "The owner of a passport invites you to help fill it in. The participant is a company, so choose which of yours joins — its name goes into the passport journal.",
+    "empty": "No invitations waiting.",
+    "from": "From {steward}, invited by @{by}",
+    "blocks": "Blocks open to you: {blocks}",
+    "until": "Answer by {date}",
+    "openPassport": "Open the passport",
+    "draftNote": "This passport is still a draft: it is not public yet.",
+    "chooseCompany": "Join as",
+    "noCompany": "None of your companies can join: it has to be a company that has passed our moderation and where you may edit products. Ask the passport owner to invite you into their own team instead.",
+    "accept": "Accept",
+    "decline": "Decline",
+    "errors": {
+      "unauth": "Please sign in.",
+      "not_found": "Not found.",
+      "not_pending": "This invitation has already been answered.",
+      "company_required": "Choose which company joins.",
+      "not_member": "You are not a member of that company.",
+      "company_not_listed": "That company has not passed our moderation yet, or it is suspended.",
+      "no_products_right": "In that company you have no right to edit products.",
+      "forbidden": "Not enough rights.",
+      "failed": "Could not save."
     }
   }
 }

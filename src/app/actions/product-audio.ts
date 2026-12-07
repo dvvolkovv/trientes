@@ -3,7 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
-import { editorCompany, canWrite } from "@/lib/products/editor-company";
+import { canWrite, editorCompany, passportMembership } from "@/lib/products/editor-company";
+import { editKind } from "@/lib/products/rules";
 import { logCompanyAction } from "@/lib/company-team/journal";
 import { isAdVoice, isAdVoiceStyle } from "@/lib/ads/rules";
 import { isAudioChapter, isOwnProductMedia } from "@/lib/products/audio";
@@ -30,9 +31,29 @@ async function gateFor(companyId: string, productId: string) {
 
   const product = await prisma.product.findFirst({
     where: { id: productId, ...VISIBLE_PRODUCT },
-    select: { id: true, slug: true, name: true, language: true },
+    select: {
+      id: true,
+      slug: true,
+      name: true,
+      language: true,
+      ownerCompanyId: true,
+      createdByCompanyId: true,
+      publishedAt: true,
+      suspendedAt: true,
+      mergedIntoId: true,
+      deletedAt: true,
+    },
   });
   if (!product) return { error: fail("not_found") as Fail };
+  // Дыра, найденная при постройке ED: калитка спрашивала только право на раздел, то есть
+  // **любое** залистованное предприятие могло переозвучить чужой хозяйский паспорт.
+  // Правило то же, что у правки, а участнику нужен блок «Медиа» — запись и есть медиа.
+  const membership = await passportMembership(productId, gate?.id ?? null);
+  const kind = editKind(product, gate, membership);
+  if (kind === "forbidden" || kind === "revision") return { error: fail("forbidden") as Fail };
+  if (kind === "member" && !(membership?.blocks ?? []).includes("media")) {
+    return { error: fail("blocks_forbidden") as Fail };
+  }
   return { userId, product };
 }
 

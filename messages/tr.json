@@ -2457,7 +2457,8 @@
         "classes": "Rezerve ettiğiniz dersler ve bunlara ait biletler",
         "passes": "Etkinleştirdiğiniz geçişler",
         "minis": "Yakınında kendine ait bir şey sat",
-        "courses": "Satın aldığınız video kursları"
+        "courses": "Satın aldığınız video kursları",
+        "productInvites": "Başkasının pasaportunu doldurmak için davetler"
       }
     },
     "appearance": {
@@ -2655,7 +2656,7 @@
       "SWIFT": "SWIFT",
       "SAVINGS": "Birikim",
       "CRYPTO_LOANS": "Kripto kredileri",
-      "STAKING": "Staking",
+      "STAKING": "Stake",
       "EXCHANGE": "Borsa",
       "CUSTODY": "Saklama",
       "PAYMENTS": "Ödemeler",
@@ -4112,6 +4113,24 @@
         "subject": "«{course}» kursunda yeni ders",
         "body": "«{course}» kursunda yeni bir ders yayınlandı: {lesson}."
       }
+    },
+    "productMember": {
+      "invited": {
+        "subject": "\"{product}\" pasaportuna davet edildiniz",
+        "text": "{steward}, \"{product}\" pasaportunu doldurmaya yardım etmeniz için sizi davet ediyor. Önerilen bloklar: {blocks}. Kabul etmek ve hangi şirketinizin katılacağını seçmek için panelinizi açın."
+      },
+      "joined": {
+        "subject": "\"{product}\"'a yeni katılımcı",
+        "text": "{company} daveti kabul etti ve artık \"{product}\" pasaportunu düzenliyor."
+      },
+      "left": {
+        "subject": "\"{product}\" katılımı sona erdi",
+        "text": "{company} artık \"{product}\" pasaportuna katılmıyor."
+      },
+      "revoked": {
+        "subject": "\"{product}\" erişimi geri alındı",
+        "text": "Pasaport \"{product}\" erişiminiz iptal edildi. Gerekçe: {reason}"
+      }
     }
   },
   "captcha": {
@@ -4773,7 +4792,10 @@
       "general": "Pasaport bilgileri",
       "variant_created": "Varyant eklendi",
       "variant_values": "Varyant seçenekleri",
-      "format": "Biçim"
+      "format": "Biçim",
+      "member_added": "katılımcı eklendi",
+      "member_blocks": "katılımcı blokları değiştirildi",
+      "member_removed": "katılımcı kaldırıldı"
     },
     "category": {
       "food": "Gıda",
@@ -4853,7 +4875,9 @@
       "consent_required": "Yayımlamak için onay kutusunu işaretleyin.",
       "incomplete": "Bazı gerekli alanlar hâlâ boş.",
       "ai_blocked": "Yapay zeka kontrolü bunun yayınlanamayacağını söylüyor — yukarıdaki notlara bakın.",
-      "variant_follows_parent": "Bir varyant modeliyle birlikte yayımlanır."
+      "variant_follows_parent": "Bir varyant modeliyle birlikte yayımlanır.",
+      "blocks_forbidden": "Burada bir pasaport katılımcısısınız ve bu bloklar size açık değil: {blocks}.",
+      "not_steward": "Yalnızca pasaportun sahibi katılımcıları davet eder."
     },
     "info": {
       "gtin_free": "Bu barkodla henüz pasaport yok — ilk sizsiniz.",
@@ -4974,7 +4998,8 @@
         "offer": "Teklifim",
         "stock": "Uygunluk",
         "finish": "Önizle ve yayımla",
-        "formats": "Biçimler"
+        "formats": "Biçimler",
+        "members": "Katılımcılar"
       },
       "blocked": {
         "name": "Önce bir ad girin — adı olmayan bir pasaport kaydedilemez.",
@@ -5028,6 +5053,10 @@
         "ready": "Oluşturuldu",
         "tabsHint": "Her biçimin kendi fiyatı, cashback ve programı vardır — doldurmak için açın.",
         "toTab": "«{name}» öğesini aç: fiyat ve program"
+      },
+      "members": {
+        "hint": "Bu pasaportu doldurmaya yardımcı olması için güvendiğiniz bir şirketi davet edin — bir içerik ajansı, bir ürün yöneticisi, bir ortak. Sadece açtığınız blokları düzenlerler ve pasaportla ilgili başka hiçbir şey el değiştirmez.",
+        "skip": "Bu adım isteğe bağlıdır: satıcıların çoğu pasaportu kendileri doldurur. Katılımcıları daha sonra pasaport sayfasından davet edebilirsiniz."
       }
     },
     "audio": {
@@ -5248,7 +5277,59 @@
     "rubricSearch": "Bir yön ara — örneğin “yoga”",
     "rubricStyles": "Stiller — geçerli olanları seç",
     "rubricClear": "Başka bir rubrik seç",
-    "rubricNothing": "Hiçbir şey bulunamadı. Dizde henüz olmayan bir yön Trientes tarafından eklenir — bize yazın"
+    "rubricNothing": "Hiçbir şey bulunamadı. Dizde henüz olmayan bir yön Trientes tarafından eklenir — bize yazın",
+    "blocks": {
+      "general": "Temel bilgiler",
+      "description": "Açıklama",
+      "attributes": "Teknik özellikler",
+      "media": "Fotoğraflar ve video",
+      "documents": "Belgeler"
+    },
+    "members": {
+      "heading": "Pasaport katılımcıları",
+      "mineHeading": "Katılımınız",
+      "intro": "Güvendiğiniz bir şirketi bu pasaportu doldurması için davet edin: açtığınız blokları, her değişikliği sizin onaylamanıza gerek kalmadan doğrudan düzenler. Geri kalan her şey — yayımlama, varyantlar, pasaportun mülkiyeti — sizde kalır.",
+      "empty": "Henüz katılımcı yok.",
+      "blocksLine": "Düzenlemeler: {blocks}",
+      "revoked": "Erişim iptal edildi. Gerekçe: {reason}",
+      "until": "Şu tarihe kadar erişim: {date}",
+      "editBlocks": "Blokları değiştir",
+      "restore": "Erişimi yeniden aç",
+      "revoke": "Erişimi iptal et",
+      "revokeConfirm": "İptal et",
+      "reasonPlaceholder": "Erişimi neden iptal ediyorsunuz?",
+      "cancel": "İptal",
+      "saveBlocks": "Blokları kaydet",
+      "invitePending": "Davet edildi: {blocks}. {date} tarihine kadar yanıt bekleniyor",
+      "dropInvite": "Daveti geri çek",
+      "inviteHeading": "Bir katılımcı davet et",
+      "inviteHint": "Davet ettiğiniz kişinin kullanıcı adını girin. Pasaporta hangi şirketlerinin katılacağına onlar karar verir: katılımcı bir şirkettir ve kendi paneli, pasaport üzerinde hangi personelinin çalışacağını belirler. Kişinin kendi şirketi yoksa, onu bunun yerine ekibinize davet edin ve yalnızca Ürünler bölümünü açan bir rol verin.",
+      "identifierPlaceholder": "kullanıcı adı veya e-posta",
+      "daysLabel": "Erişim süresi (gün cinsinden) (sınırsız için boş bırakın)",
+      "daysPlaceholder": "örneğin 90",
+      "inviteAction": "Daveti gönder",
+      "mineLine": "Bu pasaportun sahibi bu blokları size açtı: {blocks}",
+      "mineHint": "Diğer bloklardaki değişiklikler reddedilir — onlar pasaport sahibine aittir.",
+      "leave": "Bu pasaporttan ayrıl",
+      "leaveConfirm": "Ayrılmak için tekrar basın",
+      "errors": {
+        "unauth": "Lütfen oturum açın.",
+        "not_found": "Bulunamadı.",
+        "forbidden": "Yetersiz yetki.",
+        "not_steward": "Yalnızca pasaportun sahibi katılımcıları davet eder.",
+        "blocks_required": "En az bir blok seçin: bloksuz erişim, başka bir deyişle, reddir.",
+        "days_invalid": "Erişim süresini 1 ile 730 arasında, gün cinsinden tam sayı olarak girin.",
+        "user_not_found": "Bu kullanıcı adı veya e-postayla bir hesap yok.",
+        "self_invite": "Kendinizi davet edemezsiniz.",
+        "too_many_members": "Bu pasaport zaten azami sayıda katılımcıya sahip.",
+        "too_many_invites": "Yanıt bekleyen çok fazla davet var.",
+        "not_pending": "Bu davete zaten yanıt verilmiş.",
+        "reason_required": "Erişimi neden iptal ettiğinizi kısaca söyleyin.",
+        "failed": "Kaydedilemedi."
+      },
+      "inviteSent": "Davet gönderildi. 14 gün boyunca yanıt bekler.",
+      "formNote": "Bu pasaportun bir parçasısınız ve şu bloklar size açık: {blocks}. Geri kalanı yalnızca referans olarak gösterilir — onu pasaport sahibi düzenler"
+    }
   },
   "scanner": {
     "open": "Tara",
@@ -5732,7 +5813,12 @@
       "COURSE_LESSON_UPDATED": "Kurs dersi düzenlendi",
       "COURSE_LESSON_DELETED": "Kurs dersi kaldırıldı",
       "COURSE_ACCESS_GRANTED": "Kurs erişimi verildi",
-      "COURSE_ACCESS_REVOKED": "Kurs erişimi geri alındı"
+      "COURSE_ACCESS_REVOKED": "Kurs erişimi geri alındı",
+      "PRODUCT_MEMBER_INVITED": "Pasaport katılımcısı davet edildi",
+      "PRODUCT_MEMBER_JOINED": "Pasaporta katılımcı olarak katıldı",
+      "PRODUCT_MEMBER_BLOCKS": "Katılımcı blokları değiştirildi",
+      "PRODUCT_MEMBER_REVOKED": "Katılımcı erişimi iptal edildi",
+      "PRODUCT_MEMBER_LEFT": "Pasaporttan ayrıldı"
     }
   },
   "cabinetTasks": {
@@ -8816,6 +8902,31 @@
         "unauth": "Yeniden oturum açın.",
         "failed": "Kaydedilemedi."
       }
+    }
+  },
+  "cabinetProductInvites": {
+    "title": "Pasaport davetleri",
+    "intro": "Bir pasaportun sahibi onu doldurmaya yardımcı olman için seni davet ediyor. Katılımcı bir şirket, bu yüzden senin şirketlerinden hangisinin katılacağını seç — adı pasaport günlüğüne yazılır.",
+    "empty": "Bekleyen davet yok.",
+    "from": "Gönderen: {steward}, davet eden: @{by}",
+    "blocks": "Sana açık bloklar: {blocks}",
+    "until": "Şu tarihe kadar yanıtla: {date}",
+    "openPassport": "Pasaportu aç",
+    "draftNote": "Bu pasaport hâlâ taslak: henüz herkese açık değil.",
+    "chooseCompany": "Olarak katıl",
+    "noCompany": "Şirketlerinin hiçbiri katılamaz: moderasyonumuzdan geçmiş ve ürünleri düzenleyebildiğin bir şirket olması gerekir. Bunun yerine pasaport sahibinden seni kendi ekibine davet etmesini iste.",
+    "accept": "Kabul et",
+    "decline": "Reddet",
+    "errors": {
+      "unauth": "Lütfen oturum aç.",
+      "not_found": "Bulunamadı.",
+      "not_pending": "Bu davet zaten yanıtlandı.",
+      "company_required": "Hangi şirketin katılacağını seçin.",
+      "not_member": "O şirketin bir üyesi değilsiniz.",
+      "company_not_listed": "Bu şirket henüz moderasyonumuzdan geçmedi ya da askıya alındı.",
+      "no_products_right": "O şirkette ürünleri düzenleme yetkiniz yok.",
+      "forbidden": "Yeterli yetkiniz yok.",
+      "failed": "Kaydedilemedi."
     }
   }
 }

@@ -47,7 +47,8 @@ export type CabinetCounter =
   | "classes"
   | "passes"
   | "courses"
-  | "minis";
+  | "minis"
+  | "productInvites";
 
 export const CABINET_TILES: CabinetTileDef[] = [
   {
@@ -123,6 +124,17 @@ export const CABINET_TILES: CabinetTileDef[] = [
     icon: "🛠",
     labelKey: "proChats.title",
     counter: "proChats",
+  },
+  // Приглашения в участники паспорта (слайс ED, ТЗ WPP 6): приглашение адресовано
+  // человеку, а предприятие он называет сам, принимая. Плитка стоит перед
+  // предприятиями: решение принимается до того, как он войдёт в их кабинет.
+  {
+    key: "productInvites",
+    path: "product-invites",
+    icon: "🤝",
+    labelKey: "cabinetProductInvites.title",
+    hintKey: "cabinet.hub.hint.productInvites",
+    counter: "productInvites",
   },
   { key: "cases", path: "cases", icon: "📨", labelKey: "cabinet.cases.title", counter: "cases" },
   {
