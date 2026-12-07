@@ -136,6 +136,17 @@ export async function WhereToBuy({
                   </p>
                 ) : null}
 
+                {/* Страны продаж (слайс EG, ТЗ WPP 9.3). Это ответ на вопрос «продаёт ли
+                    он туда, где я»: страны доставки покупателя у нас нет, и «мы
+                    проверили» мы не говорим. Пустого списка не бывает — пусто в базе
+                    читается как страна предприятия. */}
+                {o.sellCountries.length > 0 ? (
+                  <p className="mt-2 text-[12px] text-muted">
+                    <span className="uppercase tracking-wider text-[10.5px]">{t("sellCountries")}: </span>
+                    {o.sellCountries.map((c) => countryName(c) ?? c).join(", ")}
+                  </p>
+                ) : null}
+
                 {o.places.length > 0 ? (
                   <ul className="mt-3 pt-3 border-t border-hairline flex flex-col gap-1 text-[12px]">
                     {o.places.map((p, i) => (

@@ -85,7 +85,7 @@ describe("черновик и публикация", () => {
 });
 
 describe("предложение не светит черновиком", () => {
-  const live = { status: "ACTIVE" as const, recallHoldAt: null, accessRevokedAt: null };
+  const live = { status: "ACTIVE" as const, recallHoldAt: null, accessRevokedAt: null, exportHoldAt: null };
   const company = { status: "APPROVED" as const, suspendedAt: null, deletedAt: null };
   const base = { suspendedAt: null, deletedAt: null, mergedIntoId: null };
 

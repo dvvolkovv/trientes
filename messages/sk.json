@@ -4037,6 +4037,14 @@
       "access_revoked": {
         "subject": "Povolenie predávať {name} odňaté",
         "body": "{actor} odňal vaše povolenie predávať {name} ({number}). Vaša ponuka bola stiahnutá z ponuky; dôvod je na stránke pasu."
+      },
+      "export_hold": {
+        "subject": "{name} je stiahnutý z predaja: pravidlá krajín",
+        "body": "Vaša ponuka pre {name} ({number}) už nie je v predaji: žiadna z krajín, ktoré ste uviedli, nie je pre tento pas povolená. Otvorte stránku pasu a pozrite si, ktorá krajina je zakázaná, ktorá vyžaduje súhlas výrobcu a čo môžete zmeniť."
+      },
+      "export_hold_lifted": {
+        "subject": "{name} je opäť v predaji",
+        "body": "Vaša ponuka pre {name} ({number}) je späť v predaji: aspoň jedna z vašich krajín je teraz povolená."
       }
     },
     "classes": {
@@ -4376,7 +4384,8 @@
       },
       "returns": "Vrátenie tovaru",
       "returnDays": "{days} dní",
-      "returnsUnknown": "neuvedené predajcom"
+      "returnsUnknown": "neuvedené predajcom",
+      "sellCountries": "Predáva v"
     },
     "showcase": {
       "heading": "Produkty",
@@ -4788,6 +4797,18 @@
       "cashback": "S cashbackom",
       "cashbackNote": "Predajcovia s vlastnou sadzbou alebo celopredajňovou sadzbou. Sadzba nastavená iba pre jednu kategóriu sa tu nezapočítava.",
       "reset": "Resetovať filtre"
+    },
+    "export": {
+      "heading": "Kontrola vývozu a obmedzenia krajín",
+      "dualUse": "Tovar s dvojakým použitím: uplatňujú sa kontrolné zoznamy vývozu.",
+      "codes": "Kódy zoznamov: {codes}",
+      "banned": "Výrobca nepovoľuje predaj v: {list}",
+      "review": "Predaj v týchto krajinách sa posudzuje individuálne: {list}",
+      "age": "Minimálny vek kupujúceho: {age}",
+      "license": "Kupujúci potrebuje licenciu.",
+      "kyc": "Kupujúci musí prejsť kontrolou identity.",
+      "endUse": "Predávajúci musí poskytnúť vyhlásenie o konečnom použití.",
+      "note": "Toto sú vyhlásenia výrobcu. Predaj do krajín pod komplexným embargom platforma blokuje bez ohľadu na ne."
     }
   },
   "cabinetProducts": {
@@ -5552,7 +5573,15 @@
         "note": "Poznámka pre výrobcu",
         "send": "Odoslať žiadosť",
         "ask": "Požiadať o povolenie",
-        "askAgain": "Požiadať znova"
+        "askAgain": "Požiadať znova",
+        "countries": "Krajiny, v ktorých budete predávať",
+        "countriesHint": "Povolenie sa udeľuje pre každú krajinu.",
+        "countriesBanned": "Výrobca nepovoľuje predaj v: {list}",
+        "countriesReview": "Tieto krajiny sa posudzujú individuálne: {list}",
+        "channels": "Kanály",
+        "endUse": "Vyhlásenie o konečnom použití",
+        "endUsePlaceholder": "Kto je kupujúci a na čo sa tovar použije.",
+        "endUseHint": "Výrobca to vyžaduje pred rozhodnutím."
       },
       "error": {
         "unauth": "Najprv sa prihláste.",
@@ -5573,7 +5602,89 @@
         "access_pending": "Vaša žiadosť je stále u výrobcu.",
         "access_rejected": "Výrobca vašu žiadosť zamietol.",
         "access_revoked": "Výrobca vaše povolenie odvolal.",
-        "access_not_authorized": "Tento pas predávajú iba autorizovaní predajcovia."
+        "access_not_authorized": "Tento pas predávajú iba autorizovaní predajcovia.",
+        "country_banned": "Výrobca nepovoľuje predaj v jednej z vami vybraných krajín.",
+        "end_use_required": "Výrobca pri žiadosti vyžaduje vyhlásenie o konečnom použití.",
+        "countries_undecided": "Schváľte aspoň jednu z krajín, o ktoré predávajúci požiadal — inak mu povolenie nič neprinesie.",
+        "country_embargo": "Tá krajina je pod komplexným embargom — predaj tam nie je možný.",
+        "channels_empty": "Vyberte aspoň jeden kanál.",
+        "country_invalid": "Neznámy kód krajiny."
+      },
+      "channel": {
+        "ONLINE": "Online",
+        "OFFLINE": "Fyzické miesta",
+        "EXPORT": "Export"
+      },
+      "countries": {
+        "heading": "Krajiny v tejto žiadosti",
+        "channels": "Kanály: {list}",
+        "endUse": "Konečné použitie: {text}",
+        "allow": "Povoliť",
+        "deny": "Zamietnuť",
+        "hint": "Rozhodnite o každej krajine zvlášť. Krajina, ktorú necháte nedotknutú, zostáva nerozhodnutá — nezaznamenáme za vás „áno“.",
+        "none": "Predávajúci neuviedol žiadnu krajinu: počíta sa jeho vlastná krajina.",
+        "search": "Nájsť krajinu",
+        "save": "Uložiť rozhodnutia o krajinách",
+        "held": "Ponuka tohto predajcu je stiahnutá z predaja: žiadna z jeho krajín momentálne nie je povolená"
+      }
+    },
+    "exportControl": {
+      "heading": "Exportná kontrola",
+      "intro": "Vyplňujete to ako správca pasu. Tieto limity zobrazujeme kupujúcim; kódy neoverujeme a neposkytujeme právne poradenstvo.",
+      "search": "Nájsť krajinu",
+      "class": {
+        "label": "Trieda kontroly",
+        "NORMAL": {
+          "label": "Bežný tovar",
+          "hint": "Nevzťahuje sa žiadny zoznam exportnej kontroly."
+        },
+        "DUAL_USE": {
+          "label": "Dvojité použitie",
+          "hint": "Uvedené v zoznamoch exportnej kontroly (EÚ 2021/821, US ECCN, Swiss SECO)."
+        }
+      },
+      "codes": {
+        "label": "Kódy na zozname",
+        "placeholder": "5A002.a.1 / ECCN 5A002",
+        "hint": "Voľný text: kódy zoznamu sa často menia a naša vlastná tabuľka by bola zastaraná už v tom istom mesiaci."
+      },
+      "banned": {
+        "label": "Krajiny, kde neumožňujete predaj",
+        "hint": "Predávajúci tam vôbec nemôže požiadať o povolenie."
+      },
+      "review": {
+        "label": "Krajiny, ktoré posudzujete individuálne",
+        "hint": "Každá žiadosť pre tieto krajiny čaká na vaše rozhodnutie — aj keď je prístup k pasu otvorený."
+      },
+      "buyer": {
+        "label": "Limity pre kupujúcich",
+        "hint": "Toto sú vaše vyhlásenia zobrazené v pase. Kupujúceho nekontrolujeme: na platforme nie je žiadny krok platby.",
+        "age": "Minimálny vek",
+        "license": "Vyžaduje sa licencia",
+        "kyc": "Vyžaduje sa overenie identity (KYC)",
+        "endUse": "K žiadosti sa vyžaduje vyhlásenie o konečnom použití"
+      },
+      "note": {
+        "label": "Čokoľvek ďalšie, vlastnými slovami",
+        "placeholder": "Kto môže nakupovať, aké dokumenty požadujete, ktoré konečné použitie je vylúčené."
+      },
+      "embargo": "Platforma blokuje predaj do krajín s komplexným embargom bez ohľadu na vaše rozhodnutie: {list} (overené {date}). Právny režim je dohodnutý s právnikom pre každú krajinu pôsobenia.",
+      "docs": "Exportné licencie a certifikáty patria do bloku dokumentov pasu — neudržiavame druhé miesto pre súbory.",
+      "save": "Uložiť exportnú kontrolu",
+      "saved": "Uložené.",
+      "savedWithOffers": "Uložené. Ovplyvnené ponuky: {count}.",
+      "summary": {
+        "banned": "zakázané: {count}",
+        "review": "prípad od prípadu: {count}"
+      },
+      "error": {
+        "unauth": "Najprv sa prihláste.",
+        "forbidden": "Tento pas nemôžete upravovať.",
+        "not_found": "Pas sa nenašiel.",
+        "not_steward": "Kontrolu exportu nastavuje iba správca pasu.",
+        "class_invalid": "Vyberte triedu kontroly.",
+        "age_invalid": "Minimálny vek: celé číslo od 1 do 120.",
+        "country_overlap": "Krajina nemôže byť zároveň zakázaná aj posudzovaná prípad od prípadu — vyberte pre ňu jednu odpoveď."
       }
     }
   },
@@ -5664,7 +5775,10 @@
       "access_pending": "Vaša žiadosť predávať tento pas je stále u výrobcu.",
       "access_rejected": "Výrobca zamietol vašu žiadosť predávať tento pas.",
       "access_revoked": "Výrobca odvolal vaše povolenie predávať tento pas.",
-      "access_not_authorized": "Tento pas predávajú iba autorizovaní predajcovia."
+      "access_not_authorized": "Tento pas predávajú iba autorizovaní predajcovia.",
+      "country_embargo": "Tá krajina je pod všeobecným embargom — predaj tam nie je možný.",
+      "country_invalid": "Neznámy kód krajiny.",
+      "channels_empty": "Vyberte aspoň jeden kanál: online, fyzické miesta alebo export."
     },
     "unitsForKind": "Hodí sa pre tento typ",
     "unitsAll": "Všetky jednotky",
@@ -5698,6 +5812,29 @@
       "accessDays": "Prístup, dni",
       "deviceLimit": "Zariadenia",
       "note": "Prázdne znamená bez obmedzenia: prístup bez dátumu ukončenia a neobmedzený počet zariadení. Kupujúci si zachová podmienky, ktoré platili pri otvorení prístupu."
+    },
+    "countries": {
+      "label": "Krajiny, v ktorých predávate",
+      "hint": "Povolenie od výrobcu sa udeľuje pre jednotlivé krajiny. Ponechajte prázdne a budeme to považovať za vašu vlastnú krajinu.",
+      "search": "Nájdite krajinu",
+      "inherited": "Krajiny nie sú nastavené, preto ich považujeme za krajinu vašej spoločnosti.",
+      "verdict": {
+        "embargo": "{country}: predaj zablokovaný platformou — krajina je pod všeobecným embargom.",
+        "banned": "{country}: výrobca tam neumožňuje predaj.",
+        "needs_review": "{country}: výrobca posudzuje každú žiadosť pre túto krajinu — požiadajte o povolenie.",
+        "not_approved": "{country}: zatiaľ neschválené — výrobca rozhoduje, kto kde predáva."
+      },
+      "hold": {
+        "no_allowed_country": "Vaša ponuka je pozastavená: žiadna z vašich krajín nie je pre tento pas povolená. Pridajte krajinu, ktorá je povolená, alebo sa obráťte na výrobcu.",
+        "seller_country_embargo": "Vaša ponuka je pozastavená: krajina vašej spoločnosti je pod všeobecným embargom."
+      }
+    },
+    "channels": {
+      "label": "Kanály",
+      "ONLINE": "Online",
+      "OFFLINE": "Fyzické miesta",
+      "EXPORT": "Export",
+      "hint": "Fyzické miesta porovnávame s vašimi schválenými miestami; online a export zostávajú vaším vlastným vyhlásením."
     }
   },
   "warehouses": {
@@ -6085,7 +6222,10 @@
       "SELLER_ACCESS_REVOKED": "Povolenie predajcu odvolané",
       "SELLER_ACCESS_RESTORED": "Oprávnenie predajcu obnovené",
       "DEALER_ADDED": "Dealer pridaný do zoznamu",
-      "DEALER_REMOVED": "Dealer odstránený zo zoznamu"
+      "DEALER_REMOVED": "Dealer odstránený zo zoznamu",
+      "EXPORT_CONTROL_SET": "Blok kontroly exportu aktualizovaný",
+      "SELLER_COUNTRIES_DECIDED": "Rozhodnutie o krajinách predajcu",
+      "OFFER_EXPORT_HOLD": "Ponuka pozastavená pravidlami krajín"
     }
   },
   "cabinetTasks": {

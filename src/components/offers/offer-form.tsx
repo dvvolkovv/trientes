@@ -8,6 +8,8 @@ import { OFFER_CURRENCIES, OFFER_UNITS } from "@/lib/products/offers-rules";
 import { kindSpec, unitsForKind } from "@/lib/products/kinds";
 import { LIVE_OPENS_DEFAULT_MIN, LIVE_PLATFORMS } from "@/lib/classes/live";
 import { countryTaxHint, type TaxRegime } from "@/lib/tax/vat";
+import { CountryPicker } from "@/components/common/country-picker";
+import { SELL_CHANNELS } from "@/lib/export-control/rules";
 
 export type OfferInitial = {
   price: string;
@@ -35,6 +37,11 @@ export type OfferInitial = {
   /** Условия доступа к видеокурсу (слайс EC). Пусто — без срока и без ограничения. */
   courseAccessDays: string;
   courseDeviceLimit: string;
+  /// Страны и каналы продаж (слайс EG, ТЗ WPP 9.3). Пустые страны означают страну
+  /// предприятия: «везде» продавец не заявлял, а требовать страны задним числом значило
+  /// бы погасить живые предложения.
+  sellCountries: string[];
+  sellChannels: string[];
 };
 
 /**
@@ -51,6 +58,7 @@ export function OfferForm({
   taxRegime = "UNSPECIFIED",
   countryCode = null,
   onSaved,
+  scope = null,
 }: {
   companyId: string;
   productId: string;
@@ -69,6 +77,18 @@ export function OfferForm({
    * со шага, ничего не записав.
    */
   onSaved?: () => void;
+  /**
+   * Что сейчас с жёстким фильтром по странам (слайс EG): какая страна разрешена, какая
+   * запрещена производителем, какая ждёт его согласования. Погасшее предложение обязано
+   * объяснять себя словами — тот же дефект, что кнопка рассылки без объяснения в BG.
+   */
+  scope?: {
+    countries: string[];
+    inherited: boolean;
+    states: { country: string; verdict: string }[];
+    hold: boolean;
+    holdReason: string | null;
+  } | null;
 }) {
   const t = useTranslations("offers");
   const router = useRouter();
@@ -78,6 +98,14 @@ export function OfferForm({
   const [cashback, setCashback] = useState(initial.cashbackPercent);
   const [tax, setTax] = useState(initial.taxPercent);
   const [rules, setRules] = useState(initial.saleRules);
+  // Страны продаж: пусто — подставляем страну предприятия. Не «везде»: продавец такого
+  // не заявлял, а пустое поле у нового предложения читается как «там, где я стою».
+  const [countries, setCountries] = useState<string[]>(
+    initial.sellCountries.length > 0 ? initial.sellCountries : countryCode ? [countryCode] : [],
+  );
+  const [channels, setChannels] = useState<string[]>(
+    initial.sellChannels.length > 0 ? initial.sellChannels : ["OFFLINE"],
+  );
   const [url, setUrl] = useState(initial.onlineUrl);
   const [passVisits, setPassVisits] = useState(initial.passVisits);
   const [passValidDays, setPassValidDays] = useState(initial.passValidDays);
@@ -366,6 +394,58 @@ export function OfferForm({
         <textarea value={rules} onChange={(e) => setRules(e.target.value)} rows={3} maxLength={2000} className={field} />
       </label>
 
+      {/* Страны и каналы продаж (слайс EG, ТЗ WPP 9.3). Разрешение производителя
+          выдаётся по каждой стране отдельно, поэтому страны спрашиваются поштучно, а не
+          «регионом» словами: регион был бы нашим толкованием его решения. */}
+      <div className="mt-4 pt-4 border-t border-hairline space-y-3">
+        <CountryPicker
+          value={countries}
+          onChange={setCountries}
+          label={t("countries.label")}
+          hint={t("countries.hint")}
+          searchPlaceholder={t("countries.search")}
+          hideEmbargoed
+        />
+        <div className="space-y-2">
+          <span className="text-[12.5px] font-semibold">{t("channels.label")}</span>
+          <div className="flex flex-wrap gap-1.5">
+            {SELL_CHANNELS.map((c) => {
+              const on = channels.includes(c);
+              return (
+                <button
+                  key={c}
+                  type="button"
+                  onClick={() => setChannels(on ? channels.filter((x) => x !== c) : [...channels, c])}
+                  className={`min-h-11 rounded-lg border px-3 py-2 text-[12.5px] ${
+                    on ? "border-accent bg-accent/10 font-semibold" : "border-hairline"
+                  }`}
+                >
+                  {t(`channels.${c}`)}
+                </button>
+              );
+            })}
+          </div>
+          <p className="text-[12.5px] text-muted leading-tight">{t("channels.hint")}</p>
+        </div>
+        {scope ? (
+          <div className="space-y-1">
+            {scope.inherited ? <p className="text-[12.5px] text-muted">{t("countries.inherited")}</p> : null}
+            {scope.states
+              .filter((st) => st.verdict !== "allowed")
+              .map((st) => (
+                <p key={st.country} className="text-[12.5px] text-muted">
+                  {t(`countries.verdict.${st.verdict}`, { country: st.country })}
+                </p>
+              ))}
+            {scope.hold ? (
+              <p className="text-[12.5px] font-semibold text-red-500">
+                {t(`countries.hold.${scope.holdReason ?? "no_allowed_country"}`)}
+              </p>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
+
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
@@ -391,6 +471,8 @@ export function OfferForm({
                 courseAccessDays: courseDays,
                 courseDeviceLimit: courseDevices,
                 cancelPolicy,
+                sellCountries: countries,
+                sellChannels: channels,
               }),
             )
           }

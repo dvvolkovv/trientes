@@ -4037,6 +4037,14 @@
       "access_revoked": {
         "subject": "销售{name}的权限已被收回",
         "body": "{actor}已收回你销售{name}（{number}）的权限。你的报价已下架；原因见通行证页面。"
+      },
+      "export_hold": {
+        "subject": "{name}已下架：国家规则",
+        "body": "你为{name}（{number}）的报价已不再出售：你列出的国家中没有一个被允许用于此护照。打开护照页面查看哪些国家被禁、哪些需要制造商批准，以及你可以更改什么。"
+      },
+      "export_hold_lifted": {
+        "subject": "{name}已重新上架",
+        "body": "你为{name}（{number}）的报价已重新上架：你选择的国家中至少有一个现在被允许。"
       }
     },
     "classes": {
@@ -4376,7 +4384,8 @@
       },
       "returns": "退货",
       "returnDays": "{days} 天",
-      "returnsUnknown": "卖家未说明"
+      "returnsUnknown": "卖家未说明",
+      "sellCountries": "销售国家/地区"
     },
     "showcase": {
       "heading": "商品",
@@ -4788,6 +4797,18 @@
       "cashback": "含返现",
       "cashbackNote": "卖家设置了自有返现比例或全店返现比例。仅针对某一分类设置的比例不计入此处。",
       "reset": "重置筛选"
+    },
+    "export": {
+      "heading": "出口管制与国家限制",
+      "dualUse": "两用物项：适用出口管制清单。",
+      "codes": "清单代码：{codes}",
+      "banned": "制造商不允许在以下国家/地区销售：{list}",
+      "review": "在以下国家/地区的销售将逐案审核：{list}",
+      "age": "买家最低年龄：{age}",
+      "license": "买家需要许可证。",
+      "kyc": "买家必须通过身份验证。",
+      "endUse": "卖家必须提供最终用途声明。",
+      "note": "以上为制造商声明。对全面禁运国家/地区的销售将由平台一律拦截，与上述声明无关。"
     }
   },
   "cabinetProducts": {
@@ -5552,7 +5573,15 @@
         "note": "给制造商的备注",
         "send": "发送请求",
         "ask": "请求许可",
-        "askAgain": "再次请求"
+        "askAgain": "再次请求",
+        "countries": "你将销售的国家/地区",
+        "countriesHint": "按国家/地区授予权限。",
+        "countriesBanned": "制造商不允许在以下国家/地区销售：{list}",
+        "countriesReview": "以下国家将逐案审核：{list}",
+        "channels": "渠道",
+        "endUse": "最终用途说明",
+        "endUsePlaceholder": "买方是谁以及货物将用于何种用途。",
+        "endUseHint": "制造商在做出决定前会要求提供此项。"
       },
       "error": {
         "unauth": "请先登录。",
@@ -5573,7 +5602,89 @@
         "access_pending": "您的请求仍在制造商处。",
         "access_rejected": "制造商已拒绝您的请求。",
         "access_revoked": "制造商已撤销您的许可。",
-        "access_not_authorized": "该商品仅限授权经销商销售。"
+        "access_not_authorized": "该商品仅限授权经销商销售。",
+        "country_banned": "制造商不允许在你选择的某个国家销售。",
+        "end_use_required": "制造商要求随请求提供最终用途说明。",
+        "countries_undecided": "请批准卖方申请的至少一个国家——否则该许可对他们毫无用处。",
+        "country_embargo": "该国家受全面禁运——无法在当地销售。",
+        "channels_empty": "请至少选择一个渠道。",
+        "country_invalid": "未知的国家代码。"
+      },
+      "channel": {
+        "ONLINE": "线上",
+        "OFFLINE": "线下网点",
+        "EXPORT": "出口"
+      },
+      "countries": {
+        "heading": "本次请求涉及的国家",
+        "channels": "渠道：{list}",
+        "endUse": "最终用途：{text}",
+        "allow": "允许",
+        "deny": "拒绝",
+        "hint": "请分别对每个国家做决定。你未操作的国家将保持未决——我们不会替你记录“同意”。",
+        "none": "卖方未指定任何国家：将计入其所在国家。",
+        "search": "搜索国家",
+        "save": "保存国家设置",
+        "held": "该卖家的商品已下架：其所有国家目前均不被允许。"
+      }
+    },
+    "exportControl": {
+      "heading": "出口管制",
+      "intro": "你以通行证管理员的身份填写此内容。我们会将这些限制展示给买家；我们不核验代码，也不提供法律建议。",
+      "search": "搜索国家",
+      "class": {
+        "label": "管制类别",
+        "NORMAL": {
+          "label": "普通商品",
+          "hint": "不适用任何出口管制清单。"
+        },
+        "DUAL_USE": {
+          "label": "两用",
+          "hint": "受出口管制清单管辖（欧盟 2021/821、美国 ECCN、瑞士 SECO）。"
+        }
+      },
+      "codes": {
+        "label": "清单代码",
+        "placeholder": "5A002.a.1 / ECCN 5A002",
+        "hint": "自由文本：清单代码经常变更，我们自己的表格当月就会过时。"
+      },
+      "banned": {
+        "label": "不允许销售的国家",
+        "hint": "卖方在这些国家无法发起权限请求。"
+      },
+      "review": {
+        "label": "需要逐案审核的国家",
+        "hint": "这些国家的每个请求都会等待你的决定——即使通行证访问已开放。"
+      },
+      "buyer": {
+        "label": "对买家的限制",
+        "hint": "这些是显示在通行证上的你的声明。我们不核验买家：平台上没有付款环节。",
+        "age": "最低年龄",
+        "license": "需要许可证",
+        "kyc": "需要进行身份核验（KYC）",
+        "endUse": "申请需附最终用途声明"
+      },
+      "note": {
+        "label": "还有其他说明，请用你自己的话",
+        "placeholder": "谁可以购买、你要求哪些文件、哪些最终用途被排除."
+      },
+      "embargo": "无论你的决定如何，平台都会阻止向处于全面禁运下的国家销售：{list}（已于{date}核对）。每个运营国家的法律方案均与律师确认。",
+      "docs": "出口许可证和证书请放入护照文件区——我们不另设文件存放处。",
+      "save": "保存出口管制",
+      "saved": "已保存.",
+      "savedWithOffers": "已保存。受影响的报价：{count}.",
+      "summary": {
+        "banned": "禁售：{count}",
+        "review": "逐案审核：{count}"
+      },
+      "error": {
+        "unauth": "请先登录.",
+        "forbidden": "你无法编辑此护照.",
+        "not_found": "未找到护照.",
+        "not_steward": "只有该护照的管理人可设置出口管制.",
+        "class_invalid": "请选择管制类别.",
+        "age_invalid": "最低年龄：1 到 120 的整数.",
+        "country_overlap": "同一国家不能既禁售又逐案审核——请为其选择一种状态."
       }
     }
   },
@@ -5664,7 +5775,10 @@
       "access_pending": "您销售该商品的请求仍在制造商处。",
       "access_rejected": "制造商已拒绝您销售该商品的请求。",
       "access_revoked": "制造商已撤销您销售该商品的许可。",
-      "access_not_authorized": "该商品仅限授权经销商销售。"
+      "access_not_authorized": "该商品仅限授权经销商销售。",
+      "country_embargo": "该国家处于全面禁运——无法在其境内销售.",
+      "country_invalid": "未知的国家代码.",
+      "channels_empty": "请选择至少一个渠道：线上、线下网点或出口."
     },
     "unitsForKind": "适用于此类型",
     "unitsAll": "所有单位",
@@ -5698,6 +5812,29 @@
       "accessDays": "访问天数",
       "deviceLimit": "设备数",
       "note": "留空表示不限：访问无截止日期，设备数量不限。买家将保留开通访问时生效的条款。"
+    },
+    "countries": {
+      "label": "销售国家",
+      "hint": "制造商的授权按国家授予。留空则视为你的本国。",
+      "search": "查找国家",
+      "inherited": "未设置国家，因此我们将其视为你的公司所在国家。",
+      "verdict": {
+        "embargo": "{country}：平台已阻止销售——该国处于全面禁运。",
+        "banned": "{country}：制造商不允许在那里销售。",
+        "needs_review": "{country}：制造商对该国的每个请求都会审核——请先申请许可。",
+        "not_approved": "{country}：尚未批准——由制造商决定谁可在何处销售。"
+      },
+      "hold": {
+        "no_allowed_country": "你的报价已下架：你的国家中没有任何一个被此护照允许。请添加一个被允许的国家，或联系制造商申请。",
+        "seller_country_embargo": "你的报价已下架：你的公司所在国家处于全面禁运。"
+      }
+    },
+    "channels": {
+      "label": "渠道",
+      "ONLINE": "线上",
+      "OFFLINE": "线下网点",
+      "EXPORT": "出口",
+      "hint": "线下网点我们会与你获批网点核对；线上和出口为你自行声明。"
     }
   },
   "warehouses": {
@@ -6085,7 +6222,10 @@
       "SELLER_ACCESS_REVOKED": "卖家权限已撤销",
       "SELLER_ACCESS_RESTORED": "卖家权限已恢复",
       "DEALER_ADDED": "经销商已加入列表",
-      "DEALER_REMOVED": "经销商已从列表移除"
+      "DEALER_REMOVED": "经销商已从列表移除",
+      "EXPORT_CONTROL_SET": "已更新出口管制",
+      "SELLER_COUNTRIES_DECIDED": "卖家国家决策",
+      "OFFER_EXPORT_HOLD": "因国家规则已暂停报价"
     }
   },
   "cabinetTasks": {

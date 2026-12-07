@@ -4037,6 +4037,14 @@
       "access_revoked": {
         "subject": "Autorisation de vendre {name} retirée",
         "body": "{actor} a retiré votre autorisation de vendre {name} ({number}). Votre offre est retirée; le motif figure sur la page du passeport."
+      },
+      "export_hold": {
+        "subject": "{name} n’est plus en rayon : règles par pays",
+        "body": "Votre offre pour {name} ({number}) n’est plus en vente : aucun des pays que vous avez listés n’est autorisé pour ce passeport. Ouvrez la page du passeport pour voir quel pays est interdit, lequel nécessite l’approbation du fabricant et ce que vous pouvez modifier."
+      },
+      "export_hold_lifted": {
+        "subject": "{name} est de nouveau en vente",
+        "body": "Votre offre pour {name} ({number}) est de retour en rayon : au moins un de vos pays est désormais autorisé."
       }
     },
     "classes": {
@@ -4376,7 +4384,8 @@
       },
       "returns": "Retours",
       "returnDays": "{days} jours",
-      "returnsUnknown": "non indiqué par le vendeur"
+      "returnsUnknown": "non indiqué par le vendeur",
+      "sellCountries": "Vend dans"
     },
     "showcase": {
       "heading": "Produits",
@@ -4788,6 +4797,18 @@
       "cashback": "Avec cashback",
       "cashbackNote": "Vendeurs avec leur propre taux ou un taux valable pour toute la boutique. Un taux défini pour une seule catégorie n'est pas compté ici.",
       "reset": "Réinitialiser les filtres"
+    },
+    "export": {
+      "heading": "Contrôles à l'exportation et restrictions par pays",
+      "dualUse": "Article à double usage : les listes de contrôle à l'exportation s'appliquent.",
+      "codes": "Codes de liste : {codes}",
+      "banned": "Le fabricant n'autorise pas les ventes dans : {list}",
+      "review": "Les ventes dans ces pays sont examinées au cas par cas : {list}",
+      "age": "Âge minimum de l'acheteur : {age}",
+      "license": "L'acheteur a besoin d'une licence.",
+      "kyc": "L'acheteur doit passer une vérification d'identité.",
+      "endUse": "Le vendeur doit fournir une déclaration d'utilisation finale.",
+      "note": "Ce sont les déclarations du fabricant. Les ventes vers les pays sous embargo global sont bloquées par la plateforme indépendamment de celles-ci."
     }
   },
   "cabinetProducts": {
@@ -5552,7 +5573,15 @@
         "note": "Une note pour le fabricant",
         "send": "Envoyer la demande",
         "ask": "Demander l’autorisation",
-        "askAgain": "Redemander"
+        "askAgain": "Redemander",
+        "countries": "Pays dans lesquels vous vendrez",
+        "countriesHint": "L'autorisation est accordée par pays.",
+        "countriesBanned": "Le fabricant n'autorise pas les ventes dans : {list}",
+        "countriesReview": "Ces pays sont examinés au cas par cas : {list}",
+        "channels": "Canaux",
+        "endUse": "Déclaration d'utilisation finale",
+        "endUsePlaceholder": "Qui est l'acheteur et à quoi servent les marchandises.",
+        "endUseHint": "Le fabricant le demande avant de décider."
       },
       "error": {
         "unauth": "Connectez-vous d’abord.",
@@ -5573,7 +5602,89 @@
         "access_pending": "Votre demande est toujours en attente auprès du fabricant.",
         "access_rejected": "Le fabricant a refusé votre demande.",
         "access_revoked": "Le fabricant a retiré votre autorisation.",
-        "access_not_authorized": "Ce passeport est vendu uniquement par des revendeurs autorisés."
+        "access_not_authorized": "Ce passeport est vendu uniquement par des revendeurs autorisés.",
+        "country_banned": "Le fabricant n'autorise pas les ventes dans l'un des pays que vous avez choisis.",
+        "end_use_required": "Le fabricant demande une déclaration d'utilisation finale avec la demande.",
+        "countries_undecided": "Approuvez au moins un des pays demandés par le vendeur — sinon l'autorisation ne leur apporte rien.",
+        "country_embargo": "Ce pays est sous embargo global — les ventes y sont impossibles.",
+        "channels_empty": "Choisissez au moins un canal.",
+        "country_invalid": "Code pays inconnu."
+      },
+      "channel": {
+        "ONLINE": "En ligne",
+        "OFFLINE": "Points de vente physiques",
+        "EXPORT": "Exportation"
+      },
+      "countries": {
+        "heading": "Pays dans cette demande",
+        "channels": "Canaux : {list}",
+        "endUse": "Utilisation finale : {text}",
+        "allow": "Autoriser",
+        "deny": "Refuser",
+        "hint": "Décidez pour chaque pays séparément. Un pays que vous laissez inchangé reste indécis — nous n'enregistrons pas de « oui » à votre place.",
+        "none": "Le vendeur n'a indiqué aucun pays : son propre pays compte.",
+        "search": "Rechercher un pays",
+        "save": "Enregistrer les décisions par pays",
+        "held": "L'offre de ce vendeur est retirée des rayons : aucun de ses pays n'est autorisé pour le moment."
+      }
+    },
+    "exportControl": {
+      "heading": "Contrôle des exportations",
+      "intro": "Vous remplissez ceci en tant que gestionnaire du passeport. Nous affichons ces limites aux acheteurs ; nous ne vérifions pas les codes et ne fournissons pas de conseils juridiques.",
+      "search": "Rechercher un pays",
+      "class": {
+        "label": "Classe de contrôle",
+        "NORMAL": {
+          "label": "Biens ordinaires",
+          "hint": "Aucune liste de contrôle des exportations ne s'applique."
+        },
+        "DUAL_USE": {
+          "label": "À double usage",
+          "hint": "Inscrit sous contrôle des exportations (UE 2021/821, US ECCN, Suisse SECO)."
+        }
+      },
+      "codes": {
+        "label": "Codes de liste",
+        "placeholder": "5A002.a.1 / ECCN 5A002",
+        "hint": "Texte libre : les codes de liste changent souvent, et notre propre tableau serait obsolète le même mois."
+      },
+      "banned": {
+        "label": "Pays où vous n'autorisez pas les ventes",
+        "hint": "Un vendeur ne peut pas y demander d'autorisation du tout."
+      },
+      "review": {
+        "label": "Pays évalués au cas par cas",
+        "hint": "Chaque demande concernant ces pays attend votre décision — même lorsque l'accès au passeport est ouvert."
+      },
+      "buyer": {
+        "label": "Limites pour les acheteurs",
+        "hint": "Ce sont vos déclarations affichées sur le passeport. Nous ne vérifions pas l'acheteur : il n'y a pas d'étape de paiement sur la plateforme.",
+        "age": "Âge minimum",
+        "license": "Une licence est requise",
+        "kyc": "Vérification d'identité (KYC) requise",
+        "endUse": "Une déclaration d'utilisation finale est requise avec la demande"
+      },
+      "note": {
+        "label": "Autre chose, avec vos propres mots",
+        "placeholder": "Qui peut acheter, quels documents vous demandez, quelles utilisations finales sont exclues."
+      },
+      "embargo": "La plateforme bloque les ventes vers les pays sous embargo complet, indépendamment de votre décision : {list} (vérifié {date}). Le schéma juridique est convenu avec un avocat pour chaque pays d'opération.",
+      "docs": "Les licences et certificats d'exportation vont dans le bloc Documents du passeport — nous ne conservons pas d'autre emplacement pour les fichiers.",
+      "save": "Enregistrer le contrôle des exportations",
+      "saved": "Enregistré.",
+      "savedWithOffers": "Enregistré. Offres concernées : {count}.",
+      "summary": {
+        "banned": "interdits : {count}",
+        "review": "au cas par cas : {count}"
+      },
+      "error": {
+        "unauth": "Connectez-vous d'abord.",
+        "forbidden": "Vous ne pouvez pas modifier ce passeport.",
+        "not_found": "Passeport introuvable.",
+        "not_steward": "Seul le responsable du passeport définit le contrôle des exportations.",
+        "class_invalid": "Choisissez une classe de contrôle.",
+        "age_invalid": "Âge minimum : un nombre entier de 1 à 120.",
+        "country_overlap": "Un pays ne peut pas être à la fois interdit et évalué au cas par cas — choisissez une seule réponse pour lui."
       }
     }
   },
@@ -5664,7 +5775,10 @@
       "access_pending": "Votre demande de vendre ce passeport est toujours en attente auprès du fabricant.",
       "access_rejected": "Le fabricant a refusé votre demande de vendre ce passeport.",
       "access_revoked": "Le fabricant a retiré votre autorisation de vendre ce passeport.",
-      "access_not_authorized": "Ce passeport est vendu uniquement par des revendeurs autorisés."
+      "access_not_authorized": "Ce passeport est vendu uniquement par des revendeurs autorisés.",
+      "country_embargo": "Ce pays est sous embargo global — les ventes y sont impossibles.",
+      "country_invalid": "Code pays inconnu.",
+      "channels_empty": "Choisissez au moins un canal : en ligne, points physiques ou export."
     },
     "unitsForKind": "Convient à ce type",
     "unitsAll": "Toutes les unités",
@@ -5698,6 +5812,29 @@
       "accessDays": "Accès, jours",
       "deviceLimit": "Appareils",
       "note": "Vide signifie sans limite : accès sans date de fin et avec n'importe quel nombre d'appareils. L'acheteur conserve les conditions en vigueur lors de l'ouverture de l'accès"
+    },
+    "countries": {
+      "label": "Pays où vous vendez",
+      "hint": "L’autorisation du fabricant est accordée par pays. Laissez vide et nous considérerons qu’il s’agit de votre propre pays.",
+      "search": "Trouver un pays",
+      "inherited": "Aucun pays n’est défini, nous considérerons donc qu’il s’agit du pays de votre société.",
+      "verdict": {
+        "embargo": "{country} : ventes bloquées par la plateforme — ce pays est sous embargo global.",
+        "banned": "{country} : le fabricant n’y autorise pas les ventes.",
+        "needs_review": "{country} : le fabricant examine chaque demande pour ce pays — demandez une autorisation.",
+        "not_approved": "{country} : pas encore approuvé — le fabricant décide qui vend où."
+      },
+      "hold": {
+        "no_allowed_country": "Votre offre est retirée des rayons : aucun de vos pays n’est autorisé pour ce passeport. Ajoutez un pays autorisé ou demandez au fabricant.",
+        "seller_country_embargo": "Votre offre est retirée des rayons : le pays de votre société est sous embargo global."
+      }
+    },
+    "channels": {
+      "label": "Canaux",
+      "ONLINE": "En ligne",
+      "OFFLINE": "Points physiques",
+      "EXPORT": "Exportation",
+      "hint": "Nous vérifions les points physiques par rapport à vos points approuvés ; en ligne et export restent votre propre déclaration."
     }
   },
   "warehouses": {
@@ -6085,7 +6222,10 @@
       "SELLER_ACCESS_REVOKED": "Autorisation du vendeur retirée",
       "SELLER_ACCESS_RESTORED": "Autorisation du vendeur rétablie",
       "DEALER_ADDED": "Revendeur ajouté à la liste",
-      "DEALER_REMOVED": "Revendeur supprimé de la liste"
+      "DEALER_REMOVED": "Revendeur supprimé de la liste",
+      "EXPORT_CONTROL_SET": "Blocage de contrôle des exportations mis à jour",
+      "SELLER_COUNTRIES_DECIDED": "Décision concernant les pays du vendeur",
+      "OFFER_EXPORT_HOLD": "Offre mise en pause par les règles relatives aux pays"
     }
   },
   "cabinetTasks": {

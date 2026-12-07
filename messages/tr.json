@@ -4037,6 +4037,14 @@
       "access_revoked": {
         "subject": "{name}'i satma izni geri çekildi",
         "body": "{actor}, {name} ({number})'i satma izninizi geri çekti. Teklifiniz yayından kaldırıldı; gerekçe pasaport sayfasında."
+      },
+      "export_hold": {
+        "subject": "{name} satıştan kalktı: ülke kuralları",
+        "body": "{name} ({number}) için teklifiniz artık satışta değil: listelediğiniz ülkelerin hiçbiri bu pasaport için uygun değil. Hangi ülkenin yasaklı olduğunu, hangisinin üretici onayı gerektirdiğini ve neleri değiştirebileceğinizi görmek için pasaport sayfasını açın."
+      },
+      "export_hold_lifted": {
+        "subject": "{name} yeniden satışta",
+        "body": "{name} ({number}) için teklifiniz tekrar satışta: ülkelerinizden en az biri artık uygun."
       }
     },
     "classes": {
@@ -4376,7 +4384,8 @@
       },
       "returns": "İadeler",
       "returnDays": "{days} gün",
-      "returnsUnknown": "satıcı tarafından belirtilmemiş"
+      "returnsUnknown": "satıcı tarafından belirtilmemiş",
+      "sellCountries": "Satış yapılan ülkeler"
     },
     "showcase": {
       "heading": "Ürünler",
@@ -4788,6 +4797,18 @@
       "cashback": "Nakit iade ile",
       "cashbackNote": "Kendi oranına veya mağaza genelinde bir orana sahip satıcılar. Yalnızca tek bir kategori için belirlenen oran burada sayılmaz.",
       "reset": "Filtreleri sıfırla"
+    },
+    "export": {
+      "heading": "İhracat kontrolü ve ülke sınırlamaları",
+      "dualUse": "Çift kullanımlı ürün: ihracat kontrol listeleri geçerlidir.",
+      "codes": "Liste kodları: {codes}",
+      "banned": "Üretici şu ülkelerde satışa izin vermiyor: {list}",
+      "review": "Bu ülkelerde satışlar vaka bazında incelenir: {list}",
+      "age": "Asgari alıcı yaşı: {age}",
+      "license": "Alıcının lisansa ihtiyacı var.",
+      "kyc": "Alıcı kimlik kontrolünü geçmeli.",
+      "endUse": "Satıcı bir nihai kullanım beyanı sağlamalı.",
+      "note": "Bunlar üreticinin beyanlarıdır. Kapsamlı ambargo altındaki ülkelere satışlar, bunlardan bağımsız olarak platform tarafından engellenir."
     }
   },
   "cabinetProducts": {
@@ -5552,7 +5573,15 @@
         "note": "Üretici için bir not",
         "send": "Talebi gönder",
         "ask": "İzin iste",
-        "askAgain": "Tekrar iste"
+        "askAgain": "Tekrar iste",
+        "countries": "Satış yapacağınız ülkeler",
+        "countriesHint": "İzin ülke bazında verilir.",
+        "countriesBanned": "Üretici şu ülkelerde satışa izin vermiyor: {list}",
+        "countriesReview": "Bu ülkeler vaka bazında incelenir: {list}",
+        "channels": "Kanallar",
+        "endUse": "Nihai kullanım beyanı",
+        "endUsePlaceholder": "Alıcının kim olduğu ve malların ne için kullanılacağı.",
+        "endUseHint": "Üretici, karar vermeden önce bunu ister."
       },
       "error": {
         "unauth": "Önce giriş yapın.",
@@ -5573,7 +5602,89 @@
         "access_pending": "Talebiniz hâlâ üreticide.",
         "access_rejected": "Üretici talebinizi reddetti.",
         "access_revoked": "Üretici izninizi geri çekti.",
-        "access_not_authorized": "Bu pasaport yalnızca yetkili bayiler tarafından satılır."
+        "access_not_authorized": "Bu pasaport yalnızca yetkili bayiler tarafından satılır.",
+        "country_banned": "Üretici, seçtiğiniz ülkelerden birinde satışa izin vermiyor.",
+        "end_use_required": "Üretici, taleple birlikte bir nihai kullanım beyanı istiyor.",
+        "countries_undecided": "Satıcının talep ettiği ülkelerden en az birini onaylayın — aksi halde izin onlara hiçbir şey sağlamaz.",
+        "country_embargo": "Bu ülke kapsamlı bir ambargo altında — orada satış mümkün değil.",
+        "channels_empty": "En az bir kanal seçin.",
+        "country_invalid": "Bilinmeyen ülke kodu."
+      },
+      "channel": {
+        "ONLINE": "Çevrimiçi",
+        "OFFLINE": "Fiziksel noktalar",
+        "EXPORT": "İhracat"
+      },
+      "countries": {
+        "heading": "Bu istekteki ülkeler",
+        "channels": "Kanallar: {list}",
+        "endUse": "Nihai kullanım: {text}",
+        "allow": "İzin ver",
+        "deny": "Reddet",
+        "hint": "Her ülke için ayrı karar verin. Dokunmadan bıraktığınız bir ülke kararsız kalır — sizin adınıza bir “evet” kaydetmeyiz.",
+        "none": "Satıcı herhangi bir ülke belirtmedi: kendi ülkesi geçerlidir.",
+        "search": "Bir ülke bulun",
+        "save": "Ülke kararlarını kaydet",
+        "held": "Bu satıcının teklifi raftan kaldırıldı: şu anda ülkelerinden hiçbiri izinli değil"
+      }
+    },
+    "exportControl": {
+      "heading": "İhracat kontrolü",
+      "intro": "Bunu, pasaport sorumlusu olarak siz doldurursunuz. Bu kısıtları alıcılara gösteririz; kodları doğrulamayız ve hukuki danışmanlık vermeyiz.",
+      "search": "Bir ülke bulun",
+      "class": {
+        "label": "Kontrol sınıfı",
+        "NORMAL": {
+          "label": "Sıradan mallar",
+          "hint": "Herhangi bir ihracat kontrol listesi uygulanmaz."
+        },
+        "DUAL_USE": {
+          "label": "Çift kullanımlı",
+          "hint": "İhracat kontrolü kapsamında listelenmiş (AB 2021/821, ABD ECCN, İsviçre SECO)."
+        }
+      },
+      "codes": {
+        "label": "Liste kodları",
+        "placeholder": "5A002.a.1 / ECCN 5A002",
+        "hint": "Serbest metin: liste kodları sık değişir ve bunlara dair kendi tablomuz aynı ay içinde güncelliğini yitirirdi."
+      },
+      "banned": {
+        "label": "Satışa izin vermediğiniz ülkeler",
+        "hint": "Bir satıcı orası için hiç izin talep edemez."
+      },
+      "review": {
+        "label": "Vaka bazında incelediğiniz ülkeler",
+        "hint": "Bu ülkeler için her talep — pasaporta erişim açık olsa bile — sizin kararınızı bekler."
+      },
+      "buyer": {
+        "label": "Alıcılar için kısıtlar",
+        "hint": "Bunlar, pasaportta gösterilen beyanlarınızdır. Alıcıyı kontrol etmeyiz: platformda ödeme adımı yoktur.",
+        "age": "Asgari yaş",
+        "license": "Lisans gereklidir",
+        "kyc": "Kimlik doğrulaması (KYC) gereklidir",
+        "endUse": "Taleple birlikte bir nihai kullanım beyanı gereklidir"
+      },
+      "note": {
+        "label": "Başka bir şey, kendi sözlerinizle",
+        "placeholder": "Kimlerin satın alabileceği, hangi belgeleri isteyeceğiniz, hangi nihai kullanımın hariç tutulduğu."
+      },
+      "embargo": "Platform, kararınızdan bağımsız olarak kapsamlı ambargo altındaki ülkelere satışları engeller: {list} ({date} tarihinde kontrol edildi). Hukuki şema, faaliyet gösterilen her ülke için bir avukatla mutabık kalınır.",
+      "docs": "İhracat lisansları ve sertifikalar pasaport belgeleri bloğuna eklenir — dosyalar için ikinci bir yer tutmuyoruz.",
+      "save": "İhracat kontrolünü kaydet",
+      "saved": "Kaydedildi.",
+      "savedWithOffers": "Kaydedildi. Etkilenen teklif sayısı: {count}.",
+      "summary": {
+        "banned": "yasaklı: {count}",
+        "review": "vaka bazında: {count}"
+      },
+      "error": {
+        "unauth": "Önce oturum açın.",
+        "forbidden": "Bu pasaportu düzenleyemezsiniz.",
+        "not_found": "Pasaport bulunamadı.",
+        "not_steward": "İhracat kontrolünü yalnızca pasaport sorumlusu belirler.",
+        "class_invalid": "Bir kontrol sınıfı seçin.",
+        "age_invalid": "Asgari yaş: 1 ile 120 arasında tam sayı.",
+        "country_overlap": "Bir ülke hem yasaklı hem de vaka bazında incelenemez — onun için tek bir yanıt seçin."
       }
     }
   },
@@ -5664,7 +5775,10 @@
       "access_pending": "Bu pasaportu satma talebiniz hâlâ üreticide.",
       "access_rejected": "Üretici bu pasaportu satma talebinizi reddetti.",
       "access_revoked": "Üretici bu pasaportu satma izninizi geri çekti.",
-      "access_not_authorized": "Bu pasaport yalnızca yetkili bayiler tarafından satılır."
+      "access_not_authorized": "Bu pasaport yalnızca yetkili bayiler tarafından satılır.",
+      "country_embargo": "Bu ülke kapsamlı bir ambargo altında — orada satış yapılamaz.",
+      "country_invalid": "Bilinmeyen ülke kodu.",
+      "channels_empty": "En az bir kanal seçin: online, fiziksel noktalar veya ihracat."
     },
     "unitsForKind": "Bu türe uygun",
     "unitsAll": "Tüm birimler",
@@ -5698,6 +5812,29 @@
       "accessDays": "Erişim, gün",
       "deviceLimit": "Cihazlar",
       "note": "Boş, sınır olmadığı anlamına gelir: bitiş tarihi olmadan ve sınırsız sayıda cihazda erişim. Alıcıya, erişim açıldığında yürürlükte olan koşullar uygulanır."
+    },
+    "countries": {
+      "label": "Satış yaptığınız ülkeler",
+      "hint": "Üretici izni ülke bazında verilir. Boş bırakırsanız kendi ülkeniz olarak kabul ederiz.",
+      "search": "Ülke bul",
+      "inherited": "Ülkeler ayarlanmamış, bu yüzden şirket ülkeniz olarak kabul ederiz.",
+      "verdict": {
+        "embargo": "{country}: platform tarafından satışlar engellendi — ülke kapsamlı bir ambargo altında.",
+        "banned": "{country}: üretici orada satışa izin vermiyor.",
+        "needs_review": "{country}: üretici bu ülke için her talebi inceler — izin isteyin.",
+        "not_approved": "{country}: henüz onaylanmadı — nerede kimin satış yapacağına üretici karar verir."
+      },
+      "hold": {
+        "no_allowed_country": "Teklifiniz raf dışı: ülkelerinizden hiçbiri bu pasaport için izinli değil. İzinli bir ülke ekleyin veya üreticiye sorun.",
+        "seller_country_embargo": "Teklifiniz raf dışı: şirket ülkeniz kapsamlı bir ambargo altında."
+      }
+    },
+    "channels": {
+      "label": "Kanallar",
+      "ONLINE": "Çevrimiçi",
+      "OFFLINE": "Fiziksel noktalar",
+      "EXPORT": "İhracat",
+      "hint": "Fiziksel noktaları onaylanmış noktalarınıza göre kontrol ederiz; online ve ihracat sizin beyanınızdır."
     }
   },
   "warehouses": {
@@ -6085,7 +6222,10 @@
       "SELLER_ACCESS_REVOKED": "Satıcı izni geri çekildi",
       "SELLER_ACCESS_RESTORED": "Satıcı izni geri verildi",
       "DEALER_ADDED": "Bayi listeye eklendi",
-      "DEALER_REMOVED": "Bayi listeden çıkarıldı"
+      "DEALER_REMOVED": "Bayi listeden çıkarıldı",
+      "EXPORT_CONTROL_SET": "İhracat kontrol bloğu güncellendi",
+      "SELLER_COUNTRIES_DECIDED": "Satıcı ülkeleri hakkında karar",
+      "OFFER_EXPORT_HOLD": "Teklif ülke kuralları nedeniyle duraklatıldı"
     }
   },
   "cabinetTasks": {

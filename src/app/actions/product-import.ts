@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { Prisma } from "@prisma/client";
 import { sellerAccessAllows } from "@/lib/products/seller-access";
 import { readAccessProduct, readSellerAccess } from "@/lib/products/seller-access-read";
+import { applyOfferHold } from "@/lib/export-control/apply";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { slugCandidates, slugify } from "@/lib/slugify";
@@ -417,6 +418,10 @@ async function attachOffer(
       create: { companyId, productId, sku, ...data },
       update: { ...data, ...(sku ? { sku } : {}) },
     });
+    // Жёсткий фильтр по странам (слайс EG) считается и здесь: страны пачкой не задаются,
+    // но запрет производителя относится и к предложению, пришедшему файлом — иначе
+    // правило обходится массовой загрузкой (дословно разбор «две двери» в EF).
+    await applyOfferHold(productId, companyId);
     return "attached";
   } catch (err) {
     // Артикул уникален у продавца: один и тот же номер на двух позициях — ошибка

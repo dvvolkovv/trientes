@@ -222,6 +222,11 @@ export const COMPANY_ACTIONS = [
   "SELLER_ACCESS_RESTORED",
   "DEALER_ADDED",
   "DEALER_REMOVED",
+  // Экспортный контроль и страны продаж (слайс EG, ТЗ WPP 9.3): блок паспорта,
+  // решения производителя по странам и жёсткий фильтр платформы.
+  "EXPORT_CONTROL_SET",
+  "SELLER_COUNTRIES_DECIDED",
+  "OFFER_EXPORT_HOLD",
 ] as const;
 
 export type CompanyAction = (typeof COMPANY_ACTIONS)[number];

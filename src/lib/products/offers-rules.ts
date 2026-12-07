@@ -13,6 +13,7 @@ import { validateOfferPass } from "@/lib/passes/rules";
 import { validateLive, type LiveReason } from "@/lib/classes/live";
 import { CANCEL_CUTOFF_MAX_HOURS, MAX_CANCEL_POLICY } from "@/lib/classes/rules";
 import { parseTaxPercent } from "@/lib/tax/vat";
+import { parseSellScope } from "@/lib/export-control/rules";
 
 /**
  * Валюта цены — фиатная часть того же списка, что сайт уже умеет показывать. Второй
@@ -102,6 +103,11 @@ export type OfferInput = {
   /// устройств: «навсегда» и «сколько угодно» выражаются именно пустотой.
   courseAccessDays?: string | null;
   courseDeviceLimit?: string | null;
+  /// Страны и каналы продаж (слайс EG, ТЗ WPP 9.3). Пустой список стран читается как
+  /// страна предприятия, а не «везде»; канал без отметки не принимается вовсе — «не
+  /// знаю, как продаю» проверить нечем ни фактом точек, ни заявлением.
+  sellCountries?: readonly string[];
+  sellChannels?: readonly string[];
 };
 
 export type OfferValue = {
@@ -123,9 +129,16 @@ export type OfferValue = {
   cancelPolicy: string | null;
   courseAccessDays: number | null;
   courseDeviceLimit: number | null;
+  /// Страны и каналы продаж (слайс EG). Разбирает их свой модуль: правило читают и форма
+  /// предложения, и массовая загрузка, и прогон пересчёта доступности.
+  sellCountries: string[];
+  sellChannels: string[];
 };
 
 export type OfferReason =
+  | "country_embargo"
+  | "country_invalid"
+  | "channels_empty"
   | "price_invalid"
   | "currency_invalid"
   | "unit_invalid"
@@ -204,6 +217,12 @@ export function validateOffer(input: OfferInput): { ok: true; value: OfferValue 
 
   const policy = (input.cancelPolicy ?? "").trim();
 
+  // Страны и каналы продаж (слайс EG, ТЗ WPP 9.3). Страна под комплексным эмбарго
+  // отвергается **при вводе**: принять заявление, которое платформа всё равно не
+  // исполнит, значило бы поставить обманку (правило BI).
+  const scope = parseSellScope({ countries: input.sellCountries ?? [], channels: input.sellChannels ?? ["OFFLINE"] });
+  if (!scope.ok) return { ok: false, reason: scope.reason };
+
   return {
     ok: true,
     value: {
@@ -225,6 +244,8 @@ export function validateOffer(input: OfferInput): { ok: true; value: OfferValue 
       cancelPolicy: policy ? policy.slice(0, MAX_CANCEL_POLICY) : null,
       courseAccessDays: course.terms.accessDays,
       courseDeviceLimit: course.terms.deviceLimit,
+      sellCountries: scope.value.countries,
+      sellChannels: scope.value.channels,
     },
   };
 }
@@ -235,7 +256,7 @@ export function validateOffer(input: OfferInput): { ok: true; value: OfferValue 
  * добавлен в слайсе DV: живой отзыв партии держит предложение, и это единственное
  * состояние паспорта, которое гасит торговлю.
  */
-export const SELLABLE_OFFER = { status: "ACTIVE", recallHoldAt: null, accessRevokedAt: null } as const;
+export const SELLABLE_OFFER = { status: "ACTIVE", recallHoldAt: null, accessRevokedAt: null, exportHoldAt: null } as const;
 
 /**
  * Предложение видно снаружи, когда живы все три: само предложение, предприятие и
@@ -258,6 +279,13 @@ export function offerVisible(
      * тихо пропускал бы отозванное предложение на витрину.
      */
     accessRevokedAt: Date | null;
+    /**
+     * Жёсткий фильтр платформы по странам (слайс EG, ТЗ WPP 9.3): ни одна объявленная
+     * страна не разрешена, либо страна самого продавца под комплексным эмбарго. Третье
+     * состояние, гасящее торговлю, и тоже обязательное поле — забытый `select` тихо
+     * пропускал бы запрещённую продажу на витрину.
+     */
+    exportHoldAt: Date | null;
   },
   company: { status: "PENDING" | "APPROVED" | "REJECTED"; suspendedAt: Date | null; deletedAt: Date | null },
   product: {
@@ -271,6 +299,7 @@ export function offerVisible(
   if (offer.status !== "ACTIVE") return false;
   if (offer.recallHoldAt) return false;
   if (offer.accessRevokedAt) return false;
+  if (offer.exportHoldAt) return false;
   if (company.status !== "APPROVED" || company.suspendedAt || company.deletedAt) return false;
   if (!product.publishedAt) return false;
   if (product.suspendedAt || product.deletedAt || product.mergedIntoId) return false;

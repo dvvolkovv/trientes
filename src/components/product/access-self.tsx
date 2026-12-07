@@ -6,6 +6,8 @@ import { useTranslations } from "next-intl";
 import { requestSellerAccess } from "@/app/actions/seller-access";
 import { ADMIN_BUTTON } from "@/lib/admin-ui";
 import type { SellerAccessState } from "@/lib/products/seller-access";
+import { CountryPicker } from "@/components/common/country-picker";
+import { SELL_CHANNELS } from "@/lib/export-control/rules";
 
 /**
  * Свой доступ к чужому паспорту глазами продавца (слайс EF, ТЗ WPP 9.2).
@@ -26,6 +28,10 @@ export function AccessSelfBlock({
   currencyHint,
   unitHint,
   cashbackHint,
+  countryCode = null,
+  requiresEndUse = false,
+  bannedCountries = [],
+  reviewCountries = [],
 }: {
   companyId: string;
   productId: string;
@@ -37,6 +43,13 @@ export function AccessSelfBlock({
   currencyHint?: string;
   unitHint?: string;
   cashbackHint?: string;
+  /** Страна предприятия — умолчание стран продаж (слайс EG). */
+  countryCode?: string | null;
+  /** Производитель требует заявление о конечном использовании (ТЗ 9.3). */
+  requiresEndUse?: boolean;
+  /** Страны, которые он запретил вовсе: их в выборе нет (правило BI). */
+  bannedCountries?: string[];
+  reviewCountries?: string[];
 }) {
   const t = useTranslations("cabinetProducts.access");
   const router = useRouter();
@@ -48,6 +61,9 @@ export function AccessSelfBlock({
   const [unit, setUnit] = useState(unitHint ?? "pcs");
   const [cashback, setCashback] = useState(cashbackHint ?? "");
   const [note, setNote] = useState("");
+  const [countries, setCountries] = useState<string[]>(countryCode ? [countryCode] : []);
+  const [channels, setChannels] = useState<string[]>(["OFFLINE"]);
+  const [endUse, setEndUse] = useState("");
 
   const canAsk = state === "request" || state === "rejected" || state === "revoked";
 
@@ -62,6 +78,9 @@ export function AccessSelfBlock({
         unit,
         cashbackPercent: cashback,
         note,
+        countries,
+        channels,
+        endUseNote: endUse,
       });
       if (r.ok) {
         setOpen(false);
@@ -124,6 +143,52 @@ export function AccessSelfBlock({
                 />
               </label>
             </div>
+            {/* Страны и каналы (слайс EG, ТЗ 9.3): разрешение выдаётся по каждой стране
+                отдельно, поэтому просить нужно страны, а не «регион» словами. */}
+            <CountryPicker
+              value={countries}
+              onChange={setCountries}
+              label={t("self.countries")}
+              hint={bannedCountries.length ? t("self.countriesBanned", { list: bannedCountries.join(", ") }) : t("self.countriesHint")}
+              searchPlaceholder={t("countries.search")}
+              hideEmbargoed
+            />
+            {reviewCountries.length ? (
+              <p className="text-[12.5px] text-muted">{t("self.countriesReview", { list: reviewCountries.join(", ") })}</p>
+            ) : null}
+            <div className="space-y-2">
+              <span className="text-[12.5px] font-semibold">{t("self.channels")}</span>
+              <div className="flex flex-wrap gap-1.5">
+                {SELL_CHANNELS.map((c) => {
+                  const on = channels.includes(c);
+                  return (
+                    <button
+                      key={c}
+                      type="button"
+                      onClick={() => setChannels(on ? channels.filter((x) => x !== c) : [...channels, c])}
+                      className={`min-h-11 rounded-lg border px-3 py-2 text-[12.5px] ${
+                        on ? "border-accent bg-accent/10 font-semibold" : "border-border"
+                      }`}
+                    >
+                      {t(`channel.${c}`)}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+            {requiresEndUse ? (
+              <label className="block space-y-1">
+                <span className="text-[12.5px] font-semibold">{t("self.endUse")}</span>
+                <textarea
+                  value={endUse}
+                  onChange={(e) => setEndUse(e.target.value)}
+                  rows={3}
+                  placeholder={t("self.endUsePlaceholder")}
+                  className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
+                />
+                <span className="block text-[12.5px] text-muted leading-tight">{t("self.endUseHint")}</span>
+              </label>
+            ) : null}
             <label className="block space-y-1">
               <span className="text-[12.5px] font-semibold">{t("self.note")}</span>
               <textarea

@@ -394,6 +394,10 @@ export function ProductWizard({
       courseDeviceLimit: "",
       status: "ACTIVE",
       exists: false,
+      // Страны продаж (слайс EG): пусто — форма подставит страну предприятия, а
+      // пустой список в базе читается как она же.
+      sellCountries: [],
+      sellChannels: [],
     };
 
   const previewName = mode === "sell" ? sellRow?.name ?? "" : v.name;

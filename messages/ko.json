@@ -4037,6 +4037,14 @@
       "access_revoked": {
         "subject": "{name} 판매 권한이 철회되었습니다",
         "body": "{actor}이(가) {name} ({number})를 판매할 수 있는 권한을 철회했습니다. 귀하의 오퍼는 진열에서 내려졌으며 사유는 패스포트 페이지에 있습니다."
+      },
+      "export_hold": {
+        "subject": "{name} 판매 중지: 국가 규정",
+        "body": "귀하의 {name} ({number}) 제안은 더 이상 판매되지 않습니다: 나열한 국가 중 이 패스포트에 허용된 국가는 없습니다. 어떤 국가는 금지되었고, 어떤 국가는 제조사 승인이 필요한지, 그리고 무엇을 변경할 수 있는지 확인하려면 패스포트 페이지를 여세요."
+      },
+      "export_hold_lifted": {
+        "subject": "{name} 판매 재개",
+        "body": "귀하의 {name} ({number}) 제안이 다시 판매 중입니다: 등록한 국가 중 최소 하나가 이제 허용됩니다."
       }
     },
     "classes": {
@@ -4376,7 +4384,8 @@
       },
       "returns": "반품",
       "returnDays": "{days}일",
-      "returnsUnknown": "판매자가 명시하지 않음"
+      "returnsUnknown": "판매자가 명시하지 않음",
+      "sellCountries": "판매 국가"
     },
     "showcase": {
       "heading": "제품",
@@ -4788,6 +4797,18 @@
       "cashback": "캐시백 포함",
       "cashbackNote": "개별 비율이나 전체 상점 공통 비율을 제공하는 판매자. 특정 한 카테고리에만 설정된 비율은 여기에는 포함되지 않습니다.",
       "reset": "필터 초기화"
+    },
+    "export": {
+      "heading": "수출 관리 및 국가 제한",
+      "dualUse": "이중용도 품목: 수출 통제 목록이 적용됩니다.",
+      "codes": "목록 코드: {codes}",
+      "banned": "제조사가 다음 국가에서의 판매를 허용하지 않음: {list}",
+      "review": "다음 국가에서의 판매는 개별 심사 대상임: {list}",
+      "age": "최소 구매자 연령: {age}",
+      "license": "구매자는 허가가 필요합니다.",
+      "kyc": "구매자는 신원 확인을 통과해야 합니다.",
+      "endUse": "판매자는 최종용도 진술서를 제출해야 합니다.",
+      "note": "이들은 제조사의 안내입니다. 포괄적 금수 국가로의 판매는 이에 관계없이 플랫폼에서 차단됩니다."
     }
   },
   "cabinetProducts": {
@@ -5552,7 +5573,15 @@
         "note": "제조사에 대한 메모",
         "send": "요청 보내기",
         "ask": "허가 요청",
-        "askAgain": "다시 요청"
+        "askAgain": "다시 요청",
+        "countries": "판매할 국가",
+        "countriesHint": "허가는 국가별로 부여됩니다.",
+        "countriesBanned": "제조사가 판매를 허용하지 않는 국가: {list}",
+        "countriesReview": "다음 국가는 개별 심사 대상입니다: {list}",
+        "channels": "채널",
+        "endUse": "최종용도 진술서",
+        "endUsePlaceholder": "구매자와 물품의 사용 용도",
+        "endUseHint": "제조사는 결정을 내리기 전에 이를 요청합니다."
       },
       "error": {
         "unauth": "먼저 로그인하세요.",
@@ -5573,7 +5602,89 @@
         "access_pending": "요청이 아직 제조사에서 처리 중입니다.",
         "access_rejected": "제조사가 요청을 거부했습니다.",
         "access_revoked": "제조사가 귀하의 권한을 회수했습니다.",
-        "access_not_authorized": "이 패스포트는 공인 대리점에서만 판매됩니다."
+        "access_not_authorized": "이 패스포트는 공인 대리점에서만 판매됩니다.",
+        "country_banned": "선택한 국가 중 하나에서는 제조사가 판매를 허용하지 않습니다.",
+        "end_use_required": "제조사는 요청 시 최종용도 진술서를 요구합니다.",
+        "countries_undecided": "판매자가 요청한 국가 중 최소 한 곳을 승인하세요 — 그렇지 않으면 허가가 무의미합니다.",
+        "country_embargo": "해당 국가는 포괄적 금수 대상입니다 — 그곳에는 판매할 수 없습니다.",
+        "channels_empty": "최소 하나의 채널을 선택하세요.",
+        "country_invalid": "알 수 없는 국가 코드입니다."
+      },
+      "channel": {
+        "ONLINE": "온라인",
+        "OFFLINE": "오프라인 지점",
+        "EXPORT": "수출"
+      },
+      "countries": {
+        "heading": "요청에 포함된 국가",
+        "channels": "채널: {list}",
+        "endUse": "최종용도: {text}",
+        "allow": "허용",
+        "deny": "거부",
+        "hint": "국가별로 개별 결정하세요. 선택하지 않은 국가는 미결정으로 남습니다 — 대신 “예”로 기록하지 않습니다.",
+        "none": "판매자가 국가를 지정하지 않았습니다: 판매자의 자국이 적용됩니다.",
+        "search": "국가 찾기",
+        "save": "국가별 결정 저장",
+        "held": "이 판매자의 오퍼는 판매 중지 상태입니다: 현재 허용된 국가가 없습니다."
+      }
+    },
+    "exportControl": {
+      "heading": "수출 통제",
+      "intro": "패스포트 관리자 자격으로 이 내용을 작성하세요. 우리는 이 제한을 구매자에게 표시하며, 코드를 검증하거나 법률 자문을 제공하지 않습니다.",
+      "search": "국가 찾기",
+      "class": {
+        "label": "통제 등급",
+        "NORMAL": {
+          "label": "일반 품목",
+          "hint": "적용되는 수출 통제 목록이 없습니다."
+        },
+        "DUAL_USE": {
+          "label": "이중용도",
+          "hint": "수출 통제 목록에 등재됨 (EU 2021/821, US ECCN, Swiss SECO)."
+        }
+      },
+      "codes": {
+        "label": "코드 목록",
+        "placeholder": "5A002.a.1 / ECCN 5A002",
+        "hint": "자유 입력: 목록 코드는 자주 변경되며, 자체 표는 같은 달에 바로 구식이 됩니다."
+      },
+      "banned": {
+        "label": "판매를 허용하지 않는 국가",
+        "hint": "해당 국가에서는 판매자가 허가를 요청할 수 없습니다."
+      },
+      "review": {
+        "label": "건별로 검토하는 국가",
+        "hint": "이들 국가에 대한 모든 요청은 패스포트 접근이 열려 있어도 귀하의 결정을 기다립니다."
+      },
+      "buyer": {
+        "label": "구매자 제한",
+        "hint": "패스포트에 표시되는 귀하의 고지입니다. 플랫폼에는 결제 단계가 없어 구매자를 확인하지 않습니다.",
+        "age": "최소 연령",
+        "license": "허가가 필요함",
+        "kyc": "신원 확인(KYC)이 필요함",
+        "endUse": "요청 시 최종 용도 진술서가 필요함"
+      },
+      "note": {
+        "label": "기타 사항(자유 서술)",
+        "placeholder": "누가 구매할 수 있는지, 요구하는 서류는 무엇인지, 제외되는 최종 용도는 무엇인지."
+      },
+      "embargo": "플랫폼은 귀하의 결정과 무관하게 포괄적 금수 조치 대상 국가로의 판매를 차단합니다: {list} (checked {date}). 운영하는 각 국가에 대해 법적 체계는 변호사와 합의되어 있습니다.",
+      "docs": "수출 허가 및 증명서는 패스포트의 문서 블록에 넣습니다 — 파일을 위한 별도의 보관 위치는 두지 않습니다.",
+      "save": "수출 통제 저장",
+      "saved": "저장됨.",
+      "savedWithOffers": "저장됨. 영향받는 오퍼: {count}.",
+      "summary": {
+        "banned": "금지: {count}",
+        "review": "건별 검토: {count}"
+      },
+      "error": {
+        "unauth": "먼저 로그인하세요.",
+        "forbidden": "이 패스포트를 편집할 수 없습니다.",
+        "not_found": "패스포트를 찾을 수 없음.",
+        "not_steward": "패스포트 관리자만 수출 통제를 설정할 수 있습니다.",
+        "class_invalid": "통제 분류를 선택하세요.",
+        "age_invalid": "최소 연령: 1에서 120 사이의 정수.",
+        "country_overlap": "한 국가를 금지와 건별 검토로 동시에 지정할 수 없습니다 — 하나만 선택하세요."
       }
     }
   },
@@ -5664,7 +5775,10 @@
       "access_pending": "이 패스포트를 판매하려는 요청이 아직 제조사에서 처리 중입니다.",
       "access_rejected": "제조사가 이 패스포트 판매 요청을 거부했습니다.",
       "access_revoked": "제조사가 이 패스포트 판매 권한을 회수했습니다.",
-      "access_not_authorized": "이 패스포트는 공인 대리점에서만 판매됩니다."
+      "access_not_authorized": "이 패스포트는 공인 대리점에서만 판매됩니다.",
+      "country_embargo": "해당 국가는 포괄적 금수 조치 대상이므로 판매할 수 없습니다.",
+      "country_invalid": "알 수 없는 국가 코드.",
+      "channels_empty": "최소 하나의 채널을 선택하세요: 온라인, 오프라인 지점 또는 수출."
     },
     "unitsForKind": "이 유형에 맞음",
     "unitsAll": "모든 단위",
@@ -5698,6 +5812,29 @@
       "accessDays": "접근, 일수",
       "deviceLimit": "기기",
       "note": "비우면 제한 없음: 종료일 없이 접근 가능하며 기기 수 제한이 없습니다. 구매자는 접근이 열렸을 때 적용되던 조건을 유지합니다."
+    },
+    "countries": {
+      "label": "판매 국가",
+      "hint": "제조사 권한은 국가별로 부여됩니다. 비워 두면 귀하의 자국으로 간주합니다.",
+      "search": "국가 찾기",
+      "inherited": "국가가 설정되지 않아 회사의 소재국으로 간주합니다.",
+      "verdict": {
+        "embargo": "{country}: 플랫폼에 의해 판매가 차단됨 — 해당 국가는 전면적 금수 조치 대상.",
+        "banned": "{country}: 제조사가 해당 국가에서의 판매를 허용하지 않음.",
+        "needs_review": "{country}: 제조사가 이 국가에 대한 모든 요청을 심사함 — 허가를 신청하세요.",
+        "not_approved": "{country}: 아직 승인되지 않음 — 어디에서 누가 판매하는지는 제조사가 결정함."
+      },
+      "hold": {
+        "no_allowed_country": "오퍼가 진열 중지됨: 이 여권에 대해 귀하의 국가 중 허용된 곳이 없습니다. 허용된 국가를 추가하거나 제조사에 문의하세요.",
+        "seller_country_embargo": "오퍼가 진열 중지됨: 귀사 소재국가가 전면적 금수 조치 대상입니다."
+      }
+    },
+    "channels": {
+      "label": "채널",
+      "ONLINE": "온라인",
+      "OFFLINE": "오프라인 거점",
+      "EXPORT": "수출",
+      "hint": "오프라인 거점은 승인된 거점과 대조해 확인합니다; 온라인과 수출은 자가 신고로 유지됩니다."
     }
   },
   "warehouses": {
@@ -6085,7 +6222,10 @@
       "SELLER_ACCESS_REVOKED": "판매자 권한 회수됨",
       "SELLER_ACCESS_RESTORED": "판매자 권한 복구됨",
       "DEALER_ADDED": "대리점이 목록에 추가됨",
-      "DEALER_REMOVED": "대리점이 목록에서 제거됨"
+      "DEALER_REMOVED": "대리점이 목록에서 제거됨",
+      "EXPORT_CONTROL_SET": "수출 통제 차단 업데이트됨",
+      "SELLER_COUNTRIES_DECIDED": "판매자 국가에 대한 결정",
+      "OFFER_EXPORT_HOLD": "국가 규정으로 오퍼 일시 중지"
     }
   },
   "cabinetTasks": {

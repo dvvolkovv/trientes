@@ -4037,6 +4037,14 @@
       "access_revoked": {
         "subject": "Dopuštenje za prodaju {name} povučeno",
         "body": "{actor} je povukao vaše dopuštenje za prodaju {name} ({number}). Vaša ponuda je uklonjena; razlog je na stranici putovnice."
+      },
+      "export_hold": {
+        "subject": "{name} je skinut s police: pravila zemalja",
+        "body": "Vaša ponuda za {name} ({number}) više nije u prodaji: nijedna od zemalja koje ste naveli nije dopuštena za ovu putovnicu. Otvorite stranicu putovnice da vidite koja je zemlja zabranjena, za koju je potrebno odobrenje proizvođača i što možete promijeniti."
+      },
+      "export_hold_lifted": {
+        "subject": "{name} je ponovno u prodaji",
+        "body": "Vaša ponuda za {name} ({number}) ponovno je na polici: barem jedna od vaših zemalja je sada dopuštena."
       }
     },
     "classes": {
@@ -4376,7 +4384,8 @@
       },
       "returns": "Povrat",
       "returnDays": "{days} dana",
-      "returnsUnknown": "nije navedeno od prodavatelja"
+      "returnsUnknown": "nije navedeno od prodavatelja",
+      "sellCountries": "Prodaje u"
     },
     "showcase": {
       "heading": "Proizvodi",
@@ -4788,6 +4797,18 @@
       "cashback": "S povratom novca",
       "cashbackNote": "Prodavatelji s vlastitom stopom ili stopom za cijelu trgovinu. Stopa postavljena samo za jednu kategoriju ovdje se ne računa.",
       "reset": "Poništi filtre"
+    },
+    "export": {
+      "heading": "Kontrola izvoza i ograničenja po zemljama",
+      "dualUse": "Proizvod dvostruke namjene: primjenjuju se popisi kontrole izvoza.",
+      "codes": "Kodovi popisa: {codes}",
+      "banned": "Proizvođač ne dopušta prodaju u: {list}",
+      "review": "Prodaja u tim zemljama razmatra se pojedinačno: {list}",
+      "age": "Minimalna dob kupca: {age}",
+      "license": "Kupcu je potrebna licenca.",
+      "kyc": "Kupac mora proći provjeru identiteta.",
+      "endUse": "Prodavatelj mora dostaviti izjavu o krajnjoj uporabi.",
+      "note": "Ovo su izjave proizvođača. Prodaju u zemlje pod sveobuhvatnim embargom platforma blokira bez obzira na njih."
     }
   },
   "cabinetProducts": {
@@ -5552,7 +5573,15 @@
         "note": "Napomena za proizvođača",
         "send": "Pošaljite zahtjev",
         "ask": "Zatražite dopuštenje",
-        "askAgain": "Zatražite ponovno"
+        "askAgain": "Zatražite ponovno",
+        "countries": "Zemlje u kojima ćete prodavati",
+        "countriesHint": "Dopuštenje se odobrava po zemlji.",
+        "countriesBanned": "Proizvođač ne dopušta prodaju u: {list}",
+        "countriesReview": "Ove se zemlje procjenjuju pojedinačno: {list}",
+        "channels": "Kanali",
+        "endUse": "Izjava o krajnjoj uporabi",
+        "endUsePlaceholder": "Tko je kupac i za što se roba koristi.",
+        "endUseHint": "Proizvođač to traži prije odluke."
       },
       "error": {
         "unauth": "Najprije se prijavite.",
@@ -5573,7 +5602,89 @@
         "access_pending": "Vaš je zahtjev još uvijek kod proizvođača.",
         "access_rejected": "Proizvođač je odbio vaš zahtjev.",
         "access_revoked": "Proizvođač je povukao vaše dopuštenje.",
-        "access_not_authorized": "Ova se putovnica prodaje isključivo preko ovlaštenih distributera."
+        "access_not_authorized": "Ova se putovnica prodaje isključivo preko ovlaštenih distributera.",
+        "country_banned": "Proizvođač ne dopušta prodaju u jednoj od zemalja koje ste odabrali.",
+        "end_use_required": "Proizvođač traži izjavu o krajnjoj uporabi uz zahtjev.",
+        "countries_undecided": "Odobriti barem jednu od zemalja koje je prodavatelj zatražio — inače im dopuštenje ništa ne omogućuje.",
+        "country_embargo": "Ta je zemlja pod sveobuhvatnim embargom — prodaja ondje nije moguća.",
+        "channels_empty": "Odabrati barem jedan kanal.",
+        "country_invalid": "Nepoznat kod zemlje."
+      },
+      "channel": {
+        "ONLINE": "Online",
+        "OFFLINE": "Fizičke lokacije",
+        "EXPORT": "Izvoz"
+      },
+      "countries": {
+        "heading": "Zemlje u ovom zahtjevu",
+        "channels": "Kanali: {list}",
+        "endUse": "Krajnja uporaba: {text}",
+        "allow": "Dopustiti",
+        "deny": "Odbiti",
+        "hint": "Odluku donijeti za svaku zemlju zasebno. Zemlja koju ostavite netaknutom ostaje neodlučena — ne bilježimo “da” umjesto vas.",
+        "none": "Prodavatelj nije naveo nijednu zemlju: računa se njihova vlastita zemlja.",
+        "search": "Pronaći zemlju",
+        "save": "Spremi odluke po zemljama",
+        "held": "Ponuda ovog trgovca je povučena s polica: nijedna od njihovih zemalja trenutno nije dopuštena."
+      }
+    },
+    "exportControl": {
+      "heading": "Kontrola izvoza",
+      "intro": "Ovo ispunjavate kao skrbnik putovnice. Ova ograničenja prikazujemo kupcima; ne provjeravamo kodove i ne dajemo pravne savjete.",
+      "search": "Pronaći zemlju",
+      "class": {
+        "label": "Kontrolna klasa",
+        "NORMAL": {
+          "label": "Uobičajena roba",
+          "hint": "Ne primjenjuje se nijedan popis kontrole izvoza."
+        },
+        "DUAL_USE": {
+          "label": "Dvojna namjena",
+          "hint": "Svrstano pod kontrolu izvoza (EU 2021/821, US ECCN, Swiss SECO)."
+        }
+      },
+      "codes": {
+        "label": "Šifre popisa",
+        "placeholder": "5A002.a.1 / ECCN 5A002",
+        "hint": "Slobodan tekst: šifre s popisa često se mijenjaju, a naša vlastita tablica bila bi zastarjela već istog mjeseca."
+      },
+      "banned": {
+        "label": "Zemlje u kojima ne dopuštate prodaju",
+        "hint": "Prodavatelj ondje uopće ne može tražiti dopuštenje."
+      },
+      "review": {
+        "label": "Zemlje koje razmatrate od slučaja do slučaja",
+        "hint": "Svaki zahtjev za te zemlje čeka vašu odluku — čak i kada je pristup putovnici otvoren."
+      },
+      "buyer": {
+        "label": "Ograničenja za kupce",
+        "hint": "To su vaše izjave prikazane na putovnici. Ne provjeravamo kupca: na platformi nema koraka plaćanja.",
+        "age": "Minimalna dob",
+        "license": "Potrebna je licenca",
+        "kyc": "Potrebna je provjera identiteta (KYC)",
+        "endUse": "Uz zahtjev je potrebna izjava o krajnjoj namjeni"
+      },
+      "note": {
+        "label": "Sve ostalo, vašim riječima",
+        "placeholder": "Tko smije kupiti, koje dokumente tražite, koja je krajnja namjena isključena."
+      },
+      "embargo": "Platforma blokira prodaju u zemlje pod sveobuhvatnim embargom neovisno o vašoj odluci: {list} (provjereno {date}). Pravni okvir usuglašen je s odvjetnikom za svaku zemlju poslovanja.",
+      "docs": "Izvozne licence i certifikati idu u blok dokumenata putovnice — ne držimo drugo mjesto za datoteke.",
+      "save": "Spremi kontrolu izvoza",
+      "saved": "Spremljeno.",
+      "savedWithOffers": "Spremljeno. Pogođenih ponuda: {count}.",
+      "summary": {
+        "banned": "zabranjeno: {count}",
+        "review": "od slučaja do slučaja: {count}"
+      },
+      "error": {
+        "unauth": "Najprije se prijavite.",
+        "forbidden": "Ne možete uređivati ovu putovnicu.",
+        "not_found": "Putovnica nije pronađena.",
+        "not_steward": "Samo skrbnik putovnice postavlja kontrolu izvoza.",
+        "class_invalid": "Odaberite klasu kontrole.",
+        "age_invalid": "Minimalna dob: cijeli broj od 1 do 120.",
+        "country_overlap": "Zemlja ne može biti i zabranjena i razmatrana od slučaja do slučaja — odaberite jedan odgovor za nju."
       }
     }
   },
@@ -5664,7 +5775,10 @@
       "access_pending": "Vaš zahtjev za prodaju ove putovnice još je u obradi kod proizvođača.",
       "access_rejected": "Proizvođač je odbio vaš zahtjev za prodaju ove putovnice.",
       "access_revoked": "Proizvođač je povukao vaše dopuštenje za prodaju ove putovnice.",
-      "access_not_authorized": "Ova se putovnica prodaje isključivo preko ovlaštenih distributera."
+      "access_not_authorized": "Ova se putovnica prodaje isključivo preko ovlaštenih distributera.",
+      "country_embargo": "Ta je zemlja pod sveobuhvatnim embargom — prodaja ondje nije moguća.",
+      "country_invalid": "Nepoznat kod zemlje.",
+      "channels_empty": "Odaberite barem jedan kanal: online, fizičke lokacije ili izvoz."
     },
     "unitsForKind": "Odgovara ovoj vrsti",
     "unitsAll": "Sve jedinice",
@@ -5698,6 +5812,29 @@
       "accessDays": "Pristup, dana",
       "deviceLimit": "Uređaji",
       "note": "Prazno znači bez ograničenja: pristup bez krajnjeg datuma i bilo koji broj uređaja. Kupac zadržava uvjete koji su vrijedili kada je pristup otvoren."
+    },
+    "countries": {
+      "label": "Zemlje u kojima prodajete",
+      "hint": "Dopuštenje proizvođača dodjeljuje se po državi. Ostavite prazno i smatramo to vašom državom",
+      "search": "Pronađite državu",
+      "inherited": "Države nisu postavljene, pa ih smatramo državom vaše tvrtke",
+      "verdict": {
+        "embargo": "{country}: prodaja blokirana od strane platforme — država je pod sveobuhvatnim embargom",
+        "banned": "{country}: proizvođač ne dopušta prodaju ondje",
+        "needs_review": "{country}: proizvođač pregledava svaki zahtjev za ovu državu — zatražite dopuštenje",
+        "not_approved": "{country}: još nije odobreno — proizvođač odlučuje tko gdje prodaje"
+      },
+      "hold": {
+        "no_allowed_country": "Vaša ponuda je skinuta s polica: nijedna od vaših država nije dopuštena za ovu putovnicu. Dodajte dopuštenu državu ili pitajte proizvođača",
+        "seller_country_embargo": "Vaša ponuda je skinuta s polica: država vaše tvrtke je pod sveobuhvatnim embargom"
+      }
+    },
+    "channels": {
+      "label": "Kanali",
+      "ONLINE": "Na mreži",
+      "OFFLINE": "Fizičke lokacije",
+      "EXPORT": "Izvoz",
+      "hint": "Fizične lokacije provjeravamo prema vašim odobrenim lokacijama; online i izvoz ostaju vaša vlastita izjava"
     }
   },
   "warehouses": {
@@ -6085,7 +6222,10 @@
       "SELLER_ACCESS_REVOKED": "Povučeno dopuštenje prodavatelju",
       "SELLER_ACCESS_RESTORED": "Vraćeno dopuštenje prodavatelju",
       "DEALER_ADDED": "Distributer dodan na popis",
-      "DEALER_REMOVED": "Distributer uklonjen s popisa"
+      "DEALER_REMOVED": "Distributer uklonjen s popisa",
+      "EXPORT_CONTROL_SET": "Blok kontrole izvoza ažuriran",
+      "SELLER_COUNTRIES_DECIDED": "Odluka o državama prodavatelja",
+      "OFFER_EXPORT_HOLD": "Ponuda pauzirana zbog državnih pravila"
     }
   },
   "cabinetTasks": {

@@ -16,6 +16,8 @@ import {
   type SellerAccessMode,
 } from "@/lib/products/seller-access";
 import { readAccessProduct, readSellerAccess } from "@/lib/products/seller-access-read";
+import { MAX_END_USE_NOTE, parseCountryDecisions, parseSellScope } from "@/lib/export-control/rules";
+import { applyOfferHold } from "@/lib/export-control/apply";
 import { notifyPassportEvent } from "@/lib/products/notify";
 import { Prisma } from "@prisma/client";
 
@@ -94,6 +96,12 @@ export async function requestSellerAccess(input: {
   unit?: string;
   cashbackPercent?: string;
   note?: string;
+  /// Страны и каналы продаж плюс сведения о конечном использовании (ТЗ 9.3, слайс EG):
+  /// разрешение производителя выдаётся **по каждой стране отдельно**, поэтому просить
+  /// нужно страны, а не «регион продаж» словами.
+  countries?: string[];
+  channels?: string[];
+  endUseNote?: string;
 }) {
   const userId = await viewerId();
   if (!userId) return fail("unauth");
@@ -112,12 +120,37 @@ export async function requestSellerAccess(input: {
   }
 
   const c = cleanRequestConditions(input);
+  // Страны и каналы разбирает модуль экспортного контроля: правило одно на заявку, на
+  // форму предложения и на массовую загрузку (вторая копия разошлась бы с первой).
+  const scope = parseSellScope({
+    countries: input.countries ?? [],
+    channels: input.channels ?? ["OFFLINE"],
+  });
+  if (!scope.ok) return fail(scope.reason);
+  // Страна, которую производитель запретил вовсе, заявкой не обходится: просить
+  // разрешение там, где его не дадут по построению, значило бы поставить обманку.
+  const banned = await prisma.product.findUnique({
+    where: { id: input.productId },
+    select: { exportBannedCountries: true, exportRequiresEndUse: true },
+  });
+  if (banned && scope.value.countries.some((code) => banned.exportBannedCountries.includes(code))) {
+    return fail("country_banned");
+  }
+  const endUse = typeof input.endUseNote === "string" ? input.endUseNote.trim().slice(0, MAX_END_USE_NOTE) : "";
+  // Производитель требует заявление о конечном использовании — без него заявка не
+  // принимается: это его форма, а не наша любезность (ТЗ 9.3).
+  if (banned?.exportRequiresEndUse && !endUse) return fail("end_use_required");
+
   const data = {
     price: c.price === null ? null : new Prisma.Decimal(c.price),
     currency: c.currency,
     unit: c.unit,
     cashbackPercent: c.cashbackPercent === null ? null : new Prisma.Decimal(c.cashbackPercent),
     note: c.note,
+    countries: scope.value.countries,
+    channels: scope.value.channels,
+    endUseNote: endUse || null,
+    countryDecisions: Prisma.DbNull,
     status: "PENDING" as const,
     // Повторная заявка переписывает строку, а прежнее решение остаётся в журнале
     // предприятия: отказ навсегда означал бы, что одно «нет» закрывает товар на годы.
@@ -167,11 +200,27 @@ export async function decideSellerAccess(input: {
   approve: boolean;
   reason?: string;
   conditions?: string;
+  /// Решение **по каждой стране** (ТЗ 9.3). Одобрение заявки, в которой продавец назвал
+  /// страны, требует хотя бы одной одобренной: иначе «одобрено» не даёт ему ничего, и
+  /// предложение гаснет жёстким фильтром сразу после разрешения.
+  countryDecisions?: { country: string; status: string; note?: string }[];
 }) {
   const ctx = await asActor(input.companyId, input.productId);
   if ("error" in ctx) return ctx.error;
   // Отказ требует причины: «нет» без причины через год не значит ничего (правило AP).
   if (!input.approve && !reasonOk(input.reason)) return fail("reason_required");
+
+  const asked = await prisma.sellerAccessRequest.findFirst({
+    where: { id: input.requestId, productId: input.productId },
+    select: { countries: true },
+  });
+  const decisions = parseCountryDecisions(input.countryDecisions ?? []);
+  if (input.approve && (asked?.countries.length ?? 0) > 0) {
+    const okCountry = decisions.some(
+      (d) => d.status === "APPROVED" && (asked?.countries ?? []).includes(d.country),
+    );
+    if (!okCountry) return fail("countries_undecided");
+  }
 
   const conditions = typeof input.conditions === "string" ? input.conditions.trim().slice(0, MAX_CONDITIONS) : "";
   const done = await prisma.sellerAccessRequest.updateMany({
@@ -182,6 +231,7 @@ export async function decideSellerAccess(input: {
       decidedById: ctx.userId,
       decisionReason: input.approve ? null : (input.reason ?? "").trim(),
       conditions: input.approve && conditions ? conditions : null,
+      countryDecisions: decisions.length ? (decisions as unknown as Prisma.InputJsonValue) : Prisma.DbNull,
     },
   });
   if (done.count === 0) return fail("not_pending");
@@ -198,6 +248,9 @@ export async function decideSellerAccess(input: {
     meta: { seller: row?.companyId ?? null, conditions: conditions || null, reason: input.reason ?? null },
   });
   if (row) {
+    // Доступность по странам считает один автор — модуль пересчёта: решение по стране
+    // снимает или ставит жёсткий фильтр у предложения этого продавца.
+    await applyOfferHold(input.productId, row.companyId);
     await notifyPassportEvent({
       kind: input.approve ? "access_approved" : "access_rejected",
       companyId: row.companyId,
@@ -247,6 +300,9 @@ export async function revokeSellerAccess(input: {
     }),
   ]);
 
+  // Отзыв разрешения меняет и доступность по странам: обычная страна без разрешения
+  // перестаёт быть одобренной (`countryVerdict`), и свёртка должна это отразить.
+  await applyOfferHold(input.productId, row.companyId);
   await logCompanyAction({
     companyId: input.companyId,
     actorUserId: ctx.userId,
@@ -289,6 +345,7 @@ export async function restoreSellerAccess(input: { companyId: string; productId:
     }),
   ]);
 
+  await applyOfferHold(input.productId, row.companyId);
   await logCompanyAction({
     companyId: input.companyId,
     actorUserId: ctx.userId,
@@ -387,4 +444,66 @@ export async function removeDealer(input: { companyId: string; dealerId: string 
     subject: row.dealerCompany.displayName,
   });
   return { ok: true as const };
+}
+
+/**
+ * Правка решений по странам у уже решённой заявки (ТЗ 9.3: «в админке производителя
+ * запрос показывается в разрезе стран: по каждой — одобрить, одобрить с условиями,
+ * отклонить»). Производитель передумал по одной стране — это не новая заявка и не отзыв
+ * разрешения целиком: второй путь к тому же состоянию означал бы двух авторов решения.
+ *
+ * Снятие последней одобренной страны разрешения **не отзывает** — предложение гаснет
+ * жёстким фильтром с причиной «ни одна страна не разрешена», и это видно продавцу
+ * словами. Отзыв разрешения — отдельное решение и отдельная кнопка.
+ */
+export async function setSellerCountries(input: {
+  companyId: string;
+  productId: string;
+  requestId: string;
+  countryDecisions: { country: string; status: string; note?: string }[];
+}) {
+  const ctx = await asActor(input.companyId, input.productId);
+  if ("error" in ctx) return ctx.error;
+
+  const row = await prisma.sellerAccessRequest.findFirst({
+    where: { id: input.requestId, productId: input.productId },
+    select: { id: true, companyId: true, countries: true },
+  });
+  if (!row) return fail("not_found");
+
+  const decisions = parseCountryDecisions(input.countryDecisions);
+  await prisma.sellerAccessRequest.update({
+    where: { id: row.id },
+    data: {
+      countryDecisions: decisions.length ? (decisions as unknown as Prisma.InputJsonValue) : Prisma.DbNull,
+      decidedById: ctx.userId,
+    },
+  });
+  const applied = await applyOfferHold(input.productId, row.companyId);
+
+  await logCompanyAction({
+    companyId: input.companyId,
+    actorUserId: ctx.userId,
+    action: "SELLER_COUNTRIES_DECIDED",
+    subject: ctx.product.slug,
+    meta: {
+      seller: row.companyId,
+      approved: decisions.filter((d) => d.status === "APPROVED").map((d) => d.country),
+      rejected: decisions.filter((d) => d.status === "REJECTED").map((d) => d.country),
+      hold: applied.state?.hold ?? null,
+    },
+  });
+  if (applied.changed) {
+    await notifyPassportEvent({
+      kind: applied.state?.hold ? "export_hold" : "export_hold_lifted",
+      companyId: row.companyId,
+      productId: ctx.product.id,
+      productName: ctx.product.name,
+      number: ctx.product.slug,
+      actor: ctx.gate?.displayName ?? null,
+      excludeUserId: ctx.userId,
+    });
+  }
+  touch(ctx.product.slug, input.companyId);
+  return { ok: true as const, hold: applied.state?.hold ?? false };
 }

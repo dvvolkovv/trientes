@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { Prisma } from "@prisma/client";
+import { applyOfferHold } from "@/lib/export-control/apply";
 import { sellerAccessAllows, sellerAccessFailCode } from "@/lib/products/seller-access";
 import { readAccessProduct, readSellerAccess } from "@/lib/products/seller-access-read";
 import { auth } from "@/auth";
@@ -142,6 +143,11 @@ export async function saveOffer(companyId: string, productId: string, input: Off
     // на выданный доступ: условие продавец меняет, обещание выданному остаётся.
     courseAccessDays: v.value.courseAccessDays,
     courseDeviceLimit: v.value.courseDeviceLimit,
+    // Страны и каналы продаж (слайс EG, ТЗ WPP 9.3). Пустой список стран читается как
+    // страна предприятия: требовать страны задним числом значило бы погасить живые
+    // предложения, заведённые до слайса.
+    sellCountries: v.value.sellCountries,
+    sellChannels: v.value.sellChannels,
   };
 
   // Предложение, заведённое **после** объявления отзыва, получает hold сразу: иначе
@@ -153,6 +159,11 @@ export async function saveOffer(companyId: string, productId: string, input: Off
     update: { ...data, ...hold },
     select: { id: true, status: true },
   });
+
+  // Жёсткий фильтр по странам (слайс EG) считается **после** записи и одним автором:
+  // предложение, заведённое в стране, которую производитель запретил, получает hold
+  // сразу — иначе запрет обходится новой строкой цены (дословно дефект DV).
+  const holdState = await applyOfferHold(productId, companyId);
 
   await logCompanyAction({
     companyId,
@@ -179,7 +190,15 @@ export async function saveOffer(companyId: string, productId: string, input: Off
   }
   revalidatePath(`/[locale]/product/${product.slug}`, "page");
   revalidatePath(`/[locale]/companies/${companyId}`, "page");
-  return { ok: true as const, id: offer.id, status: offer.status };
+  return {
+    ok: true as const,
+    id: offer.id,
+    status: offer.status,
+    // Форма говорит про жёсткий фильтр **словами** и сразу: погасшее предложение без
+    // объяснения — тот же дефект, что кнопка рассылки в BG.
+    exportHold: holdState.state?.hold ?? false,
+    exportHoldReason: holdState.state?.reason ?? null,
+  };
 }
 
 /** Пауза — слово самого продавца «сейчас не продаю»: модерации тут не место. */

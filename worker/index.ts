@@ -51,6 +51,7 @@ import { runStaffAccessReviewSweep } from "../src/lib/staff-access-sweep";
 import { runMiniExpirySweep } from "../src/lib/mini/expiry";
 import { runClassReminders } from "../src/lib/classes/reminders";
 import { runClassWaitlistSweep } from "../src/lib/classes/waitlist-sweep";
+import { runExportControlSweep } from "../src/lib/export-control/sweep";
 import { runWebhookSweep } from "../src/lib/automation/deliver";
 import { startBinance, stopBinance } from "./binance";
 import { syncSanctions } from "../src/lib/sanctions/ofac";
@@ -502,6 +503,25 @@ async function runPointReportJob() {
     }
   } catch (err) {
     console.error("[worker] point report sweep failed:", err);
+  }
+}
+
+/**
+ * Пересчёт доступности предложений по странам (слайс EG, ТЗ WPP 9.3). Меняется то, чего
+ * действие не видит: страна самого предприятия, реестр стран под эмбарго, срок
+ * разрешения. Суточный — страны и списки меняются днями, а не минутами.
+ */
+async function runExportControlJob() {
+  const t0 = Date.now();
+  try {
+    const stats = await runExportControlSweep();
+    if (stats.held || stats.lifted) {
+      console.log(
+        `[worker] export control ok: ${stats.held} held, ${stats.lifted} lifted, ${stats.checked} checked in ${Date.now() - t0}ms`,
+      );
+    }
+  } catch (err) {
+    console.error("[worker] export control sweep failed:", err);
   }
 }
 
@@ -1035,6 +1055,7 @@ async function main() {
   cron.schedule("45 5 * * *", () => void runStaffAccessReviewJob());
   // Мини-паспорта: весть об истёкшем сроке (слайс DN). Раз в сутки — срок меряется днями.
   cron.schedule("55 5 * * *", () => void runMiniExpiryJob());
+  cron.schedule("15 6 * * *", () => void runExportControlJob());
   cron.schedule("*/10 * * * *", () => void runClassReminderJob());
   cron.schedule("*/5 * * * *", () => void runClassWaitlistJob());
   // Прогрев переводов: дважды в сутки, чтобы правка карточки доехала до всех

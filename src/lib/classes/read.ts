@@ -84,6 +84,7 @@ const SLOT_SELECT = {
       status: true,
       recallHoldAt: true,
       accessRevokedAt: true,
+      exportHoldAt: true,
       liveUrl: true,
       liveOpensMin: true,
       livePlatform: true,

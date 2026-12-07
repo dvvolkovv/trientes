@@ -12,6 +12,8 @@ import { readLiveApprovers } from "@/lib/products/approval-read";
 import { MembersManager } from "@/components/product/members-manager";
 import { MemberSelfBlock } from "@/components/product/member-self";
 import { AccessManager } from "@/components/product/access-manager";
+import { ExportControlForm } from "@/components/product/export-control-form";
+import { readExportBlock, readOfferScope } from "@/lib/export-control/read";
 import { AccessSelfBlock } from "@/components/product/access-self";
 import { sellerAccessActor } from "@/lib/products/seller-access";
 import { readAccessQueue, readDealers, readSellerAccess } from "@/lib/products/seller-access-read";
@@ -220,6 +222,15 @@ export default async function CompanyProductEditor({
   const accessView = accessProduct && !accessActor ? await readSellerAccess(accessProduct, company.id) : null;
   const accessQueue = accessProduct && accessActor ? await readAccessQueue(accessProduct.id) : [];
   const dealers = accessActor && accessProduct?.sellerAccess === "AUTHORIZED" ? await readDealers(company.id) : [];
+  // Блок экспортного контроля читается только у распоряжающегося: у бесхозного
+  // опубликованного паспорта запрещать странам продажу некому (разбор DV и ED).
+  const exportBlock = product && accessActor ? await readExportBlock(product.id) : null;
+  // Страны и состояние жёсткого фильтра у **своего** предложения: погасшее предложение
+  // обязано объяснять себя словами (правило BG).
+  const offerScope = product && offer ? await readOfferScope(product.id, company.id) : null;
+  // Продавцу (не стюарду) запреты производителя тоже видны: просить разрешение там, где
+  // его не дадут по построению, значило бы поставить обманку (правило BI).
+  const publicExport = product && !accessActor ? await readExportBlock(product.id) : exportBlock;
 
   // Лестница настройки (слайс BM): две дешёвые выборки сверх уже прочитанного —
   // живые акции с этим товаром и правила автозаказа по нему.
@@ -493,6 +504,10 @@ export default async function CompanyProductEditor({
             currencyHint={offer?.currency ?? "EUR"}
             unitHint={offer?.unit ?? undefined}
             cashbackHint={offer?.cashbackPercent === null || offer === null ? "" : String(offer.cashbackPercent)}
+            countryCode={company.countryCode}
+            requiresEndUse={publicExport?.requiresEndUse ?? false}
+            bannedCountries={publicExport?.bannedCountries ?? []}
+            reviewCountries={publicExport?.reviewCountries ?? []}
           />
         </section>
       ) : null}
@@ -535,7 +550,13 @@ export default async function CompanyProductEditor({
                 offer?.courseDeviceLimit === null || offer === null ? "" : String(offer.courseDeviceLimit),
               status: offer?.status ?? "ACTIVE",
               exists: Boolean(offer),
+              // Страны и каналы продаж (слайс EG, ТЗ WPP 9.3). Пусто у нового
+              // предложения — страна предприятия подставляется формой, а в базе
+              // пустой список читается как она же.
+              sellCountries: offerScope?.inherited ? [] : (offerScope?.countries ?? []),
+              sellChannels: offerScope?.channels ?? [],
             }}
+            scope={offerScope}
           />
 
           {effective && effective.source !== "offer" ? (
@@ -713,9 +734,35 @@ export default async function CompanyProductEditor({
               revoked: r.revokedAt !== null,
               revokeReason: r.revokeReason,
               hasOffer: r.hasOffer,
+              countries: r.countries,
+              channels: r.channels,
+              endUseNote: r.endUseNote,
+              decisions: r.decisions,
+              exportHold: r.exportHold,
             }))}
             dealers={dealers.map((d) => ({ id: d.id, companyName: d.companyName, note: d.note }))}
           />
+          {/* Экспортный контроль (слайс EG, ТЗ WPP 9.3) — тот же распоряжающийся и тот же
+              раздел: режим доступа и страны продаж это одно решение о продажах. */}
+          {exportBlock ? (
+            <div className="mt-4">
+              <ExportControlForm
+                companyId={company.id}
+                productId={product.id}
+                initial={{
+                  exportClass: exportBlock.exportClass,
+                  exportCodes: exportBlock.exportCodes ?? "",
+                  bannedCountries: exportBlock.bannedCountries,
+                  reviewCountries: exportBlock.reviewCountries,
+                  minAge: exportBlock.minAge === null ? "" : String(exportBlock.minAge),
+                  requiresLicense: exportBlock.requiresLicense,
+                  requiresKyc: exportBlock.requiresKyc,
+                  requiresEndUse: exportBlock.requiresEndUse,
+                  note: exportBlock.note ?? "",
+                }}
+              />
+            </div>
+          ) : null}
         </section>
       ) : null}
 
@@ -945,6 +992,10 @@ async function ProductWizardScreen({
                   cancelPolicy: offer.cancelPolicy ?? "",
                   status: offer.status,
                   exists: true,
+                  // Мастер (слайс DK) правит страны той же формой предложения, а пустой
+                  // список читается как страна предприятия (слайс EG).
+                  sellCountries: offer.sellCountries,
+                  sellChannels: offer.sellChannels,
                 }
               : null
           }

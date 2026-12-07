@@ -35,6 +35,7 @@ import { readProductOffers } from "@/lib/products/offers-read";
 import { readProductPromos } from "@/lib/promos/read";
 import { ProductReportDialog } from "@/components/product/report-dialog";
 import { ReviewsSection } from "@/components/product/reviews-section";
+import { hasExportLimits } from "@/lib/export-control/rules";
 import { CourseSection } from "@/components/product/course-section";
 import { isCourseKind } from "@/lib/courses/rules";
 import { AiModeratorBlock } from "@/components/product/ai-moderator-block";
@@ -581,6 +582,32 @@ export default async function ProductPage({
               ))}
             </tbody>
           </table>
+        </section>
+      ) : null}
+
+      {/* Экспортный контроль (ТЗ WPP 9.3, слайс EG). Это **объявление производителя**, а
+          не наша проверка: платёжного шага с покупателем в проекте нет ни одного, и
+          обещать «мы проверим ваш возраст» значило бы обещать то, чего мы не делаем.
+          Пустого блока не рисуем (правило AA). */}
+      {hasExportLimits(product) ? (
+        <section className="mt-10 border border-hairline rounded-lg p-4">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("export.heading")}</h2>
+          <ul className="flex flex-col gap-2 text-[13px]">
+            {product.exportClass === "DUAL_USE" ? <li className="font-semibold">{t("export.dualUse")}</li> : null}
+            {product.exportCodes ? <li>{t("export.codes", { codes: product.exportCodes })}</li> : null}
+            {product.exportBannedCountries.length > 0 ? (
+              <li>{t("export.banned", { list: product.exportBannedCountries.join(", ") })}</li>
+            ) : null}
+            {product.exportReviewCountries.length > 0 ? (
+              <li>{t("export.review", { list: product.exportReviewCountries.join(", ") })}</li>
+            ) : null}
+            {product.exportMinAge !== null ? <li>{t("export.age", { age: product.exportMinAge })}</li> : null}
+            {product.exportRequiresLicense ? <li>{t("export.license")}</li> : null}
+            {product.exportRequiresKyc ? <li>{t("export.kyc")}</li> : null}
+            {product.exportRequiresEndUse ? <li>{t("export.endUse")}</li> : null}
+            {product.exportNote ? <li className="text-muted">{product.exportNote}</li> : null}
+          </ul>
+          <p className="text-[12px] text-muted mt-3">{t("export.note")}</p>
         </section>
       ) : null}
 

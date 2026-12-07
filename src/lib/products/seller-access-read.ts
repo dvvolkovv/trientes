@@ -6,6 +6,7 @@
  * вычеркнутый дилер действуют тем же сеансом, без перезахода (дословно приём AS).
  */
 import { prisma } from "@/lib/prisma";
+import { parseCountryDecisions, type CountryDecision } from "@/lib/export-control/rules";
 import {
   type AccessProduct,
   type AccessRequestRow,
@@ -104,6 +105,17 @@ export type AccessQueueRow = {
   createdAt: Date;
   /** Живое предложение этого продавца есть — значит он уже на витрине. */
   hasOffer: boolean;
+  /**
+   * Страны и каналы продаж, о которых он просит, и решения по каждой стране (слайс EG,
+   * ТЗ 9.3: «запрос показывается в разрезе стран»). `endUseNote` — сведения о конечном
+   * использовании по форме производителя.
+   */
+  countries: string[];
+  channels: string[];
+  endUseNote: string | null;
+  decisions: CountryDecision[];
+  /** Жёсткий фильтр платформы держит его предложение — видно и производителю. */
+  exportHold: boolean;
 };
 
 /**
@@ -131,6 +143,10 @@ export async function readAccessQueue(productId: string): Promise<AccessQueueRow
       revokedAt: true,
       revokeReason: true,
       createdAt: true,
+      countries: true,
+      channels: true,
+      endUseNote: true,
+      countryDecisions: true,
       company: {
         select: {
           displayName: true,
@@ -147,9 +163,10 @@ export async function readAccessQueue(productId: string): Promise<AccessQueueRow
   });
   const offers = await prisma.productOffer.findMany({
     where: { productId, companyId: { in: rows.map((r) => r.companyId) } },
-    select: { companyId: true },
+    select: { companyId: true, exportHoldAt: true },
   });
   const withOffer = new Set(offers.map((o) => o.companyId));
+  const held = new Set(offers.filter((o) => o.exportHoldAt !== null).map((o) => o.companyId));
   return rows.map((r) => ({
     id: r.id,
     companyId: r.companyId,
@@ -169,6 +186,11 @@ export async function readAccessQueue(productId: string): Promise<AccessQueueRow
     revokeReason: r.revokeReason,
     createdAt: r.createdAt,
     hasOffer: withOffer.has(r.companyId),
+    countries: r.countries,
+    channels: r.channels,
+    endUseNote: r.endUseNote,
+    decisions: parseCountryDecisions(r.countryDecisions),
+    exportHold: held.has(r.companyId),
   }));
 }
 

@@ -22,6 +22,7 @@ import { readCategoryRates, readCompanyRates } from "@/lib/loyalty/read";
 import { effectiveCashback, type CashbackSource } from "@/lib/loyalty/rates";
 import { publicFieldOn } from "@/lib/company-public-fields";
 import { orderOffers } from "@/lib/products/buy-box";
+import { effectiveSellCountries } from "@/lib/export-control/rules";
 
 /** Полка, на которой товар лежит: место, куда покупатель может прийти. */
 export type SellerPlace = {
@@ -66,6 +67,12 @@ export type SellerOffer = {
    * на паспорте товара.
    */
   showReturns: boolean;
+  /**
+   * Страны, в которых продавец объявил продажу (слайс EG, ТЗ WPP 9.3). Пустой список в
+   * базе читается как страна предприятия, поэтому здесь он уже выведен: покупателю
+   * нужно знать «продаёт ли он туда, где я», а не то, заполнил ли продавец поле.
+   */
+  sellCountries: string[];
   /** Хоть где-то на полке есть. У услуги — `null`: полки у неё нет по построению. */
   inStock: boolean | null;
   places: SellerPlace[];
@@ -157,6 +164,8 @@ export async function readProductOffers(
       status: true,
       recallHoldAt: true,
       accessRevokedAt: true,
+      exportHoldAt: true,
+      sellCountries: true,
       company: {
         select: {
           displayName: true,
@@ -165,6 +174,9 @@ export async function readProductOffers(
           suspendedAt: true,
           deletedAt: true,
           cashbackBasePercent: true,
+          // Страна предприятия — умолчание стран продаж (слайс EG).
+          countryCode: true,
+          country: true,
           returnPolicy: true,
           returnDays: true,
           publicFields: true,
@@ -258,6 +270,7 @@ export async function readProductOffers(
         returnPolicy: o.company.returnPolicy,
         returnDays: o.company.returnDays,
         showReturns: publicFieldOn(o.company.publicFields, "returnPolicy"),
+        sellCountries: effectiveSellCountries(o, o.company),
         inStock: service ? null : places.some((p) => p.inStock === true),
         places: service ? places : places.filter((p) => p.inStock === true),
         payLinkLive: Boolean(o.company.payLink && o.company.payLink.hiddenAt === null),
@@ -385,9 +398,13 @@ export async function readOfferForCabinet(companyId: string, productId: string) 
       // Условия доступа к видеокурсу (слайс EC): срок и число устройств.
       courseAccessDays: true,
       courseDeviceLimit: true,
+      // Страны и каналы продаж (слайс EG): их правит та же форма предложения.
+      sellCountries: true,
+      sellChannels: true,
       status: true,
       recallHoldAt: true,
       accessRevokedAt: true,
+      exportHoldAt: true,
       updatedAt: true,
     },
   });
@@ -508,6 +525,7 @@ export async function readPointOffers(
       status: true,
       recallHoldAt: true,
       accessRevokedAt: true,
+      exportHoldAt: true,
       product: {
         select: { slug: true, name: true, publishedAt: true, suspendedAt: true, deletedAt: true, mergedIntoId: true },
       },
