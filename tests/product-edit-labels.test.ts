@@ -13,6 +13,8 @@
  */
 import { describe, expect, it } from "vitest";
 import { readFileSync, readdirSync, statSync } from "node:fs";
+import { TRACKED_FIELDS } from "@/lib/products/validate";
+import { fieldLabelKey } from "@/lib/products/approval";
 import { join } from "node:path";
 
 const ROOT = join(process.cwd(), "src");
@@ -57,5 +59,19 @@ describe("история паспорта читается словами", () =
     for (const field of ["created", "general", "published", "variant_created", "variant_values"]) {
       expect(en.cabinetProducts.field[field], field).toBeTruthy();
     }
+  });
+});
+
+describe("поля блоков подписаны на экране согласования", () => {
+  it("у каждого поля паспорта есть подпись", () => {
+    // Экран согласования блоков (слайс EE) печатает «было → стало» по полям патча, то
+    // есть по любому полю `TRACKED_FIELDS`. Забытая подпись упала бы `MISSING_MESSAGE`
+    // ровно там, где человек решает судьбу правки.
+    const en = JSON.parse(readFileSync(join(process.cwd(), "messages/en.json"), "utf8"));
+    const labels = en.cabinetProducts?.field ?? {};
+    const missing = (TRACKED_FIELDS as readonly string[])
+      .map((f) => fieldLabelKey(f))
+      .filter((key) => !(key in labels));
+    expect(missing).toEqual([]);
   });
 });

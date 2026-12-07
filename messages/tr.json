@@ -4131,6 +4131,24 @@
         "subject": "\"{product}\" erişimi geri alındı",
         "text": "Pasaport \"{product}\" erişiminiz iptal edildi. Gerekçe: {reason}"
       }
+    },
+    "blockApproval": {
+      "queued": {
+        "subject": "Bir düzenleme kararınızı bekliyor: {name}",
+        "body": "“{name}” pasaportunun “{block}” bloğunda onayınızı bekleyen bir düzenleme var."
+      },
+      "approved": {
+        "subject": "Düzenlemeniz bir adımı geçti: {name}",
+        "body": "“{name}” pasaportunun “{block}” bloğu bir onay adımını geçti."
+      },
+      "changes_requested": {
+        "subject": "Düzenlemeniz geri gönderildi: {name}",
+        "body": "“{name}” pasaportunun “{block}” bloğu değişiklik için geri gönderildi. Yorum: {comment}"
+      },
+      "locked": {
+        "subject": "Sürüm kilitlendi: {name}",
+        "body": "“{name}” pasaportunun “{block}” bloğu onaylandı ve sürümü artık yayındaki sürüm."
+      }
     }
   },
   "captcha": {
@@ -4882,7 +4900,9 @@
     "info": {
       "gtin_free": "Bu barkodla henüz pasaport yok — ilk sizsiniz.",
       "proposed": "Düzenlemeniz üreticiye gönderildi.",
-      "saved": "Kaydedildi."
+      "saved": "Kaydedildi.",
+      "queued": "Onaya gönderildi: {blocks}. İnceleyenler onayladığında uygulanacak.",
+      "queued_partial": "Kaydedildi. Onaya gönderildi: {blocks} — inceleyenler onayladığında uygulanacak."
     },
     "offerHeading": "Teklifiniz",
     "stockHeading": "Stoğunuz",
@@ -5329,6 +5349,101 @@
       },
       "inviteSent": "Davet gönderildi. 14 gün boyunca yanıt bekler.",
       "formNote": "Bu pasaportun bir parçasısınız ve şu bloklar size açık: {blocks}. Geri kalanı yalnızca referans olarak gösterilir — onu pasaport sahibi düzenler"
+    },
+    "approval": {
+      "heading": "Blok onayı",
+      "title": "Blok onayı ve sürümler",
+      "subtitle": "İnceleyenleri atanmış bir blokta yapılan düzenlemeler önce onlara gider. Son adım onaylandığında, sürüm kendi hash'iyle kilitlenir.",
+      "backToPassport": "Pasaporta geri dön",
+      "under": "Onayda: {blocks}",
+      "none": "Hiçbir blokta henüz inceleyen yok, bu yüzden düzenlemeler hemen kaydedilir.",
+      "waiting": "Karar bekleniyor: {count}",
+      "open": "Blok onayını aç",
+      "queueTitle": "Karar bekleniyor",
+      "queueEmpty": "Karar bekleyen bir şey yok.",
+      "changeMeta": "{author} · {at} · {total} adımın {step}. adımı",
+      "changeClosedMeta": "{author} · {at}",
+      "stepNo": "Adım {step}",
+      "approveStep": "Onayla ve sonraki adıma geçir",
+      "approveLock": "Onayla ve sürümü kilitle",
+      "returnStart": "Yorumla geri gönder",
+      "returnConfirm": "Geri gönder",
+      "commentLabel": "Nelerin düzeltilmesi gerekiyor",
+      "withdraw": "Düzenlememi geri çek",
+      "cancel": "İptal",
+      "noDecider": "Bunu onaylayacak kimse yok: bu adımda tek değerlendirici yazar. Şirket sahibi ikinci bir kişiyi atayabilir.",
+      "approversTitle": "Kim onaylar",
+      "approversHint": "Değerlendiricileri yalnızca şirket sahibi atar: bu, veri düzenlemek değil, bir yetki vermektir. Bir adımda birden çok kişi olması, herhangi birinin yeterli olduğu anlamına gelir; son adım sürümü kilitler.",
+      "approversEmpty": "Hiç değerlendirici atanmadı, bu yüzden her bloğa yapılan düzenlemeler anında kaydedilir.",
+      "assignTitle": "Bir değerlendirici ata",
+      "identifierLabel": "Kullanıcı adı veya e-posta",
+      "identifierPlaceholder": "kullanıcı adı",
+      "blockLabel": "Blok",
+      "stepLabel": "Onay adımı",
+      "stepHint": "Önce 1. adım incelenir. En yüksek adım sürümü kilitler.",
+      "daysLabel": "Geçerli olduğu süre, gün",
+      "daysPlaceholder": "sınır yoksa boş bırakın",
+      "selfApproveLabel": "Bu kişinin kendi düzenlemelerini onaylamasına izin ver",
+      "selfApproveHint": "Varsayılan olarak kapalıdır: dört göz ilkesi, yazarın kendi düzenlemesini onaylamaması demektir.",
+      "assignSubmit": "Ata",
+      "revokeStart": "Geri al",
+      "revokeConfirm": "Yetkiyi geri al",
+      "revokeReasonLabel": "Geri almanın nedeni",
+      "revokedReason": "Geri alındı: {reason}",
+      "selfApproveOn": "kendi düzenlemelerini onaylayabilir",
+      "notLive": "artık yürürlükte değil",
+      "until": "{date} tarihine kadar",
+      "closedTitle": "Önceden kararlaştırıldı",
+      "versionsTitle": "Kilitli sürümler",
+      "versionsHint": "Onaylanan her sürüm, anlık görüntüsünü, yazarını, kararları ve öncekiye zincirli bir hash'i saklar.",
+      "versionsEmpty": "Henüz hiçbir sürüm kilitlenmedi.",
+      "versionNo": "sürüm {version}",
+      "versionMeta": "{author}, {company} · {at}",
+      "aiVerdict": "Gönderimde AI kontrolü: {verdict}",
+      "chainNote": "Hash burada hesaplanır ve saklanır. Bir akıllı sözleşmeye yazılmaz: platform henüz tek bir işlem bile göndermedi.",
+      "exportCsv": "Sürüm günlüğünü indir (CSV)",
+      "exportForbidden": "Günlüğü okuyabilirsiniz, ancak indirmek için pasaportları düzenleme yetkisi gerekir.",
+      "status": {
+        "PENDING": "karar bekliyor",
+        "APPROVED": "onaylandı, sürüm kilitlendi",
+        "CHANGES_REQUESTED": "değişiklik için geri gönderildi",
+        "WITHDRAWN": "yazar tarafından geri çekildi",
+        "SUPERSEDED": "daha yeni bir düzenleme ile değiştirildi"
+      },
+      "decision": {
+        "APPROVED": "onaylandı",
+        "CHANGES_REQUESTED": "geri gönderildi"
+      },
+      "blocked": {
+        "not_approver": "Bu bloğun inceleyicisi değilsiniz.",
+        "wrong_step": "Sizin sıranız daha sonraki bir adımda.",
+        "self_approval": "Bu düzenlemeyi siz yaptınız, bu yüzden başkasının onaylaması gerekiyor.",
+        "not_pending": "Bu düzenleme hakkında zaten karar verildi."
+      },
+      "error": {
+        "unauth": "Lütfen yeniden oturum açın.",
+        "not_found": "Bu kayıt artık mevcut değil.",
+        "owner_only": "Yalnızca şirket sahibi inceleyici atar.",
+        "forbidden": "Bunu yapma yetkiniz yok.",
+        "not_steward": "Bu pasaport başka bir şirkete ait.",
+        "block_invalid": "Listeden bir blok seçin.",
+        "step_invalid": "Adım 1 ile 5 arasında tam sayı olmalı.",
+        "days_invalid": "1 ile 730 arasında gün sayısını girin veya alanı boş bırakın.",
+        "identifier_required": "Bir kullanıcı adı veya e-posta girin.",
+        "user_not_found": "Bu kullanıcı adı veya e-postaya sahip kimse yok.",
+        "not_team_member": "Bu kişi ekibinizde değil. Önce onu şirkete davet edin.",
+        "too_many": "Bu pasaportta çok fazla inceleyici var.",
+        "already_revoked": "Bu yetki zaten geri alındı.",
+        "reason_required": "Kısaca neden geri aldığınızı belirtin.",
+        "comment_required": "Neyin düzeltilmesi gerektiğini belirtin.",
+        "not_approver": "Bu bloğun inceleyicisi değilsiniz.",
+        "wrong_step": "Sizin sıranız daha sonraki bir adımda.",
+        "self_approval": "Bu düzenlemeyi siz yaptınız, bu yüzden başkasının onaylaması gerekiyor.",
+        "not_pending": "Bu düzenleme hakkında zaten karar verildi.",
+        "not_author": "Bir düzenlemeyi yalnızca yazarı geri çekebilir.",
+        "patch_invalid": "Kaydedilen düzenleme artık okunamıyor. Lütfen yeniden oluşturun.",
+        "failed": "Kaydedilemedi."
+      }
     }
   },
   "scanner": {
@@ -5818,7 +5933,15 @@
       "PRODUCT_MEMBER_JOINED": "Pasaporta katılımcı olarak katıldı",
       "PRODUCT_MEMBER_BLOCKS": "Katılımcı blokları değiştirildi",
       "PRODUCT_MEMBER_REVOKED": "Katılımcı erişimi iptal edildi",
-      "PRODUCT_MEMBER_LEFT": "Pasaporttan ayrıldı"
+      "PRODUCT_MEMBER_LEFT": "Pasaporttan ayrıldı",
+      "BLOCK_APPROVER_SET": "Blok inceleyicisi atandı",
+      "BLOCK_APPROVER_REVOKED": "Blok inceleyicisi yetkisi geri alındı",
+      "BLOCK_CHANGE_QUEUED": "Blok düzenlemesi onaya gönderildi",
+      "BLOCK_CHANGE_APPROVED": "Blok düzenlemesi bir aşamada onaylandı",
+      "BLOCK_CHANGE_RETURNED": "Blok düzenlemesi değişiklik için geri gönderildi",
+      "BLOCK_CHANGE_WITHDRAWN": "Blok düzenlemesi yazar tarafından geri çekildi",
+      "BLOCK_VERSION_LOCKED": "Blok sürümü kilitlendi",
+      "BLOCK_VERSIONS_EXPORTED": "Blok sürüm günlüğü dışa aktarıldı"
     }
   },
   "cabinetTasks": {

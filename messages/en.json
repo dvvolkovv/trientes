@@ -4131,6 +4131,24 @@
         "subject": "Access to \"{product}\" revoked",
         "text": "Your access to the passport \"{product}\" was revoked. Reason: {reason}"
       }
+    },
+    "blockApproval": {
+      "queued": {
+        "subject": "An edit is waiting for your decision: {name}",
+        "body": "The block “{block}” of the passport “{name}” has an edit waiting for your sign-off."
+      },
+      "approved": {
+        "subject": "Your edit passed a step: {name}",
+        "body": "The block “{block}” of the passport “{name}” passed an approval step."
+      },
+      "changes_requested": {
+        "subject": "Your edit was sent back: {name}",
+        "body": "The block “{block}” of the passport “{name}” was sent back for changes. Comment: {comment}"
+      },
+      "locked": {
+        "subject": "The version is locked: {name}",
+        "body": "The block “{block}” of the passport “{name}” was approved, and its version is now the live one."
+      }
     }
   },
   "captcha": {
@@ -4882,7 +4900,9 @@
     "info": {
       "gtin_free": "No passport with this barcode yet — you are the first.",
       "proposed": "Your edit was sent to the manufacturer.",
-      "saved": "Saved."
+      "saved": "Saved.",
+      "queued": "Sent for approval: {blocks}. It will be applied once the reviewers sign it off.",
+      "queued_partial": "Saved. Sent for approval: {blocks} — it will be applied once the reviewers sign it off."
     },
     "offerHeading": "Your offer",
     "stockHeading": "Your stock",
@@ -5329,6 +5349,101 @@
       },
       "inviteSent": "Invitation sent. It waits for an answer for 14 days.",
       "formNote": "You take part in this passport, and these blocks are open to you: {blocks}. The rest is shown for reference only — the passport owner edits it."
+    },
+    "approval": {
+      "heading": "Block approval",
+      "title": "Block approval and versions",
+      "subtitle": "Edits to a block with assigned reviewers go to them first. Once the last step signs off, the version is locked with its own hash.",
+      "backToPassport": "Back to the passport",
+      "under": "Under approval: {blocks}",
+      "none": "No block has reviewers yet, so edits are saved straight away.",
+      "waiting": "Waiting for a decision: {count}",
+      "open": "Open block approval",
+      "queueTitle": "Waiting for a decision",
+      "queueEmpty": "Nothing is waiting for a decision.",
+      "changeMeta": "{author} · {at} · step {step} of {total}",
+      "changeClosedMeta": "{author} · {at}",
+      "stepNo": "Step {step}",
+      "approveStep": "Approve and pass to the next step",
+      "approveLock": "Approve and lock the version",
+      "returnStart": "Send back with a comment",
+      "returnConfirm": "Send back",
+      "commentLabel": "What has to be fixed",
+      "withdraw": "Withdraw my edit",
+      "cancel": "Cancel",
+      "noDecider": "Nobody can sign this off: the only reviewer on this step is the author. The company owner can assign a second person.",
+      "approversTitle": "Who signs off",
+      "approversHint": "Only the company owner assigns reviewers: this is granting a right, not editing data. Several people on one step means any one of them is enough; the last step locks the version.",
+      "approversEmpty": "No reviewer is assigned, so edits to every block are saved straight away.",
+      "assignTitle": "Assign a reviewer",
+      "identifierLabel": "Username or email",
+      "identifierPlaceholder": "username",
+      "blockLabel": "Block",
+      "stepLabel": "Approval step",
+      "stepHint": "Step 1 is reviewed first. The highest step locks the version.",
+      "daysLabel": "Valid for, days",
+      "daysPlaceholder": "leave empty for no limit",
+      "selfApproveLabel": "Allow this person to sign off their own edits",
+      "selfApproveHint": "Off by default: the four-eyes principle means the author does not approve their own edit.",
+      "assignSubmit": "Assign",
+      "revokeStart": "Revoke",
+      "revokeConfirm": "Revoke the right",
+      "revokeReasonLabel": "Reason for revoking",
+      "revokedReason": "Revoked: {reason}",
+      "selfApproveOn": "may sign off own edits",
+      "notLive": "no longer in force",
+      "until": "until {date}",
+      "closedTitle": "Decided earlier",
+      "versionsTitle": "Locked versions",
+      "versionsHint": "Every approved version keeps its snapshot, its author, the decisions and a hash chained to the previous one.",
+      "versionsEmpty": "No version has been locked yet.",
+      "versionNo": "version {version}",
+      "versionMeta": "{author}, {company} · {at}",
+      "aiVerdict": "AI check at submission: {verdict}",
+      "chainNote": "The hash is computed and stored here. It is not written to a smart contract: the platform has not sent a single transaction yet.",
+      "exportCsv": "Download the version log (CSV)",
+      "exportForbidden": "You can read the log, but downloading it needs the right to edit passports.",
+      "status": {
+        "PENDING": "waiting for a decision",
+        "APPROVED": "approved, version locked",
+        "CHANGES_REQUESTED": "sent back for changes",
+        "WITHDRAWN": "withdrawn by the author",
+        "SUPERSEDED": "replaced by a newer edit"
+      },
+      "decision": {
+        "APPROVED": "approved",
+        "CHANGES_REQUESTED": "sent back"
+      },
+      "blocked": {
+        "not_approver": "You are not a reviewer of this block.",
+        "wrong_step": "Your turn comes at a later step.",
+        "self_approval": "You wrote this edit, so somebody else has to sign it off.",
+        "not_pending": "This edit has already been decided."
+      },
+      "error": {
+        "unauth": "Please sign in again.",
+        "not_found": "This record no longer exists.",
+        "owner_only": "Only the company owner assigns reviewers.",
+        "forbidden": "You do not have the right to do this.",
+        "not_steward": "This passport belongs to another company.",
+        "block_invalid": "Pick a block from the list.",
+        "step_invalid": "The step has to be a whole number from 1 to 5.",
+        "days_invalid": "Enter the number of days, from 1 to 730, or leave the field empty.",
+        "identifier_required": "Enter a username or an email.",
+        "user_not_found": "Nobody with this username or email.",
+        "not_team_member": "This person is not in your team. Invite them to the company first.",
+        "too_many": "Too many reviewers on this passport.",
+        "already_revoked": "This right has already been revoked.",
+        "reason_required": "Briefly say why you are revoking it.",
+        "comment_required": "Say what has to be fixed.",
+        "not_approver": "You are not a reviewer of this block.",
+        "wrong_step": "Your turn comes at a later step.",
+        "self_approval": "You wrote this edit, so somebody else has to sign it off.",
+        "not_pending": "This edit has already been decided.",
+        "not_author": "Only the author can withdraw an edit.",
+        "patch_invalid": "The saved edit can no longer be read. Please make it again.",
+        "failed": "Could not save."
+      }
     }
   },
   "scanner": {
@@ -5818,7 +5933,15 @@
       "PRODUCT_MEMBER_JOINED": "Joined a passport as participant",
       "PRODUCT_MEMBER_BLOCKS": "Participant blocks changed",
       "PRODUCT_MEMBER_REVOKED": "Participant access revoked",
-      "PRODUCT_MEMBER_LEFT": "Left a passport"
+      "PRODUCT_MEMBER_LEFT": "Left a passport",
+      "BLOCK_APPROVER_SET": "Block reviewer assigned",
+      "BLOCK_APPROVER_REVOKED": "Block reviewer revoked",
+      "BLOCK_CHANGE_QUEUED": "Block edit sent for approval",
+      "BLOCK_CHANGE_APPROVED": "Block edit approved at a step",
+      "BLOCK_CHANGE_RETURNED": "Block edit sent back for changes",
+      "BLOCK_CHANGE_WITHDRAWN": "Block edit withdrawn by the author",
+      "BLOCK_VERSION_LOCKED": "Block version locked",
+      "BLOCK_VERSIONS_EXPORTED": "Block version log exported"
     }
   },
   "cabinetTasks": {

@@ -4131,6 +4131,24 @@
         "subject": "Prístup k \"{product}\" odobratý",
         "text": "Váš prístup k pasu \"{product}\" bol odobratý. Dôvod: {reason}"
       }
+    },
+    "blockApproval": {
+      "queued": {
+        "subject": "Úprava čaká na vaše rozhodnutie: {name}",
+        "body": "Blok “{block}” pasu “{name}” má úpravu, ktorá čaká na vaše schválenie."
+      },
+      "approved": {
+        "subject": "Vaša úprava prešla krokom: {name}",
+        "body": "Blok “{block}” pasu “{name}” prešiel schvaľovacím krokom."
+      },
+      "changes_requested": {
+        "subject": "Vaša úprava bola vrátená: {name}",
+        "body": "Blok “{block}” pasu “{name}” bol vrátený na úpravy. Komentár: {comment}"
+      },
+      "locked": {
+        "subject": "Verzia je uzamknutá: {name}",
+        "body": "Blok “{block}” pasu “{name}” bol schválený a jeho verzia je teraz aktívna."
+      }
     }
   },
   "captcha": {
@@ -4882,7 +4900,9 @@
     "info": {
       "gtin_free": "S týmto čiarovým kódom zatiaľ neexistuje žiadny pas — ste prví.",
       "proposed": "Vaša úprava bola odoslaná výrobcovi.",
-      "saved": "Uložené."
+      "saved": "Uložené.",
+      "queued": "Odoslané na schválenie: {blocks}. Uplatní sa po schválení posudzovateľmi.",
+      "queued_partial": "Uložené. Odoslané na schválenie: {blocks} — uplatní sa po schválení posudzovateľmi."
     },
     "offerHeading": "Vaša ponuka",
     "stockHeading": "Vaše zásoby",
@@ -5329,6 +5349,101 @@
       },
       "inviteSent": "Pozvanie odoslané. Čaká na odpoveď 14 dní.",
       "formNote": "Podieľate sa na tomto pase a tieto bloky sú pre vás otvorené: {blocks}. Zvyšok je zobrazený len na nahliadnutie — upravuje ho vlastník pasu."
+    },
+    "approval": {
+      "heading": "Schvaľovanie blokov",
+      "title": "Schvaľovanie blokov a verzie",
+      "subtitle": "Úpravy bloku s priradenými posudzovateľmi idú najprv im. Po poslednom kroku sa verzia uzamkne vlastným hashom.",
+      "backToPassport": "Späť na pas",
+      "under": "V procese schvaľovania: {blocks}",
+      "none": "Zatiaľ žiadny blok nemá posudzovateľov, preto sa úpravy ukladajú okamžite.",
+      "waiting": "Čaká na rozhodnutie: {count}",
+      "open": "Otvoriť schvaľovanie blokov",
+      "queueTitle": "Čaká na rozhodnutie",
+      "queueEmpty": "Nič nečaká na rozhodnutie.",
+      "changeMeta": "{author} · {at} · krok {step} z {total}",
+      "changeClosedMeta": "{author} · {at}",
+      "stepNo": "Krok {step}",
+      "approveStep": "Schváliť a posunúť na ďalší krok",
+      "approveLock": "Schváliť a uzamknúť verziu",
+      "returnStart": "Vrátiť s komentárom",
+      "returnConfirm": "Vrátiť",
+      "commentLabel": "Čo treba opraviť",
+      "withdraw": "Stiahnuť moju úpravu",
+      "cancel": "Zrušiť",
+      "noDecider": "Nikto to nemôže schváliť: jediným posudzovateľom v tomto kroku je autor. Majiteľ firmy môže priradiť druhú osobu.",
+      "approversTitle": "Kto schvaľuje",
+      "approversHint": "Schvaľovateľov priraďuje iba vlastník firmy: ide o udelenie práva, nie úpravu údajov. Viacerí ľudia v jednom kroku znamenajú, že stačí ktokoľvek z nich; posledný krok uzamkne verziu.",
+      "approversEmpty": "Nie je priradený žiadny schvaľovateľ, preto sa úpravy každého bloku ukladajú okamžite.",
+      "assignTitle": "Priradiť schvaľovateľa",
+      "identifierLabel": "Používateľské meno alebo e‑mail",
+      "identifierPlaceholder": "používateľské meno",
+      "blockLabel": "Blok",
+      "stepLabel": "Krok schvaľovania",
+      "stepHint": "Najprv sa kontroluje krok 1. Najvyšší krok uzamkne verziu.",
+      "daysLabel": "Platnosť, dni",
+      "daysPlaceholder": "ponechajte prázdne bez limitu",
+      "selfApproveLabel": "Povoliť tejto osobe schvaľovať vlastné úpravy",
+      "selfApproveHint": "V predvolenom nastavení vypnuté: princíp štyroch očí znamená, že autor neschvaľuje vlastnú úpravu.",
+      "assignSubmit": "Priradiť",
+      "revokeStart": "Odobrať",
+      "revokeConfirm": "Odobrať právo",
+      "revokeReasonLabel": "Dôvod odobratia",
+      "revokedReason": "Odobraté: {reason}",
+      "selfApproveOn": "môže schvaľovať vlastné úpravy",
+      "notLive": "už neplatí",
+      "until": "do {date}",
+      "closedTitle": "Rozhodnuté skôr",
+      "versionsTitle": "Uzamknuté verzie",
+      "versionsHint": "Každá schválená verzia uchováva svoj snapshot, svojho autora, rozhodnutia a hash reťazený k predchádzajúcej.",
+      "versionsEmpty": "Zatiaľ nebola uzamknutá žiadna verzia.",
+      "versionNo": "verzia {version}",
+      "versionMeta": "{author}, {company} · {at}",
+      "aiVerdict": "Kontrola AI pri odoslaní: {verdict}",
+      "chainNote": "Hash sa vypočíta a uloží tu. Nezapisuje sa do smart kontraktu: platforma zatiaľ neodoslala ani jednu transakciu.",
+      "exportCsv": "Stiahnuť záznam verzií (CSV)",
+      "exportForbidden": "Log si môžete čítať, ale na jeho stiahnutie potrebujete právo upravovať pasy.",
+      "status": {
+        "PENDING": "čaká na rozhodnutie",
+        "APPROVED": "schválené, verzia uzamknutá",
+        "CHANGES_REQUESTED": "vrátené na úpravy",
+        "WITHDRAWN": "stiahnuté autorom",
+        "SUPERSEDED": "nahradené novšou úpravou"
+      },
+      "decision": {
+        "APPROVED": "schválené",
+        "CHANGES_REQUESTED": "vrátené"
+      },
+      "blocked": {
+        "not_approver": "Nie ste schvaľovateľom tohto bloku.",
+        "wrong_step": "Na vás príde rad v neskoršom kroku.",
+        "self_approval": "Túto úpravu ste napísali vy, preto ju musí schváliť niekto iný.",
+        "not_pending": "O tejto úprave už bolo rozhodnuté."
+      },
+      "error": {
+        "unauth": "Prihláste sa znova.",
+        "not_found": "Tento záznam už neexistuje.",
+        "owner_only": "Len vlastník spoločnosti prideľuje posudzovateľov.",
+        "forbidden": "Nemáte na to oprávnenie.",
+        "not_steward": "Tento pas patrí inej spoločnosti.",
+        "block_invalid": "Vyberte blok zo zoznamu.",
+        "step_invalid": "Krok musí byť celé číslo od 1 do 5.",
+        "days_invalid": "Zadajte počet dní od 1 do 730 alebo nechajte pole prázdne.",
+        "identifier_required": "Zadajte používateľské meno alebo e‑mail.",
+        "user_not_found": "Nikto s týmto používateľským menom alebo e‑mailom.",
+        "not_team_member": "Táto osoba nie je vo vašom tíme. Najprv ju pozvite do spoločnosti.",
+        "too_many": "Príliš veľa posudzovateľov na tomto pase.",
+        "already_revoked": "Toto oprávnenie už bolo odobraté.",
+        "reason_required": "Stručne uveďte, prečo ho odoberáte.",
+        "comment_required": "Uveďte, čo treba opraviť.",
+        "not_approver": "Nie ste posudzovateľom tohto bloku.",
+        "wrong_step": "Na vás príde rad v neskoršom kroku.",
+        "self_approval": "Túto úpravu ste napísali vy, preto ju musí schváliť niekto iný.",
+        "not_pending": "O tejto úprave už bolo rozhodnuté.",
+        "not_author": "Len autor môže stiahnuť úpravu.",
+        "patch_invalid": "Uloženú úpravu už nie je možné prečítať. Prosím, vytvorte ju znova.",
+        "failed": "Nepodarilo sa uložiť."
+      }
     }
   },
   "scanner": {
@@ -5818,7 +5933,15 @@
       "PRODUCT_MEMBER_JOINED": "Pripojenie k pasu ako účastník",
       "PRODUCT_MEMBER_BLOCKS": "Bloky účastníka zmenené",
       "PRODUCT_MEMBER_REVOKED": "Prístup účastníka odobratý",
-      "PRODUCT_MEMBER_LEFT": "Opustenie pasu"
+      "PRODUCT_MEMBER_LEFT": "Opustenie pasu",
+      "BLOCK_APPROVER_SET": "Posudzovateľ bloku pridelený",
+      "BLOCK_APPROVER_REVOKED": "Posudzovateľ bloku odvolaný",
+      "BLOCK_CHANGE_QUEUED": "Úprava bloku odoslaná na schválenie",
+      "BLOCK_CHANGE_APPROVED": "Úprava bloku schválená v kroku",
+      "BLOCK_CHANGE_RETURNED": "Úprava bloku vrátená na úpravy",
+      "BLOCK_CHANGE_WITHDRAWN": "Úprava bloku stiahnutá autorom",
+      "BLOCK_VERSION_LOCKED": "Verzia bloku uzamknutá",
+      "BLOCK_VERSIONS_EXPORTED": "Protokol verzií blokov exportovaný"
     }
   },
   "cabinetTasks": {

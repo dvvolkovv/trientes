@@ -59,6 +59,12 @@ const GLOSSARY: Record<string, string> = {
     "merchant → продавец; product passport → паспорт товара; offer → предложение",
     "rate (percentage) → ставка; shelf (sales warehouse) → полка",
     "customer → покупатель (never «клиент»); conversation / thread → диалог",
+    // Слайс EE (согласование блоков): «lock a version» по-русски это **закрепить**, а
+    // не «заблокировать» — последнее читается как «запрещена». Одна вещь — одно имя:
+    // согласующий, а не «утверждающий»/«ревьюер» вперемешку (болезнь BQ).
+    "lock a version → закрепить версию (never «заблокировать»); locked version → закреплённая версия",
+    "reviewer / approver (block approval) → согласующий; approval step → шаг согласования",
+    "hash → хэш (never «хеш»); snapshot → снимок",
     // Слайс DB: услуги заказывают, а не покупают — вторая сторона нитки со
     // специалистом это заказчик, а «свободен сейчас» взято из согласованного макета.
     "specialist → специалист; in a services thread the other side → заказчик",

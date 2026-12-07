@@ -71,3 +71,12 @@ export function blocksOutside(changedFields: readonly string[], allowed: readonl
 export function fieldsWithoutBlock(): string[] {
   return (TRACKED_FIELDS as readonly string[]).filter((f) => !FIELD_BLOCK.has(f));
 }
+
+/** Ключ подписи блока для вестей и экранов: слова живут в переводах, а не в базе. */
+export const BLOCK_LABEL_KEY: Record<ProductBlock, string> = {
+  general: "cabinetProducts.blocks.general",
+  description: "cabinetProducts.blocks.description",
+  attributes: "cabinetProducts.blocks.attributes",
+  media: "cabinetProducts.blocks.media",
+  documents: "cabinetProducts.blocks.documents",
+};

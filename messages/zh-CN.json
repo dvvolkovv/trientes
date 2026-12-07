@@ -4131,6 +4131,24 @@
         "subject": "对\"{product}\"的访问已被撤销",
         "text": "你对护照\"{product}\"的访问已被撤销。原因：{reason}"
       }
+    },
+    "blockApproval": {
+      "queued": {
+        "subject": "有一项编辑等待您的决定：{name}",
+        "body": "通行证“{name}”的模块“{block}”有一项编辑等待您签核。"
+      },
+      "approved": {
+        "subject": "您的编辑通过了一个步骤：{name}",
+        "body": "通行证“{name}”的模块“{block}”通过了一个审批步骤。"
+      },
+      "changes_requested": {
+        "subject": "您的编辑被退回：{name}",
+        "body": "通行证“{name}”的模块“{block}”被退回以进行修改。评论：{comment}"
+      },
+      "locked": {
+        "subject": "版本已锁定：{name}",
+        "body": "通行证“{name}”的模块“{block}”已获批准，其版本现已成为生效版本。"
+      }
     }
   },
   "captcha": {
@@ -4882,7 +4900,9 @@
     "info": {
       "gtin_free": "该条形码尚无护照——您是第一个。",
       "proposed": "您的编辑已发送给制造商。",
-      "saved": "已保存。"
+      "saved": "已保存。",
+      "queued": "已提交审批：{blocks}。审核者签核后将生效。",
+      "queued_partial": "已保存。已提交审批：{blocks} — 审核者签核后将生效。"
     },
     "offerHeading": "你的报价",
     "stockHeading": "你的库存",
@@ -5329,6 +5349,101 @@
       },
       "inviteSent": "已发送邀请。将等待回复14天。",
       "formNote": "你参与了此护照，这些模块对你开放：{blocks}。其余内容仅供参考——由护照所有者编辑。"
+    },
+    "approval": {
+      "heading": "模块审批",
+      "title": "模块审批与版本",
+      "subtitle": "对已分配审核者的模块所做的编辑会先提交给他们。最后一步签核后，该版本将以其自身哈希被锁定。",
+      "backToPassport": "返回通行证",
+      "under": "审批中：{blocks}",
+      "none": "还没有为任何模块指定审核者，因此编辑将直接保存。",
+      "waiting": "等待决定：{count}",
+      "open": "打开模块审批",
+      "queueTitle": "等待决定",
+      "queueEmpty": "没有等待决策的内容。",
+      "changeMeta": "{author} · {at} · 第 {step}/{total} 步",
+      "changeClosedMeta": "{author} · {at}",
+      "stepNo": "第 {step} 步",
+      "approveStep": "批准并进入下一步",
+      "approveLock": "批准并锁定版本",
+      "returnStart": "退回并附评论",
+      "returnConfirm": "退回",
+      "commentLabel": "需要修复的内容",
+      "withdraw": "撤回我的编辑",
+      "cancel": "取消",
+      "noDecider": "无人可批准：此步骤唯一的审阅者是作者。公司所有者可以指派第二个人。",
+      "approversTitle": "谁来批准",
+      "approversHint": "仅公司所有者可指派审阅者：这是授予权限，而非编辑数据。同一步指派多人表示任一人即可；最后一步会锁定版本。",
+      "approversEmpty": "未指派审阅者，因此对每个模块的编辑都会立即保存。",
+      "assignTitle": "指派审阅者",
+      "identifierLabel": "用户名或邮箱",
+      "identifierPlaceholder": "用户名",
+      "blockLabel": "模块",
+      "stepLabel": "审批步骤",
+      "stepHint": "先审阅第 1 步。最高步骤会锁定版本。",
+      "daysLabel": "有效期（天）",
+      "daysPlaceholder": "留空则不限",
+      "selfApproveLabel": "允许此人批准自己的编辑",
+      "selfApproveHint": "默认关闭：四眼原则意味着作者不能批准自己的编辑。",
+      "assignSubmit": "指派",
+      "revokeStart": "撤销",
+      "revokeConfirm": "撤销该权限",
+      "revokeReasonLabel": "撤销原因",
+      "revokedReason": "已撤销：{reason}",
+      "selfApproveOn": "可批准自己的编辑",
+      "notLive": "不再生效",
+      "until": "至 {date}",
+      "closedTitle": "已作出决定",
+      "versionsTitle": "已锁定的版本",
+      "versionsHint": "每个已批准的版本都会保留其快照、作者、决策，以及与前一版本相连的哈希。",
+      "versionsEmpty": "尚未锁定任何版本。",
+      "versionNo": "版本 {version}",
+      "versionMeta": "{author}，{company} · {at}",
+      "aiVerdict": "提交时的 AI 检查：{verdict}",
+      "chainNote": "哈希在此生成并保存。它不会写入智能合约：平台尚未发送任何交易。",
+      "exportCsv": "下载版本日志（CSV）",
+      "exportForbidden": "你可以读取日志，但下载需要编辑护照的权限。",
+      "status": {
+        "PENDING": "等待决定",
+        "APPROVED": "已批准，版本已锁定",
+        "CHANGES_REQUESTED": "已退回修改",
+        "WITHDRAWN": "作者已撤回",
+        "SUPERSEDED": "已被较新的编辑替换"
+      },
+      "decision": {
+        "APPROVED": "已批准",
+        "CHANGES_REQUESTED": "已退回"
+      },
+      "blocked": {
+        "not_approver": "你不是此区块的审阅者。",
+        "wrong_step": "你的轮次在后续步骤。",
+        "self_approval": "此编辑由你提交，需由他人签署。",
+        "not_pending": "此编辑已作出决定。"
+      },
+      "error": {
+        "unauth": "请重新登录。",
+        "not_found": "该记录已不存在。",
+        "owner_only": "只有公司所有者可以指派审阅者。",
+        "forbidden": "你没有执行此操作的权限。",
+        "not_steward": "此护照属于另一家公司。",
+        "block_invalid": "请从列表中选择一个区块。",
+        "step_invalid": "步骤必须是 1 到 5 的整数。",
+        "days_invalid": "输入天数，1 到 730，或留空。",
+        "identifier_required": "请输入用户名或邮箱。",
+        "user_not_found": "没有此用户名或邮箱的用户。",
+        "not_team_member": "此人不在你的团队中。请先邀请其加入公司。",
+        "too_many": "此护照的审阅者过多。",
+        "already_revoked": "该权限已被撤销。",
+        "reason_required": "请简要说明撤销原因。",
+        "comment_required": "请说明需要修复的内容。",
+        "not_approver": "你不是此区块的审阅者。",
+        "wrong_step": "你的轮次在后续步骤。",
+        "self_approval": "此编辑由你提交，需由他人签署。",
+        "not_pending": "此编辑已作出决定。",
+        "not_author": "只有作者可以撤回编辑。",
+        "patch_invalid": "已保存的编辑已无法读取。请重新创建。",
+        "failed": "无法保存。"
+      }
     }
   },
   "scanner": {
@@ -5818,7 +5933,15 @@
       "PRODUCT_MEMBER_JOINED": "以参与方身份加入通行证",
       "PRODUCT_MEMBER_BLOCKS": "参与方模块已变更",
       "PRODUCT_MEMBER_REVOKED": "已撤销参与方访问权限",
-      "PRODUCT_MEMBER_LEFT": "已退出通行证"
+      "PRODUCT_MEMBER_LEFT": "已退出通行证",
+      "BLOCK_APPROVER_SET": "已指派区块审阅者",
+      "BLOCK_APPROVER_REVOKED": "已撤销区块审阅者",
+      "BLOCK_CHANGE_QUEUED": "区块编辑已提交审批",
+      "BLOCK_CHANGE_APPROVED": "区块编辑已在某步骤获批",
+      "BLOCK_CHANGE_RETURNED": "区块编辑已退回修改",
+      "BLOCK_CHANGE_WITHDRAWN": "区块编辑已被作者撤回",
+      "BLOCK_VERSION_LOCKED": "区块版本已锁定",
+      "BLOCK_VERSIONS_EXPORTED": "区块版本日志已导出"
     }
   },
   "cabinetTasks": {

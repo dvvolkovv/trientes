@@ -26,7 +26,11 @@ import { notifyStaffAboutAiCheck } from "@/lib/products/ai-staff-notify";
 import { pickLocale } from "@/lib/locales";
 import { levelInputOf } from "@/lib/products/level-input";
 import { TRACKED_FIELDS, diffProduct, validateProductInput, type ProductInput, type TrackedField } from "@/lib/products/validate";
-import { blocksOutside } from "@/lib/products/blocks";
+import { BLOCK_LABEL_KEY, blocksOutside } from "@/lib/products/blocks";
+import { applyProductFields } from "@/lib/products/apply-fields";
+import { firstStep, splitChanges, stepsFor } from "@/lib/products/approval";
+import { readLiveApprovers } from "@/lib/products/approval-read";
+import { notifyBlockApproval } from "@/lib/products/approval-notify";
 import { resolveRubricAttach } from "@/lib/rubrics/attach";
 
 type Fail = { ok: false; reason: string };
@@ -274,15 +278,75 @@ export async function updateProduct(companyId: string, productId: string, input:
   });
   if (!withinDailyLimit(editsToday, DAILY_EDITS)) return fail("daily_limit");
 
-  await applyFields(productId, companyId, userId, changes, null);
+  // Делегированная модерация блоков (ТЗ 13.3, слайс EE). Очередь есть только у блока,
+  // которому владелец предприятия назначил согласующего: правило BB («правка идёт без
+  // очереди, иначе наполнение каталога умрёт») не отменяется, а дополняется. Поэтому
+  // одно сохранение расщепляется — поля блоков без очереди пишутся сразу, остальные
+  // уезжают заявками, и это сказано числом на экране, а не обрезано молча (правило BK).
+  const { live: approvers, blocks: underApproval } = await readLiveApprovers(productId);
+  const split = splitChanges(changes, underApproval);
+  const queued: { block: string; id: string }[] = [];
+  if (split.queued.length > 0) {
+    const ai = await prisma.productAiCheck.findUnique({
+      where: { productId },
+      select: { verdict: true },
+    });
+    for (const group of split.queued) {
+      const steps = stepsFor(approvers, group.block);
+      const step = firstStep(steps);
+      if (step === null) continue;
+      // Двух ждущих заявок на один блок не бывает: согласующий иначе одобрял бы патч,
+      // выбранный не им (прецеденты BM и CC — новая правка гасит прежнюю).
+      await prisma.productBlockChange.updateMany({
+        where: { productId, block: group.block, status: "PENDING" },
+        data: { status: "SUPERSEDED", closedAt: new Date(), closedById: userId },
+      });
+      const row = await prisma.productBlockChange.create({
+        data: {
+          productId,
+          companyId,
+          userId,
+          block: group.block,
+          patch: group.changes.map((c) => ({ field: c.field, before: c.before ?? null, after: c.after })) as never,
+          aiVerdict: ai?.verdict ?? null,
+          step,
+        },
+        select: { id: true },
+      });
+      queued.push({ block: group.block, id: row.id });
+      await logCompanyAction({
+        companyId,
+        actorUserId: userId,
+        action: "BLOCK_CHANGE_QUEUED",
+        subject: product.name,
+        meta: { block: group.block, fields: group.changes.map((c) => c.field) },
+      });
+      await notifyBlockApproval({
+        kind: "queued",
+        userIds: approvers.filter((r) => r.block === group.block && r.step === step).map((r) => r.userId),
+        productId,
+        productName: product.name,
+        blockLabelKey: BLOCK_LABEL_KEY[group.block],
+        companyId,
+        excludeUserId: userId,
+      });
+    }
+  }
+  if (split.direct.length === 0) {
+    revalidatePath(`/[locale]/cabinet/companies/${companyId}/products/${productId}`, "page");
+    return { ok: true as const, changed: 0, kind, queued };
+  }
+  const applied = split.direct;
+
+  await applyProductFields(productId, companyId, userId, applied, null);
   // Варианты — та же модель по определению: тип, категория и язык у них общие, а имя
   // собрано из имени модели (слайс DT). Правка модели переносится на них записью, а не
   // чтением, потому что по этим колонкам идут отборы каталога.
   if (
     !product.parentId &&
-    changes.some((c) => ["name", "kind", "category", "language", "rubricId", "rubricStyleIds"].includes(String(c.field)))
+    applied.some((c) => ["name", "kind", "category", "language", "rubricId", "rubricStyleIds"].includes(String(c.field)))
   ) {
-    const after = new Map(changes.map((c) => [String(c.field), c.after]));
+    const after = new Map(applied.map((c) => [String(c.field), c.after]));
     await syncVariantsToParent({
       id: productId,
       name: String(after.get("name") ?? product.name),
@@ -299,40 +363,10 @@ export async function updateProduct(companyId: string, productId: string, input:
     });
   }
   revalidatePath(`/[locale]/product/${product.slug}`, "page");
-  return { ok: true as const, changed: changes.length, kind };
+  return { ok: true as const, changed: applied.length, kind, queued };
 }
 
 /** Запись полей и истории одной транзакцией: правка без записи в историю — это потеря автора. */
-async function applyFields(
-  productId: string,
-  companyId: string | null,
-  userId: string | null,
-  changes: { field: TrackedField | string; before?: unknown; after: unknown }[],
-  revertOfId: string | null,
-) {
-  const data: Record<string, unknown> = {};
-  for (const c of changes) {
-    if (!(TRACKED_FIELDS as readonly string[]).includes(c.field)) continue;
-    // Список стилей — колонка-массив: `null` Postgres в неё не примет, а «стилей нет»
-    // это пустой список (откат правки рубрики через историю приходит с `null`).
-    if (c.field === "rubricStyleIds") data[c.field] = Array.isArray(c.after) ? c.after : [];
-    else data[c.field] = c.after ?? null;
-  }
-  await prisma.$transaction([
-    prisma.product.update({ where: { id: productId }, data }),
-    prisma.productEdit.createMany({
-      data: changes.map((c) => ({
-        productId,
-        companyId,
-        userId,
-        field: String(c.field),
-        before: (c.before ?? null) as never,
-        after: (c.after ?? null) as never,
-        revertOfId,
-      })),
-    }),
-  ]);
-}
 
 /** Откат правки — новая запись истории «вернуть как было», а не удаление прежней. */
 export async function revertProductEdit(companyId: string, editId: string) {
@@ -353,7 +387,7 @@ export async function revertProductEdit(companyId: string, editId: string) {
   if (editKind(product, company, null) !== "direct") return fail("forbidden");
 
   const patch = revertPatch(edit);
-  await applyFields(edit.productId, companyId, userId, [{ field: patch.field, before: edit.after, after: patch.after }], edit.id);
+  await applyProductFields(edit.productId, companyId, userId, [{ field: patch.field, before: edit.after, after: patch.after }], edit.id);
   await logCompanyAction({ companyId, actorUserId: userId, action: "PRODUCT_EDIT_REVERTED", subject: product.name, meta: { field: patch.field } });
   revalidatePath(`/[locale]/product/${product.slug}`, "page");
   return { ok: true as const };
@@ -444,7 +478,7 @@ export async function decideRevision(companyId: string, revisionId: string, acce
     .map((p) => ({ field: p.field, before: (product as unknown as Record<string, unknown>)[p.field] ?? null, after: p.after }));
   if (changes.length === 0) return fail("empty_patch");
 
-  await applyFields(revision.productId, companyId, userId, changes, null);
+  await applyProductFields(revision.productId, companyId, userId, changes, null);
   await prisma.productRevision.update({
     where: { id: revisionId },
     data: { status: "ACCEPTED", decidedById: userId, decidedAt: new Date() },

@@ -4131,6 +4131,24 @@
         "subject": "Zugriff auf \"{product}\" entzogen",
         "text": "Ihr Zugriff auf den Pass \"{product}\" wurde entzogen. Grund: {reason}"
       }
+    },
+    "blockApproval": {
+      "queued": {
+        "subject": "Eine Änderung wartet auf Ihre Entscheidung: {name}",
+        "body": "Der Block „{block}“ des Passes „{name}“ hat eine Änderung, die auf Ihre Freigabe wartet."
+      },
+      "approved": {
+        "subject": "Ihre Änderung hat einen Schritt bestanden: {name}",
+        "body": "Der Block „{block}“ des Passes „{name}“ hat einen Genehmigungsschritt bestanden."
+      },
+      "changes_requested": {
+        "subject": "Ihre Änderung wurde zurückgesendet: {name}",
+        "body": "Der Block „{block}“ des Passes „{name}“ wurde zur Überarbeitung zurückgesendet. Kommentar: {comment}"
+      },
+      "locked": {
+        "subject": "Die Version ist gesperrt: {name}",
+        "body": "Der Block „{block}“ des Passes „{name}“ wurde genehmigt, und diese Version ist jetzt live."
+      }
     }
   },
   "captcha": {
@@ -4882,7 +4900,9 @@
     "info": {
       "gtin_free": "Noch kein Pass mit diesem Barcode — Sie sind die/der Erste.",
       "proposed": "Ihre Änderung wurde an den Hersteller gesendet.",
-      "saved": "Gespeichert."
+      "saved": "Gespeichert.",
+      "queued": "Zur Genehmigung gesendet: {blocks}. Es wird angewendet, sobald die Prüfer es freigeben.",
+      "queued_partial": "Gespeichert. Zur Genehmigung gesendet: {blocks} — es wird angewendet, sobald die Prüfer es freigeben."
     },
     "offerHeading": "Ihr Angebot",
     "stockHeading": "Ihr Bestand",
@@ -5329,6 +5349,101 @@
       },
       "inviteSent": "Einladung gesendet. Sie wartet 14 Tage auf eine Antwort.",
       "formNote": "Sie nehmen an diesem Pass teil, und diese Blöcke sind für Sie offen: {blocks}. Der Rest wird nur zu Ihrer Information angezeigt — der Passinhaber bearbeitet ihn."
+    },
+    "approval": {
+      "heading": "Blockfreigabe",
+      "title": "Blockfreigabe und Versionen",
+      "subtitle": "Änderungen an einem Block mit zugewiesenen Prüfern gehen zuerst an sie. Sobald im letzten Schritt abgezeichnet wurde, wird die Version mit eigenem Hash gesperrt.",
+      "backToPassport": "Zurück zum Pass",
+      "under": "In Freigabe: {blocks}",
+      "none": "Noch hat kein Block Prüfer, daher werden Änderungen sofort gespeichert.",
+      "waiting": "Wartet auf Entscheidung: {count}",
+      "open": "Blockfreigabe öffnen",
+      "queueTitle": "Wartet auf Entscheidung",
+      "queueEmpty": "Nichts wartet auf eine Entscheidung.",
+      "changeMeta": "{author} · {at} · Schritt {step} von {total}",
+      "changeClosedMeta": "{author} · {at}",
+      "stepNo": "Schritt {step}",
+      "approveStep": "Freigeben und an den nächsten Schritt weitergeben",
+      "approveLock": "Freigeben und Version sperren",
+      "returnStart": "Mit Kommentar zurücksenden",
+      "returnConfirm": "Zurücksenden",
+      "commentLabel": "Was behoben werden muss",
+      "withdraw": "Meine Änderung zurückziehen",
+      "cancel": "Abbrechen",
+      "noDecider": "Niemand kann dies abzeichnen: Der einzige Prüfer in diesem Schritt ist der Autor. Der Unternehmensinhaber kann eine zweite Person zuweisen.",
+      "approversTitle": "Wer zeichnet ab",
+      "approversHint": "Nur der Unternehmensinhaber weist Prüfer zu: Das ist das Gewähren eines Rechts, kein Bearbeiten von Daten. Mehrere Personen in einem Schritt bedeuten, dass eine davon genügt; der letzte Schritt sperrt die Version.",
+      "approversEmpty": "Es ist kein Prüfer zugewiesen, daher werden Änderungen an jedem Block sofort gespeichert.",
+      "assignTitle": "Prüfer zuweisen",
+      "identifierLabel": "Benutzername oder E-Mail",
+      "identifierPlaceholder": "benutzername",
+      "blockLabel": "Block",
+      "stepLabel": "Freigabeschritt",
+      "stepHint": "Schritt 1 wird zuerst geprüft. Der höchste Schritt sperrt die Version.",
+      "daysLabel": "Gültig für, Tage",
+      "daysPlaceholder": "leer lassen für kein Limit",
+      "selfApproveLabel": "Dieser Person erlauben, eigene Änderungen abzuzeichnen",
+      "selfApproveHint": "Standardmäßig aus: Das Vier-Augen-Prinzip bedeutet, dass der Autor die eigene Änderung nicht selbst abzeichnet.",
+      "assignSubmit": "Zuweisen",
+      "revokeStart": "Entziehen",
+      "revokeConfirm": "Recht entziehen",
+      "revokeReasonLabel": "Grund für Entzug",
+      "revokedReason": "Entzogen: {reason}",
+      "selfApproveOn": "darf eigene Änderungen abzeichnen",
+      "notLive": "nicht mehr in Kraft",
+      "until": "bis {date}",
+      "closedTitle": "Zuvor entschieden",
+      "versionsTitle": "Gesperrte Versionen",
+      "versionsHint": "Jede genehmigte Version behält ihren Snapshot, ihren Autor, die Entscheidungen und einen Hash, der an die vorherige angekettet ist.",
+      "versionsEmpty": "Es wurde noch keine Version gesperrt.",
+      "versionNo": "Version {version}",
+      "versionMeta": "{author}, {company} · {at}",
+      "aiVerdict": "KI-Prüfung bei Einreichung: {verdict}",
+      "chainNote": "Der Hash wird berechnet und hier gespeichert. Er wird nicht in einen Smart Contract geschrieben: Die Plattform hat bisher keine einzige Transaktion gesendet.",
+      "exportCsv": "Versionsprotokoll herunterladen (CSV)",
+      "exportForbidden": "Sie können das Protokoll lesen, aber zum Herunterladen benötigen Sie das Recht, Pässe zu bearbeiten.",
+      "status": {
+        "PENDING": "wartet auf eine Entscheidung",
+        "APPROVED": "genehmigt, Version gesperrt",
+        "CHANGES_REQUESTED": "zur Überarbeitung zurückgesendet",
+        "WITHDRAWN": "vom Autor zurückgezogen",
+        "SUPERSEDED": "durch eine neuere Bearbeitung ersetzt"
+      },
+      "decision": {
+        "APPROVED": "genehmigt",
+        "CHANGES_REQUESTED": "zurückgesendet"
+      },
+      "blocked": {
+        "not_approver": "Sie sind kein Prüfer dieses Blocks.",
+        "wrong_step": "Sie sind in einem späteren Schritt an der Reihe.",
+        "self_approval": "Sie haben diese Bearbeitung selbst erstellt, daher muss jemand anderes sie freigeben.",
+        "not_pending": "Über diese Bearbeitung wurde bereits entschieden."
+      },
+      "error": {
+        "unauth": "Bitte melden Sie sich erneut an.",
+        "not_found": "Dieser Eintrag existiert nicht mehr.",
+        "owner_only": "Nur der Unternehmenseigentümer weist Prüfer zu.",
+        "forbidden": "Sie haben nicht das Recht, dies zu tun.",
+        "not_steward": "Dieser Pass gehört zu einem anderen Unternehmen.",
+        "block_invalid": "Wählen Sie einen Block aus der Liste.",
+        "step_invalid": "Der Schritt muss eine ganze Zahl von 1 bis 5 sein.",
+        "days_invalid": "Geben Sie die Anzahl der Tage von 1 bis 730 ein, oder lassen Sie das Feld leer.",
+        "identifier_required": "Geben Sie einen Benutzernamen oder eine E-Mail ein.",
+        "user_not_found": "Niemand mit diesem Benutzernamen oder dieser E-Mail.",
+        "not_team_member": "Diese Person ist nicht in Ihrem Team. Laden Sie sie zuerst in das Unternehmen ein.",
+        "too_many": "Zu viele Prüfer auf diesem Pass.",
+        "already_revoked": "Dieses Recht wurde bereits entzogen.",
+        "reason_required": "Geben Sie kurz an, warum Sie es entziehen.",
+        "comment_required": "Sagen Sie, was behoben werden muss.",
+        "not_approver": "Sie sind kein Prüfer dieses Blocks.",
+        "wrong_step": "Sie sind in einem späteren Schritt an der Reihe.",
+        "self_approval": "Du hast diese Änderung geschrieben, daher muss jemand anderes sie abzeichnen.",
+        "not_pending": "Diese Änderung wurde bereits entschieden.",
+        "not_author": "Nur der Autor kann eine Änderung zurückziehen.",
+        "patch_invalid": "Die gespeicherte Änderung kann nicht mehr gelesen werden. Bitte erstelle sie erneut.",
+        "failed": "Speichern fehlgeschlagen."
+      }
     }
   },
   "scanner": {
@@ -5818,7 +5933,15 @@
       "PRODUCT_MEMBER_JOINED": "Einem Pass als Teilnehmer beigetreten",
       "PRODUCT_MEMBER_BLOCKS": "Blöcke des Teilnehmers geändert",
       "PRODUCT_MEMBER_REVOKED": "Zugriff des Teilnehmers widerrufen",
-      "PRODUCT_MEMBER_LEFT": "Einen Pass verlassen"
+      "PRODUCT_MEMBER_LEFT": "Einen Pass verlassen",
+      "BLOCK_APPROVER_SET": "Block-Prüfer zugewiesen",
+      "BLOCK_APPROVER_REVOKED": "Block-Prüfer widerrufen",
+      "BLOCK_CHANGE_QUEUED": "Block-Änderung zur Freigabe eingereicht",
+      "BLOCK_CHANGE_APPROVED": "Block-Änderung in einem Schritt genehmigt",
+      "BLOCK_CHANGE_RETURNED": "Block-Änderung zur Überarbeitung zurückgesendet",
+      "BLOCK_CHANGE_WITHDRAWN": "Block-Änderung vom Autor zurückgezogen",
+      "BLOCK_VERSION_LOCKED": "Block-Version gesperrt",
+      "BLOCK_VERSIONS_EXPORTED": "Block-Versionsprotokoll exportiert"
     }
   },
   "cabinetTasks": {

@@ -63,6 +63,7 @@ export function ProductForm({
   memberBlocks?: string[] | null;
 }) {
   const t = useTranslations("cabinetProducts");
+  const tb = useTranslations("cabinetProducts.blocks");
   const router = useRouter();
   const [v, setV] = useState<ProductFormValues>(initial);
   const [error, setError] = useState<string | null>(null);
@@ -105,6 +106,8 @@ export function ProductForm({
     attestations: 0,
   });
 
+  const [queuedBlocks, setQueuedBlocks] = useState<string[]>([]);
+
   /** Сначала штрихкод: нашёлся паспорт — ведём в него, а не заводим второй. */
   async function checkGtin(raw: string = v.gtin) {
     setError(null);
@@ -133,12 +136,23 @@ export function ProductForm({
     setInfo(null);
     setDuplicateSlug(null);
     setBlockedBlocks([]);
+    setQueuedBlocks([]);
     start(async () => {
       const payload = { ...v, videoUrl: v.videoUrl ?? "" };
       const r = mode === "create" ? await createProduct(companyId, payload) : await updateProduct(companyId, v.id!, payload);
       if (r.ok) {
         if ("kind" in r && r.kind === "revision") {
           setInfo("proposed");
+          router.refresh();
+          return;
+        }
+        // Правка блока под согласованием уехала заявкой (слайс EE). Говорим это **сразу
+        // и числом**: «сохранено» там, где половина полей ушла модератору, читалось бы
+        // как «записали всё» (правило BK о молчаливом обрезании).
+        const queued = "queued" in r && Array.isArray(r.queued) ? (r.queued as { block: string }[]) : [];
+        if (queued.length > 0) {
+          setQueuedBlocks(queued.map((q) => q.block));
+          setInfo(("changed" in r ? Number(r.changed) : 0) > 0 ? "queued_partial" : "queued");
           router.refresh();
           return;
         }
@@ -223,7 +237,13 @@ export function ProductForm({
             : t(`error.${shown}`)}
         </p>
       ) : null}
-      {info ? <p className="text-accent text-[13px]">{t(`info.${info}`)}</p> : null}
+      {info ? (
+        <p className="text-accent text-[13px]">
+          {info === "queued" || info === "queued_partial"
+            ? t(`info.${info}`, { blocks: queuedBlocks.map((b) => tb(b)).join(" · ") })
+            : t(`info.${info}`)}
+        </p>
+      ) : null}
 
       <button
         type="button"

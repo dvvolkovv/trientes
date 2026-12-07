@@ -4131,6 +4131,24 @@
         "subject": "Pristup \"{product}\" opozvan",
         "text": "Vaš pristup putovnici \"{product}\" je opozvan. Razlog: {reason}"
       }
+    },
+    "blockApproval": {
+      "queued": {
+        "subject": "Izmjena čeka vašu odluku: {name}",
+        "body": "Blok “{block}” putovnice “{name}” ima izmjenu koja čeka vaše odobrenje."
+      },
+      "approved": {
+        "subject": "Vaša izmjena je prošla korak: {name}",
+        "body": "Blok “{block}” putovnice “{name}” je prošao korak odobrenja."
+      },
+      "changes_requested": {
+        "subject": "Vaša izmjena je vraćena: {name}",
+        "body": "Blok “{block}” putovnice “{name}” je vraćen radi izmjena. Komentar: {comment}"
+      },
+      "locked": {
+        "subject": "Verzija je zaključana: {name}",
+        "body": "Blok “{block}” putovnice “{name}” je odobren i ta je verzija sada aktivna."
+      }
     }
   },
   "captcha": {
@@ -4882,7 +4900,9 @@
     "info": {
       "gtin_free": "Još nema putovnice s ovim barkodom — vi ste prvi.",
       "proposed": "Vaša je izmjena poslana proizvođaču.",
-      "saved": "Spremljeno."
+      "saved": "Spremljeno.",
+      "queued": "Poslano na odobrenje: {blocks}. Bit će primijenjeno nakon što recenzenti odobre.",
+      "queued_partial": "Spremljeno. Poslano na odobrenje: {blocks} — bit će primijenjeno nakon što recenzenti odobre."
     },
     "offerHeading": "Vaša ponuda",
     "stockHeading": "Vaše zalihe",
@@ -5329,6 +5349,101 @@
       },
       "inviteSent": "Pozivnica poslana. Čeka odgovor 14 dana.",
       "formNote": "Sudjelujete u ovoj putovnici i ovi su vam blokovi otvoreni: {blocks}. Ostalo je prikazano samo informativno — vlasnik putovnice to uređuje."
+    },
+    "approval": {
+      "heading": "Odobravanje bloka",
+      "title": "Odobravanje bloka i verzije",
+      "subtitle": "Izmjene bloka s dodijeljenim odobriteljem najprije idu njemu. Nakon što se odobri zadnji korak, verzija se zaključava vlastitim hashom.",
+      "backToPassport": "Natrag na putovnicu",
+      "under": "U odobravanju: {blocks}",
+      "none": "Nijedan blok još nema odobritelje, pa se uređivanja spremaju odmah.",
+      "waiting": "Čeka odluku: {count}",
+      "open": "Otvoriti odobravanje bloka",
+      "queueTitle": "Čeka odluku",
+      "queueEmpty": "Ništa ne čeka odluku.",
+      "changeMeta": "{author} · {at} · korak {step} od {total}",
+      "changeClosedMeta": "{author} · {at}",
+      "stepNo": "Korak {step}",
+      "approveStep": "Odobriti i proslijediti na sljedeći korak",
+      "approveLock": "Odobriti i zaključati verziju",
+      "returnStart": "Vratiti s komentarom",
+      "returnConfirm": "Vratiti",
+      "commentLabel": "Što treba ispraviti",
+      "withdraw": "Povući moje uređivanje",
+      "cancel": "Odustati",
+      "noDecider": "Nitko ne može ovo odobriti: jedini odobritelj u ovom koraku je autor. Vlasnik tvrtke može dodijeliti drugu osobu.",
+      "approversTitle": "Tko odobrava",
+      "approversHint": "Samo vlasnik tvrtke dodjeljuje odobritelje: to je dodjeljivanje prava, a ne uređivanje podataka. Više osoba u jednom koraku znači da je dovoljna bilo koja od njih; posljednji korak zaključava verziju.",
+      "approversEmpty": "Nije dodijeljen nijedan odobritelj, pa se uređivanja svakog bloka spremaju odmah.",
+      "assignTitle": "Dodijeliti odobritelja",
+      "identifierLabel": "Korisničko ime ili e-pošta",
+      "identifierPlaceholder": "korisničko ime",
+      "blockLabel": "Blok",
+      "stepLabel": "Korak odobravanja",
+      "stepHint": "Prvo se pregledava korak 1. Najviši korak zaključava verziju.",
+      "daysLabel": "Vrijedi, dana",
+      "daysPlaceholder": "ostaviti prazno bez ograničenja",
+      "selfApproveLabel": "Dopustiti ovoj osobi da odobrava vlastita uređivanja",
+      "selfApproveHint": "Zadano isključeno: pravilo četiri oka znači da autor ne odobrava vlastito uređivanje.",
+      "assignSubmit": "Dodijeliti",
+      "revokeStart": "Opozvati",
+      "revokeConfirm": "Opozvati pravo",
+      "revokeReasonLabel": "Razlog opoziva",
+      "revokedReason": "Opozvano: {reason}",
+      "selfApproveOn": "može odobriti vlastite izmjene",
+      "notLive": "više nije na snazi",
+      "until": "do {date}",
+      "closedTitle": "Ranije odlučeno",
+      "versionsTitle": "Zaključane verzije",
+      "versionsHint": "Svaka odobrena verzija čuva svoju snimku, svog autora, odluke i hash povezan s prethodnom.",
+      "versionsEmpty": "Još nijedna verzija nije zaključana.",
+      "versionNo": "verzija {version}",
+      "versionMeta": "{author}, {company} · {at}",
+      "aiVerdict": "AI provjera pri slanju: {verdict}",
+      "chainNote": "Hash se izračunava i pohranjuje ovdje. Ne zapisuje se u pametni ugovor: platforma još nije poslala nijednu transakciju.",
+      "exportCsv": "Preuzmi zapisnik verzija (CSV)",
+      "exportForbidden": "Možete čitati zapisnik, ali za preuzimanje je potrebno pravo uređivanja putovnica.",
+      "status": {
+        "PENDING": "čeka odluku",
+        "APPROVED": "odobreno, verzija zaključana",
+        "CHANGES_REQUESTED": "vraćeno radi izmjena",
+        "WITHDRAWN": "povučeno od autora",
+        "SUPERSEDED": "zamijenjeno novijom izmjenom"
+      },
+      "decision": {
+        "APPROVED": "odobreno",
+        "CHANGES_REQUESTED": "vraćeno"
+      },
+      "blocked": {
+        "not_approver": "Niste recenzent ovog bloka.",
+        "wrong_step": "Vaš red dolazi u kasnijem koraku.",
+        "self_approval": "Vi ste napisali ovu izmjenu, stoga je netko drugi mora odobriti.",
+        "not_pending": "O ovoj izmjeni već je odlučeno."
+      },
+      "error": {
+        "unauth": "Prijavite se ponovno.",
+        "not_found": "Ovaj zapis više ne postoji.",
+        "owner_only": "Samo vlasnik tvrtke dodjeljuje recenzente.",
+        "forbidden": "Nemate pravo to učiniti.",
+        "not_steward": "Ova putovnica pripada drugoj tvrtki.",
+        "block_invalid": "Odaberite blok s popisa.",
+        "step_invalid": "Korak mora biti cijeli broj od 1 do 5.",
+        "days_invalid": "Unesite broj dana, od 1 do 730, ili ostavite polje prazno.",
+        "identifier_required": "Unesite korisničko ime ili e-mail.",
+        "user_not_found": "Nitko s tim korisničkim imenom ili e-mailom.",
+        "not_team_member": "Ova osoba nije u vašem timu. Najprije je pozovite u tvrtku.",
+        "too_many": "Previše recenzenata na ovoj putovnici.",
+        "already_revoked": "Ovo je pravo već opozvano.",
+        "reason_required": "Ukratko navedite zašto ga opozivate.",
+        "comment_required": "Navedite što treba popraviti.",
+        "not_approver": "Niste recenzent ovog bloka.",
+        "wrong_step": "Vaš red dolazi u kasnijem koraku.",
+        "self_approval": "Vi ste napisali ovu izmjenu, stoga ju mora odobriti netko drugi.",
+        "not_pending": "O ovoj izmjeni je već odlučeno.",
+        "not_author": "Samo autor može povući izmjenu.",
+        "patch_invalid": "Spremljena izmjena više se ne može pročitati. Molimo izradite je ponovno.",
+        "failed": "Nije moguće spremiti."
+      }
     }
   },
   "scanner": {
@@ -5818,7 +5933,15 @@
       "PRODUCT_MEMBER_JOINED": "Pridružen putovnici kao sudionik",
       "PRODUCT_MEMBER_BLOCKS": "Promijenjeni blokovi sudionika",
       "PRODUCT_MEMBER_REVOKED": "Opozvan pristup sudionika",
-      "PRODUCT_MEMBER_LEFT": "Napustio putovnicu"
+      "PRODUCT_MEMBER_LEFT": "Napustio putovnicu",
+      "BLOCK_APPROVER_SET": "Recenzent bloka dodijeljen",
+      "BLOCK_APPROVER_REVOKED": "Recenzent bloka opozvan",
+      "BLOCK_CHANGE_QUEUED": "Izmjena bloka poslana na odobrenje",
+      "BLOCK_CHANGE_APPROVED": "Izmjena bloka odobrena u koraku",
+      "BLOCK_CHANGE_RETURNED": "Izmjena bloka vraćena na doradu",
+      "BLOCK_CHANGE_WITHDRAWN": "Izmjena bloka povučena od strane autora",
+      "BLOCK_VERSION_LOCKED": "Verzija bloka zaključana",
+      "BLOCK_VERSIONS_EXPORTED": "Dnevnik verzija bloka izvezen"
     }
   },
   "cabinetTasks": {

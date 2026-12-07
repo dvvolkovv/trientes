@@ -8,6 +8,7 @@ import { stewardCompanyId } from "@/lib/products/notify";
 import { passportMembership } from "@/lib/products/editor-company";
 import { canInviteMembers } from "@/lib/products/members";
 import { readProductInvites, readProductMembers } from "@/lib/products/member-read";
+import { readLiveApprovers } from "@/lib/products/approval-read";
 import { MembersManager } from "@/components/product/members-manager";
 import { MemberSelfBlock } from "@/components/product/member-self";
 import { readProductHistory, readPendingRevisions } from "@/lib/products/read";
@@ -92,6 +93,11 @@ export default async function CompanyProductEditor({
   // Участие в паспорте (слайс ED): подключённое стюардом предприятие правит открытые ему
   // блоки — и видит паспорт, даже если он ещё черновик, потому что звали его помочь.
   const membership = product ? await passportMembership(product.id, company.id) : null;
+  // Блоки с живой очередью согласования и число ждущих заявок (слайс EE).
+  const approvalBlocks = product ? (await readLiveApprovers(product.id)).blocks : [];
+  const approvalPending = product
+    ? await prisma.productBlockChange.count({ where: { productId: product.id, status: "PENDING" } })
+    : 0;
   // Чужой черновик этот экран не показывает вовсе: иначе его имя светилось бы в
   // хлебных крошках, хотя снаружи паспорта нет (слайс DH).
   if (product && product.publishedAt === null && stewardCompanyId(product) !== company.id && !membership) {
@@ -603,6 +609,30 @@ export default async function CompanyProductEditor({
             />
           ) : null}
           <p className="mt-3 text-[12px] text-muted">{t("variants.inherits")}</p>
+        </section>
+      ) : null}
+
+      {product ? (
+        <section className="mt-10 border border-hairline rounded-lg p-4">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("approval.heading")}</h2>
+          {/* Указатель, а не калитка (ТЗ 13.3, слайс EE): правка блока под согласованием
+              уедет модератору, и об этом надо сказать **до** сохранения, а не после. */}
+          <p className="text-[13px] text-muted">
+            {approvalBlocks.length > 0
+              ? t("approval.under", { blocks: approvalBlocks.map((b) => t(`blocks.${b}`)).join(" · ") })
+              : t("approval.none")}
+          </p>
+          {approvalPending > 0 ? (
+            <p className="mt-2 text-[13px] font-semibold text-accent">
+              {t("approval.waiting", { count: approvalPending })}
+            </p>
+          ) : null}
+          <Link
+            href={`/${locale}/cabinet/companies/${company.id}/products/${product.id}/approval`}
+            className="mt-3 inline-block text-[13px] underline"
+          >
+            {t("approval.open")}
+          </Link>
         </section>
       ) : null}
 

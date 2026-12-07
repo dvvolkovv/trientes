@@ -4131,6 +4131,24 @@
         "subject": "Acceso a \"{product}\" revocado",
         "text": "Tu acceso al pasaporte \"{product}\" fue revocado. Motivo: {reason}"
       }
+    },
+    "blockApproval": {
+      "queued": {
+        "subject": "Hay una edición a la espera de tu decisión: {name}",
+        "body": "El bloque “{block}” del pasaporte “{name}” tiene una edición a la espera de tu aprobación."
+      },
+      "approved": {
+        "subject": "Tu edición superó un paso: {name}",
+        "body": "El bloque “{block}” del pasaporte “{name}” superó un paso de aprobación."
+      },
+      "changes_requested": {
+        "subject": "Tu edición fue devuelta: {name}",
+        "body": "El bloque “{block}” del pasaporte “{name}” fue devuelto para realizar cambios. Comentario: {comment}"
+      },
+      "locked": {
+        "subject": "La versión está bloqueada: {name}",
+        "body": "El bloque “{block}” del pasaporte “{name}” fue aprobado y su versión ahora es la activa."
+      }
     }
   },
   "captcha": {
@@ -4882,7 +4900,9 @@
     "info": {
       "gtin_free": "Aún no hay un pasaporte con este código de barras — eres el primero.",
       "proposed": "Tu edición fue enviada al fabricante.",
-      "saved": "Guardado."
+      "saved": "Guardado.",
+      "queued": "Enviado para aprobación: {blocks}. Se aplicará cuando los revisores lo firmen.",
+      "queued_partial": "Guardado. Enviado para aprobación: {blocks} — se aplicará cuando los revisores den el visto bueno."
     },
     "offerHeading": "Tu oferta",
     "stockHeading": "Tu inventario",
@@ -5329,6 +5349,101 @@
       },
       "inviteSent": "Invitación enviada. Espera respuesta durante 14 días.",
       "formNote": "Participas en este pasaporte y estos bloques están abiertos para ti: {blocks}. El resto se muestra solo como referencia — lo edita el propietario del pasaporte."
+    },
+    "approval": {
+      "heading": "Aprobación de bloques",
+      "title": "Aprobación de bloques y versiones",
+      "subtitle": "Las ediciones de un bloque con revisores asignados les llegan primero. Cuando el último paso da el visto bueno, la versión se bloquea con su propio hash.",
+      "backToPassport": "Volver al pasaporte",
+      "under": "En aprobación: {blocks}",
+      "none": "Ningún bloque tiene revisores aún, por lo que las ediciones se guardan de inmediato.",
+      "waiting": "En espera de una decisión: {count}",
+      "open": "Abrir aprobación de bloques",
+      "queueTitle": "En espera de una decisión",
+      "queueEmpty": "No hay nada en espera de una decisión.",
+      "changeMeta": "{author} · {at} · paso {step} de {total}",
+      "changeClosedMeta": "{author} · {at}",
+      "stepNo": "Paso {step}",
+      "approveStep": "Aprobar y pasar al siguiente paso",
+      "approveLock": "Aprobar y bloquear la versión",
+      "returnStart": "Devolver con un comentario",
+      "returnConfirm": "Devolver",
+      "commentLabel": "Qué hay que corregir",
+      "withdraw": "Retirar mi edición",
+      "cancel": "Cancelar",
+      "noDecider": "Nadie puede dar el visto bueno: el único revisor en este paso es el autor. El propietario de la empresa puede asignar a una segunda persona.",
+      "approversTitle": "Quién da el visto bueno",
+      "approversHint": "Solo el propietario de la empresa asigna revisores: esto es otorgar un derecho, no editar datos. Varias personas en un paso significa que cualquiera de ellas basta; el último paso bloquea la versión.",
+      "approversEmpty": "No hay ningún revisor asignado, por lo que las ediciones de cada bloque se guardan de inmediato.",
+      "assignTitle": "Asignar un revisor",
+      "identifierLabel": "Nombre de usuario o correo electrónico",
+      "identifierPlaceholder": "nombre de usuario",
+      "blockLabel": "Bloque",
+      "stepLabel": "Paso de aprobación",
+      "stepHint": "El paso 1 se revisa primero. El paso más alto bloquea la versión.",
+      "daysLabel": "Válido durante, días",
+      "daysPlaceholder": "déjalo vacío para no poner límite",
+      "selfApproveLabel": "Permitir que esta persona dé el visto bueno a sus propias ediciones",
+      "selfApproveHint": "Desactivado por defecto: el principio de los cuatro ojos significa que el autor no aprueba su propia edición.",
+      "assignSubmit": "Asignar",
+      "revokeStart": "Revocar",
+      "revokeConfirm": "Revocar el derecho",
+      "revokeReasonLabel": "Motivo de la revocación",
+      "revokedReason": "Revocado: {reason}",
+      "selfApproveOn": "puede aprobar sus propias ediciones",
+      "notLive": "ya no está en vigor",
+      "until": "hasta {date}",
+      "closedTitle": "Decidido anteriormente",
+      "versionsTitle": "Versiones bloqueadas",
+      "versionsHint": "Cada versión aprobada conserva su instantánea, su autor, las decisiones y un hash encadenado a la anterior.",
+      "versionsEmpty": "Aún no se ha bloqueado ninguna versión.",
+      "versionNo": "versión {version}",
+      "versionMeta": "{author}, {company} · {at}",
+      "aiVerdict": "Comprobación de IA al enviar: {verdict}",
+      "chainNote": "El hash se calcula y se almacena aquí. No se escribe en un contrato inteligente: la plataforma aún no ha enviado ni una sola transacción.",
+      "exportCsv": "Descargar el registro de versiones (CSV)",
+      "exportForbidden": "Puedes leer el registro, pero para descargarlo necesitas el permiso para editar pasaportes.",
+      "status": {
+        "PENDING": "en espera de decisión",
+        "APPROVED": "aprobado, versión bloqueada",
+        "CHANGES_REQUESTED": "devuelto para cambios",
+        "WITHDRAWN": "retirado por el autor",
+        "SUPERSEDED": "reemplazado por una edición más reciente"
+      },
+      "decision": {
+        "APPROVED": "aprobado",
+        "CHANGES_REQUESTED": "devuelto"
+      },
+      "blocked": {
+        "not_approver": "No eres revisor de este bloque.",
+        "wrong_step": "Tu turno llega en un paso posterior.",
+        "self_approval": "Escribiste esta edición, así que otra persona debe aprobarla.",
+        "not_pending": "Esta edición ya ha sido decidida."
+      },
+      "error": {
+        "unauth": "Vuelve a iniciar sesión.",
+        "not_found": "Este registro ya no existe.",
+        "owner_only": "Solo el propietario de la empresa asigna revisores.",
+        "forbidden": "No tienes permiso para hacer esto.",
+        "not_steward": "Este pasaporte pertenece a otra empresa.",
+        "block_invalid": "Elige un bloque de la lista.",
+        "step_invalid": "El paso debe ser un número entero del 1 al 5.",
+        "days_invalid": "Introduce el número de días, del 1 al 730, o deja el campo vacío.",
+        "identifier_required": "Introduce un nombre de usuario o un correo.",
+        "user_not_found": "No hay nadie con este nombre de usuario o correo.",
+        "not_team_member": "Esta persona no está en tu equipo. Invítala a la empresa primero.",
+        "too_many": "Demasiados revisores en este pasaporte.",
+        "already_revoked": "Este derecho ya ha sido revocado.",
+        "reason_required": "Indica brevemente por qué lo revocas.",
+        "comment_required": "Indica qué hay que corregir.",
+        "not_approver": "No eres revisor de este bloque.",
+        "wrong_step": "Tu turno llega en un paso posterior.",
+        "self_approval": "Escribiste esta edición, así que otra persona debe aprobarla.",
+        "not_pending": "Esta edición ya se ha decidido.",
+        "not_author": "Solo el autor puede retirar una edición.",
+        "patch_invalid": "La edición guardada ya no se puede leer. Vuelve a crearla.",
+        "failed": "No se pudo guardar."
+      }
     }
   },
   "scanner": {
@@ -5818,7 +5933,15 @@
       "PRODUCT_MEMBER_JOINED": "Se unió a un pasaporte como participante",
       "PRODUCT_MEMBER_BLOCKS": "Bloques del participante cambiados",
       "PRODUCT_MEMBER_REVOKED": "Acceso del participante revocado",
-      "PRODUCT_MEMBER_LEFT": "Abandonó un pasaporte"
+      "PRODUCT_MEMBER_LEFT": "Abandonó un pasaporte",
+      "BLOCK_APPROVER_SET": "Revisor de bloque asignado",
+      "BLOCK_APPROVER_REVOKED": "Revisor de bloque revocado",
+      "BLOCK_CHANGE_QUEUED": "Edición de bloque enviada para aprobación",
+      "BLOCK_CHANGE_APPROVED": "Edición de bloque aprobada en un paso",
+      "BLOCK_CHANGE_RETURNED": "Edición de bloque devuelta para cambios",
+      "BLOCK_CHANGE_WITHDRAWN": "Edición de bloque retirada por el autor",
+      "BLOCK_VERSION_LOCKED": "Versión del bloque bloqueada",
+      "BLOCK_VERSIONS_EXPORTED": "Registro de versiones del bloque exportado"
     }
   },
   "cabinetTasks": {

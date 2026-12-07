@@ -176,6 +176,11 @@ model User {
   productMemberInvites     ProductMemberInvite[]    @relation("ProductMemberInviteTarget")
   productMemberInvitesSent ProductMemberInvite[]    @relation("ProductMemberInviteAuthor")
   productMembersInvited    ProductMember[]          @relation("ProductMemberInviter")
+  blockApprovals           ProductBlockApprover[]   @relation("BlockApproverUser")
+  blockApprovalsAssigned   ProductBlockApprover[]   @relation("BlockApproverAssigner")
+  blockChanges             ProductBlockChange[]     @relation("BlockChangeAuthor")
+  blockChangesClosed       ProductBlockChange[]     @relation("BlockChangeCloser")
+  blockVersions            ProductBlockVersion[]    @relation("BlockVersionAuthor")
   productAudio             ProductAudio[]           @relation("ProductAudioAuthor")
   productAiChecks          ProductAiCheck[]
   productReviews           ProductReview[]          @relation("ProductReviewAuthor")
@@ -1192,6 +1197,8 @@ model Company {
   productClaims      ProductClaim[]       @relation("ProductClaimCompany")
   productRevisions   ProductRevision[]    @relation("ProductRevisionCompany")
   productMemberships ProductMember[]      @relation("ProductMemberCompany")
+  blockChanges       ProductBlockChange[] @relation("BlockChangeCompany")
+  blockVersions      ProductBlockVersion[] @relation("BlockVersionCompany")
   warehouses         Warehouse[]
   stockMovements     StockMovement[]
   productOffers      ProductOffer[]
@@ -2820,6 +2827,9 @@ model Product {
   courseAccess  CourseAccess[]
   members       ProductMember[]
   memberInvites ProductMemberInvite[]
+  blockApprovers ProductBlockApprover[]
+  blockChanges   ProductBlockChange[]
+  blockVersions  ProductBlockVersion[]
 
   @@index([category, createdAt])
   @@index([ownerCompanyId])
@@ -5557,4 +5567,126 @@ model CourseDevice {
 
   @@unique([accessId, keyHash])
   @@index([accessId, lastSeenAt])
+}
+
+/// Согласование блоков паспорта (ТЗ WPP 13.3), слайс EE.
+enum BlockChangeStatus {
+  PENDING
+  APPROVED
+  CHANGES_REQUESTED
+  WITHDRAWN
+  /// Автор прислал новую правку того же блока: двух ждущих заявок на блок не бывает.
+  SUPERSEDED
+}
+
+/// Кто согласует правки названного блока этого паспорта. Назначает **владелец**
+/// предприятия-стюарда: это выдача прав, а не работа с данными (дословно AS и BE).
+/// Строка есть — у блока появилась очередь; строки нет — правка пишется сразу, как до
+/// слайса (правило BB не отменяется).
+model ProductBlockApprover {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User    @relation("BlockApproverUser", fields: [userId], references: [id], onDelete: Cascade)
+
+  /// Ключ блока из реестра `src/lib/products/blocks.ts`.
+  block String
+
+  /// Шаг согласования. Несколько людей на одном шаге — достаточно решения одного;
+  /// утверждает тот, чей шаг последний (отдельной роли «утверждает» нет — она
+  /// отличалась бы только местом в порядке).
+  step Int @default(1)
+
+  /// Разрешение согласовывать **свои** правки. По умолчанию запрещено — принцип четырёх
+  /// глаз; ТЗ разрешает послабление только явным решением администратора.
+  selfApprove Boolean @default(false)
+
+  /// Срок полномочий. Истёкший гасит их сам, проверкой в правиле, а не прогоном (AS).
+  expiresAt DateTime?
+
+  assignedById String?
+  assignedBy   User?   @relation("BlockApproverAssigner", fields: [assignedById], references: [id], onDelete: SetNull)
+
+  /// Отзыв строку не удаляет: кому и когда доверяли — факт (решение ED).
+  revokedAt    DateTime?
+  revokeReason String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([productId, block, userId])
+  @@index([userId, createdAt])
+  @@index([productId, block])
+}
+
+/// Правка блока, ждущая согласования. Слепок полей, а не ссылка на текущее состояние:
+/// согласующий обязан видеть то, что отправляли, а правило, добавленное после отправки,
+/// иначе обходили бы молча (приём `pendingPayload` в CC).
+model ProductBlockChange {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  companyId String
+  company   Company @relation("BlockChangeCompany", fields: [companyId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User    @relation("BlockChangeAuthor", fields: [userId], references: [id], onDelete: Cascade)
+
+  block String
+  /// [{ field, before, after }]
+  patch Json
+
+  /// Исход ИИ-проверки (DQ) на момент отправки. «Какие предложения ИИ приняты» не
+  /// хранится, потому что предложений по полям в проекте нет вовсе (решение DQ).
+  aiVerdict String?
+
+  status BlockChangeStatus @default(PENDING)
+  /// Шаг, который ждёт решения сейчас.
+  step   Int               @default(1)
+  /// [{ step, userId, name, at, decision, comment }] — неизменяемый след согласования.
+  decisions Json @default("[]")
+
+  comment    String?
+  closedAt   DateTime?
+  closedById String?
+  closedBy   User?     @relation("BlockChangeCloser", fields: [closedById], references: [id], onDelete: SetNull)
+  versionId  String?
+
+  createdAt DateTime @default(now())
+
+  @@index([productId, status])
+  @@index([companyId, createdAt])
+}
+
+/// Закреплённая версия блока: снимок, хэш и подписи. Текущее состояние по-прежнему живёт
+/// в `Product` (у него один автор), а это неизменяемая запись о том, что было утверждено.
+/// Хэш связан с предыдущим (`prevHash`) — цепочка внутри базы; **в смарт-контракт он не
+/// пишется**: ни одной транзакции проект не отправлял (решение DH).
+model ProductBlockVersion {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  block   String
+  version Int
+
+  snapshot Json
+  hash     String
+  prevHash String?
+
+  authorId  String?
+  author    User?    @relation("BlockVersionAuthor", fields: [authorId], references: [id], onDelete: SetNull)
+  companyId String?
+  company   Company? @relation("BlockVersionCompany", fields: [companyId], references: [id], onDelete: SetNull)
+
+  aiVerdict String?
+  /// Слепок шагов согласования с решениями и комментариями.
+  approvals Json @default("[]")
+  /// Пусто — блок закреплён без согласования (очереди у него не было).
+  changeId String?
+
+  createdAt DateTime @default(now())
+
+  @@unique([productId, block, version])
+  @@index([productId, createdAt])
 }

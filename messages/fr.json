@@ -4131,6 +4131,24 @@
         "subject": "Accès à « {product} » révoqué",
         "text": "Votre accès au passeport « {product} » a été révoqué. Raison : {reason}"
       }
+    },
+    "blockApproval": {
+      "queued": {
+        "subject": "Une modification attend votre décision : {name}",
+        "body": "Le bloc « {block} » du passeport « {name} » a une modification en attente de votre validation."
+      },
+      "approved": {
+        "subject": "Votre modification a franchi une étape : {name}",
+        "body": "Le bloc « {block} » du passeport « {name} » a franchi une étape de validation."
+      },
+      "changes_requested": {
+        "subject": "Votre modification a été renvoyée : {name}",
+        "body": "Le bloc « {block} » du passeport « {name} » a été renvoyé pour modifications. Commentaire : {comment}"
+      },
+      "locked": {
+        "subject": "La version est verrouillée : {name}",
+        "body": "Le bloc « {block} » du passeport « {name} » a été approuvé, et sa version est désormais celle en ligne."
+      }
     }
   },
   "captcha": {
@@ -4882,7 +4900,9 @@
     "info": {
       "gtin_free": "Aucun passeport avec ce code-barres pour le moment — vous êtes le premier.",
       "proposed": "Votre modification a été envoyée au fabricant.",
-      "saved": "Enregistré."
+      "saved": "Enregistré.",
+      "queued": "Envoyé pour approbation : {blocks}. Il sera appliqué une fois que les examinateurs l'auront validé",
+      "queued_partial": "Enregistré. Envoyé pour approbation : {blocks} — il sera appliqué une fois que les examinateurs l'auront validé"
     },
     "offerHeading": "Votre offre",
     "stockHeading": "Votre stock",
@@ -5329,6 +5349,101 @@
       },
       "inviteSent": "Invitation envoyée. Elle attend une réponse pendant 14 jours.",
       "formNote": "Vous participez à ce passeport, et ces blocs vous sont ouverts : {blocks}. Le reste est affiché à titre de référence uniquement — le propriétaire du passeport le modifie."
+    },
+    "approval": {
+      "heading": "Approbation des blocs",
+      "title": "Approbation des blocs et versions",
+      "subtitle": "Les modifications d’un bloc avec des réviseurs désignés leur sont d’abord envoyées. Une fois la dernière étape validée, la version est verrouillée avec son propre hash.",
+      "backToPassport": "Retour au passeport",
+      "under": "En cours d’approbation : {blocks}",
+      "none": "Aucun bloc n’a encore de réviseurs désignés, donc les modifications sont enregistrées immédiatement.",
+      "waiting": "En attente d’une décision : {count}",
+      "open": "Ouvrir l’approbation des blocs",
+      "queueTitle": "En attente d’une décision",
+      "queueEmpty": "Rien n’est en attente d’une décision.",
+      "changeMeta": "{author} · {at} · étape {step} sur {total}",
+      "changeClosedMeta": "{author} · {at}",
+      "stepNo": "Étape {step}",
+      "approveStep": "Approuver et passer à l’étape suivante",
+      "approveLock": "Approuver et verrouiller la version",
+      "returnStart": "Renvoyer avec un commentaire",
+      "returnConfirm": "Renvoyer",
+      "commentLabel": "Ce qui doit être corrigé",
+      "withdraw": "Retirer ma modification",
+      "cancel": "Annuler",
+      "noDecider": "Personne ne peut valider : l’unique réviseur à cette étape est l’auteur. Le propriétaire de l’entreprise peut désigner une deuxième personne.",
+      "approversTitle": "Qui valide",
+      "approversHint": "Seul le propriétaire de l’entreprise désigne les réviseurs : il s’agit d’accorder un droit, pas de modifier des données. Plusieurs personnes à une étape signifie que n’importe laquelle suffit ; la dernière étape verrouille la version.",
+      "approversEmpty": "Aucun réviseur n’est désigné, donc les modifications de chaque bloc sont enregistrées immédiatement.",
+      "assignTitle": "Désigner un réviseur",
+      "identifierLabel": "Nom d’utilisateur ou e‑mail",
+      "identifierPlaceholder": "nom d’utilisateur",
+      "blockLabel": "Bloc",
+      "stepLabel": "Étape d’approbation",
+      "stepHint": "L’étape 1 est examinée en premier. L’étape la plus élevée verrouille la version.",
+      "daysLabel": "Valide pendant, jours",
+      "daysPlaceholder": "laissez vide pour aucune limite",
+      "selfApproveLabel": "Autoriser cette personne à valider ses propres modifications",
+      "selfApproveHint": "Désactivé par défaut : le principe des quatre yeux signifie que l’auteur n’approuve pas sa propre modification.",
+      "assignSubmit": "Désigner",
+      "revokeStart": "Révoquer",
+      "revokeConfirm": "Révoquer le droit",
+      "revokeReasonLabel": "Raison de la révocation",
+      "revokedReason": "Révoqué : {reason}",
+      "selfApproveOn": "peut valider ses propres modifications",
+      "notLive": "n'est plus en vigueur",
+      "until": "jusqu'au {date}",
+      "closedTitle": "Décidé plus tôt",
+      "versionsTitle": "Versions verrouillées",
+      "versionsHint": "Chaque version approuvée conserve sa capture, son auteur, les décisions et un hachage chaîné à la précédente.",
+      "versionsEmpty": "Aucune version n'a encore été verrouillée.",
+      "versionNo": "version {version}",
+      "versionMeta": "{author}, {company} · {at}",
+      "aiVerdict": "Contrôle IA à la soumission : {verdict}",
+      "chainNote": "Le hachage est calculé et stocké ici. Il n'est pas écrit dans un smart contract : la plateforme n'a encore envoyé aucune transaction.",
+      "exportCsv": "Télécharger le journal des versions (CSV)",
+      "exportForbidden": "Vous pouvez lire le journal, mais son téléchargement nécessite le droit de modifier les passeports.",
+      "status": {
+        "PENDING": "en attente d'une décision",
+        "APPROVED": "approuvé, version verrouillée",
+        "CHANGES_REQUESTED": "renvoyé pour modifications",
+        "WITHDRAWN": "retiré par l'auteur",
+        "SUPERSEDED": "remplacé par une modification plus récente"
+      },
+      "decision": {
+        "APPROVED": "approuvé",
+        "CHANGES_REQUESTED": "renvoyé"
+      },
+      "blocked": {
+        "not_approver": "Vous n'êtes pas réviseur de ce bloc.",
+        "wrong_step": "Votre tour vient à une étape ultérieure.",
+        "self_approval": "Vous avez rédigé cette modification, donc quelqu'un d'autre doit la valider.",
+        "not_pending": "Une décision a déjà été prise pour cette modification."
+      },
+      "error": {
+        "unauth": "Veuillez vous reconnecter.",
+        "not_found": "Cet enregistrement n'existe plus.",
+        "owner_only": "Seul le propriétaire de l'entreprise assigne les réviseurs.",
+        "forbidden": "Vous n'avez pas le droit de faire cela.",
+        "not_steward": "Ce passeport appartient à une autre entreprise.",
+        "block_invalid": "Choisissez un bloc dans la liste.",
+        "step_invalid": "L'étape doit être un nombre entier de 1 à 5.",
+        "days_invalid": "Saisissez le nombre de jours, de 1 à 730, ou laissez le champ vide.",
+        "identifier_required": "Entrez un nom d'utilisateur ou un e-mail.",
+        "user_not_found": "Personne avec ce nom d'utilisateur ou cet e-mail.",
+        "not_team_member": "Cette personne ne fait pas partie de votre équipe. Invitez-la d'abord dans l'entreprise.",
+        "too_many": "Trop de réviseurs sur ce passeport.",
+        "already_revoked": "Ce droit a déjà été révoqué.",
+        "reason_required": "Indiquez brièvement pourquoi vous le révoquez.",
+        "comment_required": "Indiquez ce qui doit être corrigé.",
+        "not_approver": "Vous n'êtes pas un validateur de ce bloc",
+        "wrong_step": "Votre tour viendra à une étape ultérieure",
+        "self_approval": "Vous avez rédigé cette modification, donc quelqu'un d'autre doit la valider",
+        "not_pending": "Cette modification a déjà été décidée",
+        "not_author": "Seul l'auteur peut retirer une modification",
+        "patch_invalid": "La modification enregistrée n'est plus lisible. Veuillez la refaire",
+        "failed": "Enregistrement impossible"
+      }
     }
   },
   "scanner": {
@@ -5818,7 +5933,15 @@
       "PRODUCT_MEMBER_JOINED": "A rejoint un passeport en tant que participant",
       "PRODUCT_MEMBER_BLOCKS": "Blocs du participant modifiés",
       "PRODUCT_MEMBER_REVOKED": "Accès du participant révoqué",
-      "PRODUCT_MEMBER_LEFT": "A quitté un passeport"
+      "PRODUCT_MEMBER_LEFT": "A quitté un passeport",
+      "BLOCK_APPROVER_SET": "Validateur de bloc attribué",
+      "BLOCK_APPROVER_REVOKED": "Validateur de bloc révoqué",
+      "BLOCK_CHANGE_QUEUED": "Modification du bloc envoyée pour approbation",
+      "BLOCK_CHANGE_APPROVED": "Modification du bloc approuvée à une étape",
+      "BLOCK_CHANGE_RETURNED": "Modification du bloc renvoyée pour modifications",
+      "BLOCK_CHANGE_WITHDRAWN": "Modification du bloc retirée par l'auteur",
+      "BLOCK_VERSION_LOCKED": "Version du bloc verrouillée",
+      "BLOCK_VERSIONS_EXPORTED": "Journal des versions du bloc exporté"
     }
   },
   "cabinetTasks": {

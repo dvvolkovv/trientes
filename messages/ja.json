@@ -4131,6 +4131,24 @@
         "subject": "「{product}」へのアクセスが取り消されました",
         "text": "パスポート「{product}」へのあなたのアクセスは取り消されました。理由: {reason}"
       }
+    },
+    "blockApproval": {
+      "queued": {
+        "subject": "承認待ちの編集: {name}",
+        "body": "パスポート“{name}”のブロック“{block}”に、あなたの承認待ちの編集があります。"
+      },
+      "approved": {
+        "subject": "あなたの編集がステップを通過しました: {name}",
+        "body": "パスポート“{name}”のブロック“{block}”が承認ステップを通過しました。"
+      },
+      "changes_requested": {
+        "subject": "あなたの編集が差し戻されました: {name}",
+        "body": "パスポート“{name}”のブロック“{block}”は修正のため差し戻されました。コメント: {comment}"
+      },
+      "locked": {
+        "subject": "バージョンがロックされました: {name}",
+        "body": "パスポート“{name}”のブロック“{block}”が承認され、そのバージョンが現在の公開版になりました。"
+      }
     }
   },
   "captcha": {
@@ -4882,7 +4900,9 @@
     "info": {
       "gtin_free": "このバーコードのパスポートはまだありません — あなたが最初です。",
       "proposed": "あなたの編集はメーカーに送信されました.",
-      "saved": "保存しました。"
+      "saved": "保存しました。",
+      "queued": "承認に送信済み: {blocks}。レビュアーが承認すると適用されます。",
+      "queued_partial": "保存しました。承認に送信済み: {blocks} — レビュアーが承認すると適用されます。"
     },
     "offerHeading": "あなたのオファー",
     "stockHeading": "あなたの在庫",
@@ -5329,6 +5349,101 @@
       },
       "inviteSent": "招待を送信しました. 14日間、回答を待ちます.",
       "formNote": "あなたはこのパスポートに参加しており、次のブロックがあなたに開放されています: {blocks}。残りは参照用に表示されるのみで—パスポートの所有者が編集します。"
+    },
+    "approval": {
+      "heading": "ブロック承認",
+      "title": "ブロック承認とバージョン",
+      "subtitle": "レビュアーが割り当てられたブロックへの編集は、まず彼らに送られます。最終ステップが承認すると、そのバージョンは独自のハッシュでロックされます。",
+      "backToPassport": "パスポートに戻る",
+      "under": "承認中: {blocks}",
+      "none": "まだどのブロックにもレビュアーがいないため、編集はすぐに保存されます。",
+      "waiting": "決定待ち: {count}",
+      "open": "ブロック承認を開く",
+      "queueTitle": "決定待ち",
+      "queueEmpty": "決定待ちのものはありません。",
+      "changeMeta": "{author} · {at} · ステップ {step}/{total}",
+      "changeClosedMeta": "{author} · {at}",
+      "stepNo": "ステップ {step}",
+      "approveStep": "承認して次のステップへ進む",
+      "approveLock": "承認してバージョンをロックする",
+      "returnStart": "コメントを付けて差し戻す",
+      "returnConfirm": "差し戻す",
+      "commentLabel": "修正が必要な点",
+      "withdraw": "自分の編集を取り下げる",
+      "cancel": "キャンセル",
+      "noDecider": "このステップの唯一のレビュアーが作成者のため、承認可能な人がいません。会社オーナーが二人目を割り当てできます。",
+      "approversTitle": "承認者",
+      "approversHint": "レビュアーを割り当てできるのは会社オーナーのみです。これは権限の付与であり、データの編集ではありません。同一ステップに複数人いる場合はそのうち誰か一人で十分で、最終ステップがバージョンをロックします。",
+      "approversEmpty": "レビュアーが割り当てられていないため、すべてのブロックへの編集はすぐに保存されます。",
+      "assignTitle": "レビュアーを割り当てる",
+      "identifierLabel": "ユーザー名またはメール",
+      "identifierPlaceholder": "ユーザー名",
+      "blockLabel": "ブロック",
+      "stepLabel": "承認ステップ",
+      "stepHint": "ステップ1が最初にレビューされます。最も高いステップがバージョンをロックします。",
+      "daysLabel": "有効期間（日）",
+      "daysPlaceholder": "制限なしは空のままにする",
+      "selfApproveLabel": "この人が自分の編集を承認できるようにする",
+      "selfApproveHint": "既定ではオフ: フォーアイズ原則により、作成者は自分の編集を承認しない。",
+      "assignSubmit": "割り当て",
+      "revokeStart": "取り消す",
+      "revokeConfirm": "権限を取り消す",
+      "revokeReasonLabel": "取り消しの理由",
+      "revokedReason": "取り消し: {reason}",
+      "selfApproveOn": "自分の編集を承認可能",
+      "notLive": "もはや有効ではない",
+      "until": "{date} まで",
+      "closedTitle": "以前に決定済み",
+      "versionsTitle": "ロック済みバージョン",
+      "versionsHint": "承認された各バージョンは、そのスナップショット、作成者、決定内容、前のものに連なるハッシュを保持します。",
+      "versionsEmpty": "まだロックされたバージョンはありません。",
+      "versionNo": "バージョン {version}",
+      "versionMeta": "{author}, {company} · {at}",
+      "aiVerdict": "提出時のAIチェック: {verdict}",
+      "chainNote": "ハッシュはここで計算され保存されます。スマートコントラクトには書き込まれません: プラットフォームはまだ1件もトランザクションを送信していません。",
+      "exportCsv": "バージョンのログをダウンロード (CSV)",
+      "exportForbidden": "ログは閲覧できますが、ダウンロードにはパスポートの編集権限が必要です。",
+      "status": {
+        "PENDING": "決定待ち",
+        "APPROVED": "承認済み、バージョンをロック",
+        "CHANGES_REQUESTED": "差し戻し",
+        "WITHDRAWN": "作成者により撤回",
+        "SUPERSEDED": "新しい編集に置き換え"
+      },
+      "decision": {
+        "APPROVED": "承認",
+        "CHANGES_REQUESTED": "差し戻し"
+      },
+      "blocked": {
+        "not_approver": "あなたはこのブロックのレビュアーではありません。",
+        "wrong_step": "あなたの番は後のステップです。",
+        "self_approval": "この編集はあなたが作成したため、他の人が承認する必要があります。",
+        "not_pending": "この編集はすでに決定済みです。"
+      },
+      "error": {
+        "unauth": "もう一度サインインしてください。",
+        "not_found": "このレコードはもう存在しません。",
+        "owner_only": "レビュアーを割り当てできるのは会社のオーナーのみです。",
+        "forbidden": "この操作を行う権限がありません。",
+        "not_steward": "このパスポートは別の会社のものです。",
+        "block_invalid": "リストからブロックを選択してください。",
+        "step_invalid": "ステップは1〜5の整数である必要があります。",
+        "days_invalid": "日数を1〜730で入力するか、空欄のままにしてください。",
+        "identifier_required": "ユーザー名またはメールアドレスを入力してください。",
+        "user_not_found": "このユーザー名またはメールアドレスの該当者はいません.",
+        "not_team_member": "この人物はあなたのチームにいません。まず会社に招待してください。",
+        "too_many": "このパスポートにはレビュアーが多すぎます。",
+        "already_revoked": "この権限はすでに取り消されています。",
+        "reason_required": "取り消す理由を簡潔に記入してください。",
+        "comment_required": "何を修正すべきかを書いてください。",
+        "not_approver": "あなたはこのブロックのレビュアーではありません。",
+        "wrong_step": "あなたの順番は後のステップです。",
+        "self_approval": "この編集を書いたのはあなたなので、他の人が承認する必要があります。",
+        "not_pending": "この編集はすでに決定済みです。",
+        "not_author": "編集を取り下げられるのは作成者のみです。",
+        "patch_invalid": "保存された編集が読み取れなくなりました。もう一度作成してください。",
+        "failed": "保存できませんでした。"
+      }
     }
   },
   "scanner": {
@@ -5818,7 +5933,15 @@
       "PRODUCT_MEMBER_JOINED": "参加者としてパスポートに参加",
       "PRODUCT_MEMBER_BLOCKS": "参加者のブロックを変更",
       "PRODUCT_MEMBER_REVOKED": "参加者のアクセスを取り消し",
-      "PRODUCT_MEMBER_LEFT": "パスポートを退出"
+      "PRODUCT_MEMBER_LEFT": "パスポートを退出",
+      "BLOCK_APPROVER_SET": "ブロックのレビュアーを割り当て",
+      "BLOCK_APPROVER_REVOKED": "ブロックのレビュアーを取り消し",
+      "BLOCK_CHANGE_QUEUED": "ブロックの編集を承認に送信",
+      "BLOCK_CHANGE_APPROVED": "ブロックの編集をステップで承認",
+      "BLOCK_CHANGE_RETURNED": "ブロックの編集を修正のため差し戻し",
+      "BLOCK_CHANGE_WITHDRAWN": "ブロックの編集を作成者が取り下げ",
+      "BLOCK_VERSION_LOCKED": "ブロックのバージョンをロック",
+      "BLOCK_VERSIONS_EXPORTED": "ブロックのバージョン履歴をエクスポート"
     }
   },
   "cabinetTasks": {
