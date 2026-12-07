@@ -4935,7 +4935,7 @@
   },
   "cabinetProducts": {
     "title": "Products",
-    "subtitle": "Passports your company created, owns or has edited.",
+    "subtitle": "Passports your company created, owns, has edited or sells.",
     "create": "Add a passport",
     "edit": "Edit",
     "open": "Open",
@@ -5876,6 +5876,12 @@
       "months": "Warranty, months",
       "terms": "Warranty terms",
       "note": "This is the manufacturer's promise about the item itself. Your own warranty and return terms are set in your offer below, and the buyer sees both."
+    },
+    "insights": {
+      "heading": "Analytics",
+      "owner": "Who sells this passport, where, at what prices, how it is rated and how often receipts get cancelled.",
+      "seller": "Your own offer: sales, prices, places and ratings.",
+      "open": "Open analytics"
     }
   },
   "scanner": {
@@ -6042,6 +6048,10 @@
     },
     "providerCancel": {
       "label": "If you cancel the class yourself"
+    },
+    "shareSales": {
+      "label": "Let the passport owner see my sales of this item",
+      "hint": "Off by default. Your revenue is yours: the manufacturer always sees what buyers see — your price, countries, shelf cities and ratings — and your sales only with this box ticked."
     }
   },
   "warehouses": {
@@ -9617,5 +9627,55 @@
       "captcha_expired": "The check has expired — assemble the mark again.",
       "failed": "Something went wrong. Try again."
     }
+  },
+  "cabinetProductInsights": {
+    "title": "Passport analytics",
+    "subtitleOwner": "Sellers of this passport, their countries and places, price range, ratings and cancelled receipts.",
+    "subtitleSeller": "Your offer only: sales, places and ratings.",
+    "range": {
+      "today": "Today",
+      "week": "7 days",
+      "month": "30 days",
+      "custom": "Custom"
+    },
+    "fromLabel": "From",
+    "toLabel": "To",
+    "apply": "Apply",
+    "timezoneNote": "Days are counted in {tz}.",
+    "timezoneMixed": "Your points are in different time zones, so analytics switched to UTC.",
+    "familyNote": "Counted together with the variants of this model. Passports: {count}",
+    "truncated": "More than {max} sale lines in this period — the numbers below cover the first {max}.",
+    "overview": "Overview",
+    "metric": {
+      "sellers": "Sellers",
+      "receipts": "Sales",
+      "cancelled": "Cancelled",
+      "rating": "Rating"
+    },
+    "noReceipts": "No sales yet",
+    "noReviews": "No ratings yet",
+    "cancelledValue": "{count} · {rate}%",
+    "ratingValue": "{avg} ★ · {count}",
+    "soldIn": "Sold in {currency}",
+    "qtyAndRevenue": "{qty} units · {revenue}",
+    "qtyOnly": "{qty} units",
+    "volumeNote": "Volume counts only what went through a Trientes till: sales a seller handled elsewhere are not visible to us, so this is a lower bound.",
+    "cancelNote": "Refunds do not exist on the platform — money is handled by the seller. What you see is the share of receipts the seller cancelled.",
+    "moneyHidden": "Revenue is hidden: it needs access to the till or to reports.",
+    "sharingNote": "Sales are counted over {sharing} of {total} sellers — the rest have not agreed to share them.",
+    "priceRange": "Price range",
+    "fromTo": "{min} — {max}",
+    "whereHeading": "Where it is sold",
+    "countriesLine": "Countries: {list}",
+    "noPlaces": "No shelves with stock right now.",
+    "sellersHeading": "Sellers",
+    "yourOfferHeading": "Your offer",
+    "noSellers": "Nobody offers this passport yet.",
+    "you": "you",
+    "sellingNow": "on sale now",
+    "notSellingNow": "not on sale now",
+    "placesLine": "Shelves: {list}",
+    "sellerSales": "Sales: {receipts} · cancelled: {cancelled}",
+    "notSharing": "This seller has not agreed to share sales figures."
   }
 }

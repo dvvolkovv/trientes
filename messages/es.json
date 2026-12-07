@@ -4935,7 +4935,7 @@
   },
   "cabinetProducts": {
     "title": "Productos",
-    "subtitle": "Pasaportes que tu empresa creó, posee o ha editado.",
+    "subtitle": "Pasaportes que su empresa creó, posee, ha editado o vende.",
     "create": "Agregar un pasaporte",
     "edit": "Editar",
     "open": "Abrir",
@@ -5876,6 +5876,12 @@
       "months": "Garantía, meses",
       "terms": "Condiciones de garantía",
       "note": "Esta es la promesa del fabricante sobre el propio artículo. Tus propias condiciones de garantía y devoluciones se establecen en tu oferta a continuación, y el comprador ve ambas."
+    },
+    "insights": {
+      "heading": "Análisis",
+      "owner": "Quién vende este pasaporte, dónde, a qué precios, cómo se valora y con qué frecuencia se cancelan los recibos.",
+      "seller": "Tu propia oferta: ventas, precios, lugares y valoraciones.",
+      "open": "Abrir analíticas"
     }
   },
   "scanner": {
@@ -6042,6 +6048,10 @@
     },
     "providerCancel": {
       "label": "Si cancelas la clase por tu cuenta"
+    },
+    "shareSales": {
+      "label": "Permitir que el propietario del pasaporte vea mis ventas de este artículo",
+      "hint": "Desactivado de forma predeterminada. Tus ingresos son tuyos: el fabricante siempre ve lo que ven los compradores — tu precio, países, ciudades en estantería y valoraciones — y tus ventas solo con esta casilla marcada."
     }
   },
   "warehouses": {
@@ -9617,5 +9627,55 @@
       "captcha_expired": "La verificación ha caducado — ensambla la marca otra vez.",
       "failed": "Algo salió mal. Inténtalo de nuevo."
     }
+  },
+  "cabinetProductInsights": {
+    "title": "Analítica del pasaporte",
+    "subtitleOwner": "Vendedores de este pasaporte, sus países y lugares, rango de precios, valoraciones y recibos cancelados.",
+    "subtitleSeller": "Solo tu oferta: ventas, lugares y valoraciones.",
+    "range": {
+      "today": "Hoy",
+      "week": "7 días",
+      "month": "30 días",
+      "custom": "Personalizado"
+    },
+    "fromLabel": "Desde",
+    "toLabel": "Hasta",
+    "apply": "Aplicar",
+    "timezoneNote": "Los días se cuentan en {tz}.",
+    "timezoneMixed": "Tus puntos están en diferentes zonas horarias, por lo que las analíticas cambiaron a UTC.",
+    "familyNote": "Contado junto con las variantes de este modelo. Pasaportes: {count}",
+    "truncated": "Más de {max} líneas de venta en este período — las cifras de abajo cubren las primeras {max}.",
+    "overview": "Resumen",
+    "metric": {
+      "sellers": "Vendedores",
+      "receipts": "Ventas",
+      "cancelled": "Canceladas",
+      "rating": "Valoración"
+    },
+    "noReceipts": "Aún no hay ventas",
+    "noReviews": "Aún no hay valoraciones",
+    "cancelledValue": "{count} · {rate}%",
+    "ratingValue": "{avg} ★ · {count}",
+    "soldIn": "Vendido en {currency}",
+    "qtyAndRevenue": "{qty} unidades · {revenue}",
+    "qtyOnly": "{qty} unidades",
+    "volumeNote": "El volumen cuenta solo lo que pasó por una caja de Trientes: las ventas que un vendedor gestionó en otro lugar no nos son visibles, así que esto es un límite inferior.",
+    "cancelNote": "Los reembolsos no existen en la plataforma — el dinero lo gestiona el vendedor. Lo que ves es la proporción de recibos que el vendedor canceló.",
+    "moneyHidden": "Los ingresos están ocultos: se necesita acceso a la caja o a los informes.",
+    "sharingNote": "Las ventas se cuentan sobre {sharing} de {total} vendedores — el resto no ha aceptado compartirlas.",
+    "priceRange": "Rango de precios",
+    "fromTo": "{min} — {max}",
+    "whereHeading": "Dónde se vende",
+    "countriesLine": "Países: {list}",
+    "noPlaces": "No hay estantes con existencias ahora mismo.",
+    "sellersHeading": "Vendedores",
+    "yourOfferHeading": "Tu oferta",
+    "noSellers": "Nadie ofrece este pasaporte todavía.",
+    "you": "tú",
+    "sellingNow": "a la venta ahora",
+    "notSellingNow": "no a la venta ahora",
+    "placesLine": "Estantes: {list}",
+    "sellerSales": "Ventas: {receipts} · canceladas: {cancelled}",
+    "notSharing": "Este vendedor no ha aceptado compartir las cifras de ventas."
   }
 }

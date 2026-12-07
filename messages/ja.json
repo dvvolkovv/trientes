@@ -4935,7 +4935,7 @@
   },
   "cabinetProducts": {
     "title": "製品",
-    "subtitle": "貴社が作成、所有、または編集したパスポート.",
+    "subtitle": "貴社が作成、所有、編集、または販売したパスポート。",
     "create": "パスポートを追加",
     "edit": "編集",
     "open": "開く",
@@ -5876,6 +5876,12 @@
       "months": "保証（月）",
       "terms": "保証条件",
       "note": "これは商品自体に関するメーカーの約束です。あなた自身の保証と返品条件は下のオファーで設定でき、購入者は両方を確認できます。"
+    },
+    "insights": {
+      "heading": "アナリティクス",
+      "owner": "このパスポートを誰がどこでどの価格で販売しているか、評価、レシートのキャンセル頻度。",
+      "seller": "あなた自身のオファー：販売、価格、場所、評価。",
+      "open": "アナリティクスを開く"
     }
   },
   "scanner": {
@@ -6042,6 +6048,10 @@
     },
     "providerCancel": {
       "label": "あなたがクラスを自分でキャンセルする場合"
+    },
+    "shareSales": {
+      "label": "この商品の販売をパスポート所有者に公開する",
+      "hint": "デフォルトではオフです。あなたの売上はあなたのものです: メーカーは常に購入者が見るもの—あなたの価格、国、棚の都市、評価—を確認でき、あなたの売上はこのボックスにチェックを入れた場合にのみ表示されます。"
     }
   },
   "warehouses": {
@@ -9617,5 +9627,55 @@
       "captcha_expired": "確認の有効期限が切れました—もう一度マークを組み立ててください。",
       "failed": "問題が発生しました。もう一度お試しください。"
     }
+  },
+  "cabinetProductInsights": {
+    "title": "パスポートのアナリティクス",
+    "subtitleOwner": "このパスポートの販売者、その国と場所、価格帯、評価、キャンセルされたレシート。",
+    "subtitleSeller": "あなたのオファーのみ：販売、場所、評価。",
+    "range": {
+      "today": "今日",
+      "week": "7日間",
+      "month": "30日間",
+      "custom": "カスタム"
+    },
+    "fromLabel": "開始",
+    "toLabel": "終了",
+    "apply": "適用",
+    "timezoneNote": "日数は{tz}で集計されます。",
+    "timezoneMixed": "拠点が異なるタイムゾーンにあるため、アナリティクスはUTCに切り替わりました。",
+    "familyNote": "このモデルのバリアントと合わせて集計。パスポート: {count}",
+    "truncated": "この期間には{max}件を超える販売行があります—以下の数値は先頭の{max}件のみを対象としています。",
+    "overview": "概要",
+    "metric": {
+      "sellers": "販売者",
+      "receipts": "販売",
+      "cancelled": "キャンセル",
+      "rating": "評価"
+    },
+    "noReceipts": "まだ販売はありません",
+    "noReviews": "まだ評価はありません",
+    "cancelledValue": "{count} · {rate}%",
+    "ratingValue": "{avg} ★ · {count}",
+    "soldIn": "{currency}で販売",
+    "qtyAndRevenue": "{qty} 個 · {revenue}",
+    "qtyOnly": "{qty} 個",
+    "volumeNote": "取扱高はTrientesのレジを通過した分のみを計上します。販売者が他で処理した販売は当方からは見えないため、これは下限値です。",
+    "cancelNote": "本プラットフォームに返金機能はありません—資金は販売者が管理します。表示されているのは、販売者が取り消したレシートの比率です。",
+    "moneyHidden": "売上は非表示です：レジまたはレポートへのアクセスが必要です。",
+    "sharingNote": "販売数は{total}人の販売者のうち{sharing}人分で集計しています—残りは共有に同意していません。",
+    "priceRange": "価格帯",
+    "fromTo": "{min} — {max}",
+    "whereHeading": "販売場所",
+    "countriesLine": "国: {list}",
+    "noPlaces": "現在、在庫のある棚はありません。",
+    "sellersHeading": "販売者",
+    "yourOfferHeading": "あなたの出品",
+    "noSellers": "まだこのパスポートの出品はありません。",
+    "you": "あなた",
+    "sellingNow": "販売中",
+    "notSellingNow": "販売中ではない",
+    "placesLine": "棚: {list}",
+    "sellerSales": "販売件数: {receipts} · キャンセル: {cancelled}",
+    "notSharing": "この販売者は販売数の共有に同意していません。"
   }
 }

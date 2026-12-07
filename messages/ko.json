@@ -4935,7 +4935,7 @@
   },
   "cabinetProducts": {
     "title": "제품",
-    "subtitle": "귀사가 생성했거나 보유하거나 편집한 패스포트.",
+    "subtitle": "귀사가 생성했거나 소유하거나 편집했거나 판매하는 패스포트.",
     "create": "패스포트 추가",
     "edit": "편집",
     "open": "열기",
@@ -5876,6 +5876,12 @@
       "months": "보증, 개월",
       "terms": "보증 약관",
       "note": "이는 상품 자체에 대한 제조사의 약속입니다. 귀하의 보증 및 반품 약관은 아래의 오퍼에서 설정하며, 구매자는 둘 다 보게 됩니다."
+    },
+    "insights": {
+      "heading": "분석",
+      "owner": "이 패스포트를 누가 어디에서 어떤 가격으로 판매하는지, 평가는 어떤지, 영수증이 얼마나 자주 취소되는지.",
+      "seller": "내 오퍼: 판매, 가격, 장소 및 평점.",
+      "open": "분석 열기"
     }
   },
   "scanner": {
@@ -6042,6 +6048,10 @@
     },
     "providerCancel": {
       "label": "수업을 직접 취소하는 경우"
+    },
+    "shareSales": {
+      "label": "여권 소유자가 이 상품의 내 판매 내역 보기 허용",
+      "hint": "기본값은 꺼짐입니다. 수익은 온전히 당신의 것입니다: 제조사는 구매자가 보는 것만 봅니다 — 당신의 가격, 국가, 전시 도시 및 평점 — 그리고 이 상자를 선택했을 때에만 당신의 판매를 볼 수 있습니다."
     }
   },
   "warehouses": {
@@ -9617,5 +9627,55 @@
       "captcha_expired": "검사가 만료되었습니다 — 마크를 다시 맞춰 주세요.",
       "failed": "문제가 발생했습니다. 다시 시도하세요."
     }
+  },
+  "cabinetProductInsights": {
+    "title": "여권 분석",
+    "subtitleOwner": "이 여권의 판매자, 그들의 국가와 장소, 가격 범위, 평점, 취소된 영수증.",
+    "subtitleSeller": "내 오퍼만: 판매, 장소와 평점.",
+    "range": {
+      "today": "오늘",
+      "week": "7일",
+      "month": "30일",
+      "custom": "사용자 지정"
+    },
+    "fromLabel": "시작",
+    "toLabel": "종료",
+    "apply": "적용",
+    "timezoneNote": "{tz} 기준으로 일 수를 계산합니다.",
+    "timezoneMixed": "지점들이 서로 다른 표준시를 사용하여, 분석이 UTC로 전환되었습니다.",
+    "familyNote": "이 모델의 변형과 함께 합산됩니다. 패스포트: {count}",
+    "truncated": "이 기간에 판매 라인이 {max}개를 초과 — 아래 수치는 처음 {max}개만 포함합니다.",
+    "overview": "개요",
+    "metric": {
+      "sellers": "판매자",
+      "receipts": "판매",
+      "cancelled": "취소됨",
+      "rating": "평점"
+    },
+    "noReceipts": "아직 판매 없음",
+    "noReviews": "아직 평점 없음",
+    "cancelledValue": "{count} · {rate}%",
+    "ratingValue": "{avg} ★ · {count}",
+    "soldIn": "{currency}로 판매됨",
+    "qtyAndRevenue": "{qty}개 · {revenue}",
+    "qtyOnly": "{qty}개",
+    "volumeNote": "거래량은 Trientes 계산대를 거친 것만 집계됩니다: 판매자가 다른 곳에서 처리한 판매는 우리가 볼 수 없으므로 이는 하한선입니다.",
+    "cancelNote": "플랫폼에는 환불이 없습니다 — 돈은 판매자가 처리합니다. 보이는 값은 판매자가 취소한 영수증의 비율입니다.",
+    "moneyHidden": "매출은 숨겨져 있습니다: 계산대 또는 보고서에 대한 접근이 필요합니다.",
+    "sharingNote": "판매는 전체 판매자 {total}명 중 {sharing}명을 기준으로 집계됩니다 — 나머지는 공유에 동의하지 않았습니다.",
+    "priceRange": "가격 범위",
+    "fromTo": "{min} — {max}",
+    "whereHeading": "판매처",
+    "countriesLine": "국가: {list}",
+    "noPlaces": "현재 재고가 있는 선반이 없습니다.",
+    "sellersHeading": "판매자",
+    "yourOfferHeading": "내 오퍼",
+    "noSellers": "아직 이 패스포트를 제공하는 사람이 없습니다.",
+    "you": "나",
+    "sellingNow": "현재 판매 중",
+    "notSellingNow": "현재 판매하지 않음",
+    "placesLine": "선반: {list}",
+    "sellerSales": "판매: {receipts} · 취소: {cancelled}",
+    "notSharing": "이 판매자는 판매 수치 공유에 동의하지 않았습니다."
   }
 }

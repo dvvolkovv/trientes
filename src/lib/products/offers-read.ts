@@ -208,6 +208,8 @@ export async function readProductOffers(
       returnDays: true,
       returnPolicy: true,
       providerCancelTerms: true,
+      // Согласие показать продажи производителю (слайс EL): его правит та же форма.
+      shareSalesWithOwner: true,
       status: true,
       recallHoldAt: true,
       accessRevokedAt: true,
@@ -523,6 +525,8 @@ export async function readOfferForCabinet(companyId: string, productId: string) 
       returnDays: true,
       returnPolicy: true,
       providerCancelTerms: true,
+      // Согласие показать продажи производителю (слайс EL): его правит та же форма.
+      shareSalesWithOwner: true,
       status: true,
       recallHoldAt: true,
       accessRevokedAt: true,

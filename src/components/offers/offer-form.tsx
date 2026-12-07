@@ -20,6 +20,8 @@ export type OfferInitial = {
   taxPercent: string;
   saleRules: string;
   onlineUrl: string;
+  /** Согласие показать производителю свои продажи (ТЗ WPP 12.8, слайс EL). */
+  shareSalesWithOwner: boolean;
   status: "ACTIVE" | "PAUSED";
   exists: boolean;
   /** Условия абонемента (слайс DJ): пусто у любого другого типа и у безлимита. */
@@ -116,6 +118,7 @@ export function OfferForm({
   const [cashback, setCashback] = useState(initial.cashbackPercent);
   const [tax, setTax] = useState(initial.taxPercent);
   const [rules, setRules] = useState(initial.saleRules);
+  const [shareSales, setShareSales] = useState(initial.shareSalesWithOwner);
   // Страны продаж: пусто — подставляем страну предприятия. Не «везде»: продавец такого
   // не заявлял, а пустое поле у нового предложения читается как «там, где я стою».
   const [countries, setCountries] = useState<string[]>(
@@ -482,6 +485,23 @@ export function OfferForm({
         <textarea value={rules} onChange={(e) => setRules(e.target.value)} rows={3} maxLength={2000} className={field} />
       </label>
 
+      {/* Согласие показать продажи производителю (ТЗ WPP 12.8, слайс EL). Выключено по
+          умолчанию: выручка продавца — его коммерческая тайна, и платформа её хозяину
+          паспорта не обещала. Производитель всё равно видит публичное — цену, страны,
+          города полок и оценки, — а продажи только с этой галочки. */}
+      <div className="mt-4 pt-4 border-t border-hairline space-y-2">
+        <label className="flex items-start gap-3 text-[13px]">
+          <input
+            type="checkbox"
+            checked={shareSales}
+            onChange={(e) => setShareSales(e.target.checked)}
+            className="mt-0.5 h-5 w-5 shrink-0"
+          />
+          <span>{t("shareSales.label")}</span>
+        </label>
+        <p className="text-[11px] leading-snug text-muted">{t("shareSales.hint")}</p>
+      </div>
+
       {/* Страны и каналы продаж (слайс EG, ТЗ WPP 9.3). Разрешение производителя
           выдаётся по каждой стране отдельно, поэтому страны спрашиваются поштучно, а не
           «регионом» словами: регион был бы нашим толкованием его решения. */}
@@ -556,6 +576,7 @@ export function OfferForm({
                 taxPercent: tax,
                 onlineUrl: url,
                 saleRules: rules,
+                shareSalesWithOwner: shareSales,
                 passVisits,
                 passValidDays,
                 passAppliesToProductId: passAppliesTo,

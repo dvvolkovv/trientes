@@ -4935,7 +4935,7 @@
   },
   "cabinetProducts": {
     "title": "产品",
-    "subtitle": "贵公司创建、拥有或编辑过的产品护照。",
+    "subtitle": "贵公司创建、拥有、已编辑或销售的护照。",
     "create": "添加护照",
     "edit": "编辑",
     "open": "打开",
@@ -5876,6 +5876,12 @@
       "months": "保修（月）",
       "terms": "保修条款",
       "note": "这是制造商对商品本身的承诺。你在下方报价中设置你自己的保修和退货条款，买家会同时看到两者。"
+    },
+    "insights": {
+      "heading": "分析",
+      "owner": "谁在何地以何种价格销售此通行证，其评分如何，以及收据被取消的频率。",
+      "seller": "您的自有报价：销量、价格、地点和评分。",
+      "open": "打开分析"
     }
   },
   "scanner": {
@@ -6042,6 +6048,10 @@
     },
     "providerCancel": {
       "label": "如果您自行取消课程"
+    },
+    "shareSales": {
+      "label": "允许通行证所有者查看我对此商品的销量",
+      "hint": "默认关闭。你的收入归你所有：制造商始终只能看到与买家相同的内容——你的价格、国家/地区、上架城市和评分——只有在勾选此框时，他们才会看到你的销量"
     }
   },
   "warehouses": {
@@ -9617,5 +9627,55 @@
       "captcha_expired": "验证已过期——请重新放置标记。",
       "failed": "出现问题。请重试。"
     }
+  },
+  "cabinetProductInsights": {
+    "title": "通行证分析",
+    "subtitleOwner": "此通行证的卖家、其国家与地点、价格区间、评分以及被取消的收据。",
+    "subtitleSeller": "仅您的报价：销量、地点和评分。",
+    "range": {
+      "today": "今天",
+      "week": "7 天",
+      "month": "30 天",
+      "custom": "自定义"
+    },
+    "fromLabel": "自",
+    "toLabel": "至",
+    "apply": "应用",
+    "timezoneNote": "天数按 {tz} 计算。",
+    "timezoneMixed": "你的数据点位于不同时区，分析已切换到 UTC。",
+    "familyNote": "与该型号的变体合并统计。产品护照：{count}",
+    "truncated": "此期间销售行数超过 {max} — 下方数字仅覆盖前 {max} 条。",
+    "overview": "概览",
+    "metric": {
+      "sellers": "卖家",
+      "receipts": "销售",
+      "cancelled": "已取消",
+      "rating": "评分"
+    },
+    "noReceipts": "尚无销售",
+    "noReviews": "尚无评分",
+    "cancelledValue": "{count} · {rate}%",
+    "ratingValue": "{avg} ★ · {count}",
+    "soldIn": "以 {currency} 售出",
+    "qtyAndRevenue": "{qty} 件 · {revenue}",
+    "qtyOnly": "{qty} 件",
+    "volumeNote": "成交量仅统计通过 Trientes 收银台完成的部分：卖家在其他地方处理的销售对我们不可见，因此这是下限。",
+    "cancelNote": "平台上不存在退款——资金由卖家处理。你看到的是卖家取消的订单占比。",
+    "moneyHidden": "营收已隐藏：需要收银台或报表的访问权限。",
+    "sharingNote": "销售统计覆盖 {total} 位卖家中的 {sharing} 位——其余尚未同意共享。",
+    "priceRange": "价格范围",
+    "fromTo": "{min} — {max}",
+    "whereHeading": "销售地点",
+    "countriesLine": "国家/地区：{list}",
+    "noPlaces": "目前没有有库存的货架。",
+    "sellersHeading": "卖家",
+    "yourOfferHeading": "您的报价",
+    "noSellers": "尚无人提供此护照。",
+    "you": "你",
+    "sellingNow": "正在销售",
+    "notSellingNow": "当前未销售",
+    "placesLine": "货架：{list}",
+    "sellerSales": "销售：{receipts} · 取消：{cancelled}",
+    "notSharing": "该卖家尚未同意共享销售数据。"
   }
 }

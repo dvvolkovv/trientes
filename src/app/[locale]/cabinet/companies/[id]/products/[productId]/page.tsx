@@ -9,6 +9,7 @@ import { passportMembership } from "@/lib/products/editor-company";
 import { canInviteMembers } from "@/lib/products/members";
 import { readProductInvites, readProductMembers } from "@/lib/products/member-read";
 import { readLiveApprovers } from "@/lib/products/approval-read";
+import { insightsActor } from "@/lib/products/insights";
 import { MembersManager } from "@/components/product/members-manager";
 import { MemberSelfBlock } from "@/components/product/member-self";
 import { AccessManager } from "@/components/product/access-manager";
@@ -107,6 +108,16 @@ export default async function CompanyProductEditor({
   const approvalPending = product
     ? await prisma.productBlockChange.count({ where: { productId: product.id, status: "PENDING" } })
     : 0;
+  // Кто вправе читать аналитику паспорта (слайс EL, ТЗ WPP 12.8): производитель — всех
+  // продавцов, продавец — только своё предложение.
+  const insightsFor = product
+    ? insightsActor(product, {
+        companyId: company.id,
+        hasOffer: (await prisma.productOffer.count({ where: { productId: product.id, companyId: company.id } })) > 0,
+        canSeeProducts: canSeeSection(permissions, "products"),
+        canSeePricing: canSeeSection(permissions, "pricing"),
+      })
+    : null;
   // Чужой черновик этот экран не показывает вовсе: иначе его имя светилось бы в
   // хлебных крошках, хотя снаружи паспорта нет (слайс DH).
   if (product && product.publishedAt === null && stewardCompanyId(product) !== company.id && !membership) {
@@ -552,6 +563,7 @@ export default async function CompanyProductEditor({
               cashbackPercent: offer?.cashbackPercent === null || offer === null ? "" : String(offer.cashbackPercent),
               taxPercent: offer?.taxPercent === null || offer === null ? "" : String(offer.taxPercent),
               saleRules: offer?.saleRules ?? "",
+              shareSalesWithOwner: offer?.shareSalesWithOwner ?? false,
               onlineUrl: offer?.onlineUrl ?? "",
               passVisits: offer?.passVisits === null || offer === null ? "" : String(offer.passVisits),
               passValidDays: offer?.passValidDays === null || offer === null ? "" : String(offer.passValidDays),
@@ -748,6 +760,23 @@ export default async function CompanyProductEditor({
             className="mt-3 inline-block text-[13px] underline"
           >
             {t("approval.open")}
+          </Link>
+        </section>
+      ) : null}
+
+      {/* Аналитика (слайс EL, ТЗ WPP 12.8) — указатель на свою страницу: чисел там много,
+          и форме правки они не место. */}
+      {product && insightsFor ? (
+        <section className="mt-10 border border-hairline rounded-lg p-4">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("insights.heading")}</h2>
+          <p className="text-[13px] text-muted">
+            {insightsFor === "OWNER" ? t("insights.owner") : t("insights.seller")}
+          </p>
+          <Link
+            href={`/${locale}/cabinet/companies/${company.id}/products/${product.id}/analytics`}
+            className="mt-3 inline-block text-[13px] underline"
+          >
+            {t("insights.open")}
           </Link>
         </section>
       ) : null}
@@ -1024,6 +1053,7 @@ async function ProductWizardScreen({
                   cashbackPercent: offer.cashbackPercent === null ? "" : String(offer.cashbackPercent),
                   taxPercent: offer.taxPercent === null ? "" : String(offer.taxPercent),
                   saleRules: offer.saleRules ?? "",
+                  shareSalesWithOwner: offer.shareSalesWithOwner,
                   onlineUrl: offer.onlineUrl ?? "",
                   passVisits: offer.passVisits === null ? "" : String(offer.passVisits),
                   passValidDays: offer.passValidDays === null ? "" : String(offer.passValidDays),

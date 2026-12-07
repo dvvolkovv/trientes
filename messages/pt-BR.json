@@ -4935,7 +4935,7 @@
   },
   "cabinetProducts": {
     "title": "Produtos",
-    "subtitle": "Passaportes que sua empresa criou, possui ou editou.",
+    "subtitle": "Passaportes que sua empresa criou, possui, editou ou vende.",
     "create": "Adicionar um passaporte",
     "edit": "Editar",
     "open": "Abrir",
@@ -5876,6 +5876,12 @@
       "months": "Garantia, meses",
       "terms": "Condições da garantia",
       "note": "Esta é a promessa do fabricante sobre o próprio item. Sua própria garantia e condições de devolução são definidas na sua oferta abaixo, e o comprador vê ambas."
+    },
+    "insights": {
+      "heading": "Análises",
+      "owner": "Quem vende este passaporte, onde, a que preços, como ele é avaliado e com que frequência recibos são cancelados.",
+      "seller": "Sua própria oferta: vendas, preços, locais e avaliações.",
+      "open": "Abrir análises"
     }
   },
   "scanner": {
@@ -6042,6 +6048,10 @@
     },
     "providerCancel": {
       "label": "Se você cancelar a aula por conta própria"
+    },
+    "shareSales": {
+      "label": "Permitir que o proprietário do passaporte veja minhas vendas deste item",
+      "hint": "Desativado por padrão. Sua receita é sua: o fabricante sempre vê o que os compradores veem — seu preço, países, cidades de prateleira e avaliações — e suas vendas somente com esta caixa marcada"
     }
   },
   "warehouses": {
@@ -9617,5 +9627,55 @@
       "captcha_expired": "A verificação expirou — monte a marca novamente.",
       "failed": "Algo deu errado. Tente novamente."
     }
+  },
+  "cabinetProductInsights": {
+    "title": "Análise de passaporte",
+    "subtitleOwner": "Vendedores deste passaporte, seus países e locais, faixa de preço, avaliações e recibos cancelados",
+    "subtitleSeller": "Apenas sua oferta: vendas, locais e avaliações",
+    "range": {
+      "today": "Hoje",
+      "week": "7 dias",
+      "month": "30 dias",
+      "custom": "Personalizado"
+    },
+    "fromLabel": "De",
+    "toLabel": "Até",
+    "apply": "Aplicar",
+    "timezoneNote": "Os dias são contados em {tz}.",
+    "timezoneMixed": "Seus pontos estão em fusos horários diferentes, portanto a análise mudou para UTC.",
+    "familyNote": "Contabilizados junto com as variantes deste modelo. Passaportes: {count}",
+    "truncated": "Mais de {max} linhas de venda neste período — os números abaixo cobrem as primeiras {max}.",
+    "overview": "Visão geral",
+    "metric": {
+      "sellers": "Vendedores",
+      "receipts": "Vendas",
+      "cancelled": "Canceladas",
+      "rating": "Avaliação"
+    },
+    "noReceipts": "Ainda não há vendas",
+    "noReviews": "Ainda sem avaliações",
+    "cancelledValue": "{count} · {rate}%",
+    "ratingValue": "{avg} ★ · {count}",
+    "soldIn": "Vendido em {currency}",
+    "qtyAndRevenue": "{qty} unidades · {revenue}",
+    "qtyOnly": "{qty} unidades",
+    "volumeNote": "O volume contabiliza apenas o que passou por um caixa Trientes: vendas que o vendedor realizou em outro lugar não são visíveis para nós, então isso é um limite inferior.",
+    "cancelNote": "Reembolsos não existem na plataforma — o dinheiro é gerenciado pelo vendedor. O que você vê é a parcela dos recibos que o vendedor cancelou.",
+    "moneyHidden": "A receita está oculta: é preciso acesso ao caixa ou aos relatórios.",
+    "sharingNote": "As vendas são contabilizadas com base em {sharing} de {total} vendedores — os demais não concordaram em compartilhá-las.",
+    "priceRange": "Faixa de preço",
+    "fromTo": "{min} — {max}",
+    "whereHeading": "Onde é vendido",
+    "countriesLine": "Países: {list}",
+    "noPlaces": "Nenhuma prateleira com estoque no momento.",
+    "sellersHeading": "Vendedores",
+    "yourOfferHeading": "Sua oferta",
+    "noSellers": "Ninguém oferece este passaporte ainda.",
+    "you": "você",
+    "sellingNow": "à venda agora",
+    "notSellingNow": "não à venda agora",
+    "placesLine": "Prateleiras: {list}",
+    "sellerSales": "Vendas: {receipts} · canceladas: {cancelled}",
+    "notSharing": "Este vendedor não concordou em compartilhar os números de vendas."
   }
 }

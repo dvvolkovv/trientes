@@ -4935,7 +4935,7 @@
   },
   "cabinetProducts": {
     "title": "Ürünler",
-    "subtitle": "Şirketinizin oluşturduğu, sahip olduğu veya düzenlediği pasaportlar.",
+    "subtitle": "Şirketinizin oluşturduğu, sahip olduğu, düzenlediği veya sattığı pasaportlar.",
     "create": "Pasaport ekle",
     "edit": "Düzenle",
     "open": "Aç",
@@ -5876,6 +5876,12 @@
       "months": "Garanti, ay",
       "terms": "Garanti koşulları",
       "note": "Bu, ürünün kendisiyle ilgili olarak üreticinin taahhüdüdür. Kendi garanti ve iade koşullarınız aşağıdaki teklifinizde belirlenir ve alıcı ikisini de görür."
+    },
+    "insights": {
+      "heading": "Analitik",
+      "owner": "Bu pasaportu kim satıyor, nerede, hangi fiyatlarla, nasıl değerlendiriliyor ve fişlerin ne sıklıkla iptal edildiği.",
+      "seller": "Kendi teklifiniz: satışlar, fiyatlar, konumlar ve derecelendirmeler.",
+      "open": "Analitiği aç"
     }
   },
   "scanner": {
@@ -6042,6 +6048,10 @@
     },
     "providerCancel": {
       "label": "Dersi kendiniz iptal ederseniz"
+    },
+    "shareSales": {
+      "label": "Pasaport sahibinin bu ürüne ait satışlarımı görmesine izin ver",
+      "hint": "Varsayılan olarak kapalı. Geliriniz size aittir: üretici, alıcıların gördüğünü her zaman görür — fiyatınızı, ülkeleri, raf şehirlerini ve derecelendirmeleri — ve satışlarınızı yalnızca bu kutu işaretliyse."
     }
   },
   "warehouses": {
@@ -9617,5 +9627,55 @@
       "captcha_expired": "Doğrulamanın süresi doldu — işareti yeniden birleştirin.",
       "failed": "Bir şeyler ters gitti. Tekrar deneyin."
     }
+  },
+  "cabinetProductInsights": {
+    "title": "Pasaport analizi",
+    "subtitleOwner": "Bu pasaportun satıcıları, ülkeleri ve yerleri, fiyat aralığı, puanlar ve iptal edilen makbuzlar.",
+    "subtitleSeller": "Yalnızca teklifiniz: satışlar, yerler ve puanlar.",
+    "range": {
+      "today": "Bugün",
+      "week": "7 gün",
+      "month": "30 gün",
+      "custom": "Özel"
+    },
+    "fromLabel": "Başlangıç",
+    "toLabel": "Bitiş",
+    "apply": "Uygula",
+    "timezoneNote": "Günler {tz} içinde sayılır.",
+    "timezoneMixed": "Noktalarınız farklı saat dilimlerinde, bu yüzden analiz UTC'ye geçti.",
+    "familyNote": "Bu modelin varyantlarıyla birlikte sayıldı. Pasaportlar: {count}",
+    "truncated": "Bu dönemde {max} satış satırından fazla — aşağıdaki sayılar ilk {max}'ini kapsar.",
+    "overview": "Genel bakış",
+    "metric": {
+      "sellers": "Satıcılar",
+      "receipts": "Satışlar",
+      "cancelled": "İptaller",
+      "rating": "Puan"
+    },
+    "noReceipts": "Henüz satış yok",
+    "noReviews": "Henüz puan yok",
+    "cancelledValue": "{count} · {rate}%",
+    "ratingValue": "{avg} ★ · {count}",
+    "soldIn": "{currency} cinsinden satıldı",
+    "qtyAndRevenue": "{qty} birim · {revenue}",
+    "qtyOnly": "{qty} birim",
+    "volumeNote": "Hacim yalnızca Trientes kasasından geçenleri sayar: bir satıcının başka yerde gerçekleştirdiği satışları göremeyiz, bu yüzden bu alt sınırdır.",
+    "cancelNote": "Platformda iade yok — parayı satıcı yönetir. Gördüğünüz, satıcının iptal ettiği makbuzların payıdır.",
+    "moneyHidden": "Gelir gizli: kasaya veya raporlara erişim gerekir.",
+    "sharingNote": "Satışlar {total} satıcının {sharing}'i üzerinden sayılıyor — geri kalanlar paylaşmayı kabul etmedi.",
+    "priceRange": "Fiyat aralığı",
+    "fromTo": "{min} — {max}",
+    "whereHeading": "Nerede satılıyor",
+    "countriesLine": "Ülkeler: {list}",
+    "noPlaces": "Şu anda stoğu olan raf yok.",
+    "sellersHeading": "Satıcılar",
+    "yourOfferHeading": "Teklifiniz",
+    "noSellers": "Henüz kimse bu pasaportu sunmuyor.",
+    "you": "siz",
+    "sellingNow": "şu anda satışta",
+    "notSellingNow": "şu anda satışta değil",
+    "placesLine": "Raflar: {list}",
+    "sellerSales": "Satışlar: {receipts} · iptal: {cancelled}",
+    "notSharing": "Bu satıcı satış rakamlarını paylaşmayı kabul etmedi."
   }
 }

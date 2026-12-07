@@ -120,6 +120,10 @@ export type OfferInput = {
   /// покупателю. Своё поле, а не приписка к `cancelPolicy`: там правила для
   /// отменяющего покупателя, здесь обязательство отменяющего продавца.
   providerCancelTerms?: string | null;
+  /// Согласие показать производителю свои продажи этого товара (ТЗ WPP 12.8, слайс EL).
+  /// Выключено по умолчанию: выручка продавца — его коммерческая тайна (прецеденты BC и
+  /// CN), и хозяину паспорта её никто не обещал.
+  shareSalesWithOwner?: boolean;
 };
 
 export type OfferValue = {
@@ -150,6 +154,8 @@ export type OfferValue = {
   returnDays: number | null;
   returnPolicy: string | null;
   providerCancelTerms: string | null;
+  /// Согласие на показ продаж производителю (слайс EL).
+  shareSalesWithOwner: boolean;
 };
 
 export type OfferReason =
@@ -249,6 +255,9 @@ export function validateOffer(input: OfferInput): { ok: true; value: OfferValue 
   const returns = parseReturns({ returnDays: input.returnDays, returnPolicy: input.returnPolicy });
   if (!returns.ok) return { ok: false, reason: "return_invalid" };
   const providerCancel = (input.providerCancelTerms ?? "").trim();
+  // Согласие на показ продаж производителю (слайс EL): отдельного отказа у него нет —
+  // «нет» и есть умолчание.
+  const shareSalesWithOwner = input.shareSalesWithOwner === true;
 
   return {
     ok: true,
@@ -278,6 +287,7 @@ export function validateOffer(input: OfferInput): { ok: true; value: OfferValue 
       returnDays: returns.value.returnDays,
       returnPolicy: returns.value.returnPolicy,
       providerCancelTerms: providerCancel ? providerCancel.slice(0, MAX_PROVIDER_CANCEL) : null,
+      shareSalesWithOwner,
     },
   };
 }

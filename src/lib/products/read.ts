@@ -453,7 +453,16 @@ export async function readCompanyProducts(companyId: string, take = 100) {
   const rows = await prisma.product.findMany({
     where: {
       deletedAt: null,
-      OR: [{ createdByCompanyId: companyId }, { ownerCompanyId: companyId }, { id: { in: [...ids] } }],
+      OR: [
+        { createdByCompanyId: companyId },
+        { ownerCompanyId: companyId },
+        { id: { in: [...ids] } },
+        // Паспорт, к которому предприятие подключило своё предложение (слайс EL). Без
+        // этой строки продавец чужого паспорта не видел его в кабинете вовсе — ни цены,
+        // ни остатка, ни аналитики своего предложения, которую ТЗ 12.8 ему обещает
+        // (наблюдение живого прогона DV: «об отзыве он узнаёт только из уведомления»).
+        { offers: { some: { companyId } } },
+      ],
     },
     orderBy: { updatedAt: "desc" },
     take,

@@ -384,6 +384,7 @@ export function ProductWizard({
       cashbackPercent: "",
       taxPercent: "",
       saleRules: "",
+      shareSalesWithOwner: false,
       onlineUrl: "",
       passVisits: "",
       passValidDays: "",

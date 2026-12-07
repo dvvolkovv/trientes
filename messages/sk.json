@@ -4935,7 +4935,7 @@
   },
   "cabinetProducts": {
     "title": "Produkty",
-    "subtitle": "Pasy, ktoré vaša spoločnosť vytvorila, vlastní alebo upravila.",
+    "subtitle": "Pasy, ktoré vaša spoločnosť vytvorila, vlastní, upravila alebo predáva.",
     "create": "Pridať pas",
     "edit": "Upraviť",
     "open": "Otvoriť",
@@ -5876,6 +5876,12 @@
       "months": "Záruka, mesiace",
       "terms": "Podmienky záruky",
       "note": "Toto je prísľub výrobcu týkajúci sa samotnej položky. Vlastnú záruku a podmienky vrátenia nastavujete vo svojej ponuke nižšie a kupujúci vidí obe."
+    },
+    "insights": {
+      "heading": "Analytika",
+      "owner": "Kto predáva tento pas, kde, za aké ceny, ako je hodnotený a ako často sa stornujú účtenky.",
+      "seller": "Vaša vlastná ponuka: predaje, ceny, miesta a hodnotenia.",
+      "open": "Otvoriť analytiku"
     }
   },
   "scanner": {
@@ -6042,6 +6048,10 @@
     },
     "providerCancel": {
       "label": "Ak zrušíte hodinu sami"
+    },
+    "shareSales": {
+      "label": "Umožniť majiteľovi pasu vidieť moje predaje tejto položky",
+      "hint": "Predvolene vypnuté. Vaše tržby sú vaše: výrobca vždy vidí to, čo kupujúci — vašu cenu, krajiny, mestá predaja a hodnotenia — a vaše predaje iba vtedy, keď je toto políčko začiarknuté."
     }
   },
   "warehouses": {
@@ -9617,5 +9627,55 @@
       "captcha_expired": "Overenie vypršalo — zložte značku znova.",
       "failed": "Niečo sa pokazilo. Skúste znova."
     }
+  },
+  "cabinetProductInsights": {
+    "title": "Analytika pasu",
+    "subtitleOwner": "Predajcovia tohto pasu, ich krajiny a miesta, cenové rozpätie, hodnotenia a zrušené účtenky.",
+    "subtitleSeller": "Len vaša ponuka: predaje, miesta a hodnotenia.",
+    "range": {
+      "today": "Dnes",
+      "week": "7 dní",
+      "month": "30 dní",
+      "custom": "Vlastný"
+    },
+    "fromLabel": "Od",
+    "toLabel": "Do",
+    "apply": "Použiť",
+    "timezoneNote": "Dni sa počítajú v {tz}.",
+    "timezoneMixed": "Vaše miesta sú v rôznych časových pásmach, preto sa analytika prepla na UTC.",
+    "familyNote": "Spočítané spolu s variantmi tohto modelu. Pasy: {count}",
+    "truncated": "Viac ako {max} predajných riadkov v tomto období — čísla nižšie pokrývajú prvých {max}.",
+    "overview": "Prehľad",
+    "metric": {
+      "sellers": "Predajcovia",
+      "receipts": "Predaje",
+      "cancelled": "Zrušené",
+      "rating": "Hodnotenie"
+    },
+    "noReceipts": "Zatiaľ žiadne predaje",
+    "noReviews": "Zatiaľ žiadne hodnotenia",
+    "cancelledValue": "{count} · {rate}%",
+    "ratingValue": "{avg} ★ · {count}",
+    "soldIn": "Predané v {currency}",
+    "qtyAndRevenue": "{qty} kusov · {revenue}",
+    "qtyOnly": "{qty} kusov",
+    "volumeNote": "Objem započítava iba to, čo prešlo cez pokladňu Trientes: predaje, ktoré predajca vybavil inde, pre nás nie sú viditeľné, takže ide o dolnú hranicu.",
+    "cancelNote": "Na platforme neexistujú refundácie — peniaze spravuje predávajúci. To, čo vidíte, je podiel účteniek, ktoré predávajúci zrušil.",
+    "moneyHidden": "Tržby sú skryté: je potrebný prístup k pokladni alebo k reportom.",
+    "sharingNote": "Predaje sa počítajú za {sharing} z {total} predajcov — ostatní nesúhlasili s ich zdieľaním.",
+    "priceRange": "Cenové rozpätie",
+    "fromTo": "{min} — {max}",
+    "whereHeading": "Kde sa predáva",
+    "countriesLine": "Krajiny: {list}",
+    "noPlaces": "Momentálne žiadne police so skladom.",
+    "sellersHeading": "Predajcovia",
+    "yourOfferHeading": "Vaša ponuka",
+    "noSellers": "Tento pas zatiaľ nikto neponúka.",
+    "you": "vy",
+    "sellingNow": "teraz v predaji",
+    "notSellingNow": "teraz nie je v predaji",
+    "placesLine": "Police: {list}",
+    "sellerSales": "Predaje: {receipts} · zrušené: {cancelled}",
+    "notSharing": "Tento predajca nesúhlasil so zdieľaním údajov o predaji."
   }
 }

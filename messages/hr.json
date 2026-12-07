@@ -4935,7 +4935,7 @@
   },
   "cabinetProducts": {
     "title": "Proizvodi",
-    "subtitle": "Putovnice koje je vaša tvrtka izradila, posjeduje ili je uređivala.",
+    "subtitle": "Putovnice koje je vaša tvrtka izradila, posjeduje, uredila ili prodaje",
     "create": "Dodati putovnicu",
     "edit": "Urediti",
     "open": "Otvoriti",
@@ -5876,6 +5876,12 @@
       "months": "Jamstvo, mjeseci",
       "terms": "Uvjeti jamstva",
       "note": "To je proizvođačevo obećanje o samom proizvodu. Vaše vlastite uvjete jamstva i povrata postavljate u svojoj ponudi dolje, a kupac vidi oboje"
+    },
+    "insights": {
+      "heading": "Analitika",
+      "owner": "Tko prodaje ovu putovnicu, gdje, po kojim cijenama, kako je ocijenjena i koliko se često računi storniraju",
+      "seller": "Vaša vlastita ponuda: prodaja, cijene, lokacije i ocjene",
+      "open": "Otvoriti analitiku"
     }
   },
   "scanner": {
@@ -6042,6 +6048,10 @@
     },
     "providerCancel": {
       "label": "Ako sami otkažete nastavu"
+    },
+    "shareSales": {
+      "label": "Dopustiti vlasniku putovnice da vidi moje prodaje ovog artikla",
+      "hint": "Zadano isključeno. Vaš prihod je vaš: proizvođač uvijek vidi ono što vide kupci — vašu cijenu, države, gradove polica i ocjene — a vaše prodaje samo ako je ova kućica označena."
     }
   },
   "warehouses": {
@@ -9617,5 +9627,55 @@
       "captcha_expired": "Provjera je istekla — ponovno sastavite oznaku.",
       "failed": "Nešto je pošlo po zlu. Pokušajte ponovno."
     }
+  },
+  "cabinetProductInsights": {
+    "title": "Analitika putovnice",
+    "subtitleOwner": "Prodavači ove putovnice, njihove zemlje i mjesta, raspon cijena, ocjene i otkazani računi.",
+    "subtitleSeller": "Samo vaša ponuda: prodaje, mjesta i ocjene.",
+    "range": {
+      "today": "Danas",
+      "week": "7 dana",
+      "month": "30 dana",
+      "custom": "Prilagođeno"
+    },
+    "fromLabel": "Od",
+    "toLabel": "Do",
+    "apply": "Primijeni",
+    "timezoneNote": "Dani se računaju u {tz}.",
+    "timezoneMixed": "Vaše lokacije su u različitim vremenskim zonama, pa je analitika prebačena na UTC.",
+    "familyNote": "Uračunato zajedno s varijantama ovog modela. Putovnice: {count}",
+    "truncated": "Više od {max} stavki prodaje u ovom razdoblju — brojevi u nastavku obuhvaćaju prvih {max}.",
+    "overview": "Pregled",
+    "metric": {
+      "sellers": "Prodavači",
+      "receipts": "Prodaje",
+      "cancelled": "Otkazano",
+      "rating": "Ocjena"
+    },
+    "noReceipts": "Još nema prodaja",
+    "noReviews": "Još nema ocjena",
+    "cancelledValue": "{count} · {rate}%",
+    "ratingValue": "{avg} ★ · {count}",
+    "soldIn": "Prodano u {currency}",
+    "qtyAndRevenue": "{qty} komada · {revenue}",
+    "qtyOnly": "{qty} komada",
+    "volumeNote": "Volumen broji samo ono što je prošlo kroz Trientes blagajnu: prodaje koje je prodavač obradio drugdje nisu nam vidljive, stoga je ovo donja granica.",
+    "cancelNote": "Povrati ne postoje na platformi — novcem upravlja prodavač. Ono što vidite je udio računa koje je prodavač poništio.",
+    "moneyHidden": "Prihod je skriven: potreban je pristup blagajni ili izvješćima.",
+    "sharingNote": "Prodaje se računaju na temelju {sharing} od {total} prodavača — ostali nisu pristali dijeliti ih.",
+    "priceRange": "Raspon cijena",
+    "fromTo": "{min} — {max}",
+    "whereHeading": "Gdje se prodaje",
+    "countriesLine": "Države: {list}",
+    "noPlaces": "Trenutno nema polica s zalihama.",
+    "sellersHeading": "Prodavači",
+    "yourOfferHeading": "Vaša ponuda",
+    "noSellers": "Nitko još ne nudi ovu putovnicu.",
+    "you": "vi",
+    "sellingNow": "trenutno u prodaji",
+    "notSellingNow": "trenutno nije u prodaji",
+    "placesLine": "Police: {list}",
+    "sellerSales": "Prodaje: {receipts} · poništeno: {cancelled}",
+    "notSharing": "Ovaj prodavač nije pristao dijeliti brojke o prodaji."
   }
 }

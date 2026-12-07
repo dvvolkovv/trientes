@@ -4935,7 +4935,7 @@
   },
   "cabinetProducts": {
     "title": "Produits",
-    "subtitle": "Passeports que votre entreprise a créés, possède ou a modifiés.",
+    "subtitle": "Passeports créés, détenus, modifiés ou vendus par votre entreprise.",
     "create": "Ajouter un passeport",
     "edit": "Modifier",
     "open": "Ouvrir",
@@ -5876,6 +5876,12 @@
       "months": "Garantie, mois",
       "terms": "Conditions de garantie",
       "note": "Ceci est l’engagement du fabricant concernant l’article lui‑même. Vos propres conditions de garantie et de retour sont définies dans votre offre ci‑dessous, et l’acheteur voit les deux."
+    },
+    "insights": {
+      "heading": "Analyses",
+      "owner": "Qui vend ce passeport, où, à quels prix, comment il est noté et à quelle fréquence les reçus sont annulés.",
+      "seller": "Votre propre offre : ventes, prix, lieux et notes.",
+      "open": "Ouvrir les analyses"
     }
   },
   "scanner": {
@@ -6042,6 +6048,10 @@
     },
     "providerCancel": {
       "label": "Si vous annulez le cours vous‑même"
+    },
+    "shareSales": {
+      "label": "Laisser le propriétaire du passeport voir mes ventes de cet article",
+      "hint": "Désactivé par défaut. Vos revenus vous appartiennent : le fabricant voit toujours ce que voient les acheteurs — votre prix, vos pays, vos villes de rayon et vos notes — et vos ventes uniquement si cette case est cochée."
     }
   },
   "warehouses": {
@@ -9617,5 +9627,55 @@
       "captcha_expired": "La vérification a expiré — assemblez la marque à nouveau.",
       "failed": "Un problème est survenu. Réessayez."
     }
+  },
+  "cabinetProductInsights": {
+    "title": "Statistiques du passeport",
+    "subtitleOwner": "Vendeurs de ce passeport, leurs pays et lieux, fourchette de prix, notes et reçus annulés.",
+    "subtitleSeller": "Votre offre uniquement : ventes, lieux et notes.",
+    "range": {
+      "today": "Aujourd’hui",
+      "week": "7 jours",
+      "month": "30 jours",
+      "custom": "Personnalisé"
+    },
+    "fromLabel": "De",
+    "toLabel": "À",
+    "apply": "Appliquer",
+    "timezoneNote": "Les jours sont comptés en {tz}.",
+    "timezoneMixed": "Vos points sont dans des fuseaux horaires différents, les analyses sont donc passées en UTC.",
+    "familyNote": "Comptés avec les variantes de ce modèle. Passeports : {count}",
+    "truncated": "Plus de {max} lignes de vente sur cette période — les chiffres ci-dessous couvrent les {max} premières.",
+    "overview": "Aperçu",
+    "metric": {
+      "sellers": "Vendeurs",
+      "receipts": "Ventes",
+      "cancelled": "Annulés",
+      "rating": "Note"
+    },
+    "noReceipts": "Aucune vente pour l’instant",
+    "noReviews": "Aucune note pour l’instant",
+    "cancelledValue": "{count} · {rate}%",
+    "ratingValue": "{avg} ★ · {count}",
+    "soldIn": "Vendu en {currency}",
+    "qtyAndRevenue": "{qty} unités · {revenue}",
+    "qtyOnly": "{qty} unités",
+    "volumeNote": "Le volume ne compte que ce qui est passé par une caisse Trientes : les ventes qu’un vendeur a traitées ailleurs ne sont pas visibles pour nous, c’est donc une borne inférieure.",
+    "cancelNote": "Les remboursements n’existent pas sur la plateforme — l’argent est géré par le vendeur. Ce que vous voyez est la part des reçus que le vendeur a annulés.",
+    "moneyHidden": "Le chiffre d'affaires est masqué : il faut un accès à la caisse ou aux rapports.",
+    "sharingNote": "Les ventes sont comptabilisées pour {sharing} sur {total} vendeurs — les autres n'ont pas accepté de les partager.",
+    "priceRange": "Fourchette de prix",
+    "fromTo": "{min} — {max}",
+    "whereHeading": "Où c'est en vente",
+    "countriesLine": "Pays : {list}",
+    "noPlaces": "Aucun rayon n'a de stock pour le moment.",
+    "sellersHeading": "Vendeurs",
+    "yourOfferHeading": "Votre offre",
+    "noSellers": "Personne ne propose encore ce passeport.",
+    "you": "vous",
+    "sellingNow": "en vente maintenant",
+    "notSellingNow": "pas en vente maintenant",
+    "placesLine": "Rayons : {list}",
+    "sellerSales": "Ventes : {receipts} · annulées : {cancelled}",
+    "notSharing": "Ce vendeur n'a pas accepté de partager ses chiffres de vente."
   }
 }

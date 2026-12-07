@@ -4935,7 +4935,7 @@
   },
   "cabinetProducts": {
     "title": "Produkte",
-    "subtitle": "Produktpässe, die Ihr Unternehmen erstellt, besitzt oder bearbeitet hat.",
+    "subtitle": "Pässe, die Ihr Unternehmen erstellt, besitzt, bearbeitet oder verkauft.",
     "create": "Produktpass hinzufügen",
     "edit": "Bearbeiten",
     "open": "Öffnen",
@@ -5876,6 +5876,12 @@
       "months": "Garantie, Monate",
       "terms": "Garantiebedingungen",
       "note": "Dies ist das Versprechen des Herstellers zum Artikel selbst. Ihre eigenen Garantie- und Rückgabebedingungen legen Sie in Ihrem untenstehenden Angebot fest, und der Käufer sieht beide."
+    },
+    "insights": {
+      "heading": "Analysen",
+      "owner": "Wer diesen Pass verkauft, wo, zu welchen Preisen, wie er bewertet wird und wie oft Belege storniert werden.",
+      "seller": "Ihr eigenes Angebot: Verkäufe, Preise, Standorte und Bewertungen.",
+      "open": "Analysen öffnen"
     }
   },
   "scanner": {
@@ -6042,6 +6048,10 @@
     },
     "providerCancel": {
       "label": "Wenn Sie den Kurs selbst stornieren"
+    },
+    "shareSales": {
+      "label": "Dem Passinhaber meine Verkäufe dieses Artikels anzeigen",
+      "hint": "Standardmäßig deaktiviert. Ihr Umsatz gehört Ihnen: Der Hersteller sieht immer das, was Käufer sehen — Ihren Preis, Länder, Regalstädte und Bewertungen — und Ihre Verkäufe nur, wenn dieses Kästchen aktiviert ist."
     }
   },
   "warehouses": {
@@ -9617,5 +9627,55 @@
       "captcha_expired": "Die Prüfung ist abgelaufen — setzen Sie die Markierung erneut zusammen.",
       "failed": "Etwas ist schiefgelaufen. Versuchen Sie es noch einmal."
     }
+  },
+  "cabinetProductInsights": {
+    "title": "Pass-Analysen",
+    "subtitleOwner": "Verkäufer dieses Passes, ihre Länder und Orte, Preisspanne, Bewertungen und stornierte Belege.",
+    "subtitleSeller": "Nur dein Angebot: Verkäufe, Orte und Bewertungen.",
+    "range": {
+      "today": "Heute",
+      "week": "7 Tage",
+      "month": "30 Tage",
+      "custom": "Benutzerdefiniert"
+    },
+    "fromLabel": "Von",
+    "toLabel": "Bis",
+    "apply": "Anwenden",
+    "timezoneNote": "Tage werden in {tz} gezählt.",
+    "timezoneMixed": "Deine Standorte liegen in unterschiedlichen Zeitzonen, daher wurden die Analysen auf UTC umgestellt.",
+    "familyNote": "Zusammen mit den Varianten dieses Modells gezählt. Pässe: {count}",
+    "truncated": "Mehr als {max} Verkaufszeilen in diesem Zeitraum — die folgenden Zahlen umfassen die ersten {max}.",
+    "overview": "Überblick",
+    "metric": {
+      "sellers": "Verkäufer",
+      "receipts": "Verkäufe",
+      "cancelled": "Storniert",
+      "rating": "Bewertung"
+    },
+    "noReceipts": "Noch keine Verkäufe",
+    "noReviews": "Noch keine Bewertungen",
+    "cancelledValue": "{count} · {rate}%",
+    "ratingValue": "{avg} ★ · {count}",
+    "soldIn": "Verkauft in {currency}",
+    "qtyAndRevenue": "{qty} Einheiten · {revenue}",
+    "qtyOnly": "{qty} Einheiten",
+    "volumeNote": "Das Volumen zählt nur, was über eine Trientes-Kasse lief: Verkäufe, die ein Verkäufer anderswo abgewickelt hat, sind für uns nicht sichtbar, daher ist dies eine Untergrenze.",
+    "cancelNote": "Rückerstattungen gibt es auf der Plattform nicht — das Geld wird vom Verkäufer verwaltet. Sichtbar ist der Anteil der Belege, die der Verkäufer storniert hat.",
+    "moneyHidden": "Umsatz ist verborgen: Dafür ist Zugriff auf die Kasse oder auf Berichte erforderlich.",
+    "sharingNote": "Verkäufe werden für {sharing} von {total} Verkäufern gezählt — die übrigen haben dem Teilen nicht zugestimmt.",
+    "priceRange": "Preisspanne",
+    "fromTo": "{min} — {max}",
+    "whereHeading": "Wo es verkauft wird",
+    "countriesLine": "Länder: {list}",
+    "noPlaces": "Zurzeit keine Regale mit Bestand.",
+    "sellersHeading": "Verkäufer",
+    "yourOfferHeading": "Dein Angebot",
+    "noSellers": "Niemand bietet diesen Pass bisher an.",
+    "you": "du",
+    "sellingNow": "jetzt im Verkauf",
+    "notSellingNow": "jetzt nicht im Verkauf",
+    "placesLine": "Regale: {list}",
+    "sellerSales": "Verkäufe: {receipts} · storniert: {cancelled}",
+    "notSharing": "Dieser Verkäufer hat der Weitergabe von Verkaufszahlen nicht zugestimmt."
   }
 }

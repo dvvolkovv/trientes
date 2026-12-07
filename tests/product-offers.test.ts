@@ -73,6 +73,8 @@ describe("validateOffer", () => {
       returnDays: null,
       returnPolicy: null,
       providerCancelTerms: null,
+      // Согласие показать продажи производителю (слайс EL): умолчание — «нет».
+      shareSalesWithOwner: false,
       },
     });
   });

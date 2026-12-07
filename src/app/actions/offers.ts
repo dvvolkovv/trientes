@@ -163,6 +163,9 @@ export async function saveOffer(companyId: string, productId: string, input: Off
     returnDays: v.value.returnDays,
     returnPolicy: v.value.returnPolicy,
     providerCancelTerms: v.value.providerCancelTerms,
+    // Согласие показать продажи производителю (ТЗ WPP 12.8, слайс EL). Выключено по
+    // умолчанию и включается только продавцом: его выручка — его тайна.
+    shareSalesWithOwner: v.value.shareSalesWithOwner,
   };
 
   // Предложение, заведённое **после** объявления отзыва, получает hold сразу: иначе
@@ -195,6 +198,9 @@ export async function saveOffer(companyId: string, productId: string, input: Off
       currency: v.value.currency,
       cashbackPercent: v.value.cashbackPercent,
       taxPercent: v.value.taxPercent,
+      // Согласие на показ продаж производителю (слайс EL) — решение о раскрытии своих
+      // данных, и в журнале «кто, что и когда» ему место (прецедент `PUBLIC_FIELDS_SET`).
+      shareSalesWithOwner: v.value.shareSalesWithOwner,
     },
   });
   if (!existed && steward && steward !== companyId) {
