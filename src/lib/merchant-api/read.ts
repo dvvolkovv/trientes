@@ -13,6 +13,7 @@ export async function readApiKeys(companyId: string) {
       id: true,
       name: true,
       prefix: true,
+      scopes: true,
       createdAt: true,
       lastUsedAt: true,
       revokedAt: true,

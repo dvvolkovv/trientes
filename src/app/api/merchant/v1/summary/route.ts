@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
  * значило бы придумать число (разбор CK про `payRate`).
  */
 export async function GET(req: Request) {
-  const auth = await authenticateApi(req);
+  const auth = await authenticateApi(req, "sales:read");
   if (!auth.ok) return apiError(auth.status, auth.error);
 
   const url = new URL(req.url);

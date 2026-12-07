@@ -8,11 +8,13 @@
 import { prisma } from "@/lib/prisma";
 import { redis } from "@/lib/redis";
 import { API_RATE_PER_HOUR, hashApiKey, parseBearer } from "@/lib/merchant-api/keys";
+import { hasScope, type ApiScope } from "@/lib/public-api/scopes";
 
 export type ApiCaller = {
   keyId: string;
   companyId: string;
   companyName: string;
+  scopes: string[];
 };
 
 export type ApiAuthResult =
@@ -38,7 +40,12 @@ async function withinRate(keyId: string): Promise<boolean> {
   }
 }
 
-export async function authenticateApi(req: Request): Promise<ApiAuthResult> {
+/**
+ * Калитка с правом (ТЗ 16.2, слайс EM). Право проверяется **после** ключа и до работы:
+ * ключ без нужного права — 403 со своим кодом, а не пустой ответ, иначе внешняя система
+ * читала бы «нет данных» там, где ей просто не дали доступ (правило BG о погасшей кнопке).
+ */
+export async function authenticateApi(req: Request, scope?: ApiScope): Promise<ApiAuthResult> {
   const token = parseBearer(req.headers.get("authorization"));
   if (!token) return { ok: false, status: 401, error: "missing_key" };
 
@@ -48,6 +55,7 @@ export async function authenticateApi(req: Request): Promise<ApiAuthResult> {
       id: true,
       revokedAt: true,
       lastUsedAt: true,
+      scopes: true,
       company: { select: { id: true, displayName: true, suspendedAt: true, deletedAt: true } },
     },
   });
@@ -56,6 +64,7 @@ export async function authenticateApi(req: Request): Promise<ApiAuthResult> {
   if (row.company.suspendedAt || row.company.deletedAt) {
     return { ok: false, status: 403, error: "company_unavailable" };
   }
+  if (scope && !hasScope(row.scopes, scope)) return { ok: false, status: 403, error: "scope_missing" };
   if (!(await withinRate(row.id))) return { ok: false, status: 429, error: "rate_limited" };
 
   const now = Date.now();
@@ -68,7 +77,12 @@ export async function authenticateApi(req: Request): Promise<ApiAuthResult> {
 
   return {
     ok: true,
-    caller: { keyId: row.id, companyId: row.company.id, companyName: row.company.displayName },
+    caller: {
+      keyId: row.id,
+      companyId: row.company.id,
+      companyName: row.company.displayName,
+      scopes: row.scopes,
+    },
   };
 }
 

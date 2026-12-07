@@ -27,7 +27,7 @@
     "noResults": "Sonuç yok",
     "compare": "Karşılaştır",
     "searchKind": {
-      "coin": "Coin",
+      "coin": "Koin",
       "coinCard": "Kendi listelemesi",
       "exchange": "Borsa",
       "fintech": "Fintek",
@@ -86,7 +86,8 @@
       "close": "Kapat"
     },
     "specialists": "Uzmanlar",
-    "mediaClaim": "Medya hakları"
+    "mediaClaim": "Medya hakları",
+    "developers": "Geliştirici portalı"
   },
   "home": {
     "title": "Hoş geldiniz",
@@ -1395,7 +1396,7 @@
       "title": "Burada işlem gören coinler",
       "count": "Kataloğumuzdan {count} coin",
       "columns": {
-        "coin": "Coin",
+        "coin": "Koin",
         "pair": "Parite",
         "price": "Fiyat",
         "change24h": "24s",
@@ -7431,8 +7432,23 @@
         "too_many": "Beş canlı anahtar sınırdır. Artık kullanmadığınız birini iptal edin.",
         "reason_required": "Kısaca anahtarın neden iptal edildiğini söyleyin.",
         "not_found": "O anahtar zaten iptal edilmiş.",
-        "failed": "Kaydedilemedi. Tekrar deneyin."
-      }
+        "failed": "Kaydedilemedi. Tekrar deneyin.",
+        "scopes_required": "Anahtarın okuyabileceği en az bir şey seçin: hiçbir şey okuyamayan bir anahtar hiçbir şey yapamaz"
+      },
+      "scopesHeading": "Bu anahtar neleri okuyabilir",
+      "scopesOf": "okuyabilir: {list}",
+      "scopesNone": "hiçbir şey",
+      "scope": {
+        "sales:read": "Fişler",
+        "events:read": "Olaylar",
+        "catalogue:read": "Ürün yelpazesi"
+      },
+      "scopeHint": {
+        "sales:read": "Fişler ve belirli bir dönem için özet.",
+        "events:read": "Satışlar, stok ve müşteri mesajları akış olarak.",
+        "catalogue:read": "Pasaportlarınız ve teklifleriniz, JSON veya paneldekiyle aynı CSV."
+      },
+      "portalLink": "Geliştirici portalında ayrıntılı açıklama →"
     }
   },
   "cabinetDashboard": {
@@ -9677,5 +9693,50 @@
     "placesLine": "Raflar: {list}",
     "sellerSales": "Satışlar: {receipts} · iptal: {cancelled}",
     "notSharing": "Bu satıcı satış rakamlarını paylaşmayı kabul etmedi."
+  },
+  "developers": {
+    "kicker": "Açık API",
+    "title": "Geliştirici portalı",
+    "subtitle": "Dünya ürün pasaportu makinelerce okunabilir. Genel veriler anahtar gerektirmez; şirketin kendi verileri panelinde verilen bir anahtarla okunur.",
+    "public": {
+      "title": "Herkese açık okuma — anahtar yok",
+      "body": "Pasaportları arayın ve okuyun: ad, marka, fotoğraflar, öznitelikler, belgeler, garanti, kısıtlamalar, ihracat engeli, yaşam döngüsü, varyantlar, ortalama puan ve fiyatlar ile konumları olan canlı teklifler. Bir pasaport, bizim slug’ımızla, id’mizle ya da barkodu ile adreslenebilir.",
+      "limits": "Adres başına hız limiti: dakikada {minute} ve saatte {hour} istek. Her yanıt x-ratelimit-* başlıkları taşır; bir ret yanıtı retry-after taşır. Önbelleğimiz çökerse kapıyı kilitlemeyiz — okuma çalışmaya devam eder.",
+      "closed": "Asla herkese açık olmayanlar: kesin stok sayıları (bu satıcının kendi rakamıdır ve biz bunu doğrulamadık), kişilerin adları, satın alma fiyatları, satın alma talepleri ve yazışmalar. Taslaklar, moderatörlerimiz tarafından kaldırılmış pasaportlar ve başka birine birleştirilmiş pasaportlar hiç bulunmaz — onları katalogdan gizleyen aynı kural"
+    },
+    "keys": {
+      "title": "Şirketin kendi verileri — anahtarla",
+      "body": "Sahibi, panelde Raporlar bölümünde anahtarlar çıkarır ve her anahtarın neleri okuyabileceğini işaretler:",
+      "scope": {
+        "sales:read": "fişler ve dönem özeti",
+        "events:read": "şirketin olay akışı",
+        "catalogue:read": "ürün yelpazeniz, JSON veya CSV"
+      },
+      "limits": "Anahtar başına saatte {hour} istek. Yetkisi olmayan bir anahtar 403 scope_missing alır — boş bir liste değil: boş bir yanıt «veriniz yok» diye okunurdu.",
+      "journal": "Ürün yelpazesinin dışa aktarılması şirket günlüğüne yazılır: platformdan veri çıkarmak ayrı bir eylemdir. Sık okumalar oraya yazılmaz — insanların işini gömerlerdi; her anahtar en son ne zaman kullanıldığını taşır.",
+      "csv": "format=csv ile yanıt, panelin dışa aktardığı dosyayla bayt bayt aynıdır, bu yüzden «dışa aktar, bir sütunu düzelt, içe aktar» işlemi API üzerinden de tamamlanır."
+    },
+    "hooks": {
+      "title": "Giden bildirimler",
+      "body": "Bir şirket panelde (Otomasyon bölümü) bir https adresi kaydedebilir ve olayları olurken alabilir:",
+      "retry": "İmza, o adresin gizli anahtarıyla «timestamp.body» üzerinde HMAC-SHA256'dır; zaman damgası imzanın parçasıdır, bu yüzden ele geçirilmiş bir istek yarın geçerli değildir. Yeniden denemeler: 1 min, 5, 30, 2 h, 6 h. 4xx sizin cevabınızdır ve yeniden denenmez; 5xx, 429 ve kopmuş bir bağlantı hat kapalı sayılır."
+    },
+    "formats": {
+      "title": "Biçimler",
+      "schema": "schema.org Product, her herkese açık pasaport sayfasına JSON-LD olarak gömülüdür: name, brand, gtin13, category, rating ve offers. Fiyatlar bir AggregateOffer’a yalnızca tüm satıcılar tek bir para birimiyle fiyat verdiğinde toplanır — para birimleri asla toplanmaz.",
+      "gs1": "GS1 Digital Link: ambalajdaki QR koduna basılan adres pasaporta götürür.",
+      "gs1Note": "Parti ve seri eki (/10/…, /21/…) kabul edilir ve aynı pasaporta götürür: parti ya da seri numaralarını tutmuyoruz, bu yüzden onları ayırt ediyormuş gibi yapmayız."
+    },
+    "absent": {
+      "title": "Burada olmayanlar — açıkça",
+      "write": "API üzerinden yazma: teklifler, fiyatlar ve stok hâlâ yalnızca panelde değiştiriliyor. Bir stok seviyesinin platform içinde tek bir yazarı vardır; bir makbuz numarası da öyle ve aynı kayda açılan ikinci bir kapının da aynı işlevlerden geçmesi gerekir — bir sonraki adımda bunu inşa ediyoruz.",
+      "sandbox": "Bir sandbox ve bir SDK: sandbox, kendi veritabanına sahip ikinci bir ortamdır, bir sayfa değildir; çalıştırmadığımız birini vaat etmek, bunu söylemekten de kötü olurdu.",
+      "dpp": "AB Dijital Ürün Pasaportu formatı: ESPR yetki devri düzenlemeleri yayımlanmadı, bu yüzden o «formatta» yapılacak herhangi bir dışa aktarma bizim kendi icadımız olurdu.",
+      "chain": "Bir blok zincirinden kayıt defterini okuma: proje bugüne kadar tek bir işlem bile göndermedi ve zincirde API eylemlerini imzalama da bunu bekliyor.",
+      "partners": "Lojistik, sigorta, laboratuvar tasdikleri, taksitler ve gümrük verileri: bu modeller platformda yok. API arayüzün verdiğini verir ve sahip olmadığını vaat etmez.",
+      "paid": "Ücretli katmanlar ve faturalama: platformda hiç ödeme yok, dolayısıyla tek katman ücretsiz."
+    },
+    "contact": "Bir şey mi eksik ya da size ait bir pasaportun bağlanması mı gerekiyor?",
+    "contactLink": "Alan adınızdan bize yazın"
   }
 }

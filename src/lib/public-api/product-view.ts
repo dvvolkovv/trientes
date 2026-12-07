@@ -1,0 +1,396 @@
+/**
+ * Публичное представление паспорта (ТЗ 16, слайс EM) — чистый модуль: ни Prisma, ни сети.
+ *
+ * Одна сборка на три двери — `GET /api/public/v1/products/<id>`, schema.org Product на
+ * странице и поиск, — потому что «что у паспорта публично» обязано иметь одного автора:
+ * второй набор правил расходится с первым (урок BX о двух сборках одной витрины, болезнь
+ * своей копии списка локалей в AU).
+ *
+ * Три отказа записаны здесь, а не оставлены на усмотрение маршрута:
+ * - **остатка числом нет** — точное число это тайна продавца и к тому же заявление,
+ *   которого мы не проверяли (решение BC): наружу идёт «есть / нет / не меряется»;
+ * - **имён людей нет** — наружу человек виден именем входа (решение BT), а в паспорте
+ *   людей нет вовсе: продавец это предприятие;
+ * - закупочных цен, заявок и переписки нет — их видят только стороны (ТЗ 16.2).
+ */
+import { cleanAttributes, type ProductAttribute } from "@/lib/products/rules";
+import { gs1DigitalLink } from "@/lib/public-api/gs1";
+
+export type PublicPlace = {
+  point_id: string | null;
+  name: string;
+  city: string | null;
+  country: string | null;
+  lat: number | null;
+  lon: number | null;
+  in_stock: boolean | null;
+};
+
+export type PublicOffer = {
+  offer_id: string;
+  seller: { id: string; name: string; url: string };
+  price: number;
+  currency: string;
+  unit: string;
+  cashback_percent: number | null;
+  in_stock: boolean | null;
+  sell_countries: string[];
+  delivery_days: number | null;
+  return_days: number | null;
+  warranty_months: number | null;
+  accepts_crypto: boolean;
+  online_url: string | null;
+  places: PublicPlace[];
+};
+
+export type PublicProduct = {
+  id: string;
+  slug: string;
+  url: string;
+  gtin: string | null;
+  gs1_digital_link: string | null;
+  name: string;
+  brand: string | null;
+  manufacturer: string | null;
+  kind: string;
+  category: string;
+  rubric: { id: string; styles: string[] } | null;
+  language: string;
+  description: string | null;
+  usage: string | null;
+  ingredients: string | null;
+  attributes: ProductAttribute[];
+  photos: string[];
+  video_url: string | null;
+  documents: { kind: string; url: string; label: string | null }[];
+  owner: { id: string; name: string; url: string } | null;
+  warranty: { months: number | null; terms: string | null };
+  restrictions: string[];
+  export_control: {
+    class: string;
+    codes: string | null;
+    banned_countries: string[];
+    review_countries: string[];
+    min_age: number | null;
+    requires_license: boolean;
+    requires_kyc: boolean;
+    requires_end_use: boolean;
+    note: string | null;
+  };
+  lifecycle: {
+    state: "ACTIVE" | "RECALLED" | "DISCONTINUED" | "REPLACED";
+    discontinued_at: string | null;
+    replaced_by_slug: string | null;
+    recall: { mode: string; scope: string; batches: string | null; reason: string; instruction: string | null } | null;
+  };
+  parent: { id: string; slug: string } | null;
+  variants: { id: string; slug: string; name: string; gtin: string | null; values: ProductAttribute[] }[];
+  rating: { average: number; count: number } | null;
+  offers: PublicOffer[];
+  published_at: string | null;
+  updated_at: string | null;
+};
+
+/** Что отдаёт поиск: та же карточка, что в каталоге, плюс адреса. */
+export type PublicCatalogRow = {
+  id: string;
+  slug: string;
+  url: string;
+  gtin: string | null;
+  gs1_digital_link: string | null;
+  name: string;
+  brand: string | null;
+  kind: string;
+  category: string;
+  photo_url: string | null;
+  variant_count: number;
+  formats: string[];
+  lifecycle: string;
+  rubric_id: string | null;
+};
+
+type PhotoRow = { url?: unknown };
+type DocRow = { kind?: unknown; url?: unknown; label?: unknown };
+
+function photoList(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [];
+  const out: string[] = [];
+  for (const row of raw as PhotoRow[]) {
+    const url = row && typeof row === "object" ? row.url : null;
+    // Адреса приходят из нашей же загрузки, но проверяем: в JSONB мог лечь и чужой.
+    if (typeof url === "string" && url.startsWith("/uploads/")) out.push(url);
+  }
+  return out;
+}
+
+function docList(raw: unknown): { kind: string; url: string; label: string | null }[] {
+  if (!Array.isArray(raw)) return [];
+  const out: { kind: string; url: string; label: string | null }[] = [];
+  for (const row of raw as DocRow[]) {
+    if (!row || typeof row !== "object") continue;
+    const url = typeof row.url === "string" ? row.url : "";
+    if (!url.startsWith("/uploads/")) continue;
+    out.push({
+      kind: typeof row.kind === "string" ? row.kind : "other",
+      url,
+      label: typeof row.label === "string" && row.label.trim() ? row.label.trim() : null,
+    });
+  }
+  return out;
+}
+
+/** Абсолютный адрес медиа: внешняя система не обязана знать наш домен. */
+function absolute(origin: string, path: string): string {
+  return path.startsWith("http") ? path : `${origin}${path}`;
+}
+
+export type ProductSource = {
+  id: string;
+  slug: string;
+  gtin: string | null;
+  name: string;
+  brand: string | null;
+  manufacturerName: string | null;
+  kind: string;
+  category: string;
+  language: string;
+  description: string | null;
+  usage: string | null;
+  ingredients: string | null;
+  attributes: unknown;
+  photos: unknown;
+  videoUrl: string | null;
+  documents: unknown;
+  restrictions: string[];
+  warrantyMonths: number | null;
+  warrantyTerms: string | null;
+  exportClass: string;
+  exportCodes: string | null;
+  exportBannedCountries: string[];
+  exportReviewCountries: string[];
+  exportMinAge: number | null;
+  exportRequiresLicense: boolean;
+  exportRequiresKyc: boolean;
+  exportRequiresEndUse: boolean;
+  exportNote: string | null;
+  rubricId: string | null;
+  rubricStyleIds: string[];
+  discontinuedAt: Date | null;
+  replacedBy: { slug: string } | null;
+  recalls: { mode: string; scope: string; batches: string | null; reason: string; instruction: string | null }[];
+  parentId: string | null;
+  parent: { id: string; slug: string } | null;
+  owner: { id: string; displayName: string } | null;
+  family: { id: string; slug: string; name: string; gtin: string | null; published: boolean; values: ProductAttribute[] }[];
+  publishedAt: Date | null;
+  updatedAt: Date | null;
+};
+
+type OfferSource = {
+  offerId: string;
+  companyId: string;
+  companyName: string;
+  price: number;
+  currency: string;
+  unit: string;
+  cashbackPercent: number | null;
+  inStock: boolean | null;
+  sellCountries: string[];
+  deliveryDays: number | null;
+  returnDays: number | null;
+  showReturns: boolean;
+  warrantyMonths: number | null;
+  acceptsCrypto: boolean;
+  onlineUrl: string | null;
+  places: {
+    pointId: string | null;
+    name: string;
+    city: string | null;
+    countryCode: string | null;
+    lat: number | null;
+    lon: number | null;
+    inStock: boolean | null;
+  }[];
+};
+
+export function publicLifecycleState(src: {
+  recalls: unknown[];
+  replacedBy: { slug: string } | null;
+  discontinuedAt: Date | null;
+}): "ACTIVE" | "RECALLED" | "DISCONTINUED" | "REPLACED" {
+  if (src.recalls.length > 0) return "RECALLED";
+  if (src.replacedBy) return "REPLACED";
+  if (src.discontinuedAt) return "DISCONTINUED";
+  return "ACTIVE";
+}
+
+export function publicProductView(input: {
+  product: ProductSource;
+  offers: readonly OfferSource[];
+  rating: { average: number; count: number } | null;
+  origin: string;
+  locale: string;
+}): PublicProduct {
+  const { product: p, origin, locale } = input;
+  const recall = p.recalls[0] ?? null;
+  return {
+    id: p.id,
+    slug: p.slug,
+    url: `${origin}/${locale}/product/${p.slug}`,
+    gtin: p.gtin,
+    gs1_digital_link: gs1DigitalLink(origin, p.gtin),
+    name: p.name,
+    brand: p.brand,
+    manufacturer: p.manufacturerName,
+    kind: p.kind,
+    category: p.category,
+    rubric: p.rubricId ? { id: p.rubricId, styles: p.rubricStyleIds } : null,
+    language: p.language,
+    description: p.description,
+    usage: p.usage,
+    ingredients: p.ingredients,
+    attributes: cleanAttributes(p.attributes),
+    photos: photoList(p.photos).map((url) => absolute(origin, url)),
+    video_url: p.videoUrl ? absolute(origin, p.videoUrl) : null,
+    documents: docList(p.documents).map((d) => ({ ...d, url: absolute(origin, d.url) })),
+    owner: p.owner
+      ? { id: p.owner.id, name: p.owner.displayName, url: `${origin}/${locale}/companies/${p.owner.id}` }
+      : null,
+    warranty: { months: p.warrantyMonths, terms: p.warrantyTerms },
+    restrictions: p.restrictions,
+    export_control: {
+      class: p.exportClass,
+      codes: p.exportCodes,
+      banned_countries: p.exportBannedCountries,
+      review_countries: p.exportReviewCountries,
+      min_age: p.exportMinAge,
+      requires_license: p.exportRequiresLicense,
+      requires_kyc: p.exportRequiresKyc,
+      requires_end_use: p.exportRequiresEndUse,
+      note: p.exportNote,
+    },
+    lifecycle: {
+      state: publicLifecycleState(p),
+      discontinued_at: p.discontinuedAt ? p.discontinuedAt.toISOString() : null,
+      replaced_by_slug: p.replacedBy?.slug ?? null,
+      recall: recall
+        ? {
+            mode: recall.mode,
+            scope: recall.scope,
+            batches: recall.batches,
+            reason: recall.reason,
+            instruction: recall.instruction,
+          }
+        : null,
+    },
+    parent: p.parent ? { id: p.parent.id, slug: p.parent.slug } : null,
+    // Варианты — только опубликованные: черновик варианта снаружи не существует (DH/DT).
+    variants: p.family
+      .filter((v) => v.published && v.id !== p.id)
+      .map((v) => ({ id: v.id, slug: v.slug, name: v.name, gtin: v.gtin, values: v.values })),
+    rating: input.rating && input.rating.count > 0 ? input.rating : null,
+    offers: input.offers.map((o) => ({
+      offer_id: o.offerId,
+      seller: { id: o.companyId, name: o.companyName, url: `${origin}/${locale}/companies/${o.companyId}` },
+      price: o.price,
+      currency: o.currency,
+      unit: o.unit,
+      cashback_percent: o.cashbackPercent,
+      in_stock: o.inStock,
+      sell_countries: o.sellCountries,
+      delivery_days: o.deliveryDays,
+      // Выключатель публичности политики возврата — один на все места, где её видно
+      // (решение BW): выключено — числа нет и здесь.
+      return_days: o.showReturns ? o.returnDays : null,
+      warranty_months: o.warrantyMonths,
+      accepts_crypto: o.acceptsCrypto,
+      online_url: o.onlineUrl,
+      places: o.places.map((pl) => ({
+        point_id: pl.pointId,
+        name: pl.name,
+        city: pl.city,
+        country: pl.countryCode,
+        lat: pl.lat,
+        lon: pl.lon,
+        in_stock: pl.inStock,
+      })),
+    })),
+    published_at: p.publishedAt ? p.publishedAt.toISOString() : null,
+    updated_at: p.updatedAt ? p.updatedAt.toISOString() : null,
+  };
+}
+
+/**
+ * schema.org Product (ТЗ 16.3) — **из того же публичного представления**, что отдаёт API.
+ *
+ * Только факты: состояния вещи (`itemCondition`) в данных нет, и писать «новое» значило бы
+ * придумать его. `AggregateOffer` складывается лишь когда у всех продавцов одна валюта:
+ * валюты не складываются (решения CK, CL, EI), а «от 9 до 19» в двух валютах — не число.
+ */
+export function productJsonLd(view: PublicProduct): Record<string, unknown> {
+  const ld: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: view.name,
+    url: view.url,
+  };
+  if (view.description) ld.description = view.description;
+  if (view.photos.length > 0) ld.image = view.photos;
+  if (view.brand) ld.brand = { "@type": "Brand", name: view.brand };
+  if (view.manufacturer) ld.manufacturer = { "@type": "Organization", name: view.manufacturer };
+  // `gtin13` ставим только у тринадцатизначного кода, восьмизначный — своим полем:
+  // подпись не должна лгать о виде кода.
+  if (view.gtin && view.gtin.length === 13) ld.gtin13 = view.gtin;
+  else if (view.gtin) ld.gtin8 = view.gtin;
+  ld.category = view.category;
+  if (view.language) ld.inLanguage = view.language;
+  if (view.rating) {
+    ld.aggregateRating = {
+      "@type": "AggregateRating",
+      ratingValue: view.rating.average,
+      reviewCount: view.rating.count,
+      bestRating: 5,
+      worstRating: 1,
+    };
+  }
+  const offers = jsonLdOffers(view);
+  if (offers) ld.offers = offers;
+  return ld;
+}
+
+function jsonLdOffers(view: PublicProduct): Record<string, unknown> | null {
+  if (view.offers.length === 0) return null;
+  const currencies = new Set(view.offers.map((o) => o.currency));
+  if (currencies.size > 1) {
+    // Разные валюты одним числом не сводятся — отдаём список предложений как есть.
+    return view.offers.map((o) => singleOffer(view, o)) as unknown as Record<string, unknown>;
+  }
+  if (view.offers.length === 1) return singleOffer(view, view.offers[0]);
+  const prices = view.offers.map((o) => o.price);
+  return {
+    "@type": "AggregateOffer",
+    priceCurrency: [...currencies][0],
+    lowPrice: Math.min(...prices),
+    highPrice: Math.max(...prices),
+    offerCount: view.offers.length,
+    url: view.url,
+  };
+}
+
+function singleOffer(view: PublicProduct, offer: PublicOffer): Record<string, unknown> {
+  const out: Record<string, unknown> = {
+    "@type": "Offer",
+    price: offer.price,
+    priceCurrency: offer.currency,
+    url: view.url,
+    seller: { "@type": "Organization", name: offer.seller.name, url: offer.seller.url },
+  };
+  // Наличие ставим только там, где оно известно: у услуги его нет вовсе (правило BC), и
+  // «нет в наличии» было бы неправдой о занятии по записи.
+  if (offer.in_stock === true) out.availability = "https://schema.org/InStock";
+  else if (offer.in_stock === false) out.availability = "https://schema.org/OutOfStock";
+  if (offer.sell_countries.length > 0) {
+    out.eligibleRegion = offer.sell_countries.map((code) => ({ "@type": "Country", identifier: code }));
+  }
+  return out;
+}

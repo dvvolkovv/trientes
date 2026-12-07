@@ -5,6 +5,7 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { logCompanyAction } from "@/lib/company-team/journal";
 import { getViewerCompanyById } from "@/lib/business";
+import { parseScopes, scopesValid } from "@/lib/public-api/scopes";
 import {
   MAX_API_KEYS,
   REVOKE_REASON_MIN,
@@ -30,11 +31,15 @@ async function ownerGate(companyId: string) {
   return { userId, companyId: company.id };
 }
 
-export async function createApiKey(input: { companyId: string; name: string }) {
+export async function createApiKey(input: { companyId: string; name: string; scopes?: string[] }) {
   const gate = await ownerGate(input.companyId);
   if (!gate.userId) return { ok: false as const, reason: "unauth" as const };
   if (!gate.companyId) return { ok: false as const, reason: "forbidden" as const };
   if (!keyNameValid(input.name)) return { ok: false as const, reason: "name_invalid" as const };
+  // Права отмечает владелец при выдаче (ТЗ 16.2, слайс EM). Ключ без прав ключом не
+  // является: он не умеет ничего, и выдать его значило бы пообещать доступ (правило BI).
+  const scopes = parseScopes(input.scopes ?? []);
+  if (!scopesValid(scopes)) return { ok: false as const, reason: "scopes_required" as const };
 
   const live = await prisma.merchantApiKey.count({
     where: { companyId: gate.companyId, revokedAt: null },
@@ -48,6 +53,7 @@ export async function createApiKey(input: { companyId: string; name: string }) {
       name: input.name.trim(),
       prefix: apiKeyPrefix(token),
       keyHash: hashApiKey(token),
+      scopes,
       createdById: gate.userId,
     },
   });
@@ -56,6 +62,7 @@ export async function createApiKey(input: { companyId: string; name: string }) {
     actorUserId: gate.userId,
     action: "API_KEY_CREATED",
     subject: input.name.trim(),
+    meta: { scopes },
   });
   revalidatePath(`/cabinet/companies/${gate.companyId}/reports`);
   // Сам ключ возвращается ровно один раз — в этом ответе. В базе только его sha256.

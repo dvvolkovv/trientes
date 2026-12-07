@@ -103,6 +103,16 @@ export async function Footer() {
                   {t("request")}
                 </Link>
               </li>
+              {/* Портал разработчика (ТЗ ядра 16.3, слайс EM): открытый API паспорта
+                  ищут снаружи, и дверь к нему — подвал, а не кабинет мерчанта. */}
+              <li>
+                <Link
+                  href={`/${locale}/developers`}
+                  className="text-muted hover:text-foreground transition-colors"
+                >
+                  {t("developers")}
+                </Link>
+              </li>
               {/* Права на медиа (ТЗ ядра 12.7, слайс EK): одна дверь на все поверхности —
                   правообладатель приходит со стороны, и в подвале её ищут первым делом. */}
               <li>

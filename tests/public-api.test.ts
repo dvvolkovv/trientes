@@ -1,0 +1,226 @@
+import { describe, expect, it } from "vitest";
+import { API_SCOPES, LEGACY_SCOPES, hasScope, isApiScope, parseScopes, scopesValid } from "@/lib/public-api/scopes";
+import { gs1DigitalLink, parseGs1Path } from "@/lib/public-api/gs1";
+import {
+  productJsonLd,
+  publicLifecycleState,
+  publicProductView,
+  type ProductSource,
+} from "@/lib/public-api/product-view";
+
+const ORIGIN = "https://trientes.org";
+
+function product(over: Partial<ProductSource> = {}): ProductSource {
+  return {
+    id: "p1",
+    slug: "tea",
+    gtin: "4006381333931",
+    name: "Чай зелёный",
+    brand: "Zelen",
+    manufacturerName: "Zelen GmbH",
+    kind: "GOODS",
+    category: "food",
+    language: "ru",
+    description: "Листовой чай",
+    usage: null,
+    ingredients: null,
+    attributes: [{ key: "weight", value: "250", unit: "g" }],
+    photos: [{ url: "/uploads/products/a.jpg" }, { url: "https://evil.example/x.jpg" }],
+    videoUrl: null,
+    documents: [{ kind: "manual", url: "/uploads/products/m.pdf", label: " Инструкция " }],
+    restrictions: [],
+    warrantyMonths: 24,
+    warrantyTerms: null,
+    exportClass: "NONE",
+    exportCodes: null,
+    exportBannedCountries: [],
+    exportReviewCountries: [],
+    exportMinAge: null,
+    exportRequiresLicense: false,
+    exportRequiresKyc: false,
+    exportRequiresEndUse: false,
+    exportNote: null,
+    rubricId: null,
+    rubricStyleIds: [],
+    discontinuedAt: null,
+    replacedBy: null,
+    recalls: [],
+    parentId: null,
+    parent: null,
+    owner: { id: "c1", displayName: "Лавка" },
+    family: [],
+    publishedAt: new Date("2026-12-01T10:00:00Z"),
+    updatedAt: new Date("2026-12-02T10:00:00Z"),
+    ...over,
+  };
+}
+
+function offer(over: Partial<Parameters<typeof publicProductView>[0]["offers"][number]> = {}) {
+  return {
+    offerId: "o1",
+    companyId: "c1",
+    companyName: "Лавка",
+    price: 9.5,
+    currency: "EUR",
+    unit: "pcs",
+    cashbackPercent: 3,
+    inStock: true,
+    sellCountries: ["AT"],
+    deliveryDays: 3,
+    returnDays: 30,
+    showReturns: true,
+    warrantyMonths: 36,
+    acceptsCrypto: true,
+    onlineUrl: null,
+    places: [
+      {
+        pointId: "pt1",
+        name: "Лавка в центре",
+        city: "Wien",
+        countryCode: "AT",
+        lat: 48.2,
+        lon: 16.37,
+        inStock: true,
+      },
+    ],
+    ...over,
+  };
+}
+
+function view(over: { product?: Partial<ProductSource>; offers?: ReturnType<typeof offer>[]; rating?: { average: number; count: number } | null } = {}) {
+  return publicProductView({
+    product: product(over.product),
+    offers: over.offers ?? [offer()],
+    rating: over.rating ?? { average: 4, count: 2 },
+    origin: ORIGIN,
+    locale: "en",
+  });
+}
+
+describe("права ключа API", () => {
+  it("прежним ключам достаются ровно те права, которыми они работали", () => {
+    expect(LEGACY_SCOPES).toEqual(["sales:read", "events:read"]);
+    // Право записи заранее не заводим: за ним нет ни одного действия (правило BE).
+    expect(API_SCOPES).not.toContain("offers:write" as never);
+  });
+
+  it("незнакомое слово выбрасывается, порядок — реестра, повторы снимаются", () => {
+    expect(parseScopes(["catalogue:read", "sales:read", "sales:read", "nope"])).toEqual([
+      "sales:read",
+      "catalogue:read",
+    ]);
+    expect(parseScopes("sales:read")).toEqual([]);
+    expect(isApiScope("events:read")).toBe(true);
+    expect(isApiScope("events:write")).toBe(false);
+  });
+
+  it("ключ без прав ключом не является", () => {
+    expect(scopesValid([])).toBe(false);
+    expect(scopesValid(["sales:read"])).toBe(true);
+    expect(hasScope(["sales:read"], "catalogue:read")).toBe(false);
+  });
+});
+
+describe("GS1 Digital Link", () => {
+  it("читает код и приводит UPC-12 к EAN-13", () => {
+    expect(parseGs1Path(["4006381333931"])?.gtin).toBe("4006381333931");
+    // UPC-12 того же товара: один и тот же паспорт, а не второй (правило BB).
+    expect(parseGs1Path(["012345678905"])?.gtin).toBe("0012345678905");
+  });
+
+  it("хвост партии и серии принимается и не теряется", () => {
+    const link = parseGs1Path(["4006381333931", "10", "LOT42", "21", "S7"]);
+    expect(link?.qualifiers).toEqual({ "10": "LOT42", "21": "S7" });
+  });
+
+  it("негодный код и незнакомый хвост — отказ, а не догадка", () => {
+    expect(parseGs1Path(["4006381333930"])).toBeNull(); // контрольная цифра не сходится
+    expect(parseGs1Path([])).toBeNull();
+    expect(parseGs1Path(["4006381333931", "99", "x"])).toBeNull();
+    expect(parseGs1Path(["4006381333931", "10"])).toBeNull();
+  });
+
+  it("адрес для QR печатается только при годном коде", () => {
+    expect(gs1DigitalLink(ORIGIN, "4006381333931")).toBe(`${ORIGIN}/01/4006381333931`);
+    expect(gs1DigitalLink(ORIGIN, null)).toBeNull();
+    expect(gs1DigitalLink(ORIGIN, "нет")).toBeNull();
+  });
+});
+
+describe("публичное представление паспорта", () => {
+  it("отдаёт адреса, медиа и ставку, но не остаток числом", () => {
+    const v = view();
+    expect(v.url).toBe(`${ORIGIN}/en/product/tea`);
+    expect(v.gs1_digital_link).toBe(`${ORIGIN}/01/4006381333931`);
+    // Чужой адрес в JSONB наружу не идёт.
+    expect(v.photos).toEqual([`${ORIGIN}/uploads/products/a.jpg`]);
+    expect(v.documents[0].label).toBe("Инструкция");
+    expect(v.offers[0].in_stock).toBe(true);
+    expect(JSON.stringify(v)).not.toContain("onHand");
+    expect(Object.keys(v.offers[0])).not.toContain("qty");
+  });
+
+  it("выключенная политика возврата не отдаётся и здесь", () => {
+    const v = view({ offers: [offer({ showReturns: false })] });
+    expect(v.offers[0].return_days).toBeNull();
+  });
+
+  it("черновик варианта снаружи не существует", () => {
+    const v = view({
+      product: {
+        family: [
+          { id: "v1", slug: "tea-m", name: "Чай M", gtin: null, published: true, values: [] },
+          { id: "v2", slug: "tea-l", name: "Чай L", gtin: null, published: false, values: [] },
+          { id: "p1", slug: "tea", name: "Чай", gtin: null, published: true, values: [] },
+        ],
+      },
+    });
+    expect(v.variants.map((x) => x.id)).toEqual(["v1"]);
+  });
+
+  it("состояние жизненного цикла: отзыв сильнее замены и снятия с производства", () => {
+    expect(publicLifecycleState({ recalls: [{}], replacedBy: { slug: "x" }, discontinuedAt: new Date() })).toBe(
+      "RECALLED",
+    );
+    expect(publicLifecycleState({ recalls: [], replacedBy: { slug: "x" }, discontinuedAt: null })).toBe("REPLACED");
+    expect(publicLifecycleState({ recalls: [], replacedBy: null, discontinuedAt: new Date() })).toBe("DISCONTINUED");
+    expect(publicLifecycleState({ recalls: [], replacedBy: null, discontinuedAt: null })).toBe("ACTIVE");
+  });
+});
+
+describe("schema.org Product", () => {
+  it("несёт только факты", () => {
+    const ld = productJsonLd(view());
+    expect(ld["@type"]).toBe("Product");
+    expect(ld.gtin13).toBe("4006381333931");
+    expect(ld.itemCondition).toBeUndefined();
+    expect(ld.aggregateRating).toMatchObject({ ratingValue: 4, reviewCount: 2 });
+  });
+
+  it("без отзывов средней не объявляет", () => {
+    const ld = productJsonLd(view({ rating: { average: 0, count: 0 } }));
+    expect(ld.aggregateRating).toBeUndefined();
+  });
+
+  it("сводит цены только в одной валюте", () => {
+    const one = productJsonLd(view({ offers: [offer(), offer({ offerId: "o2", price: 12 })] }));
+    expect(one.offers).toMatchObject({ "@type": "AggregateOffer", lowPrice: 9.5, highPrice: 12 });
+
+    const two = productJsonLd(view({ offers: [offer(), offer({ offerId: "o2", price: 300, currency: "CZK" })] }));
+    expect(Array.isArray(two.offers)).toBe(true);
+    expect((two.offers as unknown[]).length).toBe(2);
+  });
+
+  it("наличие ставится только там, где оно известно", () => {
+    const service = productJsonLd(view({ offers: [offer({ inStock: null })] }));
+    expect((service.offers as Record<string, unknown>).availability).toBeUndefined();
+    const out = productJsonLd(view({ offers: [offer({ inStock: false })] }));
+    expect((out.offers as Record<string, unknown>).availability).toBe("https://schema.org/OutOfStock");
+  });
+
+  it("восьмизначный код не выдаётся за тринадцатизначный", () => {
+    const ld = productJsonLd(view({ product: { gtin: "96385074" } }));
+    expect(ld.gtin8).toBe("96385074");
+    expect(ld.gtin13).toBeUndefined();
+  });
+});

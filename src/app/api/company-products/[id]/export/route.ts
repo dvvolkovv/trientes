@@ -2,9 +2,8 @@ import { NextResponse } from "next/server";
 import { getViewerCompanyById } from "@/lib/business";
 import { can } from "@/lib/company-team/permissions";
 import { logCompanyAction } from "@/lib/company-team/journal";
-import { prisma } from "@/lib/prisma";
-import { cleanAttributes } from "@/lib/products/rules";
 import { catalogCsv, type ExportSource } from "@/lib/products/import/export";
+import { readCompanyCatalogue } from "@/lib/products/import/export-read";
 import { templateCsv } from "@/lib/products/import/columns";
 import { MAX_IMPORT_ROWS } from "@/lib/products/import/rows";
 
@@ -53,77 +52,9 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
 
   const prices = can(permissions, "pricing", "VIEW");
 
-  // Выгружаем то, что импорт умеет записать: позиции, которые предприятие продаёт, и
-  // паспорта, которые оно завело или которыми владеет.
-  const products = await prisma.product.findMany({
-    where: {
-      deletedAt: null,
-      OR: [
-        { offers: { some: { companyId: company.id } } },
-        { createdByCompanyId: company.id },
-        { ownerCompanyId: company.id },
-      ],
-    },
-    orderBy: [{ name: "asc" }],
-    take: MAX_IMPORT_ROWS,
-    select: {
-      slug: true,
-      gtin: true,
-      name: true,
-      kind: true,
-      brand: true,
-      manufacturerName: true,
-      category: true,
-      language: true,
-      description: true,
-      usage: true,
-      ingredients: true,
-      attributes: true,
-      offers: {
-        where: { companyId: company.id },
-        select: {
-          sku: true,
-          price: true,
-          currency: true,
-          unit: true,
-          cashbackPercent: true,
-          taxPercent: true,
-          saleRules: true,
-          onlineUrl: true,
-        },
-      },
-    },
-  });
-
-  const rows: ExportSource[] = products.map((p) => {
-    const offer = p.offers[0];
-    return {
-      slug: p.slug,
-      gtin: p.gtin,
-      name: p.name,
-      kind: p.kind,
-      brand: p.brand,
-      manufacturerName: p.manufacturerName,
-      category: p.category,
-      language: p.language,
-      description: p.description,
-      usage: p.usage,
-      ingredients: p.ingredients,
-      attributes: cleanAttributes(p.attributes),
-      offer: offer
-        ? {
-            sku: offer.sku,
-            price: offer.price.toFixed(2),
-            currency: offer.currency,
-            unit: offer.unit,
-            cashbackPercent: offer.cashbackPercent === null ? null : offer.cashbackPercent.toString(),
-            taxPercent: offer.taxPercent === null ? null : offer.taxPercent.toString(),
-            saleRules: offer.saleRules,
-            onlineUrl: offer.onlineUrl,
-          }
-        : null,
-    };
-  });
+  // Выборка одна на две двери — этот файл и `GET /api/merchant/v1/catalogue` (слайс EM):
+  // второй автор «что считается нашей номенклатурой» разошёлся бы с первым (правило BI).
+  const rows: ExportSource[] = await readCompanyCatalogue(company.id);
 
   await logCompanyAction({
     companyId: company.id,

@@ -4,13 +4,15 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { createApiKey, revokeApiKey } from "@/app/actions/merchant-api-keys";
-import { ADMIN_BUTTON, ADMIN_BUTTON_DANGER } from "@/lib/admin-ui";
+import { ADMIN_BUTTON, ADMIN_BUTTON_DANGER, ADMIN_TILE_CHOICE } from "@/lib/admin-ui";
 import { MAX_API_KEYS } from "@/lib/merchant-api/keys";
+import { API_SCOPES, type ApiScope } from "@/lib/public-api/scopes";
 
 export type ApiKeyRow = {
   id: string;
   name: string;
   prefix: string;
+  scopes: string[];
   createdAt: string;
   lastUsedAt: string | null;
   revokedAt: string | null;
@@ -36,6 +38,9 @@ export function ApiKeysPanel({
   const t = useTranslations("cabinetReports.api");
   const router = useRouter();
   const [name, setName] = useState("");
+  // Права — плитками, а не подчёркнутыми словами: действие высотой под палец (правило AN).
+  // Умолчание — чтение чеков и событий: ими работали все ключи до слайса EM.
+  const [scopes, setScopes] = useState<ApiScope[]>(["sales:read", "events:read"]);
   const [fresh, setFresh] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [revoking, setRevoking] = useState<string | null>(null);
@@ -51,7 +56,7 @@ export function ApiKeysPanel({
     setError(null);
     setFresh(null);
     start(async () => {
-      const r = await createApiKey({ companyId, name });
+      const r = await createApiKey({ companyId, name, scopes });
       if (r.ok) {
         setFresh(r.token);
         setName("");
@@ -93,6 +98,13 @@ export function ApiKeysPanel({
                 {t("created", { at: when(k.createdAt) })}
                 {" · "}
                 {k.lastUsedAt ? t("lastUsed", { at: when(k.lastUsedAt) }) : t("neverUsed")}
+              </p>
+              <p className="mt-1 text-[11.5px] leading-snug text-muted">
+                {t("scopesOf", {
+                  list: k.scopes.length
+                    ? k.scopes.map((s) => t(`scope.${s}` as never)).join(" · ")
+                    : t("scopesNone"),
+                })}
               </p>
               {k.revokedAt ? (
                 <p className="mt-1 text-[11.5px] leading-snug text-down">
@@ -154,7 +166,33 @@ export function ApiKeysPanel({
             onChange={(e) => setName(e.target.value)}
             placeholder={t("namePlaceholder")}
           />
-          <button className={ADMIN_BUTTON} disabled={pending || name.trim().length < 2} onClick={create}>
+          <p className="text-[12px] font-semibold">{t("scopesHeading")}</p>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            {API_SCOPES.map((scope) => {
+              const on = scopes.includes(scope);
+              return (
+                <button
+                  key={scope}
+                  type="button"
+                  aria-pressed={on}
+                  className={`${ADMIN_TILE_CHOICE} ${on ? "border-accent bg-accent/10" : ""}`}
+                  onClick={() =>
+                    setScopes((prev) => (on ? prev.filter((s) => s !== scope) : [...prev, scope]))
+                  }
+                >
+                  <span className="text-[13px] font-medium">{t(`scope.${scope}` as never)}</span>
+                  <span className="mt-1 block text-[11.5px] leading-snug text-muted">
+                    {t(`scopeHint.${scope}` as never)}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <button
+            className={ADMIN_BUTTON}
+            disabled={pending || name.trim().length < 2 || scopes.length === 0}
+            onClick={create}
+          >
             {t("create")}
           </button>
         </div>
@@ -167,9 +205,14 @@ export function ApiKeysPanel({
         <pre className="mt-2 overflow-x-auto whitespace-pre-wrap break-all text-[11.5px] leading-snug text-muted">
 {`GET /api/merchant/v1/sales?from=2026-11-01&to=2026-11-30&limit=50
 GET /api/merchant/v1/summary?from=2026-11-01&to=2026-11-30
+GET /api/merchant/v1/events?limit=50
+GET /api/merchant/v1/catalogue
 Authorization: Bearer tri_…`}
         </pre>
         <p className="mt-2 text-[11.5px] leading-snug text-muted">{t("docsNote")}</p>
+        <a className="mt-2 inline-block text-[12px] underline" href={`/${locale}/developers`}>
+          {t("portalLink")}
+        </a>
       </div>
     </section>
   );

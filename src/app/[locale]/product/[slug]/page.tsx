@@ -43,7 +43,9 @@ import { isCourseKind } from "@/lib/courses/rules";
 import { AiModeratorBlock } from "@/components/product/ai-moderator-block";
 import { LifecycleBanner } from "@/components/product/lifecycle-banner";
 import { LifecycleModeratorBlock } from "@/components/product/lifecycle-moderator-block";
-import { readReviewPhotos } from "@/lib/reviews/read";
+import { readReviewPhotos, readReviewSummaries } from "@/lib/reviews/read";
+import { serializeJsonLd } from "@/lib/json-ld";
+import { productJsonLd, publicProductView, type ProductSource } from "@/lib/public-api/product-view";
 import { WhereToBuy } from "@/components/product/where-to-buy";
 import { ClassSchedule } from "@/components/classes/schedule";
 import { kindSpec } from "@/lib/products/kinds";
@@ -255,12 +257,15 @@ export default async function ProductPage({
   // данных ведущего предложения; угадывать по IP или по языку мы не берёмся.
   const askedCountry = typeof query["country"] === "string" ? query["country"] : null;
   const buyerCountry = askedCountry ?? (await cookies()).get(BUYER_COUNTRY_COOKIE)?.value ?? null;
-  const [audioStates, promos, offers, reviewPhotos] = await Promise.all([
+  const [audioStates, promos, offers, reviewPhotos, ratings] = await Promise.all([
     readAudioState(product.id, product),
     readProductPromos(product.id),
     readProductOffers(product.id, { firstCompanyId: fromCompany, country: buyerCountry }),
     // Фото покупателей — канал «Отзывы» баннер-экрана (ТЗ 10.1, слайс DM).
     readReviewPhotos(product.id),
+    // Средняя оценка — для schema.org (ТЗ 16.3): в JSON-LD она идёт только при непустом
+    // счёте (правило BD), а на экране её рисует свой раздел.
+    readReviewSummaries([product.id]),
   ]);
   const chapters = playable(audioStates);
   const manuals = documents.filter((d) => d.kind === "manual");
@@ -383,6 +388,31 @@ export default async function ProductPage({
     ownerCompanyId: product.ownerCompanyId,
   });
 
+  /**
+   * schema.org Product (ТЗ 16.3, слайс EM) — из того же публичного представления, что
+   * отдаёт открытый API: «что у паспорта публично» обязано иметь одного автора, иначе
+   * разметка для поисковых машин разойдётся с ответом машине (урок BX).
+   *
+   * У черновика и у снятого надзором разметки нет вовсе: снаружи их не существует (DH),
+   * и объявлять поисковой машине товар, которого она не увидит, незачем.
+   */
+  const rating = ratings.get(product.id) ?? null;
+  const productLd =
+    draft || product.suspendedAt
+      ? null
+      : productJsonLd(
+          publicProductView({
+            product: product as unknown as ProductSource,
+            offers: offers.offers,
+            rating:
+              rating && rating.count > 0 && rating.average !== null
+                ? { average: rating.average, count: rating.count }
+                : null,
+            origin: SITE,
+            locale,
+          }),
+        );
+
   return (
     <main
       className={`max-w-[1100px] mx-auto px-4 md:px-12 py-10 ${
@@ -391,6 +421,13 @@ export default async function ProductPage({
         action ? "pb-28 md:pb-10" : ""
       }`}
     >
+      {productLd ? (
+        <script
+          type="application/ld+json"
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(productLd) }}
+        />
+      ) : null}
       {draft ? (
         <p className="mb-6 rounded-md border border-hairline bg-card p-3 text-sm">{t("draftNotice")}</p>
       ) : null}

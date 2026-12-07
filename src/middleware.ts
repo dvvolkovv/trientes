@@ -21,5 +21,8 @@ export const config = {
   // - root-level Next.js metadata file routes (opengraph-image, twitter-image,
   //   icon, apple-icon, manifest) so the i18n middleware doesn't 307 them to
   //   /en/opengraph-image, which doesn't exist as a route.
-  matcher: ["/((?!api|_next|_vercel|opengraph-image|twitter-image|icon|apple-icon|manifest|.*\\..*).*)"],
+  // - /01/<GTIN> — GS1 Digital Link (ТЗ 16.3, слайс EM). Адрес печатают в QR-коде на
+  //   упаковке, он не наш и языкового отрезка не имеет по стандарту: пропусти его через
+  //   локальный мидлвар, и он уехал бы на /en/01/… , которого как маршрута нет.
+  matcher: ["/((?!api|_next|_vercel|01/|opengraph-image|twitter-image|icon|apple-icon|manifest|.*\\..*).*)"],
 };

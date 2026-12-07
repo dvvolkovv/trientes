@@ -219,6 +219,7 @@ export default async function CompanyReportsPage({
             id: k.id,
             name: k.name,
             prefix: k.prefix,
+            scopes: k.scopes,
             createdAt: k.createdAt.toISOString(),
             lastUsedAt: k.lastUsedAt ? k.lastUsedAt.toISOString() : null,
             revokedAt: k.revokedAt ? k.revokedAt.toISOString() : null,

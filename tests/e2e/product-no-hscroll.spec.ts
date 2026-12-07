@@ -20,6 +20,10 @@ const PAGES = [
   // именно на них живой прогон мерил ширину, и держать это должен тест, а не память.
   "/ru/products?kind=CLASS&format=onsite&attr.level=beginner&lang=ru&priceMax=15&cur=EUR&cashback=1",
   "/en/products",
+  // Портал разработчика (слайс EM): на нём блоки кода, а они растягивают страницу охотнее
+  // любого текста — мерить его надо, а не надеяться на `break-all`.
+  "/ru/developers",
+  "/en/developers",
 ];
 
 for (const width of [280, 320, 390]) {

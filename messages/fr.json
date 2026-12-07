@@ -86,7 +86,8 @@
       "close": "Fermer"
     },
     "specialists": "Spécialistes",
-    "mediaClaim": "Droits des médias"
+    "mediaClaim": "Droits des médias",
+    "developers": "Portail développeurs"
   },
   "home": {
     "title": "Bienvenue",
@@ -7431,8 +7432,23 @@
         "too_many": "La limite est de cinq clés actives. Révoquez-en une que vous n'utilisez plus.",
         "reason_required": "Dites en quelques mots pourquoi la clé est révoquée.",
         "not_found": "Cette clé est déjà révoquée.",
-        "failed": "Enregistrement impossible. Réessayez."
-      }
+        "failed": "Enregistrement impossible. Réessayez.",
+        "scopes_required": "Choisissez au moins un élément que la clé peut lire : une clé qui ne peut rien lire ne peut rien faire."
+      },
+      "scopesHeading": "Ce que cette clé peut lire",
+      "scopesOf": "peut lire : {list}",
+      "scopesNone": "rien",
+      "scope": {
+        "sales:read": "Reçus",
+        "events:read": "Événements",
+        "catalogue:read": "Gamme de produits"
+      },
+      "scopeHint": {
+        "sales:read": "Les reçus et le récapitulatif pour une période.",
+        "events:read": "Ventes, stock et messages clients sous forme de flux.",
+        "catalogue:read": "Vos passeports et offres, en JSON ou en CSV identique à celui du tableau de bord."
+      },
+      "portalLink": "Description complète sur le portail développeurs →"
     }
   },
   "cabinetDashboard": {
@@ -9677,5 +9693,50 @@
     "placesLine": "Rayons : {list}",
     "sellerSales": "Ventes : {receipts} · annulées : {cancelled}",
     "notSharing": "Ce vendeur n'a pas accepté de partager ses chiffres de vente."
+  },
+  "developers": {
+    "kicker": "API ouverte",
+    "title": "Portail développeurs",
+    "subtitle": "Le passeport produit mondial est lisible par machine. Les données publiques n’ont pas besoin de clé ; les données propres d’une entreprise se lisent avec une clé émise dans son cabinet.",
+    "public": {
+      "title": "Lecture publique — sans clé",
+      "body": "Rechercher et lire des passeports : nom, marque, photos, attributs, documents, garantie, restrictions, bloc d’export, cycle de vie, variantes, note moyenne et offres en direct avec prix et lieux. Un passeport peut être adressé par notre slug, par notre id ou par son code-barres.",
+      "limits": "Limite de débit par adresse : {minute} requêtes par minute et {hour} par heure. Chaque réponse porte des en-têtes x-ratelimit-* ; un refus porte retry-after. Si notre cache est en panne nous ne fermons pas la porte — la lecture continue de fonctionner.",
+      "closed": "Ce qui n'est jamais public : les chiffres exacts de stock (c'est le propre chiffre du vendeur et nous ne l'avons pas vérifié), les noms des personnes, les prix d'achat, les demandes d'achat et la correspondance. Les brouillons, les passeports retirés par nos modérateurs et les passeports fusionnés dans un autre ne se trouvent pas du tout — la même règle qui les masque du catalogue."
+    },
+    "keys": {
+      "title": "Données propres d’une entreprise — avec une clé",
+      "body": "Le propriétaire émet des clés dans le cabinet, section Rapports, et indique ce que chaque clé peut lire :",
+      "scope": {
+        "sales:read": "reçus et synthèse de période",
+        "events:read": "le flux d’événements de l’entreprise",
+        "catalogue:read": "votre assortiment, JSON ou CSV"
+      },
+      "limits": "{hour} requêtes par heure et par clé. Une clé sans le droit reçoit 403 scope_missing — pas une liste vide : une réponse vide se lirait comme « vous n’avez pas de données ».",
+      "journal": "L’export de l’assortiment est inscrit dans le journal de l’entreprise : sortir des données de la plateforme est une action à part. Les lectures fréquentes n’y sont pas inscrites — elles enterreraient le travail des personnes ; chaque clé porte l’heure de sa dernière utilisation.",
+      "csv": "Avec format=csv, la réponse est octet par octet le même fichier que celui exporté par le cabinet, donc «export, corriger une colonne, import» se fait aussi via l'API."
+    },
+    "hooks": {
+      "title": "Notifications sortantes",
+      "body": "Une entreprise peut enregistrer une adresse https dans le cabinet (section Automatisation) et recevoir les événements au fur et à mesure:",
+      "retry": "La signature est un HMAC-SHA256 sur «timestamp.body» avec le secret de cette adresse; le timestamp fait partie de la signature, donc une requête interceptée n'est pas valable demain. Relances: 1 min, 5, 30, 2 h, 6 h. Un 4xx est votre réponse et n'est pas relancé; 5xx, 429 et une connexion rompue sont traités comme une panne de la ligne."
+    },
+    "formats": {
+      "title": "Formats",
+      "schema": "schema.org Product est intégré dans chaque page de passeport publique en JSON-LD : nom, marque, gtin13, catégorie, note et offres. Les prix sont agrégés en un AggregateOffer uniquement lorsque tous les vendeurs indiquent une seule devise — les devises ne sont jamais additionnées.",
+      "gs1": "GS1 Digital Link : l'adresse imprimée dans le QR code d'un emballage mène au passeport.",
+      "gs1Note": "Le suffixe de lot et de série (/10/…, /21/…) est accepté et mène au même passeport : nous ne conservons pas les lots ni les numéros de série, donc nous ne prétendons pas les distinguer."
+    },
+    "absent": {
+      "title": "Ce qui n'est pas là — clairement",
+      "write": "Écriture via l'API : les offres, les prix et le stock sont encore modifiés uniquement dans le cabinet. Un niveau de stock a un seul auteur au sein de la plateforme, tout comme un numéro de reçu, et une deuxième porte vers le même enregistrement doit passer par exactement les mêmes fonctions — c'est ce que nous construisons ensuite.",
+      "sandbox": "Un bac à sable et un SDK: un bac à sable est un second environnement avec sa propre base de données, pas une page, et promettre un que nous n'exploitons pas serait pire que de le dire ainsi.",
+      "dpp": "Le format de passeport produit numérique de l'UE: les actes délégués de l'ESPR ne sont pas publiés, donc toute exportation dans ce «format» serait notre propre invention.",
+      "chain": "Lecture du registre depuis une blockchain: le projet n'a jamais envoyé la moindre transaction, et la signature des actions de l'API sur chaîne attend cela.",
+      "partners": "Logistique, assurance, attestations de laboratoire, paiements échelonnés et données douanières: ces modèles n'existent pas dans la plateforme. L'API donne ce que donne l'interface et ne promet pas ce qu'elle n'a pas.",
+      "paid": "Paliers payants et facturation: il n'y a aucun paiement dans la plateforme, donc l'unique palier est gratuit."
+    },
+    "contact": "Il manque quelque chose ou l'un de vos passeports doit être connecté ?",
+    "contactLink": "Écrivez-nous depuis votre domaine"
   }
 }

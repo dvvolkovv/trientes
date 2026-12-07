@@ -86,7 +86,8 @@
       "close": "Zatvori"
     },
     "specialists": "Stručnjaci",
-    "mediaClaim": "Autorska prava"
+    "mediaClaim": "Autorska prava",
+    "developers": "Portal za programere"
   },
   "home": {
     "title": "Dobrodošli",
@@ -7431,8 +7432,23 @@
         "too_many": "Pet aktivnih ključeva je ograničenje. Opozovite onaj koji više ne koristite.",
         "reason_required": "Navedite ukratko zašto se ključ opoziva.",
         "not_found": "Taj je ključ već opozvan.",
-        "failed": "Nije moguće spremiti. Pokušajte ponovno."
-      }
+        "failed": "Nije moguće spremiti. Pokušajte ponovno.",
+        "scopes_required": "Odaberite barem jednu stavku koju ključ smije čitati: ključ koji ne smije čitati ništa ne može ništa ni učiniti."
+      },
+      "scopesHeading": "Što ovaj ključ smije čitati",
+      "scopesOf": "smije čitati: {list}",
+      "scopesNone": "ništa",
+      "scope": {
+        "sales:read": "Računi",
+        "events:read": "Događaji",
+        "catalogue:read": "Asortiman"
+      },
+      "scopeHint": {
+        "sales:read": "Računi i sažetak za razdoblje.",
+        "events:read": "Prodaje, zalihe i poruke kupaca kao feed.",
+        "catalogue:read": "Vaše putovnice i ponude, JSON ili isti CSV kao u profilu."
+      },
+      "portalLink": "Puni opis na portalu za razvojne programere →"
     }
   },
   "cabinetDashboard": {
@@ -9677,5 +9693,50 @@
     "placesLine": "Police: {list}",
     "sellerSales": "Prodaje: {receipts} · poništeno: {cancelled}",
     "notSharing": "Ovaj prodavač nije pristao dijeliti brojke o prodaji."
+  },
+  "developers": {
+    "kicker": "Otvoreni API",
+    "title": "Portal za razvojne programere",
+    "subtitle": "Svjetska putovnica proizvoda je strojno čitljiva. Za javne podatke ključ nije potreban; vlastite podatke tvrtke čita se ključem izdanim u njezinu profilu.",
+    "public": {
+      "title": "Javno čitanje — bez ključa",
+      "body": "Pretraživati i čitati putovnice: naziv, marka, fotografije, atributi, dokumenti, jamstvo, ograničenja, izvozni blok, životni ciklus, varijante, prosječna ocjena i aktivne ponude s cijenama i lokacijama. Putovnici se može pristupiti našim slugom, našim ID-om ili njezinim barkodom.",
+      "limits": "Ograničenje po adresi: {minute} zahtjeva u minuti i {hour} na sat. Svaki odgovor nosi zaglavlja x-ratelimit-*, odbijeni odgovor nosi retry-after. Ako nam je predmemorija nedostupna ne zaključavamo vrata — čitanje i dalje radi.",
+      "closed": "Što nikada nije javno: točni brojevi zaliha (to je prodavačev vlastiti podatak i mi ga nismo provjerili), imena osoba, kupovne cijene, zahtjevi za kupnju i prepiska. Nacrti, putovnice koje su naši moderatori uklonili i putovnice spojene u neku drugu uopće se ne pronalaze — vrijedi isto pravilo koje ih skriva iz kataloga."
+    },
+    "keys": {
+      "title": "Vlastiti podaci tvrtke — s ključem",
+      "body": "Vlasnik izdaje ključeve u profilu, u odjeljku Izvješća, i označava što svaki ključ smije čitati:",
+      "scope": {
+        "sales:read": "račune i sažetak za razdoblje",
+        "events:read": "kanal događaja tvrtke",
+        "catalogue:read": "vaš asortiman proizvoda, JSON ili CSV"
+      },
+      "limits": "{hour} zahtjeva na sat po ključu. Ključ bez prava dobiva 403 scope_missing — ne prazan popis: prazan odgovor zvučao bi kao «nemate podatke».",
+      "journal": "Izvoz asortimana proizvoda upisuje se u dnevnik tvrtke: iznošenje podataka s platforme je zasebna radnja. Česta čitanja se tamo ne upisuju — zatrpala bi rad ljudi; svaki ključ nosi vrijeme kada je zadnji put korišten.",
+      "csv": "Uz format=csv odgovor je bajt-po-bajt ista datoteka koju profil izvozi, pa se «izvesti, ispraviti stupac, uvesti» može obaviti i putem API-ja."
+    },
+    "hooks": {
+      "title": "Odlazne obavijesti",
+      "body": "Tvrtka može registrirati https adresu u profilu (odjeljak Automatizacija) i primati događaje kako se događaju:",
+      "retry": "Potpis je HMAC-SHA256 nad «timestamp.body» s tajnom te adrese; vremenska oznaka je dio potpisa, pa presretnuti zahtjev sutra nije valjan. Pokušaji ponavljanja: 1 min, 5, 30, 2 h, 6 h. 4xx je vaš odgovor i ne ponavlja se; 5xx, 429 i prekinuta veza tretiraju se kao da je linija nedostupna."
+    },
+    "formats": {
+      "title": "Formati",
+      "schema": "schema.org Product je ugrađen na svakoj javnoj stranici putovnice kao JSON-LD: name, brand, gtin13, category, rating i offers. Cijene se zbrajaju u AggregateOffer samo kada svi prodavatelji navode jednu valutu — valute se nikada ne zbrajaju.",
+      "gs1": "GS1 Digital Link: adresa otisnuta u QR kodu pakiranja vodi do putovnice.",
+      "gs1Note": "Sufiks serije i serijskog broja (/10/…, /21/…) prihvaća se i vodi na istu putovnicu: ne čuvamo serije ni serijske brojeve, pa se ne pretvaramo da ih razlikujemo."
+    },
+    "absent": {
+      "title": "Što ovdje nema — jasno",
+      "write": "Pisanje kroz API: ponude, cijene i zalihe i dalje se mijenjaju samo u profilu. Razina zaliha ima jednog autora unutar platforme, kao i broj računa, a drugi ulaz do istog zapisa mora proći kroz iste funkcije — to je ono što gradimo sljedeće.",
+      "sandbox": "Sandbox i SDK: sandbox je drugo okruženje s vlastitom bazom podataka, a ne stranica, i obećavati onaj koji ne pokrećemo bilo bi gore nego ovo reći.",
+      "dpp": "Format EU Digital Product Passporta: delegirani akti ESPR-a nisu objavljeni, pa bi svaki izvoz u tom «formatu» bio naša vlastita izmišljotina.",
+      "chain": "Čitanje registra iz blockchaina: projekt nije poslao niti jednu transakciju, a potpisivanje API radnji u lancu čeka na to.",
+      "partners": "Logistika, osiguranje, laboratorijske atestacije, obročna plaćanja i carinski podaci: ti modeli ne postoje na platformi. API daje ono što daje i sučelje, i ne obećava ono što nema.",
+      "paid": "Plaćeni paketi i naplata: na platformi uopće nema plaćanja, pa je jedini paket besplatan."
+    },
+    "contact": "Nešto nedostaje ili vašu putovnicu treba povezati?",
+    "contactLink": "Pišite nam sa svoje domene"
   }
 }

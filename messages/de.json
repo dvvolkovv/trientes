@@ -86,7 +86,8 @@
       "close": "Schließen"
     },
     "specialists": "Spezialisten",
-    "mediaClaim": "Medienrechte"
+    "mediaClaim": "Medienrechte",
+    "developers": "Entwicklerportal"
   },
   "home": {
     "title": "Willkommen",
@@ -7431,8 +7432,23 @@
         "too_many": "Fünf aktive Schlüssel sind das Limit. Widerrufe einen, den du nicht mehr nutzt.",
         "reason_required": "Sag in wenigen Worten, warum der Schlüssel widerrufen wird.",
         "not_found": "Dieser Schlüssel ist bereits widerrufen.",
-        "failed": "Konnte nicht gespeichert werden. Versuch es noch einmal."
-      }
+        "failed": "Konnte nicht gespeichert werden. Versuch es noch einmal.",
+        "scopes_required": "Wählen Sie mindestens eine Sache aus, die der Schlüssel lesen darf: Ein Schlüssel, der nichts lesen darf, kann nichts tun."
+      },
+      "scopesHeading": "Was dieser Schlüssel lesen darf",
+      "scopesOf": "darf lesen: {list}",
+      "scopesNone": "nichts",
+      "scope": {
+        "sales:read": "Belege",
+        "events:read": "Ereignisse",
+        "catalogue:read": "Sortiment"
+      },
+      "scopeHint": {
+        "sales:read": "Belege und die Zusammenfassung für einen Zeitraum.",
+        "events:read": "Verkäufe, Bestand und Kundenmeldungen als Feed.",
+        "catalogue:read": "Ihre Pässe und Angebote, als JSON oder dasselbe CSV wie im Cabinet."
+      },
+      "portalLink": "Vollständige Beschreibung im Entwicklerportal →"
     }
   },
   "cabinetDashboard": {
@@ -9677,5 +9693,50 @@
     "placesLine": "Regale: {list}",
     "sellerSales": "Verkäufe: {receipts} · storniert: {cancelled}",
     "notSharing": "Dieser Verkäufer hat der Weitergabe von Verkaufszahlen nicht zugestimmt."
+  },
+  "developers": {
+    "kicker": "Offene API",
+    "title": "Entwicklerportal",
+    "subtitle": "Der weltweite Produktpass ist maschinenlesbar. Öffentliche Daten benötigen keinen Schlüssel; firmeneigene Daten werden mit einem im Firmenbereich ausgestellten Schlüssel gelesen.",
+    "public": {
+      "title": "Öffentliches Lesen — kein Schlüssel",
+      "body": "Recherchieren und lesen Sie Pässe: Name, Marke, Fotos, Attribute, Dokumente, Garantie, Einschränkungen, Exportblock, Lebenszyklus, Varianten, Durchschnittsbewertung und Live‑Angebote mit Preisen und Orten. Ein Pass ist über unseren Slug, unsere ID oder seinen Barcode adressierbar.",
+      "limits": "Ratenlimit pro Adresse: {minute} Anfragen pro Minute und {hour} pro Stunde. Jede Antwort trägt x-ratelimit-* Header; eine Ablehnung trägt retry-after. Wenn unser Cache ausfällt, schließen wir nicht ab — Lesen funktioniert weiter.",
+      "closed": "Was niemals öffentlich ist: genaue Bestandszahlen (das ist die eigene Angabe des Verkäufers und wir haben sie nicht verifiziert), Namen von Personen, Einkaufspreise, Kaufanfragen und Korrespondenz. Entwürfe, von unseren Moderatoren entfernte Pässe und mit einem anderen zusammengeführte Pässe sind überhaupt nicht auffindbar — die gleiche Regel, die sie aus dem Katalog ausblendet."
+    },
+    "keys": {
+      "title": "Firmeneigene Daten — mit Schlüssel",
+      "body": "Der Inhaber stellt im Firmenbereich, Bereich Berichte, Schlüssel aus und markiert, was jeder Schlüssel lesen darf:",
+      "scope": {
+        "sales:read": "Belege und die Periodenzusammenfassung",
+        "events:read": "den Ereignis-Feed des Unternehmens",
+        "catalogue:read": "Ihr Produktsortiment, JSON oder CSV"
+      },
+      "limits": "{hour} Anfragen pro Stunde und Schlüssel. Ein Schlüssel ohne Recht erhält 403 scope_missing — nicht eine leere Liste: Eine leere Antwort würde wie «Sie haben keine Daten» wirken.",
+      "journal": "Der Export des Produktsortiments wird im Unternehmensjournal protokolliert: Daten aus der Plattform herauszutragen ist eine gesonderte Aktion. Häufige Lesezugriffe werden dort nicht protokolliert — sie würden die Arbeit von Menschen begraben; jeder Schlüssel trägt die Zeit, zu der er zuletzt verwendet wurde.",
+      "csv": "Mit format=csv ist die Antwort Byte für Byte dieselbe Datei, die das Cabinet exportiert, sodass sich «export, eine Spalte korrigieren, importieren» auch über die API schließen lässt."
+    },
+    "hooks": {
+      "title": "Ausgehende Benachrichtigungen",
+      "body": "Ein Unternehmen kann im Cabinet (Bereich Automatisierung) eine https-Adresse registrieren und Ereignisse empfangen, sobald sie auftreten:",
+      "retry": "Die Signatur ist HMAC-SHA256 über «timestamp.body» mit dem Secret dieser Adresse; der Zeitstempel ist Teil der Signatur, also ist eine abgefangene Anfrage morgen nicht mehr gültig. Retries: 1 min, 5, 30, 2 h, 6 h. 4xx ist Ihre Antwort und wird nicht erneut versucht; 5xx, 429 und eine unterbrochene Verbindung werden so behandelt, als sei die Leitung ausgefallen."
+    },
+    "formats": {
+      "title": "Formate",
+      "schema": "schema.org Product ist in jeder öffentlichen Passseite als JSON-LD eingebettet: Name, Marke, gtin13, Kategorie, Bewertung und Angebote. Preise werden nur dann zu einem AggregateOffer zusammengefasst, wenn alle Verkäufer eine Währung angeben — Währungen werden niemals addiert.",
+      "gs1": "GS1 Digital Link: Die im Paket-QR‑Code gedruckte Adresse führt zum Pass.",
+      "gs1Note": "Der Los- und Serienanhang (/10/…, /21/…) wird akzeptiert und führt zum selben Pass: Wir speichern weder Lose noch Seriennummern, daher geben wir nicht vor, sie unterscheiden zu können."
+    },
+    "absent": {
+      "title": "Was es hier nicht gibt — ganz offen",
+      "write": "Schreiben über die API: Angebote, Preise und Lagerbestand werden weiterhin nur im Cabinet geändert. Ein Lagerbestand hat innerhalb der Plattform genau einen Autor, ebenso eine Belegnummer, und eine zweite Tür zum selben Datensatz muss durch genau dieselben Funktionen gehen — genau das bauen wir als Nächstes.",
+      "sandbox": "Eine Sandbox und ein SDK: Eine Sandbox ist eine zweite Umgebung mit eigener Datenbank, keine Seite, und eine zu versprechen, die wir nicht betreiben, wäre schlechter, als das hier zu sagen.",
+      "dpp": "Das Format des EU Digital Product Passport: Die delegierten Rechtsakte der ESPR sind nicht veröffentlicht, daher wäre jeder Export in diesem «Format» unsere eigene Erfindung.",
+      "chain": "Das Register aus einer Blockchain lesen: Das Projekt hat noch keine einzige Transaktion gesendet, und das Signieren von API-Aktionen in einer Chain wartet darauf.",
+      "partners": "Logistik, Versicherung, Laboratteste, Ratenzahlungen und Zolldaten: Diese Modelle existieren in der Plattform nicht. Die API liefert, was die Oberfläche liefert, und verspricht nicht, was sie nicht hat.",
+      "paid": "Bezahlte Stufen und Abrechnung: Es gibt in der Plattform keinerlei Zahlungen, daher ist die einzige Stufe kostenlos."
+    },
+    "contact": "Fehlt etwas oder muss ein Pass von Ihnen verbunden werden?",
+    "contactLink": "Schreiben Sie uns von Ihrer Domain"
   }
 }

@@ -86,7 +86,8 @@
       "close": "Cerrar"
     },
     "specialists": "Especialistas",
-    "mediaClaim": "Derechos de medios"
+    "mediaClaim": "Derechos de medios",
+    "developers": "Portal de desarrolladores"
   },
   "home": {
     "title": "Bienvenido",
@@ -7431,8 +7432,23 @@
         "too_many": "El límite es de cinco claves activas. Revoca alguna que ya no uses.",
         "reason_required": "Indica en pocas palabras por qué se revoca la clave.",
         "not_found": "Esa clave ya está revocada.",
-        "failed": "No se pudo guardar. Inténtalo de nuevo."
-      }
+        "failed": "No se pudo guardar. Inténtalo de nuevo.",
+        "scopes_required": "Elige al menos una cosa que la clave pueda leer: una clave que no pueda leer nada no puede hacer nada"
+      },
+      "scopesHeading": "Qué puede leer esta clave",
+      "scopesOf": "puede leer: {list}",
+      "scopesNone": "nada",
+      "scope": {
+        "sales:read": "Recibos",
+        "events:read": "Eventos",
+        "catalogue:read": "Gama de productos"
+      },
+      "scopeHint": {
+        "sales:read": "Recibos y el resumen de un período",
+        "events:read": "Ventas, existencias y mensajes de clientes como un feed",
+        "catalogue:read": "Tus pasaportes y ofertas, JSON o el mismo CSV que en el panel"
+      },
+      "portalLink": "Descripción completa en el portal para desarrolladores →"
     }
   },
   "cabinetDashboard": {
@@ -9677,5 +9693,50 @@
     "placesLine": "Estantes: {list}",
     "sellerSales": "Ventas: {receipts} · canceladas: {cancelled}",
     "notSharing": "Este vendedor no ha aceptado compartir las cifras de ventas."
+  },
+  "developers": {
+    "kicker": "API abierta",
+    "title": "Portal para desarrolladores",
+    "subtitle": "El pasaporte mundial de producto es legible por máquina. Los datos públicos no requieren clave; los datos propios de una empresa se leen con una clave emitida en su panel.",
+    "public": {
+      "title": "Lectura pública — sin clave",
+      "body": "Buscar y leer pasaportes: nombre, marca, fotos, atributos, documentos, garantía, restricciones, bloqueo de exportación, ciclo de vida, variantes, calificación promedio y ofertas en vivo con precios y lugares. Un pasaporte puede dirigirse por nuestro slug, por nuestro id o por su código de barras.",
+      "limits": "Límite por dirección: {minute} solicitudes por minuto y {hour} por hora. Cada respuesta lleva cabeceras x-ratelimit-*; una negativa lleva retry-after. Si nuestro caché cae no cerramos la puerta — la lectura sigue funcionando.",
+      "closed": "Lo que nunca es público: cifras exactas de existencias (esa es la cifra del propio vendedor y no la hemos verificado), nombres de personas, precios de compra, solicitudes de compra y correspondencia. Los borradores, los pasaportes retirados por nuestros moderadores y los pasaportes fusionados con otro no se encuentran en absoluto — la misma norma que los oculta del catálogo."
+    },
+    "keys": {
+      "title": "Datos propios de la empresa — con clave",
+      "body": "El propietario emite claves en el panel, sección Informes, y marca qué puede leer cada clave:",
+      "scope": {
+        "sales:read": "recibos y el resumen del período",
+        "events:read": "el feed de eventos de la empresa",
+        "catalogue:read": "su gama de productos, JSON o CSV"
+      },
+      "limits": "{hour} solicitudes por hora por clave. Una clave sin el permiso recibe 403 scope_missing — no una lista vacía: una respuesta vacía se leería como «no tiene datos».",
+      "journal": "La exportación de la gama de productos se registra en el diario de la empresa: sacar datos de la plataforma es una acción aparte. Las lecturas frecuentes no se escriben allí — enterrarían el trabajo de las personas; cada clave lleva la hora en que se usó por última vez.",
+      "csv": "Con format=csv la respuesta es byte por byte el mismo archivo que exporta el panel, así que «exportar, corregir una columna, importar» también cierra el ciclo a través de la API."
+    },
+    "hooks": {
+      "title": "Notificaciones salientes",
+      "body": "Una empresa puede registrar una dirección https en el panel (sección Automatización) y recibir eventos a medida que ocurren:",
+      "retry": "La firma es HMAC-SHA256 sobre «timestamp.body» con el secreto de esa dirección; el timestamp forma parte de la firma, así que una solicitud interceptada no es válida mañana. Reintentos: 1 min, 5, 30, 2 h, 6 h. 4xx es tu respuesta y no se reintenta; 5xx, 429 y una conexión interrumpida se tratan como si la línea estuviera caída."
+    },
+    "formats": {
+      "title": "Formatos",
+      "schema": "schema.org Product se inserta en cada página pública del pasaporte como JSON-LD: name, brand, gtin13, category, rating y offers. Los precios se agregan en un AggregateOffer solo cuando todos los vendedores cotizan una sola moneda — las monedas nunca se suman.",
+      "gs1": "GS1 Digital Link: la dirección impresa en un código QR del paquete lleva al pasaporte.",
+      "gs1Note": "Se acepta la cola de lote y serie (/10/…, /21/…) y lleva al mismo pasaporte: no guardamos lotes ni números de serie, así que no pretendemos distinguirlos."
+    },
+    "absent": {
+      "title": "Lo que no hay aquí — claramente",
+      "write": "Escritura mediante la API: las ofertas, los precios y el stock aún solo se modifican en el panel. Un nivel de stock tiene un único autor dentro de la plataforma y lo mismo ocurre con un número de recibo, y una segunda puerta a ese mismo registro tiene que pasar por exactamente las mismas funciones — eso es lo que estamos construyendo a continuación.",
+      "sandbox": "Un sandbox y un SDK: un sandbox es un segundo entorno con su propia base de datos, no una página, y prometer uno que no operamos sería peor que decir esto.",
+      "dpp": "El formato del Pasaporte Digital de Producto de la UE: los actos delegados del ESPR no están publicados, así que cualquier exportación en ese «formato» sería invención nuestra.",
+      "chain": "Leer el registro desde una blockchain: el proyecto nunca ha enviado ni una sola transacción, y firmar acciones de la API en una cadena espera a eso.",
+      "partners": "Logística, seguros, atestaciones de laboratorio, pagos a plazos y datos aduaneros: esos modelos no existen en la plataforma. La API ofrece lo que ofrece la interfaz, y no promete lo que no tiene.",
+      "paid": "Planes de pago y facturación: no hay pagos en la plataforma en absoluto, así que el único plan es gratuito."
+    },
+    "contact": "¿Falta algo o un pasaporte suyo necesita conexión?",
+    "contactLink": "Escríbanos desde su dominio"
   }
 }

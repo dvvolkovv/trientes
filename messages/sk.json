@@ -86,7 +86,8 @@
       "close": "Zavrieť"
     },
     "specialists": "Špecialisti",
-    "mediaClaim": "Mediálne práva"
+    "mediaClaim": "Mediálne práva",
+    "developers": "Vývojársky portál"
   },
   "home": {
     "title": "Vitajte",
@@ -7431,8 +7432,23 @@
         "too_many": "Limit je päť aktívnych kľúčov. Zneplatnite jeden, ktorý už nepoužívate.",
         "reason_required": "V krátkosti uveďte, prečo sa kľúč zneplatňuje.",
         "not_found": "Tento kľúč je už zneplatnený.",
-        "failed": "Uloženie zlyhalo. Skúste to znova."
-      }
+        "failed": "Uloženie zlyhalo. Skúste to znova.",
+        "scopes_required": "Vyberte aspoň jednu vec, ktorú môže kľúč čítať: kľúč, ktorý nemôže čítať nič, nemôže nič robiť."
+      },
+      "scopesHeading": "Čo môže tento kľúč čítať",
+      "scopesOf": "môže čítať: {list}",
+      "scopesNone": "nič",
+      "scope": {
+        "sales:read": "Účtenky",
+        "events:read": "Udalosti",
+        "catalogue:read": "Sortiment"
+      },
+      "scopeHint": {
+        "sales:read": "Účtenky a súhrn za obdobie.",
+        "events:read": "Predaje, zásoby a správy od zákazníkov ako feed.",
+        "catalogue:read": "Vaše pasy a ponuky, JSON alebo rovnaké CSV ako v profile."
+      },
+      "portalLink": "Úplný popis na vývojárskom portáli →"
     }
   },
   "cabinetDashboard": {
@@ -9677,5 +9693,50 @@
     "placesLine": "Police: {list}",
     "sellerSales": "Predaje: {receipts} · zrušené: {cancelled}",
     "notSharing": "Tento predajca nesúhlasil so zdieľaním údajov o predaji."
+  },
+  "developers": {
+    "kicker": "Otvorené API",
+    "title": "Vývojársky portál",
+    "subtitle": "Svetový produktový pas je strojovo čitateľný. Verejné dáta nepotrebujú kľúč; vlastné dáta spoločnosti sa čítajú kľúčom vydaným v jej profile.",
+    "public": {
+      "title": "Verejné čítanie — bez kľúča",
+      "body": "Vyhľadávajte a čítajte produktové pasy: názov, značka, fotky, atribúty, dokumenty, záruka, obmedzenia, exportný blok, životný cyklus, varianty, priemerné hodnotenie a živé ponuky s cenami a miestami. Pas možno adresovať naším slugom, naším id alebo jeho čiarovým kódom.",
+      "limits": "Limit na adresu: {minute} požiadaviek za minútu a {hour} za hodinu. Každá odpoveď nesie hlavičky x-ratelimit-*; odmietnutie nesie retry-after. Ak naša cache vypadne, dvere nezamykáme — čítanie ďalej funguje.",
+      "closed": "Čo nikdy nie je verejné: presné skladové počty (to je vlastný údaj predávajúceho a my sme ho neoverovali), mená ľudí, nákupné ceny, nákupné žiadosti a korešpondencia. Návrhy, pasy odstránené našimi moderátormi a pasy zlúčené do iného sa vôbec nezobrazujú — platí pre ne to isté pravidlo, ktoré ich skrýva z katalógu."
+    },
+    "keys": {
+      "title": "Vlastné dáta spoločnosti — s kľúčom",
+      "body": "Vlastník vydáva kľúče v profile, sekcia Prehľady, a označí, čo môže ktorý kľúč čítať:",
+      "scope": {
+        "sales:read": "účtenky a súhrn za obdobie",
+        "events:read": "firemný kanál udalostí",
+        "catalogue:read": "váš sortiment, JSON alebo CSV"
+      },
+      "limits": "{hour} požiadaviek za hodinu na kľúč. Kľúč bez oprávnenia dostane 403 scope_missing — nie prázdny zoznam: prázdna odpoveď by znela ako «nemáte dáta».",
+      "journal": "Export sortimentu sa zapisuje do firemného denníka: vynášanie dát z platformy je samostatná akcia. Časté čítania sa tam nezapisujú — zahltili by prácu ľudí; každý kľúč nesie čas svojho posledného použitia.",
+      "csv": "S format=csv je odpoveď bajt po bajte ten istý súbor, ktorý exportuje profil, takže «export, opraviť stĺpec, import» funguje aj cez API."
+    },
+    "hooks": {
+      "title": "Odchádzajúce oznámenia",
+      "body": "Spoločnosť si môže v profile (sekcia Automatizácia) zaregistrovať adresu https a prijímať udalosti, ako sa dejú:",
+      "retry": "Podpis je HMAC-SHA256 nad «timestamp.body» s tajomstvom tej adresy; časová pečiatka je súčasťou podpisu, takže zachytená požiadavka zajtra neplatí. Opakovania: 1 min, 5, 30, 2 h, 6 h. 4xx je vaša odpoveď a neopakuje sa; 5xx, 429 a prerušené spojenie sa považujú za výpadok linky."
+    },
+    "formats": {
+      "title": "Formáty",
+      "schema": "schema.org Product je vložený na každej verejnej stránke pasu ako JSON-LD: name, brand, gtin13, category, rating a offers. Ceny sa zhrnú do AggregateOffer iba vtedy, keď všetci predajcovia uvádzajú jednu menu — meny sa nikdy nesčítavajú",
+      "gs1": "GS1 Digital Link: adresa vytlačená v QR kóde na obale vedie k pasu",
+      "gs1Note": "Koncovka šarže a sériového čísla (/10/…, /21/…) je akceptovaná a vedie k tomu istému pasu: šarže ani sériové čísla neevidujeme, preto sa netvárime, že ich rozlišujeme"
+    },
+    "absent": {
+      "title": "Čo tu nie je — jasne",
+      "write": "Zapisovanie cez API: ponuky, ceny a zásoby sa zatiaľ menia iba v profile. Stav zásob má v rámci platformy jedného autora, rovnako aj číslo dokladu, a druhé dvere k tomu istému záznamu musia prechádzať tými istými funkciami — to budujeme ako ďalšie.",
+      "sandbox": "Pieskovisko a SDK: pieskovisko je druhé prostredie s vlastnou databázou, nie stránka, a sľubovať také, ktoré neprevádzkujeme, by bolo horšie než to nepovedať.",
+      "dpp": "Formát EU Digital Product Passport: delegované akty ESPR nie sú zverejnené, takže akýkoľvek export v tom «formáte» by bol naším vlastným výmyslom.",
+      "chain": "Čítanie registra z blockchainu: projekt neposlal ani jedinú transakciu a podpisovanie operácií API v reťazci na to čaká.",
+      "partners": "Logistika, poistenie, laboratórne atestácie, splátky a colné údaje: tieto modely v platforme neexistujú. API dáva to, čo dáva rozhranie, a nesľubuje to, čo nemá.",
+      "paid": "Platené úrovne a fakturácia: v platforme nie sú vôbec žiadne platby, takže jediná úroveň je zadarmo."
+    },
+    "contact": "Niečo chýba alebo potrebujete prepojiť svoj pas",
+    "contactLink": "Napíšte nám zo svojej domény"
   }
 }
