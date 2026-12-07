@@ -147,6 +147,37 @@ test.beforeAll(async () => {
     select: { id: true },
   });
   variantId = variant.id;
+  // Предложение со странами продаж и условиями одной из них (слайс EI): без
+  // предложения раздела «Условия по странам» на странице нет вовсе, то есть
+  // мерили бы пустое место (та же ошибка, что студия без материала выше).
+  const offer = await prisma.productOffer.create({
+    data: {
+      companyId: company.id,
+      productId: product.id,
+      price: 20,
+      currency: "EUR",
+      unit: "pcs",
+      taxPercent: 21,
+      cashbackPercent: 3,
+      sellCountries: ["AT", "DE", "GB"],
+      sellChannels: ["ONLINE"],
+    },
+    select: { id: true },
+  });
+  await prisma.offerCountryTerms.create({
+    data: {
+      offerId: offer.id,
+      country: "DE",
+      price: 22.5,
+      currency: "EUR",
+      taxPercent: 19,
+      cashbackPercent: 5,
+      deliveryDays: 3,
+      deliveryNote: "DHL, Hermes",
+      returnDays: 30,
+      returnPolicy: "Возврат в течение тридцати дней без объяснения причин",
+    },
+  });
   sessionToken = randomBytes(24).toString("hex");
   await prisma.session.create({
     data: { sessionToken, userId: user.id, expires: new Date(Date.now() + 3600_000) },
@@ -316,6 +347,20 @@ test("экраны кабинета предприятия не ездят по 
       });
       expect(over, `${path} @ ${width}px`).toBeNull();
     }
+  }
+
+  // Условия по странам (слайс EI) раскрываются нажатием: свёрнутую карточку мерить
+  // бессмысленно — поля цены, валюты и два текстовых поля появляются только внутри.
+  for (const width of WIDTHS) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(`${base}/products/${productId}`, { waitUntil: "domcontentloaded" });
+    await page.getByRole("button", { name: /^Изменить$/ }).first().click();
+    await expect(page.getByRole("button", { name: "Сохранить условия" })).toBeVisible();
+    const over = await page.evaluate(() => {
+      const doc = document.documentElement;
+      return doc.scrollWidth <= doc.clientWidth + 1 ? null : { scrollWidth: doc.scrollWidth, clientWidth: doc.clientWidth };
+    });
+    expect(over, `country terms open @ ${width}px`).toBeNull();
   }
 
   // Вторая половина той же жалобы, и причина у неё другая: Safari на iPhone

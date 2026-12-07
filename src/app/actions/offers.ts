@@ -11,6 +11,12 @@ import { prisma } from "@/lib/prisma";
 import { canWrite, editorCompany } from "@/lib/products/editor-company";
 import { logCompanyAction } from "@/lib/company-team/journal";
 import { validateOffer, type OfferInput } from "@/lib/products/offers-rules";
+import {
+  MAX_COUNTRY_TERMS,
+  parseCountryTerms,
+  type CountryTermsInput,
+} from "@/lib/products/country-terms";
+import { effectiveSellCountries } from "@/lib/export-control/rules";
 import { notifyPassportEvent, stewardCompanyId } from "@/lib/products/notify";
 import { courseOfferAllowed } from "@/lib/courses/rules";
 
@@ -238,5 +244,96 @@ export async function deleteOffer(companyId: string, productId: string) {
   await logCompanyAction({ companyId, actorUserId: userId, action: "OFFER_DELETED", subject: product?.slug ?? productId });
   if (product) revalidatePath(`/[locale]/product/${product.slug}`, "page");
   revalidatePath(`/[locale]/companies/${companyId}`, "page");
+  return { ok: true as const };
+}
+
+/**
+ * Условия предложения в одной стране (ТЗ WPP 12.5, слайс EI). Правка идёт тем же правом,
+ * что цена (`pricing`): это и есть цена, только для другой страны.
+ *
+ * Список допустимых стран — объявленные страны предложения (`effectiveSellCountries`,
+ * EG): пустой список в базе означает страну предприятия, поэтому своя страна в нём есть
+ * всегда. Страна вне списка отвергается **вслух** — условия для страны, куда продавец не
+ * продаёт, были бы обманкой (правило BI).
+ */
+export async function saveCountryTerms(companyId: string, productId: string, input: CountryTermsInput) {
+  const userId = await requireUser();
+  if (!userId) return fail("unauth");
+  if (!canWrite(await editorCompany(companyId, userId), "pricing")) return fail("forbidden");
+
+  const offer = await prisma.productOffer.findUnique({
+    where: { companyId_productId: { companyId, productId } },
+    select: {
+      id: true,
+      sellCountries: true,
+      company: { select: { countryCode: true, country: true } },
+      product: { select: { slug: true } },
+      _count: { select: { countryTerms: true } },
+    },
+  });
+  // Условия без предложения не бывает: сперва цена, потом её страновые уточнения.
+  if (!offer) return fail("offer_not_found");
+
+  const allowed = effectiveSellCountries(offer, offer.company);
+  const v = parseCountryTerms(input, allowed);
+  if (!v.ok) return fail(v.reason);
+
+  const existing = await prisma.offerCountryTerms.findUnique({
+    where: { offerId_country: { offerId: offer.id, country: v.value.country } },
+    select: { id: true },
+  });
+  // Сторож, а не норма: шестьдесят стран в одном предложении — опечатка импорта.
+  if (!existing && offer._count.countryTerms >= MAX_COUNTRY_TERMS) return fail("too_many_countries");
+
+  const data = {
+    price: v.value.price === null ? null : new Prisma.Decimal(v.value.price),
+    currency: v.value.currency,
+    taxPercent: v.value.taxPercent === null ? null : new Prisma.Decimal(v.value.taxPercent),
+    cashbackPercent: v.value.cashbackPercent === null ? null : new Prisma.Decimal(v.value.cashbackPercent),
+    deliveryDays: v.value.deliveryDays,
+    deliveryNote: v.value.deliveryNote,
+    returnDays: v.value.returnDays,
+    returnPolicy: v.value.returnPolicy,
+  };
+  await prisma.offerCountryTerms.upsert({
+    where: { offerId_country: { offerId: offer.id, country: v.value.country } },
+    create: { offerId: offer.id, country: v.value.country, ...data },
+    update: data,
+  });
+
+  await logCompanyAction({
+    companyId,
+    actorUserId: userId,
+    action: "OFFER_COUNTRY_TERMS_SET",
+    subject: `${offer.product.slug} · ${v.value.country}`,
+    meta: { country: v.value.country, price: v.value.price, currency: v.value.currency, taxPercent: v.value.taxPercent },
+  });
+  revalidatePath(`/[locale]/product/${offer.product.slug}`, "page");
+  return { ok: true as const, country: v.value.country };
+}
+
+/** Снятие условий страны: дальше в ней действуют условия самого предложения. */
+export async function deleteCountryTerms(companyId: string, productId: string, country: string) {
+  const userId = await requireUser();
+  if (!userId) return fail("unauth");
+  if (!canWrite(await editorCompany(companyId, userId), "pricing")) return fail("forbidden");
+
+  const offer = await prisma.productOffer.findUnique({
+    where: { companyId_productId: { companyId, productId } },
+    select: { id: true, product: { select: { slug: true } } },
+  });
+  if (!offer) return fail("offer_not_found");
+  const code = country.trim().toUpperCase();
+  const removed = await prisma.offerCountryTerms.deleteMany({ where: { offerId: offer.id, country: code } });
+  if (removed.count === 0) return fail("not_found");
+
+  await logCompanyAction({
+    companyId,
+    actorUserId: userId,
+    action: "OFFER_COUNTRY_TERMS_CLEARED",
+    subject: `${offer.product.slug} · ${code}`,
+    meta: { country: code },
+  });
+  revalidatePath(`/[locale]/product/${offer.product.slug}`, "page");
   return { ok: true as const };
 }

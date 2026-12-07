@@ -4401,7 +4401,14 @@
       "returns": "Returns",
       "returnDays": "{days} days",
       "returnsUnknown": "not stated by the seller",
-      "sellCountries": "Sells in"
+      "sellCountries": "Sells in",
+      "countryLabel": "Terms for the country",
+      "countryNotice": "Prices and terms below are shown for the selected country: {country}.",
+      "priceForCountry": "price for the selected country",
+      "notSellingHere": "Does not sell to the selected country — {country}",
+      "delivery": "Delivery",
+      "deliveryDays": "{days} d",
+      "deliveryBySeller": "Delivery is arranged by the seller, outside the platform."
     },
     "showcase": {
       "heading": "Products",
@@ -4990,6 +4997,51 @@
       "company": "Your all-products rate applies here: {percent}%."
     },
     "loyaltyLink": "Cashback rates",
+    "countryTerms": {
+      "heading": "Terms by country",
+      "note": "An empty field means «same as in the offer», not zero. Coins are not set per country: the list of coins comes from the payment service of your shop.",
+      "noCountries": "First state the countries you sell to in the offer above — country terms are set for those.",
+      "sameAsOffer": "same as in the offer",
+      "dropped": "You no longer sell to this country — these terms do not apply. Remove them or add the country back to the offer.",
+      "add": "Set up",
+      "edit": "Edit",
+      "close": "Hide",
+      "price": "Price",
+      "currency": "Currency",
+      "tax": "Tax rate in this country, %",
+      "taxHint": "Usual rates here: {rates}% · checked {date}",
+      "cashback": "Cashback in this country, %",
+      "deliveryDays": "Delivery, days",
+      "returnDays": "Returns, days",
+      "deliveryNote": "Delivery methods",
+      "returnPolicy": "Return terms",
+      "deliveryNoteHint": "Delivery and returns here are your own statement: the platform neither ships nor refunds. Buyers see this text as it is.",
+      "save": "Save terms",
+      "clear": "Remove terms",
+      "clearConfirm": "Tap again to remove",
+      "saved": "Terms for {country} saved.",
+      "allCovered": "Every country you sell to has its own terms.",
+      "summaryTax": "tax {percent}%",
+      "summaryCashback": "cashback {percent}%",
+      "summaryDelivery": "delivery {days} d",
+      "summaryReturn": "returns {days} d",
+      "error": {
+        "unauth": "Sign in to change the terms.",
+        "forbidden": "You have no right to prices in this company.",
+        "offer_not_found": "Set your price first — country terms build on the offer.",
+        "country_invalid": "Unknown country.",
+        "country_not_offered": "You do not sell to this country: add it to the offer first.",
+        "price_invalid": "Enter the price as a number, e.g. 19.90.",
+        "currency_invalid": "A price needs a currency from the list.",
+        "tax_invalid": "Enter the tax rate as a number below 100.",
+        "cashback_invalid": "Cashback is between 0.1% and 50%.",
+        "delivery_invalid": "Delivery time is a whole number of days.",
+        "return_invalid": "Return window is a whole number of days.",
+        "terms_empty": "Fill at least one field: empty terms change nothing.",
+        "too_many_countries": "Too many countries with their own terms.",
+        "not_found": "There are no terms for this country."
+      }
+    },
     "ladder": {
       "heading": "Setting this product up",
       "progress": "{done} of {total}",
@@ -6276,7 +6328,9 @@
       "DEALER_REMOVED": "Dealer removed from the list",
       "EXPORT_CONTROL_SET": "Export control block updated",
       "SELLER_COUNTRIES_DECIDED": "Decision on seller countries",
-      "OFFER_EXPORT_HOLD": "Offer paused by country rules"
+      "OFFER_EXPORT_HOLD": "Offer paused by country rules",
+      "OFFER_COUNTRY_TERMS_SET": "Country terms of the offer updated",
+      "OFFER_COUNTRY_TERMS_CLEARED": "Country terms of the offer removed"
     }
   },
   "cabinetTasks": {

@@ -31,9 +31,16 @@ export type TillItem = {
   service: boolean;
   /** Абонемент (слайс DJ): продажа такой строки выпускает его и шлёт код письмом. */
   pass: boolean;
+  /**
+   * Готовые условия по странам (слайс EI): ключ — код страны, пустой ключ — условия
+   * самого предложения. Числа посчитал сервер; браузер только выбирает нужную страну по
+   * выбранной полке, а запись делает та же серверная функция — расхождения нет.
+   */
+  byCountry: Record<string, { price: number; currency: string; taxPercent: number | null; cashbackPercent: number | null }>;
 };
 
-export type TillShelf = { id: string; name: string; pointName: string | null };
+/** Полка кассы. `country` решает, по каким условиям продаём (ТЗ WPP 12.5, слайс EI). */
+export type TillShelf = { id: string; name: string; pointName: string | null; country: string | null };
 
 type Draft = { productId: string; qty: string; price: string };
 
@@ -89,7 +96,21 @@ export function TillForm({
   } | null>(null);
   const [pending, start] = useTransition();
 
-  const byId = useMemo(() => new Map(items.map((i) => [i.productId, i])), [items]);
+  // Условия страны выбранной полки: цена, ставка налога и ставка кэшбэка (слайс EI).
+  // Страны у полки нет — условия предложения как есть.
+  const shelfCountry = shelves.find((w) => w.id === shelfId)?.country ?? null;
+  const termsOf = (i: TillItem) => (shelfCountry ? (i.byCountry[shelfCountry] ?? i.byCountry[""]) : i.byCountry[""]);
+  const byId = useMemo(
+    () =>
+      new Map(
+        items.map((i) => {
+          const t = termsOf(i);
+          return [i.productId, { ...i, listPrice: t.price, currency: t.currency, taxPercent: t.taxPercent, cashbackPercent: t.cashbackPercent }];
+        }),
+      ),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [items, shelfCountry],
+  );
   const chosen = useMemo(() => new Set(lines.map((l) => l.productId)), [lines]);
   // Поля покупателя показываются только когда в чеке есть абонемент: спрашивать адрес у
   // продажи пачки чая незачем (правило BI «обманка хуже отказа»).
@@ -101,10 +122,10 @@ export function TillForm({
   // количество в его строке, а не вторая строка (правило `duplicate_line`).
   const found = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const pool = items.filter((i) => !chosen.has(i.productId));
+    const pool = [...byId.values()].filter((i) => !chosen.has(i.productId));
     if (!q) return pool.slice(0, 8);
     return pool.filter((i) => i.name.toLowerCase().includes(q)).slice(0, 8);
-  }, [items, query, chosen]);
+  }, [byId, query, chosen]);
 
   /** Предпросмотр сумм: те же правила, что на сервере. */
   const preview = useMemo(() => {
@@ -133,9 +154,12 @@ export function TillForm({
         stocked: !isService(item.unit),
       });
     }
-    const currency = values[0] ? byId.get(values[0].productId)!.currency : (items[0]?.currency ?? "EUR");
+    const currency = values[0]
+      ? byId.get(values[0].productId)!.currency
+      : (items[0] ? termsOf(items[0]).currency : "EUR");
     return saleTotals(currency, values);
-  }, [lines, byId, items, taxRegime]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lines, byId, items, taxRegime, shelfCountry]);
 
   const money = (value: number) =>
     new Intl.NumberFormat(locale, { style: "currency", currency: preview.currency }).format(value);

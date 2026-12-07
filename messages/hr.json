@@ -4401,7 +4401,14 @@
       "returns": "Povrat",
       "returnDays": "{days} dana",
       "returnsUnknown": "nije navedeno od prodavatelja",
-      "sellCountries": "Prodaje u"
+      "sellCountries": "Prodaje u",
+      "countryLabel": "Uvjeti za zemlju",
+      "countryNotice": "Cijene i uvjeti u nastavku prikazani su za odabranu državu: {country}.",
+      "priceForCountry": "cijena za odabranu državu",
+      "notSellingHere": "Ne prodaje u odabranu državu — {country}",
+      "delivery": "Dostava",
+      "deliveryDays": "{days} d",
+      "deliveryBySeller": "Dostavu organizira prodavač, izvan platforme."
     },
     "showcase": {
       "heading": "Proizvodi",
@@ -4990,6 +4997,51 @@
       "company": "Ovdje vrijedi vaša stopa za sve proizvode: {percent}%."
     },
     "loyaltyLink": "Stope cashbacka",
+    "countryTerms": {
+      "heading": "Uvjeti po zemljama",
+      "note": "Prazno polje znači «isto kao u ponudi», ne nula. Kovanice se ne postavljaju po zemljama: popis kovanica dolazi od platne usluge vaše trgovine.",
+      "noCountries": "Najprije navedite zemlje u koje prodajete u ponudi iznad — uvjeti po zemljama postavljaju se za njih.",
+      "sameAsOffer": "isto kao u ponudi",
+      "dropped": "Više ne prodajete u ovu zemlju — ovi uvjeti se ne primjenjuju. Uklonite ih ili ponovno dodajte zemlju u ponudu",
+      "add": "Postaviti",
+      "edit": "Urediti",
+      "close": "Sakriti",
+      "price": "Cijena",
+      "currency": "Valuta",
+      "tax": "Porezna stopa u ovoj zemlji, %",
+      "taxHint": "Uobičajene stope ovdje: {rates}% · provjereno {date}",
+      "cashback": "Povrat novca u ovoj zemlji, %",
+      "deliveryDays": "Dostava, dana",
+      "returnDays": "Povrat, dana",
+      "deliveryNote": "Načini dostave",
+      "returnPolicy": "Uvjeti povrata",
+      "deliveryNoteHint": "Dostava i povrati ovdje su vaša vlastita izjava: platforma ne šalje niti vraća novac. Kupci vide ovaj tekst takvim kakav jest.",
+      "save": "Spremiti uvjete",
+      "clear": "Ukloniti uvjete",
+      "clearConfirm": "Dodirnite ponovno za uklanjanje",
+      "saved": "Uvjeti za {country} spremljeni.",
+      "allCovered": "Svaka zemlja u koju prodajete ima vlastite uvjete.",
+      "summaryTax": "porez {percent}%",
+      "summaryCashback": "povrat novca {percent}%",
+      "summaryDelivery": "dostava {days} d",
+      "summaryReturn": "povrat {days} d",
+      "error": {
+        "unauth": "Prijavite se za promjenu uvjeta.",
+        "forbidden": "Nemate ovlasti za cijene u ovoj tvrtki.",
+        "offer_not_found": "Prvo postavite svoju cijenu — uvjeti po zemljama temelje se na ponudi.",
+        "country_invalid": "Nepoznata zemlja.",
+        "country_not_offered": "Ne prodajete u ovu zemlju: najprije je dodajte u ponudu.",
+        "price_invalid": "Unesite cijenu kao broj, npr. 19,90.",
+        "currency_invalid": "Cijena mora imati valutu s popisa.",
+        "tax_invalid": "Unesite poreznu stopu kao broj manji od 100.",
+        "cashback_invalid": "Povrat novca je između 0,1% i 50%.",
+        "delivery_invalid": "Vrijeme dostave je cijeli broj dana.",
+        "return_invalid": "Rok za povrat je cijeli broj dana.",
+        "terms_empty": "Ispunite barem jedno polje: prazni uvjeti ništa ne mijenjaju.",
+        "too_many_countries": "Previše zemalja s vlastitim uvjetima.",
+        "not_found": "Za ovu zemlju nema uvjeta."
+      }
+    },
     "ladder": {
       "heading": "Postavljanje ovog proizvoda",
       "progress": "{done} od {total}",
@@ -5651,7 +5703,7 @@
         "country_invalid": "Nepoznat kod zemlje."
       },
       "channel": {
-        "ONLINE": "Online",
+        "ONLINE": "Na mreži",
         "OFFLINE": "Fizičke lokacije",
         "EXPORT": "Izvoz"
       },
@@ -6276,7 +6328,9 @@
       "DEALER_REMOVED": "Distributer uklonjen s popisa",
       "EXPORT_CONTROL_SET": "Blok kontrole izvoza ažuriran",
       "SELLER_COUNTRIES_DECIDED": "Odluka o državama prodavatelja",
-      "OFFER_EXPORT_HOLD": "Ponuda pauzirana zbog državnih pravila"
+      "OFFER_EXPORT_HOLD": "Ponuda pauzirana zbog državnih pravila",
+      "OFFER_COUNTRY_TERMS_SET": "Uvjeti ponude po državama ažurirani",
+      "OFFER_COUNTRY_TERMS_CLEARED": "Uvjeti ponude po državama uklonjeni"
     }
   },
   "cabinetTasks": {

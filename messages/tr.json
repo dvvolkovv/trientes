@@ -4401,7 +4401,14 @@
       "returns": "İadeler",
       "returnDays": "{days} gün",
       "returnsUnknown": "satıcı tarafından belirtilmemiş",
-      "sellCountries": "Satış yapılan ülkeler"
+      "sellCountries": "Satış yapılan ülkeler",
+      "countryLabel": "Ülke için koşullar",
+      "countryNotice": "Aşağıdaki fiyatlar ve koşullar, seçilen ülke için gösteriliyor: {country}.",
+      "priceForCountry": "seçilen ülke için fiyat",
+      "notSellingHere": "Seçilen ülkeye satış yapmıyor — {country}",
+      "delivery": "Teslimat",
+      "deliveryDays": "{days} g",
+      "deliveryBySeller": "Teslimat platform dışında, satıcı tarafından ayarlanır."
     },
     "showcase": {
       "heading": "Ürünler",
@@ -4990,6 +4997,51 @@
       "company": "Tüm ürünler için oranınız burada geçerlidir: {percent}%."
     },
     "loyaltyLink": "Cashback oranları",
+    "countryTerms": {
+      "heading": "Ülkeye göre koşullar",
+      "note": "Boş alan «tekliftekiyle aynı» demektir, sıfır değil. Coinler ülkeye göre ayarlanmaz: coin listesi mağazanızın ödeme servisinden gelir.",
+      "noCountries": "Önce yukarıdaki teklifte satış yaptığınız ülkeleri belirtin — ülke koşulları onlar için ayarlanır.",
+      "sameAsOffer": "tekliftekiyle aynı",
+      "dropped": "Artık bu ülkeye satış yapmıyorsunuz — bu şartlar geçerli değil. Bunları kaldırın ya da ülkeyi teklife yeniden ekleyin.",
+      "add": "Ayarla",
+      "edit": "Düzenle",
+      "close": "Gizle",
+      "price": "Fiyat",
+      "currency": "Para birimi",
+      "tax": "Bu ülkedeki vergi oranı, %",
+      "taxHint": "Buradaki yaygın oranlar: {rates}% · {date} kontrol edildi",
+      "cashback": "Bu ülkede cashback, %",
+      "deliveryDays": "Teslimat, gün",
+      "returnDays": "İade, gün",
+      "deliveryNote": "Teslimat yöntemleri",
+      "returnPolicy": "İade koşulları",
+      "deliveryNoteHint": "Buradaki teslimat ve iadeler sizin beyanınızdır: platform ne gönderim yapar ne de geri ödeme. Alıcılar bu metni olduğu gibi görür.",
+      "save": "Koşulları kaydet",
+      "clear": "Koşulları kaldır",
+      "clearConfirm": "Kaldırmak için tekrar dokunun",
+      "saved": "{country} için koşullar kaydedildi.",
+      "allCovered": "Satış yaptığınız her ülkenin kendi koşulları var.",
+      "summaryTax": "vergi {percent}%",
+      "summaryCashback": "nakit iade {percent}%",
+      "summaryDelivery": "teslimat {days} g",
+      "summaryReturn": "iade {days} g",
+      "error": {
+        "unauth": "Koşulları değiştirmek için oturum açın.",
+        "forbidden": "Bu şirkette fiyatlara erişim yetkiniz yok.",
+        "offer_not_found": "Önce fiyatınızı belirleyin — ülke koşulları teklife dayanır.",
+        "country_invalid": "Bilinmeyen ülke.",
+        "country_not_offered": "Bu ülkeye satış yapmıyorsunuz: önce teklife ekleyin.",
+        "price_invalid": "Fiyatı sayı olarak girin, örn. 19,90.",
+        "currency_invalid": "Fiyat için listeden bir para birimi gerekir.",
+        "tax_invalid": "Vergi oranını 100'ün altında bir sayı olarak girin.",
+        "cashback_invalid": "Cashback %0,1 ile %50 arasındadır.",
+        "delivery_invalid": "Teslimat süresi gün cinsinden tam sayı olmalıdır.",
+        "return_invalid": "İade süresi gün cinsinden tam sayı olmalıdır.",
+        "terms_empty": "En az bir alanı doldurun: boş koşullar hiçbir şeyi değiştirmez.",
+        "too_many_countries": "Kendi koşulları olan çok fazla ülke var.",
+        "not_found": "Bu ülke için koşul yok."
+      }
+    },
     "ladder": {
       "heading": "Bu ürünün kurulumu",
       "progress": "{total} üzerinden {done}",
@@ -6276,7 +6328,9 @@
       "DEALER_REMOVED": "Bayi listeden çıkarıldı",
       "EXPORT_CONTROL_SET": "İhracat kontrol bloğu güncellendi",
       "SELLER_COUNTRIES_DECIDED": "Satıcı ülkeleri hakkında karar",
-      "OFFER_EXPORT_HOLD": "Teklif ülke kuralları nedeniyle duraklatıldı"
+      "OFFER_EXPORT_HOLD": "Teklif ülke kuralları nedeniyle duraklatıldı",
+      "OFFER_COUNTRY_TERMS_SET": "Teklifin ülke koşulları güncellendi",
+      "OFFER_COUNTRY_TERMS_CLEARED": "Teklifin ülke koşulları kaldırıldı"
     }
   },
   "cabinetTasks": {

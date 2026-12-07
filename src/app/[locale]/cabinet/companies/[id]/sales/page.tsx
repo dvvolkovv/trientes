@@ -62,7 +62,14 @@ export default async function CompanySalesPage({
         <TillForm
           companyId={company.id}
           locale={locale}
-          shelves={openShelves.map((w) => ({ id: w.id, name: w.name, pointName: w.pointName }))}
+          shelves={openShelves.map((w) => ({
+            id: w.id,
+            name: w.name,
+            pointName: w.pointName,
+            // Страна полки (слайс EI): по ней касса берёт цену и ставку налога. Пусто —
+            // страна предприятия, иначе условия предложения как есть.
+            country: w.countryCode ?? company.countryCode ?? company.country ?? null,
+          }))}
           items={items.map((i) => ({
             productId: i.productId,
             name: i.name,
@@ -73,6 +80,9 @@ export default async function CompanySalesPage({
             taxPercent: i.taxPercent ?? null,
             service: i.stock === null,
             pass: i.kind === "PASS",
+            // Условия по странам посчитал сервер (слайс EI): браузер только выбирает
+            // страну выбранной полки.
+            byCountry: i.byCountry,
           }))}
           stock={stock}
           taxRegime={company.taxRegime}

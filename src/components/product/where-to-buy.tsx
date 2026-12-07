@@ -3,6 +3,7 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import type { WhereToBuy as WhereToBuyData } from "@/lib/products/offers-read";
 import { readProductPromos } from "@/lib/promos/read";
 import { countryName } from "@/lib/countries";
+import { CountrySwitch } from "@/components/product/country-switch";
 
 /**
  * «Где взять»: продавцы, их цена, ставка кэшбэка и места, где товар лежит на полке.
@@ -42,6 +43,26 @@ export async function WhereToBuy({
   ]);
   const promoByCompany = new Map(promos.map((p) => [p.companyId, p]));
 
+  // Страны, в которые продают продавцы этого паспорта (слайс EI). Переключатель рисуем
+  // только при двух и более: кнопка-одиночка ничего не переключает (правило DY), а
+  // названия считает сервер — иначе разметка сервера и браузера расходятся.
+  const offered = [...new Set(data.offers.flatMap((o) => o.sellCountries))].sort();
+  const regions = (() => {
+    try {
+      return new Intl.DisplayNames([locale], { type: "region" });
+    } catch {
+      return null;
+    }
+  })();
+  const countryLabel = (code: string) => {
+    try {
+      return regions?.of(code) ?? countryName(code) ?? code;
+    } catch {
+      return countryName(code) ?? code;
+    }
+  };
+  const names = Object.fromEntries(offered.map((c) => [c, countryLabel(c)]));
+
   const money = (price: number, currency: string) => {
     try {
       return format.number(price, { style: "currency", currency });
@@ -59,6 +80,14 @@ export async function WhereToBuy({
         <p className="text-sm text-muted border border-hairline rounded-lg p-4">{t("empty")}</p>
       ) : (
         <>
+          {offered.length > 1 ? (
+            <CountrySwitch countries={offered} current={data.country} label={t("countryLabel")} names={names} />
+          ) : null}
+          {data.country ? (
+            <p className="mb-3 text-[12px] text-muted">
+              {t("countryNotice", { country: countryLabel(data.country) })}
+            </p>
+          ) : null}
           <ul className="flex flex-col gap-3">
             {data.offers.map((o) => (
               <li key={o.offerId} className="border border-hairline rounded-lg p-4">
@@ -81,6 +110,11 @@ export async function WhereToBuy({
                       {o.cashbackPercent !== null ? (
                         <span className="text-accent num"> · {t("cashback", { percent: o.cashbackPercent })}</span>
                       ) : null}
+                      {/* Цена взята у страны, а не у предложения — подписываем, а не
+                          выдаём за общую (слайс EI). */}
+                      {o.priceFromCountry && data.country ? (
+                        <span className="text-muted"> · {t("priceForCountry", { country: countryLabel(data.country) })}</span>
+                      ) : null}
                     </div>
                     {/* У услуги наличия нет вовсе (`null`), и строки о нём тоже:
                         «нет в наличии» у занятия по записи — неправда. */}
@@ -89,6 +123,25 @@ export async function WhereToBuy({
                         {o.inStock ? t("inStock") : t("outOfStock")}
                       </div>
                     )}
+                    {/* Продавец в выбранную страну не продаёт — говорим это строкой, а
+                        не скрываем его: страны это заявление продавца (EG), а пустой
+                        раздел читался бы как «никто не продаёт». */}
+                    {!o.sellsHere && data.country ? (
+                      <div className="text-[12px] text-muted mt-0.5">
+                        {t("notSellingHere", { country: countryLabel(data.country) })}
+                      </div>
+                    ) : null}
+                    {/* Доставка — заявление продавца, а не наш расчёт: заказа и доставки
+                        в проекте нет ни одной строкой (решение BC), и так и сказано. */}
+                    {o.deliveryDays !== null || o.deliveryNote ? (
+                      <div className="text-[12px] text-muted mt-0.5">
+                        <span className="uppercase tracking-wider text-[10.5px]">{t("delivery")}: </span>
+                        {o.deliveryDays !== null ? <span className="num">{t("deliveryDays", { days: o.deliveryDays })}</span> : null}
+                        {o.deliveryDays !== null && o.deliveryNote ? " · " : null}
+                        {o.deliveryNote ? <span className="whitespace-pre-line">{o.deliveryNote}</span> : null}
+                        <span className="block text-[11px]">{t("deliveryBySeller")}</span>
+                      </div>
+                    ) : null}
                     {o.saleRules ? <p className="text-[12px] text-muted mt-1 whitespace-pre-line">{o.saleRules}</p> : null}
                     {promoByCompany.has(o.companyId) ? (
                       <p className="text-[12px] mt-1">
@@ -143,7 +196,7 @@ export async function WhereToBuy({
                 {o.sellCountries.length > 0 ? (
                   <p className="mt-2 text-[12px] text-muted">
                     <span className="uppercase tracking-wider text-[10.5px]">{t("sellCountries")}: </span>
-                    {o.sellCountries.map((c) => countryName(c) ?? c).join(", ")}
+                    {o.sellCountries.map((c) => countryLabel(c)).join(", ")}
                   </p>
                 ) : null}
 
@@ -154,7 +207,7 @@ export async function WhereToBuy({
                         <span className="truncate">
                           {p.name}
                           {p.city ? `, ${p.city}` : ""}
-                          {p.countryCode ? ` · ${countryName(p.countryCode) ?? p.countryCode}` : ""}
+                          {p.countryCode ? ` · ${countryLabel(p.countryCode)}` : ""}
                         </span>
                         {p.pointId && p.lat !== null && p.lon !== null ? (
                           <Link

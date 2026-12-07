@@ -4401,7 +4401,14 @@
       "returns": "退货",
       "returnDays": "{days} 天",
       "returnsUnknown": "卖家未说明",
-      "sellCountries": "销售国家/地区"
+      "sellCountries": "销售国家/地区",
+      "countryLabel": "该国家的条款",
+      "countryNotice": "以下价格和条款显示为所选国家/地区：{country}。",
+      "priceForCountry": "所选国家/地区的价格",
+      "notSellingHere": "不向所选国家/地区销售 — {country}",
+      "delivery": "配送",
+      "deliveryDays": "{days} 天",
+      "deliveryBySeller": "配送由卖家自行安排，不通过本平台。"
     },
     "showcase": {
       "heading": "商品",
@@ -4990,6 +4997,51 @@
       "company": "你的全商品比例适用于此处：{percent}%。"
     },
     "loyaltyLink": "返现比例",
+    "countryTerms": {
+      "heading": "按国家的条款",
+      "note": "空字段表示“与报价相同”，不是零。币种不按国家设置：币种列表来自您商店的支付服务。",
+      "noCountries": "请先在上面的报价中注明您销售到的国家——仅可为这些国家设置条款。",
+      "sameAsOffer": "与报价相同",
+      "dropped": "您不再向该国家/地区销售——这些条款不适用。请将其移除或将该国家/地区重新加入到该报价中。",
+      "add": "设置",
+      "edit": "编辑",
+      "close": "隐藏",
+      "price": "价格",
+      "currency": "货币",
+      "tax": "此国家的税率，%",
+      "taxHint": "此处常见税率：{rates}% · 已于{date}核对",
+      "cashback": "此国家的返现，%",
+      "deliveryDays": "配送，天",
+      "returnDays": "退货，天",
+      "deliveryNote": "配送方式",
+      "returnPolicy": "退货条款",
+      "deliveryNoteHint": "此处的配送与退货为你的自行说明：平台不发货也不退款。买家将按原文看到此文本。",
+      "save": "保存条款",
+      "clear": "删除条款",
+      "clearConfirm": "再次点击以删除",
+      "saved": "已保存 {country} 的条款.",
+      "allCovered": "你销售到的每个国家都有其专属条款.",
+      "summaryTax": "税 {percent}%",
+      "summaryCashback": "返现 {percent}%",
+      "summaryDelivery": "配送 {days} 天",
+      "summaryReturn": "退货 {days} 天",
+      "error": {
+        "unauth": "登录以更改条款.",
+        "forbidden": "你无权管理该公司的价格.",
+        "offer_not_found": "请先设置你的价格——国家条款建立在该报价之上.",
+        "country_invalid": "未知国家.",
+        "country_not_offered": "你未向该国家销售：请先将其添加到报价中.",
+        "price_invalid": "以数字输入价格，例如 19.90.",
+        "currency_invalid": "价格需要从列表中选择货币.",
+        "tax_invalid": "以数字输入税率，需小于 100.",
+        "cashback_invalid": "返现介于 0.1% 与 50% 之间.",
+        "delivery_invalid": "配送时间必须为整天数.",
+        "return_invalid": "退货期限必须为整天数.",
+        "terms_empty": "至少填写一个字段：空白条款不会产生任何更改.",
+        "too_many_countries": "设置了过多拥有自定义条款的国家.",
+        "not_found": "该国家没有条款."
+      }
+    },
     "ladder": {
       "heading": "设置此产品",
       "progress": "{done}/{total}",
@@ -6276,7 +6328,9 @@
       "DEALER_REMOVED": "经销商已从列表移除",
       "EXPORT_CONTROL_SET": "已更新出口管制",
       "SELLER_COUNTRIES_DECIDED": "卖家国家决策",
-      "OFFER_EXPORT_HOLD": "因国家规则已暂停报价"
+      "OFFER_EXPORT_HOLD": "因国家规则已暂停报价",
+      "OFFER_COUNTRY_TERMS_SET": "报价的国家条款已更新",
+      "OFFER_COUNTRY_TERMS_CLEARED": "报价的国家条款已删除"
     }
   },
   "cabinetTasks": {

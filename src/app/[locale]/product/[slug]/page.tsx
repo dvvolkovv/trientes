@@ -33,6 +33,7 @@ import { SpeakButton } from "@/components/product/speak-button";
 import { readAudioState, playable } from "@/lib/products/audio-read";
 import { initialChannel, screenChannels } from "@/lib/products/audio";
 import { readProductOffers } from "@/lib/products/offers-read";
+import { BUYER_COUNTRY_COOKIE } from "@/lib/products/country-terms";
 import { readProductPromos } from "@/lib/promos/read";
 import { ProductReportDialog } from "@/components/product/report-dialog";
 import { ReviewsSection } from "@/components/product/reviews-section";
@@ -249,10 +250,15 @@ export default async function ProductPage({
   // Первая строка раздела 10: пришёл с витрины предприятия — его предложение первым.
   // Чужой или снятый адрес порядка не меняет, а не отдаёт пустую страницу.
   const fromCompany = typeof query["from"] === "string" ? query["from"] : null;
+  // Страна покупателя (ТЗ WPP 12.5, слайс EI): его выбор — cookie, которую ставит
+  // переключатель, или адрес. Не выбрал — умолчание выводит `readProductOffers` из
+  // данных ведущего предложения; угадывать по IP или по языку мы не берёмся.
+  const askedCountry = typeof query["country"] === "string" ? query["country"] : null;
+  const buyerCountry = askedCountry ?? (await cookies()).get(BUYER_COUNTRY_COOKIE)?.value ?? null;
   const [audioStates, promos, offers, reviewPhotos] = await Promise.all([
     readAudioState(product.id, product),
     readProductPromos(product.id),
-    readProductOffers(product.id, { firstCompanyId: fromCompany }),
+    readProductOffers(product.id, { firstCompanyId: fromCompany, country: buyerCountry }),
     // Фото покупателей — канал «Отзывы» баннер-экрана (ТЗ 10.1, слайс DM).
     readReviewPhotos(product.id),
   ]);

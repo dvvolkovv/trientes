@@ -227,6 +227,10 @@ export const COMPANY_ACTIONS = [
   "EXPORT_CONTROL_SET",
   "SELLER_COUNTRIES_DECIDED",
   "OFFER_EXPORT_HOLD",
+  // Условия предложения по странам (слайс EI, ТЗ WPP 12.5): цена, налог, кэшбэк,
+  // доставка и возврат для одной страны.
+  "OFFER_COUNTRY_TERMS_SET",
+  "OFFER_COUNTRY_TERMS_CLEARED",
 ] as const;
 
 export type CompanyAction = (typeof COMPANY_ACTIONS)[number];

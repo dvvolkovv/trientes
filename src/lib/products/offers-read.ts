@@ -23,6 +23,13 @@ import { effectiveCashback, type CashbackSource } from "@/lib/loyalty/rates";
 import { publicFieldOn } from "@/lib/company-public-fields";
 import { orderOffers } from "@/lib/products/buy-box";
 import { effectiveSellCountries } from "@/lib/export-control/rules";
+import {
+  offerTermsFor,
+  orderByCountry,
+  pickBuyerCountry,
+  sellsToCountry,
+  type CountryTermsRow,
+} from "@/lib/products/country-terms";
 
 /** Полка, на которой товар лежит: место, куда покупатель может прийти. */
 export type SellerPlace = {
@@ -73,6 +80,22 @@ export type SellerOffer = {
    * нужно знать «продаёт ли он туда, где я», а не то, заполнил ли продавец поле.
    */
   sellCountries: string[];
+  /**
+   * Срок и способы доставки в выбранную страну (ТЗ WPP 12.5, слайс EI) — **заявление
+   * продавца**, а не наш расчёт: заказа и доставки в проекте нет ни одной строкой
+   * (решение BC), и рядом на экране сказано, что доставку организует продавец.
+   */
+  deliveryDays: number | null;
+  deliveryNote: string | null;
+  /** Нашлись ли особые условия выбранной страны — экран говорит это словами. */
+  hasCountryTerms: boolean;
+  /** Цена взята у страны, а не у предложения: подписываем строку, а не молчим. */
+  priceFromCountry: boolean;
+  /**
+   * Продаёт ли продавец в выбранную страну. `false` не скрывает его: страны — заявление
+   * продавца (EG), а пустой раздел при неверном выборе читался бы как «никто не продаёт».
+   */
+  sellsHere: boolean;
   /** Хоть где-то на полке есть. У услуги — `null`: полки у неё нет по построению. */
   inStock: boolean | null;
   places: SellerPlace[];
@@ -90,6 +113,8 @@ export type SellerOffer = {
 
 export type WhereToBuy = {
   offers: SellerOffer[];
+  /** Страна, для которой посчитаны условия (слайс EI). `null` — выбора не было. */
+  country: string | null;
   /** Прямоугольник полок с координатами — с него открывается карта этого товара. */
   area: MapArea | null;
 };
@@ -131,8 +156,11 @@ const LIVE_SHELF = {
  */
 export async function readProductOffers(
   productId: string,
-  opts: { firstCompanyId?: string | null } = {},
+  opts: { firstCompanyId?: string | null; country?: string | null } = {},
 ): Promise<WhereToBuy> {
+  // Страна покупателя — его выбор, а не наша догадка (слайс EI): гео-IP базы нет, а язык
+  // страной не является. Выбор приходит из cookie или адреса, страницей; умолчание
+  // выводится ниже из данных ведущего предложения.
   const offers = await prisma.productOffer.findMany({
     where: {
       productId,
@@ -159,6 +187,7 @@ export async function readProductOffers(
       currency: true,
       unit: true,
       cashbackPercent: true,
+      taxPercent: true,
       saleRules: true,
       onlineUrl: true,
       status: true,
@@ -167,6 +196,20 @@ export async function readProductOffers(
       exportHoldAt: true,
       licenseHoldAt: true,
       sellCountries: true,
+      // Условия по странам (слайс EI): переопределение цены, ставок, доставки и возврата.
+      countryTerms: {
+        select: {
+          country: true,
+          price: true,
+          currency: true,
+          taxPercent: true,
+          cashbackPercent: true,
+          deliveryDays: true,
+          deliveryNote: true,
+          returnDays: true,
+          returnPolicy: true,
+        },
+      },
       company: {
         select: {
           displayName: true,
@@ -221,6 +264,16 @@ export async function readProductOffers(
     visible[0]?.product.category ?? "",
   );
 
+  // Страна, для которой считаем условия: выбор человека, иначе данные ведущего
+  // предложения (`pickBuyerCountry`). Ведущее — то же, что станет первой строкой:
+  // предложение витрины, с которой пришёл покупатель (DS).
+  const lead = orderOffers(visible, opts.firstCompanyId ?? null)[0] ?? null;
+  const country = pickBuyerCountry({
+    asked: opts.country ?? null,
+    leadCountries: lead ? effectiveSellCountries(lead, lead.company) : [],
+    leadCompanyCountry: lead ? (lead.company.countryCode ?? lead.company.country) : null,
+  });
+
   const rows: SellerOffer[] = visible
     .map((o) => {
       const service = isServiceUnit(o.unit);
@@ -251,27 +304,59 @@ export async function readProductOffers(
       // получают вовсе — иначе карточка обещала бы приход по адресу (слайс DY).
       const onsite = showsPhysicalPlaces(formatOf(parseVariantValues(o.product.variantValues)));
       const places = service ? (onsite ? servicePlaces : []) : shelfPlaces;
+      // Действующие условия страны — одной чистой функцией: её читают и этот раздел, и
+      // блок цены карточки, и касса (слайс EI). Пустое поле строки значит «как у
+      // предложения», а не ноль.
+      const terms = offerTermsFor({
+        base: {
+          price: Number(o.price),
+          currency: o.currency,
+          taxPercent: o.taxPercent === null ? null : Number(o.taxPercent),
+          cashbackPercent: o.cashbackPercent === null ? null : Number(o.cashbackPercent),
+        },
+        terms: o.countryTerms.map((t) => ({
+          country: t.country,
+          price: t.price === null ? null : Number(t.price),
+          currency: t.currency,
+          taxPercent: t.taxPercent === null ? null : Number(t.taxPercent),
+          cashbackPercent: t.cashbackPercent === null ? null : Number(t.cashbackPercent),
+          deliveryDays: t.deliveryDays,
+          deliveryNote: t.deliveryNote,
+          returnDays: t.returnDays,
+          returnPolicy: t.returnPolicy,
+        })),
+        country,
+        companyReturn: { days: o.company.returnDays, policy: o.company.returnPolicy },
+      });
+      // Лестница кэшбэка не раздваивается: страна подменяет первую ступень («ставка
+      // предложения»), дальше работает та же `effectiveCashback` (BD).
       const cashback = effectiveCashback({
-        offer: o.cashbackPercent === null ? null : Number(o.cashbackPercent),
+        offer: terms.cashbackPercent,
         category: categoryRates.get(o.companyId) ?? null,
         company: o.company.cashbackBasePercent === null ? null : Number(o.company.cashbackBasePercent),
       });
+      const countries = effectiveSellCountries(o, o.company);
       return {
         offerId: o.id,
         companyId: o.companyId,
         companyName: o.company.displayName,
         logoUrl: o.company.logoUrl,
-        price: Number(o.price),
-        currency: o.currency,
+        price: terms.price,
+        currency: terms.currency,
         unit: o.unit,
         cashbackPercent: cashback?.percent ?? null,
         cashbackSource: cashback?.source ?? null,
         saleRules: o.saleRules,
         onlineUrl: o.onlineUrl,
-        returnPolicy: o.company.returnPolicy,
-        returnDays: o.company.returnDays,
+        returnPolicy: terms.returnPolicy,
+        returnDays: terms.returnDays,
         showReturns: publicFieldOn(o.company.publicFields, "returnPolicy"),
-        sellCountries: effectiveSellCountries(o, o.company),
+        sellCountries: countries,
+        deliveryDays: terms.deliveryDays,
+        deliveryNote: terms.deliveryNote,
+        hasCountryTerms: terms.hasCountryTerms,
+        priceFromCountry: terms.priceFromCountry,
+        sellsHere: sellsToCountry(countries, country),
         inStock: service ? null : places.some((p) => p.inStock === true),
         places: service ? places : places.filter((p) => p.inStock === true),
         payLinkLive: Boolean(o.company.payLink && o.company.payLink.hiddenAt === null),
@@ -296,9 +381,10 @@ export async function readProductOffers(
       })),
   );
 
-  // Первым — предложение того предприятия, с витрины которого пришёл покупатель
-  // (ТЗ WPP 10, первая строка). Правило чистое и накрыто тестом.
-  return { offers: orderOffers(rows, opts.firstCompanyId ?? null), area };
+  // Сперва продающие в выбранную страну (слайс EI), и только потом — предложение того
+  // предприятия, с витрины которого пришёл покупатель: его строка обязана остаться
+  // первой (ТЗ WPP 10, первая строка). Оба правила чистые и накрыты тестами.
+  return { offers: orderOffers(orderByCountry(rows, country), opts.firstCompanyId ?? null), area, country };
 }
 
 export type ShowcaseOffer = {
@@ -582,4 +668,41 @@ export async function readPointOffers(
     }
   }
   return out;
+}
+
+/**
+ * Условия предложения по странам для кабинета (ТЗ WPP 12.5, слайс EI). Числа отдаются
+ * обычными, а не `Decimal`: форма и чистые правила работают с обычными.
+ */
+export async function readOfferCountryTerms(companyId: string, productId: string): Promise<CountryTermsRow[]> {
+  const offer = await prisma.productOffer.findUnique({
+    where: { companyId_productId: { companyId, productId } },
+    select: {
+      countryTerms: {
+        orderBy: { country: "asc" },
+        select: {
+          country: true,
+          price: true,
+          currency: true,
+          taxPercent: true,
+          cashbackPercent: true,
+          deliveryDays: true,
+          deliveryNote: true,
+          returnDays: true,
+          returnPolicy: true,
+        },
+      },
+    },
+  });
+  return (offer?.countryTerms ?? []).map((t) => ({
+    country: t.country,
+    price: t.price === null ? null : Number(t.price),
+    currency: t.currency,
+    taxPercent: t.taxPercent === null ? null : Number(t.taxPercent),
+    cashbackPercent: t.cashbackPercent === null ? null : Number(t.cashbackPercent),
+    deliveryDays: t.deliveryDays,
+    deliveryNote: t.deliveryNote,
+    returnDays: t.returnDays,
+    returnPolicy: t.returnPolicy,
+  }));
 }

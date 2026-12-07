@@ -4401,7 +4401,14 @@
       "returns": "Rückgaben",
       "returnDays": "{days} Tage",
       "returnsUnknown": "vom Verkäufer nicht angegeben",
-      "sellCountries": "Verkauft in"
+      "sellCountries": "Verkauft in",
+      "countryLabel": "Bedingungen für das Land",
+      "countryNotice": "Die folgenden Preise und Konditionen gelten für das ausgewählte Land: {country}.",
+      "priceForCountry": "Preis für das ausgewählte Land",
+      "notSellingHere": "Kein Verkauf in das ausgewählte Land — {country}",
+      "delivery": "Lieferung",
+      "deliveryDays": "{days} T",
+      "deliveryBySeller": "Die Lieferung wird vom Verkäufer außerhalb der Plattform organisiert."
     },
     "showcase": {
       "heading": "Produkte",
@@ -4990,6 +4997,51 @@
       "company": "Ihr Satz für alles gilt hier: {percent}%."
     },
     "loyaltyLink": "Cashback-Sätze",
+    "countryTerms": {
+      "heading": "Bedingungen nach Land",
+      "note": "Ein leeres Feld bedeutet «wie im Angebot», nicht null. Coins werden nicht pro Land festgelegt: Die Liste der Coins kommt vom Zahlungsdienst Ihres Shops.",
+      "noCountries": "Geben Sie zuerst im obigen Angebot die Länder an, in die Sie verkaufen — dafür werden dann die Länderbedingungen festgelegt.",
+      "sameAsOffer": "wie im Angebot",
+      "dropped": "Sie verkaufen nicht mehr in dieses Land — diese Bedingungen gelten nicht. Entfernen Sie sie oder fügen Sie das Land dem Angebot wieder hinzu.",
+      "add": "Einrichten",
+      "edit": "Bearbeiten",
+      "close": "Ausblenden",
+      "price": "Preis",
+      "currency": "Währung",
+      "tax": "Steuersatz in diesem Land, %",
+      "taxHint": "Übliche Sätze hier: {rates}% · geprüft {date}",
+      "cashback": "Cashback in diesem Land, %",
+      "deliveryDays": "Lieferung, Tage",
+      "returnDays": "Rückgabe, Tage",
+      "deliveryNote": "Liefermethoden",
+      "returnPolicy": "Rückgabebedingungen",
+      "deliveryNoteHint": "Angaben zu Lieferung und Rückgabe liegen bei dir: Die Plattform versendet nicht und erstattet nicht. Käufer sehen diesen Text unverändert.",
+      "save": "Bedingungen speichern",
+      "clear": "Bedingungen entfernen",
+      "clearConfirm": "Zum Entfernen erneut tippen",
+      "saved": "Bedingungen für {country} gespeichert.",
+      "allCovered": "Jedes Land, in das du verkaufst, hat eigene Bedingungen.",
+      "summaryTax": "Steuer {percent}%",
+      "summaryCashback": "Cashback {percent}%",
+      "summaryDelivery": "Lieferung {days} d",
+      "summaryReturn": "Rückgabe {days} d",
+      "error": {
+        "unauth": "Melde dich an, um die Bedingungen zu ändern.",
+        "forbidden": "Du hast keine Berechtigung für Preise in diesem Unternehmen.",
+        "offer_not_found": "Lege zuerst deinen Preis fest — Länderbedingungen bauen auf dem Angebot auf.",
+        "country_invalid": "Unbekanntes Land.",
+        "country_not_offered": "Du verkaufst nicht in dieses Land: Füge es zuerst dem Angebot hinzu.",
+        "price_invalid": "Gib den Preis als Zahl ein, z. B. 19,90.",
+        "currency_invalid": "Ein Preis benötigt eine Währung aus der Liste.",
+        "tax_invalid": "Gib den Steuersatz als Zahl unter 100 ein.",
+        "cashback_invalid": "Cashback liegt zwischen 0,1% und 50%.",
+        "delivery_invalid": "Die Lieferzeit ist eine ganze Zahl von Tagen.",
+        "return_invalid": "Die Rückgabefrist ist eine ganze Zahl von Tagen.",
+        "terms_empty": "Fülle mindestens ein Feld aus: Leere Bedingungen ändern nichts.",
+        "too_many_countries": "Zu viele Länder mit eigenen Bedingungen.",
+        "not_found": "Für dieses Land gibt es keine Bedingungen."
+      }
+    },
     "ladder": {
       "heading": "Dieses Produkt einrichten",
       "progress": "{done} von {total}",
@@ -6276,7 +6328,9 @@
       "DEALER_REMOVED": "Händler von der Liste entfernt",
       "EXPORT_CONTROL_SET": "Exportkontrollsperre aktualisiert",
       "SELLER_COUNTRIES_DECIDED": "Entscheidung über Verkäuferländer",
-      "OFFER_EXPORT_HOLD": "Angebot aufgrund von Länderregeln pausiert"
+      "OFFER_EXPORT_HOLD": "Angebot aufgrund von Länderregeln pausiert",
+      "OFFER_COUNTRY_TERMS_SET": "Länderbedingungen des Angebots aktualisiert",
+      "OFFER_COUNTRY_TERMS_CLEARED": "Länderbedingungen des Angebots entfernt"
     }
   },
   "cabinetTasks": {

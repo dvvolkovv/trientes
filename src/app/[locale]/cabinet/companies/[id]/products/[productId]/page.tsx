@@ -29,10 +29,11 @@ import { readRubricTree } from "@/lib/rubrics/read";
 import { ProductHistory } from "@/components/product/history";
 import { RevisionsInbox } from "@/components/product/revisions-inbox";
 import { OfferForm } from "@/components/offers/offer-form";
+import { CountryTermsManager } from "@/components/offers/country-terms-manager";
 import { LifecycleTools } from "@/components/product/lifecycle-tools";
 import { RecallSellerNotice } from "@/components/product/recall-seller-notice";
 import { canSellerClearHold } from "@/lib/products/lifecycle";
-import { readOfferForCabinet } from "@/lib/products/offers-read";
+import { readOfferForCabinet, readOfferCountryTerms } from "@/lib/products/offers-read";
 import { readStockByProduct } from "@/lib/warehouse/read";
 import { readCompanyRates } from "@/lib/loyalty/read";
 import { effectiveCashback } from "@/lib/loyalty/rates";
@@ -231,6 +232,9 @@ export default async function CompanyProductEditor({
   // Страны и состояние жёсткого фильтра у **своего** предложения: погасшее предложение
   // обязано объяснять себя словами (правило BG).
   const offerScope = product && offer ? await readOfferScope(product.id, company.id) : null;
+  // Условия по странам (ТЗ WPP 12.5, слайс EI). Читаются только у своего предложения:
+  // без цены страновых уточнений не бывает.
+  const countryTerms = product && offer ? await readOfferCountryTerms(company.id, product.id) : [];
   // Лицензия на ограниченную группу (слайс EH): погасшее предложение обязано объяснять
   // себя словами и вести туда, где бумагу загружают (правило BG).
   const licenseHold =
@@ -582,6 +586,24 @@ export default async function CompanyProductEditor({
                 {t("loyaltyLink")}
               </Link>
             </p>
+          ) : null}
+
+          {/* Условия по странам (ТЗ WPP 12.5, слайс EI): цена, налог, кэшбэк, доставка и
+              возврат для одной страны. Страна под эмбарго и запрещённая производителем
+              в выборе не предлагаются — действие их всё равно не исполнит (правило BI);
+              страна «без разрешения» остаётся: разрешение бывает выдано, и условия
+              пригодятся в тот же день. */}
+          {offer ? (
+            <CountryTermsManager
+              companyId={company.id}
+              productId={product.id}
+              countries={(offerScope?.states ?? [])
+                .filter((st) => st.verdict !== "embargo" && st.verdict !== "banned")
+                .map((st) => st.country)}
+              rows={countryTerms}
+              baseCurrency={offer.currency}
+              taxRegime={company.taxRegime}
+            />
           ) : null}
 
           <div className="mt-4 pt-4 border-t border-hairline">

@@ -7,6 +7,7 @@ import { effectiveCashback } from "@/lib/loyalty/rates";
 import { readCompanyRates } from "@/lib/loyalty/read";
 import { isService, type OfferedProduct } from "@/lib/sales/rules";
 import { taxSummary, type TaxRegime } from "@/lib/tax/vat";
+import { offerTermsFor } from "@/lib/products/country-terms";
 
 /**
  * Что касса умеет продать: товар с живым предложением этого предприятия. Ставка
@@ -17,6 +18,17 @@ import { taxSummary, type TaxRegime } from "@/lib/tax/vat";
  * услуги остатка нет вовсе, и это не ноль, а «не про неё».
  */
 export type TillProduct = OfferedProduct & {
+  /**
+   * Условия по странам (ТЗ WPP 12.5, слайс EI). Касса продаёт по условиям **страны
+   * полки**: иначе витрина обещает одну цену, а чек печатает другую (разбор BC
+   * «витрина — обещание»).
+   *
+   * Полку кассир выбирает в браузере, а запись делает сервер той же функцией со
+   * `warehouseId`, поэтому карта готовых чисел отдаётся сразу: ключ — код страны,
+   * пустой ключ — условия самого предложения. Числа считает сервер (лестницу кэшбэка
+   * BD в браузере не воспроизвести), а не вторая копия правила.
+   */
+  byCountry: Record<string, { price: number; currency: string; taxPercent: number | null; cashbackPercent: number | null }>;
   slug: string;
   stock: number | null;
   category: string;
@@ -32,6 +44,24 @@ export async function readTillProducts(
   companyId: string,
   warehouseId: string | null,
 ): Promise<TillProduct[]> {
+  // Страна полки (слайс EI): по ней касса считает цену и ставку налога. Берётся у самой
+  // полки — это поле у неё уже есть, — иначе у её точки, иначе у предприятия. Полки нет
+  // (кассир её ещё не выбрал) — страна предприятия: экран пересчитает выбор сам.
+  const place = warehouseId
+    ? await prisma.warehouse.findFirst({
+        where: { id: warehouseId, companyId },
+        select: { countryCode: true, point: { select: { countryCode: true } } },
+      })
+    : null;
+  const owner = await prisma.company.findUnique({
+    where: { id: companyId },
+    select: { countryCode: true, country: true },
+  });
+  const country =
+    (place?.countryCode ?? place?.point?.countryCode ?? owner?.countryCode ?? owner?.country ?? "")
+      .trim()
+      .toUpperCase() || null;
+
   const [offers, rates] = await Promise.all([
     prisma.productOffer.findMany({
       where: {
@@ -54,6 +84,19 @@ export async function readTillProducts(
         passVisits: true,
         passValidDays: true,
         passAppliesToProductId: true,
+        countryTerms: {
+          select: {
+            country: true,
+            price: true,
+            currency: true,
+            taxPercent: true,
+            cashbackPercent: true,
+            deliveryDays: true,
+            deliveryNote: true,
+            returnDays: true,
+            returnPolicy: true,
+          },
+        },
         product: { select: { name: true, slug: true, category: true, kind: true } },
       },
     }),
@@ -70,27 +113,71 @@ export async function readTillProducts(
   const stock = new Map(balances.map((b) => [b.productId, Number(b.qty)]));
 
   return offers.map((o) => {
-    const rate = effectiveCashback({
-      offer: o.cashbackPercent === null ? null : Number(o.cashbackPercent),
-      category: rates.byCategory[o.product.category] ?? null,
-      company: rates.base,
+    const terms = o.countryTerms.map((t) => ({
+      country: t.country,
+      price: t.price === null ? null : Number(t.price),
+      currency: t.currency,
+      taxPercent: t.taxPercent === null ? null : Number(t.taxPercent),
+      cashbackPercent: t.cashbackPercent === null ? null : Number(t.cashbackPercent),
+      deliveryDays: t.deliveryDays,
+      deliveryNote: t.deliveryNote,
+      returnDays: t.returnDays,
+      returnPolicy: t.returnPolicy,
+    }));
+    // Условия страны полки — той же чистой функцией, что читает витрина: вторая копия
+    // правила разошлась бы с первой (урок BX).
+    const effective = offerTermsFor({
+      base: {
+        price: Number(o.price),
+        currency: o.currency,
+        taxPercent: o.taxPercent === null ? null : Number(o.taxPercent),
+        cashbackPercent: o.cashbackPercent === null ? null : Number(o.cashbackPercent),
+      },
+      terms,
+      country,
     });
+    const rateFor = (percent: number | null) =>
+      effectiveCashback({
+        offer: percent,
+        category: rates.byCategory[o.product.category] ?? null,
+        company: rates.base,
+      })?.percent ?? null;
+    const rate = { percent: rateFor(effective.cashbackPercent) };
+    const base = {
+      price: Number(o.price),
+      currency: o.currency,
+      taxPercent: o.taxPercent === null ? null : Number(o.taxPercent),
+      cashbackPercent: o.cashbackPercent === null ? null : Number(o.cashbackPercent),
+    };
+    const byCountry: TillProduct["byCountry"] = {
+      "": { price: base.price, currency: base.currency, taxPercent: base.taxPercent, cashbackPercent: rateFor(base.cashbackPercent) },
+    };
+    for (const row of terms) {
+      const t = offerTermsFor({ base, terms, country: row.country });
+      byCountry[row.country] = {
+        price: t.price,
+        currency: t.currency,
+        taxPercent: t.taxPercent,
+        cashbackPercent: rateFor(t.cashbackPercent),
+      };
+    }
     return {
       productId: o.productId,
       name: o.product.name,
       slug: o.product.slug,
       category: o.product.category,
       unit: o.unit,
-      currency: o.currency,
-      listPrice: Number(o.price),
+      currency: effective.currency,
+      listPrice: effective.price,
       cashbackPercent: rate?.percent ?? null,
-      taxPercent: o.taxPercent === null ? null : Number(o.taxPercent),
+      taxPercent: effective.taxPercent,
       stock: isService(o.unit) ? null : (stock.get(o.productId) ?? 0),
       kind: o.product.kind,
       offerId: o.id,
       passVisits: o.passVisits,
       passValidDays: o.passValidDays,
       passAppliesToProductId: o.passAppliesToProductId,
+      byCountry,
     };
   });
 }

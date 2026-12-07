@@ -4401,7 +4401,14 @@
       "returns": "Vrátenie tovaru",
       "returnDays": "{days} dní",
       "returnsUnknown": "neuvedené predajcom",
-      "sellCountries": "Predáva v"
+      "sellCountries": "Predáva v",
+      "countryLabel": "Podmienky pre krajinu",
+      "countryNotice": "Ceny a podmienky nižšie sú zobrazené pre vybranú krajinu: {country}.",
+      "priceForCountry": "cena pre vybranú krajinu",
+      "notSellingHere": "Nepredáva do vybranej krajiny — {country}",
+      "delivery": "Doručenie",
+      "deliveryDays": "{days} d",
+      "deliveryBySeller": "Doručenie zabezpečuje predajca, mimo platformy."
     },
     "showcase": {
       "heading": "Produkty",
@@ -4990,6 +4997,51 @@
       "company": "Vaša sadzba pre všetky produkty sa tu uplatní: {percent}%."
     },
     "loyaltyLink": "Sadzby cashbacku",
+    "countryTerms": {
+      "heading": "Podmienky podľa krajiny",
+      "note": "Prázdne pole znamená «rovnaké ako v ponuke», nie nulu. Mince sa nenastavujú podľa krajiny: zoznam mincí prichádza z platobnej služby vášho obchodu.",
+      "noCountries": "Najprv v ponuke vyššie uveďte krajiny, do ktorých predávate — pre tie sa nastavujú podmienky podľa krajiny.",
+      "sameAsOffer": "rovnaké ako v ponuke",
+      "dropped": "Do tejto krajiny už nepredávate — tieto podmienky sa neuplatňujú. Odstráňte ich alebo pridajte krajinu späť do ponuky.",
+      "add": "Nastaviť",
+      "edit": "Upraviť",
+      "close": "Skryť",
+      "price": "Cena",
+      "currency": "Mena",
+      "tax": "Sadzba dane v tejto krajine, %",
+      "taxHint": "Bežné sadzby tu: {rates}% · overené {date}",
+      "cashback": "Cashback v tejto krajine, %",
+      "deliveryDays": "Doručenie, dni",
+      "returnDays": "Vrátenie, dni",
+      "deliveryNote": "Spôsoby doručenia",
+      "returnPolicy": "Podmienky vrátenia",
+      "deliveryNoteHint": "Doručenie a vrátenia sú tu vaše vlastné vyhlásenie: platforma ani nedoručuje, ani nevracia peniaze. Kupujúci vidia tento text tak, ako je.",
+      "save": "Uložiť podmienky",
+      "clear": "Odstrániť podmienky",
+      "clearConfirm": "Ťuknite znova na odstránenie",
+      "saved": "Podmienky pre {country} uložené.",
+      "allCovered": "Každá krajina, do ktorej predávate, má vlastné podmienky.",
+      "summaryTax": "daň {percent}%",
+      "summaryCashback": "cashback {percent}%",
+      "summaryDelivery": "doručenie {days} d",
+      "summaryReturn": "vrátenie {days} d",
+      "error": {
+        "unauth": "Prihláste sa, aby ste mohli zmeniť podmienky.",
+        "forbidden": "Nemáte oprávnenie k cenám v tejto spoločnosti.",
+        "offer_not_found": "Najprv nastavte svoju cenu — podmienky pre krajiny nadväzujú na ponuku.",
+        "country_invalid": "Neznáma krajina.",
+        "country_not_offered": "Do tejto krajiny nepredávate: najprv ju pridajte do ponuky.",
+        "price_invalid": "Zadajte cenu ako číslo, napr. 19.90.",
+        "currency_invalid": "Cena musí mať menu zo zoznamu.",
+        "tax_invalid": "Zadajte daňovú sadzbu ako číslo menšie ako 100.",
+        "cashback_invalid": "Cashback je medzi 0.1% a 50%.",
+        "delivery_invalid": "Dodacia lehota je celé číslo dní.",
+        "return_invalid": "Lehota na vrátenie je celé číslo dní.",
+        "terms_empty": "Vyplňte aspoň jedno pole: prázdne podmienky nič nemenia.",
+        "too_many_countries": "Príliš veľa krajín s vlastnými podmienkami.",
+        "not_found": "Pre túto krajinu nie sú žiadne podmienky."
+      }
+    },
     "ladder": {
       "heading": "Nastavenie tohto produktu",
       "progress": "{done} z {total}",
@@ -6276,7 +6328,9 @@
       "DEALER_REMOVED": "Dealer odstránený zo zoznamu",
       "EXPORT_CONTROL_SET": "Blok kontroly exportu aktualizovaný",
       "SELLER_COUNTRIES_DECIDED": "Rozhodnutie o krajinách predajcu",
-      "OFFER_EXPORT_HOLD": "Ponuka pozastavená pravidlami krajín"
+      "OFFER_EXPORT_HOLD": "Ponuka pozastavená pravidlami krajín",
+      "OFFER_COUNTRY_TERMS_SET": "Podmienky ponuky pre krajinu boli aktualizované",
+      "OFFER_COUNTRY_TERMS_CLEARED": "Podmienky ponuky pre krajinu boli odstránené"
     }
   },
   "cabinetTasks": {
