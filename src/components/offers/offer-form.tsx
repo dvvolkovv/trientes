@@ -42,6 +42,16 @@ export type OfferInitial = {
   /// бы погасить живые предложения.
   sellCountries: string[];
   sellChannels: string[];
+  /**
+   * Гарантия и возврат **продавца** (ТЗ WPP 12.6, слайс EJ). Гарантия производителя
+   * правится в самом паспорте и эту не переопределяет: на карточке стоят обе.
+   */
+  warrantyMonths: string;
+  warrantyTerms: string;
+  returnDays: string;
+  returnPolicy: string;
+  /** Что продавец обещает, если занятие отменит он сам (только у услуг с расписанием). */
+  providerCancelTerms: string;
 };
 
 /**
@@ -126,6 +136,11 @@ export function OfferForm({
   const [courseDays, setCourseDays] = useState(initial.courseAccessDays);
   const [courseDevices, setCourseDevices] = useState(initial.courseDeviceLimit);
   const [cancelPolicy, setCancelPolicy] = useState(initial.cancelPolicy);
+  const [warrantyMonths, setWarrantyMonths] = useState(initial.warrantyMonths);
+  const [warrantyTerms, setWarrantyTerms] = useState(initial.warrantyTerms);
+  const [returnDays, setReturnDays] = useState(initial.returnDays);
+  const [returnPolicy, setReturnPolicy] = useState(initial.returnPolicy);
+  const [providerCancel, setProviderCancel] = useState(initial.providerCancelTerms);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
   const [pending, start] = useTransition();
@@ -393,9 +408,74 @@ export function OfferForm({
               className={field}
             />
           </label>
+          {/* Правила при отмене **со стороны исполнителя** (ТЗ WPP 12.6, слайс EJ) —
+              своё поле: выше правила для отменяющего покупателя, здесь обещание
+              отменяющего продавца, и смешать их значило бы смешать две стороны. */}
+          <label className="block space-y-1">
+            <span className={label}>{t("providerCancel.label")}</span>
+            <textarea
+              value={providerCancel}
+              onChange={(e) => setProviderCancel(e.target.value)}
+              rows={2}
+              maxLength={1000}
+              className={field}
+            />
+          </label>
           <p className="text-[11px] leading-snug text-muted">{t("cancel.note")}</p>
         </div>
       ) : null}
+
+      {/* Гарантия и возврат продавца (ТЗ WPP 12.6, слайс EJ). Гарантия производителя
+          живёт в паспорте и показывается рядом: на карточке стоят обе, и ни одна не
+          переопределяет другую. Возврат — средняя ступень лестницы: страна (EI) сильнее
+          этой, эта сильнее политики предприятия (BN). Выключателя публичности у гарантии
+          нет — её не дают пустым полем. */}
+      <div className="space-y-3 rounded-md border border-hairline p-3">
+        <p className="text-[12.5px] font-semibold">{t("warranty.heading")}</p>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <label className="block space-y-1">
+            <span className={label}>{t("warranty.months")}</span>
+            <input
+              value={warrantyMonths}
+              onChange={(e) => setWarrantyMonths(e.target.value)}
+              inputMode="numeric"
+              placeholder="24"
+              className={`${field} num`}
+            />
+          </label>
+          <label className="block space-y-1">
+            <span className={label}>{t("warranty.returnDays")}</span>
+            <input
+              value={returnDays}
+              onChange={(e) => setReturnDays(e.target.value)}
+              inputMode="numeric"
+              placeholder="14"
+              className={`${field} num`}
+            />
+          </label>
+        </div>
+        <label className="block space-y-1">
+          <span className={label}>{t("warranty.terms")}</span>
+          <textarea
+            value={warrantyTerms}
+            onChange={(e) => setWarrantyTerms(e.target.value)}
+            rows={2}
+            maxLength={2000}
+            className={field}
+          />
+        </label>
+        <label className="block space-y-1">
+          <span className={label}>{t("warranty.returnPolicy")}</span>
+          <textarea
+            value={returnPolicy}
+            onChange={(e) => setReturnPolicy(e.target.value)}
+            rows={2}
+            maxLength={2000}
+            className={field}
+          />
+        </label>
+        <p className="text-[11px] leading-snug text-muted">{t("warranty.note")}</p>
+      </div>
 
       <label className="block space-y-1">
         <span className={label}>{t("saleRules")}</span>
@@ -487,6 +567,11 @@ export function OfferForm({
                 courseAccessDays: courseDays,
                 courseDeviceLimit: courseDevices,
                 cancelPolicy,
+                warrantyMonths,
+                warrantyTerms,
+                returnDays,
+                returnPolicy,
+                providerCancelTerms: providerCancel,
                 sellCountries: countries,
                 sellChannels: channels,
               }),

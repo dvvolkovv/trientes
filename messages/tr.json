@@ -4399,7 +4399,7 @@
         "portion": "porsiyon"
       },
       "returns": "İadeler",
-      "returnDays": "{days} gün",
+      "returnDays": "{days} g",
       "returnsUnknown": "satıcı tarafından belirtilmemiş",
       "sellCountries": "Satış yapılan ülkeler",
       "countryLabel": "Ülke için koşullar",
@@ -4408,7 +4408,9 @@
       "notSellingHere": "Seçilen ülkeye satış yapmıyor — {country}",
       "delivery": "Teslimat",
       "deliveryDays": "{days} g",
-      "deliveryBySeller": "Teslimat platform dışında, satıcı tarafından ayarlanır."
+      "deliveryBySeller": "Teslimat platform dışında, satıcı tarafından ayarlanır.",
+      "warranty": "Garanti",
+      "warrantyMonths": "{months} ay"
     },
     "showcase": {
       "heading": "Ürünler",
@@ -4853,7 +4855,13 @@
       "confirm": "{age} veya daha büyüğüm",
       "leave": "Beni geri götür",
       "notice": "Bu, belge kontrolü değil, kendi beyanınızdır: Trientes doğum tarihinizi saklamaz."
-    }
+    },
+    "warranty": {
+      "heading": "Üretici garantisi",
+      "months": "Garanti: {months} ay",
+      "byManufacturer": "Üretici tarafından beyan edilmiştir. Satıcının kendi garanti ve iade koşulları aşağıda, fiyatıyla birlikte gösterilir."
+    },
+    "warrantySellerLabel": "Satıcı garantisi"
   },
   "cabinetProducts": {
     "title": "Ürünler",
@@ -4895,7 +4903,9 @@
       "member_added": "katılımcı eklendi",
       "member_blocks": "katılımcı blokları değiştirildi",
       "member_removed": "katılımcı kaldırıldı",
-      "restrictions": "Kısıtlı gruplar"
+      "restrictions": "Kısıtlı gruplar",
+      "warrantyMonths": "Garanti, ay",
+      "warrantyTerms": "Garanti koşulları"
     },
     "category": {
       "food": "Gıda",
@@ -5015,7 +5025,7 @@
       "returnDays": "İade, gün",
       "deliveryNote": "Teslimat yöntemleri",
       "returnPolicy": "İade koşulları",
-      "deliveryNoteHint": "Buradaki teslimat ve iadeler sizin beyanınızdır: platform ne gönderim yapar ne de geri ödeme. Alıcılar bu metni olduğu gibi görür.",
+      "deliveryNoteHint": "Buradaki teslimat, iade ve garanti sizin kendi beyanınızdır: platform ne gönderim yapar, ne iade yapar, ne de onarım yapar. Alıcılar bu metni olduğu gibi görür.",
       "save": "Koşulları kaydet",
       "clear": "Koşulları kaldır",
       "clearConfirm": "Kaldırmak için tekrar dokunun",
@@ -5039,8 +5049,12 @@
         "return_invalid": "İade süresi gün cinsinden tam sayı olmalıdır.",
         "terms_empty": "En az bir alanı doldurun: boş koşullar hiçbir şeyi değiştirmez.",
         "too_many_countries": "Kendi koşulları olan çok fazla ülke var.",
-        "not_found": "Bu ülke için koşul yok."
-      }
+        "not_found": "Bu ülke için koşul yok.",
+        "warranty_invalid": "Garanti, ay cinsinden tam bir sayı olmalıdır (1–600)."
+      },
+      "warrantyMonths": "Garanti, ay",
+      "warrantyTerms": "Garanti koşulları",
+      "summaryWarranty": "garanti {months} ay"
     },
     "ladder": {
       "heading": "Bu ürünün kurulumu",
@@ -5785,6 +5799,12 @@
       "bannedHint": "Bu gruplar Trientes'te hiçbir şekilde yayımlanamaz. Birini işaretlerseniz pasaport katalogdan kaldırılır.",
       "bannedWarning": "Yasaklı bir grup yayımlanamaz: pasaport taslak olarak kalır ve yayımlanmışsa hemen katalogdan kaldırılır.",
       "licenseWarning": "Bunu satmak için şirket sayfanızda yayımlanmış bir lisans belgesine ihtiyacınız var — aksi halde fiyatınız gizli kalır."
+    },
+    "warranty": {
+      "heading": "Üretici garantisi",
+      "months": "Garanti, ay",
+      "terms": "Garanti koşulları",
+      "note": "Bu, ürünün kendisiyle ilgili olarak üreticinin taahhüdüdür. Kendi garanti ve iade koşullarınız aşağıdaki teklifinizde belirlenir ve alıcı ikisini de görür."
     }
   },
   "scanner": {
@@ -5877,7 +5897,9 @@
       "access_not_authorized": "Bu pasaport yalnızca yetkili bayiler tarafından satılır.",
       "country_embargo": "Bu ülke kapsamlı bir ambargo altında — orada satış yapılamaz.",
       "country_invalid": "Bilinmeyen ülke kodu.",
-      "channels_empty": "En az bir kanal seçin: online, fiziksel noktalar veya ihracat."
+      "channels_empty": "En az bir kanal seçin: online, fiziksel noktalar veya ihracat.",
+      "warranty_invalid": "Garantiyi ay cinsinden tam sayı olarak girin (1–600) veya boş bırakın.",
+      "return_invalid": "İade süresini gün cinsinden tam sayı olarak girin veya boş bırakın."
     },
     "unitsForKind": "Bu türe uygun",
     "unitsAll": "Tüm birimler",
@@ -5938,6 +5960,17 @@
     "licenseHold": {
       "text": "Fiyatınız gizli: bu pasaport kısıtlı bir gruba ait ve şirketinizin yayımlanmış bir lisansı yok.",
       "link": "Lisans belgesi ekle"
+    },
+    "warranty": {
+      "heading": "Garanti ve iadeleriniz",
+      "months": "Garanti, ay",
+      "terms": "Garanti koşulları",
+      "returnDays": "İade süresi, gün",
+      "returnPolicy": "İade koşulları",
+      "note": "Bir alanı boş bırakın ve hiçbir şey vaat edilmez — boş, sıfır değildir. Ülke koşulları bunların üzerine yazılır; ikisi de ayarlı değilse şirketinizin iade politikası geçerlidir. İadeler platform tarafından değil, ödeme hizmeti tarafından gerçekleştirilir."
+    },
+    "providerCancel": {
+      "label": "Dersi kendiniz iptal ederseniz"
     }
   },
   "warehouses": {
@@ -8523,8 +8556,21 @@
         "forbidden": "Kullanılamıyor",
         "not_found": "Rezervasyon bulunamadı",
         "too_late": "Ders zaten başladı — yer artık boşaltılamaz",
-        "cancelled": "Bu rezervasyon iptal edildi"
-      }
+        "cancelled": "Bu rezervasyon iptal edildi",
+        "not_booked": "Bu rezervasyon aktif değil.",
+        "slot_started": "Ders zaten başladı.",
+        "already_moved": "Bu rezervasyonu zaten bir kez taşıdınız.",
+        "same_slot": "Bu aynı ders.",
+        "other_offer": "O ders başka bir teklife ait.",
+        "target_cancelled": "O ders iptal edildi.",
+        "target_started": "O ders zaten başladı.",
+        "target_full": "O derste boş yer kalmadı.",
+        "already_booked": "O ders için zaten rezervasyonunuz var."
+      },
+      "reschedule": "Başka bir derse taşı",
+      "rescheduleHint": "Aynı tekliften başka bir ders seçin. Biletiniz değişmez ve bir geçiş ziyareti iki kez harcanmaz. Rezervasyon başına bir kez taşıma.",
+      "wasMoved": "Başka bir dersten taşındı — bir rezervasyon bir kez taşınabilir.",
+      "rescheduleTooLate": "Bu rezervasyonu yeniden planlamak için çok geç: ücretsiz iptal süresi geçti. Yine de iptal edebilir veya planlandığı gibi gelebilirsiniz."
     },
     "seatsAny": "Yerler sınırlı değil",
     "live": {
@@ -8583,7 +8629,11 @@
         "offer_expired": "Ayırtma süresi doldu — yer sıradaki kişiye geçti"
       }
     },
-    "cancelNoFree": "Ücretsiz iptal hakkı kalmadı: ders {hours} saatlik son tarihten daha erken başlıyor"
+    "cancelNoFree": "Ücretsiz iptal hakkı kalmadı: ders {hours} saatlik son tarihten daha erken başlıyor",
+    "providerCancel": {
+      "heading": "Satıcı iptal ederse",
+      "line": "Ders stüdyo tarafından iptal edilirse: {terms}"
+    }
   },
   "cabinetClasses": {
     "title": "Ders programı",

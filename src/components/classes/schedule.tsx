@@ -214,6 +214,13 @@ export async function ClassSchedule({
                         })}
                   </p>
                 ) : null}
+                {/* Обещание продавца при отмене **с его стороны** (ТЗ WPP 12.6, слайс
+                    EJ): человек читает его до записи, а не узнаёт в день отмены. */}
+                {slot.providerCancelTerms ? (
+                  <p className="text-[12px] mt-1 whitespace-pre-line text-muted">
+                    {t("providerCancel.line", { terms: slot.providerCancelTerms })}
+                  </p>
+                ) : null}
                 {slot.cancelPolicy ? (
                   <p className="text-[12px] mt-1 whitespace-pre-line">{slot.cancelPolicy}</p>
                 ) : null}

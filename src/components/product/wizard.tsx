@@ -37,6 +37,7 @@ import {
   NameSection,
   OriginSection,
   RestrictionsSection,
+  WarrantySection,
   RubricSection,
   PhotosSection,
   TextSection,
@@ -392,6 +393,12 @@ export function ProductWizard({
       liveOpensMin: "",
       cancelCutoffHours: "",
       cancelPolicy: "",
+      // Гарантия и возврат продавца (слайс EJ): пусто — обещания нет (не ноль).
+      warrantyMonths: "",
+      warrantyTerms: "",
+      returnDays: "",
+      returnPolicy: "",
+      providerCancelTerms: "",
       courseAccessDays: "",
       courseDeviceLimit: "",
       status: "ACTIVE",
@@ -566,6 +573,7 @@ export function ProductWizard({
                   категория: запрещённая группа держит публикацию, и человек должен
                   узнать об этом до того, как наберёт весь паспорт. */}
               <RestrictionsSection v={v} set={set} />
+              <WarrantySection v={v} set={set} />
               <PhotosSection v={v} set={set} upload={upload} />
             </div>
           ) : null}

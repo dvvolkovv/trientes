@@ -4399,7 +4399,7 @@
         "portion": "portion"
       },
       "returns": "Returns",
-      "returnDays": "{days} days",
+      "returnDays": "{days} d",
       "returnsUnknown": "not stated by the seller",
       "sellCountries": "Sells in",
       "countryLabel": "Terms for the country",
@@ -4408,7 +4408,9 @@
       "notSellingHere": "Does not sell to the selected country — {country}",
       "delivery": "Delivery",
       "deliveryDays": "{days} d",
-      "deliveryBySeller": "Delivery is arranged by the seller, outside the platform."
+      "deliveryBySeller": "Delivery is arranged by the seller, outside the platform.",
+      "warranty": "Warranty",
+      "warrantyMonths": "{months} mo"
     },
     "showcase": {
       "heading": "Products",
@@ -4853,7 +4855,13 @@
       "confirm": "I am {age} or older",
       "leave": "Take me back",
       "notice": "This is your own confirmation, not a document check: Trientes does not store your date of birth."
-    }
+    },
+    "warranty": {
+      "heading": "Manufacturer warranty",
+      "months": "Warranty: {months} mo",
+      "byManufacturer": "Declared by the manufacturer. The seller's own warranty and return terms are shown with their price below."
+    },
+    "warrantySellerLabel": "Seller warranty"
   },
   "cabinetProducts": {
     "title": "Products",
@@ -4895,7 +4903,9 @@
       "member_added": "participant added",
       "member_blocks": "participant blocks changed",
       "member_removed": "participant removed",
-      "restrictions": "Restricted groups"
+      "restrictions": "Restricted groups",
+      "warrantyMonths": "Warranty, months",
+      "warrantyTerms": "Warranty terms"
     },
     "category": {
       "food": "Food",
@@ -5015,7 +5025,7 @@
       "returnDays": "Returns, days",
       "deliveryNote": "Delivery methods",
       "returnPolicy": "Return terms",
-      "deliveryNoteHint": "Delivery and returns here are your own statement: the platform neither ships nor refunds. Buyers see this text as it is.",
+      "deliveryNoteHint": "Delivery, returns and warranty here are your own statement: the platform neither ships, nor refunds, nor repairs. Buyers see this text as it is.",
       "save": "Save terms",
       "clear": "Remove terms",
       "clearConfirm": "Tap again to remove",
@@ -5039,8 +5049,12 @@
         "return_invalid": "Return window is a whole number of days.",
         "terms_empty": "Fill at least one field: empty terms change nothing.",
         "too_many_countries": "Too many countries with their own terms.",
-        "not_found": "There are no terms for this country."
-      }
+        "not_found": "There are no terms for this country.",
+        "warranty_invalid": "Warranty is a whole number of months (1–600)."
+      },
+      "warrantyMonths": "Warranty, months",
+      "warrantyTerms": "Warranty terms",
+      "summaryWarranty": "warranty {months} mo"
     },
     "ladder": {
       "heading": "Setting this product up",
@@ -5785,6 +5799,12 @@
       "bannedHint": "These groups cannot be published on Trientes at all. Mark one and the passport goes off the catalogue.",
       "bannedWarning": "A banned group cannot be published: the passport stays a draft, and a published one is taken off the catalogue right away.",
       "licenseWarning": "To sell this you need a published licence document on your company page — otherwise your price stays hidden."
+    },
+    "warranty": {
+      "heading": "Manufacturer warranty",
+      "months": "Warranty, months",
+      "terms": "Warranty terms",
+      "note": "This is the manufacturer's promise about the item itself. Your own warranty and return terms are set in your offer below, and the buyer sees both."
     }
   },
   "scanner": {
@@ -5877,7 +5897,9 @@
       "access_not_authorized": "This passport is sold by authorised dealers only.",
       "country_embargo": "That country is under a comprehensive embargo — sales there are not possible.",
       "country_invalid": "Unknown country code.",
-      "channels_empty": "Pick at least one channel: online, physical points or export."
+      "channels_empty": "Pick at least one channel: online, physical points or export.",
+      "warranty_invalid": "Enter the warranty as a whole number of months (1–600), or leave it empty.",
+      "return_invalid": "Enter the return window as a whole number of days, or leave it empty."
     },
     "unitsForKind": "Fits this type",
     "unitsAll": "All units",
@@ -5938,6 +5960,17 @@
     "licenseHold": {
       "text": "Your price is hidden: this passport has a restricted group, and your company has no published licence.",
       "link": "Add a licence document"
+    },
+    "warranty": {
+      "heading": "Your warranty and returns",
+      "months": "Warranty, months",
+      "terms": "Warranty terms",
+      "returnDays": "Return window, days",
+      "returnPolicy": "Return terms",
+      "note": "Leave a field empty and nothing is promised — empty is not zero. Country terms override these; your company return policy applies when neither is set. Refunds are handled by the payment service, not by the platform."
+    },
+    "providerCancel": {
+      "label": "If you cancel the class yourself"
     }
   },
   "warehouses": {
@@ -8522,9 +8555,22 @@
         "unauth": "Sign in first",
         "forbidden": "Not available",
         "not_found": "Booking not found",
-        "too_late": "The class has already started — the place cannot be released",
-        "cancelled": "This booking was cancelled"
-      }
+        "too_late": "Too late to move: free cancellation has passed. You can still cancel, but it will be marked as a late cancellation.",
+        "cancelled": "This booking was cancelled",
+        "not_booked": "This booking is not active.",
+        "slot_started": "The class has already started.",
+        "already_moved": "You have already moved this booking once.",
+        "same_slot": "That is the same class.",
+        "other_offer": "That class belongs to another offer.",
+        "target_cancelled": "That class has been cancelled.",
+        "target_started": "That class has already started.",
+        "target_full": "No seats left in that class.",
+        "already_booked": "You are already booked for that class."
+      },
+      "reschedule": "Move to another class",
+      "rescheduleHint": "Pick another class of the same offer. Your ticket stays the same, and a pass visit is not spent twice. One move per booking.",
+      "wasMoved": "Moved from another class — a booking can be moved once.",
+      "rescheduleTooLate": "Too late to move this booking: free cancellation has passed. You can still cancel, or come as booked."
     },
     "seatsAny": "Places are not limited",
     "live": {
@@ -8583,7 +8629,11 @@
         "offer_expired": "The hold has expired — the place went to the next person"
       }
     },
-    "cancelNoFree": "No free cancellation left: the class starts sooner than the {hours} h deadline"
+    "cancelNoFree": "No free cancellation left: the class starts sooner than the {hours} h deadline",
+    "providerCancel": {
+      "heading": "If the seller cancels",
+      "line": "If the class is cancelled by the studio: {terms}"
+    }
   },
   "cabinetClasses": {
     "title": "Class schedule",

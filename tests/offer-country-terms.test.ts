@@ -8,7 +8,17 @@ import {
 } from "@/lib/products/country-terms";
 
 const allowed = ["AT", "DE", "GB"];
-const base = { price: 20, currency: "EUR", taxPercent: 20, cashbackPercent: 3 };
+const base = {
+  price: 20,
+  currency: "EUR",
+  taxPercent: 20,
+  cashbackPercent: 3,
+  // Гарантия и возврат самого предложения (слайс EJ): средняя ступень лестницы.
+  warrantyMonths: 24,
+  warrantyTerms: "гарантия предложения",
+  returnDays: null,
+  returnPolicy: null,
+};
 
 describe("parseCountryTerms (ТЗ WPP 12.5, слайс EI)", () => {
   it("принимает страну из объявленных и переопределяет цену с валютой", () => {
@@ -102,6 +112,8 @@ describe("offerTermsFor", () => {
       deliveryNote: "Royal Mail",
       returnDays: 30,
       returnPolicy: "Возврат в течение 30 дней",
+      warrantyMonths: 72,
+      warrantyTerms: null,
     },
     {
       country: "DE",
@@ -113,6 +125,8 @@ describe("offerTermsFor", () => {
       deliveryNote: null,
       returnDays: null,
       returnPolicy: null,
+      warrantyMonths: null,
+      warrantyTerms: null,
     },
   ];
 

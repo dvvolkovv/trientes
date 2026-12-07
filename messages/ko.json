@@ -4408,7 +4408,9 @@
       "notSellingHere": "선택한 국가에는 판매하지 않습니다 — {country}",
       "delivery": "배송",
       "deliveryDays": "{days}일",
-      "deliveryBySeller": "배송은 플랫폼 외부에서 판매자가 직접 진행합니다."
+      "deliveryBySeller": "배송은 플랫폼 외부에서 판매자가 직접 진행합니다.",
+      "warranty": "보증",
+      "warrantyMonths": "{months}개월"
     },
     "showcase": {
       "heading": "제품",
@@ -4853,7 +4855,13 @@
       "confirm": "나는 {age}세 이상입니다",
       "leave": "뒤로 가기",
       "notice": "이는 서류 확인이 아닌 본인 확인입니다: Trientes는 생년월일을 저장하지 않습니다."
-    }
+    },
+    "warranty": {
+      "heading": "제조사 보증",
+      "months": "보증: {months}개월",
+      "byManufacturer": "제조사가 고지한 내용입니다. 판매자의 자체 보증 및 반품 조건은 아래의 가격과 함께 표시됩니다."
+    },
+    "warrantySellerLabel": "판매자 보증"
   },
   "cabinetProducts": {
     "title": "제품",
@@ -4895,7 +4903,9 @@
       "member_added": "참가자 추가됨",
       "member_blocks": "참가자 블록이 변경됨",
       "member_removed": "참가자 제거됨",
-      "restrictions": "제한된 그룹"
+      "restrictions": "제한된 그룹",
+      "warrantyMonths": "보증, 개월",
+      "warrantyTerms": "보증 조건"
     },
     "category": {
       "food": "식품",
@@ -5015,7 +5025,7 @@
       "returnDays": "반품, 일",
       "deliveryNote": "배송 방법",
       "returnPolicy": "반품 조건",
-      "deliveryNoteHint": "여기에 기재하는 배송 및 반품은 판매자 안내이며, 플랫폼은 배송도 환불도 하지 않습니다. 구매자는 이 텍스트를 그대로 봅니다.",
+      "deliveryNoteHint": "여기에서의 배송, 반품, 보증은 모두 판매자 본인의 고지 사항입니다: 플랫폼은 배송도, 환불도, 수리도 하지 않습니다. 구매자는 이 내용을 있는 그대로 보게 됩니다.",
       "save": "조건 저장",
       "clear": "조건 삭제",
       "clearConfirm": "삭제하려면 한 번 더 탭하세요",
@@ -5039,8 +5049,12 @@
         "return_invalid": "반품 가능 기간은 정수 일수여야 합니다.",
         "terms_empty": "적어도 하나의 항목을 채우세요: 비어 있는 조건은 아무것도 변경하지 않습니다.",
         "too_many_countries": "자체 조건이 있는 국가가 너무 많습니다.",
-        "not_found": "이 국가에 대한 조건이 없습니다."
-      }
+        "not_found": "이 국가에 대한 조건이 없습니다.",
+        "warranty_invalid": "보증은 개월 단위의 정수여야 합니다(1–600)."
+      },
+      "warrantyMonths": "보증, 개월",
+      "warrantyTerms": "보증 약관",
+      "summaryWarranty": "보증 {months}개월"
     },
     "ladder": {
       "heading": "이 제품 설정하기",
@@ -5785,6 +5799,12 @@
       "bannedHint": "이 그룹은 Trientes에서 전혀 게시할 수 없습니다. 표시하면 해당 패스포트는 카탈로그에서 제외됩니다.",
       "bannedWarning": "금지된 그룹은 게시할 수 없습니다: 패스포트는 초안 상태로 유지되며, 이미 게시된 경우 즉시 카탈로그에서 내려집니다.",
       "licenseWarning": "판매하려면 회사 페이지에 면허 문서를 게시해야 합니다 — 그렇지 않으면 가격이 숨겨집니다."
+    },
+    "warranty": {
+      "heading": "제조사 보증",
+      "months": "보증, 개월",
+      "terms": "보증 약관",
+      "note": "이는 상품 자체에 대한 제조사의 약속입니다. 귀하의 보증 및 반품 약관은 아래의 오퍼에서 설정하며, 구매자는 둘 다 보게 됩니다."
     }
   },
   "scanner": {
@@ -5877,7 +5897,9 @@
       "access_not_authorized": "이 패스포트는 공인 대리점에서만 판매됩니다.",
       "country_embargo": "해당 국가는 포괄적 금수 조치 대상이므로 판매할 수 없습니다.",
       "country_invalid": "알 수 없는 국가 코드.",
-      "channels_empty": "최소 하나의 채널을 선택하세요: 온라인, 오프라인 지점 또는 수출."
+      "channels_empty": "최소 하나의 채널을 선택하세요: 온라인, 오프라인 지점 또는 수출.",
+      "warranty_invalid": "보증 기간을 개월 단위의 정수(1–600)로 입력하거나 비워 두세요.",
+      "return_invalid": "반품 가능 기간을 일 단위의 정수로 입력하거나 비워 두세요."
     },
     "unitsForKind": "이 유형에 맞음",
     "unitsAll": "모든 단위",
@@ -5938,6 +5960,17 @@
     "licenseHold": {
       "text": "가격이 숨겨져 있습니다: 이 패스포트에는 제한된 그룹이 있으며, 귀사에는 게시된 면허가 없습니다.",
       "link": "면허 문서 추가"
+    },
+    "warranty": {
+      "heading": "귀하의 보증 및 반품",
+      "months": "보증, 개월",
+      "terms": "보증 약관",
+      "returnDays": "반품 가능 기간, 일",
+      "returnPolicy": "반품 약관",
+      "note": "필드를 비워 두면 어떠한 약속도 하지 않는다는 뜻입니다 — 비어 있음은 0이 아닙니다. 국가 약관이 이 설정보다 우선합니다. 둘 다 설정되지 않은 경우 귀사의 반품 정책이 적용됩니다. 환불은 플랫폼이 아니라 결제 서비스에서 처리합니다."
+    },
+    "providerCancel": {
+      "label": "수업을 직접 취소하는 경우"
     }
   },
   "warehouses": {
@@ -8523,8 +8556,21 @@
         "forbidden": "이용 불가",
         "not_found": "예약을 찾을 수 없습니다",
         "too_late": "수업이 이미 시작되어 자리를 해제할 수 없습니다",
-        "cancelled": "이 예약은 취소되었습니다"
-      }
+        "cancelled": "이 예약은 취소되었습니다",
+        "not_booked": "이 예약은 활성 상태가 아닙니다.",
+        "slot_started": "수업이 이미 시작되었습니다.",
+        "already_moved": "이 예약은 이미 한 번 변경했습니다.",
+        "same_slot": "같은 수업입니다.",
+        "other_offer": "해당 수업은 다른 오퍼에 속합니다.",
+        "target_cancelled": "해당 수업은 취소되었습니다.",
+        "target_started": "해당 수업은 이미 시작되었습니다.",
+        "target_full": "해당 수업에 남은 좌석이 없습니다.",
+        "already_booked": "해당 수업은 이미 예약되어 있습니다."
+      },
+      "reschedule": "다른 수업으로 변경",
+      "rescheduleHint": "같은 상품의 다른 수업을 선택하세요. 티켓은 그대로 유지되며, 이용권 방문 횟수는 이중 차감되지 않습니다. 예약당 1회만 이동할 수 있습니다.",
+      "wasMoved": "다른 수업에서 이동됨 — 예약은 한 번만 이동할 수 있습니다.",
+      "rescheduleTooLate": "이 예약을 변경하기에는 너무 늦었습니다: 무료 취소 기간이 지났습니다. 여전히 취소하거나, 예약대로 방문할 수 있습니다."
     },
     "seatsAny": "인원 제한 없음",
     "live": {
@@ -8583,7 +8629,11 @@
         "offer_expired": "보류 시간이 만료되었습니다 — 자리가 다음 사람에게 넘어갔습니다"
       }
     },
-    "cancelNoFree": "무료 취소 불가: 수업 시작이 {hours} h 마감 시한보다 임박합니다"
+    "cancelNoFree": "무료 취소 불가: 수업 시작이 {hours} h 마감 시한보다 임박합니다",
+    "providerCancel": {
+      "heading": "판매자가 취소할 경우",
+      "line": "스튜디오가 수업을 취소하는 경우: {terms}"
+    }
   },
   "cabinetClasses": {
     "title": "수업 일정",

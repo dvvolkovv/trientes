@@ -66,8 +66,24 @@ describe("validateOffer", () => {
       // предприятия уже при чтении, а канал по умолчанию — физические точки.
       sellCountries: [],
       sellChannels: ["OFFLINE"],
+      // Гарантия, возврат и обещание при отмене исполнителем (слайс EJ, ТЗ WPP 12.6):
+      // пусто — обещания нет, и это не ноль (правило BD).
+      warrantyMonths: null,
+      warrantyTerms: null,
+      returnDays: null,
+      returnPolicy: null,
+      providerCancelTerms: null,
       },
     });
+  });
+
+  it("гарантия и возврат продавца: ноль отвергается, пустое поле — отсутствие обещания", () => {
+    const ok = validateOffer({ ...offer, warrantyMonths: "24", returnDays: "14", warrantyTerms: "на корпус" });
+    expect(ok.ok && ok.value.warrantyMonths).toBe(24);
+    expect(ok.ok && ok.value.returnDays).toBe(14);
+    expect(ok.ok && ok.value.warrantyTerms).toBe("на корпус");
+    expect(validateOffer({ ...offer, warrantyMonths: "0" })).toMatchObject({ reason: "warranty_invalid" });
+    expect(validateOffer({ ...offer, returnDays: "0" })).toMatchObject({ reason: "return_invalid" });
   });
 
   it("принимает условия абонемента и отвергает ноль посещений", () => {

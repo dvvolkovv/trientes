@@ -12,6 +12,7 @@ import { MAX_PRODUCT_STYLES } from "@/lib/rubrics/tree";
 import { parseGtin } from "@/lib/products/gtin";
 import { cleanRestrictions } from "@/lib/products/restrictions";
 import { MAX_DOCS, MAX_PHOTOS, cleanAttributes, type ProductAttribute } from "@/lib/products/rules";
+import { parseWarranty } from "@/lib/products/warranty";
 
 export const DOCUMENT_KINDS = ["certificate", "datasheet", "manual", "declaration", "other"] as const;
 export type DocumentKind = (typeof DOCUMENT_KINDS)[number];
@@ -37,6 +38,8 @@ export type ProductInput = {
   rubricId?: unknown;
   rubricStyleIds?: unknown;
   restrictions?: unknown;
+  warrantyMonths?: unknown;
+  warrantyTerms?: unknown;
 };
 
 export type ProductData = {
@@ -63,6 +66,13 @@ export type ProductData = {
    * выдуманное значение в нём означает устаревшую форму, а не ложь продавца.
    */
   restrictions: string[];
+  /**
+   * Гарантия **производителя** (ТЗ WPP 12.6, слайс EJ): срок в месяцах и условия
+   * словами. Гарантия продавца живёт в его предложении и эту не переопределяет — на
+   * карточке стоят обе. Пусто — гарантии не названо; ноль гарантией не является.
+   */
+  warrantyMonths: number | null;
+  warrantyTerms: string | null;
 };
 
 export type ValidationReason =
@@ -80,7 +90,8 @@ export type ValidationReason =
   | "bad_media_url"
   | "bad_document_kind"
   | "rubric_invalid"
-  | "too_many_styles";
+  | "too_many_styles"
+  | "warranty_invalid";
 
 const MAX_NAME = 120;
 const MAX_SHORT = 120;
@@ -193,6 +204,14 @@ export function validateProductInput(
   // Стиль без направления ничего не значит: путь рубрики собирается от раздела.
   if (!rubricRaw && rubricStyleIds.length) return { ok: false, reason: "rubric_invalid" };
 
+  // Гарантия производителя (слайс EJ) — тем же модулем, которым её разбирают предложение
+  // и страновые условия: вторая копия правила разошлась бы с первой.
+  const warranty = parseWarranty({
+    warrantyMonths: typeof input.warrantyMonths === "string" ? input.warrantyMonths : null,
+    warrantyTerms: typeof input.warrantyTerms === "string" ? input.warrantyTerms : null,
+  });
+  if (!warranty.ok) return { ok: false, reason: "warranty_invalid" };
+
   return {
     ok: true,
     data: {
@@ -213,6 +232,8 @@ export function validateProductInput(
       rubricId: rubricRaw || null,
       rubricStyleIds,
       restrictions: cleanRestrictions(input.restrictions),
+      warrantyMonths: warranty.value.warrantyMonths,
+      warrantyTerms: warranty.value.warrantyTerms,
     },
   };
 }
@@ -236,6 +257,10 @@ export const TRACKED_FIELDS = [
   "rubricId",
   "rubricStyleIds",
   "restrictions",
+  // Гарантия производителя (слайс EJ): блок `general` — правку доверяем тому же, кому
+  // доверены название, категория и группа ограничений.
+  "warrantyMonths",
+  "warrantyTerms",
 ] as const;
 
 export type TrackedField = (typeof TRACKED_FIELDS)[number];

@@ -661,6 +661,23 @@ export default async function ProductPage({
         </section>
       ) : null}
 
+      {/* Гарантия **производителя** (ТЗ WPP 12.6, слайс EJ). Гарантия продавца стоит в
+          его строке раздела «Где взять»: ТЗ требует показывать обе, и ни одна не
+          переопределяет другую. Пусто — раздела нет вовсе: «гарантия не названа» это
+          утверждение продавца, а не производителя, и выдумывать его нельзя. */}
+      {product.warrantyMonths !== null || product.warrantyTerms ? (
+        <section className="mt-10">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("warranty.heading")}</h2>
+          {product.warrantyMonths !== null ? (
+            <p className="num text-sm font-semibold">{t("warranty.months", { months: product.warrantyMonths })}</p>
+          ) : null}
+          {product.warrantyTerms ? (
+            <p className="mt-1 whitespace-pre-line text-sm">{product.warrantyTerms}</p>
+          ) : null}
+          <p className="mt-2 text-[12px] text-muted">{t("warranty.byManufacturer")}</p>
+        </section>
+      ) : null}
+
       {documents.length > 0 ? (
         <section className="mt-10">
           <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("documentsHeading")}</h2>

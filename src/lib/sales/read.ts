@@ -123,6 +123,12 @@ export async function readTillProducts(
       deliveryNote: t.deliveryNote,
       returnDays: t.returnDays,
       returnPolicy: t.returnPolicy,
+      // Гарантию и возврат касса не показывает и из базы не читает: чек печатает цену,
+      // налог и кэшбэк, а обещания продавца живут на карточке покупателя (слайс EJ).
+      // Поля обязательны в типе нарочно — забытый `select` на витрине должен падать на
+      // сборке, а не тихо показывать «гарантии нет».
+      warrantyMonths: null,
+      warrantyTerms: null,
     }));
     // Условия страны полки — той же чистой функцией, что читает витрина: вторая копия
     // правила разошлась бы с первой (урок BX).
@@ -132,6 +138,10 @@ export async function readTillProducts(
         currency: o.currency,
         taxPercent: o.taxPercent === null ? null : Number(o.taxPercent),
         cashbackPercent: o.cashbackPercent === null ? null : Number(o.cashbackPercent),
+        warrantyMonths: null,
+        warrantyTerms: null,
+        returnDays: null,
+        returnPolicy: null,
       },
       terms,
       country,
@@ -148,6 +158,10 @@ export async function readTillProducts(
       currency: o.currency,
       taxPercent: o.taxPercent === null ? null : Number(o.taxPercent),
       cashbackPercent: o.cashbackPercent === null ? null : Number(o.cashbackPercent),
+      warrantyMonths: null,
+      warrantyTerms: null,
+      returnDays: null,
+      returnPolicy: null,
     };
     const byCountry: TillProduct["byCountry"] = {
       "": { price: base.price, currency: base.currency, taxPercent: base.taxPercent, cashbackPercent: rateFor(base.cashbackPercent) },

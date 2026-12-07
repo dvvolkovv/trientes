@@ -27,6 +27,10 @@ export const BLOCK_FIELDS: Record<ProductBlock, readonly TrackedField[]> = {
     "rubricStyleIds",
     // Группа ограничений (EH) — утверждение о сути вещи, а не о её описании или кадрах.
     "restrictions",
+    // Гарантия производителя (EJ) — обязательство за вещь, а не её описание: товароведу
+    // с открытым «описанием» срок гарантии не принадлежит.
+    "warrantyMonths",
+    "warrantyTerms",
   ],
   description: ["description", "usage", "ingredients"],
   attributes: ["attributes"],

@@ -12,6 +12,7 @@
 import { CASHBACK_MAX, CASHBACK_MIN, OFFER_CURRENCIES, parseAmount } from "@/lib/products/offers-rules";
 import { parseTaxPercent } from "@/lib/tax/vat";
 import { isCountryCode } from "@/lib/export-control/rules";
+import { parseWarranty, sellerReturns, sellerWarranty } from "@/lib/products/warranty";
 
 /** Сторожа, а не нормы. */
 export const MAX_DELIVERY_DAYS = 365;
@@ -35,6 +36,9 @@ export type CountryTermsInput = {
   deliveryNote?: string | null;
   returnDays?: string | null;
   returnPolicy?: string | null;
+  /** Гарантия продавца в этой стране (слайс EJ): законные сроки различаются по странам. */
+  warrantyMonths?: string | null;
+  warrantyTerms?: string | null;
 };
 
 export type CountryTermsValue = {
@@ -47,6 +51,8 @@ export type CountryTermsValue = {
   deliveryNote: string | null;
   returnDays: number | null;
   returnPolicy: string | null;
+  warrantyMonths: number | null;
+  warrantyTerms: string | null;
 };
 
 export type CountryTermsReason =
@@ -58,6 +64,7 @@ export type CountryTermsReason =
   | "cashback_invalid"
   | "delivery_invalid"
   | "return_invalid"
+  | "warranty_invalid"
   | "terms_empty";
 
 function text(raw: string | null | undefined, max: number): string | null {
@@ -123,6 +130,10 @@ export function parseCountryTerms(
   const ret = wholeNumber(input.returnDays, MAX_RETURN_DAYS);
   if (!ret.ok) return { ok: false, reason: "return_invalid" };
 
+  // Гарантия по стране (слайс EJ) — тем же разбором, что у паспорта и предложения.
+  const warranty = parseWarranty({ warrantyMonths: input.warrantyMonths, warrantyTerms: input.warrantyTerms });
+  if (!warranty.ok) return { ok: false, reason: "warranty_invalid" };
+
   const value: CountryTermsValue = {
     country,
     price,
@@ -133,6 +144,8 @@ export function parseCountryTerms(
     deliveryNote: text(input.deliveryNote, MAX_DELIVERY_NOTE),
     returnDays: ret.value,
     returnPolicy: text(input.returnPolicy, MAX_RETURN_POLICY),
+    warrantyMonths: warranty.value.warrantyMonths,
+    warrantyTerms: warranty.value.warrantyTerms,
   };
   const named =
     value.price !== null ||
@@ -141,7 +154,9 @@ export function parseCountryTerms(
     value.deliveryDays !== null ||
     value.deliveryNote !== null ||
     value.returnDays !== null ||
-    value.returnPolicy !== null;
+    value.returnPolicy !== null ||
+    value.warrantyMonths !== null ||
+    value.warrantyTerms !== null;
   if (!named) return { ok: false, reason: "terms_empty" };
   return { ok: true, value };
 }
@@ -157,6 +172,8 @@ export type CountryTermsRow = {
   deliveryNote: string | null;
   returnDays: number | null;
   returnPolicy: string | null;
+  warrantyMonths: number | null;
+  warrantyTerms: string | null;
 };
 
 export type OfferBaseTerms = {
@@ -169,6 +186,14 @@ export type OfferBaseTerms = {
    * ступень. Второй лестницы не заводим.
    */
   cashbackPercent: number | null;
+  /**
+   * Гарантия и возврат продавца на уровне предложения (слайс EJ). Возврат предприятия
+   * остаётся третьей ступенью лестницы и приходит отдельным параметром.
+   */
+  warrantyMonths: number | null;
+  warrantyTerms: string | null;
+  returnDays: number | null;
+  returnPolicy: string | null;
 };
 
 export type EffectiveTerms = {
@@ -181,6 +206,12 @@ export type EffectiveTerms = {
   deliveryNote: string | null;
   returnDays: number | null;
   returnPolicy: string | null;
+  /** Гарантия продавца: страна сильнее предложения (слайс EJ). */
+  warrantyMonths: number | null;
+  warrantyTerms: string | null;
+  warrantyFromCountry: boolean;
+  /** Откуда взят возврат — страна, предложение или предприятие; `null` — нигде не назван. */
+  returnSource: "country" | "offer" | "company" | null;
   /** Нашлась ли строка условий этой страны (экран говорит это словами, а не молчит). */
   hasCountryTerms: boolean;
   /** Что именно взято у страны — чтобы подписать строку, а не выдать за общее условие. */
@@ -193,8 +224,9 @@ export type EffectiveTerms = {
  * предложения как есть; тогда `country` остаётся прежним (покупатель видит, для какой
  * страны смотрит), а `hasCountryTerms` говорит, что особых условий продавец не назвал.
  *
- * Возврат: страна сильнее предприятия (`companyReturn`), уровень самого предложения
- * добавит слайс 12.6 — лестница пока двухступенчатая и продолжаемая.
+ * Возврат — лестница из трёх ступеней (слайс EJ): страна → предложение → предприятие
+ * (`companyReturn`). Гарантия продавца — из двух: страна → предложение; гарантия
+ * производителя живёт в паспорте и ничего здесь не переопределяет.
  */
 export function offerTermsFor(input: {
   base: OfferBaseTerms;
@@ -206,7 +238,18 @@ export function offerTermsFor(input: {
   const row = code ? (input.terms.find((t) => t.country.trim().toUpperCase() === code) ?? null) : null;
   const companyReturn = input.companyReturn ?? { days: null, policy: null };
   const priceFromCountry = row?.price !== null && row?.price !== undefined && Boolean(row?.currency);
-  const returnFromCountry = Boolean(row && (row.returnDays !== null || row.returnPolicy !== null));
+  // Гарантия и возврат — лестницей из своего модуля (слайс EJ): возврат достроен до трёх
+  // ступеней (страна → предложение → предприятие), гарантия — до двух.
+  const warranty = sellerWarranty({
+    offer: { months: input.base.warrantyMonths, terms: input.base.warrantyTerms },
+    country: row ? { months: row.warrantyMonths, terms: row.warrantyTerms } : null,
+  });
+  const returns = sellerReturns({
+    country: row ? { days: row.returnDays, policy: row.returnPolicy } : null,
+    offer: { days: input.base.returnDays, policy: input.base.returnPolicy },
+    company: companyReturn,
+  });
+  const returnFromCountry = returns.source === "country";
   return {
     country: code,
     price: priceFromCountry ? (row?.price as number) : input.base.price,
@@ -215,8 +258,12 @@ export function offerTermsFor(input: {
     cashbackPercent: row?.cashbackPercent ?? input.base.cashbackPercent,
     deliveryDays: row?.deliveryDays ?? null,
     deliveryNote: row?.deliveryNote ?? null,
-    returnDays: returnFromCountry ? (row?.returnDays ?? null) : companyReturn.days,
-    returnPolicy: returnFromCountry ? (row?.returnPolicy ?? null) : companyReturn.policy,
+    returnDays: returns.days,
+    returnPolicy: returns.policy,
+    returnSource: returns.source,
+    warrantyMonths: warranty.months,
+    warrantyTerms: warranty.terms,
+    warrantyFromCountry: warranty.fromCountry,
     hasCountryTerms: Boolean(row),
     priceFromCountry,
     returnFromCountry,

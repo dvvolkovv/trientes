@@ -29,6 +29,9 @@ type Draft = {
   deliveryNote: string;
   returnDays: string;
   returnPolicy: string;
+  /** Гарантия продавца в этой стране (слайс EJ): законные сроки различаются по странам. */
+  warrantyMonths: string;
+  warrantyTerms: string;
 };
 
 const empty: Draft = {
@@ -40,6 +43,8 @@ const empty: Draft = {
   deliveryNote: "",
   returnDays: "",
   returnPolicy: "",
+  warrantyMonths: "",
+  warrantyTerms: "",
 };
 
 function draftOf(row: CountryTermsRow, fallbackCurrency: string): Draft {
@@ -52,6 +57,8 @@ function draftOf(row: CountryTermsRow, fallbackCurrency: string): Draft {
     deliveryNote: row.deliveryNote ?? "",
     returnDays: row.returnDays === null ? "" : String(row.returnDays),
     returnPolicy: row.returnPolicy ?? "",
+    warrantyMonths: row.warrantyMonths === null ? "" : String(row.warrantyMonths),
+    warrantyTerms: row.warrantyTerms ?? "",
   };
 }
 
@@ -184,6 +191,7 @@ export function CountryTermsManager({
                               row.cashbackPercent !== null ? t("summaryCashback", { percent: row.cashbackPercent }) : null,
                               row.deliveryDays !== null ? t("summaryDelivery", { days: row.deliveryDays }) : null,
                               row.returnDays !== null ? t("summaryReturn", { days: row.returnDays }) : null,
+                              row.warrantyMonths !== null ? t("summaryWarranty", { months: row.warrantyMonths }) : null,
                             ]
                               .filter(Boolean)
                               .join(" · ")
@@ -291,6 +299,19 @@ export function CountryTermsManager({
                             className={`${field} num`}
                           />
                         </label>
+                        {/* Гарантия по стране (ТЗ WPP 12.6, слайс EJ): законные сроки
+                            различаются (ЕС два года, Великобритания шесть лет), и одно
+                            число на все страны было бы обещанием, неверным в одной. */}
+                        <label className="block space-y-1">
+                          <span className={label}>{t("warrantyMonths")}</span>
+                          <input
+                            value={draft.warrantyMonths}
+                            onChange={(e) => setDraft({ ...draft, warrantyMonths: e.target.value })}
+                            inputMode="numeric"
+                            placeholder="—"
+                            className={`${field} num`}
+                          />
+                        </label>
                       </div>
 
                       <label className="block space-y-1">
@@ -307,6 +328,15 @@ export function CountryTermsManager({
                         <textarea
                           value={draft.returnPolicy}
                           onChange={(e) => setDraft({ ...draft, returnPolicy: e.target.value })}
+                          rows={2}
+                          className={field}
+                        />
+                      </label>
+                      <label className="block space-y-1">
+                        <span className={label}>{t("warrantyTerms")}</span>
+                        <textarea
+                          value={draft.warrantyTerms}
+                          onChange={(e) => setDraft({ ...draft, warrantyTerms: e.target.value })}
                           rows={2}
                           className={field}
                         />

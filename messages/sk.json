@@ -4399,7 +4399,7 @@
         "portion": "porcia"
       },
       "returns": "Vrátenie tovaru",
-      "returnDays": "{days} dní",
+      "returnDays": "{days} d",
       "returnsUnknown": "neuvedené predajcom",
       "sellCountries": "Predáva v",
       "countryLabel": "Podmienky pre krajinu",
@@ -4408,7 +4408,9 @@
       "notSellingHere": "Nepredáva do vybranej krajiny — {country}",
       "delivery": "Doručenie",
       "deliveryDays": "{days} d",
-      "deliveryBySeller": "Doručenie zabezpečuje predajca, mimo platformy."
+      "deliveryBySeller": "Doručenie zabezpečuje predajca, mimo platformy.",
+      "warranty": "Záruka",
+      "warrantyMonths": "{months} mes"
     },
     "showcase": {
       "heading": "Produkty",
@@ -4853,7 +4855,13 @@
       "confirm": "Mám {age} alebo viac",
       "leave": "Späť",
       "notice": "Toto je vaše vlastné potvrdenie, nie kontrola dokladov: Trientes neukladá váš dátum narodenia."
-    }
+    },
+    "warranty": {
+      "heading": "Záruka výrobcu",
+      "months": "Záruka: {months} mes",
+      "byManufacturer": "Vyhlásené výrobcom. Vlastná záruka a podmienky vrátenia predajcu sú uvedené nižšie pri jeho cene."
+    },
+    "warrantySellerLabel": "Záruka predajcu"
   },
   "cabinetProducts": {
     "title": "Produkty",
@@ -4895,7 +4903,9 @@
       "member_added": "účastník pridaný",
       "member_blocks": "bloky účastníka zmenené",
       "member_removed": "účastník odstránený",
-      "restrictions": "Obmedzené skupiny"
+      "restrictions": "Obmedzené skupiny",
+      "warrantyMonths": "Záruka, mesiace",
+      "warrantyTerms": "Podmienky záruky"
     },
     "category": {
       "food": "Potraviny",
@@ -5015,7 +5025,7 @@
       "returnDays": "Vrátenie, dni",
       "deliveryNote": "Spôsoby doručenia",
       "returnPolicy": "Podmienky vrátenia",
-      "deliveryNoteHint": "Doručenie a vrátenia sú tu vaše vlastné vyhlásenie: platforma ani nedoručuje, ani nevracia peniaze. Kupujúci vidia tento text tak, ako je.",
+      "deliveryNoteHint": "Doručenie, vrátenie a záruka sú tu vaším vlastným vyhlásením: platforma ani nezasiela, ani nevracia peniaze, ani neopravuje. Kupujúci vidia tento text tak, ako je.",
       "save": "Uložiť podmienky",
       "clear": "Odstrániť podmienky",
       "clearConfirm": "Ťuknite znova na odstránenie",
@@ -5039,8 +5049,12 @@
         "return_invalid": "Lehota na vrátenie je celé číslo dní.",
         "terms_empty": "Vyplňte aspoň jedno pole: prázdne podmienky nič nemenia.",
         "too_many_countries": "Príliš veľa krajín s vlastnými podmienkami.",
-        "not_found": "Pre túto krajinu nie sú žiadne podmienky."
-      }
+        "not_found": "Pre túto krajinu nie sú žiadne podmienky.",
+        "warranty_invalid": "Záruka je celé číslo mesiacov (1–600)."
+      },
+      "warrantyMonths": "Záruka, mesiace",
+      "warrantyTerms": "Podmienky záruky",
+      "summaryWarranty": "záruka {months} mes."
     },
     "ladder": {
       "heading": "Nastavenie tohto produktu",
@@ -5785,6 +5799,12 @@
       "bannedHint": "Tieto skupiny sa na Trientes vôbec nemôžu zverejniť. Označte ju a pas sa vyradí z katalógu.",
       "bannedWarning": "Zakázanú skupinu nemožno zverejniť: pas zostane ako návrh a už zverejnený sa okamžite stiahne z katalógu.",
       "licenseWarning": "Na predaj tohto potrebujete zverejnený licenčný dokument na stránke vašej firmy — inak vaša cena zostane skrytá."
+    },
+    "warranty": {
+      "heading": "Záruka výrobcu",
+      "months": "Záruka, mesiace",
+      "terms": "Podmienky záruky",
+      "note": "Toto je prísľub výrobcu týkajúci sa samotnej položky. Vlastnú záruku a podmienky vrátenia nastavujete vo svojej ponuke nižšie a kupujúci vidí obe."
     }
   },
   "scanner": {
@@ -5877,7 +5897,9 @@
       "access_not_authorized": "Tento pas predávajú iba autorizovaní predajcovia.",
       "country_embargo": "Tá krajina je pod všeobecným embargom — predaj tam nie je možný.",
       "country_invalid": "Neznámy kód krajiny.",
-      "channels_empty": "Vyberte aspoň jeden kanál: online, fyzické miesta alebo export."
+      "channels_empty": "Vyberte aspoň jeden kanál: online, fyzické miesta alebo export.",
+      "warranty_invalid": "Záruku zadajte ako celé číslo mesiacov (1–600) alebo ju nechajte prázdnu.",
+      "return_invalid": "Zadajte lehotu na vrátenie ako celé číslo dní alebo ju nechajte prázdnu."
     },
     "unitsForKind": "Hodí sa pre tento typ",
     "unitsAll": "Všetky jednotky",
@@ -5938,6 +5960,17 @@
     "licenseHold": {
       "text": "Vaša cena je skrytá: tento pas má obmedzenú skupinu a vaša firma nemá zverejnenú licenciu.",
       "link": "Pridať licenčný dokument"
+    },
+    "warranty": {
+      "heading": "Vaša záruka a vrátenia",
+      "months": "Záruka, mesiace",
+      "terms": "Podmienky záruky",
+      "returnDays": "Lehota na vrátenie, dni",
+      "returnPolicy": "Podmienky vrátenia",
+      "note": "Ak pole necháte prázdne, nič sa nesľubuje — prázdne nie je nula. Podmienky krajiny tieto prepisujú; ak nie je nastavené ani jedno, platí vaša firemná politika vrátenia. Vrátenia peňazí vybavuje platobná služba, nie platforma."
+    },
+    "providerCancel": {
+      "label": "Ak zrušíte hodinu sami"
     }
   },
   "warehouses": {
@@ -8523,8 +8556,21 @@
         "forbidden": "Nedostupné",
         "not_found": "Rezervácia sa nenašla",
         "too_late": "Hodina sa už začala — miesto nemožno uvoľniť",
-        "cancelled": "Táto rezervácia bola zrušená"
-      }
+        "cancelled": "Táto rezervácia bola zrušená",
+        "not_booked": "Táto rezervácia nie je aktívna.",
+        "slot_started": "Hodina sa už začala.",
+        "already_moved": "Túto rezerváciu ste už raz presunuli.",
+        "same_slot": "To je tá istá hodina.",
+        "other_offer": "Tá hodina patrí k inej ponuke.",
+        "target_cancelled": "Tá hodina bola zrušená.",
+        "target_started": "Tá hodina sa už začala.",
+        "target_full": "V tej hodine už nie sú voľné miesta.",
+        "already_booked": "Na tú hodinu už máte rezerváciu."
+      },
+      "reschedule": "Presunúť na inú hodinu",
+      "rescheduleHint": "Vyberte si inú hodinu z tej istej ponuky. Váš lístok zostáva rovnaký a návšteva z permanentky sa neodpočíta dvakrát. Jeden presun na rezerváciu.",
+      "wasMoved": "Presunuté z inej hodiny — rezerváciu možno presunúť raz.",
+      "rescheduleTooLate": "Príliš neskoro na presun tejto rezervácie: lehota na bezplatné zrušenie už uplynula. Stále ju môžete zrušiť alebo prísť podľa rezervácie."
     },
     "seatsAny": "Miesta nie sú obmedzené",
     "live": {
@@ -8583,7 +8629,11 @@
         "offer_expired": "Podržanie vypršalo — miesto prešlo na ďalšiu osobu"
       }
     },
-    "cancelNoFree": "Žiadne bezplatné zrušenie nezostalo: lekcia sa začína skôr než lehota {hours} h"
+    "cancelNoFree": "Žiadne bezplatné zrušenie nezostalo: lekcia sa začína skôr než lehota {hours} h",
+    "providerCancel": {
+      "heading": "Ak zruší predajca",
+      "line": "Ak hodinu zruší štúdio: {terms}"
+    }
   },
   "cabinetClasses": {
     "title": "Rozvrh hodín",

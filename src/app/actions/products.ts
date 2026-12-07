@@ -239,6 +239,10 @@ export async function createProduct(companyId: string, input: ProductInput) {
       documents: v.data.documents,
       rubricId: v.data.rubricId,
       rubricStyleIds: v.data.rubricStyleIds,
+      // Гарантия производителя (слайс EJ): её спрашивают на том же шаге, где название, и
+      // забудь её здесь — набранное в мастере при заведении паспорта пропало бы молча.
+      warrantyMonths: v.data.warrantyMonths,
+      warrantyTerms: v.data.warrantyTerms,
     },
     select: { id: true, slug: true },
   });

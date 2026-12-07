@@ -312,6 +312,10 @@ export async function readProductBySlug(slug: string) {
       // Группы ограничений (слайс EH): по ним считаются возрастная заслонка и калитка
       // лицензии, и они же показываются покупателю строкой.
       restrictions: true,
+      // Гарантия производителя (ТЗ WPP 12.6, слайс EJ): её показывает своим разделом
+      // карточка покупателя, а вариант наследует её от модели (`inheritProduct`).
+      warrantyMonths: true,
+      warrantyTerms: true,
       exportClass: true,
       exportCodes: true,
       exportBannedCountries: true,

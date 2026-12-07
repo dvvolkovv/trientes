@@ -4399,7 +4399,7 @@
         "portion": "porcija"
       },
       "returns": "Povrat",
-      "returnDays": "{days} dana",
+      "returnDays": "{days} d",
       "returnsUnknown": "nije navedeno od prodavatelja",
       "sellCountries": "Prodaje u",
       "countryLabel": "Uvjeti za zemlju",
@@ -4408,7 +4408,9 @@
       "notSellingHere": "Ne prodaje u odabranu državu — {country}",
       "delivery": "Dostava",
       "deliveryDays": "{days} d",
-      "deliveryBySeller": "Dostavu organizira prodavač, izvan platforme."
+      "deliveryBySeller": "Dostavu organizira prodavač, izvan platforme.",
+      "warranty": "Jamstvo",
+      "warrantyMonths": "{months} mj"
     },
     "showcase": {
       "heading": "Proizvodi",
@@ -4853,7 +4855,13 @@
       "confirm": "Imam {age} ili više",
       "leave": "Vrati me natrag",
       "notice": "Ovo je vlastita potvrda, a ne provjera dokumenta: Trientes ne pohranjuje vaš datum rođenja."
-    }
+    },
+    "warranty": {
+      "heading": "Jamstvo proizvođača",
+      "months": "Jamstvo: {months} mj",
+      "byManufacturer": "Deklarirao proizvođač. Vlastito jamstvo prodavatelja i uvjeti povrata prikazani su ispod uz njihovu cijenu."
+    },
+    "warrantySellerLabel": "Jamstvo prodavatelja"
   },
   "cabinetProducts": {
     "title": "Proizvodi",
@@ -4895,7 +4903,9 @@
       "member_added": "sudionik dodan",
       "member_blocks": "blokovi sudionika promijenjeni",
       "member_removed": "sudionik uklonjen",
-      "restrictions": "Ograničene skupine"
+      "restrictions": "Ograničene skupine",
+      "warrantyMonths": "Jamstvo, mjeseci",
+      "warrantyTerms": "Uvjeti jamstva"
     },
     "category": {
       "food": "Hrana",
@@ -5015,7 +5025,7 @@
       "returnDays": "Povrat, dana",
       "deliveryNote": "Načini dostave",
       "returnPolicy": "Uvjeti povrata",
-      "deliveryNoteHint": "Dostava i povrati ovdje su vaša vlastita izjava: platforma ne šalje niti vraća novac. Kupci vide ovaj tekst takvim kakav jest.",
+      "deliveryNoteHint": "Ovdje su dostava, povrati i jamstvo vaša vlastita izjava: platforma ni ne šalje, ni ne vraća novac, ni ne popravlja. Kupci ovaj tekst vide takav kakav jest.",
       "save": "Spremiti uvjete",
       "clear": "Ukloniti uvjete",
       "clearConfirm": "Dodirnite ponovno za uklanjanje",
@@ -5039,8 +5049,12 @@
         "return_invalid": "Rok za povrat je cijeli broj dana.",
         "terms_empty": "Ispunite barem jedno polje: prazni uvjeti ništa ne mijenjaju.",
         "too_many_countries": "Previše zemalja s vlastitim uvjetima.",
-        "not_found": "Za ovu zemlju nema uvjeta."
-      }
+        "not_found": "Za ovu zemlju nema uvjeta.",
+        "warranty_invalid": "Jamstvo je cijeli broj mjeseci (1–600)."
+      },
+      "warrantyMonths": "Jamstvo, mjeseci",
+      "warrantyTerms": "Uvjeti jamstva",
+      "summaryWarranty": "jamstvo {months} mj"
     },
     "ladder": {
       "heading": "Postavljanje ovog proizvoda",
@@ -5785,6 +5799,12 @@
       "bannedHint": "Ove se skupine uopće ne mogu objaviti na Trientes. Označite jednu i putovnica se uklanja iz kataloga.",
       "bannedWarning": "Zabranjena se skupina ne može objaviti: putovnica ostaje nacrt, a već objavljena odmah se uklanja iz kataloga.",
       "licenseWarning": "Za prodaju ovoga potreban je objavljen dokument licence na stranici vaše tvrtke — inače vaša cijena ostaje skrivena."
+    },
+    "warranty": {
+      "heading": "Proizvođačko jamstvo",
+      "months": "Jamstvo, mjeseci",
+      "terms": "Uvjeti jamstva",
+      "note": "To je proizvođačevo obećanje o samom proizvodu. Vaše vlastite uvjete jamstva i povrata postavljate u svojoj ponudi dolje, a kupac vidi oboje"
     }
   },
   "scanner": {
@@ -5877,7 +5897,9 @@
       "access_not_authorized": "Ova se putovnica prodaje isključivo preko ovlaštenih distributera.",
       "country_embargo": "Ta je zemlja pod sveobuhvatnim embargom — prodaja ondje nije moguća.",
       "country_invalid": "Nepoznat kod zemlje.",
-      "channels_empty": "Odaberite barem jedan kanal: online, fizičke lokacije ili izvoz."
+      "channels_empty": "Odaberite barem jedan kanal: online, fizičke lokacije ili izvoz.",
+      "warranty_invalid": "Unesite jamstvo kao cijeli broj mjeseci (1–600) ili ostavite prazno",
+      "return_invalid": "Unesite rok za povrat kao cijeli broj dana ili ostavite prazno"
     },
     "unitsForKind": "Odgovara ovoj vrsti",
     "unitsAll": "Sve jedinice",
@@ -5938,6 +5960,17 @@
     "licenseHold": {
       "text": "Vaša je cijena skrivena: ova putovnica ima ograničenu skupinu, a vaša tvrtka nema objavljenu licencu.",
       "link": "Dodati dokument licence"
+    },
+    "warranty": {
+      "heading": "Vaše jamstvo i povrati",
+      "months": "Jamstvo, mjeseci",
+      "terms": "Uvjeti jamstva",
+      "returnDays": "Rok za povrat, dana",
+      "returnPolicy": "Uvjeti povrata",
+      "note": "Ostavite polje prazno i ništa se ne obećava — prazno nije nula. Uvjeti zemlje imaju prednost nad ovima; primjenjuje se politika povrata vaše tvrtke kada nijedno nije postavljeno. Povrat sredstava obrađuje usluga plaćanja, a ne platforma"
+    },
+    "providerCancel": {
+      "label": "Ako sami otkažete nastavu"
     }
   },
   "warehouses": {
@@ -8523,8 +8556,21 @@
         "forbidden": "Nije dostupno",
         "not_found": "Rezervacija nije pronađena",
         "too_late": "Sat je već započeo — mjesto se ne može osloboditi",
-        "cancelled": "Ova je rezervacija otkazana"
-      }
+        "cancelled": "Ova je rezervacija otkazana",
+        "not_booked": "Ova rezervacija nije aktivna",
+        "slot_started": "Nastava je već započela",
+        "already_moved": "Ovu ste rezervaciju već jednom pomaknuli",
+        "same_slot": "To je ista nastava",
+        "other_offer": "Taj termin pripada drugoj ponudi.",
+        "target_cancelled": "Taj je termin otkazan.",
+        "target_started": "Taj je termin već započeo.",
+        "target_full": "U tom terminu nema slobodnih mjesta.",
+        "already_booked": "Već imate rezervaciju za taj termin."
+      },
+      "reschedule": "Premjestiti u drugi termin",
+      "rescheduleHint": "Odaberite drugi termin unutar iste ponude. Vaša ulaznica ostaje ista, a posjet iz paketa ne troši se dvaput. Jedno premještanje po rezervaciji.",
+      "wasMoved": "Premješteno iz drugog termina — rezervaciju je moguće premjestiti jednom.",
+      "rescheduleTooLate": "Prekasno je za premještanje ove rezervacije: rok za besplatno otkazivanje je prošao. I dalje možete otkazati ili doći kako je rezervirano"
     },
     "seatsAny": "Mjesta nisu ograničena",
     "live": {
@@ -8583,7 +8629,11 @@
         "offer_expired": "Privremena rezervacija je istekla — mjesto je prešlo na sljedeću osobu"
       }
     },
-    "cancelNoFree": "Nema besplatnog otkazivanja: sat počinje prije roka od {hours} h"
+    "cancelNoFree": "Nema besplatnog otkazivanja: sat počinje prije roka od {hours} h",
+    "providerCancel": {
+      "heading": "Ako prodavatelj otkaže",
+      "line": "Ako studio otkaže termin: {terms}"
+    }
   },
   "cabinetClasses": {
     "title": "Raspored satova",

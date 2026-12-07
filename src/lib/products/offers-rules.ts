@@ -14,6 +14,7 @@ import { validateLive, type LiveReason } from "@/lib/classes/live";
 import { CANCEL_CUTOFF_MAX_HOURS, MAX_CANCEL_POLICY } from "@/lib/classes/rules";
 import { parseTaxPercent } from "@/lib/tax/vat";
 import { parseSellScope } from "@/lib/export-control/rules";
+import { MAX_PROVIDER_CANCEL, parseReturns, parseWarranty } from "@/lib/products/warranty";
 
 /**
  * Валюта цены — фиатная часть того же списка, что сайт уже умеет показывать. Второй
@@ -108,6 +109,17 @@ export type OfferInput = {
   /// знаю, как продаю» проверить нечем ни фактом точек, ни заявлением.
   sellCountries?: readonly string[];
   sellChannels?: readonly string[];
+  /// Гарантия и возврат **продавца** (ТЗ WPP 12.6, слайс EJ). Гарантия производителя
+  /// живёт в паспорте и эту не переопределяет — на карточке стоят обе. Возврат
+  /// достраивает лестницу EI: страна → предложение → предприятие.
+  warrantyMonths?: string | null;
+  warrantyTerms?: string | null;
+  returnDays?: string | null;
+  returnPolicy?: string | null;
+  /// Правила при отмене **со стороны исполнителя** (ТЗ WPP 12.6): обещание продавца
+  /// покупателю. Своё поле, а не приписка к `cancelPolicy`: там правила для
+  /// отменяющего покупателя, здесь обязательство отменяющего продавца.
+  providerCancelTerms?: string | null;
 };
 
 export type OfferValue = {
@@ -133,6 +145,11 @@ export type OfferValue = {
   /// предложения, и массовая загрузка, и прогон пересчёта доступности.
   sellCountries: string[];
   sellChannels: string[];
+  warrantyMonths: number | null;
+  warrantyTerms: string | null;
+  returnDays: number | null;
+  returnPolicy: string | null;
+  providerCancelTerms: string | null;
 };
 
 export type OfferReason =
@@ -148,6 +165,8 @@ export type OfferReason =
   | "visits_invalid"
   | "valid_days_invalid"
   | "cancel_cutoff_invalid"
+  | "warranty_invalid"
+  | "return_invalid"
   | CourseTermsReason
   | LiveReason;
 
@@ -223,6 +242,14 @@ export function validateOffer(input: OfferInput): { ok: true; value: OfferValue 
   const scope = parseSellScope({ countries: input.sellCountries ?? [], channels: input.sellChannels ?? ["OFFLINE"] });
   if (!scope.ok) return { ok: false, reason: scope.reason };
 
+  // Гарантия и возврат продавца (слайс EJ) — тем же модулем, которым их разбирают паспорт
+  // и страновые условия: три копии одного правила разошлись бы в первый же день.
+  const warranty = parseWarranty({ warrantyMonths: input.warrantyMonths, warrantyTerms: input.warrantyTerms });
+  if (!warranty.ok) return { ok: false, reason: "warranty_invalid" };
+  const returns = parseReturns({ returnDays: input.returnDays, returnPolicy: input.returnPolicy });
+  if (!returns.ok) return { ok: false, reason: "return_invalid" };
+  const providerCancel = (input.providerCancelTerms ?? "").trim();
+
   return {
     ok: true,
     value: {
@@ -246,6 +273,11 @@ export function validateOffer(input: OfferInput): { ok: true; value: OfferValue 
       courseDeviceLimit: course.terms.deviceLimit,
       sellCountries: scope.value.countries,
       sellChannels: scope.value.channels,
+      warrantyMonths: warranty.value.warrantyMonths,
+      warrantyTerms: warranty.value.warrantyTerms,
+      returnDays: returns.value.returnDays,
+      returnPolicy: returns.value.returnPolicy,
+      providerCancelTerms: providerCancel ? providerCancel.slice(0, MAX_PROVIDER_CANCEL) : null,
     },
   };
 }

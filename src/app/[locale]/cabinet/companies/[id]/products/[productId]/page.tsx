@@ -158,6 +158,9 @@ export default async function CompanyProductEditor({
         rubricId: product.rubricId,
         rubricStyleIds: product.rubricStyleIds,
         restrictions: product.restrictions,
+        // Гарантия производителя (слайс EJ): пусто — не названа, ноль гарантией не является.
+        warrantyMonths: product.warrantyMonths ? String(product.warrantyMonths) : "",
+        warrantyTerms: product.warrantyTerms ?? "",
       }
     : emptyProduct(locale);
 
@@ -560,6 +563,11 @@ export default async function CompanyProductEditor({
               cancelCutoffHours:
                 offer?.cancelCutoffHours === null || offer === null ? "" : String(offer.cancelCutoffHours),
               cancelPolicy: offer?.cancelPolicy ?? "",
+              warrantyMonths: offer?.warrantyMonths ? String(offer.warrantyMonths) : "",
+              warrantyTerms: offer?.warrantyTerms ?? "",
+              returnDays: offer?.returnDays ? String(offer.returnDays) : "",
+              returnPolicy: offer?.returnPolicy ?? "",
+              providerCancelTerms: offer?.providerCancelTerms ?? "",
               courseAccessDays:
                 offer?.courseAccessDays === null || offer === null ? "" : String(offer.courseAccessDays),
               courseDeviceLimit:
@@ -1000,6 +1008,8 @@ async function ProductWizardScreen({
                     rubricId: draft.rubricId,
                     rubricStyleIds: draft.rubricStyleIds,
                     restrictions: draft.restrictions,
+                    warrantyMonths: draft.warrantyMonths ? String(draft.warrantyMonths) : "",
+                    warrantyTerms: draft.warrantyTerms ?? "",
                   },
                 }
               : null
@@ -1026,6 +1036,11 @@ async function ProductWizardScreen({
                   courseAccessDays: offer.courseAccessDays === null ? "" : String(offer.courseAccessDays),
                   courseDeviceLimit: offer.courseDeviceLimit === null ? "" : String(offer.courseDeviceLimit),
                   cancelPolicy: offer.cancelPolicy ?? "",
+                  warrantyMonths: offer.warrantyMonths ? String(offer.warrantyMonths) : "",
+                  warrantyTerms: offer.warrantyTerms ?? "",
+                  returnDays: offer.returnDays ? String(offer.returnDays) : "",
+                  returnPolicy: offer.returnPolicy ?? "",
+                  providerCancelTerms: offer.providerCancelTerms ?? "",
                   status: offer.status,
                   exists: true,
                   // Мастер (слайс DK) правит страны той же формой предложения, а пустой

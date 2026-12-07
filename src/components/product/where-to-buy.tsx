@@ -189,6 +189,21 @@ export async function WhereToBuy({
                   </p>
                 ) : null}
 
+                {/* Гарантия **продавца** (ТЗ WPP 12.6, слайс EJ): страна сильнее
+                    предложения. Гарантия производителя стоит своим разделом выше — ТЗ
+                    требует показывать обе. Выключателя публичности у гарантии нет: её
+                    не дают пустым полем, а не прячут. */}
+                {o.warrantyMonths !== null || o.warrantyTerms ? (
+                  <p className="mt-2 text-[12px] text-muted">
+                    <span className="uppercase tracking-wider text-[10.5px]">{t("warranty")}: </span>
+                    {o.warrantyMonths !== null ? (
+                      <span className="num">{t("warrantyMonths", { months: o.warrantyMonths })}</span>
+                    ) : null}
+                    {o.warrantyMonths !== null && o.warrantyTerms ? " · " : null}
+                    {o.warrantyTerms ? <span className="whitespace-pre-line">{o.warrantyTerms}</span> : null}
+                  </p>
+                ) : null}
+
                 {/* Страны продаж (слайс EG, ТЗ WPP 9.3). Это ответ на вопрос «продаёт ли
                     он туда, где я»: страны доставки покупателя у нас нет, и «мы
                     проверили» мы не говорим. Пустого списка не бывает — пусто в базе

@@ -25,6 +25,7 @@ import {
 import { MAX_RANGE_CANCEL, rangeContains, rangeWindow, slotLocalDay, validateRange, type RangeReason } from "@/lib/classes/range";
 import { offerAcceptable, waitlistAllowed, type WaitlistReason } from "@/lib/classes/waitlist";
 import { handoffSeat } from "@/lib/classes/handoff";
+import { rescheduleAllowed, rescheduleTargetAllowed, type RescheduleReason } from "@/lib/products/warranty";
 import { generateTicketToken, hashTicketToken, ticketUrl } from "@/lib/classes/ticket";
 import { validateLive } from "@/lib/classes/live";
 import { AUTO_REVERT_REASONS, markAllowed, type MarkReason } from "@/lib/passes/rules";
@@ -653,6 +654,154 @@ export async function cancelClassBooking(input: {
   revalidatePath("/cabinet/classes");
   revalidatePath("/cabinet/passes");
   return { ok: true, late };
+}
+
+/**
+ * Перенести свою запись на другое занятие того же предложения (ТЗ WPP 12.6, слайс EJ).
+ *
+ * Перенос — это отмена без потери места: запись, билет и списанное посещение абонемента
+ * остаются теми же, меняется только занятие. Отсюда правила (`rescheduleAllowed`):
+ * переносить можно **только пока отмена своевременна** — это и есть «удержание при
+ * поздней отмене», выраженное без денег; и **один раз на запись**, иначе место гуляет по
+ * расписанию и продавец не может планировать зал.
+ *
+ * Билет **не перевыпускается**: это та же запись, и снимок экрана, сделанный до подвала
+ * без сети, обязан работать (правило DJ о постоянном адресе карточки абонемента).
+ */
+export async function rescheduleClassBooking(input: {
+  bookingId: string;
+  toSlotId: string;
+}): Promise<{ ok: true } | Fail<RescheduleReason | "already_booked">> {
+  const userId = await viewer();
+  if (!userId) return { ok: false, reason: "unauth" };
+
+  const booking = await prisma.classBooking.findUnique({
+    where: { id: input.bookingId },
+    select: {
+      id: true,
+      userId: true,
+      status: true,
+      movedFromSlotId: true,
+      slot: {
+        select: {
+          id: true,
+          status: true,
+          startsAt: true,
+          endsAt: true,
+          timezone: true,
+          capacity: true,
+          bookedSeats: true,
+          offerId: true,
+          product: { select: { name: true } },
+          company: { select: { displayName: true } },
+          offer: { select: { cancelCutoffHours: true } },
+        },
+      },
+    },
+  });
+  if (!booking || booking.userId !== userId) return { ok: false, reason: "not_found" };
+
+  const now = new Date();
+  const late = isLateCancel(booking.slot, booking.slot.offer.cancelCutoffHours, now);
+  const may = rescheduleAllowed(booking, { id: booking.slot.id, startsAt: booking.slot.startsAt, offerId: booking.slot.offerId }, { now, late });
+  if (!may.ok) return { ok: false, reason: may.reason };
+
+  const target = await prisma.classSlot.findUnique({
+    where: { id: input.toSlotId },
+    select: {
+      id: true,
+      offerId: true,
+      status: true,
+      startsAt: true,
+      endsAt: true,
+      timezone: true,
+      capacity: true,
+      bookedSeats: true,
+      product: { select: { name: true, slug: true } },
+    },
+  });
+  if (!target) return { ok: false, reason: "not_found" };
+  const okTarget = rescheduleTargetAllowed(
+    { id: booking.slot.id, offerId: booking.slot.offerId },
+    target,
+    now,
+  );
+  if (!okTarget.ok) return { ok: false, reason: okTarget.reason };
+
+  // У записи ключ «занятие × человек»: своя же отменённая запись на целевом занятии
+  // переносу не мешает, а живая мешает — иначе на одном занятии вышло бы две записи
+  // одного человека.
+  const mineThere = await prisma.classBooking.findUnique({
+    where: { slotId_userId: { slotId: target.id, userId } },
+    select: { id: true, status: true },
+  });
+  if (mineThere && mineThere.status !== "CANCELLED") return { ok: false, reason: "already_booked" };
+
+  let handoff: { userId: string; holdUntil: Date } | null = null;
+  try {
+    await prisma.$transaction(async (tx) => {
+      // Место на целевом занятии занимается тем же приёмом, что при записи: проверка
+      // **после** `increment`, потому что проверка «до» под двумя одновременными
+      // переносами пропустила бы оба (правило BC/DI).
+      const updated = await tx.classSlot.update({
+        where: { id: target.id },
+        data: { bookedSeats: { increment: 1 } },
+        select: { bookedSeats: true, capacity: true, status: true },
+      });
+      if ((updated.capacity !== null && updated.bookedSeats > updated.capacity) || updated.status !== "SCHEDULED") {
+        throw new Error("target_full");
+      }
+      // Своя отменённая запись на целевом занятии мешает ключу `slotId+userId`: её
+      // удаляем, а перенос несёт свою историю в `movedFromSlotId`.
+      if (mineThere) await tx.classBooking.delete({ where: { id: mineThere.id } });
+      await tx.classBooking.update({
+        where: { id: booking.id },
+        data: {
+          slotId: target.id,
+          movedFromSlotId: booking.slot.id,
+          movedAt: now,
+          // Напоминание о новом занятии должно прийти заново: штамп стоит на записи
+          // (слайс DZ), и оставить его значило бы промолчать о перенесённом занятии.
+          remindedAt: null,
+        },
+      });
+      // Посещение абонемента не возвращается и не списывается повторно — занятие будет;
+      // но ссылка на занятие в истории абонемента обязана указывать на новое (слайс DJ).
+      await tx.passVisit.updateMany({
+        where: { bookingId: booking.id, revertedAt: null },
+        data: { slotId: target.id },
+      });
+      // Освободившееся место старого занятия идёт первому в листе ожидания — тем же
+      // кодом, что отмена: вторая копия передачи разошлась бы с первой (слайс EA).
+      const seat = await handoffSeat(tx, booking.slot, now);
+      if (seat.kind === "offered") {
+        handoff = { userId: seat.userId, holdUntil: seat.holdUntil };
+      } else {
+        await tx.classSlot.update({
+          where: { id: booking.slot.id },
+          data: { bookedSeats: { decrement: booking.slot.bookedSeats > 0 ? 1 : 0 } },
+        });
+      }
+    });
+  } catch (e) {
+    if (e instanceof Error && e.message === "target_full") return { ok: false, reason: "target_full" };
+    throw e;
+  }
+
+  if (handoff) {
+    const seat: { userId: string; holdUntil: Date } = handoff;
+    await notifyWaitlistOffer({
+      userId: seat.userId,
+      productName: booking.slot.product.name,
+      companyName: booking.slot.company.displayName,
+      slot: booking.slot,
+      holdUntil: seat.holdUntil,
+    });
+  }
+
+  revalidatePath("/cabinet/classes");
+  revalidatePath(`/product/${target.product.slug}`);
+  return { ok: true };
 }
 
 /**

@@ -25,6 +25,12 @@ export type ProductFormValues = {
   rubricStyleIds: string[];
   /** Запрещённые и ограниченные группы (ТЗ WPP 12.4, слайс EH). */
   restrictions: string[];
+  /**
+   * Гарантия **производителя** (ТЗ WPP 12.6, слайс EJ): срок в месяцах и условия
+   * словами. Гарантия продавца живёт в его предложении — на карточке стоят обе.
+   */
+  warrantyMonths: string;
+  warrantyTerms: string;
 };
 
 export function emptyProduct(language: string): ProductFormValues {
@@ -46,5 +52,7 @@ export function emptyProduct(language: string): ProductFormValues {
     rubricId: null,
     rubricStyleIds: [],
     restrictions: [],
+    warrantyMonths: "",
+    warrantyTerms: "",
   };
 }

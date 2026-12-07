@@ -4408,7 +4408,9 @@
       "notSellingHere": "不向所选国家/地区销售 — {country}",
       "delivery": "配送",
       "deliveryDays": "{days} 天",
-      "deliveryBySeller": "配送由卖家自行安排，不通过本平台。"
+      "deliveryBySeller": "配送由卖家自行安排，不通过本平台。",
+      "warranty": "保修",
+      "warrantyMonths": "{months} 个月"
     },
     "showcase": {
       "heading": "商品",
@@ -4853,7 +4855,13 @@
       "confirm": "我已年满 {age} 岁",
       "leave": "返回",
       "notice": "这是您自己的确认，而不是文件核验：Trientes 不会存储您的出生日期。"
-    }
+    },
+    "warranty": {
+      "heading": "制造商保修",
+      "months": "保修：{months} 个月",
+      "byManufacturer": "由制造商声明。卖家的自有保修和退货条款会随其价格在下方显示。"
+    },
+    "warrantySellerLabel": "商家保修"
   },
   "cabinetProducts": {
     "title": "产品",
@@ -4895,7 +4903,9 @@
       "member_added": "已添加参与者",
       "member_blocks": "参与者区块已更改",
       "member_removed": "已移除参与者",
-      "restrictions": "受限分组"
+      "restrictions": "受限分组",
+      "warrantyMonths": "保修（月）",
+      "warrantyTerms": "保修条款"
     },
     "category": {
       "food": "食品",
@@ -5015,7 +5025,7 @@
       "returnDays": "退货，天",
       "deliveryNote": "配送方式",
       "returnPolicy": "退货条款",
-      "deliveryNoteHint": "此处的配送与退货为你的自行说明：平台不发货也不退款。买家将按原文看到此文本。",
+      "deliveryNoteHint": "此处的配送、退货和保修由你自行声明：平台不负责发货、不退款、不维修。买家将按原文看到这段文字。",
       "save": "保存条款",
       "clear": "删除条款",
       "clearConfirm": "再次点击以删除",
@@ -5039,8 +5049,12 @@
         "return_invalid": "退货期限必须为整天数.",
         "terms_empty": "至少填写一个字段：空白条款不会产生任何更改.",
         "too_many_countries": "设置了过多拥有自定义条款的国家.",
-        "not_found": "该国家没有条款."
-      }
+        "not_found": "该国家没有条款.",
+        "warranty_invalid": "保修期须为整月数（1–600）。"
+      },
+      "warrantyMonths": "保修（月）",
+      "warrantyTerms": "保修条款",
+      "summaryWarranty": "保修 {months} 月"
     },
     "ladder": {
       "heading": "设置此产品",
@@ -5785,6 +5799,12 @@
       "bannedHint": "这些分组在 Trientes 上完全不可发布。选中其一后，该护照将从目录下架。",
       "bannedWarning": "禁发分组不可发布：该护照将保持为草稿，已发布的会立刻从目录下架。",
       "licenseWarning": "要销售此项，需在公司页面发布许可文件——否则您的价格将保持隐藏。"
+    },
+    "warranty": {
+      "heading": "制造商保修",
+      "months": "保修（月）",
+      "terms": "保修条款",
+      "note": "这是制造商对商品本身的承诺。你在下方报价中设置你自己的保修和退货条款，买家会同时看到两者。"
     }
   },
   "scanner": {
@@ -5877,7 +5897,9 @@
       "access_not_authorized": "该商品仅限授权经销商销售。",
       "country_embargo": "该国家处于全面禁运——无法在其境内销售.",
       "country_invalid": "未知的国家代码.",
-      "channels_empty": "请选择至少一个渠道：线上、线下网点或出口."
+      "channels_empty": "请选择至少一个渠道：线上、线下网点或出口.",
+      "warranty_invalid": "请输入以整月数（1–600）表示的保修期，或留空。",
+      "return_invalid": "以天为单位输入退货期限的整数，或留空。"
     },
     "unitsForKind": "适用于此类型",
     "unitsAll": "所有单位",
@@ -5938,6 +5960,17 @@
     "licenseHold": {
       "text": "您的价格已被隐藏：该护照包含受限分组，而贵公司尚未发布许可。",
       "link": "添加许可文件"
+    },
+    "warranty": {
+      "heading": "您的保修与退货",
+      "months": "保修（月）",
+      "terms": "保修条款",
+      "returnDays": "退货期限（天）",
+      "returnPolicy": "退货条款",
+      "note": "字段留空则不作承诺——留空不等于零。国家条款优先于此；如两者均未设置，则适用您的公司退货政策。退款由支付服务处理，而非由平台处理。"
+    },
+    "providerCancel": {
+      "label": "如果您自行取消课程"
     }
   },
   "warehouses": {
@@ -8523,8 +8556,21 @@
         "forbidden": "不可用",
         "not_found": "未找到预订",
         "too_late": "课程已开始—无法释放名额",
-        "cancelled": "此预订已取消"
-      }
+        "cancelled": "此预订已取消",
+        "not_booked": "此预订未生效。",
+        "slot_started": "该课程已开始。",
+        "already_moved": "您已将此预订移动过一次。",
+        "same_slot": "那是同一堂课。",
+        "other_offer": "该课程属于其他报价。",
+        "target_cancelled": "该课程已被取消。",
+        "target_started": "该课程已开始。",
+        "target_full": "该课程已无空位。",
+        "already_booked": "您已预订该课程。"
+      },
+      "reschedule": "改到其他课程",
+      "rescheduleHint": "请选择同一报价下的另一堂课。您的票据保持不变，通行证的次数不会重复扣减。每个预订可移动一次。",
+      "wasMoved": "已从其他课程移来——每个预订可移动一次。",
+      "rescheduleTooLate": "现在已无法改期此预订：免费取消期限已过。你仍可取消，或按原时间到店。"
     },
     "seatsAny": "名额不限",
     "live": {
@@ -8583,7 +8629,11 @@
         "offer_expired": "保留已过期 — 名额已转给下一位"
       }
     },
-    "cancelNoFree": "已无法免费取消：距离开课不足{hours}小时"
+    "cancelNoFree": "已无法免费取消：距离开课不足{hours}小时",
+    "providerCancel": {
+      "heading": "如果卖家取消",
+      "line": "若课程由工作室取消：{terms}"
+    }
   },
   "cabinetClasses": {
     "title": "课程日程",

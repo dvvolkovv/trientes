@@ -155,6 +155,14 @@ export async function saveOffer(companyId: string, productId: string, input: Off
     // предложения, заведённые до слайса.
     sellCountries: v.value.sellCountries,
     sellChannels: v.value.sellChannels,
+    // Гарантия, возврат и правила при отмене исполнителем (ТЗ WPP 12.6, слайс EJ).
+    // Гарантия производителя живёт в паспорте: на карточке показываются обе, и ни одна
+    // не переопределяет другую.
+    warrantyMonths: v.value.warrantyMonths,
+    warrantyTerms: v.value.warrantyTerms,
+    returnDays: v.value.returnDays,
+    returnPolicy: v.value.returnPolicy,
+    providerCancelTerms: v.value.providerCancelTerms,
   };
 
   // Предложение, заведённое **после** объявления отзыва, получает hold сразу: иначе
@@ -294,6 +302,10 @@ export async function saveCountryTerms(companyId: string, productId: string, inp
     deliveryNote: v.value.deliveryNote,
     returnDays: v.value.returnDays,
     returnPolicy: v.value.returnPolicy,
+    // Гарантия по стране (слайс EJ): законные сроки различаются, и одно число на все
+    // страны было бы обещанием, неверным в одной из них.
+    warrantyMonths: v.value.warrantyMonths,
+    warrantyTerms: v.value.warrantyTerms,
   };
   await prisma.offerCountryTerms.upsert({
     where: { offerId_country: { offerId: offer.id, country: v.value.country } },

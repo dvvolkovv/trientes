@@ -4399,7 +4399,7 @@
         "portion": "一人分"
       },
       "returns": "返品",
-      "returnDays": "{days}日",
+      "returnDays": "{days} 日",
       "returnsUnknown": "販売者による記載なし",
       "sellCountries": "販売国",
       "countryLabel": "国別の条件",
@@ -4408,7 +4408,9 @@
       "notSellingHere": "選択した国には販売しません — {country}",
       "delivery": "配送",
       "deliveryDays": "{days} 日",
-      "deliveryBySeller": "配送はプラットフォーム外で販売者が手配します。"
+      "deliveryBySeller": "配送はプラットフォーム外で販売者が手配します。",
+      "warranty": "保証",
+      "warrantyMonths": "{months} か月"
     },
     "showcase": {
       "heading": "商品",
@@ -4853,7 +4855,13 @@
       "confirm": "私は{age}歳以上です",
       "leave": "戻る",
       "notice": "これは自己申告であり、書類確認ではありません。Trientesは生年月日を保存しません"
-    }
+    },
+    "warranty": {
+      "heading": "メーカー保証",
+      "months": "保証: {months} か月",
+      "byManufacturer": "メーカーによる表記です。販売者独自の保証および返品条件は、価格とともに下に表示されます。"
+    },
+    "warrantySellerLabel": "販売者保証"
   },
   "cabinetProducts": {
     "title": "製品",
@@ -4895,7 +4903,9 @@
       "member_added": "参加者が追加されました",
       "member_blocks": "参加者のブロックが変更されました",
       "member_removed": "参加者が削除されました",
-      "restrictions": "制限対象グループ"
+      "restrictions": "制限対象グループ",
+      "warrantyMonths": "保証（月）",
+      "warrantyTerms": "保証条件"
     },
     "category": {
       "food": "食品",
@@ -5015,7 +5025,7 @@
       "returnDays": "返品（日数）",
       "deliveryNote": "配送方法",
       "returnPolicy": "返品条件",
-      "deliveryNoteHint": "ここに記載する配送および返品はあなた自身の説明です。プラットフォームは発送も返金も行いません。購入者にはこの文章がそのまま表示されます。",
+      "deliveryNoteHint": "ここでの配送・返品・保証に関する記載はあなた自身の声明です：プラットフォームは発送も返金も修理もしません。購入者にはこのテキストがそのまま表示されます。",
       "save": "条件を保存",
       "clear": "条件を削除",
       "clearConfirm": "もう一度タップで削除",
@@ -5039,8 +5049,12 @@
         "return_invalid": "返品期間は整数の日数です。",
         "terms_empty": "少なくとも1項目は入力してください。空の条件では何も変わりません。",
         "too_many_countries": "独自の規約を持つ国が多すぎます。",
-        "not_found": "この国の規約はありません。"
-      }
+        "not_found": "この国の規約はありません。",
+        "warranty_invalid": "保証は1～600の月数の整数です。"
+      },
+      "warrantyMonths": "保証（月）",
+      "warrantyTerms": "保証条件",
+      "summaryWarranty": "保証 {months} か月"
     },
     "ladder": {
       "heading": "この製品の設定",
@@ -5785,6 +5799,12 @@
       "bannedHint": "これらのグループはTrientesで一切公開できません。いずれかにマークするとパスポートはカタログから外れます",
       "bannedWarning": "禁止グループは公開できません：パスポートは下書きのままになり、公開済みのものは直ちにカタログから外されます",
       "licenseWarning": "これを販売するには、御社ページにライセンス書類を公開する必要があります—そうでない場合、価格は非表示のままです"
+    },
+    "warranty": {
+      "heading": "メーカー保証",
+      "months": "保証（月）",
+      "terms": "保証条件",
+      "note": "これは商品自体に関するメーカーの約束です。あなた自身の保証と返品条件は下のオファーで設定でき、購入者は両方を確認できます。"
     }
   },
   "scanner": {
@@ -5877,7 +5897,9 @@
       "access_not_authorized": "このパスポートは認定販売店のみが販売します.",
       "country_embargo": "その国は包括的な禁輸措置の対象です — そこでの販売はできません。",
       "country_invalid": "不明な国コードです。",
-      "channels_empty": "少なくとも1つのチャネルを選択してください: オンライン、実店舗、またはエクスポート。"
+      "channels_empty": "少なくとも1つのチャネルを選択してください: オンライン、実店舗、またはエクスポート。",
+      "warranty_invalid": "保証は1～600の月数の整数で入力するか、空のままにしてください。",
+      "return_invalid": "返品受付期間は日数の整数で入力するか、空のままにしてください。"
     },
     "unitsForKind": "この種類に適合",
     "unitsAll": "すべての単位",
@@ -5938,6 +5960,17 @@
     "licenseHold": {
       "text": "価格は非表示です：このパスポートは制限対象グループに属しますが、御社には公開済みのライセンスがありません",
       "link": "ライセンス書類を追加"
+    },
+    "warranty": {
+      "heading": "あなたの保証と返品",
+      "months": "保証（月）",
+      "terms": "保証条件",
+      "returnDays": "返品受付期間（日）",
+      "returnPolicy": "返品条件",
+      "note": "項目を空欄にすると、何も約束しないという意味です—空欄はゼロではありません。国別条件はこれらより優先され、どちらも未設定の場合は貴社の返品ポリシーが適用されます。返金はプラットフォームではなく決済サービスが処理します。"
+    },
+    "providerCancel": {
+      "label": "あなたがクラスを自分でキャンセルする場合"
     }
   },
   "warehouses": {
@@ -8523,8 +8556,21 @@
         "forbidden": "利用できません",
         "not_found": "予約が見つかりません",
         "too_late": "クラスはすでに始まっているため、席を解放できません",
-        "cancelled": "この予約はキャンセルされました"
-      }
+        "cancelled": "この予約はキャンセルされました",
+        "not_booked": "この予約は有効ではありません。",
+        "slot_started": "クラスはすでに開始しています。",
+        "already_moved": "この予約はすでに一度移動しています。",
+        "same_slot": "それは同じクラスです。",
+        "other_offer": "そのクラスは別のオファーに属しています.",
+        "target_cancelled": "そのクラスはキャンセルされました。",
+        "target_started": "そのクラスはすでに開始されています。",
+        "target_full": "そのクラスに空席はありません。",
+        "already_booked": "そのクラスはすでに予約済みです。"
+      },
+      "reschedule": "別のクラスに振替",
+      "rescheduleHint": "同じオファーの別のクラスを選んでください。チケットは引き継がれ、パスの利用回数が二重に消費されることはありません。1件の予約につき振替は1回まで。",
+      "wasMoved": "別のクラスからの振替 — 予約の振替は1回までです。",
+      "rescheduleTooLate": "この予約の変更は遅すぎます：無料キャンセル期間は終了しています。引き続きキャンセルするか、予約どおりにお越しください。"
     },
     "seatsAny": "定員なし",
     "live": {
@@ -8583,7 +8629,11 @@
         "offer_expired": "保留の期限が切れました — 席は次の方に回りました"
       }
     },
-    "cancelNoFree": "無料キャンセルは不可：クラス開始まで{hours}時間未満のため"
+    "cancelNoFree": "無料キャンセルは不可：クラス開始まで{hours}時間未満のため",
+    "providerCancel": {
+      "heading": "販売者がキャンセルする場合",
+      "line": "スタジオによりクラスがキャンセルされた場合: {terms}"
+    }
   },
   "cabinetClasses": {
     "title": "クラスのスケジュール",

@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { requireCabinetUser } from "@/lib/cabinet/viewer";
-import { readMyBookings, readMyWaitlist } from "@/lib/classes/read";
+import { readMyBookings, readMyWaitlist, readRescheduleTargets } from "@/lib/classes/read";
 import { cancelBookingAllowed, cancelCutoffAt, formatSlotTime, isLateCancel } from "@/lib/classes/rules";
+import { rescheduleAllowed } from "@/lib/products/warranty";
 import { queuePosition } from "@/lib/classes/waitlist";
 import { liveAccess, livePlatformLabel, opensMinutesOf } from "@/lib/classes/live";
 import { CabinetSectionShell } from "@/components/cabinet/section-shell";
 import { CancelBooking } from "@/components/classes/cancel-booking";
+import { RescheduleBooking } from "@/components/classes/reschedule-booking";
 import { ShowTicket } from "@/components/classes/show-ticket";
 import { WaitlistEntryActions } from "@/components/classes/waitlist-entry";
 
@@ -23,6 +25,19 @@ export default async function MyClassesPage({ params }: { params: Promise<{ loca
   const t = await getTranslations("classes");
   const [rows, waits] = await Promise.all([readMyBookings(user.id), readMyWaitlist(user.id)]);
   const now = new Date();
+  // Куда можно перенести (слайс EJ): цели читаются **одним** запросом на всю страницу и
+  // только у тех записей, которым перенос вообще разрешён — иначе кабинет делал бы
+  // запрос на каждую из пятидесяти строк (дефект производительности AD).
+  const movable = rows.filter(
+    (r) =>
+      rescheduleAllowed(r, { id: r.slot.id, startsAt: r.slot.startsAt, offerId: r.slot.offerId }, {
+        now,
+        late: isLateCancel(r.slot, r.slot.offer.cancelCutoffHours, now),
+      }).ok && r.slot.status === "SCHEDULED",
+  );
+  const targets = await readRescheduleTargets(
+    movable.map((r) => ({ id: r.id, slotId: r.slot.id, offerId: r.slot.offerId })),
+  );
 
   const stamp = (at: Date, tz: string) =>
     new Intl.DateTimeFormat(locale, {
@@ -162,6 +177,30 @@ export default async function MyClassesPage({ params }: { params: Promise<{ loca
                 {slot.cancelReason ? (
                   <p className="mt-1 text-[13px] text-muted">{t("ticket.reason", { reason: slot.cancelReason })}</p>
                 ) : null}
+                {/* Что продавец обещает, когда занятие отменил **он** (ТЗ WPP 12.6, слайс
+                    EJ). Читает это тот, у кого занятие сняли, поэтому строка стоит рядом с
+                    причиной отмены, а не в правилах для отменяющего покупателя. */}
+                {row.status === "CANCELLED" && row.cancelledBySeller && slot.offer.providerCancelTerms ? (
+                  <div className="mt-2 rounded-[14px] border border-hairline p-3">
+                    <p className="text-[12px] uppercase tracking-[0.14em] text-muted">{t("providerCancel.heading")}</p>
+                    <p className="mt-1 whitespace-pre-line text-[13px]">{slot.offer.providerCancelTerms}</p>
+                  </div>
+                ) : null}
+                {/* Перенос записи (слайс EJ): запись, билет и посещение абонемента те же,
+                    меняется занятие. Только пока отмена своевременна и только один раз. */}
+                {row.movedFromSlotId ? (
+                  <p className="mt-1 text-[12.5px] text-muted">{t("myBookings.wasMoved")}</p>
+                ) : null}
+                {/* Кнопки переноса нет, а почему — сказано словами: исчезнувшее действие
+                    без объяснения читается как «ничего не произошло» (дефект, который
+                    живой прогон BG нашёл у погасшей кнопки рассылки). */}
+                {row.status === "BOOKED" &&
+                slot.status === "SCHEDULED" &&
+                !row.movedFromSlotId &&
+                !targets.has(row.id) &&
+                isLateCancel(slot, slot.offer.cancelCutoffHours, now) ? (
+                  <p className="mt-1 text-[12.5px] text-muted">{t("myBookings.rescheduleTooLate")}</p>
+                ) : null}
                 {/* Отмена записи (слайс EA): до срока — своевременная, после — поздняя, и
                     сказано это **до** нажатия. Отменить можно всегда до начала: решение DI
                     («мёртвое место хуже освободившегося») тут сохранено. */}
@@ -186,6 +225,17 @@ export default async function MyClassesPage({ params }: { params: Promise<{ loca
                       <ShowTicket bookingId={row.id} locale={locale} />
                       {cancelBookingAllowed(row, slot, now) ? <CancelBooking bookingId={row.id} /> : null}
                     </div>
+                    {targets.has(row.id) ? (
+                      <div className="mt-2">
+                        <RescheduleBooking
+                          bookingId={row.id}
+                          options={(targets.get(row.id) ?? []).map((o) => {
+                            const at = formatSlotTime({ ...o }, locale);
+                            return { id: o.id, label: `${at.day} · ${at.time}` };
+                          })}
+                        />
+                      </div>
+                    ) : null}
                   </>
                 ) : null}
               </li>

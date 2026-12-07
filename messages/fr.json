@@ -4399,7 +4399,7 @@
         "portion": "portion"
       },
       "returns": "Retours",
-      "returnDays": "{days} jours",
+      "returnDays": "{days} j",
       "returnsUnknown": "non indiqué par le vendeur",
       "sellCountries": "Vend dans",
       "countryLabel": "Conditions pour le pays",
@@ -4408,7 +4408,9 @@
       "notSellingHere": "Ne vend pas vers le pays sélectionné — {country}",
       "delivery": "Livraison",
       "deliveryDays": "{days} j",
-      "deliveryBySeller": "La livraison est organisée par le vendeur, en dehors de la plateforme."
+      "deliveryBySeller": "La livraison est organisée par le vendeur, en dehors de la plateforme.",
+      "warranty": "Garantie",
+      "warrantyMonths": "{months} mois"
     },
     "showcase": {
       "heading": "Produits",
@@ -4853,7 +4855,13 @@
       "confirm": "J'ai {age} ans ou plus",
       "leave": "Retour",
       "notice": "Ceci est votre propre confirmation, pas une vérification de documents : Trientes ne stocke pas votre date de naissance."
-    }
+    },
+    "warranty": {
+      "heading": "Garantie du fabricant",
+      "months": "Garantie: {months} mois",
+      "byManufacturer": "Déclarée par le fabricant. La garantie et les conditions de retour propres au vendeur sont indiquées avec leur prix ci-dessous."
+    },
+    "warrantySellerLabel": "Garantie du vendeur"
   },
   "cabinetProducts": {
     "title": "Produits",
@@ -4895,7 +4903,9 @@
       "member_added": "participant ajouté",
       "member_blocks": "blocs du participant modifiés",
       "member_removed": "participant supprimé",
-      "restrictions": "Groupes restreints"
+      "restrictions": "Groupes restreints",
+      "warrantyMonths": "Garantie, mois",
+      "warrantyTerms": "Conditions de garantie"
     },
     "category": {
       "food": "Alimentation",
@@ -5015,7 +5025,7 @@
       "returnDays": "Retours, jours",
       "deliveryNote": "Modes de livraison",
       "returnPolicy": "Conditions de retour",
-      "deliveryNoteHint": "La livraison et les retours ici relèvent de votre propre déclaration : la plateforme n'expédie ni ne rembourse. Les acheteurs voient ce texte tel quel.",
+      "deliveryNoteHint": "La livraison, les retours et la garantie ici relèvent de votre propre déclaration : la plateforme n’expédie pas, ne rembourse pas et ne répare pas. Les acheteurs voient ce texte tel quel.",
       "save": "Enregistrer les conditions",
       "clear": "Supprimer les conditions",
       "clearConfirm": "Appuyez à nouveau pour supprimer",
@@ -5039,8 +5049,12 @@
         "return_invalid": "Le délai de retour est un nombre entier de jours.",
         "terms_empty": "Remplissez au moins un champ : des conditions vides ne changent rien.",
         "too_many_countries": "Trop de pays avec leurs propres conditions.",
-        "not_found": "Il n'y a pas de conditions pour ce pays."
-      }
+        "not_found": "Il n'y a pas de conditions pour ce pays.",
+        "warranty_invalid": "La garantie est un nombre entier de mois (1–600)."
+      },
+      "warrantyMonths": "Garantie, mois",
+      "warrantyTerms": "Conditions de garantie",
+      "summaryWarranty": "garantie {months} mois"
     },
     "ladder": {
       "heading": "Configuration de ce produit",
@@ -5785,6 +5799,12 @@
       "bannedHint": "Ces groupes ne peuvent pas du tout être publiés sur Trientes. Cochez-en un et le passeport est retiré du catalogue.",
       "bannedWarning": "Un groupe interdit ne peut pas être publié : le passeport reste un brouillon, et un passeport déjà publié est immédiatement retiré du catalogue.",
       "licenseWarning": "Pour le vendre, vous devez avoir un document de licence publié sur la page de votre entreprise — sinon votre prix reste masqué."
+    },
+    "warranty": {
+      "heading": "Garantie du fabricant",
+      "months": "Garantie, mois",
+      "terms": "Conditions de garantie",
+      "note": "Ceci est l’engagement du fabricant concernant l’article lui‑même. Vos propres conditions de garantie et de retour sont définies dans votre offre ci‑dessous, et l’acheteur voit les deux."
     }
   },
   "scanner": {
@@ -5844,7 +5864,7 @@
       "m2": "m²",
       "hour": "heure",
       "service": "prestation",
-      "place": "place",
+      "place": "colis",
       "visit": "visite",
       "license": "licence",
       "portion": "portion"
@@ -5877,7 +5897,9 @@
       "access_not_authorized": "Ce passeport est vendu uniquement par des revendeurs autorisés.",
       "country_embargo": "Ce pays est sous embargo global — les ventes y sont impossibles.",
       "country_invalid": "Code pays inconnu.",
-      "channels_empty": "Choisissez au moins un canal : en ligne, points physiques ou export."
+      "channels_empty": "Choisissez au moins un canal : en ligne, points physiques ou export.",
+      "warranty_invalid": "Saisissez la garantie en nombre entier de mois (1–600), ou laissez vide.",
+      "return_invalid": "Saisissez le délai de retour en nombre entier de jours, ou laissez vide."
     },
     "unitsForKind": "Convient à ce type",
     "unitsAll": "Toutes les unités",
@@ -5938,6 +5960,17 @@
     "licenseHold": {
       "text": "Votre prix est masqué : ce passeport comporte un groupe restreint et votre entreprise n’a pas de licence publiée.",
       "link": "Ajouter un document de licence"
+    },
+    "warranty": {
+      "heading": "Votre garantie et vos retours",
+      "months": "Garantie, mois",
+      "terms": "Conditions de garantie",
+      "returnDays": "Délai de retour, jours",
+      "returnPolicy": "Conditions de retour",
+      "note": "Laissez un champ vide et rien n’est promis — vide n’est pas zéro. Les conditions par pays prévalent sur celles‑ci ; la politique de retour de votre entreprise s’applique lorsqu’aucune n’est définie. Les remboursements sont traités par le service de paiement, pas par la plateforme."
+    },
+    "providerCancel": {
+      "label": "Si vous annulez le cours vous‑même"
     }
   },
   "warehouses": {
@@ -8523,8 +8556,21 @@
         "forbidden": "Indisponible",
         "not_found": "Réservation introuvable",
         "too_late": "Le cours a déjà commencé — la place ne peut pas être libérée",
-        "cancelled": "Cette réservation a été annulée"
-      }
+        "cancelled": "Cette réservation a été annulée",
+        "not_booked": "Cette réservation n'est pas active.",
+        "slot_started": "Le cours a déjà commencé.",
+        "already_moved": "Vous avez déjà déplacé cette réservation une fois.",
+        "same_slot": "C'est le même cours.",
+        "other_offer": "Ce cours appartient à une autre offre.",
+        "target_cancelled": "Ce cours a été annulé.",
+        "target_started": "Ce cours a déjà commencé.",
+        "target_full": "Il n'y a plus de places dans ce cours.",
+        "already_booked": "Vous avez déjà réservé ce cours."
+      },
+      "reschedule": "Changer de cours",
+      "rescheduleHint": "Choisissez un autre cours de la même offre. Votre billet reste le même et une visite de votre pass n'est pas décomptée deux fois. Un seul déplacement par réservation.",
+      "wasMoved": "Déplacé depuis un autre cours — une réservation peut être déplacée une fois.",
+      "rescheduleTooLate": "Trop tard pour déplacer cette réservation : la période d’annulation gratuite est passée. Vous pouvez encore annuler, ou venir comme prévu."
     },
     "seatsAny": "Le nombre de places n'est pas limité",
     "live": {
@@ -8583,7 +8629,11 @@
         "offer_expired": "La réservation a expiré — la place a été attribuée à la personne suivante"
       }
     },
-    "cancelNoFree": "Plus d'annulation gratuite possible : le cours commence avant l'échéance de {hours} h"
+    "cancelNoFree": "Plus d'annulation gratuite possible : le cours commence avant l'échéance de {hours} h",
+    "providerCancel": {
+      "heading": "Si le vendeur annule",
+      "line": "Si le cours est annulé par le studio : {terms}"
+    }
   },
   "cabinetClasses": {
     "title": "Planning des cours",

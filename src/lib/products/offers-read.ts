@@ -68,6 +68,18 @@ export type SellerOffer = {
   returnPolicy: string | null;
   returnDays: number | null;
   /**
+   * Гарантия **продавца** (ТЗ WPP 12.6, слайс EJ): страна сильнее предложения. Гарантия
+   * производителя живёт в паспорте и показывается рядом отдельным блоком — на карточке
+   * стоят обе, и ни одна не переопределяет другую.
+   */
+  warrantyMonths: number | null;
+  warrantyTerms: string | null;
+  /**
+   * Что продавец обещает, если занятие отменит он сам (ТЗ WPP 12.6). Выключателя
+   * публичности у этого обещания нет: его не дают пустым полем.
+   */
+  providerCancelTerms: string | null;
+  /**
    * Показывает ли продавец политику возврата вовсе (выключатель BU, решение
    * владельца 22 ноября). Выключено — строки нет ни на витрине, ни здесь: один
    * выключатель на оба места, иначе продавец спрятал бы строку у себя и нашёл её
@@ -190,6 +202,12 @@ export async function readProductOffers(
       taxPercent: true,
       saleRules: true,
       onlineUrl: true,
+      // Гарантия, возврат и правила отмены исполнителем (ТЗ WPP 12.6, слайс EJ).
+      warrantyMonths: true,
+      warrantyTerms: true,
+      returnDays: true,
+      returnPolicy: true,
+      providerCancelTerms: true,
       status: true,
       recallHoldAt: true,
       accessRevokedAt: true,
@@ -208,6 +226,8 @@ export async function readProductOffers(
           deliveryNote: true,
           returnDays: true,
           returnPolicy: true,
+          warrantyMonths: true,
+          warrantyTerms: true,
         },
       },
       company: {
@@ -313,6 +333,10 @@ export async function readProductOffers(
           currency: o.currency,
           taxPercent: o.taxPercent === null ? null : Number(o.taxPercent),
           cashbackPercent: o.cashbackPercent === null ? null : Number(o.cashbackPercent),
+          warrantyMonths: o.warrantyMonths,
+          warrantyTerms: o.warrantyTerms,
+          returnDays: o.returnDays,
+          returnPolicy: o.returnPolicy,
         },
         terms: o.countryTerms.map((t) => ({
           country: t.country,
@@ -324,6 +348,8 @@ export async function readProductOffers(
           deliveryNote: t.deliveryNote,
           returnDays: t.returnDays,
           returnPolicy: t.returnPolicy,
+          warrantyMonths: t.warrantyMonths,
+          warrantyTerms: t.warrantyTerms,
         })),
         country,
         companyReturn: { days: o.company.returnDays, policy: o.company.returnPolicy },
@@ -351,6 +377,9 @@ export async function readProductOffers(
         returnPolicy: terms.returnPolicy,
         returnDays: terms.returnDays,
         showReturns: publicFieldOn(o.company.publicFields, "returnPolicy"),
+        warrantyMonths: terms.warrantyMonths,
+        warrantyTerms: terms.warrantyTerms,
+        providerCancelTerms: o.providerCancelTerms,
         sellCountries: countries,
         deliveryDays: terms.deliveryDays,
         deliveryNote: terms.deliveryNote,
@@ -488,6 +517,12 @@ export async function readOfferForCabinet(companyId: string, productId: string) 
       // Страны и каналы продаж (слайс EG): их правит та же форма предложения.
       sellCountries: true,
       sellChannels: true,
+      // Гарантия, возврат и обещание при отмене исполнителем (слайс EJ, ТЗ WPP 12.6).
+      warrantyMonths: true,
+      warrantyTerms: true,
+      returnDays: true,
+      returnPolicy: true,
+      providerCancelTerms: true,
       status: true,
       recallHoldAt: true,
       accessRevokedAt: true,
@@ -690,6 +725,8 @@ export async function readOfferCountryTerms(companyId: string, productId: string
           deliveryNote: true,
           returnDays: true,
           returnPolicy: true,
+          warrantyMonths: true,
+          warrantyTerms: true,
         },
       },
     },
@@ -704,5 +741,7 @@ export async function readOfferCountryTerms(companyId: string, productId: string
     deliveryNote: t.deliveryNote,
     returnDays: t.returnDays,
     returnPolicy: t.returnPolicy,
+    warrantyMonths: t.warrantyMonths,
+    warrantyTerms: t.warrantyTerms,
   }));
 }

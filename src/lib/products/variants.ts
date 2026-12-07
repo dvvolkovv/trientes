@@ -219,6 +219,12 @@ export type InheritableProduct = {
   photos: unknown;
   videoUrl: string | null;
   documents: unknown;
+  /**
+   * Гарантия производителя (слайс EJ) — свойство вещи, значит варианту она достаётся от
+   * модели: у футболки размера M та же гарантия, что у модели. Своя непустая сильнее.
+   */
+  warrantyMonths?: number | null;
+  warrantyTerms?: string | null;
 };
 
 const nonEmptyText = (v: string | null | undefined): boolean => Boolean(v && v.trim());
@@ -247,6 +253,8 @@ export function inheritProduct<T extends InheritableProduct>(
     videoUrl: nonEmptyText(variant.videoUrl) ? variant.videoUrl : parent.videoUrl,
     documents: nonEmptyList(variant.documents) ? variant.documents : parent.documents,
     attributes: mergeAttributes(nonEmptyList(variant.attributes) ? variant.attributes : parent.attributes, values),
+    warrantyMonths: variant.warrantyMonths ?? parent.warrantyMonths ?? null,
+    warrantyTerms: nonEmptyText(variant.warrantyTerms) ? variant.warrantyTerms : (parent.warrantyTerms ?? null),
   };
 }
 
@@ -268,6 +276,12 @@ export function overriddenFields(variant: InheritableProduct, parent: Inheritabl
   for (const key of lists) {
     if (nonEmptyList(variant[key])) out.push(String(key));
   }
+  // Гарантия: своя у вида бывает другой (у видеокурса её не бывает вовсе), и тогда это
+  // переопределение, о котором критерий приёмки ТЗ велит сказать словами.
+  if (variant.warrantyMonths !== null && variant.warrantyMonths !== undefined && variant.warrantyMonths !== parent.warrantyMonths) {
+    out.push("warrantyMonths");
+  }
+  if (nonEmptyText(variant.warrantyTerms) && variant.warrantyTerms !== parent.warrantyTerms) out.push("warrantyTerms");
   return out;
 }
 

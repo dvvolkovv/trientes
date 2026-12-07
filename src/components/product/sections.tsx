@@ -451,3 +451,41 @@ export function RestrictionsSection({ v, set }: Base) {
     </section>
   );
 }
+
+/**
+ * Гарантия **производителя** (ТЗ WPP 12.6, слайс EJ). Блок `general`: правку доверяем
+ * тому же, кому доверены название, категория и группа ограничений — товароведу с
+ * открытым «описанием» срок гарантии не принадлежит.
+ *
+ * Месяцы, а не дни: мир меряет гарантию месяцами (12, 24), а возврат днями (14, 30), и
+ * общей единицы у них нет. Пусто — гарантии не названо; ноль гарантией не является.
+ */
+export function WarrantySection({ v, set }: Base) {
+  const t = useTranslations("cabinetProducts");
+  return (
+    <section className="space-y-2">
+      <span className={LABEL}>{t("warranty.heading")}</span>
+      <label className="block space-y-1">
+        <span className="block text-[11px] text-muted">{t("warranty.months")}</span>
+        <input
+          value={v.warrantyMonths}
+          onChange={(e) => set("warrantyMonths", e.target.value)}
+          inputMode="numeric"
+          placeholder="24"
+          className={`${INPUT} num`}
+        />
+      </label>
+      <label className="block space-y-1">
+        <span className="block text-[11px] text-muted">{t("warranty.terms")}</span>
+        <textarea
+          value={v.warrantyTerms}
+          onChange={(e) => set("warrantyTerms", e.target.value)}
+          rows={2}
+          maxLength={2000}
+          className={INPUT}
+        />
+      </label>
+      <p className="text-[11px] leading-snug text-muted">{t("warranty.note")}</p>
+    </section>
+  );
+}

@@ -49,6 +49,8 @@ export type PublicSlot = {
    */
   cancelCutoffHours: number | null;
   cancelPolicy: string | null;
+  /** Что продавец обещает при отмене **со своей стороны** (ТЗ WPP 12.6, слайс EJ). */
+  providerCancelTerms: string | null;
   /** Сколько человек ждёт освободившееся место. Ноль — очереди нет. */
   waiting: number;
 };
@@ -92,6 +94,7 @@ const SLOT_SELECT = {
       livePlatformCustom: true,
       cancelCutoffHours: true,
       cancelPolicy: true,
+      providerCancelTerms: true,
       company: {
         select: {
           id: true,
@@ -205,6 +208,7 @@ export async function readProductSchedule(
         instructorUsername: named ? (r.instructor?.username ?? null) : null,
         note: r.note,
         cancelCutoffHours: r.offer.cancelCutoffHours,
+        providerCancelTerms: r.offer.providerCancelTerms,
         cancelPolicy: r.offer.cancelPolicy,
         waiting: waitingOf.get(r.id) ?? 0,
       };
@@ -368,9 +372,14 @@ export async function readMyBookings(userId: string, take = 50) {
       status: true,
       cancelledBySeller: true,
       lateCancel: true,
+      // Перенос (слайс EJ): непустое поле означает «перенос уже был» — больше одного
+      // раза нельзя, и кнопки у такой записи нет вовсе (правило BI).
+      movedFromSlotId: true,
+      movedAt: true,
       slot: {
         select: {
           id: true,
+          offerId: true,
           startsAt: true,
           endsAt: true,
           timezone: true,
@@ -396,6 +405,10 @@ export async function readMyBookings(userId: string, take = 50) {
               // узнаёт о последствиях после.
               cancelCutoffHours: true,
               cancelPolicy: true,
+              // Что продавец обещает при отмене **со своей стороны** (слайс EJ): это
+              // читает тот, у кого занятие сняли, и читать он должен не причину, а
+              // обещание.
+              providerCancelTerms: true,
               company: { select: { id: true, displayName: true, logoUrl: true } },
             },
           },
@@ -522,4 +535,38 @@ export async function readBookingByTicket(hash: string) {
         : null,
     },
   };
+}
+
+/**
+ * Куда можно перенести запись (ТЗ WPP 12.6, слайс EJ): будущие живые занятия **того же
+ * предложения** со свободным местом. Один запрос на всю страницу, а не на строку:
+ * у человека до пятидесяти записей, и запрос на каждую рисовал бы кабинет вдвое дольше
+ * (дефект производительности AD).
+ *
+ * Отбор повторяет `rescheduleTargetAllowed`, но решающей проверкой остаётся она же в
+ * действии: условие запроса — её ускорение, а не вторая копия правила.
+ */
+export async function readRescheduleTargets(
+  bookings: readonly { id: string; slotId: string; offerId: string }[],
+  take = 10,
+): Promise<Map<string, { id: string; startsAt: Date; endsAt: Date; timezone: string }[]>> {
+  const out = new Map<string, { id: string; startsAt: Date; endsAt: Date; timezone: string }[]>();
+  const offerIds = [...new Set(bookings.map((b) => b.offerId))];
+  if (offerIds.length === 0) return out;
+  const slots = await prisma.classSlot.findMany({
+    where: { offerId: { in: offerIds }, status: "SCHEDULED", startsAt: { gt: new Date() } },
+    orderBy: { startsAt: "asc" },
+    select: { id: true, offerId: true, startsAt: true, endsAt: true, timezone: true, capacity: true, bookedSeats: true },
+    take: 200,
+  });
+  for (const b of bookings) {
+    const rows = slots
+      .filter((s) => s.offerId === b.offerId && s.id !== b.slotId)
+      // Ёмкость `null` — мест без ограничения (слайс DZ), и такое занятие годно всегда.
+      .filter((s) => s.capacity === null || s.capacity - s.bookedSeats > 0)
+      .slice(0, take)
+      .map((s) => ({ id: s.id, startsAt: s.startsAt, endsAt: s.endsAt, timezone: s.timezone }));
+    if (rows.length > 0) out.set(b.id, rows);
+  }
+  return out;
 }
