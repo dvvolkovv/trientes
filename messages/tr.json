@@ -2070,7 +2070,8 @@
       "classes": "Ders programı",
       "passes": "Geçişler",
       "reviews": "İncelemeler ve sorular",
-      "priceRequests": "Fiyat talepleri"
+      "priceRequests": "Fiyat talepleri",
+      "policies": "Pasaport politikaları"
     },
     "tileUnit": {
       "points": "{count} haritada",
@@ -2095,7 +2096,8 @@
       "classes": "yaklaşan",
       "passes": "aktif",
       "reviews": "inceleme",
-      "priceRequests": "açık"
+      "priceRequests": "açık",
+      "policies": "{count} şablon"
     },
     "tileEmpty": "henüz bir şey yok",
     "tileBadge": {
@@ -5376,7 +5378,8 @@
         "stock": "Uygunluk",
         "finish": "Önizle ve yayımla",
         "formats": "Biçimler",
-        "members": "Katılımcılar"
+        "members": "Katılımcılar",
+        "policy": "Politika"
       },
       "blocked": {
         "name": "Önce bir ad girin — adı olmayan bir pasaport kaydedilemez.",
@@ -5436,6 +5439,18 @@
       "members": {
         "hint": "Bu pasaportu doldurmaya yardımcı olması için güvendiğiniz bir şirketi davet edin — bir içerik ajansı, bir ürün yöneticisi, bir ortak. Sadece açtığınız blokları düzenlerler ve pasaportla ilgili başka hiçbir şey el değiştirmez.",
         "skip": "Bu adım isteğe bağlıdır: satıcıların çoğu pasaportu kendileri doldurur. Katılımcıları daha sonra pasaport sayfasından davet edebilirsiniz."
+      },
+      "policy": {
+        "hint": "Bir politika şablonu bu pasaportun ve teklifinizin ayarlarını önceden doldurur: satıcı erişimi, ülkeler, fiyat modu, cashback, garanti ve iadeler. Yalnızca ihtiyacınız olanı değiştirirsiniz",
+        "auto": "İşletme politikanızdaki gibi",
+        "autoNamed": "Şu anda yürürlükte: {name}",
+        "autoNone": "Varsayılan politikanız yok — hiçbir şey önceden doldurulmayacak",
+        "own": "Kendi şablonunuz",
+        "none": "Politika yok",
+        "noneHint": "Hiçbir şey önceden doldurulmaz; her alan boş kalır",
+        "fills": "Önceden doldurdukları",
+        "fillsEmpty": "Hiçbir şey: her alan yazdığınız gibi kalır.",
+        "note": "Şablon alanları doldurur; değerler düzenlemeniz için sizde kalır. Şablonu daha sonra değiştirmek, zaten oluşturulmuş pasaportlara dokunmaz."
       }
     },
     "audio": {
@@ -6288,7 +6303,9 @@
       "min_price_invalid": "Asgari fiyat yalnızca pazarlığa açık modlar için geçerlidir ve sıfırdan büyük bir sayı olmalıdır.",
       "reply_hours_invalid": "Yanıt süresi yalnızca pazarlığa açık modlar için geçerlidir ve 1 ile 720 saat arasında olmalıdır.",
       "from_qty_invalid": "Karışık mod, fiyatın hangi miktardan itibaren pazarlık edilebilir olacağını belirten miktarı gerektirir.",
-      "from_qty_unexpected": "Bu miktar yalnızca karışık moda aittir."
+      "from_qty_unexpected": "Bu miktar yalnızca karışık moda aittir.",
+      "cashback_forbidden": "İşletme politikanız tekliflerde cashback kullanımına izin vermiyor",
+      "cashback_out_of_range": "İşletme politikanız farklı bir cashback aralığına izin veriyor — oranı değiştirmeden önce politikayı kontrol edin"
     },
     "unitsForKind": "Bu türe uygun",
     "unitsAll": "Tüm birimler",
@@ -6808,7 +6825,10 @@
       "PRICE_REQUEST_ROUND": "Özel fiyat — karşı teklif",
       "PRICE_REQUEST_ACCEPTED": "Özel fiyat kabul edildi",
       "PRICE_REQUEST_REJECTED": "Özel fiyat reddedildi",
-      "PRICE_REQUEST_WITHDRAWN": "Özel fiyat talebi geri çekildi"
+      "PRICE_REQUEST_WITHDRAWN": "Özel fiyat talebi geri çekildi",
+      "POLICY_TEMPLATE_SAVED": "Pasaport politikası kaydedildi",
+      "POLICY_TEMPLATE_ARCHIVED": "Pasaport politikası arşivlendi",
+      "POLICY_TEMPLATE_RESTORED": "Pasaport politikası geri yüklendi"
     }
   },
   "cabinetTasks": {
@@ -10222,5 +10242,140 @@
         "currency_invalid": "Bilinmeyen para birimi."
       }
     }
+  },
+  "cabinetPolicies": {
+    "title": "Pasaport politikaları",
+    "subtitle": "Kuralları bir kez belirleyin ve yeni pasaportlar ile teklifler bunları miras alsın: şirket → kategori → pasaport → teklif.",
+    "whatItDoes": "Bir politika, zaten var olan alanları önceden doldurur — satıcı erişimi, ihracat kontrolü, fiyat modu ve para birimi, cashback, garanti, iade, iptal — ve tek bir gerçek sınır belirler: ekibinizin söz verebileceği cashback aralığı. Değerin kendisi kendi alanında kalır, bu nedenle onu okuyan her şey çalışmaya devam eder.",
+    "whatItDoesNot": "Politikayla ayarlanmayanlar: onay zincirlerini engelleme, çeviriler, herkese açık alan görünürlüğü, yeniden sipariş noktaları, API anahtarı kapsamları ve bildirim alıcıları — bunların her biri kendi bulunduğu yerde yönetilir. Diğer satıcılar için bir taban fiyat yoktur: perakende fiyatlarını denetlemiyoruz.",
+    "journalNote": "Ayarları düzenlemek şablon sürümünü yükseltir; önceki ayarlar şirket etkinlik günlüğünde tutulur. Daha önce oluşturulan pasaportlar, oluşturuldukları ayarları korur.",
+    "notSet": "Ayarlanmadı",
+    "ownHeading": "Şablonlarınız",
+    "ownEmpty": "Henüz şablon yok. Aşağıdaki hazır birinden başlayın veya kendi şablonunuzu oluşturun.",
+    "createOwn": "Şablon oluştur",
+    "newHeading": "Yeni politika şablonu",
+    "editHeading": "Politika şablonu",
+    "defaultMark": "Şirket varsayılanı",
+    "archivedMark": "Arşivlendi",
+    "versionMark": "v{version}",
+    "categoriesLine": "Şunun için varsayılan: {list}",
+    "passportsLine": "Bununla oluşturulan pasaportlar: {count}",
+    "summaryEmpty": "Hiçbir şey ayarlanmadı.",
+    "edit": "Düzenle",
+    "archive": "Arşivle",
+    "archiveConfirm": "Arşivlemek için tekrar basın",
+    "restore": "Geri yükle",
+    "presetHeading": "Hazır şablonlar",
+    "presetHint": "Dört hazır başlangıç noktası. Birini seçin ve size ait yeni bir şablon olarak açılır — kaydetmeden önce istediğiniz her şeyi değiştirin.",
+    "presetUse": "Başlangıç noktası olarak kullan →",
+    "preset": {
+      "retail": {
+        "name": "Perakende ürünleri",
+        "hint": "Açık satıcı erişimi, sabit fiyat, 14 gün iade"
+      },
+      "wholesale": {
+        "name": "Toptan, pazarlığa açık",
+        "hint": "İstek üzerine satıcı erişimi, pazarlığa açık fiyat, yanıt için 24 s"
+      },
+      "service": {
+        "name": "Hizmet veya kurs",
+        "hint": "Sabit fiyat, 24 s öncesine kadar ücretsiz iptal"
+      },
+      "export": {
+        "name": "İhracat kontrollü ürünler",
+        "hint": "Yalnızca yetkili bayiler, çift kullanımlı, lisans ve nihai kullanım beyanı"
+      }
+    },
+    "field": {
+      "sellerAccess": "Satıcı erişimi: {value}",
+      "priceMode": "Fiyat modu: {value}",
+      "currency": "Para birimi: {value}",
+      "replyHours": "Fiyat talebine {value} saat içinde yanıt",
+      "cashback": "Nakit iade oranı: {value}%",
+      "cashbackForbidden": "Nakit iadesine izin yok",
+      "cashbackRange": "Nakit iade {min}% ile {max}% arasında izinli",
+      "returnDays": "İade: {value} g",
+      "returnPolicy": "İade koşulları önceden doldurulmuş",
+      "warrantyMonths": "Garanti: {value} ay",
+      "warrantyTerms": "Garanti koşulları önceden doldurulmuş",
+      "cancelCutoff": "Ücretsiz iptal, {value} saat öncesine kadar",
+      "language": "Pasaport dili: {value}",
+      "exportDualUse": "İhracat sınıfı: çift kullanım",
+      "exportCodes": "Kontrol listesi kodları: {value}",
+      "exportBanned": "Satışın yasak olduğu yerler: {value}",
+      "exportReview": "Her talep şu konularda incelenir: {value}",
+      "exportLicense": "İhracat lisansı gerekli",
+      "exportKyc": "Alıcı kimlik doğrulaması gerekli",
+      "exportEndUse": "Nihai kullanım beyanı gerekli",
+      "minAge": "Asgari alıcı yaşı: {value}"
+    },
+    "form": {
+      "name": "Şablon adı",
+      "accessHeading": "Satıcı erişimi",
+      "priceHeading": "Fiyat",
+      "currency": "Para birimi",
+      "replyHours": "Yanıtlama süresi, saat",
+      "cashbackHeading": "Nakit iade",
+      "cashbackHint": "Varsayılan oran yeni tekliflere önceden doldurulur. Aralık gerçek bir sınırdır: ekibiniz bu sınırların dışında bir teklifi kaydedemez. Boş alan, politikanın bu konuda bir şey söylemediği anlamına gelir — sıfır değil",
+      "cashbackForbidden": "Cashback kesinlikle yasak",
+      "cashbackDefault": "Varsayılan oran, %",
+      "cashbackMin": "İzin verilen en düşük, %",
+      "cashbackMax": "İzin verilen en yüksek, %",
+      "termsHeading": "İade, garanti, iptal",
+      "returnDays": "İade günleri",
+      "warrantyMonths": "Garanti, ay",
+      "cancelCutoff": "Ücretsiz iptal, saat",
+      "returnPolicy": "İade koşulları",
+      "warrantyTerms": "Garanti koşulları",
+      "language": "Pasaport dili",
+      "exportHeading": "İhracat kontrolü",
+      "exportClass": {
+        "NORMAL": "Sıradan ürünler",
+        "DUAL_USE": "Çift kullanımlı ürünler"
+      },
+      "exportCodes": "Kontrol listesi kodları",
+      "exportBanned": "Bu ülkelerde satış yasak",
+      "exportReview": "Bu ülkeler için her talep incelenir",
+      "countrySearch": "Ülke adı veya kodu",
+      "export": {
+        "license": "İhracat lisansı gerekli",
+        "kyc": "Alıcı kimlik doğrulaması gerekli",
+        "endUse": "Nihai kullanım beyanı gerekli"
+      },
+      "minAge": "Minimum alıcı yaşı",
+      "assignHeading": "Nerede geçerli",
+      "isDefault": "Bu işletmenin yeni pasaportları için varsayılan",
+      "categoriesHint": "Bu şablonun varsayılan olacağı katalog kategorilerini seçin. Bir kategori bir şablona aittir.",
+      "save": "Şablonu kaydet",
+      "saving": "Kaydediliyor…",
+      "cancel": "İptal"
+    },
+    "error": {
+      "unauth": "Önce oturum açın.",
+      "forbidden": "Yalnızca işletme sahibi politikaları düzenler.",
+      "not_found": "Bu şablon yok.",
+      "no_change": "Değiştirilecek bir şey yok.",
+      "name_required": "Şablona bir ad verin.",
+      "name_taken": "Bu ada sahip bir şablonunuz zaten var.",
+      "too_many": "Şablon sınırına ulaştınız.",
+      "settings_empty": "En az bir şeyi ayarlayın: hiçbir şeyi doldurmayan bir şablon politika değildir.",
+      "category_taken": "Kategori zaten “{name}” şablonuna ait.",
+      "category_invalid": "Bilinmeyen kategori.",
+      "seller_access_invalid": "Listeden bir satıcı erişim modu seçin.",
+      "export_class_invalid": "Listeden bir dışa aktarma sınıfı seçin.",
+      "export_age_invalid": "Asgari yaş: 1 ile 120 arasında bir tam sayı.",
+      "country_overlap": "Bir ülke hem yasaklı hem de incelemede olamaz: bunlar tek bir soruya iki farklı yanıttır.",
+      "language_invalid": "Listeden bir dil seçin.",
+      "price_mode_invalid": "Listeden bir fiyat modu seçin.",
+      "currency_invalid": "Listeden bir para birimi seçin.",
+      "reply_hours_invalid": "Yanıt süresi (saat): 1 ile 720 arasında bir tam sayı.",
+      "cashback_invalid": "Geri ödeme oranı yüzde 0,1 ile 50 arasında olmalı.",
+      "cashback_range_invalid": "Geri ödeme aralığını kontrol edin: en düşük, en yüksekten büyük olamaz ve varsayılan oran bu aralık içinde olmalıdır.",
+      "warranty_invalid": "Garanti: ay cinsinden bir tam sayı ya da boş.",
+      "return_invalid": "İadeler: gün cinsinden bir tam sayı ya da boş.",
+      "cancel_cutoff_invalid": "Ücretsiz iptal: saat cinsinden bir tam sayı ya da boş.",
+      "failed": "Kaydedilemedi."
+    },
+    "archivedNote": "Arşivlendi: artık sunulmuyor ve şirket varsayılanı ile kategori atamaları temizlendi. Geri yüklemek bunları geri getirmez — ihtiyacınız varsa yeniden ayarlayın."
   }
 }

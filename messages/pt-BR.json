@@ -2070,7 +2070,8 @@
       "classes": "Agenda de aulas",
       "passes": "Cartões",
       "reviews": "Avaliações e perguntas",
-      "priceRequests": "Pedidos de cotação"
+      "priceRequests": "Pedidos de cotação",
+      "policies": "Políticas de passaporte"
     },
     "tileUnit": {
       "points": "{count} no mapa",
@@ -2095,7 +2096,8 @@
       "classes": "próximas",
       "passes": "ativos",
       "reviews": "avaliações",
-      "priceRequests": "abertos"
+      "priceRequests": "abertos",
+      "policies": "{count} modelos"
     },
     "tileEmpty": "ainda nada",
     "tileBadge": {
@@ -5376,7 +5378,8 @@
         "stock": "Disponibilidade",
         "finish": "Pré-visualizar e publicar",
         "formats": "Formatos",
-        "members": "Participantes"
+        "members": "Participantes",
+        "policy": "Política"
       },
       "blocked": {
         "name": "Digite um nome primeiro — um passaporte sem nome não pode ser salvo.",
@@ -5436,6 +5439,18 @@
       "members": {
         "hint": "Convide uma empresa de confiança para ajudar a preencher este passaporte — uma agência de conteúdo, um gerente de produto, um parceiro. Ela edita apenas os blocos que você liberar, e nada mais sobre o passaporte muda de mãos.",
         "skip": "Esta etapa é opcional: a maioria dos vendedores preenche o passaporte por conta própria. Você pode convidar participantes depois, na página do passaporte."
+      },
+      "policy": {
+        "hint": "Um modelo de política pré-preenche as configurações deste passaporte e da sua oferta: acesso do vendedor, países, modo de preço, cashback, garantia e devoluções. Você altera apenas o que precisar.",
+        "auto": "Como na sua política comercial",
+        "autoNamed": "Em vigor agora: {name}",
+        "autoNone": "Você não tem uma política padrão — nada será pré-preenchido",
+        "own": "Seu próprio modelo",
+        "none": "Sem política",
+        "noneHint": "Nada é pré-preenchido; todos os campos permanecem vazios",
+        "fills": "O que ele pré-preenche",
+        "fillsEmpty": "Nada: cada campo permanece como você o digitar.",
+        "note": "O modelo preenche os campos; os valores continuam sendo seus para editar. Alterar o modelo depois não afeta passaportes já criados."
       }
     },
     "audio": {
@@ -6288,7 +6303,9 @@
       "min_price_invalid": "O preço mínimo só se aplica aos modos negociáveis e deve ser um número maior que zero.",
       "reply_hours_invalid": "O prazo de resposta só se aplica aos modos negociáveis e deve ser de 1 a 720 horas.",
       "from_qty_invalid": "O modo misto precisa da quantidade a partir da qual o preço se torna negociável.",
-      "from_qty_unexpected": "Essa quantidade é apenas para o modo misto."
+      "from_qty_unexpected": "Essa quantidade é apenas para o modo misto.",
+      "cashback_forbidden": "Sua política comercial não permite cashback em ofertas.",
+      "cashback_out_of_range": "Sua política comercial permite uma faixa de cashback diferente — verifique a política antes de alterar a taxa."
     },
     "unitsForKind": "Compatível com este tipo",
     "unitsAll": "Todas as unidades",
@@ -6808,7 +6825,10 @@
       "PRICE_REQUEST_ROUND": "Preço especial — contraproposta",
       "PRICE_REQUEST_ACCEPTED": "Preço especial aceito",
       "PRICE_REQUEST_REJECTED": "Preço especial recusado",
-      "PRICE_REQUEST_WITHDRAWN": "Solicitação de preço especial retirada"
+      "PRICE_REQUEST_WITHDRAWN": "Solicitação de preço especial retirada",
+      "POLICY_TEMPLATE_SAVED": "Política do Passaporte salva",
+      "POLICY_TEMPLATE_ARCHIVED": "Política do Passaporte arquivada",
+      "POLICY_TEMPLATE_RESTORED": "Política do Passaporte restaurada"
     }
   },
   "cabinetTasks": {
@@ -10222,5 +10242,140 @@
         "currency_invalid": "Moeda desconhecida."
       }
     }
+  },
+  "cabinetPolicies": {
+    "title": "Políticas de passaporte",
+    "subtitle": "Defina as regras uma vez e deixe novos passaportes e ofertas herdarem: empresa → categoria → passaporte → oferta.",
+    "whatItDoes": "Uma política preenche previamente campos que já existem — acesso do vendedor, controle de exportação, modo de preço e moeda, cashback, garantia, devoluções, cancelamento — e define um único limite real: a faixa de cashback que sua equipe pode prometer. O valor em si permanece em seu próprio campo, então tudo que o lê continua funcionando.",
+    "whatItDoesNot": "Não é definido por política: bloquear cadeias de aprovação, traduções, visibilidade de campos públicos, pontos de reposição, escopos de chaves de API e destinatários de notificações — cada um deles é gerenciado onde está. Não há piso de preço para outros vendedores: não policiamos preços de varejo.",
+    "journalNote": "Editar as configurações eleva a versão do modelo; as configurações anteriores ficam registradas no log de atividades da empresa. Passaportes criados antes mantêm as configurações com as quais foram criados.",
+    "notSet": "Não definido",
+    "ownHeading": "Seus modelos",
+    "ownEmpty": "Ainda não há modelos. Comece por um pronto abaixo ou crie o seu.",
+    "createOwn": "Criar um modelo",
+    "newHeading": "Novo modelo de política",
+    "editHeading": "Modelo de política",
+    "defaultMark": "Padrão da empresa",
+    "archivedMark": "Arquivado",
+    "versionMark": "v{version}",
+    "categoriesLine": "Padrão para: {list}",
+    "passportsLine": "Passaportes criados com ele: {count}",
+    "summaryEmpty": "Nada definido.",
+    "edit": "Editar",
+    "archive": "Arquivar",
+    "archiveConfirm": "Pressione novamente para arquivar",
+    "restore": "Restaurar",
+    "presetHeading": "Modelos prontos",
+    "presetHint": "Quatro pontos de partida prontos. Escolha um e ele será aberto como um novo modelo seu — altere qualquer coisa antes de salvar.",
+    "presetUse": "Usar como ponto de partida →",
+    "preset": {
+      "retail": {
+        "name": "Produtos de varejo",
+        "hint": "Acesso aberto ao vendedor, preço fixo, devoluções em 14 dias"
+      },
+      "wholesale": {
+        "name": "Atacado, negociável",
+        "hint": "Acesso do vendedor sob solicitação, preço negociável, 24 h para responder"
+      },
+      "service": {
+        "name": "Serviço ou aula",
+        "hint": "Preço fixo, cancelamento gratuito até 24 h antes"
+      },
+      "export": {
+        "name": "Produtos com controle de exportação",
+        "hint": "Somente revendedores autorizados, duplo uso, licença e declaração de uso final"
+      }
+    },
+    "field": {
+      "sellerAccess": "Acesso do vendedor: {value}",
+      "priceMode": "Modo de preço: {value}",
+      "currency": "Moeda: {value}",
+      "replyHours": "Responder a uma solicitação de preço em até {value} h",
+      "cashback": "Taxa de cashback: {value}%",
+      "cashbackForbidden": "Cashback não permitido",
+      "cashbackRange": "Cashback permitido entre {min}% e {max}%",
+      "returnDays": "Devoluções: {value} d",
+      "returnPolicy": "Termos de devolução pré-preenchidos",
+      "warrantyMonths": "Garantia: {value} m",
+      "warrantyTerms": "Termos de garantia pré-preenchidos",
+      "cancelCutoff": "Cancelamento gratuito até {value} h antes",
+      "language": "Idioma do passaporte: {value}",
+      "exportDualUse": "Classe de exportação: duplo uso",
+      "exportCodes": "Códigos da lista de controle: {value}",
+      "exportBanned": "Vendas proibidas em: {value}",
+      "exportReview": "Cada solicitação analisada para: {value}",
+      "exportLicense": "Licença de exportação obrigatória",
+      "exportKyc": "Verificação de identidade do comprador obrigatória",
+      "exportEndUse": "Declaração de uso final obrigatória",
+      "minAge": "Idade mínima do comprador: {value}"
+    },
+    "form": {
+      "name": "Nome do modelo",
+      "accessHeading": "Acesso do vendedor",
+      "priceHeading": "Preço",
+      "currency": "Moeda",
+      "replyHours": "Horas para responder",
+      "cashbackHeading": "Cashback",
+      "cashbackHint": "A taxa padrão é pré-preenchida em novas ofertas. A faixa é um limite real: sua equipe não pode salvar uma oferta fora dela. Um campo vazio significa que a política não diz nada — não zero.",
+      "cashbackForbidden": "Cashback não é permitido de forma alguma",
+      "cashbackDefault": "Taxa padrão, %",
+      "cashbackMin": "Mínimo permitido, %",
+      "cashbackMax": "Máximo permitido, %",
+      "termsHeading": "Devoluções, garantia, cancelamento",
+      "returnDays": "Dias para devolução",
+      "warrantyMonths": "Garantia, meses",
+      "cancelCutoff": "Cancelamento gratuito, horas",
+      "returnPolicy": "Termos de devolução",
+      "warrantyTerms": "Termos de garantia",
+      "language": "Idioma do passaporte",
+      "exportHeading": "Controle de exportação",
+      "exportClass": {
+        "NORMAL": "Bens comuns",
+        "DUAL_USE": "Duplo uso"
+      },
+      "exportCodes": "Códigos da lista de controle",
+      "exportBanned": "Vendas proibidas nestes países",
+      "exportReview": "Cada solicitação analisada para estes países",
+      "countrySearch": "Nome ou código do país",
+      "export": {
+        "license": "Licença de exportação obrigatória",
+        "kyc": "Verificação de identidade do comprador obrigatória",
+        "endUse": "Declaração de uso final obrigatória"
+      },
+      "minAge": "Idade mínima do comprador",
+      "assignHeading": "Onde se aplica",
+      "isDefault": "Padrão para novos passaportes deste negócio",
+      "categoriesHint": "Escolha as categorias do catálogo para as quais este modelo será o padrão. Uma categoria pertence a um único modelo.",
+      "save": "Salvar modelo",
+      "saving": "Salvando…",
+      "cancel": "Cancelar"
+    },
+    "error": {
+      "unauth": "Faça login primeiro.",
+      "forbidden": "Apenas o proprietário da empresa edita as políticas.",
+      "not_found": "Este modelo não existe mais.",
+      "no_change": "Nada a alterar.",
+      "name_required": "Dê um nome ao modelo.",
+      "name_taken": "Você já tem um modelo com esse nome.",
+      "too_many": "Você atingiu o limite de modelos.",
+      "settings_empty": "Defina pelo menos um item: um modelo que não preenche nada não é uma política.",
+      "category_taken": "A categoria já pertence ao modelo “{name}”.",
+      "category_invalid": "Categoria desconhecida.",
+      "seller_access_invalid": "Escolha um modo de acesso do vendedor na lista.",
+      "export_class_invalid": "Escolha uma classe de exportação na lista.",
+      "export_age_invalid": "Idade mínima: um número inteiro de 1 a 120.",
+      "country_overlap": "Um país não pode ser ao mesmo tempo banido e em revisão: são duas respostas diferentes para a mesma pergunta.",
+      "language_invalid": "Escolha um idioma na lista.",
+      "price_mode_invalid": "Escolha um modo de preço na lista.",
+      "currency_invalid": "Escolha uma moeda na lista.",
+      "reply_hours_invalid": "Horas para responder: um número inteiro de 1 a 720.",
+      "cashback_invalid": "A taxa de cashback deve estar entre 0,1 e 50 por cento.",
+      "cashback_range_invalid": "Verifique a faixa de cashback: a menor não pode estar acima da maior e a taxa padrão deve estar dentro dela.",
+      "warranty_invalid": "Garantia: um número inteiro de meses ou vazio.",
+      "return_invalid": "Devoluções: um número inteiro de dias ou vazio.",
+      "cancel_cutoff_invalid": "Cancelamento gratuito: um número inteiro de horas ou vazio.",
+      "failed": "Não foi possível salvar."
+    },
+    "archivedNote": "Arquivado: não é mais oferecido, e seu padrão da empresa e atribuições de categoria foram removidos. Restaurar não os traz de volta — defina-os novamente se precisar."
   }
 }

@@ -27,6 +27,9 @@ import {
 } from "@/lib/mini/rules";
 import { countLiveMinis, photoList } from "@/lib/mini/read";
 import { moderateMini } from "@/lib/mini/moderate";
+import { readPolicyRows } from "@/lib/policies/read";
+import { policyForNewPassport } from "@/lib/policies/resolve";
+import { policyPassportPatch } from "@/lib/policies/apply";
 
 /** Свободный адрес паспорта — тот же приём, что при обычном заведении (BB). */
 async function freeProductSlug(name: string): Promise<string> {
@@ -349,6 +352,7 @@ export async function moveMiniToProduct(idRaw: unknown, companyIdRaw: unknown): 
   if (!can(gate.permissions, "products", "EDIT")) return { ok: false, reason: "forbidden" };
 
   const photos = photoList(row.photos);
+  const policyRows = await readPolicyRows(gate.id);
   const now = new Date();
   const slug = await freeProductSlug(row.title);
   const product = await prisma.$transaction(async (tx) => {
@@ -364,6 +368,9 @@ export async function moveMiniToProduct(idRaw: unknown, companyIdRaw: unknown): 
         description: row.description ?? row.title,
         photos: photos as unknown as Prisma.InputJsonValue,
         createdByCompanyId: gate.id,
+        // Политика предприятия (слайс ES): перенесённое объявление заводится по тем же
+        // умолчаниям, что паспорт, заведённый мастером.
+        ...policyPassportPatch(policyForNewPassport(policyRows, row.categoryKey)),
       },
       select: { id: true, slug: true },
     });

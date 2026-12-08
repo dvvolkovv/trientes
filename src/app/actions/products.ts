@@ -36,6 +36,9 @@ import { firstStep, splitChanges, stepsFor } from "@/lib/products/approval";
 import { readLiveApprovers } from "@/lib/products/approval-read";
 import { notifyBlockApproval } from "@/lib/products/approval-notify";
 import { resolveRubricAttach } from "@/lib/rubrics/attach";
+import { readPolicyRows } from "@/lib/policies/read";
+import { policyForNewPassport, policyFromChoice } from "@/lib/policies/resolve";
+import { policyPassportPatch } from "@/lib/policies/apply";
 
 type Fail = { ok: false; reason: string };
 const fail = (reason: string): Fail => ({ ok: false, reason });
@@ -171,7 +174,15 @@ export async function searchProductsToSell(companyId: string, q: string) {
   };
 }
 
-export async function createProduct(companyId: string, input: ProductInput) {
+export async function createProduct(
+  companyId: string,
+  input: ProductInput,
+  /**
+   * Выбор политики в мастере (ТЗ WPP 19.3, первый шаг создания). Не назван — политика
+   * выводится из цепочки предприятия: шаблон категории → умолчание (слайс ES).
+   */
+  policyChoice?: { templateId?: string | null; preset?: string | null } | null,
+) {
   const userId = await requireUser();
   if (!userId) return fail("unauth");
   const company = await editorCompany(companyId, userId);
@@ -219,10 +230,19 @@ export async function createProduct(companyId: string, input: ProductInput) {
   }
 
   const slug = await freeSlug(v.data.name);
+  // Политика паспорта (слайс ES). Она заполняет только то, чего в форме заведения нет —
+  // режим доступа продавцов и экспортный блок, — а запись «по какой политике заведено»
+  // ставится всегда: `Company.sellerAccessDefault` слайса EF обещал это умолчание в
+  // своём же комментарии и не читался ни одной строкой кода.
+  const policyRows = await readPolicyRows(companyId);
+  const policy = policyChoice
+    ? policyFromChoice(policyRows, policyChoice)
+    : policyForNewPassport(policyRows, v.data.category);
   const product = await prisma.product.create({
     data: {
       slug,
       createdByCompanyId: companyId,
+      ...policyPassportPatch(policy),
       name: v.data.name,
       kind: v.data.kind,
       brand: v.data.brand,

@@ -72,6 +72,12 @@ export const COMPANY_ACTIONS = [
   "OFFER_SAVED",
   "OFFER_STATUS_SET",
   "OFFER_DELETED",
+  // Слайс ES: шаблоны политик паспорта (ТЗ WPP 19.2–19.3). Правка настроек поднимает
+  // версию, а прежние настройки ложатся в `meta` этой же строки: журнал неизменяем и уже
+  // есть, своей таблицы версий не заводим (приём AQ).
+  "POLICY_TEMPLATE_SAVED",
+  "POLICY_TEMPLATE_ARCHIVED",
+  "POLICY_TEMPLATE_RESTORED",
   "CASHBACK_BASE_SET",
   "CASHBACK_CATEGORY_SET",
   "WAREHOUSE_CREATED",

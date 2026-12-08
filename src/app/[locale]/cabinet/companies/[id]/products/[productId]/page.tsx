@@ -26,6 +26,9 @@ import type { RequestCard } from "@/components/product/price-request-card";
 import { sellerAccessActor } from "@/lib/products/seller-access";
 import { readAccessQueue, readDealers, readSellerAccess } from "@/lib/products/seller-access-read";
 import { readProductHistory, readPendingRevisions } from "@/lib/products/read";
+import { readPolicyRows } from "@/lib/policies/read";
+import { policyForOffer } from "@/lib/policies/resolve";
+import { emptyOfferInitial } from "@/lib/products/offer-defaults";
 import { ProductForm } from "@/components/product/product-form";
 import { ProductWizard, type WizardTarget } from "@/components/product/wizard";
 import { readWarehouses } from "@/lib/warehouse/read";
@@ -227,6 +230,18 @@ export default async function CompanyProductEditor({
         readCompanyRates(company.id),
       ])
     : [[], [], null, null, null];
+
+  // Политика, из которой берутся умолчания **нового** предложения (слайс ES). Своя
+  // политика паспорта сильнее категории, но только своя: чужой стюард не вправе
+  // назначать нам валюту и режим цены.
+  const offerPolicy = product
+    ? policyForOffer(await readPolicyRows(company.id), company.id, {
+        policyId: product.policyId,
+        policyPreset: product.policyPreset,
+        policyVersion: product.policyVersion,
+        category: product.category,
+      })
+    : null;
 
   // Записанная ИИ-проверка (слайс DQ): страница её только читает — платный вызов на
   // отрисовку не делаем (правило BH «страницу не рисует сетевой запрос»).
@@ -689,7 +704,9 @@ export default async function CompanyProductEditor({
             classOffers={classOffers}
             taxRegime={company.taxRegime}
             countryCode={company.countryCode}
-            initial={{
+            initial={
+              offer
+                ? {
               price: offer ? String(offer.price) : "",
               currency: offer?.currency ?? "EUR",
               // Умолчание единицы — из типа позиции: у занятия это место, не штука.
@@ -739,7 +756,12 @@ export default async function CompanyProductEditor({
                 offer?.negotiateReplyHours === null || offer === null ? "" : String(offer.negotiateReplyHours),
               negotiateFromQty:
                 offer?.negotiateFromQty === null || offer === null ? "" : String(offer.negotiateFromQty),
-            }}
+                  }
+                : // Нового предложения ещё нет: умолчания даёт политика (слайс ES), и набор
+                  // один на мастер и эту страницу — вторая сборка разошлась бы с первой
+                  // (урок BX о двух сборках одной витрины).
+                  emptyOfferInitial({ kind: product.kind, policy: offerPolicy?.settings })
+            }
             scope={offerScope}
             licenseHold={licenseHold}
           />
@@ -1149,6 +1171,8 @@ async function ProductWizardScreen({
 
   const current = draft ?? sellRow;
   const rubricTree = await readRubricTree();
+  // Живые шаблоны политик (слайс ES): выбор из них — первый шаг создания (ТЗ 19.3).
+  const policies = (await readPolicyRows(company.id)).filter((r) => r.archivedAt === null);
   const [warehouses, offer, stock, classOffers, slotCount] = await Promise.all([
     readWarehouses(company.id, pointScope),
     current ? readOfferForCabinet(company.id, current.id) : null,
@@ -1202,6 +1226,7 @@ async function ProductWizardScreen({
           companyId={company.id}
           locale={locale}
           rubricTree={rubricTree}
+          policies={policies}
           companyName={company.displayName}
           // Полки первыми: шаг «Наличие» обещает покупателю «в наличии», а это считается
           // только по полкам (правило BC) — оптовый склад остаётся в списке.

@@ -23,6 +23,9 @@ import { notifyPassportEvent, stewardCompanyId } from "@/lib/products/notify";
 import { emitOfferPriceEvent } from "@/lib/automation/passport-emit";
 import { courseOfferAllowed } from "@/lib/courses/rules";
 import { actorExcludeUserId, actorMeta, actorUserId, type WriteActor } from "@/lib/write-actor";
+import { readPolicyRows } from "@/lib/policies/read";
+import { policyForLimits } from "@/lib/policies/resolve";
+import { cashbackLimits, cashbackWithinLimits } from "@/lib/policies/settings";
 
 export type OfferWriteFail = { ok: false; reason: string };
 export type OfferWriteOk = {
@@ -64,6 +67,8 @@ export async function writeOffer(input: {
       ownerCompanyId: true,
       createdByCompanyId: true,
       recallActiveAt: true,
+      // Категория — по ней выбирается шаблон политики предприятия (слайс ES).
+      category: true,
     },
   });
   // Снятый надзором или слитый паспорт предложения не принимает: цена встала бы на
@@ -119,8 +124,28 @@ export async function writeOffer(input: {
     // Цена, валюта и единица — чтобы сказать «цена изменилась» (слайс EO, ТЗ 16.3), а не
     // «предложение сохранено»: сохранение правил продажи ценой не является, и оповещение
     // о нём было бы шумом в чужой учётной системе.
-    select: { id: true, price: true, currency: true, unit: true },
+    // Прежняя ставка — чтобы предел политики (слайс ES) проверял только **меняющееся**
+    // значение: сузил владелец вилку, а у живого предложения стоит больше — продавец
+    // обязан остаться способным поправить цену.
+    select: { id: true, price: true, currency: true, unit: true, cashbackPercent: true },
   });
+
+  // Предел кэшбэка из политики предприятия (ТЗ WPP 19.2 «разрешён ли, диапазон», слайс
+  // ES). Стоит здесь, в единственной двери записи предложения, поэтому мимо него не
+  // пройдут ни форма, ни мастер, ни массовая загрузка DU, ни ключ API.
+  //
+  // Пределы берутся из **собственной** цепочки продавца, а не из политики паспорта:
+  // предел — правило организации своим сотрудникам, и выдать чужой организации власть над
+  // нашими ставками нельзя.
+  const limitRows = await readPolicyRows(companyId);
+  if (limitRows.length) {
+    const limits = cashbackLimits(policyForLimits(limitRows, product.category).settings);
+    const prevCashback = existed?.cashbackPercent === null || existed === null
+      ? null
+      : Number(existed.cashbackPercent);
+    const verdict = cashbackWithinLimits(v.value.cashbackPercent, prevCashback, limits);
+    if (!verdict.ok) return fail(verdict.reason);
+  }
 
   // Разрешение производителя на продажу (слайс EF, ТЗ WPP 9.2). Калитка стоит **перед
   // записью**, а не на экране: серверное действие вызывается прямым запросом (дыра BA), и

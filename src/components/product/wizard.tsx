@@ -21,6 +21,10 @@ import { ProductCardView } from "@/components/product/card-view";
 import { PublishPanel, type SimilarRow } from "@/components/product/publish-panel";
 import { hasBanned } from "@/lib/products/restrictions";
 import { OfferForm, type OfferInitial } from "@/components/offers/offer-form";
+import { emptyOfferInitial } from "@/lib/products/offer-defaults";
+import { PolicySummary } from "@/components/policies/summary";
+import { POLICY_PRESETS } from "@/lib/policies/presets";
+import { policyForNewPassport, policyFromChoice, type PolicyRow } from "@/lib/policies/resolve";
 import { createProductFormats, listProductFormats } from "@/app/actions/product-variants";
 import { FORMAT_ORDER, isProductFormat } from "@/lib/products/formats";
 import { MovementForm } from "@/components/warehouse/movement-form";
@@ -46,7 +50,7 @@ import {
   useProductMedia,
 } from "@/components/product/sections";
 import { AiCheckPanel, AiFindingsProvider, useAiCheck, type StoredAiCheck } from "@/components/product/ai-check";
-import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY, ADMIN_TILE_CHOICE } from "@/lib/admin-ui";
+import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY, ADMIN_FILTER_GRID, ADMIN_TILE_CHOICE } from "@/lib/admin-ui";
 import { MemberInviteForm } from "@/components/product/members-manager";
 import { findRubricById, rubricFields, type RubricNode } from "@/lib/rubrics/tree";
 import { MediaRightsConsent } from "@/components/media/rights-consent";
@@ -105,6 +109,7 @@ export function ProductWizard({
   slotCount,
   stockQty,
   rubricTree = [],
+  policies = [],
 }: {
   companyId: string;
   locale: string;
@@ -121,9 +126,12 @@ export function ProductWizard({
   stockQty: number;
   /** Живое дерево справочника рубрик (слайс DX). */
   rubricTree?: RubricNode[];
+  /** Живые шаблоны политик предприятия (слайс ES, ТЗ 19.3). */
+  policies?: PolicyRow[];
 }) {
   const t = useTranslations("cabinetProducts");
   const tp = useTranslations("products");
+  const tpol = useTranslations("cabinetPolicies");
   const router = useRouter();
 
   const target = sell ?? draft;
@@ -143,6 +151,13 @@ export function ProductWizard({
   const [pending, start] = useTransition();
   const [showPreview, setShowPreview] = useState(false);
   // Виды занятия (слайс DY): плитки выбора и уже заведённые виды этого паспорта.
+  /**
+   * Выбор политики (ТЗ 19.3), слайс ES. `auto` — «как в политике предприятия»: тогда
+   * выбор **не посылается**, и сервер решает цепочку сам, уже зная категорию (шаг
+   * категории идёт после шага политики). `none` — явное «без политики».
+   */
+  const [policyPick, setPolicyPick] = useState<"auto" | "none" | string>("auto");
+  const [policyApplied, setPolicyApplied] = useState(Boolean(draft));
   const [pickedFormats, setPickedFormats] = useState<string[]>([]);
   const [madeFormats, setMadeFormats] = useState<{ format: string; slug: string; id: string }[]>([]);
 
@@ -186,6 +201,34 @@ export function ProductWizard({
     canClasses: perms.classes,
     formatsAllowed: allowedFormats,
   });
+  // Действующая политика (слайс ES). У «как в политике предприятия» считаем ту же
+  // цепочку, что посчитает сервер: шаблон категории → умолчание предприятия. Поэтому
+  // человек видит на экране ровно то, что запишется.
+  const resolvedPolicy =
+    policyPick === "auto"
+      ? policyForNewPassport(policies, v.category)
+      : policyPick === "none"
+        ? policyFromChoice(policies, {})
+        : policyPick.startsWith("tpl:")
+          ? policyFromChoice(policies, { templateId: policyPick.slice(4) })
+          : policyFromChoice(policies, { preset: policyPick.slice(7) });
+
+  /** Что послать `createProduct`: `null` — «решай цепочкой», объект — названный выбор. */
+  function policyChoiceArg(): { templateId?: string | null; preset?: string | null } | null {
+    if (policyPick === "auto") return null;
+    if (policyPick === "none") return {};
+    if (policyPick.startsWith("tpl:")) return { templateId: policyPick.slice(4) };
+    return { preset: policyPick.slice(7) };
+  }
+
+  // Что значит «как в политике предприятия» прямо сейчас: названный шаблон, готовый
+  // шаблон или ничего. Молчаливое «авто» не говорит человеку, что именно подставится.
+  const autoResolved = policyForNewPassport(policies, v.category);
+  const autoNote =
+    autoResolved.templateName !== null
+      ? t("wizard.policy.autoNamed", { name: autoResolved.templateName })
+      : t("wizard.policy.autoNone");
+
   const position = stepPosition(steps, step);
   const blocker = stepBlocker(step, { name: v.name, passportId: passport?.id ?? null });
   const companyBase = `/${locale}/cabinet/companies/${companyId}`;
@@ -215,6 +258,24 @@ export function ProductWizard({
     }
     setStep(to);
   }
+
+  /**
+   * Шаблон заполняет форму **один раз**, на входе в «Основное»: к этому шагу уже известна
+   * категория (а значит и шаблон категории), а повторное применение затирало бы набранное
+   * человеком — «автор меняет только нужное» (ТЗ 19.3).
+   */
+  useEffect(() => {
+    if (step !== "basics" || policyApplied) return;
+    const s = resolvedPolicy.settings;
+    setPolicyApplied(true);
+    if (s.language === undefined && s.warrantyMonths === undefined && s.warrantyTerms === undefined) return;
+    setV((prev) => ({
+      ...prev,
+      ...(s.language === undefined ? {} : { language: s.language }),
+      ...(s.warrantyMonths === undefined ? {} : { warrantyMonths: String(s.warrantyMonths) }),
+      ...(s.warrantyTerms === undefined ? {} : { warrantyTerms: s.warrantyTerms }),
+    }));
+  }, [step, policyApplied, resolvedPolicy]);
 
   // Виды, заведённые раньше (возврат в черновик через `?draft=`): их надо показать, а не
   // предлагать завести второй раз.
@@ -285,7 +346,7 @@ export function ProductWizard({
       setSavedMark(false);
       const r = passport
         ? await updateProduct(companyId, passport.id, payload)
-        : await createProduct(companyId, payload);
+        : await createProduct(companyId, payload, policyChoiceArg());
       if (!r.ok) {
         if ("slug" in r && r.slug) setDuplicateSlug(r.slug as string);
         setError(r.reason);
@@ -344,7 +405,9 @@ export function ProductWizard({
     setMode("create");
     setV((prev) => ({ ...prev, gtin: code }));
     setFound([]);
-    setStep("kind");
+    // Первый шаг создания, а не «Тип позиции»: с слайса ES первым идёт выбор политики
+    // (ТЗ 19.3), и жёстко вписанный шаг его перескакивал.
+    setStep("policy");
   }
 
   /** «Проверить» у штрихкода на шаге «Основное»: тот же вопрос, что в полной форме. */
@@ -377,47 +440,10 @@ export function ProductWizard({
     setStep("offer");
   }
 
+  // Умолчания нового предложения — один набор на мастер и страницу паспорта
+  // (`emptyOfferInitial`), и политика заполняет его названными значениями.
   const offerInitial: OfferInitial =
-    offer ?? {
-      price: "",
-      currency: "EUR",
-      unit: unitsForKind(shownKind)[0],
-      cashbackPercent: "",
-      taxPercent: "",
-      saleRules: "",
-      shareSalesWithOwner: false,
-      onlineUrl: "",
-      passVisits: "",
-      passValidDays: "",
-      passAppliesToProductId: "",
-      livePlatform: "",
-      livePlatformCustom: "",
-      liveUrl: "",
-      liveOpensMin: "",
-      cancelCutoffHours: "",
-      cancelPolicy: "",
-      // Гарантия и возврат продавца (слайс EJ): пусто — обещания нет (не ноль).
-      warrantyMonths: "",
-      warrantyTerms: "",
-      returnDays: "",
-      returnPolicy: "",
-      providerCancelTerms: "",
-      courseAccessDays: "",
-      courseDeviceLimit: "",
-      status: "ACTIVE",
-      exists: false,
-      // Страны продаж (слайс EG): пусто — форма подставит страну предприятия, а
-      // пустой список в базе читается как она же.
-      sellCountries: [],
-      sellChannels: [],
-      // Режим цены (слайс ER): новое предложение заводится с фиксированной ценой —
-      // режим меняет сам продавец, а умолчание не должно ничего обещать покупателю.
-      priceMode: "FIXED",
-      priceTiers: [],
-      negotiateMinPrice: "",
-      negotiateReplyHours: "",
-      negotiateFromQty: "",
-    };
+    offer ?? emptyOfferInitial({ kind: shownKind, policy: resolvedPolicy.settings });
 
   const previewName = mode === "sell" ? sellRow?.name ?? "" : v.name;
   const previewKind = shownKind;
@@ -550,13 +576,56 @@ export function ProductWizard({
                   type="button"
                   onClick={() => {
                     setMode("create");
-                    setStep("kind");
+                    setStep("policy");
                   }}
                   className={ADMIN_BUTTON}
                 >
                   {t("wizard.find.createNew")}
                 </button>
               </div>
+            </div>
+          ) : null}
+
+          {/* Выбор политик (ТЗ WPP 19.3), слайс ES. Плитки, а не ряд подчёркнутых слов:
+              правило вида одно на кабинет (AN), и своего под этот шаг не заводим. */}
+          {step === "policy" ? (
+            <div className="space-y-4">
+              <p className="text-[13px] text-muted">{t("wizard.policy.hint")}</p>
+              <div className={ADMIN_FILTER_GRID}>
+                {[
+                  { key: "auto", label: t("wizard.policy.auto"), note: autoNote },
+                  ...policies.map((row) => ({
+                    key: `tpl:${row.id}`,
+                    // Своё имя шаблона — слова продавца, и машинно они не переводятся.
+                    label: row.name,
+                    note: t("wizard.policy.own"),
+                  })),
+                  ...POLICY_PRESETS.map((key) => ({
+                    key: `preset:${key}`,
+                    label: tpol(`preset.${key}.name`),
+                    note: tpol(`preset.${key}.hint`),
+                  })),
+                  { key: "none", label: t("wizard.policy.none"), note: t("wizard.policy.noneHint") },
+                ].map((opt) => (
+                  <button
+                    key={opt.key}
+                    type="button"
+                    onClick={() => setPolicyPick(opt.key as typeof policyPick)}
+                    aria-pressed={policyPick === opt.key}
+                    className={`${ADMIN_TILE_CHOICE} ${policyPick === opt.key ? "border-accent" : ""}`}
+                  >
+                    <span className="text-[13px] font-semibold">{opt.label}</span>
+                    <span className="mt-1 block text-[11px] text-muted">{opt.note}</span>
+                  </button>
+                ))}
+              </div>
+              <div className="rounded-md border border-hairline p-3">
+                <div className="mb-2 text-[11px] uppercase tracking-[0.2em] text-muted">
+                  {t("wizard.policy.fills")}
+                </div>
+                <PolicySummary settings={resolvedPolicy.settings} empty={t("wizard.policy.fillsEmpty")} />
+              </div>
+              <p className="text-[11px] text-muted">{t("wizard.policy.note")}</p>
             </div>
           ) : null}
 

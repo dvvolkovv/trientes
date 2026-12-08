@@ -2070,7 +2070,8 @@
       "classes": "Raspored termina",
       "passes": "Propusnice",
       "reviews": "Recenzije i pitanja",
-      "priceRequests": "Zahtjevi za cijenu"
+      "priceRequests": "Zahtjevi za cijenu",
+      "policies": "Politike putovnica"
     },
     "tileUnit": {
       "points": "{count} na karti",
@@ -2095,7 +2096,8 @@
       "classes": "nadolazeće",
       "passes": "aktivno",
       "reviews": "recenzije",
-      "priceRequests": "otvoreno"
+      "priceRequests": "otvoreno",
+      "policies": "{count} predložaka"
     },
     "tileEmpty": "još ništa",
     "tileBadge": {
@@ -5376,7 +5378,8 @@
         "stock": "Dostupnost",
         "finish": "Pregled i objava",
         "formats": "Formati",
-        "members": "Sudionici"
+        "members": "Sudionici",
+        "policy": "Politika"
       },
       "blocked": {
         "name": "Prvo unijeti naziv — putovnicu bez njega nije moguće spremiti.",
@@ -5436,6 +5439,18 @@
       "members": {
         "hint": "Pozovite tvrtku kojoj vjerujete da pomogne ispuniti ovu putovnicu — sadržajnu agenciju, voditelja proizvoda, partnera. Uređuju samo blokove koje otvorite, a ništa drugo u vezi s putovnicom ne mijenja vlasnika.",
         "skip": "Ovaj je korak opcionalan: većina prodavatelja putovnicu ispunjava sama. Sudionike možete pozvati kasnije sa stranice putovnice."
+      },
+      "policy": {
+        "hint": "Predložak politike unaprijed ispunjava postavke ove putovnice i vaše ponude: pristup prodavača, zemlje, način određivanja cijene, cashback, jamstvo i povrate. Promijenite samo što trebate",
+        "auto": "Kao u vašoj poslovnoj politici",
+        "autoNamed": "Trenutno na snazi: {name}",
+        "autoNone": "Nemate zadanu politiku — ništa neće biti unaprijed ispunjeno",
+        "own": "Vlastiti predložak",
+        "none": "Bez politike",
+        "noneHint": "Ništa nije unaprijed ispunjeno; sva polja ostaju prazna",
+        "fills": "Što unaprijed ispunjava",
+        "fillsEmpty": "Ništa: svako polje ostaje onako kako ga upišete.",
+        "note": "Predložak ispunjava polja; vrijednosti i dalje možete uređivati. Naknadna promjena predloška ne utječe na već izrađene putovnice."
       }
     },
     "audio": {
@@ -6288,7 +6303,9 @@
       "min_price_invalid": "Minimalna cijena vrijedi samo za pregovaračke načine i mora biti broj veći od nule.",
       "reply_hours_invalid": "Vrijeme odgovora vrijedi samo za pregovaračke načine i mora biti od 1 do 720 sati.",
       "from_qty_invalid": "Mješoviti način treba količinu od koje cijena postaje predmet pregovora.",
-      "from_qty_unexpected": "Ta količina pripada samo mješovitom načinu."
+      "from_qty_unexpected": "Ta količina pripada samo mješovitom načinu.",
+      "cashback_forbidden": "Vaša poslovna politika ne dopušta povrat novca na ponude.",
+      "cashback_out_of_range": "Vaša poslovna politika dopušta drukčiji raspon povrata novca — provjerite politiku prije promjene stope."
     },
     "unitsForKind": "Odgovara ovoj vrsti",
     "unitsAll": "Sve jedinice",
@@ -6808,7 +6825,10 @@
       "PRICE_REQUEST_ROUND": "Posebna cijena — protuponuda",
       "PRICE_REQUEST_ACCEPTED": "Posebna cijena dogovorena",
       "PRICE_REQUEST_REJECTED": "Posebna cijena odbijena",
-      "PRICE_REQUEST_WITHDRAWN": "Zahtjev za posebnu cijenu povučen"
+      "PRICE_REQUEST_WITHDRAWN": "Zahtjev za posebnu cijenu povučen",
+      "POLICY_TEMPLATE_SAVED": "Pravila putovnice spremljena",
+      "POLICY_TEMPLATE_ARCHIVED": "Pravila putovnice arhivirana",
+      "POLICY_TEMPLATE_RESTORED": "Pravila putovnice obnovljena"
     }
   },
   "cabinetTasks": {
@@ -10222,5 +10242,140 @@
         "currency_invalid": "Nepoznata valuta."
       }
     }
+  },
+  "cabinetPolicies": {
+    "title": "Pravila putovnica",
+    "subtitle": "Postavite pravila jednom i neka ih nove putovnice i ponude naslijede: tvrtka → kategorija → putovnica → ponuda.",
+    "whatItDoes": "Pravilo unaprijed popunjava već postojeća polja — pristup prodavača, kontrolu izvoza, način određivanja cijene i valutu, cashback, jamstvo, povrate, otkazivanje — i postavlja jedno stvarno ograničenje: raspon cashbacka koji vaš tim smije obećati. Sama vrijednost ostaje u svom vlastitom polju, tako da sve što je čita nastavlja raditi",
+    "whatItDoesNot": "Pravilo ne postavlja: lance odobravanja blokova, prijevode, vidljivost javnih polja, točke ponovne narudžbe, opsege API ključeva i primatelje obavijesti — svakim se od njih upravlja ondje gdje se nalazi. Ne postoji minimalna cijena za druge prodavače: ne nadziremo maloprodajne cijene",
+    "journalNote": "Uređivanje postavki povećava verziju predloška; prethodne se postavke čuvaju u dnevniku aktivnosti tvrtke. Ranije izrađene putovnice zadržavaju postavke s kojima su izrađene.",
+    "notSet": "Nije postavljeno",
+    "ownHeading": "Vaši predlošci",
+    "ownEmpty": "Još nema predložaka. Započnite s gotovim u nastavku ili izradite vlastiti.",
+    "createOwn": "Izraditi predložak",
+    "newHeading": "Novi predložak pravila",
+    "editHeading": "Predložak pravila",
+    "defaultMark": "Zadano za tvrtku",
+    "archivedMark": "Arhivirano",
+    "versionMark": "v{version}",
+    "categoriesLine": "Zadano za: {list}",
+    "passportsLine": "Putovnice izrađene s njime: {count}",
+    "summaryEmpty": "Ništa nije postavljeno.",
+    "edit": "Urediti",
+    "archive": "Arhivirati",
+    "archiveConfirm": "Pritisnite ponovno za arhiviranje",
+    "restore": "Obnoviti",
+    "presetHeading": "Gotovi predlošci",
+    "presetHint": "Četiri gotove početne točke. Odaberite jednu i otvorit će se kao vaš novi predložak — promijenite što god želite prije spremanja.",
+    "presetUse": "Upotrijebiti kao početnu točku →",
+    "preset": {
+      "retail": {
+        "name": "Maloprodajna roba",
+        "hint": "Otvoren pristup za prodavače, fiksna cijena, povrat u roku od 14 dana"
+      },
+      "wholesale": {
+        "name": "Veleprodaja, po dogovoru",
+        "hint": "Pristup prodavača na zahtjev, cijena po dogovoru, 24 h za odgovor"
+      },
+      "service": {
+        "name": "Usluga ili tečaj",
+        "hint": "Fiksna cijena, besplatno otkazivanje do 24 h prije"
+      },
+      "export": {
+        "name": "Roba pod izvoznom kontrolom",
+        "hint": "Samo ovlašteni distributeri, dvojna namjena, licenca i izjava o krajnjoj uporabi"
+      }
+    },
+    "field": {
+      "sellerAccess": "Pristup prodavatelja: {value}",
+      "priceMode": "Način određivanja cijene: {value}",
+      "currency": "Valuta: {value}",
+      "replyHours": "Odgovoriti na zahtjev za cijenu u roku od {value} h",
+      "cashback": "Stopa cashbacka: {value}%",
+      "cashbackForbidden": "Cashback nije dopušten",
+      "cashbackRange": "Cashback dopušten između {min}% i {max}%",
+      "returnDays": "Povrati: {value} d",
+      "returnPolicy": "Uvjeti povrata unaprijed popunjeni",
+      "warrantyMonths": "Jamstvo: {value} mj",
+      "warrantyTerms": "Uvjeti jamstva unaprijed popunjeni",
+      "cancelCutoff": "Besplatno otkazivanje do {value} h prije",
+      "language": "Jezik putovnice: {value}",
+      "exportDualUse": "Izvozna klasa: dvojna namjena",
+      "exportCodes": "Kodovi kontrolnog popisa: {value}",
+      "exportBanned": "Prodaja zabranjena u: {value}",
+      "exportReview": "Svaki zahtjev se pregledava za: {value}",
+      "exportLicense": "Potrebna izvozna dozvola",
+      "exportKyc": "Potrebna provjera identiteta kupca",
+      "exportEndUse": "Potrebna izjava o krajnjoj uporabi",
+      "minAge": "Minimalna dob kupca: {value}"
+    },
+    "form": {
+      "name": "Naziv predloška",
+      "accessHeading": "Pristup prodavatelja",
+      "priceHeading": "Cijena",
+      "currency": "Valuta",
+      "replyHours": "Sati za odgovor",
+      "cashbackHeading": "Povrat novca",
+      "cashbackHint": "Zadana stopa se unaprijed popunjava u nove ponude. Raspon je stvarno ograničenje: vaš tim ne može spremiti ponudu izvan njega. Prazno polje znači da politika o tome ništa ne govori — nije nula.",
+      "cashbackForbidden": "Cashback uopće nije dopušten",
+      "cashbackDefault": "Zadana stopa, %",
+      "cashbackMin": "Najniže dopušteno, %",
+      "cashbackMax": "Najviše dopušteno, %",
+      "termsHeading": "Povrat, jamstvo, otkazivanje",
+      "returnDays": "Dani za povrat",
+      "warrantyMonths": "Jamstvo, mjeseci",
+      "cancelCutoff": "Besplatno otkazivanje, sati",
+      "returnPolicy": "Uvjeti povrata",
+      "warrantyTerms": "Uvjeti jamstva",
+      "language": "Jezik putovnice",
+      "exportHeading": "Kontrola izvoza",
+      "exportClass": {
+        "NORMAL": "Obična roba",
+        "DUAL_USE": "Dvojna namjena"
+      },
+      "exportCodes": "Kodovi kontrolnog popisa",
+      "exportBanned": "Prodaja zabranjena u ovim državama",
+      "exportReview": "Svaki zahtjev se pregledava za ove države",
+      "countrySearch": "Naziv ili kod države",
+      "export": {
+        "license": "Potrebna izvozna dozvola",
+        "kyc": "Potrebna provjera identiteta kupca",
+        "endUse": "Potrebna izjava o krajnjoj uporabi"
+      },
+      "minAge": "Minimalna dob kupca",
+      "assignHeading": "Gdje se primjenjuje",
+      "isDefault": "Zadano za nove putovnice ovog poduzeća",
+      "categoriesHint": "Odabrati kategorije kataloga za koje je ovaj predložak zadan. Jedna kategorija pripada jednom predlošku.",
+      "save": "Spremi predložak",
+      "saving": "Spremanje…",
+      "cancel": "Odustani"
+    },
+    "error": {
+      "unauth": "Najprije se prijavite.",
+      "forbidden": "Samo vlasnik poslovnog profila uređuje pravila.",
+      "not_found": "Ovaj predložak više ne postoji.",
+      "no_change": "Ništa za promijeniti.",
+      "name_required": "Dodijelite naziv predlošku.",
+      "name_taken": "Već imate predložak s tim nazivom.",
+      "too_many": "Dosegli ste ograničenje broja predložaka.",
+      "settings_empty": "Postavite barem jednu stavku: predložak koji ništa ne popunjava nije pravilo.",
+      "category_taken": "Kategorija već pripada predlošku “{name}”.",
+      "category_invalid": "Nepoznata kategorija.",
+      "seller_access_invalid": "Odaberite način pristupa prodavatelja s popisa.",
+      "export_class_invalid": "Odaberite izvoznu klasu s popisa.",
+      "export_age_invalid": "Minimalna dob: cijeli broj od 1 do 120.",
+      "country_overlap": "Država ne može biti i zabranjena i na provjeri: to su dva različita odgovora na jedno pitanje.",
+      "language_invalid": "Odaberite jezik s popisa.",
+      "price_mode_invalid": "Odaberite način određivanja cijene s popisa.",
+      "currency_invalid": "Odaberite valutu s popisa.",
+      "reply_hours_invalid": "Sati za odgovor: cijeli broj od 1 do 720.",
+      "cashback_invalid": "Stopa povrata novca mora biti između 0,1 i 50 posto.",
+      "cashback_range_invalid": "Provjerite raspon povrata novca: najniža vrijednost ne može biti iznad najviše, a zadana stopa mora biti unutar raspona.",
+      "warranty_invalid": "Jamstvo: cijeli broj mjeseci ili prazno.",
+      "return_invalid": "Povrati: cijeli broj dana ili prazno.",
+      "cancel_cutoff_invalid": "Besplatno otkazivanje: cijeli broj sati ili prazno.",
+      "failed": "Spremanje nije uspjelo."
+    },
+    "archivedNote": "Arhivirano: više se ne nudi, a zadana postavka tvrtke i dodjele kategorija su uklonjene. Obnavljanje ih ne vraća — postavite ih ponovno ako su vam potrebne."
   }
 }

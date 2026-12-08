@@ -2070,7 +2070,8 @@
       "classes": "Class schedule",
       "passes": "Passes",
       "reviews": "Reviews and questions",
-      "priceRequests": "Price requests"
+      "priceRequests": "Price requests",
+      "policies": "Passport policies"
     },
     "tileUnit": {
       "points": "{count} on the map",
@@ -2095,7 +2096,8 @@
       "classes": "upcoming",
       "passes": "active",
       "reviews": "reviews",
-      "priceRequests": "open"
+      "priceRequests": "open",
+      "policies": "{count} templates"
     },
     "tileEmpty": "nothing yet",
     "tileBadge": {
@@ -5376,7 +5378,8 @@
         "stock": "Availability",
         "finish": "Preview and publish",
         "formats": "Formats",
-        "members": "Participants"
+        "members": "Participants",
+        "policy": "Policy"
       },
       "blocked": {
         "name": "Enter a name first — a passport without one cannot be saved.",
@@ -5436,6 +5439,18 @@
       "members": {
         "hint": "Invite a company you trust to help fill in this passport — a content agency, a product manager, a partner. They edit only the blocks you open, and nothing else about the passport changes hands.",
         "skip": "This step is optional: most sellers fill the passport in themselves. You can invite participants later from the passport page."
+      },
+      "policy": {
+        "hint": "A policy template pre-fills the settings of this passport and of your offer: seller access, countries, price mode, cashback, warranty and returns. You change only what you need.",
+        "auto": "As in your business policy",
+        "autoNamed": "In effect now: {name}",
+        "autoNone": "You have no default policy — nothing will be pre-filled",
+        "own": "Your own template",
+        "none": "No policy",
+        "noneHint": "Nothing is pre-filled; every field stays empty",
+        "fills": "What it pre-fills",
+        "fillsEmpty": "Nothing: every field stays as you type it.",
+        "note": "The template fills the fields; the values stay yours to edit. Changing the template later does not touch passports already created."
       }
     },
     "audio": {
@@ -6288,7 +6303,9 @@
       "min_price_invalid": "The minimum price fits negotiable modes only, and must be a number above zero.",
       "reply_hours_invalid": "The reply time fits negotiable modes only, and must be 1 to 720 hours.",
       "from_qty_invalid": "The mixed mode needs the quantity from which the price becomes negotiable.",
-      "from_qty_unexpected": "That quantity belongs to the mixed mode only."
+      "from_qty_unexpected": "That quantity belongs to the mixed mode only.",
+      "cashback_forbidden": "Your business policy does not allow cashback on offers.",
+      "cashback_out_of_range": "Your business policy allows a different cashback range — check the policy before changing the rate."
     },
     "unitsForKind": "Fits this type",
     "unitsAll": "All units",
@@ -6808,7 +6825,10 @@
       "PRICE_REQUEST_ROUND": "Special price — counter-offer",
       "PRICE_REQUEST_ACCEPTED": "Special price agreed",
       "PRICE_REQUEST_REJECTED": "Special price declined",
-      "PRICE_REQUEST_WITHDRAWN": "Special price request withdrawn"
+      "PRICE_REQUEST_WITHDRAWN": "Special price request withdrawn",
+      "POLICY_TEMPLATE_SAVED": "Passport policy saved",
+      "POLICY_TEMPLATE_ARCHIVED": "Passport policy archived",
+      "POLICY_TEMPLATE_RESTORED": "Passport policy restored"
     }
   },
   "cabinetTasks": {
@@ -10222,5 +10242,140 @@
         "currency_invalid": "Unknown currency."
       }
     }
+  },
+  "cabinetPolicies": {
+    "title": "Passport policies",
+    "subtitle": "Set the rules once and let new passports and offers inherit them: company → category → passport → offer.",
+    "whatItDoes": "A policy pre-fills fields that already exist — seller access, export control, price mode and currency, cashback, warranty, returns, cancellation — and sets one real limit: the cashback range your team may promise. The value itself stays in its own field, so everything that reads it keeps working.",
+    "whatItDoesNot": "Not set by policy: block approval chains, translations, public-field visibility, reorder points, API key scopes and notification recipients — each of those is managed where it lives. There is no price floor for other sellers: we do not police retail prices.",
+    "journalNote": "Editing the settings raises the template version; the previous settings are kept in the company activity log. Passports created earlier keep the settings they were created with.",
+    "notSet": "Not set",
+    "ownHeading": "Your templates",
+    "ownEmpty": "No templates yet. Start from a ready-made one below, or create your own.",
+    "createOwn": "Create a template",
+    "newHeading": "New policy template",
+    "editHeading": "Policy template",
+    "defaultMark": "Company default",
+    "archivedMark": "Archived",
+    "versionMark": "v{version}",
+    "categoriesLine": "Default for: {list}",
+    "passportsLine": "Passports created with it: {count}",
+    "summaryEmpty": "Nothing set.",
+    "edit": "Edit",
+    "archive": "Archive",
+    "archiveConfirm": "Press again to archive",
+    "restore": "Restore",
+    "presetHeading": "Ready-made templates",
+    "presetHint": "Four ready-made starting points. Pick one and it opens as a new template of yours — change anything before saving.",
+    "presetUse": "Use as a starting point →",
+    "preset": {
+      "retail": {
+        "name": "Retail goods",
+        "hint": "Open seller access, fixed price, 14-day returns"
+      },
+      "wholesale": {
+        "name": "Wholesale, negotiable",
+        "hint": "Seller access by request, negotiable price, 24 h to reply"
+      },
+      "service": {
+        "name": "Service or class",
+        "hint": "Fixed price, free cancellation up to 24 h before"
+      },
+      "export": {
+        "name": "Export-controlled goods",
+        "hint": "Authorised dealers only, dual use, licence and end-use statement"
+      }
+    },
+    "field": {
+      "sellerAccess": "Seller access: {value}",
+      "priceMode": "Price mode: {value}",
+      "currency": "Currency: {value}",
+      "replyHours": "Reply to a price request within {value} h",
+      "cashback": "Cashback rate: {value}%",
+      "cashbackForbidden": "Cashback not allowed",
+      "cashbackRange": "Cashback allowed between {min}% and {max}%",
+      "returnDays": "Returns: {value} d",
+      "returnPolicy": "Return terms pre-filled",
+      "warrantyMonths": "Warranty: {value} mo",
+      "warrantyTerms": "Warranty terms pre-filled",
+      "cancelCutoff": "Free cancellation up to {value} h before",
+      "language": "Passport language: {value}",
+      "exportDualUse": "Export class: dual use",
+      "exportCodes": "Control list codes: {value}",
+      "exportBanned": "Sales banned in: {value}",
+      "exportReview": "Each request reviewed for: {value}",
+      "exportLicense": "Export licence required",
+      "exportKyc": "Buyer identity check required",
+      "exportEndUse": "End-use statement required",
+      "minAge": "Minimum buyer age: {value}"
+    },
+    "form": {
+      "name": "Template name",
+      "accessHeading": "Seller access",
+      "priceHeading": "Price",
+      "currency": "Currency",
+      "replyHours": "Hours to reply",
+      "cashbackHeading": "Cashback",
+      "cashbackHint": "The default rate is pre-filled into new offers. The range is a real limit: your team cannot save an offer outside it. An empty field means the policy says nothing — not zero.",
+      "cashbackForbidden": "Cashback is not allowed at all",
+      "cashbackDefault": "Default rate, %",
+      "cashbackMin": "Lowest allowed, %",
+      "cashbackMax": "Highest allowed, %",
+      "termsHeading": "Returns, warranty, cancellation",
+      "returnDays": "Return days",
+      "warrantyMonths": "Warranty, months",
+      "cancelCutoff": "Free cancellation, hours",
+      "returnPolicy": "Return terms",
+      "warrantyTerms": "Warranty terms",
+      "language": "Passport language",
+      "exportHeading": "Export control",
+      "exportClass": {
+        "NORMAL": "Ordinary goods",
+        "DUAL_USE": "Dual use"
+      },
+      "exportCodes": "Control list codes",
+      "exportBanned": "Sales banned in these countries",
+      "exportReview": "Every request reviewed for these countries",
+      "countrySearch": "Country name or code",
+      "export": {
+        "license": "Export licence required",
+        "kyc": "Buyer identity check required",
+        "endUse": "End-use statement required"
+      },
+      "minAge": "Minimum buyer age",
+      "assignHeading": "Where it applies",
+      "isDefault": "Default for new passports of this business",
+      "categoriesHint": "Pick the catalogue categories this template is the default for. One category belongs to one template.",
+      "save": "Save template",
+      "saving": "Saving…",
+      "cancel": "Cancel"
+    },
+    "error": {
+      "unauth": "Sign in first.",
+      "forbidden": "Only the business owner edits policies.",
+      "not_found": "This template is gone.",
+      "no_change": "Nothing to change.",
+      "name_required": "Give the template a name.",
+      "name_taken": "You already have a template with this name.",
+      "too_many": "You have reached the limit of templates.",
+      "settings_empty": "Set at least one thing: a template that fills nothing is not a policy.",
+      "category_taken": "Category already belongs to the template “{name}”.",
+      "category_invalid": "Unknown category.",
+      "seller_access_invalid": "Pick a seller access mode from the list.",
+      "export_class_invalid": "Pick an export class from the list.",
+      "export_age_invalid": "Minimum age: a whole number from 1 to 120.",
+      "country_overlap": "A country cannot be both banned and reviewed: these are two different answers to one question.",
+      "language_invalid": "Pick a language from the list.",
+      "price_mode_invalid": "Pick a price mode from the list.",
+      "currency_invalid": "Pick a currency from the list.",
+      "reply_hours_invalid": "Hours to reply: a whole number from 1 to 720.",
+      "cashback_invalid": "The cashback rate must be between 0.1 and 50 percent.",
+      "cashback_range_invalid": "Check the cashback range: the lowest cannot be above the highest, and the default rate must sit inside it.",
+      "warranty_invalid": "Warranty: a whole number of months, or empty.",
+      "return_invalid": "Returns: a whole number of days, or empty.",
+      "cancel_cutoff_invalid": "Free cancellation: a whole number of hours, or empty.",
+      "failed": "Could not save."
+    },
+    "archivedNote": "Archived: it is no longer offered, and its company default and category assignments were cleared. Restoring does not bring them back — set them again if you need them."
   }
 }

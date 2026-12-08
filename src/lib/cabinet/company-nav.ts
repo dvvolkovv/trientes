@@ -109,6 +109,10 @@ export const COMPANY_TILES: CompanyTileDef[] = [
   // Автоматизация (слайс CO, ТЗ 6.7). Группа «порядок»: правило — это распорядок
   // работы, а не витрина. Исходящие оповещения внутри страницы видит только владелец.
   { key: "automation", group: "order", icon: "⚙️", section: "automation", path: "automation" },
+  // Политики паспорта (слайс ES, ТЗ WPP 19). Группа «порядок»: политика — распорядок
+  // работы, как автоматизация CO, а не витрина. Только владельцу: политика ставит предел
+  // носителю `pricing: EDIT`, и правь её он сам — поднял бы себе потолок (запрет AS).
+  { key: "policies", group: "order", icon: "📐", section: "card", path: "policies", ownerOnly: true },
   { key: "journal", group: "order", icon: "🧾", section: "card", path: "journal", ownerOnly: true },
 ];
 

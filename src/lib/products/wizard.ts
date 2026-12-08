@@ -17,6 +17,11 @@ import { kindSpec } from "@/lib/products/kinds";
 
 export const WIZARD_STEPS = [
   "find",
+  // Выбор политик (ТЗ WPP 19.3: «первый шаг мастера создания — выбор шаблона политик»),
+  // слайс ES. Первый шаг именно **создания**: `find` — это развилка «заводим новое или
+  // продаём чужое», и в режиме «продаю это» политики шага нет вовсе (чужой паспорт мастер
+  // не правит, а умолчания предложения приходят из политики самого продавца).
+  "policy",
   "kind",
   "category",
   "basics",
@@ -73,7 +78,7 @@ export function stockStepApplies(ctx: WizardContext): boolean {
 export function wizardSteps(ctx: WizardContext): WizardStep[] {
   const out: WizardStep[] = ["find"];
   // Чужой паспорт мастер не правит: его свойства — дело хозяина, а наше дело цена.
-  if (ctx.mode === "create") out.push("kind", "category", "basics", "details", "members");
+  if (ctx.mode === "create") out.push("policy", "kind", "category", "basics", "details", "members");
   if (formatsStepApplies(ctx)) {
     // У паспорта с видами цена и расписание задаются у каждого вида: предложение у
     // самого ядра означало бы две цены на одно занятие (правило BI «у числа один

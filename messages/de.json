@@ -1534,7 +1534,7 @@
     "noRoute": "Route konnte nicht berechnet werden",
     "notFound": "Ort nicht gefunden",
     "myPosition": "Mein Standort",
-    "posAuto": "Auto",
+    "posAuto": "Automatisch",
     "clickToDrop": "oder auf die Karte klicken, um eine Nadel zu setzen",
     "posPin": "Punkt auf der Karte",
     "posGps": "Aktueller Standort",
@@ -2070,7 +2070,8 @@
       "classes": "Kursplan",
       "passes": "Pässe",
       "reviews": "Bewertungen und Fragen",
-      "priceRequests": "Preisanfragen"
+      "priceRequests": "Preisanfragen",
+      "policies": "Pass-Richtlinien"
     },
     "tileUnit": {
       "points": "{count} auf der Karte",
@@ -2095,7 +2096,8 @@
       "classes": "bevorstehend",
       "passes": "aktiv",
       "reviews": "Bewertungen",
-      "priceRequests": "offen"
+      "priceRequests": "offen",
+      "policies": "{count} Vorlagen"
     },
     "tileEmpty": "noch nichts",
     "tileBadge": {
@@ -5376,7 +5378,8 @@
         "stock": "Verfügbarkeit",
         "finish": "Vorschau und veröffentlichen",
         "formats": "Formate",
-        "members": "Teilnehmer"
+        "members": "Teilnehmer",
+        "policy": "Richtlinie"
       },
       "blocked": {
         "name": "Gib zuerst einen Namen ein — ein Pass ohne Namen kann nicht gespeichert werden",
@@ -5436,6 +5439,18 @@
       "members": {
         "hint": "Laden Sie ein vertrauenswürdiges Unternehmen ein, beim Ausfüllen dieses Passes zu helfen — z. B. eine Content-Agentur, einen Product Manager, einen Partner. Es bearbeitet nur die von Ihnen geöffneten Blöcke, und sonst wechselt nichts am Pass den Besitzer.",
         "skip": "Dieser Schritt ist optional: Die meisten Verkäufer füllen den Pass selbst aus. Sie können Teilnehmer später über die Pass-Seite einladen."
+      },
+      "policy": {
+        "hint": "Eine Richtlinienvorlage füllt die Einstellungen dieses Passes und Ihres Angebots vorab aus: Verkäuferzugriff, Länder, Preismodus, Cashback, Garantie und Rückgaben. Sie ändern nur, was Sie benötigen",
+        "auto": "Wie in Ihrer Geschäftsrichtlinie",
+        "autoNamed": "Derzeit in Kraft: {name}",
+        "autoNone": "Sie haben keine Standardrichtlinie — nichts wird vorab ausgefüllt",
+        "own": "Ihre eigene Vorlage",
+        "none": "Keine Richtlinie",
+        "noneHint": "Nichts wird vorausgefüllt; jedes Feld bleibt leer",
+        "fills": "Was vorausgefüllt wird",
+        "fillsEmpty": "Nichts: Jedes Feld bleibt so, wie Sie es eingeben.",
+        "note": "Die Vorlage füllt die Felder aus; die Werte bleiben von Ihnen bearbeitbar. Eine spätere Änderung der Vorlage wirkt sich nicht auf bereits erstellte Pässe aus."
       }
     },
     "audio": {
@@ -6288,7 +6303,9 @@
       "min_price_invalid": "Der Mindestpreis gilt nur für verhandelbare Modi und muss eine Zahl über 0 sein.",
       "reply_hours_invalid": "Die Antwortzeit gilt nur für verhandelbare Modi und muss zwischen 1 und 720 Stunden liegen.",
       "from_qty_invalid": "Der Mischmodus benötigt die Menge, ab der der Preis verhandelbar wird.",
-      "from_qty_unexpected": "Diese Menge gehört nur zum Mischmodus."
+      "from_qty_unexpected": "Diese Menge gehört nur zum Mischmodus.",
+      "cashback_forbidden": "Ihre Unternehmensrichtlinie erlaubt kein Cashback für Angebote",
+      "cashback_out_of_range": "Ihre Unternehmensrichtlinie erlaubt eine andere Cashback-Spanne — prüfen Sie die Richtlinie, bevor Sie den Satz ändern"
     },
     "unitsForKind": "Passt zu diesem Typ",
     "unitsAll": "Alle Einheiten",
@@ -6808,7 +6825,10 @@
       "PRICE_REQUEST_ROUND": "Sonderpreis — Gegenangebot",
       "PRICE_REQUEST_ACCEPTED": "Sonderpreis akzeptiert",
       "PRICE_REQUEST_REJECTED": "Sonderpreis abgelehnt",
-      "PRICE_REQUEST_WITHDRAWN": "Sonderpreisanfrage zurückgezogen"
+      "PRICE_REQUEST_WITHDRAWN": "Sonderpreisanfrage zurückgezogen",
+      "POLICY_TEMPLATE_SAVED": "Pass-Richtlinie gespeichert",
+      "POLICY_TEMPLATE_ARCHIVED": "Pass-Richtlinie archiviert",
+      "POLICY_TEMPLATE_RESTORED": "Pass-Richtlinie wiederhergestellt"
     }
   },
   "cabinetTasks": {
@@ -10222,5 +10242,140 @@
         "currency_invalid": "Unbekannte Währung."
       }
     }
+  },
+  "cabinetPolicies": {
+    "title": "Pass-Richtlinien",
+    "subtitle": "Lege die Regeln einmal fest, dann werden sie von neuen Pässen und Angeboten übernommen: Unternehmen → Kategorie → Pass → Angebot.",
+    "whatItDoes": "Eine Richtlinie füllt vorhandene Felder vor — Verkäuferzugang, Exportkontrolle, Preismodell und Währung, Cashback, Garantie, Rückgaben, Stornierung — und setzt eine echte Begrenzung: den Cashback‑Korridor, den euer Team zusagen darf. Der Wert selbst bleibt in seinem eigenen Feld, sodass alles, was ihn ausliest, weiter funktioniert.",
+    "whatItDoesNot": "Nicht von der Richtlinie gesetzt: Sperren von Freigabeketten, Übersetzungen, Sichtbarkeit öffentlicher Felder, Wiederbestellpunkte, API‑Schlüssel‑Berechtigungen und Benachrichtigungsempfänger — all das wird dort verwaltet, wo es hingehört. Es gibt keinen Mindestpreis für andere Verkäufer: Wir überwachen keine Endkundenpreise.",
+    "journalNote": "Das Bearbeiten der Einstellungen erhöht die Vorlagenversion; die bisherigen Einstellungen bleiben im Aktivitätsprotokoll des Unternehmens erhalten. Zuvor erstellte Pässe behalten die Einstellungen, mit denen sie erstellt wurden.",
+    "notSet": "Nicht festgelegt",
+    "ownHeading": "Eigene Vorlagen",
+    "ownEmpty": "Noch keine Vorlagen. Unten mit einer fertigen beginnen oder eine eigene erstellen.",
+    "createOwn": "Vorlage erstellen",
+    "newHeading": "Neue Richtlinienvorlage",
+    "editHeading": "Richtlinienvorlage",
+    "defaultMark": "Unternehmensstandard",
+    "archivedMark": "Archiviert",
+    "versionMark": "v{version}",
+    "categoriesLine": "Standard für: {list}",
+    "passportsLine": "Damit erstellte Pässe: {count}",
+    "summaryEmpty": "Nichts festgelegt.",
+    "edit": "Bearbeiten",
+    "archive": "Archivieren",
+    "archiveConfirm": "Zum Archivieren erneut drücken",
+    "restore": "Wiederherstellen",
+    "presetHeading": "Fertige Vorlagen",
+    "presetHint": "Vier fertige Startpunkte. Wähle einen aus, er wird als deine neue Vorlage geöffnet — ändere alles vor dem Speichern.",
+    "presetUse": "Als Ausgangspunkt verwenden →",
+    "preset": {
+      "retail": {
+        "name": "Einzelhandelswaren",
+        "hint": "Offener Verkäuferzugang, Festpreis, 14‑tägige Rückgabe"
+      },
+      "wholesale": {
+        "name": "Großhandel, verhandelbar",
+        "hint": "Verkäuferzugang auf Anfrage, verhandelbarer Preis, 24 h zur Antwort"
+      },
+      "service": {
+        "name": "Dienstleistung oder Kurs",
+        "hint": "Festpreis, kostenlose Stornierung bis 24 h vorher"
+      },
+      "export": {
+        "name": "Exportkontrollierte Waren",
+        "hint": "Nur autorisierte Händler, Dual Use, Lizenz und Endverbleibserklärung"
+      }
+    },
+    "field": {
+      "sellerAccess": "Verkäuferzugriff: {value}",
+      "priceMode": "Preismodell: {value}",
+      "currency": "Währung: {value}",
+      "replyHours": "Auf Preisanfrage innerhalb von {value} h antworten",
+      "cashback": "Cashback-Rate: {value}%",
+      "cashbackForbidden": "Cashback nicht erlaubt",
+      "cashbackRange": "Cashback erlaubt zwischen {min}% und {max}%",
+      "returnDays": "Rückgaben: {value} T",
+      "returnPolicy": "Rückgabebedingungen vorausgefüllt",
+      "warrantyMonths": "Garantie: {value} Mon",
+      "warrantyTerms": "Garantiebedingungen vorausgefüllt",
+      "cancelCutoff": "Kostenlose Stornierung bis {value} h vorher",
+      "language": "Passsprache: {value}",
+      "exportDualUse": "Exportklasse: Dual-Use",
+      "exportCodes": "Kontrolllistencodes: {value}",
+      "exportBanned": "Verkäufe verboten in: {value}",
+      "exportReview": "Jede Anfrage geprüft auf: {value}",
+      "exportLicense": "Exportlizenz erforderlich",
+      "exportKyc": "Käufer-Identitätsprüfung erforderlich",
+      "exportEndUse": "Endverbleibserklärung erforderlich",
+      "minAge": "Mindestalter des Käufers: {value}"
+    },
+    "form": {
+      "name": "Vorlagenname",
+      "accessHeading": "Verkäuferzugriff",
+      "priceHeading": "Preis",
+      "currency": "Währung",
+      "replyHours": "Antwortzeit (Stunden)",
+      "cashbackHeading": "Cashback",
+      "cashbackHint": "Der Standardprozentsatz wird in neue Angebote vorausgefüllt. Der Bereich ist eine echte Grenze: Ihr Team kann ein Angebot außerhalb davon nicht speichern. Ein leeres Feld bedeutet, dass die Richtlinie dazu nichts sagt — nicht null.",
+      "cashbackForbidden": "Cashback ist überhaupt nicht erlaubt",
+      "cashbackDefault": "Standardprozentsatz, %",
+      "cashbackMin": "Minimal zulässig, %",
+      "cashbackMax": "Maximal zulässig, %",
+      "termsHeading": "Rückgaben, Garantie, Stornierung",
+      "returnDays": "Rückgabetage",
+      "warrantyMonths": "Garantie, Monate",
+      "cancelCutoff": "Kostenlose Stornierung, Stunden",
+      "returnPolicy": "Rückgabebedingungen",
+      "warrantyTerms": "Garantiebedingungen",
+      "language": "Passport-Sprache",
+      "exportHeading": "Exportkontrolle",
+      "exportClass": {
+        "NORMAL": "Normale Waren",
+        "DUAL_USE": "Dual-Use"
+      },
+      "exportCodes": "Kontrolllistencodes",
+      "exportBanned": "Verkäufe in diesen Ländern verboten",
+      "exportReview": "Jede Anfrage wird für diese Länder geprüft",
+      "countrySearch": "Ländername oder -code",
+      "export": {
+        "license": "Exportlizenz erforderlich",
+        "kyc": "Überprüfung der Käuferidentität erforderlich",
+        "endUse": "Endverbleibserklärung erforderlich"
+      },
+      "minAge": "Mindestalter des Käufers",
+      "assignHeading": "Wo es gilt",
+      "isDefault": "Standard für neue Pässe dieses Unternehmens",
+      "categoriesHint": "Wähle die Katalogkategorien, für die diese Vorlage der Standard ist. Eine Kategorie gehört zu einer Vorlage.",
+      "save": "Vorlage speichern",
+      "saving": "Speichern…",
+      "cancel": "Abbrechen"
+    },
+    "error": {
+      "unauth": "Melden Sie sich zuerst an.",
+      "forbidden": "Nur der Geschäftsinhaber bearbeitet Richtlinien.",
+      "not_found": "Diese Vorlage ist nicht mehr vorhanden.",
+      "no_change": "Nichts zu ändern.",
+      "name_required": "Geben Sie der Vorlage einen Namen.",
+      "name_taken": "Sie haben bereits eine Vorlage mit diesem Namen.",
+      "too_many": "Sie haben das Vorlagenlimit erreicht.",
+      "settings_empty": "Legen Sie mindestens eine Einstellung fest: Eine Vorlage, die nichts ausfüllt, ist keine Richtlinie.",
+      "category_taken": "Kategorie gehört bereits zur Vorlage „{name}“.",
+      "category_invalid": "Unbekannte Kategorie.",
+      "seller_access_invalid": "Wählen Sie einen Zugriffsmodus für Verkäufer aus der Liste.",
+      "export_class_invalid": "Wählen Sie eine Exportklasse aus der Liste.",
+      "export_age_invalid": "Mindestalter: eine ganze Zahl von 1 bis 120.",
+      "country_overlap": "Ein Land kann nicht zugleich gesperrt und zur Prüfung vorgesehen sein: Das sind zwei unterschiedliche Antworten auf eine Frage.",
+      "language_invalid": "Wählen Sie eine Sprache aus der Liste.",
+      "price_mode_invalid": "Wählen Sie einen Preismodus aus der Liste.",
+      "currency_invalid": "Wählen Sie eine Währung aus der Liste.",
+      "reply_hours_invalid": "Antwortfrist in Stunden: eine ganze Zahl von 1 bis 720.",
+      "cashback_invalid": "Die Cashback-Rate muss zwischen 0,1 und 50 Prozent liegen.",
+      "cashback_range_invalid": "Prüfen Sie den Cashback-Bereich: Der niedrigste Wert darf nicht über dem höchsten liegen, und die Standardrate muss darin liegen.",
+      "warranty_invalid": "Gewährleistung: eine ganze Zahl an Monaten oder leer.",
+      "return_invalid": "Rückgaben: eine ganze Zahl an Tagen oder leer.",
+      "cancel_cutoff_invalid": "Kostenlose Stornierung: eine ganze Zahl an Stunden oder leer.",
+      "failed": "Speichern fehlgeschlagen."
+    },
+    "archivedNote": "Archiviert: Es wird nicht mehr angeboten, und seine Unternehmensstandard- und Kategoriezuweisungen wurden gelöscht. Durch das Wiederherstellen kommen sie nicht zurück — legen Sie sie bei Bedarf erneut fest."
   }
 }

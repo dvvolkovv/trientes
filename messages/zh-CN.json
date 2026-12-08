@@ -333,7 +333,7 @@
     },
     "addCoin": {
       "heading": "手动添加币种",
-      "coingeckoId": "CoinGecko ID",
+      "coingeckoId": "CoinGecko 标识",
       "symbol": "代号",
       "name": "名称",
       "add": "添加",
@@ -2070,7 +2070,8 @@
       "classes": "课程表",
       "passes": "通行证",
       "reviews": "评价与问题",
-      "priceRequests": "价格请求"
+      "priceRequests": "价格请求",
+      "policies": "护照政策"
     },
     "tileUnit": {
       "points": "地图上{count}个",
@@ -2095,7 +2096,8 @@
       "classes": "即将开始",
       "passes": "在用",
       "reviews": "评价",
-      "priceRequests": "未处理"
+      "priceRequests": "未处理",
+      "policies": "{count} 个模板"
     },
     "tileEmpty": "尚无内容",
     "tileBadge": {
@@ -5376,7 +5378,8 @@
         "stock": "库存情况",
         "finish": "预览并发布",
         "formats": "形式",
-        "members": "参与者"
+        "members": "参与者",
+        "policy": "政策"
       },
       "blocked": {
         "name": "请先输入名称——没有名称的产品护照无法保存.",
@@ -5436,6 +5439,18 @@
       "members": {
         "hint": "邀请你信任的公司来协助填写此护照——内容代理、产品经理、合作伙伴。他们只能编辑你开放的区块，护照的其他内容不会易手。",
         "skip": "此步骤为可选：大多数卖家会自行填写护照。你可以稍后在护照页面邀请参与者。"
+      },
+      "policy": {
+        "hint": "政策模板会预先填充此护照及您的报价的设置：卖家访问、国家/地区、价格模式、返现、保修与退货。您只需更改需要的部分。",
+        "auto": "与您的业务政策一致",
+        "autoNamed": "当前生效：{name}",
+        "autoNone": "您没有默认政策——不会预填任何内容",
+        "own": "您自己的模板",
+        "none": "无政策",
+        "noneHint": "不会预填任何内容；所有字段将保持为空",
+        "fills": "预填内容",
+        "fillsEmpty": "无：每个字段都按您输入的内容保留。",
+        "note": "模板用于填充字段；数值仍由您编辑。之后更改模板不会影响已创建的护照。"
       }
     },
     "audio": {
@@ -6288,7 +6303,9 @@
       "min_price_invalid": "最低价仅适用于可议价模式，且必须为大于零的数字。",
       "reply_hours_invalid": "回复时限仅适用于可议价模式，且必须为1至720小时。",
       "from_qty_invalid": "混合模式需要填写从何数量起价格可议。",
-      "from_qty_unexpected": "该数量字段仅适用于混合模式。"
+      "from_qty_unexpected": "该数量字段仅适用于混合模式。",
+      "cashback_forbidden": "您的业务政策不允许对报价提供返现。",
+      "cashback_out_of_range": "您的业务政策规定了不同的返现范围——在更改费率前请检查该政策。"
     },
     "unitsForKind": "适用于此类型",
     "unitsAll": "所有单位",
@@ -6808,7 +6825,10 @@
       "PRICE_REQUEST_ROUND": "特价——还价",
       "PRICE_REQUEST_ACCEPTED": "特价已同意",
       "PRICE_REQUEST_REJECTED": "特价已拒绝",
-      "PRICE_REQUEST_WITHDRAWN": "特价请求已撤回"
+      "PRICE_REQUEST_WITHDRAWN": "特价请求已撤回",
+      "POLICY_TEMPLATE_SAVED": "护照策略已保存",
+      "POLICY_TEMPLATE_ARCHIVED": "护照策略已归档",
+      "POLICY_TEMPLATE_RESTORED": "护照策略已恢复"
     }
   },
   "cabinetTasks": {
@@ -10222,5 +10242,140 @@
         "currency_invalid": "未知货币。"
       }
     }
+  },
+  "cabinetPolicies": {
+    "title": "护照策略",
+    "subtitle": "规则一次设定，新建的护照和报价将按此继承：公司 → 类目 → 护照 → 报价.",
+    "whatItDoes": "策略会预先填充已存在的字段——卖家访问权限、出口管制、价格模式与货币、返现、保修、退货、取消——并设置一个真正的限制：你们团队可承诺的返现范围。该数值本身保留在其自己的字段中，因此所有读取该值的功能都会继续正常工作。",
+    "whatItDoesNot": "策略不会设置：封锁审批链、翻译、公开字段可见性、补货点、API 密钥作用域和通知接收者——这些各自在其所属位置进行管理。我们不会为其他卖家设定价格底线：我们不监管零售价。",
+    "journalNote": "编辑设置会提升模板版本；先前的设置会保存在公司活动日志中。较早创建的护照将保留其创建时的设置.",
+    "notSet": "未设置",
+    "ownHeading": "你的模板",
+    "ownEmpty": "尚无模板。可从下方的现成模板开始，或自行创建.",
+    "createOwn": "创建模板",
+    "newHeading": "新建策略模板",
+    "editHeading": "策略模板",
+    "defaultMark": "公司默认",
+    "archivedMark": "已归档",
+    "versionMark": "v{version}",
+    "categoriesLine": "默认用于：{list}",
+    "passportsLine": "用它创建的护照：{count}",
+    "summaryEmpty": "未设置任何内容.",
+    "edit": "编辑",
+    "archive": "归档",
+    "archiveConfirm": "再次点击以归档",
+    "restore": "恢复",
+    "presetHeading": "现成模板",
+    "presetHint": "四个现成的起点。选一个，它会以你的新模板打开——在保存前可更改任何内容。",
+    "presetUse": "用作起点 →",
+    "preset": {
+      "retail": {
+        "name": "零售商品",
+        "hint": "开放卖家入驻，固定价格，14 天可退货"
+      },
+      "wholesale": {
+        "name": "批发，可议价",
+        "hint": "卖家申请接入，价格可议，24 小时内回复"
+      },
+      "service": {
+        "name": "服务或课程",
+        "hint": "固定价格，最晚提前 24 小时可免费取消"
+      },
+      "export": {
+        "name": "出口管制商品",
+        "hint": "仅限授权经销商，双重用途，需许可证和最终用途声明"
+      }
+    },
+    "field": {
+      "sellerAccess": "卖家权限：{value}",
+      "priceMode": "定价模式：{value}",
+      "currency": "货币：{value}",
+      "replyHours": "在 {value} 小时内回复报价请求",
+      "cashback": "返现比例：{value}%",
+      "cashbackForbidden": "不允许返现",
+      "cashbackRange": "允许的返现范围：{min}% 到 {max}%",
+      "returnDays": "退货：{value} 天",
+      "returnPolicy": "退货条款已预填",
+      "warrantyMonths": "保修：{value} 个月",
+      "warrantyTerms": "保修条款已预填",
+      "cancelCutoff": "最晚提前 {value} 小时可免费取消",
+      "language": "护照语言：{value}",
+      "exportDualUse": "出口类别：双重用途",
+      "exportCodes": "管制清单代码：{value}",
+      "exportBanned": "禁止销售地区：{value}",
+      "exportReview": "每个请求将审查：{value}",
+      "exportLicense": "需出口许可证",
+      "exportKyc": "需核验买方身份",
+      "exportEndUse": "需最终用途声明",
+      "minAge": "买方最低年龄：{value}"
+    },
+    "form": {
+      "name": "模板名称",
+      "accessHeading": "卖家权限",
+      "priceHeading": "价格",
+      "currency": "货币",
+      "replyHours": "回复时限（小时）",
+      "cashbackHeading": "返现",
+      "cashbackHint": "默认比例会预填到新报价中。范围是实际限制：你的团队无法保存超出该范围的报价。留空表示该政策未做规定——并非零。",
+      "cashbackForbidden": "完全不允许返现",
+      "cashbackDefault": "默认比例，%",
+      "cashbackMin": "最低允许值，%",
+      "cashbackMax": "最高允许值，%",
+      "termsHeading": "退货、保修、取消",
+      "returnDays": "退货天数",
+      "warrantyMonths": "保修（月）",
+      "cancelCutoff": "免费取消（小时）",
+      "returnPolicy": "退货条款",
+      "warrantyTerms": "保修条款",
+      "language": "护照语言",
+      "exportHeading": "出口管制",
+      "exportClass": {
+        "NORMAL": "普通商品",
+        "DUAL_USE": "两用物项"
+      },
+      "exportCodes": "管制清单代码",
+      "exportBanned": "这些国家禁止销售",
+      "exportReview": "这些国家的每个请求需审核",
+      "countrySearch": "国家名称或代码",
+      "export": {
+        "license": "需要出口许可证",
+        "kyc": "需要核验买方身份",
+        "endUse": "需要最终用途声明"
+      },
+      "minAge": "买方最低年龄",
+      "assignHeading": "适用范围",
+      "isDefault": "作为此企业新护照的默认项",
+      "categoriesHint": "选择此模板作为默认项的目录类别。每个类别仅属于一个模板。",
+      "save": "保存模板",
+      "saving": "正在保存…",
+      "cancel": "取消"
+    },
+    "error": {
+      "unauth": "请先登录.",
+      "forbidden": "只有企业所有者可以编辑政策.",
+      "not_found": "此模板已不存在.",
+      "no_change": "没有可更改的内容.",
+      "name_required": "给模板起个名字.",
+      "name_taken": "你已经有一个同名模板.",
+      "too_many": "你已达到模板数量上限.",
+      "settings_empty": "至少设置一项：不包含任何内容的模板不算政策.",
+      "category_taken": "类别已属于模板“{name}”.",
+      "category_invalid": "未知类别.",
+      "seller_access_invalid": "从列表中选择一个卖家访问模式.",
+      "export_class_invalid": "从列表中选择一个出口分类.",
+      "export_age_invalid": "最低年龄：1 到 120 的整数.",
+      "country_overlap": "同一国家不能既被禁止又需审核：这是对同一问题的两种不同回答.",
+      "language_invalid": "从列表中选择一种语言.",
+      "price_mode_invalid": "从列表中选择价格模式。",
+      "currency_invalid": "从列表中选择一种货币。",
+      "reply_hours_invalid": "回复小时数：1 到 720 的整数。",
+      "cashback_invalid": "返现率必须在 0.1% 到 50% 之间。",
+      "cashback_range_invalid": "请检查返现范围：下限不能高于上限，且默认返现率必须在其内。",
+      "warranty_invalid": "保修：以月为单位的整数，或留空。",
+      "return_invalid": "退货：以天为单位的整数，或留空。",
+      "cancel_cutoff_invalid": "免费取消：以小时为单位的整数，或留空。",
+      "failed": "无法保存。"
+    },
+    "archivedNote": "已归档：它已不再提供，其公司的默认设置和类别分配已被清除。恢复不会恢复它们 — 如果需要，请重新设置。"
   }
 }

@@ -2070,7 +2070,8 @@
       "classes": "Rozvrh kurzov",
       "passes": "Preukazy",
       "reviews": "Recenzie a otázky",
-      "priceRequests": "Žiadosti o cenu"
+      "priceRequests": "Žiadosti o cenu",
+      "policies": "Zásady pasu"
     },
     "tileUnit": {
       "points": "{count} na mape",
@@ -2095,7 +2096,8 @@
       "classes": "nadchádzajúce",
       "passes": "aktívne",
       "reviews": "recenzie",
-      "priceRequests": "otvorené"
+      "priceRequests": "otvorené",
+      "policies": "{count} šablón"
     },
     "tileEmpty": "zatiaľ nič",
     "tileBadge": {
@@ -5376,7 +5378,8 @@
         "stock": "Dostupnosť",
         "finish": "Náhľad a publikovanie",
         "formats": "Formáty",
-        "members": "Účastníci"
+        "members": "Účastníci",
+        "policy": "Politika"
       },
       "blocked": {
         "name": "Najprv zadajte názov — pas bez neho nemožno uložiť.",
@@ -5436,6 +5439,18 @@
       "members": {
         "hint": "Pozvite spoločnosť, ktorej dôverujete, aby pomohla vyplniť tento pas — obsahovú agentúru, produktového manažéra, partnera. Upravujú iba bloky, ktoré im otvoríte, a nič iné ohľadom pasu nemení vlastníctvo.",
         "skip": "Tento krok je voliteľný: väčšina predajcov vypĺňa pas sama. Účastníkov môžete pozvať neskôr zo stránky pasu."
+      },
+      "policy": {
+        "hint": "Šablóna politiky predvyplní nastavenia tohto pasu a vašej ponuky: prístup predajcu, krajiny, cenový režim, cashback, záruka a vrátenia. Meníte len to, čo potrebujete",
+        "auto": "Ako vo vašej firemnej politike",
+        "autoNamed": "Aktuálne platí: {name}",
+        "autoNone": "Nemáte predvolenú politiku — nič sa nevypĺňa vopred",
+        "own": "Vlastná šablóna",
+        "none": "Bez politiky",
+        "noneHint": "Nič sa nepredvyplní; každé pole zostane prázdne",
+        "fills": "Čo predvyplní",
+        "fillsEmpty": "Nič: každé pole zostane tak, ako ho zadáte.",
+        "note": "Šablóna vypĺňa polia; hodnoty zostávajú na vás na úpravu. Neskoršia zmena šablóny sa nedotkne už vytvorených pasov."
       }
     },
     "audio": {
@@ -6288,7 +6303,9 @@
       "min_price_invalid": "Minimálna cena platí len pre vyjednávacie režimy a musí byť číslo väčšie než nula.",
       "reply_hours_invalid": "Čas na odpoveď platí len pre vyjednávacie režimy a musí byť 1 až 720 hodín.",
       "from_qty_invalid": "Zmiešaný režim potrebuje množstvo, od ktorého sa cena stáva vyjednávateľnou.",
-      "from_qty_unexpected": "To množstvo patrí len k zmiešanému režimu."
+      "from_qty_unexpected": "To množstvo patrí len k zmiešanému režimu.",
+      "cashback_forbidden": "Vaša firemná politika nepovoľuje cashback pri ponukách",
+      "cashback_out_of_range": "Vaša firemná politika povoľuje iné rozpätie cashbacku — pred zmenou sadzby skontrolujte politiku"
     },
     "unitsForKind": "Hodí sa pre tento typ",
     "unitsAll": "Všetky jednotky",
@@ -6808,7 +6825,10 @@
       "PRICE_REQUEST_ROUND": "Špeciálna cena — protiponuka",
       "PRICE_REQUEST_ACCEPTED": "Špeciálna cena bola dohodnutá",
       "PRICE_REQUEST_REJECTED": "Špeciálna cena bola zamietnutá",
-      "PRICE_REQUEST_WITHDRAWN": "Žiadosť o špeciálnu cenu bola stiahnutá"
+      "PRICE_REQUEST_WITHDRAWN": "Žiadosť o špeciálnu cenu bola stiahnutá",
+      "POLICY_TEMPLATE_SAVED": "Politika pasu uložená",
+      "POLICY_TEMPLATE_ARCHIVED": "Politika pasu archivovaná",
+      "POLICY_TEMPLATE_RESTORED": "Politika pasu obnovená"
     }
   },
   "cabinetTasks": {
@@ -10222,5 +10242,140 @@
         "currency_invalid": "Neznáma mena."
       }
     }
+  },
+  "cabinetPolicies": {
+    "title": "Politiky pasov",
+    "subtitle": "Nastavte pravidlá raz a nechajte nové pasy a ponuky, aby ich zdedili: spoločnosť → kategória → pas → ponuka.",
+    "whatItDoes": "Politika predvyplní polia, ktoré už existujú — prístup predajcu, kontrola exportu, režim ceny a mena, cashback, záruka, vrátenia, zrušenie — a nastaví jeden skutočný limit: rozsah cashbacku, ktorý váš tím smie sľúbiť. Samotná hodnota zostáva vo vlastnom poli, takže všetko, čo ju číta, funguje ďalej.",
+    "whatItDoesNot": "Politika nenastavuje: schvaľovacie reťazce blokov, preklady, viditeľnosť verejných polí, body doobjednania, rozsahy oprávnení API kľúčov a príjemcov upozornení — každé z nich sa spravuje tam, kde sa nachádza. Pre iných predajcov neexistuje cenové minimum: nekontrolujeme maloobchodné ceny.",
+    "journalNote": "Úpravou nastavení sa zvýši verzia šablóny; predchádzajúce nastavenia sa zachovajú v denníku aktivít spoločnosti. Skôr vytvorené pasy si ponechajú nastavenia, s ktorými boli vytvorené.",
+    "notSet": "Nenastavené",
+    "ownHeading": "Vaše šablóny",
+    "ownEmpty": "Zatiaľ žiadne šablóny. Začnite z pripravených nižšie alebo si vytvorte vlastnú.",
+    "createOwn": "Vytvoriť šablónu",
+    "newHeading": "Nová šablóna zásad",
+    "editHeading": "Šablóna zásad",
+    "defaultMark": "Predvolené spoločnosti",
+    "archivedMark": "Archivované",
+    "versionMark": "v{version}",
+    "categoriesLine": "Predvolené pre: {list}",
+    "passportsLine": "Pasy vytvorené pomocou nej: {count}",
+    "summaryEmpty": "Nič nie je nastavené.",
+    "edit": "Upraviť",
+    "archive": "Archivovať",
+    "archiveConfirm": "Stlačte znova na archivovanie",
+    "restore": "Obnoviť",
+    "presetHeading": "Hotové šablóny",
+    "presetHint": "Štyri hotové východiskové body. Vyberte si jeden a otvorí sa ako vaša nová šablóna — pred uložením môžete čokoľvek zmeniť.",
+    "presetUse": "Použiť ako východisko →",
+    "preset": {
+      "retail": {
+        "name": "Maloobchodný tovar",
+        "hint": "Otvorený prístup pre predajcov, pevná cena, vrátenie do 14 dní"
+      },
+      "wholesale": {
+        "name": "Veľkoobchod, dohodou",
+        "hint": "Prístup pre predajcov na žiadosť, cena dohodou, 24 h na odpoveď"
+      },
+      "service": {
+        "name": "Služba alebo kurz",
+        "hint": "Pevná cena, bezplatné zrušenie až 24 h vopred"
+      },
+      "export": {
+        "name": "Tovar podliehajúci exportnej kontrole",
+        "hint": "Len autorizovaní predajcovia, dvojité použitie, licencia a vyhlásenie o konečnom použití"
+      }
+    },
+    "field": {
+      "sellerAccess": "Prístup predajcu: {value}",
+      "priceMode": "Režim ceny: {value}",
+      "currency": "Mena: {value}",
+      "replyHours": "Odpoveď na cenovú žiadosť do {value} h",
+      "cashback": "Sadzba cashbacku: {value}%",
+      "cashbackForbidden": "Cashback nie je povolený",
+      "cashbackRange": "Cashback povolený medzi {min}% a {max}%",
+      "returnDays": "Vrátenie: {value} d",
+      "returnPolicy": "Podmienky vrátenia predvyplnené",
+      "warrantyMonths": "Záruka: {value} m",
+      "warrantyTerms": "Záručné podmienky predvyplnené",
+      "cancelCutoff": "Bezplatné zrušenie do {value} h vopred",
+      "language": "Jazyk pasu: {value}",
+      "exportDualUse": "Exportná trieda: dvojité použitie",
+      "exportCodes": "Kódy z kontrolného zoznamu: {value}",
+      "exportBanned": "Predaj zakázaný v: {value}",
+      "exportReview": "Každá žiadosť sa posudzuje pre: {value}",
+      "exportLicense": "Vyžaduje sa vývozná licencia",
+      "exportKyc": "Vyžaduje sa overenie identity kupujúceho",
+      "exportEndUse": "Vyžaduje sa vyhlásenie o konečnom použití",
+      "minAge": "Minimálny vek kupujúceho: {value}"
+    },
+    "form": {
+      "name": "Názov šablóny",
+      "accessHeading": "Prístup predajcu",
+      "priceHeading": "Cena",
+      "currency": "Mena",
+      "replyHours": "Hodiny na odpoveď",
+      "cashbackHeading": "Cashback",
+      "cashbackHint": "Predvolená sadzba sa predvyplní do nových ponúk. Rozsah je reálny limit: váš tím nemôže uložiť ponuku mimo neho. Prázdne pole znamená, že politika k tomu nič nehovorí — nie nulu",
+      "cashbackForbidden": "Cashback nie je vôbec povolený",
+      "cashbackDefault": "Predvolená sadzba, %",
+      "cashbackMin": "Najnižšie povolené, %",
+      "cashbackMax": "Najvyššie povolené, %",
+      "termsHeading": "Vrátenie, záruka, zrušenie",
+      "returnDays": "Dni na vrátenie",
+      "warrantyMonths": "Záruka, mesiace",
+      "cancelCutoff": "Bezplatné zrušenie, hodiny",
+      "returnPolicy": "Podmienky vrátenia",
+      "warrantyTerms": "Záručné podmienky",
+      "language": "Jazyk pasu",
+      "exportHeading": "Kontrola vývozu",
+      "exportClass": {
+        "NORMAL": "Bežný tovar",
+        "DUAL_USE": "Dvojité použitie"
+      },
+      "exportCodes": "Kódy kontrolného zoznamu",
+      "exportBanned": "Predaj zakázaný v týchto krajinách",
+      "exportReview": "Každá žiadosť sa posudzuje pre tieto krajiny",
+      "countrySearch": "Názov krajiny alebo kód",
+      "export": {
+        "license": "Vyžaduje sa vývozná licencia",
+        "kyc": "Vyžaduje sa overenie identity kupujúceho",
+        "endUse": "Vyžaduje sa vyhlásenie o konečnom použití"
+      },
+      "minAge": "Minimálny vek kupujúceho",
+      "assignHeading": "Kde sa uplatňuje",
+      "isDefault": "Predvolené pre nové pasy tejto firmy",
+      "categoriesHint": "Vyberte kategórie katalógu, pre ktoré je táto šablóna predvolená. Jedna kategória patrí k jednej šablóne.",
+      "save": "Uložiť šablónu",
+      "saving": "Ukladá sa…",
+      "cancel": "Zrušiť"
+    },
+    "error": {
+      "unauth": "Najprv sa prihláste.",
+      "forbidden": "Zásady upravuje iba vlastník firmy.",
+      "not_found": "Táto šablóna už neexistuje.",
+      "no_change": "Niet čo meniť.",
+      "name_required": "Zadajte názov šablóny.",
+      "name_taken": "Už máte šablónu s týmto názvom.",
+      "too_many": "Dosiahli ste limit šablón.",
+      "settings_empty": "Nastavte aspoň jednu vec: šablóna, ktorá nevyplní nič, nie je zásadou.",
+      "category_taken": "Kategória už patrí k šablóne “{name}”.",
+      "category_invalid": "Neznáma kategória.",
+      "seller_access_invalid": "Vyberte zo zoznamu režim prístupu predajcu.",
+      "export_class_invalid": "Vyberte zo zoznamu triedu exportu.",
+      "export_age_invalid": "Minimálny vek: celé číslo od 1 do 120.",
+      "country_overlap": "Krajina nemôže byť zároveň zakázaná aj na preskúmanie: sú to dve rôzne odpovede na jednu otázku.",
+      "language_invalid": "Vyberte zo zoznamu jazyk.",
+      "price_mode_invalid": "Vyberte zo zoznamu cenový režim.",
+      "currency_invalid": "Vyberte zo zoznamu menu.",
+      "reply_hours_invalid": "Hodiny na odpoveď: celé číslo od 1 do 720.",
+      "cashback_invalid": "Sadzba cashbacku musí byť medzi 0,1 a 50 percentami.",
+      "cashback_range_invalid": "Skontrolujte rozsah cashbacku: najnižšia nemôže byť nad najvyššou a predvolená sadzba doň musí spadať.",
+      "warranty_invalid": "Záruka: celé číslo mesiacov alebo prázdne.",
+      "return_invalid": "Vrátenie: celé číslo dní alebo prázdne.",
+      "cancel_cutoff_invalid": "Bezplatné zrušenie: celé číslo hodín alebo prázdne.",
+      "failed": "Nepodarilo sa uložiť."
+    },
+    "archivedNote": "Archivované: už sa neponúka a jeho firemné predvolené nastavenie a priradenia kategórií boli vymazané. Obnovenie ich nevráti — nastavte ich znova, ak ich potrebujete."
   }
 }

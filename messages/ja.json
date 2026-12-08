@@ -2070,7 +2070,8 @@
       "classes": "クラススケジュール",
       "passes": "パス",
       "reviews": "レビューと質問",
-      "priceRequests": "価格リクエスト"
+      "priceRequests": "価格リクエスト",
+      "policies": "パスポートポリシー"
     },
     "tileUnit": {
       "points": "{count}件（地図上）",
@@ -2095,7 +2096,8 @@
       "classes": "開催予定",
       "passes": "有効",
       "reviews": "レビュー",
-      "priceRequests": "未処理"
+      "priceRequests": "未処理",
+      "policies": "{count}件のテンプレート"
     },
     "tileEmpty": "まだありません",
     "tileBadge": {
@@ -5376,7 +5378,8 @@
         "stock": "在庫状況",
         "finish": "プレビューして公開",
         "formats": "形式",
-        "members": "参加者"
+        "members": "参加者",
+        "policy": "ポリシー"
       },
       "blocked": {
         "name": "まず名前を入力してください—名前のないパスポートは保存できません。",
@@ -5436,6 +5439,18 @@
       "members": {
         "hint": "信頼できる会社（コンテンツ代理店、プロダクトマネージャー、パートナーなど）を招待して、このパスポートの記入を手伝ってもらいましょう。あなたが開いたブロックだけを編集でき、それ以外のパスポートに関する権限は移りません.",
         "skip": "このステップは任意です。ほとんどの売り手は自分でパスポートを記入します。参加者は後でパスポートのページから招待できます."
+      },
+      "policy": {
+        "hint": "ポリシーテンプレートは、このパスポートおよびあなたのオファーの設定（販売者アクセス、対象国、価格モード、キャッシュバック、保証と返品）をあらかじめ入力します。必要な部分だけ変更してください",
+        "auto": "ビジネスポリシーどおり",
+        "autoNamed": "現在適用中: {name}",
+        "autoNone": "デフォルトのポリシーがありません—事前入力は行われません",
+        "own": "自分のテンプレート",
+        "none": "ポリシーなし",
+        "noneHint": "自動入力はありません。すべての項目は空のままです",
+        "fills": "自動入力の内容",
+        "fillsEmpty": "なし：入力したとおりに各項目が保持されます。",
+        "note": "テンプレートが項目を自動入力しますが、値はあなたの編集内容が優先されます。後からテンプレートを変更しても、すでに作成済みのパスポートには影響しません。"
       }
     },
     "audio": {
@@ -6288,7 +6303,9 @@
       "min_price_invalid": "最小価格は交渉可能なモードにのみ適用され、0より大きい数値である必要があります",
       "reply_hours_invalid": "返信時間は交渉可能なモードにのみ適用され、1〜720時間である必要があります",
       "from_qty_invalid": "混合モードでは、価格が交渉可能になる数量が必要です",
-      "from_qty_unexpected": "その数量は混合モードにのみ適用されます"
+      "from_qty_unexpected": "その数量は混合モードにのみ適用されます",
+      "cashback_forbidden": "貴社のポリシーでは、オファーでのキャッシュバックは許可されていません。",
+      "cashback_out_of_range": "貴社のポリシーでは別のキャッシュバック範囲が定められています — 率を変更する前にポリシーを確認してください。"
     },
     "unitsForKind": "この種類に適合",
     "unitsAll": "すべての単位",
@@ -6808,7 +6825,10 @@
       "PRICE_REQUEST_ROUND": "特別価格 — カウンターオファー",
       "PRICE_REQUEST_ACCEPTED": "特別価格が合意されました",
       "PRICE_REQUEST_REJECTED": "特別価格が辞退されました",
-      "PRICE_REQUEST_WITHDRAWN": "特別価格のリクエストが取り下げられました"
+      "PRICE_REQUEST_WITHDRAWN": "特別価格のリクエストが取り下げられました",
+      "POLICY_TEMPLATE_SAVED": "パスポートポリシーを保存",
+      "POLICY_TEMPLATE_ARCHIVED": "パスポートポリシーをアーカイブ",
+      "POLICY_TEMPLATE_RESTORED": "パスポートポリシーを復元"
     }
   },
   "cabinetTasks": {
@@ -10222,5 +10242,140 @@
         "currency_invalid": "不明な通貨です."
       }
     }
+  },
+  "cabinetPolicies": {
+    "title": "パスポートポリシー",
+    "subtitle": "一度ルールを設定すると、新しいパスポートとオファーがそれを継承します：会社 → カテゴリ → パスポート → オファー。",
+    "whatItDoes": "ポリシーは、既存の項目（販売者アクセス、輸出管理、価格モードと通貨、キャッシュバック、保証、返品、キャンセル）を事前入力し、実質的に1つの制限を設定します: チームが約束できるキャッシュバック範囲です。値自体は専用の項目に保持されるため、それを参照するすべては引き続き動作します。",
+    "whatItDoesNot": "ポリシーで設定されないもの: 承認チェーンのブロック、翻訳、公開フィールドの可視性、発注点、APIキーのスコープ、通知の受信者 — これらはそれぞれの場所で管理されます。他の販売者向けの下限価格はありません。小売価格の取り締まりは行いません。",
+    "journalNote": "設定を編集するとテンプレートのバージョンが上がります。以前の設定は会社のアクティビティログに保存されます。既に作成されたパスポートは作成時の設定を保持します。",
+    "notSet": "未設定",
+    "ownHeading": "自分のテンプレート",
+    "ownEmpty": "まだテンプレートがありません。下の既成テンプレートから始めるか、自分で作成してください。",
+    "createOwn": "テンプレートを作成",
+    "newHeading": "新しいポリシーテンプレート",
+    "editHeading": "ポリシーテンプレート",
+    "defaultMark": "会社の既定",
+    "archivedMark": "アーカイブ済み",
+    "versionMark": "v{version}",
+    "categoriesLine": "既定対象: {list}",
+    "passportsLine": "これで作成されたパスポート: {count}",
+    "summaryEmpty": "設定なし。",
+    "edit": "編集",
+    "archive": "アーカイブ",
+    "archiveConfirm": "もう一度押すとアーカイブ",
+    "restore": "復元",
+    "presetHeading": "既成テンプレート",
+    "presetHint": "用意された出発点が4つ。1つ選ぶと自分の新しいテンプレートとして開きます—保存前に自由に変更できます。",
+    "presetUse": "たたき台として使う →",
+    "preset": {
+      "retail": {
+        "name": "小売商品",
+        "hint": "販売者アクセス開放、固定価格、14日間返品可"
+      },
+      "wholesale": {
+        "name": "卸売、交渉可",
+        "hint": "販売者アクセスは申請制、価格は交渉可、24時間以内に返信"
+      },
+      "service": {
+        "name": "サービスまたは講座",
+        "hint": "固定価格、24時間前まで無料でキャンセル可"
+      },
+      "export": {
+        "name": "輸出管理対象商品",
+        "hint": "認可販売店のみ、デュアルユース、ライセンスとエンドユース声明"
+      }
+    },
+    "field": {
+      "sellerAccess": "販売者アクセス: {value}",
+      "priceMode": "価格モード: {value}",
+      "currency": "通貨: {value}",
+      "replyHours": "価格リクエストには{value}時間以内に返信",
+      "cashback": "キャッシュバック率: {value}%",
+      "cashbackForbidden": "キャッシュバック不可",
+      "cashbackRange": "キャッシュバック許容範囲: {min}%〜{max}%",
+      "returnDays": "返品: {value}日",
+      "returnPolicy": "返品条件をあらかじめ入力",
+      "warrantyMonths": "保証: {value}か月",
+      "warrantyTerms": "保証条件を事前入力済み",
+      "cancelCutoff": "無料キャンセルは{value}時間前まで",
+      "language": "パスポート言語: {value}",
+      "exportDualUse": "輸出区分: デュアルユース",
+      "exportCodes": "規制リストのコード: {value}",
+      "exportBanned": "販売禁止: {value}",
+      "exportReview": "都度審査対象: {value}",
+      "exportLicense": "輸出許可が必要",
+      "exportKyc": "購入者の本人確認が必要",
+      "exportEndUse": "最終用途申告が必要",
+      "minAge": "購入者の最低年齢: {value}"
+    },
+    "form": {
+      "name": "テンプレート名",
+      "accessHeading": "販売者アクセス",
+      "priceHeading": "価格",
+      "currency": "通貨",
+      "replyHours": "返信までの時間",
+      "cashbackHeading": "キャッシュバック",
+      "cashbackHint": "新規オファーには既定の料率が自動入力されます。範囲は実際の制限です: チームはその範囲外のオファーを保存できません。空欄はゼロではなく、ポリシーに規定がないことを意味します。",
+      "cashbackForbidden": "キャッシュバックは一切不可",
+      "cashbackDefault": "既定の料率, %",
+      "cashbackMin": "最小許容, %",
+      "cashbackMax": "最大許容, %",
+      "termsHeading": "返品・保証・キャンセル",
+      "returnDays": "返品可能日数",
+      "warrantyMonths": "保証期間, 月",
+      "cancelCutoff": "無料キャンセル, 時間",
+      "returnPolicy": "返品条件",
+      "warrantyTerms": "保証条件",
+      "language": "パスポート言語",
+      "exportHeading": "輸出管理",
+      "exportClass": {
+        "NORMAL": "通常品",
+        "DUAL_USE": "デュアルユース"
+      },
+      "exportCodes": "規制リストのコード",
+      "exportBanned": "販売禁止の国",
+      "exportReview": "これらの国向けは都度審査",
+      "countrySearch": "国名またはコード",
+      "export": {
+        "license": "輸出許可が必要",
+        "kyc": "購入者の本人確認が必要",
+        "endUse": "最終用途申告が必要"
+      },
+      "minAge": "購入者の最低年齢",
+      "assignHeading": "適用範囲",
+      "isDefault": "この事業の新規パスポートのデフォルト",
+      "categoriesHint": "このテンプレートを既定にするカタログカテゴリを選択してください。1つのカテゴリは1つのテンプレートに属します。",
+      "save": "テンプレートを保存",
+      "saving": "保存中…",
+      "cancel": "キャンセル"
+    },
+    "error": {
+      "unauth": "まずサインインしてください。",
+      "forbidden": "ポリシーを編集できるのはビジネスの所有者のみです。",
+      "not_found": "このテンプレートは削除されています。",
+      "no_change": "変更はありません。",
+      "name_required": "テンプレートに名前を付けてください。",
+      "name_taken": "この名前のテンプレートはすでにあります。",
+      "too_many": "テンプレートの上限に達しています。",
+      "settings_empty": "少なくとも1項目は設定してください。何も埋めないテンプレートはポリシーではありません。",
+      "category_taken": "カテゴリはすでにテンプレート“{name}”に属しています.",
+      "category_invalid": "不明なカテゴリです。",
+      "seller_access_invalid": "リストから販売者アクセスモードを選んでください。",
+      "export_class_invalid": "リストからエクスポートクラスを選んでください。",
+      "export_age_invalid": "最低年齢: 1～120の整数。",
+      "country_overlap": "1つの国を禁止と要審査の両方にすることはできません。これは1つの質問に対する異なる2つの回答です。",
+      "language_invalid": "リストから言語を選んでください。",
+      "price_mode_invalid": "リストから価格モードを選んでください。",
+      "currency_invalid": "リストから通貨を選んでください。",
+      "reply_hours_invalid": "返信までの時間: 1～720の整数。",
+      "cashback_invalid": "キャッシュバック率は0.1～50パーセントでなければなりません。",
+      "cashback_range_invalid": "キャッシュバック範囲を確認してください。下限が上限を超えることはできず、デフォルト率はその範囲内である必要があります。",
+      "warranty_invalid": "保証: 月数の整数、または空欄。",
+      "return_invalid": "返品: 日数の整数、または空欄。",
+      "cancel_cutoff_invalid": "無料キャンセル: 時間数の整数、または空欄。",
+      "failed": "保存できませんでした."
+    },
+    "archivedNote": "アーカイブ済み: 現在は提供されておらず、会社のデフォルトとカテゴリの割り当てもクリアされています。復元しても元には戻りません — 必要であれば再設定してください。"
   }
 }

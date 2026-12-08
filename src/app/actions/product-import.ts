@@ -20,6 +20,9 @@ import { PRICE_COLUMNS, mapHeader, recordOf } from "@/lib/products/import/column
 import { MAX_IMPORT_BYTES, MAX_IMPORT_ROWS, readRow, type ReadRow } from "@/lib/products/import/rows";
 import { matchRows, summarize, type RowDecision } from "@/lib/products/import/match";
 import { buildLookup } from "@/lib/products/import/lookup";
+import { readPolicyRows } from "@/lib/policies/read";
+import { policyForNewPassport } from "@/lib/policies/resolve";
+import { policyPassportPatch } from "@/lib/policies/apply";
 
 type Fail = { ok: false; reason: string };
 const fail = (reason: string): Fail => ({ ok: false, reason });
@@ -230,6 +233,10 @@ export async function applyProductImport(companyId: string, importId: string, co
     });
   }
 
+  // Шаблоны читаются один раз на пакет: запрос на строку был бы дефектом
+  // производительности (прецедент AD).
+  const policyRows = await readPolicyRows(companyId);
+
   for (const row of rows) {
     const parsedRow = readRow(row.raw as never);
     const finish = (outcome: string, resultProductId?: string | null) =>
@@ -302,10 +309,14 @@ export async function applyProductImport(companyId: string, importId: string, co
     }
 
     const slug = await freeSlug(String(data.name));
+    // Политика предприятия (слайс ES) заполняет пачку так же, как одиночное заведение:
+    // иначе «политика работает только в мастере» — обещание, верное наполовину.
+    const policy = policyForNewPassport(policyRows, String(data.category));
     const product = await prisma.product.create({
       data: {
         slug,
         createdByCompanyId: companyId,
+        ...policyPassportPatch(policy),
         name: String(data.name),
         kind: data.kind as never,
         brand: (data.brand as string) ?? null,

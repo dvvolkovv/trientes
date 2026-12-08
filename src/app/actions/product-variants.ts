@@ -140,6 +140,12 @@ export async function createProductVariant(
       language: parent.language,
       rubricId: parent.rubricId,
       rubricStyleIds: parent.rubricStyleIds,
+      // Политика — свойство вещи, а не её размера: вариант наследует её записью, как
+      // категорию и язык (слайс DT), иначе умолчания его предложения пришли бы из
+      // цепочки предприятия в обход политики самой модели.
+      policyId: parent.policyId,
+      policyPreset: parent.policyPreset,
+      policyVersion: parent.policyVersion,
       gtin,
       description: "",
       publishedAt: parent.publishedAt,
