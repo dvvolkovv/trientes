@@ -52,6 +52,21 @@ export type PublicOffer = {
   warranty_months: number | null;
   accepts_crypto: boolean;
   online_url: string | null;
+  /**
+   * Живая акция продавца (ТЗ WPP 25, слайс EU). `price` выше — уже уценённый: это та
+   * цена, которую покупатель видит на витрине, а `price_before` даёт прежнюю. `place`
+   * стоит, когда уценка действует только на одном складе продавца.
+   */
+  sale: {
+    discount_percent: number | null;
+    cashback_percent: number | null;
+    price_before: number;
+    urgent: boolean;
+    bulk_deal: boolean;
+    ends_at: string;
+    note: string | null;
+    place: string | null;
+  } | null;
   places: PublicPlace[];
 };
 
@@ -225,6 +240,17 @@ type OfferSource = {
   warrantyMonths: number | null;
   acceptsCrypto: boolean;
   onlineUrl: string | null;
+  /** Живая акция продавца (слайс EU): цену выше она уже уценила. */
+  sale: {
+    discountPercent: number | null;
+    cashbackPercent: number | null;
+    priceBefore: number;
+    urgent: boolean;
+    bulkDeal: boolean;
+    endsAt: Date;
+    note: string | null;
+    placeName: string | null;
+  } | null;
   places: {
     pointId: string | null;
     name: string;
@@ -337,6 +363,18 @@ export function publicProductView(input: {
       warranty_months: o.warrantyMonths,
       accepts_crypto: o.acceptsCrypto,
       online_url: o.onlineUrl,
+      sale: o.sale
+        ? {
+            discount_percent: o.sale.discountPercent,
+            cashback_percent: o.sale.cashbackPercent,
+            price_before: o.sale.priceBefore,
+            urgent: o.sale.urgent,
+            bulk_deal: o.sale.bulkDeal,
+            ends_at: o.sale.endsAt.toISOString(),
+            note: o.sale.note,
+            place: o.sale.placeName,
+          }
+        : null,
       places: o.places.map((pl) => ({
         point_id: pl.pointId,
         name: pl.name,

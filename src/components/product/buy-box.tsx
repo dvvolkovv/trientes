@@ -26,6 +26,11 @@ export type BuyBoxOffer = {
    * раздел «Где купить» — вторая копия правила разошлась бы с первой (урок BX).
    */
   priceView?: PriceView;
+  /**
+   * Живая акция продавца (ТЗ WPP 25.2, слайс EU). Цена выше — уже уценённая, поэтому
+   * рядом стоит прежняя: уценка без прежней цены ничего не говорит.
+   */
+  sale?: { discountPercent: number | null; priceBefore: number; urgent: boolean; endsAt: Date } | null;
 };
 
 export async function BuyBox({
@@ -77,6 +82,22 @@ export async function BuyBox({
               <span className="text-[13px] text-muted">/ {t(`whereToBuy.units.${offer.unit}`)}</span>
             ) : null}
           </p>
+          {offer.sale ? (
+            <p className="mt-1 flex flex-wrap items-baseline gap-x-2 text-[13px]">
+              <span className="rounded-full bg-accent/10 px-2 py-0.5 text-accent">
+                {offer.sale.urgent ? t("sale.urgent") : t("sale.badge")}
+                {offer.sale.discountPercent !== null
+                  ? ` · ${t("sale.discount", { percent: offer.sale.discountPercent })}`
+                  : ""}
+              </span>
+              <span className="num text-muted line-through">{amount(offer.sale.priceBefore)}</span>
+              <span className="text-muted">
+                {t("sale.until", {
+                  date: format.dateTime(offer.sale.endsAt, { day: "2-digit", month: "2-digit", year: "numeric" }),
+                })}
+              </span>
+            </p>
+          ) : null}
           {offer.cashbackPercent !== null ? (
             <p className="num mt-1 text-[13px] text-accent">
               {t("whereToBuy.cashback", { percent: offer.cashbackPercent })}

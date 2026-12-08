@@ -88,6 +88,10 @@ export default async function CompanySalesPage({
             // сервер записал бы 800 (та же болезнь двух сборок, что в BX).
             priceMode: i.priceMode,
             priceTiers: i.priceTiers,
+            // Акция продавца (слайс EU): предпросмотр применяет её тем же правилом и
+            // только на той полке, к которой она привязана.
+            sale: i.sale,
+            saleCashbackPercent: i.saleCashbackPercent,
           }))}
           stock={stock}
           taxRegime={company.taxRegime}

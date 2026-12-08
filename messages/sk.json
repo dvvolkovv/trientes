@@ -5073,7 +5073,18 @@
       }
     },
     "brandLinks": "Značka online",
-    "brandSite": "Web značky"
+    "brandSite": "Web značky",
+    "sale": {
+      "badge": "Akcia",
+      "urgent": "Naliehavý výpredaj",
+      "discount": "−{percent}%",
+      "was": "bolo {price}",
+      "until": "Do {date}",
+      "place": "Akciová cena na: {place}",
+      "cashback": "Cashback {percent}% počas akcie",
+      "bulk": "Predávajúci je pripravený rokovať o celom zvyšnom sklade",
+      "bulkAsk": "Opýtať sa na celý sklad"
+    }
   },
   "cabinetProducts": {
     "title": "Produkty",
@@ -5102,7 +5113,7 @@
       "ingredients": "Zloženie",
       "attributes": "Vlastnosti",
       "photos": "Fotografie",
-      "videoUrl": "Video",
+      "videoUrl": "URL videa",
       "video": "Video",
       "documents": "Dokumenty",
       "kind": "Typ položky",
@@ -6207,7 +6218,57 @@
     "socialsAdd": "Pridať odkaz",
     "socialsRemove": "Odstrániť",
     "socialsUnknown": "Iné",
-    "socialsFull": "Najviac {max} odkazov."
+    "socialsFull": "Najviac {max} odkazov.",
+    "sale": {
+      "heading": "Akcia na tejto ponuke",
+      "intro": "Znížte svoju cenu na určitý čas: zľava, vyšší cashback alebo oboje. Ceny podľa objemu sa nastavujú vyššie v úrovniach cien; akcia je dočasné zníženie ceny.",
+      "noOffer": "Najprv nastavte cenu: akcia znižuje už existujúcu cenu.",
+      "limits": "Limity stanovené vlastníkom pasu a vašimi vlastnými pravidlami: {limits}.",
+      "limitDiscount": "zľava do {percent}%",
+      "limitCashback": "cashback {min}–{max}%",
+      "limitCashbackMax": "cashback do {percent}%",
+      "limitCashbackOff": "cashback nie je povolený",
+      "limitsNone": "Nie sú nastavené žiadne limity",
+      "discount": "Zľava, %",
+      "cashback": "Cashback počas akcie, %",
+      "endsAt": "Trvá do",
+      "note": "Riadok pre kupujúceho",
+      "notePlaceholder": "Šarža s dátumom spotreby 15. dec",
+      "place": "Kde platí",
+      "placeAny": "Všade, kde predávam",
+      "urgent": "Urgentný výpredaj — zobrazovať vo filtri mapy",
+      "bulkDeal": "Som pripravený rokovať o celej zvyšnej zásobe jednou dohodou",
+      "start": "Spustiť akciu",
+      "stop": "Zastaviť akciu",
+      "stopAgain": "Stlačte znova na zastavenie",
+      "running": "Akcia beží do {date}",
+      "runningDiscount": "Zľava {percent}%",
+      "runningCashback": "Cashback {percent}%",
+      "runningPlace": "Iba na: {place}",
+      "runningUrgent": "Označené ako urgentný výpredaj",
+      "runningBulk": "Dohody na celú zásobu sú otvorené",
+      "noEdit": "Prebiehajúcu akciu nemožno upravovať: zastavte ju a spustite novú — inak by sa sľub kupujúcemu zmenil.",
+      "mailing": "Odberatelia nie sú automaticky upozornení. Povedzte im to v Ponukách a rozosielkach.",
+      "sold": "Predané počas akcie: {lines} · {total}",
+      "error": {
+        "promo_empty": "Akcia vyžaduje zľavu, vyšší cashback alebo oboje.",
+        "discount_invalid": "Zadajte zľavu ako číslo medzi {min} a {max}.",
+        "discount_over_limit": "Vlastník pasu povoľuje zľavu do {limit}%. Ak chcete ísť ďalej, dohodnite si špeciálnu cenu s výrobcom.",
+        "cashback_invalid": "Zadajte cashback ako číslo medzi {min} a {max}.",
+        "cashback_forbidden": "Cashback nie je podľa pravidiel pre tento pas povolený.",
+        "cashback_out_of_range": "Povolený cashback je do {limit}%.",
+        "window_invalid": "Vyberte posledný deň akcie.",
+        "window_past": "Tento deň už uplynul.",
+        "window_too_long": "Akcia nemôže trvať dlhšie ako {days} dní — to je cena, nie akcia.",
+        "note_has_link": "Odstráňte odkaz z riadku pre kupujúceho.",
+        "promo_active": "Na tejto ponuke už beží akcia. Najprv ju zastavte.",
+        "offer_missing": "Na tomto pase zatiaľ nie je aktuálna cena.",
+        "warehouse_unknown": "Tento sklad nie je váš alebo je archivovaný.",
+        "already_stopped": "Táto akcia sa už skončila.",
+        "forbidden": "Nemáte oprávnenie nastavovať tu ceny.",
+        "failed": "Nepodarilo sa uložiť. Skúste znova."
+      }
+    }
   },
   "scanner": {
     "open": "Skenovať",
@@ -6840,7 +6901,9 @@
       "PRICE_REQUEST_WITHDRAWN": "Žiadosť o špeciálnu cenu bola stiahnutá",
       "POLICY_TEMPLATE_SAVED": "Politika pasu uložená",
       "POLICY_TEMPLATE_ARCHIVED": "Politika pasu archivovaná",
-      "POLICY_TEMPLATE_RESTORED": "Politika pasu obnovená"
+      "POLICY_TEMPLATE_RESTORED": "Politika pasu obnovená",
+      "OFFER_SALE_STARTED": "Spustená zľava na ponuke",
+      "OFFER_SALE_STOPPED": "Zľava zastavená"
     }
   },
   "cabinetTasks": {
@@ -7045,6 +7108,26 @@
       "dormant": "Neaktívni",
       "followersNoPurchase": "Sledujúci, ktorí nikdy nenakúpili",
       "talkers": "Napísali vám"
+    },
+    "sales": {
+      "heading": "Zľavy na vašich ponukách",
+      "intro": "Zľava označuje zníženie ceny na obdobie. Spúšťa sa na stránke pasu, vedľa ceny.",
+      "empty": "Zatiaľ žiadne zľavy.",
+      "state": {
+        "running": "Prebieha",
+        "stopped": "Zastavená",
+        "finished": "Ukončená"
+      },
+      "until": "do {date}",
+      "discount": "−{percent}%",
+      "cashback": "cashback {percent}%",
+      "place": "v {place}",
+      "sold": "predané: {lines} · {total}",
+      "open": "Otvoriť pas",
+      "staleHeading": "Už chvíľu sa nič nepredalo",
+      "staleIntro": "Na sklade je tovar, ale už {days} dní alebo viac bez predajov. Dátumy spotreby sa na platforme neukladajú, takže na toto vieme poctivo poukázať.",
+      "staleNever": "nikdy sa nepredalo",
+      "staleLast": "naposledy predané {date}"
     }
   },
   "supply": {

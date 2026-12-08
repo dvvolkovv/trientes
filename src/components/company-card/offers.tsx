@@ -26,6 +26,7 @@ export function CardOffers({
   bare?: boolean;
 }) {
   const t = useTranslations("products.showcase");
+  const tSale = useTranslations("products.sale");
   const format = useFormatter();
   if (offers.length === 0) return null;
 
@@ -56,6 +57,21 @@ export function CardOffers({
               <div className="mt-1.5 flex flex-wrap items-center gap-2">
                 <span className="num text-[15px] font-bold">{money(r.price, r.currency)}</span>
                 <span className="text-[11.5px] text-muted">/ {r.unit}</span>
+                {/* Акция продавца (ТЗ WPP 25.2, слайс EU): цена уже уценена, рядом
+                    прежняя — уценка без прежней цены ничего не говорит. */}
+                {r.sale ? (
+                  <>
+                    <span className="num text-[11.5px] text-muted line-through">
+                      {money(r.sale.priceBefore, r.currency)}
+                    </span>
+                    <span className="rounded-full bg-accent/12 px-2 py-0.5 text-[10.5px] font-semibold text-accent">
+                      {r.sale.urgent ? tSale("urgent") : tSale("badge")}
+                      {r.sale.discountPercent !== null
+                        ? ` · ${tSale("discount", { percent: r.sale.discountPercent })}`
+                        : ""}
+                    </span>
+                  </>
+                ) : null}
                 {r.cashbackPercent !== null ? (
                   <span className="num rounded-full border border-[#30B658]/35 bg-[#30B658]/12 px-2 py-0.5 text-[10.5px] font-semibold text-[#30B658]">
                     {t("cashback", { percent: r.cashbackPercent })}

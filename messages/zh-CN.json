@@ -5073,7 +5073,18 @@
       }
     },
     "brandLinks": "品牌在线",
-    "brandSite": "品牌网站"
+    "brandSite": "品牌网站",
+    "sale": {
+      "badge": "促销",
+      "urgent": "紧急清仓",
+      "discount": "−{percent}%",
+      "was": "原价 {price}",
+      "until": "截至 {date}",
+      "place": "促销价在：{place}",
+      "cashback": "促销期间返现 {percent}%",
+      "bulk": "卖家愿意商谈全部剩余库存",
+      "bulkAsk": "询问全部库存"
+    }
   },
   "cabinetProducts": {
     "title": "产品",
@@ -6207,7 +6218,57 @@
     "socialsAdd": "添加链接",
     "socialsRemove": "移除",
     "socialsUnknown": "其他",
-    "socialsFull": "最多 {max} 个链接。"
+    "socialsFull": "最多 {max} 个链接。",
+    "sale": {
+      "heading": "此报价的促销",
+      "intro": "在一段时间内下调你的价格：折扣、更高的返现，或两者兼有。批量定价通过上方的分级价格设置；促销是临时性的降价。",
+      "noOffer": "请先设置价格：促销是在已有价格基础上下调。",
+      "limits": "由通行证所有者和你自己的政策设定的限制：{limits}。",
+      "limitDiscount": "折扣最高 {percent}%",
+      "limitCashback": "返现 {min}–{max}%",
+      "limitCashbackMax": "返现最高 {percent}%",
+      "limitCashbackOff": "不允许返现",
+      "limitsNone": "未设置任何限制",
+      "discount": "折扣，%",
+      "cashback": "促销期间的返现，%",
+      "endsAt": "截止至",
+      "note": "给买家的一句话",
+      "notePlaceholder": "此批次保质期至 12 月 15 日",
+      "place": "适用范围",
+      "placeAny": "我出售的所有地点",
+      "urgent": "紧急清仓—在地图筛选中显示",
+      "bulkDeal": "我愿意就剩余全部库存的一笔交易进行洽谈",
+      "start": "开始促销",
+      "stop": "停止促销",
+      "stopAgain": "再次点击以停止",
+      "running": "促销进行中，至 {date}",
+      "runningDiscount": "折扣 {percent}%",
+      "runningCashback": "返现 {percent}%",
+      "runningPlace": "仅适用于：{place}",
+      "runningUrgent": "已标记为紧急清仓",
+      "runningBulk": "接受整批成交",
+      "noEdit": "进行中的促销不可编辑：先停止并重新开始—否则会在买家面前改变承诺。",
+      "mailing": "不会自动通知订阅者。请在报价与群发中告知他们。",
+      "sold": "促销期间售出：{lines} · {total}",
+      "error": {
+        "promo_empty": "促销需要折扣、更高的返现，或两者都要。",
+        "discount_invalid": "请输入 {min} 到 {max} 之间的折扣数值。",
+        "discount_over_limit": "通行证所有者最多允许 {limit}% 的折扣。若需更低价格，请与制造商协商特价。",
+        "cashback_invalid": "请输入 {min} 到 {max} 之间的返现数值。",
+        "cashback_forbidden": "此通行证的政策不允许返现。",
+        "cashback_out_of_range": "允许的返现最高为 {limit}%。",
+        "window_invalid": "请选择促销的最后一天。",
+        "window_past": "该日期已过。",
+        "window_too_long": "促销不得超过 {days} 天—那是定价，不是促销。",
+        "note_has_link": "请从给买家的那句话中移除链接。",
+        "promo_active": "该报价已在进行促销。请先停止。",
+        "offer_missing": "此通行证尚无生效价格。",
+        "warehouse_unknown": "该仓库不属于你或已被归档。",
+        "already_stopped": "该促销已结束。",
+        "forbidden": "你无权在此设置价格。",
+        "failed": "无法保存。请重试。"
+      }
+    }
   },
   "scanner": {
     "open": "扫描",
@@ -6840,7 +6901,9 @@
       "PRICE_REQUEST_WITHDRAWN": "特价请求已撤回",
       "POLICY_TEMPLATE_SAVED": "护照策略已保存",
       "POLICY_TEMPLATE_ARCHIVED": "护照策略已归档",
-      "POLICY_TEMPLATE_RESTORED": "护照策略已恢复"
+      "POLICY_TEMPLATE_RESTORED": "护照策略已恢复",
+      "OFFER_SALE_STARTED": "已在报价上开始促销",
+      "OFFER_SALE_STOPPED": "促销已停止"
     }
   },
   "cabinetTasks": {
@@ -7045,6 +7108,26 @@
       "dormant": "休眠",
       "followersNoPurchase": "从未购买的关注者",
       "talkers": "给你发过消息"
+    },
+    "sales": {
+      "heading": "你的报价促销",
+      "intro": "促销是在一段时间内标注降价。在护照页面、价格旁边发起。",
+      "empty": "尚无促销。",
+      "state": {
+        "running": "进行中",
+        "stopped": "已停止",
+        "finished": "已结束"
+      },
+      "until": "至 {date}",
+      "discount": "−{percent}%",
+      "cashback": "返现 {percent}%",
+      "place": "在 {place}",
+      "sold": "已售：{lines} · {total}",
+      "open": "打开护照",
+      "staleHeading": "有段时间没有售出",
+      "staleIntro": "货架上有库存，但已 {days} 天及以上无销量。平台不存储保质期，因此我们只能如实指出这一点。",
+      "staleNever": "从未售出",
+      "staleLast": "上次售出 {date}"
     }
   },
   "supply": {

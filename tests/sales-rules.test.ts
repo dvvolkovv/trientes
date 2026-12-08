@@ -178,6 +178,7 @@ describe("чек кассы", () => {
       taxPercent: null,
       taxAmount: 0,
       stocked: true,
+      salePromoId: null,
     };
     expect(saleTotals("EUR", [line, line]).total).toBe(0.6);
   });

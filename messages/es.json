@@ -5073,7 +5073,18 @@
       }
     },
     "brandLinks": "Marca en línea",
-    "brandSite": "Sitio web de la marca"
+    "brandSite": "Sitio web de la marca",
+    "sale": {
+      "badge": "Oferta",
+      "urgent": "Liquidación urgente",
+      "discount": "−{percent}%",
+      "was": "antes {price}",
+      "until": "Hasta {date}",
+      "place": "Precio de oferta en: {place}",
+      "cashback": "Cashback del {percent}% durante la oferta",
+      "bulk": "El vendedor está dispuesto a negociar todo el stock restante",
+      "bulkAsk": "Preguntar por todo el stock"
+    }
   },
   "cabinetProducts": {
     "title": "Productos",
@@ -6207,7 +6218,57 @@
     "socialsAdd": "Añadir un enlace",
     "socialsRemove": "Eliminar",
     "socialsUnknown": "Otro",
-    "socialsFull": "Hasta {max} enlaces."
+    "socialsFull": "Hasta {max} enlaces.",
+    "sale": {
+      "heading": "Rebaja en esta oferta",
+      "intro": "Baja tu propio precio por un periodo: un descuento, un cashback mayor o ambos. El precio por volumen se define por los tramos de precio de arriba; una rebaja es una bajada temporal.",
+      "noOffer": "Establece primero un precio: una rebaja reduce un precio que ya existe.",
+      "limits": "Límites fijados por el titular del pasaporte y por tu propia política: {limits}.",
+      "limitDiscount": "descuento de hasta {percent}%",
+      "limitCashback": "cashback {min}–{max}%",
+      "limitCashbackMax": "cashback de hasta {percent}%",
+      "limitCashbackOff": "cashback no permitido",
+      "limitsNone": "No se han definido límites",
+      "discount": "Descuento, %",
+      "cashback": "Cashback durante la rebaja, %",
+      "endsAt": "Vigente hasta",
+      "note": "Una nota para el comprador",
+      "notePlaceholder": "Lote con fecha de caducidad 15 dic",
+      "place": "Dónde se aplica",
+      "placeAny": "En todos los lugares donde vendo",
+      "urgent": "Liquidación urgente — muéstralo en el filtro del mapa",
+      "bulkDeal": "Estoy dispuesto a negociar todo el stock restante en una sola operación",
+      "start": "Iniciar la rebaja",
+      "stop": "Detener la rebaja",
+      "stopAgain": "Pulsa de nuevo para detener",
+      "running": "La rebaja está activa hasta {date}",
+      "runningDiscount": "Descuento {percent}%",
+      "runningCashback": "Cashback {percent}%",
+      "runningPlace": "Solo en: {place}",
+      "runningUrgent": "Marcado como liquidación urgente",
+      "runningBulk": "Las ofertas de todo el stock están abiertas",
+      "noEdit": "Una venta en marcha no se edita: deténla y comienza una nueva — de lo contrario, la promesa cambiaría para el comprador.",
+      "mailing": "Los suscriptores no se notifican automáticamente. Avísales en Ofertas y boletines.",
+      "sold": "Vendido durante la venta: {lines} · {total}",
+      "error": {
+        "promo_empty": "Una venta necesita un descuento, un cashback más alto o ambos.",
+        "discount_invalid": "Introduce el descuento como un número entre {min} y {max}.",
+        "discount_over_limit": "El propietario del pasaporte permite un descuento de hasta {limit}%. Acuerda un precio especial con el fabricante para superar ese límite.",
+        "cashback_invalid": "Introduce el cashback como un número entre {min} y {max}.",
+        "cashback_forbidden": "La política de este pasaporte no permite cashback.",
+        "cashback_out_of_range": "El cashback permitido es de hasta {limit}%.",
+        "window_invalid": "Elige el último día de la venta.",
+        "window_past": "Ese día ya pasó.",
+        "window_too_long": "Una venta no puede durar más de {days} días — eso es un precio, no una venta.",
+        "note_has_link": "Quita el enlace de la línea para el comprador.",
+        "promo_active": "Ya hay una venta en marcha en esta oferta. Deténla primero.",
+        "offer_missing": "Todavía no hay un precio vigente en este pasaporte.",
+        "warehouse_unknown": "Ese almacén no es tuyo o está archivado.",
+        "already_stopped": "Esta venta ya terminó.",
+        "forbidden": "No tienes derecho a fijar precios aquí.",
+        "failed": "No se pudo guardar. Inténtalo de nuevo."
+      }
+    }
   },
   "scanner": {
     "open": "Escanear",
@@ -6840,7 +6901,9 @@
       "PRICE_REQUEST_WITHDRAWN": "Solicitud de precio especial retirada",
       "POLICY_TEMPLATE_SAVED": "Política de pasaporte guardada",
       "POLICY_TEMPLATE_ARCHIVED": "Política de pasaporte archivada",
-      "POLICY_TEMPLATE_RESTORED": "Política de pasaporte restaurada"
+      "POLICY_TEMPLATE_RESTORED": "Política de pasaporte restaurada",
+      "OFFER_SALE_STARTED": "Venta iniciada en una oferta",
+      "OFFER_SALE_STOPPED": "Venta detenida"
     }
   },
   "cabinetTasks": {
@@ -7045,6 +7108,26 @@
       "dormant": "Inactivos",
       "followersNoPurchase": "Seguidores que nunca han comprado",
       "talkers": "Te escribieron"
+    },
+    "sales": {
+      "heading": "Ventas en tus ofertas",
+      "intro": "Una venta marca un precio a la baja por un período. Se inicia en la página del pasaporte, junto al precio.",
+      "empty": "Aún no hay ventas.",
+      "state": {
+        "running": "En marcha",
+        "stopped": "Detenida",
+        "finished": "Finalizada"
+      },
+      "until": "hasta {date}",
+      "discount": "−{percent}%",
+      "cashback": "cashback {percent}%",
+      "place": "en {place}",
+      "sold": "vendidos: {lines} · {total}",
+      "open": "Abrir el pasaporte",
+      "staleHeading": "Hace tiempo que no se vende nada",
+      "staleIntro": "Hay stock en el estante, pero no hay ventas desde hace {days} días o más. Las fechas de caducidad no se almacenan en la plataforma, así que esto es lo que honestamente podemos señalar",
+      "staleNever": "nunca vendido",
+      "staleLast": "última venta {date}"
     }
   },
   "supply": {

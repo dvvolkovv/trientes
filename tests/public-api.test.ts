@@ -77,6 +77,7 @@ function offer(over: Partial<Parameters<typeof publicProductView>[0]["offers"][n
     warrantyMonths: 36,
     acceptsCrypto: true,
     onlineUrl: null,
+    sale: null,
     places: [
       {
         pointId: "pt1",

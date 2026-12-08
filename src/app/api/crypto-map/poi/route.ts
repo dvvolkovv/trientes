@@ -11,6 +11,7 @@ import { fetchApprovedPointsInBbox, fetchClaimedOsmKeysInBbox } from "@/lib/comp
 import { poiIdToOsmKey } from "@/lib/osm-key";
 import { fetchApprovedFintechHqInBbox } from "@/lib/fintech-pois";
 import { pointIdsWithProduct } from "@/lib/products/offers-read";
+import { pointIdsWithSale } from "@/lib/promos/offer-sale-read";
 
 export const dynamic = "force-dynamic";
 
@@ -27,6 +28,26 @@ export async function GET(req: Request) {
 
   const bbox = parseBbox(bboxParam);
   if (!bbox) return NextResponse.json({ error: "invalid bbox" }, { status: 400 });
+
+  // Фильтр «срочная распродажа» (ТЗ WPP 25.2, слайс EU): точки, где у товара с живой
+  // акцией есть остаток. Зеркало BTC Map и каталог финтеха не домешиваются — о товарах
+  // и акциях они не знают (дословно решение BC о `?product=`).
+  if (url.searchParams.get("sale") === "1") {
+    let pointIds: string[] = [];
+    try {
+      pointIds = await pointIdsWithSale();
+    } catch {
+      // Сбой чтения — пустая карта, а не карта всех точек: вторая врала бы об акциях.
+      return NextResponse.json({ pois: [] });
+    }
+    if (pointIds.length === 0) return NextResponse.json({ pois: [] });
+    try {
+      const points = await fetchApprovedPointsInBbox(bbox, selector, pointIds, locale);
+      return NextResponse.json({ pois: points });
+    } catch {
+      return NextResponse.json({ pois: [] });
+    }
+  }
 
   // Фильтр по товару (слайс BC): отдаём только свои точки, где он лежит на полке.
   // Зеркало BTC Map и каталог финтеха о товарах не знают, и домешивать их значило бы

@@ -5073,7 +5073,18 @@
       }
     },
     "brandLinks": "Brend online",
-    "brandSite": "Web-stranica brenda"
+    "brandSite": "Web-stranica brenda",
+    "sale": {
+      "badge": "Akcija",
+      "urgent": "Hitna rasprodaja zaliha",
+      "discount": "−{percent}%",
+      "was": "prije {price}",
+      "until": "Do {date}",
+      "place": "Akcijska cijena na: {place}",
+      "cashback": "Povrat novca {percent}% tijekom akcije",
+      "bulk": "Prodavatelj je spreman razgovarati o cijeloj preostaloj zalihi",
+      "bulkAsk": "Upitati za cijelu zalihu"
+    }
   },
   "cabinetProducts": {
     "title": "Proizvodi",
@@ -6207,7 +6218,57 @@
     "socialsAdd": "Dodati poveznicu",
     "socialsRemove": "Ukloniti",
     "socialsUnknown": "Drugo",
-    "socialsFull": "Do {max} poveznica."
+    "socialsFull": "Do {max} poveznica.",
+    "sale": {
+      "heading": "Akcija na ovoj ponudi",
+      "intro": "Označiti vlastitu cijenu nižom za razdoblje: popust, veći cashback ili oboje. Cijene po količini postavljaju se gornjim razinama cijena; akcija je privremeno sniženje.",
+      "noOffer": "Najprije postaviti cijenu: akcija snižava cijenu koja već postoji.",
+      "limits": "Ograničenja koja je postavio vlasnik putovnice i vaša vlastita pravila: {limits}.",
+      "limitDiscount": "popust do {percent}%",
+      "limitCashback": "cashback {min}–{max}%",
+      "limitCashbackMax": "cashback do {percent}%",
+      "limitCashbackOff": "cashback nije dopušten",
+      "limitsNone": "Nisu postavljena ograničenja",
+      "discount": "Popust, %",
+      "cashback": "Cashback tijekom akcije, %",
+      "endsAt": "Traje do",
+      "note": "Poruka za kupca",
+      "notePlaceholder": "Šarža s rokom valjanosti 15. pro",
+      "place": "Gdje se primjenjuje",
+      "placeAny": "Posvuda gdje prodajem",
+      "urgent": "Hitna rasprodaja — prikazati u filtru karte",
+      "bulkDeal": "Moguć dogovor o kupnji cjelokupne preostale zalihe u jednoj transakciji",
+      "start": "Pokrenuti akciju",
+      "stop": "Zaustaviti akciju",
+      "stopAgain": "Pritisnite ponovno za zaustavljanje",
+      "running": "Akcija traje do {date}",
+      "runningDiscount": "Popust {percent}%",
+      "runningCashback": "Cashback {percent}%",
+      "runningPlace": "Samo na: {place}",
+      "runningUrgent": "Označeno kao hitna rasprodaja",
+      "runningBulk": "Dogovori za cijelu zalihu su otvoreni",
+      "noEdit": "Pokrenuta akcija se ne uređuje: zaustavite je i pokrenite novu — inače bi se obećanje promijenilo pred kupcem.",
+      "mailing": "Pretplatnici se ne obavještavaju automatski. Obavijestite ih u Ponudama i slanjima.",
+      "sold": "Prodano tijekom akcije: {lines} · {total}",
+      "error": {
+        "promo_empty": "Akcija treba popust, veći cashback ili oboje.",
+        "discount_invalid": "Unesite popust kao broj između {min} i {max}.",
+        "discount_over_limit": "Vlasnik putovnice dopušta popust do {limit}%. Dogovorite posebnu cijenu s proizvođačem kako biste nastavili.",
+        "cashback_invalid": "Unesite cashback kao broj između {min} i {max}.",
+        "cashback_forbidden": "Cashback nije dopušten politikom za ovu putovnicu.",
+        "cashback_out_of_range": "Dopušteni cashback je do {limit}%.",
+        "window_invalid": "Odaberite zadnji dan trajanja akcije.",
+        "window_past": "Taj je dan već prošao.",
+        "window_too_long": "Akcija ne može trajati dulje od {days} dana — to je cijena, a ne akcija.",
+        "note_has_link": "Uklonite poveznicu iz retka za kupca.",
+        "promo_active": "Akcija već traje na ovoj ponudi. Najprije je zaustavite.",
+        "offer_missing": "Na ovoj putovnici još nema aktivne cijene.",
+        "warehouse_unknown": "To skladište nije vaše ili je arhivirano.",
+        "already_stopped": "Ova je akcija već završila.",
+        "forbidden": "Nemate pravo ovdje određivati cijene.",
+        "failed": "Nije bilo moguće spremiti. Pokušajte ponovno."
+      }
+    }
   },
   "scanner": {
     "open": "Skenirati",
@@ -6840,7 +6901,9 @@
       "PRICE_REQUEST_WITHDRAWN": "Zahtjev za posebnu cijenu povučen",
       "POLICY_TEMPLATE_SAVED": "Pravila putovnice spremljena",
       "POLICY_TEMPLATE_ARCHIVED": "Pravila putovnice arhivirana",
-      "POLICY_TEMPLATE_RESTORED": "Pravila putovnice obnovljena"
+      "POLICY_TEMPLATE_RESTORED": "Pravila putovnice obnovljena",
+      "OFFER_SALE_STARTED": "Pokrenuta akcija na ponudi",
+      "OFFER_SALE_STOPPED": "Akcija zaustavljena"
     }
   },
   "cabinetTasks": {
@@ -7045,6 +7108,26 @@
       "dormant": "Neaktivni",
       "followersNoPurchase": "Pratitelji koji nikada nisu kupili",
       "talkers": "Pisali su vam"
+    },
+    "sales": {
+      "heading": "Akcije na vašim ponudama",
+      "intro": "Akcija snižava cijenu na razdoblje. Pokreće se na stranici putovnice, pored cijene.",
+      "empty": "Još nema akcija.",
+      "state": {
+        "running": "U tijeku",
+        "stopped": "Zaustavljeno",
+        "finished": "Završeno"
+      },
+      "until": "do {date}",
+      "discount": "−{percent}%",
+      "cashback": "cashback {percent}%",
+      "place": "na {place}",
+      "sold": "prodano: {lines} · {total}",
+      "open": "Otvoriti putovnicu",
+      "staleHeading": "Ništa se nije prodalo već neko vrijeme",
+      "staleIntro": "Ima zaliha na polici, ali nema prodaja već {days} dana ili više. Rokovi upotrebe se ne pohranjuju na platformi, pa je to jedino na što možemo iskreno ukazati.",
+      "staleNever": "nikada prodano",
+      "staleLast": "zadnja prodaja {date}"
     }
   },
   "supply": {

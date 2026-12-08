@@ -5073,7 +5073,18 @@
       }
     },
     "brandLinks": "Marke online",
-    "brandSite": "Marken-Website"
+    "brandSite": "Marken-Website",
+    "sale": {
+      "badge": "Angebot",
+      "urgent": "Dringender Abverkauf",
+      "discount": "−{percent}%",
+      "was": "statt {price}",
+      "until": "Bis {date}",
+      "place": "Angebotspreis bei: {place}",
+      "cashback": "Cashback {percent}% während des Angebots",
+      "bulk": "Der Verkäufer ist bereit, den gesamten Restbestand zu verhandeln",
+      "bulkAsk": "Nach Gesamtbestand fragen"
+    }
   },
   "cabinetProducts": {
     "title": "Produkte",
@@ -6207,7 +6218,57 @@
     "socialsAdd": "Link hinzufügen",
     "socialsRemove": "Entfernen",
     "socialsUnknown": "Andere",
-    "socialsFull": "Bis zu {max} Links."
+    "socialsFull": "Bis zu {max} Links.",
+    "sale": {
+      "heading": "Aktion bei diesem Angebot",
+      "intro": "Senken Sie für einen Zeitraum Ihren eigenen Preis: Rabatt, höheres Cashback oder beides. Staffelpreise werden oben über Preisstufen festgelegt; eine Aktion ist eine temporäre Preisreduzierung.",
+      "noOffer": "Legen Sie zuerst einen Preis fest: Eine Aktion reduziert einen bereits vorhandenen Preis.",
+      "limits": "Grenzen, die vom Passinhaber und durch Ihre eigene Richtlinie festgelegt werden: {limits}.",
+      "limitDiscount": "Rabatt bis {percent}%",
+      "limitCashback": "Cashback {min}–{max}%",
+      "limitCashbackMax": "Cashback bis {percent}%",
+      "limitCashbackOff": "Cashback nicht erlaubt",
+      "limitsNone": "Keine Grenzen festgelegt",
+      "discount": "Rabatt, %",
+      "cashback": "Cashback während der Aktion, %",
+      "endsAt": "Läuft bis",
+      "note": "Eine Zeile für den Käufer",
+      "notePlaceholder": "Charge mit Mindesthaltbarkeitsdatum 15. Dez",
+      "place": "Wo es gilt",
+      "placeAny": "Überall, wo ich verkaufe",
+      "urgent": "Dringender Abverkauf — im Kartenfilter anzeigen",
+      "bulkDeal": "Ich bin bereit, den gesamten Restbestand in einem Deal zu verhandeln",
+      "start": "Aktion starten",
+      "stop": "Aktion beenden",
+      "stopAgain": "Zum Beenden erneut drücken",
+      "running": "Aktion läuft bis {date}",
+      "runningDiscount": "Rabatt {percent}%",
+      "runningCashback": "Cashback {percent}%",
+      "runningPlace": "Nur bei: {place}",
+      "runningUrgent": "Als dringender Abverkauf markiert",
+      "runningBulk": "Deals über den gesamten Bestand sind möglich",
+      "noEdit": "Eine laufende Aktion wird nicht bearbeitet: Beenden Sie sie und starten Sie eine neue — sonst würde sich das Versprechen gegenüber dem Käufer ändern.",
+      "mailing": "Abonnenten werden nicht automatisch benachrichtigt. Informieren Sie sie in Angeboten und Mailings.",
+      "sold": "Während der Aktion verkauft: {lines} · {total}",
+      "error": {
+        "promo_empty": "Eine Aktion benötigt einen Rabatt, höheres Cashback oder beides.",
+        "discount_invalid": "Geben Sie den Rabatt als Zahl zwischen {min} und {max} ein.",
+        "discount_over_limit": "Der Passinhaber erlaubt einen Rabatt von bis zu {limit}%. Vereinbaren Sie einen Sonderpreis mit dem Hersteller, um fortzufahren.",
+        "cashback_invalid": "Geben Sie den Cashback als Zahl zwischen {min} und {max} ein.",
+        "cashback_forbidden": "Cashback ist gemäß der Richtlinie für diesen Pass nicht erlaubt.",
+        "cashback_out_of_range": "Der zulässige Cashback liegt bei bis zu {limit}%.",
+        "window_invalid": "Wählen Sie den letzten Tag der Aktion.",
+        "window_past": "Dieser Tag ist bereits vergangen.",
+        "window_too_long": "Eine Aktion darf nicht länger als {days} Tage laufen — das ist ein Preis, keine Aktion.",
+        "note_has_link": "Entfernen Sie den Link aus der Zeile für den Käufer.",
+        "promo_active": "Bei diesem Angebot läuft bereits eine Aktion. Stoppen Sie sie zuerst.",
+        "offer_missing": "Auf diesem Pass gibt es noch keinen Live-Preis.",
+        "warehouse_unknown": "Dieses Lager gehört Ihnen nicht oder ist archiviert.",
+        "already_stopped": "Diese Aktion ist bereits vorbei.",
+        "forbidden": "Sie haben hier nicht das Recht, Preise festzulegen.",
+        "failed": "Konnte nicht gespeichert werden. Versuchen Sie es erneut."
+      }
+    }
   },
   "scanner": {
     "open": "Scannen",
@@ -6840,7 +6901,9 @@
       "PRICE_REQUEST_WITHDRAWN": "Sonderpreisanfrage zurückgezogen",
       "POLICY_TEMPLATE_SAVED": "Pass-Richtlinie gespeichert",
       "POLICY_TEMPLATE_ARCHIVED": "Pass-Richtlinie archiviert",
-      "POLICY_TEMPLATE_RESTORED": "Pass-Richtlinie wiederhergestellt"
+      "POLICY_TEMPLATE_RESTORED": "Pass-Richtlinie wiederhergestellt",
+      "OFFER_SALE_STARTED": "Aktion für ein Angebot gestartet",
+      "OFFER_SALE_STOPPED": "Aktion gestoppt"
     }
   },
   "cabinetTasks": {
@@ -7045,6 +7108,26 @@
       "dormant": "Inaktiv",
       "followersNoPurchase": "Follower, die noch nie gekauft haben",
       "talkers": "Haben Ihnen geschrieben"
+    },
+    "sales": {
+      "heading": "Aktionen für Ihre Angebote",
+      "intro": "Eine Aktion kennzeichnet einen herabgesetzten Preis für einen Zeitraum. Sie wird auf der Pass-Seite neben dem Preis gestartet.",
+      "empty": "Noch keine Aktionen.",
+      "state": {
+        "running": "Läuft",
+        "stopped": "Gestoppt",
+        "finished": "Beendet"
+      },
+      "until": "bis {date}",
+      "discount": "−{percent}%",
+      "cashback": "Cashback {percent}%",
+      "place": "bei {place}",
+      "sold": "verkauft: {lines} · {total}",
+      "open": "Pass öffnen",
+      "staleHeading": "Es wurde seit einiger Zeit nichts verkauft",
+      "staleIntro": "Es ist Ware auf Lager, aber seit {days} Tagen oder länger keine Verkäufe. Mindesthaltbarkeitsdaten werden auf der Plattform nicht gespeichert, daher ist dies das Einzige, worauf wir ehrlich hinweisen können.",
+      "staleNever": "nie verkauft",
+      "staleLast": "zuletzt verkauft {date}"
     }
   },
   "supply": {

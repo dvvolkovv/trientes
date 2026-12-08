@@ -17,6 +17,7 @@ import {
 } from "@/lib/sales/rules";
 import { parseAmount } from "@/lib/products/offers-rules";
 import { hasPublicPrice, isPriceMode, tierPrice } from "@/lib/products/price-modes";
+import { activeSale, applySale, type SalePromoRow } from "@/lib/promos/offer-sale";
 import { lineTax, type TaxRegime } from "@/lib/tax/vat";
 
 export type TillItem = {
@@ -41,6 +42,13 @@ export type TillItem = {
   /** Режим цены и ступени (слайс ER): предпросмотр считает их той же функцией, что сервер. */
   priceMode?: string;
   priceTiers?: readonly { minQty: number; price: number | null; discountPercent: number | null }[];
+  /**
+   * Живая акция продавца (слайс EU) и действующая ставка кэшбэка при ней. Применяется в
+   * браузере той же функцией и в том же порядке, что на сервере, и только на полке, к
+   * которой она привязана: расчёт один, копий нет.
+   */
+  sale?: SalePromoRow | null;
+  saleCashbackPercent?: number | null;
 };
 
 /** Полка кассы. `country` решает, по каким условиям продаём (ТЗ WPP 12.5, слайс EI). */
@@ -131,6 +139,19 @@ export function TillForm({
     return pool.filter((i) => i.name.toLowerCase().includes(q)).slice(0, 8);
   }, [byId, query, chosen]);
 
+  /**
+   * Цена, которую кассир видит в подсказке и в поле строки: ступень по количеству и
+   * **скидка акции** (слайс EU) — тем же порядком, что считает чек. Без акции подсказка
+   * показывала 20 €, а чек писал 17 €: ровно тот дефект, который живой прогон ER нашёл у
+   * договорного режима («цена в списке читается как «продаём по столько»»).
+   */
+  const shownPrice = (item: TillItem & { listPrice: number }, qty: number) => {
+    const mode = isPriceMode(item.priceMode) ? item.priceMode : "FIXED";
+    const tier = tierPrice({ price: item.listPrice, priceMode: mode, priceTiers: item.priceTiers }, qty).price;
+    const sale = activeSale(item.sale, new Date(), shelfId || null);
+    return applySale({ price: tier, cashbackPercent: null, promo: sale, at: new Date() }).price;
+  };
+
   /** Предпросмотр сумм: те же правила, что на сервере. */
   const preview = useMemo(() => {
     const values: SaleLineValue[] = [];
@@ -141,7 +162,13 @@ export function TillForm({
       // Цена ступени по количеству — той же чистой функцией, что считает сервер: вторая
       // копия правила в браузере разошлась бы с первой (урок BX).
       const mode = isPriceMode(item.priceMode) ? item.priceMode : "FIXED";
-      const listPrice = tierPrice({ price: item.listPrice, priceMode: mode, priceTiers: item.priceTiers }, qty || 1).price;
+      const tier = tierPrice({ price: item.listPrice, priceMode: mode, priceTiers: item.priceTiers }, qty || 1).price;
+      // Акция продавца — тем же правилом и в том же порядке, что на сервере: ступень по
+      // количеству, потом скидка акции, и только на той полке, к которой она привязана
+      // (слайс EU). Вторая копия порядка разошлась бы с первой (урок BX).
+      const sale = activeSale(item.sale, new Date(), shelfId || null);
+      const listPrice = applySale({ price: tier, cashbackPercent: null, promo: sale, at: new Date() }).price;
+      const rate = sale && item.saleCashbackPercent != null ? item.saleCashbackPercent : item.cashbackPercent;
       const typed = l.price.trim();
       const price = typed ? (parseAmount(typed) ?? listPrice) : listPrice;
       const sum = Math.round(price * qty * 100) / 100;
@@ -157,11 +184,12 @@ export function TillForm({
         // там, где витрина ничего не обещала (тот же дефект, что в правилах кассы).
         listPrice: hasPublicPrice(mode) ? listPrice : price,
         price: hasPublicPrice(mode) ? Math.min(price, listPrice) : price,
-        cashbackPercent: item.cashbackPercent,
-        cashbackAmount: item.cashbackPercent ? Math.round(((sum * item.cashbackPercent) / 100) * 100) / 100 : 0,
+        cashbackPercent: rate,
+        cashbackAmount: rate ? Math.round(((sum * rate) / 100) * 100) / 100 : 0,
         taxPercent: tax.percent,
         taxAmount: tax.tax,
         stocked: !isService(item.unit),
+        salePromoId: sale?.id ?? null,
       });
     }
     const currency = values[0]
@@ -169,7 +197,7 @@ export function TillForm({
       : (items[0] ? termsOf(items[0]).currency : "EUR");
     return saleTotals(currency, values);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lines, byId, items, taxRegime, shelfCountry]);
+  }, [lines, byId, items, taxRegime, shelfCountry, shelfId]);
 
   const money = (value: number) =>
     new Intl.NumberFormat(locale, { style: "currency", currency: preview.currency }).format(value);
@@ -313,7 +341,9 @@ export function TillForm({
                   {/* У договорного режима публичной цены нет вовсе (слайс ER): «12,00 €»
                       читалось бы как «продаём по 12», а продавец этого не обещал. */}
                   {hasPublicPrice(isPriceMode(i.priceMode) ? i.priceMode : "FIXED")
-                    ? new Intl.NumberFormat(locale, { style: "currency", currency: i.currency }).format(i.listPrice)
+                    ? new Intl.NumberFormat(locale, { style: "currency", currency: i.currency }).format(
+                        shownPrice(i, 1),
+                      )
                     : t("negotiablePrice")}
                   {" / "}
                   {unit(i.unit)}
@@ -365,12 +395,7 @@ export function TillForm({
                       inputMode="decimal"
                       placeholder={
                         hasPublicPrice(isPriceMode(item.priceMode) ? item.priceMode : "FIXED")
-                          ? String(
-                              tierPrice(
-                                { price: item.listPrice, priceMode: isPriceMode(item.priceMode) ? item.priceMode : "FIXED", priceTiers: item.priceTiers },
-                                parseQty(l.qty) ?? 1,
-                              ).price,
-                            )
+                          ? String(shownPrice(item, parseQty(l.qty) ?? 1))
                           : t("negotiablePrice")
                       }
                       onChange={(e) =>

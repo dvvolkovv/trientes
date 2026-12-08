@@ -36,9 +36,10 @@ export async function WhereToBuy({
    */
   data: WhereToBuyData;
 }) {
-  const [t, tp, format, promos, session] = await Promise.all([
+  const [t, tp, tSale, format, promos, session] = await Promise.all([
     getTranslations("products.whereToBuy"),
     getTranslations("promos"),
+    getTranslations("products.sale"),
     getFormatter(),
     // Акция продавца стоит у его же строки: обещание относится к товару, и место ему
     // там, где товар (то же решение, что ставка кэшбэка в BD).
@@ -48,6 +49,9 @@ export async function WhereToBuy({
     auth(),
   ]);
   const signedIn = Boolean((session?.user as { id?: string } | undefined)?.id);
+  // Дата срока акции — на языке страницы: `toLocaleDateString()` без языка однажды уже
+  // дал «12/17/2026» на русской странице (дефект DD).
+  const day = (value: Date) => format.dateTime(value, { day: "2-digit", month: "2-digit", year: "numeric" });
   const promoByCompany = new Map(promos.map((p) => [p.companyId, p]));
 
   // Страны, в которые продают продавцы этого паспорта (слайс EI). Переключатель рисуем
@@ -129,6 +133,17 @@ export async function WhereToBuy({
                           <span className="text-muted"> / {t(`units.${o.unit}`)}</span>
                         </>
                       )}
+                      {/* Акция продавца (ТЗ WPP 25.2, слайс EU): цена выше уже уценённая,
+                          поэтому рядом стоит прежняя — уценка без прежней цены ничего не
+                          говорит. */}
+                      {o.sale ? (
+                        <>
+                          {o.sale.discountPercent !== null ? (
+                            <span className="text-accent num"> · {tSale("discount", { percent: o.sale.discountPercent })}</span>
+                          ) : null}
+                          <span className="text-muted line-through num"> {money(o.sale.priceBefore, o.currency)}</span>
+                        </>
+                      ) : null}
                       {o.cashbackPercent !== null ? (
                         <span className="text-accent num"> · {t("cashback", { percent: o.cashbackPercent })}</span>
                       ) : null}
@@ -138,6 +153,23 @@ export async function WhereToBuy({
                         <span className="text-muted"> · {t("priceForCountry", { country: countryLabel(data.country) })}</span>
                       ) : null}
                     </div>
+                    {/* Срок, место и подпись акции — строками: обещание «до 15 декабря» и
+                        «только на этой точке» покупатель обязан прочесть до поездки. */}
+                    {o.sale ? (
+                      <div className="mt-1 flex flex-col gap-0.5 text-[12px]">
+                        <span className="text-accent">
+                          {o.sale.urgent ? tSale("urgent") : tSale("badge")} · {tSale("until", { date: day(o.sale.endsAt) })}
+                        </span>
+                        {o.sale.placeName ? (
+                          <span className="text-muted">{tSale("place", { place: o.sale.placeName })}</span>
+                        ) : null}
+                        {o.sale.cashbackPercent !== null ? (
+                          <span className="text-muted">{tSale("cashback", { percent: o.sale.cashbackPercent })}</span>
+                        ) : null}
+                        {o.sale.note ? <span className="text-muted">{o.sale.note}</span> : null}
+                        {o.sale.bulkDeal ? <span className="text-muted">{tSale("bulk")}</span> : null}
+                      </div>
+                    ) : null}
                     {/* У услуги наличия нет вовсе (`null`), и строки о нём тоже:
                         «нет в наличии» у занятия по записи — неправда. */}
                     {o.inStock === null ? null : (
@@ -178,16 +210,19 @@ export async function WhereToBuy({
                         {t("replyHours", { hours: o.negotiateReplyHours })}
                       </p>
                     ) : null}
+                    {/* Торг открыт режимом цены (ER) **или** отметкой акции «обсужу весь
+                        остаток» (ТЗ 25.3, слайс EU): инструмент «договорная цена на весь
+                        остаток» выражается тем же торгом, а не второй моделью. */}
                     {canAskPrice(
                       { priceMode: o.priceMode, negotiateFromQty: o.negotiateFromQty },
                       o.negotiateFromQty ?? 1,
-                    ) ? (
+                    ) || o.sale?.bulkDeal ? (
                       <div className="mt-2">
                         <PriceAsk
                           offerId={o.offerId}
                           locale={locale}
                           currency={o.currency}
-                          mayPrice={allowsBuyerPrice(o.priceMode)}
+                          mayPrice={allowsBuyerPrice(o.priceMode) || Boolean(o.sale?.bulkDeal)}
                           fromQty={o.negotiateFromQty}
                           signedIn={signedIn}
                         />

@@ -84,6 +84,13 @@ const GLOSSARY: Record<string, string> = {
     "brand online (card section) → бренд в сети; social link → ссылка бренда",
     "share link → ссылка «Поделиться»; communications gateway → шлюз связи",
     "policy template → шаблон политик; seller access → доступ продавцов",
+    // Слайс EU (акции продавца, ТЗ 25): «sale» в смысле уценки — **акция** (так в ТЗ
+    // раздела 25), а не «распродажа» вперемешку; «sale» в смысле продажи остаётся
+    // продажей (чек, касса). «Urgent clearance» — срочная распродажа (так в ТЗ 25.2),
+    // это отметка, а не второе имя акции. «Stale stock» — залежавшийся остаток.
+    "sale (markdown on an offer) → акция; urgent clearance → срочная распродажа",
+    "stale stock → залежавшийся остаток; whole remaining stock → весь остаток",
+    "markdown → уценка; discount → скидка (never «дискаунт»)",
     "catalogue category → категория каталога (never «рубрика», never «номенклатура»)",
     "reorder point → точка заказа (never «точка дозаказа»)",
     // Слайс EF (разрешение производителя на продажу): «request» в этой линии — **заявка**

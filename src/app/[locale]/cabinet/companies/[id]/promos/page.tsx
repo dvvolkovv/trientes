@@ -9,6 +9,8 @@ import { PROMO_RECEIVES_PER_DAY, PROMO_SENDS_PER_DAY } from "@/lib/promos/antisp
 import { promoWindow } from "@/lib/promos/rules";
 import { PromoList } from "@/components/promos/promo-list";
 import { PromoForm } from "@/components/promos/promo-form";
+import { readCompanySales, readStaleOffers } from "@/lib/promos/offer-sale-read";
+import { SALE_STALE_DAYS } from "@/lib/promos/offer-sale";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 
 export const dynamic = "force-dynamic";
@@ -27,6 +29,7 @@ export default async function CompanyPromosPage({
   const { locale, id } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("cabinetPromos");
+  const tSales = await getTranslations("cabinetPromos.sales");
   const format = await getFormatter();
   const { userId, company, permissions, pointScope } = await getViewerCompanyById(id);
   if (!userId) redirect(`/${locale}/login`);
@@ -34,7 +37,7 @@ export default async function CompanyPromosPage({
   if (!canSeeSection(permissions, "promos")) notFound();
   const editable = canEditSection(permissions, "promos");
 
-  const [promos, followers, sendState, points, offers] = await Promise.all([
+  const [promos, followers, sendState, points, offers, sales, stale] = await Promise.all([
     readCabinetPromos(company.id),
     countFollowers(company.id),
     companySendState(company.id),
@@ -49,6 +52,10 @@ export default async function CompanyPromosPage({
       take: 200,
       select: { productId: true, product: { select: { name: true } } },
     }),
+    // Акции по предложениям (ТЗ WPP 25, слайс EU): сводка живых и прошедших. Запускаются
+    // они на странице паспорта, рядом с ценой — здесь обзор, а не вторая дверь.
+    readCompanySales(company.id),
+    readStaleOffers(company.id),
   ]);
 
   // Привязывать можно только то, что человек видит: точка вне участка в списке не
@@ -93,6 +100,82 @@ export default async function CompanyPromosPage({
           points={scopedPoints.map((p) => ({ id: p.id, label: [p.name, p.city].filter(Boolean).join(" · ") }))}
           products={offers.map((o) => ({ id: o.productId, label: o.product.name }))}
         />
+      ) : null}
+
+      {/* Акции по предложениям (слайс EU): свой блок, а не строки рассылок — это два
+          разных объекта, и смешать их значило бы смешать уценку с сообщением. */}
+      <section className="mb-8">
+        <h2 className="text-lg font-semibold mb-1">{tSales("heading")}</h2>
+        <p className="text-sm text-muted mb-3">{tSales("intro")}</p>
+        {sales.length === 0 ? (
+          <p className="text-sm text-muted">{tSales("empty")}</p>
+        ) : (
+          <ul className="flex flex-col gap-2">
+            {sales.map((s) => (
+              <li key={s.id} className="border border-hairline rounded-md p-3 text-sm">
+                <div className="flex flex-wrap items-baseline gap-x-2">
+                  <Link
+                    href={`/${locale}/cabinet/companies/${company.id}/products/${s.productId}`}
+                    className="font-medium hover:text-accent"
+                  >
+                    {s.productName}
+                  </Link>
+                  <span className="text-muted">{tSales(`state.${s.state}`)}</span>
+                  <span className="text-muted">
+                    {tSales("until", { date: format.dateTime(s.endsAt, { day: "numeric", month: "short" }) })}
+                  </span>
+                </div>
+                <div className="mt-1 flex flex-wrap gap-x-3 text-[13px] text-muted">
+                  {s.discountPercent !== null ? (
+                    <span className="num text-accent">{tSales("discount", { percent: s.discountPercent })}</span>
+                  ) : null}
+                  {s.cashbackPercent !== null ? (
+                    <span className="num">{tSales("cashback", { percent: s.cashbackPercent })}</span>
+                  ) : null}
+                  {s.placeName ? <span>{tSales("place", { place: s.placeName })}</span> : null}
+                  {s.soldLines > 0 ? (
+                    <span className="num">
+                      {tSales("sold", {
+                        lines: s.soldLines,
+                        total: format.number(s.soldTotal, { style: "currency", currency: s.currency }),
+                      })}
+                    </span>
+                  ) : null}
+                </div>
+                {s.note ? <p className="mt-1 text-[13px]">{s.note}</p> : null}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      {/* Подсказка «залежалось» (ТЗ 25.1). Срока годности в данных нет ни одной
+          колонкой, поэтому указываем на то, что есть: остаток, который не двигается. */}
+      {stale.length > 0 ? (
+        <section className="mb-8 border border-hairline rounded-md p-3">
+          <h2 className="text-sm font-semibold mb-1">{tSales("staleHeading")}</h2>
+          <p className="text-[13px] text-muted mb-2">{tSales("staleIntro", { days: SALE_STALE_DAYS })}</p>
+          <ul className="flex flex-col gap-1 text-[13px]">
+            {stale.map((row) => (
+              <li key={row.productId}>
+                <Link
+                  href={`/${locale}/cabinet/companies/${company.id}/products/${row.productId}`}
+                  className="hover:text-accent"
+                >
+                  {row.productName}
+                </Link>
+                <span className="text-muted">
+                  {" · "}
+                  {row.lastSaleAt
+                    ? tSales("staleLast", {
+                        date: format.dateTime(row.lastSaleAt, { day: "numeric", month: "short" }),
+                      })
+                    : tSales("staleNever")}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
       ) : null}
 
       <PromoList

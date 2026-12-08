@@ -5073,7 +5073,18 @@
       }
     },
     "brandLinks": "Marque en ligne",
-    "brandSite": "Site web de la marque"
+    "brandSite": "Site web de la marque",
+    "sale": {
+      "badge": "Promo",
+      "urgent": "Liquidation urgente",
+      "discount": "−{percent}%",
+      "was": "était {price}",
+      "until": "Jusqu'au {date}",
+      "place": "Prix promo chez : {place}",
+      "cashback": "Cashback {percent}% pendant la promo",
+      "bulk": "Le vendeur est prêt à discuter de tout le stock restant",
+      "bulkAsk": "Demander l’ensemble du stock"
+    }
   },
   "cabinetProducts": {
     "title": "Produits",
@@ -6207,7 +6218,57 @@
     "socialsAdd": "Ajouter un lien",
     "socialsRemove": "Supprimer",
     "socialsUnknown": "Autre",
-    "socialsFull": "Jusqu'à {max} liens"
+    "socialsFull": "Jusqu'à {max} liens",
+    "sale": {
+      "heading": "Promotion sur cette offre",
+      "intro": "Réduisez votre propre prix pendant une période : une remise, un cashback plus élevé, ou les deux. Les prix de volume sont définis par les paliers ci-dessus ; une promotion est une baisse temporaire.",
+      "noOffer": "Définissez d’abord un prix : une promotion réduit un prix qui existe déjà.",
+      "limits": "Limites définies par le détenteur du passeport et par votre propre politique : {limits}.",
+      "limitDiscount": "remise jusqu’à {percent}%",
+      "limitCashback": "cashback {min}–{max}%",
+      "limitCashbackMax": "cashback jusqu’à {percent}%",
+      "limitCashbackOff": "cashback non autorisé",
+      "limitsNone": "Aucune limite n’est définie",
+      "discount": "Remise, %",
+      "cashback": "Cashback pendant la promotion, %",
+      "endsAt": "Jusqu’au",
+      "note": "Un mot pour l’acheteur",
+      "notePlaceholder": "Lot avec date de péremption au 15 déc",
+      "place": "Où cela s’applique",
+      "placeAny": "Partout où je vends",
+      "urgent": "Déstockage urgent — l’afficher dans le filtre de la carte",
+      "bulkDeal": "Je suis prêt à discuter de tout le stock restant en une seule transaction",
+      "start": "Lancer la promotion",
+      "stop": "Arrêter la promotion",
+      "stopAgain": "Appuyez de nouveau pour arrêter",
+      "running": "La promotion est en cours jusqu’au {date}",
+      "runningDiscount": "Remise {percent}%",
+      "runningCashback": "Cashback {percent}%",
+      "runningPlace": "Uniquement à : {place}",
+      "runningUrgent": "Marqué comme déstockage urgent",
+      "runningBulk": "Des offres sur tout le stock sont ouvertes",
+      "noEdit": "Une promotion en cours ne s’édite pas : arrêtez-la et lancez-en une nouvelle — sinon la promesse changerait sous l’acheteur.",
+      "mailing": "Les abonnés ne sont pas avertis automatiquement. Informez-les dans Offres et via les mailings.",
+      "sold": "Vendus pendant la promotion : {lines} · {total}",
+      "error": {
+        "promo_empty": "Une promotion doit avoir une remise, un cashback plus élevé, ou les deux.",
+        "discount_invalid": "Saisissez la remise comme un nombre entre {min} et {max}.",
+        "discount_over_limit": "Le propriétaire du passeport autorise une remise jusqu’à {limit}%. Convenez d’un prix spécial avec le fabricant pour aller au-delà.",
+        "cashback_invalid": "Saisissez le cashback comme un nombre entre {min} et {max}.",
+        "cashback_forbidden": "Le cashback n’est pas autorisé par la politique de ce passeport.",
+        "cashback_out_of_range": "Le cashback autorisé va jusqu’à {limit}%.",
+        "window_invalid": "Choisissez le dernier jour de la promotion.",
+        "window_past": "Ce jour est déjà passé.",
+        "window_too_long": "Une promotion ne peut pas durer plus de {days} jours — c’est un prix, pas une promotion.",
+        "note_has_link": "Retirez le lien de la ligne destinée à l’acheteur.",
+        "promo_active": "Une promotion est déjà en cours sur cette offre. Arrêtez-la d’abord.",
+        "offer_missing": "Il n’y a pas encore de prix actif sur ce passeport.",
+        "warehouse_unknown": "Cet entrepôt n’est pas à vous ou est archivé.",
+        "already_stopped": "Cette promotion est déjà terminée.",
+        "forbidden": "Vous n’avez pas le droit de fixer des prix ici.",
+        "failed": "Enregistrement impossible. Réessayez."
+      }
+    }
   },
   "scanner": {
     "open": "Scanner",
@@ -6840,7 +6901,9 @@
       "PRICE_REQUEST_WITHDRAWN": "Demande de prix spécial retirée",
       "POLICY_TEMPLATE_SAVED": "Politique de passeport enregistrée",
       "POLICY_TEMPLATE_ARCHIVED": "Politique de passeport archivée",
-      "POLICY_TEMPLATE_RESTORED": "Politique de passeport restaurée"
+      "POLICY_TEMPLATE_RESTORED": "Politique de passeport restaurée",
+      "OFFER_SALE_STARTED": "Promotion lancée sur une offre",
+      "OFFER_SALE_STOPPED": "Promotion arrêtée"
     }
   },
   "cabinetTasks": {
@@ -7045,6 +7108,26 @@
       "dormant": "Inactifs",
       "followersNoPurchase": "Abonnés n'ayant jamais acheté",
       "talkers": "Vous ont écrit"
+    },
+    "sales": {
+      "heading": "Promotions sur vos offres",
+      "intro": "Une promotion indique une baisse de prix pendant une période. Elle se lance sur la page du passeport, à côté du prix.",
+      "empty": "Aucune promotion pour l’instant.",
+      "state": {
+        "running": "En cours",
+        "stopped": "Arrêtée",
+        "finished": "Terminée"
+      },
+      "until": "jusqu'au {date}",
+      "discount": "−{percent}%",
+      "cashback": "cashback {percent}%",
+      "place": "à {place}",
+      "sold": "vendu : {lines} · {total}",
+      "open": "Ouvrir le passeport",
+      "staleHeading": "Rien ne s'est vendu depuis un moment",
+      "staleIntro": "Il y a du stock en rayon, mais aucune vente depuis {days} jours ou plus. Les dates de péremption ne sont pas enregistrées sur la plateforme, donc c'est ce que nous pouvons honnêtement indiquer.",
+      "staleNever": "jamais vendu",
+      "staleLast": "dernière vente {date}"
     }
   },
   "supply": {

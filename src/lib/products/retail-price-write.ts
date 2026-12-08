@@ -82,13 +82,19 @@ export async function openRetailRequest(input: {
 
   const qtyRaw = input.move.qty.trim().replace(",", ".");
   const qty = qtyRaw === "" ? null : Number(qtyRaw);
+  // Акция с отметкой «обсужу весь остаток» (ТЗ 25.3) открывает торг при любом режиме:
+  // инструмент называется «договорная цена на весь остаток», и выражается он тем же
+  // торгом раундами, а не второй моделью.
+  const bulk = offer.offerPromos.length > 0;
   // Смешанный режим торгуется только от названного объёма: ниже порога цена
   // фиксированная, и торг там означал бы, что витринная цена ничего не значит.
-  if (!canAskPrice({ priceMode: mode, negotiateFromQty: offer.negotiateFromQty === null ? null : Number(offer.negotiateFromQty) }, qty)) {
+  if (!bulk && !canAskPrice({ priceMode: mode, negotiateFromQty: offer.negotiateFromQty === null ? null : Number(offer.negotiateFromQty) }, qty)) {
     return fail("not_negotiable");
   }
 
-  const parsed = parseMove(input.move, mode === "NEGOTIABLE" || mode === "MIXED");
+  // При выкупе остатка покупатель вправе назвать свою цену (ТЗ 25.3 «с предложением
+  // цены»), даже если обычный режим предложения фиксированный.
+  const parsed = parseMove(input.move, bulk || mode === "NEGOTIABLE" || mode === "MIXED");
   if (!parsed.ok) return parsed;
   if (!parsed.value.note) return fail("note_required");
 

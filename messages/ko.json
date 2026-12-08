@@ -5073,7 +5073,18 @@
       }
     },
     "brandLinks": "브랜드 온라인",
-    "brandSite": "브랜드 웹사이트"
+    "brandSite": "브랜드 웹사이트",
+    "sale": {
+      "badge": "세일",
+      "urgent": "긴급 정리",
+      "discount": "−{percent}%",
+      "was": "이전 가격 {price}",
+      "until": "{date}까지",
+      "place": "세일가 판매처: {place}",
+      "cashback": "세일 기간 동안 캐시백 {percent}%",
+      "bulk": "판매자가 남은 전량 거래 협의 가능",
+      "bulkAsk": "전량 문의"
+    }
   },
   "cabinetProducts": {
     "title": "제품",
@@ -6075,7 +6086,7 @@
       "removeConfirm": "제거 — 다시 탭하세요",
       "save": "저장",
       "cancel": "취소",
-      "rowPrice": "{price, number} {currency} / {unit}",
+      "rowPrice": "{unit}당 {price, number} {currency}",
       "rowDiscount": "−{percent}%",
       "fromQty": "{qty}개부터",
       "period": "{from} — {to}",
@@ -6207,7 +6218,57 @@
     "socialsAdd": "링크 추가",
     "socialsRemove": "삭제",
     "socialsUnknown": "기타",
-    "socialsFull": "최대 {max}개 링크."
+    "socialsFull": "최대 {max}개 링크.",
+    "sale": {
+      "heading": "이 오퍼의 세일",
+      "intro": "일정 기간 동안 가격을 인하하세요: 할인, 더 높은 캐시백, 또는 둘 다. 수량별 가격은 위의 가격 티어에서 설정되고, 세일은 일시적인 가격 인하입니다.",
+      "noOffer": "먼저 가격을 설정하세요: 세일은 이미 존재하는 가격을 인하합니다.",
+      "limits": "패스포트 소유자와 귀하의 자체 정책에 의해 설정된 제한: {limits}.",
+      "limitDiscount": "최대 {percent}% 할인",
+      "limitCashback": "캐시백 {min}–{max}%",
+      "limitCashbackMax": "최대 {percent}% 캐시백",
+      "limitCashbackOff": "캐시백 불가",
+      "limitsNone": "설정된 제한 없음",
+      "discount": "할인, %",
+      "cashback": "세일 기간 캐시백, %",
+      "endsAt": "종료일",
+      "note": "구매자를 위한 문구",
+      "notePlaceholder": "유통기한이 12월 15일인 배치",
+      "place": "적용 범위",
+      "placeAny": "판매하는 모든 곳",
+      "urgent": "긴급 재고 정리 — 지도 필터에 표시",
+      "bulkDeal": "남은 전량 일괄 거래 협의 가능",
+      "start": "세일 시작",
+      "stop": "세일 중지",
+      "stopAgain": "중지하려면 한 번 더 누르세요",
+      "running": "세일이 {date}까지 진행 중",
+      "runningDiscount": "할인 {percent}%",
+      "runningCashback": "캐시백 {percent}%",
+      "runningPlace": "다음에서만: {place}",
+      "runningUrgent": "긴급 재고 정리로 표시됨",
+      "runningBulk": "전량 일괄 거래 가능",
+      "noEdit": "진행 중인 세일은 수정할 수 없습니다. 중지하고 새로 시작하세요 — 그렇지 않으면 구매자에게 한 약속이 바뀌게 됩니다.",
+      "mailing": "구독자에게 자동으로 알림이 가지 않습니다. 오퍼와 메일링에서 알려주세요.",
+      "sold": "세일 중 판매: {lines} · {total}",
+      "error": {
+        "promo_empty": "세일에는 할인, 더 높은 캐시백, 또는 둘 다가 필요합니다.",
+        "discount_invalid": "{min}부터 {max} 사이의 숫자로 할인을 입력하세요.",
+        "discount_over_limit": "이 패스포트의 소유자는 최대 {limit}% 할인만 허용합니다. 더 진행하려면 제조사와 특별가에 합의하세요.",
+        "cashback_invalid": "{min}부터 {max} 사이의 숫자로 캐시백을 입력하세요.",
+        "cashback_forbidden": "이 패스포트의 정책상 캐시백은 허용되지 않습니다.",
+        "cashback_out_of_range": "허용되는 캐시백은 최대 {limit}%입니다.",
+        "window_invalid": "세일의 마지막 날짜를 선택하세요.",
+        "window_past": "해당 날짜는 이미 지났습니다.",
+        "window_too_long": "세일은 {days}일을 초과해 진행할 수 없습니다 — 그것은 세일이 아니라 가격입니다.",
+        "note_has_link": "구매자 안내 문구에서 링크를 제거하세요.",
+        "promo_active": "이 오퍼에는 이미 세일이 진행 중입니다. 먼저 중지하세요.",
+        "offer_missing": "이 패스포트에는 아직 라이브 가격이 없습니다.",
+        "warehouse_unknown": "해당 창고는 본인 소유가 아니거나 아카이브되었습니다.",
+        "already_stopped": "이 세일은 이미 종료되었습니다.",
+        "forbidden": "여기에서 가격을 설정할 권한이 없습니다.",
+        "failed": "저장할 수 없습니다. 다시 시도하세요."
+      }
+    }
   },
   "scanner": {
     "open": "스캔",
@@ -6840,7 +6901,9 @@
       "PRICE_REQUEST_WITHDRAWN": "특별 가격 요청이 철회됨",
       "POLICY_TEMPLATE_SAVED": "패스포트 정책이 저장됨",
       "POLICY_TEMPLATE_ARCHIVED": "패스포트 정책이 보관됨",
-      "POLICY_TEMPLATE_RESTORED": "패스포트 정책이 복원됨"
+      "POLICY_TEMPLATE_RESTORED": "패스포트 정책이 복원됨",
+      "OFFER_SALE_STARTED": "오퍼에서 세일 시작",
+      "OFFER_SALE_STOPPED": "세일 중지"
     }
   },
   "cabinetTasks": {
@@ -7045,6 +7108,26 @@
       "dormant": "휴면",
       "followersNoPurchase": "구매한 적 없는 팔로워",
       "talkers": "메시지 보낸 사람들"
+    },
+    "sales": {
+      "heading": "내 오퍼의 세일",
+      "intro": "세일은 일정 기간 가격을 낮춥니다. 패스포트 페이지의 가격 옆에서 시작합니다.",
+      "empty": "아직 세일이 없습니다.",
+      "state": {
+        "running": "진행 중",
+        "stopped": "중지됨",
+        "finished": "종료됨"
+      },
+      "until": "{date}까지",
+      "discount": "−{percent}%",
+      "cashback": "캐시백 {percent}%",
+      "place": "{place}에서",
+      "sold": "판매: {lines} · {total}",
+      "open": "패스포트 열기",
+      "staleHeading": "한동안 판매가 없습니다",
+      "staleIntro": "진열에 재고는 있지만 {days}일 이상 판매가 없습니다. 플랫폼에는 유통기한이 저장되지 않으므로 우리가 솔직하게 지적할 수 있는 것은 이것뿐입니다.",
+      "staleNever": "한 번도 판매되지 않음",
+      "staleLast": "마지막 판매 {date}"
     }
   },
   "supply": {

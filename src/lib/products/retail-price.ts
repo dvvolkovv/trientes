@@ -204,6 +204,14 @@ export async function readTradableOffer(offerId: string) {
       negotiateMinPrice: true,
       negotiateReplyHours: true,
       negotiateFromQty: true,
+      // Живая акция продавца (слайс EU): отметка «обсужу весь остаток» открывает торг
+      // при любом режиме цены — это инструмент ТЗ 25.3 «договорная цена на весь
+      // остаток», а второго механизма торга мы не заводим (правило BI).
+      offerPromos: {
+        where: { stoppedAt: null, endsAt: { gt: new Date() }, bulkDeal: true },
+        select: { id: true },
+        take: 1,
+      },
       product: { select: { name: true, slug: true } },
       company: { select: { displayName: true, legalName: true } },
     },

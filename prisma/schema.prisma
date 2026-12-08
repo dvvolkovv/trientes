@@ -208,6 +208,8 @@ model User {
   productRevisionsDecided  ProductRevision[]        @relation("ProductRevisionDecider")
   productImports           ProductImport[]          @relation("ProductImportAuthor")
   productImportsSigned     ProductImport[]          @relation("ProductImportSigner")
+  offerPromosStarted       OfferPromo[]             @relation("OfferPromoAuthor")
+  offerPromosStopped       OfferPromo[]             @relation("OfferPromoStoppedBy")
   companyRevisions         CompanyRevision[]        @relation("CompanyRevisionAuthor")
   companyRevisionsDecided  CompanyRevision[]        @relation("CompanyRevisionDecider")
   companyDocuments         CompanyDocument[]        @relation("CompanyDocumentUploader")
@@ -1233,11 +1235,13 @@ model Company {
 
   documents CompanyDocument[]
 
-  teamRoles CompanyTeamRole[]
-  actionLog CompanyActionLog[]
-  tasks     CompanyTask[]
-  followers CompanyFollow[]
-  promos    MerchantPromo[]
+  teamRoles   CompanyTeamRole[]
+  actionLog   CompanyActionLog[]
+  tasks       CompanyTask[]
+  followers   CompanyFollow[]
+  promos      MerchantPromo[]
+  /// Акции по предложениям этого продавца (слайс EU).
+  offerPromos OfferPromo[]
 
   /// Рекламные материалы баннера карточки (слайс BY).
   ads CompanyAd[]
@@ -2938,6 +2942,8 @@ model Product {
   tasks          CompanyTask[]
   movements      StockMovement[]
   promos         MerchantPromo[]
+  /// Акции продавцов по этому паспорту (слайс EU).
+  offerPromos    OfferPromo[]
   ads            CompanyAd[]
   supplyLines    SupplyOrderLine[]
   reorderRules   ReorderRule[]
@@ -3335,6 +3341,7 @@ model Warehouse {
   supplyOrders SupplyOrder[]   @relation("SupplyOrderWarehouse")
   reorderRules ReorderRule[]   @relation("ReorderRuleWarehouse")
   Sale         Sale[]
+  offerPromos  OfferPromo[]    @relation("OfferPromoWarehouse")
 
   @@index([companyId, kind])
   @@index([pointId])
@@ -3672,6 +3679,12 @@ model ProductOffer {
   /// Расписание занятий этого предложения (слайс DI): у занятия расписание и есть наличие.
   slots ClassSlot[]
 
+  /// Акции продавца по этому предложению (ТЗ WPP 25, слайс EU): уценка на срок. Строка
+  /// своя, а не `MerchantPromo`: та — объект рассылки со своей аудиторией и суточной
+  /// квотой (BG), а эту обязаны читать витрина, карта, касса и API. Живой бывает одна,
+  /// прошедшие остаются историей — по ним читается, что и почему уценялось (ТЗ 25.3).
+  offerPromos OfferPromo[]
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -3681,6 +3694,73 @@ model ProductOffer {
   @@index([companyId, status])
   @@index([recallHoldAt])
   @@index([accessRevokedAt])
+}
+
+/// Акция продавца по своему предложению (ТЗ WPP 25.1), слайс EU. Два инструмента —
+/// скидка процентом и повышенный кэшбэк, хотя бы один из них. «Цена от объёма» и «2 по
+/// цене 1» этой моделью не выражаются: их уже выражают ступени ER, и второй механизм той
+/// же цены был бы вторым автором числа (правило BI). Пределы скидки и кэшбэка задаёт
+/// производитель политикой паспорта (ES); за пределом запуск отвергается вслух.
+model OfferPromo {
+  id        String       @id @default(cuid())
+  offerId   String
+  offer     ProductOffer @relation(fields: [offerId], references: [id], onDelete: Cascade)
+  /// Продавец и паспорт — для выборок карты и журнала: оба выводятся из предложения, но
+  /// фид по bbox иначе ходил бы к нему связью на каждую точку.
+  companyId String
+  company   Company      @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  /// Скидка от действующей цены (страновой или ступенчатой) и/или повышенная ставка
+  /// кэшбэка на срок акции. Пусто у обоих — акция ничего не обещает, и такая строка
+  /// отвергается (приём `settings_empty` ES).
+  discountPercent Decimal? @db.Decimal(5, 2)
+  cashbackPercent Decimal? @db.Decimal(5, 2)
+
+  /// Продавец готов обсудить **весь остаток** одной сделкой (ТЗ 25.3): открывает торг
+  /// раундами ER при любом режиме цены. Остаток числом покупателю не показывается —
+  /// он коммерческая тайна продавца (правило BC), и называет его сам продавец в торге.
+  bulkDeal Boolean @default(false)
+
+  /// «Срочная распродажа» — отметка продавца, по ней работает фильтр карты `?sale=1`
+  /// (ТЗ 25.2). Вид булавки она не меняет: цвет каёмки занят источником точки (AY).
+  urgent Boolean @default(false)
+
+  /// Подпись покупателю своими словами («партия со сроком до 15.12»). Ссылок в ней нет
+  /// (правило BG): строку читает покупатель на нашей странице, и за ссылку в ней
+  /// отвечали бы мы.
+  note String? @db.Text
+
+  /// Привязка к складу или точке продаж (ТЗ 25.1). Пусто — везде, где продаёт продавец.
+  /// Сужает **и цену**: касса продаёт с полки (CK), поэтому на другой полке цена обычная,
+  /// а на витрине акционная стоит с подписью места — иначе покупатель приедет не туда.
+  /// Связь рвётся, а не каскадит: архив склада не должен стирать историю уценок.
+  warehouseId String?
+  warehouse   Warehouse? @relation("OfferPromoWarehouse", fields: [warehouseId], references: [id], onDelete: SetNull)
+
+  /// Срок обязателен (ТЗ: «срок акции и автоматическое завершение»). Истёкшая акция
+  /// гаснет **сама** — проверкой при чтении, а не прогоном: прогон мог бы не состояться,
+  /// и уценка прожила бы лишний день (правило AS об истёкшем праве).
+  startsAt DateTime @default(now())
+  endsAt   DateTime
+
+  /// Досрочная остановка продавцом. Строка остаётся: по ней читается, что и когда
+  /// уценялось (ТЗ 25.3 «все акции фиксируются в журнале CRM»).
+  stoppedAt   DateTime?
+  stoppedById String?
+  stoppedBy   User?     @relation("OfferPromoStoppedBy", fields: [stoppedById], references: [id], onDelete: SetNull)
+
+  createdById String?
+  createdBy   User?    @relation("OfferPromoAuthor", fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt   DateTime @default(now())
+
+  /// Строки чеков, проданные по этой акции (ТЗ 25.3).
+  saleLines SaleLine[]
+
+  @@index([offerId, endsAt])
+  @@index([companyId, endsAt])
+  @@index([productId, endsAt])
 }
 
 /// Пакет загрузки номенклатуры (ТЗ WPP 12.2), слайс DU. Строка не удаляется: по ней
@@ -4326,8 +4406,15 @@ model SaleLine {
   taxPercent Decimal? @db.Decimal(4, 1)
   taxAmount  Decimal  @default(0) @db.Decimal(18, 2)
 
+  /// Акция, по которой продано (ТЗ WPP 25.3: «сколько продано по акции»), слайс EU.
+  /// Снимок ставки и цены уже в строке; здесь ссылка — иначе через месяц не ответить, по
+  /// какой именно уценке ушёл товар. Связь рвётся, а не каскадит: строка чека неизменяема.
+  offerPromoId String?
+  offerPromo   OfferPromo? @relation(fields: [offerPromoId], references: [id], onDelete: SetNull)
+
   @@index([saleId])
   @@index([productId])
+  @@index([offerPromoId])
 }
 
 /// Ключ read-only API предприятия (слайс CL, ТЗ 6.4 «API для интеграции с кассами и

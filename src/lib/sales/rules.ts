@@ -10,6 +10,7 @@ import { CASHBACK_MAX, CASHBACK_MIN, OFFER_CURRENCIES, isServiceUnit, parseAmoun
 import { checkAddress, checkTxHash } from "@/lib/crypto-ledger/address";
 import { lineTax, type TaxRegime } from "@/lib/tax/vat";
 import { hasPublicPrice, isPriceMode, tierPrice, type PriceTier } from "@/lib/products/price-modes";
+import { activeSale, applySale, type SalePromoRow } from "@/lib/promos/offer-sale";
 
 export const SALE_PAYMENTS = ["CASH", "CARD", "TRANSFER", "CRYPTO", "OTHER"] as const;
 export type SalePayment = (typeof SALE_PAYMENTS)[number];
@@ -78,6 +79,14 @@ export type OfferedProduct = {
   cashbackPercent: number | null;
   /** Ставка налога, включённого в цену (слайс DR). Пусто — налога в строке нет. */
   taxPercent?: number | null;
+  /**
+   * Живая акция продавца по этому предложению (ТЗ WPP 25, слайс EU) и действующая ставка
+   * кэшбэка при ней (лестницу BD считает чтение — у него есть ставки категории и
+   * предприятия). Применяется **после** ступени: иначе уценка съела бы ступень с
+   * фиксированной ценой, и касса разошлась бы с витриной.
+   */
+  sale?: SalePromoRow | null;
+  saleCashbackPercent?: number | null;
 };
 
 export type SaleLineValue = {
@@ -97,6 +106,8 @@ export type SaleLineValue = {
   taxAmount: number;
   /** Товарная строка списывается с полки; услуга — нет. */
   stocked: boolean;
+  /** По какой акции продано (ТЗ 25.3: «сколько продано по акции»). */
+  salePromoId: string | null;
 };
 
 export type SaleTotals = {
@@ -170,7 +181,15 @@ function parsePayNumber(raw: string | null): number | null {
  */
 export function validateSale(
   input: SaleInput,
-  ctx: { offers: readonly OfferedProduct[]; salesToday: number; taxRegime?: TaxRegime },
+  ctx: {
+    offers: readonly OfferedProduct[];
+    salesToday: number;
+    taxRegime?: TaxRegime;
+    /** Полка продажи: привязанная к складу акция действует только на ней (слайс EU). */
+    warehouseId?: string | null;
+    /** Момент продажи — им же проверяется срок акции. */
+    at?: Date;
+  },
 ): { ok: true; value: SaleValue } | Bad {
   if (!isSalePayment(input.payment)) return { ok: false, reason: "payment_invalid" };
   if (ctx.salesToday >= DAILY_SALES) return { ok: false, reason: "daily_limit" };
@@ -200,7 +219,12 @@ export function validateSale(
     // снимок `listPrice` в чеке. Правило одно на кассу, витрину и форму предложения.
     const mode = isPriceMode(offer.priceMode) ? offer.priceMode : "FIXED";
     const pick = tierPrice({ price: offer.listPrice, priceMode: mode, priceTiers: offer.priceTiers }, qty);
-    const listPrice = pick.price;
+    // Акция продавца — последний слой цены (слайс EU): ступень по количеству, потом
+    // скидка. Обратный порядок уценил бы и ступень с фиксированной ценой, и касса
+    // разошлась бы с витриной.
+    const sale = activeSale(offer.sale, ctx.at ?? new Date(), ctx.warehouseId);
+    const applied = applySale({ price: pick.price, cashbackPercent: null, promo: sale, at: ctx.at ?? new Date() });
+    const listPrice = applied.price;
 
     const typed = raw.price.trim();
     let price = listPrice;
@@ -222,7 +246,10 @@ export function validateSale(
     const listed = hasPublicPrice(mode) ? listPrice : price;
 
     const sum = round2(price * qty);
-    const rate = offer.cashbackPercent;
+    // Ставку акции лестница BD уже посчитала при чтении — здесь только выбор уровня.
+    const rate = sale && offer.saleCashbackPercent !== undefined && offer.saleCashbackPercent !== null
+      ? offer.saleCashbackPercent
+      : offer.cashbackPercent;
     const rateOk = rate !== null && rate >= CASHBACK_MIN && rate <= CASHBACK_MAX;
     // Налог считается строкой: сумма строк обязана сойтись с итогом до копейки.
     const tax = lineTax(sum, offer.taxPercent ?? null, ctx.taxRegime ?? "UNSPECIFIED");
@@ -238,6 +265,7 @@ export function validateSale(
       taxPercent: tax.percent,
       taxAmount: tax.tax,
       stocked: !isService(offer.unit),
+      salePromoId: sale?.id ?? null,
     });
   }
 

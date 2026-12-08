@@ -5073,7 +5073,18 @@
       }
     },
     "brandLinks": "Marka çevrimiçi",
-    "brandSite": "Marka web sitesi"
+    "brandSite": "Marka web sitesi",
+    "sale": {
+      "badge": "İndirim",
+      "urgent": "Acil tasfiye",
+      "discount": "−{percent}%",
+      "was": "önce {price}",
+      "until": "Şu tarihe kadar {date}",
+      "place": "İndirimli fiyat şu yerde: {place}",
+      "cashback": "İndirim sırasında {percent}% nakit iade",
+      "bulk": "Satıcı kalan tüm stok için görüşmeye hazır",
+      "bulkAsk": "Tüm stok hakkında sor"
+    }
   },
   "cabinetProducts": {
     "title": "Ürünler",
@@ -6207,7 +6218,57 @@
     "socialsAdd": "Bağlantı ekle",
     "socialsRemove": "Kaldır",
     "socialsUnknown": "Diğer",
-    "socialsFull": "En fazla {max} bağlantı."
+    "socialsFull": "En fazla {max} bağlantı.",
+    "sale": {
+      "heading": "Bu teklifte indirim",
+      "intro": "Belirli bir süre için kendi fiyatınızı düşürün: indirim, daha yüksek nakit iade veya ikisi birden. Hacim fiyatlandırması yukarıdaki kademelerle belirlenir; indirim geçici bir fiyat düşüşüdür.",
+      "noOffer": "Önce bir fiyat belirleyin: indirim, zaten mevcut olan bir fiyatı düşürür.",
+      "limits": "Pasaport sahibi ve kendi politikanız tarafından belirlenen sınırlar: {limits}.",
+      "limitDiscount": "en fazla {percent}% indirim",
+      "limitCashback": "nakit iade {min}–{max}%",
+      "limitCashbackMax": "en fazla {percent}% nakit iade",
+      "limitCashbackOff": "nakit iade izinli değil",
+      "limitsNone": "Sınır belirlenmedi",
+      "discount": "İndirim, %",
+      "cashback": "Satış sırasında nakit iade, %",
+      "endsAt": "Şu tarihe kadar sürer",
+      "note": "Alıcı için bir satır",
+      "notePlaceholder": "15 Aralık son kullanma tarihli parti",
+      "place": "Nerede uygulanır",
+      "placeAny": "Satış yaptığım her yerde",
+      "urgent": "Acil tasfiye — harita filtresinde göster",
+      "bulkDeal": "Kalan tüm stoğu tek bir anlaşmada görüşmeye hazırım",
+      "start": "Satışı başlat",
+      "stop": "Satışı durdur",
+      "stopAgain": "Durdurmak için tekrar bas",
+      "running": "Satış {date} tarihine kadar devam ediyor",
+      "runningDiscount": "İndirim {percent}%",
+      "runningCashback": "Nakit iade {percent}%",
+      "runningPlace": "Yalnızca şurada: {place}",
+      "runningUrgent": "Acil tasfiye olarak işaretlendi",
+      "runningBulk": "Tüm stok anlaşmaları açık",
+      "noEdit": "Devam eden bir satış düzenlenmez: durdurun ve yenisini başlatın — aksi takdirde verilen söz alıcı açısından değişmiş olur.",
+      "mailing": "Aboneler otomatik olarak bilgilendirilmez. Onlara Offers ve bültenlerle haber verin.",
+      "sold": "Satış sırasında satılan: {lines} · {total}",
+      "error": {
+        "promo_empty": "Bir satış için indirim, daha yüksek nakit iade veya her ikisi gerekir.",
+        "discount_invalid": "İndirim tutarını {min} ile {max} arasında bir sayı olarak girin.",
+        "discount_over_limit": "Pasaport sahibi en fazla {limit}% indirime izin veriyor. Daha fazlası için üreticiyle özel fiyat anlaşın.",
+        "cashback_invalid": "Nakit iadeyi {min} ile {max} arasında bir sayı olarak girin.",
+        "cashback_forbidden": "Bu pasaportun politikası nakit iadeye izin vermiyor.",
+        "cashback_out_of_range": "İzin verilen nakit iade en fazla {limit}%.",
+        "window_invalid": "Satışın son gününü seçin.",
+        "window_past": "O gün çoktan geçti.",
+        "window_too_long": "Bir satış {days} günden uzun süremez — bu bir fiyat olur, satış değil.",
+        "note_has_link": "Alıcı için satırdan bağlantıyı kaldırın.",
+        "promo_active": "Bu teklifte zaten bir satış devam ediyor. Önce durdurun.",
+        "offer_missing": "Bu pasaportta henüz canlı bir fiyat yok.",
+        "warehouse_unknown": "Bu depo sizin değil veya arşivlenmiş.",
+        "already_stopped": "Bu satış zaten bitti.",
+        "forbidden": "Burada fiyat belirleme yetkiniz yok.",
+        "failed": "Kaydedilemedi. Tekrar deneyin."
+      }
+    }
   },
   "scanner": {
     "open": "Tara",
@@ -6840,7 +6901,9 @@
       "PRICE_REQUEST_WITHDRAWN": "Özel fiyat talebi geri çekildi",
       "POLICY_TEMPLATE_SAVED": "Pasaport politikası kaydedildi",
       "POLICY_TEMPLATE_ARCHIVED": "Pasaport politikası arşivlendi",
-      "POLICY_TEMPLATE_RESTORED": "Pasaport politikası geri yüklendi"
+      "POLICY_TEMPLATE_RESTORED": "Pasaport politikası geri yüklendi",
+      "OFFER_SALE_STARTED": "Bir teklifte indirim başlatıldı",
+      "OFFER_SALE_STOPPED": "İndirim durduruldu"
     }
   },
   "cabinetTasks": {
@@ -7045,6 +7108,26 @@
       "dormant": "Hareketsiz",
       "followersNoPurchase": "Hiç satın almamış takipçiler",
       "talkers": "Size yazanlar"
+    },
+    "sales": {
+      "heading": "Tekliflerinizdeki indirimler",
+      "intro": "İndirim, belirli bir süre için fiyatı düşürür. Fiyatın yanındaki pasaport sayfasından başlatılır.",
+      "empty": "Henüz indirim yok.",
+      "state": {
+        "running": "Devam ediyor",
+        "stopped": "Durduruldu",
+        "finished": "Sona erdi"
+      },
+      "until": "{date} tarihine kadar",
+      "discount": "−{percent}%",
+      "cashback": "nakit iade {percent}%",
+      "place": "{place} konumunda",
+      "sold": "satıldı: {lines} · {total}",
+      "open": "Pasaportu aç",
+      "staleHeading": "Bir süredir hiçbir şey satılmadı",
+      "staleIntro": "Raflarda stok var, ancak {days} gün veya daha uzun süredir satış yok. Son kullanma tarihleri platformda tutulmaz, bu yüzden dürüstçe işaret edebileceğimiz şey bu.",
+      "staleNever": "hiç satılmadı",
+      "staleLast": "son satış {date}"
     }
   },
   "supply": {

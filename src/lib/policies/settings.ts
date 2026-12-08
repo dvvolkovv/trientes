@@ -20,7 +20,13 @@
 import { SUPPORTED_LOCALES, type Locale } from "@/lib/locales";
 import { isProductCategory } from "@/lib/products/categories";
 import { OFFER_CURRENCIES, CASHBACK_MIN, CASHBACK_MAX } from "@/lib/products/offers-rules";
-import { isPriceMode, REPLY_HOURS_MAX, type PriceMode } from "@/lib/products/price-modes";
+import {
+  isPriceMode,
+  REPLY_HOURS_MAX,
+  TIER_DISCOUNT_MIN as SALE_DISCOUNT_MIN,
+  TIER_DISCOUNT_MAX as SALE_DISCOUNT_MAX,
+  type PriceMode,
+} from "@/lib/products/price-modes";
 import { parseReturns, parseWarranty, MAX_WARRANTY_MONTHS, MAX_WARRANTY_TERMS } from "@/lib/products/warranty";
 import { MAX_RETURN_DAYS, MAX_RETURN_POLICY } from "@/lib/products/country-terms";
 import { CANCEL_CUTOFF_MAX_HOURS } from "@/lib/classes/rules";
@@ -80,6 +86,14 @@ export type PolicySettings = {
   cashbackMin?: number;
   cashbackMax?: number;
 
+  /**
+   * Предел скидки акции продавца (ТЗ WPP 25.1: «пределы задаёт производитель в политиках
+   * паспорта — допустимый диапазон кэшбэка и скидки»), слайс EU. Не названо — предела нет:
+   * молчание политики запретом не является (правило BD). Нижней границы у скидки нет —
+   * мелкая скидка никого не обижает, а запрещать её незачем.
+   */
+  saleDiscountMax?: number;
+
   /** Возврат, гарантия, отмена записи (слайсы EJ, EA). */
   returnDays?: number;
   returnPolicy?: string;
@@ -101,6 +115,7 @@ export type PolicyReason =
   | "reply_hours_invalid"
   | "cashback_invalid"
   | "cashback_range_invalid"
+  | "sale_discount_invalid"
   | "warranty_invalid"
   | "return_invalid"
   | "cancel_cutoff_invalid"
@@ -221,6 +236,12 @@ export function parsePolicy(input: PolicyInput):
     if (cbMax !== null && s.cashbackPercent > cbMax) return bad("cashback_range_invalid");
   }
 
+  // Предел скидки акции (ТЗ 25.1), слайс EU. Числа берём из тех же границ, которыми
+  // проверяется скидка ступени: второй набор разошёлся бы с первым.
+  const saleMax = numOrNull(raw.saleDiscountMax, SALE_DISCOUNT_MIN, SALE_DISCOUNT_MAX);
+  if (saleMax === "bad") return bad("sale_discount_invalid");
+  if (saleMax !== null) s.saleDiscountMax = saleMax;
+
   // Гарантия и возврат — тем же модулем, которым их разбирают паспорт, предложение и
   // страновые условия: четвёртая копия правила разошлась бы с остальными.
   const warranty = parseWarranty({
@@ -266,6 +287,44 @@ export function readSettings(raw: unknown): PolicySettings {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
   const parsed = parsePolicy({ name: "x", settings: raw });
   return parsed.ok ? parsed.value.settings : {};
+}
+
+export type SaleLimits = {
+  /** Потолок скидки акции в процентах. `null` — предела нет. */
+  discountMax: number | null;
+  /** Пределы повышенного кэшбэка — те же, что у ставки предложения: обещание одно. */
+  cashback: CashbackLimits;
+};
+
+/**
+ * Пределы акции продавца (слайс EU). Своего набора чисел не заводим: кэшбэк акции — тот
+ * же кэшбэк, и второй предел рядом с первым разошёлся бы с ним (болезнь своей копии
+ * списка локалей из уборки AU).
+ */
+export function saleLimits(s: PolicySettings | null): SaleLimits {
+  return { discountMax: s?.saleDiscountMax ?? null, cashback: cashbackLimits(s) };
+}
+
+/**
+ * Строжайшее из двух. Акцию ограничивают **двое**: производитель политикой паспорта
+ * (ТЗ 25.1) и само предприятие — своим сотрудникам (ES). Берём пересечение: иначе либо
+ * продавец обходил бы предел производителя, либо производитель снимал бы ограничение,
+ * которое владелец магазина поставил своему маркетологу.
+ */
+export function strictestSaleLimits(a: SaleLimits, b: SaleLimits): SaleLimits {
+  const minOrNull = (x: number | null, y: number | null) =>
+    x === null ? y : y === null ? x : Math.min(x, y);
+  const maxOrNull = (x: number | null, y: number | null) =>
+    x === null ? y : y === null ? x : Math.max(x, y);
+  return {
+    discountMax: minOrNull(a.discountMax, b.discountMax),
+    cashback: {
+      allowed: a.cashback.allowed && b.cashback.allowed,
+      // Нижняя граница — самая высокая из двух, верхняя — самая низкая: пересечение.
+      min: maxOrNull(a.cashback.min, b.cashback.min),
+      max: minOrNull(a.cashback.max, b.cashback.max),
+    },
+  };
 }
 
 export type CashbackLimits = {
@@ -315,4 +374,6 @@ export const POLICY_FIELD_LIMITS = {
   CASHBACK_MIN,
   CASHBACK_MAX,
   EXPORT_CLASSES,
+  SALE_DISCOUNT_MIN,
+  SALE_DISCOUNT_MAX,
 };

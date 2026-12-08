@@ -20,6 +20,7 @@ import { formatOf, showsPhysicalPlaces } from "@/lib/products/formats";
 import { parseVariantValues } from "@/lib/products/variants";
 import { readCategoryRates, readCompanyRates } from "@/lib/loyalty/read";
 import { effectiveCashback, type CashbackSource } from "@/lib/loyalty/rates";
+import { applySale } from "@/lib/promos/offer-sale";
 import { publicFieldOn } from "@/lib/company-public-fields";
 import { orderOffers } from "@/lib/products/buy-box";
 import { priceView, sortTiers, type PriceMode, type PriceTier, type PriceView } from "@/lib/products/price-modes";
@@ -136,6 +137,22 @@ export type SellerOffer = {
   negotiateFromQty: number | null;
   /** Срок ответа, обещанный продавцом, часов. Пусто — срок не обещан. */
   negotiateReplyHours: number | null;
+  /**
+   * Живая акция продавца (ТЗ WPP 25, слайс EU). `price` выше — уже со скидкой, а
+   * `priceBefore` показывают зачёркнутой рядом: уценка без прежней цены ничего не
+   * говорит. `placeName` стоит, когда акция привязана к складу или точке: цена там
+   * такая, и покупатель не должен приехать не туда.
+   */
+  sale: {
+    discountPercent: number | null;
+    cashbackPercent: number | null;
+    priceBefore: number;
+    note: string | null;
+    urgent: boolean;
+    bulkDeal: boolean;
+    endsAt: Date;
+    placeName: string | null;
+  } | null;
 };
 
 export type WhereToBuy = {
@@ -236,6 +253,25 @@ export async function readProductOffers(
       exportHoldAt: true,
       licenseHoldAt: true,
       sellCountries: true,
+      // Живая акция продавца (слайс EU). Живой бывает одна по построению — `take: 1`
+      // здесь сторож, а не отбор; истёкшую отсекает условие, а не прогон (правило AS).
+      offerPromos: {
+        where: { stoppedAt: null, endsAt: { gt: new Date() } },
+        orderBy: { createdAt: "desc" as const },
+        take: 1,
+        select: {
+          id: true,
+          discountPercent: true,
+          cashbackPercent: true,
+          bulkDeal: true,
+          urgent: true,
+          note: true,
+          warehouseId: true,
+          startsAt: true,
+          endsAt: true,
+          stoppedAt: true,
+        },
+      },
       // Условия по странам (слайс EI): переопределение цены, ставок, доставки и возврата.
       countryTerms: {
         select: {
@@ -376,10 +412,60 @@ export async function readProductOffers(
         country,
         companyReturn: { days: o.company.returnDays, policy: o.company.returnPolicy },
       });
+      // Акция продавца — последний слой цены (слайс EU): страна → ступень → скидка
+      // акции. Место здесь не названо (это карточка товара, а не касса), поэтому
+      // привязанная к складу акция показывается с подписью места.
+      const promoRow = o.offerPromos[0]
+        ? {
+            id: o.offerPromos[0].id,
+            discountPercent:
+              o.offerPromos[0].discountPercent === null ? null : Number(o.offerPromos[0].discountPercent),
+            cashbackPercent:
+              o.offerPromos[0].cashbackPercent === null ? null : Number(o.offerPromos[0].cashbackPercent),
+            bulkDeal: o.offerPromos[0].bulkDeal,
+            urgent: o.offerPromos[0].urgent,
+            note: o.offerPromos[0].note,
+            warehouseId: o.offerPromos[0].warehouseId,
+            startsAt: o.offerPromos[0].startsAt,
+            endsAt: o.offerPromos[0].endsAt,
+            stoppedAt: o.offerPromos[0].stoppedAt,
+          }
+        : null;
+      const sale = applySale({
+        price: terms.price,
+        cashbackPercent: terms.cashbackPercent,
+        promo: promoRow,
+        at: new Date(),
+      });
+      // То, что покупатель читает вместо числа, уценяется тем же слоем: иначе «от 9 €»
+      // спорило бы с акционной ценой строки. Порядок один на витрину и кассу — ступень
+      // по количеству, потом скидка акции.
+      const rawView = priceView({
+        price: terms.price,
+        priceMode: o.priceMode,
+        priceTiers: sortTiers(
+          o.priceTiers.map((t) => ({
+            minQty: Number(t.minQty),
+            price: t.price === null ? null : Number(t.price),
+            discountPercent: t.discountPercent === null ? null : Number(t.discountPercent),
+          })),
+        ),
+      });
+      const saleView: PriceView =
+        rawView.kind === "amount" || rawView.kind === "from"
+          ? {
+              ...rawView,
+              price: applySale({ price: rawView.price, cashbackPercent: null, promo: promoRow, at: new Date() }).price,
+            }
+          : rawView;
+      const salePlace = promoRow?.warehouseId
+        ? (o.company.warehouses.find((w) => w.id === promoRow.warehouseId) ?? null)
+        : null;
       // Лестница кэшбэка не раздваивается: страна подменяет первую ступень («ставка
-      // предложения»), дальше работает та же `effectiveCashback` (BD).
+      // предложения»), дальше работает та же `effectiveCashback` (BD). Акция подменяет
+      // ту же ступень — второй лестницы не заводим.
       const cashback = effectiveCashback({
-        offer: terms.cashbackPercent,
+        offer: sale.cashbackPercent,
         category: categoryRates.get(o.companyId) ?? null,
         company: o.company.cashbackBasePercent === null ? null : Number(o.company.cashbackBasePercent),
       });
@@ -396,7 +482,7 @@ export async function readProductOffers(
         companyId: o.companyId,
         companyName: o.company.displayName,
         logoUrl: o.company.logoUrl,
-        price: terms.price,
+        price: sale.price,
         currency: terms.currency,
         unit: o.unit,
         cashbackPercent: cashback?.percent ?? null,
@@ -422,10 +508,23 @@ export async function readProductOffers(
         priceMode: o.priceMode,
         // Ступени считаются от **действующей** цены: страновое переопределение (EI) уже
         // применено, и процент ступени берётся от того числа, которое покупатель видит.
-        priceView: priceView({ price: terms.price, priceMode: o.priceMode, priceTiers: tiers }),
+        priceView: saleView,
         priceTiers: tiers,
         negotiateFromQty: o.negotiateFromQty === null ? null : Number(o.negotiateFromQty),
         negotiateReplyHours: o.negotiateReplyHours,
+        sale:
+          promoRow && sale.applied
+            ? {
+                discountPercent: sale.discountPercent,
+                cashbackPercent: promoRow.cashbackPercent,
+                priceBefore: sale.priceBefore,
+                note: promoRow.note,
+                urgent: promoRow.urgent,
+                bulkDeal: promoRow.bulkDeal,
+                endsAt: promoRow.endsAt,
+                placeName: salePlace ? (salePlace.point?.name ?? salePlace.name) : null,
+              }
+            : null,
       };
     });
 
@@ -465,6 +564,12 @@ export type ShowcaseOffer = {
   cashbackPercent: number | null;
   /** У услуги наличия нет: `null`, а не `false` (то же правило, что в «где взять»). */
   inStock: boolean | null;
+  /**
+   * Живая акция продавца (слайс EU): `price` уже уценён, `priceBefore` показывают
+   * зачёркнутым. Витрина и карточка товара читают один слой — вторая сборка разошлась бы
+   * с первой (урок BX).
+   */
+  sale: { discountPercent: number | null; priceBefore: number; urgent: boolean } | null;
 };
 
 /** Витрина предприятия: его живые предложения по живым паспортам. */
@@ -479,6 +584,24 @@ export async function readCompanyOffers(companyId: string, take = 24): Promise<S
       currency: true,
       unit: true,
       cashbackPercent: true,
+      // Живая акция продавца (слайс EU).
+      offerPromos: {
+        where: { stoppedAt: null, endsAt: { gt: new Date() } },
+        orderBy: { createdAt: "desc" as const },
+        take: 1,
+        select: {
+          id: true,
+          discountPercent: true,
+          cashbackPercent: true,
+          bulkDeal: true,
+          urgent: true,
+          note: true,
+          warehouseId: true,
+          startsAt: true,
+          endsAt: true,
+          stoppedAt: true,
+        },
+      },
       product: {
         select: { slug: true, name: true, brand: true, photos: true, category: true },
       },
@@ -500,23 +623,51 @@ export async function readCompanyOffers(companyId: string, take = 24): Promise<S
   });
   const stock = new Map(balances.map((b) => [b.productId, Number(b._sum.qty ?? 0)]));
 
-  return offers.map((o) => ({
-    productId: o.productId,
-    slug: o.product.slug,
-    name: o.product.name,
-    brand: o.product.brand,
-    photoUrl: firstPhotoUrl(o.product.photos),
-    price: Number(o.price),
-    currency: o.currency,
-    unit: o.unit,
-    cashbackPercent:
-      effectiveCashback({
-        offer: o.cashbackPercent === null ? null : Number(o.cashbackPercent),
-        category: rates.byCategory[o.product.category] ?? null,
-        company: rates.base,
-      })?.percent ?? null,
-    inStock: isServiceUnit(o.unit) ? null : (stock.get(o.productId) ?? 0) > 0,
-  }));
+  const now = new Date();
+  return offers.map((o) => {
+    const promo = o.offerPromos[0]
+      ? {
+          id: o.offerPromos[0].id,
+          discountPercent:
+            o.offerPromos[0].discountPercent === null ? null : Number(o.offerPromos[0].discountPercent),
+          cashbackPercent:
+            o.offerPromos[0].cashbackPercent === null ? null : Number(o.offerPromos[0].cashbackPercent),
+          bulkDeal: o.offerPromos[0].bulkDeal,
+          urgent: o.offerPromos[0].urgent,
+          note: o.offerPromos[0].note,
+          warehouseId: o.offerPromos[0].warehouseId,
+          startsAt: o.offerPromos[0].startsAt,
+          endsAt: o.offerPromos[0].endsAt,
+          stoppedAt: o.offerPromos[0].stoppedAt,
+        }
+      : null;
+    const applied = applySale({
+      price: Number(o.price),
+      cashbackPercent: o.cashbackPercent === null ? null : Number(o.cashbackPercent),
+      promo,
+      at: now,
+    });
+    return {
+      productId: o.productId,
+      slug: o.product.slug,
+      name: o.product.name,
+      brand: o.product.brand,
+      photoUrl: firstPhotoUrl(o.product.photos),
+      price: applied.price,
+      currency: o.currency,
+      unit: o.unit,
+      cashbackPercent:
+        effectiveCashback({
+          offer: applied.cashbackPercent,
+          category: rates.byCategory[o.product.category] ?? null,
+          company: rates.base,
+        })?.percent ?? null,
+      inStock: isServiceUnit(o.unit) ? null : (stock.get(o.productId) ?? 0) > 0,
+      sale: applied.applied
+        ? { discountPercent: applied.discountPercent, priceBefore: applied.priceBefore, urgent: promo!.urgent }
+        : null,
+    };
+  });
 }
 
 /** Предложение предприятия в кабинете — вместе с паузой и черновым состоянием. */

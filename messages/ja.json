@@ -5073,7 +5073,18 @@
       }
     },
     "brandLinks": "ブランドのオンライン情報",
-    "brandSite": "ブランドサイト"
+    "brandSite": "ブランドサイト",
+    "sale": {
+      "badge": "セール",
+      "urgent": "緊急在庫処分",
+      "discount": "−{percent}%",
+      "was": "以前は {price}",
+      "until": "{date}まで",
+      "place": "セール価格適用先: {place}",
+      "cashback": "セール中のキャッシュバック {percent}%",
+      "bulk": "出品者は残り在庫の全量交渉に応じます",
+      "bulkAsk": "全量を問い合わせ"
+    }
   },
   "cabinetProducts": {
     "title": "製品",
@@ -6207,7 +6218,57 @@
     "socialsAdd": "リンクを追加",
     "socialsRemove": "削除",
     "socialsUnknown": "その他",
-    "socialsFull": "リンクは最大 {max} 件まで."
+    "socialsFull": "リンクは最大 {max} 件まで.",
+    "sale": {
+      "heading": "このオファーのセール",
+      "intro": "一定期間、自分の価格を値下げできます：割引、より高いキャッシュバック、またはその両方。ボリュームプライシングは上の価格階層で設定します。セールは一時的な値下げです。",
+      "noOffer": "まず価格を設定してください。セールは既存の価格を値下げします。",
+      "limits": "パスポート所有者とあなた自身のポリシーで設定された制限: {limits}。",
+      "limitDiscount": "割引は最大{percent}%",
+      "limitCashback": "キャッシュバック {min}–{max}%",
+      "limitCashbackMax": "キャッシュバックは最大{percent}%",
+      "limitCashbackOff": "キャッシュバック不可",
+      "limitsNone": "制限は設定されていません",
+      "discount": "割引（%）",
+      "cashback": "セール中のキャッシュバック（%）",
+      "endsAt": "終了まで",
+      "note": "購入者向けの一言",
+      "notePlaceholder": "使用期限が12月15日のバッチ",
+      "place": "適用範囲",
+      "placeAny": "販売しているすべての場所",
+      "urgent": "緊急在庫処分 — マップのフィルターで表示",
+      "bulkDeal": "残り在庫の一括取引に応じます",
+      "start": "セールを開始",
+      "stop": "セールを停止",
+      "stopAgain": "もう一度押すと停止します",
+      "running": "セールは{date}まで実施中",
+      "runningDiscount": "割引 {percent}%",
+      "runningCashback": "キャッシュバック {percent}%",
+      "runningPlace": "適用先: {place}",
+      "runningUrgent": "緊急在庫処分として表示中",
+      "runningBulk": "全在庫ディールを実施中",
+      "noEdit": "進行中のセールは編集しません: いったん停止して新しく始めてください — そうしないと購入者に対する約束が途中で変わってしまいます",
+      "mailing": "購読者へは自動通知されません。オファーとメーリングで知らせてください。",
+      "sold": "セール期間の販売: {lines} · {total}",
+      "error": {
+        "promo_empty": "セールには割引か、より高いキャッシュバック、またはその両方が必要です。",
+        "discount_invalid": "割引は{min}〜{max}の数値で入力してください。",
+        "discount_over_limit": "パスポートの所有者は最大{limit}%の割引を許可しています。さらに進めるにはメーカーと特別価格を合意してください。",
+        "cashback_invalid": "キャッシュバックは{min}〜{max}の数値で入力してください。",
+        "cashback_forbidden": "このパスポートのポリシーではキャッシュバックは許可されていません。",
+        "cashback_out_of_range": "許可されるキャッシュバックは最大{limit}%です。",
+        "window_invalid": "セールの最終日を選んでください。",
+        "window_past": "その日はすでに過ぎています。",
+        "window_too_long": "セールは{days}日を超えて実施できません — それはセールではなく価格です。",
+        "note_has_link": "購入者向けの行からリンクを削除してください。",
+        "promo_active": "このオファーではすでにセールが実行中です。先に停止してください。",
+        "offer_missing": "このパスポートにはまだ公開価格がありません。",
+        "warehouse_unknown": "その倉庫はあなたのものではないか、アーカイブされています。",
+        "already_stopped": "このセールはすでに終了しています。",
+        "forbidden": "ここで価格を設定する権限がありません。",
+        "failed": "保存できませんでした。もう一度お試しください。"
+      }
+    }
   },
   "scanner": {
     "open": "スキャン",
@@ -6840,7 +6901,9 @@
       "PRICE_REQUEST_WITHDRAWN": "特別価格のリクエストが取り下げられました",
       "POLICY_TEMPLATE_SAVED": "パスポートポリシーを保存",
       "POLICY_TEMPLATE_ARCHIVED": "パスポートポリシーをアーカイブ",
-      "POLICY_TEMPLATE_RESTORED": "パスポートポリシーを復元"
+      "POLICY_TEMPLATE_RESTORED": "パスポートポリシーを復元",
+      "OFFER_SALE_STARTED": "オファーでセールを開始",
+      "OFFER_SALE_STOPPED": "セールを停止"
     }
   },
   "cabinetTasks": {
@@ -7045,6 +7108,26 @@
       "dormant": "休眠",
       "followersNoPurchase": "購入したことのないフォロワー",
       "talkers": "メッセージを送った"
+    },
+    "sales": {
+      "heading": "あなたのオファーのセール",
+      "intro": "セールは一定期間、価格を引き下げます。パスポートの価格横から開始します。",
+      "empty": "まだセールはありません。",
+      "state": {
+        "running": "実行中",
+        "stopped": "停止",
+        "finished": "終了"
+      },
+      "until": "{date}まで",
+      "discount": "−{percent}%",
+      "cashback": "キャッシュバック {percent}%",
+      "place": "{place}で",
+      "sold": "販売: {lines} · {total}",
+      "open": "パスポートを開く",
+      "staleHeading": "しばらく売れていません",
+      "staleIntro": "棚に在庫はありますが、{days}日以上売れていません。消費期限はプラットフォーム上で保存していないため、正直に示せるのはこの情報だけです",
+      "staleNever": "未販売",
+      "staleLast": "最終販売 {date}"
     }
   },
   "supply": {

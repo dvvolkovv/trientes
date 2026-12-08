@@ -5073,7 +5073,18 @@
       }
     },
     "brandLinks": "Brand online",
-    "brandSite": "Brand website"
+    "brandSite": "Brand website",
+    "sale": {
+      "badge": "Sale",
+      "urgent": "Urgent clearance",
+      "discount": "−{percent}%",
+      "was": "was {price}",
+      "until": "Until {date}",
+      "place": "Sale price at: {place}",
+      "cashback": "Cashback {percent}% during the sale",
+      "bulk": "The seller is ready to discuss the whole remaining stock",
+      "bulkAsk": "Ask about the whole stock"
+    }
   },
   "cabinetProducts": {
     "title": "Products",
@@ -6207,7 +6218,57 @@
     "socialsAdd": "Add a link",
     "socialsRemove": "Remove",
     "socialsUnknown": "Other",
-    "socialsFull": "Up to {max} links."
+    "socialsFull": "Up to {max} links.",
+    "sale": {
+      "heading": "Sale on this offer",
+      "intro": "Mark your own price down for a period: a discount, a higher cashback, or both. Volume pricing is set by price tiers above; a sale is a temporary markdown.",
+      "noOffer": "Set a price first: a sale marks down a price that already exists.",
+      "limits": "Limits set by the passport owner and by your own policy: {limits}.",
+      "limitDiscount": "discount up to {percent}%",
+      "limitCashback": "cashback {min}–{max}%",
+      "limitCashbackMax": "cashback up to {percent}%",
+      "limitCashbackOff": "cashback not allowed",
+      "limitsNone": "No limits are set",
+      "discount": "Discount, %",
+      "cashback": "Cashback during the sale, %",
+      "endsAt": "Runs until",
+      "note": "A line for the buyer",
+      "notePlaceholder": "Batch with a use-by date of 15 Dec",
+      "place": "Where it applies",
+      "placeAny": "Everywhere I sell",
+      "urgent": "Urgent clearance — show it on the map filter",
+      "bulkDeal": "I am ready to discuss the whole remaining stock in one deal",
+      "start": "Start the sale",
+      "stop": "Stop the sale",
+      "stopAgain": "Press again to stop",
+      "running": "Sale is running until {date}",
+      "runningDiscount": "Discount {percent}%",
+      "runningCashback": "Cashback {percent}%",
+      "runningPlace": "Only at: {place}",
+      "runningUrgent": "Marked as urgent clearance",
+      "runningBulk": "Whole-stock deals are open",
+      "noEdit": "A running sale is not edited: stop it and start a new one — otherwise the promise would change under the buyer.",
+      "mailing": "Subscribers are not notified automatically. Tell them in Offers and mailings.",
+      "sold": "Sold during the sale: {lines} · {total}",
+      "error": {
+        "promo_empty": "A sale needs a discount, a higher cashback, or both.",
+        "discount_invalid": "Enter the discount as a number between {min} and {max}.",
+        "discount_over_limit": "The passport owner allows a discount of up to {limit}%. Agree a special price with the manufacturer to go further.",
+        "cashback_invalid": "Enter the cashback as a number between {min} and {max}.",
+        "cashback_forbidden": "Cashback is not allowed by the policy for this passport.",
+        "cashback_out_of_range": "The allowed cashback is up to {limit}%.",
+        "window_invalid": "Pick the last day of the sale.",
+        "window_past": "That day has already passed.",
+        "window_too_long": "A sale cannot run longer than {days} days — that is a price, not a sale.",
+        "note_has_link": "Remove the link from the line for the buyer.",
+        "promo_active": "A sale is already running on this offer. Stop it first.",
+        "offer_missing": "There is no live price on this passport yet.",
+        "warehouse_unknown": "That warehouse is not yours or is archived.",
+        "already_stopped": "This sale is already over.",
+        "forbidden": "You do not have the right to set prices here.",
+        "failed": "Could not save. Try again."
+      }
+    }
   },
   "scanner": {
     "open": "Scan",
@@ -6840,7 +6901,9 @@
       "PRICE_REQUEST_WITHDRAWN": "Special price request withdrawn",
       "POLICY_TEMPLATE_SAVED": "Passport policy saved",
       "POLICY_TEMPLATE_ARCHIVED": "Passport policy archived",
-      "POLICY_TEMPLATE_RESTORED": "Passport policy restored"
+      "POLICY_TEMPLATE_RESTORED": "Passport policy restored",
+      "OFFER_SALE_STARTED": "Sale started on an offer",
+      "OFFER_SALE_STOPPED": "Sale stopped"
     }
   },
   "cabinetTasks": {
@@ -7045,6 +7108,26 @@
       "dormant": "Dormant",
       "followersNoPurchase": "Followers who never bought",
       "talkers": "Wrote to you"
+    },
+    "sales": {
+      "heading": "Sales on your offers",
+      "intro": "A sale marks a price down for a period. It is started on the passport page, next to the price.",
+      "empty": "No sales yet.",
+      "state": {
+        "running": "Running",
+        "stopped": "Stopped",
+        "finished": "Finished"
+      },
+      "until": "until {date}",
+      "discount": "−{percent}%",
+      "cashback": "cashback {percent}%",
+      "place": "at {place}",
+      "sold": "sold: {lines} · {total}",
+      "open": "Open the passport",
+      "staleHeading": "Nothing has sold for a while",
+      "staleIntro": "There is stock on the shelf, but no sales for {days} days or more. Use-by dates are not stored on the platform, so this is what we can honestly point at.",
+      "staleNever": "never sold",
+      "staleLast": "last sold {date}"
     }
   },
   "supply": {

@@ -88,6 +88,25 @@ export async function readTillProducts(
         // количества, а у договорного режима требует цену рукой.
         priceMode: true,
         priceTiers: { select: { minQty: true, price: true, discountPercent: true } },
+        // Живая акция продавца (слайс EU). Применяется **после** ступени, поэтому здесь
+        // она только читается: порядок считает одно правило на кассу и на предпросмотр.
+        offerPromos: {
+          where: { stoppedAt: null, endsAt: { gt: new Date() } },
+          orderBy: { createdAt: "desc" as const },
+          take: 1,
+          select: {
+            id: true,
+            discountPercent: true,
+            cashbackPercent: true,
+            bulkDeal: true,
+            urgent: true,
+            note: true,
+            warehouseId: true,
+            startsAt: true,
+            endsAt: true,
+            stoppedAt: true,
+          },
+        },
         countryTerms: {
           select: {
             country: true,
@@ -197,6 +216,28 @@ export async function readTillProducts(
         price: t.price === null ? null : Number(t.price),
         discountPercent: t.discountPercent === null ? null : Number(t.discountPercent),
       })),
+      // Акция продавца (слайс EU): строка как есть плюс действующая ставка кэшбэка при
+      // ней — лестницу BD считает чтение, у него есть ставки категории и предприятия.
+      sale: o.offerPromos[0]
+        ? {
+            id: o.offerPromos[0].id,
+            discountPercent:
+              o.offerPromos[0].discountPercent === null ? null : Number(o.offerPromos[0].discountPercent),
+            cashbackPercent:
+              o.offerPromos[0].cashbackPercent === null ? null : Number(o.offerPromos[0].cashbackPercent),
+            bulkDeal: o.offerPromos[0].bulkDeal,
+            urgent: o.offerPromos[0].urgent,
+            note: o.offerPromos[0].note,
+            warehouseId: o.offerPromos[0].warehouseId,
+            startsAt: o.offerPromos[0].startsAt,
+            endsAt: o.offerPromos[0].endsAt,
+            stoppedAt: o.offerPromos[0].stoppedAt,
+          }
+        : null,
+      saleCashbackPercent:
+        o.offerPromos[0] && o.offerPromos[0].cashbackPercent !== null
+          ? rateFor(Number(o.offerPromos[0].cashbackPercent))
+          : null,
       offerId: o.id,
       passVisits: o.passVisits,
       passValidDays: o.passValidDays,

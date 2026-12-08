@@ -102,7 +102,13 @@ export async function recordSale(companyId: string, locale: string, input: SaleF
       payTxHash: input.payTxHash,
       hasShelf: Boolean(warehouse),
     },
-    { offers, salesToday, taxRegime: taxOwner?.taxRegime ?? "UNSPECIFIED" },
+    {
+      offers,
+      salesToday,
+      taxRegime: taxOwner?.taxRegime ?? "UNSPECIFIED",
+      // Полка продажи: привязанная к складу акция действует только на ней (слайс EU).
+      warehouseId: warehouse?.id ?? null,
+    },
   );
   if (!parsed.ok) return fail(parsed.reason);
   const sale = parsed.value;
@@ -179,6 +185,9 @@ export async function recordSale(companyId: string, locale: string, input: SaleF
               cashbackAmount: new Prisma.Decimal(l.cashbackAmount),
               taxPercent: l.taxPercent === null ? null : new Prisma.Decimal(l.taxPercent),
               taxAmount: new Prisma.Decimal(l.taxAmount),
+              // По какой акции продано (ТЗ WPP 25.3), слайс EU: цена и ставка уже лежат
+              // снимком, а ссылка отвечает на вопрос «по какой уценке ушёл товар».
+              offerPromoId: l.salePromoId,
             })),
           },
         },

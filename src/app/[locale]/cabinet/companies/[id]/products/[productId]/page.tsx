@@ -39,6 +39,9 @@ import { readRubricTree } from "@/lib/rubrics/read";
 import { ProductHistory } from "@/components/product/history";
 import { RevisionsInbox } from "@/components/product/revisions-inbox";
 import { OfferForm } from "@/components/offers/offer-form";
+import { SaleManager } from "@/components/offers/sale-manager";
+import { pointScopeAllows } from "@/lib/company-team/permissions";
+import { readLiveSale, readSaleLimits } from "@/lib/promos/offer-sale-read";
 import { CountryTermsManager } from "@/components/offers/country-terms-manager";
 import { ComplianceBlock } from "@/components/product/compliance-block";
 import { complianceForOffer } from "@/lib/country/read";
@@ -115,6 +118,7 @@ export default async function CompanyProductEditor({
   setRequestLocale(locale);
   const t = await getTranslations("cabinetProducts");
   const tc = await getTranslations("cabinetCourses.studio");
+  const tSale = await getTranslations("cabinetProducts.sale");
   const { userId, company, permissions, pointScope } = await getViewerCompanyById(id);
   if (!userId) redirect(`/${locale}/login`);
   if (!company) notFound();
@@ -342,6 +346,25 @@ export default async function CompanyProductEditor({
   // Условия по странам (ТЗ WPP 12.5, слайс EI). Читаются только у своего предложения:
   // без цены страновых уточнений не бывает.
   const countryTerms = product && offer ? await readOfferCountryTerms(company.id, product.id) : [];
+
+  // Акция по предложению (ТЗ WPP 25.1, слайс EU): живая строка, полки для привязки и
+  // пределы производителя. Полки сужены участком сотрудника (правило BE) — форма не
+  // предлагает того, что действие всё равно отвергнет (правило BI).
+  const [liveSale, saleShelvesRaw, saleLimits] = product
+    ? await Promise.all([
+        readLiveSale(company.id, product.id),
+        prisma.warehouse.findMany({
+          where: { companyId: company.id, archivedAt: null },
+          select: { id: true, name: true, pointId: true, point: { select: { name: true } } },
+          orderBy: { name: "asc" },
+          take: 60,
+        }),
+        readSaleLimits(product.id, company.id),
+      ])
+    : [null, [], { discountMax: null, cashback: { allowed: true, min: null, max: null } }];
+  const saleShelves = saleShelvesRaw
+    .filter((w) => pointScopeAllows(pointScope, w.pointId))
+    .map((w) => ({ id: w.id, name: w.point?.name ? `${w.name} · ${w.point.name}` : w.name }));
 
   // Соответствие по странам продажи (слайс EP). Считаем по **действующим** условиям
   // страны (EI): продавец мог назвать для неё свой возврат и свою ставку, и считать по
@@ -799,6 +822,41 @@ export default async function CompanyProductEditor({
               taxRegime={company.taxRegime}
             />
           ) : null}
+
+          {/* Акция по этому предложению (ТЗ WPP 25.1, слайс EU): уценка на срок там же,
+              где ставится цена, — две двери к одному числу разошлись бы (правило BI). */}
+          <div className="mt-4 pt-4 border-t border-hairline">
+            <h3 className="text-xs uppercase tracking-[0.2em] text-muted mb-2">{tSale("heading")}</h3>
+            <SaleManager
+              companyId={company.id}
+              productId={product.id}
+              hasOffer={Boolean(offer)}
+              live={
+                liveSale
+                  ? {
+                      id: liveSale.id,
+                      discountPercent: liveSale.discountPercent,
+                      cashbackPercent: liveSale.cashbackPercent,
+                      bulkDeal: liveSale.bulkDeal,
+                      urgent: liveSale.urgent,
+                      note: liveSale.note,
+                      placeName:
+                        saleShelves.find((w) => w.id === liveSale.warehouseId)?.name ?? null,
+                      endsAt: liveSale.endsAt.toISOString(),
+                    }
+                  : null
+              }
+              shelves={saleShelves}
+              limits={{
+                discountMax: saleLimits.discountMax,
+                cashbackAllowed: saleLimits.cashback.allowed,
+                cashbackMin: saleLimits.cashback.min,
+                cashbackMax: saleLimits.cashback.max,
+              }}
+              promosHref={`/${locale}/cabinet/companies/${company.id}/promos`}
+              locale={locale}
+            />
+          </div>
 
           <div className="mt-4 pt-4 border-t border-hairline">
             <h3 className="text-xs uppercase tracking-[0.2em] text-muted mb-2">{t("stockHeading")}</h3>
