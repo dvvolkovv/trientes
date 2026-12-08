@@ -51,6 +51,13 @@ const OFFER_SELECT = {
   returnDays: true,
   returnPolicy: true,
   providerCancelTerms: true,
+  // Режим цены и ступени (слайс ER): API их не меняет, но частичная запись обязана их
+  // сохранить — иначе первый же `PUT` сбросил бы режим и стёр ступени молча.
+  priceMode: true,
+  negotiateMinPrice: true,
+  negotiateReplyHours: true,
+  negotiateFromQty: true,
+  priceTiers: { select: { minQty: true, price: true, discountPercent: true } },
 } as const;
 
 const BODY_MAX = 64 * 1024;

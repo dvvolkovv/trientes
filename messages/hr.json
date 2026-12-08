@@ -2069,7 +2069,8 @@
       "dossiers": "Specijalistički dosjei",
       "classes": "Raspored termina",
       "passes": "Propusnice",
-      "reviews": "Recenzije i pitanja"
+      "reviews": "Recenzije i pitanja",
+      "priceRequests": "Zahtjevi za cijenu"
     },
     "tileUnit": {
       "points": "{count} na karti",
@@ -2093,7 +2094,8 @@
       "dossiers": "Otvoreno za vas: {count}",
       "classes": "nadolazeće",
       "passes": "aktivno",
-      "reviews": "recenzije"
+      "reviews": "recenzije",
+      "priceRequests": "otvoreno"
     },
     "tileEmpty": "još ništa",
     "tileBadge": {
@@ -2570,7 +2572,8 @@
         "passes": "Propusnice koje ste aktivirali",
         "minis": "Prodajte nešto svoje u blizini",
         "courses": "Video tečajevi koje ste kupili",
-        "productInvites": "Pozivnice za popunjavanje tuđe putovnice"
+        "productInvites": "Pozivnice za popunjavanje tuđe putovnice",
+        "priceRequests": "Cijene po dogovoru i na zahtjev"
       }
     },
     "appearance": {
@@ -4333,6 +4336,28 @@
         "subject": "Odbijena posebna cijena: {product}",
         "body": "Vaš zahtjev za posebnu cijenu za {product} je odbijen. Razlog: {extra}"
       }
+    },
+    "priceRequest": {
+      "opened": {
+        "subject": "Kupac traži cijenu: {product}",
+        "body": "Kupac je zatražio cijenu za {product}. Odgovorite u profilu."
+      },
+      "round_seller": {
+        "subject": "Prodavatelj je odgovorio o cijeni: {product}",
+        "body": "Prodavatelj je poduzeo korak u vezi vašeg zahtjeva za cijenu {product}. {extra}"
+      },
+      "round_buyer": {
+        "subject": "Kupac je odgovorio o cijeni: {product}",
+        "body": "Kupac je poduzeo korak u vezi zahtjeva za cijenu {product}."
+      },
+      "accepted": {
+        "subject": "Cijena dogovorena: {product}",
+        "body": "Cijena za {product} je dogovorena: {extra}. Plaćanje se odvija izvan platforme."
+      },
+      "rejected": {
+        "subject": "Zahtjev za cijenu odbijen: {product}",
+        "body": "Vaš zahtjev za cijenu za {product} je odbijen. {extra}"
+      }
     }
   },
   "captcha": {
@@ -4554,7 +4579,13 @@
       "deliveryDays": "{days} d",
       "deliveryBySeller": "Dostavu organizira prodavač, izvan platforme.",
       "warranty": "Jamstvo",
-      "warrantyMonths": "{months} mj"
+      "warrantyMonths": "{months} mj",
+      "negotiable": "Cijena po dogovoru",
+      "onRequest": "Cijena na upit",
+      "fromPrice": "od {price}",
+      "tier": "od {qty}: {price}",
+      "mixedFrom": "Od {qty} cijena je po dogovoru",
+      "replyHours": "Prodavatelj odgovara u roku od {hours} h"
     },
     "showcase": {
       "heading": "Proizvodi",
@@ -4893,7 +4924,8 @@
         "book": "Rezervirati mjesto",
         "order": "Naručiti od prodavatelja",
         "where": "Gdje kupiti",
-        "book_online": "Rezervirati nastavu uživo"
+        "book_online": "Rezervirati nastavu uživo",
+        "ask_price": "Zatražite cijenu"
       }
     },
     "nearby": {
@@ -5012,7 +5044,32 @@
     "certRegistry": "provjeriti u registru",
     "hsCode": "HS kod: {code}",
     "originCountry": "Zemlja podrijetla: {country}",
-    "openDocument": "otvoriti datoteku"
+    "openDocument": "otvoriti datoteku",
+    "priceAsk": {
+      "openNegotiable": "Zatražite ili ponudite cijenu",
+      "openOnRequest": "Zatražite cijenu",
+      "signIn": "Prijavite se da zatražite cijenu",
+      "qty": "Količina",
+      "price": "Vaša cijena, {currency}",
+      "note": "Što trebate i zašto",
+      "send": "Pošaljite",
+      "cancel": "Odustanite",
+      "hint": "Prodavač odgovara u vašem profilu. Plaćanje se događa izvan platforme.",
+      "error": {
+        "generic": "Zahtjev nije moguće poslati.",
+        "unauth": "Prijavite se prvo.",
+        "offer_not_found": "Ova ponuda je uklonjena.",
+        "not_negotiable": "O ovoj cijeni nije moguće pregovarati za tu količinu.",
+        "note_required": "U nekoliko riječi navedite što trebate.",
+        "below_min": "Prodavač ne prodaje po toj cijeni. Ponudite višu.",
+        "already_open": "Već imate otvoren zahtjev za ovu ponudu.",
+        "daily_limit": "Previše zahtjeva za cijenu danas. Pokušajte sutra.",
+        "qty_invalid": "Unesite količinu kao broj veći od nule.",
+        "price_invalid": "Unesite cijenu kao broj veći od nule.",
+        "price_not_allowed": "Ovaj prodavač šalje ponudu: ostavite cijenu praznom.",
+        "currency_invalid": "Nepoznata valuta."
+      }
+    }
   },
   "cabinetProducts": {
     "title": "Proizvodi",
@@ -6217,7 +6274,21 @@
       "country_invalid": "Nepoznat kod zemlje.",
       "channels_empty": "Odaberite barem jedan kanal: online, fizičke lokacije ili izvoz.",
       "warranty_invalid": "Unesite jamstvo kao cijeli broj mjeseci (1–600) ili ostavite prazno",
-      "return_invalid": "Unesite rok za povrat kao cijeli broj dana ili ostavite prazno"
+      "return_invalid": "Unesite rok za povrat kao cijeli broj dana ili ostavite prazno",
+      "mode_invalid": "Odaberite način cijene s popisa.",
+      "tier_qty_invalid": "Razina mora imati količinu veću od nule.",
+      "tier_amount_required": "Razina mora imati ili cijenu ili popust.",
+      "tier_amount_conflict": "Razina može imati cijenu ili popust — ne oboje.",
+      "tier_price_invalid": "Cijena razine mora biti broj veći od nule.",
+      "tier_discount_invalid": "Popust razine mora biti između 0,1 i 90 posto.",
+      "tier_duplicate": "Dvije razine počinju od iste količine.",
+      "tiers_unexpected": "Ovaj način cijene nema razine — uklonite ih ili odaberite “Razine prema količini”.",
+      "tiers_required": "“Razine prema količini” zahtijevaju barem jednu razinu.",
+      "too_many_tiers": "Previše razina.",
+      "min_price_invalid": "Minimalna cijena vrijedi samo za pregovaračke načine i mora biti broj veći od nule.",
+      "reply_hours_invalid": "Vrijeme odgovora vrijedi samo za pregovaračke načine i mora biti od 1 do 720 sati.",
+      "from_qty_invalid": "Mješoviti način treba količinu od koje cijena postaje predmet pregovora.",
+      "from_qty_unexpected": "Ta količina pripada samo mješovitom načinu."
     },
     "unitsForKind": "Odgovara ovoj vrsti",
     "unitsAll": "Sve jedinice",
@@ -6293,6 +6364,50 @@
     "shareSales": {
       "label": "Dopustiti vlasniku putovnice da vidi moje prodaje ovog artikla",
       "hint": "Zadano isključeno. Vaš prihod je vaš: proizvođač uvijek vidi ono što vide kupci — vašu cijenu, države, gradove polica i ocjene — a vaše prodaje samo ako je ova kućica označena."
+    },
+    "mode": {
+      "heading": "Način cijene",
+      "FIXED": {
+        "name": "Fiksna cijena",
+        "hint": "Jedna cijena, vidljiva svima",
+        "note": "Kupac vidi cijenu i dolazi k vama kupiti."
+      },
+      "TIERED": {
+        "name": "Razine prema količini",
+        "hint": "Jeftinije pri većoj količini",
+        "note": "Kupac vidi “od …” i tablicu razina. Blagajna prodaje prema razini za unesenu količinu."
+      },
+      "NEGOTIABLE": {
+        "name": "Po dogovoru",
+        "hint": "Kupac može predložiti cijenu",
+        "note": "Umjesto broja kupac vidi “Cijena po dogovoru” i može zatražiti cijenu ili ponuditi svoju. Vaša osnovna cijena ostaje privatna."
+      },
+      "ON_REQUEST": {
+        "name": "Na upit",
+        "hint": "Vi šaljete ponudu",
+        "note": "Kupac vidi “Cijena na upit” i može samo zatražiti: ponudu šaljete vi. Vaša osnovna cijena ostaje privatna."
+      },
+      "MIXED": {
+        "name": "Mješovito",
+        "hint": "Fiksno za maloprodaju, po dogovoru od određene količine",
+        "note": "Fiksna cijena je vidljiva, a od količine koju navedete cijena postaje po dogovoru."
+      }
+    },
+    "tiers": {
+      "heading": "Količinski razredi",
+      "minQty": "Od količine",
+      "price": "Cijena",
+      "discount": "Popust, %",
+      "add": "Dodati razred",
+      "remove": "Ukloniti",
+      "full": "Do {max} razreda.",
+      "note": "Unesite ili cijenu ili popust na osnovnu cijenu — ne oboje. Pobjeduje najveći odgovarajući razred: to je smisao “kupi više, plati manje”."
+    },
+    "negotiate": {
+      "fromQty": "Pregovaranje od količine",
+      "minPrice": "Minimalna cijena",
+      "replyHours": "Odgovoriti u roku, sati",
+      "note": "Minimum se ne prikazuje kupcima: ponuda ispod njega odbija se već pri upisu. Vrijeme odgovora je vaše obećanje — propušteni rok se prikazuje riječima i ne zatvara zahtjev."
     }
   },
   "warehouses": {
@@ -7544,7 +7659,8 @@
       "unauth": "Prijavite se ponovno.",
       "warehouse_unknown": "Ta polica nije dostupna.",
       "pay_address_invalid": "Ta adresa ne prolazi provjeru. Ponovno je upišite ili ostavite polje prazno.",
-      "pay_tx_invalid": "Taj hash transakcije ne izgleda valjano. Ponovno ga upišite ili ostavite polje prazno."
+      "pay_tx_invalid": "Taj hash transakcije ne izgleda valjano. Ponovno ga upišite ili ostavite polje prazno.",
+      "price_required": "Ova ponuda ima pregovaračku cijenu: upišite dogovorenu cijenu u retak — izlog nije obećao broj."
     },
     "openCustomer": "Kartica kupca",
     "payAddress": "Adresa za primanje",
@@ -7554,7 +7670,8 @@
     "passName": "Izdano na (ime kupca na propusnici prije aktivacije)",
     "passHint": "Propusnica se izdaje pri prodaji i aktivacijski kod se odmah šalje e-mailom. Nema e-maila — predati kupcu kod u nastavku.",
     "passCodes": "Aktivacijski kodovi",
-    "passCodesHint": "Prikazano jednom: pohranjuje se samo hash. Kupac aktivira propusnicu u svom profilu."
+    "passCodesHint": "Prikazano jednom: pohranjuje se samo hash. Kupac aktivira propusnicu u svom profilu.",
+    "negotiablePrice": "Po dogovoru"
   },
   "receipt": {
     "title": "Račun",
@@ -10046,6 +10163,64 @@
       "tax_rate_missing": "porezna stopa",
       "return_below_min": "rok za povrat",
       "warranty_below_min": "rok jamstva"
+    }
+  },
+  "priceRequests": {
+    "kicker": "Cijena",
+    "title": "Zahtjevi za cijenom",
+    "subtitle": "Pregovaračke i na zahtjev cijene su ovdje: vaši zahtjevi, ponude prodavatelja i dogovorena cijena.",
+    "back": "Profil",
+    "empty": "Još nema zahtjeva za cijenom.",
+    "seller": "Prodavatelj: {name}",
+    "qtyShort": "količina: {qty}",
+    "openProduct": "Otvoriti putovnicu",
+    "rounds": "Pregovaranje",
+    "sideBuyer": "Kupac",
+    "sideSeller": "Prodavatelj",
+    "agreed": "Dogovorena cijena: {price}",
+    "agreedUntil": "vrijedi do {date}",
+    "agreedNote": "Ovo je dokument, a ne plaćanje: pokažite ga prodavatelju — blagajna može prodati po ovoj cijeni. Plaćanje se obavlja izvan platforme.",
+    "overdue": "Prodavatelj nije odgovorio u obećanom roku.",
+    "overdueSeller": "Obećali ste odgovor ranije od ovoga.",
+    "rejected": "Odbijeno: {reason}",
+    "status": {
+      "OPEN": "Otvoreno",
+      "ACCEPTED": "Dogovoreno",
+      "REJECTED": "Odbijeno",
+      "WITHDRAWN": "Povučeno"
+    },
+    "sellerTitle": "Zahtjevi za cijenom",
+    "sellerSubtitle": "Kupci traže cijenu za vaše pregovarljive ponude i ponude na zahtjev.",
+    "sellerEmpty": "Još nema zahtjeva za cijenom.",
+    "viewOnly": "Možete ih čitati, ali za odgovaranje je potreban odjeljak za cijenu s pravima uređivanja.",
+    "tools": {
+      "moveHeading": "Vaš potez",
+      "price": "Cijena, {currency}",
+      "qty": "Količina",
+      "note": "Koja riječ o tome",
+      "send": "Pošalji",
+      "accept": "Prihvati ovu cijenu",
+      "reject": "Odbij",
+      "rejectReason": "Zašto odbijate",
+      "withdraw": "Povuci zahtjev",
+      "withdrawReason": "Zašto povlačite (neobavezno)",
+      "error": {
+        "generic": "Spremanje nije uspjelo.",
+        "unauth": "Prijavite se najprije.",
+        "forbidden": "Vaša uloga nema pravo odgovarati o cijenama.",
+        "not_found": "Ovaj zahtjev više ne postoji.",
+        "not_your_move": "Sada je red na drugoj strani.",
+        "too_many_rounds": "Previše krugova u ovim pregovorima.",
+        "move_empty": "Navedite cijenu ili napišite koju riječ o tome.",
+        "below_min": "Prodavatelj ne prodaje po toj cijeni.",
+        "nothing_to_accept": "Još nema cijene za prihvatiti.",
+        "already_decided": "Ovaj je zahtjev već riješen.",
+        "reason_required": "U nekoliko riječi navedite zašto.",
+        "qty_invalid": "Unesite količinu kao broj veći od nule.",
+        "price_invalid": "Unesite cijenu kao broj veći od nule.",
+        "price_not_allowed": "Prodavatelj ovdje šalje ponudu: ostavite cijenu praznom.",
+        "currency_invalid": "Nepoznata valuta."
+      }
     }
   }
 }

@@ -22,6 +22,7 @@ import { readCategoryRates, readCompanyRates } from "@/lib/loyalty/read";
 import { effectiveCashback, type CashbackSource } from "@/lib/loyalty/rates";
 import { publicFieldOn } from "@/lib/company-public-fields";
 import { orderOffers } from "@/lib/products/buy-box";
+import { priceView, sortTiers, type PriceMode, type PriceTier, type PriceView } from "@/lib/products/price-modes";
 import { effectiveSellCountries } from "@/lib/export-control/rules";
 import {
   offerTermsFor,
@@ -121,6 +122,20 @@ export type SellerOffer = {
   payLinkLive: boolean;
   /** Продавец принимает криптовалюту — один факт вместо набора монет. */
   acceptsCrypto: boolean;
+  /**
+   * Режим цены (ТЗ WPP 19.1, слайс ER) и то, что из него показывается вместо числа.
+   * `price` остаётся базовой ценой: у ступеней покупатель читает «от», у договорной и
+   * «по запросу» публичной цены нет вовсе, и подставлять базовую нельзя — продавец её
+   * покупателю не обещал.
+   */
+  priceMode: PriceMode;
+  priceView: PriceView;
+  /** Ступени по возрастанию порога — так их читают и так показывают. */
+  priceTiers: PriceTier[];
+  /** Смешанный режим: от этого количества цена договорная (ТЗ 19.1). */
+  negotiateFromQty: number | null;
+  /** Срок ответа, обещанный продавцом, часов. Пусто — срок не обещан. */
+  negotiateReplyHours: number | null;
 };
 
 export type WhereToBuy = {
@@ -198,6 +213,11 @@ export async function readProductOffers(
       price: true,
       currency: true,
       unit: true,
+      // Режим цены, ступени и поля торга (слайс ER).
+      priceMode: true,
+      negotiateFromQty: true,
+      negotiateReplyHours: true,
+      priceTiers: { select: { minQty: true, price: true, discountPercent: true } },
       cashbackPercent: true,
       taxPercent: true,
       saleRules: true,
@@ -364,6 +384,13 @@ export async function readProductOffers(
         company: o.company.cashbackBasePercent === null ? null : Number(o.company.cashbackBasePercent),
       });
       const countries = effectiveSellCountries(o, o.company);
+      const tiers: PriceTier[] = sortTiers(
+        o.priceTiers.map((t) => ({
+          minQty: Number(t.minQty),
+          price: t.price === null ? null : Number(t.price),
+          discountPercent: t.discountPercent === null ? null : Number(t.discountPercent),
+        })),
+      );
       return {
         offerId: o.id,
         companyId: o.companyId,
@@ -392,6 +419,13 @@ export async function readProductOffers(
         places: service ? places : places.filter((p) => p.inStock === true),
         payLinkLive: Boolean(o.company.payLink && o.company.payLink.hiddenAt === null),
         acceptsCrypto: o.company.acceptsCrypto,
+        priceMode: o.priceMode,
+        // Ступени считаются от **действующей** цены: страновое переопределение (EI) уже
+        // применено, и процент ступени берётся от того числа, которое покупатель видит.
+        priceView: priceView({ price: terms.price, priceMode: o.priceMode, priceTiers: tiers }),
+        priceTiers: tiers,
+        negotiateFromQty: o.negotiateFromQty === null ? null : Number(o.negotiateFromQty),
+        negotiateReplyHours: o.negotiateReplyHours,
       };
     });
 
@@ -527,6 +561,12 @@ export async function readOfferForCabinet(companyId: string, productId: string) 
       providerCancelTerms: true,
       // Согласие показать продажи производителю (слайс EL): его правит та же форма.
       shareSalesWithOwner: true,
+      // Режим цены, ступени и поля торга (слайс ER, ТЗ WPP 19.1).
+      priceMode: true,
+      negotiateMinPrice: true,
+      negotiateReplyHours: true,
+      negotiateFromQty: true,
+      priceTiers: { select: { minQty: true, price: true, discountPercent: true } },
       status: true,
       recallHoldAt: true,
       accessRevokedAt: true,
@@ -541,6 +581,15 @@ export async function readOfferForCabinet(companyId: string, productId: string) 
     price: Number(offer.price),
     cashbackPercent: offer.cashbackPercent === null ? null : Number(offer.cashbackPercent),
     taxPercent: offer.taxPercent === null ? null : Number(offer.taxPercent),
+    negotiateMinPrice: offer.negotiateMinPrice === null ? null : Number(offer.negotiateMinPrice),
+    negotiateFromQty: offer.negotiateFromQty === null ? null : Number(offer.negotiateFromQty),
+    priceTiers: sortTiers(
+      offer.priceTiers.map((t) => ({
+        minQty: Number(t.minQty),
+        price: t.price === null ? null : Number(t.price),
+        discountPercent: t.discountPercent === null ? null : Number(t.discountPercent),
+      })),
+    ),
   };
 }
 

@@ -259,7 +259,9 @@ function requestView(raw: any): RequestView {
 /** Торги по паспорту глазами производителя. */
 export async function readProductRequests(productId: string): Promise<RequestView[]> {
   const rows = await prisma.priceRequest.findMany({
-    where: { productId },
+    // Оптовые торги: розничные заявки человека (слайс ER) читает своя дверь, и смешать их
+    // на экране производителя нельзя — там нет ни покупателя-предприятия, ни строки прайса.
+    where: { productId, kind: "WHOLESALE" },
     select: REQUEST_SELECT,
     orderBy: [{ status: "asc" }, { updatedAt: "desc" }],
     take: 50,
@@ -270,7 +272,7 @@ export async function readProductRequests(productId: string): Promise<RequestVie
 /** Торги этого покупателя по этому паспорту. */
 export async function readBuyerRequests(productId: string, buyerCompanyId: string): Promise<RequestView[]> {
   const rows = await prisma.priceRequest.findMany({
-    where: { productId, buyerCompanyId },
+    where: { productId, buyerCompanyId, kind: "WHOLESALE" },
     select: REQUEST_SELECT,
     orderBy: { updatedAt: "desc" },
     take: 20,
@@ -279,7 +281,7 @@ export async function readBuyerRequests(productId: string, buyerCompanyId: strin
 }
 
 export async function readRequest(id: string): Promise<RequestView | null> {
-  const row = await prisma.priceRequest.findUnique({ where: { id }, select: REQUEST_SELECT });
+  const row = await prisma.priceRequest.findFirst({ where: { id, kind: "WHOLESALE" }, select: REQUEST_SELECT });
   return row ? requestView(row) : null;
 }
 

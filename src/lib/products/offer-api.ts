@@ -42,6 +42,17 @@ export type OfferRow = {
   returnPolicy: string | null;
   providerCancelTerms: string | null;
   shareSalesWithOwner: boolean;
+  /**
+   * Режим цены и ступени (слайс ER). API их **не меняет** — у него нет такого поля, — но
+   * дотащить их до проверки обязан: без этого первый же `PUT` сбросил бы режим на
+   * фиксированный и стёр ступени молча (правило BK, и дословно обещание этого модуля
+   * «что не названо, не меняется»).
+   */
+  priceMode: string;
+  negotiateMinPrice: unknown;
+  negotiateReplyHours: number | null;
+  negotiateFromQty: unknown;
+  priceTiers: readonly { minQty: unknown; price: unknown; discountPercent: unknown }[];
 };
 
 const num = (value: unknown): string => {
@@ -84,6 +95,15 @@ export function offerInputFromRow(row: OfferRow): OfferInput {
     returnPolicy: row.returnPolicy,
     providerCancelTerms: row.providerCancelTerms,
     shareSalesWithOwner: row.shareSalesWithOwner,
+    priceMode: row.priceMode,
+    negotiateMinPrice: num(row.negotiateMinPrice),
+    negotiateReplyHours: row.negotiateReplyHours === null ? "" : String(row.negotiateReplyHours),
+    negotiateFromQty: num(row.negotiateFromQty),
+    priceTiers: row.priceTiers.map((t) => ({
+      minQty: num(t.minQty),
+      price: num(t.price),
+      discountPercent: num(t.discountPercent),
+    })),
   };
 }
 
@@ -241,5 +261,12 @@ export function emptyOfferInput(): OfferInput {
     returnPolicy: null,
     providerCancelTerms: null,
     shareSalesWithOwner: false,
+    // Новое предложение заводится с фиксированной ценой: умолчание ничего не обещает
+    // покупателю, а режим выбирает сам продавец (слайс ER).
+    priceMode: "FIXED",
+    priceTiers: [],
+    negotiateMinPrice: "",
+    negotiateReplyHours: "",
+    negotiateFromQty: "",
   };
 }

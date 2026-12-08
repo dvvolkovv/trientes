@@ -88,6 +88,10 @@ export const COMPANY_TILES: CompanyTileDef[] = [
   // работы: одну открывают, чтобы поставить занятие, другую — чтобы выдать пропуск.
   { key: "passes", group: "household", icon: "🎟", section: "classes", path: "passes" },
   { key: "supply", group: "household", icon: "🚚", section: "supply", path: "supply" },
+  // Заявки о цене от покупателей (слайс ER, ТЗ WPP 19.1). Раздел прав — `pricing`: это
+  // цена, а не переписка с покупателем (BQ), и своего раздела под торг не заводим
+  // (правило BE). Группа «витрина» была бы неверна: торг — работа с ценой, как прайс.
+  { key: "priceRequests", group: "household", icon: "🤝", section: "pricing", path: "price-requests" },
 
   // Команда — дверь раздела `hiring` (слайс CH): кадровик выпускает приглашения, и
   // плитка нужна ему, а не только владельцу. Состав команды и роли внутри страницы

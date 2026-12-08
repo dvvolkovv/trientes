@@ -62,7 +62,10 @@ export function ProductCardView({
         {photoUrl ? (
           // Чужих хостов тут не бывает: адрес проверен при записи (isOwnMediaUrl).
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={photoUrl} alt={name} className="w-full h-full object-cover" loading="lazy" />
+          // `min-w-0` обязателен: у flex-элемента `min-width` по умолчанию `auto`, то
+          // есть фото 2560 px растягивало документ (прокрутка вбок на каталоге), а
+          // `overflow-hidden` её только прятало. Поймано измерением в слайсе ER.
+          <img src={photoUrl} alt={name} className="h-full w-full min-w-0 object-cover" loading="lazy" />
         ) : (
           // Знак типа позиции вместо эмодзи-коробки: у занятия коробки нет.
           <CardIcon name={icon} className="h-8 w-8 opacity-40" />

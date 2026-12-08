@@ -4,6 +4,9 @@ import type { WhereToBuy as WhereToBuyData } from "@/lib/products/offers-read";
 import { readProductPromos } from "@/lib/promos/read";
 import { countryName } from "@/lib/countries";
 import { CountrySwitch } from "@/components/product/country-switch";
+import { PriceAsk } from "@/components/product/price-ask";
+import { auth } from "@/auth";
+import { allowsBuyerPrice, canAskPrice } from "@/lib/products/price-modes";
 
 /**
  * «Где взять»: продавцы, их цена, ставка кэшбэка и места, где товар лежит на полке.
@@ -33,14 +36,18 @@ export async function WhereToBuy({
    */
   data: WhereToBuyData;
 }) {
-  const [t, tp, format, promos] = await Promise.all([
+  const [t, tp, format, promos, session] = await Promise.all([
     getTranslations("products.whereToBuy"),
     getTranslations("promos"),
     getFormatter(),
     // Акция продавца стоит у его же строки: обещание относится к товару, и место ему
     // там, где товар (то же решение, что ставка кэшбэка в BD).
     readProductPromos(productId),
+    // Просьбу о цене подаёт **вошедший** (ТЗ 19.1, механизм торга): анонимная дверь —
+    // дверь без обратного адреса, ответ продавца некому доставить (разбор BQ).
+    auth(),
   ]);
+  const signedIn = Boolean((session?.user as { id?: string } | undefined)?.id);
   const promoByCompany = new Map(promos.map((p) => [p.companyId, p]));
 
   // Страны, в которые продают продавцы этого паспорта (слайс EI). Переключатель рисуем
@@ -105,8 +112,23 @@ export async function WhereToBuy({
                       {o.companyName}
                     </Link>
                     <div className="text-[13px] mt-0.5">
-                      <span className="num font-medium">{money(o.price, o.currency)}</span>
-                      <span className="text-muted"> / {t(`units.${o.unit}`)}</span>
+                      {/* Режим цены (ТЗ WPP 19.1, слайс ER): у договорной и «по запросу»
+                          публичной цены нет вовсе, и базовую цену продавца подставлять
+                          нельзя — он её покупателю не обещал. */}
+                      {o.priceView.kind === "negotiable" ? (
+                        <span className="font-medium">{t("negotiable")}</span>
+                      ) : o.priceView.kind === "on_request" ? (
+                        <span className="font-medium">{t("onRequest")}</span>
+                      ) : (
+                        <>
+                          <span className="num font-medium">
+                            {o.priceView.kind === "from"
+                              ? t("fromPrice", { price: money(o.priceView.price, o.currency) })
+                              : money(o.priceView.price, o.currency)}
+                          </span>
+                          <span className="text-muted"> / {t(`units.${o.unit}`)}</span>
+                        </>
+                      )}
                       {o.cashbackPercent !== null ? (
                         <span className="text-accent num"> · {t("cashback", { percent: o.cashbackPercent })}</span>
                       ) : null}
@@ -123,6 +145,54 @@ export async function WhereToBuy({
                         {o.inStock ? t("inStock") : t("outOfStock")}
                       </div>
                     )}
+                    {/* Ступени по объёму (ТЗ 19.1): таблица, а не одна цена — обещание
+                        «возьмёшь больше — дешевле» читается только списком. */}
+                    {o.priceTiers.length > 0 ? (
+                      <ul className="mt-1 flex flex-col gap-0.5 text-[12px] text-muted">
+                        {o.priceTiers.map((tier) => (
+                          <li key={`${o.offerId}-${tier.minQty}`} className="num">
+                            {t("tier", {
+                              qty: tier.minQty,
+                              price:
+                                tier.price !== null
+                                  ? money(tier.price, o.currency)
+                                  : money(
+                                      Math.round(o.price * (1 - (tier.discountPercent ?? 0) / 100) * 100) / 100,
+                                      o.currency,
+                                    ),
+                            })}
+                            {tier.discountPercent !== null ? ` · −${tier.discountPercent}%` : null}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                    {/* Смешанный режим: цена видна, но от названного объёма она
+                        договорная (ТЗ 19.1). */}
+                    {o.negotiateFromQty !== null ? (
+                      <p className="num mt-1 text-[12px] text-muted">
+                        {t("mixedFrom", { qty: o.negotiateFromQty })}
+                      </p>
+                    ) : null}
+                    {o.negotiateReplyHours !== null ? (
+                      <p className="num mt-0.5 text-[12px] text-muted">
+                        {t("replyHours", { hours: o.negotiateReplyHours })}
+                      </p>
+                    ) : null}
+                    {canAskPrice(
+                      { priceMode: o.priceMode, negotiateFromQty: o.negotiateFromQty },
+                      o.negotiateFromQty ?? 1,
+                    ) ? (
+                      <div className="mt-2">
+                        <PriceAsk
+                          offerId={o.offerId}
+                          locale={locale}
+                          currency={o.currency}
+                          mayPrice={allowsBuyerPrice(o.priceMode)}
+                          fromQty={o.negotiateFromQty}
+                          signedIn={signedIn}
+                        />
+                      </div>
+                    ) : null}
                     {/* Продавец в выбранную страну не продаёт — говорим это строкой, а
                         не скрываем его: страны это заявление продавца (EG), а пустой
                         раздел читался бы как «никто не продаёт». */}

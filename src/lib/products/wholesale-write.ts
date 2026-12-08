@@ -362,7 +362,7 @@ export async function openPriceRequest(input: {
   if (!allowed) return fail("not_allowed");
 
   const open = await prisma.priceRequest.count({
-    where: { productId: input.productId, buyerCompanyId: input.companyId, status: "OPEN" },
+    where: { productId: input.productId, buyerCompanyId: input.companyId, kind: "WHOLESALE", status: "OPEN" },
   });
   if (open > 0) return fail("already_open");
 
@@ -374,6 +374,7 @@ export async function openPriceRequest(input: {
   const request = await prisma.priceRequest.create({
     data: {
       productId: input.productId,
+      kind: "WHOLESALE",
       buyerCompanyId: input.companyId,
       ownerCompanyId: steward,
       qty: parsed.value.qty === null ? null : new Prisma.Decimal(parsed.value.qty),
@@ -415,9 +416,15 @@ export async function openPriceRequest(input: {
 
 type Side = "BUYER" | "OWNER";
 
+/**
+ * Торг оптовый, и дверь ведёт **только** его: розничный торг человека (слайс ER) живёт
+ * своей дверью и своим итогом, а права тут спрашиваются у предприятий. Одна дверь — один
+ * вид (`kind`), иначе розничная заявка приняла бы ход от имени предприятия-покупателя,
+ * которого у неё нет.
+ */
 async function requestContext(requestId: string, companyId: string) {
-  const request = await prisma.priceRequest.findUnique({
-    where: { id: requestId },
+  const request = await prisma.priceRequest.findFirst({
+    where: { id: requestId, kind: "WHOLESALE" },
     select: {
       id: true,
       productId: true,
@@ -428,11 +435,12 @@ async function requestContext(requestId: string, companyId: string) {
       product: { select: { name: true } },
     },
   });
-  if (!request) return null;
+  if (!request || !request.buyerCompanyId) return null;
+  const buyerCompanyId = request.buyerCompanyId;
   const side: Side | null =
-    request.buyerCompanyId === companyId ? "BUYER" : request.ownerCompanyId === companyId ? "OWNER" : null;
+    buyerCompanyId === companyId ? "BUYER" : request.ownerCompanyId === companyId ? "OWNER" : null;
   if (!side) return null;
-  return { request, side };
+  return { request: { ...request, buyerCompanyId }, side };
 }
 
 /** Ход торга: своё предложение цены (шаг 2 ТЗ — «одобряет, предлагает свою цену или отклоняет»). */

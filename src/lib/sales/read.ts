@@ -84,6 +84,10 @@ export async function readTillProducts(
         passVisits: true,
         passValidDays: true,
         passAppliesToProductId: true,
+        // Режим цены и ступени (слайс ER): касса продаёт по ступени набранного
+        // количества, а у договорного режима требует цену рукой.
+        priceMode: true,
+        priceTiers: { select: { minQty: true, price: true, discountPercent: true } },
         countryTerms: {
           select: {
             country: true,
@@ -187,6 +191,12 @@ export async function readTillProducts(
       taxPercent: effective.taxPercent,
       stock: isService(o.unit) ? null : (stock.get(o.productId) ?? 0),
       kind: o.product.kind,
+      priceMode: o.priceMode,
+      priceTiers: o.priceTiers.map((t) => ({
+        minQty: Number(t.minQty),
+        price: t.price === null ? null : Number(t.price),
+        discountPercent: t.discountPercent === null ? null : Number(t.discountPercent),
+      })),
       offerId: o.id,
       passVisits: o.passVisits,
       passValidDays: o.passValidDays,

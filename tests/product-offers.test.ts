@@ -75,6 +75,14 @@ describe("validateOffer", () => {
       providerCancelTerms: null,
       // Согласие показать продажи производителю (слайс EL): умолчание — «нет».
       shareSalesWithOwner: false,
+      // Режим цены (слайс ER, ТЗ WPP 19.1): умолчание — фиксированная цена. Так жили
+      // все живые предложения до слайса, и объявить их договорными задним числом
+      // значило бы придумать факт.
+      priceMode: "FIXED",
+      priceTiers: [],
+      negotiateMinPrice: null,
+      negotiateReplyHours: null,
+      negotiateFromQty: null,
       },
     });
   });

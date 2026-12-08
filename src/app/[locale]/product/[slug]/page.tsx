@@ -316,6 +316,9 @@ export default async function ProductPage({
     kind: product.kind,
     offerCount: offers.offers.length,
     format: myFormat,
+    // Режим цены ведущего предложения (слайс ER): у договорной и «по запросу» главное
+    // действие — попросить цену, и оно ведёт туда, где просьба подаётся.
+    priceMode: first?.priceMode ?? null,
   });
   const places = nearbyPlaces(offers.offers);
   const shareUrl = `${SITE}/${locale}/product/${product.slug}`;

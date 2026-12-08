@@ -10,6 +10,15 @@ import { LIVE_OPENS_DEFAULT_MIN, LIVE_PLATFORMS } from "@/lib/classes/live";
 import { countryTaxHint, type TaxRegime } from "@/lib/tax/vat";
 import { CountryPicker } from "@/components/common/country-picker";
 import { SELL_CHANNELS } from "@/lib/export-control/rules";
+import {
+  MAX_PRICE_TIERS,
+  PRICE_MODES,
+  allowsNegotiation,
+  isPriceMode,
+  usesTiers,
+  type PriceMode,
+} from "@/lib/products/price-modes";
+import { ADMIN_TILE_CHOICE } from "@/lib/admin-ui";
 
 export type OfferInitial = {
   price: string;
@@ -54,6 +63,15 @@ export type OfferInitial = {
   returnPolicy: string;
   /** Что продавец обещает, если занятие отменит он сам (только у услуг с расписанием). */
   providerCancelTerms: string;
+  /**
+   * Режим цены (ТЗ WPP 19.1, слайс ER) и его поля. Умолчание — фиксированная: так жили
+   * все предложения до слайса.
+   */
+  priceMode: string;
+  priceTiers: { minQty: string; price: string; discountPercent: string }[];
+  negotiateMinPrice: string;
+  negotiateReplyHours: string;
+  negotiateFromQty: string;
 };
 
 /**
@@ -136,6 +154,15 @@ export function OfferForm({
   const [liveUrl, setLiveUrl] = useState(initial.liveUrl);
   const [liveOpensMin, setLiveOpensMin] = useState(initial.liveOpensMin);
   const [cancelCutoff, setCancelCutoff] = useState(initial.cancelCutoffHours);
+  const [priceMode, setPriceMode] = useState<PriceMode>(
+    isPriceMode(initial.priceMode) ? initial.priceMode : "FIXED",
+  );
+  const [tiers, setTiers] = useState<{ minQty: string; price: string; discountPercent: string }[]>(
+    initial.priceTiers.length > 0 ? initial.priceTiers : [],
+  );
+  const [minPrice, setMinPrice] = useState(initial.negotiateMinPrice);
+  const [replyHours, setReplyHours] = useState(initial.negotiateReplyHours);
+  const [fromQty, setFromQty] = useState(initial.negotiateFromQty);
   const [courseDays, setCourseDays] = useState(initial.courseAccessDays);
   const [courseDevices, setCourseDevices] = useState(initial.courseDeviceLimit);
   const [cancelPolicy, setCancelPolicy] = useState(initial.cancelPolicy);
@@ -169,6 +196,131 @@ export function OfferForm({
 
   return (
     <div className="space-y-4">
+      {/* Режим цены (ТЗ WPP 19.1, слайс ER) — плитками под палец, а не списком: он
+          решает, что покупатель видит вместо числа, и это решение продавца, а не
+          настройка в углу (правило вида AN). */}
+      <div className="space-y-2 rounded-md border border-hairline p-3">
+        <p className="text-[12.5px] font-semibold">{t("mode.heading")}</p>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          {PRICE_MODES.map((m) => (
+            <button
+              key={m}
+              type="button"
+              aria-pressed={priceMode === m}
+              onClick={() => setPriceMode(m)}
+              className={`${ADMIN_TILE_CHOICE} ${priceMode === m ? "border-accent bg-accent/10" : ""}`}
+            >
+              <span className="text-[13px] font-medium">{t(`mode.${m}.name`)}</span>
+              <span className="text-[11px] leading-snug text-muted">{t(`mode.${m}.hint`)}</span>
+            </button>
+          ))}
+        </div>
+        {/* Базовая цена нужна всем режимам: у ступеней она опора для процента, у
+            договорной — ориентир продавца, который покупателю не показывается. */}
+        <p className="text-[11px] leading-snug text-muted">{t(`mode.${priceMode}.note`)}</p>
+
+        {usesTiers(priceMode) ? (
+          <div className="space-y-2">
+            <p className="text-[12px] font-medium">{t("tiers.heading")}</p>
+            {tiers.map((row, idx) => (
+              <div key={idx} className="grid grid-cols-2 items-end gap-2 sm:grid-cols-[1fr_1fr_1fr_auto]">
+                <label className="block space-y-1">
+                  <span className={label}>{t("tiers.minQty")}</span>
+                  <input
+                    value={row.minQty}
+                    onChange={(e) =>
+                      setTiers((prev) => prev.map((r, i) => (i === idx ? { ...r, minQty: e.target.value } : r)))
+                    }
+                    inputMode="decimal"
+                    className={`${field} num`}
+                  />
+                </label>
+                <label className="block space-y-1">
+                  <span className={label}>{t("tiers.price")}</span>
+                  <input
+                    value={row.price}
+                    onChange={(e) =>
+                      setTiers((prev) => prev.map((r, i) => (i === idx ? { ...r, price: e.target.value } : r)))
+                    }
+                    inputMode="decimal"
+                    className={`${field} num`}
+                  />
+                </label>
+                <label className="block space-y-1">
+                  <span className={label}>{t("tiers.discount")}</span>
+                  <input
+                    value={row.discountPercent}
+                    onChange={(e) =>
+                      setTiers((prev) =>
+                        prev.map((r, i) => (i === idx ? { ...r, discountPercent: e.target.value } : r)),
+                      )
+                    }
+                    inputMode="decimal"
+                    className={`${field} num`}
+                  />
+                </label>
+                <button
+                  type="button"
+                  onClick={() => setTiers((prev) => prev.filter((_, i) => i !== idx))}
+                  className="col-span-2 h-12 rounded-md border border-hairline px-3 text-[13px] sm:col-span-1"
+                >
+                  {t("tiers.remove")}
+                </button>
+              </div>
+            ))}
+            {tiers.length < MAX_PRICE_TIERS ? (
+              <button
+                type="button"
+                onClick={() => setTiers((prev) => [...prev, { minQty: "", price: "", discountPercent: "" }])}
+                className="h-12 w-full rounded-md border border-hairline px-3 text-[13px] sm:w-auto"
+              >
+                {t("tiers.add")}
+              </button>
+            ) : (
+              <p className="text-[11px] text-muted">{t("tiers.full", { max: MAX_PRICE_TIERS })}</p>
+            )}
+            <p className="text-[11px] leading-snug text-muted">{t("tiers.note")}</p>
+          </div>
+        ) : null}
+
+        {allowsNegotiation(priceMode) ? (
+          <div className="grid grid-cols-2 gap-3">
+            {priceMode === "MIXED" ? (
+              <label className="block space-y-1">
+                <span className={label}>{t("negotiate.fromQty")}</span>
+                <input
+                  value={fromQty}
+                  onChange={(e) => setFromQty(e.target.value)}
+                  inputMode="decimal"
+                  className={`${field} num`}
+                />
+              </label>
+            ) : null}
+            <label className="block space-y-1">
+              <span className={label}>{t("negotiate.minPrice")}</span>
+              <input
+                value={minPrice}
+                onChange={(e) => setMinPrice(e.target.value)}
+                inputMode="decimal"
+                className={`${field} num`}
+              />
+            </label>
+            <label className="block space-y-1">
+              <span className={label}>{t("negotiate.replyHours")}</span>
+              <input
+                value={replyHours}
+                onChange={(e) => setReplyHours(e.target.value)}
+                inputMode="numeric"
+                className={`${field} num`}
+              />
+            </label>
+            {/* Минимум покупателю не показывается: иначе торг превращается в «назови
+                минимум» (решение слайса). */}
+            <p className="col-span-2 text-[11px] leading-snug text-muted">{t("negotiate.note")}</p>
+          </div>
+        ) : null}
+      </div>
+
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <label className="block space-y-1">
           <span className={label}>{t("price")}</span>
@@ -595,6 +747,14 @@ export function OfferForm({
                 providerCancelTerms: providerCancel,
                 sellCountries: countries,
                 sellChannels: channels,
+                // Режим цены (слайс ER). Поля, которые режиму не нужны, форма **не
+                // отправляет**: иначе сервер отвергал бы сохранение за остаток прежнего
+                // режима в полях, которых человек уже не видит.
+                priceMode,
+                priceTiers: usesTiers(priceMode) ? tiers : [],
+                negotiateMinPrice: allowsNegotiation(priceMode) ? minPrice : "",
+                negotiateReplyHours: allowsNegotiation(priceMode) ? replyHours : "",
+                negotiateFromQty: priceMode === "MIXED" ? fromQty : "",
               }),
             )
           }

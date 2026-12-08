@@ -2069,7 +2069,8 @@
       "dossiers": "専門家資料",
       "classes": "クラススケジュール",
       "passes": "パス",
-      "reviews": "レビューと質問"
+      "reviews": "レビューと質問",
+      "priceRequests": "価格リクエスト"
     },
     "tileUnit": {
       "points": "{count}件（地図上）",
@@ -2093,7 +2094,8 @@
       "dossiers": "あなたに公開: {count}",
       "classes": "開催予定",
       "passes": "有効",
-      "reviews": "レビュー"
+      "reviews": "レビュー",
+      "priceRequests": "未処理"
     },
     "tileEmpty": "まだありません",
     "tileBadge": {
@@ -2570,7 +2572,8 @@
         "passes": "有効化したパス",
         "minis": "近くで自分の品を売る",
         "courses": "購入したビデオコース",
-        "productInvites": "他者のパスポートを記入するための招待"
+        "productInvites": "他者のパスポートを記入するための招待",
+        "priceRequests": "交渉可能およびリクエスト制の価格"
       }
     },
     "appearance": {
@@ -4333,6 +4336,28 @@
         "subject": "特別価格が拒否されました: {product}",
         "body": "{product} の特別価格リクエストが拒否されました。理由: {extra}"
       }
+    },
+    "priceRequest": {
+      "opened": {
+        "subject": "購入者が価格を問い合わせました: {product}",
+        "body": "購入者が{product}の価格を問い合わせました. ダッシュボードで回答してください."
+      },
+      "round_seller": {
+        "subject": "出品者が価格について回答しました: {product}",
+        "body": "出品者が{product}の価格リクエストに対応しました. {extra}"
+      },
+      "round_buyer": {
+        "subject": "購入者が価格について回答しました: {product}",
+        "body": "購入者が{product}の価格リクエストに対応しました."
+      },
+      "accepted": {
+        "subject": "価格に合意しました: {product}",
+        "body": "{product}の価格に合意しました: {extra}. 支払いはプラットフォーム外で行われます."
+      },
+      "rejected": {
+        "subject": "価格リクエストが拒否されました: {product}",
+        "body": "{product}の価格リクエストは拒否されました. {extra}"
+      }
     }
   },
   "captcha": {
@@ -4554,7 +4579,13 @@
       "deliveryDays": "{days} 日",
       "deliveryBySeller": "配送はプラットフォーム外で販売者が手配します。",
       "warranty": "保証",
-      "warrantyMonths": "{months} か月"
+      "warrantyMonths": "{months} か月",
+      "negotiable": "価格は交渉次第",
+      "onRequest": "価格は要問い合わせ",
+      "fromPrice": "{price}から",
+      "tier": "{qty}から: {price}",
+      "mixedFrom": "{qty}から価格は交渉可能",
+      "replyHours": "販売者は{hours}時間以内に回答"
     },
     "showcase": {
       "heading": "商品",
@@ -4893,7 +4924,8 @@
         "book": "予約する",
         "order": "販売者から注文",
         "where": "購入先",
-        "book_online": "ライブクラスを予約"
+        "book_online": "ライブクラスを予約",
+        "ask_price": "価格を問い合わせ"
       }
     },
     "nearby": {
@@ -5012,7 +5044,32 @@
     "certRegistry": "登録簿で確認",
     "hsCode": "HSコード: {code}",
     "originCountry": "原産国: {country}",
-    "openDocument": "ファイルを開く"
+    "openDocument": "ファイルを開く",
+    "priceAsk": {
+      "openNegotiable": "価格を問い合わせ/提示",
+      "openOnRequest": "価格を問い合わせ",
+      "signIn": "サインインして価格を問い合わせ",
+      "qty": "数量",
+      "price": "希望価格、{currency}",
+      "note": "必要なものと理由",
+      "send": "送信",
+      "cancel": "キャンセル",
+      "hint": "販売者からの返信はあなたのマイページに届きます。支払いはプラットフォーム外で行われます。",
+      "error": {
+        "generic": "リクエストを送信できませんでした。",
+        "unauth": "まずサインインしてください。",
+        "offer_not_found": "このオファーは終了しました。",
+        "not_negotiable": "その数量ではこの価格は交渉できません。",
+        "note_required": "必要な内容を簡潔に記入してください。",
+        "below_min": "その価格では販売者は販売しません。より高い価格を提示してください。",
+        "already_open": "このオファーには既に開いているリクエストがあります。",
+        "daily_limit": "本日は価格リクエストが多すぎます。明日お試しください。",
+        "qty_invalid": "数量を0より大きい数値で入力してください。",
+        "price_invalid": "価格を0より大きい数値で入力してください。",
+        "price_not_allowed": "この販売者が見積もりを提示します: 価格は空欄のままにしてください。",
+        "currency_invalid": "不明な通貨です。"
+      }
+    }
   },
   "cabinetProducts": {
     "title": "製品",
@@ -5700,7 +5757,7 @@
       "versionsHint": "承認された各バージョンは、そのスナップショット、作成者、決定内容、前のものに連なるハッシュを保持します。",
       "versionsEmpty": "まだロックされたバージョンはありません。",
       "versionNo": "バージョン {version}",
-      "versionMeta": "{author}, {company} · {at}",
+      "versionMeta": "{author}、{company} · {at}",
       "aiVerdict": "提出時のAIチェック: {verdict}",
       "chainNote": "ハッシュはここで計算され保存されます。スマートコントラクトには書き込まれません: プラットフォームはまだ1件もトランザクションを送信していません。",
       "exportCsv": "バージョンのログをダウンロード (CSV)",
@@ -6217,7 +6274,21 @@
       "country_invalid": "不明な国コードです。",
       "channels_empty": "少なくとも1つのチャネルを選択してください: オンライン、実店舗、またはエクスポート。",
       "warranty_invalid": "保証は1～600の月数の整数で入力するか、空のままにしてください。",
-      "return_invalid": "返品受付期間は日数の整数で入力するか、空のままにしてください。"
+      "return_invalid": "返品受付期間は日数の整数で入力するか、空のままにしてください。",
+      "mode_invalid": "一覧から価格モードを選択してください",
+      "tier_qty_invalid": "ティアには0より大きい数量が必要です",
+      "tier_amount_required": "ティアには価格または割引のいずれかが必要です",
+      "tier_amount_conflict": "ティアには価格か割引のいずれかを設定できます。両方は不可です",
+      "tier_price_invalid": "ティアの価格は0より大きい数値である必要があります",
+      "tier_discount_invalid": "ティアの割引は0.1〜90%の範囲である必要があります",
+      "tier_duplicate": "2つのティアが同じ開始数量です",
+      "tiers_unexpected": "この価格モードにはティアはありません。削除するか「数量別ティア」を選択してください",
+      "tiers_required": "「数量別ティア」には少なくとも1つのティアが必要です",
+      "too_many_tiers": "ティアが多すぎます",
+      "min_price_invalid": "最小価格は交渉可能なモードにのみ適用され、0より大きい数値である必要があります",
+      "reply_hours_invalid": "返信時間は交渉可能なモードにのみ適用され、1〜720時間である必要があります",
+      "from_qty_invalid": "混合モードでは、価格が交渉可能になる数量が必要です",
+      "from_qty_unexpected": "その数量は混合モードにのみ適用されます"
     },
     "unitsForKind": "この種類に適合",
     "unitsAll": "すべての単位",
@@ -6293,6 +6364,50 @@
     "shareSales": {
       "label": "この商品の販売をパスポート所有者に公開する",
       "hint": "デフォルトではオフです。あなたの売上はあなたのものです: メーカーは常に購入者が見るもの—あなたの価格、国、棚の都市、評価—を確認でき、あなたの売上はこのボックスにチェックを入れた場合にのみ表示されます。"
+    },
+    "mode": {
+      "heading": "価格モード",
+      "FIXED": {
+        "name": "固定価格",
+        "hint": "1つの価格を全員に表示",
+        "note": "購入者は価格を見て、あなたから購入します"
+      },
+      "TIERED": {
+        "name": "数量別ティア",
+        "hint": "数量が多いほど安く",
+        "note": "購入者には「〜から」とティア表が表示されます。決済時は入力数量に対応するティアで販売します"
+      },
+      "NEGOTIABLE": {
+        "name": "交渉可",
+        "hint": "購入者が価格を提示可能",
+        "note": "購入者には数値の代わりに「交渉で決定」と表示され、価格の問い合わせや提案ができます。あなたの基準価格は非公開のままです"
+      },
+      "ON_REQUEST": {
+        "name": "要問い合わせ",
+        "hint": "あなたが見積もりを送信",
+        "note": "購入者には「要見積もり」と表示され、問い合わせのみ可能です。見積もりの送付はあなた次第です。あなたの基準価格は非公開のままです"
+      },
+      "MIXED": {
+        "name": "混合",
+        "hint": "小売は固定、数量からは交渉可",
+        "note": "固定価格は表示され、指定した数量からは価格が交渉可能になります。"
+      }
+    },
+    "tiers": {
+      "heading": "ボリューム階層",
+      "minQty": "数量下限",
+      "price": "価格",
+      "discount": "割引, %",
+      "add": "階層を追加",
+      "remove": "削除",
+      "full": "最大{max}階層。",
+      "note": "価格か、基準価格からの割引のどちらか一方を入力してください—両方は不可です。条件に合う中で最も大きい階層が適用されます。つまり「たくさん買うほど安くなる」ということです。"
+    },
+    "negotiate": {
+      "fromQty": "数量から交渉可",
+      "minPrice": "最低価格",
+      "replyHours": "返信まで（時間）",
+      "note": "最低価格は購入者には表示されません。これを下回る提示は入力時点で却下されます。返信時間はあなたの約束です—守れなかった場合は文言で表示され、依頼はクローズされません。"
     }
   },
   "warehouses": {
@@ -7544,7 +7659,8 @@
       "unauth": "もう一度サインインしてください。",
       "warehouse_unknown": "その棚は利用できません。",
       "pay_address_invalid": "そのアドレスは正しくありません。再入力するか、フィールドを空のままにしてください。",
-      "pay_tx_invalid": "そのトランザクションハッシュは正しくありません。再入力するか、フィールドを空のままにしてください。"
+      "pay_tx_invalid": "そのトランザクションハッシュは正しくありません。再入力するか、フィールドを空のままにしてください。",
+      "price_required": "このオファーは価格交渉制です。合意した価格を行に入力してください—ショーケースでは価格を提示していません。"
     },
     "openCustomer": "顧客カード",
     "payAddress": "受取用アドレス",
@@ -7554,7 +7670,8 @@
     "passName": "発行先（有効化前のパス上の購入者名）",
     "passHint": "パスは販売と同時に発行され、アクティベーションコードが直ちにメール送信されます。メールがない場合は、以下のコードを購入者に渡してください.",
     "passCodes": "アクティベーションコード",
-    "passCodesHint": "表示は一度きり: ハッシュのみが保存されます。購入者は自分のキャビネットでパスを有効化します."
+    "passCodesHint": "表示は一度きり: ハッシュのみが保存されます。購入者は自分のキャビネットでパスを有効化します.",
+    "negotiablePrice": "交渉可"
   },
   "receipt": {
     "title": "レシート",
@@ -10046,6 +10163,64 @@
       "tax_rate_missing": "税率",
       "return_below_min": "返品期間",
       "warranty_below_min": "保証期間"
+    }
+  },
+  "priceRequests": {
+    "kicker": "価格",
+    "title": "価格リクエスト",
+    "subtitle": "交渉制やリクエスト制の価格はここに集約されます。あなたのリクエスト、売り手の見積もり、合意価格を確認できます。",
+    "back": "キャビネット",
+    "empty": "価格リクエストはまだありません。",
+    "seller": "売り手: {name}",
+    "qtyShort": "数量: {qty}",
+    "openProduct": "パスポートを開く",
+    "rounds": "交渉",
+    "sideBuyer": "買い手",
+    "sideSeller": "売り手",
+    "agreed": "合意価格: {price}",
+    "agreedUntil": "{date}まで有効",
+    "agreedNote": "これは支払いではなく書類です。売り手に提示してください—レジでこの価格で販売できます。支払いはプラットフォーム外で行われます。",
+    "overdue": "売り手が約束の時間内に回答していません.",
+    "overdueSeller": "約束より返答が遅れています。",
+    "rejected": "却下: {reason}",
+    "status": {
+      "OPEN": "オープン",
+      "ACCEPTED": "合意済み",
+      "REJECTED": "却下済み",
+      "WITHDRAWN": "撤回済み"
+    },
+    "sellerTitle": "価格リクエスト",
+    "sellerSubtitle": "交渉可およびリクエスト制のあなたのオファーに対し、買い手が価格を問い合わせています。",
+    "sellerEmpty": "価格リクエストはまだありません。",
+    "viewOnly": "閲覧はできますが、回答には価格セクションの編集権限が必要です。",
+    "tools": {
+      "moveHeading": "あなたの番",
+      "price": "価格（{currency}）",
+      "qty": "数量",
+      "note": "ひと言メモ",
+      "send": "送信",
+      "accept": "この価格を承諾",
+      "reject": "却下",
+      "rejectReason": "却下する理由",
+      "withdraw": "リクエストを撤回",
+      "withdrawReason": "撤回する理由（任意）",
+      "error": {
+        "generic": "保存できませんでした。",
+        "unauth": "先にサインインしてください。",
+        "forbidden": "このロールでは価格に回答できません。",
+        "not_found": "このリクエストは存在しません。",
+        "not_your_move": "今は相手の番です。",
+        "too_many_rounds": "この交渉のラウンドが多すぎます。",
+        "move_empty": "価格を指定するか、ひと言を書いてください。",
+        "below_min": "その価格では販売しません。",
+        "nothing_to_accept": "承諾できる価格がまだありません。",
+        "already_decided": "このリクエストは既に決着しています。",
+        "reason_required": "理由を短く記入してください。",
+        "qty_invalid": "数量は0より大きい数値で入力してください。",
+        "price_invalid": "価格は0より大きい数値で入力してください。",
+        "price_not_allowed": "見積は売り手が提示します。価格は空欄のままにしてください。",
+        "currency_invalid": "不明な通貨です."
+      }
     }
   }
 }

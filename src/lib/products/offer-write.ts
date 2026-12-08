@@ -181,6 +181,15 @@ export async function writeOffer(input: {
     // Согласие показать продажи производителю (ТЗ WPP 12.8, слайс EL). Выключено по
     // умолчанию и включается только продавцом: его выручка — его тайна.
     shareSalesWithOwner: v.value.shareSalesWithOwner,
+    // Режим цены и поля торга (ТЗ WPP 19.1, слайс ER). Ступени пишутся ниже, заменой
+    // всего набора: «добавить одну» и «переписать все» были бы двумя дверями к одному
+    // числу (правило BI).
+    priceMode: v.value.priceMode,
+    negotiateMinPrice:
+      v.value.negotiateMinPrice === null ? null : new Prisma.Decimal(v.value.negotiateMinPrice),
+    negotiateReplyHours: v.value.negotiateReplyHours,
+    negotiateFromQty:
+      v.value.negotiateFromQty === null ? null : new Prisma.Decimal(v.value.negotiateFromQty),
     // Артикул учётной системы (слайс DU). `undefined` не затирает прежний: частичная
     // запись EN не должна стирать то, чего внешняя система не назвала.
     ...(input.sku === undefined ? {} : { sku: input.sku }),
@@ -204,6 +213,25 @@ export async function writeOffer(input: {
     throw err;
   }
 
+  // Ступени цены (слайс ER) — заменой всего набора в одной транзакции: порог ступени
+  // входит в её же ключ, и правка «от 100» на «от 120» это не правка строки, а другой
+  // набор. Частичной записи у ступеней нет: прислать «одну ступень» значит не сказать,
+  // что делать с остальными (правило BK о молчаливом обрезании).
+  await prisma.$transaction([
+    prisma.offerPriceTier.deleteMany({ where: { offerId: offer.id } }),
+    ...v.value.priceTiers.map((tier) =>
+      prisma.offerPriceTier.create({
+        data: {
+          offerId: offer.id,
+          minQty: new Prisma.Decimal(tier.minQty),
+          price: tier.price === null ? null : new Prisma.Decimal(tier.price),
+          discountPercent:
+            tier.discountPercent === null ? null : new Prisma.Decimal(tier.discountPercent),
+        },
+      }),
+    ),
+  ]);
+
   // Жёсткий фильтр по странам (слайс EG) считается **после** записи и одним автором:
   // предложение, заведённое в стране, которую производитель запретил, получает hold
   // сразу — иначе запрет обходится новой строкой цены (дословно дефект DV).
@@ -224,6 +252,9 @@ export async function writeOffer(input: {
       currency: v.value.currency,
       cashbackPercent: v.value.cashbackPercent,
       taxPercent: v.value.taxPercent,
+      // Режим цены (слайс ER): «цена договорная» это другое обещание покупателю, чем
+      // число, и в журнале «кто, что и когда» ему место.
+      priceMode: v.value.priceMode,
       // Согласие на показ продаж производителю (слайс EL) — решение о раскрытии своих
       // данных, и в журнале «кто, что и когда» ему место (прецедент `PUBLIC_FIELDS_SET`).
       shareSalesWithOwner: v.value.shareSalesWithOwner,

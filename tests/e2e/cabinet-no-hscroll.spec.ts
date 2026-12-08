@@ -196,6 +196,43 @@ test.beforeAll(async () => {
   await prisma.productOffer.create({
     data: { companyId: buyerCo.id, productId: product.id, price: 25, currency: "EUR", unit: "pcs", status: "ACTIVE" },
   });
+  // Заявка о цене (слайс ER): страницу торга мерим с живой строкой — пустой список
+  // мерить бессмысленно, там нет ни раундов, ни формы хода (находка CC «мерили
+  // пустую студию»).
+  await prisma.priceRequest.create({
+    data: {
+      kind: "RETAIL",
+      productId: product.id,
+      offerId: offer.id,
+      buyerUserId: user.id,
+      ownerCompanyId: company.id,
+      qty: 50,
+      countries: [],
+      lastSide: "BUYER",
+      createdById: user.id,
+      rounds: {
+        create: {
+          side: "BUYER",
+          price: 8,
+          currency: "EUR",
+          qty: 50,
+          note: "Берём 50 упаковок для офиса и просим цену ниже витринной.",
+          authorId: user.id,
+        },
+      },
+    },
+  });
+  await prisma.offerPriceTier.createMany({
+    data: [
+      { offerId: offer.id, minQty: 10, price: 18 },
+      { offerId: offer.id, minQty: 100, discountPercent: 20 },
+    ],
+  });
+  await prisma.productOffer.update({
+    where: { id: offer.id },
+    data: { priceMode: "MIXED", negotiateFromQty: 50, negotiateMinPrice: 7, negotiateReplyHours: 24 },
+  });
+
   await prisma.wholesalePrice.createMany({
     data: [
       { productId: product.id, ownerCompanyId: company.id, scope: "ALL", price: 60, currency: "EUR", unit: "pcs", note: "Базовая оптовая цена при любом объёме" },
@@ -344,6 +381,8 @@ test("экраны кабинета предприятия не ездят по 
     // и в ней рядом стоят плитки триггеров, списки условий и чипы получателей.
     `${base}/automation`,
     `${base}/chat`,
+    // Заявки о цене (слайс ER): строки торга с ценами и записками, и форма хода.
+    `${base}/price-requests`,
     `${base}/team`,
     `${base}/journal`,
   ];
@@ -403,7 +442,12 @@ test("экраны кабинета предприятия не ездят по 
   for (const width of WIDTHS) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto(`${base}/products/${productId}`, { waitUntil: "domcontentloaded" });
-    await page.getByRole("button", { name: /^Изменить$/ }).first().click();
+    await page
+      .getByRole("listitem")
+      .filter({ hasText: "Германия" })
+      .getByRole("button", { name: /^Изменить$/ })
+      .first()
+      .click();
     await expect(page.getByRole("button", { name: "Сохранить условия" })).toBeVisible();
     const over = await page.evaluate(() => {
       const doc = document.documentElement;

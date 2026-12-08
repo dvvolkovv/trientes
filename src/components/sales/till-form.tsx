@@ -16,6 +16,7 @@ import {
   type SaleLineValue,
 } from "@/lib/sales/rules";
 import { parseAmount } from "@/lib/products/offers-rules";
+import { hasPublicPrice, isPriceMode, tierPrice } from "@/lib/products/price-modes";
 import { lineTax, type TaxRegime } from "@/lib/tax/vat";
 
 export type TillItem = {
@@ -37,6 +38,9 @@ export type TillItem = {
    * выбранной полке, а запись делает та же серверная функция — расхождения нет.
    */
   byCountry: Record<string, { price: number; currency: string; taxPercent: number | null; cashbackPercent: number | null }>;
+  /** Режим цены и ступени (слайс ER): предпросмотр считает их той же функцией, что сервер. */
+  priceMode?: string;
+  priceTiers?: readonly { minQty: number; price: number | null; discountPercent: number | null }[];
 };
 
 /** Полка кассы. `country` решает, по каким условиям продаём (ТЗ WPP 12.5, слайс EI). */
@@ -134,8 +138,12 @@ export function TillForm({
       const item = byId.get(l.productId);
       if (!item) continue;
       const qty = parseQty(l.qty) ?? 0;
+      // Цена ступени по количеству — той же чистой функцией, что считает сервер: вторая
+      // копия правила в браузере разошлась бы с первой (урок BX).
+      const mode = isPriceMode(item.priceMode) ? item.priceMode : "FIXED";
+      const listPrice = tierPrice({ price: item.listPrice, priceMode: mode, priceTiers: item.priceTiers }, qty || 1).price;
       const typed = l.price.trim();
-      const price = typed ? (parseAmount(typed) ?? item.listPrice) : item.listPrice;
+      const price = typed ? (parseAmount(typed) ?? listPrice) : listPrice;
       const sum = Math.round(price * qty * 100) / 100;
       // Налог предпросмотра считает то же правило, что пишет чек; режим предприятия
       // приходит пропсом, и у неплательщика налога нет вовсе (слайс DR).
@@ -145,8 +153,10 @@ export function TillForm({
         name: item.name,
         unit: item.unit,
         qty,
-        listPrice: item.listPrice,
-        price: Math.min(price, item.listPrice),
+        // Прейскуранта у договорного режима нет: иначе предпросмотр показал бы скидку
+        // там, где витрина ничего не обещала (тот же дефект, что в правилах кассы).
+        listPrice: hasPublicPrice(mode) ? listPrice : price,
+        price: hasPublicPrice(mode) ? Math.min(price, listPrice) : price,
         cashbackPercent: item.cashbackPercent,
         cashbackAmount: item.cashbackPercent ? Math.round(((sum * item.cashbackPercent) / 100) * 100) / 100 : 0,
         taxPercent: tax.percent,
@@ -300,7 +310,11 @@ export function TillForm({
               >
                 <span className="block truncate">{i.name}</span>
                 <span className="block text-[11.5px] text-muted num">
-                  {new Intl.NumberFormat(locale, { style: "currency", currency: i.currency }).format(i.listPrice)}
+                  {/* У договорного режима публичной цены нет вовсе (слайс ER): «12,00 €»
+                      читалось бы как «продаём по 12», а продавец этого не обещал. */}
+                  {hasPublicPrice(isPriceMode(i.priceMode) ? i.priceMode : "FIXED")
+                    ? new Intl.NumberFormat(locale, { style: "currency", currency: i.currency }).format(i.listPrice)
+                    : t("negotiablePrice")}
                   {" / "}
                   {unit(i.unit)}
                   {i.service
@@ -349,7 +363,16 @@ export function TillForm({
                     <input
                       value={l.price}
                       inputMode="decimal"
-                      placeholder={String(item.listPrice)}
+                      placeholder={
+                        hasPublicPrice(isPriceMode(item.priceMode) ? item.priceMode : "FIXED")
+                          ? String(
+                              tierPrice(
+                                { price: item.listPrice, priceMode: isPriceMode(item.priceMode) ? item.priceMode : "FIXED", priceTiers: item.priceTiers },
+                                parseQty(l.qty) ?? 1,
+                              ).price,
+                            )
+                          : t("negotiablePrice")
+                      }
                       onChange={(e) =>
                         setLines((prev) => prev.map((p, i) => (i === idx ? { ...p, price: e.target.value } : p)))
                       }

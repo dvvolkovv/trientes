@@ -3,6 +3,7 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import type { AcceptedCoin } from "@/lib/crypto-map";
 import { CARD_ACTION_PRIMARY, CARD_HEADING, CARD_PANEL } from "@/lib/company-card-ui";
 import type { PrimaryAction } from "@/lib/products/buy-box";
+import type { PriceView } from "@/lib/products/price-modes";
 
 /**
  * Блок 3 и блок 4 карточки покупателя (ТЗ WPP, раздел 10): цена с кэшбэком и монетами
@@ -19,6 +20,12 @@ export type BuyBoxOffer = {
   currency: string;
   unit: string;
   cashbackPercent: number | null;
+  /**
+   * Что показать вместо числа (ТЗ WPP 19.1, слайс ER): одно число, «от X», «цена
+   * договорная» или «цена по запросу». Считает чистая `priceView`, и её же читает
+   * раздел «Где купить» — вторая копия правила разошлась бы с первой (урок BX).
+   */
+  priceView?: PriceView;
 };
 
 export async function BuyBox({
@@ -37,14 +44,28 @@ export async function BuyBox({
   const [t, format] = await Promise.all([getTranslations("products"), getFormatter()]);
   if (!offer && !action) return null;
 
-  const money = (() => {
+  const view = offer?.priceView ?? (offer ? ({ kind: "amount", price: offer.price } as PriceView) : null);
+  const amount = (value: number) => {
     if (!offer) return null;
     try {
-      return format.number(offer.price, { style: "currency", currency: offer.currency });
+      return format.number(value, { style: "currency", currency: offer.currency });
     } catch {
-      return `${offer.price} ${offer.currency}`;
+      return `${value} ${offer.currency}`;
     }
-  })();
+  };
+  // Публичной цены у договорного режима нет — вместо числа слова: базовая цена продавца
+  // покупателю не обещана (правило BD в применении к цене).
+  const money =
+    view === null
+      ? null
+      : view.kind === "negotiable"
+        ? t("whereToBuy.negotiable")
+        : view.kind === "on_request"
+          ? t("whereToBuy.onRequest")
+          : view.kind === "from"
+            ? t("whereToBuy.fromPrice", { price: amount(view.price) ?? "" })
+            : amount(view.price);
+  const showUnit = view !== null && (view.kind === "amount" || view.kind === "from");
 
   return (
     <div className={`${CARD_PANEL} mb-4`}>
@@ -52,7 +73,9 @@ export async function BuyBox({
         <>
           <p className="flex flex-wrap items-baseline gap-x-2">
             <span className="num text-[26px] font-bold leading-none tracking-[-0.01em]">{money}</span>
-            <span className="text-[13px] text-muted">/ {t(`whereToBuy.units.${offer.unit}`)}</span>
+            {showUnit ? (
+              <span className="text-[13px] text-muted">/ {t(`whereToBuy.units.${offer.unit}`)}</span>
+            ) : null}
           </p>
           {offer.cashbackPercent !== null ? (
             <p className="num mt-1 text-[13px] text-accent">
@@ -127,12 +150,25 @@ export async function BuyBar({
   const [t, format] = await Promise.all([getTranslations("products"), getFormatter()]);
   if (!action) return null;
   let money: string | null = null;
+  let unitShown = false;
   if (offer) {
-    try {
-      money = format.number(offer.price, { style: "currency", currency: offer.currency });
-    } catch {
-      money = `${offer.price} ${offer.currency}`;
-    }
+    const view = offer.priceView ?? ({ kind: "amount", price: offer.price } as PriceView);
+    const amount = (value: number) => {
+      try {
+        return format.number(value, { style: "currency", currency: offer.currency });
+      } catch {
+        return `${value} ${offer.currency}`;
+      }
+    };
+    money =
+      view.kind === "negotiable"
+        ? t("whereToBuy.negotiable")
+        : view.kind === "on_request"
+          ? t("whereToBuy.onRequest")
+          : view.kind === "from"
+            ? t("whereToBuy.fromPrice", { price: amount(view.price) })
+            : amount(view.price);
+    unitShown = view.kind === "amount" || view.kind === "from";
   }
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-hairline bg-card/95 px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
@@ -140,7 +176,7 @@ export async function BuyBar({
         {money ? (
           <div className="min-w-0">
             <p className="num truncate text-[15px] font-semibold leading-tight">{money}</p>
-            {offer ? (
+            {offer && unitShown ? (
               <p className="truncate text-[11px] text-muted">/ {t(`whereToBuy.units.${offer.unit}`)}</p>
             ) : null}
           </div>

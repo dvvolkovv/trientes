@@ -83,6 +83,11 @@ export default async function CompanySalesPage({
             // Условия по странам посчитал сервер (слайс EI): браузер только выбирает
             // страну выбранной полки.
             byCountry: i.byCountry,
+            // Режим цены и ступени (слайс ER). Без них предпросмотр считал по базовой
+            // цене, а чек — по ступени: живой прогон показал «Итого 1 000 €» там, где
+            // сервер записал бы 800 (та же болезнь двух сборок, что в BX).
+            priceMode: i.priceMode,
+            priceTiers: i.priceTiers,
           }))}
           stock={stock}
           taxRegime={company.taxRegime}

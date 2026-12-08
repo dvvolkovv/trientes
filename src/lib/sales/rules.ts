@@ -9,6 +9,7 @@
 import { CASHBACK_MAX, CASHBACK_MIN, OFFER_CURRENCIES, isServiceUnit, parseAmount } from "@/lib/products/offers-rules";
 import { checkAddress, checkTxHash } from "@/lib/crypto-ledger/address";
 import { lineTax, type TaxRegime } from "@/lib/tax/vat";
+import { hasPublicPrice, isPriceMode, tierPrice, type PriceTier } from "@/lib/products/price-modes";
 
 export const SALE_PAYMENTS = ["CASH", "CARD", "TRANSFER", "CRYPTO", "OTHER"] as const;
 export type SalePayment = (typeof SALE_PAYMENTS)[number];
@@ -65,6 +66,14 @@ export type OfferedProduct = {
   unit: string;
   currency: string;
   listPrice: number;
+  /**
+   * Режим цены (ТЗ WPP 19.1, слайс ER). Касса считает по **ступеням**: иначе витрина
+   * обещает одно, а чек печатает другое (дословно правило EI о странах). У режима без
+   * публичной цены («договорная», «по запросу») потолка нет вовсе, а цена в строке
+   * обязательна: витрина ничего не обещала, и подставлять нечего.
+   */
+  priceMode?: string;
+  priceTiers?: readonly PriceTier[];
   /** Действующая ставка: товар → категория → предприятие (`effectiveCashback`). */
   cashbackPercent: number | null;
   /** Ставка налога, включённого в цену (слайс DR). Пусто — налога в строке нет. */
@@ -102,6 +111,7 @@ export type SaleTotals = {
 };
 
 export type SaleReason =
+  | "price_required"
   | "lines_required"
   | "too_many_lines"
   | "duplicate_line"
@@ -186,14 +196,30 @@ export function validateSale(
     const qty = parseQty(raw.qty);
     if (qty === null) return { ok: false, reason: "qty_invalid" };
 
+    // Цена ступени по набранному количеству (слайс ER): она же потолок строки и она же
+    // снимок `listPrice` в чеке. Правило одно на кассу, витрину и форму предложения.
+    const mode = isPriceMode(offer.priceMode) ? offer.priceMode : "FIXED";
+    const pick = tierPrice({ price: offer.listPrice, priceMode: mode, priceTiers: offer.priceTiers }, qty);
+    const listPrice = pick.price;
+
     const typed = raw.price.trim();
-    let price = offer.listPrice;
+    let price = listPrice;
     if (typed) {
       const parsed = parseAmount(typed);
       if (parsed === null) return { ok: false, reason: "price_invalid" };
-      if (parsed > offer.listPrice) return { ok: false, reason: "price_above_list" };
+      // Публичной цены у договорного режима нет, значит и потолка нет: продавец её
+      // покупателю не обещал, а согласованную цену кассир ставит рукой.
+      if (hasPublicPrice(mode) && parsed > listPrice) return { ok: false, reason: "price_above_list" };
       price = parsed;
+    } else if (!hasPublicPrice(mode)) {
+      return { ok: false, reason: "price_required" };
     }
+
+    // У договорного режима прейскуранта нет вовсе: подставь базовую цену продавца — и
+    // чек напечатал бы «скидку» (или отрицательную скидку) там, где витрина ничего не
+    // обещала. Поймано своим же тестом: продажа по согласованной цене выше базовой
+    // давала скидку −15.
+    const listed = hasPublicPrice(mode) ? listPrice : price;
 
     const sum = round2(price * qty);
     const rate = offer.cashbackPercent;
@@ -205,7 +231,7 @@ export function validateSale(
       name: offer.name,
       unit: offer.unit,
       qty,
-      listPrice: offer.listPrice,
+      listPrice: listed,
       price,
       cashbackPercent: rateOk ? rate : null,
       cashbackAmount: rateOk ? round2((sum * rate!) / 100) : 0,

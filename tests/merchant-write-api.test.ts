@@ -42,6 +42,13 @@ const ROW: OfferRow = {
   returnPolicy: "Возврат в две недели",
   providerCancelTerms: "Вернём оплату",
   shareSalesWithOwner: true,
+  // Режим цены и ступени (слайс ER): их API не меняет, но частичная запись обязана
+  // донести их до проверки — иначе первый же `PUT` сбросил бы режим и стёр ступени.
+  priceMode: "TIERED",
+  negotiateMinPrice: null,
+  negotiateReplyHours: null,
+  negotiateFromQty: null,
+  priceTiers: [{ minQty: "10", price: "16.00", discountPercent: null }],
 };
 
 describe("права ключа", () => {
@@ -234,5 +241,33 @@ describe("граница: у каждого права есть слова и д
     for (const scope of API_SCOPES) {
       expect(routes.includes(`"${scope}"`), scope).toBe(true);
     }
+  });
+});
+
+describe("режим цены и частичная запись (слайс ER)", () => {
+  it("правка одной цены не сбрасывает режим и не стирает ступени", () => {
+    // Обещание этого модуля дословно: «что не названо, не меняется». Без этого первый
+    // же `PUT` от учётной системы превратил бы ступенчатую цену в фиксированную.
+    const patch = parseOfferPatch({ price: "20.00" });
+    expect(patch.ok).toBe(true);
+    if (!patch.ok) return;
+    const merged = mergeOfferInput(offerInputFromRow(ROW), patch.patch.offer);
+    expect(merged.priceMode).toBe("TIERED");
+    expect(merged.priceTiers).toEqual([{ minQty: "10", price: "16.00", discountPercent: "" }]);
+    const v = validateOffer(merged);
+    expect(v.ok).toBe(true);
+    if (v.ok) {
+      expect(v.value.priceMode).toBe("TIERED");
+      expect(v.value.priceTiers).toEqual([{ minQty: 10, price: 16, discountPercent: null }]);
+      expect(v.value.price).toBe(20);
+    }
+  });
+
+  it("режим цены в поля API не входит: его меняет продавец, а не учётная система", () => {
+    expect(OFFER_API_FIELDS).not.toContain("price_mode");
+    expect(OFFER_API_FIELDS).not.toContain("price_tiers");
+    // Новое предложение, заведённое ключом, — с фиксированной ценой: умолчание ничего
+    // не обещает покупателю.
+    expect(emptyOfferInput().priceMode).toBe("FIXED");
   });
 });

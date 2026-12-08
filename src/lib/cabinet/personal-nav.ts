@@ -48,6 +48,7 @@ export type CabinetCounter =
   | "passes"
   | "courses"
   | "minis"
+  | "priceRequests"
   | "productInvites";
 
 export const CABINET_TILES: CabinetTileDef[] = [
@@ -124,6 +125,17 @@ export const CABINET_TILES: CabinetTileDef[] = [
     icon: "🛠",
     labelKey: "proChats.title",
     counter: "proChats",
+  },
+  // Заявки о цене (слайс ER, ТЗ WPP 19.1): «цена договорная» и «по запросу» живут
+  // торгом, и у него две стороны. Плитка покупателя стоит рядом с чеками: это та же
+  // покупка, только до неё.
+  {
+    key: "priceRequests",
+    path: "price-requests",
+    icon: "🤝",
+    labelKey: "priceRequests.title",
+    hintKey: "cabinet.hub.hint.priceRequests",
+    counter: "priceRequests",
   },
   // Приглашения в участники паспорта (слайс ED, ТЗ WPP 6): приглашение адресовано
   // человеку, а предприятие он называет сам, принимая. Плитка стоит перед

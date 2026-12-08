@@ -8,6 +8,7 @@
  */
 import { formatActionKey, type ProductFormat } from "@/lib/products/formats";
 import { kindSpec } from "@/lib/products/kinds";
+import { allowsNegotiation, hasPublicPrice, type PriceMode } from "@/lib/products/price-modes";
 
 /**
  * Что делает покупатель.
@@ -25,7 +26,7 @@ import { kindSpec } from "@/lib/products/kinds";
  * одного (живой запрос к службе оплаты 5 декабря), а кнопка, за которой нет оплаты,
  * хуже её отсутствия (правило BI).
  */
-export type PrimaryActionKey = "book" | "book_online" | "order" | "where";
+export type PrimaryActionKey = "book" | "book_online" | "order" | "where" | "ask_price";
 
 export type PrimaryAction = {
   key: PrimaryActionKey;
@@ -44,16 +45,28 @@ export function primaryAction({
   kind,
   offerCount,
   format = null,
+  priceMode = null,
 }: {
   kind: string;
   offerCount: number;
   /** Вид занятия (слайс DY): от него зависят слова на кнопке, но не само действие. */
   format?: ProductFormat | null;
+  /**
+   * Режим цены **ведущего** предложения (ТЗ WPP 19.1, слайс ER). У договорной цены и
+   * «по запросу» публичной цены нет, и главное действие покупателя — попросить её.
+   * Ведёт туда же, где запрос действительно подаётся, — к строке продавца.
+   */
+  priceMode?: PriceMode | null;
 }): PrimaryAction | null {
   if (kindSpec(kind).meter === "slots") {
     return { key: formatActionKey(format) ?? "book", anchor: "schedule" };
   }
   if (offerCount === 0) return null;
+  // Смешанный режим цену показывает, значит и действие у него обычное: торг открывается
+  // от названного объёма, и это сказано строкой рядом с ценой.
+  if (priceMode && allowsNegotiation(priceMode) && !hasPublicPrice(priceMode)) {
+    return { key: "ask_price", anchor: "where-to-buy" };
+  }
   return kind === "SERVICE" || kind === "BOOKING"
     ? { key: "order", anchor: "where-to-buy" }
     : { key: "where", anchor: "where-to-buy" };

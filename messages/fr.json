@@ -2069,7 +2069,8 @@
       "dossiers": "Dossiers de spécialistes",
       "classes": "Planning des cours",
       "passes": "Pass",
-      "reviews": "Avis et questions"
+      "reviews": "Avis et questions",
+      "priceRequests": "Demandes de prix"
     },
     "tileUnit": {
       "points": "{count} sur la carte",
@@ -2093,7 +2094,8 @@
       "dossiers": "Disponibles pour vous : {count}",
       "classes": "à venir",
       "passes": "actifs",
-      "reviews": "avis"
+      "reviews": "avis",
+      "priceRequests": "ouvertes"
     },
     "tileEmpty": "rien pour l’instant",
     "tileBadge": {
@@ -2570,7 +2572,8 @@
         "passes": "Passes que vous avez activés",
         "minis": "Vendez quelque chose près de chez vous",
         "courses": "Cours vidéo que vous avez achetés",
-        "productInvites": "Invitations pour remplir le passeport de quelqu’un d’autre"
+        "productInvites": "Invitations pour remplir le passeport de quelqu’un d’autre",
+        "priceRequests": "Prix négociables et sur demande"
       }
     },
     "appearance": {
@@ -4333,6 +4336,28 @@
         "subject": "Prix spécial refusé : {product}",
         "body": "Votre demande de prix spécial pour {product} a été refusée. Raison : {extra}"
       }
+    },
+    "priceRequest": {
+      "opened": {
+        "subject": "Un acheteur demande un prix : {product}",
+        "body": "Un acheteur a demandé un prix pour {product}. Répondez dans votre espace."
+      },
+      "round_seller": {
+        "subject": "Le vendeur a répondu au sujet du prix : {product}",
+        "body": "Le vendeur a avancé sur votre demande de prix pour {product}. {extra}"
+      },
+      "round_buyer": {
+        "subject": "L'acheteur a répondu au sujet du prix : {product}",
+        "body": "L'acheteur a avancé sur la demande de prix pour {product}."
+      },
+      "accepted": {
+        "subject": "Prix convenu : {product}",
+        "body": "Le prix pour {product} est convenu : {extra}. Le paiement a lieu en dehors de la plateforme."
+      },
+      "rejected": {
+        "subject": "Demande de prix refusée : {product}",
+        "body": "Votre demande de prix pour {product} a été refusée. {extra}"
+      }
     }
   },
   "captcha": {
@@ -4554,7 +4579,13 @@
       "deliveryDays": "{days} j",
       "deliveryBySeller": "La livraison est organisée par le vendeur, en dehors de la plateforme.",
       "warranty": "Garantie",
-      "warrantyMonths": "{months} mois"
+      "warrantyMonths": "{months} mois",
+      "negotiable": "Prix à négocier",
+      "onRequest": "Prix sur demande",
+      "fromPrice": "à partir de {price}",
+      "tier": "à partir de {qty} : {price}",
+      "mixedFrom": "À partir de {qty}, le prix est négociable",
+      "replyHours": "Le vendeur répond sous {hours} h"
     },
     "showcase": {
       "heading": "Produits",
@@ -4893,7 +4924,8 @@
         "book": "Réserver une place",
         "order": "Commander auprès d'un vendeur",
         "where": "Où acheter",
-        "book_online": "Réserver le cours en direct"
+        "book_online": "Réserver le cours en direct",
+        "ask_price": "Demander le prix"
       }
     },
     "nearby": {
@@ -5012,7 +5044,32 @@
     "certRegistry": "consulter le registre",
     "hsCode": "Code HS : {code}",
     "originCountry": "Pays d'origine : {country}",
-    "openDocument": "ouvrir le fichier"
+    "openDocument": "ouvrir le fichier",
+    "priceAsk": {
+      "openNegotiable": "Demander ou proposer un prix",
+      "openOnRequest": "Demander un prix",
+      "signIn": "Connectez-vous pour demander un prix",
+      "qty": "Quantité",
+      "price": "Votre prix, {currency}",
+      "note": "Ce dont vous avez besoin et pourquoi",
+      "send": "Envoyer",
+      "cancel": "Annuler",
+      "hint": "Le vendeur répond dans votre espace. Le paiement se fait en dehors de la plateforme.",
+      "error": {
+        "generic": "Impossible d'envoyer la demande.",
+        "unauth": "Connectez-vous d'abord.",
+        "offer_not_found": "Cette offre n'est plus disponible.",
+        "not_negotiable": "Ce prix n'est pas négociable pour cette quantité.",
+        "note_required": "Dites en quelques mots ce dont vous avez besoin.",
+        "below_min": "Le vendeur ne vend pas à ce prix. Proposez-en un plus élevé.",
+        "already_open": "Vous avez déjà une demande ouverte pour cette offre.",
+        "daily_limit": "Trop de demandes de prix aujourd'hui. Réessayez demain.",
+        "qty_invalid": "Saisissez la quantité comme un nombre supérieur à zéro.",
+        "price_invalid": "Saisissez le prix comme un nombre supérieur à zéro.",
+        "price_not_allowed": "Ce vendeur envoie le devis : laissez le prix vide.",
+        "currency_invalid": "Devise inconnue."
+      }
+    }
   },
   "cabinetProducts": {
     "title": "Produits",
@@ -6015,7 +6072,7 @@
       "validFrom": "Valide à partir du",
       "validTo": "Valide jusqu'au",
       "datesHint": "Une ligne datée prévaut sur une ligne non datée — c'est ainsi que fonctionne une promotion temporaire. Une ligne qui commence plus tard est annoncée aux vendeurs aujourd'hui et s'applique à partir de sa propre date.",
-      "note": "Note",
+      "note": "Remarque",
       "rrpTitle": "Prix de vente conseillé",
       "rrpHint": "Affiché à vos vendeurs à titre indicatif uniquement. Le prix de vente au détail est fixé par le vendeur et la plateforme ne le contrôle pas. Les acheteurs ne voient jamais ce numéro.",
       "rrpPrice": "Prix conseillé",
@@ -6217,7 +6274,21 @@
       "country_invalid": "Code pays inconnu.",
       "channels_empty": "Choisissez au moins un canal : en ligne, points physiques ou export.",
       "warranty_invalid": "Saisissez la garantie en nombre entier de mois (1–600), ou laissez vide.",
-      "return_invalid": "Saisissez le délai de retour en nombre entier de jours, ou laissez vide."
+      "return_invalid": "Saisissez le délai de retour en nombre entier de jours, ou laissez vide.",
+      "mode_invalid": "Choisissez un mode de prix dans la liste.",
+      "tier_qty_invalid": "Un palier nécessite une quantité supérieure à zéro.",
+      "tier_amount_required": "Un palier nécessite soit un prix, soit une remise.",
+      "tier_amount_conflict": "Un palier accepte un prix ou une remise — pas les deux.",
+      "tier_price_invalid": "Le prix du palier doit être un nombre supérieur à zéro.",
+      "tier_discount_invalid": "La remise du palier doit être comprise entre 0,1 et 90 pour cent.",
+      "tier_duplicate": "Deux paliers commencent à la même quantité.",
+      "tiers_unexpected": "Ce mode de prix n’a pas de paliers — supprimez-les ou choisissez “Paliers de volume”.",
+      "tiers_required": "“Paliers de volume” nécessite au moins un palier.",
+      "too_many_tiers": "Trop de paliers.",
+      "min_price_invalid": "Le prix minimum ne s’applique qu’aux modes négociables et doit être un nombre supérieur à zéro.",
+      "reply_hours_invalid": "Le délai de réponse ne s’applique qu’aux modes négociables et doit être de 1 à 720 heures.",
+      "from_qty_invalid": "Le mode mixte nécessite la quantité à partir de laquelle le prix devient négociable.",
+      "from_qty_unexpected": "Cette quantité concerne uniquement le mode mixte."
     },
     "unitsForKind": "Convient à ce type",
     "unitsAll": "Toutes les unités",
@@ -6293,6 +6364,50 @@
     "shareSales": {
       "label": "Laisser le propriétaire du passeport voir mes ventes de cet article",
       "hint": "Désactivé par défaut. Vos revenus vous appartiennent : le fabricant voit toujours ce que voient les acheteurs — votre prix, vos pays, vos villes de rayon et vos notes — et vos ventes uniquement si cette case est cochée."
+    },
+    "mode": {
+      "heading": "Mode de prix",
+      "FIXED": {
+        "name": "Prix fixe",
+        "hint": "Un prix, visible de tous",
+        "note": "L’acheteur voit le prix et vient vous voir pour acheter."
+      },
+      "TIERED": {
+        "name": "Paliers de volume",
+        "hint": "Moins cher à partir d’une plus grande quantité",
+        "note": "L’acheteur voit “à partir de …” et le tableau des paliers. La caisse vend selon le palier correspondant à la quantité saisie."
+      },
+      "NEGOTIABLE": {
+        "name": "Négociable",
+        "hint": "L’acheteur peut proposer un prix",
+        "note": "Au lieu d’un montant, l’acheteur voit “Prix sur négociation” et peut demander un prix ou proposer le sien. Votre prix de base reste privé."
+      },
+      "ON_REQUEST": {
+        "name": "Sur demande",
+        "hint": "Vous envoyez le devis",
+        "note": "L'acheteur voit « Prix sur demande » et ne peut qu'en faire la demande : c'est à vous d'envoyer le devis. Votre prix de base reste privé."
+      },
+      "MIXED": {
+        "name": "Mixte",
+        "hint": "Fixe pour le détail, négociable à partir d'une quantité",
+        "note": "Le prix fixe est visible, et à partir de la quantité que vous indiquez, le prix devient négociable."
+      }
+    },
+    "tiers": {
+      "heading": "Paliers de volume",
+      "minQty": "À partir de la quantité",
+      "price": "Prix",
+      "discount": "Remise, %",
+      "add": "Ajouter un palier",
+      "remove": "Supprimer",
+      "full": "Jusqu'à {max} paliers.",
+      "note": "Renseignez soit un prix, soit une remise par rapport au prix de base — pas les deux. Le plus grand palier correspondant l'emporte : c'est ce que signifie « acheter plus, payer moins »."
+    },
+    "negotiate": {
+      "fromQty": "Négociable à partir de la quantité",
+      "minPrice": "Prix minimum",
+      "replyHours": "Répondre sous, heures",
+      "note": "Le minimum n'est pas affiché aux acheteurs : une offre en dessous est refusée au fur et à mesure de la saisie. Le délai de réponse est votre engagement — un délai dépassé est indiqué en toutes lettres et ne clôt pas la demande."
     }
   },
   "warehouses": {
@@ -7544,7 +7659,8 @@
       "unauth": "Veuillez vous reconnecter.",
       "warehouse_unknown": "Cette étagère n'est pas disponible.",
       "pay_address_invalid": "Cette adresse ne semble pas valide. Retapez-la ou laissez le champ vide.",
-      "pay_tx_invalid": "Ce hash de transaction ne semble pas valide. Retapez-le ou laissez le champ vide."
+      "pay_tx_invalid": "Ce hash de transaction ne semble pas valide. Retapez-le ou laissez le champ vide.",
+      "price_required": "Cette offre a un prix négociable : saisissez le prix convenu dans la ligne — la vitrine n'a promis aucun chiffre."
     },
     "openCustomer": "Fiche client",
     "payAddress": "Adresse de réception",
@@ -7554,7 +7670,8 @@
     "passName": "Délivré à (nom de l'acheteur sur le pass avant l'activation)",
     "passHint": "Le pass est délivré lors de la vente et le code d’activation est envoyé immédiatement par e-mail. Pas d’e-mail — donnez le code ci-dessous à l’acheteur.",
     "passCodes": "Codes d’activation",
-    "passCodesHint": "Affiché une seule fois : seul le hachage est conservé. L’acheteur active le pass dans son espace."
+    "passCodesHint": "Affiché une seule fois : seul le hachage est conservé. L’acheteur active le pass dans son espace.",
+    "negotiablePrice": "Négociable"
   },
   "receipt": {
     "title": "Reçu",
@@ -10046,6 +10163,64 @@
       "tax_rate_missing": "taux de taxe",
       "return_below_min": "délai de retour",
       "warranty_below_min": "durée de garantie"
+    }
+  },
+  "priceRequests": {
+    "kicker": "Prix",
+    "title": "Demandes de prix",
+    "subtitle": "Les prix négociables et sur demande sont ici: vos demandes, les devis du vendeur et le prix convenu.",
+    "back": "Espace",
+    "empty": "Aucune demande de prix pour le moment.",
+    "seller": "Vendeur: {name}",
+    "qtyShort": "quantité: {qty}",
+    "openProduct": "Ouvrir le passeport",
+    "rounds": "Négociation",
+    "sideBuyer": "Acheteur",
+    "sideSeller": "Vendeur",
+    "agreed": "Prix convenu: {price}",
+    "agreedUntil": "valide jusqu’au {date}",
+    "agreedNote": "Ceci est un document, pas un paiement: montrez-le au vendeur — la caisse peut vendre à ce prix. Le paiement a lieu en dehors de la plateforme.",
+    "overdue": "Le vendeur n’a pas répondu dans le délai promis.",
+    "overdueSeller": "Vous aviez promis une réponse plus tôt que cela.",
+    "rejected": "Refusé: {reason}",
+    "status": {
+      "OPEN": "Ouvert",
+      "ACCEPTED": "Accepté",
+      "REJECTED": "Refusé",
+      "WITHDRAWN": "Retirée"
+    },
+    "sellerTitle": "Demandes de prix",
+    "sellerSubtitle": "Des acheteurs demandent un prix pour vos offres négociables et sur demande.",
+    "sellerEmpty": "Aucune demande de prix pour l’instant.",
+    "viewOnly": "Vous pouvez les lire, mais pour répondre il faut des droits d’édition sur la section prix.",
+    "tools": {
+      "moveHeading": "À vous de jouer",
+      "price": "Prix, {currency}",
+      "qty": "Quantité",
+      "note": "Un mot à ce sujet",
+      "send": "Envoyer",
+      "accept": "Accepter ce prix",
+      "reject": "Refuser",
+      "rejectReason": "Pourquoi vous refusez",
+      "withdraw": "Retirer la demande",
+      "withdrawReason": "Pourquoi vous retirez (facultatif)",
+      "error": {
+        "generic": "Impossible d’enregistrer.",
+        "unauth": "Connectez-vous d’abord.",
+        "forbidden": "Votre rôle n’est pas autorisé à répondre au sujet des prix.",
+        "not_found": "Cette demande n’existe plus.",
+        "not_your_move": "C’est à l’autre partie de jouer maintenant.",
+        "too_many_rounds": "Trop de tours dans cette négociation.",
+        "move_empty": "Indiquez un prix ou écrivez un mot à ce sujet.",
+        "below_min": "Le vendeur ne vend pas à ce prix.",
+        "nothing_to_accept": "Il n’y a pas encore de prix à accepter.",
+        "already_decided": "Cette demande est déjà réglée.",
+        "reason_required": "Expliquez en quelques mots pourquoi.",
+        "qty_invalid": "Saisissez la quantité comme un nombre supérieur à zéro.",
+        "price_invalid": "Saisissez le prix comme un nombre supérieur à zéro.",
+        "price_not_allowed": "Le vendeur envoie ici son prix : laissez le prix vide.",
+        "currency_invalid": "Devise inconnue."
+      }
     }
   }
 }

@@ -15,6 +15,7 @@ import { CANCEL_CUTOFF_MAX_HOURS, MAX_CANCEL_POLICY } from "@/lib/classes/rules"
 import { parseTaxPercent } from "@/lib/tax/vat";
 import { parseSellScope } from "@/lib/export-control/rules";
 import { MAX_PROVIDER_CANCEL, parseReturns, parseWarranty } from "@/lib/products/warranty";
+import { parsePriceMode, type PriceMode, type PriceModeReason, type PriceTier } from "@/lib/products/price-modes";
 
 /**
  * Валюта цены — фиатная часть того же списка, что сайт уже умеет показывать. Второй
@@ -124,6 +125,15 @@ export type OfferInput = {
   /// Выключено по умолчанию: выручка продавца — его коммерческая тайна (прецеденты BC и
   /// CN), и хозяину паспорта её никто не обещал.
   shareSalesWithOwner?: boolean;
+  /// Режим цены и его поля (ТЗ WPP 19.1, слайс ER). Пусто — фиксированная цена: так жили
+  /// все предложения до слайса, и объявить их договорными задним числом значило бы
+  /// придумать факт. Поля, которые режиму не нужны, отвергаются вслух, а не обрезаются
+  /// молча (правило BK).
+  priceMode?: string;
+  priceTiers?: readonly { minQty: string; price: string; discountPercent: string }[];
+  negotiateMinPrice?: string;
+  negotiateReplyHours?: string;
+  negotiateFromQty?: string;
 };
 
 export type OfferValue = {
@@ -156,6 +166,13 @@ export type OfferValue = {
   providerCancelTerms: string | null;
   /// Согласие на показ продаж производителю (слайс EL).
   shareSalesWithOwner: boolean;
+  /// Режим цены (слайс ER) и его поля. Ступени пишутся заменой всего набора: «добавить
+  /// одну» и «переписать все» это две двери к одному числу (правило BI).
+  priceMode: PriceMode;
+  priceTiers: PriceTier[];
+  negotiateMinPrice: number | null;
+  negotiateReplyHours: number | null;
+  negotiateFromQty: number | null;
 };
 
 export type OfferReason =
@@ -174,7 +191,8 @@ export type OfferReason =
   | "warranty_invalid"
   | "return_invalid"
   | CourseTermsReason
-  | LiveReason;
+  | LiveReason
+  | PriceModeReason;
 
 export function validateOffer(input: OfferInput): { ok: true; value: OfferValue } | { ok: false; reason: OfferReason } {
   const price = parseAmount(input.price);
@@ -259,6 +277,17 @@ export function validateOffer(input: OfferInput): { ok: true; value: OfferValue 
   // «нет» и есть умолчание.
   const shareSalesWithOwner = input.shareSalesWithOwner === true;
 
+  // Режим цены (слайс ER) — своим модулем: его читают форма, витрина, касса и дверь
+  // розничного торга, и четыре копии одного правила разошлись бы в первый же день.
+  const priceMode = parsePriceMode({
+    mode: input.priceMode ?? "FIXED",
+    tiers: input.priceTiers ?? [],
+    minPrice: input.negotiateMinPrice ?? "",
+    replyHours: input.negotiateReplyHours ?? "",
+    fromQty: input.negotiateFromQty ?? "",
+  });
+  if (!priceMode.ok) return { ok: false, reason: priceMode.reason };
+
   return {
     ok: true,
     value: {
@@ -288,6 +317,11 @@ export function validateOffer(input: OfferInput): { ok: true; value: OfferValue 
       returnPolicy: returns.value.returnPolicy,
       providerCancelTerms: providerCancel ? providerCancel.slice(0, MAX_PROVIDER_CANCEL) : null,
       shareSalesWithOwner,
+      priceMode: priceMode.value.mode,
+      priceTiers: priceMode.value.tiers,
+      negotiateMinPrice: priceMode.value.negotiateMinPrice,
+      negotiateReplyHours: priceMode.value.negotiateReplyHours,
+      negotiateFromQty: priceMode.value.negotiateFromQty,
     },
   };
 }

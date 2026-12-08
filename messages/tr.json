@@ -2069,7 +2069,8 @@
       "dossiers": "Uzman dosyaları",
       "classes": "Ders programı",
       "passes": "Geçişler",
-      "reviews": "İncelemeler ve sorular"
+      "reviews": "İncelemeler ve sorular",
+      "priceRequests": "Fiyat talepleri"
     },
     "tileUnit": {
       "points": "{count} haritada",
@@ -2093,7 +2094,8 @@
       "dossiers": "Size açık: {count}",
       "classes": "yaklaşan",
       "passes": "aktif",
-      "reviews": "inceleme"
+      "reviews": "inceleme",
+      "priceRequests": "açık"
     },
     "tileEmpty": "henüz bir şey yok",
     "tileBadge": {
@@ -2570,7 +2572,8 @@
         "passes": "Etkinleştirdiğiniz geçişler",
         "minis": "Yakınında kendine ait bir şey sat",
         "courses": "Satın aldığınız video kursları",
-        "productInvites": "Başkasının pasaportunu doldurmak için davetler"
+        "productInvites": "Başkasının pasaportunu doldurmak için davetler",
+        "priceRequests": "Pazarlığa açık ve talep üzerine fiyatlar"
       }
     },
     "appearance": {
@@ -4333,6 +4336,28 @@
         "subject": "Özel fiyat reddedildi: {product}",
         "body": "{product} için özel fiyat talebiniz reddedildi. Neden: {extra}"
       }
+    },
+    "priceRequest": {
+      "opened": {
+        "subject": "Bir alıcı fiyat soruyor: {product}",
+        "body": "{product} için bir alıcı fiyat sordu. Yanıtı panelinizde verin."
+      },
+      "round_seller": {
+        "subject": "Satıcı fiyata ilişkin yanıt verdi: {product}",
+        "body": "Satıcı, {product} için fiyat talebinizde bir hamle yaptı. {extra}"
+      },
+      "round_buyer": {
+        "subject": "Alıcı fiyata ilişkin yanıt verdi: {product}",
+        "body": "Alıcı, {product} için fiyat talebinde bir hamle yaptı."
+      },
+      "accepted": {
+        "subject": "Fiyat üzerinde anlaşıldı: {product}",
+        "body": "{product} için fiyat üzerinde anlaşıldı: {extra}. Ödeme platform dışında gerçekleşir."
+      },
+      "rejected": {
+        "subject": "Fiyat isteği reddedildi: {product}",
+        "body": "{product} için fiyat isteğiniz reddedildi. {extra}"
+      }
     }
   },
   "captcha": {
@@ -4554,7 +4579,13 @@
       "deliveryDays": "{days} g",
       "deliveryBySeller": "Teslimat platform dışında, satıcı tarafından ayarlanır.",
       "warranty": "Garanti",
-      "warrantyMonths": "{months} ay"
+      "warrantyMonths": "{months} ay",
+      "negotiable": "Pazarlıkla",
+      "onRequest": "Talep üzerine fiyat",
+      "fromPrice": "{price}’den itibaren",
+      "tier": "{qty}'den itibaren: {price}",
+      "mixedFrom": "{qty}'den itibaren fiyat müzakereye açık",
+      "replyHours": "Satıcı {hours} saat içinde yanıt verir"
     },
     "showcase": {
       "heading": "Ürünler",
@@ -4893,7 +4924,8 @@
         "book": "Yer ayırt",
         "order": "Satıcıdan sipariş ver",
         "where": "Nereden alınır",
-        "book_online": "Canlı dersi ayırt"
+        "book_online": "Canlı dersi ayırt",
+        "ask_price": "Fiyat sor"
       }
     },
     "nearby": {
@@ -5012,7 +5044,32 @@
     "certRegistry": "kaydı kontrol et",
     "hsCode": "HS kodu: {code}",
     "originCountry": "Menşe ülke: {country}",
-    "openDocument": "dosyayı aç"
+    "openDocument": "dosyayı aç",
+    "priceAsk": {
+      "openNegotiable": "Fiyat sor veya teklif ver",
+      "openOnRequest": "Fiyat sor",
+      "signIn": "Fiyat sormak için giriş yap",
+      "qty": "Miktar",
+      "price": "Teklifiniz, {currency}",
+      "note": "Ne istediğiniz ve neden",
+      "send": "Gönder",
+      "cancel": "İptal",
+      "hint": "Satıcı size hesabınızda yanıt verir. Ödeme platform dışında gerçekleşir.",
+      "error": {
+        "generic": "İstek gönderilemedi.",
+        "unauth": "Önce giriş yapın.",
+        "offer_not_found": "Bu teklif artık yok.",
+        "not_negotiable": "Bu fiyat o miktarda pazarlığa açık değil.",
+        "note_required": "İhtiyacınızı birkaç kelimeyle anlatın.",
+        "below_min": "Satıcı o fiyattan satış yapmıyor. Daha yüksek bir fiyat teklif edin.",
+        "already_open": "Bu teklifle ilgili zaten açık bir talebiniz var.",
+        "daily_limit": "Bugün çok fazla fiyat talebi var. Yarın tekrar deneyin.",
+        "qty_invalid": "Miktarı sıfırdan büyük bir sayı olarak girin.",
+        "price_invalid": "Fiyatı sıfırdan büyük bir sayı olarak girin.",
+        "price_not_allowed": "Bu satıcı teklifi kendisi gönderir: fiyatı boş bırakın.",
+        "currency_invalid": "Bilinmeyen para birimi."
+      }
+    }
   },
   "cabinetProducts": {
     "title": "Ürünler",
@@ -6217,7 +6274,21 @@
       "country_invalid": "Bilinmeyen ülke kodu.",
       "channels_empty": "En az bir kanal seçin: online, fiziksel noktalar veya ihracat.",
       "warranty_invalid": "Garantiyi ay cinsinden tam sayı olarak girin (1–600) veya boş bırakın.",
-      "return_invalid": "İade süresini gün cinsinden tam sayı olarak girin veya boş bırakın."
+      "return_invalid": "İade süresini gün cinsinden tam sayı olarak girin veya boş bırakın.",
+      "mode_invalid": "Listeden bir fiyat modu seçin.",
+      "tier_qty_invalid": "Bir kademe için miktar sıfırdan büyük olmalıdır.",
+      "tier_amount_required": "Bir kademede ya fiyat ya da indirim olmalıdır.",
+      "tier_amount_conflict": "Bir kademe fiyat ya da indirim alır — ikisi birden değil.",
+      "tier_price_invalid": "Kademe fiyatı sıfırdan büyük bir sayı olmalıdır.",
+      "tier_discount_invalid": "Kademe indirimi yüzde 0,1 ile 90 arasında olmalıdır.",
+      "tier_duplicate": "İki kademe aynı miktardan başlıyor.",
+      "tiers_unexpected": "Bu fiyat modunda kademe yok — onları kaldırın ya da “Hacim kademeleri”ni seçin.",
+      "tiers_required": "“Hacim kademeleri” en az bir kademe gerektirir.",
+      "too_many_tiers": "Çok fazla kademe var.",
+      "min_price_invalid": "Asgari fiyat yalnızca pazarlığa açık modlar için geçerlidir ve sıfırdan büyük bir sayı olmalıdır.",
+      "reply_hours_invalid": "Yanıt süresi yalnızca pazarlığa açık modlar için geçerlidir ve 1 ile 720 saat arasında olmalıdır.",
+      "from_qty_invalid": "Karışık mod, fiyatın hangi miktardan itibaren pazarlık edilebilir olacağını belirten miktarı gerektirir.",
+      "from_qty_unexpected": "Bu miktar yalnızca karışık moda aittir."
     },
     "unitsForKind": "Bu türe uygun",
     "unitsAll": "Tüm birimler",
@@ -6293,6 +6364,50 @@
     "shareSales": {
       "label": "Pasaport sahibinin bu ürüne ait satışlarımı görmesine izin ver",
       "hint": "Varsayılan olarak kapalı. Geliriniz size aittir: üretici, alıcıların gördüğünü her zaman görür — fiyatınızı, ülkeleri, raf şehirlerini ve derecelendirmeleri — ve satışlarınızı yalnızca bu kutu işaretliyse."
+    },
+    "mode": {
+      "heading": "Fiyat modu",
+      "FIXED": {
+        "name": "Sabit fiyat",
+        "hint": "Tek fiyat, herkesçe görülebilir",
+        "note": "Alıcı fiyatı görür ve satın almak için size gelir."
+      },
+      "TIERED": {
+        "name": "Hacim kademeleri",
+        "hint": "Daha büyük miktarda daha ucuz",
+        "note": "Alıcı “...’dan itibaren” ve kademe tablosunu görür. Ödeme sırasında girilen miktarın kademesine göre satış yapılır."
+      },
+      "NEGOTIABLE": {
+        "name": "Pazarlığa açık",
+        "hint": "Alıcı bir fiyat önerebilir",
+        "note": "Alıcı sayı yerine “Pazarlıkla fiyat” görür ve fiyat sorabilir ya da kendi teklifini sunabilir. Temel fiyatınız gizli kalır."
+      },
+      "ON_REQUEST": {
+        "name": "Talep üzerine",
+        "hint": "Teklifi siz gönderirsiniz",
+        "note": "Alıcı “Fiyat talep üzerine” görür ve yalnızca istekte bulunabilir; teklifi göndermek size aittir. Temel fiyatınız gizli kalır."
+      },
+      "MIXED": {
+        "name": "Karışık",
+        "hint": "Perakende için sabit, belirli bir miktardan itibaren pazarlığa açık",
+        "note": "Sabit fiyat görünür; belirttiğiniz miktardan itibaren fiyat pazarlığa açık olur."
+      }
+    },
+    "tiers": {
+      "heading": "Hacim kademeleri",
+      "minQty": "Başlangıç miktarı",
+      "price": "Fiyat",
+      "discount": "İndirim, %",
+      "add": "Kademe ekle",
+      "remove": "Kaldır",
+      "full": "En fazla {max} kademe.",
+      "note": "Ya bir fiyat ya da temel fiyattan bir indirim girin — ikisini birden değil. Uyanlar arasından en büyük kademe geçerlidir: “çok al, az öde”nin anlamı budur."
+    },
+    "negotiate": {
+      "fromQty": "Pazarlık başlangıç miktarı",
+      "minPrice": "Minimum fiyat",
+      "replyHours": "Şu sürede yanıtla, saat",
+      "note": "Minimum alıcılara gösterilmez: bunun altındaki teklif yazılırken reddedilir. Yanıt süresi sizin taahhüdünüzdür — kaçırılırsa yazıyla gösterilir ve isteği kapatmaz."
     }
   },
   "warehouses": {
@@ -7544,7 +7659,8 @@
       "unauth": "Lütfen yeniden oturum açın.",
       "warehouse_unknown": "O raf kullanılamıyor.",
       "pay_address_invalid": "Bu adres doğrulanamıyor. Yeniden yazın veya alanı boş bırakın.",
-      "pay_tx_invalid": "Bu işlem hash'i gibi görünmüyor. Yeniden yazın veya alanı boş bırakın."
+      "pay_tx_invalid": "Bu işlem hash'i gibi görünmüyor. Yeniden yazın veya alanı boş bırakın.",
+      "price_required": "Bu teklifin fiyatı pazarlıklıdır: vitrin bir sayı vaat etmediği için satırda üzerinde anlaşılan fiyatı yazın."
     },
     "openCustomer": "Müşteri kartı",
     "payAddress": "Alıcı adresi",
@@ -7554,7 +7670,8 @@
     "passName": "Verildiği kişi (aktivasyondan önce geçişte alıcının adı)",
     "passHint": "Kart satışla birlikte düzenlenir ve etkinleştirme kodu hemen e-postayla gönderilir. E-posta yoksa — aşağıdaki kodu alıcıya verin.",
     "passCodes": "Aktivasyon kodları",
-    "passCodesHint": "Yalnızca bir kez gösterilir: yalnızca karma saklanır. Alıcı kartı kendi panelinden etkinleştirir."
+    "passCodesHint": "Yalnızca bir kez gösterilir: yalnızca karma saklanır. Alıcı kartı kendi panelinden etkinleştirir.",
+    "negotiablePrice": "Pazarlık yapılabilir"
   },
   "receipt": {
     "title": "Fiş",
@@ -10046,6 +10163,64 @@
       "tax_rate_missing": "vergi oranı",
       "return_below_min": "iade süresi",
       "warranty_below_min": "garanti süresi"
+    }
+  },
+  "priceRequests": {
+    "kicker": "Fiyat",
+    "title": "Fiyat talepleri",
+    "subtitle": "Pazarlığa açık ve talep üzerine verilen fiyatlar burada yer alır: talepleriniz, satıcının teklifleri ve üzerinde anlaşılan fiyat.",
+    "back": "Panel",
+    "empty": "Henüz fiyat talebi yok.",
+    "seller": "Satıcı: {name}",
+    "qtyShort": "miktar: {qty}",
+    "openProduct": "Pasaportu aç",
+    "rounds": "Pazarlık",
+    "sideBuyer": "Alıcı",
+    "sideSeller": "Satıcı",
+    "agreed": "Anlaşılan fiyat: {price}",
+    "agreedUntil": "{date} tarihine kadar geçerli",
+    "agreedNote": "Bu bir ödeme değil, bir belgedir: satıcıya gösterin — kasa bu fiyattan satış yapabilir. Ödeme platform dışında gerçekleşir.",
+    "overdue": "Satıcı, söz verilen süre içinde yanıt vermedi.",
+    "overdueSeller": "Bundan daha erken yanıt sözü vermiştiniz.",
+    "rejected": "Reddedildi: {reason}",
+    "status": {
+      "OPEN": "Açık",
+      "ACCEPTED": "Anlaşıldı",
+      "REJECTED": "Reddedildi",
+      "WITHDRAWN": "Geri çekildi"
+    },
+    "sellerTitle": "Fiyat talepleri",
+    "sellerSubtitle": "Alıcılar, pazarlığa açık ve talep üzerine olan teklifleriniz için fiyat istiyor.",
+    "sellerEmpty": "Henüz fiyat talebi yok.",
+    "viewOnly": "Bunları okuyabilirsiniz, ancak yanıtlamak için fiyat bölümünde düzenleme yetkisi gerekir.",
+    "tools": {
+      "moveHeading": "Sıra sizde",
+      "price": "Fiyat, {currency}",
+      "qty": "Miktar",
+      "note": "Kısaca bir not",
+      "send": "Gönder",
+      "accept": "Bu fiyatı kabul et",
+      "reject": "Reddet",
+      "rejectReason": "Neden reddediyorsunuz",
+      "withdraw": "İsteği geri çek",
+      "withdrawReason": "Neden geri çekiyorsunuz (isteğe bağlı)",
+      "error": {
+        "generic": "Kaydedilemedi.",
+        "unauth": "Önce giriş yapın.",
+        "forbidden": "Rolünüz fiyatlar hakkında yanıt veremez.",
+        "not_found": "Bu istek artık yok.",
+        "not_your_move": "Hamle sırası karşı tarafta.",
+        "too_many_rounds": "Bu pazarlıkta çok fazla tur.",
+        "move_empty": "Bir fiyat belirtin ya da bununla ilgili bir not yazın.",
+        "below_min": "Satıcı o fiyattan satış yapmıyor.",
+        "nothing_to_accept": "Kabul edilecek bir fiyat henüz yok.",
+        "already_decided": "Bu istek zaten sonuçlandı.",
+        "reason_required": "Nedenini birkaç kelimeyle söyleyin.",
+        "qty_invalid": "Miktarı sıfırdan büyük bir sayı olarak girin.",
+        "price_invalid": "Fiyatı sıfırdan büyük bir sayı olarak girin.",
+        "price_not_allowed": "Teklifi burada satıcı gönderir: fiyatı boş bırakın.",
+        "currency_invalid": "Bilinmeyen para birimi."
+      }
     }
   }
 }

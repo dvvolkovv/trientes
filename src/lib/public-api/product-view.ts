@@ -15,6 +15,7 @@
  */
 import { cleanAttributes, type ProductAttribute } from "@/lib/products/rules";
 import { gs1DigitalLink } from "@/lib/public-api/gs1";
+import { hasPublicPrice, isPriceMode } from "@/lib/products/price-modes";
 
 export type PublicPlace = {
   point_id: string | null;
@@ -29,7 +30,16 @@ export type PublicPlace = {
 export type PublicOffer = {
   offer_id: string;
   seller: { id: string; name: string; url: string };
-  price: number;
+  /**
+   * Цена. `null` у договорной и «по запросу» (ТЗ WPP 19.1, слайс ER): публичной цены у
+   * этих режимов нет вовсе, и базовую цену продавца наружу отдавать нельзя — он её
+   * покупателю не обещал. Режим назван рядом, чтобы внешняя система поняла, почему
+   * числа нет, а не считала это сбоем.
+   */
+  price: number | null;
+  price_mode: string;
+  /** Ступени по объёму — только у режимов, где цена зависит от количества. */
+  price_tiers: { min_qty: number; price: number | null; discount_percent: number | null }[];
   currency: string;
   unit: string;
   cashback_percent: number | null;
@@ -191,6 +201,8 @@ type OfferSource = {
   companyId: string;
   companyName: string;
   price: number;
+  priceMode: string;
+  priceTiers: readonly { minQty: number; price: number | null; discountPercent: number | null }[];
   currency: string;
   unit: string;
   cashbackPercent: number | null;
@@ -292,7 +304,14 @@ export function publicProductView(input: {
     offers: input.offers.map((o) => ({
       offer_id: o.offerId,
       seller: { id: o.companyId, name: o.companyName, url: `${origin}/${locale}/companies/${o.companyId}` },
-      price: o.price,
+      // Публичной цены у договорного режима нет: число наружу не идёт (слайс ER).
+      price: hasPublicPrice(isPriceMode(o.priceMode) ? o.priceMode : "FIXED") ? o.price : null,
+      price_mode: o.priceMode,
+      price_tiers: o.priceTiers.map((t) => ({
+        min_qty: t.minQty,
+        price: t.price,
+        discount_percent: t.discountPercent,
+      })),
       currency: o.currency,
       unit: o.unit,
       cashback_percent: o.cashbackPercent,
@@ -359,20 +378,24 @@ export function productJsonLd(view: PublicProduct): Record<string, unknown> {
 }
 
 function jsonLdOffers(view: PublicProduct): Record<string, unknown> | null {
-  if (view.offers.length === 0) return null;
-  const currencies = new Set(view.offers.map((o) => o.currency));
+  // Предложение без публичной цены (договорная, по запросу) в разметку не идёт вовсе:
+  // `Offer` без цены поисковик всё равно отбросит, а подставить базовую цену продавца
+  // значило бы объявить цену, которой он не обещал (слайс ER).
+  const priced = view.offers.filter((o) => o.price !== null);
+  if (priced.length === 0) return null;
+  const currencies = new Set(priced.map((o) => o.currency));
   if (currencies.size > 1) {
     // Разные валюты одним числом не сводятся — отдаём список предложений как есть.
-    return view.offers.map((o) => singleOffer(view, o)) as unknown as Record<string, unknown>;
+    return priced.map((o) => singleOffer(view, o)) as unknown as Record<string, unknown>;
   }
-  if (view.offers.length === 1) return singleOffer(view, view.offers[0]);
-  const prices = view.offers.map((o) => o.price);
+  if (priced.length === 1) return singleOffer(view, priced[0]);
+  const prices = priced.map((o) => o.price as number);
   return {
     "@type": "AggregateOffer",
     priceCurrency: [...currencies][0],
     lowPrice: Math.min(...prices),
     highPrice: Math.max(...prices),
-    offerCount: view.offers.length,
+    offerCount: priced.length,
     url: view.url,
   };
 }

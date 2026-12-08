@@ -2069,7 +2069,8 @@
       "dossiers": "전문가 서류",
       "classes": "수업 일정",
       "passes": "패스",
-      "reviews": "리뷰 및 질문"
+      "reviews": "리뷰 및 질문",
+      "priceRequests": "가격 요청"
     },
     "tileUnit": {
       "points": "지도에 {count}개",
@@ -2093,7 +2094,8 @@
       "dossiers": "열람 가능: {count}",
       "classes": "예정",
       "passes": "활성",
-      "reviews": "리뷰"
+      "reviews": "리뷰",
+      "priceRequests": "열림"
     },
     "tileEmpty": "아직 없음",
     "tileBadge": {
@@ -2570,7 +2572,8 @@
         "passes": "활성화한 패스",
         "minis": "내 물건을 가까운 곳에서 판매하세요",
         "courses": "구매한 비디오 강좌",
-        "productInvites": "다른 사람의 패스포트를 작성하도록 하는 초대"
+        "productInvites": "다른 사람의 패스포트를 작성하도록 하는 초대",
+        "priceRequests": "협상 가능 및 요청 시 가격"
       }
     },
     "appearance": {
@@ -4333,6 +4336,28 @@
         "subject": "특별가 거절됨: {product}",
         "body": "{product}에 대한 특별가 요청이 거절되었습니다. 사유: {extra}"
       }
+    },
+    "priceRequest": {
+      "opened": {
+        "subject": "구매자가 가격을 문의했습니다: {product}",
+        "body": "구매자가 {product}의 가격을 문의했습니다. 내 대시보드에서 답변하세요."
+      },
+      "round_seller": {
+        "subject": "판매자가 가격에 대해 응답했습니다: {product}",
+        "body": "판매자가 {product}에 대한 귀하의 가격 요청에 대응했습니다. {extra}"
+      },
+      "round_buyer": {
+        "subject": "구매자가 가격에 대해 응답했습니다: {product}",
+        "body": "구매자가 {product}에 대한 가격 요청에 대응했습니다."
+      },
+      "accepted": {
+        "subject": "가격 합의됨: {product}",
+        "body": "{product}의 가격이 합의되었습니다: {extra}. 결제는 플랫폼 밖에서 진행됩니다."
+      },
+      "rejected": {
+        "subject": "가격 요청 거절됨: {product}",
+        "body": "{product}에 대한 귀하의 가격 요청이 거절되었습니다. {extra}"
+      }
     }
   },
   "captcha": {
@@ -4554,7 +4579,13 @@
       "deliveryDays": "{days}일",
       "deliveryBySeller": "배송은 플랫폼 외부에서 판매자가 직접 진행합니다.",
       "warranty": "보증",
-      "warrantyMonths": "{months}개월"
+      "warrantyMonths": "{months}개월",
+      "negotiable": "협의 후 가격",
+      "onRequest": "문의 시 가격",
+      "fromPrice": "{price}부터",
+      "tier": "{qty}부터: {price}",
+      "mixedFrom": "{qty}부터 가격 협의 가능",
+      "replyHours": "판매자가 {hours}시간 이내에 응답"
     },
     "showcase": {
       "heading": "제품",
@@ -4893,7 +4924,8 @@
         "book": "예약하기",
         "order": "판매자에게 주문",
         "where": "구매처",
-        "book_online": "라이브 수업 예약"
+        "book_online": "라이브 수업 예약",
+        "ask_price": "가격 문의"
       }
     },
     "nearby": {
@@ -5012,7 +5044,32 @@
     "certRegistry": "등록부에서 확인",
     "hsCode": "HS 코드: {code}",
     "originCountry": "원산지: {country}",
-    "openDocument": "파일 열기"
+    "openDocument": "파일 열기",
+    "priceAsk": {
+      "openNegotiable": "가격 문의 또는 제안",
+      "openOnRequest": "가격 문의",
+      "signIn": "가격 문의하려면 로그인",
+      "qty": "수량",
+      "price": "제안 가격, {currency}",
+      "note": "필요한 내용과 이유",
+      "send": "보내기",
+      "cancel": "취소",
+      "hint": "판매자가 내 캐비닛에서 답변합니다. 결제는 플랫폼 밖에서 이루어집니다.",
+      "error": {
+        "generic": "요청을 보낼 수 없습니다.",
+        "unauth": "먼저 로그인하세요.",
+        "offer_not_found": "이 오퍼는 더 이상 제공되지 않습니다.",
+        "not_negotiable": "해당 수량에서는 가격 협상이 불가합니다.",
+        "note_required": "필요한 내용을 간단히 적어 주세요.",
+        "below_min": "판매자가 해당 가격으로는 판매하지 않습니다. 더 높은 가격을 제시하세요.",
+        "already_open": "이 오퍼에 대해 이미 진행 중인 요청이 있습니다.",
+        "daily_limit": "오늘 가격 요청이 너무 많습니다. 내일 다시 시도하세요.",
+        "qty_invalid": "수량을 0보다 큰 숫자로 입력하세요.",
+        "price_invalid": "가격을 0보다 큰 숫자로 입력하세요.",
+        "price_not_allowed": "이 판매자가 견적을 보냅니다. 가격 입력란은 비워 두세요.",
+        "currency_invalid": "알 수 없는 통화입니다."
+      }
+    }
   },
   "cabinetProducts": {
     "title": "제품",
@@ -6025,7 +6082,7 @@
       "selfQty": "수량",
       "selfCountry": "판매 국가",
       "selfCountryAny": "지정되지 않음",
-      "selfPrice": "{price, number} {currency} / {unit}",
+      "selfPrice": "{unit}당 {price, number} {currency}",
       "selfNoRows": "제조업체가 이 품목에 대한 도매 가격표를 게시하지 않았습니다.",
       "selfNoPrice": "이 수량 및 국가에 적용되는 가격 구간이 없습니다.",
       "selfPaymentNote": "제조업체의 도매 가격입니다. 결제는 플랫폼 외부에서 이루어지며, 구매 주문서에 합의된 내용이 기록됩니다.",
@@ -6217,7 +6274,21 @@
       "country_invalid": "알 수 없는 국가 코드.",
       "channels_empty": "최소 하나의 채널을 선택하세요: 온라인, 오프라인 지점 또는 수출.",
       "warranty_invalid": "보증 기간을 개월 단위의 정수(1–600)로 입력하거나 비워 두세요.",
-      "return_invalid": "반품 가능 기간을 일 단위의 정수로 입력하거나 비워 두세요."
+      "return_invalid": "반품 가능 기간을 일 단위의 정수로 입력하거나 비워 두세요.",
+      "mode_invalid": "목록에서 가격 모드를 선택하세요.",
+      "tier_qty_invalid": "티어는 0보다 큰 수량이 필요합니다.",
+      "tier_amount_required": "티어에는 가격이나 할인 중 하나가 필요합니다.",
+      "tier_amount_conflict": "티어에는 가격이나 할인 중 하나만 가능합니다 — 둘 다는 안 됩니다.",
+      "tier_price_invalid": "티어 가격은 0보다 큰 숫자여야 합니다.",
+      "tier_discount_invalid": "티어 할인은 0.1%에서 90% 사이여야 합니다.",
+      "tier_duplicate": "두 티어가 같은 수량에서 시작합니다.",
+      "tiers_unexpected": "이 가격 모드에는 티어가 없습니다 — 티어를 제거하거나 “수량별 티어”를 선택하세요.",
+      "tiers_required": "“수량별 티어”에는 티어가 하나 이상 필요합니다.",
+      "too_many_tiers": "티어가 너무 많습니다.",
+      "min_price_invalid": "최소 가격은 협상형 모드에서만 사용되며 0보다 큰 숫자여야 합니다.",
+      "reply_hours_invalid": "응답 시간은 협상형 모드에서만 사용되며 1~720시간이어야 합니다.",
+      "from_qty_invalid": "혼합 모드에서는 가격이 협상 가능해지는 기준 수량이 필요합니다.",
+      "from_qty_unexpected": "그 수량 설정은 혼합 모드에서만 사용됩니다."
     },
     "unitsForKind": "이 유형에 맞음",
     "unitsAll": "모든 단위",
@@ -6293,6 +6364,50 @@
     "shareSales": {
       "label": "여권 소유자가 이 상품의 내 판매 내역 보기 허용",
       "hint": "기본값은 꺼짐입니다. 수익은 온전히 당신의 것입니다: 제조사는 구매자가 보는 것만 봅니다 — 당신의 가격, 국가, 전시 도시 및 평점 — 그리고 이 상자를 선택했을 때에만 당신의 판매를 볼 수 있습니다."
+    },
+    "mode": {
+      "heading": "가격 모드",
+      "FIXED": {
+        "name": "고정가",
+        "hint": "하나의 가격, 모두에게 표시",
+        "note": "구매자는 가격을 보고 구매하러 당신에게 옵니다."
+      },
+      "TIERED": {
+        "name": "수량별 티어",
+        "hint": "수량이 많을수록 더 저렴",
+        "note": "구매자는 “부터 …”와 티어 표를 봅니다. 계산대에서는 입력된 수량의 티어로 판매합니다."
+      },
+      "NEGOTIABLE": {
+        "name": "협상 가능",
+        "hint": "구매자가 가격을 제시할 수 있음",
+        "note": "숫자 대신 구매자는 “협의가 필요합니다”를 보며 가격을 요청하거나 제안을 보낼 수 있습니다. 기본 가격은 비공개로 유지됩니다."
+      },
+      "ON_REQUEST": {
+        "name": "요청 시",
+        "hint": "견적은 판매자가 보냄",
+        "note": "구매자는 “요청 시 가격 제시”만 보며 문의만 할 수 있습니다: 견적은 판매자가 보냅니다. 기본 가격은 비공개로 유지됩니다."
+      },
+      "MIXED": {
+        "name": "혼합",
+        "hint": "소매는 고정가, 일정 수량부터 협상 가능",
+        "note": "고정가는 표시되며, 지정한 수량부터 가격이 협상 가능해집니다."
+      }
+    },
+    "tiers": {
+      "heading": "수량별 티어",
+      "minQty": "시작 수량",
+      "price": "가격",
+      "discount": "할인, %",
+      "add": "구간 추가",
+      "remove": "삭제",
+      "full": "최대 {max}개 구간.",
+      "note": "기본가 대비 가격 또는 할인 중 하나만 입력하세요 — 둘 다 입력하지 마세요. 해당되는 구간 중 가장 큰 구간이 적용됩니다. 이것이 “많이 살수록 더 저렴하게”라는 의미입니다."
+    },
+    "negotiate": {
+      "fromQty": "이 수량부터 협상 가능",
+      "minPrice": "최소 가격",
+      "replyHours": "응답 기한, 시간",
+      "note": "최소치는 구매자에게 표시되지 않습니다: 그보다 낮은 제안은 입력과 동시에 거절됩니다. 응답 시간은 약속이며 — 지키지 못하면 그렇게 표시되고 요청은 종료되지 않습니다."
     }
   },
   "warehouses": {
@@ -7544,7 +7659,8 @@
       "unauth": "다시 로그인하세요.",
       "warehouse_unknown": "해당 선반을 사용할 수 없습니다.",
       "pay_address_invalid": "해당 주소가 유효하지 않습니다. 다시 입력하거나 필드를 비워 두세요.",
-      "pay_tx_invalid": "해당 트랜잭션 해시가 올바르지 않습니다. 다시 입력하거나 필드를 비워 두세요."
+      "pay_tx_invalid": "해당 트랜잭션 해시가 올바르지 않습니다. 다시 입력하거나 필드를 비워 두세요.",
+      "price_required": "이 제안은 협상 가격입니다: 쇼케이스가 금액을 약속한 것이 아니므로 해당 줄에 합의된 가격을 입력하세요."
     },
     "openCustomer": "고객 카드",
     "payAddress": "수신 주소",
@@ -7554,7 +7670,8 @@
     "passName": "발급 대상자 (활성화 전에 패스에 기재된 구매자 이름)",
     "passHint": "패스는 판매와 함께 발급되며 활성화 코드는 즉시 이메일로 전송됩니다. 이메일이 없으면 — 아래 코드를 구매자에게 전달하세요.",
     "passCodes": "활성화 코드",
-    "passCodesHint": "한 번만 표시됨: 해시만 저장됩니다. 구매자는 본인 계정에서 패스를 활성화합니다."
+    "passCodesHint": "한 번만 표시됨: 해시만 저장됩니다. 구매자는 본인 계정에서 패스를 활성화합니다.",
+    "negotiablePrice": "협의 가능"
   },
   "receipt": {
     "title": "영수증",
@@ -10046,6 +10163,64 @@
       "tax_rate_missing": "세율",
       "return_below_min": "반품 기간",
       "warranty_below_min": "보증 기간"
+    }
+  },
+  "priceRequests": {
+    "kicker": "가격",
+    "title": "가격 요청",
+    "subtitle": "협상형 및 요청형 가격이 여기에 모입니다: 나의 요청, 판매자의 견적과 합의된 가격.",
+    "back": "캐비닛",
+    "empty": "아직 가격 요청이 없습니다.",
+    "seller": "판매자: {name}",
+    "qtyShort": "수량: {qty}",
+    "openProduct": "패스포트 열기",
+    "rounds": "협상",
+    "sideBuyer": "구매자",
+    "sideSeller": "판매자",
+    "agreed": "합의 가격: {price}",
+    "agreedUntil": "{date}까지 유효",
+    "agreedNote": "이것은 결제가 아닌 문서입니다: 판매자에게 보여 주세요 — 계산대에서 이 가격으로 판매할 수 있습니다. 결제는 플랫폼 밖에서 이루어집니다.",
+    "overdue": "판매자가 약속한 시간 내에 응답하지 않았습니다.",
+    "overdueSeller": "약속한 응답 시간이 이보다 빨랐습니다.",
+    "rejected": "거절됨: {reason}",
+    "status": {
+      "OPEN": "열림",
+      "ACCEPTED": "수락됨",
+      "REJECTED": "거절됨",
+      "WITHDRAWN": "철회됨"
+    },
+    "sellerTitle": "가격 요청",
+    "sellerSubtitle": "구매자가 귀하의 협상 가능 및 요청형 제안에 대해 가격을 요청합니다.",
+    "sellerEmpty": "아직 가격 요청이 없습니다.",
+    "viewOnly": "읽기만 가능합니다. 답변하려면 가격 섹션에 대한 편집 권한이 필요합니다.",
+    "tools": {
+      "moveHeading": "당신의 차례",
+      "price": "가격, {currency}",
+      "qty": "수량",
+      "note": "한마디 남기기",
+      "send": "보내기",
+      "accept": "이 가격 수락",
+      "reject": "거절",
+      "rejectReason": "거절 사유",
+      "withdraw": "요청 철회",
+      "withdrawReason": "철회 사유(선택)",
+      "error": {
+        "generic": "저장할 수 없습니다.",
+        "unauth": "먼저 로그인하세요.",
+        "forbidden": "현재 역할은 가격에 답변할 수 없습니다.",
+        "not_found": "해당 요청이 사라졌습니다.",
+        "not_your_move": "지금은 상대방의 차례입니다.",
+        "too_many_rounds": "이 협상에서 라운드가 너무 많습니다.",
+        "move_empty": "가격을 제시하거나 한마디를 적어주세요.",
+        "below_min": "판매자가 해당 가격으로는 판매하지 않습니다.",
+        "nothing_to_accept": "아직 수락할 가격이 없습니다.",
+        "already_decided": "이 요청은 이미 확정되었습니다.",
+        "reason_required": "이유를 간단히 적어주세요.",
+        "qty_invalid": "수량을 0보다 큰 숫자로 입력하세요.",
+        "price_invalid": "가격을 0보다 큰 숫자로 입력하세요.",
+        "price_not_allowed": "판매자가 여기에서 견적을 보냅니다: 가격은 비워 두세요.",
+        "currency_invalid": "알 수 없는 통화입니다."
+      }
     }
   }
 }

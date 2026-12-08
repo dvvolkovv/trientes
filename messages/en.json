@@ -2069,7 +2069,8 @@
       "dossiers": "Specialist dossiers",
       "classes": "Class schedule",
       "passes": "Passes",
-      "reviews": "Reviews and questions"
+      "reviews": "Reviews and questions",
+      "priceRequests": "Price requests"
     },
     "tileUnit": {
       "points": "{count} on the map",
@@ -2093,7 +2094,8 @@
       "dossiers": "Open to you: {count}",
       "classes": "upcoming",
       "passes": "active",
-      "reviews": "reviews"
+      "reviews": "reviews",
+      "priceRequests": "open"
     },
     "tileEmpty": "nothing yet",
     "tileBadge": {
@@ -2570,7 +2572,8 @@
         "passes": "Passes you activated",
         "minis": "Sell something of your own nearby",
         "courses": "Video courses you bought",
-        "productInvites": "Invitations to fill in someone else’s passport"
+        "productInvites": "Invitations to fill in someone else’s passport",
+        "priceRequests": "Negotiable and on-request prices"
       }
     },
     "appearance": {
@@ -4333,6 +4336,28 @@
         "subject": "Special price declined: {product}",
         "body": "Your request for a special price on {product} was declined. Reason: {extra}"
       }
+    },
+    "priceRequest": {
+      "opened": {
+        "subject": "A buyer asks for a price: {product}",
+        "body": "A buyer asked for a price on {product}. Answer in your cabinet."
+      },
+      "round_seller": {
+        "subject": "The seller answered about the price: {product}",
+        "body": "The seller made a move on your price request for {product}. {extra}"
+      },
+      "round_buyer": {
+        "subject": "The buyer answered about the price: {product}",
+        "body": "The buyer made a move on the price request for {product}."
+      },
+      "accepted": {
+        "subject": "Price agreed: {product}",
+        "body": "The price for {product} is agreed: {extra}. Payment happens outside the platform."
+      },
+      "rejected": {
+        "subject": "Price request declined: {product}",
+        "body": "Your price request for {product} was declined. {extra}"
+      }
     }
   },
   "captcha": {
@@ -4554,7 +4579,13 @@
       "deliveryDays": "{days} d",
       "deliveryBySeller": "Delivery is arranged by the seller, outside the platform.",
       "warranty": "Warranty",
-      "warrantyMonths": "{months} mo"
+      "warrantyMonths": "{months} mo",
+      "negotiable": "Price on negotiation",
+      "onRequest": "Price on request",
+      "fromPrice": "from {price}",
+      "tier": "from {qty}: {price}",
+      "mixedFrom": "From {qty} the price is negotiable",
+      "replyHours": "The seller answers within {hours} h"
     },
     "showcase": {
       "heading": "Products",
@@ -4893,7 +4924,8 @@
         "book": "Book a place",
         "order": "Order from a seller",
         "where": "Where to buy",
-        "book_online": "Book the live class"
+        "book_online": "Book the live class",
+        "ask_price": "Ask for a price"
       }
     },
     "nearby": {
@@ -5012,7 +5044,32 @@
     "certRegistry": "check in the registry",
     "hsCode": "HS code: {code}",
     "originCountry": "Country of origin: {country}",
-    "openDocument": "open the file"
+    "openDocument": "open the file",
+    "priceAsk": {
+      "openNegotiable": "Ask or offer a price",
+      "openOnRequest": "Ask for a price",
+      "signIn": "Sign in to ask for a price",
+      "qty": "Quantity",
+      "price": "Your price, {currency}",
+      "note": "What you need and why",
+      "send": "Send",
+      "cancel": "Cancel",
+      "hint": "The seller answers in your cabinet. Payment happens outside the platform.",
+      "error": {
+        "generic": "Could not send the request.",
+        "unauth": "Sign in first.",
+        "offer_not_found": "This offer is gone.",
+        "not_negotiable": "This price is not negotiable at that quantity.",
+        "note_required": "Say in a few words what you need.",
+        "below_min": "The seller does not sell at that price. Offer a higher one.",
+        "already_open": "You already have an open request for this offer.",
+        "daily_limit": "Too many price requests today. Try tomorrow.",
+        "qty_invalid": "Enter the quantity as a number above zero.",
+        "price_invalid": "Enter the price as a number above zero.",
+        "price_not_allowed": "This seller sends the quote: leave the price empty.",
+        "currency_invalid": "Unknown currency."
+      }
+    }
   },
   "cabinetProducts": {
     "title": "Products",
@@ -6217,7 +6274,21 @@
       "country_invalid": "Unknown country code.",
       "channels_empty": "Pick at least one channel: online, physical points or export.",
       "warranty_invalid": "Enter the warranty as a whole number of months (1–600), or leave it empty.",
-      "return_invalid": "Enter the return window as a whole number of days, or leave it empty."
+      "return_invalid": "Enter the return window as a whole number of days, or leave it empty.",
+      "mode_invalid": "Pick a price mode from the list.",
+      "tier_qty_invalid": "A tier needs a quantity above zero.",
+      "tier_amount_required": "A tier needs either a price or a discount.",
+      "tier_amount_conflict": "A tier takes a price or a discount — not both.",
+      "tier_price_invalid": "The tier price must be a number above zero.",
+      "tier_discount_invalid": "The tier discount must be between 0.1 and 90 percent.",
+      "tier_duplicate": "Two tiers start at the same quantity.",
+      "tiers_unexpected": "This price mode has no tiers — remove them or pick “Volume tiers”.",
+      "tiers_required": "“Volume tiers” needs at least one tier.",
+      "too_many_tiers": "Too many tiers.",
+      "min_price_invalid": "The minimum price fits negotiable modes only, and must be a number above zero.",
+      "reply_hours_invalid": "The reply time fits negotiable modes only, and must be 1 to 720 hours.",
+      "from_qty_invalid": "The mixed mode needs the quantity from which the price becomes negotiable.",
+      "from_qty_unexpected": "That quantity belongs to the mixed mode only."
     },
     "unitsForKind": "Fits this type",
     "unitsAll": "All units",
@@ -6293,6 +6364,50 @@
     "shareSales": {
       "label": "Let the passport owner see my sales of this item",
       "hint": "Off by default. Your revenue is yours: the manufacturer always sees what buyers see — your price, countries, shelf cities and ratings — and your sales only with this box ticked."
+    },
+    "mode": {
+      "heading": "Price mode",
+      "FIXED": {
+        "name": "Fixed price",
+        "hint": "One price, visible to everyone",
+        "note": "The buyer sees the price and goes to you to buy."
+      },
+      "TIERED": {
+        "name": "Volume tiers",
+        "hint": "Cheaper from a larger quantity",
+        "note": "The buyer sees “from …” and the tier table. The till sells by the tier of the quantity entered."
+      },
+      "NEGOTIABLE": {
+        "name": "Negotiable",
+        "hint": "The buyer may name a price",
+        "note": "Instead of a number the buyer sees “Price on negotiation” and can ask for a price or offer their own. Your base price stays private."
+      },
+      "ON_REQUEST": {
+        "name": "On request",
+        "hint": "You send the quote",
+        "note": "The buyer sees “Price on request” and can only ask: the quote is yours to send. Your base price stays private."
+      },
+      "MIXED": {
+        "name": "Mixed",
+        "hint": "Fixed for retail, negotiable from a quantity",
+        "note": "The fixed price is visible, and from the quantity you name the price becomes negotiable."
+      }
+    },
+    "tiers": {
+      "heading": "Volume tiers",
+      "minQty": "From quantity",
+      "price": "Price",
+      "discount": "Discount, %",
+      "add": "Add tier",
+      "remove": "Remove",
+      "full": "Up to {max} tiers.",
+      "note": "Fill in either a price or a discount off the base price — not both. The largest matching tier wins: that is what “buy more, pay less” means."
+    },
+    "negotiate": {
+      "fromQty": "Negotiable from quantity",
+      "minPrice": "Minimum price",
+      "replyHours": "Reply within, hours",
+      "note": "The minimum is not shown to buyers: an offer below it is declined as it is typed. The reply time is your promise — a missed one is shown in words and does not close the request."
     }
   },
   "warehouses": {
@@ -7544,7 +7659,8 @@
       "unauth": "Please sign in again.",
       "warehouse_unknown": "That shelf is not available.",
       "pay_address_invalid": "That address does not check out. Retype it or leave the field empty.",
-      "pay_tx_invalid": "That transaction hash does not look like one. Retype it or leave the field empty."
+      "pay_tx_invalid": "That transaction hash does not look like one. Retype it or leave the field empty.",
+      "price_required": "This offer has a negotiable price: type the agreed price in the line — the showcase promised no number."
     },
     "openCustomer": "Customer card",
     "payAddress": "Receiving address",
@@ -7554,7 +7670,8 @@
     "passName": "Issued to (buyer's name on the pass before activation)",
     "passHint": "The pass is issued with the sale and the activation code is emailed right away. No email — give the code below to the buyer.",
     "passCodes": "Activation codes",
-    "passCodesHint": "Shown once: only the hash is stored. The buyer activates the pass in their cabinet."
+    "passCodesHint": "Shown once: only the hash is stored. The buyer activates the pass in their cabinet.",
+    "negotiablePrice": "Negotiable"
   },
   "receipt": {
     "title": "Receipt",
@@ -10046,6 +10163,64 @@
       "tax_rate_missing": "tax rate",
       "return_below_min": "return period",
       "warranty_below_min": "warranty period"
+    }
+  },
+  "priceRequests": {
+    "kicker": "Price",
+    "title": "Price requests",
+    "subtitle": "Negotiable and on-request prices live here: your requests, the seller's quotes and the agreed price.",
+    "back": "Cabinet",
+    "empty": "No price requests yet.",
+    "seller": "Seller: {name}",
+    "qtyShort": "quantity: {qty}",
+    "openProduct": "Open the passport",
+    "rounds": "Negotiation",
+    "sideBuyer": "Buyer",
+    "sideSeller": "Seller",
+    "agreed": "Agreed price: {price}",
+    "agreedUntil": "valid until {date}",
+    "agreedNote": "This is a document, not a payment: show it to the seller — the till can sell at this price. Payment happens outside the platform.",
+    "overdue": "The seller has not answered within the promised time.",
+    "overdueSeller": "You promised an answer sooner than this.",
+    "rejected": "Declined: {reason}",
+    "status": {
+      "OPEN": "Open",
+      "ACCEPTED": "Agreed",
+      "REJECTED": "Declined",
+      "WITHDRAWN": "Withdrawn"
+    },
+    "sellerTitle": "Price requests",
+    "sellerSubtitle": "Buyers asking for a price on your negotiable and on-request offers.",
+    "sellerEmpty": "No price requests yet.",
+    "viewOnly": "You can read these, but answering needs the price section with edit rights.",
+    "tools": {
+      "moveHeading": "Your move",
+      "price": "Price, {currency}",
+      "qty": "Quantity",
+      "note": "A word about it",
+      "send": "Send",
+      "accept": "Accept this price",
+      "reject": "Decline",
+      "rejectReason": "Why you decline",
+      "withdraw": "Withdraw the request",
+      "withdrawReason": "Why you withdraw (optional)",
+      "error": {
+        "generic": "Could not save.",
+        "unauth": "Sign in first.",
+        "forbidden": "Your role may not answer about prices.",
+        "not_found": "This request is gone.",
+        "not_your_move": "The other side moves now.",
+        "too_many_rounds": "Too many rounds in this negotiation.",
+        "move_empty": "Name a price or write a word about it.",
+        "below_min": "The seller does not sell at that price.",
+        "nothing_to_accept": "There is no price to accept yet.",
+        "already_decided": "This request is already settled.",
+        "reason_required": "Say in a few words why.",
+        "qty_invalid": "Enter the quantity as a number above zero.",
+        "price_invalid": "Enter the price as a number above zero.",
+        "price_not_allowed": "The seller sends the quote here: leave the price empty.",
+        "currency_invalid": "Unknown currency."
+      }
     }
   }
 }

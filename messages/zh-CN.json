@@ -2069,7 +2069,8 @@
       "dossiers": "专家档案",
       "classes": "课程表",
       "passes": "通行证",
-      "reviews": "评价与问题"
+      "reviews": "评价与问题",
+      "priceRequests": "价格请求"
     },
     "tileUnit": {
       "points": "地图上{count}个",
@@ -2093,7 +2094,8 @@
       "dossiers": "向你开放: {count}",
       "classes": "即将开始",
       "passes": "在用",
-      "reviews": "评价"
+      "reviews": "评价",
+      "priceRequests": "未处理"
     },
     "tileEmpty": "尚无内容",
     "tileBadge": {
@@ -2570,7 +2572,8 @@
         "passes": "你已激活的通行证",
         "minis": "在附近卖点自己的东西",
         "courses": "你购买的视频课程",
-        "productInvites": "填写他人护照的邀请"
+        "productInvites": "填写他人护照的邀请",
+        "priceRequests": "可协商和按需定价"
       }
     },
     "appearance": {
@@ -4333,6 +4336,28 @@
         "subject": "特价已拒绝：{product}",
         "body": "你对 {product} 的特价请求被拒绝。原因：{extra}"
       }
+    },
+    "priceRequest": {
+      "opened": {
+        "subject": "有买家询价：{product}",
+        "body": "有买家对{product}发起询价。请在您的后台中回复。"
+      },
+      "round_seller": {
+        "subject": "卖家已回复价格：{product}",
+        "body": "卖家已对您关于{product}的询价作出回应。{extra}"
+      },
+      "round_buyer": {
+        "subject": "买家已回复价格：{product}",
+        "body": "买家已就{product}的询价作出回应。"
+      },
+      "accepted": {
+        "subject": "价格达成一致：{product}",
+        "body": "已就{product}的价格达成一致：{extra}。支付将在平台外进行。"
+      },
+      "rejected": {
+        "subject": "询价被拒绝：{product}",
+        "body": "您对{product}的询价被拒绝。{extra}"
+      }
     }
   },
   "captcha": {
@@ -4554,7 +4579,13 @@
       "deliveryDays": "{days} 天",
       "deliveryBySeller": "配送由卖家自行安排，不通过本平台。",
       "warranty": "保修",
-      "warrantyMonths": "{months} 个月"
+      "warrantyMonths": "{months} 个月",
+      "negotiable": "价格可议",
+      "onRequest": "价格面议",
+      "fromPrice": "起价 {price}",
+      "tier": "从{qty}起: {price}",
+      "mixedFrom": "从{qty}起，价格可议",
+      "replyHours": "卖家将在{hours}小时内回复"
     },
     "showcase": {
       "heading": "商品",
@@ -4893,7 +4924,8 @@
         "book": "预订名额",
         "order": "向卖家下单",
         "where": "在哪里买",
-        "book_online": "预订直播课程"
+        "book_online": "预订直播课程",
+        "ask_price": "询价"
       }
     },
     "nearby": {
@@ -5012,7 +5044,32 @@
     "certRegistry": "在登记册中查看",
     "hsCode": "HS 编码：{code}",
     "originCountry": "原产国：{country}",
-    "openDocument": "打开文件"
+    "openDocument": "打开文件",
+    "priceAsk": {
+      "openNegotiable": "询价或出价",
+      "openOnRequest": "询价",
+      "signIn": "登录后可询价",
+      "qty": "数量",
+      "price": "您的报价，{currency}",
+      "note": "您需要什么及原因",
+      "send": "发送",
+      "cancel": "取消",
+      "hint": "卖家会在您的个人中心回复。付款在平台外进行。",
+      "error": {
+        "generic": "无法发送请求。",
+        "unauth": "请先登录。",
+        "offer_not_found": "该报价已不可用。",
+        "not_negotiable": "该数量下此价格不接受议价。",
+        "note_required": "请用几句话说明您的需求。",
+        "below_min": "卖家不接受该价格。请出更高的价。",
+        "already_open": "您已对该报价有一个未关闭的请求。",
+        "daily_limit": "今日询价过多。请明天再试。",
+        "qty_invalid": "数量需为大于零的数字。",
+        "price_invalid": "价格需为大于零的数字。",
+        "price_not_allowed": "此卖家将提供报价：请留空价格。",
+        "currency_invalid": "未知货币。"
+      }
+    }
   },
   "cabinetProducts": {
     "title": "产品",
@@ -6217,7 +6274,21 @@
       "country_invalid": "未知的国家代码.",
       "channels_empty": "请选择至少一个渠道：线上、线下网点或出口.",
       "warranty_invalid": "请输入以整月数（1–600）表示的保修期，或留空。",
-      "return_invalid": "以天为单位输入退货期限的整数，或留空。"
+      "return_invalid": "以天为单位输入退货期限的整数，或留空。",
+      "mode_invalid": "请从列表中选择一种定价模式。",
+      "tier_qty_invalid": "每个层级的数量需大于零。",
+      "tier_amount_required": "每个层级需填写价格或折扣之一。",
+      "tier_amount_conflict": "每个层级只能填写价格或折扣，不能同时填写。",
+      "tier_price_invalid": "层级价格须为大于零的数字。",
+      "tier_discount_invalid": "层级折扣须在0.1%到90%之间。",
+      "tier_duplicate": "存在两个层级的起始数量相同。",
+      "tiers_unexpected": "此定价模式不支持层级—请移除它们或选择“按量分层”。",
+      "tiers_required": "“按量分层”至少需要一个层级。",
+      "too_many_tiers": "分层过多。",
+      "min_price_invalid": "最低价仅适用于可议价模式，且必须为大于零的数字。",
+      "reply_hours_invalid": "回复时限仅适用于可议价模式，且必须为1至720小时。",
+      "from_qty_invalid": "混合模式需要填写从何数量起价格可议。",
+      "from_qty_unexpected": "该数量字段仅适用于混合模式。"
     },
     "unitsForKind": "适用于此类型",
     "unitsAll": "所有单位",
@@ -6293,6 +6364,50 @@
     "shareSales": {
       "label": "允许通行证所有者查看我对此商品的销量",
       "hint": "默认关闭。你的收入归你所有：制造商始终只能看到与买家相同的内容——你的价格、国家/地区、上架城市和评分——只有在勾选此框时，他们才会看到你的销量"
+    },
+    "mode": {
+      "heading": "定价模式",
+      "FIXED": {
+        "name": "固定价格",
+        "hint": "单一价格，对所有人可见",
+        "note": "买家看到价格并前来向你购买。"
+      },
+      "TIERED": {
+        "name": "按量分层",
+        "hint": "量大更优惠",
+        "note": "买家会看到“起自……”以及分层表。结算将按其输入数量对应的层级计价。"
+      },
+      "NEGOTIABLE": {
+        "name": "可议价",
+        "hint": "买家可出价",
+        "note": "买家不会看到数字，而是“价格可议”，可询价或自行出价。你的基础价保持私密。"
+      },
+      "ON_REQUEST": {
+        "name": "按请求",
+        "hint": "由你发送报价",
+        "note": "买家看到“价格需询”，只能发起询问；由你决定何时发送报价。你的基础价保持私密。"
+      },
+      "MIXED": {
+        "name": "混合",
+        "hint": "零售固定价，达量可议价",
+        "note": "固定价对外可见，达到你设定的数量后价格可议。"
+      }
+    },
+    "tiers": {
+      "heading": "按量分层",
+      "minQty": "起始数量",
+      "price": "价格",
+      "discount": "折扣，%",
+      "add": "添加层级",
+      "remove": "移除",
+      "full": "最多{max}个层级。",
+      "note": "仅填写价格或相对基础价的折扣二选一，不可同时填写。匹配到的最高层级生效——这就是“多买多省”的含义。"
+    },
+    "negotiate": {
+      "fromQty": "达量可议价",
+      "minPrice": "最低价",
+      "replyHours": "回复时限，小时",
+      "note": "最低价对买家不可见：低于该价的出价在输入时即被拒绝。回复时限是你的承诺——超时将被文字标注，但不会自动关闭该请求。"
     }
   },
   "warehouses": {
@@ -7544,7 +7659,8 @@
       "unauth": "请重新登录。",
       "warehouse_unknown": "该货架不可用。",
       "pay_address_invalid": "该地址未通过校验。请重新输入，或将该字段留空。",
-      "pay_tx_invalid": "该交易哈希看起来不正确。请重新输入，或将该字段留空。"
+      "pay_tx_invalid": "该交易哈希看起来不正确。请重新输入，或将该字段留空。",
+      "price_required": "此报价为可议价：请在该行填入已议定的价格——展示页并未承诺具体数字。"
     },
     "openCustomer": "客户卡片",
     "payAddress": "收款地址",
@@ -7554,7 +7670,8 @@
     "passName": "发放给（激活前通行证上的买家姓名）",
     "passHint": "通行证随销售一并发放，激活码会立刻通过电子邮件发送。未收邮件——将下面的代码提供给买家",
     "passCodes": "激活码",
-    "passCodesHint": "仅显示一次：仅存储哈希。买家在其个人中心激活通行证"
+    "passCodesHint": "仅显示一次：仅存储哈希。买家在其个人中心激活通行证",
+    "negotiablePrice": "可议价"
   },
   "receipt": {
     "title": "收据",
@@ -10046,6 +10163,64 @@
       "tax_rate_missing": "税率",
       "return_below_min": "退货期限",
       "warranty_below_min": "保修期"
+    }
+  },
+  "priceRequests": {
+    "kicker": "价格",
+    "title": "价格请求",
+    "subtitle": "可协商和按需报价都在此显示：你的请求、卖家的报价以及已达成的价格。",
+    "back": "控制台",
+    "empty": "尚无价格请求。",
+    "seller": "卖家：{name}",
+    "qtyShort": "数量：{qty}",
+    "openProduct": "打开护照",
+    "rounds": "协商",
+    "sideBuyer": "买家",
+    "sideSeller": "卖家",
+    "agreed": "成交价：{price}",
+    "agreedUntil": "有效至{date}",
+    "agreedNote": "这是一个文档，而非付款：把它出示给卖家——收银台可以按此价格出售。付款在平台外进行。",
+    "overdue": "卖家未在承诺时间内答复。",
+    "overdueSeller": "你承诺的答复时间应早于现在。",
+    "rejected": "已拒绝：{reason}",
+    "status": {
+      "OPEN": "进行中",
+      "ACCEPTED": "已同意",
+      "REJECTED": "已拒绝",
+      "WITHDRAWN": "已撤回"
+    },
+    "sellerTitle": "价格请求",
+    "sellerSubtitle": "买家就你的可协商与按需报价发起询价。",
+    "sellerEmpty": "尚无价格请求。",
+    "viewOnly": "你可以查看，但回复需要价格板块的编辑权限。",
+    "tools": {
+      "moveHeading": "轮到你了",
+      "price": "价格，{currency}",
+      "qty": "数量",
+      "note": "备注",
+      "send": "发送",
+      "accept": "接受此价格",
+      "reject": "拒绝",
+      "rejectReason": "拒绝原因",
+      "withdraw": "撤回请求",
+      "withdrawReason": "撤回原因（可选）",
+      "error": {
+        "generic": "无法保存。",
+        "unauth": "请先登录。",
+        "forbidden": "你的角色不允许回答有关价格的问题。",
+        "not_found": "这个请求已不存在。",
+        "not_your_move": "现在轮到对方行动。",
+        "too_many_rounds": "这次谈判的回合数过多。",
+        "move_empty": "报个价或写一句话说明。",
+        "below_min": "卖家不按该价格出售。",
+        "nothing_to_accept": "还没有可接受的价格。",
+        "already_decided": "该请求已了结。",
+        "reason_required": "简单说明原因。",
+        "qty_invalid": "数量请输入大于零的数字。",
+        "price_invalid": "价格请输入大于零的数字。",
+        "price_not_allowed": "卖家在此发送报价：请将价格留空。",
+        "currency_invalid": "未知货币。"
+      }
     }
   }
 }

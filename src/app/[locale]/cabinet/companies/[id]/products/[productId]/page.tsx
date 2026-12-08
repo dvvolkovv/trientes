@@ -725,6 +725,20 @@ export default async function CompanyProductEditor({
               // пустой список читается как она же.
               sellCountries: offerScope?.inherited ? [] : (offerScope?.countries ?? []),
               sellChannels: offerScope?.channels ?? [],
+              // Режим цены (слайс ER): умолчание — фиксированная, как у всех живых
+              // предложений до слайса.
+              priceMode: offer?.priceMode ?? "FIXED",
+              priceTiers: (offer?.priceTiers ?? []).map((tier) => ({
+                minQty: String(tier.minQty),
+                price: tier.price === null ? "" : String(tier.price),
+                discountPercent: tier.discountPercent === null ? "" : String(tier.discountPercent),
+              })),
+              negotiateMinPrice:
+                offer?.negotiateMinPrice === null || offer === null ? "" : String(offer.negotiateMinPrice),
+              negotiateReplyHours:
+                offer?.negotiateReplyHours === null || offer === null ? "" : String(offer.negotiateReplyHours),
+              negotiateFromQty:
+                offer?.negotiateFromQty === null || offer === null ? "" : String(offer.negotiateFromQty),
             }}
             scope={offerScope}
             licenseHold={licenseHold}
@@ -1265,6 +1279,17 @@ async function ProductWizardScreen({
                   // список читается как страна предприятия (слайс EG).
                   sellCountries: offer.sellCountries,
                   sellChannels: offer.sellChannels,
+                  // Режим цены (слайс ER): мастер правит его той же формой.
+                  priceMode: offer.priceMode,
+                  priceTiers: offer.priceTiers.map((tier) => ({
+                    minQty: String(tier.minQty),
+                    price: tier.price === null ? "" : String(tier.price),
+                    discountPercent: tier.discountPercent === null ? "" : String(tier.discountPercent),
+                  })),
+                  negotiateMinPrice: offer.negotiateMinPrice === null ? "" : String(offer.negotiateMinPrice),
+                  negotiateReplyHours:
+                    offer.negotiateReplyHours === null ? "" : String(offer.negotiateReplyHours),
+                  negotiateFromQty: offer.negotiateFromQty === null ? "" : String(offer.negotiateFromQty),
                 }
               : null
           }

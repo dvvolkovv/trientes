@@ -181,6 +181,7 @@ model User {
   dealersAdded             CompanyDealer[]          @relation("DealerAddedBy")
   wholesaleAuthored        WholesalePrice[]         @relation("WholesaleAuthor")
   priceRequestsMade        PriceRequest[]           @relation("PriceRequestAuthor")
+  priceRequestsAsBuyer     PriceRequest[]           @relation("PriceRequestBuyerUser")
   priceRequestsDecided     PriceRequest[]           @relation("PriceRequestDecider")
   priceRoundsAuthored      PriceRequestRound[]      @relation("PriceRoundAuthor")
   productMemberInvites     ProductMemberInvite[]    @relation("ProductMemberInviteTarget")
@@ -3413,6 +3414,22 @@ enum OfferStatus {
   PAUSED
 }
 
+/// Режим цены предложения (ТЗ WPP 19.1, слайс ER). Пять режимов таблицы ТЗ и ни одного
+/// шестого: режим, за которым нет своего поведения, — обещание, а не режим (правило BE).
+///
+/// `FIXED` — цена видна, кнопка ведёт к продавцу. `TIERED` — цена по ступеням от объёма
+/// (`OfferPriceTier`), покупателю показана таблица. `NEGOTIABLE` — «цена договорная»:
+/// торг раундами, обе стороны вправе называть цену. `ON_REQUEST` — «цена по запросу»:
+/// расчёт присылает продавец, первый ход покупателя цены не несёт (так в ТЗ).
+/// `MIXED` — фиксированная цена для розницы и договорная от `negotiateFromQty`.
+enum OfferPriceMode {
+  FIXED
+  TIERED
+  NEGOTIABLE
+  ON_REQUEST
+  MIXED
+}
+
 /// Налоговый режим предприятия (слайс DR). `UNSPECIFIED` — не названо, и налог не
 /// считается: мы не знаем. `NOT_VAT` — продавец не плательщик, и в чеке сказано это
 /// словами. Налоговое право платформа не исполняет: ставку заявляет продавец числом.
@@ -3475,6 +3492,32 @@ model ProductOffer {
   /// «не указано» и «ноль» это разные вещи. Число заявляет продавец; реестр ставок по
   /// странам в `src/lib/tax/vat.ts` — подсказка со штампом даты, а не закон.
   taxPercent Decimal? @db.Decimal(4, 1)
+
+  /// Режим цены (ТЗ WPP 19.1, слайс ER). Умолчание — фиксированная: так жили все живые
+  /// предложения до слайса, и объявить их договорными задним числом значило бы придумать
+  /// факт. `price` остаётся **базовой** ценой при любом режиме: у ступеней она опора для
+  /// процента, у договорной — ориентир продавца, который покупателю не показывается.
+  priceMode OfferPriceMode @default(FIXED)
+
+  /// Ниже этой цены предложение покупателя отклоняется **при вводе** (ТЗ 19.1): отказ,
+  /// который робот напишет через секунду, читался бы как ошибка формы, а не как правило
+  /// продавца. Само число покупателю не показывается — иначе торг превращается в
+  /// «назови минимум». Пусто — минимума нет (не ноль: правило BD).
+  negotiateMinPrice   Decimal? @db.Decimal(18, 2)
+  /// Срок ответа продавца, часов. Ставит `replyBy` на заявке; просрочка видна словами
+  /// обеим сторонам, но заявку не закрывает — автозакрытие убило бы живой разговор
+  /// (разборы EA и EF). Пусто — срок не обещан.
+  negotiateReplyHours Int?
+  /// Смешанный режим: от этого количества цена договорная, ниже — фиксированная.
+  /// Обязателен при `MIXED` и бессмыслен при остальных — это проверяется вслух.
+  negotiateFromQty    Decimal? @db.Decimal(18, 3)
+
+  /// Ступени по объёму (`TIERED` и `MIXED`). Таблица, а не поле: ступеней бывает
+  /// двенадцать, и строка «от 100 — 8,50» это своя сущность со своим порогом.
+  priceTiers OfferPriceTier[]
+
+  /// Заявки о цене к этому предложению (розничный торг, слайс ER).
+  priceRequests PriceRequest[] @relation("PriceRequestOffer")
 
   saleRules String? @db.Text
   onlineUrl String?
@@ -5998,6 +6041,32 @@ model CompanyDealer {
 /// падать на сборке при забытом поле. Строка заводится только для **объявленной**
 /// страны предложения (`effectiveSellCountries`, EG): условия для страны, куда
 /// продавец не продаёт, — обманка (правило BI).
+/// Ступень цены по объёму у предложения продавца (ТЗ WPP 19.1, режимы `TIERED` и
+/// `MIXED`), слайс ER.
+///
+/// Это **не** `WholesalePrice`: там цена производителя продавцам, её читают заказы
+/// поставщику (BI), и розничная ступень там исказила бы закупочную цену. Либо цена,
+/// либо процент от базовой — у числа один автор (дословно правило той же таблицы EQ).
+/// Выбирается самая **большая** подходящая ступень: «возьмёшь больше — дешевле» и есть
+/// обещание ступеней.
+model OfferPriceTier {
+  id      String       @id @default(cuid())
+  offerId String
+  offer   ProductOffer @relation(fields: [offerId], references: [id], onDelete: Cascade)
+
+  /// Ступень применяется от этого количества (включительно).
+  minQty Decimal @db.Decimal(18, 3)
+
+  price           Decimal? @db.Decimal(18, 2)
+  discountPercent Decimal? @db.Decimal(5, 2)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([offerId, minQty])
+  @@index([offerId])
+}
+
 model OfferCountryTerms {
   id      String       @id @default(cuid())
   offerId String
@@ -6320,6 +6389,17 @@ enum PriceSide {
   OWNER
 }
 
+/// Вид торга (слайс ER). `WHOLESALE` — покупает предприятие у стюарда паспорта, итог
+/// становится строкой прайса `scope = COMPANY` (EQ). `RETAIL` — покупает человек у
+/// продавца предложения, итог — согласованная цена в самой заявке: прайс читают заказы
+/// поставщику, и розничная цена человека там исказила бы закупку.
+///
+/// Двери двух видов разные и проверяют вид (`wrong_kind`): одна дверь — один вид.
+enum PriceRequestKind {
+  WHOLESALE
+  RETAIL
+}
+
 /// Торг об особой цене: раунды, а не переписка. Третьей модели непрочитанного не заводим
 /// (разбор BP/BQ) — каждый раунд строка с автором и временем, а принятие заводит строку
 /// прайса, то есть итог торга становится ценой, а не словами в чате.
@@ -6328,12 +6408,35 @@ model PriceRequest {
   productId String
   product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
 
-  /// Кто просит.
-  buyerCompanyId String
-  buyerCompany   Company @relation("PriceRequestBuyer", fields: [buyerCompanyId], references: [id], onDelete: Cascade)
-  /// Кого просят — стюард паспорта на момент просьбы.
+  kind PriceRequestKind @default(WHOLESALE)
+
+  /// Предложение, о цене которого торгуются (розничный торг). У оптового торга пусто:
+  /// там речь о цене производителя, а не о цене одного продавца.
+  offerId String?
+  offer   ProductOffer? @relation("PriceRequestOffer", fields: [offerId], references: [id], onDelete: Cascade)
+
+  /// Кто просит. **Ровно один** из двух: предприятие (оптовый торг) или человек
+  /// (розничный). Инвариант держит разбор — колонкой его в Postgres не выразить.
+  buyerCompanyId String?
+  buyerCompany   Company? @relation("PriceRequestBuyer", fields: [buyerCompanyId], references: [id], onDelete: Cascade)
+  buyerUserId    String?
+  buyerUser      User?    @relation("PriceRequestBuyerUser", fields: [buyerUserId], references: [id], onDelete: Cascade)
+
+  /// Кого просят: стюард паспорта (оптовый торг) или продавец предложения (розничный).
   ownerCompanyId String
   ownerCompany   Company @relation("PriceRequestOwner", fields: [ownerCompanyId], references: [id], onDelete: Cascade)
+
+  /// Срок ответа продавца, обещанный предложением (`negotiateReplyHours`). Просрочка
+  /// видна словами и заявку **не закрывает**: автозакрытие убило бы живой разговор.
+  replyBy DateTime?
+
+  /// Итог розничного торга: согласованная цена со сроком. Это **документ**, а не платёж
+  /// — покупатель предъявляет его продавцу, а кассир вправе продать по нему (касса уже
+  /// разрешает понижение цены рукой). У оптового торга итог — строка прайса.
+  agreedPrice    Decimal?  @db.Decimal(18, 2)
+  agreedCurrency String?
+  agreedQty      Decimal?  @db.Decimal(18, 3)
+  agreedUntil    DateTime?
 
   /// Чего просят: количество, страны, срок (шаг 1 ТЗ).
   qty       Decimal?  @db.Decimal(18, 3)
@@ -6363,6 +6466,8 @@ model PriceRequest {
   @@index([productId, status])
   @@index([buyerCompanyId, status])
   @@index([ownerCompanyId, status])
+  @@index([buyerUserId, status])
+  @@index([offerId, status])
 }
 
 /// Один ход торга. Строки не правятся и не удаляются: по ним читается, кто что предлагал

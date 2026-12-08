@@ -61,6 +61,9 @@ function offer(over: Partial<Parameters<typeof publicProductView>[0]["offers"][n
     companyId: "c1",
     companyName: "Лавка",
     price: 9.5,
+    // Режим цены (слайс ER): у фиксированной число наружу идёт, у договорной — нет.
+    priceMode: "FIXED",
+    priceTiers: [],
     currency: "EUR",
     unit: "pcs",
     cashbackPercent: 3,
@@ -224,5 +227,41 @@ describe("schema.org Product", () => {
     const ld = productJsonLd(view({ product: { gtin: "96385074" } }));
     expect(ld.gtin8).toBe("96385074");
     expect(ld.gtin13).toBeUndefined();
+  });
+});
+
+describe("режим цены наружу (слайс ER)", () => {
+  it("у договорной цены числа в ответе нет, а режим назван", () => {
+    // Базовая цена продавца покупателю не обещана: отдай её наружу — и внешняя система
+    // объявила бы цену, которой нет (правило BD в применении к цене).
+    const v = view({ offers: [offer({ priceMode: "NEGOTIABLE" })] });
+    expect(v.offers[0].price).toBeNull();
+    expect(v.offers[0].price_mode).toBe("NEGOTIABLE");
+  });
+
+  it("ступени отдаются как есть, и цена ступени не подменяет базовую", () => {
+    const v = view({
+      offers: [
+        offer({
+          priceMode: "TIERED",
+          priceTiers: [{ minQty: 10, price: 8, discountPercent: null }],
+        }),
+      ],
+    });
+    expect(v.offers[0].price).toBe(9.5);
+    expect(v.offers[0].price_tiers).toEqual([{ min_qty: 10, price: 8, discount_percent: null }]);
+  });
+
+  it("предложение без публичной цены в разметку schema.org не идёт", () => {
+    const only = productJsonLd(view({ offers: [offer({ priceMode: "ON_REQUEST" })] }));
+    expect(only.offers).toBeUndefined();
+    const mixed = productJsonLd(
+      view({
+        offers: [offer({ priceMode: "ON_REQUEST" }), offer({ offerId: "o2", price: 12 })],
+      }),
+    );
+    // Остаётся одно предложение с ценой, значит это `Offer`, а не агрегат по двум.
+    expect((mixed.offers as Record<string, unknown>)["@type"]).toBe("Offer");
+    expect((mixed.offers as Record<string, unknown>).price).toBe(12);
   });
 });

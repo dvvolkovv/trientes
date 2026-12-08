@@ -410,6 +410,13 @@ export function ProductWizard({
       // пустой список в базе читается как она же.
       sellCountries: [],
       sellChannels: [],
+      // Режим цены (слайс ER): новое предложение заводится с фиксированной ценой —
+      // режим меняет сам продавец, а умолчание не должно ничего обещать покупателю.
+      priceMode: "FIXED",
+      priceTiers: [],
+      negotiateMinPrice: "",
+      negotiateReplyHours: "",
+      negotiateFromQty: "",
     };
 
   const previewName = mode === "sell" ? sellRow?.name ?? "" : v.name;

@@ -31,11 +31,29 @@ for (const width of [280, 320, 390]) {
     await page.setViewportSize({ width, height: 900 });
     for (const path of PAGES) {
       await page.goto(`${BASE}${path}`, { waitUntil: "domcontentloaded" });
-      const sizes = await page.evaluate(() => ({
-        scroll: document.documentElement.scrollWidth,
-        client: document.documentElement.clientWidth,
-      }));
-      expect(sizes.scroll, `${path} на ${width} px`).toBeLessThanOrEqual(sizes.client);
+      // Называем виновника: «страница шире окна» без него не починить (приём
+      // кабинетного теста ширины).
+      const sizes = await page.evaluate(() => {
+        const doc = document.documentElement;
+        let worst: { tag: string; cls: string; right: number; text: string } | null = null;
+        for (const el of Array.from(document.querySelectorAll("body *"))) {
+          const r = el.getBoundingClientRect();
+          if (r.width === 0 && r.height === 0) continue;
+          if (r.right > doc.clientWidth + 1 && (!worst || r.right > worst.right)) {
+            worst = {
+              tag: el.tagName.toLowerCase(),
+              cls: String((el as HTMLElement).className ?? "").slice(0, 120),
+              right: Math.round(r.right),
+              text: (el.textContent ?? "").slice(0, 60),
+            };
+          }
+        }
+        return { scroll: doc.scrollWidth, client: doc.clientWidth, worst };
+      });
+      expect(
+        sizes.scroll,
+        `${path} на ${width} px — ${JSON.stringify(sizes.worst)}`,
+      ).toBeLessThanOrEqual(sizes.client);
     }
   });
 }

@@ -2069,7 +2069,8 @@
       "dossiers": "Spisy špecialistov",
       "classes": "Rozvrh kurzov",
       "passes": "Preukazy",
-      "reviews": "Recenzie a otázky"
+      "reviews": "Recenzie a otázky",
+      "priceRequests": "Žiadosti o cenu"
     },
     "tileUnit": {
       "points": "{count} na mape",
@@ -2093,7 +2094,8 @@
       "dossiers": "Otvorené pre vás: {count}",
       "classes": "nadchádzajúce",
       "passes": "aktívne",
-      "reviews": "recenzie"
+      "reviews": "recenzie",
+      "priceRequests": "otvorené"
     },
     "tileEmpty": "zatiaľ nič",
     "tileBadge": {
@@ -2570,7 +2572,8 @@
         "passes": "Preukazy, ktoré ste aktivovali",
         "minis": "Predajte niečo svoje v okolí",
         "courses": "Videokurzy, ktoré ste si kúpili",
-        "productInvites": "Pozvánky na vyplnenie niekoho iného pasu"
+        "productInvites": "Pozvánky na vyplnenie niekoho iného pasu",
+        "priceRequests": "Ceny dohodou a na požiadanie"
       }
     },
     "appearance": {
@@ -4333,6 +4336,28 @@
         "subject": "Špeciálna cena zamietnutá: {product}",
         "body": "Vaša žiadosť o špeciálnu cenu pre {product} bola zamietnutá. Dôvod: {extra}"
       }
+    },
+    "priceRequest": {
+      "opened": {
+        "subject": "Kupujúci žiada o cenu: {product}",
+        "body": "Kupujúci požiadal o cenu pre {product}. Odpovedzte vo svojom profile."
+      },
+      "round_seller": {
+        "subject": "Predávajúci odpovedal k cene: {product}",
+        "body": "Predávajúci reagoval na vašu cenovú žiadosť pre {product}. {extra}"
+      },
+      "round_buyer": {
+        "subject": "Kupujúci odpovedal k cene: {product}",
+        "body": "Kupujúci reagoval na cenovú žiadosť pre {product}."
+      },
+      "accepted": {
+        "subject": "Cena dohodnutá: {product}",
+        "body": "Cena pre {product} je dohodnutá: {extra}. Platba prebieha mimo platformy."
+      },
+      "rejected": {
+        "subject": "Cenová žiadosť zamietnutá: {product}",
+        "body": "Vaša cenová žiadosť pre {product} bola zamietnutá. {extra}"
+      }
     }
   },
   "captcha": {
@@ -4554,7 +4579,13 @@
       "deliveryDays": "{days} d",
       "deliveryBySeller": "Doručenie zabezpečuje predajca, mimo platformy.",
       "warranty": "Záruka",
-      "warrantyMonths": "{months} mes"
+      "warrantyMonths": "{months} mes",
+      "negotiable": "Cena dohodou",
+      "onRequest": "Cena na vyžiadanie",
+      "fromPrice": "od {price}",
+      "tier": "od {qty}: {price}",
+      "mixedFrom": "Od {qty} je cena dohodou",
+      "replyHours": "Predávajúci odpovie do {hours} h"
     },
     "showcase": {
       "heading": "Produkty",
@@ -4893,7 +4924,8 @@
         "book": "Rezervovať miesto",
         "order": "Objednať od predajcu",
         "where": "Kde kúpiť",
-        "book_online": "Zarezervovať živú lekciu"
+        "book_online": "Zarezervovať živú lekciu",
+        "ask_price": "Opýtať sa na cenu"
       }
     },
     "nearby": {
@@ -5012,7 +5044,32 @@
     "certRegistry": "skontrolovať v registri",
     "hsCode": "Kód HS: {code}",
     "originCountry": "Krajina pôvodu: {country}",
-    "openDocument": "otvoriť súbor"
+    "openDocument": "otvoriť súbor",
+    "priceAsk": {
+      "openNegotiable": "Opýtať sa alebo ponúknuť cenu",
+      "openOnRequest": "Opýtať sa na cenu",
+      "signIn": "Prihláste sa, aby ste sa opýtali na cenu",
+      "qty": "Množstvo",
+      "price": "Vaša cena, {currency}",
+      "note": "Čo potrebujete a prečo",
+      "send": "Odoslať",
+      "cancel": "Zrušiť",
+      "hint": "Predávajúci odpovie vo vašom profile. Platba prebehne mimo platformy.",
+      "error": {
+        "generic": "Žiadosť sa nepodarilo odoslať.",
+        "unauth": "Najprv sa prihláste.",
+        "offer_not_found": "Táto ponuka už nie je dostupná.",
+        "not_negotiable": "Pri tomto množstve nie je cena dohodou.",
+        "note_required": "Stručne uveďte, čo potrebujete.",
+        "below_min": "Predávajúci za túto cenu nepredáva. Ponúknite vyššiu.",
+        "already_open": "Pre túto ponuku už máte otvorenú žiadosť.",
+        "daily_limit": "Dnes je príliš veľa žiadostí o cenu. Skúste zajtra.",
+        "qty_invalid": "Zadajte množstvo ako číslo väčšie než nula.",
+        "price_invalid": "Zadajte cenu ako číslo väčšie než nula.",
+        "price_not_allowed": "Tento predajca posiela cenovú ponuku: nechajte cenu prázdnu.",
+        "currency_invalid": "Neznáma mena."
+      }
+    }
   },
   "cabinetProducts": {
     "title": "Produkty",
@@ -6217,7 +6274,21 @@
       "country_invalid": "Neznámy kód krajiny.",
       "channels_empty": "Vyberte aspoň jeden kanál: online, fyzické miesta alebo export.",
       "warranty_invalid": "Záruku zadajte ako celé číslo mesiacov (1–600) alebo ju nechajte prázdnu.",
-      "return_invalid": "Zadajte lehotu na vrátenie ako celé číslo dní alebo ju nechajte prázdnu."
+      "return_invalid": "Zadajte lehotu na vrátenie ako celé číslo dní alebo ju nechajte prázdnu.",
+      "mode_invalid": "Vyberte režim ceny zo zoznamu.",
+      "tier_qty_invalid": "Úroveň potrebuje množstvo väčšie než nula.",
+      "tier_amount_required": "Úroveň potrebuje buď cenu, alebo zľavu.",
+      "tier_amount_conflict": "Úroveň môže mať cenu alebo zľavu — nie oboje.",
+      "tier_price_invalid": "Cena úrovne musí byť číslo väčšie než nula.",
+      "tier_discount_invalid": "Zľava úrovne musí byť medzi 0,1 a 90 percentami.",
+      "tier_duplicate": "Dve úrovne začínajú pri rovnakom množstve.",
+      "tiers_unexpected": "Tento cenový režim nepodporuje úrovne — odstráňte ich alebo vyberte „Objemové úrovne“.",
+      "tiers_required": "„Objemové úrovne“ vyžadujú aspoň jednu úroveň.",
+      "too_many_tiers": "Príliš veľa úrovní.",
+      "min_price_invalid": "Minimálna cena platí len pre vyjednávacie režimy a musí byť číslo väčšie než nula.",
+      "reply_hours_invalid": "Čas na odpoveď platí len pre vyjednávacie režimy a musí byť 1 až 720 hodín.",
+      "from_qty_invalid": "Zmiešaný režim potrebuje množstvo, od ktorého sa cena stáva vyjednávateľnou.",
+      "from_qty_unexpected": "To množstvo patrí len k zmiešanému režimu."
     },
     "unitsForKind": "Hodí sa pre tento typ",
     "unitsAll": "Všetky jednotky",
@@ -6293,6 +6364,50 @@
     "shareSales": {
       "label": "Umožniť majiteľovi pasu vidieť moje predaje tejto položky",
       "hint": "Predvolene vypnuté. Vaše tržby sú vaše: výrobca vždy vidí to, čo kupujúci — vašu cenu, krajiny, mestá predaja a hodnotenia — a vaše predaje iba vtedy, keď je toto políčko začiarknuté."
+    },
+    "mode": {
+      "heading": "Cenový režim",
+      "FIXED": {
+        "name": "Fixná cena",
+        "hint": "Jedna cena, viditeľná pre každého",
+        "note": "Kupujúci vidí cenu a ide k vám nakúpiť."
+      },
+      "TIERED": {
+        "name": "Objemové pásma",
+        "hint": "Lacnejšie od väčšieho množstva",
+        "note": "Kupujúci vidí „od …“ a tabuľku pásiem. Pokladňa účtuje podľa pásma zodpovedajúceho zadanému množstvu."
+      },
+      "NEGOTIABLE": {
+        "name": "Dohodou",
+        "hint": "Kupujúci môže navrhnúť cenu",
+        "note": "Namiesto čísla kupujúci vidí „Cena dohodou“ a môže si vyžiadať cenu alebo ponúknuť vlastnú. Vaša základná cena zostáva súkromná."
+      },
+      "ON_REQUEST": {
+        "name": "Na vyžiadanie",
+        "hint": "Ponuku posielate vy",
+        "note": "Kupujúci vidí „Cena na vyžiadanie“ a môže iba požiadať: ponuku posielate vy. Vaša základná cena zostáva súkromná."
+      },
+      "MIXED": {
+        "name": "Zmiešaný",
+        "hint": "Fixná pre maloobchod, od množstva dohodou",
+        "note": "Fixná cena je viditeľná a od množstva, ktoré určíte, je cena dohodou."
+      }
+    },
+    "tiers": {
+      "heading": "Objemové pásma",
+      "minQty": "Od množstva",
+      "price": "Cena",
+      "discount": "Zľava, %",
+      "add": "Pridať pásmo",
+      "remove": "Odstrániť",
+      "full": "Až {max} pásiem.",
+      "note": "Vyplňte buď cenu, alebo zľavu zo základnej ceny — nie oboje. Vyhráva najväčšie zodpovedajúce pásmo: to je význam „kúp viac, zaplať menej“."
+    },
+    "negotiate": {
+      "fromQty": "Dohodou od množstva",
+      "minPrice": "Minimálna cena",
+      "replyHours": "Odpovedať do, hodín",
+      "note": "Minimum sa kupujúcim nezobrazuje: ponuka pod ním je odmietnutá už pri písaní. Čas na odpoveď je váš prísľub — jeho zmeškanie sa zobrazí slovne a žiadosť neuzavrie."
     }
   },
   "warehouses": {
@@ -7544,7 +7659,8 @@
       "unauth": "Prosím, prihláste sa znova.",
       "warehouse_unknown": "Táto polica nie je dostupná.",
       "pay_address_invalid": "Tá adresa nesedí. Zadajte ju znova alebo nechajte pole prázdne.",
-      "pay_tx_invalid": "Ten hash transakcie tak nevyzerá. Zadajte ho znova alebo nechajte pole prázdne."
+      "pay_tx_invalid": "Ten hash transakcie tak nevyzerá. Zadajte ho znova alebo nechajte pole prázdne.",
+      "price_required": "Táto ponuka má dohodovateľnú cenu: zadajte do riadku dohodnutú cenu — vitrína nesľubovala žiadne číslo"
     },
     "openCustomer": "Karta zákazníka",
     "payAddress": "Prijímacia adresa",
@@ -7554,7 +7670,8 @@
     "passName": "Vystavené pre (meno kupujúceho na preukaze pred aktiváciou)",
     "passHint": "Permanentka sa vystaví pri predaji a aktivačný kód sa okamžite odošle e-mailom. Bez e-mailu — odovzdajte kupujúcemu kód nižšie.",
     "passCodes": "Aktivačné kódy",
-    "passCodesHint": "Zobrazené len raz: ukladá sa iba hash. Kupujúci aktivuje permanentku vo svojom profile."
+    "passCodesHint": "Zobrazené len raz: ukladá sa iba hash. Kupujúci aktivuje permanentku vo svojom profile.",
+    "negotiablePrice": "Dohodou"
   },
   "receipt": {
     "title": "Účtenka",
@@ -10046,6 +10163,64 @@
       "tax_rate_missing": "sadzba dane",
       "return_below_min": "lehota na vrátenie",
       "warranty_below_min": "záručná doba"
+    }
+  },
+  "priceRequests": {
+    "kicker": "Cena",
+    "title": "Žiadosti o cenu",
+    "subtitle": "Tu sú vyjednávacie a na požiadanie určované ceny: vaše žiadosti, ponuky predajcu a dohodnutá cena",
+    "back": "Profil",
+    "empty": "Zatiaľ žiadne žiadosti o cenu",
+    "seller": "Predajca: {name}",
+    "qtyShort": "množstvo: {qty}",
+    "openProduct": "Otvoriť pas",
+    "rounds": "Vyjednávanie",
+    "sideBuyer": "Kupujúci",
+    "sideSeller": "Predajca",
+    "agreed": "Dohodnutá cena: {price}",
+    "agreedUntil": "platí do {date}",
+    "agreedNote": "Toto je dokument, nie platba: ukážte ho predajcovi — pokladňa môže predať za túto cenu. Platba prebieha mimo platformy",
+    "overdue": "Predajca neodpovedal v sľúbenom čase",
+    "overdueSeller": "Sľúbili ste odpoveď skôr",
+    "rejected": "Odmietnuté: {reason}",
+    "status": {
+      "OPEN": "Otvorené",
+      "ACCEPTED": "Dohodnuté",
+      "REJECTED": "Odmietnuté",
+      "WITHDRAWN": "Stiahnuté"
+    },
+    "sellerTitle": "Žiadosti o cenu",
+    "sellerSubtitle": "Kupujúci žiadajú cenu pri vašich rokovateľných a na požiadanie dostupných ponukách.",
+    "sellerEmpty": "Zatiaľ žiadne žiadosti o cenu.",
+    "viewOnly": "Môžete si ich prečítať, ale na odpovedanie potrebujete sekciu ceny s právami na úpravy.",
+    "tools": {
+      "moveHeading": "Ste na rade",
+      "price": "Cena, {currency}",
+      "qty": "Množstvo",
+      "note": "Pár slov k tomu",
+      "send": "Odoslať",
+      "accept": "Prijať túto cenu",
+      "reject": "Odmietnuť",
+      "rejectReason": "Prečo odmietate",
+      "withdraw": "Stiahnuť žiadosť",
+      "withdrawReason": "Prečo ju sťahujete (voliteľné)",
+      "error": {
+        "generic": "Nepodarilo sa uložiť.",
+        "unauth": "Najprv sa prihláste.",
+        "forbidden": "Vaša rola nemá oprávnenie odpovedať ohľadom cien.",
+        "not_found": "Táto žiadosť už neexistuje.",
+        "not_your_move": "Teraz je na ťahu druhá strana.",
+        "too_many_rounds": "Príliš veľa kôl v tomto vyjednávaní.",
+        "move_empty": "Uveďte cenu alebo k tomu napíšte pár slov.",
+        "below_min": "Predávajúci za túto cenu nepredáva.",
+        "nothing_to_accept": "Zatiaľ nie je žiadna cena na prijatie.",
+        "already_decided": "Táto žiadosť je už uzavretá.",
+        "reason_required": "V stručnosti uveďte dôvod.",
+        "qty_invalid": "Zadajte množstvo ako číslo väčšie než nula.",
+        "price_invalid": "Zadajte cenu ako číslo väčšie než nula.",
+        "price_not_allowed": "Predávajúci tu posiela ponuku: nechajte cenu prázdnu.",
+        "currency_invalid": "Neznáma mena."
+      }
     }
   }
 }
