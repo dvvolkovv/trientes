@@ -18,6 +18,11 @@ import { readExportBlock, readOfferScope } from "@/lib/export-control/read";
 import { needsSellerLicense } from "@/lib/products/restrictions";
 import { hasLicenseDoc } from "@/lib/products/license-hold";
 import { AccessSelfBlock } from "@/components/product/access-self";
+import { WholesaleManager } from "@/components/product/wholesale-manager";
+import { WholesaleSelf } from "@/components/product/wholesale-self";
+import { readBuyerPrice, readBuyerRequests, readProductRequests, readWholesaleRows } from "@/lib/products/wholesale-read";
+import type { RequestView } from "@/lib/products/wholesale-read";
+import type { RequestCard } from "@/components/product/price-request-card";
 import { sellerAccessActor } from "@/lib/products/seller-access";
 import { readAccessQueue, readDealers, readSellerAccess } from "@/lib/products/seller-access-read";
 import { readProductHistory, readPendingRevisions } from "@/lib/products/read";
@@ -59,6 +64,36 @@ import { FORMAT_AXIS, FORMAT_ORDER, offersFormats } from "@/lib/products/formats
 import { readRubricFormats } from "@/lib/rubrics/attach";
 
 export const dynamic = "force-dynamic";
+
+/**
+ * Торг для браузера: даты уезжают ISO-строками, а формат ставит сам компонент по языку
+ * страницы (находка DD). Маппер один на оба экрана — производителя и продавца.
+ */
+function requestCard(r: RequestView): RequestCard {
+  return {
+    id: r.id,
+    productName: r.productName,
+    buyerName: r.buyerName,
+    qty: r.qty,
+    countries: r.countries,
+    validTo: r.validTo ? r.validTo.toISOString() : null,
+    status: r.status,
+    lastSide: r.lastSide,
+    decisionReason: r.decisionReason,
+    hasResult: r.resultRowId !== null,
+    rounds: r.rounds.map((round) => ({
+      id: round.id,
+      side: round.side,
+      price: round.price,
+      currency: round.currency,
+      qty: round.qty,
+      validTo: round.validTo ? round.validTo.toISOString() : null,
+      note: round.note,
+      authorName: round.authorName,
+      at: round.createdAt.toISOString(),
+    })),
+  };
+}
 
 /**
  * Заведение (`productId = "new"`) и правка паспорта из кабинета. Одна страница на оба
@@ -244,6 +279,41 @@ export default async function CompanyProductEditor({
   const accessView = accessProduct && !accessActor ? await readSellerAccess(accessProduct, company.id) : null;
   const accessQueue = accessProduct && accessActor ? await readAccessQueue(accessProduct.id) : [];
   const dealers = accessActor && accessProduct?.sellerAccess === "AUTHORIZED" ? await readDealers(company.id) : [];
+  // Оптовый прайс (слайс EQ, ТЗ WPP 18). У производителя — весь прайс и торги; у
+  // продавца — только то, что ему видно: своя действующая цена, цепочка её расчёта и
+  // свои торги. Чужих индивидуальных договоров он не видит (так в ТЗ).
+  const wholesaleRows = product && accessActor ? await readWholesaleRows(product.id) : [];
+  const wholesaleRequests = product && accessActor ? await readProductRequests(product.id) : [];
+  const buyerPrice =
+    product && !accessActor && accessProduct
+      ? await readBuyerPrice({
+          productId: product.id,
+          buyerCompanyId: company.id,
+          ownerCompanyId: sellerAccessActor(accessProduct) ?? "",
+          qty: 1,
+          country: company.countryCode ?? null,
+        })
+      : null;
+  const buyerRequests = buyerPrice ? await readBuyerRequests(product!.id, company.id) : [];
+  // Кому можно назначить индивидуальный договор: тем, у кого есть основание покупать —
+  // предложение, одобренная заявка или место в списке дилеров.
+  const wholesaleBuyers =
+    product && accessActor
+      ? await prisma.company.findMany({
+          where: {
+            status: "APPROVED",
+            deletedAt: null,
+            id: { not: company.id },
+            OR: [
+              { productOffers: { some: { productId: product.id } } },
+              { accessRequests: { some: { productId: product.id, status: "APPROVED", revokedAt: null } } },
+              { dealerFor: { some: { ownerCompanyId: company.id } } },
+            ],
+          },
+          select: { id: true, displayName: true, legalName: true },
+          take: 100,
+        })
+      : [];
   // Блок экспортного контроля читается только у распоряжающегося: у бесхозного
   // опубликованного паспорта запрещать странам продажу некому (разбор DV и ED).
   const exportBlock = product && accessActor ? await readExportBlock(product.id) : null;
@@ -586,6 +656,26 @@ export default async function CompanyProductEditor({
         </section>
       ) : null}
 
+      {/* Оптовая цена от производителя (слайс EQ, ТЗ WPP 18, пункт 4: «видит, какая цена и
+          почему применена»). Прайс виден продавцу, у которого есть **основание покупать**:
+          предложение, одобренная заявка EF или место в списке дилеров — иначе оптовая цена
+          была бы открыта каждому, кто нашёл карточку. */}
+      {product && buyerPrice && canSeeSection(permissions, "pricing") ? (
+        <section className="mt-10 border border-hairline rounded-lg p-4">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("wholesale.selfHeading")}</h2>
+          <WholesaleSelf
+            companyId={company.id}
+            productId={product.id}
+            rows={buyerPrice.rows}
+            isDealer={buyerPrice.isDealer}
+            countries={offerScope?.countries ?? (company.countryCode ? [company.countryCode] : [])}
+            rrp={buyerPrice.rrp}
+            requests={buyerRequests.map(requestCard)}
+            canAsk={canEditSection(permissions, "supply")}
+          />
+        </section>
+      ) : null}
+
       {/* Предложение охраняется разделом «цена и кэшбэк», а не правом на паспорт:
           маркетолог правит цену, не правя свойств вещи, и наоборот (слайс BE). */}
       {product && canEditSection(permissions, "pricing") && (accessView === null || accessView.state === "allow" || offer !== null) ? (
@@ -835,6 +925,45 @@ export default async function CompanyProductEditor({
           >
             {t("insights.open")}
           </Link>
+        </section>
+      ) : null}
+
+      {/* Оптовый прайс производителя (слайс EQ, ТЗ WPP 18). Ведёт его `pricing: EDIT`
+          стюарда: кто ставит цену, тот и объявляет условия (правило BE). У бесхозного
+          опубликованного паспорта прайса нет ни у кого — распоряжаться им некому. */}
+      {product && accessActor && canSeeSection(permissions, "pricing") ? (
+        <section className="mt-10 border border-hairline rounded-lg p-4">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("wholesale.heading")}</h2>
+          {canEditSection(permissions, "pricing") ? (
+            <WholesaleManager
+              companyId={company.id}
+              productId={product.id}
+              rows={wholesaleRows.map((r) => ({
+                id: r.id,
+                scope: r.scope,
+                buyerName: r.buyerName,
+                country: r.country,
+                minQty: r.minQty,
+                price: r.price,
+                currency: r.currency,
+                discountPercent: r.discountPercent,
+                unit: r.unit,
+                validFrom: r.validFrom ? r.validFrom.toISOString().slice(0, 10) : null,
+                validTo: r.validTo ? r.validTo.toISOString().slice(0, 10) : null,
+                note: r.note,
+                fromRequest: r.fromRequest,
+              }))}
+              requests={wholesaleRequests.map(requestCard)}
+              buyers={wholesaleBuyers.map((b) => ({ id: b.id, name: b.displayName || b.legalName }))}
+              rrp={
+                product.rrpPrice && product.rrpCurrency
+                  ? { price: Number(product.rrpPrice.toString()), currency: product.rrpCurrency }
+                  : null
+              }
+            />
+          ) : (
+            <p className="text-[13px] text-muted">{t("wholesale.viewOnly")}</p>
+          )}
         </section>
       ) : null}
 

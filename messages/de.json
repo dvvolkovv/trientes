@@ -1384,7 +1384,7 @@
       },
       "unit": {
         "METRIC": "Metrisch",
-        "IMPERIAL": "Imperial"
+        "IMPERIAL": "Imperials System"
       },
       "error": {
         "country_invalid": "Wählen Sie ein Land.",
@@ -4311,6 +4311,28 @@
         "subject": "Der Rechteanspruch für {file} wurde bestätigt — die Datei bleibt entfernt",
         "body": "Ein Moderator hat die Meldung zur Datei {file} geprüft und bestätigt, daher bleibt die Datei von den Seiten entfernt. Grund: {reason}"
       }
+    },
+    "wholesale": {
+      "price_changed": {
+        "subject": "Großhandelspreis geändert: {product}",
+        "body": "Der Hersteller hat die Großhandelspreisliste für {product} aktualisiert. Bestehende vereinbarte Verträge bleiben bis zu ihrem Enddatum gültig."
+      },
+      "request_opened": {
+        "subject": "Sonderpreis angefragt: {product}",
+        "body": "{extra} fragt nach einem Sonderpreis für {product}."
+      },
+      "request_round": {
+        "subject": "Sonderpreis — neues Angebot: {product}",
+        "body": "Die Gegenseite hat ein Angebot für {product} abgegeben. Sie sind an der Reihe."
+      },
+      "request_accepted": {
+        "subject": "Sonderpreis vereinbart: {product}",
+        "body": "Der Sonderpreis {extra} für {product} wurde vereinbart und gilt nun als individuelle Preislinie."
+      },
+      "request_rejected": {
+        "subject": "Sonderpreis abgelehnt: {product}",
+        "body": "Ihre Anfrage für einen Sonderpreis für {product} wurde abgelehnt. Grund: {extra}"
+      }
     }
   },
   "captcha": {
@@ -4644,7 +4666,7 @@
       "where": {
         "onsite": "beim Verkäufer",
         "visit": "bei Ihnen",
-        "online": "online"
+        "online": "Online"
       },
       "level": {
         "beginner": "Anfänger",
@@ -5961,6 +5983,146 @@
       "linkHint": "Seite, auf der dieses Zertifikat geprüft werden kann. Unsere Datei belegt nur, dass Sie es hochgeladen haben.",
       "countries": "Abgedeckte Länder",
       "countriesHint": "Leer lassen, wenn das Kennzeichen überall gilt — ein CE-Zertifikat listet nicht 27 Länder auf."
+    },
+    "wholesale": {
+      "heading": "Großhandelspreisliste",
+      "selfHeading": "Ihr Preis vom Hersteller",
+      "viewOnly": "Sie können die Preisliste sehen, aber zum Ändern ist die Berechtigung für Preis und Cashback erforderlich.",
+      "intro": "Stufen gelten vom Spezifischsten nach unten: Ein Einzelvertrag schlägt einen Händlertarif, ein Händlertarif schlägt einen Landespreis, ein Landespreis schlägt den Basispreis. Eine Preisliste ist ein Dokument, keine Zahlung — Geld fließt außerhalb der Plattform.",
+      "empty": "Noch keine Preiszeilen vorhanden.",
+      "add": "Preiszeile hinzufügen",
+      "edit": "Bearbeiten",
+      "remove": "Entfernen",
+      "removeConfirm": "Entfernen — erneut tippen",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "rowPrice": "{price, number} {currency} / {unit}",
+      "rowDiscount": "−{percent}%",
+      "fromQty": "ab {qty}",
+      "period": "{from} — {to}",
+      "fromRequest": "In einer Sonderpreisverhandlung vereinbart.",
+      "negotiatedLocked": "Vereinbarte Zeile — nicht manuell bearbeitbar",
+      "buyer": "Verkäufer",
+      "buyerPick": "Verkäufer auswählen",
+      "buyerNone": "Noch keine Verkäufer zur Auswahl: Ein Einzelvertrag gilt für einen Verkäufer, der bereits einen Grund hat, bei Ihnen zu kaufen — ein Angebot für diesen Pass, eine genehmigte Anfrage oder ein Platz in Ihrer Händlerliste.",
+      "price": "Preis",
+      "currency": "Währung",
+      "discount": "Rabatt, %",
+      "discountHint": "Entweder ein Preis oder ein Rabatt, nicht beides. Ein Rabatt gilt für die nächstweniger spezifische Zeile mit einem Preis — eine Änderung des Basispreises überträgt sich somit auf den Händlertarif.",
+      "minQty": "Ab Menge",
+      "country": "Land (ISO-Code)",
+      "countryHint": "Für alle Länder leer lassen.",
+      "validFrom": "Gültig ab",
+      "validTo": "Gültig bis",
+      "datesHint": "Eine datierte Zeile schlägt eine undatierte — so funktioniert eine temporäre Aktion. Eine Zeile, die später beginnt, wird Verkäufern heute angekündigt und gilt ab ihrem eigenen Datum.",
+      "note": "Notiz",
+      "rrpTitle": "Unverbindliche Preisempfehlung",
+      "rrpHint": "Wird Ihren Verkäufern nur als Referenz angezeigt. Der Verkaufspreis wird vom Verkäufer festgelegt und die Plattform überwacht ihn nicht. Käufer sehen diese Zahl nie.",
+      "rrpPrice": "Empfohlener Preis",
+      "rrpSave": "Empfohlenen Preis speichern",
+      "requestsTitle": "Sonderpreisverhandlungen",
+      "requestsEmpty": "Noch keine Verhandlungen.",
+      "selfQty": "Menge",
+      "selfCountry": "Verkaufsland",
+      "selfCountryAny": "Nicht angegeben",
+      "selfPrice": "{price, number} {currency} / {unit}",
+      "selfNoRows": "Der Hersteller hat für diesen Artikel keine Großhandelspreisliste veröffentlicht.",
+      "selfNoPrice": "Für diese Menge und dieses Land gilt keine Preisstaffel.",
+      "selfPaymentNote": "Dies ist der Großhandelspreis des Herstellers. Die Zahlung erfolgt außerhalb der Plattform; eine Bestellung hält das Vereinbarte fest.",
+      "chainPrice": "{price, number} {currency} — {level}",
+      "chainDiscount": "−{percent}% ({level}) = {result, number}",
+      "selfUnusable": "Rabattstufen, die nicht angewendet werden können: {count}. Sie benötigen eine Preisstaffel darunter.",
+      "selfRrp": "Unverbindliche Preisempfehlung: {price, number} {currency}",
+      "selfRrpHint": "Eine Referenz des Herstellers. Sie legen Ihren eigenen Verkaufspreis fest.",
+      "selfLevels": "Alle Preisstufen, die Sie sehen können",
+      "selfRequests": "Sonderpreisverhandlungen",
+      "selfRequestsEmpty": "Noch keine Verhandlungen.",
+      "askOpen": "Sonderpreis anfragen",
+      "askNoRight": "Die Anfrage nach einem Sonderpreis erfordert die Lieferberechtigung.",
+      "askAlreadyOpen": "Sie haben bereits eine offene Verhandlung für diesen Artikel.",
+      "askQtyField": "Menge",
+      "askUntilField": "Benötigt bis",
+      "askPriceField": "Wunschpreis",
+      "askNoteField": "Begründung (wird vom Hersteller gelesen)",
+      "askSend": "Anfrage senden",
+      "askQty": "{qty} Einheiten",
+      "askUntil": "bis {date}",
+      "status": {
+        "OPEN": "Offen",
+        "ACCEPTED": "Vereinbart",
+        "REJECTED": "Abgelehnt",
+        "WITHDRAWN": "Zurückgezogen"
+      },
+      "side": {
+        "BUYER": "Verkäufer",
+        "OWNER": "Hersteller"
+      },
+      "roundPrice": "{price, number} {currency}",
+      "acceptedNote": "Vereinbart. Gilt nun als individuelle Preisstaffel. Signaturen werden als Zeilen mit Autor und Zeitstempel erfasst: Die Plattform schreibt nicht in eine Blockchain.",
+      "closedReason": "Grund: {reason}",
+      "waitingOther": "Warten auf die andere Seite.",
+      "accept": "{price, number} {currency} akzeptieren",
+      "counter": "Gegenangebot machen",
+      "offerPrice": "Ihr Preis",
+      "offerQty": "Menge",
+      "offerNote": "Kommentar",
+      "sendOffer": "Angebot senden",
+      "reject": "Ablehnen",
+      "rejectReason": "Grund (die Gegenseite liest ihn)",
+      "withdraw": "Zurückziehen",
+      "withdrawNote": "Kommentar (optional)",
+      "scope": {
+        "ALL": {
+          "label": "Jeder, der kaufen darf",
+          "hint": "Die Basisstufe: gilt für jeden Verkäufer, der bei Ihnen kaufen darf."
+        },
+        "DEALERS": {
+          "label": "Händler",
+          "hint": "Nur Unternehmen in Ihrer Händlerliste."
+        },
+        "COMPANY": {
+          "label": "Ein Verkäufer",
+          "hint": "Ein individueller Vertrag. Nur Sie und dieser Verkäufer können ihn sehen."
+        }
+      },
+      "error": {
+        "scope_invalid": "Wählen Sie eine Stufe für diese Zeile.",
+        "buyer_required": "Ein individueller Vertrag erfordert einen Verkäufer.",
+        "buyer_unexpected": "Eine allgemeine Zeile ist nicht für einen bestimmten Verkäufer gedacht.",
+        "buyer_is_self": "Das ist Ihr eigenes Unternehmen.",
+        "buyer_unknown": "Dieses Unternehmen ist nicht verfügbar.",
+        "country_invalid": "Verwenden Sie einen zweistelligen Ländercode oder lassen Sie das Feld leer.",
+        "qty_invalid": "Geben Sie die Mengenschwelle als Zahl ein.",
+        "amount_required": "Geben Sie entweder einen Preis oder einen Rabatt ein.",
+        "amount_conflict": "Entweder ein Preis oder ein Rabatt, nicht beides.",
+        "price_invalid": "Geben Sie den Preis als Zahl ein.",
+        "currency_invalid": "Wählen Sie eine Währung aus der Liste.",
+        "discount_invalid": "Geben Sie einen Rabatt zwischen 0,1 und 90 Prozent ein.",
+        "unit_invalid": "Wählen Sie eine Einheit aus der Liste.",
+        "dates_backwards": "Überprüfen Sie die Daten: Das Ende kann nicht vor dem Start liegen.",
+        "too_many_rows": "Diese Preisliste ist voll.",
+        "row_unknown": "Diese Preiszeile ist nicht mehr vorhanden.",
+        "row_negotiated": "Eine vereinbarte Zeile wird nicht manuell bearbeitet — entfernen Sie sie, um den Vertrag zu beenden.",
+        "not_steward": "Nur der Hersteller dieses Passports führt seine Preisliste.",
+        "not_found": "Nicht gefunden.",
+        "no_steward": "Dieser Passport hat keinen Eigentümer, daher gibt es keine Preisliste zum Anfragen.",
+        "not_allowed": "Bitten Sie zuerst den Hersteller um die Erlaubnis zum Verkauf.",
+        "already_open": "Sie haben bereits eine offene Verhandlung für diesen Artikel.",
+        "note_required": "Geben Sie an, warum Sie anfragen — der Hersteller liest es.",
+        "not_your_move": "Die Gegenseite ist an der Reihe.",
+        "too_many_rounds": "Diese Verhandlung hat zu viele Runden — starten Sie eine neue Anfrage.",
+        "move_empty": "Fügen Sie einen Preis oder einen Kommentar hinzu.",
+        "nothing_to_accept": "Es liegt kein Angebot der Gegenseite vor, das angenommen werden kann.",
+        "already_decided": "Diese Verhandlung ist bereits abgeschlossen.",
+        "reason_required": "Bitte geben Sie kurz einen Grund an.",
+        "countries_too_many": "Zu viele Länder.",
+        "country_invalid_list": "Prüfen Sie die Ländercodes.",
+        "date_invalid": "Prüfen Sie das Datum.",
+        "forbidden": "Sie haben keine Berechtigung hierfür.",
+        "unauth": "Bitte melden Sie sich erneut an."
+      },
+      "periodFrom": "ab {from}",
+      "periodTo": "bis {to}"
     }
   },
   "scanner": {
@@ -6523,7 +6685,15 @@
       "SELLER_COUNTRIES_DECIDED": "Entscheidung über Verkäuferländer",
       "OFFER_EXPORT_HOLD": "Angebot aufgrund von Länderregeln pausiert",
       "OFFER_COUNTRY_TERMS_SET": "Länderbedingungen des Angebots aktualisiert",
-      "OFFER_COUNTRY_TERMS_CLEARED": "Länderbedingungen des Angebots entfernt"
+      "OFFER_COUNTRY_TERMS_CLEARED": "Länderbedingungen des Angebots entfernt",
+      "WHOLESALE_PRICE_SET": "Großhandelspreiszeile gespeichert",
+      "WHOLESALE_PRICE_REMOVED": "Großhandelspreiszeile entfernt",
+      "WHOLESALE_RRP_SET": "Unverbindliche Preisempfehlung festgelegt",
+      "PRICE_REQUEST_OPENED": "Sonderpreis angefragt",
+      "PRICE_REQUEST_ROUND": "Sonderpreis — Gegenangebot",
+      "PRICE_REQUEST_ACCEPTED": "Sonderpreis akzeptiert",
+      "PRICE_REQUEST_REJECTED": "Sonderpreis abgelehnt",
+      "PRICE_REQUEST_WITHDRAWN": "Sonderpreisanfrage zurückgezogen"
     }
   },
   "cabinetTasks": {
@@ -6876,7 +7046,8 @@
       "no_file": "Wählen Sie eine Datei."
     },
     "selfDrivenHint": "Dieser Lieferant hat kein Portal auf Trientes, daher pflegen Sie die Auftragsstatus selbst: Notieren Sie das von ihm genannte Datum und markieren Sie den Versand, sobald er erfolgt.",
-    "ruleBelow": "unter dem Schwellenwert"
+    "ruleBelow": "unter dem Schwellenwert",
+    "fromPriceList": "aus Preisliste"
   },
   "cabinetInterests": {
     "title": "Interessen und Routen",
@@ -7667,7 +7838,8 @@
       "PASSPORT_VERSION_LOCKED": "Eine Passversion wird gesperrt",
       "PASSPORT_RECALLED": "Ein Chargenrückruf wird veranlasst",
       "PASSPORT_RECALL_LIFTED": "Ein Chargenrückruf wird aufgehoben",
-      "OFFER_PRICE_CHANGED": "Ein Anbieterpreis wird geändert"
+      "OFFER_PRICE_CHANGED": "Ein Anbieterpreis wird geändert",
+      "WHOLESALE_PRICE_CHANGED": "Großhandelspreis geändert"
     },
     "action": {
       "CREATE_TASK": "Eine Aufgabe erstellen",

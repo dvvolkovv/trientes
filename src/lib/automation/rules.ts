@@ -84,6 +84,7 @@ export const TRIGGER_CONDITIONS: Record<AutomationEvent, readonly ConditionField
   PASSPORT_RECALLED: ["productId"],
   PASSPORT_RECALL_LIFTED: ["productId"],
   OFFER_PRICE_CHANGED: ["productId"],
+  WHOLESALE_PRICE_CHANGED: ["productId"],
 };
 
 export type RuleConditions = {

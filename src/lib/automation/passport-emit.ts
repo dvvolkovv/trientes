@@ -85,6 +85,37 @@ export async function emitOfferPriceEvent(input: {
   }
 }
 
+/**
+ * Смена оптового прайса (слайс EQ, ТЗ WPP 18 п.5). Получатели названы вызывающим — это
+ * те, **кого строка касается** (`wholesaleAudience`): индивидуальный договор уходит
+ * одному продавцу, общая строка — тем, у кого есть основание покупать. Стюард получает
+ * событие тоже: он ведёт прайс, и его учётная система не обязана быть автором правки
+ * (дословно отход EO от правила «автору своего действия не пишем»).
+ */
+export async function emitWholesalePriceEvent(input: {
+  productId: string;
+  ownerCompanyId: string;
+  buyerCompanyIds: readonly string[];
+  subject?: string | null;
+  data: EventData;
+  actorUserId?: string | null;
+}): Promise<void> {
+  try {
+    const entries: AudienceEntry[] = [{ companyId: input.ownerCompanyId, role: "steward" }];
+    for (const companyId of new Set(input.buyerCompanyIds)) {
+      if (companyId !== input.ownerCompanyId) entries.push({ companyId, role: "seller" });
+    }
+    const actorName = await actorCompanyName(input.ownerCompanyId);
+    await fanOut(
+      entries,
+      { ...input, kind: "WHOLESALE_PRICE_CHANGED" as AutomationEvent, actorUserId: input.actorUserId },
+      actorName,
+    );
+  } catch (error) {
+    console.error("wholesale_price_event_failed", input.productId, error);
+  }
+}
+
 async function actorCompanyName(companyId: string | null): Promise<string | null> {
   if (!companyId) return null;
   const row = await prisma.company.findUnique({ where: { id: companyId }, select: { displayName: true } });

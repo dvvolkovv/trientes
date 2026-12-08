@@ -4311,6 +4311,28 @@
         "subject": "Nárok na práva k {file} bol potvrdený — súbor zostáva odstránený",
         "body": "Moderátor preskúmal nárok k súboru {file} a potvrdil ho, takže súbor zostáva zo stránok. Dôvod: {reason}"
       }
+    },
+    "wholesale": {
+      "price_changed": {
+        "subject": "Veľkoobchodná cena sa zmenila: {product}",
+        "body": "Výrobca aktualizoval veľkoobchodný cenník pre {product}. Existujúce dohodnuté zmluvy zostávajú platné až do dátumu ich ukončenia."
+      },
+      "request_opened": {
+        "subject": "Požadovaná špeciálna cena: {product}",
+        "body": "{extra} žiada o špeciálnu cenu pre {product}."
+      },
+      "request_round": {
+        "subject": "Špeciálna cena — nová ponuka: {product}",
+        "body": "Druhá strana predložila ponuku na {product}. Ste na ťahu."
+      },
+      "request_accepted": {
+        "subject": "Špeciálna cena dohodnutá: {product}",
+        "body": "Špeciálna cena {extra} pre {product} bola dohodnutá a teraz platí ako individuálna cenová položka."
+      },
+      "request_rejected": {
+        "subject": "Špeciálna cena zamietnutá: {product}",
+        "body": "Vaša žiadosť o špeciálnu cenu pre {product} bola zamietnutá. Dôvod: {extra}"
+      }
     }
   },
   "captcha": {
@@ -4538,7 +4560,7 @@
       "heading": "Produkty",
       "inStock": "Skladom",
       "outOfStock": "Vypredané",
-      "cashback": "cashback {percent}%"
+      "cashback": "cashback {percent} %"
     },
     "kind": {
       "GOODS": "Fyzický tovar",
@@ -5167,7 +5189,7 @@
       "saved": "Podmienky pre {country} uložené.",
       "allCovered": "Každá krajina, do ktorej predávate, má vlastné podmienky.",
       "summaryTax": "daň {percent}%",
-      "summaryCashback": "cashback {percent}%",
+      "summaryCashback": "cashback {percent} %",
       "summaryDelivery": "doručenie {days} d",
       "summaryReturn": "vrátenie {days} d",
       "error": {
@@ -5961,6 +5983,146 @@
       "linkHint": "Stránka, kde možno overiť tento certifikát. Náš súbor iba dokazuje, že ste ho nahrali.",
       "countries": "Krajiny pokrytia",
       "countriesHint": "Nechajte prázdne, ak značka platí všade — certifikát CE neuvádza 27 krajín."
+    },
+    "wholesale": {
+      "heading": "Veľkoobchodný cenník",
+      "selfHeading": "Vaša cena od výrobcu",
+      "viewOnly": "Cenník si môžete prezrieť, ale na jeho zmenu potrebujete oprávnenie pre cenu a cashback.",
+      "intro": "Úrovne sa uplatňujú od najšpecifickejšej po najvšeobecnejšiu: individuálna zmluva má prednosť pred dealerskou sadzbou, dealerská sadzba pred národnou cenou a národná cena pred základnou. Cenník je dokument, nie platba — peniaze sa pohybujú mimo platformy.",
+      "empty": "Zatiaľ žiadne cenové položky.",
+      "add": "Pridať cenovú položku",
+      "edit": "Upraviť",
+      "remove": "Odstrániť",
+      "removeConfirm": "Odstrániť — ťuknite znova",
+      "save": "Uložiť",
+      "cancel": "Zrušiť",
+      "rowPrice": "{price, number} {currency} / {unit}",
+      "rowDiscount": "−{percent} %",
+      "fromQty": "od {qty}",
+      "period": "{from} — {to}",
+      "fromRequest": "Dohodnuté v špeciálnom vyjednávaní o cene.",
+      "negotiatedLocked": "Dohodnutý riadok — neupravuje sa ručne",
+      "buyer": "Predajca",
+      "buyerPick": "Vyberte predajcu",
+      "buyerNone": "Zatiaľ nie sú na výber žiadni predajcovia: individuálna zmluva je pre predajcu, ktorý už má dôvod od vás nakupovať — ponuku na tento pas, schválenú žiadosť alebo miesto vo vašom zozname dílerov.",
+      "price": "Cena",
+      "currency": "Mena",
+      "discount": "Zľava, %",
+      "discountHint": "Zadajte buď cenu, alebo zľavu, nie oboje. Zľava sa vzťahuje na najbližší menej špecifický riadok s cenou — takže zmena základnej ceny sa prejaví aj na dílerskej sadzbe.",
+      "minQty": "Od množstva",
+      "country": "Krajina (kód ISO)",
+      "countryHint": "Nechajte prázdne pre akúkoľvek krajinu.",
+      "validFrom": "Platné od",
+      "validTo": "Platné do",
+      "datesHint": "Riadok s dátumom má prednosť pred riadkom bez dátumu — takto funguje dočasná akcia. Riadok, ktorý začína neskôr, je dnes oznámený predajcom a platí od vlastného dátumu.",
+      "note": "Poznámka",
+      "rrpTitle": "Odporúčaná maloobchodná cena",
+      "rrpHint": "Zobrazuje sa vašim predajcom len ako referencia. Maloobchodnú cenu určuje predajca a platforma ju nekontroluje. Kupujúci toto číslo nikdy nevidia.",
+      "rrpPrice": "Odporúčaná cena",
+      "rrpSave": "Uložiť odporúčanú cenu",
+      "requestsTitle": "Špeciálne vyjednávania o cene",
+      "requestsEmpty": "Zatiaľ žiadne vyjednávania.",
+      "selfQty": "Množstvo",
+      "selfCountry": "Krajina predaja",
+      "selfCountryAny": "Nenechalo sa špecifikované",
+      "selfPrice": "{price, number} {currency} / {unit}",
+      "selfNoRows": "Výrobca pre túto položku nezverejnil veľkoobchodný cenník.",
+      "selfNoPrice": "Pre toto množstvo a krajinu neplatí žiadny cenový riadok.",
+      "selfPaymentNote": "Toto je veľkoobchodná cena výrobcu. Platba prebieha mimo platformy; nákupná objednávka zaznamenáva to, čo bolo dohodnuté.",
+      "chainPrice": "{price, number} {currency} — {level}",
+      "chainDiscount": "−{percent}% ({level}) = {result, number}",
+      "selfUnusable": "Riadky so zľavou, ktoré nie je možné použiť: {count}. Potrebujú pod sebou riadok s cenou.",
+      "selfRrp": "Odporúčaná maloobchodná cena: {price, number} {currency}",
+      "selfRrpHint": "Referencia od výrobcu. Maloobchodnú cenu si určujete sami.",
+      "selfLevels": "Všetky cenové úrovne, ktoré môžete vidieť",
+      "selfRequests": "Špeciálne vyjednávania o cene",
+      "selfRequestsEmpty": "Zatiaľ žiadne vyjednávania.",
+      "askOpen": "Požiadať o špeciálnu cenu",
+      "askNoRight": "Žiadosť o špeciálnu cenu vyžaduje oprávnenie na dodávku.",
+      "askAlreadyOpen": "Na túto položku už máte otvorené vyjednávanie.",
+      "askQtyField": "Množstvo",
+      "askUntilField": "Potrebné do",
+      "askPriceField": "Požadovaná cena",
+      "askNoteField": "Dôvod (prečíta si ho výrobca)",
+      "askSend": "Odoslať žiadosť",
+      "askQty": "{qty} jednotiek",
+      "askUntil": "do {date}",
+      "status": {
+        "OPEN": "Otvorené",
+        "ACCEPTED": "Schválené",
+        "REJECTED": "Zamietnuté",
+        "WITHDRAWN": "Stiahnuté"
+      },
+      "side": {
+        "BUYER": "Predajca",
+        "OWNER": "Výrobca"
+      },
+      "roundPrice": "{price, number} {currency}",
+      "acceptedNote": "Dohodnuté. Teraz sa uplatňuje ako individuálny cenový riadok. Podpisy sa zaznamenávajú ako riadky s autorom a časom: platforma nezapisuje na blockchain.",
+      "closedReason": "Dôvod: {reason}",
+      "waitingOther": "Čaká sa na druhú stranu.",
+      "accept": "Prijať {price, number} {currency}",
+      "counter": "Urobiť ponuku",
+      "offerPrice": "Vaša cena",
+      "offerQty": "Množstvo",
+      "offerNote": "Komentár",
+      "sendOffer": "Odoslať ponuku",
+      "reject": "Zamietnuť",
+      "rejectReason": "Dôvod (prečíta si ho druhá strana)",
+      "withdraw": "Stiahnuť",
+      "withdrawNote": "Komentár (voliteľné)",
+      "scope": {
+        "ALL": {
+          "label": "Všetci, ktorí môžu nakupovať",
+          "hint": "Základná úroveň: platí pre každého predajcu, ktorý od vás môže nakupovať."
+        },
+        "DEALERS": {
+          "label": "Predajcovia",
+          "hint": "Iba spoločnosti vo vašom zozname predajcov."
+        },
+        "COMPANY": {
+          "label": "Jeden predajca",
+          "hint": "Individuálna zmluva. Uvidia ju iba vy a daný predajca."
+        }
+      },
+      "error": {
+        "scope_invalid": "Vyberte úroveň pre tento riadok.",
+        "buyer_required": "Individuálna zmluva vyžaduje predajcu.",
+        "buyer_unexpected": "Všeobecný riadok nie je pre jedného konkrétneho predajcu.",
+        "buyer_is_self": "Toto je vaša vlastná spoločnosť.",
+        "buyer_unknown": "Táto spoločnosť nie je k dispozícii.",
+        "country_invalid": "Použite dvojpísmenový kód krajiny alebo pole nechajte prázdne.",
+        "qty_invalid": "Zadajte prahové množstvo ako číslo.",
+        "amount_required": "Zadajte buď cenu, alebo zľavu.",
+        "amount_conflict": "Zadajte buď cenu, alebo zľavu, nie oboje.",
+        "price_invalid": "Zadajte cenu ako číslo.",
+        "currency_invalid": "Vyberte menu zo zoznamu.",
+        "discount_invalid": "Zadajte zľavu od 0,1 do 90 percent.",
+        "unit_invalid": "Vyberte jednotku zo zoznamu.",
+        "dates_backwards": "Skontrolujte dátumy: koniec nemôže byť pred začiatkom.",
+        "too_many_rows": "Tento cenník je plný.",
+        "row_unknown": "Tento riadok ceny už neexistuje.",
+        "row_negotiated": "Dohodnutý riadok sa neupravuje ručne — na ukončenie zmluvy ho odstráňte.",
+        "not_steward": "Cenník spravuje iba výrobca tohto pasu.",
+        "not_found": "Nenájdené.",
+        "no_steward": "Tento pas nemá vlastníka, preto neexistuje žiadny cenník.",
+        "not_allowed": "Najprv požiadajte výrobcu o povolenie na predaj.",
+        "already_open": "O tejto položke už máte otvorené vyjednávanie.",
+        "note_required": "Uveďte dôvod svojej žiadosti — výrobca si ho prečíta.",
+        "not_your_move": "Na rade je druhá strana.",
+        "too_many_rounds": "Toto vyjednávanie má príliš veľa kôl — vytvorte novú žiadosť.",
+        "move_empty": "Pridajte cenu alebo komentár.",
+        "nothing_to_accept": "Od druhej strany nie je k dispozícii žiadna ponuka na prijatie.",
+        "already_decided": "Toto vyjednávanie je už uzavreté.",
+        "reason_required": "Stručne uveďte dôvod.",
+        "countries_too_many": "Príliš veľa krajín.",
+        "country_invalid_list": "Skontrolujte kódy krajín.",
+        "date_invalid": "Skontrolujte dátum.",
+        "forbidden": "Na toto nemáte oprávnenie.",
+        "unauth": "Prihláste sa znova."
+      },
+      "periodFrom": "od {from}",
+      "periodTo": "do {to}"
     }
   },
   "scanner": {
@@ -6523,7 +6685,15 @@
       "SELLER_COUNTRIES_DECIDED": "Rozhodnutie o krajinách predajcu",
       "OFFER_EXPORT_HOLD": "Ponuka pozastavená pravidlami krajín",
       "OFFER_COUNTRY_TERMS_SET": "Podmienky ponuky pre krajinu boli aktualizované",
-      "OFFER_COUNTRY_TERMS_CLEARED": "Podmienky ponuky pre krajinu boli odstránené"
+      "OFFER_COUNTRY_TERMS_CLEARED": "Podmienky ponuky pre krajinu boli odstránené",
+      "WHOLESALE_PRICE_SET": "Riadok veľkoobchodnej ceny bol uložený",
+      "WHOLESALE_PRICE_REMOVED": "Riadok veľkoobchodnej ceny bol odstránený",
+      "WHOLESALE_RRP_SET": "Odporúčaná maloobchodná cena bola nastavená",
+      "PRICE_REQUEST_OPENED": "Požiadané o špeciálnu cenu",
+      "PRICE_REQUEST_ROUND": "Špeciálna cena — protiponuka",
+      "PRICE_REQUEST_ACCEPTED": "Špeciálna cena bola dohodnutá",
+      "PRICE_REQUEST_REJECTED": "Špeciálna cena bola zamietnutá",
+      "PRICE_REQUEST_WITHDRAWN": "Žiadosť o špeciálnu cenu bola stiahnutá"
     }
   },
   "cabinetTasks": {
@@ -6876,7 +7046,8 @@
       "no_file": "Vyberte súbor."
     },
     "selfDrivenHint": "Tento dodávateľ nemá portál na Trientes, preto si stavy objednávky vediete sami: zapíšte si dátum, ktorý vám poskytol, a označte zásielku pri odoslaní.",
-    "ruleBelow": "pod hranicou"
+    "ruleBelow": "pod hranicou",
+    "fromPriceList": "z cenníka"
   },
   "cabinetInterests": {
     "title": "Záujmy a trasy",
@@ -7667,7 +7838,8 @@
       "PASSPORT_VERSION_LOCKED": "Verzia pasu bola uzamknutá",
       "PASSPORT_RECALLED": "Bolo vyhlásené stiahnutie šarže",
       "PASSPORT_RECALL_LIFTED": "Stiahnutie šarže bolo zrušené",
-      "OFFER_PRICE_CHANGED": "Cena predajcu sa zmenila"
+      "OFFER_PRICE_CHANGED": "Cena predajcu sa zmenila",
+      "WHOLESALE_PRICE_CHANGED": "Veľkoobchodná cena sa zmenila"
     },
     "action": {
       "CREATE_TASK": "Vytvoriť úlohu",

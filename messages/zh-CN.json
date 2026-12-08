@@ -4311,6 +4311,28 @@
         "subject": "关于{file}的权利申诉已被支持 — 该文件将保持下线",
         "body": "一位版主查看了针对文件{file}的申诉并予以支持，因此该文件将继续不在页面上显示。原因：{reason}"
       }
+    },
+    "wholesale": {
+      "price_changed": {
+        "subject": "批发价已变更：{product}",
+        "body": "制造商已更新 {product} 的批发价目表。现有已达成的合同在到期日前仍然有效。"
+      },
+      "request_opened": {
+        "subject": "已请求特价：{product}",
+        "body": "{extra} 请求 {product} 的特价。"
+      },
+      "request_round": {
+        "subject": "特价 — 新报价：{product}",
+        "body": "对方已就 {product} 提出报价。轮到你了。"
+      },
+      "request_accepted": {
+        "subject": "特价已达成：{product}",
+        "body": "{product} 的特价 {extra} 已达成，并现作为单独的价格条目生效。"
+      },
+      "request_rejected": {
+        "subject": "特价已拒绝：{product}",
+        "body": "你对 {product} 的特价请求被拒绝。原因：{extra}"
+      }
     }
   },
   "captcha": {
@@ -5961,6 +5983,146 @@
       "linkHint": "可核验此证书的页面。我们的文件仅证明你已上传它。",
       "countries": "适用国家",
       "countriesHint": "若该标志适用于所有地区则留空——CE 证书不会列出 27 个国家。"
+    },
+    "wholesale": {
+      "heading": "批发价目表",
+      "selfHeading": "你在制造商处的价格",
+      "viewOnly": "你可以查看价目表，但修改它需要“价格和返现”权限。",
+      "intro": "层级自最具体向下生效：个别合同优先于经销商价格，经销商价格优先于国家价格，国家价格优先于基础价格。价目表是文档，不是付款——资金在平台之外结算。",
+      "empty": "尚无价格条目。",
+      "add": "添加价格条目",
+      "edit": "编辑",
+      "remove": "移除",
+      "removeConfirm": "移除—请再次点击",
+      "save": "保存",
+      "cancel": "取消",
+      "rowPrice": "{price, number} {currency} / {unit}",
+      "rowDiscount": "−{percent}%",
+      "fromQty": "从 {qty} 起",
+      "period": "{from} — {to}",
+      "fromRequest": "在特别价格谈判中达成一致。",
+      "negotiatedLocked": "已协商的行—不可手动编辑",
+      "buyer": "卖家",
+      "buyerPick": "选择卖家",
+      "buyerNone": "暂无可选卖家：单独合同比适用于那些已有理由向你采购的卖家——对此护照的要约、已批准的请求或你经销商列表中的位置。",
+      "price": "价格",
+      "currency": "货币",
+      "discount": "折扣，%",
+      "discountHint": "填写价格或折扣其一，不可同时填写。折扣将应用于下一条更不具体且包含价格的行——因此更改基础价格时，经销折扣会随之生效。",
+      "minQty": "起始数量",
+      "country": "国家（ISO 代码）",
+      "countryHint": "留空表示任意国家。",
+      "validFrom": "生效自",
+      "validTo": "生效至",
+      "datesHint": "带日期的行优先于无日期的行——这就是临时促销的工作方式。开始更晚的行会从今天起告知卖家，并自其开始日期起生效。",
+      "note": "备注",
+      "rrpTitle": "建议零售价",
+      "rrpHint": "仅作为参考显示给你的卖家。零售价由卖家自行设定，平台不作监管。买家永远看不到该数值。",
+      "rrpPrice": "建议价格",
+      "rrpSave": "保存建议价格",
+      "requestsTitle": "特别价格谈判",
+      "requestsEmpty": "暂无谈判。",
+      "selfQty": "数量",
+      "selfCountry": "销售国家",
+      "selfCountryAny": "未指定",
+      "selfPrice": "{price, number} {currency} / {unit}",
+      "selfNoRows": "制造商尚未发布该商品的批发价目表。",
+      "selfNoPrice": "没有适用于该数量和国家的价格行。",
+      "selfPaymentNote": "这是制造商的批发价。付款在平台外进行；采购订单仅记录已达成的约定。",
+      "chainPrice": "{price, number} {currency} — {level}",
+      "chainDiscount": "−{percent}% ({level}) = {result, number}",
+      "selfUnusable": "无法应用的折扣行：{count}。它们需要在其下方有一条价格行。",
+      "selfRrp": "建议零售价：{price, number} {currency}",
+      "selfRrpHint": "来自制造商的参考。你可自行设置零售价。",
+      "selfLevels": "你可见的所有价级",
+      "selfRequests": "特价谈判",
+      "selfRequestsEmpty": "尚无谈判。",
+      "askOpen": "申请特价",
+      "askNoRight": "申请特价需要供货权限。",
+      "askAlreadyOpen": "此商品你已有进行中的谈判。",
+      "askQtyField": "数量",
+      "askUntilField": "需要至",
+      "askPriceField": "你要求的价格",
+      "askNoteField": "原因（制造商可见）",
+      "askSend": "发送请求",
+      "askQty": "{qty} 件",
+      "askUntil": "至 {date}",
+      "status": {
+        "OPEN": "进行中",
+        "ACCEPTED": "已同意",
+        "REJECTED": "已拒绝",
+        "WITHDRAWN": "已撤回"
+      },
+      "side": {
+        "BUYER": "卖方",
+        "OWNER": "制造商"
+      },
+      "roundPrice": "{price, number} {currency}",
+      "acceptedNote": "已同意。现作为单独的价格行生效。签名将以含作者与时间的记录行保存：平台不会写入区块链。",
+      "closedReason": "原因：{reason}",
+      "waitingOther": "正在等待对方。",
+      "accept": "接受 {price, number} {currency}",
+      "counter": "出价",
+      "offerPrice": "你的价格",
+      "offerQty": "数量",
+      "offerNote": "备注",
+      "sendOffer": "发送出价",
+      "reject": "拒绝",
+      "rejectReason": "原因（对方可见）",
+      "withdraw": "撤回",
+      "withdrawNote": "备注（可选）",
+      "scope": {
+        "ALL": {
+          "label": "所有有权购买的人",
+          "hint": "基础级别：适用于任何被允许向你购买的卖家。"
+        },
+        "DEALERS": {
+          "label": "经销商",
+          "hint": "仅限你的经销商名单中的公司。"
+        },
+        "COMPANY": {
+          "label": "单个卖家",
+          "hint": "单独合同。只有你和该卖家可见。"
+        }
+      },
+      "error": {
+        "scope_invalid": "为此行选择一个级别。",
+        "buyer_required": "单独合同需要卖家。",
+        "buyer_unexpected": "通用行不面向单个指名卖家。",
+        "buyer_is_self": "那是你自己的公司。",
+        "buyer_unknown": "该公司不可用。",
+        "country_invalid": "使用两位字母的国家代码，或留空。",
+        "qty_invalid": "将数量阈值填写为数字。",
+        "amount_required": "填写价格或折扣其一。",
+        "amount_conflict": "只能填价格或折扣之一，不能同时填写。",
+        "price_invalid": "以数字填写价格。",
+        "currency_invalid": "从列表中选择一种货币。",
+        "discount_invalid": "输入0.1%到90%之间的折扣。",
+        "unit_invalid": "从列表中选择一个单位。",
+        "dates_backwards": "检查日期：结束不能早于开始。",
+        "too_many_rows": "此价目表已满。",
+        "row_unknown": "该价格行已不存在。",
+        "row_negotiated": "已达成的行不能手动编辑——删除它以结束合同。",
+        "not_steward": "只有此护照的制造商维护其价目表。",
+        "not_found": "未找到。",
+        "no_steward": "此护照没有所有者，因此没有可查询的价目表。",
+        "not_allowed": "请先向制造商申请销售权限。",
+        "already_open": "你已就此商品有一个进行中的谈判。",
+        "note_required": "说明你的请求原因——制造商会看到。",
+        "not_your_move": "轮到对方行动。",
+        "too_many_rounds": "此谈判回合过多——请发起新的请求。",
+        "move_empty": "添加价格或评论。",
+        "nothing_to_accept": "对方没有可供接受的报价。",
+        "already_decided": "此谈判已关闭。",
+        "reason_required": "简要说明原因。",
+        "countries_too_many": "国家数量过多。",
+        "country_invalid_list": "检查国家代码。",
+        "date_invalid": "检查日期。",
+        "forbidden": "你没有此操作的权限。",
+        "unauth": "请重新登录。"
+      },
+      "periodFrom": "自 {from}",
+      "periodTo": "截至 {to}"
     }
   },
   "scanner": {
@@ -6523,7 +6685,15 @@
       "SELLER_COUNTRIES_DECIDED": "卖家国家决策",
       "OFFER_EXPORT_HOLD": "因国家规则已暂停报价",
       "OFFER_COUNTRY_TERMS_SET": "报价的国家条款已更新",
-      "OFFER_COUNTRY_TERMS_CLEARED": "报价的国家条款已删除"
+      "OFFER_COUNTRY_TERMS_CLEARED": "报价的国家条款已删除",
+      "WHOLESALE_PRICE_SET": "批发价格行已保存",
+      "WHOLESALE_PRICE_REMOVED": "批发价格行已移除",
+      "WHOLESALE_RRP_SET": "建议零售价已设置",
+      "PRICE_REQUEST_OPENED": "已请求特价",
+      "PRICE_REQUEST_ROUND": "特价——还价",
+      "PRICE_REQUEST_ACCEPTED": "特价已同意",
+      "PRICE_REQUEST_REJECTED": "特价已拒绝",
+      "PRICE_REQUEST_WITHDRAWN": "特价请求已撤回"
     }
   },
   "cabinetTasks": {
@@ -6876,7 +7046,8 @@
       "no_file": "请选择文件。"
     },
     "selfDrivenHint": "该供应商在 Trientes 上没有门户，因此订单状态由你自行维护：记下他们提供的日期，并在发货时进行标记。",
-    "ruleBelow": "低于阈值"
+    "ruleBelow": "低于阈值",
+    "fromPriceList": "来自价目表"
   },
   "cabinetInterests": {
     "title": "兴趣与路线",
@@ -7667,7 +7838,8 @@
       "PASSPORT_VERSION_LOCKED": "护照版本已锁定",
       "PASSPORT_RECALLED": "已发布批次召回",
       "PASSPORT_RECALL_LIFTED": "批次召回已解除",
-      "OFFER_PRICE_CHANGED": "卖方价格已变更"
+      "OFFER_PRICE_CHANGED": "卖方价格已变更",
+      "WHOLESALE_PRICE_CHANGED": "批发价已更改"
     },
     "action": {
       "CREATE_TASK": "创建任务",

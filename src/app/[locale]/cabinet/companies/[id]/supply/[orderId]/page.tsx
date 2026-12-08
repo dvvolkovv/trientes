@@ -140,6 +140,9 @@ export default async function SupplyOrderPage({
             receivedQty: l.receivedQty,
             price: l.price,
             unit: l.unit,
+            // Цена подставлена по оптовому прайсу производителя (слайс EQ, ТЗ 18 п.4):
+            // товаровед должен видеть не только число, но и откуда оно.
+            fromPriceList: l.fromPriceList,
           })),
           docs: order.docs.map((doc) => ({ name: doc.name, filename: doc.filename, side: doc.side })),
         }}

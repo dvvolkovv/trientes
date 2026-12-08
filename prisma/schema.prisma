@@ -179,6 +179,10 @@ model User {
   sellerAccessRequests     SellerAccessRequest[]    @relation("SellerAccessRequester")
   sellerAccessDecisions    SellerAccessRequest[]    @relation("SellerAccessDecider")
   dealersAdded             CompanyDealer[]          @relation("DealerAddedBy")
+  wholesaleAuthored        WholesalePrice[]         @relation("WholesaleAuthor")
+  priceRequestsMade        PriceRequest[]           @relation("PriceRequestAuthor")
+  priceRequestsDecided     PriceRequest[]           @relation("PriceRequestDecider")
+  priceRoundsAuthored      PriceRequestRound[]      @relation("PriceRoundAuthor")
   productMemberInvites     ProductMemberInvite[]    @relation("ProductMemberInviteTarget")
   productMemberInvitesSent ProductMemberInvite[]    @relation("ProductMemberInviteAuthor")
   productMembersInvited    ProductMember[]          @relation("ProductMemberInviter")
@@ -1288,6 +1292,10 @@ model Company {
   /// фиате. Приход из кассы строкой операции не дублируется — у числа один автор.
   accessRequests   SellerAccessRequest[]    @relation("SellerAccessApplicant")
   dealerList       CompanyDealer[]          @relation("DealerListOwner")
+  wholesaleSet     WholesalePrice[]         @relation("WholesaleOwner")
+  wholesaleGot     WholesalePrice[]         @relation("WholesaleBuyer")
+  priceAsked       PriceRequest[]           @relation("PriceRequestBuyer")
+  priceAskedOf     PriceRequest[]           @relation("PriceRequestOwner")
   dealerFor        CompanyDealer[]          @relation("DealerListMember")
   cryptoAddresses  CompanyCryptoAddress[]
   cryptoOperations CompanyCryptoOperation[]
@@ -2796,6 +2804,15 @@ model Product {
   /// не в предложении.
   originCountry String?
 
+  /// Рекомендованная розничная цена (ТЗ WPP 18, слайс EQ). Видна **только продавцу** как
+  /// ориентир: навязывать розничную цену производитель не вправе (открытый вопрос самого
+  /// ТЗ), а покупателю «цена 120, продают за 90» читалось бы как обещанная скидка,
+  /// которой никто не давал. Платформа её не контролирует — решение EF не меняется.
+  /// Задаёт её тот же, кто ведёт прайс (`pricing: EDIT` стюарда), а не блок паспорта:
+  /// это цена, а не описание вещи.
+  rrpPrice    Decimal? @db.Decimal(18, 2)
+  rrpCurrency String?
+
   /// Снят с производства (ТЗ WPP 12.3, слайс DV). **Предложения продавцов это не гасит**:
   /// торговать остатками законно, и гаси их — продавец с полным складом потерял бы товар
   /// по слову производителя, который ему ничего не возмещает. Свободное поле: строка на
@@ -2912,6 +2929,8 @@ model Product {
   blockApprovers ProductBlockApprover[]
   blockChanges   ProductBlockChange[]
   blockVersions  ProductBlockVersion[]
+  wholesale      WholesalePrice[]
+  priceRequests  PriceRequest[]
 
   @@index([category, createdAt])
   @@index([ownerCompanyId])
@@ -3924,6 +3943,13 @@ model SupplyOrderLine {
   price Decimal? @db.Decimal(18, 2)
   unit  String   @default("pcs")
   note  String?
+
+  /// Цена подставлена по оптовому прайсу производителя (ТЗ WPP 18 п.4, слайс EQ) — ссылка
+  /// и есть ответ «почему такая цена». Снимок, как ставка кэшбэка в строке чека CK: строка
+  /// прайса потом меняется, а цена заказа нет, поэтому связь рвётся (`SetNull`), а не
+  /// каскадит.
+  wholesalePriceId String?
+  wholesalePrice   WholesalePrice? @relation("SupplyLineWholesale", fields: [wholesalePriceId], references: [id], onDelete: SetNull)
 
   createdAt DateTime @default(now())
 
@@ -6200,4 +6226,164 @@ model CountryProfile {
   updatedAt DateTime @updatedAt
 
   @@index([active, country])
+}
+
+/// Область действия строки оптового прайса (ТЗ WPP 18, слайс EQ). Групп продавцов помимо
+/// списка дилеров (`CompanyDealer`, EF) не заводим: вторая ось членства разошлась бы с
+/// первой.
+enum WholesaleScope {
+  /// Всем, кто вправе покупать у производителя.
+  ALL
+  /// Только предприятиям из списка дилеров производителя.
+  DEALERS
+  /// Названному продавцу — индивидуальный договор; видят его двое (так в ТЗ).
+  COMPANY
+}
+
+/// Строка оптового прайса производителя. Уровни ТЗ (база, страна, дилеры, ступень по
+/// объёму, индивидуальный договор, временная акция) — **одна** таблица: пять таблиц под
+/// пять строк таблицы ТЗ разошлись бы в правиле выбора, а правило тут одно и оно весь
+/// смысл раздела (`src/lib/products/wholesale.ts`).
+///
+/// Прайс — документ, а не платёж: он говорит, по какой цене производитель готов продать,
+/// а деньги идут мимо нас (та же развилка, что у заказа поставщику BI и чека кассы CK).
+model WholesalePrice {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  /// Кто задал строку — стюард паспорта на момент записи. Хранится, чтобы прайс не
+  /// достался следующему хозяину карточки мира молча: смена хозяина это другое решение.
+  ownerCompanyId String
+  ownerCompany   Company @relation("WholesaleOwner", fields: [ownerCompanyId], references: [id], onDelete: Cascade)
+
+  scope          WholesaleScope @default(ALL)
+  /// Названный продавец при `scope = COMPANY`. Каскад: ушло предприятие — ушёл и его
+  /// индивидуальный договор, предъявлять его больше некому.
+  buyerCompanyId String?
+  buyerCompany   Company?       @relation("WholesaleBuyer", fields: [buyerCompanyId], references: [id], onDelete: Cascade)
+
+  /// Страна продажи, ISO alpha-2. Пусто — любая.
+  country String?
+  /// Ступень по объёму: строка применяется от этого количества.
+  minQty  Decimal @default(0) @db.Decimal(18, 3)
+
+  /// **Либо** цена, **либо** скидка процентом — у числа один автор. Процент применяется к
+  /// результату разрешения остального прайса (следующей по конкретности строке с ценой),
+  /// поэтому правка базовой цены тянет за собой дилерскую, как и хотел ТЗ. Процент без
+  /// строки с ценой ниже неприменим, и это сказано словами, а не скрыто нулём (правило BD).
+  price           Decimal? @db.Decimal(18, 2)
+  currency        String?
+  discountPercent Decimal? @db.Decimal(5, 2)
+
+  unit String @default("pcs")
+
+  /// Срок. `validFrom` в будущем — цена объявлена заранее: весть продавцам уходит сегодня,
+  /// а действует она позже (пункт 5 ТЗ). Строка со сроком считается конкретнее бессрочной:
+  /// временная акция и должна побеждать базу.
+  validFrom DateTime?
+  validTo   DateTime?
+
+  note String?
+
+  /// Строка родилась из согласования особой цены — тогда её не правят руками: правка
+  /// переписала бы то, под чем обе стороны подписались.
+  requestId String?       @unique
+  request   PriceRequest? @relation(fields: [requestId], references: [id], onDelete: SetNull)
+
+  createdById String?
+  createdBy   User?   @relation("WholesaleAuthor", fields: [createdById], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  supplyLines SupplyOrderLine[] @relation("SupplyLineWholesale")
+
+  @@index([productId, scope])
+  @@index([buyerCompanyId])
+  @@index([ownerCompanyId])
+}
+
+/// Согласование особой цены (ТЗ WPP 18, шаги 1–3).
+enum PriceRequestStatus {
+  /// Ждёт ответа другой стороны — чьего именно, говорит сторона последнего раунда.
+  OPEN
+  /// Условия приняты: заведена строка прайса `scope = COMPANY`.
+  ACCEPTED
+  REJECTED
+  /// Продавец отозвал просьбу.
+  WITHDRAWN
+}
+
+enum PriceSide {
+  BUYER
+  OWNER
+}
+
+/// Торг об особой цене: раунды, а не переписка. Третьей модели непрочитанного не заводим
+/// (разбор BP/BQ) — каждый раунд строка с автором и временем, а принятие заводит строку
+/// прайса, то есть итог торга становится ценой, а не словами в чате.
+model PriceRequest {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  /// Кто просит.
+  buyerCompanyId String
+  buyerCompany   Company @relation("PriceRequestBuyer", fields: [buyerCompanyId], references: [id], onDelete: Cascade)
+  /// Кого просят — стюард паспорта на момент просьбы.
+  ownerCompanyId String
+  ownerCompany   Company @relation("PriceRequestOwner", fields: [ownerCompanyId], references: [id], onDelete: Cascade)
+
+  /// Чего просят: количество, страны, срок (шаг 1 ТЗ).
+  qty       Decimal?  @db.Decimal(18, 3)
+  countries String[]
+  validTo   DateTime?
+
+  status PriceRequestStatus @default(OPEN)
+
+  /// Сторона, которая сделала последний ход: ответа ждут **от другой**.
+  lastSide PriceSide @default(BUYER)
+
+  decidedAt      DateTime?
+  decidedById    String?
+  decidedBy      User?     @relation("PriceRequestDecider", fields: [decidedById], references: [id], onDelete: SetNull)
+  /// Причина отказа — её читает другая сторона.
+  decisionReason String?   @db.Text
+
+  createdById String?
+  createdBy   User?   @relation("PriceRequestAuthor", fields: [createdById], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  rounds PriceRequestRound[]
+  result WholesalePrice?
+
+  @@index([productId, status])
+  @@index([buyerCompanyId, status])
+  @@index([ownerCompanyId, status])
+}
+
+/// Один ход торга. Строки не правятся и не удаляются: по ним читается, кто что предлагал
+/// (журналы проекта неизменяемы).
+model PriceRequestRound {
+  id        String       @id @default(cuid())
+  requestId String
+  request   PriceRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+
+  side PriceSide
+
+  price    Decimal?  @db.Decimal(18, 2)
+  currency String?
+  qty      Decimal?  @db.Decimal(18, 3)
+  validTo  DateTime?
+  note     String?   @db.Text
+
+  authorId String?
+  author   User?   @relation("PriceRoundAuthor", fields: [authorId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+
+  @@index([requestId, createdAt])
 }

@@ -4311,6 +4311,28 @@
         "subject": "La réclamation relative aux droits sur {file} a été confirmée — le fichier reste retiré",
         "body": "Un modérateur a examiné la réclamation concernant le fichier {file} et l'a confirmée, donc le fichier reste absent des pages. Raison : {reason}"
       }
+    },
+    "wholesale": {
+      "price_changed": {
+        "subject": "Prix de gros modifié : {product}",
+        "body": "Le fabricant a mis à jour la liste des prix de gros pour {product}. Les contrats convenus existants restent valables jusqu'à leur date de fin."
+      },
+      "request_opened": {
+        "subject": "Prix spécial demandé : {product}",
+        "body": "{extra} demande un prix spécial pour {product}."
+      },
+      "request_round": {
+        "subject": "Prix spécial — nouvelle offre : {product}",
+        "body": "L'autre partie a fait une offre pour {product}. C'est à votre tour."
+      },
+      "request_accepted": {
+        "subject": "Prix spécial convenu : {product}",
+        "body": "Le prix spécial {extra} pour {product} est convenu et s'applique désormais comme ligne de prix individuelle."
+      },
+      "request_rejected": {
+        "subject": "Prix spécial refusé : {product}",
+        "body": "Votre demande de prix spécial pour {product} a été refusée. Raison : {extra}"
+      }
     }
   },
   "captcha": {
@@ -5961,6 +5983,146 @@
       "linkHint": "Page où ce certificat peut être vérifié. Notre fichier prouve seulement que vous l’avez téléversé.",
       "countries": "Pays couverts",
       "countriesHint": "Laissez vide si la marque s’applique partout — un certificat CE ne répertorie pas 27 pays."
+    },
+    "wholesale": {
+      "heading": "Grille tarifaire de vente en gros",
+      "selfHeading": "Votre prix auprès du fabricant",
+      "viewOnly": "Vous pouvez consulter la grille tarifaire, mais sa modification nécessite l'autorisation pour les prix et le cashback.",
+      "intro": "Les niveaux s'appliquent du plus spécifique au plus général : un contrat individuel prévaut sur un tarif revendeur, un tarif revendeur prévaut sur un prix pays, un prix pays prévaut sur le prix de base. Une grille tarifaire est un document, pas un paiement — l'argent circule en dehors de la plateforme.",
+      "empty": "Aucune ligne de prix pour le moment.",
+      "add": "Ajouter une ligne de prix",
+      "edit": "Modifier",
+      "remove": "Supprimer",
+      "removeConfirm": "Supprimer — appuyez à nouveau",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "rowPrice": "{price, number} {currency} / {unit}",
+      "rowDiscount": "−{percent}%",
+      "fromQty": "à partir de {qty}",
+      "period": "{from} — {to}",
+      "fromRequest": "Convenu lors d'une négociation de prix spéciale.",
+      "negotiatedLocked": "Ligne convenue — non modifiable manuellement",
+      "buyer": "Vendeur",
+      "buyerPick": "Choisir un vendeur",
+      "buyerNone": "Aucun vendeur à choisir pour l'instant : un contrat individuel s'adresse à un vendeur qui a déjà une raison d'acheter chez vous — une offre sur ce passeport, une demande approuvée ou une place dans votre liste de revendeurs.",
+      "price": "Prix",
+      "currency": "Devise",
+      "discount": "Remise, %",
+      "discountHint": "Soit un prix, soit une remise, pas les deux. Une remise s'applique à la ligne suivante moins spécifique qui a un prix — ainsi, modifier le prix de base répercute le tarif revendeur.",
+      "minQty": "À partir de la quantité",
+      "country": "Pays (code ISO)",
+      "countryHint": "Laisser vide pour n'importe quel pays.",
+      "validFrom": "Valide à partir du",
+      "validTo": "Valide jusqu'au",
+      "datesHint": "Une ligne datée prévaut sur une ligne non datée — c'est ainsi que fonctionne une promotion temporaire. Une ligne qui commence plus tard est annoncée aux vendeurs aujourd'hui et s'applique à partir de sa propre date.",
+      "note": "Note",
+      "rrpTitle": "Prix de vente conseillé",
+      "rrpHint": "Affiché à vos vendeurs à titre indicatif uniquement. Le prix de vente au détail est fixé par le vendeur et la plateforme ne le contrôle pas. Les acheteurs ne voient jamais ce numéro.",
+      "rrpPrice": "Prix conseillé",
+      "rrpSave": "Enregistrer le prix conseillé",
+      "requestsTitle": "Négociations de prix spécial",
+      "requestsEmpty": "Aucune négociation pour le moment.",
+      "selfQty": "Quantité",
+      "selfCountry": "Pays de vente",
+      "selfCountryAny": "Non spécifié",
+      "selfPrice": "{price, number} {currency} / {unit}",
+      "selfNoRows": "Le fabricant n'a pas publié de grille tarifaire de vente en gros pour cet article.",
+      "selfNoPrice": "Aucune ligne de prix ne s'applique à cette quantité et ce pays.",
+      "selfPaymentNote": "Il s'agit du prix de gros du fabricant. Le paiement s'effectue en dehors de la plateforme ; un bon de commande enregistre ce qui a été convenu.",
+      "chainPrice": "{price, number} {currency} — {level}",
+      "chainDiscount": "−{percent}% ({level}) = {result, number}",
+      "selfUnusable": "Lignes de remise ne pouvant pas être appliquées : {count}. Elles nécessitent une ligne de prix en dessous d'elles.",
+      "selfRrp": "Prix de vente au détail conseillé : {price, number} {currency}",
+      "selfRrpHint": "Une référence du fabricant. Vous fixez votre propre prix de vente au détail.",
+      "selfLevels": "Tous les niveaux de prix que vous pouvez voir",
+      "selfRequests": "Négociations de prix spécial",
+      "selfRequestsEmpty": "Aucune négociation pour le moment.",
+      "askOpen": "Demander un prix spécial",
+      "askNoRight": "Demander un prix spécial nécessite la permission d'approvisionnement.",
+      "askAlreadyOpen": "Vous avez déjà une négociation en cours sur cet article.",
+      "askQtyField": "Quantité",
+      "askUntilField": "Nécessaire jusqu'au",
+      "askPriceField": "Prix demandé",
+      "askNoteField": "Pourquoi (le fabricant lit ceci)",
+      "askSend": "Envoyer la demande",
+      "askQty": "{qty} unités",
+      "askUntil": "jusqu'au {date}",
+      "status": {
+        "OPEN": "Ouvert",
+        "ACCEPTED": "Convenu",
+        "REJECTED": "Refusé",
+        "WITHDRAWN": "Retiré"
+      },
+      "side": {
+        "BUYER": "Vendeur",
+        "OWNER": "Fabricant"
+      },
+      "roundPrice": "{price, number} {currency}",
+      "acceptedNote": "Convenu. Cela s'applique désormais comme une ligne de prix individuelle. Les signatures sont enregistrées sous forme de lignes avec l'auteur et l'heure : la plateforme n'écrit pas sur une blockchain.",
+      "closedReason": "Raison : {reason}",
+      "waitingOther": "En attente de l'autre partie.",
+      "accept": "Accepter {price, number} {currency}",
+      "counter": "Faire une offre",
+      "offerPrice": "Votre prix",
+      "offerQty": "Quantité",
+      "offerNote": "Commentaire",
+      "sendOffer": "Envoyer l'offre",
+      "reject": "Refuser",
+      "rejectReason": "Raison (l'autre partie la lira)",
+      "withdraw": "Retirer",
+      "withdrawNote": "Commentaire (optionnel)",
+      "scope": {
+        "ALL": {
+          "label": "Tous les acheteurs potentiels",
+          "hint": "Le niveau de base : s'applique à tout vendeur autorisé à vous acheter."
+        },
+        "DEALERS": {
+          "label": "Revendeurs",
+          "hint": "Uniquement les entreprises de votre liste de revendeurs."
+        },
+        "COMPANY": {
+          "label": "Un vendeur",
+          "hint": "Un contrat individuel. Seuls vous et ce vendeur pouvez le voir."
+        }
+      },
+      "error": {
+        "scope_invalid": "Choisissez un niveau pour cette ligne.",
+        "buyer_required": "Un contrat individuel nécessite un vendeur.",
+        "buyer_unexpected": "Une ligne générale n'est pas destinée à un seul vendeur désigné.",
+        "buyer_is_self": "C'est votre propre entreprise.",
+        "buyer_unknown": "Cette entreprise n'est pas disponible.",
+        "country_invalid": "Utilisez un code pays à deux lettres, ou laissez vide.",
+        "qty_invalid": "Entrez le seuil de quantité sous forme de nombre.",
+        "amount_required": "Entrez soit un prix, soit une remise.",
+        "amount_conflict": "Soit un prix, soit une remise, mais pas les deux.",
+        "price_invalid": "Entrez le prix sous forme de nombre.",
+        "currency_invalid": "Choisissez une devise dans la liste.",
+        "discount_invalid": "Entrez une remise entre 0,1 et 90 pour cent.",
+        "unit_invalid": "Choisissez une unité dans la liste.",
+        "dates_backwards": "Vérifiez les dates : la fin ne peut pas être antérieure au début.",
+        "too_many_rows": "Cette liste de prix est pleine.",
+        "row_unknown": "Cette ligne de prix n'existe plus.",
+        "row_negotiated": "Une ligne négociée ne se modifie pas manuellement — supprimez-la pour mettre fin au contrat.",
+        "not_steward": "Seul le fabricant de ce passeport gère sa liste de prix.",
+        "not_found": "Introuvable.",
+        "no_steward": "Ce passeport n'a pas de propriétaire, il n'y a donc pas de liste de prix à consulter.",
+        "not_allowed": "Demandez d'abord l'autorisation de vendre au fabricant.",
+        "already_open": "Vous avez déjà une négociation en cours sur cet article.",
+        "note_required": "Indiquez pourquoi vous demandez — le fabricant le lira.",
+        "not_your_move": "C'est au tour de l'autre partie.",
+        "too_many_rounds": "Cette négociation comporte trop d'allers-retours — commencez une nouvelle demande.",
+        "move_empty": "Ajoutez un prix ou un commentaire.",
+        "nothing_to_accept": "Il n'y a aucune offre de l'autre partie à accepter.",
+        "already_decided": "Cette négociation est déjà fermée.",
+        "reason_required": "Indiquez brièvement la raison.",
+        "countries_too_many": "Trop de pays.",
+        "country_invalid_list": "Vérifiez les codes pays.",
+        "date_invalid": "Vérifiez la date.",
+        "forbidden": "Vous n'avez pas la permission d'effectuer cela.",
+        "unauth": "Veuillez vous reconnecter."
+      },
+      "periodFrom": "du {from}",
+      "periodTo": "jusqu'au {to}"
     }
   },
   "scanner": {
@@ -6523,7 +6685,15 @@
       "SELLER_COUNTRIES_DECIDED": "Décision concernant les pays du vendeur",
       "OFFER_EXPORT_HOLD": "Offre mise en pause par les règles relatives aux pays",
       "OFFER_COUNTRY_TERMS_SET": "Conditions par pays de l'offre mises à jour",
-      "OFFER_COUNTRY_TERMS_CLEARED": "Conditions par pays de l'offre supprimées"
+      "OFFER_COUNTRY_TERMS_CLEARED": "Conditions par pays de l'offre supprimées",
+      "WHOLESALE_PRICE_SET": "Ligne de prix de gros enregistrée",
+      "WHOLESALE_PRICE_REMOVED": "Ligne de prix de gros supprimée",
+      "WHOLESALE_RRP_SET": "Prix de vente conseillé défini",
+      "PRICE_REQUEST_OPENED": "Prix spécial demandé",
+      "PRICE_REQUEST_ROUND": "Prix spécial — contre-proposition",
+      "PRICE_REQUEST_ACCEPTED": "Prix spécial accepté",
+      "PRICE_REQUEST_REJECTED": "Prix spécial refusé",
+      "PRICE_REQUEST_WITHDRAWN": "Demande de prix spécial retirée"
     }
   },
   "cabinetTasks": {
@@ -6876,7 +7046,8 @@
       "no_file": "Choisissez un fichier."
     },
     "selfDrivenHint": "Ce fournisseur n'a pas de portail sur Trientes, vous gérez donc vous-même les statuts de la commande : notez la date qu'ils vous ont donnée et marquez l'expédition à son départ.",
-    "ruleBelow": "sous le seuil"
+    "ruleBelow": "sous le seuil",
+    "fromPriceList": "du tarif"
   },
   "cabinetInterests": {
     "title": "Centres d’intérêt et itinéraires",
@@ -7667,7 +7838,8 @@
       "PASSPORT_VERSION_LOCKED": "Une version de passeport est verrouillée",
       "PASSPORT_RECALLED": "Un rappel de lot est déclaré",
       "PASSPORT_RECALL_LIFTED": "Un rappel de lot est levé",
-      "OFFER_PRICE_CHANGED": "Le prix d'un vendeur est modifié"
+      "OFFER_PRICE_CHANGED": "Le prix d'un vendeur est modifié",
+      "WHOLESALE_PRICE_CHANGED": "Prix de gros modifié"
     },
     "action": {
       "CREATE_TASK": "Créer une tâche",
@@ -7692,9 +7864,9 @@
     },
     "priority": {
       "LOW": "Faible",
-      "NORMAL": "Normal",
+      "NORMAL": "Normale",
       "HIGH": "Élevée",
-      "URGENT": "Urgent"
+      "URGENT": "Urgente"
     },
     "task": {
       "title": "Titre de la tâche",

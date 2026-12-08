@@ -4311,6 +4311,28 @@
         "subject": "{file} への権利申立ては認められました — ファイルは非表示のままです",
         "body": "モデレーターがファイル {file} への申立てを確認し、認めました。そのため、そのファイルはページから外れたままです。理由: {reason}"
       }
+    },
+    "wholesale": {
+      "price_changed": {
+        "subject": "卸売価格が変更されました: {product}",
+        "body": "メーカーが {product} の卸売価格表を更新しました。既存の合意済み契約は終了日まで有効です。"
+      },
+      "request_opened": {
+        "subject": "特別価格のリクエスト: {product}",
+        "body": "{extra} が {product} の特別価格をリクエストしています。"
+      },
+      "request_round": {
+        "subject": "特別価格 — 新しいオファー: {product}",
+        "body": "相手側から {product} に関するオファーがありました。あなたの対応待ちです。"
+      },
+      "request_accepted": {
+        "subject": "特別価格に合意しました: {product}",
+        "body": "{product} の特別価格 {extra} に合意し、個別価格ラインとして適用されます。"
+      },
+      "request_rejected": {
+        "subject": "特別価格が拒否されました: {product}",
+        "body": "{product} の特別価格リクエストが拒否されました。理由: {extra}"
+      }
     }
   },
   "captcha": {
@@ -5961,6 +5983,146 @@
       "linkHint": "この証明書を照会できるページ。弊社のファイルは、あなたがアップロードしたことのみを証明します。",
       "countries": "対象国",
       "countriesHint": "マークが全地域に適用される場合は空欄のままにしてください — CE証明は27か国を列挙しません。"
+    },
+    "wholesale": {
+      "heading": "卸売価格一覧",
+      "selfHeading": "製造元からの価格",
+      "viewOnly": "価格一覧を表示できますが、変更するには価格およびキャッシュバックの権限が必要です。",
+      "intro": "レベルは最も具体的なものから順に適用されます: 個別契約はディーラーレートに優先し、ディーラーレートは国別価格に優先し、国別価格は基本価格に優先します。価格一覧はドキュメントであり、決済ではありません — 資金移動はプラットフォーム外で行われます。",
+      "empty": "価格ラインはまだありません。",
+      "add": "価格ラインを追加",
+      "edit": "編集",
+      "remove": "削除",
+      "removeConfirm": "削除 — もう一度タップしてください",
+      "save": "保存",
+      "cancel": "キャンセル",
+      "rowPrice": "{price, number} {currency} / {unit}",
+      "rowDiscount": "−{percent}%",
+      "fromQty": "{qty} から",
+      "period": "{from} — {to}",
+      "fromRequest": "特別価格の交渉で合意済み。",
+      "negotiatedLocked": "合意済みのライン — 手動編集不可",
+      "buyer": "売り手",
+      "buyerPick": "売り手を選択",
+      "buyerNone": "選択できる売り手はまだありません: 個別契約は、このパスポート上のオファー、承認されたリクエスト、ディーラーリストへの登録など、すでに購入理由がある売り手に適用されます。",
+      "price": "価格",
+      "currency": "通貨",
+      "discount": "割引率, %",
+      "discountHint": "価格または割引のいずれかを設定します。割引は、価格が設定されている次に具体的でないラインに適用されます — そのため基本価格を変更するとディーラーレートにも反映されます。",
+      "minQty": "最小数量から",
+      "country": "国 (ISOコード)",
+      "countryHint": "すべての国に適用する場合は空欄にしてください。",
+      "validFrom": "有効期間開始",
+      "validTo": "有効期間終了",
+      "datesHint": "日付指定のあるラインは日付なしのものに優先します — これが期間限定プロモーションの仕組みです。開始日が未来のラインは本日売り手に予告され、指定の日付から適用されます。",
+      "note": "メモ",
+      "rrpTitle": "希望小売価格",
+      "rrpHint": "参考として販売者にのみ表示されます。小売価格は販売者が設定するものであり、プラットフォームが管理することはありません。購入者にこの数値が表示されることはありません。",
+      "rrpPrice": "希望価格",
+      "rrpSave": "希望価格を保存",
+      "requestsTitle": "特別価格の交渉",
+      "requestsEmpty": "交渉はまだありません。",
+      "selfQty": "数量",
+      "selfCountry": "販売国",
+      "selfCountryAny": "指定なし",
+      "selfPrice": "{price, number} {currency} / {unit}",
+      "selfNoRows": "メーカーはこの商品の卸売価格表を公開していません。",
+      "selfNoPrice": "この数量および国に適用される価格行はありません。",
+      "selfPaymentNote": "これはメーカーの卸売価格です。支払いはプラットフォーム外で行われ、合意内容が発注書に記録されます。",
+      "chainPrice": "{price, number} {currency} — {level}",
+      "chainDiscount": "−{percent}% ({level}) = {result, number}",
+      "selfUnusable": "適用できない割引行: {count}。下部に価格行が必要です。",
+      "selfRrp": "希望小売価格: {price, number} {currency}",
+      "selfRrpHint": "メーカーからの参考価格です。小売価格はご自身で設定します。",
+      "selfLevels": "表示可能なすべての価格レベル",
+      "selfRequests": "特別価格の交渉",
+      "selfRequestsEmpty": "交渉はまだありません。",
+      "askOpen": "特別価格を交渉する",
+      "askNoRight": "特別価格の交渉には供給権限が必要です。",
+      "askAlreadyOpen": "この商品に関する交渉は既に開始されています。",
+      "askQtyField": "数量",
+      "askUntilField": "希望期限",
+      "askPriceField": "希望価格",
+      "askNoteField": "理由（メーカーが確認します）",
+      "askSend": "リクエストを送信",
+      "askQty": "{qty} 個",
+      "askUntil": "{date} まで",
+      "status": {
+        "OPEN": "開始",
+        "ACCEPTED": "合意済み",
+        "REJECTED": "却下済み",
+        "WITHDRAWN": "取り下げ済み"
+      },
+      "side": {
+        "BUYER": "販売者",
+        "OWNER": "メーカー"
+      },
+      "roundPrice": "{price, number} {currency}",
+      "acceptedNote": "合意されました。個別価格行として適用されます。署名は作成者と日時を含む行として記録されます。プラットフォームがブロックチェーンに書き込むことはありません。",
+      "closedReason": "理由: {reason}",
+      "waitingOther": "相手の対応を待っています。",
+      "accept": "{price, number} {currency} で受諾",
+      "counter": "オファーを出す",
+      "offerPrice": "希望価格",
+      "offerQty": "数量",
+      "offerNote": "コメント",
+      "sendOffer": "オファーを送信",
+      "reject": "辞退",
+      "rejectReason": "理由（相手に表示されます）",
+      "withdraw": "取り下げる",
+      "withdrawNote": "コメント（任意）",
+      "scope": {
+        "ALL": {
+          "label": "購入可能な全員",
+          "hint": "基本レベル: あなたから購入が許可されているすべての販売者に適用されます。"
+        },
+        "DEALERS": {
+          "label": "ディーラー",
+          "hint": "ディーラーリストにある企業のみ。"
+        },
+        "COMPANY": {
+          "label": "特定の販売者1社",
+          "hint": "個別契約。あなたとその販売者のみが閲覧できます。"
+        }
+      },
+      "error": {
+        "scope_invalid": "この行のレベルを選択してください。",
+        "buyer_required": "個別契約には販売者の指定が必要です。",
+        "buyer_unexpected": "全般的な設定では特定販売者の指定はできません。",
+        "buyer_is_self": "それは自社です。",
+        "buyer_unknown": "その企業は利用できません。",
+        "country_invalid": "2文字の国コードを使用するか、空欄にしてください。",
+        "qty_invalid": "数量のしきい値を数値で入力してください。",
+        "amount_required": "価格または割引率のいずれかを入力してください。",
+        "amount_conflict": "価格または割引率のどちらか一方のみを入力してください。",
+        "price_invalid": "価格を数値で入力してください。",
+        "currency_invalid": "リストから通貨を選択してください。",
+        "discount_invalid": "0.1%から90%の間で割引率を入力してください。",
+        "unit_invalid": "リストから単位を選択してください。",
+        "dates_backwards": "日付を確認してください: 終了日を開始日より前にすることはできません。",
+        "too_many_rows": "この価格表は満杯です。",
+        "row_unknown": "その価格行は削除されました。",
+        "row_negotiated": "合意済みの行は手動で編集できません。契約を終了するには削除してください。",
+        "not_steward": "このパスポートの製造元のみが価格表を管理できます。",
+        "not_found": "見つかりません。",
+        "no_steward": "このパスポートには所有者がいないため、確認できる価格表がありません。",
+        "not_allowed": "最初に製造元へ販売許可を要求してください。",
+        "already_open": "この商品に対しては既に交渉が進行中です。",
+        "note_required": "理由を入力してください — メーカーが確認します。",
+        "not_your_move": "相手側のターンです。",
+        "too_many_rounds": "この交渉はラウンド数が多すぎます — 新しいリクエストを開始してください。",
+        "move_empty": "価格またはコメントを追加してください。",
+        "nothing_to_accept": "承諾できる相手からのオファーがありません。",
+        "already_decided": "この交渉は既に終了しています。",
+        "reason_required": "簡潔に理由を入力してください。",
+        "countries_too_many": "国が多すぎます。",
+        "country_invalid_list": "国コードを確認してください。",
+        "date_invalid": "日付を確認してください。",
+        "forbidden": "この操作を行う権限がありません。",
+        "unauth": "再度サインインしてください。"
+      },
+      "periodFrom": "{from} から",
+      "periodTo": "{to} まで"
     }
   },
   "scanner": {
@@ -6523,7 +6685,15 @@
       "SELLER_COUNTRIES_DECIDED": "販売国の決定",
       "OFFER_EXPORT_HOLD": "国別ルールによりオファーを一時停止",
       "OFFER_COUNTRY_TERMS_SET": "オファーの国別規約が更新されました",
-      "OFFER_COUNTRY_TERMS_CLEARED": "オファーの国別規約が削除されました"
+      "OFFER_COUNTRY_TERMS_CLEARED": "オファーの国別規約が削除されました",
+      "WHOLESALE_PRICE_SET": "卸売価格の行が保存されました",
+      "WHOLESALE_PRICE_REMOVED": "卸売価格の行が削除されました",
+      "WHOLESALE_RRP_SET": "希望小売り価格が設定されました",
+      "PRICE_REQUEST_OPENED": "特別価格がリクエストされました",
+      "PRICE_REQUEST_ROUND": "特別価格 — カウンターオファー",
+      "PRICE_REQUEST_ACCEPTED": "特別価格が合意されました",
+      "PRICE_REQUEST_REJECTED": "特別価格が辞退されました",
+      "PRICE_REQUEST_WITHDRAWN": "特別価格のリクエストが取り下げられました"
     }
   },
   "cabinetTasks": {
@@ -6876,7 +7046,8 @@
       "no_file": "ファイルを選択してください。"
     },
     "selfDrivenHint": "この仕入先にはTrientes上のポータルがないため、注文のステータスはあなたが自分で管理します：相手から伝えられた日付を書き留め、出荷されたらマークしてください。",
-    "ruleBelow": "しきい値未満"
+    "ruleBelow": "しきい値未満",
+    "fromPriceList": "価格表から"
   },
   "cabinetInterests": {
     "title": "関心とルート",
@@ -7667,7 +7838,8 @@
       "PASSPORT_VERSION_LOCKED": "パスポートのバージョンがロックされました",
       "PASSPORT_RECALLED": "ロットのリコールが宣言されました",
       "PASSPORT_RECALL_LIFTED": "ロットのリコールが解除されました",
-      "OFFER_PRICE_CHANGED": "出品価格が変更されました"
+      "OFFER_PRICE_CHANGED": "出品価格が変更されました",
+      "WHOLESALE_PRICE_CHANGED": "卸売価格が変更されました"
     },
     "action": {
       "CREATE_TASK": "タスクを作成",

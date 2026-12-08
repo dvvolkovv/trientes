@@ -41,6 +41,7 @@ let companyId = "";
 let adId = "";
 let productId = "";
 let variantId = "";
+let dealerCompanyId = "";
 let sessionToken = "";
 
 test.beforeAll(async () => {
@@ -178,6 +179,50 @@ test.beforeAll(async () => {
       returnPolicy: "Возврат в течение тридцати дней без объяснения причин",
     },
   });
+  // Оптовый прайс и торг об особой цене (слайс EQ): у строк длинные подписи уровня, а у
+  // карточки торга — обоснование словами; свёрнутую форму мерить бессмысленно (находка CC),
+  // поэтому в посеве лежат уже заведённые строки и живой торг.
+  const buyerCo = await prisma.company.create({
+    data: {
+      ownerUserId: user.id,
+      legalName: `E2E hscroll dealer s.r.o. ${suffix}`,
+      displayName: "E2E hscroll дилер",
+      status: "APPROVED",
+      city: "Praha",
+      countryCode: "CZ",
+    },
+  });
+  dealerCompanyId = buyerCo.id;
+  await prisma.productOffer.create({
+    data: { companyId: buyerCo.id, productId: product.id, price: 25, currency: "EUR", unit: "pcs", status: "ACTIVE" },
+  });
+  await prisma.wholesalePrice.createMany({
+    data: [
+      { productId: product.id, ownerCompanyId: company.id, scope: "ALL", price: 60, currency: "EUR", unit: "pcs", note: "Базовая оптовая цена при любом объёме" },
+      { productId: product.id, ownerCompanyId: company.id, scope: "ALL", country: "CH", price: 65, currency: "EUR", unit: "pcs", validFrom: new Date("2026-12-01"), validTo: new Date("2027-12-31"), note: "Швейцария: отдельная цена из-за сертификации" },
+      { productId: product.id, ownerCompanyId: company.id, scope: "DEALERS", discountPercent: 5, unit: "pcs", note: "Авторизованным дилерам" },
+      { productId: product.id, ownerCompanyId: company.id, scope: "COMPANY", buyerCompanyId: buyerCo.id, minQty: 500, price: 52, currency: "EUR", unit: "pcs", validTo: new Date("2027-06-30") },
+    ],
+  });
+  await prisma.product.update({ where: { id: product.id }, data: { rrpPrice: 120, rrpCurrency: "EUR" } });
+  await prisma.priceRequest.create({
+    data: {
+      productId: product.id,
+      buyerCompanyId: buyerCo.id,
+      ownerCompanyId: company.id,
+      qty: 2000,
+      countries: ["CZ", "DE"],
+      validTo: new Date("2027-06-30"),
+      lastSide: "OWNER",
+      rounds: {
+        create: [
+          { side: "BUYER", price: 40, currency: "EUR", qty: 2000, note: "Берём две тысячи штук на годовую программу и просим сорок евро за штуку." },
+          { side: "OWNER", price: 46, currency: "EUR", qty: 2000, note: "Можем дать сорок шесть евро при двух тысячах штук до конца июня." },
+        ],
+      },
+    },
+  });
+
   sessionToken = randomBytes(24).toString("hex");
   await prisma.session.create({
     data: { sessionToken, userId: user.id, expires: new Date(Date.now() + 3600_000) },
@@ -190,6 +235,7 @@ test.afterAll(async () => {
   if (variantId) await prisma.product.delete({ where: { id: variantId } }).catch(() => {});
   if (productId) await prisma.product.delete({ where: { id: productId } }).catch(() => {});
   // Каскад уберёт предприятие, членство и сеанс вместе с записью.
+  if (dealerCompanyId) await prisma.company.delete({ where: { id: dealerCompanyId } }).catch(() => {});
   if (userId) await prisma.user.delete({ where: { id: userId } }).catch(() => {});
   await prisma.$disconnect();
 });

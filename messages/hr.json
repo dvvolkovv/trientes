@@ -4311,6 +4311,28 @@
         "subject": "Zahtjev za prava na {file} je potvrđen — datoteka ostaje uklonjena",
         "body": "Moderator je pregledao zahtjev za datoteku {file} i potvrdio ga, pa datoteka ostaje uklonjena sa stranica. Razlog: {reason}"
       }
+    },
+    "wholesale": {
+      "price_changed": {
+        "subject": "Promijenjena veleprodajna cijena: {product}",
+        "body": "Proizvođač je ažurirao veleprodajni cjenik za {product}. Postojeći ugovoreni ugovori ostaju valjani do isteka."
+      },
+      "request_opened": {
+        "subject": "Zatražena posebna cijena: {product}",
+        "body": "{extra} traži posebnu cijenu za {product}."
+      },
+      "request_round": {
+        "subject": "Posebna cijena — nova ponuda: {product}",
+        "body": "Druga strana poslala je ponudu za {product}. Vi ste na potezu."
+      },
+      "request_accepted": {
+        "subject": "Dogovorena posebna cijena: {product}",
+        "body": "Posebna cijena {extra} za {product} je dogovorena i sada vrijedi kao individualna cijena."
+      },
+      "request_rejected": {
+        "subject": "Odbijena posebna cijena: {product}",
+        "body": "Vaš zahtjev za posebnu cijenu za {product} je odbijen. Razlog: {extra}"
+      }
     }
   },
   "captcha": {
@@ -5961,6 +5983,146 @@
       "linkHint": "Stranica na kojoj se ovaj certifikat može provjeriti. Naša datoteka samo dokazuje da ste je prenijeli.",
       "countries": "Obuhvaćene zemlje",
       "countriesHint": "Ostavite prazno ako se oznaka primjenjuje posvuda — CE certifikat ne navodi 27 zemalja."
+    },
+    "wholesale": {
+      "heading": "Veleprodajni cjenik",
+      "selfHeading": "Vaša cijena od proizvođača",
+      "viewOnly": "Možete vidjeti cjenik, ali za njegovu izmjenu potrebna je dozvola za cijenu i povrat novca.",
+      "intro": "Razine se primjenjuju od najspecifičnije prema dolje: pojedinačni ugovor ima prednost pred distributerskom stopom, distributerska stopa pred cijenom za državu, a cijena za državu pred osnovnom cijenom. Cjenik je dokument, a ne plaćanje — novac se prenosi izvan platforme.",
+      "empty": "Još nema stavki cjenika.",
+      "add": "Dodaj stavku cjenika",
+      "edit": "Uredi",
+      "remove": "Ukloni",
+      "removeConfirm": "Ukloni — dodirnite ponovno",
+      "save": "Spremi",
+      "cancel": "Odustani",
+      "rowPrice": "{price, number} {currency} / {unit}",
+      "rowDiscount": "−{percent}%",
+      "fromQty": "od {qty}",
+      "period": "{from} — {to}",
+      "fromRequest": "Dogovoreno u posebnim pregovorima o cijeni.",
+      "negotiatedLocked": "Dogovorena stavka — ne uređuje se ručno",
+      "buyer": "Prodavatelj",
+      "buyerPick": "Odaberite prodavatelja",
+      "buyerNone": "Još nema prodavatelja za odabir: pojedinačni ugovor namijenjen je prodavatelju koji već ima razlog za kupnju od vas — ponudu na ovoj putovnici, odobreni zahtjev ili mjesto na vašem popisu distributera.",
+      "price": "Cijena",
+      "currency": "Valuta",
+      "discount": "Popust, %",
+      "discountHint": "Unesite cijenu ili popust, ne oboje. Popust se primjenjuje na sljedeću manje specifičnu stavku koja ima cijenu — tako da promjena osnovne cijene sa sobom nosi i distributersku stopu.",
+      "minQty": "Od količine",
+      "country": "Država (ISO kod)",
+      "countryHint": "Ostavite prazno za bilo koju državu.",
+      "validFrom": "Vrijedi od",
+      "validTo": "Vrijedi do",
+      "datesHint": "Stavka s datumom ima prednost pred stavkom bez datuma — tako funkcionira privremena promocija. Stavka koja počinje kasnije objavljuje se prodavateljima danas i primjenjuje se od vlastitog datuma.",
+      "note": "Napomena",
+      "rrpTitle": "Preporučena maloprodajna cijena",
+      "rrpHint": "Prikazuje se vašim prodavateljima samo kao preporuka. Maloprodajnu cijenu određuje prodavatelj i platforma je ne kontrolira. Kupci nikada ne vide ovaj broj.",
+      "rrpPrice": "Preporučena cijena",
+      "rrpSave": "Spremi preporučenu cijenu",
+      "requestsTitle": "Pregovori o posebnoj cijeni",
+      "requestsEmpty": "Još nema pregovora.",
+      "selfQty": "Količina",
+      "selfCountry": "Zemlja prodaje",
+      "selfCountryAny": "Nije navedeno",
+      "selfPrice": "{price, number} {currency} / {unit}",
+      "selfNoRows": "Proizvođač nije objavio veleprodajni cjenik za ovaj artikl.",
+      "selfNoPrice": "Nijedna razina cijene ne odnosi se na ovu količinu i zemlju.",
+      "selfPaymentNote": "Ovo je veleprodajna cijena proizvođača. Plaćanje se odvija izvan platforme; narudžbenica bilježi dogovoreno.",
+      "chainPrice": "{price, number} {currency} — {level}",
+      "chainDiscount": "−{percent}% ({level}) = {result, number}",
+      "selfUnusable": "Razine popusta koje se ne mogu primijeniti: {count}. Potrebna im je razina cijene ispod njih.",
+      "selfRrp": "Preporučena maloprodajna cijena: {price, number} {currency}",
+      "selfRrpHint": "Preporuka proizvođača. Svoju maloprodajnu cijenu postavljate sami.",
+      "selfLevels": "Sve razine cijena koje možete vidjeti",
+      "selfRequests": "Pregovori o posebnoj cijeni",
+      "selfRequestsEmpty": "Još nema pregovora.",
+      "askOpen": "Zatražite posebnu cijenu",
+      "askNoRight": "Traženje posebne cijene zahtijeva dopuštenje za opskrbu.",
+      "askAlreadyOpen": "Već imate otvorene pregovore za ovaj artikl.",
+      "askQtyField": "Količina",
+      "askUntilField": "Potrebno do",
+      "askPriceField": "Cijena koju tražite",
+      "askNoteField": "Razlog (proizvođač ovo čita)",
+      "askSend": "Pošaljite zahtjev",
+      "askQty": "{qty} kom.",
+      "askUntil": "do {date}",
+      "status": {
+        "OPEN": "Otvoreno",
+        "ACCEPTED": "Dogovoreno",
+        "REJECTED": "Odbijeno",
+        "WITHDRAWN": "Povučeno"
+      },
+      "side": {
+        "BUYER": "Prodavatelj",
+        "OWNER": "Proizvođač"
+      },
+      "roundPrice": "{price, number} {currency}",
+      "acceptedNote": "Dogovoreno. Sada se primjenjuje kao pojedinačna razina cijene. Potpisi se bilježe kao redak s autorom i vremenom: platforma ne zapisuje na blockchain.",
+      "closedReason": "Razlog: {reason}",
+      "waitingOther": "Čeka se druga strana.",
+      "accept": "Prihvati {price, number} {currency}",
+      "counter": "Dajte ponudu",
+      "offerPrice": "Vaša cijena",
+      "offerQty": "Količina",
+      "offerNote": "Komentar",
+      "sendOffer": "Pošalji ponudu",
+      "reject": "Odbij",
+      "rejectReason": "Razlog (druga strana ga vidi)",
+      "withdraw": "Povuci",
+      "withdrawNote": "Komentar (neobavezno)",
+      "scope": {
+        "ALL": {
+          "label": "Svi koji mogu kupiti",
+          "hint": "Osnovna razina: primjenjuje se na svakog prodavača koji ima dopuštenje kupovati od vas."
+        },
+        "DEALERS": {
+          "label": "Distributeri",
+          "hint": "Samo tvrtke s vašeg popisa distributera."
+        },
+        "COMPANY": {
+          "label": "Jedan prodavač",
+          "hint": "Pojedinačni ugovor. Vidite ga samo vi i taj prodavač."
+        }
+      },
+      "error": {
+        "scope_invalid": "Odaberite razinu za ovu stavku.",
+        "buyer_required": "Pojedinačni ugovor zahtijeva prodavača.",
+        "buyer_unexpected": "Opća stavka nije namijenjena jednom određenom prodavaču.",
+        "buyer_is_self": "To je vaša vlastita tvrtka.",
+        "buyer_unknown": "Ta tvrtka nije dostupna.",
+        "country_invalid": "Upotrijebite dvoslovnu oznaku države ili ostavite prazno.",
+        "qty_invalid": "Unesite prag količine kao broj.",
+        "amount_required": "Unesite cijenu ili popust.",
+        "amount_conflict": "Unesite cijenu ili popust, ne oboje.",
+        "price_invalid": "Unesite cijenu kao broj.",
+        "currency_invalid": "Odaberite valutu s popisa.",
+        "discount_invalid": "Unesite popust između 0,1 i 90 posto.",
+        "unit_invalid": "Odaberite jedinicu s popisa.",
+        "dates_backwards": "Provjerite datume: kraj ne može biti prije početka.",
+        "too_many_rows": "Ovaj cjenik je popunjen.",
+        "row_unknown": "Ta stavka cijene više ne postoji.",
+        "row_negotiated": "Dogovorena stavka ne uređuje se ručno — uklonite je kako biste raskinuli ugovor.",
+        "not_steward": "Samo proizvođač ove putovnice upravlja njezinim cjenikom.",
+        "not_found": "Nije pronađeno.",
+        "no_steward": "Ova putovnica nema vlasnika, pa cjenik ne postoji.",
+        "not_allowed": "Prvo zatražite dopuštenje za prodaju od proizvođača.",
+        "already_open": "Već imate otvorene pregovore za ovu stavku.",
+        "note_required": "Napišite razlog zahtjeva — proizvođač ga čita.",
+        "not_your_move": "Na potezu je druga strana.",
+        "too_many_rounds": "Ovi pregovori imaju previše krugova — pokrenite novi zahtjev.",
+        "move_empty": "Dodajte cijenu ili komentar.",
+        "nothing_to_accept": "Nema ponude druge strane koju biste prihvatili.",
+        "already_decided": "Ovo pregovaranje je već zatvoreno.",
+        "reason_required": "Kratko navedite razlog.",
+        "countries_too_many": "Previše država.",
+        "country_invalid_list": "Provjerite kodove država.",
+        "date_invalid": "Provjerite datum.",
+        "forbidden": "Nemate dopuštenje za ovo.",
+        "unauth": "Molimo prijavite se ponovno."
+      },
+      "periodFrom": "od {from}",
+      "periodTo": "do {to}"
     }
   },
   "scanner": {
@@ -6523,7 +6685,15 @@
       "SELLER_COUNTRIES_DECIDED": "Odluka o državama prodavatelja",
       "OFFER_EXPORT_HOLD": "Ponuda pauzirana zbog državnih pravila",
       "OFFER_COUNTRY_TERMS_SET": "Uvjeti ponude po državama ažurirani",
-      "OFFER_COUNTRY_TERMS_CLEARED": "Uvjeti ponude po državama uklonjeni"
+      "OFFER_COUNTRY_TERMS_CLEARED": "Uvjeti ponude po državama uklonjeni",
+      "WHOLESALE_PRICE_SET": "Stavka veleprodajne cijene spremljena",
+      "WHOLESALE_PRICE_REMOVED": "Stavka veleprodajne cijene uklonjena",
+      "WHOLESALE_RRP_SET": "Preporučena maloprodajna cijena postavljena",
+      "PRICE_REQUEST_OPENED": "Zatražena posebna cijena",
+      "PRICE_REQUEST_ROUND": "Posebna cijena — protuponuda",
+      "PRICE_REQUEST_ACCEPTED": "Posebna cijena dogovorena",
+      "PRICE_REQUEST_REJECTED": "Posebna cijena odbijena",
+      "PRICE_REQUEST_WITHDRAWN": "Zahtjev za posebnu cijenu povučen"
     }
   },
   "cabinetTasks": {
@@ -6876,7 +7046,8 @@
       "no_file": "Odaberite datoteku."
     },
     "selfDrivenHint": "Ovaj dobavljač nema portal na Trientesu, stoga sami vodite statuse narudžbe: zabilježite datum koji su vam dali i označite pošiljku kada bude otpremljena.",
-    "ruleBelow": "ispod praga"
+    "ruleBelow": "ispod praga",
+    "fromPriceList": "iz cjenika"
   },
   "cabinetInterests": {
     "title": "Interesi i rute",
@@ -7667,7 +7838,8 @@
       "PASSPORT_VERSION_LOCKED": "Verzija putovnice je zaključana",
       "PASSPORT_RECALLED": "Proglašen je opoziv serije",
       "PASSPORT_RECALL_LIFTED": "Opoziv serije je ukinut",
-      "OFFER_PRICE_CHANGED": "Prodajna cijena je promijenjena"
+      "OFFER_PRICE_CHANGED": "Prodajna cijena je promijenjena",
+      "WHOLESALE_PRICE_CHANGED": "Veleprodajna cijena promijenjena"
     },
     "action": {
       "CREATE_TASK": "Stvoriti zadatak",

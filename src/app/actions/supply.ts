@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { Prisma } from "@prisma/client";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
+import { wholesalePriceForSupply } from "@/lib/products/wholesale-read";
 import { editorCompany, type CompanyGate } from "@/lib/products/editor-company";
 import { can, pointScopeAllows } from "@/lib/company-team/permissions";
 import { logCompanyAction } from "@/lib/company-team/journal";
@@ -312,14 +313,33 @@ export async function addOrderLine(orderId: string, input: LineFormInput) {
   const v = validateOrderLine({ qty, productId: product.id }, { lineCount: lines.length, productIds: lines.map((l) => l.productId) });
   if (!v.ok) return fail(v.reason);
 
+  // Цена по прайсу производителя (ТЗ WPP 18 п.4, слайс EQ): названную руками цену не
+  // трогаем — её автор человек, — а пустую считаем по действующему прайсу поставщика.
+  // Ссылка на строку прайса и есть ответ «почему такая цена».
+  let listed: { price: number; currency: string; rowId: string; unit: string } | null = null;
+  if (price === null) {
+    const buyerCountry = await prisma.company.findUnique({
+      where: { id: ctx.order.companyId },
+      select: { countryCode: true },
+    });
+    listed = await wholesalePriceForSupply({
+      productId: product.id,
+      buyerCompanyId: ctx.order.companyId,
+      supplierCompanyId: ctx.order.supplierCompanyId,
+      qty,
+      country: buyerCountry?.countryCode ?? null,
+    });
+  }
+
   await prisma.supplyOrderLine.create({
     data: {
       orderId,
       productId: product.id,
       qty: new Prisma.Decimal(qty),
-      price: price === null ? null : new Prisma.Decimal(price),
-      unit: input.unit.trim() || "pcs",
+      price: price === null ? (listed ? new Prisma.Decimal(listed.price) : null) : new Prisma.Decimal(price),
+      unit: input.unit.trim() || listed?.unit || "pcs",
       note: input.note?.trim().slice(0, 200) || null,
+      wholesalePriceId: listed?.rowId ?? null,
     },
   });
   touch(ctx.order.companyId, orderId);

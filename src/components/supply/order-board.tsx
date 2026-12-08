@@ -27,6 +27,8 @@ export type BoardLine = {
   receivedQty: number;
   price: number | null;
   unit: string;
+  /** Цена пришла из оптового прайса производителя (слайс EQ), а не набрана руками. */
+  fromPriceList?: boolean;
 };
 
 export type BoardDoc = { name: string; filename: string; side: "buyer" | "supplier" };
@@ -133,6 +135,7 @@ export function OrderBoard({
                   <div className="text-[11px] text-muted num">
                     {t("lineQty", { qty: l.qty, unit: l.unit })}
                     {l.price !== null ? ` · ${l.price} ${order.currency}` : ""}
+                    {l.fromPriceList ? ` · ${t("fromPriceList")}` : ""}
                     {l.receivedQty > 0 ? ` · ${t("lineReceived", { qty: l.receivedQty })}` : ""}
                   </div>
 

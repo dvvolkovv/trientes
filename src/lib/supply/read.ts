@@ -152,6 +152,8 @@ export type OrderLineView = {
   receivedQty: number;
   price: number | null;
   unit: string;
+  /** Цена подставлена по прайсу производителя (слайс EQ), а не набрана руками. */
+  fromPriceList: boolean;
   note: string | null;
 };
 
@@ -219,6 +221,9 @@ export async function readOrder(orderId: string): Promise<OrderView | null> {
           price: true,
           unit: true,
           note: true,
+          // Цена подставлена по оптовому прайсу производителя (слайс EQ): товаровед должен
+          // видеть не только число, но и откуда оно (пункт 4 ТЗ WPP 18).
+          wholesalePriceId: true,
           product: { select: { name: true, slug: true } },
         },
       },
@@ -258,6 +263,7 @@ export async function readOrder(orderId: string): Promise<OrderView | null> {
       receivedQty: Number(l.receivedQty),
       price: l.price === null ? null : Number(l.price),
       unit: l.unit,
+      fromPriceList: l.wholesalePriceId !== null,
       note: l.note,
     })),
   };

@@ -4311,6 +4311,28 @@
         "subject": "The rights claim on {file} was upheld — the file stays down",
         "body": "A moderator looked at the claim on the file {file} and upheld it, so the file stays off the pages. Reason: {reason}"
       }
+    },
+    "wholesale": {
+      "price_changed": {
+        "subject": "Wholesale price changed: {product}",
+        "body": "The manufacturer updated the wholesale price list for {product}. Existing agreed contracts stay valid until their end date."
+      },
+      "request_opened": {
+        "subject": "Special price requested: {product}",
+        "body": "{extra} asks for a special price on {product}."
+      },
+      "request_round": {
+        "subject": "Special price — new offer: {product}",
+        "body": "The other side made an offer on {product}. It is your move."
+      },
+      "request_accepted": {
+        "subject": "Special price agreed: {product}",
+        "body": "The special price {extra} for {product} is agreed and now applies as an individual price line."
+      },
+      "request_rejected": {
+        "subject": "Special price declined: {product}",
+        "body": "Your request for a special price on {product} was declined. Reason: {extra}"
+      }
     }
   },
   "captcha": {
@@ -5961,6 +5983,146 @@
       "linkHint": "Page where this certificate can be checked. Our file only proves you uploaded it.",
       "countries": "Countries covered",
       "countriesHint": "Leave empty if the mark applies everywhere — a CE certificate does not list 27 countries."
+    },
+    "wholesale": {
+      "heading": "Wholesale price list",
+      "selfHeading": "Your price from the manufacturer",
+      "viewOnly": "You can see the price list, but changing it needs the price and cashback permission.",
+      "intro": "Levels apply from the most specific one down: an individual contract beats a dealer rate, a dealer rate beats a country price, a country price beats the base. A price list is a document, not a payment — money moves outside the platform.",
+      "empty": "No price lines yet.",
+      "add": "Add a price line",
+      "edit": "Edit",
+      "remove": "Remove",
+      "removeConfirm": "Remove — tap again",
+      "save": "Save",
+      "cancel": "Cancel",
+      "rowPrice": "{price, number} {currency} / {unit}",
+      "rowDiscount": "−{percent}%",
+      "fromQty": "from {qty}",
+      "period": "{from} — {to}",
+      "fromRequest": "Agreed in a special price negotiation.",
+      "negotiatedLocked": "Agreed line — not edited by hand",
+      "buyer": "Seller",
+      "buyerPick": "Choose a seller",
+      "buyerNone": "No sellers to choose yet: an individual contract is for a seller who already has a reason to buy from you — an offer on this passport, an approved request or a place in your dealer list.",
+      "price": "Price",
+      "currency": "Currency",
+      "discount": "Discount, %",
+      "discountHint": "Either a price or a discount, not both. A discount applies to the next less specific line that has a price — so changing the base price carries the dealer rate with it.",
+      "minQty": "From quantity",
+      "country": "Country (ISO code)",
+      "countryHint": "Leave empty for any country.",
+      "validFrom": "Valid from",
+      "validTo": "Valid to",
+      "datesHint": "A dated line beats an undated one — that is how a temporary promotion works. A line that starts later is announced to sellers today and applies from its own date.",
+      "note": "Note",
+      "rrpTitle": "Recommended retail price",
+      "rrpHint": "Shown to your sellers as a reference only. The retail price is set by the seller, and the platform does not police it. Buyers never see this number.",
+      "rrpPrice": "Recommended price",
+      "rrpSave": "Save recommended price",
+      "requestsTitle": "Special price negotiations",
+      "requestsEmpty": "No negotiations yet.",
+      "selfQty": "Quantity",
+      "selfCountry": "Country of sale",
+      "selfCountryAny": "Not specified",
+      "selfPrice": "{price, number} {currency} / {unit}",
+      "selfNoRows": "The manufacturer has not published a wholesale price list for this item.",
+      "selfNoPrice": "No price line applies to this quantity and country.",
+      "selfPaymentNote": "This is the manufacturer's wholesale price. Payment happens outside the platform; a purchase order records what was agreed.",
+      "chainPrice": "{price, number} {currency} — {level}",
+      "chainDiscount": "−{percent}% ({level}) = {result, number}",
+      "selfUnusable": "Discount lines that cannot be applied: {count}. They need a price line below them.",
+      "selfRrp": "Recommended retail price: {price, number} {currency}",
+      "selfRrpHint": "A reference from the manufacturer. You set your own retail price.",
+      "selfLevels": "All price levels you can see",
+      "selfRequests": "Special price negotiations",
+      "selfRequestsEmpty": "No negotiations yet.",
+      "askOpen": "Ask for a special price",
+      "askNoRight": "Asking for a special price needs the supply permission.",
+      "askAlreadyOpen": "You already have an open negotiation on this item.",
+      "askQtyField": "Quantity",
+      "askUntilField": "Needed until",
+      "askPriceField": "Price you ask for",
+      "askNoteField": "Why (the manufacturer reads this)",
+      "askSend": "Send request",
+      "askQty": "{qty} units",
+      "askUntil": "until {date}",
+      "status": {
+        "OPEN": "Open",
+        "ACCEPTED": "Agreed",
+        "REJECTED": "Declined",
+        "WITHDRAWN": "Withdrawn"
+      },
+      "side": {
+        "BUYER": "Seller",
+        "OWNER": "Manufacturer"
+      },
+      "roundPrice": "{price, number} {currency}",
+      "acceptedNote": "Agreed. It now applies as an individual price line. Signatures are recorded as rows with author and time: the platform does not write to a blockchain.",
+      "closedReason": "Reason: {reason}",
+      "waitingOther": "Waiting for the other side.",
+      "accept": "Accept {price, number} {currency}",
+      "counter": "Make an offer",
+      "offerPrice": "Your price",
+      "offerQty": "Quantity",
+      "offerNote": "Comment",
+      "sendOffer": "Send offer",
+      "reject": "Decline",
+      "rejectReason": "Reason (the other side reads it)",
+      "withdraw": "Withdraw",
+      "withdrawNote": "Comment (optional)",
+      "scope": {
+        "ALL": {
+          "label": "Everyone who may buy",
+          "hint": "The base level: applies to any seller allowed to buy from you."
+        },
+        "DEALERS": {
+          "label": "Dealers",
+          "hint": "Only companies in your dealer list."
+        },
+        "COMPANY": {
+          "label": "One seller",
+          "hint": "An individual contract. Only you and that seller can see it."
+        }
+      },
+      "error": {
+        "scope_invalid": "Choose a level for this line.",
+        "buyer_required": "An individual contract needs a seller.",
+        "buyer_unexpected": "A general line is not for one named seller.",
+        "buyer_is_self": "That is your own company.",
+        "buyer_unknown": "That company is not available.",
+        "country_invalid": "Use a two-letter country code, or leave it empty.",
+        "qty_invalid": "Enter the quantity threshold as a number.",
+        "amount_required": "Enter either a price or a discount.",
+        "amount_conflict": "Either a price or a discount, not both.",
+        "price_invalid": "Enter the price as a number.",
+        "currency_invalid": "Choose a currency from the list.",
+        "discount_invalid": "Enter a discount between 0.1 and 90 percent.",
+        "unit_invalid": "Choose a unit from the list.",
+        "dates_backwards": "Check the dates: the end cannot be before the start.",
+        "too_many_rows": "This price list is full.",
+        "row_unknown": "That price line is gone.",
+        "row_negotiated": "An agreed line is not edited by hand — remove it to end the contract.",
+        "not_steward": "Only the manufacturer of this passport keeps its price list.",
+        "not_found": "Not found.",
+        "no_steward": "This passport has no owner, so there is no price list to ask about.",
+        "not_allowed": "Ask the manufacturer for permission to sell first.",
+        "already_open": "You already have an open negotiation on this item.",
+        "note_required": "Say why you are asking — the manufacturer reads it.",
+        "not_your_move": "It is the other side's move.",
+        "too_many_rounds": "This negotiation has too many rounds — start a new request.",
+        "move_empty": "Add a price or a comment.",
+        "nothing_to_accept": "There is no offer from the other side to accept.",
+        "already_decided": "This negotiation is already closed.",
+        "reason_required": "Briefly say why.",
+        "countries_too_many": "Too many countries.",
+        "country_invalid_list": "Check the country codes.",
+        "date_invalid": "Check the date.",
+        "forbidden": "You do not have the permission for this.",
+        "unauth": "Please sign in again."
+      },
+      "periodFrom": "from {from}",
+      "periodTo": "until {to}"
     }
   },
   "scanner": {
@@ -6523,7 +6685,15 @@
       "SELLER_COUNTRIES_DECIDED": "Decision on seller countries",
       "OFFER_EXPORT_HOLD": "Offer paused by country rules",
       "OFFER_COUNTRY_TERMS_SET": "Country terms of the offer updated",
-      "OFFER_COUNTRY_TERMS_CLEARED": "Country terms of the offer removed"
+      "OFFER_COUNTRY_TERMS_CLEARED": "Country terms of the offer removed",
+      "WHOLESALE_PRICE_SET": "Wholesale price line saved",
+      "WHOLESALE_PRICE_REMOVED": "Wholesale price line removed",
+      "WHOLESALE_RRP_SET": "Recommended retail price set",
+      "PRICE_REQUEST_OPENED": "Special price requested",
+      "PRICE_REQUEST_ROUND": "Special price — counter-offer",
+      "PRICE_REQUEST_ACCEPTED": "Special price agreed",
+      "PRICE_REQUEST_REJECTED": "Special price declined",
+      "PRICE_REQUEST_WITHDRAWN": "Special price request withdrawn"
     }
   },
   "cabinetTasks": {
@@ -6876,7 +7046,8 @@
       "no_file": "Choose a file."
     },
     "selfDrivenHint": "This supplier has no portal on Trientes, so you keep the order's statuses yourself: write down the date they gave you and mark the shipment when it leaves.",
-    "ruleBelow": "below threshold"
+    "ruleBelow": "below threshold",
+    "fromPriceList": "from price list"
   },
   "cabinetInterests": {
     "title": "Interests and routes",
@@ -7667,7 +7838,8 @@
       "PASSPORT_VERSION_LOCKED": "A passport version is locked",
       "PASSPORT_RECALLED": "A batch recall is declared",
       "PASSPORT_RECALL_LIFTED": "A batch recall is lifted",
-      "OFFER_PRICE_CHANGED": "A seller price is changed"
+      "OFFER_PRICE_CHANGED": "A seller price is changed",
+      "WHOLESALE_PRICE_CHANGED": "Wholesale price changed"
     },
     "action": {
       "CREATE_TASK": "Create a task",

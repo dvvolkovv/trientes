@@ -4311,6 +4311,28 @@
         "subject": "Se confirmó la reclamación de derechos sobre {file} — el archivo seguirá retirado",
         "body": "Un moderador revisó la reclamación sobre el archivo {file} y la confirmó, por lo que el archivo seguirá fuera de las páginas. Motivo: {reason}"
       }
+    },
+    "wholesale": {
+      "price_changed": {
+        "subject": "Precio al por mayor cambiado: {product}",
+        "body": "El fabricante ha actualizado la lista de precios al por mayor para {product}. Los contratos acordados existentes siguen siendo válidos hasta su fecha de finalización."
+      },
+      "request_opened": {
+        "subject": "Precio especial solicitado: {product}",
+        "body": "{extra} solicita un precio especial para {product}."
+      },
+      "request_round": {
+        "subject": "Precio especial — nueva oferta: {product}",
+        "body": "La otra parte ha hecho una oferta para {product}. Es tu turno."
+      },
+      "request_accepted": {
+        "subject": "Precio especial acordado: {product}",
+        "body": "El precio especial {extra} para {product} ha sido acordado y ahora se aplica como una línea de precio individual."
+      },
+      "request_rejected": {
+        "subject": "Precio especial rechazado: {product}",
+        "body": "Tu solicitud de un precio especial para {product} ha sido rechazada. Motivo: {extra}"
+      }
     }
   },
   "captcha": {
@@ -5961,6 +5983,146 @@
       "linkHint": "Página donde puede verificarse este certificado. Nuestro archivo solo prueba que lo subiste.",
       "countries": "Países cubiertos",
       "countriesHint": "Déjalo vacío si la marca se aplica en todas partes — un certificado CE no enumera 27 países."
+    },
+    "wholesale": {
+      "heading": "Lista de precios al por mayor",
+      "selfHeading": "Tu precio del fabricante",
+      "viewOnly": "Puedes ver la lista de precios, pero para cambiarla necesitas el permiso de precio y cashback.",
+      "intro": "Los niveles se aplican desde el más específico hacia abajo: un contrato individual supera una tarifa de distribuidor, una tarifa de distribuidor supera un precio por país, un precio por país supera la base. Una lista de precios es un documento, no un pago — el dinero se mueve fuera de la plataforma.",
+      "empty": "Aún no hay líneas de precios.",
+      "add": "Añadir una línea de precio",
+      "edit": "Editar",
+      "remove": "Eliminar",
+      "removeConfirm": "Eliminar — toca de nuevo",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "rowPrice": "{price, number} {currency} / {unit}",
+      "rowDiscount": "−{percent}%",
+      "fromQty": "desde {qty}",
+      "period": "{from} — {to}",
+      "fromRequest": "Acordado en una negociación de precio especial.",
+      "negotiatedLocked": "Línea acordada — no se edita manualmente",
+      "buyer": "Vendedor",
+      "buyerPick": "Elige un vendedor",
+      "buyerNone": "Aún no hay vendedores para elegir: un contrato individual es para un vendedor que ya tiene un motivo para comprarte — una oferta en este pasaporte, una solicitud aprobada o un lugar en tu lista de distribuidores.",
+      "price": "Precio",
+      "currency": "Moneda",
+      "discount": "Descuento, %",
+      "discountHint": "O un precio o un descuento, no ambos. El descuento se aplica a la siguiente línea menos específica que tenga un precio — así, cambiar el precio base arrastra la tarifa de distribuidor.",
+      "minQty": "Desde la cantidad",
+      "country": "País (código ISO)",
+      "countryHint": "Deja en blanco para cualquier país.",
+      "validFrom": "Válido desde",
+      "validTo": "Válido hasta",
+      "datesHint": "Una línea con fecha supera a una sin fecha — así funciona una promoción temporal. Una línea que comienza más tarde se anuncia hoy a los vendedores y se aplica a partir de su propia fecha.",
+      "note": "Nota",
+      "rrpTitle": "Precio de venta recomendado",
+      "rrpHint": "Se muestra a tus vendedores solo como referencia. El precio minorista lo establece el vendedor y la plataforma no lo controla. Los compradores nunca ven este número.",
+      "rrpPrice": "Precio recomendado",
+      "rrpSave": "Guardar precio recomendado",
+      "requestsTitle": "Negociaciones de precio especial",
+      "requestsEmpty": "Aún no hay negociaciones.",
+      "selfQty": "Cantidad",
+      "selfCountry": "País de venta",
+      "selfCountryAny": "No especificado",
+      "selfPrice": "{price, number} {currency} / {unit}",
+      "selfNoRows": "El fabricante no ha publicado una lista de precios al por mayor para este artículo.",
+      "selfNoPrice": "Ninguna línea de precio se aplica a esta cantidad y país.",
+      "selfPaymentNote": "Este es el precio al por mayor del fabricante. El pago se realiza fuera de la plataforma; una orden de compra registra lo acordado.",
+      "chainPrice": "{price, number} {currency} — {level}",
+      "chainDiscount": "−{percent}% ({level}) = {result, number}",
+      "selfUnusable": "Líneas de descuento que no se pueden aplicar: {count}. Necesitan una línea de precio debajo de ellas.",
+      "selfRrp": "Precio minorista recomendado: {price, number} {currency}",
+      "selfRrpHint": "Una referencia del fabricante. Tú estableces tu propio precio minorista.",
+      "selfLevels": "Todos los niveles de precio que puedes ver",
+      "selfRequests": "Negociaciones de precio especial",
+      "selfRequestsEmpty": "Aún no hay negociaciones.",
+      "askOpen": "Solicitar un precio especial",
+      "askNoRight": "Solicitar un precio especial requiere el permiso de suministro.",
+      "askAlreadyOpen": "Ya tienes una negociación abierta para este artículo.",
+      "askQtyField": "Cantidad",
+      "askUntilField": "Necesitado hasta",
+      "askPriceField": "Precio que solicitas",
+      "askNoteField": "Motivo (el fabricante lee esto)",
+      "askSend": "Enviar solicitud",
+      "askQty": "{qty} unidades",
+      "askUntil": "hasta el {date}",
+      "status": {
+        "OPEN": "Abierta",
+        "ACCEPTED": "Acordado",
+        "REJECTED": "Rechazado",
+        "WITHDRAWN": "Retirado"
+      },
+      "side": {
+        "BUYER": "Vendedor",
+        "OWNER": "Fabricante"
+      },
+      "roundPrice": "{price, number} {currency}",
+      "acceptedNote": "Acordado. Ahora se aplica como una línea de precio individual. Las firmas se registran como filas con autor y hora: la plataforma no escribe en una blockchain.",
+      "closedReason": "Motivo: {reason}",
+      "waitingOther": "Esperando a la otra parte.",
+      "accept": "Aceptar {price, number} {currency}",
+      "counter": "Hacer una oferta",
+      "offerPrice": "Tu precio",
+      "offerQty": "Cantidad",
+      "offerNote": "Comentario",
+      "sendOffer": "Enviar oferta",
+      "reject": "Rechazar",
+      "rejectReason": "Motivo (la otra parte lo leerá)",
+      "withdraw": "Retirar",
+      "withdrawNote": "Comentario (opcional)",
+      "scope": {
+        "ALL": {
+          "label": "Cualquiera que pueda comprar",
+          "hint": "El nivel base: se aplica a cualquier vendedor autorizado a comprarte."
+        },
+        "DEALERS": {
+          "label": "Distribuidores",
+          "hint": "Solo empresas de tu lista de distribuidores."
+        },
+        "COMPANY": {
+          "label": "Un vendedor",
+          "hint": "Un contrato individual. Solo tú y ese vendedor podéis verlo."
+        }
+      },
+      "error": {
+        "scope_invalid": "Elige un nivel para esta línea.",
+        "buyer_required": "Un contrato individual requiere un vendedor.",
+        "buyer_unexpected": "Una línea general no es para un vendedor específico.",
+        "buyer_is_self": "Esa es tu propia empresa.",
+        "buyer_unknown": "Esa empresa no está disponible.",
+        "country_invalid": "Usa un código de país de dos letras o déjalo vacío.",
+        "qty_invalid": "Introduce el umbral de cantidad como un número.",
+        "amount_required": "Introduce un precio o un descuento.",
+        "amount_conflict": "Elige un precio o un descuento, pero no ambos.",
+        "price_invalid": "Introduce el precio como un número.",
+        "currency_invalid": "Elige una moneda de la lista.",
+        "discount_invalid": "Introduce un descuento entre 0,1 y 90 por ciento.",
+        "unit_invalid": "Elige una unidad de la lista.",
+        "dates_backwards": "Comprueba las fechas: el final no puede ser anterior al inicio.",
+        "too_many_rows": "Esta lista de precios está llena.",
+        "row_unknown": "Esa línea de precio ya no existe.",
+        "row_negotiated": "Una línea acordada no se edita manualmente; elimínala para finalizar el contrato.",
+        "not_steward": "Solo el fabricante de este pasaporte gestiona su lista de precios.",
+        "not_found": "No encontrado.",
+        "no_steward": "Este pasaporte no tiene propietario, por lo que no hay lista de precios sobre la que consultar.",
+        "not_allowed": "Pide permiso al fabricante para vender primero.",
+        "already_open": "Ya tienes una negociación abierta sobre este artículo.",
+        "note_required": "Explica el motivo de tu solicitud: el fabricante lo leerá.",
+        "not_your_move": "Es el turno de la otra parte.",
+        "too_many_rounds": "Esta negociación tiene demasiadas rondas — inicia una nueva solicitud.",
+        "move_empty": "Añade un precio o un comentario.",
+        "nothing_to_accept": "No hay ninguna oferta de la otra parte para aceptar.",
+        "already_decided": "Esta negociación ya está cerrada.",
+        "reason_required": "Indica brevemente el motivo.",
+        "countries_too_many": "Demasiados países.",
+        "country_invalid_list": "Comprueba los códigos de país.",
+        "date_invalid": "Comprueba la fecha.",
+        "forbidden": "No tienes permiso para esto.",
+        "unauth": "Por favor, vuelve a iniciar sesión."
+      },
+      "periodFrom": "desde {from}",
+      "periodTo": "hasta {to}"
     }
   },
   "scanner": {
@@ -6523,7 +6685,15 @@
       "SELLER_COUNTRIES_DECIDED": "Decisión sobre países del vendedor",
       "OFFER_EXPORT_HOLD": "Oferta pausada por reglas de país",
       "OFFER_COUNTRY_TERMS_SET": "Términos por país de la oferta actualizados",
-      "OFFER_COUNTRY_TERMS_CLEARED": "Términos por país de la oferta eliminados"
+      "OFFER_COUNTRY_TERMS_CLEARED": "Términos por país de la oferta eliminados",
+      "WHOLESALE_PRICE_SET": "Línea de precio al por mayor guardada",
+      "WHOLESALE_PRICE_REMOVED": "Línea de precio al por mayor eliminada",
+      "WHOLESALE_RRP_SET": "Precio minorista recomendado establecido",
+      "PRICE_REQUEST_OPENED": "Precio especial solicitado",
+      "PRICE_REQUEST_ROUND": "Precio especial — contraoferta",
+      "PRICE_REQUEST_ACCEPTED": "Precio especial acordado",
+      "PRICE_REQUEST_REJECTED": "Precio especial rechazado",
+      "PRICE_REQUEST_WITHDRAWN": "Solicitud de precio especial retirada"
     }
   },
   "cabinetTasks": {
@@ -6876,7 +7046,8 @@
       "no_file": "Elige un archivo."
     },
     "selfDrivenHint": "Este proveedor no tiene portal en Trientes, así que tú mismo llevas los estados del pedido: anota la fecha que te dieron y marca el envío cuando salga.",
-    "ruleBelow": "por debajo del umbral"
+    "ruleBelow": "por debajo del umbral",
+    "fromPriceList": "de la lista de precios"
   },
   "cabinetInterests": {
     "title": "Intereses y rutas",
@@ -7667,7 +7838,8 @@
       "PASSPORT_VERSION_LOCKED": "Se bloquea una versión de pasaporte",
       "PASSPORT_RECALLED": "Se declara la retirada de un lote",
       "PASSPORT_RECALL_LIFTED": "Se levanta la retirada de un lote",
-      "OFFER_PRICE_CHANGED": "Se cambia el precio de un vendedor"
+      "OFFER_PRICE_CHANGED": "Se cambia el precio de un vendedor",
+      "WHOLESALE_PRICE_CHANGED": "Precio al por mayor cambiado"
     },
     "action": {
       "CREATE_TASK": "Crear una tarea",

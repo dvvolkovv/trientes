@@ -30,6 +30,13 @@ export const AUTOMATION_EVENTS = [
   "PASSPORT_RECALLED",
   "PASSPORT_RECALL_LIFTED",
   "OFFER_PRICE_CHANGED",
+  /**
+   * Оптовый прайс производителя изменился (слайс EQ, ТЗ WPP 18 п.5 «продавцы получают
+   * уведомление заранее»). Уходит не веером по всем причастным, а тем, **кого строка
+   * касается**: оптовая цена не публична, и рассылать её конкурентам платформа не
+   * обещала (дословно разбор `OFFER_PRICE_CHANGED`).
+   */
+  "WHOLESALE_PRICE_CHANGED",
 ] as const;
 export type AutomationEvent = (typeof AUTOMATION_EVENTS)[number];
 
@@ -89,6 +96,13 @@ export type EventData = {
 
   /** Отмена чека, отказ поставщика, причина отзыва партии. */
   reason?: string | null;
+
+  /**
+   * Оптовый прайс (слайс EQ): область изменившейся строки и, у принятого торга, сама
+   * согласованная цена. Чужих индивидуальных цен событие не несёт — его получает только
+   * тот, кого строка касается.
+   */
+  scope?: string;
 
   /**
    * Паспорт (слайс EO). `fields` — **список изменённых полей, а не их значения**: иначе
@@ -153,6 +167,7 @@ export const EVENT_VARS: Record<AutomationEvent, readonly string[]> = {
   PASSPORT_RECALLED: ["product", "batches", "reason"],
   PASSPORT_RECALL_LIFTED: ["product", "reason"],
   OFFER_PRICE_CHANGED: ["product", "price", "currency", "unit"],
+  WHOLESALE_PRICE_CHANGED: ["product", "price", "currency"],
 };
 
 /** Значения подстановок события. Пустое поле даёт пустую строку, а не слово «null». */

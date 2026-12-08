@@ -4311,6 +4311,28 @@
         "subject": "{file} üzerindeki hak talebi onaylandı — dosya kaldırılmış durumda kalıyor",
         "body": "Bir moderatör {file} dosyasına yönelik talebi inceledi ve onayladı, bu yüzden dosya sayfalarda görünmüyor. Gerekçe: {reason}"
       }
+    },
+    "wholesale": {
+      "price_changed": {
+        "subject": "Toptan satış fiyatı değişti: {product}",
+        "body": "Üretici, {product} için toptan satış fiyat listesini güncelledi. Mevcut anlaşmalı sözleşmeler bitiş tarihlerine kadar geçerli kalır."
+      },
+      "request_opened": {
+        "subject": "Özel fiyat talep edildi: {product}",
+        "body": "{extra}, {product} üzerinde özel bir fiyat istiyor."
+      },
+      "request_round": {
+        "subject": "Özel fiyat — yeni teklif: {product}",
+        "body": "Karşı taraf {product} için bir teklifte bulundu. Hamle sırası sizde."
+      },
+      "request_accepted": {
+        "subject": "Özel fiyat kabul edildi: {product}",
+        "body": "{product} için özel fiyat ({extra}) kabul edildi ve artık bireysel bir fiyat kalemi olarak geçerli."
+      },
+      "request_rejected": {
+        "subject": "Özel fiyat reddedildi: {product}",
+        "body": "{product} için özel fiyat talebiniz reddedildi. Neden: {extra}"
+      }
     }
   },
   "captcha": {
@@ -5961,6 +5983,146 @@
       "linkHint": "Bu sertifikanın doğrulanabileceği sayfa. Bizim dosyamız yalnızca onu yüklediğinizi kanıtlar.",
       "countries": "Kapsanan ülkeler",
       "countriesHint": "İşaret her yerde geçerliyse boş bırakın — bir CE sertifikası 27 ülkeyi listelemez."
+    },
+    "wholesale": {
+      "heading": "Toptan fiyat listesi",
+      "selfHeading": "Üreticiden aldığınız fiyat",
+      "viewOnly": "Fiyat listesini görebilirsiniz, ancak değiştirmek için fiyat ve nakit iade izni gereklidir.",
+      "intro": "Seviyeler en özelinden başlayarak aşağı doğru uygulanır: bireysel sözleşme bayilik oranını, bayilik oranı ülke fiyatını, ülke fiyatı ise taban fiyatı geçer. Fiyat listesi bir belgedir, ödeme değildir — para platformun dışında aktarılır.",
+      "empty": "Henüz fiyat kalemi yok.",
+      "add": "Fiyat kalemi ekle",
+      "edit": "Düzenle",
+      "remove": "Kaldır",
+      "removeConfirm": "Kaldır — tekrar dokunun",
+      "save": "Kaydet",
+      "cancel": "İptal",
+      "rowPrice": "{price, number} {currency} / {unit}",
+      "rowDiscount": "−%{percent}",
+      "fromQty": "{qty} ve üzeri",
+      "period": "{from} — {to}",
+      "fromRequest": "Özel fiyat pazarlığında kararlaştırıldı.",
+      "negotiatedLocked": "Anlaşılan satır — manuel olarak düzenlenemez",
+      "buyer": "Satıcı",
+      "buyerPick": "Bir satıcı seçin",
+      "buyerNone": "Henüz seçilecek satıcı yok: bireysel bir sözleşme, sizden satın almak için zaten bir nedeni olan bir satıcı içindir — bu pasaportta bir teklif, onaylanmış bir talep veya bayi listenizde bir yer.",
+      "price": "Fiyat",
+      "currency": "Para Birimi",
+      "discount": "İndirim, %",
+      "discountHint": "Ya bir fiyat ya da bir indirim girin, ikisini birden değil. İndirim, fiyatı olan bir sonraki daha az özel satıra uygulanır — böylece taban fiyatı değiştirmek bayi oranını da beraberinde taşır.",
+      "minQty": "Minimum miktar",
+      "country": "Ülke (ISO kodu)",
+      "countryHint": "Tüm ülkeler için boş bırakın.",
+      "validFrom": "Geçerlilik başlangıcı",
+      "validTo": "Geçerlilik bitişi",
+      "datesHint": "Tarihli bir satır, tarihsiz bir satırdan önceliklidir — geçici bir promosyon bu şekilde çalışır. Daha geç başlayan bir satır bugün satıcılara duyurulur ve kendi tarihinden itibaren geçerli olur.",
+      "note": "Not",
+      "rrpTitle": "Tavsiye edilen perakende satış fiyatı",
+      "rrpHint": "Satıcılarınıza yalnızca referans olarak gösterilir. Perakende fiyatı satıcı tarafından belirlenir ve platform bunu denetlemez. Alıcılar bu rakamı asla görmez.",
+      "rrpPrice": "Tavsiye edilen fiyat",
+      "rrpSave": "Tavsiye edilen fiyatı kaydet",
+      "requestsTitle": "Özel fiyat pazarlıkları",
+      "requestsEmpty": "Henüz pazarlık yok.",
+      "selfQty": "Miktar",
+      "selfCountry": "Satış ülkesi",
+      "selfCountryAny": "Belirtilmedi",
+      "selfPrice": "{price, number} {currency} / {unit}",
+      "selfNoRows": "Üretici bu ürün için bir toptan satış fiyat listesi yayınlamadı.",
+      "selfNoPrice": "Bu miktar ve ülke için geçerli bir fiyat satırı yok.",
+      "selfPaymentNote": "Bu üreticinin toptan satış fiyatıdır. Ödeme platform dışında gerçekleşir; satın alma siparişi anlaşılanları kaydeder.",
+      "chainPrice": "{price, number} {currency} — {level}",
+      "chainDiscount": "−%{percent} ({level}) = {result, number}",
+      "selfUnusable": "Uygulanamayan indirim satırları: {count}. Altlarında bir fiyat satırına ihtiyaç duyarlar.",
+      "selfRrp": "Tavsiye edilen perakende satış fiyatı: {price, number} {currency}",
+      "selfRrpHint": "Üreticiden bir referans. Perakende fiyatınızı kendiniz belirlersiniz.",
+      "selfLevels": "Görebileceğiniz tüm fiyat seviyeleri",
+      "selfRequests": "Özel fiyat pazarlıkları",
+      "selfRequestsEmpty": "Henüz pazarlık yok.",
+      "askOpen": "Özel fiyat isteyin",
+      "askNoRight": "Özel fiyat istemek tedarik izni gerektirir.",
+      "askAlreadyOpen": "Bu ürün için zaten açık bir müzakereniz var.",
+      "askQtyField": "Miktar",
+      "askUntilField": "Tarihine kadar gerekli",
+      "askPriceField": "Talep ettiğiniz fiyat",
+      "askNoteField": "Neden (üretici bunu okur)",
+      "askSend": "İstek gönder",
+      "askQty": "{qty} birim",
+      "askUntil": "{date} tarihine kadar",
+      "status": {
+        "OPEN": "Açık",
+        "ACCEPTED": "Kabul edildi",
+        "REJECTED": "Reddedildi",
+        "WITHDRAWN": "Geri çekildi"
+      },
+      "side": {
+        "BUYER": "Satıcı",
+        "OWNER": "Üretici"
+      },
+      "roundPrice": "{price, number} {currency}",
+      "acceptedNote": "Kabul edildi. Artık bireysel fiyat satırı olarak geçerlidir. İmzalar yazar ve zaman bilgisi içeren satırlar olarak kaydedilir: platform bir blockchain'e yazmaz.",
+      "closedReason": "Neden: {reason}",
+      "waitingOther": "Karşı taraf bekleniyor.",
+      "accept": "{price, number} {currency} tutarını kabul et",
+      "counter": "Teklif yap",
+      "offerPrice": "Fiyatınız",
+      "offerQty": "Miktar",
+      "offerNote": "Yorum",
+      "sendOffer": "Teklif gönder",
+      "reject": "Reddet",
+      "rejectReason": "Neden (karşı taraf bunu okur)",
+      "withdraw": "Geri çek",
+      "withdrawNote": "Yorum (isteğe bağlı)",
+      "scope": {
+        "ALL": {
+          "label": "Satın alabilecek herkes",
+          "hint": "Temel seviye: sizden satın almasına izin verilen tüm satıcılar için geçerlidir."
+        },
+        "DEALERS": {
+          "label": "Bayiler",
+          "hint": "Yalnızca bayi listenizdeki şirketler."
+        },
+        "COMPANY": {
+          "label": "Tek bir satıcı",
+          "hint": "Bireysel bir sözleşme. Yalnızca siz ve o satıcı görebilir."
+        }
+      },
+      "error": {
+        "scope_invalid": "Bu satır için bir seviye seçin.",
+        "buyer_required": "Bireysel bir sözleşme için bir satıcı gereklidir.",
+        "buyer_unexpected": "Genel bir satır belirli bir satıcı için değildir.",
+        "buyer_is_self": "Bu sizin kendi şirketiniz.",
+        "buyer_unknown": "Bu şirket mevcut değil.",
+        "country_invalid": "İki harfli bir ülke kodu kullanın veya boş bırakın.",
+        "qty_invalid": "Miktar eşiğini sayı olarak girin.",
+        "amount_required": "Ya bir fiyat ya da bir indirim girin.",
+        "amount_conflict": "Sadece fiyat veya indirim girilebilir, ikisi birden girilemez.",
+        "price_invalid": "Fiyatı sayı olarak girin.",
+        "currency_invalid": "Listededen bir para birimi seçin.",
+        "discount_invalid": "Yüzde 0.1 ile 90 arasında bir indirim girin.",
+        "unit_invalid": "Listededen bir birim seçin.",
+        "dates_backwards": "Tarihleri kontrol edin: bitiş tarihi başlangıçtan önce olamaz.",
+        "too_many_rows": "Bu fiyat listesi dolu.",
+        "row_unknown": "Bu fiyat satırı kaldırılmış.",
+        "row_negotiated": "Anlaşmaya varılmış bir satır manuel olarak düzenlenemez — sözleşmeyi sonlandırmak için satırı kaldırın.",
+        "not_steward": "Fiyat listesini yalnızca bu pasaportun üreticisi yönetebilir.",
+        "not_found": "Bulunamadı.",
+        "no_steward": "Bu pasaportun sahibi yok, bu nedenle bilgi istenebilecek bir fiyat listesi de yok.",
+        "not_allowed": "Önce üreticiden satış izni isteyin.",
+        "already_open": "Bu ürün için zaten açık bir müzakereniz var.",
+        "note_required": "Neden talepte bulunduğunuzu açıklayın — üretici bunu okuyacaktır.",
+        "not_your_move": "Sıra karşı tarafta.",
+        "too_many_rounds": "Bu müzakere çok fazla tur içeriyor — yeni bir talep başlatın.",
+        "move_empty": "Bir fiyat veya yorum ekleyin.",
+        "nothing_to_accept": "Karşı taraftan kabul edilecek bir teklif yok.",
+        "already_decided": "Bu müzakere zaten kapatılmış.",
+        "reason_required": "Kısaca nedenini açıklayın.",
+        "countries_too_many": "Çok fazla ülke.",
+        "country_invalid_list": "Ülke kodlarını kontrol edin.",
+        "date_invalid": "Tarihi kontrol edin.",
+        "forbidden": "Bunun için izniniz yok.",
+        "unauth": "Lütfen tekrar giriş yapın."
+      },
+      "periodFrom": "{from} itibaren",
+      "periodTo": "{to} tarihine kadar"
     }
   },
   "scanner": {
@@ -6523,7 +6685,15 @@
       "SELLER_COUNTRIES_DECIDED": "Satıcı ülkeleri hakkında karar",
       "OFFER_EXPORT_HOLD": "Teklif ülke kuralları nedeniyle duraklatıldı",
       "OFFER_COUNTRY_TERMS_SET": "Teklifin ülke koşulları güncellendi",
-      "OFFER_COUNTRY_TERMS_CLEARED": "Teklifin ülke koşulları kaldırıldı"
+      "OFFER_COUNTRY_TERMS_CLEARED": "Teklifin ülke koşulları kaldırıldı",
+      "WHOLESALE_PRICE_SET": "Toptan fiyat satırı kaydedildi",
+      "WHOLESALE_PRICE_REMOVED": "Toptan fiyat satırı kaldırıldı",
+      "WHOLESALE_RRP_SET": "Tavsiye edilen perakende satış fiyatı belirlendi",
+      "PRICE_REQUEST_OPENED": "Özel fiyat talep edildi",
+      "PRICE_REQUEST_ROUND": "Özel fiyat — karşı teklif",
+      "PRICE_REQUEST_ACCEPTED": "Özel fiyat kabul edildi",
+      "PRICE_REQUEST_REJECTED": "Özel fiyat reddedildi",
+      "PRICE_REQUEST_WITHDRAWN": "Özel fiyat talebi geri çekildi"
     }
   },
   "cabinetTasks": {
@@ -6876,7 +7046,8 @@
       "no_file": "Bir dosya seçin."
     },
     "selfDrivenHint": "Bu tedarikçinin Trientes'te bir portalı yok, bu yüzden sipariş durumlarını kendin takip edersin: verdikleri tarihi not al ve sevkiyat yola çıktığında işaretle.",
-    "ruleBelow": "eşik altında"
+    "ruleBelow": "eşik altında",
+    "fromPriceList": "fiyat listesinden"
   },
   "cabinetInterests": {
     "title": "İlgi alanları ve rotalar",
@@ -7667,7 +7838,8 @@
       "PASSPORT_VERSION_LOCKED": "Bir pasaport sürümü kilitlendi",
       "PASSPORT_RECALLED": "Bir parti geri çağırması ilan edildi",
       "PASSPORT_RECALL_LIFTED": "Bir parti geri çağırması kaldırıldı",
-      "OFFER_PRICE_CHANGED": "Bir satıcı fiyatı değişti"
+      "OFFER_PRICE_CHANGED": "Bir satıcı fiyatı değişti",
+      "WHOLESALE_PRICE_CHANGED": "Toptan satış fiyatı değişti"
     },
     "action": {
       "CREATE_TASK": "Görev oluştur",
@@ -9760,7 +9932,7 @@
     },
     "noReceipts": "Henüz satış yok",
     "noReviews": "Henüz puan yok",
-    "cancelledValue": "{count} · {rate}%",
+    "cancelledValue": "{count} · %{rate}",
     "ratingValue": "{avg} ★ · {count}",
     "soldIn": "{currency} cinsinden satıldı",
     "qtyAndRevenue": "{qty} birim · {revenue}",
