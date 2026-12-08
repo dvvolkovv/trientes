@@ -31,6 +31,8 @@ function product(over: Partial<ProductSource> = {}): ProductSource {
     restrictions: [],
     warrantyMonths: 24,
     warrantyTerms: null,
+    brandWebsite: null,
+    socials: null,
     exportClass: "NONE",
     exportCodes: null,
     exportBannedCountries: [],
@@ -190,6 +192,27 @@ describe("публичное представление паспорта", () =>
     expect(publicLifecycleState({ recalls: [], replacedBy: { slug: "x" }, discontinuedAt: null })).toBe("REPLACED");
     expect(publicLifecycleState({ recalls: [], replacedBy: null, discontinuedAt: new Date() })).toBe("DISCONTINUED");
     expect(publicLifecycleState({ recalls: [], replacedBy: null, discontinuedAt: null })).toBe("ACTIVE");
+  });
+});
+
+describe("ссылки бренда (слайс ET)", () => {
+  it("читаются в ответе и уходят в `sameAs` самого бренда", () => {
+    const v = view({
+      product: {
+        brandWebsite: "https://zelen.example",
+        socials: [{ url: "https://t.me/zelen" }, { url: "javascript:alert(1)" }],
+      },
+    });
+    expect(v.brand_website).toBe("https://zelen.example");
+    // Негодная строка в JSONB ответа не роняет и в него не попадает.
+    expect(v.socials).toEqual([{ network: "telegram", url: "https://t.me/zelen" }]);
+    const ld = productJsonLd(v) as { brand: { sameAs?: string[] } };
+    expect(ld.brand.sameAs).toEqual(["https://zelen.example", "https://t.me/zelen"]);
+  });
+
+  it("без ссылок `sameAs` у бренда не объявляется", () => {
+    const ld = productJsonLd(view()) as { brand: { sameAs?: string[] } };
+    expect(ld.brand.sameAs).toBeUndefined();
   });
 });
 

@@ -59,6 +59,7 @@ import { Nearby } from "@/components/product/nearby";
 import { PassportStory } from "@/components/product/passport-story";
 import { ShareButton } from "@/components/share-button";
 import { QrButton } from "@/components/qr-button";
+import { BrandLinks } from "@/components/product/brand-links";
 import { primaryAction } from "@/lib/products/buy-box";
 import { nearbyPlaces } from "@/lib/products/nearby";
 import { readOfferCoins } from "@/lib/products/offer-coins";
@@ -88,6 +89,16 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     // честнее молчания.
     robots: product.publishedAt === null ? { index: false, follow: false } : undefined,
     description: product.description.slice(0, 200),
+    // Пересланная ссылка должна показывать товар, а не общую карточку сайта (ТЗ WPP
+    // 23.2, слайс ET): картинку рисует `opengraph-image.tsx` этого же сегмента, а здесь
+    // ей задаются подпись и крупный вид в X — `summary` показал бы её значком.
+    openGraph: {
+      type: "website",
+      title,
+      description: product.description.slice(0, 200),
+      url: `${SITE}/${locale}/product/${slug}`,
+    },
+    twitter: { card: "summary_large_image", title, description: product.description.slice(0, 200) },
     alternates: {
       canonical: `${SITE}/${locale}/product/${slug}`,
       languages: Object.fromEntries(SUPPORTED_LOCALES.map((l) => [l, `${SITE}/${l}/product/${slug}`])),
@@ -566,6 +577,11 @@ export default async function ProductPage({
               {product.gtin}
             </p>
           ) : null}
+
+          {/* Ссылки бренда (ТЗ WPP 23.2, слайс ET): сайт и соцсети — рядом с брендом, а
+              не внизу страницы: это часть опознания вещи. У черновика они видны своей
+              команде вместе со всей страницей (слайс DH). */}
+          <BrandLinks website={product.brandWebsite} socials={product.socials} />
 
           {/* Ряд действий карточки: озвучка (если записей нет), заявка на владение,
               «Поделиться» и QR (ТЗ 23.2). Сетка в два столбца — четыре кнопки во всю

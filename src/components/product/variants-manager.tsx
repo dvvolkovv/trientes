@@ -151,14 +151,26 @@ export function VariantsManager({
                     {row.priceLabel ? <span className="num"> · {row.priceLabel}</span> : null}
                   </p>
                 </div>
-                <div className="flex gap-2">
-                  <Link href={row.editHref} className={ADMIN_BUTTON_SECONDARY}>
-                    {t("edit")}
-                  </Link>
-                  {row.published ? (
-                    <Link href={`/${locale}/product/${row.slug}`} className={ADMIN_BUTTON_SECONDARY}>
-                      {t("openPassport")}
+                {/* Две кнопки рядом не влезают в 280 px: у опубликованного варианта это
+                    «Редактировать» и «Открыть», и строка уезжала вбок на девять пикселей
+                    (живой замер слайса ET; e2e не ловил, потому что его вариант —
+                    черновик, и второй кнопки у него нет). */}
+                {/* Кнопки ряда несут `w-full` (правило вида AN), и две таких рядом дают
+                    двойную ширину: на 280 px строка уезжала вбок на девять пикселей
+                    (живой замер слайса ET). Поэтому каждая живёт в своей доле ряда, а
+                    сам ряд занимает всю ширину карточки. */}
+                <div className="flex w-full min-w-0 gap-2 sm:w-auto">
+                  <div className="min-w-0 flex-1">
+                    <Link href={row.editHref} className={ADMIN_BUTTON_SECONDARY}>
+                      {t("edit")}
                     </Link>
+                  </div>
+                  {row.published ? (
+                    <div className="min-w-0 flex-1">
+                      <Link href={`/${locale}/product/${row.slug}`} className={ADMIN_BUTTON_SECONDARY}>
+                        {t("openPassport")}
+                      </Link>
+                    </div>
                   ) : null}
                 </div>
               </div>

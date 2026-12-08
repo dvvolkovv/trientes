@@ -34,6 +34,7 @@ import {
   AttributesSection,
   CategoryTiles,
   DocsSection,
+  BrandLinksSection,
   CustomsSection,
   GtinSection,
   INPUT,
@@ -654,6 +655,8 @@ export function ProductWizard({
               <RestrictionsSection v={v} set={set} />
               <WarrantySection v={v} set={set} />
               <CustomsSection v={v} set={set} />
+              {/* Ссылки бренда (ТЗ WPP 23.2, слайс ET) — блок «Основное». */}
+              <BrandLinksSection v={v} set={set} />
               {/* Согласие на права — одно на форму (слайс EK). */}
               <MediaRightsConsent checked={rights} onChange={setRights} disabled={uploading} />
               <PhotosSection v={v} set={set} upload={upload} rights={rights} />

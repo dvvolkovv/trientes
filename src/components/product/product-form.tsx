@@ -9,6 +9,7 @@ import { LevelMeter } from "@/components/product/level-meter";
 import {
   AttributesSection,
   DocsSection,
+  BrandLinksSection,
   CustomsSection,
   GtinSection,
   KindSection,
@@ -223,6 +224,8 @@ export function ProductForm({
         {/* Гарантия производителя (ТЗ WPP 12.6, слайс EJ) — блок «Основное». */}
         <WarrantySection v={v} set={set} />
         <CustomsSection v={v} set={set} />
+        {/* Ссылки бренда (ТЗ WPP 23.2, слайс ET) — блок «Основное». */}
+        <BrandLinksSection v={v} set={set} />
       </Block>
       <Block open={opened("description")}>
         <TextSection v={v} set={set} field="description" rows={5} />

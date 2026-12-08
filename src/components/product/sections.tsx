@@ -8,6 +8,7 @@ import { DOCUMENT_KINDS } from "@/lib/products/validate";
 import { CERT_MARKS } from "@/lib/country/marks";
 import { COUNTRIES } from "@/lib/countries";
 import { MAX_DOCS, MAX_PHOTOS } from "@/lib/products/rules";
+import { MAX_SOCIALS, SOCIAL_NETWORKS, networkOf } from "@/lib/products/socials";
 import { KindTiles } from "@/components/product/kind-tiles";
 import { RubricPicker } from "@/components/product/rubric-picker";
 import type { AttrField } from "@/lib/products/attr-field";
@@ -244,6 +245,81 @@ export function OriginSection({ v, set, withCategory }: Base & { withCategory?: 
         <input value={v.language} onChange={(e) => set("language", e.target.value)} className={INPUT} maxLength={5} />
         <span className="block text-[11px] text-muted">{t("languageHint")}</span>
       </label>
+    </div>
+  );
+}
+
+/**
+ * Ссылки бренда (ТЗ WPP 23.2, слайс ET): сайт и соцсети. **Типа сети не спрашиваем** —
+ * его выводит сервер из домена (`networkOf`), и метка рядом со строкой показывает, что
+ * он увидел: иначе человек не знает, опознали его ссылку или нет.
+ *
+ * Ссылки продавца своих полей не получили намеренно: они уже есть у предприятия
+ * (`Company.socials`) и у товара у продавца (`onlineUrl`) — третий набор тех же ссылок
+ * разошёлся бы с первыми двумя (болезнь AU).
+ */
+export function BrandLinksSection({ v, set }: Base) {
+  const t = useTranslations("cabinetProducts");
+  const rows = v.socials;
+  const setRow = (i: number, url: string) => set("socials", rows.map((r, k) => (k === i ? { url } : r)));
+  return (
+    <div className="space-y-3">
+      <label className="block space-y-1">
+        <span className={LABEL}>{t("field.brandWebsite")}</span>
+        <input
+          value={v.brandWebsite}
+          onChange={(e) => set("brandWebsite", e.target.value)}
+          className={INPUT}
+          inputMode="url"
+          placeholder="https://example.org"
+          maxLength={500}
+        />
+      </label>
+      <div className="space-y-2">
+        <span className={LABEL}>{t("field.socials")}</span>
+        <p className="text-[11px] text-muted">{t("socialsHint")}</p>
+        {rows.map((row, i) => {
+          const net = row.url.trim() ? networkOf(row.url.trim()) : null;
+          const known = net ? SOCIAL_NETWORKS.find((n) => n.key === net) : null;
+          return (
+            // Адрес на всю ширину, под ним метка опознанной сети и «Убрать»: одной
+            // строкой поле, метка и кнопка не влезают в 280 px (живой замер слайса ET).
+            <div key={i} className="space-y-1">
+              <input
+                value={row.url}
+                onChange={(e) => setRow(i, e.target.value)}
+                className={INPUT}
+                inputMode="url"
+                placeholder="https://t.me/brand"
+                maxLength={500}
+              />
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[12px] text-muted min-w-0 truncate">
+                  {row.url.trim() ? (known ? known.label : t("socialsUnknown")) : ""}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => set("socials", rows.filter((_, k) => k !== i))}
+                  className="shrink-0 h-10 px-3 rounded-md border border-hairline text-[13px]"
+                >
+                  {t("socialsRemove")}
+                </button>
+              </div>
+            </div>
+          );
+        })}
+        {rows.length < MAX_SOCIALS ? (
+          <button
+            type="button"
+            onClick={() => set("socials", [...rows, { url: "" }])}
+            className="h-10 px-3 rounded-md border border-hairline text-[13px]"
+          >
+            {t("socialsAdd")}
+          </button>
+        ) : (
+          <p className="text-[11px] text-muted">{t("socialsFull", { max: MAX_SOCIALS })}</p>
+        )}
+      </div>
     </div>
   );
 }

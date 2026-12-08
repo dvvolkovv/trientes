@@ -5071,7 +5071,9 @@
         "price_not_allowed": "Tento predajca posiela cenovú ponuku: nechajte cenu prázdnu.",
         "currency_invalid": "Neznáma mena."
       }
-    }
+    },
+    "brandLinks": "Značka online",
+    "brandSite": "Web značky"
   },
   "cabinetProducts": {
     "title": "Produkty",
@@ -5117,7 +5119,9 @@
       "warrantyMonths": "Záruka, mesiace",
       "warrantyTerms": "Podmienky záruky",
       "hsCode": "Kód HS",
-      "originCountry": "Krajina pôvodu"
+      "originCountry": "Krajina pôvodu",
+      "brandWebsite": "Web značky",
+      "socials": "Odkazy značky"
     },
     "category": {
       "food": "Potraviny",
@@ -5204,7 +5208,10 @@
       "upload_rights_required": "Pred nahraním začiarknite vyhlásenie o právach.",
       "hs_code_invalid": "Kód HS má šesť číslic — skontrolujte ho.",
       "origin_invalid": "Vyberte krajinu pôvodu zo zoznamu.",
-      "cert_invalid": "Skontrolujte polia certifikátu: značka „other“ potrebuje názov, dátum musí byť dátum a odkaz na register sa musí začínať na https://."
+      "cert_invalid": "Skontrolujte polia certifikátu: značka „other“ potrebuje názov, dátum musí byť dátum a odkaz na register sa musí začínať na https://.",
+      "socials_invalid": "Skontrolujte odkazy značky: adresa musí začínať na https:// a mať najviac 500 znakov.",
+      "too_many_socials": "Príliš veľa odkazov značky.",
+      "socials_duplicate": "Tá istá adresa je uvedená dvakrát."
     },
     "info": {
       "gtin_free": "S týmto čiarovým kódom zatiaľ neexistuje žiadny pas — ste prví.",
@@ -6195,7 +6202,12 @@
       },
       "periodFrom": "od {from}",
       "periodTo": "do {to}"
-    }
+    },
+    "socialsHint": "Vložte adresu stránky značky — sieť rozpoznáme podľa jej domény. Tieto odkazy sú verejné na karte produktu.",
+    "socialsAdd": "Pridať odkaz",
+    "socialsRemove": "Odstrániť",
+    "socialsUnknown": "Iné",
+    "socialsFull": "Najviac {max} odkazov."
   },
   "scanner": {
     "open": "Skenovať",
@@ -10101,7 +10113,8 @@
       "title": "Verejné čítanie — bez kľúča",
       "body": "Vyhľadávajte a čítajte produktové pasy: názov, značka, fotky, atribúty, dokumenty, záruka, obmedzenia, exportný blok, životný cyklus, varianty, priemerné hodnotenie a živé ponuky s cenami a miestami. Pas možno adresovať naším slugom, naším id alebo jeho čiarovým kódom.",
       "limits": "Limit na adresu: {minute} požiadaviek za minútu a {hour} za hodinu. Každá odpoveď nesie hlavičky x-ratelimit-*; odmietnutie nesie retry-after. Ak naša cache vypadne, dvere nezamykáme — čítanie ďalej funguje.",
-      "closed": "Čo nikdy nie je verejné: presné skladové počty (to je vlastný údaj predávajúceho a my sme ho neoverovali), mená ľudí, nákupné ceny, nákupné žiadosti a korešpondencia. Návrhy, pasy odstránené našimi moderátormi a pasy zlúčené do iného sa vôbec nezobrazujú — platí pre ne to isté pravidlo, ktoré ich skrýva z katalógu."
+      "closed": "Čo nikdy nie je verejné: presné skladové počty (to je vlastný údaj predávajúceho a my sme ho neoverovali), mená ľudí, nákupné ceny, nákupné žiadosti a korešpondencia. Návrhy, pasy odstránené našimi moderátormi a pasy zlúčené do iného sa vôbec nezobrazujú — platí pre ne to isté pravidlo, ktoré ich skrýva z katalógu.",
+      "socials": "Odkazy na značku (web a profily na sociálnych sieťach) sú súčasťou pasu a v schema.org `sameAs`: sieť sa odvodzuje z domény, takže neznámy hostiteľ si ponechá vlastné meno. Sú len na čítanie — samotný pas sa cez API nezapisuje."
     },
     "keys": {
       "title": "Vlastné dáta spoločnosti — s kľúčom",
@@ -10146,7 +10159,8 @@
       "dpp": "Formát EU Digital Product Passport: delegované akty ESPR nie sú zverejnené, takže akýkoľvek export v tom «formáte» by bol naším vlastným výmyslom.",
       "chain": "Čítanie registra z blockchainu: projekt neposlal ani jedinú transakciu a podpisovanie operácií API v reťazci na to čaká.",
       "partners": "Logistika, poistenie, laboratórne atestácie, splátky a colné údaje: tieto modely v platforme neexistujú. API dáva to, čo dáva rozhranie, a nesľubuje to, čo nemá.",
-      "paid": "Platené úrovne a fakturácia: v platforme nie sú vôbec žiadne platby, takže jediná úroveň je zadarmo."
+      "paid": "Platené úrovne a fakturácia: v platforme nie sú vôbec žiadne platby, takže jediná úroveň je zadarmo.",
+      "chat": "Chat a správy cez API, plus share-link a QR endpointy: konverzácie čakajú na komunikačnú bránu a zdieľací odkaz je adresa karty — už je v odpovedi, zatiaľ čo QR vykresľuje klient."
     },
     "contact": "Niečo chýba alebo potrebujete prepojiť svoj pas",
     "contactLink": "Napíšte nám zo svojej domény"

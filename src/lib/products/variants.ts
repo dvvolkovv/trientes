@@ -232,6 +232,12 @@ export type InheritableProduct = {
    */
   hsCode?: string | null;
   originCountry?: string | null;
+  /**
+   * Ссылки бренда (слайс ET) — тем же порядком: бренд у модели и её вариантов один, и
+   * писать их в каждый размер значило бы править ссылку тринадцать раз.
+   */
+  brandWebsite?: string | null;
+  socials?: unknown;
 };
 
 const nonEmptyText = (v: string | null | undefined): boolean => Boolean(v && v.trim());
@@ -264,6 +270,8 @@ export function inheritProduct<T extends InheritableProduct>(
     warrantyTerms: nonEmptyText(variant.warrantyTerms) ? variant.warrantyTerms : (parent.warrantyTerms ?? null),
     hsCode: nonEmptyText(variant.hsCode) ? variant.hsCode : (parent.hsCode ?? null),
     originCountry: nonEmptyText(variant.originCountry) ? variant.originCountry : (parent.originCountry ?? null),
+    brandWebsite: nonEmptyText(variant.brandWebsite) ? variant.brandWebsite : (parent.brandWebsite ?? null),
+    socials: nonEmptyList(variant.socials) ? variant.socials : (parent.socials ?? null),
   };
 }
 

@@ -5071,7 +5071,9 @@
         "price_not_allowed": "Ovaj prodavač šalje ponudu: ostavite cijenu praznom.",
         "currency_invalid": "Nepoznata valuta."
       }
-    }
+    },
+    "brandLinks": "Brend online",
+    "brandSite": "Web-stranica brenda"
   },
   "cabinetProducts": {
     "title": "Proizvodi",
@@ -5117,7 +5119,9 @@
       "warrantyMonths": "Jamstvo, mjeseci",
       "warrantyTerms": "Uvjeti jamstva",
       "hsCode": "HS kod",
-      "originCountry": "Zemlja podrijetla"
+      "originCountry": "Zemlja podrijetla",
+      "brandWebsite": "Web-stranica brenda",
+      "socials": "Poveznice brenda"
     },
     "category": {
       "food": "Hrana",
@@ -5204,7 +5208,10 @@
       "upload_rights_required": "Označite izjavu o pravima prije učitavanja.",
       "hs_code_invalid": "HS kod ima šest znamenaka — provjerite.",
       "origin_invalid": "Odaberite zemlju podrijetla s popisa.",
-      "cert_invalid": "Provjerite polja certifikata: oznaka 'other' treba imati naziv, datum mora biti datum, a poveznica na registar mora započinjati s https://."
+      "cert_invalid": "Provjerite polja certifikata: oznaka 'other' treba imati naziv, datum mora biti datum, a poveznica na registar mora započinjati s https://.",
+      "socials_invalid": "Provjerite poveznice brenda: adresa mora počinjati s https:// i ne smije biti dulja od 500 znakova.",
+      "too_many_socials": "Previše poveznica brenda.",
+      "socials_duplicate": "Ista je adresa navedena dvaput."
     },
     "info": {
       "gtin_free": "Još nema putovnice s ovim barkodom — vi ste prvi.",
@@ -6195,7 +6202,12 @@
       },
       "periodFrom": "od {from}",
       "periodTo": "do {to}"
-    }
+    },
+    "socialsHint": "Zalijepite adresu stranice brenda — mrežu prepoznajemo po njezinoj domeni. Ove poveznice su javne na kartici proizvoda.",
+    "socialsAdd": "Dodati poveznicu",
+    "socialsRemove": "Ukloniti",
+    "socialsUnknown": "Drugo",
+    "socialsFull": "Do {max} poveznica."
   },
   "scanner": {
     "open": "Skenirati",
@@ -10101,7 +10113,8 @@
       "title": "Javno čitanje — bez ključa",
       "body": "Pretraživati i čitati putovnice: naziv, marka, fotografije, atributi, dokumenti, jamstvo, ograničenja, izvozni blok, životni ciklus, varijante, prosječna ocjena i aktivne ponude s cijenama i lokacijama. Putovnici se može pristupiti našim slugom, našim ID-om ili njezinim barkodom.",
       "limits": "Ograničenje po adresi: {minute} zahtjeva u minuti i {hour} na sat. Svaki odgovor nosi zaglavlja x-ratelimit-*, odbijeni odgovor nosi retry-after. Ako nam je predmemorija nedostupna ne zaključavamo vrata — čitanje i dalje radi.",
-      "closed": "Što nikada nije javno: točni brojevi zaliha (to je prodavačev vlastiti podatak i mi ga nismo provjerili), imena osoba, kupovne cijene, zahtjevi za kupnju i prepiska. Nacrti, putovnice koje su naši moderatori uklonili i putovnice spojene u neku drugu uopće se ne pronalaze — vrijedi isto pravilo koje ih skriva iz kataloga."
+      "closed": "Što nikada nije javno: točni brojevi zaliha (to je prodavačev vlastiti podatak i mi ga nismo provjerili), imena osoba, kupovne cijene, zahtjevi za kupnju i prepiska. Nacrti, putovnice koje su naši moderatori uklonili i putovnice spojene u neku drugu uopće se ne pronalaze — vrijedi isto pravilo koje ih skriva iz kataloga.",
+      "socials": "Poveznice brenda (web-mjesto i stranice na društvenim mrežama) dolaze uz putovnicu te u schema.org `sameAs`: mreža se izvodi iz domene, pa nepoznati host zadržava svoje ime. One su samo za čitanje — sama putovnica se ne zapisuje putem API-ja."
     },
     "keys": {
       "title": "Vlastiti podaci tvrtke — s ključem",
@@ -10146,7 +10159,8 @@
       "dpp": "Format EU Digital Product Passporta: delegirani akti ESPR-a nisu objavljeni, pa bi svaki izvoz u tom «formatu» bio naša vlastita izmišljotina.",
       "chain": "Čitanje registra iz blockchaina: projekt nije poslao niti jednu transakciju, a potpisivanje API radnji u lancu čeka na to.",
       "partners": "Logistika, osiguranje, laboratorijske atestacije, obročna plaćanja i carinski podaci: ti modeli ne postoje na platformi. API daje ono što daje i sučelje, i ne obećava ono što nema.",
-      "paid": "Plaćeni paketi i naplata: na platformi uopće nema plaćanja, pa je jedini paket besplatan."
+      "paid": "Plaćeni paketi i naplata: na platformi uopće nema plaćanja, pa je jedini paket besplatan.",
+      "chat": "Chat i poruke preko API-ja, plus share-link i QR endpointi: razgovori čekaju komunikacijski pristupnik, a share link je adresa kartice — već je u odgovoru, dok QR iscrtava klijent."
     },
     "contact": "Nešto nedostaje ili vašu putovnicu treba povezati?",
     "contactLink": "Pišite nam sa svoje domene"

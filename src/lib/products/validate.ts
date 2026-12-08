@@ -16,6 +16,7 @@ import { parseWarranty } from "@/lib/products/warranty";
 import { isCertMark } from "@/lib/country/marks";
 import { safeHttpUrl } from "@/lib/safe-url";
 import { isCountryCode, parseHsCode } from "@/lib/country/profile";
+import { parseProductSocials, type ProductSocial } from "@/lib/products/socials";
 
 export const DOCUMENT_KINDS = ["certificate", "datasheet", "manual", "declaration", "other"] as const;
 export type DocumentKind = (typeof DOCUMENT_KINDS)[number];
@@ -69,6 +70,8 @@ export type ProductInput = {
   warrantyTerms?: unknown;
   hsCode?: unknown;
   originCountry?: unknown;
+  brandWebsite?: unknown;
+  socials?: unknown;
 };
 
 export type ProductData = {
@@ -108,6 +111,12 @@ export type ProductData = {
    */
   hsCode: string | null;
   originCountry: string | null;
+  /**
+   * Ссылки бренда (ТЗ WPP 23.2, слайс ET). Сеть выводится из домена; незнакомый домен не
+   * отказ — список сетей в ТЗ прямо назван нефиксированным.
+   */
+  brandWebsite: string | null;
+  socials: ProductSocial[];
 };
 
 export type ValidationReason =
@@ -129,7 +138,10 @@ export type ValidationReason =
   | "warranty_invalid"
   | "hs_code_invalid"
   | "origin_invalid"
-  | "cert_invalid";
+  | "cert_invalid"
+  | "socials_invalid"
+  | "too_many_socials"
+  | "socials_duplicate";
 
 const MAX_NAME = 120;
 const MAX_SHORT = 120;
@@ -300,6 +312,15 @@ export function validateProductInput(
   const originRaw = text(input.originCountry).toUpperCase();
   if (originRaw && !isCountryCode(originRaw)) return { ok: false, reason: "origin_invalid" };
 
+  // Ссылки бренда (слайс ET): адрес разбирается парсером адресов, а не регуляркой
+  // (правило CP), и сеть выводится из домена тем же модулем, которым её читает карточка.
+  const brandWebsiteRaw = text(input.brandWebsite);
+  if (brandWebsiteRaw && (!safeHttpUrl(brandWebsiteRaw) || brandWebsiteRaw.length > 500)) {
+    return { ok: false, reason: "socials_invalid" };
+  }
+  const socials = parseProductSocials(input.socials);
+  if (!socials.ok) return { ok: false, reason: socials.reason };
+
   return {
     ok: true,
     data: {
@@ -324,6 +345,8 @@ export function validateProductInput(
       warrantyTerms: warranty.value.warrantyTerms,
       hsCode: hs.value,
       originCountry: originRaw || null,
+      brandWebsite: brandWebsiteRaw || null,
+      socials: socials.value,
     },
   };
 }
@@ -354,6 +377,9 @@ export const TRACKED_FIELDS = [
   // Таможня (слайс EP): свойства вещи, а не продавца, и блок тот же `general`.
   "hsCode",
   "originCountry",
+  // Ссылки бренда (слайс ET, ТЗ 23.2): утверждение о бренде, блок тот же `general`.
+  "brandWebsite",
+  "socials",
 ] as const;
 
 export type TrackedField = (typeof TRACKED_FIELDS)[number];

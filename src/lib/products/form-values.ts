@@ -46,6 +46,12 @@ export type ProductFormValues = {
   /** Таможня (ТЗ WPP 17, слайс EP): шесть знаков HS и страна происхождения. */
   hsCode: string;
   originCountry: string;
+  /**
+   * Ссылки бренда (ТЗ WPP 23.2, слайс ET): сайт и соцсети. В форме хранится только
+   * адрес — сеть выводит сервер из домена, и второго поля под тип нет намеренно.
+   */
+  brandWebsite: string;
+  socials: { url: string }[];
 };
 
 export function emptyProduct(language: string): ProductFormValues {
@@ -71,5 +77,7 @@ export function emptyProduct(language: string): ProductFormValues {
     warrantyTerms: "",
     hsCode: "",
     originCountry: "",
+    brandWebsite: "",
+    socials: [],
   };
 }

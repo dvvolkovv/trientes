@@ -68,6 +68,9 @@ export default async function DevelopersPage({ params }: { params: Promise<{ loc
         <Code>{`GET ${SITE}/api/public/v1/products?q=tea&limit=24
 GET ${SITE}/api/public/v1/products/4006381333931
 GET ${SITE}/api/public/v1/products/<slug>?country=AT&locale=${locale}`}</Code>
+        {/* Ссылки бренда (ТЗ WPP 23.2, слайс ET): читаются, а не пишутся — сказано здесь,
+            а не оставлено на догадку (правило BI «обманка хуже отказа»). */}
+        <p>{t("public.socials")}</p>
         <p>{t("public.limits", { minute: PUBLIC_PER_MINUTE, hour: PUBLIC_PER_HOUR })}</p>
         <p>{t("public.closed")}</p>
       </Card>
@@ -139,6 +142,7 @@ ${SITE}/01/4006381333931/10/LOT42`}</Code>
       <Card title={t("absent.title")}>
         <ul className="list-disc space-y-1 pl-5">
           <li>{t("absent.write")}</li>
+          <li>{t("absent.chat")}</li>
           <li>{t("absent.sandbox")}</li>
           <li>{t("absent.dpp")}</li>
           <li>{t("absent.chain")}</li>

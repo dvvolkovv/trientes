@@ -320,6 +320,9 @@ export async function readProductBySlug(slug: string) {
       // покупатель вправе их видеть.
       hsCode: true,
       originCountry: true,
+      // Ссылки бренда (ТЗ WPP 23.2, слайс ET): куда идти за брендом.
+      brandWebsite: true,
+      socials: true,
       exportClass: true,
       exportCodes: true,
       exportBannedCountries: true,
@@ -384,6 +387,8 @@ export async function readProductBySlug(slug: string) {
           photos: true,
           videoUrl: true,
           documents: true,
+          brandWebsite: true,
+          socials: true,
         },
       },
       variants: {

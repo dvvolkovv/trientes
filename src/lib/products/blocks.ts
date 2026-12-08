@@ -34,6 +34,9 @@ export const BLOCK_FIELDS: Record<ProductBlock, readonly TrackedField[]> = {
     // Таможня (EP): код HS и страна происхождения — утверждения о самой вещи.
     "hsCode",
     "originCountry",
+    // Ссылки бренда (ET): куда идти за брендом — утверждение бренда, а не описание.
+    "brandWebsite",
+    "socials",
   ],
   description: ["description", "usage", "ingredients"],
   attributes: ["attributes"],

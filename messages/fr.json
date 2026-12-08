@@ -5071,7 +5071,9 @@
         "price_not_allowed": "Ce vendeur envoie le devis : laissez le prix vide.",
         "currency_invalid": "Devise inconnue."
       }
-    }
+    },
+    "brandLinks": "Marque en ligne",
+    "brandSite": "Site web de la marque"
   },
   "cabinetProducts": {
     "title": "Produits",
@@ -5117,7 +5119,9 @@
       "warrantyMonths": "Garantie, mois",
       "warrantyTerms": "Conditions de garantie",
       "hsCode": "Code HS",
-      "originCountry": "Pays d'origine"
+      "originCountry": "Pays d'origine",
+      "brandWebsite": "Site web de la marque",
+      "socials": "Liens de la marque"
     },
     "category": {
       "food": "Alimentation",
@@ -5204,7 +5208,10 @@
       "upload_rights_required": "Cochez la déclaration de droits avant de téléverser.",
       "hs_code_invalid": "Le code HS comporte six chiffres — vérifiez-le.",
       "origin_invalid": "Choisissez le pays d'origine dans la liste.",
-      "cert_invalid": "Vérifiez les champs du certificat : une marque nommée « other » nécessite un nom, la date doit être une date, et le lien du registre doit commencer par https://."
+      "cert_invalid": "Vérifiez les champs du certificat : une marque nommée « other » nécessite un nom, la date doit être une date, et le lien du registre doit commencer par https://.",
+      "socials_invalid": "Vérifiez les liens de la marque: une adresse doit commencer par https:// et ne pas dépasser 500 caractères.",
+      "too_many_socials": "Trop de liens de la marque.",
+      "socials_duplicate": "La même adresse est indiquée deux fois."
     },
     "info": {
       "gtin_free": "Aucun passeport avec ce code-barres pour le moment — vous êtes le premier.",
@@ -6195,7 +6202,12 @@
       },
       "periodFrom": "du {from}",
       "periodTo": "jusqu'au {to}"
-    }
+    },
+    "socialsHint": "Collez l'adresse d'une page de marque — nous reconnaissons le réseau par son domaine. Ces liens sont publics sur la fiche produit",
+    "socialsAdd": "Ajouter un lien",
+    "socialsRemove": "Supprimer",
+    "socialsUnknown": "Autre",
+    "socialsFull": "Jusqu'à {max} liens"
   },
   "scanner": {
     "open": "Scanner",
@@ -10101,7 +10113,8 @@
       "title": "Lecture publique — sans clé",
       "body": "Rechercher et lire des passeports : nom, marque, photos, attributs, documents, garantie, restrictions, bloc d’export, cycle de vie, variantes, note moyenne et offres en direct avec prix et lieux. Un passeport peut être adressé par notre slug, par notre id ou par son code-barres.",
       "limits": "Limite de débit par adresse : {minute} requêtes par minute et {hour} par heure. Chaque réponse porte des en-têtes x-ratelimit-* ; un refus porte retry-after. Si notre cache est en panne nous ne fermons pas la porte — la lecture continue de fonctionner.",
-      "closed": "Ce qui n'est jamais public : les chiffres exacts de stock (c'est le propre chiffre du vendeur et nous ne l'avons pas vérifié), les noms des personnes, les prix d'achat, les demandes d'achat et la correspondance. Les brouillons, les passeports retirés par nos modérateurs et les passeports fusionnés dans un autre ne se trouvent pas du tout — la même règle qui les masque du catalogue."
+      "closed": "Ce qui n'est jamais public : les chiffres exacts de stock (c'est le propre chiffre du vendeur et nous ne l'avons pas vérifié), les noms des personnes, les prix d'achat, les demandes d'achat et la correspondance. Les brouillons, les passeports retirés par nos modérateurs et les passeports fusionnés dans un autre ne se trouvent pas du tout — la même règle qui les masque du catalogue.",
+      "socials": "Les liens de marque (site web et pages sociales) accompagnent le passeport et figurent dans schema.org `sameAs` : le réseau est déduit du domaine, donc un hôte inconnu conserve son propre nom. Ils sont en lecture seule — le passeport lui-même n’est pas écrit via l’API."
     },
     "keys": {
       "title": "Données propres d’une entreprise — avec une clé",
@@ -10146,7 +10159,8 @@
       "dpp": "Le format de passeport produit numérique de l'UE: les actes délégués de l'ESPR ne sont pas publiés, donc toute exportation dans ce «format» serait notre propre invention.",
       "chain": "Lecture du registre depuis une blockchain: le projet n'a jamais envoyé la moindre transaction, et la signature des actions de l'API sur chaîne attend cela.",
       "partners": "Logistique, assurance, attestations de laboratoire, paiements échelonnés et données douanières: ces modèles n'existent pas dans la plateforme. L'API donne ce que donne l'interface et ne promet pas ce qu'elle n'a pas.",
-      "paid": "Paliers payants et facturation: il n'y a aucun paiement dans la plateforme, donc l'unique palier est gratuit."
+      "paid": "Paliers payants et facturation: il n'y a aucun paiement dans la plateforme, donc l'unique palier est gratuit.",
+      "chat": "Chat et messages via l’API, ainsi que les endpoints de lien de partage et de QR : les conversations attendent la passerelle de communications, et le lien de partage est l’adresse de la carte — il figure déjà dans la réponse, tandis que le QR est dessiné par le client."
     },
     "contact": "Il manque quelque chose ou l'un de vos passeports doit être connecté ?",
     "contactLink": "Écrivez-nous depuis votre domaine"

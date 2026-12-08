@@ -265,6 +265,10 @@ export async function createProduct(
       warrantyTerms: v.data.warrantyTerms,
       hsCode: v.data.hsCode,
       originCountry: v.data.originCountry,
+      // Ссылки бренда (слайс ET): их спрашивают на том же шаге, где название, и забудь их
+      // здесь — набранное в мастере при заведении паспорта пропало бы молча.
+      brandWebsite: v.data.brandWebsite,
+      socials: v.data.socials,
     },
     select: { id: true, slug: true },
   });

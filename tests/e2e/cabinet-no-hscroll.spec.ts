@@ -123,6 +123,14 @@ test.beforeAll(async () => {
       category: "clothing",
       language: "ru",
       description: "Паспорт для проверки того, что экран публикации не уезжает вбок.",
+      // Ссылки бренда (слайс ET): пустой список мерить бессмысленно — строка адреса с
+      // меткой сети и кнопкой «Убрать» и есть самое плотное место блока «Основное»
+      // (находка CC про свёрнутую форму).
+      brandWebsite: "https://brand.example",
+      socials: [
+        { network: "telegram", url: "https://t.me/brand_news_channel" },
+        { network: "other", url: "https://brand.example/newsroom" },
+      ] as never,
       createdByCompanyId: company.id,
     },
     select: { id: true },
@@ -144,6 +152,11 @@ test.beforeAll(async () => {
         { key: "color", value: "красный" },
       ],
       createdByCompanyId: company.id,
+      // Вариант **опубликован**: у черновика в списке одна кнопка, а у живого две
+      // («Редактировать» и «Открыть») — и именно в этом виде строка уезжала вбок на
+      // 280 px (живой замер слайса ET). Чего тест не видел, то он и не ловил.
+      publishedAt: new Date(),
+      publishConsentVersion: "wpp-1",
     },
     select: { id: true },
   });

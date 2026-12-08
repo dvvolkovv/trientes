@@ -5071,7 +5071,9 @@
         "price_not_allowed": "Este vendedor envia a cotação: deixe o preço em branco.",
         "currency_invalid": "Moeda desconhecida."
       }
-    }
+    },
+    "brandLinks": "Marca online",
+    "brandSite": "Site da marca"
   },
   "cabinetProducts": {
     "title": "Produtos",
@@ -5117,7 +5119,9 @@
       "warrantyMonths": "Garantia, meses",
       "warrantyTerms": "Condições da garantia",
       "hsCode": "Código HS",
-      "originCountry": "País de origem"
+      "originCountry": "País de origem",
+      "brandWebsite": "Site da marca",
+      "socials": "Links da marca"
     },
     "category": {
       "food": "Alimentos",
@@ -5204,7 +5208,10 @@
       "upload_rights_required": "Marque a declaração de direitos antes de enviar",
       "hs_code_invalid": "O código HS tem seis dígitos — verifique.",
       "origin_invalid": "Escolha o país de origem na lista.",
-      "cert_invalid": "Verifique os campos do certificado: uma marca chamada 'other' precisa de um nome, a data deve ser uma data e o link do registro deve começar com https://."
+      "cert_invalid": "Verifique os campos do certificado: uma marca chamada 'other' precisa de um nome, a data deve ser uma data e o link do registro deve começar com https://.",
+      "socials_invalid": "Verifique os links da marca: um endereço deve começar com https:// e ter no máximo 500 caracteres.",
+      "too_many_socials": "Muitos links da marca.",
+      "socials_duplicate": "O mesmo endereço foi listado duas vezes."
     },
     "info": {
       "gtin_free": "Ainda não há passaporte com esse código de barras — você é o primeiro.",
@@ -6195,7 +6202,12 @@
       },
       "periodFrom": "a partir de {from}",
       "periodTo": "até {to}"
-    }
+    },
+    "socialsHint": "Cole o endereço de uma página da marca — identificamos a rede pelo domínio. Esses links são públicos no cartão do produto.",
+    "socialsAdd": "Adicionar link",
+    "socialsRemove": "Remover",
+    "socialsUnknown": "Outro",
+    "socialsFull": "Até {max} links."
   },
   "scanner": {
     "open": "Escanear",
@@ -10101,7 +10113,8 @@
       "title": "Leitura pública — sem chave",
       "body": "Pesquise e leia passaportes: nome, marca, fotos, atributos, documentos, garantia, restrições, bloqueio de exportação, ciclo de vida, variantes, avaliação média e ofertas em tempo real com preços e locais. Um passaporte pode ser endereçado pelo nosso slug, pelo nosso id ou por seu código de barras.",
       "limits": "Limite por endereço: {minute} solicitações por minuto e {hour} por hora. Cada resposta traz cabeçalhos x-ratelimit-*; uma recusa traz retry-after. Se nosso cache cair, não trancamos a porta — a leitura continua funcionando.",
-      "closed": "O que nunca é público: números exatos de estoque (essa é a própria cifra do vendedor e nós não a verificamos), nomes de pessoas, preços de compra, solicitações de compra e correspondência. Rascunhos, passaportes retirados por nossos moderadores e passaportes fundidos em outro não são encontrados de forma alguma — a mesma regra que os oculta do catálogo."
+      "closed": "O que nunca é público: números exatos de estoque (essa é a própria cifra do vendedor e nós não a verificamos), nomes de pessoas, preços de compra, solicitações de compra e correspondência. Rascunhos, passaportes retirados por nossos moderadores e passaportes fundidos em outro não são encontrados de forma alguma — a mesma regra que os oculta do catálogo.",
+      "socials": "Links da marca (site e páginas sociais) vêm com o passaporte e em schema.org `sameAs`: a rede é derivada do domínio, então um host desconhecido mantém seu próprio nome. Eles são somente leitura — o próprio passaporte não é escrito via API"
     },
     "keys": {
       "title": "Dados da própria empresa — com chave",
@@ -10146,7 +10159,8 @@
       "dpp": "O formato de Digital Product Passport da UE: os atos delegados do ESPR não foram publicados, então qualquer exportação nesse «formato» seria uma invenção nossa.",
       "chain": "Leitura do registro a partir de uma blockchain: o projeto nunca enviou uma única transação, e assinar ações da API em cadeia espera por isso.",
       "partners": "Logística, seguros, atestados de laboratório, parcelamentos e dados aduaneiros: esses modelos não existem na plataforma. A API entrega o que a interface entrega e não promete o que não tem.",
-      "paid": "Planos pagos e cobrança: não há quaisquer pagamentos na plataforma, então o único plano é gratuito."
+      "paid": "Planos pagos e cobrança: não há quaisquer pagamentos na plataforma, então o único plano é gratuito.",
+      "chat": "Chat e mensagens via API, além dos endpoints de share-link e QR: as conversas aguardam o gateway de comunicações, e o link de compartilhamento é o endereço do cartão — ele já vem na resposta, enquanto o QR é desenhado pelo cliente"
     },
     "contact": "Faltando algo ou um dos seus passaportes precisa ser conectado?",
     "contactLink": "Escreva para nós a partir do seu domínio"

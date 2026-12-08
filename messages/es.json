@@ -5071,7 +5071,9 @@
         "price_not_allowed": "Este vendedor envía la cotización: deja el precio vacío.",
         "currency_invalid": "Moneda desconocida."
       }
-    }
+    },
+    "brandLinks": "Marca en línea",
+    "brandSite": "Sitio web de la marca"
   },
   "cabinetProducts": {
     "title": "Productos",
@@ -5117,7 +5119,9 @@
       "warrantyMonths": "Garantía, meses",
       "warrantyTerms": "Términos de la garantía",
       "hsCode": "Código HS",
-      "originCountry": "País de origen"
+      "originCountry": "País de origen",
+      "brandWebsite": "Sitio web de la marca",
+      "socials": "Enlaces de la marca"
     },
     "category": {
       "food": "Alimentos",
@@ -5204,7 +5208,10 @@
       "upload_rights_required": "Marca la declaración de derechos antes de subir",
       "hs_code_invalid": "El código HS tiene seis dígitos — revísalo.",
       "origin_invalid": "Elige el país de origen de la lista.",
-      "cert_invalid": "Revisa los campos del certificado: una marca llamada 'other' necesita un nombre, la fecha debe ser una fecha y el enlace al registro debe comenzar con https://."
+      "cert_invalid": "Revisa los campos del certificado: una marca llamada 'other' necesita un nombre, la fecha debe ser una fecha y el enlace al registro debe comenzar con https://.",
+      "socials_invalid": "Revisa los enlaces de la marca: una dirección debe empezar por https:// y no superar los 500 caracteres.",
+      "too_many_socials": "Demasiados enlaces de la marca.",
+      "socials_duplicate": "La misma dirección aparece dos veces."
     },
     "info": {
       "gtin_free": "Aún no hay un pasaporte con este código de barras — eres el primero.",
@@ -6195,7 +6202,12 @@
       },
       "periodFrom": "desde {from}",
       "periodTo": "hasta {to}"
-    }
+    },
+    "socialsHint": "Pega la dirección de una página de la marca — reconocemos la red por su dominio. Estos enlaces son públicos en la ficha del producto.",
+    "socialsAdd": "Añadir un enlace",
+    "socialsRemove": "Eliminar",
+    "socialsUnknown": "Otro",
+    "socialsFull": "Hasta {max} enlaces."
   },
   "scanner": {
     "open": "Escanear",
@@ -10101,7 +10113,8 @@
       "title": "Lectura pública — sin clave",
       "body": "Buscar y leer pasaportes: nombre, marca, fotos, atributos, documentos, garantía, restricciones, bloqueo de exportación, ciclo de vida, variantes, calificación promedio y ofertas en vivo con precios y lugares. Un pasaporte puede dirigirse por nuestro slug, por nuestro id o por su código de barras.",
       "limits": "Límite por dirección: {minute} solicitudes por minuto y {hour} por hora. Cada respuesta lleva cabeceras x-ratelimit-*; una negativa lleva retry-after. Si nuestro caché cae no cerramos la puerta — la lectura sigue funcionando.",
-      "closed": "Lo que nunca es público: cifras exactas de existencias (esa es la cifra del propio vendedor y no la hemos verificado), nombres de personas, precios de compra, solicitudes de compra y correspondencia. Los borradores, los pasaportes retirados por nuestros moderadores y los pasaportes fusionados con otro no se encuentran en absoluto — la misma norma que los oculta del catálogo."
+      "closed": "Lo que nunca es público: cifras exactas de existencias (esa es la cifra del propio vendedor y no la hemos verificado), nombres de personas, precios de compra, solicitudes de compra y correspondencia. Los borradores, los pasaportes retirados por nuestros moderadores y los pasaportes fusionados con otro no se encuentran en absoluto — la misma norma que los oculta del catálogo.",
+      "socials": "Los enlaces de marca (sitio web y páginas sociales) vienen con el pasaporte y en schema.org `sameAs`: la red se deriva del dominio, así que un host desconocido mantiene su propio nombre. Son de solo lectura — el propio pasaporte no se escribe a través de la API."
     },
     "keys": {
       "title": "Datos propios de la empresa — con clave",
@@ -10146,7 +10159,8 @@
       "dpp": "El formato del Pasaporte Digital de Producto de la UE: los actos delegados del ESPR no están publicados, así que cualquier exportación en ese «formato» sería invención nuestra.",
       "chain": "Leer el registro desde una blockchain: el proyecto nunca ha enviado ni una sola transacción, y firmar acciones de la API en una cadena espera a eso.",
       "partners": "Logística, seguros, atestaciones de laboratorio, pagos a plazos y datos aduaneros: esos modelos no existen en la plataforma. La API ofrece lo que ofrece la interfaz, y no promete lo que no tiene.",
-      "paid": "Planes de pago y facturación: no hay pagos en la plataforma en absoluto, así que el único plan es gratuito."
+      "paid": "Planes de pago y facturación: no hay pagos en la plataforma en absoluto, así que el único plan es gratuito.",
+      "chat": "Chat y mensajes a través de la API, además de endpoints de enlace para compartir y QR: las conversaciones esperan a la pasarela de comunicaciones, y el enlace para compartir es la dirección de la tarjeta — ya viene en la respuesta, mientras que el QR lo dibuja el cliente."
     },
     "contact": "¿Falta algo o un pasaporte suyo necesita conexión?",
     "contactLink": "Escríbanos desde su dominio"

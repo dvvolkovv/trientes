@@ -5071,7 +5071,9 @@
         "price_not_allowed": "Dieser Verkäufer macht das Angebot: Lassen Sie den Preis leer.",
         "currency_invalid": "Unbekannte Währung."
       }
-    }
+    },
+    "brandLinks": "Marke online",
+    "brandSite": "Marken-Website"
   },
   "cabinetProducts": {
     "title": "Produkte",
@@ -5117,7 +5119,9 @@
       "warrantyMonths": "Garantie, Monate",
       "warrantyTerms": "Garantiebedingungen",
       "hsCode": "HS-Code",
-      "originCountry": "Ursprungsland"
+      "originCountry": "Ursprungsland",
+      "brandWebsite": "Marken-Website",
+      "socials": "Markenlinks"
     },
     "category": {
       "food": "Lebensmittel",
@@ -5204,7 +5208,10 @@
       "upload_rights_required": "Setzen Sie vor dem Hochladen das Häkchen bei der Rechteerklärung.",
       "hs_code_invalid": "Der HS-Code besteht aus sechs Ziffern — bitte prüfen.",
       "origin_invalid": "Wählen Sie das Ursprungsland aus der Liste.",
-      "cert_invalid": "Überprüfen Sie die Zertifikatsfelder: Eine Markierung mit dem Namen 'other' benötigt einen Namen, das Datum muss ein Datum sein, und der Registerlink muss mit https:// beginnen."
+      "cert_invalid": "Überprüfen Sie die Zertifikatsfelder: Eine Markierung mit dem Namen 'other' benötigt einen Namen, das Datum muss ein Datum sein, und der Registerlink muss mit https:// beginnen.",
+      "socials_invalid": "Prüfe die Markenlinks: Eine Adresse muss mit https:// beginnen und darf nicht länger als 500 Zeichen sein.",
+      "too_many_socials": "Zu viele Markenlinks.",
+      "socials_duplicate": "Dieselbe Adresse ist zweimal aufgeführt."
     },
     "info": {
       "gtin_free": "Noch kein Pass mit diesem Barcode — Sie sind die/der Erste.",
@@ -6195,7 +6202,12 @@
       },
       "periodFrom": "ab {from}",
       "periodTo": "bis {to}"
-    }
+    },
+    "socialsHint": "Fügen Sie die Adresse einer Markenseite ein — wir erkennen das Netzwerk anhand der Domain. Diese Links sind auf der Produktkarte öffentlich.",
+    "socialsAdd": "Link hinzufügen",
+    "socialsRemove": "Entfernen",
+    "socialsUnknown": "Andere",
+    "socialsFull": "Bis zu {max} Links."
   },
   "scanner": {
     "open": "Scannen",
@@ -10101,7 +10113,8 @@
       "title": "Öffentliches Lesen — kein Schlüssel",
       "body": "Recherchieren und lesen Sie Pässe: Name, Marke, Fotos, Attribute, Dokumente, Garantie, Einschränkungen, Exportblock, Lebenszyklus, Varianten, Durchschnittsbewertung und Live‑Angebote mit Preisen und Orten. Ein Pass ist über unseren Slug, unsere ID oder seinen Barcode adressierbar.",
       "limits": "Ratenlimit pro Adresse: {minute} Anfragen pro Minute und {hour} pro Stunde. Jede Antwort trägt x-ratelimit-* Header; eine Ablehnung trägt retry-after. Wenn unser Cache ausfällt, schließen wir nicht ab — Lesen funktioniert weiter.",
-      "closed": "Was niemals öffentlich ist: genaue Bestandszahlen (das ist die eigene Angabe des Verkäufers und wir haben sie nicht verifiziert), Namen von Personen, Einkaufspreise, Kaufanfragen und Korrespondenz. Entwürfe, von unseren Moderatoren entfernte Pässe und mit einem anderen zusammengeführte Pässe sind überhaupt nicht auffindbar — die gleiche Regel, die sie aus dem Katalog ausblendet."
+      "closed": "Was niemals öffentlich ist: genaue Bestandszahlen (das ist die eigene Angabe des Verkäufers und wir haben sie nicht verifiziert), Namen von Personen, Einkaufspreise, Kaufanfragen und Korrespondenz. Entwürfe, von unseren Moderatoren entfernte Pässe und mit einem anderen zusammengeführte Pässe sind überhaupt nicht auffindbar — die gleiche Regel, die sie aus dem Katalog ausblendet.",
+      "socials": "Markenlinks (Website und Social-Seiten) kommen mit dem Pass und in schema.org `sameAs`: Das Netzwerk wird aus der Domain abgeleitet, daher behält ein unbekannter Host seinen eigenen Namen. Sie sind nur lesbar — der Pass selbst wird nicht über die API beschrieben."
     },
     "keys": {
       "title": "Firmeneigene Daten — mit Schlüssel",
@@ -10146,7 +10159,8 @@
       "dpp": "Das Format des EU Digital Product Passport: Die delegierten Rechtsakte der ESPR sind nicht veröffentlicht, daher wäre jeder Export in diesem «Format» unsere eigene Erfindung.",
       "chain": "Das Register aus einer Blockchain lesen: Das Projekt hat noch keine einzige Transaktion gesendet, und das Signieren von API-Aktionen in einer Chain wartet darauf.",
       "partners": "Logistik, Versicherung, Laboratteste, Ratenzahlungen und Zolldaten: Diese Modelle existieren in der Plattform nicht. Die API liefert, was die Oberfläche liefert, und verspricht nicht, was sie nicht hat.",
-      "paid": "Bezahlte Stufen und Abrechnung: Es gibt in der Plattform keinerlei Zahlungen, daher ist die einzige Stufe kostenlos."
+      "paid": "Bezahlte Stufen und Abrechnung: Es gibt in der Plattform keinerlei Zahlungen, daher ist die einzige Stufe kostenlos.",
+      "chat": "Chat und Nachrichten über die API, plus Share-Link- und QR-Endpunkte: Unterhaltungen warten auf das Kommunikations-Gateway, und der Share-Link ist die Kartenadresse — sie steht bereits in der Antwort, während der QR vom Client gezeichnet wird."
     },
     "contact": "Fehlt etwas oder muss ein Pass von Ihnen verbunden werden?",
     "contactLink": "Schreiben Sie uns von Ihrer Domain"

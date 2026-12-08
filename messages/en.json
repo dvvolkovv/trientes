@@ -5071,7 +5071,9 @@
         "price_not_allowed": "This seller sends the quote: leave the price empty.",
         "currency_invalid": "Unknown currency."
       }
-    }
+    },
+    "brandLinks": "Brand online",
+    "brandSite": "Brand website"
   },
   "cabinetProducts": {
     "title": "Products",
@@ -5117,7 +5119,9 @@
       "warrantyMonths": "Warranty, months",
       "warrantyTerms": "Warranty terms",
       "hsCode": "HS code",
-      "originCountry": "Country of origin"
+      "originCountry": "Country of origin",
+      "brandWebsite": "Brand website",
+      "socials": "Brand links"
     },
     "category": {
       "food": "Food",
@@ -5204,7 +5208,10 @@
       "upload_rights_required": "Tick the rights statement before uploading.",
       "hs_code_invalid": "The HS code is six digits — check it.",
       "origin_invalid": "Pick the country of origin from the list.",
-      "cert_invalid": "Check the certificate fields: a mark named 'other' needs a name, the date must be a date, and the registry link must start with https://."
+      "cert_invalid": "Check the certificate fields: a mark named 'other' needs a name, the date must be a date, and the registry link must start with https://.",
+      "socials_invalid": "Check the brand links: an address must start with https:// and be no longer than 500 characters.",
+      "too_many_socials": "Too many brand links.",
+      "socials_duplicate": "The same address is listed twice."
     },
     "info": {
       "gtin_free": "No passport with this barcode yet — you are the first.",
@@ -6195,7 +6202,12 @@
       },
       "periodFrom": "from {from}",
       "periodTo": "until {to}"
-    }
+    },
+    "socialsHint": "Paste the address of a brand page — we recognise the network by its domain. These links are public on the product card.",
+    "socialsAdd": "Add a link",
+    "socialsRemove": "Remove",
+    "socialsUnknown": "Other",
+    "socialsFull": "Up to {max} links."
   },
   "scanner": {
     "open": "Scan",
@@ -10101,7 +10113,8 @@
       "title": "Public reading — no key",
       "body": "Search and read passports: name, brand, photos, attributes, documents, warranty, restrictions, export block, lifecycle, variants, average rating and live offers with prices and places. A passport can be addressed by our slug, by our id or by its barcode.",
       "limits": "Rate limit per address: {minute} requests a minute and {hour} an hour. Every answer carries x-ratelimit-* headers; a refusal carries retry-after. If our cache is down we do not lock the door — reading keeps working.",
-      "closed": "What is never public: exact stock numbers (that is the seller's own figure and we did not verify it), people's names, purchase prices, purchase requests and correspondence. Drafts, passports taken down by our moderators and passports merged into another one are not found at all — the same rule that hides them from the catalogue."
+      "closed": "What is never public: exact stock numbers (that is the seller's own figure and we did not verify it), people's names, purchase prices, purchase requests and correspondence. Drafts, passports taken down by our moderators and passports merged into another one are not found at all — the same rule that hides them from the catalogue.",
+      "socials": "Brand links (website and social pages) come with the passport and in schema.org `sameAs`: the network is derived from the domain, so an unknown host keeps its own name. They are read-only — the passport itself is not written through the API."
     },
     "keys": {
       "title": "A company's own data — with a key",
@@ -10146,7 +10159,8 @@
       "dpp": "The EU Digital Product Passport format: the ESPR delegated acts are not published, so any export in that «format» would be our own invention.",
       "chain": "Reading the registry from a blockchain: the project has never sent a single transaction, and signing API actions in a chain waits for that.",
       "partners": "Logistics, insurance, laboratory attestations, instalments and customs data: those models do not exist in the platform. The API gives what the interface gives, and does not promise what it has not got.",
-      "paid": "Paid tiers and billing: there are no payments in the platform at all, so the single tier is free."
+      "paid": "Paid tiers and billing: there are no payments in the platform at all, so the single tier is free.",
+      "chat": "Chat and messages over the API, plus share-link and QR endpoints: conversations wait for the communications gateway, and the share link is the card address — it is already in the answer, while the QR is drawn by the client."
     },
     "contact": "Something missing or a passport of yours needs connecting?",
     "contactLink": "Write to us from your domain"

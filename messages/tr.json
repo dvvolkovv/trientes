@@ -5071,7 +5071,9 @@
         "price_not_allowed": "Bu satıcı teklifi kendisi gönderir: fiyatı boş bırakın.",
         "currency_invalid": "Bilinmeyen para birimi."
       }
-    }
+    },
+    "brandLinks": "Marka çevrimiçi",
+    "brandSite": "Marka web sitesi"
   },
   "cabinetProducts": {
     "title": "Ürünler",
@@ -5117,7 +5119,9 @@
       "warrantyMonths": "Garanti, ay",
       "warrantyTerms": "Garanti koşulları",
       "hsCode": "HS kodu",
-      "originCountry": "Menşe ülke"
+      "originCountry": "Menşe ülke",
+      "brandWebsite": "Marka web sitesi",
+      "socials": "Marka bağlantıları"
     },
     "category": {
       "food": "Gıda",
@@ -5204,7 +5208,10 @@
       "upload_rights_required": "Yüklemeden önce hak bildirimi kutusunu işaretleyin.",
       "hs_code_invalid": "HS kodu altı hanelidir — kontrol edin",
       "origin_invalid": "Menşe ülkesini listeden seçin",
-      "cert_invalid": "Sertifika alanlarını kontrol edin: 'other' adlı bir işaretin adı olmalı, tarih geçerli bir tarih olmalı ve kayıt bağlantısı https:// ile başlamalı"
+      "cert_invalid": "Sertifika alanlarını kontrol edin: 'other' adlı bir işaretin adı olmalı, tarih geçerli bir tarih olmalı ve kayıt bağlantısı https:// ile başlamalı",
+      "socials_invalid": "Marka bağlantılarını kontrol edin: bir adres https:// ile başlamalı ve 500 karakterden uzun olmamalı.",
+      "too_many_socials": "Çok fazla marka bağlantısı.",
+      "socials_duplicate": "Aynı adres iki kez listelenmiş."
     },
     "info": {
       "gtin_free": "Bu barkodla henüz pasaport yok — ilk sizsiniz.",
@@ -6195,7 +6202,12 @@
       },
       "periodFrom": "{from} itibaren",
       "periodTo": "{to} tarihine kadar"
-    }
+    },
+    "socialsHint": "Bir marka sayfasının adresini yapıştırın — ağı etki alanından tanıyoruz. Bu bağlantılar ürün kartında herkese açıktır.",
+    "socialsAdd": "Bağlantı ekle",
+    "socialsRemove": "Kaldır",
+    "socialsUnknown": "Diğer",
+    "socialsFull": "En fazla {max} bağlantı."
   },
   "scanner": {
     "open": "Tara",
@@ -10101,7 +10113,8 @@
       "title": "Herkese açık okuma — anahtar yok",
       "body": "Pasaportları arayın ve okuyun: ad, marka, fotoğraflar, öznitelikler, belgeler, garanti, kısıtlamalar, ihracat engeli, yaşam döngüsü, varyantlar, ortalama puan ve fiyatlar ile konumları olan canlı teklifler. Bir pasaport, bizim slug’ımızla, id’mizle ya da barkodu ile adreslenebilir.",
       "limits": "Adres başına hız limiti: dakikada {minute} ve saatte {hour} istek. Her yanıt x-ratelimit-* başlıkları taşır; bir ret yanıtı retry-after taşır. Önbelleğimiz çökerse kapıyı kilitlemeyiz — okuma çalışmaya devam eder.",
-      "closed": "Asla herkese açık olmayanlar: kesin stok sayıları (bu satıcının kendi rakamıdır ve biz bunu doğrulamadık), kişilerin adları, satın alma fiyatları, satın alma talepleri ve yazışmalar. Taslaklar, moderatörlerimiz tarafından kaldırılmış pasaportlar ve başka birine birleştirilmiş pasaportlar hiç bulunmaz — onları katalogdan gizleyen aynı kural"
+      "closed": "Asla herkese açık olmayanlar: kesin stok sayıları (bu satıcının kendi rakamıdır ve biz bunu doğrulamadık), kişilerin adları, satın alma fiyatları, satın alma talepleri ve yazışmalar. Taslaklar, moderatörlerimiz tarafından kaldırılmış pasaportlar ve başka birine birleştirilmiş pasaportlar hiç bulunmaz — onları katalogdan gizleyen aynı kural",
+      "socials": "Marka bağlantıları (web sitesi ve sosyal sayfalar) pasaportla birlikte ve schema.org `sameAs` içinde gelir: ağ alan adından türetilir, bu yüzden bilinmeyen bir host kendi adını korur. Bunlar salt okunurdur — pasaportun kendisi API üzerinden yazılmaz."
     },
     "keys": {
       "title": "Şirketin kendi verileri — anahtarla",
@@ -10146,7 +10159,8 @@
       "dpp": "AB Dijital Ürün Pasaportu formatı: ESPR yetki devri düzenlemeleri yayımlanmadı, bu yüzden o «formatta» yapılacak herhangi bir dışa aktarma bizim kendi icadımız olurdu.",
       "chain": "Bir blok zincirinden kayıt defterini okuma: proje bugüne kadar tek bir işlem bile göndermedi ve zincirde API eylemlerini imzalama da bunu bekliyor.",
       "partners": "Lojistik, sigorta, laboratuvar tasdikleri, taksitler ve gümrük verileri: bu modeller platformda yok. API arayüzün verdiğini verir ve sahip olmadığını vaat etmez.",
-      "paid": "Ücretli katmanlar ve faturalama: platformda hiç ödeme yok, dolayısıyla tek katman ücretsiz."
+      "paid": "Ücretli katmanlar ve faturalama: platformda hiç ödeme yok, dolayısıyla tek katman ücretsiz.",
+      "chat": "API üzerinden sohbet ve mesajlar, ayrıca paylaşım bağlantısı ve QR uç noktaları: görüşmeler iletişim ağ geçidini bekliyor ve paylaşım bağlantısı kart adresidir — bu zaten yanıtta yer alıyor, QR ise istemci tarafından çizilir."
     },
     "contact": "Bir şey mi eksik ya da size ait bir pasaportun bağlanması mı gerekiyor?",
     "contactLink": "Alan adınızdan bize yazın"

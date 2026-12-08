@@ -26,6 +26,7 @@ import type { RequestCard } from "@/components/product/price-request-card";
 import { sellerAccessActor } from "@/lib/products/seller-access";
 import { readAccessQueue, readDealers, readSellerAccess } from "@/lib/products/seller-access-read";
 import { readProductHistory, readPendingRevisions } from "@/lib/products/read";
+import { asProductSocials } from "@/lib/products/socials";
 import { readPolicyRows } from "@/lib/policies/read";
 import { policyForOffer } from "@/lib/policies/resolve";
 import { emptyOfferInitial } from "@/lib/products/offer-defaults";
@@ -214,6 +215,9 @@ export default async function CompanyProductEditor({
         warrantyTerms: product.warrantyTerms ?? "",
         hsCode: product.hsCode ?? "",
         originCountry: product.originCountry ?? "",
+        // Ссылки бренда (слайс ET): в форме только адрес — сеть выводит сервер из домена.
+        brandWebsite: product.brandWebsite ?? "",
+        socials: asProductSocials(product.socials).map((s) => ({ url: s.url })),
       }
     : emptyProduct(locale);
 
@@ -1266,6 +1270,8 @@ async function ProductWizardScreen({
                     warrantyTerms: draft.warrantyTerms ?? "",
                     hsCode: draft.hsCode ?? "",
                     originCountry: draft.originCountry ?? "",
+                    brandWebsite: draft.brandWebsite ?? "",
+                    socials: asProductSocials(draft.socials).map((s) => ({ url: s.url })),
                   },
                 }
               : null

@@ -16,6 +16,8 @@
 import { cleanAttributes, type ProductAttribute } from "@/lib/products/rules";
 import { gs1DigitalLink } from "@/lib/public-api/gs1";
 import { hasPublicPrice, isPriceMode } from "@/lib/products/price-modes";
+import { asProductSocials } from "@/lib/products/socials";
+import { safeHttpUrl } from "@/lib/safe-url";
 
 export type PublicPlace = {
   point_id: string | null;
@@ -75,6 +77,13 @@ export type PublicProduct = {
   documents: { kind: string; url: string; label: string | null }[];
   owner: { id: string; name: string; url: string } | null;
   warranty: { months: number | null; terms: string | null };
+  /**
+   * Ссылки бренда (ТЗ WPP 23.2, слайс ET): читаются, а не пишутся. Паспорт через API не
+   * правится вовсе (решение EN), поэтому операции «управление ссылками» тут нет — и это
+   * сказано на портале разработчика, а не оставлено на догадку.
+   */
+  brand_website: string | null;
+  socials: { network: string; url: string }[];
   restrictions: string[];
   export_control: {
     class: string;
@@ -174,6 +183,8 @@ export type ProductSource = {
   restrictions: string[];
   warrantyMonths: number | null;
   warrantyTerms: string | null;
+  brandWebsite: string | null;
+  socials: unknown;
   exportClass: string;
   exportCodes: string | null;
   exportBannedCountries: string[];
@@ -269,6 +280,8 @@ export function publicProductView(input: {
       ? { id: p.owner.id, name: p.owner.displayName, url: `${origin}/${locale}/companies/${p.owner.id}` }
       : null,
     warranty: { months: p.warrantyMonths, terms: p.warrantyTerms },
+    brand_website: safeHttpUrl(p.brandWebsite),
+    socials: asProductSocials(p.socials),
     restrictions: p.restrictions,
     export_control: {
       class: p.exportClass,
@@ -355,7 +368,16 @@ export function productJsonLd(view: PublicProduct): Record<string, unknown> {
   };
   if (view.description) ld.description = view.description;
   if (view.photos.length > 0) ld.image = view.photos;
-  if (view.brand) ld.brand = { "@type": "Brand", name: view.brand };
+  if (view.brand) {
+    // Ссылки бренда (слайс ET) — `sameAs` у самого бренда, а не у товара: это страницы
+    // бренда, а не страницы этой вещи. Сайт бренда идёт тем же списком первым.
+    const sameAs = [view.brand_website, ...view.socials.map((s) => s.url)].filter(
+      (u): u is string => typeof u === "string" && u.length > 0,
+    );
+    ld.brand = sameAs.length > 0
+      ? { "@type": "Brand", name: view.brand, sameAs }
+      : { "@type": "Brand", name: view.brand };
+  }
   if (view.manufacturer) ld.manufacturer = { "@type": "Organization", name: view.manufacturer };
   // `gtin13` ставим только у тринадцатизначного кода, восьмизначный — своим полем:
   // подпись не должна лгать о виде кода.
