@@ -4071,6 +4071,26 @@
       "autodraft": {
         "subject": "Zalihe su pri kraju",
         "body": "{company}: zalihe su pale ispod praga, stoga vas čeka nacrt narudžbenice. Ništa nije poslano — pregledajte ga i pošaljite sami."
+      },
+      "approval": {
+        "subject": "Potrebno je vaše odobrenje za narudžbenicu",
+        "body": "{company}: narudžbenica je iznad limita odobrenja, pa čeka vaše odobrenje. Dobavljaču još ništa nije poslano"
+      },
+      "approval_declined": {
+        "subject": "Narudžbenica nije odobrena",
+        "body": "{company}: vlasnik nije odobrio narudžbenicu. Razlog je u nastavku"
+      },
+      "changes": {
+        "subject": "Dobavljač je predložio promjene",
+        "body": "{company}: dobavljač je predložio druge količine ili drugi datum za vašu narudžbu. Otvorite je i prihvatite promjene ili otkažite narudžbu"
+      },
+      "changes_accepted": {
+        "subject": "Kupac je prihvatio vaše promjene",
+        "body": "{company} je prihvatio promjene koje ste predložili. Narudžba je potvrđena"
+      },
+      "message": {
+        "subject": "Nova poruka o narudžbenici",
+        "body": "{company} je napisao poruku o narudžbenici"
       }
     },
     "chat": {
@@ -6225,7 +6245,7 @@
       "noOffer": "Najprije postaviti cijenu: akcija snižava cijenu koja već postoji.",
       "limits": "Ograničenja koja je postavio vlasnik putovnice i vaša vlastita pravila: {limits}.",
       "limitDiscount": "popust do {percent}%",
-      "limitCashback": "cashback {min}–{max}%",
+      "limitCashback": "povrat novca {min}–{max}%",
       "limitCashbackMax": "cashback do {percent}%",
       "limitCashbackOff": "cashback nije dopušten",
       "limitsNone": "Nisu postavljena ograničenja",
@@ -6243,7 +6263,7 @@
       "stopAgain": "Pritisnite ponovno za zaustavljanje",
       "running": "Akcija traje do {date}",
       "runningDiscount": "Popust {percent}%",
-      "runningCashback": "Cashback {percent}%",
+      "runningCashback": "Povrat novca {percent}%",
       "runningPlace": "Samo na: {place}",
       "runningUrgent": "Označeno kao hitna rasprodaja",
       "runningBulk": "Dogovori za cijelu zalihu su otvoreni",
@@ -6268,6 +6288,12 @@
         "forbidden": "Nemate pravo ovdje određivati cijene.",
         "failed": "Nije bilo moguće spremiti. Pokušajte ponovno."
       }
+    },
+    "supply": {
+      "heading": "Nabava",
+      "producer": "Narudžbe koje su kupci predali kod vas za ovu stavku, s raspravom za svaku.",
+      "buyer": "Naručite ovu stavku od njezina proizvođača i pogledajte narudžbe i raspravu.",
+      "open": "Otvoriti nabavu"
     }
   },
   "scanner": {
@@ -6910,7 +6936,11 @@
       "ORDER_APPROVAL_REQUESTED": "Zahtjev za kupnju poslan na odobrenje",
       "ORDER_APPROVED": "Zahtjev za kupnju odobren i poslan",
       "ORDER_APPROVAL_DECLINED": "Zahtjev za kupnju nije odobren",
-      "ORDER_SUGGESTION_APPLIED": "Primijenjena predložena količina"
+      "ORDER_SUGGESTION_APPLIED": "Primijenjena predložena količina",
+      "ORDER_FROM_PASSPORT": "Naručeno od proizvođača putem putovnice",
+      "ORDER_CHANGES_PROPOSED": "Predložene promjene nabavne narudžbe",
+      "ORDER_CHANGES_ACCEPTED": "Prihvaćene promjene dobavljača",
+      "ORDER_MESSAGE_SENT": "Poslana poruka o nabavnoj narudžbi"
     }
   },
   "cabinetTasks": {
@@ -7127,7 +7157,7 @@
       },
       "until": "do {date}",
       "discount": "−{percent}%",
-      "cashback": "cashback {percent}%",
+      "cashback": "povrat novca {percent}%",
       "place": "na {place}",
       "sold": "prodano: {lines} · {total}",
       "open": "Otvoriti putovnicu",
@@ -7154,7 +7184,7 @@
     "newOrder": "Nova narudžbenica",
     "needSupplier": "Najprije dodajte dobavljača — narudžbenicu treba nekome poslati.",
     "incomingHeading": "Narudžbe za nas",
-    "incomingIntro": "Tvrtke koje su vas navele kao svojeg dobavljača. Potvrdite datum isporuke, odbijte ili označite robu kao otpremljenu.",
+    "incomingIntro": "Poduzeća koja su vas navela kao svojeg dobavljača. Potvrdite datum isporuke, odbijte ili označite robu kao otpremljenu.",
     "autoDrafted": "automatski izrađeno",
     "lineCount": "Stavke: {count}",
     "etaConfirmed": "Dobavljač potvrdio: {date}",
@@ -7175,9 +7205,9 @@
     "suppliersEmpty": "Još nema dobavljača.",
     "addSupplier": "Dodati dobavljača",
     "supplierName": "Naziv",
-    "portalCompany": "Poslovni subjekt na Trientes",
+    "portalCompany": "Poduzeće na Trientesu",
     "portalNone": "Nije na Trientes",
-    "portalHint": "Dobavljač koji je i sam poslovni subjekt na Trientes dobiva portal: vaša se narudžba otvara u njihovom vlastitom poslovnom profilu, a oni tamo potvrđuju datum. Za sve ostale narudžba ostaje vaš vlastiti dokument.",
+    "portalHint": "Dobavljač koji je i sam poduzeće na Trientesu dobiva portal: vaša se narudžba otvara u njihovu vlastitom profilu i ondje potvrđuju datum. Za sve ostale narudžba ostaje vaš vlastiti dokument.",
     "contactName": "Kontakt osoba",
     "email": "E-mail",
     "phone": "Telefon",
@@ -7251,9 +7281,9 @@
       "name_required": "Dodajte dobavljaču naziv.",
       "name_long": "Naziv je predugačak.",
       "email_invalid": "Ta adresa e-pošte ne izgleda ispravno.",
-      "self_supplier": "Tvrtka ne može biti sama sebi dobavljač — premještanje robe između vlastitih skladišta je prijenos.",
+      "self_supplier": "Poduzeće ne može biti vlastiti dobavljač — premještanje robe između vlastitih skladišta je prijenos.",
       "too_many": "Dostigli ste ograničenje.",
-      "portal_company_unknown": "Ta tvrtka nije uvrštena, pa nema portal za primanje vaše narudžbe.",
+      "portal_company_unknown": "To poduzeće nije uvršteno, stoga nema portal za zaprimanje vaše narudžbe.",
       "supplier_has_orders": "Ovaj dobavljač još ima otvorene narudžbe.",
       "supplier_unknown": "Odaberite dobavljača.",
       "supplier_required": "Pravilo automatske narudžbe treba dobavljača: nema kome poslati zahtjev.",
@@ -7269,7 +7299,7 @@
       "duplicate_product": "Ovaj proizvod je već u narudžbi — umjesto toga promijenite njegovu stavku.",
       "product_unknown": "Odaberite proizvod.",
       "no_lines": "Dodajte barem jednu stavku prije slanja.",
-      "not_listed": "Vaše poduzeće još nije uvršteno, pa ovdje ne može slati narudžbe drugim poduzećima.",
+      "not_listed": "Vaše poduzeće još nije uvršteno, stoga ne može slati narudžbe drugim poduzećima ovdje.",
       "not_allowed": "Ovaj korak nije dostupan u ovoj fazi.",
       "not_shipped": "Robu možete zaprimiti tek nakon što je dobavljač označi kao otpremljenu.",
       "reason_required": "Napišite razlog — najmanje tri znaka.",
@@ -7295,7 +7325,15 @@
       "limit_invalid": "Limit je iznos veći od nule; ostavite polje praznim za njegovo uklanjanje.",
       "currency_invalid": "Odaberite valutu limita.",
       "not_pending": "Ovaj zahtjev ne čeka odobrenje.",
-      "no_suggestion": "Na ovoj stavci nema prijedloga."
+      "no_suggestion": "Na ovoj stavci nema prijedloga.",
+      "nothing_proposed": "Navedite količinu za barem jednu stavku.",
+      "all_zero": "Nula u svakoj stavci znači odbijanje — umjesto toga odbijte narudžbu s obrazloženjem",
+      "line_unknown": "Ta stavka nije u ovoj narudžbi.",
+      "body_required": "Najprije nešto napišite.",
+      "no_producer": "Ova putovnica nema proizvođača na platformi.",
+      "self_producer": "Vi ste proizvođač ove putovnice — poduzeće ne može naručivati samo od sebe.",
+      "producer_unavailable": "Proizvođač trenutačno nije uvršten, stoga nema nikoga tko bi primio narudžbu.",
+      "supplier_failed": "Nije bilo moguće dodati proizvođača kao dobavljača. Pokušajte ponovno."
     },
     "selfDrivenHint": "Ovaj dobavljač nema portal na Trientesu, stoga sami vodite statuse narudžbe: zabilježite datum koji su vam dali i označite pošiljku kada bude otpremljena.",
     "ruleBelow": "ispod praga",
@@ -7359,7 +7397,29 @@
       "over_limit": "Iznos {total} {orderCurrency} je iznad limita tvrtke od {limit} {currency}.",
       "unknown_total": "Zahtjev nema cijene, pa nema s čime usporediti limit — ne dopuštamo zaobilaženje limita praznim poljem cijene.",
       "currency_mismatch": "Zahtjev je u {orderCurrency}, a limit je u {currency}: ne uspoređujemo iznose u različitim valutama."
-    }
+    },
+    "ruleToProducer": "Proizvođač putovnice",
+    "changesHeading": "Promjene koje je predložio dobavljač",
+    "changeFromTo": "{from} → {to} {unit}",
+    "changeDropped": "stavka ispada",
+    "acceptChanges": "Prihvatiti promjene",
+    "rejectChangesHint": "Ne prihvaćate? Otkazati narudžbu s obrazloženjem, ili raspraviti u niti ispod.",
+    "changesReadOnly": "Ovo su promjene koje je predložio dobavljač.",
+    "changesWaitBuyer": "Čeka se da kupac prihvati promjene.",
+    "proposeOpen": "Predložiti promjene",
+    "proposeIntro": "Recite koliko možete isporučiti po stavci i, po potrebi, zašto. Ostavite stavku praznom da ostane kao naručeno; upišite 0 da označite da stavka ispada. Ništa se u narudžbi ne mijenja dok kupac ne prihvati",
+    "proposeCurrent": "naručeno {qty} {unit}",
+    "proposeSubmit": "Poslati prijedlog",
+    "threadHeading": "Nit",
+    "threadEmpty": "Još nema poruka.",
+    "threadPlaceholder": "Napišite drugoj strani ove narudžbe",
+    "threadSend": "Poslati",
+    "threadNoPortal": "Ovaj dobavljač nema profil na platformi, pa ovdje nema tko pročitati poruku — nazovite ga ili mu pošaljite e-poruku.",
+    "threadClosed": "Narudžba je zatvorena: nit je samo za čitanje.",
+    "proposeNotePlaceholder": "zašto, ako pomaže",
+    "changesHeadingSelf": "Vaš prijedlog po stavkama",
+    "sideBuyerLabel": "Kupac",
+    "sideSupplierLabel": "Dobavljač"
   },
   "cabinetInterests": {
     "title": "Interesi i rute",
@@ -10556,5 +10616,44 @@
       "failed": "Spremanje nije uspjelo."
     },
     "archivedNote": "Arhivirano: više se ne nudi, a zadana postavka tvrtke i dodjele kategorija su uklonjene. Obnavljanje ih ne vraća — postavite ih ponovno ako su vam potrebne."
+  },
+  "cabinetProductSupply": {
+    "title": "Nabava",
+    "asProducer": "Narudžbe koje su kupci predali kod vas za ovu poziciju i nit uz svaku od njih.",
+    "asBuyer": "Vaše narudžbe za ovu poziciju kod njezina proizvođača i nit uz svaku od njih.",
+    "producerHeading": "Proizvođač",
+    "priceNow": "Važeća cijena: {price} {currency} / {unit}",
+    "priceNone": "Proizvođač još nema veleprodajnu cijenu za vas — narudžba ide bez cijene, a dogovorite je s njima.",
+    "qty": "Količina",
+    "warehouse": "Dostaviti u",
+    "warehouseNone": "Još nije odlučeno",
+    "orderSubmit": "Naručiti od proizvođača",
+    "orderHint": "Narudžba se stvara kao nacrt: ništa se ne šalje dok je ne pošaljete. Plaćanje se odvija izvan platforme.",
+    "historyHeading": "Narudžbe za ovu poziciju",
+    "historyEmpty": "Još nema narudžbi za ovu poziciju.",
+    "qtyLine": "{qty} {unit}",
+    "receivedLine": "zaprimljeno {qty}",
+    "changesWaiting": "predložene promjene",
+    "noProducer": {
+      "no_producer": "Nitko nije preuzeo ovu putovnicu kao njezin proizvođač, pa nema proizvođača od kojeg naručiti. Koristite vlastitog dobavljača u odjeljku Nabava.",
+      "self_producer": "Vi ste proizvođač ove putovnice — poduzeće ne može naručivati od samoga sebe.",
+      "producer_unavailable": "Proizvođač ove putovnice trenutačno nije uvršten, pa nema nikoga tko bi primio narudžbu."
+    },
+    "error": {
+      "unauth": "Najprije se prijavite.",
+      "forbidden": "Nemate pravo raditi s nabavom ovdje.",
+      "product_unknown": "Ta putovnica više ne postoji.",
+      "qty_invalid": "Unesite količinu kao broj.",
+      "warehouse_out_of_scope": "To skladište nije vaše ili nije u vašem opsegu.",
+      "no_producer": "Ova putovnica nema proizvođača na platformi.",
+      "self_producer": "Vi ste proizvođač ove putovnice — poduzeće ne može naručivati od samoga sebe.",
+      "producer_unavailable": "Proizvođač trenutačno nije uvršten, pa nema nikoga tko bi primio narudžbu.",
+      "supplier_failed": "Nije bilo moguće dodati proizvođača kao dobavljača. Pokušajte ponovno.",
+      "duplicate_product": "Ova pozicija je već u nacrtu vaše narudžbe tom proizvođaču.",
+      "too_many_lines": "Ta nacrtna narudžba već ima maksimalan broj stavki.",
+      "too_many_open": "Imate previše otvorenih narudžbi.",
+      "daily_limit": "Previše narudžbi danas. Pokušajte ponovno sutra.",
+      "failed": "Nije bilo moguće spremiti. Pokušajte ponovno."
+    }
   }
 }

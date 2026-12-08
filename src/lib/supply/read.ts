@@ -8,7 +8,7 @@
  */
 import { prisma } from "@/lib/prisma";
 import { parseDocs, type SupplyDoc } from "@/lib/supply/docs";
-import { isOrderOpen, type OrderStatus } from "@/lib/supply/rules";
+import { isOrderOpen, type OrderSide, type OrderStatus } from "@/lib/supply/rules";
 import { can as canTeam, parsePermissions, permissionsFor } from "@/lib/company-team/permissions";
 import type { DraftReason, SuggestReason } from "@/lib/supply/reorder";
 
@@ -240,6 +240,9 @@ export type OrderLineView = {
   reasons: DraftReason[];
   suggestedQty: number | null;
   suggestReasons: SuggestReason[];
+  /** Что по строке даёт поставщик (слайс EW): ноль значит «этой позиции не будет». */
+  supplierQty: number | null;
+  supplierNote: string | null;
 };
 
 export type OrderApproval = {
@@ -280,7 +283,21 @@ export type OrderView = {
   shippedAt: Date | null;
   closedAt: Date | null;
   createdAt: Date;
+  /** Поставщик предложил изменения по позициям и сроку (слайс EW). */
+  changesProposedAt: Date | null;
   lines: OrderLineView[];
+  messages: OrderMessageView[];
+};
+
+/** Реплика переписки по заказу (слайс EW). Автор снят — строка остаётся (правило BE). */
+export type OrderMessageView = {
+  id: string;
+  side: OrderSide;
+  authorLabel: string | null;
+  body: string;
+  createdAt: Date;
+  readByBuyerAt: Date | null;
+  readBySupplierAt: Date | null;
 };
 
 /** Заказ целиком. Сторону вызывающий решает сам: документ один, кнопки у сторон разные. */
@@ -317,6 +334,19 @@ export async function readOrder(orderId: string): Promise<OrderView | null> {
       shippedAt: true,
       closedAt: true,
       createdAt: true,
+      changesProposedAt: true,
+      messages: {
+        orderBy: { createdAt: "asc" },
+        select: {
+          id: true,
+          side: true,
+          body: true,
+          createdAt: true,
+          readByBuyerAt: true,
+          readBySupplierAt: true,
+          author: { select: { username: true, name: true } },
+        },
+      },
       lines: {
         orderBy: { createdAt: "asc" },
         select: {
@@ -333,6 +363,8 @@ export async function readOrder(orderId: string): Promise<OrderView | null> {
           autoReason: true,
           suggestedQty: true,
           suggestReason: true,
+          supplierQty: true,
+          supplierNote: true,
           product: { select: { name: true, slug: true } },
         },
       },
@@ -373,6 +405,16 @@ export async function readOrder(orderId: string): Promise<OrderView | null> {
     shippedAt: row.shippedAt,
     closedAt: row.closedAt,
     createdAt: row.createdAt,
+    changesProposedAt: row.changesProposedAt,
+    messages: row.messages.map((m) => ({
+      id: m.id,
+      side: m.side as OrderSide,
+      authorLabel: personLabel(m.author),
+      body: m.body,
+      createdAt: m.createdAt,
+      readByBuyerAt: m.readByBuyerAt,
+      readBySupplierAt: m.readBySupplierAt,
+    })),
     lines: row.lines.map((l) => ({
       id: l.id,
       productId: l.productId,
@@ -387,6 +429,8 @@ export async function readOrder(orderId: string): Promise<OrderView | null> {
       reasons: parseReasons<DraftReason>(l.autoReason),
       suggestedQty: l.suggestedQty === null ? null : Number(l.suggestedQty),
       suggestReasons: parseReasons<SuggestReason>(l.suggestReason),
+      supplierQty: l.supplierQty === null ? null : Number(l.supplierQty),
+      supplierNote: l.supplierNote,
     })),
   };
 }
@@ -397,8 +441,10 @@ export type ReorderRuleRow = {
   warehouseName: string;
   productId: string;
   productName: string;
-  supplierId: string;
-  supplierName: string;
+  supplierId: string | null;
+  supplierName: string | null;
+  /** Адресат — производитель паспорта, и называет его сам паспорт (слайс EW). */
+  toProducer: boolean;
   minQty: number;
   targetQty: number;
   onHand: number;
@@ -424,6 +470,7 @@ export async function readReorderRules(
       warehouseId: true,
       productId: true,
       supplierId: true,
+      toProducer: true,
       minQty: true,
       targetQty: true,
       leadTimeDays: true,
@@ -449,7 +496,10 @@ export async function readReorderRules(
     productId: r.productId,
     productName: r.product.name,
     supplierId: r.supplierId,
-    supplierName: r.supplier.name,
+    // Адресат «производитель паспорта» (слайс EW): имени поставщика у такого правила нет
+    // до прогона — его называет сам паспорт.
+    supplierName: r.supplier?.name ?? null,
+    toProducer: r.toProducer,
     minQty: Number(r.minQty),
     targetQty: Number(r.targetQty),
     onHand: have.get(`${r.warehouseId}:${r.productId}`) ?? 0,

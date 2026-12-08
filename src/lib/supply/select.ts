@@ -10,3 +10,10 @@
 export function effectiveOption(ids: readonly string[], value: string): string {
   return ids.includes(value) ? value : (ids[0] ?? "");
 }
+
+/**
+ * Адресат «производитель паспорта» (слайс EW). Строка, а не идентификатор: адресата
+ * называет сам паспорт, и он разный у разных позиций правила, — поэтому в списке
+ * поставщиков это отдельная строка, а не чья-то запись.
+ */
+export const PRODUCER_TARGET = "__producer__";

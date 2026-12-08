@@ -40,6 +40,7 @@ let userId = "";
 let companyId = "";
 let adId = "";
 let supplyOrderId = "";
+let channelOrderId = "";
 let supplierId = "";
 let warehouseId = "";
 let productId = "";
@@ -337,6 +338,42 @@ test.beforeAll(async () => {
   });
   supplyOrderId = order.id;
 
+  // Слайс EW: заказ производителю через паспорт — с предложением поставщика по строкам и
+  // репликой в переписке. Свёрнутый блок мерить бессмысленно (находка CC), поэтому и
+  // предложение, и реплика заводятся посевом.
+  const channelOrder = await prisma.supplyOrder.create({
+    data: {
+      companyId: company.id,
+      supplierId: supplier.id,
+      warehouseId: warehouse.id,
+      status: "SENT",
+      currency: "EUR",
+      sentAt: new Date(),
+      changesProposedAt: new Date(),
+      lines: {
+        create: [
+          {
+            productId: product.id,
+            qty: 120,
+            unit: "pcs",
+            price: 5.4,
+            supplierQty: 100,
+            supplierNote: "осталась одна партия, больше сотни сейчас не отгрузим",
+          },
+        ],
+      },
+      messages: {
+        create: [
+          {
+            side: "SUPPLIER",
+            body: "Больше сотни сейчас нет — привезём остальное после двадцать второго декабря.",
+          },
+        ],
+      },
+    },
+  });
+  channelOrderId = channelOrder.id;
+
   sessionToken = randomBytes(24).toString("hex");
   await prisma.session.create({
     data: { sessionToken, userId: user.id, expires: new Date(Date.now() + 3600_000) },
@@ -347,6 +384,7 @@ test.afterAll(async () => {
   // Паспорт каскадом не уходит: он переживает предприятие, которое его завело
   // (`SET NULL`, правило BB) — убираем руками.
   if (supplyOrderId) await prisma.supplyOrder.delete({ where: { id: supplyOrderId } }).catch(() => {});
+  if (channelOrderId) await prisma.supplyOrder.delete({ where: { id: channelOrderId } }).catch(() => {});
   if (warehouseId) await prisma.reorderRule.deleteMany({ where: { warehouseId } }).catch(() => {});
   if (supplierId) await prisma.supplier.delete({ where: { id: supplierId } }).catch(() => {});
   if (warehouseId) await prisma.warehouse.delete({ where: { id: warehouseId } }).catch(() => {});
@@ -425,6 +463,9 @@ test("экраны кабинета предприятия не ездят по 
     // файла со своими кодами отказа — поле выбора файла и есть то, что уезжало вбок на
     // 280 px у бумаг предприятия (находка CC).
     `${base}/products/import`,
+    // Слайс EW: вкладка «Закупки» паспорта — история заказов по позиции с последней
+    // репликой и значком непрочитанного, то есть длинные строки в узкой колонке.
+    `${base}/products/${productId}/supply`,
     `${base}/sales`,
     // Отчётность (слайс CL): сводка, выгрузка и ключи API — таблиц на экране больше
     // всего, и сюда же пришёл период с двумя полями даты.
@@ -449,6 +490,8 @@ test("экраны кабинета предприятия не ездят по 
     // Один заказ (слайс EV): причины расчёта, числа товароведа, поправка и утверждение —
     // самая плотная строка раздела, и по-русски подписи длиннее английских.
     `${base}/supply/${supplyOrderId}`,
+    // Слайс EW: предложение поставщика «было → стало» и переписка на той же доске.
+    `${base}/supply/${channelOrderId}`,
     `${base}/promos`,
     // Покупатели (слайс CN): шесть плиток сегментов и список с чипами признаков —
     // по-русски подписи сегментов длиннее английских.

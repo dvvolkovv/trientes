@@ -4071,6 +4071,26 @@
       "autodraft": {
         "subject": "库存偏低",
         "body": "{company}：库存已低于阈值，因此有一张采购订单草稿在等你。尚未发送——请查看并自行发送。"
+      },
+      "approval": {
+        "subject": "有一份采购订单需要您批准",
+        "body": "{company}：一份采购订单超出审批限额，正在等待您处理。尚未向供应商发送任何信息。"
+      },
+      "approval_declined": {
+        "subject": "采购订单未获批准",
+        "body": "{company}：所有者未批准该采购订单。原因如下。"
+      },
+      "changes": {
+        "subject": "供应商提出了变更",
+        "body": "{company}：供应商就您的订单提出了其他数量或新的日期。请打开并接受这些变更，或取消订单。"
+      },
+      "changes_accepted": {
+        "subject": "买方已接受您的变更",
+        "body": "{company} 已接受您提出的变更。订单已确认。"
+      },
+      "message": {
+        "subject": "有关于采购订单的新消息",
+        "body": "{company} 针对一份采购订单发来了消息。"
       }
     },
     "chat": {
@@ -6268,6 +6288,12 @@
         "forbidden": "你无权在此设置价格。",
         "failed": "无法保存。请重试。"
       }
+    },
+    "supply": {
+      "heading": "采购",
+      "producer": "买家针对该条目向你下的订单，每个订单都有各自的讨论串。",
+      "buyer": "向其生产商订购此条目，并查看订单与讨论串。",
+      "open": "开启采购"
     }
   },
   "scanner": {
@@ -6910,7 +6936,11 @@
       "ORDER_APPROVAL_REQUESTED": "已将采购请求发送审批",
       "ORDER_APPROVED": "已批准并发送采购请求",
       "ORDER_APPROVAL_DECLINED": "采购请求未获批准",
-      "ORDER_SUGGESTION_APPLIED": "已应用建议数量"
+      "ORDER_SUGGESTION_APPLIED": "已应用建议数量",
+      "ORDER_FROM_PASSPORT": "通过该护照向生产商下单",
+      "ORDER_CHANGES_PROPOSED": "对采购订单提出了变更",
+      "ORDER_CHANGES_ACCEPTED": "已接受供应商的变更",
+      "ORDER_MESSAGE_SENT": "就采购订单发了消息"
     }
   },
   "cabinetTasks": {
@@ -7154,7 +7184,7 @@
     "newOrder": "新建采购订单",
     "needSupplier": "请先添加供应商—订单需要有人接收。",
     "incomingHeading": "给我们的订单",
-    "incomingIntro": "将你列为其供应商的企业。确认交货日期、拒绝，或标记货物已发货。",
+    "incomingIntro": "将你列为其供应商的企业。确认交货日期、拒绝，或将货物标记为已发出。",
     "autoDrafted": "已自动起草",
     "lineCount": "项目: {count}",
     "etaConfirmed": "供应商已确认：{date}",
@@ -7177,7 +7207,7 @@
     "supplierName": "名称",
     "portalCompany": "Trientes 上的企业",
     "portalNone": "不在 Trientes 上",
-    "portalHint": "本身也是 Trientes 上企业的供应商会获得一个门户：你的订单会在他们自己的后台中打开，他们会在那里确认日期。对其他人，订单仍然是你的文档。",
+    "portalHint": "作为 Trientes 上企业的供应商会获得一个门户：你的订单会在他们自己的工作台中打开，他们会在那里确认日期。对其他任何人，订单仍然是你的文档。",
     "contactName": "联系人",
     "email": "邮箱",
     "phone": "电话",
@@ -7251,9 +7281,9 @@
       "name_required": "请为供应商命名。",
       "name_long": "名称过长。",
       "email_invalid": "该邮箱地址看起来不正确。",
-      "self_supplier": "企业不能作为自己的供应商——在自己的仓库之间移动货物属于调拨。",
+      "self_supplier": "企业不能将自己设为供应商——在自有仓库之间移动货物属于调拨。",
       "too_many": "您已达到上限。",
-      "portal_company_unknown": "该企业尚未入驻，因此没有门户来接收您的订单。",
+      "portal_company_unknown": "该企业未被列出，因此没有门户来接收你的订单。",
       "supplier_has_orders": "该供应商仍有未关闭的订单。",
       "supplier_unknown": "请选择一个供应商。",
       "supplier_required": "自动下单规则需要供应商：没有可发送请求的对象。",
@@ -7269,7 +7299,7 @@
       "duplicate_product": "此商品已在订单中——请改为修改其明细行。",
       "product_unknown": "请选择一个商品。",
       "no_lines": "发送前请至少添加一项。",
-      "not_listed": "您的企业尚未入驻，因此无法在此向其他企业发送订单。",
+      "not_listed": "你的企业尚未被列出，因此无法在此向其他企业发送订单。",
       "not_allowed": "当前阶段不可执行此步骤。",
       "not_shipped": "仅当供应商标记为已发货后，您才能收货。",
       "reason_required": "请输入原因——至少三个字符。",
@@ -7295,7 +7325,15 @@
       "limit_invalid": "限额必须是大于零的金额；留空可移除。",
       "currency_invalid": "请选择限额的货币。",
       "not_pending": "此请求不在等待审批。",
-      "no_suggestion": "此行没有建议。"
+      "no_suggestion": "此行没有建议。",
+      "nothing_proposed": "至少为一行填写数量。",
+      "all_zero": "每一行都为零等同于拒绝——请改为拒绝订单并注明原因。",
+      "line_unknown": "该行不在此订单中。",
+      "body_required": "请先写点内容。",
+      "no_producer": "此护照在平台上没有生产商。",
+      "self_producer": "你是此护照的生产商——企业不能向自己下单。",
+      "producer_unavailable": "该生产商当前未上架，因此无人可接收此订单。",
+      "supplier_failed": "无法将该生产商添加为供应商。请重试。"
     },
     "selfDrivenHint": "该供应商在 Trientes 上没有门户，因此订单状态由你自行维护：记下他们提供的日期，并在发货时进行标记。",
     "ruleBelow": "低于阈值",
@@ -7359,7 +7397,29 @@
       "over_limit": "金额 {total} {orderCurrency} 超过了公司限额 {limit} {currency}.",
       "unknown_total": "该请求没有价格，因此无法与限额比较——我们不允许通过空价格字段绕过限额.",
       "currency_mismatch": "该请求使用 {orderCurrency} 计价，而限额使用 {currency}：我们不会比较不同货币的金额."
-    }
+    },
+    "ruleToProducer": "该护照的生产商",
+    "changesHeading": "供应商提出的变更",
+    "changeFromTo": "{from} → {to} {unit}",
+    "changeDropped": "该行取消",
+    "acceptChanges": "接受变更",
+    "rejectChangesHint": "不接受？请填写原因取消订单，或在下方的讨论串中沟通。",
+    "changesReadOnly": "这些是供应商提出的变更。",
+    "changesWaitBuyer": "等待买家接受变更。",
+    "proposeOpen": "提出变更",
+    "proposeIntro": "请说明每行你能提供的数量，如有帮助可说明原因。将某行留空表示按原下单数量不变；输入 0 表示该行取消。买家接受之前，订单不会发生任何变化。",
+    "proposeCurrent": "已订购 {qty} {unit}",
+    "proposeSubmit": "发送提案",
+    "threadHeading": "讨论串",
+    "threadEmpty": "尚无消息。",
+    "threadPlaceholder": "给此订单的对方写消息",
+    "threadSend": "发送",
+    "threadNoPortal": "该供应商在平台上没有工作台，因此这里无人可读消息——请改用电话或邮件联系。",
+    "threadClosed": "订单已关闭：讨论串仅可读。",
+    "proposeNotePlaceholder": "如有帮助，可说明原因",
+    "changesHeadingSelf": "您对各行的提议",
+    "sideBuyerLabel": "买方",
+    "sideSupplierLabel": "供应商"
   },
   "cabinetInterests": {
     "title": "兴趣与路线",
@@ -10556,5 +10616,44 @@
       "failed": "无法保存。"
     },
     "archivedNote": "已归档：它已不再提供，其公司的默认设置和类别分配已被清除。恢复不会恢复它们 — 如果需要，请重新设置。"
+  },
+  "cabinetProductSupply": {
+    "title": "采购",
+    "asProducer": "买家就此品项向你下的订单，以及每个订单的交流线程。",
+    "asBuyer": "你就此品项向其生产方提交的订单，以及每个订单的交流线程。",
+    "producerHeading": "生产方",
+    "priceNow": "现行价格：{price} {currency} / {unit}",
+    "priceNone": "生产方尚未为你设定批发价——该订单将不含价格，你需与其协商确认。",
+    "qty": "数量",
+    "warehouse": "送达至",
+    "warehouseNone": "尚未决定",
+    "orderSubmit": "向生产方下单",
+    "orderHint": "订单将以草稿创建：在你发送前不会提交。支付在平台外进行。",
+    "historyHeading": "此品项的订单",
+    "historyEmpty": "此品项尚无订单。",
+    "qtyLine": "{qty} {unit}",
+    "receivedLine": "已收货 {qty}",
+    "changesWaiting": "已提议变更",
+    "noProducer": {
+      "no_producer": "尚无人认领该护照为其生产方，因此无法下单。请在供应部分使用你自己的供应商。",
+      "self_producer": "你是此护照的生产方——企业不能向自己下单。",
+      "producer_unavailable": "此护照的生产方目前未上架，因此无人可接收订单。"
+    },
+    "error": {
+      "unauth": "请先登录。",
+      "forbidden": "你无权在此处理供应。",
+      "product_unknown": "该护照已不存在。",
+      "qty_invalid": "请以数字输入数量。",
+      "warehouse_out_of_scope": "该仓库不属于你或不在你的权限范围内。",
+      "no_producer": "此护照在平台上没有生产方。",
+      "self_producer": "你是此护照的生产方——企业不能向自己下单。",
+      "producer_unavailable": "生产方目前未上架，因此无人可接收订单。",
+      "supplier_failed": "无法将该生产方添加为供应商。请重试。",
+      "duplicate_product": "该品项已在你给该生产方的草稿订单中。",
+      "too_many_lines": "该草稿订单的明细行已达上限。",
+      "too_many_open": "你有过多的未结订单。",
+      "daily_limit": "今日下单过多。请明天再试。",
+      "failed": "无法保存。请重试。"
+    }
   }
 }

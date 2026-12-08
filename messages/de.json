@@ -4071,6 +4071,26 @@
       "autodraft": {
         "subject": "Bestand wird knapp",
         "body": "{company}: Der Bestand ist unter den Schwellenwert gefallen, daher wartet ein Entwurf einer Einkaufsbestellung auf Sie. Es wurde nichts gesendet — prüfen Sie sie und senden Sie sie selbst"
+      },
+      "approval": {
+        "subject": "Eine Bestellung benötigt Ihre Genehmigung",
+        "body": "{company}: Eine Bestellung liegt über dem Genehmigungslimit und wartet auf Ihre Freigabe. Es wurde noch nichts an den Lieferanten gesendet."
+      },
+      "approval_declined": {
+        "subject": "Bestellung nicht genehmigt",
+        "body": "{company}: Der Inhaber hat die Bestellung nicht genehmigt. Die Begründung steht unten."
+      },
+      "changes": {
+        "subject": "Der Lieferant hat Änderungen vorgeschlagen",
+        "body": "{company}: Der Lieferant hat andere Mengen oder ein anderes Datum für Ihre Bestellung vorgeschlagen. Öffnen Sie sie und akzeptieren Sie die Änderungen, oder stornieren Sie die Bestellung."
+      },
+      "changes_accepted": {
+        "subject": "Der Käufer hat Ihre Änderungen akzeptiert",
+        "body": "{company} hat die von Ihnen vorgeschlagenen Änderungen akzeptiert. Die Bestellung ist bestätigt."
+      },
+      "message": {
+        "subject": "Neue Nachricht zu einer Bestellung",
+        "body": "{company} hat zu einer Bestellung geschrieben."
       }
     },
     "chat": {
@@ -6268,6 +6288,12 @@
         "forbidden": "Sie haben hier nicht das Recht, Preise festzulegen.",
         "failed": "Konnte nicht gespeichert werden. Versuchen Sie es erneut."
       }
+    },
+    "supply": {
+      "heading": "Einkauf",
+      "producer": "Bestellungen, die Käufer für diese Position bei Ihnen aufgegeben haben, jeweils mit dem Thread.",
+      "buyer": "Bestellen Sie diese Position beim Hersteller und sehen Sie die Bestellungen und den Thread.",
+      "open": "Einkauf öffnen"
     }
   },
   "scanner": {
@@ -6910,7 +6936,11 @@
       "ORDER_APPROVAL_REQUESTED": "Kaufanfrage zur Genehmigung gesendet",
       "ORDER_APPROVED": "Kaufanfrage genehmigt und gesendet",
       "ORDER_APPROVAL_DECLINED": "Kaufanfrage nicht genehmigt",
-      "ORDER_SUGGESTION_APPLIED": "Vorgeschlagene Menge übernommen"
+      "ORDER_SUGGESTION_APPLIED": "Vorgeschlagene Menge übernommen",
+      "ORDER_FROM_PASSPORT": "Von dem Hersteller über den Pass bestellt",
+      "ORDER_CHANGES_PROPOSED": "Änderungen an einer Bestellung vorgeschlagen",
+      "ORDER_CHANGES_ACCEPTED": "Die Änderungen des Lieferanten akzeptiert",
+      "ORDER_MESSAGE_SENT": "Über eine Bestellung geschrieben"
     }
   },
   "cabinetTasks": {
@@ -7177,7 +7207,7 @@
     "supplierName": "Name",
     "portalCompany": "Unternehmen auf Trientes",
     "portalNone": "Nicht auf Trientes",
-    "portalHint": "Ein Lieferant, der selbst ein Unternehmen auf Trientes ist, erhält ein Portal: Ihre Bestellung öffnet sich in seinem eigenen Bereich, und dort bestätigen sie den Termin. Für alle anderen bleibt die Bestellung Ihr eigenes Dokument.",
+    "portalHint": "Ein Lieferant, der selbst ein Unternehmen auf Trientes ist, erhält ein Portal: Ihre Bestellung öffnet sich in deren eigenem Bereich, und dort bestätigen sie das Datum. Für alle anderen bleibt die Bestellung Ihr eigenes Dokument.",
     "contactName": "Kontaktperson",
     "email": "E-Mail",
     "phone": "Telefon",
@@ -7251,7 +7281,7 @@
       "name_required": "Geben Sie dem Lieferanten einen Namen.",
       "name_long": "Der Name ist zu lang.",
       "email_invalid": "Diese E-Mail-Adresse scheint nicht korrekt zu sein.",
-      "self_supplier": "Ein Unternehmen kann nicht sein eigener Lieferant sein — das Bewegen von Waren zwischen eigenen Lagern ist eine Umlagerung.",
+      "self_supplier": "Ein Unternehmen kann nicht sein eigener Lieferant sein — das Bewegen von Waren zwischen Ihren eigenen Lagern ist eine Umlagerung.",
       "too_many": "Sie haben das Limit erreicht.",
       "portal_company_unknown": "Dieses Unternehmen ist nicht gelistet und hat daher kein Portal, um Ihre Bestellung zu empfangen.",
       "supplier_has_orders": "Dieser Lieferant hat noch offene Bestellungen.",
@@ -7269,7 +7299,7 @@
       "duplicate_product": "Dieses Produkt ist bereits in der Bestellung — ändern Sie stattdessen die Zeile.",
       "product_unknown": "Wählen Sie ein Produkt.",
       "no_lines": "Fügen Sie vor dem Senden mindestens einen Artikel hinzu.",
-      "not_listed": "Ihr Unternehmen ist noch nicht gelistet und kann hier keine Bestellungen an andere Unternehmen senden.",
+      "not_listed": "Ihr Unternehmen ist noch nicht gelistet und kann daher hier keine Bestellungen an andere Unternehmen senden.",
       "not_allowed": "Dieser Schritt ist in dieser Phase nicht verfügbar.",
       "not_shipped": "Sie können Waren erst empfangen, nachdem der Lieferant sie als versandt markiert hat.",
       "reason_required": "Geben Sie einen Grund an — mindestens drei Zeichen.",
@@ -7295,7 +7325,15 @@
       "limit_invalid": "Der Grenzwert ist ein Betrag größer als null; lassen Sie das Feld leer, um ihn zu entfernen.",
       "currency_invalid": "Wählen Sie die Währung des Limits.",
       "not_pending": "Diese Anforderung wartet nicht auf Genehmigung.",
-      "no_suggestion": "Für diese Zeile gibt es keinen Vorschlag."
+      "no_suggestion": "Für diese Zeile gibt es keinen Vorschlag.",
+      "nothing_proposed": "Geben Sie für mindestens eine Zeile eine Menge an.",
+      "all_zero": "Null in jeder Position gilt als Ablehnung — lehnen Sie die Bestellung stattdessen mit einer Begründung ab.",
+      "line_unknown": "Diese Zeile ist in dieser Bestellung nicht enthalten.",
+      "body_required": "Schreiben Sie zuerst etwas.",
+      "no_producer": "Dieser Pass hat keinen Hersteller auf der Plattform.",
+      "self_producer": "Sie sind der Hersteller dieses Passes — ein Unternehmen kann nicht bei sich selbst bestellen.",
+      "producer_unavailable": "Der Hersteller ist derzeit nicht gelistet, daher kann niemand die Bestellung entgegennehmen.",
+      "supplier_failed": "Der Hersteller konnte nicht als Lieferant hinzugefügt werden. Versuchen Sie es erneut."
     },
     "selfDrivenHint": "Dieser Lieferant hat kein Portal auf Trientes, daher pflegen Sie die Auftragsstatus selbst: Notieren Sie das von ihm genannte Datum und markieren Sie den Versand, sobald er erfolgt.",
     "ruleBelow": "unter dem Schwellenwert",
@@ -7359,7 +7397,29 @@
       "over_limit": "Der Betrag {total} {orderCurrency} liegt über dem Unternehmenslimit von {limit} {currency}.",
       "unknown_total": "Die Anfrage enthält keine Preise, daher gibt es nichts, womit sich das Limit vergleichen ließe — wir lassen nicht zu, dass ein leeres Preisfeld das Limit umgeht.",
       "currency_mismatch": "Die Anfrage ist in {orderCurrency} und das Limit in {currency}: wir vergleichen keine Beträge in unterschiedlichen Währungen."
-    }
+    },
+    "ruleToProducer": "Hersteller des Passes",
+    "changesHeading": "Vom Lieferanten vorgeschlagene Änderungen",
+    "changeFromTo": "{from} → {to} {unit}",
+    "changeDropped": "Position fällt weg",
+    "acceptChanges": "Änderungen akzeptieren",
+    "rejectChangesHint": "Nicht einverstanden? Stornieren Sie die Bestellung mit Begründung oder besprechen Sie es im Thread unten.",
+    "changesReadOnly": "Dies sind die vom Lieferanten vorgeschlagenen Änderungen.",
+    "changesWaitBuyer": "Warten auf die Annahme der Änderungen durch den Käufer.",
+    "proposeOpen": "Änderungen vorschlagen",
+    "proposeIntro": "Geben Sie an, wie viel Sie pro Position liefern können, und ggf. warum. Lassen Sie eine Position leer, um sie wie bestellt zu belassen; geben Sie 0 ein, um anzuzeigen, dass die Position wegfällt. An der Bestellung ändert sich nichts, bis der Käufer annimmt.",
+    "proposeCurrent": "bestellt {qty} {unit}",
+    "proposeSubmit": "Vorschlag senden",
+    "threadHeading": "Thread",
+    "threadEmpty": "Noch keine Nachrichten.",
+    "threadPlaceholder": "Schreiben Sie an die Gegenseite dieser Bestellung",
+    "threadSend": "Senden",
+    "threadNoPortal": "Dieser Lieferant hat kein Cabinet auf der Plattform, daher gibt es hier niemanden, der eine Nachricht lesen kann — rufen Sie an oder schreiben Sie eine E-Mail.",
+    "threadClosed": "Die Bestellung ist geschlossen: Der Thread ist schreibgeschützt.",
+    "proposeNotePlaceholder": "warum, falls hilfreich",
+    "changesHeadingSelf": "Ihr Vorschlag zu den Positionen",
+    "sideBuyerLabel": "Käufer",
+    "sideSupplierLabel": "Lieferant"
   },
   "cabinetInterests": {
     "title": "Interessen und Routen",
@@ -10556,5 +10616,44 @@
       "failed": "Speichern fehlgeschlagen."
     },
     "archivedNote": "Archiviert: Es wird nicht mehr angeboten, und seine Unternehmensstandard- und Kategoriezuweisungen wurden gelöscht. Durch das Wiederherstellen kommen sie nicht zurück — legen Sie sie bei Bedarf erneut fest."
+  },
+  "cabinetProductSupply": {
+    "title": "Einkauf",
+    "asProducer": "Bestellungen, die Käufer bei Ihnen für diese Position aufgegeben haben, und der Thread zu jeder einzelnen.",
+    "asBuyer": "Ihre Bestellungen für diese Position beim Produzenten und der Thread zu jeder einzelnen.",
+    "producerHeading": "Produzent",
+    "priceNow": "Geltender Preis: {price} {currency} / {unit}",
+    "priceNone": "Der Produzent hat noch keinen Großhandelspreis für Sie — die Bestellung erfolgt ohne Preis, und Sie vereinbaren ihn mit ihm.",
+    "qty": "Menge",
+    "warehouse": "Liefern an",
+    "warehouseNone": "Noch nicht festgelegt",
+    "orderSubmit": "Beim Produzenten bestellen",
+    "orderHint": "Die Bestellung wird als Entwurf erstellt: Nichts wird gesendet, bis Sie sie senden. Die Zahlung erfolgt außerhalb der Plattform.",
+    "historyHeading": "Bestellungen für diese Position",
+    "historyEmpty": "Noch keine Bestellungen für diese Position.",
+    "qtyLine": "{qty} {unit}",
+    "receivedLine": "erhalten {qty}",
+    "changesWaiting": "Änderungen vorgeschlagen",
+    "noProducer": {
+      "no_producer": "Niemand hat diesen Pass als seinen Produzenten beansprucht, daher gibt es keinen Produzenten, bei dem bestellt werden kann. Verwenden Sie Ihren eigenen Lieferanten im Bereich Einkauf.",
+      "self_producer": "Sie sind der Produzent dieses Passes — ein Unternehmen kann nicht bei sich selbst bestellen.",
+      "producer_unavailable": "Der Produzent dieses Passes ist derzeit nicht gelistet, daher gibt es niemanden, der eine Bestellung entgegennehmen kann."
+    },
+    "error": {
+      "unauth": "Melden Sie sich zuerst an.",
+      "forbidden": "Sie sind hier nicht berechtigt, im Einkauf zu arbeiten.",
+      "product_unknown": "Dieser Pass ist nicht mehr vorhanden.",
+      "qty_invalid": "Geben Sie die Menge als Zahl ein.",
+      "warehouse_out_of_scope": "Dieses Lager gehört Ihnen nicht oder liegt nicht in Ihrem Zuständigkeitsbereich.",
+      "no_producer": "Dieser Pass hat keinen Hersteller auf der Plattform.",
+      "self_producer": "Sie sind der Hersteller dieses Passes — ein Unternehmen kann nicht bei sich selbst bestellen.",
+      "producer_unavailable": "Der Hersteller ist derzeit nicht gelistet, daher kann niemand die Bestellung entgegennehmen.",
+      "supplier_failed": "Der Hersteller konnte nicht als Lieferant hinzugefügt werden. Versuchen Sie es erneut.",
+      "duplicate_product": "Diese Position befindet sich bereits in Ihrem Bestellentwurf an diesen Hersteller.",
+      "too_many_lines": "Dieser Bestellentwurf hat bereits so viele Positionen, wie er aufnehmen kann.",
+      "too_many_open": "Sie haben zu viele offene Bestellungen.",
+      "daily_limit": "Zu viele Bestellungen heute. Versuchen Sie es morgen erneut.",
+      "failed": "Konnte nicht speichern. Versuchen Sie es erneut."
+    }
   }
 }

@@ -13,6 +13,8 @@ import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { logCompanyAction } from "@/lib/company-team/journal";
 import { notifySupplyEvent, supplyManagers } from "@/lib/supply/notify";
+import { ensureProducerSupplier } from "@/lib/supply/producer-supplier";
+import { producerTarget } from "@/lib/supply/passport";
 import {
   reorderPlan,
   resolveResponsible,
@@ -29,6 +31,8 @@ export type ReorderSweepStats = {
   assigned: number;
   /** Строк с поправкой: акция или тренд продаж. */
   suggestions: number;
+  /** Правил «у производителя паспорта», которым адресата назвать нечем (слайс EW). */
+  skippedNoProducer: number;
 };
 
 /** Окно темпа продаж: месяц, и предыдущий такой же — для тренда. */
@@ -75,6 +79,69 @@ async function readSales(
   return out;
 }
 
+type RawRule = {
+  id: string;
+  companyId: string;
+  warehouseId: string;
+  productId: string;
+  supplierId: string | null;
+  toProducer: boolean;
+  product: { ownerCompanyId: string | null; createdByCompanyId: string | null; publishedAt: Date | null };
+};
+
+/**
+ * Адресат правила «заказывать у производителя паспорта» (слайс EW, ТЗ 15.5: «позиции
+ * группируются по производителю (владельцу паспорта) или поставщику»).
+ *
+ * Строку поставщика заводит та же функция, что нажатие человека (`ensureProducerSupplier`
+ * в `lib`): у заведения один автор, и вторая копия разошлась бы с первой (правило BI).
+ * Автора у прогона нет вовсе — в журнале это `by: "system"` (приём CO).
+ */
+async function resolveProducers<T extends RawRule>(rules: readonly T[]): Promise<{ rules: T[]; skipped: number }> {
+  const out: T[] = [];
+  let skipped = 0;
+  // Производителей на прогон немного, и один обслуживает многие правила: карта
+  // «предприятие-покупатель × производитель → поставщик» считается один раз.
+  const cache = new Map<string, string | null>();
+  for (const rule of rules) {
+    if (!rule.toProducer) {
+      if (rule.supplierId) out.push(rule);
+      else skipped += 1;
+      continue;
+    }
+    const target = producerTarget(rule.product, { buyerCompanyId: rule.companyId, producerLive: true });
+    if (!target.ok) {
+      skipped += 1;
+      continue;
+    }
+    const cacheKey = `${rule.companyId}:${target.producerCompanyId}`;
+    let supplierId = cache.get(cacheKey);
+    if (supplierId === undefined) {
+      const producer = await prisma.company.findFirst({
+        where: { id: target.producerCompanyId, status: "APPROVED", suspendedAt: null, deletedAt: null },
+        select: { displayName: true, legalName: true },
+      });
+      supplierId = producer
+        ? ((
+            await ensureProducerSupplier({
+              buyerCompanyId: rule.companyId,
+              producerCompanyId: target.producerCompanyId,
+              producerName: producer.displayName || producer.legalName,
+              actorUserId: null,
+            })
+          )?.id ?? null)
+        : null;
+      cache.set(cacheKey, supplierId);
+    }
+    if (!supplierId) {
+      skipped += 1;
+      continue;
+    }
+    out.push({ ...rule, supplierId });
+  }
+  return { rules: out, skipped };
+}
+
 export async function runReorderSweep(now: Date = new Date()): Promise<ReorderSweepStats> {
   const rules = await prisma.reorderRule.findMany({
     select: {
@@ -83,6 +150,9 @@ export async function runReorderSweep(now: Date = new Date()): Promise<ReorderSw
       warehouseId: true,
       productId: true,
       supplierId: true,
+      // Адресат «производитель паспорта» (слайс EW): его называет сам паспорт, и строку
+      // поставщика прогон находит или заводит сам.
+      toProducer: true,
       minQty: true,
       targetQty: true,
       leadTimeDays: true,
@@ -92,21 +162,46 @@ export async function runReorderSweep(now: Date = new Date()): Promise<ReorderSw
       warehouse: { select: { archivedAt: true } },
       supplier: { select: { archivedAt: true } },
       // Категория — ось адресации черновика (ТЗ 15.5: «по позициям, категориям или складам»).
-      product: { select: { deletedAt: true, category: true } },
+      // Стюард — адресат заявки у правила «заказывать у производителя» (слайс EW).
+      product: {
+        select: {
+          deletedAt: true,
+          category: true,
+          ownerCompanyId: true,
+          createdByCompanyId: true,
+          // Опубликованный бесхозный паспорт производителя не имеет вовсе
+          // (`sellerAccessActor`) — поймано живым прогоном EW.
+          publishedAt: true,
+        },
+      },
     },
   });
 
-  const live = rules.filter(
+  const alive = rules.filter(
     (r) =>
       !r.company.suspendedAt &&
       !r.company.deletedAt &&
       !r.warehouse.archivedAt &&
-      !r.supplier.archivedAt &&
+      !r.supplier?.archivedAt &&
       !r.product.deletedAt,
   );
+  // Правило «у производителя паспорта» получает адресата здесь: прогон резолвит стюарда,
+  // находит или заводит строку поставщика — и дальше работает прежняя группировка «одна
+  // заявка — один получатель». Нет производителя, он не залистован или это мы сами —
+  // правило **пропускается с названной причиной** (правило BK: no silent caps).
+  const resolved = await resolveProducers(alive);
+  const live = resolved.rules;
   if (live.length === 0) {
-    console.log("reorder sweep ok: 0 rules");
-    return { rules: 0, drafts: 0, lines: 0, skippedOpenOrder: 0, assigned: 0, suggestions: 0 };
+    console.log(`reorder sweep ok: 0 rules${resolved.skipped > 0 ? ` (no producer: ${resolved.skipped})` : ""}`);
+    return {
+      rules: 0,
+      drafts: 0,
+      lines: 0,
+      skippedOpenOrder: 0,
+      assigned: 0,
+      suggestions: 0,
+      skippedNoProducer: resolved.skipped,
+    };
   }
 
   const warehouseIds = [...new Set(live.map((r) => r.warehouseId))];
@@ -198,7 +293,9 @@ export async function runReorderSweep(now: Date = new Date()): Promise<ReorderSw
       companyId: r.companyId,
       warehouseId: r.warehouseId,
       productId: r.productId,
-      supplierId: r.supplierId,
+      // После `resolveProducers` адресат есть у каждого живого правила: правило без него
+      // пропущено с причиной.
+      supplierId: r.supplierId as string,
       minQty: Number(r.minQty),
       targetQty: Number(r.targetQty),
       onHand: onHand.get(k) ?? 0,
@@ -289,6 +386,7 @@ export async function runReorderSweep(now: Date = new Date()): Promise<ReorderSw
     skippedOpenOrder: candidates.filter((c) => c.hasOpenOrder).length,
     assigned,
     suggestions,
+    skippedNoProducer: resolved.skipped,
   };
   console.log(`reorder sweep ok: ${JSON.stringify(stats)}`);
   return stats;

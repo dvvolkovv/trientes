@@ -14,16 +14,33 @@ import { can, parsePermissions, permissionsFor } from "@/lib/company-team/permis
 
 const SITE_ORIGIN = process.env.SITE_ORIGIN ?? "https://trientes.org";
 
-export type SupplyNotifyKind =
-  | "sent"
-  | "confirmed"
-  | "declined"
-  | "shipped"
-  | "autodraft"
+/**
+ * Виды вестей о заказе — **реестр**, а не только тип: у каждого обязаны быть слова, и
+ * этого требует тест границы (`tests/supply-passport.test.ts`). Слайс EW нашёл, почему:
+ * у `approval` и `approval_declined` слайса EV строк не было вовсе, и `rawMessage`
+ * отправлял владельцу путь ключа вместо письма.
+ */
+export const SUPPLY_NOTIFY_KINDS = [
+  "sent",
+  "confirmed",
+  "declined",
+  "shipped",
+  "autodraft",
   /** Просьба об утверждении суммы выше лимита — владельцам (ТЗ 15.5 п. 3, слайс EV). */
-  | "approval"
+  "approval",
   /** Отказ в утверждении — тому, кто просил: причину читает он. */
-  | "approval_declined";
+  "approval_declined",
+  /**
+   * Слайс EW (ТЗ WPP 15.5 п. 4). Производитель предложил изменения по позициям и сроку —
+   * весть **покупателю**; покупатель их принял — весть производителю. Реплика переписки
+   * идёт второй стороне, и автору своего действия мы не пишем (правило BF/BQ).
+   */
+  "changes",
+  "changes_accepted",
+  "message",
+] as const;
+
+export type SupplyNotifyKind = (typeof SUPPLY_NOTIFY_KINDS)[number];
 
 /**
  * Кому в предприятии писать о заказе: тем, кто вправе его вести. Право читается из базы

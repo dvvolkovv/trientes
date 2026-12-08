@@ -4071,6 +4071,26 @@
       "autodraft": {
         "subject": "Estoque baixo",
         "body": "{company}: o estoque caiu abaixo do limite, então um rascunho de pedido de compra está aguardando você. Nada foi enviado — revise e envie você mesmo."
+      },
+      "approval": {
+        "subject": "Um pedido de compra precisa da sua aprovação",
+        "body": "{company}: um pedido de compra está acima do limite de aprovação, então está aguardando você. Nada foi enviado ao fornecedor ainda."
+      },
+      "approval_declined": {
+        "subject": "Pedido de compra não aprovado",
+        "body": "{company}: o responsável não aprovou o pedido de compra. O motivo está abaixo."
+      },
+      "changes": {
+        "subject": "O fornecedor propôs alterações",
+        "body": "{company}: o fornecedor propôs outras quantidades ou outra data para o seu pedido. Abra-o e aceite as alterações ou cancele o pedido."
+      },
+      "changes_accepted": {
+        "subject": "O comprador aceitou suas alterações",
+        "body": "{company} aceitou as alterações que você propôs. O pedido está confirmado."
+      },
+      "message": {
+        "subject": "Nova mensagem sobre um pedido de compra",
+        "body": "{company} escreveu sobre um pedido de compra."
       }
     },
     "chat": {
@@ -6268,6 +6288,12 @@
         "forbidden": "Você não tem permissão para definir preços aqui.",
         "failed": "Não foi possível salvar. Tente novamente."
       }
+    },
+    "supply": {
+      "heading": "Compras",
+      "producer": "Pedidos que os compradores fizeram com você para esta posição, com o tópico de cada um.",
+      "buyer": "Peça esta posição ao seu produtor e veja os pedidos e o tópico.",
+      "open": "Abrir compras"
     }
   },
   "scanner": {
@@ -6910,7 +6936,11 @@
       "ORDER_APPROVAL_REQUESTED": "Solicitação de compra enviada para aprovação",
       "ORDER_APPROVED": "Solicitação de compra aprovada e enviada",
       "ORDER_APPROVAL_DECLINED": "Solicitação de compra não aprovada",
-      "ORDER_SUGGESTION_APPLIED": "Quantidade sugerida aplicada"
+      "ORDER_SUGGESTION_APPLIED": "Quantidade sugerida aplicada",
+      "ORDER_FROM_PASSPORT": "Encomendou do produtor pelo passaporte",
+      "ORDER_CHANGES_PROPOSED": "Propôs alterações a um pedido de compra",
+      "ORDER_CHANGES_ACCEPTED": "Aceitou as alterações do fornecedor",
+      "ORDER_MESSAGE_SENT": "Escreveu sobre um pedido de compra"
     }
   },
   "cabinetTasks": {
@@ -7154,7 +7184,7 @@
     "newOrder": "Novo pedido de compra",
     "needSupplier": "Adicione um fornecedor primeiro — um pedido precisa de alguém para quem enviá-lo",
     "incomingHeading": "Pedidos para nós",
-    "incomingIntro": "Empresas que indicaram você como fornecedor. Confirme uma data de entrega, recuse ou marque os produtos como enviados.",
+    "incomingIntro": "Empresas que listaram você como seu fornecedor. Confirme uma data de entrega, recuse ou marque as mercadorias como enviadas.",
     "autoDrafted": "gerado automaticamente",
     "lineCount": "Itens: {count}",
     "etaConfirmed": "Fornecedor confirmou: {date}",
@@ -7177,7 +7207,7 @@
     "supplierName": "Nome",
     "portalCompany": "Empresa no Trientes",
     "portalNone": "Não está no Trientes",
-    "portalHint": "Um fornecedor que também é uma empresa no Trientes recebe um portal: seu pedido abre no painel deles, e eles confirmam a data lá. Para qualquer outro, o pedido permanece como seu próprio documento.",
+    "portalHint": "Um fornecedor que também é uma empresa no Trientes recebe um portal: seu pedido abre no próprio painel deles, e eles confirmam a data lá. Para qualquer outra pessoa o pedido continua sendo seu próprio documento.",
     "contactName": "Pessoa de contato",
     "email": "E-mail",
     "phone": "Telefone",
@@ -7251,9 +7281,9 @@
       "name_required": "Dê um nome ao fornecedor.",
       "name_long": "O nome é muito longo.",
       "email_invalid": "Esse endereço de e-mail não parece correto.",
-      "self_supplier": "Uma empresa não pode ser seu próprio fornecedor — mover mercadorias entre seus próprios armazéns é uma transferência.",
+      "self_supplier": "Uma empresa não pode ser sua própria fornecedora — mover mercadorias entre seus próprios armazéns é uma transferência.",
       "too_many": "Você atingiu o limite.",
-      "portal_company_unknown": "Essa empresa não está listada, portanto não tem portal para receber seu pedido.",
+      "portal_company_unknown": "Essa empresa não está listada, então não tem portal para receber seu pedido.",
       "supplier_has_orders": "Este fornecedor ainda tem pedidos em aberto.",
       "supplier_unknown": "Escolha um fornecedor.",
       "supplier_required": "Uma regra de pedido automático precisa de um fornecedor: não há para quem enviar a solicitação.",
@@ -7269,7 +7299,7 @@
       "duplicate_product": "Este produto já está no pedido — altere a linha dele.",
       "product_unknown": "Escolha um produto.",
       "no_lines": "Adicione pelo menos um item antes de enviar.",
-      "not_listed": "Sua empresa ainda não está listada, portanto não pode enviar pedidos para outras empresas aqui.",
+      "not_listed": "Sua empresa ainda não está listada, então não pode enviar pedidos para outras empresas aqui.",
       "not_allowed": "Esta etapa não está disponível neste estágio.",
       "not_shipped": "Você só pode receber mercadorias depois que o fornecedor as marcar como enviadas.",
       "reason_required": "Escreva um motivo — pelo menos três caracteres.",
@@ -7295,7 +7325,15 @@
       "limit_invalid": "O limite é um valor maior que zero; deixe o campo vazio para removê-lo.",
       "currency_invalid": "Escolha a moeda do limite.",
       "not_pending": "Esta solicitação não está aguardando aprovação.",
-      "no_suggestion": "Não há sugestão nesta linha."
+      "no_suggestion": "Não há sugestão nesta linha.",
+      "nothing_proposed": "Informe uma quantidade para pelo menos uma linha.",
+      "all_zero": "Zero em todas as linhas é uma recusa — recuse o pedido com um motivo em vez disso",
+      "line_unknown": "Essa linha não está neste pedido.",
+      "body_required": "Escreva algo primeiro.",
+      "no_producer": "Este passaporte não tem produtor na plataforma.",
+      "self_producer": "Você é o produtor deste passaporte — uma empresa não pode comprar de si mesma.",
+      "producer_unavailable": "O produtor não está listado no momento, portanto não há ninguém para receber o pedido.",
+      "supplier_failed": "Não foi possível adicionar o produtor como fornecedor. Tente novamente."
     },
     "selfDrivenHint": "Este fornecedor não tem portal na Trientes, então você mantém os status do pedido por conta própria: anote a data que eles informaram e marque o envio quando ele sair.",
     "ruleBelow": "abaixo do limite",
@@ -7359,7 +7397,29 @@
       "over_limit": "O valor {total} {orderCurrency} está acima do limite da empresa de {limit} {currency}.",
       "unknown_total": "A solicitação não tem preços, então não há com o que comparar com o limite — não permitimos que o limite seja burlado por um campo de preço vazio.",
       "currency_mismatch": "A solicitação está em {orderCurrency} e o limite está em {currency}: não comparamos valores em moedas diferentes."
-    }
+    },
+    "ruleToProducer": "Produtor do passaporte",
+    "changesHeading": "Alterações propostas pelo fornecedor",
+    "changeFromTo": "{from} → {to} {unit}",
+    "changeDropped": "linha é removida",
+    "acceptChanges": "Aceitar as alterações",
+    "rejectChangesHint": "Não vai aceitar? Cancele o pedido com um motivo, ou converse no tópico abaixo.",
+    "changesReadOnly": "Estas são as alterações propostas pelo fornecedor.",
+    "changesWaitBuyer": "Aguardando o comprador aceitar as alterações.",
+    "proposeOpen": "Propor alterações",
+    "proposeIntro": "Diga quanto você pode fornecer por linha, e por quê se isso ajudar. Deixe uma linha em branco para mantê-la como foi pedida; digite 0 para dizer que a linha é removida. Nada muda no pedido até o comprador aceitar",
+    "proposeCurrent": "solicitados {qty} {unit}",
+    "proposeSubmit": "Enviar a proposta",
+    "threadHeading": "Tópico",
+    "threadEmpty": "Ainda não há mensagens.",
+    "threadPlaceholder": "Escreva para a outra parte deste pedido",
+    "threadSend": "Enviar",
+    "threadNoPortal": "Este fornecedor não tem painel na plataforma, então não há ninguém aqui para ler a mensagem — ligue ou envie um e-mail.",
+    "threadClosed": "O pedido está encerrado: o tópico é somente leitura.",
+    "proposeNotePlaceholder": "por quê, se ajudar",
+    "changesHeadingSelf": "Sua proposta nas linhas",
+    "sideBuyerLabel": "Comprador",
+    "sideSupplierLabel": "Fornecedor"
   },
   "cabinetInterests": {
     "title": "Interesses e rotas",
@@ -10556,5 +10616,44 @@
       "failed": "Não foi possível salvar."
     },
     "archivedNote": "Arquivado: não é mais oferecido, e seu padrão da empresa e atribuições de categoria foram removidos. Restaurar não os traz de volta — defina-os novamente se precisar."
+  },
+  "cabinetProductSupply": {
+    "title": "Compras",
+    "asProducer": "Pedidos que os compradores fizeram com você para esta posição e o tópico de cada um.",
+    "asBuyer": "Seus pedidos desta posição junto ao produtor e o tópico de cada um.",
+    "producerHeading": "Produtor",
+    "priceNow": "Preço vigente: {price} {currency} / {unit}",
+    "priceNone": "O produtor ainda não tem preço de atacado para você — o pedido vai sem preço, e você o acerta com ele.",
+    "qty": "Quantidade",
+    "warehouse": "Entregar em",
+    "warehouseNone": "Ainda não decidido",
+    "orderSubmit": "Pedir ao produtor",
+    "orderHint": "O pedido é criado como rascunho: nada é enviado até você enviá-lo. O pagamento acontece fora da plataforma.",
+    "historyHeading": "Pedidos para esta posição",
+    "historyEmpty": "Ainda não há pedidos para esta posição.",
+    "qtyLine": "{qty} {unit}",
+    "receivedLine": "recebido {qty}",
+    "changesWaiting": "alterações propostas",
+    "noProducer": {
+      "no_producer": "Ninguém reivindicou este passaporte como seu produtor, então não há produtor para quem fazer o pedido. Use seu próprio fornecedor na seção Supply.",
+      "self_producer": "Você é o produtor deste passaporte — uma empresa não pode fazer pedido para si mesma.",
+      "producer_unavailable": "O produtor deste passaporte não está listado no momento, então não há ninguém para receber um pedido."
+    },
+    "error": {
+      "unauth": "Faça login primeiro.",
+      "forbidden": "Você não tem permissão para trabalhar com fornecimento aqui.",
+      "product_unknown": "Esse passaporte não existe mais.",
+      "qty_invalid": "Informe a quantidade como um número.",
+      "warehouse_out_of_scope": "Esse armazém não é seu ou não está no seu escopo.",
+      "no_producer": "Este passaporte não tem produtor na plataforma.",
+      "self_producer": "Você é o produtor deste passaporte — uma empresa não pode fazer pedido para si mesma.",
+      "producer_unavailable": "O produtor não está listado no momento, então não há ninguém para receber o pedido.",
+      "supplier_failed": "Não foi possível adicionar o produtor como fornecedor. Tente novamente.",
+      "duplicate_product": "Esta posição já está no seu pedido em rascunho para esse produtor.",
+      "too_many_lines": "Esse pedido em rascunho já tem o máximo de linhas que comporta.",
+      "too_many_open": "Você tem pedidos demais em aberto.",
+      "daily_limit": "Pedidos demais hoje. Tente novamente amanhã.",
+      "failed": "Não foi possível salvar. Tente novamente."
+    }
   }
 }

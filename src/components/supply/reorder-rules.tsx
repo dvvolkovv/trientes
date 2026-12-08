@@ -4,14 +4,16 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { deleteReorderRule, saveReorderRule } from "@/app/actions/supply";
-import { effectiveOption } from "@/lib/supply/select";
+import { PRODUCER_TARGET, effectiveOption } from "@/lib/supply/select";
 import { belowThreshold } from "@/lib/supply/reorder";
 
 export type RuleRow = {
   id: string;
   warehouseName: string;
   productName: string;
-  supplierName: string;
+  supplierName: string | null;
+  /** Адресат — производитель паспорта: его называет сам паспорт (слайс EW). */
+  toProducer: boolean;
   minQty: number;
   targetQty: number;
   onHand: number;
@@ -24,8 +26,9 @@ export type RuleOption = { id: string; name: string };
 
 /**
  * Правила автозаказа. Прогон по ним **формирует черновик** и уведомляет тех, кто вправе
- * заказывать: отправка — обещание купить, и её делает человек. Поставщик у правила
- * обязателен — заявку иначе некому адресовать.
+ * заказывать: отправка — обещание купить, и её делает человек. Адресат у правила
+ * обязателен — заявку иначе некому адресовать, — но он двух видов: названный поставщик
+ * или производитель паспорта, которого называет сам паспорт (слайс EW).
  */
 export function ReorderRules({
   companyId,
@@ -47,7 +50,7 @@ export function ReorderRules({
   const [open, setOpen] = useState(false);
   const [warehouseRaw, setWarehouseId] = useState(warehouses[0]?.id ?? "");
   const [productRaw, setProductId] = useState(products[0]?.id ?? "");
-  const [supplierRaw, setSupplierId] = useState(suppliers[0]?.id ?? "");
+  const [supplierRaw, setSupplierId] = useState(PRODUCER_TARGET);
   const [minQty, setMinQty] = useState("");
   const [targetQty, setTargetQty] = useState("");
   const [leadTimeDays, setLeadTimeDays] = useState("");
@@ -60,7 +63,10 @@ export function ReorderRules({
   // Списки могли прийти позже формы — см. `effectiveOption`.
   const warehouseId = effectiveOption(warehouses.map((w) => w.id), warehouseRaw);
   const productId = effectiveOption(products.map((p) => p.id), productRaw);
-  const supplierId = effectiveOption(suppliers.map((s) => s.id), supplierRaw);
+  // Адресат «производитель паспорта» стоит в том же списке первой строкой: заявку
+  // адресует либо названный поставщик, либо сам паспорт (слайс EW).
+  const supplierOptions = [{ id: PRODUCER_TARGET, name: t("ruleToProducer") }, ...suppliers];
+  const supplierId = effectiveOption(supplierOptions.map((s) => s.id), supplierRaw);
 
   return (
     <section className="mb-10">
@@ -89,7 +95,8 @@ export function ReorderRules({
                 {r.warehouseName} · {t("ruleThreshold", { min: r.minQty, target: r.targetQty })} ·{" "}
                 {t("ruleOnHand", { qty: r.onHand })}
                 {r.leadTimeDays ? ` · ${t("ruleLead", { days: r.leadTimeDays })}` : ""}
-                {r.packSize ? ` · ${t("rulePack", { qty: r.packSize })}` : ""} · {r.supplierName}
+                {r.packSize ? ` · ${t("rulePack", { qty: r.packSize })}` : ""} ·{" "}
+                {r.toProducer ? t("ruleToProducer") : r.supplierName}
               </div>
               {editable ? (
                 <button
@@ -114,7 +121,7 @@ export function ReorderRules({
       )}
 
       {editable ? (
-        suppliers.length === 0 || warehouses.length === 0 || products.length === 0 ? (
+        warehouses.length === 0 || products.length === 0 ? (
           <p className="text-sm text-muted">{t("rulesNeedParts")}</p>
         ) : open ? (
           <div className="border border-hairline rounded-lg p-4 space-y-3">
@@ -158,7 +165,7 @@ export function ReorderRules({
               <label className="block space-y-1">
                 <span className={label}>{t("supplier")}</span>
                 <select value={supplierId} onChange={(e) => setSupplierId(e.target.value)} className={field}>
-                  {suppliers.map((s) => (
+                  {supplierOptions.map((s) => (
                     <option key={s.id} value={s.id}>
                       {s.name}
                     </option>

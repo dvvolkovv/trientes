@@ -4071,6 +4071,26 @@
       "autodraft": {
         "subject": "在庫が少なくなっています",
         "body": "{company}: 在庫がしきい値を下回ったため、発注書の下書きが用意されています。何も送信されていません — 内容を確認し、ご自身で送信してください。"
+      },
+      "approval": {
+        "subject": "発注書にあなたの承認が必要です",
+        "body": "{company}: 発注書が承認上限を超えているため、あなたの対応待ちです。まだサプライヤーには送信されていません."
+      },
+      "approval_declined": {
+        "subject": "発注書は承認されませんでした",
+        "body": "{company}: オーナーが発注書を承認しませんでした。理由は以下のとおりです."
+      },
+      "changes": {
+        "subject": "サプライヤーが変更を提案しました",
+        "body": "{company}: ご注文に対し、サプライヤーが数量または日付の変更を提案しました。開いて変更を承認するか、発注をキャンセルしてください."
+      },
+      "changes_accepted": {
+        "subject": "購入者があなたの変更を承認しました",
+        "body": "{company} があなたの提案した変更を承認しました。発注は確定しました."
+      },
+      "message": {
+        "subject": "発注書に関する新しいメッセージ",
+        "body": "{company} が発注書についてメッセージを書きました."
       }
     },
     "chat": {
@@ -6268,6 +6288,12 @@
         "forbidden": "ここで価格を設定する権限がありません。",
         "failed": "保存できませんでした。もう一度お試しください。"
       }
+    },
+    "supply": {
+      "heading": "購買",
+      "producer": "この品目について、あなたに出された購入者の注文と各スレッドを表示します。",
+      "buyer": "この品目をその生産者に発注し、注文とスレッドを確認します。",
+      "open": "購買を開く"
     }
   },
   "scanner": {
@@ -6910,7 +6936,11 @@
       "ORDER_APPROVAL_REQUESTED": "購買申請を承認に送信しました",
       "ORDER_APPROVED": "購買申請が承認され送信されました",
       "ORDER_APPROVAL_DECLINED": "購買申請は承認されませんでした",
-      "ORDER_SUGGESTION_APPLIED": "提案数量を適用しました"
+      "ORDER_SUGGESTION_APPLIED": "提案数量を適用しました",
+      "ORDER_FROM_PASSPORT": "パスポート経由で生産者に発注",
+      "ORDER_CHANGES_PROPOSED": "購買注文への変更を提案",
+      "ORDER_CHANGES_ACCEPTED": "サプライヤーの変更を承諾",
+      "ORDER_MESSAGE_SENT": "購買注文についてメッセージを送信"
     }
   },
   "cabinetTasks": {
@@ -7154,7 +7184,7 @@
     "newOrder": "新しい購買発注",
     "needSupplier": "まず仕入先を追加してください。発注には送付先が必要です",
     "incomingHeading": "自社宛の発注",
-    "incomingIntro": "あなたを仕入先として登録している事業者からの発注です。納期を確定する、辞退する、または出荷済みにします",
+    "incomingIntro": "あなたを仕入先として登録した事業者です。納品日を確定する、辞退する、または出荷済みにすることができます。",
     "autoDrafted": "自動で下書き作成",
     "lineCount": "アイテム: {count}",
     "etaConfirmed": "仕入先が確定: {date}",
@@ -7175,9 +7205,9 @@
     "suppliersEmpty": "仕入先はまだありません。",
     "addSupplier": "仕入先を追加",
     "supplierName": "名称",
-    "portalCompany": "Trientes上の事業者",
+    "portalCompany": "Trientes 上の事業者",
     "portalNone": "Trientes未登録",
-    "portalHint": "Trientes上の事業者である仕入先にはポータルが提供されます。あなたの発注は相手の専用画面で開き、そこで日付を確認します。その他の相手の場合、発注はあなたの文書のままです。",
+    "portalHint": "Trientes 上で事業者として登録されている仕入先はポータルを持ちます: あなたの注文は相手のキャビネットで開かれ、そこで日付を確定します。その他の相手には、注文はあなた自身の文書のままです。",
     "contactName": "担当者",
     "email": "メール",
     "phone": "電話",
@@ -7251,9 +7281,9 @@
       "name_required": "仕入先に名前を付けてください。",
       "name_long": "名前が長すぎます。",
       "email_invalid": "そのメールアドレスは正しくないようです。",
-      "self_supplier": "事業者が自分自身を仕入先にすることはできません—自社倉庫間の移動は振替です。",
+      "self_supplier": "事業者は自社を仕入先にできません — 自社倉庫間での移動は振替です。",
       "too_many": "上限に達しました。",
-      "portal_company_unknown": "その事業者は掲載されていないため、あなたの発注を受け取るポータルがありません。",
+      "portal_company_unknown": "その事業者は未掲載のため、あなたの注文を受け取るポータルがありません。",
       "supplier_has_orders": "この仕入先には未完了の注文がまだあります。",
       "supplier_unknown": "仕入先を選択してください.",
       "supplier_required": "自動発注ルールには仕入先が必要です: リクエストを送る相手がいません。",
@@ -7269,7 +7299,7 @@
       "duplicate_product": "この商品は既に注文に含まれています—その行を変更してください。",
       "product_unknown": "商品を選択してください。",
       "no_lines": "送信する前に少なくとも1件の明細を追加してください。",
-      "not_listed": "あなたの事業はまだ掲載されていないため、ここで他社に注文を送信できません。",
+      "not_listed": "あなたの事業者はまだ掲載されていないため、ここで他社に注文を送ることはできません。",
       "not_allowed": "この段階ではこのステップを利用できません。",
       "not_shipped": "仕入先が出荷済みにしてからでないと入荷できません。",
       "reason_required": "理由を記入してください—3文字以上。",
@@ -7295,7 +7325,15 @@
       "limit_invalid": "上限は0より大きい金額です。削除するにはフィールドを空にしてください。",
       "currency_invalid": "上限の通貨を選択してください。",
       "not_pending": "このリクエストは承認待ちではありません。",
-      "no_suggestion": "この行には提案がありません。"
+      "no_suggestion": "この行には提案がありません。",
+      "nothing_proposed": "少なくとも1行に数量を指定してください。",
+      "all_zero": "全ての行がゼロの場合は拒否と見なされます—理由を添えて注文を却下してください。",
+      "line_unknown": "その行はこの注文に含まれていません。",
+      "body_required": "先に何かを書いてください。",
+      "no_producer": "このパスポートにはプラットフォーム上の生産者がいません。",
+      "self_producer": "あなたはこのパスポートの生産者です—事業者は自社に発注できません。",
+      "producer_unavailable": "現在、生産者が掲載されていないため、注文の受け手がいません。",
+      "supplier_failed": "生産者をサプライヤーとして追加できませんでした。もう一度お試しください。"
     },
     "selfDrivenHint": "この仕入先にはTrientes上のポータルがないため、注文のステータスはあなたが自分で管理します：相手から伝えられた日付を書き留め、出荷されたらマークしてください。",
     "ruleBelow": "しきい値未満",
@@ -7359,7 +7397,29 @@
       "over_limit": "金額 {total} {orderCurrency} は、会社の上限 {limit} {currency} を超えています。",
       "unknown_total": "このリクエストには価格がないため、上限と比較できません—空の価格欄で上限を回避することはできません。",
       "currency_mismatch": "このリクエストは {orderCurrency}、上限は {currency} です: 異なる通貨の金額は比較しません。"
-    }
+    },
+    "ruleToProducer": "パスポートの生産者",
+    "changesHeading": "サプライヤーから提案された変更",
+    "changeFromTo": "{from} → {to} {unit}",
+    "changeDropped": "行は外れます",
+    "acceptChanges": "変更を承諾",
+    "rejectChangesHint": "承諾しませんか？理由を添えて発注をキャンセルするか、下のスレッドで相談してください",
+    "changesReadOnly": "仕入先が提案した変更です",
+    "changesWaitBuyer": "購入者の承諾待ちです",
+    "proposeOpen": "変更を提案",
+    "proposeIntro": "各行について供給可能数量を記入し、必要なら理由も書いてください。空欄のままにすると発注どおりを維持します。0 と入力するとその行は外れます。購入者が承認するまで注文は変更されません。",
+    "proposeCurrent": "発注 {qty} {unit}",
+    "proposeSubmit": "提案を送信",
+    "threadHeading": "スレッド",
+    "threadEmpty": "まだメッセージはありません",
+    "threadPlaceholder": "この注文の相手にメッセージを書く",
+    "threadSend": "送信",
+    "threadNoPortal": "この仕入先はプラットフォーム上にキャビネットがないため、ここでメッセージを読める人がいません。電話またはメールで連絡してください",
+    "threadClosed": "この注文はクローズされています。スレッドは閲覧のみです",
+    "proposeNotePlaceholder": "必要なら理由",
+    "changesHeadingSelf": "各行に対するあなたの提案",
+    "sideBuyerLabel": "バイヤー",
+    "sideSupplierLabel": "サプライヤー"
   },
   "cabinetInterests": {
     "title": "関心とルート",
@@ -10556,5 +10616,44 @@
       "failed": "保存できませんでした."
     },
     "archivedNote": "アーカイブ済み: 現在は提供されておらず、会社のデフォルトとカテゴリの割り当てもクリアされています。復元しても元には戻りません — 必要であれば再設定してください。"
+  },
+  "cabinetProductSupply": {
+    "title": "購買",
+    "asProducer": "この品目について、あなたに対して購入者が出した注文と、それぞれのスレッドです",
+    "asBuyer": "この品目の生産者へのあなたの注文と、それぞれのスレッドです",
+    "producerHeading": "生産者",
+    "priceNow": "有効価格: {price} {currency} / {unit}",
+    "priceNone": "生産者はまだあなた向けの卸値を設定していません。価格なしで発注し、相手と合意します",
+    "qty": "数量",
+    "warehouse": "納入先",
+    "warehouseNone": "未決定",
+    "orderSubmit": "生産者に発注",
+    "orderHint": "注文は下書きで作成されます。送信するまで何も送られません。支払いはプラットフォーム外で行われます",
+    "historyHeading": "この品目の注文",
+    "historyEmpty": "この品目の注文はまだありません",
+    "qtyLine": "{qty} {unit}",
+    "receivedLine": "受領 {qty}",
+    "changesWaiting": "変更案あり",
+    "noProducer": {
+      "no_producer": "このパスポートの生産者を名乗り出た人がおらず、発注先となる生産者がいません。供給セクションで自社のサプライヤーを使用してください。",
+      "self_producer": "あなたはこのパスポートの生産者です—事業者は自社に発注できません。",
+      "producer_unavailable": "このパスポートの生産者は現在掲載されていないため、注文を受け取る相手がいません。"
+    },
+    "error": {
+      "unauth": "まずサインインしてください。",
+      "forbidden": "ここで供給を扱う権限がありません。",
+      "product_unknown": "そのパスポートはありません。",
+      "qty_invalid": "数量は数値で入力してください。",
+      "warehouse_out_of_scope": "その倉庫はあなたのものではないか、権限範囲外です。",
+      "no_producer": "このパスポートにはプラットフォーム上の生産者がいません。",
+      "self_producer": "あなたはこのパスポートの生産者です—事業者は自社に発注できません。",
+      "producer_unavailable": "生産者は現在掲載されていないため、注文を受け取る相手がいません。",
+      "supplier_failed": "生産者をサプライヤーとして追加できませんでした。もう一度お試しください。",
+      "duplicate_product": "その生産者へのあなたの下書き注文にこの品目は既に含まれています。",
+      "too_many_lines": "その下書き注文は既に最大行数に達しています。",
+      "too_many_open": "未処理の注文が多すぎます。",
+      "daily_limit": "本日は注文が多すぎます。明日もう一度お試しください。",
+      "failed": "保存できませんでした。もう一度お試しください."
+    }
   }
 }

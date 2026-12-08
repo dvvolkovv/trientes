@@ -4071,6 +4071,26 @@
       "autodraft": {
         "subject": "Le stock est bas",
         "body": "{company}: le stock est passé sous le seuil, un brouillon de bon de commande vous attend. Rien n'a été envoyé — vérifiez-le et envoyez-le vous-même."
+      },
+      "approval": {
+        "subject": "Un bon de commande nécessite votre approbation",
+        "body": "{company} : un bon de commande dépasse la limite d'approbation, il vous attend. Rien n'a encore été envoyé au fournisseur."
+      },
+      "approval_declined": {
+        "subject": "Bon de commande non approuvé",
+        "body": "{company} : le responsable n'a pas approuvé le bon de commande. La raison figure ci-dessous."
+      },
+      "changes": {
+        "subject": "Le fournisseur a proposé des modifications",
+        "body": "{company} : le fournisseur a proposé d'autres quantités ou une autre date pour votre commande. Ouvrez-la et acceptez les modifications, ou annulez la commande."
+      },
+      "changes_accepted": {
+        "subject": "L'acheteur a accepté vos modifications",
+        "body": "{company} a accepté les modifications que vous avez proposées. La commande est confirmée."
+      },
+      "message": {
+        "subject": "Nouveau message à propos d'un bon de commande",
+        "body": "{company} a écrit au sujet d'un bon de commande."
       }
     },
     "chat": {
@@ -6268,6 +6288,12 @@
         "forbidden": "Vous n’avez pas le droit de fixer des prix ici.",
         "failed": "Enregistrement impossible. Réessayez."
       }
+    },
+    "supply": {
+      "heading": "Approvisionnement",
+      "producer": "Les commandes que les acheteurs ont passées chez vous pour cette position, avec le fil de discussion pour chacune.",
+      "buyer": "Commandez cette position auprès de son producteur et consultez les commandes et le fil de discussion.",
+      "open": "Ouvrir les achats"
     }
   },
   "scanner": {
@@ -6910,7 +6936,11 @@
       "ORDER_APPROVAL_REQUESTED": "Demande d'achat envoyée pour approbation",
       "ORDER_APPROVED": "Demande d'achat approuvée et envoyée",
       "ORDER_APPROVAL_DECLINED": "Demande d'achat non approuvée",
-      "ORDER_SUGGESTION_APPLIED": "Quantité suggérée appliquée"
+      "ORDER_SUGGESTION_APPLIED": "Quantité suggérée appliquée",
+      "ORDER_FROM_PASSPORT": "Commandé auprès du producteur via le passeport",
+      "ORDER_CHANGES_PROPOSED": "A proposé des modifications à une commande d'achat",
+      "ORDER_CHANGES_ACCEPTED": "A accepté les modifications du fournisseur",
+      "ORDER_MESSAGE_SENT": "A écrit au sujet d'une commande d'achat"
     }
   },
   "cabinetTasks": {
@@ -7177,7 +7207,7 @@
     "supplierName": "Nom",
     "portalCompany": "Entreprise sur Trientes",
     "portalNone": "Pas sur Trientes",
-    "portalHint": "Un fournisseur qui est lui-même une entreprise sur Trientes dispose d'un portail : votre commande s'ouvre dans son propre espace, et il y confirme la date. Pour les autres, la commande reste votre propre document.",
+    "portalHint": "Un fournisseur qui est lui-même une entreprise sur Trientes dispose d’un portail : votre commande s’ouvre dans son propre espace et il y confirme la date. Pour tout autre, la commande reste votre propre document.",
     "contactName": "Personne de contact",
     "email": "E-mail",
     "phone": "Téléphone",
@@ -7253,7 +7283,7 @@
       "email_invalid": "Cette adresse e-mail ne semble pas correcte.",
       "self_supplier": "Une entreprise ne peut pas être son propre fournisseur — déplacer des marchandises entre vos propres entrepôts est un transfert.",
       "too_many": "Vous avez atteint la limite.",
-      "portal_company_unknown": "Cette entreprise n’est pas répertoriée, elle n’a donc pas de portail pour recevoir votre commande.",
+      "portal_company_unknown": "Cette entreprise n’est pas référencée, elle n’a donc pas de portail pour recevoir votre commande.",
       "supplier_has_orders": "Ce fournisseur a encore des commandes ouvertes.",
       "supplier_unknown": "Choisissez un fournisseur.",
       "supplier_required": "Une règle de commande automatique nécessite un fournisseur : il n’y a personne à qui envoyer la demande.",
@@ -7269,7 +7299,7 @@
       "duplicate_product": "Ce produit est déjà dans la commande — modifiez plutôt sa ligne.",
       "product_unknown": "Choisissez un produit.",
       "no_lines": "Ajoutez au moins un article avant l’envoi.",
-      "not_listed": "Votre entreprise n’est pas encore répertoriée, elle ne peut donc pas envoyer de commandes à d’autres entreprises ici.",
+      "not_listed": "Votre entreprise n’est pas encore référencée, elle ne peut donc pas envoyer de commandes à d’autres entreprises ici.",
       "not_allowed": "Cette étape n’est pas disponible à ce stade.",
       "not_shipped": "Vous ne pouvez recevoir les marchandises qu’après que le fournisseur les a marquées comme expédiées.",
       "reason_required": "Indiquez un motif — au moins trois caractères.",
@@ -7295,7 +7325,15 @@
       "limit_invalid": "La limite est un montant supérieur à zéro ; laissez le champ vide pour la supprimer.",
       "currency_invalid": "Choisissez la devise de la limite.",
       "not_pending": "Cette demande n'attend pas d'approbation.",
-      "no_suggestion": "Il n'y a aucune suggestion sur cette ligne."
+      "no_suggestion": "Il n'y a aucune suggestion sur cette ligne.",
+      "nothing_proposed": "Indiquez une quantité pour au moins une ligne.",
+      "all_zero": "Mettre zéro sur chaque ligne équivaut à un refus — refusez plutôt la commande en indiquant un motif.",
+      "line_unknown": "Cette ligne n’est pas dans cette commande.",
+      "body_required": "Écrivez quelque chose d’abord.",
+      "no_producer": "Ce passeport n’a pas de producteur sur la plateforme.",
+      "self_producer": "Vous êtes le producteur de ce passeport — une entreprise ne peut pas commander à elle‑même.",
+      "producer_unavailable": "Le producteur n’est pas référencé pour le moment, donc personne ne peut recevoir la commande.",
+      "supplier_failed": "Impossible d’ajouter le producteur comme fournisseur. Réessayez."
     },
     "selfDrivenHint": "Ce fournisseur n'a pas de portail sur Trientes, vous gérez donc vous-même les statuts de la commande : notez la date qu'ils vous ont donnée et marquez l'expédition à son départ.",
     "ruleBelow": "sous le seuil",
@@ -7359,7 +7397,29 @@
       "over_limit": "Le montant {total} {orderCurrency} dépasse la limite de l'entreprise de {limit} {currency}.",
       "unknown_total": "La demande n'a pas de prix, il n'y a donc rien à comparer à la limite — nous n'autorisons pas qu'une limite soit contournée par un champ de prix vide.",
       "currency_mismatch": "La demande est en {orderCurrency} et la limite est en {currency} : nous ne comparons pas des montants dans des devises différentes."
-    }
+    },
+    "ruleToProducer": "Producteur du passeport",
+    "changesHeading": "Modifications proposées par le fournisseur",
+    "changeFromTo": "{from} → {to} {unit}",
+    "changeDropped": "la ligne est retirée",
+    "acceptChanges": "Accepter les modifications",
+    "rejectChangesHint": "Vous n’acceptez pas ? Annulez la commande avec un motif, ou discutez‑en dans le fil ci‑dessous.",
+    "changesReadOnly": "Voici les modifications proposées par le fournisseur.",
+    "changesWaitBuyer": "En attente de l’acceptation des modifications par l’acheteur.",
+    "proposeOpen": "Proposer des modifications",
+    "proposeIntro": "Indiquez combien vous pouvez fournir par ligne, et précisez pourquoi si cela aide. Laissez une ligne vide pour la conserver telle que commandée; saisissez 0 pour indiquer que la ligne est retirée. Rien ne change dans la commande tant que l’acheteur n’accepte pas.",
+    "proposeCurrent": "commandé {qty} {unit}",
+    "proposeSubmit": "Envoyer la proposition",
+    "threadHeading": "Fil",
+    "threadEmpty": "Aucun message pour le moment.",
+    "threadPlaceholder": "Écrivez à l’autre partie de cette commande",
+    "threadSend": "Envoyer",
+    "threadNoPortal": "Ce fournisseur n’a pas d’espace sur la plateforme, donc personne ici ne peut lire un message — appelez‑le ou envoyez‑lui un e‑mail.",
+    "threadClosed": "La commande est clôturée : le fil est en lecture seule.",
+    "proposeNotePlaceholder": "pourquoi, si cela aide",
+    "changesHeadingSelf": "Votre proposition sur les lignes",
+    "sideBuyerLabel": "Acheteur",
+    "sideSupplierLabel": "Fournisseur"
   },
   "cabinetInterests": {
     "title": "Centres d’intérêt et itinéraires",
@@ -10556,5 +10616,44 @@
       "failed": "Impossible d'enregistrer."
     },
     "archivedNote": "Archivé : il n'est plus proposé et son paramètre par défaut d'entreprise ainsi que ses attributions de catégorie ont été effacés. Le restaurer ne les rétablit pas — définissez-les à nouveau si nécessaire."
+  },
+  "cabinetProductSupply": {
+    "title": "Achats",
+    "asProducer": "Les commandes que les acheteurs ont passées auprès de vous pour cette position, et le fil de discussion de chacune d'elles.",
+    "asBuyer": "Vos commandes pour cette position auprès de son producteur, et le fil de discussion de chacune d'elles.",
+    "producerHeading": "Producteur",
+    "priceNow": "Prix en vigueur : {price} {currency} / {unit}",
+    "priceNone": "Le producteur n'a pas encore de prix de gros pour vous — la commande part sans prix, et vous vous mettez d'accord avec lui.",
+    "qty": "Quantité",
+    "warehouse": "Livrer à",
+    "warehouseNone": "Pas encore décidé",
+    "orderSubmit": "Commander auprès du producteur",
+    "orderHint": "La commande est créée comme brouillon : rien n'est envoyé tant que vous ne l'envoyez pas. Le paiement a lieu en dehors de la plateforme.",
+    "historyHeading": "Commandes pour cette position",
+    "historyEmpty": "Aucune commande pour cette position pour le moment.",
+    "qtyLine": "{qty} {unit}",
+    "receivedLine": "reçu {qty}",
+    "changesWaiting": "modifications proposées",
+    "noProducer": {
+      "no_producer": "Personne n'a revendiqué ce passeport comme producteur, il n'y a donc aucun producteur auprès de qui commander. Utilisez votre propre fournisseur dans la section Approvisionnement.",
+      "self_producer": "Vous êtes le producteur de ce passeport - une entreprise ne peut pas commander auprès d'elle-même.",
+      "producer_unavailable": "Le producteur de ce passeport n'est pas référencé pour le moment, il n'y a donc personne pour recevoir une commande."
+    },
+    "error": {
+      "unauth": "Connectez-vous d'abord.",
+      "forbidden": "Vous n'êtes pas autorisé à gérer l'approvisionnement ici.",
+      "product_unknown": "Ce passeport n'existe plus.",
+      "qty_invalid": "Saisissez la quantité en tant que nombre.",
+      "warehouse_out_of_scope": "Cet entrepôt n'est pas le vôtre ou n'est pas dans votre périmètre.",
+      "no_producer": "Ce passeport n'a pas de producteur sur la plateforme.",
+      "self_producer": "Vous êtes le producteur de ce passeport - une entreprise ne peut pas commander auprès d'elle-même.",
+      "producer_unavailable": "Le producteur n'est pas référencé pour le moment, il n'y a donc personne pour recevoir la commande.",
+      "supplier_failed": "Impossible d'ajouter le producteur comme fournisseur. Réessayez.",
+      "duplicate_product": "Ce poste est déjà dans votre brouillon de commande à ce producteur.",
+      "too_many_lines": "Ce brouillon de commande contient déjà le nombre maximal de lignes.",
+      "too_many_open": "Vous avez trop de commandes ouvertes.",
+      "daily_limit": "Trop de commandes aujourd'hui. Réessayez demain.",
+      "failed": "Enregistrement impossible. Réessayez."
+    }
   }
 }

@@ -45,7 +45,13 @@ export type AccessProduct = {
  * остальных значило бы вручить оружие против конкурента (дословно разбор `lifecycleActor`
  * в DV и `canInviteMembers` в ED).
  */
-export function sellerAccessActor(product: AccessProduct): string | null {
+export function sellerAccessActor(product: {
+  ownerCompanyId: string | null;
+  createdByCompanyId: string | null;
+  publishedAt: Date | null;
+  /** Режим здесь не нужен: правило зовут и те, кто выбирает из базы только эти три поля. */
+  sellerAccess?: SellerAccessMode;
+}): string | null {
   if (product.ownerCompanyId) return product.ownerCompanyId;
   if (!product.publishedAt) return product.createdByCompanyId;
   return null;

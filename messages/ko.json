@@ -4071,6 +4071,26 @@
       "autodraft": {
         "subject": "재고 부족 임박",
         "body": "{company}: 재고가 임계값 아래로 내려가 초안 발주서가 준비되어 있습니다. 아직 아무것도 전송되지 않았습니다 — 검토 후 직접 보내세요."
+      },
+      "approval": {
+        "subject": "구매 주문에 대한 승인이 필요합니다",
+        "body": "{company}: 구매 주문이 승인 한도를 초과하여 귀하의 승인을 기다리고 있습니다. 아직 공급업체에게 아무것도 전송되지 않았습니다."
+      },
+      "approval_declined": {
+        "subject": "구매 주문이 승인되지 않음",
+        "body": "{company}: 소유자가 구매 주문을 승인하지 않았습니다. 사유는 아래에 있습니다."
+      },
+      "changes": {
+        "subject": "공급업체가 변경을 제안했습니다",
+        "body": "{company}: 공급업체가 주문의 수량이나 날짜 변경을 제안했습니다. 열어서 변경을 수락하거나 주문을 취소하세요."
+      },
+      "changes_accepted": {
+        "subject": "구매자가 귀하의 변경 내용을 수락했습니다",
+        "body": "{company}가 귀하가 제안한 변경을 수락했습니다. 주문이 확정되었습니다."
+      },
+      "message": {
+        "subject": "구매 주문에 대한 새 메시지",
+        "body": "{company}가 구매 주문에 대해 메시지를 보냈습니다."
       }
     },
     "chat": {
@@ -6268,6 +6288,12 @@
         "forbidden": "여기에서 가격을 설정할 권한이 없습니다.",
         "failed": "저장할 수 없습니다. 다시 시도하세요."
       }
+    },
+    "supply": {
+      "heading": "구매",
+      "producer": "이 포지션에 대해 구매자들이 귀하에게 넣은 주문과 각 주문의 대화 스레드입니다.",
+      "buyer": "생산자에게 이 포지션을 주문하고, 주문과 대화 스레드를 확인하세요.",
+      "open": "구매 열기"
     }
   },
   "scanner": {
@@ -6910,7 +6936,11 @@
       "ORDER_APPROVAL_REQUESTED": "구매 요청이 승인을 위해 전송됨",
       "ORDER_APPROVED": "구매 요청이 승인되어 전송됨",
       "ORDER_APPROVAL_DECLINED": "구매 요청이 승인되지 않음",
-      "ORDER_SUGGESTION_APPLIED": "제안된 수량이 적용됨"
+      "ORDER_SUGGESTION_APPLIED": "제안된 수량이 적용됨",
+      "ORDER_FROM_PASSPORT": "패스포트를 통해 생산자에게 주문함",
+      "ORDER_CHANGES_PROPOSED": "구매 주문에 대한 변경 사항을 제안함",
+      "ORDER_CHANGES_ACCEPTED": "공급업체의 변경 사항을 수락함",
+      "ORDER_MESSAGE_SENT": "구매 주문에 대해 메시지를 보냄"
     }
   },
   "cabinetTasks": {
@@ -7154,7 +7184,7 @@
     "newOrder": "새 구매 발주서",
     "needSupplier": "먼저 공급자를 추가하세요 — 주문을 보낼 대상이 필요합니다.",
     "incomingHeading": "우리에게 온 주문",
-    "incomingIntro": "당신을 공급자로 등록한 업체들. 납품 날짜를 확인하거나 거절하거나, 배송 완료로 표시하세요.",
+    "incomingIntro": "귀사를 공급업체로 등록한 기업들입니다. 배송 날짜를 확정하거나, 거절하거나, 상품을 발송 처리하세요.",
     "autoDrafted": "자동으로 초안 작성됨",
     "lineCount": "항목: {count}",
     "etaConfirmed": "공급자 확인: {date}",
@@ -7175,9 +7205,9 @@
     "suppliersEmpty": "아직 공급자가 없습니다.",
     "addSupplier": "공급자 추가",
     "supplierName": "이름",
-    "portalCompany": "Trientes 내 비즈니스",
+    "portalCompany": "Trientes의 비즈니스",
     "portalNone": "Trientes에 없음",
-    "portalHint": "Trientes에서 자체적으로 비즈니스를 운영하는 공급자는 포털을 갖습니다: 귀하의 주문이 그들의 대시보드에서 열리고, 거기에서 날짜를 확인합니다. 그렇지 않은 경우 주문은 귀하의 문서로 유지됩니다.",
+    "portalHint": "공급업체가 Trientes의 비즈니스인 경우 포털이 제공됩니다: 귀하의 주문은 그들의 자체 캐비닛에서 열리고 그곳에서 날짜를 확정합니다. 그 외의 경우 주문은 귀하의 문서로 남습니다.",
     "contactName": "담당자",
     "email": "이메일",
     "phone": "전화",
@@ -7251,9 +7281,9 @@
       "name_required": "공급업체 이름을 입력하세요.",
       "name_long": "이름이 너무 깁니다.",
       "email_invalid": "이메일 주소가 올바르지 않습니다.",
-      "self_supplier": "사업체는 자체 공급업체가 될 수 없습니다 — 자체 창고 간 이동은 이동입니다.",
+      "self_supplier": "비즈니스는 자체적으로 자신의 공급업체가 될 수 없습니다 — 자체 창고 간 물품 이동은 이전입니다.",
       "too_many": "한도에 도달했습니다.",
-      "portal_company_unknown": "해당 사업체는 등재되어 있지 않아 주문을 받을 포털이 없습니다.",
+      "portal_company_unknown": "해당 비즈니스가 등록되지 않아 주문을 받을 포털이 없습니다.",
       "supplier_has_orders": "이 공급업체에는 아직 미결 주문이 있습니다.",
       "supplier_unknown": "공급업체를 선택하세요.",
       "supplier_required": "자동 주문 규칙에는 공급업체가 필요합니다: 요청을 보낼 대상이 없습니다.",
@@ -7269,7 +7299,7 @@
       "duplicate_product": "이 상품은 이미 주문에 포함되어 있습니다 — 대신 해당 행을 변경하세요.",
       "product_unknown": "상품을 선택하세요.",
       "no_lines": "보내기 전에 최소 한 개의 품목을 추가하세요.",
-      "not_listed": "귀사의 비즈니스가 아직 등록되지 않아 여기에서 다른 비즈니스로 주문을 보낼 수 없습니다.",
+      "not_listed": "귀사의 비즈니스가 아직 등록되지 않아 여기에서 다른 비즈니스에 주문을 보낼 수 없습니다.",
       "not_allowed": "현재 단계에서는 이 단계를 사용할 수 없습니다.",
       "not_shipped": "공급자가 발송됨으로 표시한 후에만 상품을 수령할 수 있습니다.",
       "reason_required": "사유를 입력하세요 — 최소 세 글자.",
@@ -7295,7 +7325,15 @@
       "limit_invalid": "한도는 0보다 큰 금액이어야 합니다; 제거하려면 필드를 비워 두세요.",
       "currency_invalid": "한도의 통화를 선택하세요.",
       "not_pending": "이 요청은 승인 대기 중이 아닙니다.",
-      "no_suggestion": "이 라인에는 제안이 없습니다."
+      "no_suggestion": "이 라인에는 제안이 없습니다.",
+      "nothing_proposed": "최소 한 줄에는 수량을 지정하세요.",
+      "all_zero": "모든 항목에 0을 입력하는 것은 거절을 의미합니다 — 대신 사유를 적어 주문을 거절하세요.",
+      "line_unknown": "해당 줄은 이 주문에 없습니다.",
+      "body_required": "먼저 내용을 입력하세요.",
+      "no_producer": "이 패스포트에는 플랫폼에 생산자가 없습니다.",
+      "self_producer": "귀하는 이 패스포트의 생산자입니다 — 사업체는 자기 자신에게 주문할 수 없습니다.",
+      "producer_unavailable": "현재 생산자가 목록에 없어 주문을 받을 사람이 없습니다.",
+      "supplier_failed": "생산자를 공급업체로 추가할 수 없습니다. 다시 시도하세요."
     },
     "selfDrivenHint": "이 공급업체는 Trientes에 포털이 없으므로 주문 상태를 직접 관리해야 합니다: 그들이 제공한 날짜를 기록하고 출고될 때 발송으로 표시하세요.",
     "ruleBelow": "임계값 미만",
@@ -7359,7 +7397,29 @@
       "over_limit": "{total} {orderCurrency} 금액이 회사 한도 {limit} {currency}를 초과합니다.",
       "unknown_total": "요청에 가격이 없어 한도와 비교할 수 없습니다 — 빈 가격 필드로 한도를 우회하지 못하도록 합니다.",
       "currency_mismatch": "요청 통화는 {orderCurrency}, 한도 통화는 {currency}입니다: 서로 다른 통화의 금액은 비교하지 않습니다."
-    }
+    },
+    "ruleToProducer": "패스포트의 생산자",
+    "changesHeading": "공급업체가 제안한 변경 사항",
+    "changeFromTo": "{from} → {to} {unit}",
+    "changeDropped": "라인이 제외됨",
+    "acceptChanges": "변경 사항 수락",
+    "rejectChangesHint": "수락하지 않으시겠어요? 사유를 적어 주문을 취소하거나, 아래 스레드에서 논의하세요.",
+    "changesReadOnly": "공급자가 제안한 변경 사항입니다.",
+    "changesWaitBuyer": "구매자가 변경 사항을 수락하기를 기다리는 중입니다.",
+    "proposeOpen": "변경 제안",
+    "proposeIntro": "각 항목별로 공급 가능한 수량과, 도움이 된다면 그 이유를 적어 주세요. 기존 주문을 유지하려면 항목을 비워 두고, 해당 항목을 제외하려면 0을 입력하세요. 구매자가 승인하기 전까지 주문에는 아무 변화도 없습니다.",
+    "proposeCurrent": "주문됨 {qty} {unit}",
+    "proposeSubmit": "제안 보내기",
+    "threadHeading": "스레드",
+    "threadEmpty": "아직 메시지가 없습니다.",
+    "threadPlaceholder": "이 주문의 상대방에게 메시지를 작성하세요",
+    "threadSend": "보내기",
+    "threadNoPortal": "이 공급자는 플랫폼에 캐비닛이 없어 여기서 메시지를 읽을 사람이 없습니다 — 전화나 이메일로 연락하세요.",
+    "threadClosed": "주문이 종료되었습니다: 스레드는 읽기 전용입니다.",
+    "proposeNotePlaceholder": "도움이 된다면 이유",
+    "changesHeadingSelf": "귀하의 항목별 제안",
+    "sideBuyerLabel": "구매자",
+    "sideSupplierLabel": "공급자"
   },
   "cabinetInterests": {
     "title": "관심사와 경로",
@@ -10556,5 +10616,44 @@
       "failed": "저장할 수 없습니다."
     },
     "archivedNote": "보관됨: 더 이상 제공되지 않으며, 회사 기본값과 카테고리 할당이 초기화되었습니다. 복원해도 돌아오지 않습니다 — 필요하면 다시 설정하세요."
+  },
+  "cabinetProductSupply": {
+    "title": "구매",
+    "asProducer": "이 품목에 대해 구매자가 귀하에게 넣은 주문과 각 주문의 스레드입니다.",
+    "asBuyer": "이 품목의 생산자에게 귀하가 넣은 주문과 각 주문의 스레드입니다.",
+    "producerHeading": "생산자",
+    "priceNow": "적용 중인 가격: {price} {currency} / {unit}",
+    "priceNone": "생산자가 아직 귀하에게 도매가를 제시하지 않았습니다 — 가격 없이 주문이 생성되며, 가격은 생산자와 협의하세요.",
+    "qty": "수량",
+    "warehouse": "배송지",
+    "warehouseNone": "아직 미정",
+    "orderSubmit": "생산자에게 주문",
+    "orderHint": "주문은 초안으로 생성됩니다: 귀하가 전송하기 전에는 아무것도 보내지지 않습니다. 결제는 플랫폼 밖에서 진행됩니다.",
+    "historyHeading": "이 품목에 대한 주문",
+    "historyEmpty": "이 품목에 대한 주문이 아직 없습니다.",
+    "qtyLine": "{qty} {unit}",
+    "receivedLine": "수령 {qty}",
+    "changesWaiting": "변경 제안됨",
+    "noProducer": {
+      "no_producer": "이 제품 여권의 생산자로 등록한 사람이 없어 주문할 생산자가 없습니다. 공급 섹션에서 귀하의 자체 공급업체를 사용하세요.",
+      "self_producer": "이 패스포트의 생산자입니다 — 사업체는 자신에게 주문할 수 없습니다.",
+      "producer_unavailable": "이 패스포트의 생산자가 지금은 등록되어 있지 않아 주문을 받을 사람이 없습니다."
+    },
+    "error": {
+      "unauth": "먼저 로그인하세요.",
+      "forbidden": "여기에서 공급을 다룰 권한이 없습니다.",
+      "product_unknown": "해당 패스포트는 더 이상 존재하지 않습니다.",
+      "qty_invalid": "수량을 숫자로 입력하세요.",
+      "warehouse_out_of_scope": "해당 창고는 소유하지 않았거나 권한 범위에 없습니다.",
+      "no_producer": "이 패스포트에는 플랫폼에 등록된 생산자가 없습니다.",
+      "self_producer": "이 패스포트의 생산자입니다 — 사업체는 자신에게 주문할 수 없습니다.",
+      "producer_unavailable": "생산자가 지금은 등록되어 있지 않아 주문을 받을 사람이 없습니다.",
+      "supplier_failed": "생산자를 공급처로 추가할 수 없습니다. 다시 시도하세요.",
+      "duplicate_product": "이 품목은 해당 생산자에게 보내는 내 초안 주문에 이미 있습니다.",
+      "too_many_lines": "해당 초안 주문은 이미 최대 항목 수에 도달했습니다.",
+      "too_many_open": "열려 있는 주문이 너무 많습니다.",
+      "daily_limit": "오늘 주문이 너무 많습니다. 내일 다시 시도하세요.",
+      "failed": "저장할 수 없습니다. 다시 시도하세요."
+    }
   }
 }

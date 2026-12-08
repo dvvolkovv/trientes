@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { Prisma } from "@prisma/client";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
-import { wholesalePriceForSupply } from "@/lib/products/wholesale-read";
+import { listedPriceFor } from "@/lib/supply/line-price";
 import { editorCompany, type CompanyGate } from "@/lib/products/editor-company";
 import { can, parsePermissions, permissionsFor, pointScopeAllows } from "@/lib/company-team/permissions";
 import { logCompanyAction } from "@/lib/company-team/journal";
@@ -13,6 +13,7 @@ import { applyDeltas } from "@/lib/warehouse/apply";
 import { companyOwners, notifySupplyEvent, supplyManagers } from "@/lib/supply/notify";
 import { approvalCheck, isSupplyScope, type DraftReason } from "@/lib/supply/reorder";
 import { parseDocs, type SupplyDoc } from "@/lib/supply/docs";
+import { PRODUCER_TARGET } from "@/lib/supply/select";
 import {
   DAILY_ORDERS,
   MAX_OPEN_ORDERS,
@@ -347,12 +348,15 @@ export async function addOrderLine(orderId: string, input: LineFormInput) {
       where: { id: ctx.order.companyId },
       select: { countryCode: true },
     });
-    listed = await wholesalePriceForSupply({
+    listed = await listedPriceFor({
       productId: product.id,
       buyerCompanyId: ctx.order.companyId,
       supplierCompanyId: ctx.order.supplierCompanyId,
       qty,
       country: buyerCountry?.countryCode ?? null,
+      // Валюта прайса обязана совпасть с валютой документа: иначе строка «6 USD по
+      // прайсу» говорила бы о цене производителя 6 EUR (поймано живым прогоном EW).
+      orderCurrency: ctx.order.currency,
     });
   }
 
@@ -944,15 +948,24 @@ export async function saveReorderRule(companyId: string, input: ReorderFormInput
   const packSize = parsePackSize(input.packSize);
   if (packSize === "invalid") return fail("pack_invalid");
   const count = await prisma.reorderRule.count({ where: { companyId } });
-  const v = validateReorderRule({ minQty, targetQty, supplierId: input.supplierId }, { count });
+  // Адресат двух видов: названный поставщик или производитель паспорта, которого
+  // называет сам паспорт (слайс EW, ТЗ 15.5: «группируются по производителю (владельцу
+  // паспорта) или поставщику»).
+  const toProducer = input.supplierId === PRODUCER_TARGET;
+  const v = validateReorderRule(
+    { minQty, targetQty, supplierId: toProducer ? null : input.supplierId, toProducer },
+    { count },
+  );
   if (!v.ok) return fail(v.reason);
 
   const [product, supplier] = await Promise.all([
     prisma.product.findFirst({ where: { id: input.productId, deletedAt: null }, select: { id: true, name: true } }),
-    prisma.supplier.findFirst({ where: { id: input.supplierId!, companyId, archivedAt: null }, select: { id: true } }),
+    toProducer
+      ? Promise.resolve(null)
+      : prisma.supplier.findFirst({ where: { id: input.supplierId!, companyId, archivedAt: null }, select: { id: true } }),
   ]);
   if (!product) return fail("product_unknown");
-  if (!supplier) return fail("supplier_unknown");
+  if (!toProducer && !supplier) return fail("supplier_unknown");
 
   await prisma.reorderRule.upsert({
     where: { warehouseId_productId: { warehouseId, productId: product.id } },
@@ -960,14 +973,16 @@ export async function saveReorderRule(companyId: string, input: ReorderFormInput
       companyId,
       warehouseId,
       productId: product.id,
-      supplierId: supplier.id,
+      supplierId: supplier?.id ?? null,
+      toProducer,
       minQty: new Prisma.Decimal(minQty),
       targetQty: new Prisma.Decimal(targetQty),
       leadTimeDays,
       packSize: packSize === null ? null : new Prisma.Decimal(packSize),
     },
     update: {
-      supplierId: supplier.id,
+      supplierId: supplier?.id ?? null,
+      toProducer,
       minQty: new Prisma.Decimal(minQty),
       targetQty: new Prisma.Decimal(targetQty),
       leadTimeDays,
@@ -979,7 +994,7 @@ export async function saveReorderRule(companyId: string, input: ReorderFormInput
     actorUserId: userId,
     action: "REORDER_RULE_SAVED",
     subject: product.name,
-    meta: { minQty, targetQty, leadTimeDays, packSize },
+    meta: { minQty, targetQty, leadTimeDays, packSize, toProducer },
   });
   touch(companyId);
   return { ok: true as const };

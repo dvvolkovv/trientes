@@ -9,6 +9,8 @@ import { passportMembership } from "@/lib/products/editor-company";
 import { canInviteMembers } from "@/lib/products/members";
 import { readProductInvites, readProductMembers } from "@/lib/products/member-read";
 import { readLiveApprovers } from "@/lib/products/approval-read";
+import { supplyChannelActor } from "@/lib/supply/passport";
+import { buyerGrounds } from "@/lib/supply/passport-read";
 import { insightsActor } from "@/lib/products/insights";
 import { MembersManager } from "@/components/product/members-manager";
 import { MemberSelfBlock } from "@/components/product/member-self";
@@ -162,6 +164,23 @@ export default async function CompanyProductEditor({
         canSeeProducts: canSeeSection(permissions, "products"),
         canSeePricing: canSeeSection(permissions, "pricing"),
       })
+    : null;
+  // Вкладка «Закупки» паспорта (слайс EW, ТЗ WPP 15.5 п. 4): её видят **только** стюард
+  // паспорта и предприятие с основанием покупать или с заказом по этой позиции.
+  const supplyActor = product
+    ? await (async () => {
+        const grounds = await buyerGrounds({
+          productId: product.id,
+          companyId: company.id,
+          ownerCompanyId: product.ownerCompanyId,
+        });
+        return supplyChannelActor(product, {
+          companyId: company.id,
+          canSeeSupply: canSeeSection(permissions, "supply"),
+          hasBuyingGround: grounds.hasBuyingGround,
+          hasOrders: grounds.hasOrders,
+        });
+      })()
     : null;
   // Чужой черновик этот экран не показывает вовсе: иначе его имя светилось бы в
   // хлебных крошках, хотя снаружи паспорта нет (слайс DH).
@@ -1022,6 +1041,24 @@ export default async function CompanyProductEditor({
             className="mt-3 inline-block text-[13px] underline"
           >
             {t("insights.open")}
+          </Link>
+        </section>
+      ) : null}
+
+      {/* Закупки по этой позиции (слайс EW, ТЗ WPP 15.5 п. 4) — указатель на свою
+          страницу: паспорт это канал связи с производителем, и история заказов с
+          перепиской живёт там, а не в форме правки. */}
+      {product && supplyActor ? (
+        <section className="mt-10 border border-hairline rounded-lg p-4">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("supply.heading")}</h2>
+          <p className="text-[13px] text-muted">
+            {supplyActor === "PRODUCER" ? t("supply.producer") : t("supply.buyer")}
+          </p>
+          <Link
+            href={`/${locale}/cabinet/companies/${company.id}/products/${product.id}/supply`}
+            className="mt-3 inline-block text-[13px] underline"
+          >
+            {t("supply.open")}
           </Link>
         </section>
       ) : null}

@@ -226,6 +226,7 @@ model User {
   supplyOrdersApprovals    SupplyOrder[]            @relation("SupplyOrderApprovalBy")
   supplyOrdersApproved     SupplyOrder[]            @relation("SupplyOrderApprovedBy")
   supplyResponsible        SupplyResponsible[]
+  supplyMessages           SupplyOrderMessage[]     @relation("SupplyMessageAuthor")
   payLinksSet              CompanyPayLink[]         @relation("PayLinkInstaller")
   payLinkChanges           CompanyPayLinkChange[]   @relation("PayLinkChangeActor")
   payLinkPending           CompanyPayLinkPending[]  @relation("PayLinkPendingRequester")
@@ -4076,6 +4077,12 @@ model SupplyOrder {
   shippedAt   DateTime?
   closedAt    DateTime?
 
+  /// Производитель (или поставщик с порталом) предложил изменения по позициям и сроку
+  /// (ТЗ WPP 15.5 п. 4: «подтверждает, **меняет** или отклоняет позиции и сроки», слайс
+  /// EW). Это предложение, а не правка: количество заказа меняет только принятие
+  /// покупателя — иначе чужое предприятие пишет в наш документ (правило BI).
+  changesProposedAt DateTime?
+
   createdById String?
   createdBy   User?   @relation("SupplyOrderAuthor", fields: [createdById], references: [id], onDelete: SetNull)
 
@@ -4101,7 +4108,8 @@ model SupplyOrder {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  lines SupplyOrderLine[]
+  lines    SupplyOrderLine[]
+  messages SupplyOrderMessage[]
 
   @@index([companyId, status])
   @@index([supplierId, status])
@@ -4144,12 +4152,54 @@ model SupplyOrderLine {
   suggestedQty  Decimal? @db.Decimal(18, 3)
   suggestReason Json?
 
+  /// Что по этой строке даёт поставщик (слайс EW). Ноль значит «этой позиции не будет», и
+  /// принятие такую строку удаляет: ноль в количестве заказа означал бы заказ на ноль
+  /// (правило BD). Пусто — поставщик о строке ничего не сказал.
+  supplierQty  Decimal? @db.Decimal(18, 3)
+  supplierNote String?
+
   createdAt DateTime @default(now())
 
   movements StockMovement[] @relation("MovementSupplyLine")
 
   @@index([orderId])
   @@index([productId])
+}
+
+enum SupplySide {
+  BUYER
+  SUPPLIER
+}
+
+/// Переписка по заказу (ТЗ WPP 15.5 п. 4: «вся переписка и история заказов по позиции
+/// видны во вкладке «Закупки» паспорта»), слайс EW.
+///
+/// Нитка висит на **заказе**, а не на паспорте: у неё есть предмет, две стороны и конец,
+/// а заказ уже ограничен ровно двумя предприятиями сделки — значит «только этому
+/// предприятию и производителю» выполняется по построению. Общей нитки «покупатель ↔
+/// производитель» без документа не заводим: это чат, от которого отказался BP.
+///
+/// Непрочитанное считается **по стороне**, а не по человеку (решения AO и BQ):
+/// предприятие отвечает одним голосом, и первый прочитавший гасит значок смене.
+model SupplyOrderMessage {
+  id      String      @id @default(cuid())
+  orderId String
+  order   SupplyOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  side SupplySide
+
+  /// Автор снимается, а не каскадит: уход сотрудника не стирает сказанное (правило BE).
+  authorId String?
+  author   User?   @relation("SupplyMessageAuthor", fields: [authorId], references: [id], onDelete: SetNull)
+
+  body String @db.Text
+
+  readByBuyerAt    DateTime?
+  readBySupplierAt DateTime?
+
+  createdAt DateTime @default(now())
+
+  @@index([orderId, createdAt])
 }
 
 /// Правило автозаказа: порог на паре «склад × товар». Поставщик обязателен — заявку
@@ -4199,8 +4249,16 @@ model ReorderRule {
   productId   String
   product     Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
 
-  supplierId String
-  supplier   Supplier @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+  /// Адресат заявки. Пусто допустимо только вместе с `toProducer`: правило без адресата
+  /// это сигнал, которого мы не шлём (решение BI).
+  supplierId String?
+  supplier   Supplier? @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+
+  /// Заказывать у производителя паспорта (ТЗ WPP 15.5: «позиции группируются по
+  /// производителю (владельцу паспорта) или поставщику», слайс EW). Адресата называет сам
+  /// паспорт, и он разный у разных позиций, поэтому это флаг, а не вторая связь: строку
+  /// поставщика прогон находит или заводит сам.
+  toProducer Boolean @default(false)
 
   minQty    Decimal @db.Decimal(18, 3)
   targetQty Decimal @db.Decimal(18, 3)

@@ -4071,6 +4071,26 @@
       "autodraft": {
         "subject": "Stok tükenmek üzere",
         "body": "{company}: stok eşik değerin altına düştü, bu yüzden sizi bekleyen bir taslak satın alma siparişi var. Hiçbir şey gönderilmedi — gözden geçirip kendiniz gönderin."
+      },
+      "approval": {
+        "subject": "Bir satın alma siparişi onayınızı gerektiriyor",
+        "body": "{company}: bir satın alma siparişi onay limitinin üstünde, bu yüzden sizi bekliyor. Henüz tedarikçiye hiçbir şey gönderilmedi."
+      },
+      "approval_declined": {
+        "subject": "Satın alma siparişi onaylanmadı",
+        "body": "{company}: sahibi satın alma siparişini onaylamadı. Nedeni aşağıda."
+      },
+      "changes": {
+        "subject": "Tedarikçi değişiklikler önerdi",
+        "body": "{company}: tedarikçi siparişiniz için farklı miktarlar ya da başka bir tarih önerdi. Açıp değişiklikleri kabul edin veya siparişi iptal edin."
+      },
+      "changes_accepted": {
+        "subject": "Alıcı değişikliklerinizi kabul etti",
+        "body": "{company} önerdiğiniz değişiklikleri kabul etti. Sipariş onaylandı."
+      },
+      "message": {
+        "subject": "Satın alma siparişi hakkında yeni mesaj",
+        "body": "{company} bir satın alma siparişi hakkında yazdı."
       }
     },
     "chat": {
@@ -6268,6 +6288,12 @@
         "forbidden": "Burada fiyat belirleme yetkiniz yok.",
         "failed": "Kaydedilemedi. Tekrar deneyin."
       }
+    },
+    "supply": {
+      "heading": "Satın alma",
+      "producer": "Bu pozisyon için alıcıların size verdiği siparişler ve her biri için ileti dizisi.",
+      "buyer": "Bu pozisyonu üreticisinden sipariş edin ve siparişleri ile ileti dizisini görün.",
+      "open": "Satın almayı aç"
     }
   },
   "scanner": {
@@ -6910,7 +6936,11 @@
       "ORDER_APPROVAL_REQUESTED": "Satın alma talebi onaya gönderildi",
       "ORDER_APPROVED": "Satın alma talebi onaylandı ve gönderildi",
       "ORDER_APPROVAL_DECLINED": "Satın alma talebi onaylanmadı",
-      "ORDER_SUGGESTION_APPLIED": "Önerilen miktar uygulandı"
+      "ORDER_SUGGESTION_APPLIED": "Önerilen miktar uygulandı",
+      "ORDER_FROM_PASSPORT": "Pasaport üzerinden üreticiden sipariş verdi",
+      "ORDER_CHANGES_PROPOSED": "Satın alma siparişine değişiklikler önerdi",
+      "ORDER_CHANGES_ACCEPTED": "Tedarikçinin değişikliklerini kabul etti",
+      "ORDER_MESSAGE_SENT": "Satın alma siparişi hakkında yazdı"
     }
   },
   "cabinetTasks": {
@@ -7154,7 +7184,7 @@
     "newOrder": "Yeni satın alma siparişi",
     "needSupplier": "Önce bir tedarikçi ekleyin — bir siparişin gönderileceği birine ihtiyacı var",
     "incomingHeading": "Bize gelen siparişler",
-    "incomingIntro": "Sizi tedarikçi olarak listeleyen işletmeler. Teslimat tarihini onaylayın, reddedin veya ürünleri gönderildi olarak işaretleyin.",
+    "incomingIntro": "Sizi tedarikçi olarak listeleyen işletmeler. Teslimat tarihini onaylayın, reddedin veya malları sevk edildi olarak işaretleyin.",
     "autoDrafted": "otomatik olarak taslaklandı",
     "lineCount": "Öğeler: {count}",
     "etaConfirmed": "Tedarikçi onayladı: {date}",
@@ -7177,7 +7207,7 @@
     "supplierName": "Ad",
     "portalCompany": "Trientes'te işletme",
     "portalNone": "Trientes'te değil",
-    "portalHint": "Kendisi de Trientes'te bir işletme olan tedarikçi bir portal alır: siparişiniz onların kendi panelinde açılır ve tarihi orada onaylarlar. Diğerleri için sipariş sizin belgeniz olarak kalır.",
+    "portalHint": "Tedarikçinin kendisi de Trientes'te bir işletmeyse bir portalı olur: siparişiniz onların kendi panelinde açılır ve tarihi orada onaylarlar. Diğer herkes için sipariş sizin belgeniz olarak kalır.",
     "contactName": "İrtibat kişisi",
     "email": "E-posta",
     "phone": "Telefon",
@@ -7251,9 +7281,9 @@
       "name_required": "Tedarikçiye bir ad verin.",
       "name_long": "Ad çok uzun.",
       "email_invalid": "Bu e-posta adresi doğru görünmüyor.",
-      "self_supplier": "Bir işletme kendi tedarikçisi olamaz — kendi depolarınız arasında mal taşımak bir transferdir.",
+      "self_supplier": "Bir işletme kendi tedarikçisi olamaz — kendi depolarınız arasındaki mal hareketi bir transferdir.",
       "too_many": "Sınıra ulaştınız.",
-      "portal_company_unknown": "O işletme listede değil, bu yüzden siparişinizi alacak bir portalı yok.",
+      "portal_company_unknown": "Bu işletme listelenmemiş, bu yüzden siparişinizi alacak bir portalı yok.",
       "supplier_has_orders": "Bu tedarikçinin hala açık siparişleri var.",
       "supplier_unknown": "Bir tedarikçi seçin.",
       "supplier_required": "Otomatik sipariş kuralı bir tedarikçi gerektirir: isteği gönderecek kimse yok.",
@@ -7269,7 +7299,7 @@
       "duplicate_product": "Bu ürün zaten siparişte — satırını değiştirin.",
       "product_unknown": "Bir ürün seçin.",
       "no_lines": "Göndermeden önce en az bir kalem ekleyin.",
-      "not_listed": "İşletmeniz henüz listede değil, bu yüzden burada diğer işletmelere sipariş gönderemez.",
+      "not_listed": "İşletmeniz henüz listelenmemiş, bu yüzden burada diğer işletmelere sipariş gönderemez.",
       "not_allowed": "Bu adım bu aşamada mevcut değil.",
       "not_shipped": "Malları yalnızca tedarikçi onları sevk edildi olarak işaretledikten sonra alabilirsiniz.",
       "reason_required": "Bir neden yazın — en az üç karakter.",
@@ -7295,7 +7325,15 @@
       "limit_invalid": "Limit sıfırdan büyük bir tutar olmalı; kaldırmak için alanı boş bırakın.",
       "currency_invalid": "Limitin para birimini seçin.",
       "not_pending": "Bu istek onay beklemiyor.",
-      "no_suggestion": "Bu satırda öneri yok."
+      "no_suggestion": "Bu satırda öneri yok.",
+      "nothing_proposed": "En az bir satır için bir miktar belirtin.",
+      "all_zero": "Her satırda sıfır girmek, reddetme anlamına gelir — bunun yerine siparişi bir gerekçeyle reddedin.",
+      "line_unknown": "Bu siparişte o satır yok.",
+      "body_required": "Önce bir şey yazın.",
+      "no_producer": "Bu pasaportun platformda bir üreticisi yok.",
+      "self_producer": "Bu pasaportun üreticisi sizsiniz — bir işletme kendisinden sipariş veremez.",
+      "producer_unavailable": "Üretici şu anda listelenmiyor, bu yüzden siparişi alacak kimse yok.",
+      "supplier_failed": "Üretici tedarikçi olarak eklenemedi. Tekrar deneyin."
     },
     "selfDrivenHint": "Bu tedarikçinin Trientes'te bir portalı yok, bu yüzden sipariş durumlarını kendin takip edersin: verdikleri tarihi not al ve sevkiyat yola çıktığında işaretle.",
     "ruleBelow": "eşik altında",
@@ -7359,7 +7397,29 @@
       "over_limit": "Tutar {total} {orderCurrency}, şirket limiti {limit} {currency} değerinin üzerindedir.",
       "unknown_total": "Talepte fiyatlar yok, bu yüzden limit ile karşılaştıracak bir şey yok — boş bir fiyat alanıyla limitin aşılmasına izin vermiyoruz.",
       "currency_mismatch": "Talep {orderCurrency} cinsinden, limit ise {currency} cinsinden: farklı para birimlerindeki tutarları karşılaştırmıyoruz."
-    }
+    },
+    "ruleToProducer": "Pasaportun üreticisi",
+    "changesHeading": "Tedarikçinin önerdiği değişiklikler",
+    "changeFromTo": "{from} → {to} {unit}",
+    "changeDropped": "satır çıkar",
+    "acceptChanges": "Değişiklikleri kabul et",
+    "rejectChangesHint": "Kabul etmiyor musunuz? Gerekçeyle siparişi iptal edin ya da aşağıdaki başlıkta konuşun.",
+    "changesReadOnly": "Bunlar tedarikçinin önerdiği değişiklikler.",
+    "changesWaitBuyer": "Alıcının değişiklikleri kabul etmesi bekleniyor.",
+    "proposeOpen": "Değişiklik öner",
+    "proposeIntro": "Satır başına ne kadar tedarik edebileceğinizi ve yardımcı olacaksa nedenini söyleyin. Bir satırı, sipariş edildiği gibi kalması için boş bırakın; o satırın çıktığını belirtmek için 0 yazın. Alıcı kabul edene kadar siparişte hiçbir şey değişmez.",
+    "proposeCurrent": "sipariş edilen {qty} {unit}",
+    "proposeSubmit": "Öneriyi gönder",
+    "threadHeading": "Başlık",
+    "threadEmpty": "Henüz mesaj yok.",
+    "threadPlaceholder": "Bu siparişin karşı tarafına yazın",
+    "threadSend": "Gönder",
+    "threadNoPortal": "Bu tedarikçinin platformda panosu yok, bu yüzden burada mesajı okuyacak kimse yok — onları arayın ya da e‑posta gönderin.",
+    "threadClosed": "Sipariş kapalı: başlık salt okunur.",
+    "proposeNotePlaceholder": "yardımcı olacaksa neden",
+    "changesHeadingSelf": "Satırlardaki teklifiniz",
+    "sideBuyerLabel": "Alıcı",
+    "sideSupplierLabel": "Tedarikçi"
   },
   "cabinetInterests": {
     "title": "İlgi alanları ve rotalar",
@@ -10556,5 +10616,44 @@
       "failed": "Kaydedilemedi."
     },
     "archivedNote": "Arşivlendi: artık sunulmuyor ve şirket varsayılanı ile kategori atamaları temizlendi. Geri yüklemek bunları geri getirmez — ihtiyacınız varsa yeniden ayarlayın."
+  },
+  "cabinetProductSupply": {
+    "title": "Satın alma",
+    "asProducer": "Alıcıların bu pozisyon için size verdiği siparişler ve her biriyle ilgili ileti dizisi.",
+    "asBuyer": "Bu pozisyon için üreticisine verdiğiniz siparişler ve her biriyle ilgili ileti dizisi.",
+    "producerHeading": "Üretici",
+    "priceNow": "Geçerli fiyat: {price} {currency} / {unit}",
+    "priceNone": "Üreticinin sizin için henüz bir toptan fiyatı yok — sipariş fiyatsız olur ve fiyatı onlarla anlaşırsınız.",
+    "qty": "Miktar",
+    "warehouse": "Teslim yeri",
+    "warehouseNone": "Henüz belirlenmedi",
+    "orderSubmit": "Üreticiden sipariş ver",
+    "orderHint": "Sipariş taslak olarak oluşturulur: siz göndermedikçe hiçbir şey gönderilmez. Ödeme platform dışında gerçekleşir.",
+    "historyHeading": "Bu pozisyon için siparişler",
+    "historyEmpty": "Bu pozisyon için henüz sipariş yok.",
+    "qtyLine": "{qty} {unit}",
+    "receivedLine": "alındı {qty}",
+    "changesWaiting": "önerilen değişiklikler",
+    "noProducer": {
+      "no_producer": "Bu pasaportun üreticisi olarak kimse sahiplenmedi; bu yüzden sipariş verilecek bir üretici yok. Tedarik bölümünde kendi tedarikçinizi kullanın.",
+      "self_producer": "Bu pasaportun üreticisi sizsiniz — bir işletme kendisinden sipariş veremez.",
+      "producer_unavailable": "Bu pasaportun üreticisi şu anda listelenmiyor, bu yüzden bir siparişi alacak kimse yok."
+    },
+    "error": {
+      "unauth": "Önce oturum açın.",
+      "forbidden": "Burada tedarikle çalışmaya yetkiniz yok.",
+      "product_unknown": "Bu pasaport artık yok.",
+      "qty_invalid": "Miktarı sayı olarak girin.",
+      "warehouse_out_of_scope": "Bu depo sizin değil veya yetki alanınızda değil.",
+      "no_producer": "Bu pasaportun platformda bir üreticisi yok.",
+      "self_producer": "Bu pasaportun üreticisi sizsiniz — bir işletme kendisinden sipariş veremez.",
+      "producer_unavailable": "Üretici şu anda listede değil, bu yüzden siparişi alacak kimse yok.",
+      "supplier_failed": "Üretici tedarikçi olarak eklenemedi. Tekrar deneyin.",
+      "duplicate_product": "Bu kalem zaten o üreticiye yönelik taslak siparişinizde.",
+      "too_many_lines": "Bu taslak sipariş zaten alabileceği en fazla satır sayısına ulaştı.",
+      "too_many_open": "Çok fazla açık siparişiniz var.",
+      "daily_limit": "Bugün çok fazla sipariş var. Yarın tekrar deneyin.",
+      "failed": "Kaydedilemedi. Tekrar deneyin."
+    }
   }
 }

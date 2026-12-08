@@ -4071,6 +4071,26 @@
       "autodraft": {
         "subject": "Stock is running low",
         "body": "{company}: stock dropped below the threshold, so a draft purchase order is waiting for you. Nothing was sent — review it and send it yourself."
+      },
+      "approval": {
+        "subject": "A purchase order needs your approval",
+        "body": "{company}: a purchase order is above the approval limit, so it is waiting for you. Nothing was sent to the supplier yet."
+      },
+      "approval_declined": {
+        "subject": "Purchase order not approved",
+        "body": "{company}: the owner did not approve the purchase order. The reason is below."
+      },
+      "changes": {
+        "subject": "The supplier proposed changes",
+        "body": "{company}: the supplier proposed other quantities or another date for your order. Open it and accept the changes, or cancel the order."
+      },
+      "changes_accepted": {
+        "subject": "The buyer accepted your changes",
+        "body": "{company} accepted the changes you proposed. The order is confirmed."
+      },
+      "message": {
+        "subject": "New message about a purchase order",
+        "body": "{company} wrote about a purchase order."
       }
     },
     "chat": {
@@ -6268,6 +6288,12 @@
         "forbidden": "You do not have the right to set prices here.",
         "failed": "Could not save. Try again."
       }
+    },
+    "supply": {
+      "heading": "Purchasing",
+      "producer": "Orders buyers placed with you for this position, with the thread on each.",
+      "buyer": "Order this position from its producer and see the orders and thread.",
+      "open": "Open purchasing"
     }
   },
   "scanner": {
@@ -6910,7 +6936,11 @@
       "ORDER_APPROVAL_REQUESTED": "Purchase request sent for approval",
       "ORDER_APPROVED": "Purchase request approved and sent",
       "ORDER_APPROVAL_DECLINED": "Purchase request not approved",
-      "ORDER_SUGGESTION_APPLIED": "Suggested quantity applied"
+      "ORDER_SUGGESTION_APPLIED": "Suggested quantity applied",
+      "ORDER_FROM_PASSPORT": "Ordered from the producer via the passport",
+      "ORDER_CHANGES_PROPOSED": "Proposed changes to a purchase order",
+      "ORDER_CHANGES_ACCEPTED": "Accepted the supplier's changes",
+      "ORDER_MESSAGE_SENT": "Wrote about a purchase order"
     }
   },
   "cabinetTasks": {
@@ -7295,7 +7325,15 @@
       "limit_invalid": "The limit is an amount greater than zero; leave the field empty to remove it.",
       "currency_invalid": "Pick the currency of the limit.",
       "not_pending": "This request is not waiting for approval.",
-      "no_suggestion": "There is no suggestion on this line."
+      "no_suggestion": "There is no suggestion on this line.",
+      "nothing_proposed": "Name a quantity for at least one line.",
+      "all_zero": "Zero on every line is a refusal — decline the order with a reason instead.",
+      "line_unknown": "That line is not in this order.",
+      "body_required": "Write something first.",
+      "no_producer": "This passport has no producer on the platform.",
+      "self_producer": "You are the producer of this passport — a business cannot order from itself.",
+      "producer_unavailable": "The producer is not listed right now, so there is nobody to receive the order.",
+      "supplier_failed": "Could not add the producer as a supplier. Try again."
     },
     "selfDrivenHint": "This supplier has no portal on Trientes, so you keep the order's statuses yourself: write down the date they gave you and mark the shipment when it leaves.",
     "ruleBelow": "below threshold",
@@ -7359,7 +7397,29 @@
       "over_limit": "The amount {total} {orderCurrency} is above the company limit of {limit} {currency}.",
       "unknown_total": "The request has no prices, so there is nothing to compare with the limit — we do not let a limit be bypassed by an empty price field.",
       "currency_mismatch": "The request is in {orderCurrency} and the limit is in {currency}: we do not compare amounts in different currencies."
-    }
+    },
+    "ruleToProducer": "Producer of the passport",
+    "changesHeading": "Changes proposed by the supplier",
+    "changeFromTo": "{from} → {to} {unit}",
+    "changeDropped": "line drops out",
+    "acceptChanges": "Accept the changes",
+    "rejectChangesHint": "Not accepting? Cancel the order with a reason, or talk it over in the thread below.",
+    "changesReadOnly": "These are the changes the supplier proposed.",
+    "changesWaitBuyer": "Waiting for the buyer to accept the changes.",
+    "proposeOpen": "Propose changes",
+    "proposeIntro": "Say how much you can supply per line, and why if it helps. Leave a line empty to keep it as ordered; type 0 to say that line drops out. Nothing changes in the order until the buyer accepts.",
+    "proposeCurrent": "ordered {qty} {unit}",
+    "proposeSubmit": "Send the proposal",
+    "threadHeading": "Thread",
+    "threadEmpty": "No messages yet.",
+    "threadPlaceholder": "Write to the other side of this order",
+    "threadSend": "Send",
+    "threadNoPortal": "This supplier has no cabinet on the platform, so there is nobody here to read a message — call or email them.",
+    "threadClosed": "The order is closed: the thread is read-only.",
+    "proposeNotePlaceholder": "why, if it helps",
+    "changesHeadingSelf": "Your proposal on the lines",
+    "sideBuyerLabel": "Buyer",
+    "sideSupplierLabel": "Supplier"
   },
   "cabinetInterests": {
     "title": "Interests and routes",
@@ -10556,5 +10616,44 @@
       "failed": "Could not save."
     },
     "archivedNote": "Archived: it is no longer offered, and its company default and category assignments were cleared. Restoring does not bring them back — set them again if you need them."
+  },
+  "cabinetProductSupply": {
+    "title": "Purchasing",
+    "asProducer": "Orders that buyers placed with you for this position, and the thread on each of them.",
+    "asBuyer": "Your orders for this position with its producer, and the thread on each of them.",
+    "producerHeading": "Producer",
+    "priceNow": "Price in force: {price} {currency} / {unit}",
+    "priceNone": "The producer has no wholesale price for you yet — the order goes without a price, and you agree it with them.",
+    "qty": "Quantity",
+    "warehouse": "Deliver to",
+    "warehouseNone": "Not decided yet",
+    "orderSubmit": "Order from the producer",
+    "orderHint": "The order is created as a draft: nothing is sent until you send it. Payment happens outside the platform.",
+    "historyHeading": "Orders for this position",
+    "historyEmpty": "No orders for this position yet.",
+    "qtyLine": "{qty} {unit}",
+    "receivedLine": "received {qty}",
+    "changesWaiting": "changes proposed",
+    "noProducer": {
+      "no_producer": "Nobody has claimed this passport as its producer, so there is no producer to order from. Use your own supplier in the Supply section.",
+      "self_producer": "You are the producer of this passport — a business cannot order from itself.",
+      "producer_unavailable": "The producer of this passport is not listed right now, so there is nobody to receive an order."
+    },
+    "error": {
+      "unauth": "Sign in first.",
+      "forbidden": "You do not have the right to work with supply here.",
+      "product_unknown": "That passport is gone.",
+      "qty_invalid": "Enter the quantity as a number.",
+      "warehouse_out_of_scope": "That warehouse is not yours or not in your scope.",
+      "no_producer": "This passport has no producer on the platform.",
+      "self_producer": "You are the producer of this passport — a business cannot order from itself.",
+      "producer_unavailable": "The producer is not listed right now, so there is nobody to receive the order.",
+      "supplier_failed": "Could not add the producer as a supplier. Try again.",
+      "duplicate_product": "This position is already in your draft order to that producer.",
+      "too_many_lines": "That draft order already has as many lines as it can hold.",
+      "too_many_open": "You have too many open orders.",
+      "daily_limit": "Too many orders today. Try again tomorrow.",
+      "failed": "Could not save. Try again."
+    }
   }
 }

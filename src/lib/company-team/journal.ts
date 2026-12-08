@@ -161,6 +161,12 @@ export const COMPANY_ACTIONS = [
   "ORDER_APPROVED",
   "ORDER_APPROVAL_DECLINED",
   "ORDER_SUGGESTION_APPLIED",
+  // Слайс EW (ТЗ WPP 15.5 п. 4): паспорт как канал закупки — заявка производителю,
+  // его предложение по позициям и переписка по заказу.
+  "ORDER_FROM_PASSPORT",
+  "ORDER_CHANGES_PROPOSED",
+  "ORDER_CHANGES_ACCEPTED",
+  "ORDER_MESSAGE_SENT",
   // Отзыв **чужого** сообщения в общем чате (BP). Своё человек убирает молча: журнал
   // про управление, а не про разговор.
   "CHAT_MESSAGE_DELETED",

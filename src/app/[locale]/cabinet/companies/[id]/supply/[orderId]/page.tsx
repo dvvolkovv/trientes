@@ -5,10 +5,12 @@ import { getViewerCompanyById, canEditSection, canSeeSection } from "@/lib/busin
 import { pointScopeAllows } from "@/lib/company-team/permissions";
 import { readMovableProducts } from "@/lib/warehouse/read";
 import { readOrder, readOrderLineFacts } from "@/lib/supply/read";
-import { orderTotal } from "@/lib/supply/rules";
+import { orderTotal, unreadForSide } from "@/lib/supply/rules";
 import { approvalCheck } from "@/lib/supply/reorder";
 import { prisma } from "@/lib/prisma";
 import { OrderBoard } from "@/components/supply/order-board";
+import { OrderChanges } from "@/components/supply/order-changes";
+import { OrderThread } from "@/components/supply/order-thread";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 
 export const dynamic = "force-dynamic";
@@ -199,6 +201,44 @@ export default async function SupplyOrderPage({
           })),
           docs: order.docs.map((doc) => ({ name: doc.name, filename: doc.filename, side: doc.side })),
         }}
+      />
+
+      {/* Предложение поставщика по позициям и сроку (ТЗ WPP 15.5 п. 4, слайс EW):
+          количество заказа меняет только принятие покупателя — иначе чужое предприятие
+          пишет в наш документ (правило BI). */}
+      <OrderChanges
+        orderId={order.id}
+        side={isBuyer ? "BUYER" : "SUPPLIER"}
+        manage={manage}
+        status={order.status}
+        hasPortal={Boolean(order.supplierCompanyId)}
+        changesProposed={order.changesProposedAt !== null}
+        lines={order.lines.map((l) => ({
+          id: l.id,
+          productName: l.productName,
+          qty: l.qty,
+          unit: l.unit,
+          supplierQty: l.supplierQty,
+          supplierNote: l.supplierNote,
+        }))}
+      />
+
+      {/* Переписка по заказу (слайс EW). Непрочитанное считается по стороне: предприятие
+          отвечает одним голосом, и первый прочитавший гасит значок смене (AO, BQ). */}
+      <OrderThread
+        orderId={order.id}
+        side={isBuyer ? "BUYER" : "SUPPLIER"}
+        manage={manage}
+        status={order.status}
+        hasPortal={Boolean(order.supplierCompanyId)}
+        unread={unreadForSide(order.messages, isBuyer ? "BUYER" : "SUPPLIER")}
+        messages={order.messages.map((m) => ({
+          id: m.id,
+          side: m.side,
+          authorLabel: m.authorLabel,
+          body: m.body,
+          createdAt: m.createdAt.toISOString(),
+        }))}
       />
     </main>
   );

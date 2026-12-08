@@ -29,6 +29,10 @@ export const DAILY_ORDERS = 100;
 export const MAX_ORDER_LINES = 50;
 export const MAX_REORDER_RULES = 500;
 export const MAX_ORDER_DOCS = 20;
+/** Реплик на заказ: нитка живёт столько, сколько сделка, а не вечно. */
+export const MAX_ORDER_MESSAGES = 200;
+/** Реплика — публичного в ней ничего нет, поэтому та же мера, что у заметки заказа. */
+export const MESSAGE_CHARS = 2000;
 export const NAME_CHARS = 200;
 export const NOTE_CHARS = 2000;
 /** Причина отказа и отмены — не короче порога причины во всём проекте. */
@@ -215,10 +219,13 @@ export type ReorderReason = "qty_invalid" | "target_not_above_min" | "supplier_r
  * заявку на ноль, а меньшее — заявку, которая сразу снова ниже порога.
  */
 export function validateReorderRule(
-  input: { minQty: number; targetQty: number; supplierId: string | null },
+  input: { minQty: number; targetQty: number; supplierId: string | null; toProducer?: boolean },
   ctx: { count: number },
 ): Ok | Bad<ReorderReason> {
-  if (!input.supplierId) return { ok: false, reason: "supplier_required" };
+  // Адресат обязателен, но он бывает двух видов: названный поставщик или производитель
+  // паспорта, которого называет сам паспорт (слайс EW). Правило без адресата это сигнал,
+  // которого мы не шлём (решение BI).
+  if (!input.supplierId && !input.toProducer) return { ok: false, reason: "supplier_required" };
   if (!Number.isFinite(input.minQty) || input.minQty < 0) return { ok: false, reason: "qty_invalid" };
   if (!Number.isFinite(input.targetQty) || input.targetQty <= 0) return { ok: false, reason: "qty_invalid" };
   if (input.targetQty <= input.minQty) return { ok: false, reason: "target_not_above_min" };
@@ -254,4 +261,125 @@ export function supplyRights(perms: TeamPermissions): SupplyRights {
     see: can(perms, "supply", "VIEW"),
     manage: can(perms, "supply", "EDIT"),
   };
+}
+
+// ───────── Предложение производителя по позициям (ТЗ WPP 15.5 п. 4, слайс EW) ─────────
+
+/**
+ * Поставщик с порталом вправе сказать, сколько он даёт по каждой строке и к какому сроку.
+ * Это **предложение**, а не правка: количество заказа меняет только принятие покупателя —
+ * иначе чужое предприятие пишет в наш документ (дословно правило BI «остаток меняет
+ * только приёмка покупателя»).
+ *
+ * Предложить можно и после подтверждения: товара не стало неделей позже. У заказа **без
+ * портала** второй стороны не существует вовсе, и ход этот не его: покупатель правит
+ * строки сам, пока заказ в черновике.
+ */
+export function canProposeChanges(input: { status: OrderStatus; side: OrderSide; hasPortal: boolean }): boolean {
+  if (!input.hasPortal || input.side !== "SUPPLIER") return false;
+  return input.status === "SENT" || input.status === "CONFIRMED";
+}
+
+/** Принимает изменения покупатель: это его документ и его обещание заплатить. */
+export function canAcceptChanges(input: {
+  status: OrderStatus;
+  side: OrderSide;
+  changesProposed: boolean;
+}): boolean {
+  if (!input.changesProposed || input.side !== "BUYER") return false;
+  return input.status === "SENT" || input.status === "CONFIRMED";
+}
+
+/**
+ * Количество, которое называет поставщик. **Ноль допустим** и значит «этой позиции не
+ * будет»: принятие такую строку удаляет, а ноль в количестве заказа означал бы заказ на
+ * ноль (правило BD «пустое поле снимает ставку, а не пишет ноль»). Пустая строка — «о
+ * строке ничего не сказано».
+ */
+export function parseProposedQty(raw: string | null): number | null | "invalid" {
+  const text = (raw ?? "").trim().replace(",", ".");
+  if (!text) return null;
+  if (!/^\d+(\.\d{1,3})?$/.test(text)) return "invalid";
+  const value = Number(text);
+  return Number.isFinite(value) && value >= 0 ? value : "invalid";
+}
+
+export type ProposalReason = "qty_invalid" | "nothing_proposed" | "all_zero";
+
+/**
+ * Предложение целиком. Ноль по **всем** строкам — это отказ, и он отвергается вслух: у
+ * отказа есть своя кнопка с причиной, и второго пути к одному факту не заводим
+ * (правило BI).
+ */
+export function validateProposal(
+  proposed: readonly { lineId: string; qty: number | null }[],
+  ctx: { lineCount: number },
+): Ok | Bad<ProposalReason> {
+  const named = proposed.filter((p) => p.qty !== null);
+  if (named.length === 0) return { ok: false, reason: "nothing_proposed" };
+  for (const p of named) {
+    if (!Number.isFinite(p.qty as number) || (p.qty as number) < 0) return { ok: false, reason: "qty_invalid" };
+  }
+  const zeros = named.filter((p) => p.qty === 0).length;
+  // Назвал ноль по всем строкам заказа — это отказ, а не изменение.
+  if (zeros === ctx.lineCount) return { ok: false, reason: "all_zero" };
+  return { ok: true };
+}
+
+/**
+ * Что станет со строкой при принятии: ноль удаляет её (позиции не будет), названное
+ * число подменяет количество, молчание оставляет как было.
+ */
+export function applyProposal(
+  lines: readonly { id: string; qty: number; supplierQty: number | null }[],
+): { keep: { id: string; qty: number }[]; drop: string[] } {
+  const keep: { id: string; qty: number }[] = [];
+  const drop: string[] = [];
+  for (const line of lines) {
+    if (line.supplierQty === null) {
+      keep.push({ id: line.id, qty: line.qty });
+      continue;
+    }
+    if (line.supplierQty === 0) {
+      drop.push(line.id);
+      continue;
+    }
+    keep.push({ id: line.id, qty: line.supplierQty });
+  }
+  return { keep, drop };
+}
+
+// ───────────────────── Переписка по заказу (слайс EW) ─────────────────────
+
+/**
+ * Писать можно, пока заказ не закрыт: решённое репликой не открывается (правило AO). У
+ * внешнего поставщика переписки нет вовсе — второй стороны не существует, писать некому,
+ * и поле ввода было бы обманкой (правило BI).
+ */
+export function canPostMessage(input: { status: OrderStatus; hasPortal: boolean; count: number }): boolean {
+  if (!input.hasPortal) return false;
+  if (isOrderClosed(input.status)) return false;
+  return input.count < MAX_ORDER_MESSAGES;
+}
+
+export type MessageReason = "body_required" | "not_allowed" | "too_many";
+
+export function validateMessage(
+  body: string,
+  ctx: { status: OrderStatus; hasPortal: boolean; count: number },
+): Ok | Bad<MessageReason> {
+  const text = body.trim();
+  if (!text) return { ok: false, reason: "body_required" };
+  if (!ctx.hasPortal || isOrderClosed(ctx.status)) return { ok: false, reason: "not_allowed" };
+  if (ctx.count >= MAX_ORDER_MESSAGES) return { ok: false, reason: "too_many" };
+  return { ok: true };
+}
+
+/** Непрочитанное — по стороне, а не по человеку (решения AO и BQ). */
+export function unreadForSide(
+  messages: readonly { side: OrderSide; readByBuyerAt: Date | null; readBySupplierAt: Date | null }[],
+  side: OrderSide,
+): number {
+  return messages.filter((m) => m.side !== side && (side === "BUYER" ? m.readByBuyerAt : m.readBySupplierAt) === null)
+    .length;
 }

@@ -4071,6 +4071,26 @@
       "autodraft": {
         "subject": "Zásoby sa míňajú",
         "body": "{company}: zásoby klesli pod limit, preto na vás čaká návrh nákupnej objednávky. Nič nebolo odoslané — skontrolujte ho a odošlite sami."
+      },
+      "approval": {
+        "subject": "Nákupná objednávka potrebuje vaše schválenie",
+        "body": "{company}: nákupná objednávka je nad limit na schválenie, takže čaká na vás. Dodávateľovi zatiaľ nebolo nič odoslané."
+      },
+      "approval_declined": {
+        "subject": "Nákupná objednávka nebola schválená",
+        "body": "{company}: vlastník neschválil nákupnú objednávku. Dôvod je nižšie."
+      },
+      "changes": {
+        "subject": "Dodávateľ navrhol zmeny",
+        "body": "{company}: dodávateľ navrhol iné množstvá alebo iný dátum pre vašu objednávku. Otvorte ju a zmeny prijmite, alebo objednávku zrušte."
+      },
+      "changes_accepted": {
+        "subject": "Kupujúci prijal vaše zmeny",
+        "body": "{company} prijal zmeny, ktoré ste navrhli. Objednávka je potvrdená."
+      },
+      "message": {
+        "subject": "Nová správa o nákupnej objednávke",
+        "body": "{company} napísal o nákupnej objednávke."
       }
     },
     "chat": {
@@ -6268,6 +6288,12 @@
         "forbidden": "Nemáte oprávnenie nastavovať tu ceny.",
         "failed": "Nepodarilo sa uložiť. Skúste znova."
       }
+    },
+    "supply": {
+      "heading": "Nákup",
+      "producer": "Objednávky, ktoré u vás kupujúci zadali pre túto položku, s vláknom pri každej.",
+      "buyer": "Objednajte túto položku od jej výrobcu a pozrite si objednávky a vlákno.",
+      "open": "Otvoriť nákup"
     }
   },
   "scanner": {
@@ -6910,7 +6936,11 @@
       "ORDER_APPROVAL_REQUESTED": "Žiadosť o nákup odoslaná na schválenie",
       "ORDER_APPROVED": "Žiadosť o nákup schválená a odoslaná",
       "ORDER_APPROVAL_DECLINED": "Žiadosť o nákup neschválená",
-      "ORDER_SUGGESTION_APPLIED": "Navrhnuté množstvo použité"
+      "ORDER_SUGGESTION_APPLIED": "Navrhnuté množstvo použité",
+      "ORDER_FROM_PASSPORT": "Objednané od výrobcu cez pas",
+      "ORDER_CHANGES_PROPOSED": "Navrhnuté zmeny nákupnej objednávky",
+      "ORDER_CHANGES_ACCEPTED": "Prijaté zmeny od dodávateľa",
+      "ORDER_MESSAGE_SENT": "Odoslaná správa o nákupnej objednávke"
     }
   },
   "cabinetTasks": {
@@ -7177,7 +7207,7 @@
     "supplierName": "Názov",
     "portalCompany": "Firma na Trientes",
     "portalNone": "Nie je na Trientes",
-    "portalHint": "Dodávateľ, ktorý je sám firmou na Trientes, dostane portál: vaša objednávka sa otvorí v ich vlastnom profile a tam potvrdia dátum. Pre kohokoľvek iného zostáva objednávka vaším dokumentom.",
+    "portalHint": "Dodávateľ, ktorý je sám firmou na Trientes, dostane portál: vaša objednávka sa otvorí v ich vlastnom firemnom profile a dátum tam potvrdia. Pre kohokoľvek iného zostáva objednávka vaším vlastným dokumentom.",
     "contactName": "Kontaktná osoba",
     "email": "E-mail",
     "phone": "Telefón",
@@ -7251,9 +7281,9 @@
       "name_required": "Zadajte dodávateľovi názov.",
       "name_long": "Názov je príliš dlhý.",
       "email_invalid": "Tá e‑mailová adresa nevyzerá správne.",
-      "self_supplier": "Firma nemôže byť sama sebe dodávateľom — presuny tovaru medzi vlastnými skladmi sú prevody.",
+      "self_supplier": "Podnik nemôže byť vlastným dodávateľom — presun tovaru medzi vlastnými skladmi je presun.",
       "too_many": "Dosiahli ste limit.",
-      "portal_company_unknown": "Tá firma nie je v zozname, takže nemá portál na prijatie vašej objednávky.",
+      "portal_company_unknown": "Tento podnik nie je zaradený, takže nemá portál na prijatie vašej objednávky.",
       "supplier_has_orders": "Tento dodávateľ má stále otvorené objednávky.",
       "supplier_unknown": "Vyberte dodávateľa.",
       "supplier_required": "Pravidlo automatickej objednávky potrebuje dodávateľa: nie je komu odoslať žiadosť.",
@@ -7269,7 +7299,7 @@
       "duplicate_product": "Tento produkt už je v objednávke — namiesto toho upravte jeho riadok.",
       "product_unknown": "Vyberte produkt.",
       "no_lines": "Pred odoslaním pridajte aspoň jednu položku.",
-      "not_listed": "Vaša firma ešte nie je zaradená, preto tu nemôže posielať objednávky iným firmám.",
+      "not_listed": "Váš podnik ešte nie je zaradený, takže nemôže odosielať objednávky iným podnikom tu.",
       "not_allowed": "Tento krok nie je v tomto štádiu dostupný.",
       "not_shipped": "Tovar môžete prijať až po tom, čo ho dodávateľ označí ako odoslaný.",
       "reason_required": "Uveďte dôvod — aspoň tri znaky.",
@@ -7295,7 +7325,15 @@
       "limit_invalid": "Limit je suma väčšia ako nula; ponechajte pole prázdne na jeho odstránenie.",
       "currency_invalid": "Vyberte menu limitu.",
       "not_pending": "Táto žiadosť nečaká na schválenie.",
-      "no_suggestion": "V tomto riadku nie je žiadny návrh."
+      "no_suggestion": "V tomto riadku nie je žiadny návrh.",
+      "nothing_proposed": "Uveďte množstvo aspoň pre jeden riadok.",
+      "all_zero": "Nula v každom riadku znamená odmietnutie — namiesto toho objednávku zamietnite s uvedením dôvodu",
+      "line_unknown": "Tento riadok nie je v tejto objednávke.",
+      "body_required": "Najprv niečo napíšte.",
+      "no_producer": "Tento pas nemá na platforme výrobcu.",
+      "self_producer": "Vy ste výrobcom tohto pasu — firma nemôže objednávať sama od seba.",
+      "producer_unavailable": "Výrobca momentálne nie je zaradený, takže nikto nemôže prijať objednávku.",
+      "supplier_failed": "Nepodarilo sa pridať výrobcu ako dodávateľa. Skúste to znova."
     },
     "selfDrivenHint": "Tento dodávateľ nemá portál na Trientes, preto si stavy objednávky vediete sami: zapíšte si dátum, ktorý vám poskytol, a označte zásielku pri odoslaní.",
     "ruleBelow": "pod hranicou",
@@ -7359,7 +7397,29 @@
       "over_limit": "Suma {total} {orderCurrency} je vyššia ako firemný limit {limit} {currency}.",
       "unknown_total": "Žiadosť nemá ceny, takže nie je čo porovnať s limitom — neumožňujeme obísť limit prázdnym poľom ceny.",
       "currency_mismatch": "Žiadosť je v {orderCurrency} a limit je v {currency}: neporovnávame sumy v rôznych menách."
-    }
+    },
+    "ruleToProducer": "Výrobca pasu",
+    "changesHeading": "Zmeny navrhnuté dodávateľom",
+    "changeFromTo": "{from} → {to} {unit}",
+    "changeDropped": "riadok vypadne",
+    "acceptChanges": "Prijať zmeny",
+    "rejectChangesHint": "Neprijímate? Zrušte objednávku s dôvodom alebo si to predebatujte v nižšie uvedenom vlákne.",
+    "changesReadOnly": "Toto sú zmeny, ktoré navrhol dodávateľ.",
+    "changesWaitBuyer": "Čaká sa, kým kupujúci prijme zmeny.",
+    "proposeOpen": "Navrhnúť zmeny",
+    "proposeIntro": "Uveďte, koľko viete dodať pri každom riadku, a ak pomôže, napíšte aj dôvod. Nechajte riadok prázdny, ak ho chcete ponechať podľa objednávky; zadajte 0, ak má riadok vypadnúť. V objednávke sa nič nezmení, kým kupujúci neakceptuje.",
+    "proposeCurrent": "objednané {qty} {unit}",
+    "proposeSubmit": "Odoslať návrh",
+    "threadHeading": "Vlákno",
+    "threadEmpty": "Zatiaľ žiadne správy.",
+    "threadPlaceholder": "Napíšte druhej strane tejto objednávky",
+    "threadSend": "Odoslať",
+    "threadNoPortal": "Tento dodávateľ nemá na platforme profil, takže tu nie je nik, kto by si správu prečítal — zavolajte alebo napíšte e‑mail",
+    "threadClosed": "Objednávka je uzavretá: vlákno je len na čítanie",
+    "proposeNotePlaceholder": "prečo, ak to pomôže",
+    "changesHeadingSelf": "Váš návrh k riadkom",
+    "sideBuyerLabel": "Kupujúci",
+    "sideSupplierLabel": "Dodávateľ"
   },
   "cabinetInterests": {
     "title": "Záujmy a trasy",
@@ -10556,5 +10616,44 @@
       "failed": "Nepodarilo sa uložiť."
     },
     "archivedNote": "Archivované: už sa neponúka a jeho firemné predvolené nastavenie a priradenia kategórií boli vymazané. Obnovenie ich nevráti — nastavte ich znova, ak ich potrebujete."
+  },
+  "cabinetProductSupply": {
+    "title": "Nákup",
+    "asProducer": "Objednávky, ktoré vám kupujúci zadali na túto položku, a vlákno pri každej z nich",
+    "asBuyer": "Vaše objednávky na túto položku u jej výrobcu a vlákno pri každej z nich",
+    "producerHeading": "Výrobca",
+    "priceNow": "Platná cena: {price} {currency} / {unit}",
+    "priceNone": "Výrobca pre vás zatiaľ nemá veľkoobchodnú cenu — objednávka ide bez ceny a dohodnete si ju s ním",
+    "qty": "Množstvo",
+    "warehouse": "Doručiť do",
+    "warehouseNone": "Zatiaľ nerozhodnuté",
+    "orderSubmit": "Objednať od výrobcu",
+    "orderHint": "Objednávka sa vytvorí ako koncept: nič sa neodošle, kým ju neodošlete. Platba prebieha mimo platformy",
+    "historyHeading": "Objednávky pre túto položku",
+    "historyEmpty": "Pre túto položku zatiaľ nie sú žiadne objednávky",
+    "qtyLine": "{qty} {unit}",
+    "receivedLine": "prijaté {qty}",
+    "changesWaiting": "navrhnuté zmeny",
+    "noProducer": {
+      "no_producer": "Nikto si nenárokoval tento pas ako jeho výrobca, takže nie je od koho objednať. Použite vlastného dodávateľa v sekcii Zásobovanie.",
+      "self_producer": "Vy ste výrobca tohto pasu — podnik nemôže objednávať sám od seba.",
+      "producer_unavailable": "Výrobca tohto pasu momentálne nie je uvedený, takže nie je komu prijať objednávku."
+    },
+    "error": {
+      "unauth": "Najprv sa prihláste.",
+      "forbidden": "Nemáte oprávnenie pracovať so zásobovaním tu.",
+      "product_unknown": "Tento pas už neexistuje.",
+      "qty_invalid": "Zadajte množstvo ako číslo.",
+      "warehouse_out_of_scope": "Tento sklad nie je váš alebo nie je vo vašom rozsahu.",
+      "no_producer": "Tento pas nemá na platforme výrobcu.",
+      "self_producer": "Vy ste výrobca tohto pasu — podnik nemôže objednávať sám od seba.",
+      "producer_unavailable": "Výrobca momentálne nie je uvedený, takže nie je komu prijať objednávku.",
+      "supplier_failed": "Nepodarilo sa pridať výrobcu ako dodávateľa. Skúste znova.",
+      "duplicate_product": "Táto položka je už vo vašej rozpracovanej objednávke pre tohto výrobcu.",
+      "too_many_lines": "Táto rozpracovaná objednávka už má toľko riadkov, koľko môže obsahovať.",
+      "too_many_open": "Máte príliš veľa otvorených objednávok.",
+      "daily_limit": "Dnes príliš veľa objednávok. Skúste znova zajtra.",
+      "failed": "Nepodarilo sa uložiť. Skúste znova."
+    }
   }
 }
