@@ -3356,6 +3356,14 @@ model StockMovement {
   saleId String?
   sale   Sale?   @relation("MovementSale", fields: [saleId], references: [id], onDelete: SetNull)
 
+  /// Ключ учётной системы (слайс EN, ТЗ WPP 16.1). Повтор PUT безвреден по построению, а
+  /// повтор прихода — нет: сеть оборвалась после записи, внешняя система повторила запрос,
+  /// и на полке вдвое больше товара, чем приехало. Поэтому названный ключ уникален у
+  /// предприятия, и повтор возвращает **то же** движение, а не второй приход. Пусто —
+  /// запись как раньше: требовать ключ значило бы запереть простого клиента, который
+  /// шлёт один запрос руками.
+  externalId String?
+
   createdById String?
   createdBy   User?   @relation("StockMovementAuthor", fields: [createdById], references: [id], onDelete: SetNull)
 
@@ -3367,6 +3375,7 @@ model StockMovement {
   /// Индекс существует в базе с миграции CK, но в схеме объявлен не был —
   /// расхождение всплыло первым же `migrate diff` (он предлагал его снести).
   @@index([saleId])
+  @@unique([companyId, externalId])
 }
 
 enum OfferStatus {

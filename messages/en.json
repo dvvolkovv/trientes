@@ -7411,7 +7411,7 @@
     "exportForbidden": "You can read the numbers here, but downloading the file needs the export right — ask the owner for it.",
     "api": {
       "heading": "API for your accounting system",
-      "hint": "A key lets your till, accounting tool or shop system pull receipts, events and your product range. Nothing can be written through it yet: receipts are created at the till.",
+      "hint": "A key lets your till, accounting tool or shop system pull receipts, events and your product range — and, if you tick the write rights, set prices and record stock movements. Receipts themselves are still created at the till.",
       "namePlaceholder": "What is it for — e.g. accountant's software",
       "create": "Issue a key",
       "created": "issued {at}",
@@ -7441,12 +7441,16 @@
       "scope": {
         "sales:read": "Receipts",
         "events:read": "Events",
-        "catalogue:read": "Product range"
+        "catalogue:read": "Product range",
+        "offers:write": "Prices and offers (write)",
+        "stock:write": "Stock (read and write)"
       },
       "scopeHint": {
         "sales:read": "Receipts and the summary for a period.",
         "events:read": "Sales, stock and customer messages as a feed.",
-        "catalogue:read": "Your passports and offers, JSON or the same CSV as in the cabinet."
+        "catalogue:read": "Your passports and offers, JSON or the same CSV as in the cabinet.",
+        "offers:write": "Set the price, unit, cashback and tax rate, pause or remove your offer, ask a manufacturer for permission to sell.",
+        "stock:write": "Read balances of all your warehouses and record goods in, goods out and corrections. A key has no point-of-sale scope: it works with the whole company."
       },
       "portalLink": "Full description on the developer portal →"
     }
@@ -9710,11 +9714,22 @@
       "scope": {
         "sales:read": "receipts and the period summary",
         "events:read": "the company's event feed",
-        "catalogue:read": "your product range, JSON or CSV"
+        "catalogue:read": "your product range, JSON or CSV",
+        "offers:write": "set prices and offers, ask for permission to sell",
+        "stock:write": "read balances and record stock movements"
       },
       "limits": "{hour} requests an hour per key. A key without the right gets 403 scope_missing — not an empty list: an empty answer would read as «you have no data».",
       "journal": "Exporting the product range is written into the company journal: taking data out of the platform is a separate action. Frequent reads are not written there — they would bury the work of people; each key carries the time it was last used.",
       "csv": "With format=csv the answer is byte for byte the same file the cabinet exports, so «export, fix a column, import» closes through the API as well."
+    },
+    "write": {
+      "title": "Writing — with a key",
+      "body": "Two write rights: offers:write for prices and stock:write for balances. Every write goes through the very same function the cabinet uses, so the same guards apply: the manufacturer's permission to sell, the country filter, the licence requirement, an active product recall and the rule that only the course owner may sell a course.",
+      "partial": "A write is partial: what you do not name does not change. An offer carries two dozen more fields — class, pass, course, warranty and country terms — and replacing the whole row would silently wipe what your system knows nothing about. An unknown field is refused by name rather than ignored.",
+      "idempotency": "Repeating a PUT is harmless by nature; repeating a goods-in is not. Pass external_id — your own key for the movement — and a repeat returns the very same movement with duplicate: true instead of putting the goods on the shelf twice.",
+      "kinds": "Movements accepted: RECEIPT, ISSUE and ADJUST (a correction needs a note). A transfer with a carrier is not accepted and says so: it takes three steps with a person responsible for each, and a door that can only do the first would leave the goods with the carrier for good.",
+      "limits": "The same ceilings as for a person: 500 movements a day per company, counted by the same counter. A key does not get around a limit a person cannot get around.",
+      "passport": "The passport itself is not written through the API: the consent that publishes it into the cloud is signed by a person, and an edit of a published block goes through approval. Nothing is signed into a blockchain either — the project has never sent a transaction."
     },
     "hooks": {
       "title": "Outgoing notifications",
@@ -9729,7 +9744,7 @@
     },
     "absent": {
       "title": "What is not here — plainly",
-      "write": "Writing through the API: offers, prices and stock are still changed in the cabinet only. A stock level has one author inside the platform and so does a receipt number, and a second door to the same record has to go through the very same functions — that is what we are building next.",
+      "write": "Writing the passport itself, its variants and formats; creating warehouses, points and companies; receipts and refunds; transfers in transit; purchase requests and delivery statuses. Prices, offers and stock are writable — see above.",
       "sandbox": "A sandbox and an SDK: a sandbox is a second environment with its own database, not a page, and promising one we do not run would be worse than saying this.",
       "dpp": "The EU Digital Product Passport format: the ESPR delegated acts are not published, so any export in that «format» would be our own invention.",
       "chain": "Reading the registry from a blockchain: the project has never sent a single transaction, and signing API actions in a chain waits for that.",

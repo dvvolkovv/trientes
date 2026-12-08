@@ -7441,12 +7441,16 @@
       "scope": {
         "sales:read": "Belege",
         "events:read": "Ereignisse",
-        "catalogue:read": "Sortiment"
+        "catalogue:read": "Sortiment",
+        "offers:write": "Preise und Angebote (schreiben)",
+        "stock:write": "Bestand (lesen und schreiben)"
       },
       "scopeHint": {
         "sales:read": "Belege und die Zusammenfassung für einen Zeitraum.",
         "events:read": "Verkäufe, Bestand und Kundenmeldungen als Feed.",
-        "catalogue:read": "Ihre Pässe und Angebote, als JSON oder dasselbe CSV wie im Cabinet."
+        "catalogue:read": "Ihre Pässe und Angebote, als JSON oder dasselbe CSV wie im Cabinet.",
+        "offers:write": "Legen Sie Preis, Einheit, Cashback und Steuersatz fest, pausieren oder entfernen Sie Ihr Angebot, bitten Sie einen Hersteller um die Verkaufserlaubnis.",
+        "stock:write": "Lesen Sie die Bestände all Ihrer Lager und buchen Sie Wareneingänge, Warenausgänge und Korrekturen. Ein Schlüssel hat keinen Point-of-Sale‑Geltungsbereich: Er gilt für das gesamte Unternehmen."
       },
       "portalLink": "Vollständige Beschreibung im Entwicklerportal →"
     }
@@ -9710,11 +9714,22 @@
       "scope": {
         "sales:read": "Belege und die Periodenzusammenfassung",
         "events:read": "den Ereignis-Feed des Unternehmens",
-        "catalogue:read": "Ihr Produktsortiment, JSON oder CSV"
+        "catalogue:read": "Ihr Produktsortiment, JSON oder CSV",
+        "offers:write": "Preise und Angebote setzen, Verkaufsgenehmigung anfragen",
+        "stock:write": "Bestände lesen und Warenbewegungen erfassen"
       },
       "limits": "{hour} Anfragen pro Stunde und Schlüssel. Ein Schlüssel ohne Recht erhält 403 scope_missing — nicht eine leere Liste: Eine leere Antwort würde wie «Sie haben keine Daten» wirken.",
       "journal": "Der Export des Produktsortiments wird im Unternehmensjournal protokolliert: Daten aus der Plattform herauszutragen ist eine gesonderte Aktion. Häufige Lesezugriffe werden dort nicht protokolliert — sie würden die Arbeit von Menschen begraben; jeder Schlüssel trägt die Zeit, zu der er zuletzt verwendet wurde.",
       "csv": "Mit format=csv ist die Antwort Byte für Byte dieselbe Datei, die das Cabinet exportiert, sodass sich «export, eine Spalte korrigieren, importieren» auch über die API schließen lässt."
+    },
+    "write": {
+      "title": "Schreiben — mit einem Schlüssel",
+      "body": "Zwei Schreibrechte: offers:write für Preise und stock:write für Bestände. Jeder Schreibvorgang läuft durch genau dieselbe Funktion, die das Cabinet benutzt, daher gelten dieselben Schutzmechanismen: die Verkaufserlaubnis des Herstellers, der Länderfilter, die Lizenzpflicht, ein aktiver Produktrückruf und die Regel, dass nur der Kursinhaber einen Kurs verkaufen darf.",
+      "partial": "Ein Schreibvorgang ist partiell: Was du nicht nennst, ändert sich nicht. Ein Angebot trägt zwei Dutzend weitere Felder — Klasse, Pass, Kurs, Garantie- und Länderbedingungen — und das Ersetzen der ganzen Zeile würde stillschweigend löschen, was dein System nicht kennt. Ein unbekanntes Feld wird namentlich abgewiesen statt ignoriert.",
+      "idempotency": "Das Wiederholen eines PUT ist von Natur aus unbedenklich; das Wiederholen eines Wareneingangs nicht. Übergebe external_id — deinen eigenen Schlüssel für die Bewegung — und eine Wiederholung liefert genau dieselbe Bewegung mit duplicate: true zurück, statt die Ware doppelt ins Regal zu legen.",
+      "kinds": "Zulässige Bewegungen: RECEIPT, ISSUE und ADJUST (eine Korrektur benötigt eine Notiz). Eine Übergabe mit Frachtführer wird nicht akzeptiert und sagt das auch: Sie erfordert drei Schritte mit je einer verantwortlichen Person, und eine Tür, die nur den ersten kann, ließe die Ware beim Frachtführer für immer.",
+      "limits": "Dieselben Obergrenzen wie für eine Person: 500 Bewegungen pro Tag und Firma, gezählt vom selben Zähler. Ein Schlüssel umgeht kein Limit, das eine Person nicht umgehen kann.",
+      "passport": "Der Pass selbst wird nicht über die API geschrieben: Die Einwilligung, die ihn in die Cloud veröffentlicht, wird von einer Person unterschrieben, und eine Änderung eines veröffentlichten Blocks geht durch eine Freigabe. Es wird auch nichts in eine Blockchain signiert — das Projekt hat nie eine Transaktion gesendet."
     },
     "hooks": {
       "title": "Ausgehende Benachrichtigungen",

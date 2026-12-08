@@ -155,13 +155,24 @@ describe("границы", () => {
   });
 
   it("режим уважают все двери к записи предложения", () => {
-    // Дверей три (форма цены, шаг мастера через то же действие и применение массовой
-    // загрузки), и забытая калитка означала бы, что режим обходится файлом — дословно
-    // дефект DV, где отзыв партии обходился новой строкой цены.
-    for (const file of ["src/app/actions/offers.ts", "src/app/actions/product-import.ts"]) {
+    // Дверей три: единственная дверь записи (`offer-write`, слайс EN) — ею пишут форма
+    // цены, шаг мастера и `PUT /api/merchant/v1/offers/<ref>`, — и применение массовой
+    // загрузки. Забытая калитка означала бы, что режим обходится файлом или ключом —
+    // дословно дефект DV, где отзыв партии обходился новой строкой цены.
+    for (const file of ["src/lib/products/offer-write.ts", "src/app/actions/product-import.ts"]) {
       const src = readFileSync(join(process.cwd(), file), "utf8");
       expect(src.includes("sellerAccessAllows"), file).toBe(true);
       expect(src.includes("readSellerAccess"), file).toBe(true);
+    }
+    // А действие кабинета и маршрут API обязаны звать именно её, а не писать сами: у
+    // предложения один автор (правило BI).
+    for (const file of [
+      "src/app/actions/offers.ts",
+      "src/app/api/merchant/v1/offers/[ref]/route.ts",
+    ]) {
+      const src = readFileSync(join(process.cwd(), file), "utf8");
+      expect(src.includes("writeOffer"), file).toBe(true);
+      expect(src.includes("productOffer.upsert"), file).toBe(false);
     }
   });
 

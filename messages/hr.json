@@ -7441,12 +7441,16 @@
       "scope": {
         "sales:read": "Računi",
         "events:read": "Događaji",
-        "catalogue:read": "Asortiman"
+        "catalogue:read": "Asortiman",
+        "offers:write": "Cijene i ponude (pisanje)",
+        "stock:write": "Zalihe (čitanje i pisanje)"
       },
       "scopeHint": {
         "sales:read": "Računi i sažetak za razdoblje.",
         "events:read": "Prodaje, zalihe i poruke kupaca kao feed.",
-        "catalogue:read": "Vaše putovnice i ponude, JSON ili isti CSV kao u profilu."
+        "catalogue:read": "Vaše putovnice i ponude, JSON ili isti CSV kao u profilu.",
+        "offers:write": "Postaviti cijenu, jedinicu, povrat novca i poreznu stopu, pauzirati ili ukloniti svoju ponudu, zatražiti od proizvođača dopuštenje za prodaju.",
+        "stock:write": "Čitati stanja svih svojih skladišta i evidentirati ulaz, izlaz robe i korekcije. Ključ nema opseg prodajnog mjesta: radi na razini cijele tvrtke."
       },
       "portalLink": "Puni opis na portalu za razvojne programere →"
     }
@@ -9710,11 +9714,22 @@
       "scope": {
         "sales:read": "račune i sažetak za razdoblje",
         "events:read": "kanal događaja tvrtke",
-        "catalogue:read": "vaš asortiman proizvoda, JSON ili CSV"
+        "catalogue:read": "vaš asortiman proizvoda, JSON ili CSV",
+        "offers:write": "postaviti cijene i ponude, zatražiti dopuštenje za prodaju",
+        "stock:write": "čitati stanja i evidentirati kretanja zaliha"
       },
       "limits": "{hour} zahtjeva na sat po ključu. Ključ bez prava dobiva 403 scope_missing — ne prazan popis: prazan odgovor zvučao bi kao «nemate podatke».",
       "journal": "Izvoz asortimana proizvoda upisuje se u dnevnik tvrtke: iznošenje podataka s platforme je zasebna radnja. Česta čitanja se tamo ne upisuju — zatrpala bi rad ljudi; svaki ključ nosi vrijeme kada je zadnji put korišten.",
       "csv": "Uz format=csv odgovor je bajt-po-bajt ista datoteka koju profil izvozi, pa se «izvesti, ispraviti stupac, uvesti» može obaviti i putem API-ja."
+    },
+    "write": {
+      "title": "Pisanje — s ključem",
+      "body": "Dva prava pisanja: offers:write za cijene i stock:write za stanja. Svako pisanje prolazi kroz istu funkciju koju koristi profil, pa vrijede iste provjere: dopuštenje proizvođača za prodaju, filter države, zahtjev za licencom, aktivno povlačenje proizvoda i pravilo da tečaj može prodavati samo vlasnik tečaja.",
+      "partial": "Pisanje je parcijalno: ono što ne navedete ne mijenja se. Ponuda nosi još dvadesetak polja — klasu, propusnicu, tečaj, jamstvo i uvjete zemlje — a zamjena cijelog retka tiho bi izbrisala ono o čemu vaš sustav ništa ne zna. Nepoznato polje odbija se po imenu umjesto da se ignorira.",
+      "idempotency": "Ponoviti PUT je po prirodi bezopasno; ponoviti ulaz robe nije. Proslijedite external_id — vaš vlastiti ključ za kretanje — i ponavljanje će vratiti isto to kretanje s duplicate: true umjesto da robu drugi put stavi na policu.",
+      "kinds": "Prihvaćena kretanja: RECEIPT, ISSUE i ADJUST (za korekciju je potrebna napomena). Prijenos s prijevoznikom nije prihvaćen i to će reći: potrebna su tri koraka s odgovornom osobom za svaki, a mjesto koje može obaviti samo prvi ostavilo bi robu trajno kod prijevoznika.",
+      "limits": "Ista ograničenja kao za osobu: 500 kretanja na dan po tvrtki, broji ih isti brojač. Ključ ne zaobilazi ograničenje koje osoba ne može zaobići.",
+      "passport": "Sama putovnica ne piše se kroz API: suglasnost koja je objavljuje u oblaku potpisuje osoba, a uređivanje objavljenog bloka prolazi odobrenje. Ništa se ne potpisuje u blockchain — projekt nikada nije poslao transakciju."
     },
     "hooks": {
       "title": "Odlazne obavijesti",

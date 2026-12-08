@@ -7441,12 +7441,16 @@
       "scope": {
         "sales:read": "Recibos",
         "events:read": "Eventos",
-        "catalogue:read": "Gama de productos"
+        "catalogue:read": "Gama de productos",
+        "offers:write": "Precios y ofertas (escritura)",
+        "stock:write": "Existencias (lectura y escritura)"
       },
       "scopeHint": {
         "sales:read": "Recibos y el resumen de un período",
         "events:read": "Ventas, existencias y mensajes de clientes como un feed",
-        "catalogue:read": "Tus pasaportes y ofertas, JSON o el mismo CSV que en el panel"
+        "catalogue:read": "Tus pasaportes y ofertas, JSON o el mismo CSV que en el panel",
+        "offers:write": "Establece el precio, la unidad, el cashback y la tasa de impuestos, pausa o elimina tu oferta, solicita a un fabricante permiso para vender.",
+        "stock:write": "Lee los saldos de todos tus almacenes y registra entradas, salidas y correcciones de mercancía. Una clave no tiene ámbito de punto de venta: funciona para toda la empresa."
       },
       "portalLink": "Descripción completa en el portal para desarrolladores →"
     }
@@ -9710,11 +9714,22 @@
       "scope": {
         "sales:read": "recibos y el resumen del período",
         "events:read": "el feed de eventos de la empresa",
-        "catalogue:read": "su gama de productos, JSON o CSV"
+        "catalogue:read": "su gama de productos, JSON o CSV",
+        "offers:write": "establecer precios y ofertas, solicitar permiso para vender",
+        "stock:write": "leer saldos y registrar movimientos de existencias"
       },
       "limits": "{hour} solicitudes por hora por clave. Una clave sin el permiso recibe 403 scope_missing — no una lista vacía: una respuesta vacía se leería como «no tiene datos».",
       "journal": "La exportación de la gama de productos se registra en el diario de la empresa: sacar datos de la plataforma es una acción aparte. Las lecturas frecuentes no se escriben allí — enterrarían el trabajo de las personas; cada clave lleva la hora en que se usó por última vez.",
       "csv": "Con format=csv la respuesta es byte por byte el mismo archivo que exporta el panel, así que «exportar, corregir una columna, importar» también cierra el ciclo a través de la API."
+    },
+    "write": {
+      "title": "Escritura — con una clave",
+      "body": "Dos permisos de escritura: offers:write para precios y stock:write para saldos. Cada escritura pasa por la misma función que usa el panel, así que se aplican las mismas protecciones: el permiso del fabricante para vender, el filtro por país, el requisito de licencia, una retirada de producto activa y la regla de que solo el propietario del curso puede vender un curso.",
+      "partial": "Una escritura es parcial: lo que no nombras no cambia. Una oferta tiene dos docenas de campos más — clase, pase, curso, garantía y condiciones por país — y reemplazar toda la fila borraría en silencio lo que tu sistema no conoce. Un campo desconocido se rechaza por su nombre en lugar de ignorarse.",
+      "idempotency": "Repetir un PUT es inofensivo por naturaleza; repetir una entrada de mercancía no lo es. Pasa external_id — tu propia clave para el movimiento — y una repetición devuelve exactamente el mismo movimiento con duplicate: true en lugar de poner la mercancía en el estante dos veces.",
+      "kinds": "Movimientos aceptados: RECEIPT, ISSUE y ADJUST (una corrección necesita una nota). No se acepta una transferencia con transportista y así lo indica: requiere tres pasos con una persona responsable de cada uno, y una puerta que solo puede hacer el primero dejaría la mercancía con el transportista para siempre.",
+      "limits": "Los mismos topes que para una persona: 500 movimientos al día por empresa, contados por el mismo contador. Una clave no elude un límite que una persona no puede eludir.",
+      "passport": "El propio pasaporte no se escribe mediante la API: el consentimiento que lo publica en la nube lo firma una persona, y una edición de un bloque publicado pasa por aprobación. Tampoco se firma nada en una blockchain — el proyecto nunca ha enviado una transacción."
     },
     "hooks": {
       "title": "Notificaciones salientes",

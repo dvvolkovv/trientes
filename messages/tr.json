@@ -7441,12 +7441,16 @@
       "scope": {
         "sales:read": "Fişler",
         "events:read": "Olaylar",
-        "catalogue:read": "Ürün yelpazesi"
+        "catalogue:read": "Ürün yelpazesi",
+        "offers:write": "Fiyatlar ve teklifler (yazma)",
+        "stock:write": "Stok (okuma ve yazma)"
       },
       "scopeHint": {
         "sales:read": "Fişler ve belirli bir dönem için özet.",
         "events:read": "Satışlar, stok ve müşteri mesajları akış olarak.",
-        "catalogue:read": "Pasaportlarınız ve teklifleriniz, JSON veya paneldekiyle aynı CSV."
+        "catalogue:read": "Pasaportlarınız ve teklifleriniz, JSON veya paneldekiyle aynı CSV.",
+        "offers:write": "Fiyatı, birimi, cashback ve vergi oranını ayarlayın, teklifinizi duraklatın veya kaldırın, bir üreticiden satış izni isteyin",
+        "stock:write": "Tüm depolarınızdaki bakiyeleri okuyun ve mal girişleri, mal çıkışları ve düzeltmeleri kaydedin. Bir anahtarın satış noktası kapsamı yoktur: tüm şirket genelinde çalışır"
       },
       "portalLink": "Geliştirici portalında ayrıntılı açıklama →"
     }
@@ -9710,11 +9714,22 @@
       "scope": {
         "sales:read": "fişler ve dönem özeti",
         "events:read": "şirketin olay akışı",
-        "catalogue:read": "ürün yelpazeniz, JSON veya CSV"
+        "catalogue:read": "ürün yelpazeniz, JSON veya CSV",
+        "offers:write": "fiyatları ve teklifleri belirle, satış izni iste",
+        "stock:write": "bakiyeleri oku ve stok hareketlerini kaydet"
       },
       "limits": "Anahtar başına saatte {hour} istek. Yetkisi olmayan bir anahtar 403 scope_missing alır — boş bir liste değil: boş bir yanıt «veriniz yok» diye okunurdu.",
       "journal": "Ürün yelpazesinin dışa aktarılması şirket günlüğüne yazılır: platformdan veri çıkarmak ayrı bir eylemdir. Sık okumalar oraya yazılmaz — insanların işini gömerlerdi; her anahtar en son ne zaman kullanıldığını taşır.",
       "csv": "format=csv ile yanıt, panelin dışa aktardığı dosyayla bayt bayt aynıdır, bu yüzden «dışa aktar, bir sütunu düzelt, içe aktar» işlemi API üzerinden de tamamlanır."
+    },
+    "write": {
+      "title": "Yazma — bir anahtarla",
+      "body": "İki yazma yetkisi: fiyatlar için offers:write ve bakiyeler için stock:write. Her yazma, panelin kullandığı aynı işlevden geçer, bu yüzden aynı korumalar geçerlidir: üreticinin satış izni, ülke filtresi, lisans gerekliliği, aktif ürün geri çağırması ve yalnızca kurs sahibinin kurs satabileceği kuralı",
+      "partial": "Yazma kısmi olur: adını anmadığınız şey değişmez. Bir teklif, sınıf, geçiş, kurs, garanti ve ülke koşulları gibi iki düzine daha alan taşır — ve tüm satırı değiştirmek, sisteminizin hakkında hiçbir şey bilmediği şeyleri sessizce siler. Bilinmeyen bir alan yok sayılmak yerine adıyla reddedilir",
+      "idempotency": "Bir PUT'u tekrarlamak doğası gereği zararsızdır; bir mal girişi tekrarı ise değildir. Hareket için kendi anahtarınız olan external_id'yi geçin — ve tekrar, malları raflara iki kez koymak yerine duplicate: true ile aynı hareketi geri döndürür",
+      "kinds": "Kabul edilen hareketler: RECEIPT, ISSUE ve ADJUST (bir düzeltme bir not gerektirir). Taşıyıcı ile bir transfer kabul edilmez ve bunu belirtir: her biri için sorumlu bir kişinin olduğu üç adım gerektirir ve yalnızca ilkini yapabilen bir kapı, malları sonsuza dek taşıyıcıda bırakır",
+      "limits": "Bir kişi için olanla aynı tavanlar: şirket başına günde 500 hareket, aynı sayaçla sayılır. Bir anahtar, bir kişinin aşamayacağı bir sınırı aşamaz",
+      "passport": "Pasaportun kendisi API üzerinden yazılmaz: onu buluta yayımlayan rıza bir kişi tarafından imzalanır ve yayımlanmış bir bloğun düzenlenmesi onaydan geçer. Bir blockchain'e de hiçbir şey imzalanmaz — proje hiç işlem göndermemiştir"
     },
     "hooks": {
       "title": "Giden bildirimler",

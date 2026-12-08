@@ -31,10 +31,11 @@ export async function generateMetadata({
 /**
  * Портал разработчика (ТЗ 16.3, слайс EM).
  *
- * Страница говорит три вещи: что можно читать без ключа, что читается ключом и чего у нас
- * **нет** — записи через API, SDK, песочницы, формата цифрового паспорта ЕС и чтения
- * реестра из блокчейна. Последнее перечислено вслух нарочно: список «готовых интеграций»,
- * за которым ничего не стоит, хуже его отсутствия (правило BI).
+ * Страница говорит четыре вещи: что можно читать без ключа, что читается ключом, **что
+ * пишется** ключом (слайс EN) и чего у нас нет — правки паспорта, SDK, песочницы, формата
+ * цифрового паспорта ЕС и чтения реестра из блокчейна. Последнее перечислено вслух
+ * нарочно: список «готовых интеграций», за которым ничего не стоит, хуже его отсутствия
+ * (правило BI).
  */
 export default async function DevelopersPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -88,6 +89,28 @@ Authorization: Bearer tri_…`}</Code>
         <p>{t("keys.csv")}</p>
         <p>{t("keys.limits", { hour: API_RATE_PER_HOUR })}</p>
         <p>{t("keys.journal")}</p>
+      </Card>
+
+      <Card title={t("write.title")}>
+        <p>{t("write.body")}</p>
+        <Code>{`PUT    ${SITE}/api/merchant/v1/offers/<slug|id|gtin>
+DELETE ${SITE}/api/merchant/v1/offers/<slug|id|gtin>
+GET    ${SITE}/api/merchant/v1/stock?product=<ref>
+POST   ${SITE}/api/merchant/v1/stock
+GET    ${SITE}/api/merchant/v1/seller-access?product=<ref>
+POST   ${SITE}/api/merchant/v1/seller-access
+Authorization: Bearer tri_…`}</Code>
+        <p>{t("write.partial")}</p>
+        <Code>{`PUT /api/merchant/v1/offers/4006381333931
+{"price": "9.90", "currency": "EUR", "unit": "pcs", "tax_percent": "20"}
+
+POST /api/merchant/v1/stock
+{"product": "4006381333931", "kind": "RECEIPT", "warehouse": "<id>",
+ "qty": 24, "external_id": "erp-2026-12-08-117"}`}</Code>
+        <p>{t("write.idempotency")}</p>
+        <p>{t("write.kinds")}</p>
+        <p>{t("write.limits")}</p>
+        <p>{t("write.passport")}</p>
       </Card>
 
       <Card title={t("hooks.title")}>

@@ -7,8 +7,8 @@ import { prisma } from "@/lib/prisma";
 import { canWrite, editorCompany, type CompanyGate } from "@/lib/products/editor-company";
 import { movementScopeAllows, pointScopeAllows } from "@/lib/company-team/permissions";
 import { logCompanyAction } from "@/lib/company-team/journal";
-import { NegativeBalance, applyDeltas, type AppliedDelta } from "@/lib/warehouse/apply";
-import { emitStockCrossings } from "@/lib/automation/stock-emit";
+import { NegativeBalance, applyDeltas } from "@/lib/warehouse/apply";
+import { writeMovement } from "@/lib/warehouse/movement-write";
 import {
   DAILY_MOVEMENTS,
   canArchiveWarehouse,
@@ -208,107 +208,35 @@ export async function recordMovement(companyId: string, input: MovementFormInput
   if (!userId) return fail("unauth");
   const gate = await editorCompany(companyId, userId);
   if (!canWrite(gate, "warehouses")) return fail("forbidden");
-  if (!isMoveKind(input.kind)) return fail("kind_invalid");
 
   const qty = parseQty(input.qty);
   if (qty === null) return fail("qty_invalid");
-
-  const v = validateMovement({
-    kind: input.kind,
-    fromWarehouseId: input.fromWarehouseId,
-    toWarehouseId: input.toWarehouseId,
-    qty,
-    note: input.note,
-    carrierName: input.carrierName,
-  });
-  if (!v.ok) return fail(v.reason);
-
-  // Склады — только свои и не архивные: архивный склад новых движений не принимает.
-  const ids = [input.fromWarehouseId, input.toWarehouseId].filter((x): x is string => Boolean(x));
-  const [warehouses, product, movesToday] = await Promise.all([
-    prisma.warehouse.findMany({ where: { id: { in: ids }, companyId, archivedAt: null }, select: { id: true, pointId: true } }),
-    prisma.product.findFirst({ where: { id: input.productId, deletedAt: null }, select: { id: true, slug: true } }),
-    prisma.stockMovement.count({ where: { companyId, createdAt: { gte: new Date(Date.now() - 86_400_000) } } }),
-  ]);
-  if (warehouses.length !== new Set(ids).size) return fail("warehouse_unknown");
-  // Оба конца — в участке: иначе сотрудник вывозил бы товар на склад, которого не видит.
-  const pointOf = (id: string | null) => (id ? (warehouses.find((w) => w.id === id)?.pointId ?? null) : undefined);
-  if (
-    !movementScopeAllows(gate!.pointScope, {
-      ...(input.fromWarehouseId ? { fromPointId: pointOf(input.fromWarehouseId) } : {}),
-      ...(input.toWarehouseId ? { toPointId: pointOf(input.toWarehouseId) } : {}),
-    })
-  ) {
-    return fail("forbidden");
-  }
-  if (!product) return fail("product_not_found");
-  if (movesToday >= DAILY_MOVEMENTS) return fail("daily_limit");
-
-  const plan = movementPlan({
-    kind: input.kind,
-    fromWarehouseId: input.fromWarehouseId,
-    toWarehouseId: input.toWarehouseId,
-    qty,
-    note: input.note,
-    carrierName: input.carrierName,
-  });
-
   const expectedAt = input.expectedAt ? new Date(input.expectedAt) : null;
   if (expectedAt && Number.isNaN(expectedAt.getTime())) return fail("date_invalid");
 
-  // Ранняя проверка остатка — чтобы отказать словами, не записав ничего. Решающей она
-  // быть не может: под двумя одновременными расходами «до» пропускает оба, и настоящим
-  // охранником остаётся проверка получившегося числа внутри транзакции.
-  const current = await prisma.stockBalance.findMany({
-    where: { productId: product.id, warehouseId: { in: plan.deltas.map((d) => d.warehouseId) } },
-    select: { warehouseId: true, qty: true },
+  // Вся работа — в единственной двери записи (`writeMovement`, слайс EN): тем же кодом
+  // пишет `POST /api/merchant/v1/stock`, и у остатка должен остаться один автор (BI).
+  const r = await writeMovement({
+    companyId,
+    actor: { kind: "user", userId, name: gate?.displayName ?? null },
+    pointScope: gate!.pointScope,
+    movement: {
+      kind: input.kind,
+      productId: input.productId,
+      fromWarehouseId: input.fromWarehouseId,
+      toWarehouseId: input.toWarehouseId,
+      qty,
+      carrierName: input.carrierName,
+      trackingCode: input.trackingCode,
+      expectedAt,
+      note: input.note,
+    },
   });
-  const have = Object.fromEntries(current.map((b) => [b.warehouseId, Number(b.qty)]));
-  const enough = checkStock(plan.deltas, have, input.kind as MoveKind);
-  if (!enough.ok) return fail(enough.reason);
+  if (!r.ok) return fail(r.reason);
 
-  const applied: AppliedDelta[] = [];
-  try {
-    const movement = await prisma.$transaction(async (tx) => {
-      const created = await tx.stockMovement.create({
-        data: {
-          companyId,
-          productId: product.id,
-          kind: input.kind as MoveKind,
-          status: plan.status,
-          fromWarehouseId: input.fromWarehouseId,
-          toWarehouseId: input.toWarehouseId,
-          qty: new Prisma.Decimal(qty),
-          carrierName: input.carrierName?.trim() || null,
-          trackingCode: input.trackingCode?.trim() || null,
-          shippedAt: plan.status === "IN_TRANSIT" ? new Date() : null,
-          expectedAt,
-          arrivedAt: plan.status === "DONE" && input.kind === "TRANSFER" ? new Date() : null,
-          note: input.note?.trim() || null,
-          createdById: userId,
-        },
-        select: { id: true },
-      });
-      applied.push(...(await applyDeltas(tx, product.id, plan.deltas, input.kind as MoveKind)));
-      return created;
-    });
-    await logCompanyAction({
-      companyId,
-      actorUserId: userId,
-      action: "MOVEMENT_RECORDED",
-      subject: product.slug,
-      meta: { kind: input.kind, qty, status: plan.status },
-    });
-    // Пересечение порога остатка (CO) — после коммита: откатившийся расход факта не
-    // оставляет.
-    await emitStockCrossings({ companyId, actorUserId: userId, applied });
-    revalidatePath(`/[locale]/cabinet/companies/${companyId}/warehouses`, "page");
-    revalidatePath(`/[locale]/product/${product.slug}`, "page");
-    return { ok: true as const, id: movement.id, status: plan.status };
-  } catch (err) {
-    if (err instanceof NegativeBalance) return fail("insufficient_stock");
-    throw err;
-  }
+  revalidatePath(`/[locale]/cabinet/companies/${companyId}/warehouses`, "page");
+  revalidatePath(`/[locale]/product/${r.slug}`, "page");
+  return { ok: true as const, id: r.id, status: r.status };
 }
 
 /** Приём доехавшего: только теперь товар ложится на полку получателя. */

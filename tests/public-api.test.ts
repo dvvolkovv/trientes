@@ -100,8 +100,10 @@ function view(over: { product?: Partial<ProductSource>; offers?: ReturnType<type
 describe("права ключа API", () => {
   it("прежним ключам достаются ровно те права, которыми они работали", () => {
     expect(LEGACY_SCOPES).toEqual(["sales:read", "events:read"]);
-    // Право записи заранее не заводим: за ним нет ни одного действия (правило BE).
-    expect(API_SCOPES).not.toContain("offers:write" as never);
+    // Права записи (слайс EN) бэкфиллом не выдаются: приписать ключу право, которого у
+    // него не было, значило бы расширить доступ задним числом (прецеденты AR, DR, DV).
+    expect(LEGACY_SCOPES).not.toContain("offers:write" as never);
+    expect(LEGACY_SCOPES).not.toContain("stock:write" as never);
   });
 
   it("незнакомое слово выбрасывается, порядок — реестра, повторы снимаются", () => {

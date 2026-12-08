@@ -1,0 +1,215 @@
+/**
+ * Запись движения склада — **единственная дверь** (правило BI «у остатка один автор»).
+ *
+ * Жила внутри `src/app/actions/warehouses.ts`; вынесена в слайсе EN, потому что то же
+ * пишет `POST /api/merchant/v1/stock`. Применение к остаткам живёт ещё глубже —
+ * `src/lib/warehouse/apply.ts` (BI): его зовут и приёмка заказа поставщику, и касса.
+ *
+ * Право здесь **не проверяется**: у человека его спрашивает `canWrite(gate, "warehouses")`,
+ * у ключа — право `stock:write`. Участок по точкам приходит параметром: у сотрудника
+ * свой, у ключа пустой (`actorPointScope`) — ключ принадлежит предприятию целиком.
+ */
+import { Prisma } from "@prisma/client";
+import { prisma } from "@/lib/prisma";
+import { movementScopeAllows } from "@/lib/company-team/permissions";
+import { logCompanyAction } from "@/lib/company-team/journal";
+import { NegativeBalance, applyDeltas, type AppliedDelta } from "@/lib/warehouse/apply";
+import { emitStockCrossings } from "@/lib/automation/stock-emit";
+import {
+  DAILY_MOVEMENTS,
+  checkStock,
+  isMoveKind,
+  movementPlan,
+  validateMovement,
+  type MoveKind,
+} from "@/lib/warehouse/rules";
+import { actorMeta, actorUserId, type WriteActor } from "@/lib/write-actor";
+
+export type MovementWriteInput = {
+  kind: string;
+  productId: string;
+  fromWarehouseId: string | null;
+  toWarehouseId: string | null;
+  /** Уже разобранное число: формы и API приводят строку к числу своими правилами. */
+  qty: number;
+  carrierName: string | null;
+  trackingCode: string | null;
+  expectedAt: Date | null;
+  note: string | null;
+  /**
+   * Ключ учётной системы (слайс EN). Повтор запроса с тем же ключом **не записывает
+   * второе движение**: сеть оборвалась после записи, внешняя система повторила — и на
+   * полке вдвое больше товара, чем приехало. Пусто — запись как раньше: требовать ключ
+   * значило бы запереть простого клиента, который шлёт один запрос руками.
+   */
+  externalId?: string | null;
+};
+
+export type MovementWriteFail = { ok: false; reason: string };
+export type MovementWriteOk = {
+  ok: true;
+  id: string;
+  status: string;
+  slug: string;
+  /** Получившиеся остатки: число приходит от единственного автора остатка (BI). */
+  applied: AppliedDelta[];
+  /** Повтор по ключу идемпотентности: движение то же, второго прихода нет. */
+  duplicate: boolean;
+};
+
+const fail = (reason: string): MovementWriteFail => ({ ok: false, reason });
+
+export async function writeMovement(input: {
+  companyId: string;
+  actor: WriteActor;
+  /** Пусто — все склады предприятия (ключ API, владелец без участка). */
+  pointScope: readonly string[];
+  movement: MovementWriteInput;
+}): Promise<MovementWriteOk | MovementWriteFail> {
+  const { companyId, actor } = input;
+  const m = input.movement;
+  if (!isMoveKind(m.kind)) return fail("kind_invalid");
+
+  const v = validateMovement({
+    kind: m.kind,
+    fromWarehouseId: m.fromWarehouseId,
+    toWarehouseId: m.toWarehouseId,
+    qty: m.qty,
+    note: m.note,
+    carrierName: m.carrierName,
+  });
+  if (!v.ok) return fail(v.reason);
+
+  // Повтор по ключу идемпотентности ищется **до** работы и отвечает прежним движением:
+  // «уже записано» — это не отказ, а тот же исход (прецедент условного `updateMany` в AO).
+  const external = m.externalId?.trim() || null;
+  if (external) {
+    const prior = await prisma.stockMovement.findFirst({
+      where: { companyId, externalId: external },
+      select: { id: true, status: true, productId: true, product: { select: { slug: true } } },
+    });
+    if (prior) {
+      return {
+        ok: true as const,
+        id: prior.id,
+        status: prior.status,
+        slug: prior.product.slug,
+        applied: [],
+        duplicate: true,
+      };
+    }
+  }
+
+  // Склады — только свои и не архивные: архивный склад новых движений не принимает.
+  const ids = [m.fromWarehouseId, m.toWarehouseId].filter((x): x is string => Boolean(x));
+  const [warehouses, product, movesToday] = await Promise.all([
+    prisma.warehouse.findMany({
+      where: { id: { in: ids }, companyId, archivedAt: null },
+      select: { id: true, pointId: true },
+    }),
+    prisma.product.findFirst({ where: { id: m.productId, deletedAt: null }, select: { id: true, slug: true } }),
+    prisma.stockMovement.count({ where: { companyId, createdAt: { gte: new Date(Date.now() - 86_400_000) } } }),
+  ]);
+  if (warehouses.length !== new Set(ids).size) return fail("warehouse_unknown");
+  // Оба конца — в участке: иначе сотрудник вывозил бы товар на склад, которого не видит.
+  const pointOf = (id: string | null) => (id ? (warehouses.find((w) => w.id === id)?.pointId ?? null) : undefined);
+  if (
+    !movementScopeAllows(input.pointScope, {
+      ...(m.fromWarehouseId ? { fromPointId: pointOf(m.fromWarehouseId) } : {}),
+      ...(m.toWarehouseId ? { toPointId: pointOf(m.toWarehouseId) } : {}),
+    })
+  ) {
+    return fail("forbidden");
+  }
+  if (!product) return fail("product_not_found");
+  // Потолок — тот же счётчик, что у человека: ключ не обходит ограничитель, который
+  // человек обойти не может (дословно правило CO о потолках задач).
+  if (movesToday >= DAILY_MOVEMENTS) return fail("daily_limit");
+
+  const plan = movementPlan({
+    kind: m.kind,
+    fromWarehouseId: m.fromWarehouseId,
+    toWarehouseId: m.toWarehouseId,
+    qty: m.qty,
+    note: m.note,
+    carrierName: m.carrierName,
+  });
+
+  // Ранняя проверка остатка — чтобы отказать словами, не записав ничего. Решающей она
+  // быть не может: под двумя одновременными расходами «до» пропускает оба, и настоящим
+  // охранником остаётся проверка получившегося числа внутри транзакции.
+  const current = await prisma.stockBalance.findMany({
+    where: { productId: product.id, warehouseId: { in: plan.deltas.map((d) => d.warehouseId) } },
+    select: { warehouseId: true, qty: true },
+  });
+  const have = Object.fromEntries(current.map((b) => [b.warehouseId, Number(b.qty)]));
+  const enough = checkStock(plan.deltas, have, m.kind as MoveKind);
+  if (!enough.ok) return fail(enough.reason);
+
+  const applied: AppliedDelta[] = [];
+  try {
+    const movement = await prisma.$transaction(async (tx) => {
+      const created = await tx.stockMovement.create({
+        data: {
+          companyId,
+          productId: product.id,
+          kind: m.kind as MoveKind,
+          status: plan.status,
+          fromWarehouseId: m.fromWarehouseId,
+          toWarehouseId: m.toWarehouseId,
+          qty: new Prisma.Decimal(m.qty),
+          carrierName: m.carrierName?.trim() || null,
+          trackingCode: m.trackingCode?.trim() || null,
+          shippedAt: plan.status === "IN_TRANSIT" ? new Date() : null,
+          expectedAt: m.expectedAt,
+          arrivedAt: plan.status === "DONE" && m.kind === "TRANSFER" ? new Date() : null,
+          note: m.note?.trim() || null,
+          createdById: actorUserId(actor),
+          externalId: external,
+        },
+        select: { id: true },
+      });
+      applied.push(...(await applyDeltas(tx, product.id, plan.deltas, m.kind as MoveKind)));
+      return created;
+    });
+    await logCompanyAction({
+      companyId,
+      actorUserId: actorUserId(actor),
+      action: "MOVEMENT_RECORDED",
+      subject: product.slug,
+      meta: { kind: m.kind, qty: m.qty, status: plan.status, ...actorMeta(actor) },
+    });
+    // Пересечение порога остатка (CO) — после коммита: откатившийся расход факта не
+    // оставляет.
+    await emitStockCrossings({ companyId, actorUserId: actorUserId(actor), applied });
+    return {
+      ok: true as const,
+      id: movement.id,
+      status: plan.status,
+      slug: product.slug,
+      applied,
+      duplicate: false,
+    };
+  } catch (err) {
+    if (err instanceof NegativeBalance) return fail("insufficient_stock");
+    // Гонка двух одновременных запросов с одним ключом идемпотентности: второй упирается
+    // в уникальность и честно отвечает «уже записано», а не заводит второй приход.
+    if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002" && external) {
+      const prior = await prisma.stockMovement.findFirst({
+        where: { companyId, externalId: external },
+        select: { id: true, status: true },
+      });
+      if (prior) {
+        return {
+          ok: true as const,
+          id: prior.id,
+          status: prior.status,
+          slug: product.slug,
+          applied: [],
+          duplicate: true,
+        };
+      }
+    }
+    throw err;
+  }
+}

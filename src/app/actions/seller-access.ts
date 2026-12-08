@@ -16,6 +16,7 @@ import {
   type SellerAccessMode,
 } from "@/lib/products/seller-access";
 import { readAccessProduct, readSellerAccess } from "@/lib/products/seller-access-read";
+import { requestAccess } from "@/lib/products/access-write";
 import { MAX_END_USE_NOTE, parseCountryDecisions, parseSellScope } from "@/lib/export-control/rules";
 import { applyOfferHold } from "@/lib/export-control/apply";
 import { notifyPassportEvent } from "@/lib/products/notify";
@@ -96,95 +97,24 @@ export async function requestSellerAccess(input: {
   unit?: string;
   cashbackPercent?: string;
   note?: string;
-  /// Страны и каналы продаж плюс сведения о конечном использовании (ТЗ 9.3, слайс EG):
-  /// разрешение производителя выдаётся **по каждой стране отдельно**, поэтому просить
-  /// нужно страны, а не «регион продаж» словами.
   countries?: string[];
   channels?: string[];
   endUseNote?: string;
 }) {
   const userId = await viewerId();
   if (!userId) return fail("unauth");
-  const product = await readAccessProduct(input.productId);
-  if (!product) return fail("not_found");
   const gate = await editorCompany(input.companyId, userId);
   // Просит тот, кто вправе поставить цену: заявка и есть просьба пустить его на витрину.
   if (!canWrite(gate, "pricing")) return fail("forbidden");
 
-  const view = await readSellerAccess(product, input.companyId);
-  if (view.state === "allow") return fail("already_allowed");
-  if (!canAskAccess(view.state)) {
-    // `pending` — заявка уже у хозяина; `deny` — режим «только авторизованные», и
-    // висящая заявка, которую никто не одобрит, была бы обманкой (правило BI).
-    return fail(view.state === "pending" ? "already_pending" : "not_authorized");
-  }
-
-  const c = cleanRequestConditions(input);
-  // Страны и каналы разбирает модуль экспортного контроля: правило одно на заявку, на
-  // форму предложения и на массовую загрузку (вторая копия разошлась бы с первой).
-  const scope = parseSellScope({
-    countries: input.countries ?? [],
-    channels: input.channels ?? ["OFFLINE"],
+  // Вся работа — в единственной двери (`requestAccess`, слайс EN): тем же кодом просит
+  // `POST /api/merchant/v1/seller-access`.
+  const r = await requestAccess({
+    ...input,
+    actor: { kind: "user", userId, name: gate?.displayName ?? null },
   });
-  if (!scope.ok) return fail(scope.reason);
-  // Страна, которую производитель запретил вовсе, заявкой не обходится: просить
-  // разрешение там, где его не дадут по построению, значило бы поставить обманку.
-  const banned = await prisma.product.findUnique({
-    where: { id: input.productId },
-    select: { exportBannedCountries: true, exportRequiresEndUse: true },
-  });
-  if (banned && scope.value.countries.some((code) => banned.exportBannedCountries.includes(code))) {
-    return fail("country_banned");
-  }
-  const endUse = typeof input.endUseNote === "string" ? input.endUseNote.trim().slice(0, MAX_END_USE_NOTE) : "";
-  // Производитель требует заявление о конечном использовании — без него заявка не
-  // принимается: это его форма, а не наша любезность (ТЗ 9.3).
-  if (banned?.exportRequiresEndUse && !endUse) return fail("end_use_required");
-
-  const data = {
-    price: c.price === null ? null : new Prisma.Decimal(c.price),
-    currency: c.currency,
-    unit: c.unit,
-    cashbackPercent: c.cashbackPercent === null ? null : new Prisma.Decimal(c.cashbackPercent),
-    note: c.note,
-    countries: scope.value.countries,
-    channels: scope.value.channels,
-    endUseNote: endUse || null,
-    countryDecisions: Prisma.DbNull,
-    status: "PENDING" as const,
-    // Повторная заявка переписывает строку, а прежнее решение остаётся в журнале
-    // предприятия: отказ навсегда означал бы, что одно «нет» закрывает товар на годы.
-    decidedAt: null,
-    decidedById: null,
-    decisionReason: null,
-    conditions: null,
-    revokedAt: null,
-    revokeReason: null,
-    requestedById: userId,
-  };
-  await prisma.sellerAccessRequest.upsert({
-    where: { productId_companyId: { productId: input.productId, companyId: input.companyId } },
-    create: { productId: input.productId, companyId: input.companyId, ...data },
-    update: data,
-  });
-
-  await logCompanyAction({
-    companyId: input.companyId,
-    actorUserId: userId,
-    action: "SELLER_ACCESS_REQUESTED",
-    subject: product.slug,
-    meta: { price: c.price, currency: c.currency },
-  });
-  await notifyPassportEvent({
-    kind: "access_requested",
-    companyId: view.actorCompanyId,
-    productId: product.id,
-    productName: product.name,
-    number: product.slug,
-    actor: gate?.displayName ?? null,
-    excludeUserId: userId,
-  });
-  touch(product.slug, input.companyId);
+  if (!r.ok) return fail(r.reason);
+  touch(r.slug, input.companyId);
   return { ok: true as const };
 }
 

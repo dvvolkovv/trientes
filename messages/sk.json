@@ -7441,12 +7441,16 @@
       "scope": {
         "sales:read": "Účtenky",
         "events:read": "Udalosti",
-        "catalogue:read": "Sortiment"
+        "catalogue:read": "Sortiment",
+        "offers:write": "Ceny a ponuky (zápis)",
+        "stock:write": "Sklad (čítanie a zápis)"
       },
       "scopeHint": {
         "sales:read": "Účtenky a súhrn za obdobie.",
         "events:read": "Predaje, zásoby a správy od zákazníkov ako feed.",
-        "catalogue:read": "Vaše pasy a ponuky, JSON alebo rovnaké CSV ako v profile."
+        "catalogue:read": "Vaše pasy a ponuky, JSON alebo rovnaké CSV ako v profile.",
+        "offers:write": "Nastavte cenu, jednotku, cashback a daňovú sadzbu, pozastavte alebo odstráňte svoju ponuku, požiadajte výrobcu o povolenie predaja.",
+        "stock:write": "Čítajte stavy všetkých svojich skladov a zaznamenávajte príjem, výdaj a korekcie tovaru. Kľúč nemá rozsah pre predajné miesto: funguje pre celú spoločnosť."
       },
       "portalLink": "Úplný popis na vývojárskom portáli →"
     }
@@ -9710,11 +9714,22 @@
       "scope": {
         "sales:read": "účtenky a súhrn za obdobie",
         "events:read": "firemný kanál udalostí",
-        "catalogue:read": "váš sortiment, JSON alebo CSV"
+        "catalogue:read": "váš sortiment, JSON alebo CSV",
+        "offers:write": "nastaviť ceny a ponuky, požiadať o povolenie predávať",
+        "stock:write": "čítať stavy a zaznamenávať pohyby zásob"
       },
       "limits": "{hour} požiadaviek za hodinu na kľúč. Kľúč bez oprávnenia dostane 403 scope_missing — nie prázdny zoznam: prázdna odpoveď by znela ako «nemáte dáta».",
       "journal": "Export sortimentu sa zapisuje do firemného denníka: vynášanie dát z platformy je samostatná akcia. Časté čítania sa tam nezapisujú — zahltili by prácu ľudí; každý kľúč nesie čas svojho posledného použitia.",
       "csv": "S format=csv je odpoveď bajt po bajte ten istý súbor, ktorý exportuje profil, takže «export, opraviť stĺpec, import» funguje aj cez API."
+    },
+    "write": {
+      "title": "Zápis — s kľúčom",
+      "body": "Dve práva na zápis: offers:write na ceny a stock:write na stavy zásob. Každý zápis prechádza tou istou funkciou, akú používa profil, takže platia rovnaké kontroly: povolenie výrobcu predávať, filter podľa krajiny, požiadavka na licenciu, aktívne stiahnutie produktu a pravidlo, že kurz smie predávať len jeho vlastník.",
+      "partial": "Zápis je čiastkový: čo nepomenujete, sa nezmení. Ponuka nesie ešte dve desiatky polí — trieda, permanentka, kurz, záruka a podmienky podľa krajiny — a nahradenie celého riadka by potichu zmazalo to, o čom váš systém nič nevie. Neznáme pole je odmietnuté podľa názvu, nie ignorované.",
+      "idempotency": "Opakovanie požiadavky PUT je zo svojej podstaty neškodné; opakovanie príjmu tovaru nie. Pošlite external_id — váš vlastný kľúč pohybu — a opakovanie vráti ten istý pohyb s duplicate: true namiesto toho, aby položilo tovar na policu dvakrát.",
+      "kinds": "Akceptované pohyby: RECEIPT, ISSUE a ADJUST (oprava potrebuje poznámku). Presun s dopravcom sa neakceptuje a povie to: vyžaduje tri kroky s osobou zodpovednou za každý z nich a dvere, ktoré zvládnu iba prvý, by nechali tovar u dopravcu natrvalo.",
+      "limits": "Rovnaké limity ako pre osobu: 500 pohybov denne na firmu, rátané tým istým počítadlom. Kľúč neobíde limit, ktorý neobíde osoba.",
+      "passport": "Samotný pas sa cez API nezapisuje: súhlas, ktorý ho zverejní do cloudu, podpisuje osoba a úprava zverejneného bloku ide cez schválenie. Do blockchainu sa tiež nič nepodpisuje — projekt nikdy neposlal transakciu."
     },
     "hooks": {
       "title": "Odchádzajúce oznámenia",

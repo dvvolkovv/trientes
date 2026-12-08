@@ -7441,12 +7441,16 @@
       "scope": {
         "sales:read": "Reçus",
         "events:read": "Événements",
-        "catalogue:read": "Gamme de produits"
+        "catalogue:read": "Gamme de produits",
+        "offers:write": "Prix et offres (écriture)",
+        "stock:write": "Stock (lecture et écriture)"
       },
       "scopeHint": {
         "sales:read": "Les reçus et le récapitulatif pour une période.",
         "events:read": "Ventes, stock et messages clients sous forme de flux.",
-        "catalogue:read": "Vos passeports et offres, en JSON ou en CSV identique à celui du tableau de bord."
+        "catalogue:read": "Vos passeports et offres, en JSON ou en CSV identique à celui du tableau de bord.",
+        "offers:write": "Définir le prix, l’unité, le cashback et le taux de taxe, mettre votre offre en pause ou la supprimer, demander à un fabricant l’autorisation de vendre",
+        "stock:write": "Lire les soldes de tous vos entrepôts et enregistrer les entrées, sorties et corrections de marchandises. Une clé n’a pas de périmètre point de vente : elle fonctionne pour toute l’entreprise"
       },
       "portalLink": "Description complète sur le portail développeurs →"
     }
@@ -9710,11 +9714,22 @@
       "scope": {
         "sales:read": "reçus et synthèse de période",
         "events:read": "le flux d’événements de l’entreprise",
-        "catalogue:read": "votre assortiment, JSON ou CSV"
+        "catalogue:read": "votre assortiment, JSON ou CSV",
+        "offers:write": "définir les prix et les offres, demander l'autorisation de vendre",
+        "stock:write": "lire les quantités en stock et enregistrer les mouvements de stock"
       },
       "limits": "{hour} requêtes par heure et par clé. Une clé sans le droit reçoit 403 scope_missing — pas une liste vide : une réponse vide se lirait comme « vous n’avez pas de données ».",
       "journal": "L’export de l’assortiment est inscrit dans le journal de l’entreprise : sortir des données de la plateforme est une action à part. Les lectures fréquentes n’y sont pas inscrites — elles enterreraient le travail des personnes ; chaque clé porte l’heure de sa dernière utilisation.",
       "csv": "Avec format=csv, la réponse est octet par octet le même fichier que celui exporté par le cabinet, donc «export, corriger une colonne, import» se fait aussi via l'API."
+    },
+    "write": {
+      "title": "Écriture — avec une clé",
+      "body": "Deux droits d'écriture : offers:write pour les prix et stock:write pour les quantités. Chaque écriture passe par exactement la même fonction que celle utilisée par le cabinet, donc les mêmes garde‑fous s'appliquent : l'autorisation du fabricant de vendre, le filtre pays, l'exigence de licence, un rappel produit actif et la règle selon laquelle seul le propriétaire du cours peut vendre un cours.",
+      "partial": "Une écriture est partielle : ce que vous ne nommez pas ne change pas. Une offre porte deux douzaines de champs de plus — classe, pass, cours, garantie et conditions par pays — et remplacer toute la ligne effacerait silencieusement ce que votre système ne connaît pas. Un champ inconnu est refusé par son nom plutôt qu'ignoré.",
+      "idempotency": "Répéter un PUT est inoffensif par nature ; répéter une entrée de marchandises ne l'est pas. Passez external_id — votre propre clé pour le mouvement — et une répétition renvoie exactement le même mouvement avec duplicate: true au lieu de mettre les articles en rayon deux fois.",
+      "kinds": "Mouvements acceptés : RECEIPT, ISSUE et ADJUST (une correction nécessite une note). Un transfert avec un transporteur n'est pas accepté et le dit : il se fait en trois étapes avec une personne responsable de chacune, et une porte qui ne peut faire que la première laisserait les marchandises au transporteur pour de bon.",
+      "limits": "Les mêmes plafonds que pour une personne : 500 mouvements par jour et par société, comptés par le même compteur. Une clé ne contourne pas une limite qu'une personne ne peut pas contourner.",
+      "passport": "Le passeport lui‑même n'est pas écrit via l'API : le consentement qui le publie dans le cloud est signé par une personne, et une modification d'un bloc publié passe par une approbation. Rien n'est non plus signé dans une blockchain — le projet n'a jamais envoyé de transaction."
     },
     "hooks": {
       "title": "Notifications sortantes",

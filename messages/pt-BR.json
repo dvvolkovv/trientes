@@ -7441,12 +7441,16 @@
       "scope": {
         "sales:read": "Recibos",
         "events:read": "Eventos",
-        "catalogue:read": "Linha de produtos"
+        "catalogue:read": "Linha de produtos",
+        "offers:write": "Preços e ofertas (escrita)",
+        "stock:write": "Estoque (leitura e escrita)"
       },
       "scopeHint": {
         "sales:read": "Recibos e o resumo de um período.",
         "events:read": "Vendas, estoque e mensagens de clientes em um feed.",
-        "catalogue:read": "Seus passaportes e ofertas, em JSON ou no mesmo CSV do painel."
+        "catalogue:read": "Seus passaportes e ofertas, em JSON ou no mesmo CSV do painel.",
+        "offers:write": "Defina o preço, unidade, cashback e alíquota de imposto, pause ou remova sua oferta, peça permissão a um fabricante para vender.",
+        "stock:write": "Leia os saldos de todos os seus armazéns e registre entradas, saídas e correções. Uma chave não tem escopo de ponto de venda: ela funciona na empresa toda."
       },
       "portalLink": "Descrição completa no portal do desenvolvedor →"
     }
@@ -9710,11 +9714,22 @@
       "scope": {
         "sales:read": "recibos e o resumo do período",
         "events:read": "o feed de eventos da empresa",
-        "catalogue:read": "seu portfólio de produtos, JSON ou CSV"
+        "catalogue:read": "seu portfólio de produtos, JSON ou CSV",
+        "offers:write": "definir preços e ofertas, pedir permissão para vender",
+        "stock:write": "ler saldos e registrar movimentações de estoque"
       },
       "limits": "{hour} solicitações por hora por chave. Uma chave sem a permissão recebe 403 scope_missing — não uma lista vazia: uma resposta vazia soaria como «você não tem dados».",
       "journal": "Exportar o portfólio de produtos é registrado no registro da empresa: tirar dados da plataforma é uma ação separada. Leituras frequentes não são registradas ali — elas soterrariam o trabalho das pessoas; cada chave carrega o momento em que foi usada pela última vez.",
       "csv": "Com format=csv, a resposta é byte por byte o mesmo arquivo que o painel exporta, então «exportar, corrigir uma coluna, importar» funciona pela API também."
+    },
+    "write": {
+      "title": "Gravação — com uma chave",
+      "body": "Duas permissões de escrita: offers:write para preços e stock:write para saldos. Toda escrita passa pela mesma função que o painel usa, então as mesmas proteções se aplicam: a permissão do fabricante para vender, o filtro por país, a exigência de licença, um recall ativo de produto e a regra de que só o dono do curso pode vender um curso.",
+      "partial": "Uma escrita é parcial: o que você não indicar não muda. Uma oferta carrega mais duas dezenas de campos — classe, passe, curso, garantia e termos por país — e substituir a linha inteira apagaria silenciosamente o que o seu sistema não conhece. Um campo desconhecido é recusado pelo nome em vez de ignorado.",
+      "idempotency": "Repetir um PUT é inofensivo por natureza; repetir uma entrada de mercadorias não é. Envie external_id — sua própria chave para a movimentação — e uma repetição retorna a mesma movimentação com duplicate: true em vez de colocar as mercadorias na prateleira duas vezes.",
+      "kinds": "Movimentações aceitas: RECEIPT, ISSUE e ADJUST (uma correção precisa de uma observação). Uma transferência com uma transportadora não é aceita e informa isso: ela exige três etapas com um responsável por cada, e uma porta que só consegue fazer a primeira deixaria as mercadorias com a transportadora para sempre.",
+      "limits": "Os mesmos tetos que para uma pessoa: 500 movimentações por dia por empresa, contadas pelo mesmo contador. Uma chave não contorna um limite que uma pessoa não pode contornar.",
+      "passport": "O próprio passaporte não é escrito pela API: o consentimento que o publica na nuvem é assinado por uma pessoa, e uma edição de um bloco publicado passa por aprovação. Nada é assinado em uma blockchain também — o projeto nunca enviou uma transação."
     },
     "hooks": {
       "title": "Notificações de saída",
