@@ -9,6 +9,23 @@
 import { prisma } from "@/lib/prisma";
 import { parseDocs, type SupplyDoc } from "@/lib/supply/docs";
 import { isOrderOpen, type OrderStatus } from "@/lib/supply/rules";
+import { can as canTeam, parsePermissions, permissionsFor } from "@/lib/company-team/permissions";
+import type { DraftReason, SuggestReason } from "@/lib/supply/reorder";
+
+/** Имя человека наружу: `@имя-входа` (решение BT), иначе имя, иначе обрезок ключа. */
+function personLabel(user: { username: string | null; name: string | null } | null): string | null {
+  if (!user) return null;
+  return user.username ? `@${user.username}` : (user.name ?? null);
+}
+
+/**
+ * Причины из JSONB. Мусор читается как «причин нет», а не роняет страницу: журнал
+ * неизменяем, и строка старого вида обязана остаться читаемой.
+ */
+function parseReasons<T>(raw: unknown): T[] {
+  if (!Array.isArray(raw)) return [];
+  return raw.filter((r) => r && typeof r === "object" && typeof (r as { code?: unknown }).code === "string") as T[];
+}
 
 export type SupplierRow = {
   id: string;
@@ -66,6 +83,10 @@ export type OrderRow = {
   confirmedEta: Date | null;
   autoDrafted: boolean;
   createdAt: Date;
+  /** Кому адресован черновик и ждёт ли он утверждения (слайс EV). */
+  assigneeId: string | null;
+  assigneeLabel: string | null;
+  awaitingApproval: boolean;
 };
 
 const ORDER_LIST_SELECT = {
@@ -75,6 +96,9 @@ const ORDER_LIST_SELECT = {
   confirmedEta: true,
   autoDrafted: true,
   createdAt: true,
+  assigneeId: true,
+  assignee: { select: { username: true, name: true } },
+  approvalRequestedAt: true,
   supplier: { select: { name: true } },
   company: { select: { displayName: true } },
   warehouse: { select: { name: true } },
@@ -88,6 +112,9 @@ type ListShape = {
   confirmedEta: Date | null;
   autoDrafted: boolean;
   createdAt: Date;
+  assigneeId: string | null;
+  assignee: { username: string | null; name: string | null } | null;
+  approvalRequestedAt: Date | null;
   supplier: { name: string };
   company: { displayName: string };
   warehouse: { name: string } | null;
@@ -106,7 +133,61 @@ function toRow(r: ListShape): OrderRow {
     confirmedEta: r.confirmedEta,
     autoDrafted: r.autoDrafted,
     createdAt: r.createdAt,
+    assigneeId: r.assigneeId,
+    assigneeLabel: personLabel(r.assignee),
+    // Просьба об утверждении живёт только у черновика: штамп остаётся и после
+    // утверждения (им отвечаем «кто просил»), и без проверки статуса отправленный и
+    // отменённый заказ показывали бы «ждёт утверждения» — поймано живым прогоном.
+    awaitingApproval: r.approvalRequestedAt !== null && (r.status as OrderStatus) === "DRAFT",
   };
+}
+
+/**
+ * Числа товароведа по строкам заказа (ТЗ 15.5 п. 1: «остатки, продажи за период,
+ * прогноз»). Все три — наши же: остаток из `StockBalance`, продажи из чеков CK, а
+ * прогноз это деление, а не предсказание.
+ */
+export type LineFacts = { onHand: number; sold30: number; daysLeft: number | null };
+
+export async function readOrderLineFacts(
+  warehouseId: string | null,
+  productIds: readonly string[],
+  now: Date = new Date(),
+): Promise<Map<string, LineFacts>> {
+  const out = new Map<string, LineFacts>();
+  if (!warehouseId || productIds.length === 0) return out;
+  const from = new Date(now.getTime() - 30 * 86_400_000);
+  const [balances, lines] = await Promise.all([
+    prisma.stockBalance.findMany({
+      where: { warehouseId, productId: { in: [...productIds] } },
+      select: { productId: true, qty: true },
+    }),
+    prisma.saleLine.findMany({
+      where: {
+        productId: { in: [...productIds] },
+        sale: { warehouseId, status: "COMPLETED", createdAt: { gte: from } },
+      },
+      select: { productId: true, qty: true },
+    }),
+  ]);
+  const sold = new Map<string, number>();
+  for (const l of lines) {
+    if (!l.productId) continue;
+    sold.set(l.productId, (sold.get(l.productId) ?? 0) + Number(l.qty));
+  }
+  const onHand = new Map(balances.map((b) => [b.productId, Number(b.qty)]));
+  for (const id of productIds) {
+    const have = onHand.get(id) ?? 0;
+    const sold30 = sold.get(id) ?? 0;
+    out.set(id, {
+      onHand: have,
+      sold30,
+      // Прогноза без продаж не бывает: делить на ноль нечем, и «хватит навсегда» —
+      // утверждение, которого мы не делаем (правило BD).
+      daysLeft: sold30 > 0 ? Math.floor(have / (sold30 / 30)) : null,
+    });
+  }
+  return out;
 }
 
 /** Заказы покупателя. Участок сужает по складу: склада вне участка человек не видит. */
@@ -155,6 +236,19 @@ export type OrderLineView = {
   /** Цена подставлена по прайсу производителя (слайс EQ), а не набрана руками. */
   fromPriceList: boolean;
   note: string | null;
+  /** Из чего сложилось количество и поправка с причиной (слайс EV). */
+  reasons: DraftReason[];
+  suggestedQty: number | null;
+  suggestReasons: SuggestReason[];
+};
+
+export type OrderApproval = {
+  requestedAt: Date | null;
+  requestedByLabel: string | null;
+  approvedAt: Date | null;
+  approvedByLabel: string | null;
+  declinedAt: Date | null;
+  declineReason: string | null;
 };
 
 export type OrderView = {
@@ -176,6 +270,10 @@ export type OrderView = {
   declineReason: string | null;
   cancelReason: string | null;
   autoDrafted: boolean;
+  /** Ответственный товаровед и состояние утверждения (слайс EV). */
+  assigneeId: string | null;
+  assigneeLabel: string | null;
+  approval: OrderApproval;
   docs: SupplyDoc[];
   sentAt: Date | null;
   confirmedAt: Date | null;
@@ -205,6 +303,14 @@ export async function readOrder(orderId: string): Promise<OrderView | null> {
       declineReason: true,
       cancelReason: true,
       autoDrafted: true,
+      assigneeId: true,
+      assignee: { select: { username: true, name: true } },
+      approvalRequestedAt: true,
+      approvalRequestedBy: { select: { username: true, name: true } },
+      approvedAt: true,
+      approvedBy: { select: { username: true, name: true } },
+      approvalDeclinedAt: true,
+      approvalDeclineReason: true,
       docs: true,
       sentAt: true,
       confirmedAt: true,
@@ -224,6 +330,9 @@ export async function readOrder(orderId: string): Promise<OrderView | null> {
           // Цена подставлена по оптовому прайсу производителя (слайс EQ): товаровед должен
           // видеть не только число, но и откуда оно (пункт 4 ТЗ WPP 18).
           wholesalePriceId: true,
+          autoReason: true,
+          suggestedQty: true,
+          suggestReason: true,
           product: { select: { name: true, slug: true } },
         },
       },
@@ -248,6 +357,16 @@ export async function readOrder(orderId: string): Promise<OrderView | null> {
     declineReason: row.declineReason,
     cancelReason: row.cancelReason,
     autoDrafted: row.autoDrafted,
+    assigneeId: row.assigneeId,
+    assigneeLabel: personLabel(row.assignee),
+    approval: {
+      requestedAt: row.approvalRequestedAt,
+      requestedByLabel: personLabel(row.approvalRequestedBy),
+      approvedAt: row.approvedAt,
+      approvedByLabel: personLabel(row.approvedBy),
+      declinedAt: row.approvalDeclinedAt,
+      declineReason: row.approvalDeclineReason,
+    },
     docs: parseDocs(row.docs),
     sentAt: row.sentAt,
     confirmedAt: row.confirmedAt,
@@ -265,6 +384,9 @@ export async function readOrder(orderId: string): Promise<OrderView | null> {
       unit: l.unit,
       fromPriceList: l.wholesalePriceId !== null,
       note: l.note,
+      reasons: parseReasons<DraftReason>(l.autoReason),
+      suggestedQty: l.suggestedQty === null ? null : Number(l.suggestedQty),
+      suggestReasons: parseReasons<SuggestReason>(l.suggestReason),
     })),
   };
 }
@@ -280,6 +402,9 @@ export type ReorderRuleRow = {
   minQty: number;
   targetQty: number;
   onHand: number;
+  /** Срок поставки и кратность упаковки (слайс EV): «когда» и «по сколько». */
+  leadTimeDays: number | null;
+  packSize: number | null;
 };
 
 /** Правила автозаказа с текущим остатком рядом: порог без остатка не читается. */
@@ -301,6 +426,8 @@ export async function readReorderRules(
       supplierId: true,
       minQty: true,
       targetQty: true,
+      leadTimeDays: true,
+      packSize: true,
       warehouse: { select: { name: true } },
       product: { select: { name: true } },
       supplier: { select: { name: true } },
@@ -326,7 +453,92 @@ export async function readReorderRules(
     minQty: Number(r.minQty),
     targetQty: Number(r.targetQty),
     onHand: have.get(`${r.warehouseId}:${r.productId}`) ?? 0,
+    leadTimeDays: r.leadTimeDays,
+    packSize: r.packSize === null ? null : Number(r.packSize),
   }));
+}
+
+/**
+ * Ответственные товароведы предприятия (ТЗ WPP 15.5, слайс EV). Имя оси показывается
+ * словами, а ключ — названием товара или склада: строка «PRODUCT cmx…» не читается.
+ */
+export type ResponsibleRow = {
+  id: string;
+  scope: "PRODUCT" | "CATEGORY" | "WAREHOUSE";
+  scopeKey: string;
+  scopeLabel: string;
+  userId: string;
+  userLabel: string;
+};
+
+export async function readSupplyResponsible(companyId: string): Promise<ResponsibleRow[]> {
+  const rows = await prisma.supplyResponsible.findMany({
+    where: { companyId },
+    orderBy: [{ scope: "asc" }, { createdAt: "asc" }],
+    select: {
+      id: true,
+      scope: true,
+      scopeKey: true,
+      userId: true,
+      user: { select: { username: true, name: true } },
+    },
+  });
+  if (rows.length === 0) return [];
+  const productIds = rows.filter((r) => r.scope === "PRODUCT").map((r) => r.scopeKey);
+  const warehouseIds = rows.filter((r) => r.scope === "WAREHOUSE").map((r) => r.scopeKey);
+  const [products, warehouses] = await Promise.all([
+    productIds.length > 0
+      ? prisma.product.findMany({ where: { id: { in: productIds } }, select: { id: true, name: true } })
+      : Promise.resolve([]),
+    warehouseIds.length > 0
+      ? prisma.warehouse.findMany({ where: { id: { in: warehouseIds } }, select: { id: true, name: true } })
+      : Promise.resolve([]),
+  ]);
+  const productName = new Map(products.map((p) => [p.id, p.name]));
+  const warehouseName = new Map(warehouses.map((w) => [w.id, w.name]));
+  return rows.map((r) => ({
+    id: r.id,
+    scope: r.scope,
+    scopeKey: r.scopeKey,
+    // Исчезнувший товар или склад показываем ключом: строка остаётся читаемой, а правило
+    // всё равно больше ни на что не сработает (приём журнала «незнакомый код как есть»).
+    scopeLabel:
+      r.scope === "PRODUCT"
+        ? (productName.get(r.scopeKey) ?? r.scopeKey)
+        : r.scope === "WAREHOUSE"
+          ? (warehouseName.get(r.scopeKey) ?? r.scopeKey)
+          : r.scopeKey,
+    userId: r.userId,
+    userLabel: r.user?.username ? `@${r.user.username}` : (r.user?.name ?? r.userId.slice(0, 6)),
+  }));
+}
+
+/** Члены команды с доступом к разделу — только их можно назвать ответственными. */
+export async function readSupplyTargets(companyId: string) {
+  const members = await prisma.companyMember.findMany({
+    where: { companyId },
+    select: {
+      userId: true,
+      role: true,
+      teamRole: { select: { permissions: true } },
+      user: { select: { username: true, name: true } },
+    },
+  });
+  return members
+    .filter((m) =>
+      canTeam(
+        permissionsFor({
+          role: m.role,
+          rolePermissions: m.teamRole ? parsePermissions(m.teamRole.permissions) : null,
+        }),
+        "supply",
+        "VIEW",
+      ),
+    )
+    .map((m) => ({
+      userId: m.userId,
+      label: m.user?.username ? `@${m.user.username}` : (m.user?.name ?? m.userId.slice(0, 6)),
+    }));
 }
 
 /** Предприятия, которых можно назвать поставщиком-порталом: залистованные и живые. */

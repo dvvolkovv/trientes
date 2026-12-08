@@ -6903,7 +6903,14 @@
       "POLICY_TEMPLATE_ARCHIVED": "패스포트 정책이 보관됨",
       "POLICY_TEMPLATE_RESTORED": "패스포트 정책이 복원됨",
       "OFFER_SALE_STARTED": "오퍼에서 세일 시작",
-      "OFFER_SALE_STOPPED": "세일 중지"
+      "OFFER_SALE_STOPPED": "세일 중지",
+      "SUPPLY_RESPONSIBLE_SET": "담당 구매자가 지정됨",
+      "SUPPLY_RESPONSIBLE_REMOVED": "담당 구매자가 해제됨",
+      "SUPPLY_LIMIT_SET": "구매 승인 한도가 변경됨",
+      "ORDER_APPROVAL_REQUESTED": "구매 요청이 승인을 위해 전송됨",
+      "ORDER_APPROVED": "구매 요청이 승인되어 전송됨",
+      "ORDER_APPROVAL_DECLINED": "구매 요청이 승인되지 않음",
+      "ORDER_SUGGESTION_APPLIED": "제안된 수량이 적용됨"
     }
   },
   "cabinetTasks": {
@@ -7232,7 +7239,9 @@
       "CLOSE": "주문 종결",
       "CANCEL": "주문 취소",
       "CONFIRM_SELF": "공급업체 날짜 기록",
-      "SHIP_SELF": "공급업체 발송으로 표시"
+      "SHIP_SELF": "공급업체 발송으로 표시",
+      "APPROVE": "승인하고 전송",
+      "APPROVAL_DECLINE": "승인하지 않음"
     },
     "error": {
       "unauth": "먼저 로그인하세요.",
@@ -7273,11 +7282,84 @@
       "bad_type": "PDF, PNG, JPEG, WebP 파일만 허용됩니다.",
       "order_required": "주문이 없습니다.",
       "bad_form": "업로드를 읽을 수 없습니다.",
-      "no_file": "파일을 선택하세요."
+      "no_file": "파일을 선택하세요.",
+      "lead_invalid": "리드 타임은 일 단위의 정수입니다(1–365).",
+      "pack_invalid": "포장 단위는 0보다 큰 숫자여야 합니다.",
+      "scope_invalid": "축을 선택하세요: 상품, 카테고리 또는 창고.",
+      "scope_key_required": "이 사람이 책임질 대상을 선택하세요.",
+      "not_member": "이 사람은 팀에 속해 있지 않습니다.",
+      "no_supply_access": "이 사람은 Supply에 대한 접근 권한이 없습니다: 이 사람에게 주소된 초안은 닫힌 문으로 이어질 것입니다.",
+      "out_of_scope": "이 창고는 해당 사람ের 담당 범위를 벗어납니다.",
+      "warehouse_unknown": "해당 창고가 없습니다.",
+      "owner_only": "회사 소유자만 수행할 수 있습니다.",
+      "limit_invalid": "한도는 0보다 큰 금액이어야 합니다; 제거하려면 필드를 비워 두세요.",
+      "currency_invalid": "한도의 통화를 선택하세요.",
+      "not_pending": "이 요청은 승인 대기 중이 아닙니다.",
+      "no_suggestion": "이 라인에는 제안이 없습니다."
     },
     "selfDrivenHint": "이 공급업체는 Trientes에 포털이 없으므로 주문 상태를 직접 관리해야 합니다: 그들이 제공한 날짜를 기록하고 출고될 때 발송으로 표시하세요.",
     "ruleBelow": "임계값 미만",
-    "fromPriceList": "가격표 기준"
+    "fromPriceList": "가격표 기준",
+    "leadTimeDays": "리드 타임, 일",
+    "packSize": "포장 단위",
+    "ruleLead": "리드 {days}일",
+    "rulePack": "포장 {qty}",
+    "assignee": "담당 구매자",
+    "assignedTo": "{who}용",
+    "approvedBy": "승인자",
+    "awaitingApproval": "승인 대기 중",
+    "approvalWaiting": "이 요청은 회사 한도를 초과하여 소유자의 승인을 기다리고 있습니다.",
+    "approvalWaitingBy": "{who}가 이 요청의 승인을 요청했습니다: 금액이 회사 한도를 초과합니다.",
+    "approvalOwnerOnly": "회사 소유자만 승인합니다 — 한도는 소유자의 규칙이고, 한도에 묶인 사람은 이를 해제할 수 없습니다.",
+    "approvalDeclined": "소유자가 이 요청을 승인하지 않았습니다: {reason}",
+    "suggestQty": "제안 수량: {qty}",
+    "applySuggestion": "제안 적용",
+    "lineOnHand": "현재고 {qty}",
+    "lineSold30": "30일 판매 {qty}",
+    "lineDaysLeft": "이 추세로 {days}일 분",
+    "responsibleHeading": "담당 구매자",
+    "responsibleIntro": "초안은 이 품목들의 담당자에게 전달됩니다. 가장 구체적인 규칙이 우선합니다: 제품, 그다음 카테고리, 그다음 창고 순서. 지정된 사람이 없으면 — 예전처럼 초안은 공유 상태로 유지됩니다.",
+    "responsibleEmpty": "아직 지정된 사람이 없습니다; 초안은 공유 상태로 유지됩니다.",
+    "responsibleAdd": "담당 구매자 지정",
+    "responsibleRemove": "제거",
+    "responsiblePerson": "팀 구성원",
+    "responsibleNeedTargets": "아직 팀에서 이 섹션에 접근할 수 있는 사람이 없습니다: 열 수 없는 사람에게 주소된 초안은 어디에도 도달하지 않습니다.",
+    "responsibleNeedScope": "이 축에서 선택할 항목이 아직 없습니다.",
+    "limitHeading": "승인 한도",
+    "limitIntro": "이 금액을 초과하는 요청은 공급업체로 가지 않고 당신에게 승인 요청으로 전송됩니다. 이를 승인하면 주문이 전송됩니다.",
+    "limitAmount": "한도",
+    "limitCurrency": "통화",
+    "limitHint": "필드를 비워 두면 한도가 제거됩니다; 0이 아닙니다. 가격이 없거나 다른 통화의 요청은 항상 당신의 승인이 필요합니다 — 비교할 수 없는 것은 비교하지 않습니다.",
+    "seasonalityNote": "제안은 귀하의 자체 데이터에서 산출됩니다: 예정된 프로모션과 지난달의 판매 추세. 계절성은 반영되지 않습니다 — 수년치 판매 데이터가 필요하고, 여기에 있는 입고 데이터는 수주밖에 되지 않습니다.",
+    "draftReason": {
+      "below_point": "현재고 {qty} — 발주점에 있거나 그 이하",
+      "lead_time": "이 추세로 {days}일 후 {qty} 소진 — 납기까지 발주점 미만",
+      "in_transit": "{qty} 이미 운송 중",
+      "on_order": "{qty} 이미 발주됨",
+      "pack": "포장 단위 {qty}로 올림",
+      "suggest_applied": "제안 적용됨: {qty}"
+    },
+    "suggestReason": {
+      "promo": "프로모션 {date}까지: 이 추세로 {days}일 내 {qty} 추가 소진",
+      "trend_up": "전월 대비 매출 {pct}% 증가",
+      "trend_down": "전월 대비 매출 {pct}% 감소"
+    },
+    "scope": {
+      "PRODUCT": "제품",
+      "CATEGORY": "카테고리",
+      "WAREHOUSE": "창고"
+    },
+    "scopeKey": {
+      "PRODUCT": "어떤 제품",
+      "CATEGORY": "어떤 카테고리",
+      "WAREHOUSE": "어느 창고"
+    },
+    "confirmWithReason": "이 사유로 확인",
+    "approvalReason": {
+      "over_limit": "{total} {orderCurrency} 금액이 회사 한도 {limit} {currency}를 초과합니다.",
+      "unknown_total": "요청에 가격이 없어 한도와 비교할 수 없습니다 — 빈 가격 필드로 한도를 우회하지 못하도록 합니다.",
+      "currency_mismatch": "요청 통화는 {orderCurrency}, 한도 통화는 {currency}입니다: 서로 다른 통화의 금액은 비교하지 않습니다."
+    }
   },
   "cabinetInterests": {
     "title": "관심사와 경로",

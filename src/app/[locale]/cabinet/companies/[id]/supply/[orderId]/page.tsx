@@ -4,8 +4,10 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { getViewerCompanyById, canEditSection, canSeeSection } from "@/lib/business";
 import { pointScopeAllows } from "@/lib/company-team/permissions";
 import { readMovableProducts } from "@/lib/warehouse/read";
-import { readOrder } from "@/lib/supply/read";
+import { readOrder, readOrderLineFacts } from "@/lib/supply/read";
 import { orderTotal } from "@/lib/supply/rules";
+import { approvalCheck } from "@/lib/supply/reorder";
+import { prisma } from "@/lib/prisma";
 import { OrderBoard } from "@/components/supply/order-board";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 
@@ -24,7 +26,7 @@ export default async function SupplyOrderPage({
   const { locale, id, orderId } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("supply");
-  const { userId, company, permissions, pointScope } = await getViewerCompanyById(id);
+  const { userId, company, permissions, pointScope, role } = await getViewerCompanyById(id);
   if (!userId) redirect(`/${locale}/login`);
   if (!company) notFound();
   if (!canSeeSection(permissions, "supply")) notFound();
@@ -42,7 +44,29 @@ export default async function SupplyOrderPage({
 
   const manage = canEditSection(permissions, "supply") && !company.suspendedAt && !company.deletedAt;
   const products = isBuyer ? await readMovableProducts(order.buyerCompanyId) : [];
+  // Числа товароведа (ТЗ 15.5 п. 1) видит покупатель: это его остатки и его продажи.
+  const facts = isBuyer
+    ? await readOrderLineFacts(order.warehouseId, order.lines.map((l) => l.productId))
+    : new Map();
   const total = orderTotal(order.lines.map((l) => ({ qty: l.qty, price: l.price })));
+  // Почему заявка ждёт утверждения, считаем тем же правилом, что и отправка: хранить
+  // причину незачем — правка строк просьбу всё равно гасит, а вторая запись того же
+  // факта разошлась бы с первой (правило BI).
+  const limits = isBuyer
+    ? await prisma.company.findUnique({
+        where: { id: order.buyerCompanyId },
+        select: { supplyApprovalLimit: true, supplyApprovalCurrency: true },
+      })
+    : null;
+  const limit = limits?.supplyApprovalLimit ? Number(limits.supplyApprovalLimit) : null;
+  const limitCurrency = limits?.supplyApprovalCurrency ?? null;
+  const verdict = approvalCheck({
+    total,
+    currency: order.currency,
+    limit,
+    limitCurrency,
+    byOwner: false,
+  });
   const d = (date: Date | null) => (date ? date.toISOString().slice(0, 10) : null);
 
   return (
@@ -100,6 +124,18 @@ export default async function SupplyOrderPage({
             </dd>
           </div>
         ) : null}
+        {order.assigneeLabel ? (
+          <div>
+            <dt className="text-[12px] uppercase tracking-[0.14em] text-muted">{t("assignee")}</dt>
+            <dd>{order.assigneeLabel}</dd>
+          </div>
+        ) : null}
+        {order.approval.approvedByLabel ? (
+          <div>
+            <dt className="text-[12px] uppercase tracking-[0.14em] text-muted">{t("approvedBy")}</dt>
+            <dd>{order.approval.approvedByLabel}</dd>
+          </div>
+        ) : null}
         {order.note ? (
           <div className="md:col-span-2">
             <dt className="text-[12px] uppercase tracking-[0.14em] text-muted">{t("note")}</dt>
@@ -132,6 +168,19 @@ export default async function SupplyOrderPage({
           // Нет портала — ходы второй стороны делает сам покупатель, иначе заказ
           // внешнему поставщику замирал бы на «отправлено» навсегда (живой прогон BI).
           hasPortal: Boolean(order.supplierCompanyId),
+          approval: {
+            requestedAt: order.approval.requestedAt ? order.approval.requestedAt.toISOString() : null,
+            requestedByLabel: order.approval.requestedByLabel,
+            declinedAt: order.approval.declinedAt ? order.approval.declinedAt.toISOString() : null,
+            declineReason: order.approval.declineReason,
+            reason: verdict.reason,
+            limit,
+            limitCurrency,
+            total,
+          },
+          // Утверждает только владелец: предел, который может поднять ограниченный им
+          // человек, пределом не является (решение ES).
+          viewerIsOwner: isBuyer && role === "OWNER",
           lines: order.lines.map((l) => ({
             id: l.id,
             productName: l.productName,
@@ -143,6 +192,10 @@ export default async function SupplyOrderPage({
             // Цена подставлена по оптовому прайсу производителя (слайс EQ, ТЗ 18 п.4):
             // товаровед должен видеть не только число, но и откуда оно.
             fromPriceList: l.fromPriceList,
+            reasons: l.reasons,
+            suggestedQty: l.suggestedQty,
+            suggestReasons: l.suggestReasons,
+            facts: facts.get(l.productId) ?? null,
           })),
           docs: order.docs.map((doc) => ({ name: doc.name, filename: doc.filename, side: doc.side })),
         }}

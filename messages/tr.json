@@ -6903,7 +6903,14 @@
       "POLICY_TEMPLATE_ARCHIVED": "Pasaport politikası arşivlendi",
       "POLICY_TEMPLATE_RESTORED": "Pasaport politikası geri yüklendi",
       "OFFER_SALE_STARTED": "Bir teklifte indirim başlatıldı",
-      "OFFER_SALE_STOPPED": "İndirim durduruldu"
+      "OFFER_SALE_STOPPED": "İndirim durduruldu",
+      "SUPPLY_RESPONSIBLE_SET": "Sorumlu alıcı atandı",
+      "SUPPLY_RESPONSIBLE_REMOVED": "Sorumlu alıcı kaldırıldı",
+      "SUPPLY_LIMIT_SET": "Satın alma onay limiti değiştirildi",
+      "ORDER_APPROVAL_REQUESTED": "Satın alma talebi onaya gönderildi",
+      "ORDER_APPROVED": "Satın alma talebi onaylandı ve gönderildi",
+      "ORDER_APPROVAL_DECLINED": "Satın alma talebi onaylanmadı",
+      "ORDER_SUGGESTION_APPLIED": "Önerilen miktar uygulandı"
     }
   },
   "cabinetTasks": {
@@ -7232,7 +7239,9 @@
       "CLOSE": "Siparişi kapat",
       "CANCEL": "Siparişi iptal et",
       "CONFIRM_SELF": "Tedarikçinin tarihini kaydet",
-      "SHIP_SELF": "Tedarikçi tarafından gönderildi olarak işaretle"
+      "SHIP_SELF": "Tedarikçi tarafından gönderildi olarak işaretle",
+      "APPROVE": "Onayla ve gönder",
+      "APPROVAL_DECLINE": "Onaylama"
     },
     "error": {
       "unauth": "Önce oturum açın.",
@@ -7273,11 +7282,84 @@
       "bad_type": "Yalnızca PDF, PNG, JPEG ve WebP dosyaları kabul edilir.",
       "order_required": "Sipariş eksik.",
       "bad_form": "Yükleme okunamadı.",
-      "no_file": "Bir dosya seçin."
+      "no_file": "Bir dosya seçin.",
+      "lead_invalid": "Temin süresi gün cinsinden tam sayı olmalı (1–365).",
+      "pack_invalid": "Paket boyutu sıfırdan büyük bir sayı olmalı.",
+      "scope_invalid": "Eksen seçin: ürün, kategori veya depo.",
+      "scope_key_required": "Bu kişinin neyden sorumlu olduğunu seçin.",
+      "not_member": "Bu kişi ekibinizde değil.",
+      "no_supply_access": "Bu kişinin Supply bölümüne erişimi yok: ona yönlendirilen bir taslak kapalı kapıya çıkar.",
+      "out_of_scope": "Bu depo o kişinin kapsamının dışında.",
+      "warehouse_unknown": "Böyle bir depo yok.",
+      "owner_only": "Bunu yalnızca şirket sahibi yapabilir.",
+      "limit_invalid": "Limit sıfırdan büyük bir tutar olmalı; kaldırmak için alanı boş bırakın.",
+      "currency_invalid": "Limitin para birimini seçin.",
+      "not_pending": "Bu istek onay beklemiyor.",
+      "no_suggestion": "Bu satırda öneri yok."
     },
     "selfDrivenHint": "Bu tedarikçinin Trientes'te bir portalı yok, bu yüzden sipariş durumlarını kendin takip edersin: verdikleri tarihi not al ve sevkiyat yola çıktığında işaretle.",
     "ruleBelow": "eşik altında",
-    "fromPriceList": "fiyat listesinden"
+    "fromPriceList": "fiyat listesinden",
+    "leadTimeDays": "Temin süresi, gün",
+    "packSize": "Paket boyutu",
+    "ruleLead": "temin {days} g",
+    "rulePack": "paket {qty}",
+    "assignee": "Sorumlu alıcı",
+    "assignedTo": "{who} için",
+    "approvedBy": "Onaylayan",
+    "awaitingApproval": "Onay bekliyor",
+    "approvalWaiting": "Bu istek şirket limitinin üzerinde ve şirket sahibinin onayını bekliyor.",
+    "approvalWaitingBy": "{who} bu isteğin onaylanmasını istedi: tutar şirket limitinin üzerinde.",
+    "approvalOwnerOnly": "Bunu yalnızca şirket sahibi onaylar — limit sahibinin kuralıdır ve limite tabi olan biri onu kaldıramaz.",
+    "approvalDeclined": "Şirket sahibi bu isteği onaylamadı: {reason}",
+    "suggestQty": "Önerilen miktar: {qty}",
+    "applySuggestion": "Öneriyi uygula",
+    "lineOnHand": "elde {qty}",
+    "lineSold30": "30 günde satılan {qty}",
+    "lineDaysLeft": "bu hızla {days} g yeter",
+    "responsibleHeading": "Sorumlu alıcılar",
+    "responsibleIntro": "Taslak bu pozisyonlardan sorumlu kişiye gider. En yakın kural geçerlidir: önce ürün, sonra kategori, sonra depo. Kimse atanmazsa — taslak eskisi gibi paylaşılan olarak kalır.",
+    "responsibleEmpty": "Henüz kimse atanmadı; taslaklar paylaşılan olarak kalıyor.",
+    "responsibleAdd": "Sorumlu bir alıcı ata",
+    "responsibleRemove": "Kaldır",
+    "responsiblePerson": "Ekip üyesi",
+    "responsibleNeedTargets": "Ekipte henüz kimsenin bu bölüme erişimi yok: açamayan birine yönlendirilen taslak bir yere varmaz.",
+    "responsibleNeedScope": "Bu eksende henüz seçilecek bir şey yok.",
+    "limitHeading": "Onay limiti",
+    "limitIntro": "Bu tutarı aşan bir talep, tedarikçiye gitmek yerine onayınıza gönderilir. Onayladığınızda sipariş gönderilir",
+    "limitAmount": "Limit",
+    "limitCurrency": "Para birimi",
+    "limitHint": "Boş alan limiti kaldırır; sıfır değildir. Fiyatsız ya da farklı bir para birimindeki bir talep her zaman onayınızı gerektirir — karşılaştırılamayanı karşılaştırmayız",
+    "seasonalityNote": "Öneriler kendi verilerinizden hesaplanır: planlanan promosyon ve geçen ayın satış eğilimi. Mevsimsellik hesaba katılmaz — yıllar süren satışlar gerekir ve buradaki kayıtlar sadece birkaç haftalıktır",
+    "draftReason": {
+      "below_point": "stokta {qty} — sipariş noktasında veya altında",
+      "lead_time": "bu hızda {qty} {days} g içinde tükenir — teslim süresine göre sipariş noktasının altında",
+      "in_transit": "{qty} zaten yolda",
+      "on_order": "{qty} zaten siparişte",
+      "pack": "{qty}'lik pakete yuvarlandı",
+      "suggest_applied": "öneri uygulandı: {qty}"
+    },
+    "suggestReason": {
+      "promo": "{date} tarihine kadar promosyon: bu hızda {qty} daha {days} g içinde tükenir",
+      "trend_up": "satışlar önceki aya göre %{pct} arttı",
+      "trend_down": "satışlar önceki aya göre %{pct} düştü"
+    },
+    "scope": {
+      "PRODUCT": "Ürün",
+      "CATEGORY": "Kategori",
+      "WAREHOUSE": "Depo"
+    },
+    "scopeKey": {
+      "PRODUCT": "Hangi ürün",
+      "CATEGORY": "Hangi kategori",
+      "WAREHOUSE": "Hangi depo"
+    },
+    "confirmWithReason": "Bu gerekçeyle onayla",
+    "approvalReason": {
+      "over_limit": "Tutar {total} {orderCurrency}, şirket limiti {limit} {currency} değerinin üzerindedir.",
+      "unknown_total": "Talepte fiyatlar yok, bu yüzden limit ile karşılaştıracak bir şey yok — boş bir fiyat alanıyla limitin aşılmasına izin vermiyoruz.",
+      "currency_mismatch": "Talep {orderCurrency} cinsinden, limit ise {currency} cinsinden: farklı para birimlerindeki tutarları karşılaştırmıyoruz."
+    }
   },
   "cabinetInterests": {
     "title": "İlgi alanları ve rotalar",

@@ -6903,7 +6903,14 @@
       "POLICY_TEMPLATE_ARCHIVED": "Politika pasu archivovaná",
       "POLICY_TEMPLATE_RESTORED": "Politika pasu obnovená",
       "OFFER_SALE_STARTED": "Spustená zľava na ponuke",
-      "OFFER_SALE_STOPPED": "Zľava zastavená"
+      "OFFER_SALE_STOPPED": "Zľava zastavená",
+      "SUPPLY_RESPONSIBLE_SET": "Priradený zodpovedný nákupca",
+      "SUPPLY_RESPONSIBLE_REMOVED": "Zodpovedný nákupca odstránený",
+      "SUPPLY_LIMIT_SET": "Zmenený limit schvaľovania nákupov",
+      "ORDER_APPROVAL_REQUESTED": "Žiadosť o nákup odoslaná na schválenie",
+      "ORDER_APPROVED": "Žiadosť o nákup schválená a odoslaná",
+      "ORDER_APPROVAL_DECLINED": "Žiadosť o nákup neschválená",
+      "ORDER_SUGGESTION_APPLIED": "Navrhnuté množstvo použité"
     }
   },
   "cabinetTasks": {
@@ -7232,7 +7239,9 @@
       "CLOSE": "Uzatvoriť objednávku",
       "CANCEL": "Zrušiť objednávku",
       "CONFIRM_SELF": "Zapísať dátum dodávateľa",
-      "SHIP_SELF": "Označiť ako odoslané dodávateľom"
+      "SHIP_SELF": "Označiť ako odoslané dodávateľom",
+      "APPROVE": "Schváliť a odoslať",
+      "APPROVAL_DECLINE": "Neschváliť"
     },
     "error": {
       "unauth": "Najprv sa prihláste.",
@@ -7273,11 +7282,84 @@
       "bad_type": "Akceptujú sa iba súbory PDF, PNG, JPEG a WebP.",
       "order_required": "Chýba objednávka.",
       "bad_form": "Nahraný súbor sa nepodarilo prečítať.",
-      "no_file": "Vyberte súbor."
+      "no_file": "Vyberte súbor.",
+      "lead_invalid": "Dodacia lehota je celé číslo v dňoch (1–365).",
+      "pack_invalid": "Veľkosť balenia je číslo väčšie ako nula.",
+      "scope_invalid": "Vyberte os: produkt, kategória alebo sklad.",
+      "scope_key_required": "Vyberte, za čo je táto osoba zodpovedná.",
+      "not_member": "Táto osoba nie je vo vašom tíme.",
+      "no_supply_access": "Táto osoba nemá prístup k Supply: koncept adresovaný tejto osobe by viedol k zatvoreným dverám.",
+      "out_of_scope": "Tento sklad je mimo miest tejto osoby.",
+      "warehouse_unknown": "Taký sklad neexistuje.",
+      "owner_only": "Toto môže urobiť iba vlastník spoločnosti.",
+      "limit_invalid": "Limit je suma väčšia ako nula; ponechajte pole prázdne na jeho odstránenie.",
+      "currency_invalid": "Vyberte menu limitu.",
+      "not_pending": "Táto žiadosť nečaká na schválenie.",
+      "no_suggestion": "V tomto riadku nie je žiadny návrh."
     },
     "selfDrivenHint": "Tento dodávateľ nemá portál na Trientes, preto si stavy objednávky vediete sami: zapíšte si dátum, ktorý vám poskytol, a označte zásielku pri odoslaní.",
     "ruleBelow": "pod hranicou",
-    "fromPriceList": "z cenníka"
+    "fromPriceList": "z cenníka",
+    "leadTimeDays": "Dodacia lehota, dni",
+    "packSize": "Veľkosť balenia",
+    "ruleLead": "lehota {days} d",
+    "rulePack": "balenie {qty}",
+    "assignee": "Zodpovedný nákupca",
+    "assignedTo": "pre {who}",
+    "approvedBy": "Schválil",
+    "awaitingApproval": "Čaká na schválenie",
+    "approvalWaiting": "Táto žiadosť je nad firemným limitom a čaká na schválenie vlastníkom.",
+    "approvalWaitingBy": "{who} požiadal o schválenie tejto žiadosti: suma je nad firemným limitom.",
+    "approvalOwnerOnly": "Schvaľuje to iba vlastník spoločnosti — limit je pravidlo vlastníka a niekto viazaný limitom ho nemôže zrušiť.",
+    "approvalDeclined": "Vlastník túto žiadosť neschválil: {reason}",
+    "suggestQty": "Navrhnuté množstvo: {qty}",
+    "applySuggestion": "Použiť návrh",
+    "lineOnHand": "na sklade {qty}",
+    "lineSold30": "predané za 30 dní {qty}",
+    "lineDaysLeft": "pri tomto tempe vydrží {days} d",
+    "responsibleHeading": "Zodpovední nákupcovia",
+    "responsibleIntro": "Koncept ide osobe zodpovednej za tieto položky. Vyhráva najbližšie pravidlo: produkt, potom kategória, potom sklad. Nikto nepriradený — koncept zostáva zdieľaný, ako doteraz.",
+    "responsibleEmpty": "Zatiaľ nie je nikto priradený; koncepty zostávajú zdieľané.",
+    "responsibleAdd": "Priradiť zodpovedného nákupcu",
+    "responsibleRemove": "Odstrániť",
+    "responsiblePerson": "Člen tímu",
+    "responsibleNeedTargets": "Nikto v tíme ešte nemá prístup k tejto sekcii: koncept adresovaný niekomu, kto ho nemôže otvoriť, nikam nevedie.",
+    "responsibleNeedScope": "Na tejto osi zatiaľ nie je čo vyberať.",
+    "limitHeading": "Limit schvaľovania",
+    "limitIntro": "Žiadosť nad túto sumu sa namiesto dodávateľovi pošle vám na schválenie. Jej schválením sa objednávka odošle.",
+    "limitAmount": "Limit",
+    "limitCurrency": "Mena",
+    "limitHint": "Prázdne pole odstráni limit; nie je to nula. Žiadosť bez cien, alebo v inej mene, vždy potrebuje vaše schválenie — neporovnávame to, čo sa nedá porovnať.",
+    "seasonalityNote": "Návrhy sa počítajú z vašich vlastných údajov: plánovaná promo akcia a predajný trend posledného mesiaca. Sezónnosť sa nezohľadňuje — vyžaduje si roky predaja a tu sú príjemky staré len niekoľko týždňov.",
+    "draftReason": {
+      "below_point": "na sklade {qty} — na alebo pod objednávacím bodom",
+      "lead_time": "týmto tempom sa minie {qty} za {days} d — pod objednávacím bodom do času dodania",
+      "in_transit": "{qty} už na ceste",
+      "on_order": "{qty} už objednané",
+      "pack": "zaokrúhlené na balenie po {qty}",
+      "suggest_applied": "uplatnený návrh: {qty}"
+    },
+    "suggestReason": {
+      "promo": "promo do {date}: týmto tempom sa minie ešte {qty} za {days} d",
+      "trend_up": "predaje narástli o {pct}% oproti predchádzajúcemu mesiacu",
+      "trend_down": "predaje klesli o {pct}% oproti predchádzajúcemu mesiacu"
+    },
+    "scope": {
+      "PRODUCT": "Produkt",
+      "CATEGORY": "Kategória",
+      "WAREHOUSE": "Sklad"
+    },
+    "scopeKey": {
+      "PRODUCT": "Ktorý produkt",
+      "CATEGORY": "Ktorá kategória",
+      "WAREHOUSE": "Ktorý sklad"
+    },
+    "confirmWithReason": "Potvrdiť s týmto dôvodom",
+    "approvalReason": {
+      "over_limit": "Suma {total} {orderCurrency} je vyššia ako firemný limit {limit} {currency}.",
+      "unknown_total": "Žiadosť nemá ceny, takže nie je čo porovnať s limitom — neumožňujeme obísť limit prázdnym poľom ceny.",
+      "currency_mismatch": "Žiadosť je v {orderCurrency} a limit je v {currency}: neporovnávame sumy v rôznych menách."
+    }
   },
   "cabinetInterests": {
     "title": "Záujmy a trasy",

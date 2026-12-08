@@ -6,7 +6,10 @@ import { useTranslations } from "next-intl";
 import {
   addOrderDoc,
   addOrderLine,
+  applyLineSuggestion,
+  approveOrder,
   cancelOrder,
+  declineOrderApproval,
   closeOrder,
   confirmOrder,
   declineOrder,
@@ -29,6 +32,12 @@ export type BoardLine = {
   unit: string;
   /** Цена пришла из оптового прайса производителя (слайс EQ), а не набрана руками. */
   fromPriceList?: boolean;
+  /** Из чего сложилось количество и поправка с причиной (слайс EV). */
+  reasons?: { code: string; qty?: number; days?: number; pct?: number; date?: string }[];
+  suggestedQty?: number | null;
+  suggestReasons?: { code: string; qty?: number; days?: number; pct?: number; date?: string }[];
+  /** Числа товароведа: остаток, продажи за месяц и прогноз (ТЗ 15.5 п. 1). */
+  facts?: { onHand: number; sold30: number; daysLeft: number | null } | null;
 };
 
 export type BoardDoc = { name: string; filename: string; side: "buyer" | "supplier" };
@@ -42,6 +51,20 @@ export type BoardOrder = {
   hasWarehouse: boolean;
   /** У поставщика есть кабинет на платформе. Без него статусы ведёт сам покупатель. */
   hasPortal: boolean;
+  /** Утверждение суммы выше лимита (слайс EV): состояние и слова для обеих сторон. */
+  approval?: {
+    requestedAt: string | null;
+    requestedByLabel: string | null;
+    declinedAt: string | null;
+    declineReason: string | null;
+    /** Почему нужно утверждение: сумма, её отсутствие или чужая валюта (слайс EV). */
+    reason: "over_limit" | "unknown_total" | "currency_mismatch" | null;
+    limit: number | null;
+    limitCurrency: string | null;
+    total: number | null;
+  };
+  /** Нажавший — владелец предприятия-покупателя: только он утверждает. */
+  viewerIsOwner?: boolean;
 };
 
 export type BoardProduct = { id: string; name: string };
@@ -72,7 +95,7 @@ export function OrderBoard({
   const [price, setPrice] = useState("");
   const [eta, setEta] = useState("");
   const [reason, setReason] = useState("");
-  const [asking, setAsking] = useState<"DECLINE" | "CANCEL" | "CLOSE" | null>(null);
+  const [asking, setAsking] = useState<"DECLINE" | "CANCEL" | "CLOSE" | "APPROVAL_DECLINE" | null>(null);
   const [receiveQty, setReceiveQty] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
@@ -109,10 +132,16 @@ export function OrderBoard({
     });
   };
 
+  // Ждёт утверждения: товаровед «Отправить» уже нажал, и до решения владельца кнопки
+  // отправки у него нет вовсе — погашенная кнопка без слов читается как поломка (BG).
+  const awaiting = Boolean(order.approval?.requestedAt) && order.status === "DRAFT";
+  const canApprove = Boolean(order.viewerIsOwner) && manage && side === "BUYER" && awaiting;
+
   const anyAction =
+    canApprove ||
     linesEditable ||
     receiving ||
-    allow("SEND") ||
+    (allow("SEND") && !awaiting) ||
     allow("CONFIRM") ||
     allow("DECLINE") ||
     allow("SHIP") ||
@@ -138,6 +167,43 @@ export function OrderBoard({
                     {l.fromPriceList ? ` · ${t("fromPriceList")}` : ""}
                     {l.receivedQty > 0 ? ` · ${t("lineReceived", { qty: l.receivedQty })}` : ""}
                   </div>
+
+                  {/* Почему столько: причины расчёта словами, а не кодом (слайс EV). */}
+                  {(l.reasons?.length ?? 0) > 0 ? (
+                    <div className="text-[11px] text-muted mt-1">
+                      {l.reasons!.map((r) => t(`draftReason.${r.code}`, { ...r })).join(" · ")}
+                    </div>
+                  ) : null}
+
+                  {/* Остатки, продажи за месяц и прогноз — числа товароведа из ТЗ 15.5. */}
+                  {l.facts ? (
+                    <div className="text-[11px] text-muted num mt-1">
+                      {t("lineOnHand", { qty: l.facts.onHand })} · {t("lineSold30", { qty: l.facts.sold30 })}
+                      {l.facts.daysLeft !== null ? ` · ${t("lineDaysLeft", { days: l.facts.daysLeft })}` : ""}
+                    </div>
+                  ) : null}
+
+                  {/* Поправка — предложение с причиной; применяет её человек. */}
+                  {l.suggestedQty !== null && l.suggestedQty !== undefined ? (
+                    <div className="border border-hairline rounded-md p-3 mt-3 space-y-2">
+                      <div className="text-[13px]">
+                        {t("suggestQty", { qty: l.suggestedQty })}
+                      </div>
+                      <div className="text-[11px] text-muted">
+                        {(l.suggestReasons ?? []).map((r) => t(`suggestReason.${r.code}`, { ...r })).join(" · ")}
+                      </div>
+                      {linesEditable ? (
+                        <button
+                          type="button"
+                          disabled={pending}
+                          onClick={() => run(() => applyLineSuggestion(order.id, l.id))}
+                          className={btn}
+                        >
+                          {t("applySuggestion")}
+                        </button>
+                      ) : null}
+                    </div>
+                  ) : null}
 
                   {linesEditable ? (
                     <button
@@ -267,7 +333,7 @@ export function OrderBoard({
         ) : null}
 
         <div className="flex flex-wrap gap-2">
-          {allow("SEND") ? (
+          {allow("SEND") && !awaiting ? (
             <button type="button" disabled={pending} onClick={() => run(() => sendOrder(order.id))} className={primary}>
               {t("moves.SEND")}
             </button>
@@ -315,6 +381,48 @@ export function OrderBoard({
           ) : null}
         </div>
 
+        {/* Ждёт утверждения: кто просил и что дальше. Владельцу — две кнопки, остальным
+            слова: «кнопка погасла без объяснения» было дефектом BG. */}
+        {awaiting ? (
+          <div className="border border-hairline rounded-lg p-4 space-y-3 mt-3">
+            <p className="text-[13px]">
+              {order.approval?.requestedByLabel
+                ? t("approvalWaitingBy", { who: order.approval.requestedByLabel })
+                : t("approvalWaiting")}
+            </p>
+            {/* Причина своими словами: «выше лимита» у заявки без цен было бы неправдой. */}
+            {order.approval?.reason ? (
+              <p className="text-[11px] text-muted">
+                {t(`approvalReason.${order.approval.reason}`, {
+                  total: order.approval.total ?? 0,
+                  limit: order.approval.limit ?? 0,
+                  currency: order.approval.limitCurrency ?? order.currency,
+                  orderCurrency: order.currency,
+                })}
+              </p>
+            ) : null}
+            {canApprove ? (
+              <div className="flex flex-wrap gap-2">
+                <button type="button" disabled={pending} onClick={() => run(() => approveOrder(order.id))} className={primary}>
+                  {t("moves.APPROVE")}
+                </button>
+                <button type="button" onClick={() => setAsking("APPROVAL_DECLINE")} className={btn}>
+                  {t("moves.APPROVAL_DECLINE")}
+                </button>
+              </div>
+            ) : (
+              <p className="text-[11px] text-muted">{t("approvalOwnerOnly")}</p>
+            )}
+          </div>
+        ) : null}
+
+        {/* Отказ в утверждении: причину читает тот, кто просил. */}
+        {!awaiting && order.approval?.declinedAt && order.status === "DRAFT" ? (
+          <p className="text-[13px] text-muted mt-3">
+            {t("approvalDeclined", { reason: order.approval.declineReason ?? "" })}
+          </p>
+        ) : null}
+
         {/* Почему кнопки поставщика здесь у покупателя — говорим прямо, иначе это
             выглядит как чужие кнопки на своём экране. */}
         {selfDriven && anyAction ? <p className="text-[11px] text-muted mt-2">{t("selfDrivenHint")}</p> : null}
@@ -335,12 +443,14 @@ export function OrderBoard({
                       ? declineOrder(order.id, reason)
                       : asking === "CANCEL"
                         ? cancelOrder(order.id, reason)
-                        : closeOrder(order.id, reason),
+                        : asking === "APPROVAL_DECLINE"
+                          ? declineOrderApproval(order.id, reason)
+                          : closeOrder(order.id, reason),
                   )
                 }
                 className={primary}
               >
-                {t(`moves.${asking}`)}
+                {t("confirmWithReason")}
               </button>
               <button type="button" onClick={() => setAsking(null)} className={btn}>
                 {t("cancel")}

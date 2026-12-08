@@ -6903,7 +6903,14 @@
       "POLICY_TEMPLATE_ARCHIVED": "Pass-Richtlinie archiviert",
       "POLICY_TEMPLATE_RESTORED": "Pass-Richtlinie wiederhergestellt",
       "OFFER_SALE_STARTED": "Aktion für ein Angebot gestartet",
-      "OFFER_SALE_STOPPED": "Aktion gestoppt"
+      "OFFER_SALE_STOPPED": "Aktion gestoppt",
+      "SUPPLY_RESPONSIBLE_SET": "Verantwortlicher Einkäufer zugewiesen",
+      "SUPPLY_RESPONSIBLE_REMOVED": "Verantwortlicher Einkäufer entfernt",
+      "SUPPLY_LIMIT_SET": "Freigabegrenze für Einkäufe geändert",
+      "ORDER_APPROVAL_REQUESTED": "Kaufanfrage zur Genehmigung gesendet",
+      "ORDER_APPROVED": "Kaufanfrage genehmigt und gesendet",
+      "ORDER_APPROVAL_DECLINED": "Kaufanfrage nicht genehmigt",
+      "ORDER_SUGGESTION_APPLIED": "Vorgeschlagene Menge übernommen"
     }
   },
   "cabinetTasks": {
@@ -7232,7 +7239,9 @@
       "CLOSE": "Bestellung schließen",
       "CANCEL": "Bestellung stornieren",
       "CONFIRM_SELF": "Datum des Lieferanten eintragen",
-      "SHIP_SELF": "Als vom Lieferanten versendet markieren"
+      "SHIP_SELF": "Als vom Lieferanten versendet markieren",
+      "APPROVE": "Genehmigen und senden",
+      "APPROVAL_DECLINE": "Nicht genehmigen"
     },
     "error": {
       "unauth": "Melden Sie sich zuerst an.",
@@ -7273,11 +7282,84 @@
       "bad_type": "Es werden nur PDF-, PNG-, JPEG- und WebP-Dateien akzeptiert.",
       "order_required": "Bestellung fehlt.",
       "bad_form": "Upload konnte nicht gelesen werden.",
-      "no_file": "Wählen Sie eine Datei."
+      "no_file": "Wählen Sie eine Datei.",
+      "lead_invalid": "Die Lieferzeit muss eine ganze Zahl an Tagen sein (1–365).",
+      "pack_invalid": "Die Packungsgröße muss eine Zahl größer als null sein.",
+      "scope_invalid": "Wähle die Achse: Produkt, Kategorie oder Lager.",
+      "scope_key_required": "Wähle, wofür diese Person verantwortlich ist.",
+      "not_member": "Diese Person ist nicht in deinem Team.",
+      "no_supply_access": "Diese Person hat keinen Zugriff auf Supply: Ein Entwurf an sie würde vor eine verschlossene Tür führen.",
+      "out_of_scope": "Dieses Lager liegt außerhalb des Zuständigkeitsbereichs dieser Person.",
+      "warehouse_unknown": "Kein solches Lager.",
+      "owner_only": "Nur der Unternehmenseigentümer kann das tun.",
+      "limit_invalid": "Der Grenzwert ist ein Betrag größer als null; lassen Sie das Feld leer, um ihn zu entfernen.",
+      "currency_invalid": "Wählen Sie die Währung des Limits.",
+      "not_pending": "Diese Anforderung wartet nicht auf Genehmigung.",
+      "no_suggestion": "Für diese Zeile gibt es keinen Vorschlag."
     },
     "selfDrivenHint": "Dieser Lieferant hat kein Portal auf Trientes, daher pflegen Sie die Auftragsstatus selbst: Notieren Sie das von ihm genannte Datum und markieren Sie den Versand, sobald er erfolgt.",
     "ruleBelow": "unter dem Schwellenwert",
-    "fromPriceList": "aus Preisliste"
+    "fromPriceList": "aus Preisliste",
+    "leadTimeDays": "Lieferzeit, Tage",
+    "packSize": "Packungsgröße",
+    "ruleLead": "Lieferzeit {days} T",
+    "rulePack": "Pack {qty}",
+    "assignee": "Verantwortliche/r Einkäufer/in",
+    "assignedTo": "für {who}",
+    "approvedBy": "Genehmigt von",
+    "awaitingApproval": "Wartet auf Genehmigung",
+    "approvalWaiting": "Diese Anforderung liegt über dem Unternehmenslimit und wartet auf die Genehmigung des Unternehmensinhabers.",
+    "approvalWaitingBy": "{who} hat um Genehmigung dieser Anforderung gebeten: Der Betrag liegt über dem Unternehmenslimit.",
+    "approvalOwnerOnly": "Nur der Unternehmensinhaber genehmigt dies — das Limit ist dessen Regel, und wer an ein Limit gebunden ist, kann es nicht aufheben.",
+    "approvalDeclined": "Der Unternehmensinhaber hat diese Anforderung nicht genehmigt: {reason}",
+    "suggestQty": "Vorgeschlagene Menge: {qty}",
+    "applySuggestion": "Vorschlag übernehmen",
+    "lineOnHand": "auf Lager {qty}",
+    "lineSold30": "in 30 Tagen verkauft {qty}",
+    "lineDaysLeft": "bei diesem Tempo reicht es {days} T",
+    "responsibleHeading": "Verantwortliche Einkäufer",
+    "responsibleIntro": "Ein Entwurf geht an die für diese Positionen verantwortliche Person. Die nächstliegende Regel gilt: Produkt, dann Kategorie, dann Lager. Niemand zugewiesen — der Entwurf bleibt wie bisher geteilt.",
+    "responsibleEmpty": "Noch niemand zugewiesen; Entwürfe bleiben geteilt.",
+    "responsibleAdd": "Verantwortliche/n Einkäufer/in zuweisen",
+    "responsibleRemove": "Entfernen",
+    "responsiblePerson": "Teammitglied",
+    "responsibleNeedTargets": "Niemand im Team hat bisher Zugriff auf diesen Bereich: Ein Entwurf an jemanden, der ihn nicht öffnen kann, führt zu nichts.",
+    "responsibleNeedScope": "Auf dieser Achse gibt es noch nichts auszuwählen.",
+    "limitHeading": "Genehmigungslimit",
+    "limitIntro": "Eine Anforderung über diesem Betrag wird Ihnen zur Genehmigung gesendet, statt an den Lieferanten zu gehen. Durch Genehmigung wird die Bestellung versendet.",
+    "limitAmount": "Limit",
+    "limitCurrency": "Währung",
+    "limitHint": "Ein leeres Feld entfernt das Limit; es ist keine Null. Eine Anforderung ohne Preise oder in einer anderen Währung benötigt stets Ihre Genehmigung — wir vergleichen nicht, was sich nicht vergleichen lässt.",
+    "seasonalityNote": "Vorschläge basieren auf Ihren eigenen Daten: einer geplanten Aktion und dem Verkaufstrend des letzten Monats. Saisonalität wird nicht berücksichtigt — dafür braucht es Jahre an Verkäufen, und die Wareneingänge hier sind erst wenige Wochen alt.",
+    "draftReason": {
+      "below_point": "auf Lager {qty} — auf oder unter dem Bestellpunkt",
+      "lead_time": "bei diesem Tempo sind {qty} in {days} T weg — bis zur Lieferung unter dem Bestellpunkt",
+      "in_transit": "{qty} bereits unterwegs",
+      "on_order": "{qty} bereits bestellt",
+      "pack": "auf eine Packung von {qty} aufgerundet",
+      "suggest_applied": "Vorschlag angewendet: {qty}"
+    },
+    "suggestReason": {
+      "promo": "Promo bis {date}: in diesem Tempo gehen {qty} weitere in {days} T weg",
+      "trend_up": "Verkäufe stiegen um {pct}% gegenüber dem Vormonat",
+      "trend_down": "Verkäufe sanken um {pct}% gegenüber dem Vormonat"
+    },
+    "scope": {
+      "PRODUCT": "Produkt",
+      "CATEGORY": "Kategorie",
+      "WAREHOUSE": "Lager"
+    },
+    "scopeKey": {
+      "PRODUCT": "Welches Produkt",
+      "CATEGORY": "Welche Kategorie",
+      "WAREHOUSE": "Welches Lager"
+    },
+    "confirmWithReason": "Mit diesem Grund bestätigen",
+    "approvalReason": {
+      "over_limit": "Der Betrag {total} {orderCurrency} liegt über dem Unternehmenslimit von {limit} {currency}.",
+      "unknown_total": "Die Anfrage enthält keine Preise, daher gibt es nichts, womit sich das Limit vergleichen ließe — wir lassen nicht zu, dass ein leeres Preisfeld das Limit umgeht.",
+      "currency_mismatch": "Die Anfrage ist in {orderCurrency} und das Limit in {currency}: wir vergleichen keine Beträge in unterschiedlichen Währungen."
+    }
   },
   "cabinetInterests": {
     "title": "Interessen und Routen",

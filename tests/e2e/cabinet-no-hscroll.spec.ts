@@ -39,6 +39,9 @@ const WIDTHS = [280, 320, 390];
 let userId = "";
 let companyId = "";
 let adId = "";
+let supplyOrderId = "";
+let supplierId = "";
+let warehouseId = "";
 let productId = "";
 let variantId = "";
 let dealerCompanyId = "";
@@ -273,6 +276,67 @@ test.beforeAll(async () => {
     },
   });
 
+  // Поставки (слайс EV): поставщик, правило со сроком поставки и кратностью, назначенный
+  // ответственный, лимит утверждения и черновик автозаказа с причинами, поправкой и
+  // просьбой об утверждении. Пустой раздел мерить бессмысленно — находка CC.
+  const supplier = await prisma.supplier.create({
+    data: { companyId: company.id, name: "Поставщик с длинным названием для узкого экрана" },
+  });
+  const warehouse = await prisma.warehouse.create({
+    data: { companyId: company.id, kind: "WHOLESALE", name: "Центральный склад", countryCode: "AT" },
+  });
+  warehouseId = warehouse.id;
+  supplierId = supplier.id;
+  await prisma.reorderRule.create({
+    data: {
+      companyId: company.id,
+      warehouseId: warehouse.id,
+      productId: product.id,
+      supplierId: supplier.id,
+      minQty: 10,
+      targetQty: 50,
+      leadTimeDays: 14,
+      packSize: 12,
+    },
+  });
+  await prisma.supplyResponsible.create({
+    data: { companyId: company.id, scope: "CATEGORY", scopeKey: "food", userId: user.id },
+  });
+  await prisma.company.update({
+    where: { id: company.id },
+    data: { supplyApprovalLimit: 100, supplyApprovalCurrency: "EUR" },
+  });
+  const order = await prisma.supplyOrder.create({
+    data: {
+      companyId: company.id,
+      supplierId: supplier.id,
+      warehouseId: warehouse.id,
+      status: "DRAFT",
+      currency: "EUR",
+      autoDrafted: true,
+      assigneeId: user.id,
+      approvalRequestedAt: new Date(),
+      approvalRequestedById: user.id,
+      lines: {
+        create: [
+          {
+            productId: product.id,
+            qty: 48,
+            unit: "pcs",
+            autoReason: [
+              { code: "below_point", qty: 4 },
+              { code: "lead_time", days: 14, qty: 28 },
+              { code: "pack", qty: 12 },
+            ] as never,
+            suggestedQty: 96,
+            suggestReason: [{ code: "trend_up", pct: 300 }] as never,
+          },
+        ],
+      },
+    },
+  });
+  supplyOrderId = order.id;
+
   sessionToken = randomBytes(24).toString("hex");
   await prisma.session.create({
     data: { sessionToken, userId: user.id, expires: new Date(Date.now() + 3600_000) },
@@ -282,6 +346,10 @@ test.beforeAll(async () => {
 test.afterAll(async () => {
   // Паспорт каскадом не уходит: он переживает предприятие, которое его завело
   // (`SET NULL`, правило BB) — убираем руками.
+  if (supplyOrderId) await prisma.supplyOrder.delete({ where: { id: supplyOrderId } }).catch(() => {});
+  if (warehouseId) await prisma.reorderRule.deleteMany({ where: { warehouseId } }).catch(() => {});
+  if (supplierId) await prisma.supplier.delete({ where: { id: supplierId } }).catch(() => {});
+  if (warehouseId) await prisma.warehouse.delete({ where: { id: warehouseId } }).catch(() => {});
   if (variantId) await prisma.product.delete({ where: { id: variantId } }).catch(() => {});
   if (productId) await prisma.product.delete({ where: { id: productId } }).catch(() => {});
   // Каскад уберёт предприятие, членство и сеанс вместе с записью.
@@ -378,6 +446,9 @@ test("экраны кабинета предприятия не ездят по 
     "/ru/cabinet/mini",
     "/ru/cabinet/mini/new",
     `${base}/supply`,
+    // Один заказ (слайс EV): причины расчёта, числа товароведа, поправка и утверждение —
+    // самая плотная строка раздела, и по-русски подписи длиннее английских.
+    `${base}/supply/${supplyOrderId}`,
     `${base}/promos`,
     // Покупатели (слайс CN): шесть плиток сегментов и список с чипами признаков —
     // по-русски подписи сегментов длиннее английских.

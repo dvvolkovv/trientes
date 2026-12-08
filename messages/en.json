@@ -6903,7 +6903,14 @@
       "POLICY_TEMPLATE_ARCHIVED": "Passport policy archived",
       "POLICY_TEMPLATE_RESTORED": "Passport policy restored",
       "OFFER_SALE_STARTED": "Sale started on an offer",
-      "OFFER_SALE_STOPPED": "Sale stopped"
+      "OFFER_SALE_STOPPED": "Sale stopped",
+      "SUPPLY_RESPONSIBLE_SET": "Responsible buyer assigned",
+      "SUPPLY_RESPONSIBLE_REMOVED": "Responsible buyer removed",
+      "SUPPLY_LIMIT_SET": "Purchase approval limit changed",
+      "ORDER_APPROVAL_REQUESTED": "Purchase request sent for approval",
+      "ORDER_APPROVED": "Purchase request approved and sent",
+      "ORDER_APPROVAL_DECLINED": "Purchase request not approved",
+      "ORDER_SUGGESTION_APPLIED": "Suggested quantity applied"
     }
   },
   "cabinetTasks": {
@@ -7232,7 +7239,9 @@
       "CLOSE": "Close the order",
       "CANCEL": "Cancel the order",
       "CONFIRM_SELF": "Record the supplier's date",
-      "SHIP_SELF": "Mark as shipped by the supplier"
+      "SHIP_SELF": "Mark as shipped by the supplier",
+      "APPROVE": "Approve and send",
+      "APPROVAL_DECLINE": "Do not approve"
     },
     "error": {
       "unauth": "Sign in first.",
@@ -7273,11 +7282,84 @@
       "bad_type": "Only PDF, PNG, JPEG and WebP files are accepted.",
       "order_required": "Order is missing.",
       "bad_form": "Could not read the upload.",
-      "no_file": "Choose a file."
+      "no_file": "Choose a file.",
+      "lead_invalid": "Lead time is a whole number of days (1–365).",
+      "pack_invalid": "Pack size is a number greater than zero.",
+      "scope_invalid": "Pick the axis: product, category or warehouse.",
+      "scope_key_required": "Pick what this person is responsible for.",
+      "not_member": "This person is not in your team.",
+      "no_supply_access": "This person has no access to Supply: a draft addressed to them would lead to a closed door.",
+      "out_of_scope": "This warehouse is outside that person's points.",
+      "warehouse_unknown": "No such warehouse.",
+      "owner_only": "Only the company owner can do this.",
+      "limit_invalid": "The limit is an amount greater than zero; leave the field empty to remove it.",
+      "currency_invalid": "Pick the currency of the limit.",
+      "not_pending": "This request is not waiting for approval.",
+      "no_suggestion": "There is no suggestion on this line."
     },
     "selfDrivenHint": "This supplier has no portal on Trientes, so you keep the order's statuses yourself: write down the date they gave you and mark the shipment when it leaves.",
     "ruleBelow": "below threshold",
-    "fromPriceList": "from price list"
+    "fromPriceList": "from price list",
+    "leadTimeDays": "Lead time, days",
+    "packSize": "Pack size",
+    "ruleLead": "lead {days} d",
+    "rulePack": "pack {qty}",
+    "assignee": "Responsible buyer",
+    "assignedTo": "for {who}",
+    "approvedBy": "Approved by",
+    "awaitingApproval": "Awaiting approval",
+    "approvalWaiting": "This request waits for the owner's approval.",
+    "approvalWaitingBy": "{who} asked you to approve this request.",
+    "approvalOwnerOnly": "Only the company owner approves it — the limit is the owner's rule, and someone bound by a limit cannot lift it.",
+    "approvalDeclined": "The owner did not approve this request: {reason}",
+    "suggestQty": "Suggested quantity: {qty}",
+    "applySuggestion": "Apply suggestion",
+    "lineOnHand": "on hand {qty}",
+    "lineSold30": "sold in 30 days {qty}",
+    "lineDaysLeft": "at this pace lasts {days} d",
+    "responsibleHeading": "Responsible buyers",
+    "responsibleIntro": "A draft goes to the person responsible for these positions. The closest rule wins: product, then category, then warehouse. Nobody assigned — the draft stays shared, as before.",
+    "responsibleEmpty": "No one is assigned yet; drafts stay shared.",
+    "responsibleAdd": "Assign a responsible buyer",
+    "responsibleRemove": "Remove",
+    "responsiblePerson": "Team member",
+    "responsibleNeedTargets": "Nobody in the team has access to this section yet: a draft addressed to someone who cannot open it leads nowhere.",
+    "responsibleNeedScope": "Nothing to pick on this axis yet.",
+    "limitHeading": "Approval limit",
+    "limitIntro": "A request above this amount is sent to you for approval instead of going to the supplier. Approving it sends the order.",
+    "limitAmount": "Limit",
+    "limitCurrency": "Currency",
+    "limitHint": "An empty field removes the limit; it is not a zero. A request without prices, or in another currency, always needs your approval — we do not compare what cannot be compared.",
+    "seasonalityNote": "Suggestions are counted from your own data: a planned promo and the sales trend of the last month. Seasonality is not counted — it needs years of sales, and the receipts here are weeks old.",
+    "draftReason": {
+      "below_point": "on hand {qty} — at or below the order point",
+      "lead_time": "at this pace {qty} goes in {days} d — less than the order point by delivery",
+      "in_transit": "{qty} already in transit",
+      "on_order": "{qty} already on order",
+      "pack": "rounded up to a pack of {qty}",
+      "suggest_applied": "suggestion applied: {qty}"
+    },
+    "suggestReason": {
+      "promo": "promo until {date}: at this pace {qty} more goes in {days} d",
+      "trend_up": "sales grew {pct}% against the previous month",
+      "trend_down": "sales fell {pct}% against the previous month"
+    },
+    "scope": {
+      "PRODUCT": "Product",
+      "CATEGORY": "Category",
+      "WAREHOUSE": "Warehouse"
+    },
+    "scopeKey": {
+      "PRODUCT": "Which product",
+      "CATEGORY": "Which category",
+      "WAREHOUSE": "Which warehouse"
+    },
+    "confirmWithReason": "Confirm with this reason",
+    "approvalReason": {
+      "over_limit": "The amount {total} {orderCurrency} is above the company limit of {limit} {currency}.",
+      "unknown_total": "The request has no prices, so there is nothing to compare with the limit — we do not let a limit be bypassed by an empty price field.",
+      "currency_mismatch": "The request is in {orderCurrency} and the limit is in {currency}: we do not compare amounts in different currencies."
+    }
   },
   "cabinetInterests": {
     "title": "Interests and routes",

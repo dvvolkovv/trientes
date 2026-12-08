@@ -1,6 +1,7 @@
 /**
- * Прогон автозаказа. Спека
- * `docs/superpowers/specs/2026-11-19-supplier-portal-autoorder-design.md`, раздел 4.
+ * Прогон автозаказа. Спеки
+ * `docs/superpowers/specs/2026-11-19-supplier-portal-autoorder-design.md` (BI) и
+ * `docs/superpowers/specs/2026-12-08-wpp-purchase-request-design.md` (EV, ТЗ WPP 15.5).
  *
  * Прогон **формирует черновик**, а не отправляет заказ: ТЗ говорит «система формирует
  * заявку», и это ровно то, что мы делаем — отправка остаётся обещанием человека.
@@ -12,16 +13,69 @@ import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { logCompanyAction } from "@/lib/company-team/journal";
 import { notifySupplyEvent, supplyManagers } from "@/lib/supply/notify";
-import { reorderPlan, type ReorderCandidate } from "@/lib/supply/reorder";
+import {
+  reorderPlan,
+  resolveResponsible,
+  type ReorderCandidate,
+  type ResponsibleEntry,
+} from "@/lib/supply/reorder";
 
 export type ReorderSweepStats = {
   rules: number;
   drafts: number;
   lines: number;
   skippedOpenOrder: number;
+  /** Черновиков, адресованных живому товароведу (ТЗ 15.5). */
+  assigned: number;
+  /** Строк с поправкой: акция или тренд продаж. */
+  suggestions: number;
 };
 
-export async function runReorderSweep(): Promise<ReorderSweepStats> {
+/** Окно темпа продаж: месяц, и предыдущий такой же — для тренда. */
+const WINDOW_DAYS = 30;
+const DAY_MS = 86_400_000;
+
+type SalesRow = { wid: string; pid: string; recent: Prisma.Decimal | number; prev: Prisma.Decimal | number };
+
+/**
+ * Продажи по паре «склад × товар» двумя окнами. Один запрос вместо выборки всех строк
+ * чеков: сумма по складу живёт в `Sale`, а товар в `SaleLine`, и `groupBy` Prisma через
+ * связь не считает. Отменённый чек продажей не является (решение CL).
+ */
+async function readSales(
+  warehouseIds: readonly string[],
+  productIds: readonly string[],
+  now: Date,
+): Promise<Map<string, { recent: number; prev: number }>> {
+  const recentFrom = new Date(now.getTime() - WINDOW_DAYS * DAY_MS);
+  const prevFrom = new Date(now.getTime() - 2 * WINDOW_DAYS * DAY_MS);
+  const out = new Map<string, { recent: number; prev: number }>();
+  if (warehouseIds.length === 0 || productIds.length === 0) return out;
+  try {
+    const rows = await prisma.$queryRaw<SalesRow[]>`
+      SELECT s."warehouseId" AS wid,
+             l."productId" AS pid,
+             SUM(CASE WHEN s."createdAt" >= ${recentFrom} THEN l."qty" ELSE 0 END) AS recent,
+             SUM(CASE WHEN s."createdAt" <  ${recentFrom} THEN l."qty" ELSE 0 END) AS prev
+        FROM "SaleLine" l
+        JOIN "Sale" s ON s."id" = l."saleId"
+       WHERE s."status" = 'COMPLETED'
+         AND s."createdAt" >= ${prevFrom}
+         AND s."warehouseId" = ANY(${warehouseIds as string[]})
+         AND l."productId" = ANY(${productIds as string[]})
+       GROUP BY 1, 2`;
+    for (const r of rows) {
+      if (!r.wid || !r.pid) continue;
+      out.set(`${r.wid}:${r.pid}`, { recent: Number(r.recent), prev: Number(r.prev) });
+    }
+  } catch (error) {
+    // Темп продаж — уточнение, а не условие: без него прогон работает как до слайса EV.
+    console.error("reorder_sales_failed", error);
+  }
+  return out;
+}
+
+export async function runReorderSweep(now: Date = new Date()): Promise<ReorderSweepStats> {
   const rules = await prisma.reorderRule.findMany({
     select: {
       id: true,
@@ -31,11 +85,14 @@ export async function runReorderSweep(): Promise<ReorderSweepStats> {
       supplierId: true,
       minQty: true,
       targetQty: true,
+      leadTimeDays: true,
+      packSize: true,
       // Снятое надзором предприятие заказов не формирует: оно и в кабинете только читает.
       company: { select: { suspendedAt: true, deletedAt: true } },
       warehouse: { select: { archivedAt: true } },
       supplier: { select: { archivedAt: true } },
-      product: { select: { deletedAt: true } },
+      // Категория — ось адресации черновика (ТЗ 15.5: «по позициям, категориям или складам»).
+      product: { select: { deletedAt: true, category: true } },
     },
   });
 
@@ -49,13 +106,14 @@ export async function runReorderSweep(): Promise<ReorderSweepStats> {
   );
   if (live.length === 0) {
     console.log("reorder sweep ok: 0 rules");
-    return { rules: 0, drafts: 0, lines: 0, skippedOpenOrder: 0 };
+    return { rules: 0, drafts: 0, lines: 0, skippedOpenOrder: 0, assigned: 0, suggestions: 0 };
   }
 
   const warehouseIds = [...new Set(live.map((r) => r.warehouseId))];
   const productIds = [...new Set(live.map((r) => r.productId))];
+  const companyIds = [...new Set(live.map((r) => r.companyId))];
 
-  const [balances, transit, openLines] = await Promise.all([
+  const [balances, transit, openLines, responsibles, promos, sales] = await Promise.all([
     prisma.stockBalance.findMany({
       where: { warehouseId: { in: warehouseIds }, productId: { in: productIds } },
       select: { warehouseId: true, productId: true, qty: true },
@@ -74,6 +132,30 @@ export async function runReorderSweep(): Promise<ReorderSweepStats> {
       },
       select: { productId: true, qty: true, receivedQty: true, order: { select: { warehouseId: true } } },
     }),
+    prisma.supplyResponsible.findMany({
+      where: { companyId: { in: companyIds } },
+      select: { companyId: true, scope: true, scopeKey: true, userId: true },
+    }),
+    // Своя запланированная акция продавца (слайс EU) — «плановые акции» из ТЗ 15.5.
+    // Чужая акция к нашему складу отношения не имеет, поэтому отбор по предприятию.
+    prisma.offerPromo.findMany({
+      where: {
+        companyId: { in: companyIds },
+        productId: { in: productIds },
+        stoppedAt: null,
+        endsAt: { gt: now },
+      },
+      orderBy: { startsAt: "asc" },
+      select: {
+        companyId: true,
+        productId: true,
+        warehouseId: true,
+        startsAt: true,
+        endsAt: true,
+        discountPercent: true,
+      },
+    }),
+    readSales(warehouseIds, productIds, now),
   ]);
 
   const key = (w: string, p: string) => `${w}:${p}`;
@@ -92,9 +174,25 @@ export async function runReorderSweep(): Promise<ReorderSweepStats> {
     openPairs.add(k);
     ordered.set(k, (ordered.get(k) ?? 0) + Math.max(0, Number(l.qty) - Number(l.receivedQty)));
   }
+  const byCompany = new Map<string, ResponsibleEntry[]>();
+  for (const r of responsibles) {
+    const list = byCompany.get(r.companyId) ?? [];
+    list.push({ scope: r.scope, scopeKey: r.scopeKey, userId: r.userId });
+    byCompany.set(r.companyId, list);
+  }
 
   const candidates: ReorderCandidate[] = live.map((r) => {
     const k = key(r.warehouseId, r.productId);
+    const sold = sales.get(k) ?? null;
+    // Акция склада сильнее акции «везде»: цена и акция принадлежат месту (решение EU).
+    const promo =
+      promos.find(
+        (p) => p.companyId === r.companyId && p.productId === r.productId && p.warehouseId === r.warehouseId,
+      ) ??
+      promos.find(
+        (p) => p.companyId === r.companyId && p.productId === r.productId && p.warehouseId === null,
+      ) ??
+      null;
     return {
       ruleId: r.id,
       companyId: r.companyId,
@@ -107,11 +205,30 @@ export async function runReorderSweep(): Promise<ReorderSweepStats> {
       inTransit: inTransit.get(k) ?? 0,
       onOrder: ordered.get(k) ?? 0,
       hasOpenOrder: openPairs.has(k),
+      leadTimeDays: r.leadTimeDays,
+      packSize: r.packSize ? Number(r.packSize) : null,
+      velocityPerDay: sold ? sold.recent / WINDOW_DAYS : null,
+      soldRecent: sold ? sold.recent : null,
+      soldPrev: sold ? sold.prev : null,
+      promo: promo
+        ? {
+            startsAt: promo.startsAt,
+            endsAt: promo.endsAt,
+            discountPercent: promo.discountPercent ? Number(promo.discountPercent) : null,
+          }
+        : null,
+      assigneeId: resolveResponsible(byCompany.get(r.companyId) ?? [], {
+        productId: r.productId,
+        categoryKey: r.product.category ?? null,
+        warehouseId: r.warehouseId,
+      }),
     };
   });
 
-  const plans = reorderPlan(candidates);
+  const plans = reorderPlan(candidates, now);
   let lines = 0;
+  let suggestions = 0;
+  let assigned = 0;
 
   for (const plan of plans) {
     try {
@@ -122,13 +239,23 @@ export async function runReorderSweep(): Promise<ReorderSweepStats> {
           warehouseId: plan.warehouseId,
           status: "DRAFT",
           autoDrafted: true,
+          assigneeId: plan.assigneeId,
           lines: {
-            create: plan.lines.map((l) => ({ productId: l.productId, qty: new Prisma.Decimal(l.qty) })),
+            create: plan.lines.map((l) => ({
+              productId: l.productId,
+              qty: new Prisma.Decimal(l.qty),
+              autoReason: l.reasons as unknown as Prisma.InputJsonValue,
+              suggestedQty: l.suggestedQty === null ? null : new Prisma.Decimal(l.suggestedQty),
+              suggestReason:
+                l.suggestReasons.length > 0 ? (l.suggestReasons as unknown as Prisma.InputJsonValue) : undefined,
+            })),
           },
         },
         select: { id: true, supplier: { select: { name: true } }, company: { select: { displayName: true } } },
       });
       lines += plan.lines.length;
+      suggestions += plan.lines.filter((l) => l.suggestedQty !== null).length;
+      if (plan.assigneeId) assigned += 1;
       await logCompanyAction({
         companyId: plan.companyId,
         // Автор — прогон, а не человек: `null` в журнале читается как «система».
@@ -139,9 +266,12 @@ export async function runReorderSweep(): Promise<ReorderSweepStats> {
         // удалили» (связь `SET NULL`), а здесь автора не было вовсе: это прогон.
         meta: { autoDrafted: true, lines: plan.lines.length, by: "system" },
       });
+      // Весть адресная, если ответственный назначен: иначе черновик лежит в общем котле
+      // и лично его не видит никто (ТЗ 15.5). Нет ответственного — зовём всех, кто
+      // вправе вести заказы, как было до слайса.
       await notifySupplyEvent({
         kind: "autodraft",
-        userIds: await supplyManagers(plan.companyId),
+        userIds: plan.assigneeId ? [plan.assigneeId] : await supplyManagers(plan.companyId),
         companyId: plan.companyId,
         companyName: order.company.displayName,
         orderId: order.id,
@@ -157,6 +287,8 @@ export async function runReorderSweep(): Promise<ReorderSweepStats> {
     drafts: plans.length,
     lines,
     skippedOpenOrder: candidates.filter((c) => c.hasOpenOrder).length,
+    assigned,
+    suggestions,
   };
   console.log(`reorder sweep ok: ${JSON.stringify(stats)}`);
   return stats;

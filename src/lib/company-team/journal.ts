@@ -151,6 +151,16 @@ export const COMPANY_ACTIONS = [
   "ORDER_DOC_ADDED",
   "REORDER_RULE_SAVED",
   "REORDER_RULE_DELETED",
+  // Заявка на закупку (слайс EV, ТЗ WPP 15.5): ответственный товаровед, лимит суммы и
+  // утверждение владельцем. «Кто сформировал, кто изменил, кто утвердил» — требование
+  // самого ТЗ, и отвечает на него этот журнал.
+  "SUPPLY_RESPONSIBLE_SET",
+  "SUPPLY_RESPONSIBLE_REMOVED",
+  "SUPPLY_LIMIT_SET",
+  "ORDER_APPROVAL_REQUESTED",
+  "ORDER_APPROVED",
+  "ORDER_APPROVAL_DECLINED",
+  "ORDER_SUGGESTION_APPLIED",
   // Отзыв **чужого** сообщения в общем чате (BP). Своё человек убирает молча: журнал
   // про управление, а не про разговор.
   "CHAT_MESSAGE_DELETED",

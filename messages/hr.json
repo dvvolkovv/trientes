@@ -6903,7 +6903,14 @@
       "POLICY_TEMPLATE_ARCHIVED": "Pravila putovnice arhivirana",
       "POLICY_TEMPLATE_RESTORED": "Pravila putovnice obnovljena",
       "OFFER_SALE_STARTED": "Pokrenuta akcija na ponudi",
-      "OFFER_SALE_STOPPED": "Akcija zaustavljena"
+      "OFFER_SALE_STOPPED": "Akcija zaustavljena",
+      "SUPPLY_RESPONSIBLE_SET": "Dodijeljen odgovorni kupac",
+      "SUPPLY_RESPONSIBLE_REMOVED": "Uklonjen odgovorni kupac",
+      "SUPPLY_LIMIT_SET": "Promijenjen limit za odobrenje kupnje",
+      "ORDER_APPROVAL_REQUESTED": "Zahtjev za kupnju poslan na odobrenje",
+      "ORDER_APPROVED": "Zahtjev za kupnju odobren i poslan",
+      "ORDER_APPROVAL_DECLINED": "Zahtjev za kupnju nije odobren",
+      "ORDER_SUGGESTION_APPLIED": "Primijenjena predložena količina"
     }
   },
   "cabinetTasks": {
@@ -7232,7 +7239,9 @@
       "CLOSE": "Zatvori narudžbu",
       "CANCEL": "Otkaži narudžbu",
       "CONFIRM_SELF": "Zabilježite datum dobavljača",
-      "SHIP_SELF": "Označite kao otpremljeno od strane dobavljača"
+      "SHIP_SELF": "Označite kao otpremljeno od strane dobavljača",
+      "APPROVE": "Odobriti i poslati",
+      "APPROVAL_DECLINE": "Ne odobriti"
     },
     "error": {
       "unauth": "Najprije se prijavite.",
@@ -7273,11 +7282,84 @@
       "bad_type": "Prihvaćaju se samo PDF, PNG, JPEG i WebP datoteke.",
       "order_required": "Nedostaje narudžba.",
       "bad_form": "Nije moguće pročitati učitanu datoteku.",
-      "no_file": "Odaberite datoteku."
+      "no_file": "Odaberite datoteku.",
+      "lead_invalid": "Rok isporuke je cijeli broj dana (1–365).",
+      "pack_invalid": "Veličina pakiranja je broj veći od nule.",
+      "scope_invalid": "Odaberite os: proizvod, kategorija ili skladište.",
+      "scope_key_required": "Odaberite za što je ova osoba odgovorna.",
+      "not_member": "Ova osoba nije u vašem timu.",
+      "no_supply_access": "Ova osoba nema pristup modulu Supply: nacrt upućen toj osobi vodio bi do zatvorenih vrata.",
+      "out_of_scope": "Ovo skladište je izvan lokacija te osobe.",
+      "warehouse_unknown": "Nema takvog skladišta.",
+      "owner_only": "Samo vlasnik tvrtke to može učiniti.",
+      "limit_invalid": "Limit je iznos veći od nule; ostavite polje praznim za njegovo uklanjanje.",
+      "currency_invalid": "Odaberite valutu limita.",
+      "not_pending": "Ovaj zahtjev ne čeka odobrenje.",
+      "no_suggestion": "Na ovoj stavci nema prijedloga."
     },
     "selfDrivenHint": "Ovaj dobavljač nema portal na Trientesu, stoga sami vodite statuse narudžbe: zabilježite datum koji su vam dali i označite pošiljku kada bude otpremljena.",
     "ruleBelow": "ispod praga",
-    "fromPriceList": "iz cjenika"
+    "fromPriceList": "iz cjenika",
+    "leadTimeDays": "Rok isporuke, dani",
+    "packSize": "Veličina pakiranja",
+    "ruleLead": "rok {days} d",
+    "rulePack": "pakiranje {qty}",
+    "assignee": "Odgovorni nabavljač",
+    "assignedTo": "za {who}",
+    "approvedBy": "Odobrio/la",
+    "awaitingApproval": "Čeka odobrenje",
+    "approvalWaiting": "Zahtjev je iznad ograničenja tvrtke i čeka odobrenje vlasnika.",
+    "approvalWaitingBy": "{who} je zatražio/la odobrenje ovog zahtjeva: iznos je iznad ograničenja tvrtke.",
+    "approvalOwnerOnly": "To može odobriti samo vlasnik tvrtke — ograničenje je pravilo vlasnika, a netko tko je vezan ograničenjem ne može ga ukinuti.",
+    "approvalDeclined": "Vlasnik nije odobrio ovaj zahtjev: {reason}",
+    "suggestQty": "Predložena količina: {qty}",
+    "applySuggestion": "Primijeni prijedlog",
+    "lineOnHand": "na stanju {qty}",
+    "lineSold30": "prodano u 30 dana {qty}",
+    "lineDaysLeft": "ovim tempom traje {days} d",
+    "responsibleHeading": "Odgovorni nabavljači",
+    "responsibleIntro": "Nacrt ide osobi odgovornoj za ove stavke. Pobjeđuje najbliže pravilo: proizvod, zatim kategorija, zatim skladište. Nitko nije dodijeljen — nacrt ostaje zajednički, kao i prije.",
+    "responsibleEmpty": "Još nitko nije dodijeljen; nacrti ostaju zajednički.",
+    "responsibleAdd": "Dodijeli odgovornog nabavljača",
+    "responsibleRemove": "Ukloni",
+    "responsiblePerson": "Član tima",
+    "responsibleNeedTargets": "Nitko u timu još nema pristup ovom odjeljku: nacrt upućen nekome tko ga ne može otvoriti ne vodi nikuda.",
+    "responsibleNeedScope": "Još nema što odabrati na ovoj osi.",
+    "limitHeading": "Limit za odobrenje",
+    "limitIntro": "Zahtjev iznad ovog iznosa šalje se vama na odobrenje umjesto dobavljaču. Njegovim odobravanjem šalje se narudžba.",
+    "limitAmount": "Limit",
+    "limitCurrency": "Valuta",
+    "limitHint": "Prazno polje uklanja limit; to nije nula. Zahtjev bez cijena ili u drugoj valuti uvijek treba vaše odobrenje — ne uspoređujemo ono što se ne može usporediti.",
+    "seasonalityNote": "Prijedlozi se računaju iz vaših podataka: planirana promo akcija i trend prodaje posljednjeg mjeseca. Sezonalnost se ne računa — za to trebaju godine prodaje, a prijemnice ovdje stare su tek nekoliko tjedana.",
+    "draftReason": {
+      "below_point": "na stanju {qty} — na ili ispod točke naručivanja",
+      "lead_time": "ovim tempom {qty} ode za {days} d — manje od točke naručivanja prema roku isporuke",
+      "in_transit": "{qty} već u transportu",
+      "on_order": "{qty} već naručeno",
+      "pack": "zaokruženo na pakiranje od {qty}",
+      "suggest_applied": "prijedlog primijenjen: {qty}"
+    },
+    "suggestReason": {
+      "promo": "promo do {date}: ovim tempom još {qty} ode za {days} d",
+      "trend_up": "prodaja je porasla {pct}% u odnosu na prethodni mjesec",
+      "trend_down": "prodaja je pala {pct}% u odnosu na prethodni mjesec"
+    },
+    "scope": {
+      "PRODUCT": "Proizvod",
+      "CATEGORY": "Kategorija",
+      "WAREHOUSE": "Skladište"
+    },
+    "scopeKey": {
+      "PRODUCT": "Koji proizvod",
+      "CATEGORY": "Koja kategorija",
+      "WAREHOUSE": "Koje skladište"
+    },
+    "confirmWithReason": "Potvrditi s ovim razlogom",
+    "approvalReason": {
+      "over_limit": "Iznos {total} {orderCurrency} je iznad limita tvrtke od {limit} {currency}.",
+      "unknown_total": "Zahtjev nema cijene, pa nema s čime usporediti limit — ne dopuštamo zaobilaženje limita praznim poljem cijene.",
+      "currency_mismatch": "Zahtjev je u {orderCurrency}, a limit je u {currency}: ne uspoređujemo iznose u različitim valutama."
+    }
   },
   "cabinetInterests": {
     "title": "Interesi i rute",

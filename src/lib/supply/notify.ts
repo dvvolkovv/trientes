@@ -14,7 +14,16 @@ import { can, parsePermissions, permissionsFor } from "@/lib/company-team/permis
 
 const SITE_ORIGIN = process.env.SITE_ORIGIN ?? "https://trientes.org";
 
-export type SupplyNotifyKind = "sent" | "confirmed" | "declined" | "shipped" | "autodraft";
+export type SupplyNotifyKind =
+  | "sent"
+  | "confirmed"
+  | "declined"
+  | "shipped"
+  | "autodraft"
+  /** Просьба об утверждении суммы выше лимита — владельцам (ТЗ 15.5 п. 3, слайс EV). */
+  | "approval"
+  /** Отказ в утверждении — тому, кто просил: причину читает он. */
+  | "approval_declined";
 
 /**
  * Кому в предприятии писать о заказе: тем, кто вправе его вести. Право читается из базы
@@ -41,6 +50,18 @@ export async function supplyManagers(companyId: string): Promise<string[]> {
       ),
     )
     .map((m) => m.userId);
+}
+
+/**
+ * Кому писать о просьбе утвердить заявку: владельцам. Лимит — правило владельца своим
+ * сотрудникам (решение ES о политиках), и утверждать его может только он.
+ */
+export async function companyOwners(companyId: string): Promise<string[]> {
+  const rows = await prisma.companyMember.findMany({
+    where: { companyId, role: "OWNER" },
+    select: { userId: true },
+  });
+  return rows.map((r) => r.userId);
 }
 
 export async function notifySupplyEvent(input: {

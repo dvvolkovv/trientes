@@ -93,6 +93,15 @@ const GLOSSARY: Record<string, string> = {
     "markdown → уценка; discount → скидка (never «дискаунт»)",
     "catalogue category → категория каталога (never «рубрика», never «номенклатура»)",
     "reorder point → точка заказа (never «точка дозаказа»)",
+    // Слайс EV (заявка на закупку, ТЗ 15.5): «responsible buyer» — **товаровед** (так в
+    // ТЗ), а не «закупщик»; «approval» — **утверждение**, а не «одобрение» (ТЗ: «кто
+    // утвердил»), иначе одна вещь двумя именами (болезнь BQ). «Pack size» — кратность
+    // упаковки (так в ТЗ), «lead time» — срок поставки, «receipt» — чек (never
+    // «поступление»): прогон перевёл «receipts are weeks old» как «поступления».
+    "responsible buyer → товаровед (never «закупщик»); purchase request → заявка на закупку",
+    "approval → утверждение (never «одобрение»); approve → утвердить (never «согласовать»)",
+    "pack size → кратность упаковки; lead time → срок поставки",
+    "suggestion (computed correction) → поправка; apply a suggestion → применить поправку",
     // Слайс EF (разрешение производителя на продажу): «request» в этой линии — **заявка**
     // (так в ТЗ и так во всём проекте: заявка на владение, заявка на листинг), а не
     // «запрос»; «permission» — разрешение, «dealer» — дилер.

@@ -9,11 +9,17 @@ import {
   readPortalCandidates,
   readReorderRules,
   readSuppliers,
+  readSupplyResponsible,
+  readSupplyTargets,
   type OrderRow,
 } from "@/lib/supply/read";
+import { PRODUCT_CATEGORIES } from "@/lib/products/categories";
+import { OFFER_CURRENCIES } from "@/lib/products/offers-rules";
+import { prisma } from "@/lib/prisma";
 import { SupplierSection } from "@/components/supply/supplier-form";
 import { OrderCreateForm } from "@/components/supply/order-create-form";
 import { ReorderRules } from "@/components/supply/reorder-rules";
+import { ResponsibleSection } from "@/components/supply/responsible-section";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 
 export const dynamic = "force-dynamic";
@@ -31,21 +37,29 @@ export default async function CompanySupplyPage({
   const { locale, id } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("supply");
-  const { userId, company, permissions, pointScope } = await getViewerCompanyById(id);
+  const { userId, company, permissions, pointScope, role } = await getViewerCompanyById(id);
   if (!userId) redirect(`/${locale}/login`);
   if (!company) notFound();
   if (!canSeeSection(permissions, "supply")) notFound();
   const editable = canEditSection(permissions, "supply") && !company.suspendedAt && !company.deletedAt;
 
-  const [suppliers, orders, incoming, rules, warehouses, products, candidates] = await Promise.all([
-    readSuppliers(company.id),
-    readOrders(company.id, { scope: pointScope }),
-    readIncomingOrders(company.id),
-    readReorderRules(company.id, pointScope),
-    readWarehouses(company.id, pointScope),
-    readMovableProducts(company.id),
-    editable ? readPortalCandidates(company.id) : Promise.resolve([]),
-  ]);
+  const tc = await getTranslations("products");
+  const [suppliers, orders, incoming, rules, warehouses, products, candidates, responsible, targets, limits] =
+    await Promise.all([
+      readSuppliers(company.id),
+      readOrders(company.id, { scope: pointScope }),
+      readIncomingOrders(company.id),
+      readReorderRules(company.id, pointScope),
+      readWarehouses(company.id, pointScope),
+      readMovableProducts(company.id),
+      editable ? readPortalCandidates(company.id) : Promise.resolve([]),
+      readSupplyResponsible(company.id),
+      readSupplyTargets(company.id),
+      prisma.company.findUnique({
+        where: { id: company.id },
+        select: { supplyApprovalLimit: true, supplyApprovalCurrency: true },
+      }),
+    ]);
 
   const liveWarehouses = warehouses.filter((w) => !w.archivedAt).map((w) => ({ id: w.id, name: w.name }));
   const activeSuppliers = suppliers.filter((s) => !s.archivedAt).map((s) => ({ id: s.id, name: s.name }));
@@ -60,9 +74,11 @@ export default async function CompanySupplyPage({
           {o.autoDrafted ? <span className="text-muted"> · {t("autoDrafted")}</span> : null}
         </div>
         <div className="text-[11px] text-muted">
+          {o.awaitingApproval ? `${t("awaitingApproval")} · ` : ""}
           {t(`status.${o.status}`)}
           {o.warehouseName ? ` · ${o.warehouseName}` : ""}
           {` · ${t("lineCount", { count: o.lineCount })}`}
+          {!incoming && o.assigneeLabel ? ` · ${t("assignedTo", { who: o.assigneeLabel })}` : ""}
         </div>
         {o.confirmedEta || o.expectedAt ? (
           <div className="text-[11px] text-muted num">
@@ -140,6 +156,25 @@ export default async function CompanySupplyPage({
           portalCompanyName: s.portalCompanyName,
           openOrders: s.openOrders,
         }))}
+      />
+
+      <ResponsibleSection
+        companyId={company.id}
+        editable={editable}
+        isOwner={role === "OWNER"}
+        rows={responsible.map((r) => ({
+          id: r.id,
+          scope: r.scope,
+          scopeLabel: r.scope === "CATEGORY" ? tc(`category.${r.scopeKey}`) : r.scopeLabel,
+          userLabel: r.userLabel,
+        }))}
+        products={products.map((p) => ({ id: p.id, name: p.name }))}
+        categories={PRODUCT_CATEGORIES.map((c) => ({ id: c, name: tc(`category.${c}`) }))}
+        warehouses={liveWarehouses}
+        targets={targets}
+        limit={limits?.supplyApprovalLimit ? Number(limits.supplyApprovalLimit) : null}
+        limitCurrency={limits?.supplyApprovalCurrency ?? null}
+        currencies={[...OFFER_CURRENCIES]}
       />
 
       <ReorderRules

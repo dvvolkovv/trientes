@@ -6,11 +6,12 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { wholesalePriceForSupply } from "@/lib/products/wholesale-read";
 import { editorCompany, type CompanyGate } from "@/lib/products/editor-company";
-import { can, pointScopeAllows } from "@/lib/company-team/permissions";
+import { can, parsePermissions, permissionsFor, pointScopeAllows } from "@/lib/company-team/permissions";
 import { logCompanyAction } from "@/lib/company-team/journal";
 import { emitCompanyEvent } from "@/lib/automation/emit";
 import { applyDeltas } from "@/lib/warehouse/apply";
-import { notifySupplyEvent, supplyManagers } from "@/lib/supply/notify";
+import { companyOwners, notifySupplyEvent, supplyManagers } from "@/lib/supply/notify";
+import { approvalCheck, isSupplyScope, type DraftReason } from "@/lib/supply/reorder";
 import { parseDocs, type SupplyDoc } from "@/lib/supply/docs";
 import {
   DAILY_ORDERS,
@@ -23,6 +24,10 @@ import {
   canTransition,
   isFullyReceived,
   isOrderOpen,
+  orderTotal,
+  parseLeadTime,
+  parseLimit,
+  parsePackSize,
   parsePrice,
   parseQty,
   remainingQty,
@@ -47,6 +52,17 @@ async function requireUser() {
 function touch(companyId: string, orderId?: string) {
   revalidatePath(`/[locale]/cabinet/companies/${companyId}/supply`, "page");
   if (orderId) revalidatePath(`/[locale]/cabinet/companies/${companyId}/supply/${orderId}`, "page");
+}
+
+/**
+ * Правка строк гасит просьбу об утверждении и прежний отказ: иначе утвердили на
+ * пятьсот, а уехало на пять тысяч (слайс EV).
+ */
+async function clearApproval(orderId: string): Promise<void> {
+  await prisma.supplyOrder.updateMany({
+    where: { id: orderId, status: "DRAFT" },
+    data: { approvalRequestedAt: null, approvalRequestedById: null, approvedAt: null, approvedById: null },
+  });
 }
 
 /**
@@ -226,6 +242,9 @@ async function orderSide(
         id: string;
         status: OrderStatus;
         companyId: string;
+        currency: string;
+        approvalRequestedAt: Date | null;
+        approvalRequestedById: string | null;
         supplierId: string;
         supplierName: string;
         supplierCompanyId: string | null;
@@ -241,6 +260,9 @@ async function orderSide(
       id: true,
       status: true,
       companyId: true,
+      currency: true,
+      approvalRequestedAt: true,
+      approvalRequestedById: true,
       supplierId: true,
       warehouseId: true,
       warehouse: { select: { pointId: true } },
@@ -254,6 +276,9 @@ async function orderSide(
     id: row.id,
     status: row.status as OrderStatus,
     companyId: row.companyId,
+    currency: row.currency,
+    approvalRequestedAt: row.approvalRequestedAt,
+    approvalRequestedById: row.approvalRequestedById,
     supplierId: row.supplierId,
     supplierName: row.supplier.name,
     supplierCompanyId: row.supplier.supplierCompanyId,
@@ -342,6 +367,7 @@ export async function addOrderLine(orderId: string, input: LineFormInput) {
       wholesalePriceId: listed?.rowId ?? null,
     },
   });
+  await clearApproval(orderId);
   touch(ctx.order.companyId, orderId);
   return { ok: true as const };
 }
@@ -354,35 +380,40 @@ export async function removeOrderLine(orderId: string, lineId: string) {
   if (!canEditLines(ctx.order.status, ctx.side)) return fail("not_editable");
   const deleted = await prisma.supplyOrderLine.deleteMany({ where: { id: lineId, orderId } });
   if (deleted.count === 0) return fail("not_found");
+  await clearApproval(orderId);
   touch(ctx.order.companyId, orderId);
   return { ok: true as const };
 }
 
 /**
- * Отправка. Это единственное действие слайса, которое **требует листинга**: заказ уходит
+ * Отправка — единственное действие слайса, которое **требует листинга**: заказ уходит
  * чужому предприятию, и без листинга кто угодно, едва зарегистрировавшись, писал бы
  * чужим. Внешнему поставщику (контакт без платформы) отправка — смена статуса своего
  * документа, и листинг для неё не нужен.
  */
-export async function sendOrder(orderId: string) {
-  const userId = await requireUser();
-  if (!userId) return fail("unauth");
-  const ctx = await orderSide(orderId, userId);
-  if (!ctx.ok) return fail(ctx.reason);
-  if (!canTransition({ status: ctx.order.status, move: "SEND", side: ctx.side, hasPortal: ctx.hasPortal })) return fail("not_allowed");
-
-  const lines = await prisma.supplyOrderLine.count({ where: { orderId } });
-  if (lines === 0) return fail("no_lines");
-
-  if (ctx.order.supplierCompanyId && ctx.gate.status !== "APPROVED") return fail("not_listed");
-
+/**
+ * Отправка: статус, штамп, вести второй стороне и событие в оповещения. Вынесена из
+ * `sendOrder`, потому что утверждение владельцем (слайс EV) отправляет тот же заказ — у
+ * отправки один автор, и вторая копия разошлась бы с первой (правило BI).
+ */
+async function dispatchOrder(
+  ctx: {
+    order: { id: string; companyId: string; supplierName: string; supplierCompanyId: string | null };
+  },
+  userId: string,
+): Promise<{ ok: true } | Fail> {
   const updated = await prisma.supplyOrder.updateMany({
-    where: { id: orderId, status: "DRAFT" },
+    where: { id: ctx.order.id, status: "DRAFT" },
     data: { status: "SENT", sentAt: new Date() },
   });
   if (updated.count === 0) return fail("not_allowed");
 
-  await logCompanyAction({ companyId: ctx.order.companyId, actorUserId: userId, action: "ORDER_SENT", subject: ctx.order.supplierName });
+  await logCompanyAction({
+    companyId: ctx.order.companyId,
+    actorUserId: userId,
+    action: "ORDER_SENT",
+    subject: ctx.order.supplierName,
+  });
   if (ctx.order.supplierCompanyId) {
     const [targets, buyer] = await Promise.all([
       supplyManagers(ctx.order.supplierCompanyId),
@@ -393,7 +424,7 @@ export async function sendOrder(orderId: string) {
       userIds: targets.filter((id) => id !== userId),
       companyId: ctx.order.supplierCompanyId,
       companyName: buyer?.displayName ?? "",
-      orderId,
+      orderId: ctx.order.id,
     });
     // «Заявка на закупку» из ТЗ 16.3 — событие **поставщика**, а не покупателя:
     // покупатель её и отправил, а смысл оповещения в том, чтобы её приняла учётная
@@ -405,9 +436,206 @@ export async function sendOrder(orderId: string) {
       actorUserId: userId,
       // Номера у заказа поставщику нет — есть только его адрес (`orderId`): нумерация
       // сквозная заведена у чеков (CK), а здесь её никто не просил.
-      data: { orderId, buyerName: buyer?.displayName ?? null },
+      data: { orderId: ctx.order.id, buyerName: buyer?.displayName ?? null },
     });
   }
+  touch(ctx.order.companyId, ctx.order.id);
+  return { ok: true as const };
+}
+
+/** Сумма заявки и лимит предприятия — для калитки утверждения (ТЗ WPP 15.5 п. 3). */
+async function approvalContext(orderId: string, companyId: string) {
+  const [lines, company] = await Promise.all([
+    prisma.supplyOrderLine.findMany({ where: { orderId }, select: { qty: true, price: true } }),
+    prisma.company.findUnique({
+      where: { id: companyId },
+      select: { supplyApprovalLimit: true, supplyApprovalCurrency: true, displayName: true },
+    }),
+  ]);
+  return {
+    lineCount: lines.length,
+    total: orderTotal(lines.map((l) => ({ qty: Number(l.qty), price: l.price === null ? null : Number(l.price) }))),
+    limit: company?.supplyApprovalLimit ? Number(company.supplyApprovalLimit) : null,
+    limitCurrency: company?.supplyApprovalCurrency ?? null,
+    companyName: company?.displayName ?? "",
+  };
+}
+
+export async function sendOrder(orderId: string) {
+  const userId = await requireUser();
+  if (!userId) return fail("unauth");
+  const ctx = await orderSide(orderId, userId);
+  if (!ctx.ok) return fail(ctx.reason);
+  if (!canTransition({ status: ctx.order.status, move: "SEND", side: ctx.side, hasPortal: ctx.hasPortal })) return fail("not_allowed");
+
+  const facts = await approvalContext(orderId, ctx.order.companyId);
+  if (facts.lineCount === 0) return fail("no_lines");
+
+  if (ctx.order.supplierCompanyId && ctx.gate.status !== "APPROVED") return fail("not_listed");
+
+  // Калитка утверждения: сумма выше лимита, сумма неизвестна или валюта не та, что у
+  // лимита, — заявка уходит владельцу, а не поставщику. Владельца лимит не держит: он
+  // ставит его сам (разбор спеки, раздел 2.6).
+  const verdict = approvalCheck({
+    total: facts.total,
+    currency: ctx.order.currency,
+    limit: facts.limit,
+    limitCurrency: facts.limitCurrency,
+    byOwner: ctx.gate.role === "OWNER",
+  });
+  if (verdict.required) {
+    await prisma.supplyOrder.updateMany({
+      where: { id: orderId, status: "DRAFT" },
+      data: {
+        approvalRequestedAt: new Date(),
+        approvalRequestedById: userId,
+        approvalDeclinedAt: null,
+        approvalDeclineReason: null,
+      },
+    });
+    await logCompanyAction({
+      companyId: ctx.order.companyId,
+      actorUserId: userId,
+      action: "ORDER_APPROVAL_REQUESTED",
+      subject: ctx.order.supplierName,
+      meta: { total: facts.total, currency: ctx.order.currency, limit: facts.limit, reason: verdict.reason },
+    });
+    await notifySupplyEvent({
+      kind: "approval",
+      userIds: (await companyOwners(ctx.order.companyId)).filter((id) => id !== userId),
+      companyId: ctx.order.companyId,
+      companyName: facts.companyName,
+      orderId,
+    });
+    touch(ctx.order.companyId, orderId);
+    return { ok: true as const, awaitingApproval: true as const, approvalReason: verdict.reason };
+  }
+
+  return dispatchOrder(ctx, userId);
+}
+
+/**
+ * Утверждение владельцем **отправляет** заказ: «Отправить» нажал товаровед, это его
+ * намерение, и калитка его лишь задержала; оставь заказ утверждённым-но-не-отправленным
+ * — и его не отправит никто.
+ */
+export async function approveOrder(orderId: string) {
+  const userId = await requireUser();
+  if (!userId) return fail("unauth");
+  const ctx = await orderSide(orderId, userId);
+  if (!ctx.ok) return fail(ctx.reason);
+  if (ctx.side !== "BUYER") return fail("not_allowed");
+  if (ctx.gate.role !== "OWNER") return fail("owner_only");
+  if (ctx.order.status !== "DRAFT" || !ctx.order.approvalRequestedAt) return fail("not_pending");
+  if (ctx.order.supplierCompanyId && ctx.gate.status !== "APPROVED") return fail("not_listed");
+
+  await prisma.supplyOrder.updateMany({
+    where: { id: orderId, status: "DRAFT" },
+    data: { approvedAt: new Date(), approvedById: userId },
+  });
+  const sent = await dispatchOrder(ctx, userId);
+  if (!sent.ok) return sent;
+  await logCompanyAction({
+    companyId: ctx.order.companyId,
+    actorUserId: userId,
+    action: "ORDER_APPROVED",
+    subject: ctx.order.supplierName,
+  });
+  const requester = ctx.order.approvalRequestedById;
+  if (requester && requester !== userId) {
+    await notifySupplyEvent({
+      kind: "sent",
+      userIds: [requester],
+      companyId: ctx.order.companyId,
+      companyName: ctx.order.supplierName,
+      orderId,
+    });
+  }
+  return { ok: true as const };
+}
+
+/** Отказ в утверждении: причину читает просивший, поэтому она обязательна. */
+export async function declineOrderApproval(orderId: string, reason: string) {
+  const userId = await requireUser();
+  if (!userId) return fail("unauth");
+  const text = reason.trim();
+  if (text.length < REASON_CHARS) return fail("reason_required");
+  const ctx = await orderSide(orderId, userId);
+  if (!ctx.ok) return fail(ctx.reason);
+  if (ctx.side !== "BUYER") return fail("not_allowed");
+  if (ctx.gate.role !== "OWNER") return fail("owner_only");
+  if (ctx.order.status !== "DRAFT" || !ctx.order.approvalRequestedAt) return fail("not_pending");
+
+  await prisma.supplyOrder.updateMany({
+    where: { id: orderId, status: "DRAFT" },
+    data: {
+      approvalRequestedAt: null,
+      approvalDeclinedAt: new Date(),
+      approvalDeclineReason: text.slice(0, NOTE_CHARS),
+    },
+  });
+  await logCompanyAction({
+    companyId: ctx.order.companyId,
+    actorUserId: userId,
+    action: "ORDER_APPROVAL_DECLINED",
+    subject: ctx.order.supplierName,
+    meta: { reason: text.slice(0, 200) },
+  });
+  const requester = ctx.order.approvalRequestedById;
+  if (requester && requester !== userId) {
+    await notifySupplyEvent({
+      kind: "approval_declined",
+      userIds: [requester],
+      companyId: ctx.order.companyId,
+      companyName: ctx.order.supplierName,
+      orderId,
+      extra: text,
+    });
+  }
+  touch(ctx.order.companyId, orderId);
+  return { ok: true as const };
+}
+
+/**
+ * Применить поправку: количество становится предложенным, а предложение гаснет. Делает
+ * это **человек** — испечь поправку в расчёт значило бы тихо заказать вдвое больше от
+ * его имени (разбор спеки, раздел 2.4).
+ */
+export async function applyLineSuggestion(orderId: string, lineId: string) {
+  const userId = await requireUser();
+  if (!userId) return fail("unauth");
+  const ctx = await orderSide(orderId, userId);
+  if (!ctx.ok) return fail(ctx.reason);
+  if (!canEditLines(ctx.order.status, ctx.side)) return fail("not_allowed");
+
+  const line = await prisma.supplyOrderLine.findFirst({
+    where: { id: lineId, orderId },
+    select: { id: true, qty: true, suggestedQty: true, autoReason: true, product: { select: { name: true } } },
+  });
+  if (!line) return fail("not_found");
+  if (line.suggestedQty === null) return fail("no_suggestion");
+
+  const applied = Number(line.suggestedQty);
+  const reasons = Array.isArray(line.autoReason) ? (line.autoReason as unknown as DraftReason[]) : [];
+  await prisma.supplyOrderLine.update({
+    where: { id: line.id },
+    data: {
+      qty: line.suggestedQty,
+      suggestedQty: null,
+      suggestReason: Prisma.DbNull,
+      autoReason: [...reasons, { code: "suggest_applied", qty: applied }] as unknown as Prisma.InputJsonValue,
+    },
+  });
+  // Правка строк гасит просьбу об утверждении: иначе утвердили на пятьсот, а уехало на
+  // пять тысяч.
+  await clearApproval(orderId);
+  await logCompanyAction({
+    companyId: ctx.order.companyId,
+    actorUserId: userId,
+    action: "ORDER_SUGGESTION_APPLIED",
+    subject: line.product.name,
+    meta: { from: Number(line.qty), to: applied },
+  });
   touch(ctx.order.companyId, orderId);
   return { ok: true as const };
 }
@@ -695,6 +923,9 @@ export type ReorderFormInput = {
   supplierId: string | null;
   minQty: string;
   targetQty: string;
+  /** Срок поставки и кратность упаковки (ТЗ WPP 15.5, слайс EV) — необязательные. */
+  leadTimeDays: string | null;
+  packSize: string | null;
 };
 
 export async function saveReorderRule(companyId: string, input: ReorderFormInput) {
@@ -708,6 +939,10 @@ export async function saveReorderRule(companyId: string, input: ReorderFormInput
 
   const minQty = Number((input.minQty ?? "").trim().replace(",", "."));
   const targetQty = Number((input.targetQty ?? "").trim().replace(",", "."));
+  const leadTimeDays = parseLeadTime(input.leadTimeDays);
+  if (leadTimeDays === "invalid") return fail("lead_invalid");
+  const packSize = parsePackSize(input.packSize);
+  if (packSize === "invalid") return fail("pack_invalid");
   const count = await prisma.reorderRule.count({ where: { companyId } });
   const v = validateReorderRule({ minQty, targetQty, supplierId: input.supplierId }, { count });
   if (!v.ok) return fail(v.reason);
@@ -728,14 +963,24 @@ export async function saveReorderRule(companyId: string, input: ReorderFormInput
       supplierId: supplier.id,
       minQty: new Prisma.Decimal(minQty),
       targetQty: new Prisma.Decimal(targetQty),
+      leadTimeDays,
+      packSize: packSize === null ? null : new Prisma.Decimal(packSize),
     },
     update: {
       supplierId: supplier.id,
       minQty: new Prisma.Decimal(minQty),
       targetQty: new Prisma.Decimal(targetQty),
+      leadTimeDays,
+      packSize: packSize === null ? null : new Prisma.Decimal(packSize),
     },
   });
-  await logCompanyAction({ companyId, actorUserId: userId, action: "REORDER_RULE_SAVED", subject: product.name, meta: { minQty, targetQty } });
+  await logCompanyAction({
+    companyId,
+    actorUserId: userId,
+    action: "REORDER_RULE_SAVED",
+    subject: product.name,
+    meta: { minQty, targetQty, leadTimeDays, packSize },
+  });
   touch(companyId);
   return { ok: true as const };
 }
@@ -753,6 +998,139 @@ export async function deleteReorderRule(companyId: string, ruleId: string) {
   if ((await scopedWarehouse(gate, rule.warehouseId)) === "bad") return fail("forbidden");
   await prisma.reorderRule.delete({ where: { id: rule.id } });
   await logCompanyAction({ companyId, actorUserId: userId, action: "REORDER_RULE_DELETED", subject: rule.product.name });
+  touch(companyId);
+  return { ok: true as const };
+}
+
+// ──────────── Ответственные товароведы и лимит утверждения (слайс EV) ────────────
+
+export type ResponsibleFormInput = { scope: string; scopeKey: string; userId: string };
+
+/**
+ * Назначить ответственного товароведа. Назначает носитель `supply: EDIT`, а не владелец:
+ * это адресация работы, а не выдача прав (прецедент BF, где задачи раздаёт `tasks: EDIT`).
+ *
+ * Два охранника оттуда же: назначенный обязан **видеть раздел** — черновик, адресованный
+ * тому, кто не может его открыть, зовёт человека в закрытую дверь (правило BV); склад вне
+ * его участка — отказ вслух, иначе поручение пропадает молча.
+ */
+export async function setSupplyResponsible(companyId: string, input: ResponsibleFormInput) {
+  const userId = await requireUser();
+  if (!userId) return fail("unauth");
+  const gate = await supplyGate(companyId, userId);
+  if (!gate) return fail("forbidden");
+  if (!isSupplyScope(input.scope)) return fail("scope_invalid");
+  const scopeKey = input.scopeKey.trim();
+  if (!scopeKey) return fail("scope_key_required");
+
+  const member = await prisma.companyMember.findUnique({
+    where: { companyId_userId: { companyId, userId: input.userId } },
+    select: {
+      userId: true,
+      role: true,
+      teamRole: { select: { permissions: true } },
+      points: { select: { pointId: true } },
+    },
+  });
+  if (!member) return fail("not_member");
+  const perms = permissionsFor({
+    role: member.role,
+    rolePermissions: member.teamRole ? parsePermissions(member.teamRole.permissions) : null,
+  });
+  if (!can(perms, "supply", "VIEW")) return fail("no_supply_access");
+
+  // Ось и ключ: позиция — товар, категория — ключ каталога, склад — свой живой склад.
+  if (input.scope === "PRODUCT") {
+    const product = await prisma.product.findFirst({ where: { id: scopeKey, deletedAt: null }, select: { id: true } });
+    if (!product) return fail("product_unknown");
+  } else if (input.scope === "WAREHOUSE") {
+    const warehouse = await prisma.warehouse.findFirst({
+      where: { id: scopeKey, companyId, archivedAt: null },
+      select: { id: true, pointId: true },
+    });
+    if (!warehouse) return fail("warehouse_unknown");
+    const scope = member.points.map((p) => p.pointId);
+    if (!pointScopeAllows(scope, warehouse.pointId)) return fail("out_of_scope");
+  }
+
+  await prisma.supplyResponsible.upsert({
+    where: { companyId_scope_scopeKey: { companyId, scope: input.scope, scopeKey } },
+    create: { companyId, scope: input.scope, scopeKey, userId: member.userId },
+    update: { userId: member.userId },
+  });
+  // Подпись строки журнала — **человек**, а ось и ключ уходят в `meta`: ключ категории
+  // («food») на экране это код, а журнал обязан читаться рассказом (болезнь DG и BF).
+  await logCompanyAction({
+    companyId,
+    actorUserId: userId,
+    action: "SUPPLY_RESPONSIBLE_SET",
+    subject: await personLabel(member.userId),
+    meta: { scope: input.scope, scopeKey, userId: member.userId },
+  });
+  touch(companyId);
+  return { ok: true as const };
+}
+
+export async function removeSupplyResponsible(companyId: string, id: string) {
+  const userId = await requireUser();
+  if (!userId) return fail("unauth");
+  const gate = await supplyGate(companyId, userId);
+  if (!gate) return fail("forbidden");
+  const row = await prisma.supplyResponsible.findFirst({
+    where: { id, companyId },
+    select: { id: true, scope: true, scopeKey: true, userId: true },
+  });
+  if (!row) return fail("not_found");
+  await prisma.supplyResponsible.delete({ where: { id: row.id } });
+  await logCompanyAction({
+    companyId,
+    actorUserId: userId,
+    action: "SUPPLY_RESPONSIBLE_REMOVED",
+    subject: await personLabel(row.userId),
+    meta: { scope: row.scope, scopeKey: row.scopeKey },
+  });
+  touch(companyId);
+  return { ok: true as const };
+}
+
+/** Наружу человек виден `@именем-входа` (решение BT); журнал предприятия — тоже. */
+async function personLabel(userId: string): Promise<string> {
+  const u = await prisma.user.findUnique({ where: { id: userId }, select: { username: true, name: true } });
+  return u?.username ? `@${u.username}` : (u?.name ?? userId.slice(0, 6));
+}
+
+/**
+ * Лимит суммы заявки ставит **только владелец**: предел, который может поднять тот, кого
+ * он ограничивает, пределом не является (решение ES о политиках).
+ */
+export async function setSupplyApprovalLimit(companyId: string, input: { limit: string | null; currency: string }) {
+  const userId = await requireUser();
+  if (!userId) return fail("unauth");
+  const gate = await editorCompany(companyId, userId);
+  if (!gate || gate.suspendedAt || gate.deletedAt) return fail("forbidden");
+  if (gate.role !== "OWNER") return fail("owner_only");
+
+  const limit = parseLimit(input.limit);
+  if (limit === "invalid") return fail("limit_invalid");
+  const currency = input.currency.trim().toUpperCase();
+  // Валюта обязательна вместе с числом: сравнивать суммы разных валют мы не умеем и курс
+  // не выдумываем (CK, CL, EI).
+  if (limit !== null && !/^[A-Z]{3}$/.test(currency)) return fail("currency_invalid");
+
+  await prisma.company.update({
+    where: { id: companyId },
+    data: {
+      supplyApprovalLimit: limit === null ? null : new Prisma.Decimal(limit),
+      supplyApprovalCurrency: limit === null ? null : currency,
+    },
+  });
+  await logCompanyAction({
+    companyId,
+    actorUserId: userId,
+    action: "SUPPLY_LIMIT_SET",
+    subject: gate.displayName,
+    meta: { limit, currency: limit === null ? null : currency },
+  });
   touch(companyId);
   return { ok: true as const };
 }

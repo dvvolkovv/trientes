@@ -41,11 +41,11 @@ export async function Footer() {
           </div>
 
           {/* Markets */}
-          <div className="col-span-6 md:col-span-2">
+          <div className="col-span-6 md:col-span-2 min-w-0">
             <div className="text-[10px] uppercase tracking-[0.18em] mb-3 text-muted">
               Markets
             </div>
-            <ul className="space-y-2 text-[14px]">
+            <ul className="space-y-2 text-[14px] break-words">
               <li>
                 <Link
                   href={`/${locale}`}
@@ -74,11 +74,11 @@ export async function Footer() {
           </div>
 
           {/* Account */}
-          <div className="col-span-6 md:col-span-2">
+          <div className="col-span-6 md:col-span-2 min-w-0">
             <div className="text-[10px] uppercase tracking-[0.18em] mb-3 text-muted">
               Account
             </div>
-            <ul className="space-y-2 text-[14px]">
+            <ul className="space-y-2 text-[14px] break-words">
               <li>
                 <Link
                   href={`/${locale}/login`}

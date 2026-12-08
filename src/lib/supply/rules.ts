@@ -171,6 +171,43 @@ export function validateOrderLine(
   return { ok: true };
 }
 
+/** Срок поставки в днях: больше года — почти наверняка опечатка в поле «дни». */
+export const MAX_LEAD_DAYS = 365;
+
+/**
+ * Срок поставки. Пустое поле — «не названо», а не ноль: ноль дней означал бы привоз
+ * сегодня, то есть измерение, которого не было (правило BD).
+ */
+export function parseLeadTime(raw: string | null): number | null | "invalid" {
+  const text = (raw ?? "").trim();
+  if (!text) return null;
+  if (!/^\d{1,3}$/.test(text)) return "invalid";
+  const value = Number(text);
+  if (!Number.isFinite(value) || value <= 0 || value > MAX_LEAD_DAYS) return "invalid";
+  return value;
+}
+
+/** Кратность упаковки: три знака, как количество в движениях BC. */
+export function parsePackSize(raw: string | null): number | null | "invalid" {
+  const text = (raw ?? "").trim().replace(",", ".");
+  if (!text) return null;
+  if (!/^\d+(\.\d{1,3})?$/.test(text)) return "invalid";
+  const value = Number(text);
+  return Number.isFinite(value) && value > 0 ? value : "invalid";
+}
+
+/**
+ * Лимит суммы заявки. Пустое поле снимает лимит, а не ставит ноль: лимит в ноль
+ * означал бы, что утверждения требует каждая заявка, — а это не предел, а запрет.
+ */
+export function parseLimit(raw: string | null): number | null | "invalid" {
+  const text = (raw ?? "").trim().replace(",", ".");
+  if (!text) return null;
+  if (!/^\d+(\.\d{1,2})?$/.test(text)) return "invalid";
+  const value = Number(text);
+  return Number.isFinite(value) && value > 0 ? value : "invalid";
+}
+
 export type ReorderReason = "qty_invalid" | "target_not_above_min" | "supplier_required" | "too_many";
 
 /**

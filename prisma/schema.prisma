@@ -222,6 +222,10 @@ model User {
   promoDeliveries          PromoDelivery[]          @relation("PromoRecipient")
   promoClicks              PromoClick[]             @relation("PromoClicker")
   supplyOrders             SupplyOrder[]            @relation("SupplyOrderAuthor")
+  supplyOrdersAssigned     SupplyOrder[]            @relation("SupplyOrderAssignee")
+  supplyOrdersApprovals    SupplyOrder[]            @relation("SupplyOrderApprovalBy")
+  supplyOrdersApproved     SupplyOrder[]            @relation("SupplyOrderApprovedBy")
+  supplyResponsible        SupplyResponsible[]
   payLinksSet              CompanyPayLink[]         @relation("PayLinkInstaller")
   payLinkChanges           CompanyPayLinkChange[]   @relation("PayLinkChangeActor")
   payLinkPending           CompanyPayLinkPending[]  @relation("PayLinkPendingRequester")
@@ -1269,6 +1273,15 @@ model Company {
   supplierFor  Supplier[]    @relation("SupplierCompany")
   supplyOrders SupplyOrder[] @relation("SupplyOrderBuyer")
   reorderRules ReorderRule[] @relation("ReorderRuleCompany")
+
+  /// Лимит суммы заявки на закупку (ТЗ WPP 15.5 п. 3, слайс EV). Ставит **только
+  /// владелец**: предел, который может поднять тот, кого он ограничивает, пределом не
+  /// является (решение ES о политиках). Валюта обязательна вместе с числом — сравнивать
+  /// суммы разных валют мы не умеем и не выдумываем курс (CK, CL, EI).
+  supplyApprovalLimit    Decimal? @db.Decimal(18, 2)
+  supplyApprovalCurrency String?
+
+  supplyResponsible SupplyResponsible[]
 
   /// Правки карточки, ждущие модератора (BM). Витрина держит прежнее значение.
   revisions CompanyRevision[]
@@ -4066,6 +4079,25 @@ model SupplyOrder {
   createdById String?
   createdBy   User?   @relation("SupplyOrderAuthor", fields: [createdById], references: [id], onDelete: SetNull)
 
+  /// Ответственный товаровед (ТЗ WPP 15.5, слайс EV): прогон адресует черновик тому, кто
+  /// отвечает за эти позиции, — иначе заявка лежит в общем котле и её не видит никто
+  /// лично. Связь рвётся, а не каскадит: уход сотрудника не должен уносить документ.
+  assigneeId String?
+  assignee   User?   @relation("SupplyOrderAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
+
+  /// Утверждение суммы выше лимита предприятия (ТЗ 15.5 п. 3). Не статус заказа, а
+  /// внутренняя калитка перед обещанием: поставщик черновиков не видит вовсе, и его
+  /// сделке наша ступень не принадлежит. Утверждение **отправляет** заказ — оставь
+  /// утверждённый черновик, и его не отправит никто.
+  approvalRequestedAt   DateTime?
+  approvalRequestedById String?
+  approvalRequestedBy   User?     @relation("SupplyOrderApprovalBy", fields: [approvalRequestedById], references: [id], onDelete: SetNull)
+  approvedAt            DateTime?
+  approvedById          String?
+  approvedBy            User?     @relation("SupplyOrderApprovedBy", fields: [approvedById], references: [id], onDelete: SetNull)
+  approvalDeclinedAt    DateTime?
+  approvalDeclineReason String?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -4073,6 +4105,7 @@ model SupplyOrder {
 
   @@index([companyId, status])
   @@index([supplierId, status])
+  @@index([assigneeId, status])
   @@index([createdAt])
 }
 
@@ -4100,6 +4133,17 @@ model SupplyOrderLine {
   wholesalePriceId String?
   wholesalePrice   WholesalePrice? @relation("SupplyLineWholesale", fields: [wholesalePriceId], references: [id], onDelete: SetNull)
 
+  /// Из чего сложилось количество черновика — кодами с числами (слайс EV). Без этого
+  /// конструктор автозаказа неотлаживаем: человек остаётся с вопросом «почему столько».
+  autoReason Json?
+
+  /// Поправка с причиной (ТЗ 15.5: «каждая поправка показана с причиной»). Это
+  /// **предложение**, а не расчёт: количество остаётся тем, что следует из правила, а
+  /// поправку применяет человек нажатием — испечь её в количество значило бы тихо
+  /// заказать вдвое больше от его имени.
+  suggestedQty  Decimal? @db.Decimal(18, 3)
+  suggestReason Json?
+
   createdAt DateTime @default(now())
 
   movements StockMovement[] @relation("MovementSupplyLine")
@@ -4110,6 +4154,41 @@ model SupplyOrderLine {
 
 /// Правило автозаказа: порог на паре «склад × товар». Поставщик обязателен — заявку
 /// иначе некому адресовать, а правило без адресата это сигнал, которого мы не шлём.
+/// Ось, по которой назначен ответственный товаровед (ТЗ WPP 15.5, слайс EV).
+enum SupplyScope {
+  PRODUCT
+  CATEGORY
+  WAREHOUSE
+}
+
+/// Ответственный товаровед: кому адресован черновик заявки на закупку.
+///
+/// Ось и ключ лежат двумя колонками, а не тремя необязательными связями: `@@unique` с
+/// `NULL` в Postgres ничего не держит (NULL-ы различны), и три нулевых колонки позволили
+/// бы двух ответственных за одну позицию — то есть черновик, адресованный никому.
+///
+/// Назначает носитель `supply: EDIT`, а не владелец: это адресация работы, а не выдача
+/// прав — назначенный никаких новых прав не получает и обязан иметь доступ к разделу
+/// (прецедент BF, где задачи раздаёт `tasks: EDIT`).
+model SupplyResponsible {
+  id        String  @id @default(cuid())
+  companyId String
+  company   Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  scope    SupplyScope
+  /// Идентификатор товара, ключ категории или идентификатор склада — смотря по оси.
+  scopeKey String
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([companyId, scope, scopeKey])
+  @@index([companyId, userId])
+}
+
 model ReorderRule {
   id        String  @id @default(cuid())
   companyId String
@@ -4125,6 +4204,17 @@ model ReorderRule {
 
   minQty    Decimal @db.Decimal(18, 3)
   targetQty Decimal @db.Decimal(18, 3)
+
+  /// Срок поставки в днях (ТЗ WPP 15.5, слайс EV). Отвечает на вопрос «когда заказывать»,
+  /// а не «сколько»: сколько — это «пополнить до», и его назвал человек. Правило
+  /// срабатывает и тогда, когда остатка пока хватает, но при нынешнем темпе продаж его
+  /// не хватит до привоза.
+  leadTimeDays Int?
+
+  /// Кратность упаковки: количество округляется **вверх** до кратности — ящик по
+  /// двенадцать не продаётся штуками, а округление вниз дало бы заявку, которая сразу
+  /// снова ниже порога.
+  packSize Decimal? @db.Decimal(18, 3)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

@@ -6903,7 +6903,14 @@
       "POLICY_TEMPLATE_ARCHIVED": "护照策略已归档",
       "POLICY_TEMPLATE_RESTORED": "护照策略已恢复",
       "OFFER_SALE_STARTED": "已在报价上开始促销",
-      "OFFER_SALE_STOPPED": "促销已停止"
+      "OFFER_SALE_STOPPED": "促销已停止",
+      "SUPPLY_RESPONSIBLE_SET": "已指派负责采购员",
+      "SUPPLY_RESPONSIBLE_REMOVED": "已移除负责采购员",
+      "SUPPLY_LIMIT_SET": "已更改采购审批限额",
+      "ORDER_APPROVAL_REQUESTED": "已将采购请求发送审批",
+      "ORDER_APPROVED": "已批准并发送采购请求",
+      "ORDER_APPROVAL_DECLINED": "采购请求未获批准",
+      "ORDER_SUGGESTION_APPLIED": "已应用建议数量"
     }
   },
   "cabinetTasks": {
@@ -7232,7 +7239,9 @@
       "CLOSE": "关闭订单",
       "CANCEL": "取消订单",
       "CONFIRM_SELF": "记录供应商的日期",
-      "SHIP_SELF": "标记为供应商已发货"
+      "SHIP_SELF": "标记为供应商已发货",
+      "APPROVE": "批准并发送",
+      "APPROVAL_DECLINE": "不予批准"
     },
     "error": {
       "unauth": "请先登录。",
@@ -7273,11 +7282,84 @@
       "bad_type": "仅接受 PDF、PNG、JPEG 和 WebP 文件。",
       "order_required": "缺少订单。",
       "bad_form": "无法读取上传内容。",
-      "no_file": "请选择文件。"
+      "no_file": "请选择文件。",
+      "lead_invalid": "交期必须是天的整数（1–365）。",
+      "pack_invalid": "包装数量必须是大于零的数字。",
+      "scope_invalid": "请选择轴：产品、类别或仓库。",
+      "scope_key_required": "请选择此人负责的对象。",
+      "not_member": "此人不在你的团队中。",
+      "no_supply_access": "此人无权访问 Supply：将草稿指向TA也会被拒之门外。",
+      "out_of_scope": "该仓库不在此人的负责范围内。",
+      "warehouse_unknown": "没有这样的仓库。",
+      "owner_only": "只有公司所有者可以执行此操作。",
+      "limit_invalid": "限额必须是大于零的金额；留空可移除。",
+      "currency_invalid": "请选择限额的货币。",
+      "not_pending": "此请求不在等待审批。",
+      "no_suggestion": "此行没有建议。"
     },
     "selfDrivenHint": "该供应商在 Trientes 上没有门户，因此订单状态由你自行维护：记下他们提供的日期，并在发货时进行标记。",
     "ruleBelow": "低于阈值",
-    "fromPriceList": "来自价目表"
+    "fromPriceList": "来自价目表",
+    "leadTimeDays": "交期（天）",
+    "packSize": "包装数量",
+    "ruleLead": "交期 {days} 天",
+    "rulePack": "每包 {qty}",
+    "assignee": "负责采购员",
+    "assignedTo": "由 {who} 负责",
+    "approvedBy": "批准人",
+    "awaitingApproval": "等待审批",
+    "approvalWaiting": "此请求超过公司限额，正在等待所有者审批。",
+    "approvalWaitingBy": "{who} 请求审批此请求：金额超过公司限额。",
+    "approvalOwnerOnly": "仅公司所有者可审批——限额是所有者的规则，受限额约束的人无法提高该限额。",
+    "approvalDeclined": "所有者未批准此请求：{reason}",
+    "suggestQty": "建议数量：{qty}",
+    "applySuggestion": "采用建议",
+    "lineOnHand": "现有库存 {qty}",
+    "lineSold30": "30 天内售出 {qty}",
+    "lineDaysLeft": "按此速度可维持 {days} 天",
+    "responsibleHeading": "负责采购员",
+    "responsibleIntro": "草稿会发送给负责这些条目的人员。就近规则优先：先产品，其次类别，再次仓库。无人被指派——草稿将与之前一样保持共享。",
+    "responsibleEmpty": "尚未指派任何人；草稿保持共享。",
+    "responsibleAdd": "指派负责采购员",
+    "responsibleRemove": "移除",
+    "responsiblePerson": "团队成员",
+    "responsibleNeedTargets": "团队中尚无人可访问此部分：将草稿指向无法打开它的人不会有结果。",
+    "responsibleNeedScope": "此轴目前无可选项。",
+    "limitHeading": "审批限额",
+    "limitIntro": "超过此金额的请求会发送给你审批，而不是发给供应商。批准后即发送订单。",
+    "limitAmount": "限额",
+    "limitCurrency": "货币",
+    "limitHint": "留空将移除上限；这不是零。没有价格的请求，或使用其他货币的请求，始终需要你批准——我们不会比较无法比较的东西",
+    "seasonalityNote": "建议基于你的自有数据计算：计划中的促销和上月的销售趋势。未计入季节性——那需要多年的销售数据，而此处的收据只有几周历史",
+    "draftReason": {
+      "below_point": "在手{qty}——已到达或低于订货点",
+      "lead_time": "按此速度{qty}将在{days}天内用完——按交付期将低于订货点",
+      "in_transit": "{qty}已在途",
+      "on_order": "{qty}已在订购中",
+      "pack": "向上取整到{qty}一包",
+      "suggest_applied": "已应用建议：{qty}"
+    },
+    "suggestReason": {
+      "promo": "促销至{date}：按此速度，额外{qty}将在{days}天内售出",
+      "trend_up": "销量较上月增长{pct}%",
+      "trend_down": "销量较上月下降{pct}%"
+    },
+    "scope": {
+      "PRODUCT": "商品",
+      "CATEGORY": "类别",
+      "WAREHOUSE": "仓库"
+    },
+    "scopeKey": {
+      "PRODUCT": "哪个商品",
+      "CATEGORY": "哪个类别",
+      "WAREHOUSE": "哪个仓库"
+    },
+    "confirmWithReason": "以此原因确认",
+    "approvalReason": {
+      "over_limit": "金额 {total} {orderCurrency} 超过了公司限额 {limit} {currency}.",
+      "unknown_total": "该请求没有价格，因此无法与限额比较——我们不允许通过空价格字段绕过限额.",
+      "currency_mismatch": "该请求使用 {orderCurrency} 计价，而限额使用 {currency}：我们不会比较不同货币的金额."
+    }
   },
   "cabinetInterests": {
     "title": "兴趣与路线",

@@ -15,6 +15,9 @@ export type RuleRow = {
   minQty: number;
   targetQty: number;
   onHand: number;
+  /** Срок поставки и кратность упаковки (слайс EV) — необязательные. */
+  leadTimeDays: number | null;
+  packSize: number | null;
 };
 
 export type RuleOption = { id: string; name: string };
@@ -47,6 +50,8 @@ export function ReorderRules({
   const [supplierRaw, setSupplierId] = useState(suppliers[0]?.id ?? "");
   const [minQty, setMinQty] = useState("");
   const [targetQty, setTargetQty] = useState("");
+  const [leadTimeDays, setLeadTimeDays] = useState("");
+  const [packSize, setPackSize] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
 
@@ -61,6 +66,8 @@ export function ReorderRules({
     <section className="mb-10">
       <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("rulesHeading")}</h2>
       <p className="text-sm text-muted mb-3">{t("rulesIntro")}</p>
+      {/* Поправки считаются по нашим же данным; сезонности у нас нет, и мы говорим это. */}
+      <p className="text-[11px] text-muted mb-3">{t("seasonalityNote")}</p>
 
       {rows.length === 0 ? (
         <p className="text-sm text-muted mb-3">{t("rulesEmpty")}</p>
@@ -80,7 +87,9 @@ export function ReorderRules({
               </div>
               <div className="text-[11px] text-muted num">
                 {r.warehouseName} · {t("ruleThreshold", { min: r.minQty, target: r.targetQty })} ·{" "}
-                {t("ruleOnHand", { qty: r.onHand })} · {r.supplierName}
+                {t("ruleOnHand", { qty: r.onHand })}
+                {r.leadTimeDays ? ` · ${t("ruleLead", { days: r.leadTimeDays })}` : ""}
+                {r.packSize ? ` · ${t("rulePack", { qty: r.packSize })}` : ""} · {r.supplierName}
               </div>
               {editable ? (
                 <button
@@ -139,6 +148,14 @@ export function ReorderRules({
                 <input value={targetQty} onChange={(e) => setTargetQty(e.target.value)} className={`${field} num`} />
               </label>
               <label className="block space-y-1">
+                <span className={label}>{t("leadTimeDays")}</span>
+                <input value={leadTimeDays} onChange={(e) => setLeadTimeDays(e.target.value)} className={`${field} num`} />
+              </label>
+              <label className="block space-y-1">
+                <span className={label}>{t("packSize")}</span>
+                <input value={packSize} onChange={(e) => setPackSize(e.target.value)} className={`${field} num`} />
+              </label>
+              <label className="block space-y-1">
                 <span className={label}>{t("supplier")}</span>
                 <select value={supplierId} onChange={(e) => setSupplierId(e.target.value)} className={field}>
                   {suppliers.map((s) => (
@@ -156,10 +173,20 @@ export function ReorderRules({
                 onClick={() => {
                   setError(null);
                   start(async () => {
-                    const res = await saveReorderRule(companyId, { warehouseId, productId, supplierId, minQty, targetQty });
+                    const res = await saveReorderRule(companyId, {
+                      warehouseId,
+                      productId,
+                      supplierId,
+                      minQty,
+                      targetQty,
+                      leadTimeDays,
+                      packSize,
+                    });
                     if (res.ok) {
                       setMinQty("");
                       setTargetQty("");
+                      setLeadTimeDays("");
+                      setPackSize("");
                       setOpen(false);
                       router.refresh();
                     } else {

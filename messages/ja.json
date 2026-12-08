@@ -6903,7 +6903,14 @@
       "POLICY_TEMPLATE_ARCHIVED": "パスポートポリシーをアーカイブ",
       "POLICY_TEMPLATE_RESTORED": "パスポートポリシーを復元",
       "OFFER_SALE_STARTED": "オファーでセールを開始",
-      "OFFER_SALE_STOPPED": "セールを停止"
+      "OFFER_SALE_STOPPED": "セールを停止",
+      "SUPPLY_RESPONSIBLE_SET": "担当バイヤーを割り当てました",
+      "SUPPLY_RESPONSIBLE_REMOVED": "担当バイヤーを解除しました",
+      "SUPPLY_LIMIT_SET": "購買承認の上限を変更しました",
+      "ORDER_APPROVAL_REQUESTED": "購買申請を承認に送信しました",
+      "ORDER_APPROVED": "購買申請が承認され送信されました",
+      "ORDER_APPROVAL_DECLINED": "購買申請は承認されませんでした",
+      "ORDER_SUGGESTION_APPLIED": "提案数量を適用しました"
     }
   },
   "cabinetTasks": {
@@ -7232,7 +7239,9 @@
       "CLOSE": "注文をクローズ",
       "CANCEL": "注文をキャンセル",
       "CONFIRM_SELF": "仕入先の日付を記録",
-      "SHIP_SELF": "仕入先が出荷済みとしてマーク"
+      "SHIP_SELF": "仕入先が出荷済みとしてマーク",
+      "APPROVE": "承認して送信",
+      "APPROVAL_DECLINE": "承認しない"
     },
     "error": {
       "unauth": "まずサインインしてください。",
@@ -7273,11 +7282,84 @@
       "bad_type": "PDF、PNG、JPEG、WebP のファイルのみ受け付けます。",
       "order_required": "注文が見つかりません。",
       "bad_form": "アップロードを読み取れませんでした。",
-      "no_file": "ファイルを選択してください。"
+      "no_file": "ファイルを選択してください。",
+      "lead_invalid": "リードタイムは日数の整数です（1–365）。",
+      "pack_invalid": "パックサイズは0より大きい数値です。",
+      "scope_invalid": "軸を選択してください：商品、カテゴリ、倉庫。",
+      "scope_key_required": "この担当者の責任範囲を選択してください。",
+      "not_member": "この人物はあなたのチームに含まれていません。",
+      "no_supply_access": "この人物にはSupplyへのアクセス権がありません：この人宛ての下書きは行き止まりになります。",
+      "out_of_scope": "この倉庫はその人の担当範囲外です。",
+      "warehouse_unknown": "そのような倉庫はありません。",
+      "owner_only": "この操作ができるのは会社のオーナーのみです。",
+      "limit_invalid": "上限は0より大きい金額です。削除するにはフィールドを空にしてください。",
+      "currency_invalid": "上限の通貨を選択してください。",
+      "not_pending": "このリクエストは承認待ちではありません。",
+      "no_suggestion": "この行には提案がありません。"
     },
     "selfDrivenHint": "この仕入先にはTrientes上のポータルがないため、注文のステータスはあなたが自分で管理します：相手から伝えられた日付を書き留め、出荷されたらマークしてください。",
     "ruleBelow": "しきい値未満",
-    "fromPriceList": "価格表から"
+    "fromPriceList": "価格表から",
+    "leadTimeDays": "リードタイム（日）",
+    "packSize": "パックサイズ",
+    "ruleLead": "リード {days} 日",
+    "rulePack": "パック {qty}",
+    "assignee": "担当バイヤー",
+    "assignedTo": "担当: {who}",
+    "approvedBy": "承認者",
+    "awaitingApproval": "承認待ち",
+    "approvalWaiting": "この依頼は会社の上限を超えており、オーナーの承認待ちです。",
+    "approvalWaitingBy": "{who} がこの依頼の承認を依頼: 金額が会社の上限を超えています。",
+    "approvalOwnerOnly": "承認できるのは会社オーナーのみ—上限はオーナーの規則であり、上限に縛られる人はそれを引き上げられません。",
+    "approvalDeclined": "オーナーはこの依頼を承認しませんでした: {reason}",
+    "suggestQty": "提案数量: {qty}",
+    "applySuggestion": "提案を適用",
+    "lineOnHand": "在庫 {qty}",
+    "lineSold30": "30日間の販売 {qty}",
+    "lineDaysLeft": "このペースなら{days}日もつ",
+    "responsibleHeading": "担当バイヤー",
+    "responsibleIntro": "下書きはこれらの品目の担当者に送られます。最も近い規則が優先されます: 商品、次にカテゴリ、次に倉庫。誰も割り当てられていない—下書きはこれまでどおり共有のままです。",
+    "responsibleEmpty": "まだ誰も割り当てられていません—下書きは共有のままです。",
+    "responsibleAdd": "担当バイヤーを割り当てる",
+    "responsibleRemove": "削除",
+    "responsiblePerson": "チームメンバー",
+    "responsibleNeedTargets": "チーム内でまだ誰もこのセクションにアクセスできません: 開けない相手宛ての下書きは行き場がありません。",
+    "responsibleNeedScope": "この軸で選べるものはまだありません。",
+    "limitHeading": "承認上限",
+    "limitIntro": "この金額を超える依頼は、仕入先に送る代わりにあなたの承認に回されます。承認すると発注されます。",
+    "limitAmount": "上限",
+    "limitCurrency": "通貨",
+    "limitHint": "空欄は上限を削除します；ゼロではありません。価格がない、または別通貨の依頼は常にあなたの承認が必要です—比べられないものは比べません。",
+    "seasonalityNote": "提案は自社データから算出しています: 計画中のプロモと直近1か月の販売トレンド。季節性は考慮していません—年単位の販売データが必要ですが、ここでの入荷履歴は数週間前のものです。",
+    "draftReason": {
+      "below_point": "在庫 {qty} — 発注点以下または同等",
+      "lead_time": "このペースでは{days}日で{qty}出る—納品までに発注点未満",
+      "in_transit": "{qty} はすでに輸送中",
+      "on_order": "{qty} はすでに発注済み",
+      "pack": "{qty} 入りのパックに切り上げ",
+      "suggest_applied": "提案を適用: {qty}"
+    },
+    "suggestReason": {
+      "promo": "プロモは{date}まで: このペースでさらに{qty}が{days}日で売れる",
+      "trend_up": "売上は前月比{pct}%増",
+      "trend_down": "売上は前月比{pct}%減"
+    },
+    "scope": {
+      "PRODUCT": "商品",
+      "CATEGORY": "カテゴリ",
+      "WAREHOUSE": "倉庫"
+    },
+    "scopeKey": {
+      "PRODUCT": "どの商品",
+      "CATEGORY": "どのカテゴリ",
+      "WAREHOUSE": "どの倉庫"
+    },
+    "confirmWithReason": "この理由で確認",
+    "approvalReason": {
+      "over_limit": "金額 {total} {orderCurrency} は、会社の上限 {limit} {currency} を超えています。",
+      "unknown_total": "このリクエストには価格がないため、上限と比較できません—空の価格欄で上限を回避することはできません。",
+      "currency_mismatch": "このリクエストは {orderCurrency}、上限は {currency} です: 異なる通貨の金額は比較しません。"
+    }
   },
   "cabinetInterests": {
     "title": "関心とルート",
