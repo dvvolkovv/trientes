@@ -7582,7 +7582,14 @@
       "STOCK_LOW": "Le stock passe au niveau de réapprovisionnement",
       "STOCK_OUT": "Le stock est épuisé",
       "ORDER_RECEIVED": "Une commande fournisseur est entièrement reçue",
-      "CUSTOMER_MESSAGE": "Un acheteur écrit à la boutique"
+      "CUSTOMER_MESSAGE": "Un acheteur écrit à la boutique",
+      "STOCK_CHANGED": "Le stock est modifié",
+      "SUPPLY_ORDER_PLACED": "Un bon de commande arrive d'un acheteur",
+      "PASSPORT_UPDATED": "Un passeport est modifié",
+      "PASSPORT_VERSION_LOCKED": "Une version de passeport est verrouillée",
+      "PASSPORT_RECALLED": "Un rappel de lot est déclaré",
+      "PASSPORT_RECALL_LIFTED": "Un rappel de lot est levé",
+      "OFFER_PRICE_CHANGED": "Le prix d'un vendeur est modifié"
     },
     "action": {
       "CREATE_TASK": "Créer une tâche",
@@ -7647,7 +7654,8 @@
       "heading": "Derniers événements",
       "hint": "Voici la réponse à « pourquoi ma règle n’a pas été déclenchée » : les faits enregistrés par votre boutique, du plus récent au plus ancien. Conservés pendant 30 jours.",
       "empty": "Il ne s’est encore rien passé.",
-      "fromRule": "depuis une règle"
+      "fromRule": "depuis une règle",
+      "passportHint": "Les événements liés au passeport parviennent à chaque entreprise impliquée dans cet article : le gestionnaire, les vendeurs ayant une offre et les contributeurs invités. La notification contient la liste des champs modifiés, pas leurs valeurs — lisez le nouvel état via l’API ouverte."
     },
     "hooks": {
       "heading": "Événements sortants",
@@ -9734,7 +9742,9 @@
     "hooks": {
       "title": "Notifications sortantes",
       "body": "Une entreprise peut enregistrer une adresse https dans le cabinet (section Automatisation) et recevoir les événements au fur et à mesure:",
-      "retry": "La signature est un HMAC-SHA256 sur «timestamp.body» avec le secret de cette adresse; le timestamp fait partie de la signature, donc une requête interceptée n'est pas valable demain. Relances: 1 min, 5, 30, 2 h, 6 h. Un 4xx est votre réponse et n'est pas relancé; 5xx, 429 et une connexion rompue sont traités comme une panne de la ligne."
+      "retry": "La signature est un HMAC-SHA256 sur «timestamp.body» avec le secret de cette adresse; le timestamp fait partie de la signature, donc une requête interceptée n'est pas valable demain. Relances: 1 min, 5, 30, 2 h, 6 h. Un 4xx est votre réponse et n'est pas relancé; 5xx, 429 et une connexion rompue sont traités comme une panne de la ligne.",
+      "audience": "Un webhook appartient à une entreprise et ne reçoit que les événements des passeports avec lesquels elle est impliquée : en tant que gestionnaire, en tant que vendeur avec une offre, ou en tant que contributeur invité. Les événements de passeport contiennent la liste des champs modifiés et votre rôle dans ce passeport, pas les valeurs des champs — lisez le nouvel état via l'API publique. Le prix d’un vendeur est envoyé à ce vendeur et au gestionnaire du passeport uniquement, jamais aux concurrents.",
+      "noDelivery": "Le statut de livraison ne fait pas partie des événements : la plateforme n’a tout simplement aucun modèle de livraison, et un événement sans fait sous-jacent serait une promesse plutôt qu’un événement."
     },
     "formats": {
       "title": "Formats",

@@ -7582,7 +7582,14 @@
       "STOCK_LOW": "Stok yeniden sipariş seviyesine düşer",
       "STOCK_OUT": "Stok tükenir",
       "ORDER_RECEIVED": "Bir tedarikçi siparişi tamamen teslim alındı",
-      "CUSTOMER_MESSAGE": "Bir alıcı mağazaya mesaj yazar"
+      "CUSTOMER_MESSAGE": "Bir alıcı mağazaya mesaj yazar",
+      "STOCK_CHANGED": "Stok değişti",
+      "SUPPLY_ORDER_PLACED": "Bir alıcıdan satın alma siparişi geldi",
+      "PASSPORT_UPDATED": "Bir pasaport düzenlendi",
+      "PASSPORT_VERSION_LOCKED": "Bir pasaport sürümü kilitlendi",
+      "PASSPORT_RECALLED": "Bir parti geri çağırması ilan edildi",
+      "PASSPORT_RECALL_LIFTED": "Bir parti geri çağırması kaldırıldı",
+      "OFFER_PRICE_CHANGED": "Bir satıcı fiyatı değişti"
     },
     "action": {
       "CREATE_TASK": "Görev oluştur",
@@ -7647,7 +7654,8 @@
       "heading": "Son olaylar",
       "hint": "“Kuralım neden tetiklenmedi” sorusunun cevabı: mağazanızın kaydettiği olgular, en yenisi önce. 30 gün saklanır.",
       "empty": "Henüz hiçbir şey olmadı.",
-      "fromRule": "bir kuraldan"
+      "fromRule": "bir kuraldan",
+      "passportHint": "Pasaport olayları, o öğeyle ilgili tüm şirketlere ulaşır: sorumlu, teklifi olan satıcılar ve davet edilen katkıda bulunanlar. Bildirim, değerlerini değil, değişen alanların listesini taşır — yeni durumu açık API üzerinden okuyun."
     },
     "hooks": {
       "heading": "Giden olaylar",
@@ -9734,7 +9742,9 @@
     "hooks": {
       "title": "Giden bildirimler",
       "body": "Bir şirket panelde (Otomasyon bölümü) bir https adresi kaydedebilir ve olayları olurken alabilir:",
-      "retry": "İmza, o adresin gizli anahtarıyla «timestamp.body» üzerinde HMAC-SHA256'dır; zaman damgası imzanın parçasıdır, bu yüzden ele geçirilmiş bir istek yarın geçerli değildir. Yeniden denemeler: 1 min, 5, 30, 2 h, 6 h. 4xx sizin cevabınızdır ve yeniden denenmez; 5xx, 429 ve kopmuş bir bağlantı hat kapalı sayılır."
+      "retry": "İmza, o adresin gizli anahtarıyla «timestamp.body» üzerinde HMAC-SHA256'dır; zaman damgası imzanın parçasıdır, bu yüzden ele geçirilmiş bir istek yarın geçerli değildir. Yeniden denemeler: 1 min, 5, 30, 2 h, 6 h. 4xx sizin cevabınızdır ve yeniden denenmez; 5xx, 429 ve kopmuş bir bağlantı hat kapalı sayılır.",
+      "audience": "Bir webhook bir şirkete aittir ve yalnızca dahil olduğu pasaportların (sorumlu olarak, teklifi olan bir satıcı olarak veya davet edilen bir katkıda bulunan olarak) olaylarını alır. Pasaport olayları alan değerlerini değil, değişen alanların listesini ve o pasaporttaki rolünüzü taşır — yeni durumu public API üzerinden okuyun. Bir satıcı fiyatı yalnızca o satıcıya ve pasaport sorumlusuna gönderilir, asla rakiplere gönderilmez.",
+      "noDelivery": "Teslimat durumu olaylar arasında değildir: platformun hiçbir teslimat modeli yoktur ve arkasında bir olgu olmayan bir olay, olaydan ziyade bir vaat olurdu."
     },
     "formats": {
       "title": "Biçimler",

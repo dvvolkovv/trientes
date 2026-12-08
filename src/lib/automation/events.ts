@@ -15,8 +15,21 @@ export const AUTOMATION_EVENTS = [
   "SALE_CANCELLED",
   "STOCK_LOW",
   "STOCK_OUT",
+  "STOCK_CHANGED",
   "ORDER_RECEIVED",
+  "SUPPLY_ORDER_PLACED",
   "CUSTOMER_MESSAGE",
+  /**
+   * События паспорта (слайс EO, ТЗ 16.3). Они рождаются у **вещи**, а не у предприятия,
+   * поэтому уходят веером: по строке `CompanyEvent` каждому причастному предприятию
+   * (`src/lib/products/audience.ts`). Своей таблицы событий паспорта нет — она
+   * потребовала бы второй реализации доставки (запрет BI).
+   */
+  "PASSPORT_UPDATED",
+  "PASSPORT_VERSION_LOCKED",
+  "PASSPORT_RECALLED",
+  "PASSPORT_RECALL_LIFTED",
+  "OFFER_PRICE_CHANGED",
 ] as const;
 export type AutomationEvent = (typeof AUTOMATION_EVENTS)[number];
 
@@ -74,8 +87,37 @@ export type EventData = {
   customerName?: string | null;
   firstMessage?: boolean;
 
-  /** Отмена чека и отказ поставщика. */
+  /** Отмена чека, отказ поставщика, причина отзыва партии. */
   reason?: string | null;
+
+  /**
+   * Паспорт (слайс EO). `fields` — **список изменённых полей, а не их значения**: иначе
+   * веером конкурентам уехало бы то, чего они на карточке не видят. Новое состояние
+   * получатель прочтёт открытым API (EM), где правила видимости уже стоят.
+   */
+  fields?: string[];
+  /** Чьё действие: название предприятия или «платформа» (у бесхозного паспорта). */
+  actorCompanyName?: string | null;
+  /** Какая роль у получателя в этом паспорте: он стюард, продавец или участник. */
+  audienceRole?: string;
+  /** Новая версия блока (EE): какой блок, номер и хэш. */
+  block?: string | null;
+  version?: number;
+  hash?: string | null;
+  /** Отзыв партии (DV): вид, партии и указание покупателю. */
+  mode?: string | null;
+  batches?: string | null;
+  instruction?: string | null;
+  /** Цена предложения (EN): что стало и что было. Валюта — в `currency`. */
+  price?: number;
+  priceBefore?: number | null;
+  unit?: string | null;
+  /** Движение остатка: вид движения и дельта. `onHand` — остаток после. */
+  movement?: string | null;
+  delta?: number;
+  /** Заявка на закупку (BI): номер заказа и покупатель. */
+  orderNumber?: number | null;
+  buyerName?: string | null;
 };
 
 export type AutomationEventRecord = {
@@ -102,8 +144,15 @@ export const EVENT_VARS: Record<AutomationEvent, readonly string[]> = {
   SALE_CANCELLED: ["number", "total", "currency", "reason"],
   STOCK_LOW: ["product", "warehouse", "point", "onHand", "minQty"],
   STOCK_OUT: ["product", "warehouse", "point"],
+  STOCK_CHANGED: ["product", "warehouse", "point", "onHand", "qty"],
   ORDER_RECEIVED: ["supplier", "warehouse"],
+  SUPPLY_ORDER_PLACED: ["buyer"],
   CUSTOMER_MESSAGE: ["customer"],
+  PASSPORT_UPDATED: ["product", "actorCompany"],
+  PASSPORT_VERSION_LOCKED: ["product", "block", "version"],
+  PASSPORT_RECALLED: ["product", "batches", "reason"],
+  PASSPORT_RECALL_LIFTED: ["product", "reason"],
+  OFFER_PRICE_CHANGED: ["product", "price", "currency", "unit"],
 };
 
 /** Значения подстановок события. Пустое поле даёт пустую строку, а не слово «null». */
@@ -124,5 +173,12 @@ export function eventVars(data: EventData): Record<string, string> {
     supplier: data.supplierName ?? "",
     customer: data.customerName ?? "",
     reason: data.reason ?? "",
+    actorCompany: data.actorCompanyName ?? "",
+    block: data.block ?? "",
+    version: data.version === undefined ? "" : String(data.version),
+    batches: data.batches ?? "",
+    price: num(data.price),
+    unit: data.unit ?? "",
+    buyer: data.buyerName ?? "",
   };
 }

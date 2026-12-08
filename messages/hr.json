@@ -7582,7 +7582,14 @@
       "STOCK_LOW": "Zaliha padne na razinu dopune",
       "STOCK_OUT": "Zaliha se isprazni",
       "ORDER_RECEIVED": "Narudžba dobavljača je u potpunosti zaprimljena",
-      "CUSTOMER_MESSAGE": "Kupac piše trgovini"
+      "CUSTOMER_MESSAGE": "Kupac piše trgovini",
+      "STOCK_CHANGED": "Stanje zaliha je promijenjeno",
+      "SUPPLY_ORDER_PLACED": "Stigla je narudžbenica od kupca",
+      "PASSPORT_UPDATED": "Putovnica je uređena",
+      "PASSPORT_VERSION_LOCKED": "Verzija putovnice je zaključana",
+      "PASSPORT_RECALLED": "Proglašen je opoziv serije",
+      "PASSPORT_RECALL_LIFTED": "Opoziv serije je ukinut",
+      "OFFER_PRICE_CHANGED": "Prodajna cijena je promijenjena"
     },
     "action": {
       "CREATE_TASK": "Stvoriti zadatak",
@@ -7647,7 +7654,8 @@
       "heading": "Najnoviji događaji",
       "hint": "Ovo je odgovor na „zašto se moje pravilo nije pokrenulo”: činjenice koje je vaša trgovina zabilježila, najnovije prve. Čuvaju se 30 dana.",
       "empty": "Još se ništa nije dogodilo.",
-      "fromRule": "iz pravila"
+      "fromRule": "iz pravila",
+      "passportHint": "Događaji putovnice stižu svakoj tvrtki uključenoj u taj predmet: skrbniku, prodavateljima s ponudom i pozvanim suradnicima. Obavijest sadrži popis promijenjenih polja, ne njihove vrijednosti — novo stanje pročitajte putem otvorenog API-ja"
     },
     "hooks": {
       "heading": "Odlazni događaji",
@@ -9734,7 +9742,9 @@
     "hooks": {
       "title": "Odlazne obavijesti",
       "body": "Tvrtka može registrirati https adresu u profilu (odjeljak Automatizacija) i primati događaje kako se događaju:",
-      "retry": "Potpis je HMAC-SHA256 nad «timestamp.body» s tajnom te adrese; vremenska oznaka je dio potpisa, pa presretnuti zahtjev sutra nije valjan. Pokušaji ponavljanja: 1 min, 5, 30, 2 h, 6 h. 4xx je vaš odgovor i ne ponavlja se; 5xx, 429 i prekinuta veza tretiraju se kao da je linija nedostupna."
+      "retry": "Potpis je HMAC-SHA256 nad «timestamp.body» s tajnom te adrese; vremenska oznaka je dio potpisa, pa presretnuti zahtjev sutra nije valjan. Pokušaji ponavljanja: 1 min, 5, 30, 2 h, 6 h. 4xx je vaš odgovor i ne ponavlja se; 5xx, 429 i prekinuta veza tretiraju se kao da je linija nedostupna.",
+      "audience": "Webhook pripada tvrtki i prima samo događaje putovnica u kojima je uključena: kao skrbnik, kao prodavatelj s ponudom ili kao pozvani suradnik. Događaji putovnice nose popis promijenjenih polja i vašu ulogu u toj putovnici, ne i vrijednosti polja — novo stanje pročitajte putem javnog API-ja. Cijena prodavatelja šalje se samo tom prodavatelju i skrbniku putovnice, nikada konkurentima",
+      "noDelivery": "Status isporuke nije među događajima: platforma uopće nema model isporuke, a događaj bez stvarne činjenice bio bi obećanje, a ne događaj"
     },
     "formats": {
       "title": "Formati",

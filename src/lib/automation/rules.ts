@@ -70,8 +70,20 @@ export const TRIGGER_CONDITIONS: Record<AutomationEvent, readonly ConditionField
   SALE_CANCELLED: ["minTotal", "pointId"],
   STOCK_LOW: ["warehouseId", "productId", "pointId"],
   STOCK_OUT: ["warehouseId", "productId", "pointId"],
+  STOCK_CHANGED: ["warehouseId", "productId", "pointId"],
   ORDER_RECEIVED: ["supplierId", "warehouseId"],
+  // У заявки на закупку (слайс EO) условий нет: получатель — поставщик, а `supplierId` в
+  // снимке это номер записи поставщика **в кабинете покупателя**, и для получателя он
+  // ничего не значит. Условие, которого триггер не читает, — обманка (правило BI).
+  SUPPLY_ORDER_PLACED: [],
   CUSTOMER_MESSAGE: ["firstMessage"],
+  // События паспорта: правило имеет смысл вешать на свой ключевой товар («изменился —
+  // задача товароведу сверить»), а точки и склады к вещи отношения не имеют.
+  PASSPORT_UPDATED: ["productId"],
+  PASSPORT_VERSION_LOCKED: ["productId"],
+  PASSPORT_RECALLED: ["productId"],
+  PASSPORT_RECALL_LIFTED: ["productId"],
+  OFFER_PRICE_CHANGED: ["productId"],
 };
 
 export type RuleConditions = {

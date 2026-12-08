@@ -7582,7 +7582,14 @@
       "STOCK_LOW": "Stock drops to the re-order level",
       "STOCK_OUT": "Stock runs out",
       "ORDER_RECEIVED": "A supplier order is fully received",
-      "CUSTOMER_MESSAGE": "A buyer writes to the shop"
+      "CUSTOMER_MESSAGE": "A buyer writes to the shop",
+      "STOCK_CHANGED": "Stock is changed",
+      "SUPPLY_ORDER_PLACED": "A purchase order arrives from a buyer",
+      "PASSPORT_UPDATED": "A passport is edited",
+      "PASSPORT_VERSION_LOCKED": "A passport version is locked",
+      "PASSPORT_RECALLED": "A batch recall is declared",
+      "PASSPORT_RECALL_LIFTED": "A batch recall is lifted",
+      "OFFER_PRICE_CHANGED": "A seller price is changed"
     },
     "action": {
       "CREATE_TASK": "Create a task",
@@ -7647,7 +7654,8 @@
       "heading": "Latest events",
       "hint": "This is the answer to “why did my rule not fire”: the facts your shop recorded, newest first. Kept for 30 days.",
       "empty": "Nothing has happened yet.",
-      "fromRule": "from a rule"
+      "fromRule": "from a rule",
+      "passportHint": "Passport events reach every company involved with that item: the steward, the sellers with an offer and the invited contributors. The notification carries the list of changed fields, not their values — read the new state through the open API."
     },
     "hooks": {
       "heading": "Outbound events",
@@ -9734,7 +9742,9 @@
     "hooks": {
       "title": "Outgoing notifications",
       "body": "A company can register an https address in the cabinet (Automation section) and receive events as they happen:",
-      "retry": "The signature is HMAC-SHA256 over «timestamp.body» with the secret of that address; the timestamp is part of the signature, so an intercepted request is not valid tomorrow. Retries: 1 min, 5, 30, 2 h, 6 h. 4xx is your answer and is not retried; 5xx, 429 and a broken connection are treated as the line being down."
+      "retry": "The signature is HMAC-SHA256 over «timestamp.body» with the secret of that address; the timestamp is part of the signature, so an intercepted request is not valid tomorrow. Retries: 1 min, 5, 30, 2 h, 6 h. 4xx is your answer and is not retried; 5xx, 429 and a broken connection are treated as the line being down.",
+      "audience": "A webhook belongs to a company and receives only events of passports it is involved with: as the steward, as a seller with an offer, or as an invited contributor. Passport events carry the list of changed fields and your role in that passport, not the field values — read the new state through the public API. A seller price is sent to that seller and to the passport steward only, never to competitors.",
+      "noDelivery": "Delivery status is not among the events: the platform has no delivery model at all, and an event with no fact behind it would be a promise rather than an event."
     },
     "formats": {
       "title": "Formats",

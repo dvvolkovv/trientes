@@ -15,6 +15,7 @@ import { canWrite, editorCompany } from "@/lib/products/editor-company";
 import { hasQueueAccess } from "@/lib/authz/guard";
 import { logAdminAction } from "@/lib/admin/audit";
 import { logCompanyAction } from "@/lib/company-team/journal";
+import { emitRecallEvents } from "@/lib/automation/recall-emit";
 import {
   NOTE_MAX,
   REASON_MIN,
@@ -246,6 +247,17 @@ export async function declareRecall(input: {
   ]);
   await prisma.productRecall.update({ where: { id: recall.id }, data: { noticedBuyers: buyers } });
 
+  // Оповещение учётным системам (слайс EO, ТЗ 16.3 «отзыв партии»). Веером по каждому
+  // затронутому паспорту: продавец, у которого на витрине только один вариант, обязан
+  // узнать именно про него.
+  await emitRecallEvents({
+    kind: "PASSPORT_RECALLED",
+    productIds: ids,
+    actorCompanyId: actor.kind === "OWNER" ? actor.companyId : null,
+    actorUserId: actor.userId,
+    data: { mode: v.mode, batches: v.batches, reason: v.reason, instruction: v.instruction },
+  });
+
   if (actor.kind === "OWNER") {
     await logCompanyAction({
       companyId: actor.companyId,
@@ -303,6 +315,13 @@ export async function liftRecall(input: {
     { productId: product.id, productName: product.name },
     actor.kind === "OWNER" ? actor.companyId : null,
   );
+  await emitRecallEvents({
+    kind: "PASSPORT_RECALL_LIFTED",
+    productIds: ids,
+    actorCompanyId: actor.kind === "OWNER" ? actor.companyId : null,
+    actorUserId: actor.userId,
+    data: { reason: reason.slice(0, 500) },
+  });
 
   if (actor.kind === "OWNER") {
     await logCompanyAction({

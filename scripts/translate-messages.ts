@@ -196,6 +196,10 @@ const GLOSSARY: Record<string, string> = {
     // права доступа. «Item type» — тип позиции, как в реестре DG.
     "wizard (step-by-step form) → мастер (never «волшебник», never «помощник»)",
     "availability (stock or schedule) → наличие (never «доступность»)",
+    // «Stock» — это остаток числом, а «наличие» — ответ «есть / нет», который видит
+    // покупатель (решение BC). Одно слово на две вещи — болезнь BQ.
+    "stock (quantity on hand) → остаток (never «наличие»)",
+    "purchase order → заказ поставщику (never «заявка на закупку» в кабинете)",
     "item type → тип позиции; basics (first wizard step) → основное",
     // Там же: «Preview and publish» прогон перевёл как «Предпросмотр и опубликовать» —
     // в названии шага обе части обязаны быть существительными.

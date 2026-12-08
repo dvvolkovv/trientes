@@ -13,6 +13,7 @@
 import { prisma } from "@/lib/prisma";
 import { blockHash, blockSnapshot, type ChangeEntry, type DecisionEntry } from "@/lib/products/approval";
 import { applyProductFields } from "@/lib/products/apply-fields";
+import { emitPassportEvent } from "@/lib/automation/passport-emit";
 import type { ProductBlock } from "@/lib/products/blocks";
 
 export async function commitBlockVersion(input: {
@@ -61,6 +62,25 @@ export async function commitBlockVersion(input: {
       changeId: input.changeId,
     },
     select: { id: true },
+  });
+
+  // «Новая версия» из ТЗ 16.3. Отдельное событие рядом с `PASSPORT_UPDATED`: поля
+  // изменились и версия закреплена — два разных факта, и внешняя система, сверяющая
+  // утверждённые версии, ждёт именно второй.
+  await emitPassportEvent({
+    productId: input.productId,
+    kind: "PASSPORT_VERSION_LOCKED",
+    subject: (fresh as { name?: string } | null)?.name ?? null,
+    actorCompanyId: input.companyId,
+    actorUserId: input.authorId,
+    data: {
+      productId: input.productId,
+      productName: (fresh as { name?: string } | null)?.name ?? null,
+      productSlug: (fresh as { slug?: string } | null)?.slug ?? null,
+      block: input.block,
+      version,
+      hash,
+    },
   });
   return { versionId: row.id, version, hash };
 }

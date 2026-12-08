@@ -375,6 +375,18 @@ export async function sendOrder(orderId: string) {
       companyName: buyer?.displayName ?? "",
       orderId,
     });
+    // «Заявка на закупку» из ТЗ 16.3 — событие **поставщика**, а не покупателя:
+    // покупатель её и отправил, а смысл оповещения в том, чтобы её приняла учётная
+    // система поставщика. Поставщик без портала получателя не имеет вовсе (BI).
+    await emitCompanyEvent({
+      companyId: ctx.order.supplierCompanyId,
+      kind: "SUPPLY_ORDER_PLACED",
+      subject: buyer?.displayName ?? null,
+      actorUserId: userId,
+      // Номера у заказа поставщику нет — есть только его адрес (`orderId`): нумерация
+      // сквозная заведена у чеков (CK), а здесь её никто не просил.
+      data: { orderId, buyerName: buyer?.displayName ?? null },
+    });
   }
   touch(ctx.order.companyId, orderId);
   return { ok: true as const };

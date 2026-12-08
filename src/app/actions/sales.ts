@@ -9,7 +9,7 @@ import { pointScopeAllows } from "@/lib/company-team/permissions";
 import { logCompanyAction } from "@/lib/company-team/journal";
 import { NegativeBalance, applyDeltas, type AppliedDelta } from "@/lib/warehouse/apply";
 import { emitCompanyEvent } from "@/lib/automation/emit";
-import { emitStockCrossings } from "@/lib/automation/stock-emit";
+import { emitStockEvents } from "@/lib/automation/stock-emit";
 import { readTillProducts } from "@/lib/sales/read";
 import {
   cancelAllowed,
@@ -260,7 +260,7 @@ export async function recordSale(companyId: string, locale: string, input: SaleF
         lines: sale.lines.map((l) => ({ productId: l.productId, name: l.name, qty: l.qty })),
       },
     });
-    await emitStockCrossings({ companyId, actorUserId: userId, applied });
+    await emitStockEvents({ companyId, actorUserId: userId, applied, movement: "ISSUE" });
 
     // Письма — **после коммита**: откатившаяся продажа не должна рассылать коды к
     // абонементам, которых нет. Сбой письма продажу не роняет: код виден продавцу в

@@ -7582,7 +7582,14 @@
       "STOCK_LOW": "El stock baja al nivel de reposición",
       "STOCK_OUT": "Se agota el stock",
       "ORDER_RECEIVED": "Se recibe íntegramente un pedido del proveedor",
-      "CUSTOMER_MESSAGE": "Un comprador escribe a la tienda"
+      "CUSTOMER_MESSAGE": "Un comprador escribe a la tienda",
+      "STOCK_CHANGED": "Se cambia el stock",
+      "SUPPLY_ORDER_PLACED": "Se recibe una orden de compra de un comprador",
+      "PASSPORT_UPDATED": "Se edita un pasaporte",
+      "PASSPORT_VERSION_LOCKED": "Se bloquea una versión de pasaporte",
+      "PASSPORT_RECALLED": "Se declara la retirada de un lote",
+      "PASSPORT_RECALL_LIFTED": "Se levanta la retirada de un lote",
+      "OFFER_PRICE_CHANGED": "Se cambia el precio de un vendedor"
     },
     "action": {
       "CREATE_TASK": "Crear una tarea",
@@ -7647,7 +7654,8 @@
       "heading": "Últimos eventos",
       "hint": "Esta es la respuesta a “por qué mi regla no se ejecutó”: los hechos que tu tienda registró, del más nuevo al más antiguo. Se conservan durante 30 días.",
       "empty": "Aún no ha pasado nada.",
-      "fromRule": "de una regla"
+      "fromRule": "de una regla",
+      "passportHint": "Los eventos de pasaporte llegan a todas las empresas involucradas con ese artículo: el responsable, los vendedores con una oferta y los colaboradores invitados. La notificación incluye la lista de campos cambiados, no sus valores — lee el nuevo estado a través del API abierto."
     },
     "hooks": {
       "heading": "Eventos salientes",
@@ -9734,7 +9742,9 @@
     "hooks": {
       "title": "Notificaciones salientes",
       "body": "Una empresa puede registrar una dirección https en el panel (sección Automatización) y recibir eventos a medida que ocurren:",
-      "retry": "La firma es HMAC-SHA256 sobre «timestamp.body» con el secreto de esa dirección; el timestamp forma parte de la firma, así que una solicitud interceptada no es válida mañana. Reintentos: 1 min, 5, 30, 2 h, 6 h. 4xx es tu respuesta y no se reintenta; 5xx, 429 y una conexión interrumpida se tratan como si la línea estuviera caída."
+      "retry": "La firma es HMAC-SHA256 sobre «timestamp.body» con el secreto de esa dirección; el timestamp forma parte de la firma, así que una solicitud interceptada no es válida mañana. Reintentos: 1 min, 5, 30, 2 h, 6 h. 4xx es tu respuesta y no se reintenta; 5xx, 429 y una conexión interrumpida se tratan como si la línea estuviera caída.",
+      "audience": "Un webhook pertenece a una empresa y solo recibe eventos de pasaportes en los que participa: como responsable, como vendedor con una oferta o como colaborador invitado. Los eventos de pasaporte incluyen la lista de campos cambiados y tu rol en ese pasaporte, no los valores de los campos — lee el nuevo estado a través de la API pública. El precio de un vendedor se envía solo a ese vendedor y al responsable del pasaporte, nunca a los competidores.",
+      "noDelivery": "El estado de entrega no figura entre los eventos: la plataforma no tiene ningún modelo de entregas y un evento sin un hecho detrás sería una promesa, no un evento."
     },
     "formats": {
       "title": "Formatos",

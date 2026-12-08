@@ -14,7 +14,7 @@ import { prisma } from "@/lib/prisma";
 import { movementScopeAllows } from "@/lib/company-team/permissions";
 import { logCompanyAction } from "@/lib/company-team/journal";
 import { NegativeBalance, applyDeltas, type AppliedDelta } from "@/lib/warehouse/apply";
-import { emitStockCrossings } from "@/lib/automation/stock-emit";
+import { emitStockEvents } from "@/lib/automation/stock-emit";
 import {
   DAILY_MOVEMENTS,
   checkStock,
@@ -179,9 +179,9 @@ export async function writeMovement(input: {
       subject: product.slug,
       meta: { kind: m.kind, qty: m.qty, status: plan.status, ...actorMeta(actor) },
     });
-    // Пересечение порога остатка (CO) — после коммита: откатившийся расход факта не
-    // оставляет.
-    await emitStockCrossings({ companyId, actorUserId: actorUserId(actor), applied });
+    // Изменение остатка (EO) и пересечение порога (CO) — после коммита: откатившийся
+    // расход факта не оставляет.
+    await emitStockEvents({ companyId, actorUserId: actorUserId(actor), applied, movement: m.kind });
     return {
       ok: true as const,
       id: movement.id,

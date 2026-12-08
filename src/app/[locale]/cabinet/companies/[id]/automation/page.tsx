@@ -102,6 +102,7 @@ export default async function CompanyAutomationPage({
       <section className="mt-9">
         <h2 className="mb-2 text-[12px] uppercase tracking-[0.2em] text-muted">{t("events.heading")}</h2>
         <p className="mb-3 text-[12.5px] leading-snug text-muted">{t("events.hint")}</p>
+        <p className="mb-3 text-[12px] leading-snug text-muted">{t("events.passportHint")}</p>
         {events.length === 0 ? (
           <p className="text-[13px] text-muted">{t("events.empty")}</p>
         ) : (

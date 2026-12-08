@@ -5,6 +5,7 @@
  * копия записи разошлась бы с первой в первый же день.
  */
 import { prisma } from "@/lib/prisma";
+import { emitPassportEvent } from "@/lib/automation/passport-emit";
 import { TRACKED_FIELDS, type TrackedField } from "@/lib/products/validate";
 
 export async function applyProductFields(
@@ -36,4 +37,33 @@ export async function applyProductFields(
       })),
     }),
   ]);
+
+  // Оповещение причастным (слайс EO, ТЗ 16.3 «изменение паспорта»). Здесь, а не в
+  // действии: это единственная дверь записи полей, значит и у события «паспорт изменился»
+  // один автор (правило BI). Зовётся после коммита — откатившаяся правка факта не
+  // оставляет; сбой веера работу не роняет.
+  const fields = [...new Set(changes.map((c) => String(c.field)))].filter((f) =>
+    (TRACKED_FIELDS as readonly string[]).includes(f),
+  );
+  if (fields.length > 0) {
+    const product = await prisma.product.findUnique({
+      where: { id: productId },
+      select: { name: true, slug: true },
+    });
+    await emitPassportEvent({
+      productId,
+      kind: "PASSPORT_UPDATED",
+      subject: product?.name ?? null,
+      actorCompanyId: companyId,
+      actorUserId: userId,
+      // Список полей, а не значения: веером конкурентам уехало бы то, чего они на
+      // карточке не видят. Новое состояние получатель прочтёт открытым API (EM).
+      data: {
+        productId,
+        productName: product?.name ?? null,
+        productSlug: product?.slug ?? null,
+        fields,
+      },
+    });
+  }
 }

@@ -7582,7 +7582,14 @@
       "STOCK_LOW": "Zásoby klesnú na doobjednávaciu úroveň",
       "STOCK_OUT": "Zásoby sa minú",
       "ORDER_RECEIVED": "Dodávateľská objednávka je úplne prijatá",
-      "CUSTOMER_MESSAGE": "Kupujúci napíše do obchodu"
+      "CUSTOMER_MESSAGE": "Kupujúci napíše do obchodu",
+      "STOCK_CHANGED": "Skladové zásoby sa zmenili",
+      "SUPPLY_ORDER_PLACED": "Od kupujúceho dorazila nákupná objednávka",
+      "PASSPORT_UPDATED": "Pas bol upravený",
+      "PASSPORT_VERSION_LOCKED": "Verzia pasu bola uzamknutá",
+      "PASSPORT_RECALLED": "Bolo vyhlásené stiahnutie šarže",
+      "PASSPORT_RECALL_LIFTED": "Stiahnutie šarže bolo zrušené",
+      "OFFER_PRICE_CHANGED": "Cena predajcu sa zmenila"
     },
     "action": {
       "CREATE_TASK": "Vytvoriť úlohu",
@@ -7647,7 +7654,8 @@
       "heading": "Najnovšie udalosti",
       "hint": "Toto je odpoveď na „prečo sa moje pravidlo nespustilo“: fakty, ktoré váš obchod zaznamenal, od najnovších. Uchovávané 30 dní.",
       "empty": "Zatiaľ sa nič nestalo.",
-      "fromRule": "z pravidla"
+      "fromRule": "z pravidla",
+      "passportHint": "Udalosti pasu sa dostanú ku každej firme, ktorá je do položky zapojená: správcovi, predajcom s ponukou a pozvaným prispievateľom. Oznámenie nesie zoznam zmenených polí, nie ich hodnoty — nový stav si načítajte cez otvorené API."
     },
     "hooks": {
       "heading": "Odchádzajúce udalosti",
@@ -9734,7 +9742,9 @@
     "hooks": {
       "title": "Odchádzajúce oznámenia",
       "body": "Spoločnosť si môže v profile (sekcia Automatizácia) zaregistrovať adresu https a prijímať udalosti, ako sa dejú:",
-      "retry": "Podpis je HMAC-SHA256 nad «timestamp.body» s tajomstvom tej adresy; časová pečiatka je súčasťou podpisu, takže zachytená požiadavka zajtra neplatí. Opakovania: 1 min, 5, 30, 2 h, 6 h. 4xx je vaša odpoveď a neopakuje sa; 5xx, 429 a prerušené spojenie sa považujú za výpadok linky."
+      "retry": "Podpis je HMAC-SHA256 nad «timestamp.body» s tajomstvom tej adresy; časová pečiatka je súčasťou podpisu, takže zachytená požiadavka zajtra neplatí. Opakovania: 1 min, 5, 30, 2 h, 6 h. 4xx je vaša odpoveď a neopakuje sa; 5xx, 429 a prerušené spojenie sa považujú za výpadok linky.",
+      "audience": "Webhook patrí spoločnosti a prijíma iba udalosti pasov, do ktorých je zapojená: ako správca, ako predajca s ponukou alebo ako pozvaný prispievateľ. Udalosti pasu nesú zoznam zmenených polí a vašu rolu v danom pase, nie hodnoty polí — nový stav si načítajte cez verejné API. Cena predajcu sa posiela iba tomu predajcovi a správcovi pasu, nikdy konkurentom.",
+      "noDelivery": "Stav doručenia nie je medzi udalosťami: platforma nemá vôbec žiadny model doručenia a udalosť bez reálneho faktu by bola skôr prísľubom než udalosťou."
     },
     "formats": {
       "title": "Formáty",

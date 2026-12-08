@@ -122,6 +122,8 @@ POST /api/merchant/v1/stock
             </li>
           ))}
         </ul>
+        <p>{t("hooks.audience")}</p>
+        <p>{t("hooks.noDelivery")}</p>
         <Code>{`X-Trientes-Signature: t=<unix>,v1=hmac_sha256("<t>.<body>")`}</Code>
         <p>{t("hooks.retry")}</p>
       </Card>

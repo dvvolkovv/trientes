@@ -7582,7 +7582,14 @@
       "STOCK_LOW": "Bestand fällt auf den Meldebestand",
       "STOCK_OUT": "Bestand ist aufgebraucht",
       "ORDER_RECEIVED": "Eine Lieferantenbestellung wird vollständig erhalten",
-      "CUSTOMER_MESSAGE": "Ein Käufer schreibt dem Shop"
+      "CUSTOMER_MESSAGE": "Ein Käufer schreibt dem Shop",
+      "STOCK_CHANGED": "Bestand geändert",
+      "SUPPLY_ORDER_PLACED": "Eine Bestellung eines Käufers geht ein",
+      "PASSPORT_UPDATED": "Ein Pass wird bearbeitet",
+      "PASSPORT_VERSION_LOCKED": "Eine Passversion wird gesperrt",
+      "PASSPORT_RECALLED": "Ein Chargenrückruf wird veranlasst",
+      "PASSPORT_RECALL_LIFTED": "Ein Chargenrückruf wird aufgehoben",
+      "OFFER_PRICE_CHANGED": "Ein Anbieterpreis wird geändert"
     },
     "action": {
       "CREATE_TASK": "Eine Aufgabe erstellen",
@@ -7647,7 +7654,8 @@
       "heading": "Neueste Ereignisse",
       "hint": "Dies ist die Antwort auf „Warum hat meine Regel nicht ausgelöst“: die Fakten, die Ihr Shop aufgezeichnet hat, neueste zuerst. Aufbewahrt für 30 Tage.",
       "empty": "Es ist noch nichts passiert.",
-      "fromRule": "aus einer Regel"
+      "fromRule": "aus einer Regel",
+      "passportHint": "Pass-Ereignisse erreichen jedes an diesem Artikel beteiligte Unternehmen: den Verwalter, die Verkäufer mit einem Angebot und die eingeladenen Mitwirkenden. Die Benachrichtigung enthält die Liste der geänderten Felder, nicht deren Werte — lesen Sie den neuen Zustand über die Open API"
     },
     "hooks": {
       "heading": "Ausgehende Ereignisse",
@@ -9734,7 +9742,9 @@
     "hooks": {
       "title": "Ausgehende Benachrichtigungen",
       "body": "Ein Unternehmen kann im Cabinet (Bereich Automatisierung) eine https-Adresse registrieren und Ereignisse empfangen, sobald sie auftreten:",
-      "retry": "Die Signatur ist HMAC-SHA256 über «timestamp.body» mit dem Secret dieser Adresse; der Zeitstempel ist Teil der Signatur, also ist eine abgefangene Anfrage morgen nicht mehr gültig. Retries: 1 min, 5, 30, 2 h, 6 h. 4xx ist Ihre Antwort und wird nicht erneut versucht; 5xx, 429 und eine unterbrochene Verbindung werden so behandelt, als sei die Leitung ausgefallen."
+      "retry": "Die Signatur ist HMAC-SHA256 über «timestamp.body» mit dem Secret dieser Adresse; der Zeitstempel ist Teil der Signatur, also ist eine abgefangene Anfrage morgen nicht mehr gültig. Retries: 1 min, 5, 30, 2 h, 6 h. 4xx ist Ihre Antwort und wird nicht erneut versucht; 5xx, 429 und eine unterbrochene Verbindung werden so behandelt, als sei die Leitung ausgefallen.",
+      "audience": "Ein Webhook gehört zu einem Unternehmen und empfängt nur Ereignisse zu Pässen, an denen es beteiligt ist: als Verwalter, als Verkäufer mit einem Angebot oder als eingeladener Mitwirkender. Pass-Ereignisse enthalten die Liste der geänderten Felder und Ihre Rolle in diesem Pass, nicht die Feldwerte — lesen Sie den neuen Zustand über die öffentliche API aus. Ein Verkäuferpreis wird nur an diesen Verkäufer und an den Pass-Verwalter gesendet, niemals an Wettbewerber.",
+      "noDelivery": "Der Lieferstatus gehört nicht zu den Ereignissen: Die Plattform hat überhaupt kein Liefermodell, und ein Ereignis ohne zugrunde liegende Tatsache wäre eher ein Versprechen als ein Ereignis."
     },
     "formats": {
       "title": "Formate",

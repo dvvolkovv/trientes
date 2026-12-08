@@ -20,6 +20,7 @@ import { readAccessProduct, readSellerAccess } from "@/lib/products/seller-acces
 import { logCompanyAction } from "@/lib/company-team/journal";
 import { validateOffer, type OfferInput } from "@/lib/products/offers-rules";
 import { notifyPassportEvent, stewardCompanyId } from "@/lib/products/notify";
+import { emitOfferPriceEvent } from "@/lib/automation/passport-emit";
 import { courseOfferAllowed } from "@/lib/courses/rules";
 import { actorExcludeUserId, actorMeta, actorUserId, type WriteActor } from "@/lib/write-actor";
 
@@ -115,7 +116,10 @@ export async function writeOffer(input: {
   // `upsert` уже не скажет, была ли строка.
   const existed = await prisma.productOffer.findUnique({
     where: { companyId_productId: { companyId, productId } },
-    select: { id: true },
+    // Цена, валюта и единица — чтобы сказать «цена изменилась» (слайс EO, ТЗ 16.3), а не
+    // «предложение сохранено»: сохранение правил продажи ценой не является, и оповещение
+    // о нём было бы шумом в чужой учётной системе.
+    select: { id: true, price: true, currency: true, unit: true },
   });
 
   // Разрешение производителя на продажу (слайс EF, ТЗ WPP 9.2). Калитка стоит **перед
@@ -226,6 +230,31 @@ export async function writeOffer(input: {
       ...actorMeta(actor),
     },
   });
+  // «Изменение цены» из ТЗ 16.3. Новое предложение — тоже изменение (`priceBefore: null`):
+  // для учётной системы «цена появилась» это тот же факт.
+  const priceBefore = existed ? Number(existed.price) : null;
+  const priceChanged =
+    !existed ||
+    priceBefore !== v.value.price ||
+    existed.currency !== v.value.currency ||
+    existed.unit !== v.value.unit;
+  if (priceChanged) {
+    await emitOfferPriceEvent({
+      productId,
+      sellerCompanyId: companyId,
+      subject: product.name,
+      actorUserId: actorUserId(actor),
+      data: {
+        productId,
+        productName: product.name,
+        productSlug: product.slug,
+        price: v.value.price,
+        priceBefore,
+        currency: v.value.currency,
+        unit: v.value.unit,
+      },
+    });
+  }
   if (!existed && steward && steward !== companyId) {
     await notifyPassportEvent({
       kind: "seller_joined",
