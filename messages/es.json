@@ -304,7 +304,8 @@
       "coinCards": "Fichas de monedas",
       "queues": "Colas",
       "staff": "Equipo",
-      "rubrics": "Rúbricas"
+      "rubrics": "Rúbricas",
+      "countryProfiles": "Países"
     },
     "status": {
       "PENDING": "Pendiente",
@@ -1346,6 +1347,57 @@
         "not_archived": "No está archivada.",
         "no_neighbour": "Ya está en el extremo."
       }
+    },
+    "countryProfiles": {
+      "title": "Perfiles de países",
+      "subtitle": "Reglas por país mantenidas por la plataforma: marcas obligatorias, idiomas de etiquetado, campos aduaneros y los mínimos legales para devoluciones y garantía. Los vendedores las ven como orientación en cada pasaporte.",
+      "add": "Agregar un país",
+      "edit": "Editar",
+      "close": "Cerrar",
+      "save": "Guardar",
+      "saved": "Guardado.",
+      "savedRules": "Guardado. Los requisitos han cambiado — los vendedores afectados recibirán una tarea esta noche.",
+      "stateActive": "activo",
+      "stateInactive": "desactivado",
+      "reviewedOn": "revisado por un abogado el {date}",
+      "notReviewed": "no revisado por un abogado",
+      "emptyMeansUnknown": "Vacío significa que no lo sabemos — no cero.",
+      "marksHint": "Las marcas se mantienen en código: CE, UKCA y las demás son nombres propios y no se traducen.",
+      "languagesHint": "Idiomas de etiquetado que exige el país. Se comparan con el idioma del pasaporte.",
+      "unitHint": "Sistema de unidades en el que el país lee los valores. La conversión en sí llega en una fase posterior.",
+      "reviewHint": "Fecha en que un abogado revisó las reglas. Vacío — los vendedores verán la nota 'no revisado'.",
+      "noteHint": "Se muestra a los vendedores tal cual, debajo de la lista de lo que falta.",
+      "field": {
+        "country": "País",
+        "active": "Las reglas están activas",
+        "requiredMarks": "Marcas de certificación obligatorias",
+        "requiredLanguages": "Idiomas de etiquetado obligatorios",
+        "requiresHsCode": "Código HS requerido",
+        "requiresOrigin": "País de origen requerido",
+        "minReturnDays": "Mínimo legal: devolución, días",
+        "minWarrantyMonths": "Mínimo legal: garantía, meses",
+        "unitSystem": "Sistema de unidades",
+        "cryptoRestricted": "Pagos con cripto restringidos",
+        "note": "Nota para vendedores",
+        "reviewedOn": "Revisado por un abogado el",
+        "reviewedNote": "Quién lo revisó"
+      },
+      "unit": {
+        "METRIC": "Métrico",
+        "IMPERIAL": "Imperial"
+      },
+      "error": {
+        "country_invalid": "Elige un país.",
+        "mark_invalid": "Marca de certificación desconocida.",
+        "language_invalid": "Idioma desconocido.",
+        "return_invalid": "El período de devolución debe ser un número entero de días (1–365).",
+        "warranty_invalid": "La garantía debe ser un número entero de meses (1–120).",
+        "unit_invalid": "Sistema de unidades desconocido.",
+        "note_too_long": "La nota es demasiado larga.",
+        "reviewed_invalid": "Elige una fecha válida.",
+        "not_owner": "Solo el propietario de la plataforma puede editar los perfiles de país.",
+        "unauth": "Vuelve a iniciar sesión."
+      }
     }
   },
   "exchanges": {
@@ -1399,7 +1451,7 @@
         "coin": "Moneda",
         "pair": "Par",
         "price": "Precio",
-        "change24h": "24h",
+        "change24h": "24 h",
         "volume24h": "Volumen 24h"
       },
       "pairsCount": "{count} pares estables en este exchange",
@@ -4534,7 +4586,6 @@
       "care": "Cuidado",
       "color": "Color",
       "contraindications": "Contraindicaciones",
-      "countryOfOrigin": "País de origen",
       "delivery": "Cómo se entrega",
       "dimensions": "Dimensiones",
       "duration": "Duración",
@@ -4932,7 +4983,14 @@
       "months": "Garantía: {months} meses",
       "byManufacturer": "Declarado por el fabricante. La propia garantía y las condiciones de devolución del vendedor se muestran con su precio a continuación."
     },
-    "warrantySellerLabel": "Garantía del vendedor"
+    "warrantySellerLabel": "Garantía del vendedor",
+    "certHeading": "Certificación y aduanas",
+    "certUntil": "válido hasta {date}",
+    "certExpired": "caducado {date}",
+    "certRegistry": "consultar en el registro",
+    "hsCode": "Código HS: {code}",
+    "originCountry": "País de origen: {country}",
+    "openDocument": "abrir el archivo"
   },
   "cabinetProducts": {
     "title": "Productos",
@@ -4976,7 +5034,9 @@
       "member_removed": "participante eliminado",
       "restrictions": "Grupos restringidos",
       "warrantyMonths": "Garantía, meses",
-      "warrantyTerms": "Términos de la garantía"
+      "warrantyTerms": "Términos de la garantía",
+      "hsCode": "Código HS",
+      "originCountry": "País de origen"
     },
     "category": {
       "food": "Alimentos",
@@ -5060,7 +5120,10 @@
       "blocks_forbidden": "Aquí eres participante del pasaporte y estos bloques no están abiertos para ti: {blocks}.",
       "not_steward": "Solo el propietario del pasaporte invita a participantes.",
       "restricted_banned": "Se ha marcado un grupo prohibido: este pasaporte no se puede publicar.",
-      "upload_rights_required": "Marca la declaración de derechos antes de subir"
+      "upload_rights_required": "Marca la declaración de derechos antes de subir",
+      "hs_code_invalid": "El código HS tiene seis dígitos — revísalo.",
+      "origin_invalid": "Elige el país de origen de la lista.",
+      "cert_invalid": "Revisa los campos del certificado: una marca llamada 'other' necesita un nombre, la fecha debe ser una fecha y el enlace al registro debe comenzar con https://."
     },
     "info": {
       "gtin_free": "Aún no hay un pasaporte con este código de barras — eres el primero.",
@@ -5883,6 +5946,21 @@
       "owner": "Quién vende este pasaporte, dónde, a qué precios, cómo se valora y con qué frecuencia se cancelan los recibos.",
       "seller": "Tu propia oferta: ventas, precios, lugares y valoraciones.",
       "open": "Abrir analíticas"
+    },
+    "hsCodeHint": "Seis dígitos del código del Sistema Armonizado. Las extensiones nacionales (US HTS, EU CN) no se guardan aquí.",
+    "originNone": "No especificado",
+    "cert": {
+      "mark": "Marca de certificación",
+      "markNone": "No es un certificado",
+      "markOther": "Otra marca",
+      "markCustom": "Nombre de la marca",
+      "number": "Número de certificado",
+      "issuedBy": "Confirmado por",
+      "expiresOn": "Válido hasta",
+      "linkUrl": "Enlace al registro",
+      "linkHint": "Página donde puede verificarse este certificado. Nuestro archivo solo prueba que lo subiste.",
+      "countries": "Países cubiertos",
+      "countriesHint": "Déjalo vacío si la marca se aplica en todas partes — un certificado CE no enumera 27 países."
     }
   },
   "scanner": {
@@ -9763,5 +9841,39 @@
     },
     "contact": "¿Falta algo o un pasaporte suyo necesita conexión?",
     "contactLink": "Escríbanos desde su dominio"
+  },
+  "compliance": {
+    "heading": "Cumplimiento por país",
+    "hint": "Lo que aún falta para los países en los que vendes. Es una guía, no un bloqueo: la venta solo se detiene por el control de exportaciones.",
+    "allGood": "nada pendiente",
+    "disclaimer": "Las reglas por país las mantiene la plataforma y las revisan abogados antes de abrir las ventas. Esto no es asesoría legal.",
+    "item": {
+      "no_profile": "Aún no mantenemos reglas para este país — verifica tú mismo los requisitos locales.",
+      "profile_inactive": "Las reglas para este país están desactivadas en la plataforma.",
+      "profile_unreviewed": "Las reglas para este país aún no han sido revisadas por un abogado.",
+      "hs_code_missing": "Se requiere el código HS para este país.",
+      "origin_missing": "Se requiere el país de origen para este país.",
+      "mark_missing": "Se requiere la marca de certificación {mark}: añade el certificado a los documentos del pasaporte.",
+      "mark_expired": "El certificado {mark} ha caducado — renuévalo.",
+      "language_missing": "El etiquetado debe estar en este idioma: {language} — el pasaporte está en otro.",
+      "tax_rate_missing": "La tasa de impuestos para este país no está establecida en tu oferta.",
+      "return_below_min": "La ley aquí concede al menos {days} días para devoluciones — tus condiciones prometen menos.",
+      "warranty_below_min": "La ley aquí concede al menos {months} meses de garantía — tus condiciones prometen menos.",
+      "crypto_restricted": "Los pagos con cripto están restringidos o prohibidos en este país."
+    },
+    "task": {
+      "title": "Las reglas por país cambiaron: {countries}",
+      "details": "Las reglas de la plataforma cambiaron para {countries}. Falta en tus ofertas: {items}. Pasaportes afectados: {count}."
+    },
+    "gap": {
+      "hs_code_missing": "código HS",
+      "origin_missing": "país de origen",
+      "mark_missing": "marca de certificación",
+      "mark_expired": "certificado vencido",
+      "language_missing": "idioma de etiquetado",
+      "tax_rate_missing": "tasa impositiva",
+      "return_below_min": "plazo de devolución",
+      "warranty_below_min": "plazo de garantía"
+    }
   }
 }

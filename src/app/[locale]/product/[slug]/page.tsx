@@ -40,6 +40,10 @@ import { ReviewsSection } from "@/components/product/reviews-section";
 import { hasExportLimits } from "@/lib/export-control/rules";
 import { CourseSection } from "@/components/product/course-section";
 import { isCourseKind } from "@/lib/courses/rules";
+import { certMarkLabel } from "@/lib/country/marks";
+import { formatHsCode } from "@/lib/country/profile";
+import { countryName } from "@/lib/countries";
+import { safeHttpUrl } from "@/lib/safe-url";
 import { AiModeratorBlock } from "@/components/product/ai-moderator-block";
 import { LifecycleBanner } from "@/components/product/lifecycle-banner";
 import { LifecycleModeratorBlock } from "@/components/product/lifecycle-moderator-block";
@@ -127,7 +131,18 @@ function attributesOf(raw: unknown): { key: string; value: string; unit?: string
     }));
 }
 
-function documentsOf(raw: unknown): { kind: string; url: string; label?: string }[] {
+function documentsOf(raw: unknown): {
+  kind: string;
+  url: string;
+  label?: string;
+  mark?: string;
+  markCustom?: string;
+  countries?: string[];
+  number?: string;
+  issuedBy?: string;
+  expiresOn?: string;
+  linkUrl?: string;
+}[] {
   if (!Array.isArray(raw)) return [];
   return (raw as Record<string, unknown>[])
     .filter((r) => r && typeof r.url === "string" && String(r.url).startsWith("/uploads/products/"))
@@ -135,6 +150,14 @@ function documentsOf(raw: unknown): { kind: string; url: string; label?: string 
       kind: typeof r.kind === "string" ? r.kind : "other",
       url: String(r.url),
       label: typeof r.label === "string" ? r.label : undefined,
+      // Сертификация (ТЗ WPP 17, слайс EP): знак и его подробности лежат у документа.
+      mark: typeof r.mark === "string" ? r.mark : undefined,
+      markCustom: typeof r.markCustom === "string" ? r.markCustom : undefined,
+      countries: Array.isArray(r.countries) ? r.countries.filter((c): c is string => typeof c === "string") : undefined,
+      number: typeof r.number === "string" ? r.number : undefined,
+      issuedBy: typeof r.issuedBy === "string" ? r.issuedBy : undefined,
+      expiresOn: typeof r.expiresOn === "string" ? r.expiresOn : undefined,
+      linkUrl: safeHttpUrl(typeof r.linkUrl === "string" ? r.linkUrl : null) ?? undefined,
     }));
 }
 
@@ -246,6 +269,18 @@ export default async function ProductPage({
   const photos = photosOf(product.photos);
   const attributes = attributesOf(product.attributes);
   const documents = documentsOf(product.documents);
+  // Сертификат — документ со знаком (решение EP: своей таблицы нет).
+  const certificates = documents.filter((d) => d.mark);
+  // Страну зовём на языке страницы: ключ реестра даёт английское имя, и «Germany» на
+  // русском экране — болезнь, которую живой прогон EI уже ловил.
+  const regionNames = (() => {
+    try {
+      return new Intl.DisplayNames([locale], { type: "region" });
+    } catch {
+      return null;
+    }
+  })();
+  const countryLabel = (code: string) => regionNames?.of(code) ?? countryName(code) ?? code;
 
   // Баннер-экран (ТЗ 10.1): каналы считает чистая функция, пустых не бывает.
   const asked = query["screen"];
@@ -712,6 +747,64 @@ export default async function ProductPage({
             <p className="mt-1 whitespace-pre-line text-sm">{product.warrantyTerms}</p>
           ) : null}
           <p className="mt-2 text-[12px] text-muted">{t("warranty.byManufacturer")}</p>
+        </section>
+      ) : null}
+
+      {/* Сертификация и таможня (ТЗ WPP 17, слайс EP). Истёкший знак **не скрываем**, а
+          подписываем: скрытая бумага читалась бы как «её нет», а это факт, который
+          покупатель вправе видеть (правило DF). */}
+      {certificates.length > 0 || product.hsCode || product.originCountry ? (
+        <section className="mt-10">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("certHeading")}</h2>
+          {certificates.length > 0 ? (
+            <ul className="flex flex-col gap-2 mb-3">
+              {certificates.map((c) => {
+                const expired = c.expiresOn ? new Date(c.expiresOn).getTime() < Date.now() : false;
+                return (
+                  <li key={c.url} className="text-[13px]">
+                    <span className="font-medium">{certMarkLabel(c.mark ?? "", c.markCustom)}</span>
+                    {c.number ? <span className="text-muted"> · {c.number}</span> : null}
+                    {c.issuedBy ? <span className="text-muted"> · {c.issuedBy}</span> : null}
+                    {c.expiresOn ? (
+                      <span className={expired ? "text-danger" : "text-muted"}>
+                        {" · "}
+                        {t(expired ? "certExpired" : "certUntil", {
+                          date: new Date(c.expiresOn).toLocaleDateString(locale),
+                        })}
+                      </span>
+                    ) : null}
+                    {c.countries && c.countries.length > 0 ? (
+                      <span className="text-muted">
+                        {" · "}
+                        {c.countries.map((code) => countryLabel(code)).join(", ")}
+                      </span>
+                    ) : null}
+                    <span className="block">
+                      <a href={c.url} target="_blank" rel="noopener noreferrer" className="text-accent">
+                        {t("openDocument")}
+                      </a>
+                      {c.linkUrl ? (
+                        <>
+                          {" · "}
+                          <a href={c.linkUrl} target="_blank" rel="noopener noreferrer nofollow" className="text-accent">
+                            {t("certRegistry")}
+                          </a>
+                        </>
+                      ) : null}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : null}
+          {product.hsCode ? (
+            <p className="text-[13px] text-muted num">{t("hsCode", { code: formatHsCode(product.hsCode) ?? product.hsCode })}</p>
+          ) : null}
+          {product.originCountry ? (
+            <p className="text-[13px] text-muted">
+              {t("originCountry", { country: countryLabel(product.originCountry) })}
+            </p>
+          ) : null}
         </section>
       ) : null}
 

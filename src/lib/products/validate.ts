@@ -13,12 +13,39 @@ import { parseGtin } from "@/lib/products/gtin";
 import { cleanRestrictions } from "@/lib/products/restrictions";
 import { MAX_DOCS, MAX_PHOTOS, cleanAttributes, type ProductAttribute } from "@/lib/products/rules";
 import { parseWarranty } from "@/lib/products/warranty";
+import { isCertMark } from "@/lib/country/marks";
+import { safeHttpUrl } from "@/lib/safe-url";
+import { isCountryCode, parseHsCode } from "@/lib/country/profile";
 
 export const DOCUMENT_KINDS = ["certificate", "datasheet", "manual", "declaration", "other"] as const;
 export type DocumentKind = (typeof DOCUMENT_KINDS)[number];
 
 export type ProductPhoto = { url: string; label?: string };
-export type ProductDocument = { kind: DocumentKind; url: string; label?: string };
+/**
+ * Документ паспорта. Поля сертификации (слайс EP, ТЗ WPP 17) необязательны и живут
+ * **здесь**, а не своей таблицей: у `documents` уже есть блок прав (ED), согласование
+ * версий (EE), история правок (BB) и — главное — жалоба правообладателя ищет ссылки
+ * именно в этом поле (EK). Своя таблица потребовала бы расширять `media/refs.ts`, то
+ * есть завести место, где легко забыть.
+ *
+ * `url` (наш файл) и `linkUrl` (адрес реестра, где сертификат можно проверить) — два
+ * разных обещания, поэтому два поля (правило BV).
+ */
+export type ProductDocument = {
+  kind: DocumentKind;
+  url: string;
+  label?: string;
+  /** Знак обязательной сертификации из реестра; `other` — со своим названием. */
+  mark?: string;
+  markCustom?: string;
+  /** Страны, на которые распространяется. Пусто — на все: CE не перечисляет 27 стран. */
+  countries?: string[];
+  number?: string;
+  issuedBy?: string;
+  /** Срок действия, `YYYY-MM-DD`. Истёкший знак не скрываем, а подписываем (правило DF). */
+  expiresOn?: string;
+  linkUrl?: string;
+};
 
 export type ProductInput = {
   name?: unknown;
@@ -40,6 +67,8 @@ export type ProductInput = {
   restrictions?: unknown;
   warrantyMonths?: unknown;
   warrantyTerms?: unknown;
+  hsCode?: unknown;
+  originCountry?: unknown;
 };
 
 export type ProductData = {
@@ -73,6 +102,12 @@ export type ProductData = {
    */
   warrantyMonths: number | null;
   warrantyTerms: string | null;
+  /**
+   * Таможня (ТЗ WPP 17, слайс EP): шесть знаков HS и страна происхождения. Проверяем
+   * форму, а не значение: своей таблицы ТН ВЭД у нас нет (разборы DR и BV).
+   */
+  hsCode: string | null;
+  originCountry: string | null;
 };
 
 export type ValidationReason =
@@ -91,7 +126,10 @@ export type ValidationReason =
   | "bad_document_kind"
   | "rubric_invalid"
   | "too_many_styles"
-  | "warranty_invalid";
+  | "warranty_invalid"
+  | "hs_code_invalid"
+  | "origin_invalid"
+  | "cert_invalid";
 
 const MAX_NAME = 120;
 const MAX_SHORT = 120;
@@ -179,7 +217,52 @@ export function validateProductInput(
     const kind = text(r.kind);
     if (!(DOCUMENT_KINDS as readonly string[]).includes(kind)) return { ok: false, reason: "bad_document_kind" };
     const label = text(r.label);
-    documents.push({ kind: kind as DocumentKind, url: r.url, label: label ? label.slice(0, MAX_SHORT) : undefined });
+    const doc: ProductDocument = {
+      kind: kind as DocumentKind,
+      url: r.url,
+      label: label ? label.slice(0, MAX_SHORT) : undefined,
+    };
+
+    // Сертификация: знак, номер, кем подтверждён, срок, страны и адрес реестра.
+    const mark = text(r.mark);
+    if (mark) {
+      if (!isCertMark(mark)) return { ok: false, reason: "cert_invalid" };
+      doc.mark = mark;
+      const custom = text(r.markCustom);
+      // «Другое» без названия знаком не является: через год такая строка не значит ничего
+      // (тот же разбор, что своя рубрика BV и своя ось DT).
+      if (mark === "other" && !custom) return { ok: false, reason: "cert_invalid" };
+      if (custom) doc.markCustom = custom.slice(0, MAX_SHORT);
+
+      const countriesRaw = Array.isArray(r.countries) ? r.countries : [];
+      const countries: string[] = [];
+      for (const c of countriesRaw) {
+        const code = text(c).toUpperCase();
+        if (!code) continue;
+        if (!isCountryCode(code)) return { ok: false, reason: "cert_invalid" };
+        if (!countries.includes(code)) countries.push(code);
+      }
+      if (countries.length) doc.countries = countries;
+
+      const number = text(r.number);
+      if (number) doc.number = number.slice(0, MAX_SHORT);
+      const issuedBy = text(r.issuedBy);
+      if (issuedBy) doc.issuedBy = issuedBy.slice(0, MAX_NAME);
+      const expires = text(r.expiresOn);
+      if (expires) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(expires)) return { ok: false, reason: "cert_invalid" };
+        doc.expiresOn = expires;
+      }
+      const linkUrl = text(r.linkUrl);
+      if (linkUrl) {
+        // Ссылку разбираем парсером адресов, а не регуляркой: `javascript:` и чужой
+        // логин в адресе иначе попали бы в разметку (правило CP).
+        if (!safeHttpUrl(linkUrl)) return { ok: false, reason: "cert_invalid" };
+        doc.linkUrl = linkUrl.slice(0, 500);
+      }
+    }
+
+    documents.push(doc);
   }
 
   const attributes = cleanAttributes(input.attributes);
@@ -212,6 +295,11 @@ export function validateProductInput(
   });
   if (!warranty.ok) return { ok: false, reason: "warranty_invalid" };
 
+  const hs = parseHsCode(typeof input.hsCode === "string" ? input.hsCode : null);
+  if (!hs.ok) return { ok: false, reason: "hs_code_invalid" };
+  const originRaw = text(input.originCountry).toUpperCase();
+  if (originRaw && !isCountryCode(originRaw)) return { ok: false, reason: "origin_invalid" };
+
   return {
     ok: true,
     data: {
@@ -234,6 +322,8 @@ export function validateProductInput(
       restrictions: cleanRestrictions(input.restrictions),
       warrantyMonths: warranty.value.warrantyMonths,
       warrantyTerms: warranty.value.warrantyTerms,
+      hsCode: hs.value,
+      originCountry: originRaw || null,
     },
   };
 }
@@ -261,6 +351,9 @@ export const TRACKED_FIELDS = [
   // доверены название, категория и группа ограничений.
   "warrantyMonths",
   "warrantyTerms",
+  // Таможня (слайс EP): свойства вещи, а не продавца, и блок тот же `general`.
+  "hsCode",
+  "originCountry",
 ] as const;
 
 export type TrackedField = (typeof TRACKED_FIELDS)[number];

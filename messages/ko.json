@@ -304,7 +304,8 @@
       "coinCards": "코인 카드",
       "queues": "대기열",
       "staff": "직원",
-      "rubrics": "분류"
+      "rubrics": "분류",
+      "countryProfiles": "국가"
     },
     "status": {
       "PENDING": "검토 중",
@@ -1345,6 +1346,57 @@
         "already_archived": "이미 보관되었습니다.",
         "not_archived": "보관되지 않았습니다.",
         "no_neighbour": "이미 끝에 있습니다."
+      }
+    },
+    "countryProfiles": {
+      "title": "국가 프로필",
+      "subtitle": "플랫폼이 보관하는 국가별 규정: 필수 표시, 라벨링 언어, 통관 필드, 반품 및 보증의 법적 최소 기준. 판매자는 각 패스포트에서 지침으로 봅니다.",
+      "add": "국가 추가",
+      "edit": "편집",
+      "close": "닫기",
+      "save": "저장",
+      "saved": "저장됨.",
+      "savedRules": "저장됨. 요구 사항이 변경됨 — 영향받는 판매자는 오늘 밤 작업을 받게 됨.",
+      "stateActive": "활성",
+      "stateInactive": "꺼짐",
+      "reviewedOn": "{date}에 변호사가 검토함",
+      "notReviewed": "변호사 검토되지 않음",
+      "emptyMeansUnknown": "비어 있으면 모름을 뜻함 — 0이 아님",
+      "marksHint": "표시는 코드로 유지됨: CE, UKCA 등은 고유 명칭이므로 번역하지 않음",
+      "languagesHint": "해당 국가가 요구하는 라벨링 언어. 패스포트 언어와 비교됨",
+      "unitHint": "해당 국가가 값을 읽는 단위계. 변환은 이후 단계에서 처리됨",
+      "reviewHint": "규정을 변호사가 검토한 날짜. 비어 있으면 판매자는 '검토되지 않음' 표시를 봄",
+      "noteHint": "누락된 항목 목록 아래에 그대로 판매자에게 표시됨",
+      "field": {
+        "country": "국가",
+        "active": "규정 활성화",
+        "requiredMarks": "필수 인증 표시",
+        "requiredLanguages": "의무 표기 언어",
+        "requiresHsCode": "HS 코드 필수",
+        "requiresOrigin": "원산지 필수",
+        "minReturnDays": "법정 최소: 반품, 일",
+        "minWarrantyMonths": "법정 최소: 보증, 개월",
+        "unitSystem": "단위 시스템",
+        "cryptoRestricted": "암호화폐 결제 제한됨",
+        "note": "판매자 참고사항",
+        "reviewedOn": "변호사가 확인한 날짜",
+        "reviewedNote": "확인자"
+      },
+      "unit": {
+        "METRIC": "미터법",
+        "IMPERIAL": "야드파운드법"
+      },
+      "error": {
+        "country_invalid": "국가를 선택하세요.",
+        "mark_invalid": "알 수 없는 인증 마크.",
+        "language_invalid": "알 수 없는 언어.",
+        "return_invalid": "반품 기간은 일 단위의 정수여야 합니다 (1–365).",
+        "warranty_invalid": "보증 기간은 개월 단위의 정수여야 합니다 (1–120).",
+        "unit_invalid": "알 수 없는 단위 시스템.",
+        "note_too_long": "메모가 너무 깁니다.",
+        "reviewed_invalid": "유효한 날짜를 선택하세요.",
+        "not_owner": "플랫폼 소유자만 국가 프로필을 편집할 수 있습니다.",
+        "unauth": "다시 로그인하세요."
       }
     }
   },
@@ -4534,7 +4586,6 @@
       "care": "관리",
       "color": "색상",
       "contraindications": "금기 사항",
-      "countryOfOrigin": "원산지",
       "delivery": "배송 방식",
       "dimensions": "치수",
       "duration": "기간",
@@ -4932,7 +4983,14 @@
       "months": "보증: {months}개월",
       "byManufacturer": "제조사가 고지한 내용입니다. 판매자의 자체 보증 및 반품 조건은 아래의 가격과 함께 표시됩니다."
     },
-    "warrantySellerLabel": "판매자 보증"
+    "warrantySellerLabel": "판매자 보증",
+    "certHeading": "인증 및 통관",
+    "certUntil": "{date}까지 유효",
+    "certExpired": "{date} 만료",
+    "certRegistry": "등록부에서 확인",
+    "hsCode": "HS 코드: {code}",
+    "originCountry": "원산지: {country}",
+    "openDocument": "파일 열기"
   },
   "cabinetProducts": {
     "title": "제품",
@@ -4976,7 +5034,9 @@
       "member_removed": "참가자 제거됨",
       "restrictions": "제한된 그룹",
       "warrantyMonths": "보증, 개월",
-      "warrantyTerms": "보증 조건"
+      "warrantyTerms": "보증 조건",
+      "hsCode": "HS 코드",
+      "originCountry": "원산지"
     },
     "category": {
       "food": "식품",
@@ -5060,7 +5120,10 @@
       "blocks_forbidden": "여기서 당신은 이 패스포트의 참가자이며, 다음 블록에는 접근할 수 없습니다: {blocks}.",
       "not_steward": "패스포트의 소유자만 참가자를 초대할 수 있습니다.",
       "restricted_banned": "금지된 그룹이 표시되었습니다: 이 패스포트는 게시할 수 없습니다.",
-      "upload_rights_required": "업로드하기 전에 권리 진술에 체크하세요."
+      "upload_rights_required": "업로드하기 전에 권리 진술에 체크하세요.",
+      "hs_code_invalid": "HS 코드는 6자리입니다 — 확인하세요.",
+      "origin_invalid": "목록에서 원산지를 선택하세요.",
+      "cert_invalid": "증명서 필드를 확인하세요: 'other'로 지정한 마크에는 이름이 필요하고, 날짜는 날짜여야 하며, 등록부 링크는 https://로 시작해야 합니다."
     },
     "info": {
       "gtin_free": "이 바코드의 패스포트는 아직 없습니다 — 귀하가 처음입니다.",
@@ -5883,6 +5946,21 @@
       "owner": "이 패스포트를 누가 어디에서 어떤 가격으로 판매하는지, 평가는 어떤지, 영수증이 얼마나 자주 취소되는지.",
       "seller": "내 오퍼: 판매, 가격, 장소 및 평점.",
       "open": "분석 열기"
+    },
+    "hsCodeHint": "조화 시스템 코드의 6자리입니다. 국가별 확장(미국 HTS, EU CN)은 여기 저장하지 않습니다.",
+    "originNone": "지정되지 않음",
+    "cert": {
+      "mark": "인증 마크",
+      "markNone": "인증서 아님",
+      "markOther": "기타 마크",
+      "markCustom": "마크 이름",
+      "number": "인증서 번호",
+      "issuedBy": "확인 기관",
+      "expiresOn": "만료일",
+      "linkUrl": "등록부 링크",
+      "linkHint": "이 인증서를 조회할 수 있는 페이지. 당사 파일은 업로드 사실만 증명합니다.",
+      "countries": "적용 국가",
+      "countriesHint": "마크가 전 지역에 적용된다면 비워 두세요 — CE 인증서는 27개 국가를 나열하지 않습니다."
     }
   },
   "scanner": {
@@ -9763,5 +9841,39 @@
     },
     "contact": "무언가 빠졌거나 귀하의 패스포트를 연결해야 하나요?",
     "contactLink": "귀하의 도메인에서 우리에게 연락하세요"
+  },
+  "compliance": {
+    "heading": "국가별 규정 준수",
+    "hint": "판매하는 국가에서 아직 무엇이 부족한지. 이는 안내일 뿐 차단이 아닙니다: 판매 중지는 수출 통제에 의해서만 이루어집니다.",
+    "allGood": "누락 없음",
+    "disclaimer": "국가별 규정은 플랫폼에서 관리되며 판매 개시 전에 변호사가 검토합니다. 이는 법률 자문이 아닙니다.",
+    "item": {
+      "no_profile": "이 국가의 규정을 아직 보유하지 않습니다 — 현지 요구사항을 직접 확인하세요.",
+      "profile_inactive": "이 국가의 규정은 플랫폼에서 비활성화되어 있습니다.",
+      "profile_unreviewed": "이 국가의 규정은 아직 변호사의 검토를 받지 않았습니다.",
+      "hs_code_missing": "이 국가에는 HS code가 필요합니다.",
+      "origin_missing": "이 국가에는 원산지 국가가 필요합니다.",
+      "mark_missing": "인증 마크 {mark}가 필요합니다: 인증서를 여권 문서에 추가하세요.",
+      "mark_expired": "인증서 {mark}의 유효기간이 만료되었습니다 — 갱신하세요.",
+      "language_missing": "라벨 표기는 이 언어여야 합니다: {language} — 여권은 다른 언어입니다.",
+      "tax_rate_missing": "이 국가의 세율이 귀하의 오퍼에 설정되어 있지 않습니다.",
+      "return_below_min": "여기 법은 최소 {days}일의 반품 기간을 보장합니다 — 귀하의 약관은 그보다 적습니다.",
+      "warranty_below_min": "여기 법은 최소 {months}개월의 보증을 보장합니다 — 귀하의 약관은 그보다 적습니다.",
+      "crypto_restricted": "이 나라에서는 암호화폐 결제가 제한되거나 금지되어 있습니다."
+    },
+    "task": {
+      "title": "국가 규정 변경: {countries}",
+      "details": "플랫폼 규정이 {countries}에 대해 변경되었습니다. 귀하의 오퍼에 누락된 항목: {items}. 영향받는 여권: {count}."
+    },
+    "gap": {
+      "hs_code_missing": "HS 코드",
+      "origin_missing": "원산지",
+      "mark_missing": "인증 마크",
+      "mark_expired": "만료된 인증서",
+      "language_missing": "표시 언어",
+      "tax_rate_missing": "세율",
+      "return_below_min": "반품 기간",
+      "warranty_below_min": "보증 기간"
+    }
   }
 }

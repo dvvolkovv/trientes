@@ -304,7 +304,8 @@
       "coinCards": "Fichas de moedas",
       "queues": "Filas",
       "staff": "Equipe",
-      "rubrics": "Rubricas"
+      "rubrics": "Rubricas",
+      "countryProfiles": "Países"
     },
     "status": {
       "PENDING": "Pendente",
@@ -1345,6 +1346,57 @@
         "already_archived": "Já está arquivada.",
         "not_archived": "Não está arquivada.",
         "no_neighbour": "Já está na extremidade."
+      }
+    },
+    "countryProfiles": {
+      "title": "Perfis de países",
+      "subtitle": "Regras por país mantidas pela plataforma: marcas obrigatórias, idiomas de rotulagem, campos aduaneiros e os mínimos legais para devoluções e garantia. Os vendedores as veem como orientação em cada passaporte.",
+      "add": "Adicionar um país",
+      "edit": "Editar",
+      "close": "Fechar",
+      "save": "Salvar",
+      "saved": "Salvo.",
+      "savedRules": "Salvo. Requisitos alterados — os vendedores afetados receberão uma tarefa hoje à noite.",
+      "stateActive": "ativo",
+      "stateInactive": "desligado",
+      "reviewedOn": "verificado por um advogado em {date}",
+      "notReviewed": "não verificado por um advogado",
+      "emptyMeansUnknown": "Vazio significa que não sabemos — não zero.",
+      "marksHint": "As marcas são mantidas no código: CE, UKCA e as demais são nomes próprios e não são traduzidas.",
+      "languagesHint": "Idiomas de rotulagem exigidos pelo país. Comparado com o idioma do passaporte.",
+      "unitHint": "Sistema de unidades em que o país lê os valores. A conversão virá em uma etapa posterior.",
+      "reviewHint": "Data em que as regras foram verificadas por um advogado. Em branco — os vendedores veem a nota 'não verificado'.",
+      "noteHint": "Mostrado aos vendedores como está, sob a lista do que está faltando.",
+      "field": {
+        "country": "País",
+        "active": "Regras ativas",
+        "requiredMarks": "Marcas de certificação exigidas",
+        "requiredLanguages": "Idiomas de rotulagem exigidos",
+        "requiresHsCode": "Código HS obrigatório",
+        "requiresOrigin": "País de origem obrigatório",
+        "minReturnDays": "Mínimo legal: devolução, dias",
+        "minWarrantyMonths": "Mínimo legal: garantia, meses",
+        "unitSystem": "Sistema de unidades",
+        "cryptoRestricted": "Pagamentos em cripto restritos",
+        "note": "Nota para vendedores",
+        "reviewedOn": "Verificado por um advogado em",
+        "reviewedNote": "Quem verificou"
+      },
+      "unit": {
+        "METRIC": "Métrico",
+        "IMPERIAL": "Imperial"
+      },
+      "error": {
+        "country_invalid": "Escolha um país.",
+        "mark_invalid": "Marca de certificação desconhecida.",
+        "language_invalid": "Idioma desconhecido.",
+        "return_invalid": "O período de devolução deve ser um número inteiro de dias (1–365).",
+        "warranty_invalid": "A garantia deve ser um número inteiro de meses (1–120).",
+        "unit_invalid": "Sistema de unidades desconhecido.",
+        "note_too_long": "A nota é muito longa.",
+        "reviewed_invalid": "Escolha uma data válida.",
+        "not_owner": "Somente o proprietário da plataforma pode editar perfis de países.",
+        "unauth": "Faça login novamente."
       }
     }
   },
@@ -4534,7 +4586,6 @@
       "care": "Cuidados",
       "color": "Cor",
       "contraindications": "Contraindicações",
-      "countryOfOrigin": "País de origem",
       "delivery": "Como é entregue",
       "dimensions": "Dimensões",
       "duration": "Duração",
@@ -4932,7 +4983,14 @@
       "months": "Garantia: {months} meses",
       "byManufacturer": "Declarada pelo fabricante. A garantia própria do vendedor e as condições de devolução são exibidas com o preço dele abaixo."
     },
-    "warrantySellerLabel": "Garantia do vendedor"
+    "warrantySellerLabel": "Garantia do vendedor",
+    "certHeading": "Certificação e alfândega",
+    "certUntil": "válido até {date}",
+    "certExpired": "expirado em {date}",
+    "certRegistry": "verificar no registro",
+    "hsCode": "Código HS: {code}",
+    "originCountry": "País de origem: {country}",
+    "openDocument": "abrir o arquivo"
   },
   "cabinetProducts": {
     "title": "Produtos",
@@ -4976,7 +5034,9 @@
       "member_removed": "participante removido",
       "restrictions": "Grupos restritos",
       "warrantyMonths": "Garantia, meses",
-      "warrantyTerms": "Condições da garantia"
+      "warrantyTerms": "Condições da garantia",
+      "hsCode": "Código HS",
+      "originCountry": "País de origem"
     },
     "category": {
       "food": "Alimentos",
@@ -5060,7 +5120,10 @@
       "blocks_forbidden": "Você é participante do passaporte aqui e estes blocos não estão abertos para você: {blocks}.",
       "not_steward": "Somente o proprietário do passaporte convida participantes.",
       "restricted_banned": "Um grupo proibido está marcado: este passaporte não pode ser publicado",
-      "upload_rights_required": "Marque a declaração de direitos antes de enviar"
+      "upload_rights_required": "Marque a declaração de direitos antes de enviar",
+      "hs_code_invalid": "O código HS tem seis dígitos — verifique.",
+      "origin_invalid": "Escolha o país de origem na lista.",
+      "cert_invalid": "Verifique os campos do certificado: uma marca chamada 'other' precisa de um nome, a data deve ser uma data e o link do registro deve começar com https://."
     },
     "info": {
       "gtin_free": "Ainda não há passaporte com esse código de barras — você é o primeiro.",
@@ -5883,6 +5946,21 @@
       "owner": "Quem vende este passaporte, onde, a que preços, como ele é avaliado e com que frequência recibos são cancelados.",
       "seller": "Sua própria oferta: vendas, preços, locais e avaliações.",
       "open": "Abrir análises"
+    },
+    "hsCodeHint": "Seis dígitos do código do Sistema Harmonizado. Extensões nacionais (US HTS, EU CN) não são armazenadas aqui.",
+    "originNone": "Não especificado",
+    "cert": {
+      "mark": "Selo de certificação",
+      "markNone": "Não é um certificado",
+      "markOther": "Outro selo",
+      "markCustom": "Nome do selo",
+      "number": "Número do certificado",
+      "issuedBy": "Confirmado por",
+      "expiresOn": "Válido até",
+      "linkUrl": "Link do registro",
+      "linkHint": "Página onde este certificado pode ser verificado. Nosso arquivo apenas comprova que você o enviou.",
+      "countries": "Países abrangidos",
+      "countriesHint": "Deixe em branco se o selo se aplica em todos os lugares — um certificado CE não lista 27 países."
     }
   },
   "scanner": {
@@ -9763,5 +9841,39 @@
     },
     "contact": "Faltando algo ou um dos seus passaportes precisa ser conectado?",
     "contactLink": "Escreva para nós a partir do seu domínio"
+  },
+  "compliance": {
+    "heading": "Conformidade por país",
+    "hint": "O que ainda falta para os países em que você vende. Isto é orientação, não um bloqueio: a venda só é interrompida pelo controle de exportação",
+    "allGood": "nada pendente",
+    "disclaimer": "As regras por país são mantidas pela plataforma e verificadas por advogados antes da abertura das vendas. Isto não é aconselhamento jurídico",
+    "item": {
+      "no_profile": "Ainda não mantemos regras para este país — verifique você mesmo os requisitos locais",
+      "profile_inactive": "As regras para este país estão desativadas na plataforma",
+      "profile_unreviewed": "As regras para este país ainda não foram verificadas por um advogado",
+      "hs_code_missing": "O código HS é obrigatório para este país",
+      "origin_missing": "O país de origem é obrigatório para este país",
+      "mark_missing": "A marca de certificação {mark} é obrigatória: adicione o certificado aos documentos do passaporte",
+      "mark_expired": "O certificado {mark} expirou — renove-o",
+      "language_missing": "A rotulagem deve estar neste idioma: {language} — o passaporte está em outro.",
+      "tax_rate_missing": "A alíquota de imposto para este país não está definida na sua oferta",
+      "return_below_min": "A lei aqui concede pelo menos {days} dias para devolução — seus termos prometem menos",
+      "warranty_below_min": "A lei aqui concede pelo menos {months} meses de garantia — seus termos prometem menos",
+      "crypto_restricted": "Pagamentos em cripto estão restritos ou proibidos neste país"
+    },
+    "task": {
+      "title": "Regras por país alteradas: {countries}",
+      "details": "As regras da plataforma mudaram para {countries}. Faltando nas suas ofertas: {items}. Passaportes afetados: {count}"
+    },
+    "gap": {
+      "hs_code_missing": "código HS",
+      "origin_missing": "país de origem",
+      "mark_missing": "selo de certificação",
+      "mark_expired": "certificado vencido",
+      "language_missing": "idioma da rotulagem",
+      "tax_rate_missing": "alíquota de imposto",
+      "return_below_min": "prazo de devolução",
+      "warranty_below_min": "prazo de garantia"
+    }
   }
 }

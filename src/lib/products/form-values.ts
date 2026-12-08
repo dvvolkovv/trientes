@@ -19,7 +19,19 @@ export type ProductFormValues = {
   attributes: { key: string; value: string; unit?: string }[];
   photos: { url: string; label?: string }[];
   videoUrl: string | null;
-  documents: { kind: string; url: string; label?: string }[];
+  documents: {
+    kind: string;
+    url: string;
+    label?: string;
+    /** Сертификация (слайс EP): знак, номер, кем подтверждён, срок, страны, реестр. */
+    mark?: string;
+    markCustom?: string;
+    countries?: string[];
+    number?: string;
+    issuedBy?: string;
+    expiresOn?: string;
+    linkUrl?: string;
+  }[];
   /** Направление справочника рубрик (слайс DX) и отмеченные стили этого направления. */
   rubricId: string | null;
   rubricStyleIds: string[];
@@ -31,6 +43,9 @@ export type ProductFormValues = {
    */
   warrantyMonths: string;
   warrantyTerms: string;
+  /** Таможня (ТЗ WPP 17, слайс EP): шесть знаков HS и страна происхождения. */
+  hsCode: string;
+  originCountry: string;
 };
 
 export function emptyProduct(language: string): ProductFormValues {
@@ -54,5 +69,7 @@ export function emptyProduct(language: string): ProductFormValues {
     restrictions: [],
     warrantyMonths: "",
     warrantyTerms: "",
+    hsCode: "",
+    originCountry: "",
   };
 }

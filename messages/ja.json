@@ -304,7 +304,8 @@
       "coinCards": "コインカード",
       "queues": "キュー",
       "staff": "スタッフ",
-      "rubrics": "ルーブリック"
+      "rubrics": "ルーブリック",
+      "countryProfiles": "国"
     },
     "status": {
       "PENDING": "審査中",
@@ -1345,6 +1346,57 @@
         "already_archived": "すでにアーカイブ済みです。",
         "not_archived": "アーカイブされていません。",
         "no_neighbour": "すでに端にあります。"
+      }
+    },
+    "countryProfiles": {
+      "title": "国別プロファイル",
+      "subtitle": "プラットフォームで国ごとに保持する規則: 必要なマーク、表示言語、通関項目、および返品・保証の法定最低条件。出品者は各パスポート上のガイダンスとして閲覧します。",
+      "add": "国を追加",
+      "edit": "編集",
+      "close": "閉じる",
+      "save": "保存",
+      "saved": "保存しました。",
+      "savedRules": "保存しました。要件が変更されました — 影響を受ける出品者には今夜タスクが割り当てられます。",
+      "stateActive": "有効",
+      "stateInactive": "オフ",
+      "reviewedOn": "{date}に弁護士が確認済み",
+      "notReviewed": "弁護士未確認",
+      "emptyMeansUnknown": "空欄は不明を意味します — 0ではありません",
+      "marksHint": "マークはコードで保持します。CE、UKCA などは固有名詞のため翻訳しません",
+      "languagesHint": "その国が要求する表示言語。パスポートの言語と比較されます",
+      "unitHint": "その国で値を読み取る単位系。変換自体は後の段階で行います",
+      "reviewHint": "規則を弁護士が確認した日付。空欄の場合 — 出品者には「未確認」と表示されます",
+      "noteHint": "不足項目の一覧の下に、出品者へそのまま表示されます",
+      "field": {
+        "country": "国",
+        "active": "ルールが有効",
+        "requiredMarks": "必須の認証マーク",
+        "requiredLanguages": "必須の表示言語",
+        "requiresHsCode": "HSコード必須",
+        "requiresOrigin": "原産国の表示必須",
+        "minReturnDays": "法定最小：返品（日数）",
+        "minWarrantyMonths": "法定最小：保証（月数）",
+        "unitSystem": "単位系",
+        "cryptoRestricted": "暗号支払いは制限されています",
+        "note": "販売者向けメモ",
+        "reviewedOn": "弁護士確認日",
+        "reviewedNote": "確認者"
+      },
+      "unit": {
+        "METRIC": "メートル法",
+        "IMPERIAL": "ヤード・ポンド法"
+      },
+      "error": {
+        "country_invalid": "国を選択してください。",
+        "mark_invalid": "不明な認証マークです。",
+        "language_invalid": "不明な言語です。",
+        "return_invalid": "返品期間は日数の整数である必要があります（1–365）",
+        "warranty_invalid": "保証は月数の整数である必要があります（1–120）",
+        "unit_invalid": "不明な単位系です。",
+        "note_too_long": "メモが長すぎます。",
+        "reviewed_invalid": "有効な日付を選択してください。",
+        "not_owner": "プラットフォームの所有者のみが国別プロファイルを編集できます。",
+        "unauth": "もう一度サインインしてください。"
       }
     }
   },
@@ -4534,7 +4586,6 @@
       "care": "お手入れ",
       "color": "色",
       "contraindications": "禁忌",
-      "countryOfOrigin": "原産国",
       "delivery": "配送方法",
       "dimensions": "寸法",
       "duration": "所要時間",
@@ -4932,7 +4983,14 @@
       "months": "保証: {months} か月",
       "byManufacturer": "メーカーによる表記です。販売者独自の保証および返品条件は、価格とともに下に表示されます。"
     },
-    "warrantySellerLabel": "販売者保証"
+    "warrantySellerLabel": "販売者保証",
+    "certHeading": "認証と税関",
+    "certUntil": "{date}まで有効",
+    "certExpired": "{date}に失効",
+    "certRegistry": "登録簿で確認",
+    "hsCode": "HSコード: {code}",
+    "originCountry": "原産国: {country}",
+    "openDocument": "ファイルを開く"
   },
   "cabinetProducts": {
     "title": "製品",
@@ -4976,7 +5034,9 @@
       "member_removed": "参加者が削除されました",
       "restrictions": "制限対象グループ",
       "warrantyMonths": "保証（月）",
-      "warrantyTerms": "保証条件"
+      "warrantyTerms": "保証条件",
+      "hsCode": "HSコード",
+      "originCountry": "原産国"
     },
     "category": {
       "food": "食品",
@@ -5060,7 +5120,10 @@
       "blocks_forbidden": "あなたはこのパスポートの参加者ですが、次のブロックにはアクセスできません: {blocks}.",
       "not_steward": "参加者を招待できるのはパスポートの所有者のみです。",
       "restricted_banned": "禁止グループがマークされています：このパスポートは公開できません",
-      "upload_rights_required": "アップロード前に権利声明にチェックを入れてください."
+      "upload_rights_required": "アップロード前に権利声明にチェックを入れてください.",
+      "hs_code_invalid": "HSコードは6桁です — 確認してください。",
+      "origin_invalid": "原産国はリストから選択してください。",
+      "cert_invalid": "証明書の項目を確認してください: 名称が「other」のマークには名称が必要で、日付は日付である必要があり、登録簿リンクはhttps://で始まる必要があります。"
     },
     "info": {
       "gtin_free": "このバーコードのパスポートはまだありません — あなたが最初です。",
@@ -5883,6 +5946,21 @@
       "owner": "このパスポートを誰がどこでどの価格で販売しているか、評価、レシートのキャンセル頻度。",
       "seller": "あなた自身のオファー：販売、価格、場所、評価。",
       "open": "アナリティクスを開く"
+    },
+    "hsCodeHint": "ハーモナイズド・システム（HS）コードの6桁。各国拡張（米国HTS、EU CN）はここには保存しません。",
+    "originNone": "未指定",
+    "cert": {
+      "mark": "認証マーク",
+      "markNone": "証明書ではない",
+      "markOther": "その他のマーク",
+      "markCustom": "マーク名",
+      "number": "証明書番号",
+      "issuedBy": "確認機関",
+      "expiresOn": "有効期限",
+      "linkUrl": "登録簿リンク",
+      "linkHint": "この証明書を照会できるページ。弊社のファイルは、あなたがアップロードしたことのみを証明します。",
+      "countries": "対象国",
+      "countriesHint": "マークが全地域に適用される場合は空欄のままにしてください — CE証明は27か国を列挙しません。"
     }
   },
   "scanner": {
@@ -9763,5 +9841,39 @@
     },
     "contact": "不足しているものがありますか、またはあなたのパスポートを接続する必要がありますか?",
     "contactLink": "あなたのドメインからご連絡ください"
+  },
+  "compliance": {
+    "heading": "国別コンプライアンス",
+    "hint": "販売対象国でまだ不足しているもの。これはガイダンスであり、ブロックではありません。販売の停止は輸出管理によってのみ行われます。",
+    "allGood": "不足なし",
+    "disclaimer": "国別ルールはプラットフォームで管理され、販売開始前に法務が確認します。これは法的助言ではありません。",
+    "item": {
+      "no_profile": "この国のルールはまだ保持していません — 現地要件を自分で確認してください。",
+      "profile_inactive": "この国のルールはプラットフォーム上で無効化されています。",
+      "profile_unreviewed": "この国のルールはまだ弁護士の確認が済んでいません。",
+      "hs_code_missing": "この国ではHSコードが必須です。",
+      "origin_missing": "この国では原産国の指定が必須です。",
+      "mark_missing": "認証マーク {mark} が必要です。パスポート書類に証明書を追加してください。",
+      "mark_expired": "証明書 {mark} の有効期限が切れています — 更新してください。",
+      "language_missing": "ラベリングはこの言語でなければなりません: {language} — パスポートは別の言語です.",
+      "tax_rate_missing": "この国の税率があなたのオファーに設定されていません。",
+      "return_below_min": "この国の法律では返品は少なくとも{days}日認められますが、あなたの条件はそれ未満です。",
+      "warranty_below_min": "この国の法律では保証は少なくとも{months}か月必要ですが、あなたの条件はそれ未満です。",
+      "crypto_restricted": "この国では暗号資産での支払いが制限または禁止されています。"
+    },
+    "task": {
+      "title": "国別ルールが変更されました: {countries}",
+      "details": "プラットフォームのルールが{countries}向けに変更されました。あなたのオファーで不足しているもの: {items}。影響するパスポート: {count}。"
+    },
+    "gap": {
+      "hs_code_missing": "HSコード",
+      "origin_missing": "原産国",
+      "mark_missing": "認証マーク",
+      "mark_expired": "期限切れの証明書",
+      "language_missing": "表示言語",
+      "tax_rate_missing": "税率",
+      "return_below_min": "返品期間",
+      "warranty_below_min": "保証期間"
+    }
   }
 }

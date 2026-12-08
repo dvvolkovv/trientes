@@ -29,7 +29,11 @@ const BY_KIND: Record<ProductKind, readonly AttrField[]> = {
   GOODS: [
     { key: "model", type: "text", level: 2 },
     { key: "weight", type: "number", unit: "g", level: 2 },
-    { key: "countryOfOrigin", type: "text", level: 3 },
+    // Страна происхождения **убрана** из шаблона в слайсе EP: у неё появилась своя
+    // колонка (`Product.originCountry`), которую читает соответствие по странам, и два
+    // автора одного факта расходятся в первый же день (правило BI; то же решение, которым
+    // DY убрал `format` из шаблона, когда вид стал свойством варианта). Живых значений в
+    // этом атрибуте не было ни у одного паспорта — проверено запросом перед правкой.
   ],
   DIGITAL: [
     { key: "licenseType", type: "select", options: ["personal", "commercial", "team"], level: 2, axis: true },

@@ -31,6 +31,8 @@ import { ProductHistory } from "@/components/product/history";
 import { RevisionsInbox } from "@/components/product/revisions-inbox";
 import { OfferForm } from "@/components/offers/offer-form";
 import { CountryTermsManager } from "@/components/offers/country-terms-manager";
+import { ComplianceBlock } from "@/components/product/compliance-block";
+import { complianceForOffer } from "@/lib/country/read";
 import { LifecycleTools } from "@/components/product/lifecycle-tools";
 import { RecallSellerNotice } from "@/components/product/recall-seller-notice";
 import { canSellerClearHold } from "@/lib/products/lifecycle";
@@ -172,6 +174,8 @@ export default async function CompanyProductEditor({
         // Гарантия производителя (слайс EJ): пусто — не названа, ноль гарантией не является.
         warrantyMonths: product.warrantyMonths ? String(product.warrantyMonths) : "",
         warrantyTerms: product.warrantyTerms ?? "",
+        hsCode: product.hsCode ?? "",
+        originCountry: product.originCountry ?? "",
       }
     : emptyProduct(locale);
 
@@ -249,6 +253,45 @@ export default async function CompanyProductEditor({
   // Условия по странам (ТЗ WPP 12.5, слайс EI). Читаются только у своего предложения:
   // без цены страновых уточнений не бывает.
   const countryTerms = product && offer ? await readOfferCountryTerms(company.id, product.id) : [];
+
+  // Соответствие по странам продажи (слайс EP). Считаем по **действующим** условиям
+  // страны (EI): продавец мог назвать для неё свой возврат и свою ставку, и считать по
+  // базовым значило бы ругать его за то, что он уже сделал.
+  // Считаем и **без** предложения: продавец, который только просит разрешение на продажу,
+  // обязан видеть, чего не хватает для страны, — дословно ТЗ («когда продавец запрашивает
+  // продажу в стране, мастер показывает, каких полей и документов не хватает именно для
+  // неё»). Тогда числа берутся от предприятия, а цена — заглушка: она в соответствии не
+  // участвует.
+  const compliance =
+    product
+      ? await complianceForOffer({
+          product: {
+            language: product.language,
+            hsCode: product.hsCode,
+            originCountry: product.originCountry,
+            documents: product.documents,
+            warrantyMonths: product.warrantyMonths,
+          },
+          offer: {
+            taxPercent: offer?.taxPercent ? Number(offer.taxPercent) : null,
+            returnDays: offer?.returnDays ?? null,
+            returnPolicy: offer?.returnPolicy ?? null,
+            warrantyMonths: offer?.warrantyMonths ?? null,
+            warrantyTerms: offer?.warrantyTerms ?? null,
+            price: offer ? Number(offer.price) : 0,
+            currency: offer?.currency ?? "EUR",
+            sellCountries: offer?.sellCountries ?? [],
+            countryTerms,
+          },
+          company: {
+            countryCode: company.countryCode,
+            country: company.country,
+            taxRegime: company.taxRegime,
+            returnDays: company.returnDays,
+            returnPolicy: company.returnPolicy,
+          },
+        })
+      : [];
   // Лицензия на ограниченную группу (слайс EH): погасшее предложение обязано объяснять
   // себя словами и вести туда, где бумагу загружают (правило BG).
   const licenseHold =
@@ -294,6 +337,7 @@ export default async function CompanyProductEditor({
   // Варианты модели (ТЗ WPP 12.1, слайс DT). Подписи осей — из шаблона, то есть из
   // области `products`: ключ `netWeight` продавцу говорит не больше, чем покупателю.
   const tp = await getTranslations("products");
+  const tComp = await getTranslations("compliance");
   // Виды занятия — заповедная ось (слайс DY): её значения называет справочник рубрик, а
   // не продавец, и она стоит первой, потому что из вида следует тип позиции.
   const allowedFormats = product ? await readRubricFormats(product.rubricId) : [];
@@ -655,6 +699,19 @@ export default async function CompanyProductEditor({
               {t("toWarehouses")}
             </Link>
           </div>
+        </section>
+      ) : null}
+
+      {/* Соответствие по странам (ТЗ WPP 17, слайс EP): чего не хватает для продажи
+          именно в этой стране. Своей секцией, а не внутри блока цены: продавец, который
+          только **просит** разрешение на продажу, обязан видеть это до того, как у него
+          появится цена (дословно ТЗ). Указатель, а не калитка — продажу гасит экспортный
+          блок EG. */}
+      {compliance.length > 0 ? (
+        <section className="mt-10 border border-hairline rounded-lg p-4">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{tComp("heading")}</h2>
+          <p className="text-[13px] text-muted mb-3">{tComp("hint")}</p>
+          <ComplianceBlock results={compliance} heading={false} />
         </section>
       ) : null}
 
@@ -1039,6 +1096,8 @@ async function ProductWizardScreen({
                     restrictions: draft.restrictions,
                     warrantyMonths: draft.warrantyMonths ? String(draft.warrantyMonths) : "",
                     warrantyTerms: draft.warrantyTerms ?? "",
+                    hsCode: draft.hsCode ?? "",
+                    originCountry: draft.originCountry ?? "",
                   },
                 }
               : null

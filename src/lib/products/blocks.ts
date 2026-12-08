@@ -31,6 +31,9 @@ export const BLOCK_FIELDS: Record<ProductBlock, readonly TrackedField[]> = {
     // с открытым «описанием» срок гарантии не принадлежит.
     "warrantyMonths",
     "warrantyTerms",
+    // Таможня (EP): код HS и страна происхождения — утверждения о самой вещи.
+    "hsCode",
+    "originCountry",
   ],
   description: ["description", "usage", "ingredients"],
   attributes: ["attributes"],

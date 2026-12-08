@@ -221,6 +221,7 @@ model User {
   payLinkCodes             CompanyPayLinkCode[]     @relation("PayLinkCodeUser")
   cryptoAddresses          CompanyCryptoAddress[]   @relation("CryptoAddressAuthor")
   cryptoOperations         CompanyCryptoOperation[] @relation("CryptoOpAuthor")
+  countryProfiles          CountryProfile[]         @relation("CountryProfileEditor")
 }
 
 model PushSubscription {
@@ -938,6 +939,7 @@ enum AdminAction {
   UPDATE_RUBRIC
   ARCHIVE_RUBRIC
   RESTORE_RUBRIC
+  SET_COUNTRY_PROFILE
   APPROVE_COMPANY_AD
   REJECT_COMPANY_AD
   APPROVE_MEDIA_CLAIM
@@ -1289,13 +1291,13 @@ model Company {
   dealerFor        CompanyDealer[]          @relation("DealerListMember")
   cryptoAddresses  CompanyCryptoAddress[]
   cryptoOperations CompanyCryptoOperation[]
+  mediaAssets      MediaAsset[]             @relation("MediaAssetCompany")
 
   @@index([ownerUserId])
   @@index([status, createdAt])
   @@index([kybStatus])
   @@index([deletedAt])
   @@index([suspendedAt])
-  mediaAssets MediaAsset[] @relation("MediaAssetCompany")
 }
 
 /// Правка карточки предприятия, ждущая решения модератора.
@@ -2785,6 +2787,15 @@ model Product {
   warrantyMonths Int?
   warrantyTerms  String? @db.Text
 
+  /// Таможня (ТЗ WPP 17, слайс EP). **Шесть знаков HS и не больше**: национальные
+  /// расширения (HTS США 10 знаков, CN ЕС 8) у каждой страны свои, и колонка под них
+  /// была бы полем, которое мы не умеем проверить ни в одной стране. Проверяем форму, а
+  /// не значение: своей таблицы ТН ВЭД у нас нет (разборы DR и BV).
+  hsCode        String?
+  /// Страна происхождения, ISO alpha-2. Свойство вещи, а не продавца, поэтому здесь, а
+  /// не в предложении.
+  originCountry String?
+
   /// Снят с производства (ТЗ WPP 12.3, слайс DV). **Предложения продавцов это не гасит**:
   /// торговать остатками законно, и гаси их — продавец с полным складом потерял бы товар
   /// по слову производителя, который ему ничего не возмещает. Свободное поле: строка на
@@ -3369,13 +3380,13 @@ model StockMovement {
 
   createdAt DateTime @default(now())
 
+  @@unique([companyId, externalId])
   @@index([companyId, createdAt])
   @@index([productId, createdAt])
   @@index([status, companyId])
   /// Индекс существует в базе с миграции CK, но в схеме объявлен не был —
   /// расхождение всплыло первым же `migrate diff` (он предлагал его снести).
   @@index([saleId])
-  @@unique([companyId, externalId])
 }
 
 enum OfferStatus {
@@ -6036,17 +6047,17 @@ model MediaAsset {
   id String @id @default(cuid())
 
   /// Путь внутри нашей выдачи: `/uploads/products/<companyId>/<32hex>.jpg`.
-  path String         @unique
-  kind MediaAssetKind
+  path    String            @unique
+  kind    MediaAssetKind
   surface MediaAssetSurface
 
   /// Кто загрузил. `SetNull`: учётная запись уходит, а след согласия остаётся —
   /// иначе дамп таблицы перестал бы отвечать на «кто это принёс» (прецедент BE).
   uploaderUserId String?
-  uploader       User?   @relation("MediaAssetUploader", fields: [uploaderUserId], references: [id], onDelete: SetNull)
+  uploader       User?    @relation("MediaAssetUploader", fields: [uploaderUserId], references: [id], onDelete: SetNull)
   /// Предприятие, от имени которого загрузили (у отзыва и мини-паспорта его нет).
-  companyId String?
-  company   Company? @relation("MediaAssetCompany", fields: [companyId], references: [id], onDelete: SetNull)
+  companyId      String?
+  company        Company? @relation("MediaAssetCompany", fields: [companyId], references: [id], onDelete: SetNull)
 
   consentVersion String
   consentAt      DateTime @default(now())
@@ -6057,7 +6068,7 @@ model MediaAsset {
   /// на тот же материал отвечала «уже скрыт», а не плодила дела.
   heldAt DateTime?
 
-  createdAt DateTime @default(now())
+  createdAt DateTime     @default(now())
   claims    MediaClaim[]
 
   @@index([companyId, createdAt])
@@ -6100,10 +6111,10 @@ model MediaClaim {
   basis         MediaClaimBasis
   /// Довод словами: где опубликован оригинал, когда снят, кем. Обязателен — путь без
   /// довода не даёт проверяющему ничего.
-  statement String @db.Text
+  statement     String          @db.Text
   /// Подпись: заявление под свою ответственность, а не нажатие. Кошельком не
   /// подписывается — такой службы у нас нет (решение DE).
-  signature String
+  signature     String
 
   reporterIpHash String
   reporterUserId String?
@@ -6114,7 +6125,7 @@ model MediaClaim {
 
   /// Снимок убранных ссылок: вид, объект, поле и номер места. Возврат точный, а не
   /// «как-нибудь» (тот же приём, что `pendingPayload` в CC).
-  removed Json?
+  removed        Json?
   /// Куда уехал файл. Пусто — файла на диске не нашлось, и это не сбой: ссылку уже
   /// могли убрать руками.
   quarantinePath String?
@@ -6128,4 +6139,65 @@ model MediaClaim {
 
   @@index([path, createdAt])
   @@index([status, createdAt])
+}
+
+/// Страновой профиль (ТЗ WPP 17, слайс EP): справочник правил по стране, который ведёт
+/// платформа. В базе, а не в коде, потому что числа и флаги владелец меняет без выкладки;
+/// слова знаков сертификации, наоборот, живут в коде (`src/lib/country/marks.ts`) — строка
+/// из базы вышла бы на экран без перевода (деление DX, болезнь AU).
+///
+/// Ставок налога здесь нет намеренно: они уже лежат в `COUNTRY_TAX_HINTS` со своим штампом
+/// проверки, и второй источник того же числа разошёлся бы с первым (правило BI).
+model CountryProfile {
+  id      String @id @default(cuid())
+  /// ISO-3166-1 alpha-2, верхним регистром.
+  country String @unique
+
+  /// Выключен — профиль не читается проверкой соответствия, и она **молчит**, а не
+  /// говорит «всё в порядке».
+  active Boolean @default(true)
+
+  /// Обязательные знаки сертификации — ключи реестра знаков.
+  requiredMarks     String[]
+  /// Обязательные языки маркировки и инструкций (ISO 639-1). Канада — `["en","fr"]`.
+  requiredLanguages String[]
+
+  /// Нужны ли для продажи код HS и страна происхождения.
+  requiresHsCode Boolean @default(false)
+  requiresOrigin Boolean @default(false)
+
+  /// Законный минимум прав потребителя: срок отказа от покупки (дни) и гарантия (месяцы).
+  /// Пусто — не знаем; ноль минимумом не является (правило BD).
+  minReturnDays     Int?
+  minWarrantyMonths Int?
+
+  /// Система единиц, в которой страна читает величины. Колонка заведена здесь, читать её
+  /// начнёт слайс пересчёта — и так сказано на экране владельца (приём `formats` в DX).
+  unitSystem String @default("METRIC")
+
+  /// Операции с криптовалютой в стране запрещены или ограничены — предупреждение
+  /// продавцу. Оплату мы этим не гасим: монеты называет служба эквайринга (решение DW).
+  cryptoRestricted Boolean @default(false)
+
+  /// Заметка платформы словами: что именно проверять. Показывается продавцу как есть.
+  note String? @db.Text
+
+  /// Кто и когда проверил правила (ТЗ: «правила каждой страны проверяются юристами перед
+  /// открытием продаж»). Пусто — профиль не проверен, и это сказано словами: выдать наш
+  /// черновик за правовую норму нельзя.
+  reviewedOn   DateTime?
+  reviewedNote String?
+
+  /// Штампы разноса задач: правка значимого поля ставит первый, прогон — второй. Обход
+  /// предложений внутри нажатия заставил бы владельца ждать.
+  rulesChangedAt DateTime?
+  tasksSweptAt   DateTime?
+
+  updatedById String?
+  updatedBy   User?   @relation("CountryProfileEditor", fields: [updatedById], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([active, country])
 }

@@ -316,6 +316,10 @@ export async function readProductBySlug(slug: string) {
       // карточка покупателя, а вариант наследует её от модели (`inheritProduct`).
       warrantyMonths: true,
       warrantyTerms: true,
+      // Таможня (ТЗ WPP 17, слайс EP): код HS и страна происхождения — факты о вещи, и
+      // покупатель вправе их видеть.
+      hsCode: true,
+      originCountry: true,
       exportClass: true,
       exportCodes: true,
       exportBannedCountries: true,

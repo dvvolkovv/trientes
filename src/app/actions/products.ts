@@ -243,6 +243,8 @@ export async function createProduct(companyId: string, input: ProductInput) {
       // забудь её здесь — набранное в мастере при заведении паспорта пропало бы молча.
       warrantyMonths: v.data.warrantyMonths,
       warrantyTerms: v.data.warrantyTerms,
+      hsCode: v.data.hsCode,
+      originCountry: v.data.originCountry,
     },
     select: { id: true, slug: true },
   });

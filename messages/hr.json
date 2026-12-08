@@ -304,7 +304,8 @@
       "coinCards": "Kartice kovanica",
       "queues": "Redovi",
       "staff": "Osoblje",
-      "rubrics": "Rubrike"
+      "rubrics": "Rubrike",
+      "countryProfiles": "Profili država"
     },
     "status": {
       "PENDING": "Na čekanju",
@@ -1345,6 +1346,57 @@
         "already_archived": "Već je arhivirano.",
         "not_archived": "Nije arhivirano.",
         "no_neighbour": "Već je na rubu."
+      }
+    },
+    "countryProfiles": {
+      "title": "Profili država",
+      "subtitle": "Pravila po državama koja održava platforma: obvezne oznake, jezici označavanja, carinska polja te zakonski minimumi za povrate i jamstvo. Prodavatelji ih vide kao smjernice na svakoj putovnici.",
+      "add": "Dodati državu",
+      "edit": "Urediti",
+      "close": "Zatvoriti",
+      "save": "Spremiti",
+      "saved": "Spremljeno.",
+      "savedRules": "Spremljeno. Zahtjevi su promijenjeni — pogođeni prodavatelji dobit će zadatak večeras.",
+      "stateActive": "aktivno",
+      "stateInactive": "isključeno",
+      "reviewedOn": "provjereno od strane odvjetnika dana {date}",
+      "notReviewed": "nije provjereno od strane odvjetnika",
+      "emptyMeansUnknown": "Prazno znači da ne znamo — nije nula.",
+      "marksHint": "Oznake se čuvaju u kodu: CE, UKCA i ostale su vlastita imena i ne prevode se.",
+      "languagesHint": "Jezici označavanja koje zemlja zahtijeva. Uspoređuje se s jezikom putovnice.",
+      "unitHint": "Sustav mjernih jedinica u kojima zemlja očitava vrijednosti. Sama pretvorba dolazi u kasnijoj fazi.",
+      "reviewHint": "Datum kada je odvjetnik provjerio pravila. Prazno — prodavatelji vide napomenu 'nije provjereno'.",
+      "noteHint": "Prikazano prodavateljima takvo kakvo jest, ispod popisa onoga što nedostaje.",
+      "field": {
+        "country": "Država",
+        "active": "Pravila su aktivna",
+        "requiredMarks": "Obvezne certifikacijske oznake",
+        "requiredLanguages": "Obvezni jezici označavanja",
+        "requiresHsCode": "HS kod obvezan",
+        "requiresOrigin": "Zemlja podrijetla obvezna",
+        "minReturnDays": "Zakonski minimum: povrat, dana",
+        "minWarrantyMonths": "Zakonski minimum: jamstvo, mjeseci",
+        "unitSystem": "Sustav mjernih jedinica",
+        "cryptoRestricted": "Kripto plaćanja ograničena",
+        "note": "Napomena za prodavatelje",
+        "reviewedOn": "Provjereno od strane odvjetnika dana",
+        "reviewedNote": "Tko je provjerio"
+      },
+      "unit": {
+        "METRIC": "Metrički",
+        "IMPERIAL": "Imperijalni"
+      },
+      "error": {
+        "country_invalid": "Odaberite državu.",
+        "mark_invalid": "Nepoznata certifikacijska oznaka.",
+        "language_invalid": "Nepoznat jezik.",
+        "return_invalid": "Razdoblje povrata mora biti cijeli broj dana (1–365).",
+        "warranty_invalid": "Jamstvo mora biti cijeli broj mjeseci (1–120).",
+        "unit_invalid": "Nepoznat sustav mjernih jedinica.",
+        "note_too_long": "Napomena je preduga.",
+        "reviewed_invalid": "Odaberite valjan datum.",
+        "not_owner": "Samo vlasnik platforme može uređivati profile država.",
+        "unauth": "Prijavite se ponovno."
       }
     }
   },
@@ -4534,7 +4586,6 @@
       "care": "Održavanje",
       "color": "Boja",
       "contraindications": "Kontraindikacije",
-      "countryOfOrigin": "Zemlja podrijetla",
       "delivery": "Način dostave",
       "dimensions": "Dimenzije",
       "duration": "Trajanje",
@@ -4932,7 +4983,14 @@
       "months": "Jamstvo: {months} mj",
       "byManufacturer": "Deklarirao proizvođač. Vlastito jamstvo prodavatelja i uvjeti povrata prikazani su ispod uz njihovu cijenu."
     },
-    "warrantySellerLabel": "Jamstvo prodavatelja"
+    "warrantySellerLabel": "Jamstvo prodavatelja",
+    "certHeading": "Certifikacija i carina",
+    "certUntil": "vrijedi do {date}",
+    "certExpired": "isteklo {date}",
+    "certRegistry": "provjeriti u registru",
+    "hsCode": "HS kod: {code}",
+    "originCountry": "Zemlja podrijetla: {country}",
+    "openDocument": "otvoriti datoteku"
   },
   "cabinetProducts": {
     "title": "Proizvodi",
@@ -4976,7 +5034,9 @@
       "member_removed": "sudionik uklonjen",
       "restrictions": "Ograničene skupine",
       "warrantyMonths": "Jamstvo, mjeseci",
-      "warrantyTerms": "Uvjeti jamstva"
+      "warrantyTerms": "Uvjeti jamstva",
+      "hsCode": "HS kod",
+      "originCountry": "Zemlja podrijetla"
     },
     "category": {
       "food": "Hrana",
@@ -5060,7 +5120,10 @@
       "blocks_forbidden": "Ovdje ste sudionik putovnice i ovi blokovi vam nisu otvoreni: {blocks}.",
       "not_steward": "Samo vlasnik putovnice poziva sudionike.",
       "restricted_banned": "Označena je zabranjena skupina: ova se putovnica ne može objaviti.",
-      "upload_rights_required": "Označite izjavu o pravima prije učitavanja."
+      "upload_rights_required": "Označite izjavu o pravima prije učitavanja.",
+      "hs_code_invalid": "HS kod ima šest znamenaka — provjerite.",
+      "origin_invalid": "Odaberite zemlju podrijetla s popisa.",
+      "cert_invalid": "Provjerite polja certifikata: oznaka 'other' treba imati naziv, datum mora biti datum, a poveznica na registar mora započinjati s https://."
     },
     "info": {
       "gtin_free": "Još nema putovnice s ovim barkodom — vi ste prvi.",
@@ -5883,6 +5946,21 @@
       "owner": "Tko prodaje ovu putovnicu, gdje, po kojim cijenama, kako je ocijenjena i koliko se često računi storniraju",
       "seller": "Vaša vlastita ponuda: prodaja, cijene, lokacije i ocjene",
       "open": "Otvoriti analitiku"
+    },
+    "hsCodeHint": "Šest znamenaka koda Harmoniziranog sustava. Nacionalna proširenja (US HTS, EU CN) ne pohranjuju se ovdje.",
+    "originNone": "Nije navedeno",
+    "cert": {
+      "mark": "Certifikacijska oznaka",
+      "markNone": "Nije certifikat",
+      "markOther": "Druga oznaka",
+      "markCustom": "Naziv oznake",
+      "number": "Broj certifikata",
+      "issuedBy": "Potvrdio",
+      "expiresOn": "Vrijedi do",
+      "linkUrl": "Poveznica na registar",
+      "linkHint": "Stranica na kojoj se ovaj certifikat može provjeriti. Naša datoteka samo dokazuje da ste je prenijeli.",
+      "countries": "Obuhvaćene zemlje",
+      "countriesHint": "Ostavite prazno ako se oznaka primjenjuje posvuda — CE certifikat ne navodi 27 zemalja."
     }
   },
   "scanner": {
@@ -9763,5 +9841,39 @@
     },
     "contact": "Nešto nedostaje ili vašu putovnicu treba povezati?",
     "contactLink": "Pišite nam sa svoje domene"
+  },
+  "compliance": {
+    "heading": "Usklađenost po državama",
+    "hint": "Što još nedostaje za države u kojima prodajete. Ovo je smjernica, ne blokada: prodaju zaustavlja samo kontrola izvoza.",
+    "allGood": "ništa ne nedostaje",
+    "disclaimer": "Pravila po državama održava platforma i odvjetnici ih provjeravaju prije otvaranja prodaje. Ovo nije pravni savjet.",
+    "item": {
+      "no_profile": "Za ovu državu još ne održavamo pravila — sami provjerite lokalne zahtjeve.",
+      "profile_inactive": "Pravila za ovu državu su isključena na platformi.",
+      "profile_unreviewed": "Pravila za ovu državu odvjetnik još nije pregledao.",
+      "hs_code_missing": "HS kod je obavezan za ovu državu.",
+      "origin_missing": "Zemlja podrijetla je obavezna za ovu državu.",
+      "mark_missing": "Potreban je certifikacijski znak {mark}: dodajte certifikat u dokumente putovnice.",
+      "mark_expired": "Certifikat {mark} je istekao — obnovite ga.",
+      "language_missing": "Označavanje mora biti na ovom jeziku: {language} — putovnica je na drugom",
+      "tax_rate_missing": "Porezna stopa za ovu državu nije postavljena u vašoj ponudi.",
+      "return_below_min": "Ovdje zakon propisuje najmanje {days} dana za povrat — vaši uvjeti predviđaju manje.",
+      "warranty_below_min": "Ovdje zakon propisuje najmanje {months} mjeseci jamstva — vaši uvjeti predviđaju manje.",
+      "crypto_restricted": "Kripto plaćanja su u ovoj državi ograničena ili zabranjena."
+    },
+    "task": {
+      "title": "Promijenjena pravila po državama: {countries}",
+      "details": "Pravila platforme su promijenjena za {countries}. Nedostaje za vaše ponude: {items}. Pogođene putovnice: {count}."
+    },
+    "gap": {
+      "hs_code_missing": "HS kod",
+      "origin_missing": "zemlja podrijetla",
+      "mark_missing": "oznaka certifikacije",
+      "mark_expired": "istekli certifikat",
+      "language_missing": "jezik označavanja",
+      "tax_rate_missing": "porezna stopa",
+      "return_below_min": "rok za povrat",
+      "warranty_below_min": "rok jamstva"
+    }
   }
 }

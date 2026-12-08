@@ -24,6 +24,7 @@ export const ADMIN_SECTIONS = [
   { key: "exchanges", labelKey: "tabs.exchanges" },
   { key: "coins", labelKey: "tabs.coins" },
   { key: "rubrics", labelKey: "tabs.rubrics" },
+  { key: "countryProfiles", labelKey: "tabs.countryProfiles" },
   { key: "users", labelKey: "tabs.users" },
   { key: "audit", labelKey: "tabs.audit" },
   { key: "analytics", labelKey: "tabs.analytics" },

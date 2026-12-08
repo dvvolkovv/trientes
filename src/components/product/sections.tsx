@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { PRODUCT_CATEGORIES } from "@/lib/products/categories";
 import { countsPieces } from "@/lib/products/kinds";
 import { DOCUMENT_KINDS } from "@/lib/products/validate";
+import { CERT_MARKS } from "@/lib/country/marks";
+import { COUNTRIES } from "@/lib/countries";
 import { MAX_DOCS, MAX_PHOTOS } from "@/lib/products/rules";
 import { KindTiles } from "@/components/product/kind-tiles";
 import { RubricPicker } from "@/components/product/rubric-picker";
@@ -29,6 +31,23 @@ import {
  * живёт здесь одна. Вторая копия полей разошлась бы с первой в первую же правку: ровно
  * тот дефект, который живой прогон нашёл в BX у двух сборок одной витрины.
  */
+
+/**
+ * Имя страны на языке страницы. Реестр `COUNTRIES` держит английские имена, и на русском
+ * экране «Germany» рядом с русскими подписями — болезнь, которую живой прогон EI уже
+ * ловил у списка стран.
+ */
+function useCountryLabel() {
+  const locale = useLocale();
+  const names = (() => {
+    try {
+      return new Intl.DisplayNames([locale], { type: "region" });
+    } catch {
+      return null;
+    }
+  })();
+  return (code: string, fallback: string) => names?.of(code) ?? fallback;
+}
 
 export const INPUT = "w-full bg-card border border-hairline rounded-md px-3 py-2 text-base md:text-sm";
 export const LABEL = "text-[12px] uppercase tracking-[0.14em] text-muted";
@@ -229,6 +248,46 @@ export function OriginSection({ v, set, withCategory }: Base & { withCategory?: 
   );
 }
 
+/**
+ * Таможня (ТЗ WPP 17, слайс EP): код HS и страна происхождения. Шесть знаков — общая
+ * часть кода, названная самим ТЗ; национальные расширения (HTS США, CN ЕС) у каждой
+ * страны свои, и поля под них мы не заводим, пока не умеем их проверить ни в одной.
+ */
+export function CustomsSection({ v, set }: Base) {
+  const t = useTranslations("cabinetProducts");
+  const countryLabel = useCountryLabel();
+  return (
+    <div className="grid md:grid-cols-2 gap-4">
+      <label className="block space-y-1">
+        <span className={LABEL}>{t("field.hsCode")}</span>
+        <input
+          value={v.hsCode}
+          onChange={(e) => set("hsCode", e.target.value)}
+          className={INPUT}
+          inputMode="numeric"
+          maxLength={10}
+        />
+        <span className="block text-[11px] text-muted">{t("hsCodeHint")}</span>
+      </label>
+      <label className="block space-y-1">
+        <span className={LABEL}>{t("field.originCountry")}</span>
+        <select
+          value={v.originCountry}
+          onChange={(e) => set("originCountry", e.target.value)}
+          className={INPUT}
+        >
+          <option value="">{t("originNone")}</option>
+          {COUNTRIES.map((c) => (
+            <option key={c.code} value={c.code}>
+              {countryLabel(c.code, c.name)}
+            </option>
+          ))}
+        </select>
+      </label>
+    </div>
+  );
+}
+
 /** Длинные тексты с диктовкой. Какие именно — выбирает дверь: у мастера они на своём шаге. */
 export function TextSection({ v, set, field, rows }: Base & { field: "description" | "usage" | "ingredients"; rows: number }) {
   const t = useTranslations("cabinetProducts");
@@ -361,13 +420,120 @@ export function VideoSection({ v, set, upload, rights }: Base & Media) {
   );
 }
 
+/**
+ * Поля сертификации одного документа. Знак — **необязателен**: не каждый документ
+ * паспорта является сертификатом, и требовать знак у инструкции значило бы заставить
+ * продавца врать. Остальные поля спрашиваются только при выбранном знаке: номер и срок
+ * без знака ничего не говорят.
+ */
+function CertFields({ v, set, index }: Base & { index: number }) {
+  const t = useTranslations("cabinetProducts");
+  const countryLabel = useCountryLabel();
+  const d = v.documents[index];
+  const patch = (next: Partial<ProductFormValues["documents"][number]>) => {
+    const list = [...v.documents];
+    list[index] = { ...list[index], ...next };
+    set("documents", list);
+  };
+  const mark = d.mark ?? "";
+  return (
+    <div className="space-y-2">
+      <label className="block space-y-1">
+        <span className={LABEL}>{t("cert.mark")}</span>
+        <select value={mark} onChange={(e) => patch({ mark: e.target.value || undefined })} className={INPUT}>
+          <option value="">{t("cert.markNone")}</option>
+          {CERT_MARKS.map((m) => (
+            <option key={m} value={m}>
+              {m === "other" ? t("cert.markOther") : m}
+            </option>
+          ))}
+        </select>
+      </label>
+      {mark ? (
+        <div className="grid md:grid-cols-2 gap-2">
+          {mark === "other" ? (
+            <label className="block space-y-1 md:col-span-2">
+              <span className={LABEL}>{t("cert.markCustom")}</span>
+              <input
+                value={d.markCustom ?? ""}
+                onChange={(e) => patch({ markCustom: e.target.value || undefined })}
+                className={INPUT}
+                maxLength={120}
+              />
+            </label>
+          ) : null}
+          <label className="block space-y-1">
+            <span className={LABEL}>{t("cert.number")}</span>
+            <input
+              value={d.number ?? ""}
+              onChange={(e) => patch({ number: e.target.value || undefined })}
+              className={INPUT}
+              maxLength={120}
+            />
+          </label>
+          <label className="block space-y-1">
+            <span className={LABEL}>{t("cert.issuedBy")}</span>
+            <input
+              value={d.issuedBy ?? ""}
+              onChange={(e) => patch({ issuedBy: e.target.value || undefined })}
+              className={INPUT}
+              maxLength={120}
+            />
+          </label>
+          <label className="block space-y-1">
+            <span className={LABEL}>{t("cert.expiresOn")}</span>
+            <input
+              type="date"
+              value={d.expiresOn ?? ""}
+              onChange={(e) => patch({ expiresOn: e.target.value || undefined })}
+              className={INPUT}
+            />
+          </label>
+          <label className="block space-y-1">
+            <span className={LABEL}>{t("cert.linkUrl")}</span>
+            <input
+              value={d.linkUrl ?? ""}
+              onChange={(e) => patch({ linkUrl: e.target.value || undefined })}
+              className={INPUT}
+              placeholder="https://"
+              maxLength={500}
+            />
+            <span className="block text-[11px] text-muted">{t("cert.linkHint")}</span>
+          </label>
+          <label className="block space-y-1 md:col-span-2">
+            <span className={LABEL}>{t("cert.countries")}</span>
+            <select
+              multiple
+              value={d.countries ?? []}
+              onChange={(e) =>
+                patch({
+                  countries: [...e.target.selectedOptions].map((o) => o.value).filter(Boolean),
+                })
+              }
+              className={`${INPUT} h-28`}
+            >
+              {COUNTRIES.map((c) => (
+                <option key={c.code} value={c.code}>
+                  {countryLabel(c.code, c.name)}
+                </option>
+              ))}
+            </select>
+            <span className="block text-[11px] text-muted">{t("cert.countriesHint")}</span>
+          </label>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 export function DocsSection({ v, set, upload, rights }: Base & Media) {
   const t = useTranslations("cabinetProducts");
   return (
     <section className="space-y-2">
       <span className={LABEL}>{t("field.documents")}</span>
       {v.documents.map((d, i) => (
-        <div key={d.url} className="flex gap-2 items-center">
+        <div key={d.url} className="space-y-2 border border-hairline rounded-md p-2">
+          <div className="flex gap-2 items-center">
           <select
             value={d.kind}
             onChange={(e) => {
@@ -394,6 +560,11 @@ export function DocsSection({ v, set, upload, rights }: Base & Media) {
           >
             ✕
           </button>
+          </div>
+          {/* Сертификация (ТЗ WPP 17, слайс EP): знак, номер, кем подтверждён, срок,
+              страны и адрес реестра. Поля стоят у документа, а не своей таблицей: там
+              уже есть блок прав, согласование версий и жалоба правообладателя (EK). */}
+          <CertFields v={v} set={set} index={i} />
         </div>
       ))}
       {v.documents.length < MAX_DOCS ? (

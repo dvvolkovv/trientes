@@ -304,7 +304,8 @@
       "coinCards": "Coin cards",
       "queues": "Queues",
       "staff": "Staff",
-      "rubrics": "Rubrics"
+      "rubrics": "Rubrics",
+      "countryProfiles": "Countries"
     },
     "status": {
       "PENDING": "Pending",
@@ -1345,6 +1346,57 @@
         "already_archived": "It is already archived.",
         "not_archived": "It is not archived.",
         "no_neighbour": "It is already at the edge."
+      }
+    },
+    "countryProfiles": {
+      "title": "Country profiles",
+      "subtitle": "Rules per country kept by the platform: required marks, labelling languages, customs fields and the legal minimums for returns and warranty. Sellers see them as guidance on each passport.",
+      "add": "Add a country",
+      "edit": "Edit",
+      "close": "Close",
+      "save": "Save",
+      "saved": "Saved.",
+      "savedRules": "Saved. Requirements changed — affected sellers will get a task tonight.",
+      "stateActive": "active",
+      "stateInactive": "switched off",
+      "reviewedOn": "checked by a lawyer on {date}",
+      "notReviewed": "not checked by a lawyer",
+      "emptyMeansUnknown": "Empty means we do not know — not zero.",
+      "marksHint": "Marks are kept in code: CE, UKCA and the rest are proper names and are not translated.",
+      "languagesHint": "Labelling languages the country requires. Compared with the passport language.",
+      "unitHint": "Unit system the country reads values in. Conversion itself comes in a later slice.",
+      "reviewHint": "Date the rules were checked by a lawyer. Empty — sellers see the 'not checked' note.",
+      "noteHint": "Shown to sellers as is, under the list of what is missing.",
+      "field": {
+        "country": "Country",
+        "active": "Rules are active",
+        "requiredMarks": "Required certification marks",
+        "requiredLanguages": "Required labelling languages",
+        "requiresHsCode": "HS code required",
+        "requiresOrigin": "Country of origin required",
+        "minReturnDays": "Legal minimum: return, days",
+        "minWarrantyMonths": "Legal minimum: warranty, months",
+        "unitSystem": "Unit system",
+        "cryptoRestricted": "Crypto payments restricted",
+        "note": "Note for sellers",
+        "reviewedOn": "Checked by a lawyer on",
+        "reviewedNote": "Who checked"
+      },
+      "unit": {
+        "METRIC": "Metric",
+        "IMPERIAL": "Imperial"
+      },
+      "error": {
+        "country_invalid": "Pick a country.",
+        "mark_invalid": "Unknown certification mark.",
+        "language_invalid": "Unknown language.",
+        "return_invalid": "Return period must be a whole number of days (1–365).",
+        "warranty_invalid": "Warranty must be a whole number of months (1–120).",
+        "unit_invalid": "Unknown unit system.",
+        "note_too_long": "The note is too long.",
+        "reviewed_invalid": "Pick a valid date.",
+        "not_owner": "Only the platform owner can edit country profiles.",
+        "unauth": "Sign in again."
       }
     }
   },
@@ -4534,7 +4586,6 @@
       "care": "Care",
       "color": "Colour",
       "contraindications": "Contraindications",
-      "countryOfOrigin": "Country of origin",
       "delivery": "How it is delivered",
       "dimensions": "Dimensions",
       "duration": "Duration",
@@ -4932,7 +4983,14 @@
       "months": "Warranty: {months} mo",
       "byManufacturer": "Declared by the manufacturer. The seller's own warranty and return terms are shown with their price below."
     },
-    "warrantySellerLabel": "Seller warranty"
+    "warrantySellerLabel": "Seller warranty",
+    "certHeading": "Certification and customs",
+    "certUntil": "valid until {date}",
+    "certExpired": "expired {date}",
+    "certRegistry": "check in the registry",
+    "hsCode": "HS code: {code}",
+    "originCountry": "Country of origin: {country}",
+    "openDocument": "open the file"
   },
   "cabinetProducts": {
     "title": "Products",
@@ -4976,7 +5034,9 @@
       "member_removed": "participant removed",
       "restrictions": "Restricted groups",
       "warrantyMonths": "Warranty, months",
-      "warrantyTerms": "Warranty terms"
+      "warrantyTerms": "Warranty terms",
+      "hsCode": "HS code",
+      "originCountry": "Country of origin"
     },
     "category": {
       "food": "Food",
@@ -5060,7 +5120,10 @@
       "blocks_forbidden": "You are a passport participant here, and these blocks are not open to you: {blocks}.",
       "not_steward": "Only the owner of the passport invites participants.",
       "restricted_banned": "A banned group is marked: this passport cannot be published.",
-      "upload_rights_required": "Tick the rights statement before uploading."
+      "upload_rights_required": "Tick the rights statement before uploading.",
+      "hs_code_invalid": "The HS code is six digits — check it.",
+      "origin_invalid": "Pick the country of origin from the list.",
+      "cert_invalid": "Check the certificate fields: a mark named 'other' needs a name, the date must be a date, and the registry link must start with https://."
     },
     "info": {
       "gtin_free": "No passport with this barcode yet — you are the first.",
@@ -5883,6 +5946,21 @@
       "owner": "Who sells this passport, where, at what prices, how it is rated and how often receipts get cancelled.",
       "seller": "Your own offer: sales, prices, places and ratings.",
       "open": "Open analytics"
+    },
+    "hsCodeHint": "Six digits of the Harmonised System code. National extensions (US HTS, EU CN) are not stored here.",
+    "originNone": "Not specified",
+    "cert": {
+      "mark": "Certification mark",
+      "markNone": "Not a certificate",
+      "markOther": "Other mark",
+      "markCustom": "Mark name",
+      "number": "Certificate number",
+      "issuedBy": "Confirmed by",
+      "expiresOn": "Valid until",
+      "linkUrl": "Registry link",
+      "linkHint": "Page where this certificate can be checked. Our file only proves you uploaded it.",
+      "countries": "Countries covered",
+      "countriesHint": "Leave empty if the mark applies everywhere — a CE certificate does not list 27 countries."
     }
   },
   "scanner": {
@@ -9763,5 +9841,39 @@
     },
     "contact": "Something missing or a passport of yours needs connecting?",
     "contactLink": "Write to us from your domain"
+  },
+  "compliance": {
+    "heading": "Country compliance",
+    "hint": "What is still missing for the countries you sell in. This is guidance, not a block: selling is only stopped by export control.",
+    "allGood": "nothing missing",
+    "disclaimer": "Country rules are kept by the platform and checked by lawyers before sales open. This is not legal advice.",
+    "item": {
+      "no_profile": "We do not keep rules for this country yet — check local requirements yourself.",
+      "profile_inactive": "Rules for this country are switched off on the platform.",
+      "profile_unreviewed": "Rules for this country have not been checked by a lawyer yet.",
+      "hs_code_missing": "HS code is required for this country.",
+      "origin_missing": "Country of origin is required for this country.",
+      "mark_missing": "Certification mark {mark} is required: add the certificate to the passport documents.",
+      "mark_expired": "Certificate {mark} has expired — renew it.",
+      "language_missing": "Labelling must be in this language: {language} — the passport is in another one.",
+      "tax_rate_missing": "Tax rate for this country is not set in your offer.",
+      "return_below_min": "The law here gives at least {days} days to return — your terms promise less.",
+      "warranty_below_min": "The law here gives at least {months} months of warranty — your terms promise less.",
+      "crypto_restricted": "Crypto payments are restricted or banned in this country."
+    },
+    "task": {
+      "title": "Country rules changed: {countries}",
+      "details": "Platform rules changed for {countries}. Missing for your offers: {items}. Affected passports: {count}."
+    },
+    "gap": {
+      "hs_code_missing": "HS code",
+      "origin_missing": "country of origin",
+      "mark_missing": "certification mark",
+      "mark_expired": "expired certificate",
+      "language_missing": "labelling language",
+      "tax_rate_missing": "tax rate",
+      "return_below_min": "return period",
+      "warranty_below_min": "warranty period"
+    }
   }
 }

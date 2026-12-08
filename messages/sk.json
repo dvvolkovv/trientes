@@ -304,7 +304,8 @@
       "coinCards": "Karty mincí",
       "queues": "Fronty",
       "staff": "Tím",
-      "rubrics": "Rubriky"
+      "rubrics": "Rubriky",
+      "countryProfiles": "Krajiny"
     },
     "status": {
       "PENDING": "Čakajúce",
@@ -1345,6 +1346,57 @@
         "already_archived": "Už je archivovaná.",
         "not_archived": "Nie je archivovaná.",
         "no_neighbour": "Už je na okraji."
+      }
+    },
+    "countryProfiles": {
+      "title": "Profily krajín",
+      "subtitle": "Pravidlá podľa krajín spravované platformou: povinné označenia, jazyky označovania, colné polia a zákonné minimá pre vrátenie tovaru a záruku. Predajcovia ich vidia ako usmernenie na každom pasporte.",
+      "add": "Pridať krajinu",
+      "edit": "Upraviť",
+      "close": "Zavrieť",
+      "save": "Uložiť",
+      "saved": "Uložené.",
+      "savedRules": "Uložené. Požiadavky sa zmenili — dotknutí predajcovia dostanú dnes večer úlohu.",
+      "stateActive": "aktívne",
+      "stateInactive": "vypnuté",
+      "reviewedOn": "skontrolované právnikom {date}",
+      "notReviewed": "neskontrolované právnikom",
+      "emptyMeansUnknown": "Prázdne znamená, že nevieme — nie nula.",
+      "marksHint": "Značky sú v kóde: CE, UKCA a ostatné sú vlastné názvy a neprekladajú sa.",
+      "languagesHint": "Jazyky označovania, ktoré krajina vyžaduje. Porovnáva sa s jazykom pasu.",
+      "unitHint": "Sústava jednotiek, v ktorej krajina číta hodnoty. Samotný prepočet príde v neskoršej časti.",
+      "reviewHint": "Dátum, kedy pravidlá skontroloval právnik. Ak je prázdne — predajcovia uvidia poznámku 'neskontrolované'.",
+      "noteHint": "Zobrazené predajcom tak, ako je, pod zoznamom toho, čo chýba.",
+      "field": {
+        "country": "Krajina",
+        "active": "Pravidlá sú aktívne",
+        "requiredMarks": "Vyžadované certifikačné značky",
+        "requiredLanguages": "Vyžadované jazyky označovania",
+        "requiresHsCode": "Vyžadovaný kód HS",
+        "requiresOrigin": "Vyžadovaná krajina pôvodu",
+        "minReturnDays": "Zákonné minimum: vrátenie, dni",
+        "minWarrantyMonths": "Zákonné minimum: záruka, mesiace",
+        "unitSystem": "Sústava jednotiek",
+        "cryptoRestricted": "Krypto platby obmedzené",
+        "note": "Poznámka pre predajcov",
+        "reviewedOn": "Skontrolované právnikom",
+        "reviewedNote": "Kto kontroloval"
+      },
+      "unit": {
+        "METRIC": "Metrická",
+        "IMPERIAL": "Imperiálna"
+      },
+      "error": {
+        "country_invalid": "Vyberte krajinu.",
+        "mark_invalid": "Neznáma certifikačná značka.",
+        "language_invalid": "Neznámy jazyk.",
+        "return_invalid": "Lehota na vrátenie musí byť celé číslo dní (1–365).",
+        "warranty_invalid": "Záruka musí byť celé číslo mesiacov (1–120).",
+        "unit_invalid": "Neznáma sústava jednotiek.",
+        "note_too_long": "Poznámka je príliš dlhá.",
+        "reviewed_invalid": "Vyberte platný dátum.",
+        "not_owner": "Iba vlastník platformy môže upravovať profily krajín.",
+        "unauth": "Prihláste sa znova."
       }
     }
   },
@@ -4534,7 +4586,6 @@
       "care": "Starostlivosť",
       "color": "Farba",
       "contraindications": "Kontraindikácie",
-      "countryOfOrigin": "Krajina pôvodu",
       "delivery": "Spôsob doručenia",
       "dimensions": "Rozmery",
       "duration": "Trvanie",
@@ -4932,7 +4983,14 @@
       "months": "Záruka: {months} mes",
       "byManufacturer": "Vyhlásené výrobcom. Vlastná záruka a podmienky vrátenia predajcu sú uvedené nižšie pri jeho cene."
     },
-    "warrantySellerLabel": "Záruka predajcu"
+    "warrantySellerLabel": "Záruka predajcu",
+    "certHeading": "Certifikácia a clo",
+    "certUntil": "platné do {date}",
+    "certExpired": "vypršalo {date}",
+    "certRegistry": "skontrolovať v registri",
+    "hsCode": "Kód HS: {code}",
+    "originCountry": "Krajina pôvodu: {country}",
+    "openDocument": "otvoriť súbor"
   },
   "cabinetProducts": {
     "title": "Produkty",
@@ -4976,7 +5034,9 @@
       "member_removed": "účastník odstránený",
       "restrictions": "Obmedzené skupiny",
       "warrantyMonths": "Záruka, mesiace",
-      "warrantyTerms": "Podmienky záruky"
+      "warrantyTerms": "Podmienky záruky",
+      "hsCode": "Kód HS",
+      "originCountry": "Krajina pôvodu"
     },
     "category": {
       "food": "Potraviny",
@@ -5060,7 +5120,10 @@
       "blocks_forbidden": "Ste tu účastníkom pasu a tieto bloky nie sú pre vás otvorené: {blocks}.",
       "not_steward": "Účastníkov pozýva iba vlastník pasu.",
       "restricted_banned": "Je označená zakázaná skupina: tento pas nie je možné publikovať.",
-      "upload_rights_required": "Pred nahraním začiarknite vyhlásenie o právach."
+      "upload_rights_required": "Pred nahraním začiarknite vyhlásenie o právach.",
+      "hs_code_invalid": "Kód HS má šesť číslic — skontrolujte ho.",
+      "origin_invalid": "Vyberte krajinu pôvodu zo zoznamu.",
+      "cert_invalid": "Skontrolujte polia certifikátu: značka „other“ potrebuje názov, dátum musí byť dátum a odkaz na register sa musí začínať na https://."
     },
     "info": {
       "gtin_free": "S týmto čiarovým kódom zatiaľ neexistuje žiadny pas — ste prví.",
@@ -5883,6 +5946,21 @@
       "owner": "Kto predáva tento pas, kde, za aké ceny, ako je hodnotený a ako často sa stornujú účtenky.",
       "seller": "Vaša vlastná ponuka: predaje, ceny, miesta a hodnotenia.",
       "open": "Otvoriť analytiku"
+    },
+    "hsCodeHint": "Šesť číslic kódu Harmonizovaného systému. Národné rozšírenia (US HTS, EU CN) sa tu neukladajú.",
+    "originNone": "Neuvedené",
+    "cert": {
+      "mark": "Certifikačná značka",
+      "markNone": "Nie je certifikát",
+      "markOther": "Iná značka",
+      "markCustom": "Názov značky",
+      "number": "Číslo certifikátu",
+      "issuedBy": "Potvrdil",
+      "expiresOn": "Platné do",
+      "linkUrl": "Odkaz na register",
+      "linkHint": "Stránka, kde možno overiť tento certifikát. Náš súbor iba dokazuje, že ste ho nahrali.",
+      "countries": "Krajiny pokrytia",
+      "countriesHint": "Nechajte prázdne, ak značka platí všade — certifikát CE neuvádza 27 krajín."
     }
   },
   "scanner": {
@@ -9763,5 +9841,39 @@
     },
     "contact": "Niečo chýba alebo potrebujete prepojiť svoj pas",
     "contactLink": "Napíšte nám zo svojej domény"
+  },
+  "compliance": {
+    "heading": "Súlad podľa krajín",
+    "hint": "Čo ešte chýba pre krajiny, v ktorých predávate. Ide o usmernenie, nie blokovanie: predaj zastavuje iba exportná kontrola.",
+    "allGood": "nič nechýba",
+    "disclaimer": "Pravidlá krajín spravuje platforma a pred spustením predaja ich kontrolujú právnici. Toto nie je právna rada.",
+    "item": {
+      "no_profile": "Pravidlá pre túto krajinu zatiaľ nespravujeme — overte si miestne požiadavky sami.",
+      "profile_inactive": "Pravidlá pre túto krajinu sú na platforme vypnuté.",
+      "profile_unreviewed": "Pravidlá pre túto krajinu ešte neboli skontrolované právnikom.",
+      "hs_code_missing": "Kód HS je pre túto krajinu povinný.",
+      "origin_missing": "Krajina pôvodu je pre túto krajinu povinná.",
+      "mark_missing": "Je vyžadovaná certifikačná značka {mark}: pridajte certifikát do dokumentov pasu.",
+      "mark_expired": "Platnosť certifikátu {mark} vypršala — obnovte ho.",
+      "language_missing": "Označenie musí byť v tomto jazyku: {language} — pas je v inom.",
+      "tax_rate_missing": "Sadzba dane pre túto krajinu nie je vo vašej ponuke nastavená.",
+      "return_below_min": "Tunajší zákon dáva na vrátenie aspoň {days} dní — vaše podmienky sľubujú menej.",
+      "warranty_below_min": "Tunajší zákon dáva aspoň {months} mesiacov záruky — vaše podmienky sľubujú menej.",
+      "crypto_restricted": "Krypto platby sú v tejto krajine obmedzené alebo zakázané."
+    },
+    "task": {
+      "title": "Pravidlá krajín sa zmenili: {countries}",
+      "details": "Pravidlá platformy sa zmenili pre {countries}. Vo vašich ponukách chýba: {items}. Dotknuté pasy: {count}."
+    },
+    "gap": {
+      "hs_code_missing": "kód HS",
+      "origin_missing": "krajina pôvodu",
+      "mark_missing": "certifikačná značka",
+      "mark_expired": "expirovaný certifikát",
+      "language_missing": "jazyk označenia",
+      "tax_rate_missing": "sadzba dane",
+      "return_below_min": "lehota na vrátenie",
+      "warranty_below_min": "záručná doba"
+    }
   }
 }

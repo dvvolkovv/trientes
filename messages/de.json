@@ -304,7 +304,8 @@
       "coinCards": "Coin-Karten",
       "queues": "Warteschlangen",
       "staff": "Team",
-      "rubrics": "Rubriken"
+      "rubrics": "Rubriken",
+      "countryProfiles": "Länder"
     },
     "status": {
       "PENDING": "Wartend",
@@ -1345,6 +1346,57 @@
         "already_archived": "Sie ist bereits archiviert.",
         "not_archived": "Sie ist nicht archiviert.",
         "no_neighbour": "Es ist bereits am Rand."
+      }
+    },
+    "countryProfiles": {
+      "title": "Länderprofile",
+      "subtitle": "Von der Plattform gepflegte Regeln je Land: erforderliche Kennzeichnungen, Etikettiersprachen, Zolldatenfelder sowie gesetzliche Mindestfristen für Rückgabe und Gewährleistung. Verkäufer sehen sie als Orientierung in jedem Pass.",
+      "add": "Land hinzufügen",
+      "edit": "Bearbeiten",
+      "close": "Schließen",
+      "save": "Speichern",
+      "saved": "Gespeichert.",
+      "savedRules": "Gespeichert. Anforderungen wurden geändert — betroffene Verkäufer erhalten heute Nacht eine Aufgabe.",
+      "stateActive": "aktiv",
+      "stateInactive": "ausgeschaltet",
+      "reviewedOn": "am {date} von einem Juristen geprüft",
+      "notReviewed": "nicht von einem Juristen geprüft",
+      "emptyMeansUnknown": "Leer bedeutet: unbekannt — nicht null.",
+      "marksHint": "Kennzeichen werden im Code geführt: CE, UKCA und die übrigen sind Eigennamen und werden nicht übersetzt.",
+      "languagesHint": "Vom Land geforderte Etikettiersprachen. Wird mit der Pass-Sprache verglichen.",
+      "unitHint": "Einheitensystem, in dem das Land Werte liest. Die Umrechnung folgt in einem späteren Schritt.",
+      "reviewHint": "Datum, an dem die Regeln von einem Juristen geprüft wurden. Leer — Verkäufer sehen den Hinweis „nicht geprüft“.",
+      "noteHint": "Wird Verkäufern unverändert unter der Liste der fehlenden Punkte angezeigt.",
+      "field": {
+        "country": "Land",
+        "active": "Regeln sind aktiv",
+        "requiredMarks": "Erforderliche Zertifizierungskennzeichen",
+        "requiredLanguages": "Erforderliche Etikettiersprachen",
+        "requiresHsCode": "HS-Code erforderlich",
+        "requiresOrigin": "Ursprungsland erforderlich",
+        "minReturnDays": "Gesetzliches Minimum: Rückgabe, Tage",
+        "minWarrantyMonths": "Gesetzliches Minimum: Garantie, Monate",
+        "unitSystem": "Einheitensystem",
+        "cryptoRestricted": "Kryptozahlungen eingeschränkt",
+        "note": "Hinweis für Verkäufer",
+        "reviewedOn": "Von einem Anwalt geprüft am",
+        "reviewedNote": "Wer geprüft hat"
+      },
+      "unit": {
+        "METRIC": "Metrisch",
+        "IMPERIAL": "Imperial"
+      },
+      "error": {
+        "country_invalid": "Wählen Sie ein Land.",
+        "mark_invalid": "Unbekanntes Zertifizierungszeichen.",
+        "language_invalid": "Unbekannte Sprache.",
+        "return_invalid": "Die Rückgabefrist muss eine ganze Zahl von Tagen sein (1–365).",
+        "warranty_invalid": "Die Garantie muss eine ganze Zahl von Monaten sein (1–120).",
+        "unit_invalid": "Unbekanntes Einheitensystem.",
+        "note_too_long": "Der Hinweis ist zu lang.",
+        "reviewed_invalid": "Wählen Sie ein gültiges Datum.",
+        "not_owner": "Nur der Plattforminhaber kann Länderprofile bearbeiten.",
+        "unauth": "Melden Sie sich erneut an."
       }
     }
   },
@@ -4534,7 +4586,6 @@
       "care": "Pflege",
       "color": "Farbe",
       "contraindications": "Kontraindikationen",
-      "countryOfOrigin": "Herkunftsland",
       "delivery": "Wie es geliefert wird",
       "dimensions": "Abmessungen",
       "duration": "Dauer",
@@ -4932,7 +4983,14 @@
       "months": "Garantie: {months} Mon",
       "byManufacturer": "Vom Hersteller angegeben. Die eigenen Garantie- und Rückgabebedingungen des Verkäufers werden unten zusammen mit ihrem Preis angezeigt."
     },
-    "warrantySellerLabel": "Händergarantie"
+    "warrantySellerLabel": "Händergarantie",
+    "certHeading": "Zertifizierung und Zoll",
+    "certUntil": "gültig bis {date}",
+    "certExpired": "abgelaufen {date}",
+    "certRegistry": "im Register prüfen",
+    "hsCode": "HS-Code: {code}",
+    "originCountry": "Ursprungsland: {country}",
+    "openDocument": "Datei öffnen"
   },
   "cabinetProducts": {
     "title": "Produkte",
@@ -4976,7 +5034,9 @@
       "member_removed": "Teilnehmer entfernt",
       "restrictions": "Eingeschränkte Gruppen",
       "warrantyMonths": "Garantie, Monate",
-      "warrantyTerms": "Garantiebedingungen"
+      "warrantyTerms": "Garantiebedingungen",
+      "hsCode": "HS-Code",
+      "originCountry": "Ursprungsland"
     },
     "category": {
       "food": "Lebensmittel",
@@ -5060,7 +5120,10 @@
       "blocks_forbidden": "Sie sind hier ein Pass-Teilnehmer, und diese Blöcke sind für Sie nicht freigegeben: {blocks}.",
       "not_steward": "Nur der Eigentümer des Passes lädt Teilnehmer ein.",
       "restricted_banned": "Eine verbotene Gruppe ist markiert: Dieser Pass kann nicht veröffentlicht werden.",
-      "upload_rights_required": "Setzen Sie vor dem Hochladen das Häkchen bei der Rechteerklärung."
+      "upload_rights_required": "Setzen Sie vor dem Hochladen das Häkchen bei der Rechteerklärung.",
+      "hs_code_invalid": "Der HS-Code besteht aus sechs Ziffern — bitte prüfen.",
+      "origin_invalid": "Wählen Sie das Ursprungsland aus der Liste.",
+      "cert_invalid": "Überprüfen Sie die Zertifikatsfelder: Eine Markierung mit dem Namen 'other' benötigt einen Namen, das Datum muss ein Datum sein, und der Registerlink muss mit https:// beginnen."
     },
     "info": {
       "gtin_free": "Noch kein Pass mit diesem Barcode — Sie sind die/der Erste.",
@@ -5883,6 +5946,21 @@
       "owner": "Wer diesen Pass verkauft, wo, zu welchen Preisen, wie er bewertet wird und wie oft Belege storniert werden.",
       "seller": "Ihr eigenes Angebot: Verkäufe, Preise, Standorte und Bewertungen.",
       "open": "Analysen öffnen"
+    },
+    "hsCodeHint": "Sechs Ziffern des Codes des Harmonisierten Systems. Nationale Erweiterungen (US HTS, EU CN) werden hier nicht gespeichert.",
+    "originNone": "Nicht angegeben",
+    "cert": {
+      "mark": "Zertifizierungskennzeichen",
+      "markNone": "Kein Zertifikat",
+      "markOther": "Anderes Kennzeichen",
+      "markCustom": "Name des Kennzeichens",
+      "number": "Zertifikatsnummer",
+      "issuedBy": "Bestätigt von",
+      "expiresOn": "Gültig bis",
+      "linkUrl": "Registerlink",
+      "linkHint": "Seite, auf der dieses Zertifikat geprüft werden kann. Unsere Datei belegt nur, dass Sie es hochgeladen haben.",
+      "countries": "Abgedeckte Länder",
+      "countriesHint": "Leer lassen, wenn das Kennzeichen überall gilt — ein CE-Zertifikat listet nicht 27 Länder auf."
     }
   },
   "scanner": {
@@ -9763,5 +9841,39 @@
     },
     "contact": "Fehlt etwas oder muss ein Pass von Ihnen verbunden werden?",
     "contactLink": "Schreiben Sie uns von Ihrer Domain"
+  },
+  "compliance": {
+    "heading": "Länderkonformität",
+    "hint": "Was für die Länder, in die Sie verkaufen, noch fehlt. Dies ist eine Orientierung, keine Sperre: Der Verkauf wird nur durch die Exportkontrolle gestoppt.",
+    "allGood": "nichts fehlt",
+    "disclaimer": "Ländervorschriften werden von der Plattform gepflegt und vor Verkaufsstart von Juristen geprüft. Dies ist keine Rechtsberatung.",
+    "item": {
+      "no_profile": "Für dieses Land führen wir noch keine Regeln — prüfen Sie die lokalen Anforderungen selbst.",
+      "profile_inactive": "Die Regeln für dieses Land sind auf der Plattform deaktiviert.",
+      "profile_unreviewed": "Die Regeln für dieses Land wurden noch nicht von einem Juristen geprüft.",
+      "hs_code_missing": "Für dieses Land ist ein HS-Code erforderlich.",
+      "origin_missing": "Für dieses Land ist das Ursprungsland erforderlich.",
+      "mark_missing": "Das Prüfzeichen {mark} ist erforderlich: Fügen Sie das Zertifikat zu den Passdokumenten hinzu.",
+      "mark_expired": "Zertifikat {mark} ist abgelaufen — erneuern Sie es.",
+      "language_missing": "Die Kennzeichnung muss in dieser Sprache erfolgen: {language} — der Pass ist in einer anderen.",
+      "tax_rate_missing": "Der Steuersatz für dieses Land ist in Ihrem Angebot nicht festgelegt.",
+      "return_below_min": "Das Gesetz hier gewährt mindestens {days} Tage für die Rückgabe — Ihre Bedingungen versprechen weniger.",
+      "warranty_below_min": "Das Gesetz hier gewährt mindestens {months} Monate Garantie — Ihre Bedingungen versprechen weniger.",
+      "crypto_restricted": "Krypto-Zahlungen sind in diesem Land eingeschränkt oder verboten."
+    },
+    "task": {
+      "title": "Ländervorschriften geändert: {countries}",
+      "details": "Plattformregeln geändert für {countries}. Fehlend in Ihren Angeboten: {items}. Betroffene Pässe: {count}."
+    },
+    "gap": {
+      "hs_code_missing": "HS-Code",
+      "origin_missing": "Ursprungsland",
+      "mark_missing": "Zertifizierungskennzeichen",
+      "mark_expired": "abgelaufenes Zertifikat",
+      "language_missing": "Kennzeichnungssprache",
+      "tax_rate_missing": "Steuersatz",
+      "return_below_min": "Rückgabefrist",
+      "warranty_below_min": "Gewährleistungsfrist"
+    }
   }
 }

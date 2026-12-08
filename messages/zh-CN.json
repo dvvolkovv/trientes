@@ -304,7 +304,8 @@
       "coinCards": "币种卡片",
       "queues": "队列",
       "staff": "员工",
-      "rubrics": "分类"
+      "rubrics": "分类",
+      "countryProfiles": "国家"
     },
     "status": {
       "PENDING": "待审核",
@@ -1345,6 +1346,57 @@
         "already_archived": "已归档。",
         "not_archived": "未归档。",
         "no_neighbour": "已在边缘位置。"
+      }
+    },
+    "countryProfiles": {
+      "title": "国家配置文件",
+      "subtitle": "平台按国家维护的规则：所需认证标记、标签语言、海关字段，以及退货和保修的法定最低要求。卖家会在每个护照中将其作为指引查看。",
+      "add": "添加国家",
+      "edit": "编辑",
+      "close": "关闭",
+      "save": "保存",
+      "saved": "已保存.",
+      "savedRules": "已保存。要求已变更——受影响的卖家将在今晚收到一个任务.",
+      "stateActive": "启用",
+      "stateInactive": "已关闭",
+      "reviewedOn": "已于{date}由律师审核",
+      "notReviewed": "未由律师审核",
+      "emptyMeansUnknown": "留空表示我们不知道——不是零.",
+      "marksHint": "标记以代码形式保留：CE、UKCA 等为专有名称，不翻译.",
+      "languagesHint": "该国家要求的标签语言。与护照语言进行比对.",
+      "unitHint": "该国家读取数值所用的单位制。换算将在后续阶段提供.",
+      "reviewHint": "规则由律师审核的日期。留空——卖家将看到'未检查'提示.",
+      "noteHint": "原样显示给卖家，位于缺失项列表下方.",
+      "field": {
+        "country": "国家",
+        "active": "规则已启用",
+        "requiredMarks": "所需认证标记",
+        "requiredLanguages": "所需标签语言",
+        "requiresHsCode": "需要HS编码",
+        "requiresOrigin": "需要原产国",
+        "minReturnDays": "法定最低：退货，天",
+        "minWarrantyMonths": "法定最低：保修，月",
+        "unitSystem": "单位制",
+        "cryptoRestricted": "加密货币支付受限",
+        "note": "给卖家的备注",
+        "reviewedOn": "律师审查日期",
+        "reviewedNote": "检查人"
+      },
+      "unit": {
+        "METRIC": "公制",
+        "IMPERIAL": "英制"
+      },
+      "error": {
+        "country_invalid": "请选择一个国家。",
+        "mark_invalid": "未知的认证标志。",
+        "language_invalid": "未知的语言。",
+        "return_invalid": "退货期限必须为天的整数（1–365）。",
+        "warranty_invalid": "保修期必须为月的整数（1–120）。",
+        "unit_invalid": "未知的单位制。",
+        "note_too_long": "备注过长。",
+        "reviewed_invalid": "请选择有效日期。",
+        "not_owner": "只有平台所有者可以编辑国家档案。",
+        "unauth": "请重新登录。"
       }
     }
   },
@@ -4534,7 +4586,6 @@
       "care": "护理",
       "color": "颜色",
       "contraindications": "禁忌",
-      "countryOfOrigin": "原产国",
       "delivery": "交付方式",
       "dimensions": "尺寸",
       "duration": "时长",
@@ -4932,7 +4983,14 @@
       "months": "保修：{months} 个月",
       "byManufacturer": "由制造商声明。卖家的自有保修和退货条款会随其价格在下方显示。"
     },
-    "warrantySellerLabel": "商家保修"
+    "warrantySellerLabel": "商家保修",
+    "certHeading": "认证与海关",
+    "certUntil": "有效期至 {date}",
+    "certExpired": "已于 {date} 过期",
+    "certRegistry": "在登记册中查看",
+    "hsCode": "HS 编码：{code}",
+    "originCountry": "原产国：{country}",
+    "openDocument": "打开文件"
   },
   "cabinetProducts": {
     "title": "产品",
@@ -4976,7 +5034,9 @@
       "member_removed": "已移除参与者",
       "restrictions": "受限分组",
       "warrantyMonths": "保修（月）",
-      "warrantyTerms": "保修条款"
+      "warrantyTerms": "保修条款",
+      "hsCode": "HS 编码",
+      "originCountry": "原产国"
     },
     "category": {
       "food": "食品",
@@ -5060,7 +5120,10 @@
       "blocks_forbidden": "你是此处护照的参与者，但这些区块对你未开放：{blocks}。",
       "not_steward": "只有该护照的所有者可以邀请参与者。",
       "restricted_banned": "已标记为禁发分组：此护照无法发布。",
-      "upload_rights_required": "上传前请勾选权利声明。"
+      "upload_rights_required": "上传前请勾选权利声明。",
+      "hs_code_invalid": "HS 编码为六位数字—请检查",
+      "origin_invalid": "请从列表中选择原产国。",
+      "cert_invalid": "请检查证书字段：名为“other”的标记需要填写名称，日期必须为日期格式，且登记册链接必须以 https:// 开头。"
     },
     "info": {
       "gtin_free": "该条形码尚无护照——您是第一个。",
@@ -5883,6 +5946,21 @@
       "owner": "谁在何地以何种价格销售此通行证，其评分如何，以及收据被取消的频率。",
       "seller": "您的自有报价：销量、价格、地点和评分。",
       "open": "打开分析"
+    },
+    "hsCodeHint": "协调制度（HS）编码的六位数字。国家扩展（US HTS、EU CN）不在此存储。",
+    "originNone": "未指定",
+    "cert": {
+      "mark": "认证标志",
+      "markNone": "不是证书",
+      "markOther": "其他标志",
+      "markCustom": "标志名称",
+      "number": "证书编号",
+      "issuedBy": "签发机构",
+      "expiresOn": "有效期至",
+      "linkUrl": "登记链接",
+      "linkHint": "可核验此证书的页面。我们的文件仅证明你已上传它。",
+      "countries": "适用国家",
+      "countriesHint": "若该标志适用于所有地区则留空——CE 证书不会列出 27 个国家。"
     }
   },
   "scanner": {
@@ -9763,5 +9841,39 @@
     },
     "contact": "缺少什么，或你的护照需要接入？",
     "contactLink": "请用你域名的邮箱给我们写信"
+  },
+  "compliance": {
+    "heading": "国家合规",
+    "hint": "你所销售国家仍缺少的要求。这是指导，不是阻断：只有出口管制会停止销售。",
+    "allGood": "无缺项",
+    "disclaimer": "平台维护各国规则，并在开售前由律师审核。这不是法律建议。",
+    "item": {
+      "no_profile": "我们尚未维护该国规则——请自行核查当地要求。",
+      "profile_inactive": "该国规则在平台上已关闭。",
+      "profile_unreviewed": "该国规则尚未经过律师审核。",
+      "hs_code_missing": "该国要求提供 HS 编码。",
+      "origin_missing": "该国要求提供原产国。",
+      "mark_missing": "该国要求认证标志 {mark}：请将证书添加到护照文件中。",
+      "mark_expired": "证书 {mark} 已过期——请续期。",
+      "language_missing": "标签必须使用此语言：{language} — 护照使用了另一种语言。",
+      "tax_rate_missing": "你的报价未设置该国税率。",
+      "return_below_min": "当地法律至少允许退货 {days} 天——你的条款承诺更少。",
+      "warranty_below_min": "当地法律至少提供 {months} 个月质保——你的条款承诺更少。",
+      "crypto_restricted": "该国限制或禁止加密支付。"
+    },
+    "task": {
+      "title": "国家规则已变更：{countries}",
+      "details": "平台对 {countries} 的规则已变更。你的报价缺少：{items}。受影响的护照：{count}。"
+    },
+    "gap": {
+      "hs_code_missing": "HS 编码",
+      "origin_missing": "原产国",
+      "mark_missing": "认证标志",
+      "mark_expired": "证书已过期",
+      "language_missing": "标签语言",
+      "tax_rate_missing": "税率",
+      "return_below_min": "退货期限",
+      "warranty_below_min": "保修期"
+    }
   }
 }

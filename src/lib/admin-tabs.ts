@@ -21,6 +21,8 @@ export const ADMIN_TABS: AdminTab[] = [
   { key: "coins", path: "coins", owner: true },
   // Справочник рубрик (слайс DX): управление системой, а не очередь дел.
   { key: "rubrics", path: "rubrics", owner: true },
+  // Страновые профили (слайс EP): тот же разбор — управление системой, не очередь дел.
+  { key: "countryProfiles", path: "country-profiles", owner: true },
   { key: "users", path: "users", owner: true },
   { key: "audit", path: "audit", owner: true },
   { key: "analytics", path: "analytics", owner: true },

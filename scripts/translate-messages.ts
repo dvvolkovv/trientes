@@ -84,6 +84,8 @@ const GLOSSARY: Record<string, string> = {
     // и на отзыв (DM), а два слова на одну вещь — болезнь BQ.
     "rights claim → жалоба правообладателя (never «претензия»); rights holder → правообладатель",
     "media file → материал (в этой линии), never «медиафайл»; to hide (a file) → скрыть",
+    "country profile → страновой профиль; compliance → соответствие (never «комплаенс» в этой линии)",
+    "certification mark → знак сертификации; HS code → HS-код; country of origin → страна происхождения",
     "banned → запрещённый; taken down (by supervision) → снято надзором, never «страйк»",
     // Слайс DB: услуги заказывают, а не покупают — вторая сторона нитки со
     // специалистом это заказчик, а «свободен сейчас» взято из согласованного макета.

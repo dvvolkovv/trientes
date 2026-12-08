@@ -30,6 +30,7 @@ import {
   AttributesSection,
   CategoryTiles,
   DocsSection,
+  CustomsSection,
   GtinSection,
   INPUT,
   KindSection,
@@ -576,6 +577,7 @@ export function ProductWizard({
                   узнать об этом до того, как наберёт весь паспорт. */}
               <RestrictionsSection v={v} set={set} />
               <WarrantySection v={v} set={set} />
+              <CustomsSection v={v} set={set} />
               {/* Согласие на права — одно на форму (слайс EK). */}
               <MediaRightsConsent checked={rights} onChange={setRights} disabled={uploading} />
               <PhotosSection v={v} set={set} upload={upload} rights={rights} />

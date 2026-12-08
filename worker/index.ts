@@ -52,6 +52,7 @@ import { runMiniExpirySweep } from "../src/lib/mini/expiry";
 import { runClassReminders } from "../src/lib/classes/reminders";
 import { runClassWaitlistSweep } from "../src/lib/classes/waitlist-sweep";
 import { runExportControlSweep } from "../src/lib/export-control/sweep";
+import { runCountryRulesSweep } from "../src/lib/country/sweep";
 import { runWebhookSweep } from "../src/lib/automation/deliver";
 import { startBinance, stopBinance } from "./binance";
 import { syncSanctions } from "../src/lib/sanctions/ofac";
@@ -522,6 +523,27 @@ async function runExportControlJob() {
     }
   } catch (err) {
     console.error("[worker] export control sweep failed:", err);
+  }
+}
+
+/**
+ * Разнос задач при изменении правил страны (слайс EP, ТЗ WPP 17). Прогоном, а не внутри
+ * нажатия владельца: обход предложений страны заставил бы его ждать. Молчит, когда ни
+ * один профиль не правили (правило AA).
+ */
+async function runCountryRulesJob() {
+  const t0 = Date.now();
+  try {
+    const stats = await runCountryRulesSweep();
+    if (stats.profiles) {
+      console.log(
+        `[worker] country rules ok: ${stats.profiles} profiles, ${stats.offers} offers, ${stats.tasks} tasks` +
+          (stats.skippedCapped ? `, ${stats.skippedCapped} capped` : "") +
+          ` in ${Date.now() - t0}ms`,
+      );
+    }
+  } catch (err) {
+    console.error("[worker] country rules sweep failed:", err);
   }
 }
 
@@ -1056,6 +1078,9 @@ async function main() {
   // Мини-паспорта: весть об истёкшем сроке (слайс DN). Раз в сутки — срок меряется днями.
   cron.schedule("55 5 * * *", () => void runMiniExpiryJob());
   cron.schedule("15 6 * * *", () => void runExportControlJob());
+  // Страновые профили: задачи продавцам после правки требований (слайс EP). Сразу за
+  // пересчётом стран — у них один предмет, и читать их удобнее одним утром.
+  cron.schedule("20 6 * * *", () => void runCountryRulesJob());
   cron.schedule("*/10 * * * *", () => void runClassReminderJob());
   cron.schedule("*/5 * * * *", () => void runClassWaitlistJob());
   // Прогрев переводов: дважды в сутки, чтобы правка карточки доехала до всех

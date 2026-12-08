@@ -225,6 +225,13 @@ export type InheritableProduct = {
    */
   warrantyMonths?: number | null;
   warrantyTerms?: string | null;
+  /**
+   * Таможня (слайс EP) — по той же причине, что гарантия: код HS и страна происхождения
+   * описывают вещь, а не её размер. Своё непустое значение сильнее (бывает, что вариант
+   * шьют в другой стране).
+   */
+  hsCode?: string | null;
+  originCountry?: string | null;
 };
 
 const nonEmptyText = (v: string | null | undefined): boolean => Boolean(v && v.trim());
@@ -255,6 +262,8 @@ export function inheritProduct<T extends InheritableProduct>(
     attributes: mergeAttributes(nonEmptyList(variant.attributes) ? variant.attributes : parent.attributes, values),
     warrantyMonths: variant.warrantyMonths ?? parent.warrantyMonths ?? null,
     warrantyTerms: nonEmptyText(variant.warrantyTerms) ? variant.warrantyTerms : (parent.warrantyTerms ?? null),
+    hsCode: nonEmptyText(variant.hsCode) ? variant.hsCode : (parent.hsCode ?? null),
+    originCountry: nonEmptyText(variant.originCountry) ? variant.originCountry : (parent.originCountry ?? null),
   };
 }
 

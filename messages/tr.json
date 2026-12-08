@@ -304,7 +304,8 @@
       "coinCards": "Coin kartları",
       "queues": "Kuyruklar",
       "staff": "Personel",
-      "rubrics": "Bölümler"
+      "rubrics": "Bölümler",
+      "countryProfiles": "Ülkeler"
     },
     "status": {
       "PENDING": "Beklemede",
@@ -1345,6 +1346,57 @@
         "already_archived": "Zaten arşivlendi.",
         "not_archived": "Arşivlenmemiş.",
         "no_neighbour": "Zaten kenarda."
+      }
+    },
+    "countryProfiles": {
+      "title": "Ülke profilleri",
+      "subtitle": "Platform tarafından tutulan ülke başına kurallar: gerekli işaretler, etiketleme dilleri, gümrük alanları ve iade ile garanti için yasal asgari gereklilikler. Satıcılar bunları her pasaportta rehber olarak görür.",
+      "add": "Bir ülke ekle",
+      "edit": "Düzenle",
+      "close": "Kapat",
+      "save": "Kaydet",
+      "saved": "Kaydedildi.",
+      "savedRules": "Kaydedildi. Gereksinimler değişti — etkilenen satıcılar bu gece bir görev alacak.",
+      "stateActive": "aktif",
+      "stateInactive": "kapalı",
+      "reviewedOn": "{date} tarihinde bir avukat tarafından kontrol edildi",
+      "notReviewed": "bir avukat tarafından kontrol edilmedi",
+      "emptyMeansUnknown": "Boşsa bilinmiyor demektir — sıfır değil.",
+      "marksHint": "İşaretler koddaki gibi tutulur: CE, UKCA ve diğerleri özel addır ve çevrilmez.",
+      "languagesHint": "Ülkenin zorunlu tuttuğu etiketleme dilleri. Pasaport diliyle karşılaştırılır.",
+      "unitHint": "Ülkenin değerleri okuduğu birim sistemi. Dönüşümün kendisi daha sonraki bir aşamada gelir.",
+      "reviewHint": "Kuralların bir avukat tarafından kontrol edildiği tarih. Boşsa — satıcılar 'kontrol edilmedi' notunu görür.",
+      "noteHint": "Satıcılara olduğu gibi, eksik olanların listesi altında gösterilir.",
+      "field": {
+        "country": "Ülke",
+        "active": "Kurallar aktif",
+        "requiredMarks": "Gerekli sertifikasyon işaretleri",
+        "requiredLanguages": "Gerekli etiketleme dilleri",
+        "requiresHsCode": "HS kodu gerekli",
+        "requiresOrigin": "Menşe ülke gerekli",
+        "minReturnDays": "Yasal asgari: iade, gün",
+        "minWarrantyMonths": "Yasal asgari: garanti, ay",
+        "unitSystem": "Birim sistemi",
+        "cryptoRestricted": "Kripto ödemeleri kısıtlı",
+        "note": "Satıcılar için not",
+        "reviewedOn": "Avukat tarafından kontrol tarihi",
+        "reviewedNote": "Kontrol eden"
+      },
+      "unit": {
+        "METRIC": "Metrik",
+        "IMPERIAL": "İmperyal"
+      },
+      "error": {
+        "country_invalid": "Bir ülke seçin.",
+        "mark_invalid": "Bilinmeyen sertifikasyon işareti.",
+        "language_invalid": "Bilinmeyen dil.",
+        "return_invalid": "İade süresi gün cinsinden tam sayı olmalıdır (1–365).",
+        "warranty_invalid": "Garanti süresi ay cinsinden tam sayı olmalıdır (1–120).",
+        "unit_invalid": "Bilinmeyen birim sistemi.",
+        "note_too_long": "Not çok uzun.",
+        "reviewed_invalid": "Geçerli bir tarih seçin.",
+        "not_owner": "Yalnızca platform sahibi ülke profillerini düzenleyebilir.",
+        "unauth": "Yeniden oturum açın."
       }
     }
   },
@@ -4534,7 +4586,6 @@
       "care": "Bakım",
       "color": "Renk",
       "contraindications": "Kontrendikasyonlar",
-      "countryOfOrigin": "Menşe ülke",
       "delivery": "Nasıl teslim edilir",
       "dimensions": "Boyutlar",
       "duration": "Süre",
@@ -4932,7 +4983,14 @@
       "months": "Garanti: {months} ay",
       "byManufacturer": "Üretici tarafından beyan edilmiştir. Satıcının kendi garanti ve iade koşulları aşağıda, fiyatıyla birlikte gösterilir."
     },
-    "warrantySellerLabel": "Satıcı garantisi"
+    "warrantySellerLabel": "Satıcı garantisi",
+    "certHeading": "Sertifika ve gümrük",
+    "certUntil": "{date} tarihine kadar geçerli",
+    "certExpired": "süresi doldu {date}",
+    "certRegistry": "kaydı kontrol et",
+    "hsCode": "HS kodu: {code}",
+    "originCountry": "Menşe ülke: {country}",
+    "openDocument": "dosyayı aç"
   },
   "cabinetProducts": {
     "title": "Ürünler",
@@ -4976,7 +5034,9 @@
       "member_removed": "katılımcı kaldırıldı",
       "restrictions": "Kısıtlı gruplar",
       "warrantyMonths": "Garanti, ay",
-      "warrantyTerms": "Garanti koşulları"
+      "warrantyTerms": "Garanti koşulları",
+      "hsCode": "HS kodu",
+      "originCountry": "Menşe ülke"
     },
     "category": {
       "food": "Gıda",
@@ -5060,7 +5120,10 @@
       "blocks_forbidden": "Burada bir pasaport katılımcısısınız ve bu bloklar size açık değil: {blocks}.",
       "not_steward": "Yalnızca pasaportun sahibi katılımcıları davet eder.",
       "restricted_banned": "Yasaklı bir grup işaretlenmiş: bu pasaport yayımlanamaz.",
-      "upload_rights_required": "Yüklemeden önce hak bildirimi kutusunu işaretleyin."
+      "upload_rights_required": "Yüklemeden önce hak bildirimi kutusunu işaretleyin.",
+      "hs_code_invalid": "HS kodu altı hanelidir — kontrol edin",
+      "origin_invalid": "Menşe ülkesini listeden seçin",
+      "cert_invalid": "Sertifika alanlarını kontrol edin: 'other' adlı bir işaretin adı olmalı, tarih geçerli bir tarih olmalı ve kayıt bağlantısı https:// ile başlamalı"
     },
     "info": {
       "gtin_free": "Bu barkodla henüz pasaport yok — ilk sizsiniz.",
@@ -5883,6 +5946,21 @@
       "owner": "Bu pasaportu kim satıyor, nerede, hangi fiyatlarla, nasıl değerlendiriliyor ve fişlerin ne sıklıkla iptal edildiği.",
       "seller": "Kendi teklifiniz: satışlar, fiyatlar, konumlar ve derecelendirmeler.",
       "open": "Analitiği aç"
+    },
+    "hsCodeHint": "Harmonize Sistem kodunun altı hanesi. Ulusal uzantılar (ABD HTS, AB CN) burada saklanmaz.",
+    "originNone": "Belirtilmemiş",
+    "cert": {
+      "mark": "Sertifika işareti",
+      "markNone": "Sertifika değil",
+      "markOther": "Diğer işaret",
+      "markCustom": "İşaret adı",
+      "number": "Sertifika numarası",
+      "issuedBy": "Onaylayan",
+      "expiresOn": "Geçerlilik bitiş tarihi",
+      "linkUrl": "Kayıt bağlantısı",
+      "linkHint": "Bu sertifikanın doğrulanabileceği sayfa. Bizim dosyamız yalnızca onu yüklediğinizi kanıtlar.",
+      "countries": "Kapsanan ülkeler",
+      "countriesHint": "İşaret her yerde geçerliyse boş bırakın — bir CE sertifikası 27 ülkeyi listelemez."
     }
   },
   "scanner": {
@@ -9763,5 +9841,39 @@
     },
     "contact": "Bir şey mi eksik ya da size ait bir pasaportun bağlanması mı gerekiyor?",
     "contactLink": "Alan adınızdan bize yazın"
+  },
+  "compliance": {
+    "heading": "Ülke uyumluluğu",
+    "hint": "Satış yaptığınız ülkeler için hâlâ eksik olanlar. Bu bir rehberdir, engel değildir: satışı yalnızca ihracat kontrolü durdurur.",
+    "allGood": "eksik yok",
+    "disclaimer": "Ülke kuralları platform tarafından tutulur ve satış açılmadan önce avukatlarca kontrol edilir. Bu bir hukuki tavsiye değildir.",
+    "item": {
+      "no_profile": "Bu ülke için henüz kural tutmuyoruz — yerel gereklilikleri kendiniz kontrol edin.",
+      "profile_inactive": "Bu ülkeye ait kurallar platformda devre dışı.",
+      "profile_unreviewed": "Bu ülkenin kuralları henüz bir avukat tarafından kontrol edilmedi.",
+      "hs_code_missing": "Bu ülke için HS kodu gereklidir.",
+      "origin_missing": "Bu ülke için menşe ülke gereklidir.",
+      "mark_missing": "Sertifikasyon işareti {mark} gereklidir: sertifikayı pasaport belgelerine ekleyin.",
+      "mark_expired": "Sertifika {mark}'ın süresi doldu — yenileyin.",
+      "language_missing": "Etiketleme bu dilde olmalıdır: {language} — pasaport başka bir dilde.",
+      "tax_rate_missing": "Bu ülke için vergi oranı teklifinizde belirlenmemiş.",
+      "return_below_min": "Buradaki yasa iade için en az {days} gün veriyor — koşullarınız daha azını vadediyor.",
+      "warranty_below_min": "Buradaki yasa en az {months} ay garanti veriyor — koşullarınız daha azını vadediyor.",
+      "crypto_restricted": "Kripto ödemeleri bu ülkede kısıtlı veya yasak."
+    },
+    "task": {
+      "title": "Ülke kuralları değişti: {countries}",
+      "details": "{countries} için platform kuralları değişti. Tekliflerinizde eksik: {items}. Etkilenen pasaportlar: {count}."
+    },
+    "gap": {
+      "hs_code_missing": "HS kodu",
+      "origin_missing": "menşe ülke",
+      "mark_missing": "sertifika işareti",
+      "mark_expired": "süresi dolmuş sertifika",
+      "language_missing": "etiketleme dili",
+      "tax_rate_missing": "vergi oranı",
+      "return_below_min": "iade süresi",
+      "warranty_below_min": "garanti süresi"
+    }
   }
 }
