@@ -30,6 +30,7 @@ import {
   notifySellersAboutRecall,
   notifySellersRecallLifted,
 } from "@/lib/products/recall-notify";
+import { applyRecall, clearRecall } from "@/lib/products/recall-apply";
 
 export type LifecycleResult = { ok: true; notified?: number } | { ok: false; reason: string };
 
@@ -210,7 +211,7 @@ export async function declareRecall(input: {
 
   const ids = await affectedProductIds(product);
   const now = new Date();
-  const recall = await prisma.$transaction(async (tx) => {
+  const { recall, applied } = await prisma.$transaction(async (tx) => {
     const row = await tx.productRecall.create({
       data: {
         productId: product.id,
@@ -218,6 +219,7 @@ export async function declareRecall(input: {
         userId: actor.userId,
         mode: v.mode,
         scope: v.scope,
+        batchCodes: v.codes,
         batches: v.batches,
         reason: v.reason,
         instruction: v.instruction,
@@ -225,10 +227,17 @@ export async function declareRecall(input: {
       select: { id: true },
     });
     await tx.product.updateMany({ where: { id: { in: ids } }, data: { recallActiveAt: now } });
+    // Адресно гасим, когда знаем; не знаем — гасим целиком (`sellerRecallHold`, слайс EZ).
     // Hold ставится и приостановленным предложениям: иначе снятие паузы вернуло бы
     // торговлю отозванной вещью в обход отзыва.
-    await tx.productOffer.updateMany({ where: { productId: { in: ids } }, data: { recallHoldAt: now } });
-    return row;
+    const summary = await applyRecall(tx, {
+      recallId: row.id,
+      scope: v.scope,
+      codes: v.codes,
+      productIds: ids,
+      now,
+    });
+    return { recall: row, applied: summary };
   });
 
   const notice = {
@@ -236,14 +245,16 @@ export async function declareRecall(input: {
     productSlug: product.slug,
     productName: product.name,
     mode: v.mode,
+    scope: v.scope,
+    codes: v.codes,
     batches: v.batches,
     reason: v.reason,
     instruction: v.instruction,
   };
   // Оповещения — после коммита: сорвавшееся письмо не должно откатывать погашенную торговлю.
   const [, buyers] = await Promise.all([
-    notifySellersAboutRecall(notice, actor.kind === "OWNER" ? actor.companyId : null),
-    notifyBuyersAboutRecall(notice),
+    notifySellersAboutRecall(notice, actor.kind === "OWNER" ? actor.companyId : null, ids),
+    notifyBuyersAboutRecall(notice, ids),
   ]);
   await prisma.productRecall.update({ where: { id: recall.id }, data: { noticedBuyers: buyers } });
 
@@ -264,7 +275,15 @@ export async function declareRecall(input: {
       actorUserId: actor.userId,
       action: "PRODUCT_RECALL_DECLARED",
       subject: product.name,
-      meta: { productId: product.id, mode: v.mode, scope: v.scope, batches: v.batches, buyers },
+      meta: {
+        productId: product.id,
+        mode: v.mode,
+        scope: v.scope,
+        codes: v.codes,
+        offersHeld: applied.offersHeld,
+        lotsFlagged: applied.lotsFlagged,
+        buyers,
+      },
     });
   } else {
     await logAdminAction({
@@ -272,7 +291,7 @@ export async function declareRecall(input: {
       action: "DECLARE_PRODUCT_RECALL",
       targetType: "Product",
       targetId: product.id,
-      details: { mode: v.mode, scope: v.scope, buyers },
+      details: { mode: v.mode, scope: v.scope, codes: v.codes, offersHeld: applied.offersHeld, buyers },
     });
   }
   revalidatePath("/", "layout");
@@ -308,7 +327,8 @@ export async function liftRecall(input: {
       data: { liftedAt: new Date(), liftedById: actor.userId, liftReason: reason.slice(0, 2000) },
     });
     await tx.product.updateMany({ where: { id: { in: ids } }, data: { recallActiveAt: null } });
-    await tx.productOffer.updateMany({ where: { productId: { in: ids } }, data: { recallHoldAt: null } });
+    // Пометки партий и снимки остатка снимает та же дверь, что их ставила (слайс EZ).
+    await clearRecall(tx, { recallId: recall.id, productIds: ids });
   });
 
   await notifySellersRecallLifted(

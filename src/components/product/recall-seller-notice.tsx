@@ -21,6 +21,7 @@ export function RecallSellerNotice({
   reason,
   instruction,
   held,
+  recalledLots = [],
   canClear,
 }: {
   recallId: string;
@@ -31,6 +32,12 @@ export function RecallSellerNotice({
   instruction: string;
   /** Держит ли отзыв именно это предложение: подтвердивший проверку уже торгует. */
   held: boolean;
+  /**
+   * Свои партии, которые отзыв пометил (слайс EZ). Их не надо «проверять» — они названы
+   * кодом: продавец их списывает и возвращает по инструкции производителя. Поэтому вместо
+   * кнопки «проверил» здесь перечень с количеством.
+   */
+  recalledLots?: readonly { code: string; qty: number }[];
   canClear: boolean;
 }) {
   const t = useTranslations("cabinetProducts.recallNotice");
@@ -47,8 +54,24 @@ export function RecallSellerNotice({
       </p>
       <p className="mt-1 text-[12.5px] leading-snug text-muted">{instruction}</p>
       <p className="mt-2 text-[12.5px] leading-snug">
-        {held ? (mode === "BLOCK" ? t("heldBlock") : t("heldWithdraw")) : t("cleared")}
+        {held
+          ? mode === "BLOCK"
+            ? t("heldBlock")
+            : t("heldWithdraw")
+          : recalledLots.length > 0
+            ? t("lotsHeld")
+            : t("cleared")}
       </p>
+      {recalledLots.length > 0 ? (
+        <ul className="mt-2 space-y-1 text-[12.5px] leading-snug">
+          {recalledLots.map((lot) => (
+            <li key={lot.code} className="break-all">
+              <span className="font-semibold">{lot.code}</span>
+              <span className="text-muted"> · {t("lotQty", { qty: lot.qty })}</span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
       {held && canClear ? (
         <>
           <p className="mt-2 text-[12px] leading-snug text-muted">{t("checkHint")}</p>

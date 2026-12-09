@@ -17,7 +17,7 @@ import {
   setDiscontinued,
   setReplacement,
 } from "@/app/actions/product-lifecycle";
-import { RECALL_MODES, RECALL_SCOPES } from "@/lib/products/lifecycle";
+import { RECALL_MODES, RECALL_SCOPES, parseBatchCodes } from "@/lib/products/lifecycle";
 
 type ActiveRecall = {
   id: string;
@@ -28,6 +28,9 @@ type ActiveRecall = {
   instruction: string;
 };
 
+/** Своя партия производителя: нажатием попадает в перечень отзываемых (слайс EZ). */
+export type OwnLot = { code: string; qty: number; expiresAt: string | null };
+
 export function LifecycleTools({
   productId,
   companyId,
@@ -35,6 +38,7 @@ export function LifecycleTools({
   discontinuedNote,
   replacement,
   recall,
+  ownLots = [],
   actor,
 }: {
   productId: string;
@@ -44,6 +48,13 @@ export function LifecycleTools({
   discontinuedNote: string | null;
   replacement: { slug: string; name: string } | null;
   recall: ActiveRecall | null;
+  /**
+   * Партии самого производителя по этому паспорту и его вариантам. Выбор нажатием —
+   * чтобы код не вспоминали по памяти: опечатка в нём означает, что отзыв не найдёт ни
+   * одной партии у продавцов (сопоставление идёт **по коду**). Набор руками остаётся:
+   * партия могла уйти в розницу, а строки склада у производителя нет вовсе.
+   */
+  ownLots?: readonly OwnLot[];
   /**
    * Кто смотрит. Слова вступления у хозяина и у платформы разные: модератор не
    * производитель, и фраза «вы, как производитель, владеющий этим паспортом» была бы
@@ -64,6 +75,16 @@ export function LifecycleTools({
   const [reason, setReason] = useState("");
   const [instruction, setInstruction] = useState("");
   const [liftReason, setLiftReason] = useState("");
+
+  // Разбор тот же, что на сервере (`parseBatchCodes`): число на экране обязано совпасть с
+  // тем, что уйдёт в отзыв, иначе человек подписывает не то, что прочитал.
+  const chosen = parseBatchCodes(batches);
+
+  function toggleCode(code: string) {
+    const has = chosen.some((c) => c.toLowerCase() === code.toLowerCase());
+    const next = has ? chosen.filter((c) => c.toLowerCase() !== code.toLowerCase()) : [...chosen, code];
+    setBatches(next.join(", "));
+  }
 
   const run = (fn: () => Promise<{ ok: boolean; reason?: string }>, okKey: string) =>
     start(async () => {
@@ -152,6 +173,30 @@ export function LifecycleTools({
               <label className="mt-3 block text-[12px] uppercase tracking-[0.15em] text-muted" htmlFor="recall-batches">
                 {t("batchesLabel")}
               </label>
+              {ownLots.length > 0 ? (
+                <>
+                  <p className="mt-1 text-[12px] leading-snug text-muted">{t("ownLotsHint")}</p>
+                  <div className="mt-1 flex flex-wrap gap-2">
+                    {ownLots.map((lot) => {
+                      const on = chosen.some((c) => c.toLowerCase() === lot.code.toLowerCase());
+                      return (
+                        <button
+                          key={lot.code}
+                          type="button"
+                          onClick={() => toggleCode(lot.code)}
+                          aria-pressed={on}
+                          className={`min-h-11 rounded-[10px] border px-3 py-2 text-left text-[13px] ${
+                            on ? "border-accent text-accent" : "border-hairline text-foreground"
+                          }`}
+                        >
+                          <span className="font-semibold break-all">{lot.code}</span>
+                          <span className="ml-2 text-[11.5px] text-muted">{t("ownLotQty", { qty: lot.qty })}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </>
+              ) : null}
               <input
                 id="recall-batches"
                 value={batches}
@@ -159,6 +204,9 @@ export function LifecycleTools({
                 className="mt-1 w-full rounded-[10px] border border-hairline bg-transparent px-3 py-2 text-[16px]"
                 placeholder={t("batchesPlaceholder")}
               />
+              <p className="mt-1 text-[12px] leading-snug text-muted">
+                {chosen.length > 0 ? t("codesCount", { count: chosen.length }) : t("codesNone")}
+              </p>
             </>
           ) : null}
 

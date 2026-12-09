@@ -4279,6 +4279,22 @@
       "lifted": {
         "subject": "Recall revogado: {name}",
         "body": "O fabricante revogou o recall de {name}. Você pode vendê-lo novamente."
+      },
+      "recall_seller_lots": {
+        "subject": "Recall: lotes de {name} foram recolhidos",
+        "body": "O fabricante fez recall de lotes de {name}. Lotes recolhidos que você possui: {lots}. Motivo: {reason}. Instrução para compradores: {instruction}\n\nSeu preço permanece na prateleira — apenas esses lotes estão fora de estoque. Dê baixa neles e siga a instrução."
+      },
+      "recall_seller_untouched": {
+        "subject": "Aviso de recall: {name}",
+        "body": "O fabricante fez recall de lotes de {name}. Lotes: {batches}. Motivo: {reason}. Instrução para compradores: {instruction}\n\nNenhum dos seus lotes corresponde, então seu preço permanece na prateleira. Por favor, verifique você mesmo os códigos na embalagem — nós vemos nossos registros, você vê as caixas."
+      },
+      "buyer_lot": {
+        "subject": "Aviso de recall: seu {name}",
+        "body": "O fabricante fez recall do lote que você comprou: {lot}. Item: {name}. Motivo: {reason}.\n\nO que fazer: {instruction}\n\nVocê está recebendo isto porque o lote no seu recibo é um dos recolhidos."
+      },
+      "buyer_unknown_lot": {
+        "subject": "Aviso de recall: {name}",
+        "body": "O fabricante fez recall de alguns lotes de {name}: {batches}. Motivo: {reason}.\n\nO que fazer: {instruction}\n\nSeu recibo não informa qual lote você recebeu, então compare o código na embalagem. Você está recebendo isto porque comprou este item na Trientes."
       }
     },
     "courses": {
@@ -4987,7 +5003,9 @@
         "DISCONTINUED": "Descontinuado",
         "REPLACED": "Existe modelo mais novo"
       },
-      "recallSalesBlocked": "As vendas estão bloqueadas em todos os lugares até que o fabricante encerre o recall. Os números dos lotes estão impressos na embalagem — compare-os você mesmo."
+      "recallSalesBlocked": "As vendas estão bloqueadas em todos os lugares até que o fabricante encerre o recall. Os números dos lotes estão impressos na embalagem — compare-os você mesmo.",
+      "recallBatchesStopped": "Apenas os lotes listados estão em recall. Vendedores que os possuem não podem vendê-los; vendedores que não conseguem identificar qual lote está na prateleira interromperam totalmente a venda deste item. Os números dos lotes estão impressos na embalagem — compare você mesmo.",
+      "recallBatchesBlocked": "Os lotes listados não podem ser vendidos em nenhum lugar até que o fabricante encerre o recall. Os números dos lotes estão impressos na embalagem — compare você mesmo."
     },
     "lifecycleModerator": {
       "title": "Ciclo de vida — para moderadores",
@@ -5642,8 +5660,8 @@
     "importLink": "Upload em massa",
     "lifecycle": {
       "heading": "Ciclo de vida e recall",
-      "intro": "Apenas você, como o fabricante que detém este passaporte, pode declarar isso. Descontinuar não impede ninguém de vender o estoque remanescente; um recall interrompe as vendas em todos os lugares.",
-      "introModerator": "Este passaporte não possui fabricante, então a plataforma exibe isto em seu lugar. A descontinuação não impede ninguém de vender o estoque restante; um recall interrompe as vendas em todos os lugares.",
+      "intro": "Somente você, como o fabricante que possui este passaporte, pode dizer isso. Descontinuar não impede ninguém de vender o estoque remanescente. Um recall interrompe os lotes listados — e, quando um vendedor não consegue identificar qual lote está na prateleira, isso interrompe as vendas desse vendedor do item como um todo.",
+      "introModerator": "Este passaporte não tem fabricante, portanto a plataforma diz isto em seu lugar. Descontinuar não impede ninguém de vender o estoque remanescente. Um recall interrompe os lotes listados — e, quando um vendedor não consegue identificar qual lote está na prateleira, isso interrompe as vendas desse vendedor do item como um todo.",
       "activeWithdraw": "Recall ativo: retirado de venda",
       "activeBlock": "Recall ativo: vendas bloqueadas",
       "allBatches": "Todos os lotes",
@@ -5651,7 +5669,7 @@
       "liftReasonPlaceholder": "Problema resolvido, lotes destruídos, falso alarme…",
       "liftButton": "Suspender o recall",
       "declareHeading": "Recolhimento de lote",
-      "declareIntro": "Vendedores param de vender imediatamente e compradores deste item recebem sua instrução.",
+      "declareIntro": "Os vendedores que possuem os lotes listados param de vendê-los imediatamente, e os compradores cujo recibo menciona um desses lotes recebem a sua instrução.",
       "modeLabel": "Efeito nas vendas",
       "mode": {
         "WITHDRAW": "Retirar da venda",
@@ -5671,7 +5689,7 @@
       "reasonLabel": "O que há de errado",
       "instructionLabel": "O que os compradores devem fazer",
       "instructionPlaceholder": "Pare de usar e devolva na loja",
-      "declareWarning": "Não sabemos qual lote está na prateleira de cada vendedor, então as vendas param para o item como um todo. Os números de lote vão no aviso que seus compradores recebem.",
+      "declareWarning": "Vendedores que mantêm lotes perdem apenas os que estão em recall. Onde não for possível identificar qual lote está na prateleira, as vendas do item param para esse vendedor como um todo. Os números dos lotes constam no aviso que seus compradores recebem.",
       "declareButton": "Declarar o recall",
       "discontinuedHeading": "Não é mais produzido",
       "discontinuedIntro": "Indica que a produção terminou. Os vendedores continuam vendendo seu estoque restante — isso é legal, e não retiramos seus produtos.",
@@ -5709,7 +5727,11 @@
         "discontinue_cleared": "Marcado como ainda em produção.",
         "replaced": "O modelo mais novo agora está vinculado.",
         "replacement_cleared": "O vínculo foi removido."
-      }
+      },
+      "ownLotsHint": "Toque nos seus próprios lotes ou digite códigos separados por vírgulas. Nós os associamos aos lotes dos vendedores pelo código, portanto o código deve ser o que está impresso na embalagem.",
+      "ownLotQty": "{qty} em estoque",
+      "codesCount": "Lotes a serem recolhidos: {count}",
+      "codesNone": "Nenhum lote listado ainda."
     },
     "recallNotice": {
       "heading": "O fabricante fez recall deste item",
@@ -5730,7 +5752,9 @@
         "recall_blocks": "O fabricante bloqueou as vendas: só encerrar o recall traz seu preço de volta.",
         "offer_not_found": "Você não tem preço para este item.",
         "failed": "Não foi possível salvar. Tente novamente."
-      }
+      },
+      "lotsHeld": "Seu preço permanece na prateleira, mas esses seus lotes foram recolhidos — não podem ser vendidos. Siga a instrução do fabricante.",
+      "lotQty": "{qty} em estoque"
     },
     "rubricHint": "Seção › direção › estilo. Ao escolher uma direção, carrega-se o modelo de campos que o diretório mantém para ela e preenche-se a categoria do catálogo",
     "rubricSearch": "Pesquise uma direção — por exemplo “yoga”",
@@ -6699,7 +6723,8 @@
     "lotsHeading": "Lotes",
     "lotsNote": "Estoque vencido não é vendido e não conta como disponibilidade — dê baixa com uma saída ou uma correção. O estoque de entrada identifica seu lote por código: um novo código inicia um novo lote.",
     "lotPick": "Escolha um lote",
-    "lotNeededHint": "Este produto é rastreado por lote — escolha de qual lote a movimentação retira"
+    "lotNeededHint": "Este produto é rastreado por lote — escolha de qual lote a movimentação retira",
+    "lotRecalled": "recolhido pelo fabricante"
   },
   "loyalty": {
     "heading": "Cashback",
@@ -7997,7 +8022,8 @@
       "shelf_required": "As mercadorias saem de uma prateleira — escolha uma.",
       "too_many_lines": "Linhas demais em um recibo.",
       "unauth": "Por favor, faça login novamente.",
-      "warehouse_unknown": "Essa prateleira não está disponível."
+      "warehouse_unknown": "Essa prateleira não está disponível.",
+      "lot_recalled": "Este lote foi recolhido pelo fabricante e não pode ser vendido. Escolha outro lote."
     },
     "openCustomer": "Ficha do cliente",
     "payAddress": "Endereço de recebimento",
@@ -8014,7 +8040,8 @@
     "lotQty": "{qty} restantes",
     "lotExpires": "válido até {date}",
     "lotExpired": "vencido em {date}",
-    "lotNone": "Ainda não há lotes deste produto na prateleira. Registre uma entrada com lote primeiro na página Armazéns"
+    "lotNone": "Ainda não há lotes deste produto na prateleira. Registre uma entrada com lote primeiro na página Armazéns",
+    "lotRecalled": "recolhido"
   },
   "receipt": {
     "title": "Recibo",

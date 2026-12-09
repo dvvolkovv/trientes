@@ -95,10 +95,19 @@ export default async function WarehousePage({
                   {s.brand ? <div className="text-[11px] text-muted truncate">{s.brand}</div> : null}
                   {s.lotCode ? (
                     <div
-                      className={`text-[11px] truncate ${s.lotState === "expired" ? "text-danger" : s.lotState === "soon" ? "text-accent" : "text-muted"}`}
+                      className={`text-[11px] truncate ${
+                        s.lotState === "expired" || s.lotState === "recalled"
+                          ? "text-danger"
+                          : s.lotState === "soon"
+                            ? "text-accent"
+                            : "text-muted"
+                      }`}
                     >
                       {t("lotLine", { code: s.lotCode })}
-                      {s.lotExpiresAt
+                      {/* Отозванная партия названа отзывом: списывают её по инструкции
+                          производителя, а не «по просрочке» (правило BG). */}
+                      {s.lotState === "recalled" ? ` · ${t("lotRecalled")}` : null}
+                      {s.lotExpiresAt && s.lotState !== "recalled"
                         ? ` · ${
                             s.lotState === "expired"
                               ? t("lotExpired", { date: format.dateTime(s.lotExpiresAt, { dateStyle: "short" }) })
@@ -125,6 +134,9 @@ export default async function WarehousePage({
             // Товары с включённым учётом партий: у них «без партии» в выборе нет.
             tracked={trackedProductIds}
             lots={lots
+              // Отозванная партия в выборе **остаётся**: её надо списать расходом и
+              // принять обратно от покупателей (правило EY — платформа ничего не стирает).
+              // Пометку несёт сам список выше.
               .filter((l) => !l.archived)
               .map((l) => ({
                 lotId: l.lotId,
@@ -132,6 +144,7 @@ export default async function WarehousePage({
                 code: l.code,
                 expiresAt: l.expiresAt,
                 stock: l.stock,
+                recalled: l.recalled,
               }))}
           />
         </div>
@@ -148,6 +161,7 @@ export default async function WarehousePage({
                 {l.productName}
                 {" · "}
                 <span className="num">{t("lotHere", { qty: l.stock[warehouse.id] ?? 0 })}</span>
+                {l.recalled ? <span className="text-danger"> · {t("lotRecalled")}</span> : null}
                 {l.expiresAt ? (
                   <span className={l.state === "expired" ? "text-danger" : l.state === "soon" ? "text-accent" : "text-muted"}>
                     {" · "}

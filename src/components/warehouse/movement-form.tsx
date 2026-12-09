@@ -15,6 +15,12 @@ export type MoveLot = {
   code: string;
   expiresAt: Date | null;
   stock: Record<string, number>;
+  /**
+   * Отозвана производителем (слайс EZ). Из выбора **не убирается**: её надо списать и
+   * принять обратно от покупателей — платформа ничего не стирает (правило EY). Но названа
+   * отзывом, иначе кладовщик спишет её «как просрочку».
+   */
+  recalled?: boolean;
 };
 
 /**
@@ -206,6 +212,7 @@ export function MovementForm({
                 <option key={l.lotId} value={l.lotId}>
                   {l.code}
                   {needsFrom && fromId ? ` · ${l.stock[fromId] ?? 0}` : ""}
+                  {l.recalled ? ` · ${t("lotRecalled")}` : ""}
                   {l.expiresAt ? ` · ${l.expiresAt.toLocaleDateString(locale)}` : ""}
                 </option>
               ))}

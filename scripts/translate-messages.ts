@@ -147,6 +147,7 @@ const GLOSSARY: Record<string, string> = {
     // «пакет» занят пакетом загрузки номенклатуры DU.
     "recall (manufacturer withdraws a batch) → отзыв партии (never просто «отзыв»)",
     "batch → партия (never «пакет»); serial number → серийный номер",
+    "recalled batch → отозванная партия (ж. р.: «партия отозвана», never «отозван»)",
     "best-before date / expiry → срок годности; incoming stock → приход (never «чек»)",
     "discontinued → снят с производства; to lift a recall → отменить отзыв",
     // Слайс DJ: абонемент, его код и посещения. «Pass» нельзя переводить «пропуском» —

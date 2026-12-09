@@ -50,6 +50,7 @@ import { complianceForOffer } from "@/lib/country/read";
 import { LifecycleTools } from "@/components/product/lifecycle-tools";
 import { RecallSellerNotice } from "@/components/product/recall-seller-notice";
 import { canSellerClearHold } from "@/lib/products/lifecycle";
+import { readOwnLots, readRecalledLots } from "@/lib/products/recall-read";
 import { readOfferForCabinet, readOfferCountryTerms } from "@/lib/products/offers-read";
 import { readStockByProduct } from "@/lib/warehouse/read";
 import { readCompanyRates } from "@/lib/loyalty/read";
@@ -567,6 +568,17 @@ export default async function CompanyProductEditor({
       ])
     : [null, null];
 
+  // Адресный отзыв (слайс EZ): производителю — свои партии для выбора нажатием, продавцу —
+  // те его партии, которые отзыв пометил (их он списывает по инструкции).
+  const [ownLots, recalledLots] = product
+    ? await Promise.all([
+        product.ownerCompanyId === company.id && canEditSection(permissions, "products")
+          ? readOwnLots(company.id, [product.id, ...variantRows.map((v) => v.id)])
+          : Promise.resolve([]),
+        activeRecall ? readRecalledLots(company.id, activeRecall.id) : Promise.resolve([]),
+      ])
+    : [[], []];
+
   return (
     <main className="max-w-[900px] mx-auto px-4 md:px-12 py-10">
       <div className="mb-4">
@@ -680,6 +692,7 @@ export default async function CompanyProductEditor({
           reason={activeRecall.reason}
           instruction={activeRecall.instruction}
           held={offer.recallHoldAt !== null}
+          recalledLots={recalledLots.map((l) => ({ code: l.code, qty: l.qty }))}
           canClear={canSellerClearHold({ mode: activeRecall.mode, liftedAt: null }) && canEditSection(permissions, "pricing")}
         />
       ) : null}
@@ -940,6 +953,11 @@ export default async function CompanyProductEditor({
           discontinuedNote={product.discontinuedNote}
           replacement={replacement}
           recall={activeRecall}
+          ownLots={ownLots.map((l) => ({
+            code: l.code,
+            qty: l.qty,
+            expiresAt: l.expiresAt ? l.expiresAt.toISOString() : null,
+          }))}
           actor="OWNER"
         />
       ) : null}

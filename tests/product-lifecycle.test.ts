@@ -17,7 +17,15 @@ describe("разбор объявления отзыва", () => {
     const got = parseRecall({ mode: "WITHDRAW", scope: "BATCHES", batches: " L-2411, L-2412 ", reason: "Трещина корпуса", instruction: "Верните в магазин" });
     expect(got).toEqual({
       ok: true,
-      value: { mode: "WITHDRAW", scope: "BATCHES", batches: "L-2411, L-2412", reason: "Трещина корпуса", instruction: "Верните в магазин" },
+      // С слайса EZ источник — коды, а строка для печати производная от них.
+      value: {
+        mode: "WITHDRAW",
+        scope: "BATCHES",
+        codes: ["L-2411", "L-2412"],
+        batches: "L-2411, L-2412",
+        reason: "Трещина корпуса",
+        instruction: "Верните в магазин",
+      },
     });
   });
 

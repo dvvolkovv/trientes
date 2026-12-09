@@ -4279,6 +4279,22 @@
       "lifted": {
         "subject": "Opoziv ukinut: {name}",
         "body": "Proizvođač je ukinuo opoziv za {name}. Možete ga ponovno prodavati."
+      },
+      "recall_seller_lots": {
+        "subject": "Povlačenje: serije {name} su povučene",
+        "body": "Proizvođač je povukao serije {name}. Serije koje držite i koje su povučene: {lots}. Razlog: {reason}. Uputa za kupce: {instruction}\n\nVaša cijena ostaje na polici — samo su ove serije izvan zalihe. Otpišite ih i slijedite uputu."
+      },
+      "recall_seller_untouched": {
+        "subject": "Obavijest o povlačenju: {name}",
+        "body": "Proizvođač je povukao serije {name}. Serije: {batches}. Razlog: {reason}. Uputa za kupce: {instruction}\n\nNijedna od vaših serija se ne podudara, stoga vaša cijena ostaje na polici. Molimo provjerite kodove na pakiranju sami — mi vidimo naše evidencije, vi vidite kutije."
+      },
+      "buyer_lot": {
+        "subject": "Obavijest o povlačenju: vaš {name}",
+        "body": "Proizvođač je povukao seriju koju ste kupili: {lot}. Proizvod: {name}. Razlog: {reason}.\n\nŠto učiniti: {instruction}\n\nOvo primate jer je serija na vašem računu jedna od povučenih."
+      },
+      "buyer_unknown_lot": {
+        "subject": "Obavijest o povlačenju: {name}",
+        "body": "Proizvođač je povukao neke serije proizvoda {name}: {batches}. Razlog: {reason}.\n\nŠto učiniti: {instruction}\n\nNa vašem računu ne piše koju ste seriju dobili, stoga usporedite kod na pakiranju. Ovo primate jer ste ovaj proizvod kupili na Trientes."
       }
     },
     "courses": {
@@ -4987,7 +5003,9 @@
         "DISCONTINUED": "Ne proizvodi se",
         "REPLACED": "Postoji noviji model"
       },
-      "recallSalesBlocked": "Prodaja je posvuda blokirana dok proizvođač ne ukine opoziv. Brojevi serija ispisani su na pakiranju — usporedite ih sami."
+      "recallSalesBlocked": "Prodaja je posvuda blokirana dok proizvođač ne ukine opoziv. Brojevi serija ispisani su na pakiranju — usporedite ih sami.",
+      "recallBatchesStopped": "Samo navedene serije su povučene. Trgovci koji ih drže ne mogu ih prodavati; trgovci koji ne mogu utvrditi koja je serija na njihovoj polici u potpunosti su prestali prodavati ovaj proizvod. Brojevi serije otisnuti su na pakiranju — usporedite ih sami.",
+      "recallBatchesBlocked": "Navedene serije ne mogu se prodavati nigdje dok proizvođač ne ukine povlačenje. Brojevi serije otisnuti su na pakiranju — usporedite ih sami."
     },
     "lifecycleModerator": {
       "title": "Životni ciklus — za moderatore",
@@ -5642,8 +5660,8 @@
     "importLink": "Skupno učitavanje",
     "lifecycle": {
       "heading": "Životni ciklus i opoziv",
-      "intro": "Samo vi, kao proizvođač koji posjeduje ovu putovnicu, možete to navesti. Prekid proizvodnje ne sprječava nikoga da prodaje preostale zalihe; opoziv zaustavlja prodaju posvuda.",
-      "introModerator": "Ova putovnica nema proizvođača, pa to umjesto njega navodi platforma. Prekid proizvodnje ne sprječava prodaju preostalih zaliha; povlačenje proizvoda zaustavlja prodaju posvuda",
+      "intro": "Samo vi, kao proizvođač koji je vlasnik ove putovnice, možete to reći. Prekid proizvodnje ne sprječava nikoga da prodaje preostale zalihe. Opoziv zaustavlja navedene serije — i, gdje prodavatelj ne može utvrditi koja je serija na polici, zaustavlja prodaju te stavke kao cjeline kod tog prodavatelja.",
+      "introModerator": "Ova putovnica nema proizvođača, pa to umjesto toga navodi platforma. Prekid proizvodnje ne sprječava nikoga da prodaje preostale zalihe. Opoziv zaustavlja navedene serije — i, gdje prodavatelj ne može utvrditi koja je serija na polici, zaustavlja prodaju te stavke kao cjeline kod tog prodavatelja.",
       "activeWithdraw": "Opoziv aktivan: povučeno iz prodaje",
       "activeBlock": "Opoziv aktivan: prodaja blokirana",
       "allBatches": "Sve serije",
@@ -5651,7 +5669,7 @@
       "liftReasonPlaceholder": "Uzrok otklonjen, serije uništene, lažna uzbuna…",
       "liftButton": "Ukinuti opoziv",
       "declareHeading": "Opoziv serije",
-      "declareIntro": "Prodavači odmah prestaju s prodajom, a kupci ovog proizvoda dobivaju vašu uputu.",
+      "declareIntro": "Prodavatelji koji drže navedene serije odmah prestaju prodavati, a kupci čiji račun navodi neku od tih serija dobivaju vašu uputu.",
       "modeLabel": "Učinak na prodaju",
       "mode": {
         "WITHDRAW": "Povući iz prodaje",
@@ -5671,7 +5689,7 @@
       "reasonLabel": "Što nije u redu",
       "instructionLabel": "Što kupci trebaju učiniti",
       "instructionPlaceholder": "Prestanite ga koristiti i vratite ga u trgovinu",
-      "declareWarning": "Ne znamo koja je serija na polici kojeg prodavača, stoga se prodaja zaustavlja za proizvod kao cjelinu. Brojevi serija ulaze u obavijest koju vaši kupci primaju.",
+      "declareWarning": "Prodavatelji koji vode evidenciju serija gube samo one koje su opozvane. Ako ne možemo utvrditi koja je serija na polici, prodaja te stavke tom se prodavatelju u cijelosti zaustavlja. Brojevi serija uključuju se u obavijest koju dobivaju vaši kupci.",
       "declareButton": "Proglasiti opoziv",
       "discontinuedHeading": "Više se ne proizvodi",
       "discontinuedIntro": "Navodi da je proizvodnja završila. Prodavači nastavljaju prodavati svoje preostale zalihe — to je zakonito i mi im robu ne oduzimamo.",
@@ -5709,7 +5727,11 @@
         "discontinue_cleared": "Označeno kao da je i dalje u proizvodnji.",
         "replaced": "Noviji model je sada povezan.",
         "replacement_cleared": "Poveznica je uklonjena."
-      }
+      },
+      "ownLotsHint": "Dodirnite vlastite serije ili upišite kodove odvojene zarezima. Povezujemo ih sa serijama prodavatelja prema kodu, stoga kod mora biti onaj otisnut na pakiranju.",
+      "ownLotQty": "{qty} na zalihi",
+      "codesCount": "Serije za opoziv: {count}",
+      "codesNone": "Još nema navedenih serija."
     },
     "recallNotice": {
       "heading": "Proizvođač je povukao ovaj proizvod",
@@ -5730,7 +5752,9 @@
         "recall_blocks": "Proizvođač je blokirao prodaju: samo ukidanje opoziva vraća vašu cijenu",
         "offer_not_found": "Nemate cijenu za ovaj artikl",
         "failed": "Spremanje nije uspjelo. Pokušajte ponovno"
-      }
+      },
+      "lotsHeld": "Vaša cijena ostaje na polici, ali ove vaše serije su opozvane — ne mogu se prodavati. Slijedite uputu proizvođača.",
+      "lotQty": "{qty} na zalihi"
     },
     "rubricHint": "Odjeljak › smjer › stil. Odabirom smjera učitava se predložak polja koji imenik za njega čuva i popunjava se kategorija kataloga.",
     "rubricSearch": "Pretražiti smjer — na primjer „yoga”",
@@ -6699,7 +6723,8 @@
     "lotsHeading": "Šarže",
     "lotsNote": "Istekla zaliha se ne prodaje i ne uračunava u dostupnost — otpišite je izdatnicom ili korekcijom. Ulazna zaliha označava svoju seriju šifrom: nova šifra započinje novu seriju",
     "lotPick": "Odaberite seriju",
-    "lotNeededHint": "Ovaj proizvod se prati po serijama — odaberite na koju se seriju odnosi kretanje"
+    "lotNeededHint": "Ovaj proizvod se prati po serijama — odaberite na koju se seriju odnosi kretanje",
+    "lotRecalled": "opozvao proizvođač"
   },
   "loyalty": {
     "heading": "Povrat novca",
@@ -7997,7 +8022,8 @@
       "shelf_required": "Roba izlazi s police — odaberite jednu.",
       "too_many_lines": "Previše stavki na jednom računu.",
       "unauth": "Prijavite se ponovno.",
-      "warehouse_unknown": "Ta polica nije dostupna."
+      "warehouse_unknown": "Ta polica nije dostupna.",
+      "lot_recalled": "Ova serija je povučena od strane proizvođača i ne može se prodavati. Odaberite drugu seriju."
     },
     "openCustomer": "Kartica kupca",
     "payAddress": "Adresa za primanje",
@@ -8014,7 +8040,8 @@
     "lotQty": "{qty} preostalo",
     "lotExpires": "najbolje upotrijebiti do {date}",
     "lotExpired": "isteklo {date}",
-    "lotNone": "Na polici još nema šarži ovog proizvoda. Najprije zabilježite primitak sa šaržom na stranici Skladišta."
+    "lotNone": "Na polici još nema šarži ovog proizvoda. Najprije zabilježite primitak sa šaržom na stranici Skladišta.",
+    "lotRecalled": "povučeno"
   },
   "receipt": {
     "title": "Račun",

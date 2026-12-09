@@ -26,10 +26,13 @@ export const EXPIRY_SOON_DAYS = 14;
 
 /**
  * Остаток, которым можно торговать, условием запроса — та же мысль, что `SELLABLE_OFFER`:
- * правило одно, а условие его ускорение. Просроченная партия наличием не является.
+ * правило одно, а условие его ускорение. Наличием не является ни просроченная партия, ни
+ * **отозванная производителем** (слайс EZ): второе поле снимка стоит здесь же, потому что
+ * иначе забытое место чтения остатка тихо продавало бы отозванное (дефект класса BX), а
+ * условие без `OR` работает по индексу.
  */
 export function availableStockWhere(now: Date = new Date()) {
-  return { expiresAt: { gt: now } } as const;
+  return { expiresAt: { gt: now }, recalledAt: null } as const;
 }
 
 /** Третье поле ключа остатка. Пусто — остаток без партии. */
@@ -42,17 +45,20 @@ export function expirySnapshot(expiresAt: Date | null | undefined): Date {
   return expiresAt ?? NO_EXPIRY;
 }
 
-export type LotState = "live" | "soon" | "expired";
+export type LotState = "live" | "soon" | "expired" | "recalled";
 
 /**
  * Состояние партии выводится из срока, а не хранится: иначе его пришлось бы ежедневно
  * пересчитывать прогоном, а прогон может не состояться (правило AS об истёкшем праве).
  */
 export function lotState(
-  lot: { expiresAt: Date | null },
+  lot: { expiresAt: Date | null; recallId?: string | null },
   now: Date = new Date(),
   soonDays: number = EXPIRY_SOON_DAYS,
 ): LotState {
+  // Отзыв старше срока: партию, отозванную производителем, списывают по его инструкции, а
+  // не «по просрочке» — и подпись на экране обязана говорить именно это (правило BG).
+  if (lot.recallId) return "recalled";
   if (!lot.expiresAt) return "live";
   if (lot.expiresAt.getTime() <= now.getTime()) return "expired";
   return lot.expiresAt.getTime() - now.getTime() <= soonDays * 86_400_000 ? "soon" : "live";
@@ -104,7 +110,14 @@ export function lotRequired(kind: "RECEIPT" | "ISSUE" | "TRANSFER" | "ADJUST", l
   return lotTracking && kind !== "ADJUST";
 }
 
-export type LotStockRow = { lotId: string | null; code: string | null; expiresAt: Date | null; qty: number };
+export type LotStockRow = {
+  lotId: string | null;
+  code: string | null;
+  expiresAt: Date | null;
+  qty: number;
+  /** Отозвана производителем (слайс EZ): в подсказку FEFO и в наличие не идёт. */
+  recallId?: string | null;
+};
 
 /**
  * FEFO — **подсказка**, а не закон: первой уходит партия с ближайшим сроком, бессрочные
@@ -113,7 +126,7 @@ export type LotStockRow = { lotId: string | null; code: string | null; expiresAt
  * тоже.
  */
 export function pickFefo(rows: readonly LotStockRow[], now: Date = new Date()): LotStockRow | null {
-  const live = rows.filter((r) => r.qty > 0 && lotState(r, now) !== "expired");
+  const live = rows.filter((r) => r.qty > 0 && lotState(r, now) !== "expired" && lotState(r, now) !== "recalled");
   if (live.length === 0) return null;
   return [...live].sort((a, b) => {
     const ax = a.expiresAt?.getTime() ?? NO_EXPIRY.getTime();
@@ -123,12 +136,20 @@ export function pickFefo(rows: readonly LotStockRow[], now: Date = new Date()): 
   })[0];
 }
 
-/** Остаток, которым можно торговать: просроченные партии в него не входят. */
+/** Остаток, которым можно торговать: ни просроченные, ни отозванные партии в него не входят. */
 export function availableQty(rows: readonly LotStockRow[], now: Date = new Date()): number {
-  return rows.reduce((sum, r) => (lotState(r, now) === "expired" ? sum : sum + r.qty), 0);
+  return rows.reduce((sum, r) => {
+    const st = lotState(r, now);
+    return st === "expired" || st === "recalled" ? sum : sum + r.qty;
+  }, 0);
 }
 
 /** Просроченный остаток — своё число: продавец видит его в кабинете и списывает сам. */
 export function expiredQty(rows: readonly LotStockRow[], now: Date = new Date()): number {
   return rows.reduce((sum, r) => (lotState(r, now) === "expired" ? sum + r.qty : sum), 0);
+}
+
+/** Отозванный остаток — тоже своё число: его возвращают производителю по его инструкции. */
+export function recalledQty(rows: readonly LotStockRow[], now: Date = new Date()): number {
+  return rows.reduce((sum, r) => (lotState(r, now) === "recalled" ? sum + r.qty : sum), 0);
 }

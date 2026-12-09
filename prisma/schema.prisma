@@ -3271,7 +3271,13 @@ model ProductRecall {
   scope RecallScope
 
   /// Партии или серии, как их называет производитель. Пусто при `scope = ALL`.
+  /// **Производная строка для печати** (`batchCodes.join(", ")`), а не источник: у факта
+  /// один автор (прецеденты `lotKey` EY и выводимого адреса BM). Печатается покупателю.
   batches     String? @db.Text
+  /// Коды отозванных партий — источник сопоставления (слайс EZ). Сравниваются с
+  /// `ProductLot.code` **без учёта регистра**: код напечатан на упаковке, и это
+  /// единственное общее между производителем и продавцом (правило CJ — опознаём по ключу).
+  batchCodes  String[]
   reason      String  @db.Text
   /// Что делать покупателю: вернуть в магазин, прекратить использование, обменять.
   instruction String  @db.Text
@@ -3287,6 +3293,8 @@ model ProductRecall {
   createdAt DateTime @default(now())
 
   checks ProductRecallCheck[]
+  /// Партии продавцов, которые этот отзыв пометил (слайс EZ).
+  lots   ProductLot[]
 
   @@index([productId, createdAt])
   @@index([liftedAt])
@@ -3410,12 +3418,19 @@ model StockBalance {
   /// (`expiresAt > now`), рабочий индекс и готовый порядок FEFO.
   expiresAt DateTime @default(dbgenerated("'9999-12-31 00:00:00'::timestamp without time zone"))
 
+  /// Снимок «партия этой строки отозвана» (слайс EZ). Вместе со сроком даёт **одно**
+  /// условие `availableStockWhere` без `OR` — то же решение, которым EY вывел просрочку из
+  /// наличия сразу во всех тринадцати местах чтения остатка. `NULL` здесь годится: «не
+  /// отозвана» выражается равенством, а не `OR`.
+  recalledAt DateTime?
+
   updatedAt DateTime @updatedAt
 
   @@unique([warehouseId, productId, lotKey])
   @@index([productId])
   @@index([productId, expiresAt])
   @@index([lotId])
+  @@index([productId, recalledAt])
 }
 
 /// Партия или серия (слайс EY, ТЗ WPP 7 и 12.3). Принадлежит **предприятию и товару**, а
@@ -3441,6 +3456,12 @@ model ProductLot {
   /// Партия не удаляется, а архивируется: по ней записаны движения и строки чеков.
   archivedAt DateTime?
 
+  /// Отозвана производителем (слайс EZ). Отзыв называет **коды**, платформа находит по ним
+  /// партии всех продавцов; снимок «эта строка остатка отозвана» живёт в `StockBalance`.
+  /// Связь рвётся, а не каскадит: отмена отзыва снимает пометку, а не удаляет партию.
+  recallId String?
+  recall   ProductRecall? @relation(fields: [recallId], references: [id], onDelete: SetNull)
+
   createdById String?
   createdBy   User?   @relation("ProductLotAuthor", fields: [createdById], references: [id], onDelete: SetNull)
 
@@ -3454,6 +3475,7 @@ model ProductLot {
   @@unique([companyId, productId, code])
   @@index([companyId, expiresAt])
   @@index([productId])
+  @@index([recallId])
 }
 
 enum StockMoveKind {

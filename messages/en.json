@@ -4279,6 +4279,22 @@
       "lifted": {
         "subject": "Recall lifted: {name}",
         "body": "The manufacturer has lifted the recall on {name}. You can sell it again."
+      },
+      "recall_seller_lots": {
+        "subject": "Recall: batches of {name} are recalled",
+        "body": "The manufacturer has recalled batches of {name}. Recalled batches you hold: {lots}. Reason: {reason}. Instruction for buyers: {instruction}\n\nYour price stays on the shelf — only these batches are out of stock. Write them off and follow the instruction."
+      },
+      "recall_seller_untouched": {
+        "subject": "Recall notice: {name}",
+        "body": "The manufacturer has recalled batches of {name}. Batches: {batches}. Reason: {reason}. Instruction for buyers: {instruction}\n\nNone of your batches match, so your price stays on the shelf. Please check the codes on the packaging yourself — we see our records, you see the boxes."
+      },
+      "buyer_lot": {
+        "subject": "Recall notice: your {name}",
+        "body": "The manufacturer has recalled the batch you bought: {lot}. Item: {name}. Reason: {reason}.\n\nWhat to do: {instruction}\n\nYou are receiving this because the batch on your receipt is one of the recalled ones."
+      },
+      "buyer_unknown_lot": {
+        "subject": "Recall notice: {name}",
+        "body": "The manufacturer has recalled some batches of {name}: {batches}. Reason: {reason}.\n\nWhat to do: {instruction}\n\nYour receipt does not say which batch you got, so please compare the code on the packaging. You are receiving this because you bought this item on Trientes."
       }
     },
     "courses": {
@@ -4987,7 +5003,9 @@
         "DISCONTINUED": "Discontinued",
         "REPLACED": "Newer model exists"
       },
-      "recallSalesBlocked": "Sales are blocked everywhere until the manufacturer lifts the recall. Batch numbers are printed on the packaging — compare them yourself."
+      "recallSalesBlocked": "Sales are blocked everywhere until the manufacturer lifts the recall. Batch numbers are printed on the packaging — compare them yourself.",
+      "recallBatchesStopped": "Only the listed batches are recalled. Sellers who hold them cannot sell them; sellers who cannot tell which batch is on their shelf have stopped selling this item altogether. Batch numbers are printed on the packaging — compare them yourself.",
+      "recallBatchesBlocked": "The listed batches cannot be sold anywhere until the manufacturer lifts the recall. Batch numbers are printed on the packaging — compare them yourself."
     },
     "lifecycleModerator": {
       "title": "Lifecycle — for moderators",
@@ -5642,8 +5660,8 @@
     "importLink": "Bulk upload",
     "lifecycle": {
       "heading": "Lifecycle and recall",
-      "intro": "Only you, as the manufacturer who owns this passport, can say this. Discontinuing does not stop anyone from selling remaining stock; a recall does stop sales everywhere.",
-      "introModerator": "This passport has no manufacturer, so the platform says this instead. Discontinuing does not stop anyone from selling remaining stock; a recall does stop sales everywhere.",
+      "intro": "Only you, as the manufacturer who owns this passport, can say this. Discontinuing does not stop anyone from selling remaining stock. A recall stops the listed batches — and, where a seller cannot tell which batch is on the shelf, that seller's sales of the item as a whole.",
+      "introModerator": "This passport has no manufacturer, so the platform says this instead. Discontinuing does not stop anyone from selling remaining stock. A recall stops the listed batches — and, where a seller cannot tell which batch is on the shelf, that seller's sales of the item as a whole.",
       "activeWithdraw": "Recall active: withdrawn from sale",
       "activeBlock": "Recall active: sales blocked",
       "allBatches": "All batches",
@@ -5651,7 +5669,7 @@
       "liftReasonPlaceholder": "Cause fixed, batches destroyed, false alarm…",
       "liftButton": "Lift the recall",
       "declareHeading": "Batch recall",
-      "declareIntro": "Sellers stop selling immediately and buyers of this item get your instruction.",
+      "declareIntro": "Sellers who hold the listed batches stop selling them at once, and buyers whose receipt names one of those batches get your instruction.",
       "modeLabel": "Effect on sales",
       "mode": {
         "WITHDRAW": "Withdraw from sale",
@@ -5671,7 +5689,7 @@
       "reasonLabel": "What is wrong",
       "instructionLabel": "What buyers should do",
       "instructionPlaceholder": "Stop using it and return it to the shop",
-      "declareWarning": "We do not know which batch sits on each seller's shelf, so sales stop for the item as a whole. Batch numbers go into the notice your buyers receive.",
+      "declareWarning": "Sellers who keep batches lose only the recalled ones. Where we cannot tell which batch is on the shelf, sales of the item stop for that seller as a whole. Batch numbers go into the notice your buyers receive.",
       "declareButton": "Declare the recall",
       "discontinuedHeading": "No longer produced",
       "discontinuedIntro": "Says that production has ended. Sellers keep selling their remaining stock — that is lawful, and we do not take their goods away.",
@@ -5709,7 +5727,11 @@
         "discontinue_cleared": "Marked as still in production.",
         "replaced": "The newer model is now linked.",
         "replacement_cleared": "The link is removed."
-      }
+      },
+      "ownLotsHint": "Tap your own batches, or type codes separated by commas. We match them to sellers' batches by code, so the code must be the one printed on the packaging.",
+      "ownLotQty": "{qty} in stock",
+      "codesCount": "Batches to recall: {count}",
+      "codesNone": "No batch listed yet."
     },
     "recallNotice": {
       "heading": "The manufacturer has recalled this item",
@@ -5730,7 +5752,9 @@
         "recall_blocks": "The manufacturer blocked sales: only lifting the recall brings your price back.",
         "offer_not_found": "You have no price for this item.",
         "failed": "Could not save. Try again."
-      }
+      },
+      "lotsHeld": "Your price stays on the shelf, but these batches of yours are recalled — they cannot be sold. Follow the manufacturer's instruction.",
+      "lotQty": "{qty} in stock"
     },
     "rubricHint": "Section › direction › style. Picking a direction loads the field template the directory keeps for it, and fills in the catalogue category.",
     "rubricSearch": "Search a direction — for example “yoga”",
@@ -6699,7 +6723,8 @@
     "lotsHeading": "Batches",
     "lotsNote": "Expired stock is not sold and is not counted as availability — write it off with an issue or a correction. Incoming stock names its batch by code: a new code starts a new batch.",
     "lotPick": "Choose a batch",
-    "lotNeededHint": "This product is tracked by batch — choose which batch the movement takes."
+    "lotNeededHint": "This product is tracked by batch — choose which batch the movement takes.",
+    "lotRecalled": "recalled by the manufacturer"
   },
   "loyalty": {
     "heading": "Cashback",
@@ -7997,7 +8022,8 @@
       "shelf_required": "Goods leave a shelf — choose one.",
       "too_many_lines": "Too many lines in one receipt.",
       "unauth": "Please sign in again.",
-      "warehouse_unknown": "That shelf is not available."
+      "warehouse_unknown": "That shelf is not available.",
+      "lot_recalled": "This batch was recalled by the manufacturer and cannot be sold. Pick another batch."
     },
     "openCustomer": "Customer card",
     "payAddress": "Receiving address",
@@ -8014,7 +8040,8 @@
     "lotQty": "{qty} left",
     "lotExpires": "best before {date}",
     "lotExpired": "expired {date}",
-    "lotNone": "No batches of this product on the shelf yet. Record a receipt with a batch on the Warehouses page first."
+    "lotNone": "No batches of this product on the shelf yet. Record a receipt with a batch on the Warehouses page first.",
+    "lotRecalled": "recalled"
   },
   "receipt": {
     "title": "Receipt",

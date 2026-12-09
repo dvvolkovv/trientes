@@ -163,6 +163,7 @@ export type SaleReason =
   | "lot_required"
   | "lot_unknown"
   | "lot_expired"
+  | "lot_recalled"
   | "lot_insufficient"
   | "daily_limit";
 
@@ -294,7 +295,11 @@ export function validateSale(
       if (!lot) return { ok: false, reason: "lot_unknown" };
       // Просроченная партия наличием не является: остаток, который нельзя продать, мы
       // не продаём (прецедент EH — лицензия гасит продажу).
-      if (lotState(lot, ctx.at ?? new Date()) === "expired") return { ok: false, reason: "lot_expired" };
+      const st = lotState(lot, ctx.at ?? new Date());
+      // Отозванную партию и просроченную отвергаем **разными словами**: кассир должен
+      // понять, что делать с коробкой в руках (правило BG).
+      if (st === "recalled") return { ok: false, reason: "lot_recalled" };
+      if (st === "expired") return { ok: false, reason: "lot_expired" };
       if (lot.qty < qty) return { ok: false, reason: "lot_insufficient" };
     }
 

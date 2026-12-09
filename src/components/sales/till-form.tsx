@@ -59,7 +59,14 @@ export type TillItem = {
 };
 
 /** Партия на полке: касса видит код, срок и остаток именно этой партии (слайс EY). */
-export type TillLot = { lotId: string; code: string; expiresAt: Date | null; qty: number };
+export type TillLot = {
+  lotId: string;
+  code: string;
+  expiresAt: Date | null;
+  qty: number;
+  /** Отозвана производителем (слайс EZ): видна и отключена со своими словами. */
+  recallId: string | null;
+};
 
 /** Полка кассы. `country` решает, по каким условиям продаём (ТЗ WPP 12.5, слайс EI). */
 export type TillShelf = { id: string; name: string; pointName: string | null; country: string | null };
@@ -230,7 +237,13 @@ export function TillForm({
     // Партия с ближайшим сроком подставляется сама (FEFO): сервер считает тем же
     // правилом, браузер только показывает выбор. Просроченная не подставляется.
     const pick = pickFefo(
-      lotsOf(productId).map((l) => ({ lotId: l.lotId, code: l.code, expiresAt: l.expiresAt, qty: l.qty })),
+      lotsOf(productId).map((l) => ({
+        lotId: l.lotId,
+        code: l.code,
+        expiresAt: l.expiresAt,
+        qty: l.qty,
+        recallId: l.recallId,
+      })),
     );
     setLines((prev) => [...prev, { productId, qty: "1", price: "", lotId: pick?.lotId ?? "" }]);
     setQuery("");
@@ -441,13 +454,20 @@ export function TillForm({
                     >
                       <option value="">{t("lotPick")}</option>
                       {lotsOf(item.productId).map((lot) => {
-                        const state = lotState({ expiresAt: lot.expiresAt });
+                        const state = lotState({ expiresAt: lot.expiresAt, recallId: lot.recallId });
                         return (
-                          <option key={lot.lotId} value={lot.lotId} disabled={state === "expired"}>
+                          <option
+                            key={lot.lotId}
+                            value={lot.lotId}
+                            disabled={state === "expired" || state === "recalled"}
+                          >
                             {lot.code}
                             {" · "}
                             {t("lotQty", { qty: lot.qty })}
-                            {lot.expiresAt
+                            {/* Отозванная партия названа отзывом, а не сроком: «просрочена»
+                                и «отозвана производителем» — разные вещи (правило BG). */}
+                            {state === "recalled" ? ` · ${t("lotRecalled")}` : null}
+                            {lot.expiresAt && state !== "recalled"
                               ? ` · ${
                                   state === "expired"
                                     ? t("lotExpired", { date: lot.expiresAt.toLocaleDateString(locale) })

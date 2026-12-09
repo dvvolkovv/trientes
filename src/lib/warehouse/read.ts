@@ -114,7 +114,7 @@ export async function readWarehouseStock(warehouseId: string): Promise<StockRow[
       productId: true,
       qty: true,
       product: { select: { slug: true, name: true, brand: true, photos: true } },
-      lot: { select: { id: true, code: true, expiresAt: true } },
+      lot: { select: { id: true, code: true, expiresAt: true, recallId: true } },
     },
   });
   return rows.map((r) => ({
@@ -127,7 +127,9 @@ export async function readWarehouseStock(warehouseId: string): Promise<StockRow[
     lotId: r.lot?.id ?? null,
     lotCode: r.lot?.code ?? null,
     lotExpiresAt: r.lot?.expiresAt ?? null,
-    lotState: lotState({ expiresAt: r.lot?.expiresAt ?? null }),
+    // Отозванная партия названа своим состоянием, а не «просроченной»: списывают её по
+    // инструкции производителя, и подпись обязана говорить именно это (правило BG).
+    lotState: lotState({ expiresAt: r.lot?.expiresAt ?? null, recallId: r.lot?.recallId ?? null }),
   }));
 }
 
@@ -149,6 +151,8 @@ export async function readCompanyLots(
     producedAt: Date | null;
     note: string | null;
     archived: boolean;
+    /** Отозвана производителем (слайс EZ): продавец её списывает и возвращает по инструкции. */
+    recalled: boolean;
     state: LotState;
     stock: Record<string, number>;
     total: number;
@@ -166,6 +170,7 @@ export async function readCompanyLots(
       producedAt: true,
       note: true,
       archivedAt: true,
+      recallId: true,
       product: { select: { name: true } },
       balances: { select: { warehouseId: true, qty: true } },
     },
@@ -182,7 +187,8 @@ export async function readCompanyLots(
       producedAt: l.producedAt,
       note: l.note,
       archived: Boolean(l.archivedAt),
-      state: lotState({ expiresAt: l.expiresAt }),
+      recalled: Boolean(l.recallId),
+      state: lotState({ expiresAt: l.expiresAt, recallId: l.recallId }),
       stock,
       total: Object.values(stock).reduce((a, b) => a + b, 0),
     };

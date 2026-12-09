@@ -4279,6 +4279,22 @@
       "lifted": {
         "subject": "Stiahnutie zrušené: {name}",
         "body": "Výrobca zrušil stiahnutie {name}. Môžete ho opäť predávať."
+      },
+      "recall_seller_lots": {
+        "subject": "Stiahnutie: šarže {name} sú stiahnuté",
+        "body": "Výrobca stiahol šarže {name}. Šarže, ktoré držíte a boli stiahnuté: {lots}. Dôvod: {reason}. Pokyny pre kupujúcich: {instruction}\n\nVaša cena zostáva na poličke — skladom nie sú len tieto šarže. Odpíšte ich a riaďte sa pokynmi"
+      },
+      "recall_seller_untouched": {
+        "subject": "Upozornenie na stiahnutie: {name}",
+        "body": "Výrobca stiahol šarže {name}. Šarže: {batches}. Dôvod: {reason}. Pokyny pre kupujúcich: {instruction}\n\nŽiadna z vašich šarží sa nezhoduje, takže vaša cena zostáva na poličke. Skontrolujte prosím sami kódy na obale — my vidíme naše záznamy, vy vidíte krabice"
+      },
+      "buyer_lot": {
+        "subject": "Upozornenie na stiahnutie: váš {name}",
+        "body": "Výrobca stiahol šaržu, ktorú ste kúpili: {lot}. Položka: {name}. Dôvod: {reason}.\n\nČo robiť: {instruction}\n\nToto dostávate, pretože šarža na vašom doklade je jednou zo stiahnutých"
+      },
+      "buyer_unknown_lot": {
+        "subject": "Upozornenie na stiahnutie: {name}",
+        "body": "Výrobca stiahol niektoré šarže {name}: {batches}. Dôvod: {reason}.\n\nČo robiť: {instruction}\n\nNa vašom doklade nie je uvedené, ktorú šaržu ste dostali, preto si porovnajte kód na obale. Toto dostávate, pretože ste túto položku kúpili na Trientes"
       }
     },
     "courses": {
@@ -4987,7 +5003,9 @@
         "DISCONTINUED": "Nevyrába sa",
         "REPLACED": "Existuje novší model"
       },
-      "recallSalesBlocked": "Predaj je všade zablokovaný, kým výrobca nezruší stiahnutie. Čísla šarží sú vytlačené na obale — porovnajte si ich sami."
+      "recallSalesBlocked": "Predaj je všade zablokovaný, kým výrobca nezruší stiahnutie. Čísla šarží sú vytlačené na obale — porovnajte si ich sami.",
+      "recallBatchesStopped": "Stiahnuté sú iba uvedené šarže. Predajcovia, ktorí ich majú, ich nesmú predávať; predajcovia, ktorí nevedia určiť, ktorú šaržu majú na pulte, predaj tejto položky úplne zastavili. Čísla šarží sú vytlačené na obale — porovnajte si ich sami.",
+      "recallBatchesBlocked": "Uvedené šarže sa nesmú nikde predávať, kým výrobca stiahnutie nezruší. Čísla šarží sú vytlačené na obale — porovnajte si ich sami."
     },
     "lifecycleModerator": {
       "title": "Životný cyklus — pre moderátorov",
@@ -5642,8 +5660,8 @@
     "importLink": "Hromadné nahratie",
     "lifecycle": {
       "heading": "Životný cyklus a stiahnutie",
-      "intro": "Iba vy, ako výrobca, ktorý vlastní tento pas, to môžete uviesť. Ukončenie výroby nebráni nikomu predávať zostávajúce zásoby; stiahnutie zastaví predaj všade.",
-      "introModerator": "Tento pas nemá výrobcu, preto to platforma uvádza takto. Ukončenie výroby nebráni nikomu predávať zostávajúce zásoby; stiahnutie z trhu zastaví predaj všade",
+      "intro": "Iba vy, ako výrobca, ktorý vlastní tento pas, to môžete povedať. Ukončenie výroby nezastaví nikoho v predaji zostávajúcich zásob. Stiahnutie z trhu zastaví uvedené šarže — a tam, kde predajca nevie určiť, ktorá šarža je na pulte, zastaví predaj tejto položky ako celku.",
+      "introModerator": "Tento pas nemá výrobcu, preto to namiesto neho hovorí platforma. Ukončenie výroby nezastaví nikoho v predaji zostávajúcich zásob. Stiahnutie z trhu zastaví uvedené šarže — a tam, kde predajca nevie určiť, ktorá šarža je na pulte, zastaví predaj tejto položky ako celku.",
       "activeWithdraw": "Stiahnutie aktívne: stiahnuté z predaja",
       "activeBlock": "Stiahnutie aktívne: predaj zablokovaný",
       "allBatches": "Všetky šarže",
@@ -5651,7 +5669,7 @@
       "liftReasonPlaceholder": "Príčina odstránená, šarže zničené, planý poplach…",
       "liftButton": "Zrušiť stiahnutie",
       "declareHeading": "Stiahnutie šarže",
-      "declareIntro": "Predajcovia okamžite prestanú predávať a kupujúci tejto položky dostanú vaše pokyny.",
+      "declareIntro": "Predajcovia, ktorí majú uvedené šarže, ich okamžite prestanú predávať a kupujúci, ktorých doklad uvádza jednu z týchto šarží, dostanú vašu inštrukciu.",
       "modeLabel": "Vplyv na predaj",
       "mode": {
         "WITHDRAW": "Stiahnuť z predaja",
@@ -5671,7 +5689,7 @@
       "reasonLabel": "Čo je problém",
       "instructionLabel": "Čo majú urobiť kupujúci",
       "instructionPlaceholder": "Prestaňte ho používať a vráťte ho do obchodu",
-      "declareWarning": "Nevieme, ktorá šarža je u ktorého predajcu na sklade, preto sa predaj zastaví pre položku ako celok. Čísla šarží sa uvedú v oznámení, ktoré dostanú vaši kupujúci.",
+      "declareWarning": "Predajcovia, ktorí vedú šarže, prídu iba o tie stiahnuté. Tam, kde nevieme určiť, ktorá šarža je na pulte, sa predaj položky u daného predajcu zastaví ako celok. Čísla šarží uvádzame v oznámení, ktoré dostanú vaši kupujúci.",
       "declareButton": "Vyhlásiť stiahnutie z trhu",
       "discontinuedHeading": "Už sa nevyrába",
       "discontinuedIntro": "Uvedie, že výroba sa skončila. Predajcovia ďalej predávajú zvyšné zásoby — je to zákonné a tovar im neberieme.",
@@ -5709,7 +5727,11 @@
         "discontinue_cleared": "Označené ako stále sa vyrába.",
         "replaced": "Novší model je teraz prepojený.",
         "replacement_cleared": "Prepojenie odstránené."
-      }
+      },
+      "ownLotsHint": "Ťuknite na svoje šarže alebo zadajte kódy oddelené čiarkami. Párujeme ich so šaržami predajcov podľa kódu, preto kód musí byť ten, ktorý je vytlačený na obale.",
+      "ownLotQty": "{qty} na sklade",
+      "codesCount": "Šarže na stiahnutie: {count}",
+      "codesNone": "Zatiaľ nie je uvedená žiadna šarža."
     },
     "recallNotice": {
       "heading": "Výrobca stiahol túto položku z trhu",
@@ -5730,7 +5752,9 @@
         "recall_blocks": "Výrobca zablokoval predaj: vaša cena sa vráti až po zrušení stiahnutia.",
         "offer_not_found": "Pre túto položku nemáte cenu.",
         "failed": "Nepodarilo sa uložiť. Skúste znova."
-      }
+      },
+      "lotsHeld": "Vaša cena ostáva na pulte, ale tieto vaše šarže sú stiahnuté — nesmú sa predávať. Postupujte podľa pokynov výrobcu.",
+      "lotQty": "{qty} na sklade"
     },
     "rubricHint": "Sekcia › smer › štýl. Výber smeru načíta šablónu polí, ktorú preň adresár uchováva, a vyplní kategóriu katalógu",
     "rubricSearch": "Hľadajte smer — napríklad „joga“",
@@ -6699,7 +6723,8 @@
     "lotsHeading": "Šarže",
     "lotsNote": "Expirovaný tovar sa nepredáva a nezapočítava do dostupnosti — odpíšte ho výdajom alebo opravou. Pri príjme zásob sa dávka označí kódom: nový kód zakladá novú dávku.",
     "lotPick": "Vyberte šaržu",
-    "lotNeededHint": "Tento produkt sa sleduje podľa šarží — vyberte, z ktorej šarže sa pohyb uskutoční"
+    "lotNeededHint": "Tento produkt sa sleduje podľa šarží — vyberte, z ktorej šarže sa pohyb uskutoční",
+    "lotRecalled": "stiahnuté výrobcom"
   },
   "loyalty": {
     "heading": "Cashback",
@@ -7997,7 +8022,8 @@
       "shelf_required": "Tovar odchádza z police — vyberte policu.",
       "too_many_lines": "Príliš veľa položiek v jednej účtenke.",
       "unauth": "Prosím, prihláste sa znova.",
-      "warehouse_unknown": "Táto polica nie je dostupná."
+      "warehouse_unknown": "Táto polica nie je dostupná.",
+      "lot_recalled": "Táto šarža bola stiahnutá výrobcom a nemožno ju predať. Vyberte inú šaržu"
     },
     "openCustomer": "Karta zákazníka",
     "payAddress": "Prijímacia adresa",
@@ -8014,7 +8040,8 @@
     "lotQty": "zostáva {qty}",
     "lotExpires": "minimálna trvanlivosť do {date}",
     "lotExpired": "po minimálnej trvanlivosti od {date}",
-    "lotNone": "Na poličke zatiaľ nie sú žiadne šarže tohto produktu. Najprv zaevidujte príjem so šaržou na stránke Sklady"
+    "lotNone": "Na poličke zatiaľ nie sú žiadne šarže tohto produktu. Najprv zaevidujte príjem so šaržou na stránke Sklady",
+    "lotRecalled": "stiahnutá"
   },
   "receipt": {
     "title": "Účtenka",

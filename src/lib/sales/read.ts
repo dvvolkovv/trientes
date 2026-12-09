@@ -260,6 +260,10 @@ export async function readTillProducts(
         code: l.code,
         expiresAt: l.expiresAt,
         qty: l.qty,
+        // Отозванная партия кассе видна и отключена со своими словами: «просрочена» и
+        // «отозвана производителем» — разные вещи (правило BG). Поле то же, что читает
+        // `lotState` на сервере: иначе браузер отключал бы, а проверка пропускала.
+        recallId: l.recallId,
       })),
       byCountry,
     };
@@ -303,7 +307,9 @@ export async function readShelfStock(
 export async function readShelfLots(
   companyId: string,
   shelfIds: readonly string[],
-): Promise<Record<string, Record<string, { lotId: string; code: string; expiresAt: Date | null; qty: number }[]>>> {
+): Promise<
+  Record<string, Record<string, { lotId: string; code: string; expiresAt: Date | null; qty: number; recallId: string | null }[]>>
+> {
   if (shelfIds.length === 0) return {};
   // stock-all: просроченные партии кассе отдаются тоже и помечены сроком — продавец
   // должен видеть, что они есть, и списать их, а не удивляться пропавшему остатку.
@@ -320,11 +326,14 @@ export async function readShelfLots(
       warehouseId: true,
       productId: true,
       qty: true,
-      lot: { select: { id: true, code: true, expiresAt: true } },
+      lot: { select: { id: true, code: true, expiresAt: true, recallId: true } },
     },
     take: 2000,
   });
-  const out: Record<string, Record<string, { lotId: string; code: string; expiresAt: Date | null; qty: number }[]>> = {};
+  const out: Record<
+    string,
+    Record<string, { lotId: string; code: string; expiresAt: Date | null; qty: number; recallId: string | null }[]>
+  > = {};
   for (const r of rows) {
     if (!r.lot) continue;
     out[r.warehouseId] ??= {};
@@ -333,6 +342,7 @@ export async function readShelfLots(
       lotId: r.lot.id,
       code: r.lot.code,
       expiresAt: r.lot.expiresAt,
+      recallId: r.lot.recallId,
       qty: Number(r.qty),
     });
   }

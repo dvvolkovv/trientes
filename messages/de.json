@@ -4279,6 +4279,22 @@
       "lifted": {
         "subject": "Rückruf aufgehoben: {name}",
         "body": "Der Hersteller hat den Rückruf für {name} aufgehoben. Du kannst es wieder verkaufen."
+      },
+      "recall_seller_lots": {
+        "subject": "Rückruf: Chargen von {name} werden zurückgerufen",
+        "body": "Der Hersteller hat Chargen von {name} zurückgerufen. Zurückgerufene Chargen in Ihrem Bestand: {lots}. Grund: {reason}. Anweisung für Käufer: {instruction}\n\nIhr Preis bleibt im Regal — nur diese Chargen sind nicht auf Lager. Schreiben Sie sie ab und befolgen Sie die Anweisung."
+      },
+      "recall_seller_untouched": {
+        "subject": "Rückrufhinweis: {name}",
+        "body": "Der Hersteller hat Chargen von {name} zurückgerufen. Chargen: {batches}. Grund: {reason}. Anweisung für Käufer: {instruction}\n\nKeine Ihrer Chargen ist betroffen, daher bleibt Ihr Preis am Regal. Bitte prüfen Sie die Codes auf der Verpackung selbst — wir sehen unsere Unterlagen, Sie sehen die Schachteln"
+      },
+      "buyer_lot": {
+        "subject": "Rückrufhinweis: Ihr {name}",
+        "body": "Der Hersteller hat die von Ihnen gekaufte Charge zurückgerufen: {lot}. Artikel: {name}. Grund: {reason}.\n\nWas zu tun ist: {instruction}\n\nSie erhalten dies, weil die Charge auf Ihrem Beleg zu den zurückgerufenen gehört."
+      },
+      "buyer_unknown_lot": {
+        "subject": "Rückrufhinweis: {name}",
+        "body": "Der Hersteller hat einige Chargen von {name} zurückgerufen: {batches}. Grund: {reason}.\n\nWas zu tun ist: {instruction}\n\nAuf Ihrem Beleg steht nicht, welche Charge Sie erhalten haben, daher vergleichen Sie bitte den Code auf der Verpackung. Sie erhalten dies, weil Sie diesen Artikel auf Trientes gekauft haben."
       }
     },
     "courses": {
@@ -4987,7 +5003,9 @@
         "DISCONTINUED": "Eingestellt",
         "REPLACED": "Neueres Modell vorhanden"
       },
-      "recallSalesBlocked": "Der Verkauf ist überall blockiert, bis der Hersteller den Rückruf aufhebt. Chargennummern sind auf der Verpackung aufgedruckt — vergleichen Sie selbst."
+      "recallSalesBlocked": "Der Verkauf ist überall blockiert, bis der Hersteller den Rückruf aufhebt. Chargennummern sind auf der Verpackung aufgedruckt — vergleichen Sie selbst.",
+      "recallBatchesStopped": "Nur die aufgeführten Chargen werden zurückgerufen. Verkäufer, die sie vorrätig haben, dürfen sie nicht verkaufen; Verkäufer, die nicht feststellen können, welche Charge in ihrem Regal liegt, haben den Verkauf dieses Artikels ganz eingestellt. Die Chargennummern sind auf der Verpackung aufgedruckt — vergleichen Sie sie selbst.",
+      "recallBatchesBlocked": "Die aufgeführten Chargen dürfen nirgendwo verkauft werden, bis der Hersteller den Rückruf aufhebt. Die Chargennummern sind auf der Verpackung aufgedruckt — vergleichen Sie sie selbst."
     },
     "lifecycleModerator": {
       "title": "Lebenszyklus — für Moderatoren",
@@ -5642,8 +5660,8 @@
     "importLink": "Massen-Upload",
     "lifecycle": {
       "heading": "Lebenszyklus und Rückruf",
-      "intro": "Nur Sie, als Hersteller, der diesen Pass besitzt, können dies festlegen. Eine Einstellung hindert niemanden am Verkauf von Restbeständen; ein Rückruf stoppt den Verkauf überall.",
-      "introModerator": "Dieser Pass hat keinen Hersteller, daher zeigt die Plattform stattdessen dies an. Die Einstellung des Produkts hindert niemanden daran, verbleibende Bestände zu verkaufen; ein Rückruf stoppt den Verkauf überall.",
+      "intro": "Nur Sie, als der Hersteller, dem dieser Pass gehört, können dies sagen. Die Einstellung der Produktion hindert niemanden daran, Restbestände zu verkaufen. Ein Rückruf stoppt die aufgeführten Chargen — und, wenn ein Verkäufer nicht sagen kann, welche Charge im Regal liegt, den Verkauf des gesamten Artikels durch diesen Verkäufer.",
+      "introModerator": "Dieser Pass hat keinen Hersteller, daher sagt dies stattdessen die Plattform. Die Einstellung der Produktion hindert niemanden daran, Restbestände zu verkaufen. Ein Rückruf stoppt die aufgeführten Chargen — und, wenn ein Verkäufer nicht sagen kann, welche Charge im Regal liegt, den Verkauf des gesamten Artikels durch diesen Verkäufer.",
       "activeWithdraw": "Rückruf aktiv: aus dem Verkauf genommen",
       "activeBlock": "Rückruf aktiv: Verkauf blockiert",
       "allBatches": "Alle Chargen",
@@ -5651,7 +5669,7 @@
       "liftReasonPlaceholder": "Ursache behoben, Chargen vernichtet, Fehlalarm…",
       "liftButton": "Rückruf aufheben",
       "declareHeading": "Chargenrückruf",
-      "declareIntro": "Händler stellen den Verkauf sofort ein und Käufer dieses Artikels erhalten Ihre Anweisung.",
+      "declareIntro": "Verkäufer, die die aufgeführten Chargen halten, stellen den Verkauf sofort ein, und Käufer, deren Beleg eine dieser Chargen nennt, erhalten Ihre Anweisung.",
       "modeLabel": "Auswirkung auf den Verkauf",
       "mode": {
         "WITHDRAW": "Aus dem Verkauf nehmen",
@@ -5671,7 +5689,7 @@
       "reasonLabel": "Was ist das Problem",
       "instructionLabel": "Was Käufer tun sollen",
       "instructionPlaceholder": "Nicht weiter verwenden und in das Geschäft zurückbringen",
-      "declareWarning": "Wir wissen nicht, welche Charge bei welchem Händler im Regal steht, daher wird der Verkauf des Artikels insgesamt gestoppt. Die Chargennummern erscheinen in der Mitteilung, die Ihre Käufer erhalten.",
+      "declareWarning": "Verkäufer, die Chargen führen, verlieren nur die zurückgerufenen. Wo wir nicht feststellen können, welche Charge im Regal liegt, wird der Verkauf des Artikels für diesen Verkäufer insgesamt gestoppt. Die Chargennummern werden in die Benachrichtigung aufgenommen, die Ihre Käufer erhalten.",
       "declareButton": "Den Rückruf erklären",
       "discontinuedHeading": "Nicht mehr produziert",
       "discontinuedIntro": "Besagt, dass die Produktion beendet ist. Händler verkaufen ihre Restbestände weiter — das ist rechtmäßig, und wir nehmen ihnen die Ware nicht weg.",
@@ -5709,7 +5727,11 @@
         "discontinue_cleared": "Als weiterhin in Produktion markiert.",
         "replaced": "Das neuere Modell ist jetzt verlinkt.",
         "replacement_cleared": "Der Link wurde entfernt."
-      }
+      },
+      "ownLotsHint": "Tippen Sie Ihre eigenen Chargen an, oder geben Sie Codes durch Kommas getrennt ein. Wir gleichen sie anhand des Codes mit den Chargen der Verkäufer ab, daher muss der Code der auf der Verpackung aufgedruckte sein.",
+      "ownLotQty": "{qty} auf Lager",
+      "codesCount": "Zurückzurufende Chargen: {count}",
+      "codesNone": "Noch keine Charge aufgeführt."
     },
     "recallNotice": {
       "heading": "Der Hersteller hat diesen Artikel zurückgerufen",
@@ -5730,7 +5752,9 @@
         "recall_blocks": "Der Hersteller hat den Verkauf gesperrt: Nur das Aufheben des Rückrufs stellt Ihren Preis wieder her.",
         "offer_not_found": "Sie haben keinen Preis für diesen Artikel.",
         "failed": "Konnte nicht gespeichert werden. Versuchen Sie es erneut."
-      }
+      },
+      "lotsHeld": "Ihr Preis bleibt im Regal, aber diese Ihrer Chargen sind zurückgerufen — sie dürfen nicht verkauft werden. Befolgen Sie die Anweisung des Herstellers.",
+      "lotQty": "{qty} auf Lager"
     },
     "rubricHint": "Rubrik › Richtung › Stil. Die Auswahl einer Richtung lädt die Feldvorlage, die das Verzeichnis dafür bereithält, und füllt die Katalogkategorie aus.",
     "rubricSearch": "Suche nach einer Richtung — zum Beispiel “yoga”",
@@ -6699,7 +6723,8 @@
     "lotsHeading": "Chargen",
     "lotsNote": "Abgelaufener Bestand wird nicht verkauft und nicht als Verfügbarkeit gezählt — buchen Sie ihn per Ausgabe oder Korrektur aus. Eingehender Bestand kennzeichnet seine Charge per Code: Ein neuer Code startet eine neue Charge.",
     "lotPick": "Charge auswählen",
-    "lotNeededHint": "Dieses Produkt wird nach Chargen verfolgt — wähle, auf welche Charge sich die Bewegung bezieht"
+    "lotNeededHint": "Dieses Produkt wird nach Chargen verfolgt — wähle, auf welche Charge sich die Bewegung bezieht",
+    "lotRecalled": "vom Hersteller zurückgerufen"
   },
   "loyalty": {
     "heading": "Cashback",
@@ -7997,7 +8022,8 @@
       "shelf_required": "Waren verlassen ein Regal — wählen Sie eines.",
       "too_many_lines": "Zu viele Positionen in einem Beleg.",
       "unauth": "Bitte melde dich erneut an.",
-      "warehouse_unknown": "Dieses Regal ist nicht verfügbar."
+      "warehouse_unknown": "Dieses Regal ist nicht verfügbar.",
+      "lot_recalled": "Diese Charge wurde vom Hersteller zurückgerufen und darf nicht verkauft werden. Wähle eine andere Charge."
     },
     "openCustomer": "Kundenkarte",
     "payAddress": "Empfangsadresse",
@@ -8014,7 +8040,8 @@
     "lotQty": "{qty} übrig",
     "lotExpires": "mindestens haltbar bis {date}",
     "lotExpired": "abgelaufen am {date}",
-    "lotNone": "Von diesem Produkt liegen noch keine Chargen im Regal. Erfasse zuerst einen Wareneingang mit Charge auf der Seite Lager."
+    "lotNone": "Von diesem Produkt liegen noch keine Chargen im Regal. Erfasse zuerst einen Wareneingang mit Charge auf der Seite Lager.",
+    "lotRecalled": "zurückgerufen"
   },
   "receipt": {
     "title": "Beleg",

@@ -30,6 +30,9 @@ export const REASON_MAX = 2000;
 export const BATCHES_MAX = 500;
 export const NOTE_MAX = 500;
 
+/** Кодов партий в одном отзыве. Сторож, а не норма: перечисляют руками. */
+export const MAX_RECALL_CODES = 100;
+
 export type RecallInput = {
   mode: string;
   scope: string;
@@ -41,10 +44,45 @@ export type RecallInput = {
 export type RecallValue = {
   mode: RecallMode;
   scope: RecallScope;
+  /**
+   * Коды отозванных партий — **источник** сопоставления (слайс EZ). Пусто при `scope = ALL`.
+   */
+  codes: string[];
+  /**
+   * Та же строка для печати покупателю — **производная** от кодов, а не второе поле ввода:
+   * у факта один автор (прецеденты `lotKey` EY и выводимого адреса BM).
+   */
   batches: string | null;
   reason: string;
   instruction: string;
 };
+
+/**
+ * Разбор перечня партий, набранного человеком: запятые, точки с запятой и переносы строк.
+ * Повторы снимаются **без учёта регистра** — тем же правилом, которым `ensureLot` узнаёт
+ * партию при приёмке (EY): «L-11» и «l-11» это одна партия, а не две.
+ */
+export function parseBatchCodes(raw: string | null | undefined): string[] {
+  const out: string[] = [];
+  const seen = new Set<string>();
+  for (const part of (raw ?? "").split(/[,;\n\r]+/)) {
+    const code = part.trim().replace(/\s+/g, " ");
+    if (!code) continue;
+    const key = code.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(code.slice(0, 40));
+    if (out.length >= MAX_RECALL_CODES) break;
+  }
+  return out;
+}
+
+/** Попадает ли код партии продавца в перечень отозванных. Сравнение без учёта регистра. */
+export function lotCodeRecalled(code: string | null | undefined, codes: readonly string[]): boolean {
+  if (!code) return false;
+  const key = code.trim().toLowerCase();
+  return codes.some((c) => c.trim().toLowerCase() === key);
+}
 
 export type RecallParse =
   | { ok: true; value: RecallValue }
@@ -59,8 +97,8 @@ export type RecallParse =
 export function parseRecall(input: RecallInput): RecallParse {
   if (!isRecallMode(input.mode)) return { ok: false, reason: "mode_invalid" };
   if (!isRecallScope(input.scope)) return { ok: false, reason: "scope_invalid" };
-  const batches = (input.batches ?? "").trim();
-  if (input.scope === "BATCHES" && batches.length < 1) return { ok: false, reason: "batches_required" };
+  const codes = input.scope === "BATCHES" ? parseBatchCodes(input.batches) : [];
+  if (input.scope === "BATCHES" && codes.length === 0) return { ok: false, reason: "batches_required" };
   const reason = input.reason.trim();
   if (reason.length < REASON_MIN) return { ok: false, reason: "reason_required" };
   const instruction = input.instruction.trim();
@@ -70,8 +108,9 @@ export function parseRecall(input: RecallInput): RecallParse {
     value: {
       mode: input.mode,
       scope: input.scope,
+      codes,
       // При «всех выпусках» строка партий не хранится: она противоречила бы области.
-      batches: input.scope === "BATCHES" ? batches.slice(0, BATCHES_MAX) : null,
+      batches: codes.length > 0 ? codes.join(", ").slice(0, BATCHES_MAX) : null,
       reason: reason.slice(0, REASON_MAX),
       instruction: instruction.slice(0, REASON_MAX),
     },
@@ -164,3 +203,30 @@ export function canDeclareRecall(product: { recallActiveAt: Date | null }): bool
 
 /** Потолок оповещения покупателей за одно объявление: больше — назовём числом, а не умолчим. */
 export const MAX_BUYER_NOTICES = 500;
+
+/**
+ * Что гасить у одного продавца (слайс EZ). **Адресно гасим, когда знаем; не знаем — гасим
+ * целиком:**
+ *
+ * - `ALL` — отозваны все выпуски, значит весь hold предложения (поведение DV);
+ * - продавец партий не ведёт — мы не знаем, какая партия у него на полке, и оставить
+ *   торговлю значило бы **утверждать**, что она другая;
+ * - есть остаток без партии с количеством > 0 — то же основание (наследие до включения
+ *   учёта всё равно лежит на полке);
+ * - иначе — гасим только совпавшие партии, предложение живо.
+ *
+ * Правило чистое, потому что его читают и дверь отзыва, и приёмка партии, и экран
+ * продавца: вторая копия разошлась бы с первой (урок BX о двух сборках одной витрины).
+ */
+export type SellerRecallHold = "offer" | "lots";
+
+export function sellerRecallHold(
+  scope: RecallScope,
+  offer: { lotTracking: boolean },
+  rows: readonly { lotId: string | null; qty: number }[],
+): SellerRecallHold {
+  if (scope === "ALL") return "offer";
+  if (!offer.lotTracking) return "offer";
+  if (rows.some((r) => !r.lotId && r.qty > 0)) return "offer";
+  return "lots";
+}

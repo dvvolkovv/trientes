@@ -9,6 +9,7 @@
  */
 import { prisma } from "@/lib/prisma";
 import { expirySnapshot, validateLot, type LotReason } from "@/lib/warehouse/lots";
+import { flagLotIfRecalled } from "@/lib/products/recall-apply";
 
 export type LotWriteOk = { ok: true; id: string; code: string; created: boolean };
 export type LotWriteFail = { ok: false; reason: LotReason | "product_unknown" };
@@ -70,6 +71,10 @@ export async function ensureLot(input: {
     },
     select: { id: true, code: true },
   });
+  // Приёмка партии с отозванным кодом: пометить сразу (слайс EZ). Иначе продавец,
+  // принявший коробку после объявления, торговал бы отозванным — отзыв обходился бы
+  // новым приходом (дефект того класса, который живой прогон DV нашёл у новой цены).
+  await flagLotIfRecalled({ id: created.id, productId: input.productId, code: created.code });
   return { ok: true, id: created.id, code: created.code, created: true };
 }
 
@@ -106,6 +111,8 @@ export async function updateLot(input: {
       where: { id: lot.id },
       data: { expiresAt: v.value.expiresAt, producedAt: v.value.producedAt, note: v.value.note },
     });
+    // stock-all: снимок срока ставится **этим** строкам, и отбор по наличию здесь был бы
+    // отбором по тому, что мы меняем (просроченная строка как раз и выпала бы из него).
     await tx.stockBalance.updateMany({
       where: { lotId: lot.id },
       data: { expiresAt: expirySnapshot(v.value.expiresAt) },

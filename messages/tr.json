@@ -4279,6 +4279,22 @@
       "lifted": {
         "subject": "Geri çağırma kaldırıldı: {name}",
         "body": "Üretici {name} üzerindeki geri çağırmayı kaldırdı. Yeniden satabilirsiniz."
+      },
+      "recall_seller_lots": {
+        "subject": "Geri çağırma: {name} partileri geri çağrıldı",
+        "body": "Üretici {name} partilerini geri çağırdı. Elinizde bulunan geri çağrılan partiler: {lots}. Neden: {reason}. Alıcılar için talimat: {instruction}\n\nFiyatınız rafta kalır — yalnızca bu partiler stok dışıdır. Stoktan düşüp talimatı izleyin."
+      },
+      "recall_seller_untouched": {
+        "subject": "Geri çağırma bildirimi: {name}",
+        "body": "Üretici {name} partilerini geri çağırdı. Partiler: {batches}. Neden: {reason}. Alıcılar için talimat: {instruction}\n\nSizdeki partilerin hiçbiri eşleşmiyor; bu nedenle fiyatınız rafta kalır. Lütfen ambalaj üzerindeki kodları kendiniz kontrol edin — biz kayıtlarımızı görüyoruz, siz kutuları görüyorsunuz."
+      },
+      "buyer_lot": {
+        "subject": "Geri çağırma bildirimi: {name} ürününüz",
+        "body": "Üretici satın aldığınız partiyi geri çağırdı: {lot}. Ürün: {name}. Neden: {reason}.\n\nYapılacaklar: {instruction}\n\nBu bildirimi alıyorsunuz çünkü fişinizdeki parti geri çağrılanlar arasındadır."
+      },
+      "buyer_unknown_lot": {
+        "subject": "Geri çağırma bildirimi: {name}",
+        "body": "Üretici {name} ürününün bazı partilerini geri çağırdı: {batches}. Neden: {reason}.\n\nYapılacaklar: {instruction}\n\nFişinizde hangi partiyi aldığınız yazmıyor; bu yüzden lütfen ambalaj üzerindeki kodu karşılaştırın. Bu bildirimi alıyorsunuz çünkü bu ürünü Trientes üzerinden satın aldınız."
       }
     },
     "courses": {
@@ -4987,7 +5003,9 @@
         "DISCONTINUED": "Üretimi durduruldu",
         "REPLACED": "Daha yeni model mevcut"
       },
-      "recallSalesBlocked": "Üretici geri çağırmayı kaldırana kadar satışlar her yerde engellendi. Parti numaraları ambalajın üzerinde yazılıdır — kendiniz karşılaştırın."
+      "recallSalesBlocked": "Üretici geri çağırmayı kaldırana kadar satışlar her yerde engellendi. Parti numaraları ambalajın üzerinde yazılıdır — kendiniz karşılaştırın.",
+      "recallBatchesStopped": "Yalnızca listelenen partiler geri çağrıldı. Bu partileri elinde bulunduran satıcılar onları satamaz; rafta hangi partinin olduğunu söyleyemeyen satıcılar bu ürünü tamamen satmayı durdurdu. Parti numaraları ambalajın üzerinde basılıdır — kendiniz karşılaştırın.",
+      "recallBatchesBlocked": "Listelenen partiler, üretici geri çağırmayı kaldırana kadar hiçbir yerde satılamaz. Parti numaraları ambalajın üzerinde basılıdır — kendiniz karşılaştırın."
     },
     "lifecycleModerator": {
       "title": "Yaşam döngüsü — moderatörler için",
@@ -5642,8 +5660,8 @@
     "importLink": "Toplu yükleme",
     "lifecycle": {
       "heading": "Yaşam döngüsü ve geri çağırma",
-      "intro": "Bu pasaportun sahibi olan üretici olarak bunu yalnızca siz söyleyebilirsiniz. Üretimi durdurmak kimsenin elindeki kalan stoğu satmasını engellemez; bir geri çağırma ise satışları her yerde durdurur.",
-      "introModerator": "Bu pasaportun bir üreticisi yok; bu nedenle platform bunun yerine bunu belirtir. Üretimi sonlandırmak, elde kalan stokların satışını durdurmaz; bir geri çağırma ise satışları her yerde durdurur.",
+      "intro": "Bunu yalnızca bu pasaportun sahibi olan üretici olarak siz söyleyebilirsiniz. Ürünün üretimini durdurmak, kalan stoğun satılmasını engellemez. Geri çağırma, listelenen partileri durdurur — ve bir satıcı raftaki partiyi ayırt edemiyorsa, o satıcının ürünün tamamına ilişkin satışlarını da durdurur.",
+      "introModerator": "Bu pasaportun bir üreticisi yok, bu yüzden bunun yerine platform söylüyor. Ürünün üretimini durdurmak, kalan stoğun satılmasını engellemez. Geri çağırma, listelenen partileri durdurur — ve bir satıcı raftaki partiyi ayırt edemiyorsa, o satıcının ürünün tamamına ilişkin satışlarını da durdurur.",
       "activeWithdraw": "Geri çağırma etkin: satıştan çekildi",
       "activeBlock": "Geri çağırma etkin: satışlar engellendi",
       "allBatches": "Tüm partiler",
@@ -5651,7 +5669,7 @@
       "liftReasonPlaceholder": "Neden giderildi, partiler imha edildi, yanlış alarm…",
       "liftButton": "Geri çağırmayı kaldır",
       "declareHeading": "Parti geri çağırma",
-      "declareIntro": "Satıcılar derhal satışı durdurur ve bu ürünü alanlar talimatınızı alır.",
+      "declareIntro": "Listelenen partilere sahip satıcılar onları derhal satmayı bırakır ve makbuzunda bu partilerden biri belirtilen alıcılar talimatınızı alır.",
       "modeLabel": "Satışlara etkisi",
       "mode": {
         "WITHDRAW": "Satıştan çek",
@@ -5671,7 +5689,7 @@
       "reasonLabel": "Sorun nedir",
       "instructionLabel": "Alıcıların ne yapması gerekir",
       "instructionPlaceholder": "Kullanmayı bırakın ve mağazaya iade edin",
-      "declareWarning": "Hangi satıcının rafında hangi partinin bulunduğunu bilmiyoruz; bu nedenle ürün genelinde satış durur. Parti numaraları, alıcılarınıza giden bildirimde yer alır.",
+      "declareWarning": "Partileri elinde tutan satıcılar yalnızca geri çağrılanları kaybeder. Rafında hangi partinin olduğunu belirleyemediğimiz yerlerde, ürünün satışı o satıcı için tamamen durur. Parti numaraları, alıcılarınızın aldığı bildirime eklenir.",
       "declareButton": "Geri çağırmayı ilan et",
       "discontinuedHeading": "Artık üretilmiyor",
       "discontinuedIntro": "Üretimin sona erdiğini belirtir. Satıcılar kalan stoklarını satmaya devam eder — bu yasaldır ve mallarını ellerinden almayız.",
@@ -5709,7 +5727,11 @@
         "discontinue_cleared": "Hâlâ üretimde olarak işaretlendi.",
         "replaced": "Daha yeni model artık bağlantılı.",
         "replacement_cleared": "Bağlantı kaldırıldı."
-      }
+      },
+      "ownLotsHint": "Kendi partilerinize dokunun veya kodları virgülle ayırarak yazın. Onları satıcıların partileriyle koda göre eşleştiriyoruz, bu yüzden kod ambalajın üzerinde basılı olanla aynı olmalıdır.",
+      "ownLotQty": "{qty} stokta",
+      "codesCount": "Geri çağrılacak partiler: {count}",
+      "codesNone": "Henüz hiçbir parti listelenmedi."
     },
     "recallNotice": {
       "heading": "Üretici bu ürünü geri çağırdı",
@@ -5730,7 +5752,9 @@
         "recall_blocks": "Üretici satışları engelledi: Fiyatınız yalnızca geri çağırma kaldırılırsa geri gelir.",
         "offer_not_found": "Bu ürün için bir fiyatınız yok.",
         "failed": "Kaydedilemedi. Yeniden deneyin."
-      }
+      },
+      "lotsHeld": "Fiyatınız rafta kalır, ancak bu partileriniz geri çağrıldı — satılamaz. Üreticinin talimatına uyun.",
+      "lotQty": "{qty} stokta"
     },
     "rubricHint": "Bölüm › yön › stil. Bir yön seçmek, dizinin bunun için tuttuğu alan şablonunu yükler ve katalog kategorisini doldurur",
     "rubricSearch": "Bir yön ara — örneğin “yoga”",
@@ -6699,7 +6723,8 @@
     "lotsHeading": "Partiler",
     "lotsNote": "Süresi dolmuş stok satılmaz ve mevcut sayılmaz — bir çıkış veya düzeltme ile düşümünü yapın. Gelen stok partisini kodla tanımlar: yeni bir kod yeni bir parti başlatır.",
     "lotPick": "Bir parti seç",
-    "lotNeededHint": "Bu ürün partilere göre izlenir — hareketin hangi partiden yapılacağını seçin."
+    "lotNeededHint": "Bu ürün partilere göre izlenir — hareketin hangi partiden yapılacağını seçin.",
+    "lotRecalled": "üretici tarafından geri çağrıldı"
   },
   "loyalty": {
     "heading": "Nakit İade",
@@ -7997,7 +8022,8 @@
       "shelf_required": "Ürünler bir raftan çıkar — birini seçin.",
       "too_many_lines": "Bir fişte çok fazla satır var.",
       "unauth": "Lütfen yeniden oturum açın.",
-      "warehouse_unknown": "O raf kullanılamıyor."
+      "warehouse_unknown": "O raf kullanılamıyor.",
+      "lot_recalled": "Bu parti üretici tarafından geri çağrıldı ve satılamaz. Başka bir parti seçin."
     },
     "openCustomer": "Müşteri kartı",
     "payAddress": "Alıcı adresi",
@@ -8014,7 +8040,8 @@
     "lotQty": "{qty} kaldı",
     "lotExpires": "son kullanma tarihi {date}",
     "lotExpired": "süresi doldu {date}",
-    "lotNone": "Bu ürünün rafta henüz partisi yok. Önce Depolar sayfasında partili bir alım kaydı oluşturun."
+    "lotNone": "Bu ürünün rafta henüz partisi yok. Önce Depolar sayfasında partili bir alım kaydı oluşturun.",
+    "lotRecalled": "geri çağrıldı"
   },
   "receipt": {
     "title": "Fiş",

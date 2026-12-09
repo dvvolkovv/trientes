@@ -4279,6 +4279,22 @@
       "lifted": {
         "subject": "Retiro levantado: {name}",
         "body": "El fabricante ha levantado el retiro de {name}. Puedes venderlo de nuevo."
+      },
+      "recall_seller_lots": {
+        "subject": "Retiro: se han retirado lotes de {name}",
+        "body": "El fabricante ha retirado lotes de {name}. Lotes retirados que posees: {lots}. Motivo: {reason}. Instrucción para compradores: {instruction}\n\nTu precio sigue en el estante — solo estos lotes están agotados. Dalos de baja y sigue la instrucción."
+      },
+      "recall_seller_untouched": {
+        "subject": "Aviso de retiro: {name}",
+        "body": "El fabricante ha retirado lotes de {name}. Lotes: {batches}. Motivo: {reason}. Instrucción para compradores: {instruction}\n\nNinguno de tus lotes coincide, así que tu precio sigue en el estante. Por favor, verifica tú mismo los códigos del embalaje — nosotros vemos nuestros registros, tú ves las cajas."
+      },
+      "buyer_lot": {
+        "subject": "Aviso de retiro: tu {name}",
+        "body": "El fabricante ha retirado el lote que compraste: {lot}. Artículo: {name}. Motivo: {reason}.\n\nQué hacer: {instruction}\n\nRecibes este aviso porque el lote en tu recibo es uno de los retirados."
+      },
+      "buyer_unknown_lot": {
+        "subject": "Aviso de retiro: {name}",
+        "body": "El fabricante ha retirado algunos lotes de {name}: {batches}. Motivo: {reason}.\n\nQué hacer: {instruction}\n\nTu recibo no indica qué lote recibiste, así que por favor compara el código en el embalaje. Recibes este aviso porque compraste este artículo en Trientes."
       }
     },
     "courses": {
@@ -4987,7 +5003,9 @@
         "DISCONTINUED": "Descatalogado",
         "REPLACED": "Existe un modelo más nuevo"
       },
-      "recallSalesBlocked": "Las ventas están bloqueadas en todas partes hasta que el fabricante levante la retirada. Los números de lote están impresos en el empaque — compáralos tú mismo."
+      "recallSalesBlocked": "Las ventas están bloqueadas en todas partes hasta que el fabricante levante la retirada. Los números de lote están impresos en el empaque — compáralos tú mismo.",
+      "recallBatchesStopped": "Solo los lotes indicados están retirados. Los vendedores que los tengan no pueden venderlos; los vendedores que no puedan identificar qué lote tienen en su estantería han dejado de vender este artículo por completo. Los números de lote figuran en el envase — compáralos tú mismo",
+      "recallBatchesBlocked": "Los lotes indicados no pueden venderse en ningún sitio hasta que el fabricante levante la retirada. Los números de lote figuran en el envase — compáralos tú mismo"
     },
     "lifecycleModerator": {
       "title": "Ciclo de vida — para moderadores",
@@ -5642,8 +5660,8 @@
     "importLink": "Carga masiva",
     "lifecycle": {
       "heading": "Ciclo de vida y retirada",
-      "intro": "Solo tú, como fabricante que posee este pasaporte, puedes decirlo. Marcar como descatalogado no impide que nadie venda el stock restante; una retirada sí detiene las ventas en todas partes",
-      "introModerator": "Este pasaporte no tiene fabricante, así que la plataforma dice esto en su lugar. La descontinuación no impide que nadie venda el stock restante; un retiro sí detiene las ventas en todas partes.",
+      "intro": "Solo usted, como el fabricante que posee este pasaporte, puede decir esto. La descontinuación no impide que nadie venda las existencias restantes. Una retirada detiene los lotes indicados — y, cuando un vendedor no puede saber qué lote está en el estante, detiene las ventas de ese vendedor del artículo en su conjunto.",
+      "introModerator": "Este pasaporte no tiene fabricante, así que la plataforma dice esto en su lugar. La descontinuación no impide que nadie venda las existencias restantes. Una retirada detiene los lotes indicados — y, cuando un vendedor no puede saber qué lote está en el estante, detiene las ventas de ese vendedor del artículo en su conjunto.",
       "activeWithdraw": "Retirada activa: retirado de la venta",
       "activeBlock": "Retirada activa: ventas bloqueadas",
       "allBatches": "Todos los lotes",
@@ -5651,7 +5669,7 @@
       "liftReasonPlaceholder": "Causa solucionada, lotes destruidos, falsa alarma…",
       "liftButton": "Levantar la retirada",
       "declareHeading": "Retirada de lote",
-      "declareIntro": "Los vendedores dejan de vender de inmediato y los compradores de este artículo reciben tus instrucciones",
+      "declareIntro": "Los vendedores que poseen los lotes indicados dejan de venderlos de inmediato, y los compradores cuyo recibo mencione uno de esos lotes reciben su instrucción.",
       "modeLabel": "Efecto en las ventas",
       "mode": {
         "WITHDRAW": "Retirar de la venta",
@@ -5671,7 +5689,7 @@
       "reasonLabel": "Qué está mal",
       "instructionLabel": "Qué deben hacer los compradores",
       "instructionPlaceholder": "Deja de usarlo y devuélvelo a la tienda",
-      "declareWarning": "No sabemos qué lote hay en la estantería de cada vendedor, así que las ventas se detienen para el artículo como un todo. Los números de lote van en el aviso que reciben tus compradores",
+      "declareWarning": "Los vendedores que conservan lotes pierden solo los retirados. Donde no podamos saber qué lote hay en la estantería, las ventas del artículo se detienen para ese vendedor en su conjunto. Los números de lote se incluyen en el aviso que reciben tus compradores.",
       "declareButton": "Declarar la retirada",
       "discontinuedHeading": "Ya no se produce",
       "discontinuedIntro": "Indica que la producción ha terminado. Los vendedores siguen vendiendo su stock restante — es legal y no les retiramos su mercancía",
@@ -5709,7 +5727,11 @@
         "discontinue_cleared": "Marcado como aún en producción.",
         "replaced": "El modelo más nuevo ahora está enlazado.",
         "replacement_cleared": "El enlace se ha eliminado."
-      }
+      },
+      "ownLotsHint": "Toca tus propios lotes o escribe los códigos separados por comas. Los asociamos a los lotes de los vendedores por código, así que el código debe ser el que aparece impreso en el envase.",
+      "ownLotQty": "{qty} en stock",
+      "codesCount": "Lotes a retirar: {count}",
+      "codesNone": "Aún no hay lotes listados."
     },
     "recallNotice": {
       "heading": "El fabricante ha retirado este artículo",
@@ -5730,7 +5752,9 @@
         "recall_blocks": "El fabricante bloqueó las ventas: solo al levantar el retiro se restaura tu precio.",
         "offer_not_found": "No tienes precio para este artículo.",
         "failed": "No se pudo guardar. Inténtalo de nuevo."
-      }
+      },
+      "lotsHeld": "Tu precio se mantiene en la estantería, pero estos lotes tuyos están retirados — no se pueden vender. Sigue la instrucción del fabricante.",
+      "lotQty": "{qty} en stock"
     },
     "rubricHint": "Sección › dirección › estilo. Al elegir una dirección se carga la plantilla de campos que el directorio guarda para ella y se completa la categoría del catálogo.",
     "rubricSearch": "Busca una dirección — por ejemplo “yoga”",
@@ -6699,7 +6723,8 @@
     "lotsHeading": "Lotes",
     "lotsNote": "El stock vencido no se vende y no se contabiliza como disponibilidad — dalo de baja con una salida o una corrección. El stock entrante identifica su lote por código: un código nuevo inicia un lote nuevo",
     "lotPick": "Selecciona un lote",
-    "lotNeededHint": "Este producto se gestiona por lotes — selecciona de qué lote procede el movimiento."
+    "lotNeededHint": "Este producto se gestiona por lotes — selecciona de qué lote procede el movimiento.",
+    "lotRecalled": "retirado por el fabricante"
   },
   "loyalty": {
     "heading": "Reembolso",
@@ -7997,7 +8022,8 @@
       "shelf_required": "La mercancía sale de un estante — elige uno.",
       "too_many_lines": "Demasiadas líneas en un solo recibo.",
       "unauth": "Vuelve a iniciar sesión, por favor.",
-      "warehouse_unknown": "Ese estante no está disponible."
+      "warehouse_unknown": "Ese estante no está disponible.",
+      "lot_recalled": "Este lote fue retirado por el fabricante y no puede venderse. Elige otro lote."
     },
     "openCustomer": "Ficha del cliente",
     "payAddress": "Dirección de recepción",
@@ -8014,7 +8040,8 @@
     "lotQty": "quedan {qty}",
     "lotExpires": "mejor antes de {date}",
     "lotExpired": "caducado {date}",
-    "lotNone": "Aún no hay lotes de este producto en el estante. Registra primero una recepción con lote en la página Almacenes."
+    "lotNone": "Aún no hay lotes de este producto en el estante. Registra primero una recepción con lote en la página Almacenes.",
+    "lotRecalled": "retirado"
   },
   "receipt": {
     "title": "Recibo",

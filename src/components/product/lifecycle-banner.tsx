@@ -60,10 +60,20 @@ export function LifecycleBanner({ view }: { view: LifecycleView }) {
               <dd className="font-medium">{recall.instruction}</dd>
             </div>
           </dl>
-          {/* «Продавать нельзя никому» было бы ложью при виде «снять с продажи»:
-              подтвердивший проверку партий продавец торгует (живой прогон DV). */}
+          {/* «Продавать нельзя никому» было бы ложью сразу дважды: при виде «снять с
+              продажи» торгует подтвердивший проверку (DV), а при **адресном** отзыве —
+              тот, у кого этих партий нет вовсе (слайс EZ). Поэтому у перечисленных
+              партий свои слова. */}
           <p className="mt-2 text-[12px] leading-snug text-muted">
-            {t(recall.mode === "BLOCK" ? "recallSalesBlocked" : "recallSalesStopped")}
+            {t(
+              recall.scope === "BATCHES"
+                ? recall.mode === "BLOCK"
+                  ? "recallBatchesBlocked"
+                  : "recallBatchesStopped"
+                : recall.mode === "BLOCK"
+                  ? "recallSalesBlocked"
+                  : "recallSalesStopped",
+            )}
           </p>
         </div>
       ) : null}

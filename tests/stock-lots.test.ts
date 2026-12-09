@@ -50,8 +50,11 @@ describe("снимок срока", () => {
 
   it("условие доступного остатка — без `OR`: иначе забытое место продаёт просрочку", () => {
     const where = availableStockWhere(now);
-    expect(Object.keys(where)).toEqual(["expiresAt"]);
+    // С слайса EZ условие решает и про отзыв партии: второе поле снимка стоит рядом,
+    // потому что `OR` в тринадцати местах чтения был бы тем же дефектом, что и без него.
+    expect(Object.keys(where)).toEqual(["expiresAt", "recalledAt"]);
     expect(where.expiresAt.gt).toBe(now);
+    expect(where.recalledAt).toBeNull();
   });
 
   it("бессрочный остаток под условие попадает", () => {
@@ -313,7 +316,7 @@ describe("граница: каждое чтение остатка решает 
   /**
    * Остаток читают из тринадцати мест, и забытое место тихо продавало бы просрочку — ровно
    * тот дефект, который живой прогон BX нашёл у выключателей витрины (их читал только фид).
-   * Поэтому каждый вызов `prisma.stockBalance.*` в `src` обязан либо нести
+   * Поэтому каждый вызов `prisma.stockBalance.*` (и `tx.stockBalance.*`) в `src` обязан либо нести
    * `availableStockWhere`, либо быть помечен `stock-all:` с объяснением, почему он читает
    * всё. Живой прогон EY поймал этим правилом три пропущенных места.
    */
@@ -331,7 +334,10 @@ describe("граница: каждое чтение остатка решает 
     const missing: string[] = [];
     for (const file of sources("src")) {
       const text = readFileSync(file, "utf8");
-      const re = /prisma\.stockBalance\.\w+\(/g;
+      // И `prisma.`, и `tx.` внутри транзакции: дверь отзыва (слайс EZ) пишет через
+      // транзакционный клиент, и правило обязано ловить оба — иначе забытое место
+      // обходило бы границу одной буквой.
+      const re = /(?:prisma|tx)\.stockBalance\.\w+\(/g;
       let m: RegExpExecArray | null;
       while ((m = re.exec(text))) {
         const head = text.slice(Math.max(0, m.index - 400), m.index);

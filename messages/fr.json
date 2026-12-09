@@ -4279,6 +4279,22 @@
       "lifted": {
         "subject": "Rappel levé : {name}",
         "body": "Le fabricant a levé le rappel concernant {name}. Vous pouvez le vendre de nouveau."
+      },
+      "recall_seller_lots": {
+        "subject": "Rappel : des lots de {name} sont rappelés",
+        "body": "Le fabricant a rappelé des lots de {name}. Lots rappelés que vous détenez : {lots}. Raison : {reason}. Consigne pour les acheteurs : {instruction}\n\nVotre prix reste en rayon — seuls ces lots sont en rupture de stock. Passez-les en perte et suivez la consigne."
+      },
+      "recall_seller_untouched": {
+        "subject": "Avis de rappel : {name}",
+        "body": "Le fabricant a rappelé des lots de {name}. Lots : {batches}. Raison : {reason}. Consigne pour les acheteurs : {instruction}\n\nAucun de vos lots ne correspond, donc votre prix reste en rayon. Veuillez vérifier vous-même les codes sur l’emballage — nous voyons nos enregistrements, vous voyez les boîtes."
+      },
+      "buyer_lot": {
+        "subject": "Avis de rappel : votre {name}",
+        "body": "Le fabricant a rappelé le lot que vous avez acheté : {lot}. Article : {name}. Raison : {reason}.\n\nÀ faire : {instruction}\n\nVous recevez ceci parce que le lot sur votre reçu fait partie des lots rappelés."
+      },
+      "buyer_unknown_lot": {
+        "subject": "Avis de rappel : {name}",
+        "body": "Le fabricant a rappelé certains lots de {name} : {batches}. Raison : {reason}.\n\nÀ faire : {instruction}\n\nVotre reçu n’indique pas quel lot vous avez obtenu, veuillez donc comparer le code figurant sur l’emballage. Vous recevez ceci parce que vous avez acheté cet article sur Trientes."
       }
     },
     "courses": {
@@ -4987,7 +5003,9 @@
         "DISCONTINUED": "Arrêté",
         "REPLACED": "Modèle plus récent disponible"
       },
-      "recallSalesBlocked": "Les ventes sont bloquées partout jusqu'à ce que le fabricant lève le rappel. Les numéros de lot sont imprimés sur l'emballage — comparez-les vous-même."
+      "recallSalesBlocked": "Les ventes sont bloquées partout jusqu'à ce que le fabricant lève le rappel. Les numéros de lot sont imprimés sur l'emballage — comparez-les vous-même.",
+      "recallBatchesStopped": "Seuls les lots indiqués sont rappelés. Les vendeurs qui les détiennent ne peuvent pas les vendre ; ceux qui ne peuvent pas identifier le lot présent en rayon ont arrêté de vendre entièrement cet article. Les numéros de lot sont imprimés sur l’emballage — comparez-les vous‑même.",
+      "recallBatchesBlocked": "Les lots indiqués ne peuvent être vendus nulle part tant que le fabricant n’a pas levé le rappel. Les numéros de lot sont imprimés sur l’emballage — comparez-les vous‑même."
     },
     "lifecycleModerator": {
       "title": "Cycle de vie — pour les modérateurs",
@@ -5116,7 +5134,7 @@
       "hidden": "Le vendeur ne précise pas combien il en reste",
       "unit": {
         "pcs": "pièces",
-        "pack": "packs",
+        "pack": "paquets",
         "set": "ensembles",
         "kg": "kg",
         "g": "g",
@@ -5642,8 +5660,8 @@
     "importLink": "Importation en masse",
     "lifecycle": {
       "heading": "Cycle de vie et rappel",
-      "intro": "Seul vous, en tant que fabricant propriétaire de ce passeport, pouvez l’indiquer. Mettre fin à la production n’empêche pas la vente des stocks restants ; un rappel, lui, bloque les ventes partout.",
-      "introModerator": "Ce passeport n'a pas de fabricant, la plateforme l'indique donc à la place. L'arrêt de fabrication n'empêche pas la vente des stocks restants ; un rappel stoppe les ventes partout.",
+      "intro": "Vous seul, en tant que fabricant propriétaire de ce passeport, pouvez le déclarer. L'arrêt de commercialisation n'empêche personne de vendre les stocks restants. Un rappel arrête les lots répertoriés — et, lorsqu'un vendeur ne peut pas identifier le lot présent en rayon, ce vendeur doit arrêter la vente de l'article dans son ensemble.",
+      "introModerator": "Ce passeport n'a pas de fabricant, la plateforme le dit donc à la place. L'arrêt de commercialisation n'empêche personne de vendre les stocks restants. Un rappel arrête les lots répertoriés — et, lorsqu'un vendeur ne peut pas identifier le lot présent en rayon, ce vendeur doit arrêter la vente de l'article dans son ensemble.",
       "activeWithdraw": "Rappel actif : retiré de la vente",
       "activeBlock": "Rappel actif : ventes bloquées",
       "allBatches": "Tous les lots",
@@ -5651,7 +5669,7 @@
       "liftReasonPlaceholder": "Cause corrigée, lots détruits, fausse alerte…",
       "liftButton": "Lever le rappel",
       "declareHeading": "Rappel de lot",
-      "declareIntro": "Les vendeurs cessent immédiatement la vente et les acheteurs de cet article reçoivent vos instructions.",
+      "declareIntro": "Les vendeurs qui détiennent les lots listés cessent immédiatement de les vendre, et les acheteurs dont le reçu mentionne l'un de ces lots reçoivent votre instruction.",
       "modeLabel": "Effet sur les ventes",
       "mode": {
         "WITHDRAW": "Retirer de la vente",
@@ -5671,7 +5689,7 @@
       "reasonLabel": "Quel est le problème",
       "instructionLabel": "Ce que les acheteurs doivent faire",
       "instructionPlaceholder": "Cessez de l’utiliser et rapportez-le au magasin",
-      "declareWarning": "Nous ne savons pas quel lot se trouve chez chaque vendeur, donc les ventes s’arrêtent pour l’article dans son ensemble. Les numéros de lot figurent dans l’avis que reçoivent vos acheteurs.",
+      "declareWarning": "Les vendeurs qui conservent des lots ne perdent que ceux rappelés. Lorsque nous ne pouvons pas déterminer quel lot est en rayon, les ventes de l'article sont arrêtées pour ce vendeur dans son ensemble. Les numéros de lot figurent dans l'avis que reçoivent vos acheteurs.",
       "declareButton": "Déclarer le rappel",
       "discontinuedHeading": "N’est plus produit",
       "discontinuedIntro": "Indique que la production a pris fin. Les vendeurs continuent de vendre leurs stocks restants — c’est légal, et nous ne leur retirons pas leurs marchandises.",
@@ -5709,7 +5727,11 @@
         "discontinue_cleared": "Marqué comme toujours en production.",
         "replaced": "Le nouveau modèle est maintenant lié.",
         "replacement_cleared": "Le lien est supprimé."
-      }
+      },
+      "ownLotsHint": "Appuyez sur vos propres lots, ou saisissez des codes séparés par des virgules. Nous les faisons correspondre aux lots des vendeurs par code, donc le code doit être celui imprimé sur l'emballage.",
+      "ownLotQty": "{qty} en stock",
+      "codesCount": "Lots à rappeler : {count}",
+      "codesNone": "Aucun lot répertorié pour le moment."
     },
     "recallNotice": {
       "heading": "Le fabricant a rappelé cet article",
@@ -5730,7 +5752,9 @@
         "recall_blocks": "Le fabricant a bloqué les ventes : seule la levée du rappel remettra votre prix en rayon.",
         "offer_not_found": "Vous n'avez pas de prix pour cet article",
         "failed": "Enregistrement impossible. Réessayez"
-      }
+      },
+      "lotsHeld": "Votre prix reste en rayon, mais ces lots à vous sont rappelés — ils ne peuvent pas être vendus. Suivez les instructions du fabricant.",
+      "lotQty": "{qty} en stock"
     },
     "rubricHint": "Section › direction › style. Choisir une direction charge le modèle de champ que le répertoire lui associe et renseigne la catégorie du catalogue.",
     "rubricSearch": "Rechercher une thématique — par exemple « yoga »",
@@ -6699,7 +6723,8 @@
     "lotsHeading": "Lots",
     "lotsNote": "Le stock expiré n’est pas vendu et n’est pas compté comme disponible — radiez-le via une sortie ou une correction. Le stock entrant identifie son lot par un code : un nouveau code commence un nouveau lot.",
     "lotPick": "Choisir un lot",
-    "lotNeededHint": "Ce produit est suivi par lot — choisissez quel lot est concerné par le mouvement"
+    "lotNeededHint": "Ce produit est suivi par lot — choisissez quel lot est concerné par le mouvement",
+    "lotRecalled": "rappelé par le fabricant"
   },
   "loyalty": {
     "heading": "Cashback",
@@ -7997,7 +8022,8 @@
       "shelf_required": "Les marchandises sortent d'une étagère — choisissez-en une.",
       "too_many_lines": "Trop de lignes dans un seul reçu.",
       "unauth": "Veuillez vous reconnecter.",
-      "warehouse_unknown": "Cette étagère n'est pas disponible."
+      "warehouse_unknown": "Cette étagère n'est pas disponible.",
+      "lot_recalled": "Ce lot a été rappelé par le fabricant et ne peut pas être vendu. Choisissez un autre lot."
     },
     "openCustomer": "Fiche client",
     "payAddress": "Adresse de réception",
@@ -8014,7 +8040,8 @@
     "lotQty": "{qty} restants",
     "lotExpires": "à consommer avant {date}",
     "lotExpired": "périmé le {date}",
-    "lotNone": "Aucun lot de ce produit sur l'étagère pour l'instant. Enregistrez d'abord une entrée avec un lot sur la page Entrepôts."
+    "lotNone": "Aucun lot de ce produit sur l'étagère pour l'instant. Enregistrez d'abord une entrée avec un lot sur la page Entrepôts.",
+    "lotRecalled": "rappelé"
   },
   "receipt": {
     "title": "Reçu",
