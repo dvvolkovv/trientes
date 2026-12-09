@@ -117,13 +117,17 @@ export async function recordSale(companyId: string, locale: string, input: SaleF
   // Ранняя проверка остатка — чтобы отказать словами, ничего не записав. Решающей она
   // быть не может: настоящий охранник — получившееся число внутри транзакции.
   if (deltas.length > 0 && warehouse) {
+    // stock-all: остаток считается **по партии**, а просрочку отсекает `validateSale`
+    // своим кодом (`lot_expired`) — иначе отказ был бы «не хватает» вместо «просрочено».
     const have = await prisma.stockBalance.findMany({
       where: { warehouseId: warehouse.id, productId: { in: deltas.map((d) => d.productId) } },
-      select: { productId: true, qty: true },
+      select: { productId: true, lotId: true, qty: true },
     });
-    const map = new Map(have.map((b) => [b.productId, Number(b.qty)]));
+    // Остаток считается по партии (слайс EY): у товара с партиями «на полке десять» не
+    // значит «десять в этой партии».
+    const map = new Map(have.map((b) => [`${b.productId}|${b.lotId ?? ""}`, Number(b.qty)]));
     for (const d of deltas) {
-      if ((map.get(d.productId) ?? 0) - d.qty < 0) return fail("insufficient_stock");
+      if ((map.get(`${d.productId}|${d.lotId ?? ""}`) ?? 0) - d.qty < 0) return fail("insufficient_stock");
     }
   }
 
@@ -188,6 +192,11 @@ export async function recordSale(companyId: string, locale: string, input: SaleF
               // По какой акции продано (ТЗ WPP 25.3), слайс EU: цена и ставка уже лежат
               // снимком, а ссылка отвечает на вопрос «по какой уценке ушёл товар».
               offerPromoId: l.salePromoId,
+              // Партия (слайс EY): ссылка плюс снимок кода и срока — партию могут
+              // архивировать, а чек неизменяем.
+              lotId: l.lotId,
+              lotCode: l.lotCode,
+              lotExpiresAt: l.lotExpiresAt,
             })),
           },
         },
@@ -203,11 +212,19 @@ export async function recordSale(companyId: string, locale: string, input: SaleF
             status: "DONE",
             fromWarehouseId: warehouse!.id,
             qty: new Prisma.Decimal(d.qty),
+            lotId: d.lotId,
             saleId: row.id,
             createdById: userId,
           },
         });
-        applied.push(...(await applyDeltas(tx, d.productId, [{ warehouseId: warehouse!.id, delta: -d.qty }], "ISSUE")));
+        applied.push(
+          ...(await applyDeltas(
+            tx,
+            d.productId,
+            [{ warehouseId: warehouse!.id, delta: -d.qty, lotId: d.lotId }],
+            "ISSUE",
+          )),
+        );
       }
 
       // Абонементы: «деньги попали» — это тот же факт, что записанный чек, и выпуск идёт
@@ -347,7 +364,10 @@ export async function cancelSale(companyId: string, saleId: string, reason: stri
       status: true,
       warehouseId: true,
       pointId: true,
-      movements: { where: { status: "DONE", kind: "ISSUE" }, select: { id: true, productId: true, qty: true } },
+      movements: {
+        where: { status: "DONE", kind: "ISSUE" },
+        select: { id: true, productId: true, qty: true, lotId: true },
+      },
     },
   });
   if (!sale) return fail("not_found");
@@ -373,13 +393,21 @@ export async function cancelSale(companyId: string, saleId: string, reason: stri
           status: "DONE",
           toWarehouseId: sale.warehouseId,
           qty: m.qty,
+          // Возврат идёт **в ту же партию**, из которой ушёл: иначе отменённая продажа
+          // возвращала бы товар без партии, и остаток разошёлся бы с партиями.
+          lotId: m.lotId,
           note,
           reverseOfId: m.id,
           saleId: sale.id,
           createdById: userId,
         },
       });
-      await applyDeltas(tx, m.productId, [{ warehouseId: sale.warehouseId, delta: Number(m.qty) }], "RECEIPT");
+      await applyDeltas(
+        tx,
+        m.productId,
+        [{ warehouseId: sale.warehouseId, delta: Number(m.qty), lotId: m.lotId }],
+        "RECEIPT",
+      );
     }
     // Отмена чека отзывает доступы к видеокурсам этой продажи (слайс EC): продажа
     // отменена — значит обещание снято. Выданное рукой не трогаем: оно не от этого чека.

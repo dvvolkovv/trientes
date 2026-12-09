@@ -80,6 +80,8 @@ export type OfferInitial = {
    * полосы «мало» нет вовсе.
    */
   stockVisibility: string;
+  /** Учёт партий (слайс EY). */
+  lotTracking: boolean;
   stockLowQty: string;
 };
 
@@ -180,6 +182,7 @@ export function OfferForm({
   const [returnDays, setReturnDays] = useState(initial.returnDays);
   const [returnPolicy, setReturnPolicy] = useState(initial.returnPolicy);
   const [providerCancel, setProviderCancel] = useState(initial.providerCancelTerms);
+  const [lotTracking, setLotTracking] = useState(initial.lotTracking === true);
   const [stockVisibility, setStockVisibility] = useState<StockVisibility>(
     (STOCK_VISIBILITIES as readonly string[]).includes(initial.stockVisibility)
       ? (initial.stockVisibility as StockVisibility)
@@ -766,6 +769,22 @@ export function OfferForm({
             </label>
           ) : null}
           <p className="text-[11px] leading-snug text-muted">{t("stock.note")}</p>
+
+          {/* Учёт партий (слайс EY). Выводить его из факта нельзя: кладовщик забыл бы
+              партию, товар лёг бы в «без партии», и адресный отзыв партии его не нашёл
+              бы — защита существовала бы только на бумаге. */}
+          <label className="flex items-start gap-2 border-t border-hairline pt-2">
+            <input
+              type="checkbox"
+              checked={lotTracking}
+              onChange={(e) => setLotTracking(e.target.checked)}
+              className="mt-[3px] size-4 shrink-0"
+            />
+            <span className="min-w-0">
+              <span className="block text-[13px] font-medium">{t("lots.label")}</span>
+              <span className="block text-[11px] leading-snug text-muted">{t("lots.hint")}</span>
+            </span>
+          </label>
         </div>
       )}
 
@@ -776,6 +795,7 @@ export function OfferForm({
           onClick={() =>
             run(() =>
               saveOffer(companyId, productId, {
+                lotTracking,
                 price,
                 currency,
                 unit,

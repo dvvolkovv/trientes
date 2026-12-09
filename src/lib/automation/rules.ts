@@ -69,6 +69,8 @@ export const TRIGGER_CONDITIONS: Record<AutomationEvent, readonly ConditionField
   SALE_RECORDED: ["minTotal", "payment", "pointId", "warehouseId", "productId"],
   SALE_CANCELLED: ["minTotal", "pointId"],
   STOCK_LOW: ["warehouseId", "productId", "pointId"],
+  // Партия к сроку: условия те же, что у остатка — склад, товар, точка.
+  STOCK_LOT_EXPIRING: ["warehouseId", "productId", "pointId"],
   STOCK_OUT: ["warehouseId", "productId", "pointId"],
   STOCK_CHANGED: ["warehouseId", "productId", "pointId"],
   ORDER_RECEIVED: ["supplierId", "warehouseId"],

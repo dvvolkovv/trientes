@@ -144,6 +144,9 @@ export type OfferInput = {
   /// вовсе, а не «мало это пять» (правило BD).
   stockVisibility?: string | null;
   stockLowQty?: string | null;
+  /// Учёт партий (слайс EY). Включено — приход, расход и перемещение обязаны назвать
+  /// партию, а касса продаёт из выбранной. Выключено — остаток без партий, как было.
+  lotTracking?: boolean;
 };
 
 export type OfferValue = {
@@ -187,6 +190,8 @@ export type OfferValue = {
   /// фильтр карты и сверка остатков её не читают.
   stockVisibility: StockVisibility;
   stockLowQty: number | null;
+  /// Учёт партий (слайс EY).
+  lotTracking: boolean;
 };
 
 export type OfferReason =
@@ -344,6 +349,7 @@ export function validateOffer(input: OfferInput): { ok: true; value: OfferValue 
       negotiateFromQty: priceMode.value.negotiateFromQty,
       stockVisibility: stock.value.visibility,
       stockLowQty: stock.value.lowQty,
+      lotTracking: input.lotTracking === true,
     },
   };
 }

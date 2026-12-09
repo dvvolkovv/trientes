@@ -28,6 +28,7 @@ import { payHref } from "@/lib/pay-link/parse";
 import { readAcquiringTerms } from "@/lib/pay-link/terms-cache";
 import { resolveAcquiringCoins } from "@/lib/pay-link/acquiring-coins";
 import { livePayLink } from "@/lib/pay-link/acquiring-acceptance";
+import { availableStockWhere } from "@/lib/warehouse/lots";
 
 export type CardHours = {
   week: WeekHours | null;
@@ -286,7 +287,8 @@ export async function buildCompanyCard({
     prisma.warehouse.count({
       where: {
         companyId: company.id, kind: "SHELF", online: true, archivedAt: null,
-        balances: { some: { qty: { gt: 0 } } },
+        // Просроченная партия товаром в наличии не является (слайс EY).
+        balances: { some: { qty: { gt: 0 }, ...availableStockWhere() } },
       },
     }),
     show.products ? readCompanyOffers(company.id) : Promise.resolve([] as ShowcaseOffer[]),

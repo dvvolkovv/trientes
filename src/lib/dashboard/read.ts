@@ -25,6 +25,7 @@ import { companySendState, quotaLeft } from "@/lib/promos/read";
 import { runningPromoWhere } from "@/lib/promos/read";
 import { belowThreshold } from "@/lib/supply/reorder";
 import { readReorderRules } from "@/lib/supply/read";
+import { availableStockWhere } from "@/lib/warehouse/lots";
 
 export type DashMoney = { currency: string; revenue: number };
 
@@ -145,8 +146,15 @@ async function readStock(companyId: string, scope: readonly string[]): Promise<D
     archivedAt: null,
     ...(scope.length > 0 ? { pointId: { in: [...scope] } } : {}),
   };
-  const [outOfStock, inTransit, rules] = await Promise.all([
-    prisma.stockBalance.count({ where: { qty: { lte: 0 }, warehouse: shelfWhere } }),
+  const [shelfTotals, inTransit, rules] = await Promise.all([
+    // «Нет в наличии» считается по **товару на полке**, а не по строке остатка: с
+    // партиями (слайс EY) строк у товара столько, сколько партий, и пустая партия рядом
+    // с полной читалась бы как «кончилось».
+    prisma.stockBalance.groupBy({
+      by: ["warehouseId", "productId"],
+      where: { warehouse: shelfWhere, ...availableStockWhere() },
+      _sum: { qty: true },
+    }),
     prisma.stockMovement.count({
       where: {
         companyId,
@@ -163,6 +171,7 @@ async function readStock(companyId: string, scope: readonly string[]): Promise<D
     }),
     readReorderRules(companyId, scope),
   ]);
+  const outOfStock = shelfTotals.filter((row) => Number(row._sum.qty ?? 0) <= 0).length;
   return { outOfStock, inTransit, belowThreshold: rules.filter(belowThreshold).length };
 }
 

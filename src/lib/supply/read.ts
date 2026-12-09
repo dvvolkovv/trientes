@@ -11,6 +11,7 @@ import { parseDocs, type SupplyDoc } from "@/lib/supply/docs";
 import { isOrderOpen, type OrderSide, type OrderStatus } from "@/lib/supply/rules";
 import { can as canTeam, parsePermissions, permissionsFor } from "@/lib/company-team/permissions";
 import type { DraftReason, SuggestReason } from "@/lib/supply/reorder";
+import { availableStockWhere } from "@/lib/warehouse/lots";
 
 /** Имя человека наружу: `@имя-входа` (решение BT), иначе имя, иначе обрезок ключа. */
 function personLabel(user: { username: string | null; name: string | null } | null): string | null {
@@ -159,7 +160,8 @@ export async function readOrderLineFacts(
   const from = new Date(now.getTime() - 30 * 86_400_000);
   const [balances, lines] = await Promise.all([
     prisma.stockBalance.findMany({
-      where: { warehouseId, productId: { in: [...productIds] } },
+      // Числа товароведа — доступный остаток: просрочка продаже не служит (слайс EY).
+      where: { warehouseId, productId: { in: [...productIds] }, ...availableStockWhere() },
       select: { productId: true, qty: true },
     }),
     prisma.saleLine.findMany({
@@ -175,7 +177,9 @@ export async function readOrderLineFacts(
     if (!l.productId) continue;
     sold.set(l.productId, (sold.get(l.productId) ?? 0) + Number(l.qty));
   }
-  const onHand = new Map(balances.map((b) => [b.productId, Number(b.qty)]));
+  // Партий у товара может быть несколько (слайс EY): остаток — их сумма.
+  const onHand = new Map<string, number>();
+  for (const b of balances) onHand.set(b.productId, (onHand.get(b.productId) ?? 0) + Number(b.qty));
   for (const id of productIds) {
     const have = onHand.get(id) ?? 0;
     const sold30 = sold.get(id) ?? 0;
@@ -485,10 +489,16 @@ export async function readReorderRules(
     where: {
       warehouseId: { in: rows.map((r) => r.warehouseId) },
       productId: { in: rows.map((r) => r.productId) },
+      ...availableStockWhere(),
     },
     select: { warehouseId: true, productId: true, qty: true },
   });
-  const have = new Map(balances.map((b) => [`${b.warehouseId}:${b.productId}`, Number(b.qty)]));
+  // Строк по товару столько, сколько партий (слайс EY): остаток склада — их сумма.
+  const have = new Map<string, number>();
+  for (const b of balances) {
+    const key = `${b.warehouseId}:${b.productId}`;
+    have.set(key, (have.get(key) ?? 0) + Number(b.qty));
+  }
   return rows.map((r) => ({
     id: r.id,
     warehouseId: r.warehouseId,

@@ -3,6 +3,8 @@ import { notFound, redirect } from "next/navigation";
 import { setRequestLocale, getTranslations, getFormatter } from "next-intl/server";
 import { getViewerCompanyById, canEditSection, canSeeSection } from "@/lib/business";
 import {
+  readCompanyLots,
+  readLotTrackedProducts,
   readMovableProducts,
   readMovements,
   readWarehouse,
@@ -34,13 +36,18 @@ export default async function WarehousePage({
   const warehouse = await readWarehouse(company.id, wid, pointScope);
   if (!warehouse) notFound();
 
-  const [stock, movements, all, products] = await Promise.all([
+  const [stock, movements, all, products, lots, trackedProductIds] = await Promise.all([
     readWarehouseStock(warehouse.id),
     readMovements(company.id, { warehouseId: warehouse.id, take: 30, scope: pointScope }),
     // Второй конец перемещения — только склады участка: отдать в список склад,
     // которого сотрудник не видит, значило бы предложить запрещённое движение.
     readWarehouses(company.id, pointScope),
     readMovableProducts(company.id),
+    // Партии предприятия (слайс EY): форма движения выбирает их, а список ниже
+    // показывает сроки — просроченное не продаётся и ждёт списания.
+    readCompanyLots(company.id),
+    // Где учёт партий включён: у таких товаров движение обязано назвать партию.
+    readLotTrackedProducts(company.id),
   ]);
 
   return (
@@ -72,7 +79,7 @@ export default async function WarehousePage({
         ) : (
           <ul className="flex flex-col gap-2">
             {stock.map((s) => (
-              <li key={s.productId} className="border border-hairline rounded-lg p-3 flex items-center gap-3">
+              <li key={`${s.productId}|${s.lotId ?? ""}`} className="border border-hairline rounded-lg p-3 flex items-center gap-3">
                 <div className="w-10 h-10 rounded-md bg-hairline/30 overflow-hidden flex items-center justify-center shrink-0">
                   {s.photoUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -82,10 +89,24 @@ export default async function WarehousePage({
                   )}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <Link href={`/${locale}/product/${s.slug}`} className="text-sm font-medium truncate hover:text-accent">
+                  <Link href={`/${locale}/product/${s.slug}`} className="block truncate text-sm font-medium hover:text-accent">
                     {s.name}
                   </Link>
                   {s.brand ? <div className="text-[11px] text-muted truncate">{s.brand}</div> : null}
+                  {s.lotCode ? (
+                    <div
+                      className={`text-[11px] truncate ${s.lotState === "expired" ? "text-danger" : s.lotState === "soon" ? "text-accent" : "text-muted"}`}
+                    >
+                      {t("lotLine", { code: s.lotCode })}
+                      {s.lotExpiresAt
+                        ? ` · ${
+                            s.lotState === "expired"
+                              ? t("lotExpired", { date: format.dateTime(s.lotExpiresAt, { dateStyle: "short" }) })
+                              : t("lotExpires", { date: format.dateTime(s.lotExpiresAt, { dateStyle: "short" }) })
+                          }`
+                        : null}
+                    </div>
+                  ) : null}
                 </div>
                 <div className="num text-sm shrink-0">{s.qty}</div>
               </li>
@@ -101,8 +122,48 @@ export default async function WarehousePage({
             defaultWarehouseId={warehouse.id}
             warehouses={all.filter((w) => !w.archivedAt).map((w) => ({ id: w.id, name: w.name, kind: w.kind }))}
             products={products.map((p) => ({ id: p.id, name: p.name }))}
+            // Товары с включённым учётом партий: у них «без партии» в выборе нет.
+            tracked={trackedProductIds}
+            lots={lots
+              .filter((l) => !l.archived)
+              .map((l) => ({
+                lotId: l.lotId,
+                productId: l.productId,
+                code: l.code,
+                expiresAt: l.expiresAt,
+                stock: l.stock,
+              }))}
           />
         </div>
+      ) : null}
+
+      {lots.length > 0 ? (
+        <section className="mb-8">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("lotsHeading")}</h2>
+          <ul className="flex flex-col gap-1 text-[13px]">
+            {lots.map((l) => (
+              <li key={l.lotId} className="border border-hairline rounded-md px-3 py-2 break-words">
+                <span className="num">{l.code}</span>
+                {" · "}
+                {l.productName}
+                {" · "}
+                <span className="num">{t("lotHere", { qty: l.stock[warehouse.id] ?? 0 })}</span>
+                {l.expiresAt ? (
+                  <span className={l.state === "expired" ? "text-danger" : l.state === "soon" ? "text-accent" : "text-muted"}>
+                    {" · "}
+                    {l.state === "expired"
+                      ? t("lotExpired", { date: format.dateTime(l.expiresAt, { dateStyle: "short" }) })
+                      : t("lotExpires", { date: format.dateTime(l.expiresAt, { dateStyle: "short" }) })}
+                  </span>
+                ) : (
+                  <span className="text-muted"> · {t("lotNoExpiry")}</span>
+                )}
+                {l.archived ? <span className="text-muted"> · {t("lotArchived")}</span> : null}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-[11.5px] leading-snug text-muted">{t("lotsNote")}</p>
+        </section>
       ) : null}
 
       <section className="mb-8">

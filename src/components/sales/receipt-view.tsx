@@ -84,6 +84,16 @@ export function ReceiptView({
                     <span className="text-muted"> · {t("wasPrice", { price: money(line.listPrice) })}</span>
                   ) : null}
                 </span>
+                {/* Партия и срок (слайс EY): человек с чеком должен понять, его ли это
+                    партия, когда производитель назовёт отозванные. */}
+                {line.lotCode ? (
+                  <span className="block text-[11.5px] text-muted">
+                    {t("lotLine", { code: line.lotCode })}
+                    {line.lotExpiresAt
+                      ? ` · ${t("lotExpires", { date: line.lotExpiresAt.toLocaleDateString(locale) })}`
+                      : ""}
+                  </span>
+                ) : null}
               </div>
               <div className="shrink-0 text-right">
                 <span className="block num">{money(sum)}</span>

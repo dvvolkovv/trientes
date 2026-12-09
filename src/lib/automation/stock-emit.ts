@@ -72,7 +72,10 @@ export async function emitStockEvents(input: {
           pointName: warehouse?.point?.name ?? null,
           movement: input.movement ?? null,
           delta: change.delta,
-          onHand: change.after,
+          // Остаток склада по товару, а не остаток партии (слайс EY): правило «кончилось
+          // на полке» про полку, и сумма живых партий — её число.
+          onHand: change.warehouseAfter,
+          lotId: change.lotId,
         },
       });
     }
@@ -82,8 +85,10 @@ export async function emitStockEvents(input: {
     const changes: StockChange[] = spent.map((a) => ({
       warehouseId: a.warehouseId,
       productId: a.productId,
-      before: a.after - a.delta,
-      after: a.after,
+      // Порог считается по складу: с партиями (слайс EY) расход из одной партии не
+      // означает, что на полке кончилось — там могут лежать другие.
+      before: a.warehouseAfter - a.delta,
+      after: a.warehouseAfter,
       minQty: minQty.get(`${a.warehouseId}:${a.productId}`) ?? 0,
     }));
 

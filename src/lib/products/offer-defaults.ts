@@ -26,6 +26,9 @@ export function emptyOfferInitial(args: { kind: string; policy?: PolicySettings 
     taxPercent: "",
     saleRules: "",
     shareSalesWithOwner: false,
+    // Партии (слайс EY) по умолчанию не ведутся: большинству товаров они не нужны, а
+    // включённый учёт требует партию у каждого прихода.
+    lotTracking: false,
     onlineUrl: "",
     passVisits: "",
     passValidDays: "",

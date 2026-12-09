@@ -37,6 +37,13 @@ export const AUTOMATION_EVENTS = [
    * обещала (дословно разбор `OFFER_PRICE_CHANGED`).
    */
   "WHOLESALE_PRICE_CHANGED",
+  /**
+   * Партия подходит к сроку (слайс EY, ТЗ WPP раздел 7). Без этого просроченный товар
+   * исчезал бы из продажи молча — дефект того же класса, что погасшая без слов кнопка в
+   * BG. Поднимает суточный прогон, а не само движение: срок наступает со временем, а не
+   * с действием человека.
+   */
+  "STOCK_LOT_EXPIRING",
 ] as const;
 export type AutomationEvent = (typeof AUTOMATION_EVENTS)[number];
 
@@ -132,6 +139,12 @@ export type EventData = {
   /** Заявка на закупку (BI): номер заказа и покупатель. */
   orderNumber?: number | null;
   buyerName?: string | null;
+
+  /** Партия (слайс EY): код, срок и сколько её осталось на складе. */
+  lotId?: string | null;
+  lotCode?: string | null;
+  lotExpiresAt?: string | null;
+  daysLeft?: number;
 };
 
 export type AutomationEventRecord = {
@@ -168,6 +181,7 @@ export const EVENT_VARS: Record<AutomationEvent, readonly string[]> = {
   PASSPORT_RECALL_LIFTED: ["product", "reason"],
   OFFER_PRICE_CHANGED: ["product", "price", "currency", "unit"],
   WHOLESALE_PRICE_CHANGED: ["product", "price", "currency"],
+  STOCK_LOT_EXPIRING: ["product", "lot", "warehouse", "point", "onHand", "daysLeft"],
 };
 
 /** Значения подстановок события. Пустое поле даёт пустую строку, а не слово «null». */
@@ -195,5 +209,7 @@ export function eventVars(data: EventData): Record<string, string> {
     price: num(data.price),
     unit: data.unit ?? "",
     buyer: data.buyerName ?? "",
+    lot: data.lotCode ?? "",
+    daysLeft: data.daysLeft === undefined ? "" : String(data.daysLeft),
   };
 }

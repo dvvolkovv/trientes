@@ -46,6 +46,8 @@ describe("validateOffer", () => {
         unit: "pcs",
         cashbackPercent: 5,
         taxPercent: null,
+        // Учёт партий (слайс EY): выключен, пока продавец его не включил.
+        lotTracking: false,
         onlineUrl: "https://shop.example.org/item",
         saleRules: null,
         // Условия абонемента (слайс DJ): у обычного товара их нет, и это null, а не ноль.

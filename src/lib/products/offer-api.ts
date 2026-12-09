@@ -62,6 +62,11 @@ export type OfferRow = {
    */
   stockVisibility: string;
   stockLowQty: unknown;
+  /**
+   * Учёт партий (слайс EY). Его API тоже меняет — партии ведёт как раз учётная система, —
+   * и так же обязан дотащить текущее значение: `PUT` без поля не должен выключать учёт.
+   */
+  lotTracking: boolean;
 };
 
 const num = (value: unknown): string => {
@@ -115,6 +120,7 @@ export function offerInputFromRow(row: OfferRow): OfferInput {
     })),
     stockVisibility: row.stockVisibility,
     stockLowQty: num(row.stockLowQty),
+    lotTracking: row.lotTracking === true,
   };
 }
 
@@ -213,6 +219,13 @@ export function parseOfferPatch(body: unknown): PatchOk | PatchFail {
   // словами — второго списка уровней здесь не заводим (правило BI).
   push(text("stock_visibility", (v) => (offer.stockVisibility = v.toUpperCase() || "BANDS")));
   push(text("stock_low_qty", (v) => (offer.stockLowQty = v)));
+  // Учёт партий (слайс EY): булево поле, и незнакомое значение — отказ по имени поля, а
+  // не молчаливое «выключено».
+  if ("lot_tracking" in raw) {
+    const flag = raw.lot_tracking;
+    if (typeof flag !== "boolean") return { ok: false, reason: "field_invalid", field: "lot_tracking" };
+    offer.lotTracking = flag;
+  }
   if (errors.length > 0) return errors[0]!;
 
   if ("sell_countries" in raw) {
@@ -289,5 +302,6 @@ export function emptyOfferInput(): OfferInput {
     // то, что прод показывал до слайса.
     stockVisibility: "BANDS",
     stockLowQty: "",
+    lotTracking: false,
   };
 }

@@ -106,16 +106,16 @@ describe("validateMovement", () => {
 
 describe("movementPlan", () => {
   it("credits a receipt and debits an issue at once", () => {
-    expect(movementPlan(receipt)).toEqual({ status: "DONE", deltas: [{ warehouseId: "w1", delta: 10 }] });
-    expect(movementPlan(issue)).toEqual({ status: "DONE", deltas: [{ warehouseId: "w1", delta: -3 }] });
+    expect(movementPlan(receipt)).toEqual({ status: "DONE", deltas: [{ warehouseId: "w1", delta: 10, lotId: null }] });
+    expect(movementPlan(issue)).toEqual({ status: "DONE", deltas: [{ warehouseId: "w1", delta: -3, lotId: null }] });
   });
 
   it("moves goods in one step when nobody carries them", () => {
     expect(movementPlan(transfer)).toEqual({
       status: "DONE",
       deltas: [
-        { warehouseId: "w1", delta: -5 },
-        { warehouseId: "w2", delta: 5 },
+        { warehouseId: "w1", delta: -5, lotId: null },
+        { warehouseId: "w2", delta: 5, lotId: null },
       ],
     });
   });
@@ -123,14 +123,14 @@ describe("movementPlan", () => {
   it("with a carrier debits the source only: in transit is a third place, not the destination", () => {
     expect(movementPlan({ ...transfer, carrierName: "DHL" })).toEqual({
       status: "IN_TRANSIT",
-      deltas: [{ warehouseId: "w1", delta: -5 }],
+      deltas: [{ warehouseId: "w1", delta: -5, lotId: null }],
     });
   });
 
   it("applies an ADJUST to the warehouse named, in either direction", () => {
     expect(movementPlan({ ...receipt, kind: "ADJUST", qty: -2, note: "recount" })).toEqual({
       status: "DONE",
-      deltas: [{ warehouseId: "w1", delta: -2 }],
+      deltas: [{ warehouseId: "w1", delta: -2, lotId: null }],
     });
   });
 });
@@ -139,7 +139,7 @@ describe("receivePlan", () => {
   const inTransit = { status: "IN_TRANSIT" as const, toWarehouseId: "w2", fromWarehouseId: "w1", qty: 5 };
 
   it("credits the destination once the goods arrive", () => {
-    expect(receivePlan(inTransit)).toEqual({ ok: true, deltas: [{ warehouseId: "w2", delta: 5 }] });
+    expect(receivePlan(inTransit)).toEqual({ ok: true, deltas: [{ warehouseId: "w2", delta: 5, lotId: null }] });
   });
 
   it("refuses a second receipt: the same goods would arrive twice", () => {
@@ -152,7 +152,7 @@ describe("cancelPlan", () => {
   const inTransit = { status: "IN_TRANSIT" as const, toWarehouseId: "w2", fromWarehouseId: "w1", qty: 5 };
 
   it("returns the goods to the source — a counter-move, not a deletion", () => {
-    expect(cancelPlan(inTransit)).toEqual({ ok: true, deltas: [{ warehouseId: "w1", delta: 5 }] });
+    expect(cancelPlan(inTransit)).toEqual({ ok: true, deltas: [{ warehouseId: "w1", delta: 5, lotId: null }] });
   });
 
   it("refuses to cancel what already arrived", () => {
@@ -162,22 +162,22 @@ describe("cancelPlan", () => {
 
 describe("checkStock", () => {
   it("lets a debit through while the shelf holds enough", () => {
-    expect(checkStock([{ warehouseId: "w1", delta: -3 }], { w1: 10 }, "ISSUE")).toEqual({ ok: true });
+    expect(checkStock([{ warehouseId: "w1", delta: -3, lotId: null }], { "w1|": 10 }, "ISSUE")).toEqual({ ok: true });
   });
 
   it("refuses to drive a balance below zero: negative stock is a typo, not a fact", () => {
-    expect(checkStock([{ warehouseId: "w1", delta: -11 }], { w1: 10 }, "ISSUE")).toEqual({
+    expect(checkStock([{ warehouseId: "w1", delta: -11, lotId: null }], { "w1|": 10 }, "ISSUE")).toEqual({
       ok: false,
       reason: "insufficient_stock",
     });
-    expect(checkStock([{ warehouseId: "w1", delta: -1 }], {}, "TRANSFER")).toEqual({
+    expect(checkStock([{ warehouseId: "w1", delta: -1, lotId: null }], {}, "TRANSFER")).toEqual({
       ok: false,
       reason: "insufficient_stock",
     });
   });
 
   it("lets ADJUST go negative — a recount may discover a hole", () => {
-    expect(checkStock([{ warehouseId: "w1", delta: -11 }], { w1: 10 }, "ADJUST")).toEqual({ ok: true });
+    expect(checkStock([{ warehouseId: "w1", delta: -11, lotId: null }], { "w1|": 10 }, "ADJUST")).toEqual({ ok: true });
   });
 });
 

@@ -12,6 +12,7 @@ import { readPolicyRows } from "@/lib/policies/read";
 import { policyForLimits } from "@/lib/policies/resolve";
 import { readSettings, saleLimits, strictestSaleLimits, type SaleLimits } from "@/lib/policies/settings";
 import { SALE_STALE_DAYS, isStaleStock, saleState, type SalePromoRow, type SaleState } from "@/lib/promos/offer-sale";
+import { availableStockWhere } from "@/lib/warehouse/lots";
 
 const SALE_SELECT = {
   id: true,
@@ -140,7 +141,7 @@ export type StaleOffer = {
  */
 export async function readStaleOffers(companyId: string, limit = 20): Promise<StaleOffer[]> {
   const balances = await prisma.stockBalance.findMany({
-    where: { warehouse: { companyId, kind: "SHELF", archivedAt: null }, qty: { gt: 0 } },
+    where: { warehouse: { companyId, kind: "SHELF", archivedAt: null }, qty: { gt: 0 }, ...availableStockWhere() },
     select: { productId: true, product: { select: { name: true, slug: true } } },
     take: 400,
   });
@@ -206,6 +207,7 @@ export async function pointIdsWithSale(): Promise<string[]> {
   const balances = await prisma.stockBalance.findMany({
     where: {
       qty: { gt: 0 },
+      ...availableStockWhere(),
       productId: { in: [...new Set(sales.map((s) => s.productId))] },
       warehouse: {
         kind: "SHELF",

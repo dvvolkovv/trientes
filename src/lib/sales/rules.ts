@@ -11,6 +11,7 @@ import { checkAddress, checkTxHash } from "@/lib/crypto-ledger/address";
 import { lineTax, type TaxRegime } from "@/lib/tax/vat";
 import { hasPublicPrice, isPriceMode, tierPrice, type PriceTier } from "@/lib/products/price-modes";
 import { activeSale, applySale, type SalePromoRow } from "@/lib/promos/offer-sale";
+import { lotState, type LotStockRow } from "@/lib/warehouse/lots";
 
 export const SALE_PAYMENTS = ["CASH", "CARD", "TRANSFER", "CRYPTO", "OTHER"] as const;
 export type SalePayment = (typeof SALE_PAYMENTS)[number];
@@ -59,6 +60,12 @@ export type SaleLineInput = {
   qty: string;
   /** Пусто — продаём по витринной цене. */
   price: string;
+  /**
+   * Партия (слайс EY). Пусто — у товара партий нет либо продавец их не ведёт. Выбирает
+   * кассир: партия с ближайшим сроком подставлена сама (FEFO), но товар у него в руках,
+   * а у нас только запись.
+   */
+  lotId?: string | null;
 };
 
 export type OfferedProduct = {
@@ -87,6 +94,14 @@ export type OfferedProduct = {
    */
   sale?: SalePromoRow | null;
   saleCashbackPercent?: number | null;
+  /**
+   * Учёт партий у этого предложения (слайс EY): включён — строка обязана назвать партию,
+   * иначе через месяц не ответить, что именно ушло, и адресный отзыв партии не найдёт
+   * покупателя.
+   */
+  lotTracking?: boolean;
+  /** Партии этого товара на выбранной полке с их остатками и сроками. */
+  lots?: readonly LotStockRow[];
 };
 
 export type SaleLineValue = {
@@ -108,6 +123,13 @@ export type SaleLineValue = {
   stocked: boolean;
   /** По какой акции продано (ТЗ 25.3: «сколько продано по акции»). */
   salePromoId: string | null;
+  /**
+   * Партия и её снимок (слайс EY): код и срок печатаются в чеке рядом со ссылкой —
+   * партию могут архивировать, а чек неизменяем.
+   */
+  lotId: string | null;
+  lotCode: string | null;
+  lotExpiresAt: Date | null;
 };
 
 export type SaleTotals = {
@@ -138,6 +160,10 @@ export type SaleReason =
   | "pay_address_invalid"
   | "pay_tx_invalid"
   | "shelf_required"
+  | "lot_required"
+  | "lot_unknown"
+  | "lot_expired"
+  | "lot_insufficient"
   | "daily_limit";
 
 export type SaleInput = {
@@ -253,6 +279,25 @@ export function validateSale(
     const rateOk = rate !== null && rate >= CASHBACK_MIN && rate <= CASHBACK_MAX;
     // Налог считается строкой: сумма строк обязана сойтись с итогом до копейки.
     const tax = lineTax(sum, offer.taxPercent ?? null, ctx.taxRegime ?? "UNSPECIFIED");
+
+    // Партия (слайс EY). Строка чека — **одна** партия: авторазбивки «три из этой, две
+    // из той» нет, потому что два `lotId` в строке означали бы, что покупатель не знает,
+    // что купил (прецеденты DJ и EA). Не хватает в партии — говорим это числом, и кассир
+    // добавляет вторую строку.
+    let lot: LotStockRow | null = null;
+    const serviceLine = isService(offer.unit);
+    if (!serviceLine && offer.lotTracking) {
+      const picked = (raw.lotId ?? "").trim();
+      const rows = offer.lots ?? [];
+      if (!picked) return { ok: false, reason: "lot_required" };
+      lot = rows.find((r) => r.lotId === picked) ?? null;
+      if (!lot) return { ok: false, reason: "lot_unknown" };
+      // Просроченная партия наличием не является: остаток, который нельзя продать, мы
+      // не продаём (прецедент EH — лицензия гасит продажу).
+      if (lotState(lot, ctx.at ?? new Date()) === "expired") return { ok: false, reason: "lot_expired" };
+      if (lot.qty < qty) return { ok: false, reason: "lot_insufficient" };
+    }
+
     lines.push({
       productId: offer.productId,
       name: offer.name,
@@ -266,6 +311,9 @@ export function validateSale(
       taxAmount: tax.tax,
       stocked: !isService(offer.unit),
       salePromoId: sale?.id ?? null,
+      lotId: lot?.lotId ?? null,
+      lotCode: lot?.code ?? null,
+      lotExpiresAt: lot?.expiresAt ?? null,
     });
   }
 
@@ -347,8 +395,10 @@ export function saleTotals(currency: string, lines: readonly SaleLineValue[]): S
 }
 
 /** Что уходит с полки: только товарные строки, по одному движению на строку. */
-export function stockDeltas(lines: readonly SaleLineValue[]): { productId: string; qty: number }[] {
-  return lines.filter((l) => l.stocked).map((l) => ({ productId: l.productId, qty: l.qty }));
+export function stockDeltas(
+  lines: readonly SaleLineValue[],
+): { productId: string; qty: number; lotId: string | null }[] {
+  return lines.filter((l) => l.stocked).map((l) => ({ productId: l.productId, qty: l.qty, lotId: l.lotId }));
 }
 
 export type SaleGateCompany = {

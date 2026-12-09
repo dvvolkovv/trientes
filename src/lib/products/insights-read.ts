@@ -9,6 +9,7 @@
 import { prisma } from "@/lib/prisma";
 import { offerVisible } from "@/lib/products/offers-rules";
 import { effectiveSellCountries } from "@/lib/export-control/rules";
+import { availableStockWhere } from "@/lib/warehouse/lots";
 import {
   INSIGHTS_MAX_LINES,
   aggregateProducerInsights,
@@ -76,6 +77,8 @@ export async function readProducerInsights(opts: {
       where: {
         productId: { in: ids },
         qty: { gt: 0 },
+        // Просроченная партия в «где продаётся» не идёт: её не продают (слайс EY).
+        ...availableStockWhere(),
         warehouse: { kind: "SHELF", archivedAt: null, ...companyFilter },
       },
       select: {

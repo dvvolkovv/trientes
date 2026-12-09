@@ -790,7 +790,10 @@ export async function receiveOrderLine(orderId: string, lineId: string, qtyRaw: 
           createdById: userId,
         },
       });
-      await applyDeltas(tx, line.productId, [{ warehouseId, delta: qty }], "RECEIPT");
+      // Партия в приёмке заказа поставщику не вводится (решение EY: столбцы документа —
+      // один набор условий, и приписать их партии значило бы угадать, какой). Товар
+      // ложится в остаток без партии, и кладовщик разносит его движениями, если ведёт их.
+      await applyDeltas(tx, line.productId, [{ warehouseId, delta: qty, lotId: null }], "RECEIPT");
     });
   } catch (err) {
     if (err instanceof ConcurrentReceipt) return fail("concurrent_receipt");

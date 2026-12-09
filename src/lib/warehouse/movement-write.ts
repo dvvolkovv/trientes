@@ -17,12 +17,15 @@ import { NegativeBalance, applyDeltas, type AppliedDelta } from "@/lib/warehouse
 import { emitStockEvents } from "@/lib/automation/stock-emit";
 import {
   DAILY_MOVEMENTS,
+  balanceKey,
   checkStock,
   isMoveKind,
   movementPlan,
   validateMovement,
   type MoveKind,
 } from "@/lib/warehouse/rules";
+import { lotRequired } from "@/lib/warehouse/lots";
+import { ensureLot } from "@/lib/warehouse/lot-write";
 import { actorMeta, actorUserId, type WriteActor } from "@/lib/write-actor";
 
 export type MovementWriteInput = {
@@ -43,6 +46,15 @@ export type MovementWriteInput = {
    * значило бы запереть простого клиента, который шлёт один запрос руками.
    */
   externalId?: string | null;
+  /**
+   * Партия (слайс EY). Либо выбранная (`lotId`), либо названная кодом (`lotCode`) — у
+   * прихода второе удобнее: коробку с партией набирают стоя у полки, и «сперва заведите
+   * партию на другом экране» означало бы, что партии никто не ведёт. Код ищется без
+   * учёта регистра и заводится, если такого ещё нет.
+   */
+  lotId?: string | null;
+  lotCode?: string | null;
+  lotExpiresAt?: Date | null;
 };
 
 export type MovementWriteFail = { ok: false; reason: string };
@@ -126,6 +138,35 @@ export async function writeMovement(input: {
   // человек обойти не может (дословно правило CO о потолках задач).
   if (movesToday >= DAILY_MOVEMENTS) return fail("daily_limit");
 
+  // Партия: выбранная годится только своя и только этого товара, названная кодом
+  // заводится единственной дверью (`ensureLot`). Учёт включён у предложения — партия
+  // обязательна, и это проверяется до записи, чтобы отказать словами.
+  let lotId: string | null = null;
+  const offer = await prisma.productOffer.findFirst({
+    where: { companyId, productId: product.id },
+    select: { lotTracking: true },
+  });
+  const typedCode = m.lotCode?.trim() || null;
+  if (m.lotId) {
+    const own = await prisma.productLot.findFirst({
+      where: { id: m.lotId, companyId, productId: product.id },
+      select: { id: true },
+    });
+    if (!own) return fail("lot_unknown");
+    lotId = own.id;
+  } else if (typedCode) {
+    const made = await ensureLot({
+      companyId,
+      productId: product.id,
+      code: typedCode,
+      expiresAt: m.lotExpiresAt ?? null,
+      userId: actorUserId(actor),
+    });
+    if (!made.ok) return fail(made.reason);
+    lotId = made.id;
+  }
+  if (!lotId && lotRequired(m.kind as MoveKind, offer?.lotTracking ?? false)) return fail("lot_required");
+
   const plan = movementPlan({
     kind: m.kind,
     fromWarehouseId: m.fromWarehouseId,
@@ -133,16 +174,21 @@ export async function writeMovement(input: {
     qty: m.qty,
     note: m.note,
     carrierName: m.carrierName,
+    lotId,
   });
 
   // Ранняя проверка остатка — чтобы отказать словами, не записав ничего. Решающей она
   // быть не может: под двумя одновременными расходами «до» пропускает оба, и настоящим
   // охранником остаётся проверка получившегося числа внутри транзакции.
+  // stock-all: движение работает и с просроченной партией — её как раз и списывают
+  // расходом или поправкой.
   const current = await prisma.stockBalance.findMany({
     where: { productId: product.id, warehouseId: { in: plan.deltas.map((d) => d.warehouseId) } },
-    select: { warehouseId: true, qty: true },
+    select: { warehouseId: true, lotId: true, qty: true },
   });
-  const have = Object.fromEntries(current.map((b) => [b.warehouseId, Number(b.qty)]));
+  // Ключ — склад и партия: у товара с партиями «на полке десять» не значит «десять в
+  // этой партии».
+  const have = Object.fromEntries(current.map((b) => [balanceKey(b.warehouseId, b.lotId), Number(b.qty)]));
   const enough = checkStock(plan.deltas, have, m.kind as MoveKind);
   if (!enough.ok) return fail(enough.reason);
 
@@ -164,6 +210,7 @@ export async function writeMovement(input: {
           expectedAt: m.expectedAt,
           arrivedAt: plan.status === "DONE" && m.kind === "TRANSFER" ? new Date() : null,
           note: m.note?.trim() || null,
+          lotId,
           createdById: actorUserId(actor),
           externalId: external,
         },
@@ -177,7 +224,7 @@ export async function writeMovement(input: {
       actorUserId: actorUserId(actor),
       action: "MOVEMENT_RECORDED",
       subject: product.slug,
-      meta: { kind: m.kind, qty: m.qty, status: plan.status, ...actorMeta(actor) },
+      meta: { kind: m.kind, qty: m.qty, status: plan.status, ...(lotId ? { lot: typedCode ?? lotId } : {}), ...actorMeta(actor) },
     });
     // Изменение остатка (EO) и пересечение порога (CO) — после коммита: откатившийся
     // расход факта не оставляет.

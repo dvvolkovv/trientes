@@ -5,6 +5,7 @@
 import { prisma } from "@/lib/prisma";
 import { firstPhotoUrl } from "@/lib/products/read";
 import { transitTotals } from "@/lib/warehouse/rules";
+import { lotState, type LotState } from "@/lib/warehouse/lots";
 
 export type WarehouseRow = {
   id: string;
@@ -91,17 +92,29 @@ export type StockRow = {
   brand: string | null;
   photoUrl: string | null;
   qty: number;
+  /**
+   * Партия и её срок (слайс EY). Пусто — остаток без партии. Продавцу показывается и
+   * просроченное: оно есть на полке, его надо списать, а молчание читалось бы как
+   * пропавший остаток.
+   */
+  lotId: string | null;
+  lotCode: string | null;
+  lotExpiresAt: Date | null;
+  lotState: LotState;
 };
 
 export async function readWarehouseStock(warehouseId: string): Promise<StockRow[]> {
+  // stock-all: продавцу показываем и просроченное — оно лежит на полке и ждёт списания.
   const rows = await prisma.stockBalance.findMany({
     where: { warehouseId },
-    orderBy: { updatedAt: "desc" },
+    // Сперва то, что скоро истечёт: в кабинете это и есть порядок работы кладовщика.
+    orderBy: [{ expiresAt: "asc" }, { updatedAt: "desc" }],
     take: 200,
     select: {
       productId: true,
       qty: true,
       product: { select: { slug: true, name: true, brand: true, photos: true } },
+      lot: { select: { id: true, code: true, expiresAt: true } },
     },
   });
   return rows.map((r) => ({
@@ -111,15 +124,93 @@ export async function readWarehouseStock(warehouseId: string): Promise<StockRow[
     brand: r.product.brand,
     photoUrl: firstPhotoUrl(r.product.photos),
     qty: Number(r.qty),
+    lotId: r.lot?.id ?? null,
+    lotCode: r.lot?.code ?? null,
+    lotExpiresAt: r.lot?.expiresAt ?? null,
+    lotState: lotState({ expiresAt: r.lot?.expiresAt ?? null }),
   }));
+}
+
+/**
+ * Партии товаров предприятия — выбор в форме движения и список в кабинете (слайс EY).
+ * Остаток считается **по складам**: расход списывает с конкретной полки, и «всего сто»
+ * не говорит, есть ли эти сто там, откуда их списывают.
+ */
+export async function readCompanyLots(
+  companyId: string,
+  opts: { productId?: string; take?: number } = {},
+): Promise<
+  {
+    lotId: string;
+    code: string;
+    productId: string;
+    productName: string;
+    expiresAt: Date | null;
+    producedAt: Date | null;
+    note: string | null;
+    archived: boolean;
+    state: LotState;
+    stock: Record<string, number>;
+    total: number;
+  }[]
+> {
+  const lots = await prisma.productLot.findMany({
+    where: { companyId, ...(opts.productId ? { productId: opts.productId } : {}) },
+    orderBy: [{ archivedAt: "asc" }, { expiresAt: "asc" }, { code: "asc" }],
+    take: opts.take ?? 300,
+    select: {
+      id: true,
+      code: true,
+      productId: true,
+      expiresAt: true,
+      producedAt: true,
+      note: true,
+      archivedAt: true,
+      product: { select: { name: true } },
+      balances: { select: { warehouseId: true, qty: true } },
+    },
+  });
+  return lots.map((l) => {
+    const stock: Record<string, number> = {};
+    for (const b of l.balances) stock[b.warehouseId] = (stock[b.warehouseId] ?? 0) + Number(b.qty);
+    return {
+      lotId: l.id,
+      code: l.code,
+      productId: l.productId,
+      productName: l.product.name,
+      expiresAt: l.expiresAt,
+      producedAt: l.producedAt,
+      note: l.note,
+      archived: Boolean(l.archivedAt),
+      state: lotState({ expiresAt: l.expiresAt }),
+      stock,
+      total: Object.values(stock).reduce((a, b) => a + b, 0),
+    };
+  });
+}
+
+/**
+ * Товары, у которых продавец включил учёт партий (слайс EY). Форма движения по этому
+ * списку решает, предлагать ли «без партии»: действие такое движение всё равно отвергнет,
+ * а кнопка-обманка хуже отказа (правило BI).
+ */
+export async function readLotTrackedProducts(companyId: string): Promise<string[]> {
+  const rows = await prisma.productOffer.findMany({
+    where: { companyId, lotTracking: true },
+    select: { productId: true },
+    take: 500,
+  });
+  return rows.map((r) => r.productId);
 }
 
 /** Остаток одного товара по складам предприятия — строка под формой паспорта в кабинете. */
 export async function readStockByProduct(companyId: string, productId: string) {
+  // stock-all: числа продавца — весь остаток, а просрочка названа своим числом рядом.
   const rows = await prisma.stockBalance.findMany({
     where: { productId, warehouse: { companyId } },
     select: {
       qty: true,
+      expiresAt: true,
       warehouse: { select: { id: true, name: true, kind: true, archivedAt: true } },
     },
   });
@@ -127,16 +218,31 @@ export async function readStockByProduct(companyId: string, productId: string) {
     where: { companyId, productId, status: "IN_TRANSIT" },
     select: { status: true, qty: true, productId: true },
   });
-  return {
-    byWarehouse: rows
-      .map((r) => ({
+  // Строк по складу столько, сколько партий (слайс EY): показываем сумму, а просрочку —
+  // отдельным числом. Ноль просрочки строкой не печатается: это правило экрана.
+  const now = new Date();
+  const byId = new Map<
+    string,
+    { warehouseId: string; name: string; kind: string; archived: boolean; qty: number; expired: number }
+  >();
+  for (const r of rows) {
+    const key = r.warehouse.id;
+    const row =
+      byId.get(key) ??
+      {
         warehouseId: r.warehouse.id,
         name: r.warehouse.name,
         kind: r.warehouse.kind,
         archived: Boolean(r.warehouse.archivedAt),
-        qty: Number(r.qty),
-      }))
-      .sort((a, b) => b.qty - a.qty || a.name.localeCompare(b.name)),
+        qty: 0,
+        expired: 0,
+      };
+    row.qty += Number(r.qty);
+    if (r.expiresAt.getTime() <= now.getTime()) row.expired += Number(r.qty);
+    byId.set(key, row);
+  }
+  return {
+    byWarehouse: [...byId.values()].sort((a, b) => b.qty - a.qty || a.name.localeCompare(b.name)),
     // «В пути» — своё число, а не остаток склада-получателя.
     inTransit: transitTotals(transit.map((t) => ({ ...t, qty: Number(t.qty) })))[productId] ?? 0,
   };
@@ -231,6 +337,7 @@ export async function readMovableProducts(companyId: string, take = 200) {
       select: { productId: true, product: { select: { name: true, slug: true } } },
       take,
     }),
+    // stock-all: выбор товара в форме движения — всё, что предприятие трогало.
     prisma.stockBalance.findMany({
       where: { warehouse: { companyId }, product: { deletedAt: null } },
       select: { productId: true, product: { select: { name: true, slug: true } } },

@@ -115,7 +115,7 @@ describe("чек кассы", () => {
     );
     expect(res.ok).toBe(true);
     if (!res.ok) return;
-    expect(stockDeltas(res.value.lines)).toEqual([{ productId: "p-tea", qty: 3 }]);
+    expect(stockDeltas(res.value.lines)).toEqual([{ productId: "p-tea", qty: 3, lotId: null }]);
   });
 
   it("крипта без имени монеты не принимается", () => {
@@ -179,6 +179,9 @@ describe("чек кассы", () => {
       taxAmount: 0,
       stocked: true,
       salePromoId: null,
+      lotId: null,
+      lotCode: null,
+      lotExpiresAt: null,
     };
     expect(saleTotals("EUR", [line, line]).total).toBe(0.6);
   });

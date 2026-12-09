@@ -799,6 +799,9 @@ export default async function CompanyProductEditor({
               // Видимость остатка (слайс EX, ТЗ WPP раздел 7). Умолчание — полоса «в
               // наличии / нет», то есть прежнее поведение BC.
               stockVisibility: offer?.stockVisibility ?? "BANDS",
+              // Учёт партий (слайс EY): выключен по умолчанию — большинству товаров партии
+              // не нужны, и требовать их у каждого прихода означало бы паралич.
+              lotTracking: offer?.lotTracking === true,
               stockLowQty: offer?.stockLowQty === null || offer === null ? "" : String(offer.stockLowQty),
               negotiateMinPrice:
                 offer?.negotiateMinPrice === null || offer === null ? "" : String(offer.negotiateMinPrice),
@@ -1418,6 +1421,7 @@ async function ProductWizardScreen({
                   })),
                   // Видимость остатка (слайс EX): мастер правит её той же формой.
                   stockVisibility: offer.stockVisibility,
+                  lotTracking: offer.lotTracking,
                   stockLowQty: offer.stockLowQty === null ? "" : String(offer.stockLowQty),
                   negotiateMinPrice: offer.negotiateMinPrice === null ? "" : String(offer.negotiateMinPrice),
                   negotiateReplyHours:

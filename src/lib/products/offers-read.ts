@@ -26,6 +26,7 @@ import { publicFieldOn } from "@/lib/company-public-fields";
 import { orderOffers } from "@/lib/products/buy-box";
 import { priceView, sortTiers, type PriceMode, type PriceTier, type PriceView } from "@/lib/products/price-modes";
 import { effectiveSellCountries } from "@/lib/export-control/rules";
+import { availableStockWhere } from "@/lib/warehouse/lots";
 import {
   offerTermsFor,
   orderByCountry,
@@ -338,7 +339,8 @@ export async function readProductOffers(
                   lon: true,
                 },
               },
-              balances: { where: { productId }, select: { qty: true } },
+              // Просроченная партия в наличии не считается (слайс EY).
+              balances: { where: { productId, ...availableStockWhere() }, select: { qty: true } },
             },
           },
           // Точки предприятия нужны услуге: её «где» — это место продавца.
@@ -658,6 +660,8 @@ export async function readCompanyOffers(companyId: string, take = 24): Promise<S
     where: {
       productId: { in: offers.map((o) => o.productId) },
       warehouse: { companyId, ...LIVE_SHELF },
+      // Просроченная партия наличием не является (слайс EY).
+      ...availableStockWhere(),
     },
     _sum: { qty: true },
   });
@@ -761,6 +765,8 @@ export async function readOfferForCabinet(companyId: string, productId: string) 
       // Видимость остатка и порог «мало» (слайс EX): их правит та же форма предложения.
       stockVisibility: true,
       stockLowQty: true,
+      /** Учёт партий (слайс EY): его правит та же форма. */
+      lotTracking: true,
       // Режим цены, ступени и поля торга (слайс ER, ТЗ WPP 19.1).
       priceMode: true,
       negotiateMinPrice: true,
@@ -826,6 +832,7 @@ export async function pointIdsWithProduct(slug: string): Promise<string[]> {
     where: {
       productId: product.id,
       qty: { gt: 0 },
+      ...availableStockWhere(),
       warehouse: {
         ...LIVE_SHELF,
         pointId: { not: null },
@@ -875,7 +882,7 @@ export async function readPointOffers(
     select: {
       pointId: true,
       companyId: true,
-      balances: { where: { qty: { gt: 0 } }, select: { productId: true }, take: 50 },
+      balances: { where: { qty: { gt: 0 }, ...availableStockWhere() }, select: { productId: true }, take: 50 },
     },
   });
 

@@ -8,6 +8,7 @@ import { readCompanyRates } from "@/lib/loyalty/read";
 import { isService, type OfferedProduct } from "@/lib/sales/rules";
 import { taxSummary, type TaxRegime } from "@/lib/tax/vat";
 import { offerTermsFor } from "@/lib/products/country-terms";
+import { availableStockWhere } from "@/lib/warehouse/lots";
 
 /**
  * Что касса умеет продать: товар с живым предложением этого предприятия. Ставка
@@ -84,6 +85,8 @@ export async function readTillProducts(
         passVisits: true,
         passValidDays: true,
         passAppliesToProductId: true,
+        /** Учёт партий (слайс EY): включён — строка чека обязана назвать партию. */
+        lotTracking: true,
         // Режим цены и ступени (слайс ER): касса продаёт по ступени набранного
         // количества, а у договорного режима требует цену рукой.
         priceMode: true,
@@ -129,11 +132,20 @@ export async function readTillProducts(
 
   const balances = warehouseId
     ? await prisma.stockBalance.findMany({
-        where: { warehouseId, productId: { in: offers.map((o) => o.productId) } },
+        // Доступный остаток: просроченные партии в него не входят (слайс EY) — остаток,
+        // который нельзя продать, наличием не является.
+        where: { warehouseId, productId: { in: offers.map((o) => o.productId) }, ...availableStockWhere() },
         select: { productId: true, qty: true },
       })
     : [];
-  const stock = new Map(balances.map((b) => [b.productId, Number(b.qty)]));
+  const stock = new Map<string, number>();
+  for (const b of balances) stock.set(b.productId, (stock.get(b.productId) ?? 0) + Number(b.qty));
+
+  // Партии выбранной полки (слайс EY). Читает их **то же** чтение, что цены: иначе
+  // разбор чека не знал бы партий вовсе и отвергал любую выбранную («этой партии нет на
+  // этой полке») — ровно это поймал живой прогон EY.
+  const lotsByProduct = warehouseId ? await readShelfLots(companyId, [warehouseId]) : {};
+  const shelfLots = warehouseId ? (lotsByProduct[warehouseId] ?? {}) : {};
 
   return offers.map((o) => {
     const terms = o.countryTerms.map((t) => ({
@@ -242,6 +254,13 @@ export async function readTillProducts(
       passVisits: o.passVisits,
       passValidDays: o.passValidDays,
       passAppliesToProductId: o.passAppliesToProductId,
+      lotTracking: o.lotTracking,
+      lots: (shelfLots[o.productId] ?? []).map((l) => ({
+        lotId: l.lotId,
+        code: l.code,
+        expiresAt: l.expiresAt,
+        qty: l.qty,
+      })),
       byCountry,
     };
   });
@@ -258,13 +277,64 @@ export async function readShelfStock(
 ): Promise<Record<string, Record<string, number>>> {
   if (shelfIds.length === 0) return {};
   const rows = await prisma.stockBalance.findMany({
-    where: { warehouseId: { in: [...shelfIds] }, product: { offers: { some: { companyId, status: "ACTIVE" } } } },
+    where: {
+      warehouseId: { in: [...shelfIds] },
+      product: { offers: { some: { companyId, status: "ACTIVE" } } },
+      // Просроченные партии не продаются, значит и в число на полке не идут (слайс EY).
+      ...availableStockWhere(),
+    },
     select: { warehouseId: true, productId: true, qty: true },
   });
   const out: Record<string, Record<string, number>> = {};
   for (const r of rows) {
     out[r.warehouseId] ??= {};
-    out[r.warehouseId][r.productId] = Number(r.qty);
+    // Строк по товару столько, сколько партий: число полки — их сумма.
+    out[r.warehouseId][r.productId] = (out[r.warehouseId][r.productId] ?? 0) + Number(r.qty);
+  }
+  return out;
+}
+
+/**
+ * Партии товаров на полках кассы (слайс EY): код, срок и остаток **именно этой партии**.
+ * Строка чека — одна партия, поэтому кассир выбирает её, а не получает сумму по складу;
+ * просроченные отдаются тоже и помечены сроком — продавец должен видеть, что они есть,
+ * и списать их, а не удивляться пропавшему остатку.
+ */
+export async function readShelfLots(
+  companyId: string,
+  shelfIds: readonly string[],
+): Promise<Record<string, Record<string, { lotId: string; code: string; expiresAt: Date | null; qty: number }[]>>> {
+  if (shelfIds.length === 0) return {};
+  // stock-all: просроченные партии кассе отдаются тоже и помечены сроком — продавец
+  // должен видеть, что они есть, и списать их, а не удивляться пропавшему остатку.
+  // Продать их не даст `validateSale`.
+  const rows = await prisma.stockBalance.findMany({
+    where: {
+      warehouseId: { in: [...shelfIds] },
+      lotId: { not: null },
+      qty: { gt: 0 },
+      product: { offers: { some: { companyId, status: "ACTIVE" } } },
+    },
+    orderBy: { expiresAt: "asc" },
+    select: {
+      warehouseId: true,
+      productId: true,
+      qty: true,
+      lot: { select: { id: true, code: true, expiresAt: true } },
+    },
+    take: 2000,
+  });
+  const out: Record<string, Record<string, { lotId: string; code: string; expiresAt: Date | null; qty: number }[]>> = {};
+  for (const r of rows) {
+    if (!r.lot) continue;
+    out[r.warehouseId] ??= {};
+    out[r.warehouseId][r.productId] ??= [];
+    out[r.warehouseId][r.productId].push({
+      lotId: r.lot.id,
+      code: r.lot.code,
+      expiresAt: r.lot.expiresAt,
+      qty: Number(r.qty),
+    });
   }
   return out;
 }
@@ -281,6 +351,13 @@ export type ReceiptLine = {
   taxPercent: number | null;
   taxAmount: number;
   productSlug: string | null;
+  /**
+   * Партия и её срок снимком (слайс EY). Печатаются и продавцу, и покупателю: при отзыве
+   * партии человек с чеком в руках должен понять, его ли это партия — иначе оповещение
+   * «партии L-SOON и L-FAR отозваны» ему ничего не говорит.
+   */
+  lotCode: string | null;
+  lotExpiresAt: Date | null;
 };
 
 export type Receipt = {
@@ -363,6 +440,8 @@ const RECEIPT_SELECT = {
       cashbackAmount: true,
       taxPercent: true,
       taxAmount: true,
+      lotCode: true,
+      lotExpiresAt: true,
       product: { select: { slug: true } },
     },
   },
@@ -406,6 +485,8 @@ type Row = {
     cashbackAmount: unknown;
     taxPercent: unknown;
     taxAmount: unknown;
+    lotCode: string | null;
+    lotExpiresAt: Date | null;
     product: { slug: string } | null;
   }[];
 };
@@ -468,6 +549,8 @@ function shape(row: Row): Receipt {
       taxPercent: l.taxPercent === null ? null : Number(l.taxPercent),
       taxAmount: Number(l.taxAmount),
       productSlug: l.product?.slug ?? null,
+      lotCode: l.lotCode,
+      lotExpiresAt: l.lotExpiresAt,
     })),
   };
 }

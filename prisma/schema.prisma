@@ -217,6 +217,7 @@ model User {
   recallsDeclared          ProductRecall[]          @relation("RecallAuthor")
   recallChecks             ProductRecallCheck[]     @relation("RecallCheckAuthor")
   stockMovements           StockMovement[]          @relation("StockMovementAuthor")
+  productLots              ProductLot[]             @relation("ProductLotAuthor")
   companyFollows           CompanyFollow[]          @relation("CompanyFollower")
   promoSends               PromoSend[]              @relation("PromoSender")
   promoDeliveries          PromoDelivery[]          @relation("PromoRecipient")
@@ -1228,6 +1229,7 @@ model Company {
   blockVersions      ProductBlockVersion[] @relation("BlockVersionCompany")
   warehouses         Warehouse[]
   stockMovements     StockMovement[]
+  productLots        ProductLot[]             @relation("CompanyProductLots")
   productOffers      ProductOffer[]
   productImports     ProductImport[]
   recallsDeclared    ProductRecall[]       @relation("RecallCompany")
@@ -2968,6 +2970,7 @@ model Product {
   aiCheck        ProductAiCheck?
   importRows     ProductImportRow[]     @relation("ImportRowProduct")
   recalls        ProductRecall[]
+  lots           ProductLot[]
   lessons        CourseLesson[]
   courseAccess   CourseAccess[]
   members        ProductMember[]
@@ -3390,9 +3393,66 @@ model StockBalance {
 
   qty Decimal @db.Decimal(18, 3)
 
+  /// Партия (слайс EY, ТЗ WPP раздел 7). Пусто — остаток без партии: большинству товаров
+  /// партии не нужны, и требовать их у каждого прихода означало бы паралич.
+  lotId String?
+  lot   ProductLot? @relation(fields: [lotId], references: [id], onDelete: Cascade)
+
+  /// Третье поле ключа остатка. `NULL` в `UNIQUE` у Postgres ничего не держит (NULL-ы
+  /// различны — записано ещё в ES), и `upsert` по тройке с nullable завёл бы **второй**
+  /// «остаток без партии». Поэтому ключ — строка (`lotId ?? ""`), и автор у неё один:
+  /// `stockKey` в `src/lib/warehouse/lots.ts` (прецедент производного `docRubricKey` в BV).
+  lotKey String @default("")
+
+  /// Снимок срока партии. «Без срока» — далёкая дата, а не `NULL`: остаток читают
+  /// тринадцать мест, и `OR` в каждом означал бы, что забытое место тихо продаёт
+  /// просрочку (дефект класса BX). Снимок даёт **одно** условие `AVAILABLE_STOCK`
+  /// (`expiresAt > now`), рабочий индекс и готовый порядок FEFO.
+  expiresAt DateTime @default(dbgenerated("'9999-12-31 00:00:00'::timestamp without time zone"))
+
   updatedAt DateTime @updatedAt
 
-  @@unique([warehouseId, productId])
+  @@unique([warehouseId, productId, lotKey])
+  @@index([productId])
+  @@index([productId, expiresAt])
+  @@index([lotId])
+}
+
+/// Партия или серия (слайс EY, ТЗ WPP 7 и 12.3). Принадлежит **предприятию и товару**, а
+/// не паспорту мира: код назначает тот, кто партию получил или произвёл, и у двух
+/// продавцов одной вещи партии разные. Поле одно (`code`) — «партия или серия, как её
+/// называет производитель»: два кода на одну строку дали бы два разных опознания.
+model ProductLot {
+  id        String  @id @default(cuid())
+  companyId String
+  company   Company @relation("CompanyProductLots", fields: [companyId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  code String
+
+  producedAt DateTime?
+  /// Срок годности — дата, а не час: часового пояса у партии нет, и «до 18:00» означало бы
+  /// неизвестно чей вечер (приём BF и BN). Хранится концом дня по UTC.
+  expiresAt DateTime?
+
+  note String? @db.Text
+
+  /// Партия не удаляется, а архивируется: по ней записаны движения и строки чеков.
+  archivedAt DateTime?
+
+  createdById String?
+  createdBy   User?   @relation("ProductLotAuthor", fields: [createdById], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  balances  StockBalance[]
+  movements StockMovement[]
+  saleLines SaleLine[]
+
+  @@unique([companyId, productId, code])
+  @@index([companyId, expiresAt])
   @@index([productId])
 }
 
@@ -3458,6 +3518,11 @@ model StockMovement {
   /// шлёт один запрос руками.
   externalId String?
 
+  /// Партия, которую движение привезло, увезло или поправило (слайс EY). Пусто — товар
+  /// без партий. Перемещение везёт **ту же** партию: партия — свойство товара, а не места.
+  lotId String?
+  lot   ProductLot? @relation(fields: [lotId], references: [id], onDelete: SetNull)
+
   createdById String?
   createdBy   User?   @relation("StockMovementAuthor", fields: [createdById], references: [id], onDelete: SetNull)
 
@@ -3470,6 +3535,7 @@ model StockMovement {
   /// Индекс существует в базе с миграции CK, но в схеме объявлен не был —
   /// расхождение всплыло первым же `migrate diff` (он предлагал его снести).
   @@index([saleId])
+  @@index([lotId])
 }
 
 enum OfferStatus {
@@ -3716,6 +3782,12 @@ model ProductOffer {
   /// несогласившегося в общий итог **не идут**, и число согласившихся названо на экране,
   /// иначе итог читался бы как полная картина (правило BK).
   shareSalesWithOwner Boolean @default(false)
+
+  /// Ведём ли партии по этому товару (слайс EY, ТЗ WPP 7). Включено — приход требует
+  /// партию, расход и перемещение требуют выбор. Выводить «ведём ли» из факта нельзя:
+  /// кладовщик забыл бы партию, товар лёг бы в «без партии», и адресный отзыв его не
+  /// нашёл бы — защита существовала бы только на бумаге.
+  lotTracking Boolean @default(false)
 
   /// Расписание занятий этого предложения (слайс DI): у занятия расписание и есть наличие.
   slots ClassSlot[]
@@ -4587,9 +4659,18 @@ model SaleLine {
   offerPromoId String?
   offerPromo   OfferPromo? @relation(fields: [offerPromoId], references: [id], onDelete: SetNull)
 
+  /// Какая партия ушла (слайс EY). Строка чека — **одна** партия: два `lotId` означали бы,
+  /// что покупатель не знает, что купил. Код и срок печатаются снимком рядом — партию
+  /// могут архивировать, а чек неизменяем.
+  lotId   String?
+  lot     ProductLot? @relation(fields: [lotId], references: [id], onDelete: SetNull)
+  lotCode String?
+  lotExpiresAt DateTime?
+
   @@index([saleId])
   @@index([productId])
   @@index([offerPromoId])
+  @@index([lotId])
 }
 
 /// Ключ read-only API предприятия (слайс CL, ТЗ 6.4 «API для интеграции с кассами и

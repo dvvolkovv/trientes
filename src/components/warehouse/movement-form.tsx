@@ -2,12 +2,20 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { recordMovement } from "@/app/actions/warehouses";
 import { MOVE_KINDS } from "@/lib/warehouse/rules";
 
 export type MoveWarehouse = { id: string; name: string; kind: string };
 export type MoveProduct = { id: string; name: string };
+/** Партия товара (слайс EY): код, срок и остаток по складам. */
+export type MoveLot = {
+  lotId: string;
+  productId: string;
+  code: string;
+  expiresAt: Date | null;
+  stock: Record<string, number>;
+};
 
 /**
  * Движение склада. Перевозчик — не украшение: названный перевозчик превращает
@@ -18,12 +26,24 @@ export function MovementForm({
   companyId,
   warehouses,
   products,
+  lots = [],
+  tracked = [],
   defaultWarehouseId,
   fixedKind,
 }: {
   companyId: string;
   warehouses: MoveWarehouse[];
   products: MoveProduct[];
+  /**
+   * Партии (слайс EY). У прихода партию **называют кодом** — её набирают стоя у полки с
+   * коробкой в руках; у расхода и перемещения выбирают из тех, что уже есть.
+   */
+  lots?: MoveLot[];
+  /**
+   * Товары с включённым учётом партий (слайс EY): у них «без партии» не предлагается —
+   * действие всё равно отвергнет такое движение (правило BI «обманка хуже отказа»).
+   */
+  tracked?: readonly string[];
   defaultWarehouseId?: string;
   /**
    * Мастер создания (слайс DK) кладёт первый приход на полку: вид движения и товар там
@@ -33,6 +53,9 @@ export function MovementForm({
   fixedKind?: string;
 }) {
   const t = useTranslations("warehouses");
+  // Язык страницы, а не язык браузера: живой прогон EY поймал «12/8/2026» в русском
+  // списке партий — та же болезнь, что срок приглашения в DD.
+  const locale = useLocale();
   const router = useRouter();
   const [kind, setKind] = useState<string>(fixedKind ?? "RECEIPT");
   const [productId, setProductId] = useState(products[0]?.id ?? "");
@@ -43,6 +66,9 @@ export function MovementForm({
   const [tracking, setTracking] = useState("");
   const [expected, setExpected] = useState("");
   const [note, setNote] = useState("");
+  const [lotId, setLotId] = useState("");
+  const [lotCode, setLotCode] = useState("");
+  const [lotExpiresAt, setLotExpiresAt] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
   const [pending, start] = useTransition();
@@ -53,6 +79,15 @@ export function MovementForm({
   const needsFrom = kind === "ISSUE" || kind === "TRANSFER";
   const needsTo = kind === "RECEIPT" || kind === "TRANSFER" || kind === "ADJUST";
   const isTransfer = kind === "TRANSFER";
+  // Партии этого товара: у расхода и перемещения — те, что лежат на складе-источнике, в
+  // порядке FEFO (сперва истекающие). У прихода выбор не нужен: там партию называют кодом.
+  const productLots = lots
+    .filter((l) => l.productId === productId)
+    .sort((a, b) => (a.expiresAt?.getTime() ?? Infinity) - (b.expiresAt?.getTime() ?? Infinity));
+  const sourceLots = needsFrom && fromId ? productLots.filter((l) => (l.stock[fromId] ?? 0) > 0) : productLots;
+  // Партия обязательна — значит и выбор без неё не предлагаем. У поправки она не нужна:
+  // пересчёт вправе найти дыру и в остатке без партии.
+  const lotNeeded = tracked.includes(productId) && kind !== "ADJUST";
 
   return (
     <div className="border border-hairline rounded-lg p-4 space-y-3">
@@ -141,6 +176,43 @@ export function MovementForm({
           </>
         ) : null}
 
+        {kind === "RECEIPT" ? (
+          <>
+            <label className="block space-y-1">
+              <span className={label}>{t("lotCode")}</span>
+              <input
+                value={lotCode}
+                onChange={(e) => setLotCode(e.target.value)}
+                placeholder={t("lotCodePlaceholder")}
+                className={field}
+              />
+            </label>
+            <label className="block space-y-1">
+              <span className={label}>{t("lotExpiresAt")}</span>
+              <input
+                type="date"
+                value={lotExpiresAt}
+                onChange={(e) => setLotExpiresAt(e.target.value)}
+                className={field}
+              />
+            </label>
+          </>
+        ) : (
+          <label className="block space-y-1">
+            <span className={label}>{t("lot")}</span>
+            <select value={lotId} onChange={(e) => setLotId(e.target.value)} className={field}>
+              <option value="">{lotNeeded ? t("lotPick") : t("lotAny")}</option>
+              {sourceLots.map((l) => (
+                <option key={l.lotId} value={l.lotId}>
+                  {l.code}
+                  {needsFrom && fromId ? ` · ${l.stock[fromId] ?? 0}` : ""}
+                  {l.expiresAt ? ` · ${l.expiresAt.toLocaleDateString(locale)}` : ""}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+
         <label className="block space-y-1 md:col-span-2">
           <span className={label}>{kind === "ADJUST" ? t("reason") : t("note")}</span>
           <input value={note} onChange={(e) => setNote(e.target.value)} className={field} />
@@ -152,7 +224,7 @@ export function MovementForm({
 
       <button
         type="button"
-        disabled={pending || !productId}
+        disabled={pending || !productId || (lotNeeded && !lotId && kind !== "RECEIPT")}
         onClick={() => {
           setError(null);
           setDone(null);
@@ -167,10 +239,17 @@ export function MovementForm({
               trackingCode: isTransfer ? tracking || null : null,
               expectedAt: isTransfer && expected ? expected : null,
               note: note || null,
+              // Партия: у прихода — названная кодом (заводится, если такой ещё нет), у
+              // остальных видов — выбранная из имеющихся.
+              lotId: kind === "RECEIPT" ? null : lotId || null,
+              lotCode: kind === "RECEIPT" ? lotCode || null : null,
+              lotExpiresAt: kind === "RECEIPT" ? lotExpiresAt || null : null,
             });
             if (r.ok) {
               setQty("");
               setNote("");
+              setLotCode("");
+              setLotExpiresAt("");
               setDone(r.status === "IN_TRANSIT" ? "transit" : "done");
               router.refresh();
             } else {
@@ -183,6 +262,9 @@ export function MovementForm({
         {t("record")}
       </button>
 
+      {lotNeeded && !lotId && kind !== "RECEIPT" ? (
+        <p className="text-[12px] text-muted">{t("lotNeededHint")}</p>
+      ) : null}
       {done ? <p className="text-[13px] text-accent">{t(`recorded.${done}`)}</p> : null}
       {error ? <p className="text-[13px] text-red-500">{t(`error.${error}`)}</p> : null}
     </div>

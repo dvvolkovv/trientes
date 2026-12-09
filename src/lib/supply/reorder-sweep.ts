@@ -15,6 +15,7 @@ import { logCompanyAction } from "@/lib/company-team/journal";
 import { notifySupplyEvent, supplyManagers } from "@/lib/supply/notify";
 import { ensureProducerSupplier } from "@/lib/supply/producer-supplier";
 import { producerTarget } from "@/lib/supply/passport";
+import { availableStockWhere } from "@/lib/warehouse/lots";
 import {
   reorderPlan,
   resolveResponsible,
@@ -210,7 +211,9 @@ export async function runReorderSweep(now: Date = new Date()): Promise<ReorderSw
 
   const [balances, transit, openLines, responsibles, promos, sales] = await Promise.all([
     prisma.stockBalance.findMany({
-      where: { warehouseId: { in: warehouseIds }, productId: { in: productIds } },
+      // Доступный остаток (слайс EY): просроченную партию заказывать надо, а не считать
+      // её запасом — иначе прогон молчит, пока на полке лежит то, что нельзя продать.
+      where: { warehouseId: { in: warehouseIds }, productId: { in: productIds }, ...availableStockWhere() },
       select: { warehouseId: true, productId: true, qty: true },
     }),
     // Товар у перевозчика уже куплен: без этого прогон каждое утро заказывает то, что едет.
@@ -254,7 +257,12 @@ export async function runReorderSweep(now: Date = new Date()): Promise<ReorderSw
   ]);
 
   const key = (w: string, p: string) => `${w}:${p}`;
-  const onHand = new Map(balances.map((b) => [key(b.warehouseId, b.productId), Number(b.qty)]));
+  // Партий у товара может быть несколько (слайс EY): остаток пары — их сумма.
+  const onHand = new Map<string, number>();
+  for (const b of balances) {
+    const k = key(b.warehouseId, b.productId);
+    onHand.set(k, (onHand.get(k) ?? 0) + Number(b.qty));
+  }
   const inTransit = new Map<string, number>();
   for (const m of transit) {
     if (!m.toWarehouseId) continue;

@@ -19,6 +19,7 @@ import { parseAmount } from "@/lib/products/offers-rules";
 import { hasPublicPrice, isPriceMode, tierPrice } from "@/lib/products/price-modes";
 import { activeSale, applySale, type SalePromoRow } from "@/lib/promos/offer-sale";
 import { lineTax, type TaxRegime } from "@/lib/tax/vat";
+import { lotState, pickFefo } from "@/lib/warehouse/lots";
 
 export type TillItem = {
   productId: string;
@@ -49,12 +50,21 @@ export type TillItem = {
    */
   sale?: SalePromoRow | null;
   saleCashbackPercent?: number | null;
+  /**
+   * Учёт партий у этого предложения (слайс EY). Включён — строка обязана назвать партию,
+   * и касса подставляет ту, у которой ближе срок (FEFO). Просроченная не предлагается и
+   * не продаётся: остаток, который нельзя продать, наличием не является.
+   */
+  lotTracking?: boolean;
 };
+
+/** Партия на полке: касса видит код, срок и остаток именно этой партии (слайс EY). */
+export type TillLot = { lotId: string; code: string; expiresAt: Date | null; qty: number };
 
 /** Полка кассы. `country` решает, по каким условиям продаём (ТЗ WPP 12.5, слайс EI). */
 export type TillShelf = { id: string; name: string; pointName: string | null; country: string | null };
 
-type Draft = { productId: string; qty: string; price: string };
+type Draft = { productId: string; qty: string; price: string; lotId: string };
 
 /**
  * Касса. Цена подставляется из предложения продавца и может быть **понижена** — продажа
@@ -70,6 +80,7 @@ export function TillForm({
   shelves,
   items,
   stock,
+  lots,
   taxRegime,
 }: {
   companyId: string;
@@ -78,8 +89,10 @@ export function TillForm({
   items: TillItem[];
   /** Режим продавца (слайс DR): он сильнее ставки позиции. */
   taxRegime: TaxRegime;
-  /** Остатки по полкам: `stock[полка][товар]`. */
+  /** Остатки по полкам: `stock[полка][товар]`. Просроченные партии в них не входят. */
   stock: Record<string, Record<string, number>>;
+  /** Партии по полкам: `lots[полка][товар]` (слайс EY). Просроченные помечены сроком. */
+  lots: Record<string, Record<string, TillLot[]>>;
 }) {
   const t = useTranslations("cabinetSales");
   const unit = useTranslations("offers.units");
@@ -190,6 +203,9 @@ export function TillForm({
         taxAmount: tax.tax,
         stocked: !isService(item.unit),
         salePromoId: sale?.id ?? null,
+        lotId: l.lotId || null,
+        lotCode: null,
+        lotExpiresAt: null,
       });
     }
     const currency = values[0]
@@ -206,9 +222,17 @@ export function TillForm({
     "w-full rounded-[10px] border border-hairline bg-card px-3 py-2 text-[16px] md:text-[14px]";
   const label = "text-[12px] uppercase tracking-[0.14em] text-muted";
 
+  /** Партии этого товара на выбранной полке — в порядке FEFO, просрочка в конце. */
+  const lotsOf = (productId: string): TillLot[] => lots[shelfId]?.[productId] ?? [];
+
   function add(productId: string) {
     if (lines.length >= MAX_SALE_LINES) return;
-    setLines((prev) => [...prev, { productId, qty: "1", price: "" }]);
+    // Партия с ближайшим сроком подставляется сама (FEFO): сервер считает тем же
+    // правилом, браузер только показывает выбор. Просроченная не подставляется.
+    const pick = pickFefo(
+      lotsOf(productId).map((l) => ({ lotId: l.lotId, code: l.code, expiresAt: l.expiresAt, qty: l.qty })),
+    );
+    setLines((prev) => [...prev, { productId, qty: "1", price: "", lotId: pick?.lotId ?? "" }]);
     setQuery("");
     setError(null);
   }
@@ -218,7 +242,7 @@ export function TillForm({
     start(async () => {
       const res = await recordSale(companyId, locale, {
         warehouseId: shelfId || null,
-        lines: lines.map((l) => ({ productId: l.productId, qty: l.qty, price: l.price })),
+        lines: lines.map((l) => ({ productId: l.productId, qty: l.qty, price: l.price, lotId: l.lotId || null })),
         payment,
         payCoin: payment === "CRYPTO" ? coin : null,
         payRate: payment === "CRYPTO" ? rate : null,
@@ -405,6 +429,40 @@ export function TillForm({
                     />
                   </label>
                 </div>
+                {item.lotTracking ? (
+                  <label className="mt-2 block space-y-1">
+                    <span className={label}>{t("lot")}</span>
+                    <select
+                      value={l.lotId}
+                      onChange={(e) =>
+                        setLines((prev) => prev.map((p, i) => (i === idx ? { ...p, lotId: e.target.value } : p)))
+                      }
+                      className={field}
+                    >
+                      <option value="">{t("lotPick")}</option>
+                      {lotsOf(item.productId).map((lot) => {
+                        const state = lotState({ expiresAt: lot.expiresAt });
+                        return (
+                          <option key={lot.lotId} value={lot.lotId} disabled={state === "expired"}>
+                            {lot.code}
+                            {" · "}
+                            {t("lotQty", { qty: lot.qty })}
+                            {lot.expiresAt
+                              ? ` · ${
+                                  state === "expired"
+                                    ? t("lotExpired", { date: lot.expiresAt.toLocaleDateString(locale) })
+                                    : t("lotExpires", { date: lot.expiresAt.toLocaleDateString(locale) })
+                                }`
+                              : ""}
+                          </option>
+                        );
+                      })}
+                    </select>
+                    {lotsOf(item.productId).length === 0 ? (
+                      <span className="block text-[11.5px] leading-snug text-muted">{t("lotNone")}</span>
+                    ) : null}
+                  </label>
+                ) : null}
               </li>
             );
           })}

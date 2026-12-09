@@ -188,6 +188,11 @@ export type MovementFormInput = {
   trackingCode: string | null;
   expectedAt: string | null;
   note: string | null;
+  /** Партия: выбранная из имеющихся либо названная кодом (слайс EY). */
+  lotId?: string | null;
+  lotCode?: string | null;
+  /** Срок годности новой партии, `YYYY-MM-DD`. */
+  lotExpiresAt?: string | null;
 };
 
 function parseQty(raw: string): number | null {
@@ -213,6 +218,10 @@ export async function recordMovement(companyId: string, input: MovementFormInput
   if (qty === null) return fail("qty_invalid");
   const expectedAt = input.expectedAt ? new Date(input.expectedAt) : null;
   if (expectedAt && Number.isNaN(expectedAt.getTime())) return fail("date_invalid");
+  // Срок годности — дата, и хранится концом дня по UTC (приём BF и BN): часового пояса у
+  // партии нет, и «до 18:00» означало бы неизвестно чей вечер.
+  const lotExpiresAt = input.lotExpiresAt ? new Date(`${input.lotExpiresAt}T23:59:59.999Z`) : null;
+  if (lotExpiresAt && Number.isNaN(lotExpiresAt.getTime())) return fail("date_invalid");
 
   // Вся работа — в единственной двери записи (`writeMovement`, слайс EN): тем же кодом
   // пишет `POST /api/merchant/v1/stock`, и у остатка должен остаться один автор (BI).
@@ -230,6 +239,10 @@ export async function recordMovement(companyId: string, input: MovementFormInput
       trackingCode: input.trackingCode,
       expectedAt,
       note: input.note,
+      // Партия (слайс EY): выбранная или названная кодом — заводит её та же дверь.
+      lotId: input.lotId ?? null,
+      lotCode: input.lotCode ?? null,
+      lotExpiresAt: lotExpiresAt,
     },
   });
   if (!r.ok) return fail(r.reason);
@@ -248,7 +261,15 @@ export async function receiveMovement(companyId: string, movementId: string) {
 
   const movement = await prisma.stockMovement.findFirst({
     where: { id: movementId, companyId },
-    select: { id: true, status: true, qty: true, productId: true, fromWarehouseId: true, toWarehouseId: true },
+    select: {
+      id: true,
+      status: true,
+      qty: true,
+      productId: true,
+      fromWarehouseId: true,
+      toWarehouseId: true,
+      lotId: true,
+    },
   });
   if (!movement) return fail("not_found");
   if (!(await scopedWarehouses(gate!, [movement.fromWarehouseId, movement.toWarehouseId].filter((x): x is string => Boolean(x))))) {
@@ -260,6 +281,8 @@ export async function receiveMovement(companyId: string, movementId: string) {
     fromWarehouseId: movement.fromWarehouseId,
     toWarehouseId: movement.toWarehouseId,
     qty: Number(movement.qty),
+    // Доехала **та же** партия, которую отправили: партия это свойство товара, а не места.
+    lotId: movement.lotId,
   });
   if (!plan.ok) return fail(plan.reason);
 
@@ -289,7 +312,16 @@ export async function cancelMovement(companyId: string, movementId: string, reas
 
   const movement = await prisma.stockMovement.findFirst({
     where: { id: movementId, companyId },
-    select: { id: true, status: true, qty: true, productId: true, fromWarehouseId: true, toWarehouseId: true, kind: true },
+    select: {
+      id: true,
+      status: true,
+      qty: true,
+      productId: true,
+      fromWarehouseId: true,
+      toWarehouseId: true,
+      kind: true,
+      lotId: true,
+    },
   });
   if (!movement) return fail("not_found");
   if (!(await scopedWarehouses(gate!, [movement.fromWarehouseId, movement.toWarehouseId].filter((x): x is string => Boolean(x))))) {
@@ -303,6 +335,8 @@ export async function cancelMovement(companyId: string, movementId: string, reas
     fromWarehouseId: movement.fromWarehouseId,
     toWarehouseId: movement.toWarehouseId,
     qty: Number(movement.qty),
+    // Вернулась та же партия: встречное движение — пара отменённому, а не новый товар.
+    lotId: movement.lotId,
   });
   if (!plan.ok) return fail(plan.reason);
 
@@ -320,6 +354,7 @@ export async function cancelMovement(companyId: string, movementId: string, reas
         status: "DONE",
         toWarehouseId: movement.fromWarehouseId,
         qty: new Prisma.Decimal(Number(movement.qty)),
+        lotId: movement.lotId,
         note,
         reverseOfId: movement.id,
         createdById: userId,

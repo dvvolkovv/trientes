@@ -10,10 +10,14 @@
  */
 import { prisma } from "../src/lib/prisma";
 
-type Key = string; // `${warehouseId}|${productId}`
+type Key = string; // `${warehouseId}|${productId}|${lotKey}`
 
-function key(warehouseId: string, productId: string): Key {
-  return `${warehouseId}|${productId}`;
+/**
+ * Ключ сверки — склад, товар и **партия** (слайс EY): остаток хранится по партии, и
+ * сверка без неё сложила бы вместе то, что база держит раздельно.
+ */
+function key(warehouseId: string, productId: string, lotId: string | null): Key {
+  return `${warehouseId}|${productId}|${lotId ?? ""}`;
 }
 
 async function main() {
@@ -30,15 +34,16 @@ async function main() {
       productId: true,
       fromWarehouseId: true,
       toWarehouseId: true,
+      lotId: true,
     },
   });
 
   // Пересчёт повторяет те же правила, что `movementPlan`, но по записанному состоянию:
   // отменённое движение ничего не весит, транзит весит только списанием с источника.
   const computed = new Map<Key, number>();
-  const add = (warehouseId: string | null, productId: string, delta: number) => {
+  const add = (warehouseId: string | null, productId: string, delta: number, lotId: string | null) => {
     if (!warehouseId) return;
-    const k = key(warehouseId, productId);
+    const k = key(warehouseId, productId, lotId);
     computed.set(k, (computed.get(k) ?? 0) + delta);
   };
 
@@ -48,18 +53,18 @@ async function main() {
       case "RECEIPT":
       case "ADJUST":
         // Отмены у прихода и поправки не бывает: отменяется только то, что едет.
-        if (m.status !== "CANCELLED") add(m.toWarehouseId, m.productId, qty);
+        if (m.status !== "CANCELLED") add(m.toWarehouseId, m.productId, qty, m.lotId);
         break;
       case "ISSUE":
-        if (m.status !== "CANCELLED") add(m.fromWarehouseId, m.productId, -qty);
+        if (m.status !== "CANCELLED") add(m.fromWarehouseId, m.productId, -qty, m.lotId);
         break;
       case "TRANSFER":
         // Отменённое перемещение источник **уже списало** — отменить можно только то,
         // что отправлено (`IN_TRANSIT`), а возврат пришёл встречным приходом, который
         // в журнале стоит своей строкой. Пропусти отменённое целиком — и возврат
         // посчитается дважды: именно это поймал живой прогон слайса BC.
-        add(m.fromWarehouseId, m.productId, -qty);
-        if (m.status === "DONE") add(m.toWarehouseId, m.productId, qty);
+        add(m.fromWarehouseId, m.productId, -qty, m.lotId);
+        if (m.status === "DONE") add(m.toWarehouseId, m.productId, qty, m.lotId);
         break;
     }
   }
@@ -69,16 +74,18 @@ async function main() {
     select: {
       warehouseId: true,
       productId: true,
+      lotId: true,
       qty: true,
       warehouse: { select: { name: true, companyId: true } },
       product: { select: { name: true } },
+      lot: { select: { code: true } },
     },
   });
 
   let mismatches = 0;
   const seen = new Set<Key>();
   for (const b of balances) {
-    const k = key(b.warehouseId, b.productId);
+    const k = key(b.warehouseId, b.productId, b.lotId);
     seen.add(k);
     const expected = computed.get(k) ?? 0;
     const actual = Number(b.qty);
@@ -86,7 +93,7 @@ async function main() {
     if (Math.abs(expected - actual) > 0.0005) {
       mismatches += 1;
       console.log(
-        `MISMATCH ${b.warehouse.name} / ${b.product.name}: записано ${actual}, из движений ${expected}`,
+        `MISMATCH ${b.warehouse.name} / ${b.product.name}${b.lot ? ` / партия ${b.lot.code}` : ""}: записано ${actual}, из движений ${expected}`,
       );
     }
   }

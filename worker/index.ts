@@ -47,6 +47,7 @@ import { runPayLinkDueSweep, runPayLinkSweep } from "../src/lib/pay-link/sweep";
 import { refreshAcquiringTerms } from "../src/lib/pay-link/terms-cache";
 import { runCompanyReviewSweep } from "../src/lib/cases/company-review-sweep";
 import { runReorderSweep } from "../src/lib/supply/reorder-sweep";
+import { runLotExpirySweep } from "../src/lib/warehouse/lot-expiry-sweep";
 import { runStaffAccessReviewSweep } from "../src/lib/staff-access-sweep";
 import { runMiniExpirySweep } from "../src/lib/mini/expiry";
 import { runClassReminders } from "../src/lib/classes/reminders";
@@ -544,6 +545,25 @@ async function runCountryRulesJob() {
     }
   } catch (err) {
     console.error("[worker] country rules sweep failed:", err);
+  }
+}
+
+/**
+ * Партии к сроку (слайс EY): событие `STOCK_LOT_EXPIRING` один раз на партию. Молчит,
+ * когда сказать нечего (правило AA): просроченное исчезает из наличия само, а прогон
+ * нужен затем, чтобы оно не исчезало **молча**.
+ */
+async function runLotExpiryJob() {
+  const t0 = Date.now();
+  try {
+    const stats = await runLotExpirySweep();
+    if (stats.emitted) {
+      console.log(
+        `[worker] lot expiry ok: ${stats.emitted} emitted, ${stats.skipped} already said, ${stats.checked} checked in ${Date.now() - t0}ms`,
+      );
+    }
+  } catch (err) {
+    console.error("[worker] lot expiry sweep failed:", err);
   }
 }
 
@@ -1077,6 +1097,9 @@ async function main() {
   cron.schedule("45 5 * * *", () => void runStaffAccessReviewJob());
   // Мини-паспорта: весть об истёкшем сроке (слайс DN). Раз в сутки — срок меряется днями.
   cron.schedule("55 5 * * *", () => void runMiniExpiryJob());
+  // Партии к сроку (слайс EY) — перед автозаказом: правило «уценить истекающее» и порог
+  // заказа смотрят на один и тот же остаток, и видеть их в одном утре удобнее.
+  cron.schedule("25 5 * * *", () => void runLotExpiryJob());
   cron.schedule("15 6 * * *", () => void runExportControlJob());
   // Страновые профили: задачи продавцам после правки требований (слайс EP). Сразу за
   // пересчётом стран — у них один предмет, и читать их удобнее одним утром.

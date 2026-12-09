@@ -83,6 +83,12 @@ export type MovementInput = {
   note: string | null;
   /** Назван перевозчик — значит товар уедет и приедет не сразу. */
   carrierName: string | null;
+  /**
+   * Партия (слайс EY). Пусто — товар без партий. Перемещение везёт **ту же** партию:
+   * партия это свойство товара, а не места, и «переехала и стала другой» было бы
+   * подменой факта.
+   */
+  lotId?: string | null;
 };
 
 export type MovementReason =
@@ -114,7 +120,7 @@ export function validateMovement(input: MovementInput): Ok | Bad<MovementReason>
   return { ok: true };
 }
 
-export type Delta = { warehouseId: string; delta: number };
+export type Delta = { warehouseId: string; delta: number; lotId: string | null };
 export type MovementPlan = { status: MoveStatus; deltas: Delta[] };
 
 /**
@@ -123,40 +129,47 @@ export type MovementPlan = { status: MoveStatus; deltas: Delta[] };
  * полке, и «в пути» — своё число (см. `transitTotals`).
  */
 export function movementPlan(input: MovementInput): MovementPlan {
+  const lotId = input.lotId ?? null;
   switch (input.kind) {
     case "RECEIPT":
-      return { status: "DONE", deltas: [{ warehouseId: input.toWarehouseId!, delta: input.qty }] };
+      return { status: "DONE", deltas: [{ warehouseId: input.toWarehouseId!, delta: input.qty, lotId }] };
     case "ISSUE":
-      return { status: "DONE", deltas: [{ warehouseId: input.fromWarehouseId!, delta: -input.qty }] };
+      return { status: "DONE", deltas: [{ warehouseId: input.fromWarehouseId!, delta: -input.qty, lotId }] };
     case "ADJUST":
-      return { status: "DONE", deltas: [{ warehouseId: input.toWarehouseId!, delta: input.qty }] };
+      return { status: "DONE", deltas: [{ warehouseId: input.toWarehouseId!, delta: input.qty, lotId }] };
     case "TRANSFER":
       return input.carrierName && input.carrierName.trim()
-        ? { status: "IN_TRANSIT", deltas: [{ warehouseId: input.fromWarehouseId!, delta: -input.qty }] }
+        ? { status: "IN_TRANSIT", deltas: [{ warehouseId: input.fromWarehouseId!, delta: -input.qty, lotId }] }
         : {
             status: "DONE",
             deltas: [
-              { warehouseId: input.fromWarehouseId!, delta: -input.qty },
-              { warehouseId: input.toWarehouseId!, delta: input.qty },
+              { warehouseId: input.fromWarehouseId!, delta: -input.qty, lotId },
+              { warehouseId: input.toWarehouseId!, delta: input.qty, lotId },
             ],
           };
   }
 }
 
-type TransitRow = { status: MoveStatus; toWarehouseId: string | null; fromWarehouseId: string | null; qty: number };
+type TransitRow = {
+  status: MoveStatus;
+  toWarehouseId: string | null;
+  fromWarehouseId: string | null;
+  qty: number;
+  lotId?: string | null;
+};
 
 /** Приём: товар доехал и лёг на полку. Второй приём той же записи запрещён — иначе
  * один и тот же товар приедет дважды. */
 export function receivePlan(row: TransitRow): { ok: true; deltas: Delta[] } | Bad<"not_in_transit"> {
   if (row.status !== "IN_TRANSIT" || !row.toWarehouseId) return { ok: false, reason: "not_in_transit" };
-  return { ok: true, deltas: [{ warehouseId: row.toWarehouseId, delta: row.qty }] };
+  return { ok: true, deltas: [{ warehouseId: row.toWarehouseId, delta: row.qty, lotId: row.lotId ?? null }] };
 }
 
 /** Отмена — встречное движение, а не удаление: журнал неизменяем. Доехавшее не
  * отменяется, его возвращают расходом или поправкой. */
 export function cancelPlan(row: TransitRow): { ok: true; deltas: Delta[] } | Bad<"not_cancellable"> {
   if (row.status !== "IN_TRANSIT" || !row.fromWarehouseId) return { ok: false, reason: "not_cancellable" };
-  return { ok: true, deltas: [{ warehouseId: row.fromWarehouseId, delta: row.qty }] };
+  return { ok: true, deltas: [{ warehouseId: row.fromWarehouseId, delta: row.qty, lotId: row.lotId ?? null }] };
 }
 
 /**
@@ -166,16 +179,22 @@ export function cancelPlan(row: TransitRow): { ok: true; deltas: Delta[] } | Bad
  */
 export function checkStock(
   deltas: readonly Delta[],
+  /** Ключ — склад и партия (`balanceKey`): остаток считается по партии, а не по складу. */
   balances: Readonly<Record<string, number>>,
   kind: MoveKind,
 ): Ok | Bad<"insufficient_stock"> {
   if (kind === "ADJUST") return { ok: true };
   for (const d of deltas) {
     if (d.delta >= 0) continue;
-    const have = balances[d.warehouseId] ?? 0;
+    const have = balances[balanceKey(d.warehouseId, d.lotId)] ?? 0;
     if (have + d.delta < 0) return { ok: false, reason: "insufficient_stock" };
   }
   return { ok: true };
+}
+
+/** Ключ остатка в памяти: склад плюс партия. Автор один, как и у `stockKey` в базе. */
+export function balanceKey(warehouseId: string, lotId: string | null | undefined): string {
+  return `${warehouseId}|${lotId ?? ""}`;
 }
 
 /** «В пути» по товарам: считается по `IN_TRANSIT`, а не по всем движениям. */

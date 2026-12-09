@@ -61,6 +61,7 @@ const OFFER_SELECT = {
   // Видимость остатка (слайс EX): её API меняет, и прежнее значение обязано дойти до
   // проверки — `PUT` без этих полей уровень не сбрасывает.
   stockVisibility: true,
+  lotTracking: true,
   stockLowQty: true,
 } as const;
 

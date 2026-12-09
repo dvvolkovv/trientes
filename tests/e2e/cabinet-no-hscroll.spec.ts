@@ -288,6 +288,26 @@ test.beforeAll(async () => {
   });
   warehouseId = warehouse.id;
   supplierId = supplier.id;
+  // Партии (слайс EY): длинный код и срок годности — новые строки раздела складов, и
+  // мерить их надо на заполненном складе, а не на пустом (находка CC).
+  const lot = await prisma.productLot.create({
+    data: {
+      companyId: company.id,
+      productId: product.id,
+      code: "ПАРТИЯ-2026-11-ДЛИННЫЙ-КОД",
+      expiresAt: new Date(Date.now() + 5 * 86_400_000),
+    },
+  });
+  await prisma.stockBalance.create({
+    data: {
+      warehouseId: warehouse.id,
+      productId: product.id,
+      lotId: lot.id,
+      lotKey: lot.id,
+      expiresAt: new Date(Date.now() + 5 * 86_400_000),
+      qty: 7,
+    },
+  });
   await prisma.reorderRule.create({
     data: {
       companyId: company.id,
@@ -386,6 +406,8 @@ test.afterAll(async () => {
   if (supplyOrderId) await prisma.supplyOrder.delete({ where: { id: supplyOrderId } }).catch(() => {});
   if (channelOrderId) await prisma.supplyOrder.delete({ where: { id: channelOrderId } }).catch(() => {});
   if (warehouseId) await prisma.reorderRule.deleteMany({ where: { warehouseId } }).catch(() => {});
+  if (warehouseId) await prisma.stockBalance.deleteMany({ where: { warehouseId } }).catch(() => {});
+  await prisma.productLot.deleteMany({ where: { code: { startsWith: "ПАРТИЯ-2026-11" } } }).catch(() => {});
   if (supplierId) await prisma.supplier.delete({ where: { id: supplierId } }).catch(() => {});
   if (warehouseId) await prisma.warehouse.delete({ where: { id: warehouseId } }).catch(() => {});
   if (variantId) await prisma.product.delete({ where: { id: variantId } }).catch(() => {});
@@ -474,6 +496,9 @@ test("экраны кабинета предприятия не ездят по 
     // строки во всём кабинете, и ровно они уезжают вбок на узком экране.
     `${base}/crypto`,
     `${base}/warehouses`,
+    // Один склад (слайс EY): остатки по партиям со сроками, список партий и форма
+    // движения с кодом партии и датой — самая плотная сетка раздела складов.
+    `${base}/warehouses/${warehouseId}`,
     // Расписание занятий (слайс DI): семь плиток дней недели, список часовых поясов и
     // четыре числовых поля в одной сетке — самая плотная форма раздела «хозяйство».
     `${base}/classes`,

@@ -22,6 +22,7 @@ const ROW: OfferRow = {
   cashbackPercent: "3",
   taxPercent: "20",
   saleRules: "Приходите за десять минут",
+  lotTracking: false,
   onlineUrl: null,
   passVisits: 10,
   passValidDays: 60,

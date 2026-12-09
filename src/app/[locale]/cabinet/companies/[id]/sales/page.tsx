@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { getViewerCompanyById } from "@/lib/business";
-import { readSales, readShelfStock, readTillProducts } from "@/lib/sales/read";
+import { readSales, readShelfLots, readShelfStock, readTillProducts } from "@/lib/sales/read";
 import { readWarehouses } from "@/lib/warehouse/read";
 import { saleRightsFor } from "@/lib/sales/rules";
 import { TillForm } from "@/components/sales/till-form";
@@ -38,7 +38,10 @@ export default async function CompanySalesPage({
     rights.sell ? readTillProducts(company.id, null) : Promise.resolve([]),
   ]);
   const openShelves = shelves.filter((w) => w.kind === "SHELF" && !w.archivedAt);
-  const stock = rights.sell ? await readShelfStock(company.id, openShelves.map((w) => w.id)) : {};
+  const shelfIds = openShelves.map((w) => w.id);
+  const [stock, lots] = rights.sell
+    ? await Promise.all([readShelfStock(company.id, shelfIds), readShelfLots(company.id, shelfIds)])
+    : [{}, {}];
 
   return (
     <main className="mx-auto w-full max-w-[760px] overflow-x-clip px-4 py-8 md:px-6">
@@ -92,8 +95,12 @@ export default async function CompanySalesPage({
             // только на той полке, к которой она привязана.
             sale: i.sale,
             saleCashbackPercent: i.saleCashbackPercent,
+            // Учёт партий (слайс EY): включён — строка обязана назвать партию, и касса
+            // подставляет ту, у которой ближе срок.
+            lotTracking: i.lotTracking,
           }))}
           stock={stock}
+          lots={lots}
           taxRegime={company.taxRegime}
         />
       ) : (

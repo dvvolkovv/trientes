@@ -40,6 +40,9 @@ export async function GET(req: Request) {
     productId = product.id;
   }
 
+  // stock-all: своему предприятию отдаём **все** строки, включая просроченные, и
+  // говорим это полем `expired`: внешняя система обязана различать «нет» и «есть, но
+  // нельзя продавать».
   const rows = await prisma.stockBalance.findMany({
     where: {
       warehouse: { companyId: auth.caller.companyId, ...(warehouseId ? { id: warehouseId } : {}) },
@@ -47,8 +50,10 @@ export async function GET(req: Request) {
     },
     select: {
       qty: true,
+      expiresAt: true,
       warehouse: { select: { id: true, name: true, kind: true, archivedAt: true } },
       product: { select: { id: true, slug: true, name: true, gtin: true } },
+      lot: { select: { id: true, code: true, expiresAt: true } },
     },
     orderBy: [{ warehouseId: "asc" }, { productId: "asc" }],
     take: limit + 1,
@@ -70,6 +75,13 @@ export async function GET(req: Request) {
         archived: Boolean(row.warehouse.archivedAt),
       },
       qty: Number(row.qty),
+      // Партия (слайс EY). Пусто — остаток без партии; `expired` сказано отдельным полем,
+      // потому что просроченный остаток существует, но не продаётся, и внешняя система
+      // обязана различать «нет» и «есть, но нельзя».
+      lot: row.lot
+        ? { id: row.lot.id, code: row.lot.code, expires_at: row.lot.expiresAt?.toISOString() ?? null }
+        : null,
+      expired: row.expiresAt.getTime() <= Date.now(),
     })),
   });
 }
@@ -81,6 +93,8 @@ type MoveBody = {
   qty?: unknown;
   note?: unknown;
   external_id?: unknown;
+  lot?: unknown;
+  lot_expires_at?: unknown;
 };
 
 /** Виды, которые принимает API. Транзит — нет, и это решение, а не недоделка. */
@@ -131,6 +145,17 @@ export async function POST(req: Request) {
   if (!Number.isFinite(qty)) return apiError(400, "qty_invalid");
 
   const note = typeof body.note === "string" ? body.note : null;
+  // Партия (слайс EY): учётная система называет её **кодом**, а не нашим идентификатором —
+  // своих ключей у неё нет, а код партии есть на коробке. Код ищется без учёта регистра и
+  // заводится, если такого ещё нет (`ensureLot` — та же дверь, что у кабинета).
+  const lotCode = typeof body.lot === "string" ? body.lot.trim() : "";
+  const lotExpiresRaw = typeof body.lot_expires_at === "string" ? body.lot_expires_at.trim() : "";
+  let lotExpiresAt: Date | null = null;
+  if (lotExpiresRaw) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(lotExpiresRaw)) return apiError(400, "lot_expires_at_invalid");
+    lotExpiresAt = new Date(`${lotExpiresRaw}T23:59:59.999Z`);
+    if (Number.isNaN(lotExpiresAt.getTime())) return apiError(400, "lot_expires_at_invalid");
+  }
   const external = typeof body.external_id === "string" ? body.external_id.trim() : "";
   if (external.length > EXTERNAL_ID_MAX) return apiError(400, "external_id_too_long");
 
@@ -156,6 +181,8 @@ export async function POST(req: Request) {
       expectedAt: null,
       note,
       externalId: external || null,
+      lotCode: lotCode || null,
+      lotExpiresAt,
     },
   });
   if (!written.ok) return apiError(422, written.reason);
@@ -169,7 +196,15 @@ export async function POST(req: Request) {
   // «получившееся тогда».
   const balances =
     written.applied.length > 0
-      ? written.applied.map((a) => ({ warehouse: { id: a.warehouseId }, qty: a.after, delta: a.delta }))
+      ? written.applied.map((a) => ({
+          warehouse: { id: a.warehouseId },
+          qty: a.after,
+          delta: a.delta,
+          // Остаток партии и доступный остаток склада — разные числа, и оба названы:
+          // учётная система сверяет первое, а порог заказа считается по второму.
+          lot_id: a.lotId,
+          warehouse_qty: a.warehouseAfter,
+        }))
       : await currentBalances(auth.caller.companyId, product.id, warehouseId);
 
   return apiJson({
@@ -187,6 +222,7 @@ export async function POST(req: Request) {
 }
 
 async function currentBalances(companyId: string, productId: string, warehouseId: string) {
+  // stock-all: ответ повтора — состояние склада как есть, по тем же правилам, что `GET`.
   const rows = await prisma.stockBalance.findMany({
     where: { productId, warehouse: { companyId, id: warehouseId } },
     select: { qty: true, warehouseId: true },
