@@ -42,6 +42,7 @@ import {
   KindSection,
   LABEL,
   NameSection,
+  BrandSection,
   OriginSection,
   RestrictionsSection,
   WarrantySection,
@@ -649,7 +650,7 @@ export function ProductWizard({
             <div className="space-y-5">
               <p className="text-[13px] text-muted">{t("wizard.basics.hint")}</p>
               <NameSection v={v} set={set} />
-              <OriginSection v={v} set={set} />
+              <BrandSection v={v} set={set} />
               <GtinSection v={v} set={set} onCheck={() => void checkGtinField()} duplicateSlug={duplicateSlug} locale={locale} />
               {/* Группы ограничений (слайс EH) спрашиваются на том же шаге, где тип и
                   категория: запрещённая группа держит публикацию, и человек должен
@@ -676,6 +677,10 @@ export function ProductWizard({
               <TextSection v={v} set={set} field="ingredients" rows={3} />
               <AttributesSection v={v} set={set} rubricFields={rFields} />
               <SizeChartSection v={v} set={set} />
+              {/* Происхождение (ТЗ WPP 5, слайс FE): сырьё и цепочка поставки — на шаге
+                  подробностей, рядом с характеристиками, а не на первом: до описания
+                  вещи маршрут её материалов спрашивать рано. */}
+              <OriginSection v={v} set={set} />
               <MediaRightsConsent checked={rights} onChange={setRights} disabled={uploading} />
               <VideoSection v={v} set={set} upload={upload} rights={rights} />
               <DocsSection v={v} set={set} upload={upload} rights={rights} />

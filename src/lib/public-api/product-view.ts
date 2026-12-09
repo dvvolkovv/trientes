@@ -17,6 +17,7 @@ import { cleanAttributes, type ProductAttribute } from "@/lib/products/rules";
 import { gs1DigitalLink } from "@/lib/public-api/gs1";
 import { hasPublicPrice, isPriceMode } from "@/lib/products/price-modes";
 import { asProductSocials } from "@/lib/products/socials";
+import { asMaterials, asSupplyChain } from "@/lib/products/origin";
 import { parseSizeChart } from "@/lib/products/size-chart";
 import { safeHttpUrl } from "@/lib/safe-url";
 import type { StockView } from "@/lib/products/stock-visibility";
@@ -121,6 +122,19 @@ export type PublicProduct = {
    * остатка в EX), а внешняя система считает сама и знает, какая система ей нужна.
    */
   size_chart: { measure_label: string | null; rows: { label: string; us: string | null; eu: string | null; uk: string | null; jp: string | null; cn: string | null; measure_cm: number | null }[] } | null;
+  /**
+   * Происхождение (ТЗ WPP 5, слайс FE). Страна происхождения наружу не отдавалась вовсе,
+   * хотя портал обещает таможенным брокерам «страну происхождения» (ТЗ 16). Партии здесь
+   * нет: она принадлежит продавцу и живёт у остатка (EY).
+   *
+   * Поле зовётся `provenance`, а не `origin`: у внешней системы `origin` — это адрес
+   * (и так же зовётся параметр этой же функции), а два смысла одним словом — болезнь BQ.
+   */
+  provenance: {
+    country: string | null;
+    materials: { material: string; country: string | null; supplier: string | null; note: string | null }[];
+    supply_chain: { stage: string; country: string | null; company: string | null; note: string | null }[];
+  };
   /**
    * Подтверждения экспертов (ТЗ WPP 5, слайс FD). Отдаём то же, что видит покупатель:
    * живое, истёкшее и устаревшее после правки блока. Отозванное наружу не идёт — это
@@ -239,6 +253,9 @@ export type ProductSource = {
   brandWebsite: string | null;
   socials: unknown;
   sizeChart: unknown;
+  originCountry: string | null;
+  materials: unknown;
+  supplyChain: unknown;
   exportClass: string;
   exportCodes: string | null;
   exportBannedCountries: string[];
@@ -365,6 +382,21 @@ export function publicProductView(input: {
     brand_website: safeHttpUrl(p.brandWebsite),
     socials: asProductSocials(p.socials),
     size_chart: publicSizeChart(p.sizeChart),
+    provenance: {
+      country: p.originCountry,
+      materials: asMaterials(p.materials).map((m) => ({
+        material: m.material,
+        country: m.country ?? null,
+        supplier: m.supplier ?? null,
+        note: m.note ?? null,
+      })),
+      supply_chain: asSupplyChain(p.supplyChain).map((step) => ({
+        stage: step.stage,
+        country: step.country ?? null,
+        company: step.company ?? null,
+        note: step.note ?? null,
+      })),
+    },
     attestations: (input.attestations ?? []).map((a) => ({
       block: a.block,
       state: a.state,
@@ -496,6 +528,11 @@ export function productJsonLd(view: PublicProduct): Record<string, unknown> {
       : { "@type": "Brand", name: view.brand };
   }
   if (view.manufacturer) ld.manufacturer = { "@type": "Organization", name: view.manufacturer };
+  // Происхождение (слайс FE): у schema.org есть `countryOfOrigin` и `material` — их и
+  // пишем. Цепочки поставки в словаре нет, и свой ключ внешняя система не прочтёт
+  // (разбор FD о подтверждениях): она берёт её открытым API.
+  if (view.provenance.country) ld.countryOfOrigin = { "@type": "Country", name: view.provenance.country };
+  if (view.provenance.materials.length > 0) ld.material = view.provenance.materials.map((m) => m.material);
   // `gtin13` ставим только у тринадцатизначного кода, восьмизначный — своим полем:
   // подпись не должна лгать о виде кода.
   if (view.gtin && view.gtin.length === 13) ld.gtin13 = view.gtin;

@@ -5024,7 +5024,8 @@
       "photos": "Photos",
       "documents": "Documents",
       "general": "The passport as a whole",
-      "restrictions": "Restricted groups"
+      "restrictions": "Restricted groups",
+      "origin": "Provenance"
     },
     "aiModerator": {
       "title": "AI check — for moderators",
@@ -5287,6 +5288,23 @@
       "expiredOn": "expired {date}",
       "staleHint": "The seller edited this block after the check — the expert confirmed the earlier version.",
       "footer": "A confirmation is the expert's own statement about the data of this passport. Trientes verifies who the expert is, not the contents of the report."
+    },
+    "origin": {
+      "heading": "Provenance",
+      "manufacturer": "Manufacturer: {name}",
+      "country": "Country of manufacture: {country}",
+      "materials": "Raw materials",
+      "chain": "Supply chain",
+      "note": "The seller states this; the platform does not verify provenance. The batch number is printed on the package.",
+      "stage": {
+        "raw": "Raw material",
+        "production": "Production",
+        "assembly": "Assembly",
+        "packaging": "Packaging",
+        "qc": "Quality control",
+        "storage": "Storage",
+        "transport": "Transport"
+      }
     }
   },
   "cabinetProducts": {
@@ -5337,7 +5355,9 @@
       "brandWebsite": "Brand website",
       "socials": "Brand links",
       "sizeChart": "Size chart",
-      "sizeMeasureLabel": "Measurement name"
+      "sizeMeasureLabel": "Measurement name",
+      "materials": "Raw materials",
+      "supplyChain": "Supply chain"
     },
     "category": {
       "food": "Food",
@@ -5430,7 +5450,12 @@
       "socials_duplicate": "The same address is listed twice.",
       "size_chart_invalid": "Check the size chart: a size label is up to 24 characters, a measurement is a number in centimetres.",
       "size_chart_too_many": "There are too many rows in the size chart.",
-      "size_row_empty": "A size row says nothing: fill in the label and at least one country column or a measurement."
+      "size_row_empty": "A size row says nothing: fill in the label and at least one country column or a measurement.",
+      "origin_rows_invalid": "Check the provenance rows: a name is up to 60 characters, a note up to 200.",
+      "origin_too_many": "Too many provenance rows.",
+      "origin_row_empty": "Name the material, or pick a stage — an empty row says nothing.",
+      "origin_country_invalid": "Pick a country from the list.",
+      "supply_stage_invalid": "Pick a supply chain stage from the list."
     },
     "info": {
       "gtin_free": "No passport with this barcode yet — you are the first.",
@@ -5909,7 +5934,8 @@
       "description": "Description",
       "attributes": "Specifications",
       "media": "Photos and video",
-      "documents": "Documents"
+      "documents": "Documents",
+      "origin": "Provenance"
     },
     "members": {
       "heading": "Passport participants",
@@ -6551,6 +6577,37 @@
         "unauth": "Sign in.",
         "failed": "Could not save."
       }
+    },
+    "supplyStage": {
+      "raw": "Raw material",
+      "production": "Production",
+      "assembly": "Assembly",
+      "packaging": "Packaging",
+      "qc": "Quality control",
+      "storage": "Storage",
+      "transport": "Transport"
+    },
+    "origin": {
+      "heading": "Provenance",
+      "hint": "Where the item comes from: manufacturer, country of manufacture, raw materials and the path it travelled. The ingredient list belongs to the description — these rows answer where it came from, not what is inside. Batch numbers are not here: a batch belongs to a seller's stock and is printed on the package.",
+      "materialsLabel": "Raw materials",
+      "materialsHint": "One row per material: what it is and where it comes from. The supplier and the note are optional.",
+      "material": "Material",
+      "country": "Country",
+      "supplier": "Supplier",
+      "note": "Note",
+      "addMaterial": "Add material",
+      "removeMaterial": "Remove material",
+      "materialsFull": "That is the limit: {max} materials.",
+      "chainLabel": "Supply chain",
+      "chainHint": "Steps in the order the item travelled them. A stage may repeat: production in two countries is two steps.",
+      "stage": "Stage",
+      "stagePick": "Pick a stage",
+      "company": "Company",
+      "addStep": "Add step",
+      "removeStep": "Remove step",
+      "moveUp": "Move up",
+      "chainFull": "That is the limit: {max} steps."
     }
   },
   "scanner": {
@@ -10671,7 +10728,7 @@
     "subtitle": "The world product passport is readable by machine. Public data needs no key; a company's own data is read with a key issued in its cabinet.",
     "public": {
       "title": "Public reading — no key",
-      "body": "Search and read passports: name, brand, photos, attributes, size chart, documents, warranty, restrictions, export block, lifecycle, variants, average rating, expert confirmations and live offers with prices and places. A passport can be addressed by our slug, by our id or by its barcode.",
+      "body": "Search and read passports: name, brand, photos, attributes, size chart, provenance (country of manufacture, raw materials, supply chain), documents, warranty, restrictions, export block, lifecycle, variants, average rating, expert confirmations and live offers with prices and places. A passport can be addressed by our slug, by our id or by its barcode.",
       "limits": "Rate limit per address: {minute} requests a minute and {hour} an hour. Every answer carries x-ratelimit-* headers; a refusal carries retry-after. If our cache is down we do not lock the door — reading keeps working.",
       "closed": "What is never public: exact stock numbers (that is the seller's own figure and we did not verify it), people's names, purchase prices, purchase requests and correspondence. Drafts, passports taken down by our moderators and passports merged into another one are not found at all — the same rule that hides them from the catalogue.",
       "socials": "Brand links (website and social pages) come with the passport and in schema.org `sameAs`: the network is derived from the domain, so an unknown host keeps its own name. They are read-only — the passport itself is not written through the API.",

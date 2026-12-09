@@ -274,6 +274,10 @@ export async function createProduct(
       // Размерная сетка (слайс FB): её спрашивают на шаге характеристик мастера, и забудь
       // её здесь — набранное при заведении паспорта пропало бы молча.
       sizeChart: v.data.sizeChart ?? undefined,
+      // Происхождение (слайс FE): его спрашивают на шаге подробностей мастера, и забудь
+      // его здесь — набранное при заведении паспорта пропало бы молча.
+      materials: v.data.materials.length > 0 ? v.data.materials : undefined,
+      supplyChain: v.data.supplyChain.length > 0 ? v.data.supplyChain : undefined,
     },
     select: { id: true, slug: true },
   });

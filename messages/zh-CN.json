@@ -5024,7 +5024,8 @@
       "photos": "照片",
       "documents": "文档",
       "general": "产品护照整体",
-      "restrictions": "受限群组"
+      "restrictions": "受限群组",
+      "origin": "溯源"
     },
     "aiModerator": {
       "title": "AI 检查 — 供审核员使用",
@@ -5263,11 +5264,11 @@
       "heading": "尺码表",
       "label": "标签上",
       "column": {
-        "us": "US",
-        "eu": "EU",
-        "uk": "UK",
-        "jp": "JP",
-        "cn": "CN"
+        "us": "美码",
+        "eu": "欧码",
+        "uk": "英码",
+        "jp": "日码",
+        "cn": "中国码"
       },
       "yours": "你的",
       "measure": "测量",
@@ -5287,6 +5288,23 @@
       "expiredOn": "于 {date} 过期",
       "staleHint": "卖家在核查之后编辑了此区块——专家确认的是较早的版本。",
       "footer": "确认是专家就此护照数据作出的个人声明。Trientes 核验的是专家身份，而非报告内容。"
+    },
+    "origin": {
+      "heading": "溯源",
+      "manufacturer": "制造商：{name}",
+      "country": "生产国：{country}",
+      "materials": "原材料",
+      "chain": "供应链",
+      "note": "以上由卖家提供；平台不核验溯源。批次号印在包装上。",
+      "stage": {
+        "raw": "原料",
+        "production": "生产",
+        "assembly": "组装",
+        "packaging": "包装",
+        "qc": "质检",
+        "storage": "仓储",
+        "transport": "运输"
+      }
     }
   },
   "cabinetProducts": {
@@ -5337,7 +5355,9 @@
       "brandWebsite": "品牌网站",
       "socials": "品牌链接",
       "sizeChart": "尺码表",
-      "sizeMeasureLabel": "测量名称"
+      "sizeMeasureLabel": "测量名称",
+      "materials": "原材料",
+      "supplyChain": "供应链"
     },
     "category": {
       "food": "食品",
@@ -5430,7 +5450,12 @@
       "socials_duplicate": "同一地址被重复添加。",
       "size_chart_invalid": "请检查尺码表：尺码标签最多24个字符，测量值为厘米数值。",
       "size_chart_too_many": "尺码表的行数过多。",
-      "size_row_empty": "该尺码行没有任何信息：请填写标签，并填写至少一个国家列或一个测量值。"
+      "size_row_empty": "该尺码行没有任何信息：请填写标签，并填写至少一个国家列或一个测量值。",
+      "origin_rows_invalid": "请检查溯源行：名称最多60个字符，备注最多200个字符。",
+      "origin_too_many": "溯源行过多。",
+      "origin_row_empty": "请填写材料名称或选择阶段——空行无法提供信息。",
+      "origin_country_invalid": "请从列表中选择国家。",
+      "supply_stage_invalid": "请从列表中选择供应链阶段。"
     },
     "info": {
       "gtin_free": "该条形码尚无护照——您是第一个。",
@@ -5909,7 +5934,8 @@
       "description": "描述",
       "attributes": "规格",
       "media": "照片和视频",
-      "documents": "文档"
+      "documents": "文档",
+      "origin": "溯源"
     },
     "members": {
       "heading": "护照参与者",
@@ -6551,6 +6577,37 @@
         "unauth": "登录。",
         "failed": "无法保存。"
       }
+    },
+    "supplyStage": {
+      "raw": "原材料",
+      "production": "生产",
+      "assembly": "组装",
+      "packaging": "包装",
+      "qc": "质量控制",
+      "storage": "仓储",
+      "transport": "运输"
+    },
+    "origin": {
+      "heading": "溯源",
+      "hint": "物品的来源：制造商、生产国家、原材料及其流转路径。配料表应放在描述中——这些行回答的是它从哪里来，而不是里面有什么。批号不在这里：批次属于卖家的库存，并印在包装上。",
+      "materialsLabel": "原材料",
+      "materialsHint": "每种材料一行：是什么，以及来源于哪里。供应商和备注为可选项。",
+      "material": "材料",
+      "country": "国家",
+      "supplier": "供应商",
+      "note": "备注",
+      "addMaterial": "添加材料",
+      "removeMaterial": "移除材料",
+      "materialsFull": "已达上限：{max} 个材料。",
+      "chainLabel": "供应链",
+      "chainHint": "按物品经过的顺序排列步骤。某个阶段可能会重复：在两个国家生产算作两个步骤。",
+      "stage": "阶段",
+      "stagePick": "选择阶段",
+      "company": "公司",
+      "addStep": "添加步骤",
+      "removeStep": "移除步骤",
+      "moveUp": "上移",
+      "chainFull": "已达上限：{max} 个步骤。"
     }
   },
   "scanner": {

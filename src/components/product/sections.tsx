@@ -19,6 +19,7 @@ import { BarcodeScanButton } from "@/components/barcode/scan-button";
 import { FieldFindings } from "@/components/product/ai-check";
 import { ADMIN_TILE_CHOICE } from "@/lib/admin-ui";
 import { MAX_SIZE_ROWS, SIZE_COLUMNS, sizeChartApplies } from "@/lib/products/size-chart";
+import { MAX_MATERIALS, MAX_SUPPLY_STEPS, SUPPLY_STAGES, originApplies } from "@/lib/products/origin";
 import type { ProductFormValues } from "@/lib/products/form-values";
 import {
   RESTRICTION_KEYS,
@@ -223,22 +224,13 @@ export function NameSection({ v, set }: Base) {
 }
 
 /** Бренд, производитель, язык паспорта. Категория — отдельным куском: у мастера свой шаг. */
-export function OriginSection({ v, set, withCategory }: Base & { withCategory?: boolean }) {
+export function BrandSection({ v, set, withCategory }: Base & { withCategory?: boolean }) {
   const t = useTranslations("cabinetProducts");
   return (
     <div className="grid md:grid-cols-2 gap-4">
       <label className="block space-y-1">
         <span className={LABEL}>{t("field.brand")}</span>
         <input value={v.brand} onChange={(e) => set("brand", e.target.value)} className={INPUT} maxLength={120} />
-      </label>
-      <label className="block space-y-1">
-        <span className={LABEL}>{t("field.manufacturerName")}</span>
-        <input
-          value={v.manufacturerName}
-          onChange={(e) => set("manufacturerName", e.target.value)}
-          className={INPUT}
-          maxLength={120}
-        />
       </label>
       {withCategory ? <CategorySelect v={v} set={set} /> : null}
       <label className="block space-y-1">
@@ -346,22 +338,230 @@ export function CustomsSection({ v, set }: Base) {
         />
         <span className="block text-[11px] text-muted">{t("hsCodeHint")}</span>
       </label>
-      <label className="block space-y-1">
-        <span className={LABEL}>{t("field.originCountry")}</span>
-        <select
-          value={v.originCountry}
-          onChange={(e) => set("originCountry", e.target.value)}
-          className={INPUT}
-        >
-          <option value="">{t("originNone")}</option>
-          {COUNTRIES.map((c) => (
-            <option key={c.code} value={c.code}>
-              {countryLabel(c.code, c.name)}
-            </option>
-          ))}
-        </select>
-      </label>
     </div>
+  );
+}
+
+/**
+ * Происхождение (ТЗ WPP 5, слайс FE): производитель, страна выпуска, сырьё и цепочка
+ * поставки. Свой блок прав — его заполняют производитель и логист (ED), а не создатель
+ * карточки.
+ *
+ * **Сырьё — не состав:** `ingredients` отвечает «что внутри», эти строки — «откуда
+ * взялось», и подсказка говорит это словами, чтобы человек не набрал состав дважды.
+ * Партии здесь нет: она принадлежит паре «предприятие × товар» и живёт у остатка (EY).
+ */
+export function OriginSection({ v, set }: Base) {
+  const t = useTranslations("cabinetProducts");
+  const countryLabel = useCountryLabel();
+  // Происхождение бывает у товара: у занятия и услуги сырья и цепочки не бывает, и
+  // раздел был бы обманкой (правило BI, как сетка в FB).
+  if (!originApplies(v.kind)) return null;
+  const countryOptions = (
+    <>
+      <option value="">{t("originNone")}</option>
+      {COUNTRIES.map((c) => (
+        <option key={c.code} value={c.code}>
+          {countryLabel(c.code, c.name)}
+        </option>
+      ))}
+    </>
+  );
+  const patchMaterial = (i: number, next: Partial<ProductFormValues["materials"][number]>) => {
+    const list = [...v.materials];
+    list[i] = { ...list[i], ...next };
+    set("materials", list);
+  };
+  const patchStep = (i: number, next: Partial<ProductFormValues["supplyChain"][number]>) => {
+    const list = [...v.supplyChain];
+    list[i] = { ...list[i], ...next };
+    set("supplyChain", list);
+  };
+  return (
+    <section className="space-y-4">
+      <span className={LABEL}>{t("origin.heading")}</span>
+      <p className="text-[11px] text-muted">{t("origin.hint")}</p>
+      <div className="grid md:grid-cols-2 gap-4">
+        <label className="block space-y-1">
+          <span className={LABEL}>{t("field.manufacturerName")}</span>
+          <input
+            value={v.manufacturerName}
+            onChange={(e) => set("manufacturerName", e.target.value)}
+            className={INPUT}
+            maxLength={120}
+          />
+        </label>
+        <label className="block space-y-1">
+          <span className={LABEL}>{t("field.originCountry")}</span>
+          <select
+            value={v.originCountry}
+            onChange={(e) => set("originCountry", e.target.value)}
+            className={INPUT}
+          >
+            {countryOptions}
+          </select>
+        </label>
+      </div>
+      <FieldFindings field="origin" />
+
+      <div className="space-y-2">
+        <span className="text-[11px] text-muted">{t("origin.materialsLabel")}</span>
+        <p className="text-[11px] text-muted">{t("origin.materialsHint")}</p>
+        {v.materials.map((m, i) => (
+          <div key={i} className="space-y-2 rounded-md border border-hairline p-2">
+            <div className="grid md:grid-cols-2 gap-2">
+              <label className="block space-y-1">
+                <span className="text-[11px] text-muted">{t("origin.material")}</span>
+                <input
+                  value={m.material}
+                  onChange={(e) => patchMaterial(i, { material: e.target.value })}
+                  className={INPUT}
+                  maxLength={60}
+                />
+              </label>
+              <label className="block space-y-1">
+                <span className="text-[11px] text-muted">{t("origin.country")}</span>
+                <select
+                  value={m.country}
+                  onChange={(e) => patchMaterial(i, { country: e.target.value })}
+                  className={INPUT}
+                >
+                  {countryOptions}
+                </select>
+              </label>
+              <label className="block space-y-1">
+                <span className="text-[11px] text-muted">{t("origin.supplier")}</span>
+                <input
+                  value={m.supplier}
+                  onChange={(e) => patchMaterial(i, { supplier: e.target.value })}
+                  className={INPUT}
+                  maxLength={60}
+                />
+              </label>
+              <label className="block space-y-1">
+                <span className="text-[11px] text-muted">{t("origin.note")}</span>
+                <input
+                  value={m.note}
+                  onChange={(e) => patchMaterial(i, { note: e.target.value })}
+                  className={INPUT}
+                  maxLength={200}
+                />
+              </label>
+            </div>
+            <button
+              type="button"
+              onClick={() => set("materials", v.materials.filter((_, j) => j !== i))}
+              className="h-10 px-3 rounded-md border border-hairline text-[13px]"
+            >
+              {t("origin.removeMaterial")}
+            </button>
+          </div>
+        ))}
+        {v.materials.length < MAX_MATERIALS ? (
+          <button
+            type="button"
+            onClick={() => set("materials", [...v.materials, { material: "", country: "", supplier: "", note: "" }])}
+            className="rounded-md border border-hairline px-3 py-2 text-sm"
+          >
+            {t("origin.addMaterial")}
+          </button>
+        ) : (
+          <p className="text-[11px] text-muted">{t("origin.materialsFull", { max: MAX_MATERIALS })}</p>
+        )}
+      </div>
+
+      <div className="space-y-2">
+        <span className="text-[11px] text-muted">{t("origin.chainLabel")}</span>
+        <p className="text-[11px] text-muted">{t("origin.chainHint")}</p>
+        {v.supplyChain.map((step, i) => (
+          <div key={i} className="space-y-2 rounded-md border border-hairline p-2">
+            <div className="grid md:grid-cols-2 gap-2">
+              <label className="block space-y-1">
+                <span className="text-[11px] text-muted">{t("origin.stage")}</span>
+                <select
+                  value={step.stage}
+                  onChange={(e) => patchStep(i, { stage: e.target.value })}
+                  className={INPUT}
+                >
+                  <option value="">{t("origin.stagePick")}</option>
+                  {SUPPLY_STAGES.map((stage) => (
+                    <option key={stage} value={stage}>
+                      {t(`supplyStage.${stage}`)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="block space-y-1">
+                <span className="text-[11px] text-muted">{t("origin.country")}</span>
+                <select
+                  value={step.country}
+                  onChange={(e) => patchStep(i, { country: e.target.value })}
+                  className={INPUT}
+                >
+                  {countryOptions}
+                </select>
+              </label>
+              <label className="block space-y-1">
+                <span className="text-[11px] text-muted">{t("origin.company")}</span>
+                <input
+                  value={step.company}
+                  onChange={(e) => patchStep(i, { company: e.target.value })}
+                  className={INPUT}
+                  maxLength={60}
+                />
+              </label>
+              <label className="block space-y-1">
+                <span className="text-[11px] text-muted">{t("origin.note")}</span>
+                <input
+                  value={step.note}
+                  onChange={(e) => patchStep(i, { note: e.target.value })}
+                  className={INPUT}
+                  maxLength={200}
+                />
+              </label>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {/* Порядок шагов — это маршрут: переставляет его человек, а не сортировка
+                  по реестру этапов. Стрелки со словами (правило BZ): голая стрелка
+                  ничего не говорит. */}
+              {i > 0 ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const list = [...v.supplyChain];
+                    [list[i - 1], list[i]] = [list[i], list[i - 1]];
+                    set("supplyChain", list);
+                  }}
+                  className="h-10 px-3 rounded-md border border-hairline text-[13px]"
+                >
+                  {t("origin.moveUp")}
+                </button>
+              ) : null}
+              <button
+                type="button"
+                onClick={() => set("supplyChain", v.supplyChain.filter((_, j) => j !== i))}
+                className="h-10 px-3 rounded-md border border-hairline text-[13px]"
+              >
+                {t("origin.removeStep")}
+              </button>
+            </div>
+          </div>
+        ))}
+        {v.supplyChain.length < MAX_SUPPLY_STEPS ? (
+          <button
+            type="button"
+            onClick={() =>
+              set("supplyChain", [...v.supplyChain, { stage: "", country: "", company: "", note: "" }])
+            }
+            className="rounded-md border border-hairline px-3 py-2 text-sm"
+          >
+            {t("origin.addStep")}
+          </button>
+        ) : (
+          <p className="text-[11px] text-muted">{t("origin.chainFull", { max: MAX_SUPPLY_STEPS })}</p>
+        )}
+      </div>
+    </section>
   );
 }
 

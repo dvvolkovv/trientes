@@ -6,6 +6,7 @@
  */
 import { asProductSocials } from "@/lib/products/socials";
 import { parseSizeChart } from "@/lib/products/size-chart";
+import { asMaterials, asSupplyChain } from "@/lib/products/origin";
 
 export type ProductFormValues = {
   id?: string;
@@ -61,6 +62,13 @@ export type ProductFormValues = {
    */
   sizeMeasureLabel: string;
   sizeRows: { label: string; us: string; eu: string; uk: string; jp: string; cn: string; measureCm: string }[];
+  /**
+   * Происхождение (ТЗ WPP 5, слайс FE): сырьё и цепочка поставки. В форме те же поля,
+   * что в базе — строками: разбор отвергает строку без названия материала и шаг без
+   * этапа вслух, а пустую целиком пропускает.
+   */
+  materials: { material: string; country: string; supplier: string; note: string }[];
+  supplyChain: { stage: string; country: string; company: string; note: string }[];
 };
 
 export function emptyProduct(language: string): ProductFormValues {
@@ -90,6 +98,8 @@ export function emptyProduct(language: string): ProductFormValues {
     socials: [],
     sizeMeasureLabel: "",
     sizeRows: [],
+    materials: [],
+    supplyChain: [],
   };
 }
 
@@ -125,6 +135,8 @@ export function productFormValues(row: {
   brandWebsite: string | null;
   socials: unknown;
   sizeChart: unknown;
+  materials: unknown;
+  supplyChain: unknown;
 }): ProductFormValues {
   const chart = parseSizeChart(row.sizeChart);
   const value = chart.ok ? chart.value : null;
@@ -155,6 +167,20 @@ export function productFormValues(row: {
     // Ссылки бренда (слайс ET): в форме только адрес — сеть выводит сервер из домена.
     brandWebsite: row.brandWebsite ?? "",
     socials: asProductSocials(row.socials).map((s) => ({ url: s.url })),
+    // Происхождение (слайс FE): необязательные поля читаются пустой строкой — форма
+    // держит их строками, а разбор обратно делает из них отсутствие поля.
+    materials: asMaterials(row.materials).map((m) => ({
+      material: m.material,
+      country: m.country ?? "",
+      supplier: m.supplier ?? "",
+      note: m.note ?? "",
+    })),
+    supplyChain: asSupplyChain(row.supplyChain).map((s) => ({
+      stage: s.stage,
+      country: s.country ?? "",
+      company: s.company ?? "",
+      note: s.note ?? "",
+    })),
     sizeMeasureLabel: value?.measureLabel ?? "",
     sizeRows: (value?.rows ?? []).map((r) => ({
       label: r.label,

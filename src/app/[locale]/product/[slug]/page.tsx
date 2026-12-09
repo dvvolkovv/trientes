@@ -46,6 +46,7 @@ import { formatHsCode } from "@/lib/country/profile";
 import { readUnitSystem } from "@/lib/country/read";
 import { convertUnit, numberFromText, type UnitSystem } from "@/lib/units/convert";
 import { filledColumns, parseSizeChart, sizeColumnFor } from "@/lib/products/size-chart";
+import { asMaterials, asSupplyChain, hasOriginFacts, originApplies } from "@/lib/products/origin";
 import { countryName } from "@/lib/countries";
 import { safeHttpUrl } from "@/lib/safe-url";
 import { AiModeratorBlock } from "@/components/product/ai-moderator-block";
@@ -341,6 +342,17 @@ export default async function ProductPage({
   const chapters = playable(audioStates);
   // Размерная сетка и колонка покупателя (слайс FB): сетка наследуется от модели тем же
   // правилом, что описание и фото, а колонку узнаёт карта стран в коде.
+  // Происхождение (ТЗ WPP 5, слайс FE): сырьё и цепочка поставки. Негодная запись
+  // читается как «ничего нет» — раздела без единого факта быть не должно (правило AA).
+  const materials = asMaterials(product.materials);
+  const supplyChain = asSupplyChain(product.supplyChain);
+  const showOrigin = originApplies(product.kind) && hasOriginFacts({
+    manufacturer: product.manufacturerName,
+    country: product.originCountry,
+    materials,
+    supplyChain,
+  });
+
   const sizeParsed = parseSizeChart(product.sizeChart);
   const sizeChart = sizeParsed.ok ? sizeParsed.value : null;
   const sizeCols = sizeChart ? filledColumns(sizeChart) : [];
@@ -853,6 +865,64 @@ export default async function ProductPage({
         </section>
       ) : null}
 
+      {/* Происхождение (ТЗ WPP 5, слайс FE): производитель, страна выпуска, сырьё и
+          путь вещи. Это **заявление производителя**, а не наша проверка — так и сказано
+          строкой внизу. Партии здесь нет: она принадлежит продавцу и печатается на
+          упаковке (EY), а проверяется по метке (FA). */}
+      {showOrigin ? (
+        <section id="origin" className="mt-10">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("origin.heading")}</h2>
+          <ul className="flex flex-col gap-1 text-[13px]">
+            {/* Хозяина паспорта здесь не печатаем: он уже назван в шапке со своим
+                логотипом и ссылкой (правило CV «один факт — одно место»). Это поле —
+                другое утверждение: кого изготовителем называет продавец. */}
+            {product.manufacturerName ? (
+              <li>{t("origin.manufacturer", { name: product.manufacturerName })}</li>
+            ) : null}
+            {product.originCountry ? (
+              <li>{t("origin.country", { country: countryLabel(product.originCountry) })}</li>
+            ) : null}
+          </ul>
+
+          {materials.length > 0 ? (
+            <div className="mt-3">
+              <p className="text-[12px] uppercase tracking-[0.14em] text-muted">{t("origin.materials")}</p>
+              <ul className="mt-1 flex flex-col gap-1 text-[13px]">
+                {materials.map((m, i) => (
+                  <li key={`${m.material}-${i}`}>
+                    <span className="font-medium">{m.material}</span>
+                    {m.country ? <span className="text-muted"> · {countryLabel(m.country)}</span> : null}
+                    {m.supplier ? <span className="text-muted"> · {m.supplier}</span> : null}
+                    {m.note ? <span className="block text-muted">{m.note}</span> : null}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+
+          {supplyChain.length > 0 ? (
+            <div className="mt-3">
+              <p className="text-[12px] uppercase tracking-[0.14em] text-muted">{t("origin.chain")}</p>
+              {/* Нумерованным списком: шаги идут в том порядке, в каком их завёл
+                  продавец, — это маршрут, а не классификация. */}
+              <ol className="mt-1 flex flex-col gap-1 text-[13px]">
+                {supplyChain.map((step, i) => (
+                  <li key={`${step.stage}-${i}`}>
+                    <span className="num text-muted">{i + 1}.</span>{" "}
+                    <span className="font-medium">{t(`origin.stage.${step.stage}`)}</span>
+                    {step.country ? <span className="text-muted"> · {countryLabel(step.country)}</span> : null}
+                    {step.company ? <span className="text-muted"> · {step.company}</span> : null}
+                    {step.note ? <span className="block text-muted">{step.note}</span> : null}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ) : null}
+
+          <p className="mt-3 text-[12px] text-muted">{t("origin.note")}</p>
+        </section>
+      ) : null}
+
       {/* Экспортный контроль (ТЗ WPP 9.3, слайс EG). Это **объявление производителя**, а
           не наша проверка: платёжного шага с покупателем в проекте нет ни одного, и
           обещать «мы проверим ваш возраст» значило бы обещать то, чего мы не делаем.
@@ -971,7 +1041,7 @@ export default async function ProductPage({
       {/* Сертификация и таможня (ТЗ WPP 17, слайс EP). Истёкший знак **не скрываем**, а
           подписываем: скрытая бумага читалась бы как «её нет», а это факт, который
           покупатель вправе видеть (правило DF). */}
-      {certificates.length > 0 || product.hsCode || product.originCountry ? (
+      {certificates.length > 0 || product.hsCode ? (
         <section className="mt-10">
           <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("certHeading")}</h2>
           {certificates.length > 0 ? (
@@ -1017,11 +1087,6 @@ export default async function ProductPage({
           ) : null}
           {product.hsCode ? (
             <p className="text-[13px] text-muted num">{t("hsCode", { code: formatHsCode(product.hsCode) ?? product.hsCode })}</p>
-          ) : null}
-          {product.originCountry ? (
-            <p className="text-[13px] text-muted">
-              {t("originCountry", { country: countryLabel(product.originCountry) })}
-            </p>
           ) : null}
         </section>
       ) : null}

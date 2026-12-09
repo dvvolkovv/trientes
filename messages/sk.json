@@ -5024,7 +5024,8 @@
       "photos": "Fotky",
       "documents": "Dokumenty",
       "general": "Pas ako celok",
-      "restrictions": "Obmedzené skupiny"
+      "restrictions": "Obmedzené skupiny",
+      "origin": "Pôvod"
     },
     "aiModerator": {
       "title": "Kontrola AI — pre moderátorov",
@@ -5287,6 +5288,23 @@
       "expiredOn": "platnosť vypršala {date}",
       "staleHint": "Predajca upravil tento blok po kontrole — expert potvrdil skoršiu verziu.",
       "footer": "Potvrdenie je vlastné vyhlásenie experta o údajoch tohto pasu. Trientes overuje, kto je expert, nie obsah správy."
+    },
+    "origin": {
+      "heading": "Pôvod",
+      "manufacturer": "Výrobca: {name}",
+      "country": "Krajina výroby: {country}",
+      "materials": "Suroviny",
+      "chain": "Dodávateľský reťazec",
+      "note": "Toto uvádza predávajúci; platforma pôvod neoveruje. Číslo šarže je vytlačené na obale.",
+      "stage": {
+        "raw": "Surovina",
+        "production": "Výroba",
+        "assembly": "Montáž",
+        "packaging": "Balenie",
+        "qc": "Kontrola kvality",
+        "storage": "Skladovanie",
+        "transport": "Doprava"
+      }
     }
   },
   "cabinetProducts": {
@@ -5337,7 +5355,9 @@
       "brandWebsite": "Web značky",
       "socials": "Odkazy značky",
       "sizeChart": "Tabuľka veľkostí",
-      "sizeMeasureLabel": "Názov merania"
+      "sizeMeasureLabel": "Názov merania",
+      "materials": "Suroviny",
+      "supplyChain": "Dodávateľský reťazec"
     },
     "category": {
       "food": "Potraviny",
@@ -5430,7 +5450,12 @@
       "socials_duplicate": "Tá istá adresa je uvedená dvakrát.",
       "size_chart_invalid": "Skontrolujte tabuľku veľkostí: označenie veľkosti má najviac 24 znakov, meranie je číslo v centimetroch.",
       "size_chart_too_many": "V tabuľke veľkostí je príliš veľa riadkov.",
-      "size_row_empty": "Riadok veľkosti je prázdny: vyplňte štítok a aspoň jeden stĺpec krajiny alebo meranie."
+      "size_row_empty": "Riadok veľkosti je prázdny: vyplňte štítok a aspoň jeden stĺpec krajiny alebo meranie.",
+      "origin_rows_invalid": "Skontrolujte riadky pôvodu: názov má najviac 60 znakov, poznámka najviac 200.",
+      "origin_too_many": "Príliš veľa riadkov pôvodu.",
+      "origin_row_empty": "Pomenujte materiál alebo vyberte etapu — prázdny riadok nič nehovorí.",
+      "origin_country_invalid": "Vyberte krajinu zo zoznamu.",
+      "supply_stage_invalid": "Vyberte etapu dodávateľského reťazca zo zoznamu."
     },
     "info": {
       "gtin_free": "S týmto čiarovým kódom zatiaľ neexistuje žiadny pas — ste prví.",
@@ -5909,7 +5934,8 @@
       "description": "Popis",
       "attributes": "Špecifikácie",
       "media": "Fotky a video",
-      "documents": "Dokumenty"
+      "documents": "Dokumenty",
+      "origin": "Pôvod"
     },
     "members": {
       "heading": "Účastníci pasu",
@@ -6551,6 +6577,37 @@
         "unauth": "Prihláste sa",
         "failed": "Nepodarilo sa uložiť"
       }
+    },
+    "supplyStage": {
+      "raw": "Surovina",
+      "production": "Výroba",
+      "assembly": "Montáž",
+      "packaging": "Balenie",
+      "qc": "Kontrola kvality",
+      "storage": "Skladovanie",
+      "transport": "Doprava"
+    },
+    "origin": {
+      "heading": "Pôvod",
+      "hint": "Odkiaľ položka pochádza: výrobca, krajina výroby, suroviny a trasa, ktorou prešla. Zoznam zložiek patrí do popisu — tieto riadky odpovedajú na to, odkiaľ prišla, nie na to, čo je vo vnútri. Čísla šarží sem nepatria: šarža patrí k zásobám predajcu a je vytlačená na obale.",
+      "materialsLabel": "Suroviny",
+      "materialsHint": "Jeden riadok na materiál: čo to je a odkiaľ pochádza. Dodávateľ a poznámka sú voliteľné.",
+      "material": "Materiál",
+      "country": "Krajina",
+      "supplier": "Dodávateľ",
+      "note": "Poznámka",
+      "addMaterial": "Pridať materiál",
+      "removeMaterial": "Odstrániť materiál",
+      "materialsFull": "To je limit: {max} materiálov.",
+      "chainLabel": "Dodávateľský reťazec",
+      "chainHint": "Kroky v poradí, v akom nimi položka prešla. Etapa sa môže opakovať: výroba v dvoch krajinách sú dva kroky.",
+      "stage": "Etapa",
+      "stagePick": "Vybrať etapu",
+      "company": "Spoločnosť",
+      "addStep": "Pridať krok",
+      "removeStep": "Odstrániť krok",
+      "moveUp": "Posunúť hore",
+      "chainFull": "To je limit: {max} krokov."
     }
   },
   "scanner": {

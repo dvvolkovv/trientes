@@ -15,6 +15,7 @@ import {
   GtinSection,
   KindSection,
   NameSection,
+  BrandSection,
   OriginSection,
   RestrictionsSection,
   WarrantySection,
@@ -221,7 +222,7 @@ export function ProductForm({
         <RubricSection v={v} set={set} tree={rubricTree} locale={locale} />
         {/* Категория спрашивается, только когда рубрика не выбрана: у направления она своя
             и подставляется сервером — ось каталога не раздваивается (слайс DX). */}
-        <OriginSection v={v} set={set} withCategory={!v.rubricId} />
+        <BrandSection v={v} set={set} withCategory={!v.rubricId} />
         {/* Группы ограничений (слайс EH) — в блоке «Основное»: это утверждение о сути
             вещи, а не о её описании или кадрах. */}
         <RestrictionsSection v={v} set={set} />
@@ -239,6 +240,11 @@ export function ProductForm({
       <Block open={opened("attributes")}>
         <AttributesSection v={v} set={set} rubricFields={rFields} />
         <SizeChartSection v={v} set={set} />
+      </Block>
+      {/* Происхождение (ТЗ WPP 5, слайс FE) — свой блок прав: его заполняют
+          производитель и логист, а не создатель карточки. */}
+      <Block open={opened("origin")}>
+        <OriginSection v={v} set={set} />
       </Block>
       <Block open={opened("media")}>
         {/* Согласие на права — одно на форму (слайс EK): без него поля выбора файла

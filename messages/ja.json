@@ -5024,7 +5024,8 @@
       "photos": "写真",
       "documents": "書類",
       "general": "パスポート全体",
-      "restrictions": "制限対象グループ"
+      "restrictions": "制限対象グループ",
+      "origin": "来歴"
     },
     "aiModerator": {
       "title": "AIチェック — モデレーター向け",
@@ -5287,6 +5288,23 @@
       "expiredOn": "期限切れ {date}",
       "staleHint": "出品者は検証後にこのブロックを編集しました — 専門家が確認したのは以前の版です。",
       "footer": "確認とは、このパスポートのデータについての専門家自身の声明を指します。Trientes は、報告書の内容ではなく、専門家が誰であるかを検証します。"
+    },
+    "origin": {
+      "heading": "来歴",
+      "manufacturer": "製造者: {name}",
+      "country": "製造国: {country}",
+      "materials": "原材料",
+      "chain": "サプライチェーン",
+      "note": "これは販売者の申告であり、当プラットフォームは来歴を検証しません。ロット番号はパッケージに印字されています。",
+      "stage": {
+        "raw": "原材料",
+        "production": "生産",
+        "assembly": "組立",
+        "packaging": "包装",
+        "qc": "品質管理",
+        "storage": "保管",
+        "transport": "輸送"
+      }
     }
   },
   "cabinetProducts": {
@@ -5337,7 +5355,9 @@
       "brandWebsite": "ブランドサイト",
       "socials": "ブランドリンク",
       "sizeChart": "サイズ表",
-      "sizeMeasureLabel": "寸法名"
+      "sizeMeasureLabel": "寸法名",
+      "materials": "原材料",
+      "supplyChain": "サプライチェーン"
     },
     "category": {
       "food": "食品",
@@ -5430,7 +5450,12 @@
       "socials_duplicate": "同じアドレスが重複しています.",
       "size_chart_invalid": "サイズ表を確認してください。サイズラベルは24文字以内、寸法はセンチメートルの数値です。",
       "size_chart_too_many": "サイズ表の行が多すぎます。",
-      "size_row_empty": "サイズ行に情報がありません。ラベルと、少なくとも1つの国の列または寸法を入力してください。"
+      "size_row_empty": "サイズ行に情報がありません。ラベルと、少なくとも1つの国の列または寸法を入力してください。",
+      "origin_rows_invalid": "来歴の行を確認してください: 名称は最大60文字、備考は最大200文字です。",
+      "origin_too_many": "来歴の行が多すぎます。",
+      "origin_row_empty": "材料名を入力するか、工程を選択してください—空の行では何も伝わりません。",
+      "origin_country_invalid": "リストから国を選択してください。",
+      "supply_stage_invalid": "供給網の工程をリストから選択してください。"
     },
     "info": {
       "gtin_free": "このバーコードのパスポートはまだありません — あなたが最初です。",
@@ -5909,7 +5934,8 @@
       "description": "説明",
       "attributes": "仕様",
       "media": "写真と動画",
-      "documents": "ドキュメント"
+      "documents": "ドキュメント",
+      "origin": "由来"
     },
     "members": {
       "heading": "パスポートの参加者",
@@ -6551,6 +6577,37 @@
         "unauth": "サインインしてください。",
         "failed": "保存できませんでした。"
       }
+    },
+    "supplyStage": {
+      "raw": "原材料",
+      "production": "生産",
+      "assembly": "組立",
+      "packaging": "梱包",
+      "qc": "品質管理",
+      "storage": "保管",
+      "transport": "輸送"
+    },
+    "origin": {
+      "heading": "由来",
+      "hint": "この品がどこから来たか：製造者、製造国、原材料、そして辿った経路。成分表は説明に記載します—ここは中身ではなく来歴を示す欄です。ロット番号はここではありません：ロットは販売者の在庫に属し、パッケージに印字されています。",
+      "materialsLabel": "原材料",
+      "materialsHint": "材料ごとに1行：何で、どこ由来か。仕入先と備考は任意です。",
+      "material": "材料",
+      "country": "国",
+      "supplier": "仕入先",
+      "note": "備考",
+      "addMaterial": "材料を追加",
+      "removeMaterial": "材料を削除",
+      "materialsFull": "上限です: 材料は{max}件。",
+      "chainLabel": "供給網",
+      "chainHint": "品が辿った順に工程を並べます。工程は繰り返しても構いません：2か国での生産は2つの工程です。",
+      "stage": "工程",
+      "stagePick": "工程を選択",
+      "company": "企業",
+      "addStep": "工程を追加",
+      "removeStep": "工程を削除",
+      "moveUp": "上へ移動",
+      "chainFull": "これが上限です: {max} ステップ."
     }
   },
   "scanner": {

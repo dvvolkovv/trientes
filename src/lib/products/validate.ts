@@ -18,6 +18,12 @@ import { safeHttpUrl } from "@/lib/safe-url";
 import { isCountryCode, parseHsCode } from "@/lib/country/profile";
 import { parseProductSocials, type ProductSocial } from "@/lib/products/socials";
 import { parseSizeChart, type SizeChart } from "@/lib/products/size-chart";
+import {
+  parseMaterials,
+  parseSupplyChain,
+  type OriginMaterial,
+  type SupplyStep,
+} from "@/lib/products/origin";
 
 export const DOCUMENT_KINDS = ["certificate", "datasheet", "manual", "declaration", "other"] as const;
 export type DocumentKind = (typeof DOCUMENT_KINDS)[number];
@@ -74,6 +80,8 @@ export type ProductInput = {
   brandWebsite?: unknown;
   socials?: unknown;
   sizeChart?: unknown;
+  materials?: unknown;
+  supplyChain?: unknown;
 };
 
 export type ProductData = {
@@ -124,6 +132,12 @@ export type ProductData = {
    * соответствия. Пусто — сетки нет; у занятия и услуги её не бывает вовсе.
    */
   sizeChart: SizeChart | null;
+  /**
+   * Происхождение (ТЗ WPP 5, слайс FE): сырьё и цепочка поставки. Сырьё — не состав:
+   * `ingredients` отвечает «что внутри», эти строки — «откуда взялось».
+   */
+  materials: OriginMaterial[];
+  supplyChain: SupplyStep[];
 };
 
 export type ValidationReason =
@@ -151,7 +165,12 @@ export type ValidationReason =
   | "socials_duplicate"
   | "size_chart_invalid"
   | "size_chart_too_many"
-  | "size_row_empty";
+  | "size_row_empty"
+  | "origin_rows_invalid"
+  | "origin_too_many"
+  | "origin_row_empty"
+  | "origin_country_invalid"
+  | "supply_stage_invalid";
 
 const MAX_NAME = 120;
 const MAX_SHORT = 120;
@@ -336,6 +355,13 @@ export function validateProductInput(
   const chart = parseSizeChart(input.sizeChart);
   if (!chart.ok) return { ok: false, reason: chart.reason };
 
+  // Происхождение (слайс FE). Незнакомый этап цепочки — отказ, а не молчаливый пропуск:
+  // шаг несёт страну и предприятие, и выброшенный молча означал бы потерянный маршрут.
+  const materials = parseMaterials(input.materials);
+  if (!materials.ok) return { ok: false, reason: materials.reason };
+  const supplyChain = parseSupplyChain(input.supplyChain);
+  if (!supplyChain.ok) return { ok: false, reason: supplyChain.reason };
+
   return {
     ok: true,
     data: {
@@ -365,6 +391,8 @@ export function validateProductInput(
       // У занятия и услуги размеров не бывает: сетка, присланная формой другого типа,
       // не записывается (правило BI «обманка хуже отказа» с другой стороны).
       sizeChart: kindRaw === "GOODS" ? chart.value : null,
+      materials: materials.value,
+      supplyChain: supplyChain.value,
     },
   };
 }
@@ -400,6 +428,10 @@ export const TRACKED_FIELDS = [
   "socials",
   // Размерная сетка (слайс FB, ТЗ 17): характеристика вещи, блок `attributes`.
   "sizeChart",
+  // Происхождение (слайс FE, ТЗ 5): свой блок `origin` — его правят производитель и
+  // логист, а не создатель карточки.
+  "materials",
+  "supplyChain",
 ] as const;
 
 export type TrackedField = (typeof TRACKED_FIELDS)[number];

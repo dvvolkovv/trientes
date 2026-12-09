@@ -10,7 +10,17 @@
  */
 import { TRACKED_FIELDS, type TrackedField } from "@/lib/products/validate";
 
-export const PRODUCT_BLOCKS = ["general", "description", "attributes", "media", "documents"] as const;
+export const PRODUCT_BLOCKS = [
+  "general",
+  "description",
+  "attributes",
+  // Происхождение (ТЗ WPP 5, слайс FE) — свой блок: его заполняют производитель и
+  // логист, а не создатель карточки, и товароведу с открытым «описанием» страна выпуска
+  // не принадлежит.
+  "origin",
+  "media",
+  "documents",
+] as const;
 export type ProductBlock = (typeof PRODUCT_BLOCKS)[number];
 
 /** Поля паспорта по блокам. Разбивка не по форме экрана, а по тому, кому что доверяют. */
@@ -19,7 +29,6 @@ export const BLOCK_FIELDS: Record<ProductBlock, readonly TrackedField[]> = {
     "name",
     "kind",
     "brand",
-    "manufacturerName",
     "category",
     "language",
     "gtin",
@@ -31,9 +40,9 @@ export const BLOCK_FIELDS: Record<ProductBlock, readonly TrackedField[]> = {
     // с открытым «описанием» срок гарантии не принадлежит.
     "warrantyMonths",
     "warrantyTerms",
-    // Таможня (EP): код HS и страна происхождения — утверждения о самой вещи.
+    // Таможня (EP): код HS. Страна происхождения уехала в блок `origin` слайсом FE —
+    // это происхождение, а HS-код классификация.
     "hsCode",
-    "originCountry",
     // Ссылки бренда (ET): куда идти за брендом — утверждение бренда, а не описание.
     "brandWebsite",
     "socials",
@@ -42,6 +51,10 @@ export const BLOCK_FIELDS: Record<ProductBlock, readonly TrackedField[]> = {
   // Размерная сетка (FB) — такая же характеристика вещи, как состав и вес: доверена
   // тому же, кому доверены характеристики.
   attributes: ["attributes", "sizeChart"],
+  // Происхождение (ТЗ WPP 5, слайс FE): производитель, страна выпуска, сырьё и цепочка
+  // поставки. Партии здесь нет — она живёт у остатка продавца (EY). HS-код остался в
+  // `general`: это код классификации для таможни, а не утверждение о происхождении.
+  origin: ["manufacturerName", "originCountry", "materials", "supplyChain"],
   media: ["photos", "videoUrl"],
   documents: ["documents"],
 };
@@ -101,6 +114,7 @@ export const BLOCK_LABEL_KEY: Record<ProductBlock, string> = {
   general: "cabinetProducts.blocks.general",
   description: "cabinetProducts.blocks.description",
   attributes: "cabinetProducts.blocks.attributes",
+  origin: "cabinetProducts.blocks.origin",
   media: "cabinetProducts.blocks.media",
   documents: "cabinetProducts.blocks.documents",
 };

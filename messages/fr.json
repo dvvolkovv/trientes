@@ -5024,7 +5024,8 @@
       "photos": "Photos",
       "documents": "Documents",
       "general": "Le passeport dans son ensemble",
-      "restrictions": "Groupes restreints"
+      "restrictions": "Groupes restreints",
+      "origin": "Provenance"
     },
     "aiModerator": {
       "title": "Vérification IA — pour les modérateurs",
@@ -5287,6 +5288,23 @@
       "expiredOn": "expiré le {date}",
       "staleHint": "Le vendeur a modifié ce bloc après la vérification — l'expert a confirmé la version précédente",
       "footer": "Une confirmation est la déclaration de l'expert concernant les données de ce passeport. Trientes vérifie l'identité de l'expert, pas le contenu du rapport"
+    },
+    "origin": {
+      "heading": "Provenance",
+      "manufacturer": "Fabricant : {name}",
+      "country": "Pays de fabrication : {country}",
+      "materials": "Matières premières",
+      "chain": "Chaîne d’approvisionnement",
+      "note": "Déclaré par le vendeur ; la plateforme ne vérifie pas la provenance. Le numéro de lot est imprimé sur l’emballage.",
+      "stage": {
+        "raw": "Matière première",
+        "production": "Production",
+        "assembly": "Assemblage",
+        "packaging": "Emballage",
+        "qc": "Contrôle qualité",
+        "storage": "Stockage",
+        "transport": "Transport"
+      }
     }
   },
   "cabinetProducts": {
@@ -5337,7 +5355,9 @@
       "brandWebsite": "Site web de la marque",
       "socials": "Liens de la marque",
       "sizeChart": "Guide des tailles",
-      "sizeMeasureLabel": "Nom de la mesure"
+      "sizeMeasureLabel": "Nom de la mesure",
+      "materials": "Matières premières",
+      "supplyChain": "Chaîne d’approvisionnement"
     },
     "category": {
       "food": "Alimentation",
@@ -5430,7 +5450,12 @@
       "socials_duplicate": "La même adresse est indiquée deux fois.",
       "size_chart_invalid": "Vérifiez le guide des tailles : une étiquette de taille comporte jusqu'à 24 caractères, une mesure est un nombre en centimètres.",
       "size_chart_too_many": "Il y a trop de lignes dans le guide des tailles.",
-      "size_row_empty": "Une ligne de taille est vide de sens : renseignez l'étiquette et au moins une colonne de pays ou une mesure."
+      "size_row_empty": "Une ligne de taille est vide de sens : renseignez l'étiquette et au moins une colonne de pays ou une mesure.",
+      "origin_rows_invalid": "Vérifiez les lignes de provenance : un nom peut comporter jusqu’à 60 caractères, une note jusqu’à 200.",
+      "origin_too_many": "Trop de lignes de provenance.",
+      "origin_row_empty": "Nommez la matière ou choisissez une étape — une ligne vide ne dit rien.",
+      "origin_country_invalid": "Choisissez un pays dans la liste.",
+      "supply_stage_invalid": "Choisissez une étape de la chaîne d’approvisionnement dans la liste."
     },
     "info": {
       "gtin_free": "Aucun passeport avec ce code-barres pour le moment — vous êtes le premier.",
@@ -5909,7 +5934,8 @@
       "description": "Description",
       "attributes": "Spécifications",
       "media": "Photos et vidéo",
-      "documents": "Documents"
+      "documents": "Documents",
+      "origin": "Provenance"
     },
     "members": {
       "heading": "Participants au passeport",
@@ -6551,6 +6577,37 @@
         "unauth": "Connectez-vous.",
         "failed": "Impossible d'enregistrer."
       }
+    },
+    "supplyStage": {
+      "raw": "Matière première",
+      "production": "Production",
+      "assembly": "Assemblage",
+      "packaging": "Emballage",
+      "qc": "Contrôle qualité",
+      "storage": "Stockage",
+      "transport": "Transport"
+    },
+    "origin": {
+      "heading": "Provenance",
+      "hint": "D'où provient l'article : fabricant, pays de fabrication, matières premières et trajet parcouru. La liste des ingrédients relève de la description — ces lignes indiquent d'où il vient, pas ce qu'il contient. Les numéros de lot ne sont pas ici : un lot relève du stock d'un vendeur et est imprimé sur l'emballage.",
+      "materialsLabel": "Matières premières",
+      "materialsHint": "Une ligne par matériau : ce que c'est et d'où il vient. Le fournisseur et la note sont facultatifs.",
+      "material": "Matériau",
+      "country": "Pays",
+      "supplier": "Fournisseur",
+      "note": "Note",
+      "addMaterial": "Ajouter un matériau",
+      "removeMaterial": "Supprimer le matériau",
+      "materialsFull": "C'est la limite: {max} matériaux.",
+      "chainLabel": "Chaîne d'approvisionnement",
+      "chainHint": "Étapes dans l'ordre dans lequel l'article les a parcourues. Une étape peut se répéter : une production dans deux pays compte pour deux étapes.",
+      "stage": "Étape",
+      "stagePick": "Choisir une étape",
+      "company": "Entreprise",
+      "addStep": "Ajouter une étape",
+      "removeStep": "Supprimer l'étape",
+      "moveUp": "Monter",
+      "chainFull": "C'est la limite : {max} étapes."
     }
   },
   "scanner": {

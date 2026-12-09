@@ -5024,7 +5024,8 @@
       "photos": "Fotos",
       "documents": "Dokumente",
       "general": "Der Pass als Ganzes",
-      "restrictions": "Eingeschränkte Gruppen"
+      "restrictions": "Eingeschränkte Gruppen",
+      "origin": "Herkunft"
     },
     "aiModerator": {
       "title": "KI-Prüfung — für Moderatoren",
@@ -5287,6 +5288,23 @@
       "expiredOn": "abgelaufen am {date}",
       "staleHint": "Der Verkäufer hat diesen Block nach der Prüfung bearbeitet — der Experte hat die frühere Version bestätigt.",
       "footer": "Eine Bestätigung ist die eigene Aussage des Experten zu den Daten dieses Passes. Trientes überprüft, wer der Experte ist, nicht den Inhalt des Berichts."
+    },
+    "origin": {
+      "heading": "Herkunft",
+      "manufacturer": "Hersteller: {name}",
+      "country": "Herstellungsland: {country}",
+      "materials": "Rohstoffe",
+      "chain": "Lieferkette",
+      "note": "Dies gibt der Verkäufer an; die Plattform überprüft die Herkunft nicht. Die Chargennummer ist auf der Verpackung aufgedruckt.",
+      "stage": {
+        "raw": "Rohstoff",
+        "production": "Produktion",
+        "assembly": "Montage",
+        "packaging": "Verpackung",
+        "qc": "Qualitätskontrolle",
+        "storage": "Lagerung",
+        "transport": "Transport"
+      }
     }
   },
   "cabinetProducts": {
@@ -5337,7 +5355,9 @@
       "brandWebsite": "Marken-Website",
       "socials": "Markenlinks",
       "sizeChart": "Größentabelle",
-      "sizeMeasureLabel": "Bezeichnung des Maßes"
+      "sizeMeasureLabel": "Bezeichnung des Maßes",
+      "materials": "Rohstoffe",
+      "supplyChain": "Lieferkette"
     },
     "category": {
       "food": "Lebensmittel",
@@ -5430,7 +5450,12 @@
       "socials_duplicate": "Dieselbe Adresse ist zweimal aufgeführt.",
       "size_chart_invalid": "Prüfen Sie die Größentabelle: Ein Größenlabel hat bis zu 24 Zeichen, ein Maß ist eine Zahl in Zentimetern.",
       "size_chart_too_many": "Die Größentabelle hat zu viele Zeilen.",
-      "size_row_empty": "Eine Größenzeile enthält keine Angaben: Füllen Sie das Label und mindestens eine Länderspalte oder ein Maß aus."
+      "size_row_empty": "Eine Größenzeile enthält keine Angaben: Füllen Sie das Label und mindestens eine Länderspalte oder ein Maß aus.",
+      "origin_rows_invalid": "Prüfen Sie die Herkunftszeilen: Ein Name hat bis zu 60 Zeichen, eine Notiz bis zu 200.",
+      "origin_too_many": "Zu viele Herkunftszeilen.",
+      "origin_row_empty": "Benennen Sie das Material oder wählen Sie eine Stufe — eine leere Zeile sagt nichts aus.",
+      "origin_country_invalid": "Wählen Sie ein Land aus der Liste.",
+      "supply_stage_invalid": "Wählen Sie eine Stufe der Lieferkette aus der Liste."
     },
     "info": {
       "gtin_free": "Noch kein Pass mit diesem Barcode — Sie sind die/der Erste.",
@@ -5909,7 +5934,8 @@
       "description": "Beschreibung",
       "attributes": "Spezifikationen",
       "media": "Fotos und Video",
-      "documents": "Dokumente"
+      "documents": "Dokumente",
+      "origin": "Herkunft"
     },
     "members": {
       "heading": "Pass-Teilnehmer",
@@ -6551,6 +6577,37 @@
         "unauth": "Anmelden.",
         "failed": "Konnte nicht speichern."
       }
+    },
+    "supplyStage": {
+      "raw": "Rohstoff",
+      "production": "Produktion",
+      "assembly": "Montage",
+      "packaging": "Verpackung",
+      "qc": "Qualitätskontrolle",
+      "storage": "Lagerung",
+      "transport": "Transport"
+    },
+    "origin": {
+      "heading": "Herkunft",
+      "hint": "Woher der Artikel stammt: Hersteller, Herstellungsland, Rohstoffe und der Weg, den er zurückgelegt hat. Die Zutatenliste gehört in die Beschreibung — diese Zeilen beantworten, woher es kommt, nicht was darin ist. Chargennummern gehören nicht hierher: Eine Charge gehört zum Bestand eines Verkäufers und steht auf der Verpackung.",
+      "materialsLabel": "Rohstoffe",
+      "materialsHint": "Eine Zeile pro Material: was es ist und woher es stammt. Der Lieferant und der Hinweis sind optional.",
+      "material": "Material",
+      "country": "Land",
+      "supplier": "Lieferant",
+      "note": "Hinweis",
+      "addMaterial": "Material hinzufügen",
+      "removeMaterial": "Material entfernen",
+      "materialsFull": "Das ist die Obergrenze: {max} Materialien.",
+      "chainLabel": "Lieferkette",
+      "chainHint": "Schritte in der Reihenfolge, in der der Artikel sie durchlaufen hat. Eine Stufe kann sich wiederholen: Produktion in zwei Ländern sind zwei Schritte.",
+      "stage": "Stufe",
+      "stagePick": "Stufe auswählen",
+      "company": "Unternehmen",
+      "addStep": "Schritt hinzufügen",
+      "removeStep": "Schritt entfernen",
+      "moveUp": "Nach oben",
+      "chainFull": "Das ist das Limit: {max} Schritte"
     }
   },
   "scanner": {

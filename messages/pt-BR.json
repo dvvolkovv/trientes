@@ -5024,7 +5024,8 @@
       "photos": "Fotos",
       "documents": "Documentos",
       "general": "O passaporte como um todo",
-      "restrictions": "Grupos restritos"
+      "restrictions": "Grupos restritos",
+      "origin": "Proveniência"
     },
     "aiModerator": {
       "title": "Verificação por IA — para moderadores",
@@ -5287,6 +5288,23 @@
       "expiredOn": "expirou em {date}",
       "staleHint": "O vendedor editou este bloco após a verificação — o especialista confirmou a versão anterior.",
       "footer": "Uma confirmação é a declaração do próprio especialista sobre os dados deste passaporte. A Trientes verifica quem é o especialista, não o conteúdo do relatório."
+    },
+    "origin": {
+      "heading": "Proveniência",
+      "manufacturer": "Fabricante: {name}",
+      "country": "País de fabricação: {country}",
+      "materials": "Matérias-primas",
+      "chain": "Cadeia de suprimentos",
+      "note": "O vendedor declara isso; a plataforma não verifica a procedência. O número do lote está impresso na embalagem.",
+      "stage": {
+        "raw": "Matéria-prima",
+        "production": "Produção",
+        "assembly": "Montagem",
+        "packaging": "Embalagem",
+        "qc": "Controle de qualidade",
+        "storage": "Armazenamento",
+        "transport": "Transporte"
+      }
     }
   },
   "cabinetProducts": {
@@ -5337,7 +5355,9 @@
       "brandWebsite": "Site da marca",
       "socials": "Links da marca",
       "sizeChart": "Tabela de tamanhos",
-      "sizeMeasureLabel": "Nome da medida"
+      "sizeMeasureLabel": "Nome da medida",
+      "materials": "Matérias-primas",
+      "supplyChain": "Cadeia de suprimentos"
     },
     "category": {
       "food": "Alimentos",
@@ -5430,7 +5450,12 @@
       "socials_duplicate": "O mesmo endereço foi listado duas vezes.",
       "size_chart_invalid": "Verifique a tabela de tamanhos: um rótulo de tamanho tem até 24 caracteres, e uma medida é um número em centímetros.",
       "size_chart_too_many": "Há linhas demais na tabela de tamanhos.",
-      "size_row_empty": "Uma linha de tamanho não diz nada: preencha o rótulo e pelo menos uma coluna de país ou uma medida."
+      "size_row_empty": "Uma linha de tamanho não diz nada: preencha o rótulo e pelo menos uma coluna de país ou uma medida.",
+      "origin_rows_invalid": "Verifique as linhas de procedência: um nome tem até 60 caracteres, uma observação até 200.",
+      "origin_too_many": "Muitas linhas de procedência.",
+      "origin_row_empty": "Informe o material ou selecione uma etapa — uma linha vazia não diz nada.",
+      "origin_country_invalid": "Escolha um país da lista.",
+      "supply_stage_invalid": "Escolha uma etapa da cadeia de suprimentos da lista."
     },
     "info": {
       "gtin_free": "Ainda não há passaporte com esse código de barras — você é o primeiro.",
@@ -5909,7 +5934,8 @@
       "description": "Descrição",
       "attributes": "Especificações",
       "media": "Fotos e vídeo",
-      "documents": "Documentos"
+      "documents": "Documentos",
+      "origin": "Procedência"
     },
     "members": {
       "heading": "Participantes do passaporte",
@@ -6551,6 +6577,37 @@
         "unauth": "Faça login.",
         "failed": "Não foi possível salvar."
       }
+    },
+    "supplyStage": {
+      "raw": "Matéria-prima",
+      "production": "Produção",
+      "assembly": "Montagem",
+      "packaging": "Embalagem",
+      "qc": "Controle de qualidade",
+      "storage": "Armazenamento",
+      "transport": "Transporte"
+    },
+    "origin": {
+      "heading": "Procedência",
+      "hint": "De onde o item vem: fabricante, país de fabricação, matérias-primas e o caminho que percorreu. A lista de ingredientes pertence à descrição — estas linhas respondem de onde veio, não o que há dentro. Números de lote não entram aqui: um lote pertence ao estoque do vendedor e vem impresso na embalagem.",
+      "materialsLabel": "Matérias-primas",
+      "materialsHint": "Uma linha por material: o que é e de onde vem. O fornecedor e a observação são opcionais.",
+      "material": "Material",
+      "country": "País",
+      "supplier": "Fornecedor",
+      "note": "Observação",
+      "addMaterial": "Adicionar material",
+      "removeMaterial": "Remover material",
+      "materialsFull": "Esse é o limite: {max} materiais.",
+      "chainLabel": "Cadeia de suprimentos",
+      "chainHint": "Etapas na ordem em que o item as percorreu. Uma etapa pode se repetir: produção em dois países são duas etapas.",
+      "stage": "Etapa",
+      "stagePick": "Escolha uma etapa",
+      "company": "Empresa",
+      "addStep": "Adicionar etapa",
+      "removeStep": "Remover etapa",
+      "moveUp": "Mover para cima",
+      "chainFull": "Esse é o limite: {max} etapas."
     }
   },
   "scanner": {

@@ -5024,7 +5024,8 @@
       "photos": "Fotoğraflar",
       "documents": "Belgeler",
       "general": "Pasaportun tamamı",
-      "restrictions": "Kısıtlı gruplar"
+      "restrictions": "Kısıtlı gruplar",
+      "origin": "Menşe"
     },
     "aiModerator": {
       "title": "Yapay zeka kontrolü — moderatörler için",
@@ -5287,6 +5288,23 @@
       "expiredOn": "{date} tarihinde süresi doldu",
       "staleHint": "Satıcı bu bloğu kontrolden sonra düzenledi — uzman önceki sürümü onayladı.",
       "footer": "Bir onay, bu pasaportun verileri hakkında uzmanın kendi beyanıdır. Trientes uzmanın kim olduğunu doğrular, raporun içeriğini değil."
+    },
+    "origin": {
+      "heading": "Menşe",
+      "manufacturer": "Üretici: {name}",
+      "country": "Üretim ülkesi: {country}",
+      "materials": "Hammaddeler",
+      "chain": "Tedarik zinciri",
+      "note": "Satıcı bunu beyan eder; platform kökeni doğrulamaz. Parti numarası ambalajın üzerinde basılıdır.",
+      "stage": {
+        "raw": "Hammadde",
+        "production": "Üretim",
+        "assembly": "Montaj",
+        "packaging": "Paketleme",
+        "qc": "Kalite kontrol",
+        "storage": "Depolama",
+        "transport": "Nakliye"
+      }
     }
   },
   "cabinetProducts": {
@@ -5337,7 +5355,9 @@
       "brandWebsite": "Marka web sitesi",
       "socials": "Marka bağlantıları",
       "sizeChart": "Beden tablosu",
-      "sizeMeasureLabel": "Ölçü adı"
+      "sizeMeasureLabel": "Ölçü adı",
+      "materials": "Hammaddeler",
+      "supplyChain": "Tedarik zinciri"
     },
     "category": {
       "food": "Gıda",
@@ -5430,7 +5450,12 @@
       "socials_duplicate": "Aynı adres iki kez listelenmiş.",
       "size_chart_invalid": "Beden tablosunu kontrol edin: beden etiketi en fazla 24 karakterdir, ölçü santimetre cinsinden bir sayıdır.",
       "size_chart_too_many": "Beden tablosunda çok fazla satır var.",
-      "size_row_empty": "Bir beden satırı hiçbir şey söylemiyor: etiketi ve en az bir ülke sütununu ya da bir ölçüyü doldurun."
+      "size_row_empty": "Bir beden satırı hiçbir şey söylemiyor: etiketi ve en az bir ülke sütununu ya da bir ölçüyü doldurun.",
+      "origin_rows_invalid": "Menşe satırlarını kontrol edin: ad en fazla 60 karakter, not en fazla 200.",
+      "origin_too_many": "Çok fazla menşe satırı.",
+      "origin_row_empty": "Malzemenin adını yazın ya da bir aşama seçin — boş bir satır hiçbir şey söylemez.",
+      "origin_country_invalid": "Listeden bir ülke seçin.",
+      "supply_stage_invalid": "Listeden bir tedarik zinciri aşaması seçin."
     },
     "info": {
       "gtin_free": "Bu barkodla henüz pasaport yok — ilk sizsiniz.",
@@ -5909,7 +5934,8 @@
       "description": "Açıklama",
       "attributes": "Teknik özellikler",
       "media": "Fotoğraflar ve video",
-      "documents": "Belgeler"
+      "documents": "Belgeler",
+      "origin": "Menşe"
     },
     "members": {
       "heading": "Pasaport katılımcıları",
@@ -6551,6 +6577,37 @@
         "unauth": "Oturum açın.",
         "failed": "Kaydedilemedi."
       }
+    },
+    "supplyStage": {
+      "raw": "Hammadde",
+      "production": "Üretim",
+      "assembly": "Montaj",
+      "packaging": "Paketleme",
+      "qc": "Kalite kontrol",
+      "storage": "Depolama",
+      "transport": "Nakliye"
+    },
+    "origin": {
+      "heading": "Köken",
+      "hint": "Ürünün nereden geldiği: üretici, üretim ülkesi, ham maddeler ve izlediği yol. İçindekiler listesi açıklamaya aittir — bu satırlar nereden geldiğini yanıtlar, içinde ne olduğunu değil. Parti numaraları burada değildir: parti satıcının stokuna aittir ve ambalajın üzerinde yazılıdır.",
+      "materialsLabel": "Ham maddeler",
+      "materialsHint": "Her malzeme için bir satır: ne olduğu ve nereden geldiği. Tedarikçi ve not isteğe bağlıdır.",
+      "material": "Malzeme",
+      "country": "Ülke",
+      "supplier": "Tedarikçi",
+      "note": "Not",
+      "addMaterial": "Malzeme ekle",
+      "removeMaterial": "Malzemeyi kaldır",
+      "materialsFull": "Sınır bu: {max} malzeme.",
+      "chainLabel": "Tedarik zinciri",
+      "chainHint": "Ürünün geçtiği sırayla adımlar. Bir aşama tekrarlanabilir: iki ülkede üretim iki adımdır.",
+      "stage": "Aşama",
+      "stagePick": "Bir aşama seç",
+      "company": "Şirket",
+      "addStep": "Adım ekle",
+      "removeStep": "Adımı kaldır",
+      "moveUp": "Yukarı taşı",
+      "chainFull": "Sınır bu: {max} adım."
     }
   },
   "scanner": {
@@ -8912,7 +8969,7 @@
       "needEdit": "Görüntüleme serbest, dışa aktarma değil: bunun için raporlarda düzenleme yetkisi gerekir."
     },
     "form": {
-      "coin": "Coin",
+      "coin": "Koin",
       "amount": "Coin cinsinden tutar",
       "rate": "Kur, coin başına fiyat",
       "currency": "Para birimi",

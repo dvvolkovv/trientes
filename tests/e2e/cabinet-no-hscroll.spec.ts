@@ -144,6 +144,20 @@ test.beforeAll(async () => {
           { label: "M", us: "8", eu: "38", uk: "10", jp: "11", cn: "165", measureCm: 96 },
         ],
       } as never,
+      // Происхождение (слайс FE): раздел с пустыми списками мерить бессмысленно — самое
+      // плотное его место это строка сырья в четыре поля и шаг цепочки с кнопками
+      // «Переместить вверх» и «Удалить шаг» (находка CC).
+      manufacturerName: "Textil Manufaktur Donaustadt GmbH",
+      originCountry: "PT",
+      materials: [
+        { material: "Лён длинноволокнистый", country: "FR", supplier: "Lin Normandie SAS", note: "Урожай прошлого года" },
+        { material: "Пуговицы из рога", country: "IT" },
+      ] as never,
+      supplyChain: [
+        { stage: "raw", country: "FR", company: "Lin Normandie SAS" },
+        { stage: "production", country: "PT", company: "Textil Manufaktur Donaustadt GmbH", note: "Крой и шитьё" },
+        { stage: "qc", country: "AT" },
+      ] as never,
       createdByCompanyId: company.id,
     },
     select: { id: true },

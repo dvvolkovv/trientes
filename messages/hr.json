@@ -5024,7 +5024,8 @@
       "photos": "Fotografije",
       "documents": "Dokumenti",
       "general": "Putovnica u cjelini",
-      "restrictions": "Ograničene skupine"
+      "restrictions": "Ograničene skupine",
+      "origin": "Podrijetlo"
     },
     "aiModerator": {
       "title": "AI provjera — za moderatore",
@@ -5287,6 +5288,23 @@
       "expiredOn": "isteklo {date}",
       "staleHint": "Prodavatelj je uredio ovaj blok nakon provjere — stručnjak je potvrdio raniju verziju",
       "footer": "Potvrda je vlastita izjava stručnjaka o podacima ove putovnice. Trientes provjerava tko je stručnjak, a ne sadržaj izvješća"
+    },
+    "origin": {
+      "heading": "Podrijetlo",
+      "manufacturer": "Proizvođač: {name}",
+      "country": "Zemlja proizvodnje: {country}",
+      "materials": "Sirovine",
+      "chain": "Opskrbni lanac",
+      "note": "Ovo navodi prodavatelj; platforma ne provjerava podrijetlo. Broj serije otisnut je na pakiranju.",
+      "stage": {
+        "raw": "Sirovina",
+        "production": "Proizvodnja",
+        "assembly": "Sklapanje",
+        "packaging": "Pakiranje",
+        "qc": "Kontrola kvalitete",
+        "storage": "Skladištenje",
+        "transport": "Prijevoz"
+      }
     }
   },
   "cabinetProducts": {
@@ -5337,7 +5355,9 @@
       "brandWebsite": "Web-stranica brenda",
       "socials": "Poveznice brenda",
       "sizeChart": "Tablica veličina",
-      "sizeMeasureLabel": "Naziv mjere"
+      "sizeMeasureLabel": "Naziv mjere",
+      "materials": "Sirovine",
+      "supplyChain": "Opskrbni lanac"
     },
     "category": {
       "food": "Hrana",
@@ -5430,7 +5450,12 @@
       "socials_duplicate": "Ista je adresa navedena dvaput.",
       "size_chart_invalid": "Provjerite tablicu veličina: oznaka veličine ima do 24 znaka, mjera je broj u centimetrima.",
       "size_chart_too_many": "Previše je redaka u tablici veličina.",
-      "size_row_empty": "Redak veličine ne sadrži ništa: ispunite oznaku i barem jedan stupac za zemlju ili mjeru."
+      "size_row_empty": "Redak veličine ne sadrži ništa: ispunite oznaku i barem jedan stupac za zemlju ili mjeru.",
+      "origin_rows_invalid": "Provjerite retke o podrijetlu: naziv može imati do 60 znakova, napomena do 200.",
+      "origin_too_many": "Previše redaka o podrijetlu.",
+      "origin_row_empty": "Navedite materijal ili odaberite fazu — prazan redak ne govori ništa.",
+      "origin_country_invalid": "Odaberite državu s popisa.",
+      "supply_stage_invalid": "Odaberite fazu opskrbnog lanca s popisa."
     },
     "info": {
       "gtin_free": "Još nema putovnice s ovim barkodom — vi ste prvi.",
@@ -5909,7 +5934,8 @@
       "description": "Opis",
       "attributes": "Specifikacije",
       "media": "Fotografije i video",
-      "documents": "Dokumenti"
+      "documents": "Dokumenti",
+      "origin": "Podrijetlo"
     },
     "members": {
       "heading": "Sudionici putovnice",
@@ -6551,6 +6577,37 @@
         "unauth": "Prijavite se.",
         "failed": "Spremanje nije uspjelo."
       }
+    },
+    "supplyStage": {
+      "raw": "Sirovina",
+      "production": "Proizvodnja",
+      "assembly": "Sklapanje",
+      "packaging": "Pakiranje",
+      "qc": "Kontrola kvalitete",
+      "storage": "Skladištenje",
+      "transport": "Prijevoz"
+    },
+    "origin": {
+      "heading": "Podrijetlo",
+      "hint": "Otkuda artikl potječe: proizvođač, zemlja proizvodnje, sirovine i put koji je prošao. Popis sastojaka pripada opisu — ovi redci odgovaraju na to odakle je došao, a ne što je unutra. Brojevi serija nisu ovdje: serija pripada zalihi prodavatelja i ispisana je na pakiranju.",
+      "materialsLabel": "Sirovine",
+      "materialsHint": "Jedan redak po materijalu: što je i odakle dolazi. Dobavljač i napomena su neobvezni.",
+      "material": "Materijal",
+      "country": "Zemlja",
+      "supplier": "Dobavljač",
+      "note": "Napomena",
+      "addMaterial": "Dodajte materijal",
+      "removeMaterial": "Uklonite materijal",
+      "materialsFull": "To je ograničenje: {max} materijala.",
+      "chainLabel": "Opskrbni lanac",
+      "chainHint": "Koraci redoslijedom kojim ih je artikl prošao. Faza se može ponoviti: proizvodnja u dvjema zemljama su dva koraka.",
+      "stage": "Faza",
+      "stagePick": "Odaberite fazu",
+      "company": "Tvrtka",
+      "addStep": "Dodati korak",
+      "removeStep": "Ukloniti korak",
+      "moveUp": "Pomaknuti gore",
+      "chainFull": "To je ograničenje: {max} koraka"
     }
   },
   "scanner": {

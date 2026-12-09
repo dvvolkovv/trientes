@@ -6,6 +6,7 @@
  */
 import type { Prisma, Product } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import { asMaterials, asSupplyChain } from "@/lib/products/origin";
 import { cleanAttributes } from "@/lib/products/rules";
 import { firstPhotoUrl } from "@/lib/products/read";
 import {
@@ -45,6 +46,9 @@ type ProductFields = Pick<
   | "photos"
   | "language"
   | "restrictions"
+  | "originCountry"
+  | "materials"
+  | "supplyChain"
 >;
 
 export function subjectOf(product: ProductFields): AiCheckSubject {
@@ -66,6 +70,20 @@ export function subjectOf(product: ProductFields): AiCheckSubject {
     photoUrls: urls,
     language: product.language,
     restrictions: product.restrictions,
+    // Происхождение (слайс FE): правка этих полей меняет отпечаток, то есть делает
+    // прежний исход устаревшим — так и должно быть, замечание относилось к другому
+    // происхождению.
+    originCountry: product.originCountry,
+    materials: asMaterials(product.materials).map((m) => ({
+      material: m.material,
+      country: m.country,
+      supplier: m.supplier,
+    })),
+    supplyChain: asSupplyChain(product.supplyChain).map((s) => ({
+      stage: s.stage,
+      country: s.country,
+      company: s.company,
+    })),
   };
 }
 

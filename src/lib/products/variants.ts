@@ -239,6 +239,12 @@ export type InheritableProduct = {
   brandWebsite?: string | null;
   socials?: unknown;
   /**
+   * Происхождение (слайс FE) — свойство вещи: сырьё и путь у размеров одной футболки
+   * общие. Своё непустое значение сильнее (вариант бывает собран на другой площадке).
+   */
+  materials?: unknown;
+  supplyChain?: unknown;
+  /**
    * Размерная сетка (слайс FB) — свойство модели, а не её размера: писать её в каждый
    * вариант значило бы править тринадцать раз. Своя непустая сильнее.
    */
@@ -278,6 +284,8 @@ export function inheritProduct<T extends InheritableProduct>(
     brandWebsite: nonEmptyText(variant.brandWebsite) ? variant.brandWebsite : (parent.brandWebsite ?? null),
     socials: nonEmptyList(variant.socials) ? variant.socials : (parent.socials ?? null),
     sizeChart: variant.sizeChart ?? parent.sizeChart ?? null,
+    materials: nonEmptyList(variant.materials) ? variant.materials : (parent.materials ?? null),
+    supplyChain: nonEmptyList(variant.supplyChain) ? variant.supplyChain : (parent.supplyChain ?? null),
   };
 }
 

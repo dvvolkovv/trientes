@@ -29,6 +29,10 @@ function product(over: Partial<ProductSource> = {}): ProductSource {
     videoUrl: null,
     documents: [{ kind: "manual", url: "/uploads/products/m.pdf", label: " Инструкция " }],
     sizeChart: null,
+    // Происхождение (слайс FE): страна выпуска, сырьё и цепочка поставки.
+    originCountry: null,
+    materials: null,
+    supplyChain: null,
     restrictions: [],
     warrantyMonths: 24,
     warrantyTerms: null,
@@ -219,6 +223,55 @@ describe("ссылки бренда (слайс ET)", () => {
   it("без ссылок `sameAs` у бренда не объявляется", () => {
     const ld = productJsonLd(view()) as { brand: { sameAs?: string[] } };
     expect(ld.brand.sameAs).toBeUndefined();
+  });
+});
+
+describe("происхождение наружу (слайс FE)", () => {
+  it("страна, сырьё и цепочка уходят блоком `provenance`", () => {
+    const view = publicProductView({
+      product: product({
+        originCountry: "IT",
+        materials: [{ material: "Cotton", country: "IN", supplier: "Mill Ltd" }],
+        supplyChain: [{ stage: "production", country: "PT" }, { stage: "qc" }],
+      }),
+      offers: [],
+      rating: null,
+      origin: ORIGIN,
+      locale: "ru",
+    });
+    expect(view.provenance.country).toBe("IT");
+    expect(view.provenance.materials).toEqual([
+      { material: "Cotton", country: "IN", supplier: "Mill Ltd", note: null },
+    ]);
+    // Порядок шагов сохраняется: это маршрут, а не классификация.
+    expect(view.provenance.supply_chain.map((s) => s.stage)).toEqual(["production", "qc"]);
+  });
+
+  it("негодная запись читается как «ничего нет», а не роняет ответ", () => {
+    const view = publicProductView({
+      product: product({ materials: "мусор", supplyChain: [{ stage: "nope" }] }),
+      offers: [],
+      rating: null,
+      origin: ORIGIN,
+      locale: "ru",
+    });
+    expect(view.provenance.materials).toEqual([]);
+    expect(view.provenance.supply_chain).toEqual([]);
+  });
+
+  it("в разметке стоит `countryOfOrigin`, а цепочки в ней нет", () => {
+    const view = publicProductView({
+      product: product({ originCountry: "IT", materials: [{ material: "Cotton" }], supplyChain: [{ stage: "qc" }] }),
+      offers: [],
+      rating: null,
+      origin: ORIGIN,
+      locale: "ru",
+    });
+    const ld = productJsonLd(view);
+    expect(ld.countryOfOrigin).toEqual({ "@type": "Country", name: "IT" });
+    expect(ld.material).toEqual(["Cotton"]);
+    // Цепочки поставки в словаре schema.org нет, и свой ключ внешняя система не прочтёт.
+    expect("supplyChain" in ld).toBe(false);
   });
 });
 

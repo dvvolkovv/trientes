@@ -57,6 +57,10 @@ export const FINDING_FIELDS = [
   // ограничением, нужна лицензия продавца». Замечание должно встать под тем полем, где
   // его чинят, а не в общем списке.
   "restrictions",
+  // Происхождение (слайс FE): противоречие «страна выпуска Китай, а производство в
+  // цепочке в Италии» требует чтения смысла, и замечание обязано встать под тем полем,
+  // где его чинят.
+  "origin",
   "general",
 ] as const;
 export type FindingField = (typeof FINDING_FIELDS)[number];
@@ -91,6 +95,10 @@ export type AiCheckSubject = {
   language?: string | null;
   /** Группы, которые продавец отметил сам (слайс EH): ИИ видит их и не советует дважды. */
   restrictions?: string[];
+  /** Происхождение (слайс FE): страна выпуска, сырьё и шаги цепочки — словами. */
+  originCountry?: string | null;
+  materials?: { material: string; country?: string; supplier?: string }[];
+  supplyChain?: { stage: string; country?: string; company?: string }[];
 };
 
 function fieldOf(raw: unknown): FindingField {
@@ -200,7 +208,9 @@ function systemPrompt(locale: string): string {
     "5) признаки запрещённого или ограниченного товара (возраст, лицензия, оружие, лекарства);",
     "   если продавец такую группу не отметил — ставь замечание полю restrictions;",
     "6) возможный товар двойного назначения — как подсказку проверить класс экспортного контроля;",
-    "7) на фотографиях: чужие водяные знаки, скриншоты чужих магазинов, посторонний товар.",
+    "7) на фотографиях: чужие водяные знаки, скриншоты чужих магазинов, посторонний товар;",
+    "8) противоречия в происхождении: страна выпуска против стран цепочки поставки,",
+    "   сырьё против состава и описания — замечание полю origin.",
     "Верни строго JSON без пояснений и без markdown:",
     '{"findings":[{"field":"...","severity":"...","message":"..."}]}',
     `field — ровно один ключ из списка: ${FINDING_FIELDS.join(", ")}.`,
@@ -234,6 +244,15 @@ export function subjectAsText(subject: AiCheckSubject): string {
   }
   if ((subject.restrictions ?? []).length > 0) {
     lines.push(`Продавец отметил группы ограничений: ${(subject.restrictions ?? []).join(", ")}`);
+  }
+  // Происхождение (слайс FE): даётся словами, чтобы модель могла поймать противоречие
+  // между страной выпуска и цепочкой.
+  if (subject.originCountry) lines.push(`Страна происхождения: ${subject.originCountry}`);
+  for (const m of subject.materials ?? []) {
+    lines.push(`Сырьё: ${m.material}${m.country ? `, страна ${m.country}` : ""}${m.supplier ? `, поставщик ${m.supplier}` : ""}`);
+  }
+  for (const step of subject.supplyChain ?? []) {
+    lines.push(`Цепочка: ${step.stage}${step.country ? `, страна ${step.country}` : ""}${step.company ? `, ${step.company}` : ""}`);
   }
   return lines.join("\n");
 }

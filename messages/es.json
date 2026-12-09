@@ -5024,7 +5024,8 @@
       "photos": "Fotos",
       "documents": "Documentos",
       "general": "El pasaporte en su conjunto",
-      "restrictions": "Grupos restringidos"
+      "restrictions": "Grupos restringidos",
+      "origin": "Procedencia"
     },
     "aiModerator": {
       "title": "Revisión de IA — para moderadores",
@@ -5287,6 +5288,23 @@
       "expiredOn": "expirado {date}",
       "staleHint": "El vendedor editó este bloque después de la verificación — el experto confirmó la versión anterior.",
       "footer": "Una confirmación es la declaración del propio experto sobre los datos de este pasaporte. Trientes verifica quién es el experto, no el contenido del informe."
+    },
+    "origin": {
+      "heading": "Procedencia",
+      "manufacturer": "Fabricante: {name}",
+      "country": "País de fabricación: {country}",
+      "materials": "Materias primas",
+      "chain": "Cadena de suministro",
+      "note": "Esto lo declara el vendedor; la plataforma no verifica la procedencia. El número de lote está impreso en el paquete.",
+      "stage": {
+        "raw": "Materia prima",
+        "production": "Producción",
+        "assembly": "Ensamblaje",
+        "packaging": "Embalaje",
+        "qc": "Control de calidad",
+        "storage": "Almacenamiento",
+        "transport": "Transporte"
+      }
     }
   },
   "cabinetProducts": {
@@ -5337,7 +5355,9 @@
       "brandWebsite": "Sitio web de la marca",
       "socials": "Enlaces de la marca",
       "sizeChart": "Tabla de tallas",
-      "sizeMeasureLabel": "Nombre de la medida"
+      "sizeMeasureLabel": "Nombre de la medida",
+      "materials": "Materias primas",
+      "supplyChain": "Cadena de suministro"
     },
     "category": {
       "food": "Alimentos",
@@ -5430,7 +5450,12 @@
       "socials_duplicate": "La misma dirección aparece dos veces.",
       "size_chart_invalid": "Revisa la tabla de tallas: una etiqueta de talla tiene hasta 24 caracteres y una medida es un número en centímetros.",
       "size_chart_too_many": "Hay demasiadas filas en la tabla de tallas.",
-      "size_row_empty": "Una fila de talla no dice nada: rellena la etiqueta y al menos una columna de país o una medida."
+      "size_row_empty": "Una fila de talla no dice nada: rellena la etiqueta y al menos una columna de país o una medida.",
+      "origin_rows_invalid": "Revisa las filas de procedencia: el nombre puede tener hasta 60 caracteres y la nota hasta 200.",
+      "origin_too_many": "Demasiadas filas de procedencia.",
+      "origin_row_empty": "Indica el material o elige una etapa — una fila vacía no dice nada.",
+      "origin_country_invalid": "Elige un país de la lista.",
+      "supply_stage_invalid": "Elige una etapa de la cadena de suministro de la lista."
     },
     "info": {
       "gtin_free": "Aún no hay un pasaporte con este código de barras — eres el primero.",
@@ -5909,7 +5934,8 @@
       "description": "Descripción",
       "attributes": "Especificaciones",
       "media": "Fotos y video",
-      "documents": "Documentos"
+      "documents": "Documentos",
+      "origin": "Procedencia"
     },
     "members": {
       "heading": "Participantes del pasaporte",
@@ -6551,6 +6577,37 @@
         "unauth": "Inicia sesión.",
         "failed": "No se pudo guardar."
       }
+    },
+    "supplyStage": {
+      "raw": "Materia prima",
+      "production": "Producción",
+      "assembly": "Ensamblaje",
+      "packaging": "Embalaje",
+      "qc": "Control de calidad",
+      "storage": "Almacenamiento",
+      "transport": "Transporte"
+    },
+    "origin": {
+      "heading": "Procedencia",
+      "hint": "De dónde proviene el artículo: fabricante, país de fabricación, materias primas y el recorrido que hizo. La lista de ingredientes pertenece a la descripción — estas filas responden de dónde vino, no qué contiene. Los números de lote no van aquí: un lote pertenece al inventario del vendedor y está impreso en el paquete.",
+      "materialsLabel": "Materias primas",
+      "materialsHint": "Una fila por material: qué es y de dónde proviene. El proveedor y la nota son opcionales.",
+      "material": "Material",
+      "country": "País",
+      "supplier": "Proveedor",
+      "note": "Nota",
+      "addMaterial": "Añadir material",
+      "removeMaterial": "Eliminar material",
+      "materialsFull": "Ese es el límite: {max} materiales.",
+      "chainLabel": "Cadena de suministro",
+      "chainHint": "Pasos en el orden en que el artículo los recorrió. Una etapa puede repetirse: la producción en dos países son dos pasos.",
+      "stage": "Etapa",
+      "stagePick": "Elige una etapa",
+      "company": "Empresa",
+      "addStep": "Agregar paso",
+      "removeStep": "Eliminar paso",
+      "moveUp": "Subir",
+      "chainFull": "Ese es el límite: {max} pasos."
     }
   },
   "scanner": {
