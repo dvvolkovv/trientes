@@ -28,6 +28,7 @@ function product(over: Partial<ProductSource> = {}): ProductSource {
     photos: [{ url: "/uploads/products/a.jpg" }, { url: "https://evil.example/x.jpg" }],
     videoUrl: null,
     documents: [{ kind: "manual", url: "/uploads/products/m.pdf", label: " Инструкция " }],
+    sizeChart: null,
     restrictions: [],
     warrantyMonths: 24,
     warrantyTerms: null,

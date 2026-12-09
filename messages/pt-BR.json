@@ -1364,7 +1364,7 @@
       "emptyMeansUnknown": "Vazio significa que não sabemos — não zero.",
       "marksHint": "As marcas são mantidas no código: CE, UKCA e as demais são nomes próprios e não são traduzidas.",
       "languagesHint": "Idiomas de rotulagem exigidos pelo país. Comparado com o idioma do passaporte.",
-      "unitHint": "Sistema de unidades em que o país lê os valores. A conversão virá em uma etapa posterior.",
+      "unitHint": "O sistema em que o país lê os valores. Os valores em um passaporte permanecem métricos; a página mostra o valor convertido ao lado. Massa e comprimento são os mesmos em ambos os sistemas imperiais; volume não é — uma onça fluida dos EUA é 29,57 ml, uma do Reino Unido 28,41 ml.",
       "reviewHint": "Data em que as regras foram verificadas por um advogado. Em branco — os vendedores veem a nota 'não verificado'.",
       "noteHint": "Mostrado aos vendedores como está, sob a lista do que está faltando.",
       "field": {
@@ -1384,7 +1384,8 @@
       },
       "unit": {
         "METRIC": "Métrico",
-        "IMPERIAL": "Imperial"
+        "US": "Costumeiro dos EUA",
+        "UK": "Imperial (Reino Unido)"
       },
       "error": {
         "country_invalid": "Escolha um país.",
@@ -4779,7 +4780,18 @@
       "GB": "GB",
       "m": "m",
       "year": "anos",
-      "lesson": "aulas"
+      "lesson": "aulas",
+      "cm": "cm",
+      "l": "l",
+      "mm": "mm",
+      "oz": "oz",
+      "lb": "lb",
+      "in": "in",
+      "ft": "ft",
+      "flozUs": "fl oz",
+      "flozUk": "fl oz",
+      "galUs": "gal",
+      "galUk": "gal"
     },
     "attrNotSet": "Não especificado",
     "attrExtra": "Suas próprias propriedades",
@@ -5162,6 +5174,23 @@
       "mixedExpiry": "Vendedores informam datas de validade diferentes para este código de lote — siga a data na embalagem.",
       "expires": "Consumir preferencialmente antes de {date}",
       "expired": "Expirou em {date}"
+    },
+    "sizeChart": {
+      "heading": "Tabela de tamanhos",
+      "label": "Na etiqueta",
+      "column": {
+        "us": "US",
+        "eu": "EU",
+        "uk": "UK",
+        "jp": "JP",
+        "cn": "CN"
+      },
+      "yours": "seu",
+      "measure": "Medida",
+      "note": "A tabela de tamanhos é do próprio vendedor: as medidas variam entre marcas e a plataforma não converte os tamanhos de uma marca para os de outra.",
+      "noColumn": "O vendedor não forneceu tamanhos para o seu país.",
+      "marked": "A coluna do seu país está marcada.",
+      "pickCountry": "Escolha seu país abaixo e marcaremos sua coluna."
     }
   },
   "cabinetProducts": {
@@ -5210,7 +5239,9 @@
       "hsCode": "Código HS",
       "originCountry": "País de origem",
       "brandWebsite": "Site da marca",
-      "socials": "Links da marca"
+      "socials": "Links da marca",
+      "sizeChart": "Tabela de tamanhos",
+      "sizeMeasureLabel": "Nome da medida"
     },
     "category": {
       "food": "Alimentos",
@@ -5300,7 +5331,10 @@
       "cert_invalid": "Verifique os campos do certificado: uma marca chamada 'other' precisa de um nome, a data deve ser uma data e o link do registro deve começar com https://.",
       "socials_invalid": "Verifique os links da marca: um endereço deve começar com https:// e ter no máximo 500 caracteres.",
       "too_many_socials": "Muitos links da marca.",
-      "socials_duplicate": "O mesmo endereço foi listado duas vezes."
+      "socials_duplicate": "O mesmo endereço foi listado duas vezes.",
+      "size_chart_invalid": "Verifique a tabela de tamanhos: um rótulo de tamanho tem até 24 caracteres, e uma medida é um número em centímetros.",
+      "size_chart_too_many": "Há linhas demais na tabela de tamanhos.",
+      "size_row_empty": "Uma linha de tamanho não diz nada: preencha o rótulo e pelo menos uma coluna de país ou uma medida."
     },
     "info": {
       "gtin_free": "Ainda não há passaporte com esse código de barras — você é o primeiro.",
@@ -6363,7 +6397,21 @@
       "heading": "Etiquetas da embalagem",
       "hint": "Códigos QR para a embalagem: um para o passaporte, um por lote — um comprador que escanear a embalagem vê se o lote dele foi recolhido.",
       "open": "Abrir etiquetas"
-    }
+    },
+    "sizeChartHint": "Para roupas e calçados: escreva como seus tamanhos correspondem a US, EU, UK, JP e CN. Os compradores veem esta tabela conforme você a preenche — nós não convertemos os tamanhos de uma marca para os de outra.",
+    "sizeMeasurePlaceholder": "Peito, comprimento do pé…",
+    "sizeLabel": "Na etiqueta",
+    "sizeMeasureCm": "Medida, cm",
+    "sizeColumn": {
+      "us": "US",
+      "eu": "EU",
+      "uk": "UK",
+      "jp": "JP",
+      "cn": "CN"
+    },
+    "addSizeRow": "Adicionar um tamanho",
+    "removeSizeRow": "Remover este tamanho",
+    "sizeRowsFull": "Uma tabela comporta até {max} tamanhos."
   },
   "scanner": {
     "open": "Escanear",
@@ -10470,10 +10518,11 @@
     "subtitle": "O passaporte mundial de produtos é legível por máquina. Dados públicos não precisam de chave; os dados da própria empresa são lidos com uma chave emitida em seu painel.",
     "public": {
       "title": "Leitura pública — sem chave",
-      "body": "Pesquise e leia passaportes: nome, marca, fotos, atributos, documentos, garantia, restrições, bloqueio de exportação, ciclo de vida, variantes, avaliação média e ofertas em tempo real com preços e locais. Um passaporte pode ser endereçado pelo nosso slug, pelo nosso id ou por seu código de barras.",
+      "body": "Pesquise e leia passaportes: nome, marca, fotos, atributos, tabela de tamanhos, documentos, garantia, restrições, bloco de exportação, ciclo de vida, variantes, avaliação média e ofertas em tempo real com preços e locais. Um passaporte pode ser endereçado pelo nosso slug, pelo nosso id ou por seu código de barras.",
       "limits": "Limite por endereço: {minute} solicitações por minuto e {hour} por hora. Cada resposta traz cabeçalhos x-ratelimit-*; uma recusa traz retry-after. Se nosso cache cair, não trancamos a porta — a leitura continua funcionando.",
       "closed": "O que nunca é público: números exatos de estoque (essa é a própria cifra do vendedor e nós não a verificamos), nomes de pessoas, preços de compra, solicitações de compra e correspondência. Rascunhos, passaportes retirados por nossos moderadores e passaportes fundidos em outro não são encontrados de forma alguma — a mesma regra que os oculta do catálogo.",
-      "socials": "Links da marca (site e páginas sociais) vêm com o passaporte e em schema.org `sameAs`: a rede é derivada do domínio, então um host desconhecido mantém seu próprio nome. Eles são somente leitura — o próprio passaporte não é escrito via API"
+      "socials": "Links da marca (site e páginas sociais) vêm com o passaporte e em schema.org `sameAs`: a rede é derivada do domínio, então um host desconhecido mantém seu próprio nome. Eles são somente leitura — o próprio passaporte não é escrito via API",
+      "units": "Os valores e a tabela de tamanhos vêm no sistema métrico, conforme o vendedor os inseriu: a medida imperial é exibida em nossas páginas ao lado da métrica e não faz parte da resposta — seu sistema sabe de qual sistema precisa."
     },
     "keys": {
       "title": "Dados da própria empresa — com chave",

@@ -1364,7 +1364,7 @@
       "emptyMeansUnknown": "Prazno znači da ne znamo — nije nula.",
       "marksHint": "Oznake se čuvaju u kodu: CE, UKCA i ostale su vlastita imena i ne prevode se.",
       "languagesHint": "Jezici označavanja koje zemlja zahtijeva. Uspoređuje se s jezikom putovnice.",
-      "unitHint": "Sustav mjernih jedinica u kojima zemlja očitava vrijednosti. Sama pretvorba dolazi u kasnijoj fazi.",
+      "unitHint": "Sustav u kojem država očitava vrijednosti. Vrijednosti u putovnici ostaju metričke; stranica prikazuje pretvorenu vrijednost pored njih. Masa i duljina su isti u oba imperijalna sustava, volumen nije — američka tekuća unca je 29.57 ml, britanska 28.41 ml.",
       "reviewHint": "Datum kada je odvjetnik provjerio pravila. Prazno — prodavatelji vide napomenu 'nije provjereno'.",
       "noteHint": "Prikazano prodavateljima takvo kakvo jest, ispod popisa onoga što nedostaje.",
       "field": {
@@ -1384,7 +1384,8 @@
       },
       "unit": {
         "METRIC": "Metrički",
-        "IMPERIAL": "Imperijalni"
+        "US": "Američki običajni",
+        "UK": "Imperijalni (UK)"
       },
       "error": {
         "country_invalid": "Odaberite državu.",
@@ -4779,7 +4780,18 @@
       "GB": "GB",
       "m": "m",
       "year": "godina",
-      "lesson": "lekcija"
+      "lesson": "lekcija",
+      "cm": "cm",
+      "l": "l",
+      "mm": "mm",
+      "oz": "oz",
+      "lb": "lb",
+      "in": "in",
+      "ft": "ft",
+      "flozUs": "fl oz",
+      "flozUk": "fl oz",
+      "galUs": "gal",
+      "galUk": "gal"
     },
     "attrNotSet": "Nije navedeno",
     "attrExtra": "Vlastita svojstva",
@@ -5162,6 +5174,23 @@
       "mixedExpiry": "Prodavatelji navode različite rokove trajanja za ovaj kod serije — ravnajte se prema datumu na pakiranju.",
       "expires": "Najbolje upotrijebiti do {date}",
       "expired": "Isteklo {date}"
+    },
+    "sizeChart": {
+      "heading": "Tablica veličina",
+      "label": "Na etiketi",
+      "column": {
+        "us": "US",
+        "eu": "EU",
+        "uk": "UK",
+        "jp": "JP",
+        "cn": "CN"
+      },
+      "yours": "vaša",
+      "measure": "Mjera",
+      "note": "Tablicu veličina postavlja sam prodavatelj: veličine se razlikuju među brendovima, a platforma ne prevodi veličine jednog brenda u veličine drugog.",
+      "noColumn": "Prodavatelj nije naveo veličine za vašu zemlju.",
+      "marked": "Stupac za vašu zemlju je označen.",
+      "pickCountry": "Odaberite svoju zemlju u nastavku i označit ćemo vaš stupac."
     }
   },
   "cabinetProducts": {
@@ -5210,7 +5239,9 @@
       "hsCode": "HS kod",
       "originCountry": "Zemlja podrijetla",
       "brandWebsite": "Web-stranica brenda",
-      "socials": "Poveznice brenda"
+      "socials": "Poveznice brenda",
+      "sizeChart": "Tablica veličina",
+      "sizeMeasureLabel": "Naziv mjere"
     },
     "category": {
       "food": "Hrana",
@@ -5300,7 +5331,10 @@
       "cert_invalid": "Provjerite polja certifikata: oznaka 'other' treba imati naziv, datum mora biti datum, a poveznica na registar mora započinjati s https://.",
       "socials_invalid": "Provjerite poveznice brenda: adresa mora počinjati s https:// i ne smije biti dulja od 500 znakova.",
       "too_many_socials": "Previše poveznica brenda.",
-      "socials_duplicate": "Ista je adresa navedena dvaput."
+      "socials_duplicate": "Ista je adresa navedena dvaput.",
+      "size_chart_invalid": "Provjerite tablicu veličina: oznaka veličine ima do 24 znaka, mjera je broj u centimetrima.",
+      "size_chart_too_many": "Previše je redaka u tablici veličina.",
+      "size_row_empty": "Redak veličine ne sadrži ništa: ispunite oznaku i barem jedan stupac za zemlju ili mjeru."
     },
     "info": {
       "gtin_free": "Još nema putovnice s ovim barkodom — vi ste prvi.",
@@ -6363,7 +6397,21 @@
       "heading": "Oznake pakiranja",
       "hint": "QR kodovi za pakiranje: jedan za putovnicu, jedan po seriji — kupac koji skenira pakiranje vidi je li njegova serija povučena.",
       "open": "Otvorite oznake"
-    }
+    },
+    "sizeChartHint": "Za odjeću i obuću: napišite kako se vaše veličine podudaraju s US, EU, UK, JP i CN. Kupci vide ovu tablicu dok je ispunjavate — ne prevodimo veličine jednog brenda u veličine drugog.",
+    "sizeMeasurePlaceholder": "Prsa, duljina stopala…",
+    "sizeLabel": "Na etiketi",
+    "sizeMeasureCm": "Mjera, cm",
+    "sizeColumn": {
+      "us": "US",
+      "eu": "EU",
+      "uk": "UK",
+      "jp": "JP",
+      "cn": "CN"
+    },
+    "addSizeRow": "Dodajte veličinu",
+    "removeSizeRow": "Uklonite ovu veličinu",
+    "sizeRowsFull": "Tablica može sadržavati do {max} veličina."
   },
   "scanner": {
     "open": "Skenirati",
@@ -10470,10 +10518,11 @@
     "subtitle": "Svjetska putovnica proizvoda je strojno čitljiva. Za javne podatke ključ nije potreban; vlastite podatke tvrtke čita se ključem izdanim u njezinu profilu.",
     "public": {
       "title": "Javno čitanje — bez ključa",
-      "body": "Pretraživati i čitati putovnice: naziv, marka, fotografije, atributi, dokumenti, jamstvo, ograničenja, izvozni blok, životni ciklus, varijante, prosječna ocjena i aktivne ponude s cijenama i lokacijama. Putovnici se može pristupiti našim slugom, našim ID-om ili njezinim barkodom.",
+      "body": "Pretraživati i čitati putovnice: naziv, brend, fotografije, atributi, tablica veličina, dokumenti, jamstvo, ograničenja, blok izvoza, životni ciklus, varijante, prosječna ocjena i aktivne ponude s cijenama i lokacijama. Putovnici se može pristupiti putem našeg slug‑a, našeg ID‑a ili putem njezina barkoda.",
       "limits": "Ograničenje po adresi: {minute} zahtjeva u minuti i {hour} na sat. Svaki odgovor nosi zaglavlja x-ratelimit-*, odbijeni odgovor nosi retry-after. Ako nam je predmemorija nedostupna ne zaključavamo vrata — čitanje i dalje radi.",
       "closed": "Što nikada nije javno: točni brojevi zaliha (to je prodavačev vlastiti podatak i mi ga nismo provjerili), imena osoba, kupovne cijene, zahtjevi za kupnju i prepiska. Nacrti, putovnice koje su naši moderatori uklonili i putovnice spojene u neku drugu uopće se ne pronalaze — vrijedi isto pravilo koje ih skriva iz kataloga.",
-      "socials": "Poveznice brenda (web-mjesto i stranice na društvenim mrežama) dolaze uz putovnicu te u schema.org `sameAs`: mreža se izvodi iz domene, pa nepoznati host zadržava svoje ime. One su samo za čitanje — sama putovnica se ne zapisuje putem API-ja."
+      "socials": "Poveznice brenda (web-mjesto i stranice na društvenim mrežama) dolaze uz putovnicu te u schema.org `sameAs`: mreža se izvodi iz domene, pa nepoznati host zadržava svoje ime. One su samo za čitanje — sama putovnica se ne zapisuje putem API-ja.",
+      "units": "Vrijednosti i tablica veličina dolaze u metričkom sustavu, onako kako ih je unio prodavatelj: imperijalna vrijednost prikazuje se na našim stranicama uz metričku i nije dio odgovora — vaš sustav zna koji mu je sustav potreban."
     },
     "keys": {
       "title": "Vlastiti podaci tvrtke — s ključem",

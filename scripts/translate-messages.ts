@@ -122,6 +122,14 @@ const GLOSSARY: Record<string, string> = {
     "rights claim → жалоба правообладателя (never «претензия»); rights holder → правообладатель",
     "media file → материал (в этой линии), never «медиафайл»; to hide (a file) → скрыть",
     "country profile → страновой профиль; compliance → соответствие (never «комплаенс» в этой линии)",
+    // Слайс FB (единицы и размеры, ТЗ 17): «size chart» — **размерная сетка** (так в ТЗ),
+    // а не «таблица размеров» вперемешку; «measurement» в этой таблице — **мерка** (обхват
+    // груди, длина стопы), а не «измерение»; «label» у размера — **бирка**, а не «ярлык».
+    // Одна вещь — одно имя (болезнь BQ).
+    "size chart → размерная сетка (never «таблица размеров»); measurement (in a size chart) → мерка",
+    "on the label (garment size) → на бирке (never «на ярлыке»)",
+    "unit system → система единиц; US customary → система мер США; imperial → имперская",
+    "conversion (of units) → пересчёт (never «конвертация»)",
     "certification mark → знак сертификации; HS code → HS-код; country of origin → страна происхождения",
     "banned → запрещённый; taken down (by supervision) → снято надзором, never «страйк»",
     // Слайс DB: услуги заказывают, а не покупают — вторая сторона нитки со

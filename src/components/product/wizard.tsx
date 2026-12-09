@@ -15,7 +15,7 @@ import {
   wizardSteps,
   type WizardStep,
 } from "@/lib/products/wizard";
-import { emptyProduct, type ProductFormValues } from "@/lib/products/form-values";
+import { emptyProduct, productPayload, type ProductFormValues } from "@/lib/products/form-values";
 import { LevelMeter } from "@/components/product/level-meter";
 import { ProductCardView } from "@/components/product/card-view";
 import { PublishPanel, type SimilarRow } from "@/components/product/publish-panel";
@@ -32,6 +32,7 @@ import { BarcodeScanButton } from "@/components/barcode/scan-button";
 import { AccessSelfBlock } from "@/components/product/access-self";
 import {
   AttributesSection,
+  SizeChartSection,
   CategoryTiles,
   DocsSection,
   BrandLinksSection,
@@ -343,7 +344,7 @@ export function ProductWizard({
     }
     setError(null);
     start(async () => {
-      const payload = { ...v, videoUrl: v.videoUrl ?? "" };
+      const payload = productPayload(v);
       setSavedMark(false);
       const r = passport
         ? await updateProduct(companyId, passport.id, payload)
@@ -673,6 +674,7 @@ export function ProductWizard({
               <TextSection v={v} set={set} field="usage" rows={3} />
               <TextSection v={v} set={set} field="ingredients" rows={3} />
               <AttributesSection v={v} set={set} rubricFields={rFields} />
+              <SizeChartSection v={v} set={set} />
               <MediaRightsConsent checked={rights} onChange={setRights} disabled={uploading} />
               <VideoSection v={v} set={set} upload={upload} rights={rights} />
               <DocsSection v={v} set={set} upload={upload} rights={rights} />

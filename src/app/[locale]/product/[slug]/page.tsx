@@ -42,6 +42,9 @@ import { CourseSection } from "@/components/product/course-section";
 import { isCourseKind } from "@/lib/courses/rules";
 import { certMarkLabel } from "@/lib/country/marks";
 import { formatHsCode } from "@/lib/country/profile";
+import { readUnitSystem } from "@/lib/country/read";
+import { convertUnit, numberFromText, type UnitSystem } from "@/lib/units/convert";
+import { filledColumns, parseSizeChart, sizeColumnFor } from "@/lib/products/size-chart";
 import { countryName } from "@/lib/countries";
 import { safeHttpUrl } from "@/lib/safe-url";
 import { AiModeratorBlock } from "@/components/product/ai-moderator-block";
@@ -182,6 +185,9 @@ function documentsOf(raw: unknown): {
 function attrValueLabel(
   a: { key: string; value: string; unit?: string },
   t: (key: string, values?: Record<string, string | number>) => string,
+  system: UnitSystem = "METRIC",
+  /** Наше число печатается разделителем страницы: «37,8», а не «37.8» (правило EQ). */
+  num: (v: number) => string = (v) => String(v),
 ): string {
   const option = `attrOption.${a.key}.${a.value}`;
   let value = a.value;
@@ -193,14 +199,22 @@ function attrValueLabel(
     value = a.value;
   }
   if (!a.unit) return value;
-  let unit = a.unit;
-  try {
-    const translated = t(`attrUnit.${a.unit}`);
-    if (translated && !translated.includes("attrUnit.")) unit = translated;
-  } catch {
-    unit = a.unit;
-  }
-  return `${value} ${unit}`;
+  const unitWord = (key: string): string => {
+    try {
+      const translated = t(`attrUnit.${key}`);
+      return translated && !translated.includes("attrUnit.") ? translated : key;
+    } catch {
+      return key;
+    }
+  };
+  const unit = unitWord(a.unit);
+  // Пересчёт в систему страны покупателя (ТЗ WPP 17, слайс FB) стоит **рядом**, в
+  // скобках: исходное значение заявил продавец, а пересчёт — наша арифметика, и
+  // подменять одно другим нельзя (правило BI «у факта один автор»).
+  const n = numberFromText(a.value);
+  const converted = n === null ? null : convertUnit(n, a.unit, system);
+  if (!converted) return `${value} ${unit}`;
+  return `${value} ${unit} (${num(converted.value)} ${unitWord(converted.unit)})`;
 }
 
 export default async function ProductPage({
@@ -306,7 +320,7 @@ export default async function ProductPage({
   // данных ведущего предложения; угадывать по IP или по языку мы не берёмся.
   const askedCountry = typeof query["country"] === "string" ? query["country"] : null;
   const buyerCountry = askedCountry ?? (await cookies()).get(BUYER_COUNTRY_COOKIE)?.value ?? null;
-  const [audioStates, promos, offers, reviewPhotos, ratings] = await Promise.all([
+  const [audioStates, promos, offers, reviewPhotos, ratings, unitSystem] = await Promise.all([
     readAudioState(product.id, product),
     readProductPromos(product.id),
     readProductOffers(product.id, { firstCompanyId: fromCompany, country: buyerCountry }),
@@ -315,8 +329,26 @@ export default async function ProductPage({
     // Средняя оценка — для schema.org (ТЗ 16.3): в JSON-LD она идёт только при непустом
     // счёте (правило BD), а на экране её рисует свой раздел.
     readReviewSummaries([product.id]),
+    // Система единиц страны покупателя (слайс FB). Нет профиля или он выключен — метрика:
+    // мы не знаем, как эта страна читает величины, и правило EP «профиль молчит»
+    // сохранено дословно.
+    readUnitSystem(buyerCountry),
   ]);
   const chapters = playable(audioStates);
+  // Размерная сетка и колонка покупателя (слайс FB): сетка наследуется от модели тем же
+  // правилом, что описание и фото, а колонку узнаёт карта стран в коде.
+  const sizeParsed = parseSizeChart(product.sizeChart);
+  const sizeChart = sizeParsed.ok ? sizeParsed.value : null;
+  const sizeCols = sizeChart ? filledColumns(sizeChart) : [];
+  const buyerSizeColumn = sizeColumnFor(buyerCountry);
+  const sizeHasMeasure = Boolean(sizeChart?.rows.some((r) => r.measureCm !== undefined));
+  /** Мерка: сантиметры продавца и наш пересчёт рядом — тем же правилом, что величины. */
+  const num = (v: number): string => format.number(v);
+  const sizeMeasure = (cm: number): string => {
+    const inches = convertUnit(cm, "cm", unitSystem);
+    const base = `${num(cm)} ${t("attrUnit.cm")}`;
+    return inches ? `${base} (${num(inches.value)} ${t("attrUnit.in")})` : base;
+  };
   const manuals = documents.filter((d) => d.kind === "manual");
   // Партия с упаковки (ТЗ 13А.1, слайс FA): метка привела человека сюда с кодом в адресе,
   // и его вопрос конкретнее общей плашки — моя ли это партия. Отзыв читается и у модели:
@@ -732,11 +764,78 @@ export default async function ProductPage({
                   <td className="px-3 py-2 text-muted w-1/3 break-words">
                     {attrLabels.get(a.key)?.label ?? (attrLabels.has(a.key) ? t(`attr.${a.key}`) : a.key)}
                   </td>
-                  <td className="px-3 py-2 num break-words">{attrValueLabel(a, t)}</td>
+                  <td className="px-3 py-2 num break-words">{attrValueLabel(a, t, unitSystem, num)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
+        </section>
+      ) : null}
+
+      {/* Размерная сетка (ТЗ WPP 17, слайс FB). Это **заявление продавца**, а не наша
+          таблица соответствия: сетки у брендов разные, и общая таблица «M = US 8» врала
+          бы у половины марок. Платформа делает два дела — показывает таблицу и помечает
+          колонку покупателя по выбранной им стране. Порядок колонок не меняется:
+          переставленные колонки читались бы как другая таблица. */}
+      {sizeChart ? (
+        <section className="mt-10">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("sizeChart.heading")}</h2>
+          {/* Колонок до семи, и на 280 px они сжались бы в нечитаемое. Поэтому таблица
+              прокручивается **внутри своей рамки**, а не растягивает страницу. */}
+          <div className="overflow-x-auto rounded-lg border border-hairline">
+            <table className="w-full min-w-[26rem] text-sm">
+              <thead>
+                <tr className="border-b border-hairline text-[11px] uppercase tracking-[0.14em] text-muted">
+                  <th className="px-3 py-2 text-left font-normal">{t("sizeChart.label")}</th>
+                  {sizeCols.map((c) => (
+                    <th key={c} className="px-3 py-2 text-left font-normal">
+                      {t(`sizeChart.column.${c}`)}
+                      {c === buyerSizeColumn ? (
+                        <span className="ml-1 text-fg">· {t("sizeChart.yours")}</span>
+                      ) : null}
+                    </th>
+                  ))}
+                  {sizeHasMeasure ? (
+                    <th className="px-3 py-2 text-left font-normal">
+                      {sizeChart.measureLabel ?? t("sizeChart.measure")}
+                    </th>
+                  ) : null}
+                </tr>
+              </thead>
+              <tbody>
+                {sizeChart.rows.map((r, i) => (
+                  <tr key={`${r.label}-${i}`} className="border-b border-hairline last:border-0">
+                    <td className="px-3 py-2">{r.label}</td>
+                    {sizeCols.map((c) => (
+                      <td
+                        key={c}
+                        className={c === buyerSizeColumn ? "px-3 py-2 num font-medium" : "px-3 py-2 num text-muted"}
+                      >
+                        {r[c] ?? "—"}
+                      </td>
+                    ))}
+                    {sizeHasMeasure ? (
+                      <td className="px-3 py-2 num text-muted">
+                        {r.measureCm === undefined ? "—" : sizeMeasure(r.measureCm)}
+                      </td>
+                    ) : null}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {/* Три честных состояния, и ни одно не молчит: колонка покупателя отмечена; она
+              есть в карте стран, но продавец её не заполнил; страна не выбрана вовсе.
+              Одна общая фраза «столбец отмечен» врала бы в двух случаях из трёх (живой
+              прогон поймал это на стране без профиля). */}
+          <p className="mt-2 text-[11px] text-fg">
+            {!buyerSizeColumn
+              ? t("sizeChart.pickCountry")
+              : sizeCols.includes(buyerSizeColumn)
+                ? t("sizeChart.marked")
+                : t("sizeChart.noColumn")}
+          </p>
+          <p className="mt-2 text-[11px] text-muted">{t("sizeChart.note")}</p>
         </section>
       ) : null}
 

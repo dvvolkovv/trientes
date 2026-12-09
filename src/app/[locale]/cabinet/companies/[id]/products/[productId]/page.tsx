@@ -28,7 +28,6 @@ import type { RequestCard } from "@/components/product/price-request-card";
 import { sellerAccessActor } from "@/lib/products/seller-access";
 import { readAccessQueue, readDealers, readSellerAccess } from "@/lib/products/seller-access-read";
 import { readProductHistory, readPendingRevisions } from "@/lib/products/read";
-import { asProductSocials } from "@/lib/products/socials";
 import { readPolicyRows } from "@/lib/policies/read";
 import { policyForOffer } from "@/lib/policies/resolve";
 import { emptyOfferInitial } from "@/lib/products/offer-defaults";
@@ -36,7 +35,7 @@ import { ProductForm } from "@/components/product/product-form";
 import { ProductWizard, type WizardTarget } from "@/components/product/wizard";
 import { readWarehouses } from "@/lib/warehouse/read";
 import { VISIBLE_PRODUCT, firstPhotoUrl } from "@/lib/products/read";
-import { emptyProduct, type ProductFormValues } from "@/lib/products/form-values";
+import { emptyProduct, productFormValues, type ProductFormValues } from "@/lib/products/form-values";
 import { readRubricTree } from "@/lib/rubrics/read";
 import { ProductHistory } from "@/components/product/history";
 import { RevisionsInbox } from "@/components/product/revisions-inbox";
@@ -214,36 +213,9 @@ export default async function CompanyProductEditor({
     company.id,
   );
 
-  const initial: ProductFormValues = product
-    ? {
-        id: product.id,
-        name: product.name,
-        kind: product.kind,
-        brand: product.brand ?? "",
-        manufacturerName: product.manufacturerName ?? "",
-        category: product.category,
-        language: product.language,
-        gtin: product.gtin ?? "",
-        description: product.description,
-        usage: product.usage ?? "",
-        ingredients: product.ingredients ?? "",
-        attributes: Array.isArray(product.attributes) ? (product.attributes as ProductFormValues["attributes"]) : [],
-        photos: Array.isArray(product.photos) ? (product.photos as ProductFormValues["photos"]) : [],
-        videoUrl: product.videoUrl,
-        documents: Array.isArray(product.documents) ? (product.documents as ProductFormValues["documents"]) : [],
-        rubricId: product.rubricId,
-        rubricStyleIds: product.rubricStyleIds,
-        restrictions: product.restrictions,
-        // Гарантия производителя (слайс EJ): пусто — не названа, ноль гарантией не является.
-        warrantyMonths: product.warrantyMonths ? String(product.warrantyMonths) : "",
-        warrantyTerms: product.warrantyTerms ?? "",
-        hsCode: product.hsCode ?? "",
-        originCountry: product.originCountry ?? "",
-        // Ссылки бренда (слайс ET): в форме только адрес — сеть выводит сервер из домена.
-        brandWebsite: product.brandWebsite ?? "",
-        socials: asProductSocials(product.socials).map((s) => ({ url: s.url })),
-      }
-    : emptyProduct(locale);
+  // Значения формы собирает один общий модуль: это же делает возврат в черновик
+  // мастера ниже, и две сборки разошлись бы на первом же новом поле (урок BX).
+  const initial: ProductFormValues = product ? productFormValues(product) : emptyProduct(locale);
 
   // Живое дерево справочника: архивные направления продавцу не предлагаются, а
   // привязанное архивное остаётся видимым в самой форме (`resolveRubricAttach`).
@@ -1382,32 +1354,7 @@ async function ProductWizardScreen({
             draft
               ? {
                   ...asTarget(draft),
-                  values: {
-                    id: draft.id,
-                    name: draft.name,
-                    kind: draft.kind,
-                    brand: draft.brand ?? "",
-                    manufacturerName: draft.manufacturerName ?? "",
-                    category: draft.category,
-                    language: draft.language,
-                    gtin: draft.gtin ?? "",
-                    description: draft.description,
-                    usage: draft.usage ?? "",
-                    ingredients: draft.ingredients ?? "",
-                    attributes: Array.isArray(draft.attributes) ? (draft.attributes as ProductFormValues["attributes"]) : [],
-                    photos: Array.isArray(draft.photos) ? (draft.photos as ProductFormValues["photos"]) : [],
-                    videoUrl: draft.videoUrl,
-                    documents: Array.isArray(draft.documents) ? (draft.documents as ProductFormValues["documents"]) : [],
-                    rubricId: draft.rubricId,
-                    rubricStyleIds: draft.rubricStyleIds,
-                    restrictions: draft.restrictions,
-                    warrantyMonths: draft.warrantyMonths ? String(draft.warrantyMonths) : "",
-                    warrantyTerms: draft.warrantyTerms ?? "",
-                    hsCode: draft.hsCode ?? "",
-                    originCountry: draft.originCountry ?? "",
-                    brandWebsite: draft.brandWebsite ?? "",
-                    socials: asProductSocials(draft.socials).map((s) => ({ url: s.url })),
-                  },
+                  values: productFormValues(draft),
                 }
               : null
           }

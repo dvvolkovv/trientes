@@ -1364,7 +1364,7 @@
       "emptyMeansUnknown": "Boşsa bilinmiyor demektir — sıfır değil.",
       "marksHint": "İşaretler koddaki gibi tutulur: CE, UKCA ve diğerleri özel addır ve çevrilmez.",
       "languagesHint": "Ülkenin zorunlu tuttuğu etiketleme dilleri. Pasaport diliyle karşılaştırılır.",
-      "unitHint": "Ülkenin değerleri okuduğu birim sistemi. Dönüşümün kendisi daha sonraki bir aşamada gelir.",
+      "unitHint": "Ülkenin değerleri okuduğu ölçü sistemi. Pasaporttaki değerler metrik kalır; sayfa yanında dönüştürülmüş değeri gösterir. Kütle ve uzunluk her iki imparatorluk sisteminde de aynıdır, hacim ise değildir — ABD sıvı onsu 29,57 ml, Birleşik Krallık'taki 28,41 ml'dir.",
       "reviewHint": "Kuralların bir avukat tarafından kontrol edildiği tarih. Boşsa — satıcılar 'kontrol edilmedi' notunu görür.",
       "noteHint": "Satıcılara olduğu gibi, eksik olanların listesi altında gösterilir.",
       "field": {
@@ -1384,7 +1384,8 @@
       },
       "unit": {
         "METRIC": "Metrik",
-        "IMPERIAL": "İmperyal"
+        "US": "ABD geleneksel",
+        "UK": "İmparatorluk (UK)"
       },
       "error": {
         "country_invalid": "Bir ülke seçin.",
@@ -4779,7 +4780,18 @@
       "GB": "GB",
       "m": "m",
       "year": "yıl",
-      "lesson": "ders"
+      "lesson": "ders",
+      "cm": "cm",
+      "l": "l",
+      "mm": "mm",
+      "oz": "oz",
+      "lb": "lb",
+      "in": "in",
+      "ft": "ft",
+      "flozUs": "fl oz",
+      "flozUk": "fl oz",
+      "galUs": "gal",
+      "galUk": "gal"
     },
     "attrNotSet": "Belirtilmedi",
     "attrExtra": "Kendi özellikleriniz",
@@ -5162,6 +5174,23 @@
       "mixedExpiry": "Satıcılar bu parti kodu için farklı son kullanma tarihleri bildiriyor — paketin üzerindeki tarihe göre hareket edin.",
       "expires": "Tavsiye edilen tüketim tarihi {date}",
       "expired": "{date} tarihinde süresi doldu"
+    },
+    "sizeChart": {
+      "heading": "Beden tablosu",
+      "label": "Etikette",
+      "column": {
+        "us": "US",
+        "eu": "EU",
+        "uk": "UK",
+        "jp": "JP",
+        "cn": "CN"
+      },
+      "yours": "sizinki",
+      "measure": "Ölçü",
+      "note": "Beden tablosu satıcının kendisine aittir: bedenlendirme markalar arasında farklılık gösterir ve platform bir markanın bedenlerini diğerine çevirmez.",
+      "noColumn": "Satıcı ülkeniz için bedenleri belirtmemiş.",
+      "marked": "Ülkenize ait sütun işaretlendi.",
+      "pickCountry": "Aşağıdan ülkenizi seçin, sütununuzu işaretleyeceğiz."
     }
   },
   "cabinetProducts": {
@@ -5210,7 +5239,9 @@
       "hsCode": "HS kodu",
       "originCountry": "Menşe ülke",
       "brandWebsite": "Marka web sitesi",
-      "socials": "Marka bağlantıları"
+      "socials": "Marka bağlantıları",
+      "sizeChart": "Beden tablosu",
+      "sizeMeasureLabel": "Ölçü adı"
     },
     "category": {
       "food": "Gıda",
@@ -5300,7 +5331,10 @@
       "cert_invalid": "Sertifika alanlarını kontrol edin: 'other' adlı bir işaretin adı olmalı, tarih geçerli bir tarih olmalı ve kayıt bağlantısı https:// ile başlamalı",
       "socials_invalid": "Marka bağlantılarını kontrol edin: bir adres https:// ile başlamalı ve 500 karakterden uzun olmamalı.",
       "too_many_socials": "Çok fazla marka bağlantısı.",
-      "socials_duplicate": "Aynı adres iki kez listelenmiş."
+      "socials_duplicate": "Aynı adres iki kez listelenmiş.",
+      "size_chart_invalid": "Beden tablosunu kontrol edin: beden etiketi en fazla 24 karakterdir, ölçü santimetre cinsinden bir sayıdır.",
+      "size_chart_too_many": "Beden tablosunda çok fazla satır var.",
+      "size_row_empty": "Bir beden satırı hiçbir şey söylemiyor: etiketi ve en az bir ülke sütununu ya da bir ölçüyü doldurun."
     },
     "info": {
       "gtin_free": "Bu barkodla henüz pasaport yok — ilk sizsiniz.",
@@ -6363,7 +6397,21 @@
       "heading": "Paket etiketleri",
       "hint": "Paket için QR kodları: pasaport için bir tane, parti başına bir tane — paketi tarayan alıcı, partilerinin geri çağrılıp çağrılmadığını görür.",
       "open": "Etiketleri aç"
-    }
+    },
+    "sizeChartHint": "Kıyafet ve ayakkabılar için: bedenlerinizin US, EU, UK, JP ve CN ile nasıl eşleştiğini yazın. Alıcılar bu tabloyu siz doldurdukça görür — bir markanın bedenlerini başka bir markanınkine çevirmeyiz.",
+    "sizeMeasurePlaceholder": "Göğüs, ayak uzunluğu…",
+    "sizeLabel": "Etikette",
+    "sizeMeasureCm": "Ölçü, cm",
+    "sizeColumn": {
+      "us": "US",
+      "eu": "EU",
+      "uk": "UK",
+      "jp": "JP",
+      "cn": "CN"
+    },
+    "addSizeRow": "Beden ekle",
+    "removeSizeRow": "Bu bedeni kaldır",
+    "sizeRowsFull": "Bir tablo en fazla {max} beden içerir."
   },
   "scanner": {
     "open": "Tara",
@@ -10473,7 +10521,8 @@
       "body": "Pasaportları arayın ve okuyun: ad, marka, fotoğraflar, öznitelikler, belgeler, garanti, kısıtlamalar, ihracat engeli, yaşam döngüsü, varyantlar, ortalama puan ve fiyatlar ile konumları olan canlı teklifler. Bir pasaport, bizim slug’ımızla, id’mizle ya da barkodu ile adreslenebilir.",
       "limits": "Adres başına hız limiti: dakikada {minute} ve saatte {hour} istek. Her yanıt x-ratelimit-* başlıkları taşır; bir ret yanıtı retry-after taşır. Önbelleğimiz çökerse kapıyı kilitlemeyiz — okuma çalışmaya devam eder.",
       "closed": "Asla herkese açık olmayanlar: kesin stok sayıları (bu satıcının kendi rakamıdır ve biz bunu doğrulamadık), kişilerin adları, satın alma fiyatları, satın alma talepleri ve yazışmalar. Taslaklar, moderatörlerimiz tarafından kaldırılmış pasaportlar ve başka birine birleştirilmiş pasaportlar hiç bulunmaz — onları katalogdan gizleyen aynı kural",
-      "socials": "Marka bağlantıları (web sitesi ve sosyal sayfalar) pasaportla birlikte ve schema.org `sameAs` içinde gelir: ağ alan adından türetilir, bu yüzden bilinmeyen bir host kendi adını korur. Bunlar salt okunurdur — pasaportun kendisi API üzerinden yazılmaz."
+      "socials": "Marka bağlantıları (web sitesi ve sosyal sayfalar) pasaportla birlikte ve schema.org `sameAs` içinde gelir: ağ alan adından türetilir, bu yüzden bilinmeyen bir host kendi adını korur. Bunlar salt okunurdur — pasaportun kendisi API üzerinden yazılmaz.",
+      "units": "Değerler ve beden tablosu satıcının girdiği gibi metrik sistemdedir: emperyal değer metrik olanın yanında sayfalarımızda gösterilir ve cevabın parçası değildir — sisteminiz hangi sisteme ihtiyaç duyduğunu bilir"
     },
     "keys": {
       "title": "Şirketin kendi verileri — anahtarla",

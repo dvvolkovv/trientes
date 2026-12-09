@@ -1364,7 +1364,7 @@
       "emptyMeansUnknown": "Leer bedeutet: unbekannt — nicht null.",
       "marksHint": "Kennzeichen werden im Code geführt: CE, UKCA und die übrigen sind Eigennamen und werden nicht übersetzt.",
       "languagesHint": "Vom Land geforderte Etikettiersprachen. Wird mit der Pass-Sprache verglichen.",
-      "unitHint": "Einheitensystem, in dem das Land Werte liest. Die Umrechnung folgt in einem späteren Schritt.",
+      "unitHint": "Das System, in dem das Land Werte liest. Werte in Pässen bleiben metrisch; die Seite zeigt den umgerechneten Wert daneben an. Masse und Länge sind in beiden imperialen Systemen gleich, das Volumen nicht — eine US-Flüssigunze sind 29,57 ml, eine britische 28,41 ml.",
       "reviewHint": "Datum, an dem die Regeln von einem Juristen geprüft wurden. Leer — Verkäufer sehen den Hinweis „nicht geprüft“.",
       "noteHint": "Wird Verkäufern unverändert unter der Liste der fehlenden Punkte angezeigt.",
       "field": {
@@ -1384,7 +1384,8 @@
       },
       "unit": {
         "METRIC": "Metrisch",
-        "IMPERIAL": "Imperials System"
+        "US": "US-amerikanisch",
+        "UK": "Imperial (UK)"
       },
       "error": {
         "country_invalid": "Wählen Sie ein Land.",
@@ -4779,7 +4780,18 @@
       "GB": "GB",
       "m": "m",
       "year": "Jahre",
-      "lesson": "Lektionen"
+      "lesson": "Lektionen",
+      "cm": "cm",
+      "l": "l",
+      "mm": "mm",
+      "oz": "oz",
+      "lb": "lb",
+      "in": "in",
+      "ft": "ft",
+      "flozUs": "fl oz",
+      "flozUk": "fl oz",
+      "galUs": "gal",
+      "galUk": "gal"
     },
     "attrNotSet": "Nicht angegeben",
     "attrExtra": "Eigene Eigenschaften",
@@ -5162,6 +5174,23 @@
       "mixedExpiry": "Verkäufer nennen unterschiedliche Verfallsdaten für diesen Chargencode — richten Sie sich nach dem Datum auf der Verpackung.",
       "expires": "Mindestens haltbar bis {date}",
       "expired": "Abgelaufen am {date}"
+    },
+    "sizeChart": {
+      "heading": "Größentabelle",
+      "label": "Auf dem Etikett",
+      "column": {
+        "us": "US",
+        "eu": "EU",
+        "uk": "UK",
+        "jp": "JP",
+        "cn": "CN"
+      },
+      "yours": "Ihre",
+      "measure": "Maß",
+      "note": "Die Größentabelle stammt vom Verkäufer selbst: Die Größen variieren je nach Marke, und die Plattform überträgt die Größen einer Marke nicht auf eine andere.",
+      "noColumn": "Der Verkäufer hat keine Größen für Ihr Land angegeben.",
+      "marked": "Die Spalte für Ihr Land ist markiert.",
+      "pickCountry": "Wählen Sie unten Ihr Land aus, und wir markieren Ihre Spalte."
     }
   },
   "cabinetProducts": {
@@ -5210,7 +5239,9 @@
       "hsCode": "HS-Code",
       "originCountry": "Ursprungsland",
       "brandWebsite": "Marken-Website",
-      "socials": "Markenlinks"
+      "socials": "Markenlinks",
+      "sizeChart": "Größentabelle",
+      "sizeMeasureLabel": "Bezeichnung des Maßes"
     },
     "category": {
       "food": "Lebensmittel",
@@ -5300,7 +5331,10 @@
       "cert_invalid": "Überprüfen Sie die Zertifikatsfelder: Eine Markierung mit dem Namen 'other' benötigt einen Namen, das Datum muss ein Datum sein, und der Registerlink muss mit https:// beginnen.",
       "socials_invalid": "Prüfe die Markenlinks: Eine Adresse muss mit https:// beginnen und darf nicht länger als 500 Zeichen sein.",
       "too_many_socials": "Zu viele Markenlinks.",
-      "socials_duplicate": "Dieselbe Adresse ist zweimal aufgeführt."
+      "socials_duplicate": "Dieselbe Adresse ist zweimal aufgeführt.",
+      "size_chart_invalid": "Prüfen Sie die Größentabelle: Ein Größenlabel hat bis zu 24 Zeichen, ein Maß ist eine Zahl in Zentimetern.",
+      "size_chart_too_many": "Die Größentabelle hat zu viele Zeilen.",
+      "size_row_empty": "Eine Größenzeile enthält keine Angaben: Füllen Sie das Label und mindestens eine Länderspalte oder ein Maß aus."
     },
     "info": {
       "gtin_free": "Noch kein Pass mit diesem Barcode — Sie sind die/der Erste.",
@@ -6363,7 +6397,21 @@
       "heading": "Paketetiketten",
       "hint": "QR-Codes für das Paket: einer für den Pass, einer pro Charge — ein Käufer, der das Paket scannt, sieht, ob seine Charge zurückgerufen wurde.",
       "open": "Etiketten öffnen"
-    }
+    },
+    "sizeChartHint": "Für Kleidung und Schuhe: Schreiben Sie, wie Ihre Größen US, EU, UK, JP und CN entsprechen. Käufer sehen diese Tabelle, während Sie sie ausfüllen — wir übersetzen die Größen einer Marke nicht in die einer anderen.",
+    "sizeMeasurePlaceholder": "Brust, Fußlänge…",
+    "sizeLabel": "Auf dem Etikett",
+    "sizeMeasureCm": "Maß, cm",
+    "sizeColumn": {
+      "us": "US",
+      "eu": "EU",
+      "uk": "UK",
+      "jp": "JP",
+      "cn": "CN"
+    },
+    "addSizeRow": "Größe hinzufügen",
+    "removeSizeRow": "Diese Größe entfernen",
+    "sizeRowsFull": "Eine Tabelle fasst bis zu {max} Größen."
   },
   "scanner": {
     "open": "Scannen",
@@ -10470,10 +10518,11 @@
     "subtitle": "Der weltweite Produktpass ist maschinenlesbar. Öffentliche Daten benötigen keinen Schlüssel; firmeneigene Daten werden mit einem im Firmenbereich ausgestellten Schlüssel gelesen.",
     "public": {
       "title": "Öffentliches Lesen — kein Schlüssel",
-      "body": "Recherchieren und lesen Sie Pässe: Name, Marke, Fotos, Attribute, Dokumente, Garantie, Einschränkungen, Exportblock, Lebenszyklus, Varianten, Durchschnittsbewertung und Live‑Angebote mit Preisen und Orten. Ein Pass ist über unseren Slug, unsere ID oder seinen Barcode adressierbar.",
+      "body": "Suchen und lesen Sie Pässe: Name, Marke, Fotos, Attribute, Größentabelle, Dokumente, Garantie, Einschränkungen, Exportblock, Lebenszyklus, Varianten, durchschnittliche Bewertung und Live-Angebote mit Preisen und Standorten. Ein Pass kann über unseren Slug, über unsere ID oder über seinen Barcode angesprochen werden.",
       "limits": "Ratenlimit pro Adresse: {minute} Anfragen pro Minute und {hour} pro Stunde. Jede Antwort trägt x-ratelimit-* Header; eine Ablehnung trägt retry-after. Wenn unser Cache ausfällt, schließen wir nicht ab — Lesen funktioniert weiter.",
       "closed": "Was niemals öffentlich ist: genaue Bestandszahlen (das ist die eigene Angabe des Verkäufers und wir haben sie nicht verifiziert), Namen von Personen, Einkaufspreise, Kaufanfragen und Korrespondenz. Entwürfe, von unseren Moderatoren entfernte Pässe und mit einem anderen zusammengeführte Pässe sind überhaupt nicht auffindbar — die gleiche Regel, die sie aus dem Katalog ausblendet.",
-      "socials": "Markenlinks (Website und Social-Seiten) kommen mit dem Pass und in schema.org `sameAs`: Das Netzwerk wird aus der Domain abgeleitet, daher behält ein unbekannter Host seinen eigenen Namen. Sie sind nur lesbar — der Pass selbst wird nicht über die API beschrieben."
+      "socials": "Markenlinks (Website und Social-Seiten) kommen mit dem Pass und in schema.org `sameAs`: Das Netzwerk wird aus der Domain abgeleitet, daher behält ein unbekannter Host seinen eigenen Namen. Sie sind nur lesbar — der Pass selbst wird nicht über die API beschrieben.",
+      "units": "Werte und die Größentabelle liegen im metrischen System vor, so wie der Verkäufer sie eingegeben hat: die angloamerikanische Angabe wird auf unseren Seiten neben der metrischen angezeigt und ist nicht Teil der Antwort — Ihr System weiß, welches System es benötigt."
     },
     "keys": {
       "title": "Firmeneigene Daten — mit Schlüssel",

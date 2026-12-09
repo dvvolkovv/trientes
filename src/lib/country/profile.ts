@@ -10,9 +10,13 @@
 import { COUNTRIES } from "@/lib/countries";
 import { SUPPORTED_LOCALES } from "@/lib/locales";
 import { REQUIRABLE_MARKS } from "@/lib/country/marks";
+import { UNIT_SYSTEMS, type UnitSystem } from "@/lib/units/convert";
 
-export const UNIT_SYSTEMS = ["METRIC", "IMPERIAL"] as const;
-export type UnitSystem = (typeof UNIT_SYSTEMS)[number];
+// Систем единиц три (`METRIC` / `US` / `UK`), и список живёт у самого пересчёта: автор
+// значения один (слайс FB). Прежнее `IMPERIAL` переименовано, а не оставлено синонимом —
+// живых профилей в базе было ноль, проверено запросом; масса и длина у США и
+// Великобритании одинаковы, а объём различается, и один переключатель на оба соврал бы.
+export { UNIT_SYSTEMS, type UnitSystem } from "@/lib/units/convert";
 
 export const MAX_NOTE = 2000;
 /** Срок отказа и гарантии: больше десяти лет это опечатка, а не закон. */

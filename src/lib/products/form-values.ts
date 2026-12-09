@@ -4,6 +4,9 @@
  * модуля на сервере падает («it can only be rendered as a Component») — поймано живым
  * прогоном.
  */
+import { asProductSocials } from "@/lib/products/socials";
+import { parseSizeChart } from "@/lib/products/size-chart";
+
 export type ProductFormValues = {
   id?: string;
   name: string;
@@ -52,6 +55,12 @@ export type ProductFormValues = {
    */
   brandWebsite: string;
   socials: { url: string }[];
+  /**
+   * Размерная сетка (ТЗ WPP 17, слайс FB). В форме мерка строкой — человек набирает
+   * «96», а число из неё делает разбор.
+   */
+  sizeMeasureLabel: string;
+  sizeRows: { label: string; us: string; eu: string; uk: string; jp: string; cn: string; measureCm: string }[];
 };
 
 export function emptyProduct(language: string): ProductFormValues {
@@ -79,5 +88,96 @@ export function emptyProduct(language: string): ProductFormValues {
     originCountry: "",
     brandWebsite: "",
     socials: [],
+    sizeMeasureLabel: "",
+    sizeRows: [],
   };
+}
+
+/**
+ * Значения формы из строки паспорта. Одна дверь на оба места — правку паспорта и
+ * возврат в черновик мастера: они собирали один и тот же объект **дважды**, и новое
+ * поле (размерная сетка слайса FB) первым же сохранением из мастера терялось бы молча.
+ * Тот же урок, что две сборки одной витрины в BX.
+ */
+export function productFormValues(row: {
+  id: string;
+  name: string;
+  kind: string;
+  brand: string | null;
+  manufacturerName: string | null;
+  category: string;
+  language: string;
+  gtin: string | null;
+  description: string;
+  usage: string | null;
+  ingredients: string | null;
+  attributes: unknown;
+  photos: unknown;
+  videoUrl: string | null;
+  documents: unknown;
+  rubricId: string | null;
+  rubricStyleIds: string[];
+  restrictions: string[];
+  warrantyMonths: number | null;
+  warrantyTerms: string | null;
+  hsCode: string | null;
+  originCountry: string | null;
+  brandWebsite: string | null;
+  socials: unknown;
+  sizeChart: unknown;
+}): ProductFormValues {
+  const chart = parseSizeChart(row.sizeChart);
+  const value = chart.ok ? chart.value : null;
+  return {
+    id: row.id,
+    name: row.name,
+    kind: row.kind,
+    brand: row.brand ?? "",
+    manufacturerName: row.manufacturerName ?? "",
+    category: row.category,
+    language: row.language,
+    gtin: row.gtin ?? "",
+    description: row.description,
+    usage: row.usage ?? "",
+    ingredients: row.ingredients ?? "",
+    attributes: Array.isArray(row.attributes) ? (row.attributes as ProductFormValues["attributes"]) : [],
+    photos: Array.isArray(row.photos) ? (row.photos as ProductFormValues["photos"]) : [],
+    videoUrl: row.videoUrl,
+    documents: Array.isArray(row.documents) ? (row.documents as ProductFormValues["documents"]) : [],
+    rubricId: row.rubricId,
+    rubricStyleIds: row.rubricStyleIds,
+    restrictions: row.restrictions,
+    // Гарантия производителя (слайс EJ): пусто — не названа, ноль гарантией не является.
+    warrantyMonths: row.warrantyMonths ? String(row.warrantyMonths) : "",
+    warrantyTerms: row.warrantyTerms ?? "",
+    hsCode: row.hsCode ?? "",
+    originCountry: row.originCountry ?? "",
+    // Ссылки бренда (слайс ET): в форме только адрес — сеть выводит сервер из домена.
+    brandWebsite: row.brandWebsite ?? "",
+    socials: asProductSocials(row.socials).map((s) => ({ url: s.url })),
+    sizeMeasureLabel: value?.measureLabel ?? "",
+    sizeRows: (value?.rows ?? []).map((r) => ({
+      label: r.label,
+      us: r.us ?? "",
+      eu: r.eu ?? "",
+      uk: r.uk ?? "",
+      jp: r.jp ?? "",
+      cn: r.cn ?? "",
+      measureCm: r.measureCm === undefined ? "" : String(r.measureCm),
+    })),
+  };
+}
+
+/** Сетка из значений формы — в том виде, в каком её принимает разбор. */
+export function sizeChartFromValues(v: ProductFormValues): { measureLabel: string; rows: ProductFormValues["sizeRows"] } {
+  return { measureLabel: v.sizeMeasureLabel, rows: v.sizeRows };
+}
+
+/**
+ * Что форма посылает действию. Одна дверь: правка, мастер и предложение правки собирали
+ * `{ ...v, videoUrl }` каждый по-своему, а размерная сетка живёт в форме двумя полями и
+ * одним в паспорте — забудь сборку в одном месте, и набранное там пропадёт молча.
+ */
+export function productPayload(v: ProductFormValues) {
+  return { ...v, videoUrl: v.videoUrl ?? "", sizeChart: sizeChartFromValues(v) };
 }

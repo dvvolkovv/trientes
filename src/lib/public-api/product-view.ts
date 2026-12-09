@@ -17,6 +17,7 @@ import { cleanAttributes, type ProductAttribute } from "@/lib/products/rules";
 import { gs1DigitalLink } from "@/lib/public-api/gs1";
 import { hasPublicPrice, isPriceMode } from "@/lib/products/price-modes";
 import { asProductSocials } from "@/lib/products/socials";
+import { parseSizeChart } from "@/lib/products/size-chart";
 import { safeHttpUrl } from "@/lib/safe-url";
 import type { StockView } from "@/lib/products/stock-visibility";
 
@@ -114,6 +115,12 @@ export type PublicProduct = {
    */
   brand_website: string | null;
   socials: { network: string; url: string }[];
+  /**
+   * Размерная сетка (ТЗ WPP 17, слайс FB) — как её заявил продавец, в сантиметрах.
+   * Пересчёт в имперские единицы наружу не уходит: он принадлежит экрану (как видимость
+   * остатка в EX), а внешняя система считает сама и знает, какая система ей нужна.
+   */
+  size_chart: { measure_label: string | null; rows: { label: string; us: string | null; eu: string | null; uk: string | null; jp: string | null; cn: string | null; measure_cm: number | null }[] } | null;
   restrictions: string[];
   export_control: {
     class: string;
@@ -215,6 +222,7 @@ export type ProductSource = {
   warrantyTerms: string | null;
   brandWebsite: string | null;
   socials: unknown;
+  sizeChart: unknown;
   exportClass: string;
   exportCodes: string | null;
   exportBannedCountries: string[];
@@ -327,6 +335,7 @@ export function publicProductView(input: {
     warranty: { months: p.warrantyMonths, terms: p.warrantyTerms },
     brand_website: safeHttpUrl(p.brandWebsite),
     socials: asProductSocials(p.socials),
+    size_chart: publicSizeChart(p.sizeChart),
     restrictions: p.restrictions,
     export_control: {
       class: p.exportClass,
@@ -506,4 +515,23 @@ function singleOffer(view: PublicProduct, offer: PublicOffer): Record<string, un
     out.eligibleRegion = offer.sell_countries.map((code) => ({ "@type": "Country", identifier: code }));
   }
   return out;
+}
+
+/** Сетка наружу: ключи в стиле API, пустые колонки — `null`, а не пропущенные поля. */
+function publicSizeChart(raw: unknown): PublicProduct["size_chart"] {
+  const parsed = parseSizeChart(raw);
+  const chart = parsed.ok ? parsed.value : null;
+  if (!chart) return null;
+  return {
+    measure_label: chart.measureLabel ?? null,
+    rows: chart.rows.map((r) => ({
+      label: r.label,
+      us: r.us ?? null,
+      eu: r.eu ?? null,
+      uk: r.uk ?? null,
+      jp: r.jp ?? null,
+      cn: r.cn ?? null,
+      measure_cm: r.measureCm ?? null,
+    })),
+  };
 }

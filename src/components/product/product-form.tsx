@@ -8,6 +8,7 @@ import { passportLevel } from "@/lib/products/level";
 import { LevelMeter } from "@/components/product/level-meter";
 import {
   AttributesSection,
+  SizeChartSection,
   DocsSection,
   BrandLinksSection,
   CustomsSection,
@@ -24,7 +25,7 @@ import {
   useProductMedia,
 } from "@/components/product/sections";
 import { AiCheckPanel, AiFindingsProvider, useAiCheck, type StoredAiCheck } from "@/components/product/ai-check";
-import type { ProductFormValues } from "@/lib/products/form-values";
+import { productPayload, type ProductFormValues } from "@/lib/products/form-values";
 import { findRubricById, rubricFields, type RubricNode } from "@/lib/rubrics/tree";
 import { MediaRightsConsent } from "@/components/media/rights-consent";
 
@@ -143,7 +144,7 @@ export function ProductForm({
     setBlockedBlocks([]);
     setQueuedBlocks([]);
     start(async () => {
-      const payload = { ...v, videoUrl: v.videoUrl ?? "" };
+      const payload = productPayload(v);
       const r = mode === "create" ? await createProduct(companyId, payload) : await updateProduct(companyId, v.id!, payload);
       if (r.ok) {
         if ("kind" in r && r.kind === "revision") {
@@ -234,6 +235,7 @@ export function ProductForm({
       </Block>
       <Block open={opened("attributes")}>
         <AttributesSection v={v} set={set} rubricFields={rFields} />
+        <SizeChartSection v={v} set={set} />
       </Block>
       <Block open={opened("media")}>
         {/* Согласие на права — одно на форму (слайс EK): без него поля выбора файла

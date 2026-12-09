@@ -1364,7 +1364,7 @@
       "emptyMeansUnknown": "Empty means we do not know — not zero.",
       "marksHint": "Marks are kept in code: CE, UKCA and the rest are proper names and are not translated.",
       "languagesHint": "Labelling languages the country requires. Compared with the passport language.",
-      "unitHint": "Unit system the country reads values in. Conversion itself comes in a later slice.",
+      "unitHint": "The system the country reads values in. Values on a passport stay metric; the page shows the converted value next to it. Mass and length are the same in both imperial systems, volume is not — a US fluid ounce is 29.57 ml, a UK one 28.41 ml.",
       "reviewHint": "Date the rules were checked by a lawyer. Empty — sellers see the 'not checked' note.",
       "noteHint": "Shown to sellers as is, under the list of what is missing.",
       "field": {
@@ -1384,7 +1384,8 @@
       },
       "unit": {
         "METRIC": "Metric",
-        "IMPERIAL": "Imperial"
+        "US": "US customary",
+        "UK": "Imperial (UK)"
       },
       "error": {
         "country_invalid": "Pick a country.",
@@ -4779,7 +4780,18 @@
       "GB": "GB",
       "m": "m",
       "year": "years",
-      "lesson": "lessons"
+      "lesson": "lessons",
+      "cm": "cm",
+      "l": "l",
+      "mm": "mm",
+      "oz": "oz",
+      "lb": "lb",
+      "in": "in",
+      "ft": "ft",
+      "flozUs": "fl oz",
+      "flozUk": "fl oz",
+      "galUs": "gal",
+      "galUk": "gal"
     },
     "attrNotSet": "Not specified",
     "attrExtra": "Your own properties",
@@ -5162,6 +5174,23 @@
       "mixedExpiry": "Sellers give different expiry dates for this batch code — go by the date on the package.",
       "expires": "Best before {date}",
       "expired": "Expired on {date}"
+    },
+    "sizeChart": {
+      "heading": "Size chart",
+      "label": "On the label",
+      "column": {
+        "us": "US",
+        "eu": "EU",
+        "uk": "UK",
+        "jp": "JP",
+        "cn": "CN"
+      },
+      "yours": "yours",
+      "measure": "Measurement",
+      "note": "The size chart is the seller's own: sizing differs between brands, and the platform does not translate one brand's sizes into another's.",
+      "noColumn": "The seller has not given sizes for your country.",
+      "marked": "The column for your country is marked.",
+      "pickCountry": "Pick your country below and we will mark your column."
     }
   },
   "cabinetProducts": {
@@ -5210,7 +5239,9 @@
       "hsCode": "HS code",
       "originCountry": "Country of origin",
       "brandWebsite": "Brand website",
-      "socials": "Brand links"
+      "socials": "Brand links",
+      "sizeChart": "Size chart",
+      "sizeMeasureLabel": "Measurement name"
     },
     "category": {
       "food": "Food",
@@ -5300,7 +5331,10 @@
       "cert_invalid": "Check the certificate fields: a mark named 'other' needs a name, the date must be a date, and the registry link must start with https://.",
       "socials_invalid": "Check the brand links: an address must start with https:// and be no longer than 500 characters.",
       "too_many_socials": "Too many brand links.",
-      "socials_duplicate": "The same address is listed twice."
+      "socials_duplicate": "The same address is listed twice.",
+      "size_chart_invalid": "Check the size chart: a size label is up to 24 characters, a measurement is a number in centimetres.",
+      "size_chart_too_many": "There are too many rows in the size chart.",
+      "size_row_empty": "A size row says nothing: fill in the label and at least one country column or a measurement."
     },
     "info": {
       "gtin_free": "No passport with this barcode yet — you are the first.",
@@ -6363,7 +6397,21 @@
       "heading": "Package labels",
       "hint": "QR codes for the package: one for the passport, one per batch — a buyer who scans the package sees whether their batch was recalled.",
       "open": "Open labels"
-    }
+    },
+    "sizeChartHint": "For clothes and shoes: write how your sizes match US, EU, UK, JP and CN. Buyers see this table as you fill it in — we do not translate one brand's sizes into another's.",
+    "sizeMeasurePlaceholder": "Chest, foot length…",
+    "sizeLabel": "On the label",
+    "sizeMeasureCm": "Measurement, cm",
+    "sizeColumn": {
+      "us": "US",
+      "eu": "EU",
+      "uk": "UK",
+      "jp": "JP",
+      "cn": "CN"
+    },
+    "addSizeRow": "Add a size",
+    "removeSizeRow": "Remove this size",
+    "sizeRowsFull": "A chart holds up to {max} sizes."
   },
   "scanner": {
     "open": "Scan",
@@ -10470,10 +10518,11 @@
     "subtitle": "The world product passport is readable by machine. Public data needs no key; a company's own data is read with a key issued in its cabinet.",
     "public": {
       "title": "Public reading — no key",
-      "body": "Search and read passports: name, brand, photos, attributes, documents, warranty, restrictions, export block, lifecycle, variants, average rating and live offers with prices and places. A passport can be addressed by our slug, by our id or by its barcode.",
+      "body": "Search and read passports: name, brand, photos, attributes, size chart, documents, warranty, restrictions, export block, lifecycle, variants, average rating and live offers with prices and places. A passport can be addressed by our slug, by our id or by its barcode.",
       "limits": "Rate limit per address: {minute} requests a minute and {hour} an hour. Every answer carries x-ratelimit-* headers; a refusal carries retry-after. If our cache is down we do not lock the door — reading keeps working.",
       "closed": "What is never public: exact stock numbers (that is the seller's own figure and we did not verify it), people's names, purchase prices, purchase requests and correspondence. Drafts, passports taken down by our moderators and passports merged into another one are not found at all — the same rule that hides them from the catalogue.",
-      "socials": "Brand links (website and social pages) come with the passport and in schema.org `sameAs`: the network is derived from the domain, so an unknown host keeps its own name. They are read-only — the passport itself is not written through the API."
+      "socials": "Brand links (website and social pages) come with the passport and in schema.org `sameAs`: the network is derived from the domain, so an unknown host keeps its own name. They are read-only — the passport itself is not written through the API.",
+      "units": "Values and the size chart come in metric, as the seller entered them: the imperial figure is shown on our pages next to the metric one and is not part of the answer — your system knows which system it needs."
     },
     "keys": {
       "title": "A company's own data — with a key",

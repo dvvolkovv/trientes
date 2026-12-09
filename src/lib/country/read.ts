@@ -13,6 +13,7 @@ import {
 import { offerTermsFor, type CountryTermsRow } from "@/lib/products/country-terms";
 import { effectiveSellCountries } from "@/lib/export-control/rules";
 import type { TaxRegime } from "@/lib/tax/vat";
+import { isUnitSystem, type UnitSystem } from "@/lib/units/convert";
 
 const PROFILE_SELECT = {
   country: true,
@@ -132,4 +133,21 @@ export async function complianceForOffer(input: ComplianceInputs, now = new Date
       },
     });
   });
+}
+
+/**
+ * Система единиц страны покупателя (ТЗ WPP 17, слайс FB). Выключенный или незаведённый
+ * профиль **молчит** — правило EP сохранено дословно: мы не знаем, как эта страна читает
+ * величины, и подставлять систему по своему списку стран значило бы завести вторую
+ * таблицу стран рядом с профилями (болезнь своей копии локалей, уборка AU).
+ */
+export async function readUnitSystem(country: string | null | undefined): Promise<UnitSystem> {
+  const code = (country ?? "").trim().toUpperCase();
+  if (!code) return "METRIC";
+  const row = await prisma.countryProfile.findUnique({
+    where: { country: code },
+    select: { active: true, unitSystem: true },
+  });
+  if (!row || !row.active) return "METRIC";
+  return isUnitSystem(row.unitSystem) ? row.unitSystem : "METRIC";
 }

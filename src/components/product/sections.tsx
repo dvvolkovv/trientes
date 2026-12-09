@@ -18,6 +18,7 @@ import { DictateButton } from "@/components/product/dictate-button";
 import { BarcodeScanButton } from "@/components/barcode/scan-button";
 import { FieldFindings } from "@/components/product/ai-check";
 import { ADMIN_TILE_CHOICE } from "@/lib/admin-ui";
+import { MAX_SIZE_ROWS, SIZE_COLUMNS, sizeChartApplies } from "@/lib/products/size-chart";
 import type { ProductFormValues } from "@/lib/products/form-values";
 import {
   RESTRICTION_KEYS,
@@ -413,6 +414,84 @@ export function AttributesSection({ v, set, rubricFields }: Base & { rubricField
         rubricFields={rubricFields}
       />
       <FieldFindings field="attributes" />
+    </section>
+  );
+}
+
+/**
+ * Размерная сетка (ТЗ WPP 17, слайс FB). Сетку **заводит продавец**: общая таблица
+ * платформы «M = US 8» врала бы у половины марок (разбор EP). Поле есть только у товара —
+ * у занятия и услуги размеров не бывает, а поле, которого не бывает, обманка (BI).
+ */
+export function SizeChartSection({ v, set }: Base) {
+  const t = useTranslations("cabinetProducts");
+  if (!sizeChartApplies(v.kind)) return null;
+  const rows = v.sizeRows;
+  const patch = (index: number, next: Partial<ProductFormValues["sizeRows"][number]>) => {
+    const list = [...rows];
+    list[index] = { ...list[index], ...next };
+    set("sizeRows", list);
+  };
+  return (
+    <section className="space-y-2">
+      <span className={LABEL}>{t("field.sizeChart")}</span>
+      <p className="text-[11px] text-muted">{t("sizeChartHint")}</p>
+      <label className="block space-y-1">
+        <span className="text-[11px] text-muted">{t("field.sizeMeasureLabel")}</span>
+        <input
+          value={v.sizeMeasureLabel}
+          onChange={(e) => set("sizeMeasureLabel", e.target.value)}
+          className={INPUT}
+          placeholder={t("sizeMeasurePlaceholder")}
+        />
+      </label>
+      {rows.map((r, i) => (
+        <div key={i} className="space-y-2 rounded-md border border-hairline p-2">
+          <div className="grid grid-cols-2 gap-2">
+            <label className="block space-y-1">
+              <span className="text-[11px] text-muted">{t("sizeLabel")}</span>
+              <input value={r.label} onChange={(e) => patch(i, { label: e.target.value })} className={INPUT} />
+            </label>
+            <label className="block space-y-1">
+              <span className="text-[11px] text-muted">{t("sizeMeasureCm")}</span>
+              <input
+                value={r.measureCm}
+                onChange={(e) => patch(i, { measureCm: e.target.value })}
+                className={INPUT}
+                inputMode="decimal"
+              />
+            </label>
+          </div>
+          <div className="grid grid-cols-3 gap-2">
+            {SIZE_COLUMNS.map((col) => (
+              <label key={col} className="block space-y-1">
+                <span className="text-[11px] text-muted">{t(`sizeColumn.${col}`)}</span>
+                <input value={r[col]} onChange={(e) => patch(i, { [col]: e.target.value })} className={INPUT} />
+              </label>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => set("sizeRows", rows.filter((_, j) => j !== i))}
+            className="text-xs text-muted underline"
+          >
+            {t("removeSizeRow")}
+          </button>
+        </div>
+      ))}
+      {rows.length < MAX_SIZE_ROWS ? (
+        <button
+          type="button"
+          onClick={() =>
+            set("sizeRows", [...rows, { label: "", us: "", eu: "", uk: "", jp: "", cn: "", measureCm: "" }])
+          }
+          className="rounded-md border border-hairline px-3 py-2 text-sm"
+        >
+          {t("addSizeRow")}
+        </button>
+      ) : (
+        <p className="text-[11px] text-muted">{t("sizeRowsFull", { max: MAX_SIZE_ROWS })}</p>
+      )}
     </section>
   );
 }

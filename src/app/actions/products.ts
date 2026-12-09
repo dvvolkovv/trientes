@@ -269,6 +269,9 @@ export async function createProduct(
       // здесь — набранное в мастере при заведении паспорта пропало бы молча.
       brandWebsite: v.data.brandWebsite,
       socials: v.data.socials,
+      // Размерная сетка (слайс FB): её спрашивают на шаге характеристик мастера, и забудь
+      // её здесь — набранное при заведении паспорта пропало бы молча.
+      sizeChart: v.data.sizeChart ?? undefined,
     },
     select: { id: true, slug: true },
   });

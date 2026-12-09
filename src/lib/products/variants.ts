@@ -238,6 +238,11 @@ export type InheritableProduct = {
    */
   brandWebsite?: string | null;
   socials?: unknown;
+  /**
+   * Размерная сетка (слайс FB) — свойство модели, а не её размера: писать её в каждый
+   * вариант значило бы править тринадцать раз. Своя непустая сильнее.
+   */
+  sizeChart?: unknown;
 };
 
 const nonEmptyText = (v: string | null | undefined): boolean => Boolean(v && v.trim());
@@ -272,6 +277,7 @@ export function inheritProduct<T extends InheritableProduct>(
     originCountry: nonEmptyText(variant.originCountry) ? variant.originCountry : (parent.originCountry ?? null),
     brandWebsite: nonEmptyText(variant.brandWebsite) ? variant.brandWebsite : (parent.brandWebsite ?? null),
     socials: nonEmptyList(variant.socials) ? variant.socials : (parent.socials ?? null),
+    sizeChart: variant.sizeChart ?? parent.sizeChart ?? null,
   };
 }
 

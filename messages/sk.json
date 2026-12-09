@@ -192,7 +192,7 @@
     "reducedGranularity": "Obmedzené dáta — táto minca nie je na Binance, zobrazujeme denné sviečky",
     "ma": "MA",
     "ema": "EMA",
-    "bollinger": "Bollinger",
+    "bollinger": "Bollingerove pásma",
     "rsi": "RSI",
     "macd": "MACD",
     "high": "Max",
@@ -1364,7 +1364,7 @@
       "emptyMeansUnknown": "Prázdne znamená, že nevieme — nie nula.",
       "marksHint": "Značky sú v kóde: CE, UKCA a ostatné sú vlastné názvy a neprekladajú sa.",
       "languagesHint": "Jazyky označovania, ktoré krajina vyžaduje. Porovnáva sa s jazykom pasu.",
-      "unitHint": "Sústava jednotiek, v ktorej krajina číta hodnoty. Samotný prepočet príde v neskoršej časti.",
+      "unitHint": "Sústava, v ktorej krajina číta hodnoty. Údaje v pase zostávajú metrické; stránka zobrazí vedľa nich aj prepočítanú hodnotu. Hmotnosť a dĺžka sú v oboch imperiálnych sústavách rovnaké, objem však nie — americká tekutá unca je 29.57 ml, britská 28.41 ml.",
       "reviewHint": "Dátum, kedy pravidlá skontroloval právnik. Ak je prázdne — predajcovia uvidia poznámku 'neskontrolované'.",
       "noteHint": "Zobrazené predajcom tak, ako je, pod zoznamom toho, čo chýba.",
       "field": {
@@ -1384,7 +1384,8 @@
       },
       "unit": {
         "METRIC": "Metrická",
-        "IMPERIAL": "Imperiálna"
+        "US": "Americká (US customary)",
+        "UK": "Imperiálna (UK)"
       },
       "error": {
         "country_invalid": "Vyberte krajinu.",
@@ -4779,7 +4780,18 @@
       "GB": "GB",
       "m": "m",
       "year": "roky",
-      "lesson": "lekcie"
+      "lesson": "lekcie",
+      "cm": "cm",
+      "l": "l",
+      "mm": "mm",
+      "oz": "oz",
+      "lb": "lb",
+      "in": "in",
+      "ft": "ft",
+      "flozUs": "fl oz",
+      "flozUk": "fl oz",
+      "galUs": "gal",
+      "galUk": "gal"
     },
     "attrNotSet": "Neuvedené",
     "attrExtra": "Vaše vlastné vlastnosti",
@@ -5162,6 +5174,23 @@
       "mixedExpiry": "Predajcovia uvádzajú pre tento kód šarže rôzne dátumy exspirácie — riaďte sa dátumom na balení.",
       "expires": "Minimálna trvanlivosť do {date}",
       "expired": "Platnosť vypršala {date}"
+    },
+    "sizeChart": {
+      "heading": "Tabuľka veľkostí",
+      "label": "Na štítku",
+      "column": {
+        "us": "US",
+        "eu": "EU",
+        "uk": "UK",
+        "jp": "JP",
+        "cn": "CN"
+      },
+      "yours": "vaša",
+      "measure": "Meranie",
+      "note": "Tabuľka veľkostí je vlastná predajcovi: číslovanie sa líši medzi značkami a platforma neprevádza veľkosti jednej značky na inú.",
+      "noColumn": "Predajca neuviedol veľkosti pre vašu krajinu.",
+      "marked": "Stĺpec pre vašu krajinu je označený.",
+      "pickCountry": "Vyberte nižšie svoju krajinu a označíme váš stĺpec."
     }
   },
   "cabinetProducts": {
@@ -5210,7 +5239,9 @@
       "hsCode": "Kód HS",
       "originCountry": "Krajina pôvodu",
       "brandWebsite": "Web značky",
-      "socials": "Odkazy značky"
+      "socials": "Odkazy značky",
+      "sizeChart": "Tabuľka veľkostí",
+      "sizeMeasureLabel": "Názov merania"
     },
     "category": {
       "food": "Potraviny",
@@ -5300,7 +5331,10 @@
       "cert_invalid": "Skontrolujte polia certifikátu: značka „other“ potrebuje názov, dátum musí byť dátum a odkaz na register sa musí začínať na https://.",
       "socials_invalid": "Skontrolujte odkazy značky: adresa musí začínať na https:// a mať najviac 500 znakov.",
       "too_many_socials": "Príliš veľa odkazov značky.",
-      "socials_duplicate": "Tá istá adresa je uvedená dvakrát."
+      "socials_duplicate": "Tá istá adresa je uvedená dvakrát.",
+      "size_chart_invalid": "Skontrolujte tabuľku veľkostí: označenie veľkosti má najviac 24 znakov, meranie je číslo v centimetroch.",
+      "size_chart_too_many": "V tabuľke veľkostí je príliš veľa riadkov.",
+      "size_row_empty": "Riadok veľkosti je prázdny: vyplňte štítok a aspoň jeden stĺpec krajiny alebo meranie."
     },
     "info": {
       "gtin_free": "S týmto čiarovým kódom zatiaľ neexistuje žiadny pas — ste prví.",
@@ -6363,7 +6397,21 @@
       "heading": "Štítky balenia",
       "hint": "QR kódy pre balenie: jeden pre pas, jeden na šaržu — kupujúci, ktorý naskenuje balenie, uvidí, či bola jeho šarža stiahnutá z predaja.",
       "open": "Otvoriť štítky"
-    }
+    },
+    "sizeChartHint": "Pre oblečenie a obuv: napíšte, ako vaše veľkosti zodpovedajú US, EU, UK, JP a CN. Kupujúci vidia túto tabuľku, ako ju vyplníte — neprevádzame veľkosti jednej značky na veľkosti inej.",
+    "sizeMeasurePlaceholder": "Hrudník, dĺžka chodidla…",
+    "sizeLabel": "Na štítku",
+    "sizeMeasureCm": "Meranie, cm",
+    "sizeColumn": {
+      "us": "US",
+      "eu": "EU",
+      "uk": "UK",
+      "jp": "JP",
+      "cn": "CN"
+    },
+    "addSizeRow": "Pridať veľkosť",
+    "removeSizeRow": "Odstrániť túto veľkosť",
+    "sizeRowsFull": "Tabuľka pojme najviac {max} veľkostí."
   },
   "scanner": {
     "open": "Skenovať",
@@ -10470,10 +10518,11 @@
     "subtitle": "Svetový produktový pas je strojovo čitateľný. Verejné dáta nepotrebujú kľúč; vlastné dáta spoločnosti sa čítajú kľúčom vydaným v jej profile.",
     "public": {
       "title": "Verejné čítanie — bez kľúča",
-      "body": "Vyhľadávajte a čítajte produktové pasy: názov, značka, fotky, atribúty, dokumenty, záruka, obmedzenia, exportný blok, životný cyklus, varianty, priemerné hodnotenie a živé ponuky s cenami a miestami. Pas možno adresovať naším slugom, naším id alebo jeho čiarovým kódom.",
+      "body": "Vyhľadávajte a čítajte pasy: názov, značka, fotografie, atribúty, tabuľka veľkostí, dokumenty, záruka, obmedzenia, exportný blok, životný cyklus, varianty, priemerné hodnotenie a živé ponuky s cenami a miestami. Na pas možno odkazovať naším slugom, naším ID alebo jeho čiarovým kódom.",
       "limits": "Limit na adresu: {minute} požiadaviek za minútu a {hour} za hodinu. Každá odpoveď nesie hlavičky x-ratelimit-*; odmietnutie nesie retry-after. Ak naša cache vypadne, dvere nezamykáme — čítanie ďalej funguje.",
       "closed": "Čo nikdy nie je verejné: presné skladové počty (to je vlastný údaj predávajúceho a my sme ho neoverovali), mená ľudí, nákupné ceny, nákupné žiadosti a korešpondencia. Návrhy, pasy odstránené našimi moderátormi a pasy zlúčené do iného sa vôbec nezobrazujú — platí pre ne to isté pravidlo, ktoré ich skrýva z katalógu.",
-      "socials": "Odkazy na značku (web a profily na sociálnych sieťach) sú súčasťou pasu a v schema.org `sameAs`: sieť sa odvodzuje z domény, takže neznámy hostiteľ si ponechá vlastné meno. Sú len na čítanie — samotný pas sa cez API nezapisuje."
+      "socials": "Odkazy na značku (web a profily na sociálnych sieťach) sú súčasťou pasu a v schema.org `sameAs`: sieť sa odvodzuje z domény, takže neznámy hostiteľ si ponechá vlastné meno. Sú len na čítanie — samotný pas sa cez API nezapisuje.",
+      "units": "Hodnoty a tabuľka veľkostí sú v metrickej sústave, tak ako ich zadal predajca: imperiálna hodnota je na našich stránkach zobrazená vedľa metrickej a nie je súčasťou odpovede — váš systém vie, ktorý systém potrebuje."
     },
     "keys": {
       "title": "Vlastné dáta spoločnosti — s kľúčom",

@@ -39,7 +39,9 @@ export const BLOCK_FIELDS: Record<ProductBlock, readonly TrackedField[]> = {
     "socials",
   ],
   description: ["description", "usage", "ingredients"],
-  attributes: ["attributes"],
+  // Размерная сетка (FB) — такая же характеристика вещи, как состав и вес: доверена
+  // тому же, кому доверены характеристики.
+  attributes: ["attributes", "sizeChart"],
   media: ["photos", "videoUrl"],
   documents: ["documents"],
 };

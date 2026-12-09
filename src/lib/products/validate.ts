@@ -17,6 +17,7 @@ import { isCertMark } from "@/lib/country/marks";
 import { safeHttpUrl } from "@/lib/safe-url";
 import { isCountryCode, parseHsCode } from "@/lib/country/profile";
 import { parseProductSocials, type ProductSocial } from "@/lib/products/socials";
+import { parseSizeChart, type SizeChart } from "@/lib/products/size-chart";
 
 export const DOCUMENT_KINDS = ["certificate", "datasheet", "manual", "declaration", "other"] as const;
 export type DocumentKind = (typeof DOCUMENT_KINDS)[number];
@@ -72,6 +73,7 @@ export type ProductInput = {
   originCountry?: unknown;
   brandWebsite?: unknown;
   socials?: unknown;
+  sizeChart?: unknown;
 };
 
 export type ProductData = {
@@ -117,6 +119,11 @@ export type ProductData = {
    */
   brandWebsite: string | null;
   socials: ProductSocial[];
+  /**
+   * Размерная сетка (ТЗ WPP 17, слайс FB) — заявление продавца, а не наша таблица
+   * соответствия. Пусто — сетки нет; у занятия и услуги её не бывает вовсе.
+   */
+  sizeChart: SizeChart | null;
 };
 
 export type ValidationReason =
@@ -141,7 +148,10 @@ export type ValidationReason =
   | "cert_invalid"
   | "socials_invalid"
   | "too_many_socials"
-  | "socials_duplicate";
+  | "socials_duplicate"
+  | "size_chart_invalid"
+  | "size_chart_too_many"
+  | "size_row_empty";
 
 const MAX_NAME = 120;
 const MAX_SHORT = 120;
@@ -321,6 +331,11 @@ export function validateProductInput(
   const socials = parseProductSocials(input.socials);
   if (!socials.ok) return { ok: false, reason: socials.reason };
 
+  // Размерная сетка (слайс FB). Строка без единого соответствия отвергается вслух, а не
+  // выбрасывается молча: на экране она читалась бы как «соответствий нет».
+  const chart = parseSizeChart(input.sizeChart);
+  if (!chart.ok) return { ok: false, reason: chart.reason };
+
   return {
     ok: true,
     data: {
@@ -347,6 +362,9 @@ export function validateProductInput(
       originCountry: originRaw || null,
       brandWebsite: brandWebsiteRaw || null,
       socials: socials.value,
+      // У занятия и услуги размеров не бывает: сетка, присланная формой другого типа,
+      // не записывается (правило BI «обманка хуже отказа» с другой стороны).
+      sizeChart: kindRaw === "GOODS" ? chart.value : null,
     },
   };
 }
@@ -380,6 +398,8 @@ export const TRACKED_FIELDS = [
   // Ссылки бренда (слайс ET, ТЗ 23.2): утверждение о бренде, блок тот же `general`.
   "brandWebsite",
   "socials",
+  // Размерная сетка (слайс FB, ТЗ 17): характеристика вещи, блок `attributes`.
+  "sizeChart",
 ] as const;
 
 export type TrackedField = (typeof TRACKED_FIELDS)[number];

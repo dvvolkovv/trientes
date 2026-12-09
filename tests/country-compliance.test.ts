@@ -121,7 +121,7 @@ describe("rules changed", () => {
   };
 
   it("a note, the unit system and the review stamp are not requirements", () => {
-    expect(rulesChanged(base, { ...base, note: "hello", unitSystem: "IMPERIAL", reviewedOn: NOW })).toBe(false);
+    expect(rulesChanged(base, { ...base, note: "hello", unitSystem: "US", reviewedOn: NOW })).toBe(false);
   });
 
   it("a new mark, a new language and a changed minimum are", () => {

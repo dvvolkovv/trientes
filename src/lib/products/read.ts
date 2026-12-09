@@ -323,6 +323,9 @@ export async function readProductBySlug(slug: string) {
       // Ссылки бренда (ТЗ WPP 23.2, слайс ET): куда идти за брендом.
       brandWebsite: true,
       socials: true,
+      // Размерная сетка (ТЗ WPP 17, слайс FB) — заявление продавца о соответствии
+      // размеров; колонку покупателя узнаёт карточка по выбранной им стране.
+      sizeChart: true,
       exportClass: true,
       exportCodes: true,
       exportBannedCountries: true,
@@ -389,6 +392,8 @@ export async function readProductBySlug(slug: string) {
           documents: true,
           brandWebsite: true,
           socials: true,
+          // Сетка принадлежит модели: у футболки размера M сетка модели (слайс FB).
+          sizeChart: true,
         },
       },
       variants: {

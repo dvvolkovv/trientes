@@ -135,6 +135,15 @@ test.beforeAll(async () => {
         { network: "telegram", url: "https://t.me/brand_news_channel" },
         { network: "other", url: "https://brand.example/newsroom" },
       ] as never,
+      // Размерная сетка (слайс FB): раздел с пустым списком мерить бессмысленно — самое
+      // плотное его место это строка размера с пятью колонками стран и меркой.
+      sizeChart: {
+        measureLabel: "Обхват груди в самом широком месте",
+        rows: [
+          { label: "S", us: "6", eu: "36", uk: "8", jp: "9", cn: "160", measureCm: 92 },
+          { label: "M", us: "8", eu: "38", uk: "10", jp: "11", cn: "165", measureCm: 96 },
+        ],
+      } as never,
       createdByCompanyId: company.id,
     },
     select: { id: true },
