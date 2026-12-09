@@ -83,6 +83,10 @@ describe("validateOffer", () => {
       negotiateMinPrice: null,
       negotiateReplyHours: null,
       negotiateFromQty: null,
+      // Видимость остатка (слайс EX, ТЗ WPP раздел 7): умолчание — полоса «в наличии /
+      // нет в наличии», то есть ровно то, что прод показывал до слайса.
+      stockVisibility: "BANDS",
+      stockLowQty: null,
       },
     });
   });

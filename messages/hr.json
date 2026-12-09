@@ -5104,6 +5104,33 @@
       "cashback": "Povrat novca {percent}% tijekom akcije",
       "bulk": "Prodavatelj je spreman razgovarati o cijeloj preostaloj zalihi",
       "bulkAsk": "Upitati za cijelu zalihu"
+    },
+    "stock": {
+      "band": {
+        "in": "Na zalihi",
+        "low": "Preostalo još nekoliko komada",
+        "out": "Nema na zalihi"
+      },
+      "exact": "Preostalo: {qty} {unit}",
+      "sellerSays": "navodi prodavatelj",
+      "hidden": "Prodavatelj ne otkriva koliko je preostalo",
+      "unit": {
+        "pcs": "kom",
+        "pack": "pakiranja",
+        "set": "setova",
+        "kg": "kg",
+        "g": "g",
+        "l": "l",
+        "ml": "ml",
+        "m": "m",
+        "m2": "m²",
+        "hour": "h",
+        "service": "usl.",
+        "place": "lokacije",
+        "visit": "posjeti",
+        "license": "lic.",
+        "portion": "porcije"
+      }
     }
   },
   "cabinetProducts": {
@@ -6404,7 +6431,9 @@
       "from_qty_invalid": "Mješoviti način treba količinu od koje cijena postaje predmet pregovora.",
       "from_qty_unexpected": "Ta količina pripada samo mješovitom načinu.",
       "cashback_forbidden": "Vaša poslovna politika ne dopušta povrat novca na ponude.",
-      "cashback_out_of_range": "Vaša poslovna politika dopušta drukčiji raspon povrata novca — provjerite politiku prije promjene stope."
+      "cashback_out_of_range": "Vaša poslovna politika dopušta drukčiji raspon povrata novca — provjerite politiku prije promjene stope.",
+      "stock_visibility_invalid": "Odaberite jednu od tri opcije zaliha.",
+      "stock_low_invalid": "Unesite prag «preostalo još malo» kao broj ili ostavite prazno."
     },
     "unitsForKind": "Odgovara ovoj vrsti",
     "unitsAll": "Sve jedinice",
@@ -6524,6 +6553,25 @@
       "minPrice": "Minimalna cijena",
       "replyHours": "Odgovoriti u roku, sati",
       "note": "Minimum se ne prikazuje kupcima: ponuda ispod njega odbija se već pri upisu. Vrijeme odgovora je vaše obećanje — propušteni rok se prikazuje riječima i ne zatvara zahtjev."
+    },
+    "stock": {
+      "heading": "Što kupci vide o zalihama",
+      "BANDS": {
+        "name": "Na zalihi / nema na zalihi",
+        "hint": "Bez brojeva. Dodajte prag dolje kako bi se prikazalo i «preostalo još malo»."
+      },
+      "EXACT": {
+        "name": "Točna količina",
+        "hint": "Kupci vide koliko je preostalo na svakoj polici."
+      },
+      "HIDDEN": {
+        "name": "Ne otkrivati",
+        "hint": "Ni broj ni «nema na zalihi». Vaša cijena i mjesta ostaju na kartici."
+      },
+      "lowLabel": "Prag «preostalo još malo»",
+      "lowPlaceholder": "na primjer 5",
+      "lowNote": "Ostavite prazno i linija «preostalo još malo» uopće se neće prikazati.",
+      "note": "Ovo mijenja samo ono što kupci vide. Vaša blagajna, filter na karti i usklađivanje zaliha uvijek koriste stvaran broj."
     }
   },
   "warehouses": {
@@ -7365,7 +7413,7 @@
     "responsibleNeedScope": "Još nema što odabrati na ovoj osi.",
     "limitHeading": "Limit za odobrenje",
     "limitIntro": "Zahtjev iznad ovog iznosa šalje se vama na odobrenje umjesto dobavljaču. Njegovim odobravanjem šalje se narudžba.",
-    "limitAmount": "Limit",
+    "limitAmount": "Ograničenje",
     "limitCurrency": "Valuta",
     "limitHint": "Prazno polje uklanja limit; to nije nula. Zahtjev bez cijena ili u drugoj valuti uvijek treba vaše odobrenje — ne uspoređujemo ono što se ne može usporediti.",
     "seasonalityNote": "Prijedlozi se računaju iz vaših podataka: planirana promo akcija i trend prodaje posljednjeg mjeseca. Sezonalnost se ne računa — za to trebaju godine prodaje, a prijemnice ovdje stare su tek nekoliko tjedana.",
@@ -10546,7 +10594,9 @@
       "exportLicense": "Potrebna izvozna dozvola",
       "exportKyc": "Potrebna provjera identiteta kupca",
       "exportEndUse": "Potrebna izjava o krajnjoj uporabi",
-      "minAge": "Minimalna dob kupca: {value}"
+      "minAge": "Minimalna dob kupca: {value}",
+      "stockVisibility": "Zaliha prikazana kupcima: {value}",
+      "stockLow": "«Preostalo još malo» ispod {value}"
     },
     "form": {
       "name": "Naziv predloška",
@@ -10587,7 +10637,9 @@
       "categoriesHint": "Odabrati kategorije kataloga za koje je ovaj predložak zadan. Jedna kategorija pripada jednom predlošku.",
       "save": "Spremi predložak",
       "saving": "Spremanje…",
-      "cancel": "Odustani"
+      "cancel": "Odustani",
+      "stockHeading": "Vidljivost zalihe",
+      "stockLow": "Prag za «Preostalo još malo»"
     },
     "error": {
       "unauth": "Najprije se prijavite.",
@@ -10613,7 +10665,8 @@
       "warranty_invalid": "Jamstvo: cijeli broj mjeseci ili prazno.",
       "return_invalid": "Povrati: cijeli broj dana ili prazno.",
       "cancel_cutoff_invalid": "Besplatno otkazivanje: cijeli broj sati ili prazno.",
-      "failed": "Spremanje nije uspjelo."
+      "failed": "Spremanje nije uspjelo.",
+      "stock_visibility_invalid": "Odaberite što kupci vide o zalihi i postavite prag kao broj."
     },
     "archivedNote": "Arhivirano: više se ne nudi, a zadana postavka tvrtke i dodjele kategorija su uklonjene. Obnavljanje ih ne vraća — postavite ih ponovno ako su vam potrebne."
   },

@@ -16,6 +16,11 @@ import { parseTaxPercent } from "@/lib/tax/vat";
 import { parseSellScope } from "@/lib/export-control/rules";
 import { MAX_PROVIDER_CANCEL, parseReturns, parseWarranty } from "@/lib/products/warranty";
 import { parsePriceMode, type PriceMode, type PriceModeReason, type PriceTier } from "@/lib/products/price-modes";
+import {
+  parseStockVisibility,
+  type StockVisibility,
+  type StockVisibilityReason,
+} from "@/lib/products/stock-visibility";
 
 /**
  * Валюта цены — фиатная часть того же списка, что сайт уже умеет показывать. Второй
@@ -134,6 +139,11 @@ export type OfferInput = {
   negotiateMinPrice?: string;
   negotiateReplyHours?: string;
   negotiateFromQty?: string;
+  /// Что покупатель видит про остаток (ТЗ WPP раздел 7, слайс EX). Пусто — `BANDS`, то
+  /// есть прежнее поведение BC. Порог «мало» пустой означает, что полосы «мало» нет
+  /// вовсе, а не «мало это пять» (правило BD).
+  stockVisibility?: string | null;
+  stockLowQty?: string | null;
 };
 
 export type OfferValue = {
@@ -173,6 +183,10 @@ export type OfferValue = {
   negotiateMinPrice: number | null;
   negotiateReplyHours: number | null;
   negotiateFromQty: number | null;
+  /// Видимость остатка и порог «мало» (слайс EX). Видимость — только показ: касса,
+  /// фильтр карты и сверка остатков её не читают.
+  stockVisibility: StockVisibility;
+  stockLowQty: number | null;
 };
 
 export type OfferReason =
@@ -192,7 +206,8 @@ export type OfferReason =
   | "return_invalid"
   | CourseTermsReason
   | LiveReason
-  | PriceModeReason;
+  | PriceModeReason
+  | StockVisibilityReason;
 
 export function validateOffer(input: OfferInput): { ok: true; value: OfferValue } | { ok: false; reason: OfferReason } {
   const price = parseAmount(input.price);
@@ -288,6 +303,11 @@ export function validateOffer(input: OfferInput): { ok: true; value: OfferValue 
   });
   if (!priceMode.ok) return { ok: false, reason: priceMode.reason };
 
+  // Видимость остатка (слайс EX) — своим модулем: его читают форма, витрина, карточка
+  // покупателя, публичное API и разметка для поисковиков.
+  const stock = parseStockVisibility(input.stockVisibility, input.stockLowQty);
+  if (!stock.ok) return { ok: false, reason: stock.reason };
+
   return {
     ok: true,
     value: {
@@ -322,6 +342,8 @@ export function validateOffer(input: OfferInput): { ok: true; value: OfferValue 
       negotiateMinPrice: priceMode.value.negotiateMinPrice,
       negotiateReplyHours: priceMode.value.negotiateReplyHours,
       negotiateFromQty: priceMode.value.negotiateFromQty,
+      stockVisibility: stock.value.visibility,
+      stockLowQty: stock.value.lowQty,
     },
   };
 }

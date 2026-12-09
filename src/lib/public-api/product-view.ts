@@ -18,6 +18,7 @@ import { gs1DigitalLink } from "@/lib/public-api/gs1";
 import { hasPublicPrice, isPriceMode } from "@/lib/products/price-modes";
 import { asProductSocials } from "@/lib/products/socials";
 import { safeHttpUrl } from "@/lib/safe-url";
+import type { StockView } from "@/lib/products/stock-visibility";
 
 export type PublicPlace = {
   point_id: string | null;
@@ -27,6 +28,12 @@ export type PublicPlace = {
   lat: number | null;
   lon: number | null;
   in_stock: boolean | null;
+  /**
+   * Точное число — **только когда продавец его раскрыл** (`stock_visibility: "EXACT"`,
+   * ТЗ WPP раздел 7, слайс EX). Иначе `null`, и это не «ноль»: уровень видимости назван
+   * рядом, чтобы внешняя система отличала «не раскрывает» от «не считается».
+   */
+  stock_qty: number | null;
 };
 
 export type PublicOffer = {
@@ -45,7 +52,15 @@ export type PublicOffer = {
   currency: string;
   unit: string;
   cashback_percent: number | null;
+  /**
+   * Есть ли вообще. `null` — наличие у позиции не считается (услуга) **или** продавец
+   * его не раскрывает: различить эти два состояния даёт `stock_visibility` (слайс EX).
+   */
   in_stock: boolean | null;
+  /** `BANDS` | `EXACT` | `HIDDEN` — что продавец разрешил показывать. */
+  stock_visibility: string;
+  /** Сумма по полкам, если продавец раскрыл точное число; иначе `null`. */
+  stock_qty: number | null;
   sell_countries: string[];
   delivery_days: number | null;
   return_days: number | null;
@@ -233,6 +248,9 @@ type OfferSource = {
   unit: string;
   cashbackPercent: number | null;
   inStock: boolean | null;
+  /** Видимость остатка (слайс EX): наружу уходит числом только при `EXACT`. */
+  stock: StockView;
+  stockVisibility: string;
   sellCountries: string[];
   deliveryDays: number | null;
   returnDays: number | null;
@@ -258,6 +276,7 @@ type OfferSource = {
     countryCode: string | null;
     lat: number | null;
     lon: number | null;
+    stock: StockView;
     inStock: boolean | null;
   }[];
 };
@@ -354,7 +373,12 @@ export function publicProductView(input: {
       currency: o.currency,
       unit: o.unit,
       cashback_percent: o.cashbackPercent,
-      in_stock: o.inStock,
+      // Скрытый остаток наружу уходит как «не знаю»: `in_stock` молчит, а уровень
+      // видимости стоит рядом — внешняя система обязана отличать «не раскрывает» от
+      // «не считается» (слайс EX).
+      in_stock: o.stock.kind === "hidden" ? null : o.inStock,
+      stock_visibility: o.stockVisibility,
+      stock_qty: o.stock.kind === "exact" ? o.stock.qty : null,
       sell_countries: o.sellCountries,
       delivery_days: o.deliveryDays,
       // Выключатель публичности политики возврата — один на все места, где её видно
@@ -382,7 +406,8 @@ export function publicProductView(input: {
         country: pl.countryCode,
         lat: pl.lat,
         lon: pl.lon,
-        in_stock: pl.inStock,
+        in_stock: pl.stock.kind === "hidden" ? null : pl.inStock,
+        stock_qty: pl.stock.kind === "exact" ? pl.stock.qty : null,
       })),
     })),
     published_at: p.publishedAt ? p.publishedAt.toISOString() : null,
@@ -472,6 +497,11 @@ function singleOffer(view: PublicProduct, offer: PublicOffer): Record<string, un
   // «нет в наличии» было бы неправдой о занятии по записи.
   if (offer.in_stock === true) out.availability = "https://schema.org/InStock";
   else if (offer.in_stock === false) out.availability = "https://schema.org/OutOfStock";
+  // Точное число — только если продавец его раскрыл (слайс EX): скрытый остаток в
+  // разметке молчит так же, как молчит на карточке.
+  if (offer.stock_qty !== null) {
+    out.inventoryLevel = { "@type": "QuantitativeValue", value: offer.stock_qty, unitText: offer.unit };
+  }
   if (offer.sell_countries.length > 0) {
     out.eligibleRegion = offer.sell_countries.map((code) => ({ "@type": "Country", identifier: code }));
   }

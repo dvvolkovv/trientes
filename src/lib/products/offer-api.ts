@@ -53,6 +53,15 @@ export type OfferRow = {
   negotiateReplyHours: number | null;
   negotiateFromQty: unknown;
   priceTiers: readonly { minQty: unknown; price: unknown; discountPercent: unknown }[];
+  /**
+   * Видимость остатка и порог «мало» (слайс EX). Их API **меняет** — учётная система
+   * знает, сколько у неё на складе, и вправе решить, показывать число покупателю или
+   * нет, — но дотащить текущее значение до проверки всё равно обязан: `PUT` без этих
+   * полей не должен сбрасывать уровень к умолчанию (обещание «что не названо, не
+   * меняется»).
+   */
+  stockVisibility: string;
+  stockLowQty: unknown;
 };
 
 const num = (value: unknown): string => {
@@ -104,6 +113,8 @@ export function offerInputFromRow(row: OfferRow): OfferInput {
       price: num(t.price),
       discountPercent: num(t.discountPercent),
     })),
+    stockVisibility: row.stockVisibility,
+    stockLowQty: num(row.stockLowQty),
   };
 }
 
@@ -125,6 +136,8 @@ export const OFFER_API_FIELDS = [
   "sell_countries",
   "sell_channels",
   "share_sales_with_owner",
+  "stock_visibility",
+  "stock_low_qty",
   "sku",
   "status",
 ] as const;
@@ -196,6 +209,10 @@ export function parseOfferPatch(body: unknown): PatchOk | PatchFail {
   push(text("sale_rules", (v) => (offer.saleRules = v || null)));
   push(text("online_url", (v) => (offer.onlineUrl = v || null)));
   push(text("sku", (v) => (patch.sku = v || null)));
+  // Видимость остатка (слайс EX): негодный уровень отвергнет `validateOffer` своими
+  // словами — второго списка уровней здесь не заводим (правило BI).
+  push(text("stock_visibility", (v) => (offer.stockVisibility = v.toUpperCase() || "BANDS")));
+  push(text("stock_low_qty", (v) => (offer.stockLowQty = v)));
   if (errors.length > 0) return errors[0]!;
 
   if ("sell_countries" in raw) {
@@ -268,5 +285,9 @@ export function emptyOfferInput(): OfferInput {
     negotiateMinPrice: "",
     negotiateReplyHours: "",
     negotiateFromQty: "",
+    // Видимость остатка (слайс EX): умолчание — полоса «в наличии / нет», то есть ровно
+    // то, что прод показывал до слайса.
+    stockVisibility: "BANDS",
+    stockLowQty: "",
   };
 }

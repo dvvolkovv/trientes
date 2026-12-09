@@ -7,6 +7,7 @@ import { CARD_ACTION, CARD_HEADING, CARD_PANEL } from "@/lib/company-card-ui";
 import { PlaceMap } from "@/components/map/place-map";
 import { distanceParts, withDistance, type NearbyPlace } from "@/lib/products/nearby";
 import { countryName } from "@/lib/countries";
+import { StockLine } from "@/components/product/stock-line";
 
 /**
  * Блок 5 карточки покупателя (ТЗ WPP, раздел 10): «где есть рядом» — список и
@@ -77,9 +78,8 @@ export function Nearby({
                   })}
                 </span>
               ) : null}
-              {p.inStock === null ? null : (
-                <span className="text-muted">{p.inStock ? tw("inStock") : tw("outOfStock")}</span>
-              )}
+              {/* Наличие у этого места — числом или полосой, как разрешил продавец (EX). */}
+              <StockLine stock={p.stock} unit={p.unit} className="text-muted" tag="span" />
             </p>
             {p.pointId ? (
               <Link href={`/${locale}/crypto-map?point=${p.pointId}`} className={`${CARD_ACTION} mt-2`}>

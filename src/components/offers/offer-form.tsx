@@ -19,6 +19,8 @@ import {
   type PriceMode,
 } from "@/lib/products/price-modes";
 import { ADMIN_TILE_CHOICE } from "@/lib/admin-ui";
+import { STOCK_VISIBILITIES, type StockVisibility } from "@/lib/products/stock-visibility";
+import { isServiceUnit } from "@/lib/products/offers-rules";
 
 export type OfferInitial = {
   price: string;
@@ -72,6 +74,13 @@ export type OfferInitial = {
   negotiateMinPrice: string;
   negotiateReplyHours: string;
   negotiateFromQty: string;
+  /**
+   * Что покупатель видит про остаток (ТЗ WPP раздел 7, слайс EX). Умолчание — `BANDS`,
+   * то есть прежнее «в наличии / нет в наличии». Порог «мало» пустой означает, что
+   * полосы «мало» нет вовсе.
+   */
+  stockVisibility: string;
+  stockLowQty: string;
 };
 
 /**
@@ -171,6 +180,12 @@ export function OfferForm({
   const [returnDays, setReturnDays] = useState(initial.returnDays);
   const [returnPolicy, setReturnPolicy] = useState(initial.returnPolicy);
   const [providerCancel, setProviderCancel] = useState(initial.providerCancelTerms);
+  const [stockVisibility, setStockVisibility] = useState<StockVisibility>(
+    (STOCK_VISIBILITIES as readonly string[]).includes(initial.stockVisibility)
+      ? (initial.stockVisibility as StockVisibility)
+      : "BANDS",
+  );
+  const [stockLow, setStockLow] = useState(initial.stockLowQty);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
   const [pending, start] = useTransition();
@@ -714,6 +729,46 @@ export function OfferForm({
         ) : null}
       </div>
 
+      {/* Что покупатель видит про остаток (ТЗ WPP раздел 7, слайс EX). Блока нет у услуги,
+          занятия, абонемента и лицензии: наличия у них не считается вовсе, и настройка
+          показа была бы обманкой (правило BI). */}
+      {isServiceUnit(unit) ? null : (
+        <div className="space-y-2 rounded-md border border-hairline p-3">
+          <p className="text-[12.5px] font-semibold">{t("stock.heading")}</p>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            {STOCK_VISIBILITIES.map((v) => (
+              <button
+                key={v}
+                type="button"
+                aria-pressed={stockVisibility === v}
+                onClick={() => setStockVisibility(v)}
+                className={`${ADMIN_TILE_CHOICE} ${stockVisibility === v ? "border-accent bg-accent/10" : ""}`}
+              >
+                <span className="text-[13px] font-medium">{t(`stock.${v}.name`)}</span>
+                <span className="text-[11px] leading-snug text-muted">{t(`stock.${v}.hint`)}</span>
+              </button>
+            ))}
+          </div>
+          {/* Порог «мало» нужен только полосе: при точном числе и при скрытом остатке
+              полосы нет, и поле рядом с ними ничего не значило бы. Само число при этом
+              сохраняется — продавец переключит уровень обратно. */}
+          {stockVisibility === "BANDS" ? (
+            <label className="block space-y-1">
+              <span className={label}>{t("stock.lowLabel")}</span>
+              <input
+                value={stockLow}
+                onChange={(e) => setStockLow(e.target.value)}
+                inputMode="decimal"
+                placeholder={t("stock.lowPlaceholder")}
+                className={field}
+              />
+              <span className="block text-[11px] leading-snug text-muted">{t("stock.lowNote")}</span>
+            </label>
+          ) : null}
+          <p className="text-[11px] leading-snug text-muted">{t("stock.note")}</p>
+        </div>
+      )}
+
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
@@ -755,6 +810,10 @@ export function OfferForm({
                 negotiateMinPrice: allowsNegotiation(priceMode) ? minPrice : "",
                 negotiateReplyHours: allowsNegotiation(priceMode) ? replyHours : "",
                 negotiateFromQty: priceMode === "MIXED" ? fromQty : "",
+                // Видимость остатка (слайс EX). Порог отправляем всегда: он не пропадает
+                // от переключения уровня, иначе продавец терял бы своё число по пути.
+                stockVisibility,
+                stockLowQty: stockLow,
               }),
             )
           }

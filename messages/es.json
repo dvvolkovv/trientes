@@ -5104,6 +5104,33 @@
       "cashback": "Cashback del {percent}% durante la oferta",
       "bulk": "El vendedor está dispuesto a negociar todo el stock restante",
       "bulkAsk": "Preguntar por todo el stock"
+    },
+    "stock": {
+      "band": {
+        "in": "En stock",
+        "low": "Quedan pocas unidades",
+        "out": "Agotado"
+      },
+      "exact": "Quedan: {qty} {unit}",
+      "sellerSays": "según el vendedor",
+      "hidden": "El vendedor no revela cuánto queda",
+      "unit": {
+        "pcs": "uds",
+        "pack": "paquetes",
+        "set": "juegos",
+        "kg": "kg",
+        "g": "g",
+        "l": "l",
+        "ml": "ml",
+        "m": "m",
+        "m2": "m²",
+        "hour": "h",
+        "service": "svc",
+        "place": "plazas",
+        "visit": "visitas",
+        "license": "lic.",
+        "portion": "porciones"
+      }
     }
   },
   "cabinetProducts": {
@@ -6404,7 +6431,9 @@
       "from_qty_invalid": "El modo mixto requiere la cantidad a partir de la cual el precio pasa a ser negociable.",
       "from_qty_unexpected": "Esa cantidad corresponde solo al modo mixto.",
       "cashback_forbidden": "Su política empresarial no permite cashback en las ofertas.",
-      "cashback_out_of_range": "Su política empresarial permite un rango de cashback diferente — consulte la política antes de cambiar la tasa."
+      "cashback_out_of_range": "Su política empresarial permite un rango de cashback diferente — consulte la política antes de cambiar la tasa.",
+      "stock_visibility_invalid": "Elige una de las tres opciones de existencias.",
+      "stock_low_invalid": "Introduce el umbral de «quedan pocas» como un número, o déjalo vacío."
     },
     "unitsForKind": "Compatible con este tipo",
     "unitsAll": "Todas las unidades",
@@ -6524,6 +6553,25 @@
       "minPrice": "Precio mínimo",
       "replyHours": "Respuesta en, horas",
       "note": "El mínimo no se muestra a los compradores: una oferta por debajo de él se rechaza al teclearla. El tiempo de respuesta es tu promesa — uno incumplido se muestra en palabras y no cierra la solicitud."
+    },
+    "stock": {
+      "heading": "Lo que los compradores ven sobre las existencias",
+      "BANDS": {
+        "name": "Con existencias / Sin existencias",
+        "hint": "Sin números. Añade un umbral abajo para mostrar también «quedan pocas»."
+      },
+      "EXACT": {
+        "name": "Cantidad exacta",
+        "hint": "Los compradores ven cuánto queda en cada estantería."
+      },
+      "HIDDEN": {
+        "name": "No mostrar",
+        "hint": "Ni número ni «sin existencias». Tu precio y ubicaciones permanecen en la ficha."
+      },
+      "lowLabel": "Umbral de «quedan pocas»",
+      "lowPlaceholder": "por ejemplo 5",
+      "lowNote": "Déjalo vacío y no habrá ninguna línea de «quedan pocas».",
+      "note": "Esto solo cambia lo que ven los compradores. Tu caja, el filtro del mapa y la conciliación de existencias siempre usan el número real."
     }
   },
   "warehouses": {
@@ -10546,7 +10594,9 @@
       "exportLicense": "Se requiere licencia de exportación",
       "exportKyc": "Se requiere verificación de identidad del comprador",
       "exportEndUse": "Se requiere declaración de uso final",
-      "minAge": "Edad mínima del comprador: {value}"
+      "minAge": "Edad mínima del comprador: {value}",
+      "stockVisibility": "Stock mostrado a los compradores: {value}",
+      "stockLow": "«Quedan pocas unidades» por debajo de {value}"
     },
     "form": {
       "name": "Nombre de la plantilla",
@@ -10587,7 +10637,9 @@
       "categoriesHint": "Elige las categorías del catálogo para las que esta plantilla es la predeterminada. Una categoría pertenece a una sola plantilla.",
       "save": "Guardar plantilla",
       "saving": "Guardando…",
-      "cancel": "Cancelar"
+      "cancel": "Cancelar",
+      "stockHeading": "Visibilidad del stock",
+      "stockLow": "Umbral de «Quedan pocas unidades»"
     },
     "error": {
       "unauth": "Inicia sesión primero.",
@@ -10613,7 +10665,8 @@
       "warranty_invalid": "Garantía: un número entero de meses, o vacío.",
       "return_invalid": "Devoluciones: un número entero de días, o vacío.",
       "cancel_cutoff_invalid": "Cancelación gratuita: un número entero de horas, o vacío.",
-      "failed": "No se pudo guardar."
+      "failed": "No se pudo guardar.",
+      "stock_visibility_invalid": "Elige qué ven los compradores sobre el stock y establece el umbral como un número."
     },
     "archivedNote": "Archivado: ya no se ofrece, y se borraron sus asignaciones de predeterminado de la empresa y de categoría. Restaurarlo no las recupera — configúralas de nuevo si las necesitas."
   },

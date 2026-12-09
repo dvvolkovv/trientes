@@ -18,6 +18,11 @@
  * списка локалей из уборки AU).
  */
 import { SUPPORTED_LOCALES, type Locale } from "@/lib/locales";
+import {
+  STOCK_LOW_MAX,
+  STOCK_VISIBILITIES,
+  type StockVisibility,
+} from "@/lib/products/stock-visibility";
 import { isProductCategory } from "@/lib/products/categories";
 import { OFFER_CURRENCIES, CASHBACK_MIN, CASHBACK_MAX } from "@/lib/products/offers-rules";
 import {
@@ -75,6 +80,16 @@ export type PolicySettings = {
   /** Исходный язык паспорта (ТЗ 13.2 — только он: переводов в проекте нет, решение BB). */
   language?: Locale;
 
+  /**
+   * Умолчание видимости остатка у новых предложений (ТЗ WPP раздел 7, слайс EX). ES
+   * сознательно не завёл этого поля («у паспорта полей видимости нет вовсе»), потому что
+   * самой видимости в проекте не было; теперь она есть, и умолчание ей принадлежит.
+   * Предела тут нет: сколько своего товара раскрывать покупателю — дело продавца, а не
+   * производителя (в отличие от кэшбэка, который обещают деньгами).
+   */
+  stockVisibility?: StockVisibility;
+  stockLowQty?: number;
+
   /** Умолчания предложения: режим цены, валюта, срок ответа на торг (слайс ER). */
   priceMode?: PriceMode;
   currency?: string;
@@ -110,6 +125,7 @@ export type PolicyReason =
   | "export_age_invalid"
   | "country_overlap"
   | "language_invalid"
+  | "stock_visibility_invalid"
   | "price_mode_invalid"
   | "currency_invalid"
   | "reply_hours_invalid"
@@ -200,6 +216,17 @@ export function parsePolicy(input: PolicyInput):
     }
     s.language = String(raw.language) as Locale;
   }
+
+  // Видимость остатка (слайс EX): уровень и порог «мало» для новых предложений.
+  if (raw.stockVisibility !== undefined && raw.stockVisibility !== "") {
+    if (!(STOCK_VISIBILITIES as readonly string[]).includes(String(raw.stockVisibility))) {
+      return bad("stock_visibility_invalid");
+    }
+    s.stockVisibility = String(raw.stockVisibility) as StockVisibility;
+  }
+  const low = numOrNull(raw.stockLowQty, 0.01, STOCK_LOW_MAX);
+  if (low === "bad") return bad("stock_visibility_invalid");
+  if (low !== null) s.stockLowQty = low;
 
   if (raw.priceMode !== undefined && raw.priceMode !== "") {
     if (!isPriceMode(raw.priceMode)) return bad("price_mode_invalid");

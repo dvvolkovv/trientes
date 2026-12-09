@@ -5104,6 +5104,33 @@
       "cashback": "Cashback {percent}% pendant la promo",
       "bulk": "Le vendeur est prêt à discuter de tout le stock restant",
       "bulkAsk": "Demander l’ensemble du stock"
+    },
+    "stock": {
+      "band": {
+        "in": "En stock",
+        "low": "Plus que quelques exemplaires",
+        "out": "Rupture de stock"
+      },
+      "exact": "Restant: {qty} {unit}",
+      "sellerSays": "indiqué par le vendeur",
+      "hidden": "Le vendeur ne précise pas combien il en reste",
+      "unit": {
+        "pcs": "pièces",
+        "pack": "packs",
+        "set": "ensembles",
+        "kg": "kg",
+        "g": "g",
+        "l": "l",
+        "ml": "ml",
+        "m": "m",
+        "m2": "m²",
+        "hour": "h",
+        "service": "srv",
+        "place": "places",
+        "visit": "visites",
+        "license": "lic.",
+        "portion": "portions"
+      }
     }
   },
   "cabinetProducts": {
@@ -6404,7 +6431,9 @@
       "from_qty_invalid": "Le mode mixte nécessite la quantité à partir de laquelle le prix devient négociable.",
       "from_qty_unexpected": "Cette quantité concerne uniquement le mode mixte.",
       "cashback_forbidden": "Votre politique d'entreprise n'autorise pas le cashback sur les offres",
-      "cashback_out_of_range": "Votre politique d'entreprise autorise une autre plage de cashback — vérifiez la politique avant de modifier le taux"
+      "cashback_out_of_range": "Votre politique d'entreprise autorise une autre plage de cashback — vérifiez la politique avant de modifier le taux",
+      "stock_visibility_invalid": "Choisissez l’une des trois options de stock.",
+      "stock_low_invalid": "Saisissez le seuil « plus que quelques exemplaires » sous forme de nombre, ou laissez vide."
     },
     "unitsForKind": "Convient à ce type",
     "unitsAll": "Toutes les unités",
@@ -6524,6 +6553,25 @@
       "minPrice": "Prix minimum",
       "replyHours": "Répondre sous, heures",
       "note": "Le minimum n'est pas affiché aux acheteurs : une offre en dessous est refusée au fur et à mesure de la saisie. Le délai de réponse est votre engagement — un délai dépassé est indiqué en toutes lettres et ne clôt pas la demande."
+    },
+    "stock": {
+      "heading": "Ce que les acheteurs voient sur le stock",
+      "BANDS": {
+        "name": "En stock / en rupture",
+        "hint": "Pas de chiffres. Ajoutez un seuil ci-dessous pour afficher aussi « plus que quelques exemplaires »."
+      },
+      "EXACT": {
+        "name": "Quantité exacte",
+        "hint": "Les acheteurs voient combien il reste sur chaque rayon."
+      },
+      "HIDDEN": {
+        "name": "Ne pas divulguer",
+        "hint": "Ni chiffre ni « en rupture ». Votre prix et vos emplacements restent sur la fiche."
+      },
+      "lowLabel": "Seuil « plus que quelques exemplaires »",
+      "lowPlaceholder": "par exemple 5",
+      "lowNote": "Laissez vide et il n’y aura aucune ligne « plus que quelques exemplaires ».",
+      "note": "Cela ne change que ce que voient les acheteurs. Votre caisse, le filtre de la carte et le rapprochement de stock utilisent toujours le nombre réel."
     }
   },
   "warehouses": {
@@ -10546,7 +10594,9 @@
       "exportLicense": "Licence d'exportation requise",
       "exportKyc": "Vérification de l'identité de l'acheteur requise",
       "exportEndUse": "Déclaration d'utilisation finale requise",
-      "minAge": "Âge minimum de l'acheteur : {value}"
+      "minAge": "Âge minimum de l'acheteur : {value}",
+      "stockVisibility": "Stock affiché aux acheteurs : {value}",
+      "stockLow": "« Plus que quelques unités » en dessous de {value}"
     },
     "form": {
       "name": "Nom du modèle",
@@ -10587,7 +10637,9 @@
       "categoriesHint": "Choisissez les catégories du catalogue pour lesquelles ce modèle est celui par défaut. Une catégorie appartient à un seul modèle.",
       "save": "Enregistrer le modèle",
       "saving": "Enregistrement…",
-      "cancel": "Annuler"
+      "cancel": "Annuler",
+      "stockHeading": "Visibilité du stock",
+      "stockLow": "Seuil « Plus que quelques unités »"
     },
     "error": {
       "unauth": "Connectez-vous d'abord.",
@@ -10613,7 +10665,8 @@
       "warranty_invalid": "Garantie : un nombre entier de mois, ou vide.",
       "return_invalid": "Retours : un nombre entier de jours, ou vide.",
       "cancel_cutoff_invalid": "Annulation gratuite : un nombre entier d'heures, ou vide.",
-      "failed": "Impossible d'enregistrer."
+      "failed": "Impossible d'enregistrer.",
+      "stock_visibility_invalid": "Choisissez ce que les acheteurs voient sur le stock, et définissez le seuil comme un nombre."
     },
     "archivedNote": "Archivé : il n'est plus proposé et son paramètre par défaut d'entreprise ainsi que ses attributions de catégorie ont été effacés. Le restaurer ne les rétablit pas — définissez-les à nouveau si nécessaire."
   },

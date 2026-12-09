@@ -5104,6 +5104,33 @@
       "cashback": "Cashback {percent}% during the sale",
       "bulk": "The seller is ready to discuss the whole remaining stock",
       "bulkAsk": "Ask about the whole stock"
+    },
+    "stock": {
+      "band": {
+        "in": "In stock",
+        "low": "Only a few left",
+        "out": "Out of stock"
+      },
+      "exact": "Left: {qty} {unit}",
+      "sellerSays": "stated by the seller",
+      "hidden": "The seller does not disclose how much is left",
+      "unit": {
+        "pcs": "pcs",
+        "pack": "packs",
+        "set": "sets",
+        "kg": "kg",
+        "g": "g",
+        "l": "l",
+        "ml": "ml",
+        "m": "m",
+        "m2": "m²",
+        "hour": "h",
+        "service": "svc",
+        "place": "places",
+        "visit": "visits",
+        "license": "lic.",
+        "portion": "portions"
+      }
     }
   },
   "cabinetProducts": {
@@ -6404,7 +6431,9 @@
       "from_qty_invalid": "The mixed mode needs the quantity from which the price becomes negotiable.",
       "from_qty_unexpected": "That quantity belongs to the mixed mode only.",
       "cashback_forbidden": "Your business policy does not allow cashback on offers.",
-      "cashback_out_of_range": "Your business policy allows a different cashback range — check the policy before changing the rate."
+      "cashback_out_of_range": "Your business policy allows a different cashback range — check the policy before changing the rate.",
+      "stock_visibility_invalid": "Pick one of the three stock options.",
+      "stock_low_invalid": "Enter the «only a few left» threshold as a number, or leave it empty."
     },
     "unitsForKind": "Fits this type",
     "unitsAll": "All units",
@@ -6524,6 +6553,25 @@
       "minPrice": "Minimum price",
       "replyHours": "Reply within, hours",
       "note": "The minimum is not shown to buyers: an offer below it is declined as it is typed. The reply time is your promise — a missed one is shown in words and does not close the request."
+    },
+    "stock": {
+      "heading": "What buyers see about stock",
+      "BANDS": {
+        "name": "In stock / out of stock",
+        "hint": "No numbers. Add a threshold below to also show «only a few left»."
+      },
+      "EXACT": {
+        "name": "Exact quantity",
+        "hint": "Buyers see how much is left on each shelf."
+      },
+      "HIDDEN": {
+        "name": "Do not disclose",
+        "hint": "Neither number nor «out of stock». Your price and places stay on the card."
+      },
+      "lowLabel": "«Only a few left» threshold",
+      "lowPlaceholder": "for example 5",
+      "lowNote": "Leave empty and there is no «only a few left» line at all.",
+      "note": "This only changes what buyers see. Your till, the map filter and stock reconciliation always use the real number."
     }
   },
   "warehouses": {
@@ -10546,7 +10594,9 @@
       "exportLicense": "Export licence required",
       "exportKyc": "Buyer identity check required",
       "exportEndUse": "End-use statement required",
-      "minAge": "Minimum buyer age: {value}"
+      "minAge": "Minimum buyer age: {value}",
+      "stockVisibility": "Stock shown to buyers: {value}",
+      "stockLow": "«Only a few left» below {value}"
     },
     "form": {
       "name": "Template name",
@@ -10587,7 +10637,9 @@
       "categoriesHint": "Pick the catalogue categories this template is the default for. One category belongs to one template.",
       "save": "Save template",
       "saving": "Saving…",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "stockHeading": "Stock visibility",
+      "stockLow": "«Only a few left» threshold"
     },
     "error": {
       "unauth": "Sign in first.",
@@ -10613,7 +10665,8 @@
       "warranty_invalid": "Warranty: a whole number of months, or empty.",
       "return_invalid": "Returns: a whole number of days, or empty.",
       "cancel_cutoff_invalid": "Free cancellation: a whole number of hours, or empty.",
-      "failed": "Could not save."
+      "failed": "Could not save.",
+      "stock_visibility_invalid": "Pick what buyers see about stock, and set the threshold as a number."
     },
     "archivedNote": "Archived: it is no longer offered, and its company default and category assignments were cleared. Restoring does not bring them back — set them again if you need them."
   },

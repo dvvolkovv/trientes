@@ -5104,6 +5104,33 @@
       "cashback": "促销期间返现 {percent}%",
       "bulk": "卖家愿意商谈全部剩余库存",
       "bulkAsk": "询问全部库存"
+    },
+    "stock": {
+      "band": {
+        "in": "有货",
+        "low": "仅剩少量",
+        "out": "缺货"
+      },
+      "exact": "剩余: {qty} {unit}",
+      "sellerSays": "卖家说明",
+      "hidden": "卖家未披露剩余数量",
+      "unit": {
+        "pcs": "件",
+        "pack": "包",
+        "set": "套",
+        "kg": "千克",
+        "g": "克",
+        "l": "升",
+        "ml": "毫升",
+        "m": "米",
+        "m2": "平方米",
+        "hour": "小时",
+        "service": "服务",
+        "place": "名额",
+        "visit": "次",
+        "license": "许可",
+        "portion": "份"
+      }
     }
   },
   "cabinetProducts": {
@@ -6404,7 +6431,9 @@
       "from_qty_invalid": "混合模式需要填写从何数量起价格可议。",
       "from_qty_unexpected": "该数量字段仅适用于混合模式。",
       "cashback_forbidden": "您的业务政策不允许对报价提供返现。",
-      "cashback_out_of_range": "您的业务政策规定了不同的返现范围——在更改费率前请检查该政策。"
+      "cashback_out_of_range": "您的业务政策规定了不同的返现范围——在更改费率前请检查该政策。",
+      "stock_visibility_invalid": "请选择三种库存选项之一。",
+      "stock_low_invalid": "将“仅剩少量”的阈值填写为数字，或留空。"
     },
     "unitsForKind": "适用于此类型",
     "unitsAll": "所有单位",
@@ -6524,6 +6553,25 @@
       "minPrice": "最低价",
       "replyHours": "回复时限，小时",
       "note": "最低价对买家不可见：低于该价的出价在输入时即被拒绝。回复时限是你的承诺——超时将被文字标注，但不会自动关闭该请求。"
+    },
+    "stock": {
+      "heading": "买家能看到的库存信息",
+      "BANDS": {
+        "name": "有货 / 缺货",
+        "hint": "不显示数字。设置下方的阈值以同时显示«仅剩少量»。"
+      },
+      "EXACT": {
+        "name": "精确数量",
+        "hint": "买家会看到每个货架剩余多少。"
+      },
+      "HIDDEN": {
+        "name": "不披露",
+        "hint": "既不显示数量也不显示«无库存》。你的价格和位置仍显示在卡片上。"
+      },
+      "lowLabel": "«仅剩少量»阈值",
+      "lowPlaceholder": "例如 5",
+      "lowNote": "留空则不显示«仅剩少量»。",
+      "note": "这只影响买家看到的内容。你的收银、地图筛选和库存对账始终使用真实数量。"
     }
   },
   "warehouses": {
@@ -10546,7 +10594,9 @@
       "exportLicense": "需出口许可证",
       "exportKyc": "需核验买方身份",
       "exportEndUse": "需最终用途声明",
-      "minAge": "买方最低年龄：{value}"
+      "minAge": "买方最低年龄：{value}",
+      "stockVisibility": "向买家显示的库存：{value}",
+      "stockLow": "低于 {value} 显示«仅剩少量»"
     },
     "form": {
       "name": "模板名称",
@@ -10587,7 +10637,9 @@
       "categoriesHint": "选择此模板作为默认项的目录类别。每个类别仅属于一个模板。",
       "save": "保存模板",
       "saving": "正在保存…",
-      "cancel": "取消"
+      "cancel": "取消",
+      "stockHeading": "库存可见性",
+      "stockLow": "«仅剩少量»阈值"
     },
     "error": {
       "unauth": "请先登录.",
@@ -10613,7 +10665,8 @@
       "warranty_invalid": "保修：以月为单位的整数，或留空。",
       "return_invalid": "退货：以天为单位的整数，或留空。",
       "cancel_cutoff_invalid": "免费取消：以小时为单位的整数，或留空。",
-      "failed": "无法保存。"
+      "failed": "无法保存。",
+      "stock_visibility_invalid": "选择买家看到的库存信息，并将阈值设置为数字。"
     },
     "archivedNote": "已归档：它已不再提供，其公司的默认设置和类别分配已被清除。恢复不会恢复它们 — 如果需要，请重新设置。"
   },

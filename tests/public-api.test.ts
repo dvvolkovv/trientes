@@ -70,6 +70,9 @@ function offer(over: Partial<Parameters<typeof publicProductView>[0]["offers"][n
     unit: "pcs",
     cashbackPercent: 3,
     inStock: true,
+    // Видимость остатка (слайс EX): умолчание фикстуры — полоса, как у живых предложений.
+    stock: { kind: "band" as const, band: "in" as const },
+    stockVisibility: "BANDS" as const,
     sellCountries: ["AT"],
     deliveryDays: 3,
     returnDays: 30,
@@ -87,6 +90,7 @@ function offer(over: Partial<Parameters<typeof publicProductView>[0]["offers"][n
         lat: 48.2,
         lon: 16.37,
         inStock: true,
+        stock: { kind: "band" as const, band: "in" as const },
       },
     ],
     ...over,

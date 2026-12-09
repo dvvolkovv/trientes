@@ -7,6 +7,7 @@
  */
 import { haversineMeters } from "@/lib/route-geometry";
 import type { SellerOffer } from "@/lib/products/offers-read";
+import { mergeStockViews, type StockView } from "@/lib/products/stock-visibility";
 
 export type NearbyPlace = {
   key: string;
@@ -18,6 +19,10 @@ export type NearbyPlace = {
   lon: number;
   /** Наличие, а не число (решение BC). У услуги — `null`: полки у неё нет. */
   inStock: boolean | null;
+  /** То же наличие словами продавца (слайс EX): число, полоса или «не раскрывает». */
+  stock: StockView;
+  /** Единица предложения: точное число без неё читается как «осталось 7» неизвестно чего. */
+  unit: string;
   sellerId: string;
   sellerName: string;
   /** Расстояние от покупателя; `null`, пока он не дал разрешения. */
@@ -41,6 +46,7 @@ export function nearbyPlaces(offers: SellerOffer[]): NearbyPlace[] {
       const prev = byKey.get(key);
       if (prev) {
         if (place.inStock === true) prev.inStock = true;
+        prev.stock = mergeStockViews(prev.stock, place.stock);
         continue;
       }
       byKey.set(key, {
@@ -52,6 +58,8 @@ export function nearbyPlaces(offers: SellerOffer[]): NearbyPlace[] {
         lat: place.lat,
         lon: place.lon,
         inStock: place.inStock,
+        stock: place.stock,
+        unit: offer.unit,
         sellerId: offer.companyId,
         sellerName: offer.companyName,
         meters: null,

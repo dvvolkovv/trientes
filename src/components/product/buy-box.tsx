@@ -4,6 +4,8 @@ import type { AcceptedCoin } from "@/lib/crypto-map";
 import { CARD_ACTION_PRIMARY, CARD_HEADING, CARD_PANEL } from "@/lib/company-card-ui";
 import type { PrimaryAction } from "@/lib/products/buy-box";
 import type { PriceView } from "@/lib/products/price-modes";
+import type { StockView } from "@/lib/products/stock-visibility";
+import { StockLine } from "@/components/product/stock-line";
 
 /**
  * Блок 3 и блок 4 карточки покупателя (ТЗ WPP, раздел 10): цена с кэшбэком и монетами
@@ -31,6 +33,12 @@ export type BuyBoxOffer = {
    * рядом стоит прежняя: уценка без прежней цены ничего не говорит.
    */
   sale?: { discountPercent: number | null; priceBefore: number; urgent: boolean; endsAt: Date } | null;
+  /**
+   * Наличие так, как его разрешил показать продавец (ТЗ WPP раздел 7, слайс EX). Тот же
+   * компонент, что в «Где взять» и на витрине: вторая сборка той же строки разошлась бы
+   * с первой (урок BX).
+   */
+  stock?: StockView;
 };
 
 export async function BuyBox({
@@ -103,6 +111,7 @@ export async function BuyBox({
               {t("whereToBuy.cashback", { percent: offer.cashbackPercent })}
             </p>
           ) : null}
+          {offer.stock ? <StockLine stock={offer.stock} unit={offer.unit} className="mt-1 text-[13px] text-muted" /> : null}
           <p className="mt-1 text-[13px] text-muted">
             {t("buy.seller")}{" "}
             <Link href={`/${locale}/companies/${offer.companyId}`} className="text-foreground hover:text-accent">

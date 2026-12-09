@@ -34,6 +34,9 @@ export type ExportSource = {
     taxPercent: string | null;
     saleRules: string | null;
     onlineUrl: string | null;
+    /** Видимость остатка и порог «мало» (слайс EX): формат один в обе стороны. */
+    stockVisibility: string;
+    stockLowQty: string | null;
   } | null;
 };
 
@@ -71,6 +74,9 @@ export function exportRow(src: ExportSource, opts: ExportOptions): Record<Import
     tax_percent: money?.taxPercent ?? "",
     sale_rules: offer?.saleRules ?? "",
     online_url: offer?.onlineUrl ?? "",
+    // Видимость остатка — не деньги: её видит каждый, кто видит паспорт в кабинете.
+    stock_visibility: offer?.stockVisibility ?? "",
+    stock_low_qty: offer?.stockLowQty ?? "",
   };
 }
 

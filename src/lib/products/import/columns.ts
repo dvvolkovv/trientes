@@ -32,6 +32,10 @@ export const IMPORT_COLUMNS = [
   "tax_percent",
   "sale_rules",
   "online_url",
+  // Видимость остатка (ТЗ WPP раздел 7, слайс EX). Деньгами не являются: остаток видит
+  // каждый, кто видит паспорт в кабинете, — поэтому в `PRICE_COLUMNS` их нет.
+  "stock_visibility",
+  "stock_low_qty",
 ] as const;
 
 export type ImportColumn = (typeof IMPORT_COLUMNS)[number];

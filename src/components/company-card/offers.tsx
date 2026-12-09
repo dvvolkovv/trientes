@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 import { CARD_HEADING, CARD_PANEL } from "@/lib/company-card-ui";
 import type { ShowcaseOffer } from "@/lib/products/offers-read";
+import { StockLine } from "@/components/product/stock-line";
 
 /**
  * Витрина товаров и услуг (слайс BC, вид — BY). Одна на две поверхности: страницу
@@ -78,9 +79,8 @@ export function CardOffers({
                   </span>
                 ) : null}
               </div>
-              {r.inStock === null ? null : (
-                <div className="mt-1 text-[11.5px] text-muted">{r.inStock ? t("inStock") : t("outOfStock")}</div>
-              )}
+              {/* Наличие словами продавца (слайс EX) — то же правило, что в «где взять». */}
+              <StockLine stock={r.stock} unit={r.unit} className="mt-1 text-[11.5px] text-muted" />
             </div>
           </Link>
         </li>

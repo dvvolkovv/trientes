@@ -57,5 +57,9 @@ export function emptyOfferInitial(args: { kind: string; policy?: PolicySettings 
     negotiateMinPrice: "",
     negotiateReplyHours: num(p.negotiateReplyHours),
     negotiateFromQty: "",
+    // Видимость остатка (слайс EX): умолчание политики, иначе прежняя полоса «в наличии /
+    // нет в наличии» — ровно то, что прод показывал до слайса.
+    stockVisibility: p.stockVisibility ?? "BANDS",
+    stockLowQty: num(p.stockLowQty),
   };
 }

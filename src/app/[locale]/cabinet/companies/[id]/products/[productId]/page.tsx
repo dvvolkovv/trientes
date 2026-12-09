@@ -796,6 +796,10 @@ export default async function CompanyProductEditor({
                 price: tier.price === null ? "" : String(tier.price),
                 discountPercent: tier.discountPercent === null ? "" : String(tier.discountPercent),
               })),
+              // Видимость остатка (слайс EX, ТЗ WPP раздел 7). Умолчание — полоса «в
+              // наличии / нет», то есть прежнее поведение BC.
+              stockVisibility: offer?.stockVisibility ?? "BANDS",
+              stockLowQty: offer?.stockLowQty === null || offer === null ? "" : String(offer.stockLowQty),
               negotiateMinPrice:
                 offer?.negotiateMinPrice === null || offer === null ? "" : String(offer.negotiateMinPrice),
               negotiateReplyHours:
@@ -1412,6 +1416,9 @@ async function ProductWizardScreen({
                     price: tier.price === null ? "" : String(tier.price),
                     discountPercent: tier.discountPercent === null ? "" : String(tier.discountPercent),
                   })),
+                  // Видимость остатка (слайс EX): мастер правит её той же формой.
+                  stockVisibility: offer.stockVisibility,
+                  stockLowQty: offer.stockLowQty === null ? "" : String(offer.stockLowQty),
                   negotiateMinPrice: offer.negotiateMinPrice === null ? "" : String(offer.negotiateMinPrice),
                   negotiateReplyHours:
                     offer.negotiateReplyHours === null ? "" : String(offer.negotiateReplyHours),

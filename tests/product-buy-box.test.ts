@@ -22,6 +22,8 @@ function offer(part: Partial<SellerOffer> & { companyId: string }): SellerOffer 
     returnDays: null,
     showReturns: true,
     inStock: true,
+    stock: { kind: "band", band: "in" },
+    stockVisibility: "BANDS",
     places: [],
     payLinkLive: false,
     acceptsCrypto: false,
@@ -37,6 +39,7 @@ const place = (p: Partial<SellerOffer["places"][number]> = {}) => ({
   lat: 50.08,
   lon: 14.42,
   inStock: true,
+  stock: { kind: "band", band: "in" } as SellerOffer["places"][number]["stock"],
   ...p,
 });
 

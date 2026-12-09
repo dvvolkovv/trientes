@@ -4,6 +4,7 @@ import type { WhereToBuy as WhereToBuyData } from "@/lib/products/offers-read";
 import { readProductPromos } from "@/lib/promos/read";
 import { countryName } from "@/lib/countries";
 import { CountrySwitch } from "@/components/product/country-switch";
+import { StockLine } from "@/components/product/stock-line";
 import { PriceAsk } from "@/components/product/price-ask";
 import { auth } from "@/auth";
 import { allowsBuyerPrice, canAskPrice } from "@/lib/products/price-modes";
@@ -170,13 +171,10 @@ export async function WhereToBuy({
                         {o.sale.bulkDeal ? <span className="text-muted">{tSale("bulk")}</span> : null}
                       </div>
                     ) : null}
-                    {/* У услуги наличия нет вовсе (`null`), и строки о нём тоже:
-                        «нет в наличии» у занятия по записи — неправда. */}
-                    {o.inStock === null ? null : (
-                      <div className="text-[12px] text-muted mt-0.5">
-                        {o.inStock ? t("inStock") : t("outOfStock")}
-                      </div>
-                    )}
+                    {/* Наличие так, как его разрешил показать продавец (слайс EX): число,
+                        полоса или «не раскрывает». У услуги строки нет вовсе: «нет в
+                        наличии» у занятия по записи — неправда. */}
+                    <StockLine stock={o.stock} unit={o.unit} />
                     {/* Ступени по объёму (ТЗ 19.1): таблица, а не одна цена — обещание
                         «возьмёшь больше — дешевле» читается только списком. */}
                     {o.priceTiers.length > 0 ? (

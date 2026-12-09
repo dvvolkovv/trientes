@@ -58,6 +58,10 @@ const OFFER_SELECT = {
   negotiateReplyHours: true,
   negotiateFromQty: true,
   priceTiers: { select: { minQty: true, price: true, discountPercent: true } },
+  // Видимость остатка (слайс EX): её API меняет, и прежнее значение обязано дойти до
+  // проверки — `PUT` без этих полей уровень не сбрасывает.
+  stockVisibility: true,
+  stockLowQty: true,
 } as const;
 
 const BODY_MAX = 64 * 1024;

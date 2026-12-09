@@ -215,6 +215,10 @@ export async function writeOffer(input: {
     negotiateReplyHours: v.value.negotiateReplyHours,
     negotiateFromQty:
       v.value.negotiateFromQty === null ? null : new Prisma.Decimal(v.value.negotiateFromQty),
+    // Что покупатель видит про остаток (ТЗ WPP раздел 7, слайс EX). Только показ: касса,
+    // фильтр карты и сверка остатков это поле не читают.
+    stockVisibility: v.value.stockVisibility,
+    stockLowQty: v.value.stockLowQty === null ? null : new Prisma.Decimal(v.value.stockLowQty),
     // Артикул учётной системы (слайс DU). `undefined` не затирает прежний: частичная
     // запись EN не должна стирать то, чего внешняя система не назвала.
     ...(input.sku === undefined ? {} : { sku: input.sku }),

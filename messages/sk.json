@@ -5104,6 +5104,33 @@
       "cashback": "Cashback {percent}% počas akcie",
       "bulk": "Predávajúci je pripravený rokovať o celom zvyšnom sklade",
       "bulkAsk": "Opýtať sa na celý sklad"
+    },
+    "stock": {
+      "band": {
+        "in": "Skladom",
+        "low": "Len pár kusov",
+        "out": "Vypredané"
+      },
+      "exact": "Zostáva: {qty} {unit}",
+      "sellerSays": "uvádza predávajúci",
+      "hidden": "Predávajúci neuvádza, koľko zostáva",
+      "unit": {
+        "pcs": "ks",
+        "pack": "balenia",
+        "set": "sady",
+        "kg": "kg",
+        "g": "g",
+        "l": "l",
+        "ml": "ml",
+        "m": "m",
+        "m2": "m²",
+        "hour": "h",
+        "service": "služby",
+        "place": "miesta",
+        "visit": "návštevy",
+        "license": "lic.",
+        "portion": "porcie"
+      }
     }
   },
   "cabinetProducts": {
@@ -6404,7 +6431,9 @@
       "from_qty_invalid": "Zmiešaný režim potrebuje množstvo, od ktorého sa cena stáva vyjednávateľnou.",
       "from_qty_unexpected": "To množstvo patrí len k zmiešanému režimu.",
       "cashback_forbidden": "Vaša firemná politika nepovoľuje cashback pri ponukách",
-      "cashback_out_of_range": "Vaša firemná politika povoľuje iné rozpätie cashbacku — pred zmenou sadzby skontrolujte politiku"
+      "cashback_out_of_range": "Vaša firemná politika povoľuje iné rozpätie cashbacku — pred zmenou sadzby skontrolujte politiku",
+      "stock_visibility_invalid": "Vyberte jednu z troch možností zobrazenia zásob.",
+      "stock_low_invalid": "Zadajte «only a few left» prah ako číslo, alebo ho nechajte prázdny."
     },
     "unitsForKind": "Hodí sa pre tento typ",
     "unitsAll": "Všetky jednotky",
@@ -6524,6 +6553,25 @@
       "minPrice": "Minimálna cena",
       "replyHours": "Odpovedať do, hodín",
       "note": "Minimum sa kupujúcim nezobrazuje: ponuka pod ním je odmietnutá už pri písaní. Čas na odpoveď je váš prísľub — jeho zmeškanie sa zobrazí slovne a žiadosť neuzavrie."
+    },
+    "stock": {
+      "heading": "Čo kupujúci vidia o zásobách",
+      "BANDS": {
+        "name": "Skladom / vypredané",
+        "hint": "Bez čísel. Nižšie pridajte prah, aby sa zobrazilo aj «zostáva len pár»."
+      },
+      "EXACT": {
+        "name": "Presné množstvo",
+        "hint": "Kupujúci vidia, koľko zostáva na každej polici."
+      },
+      "HIDDEN": {
+        "name": "Nezverejňovať",
+        "hint": "Ani číslo, ani «vypredané». Vaša cena a miesta zostanú na karte."
+      },
+      "lowLabel": "Prah pre «zostáva len pár»",
+      "lowPlaceholder": "napríklad 5",
+      "lowNote": "Nechajte prázdne a riadok «zostáva len pár» sa vôbec nezobrazí.",
+      "note": "Toto mení len to, čo vidia kupujúci. Vaša pokladňa, filter mapy a zosúladenie zásob vždy používajú skutočné číslo."
     }
   },
   "warehouses": {
@@ -10546,7 +10594,9 @@
       "exportLicense": "Vyžaduje sa vývozná licencia",
       "exportKyc": "Vyžaduje sa overenie identity kupujúceho",
       "exportEndUse": "Vyžaduje sa vyhlásenie o konečnom použití",
-      "minAge": "Minimálny vek kupujúceho: {value}"
+      "minAge": "Minimálny vek kupujúceho: {value}",
+      "stockVisibility": "Zobrazenie zásob pre kupujúcich: {value}",
+      "stockLow": "«Už len pár kusov» pod {value}"
     },
     "form": {
       "name": "Názov šablóny",
@@ -10587,7 +10637,9 @@
       "categoriesHint": "Vyberte kategórie katalógu, pre ktoré je táto šablóna predvolená. Jedna kategória patrí k jednej šablóne.",
       "save": "Uložiť šablónu",
       "saving": "Ukladá sa…",
-      "cancel": "Zrušiť"
+      "cancel": "Zrušiť",
+      "stockHeading": "Viditeľnosť zásob",
+      "stockLow": "Prah pre «Už len pár kusov»"
     },
     "error": {
       "unauth": "Najprv sa prihláste.",
@@ -10613,7 +10665,8 @@
       "warranty_invalid": "Záruka: celé číslo mesiacov alebo prázdne.",
       "return_invalid": "Vrátenie: celé číslo dní alebo prázdne.",
       "cancel_cutoff_invalid": "Bezplatné zrušenie: celé číslo hodín alebo prázdne.",
-      "failed": "Nepodarilo sa uložiť."
+      "failed": "Nepodarilo sa uložiť.",
+      "stock_visibility_invalid": "Vyberte, čo kupujúci uvidia o zásobách, a nastavte prah ako číslo."
     },
     "archivedNote": "Archivované: už sa neponúka a jeho firemné predvolené nastavenie a priradenia kategórií boli vymazané. Obnovenie ich nevráti — nastavte ich znova, ak ich potrebujete."
   },

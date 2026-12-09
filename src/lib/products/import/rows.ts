@@ -10,6 +10,10 @@
  */
 import { parseGtin } from "@/lib/products/gtin";
 import { kindSpec } from "@/lib/products/kinds";
+import {
+  parseStockVisibility,
+  type StockVisibilityValue,
+} from "@/lib/products/stock-visibility";
 import { validateOffer, type OfferValue } from "@/lib/products/offers-rules";
 import { validateProductInput, type ProductData, type ProductInput } from "@/lib/products/validate";
 import { decodeAttributes, type ImportColumn } from "@/lib/products/import/columns";
@@ -29,6 +33,12 @@ export type ReadRow = {
   /** Предложение — только когда в строке названа цена. */
   offer: OfferValue | null;
   offerError: string | null;
+  /**
+   * Видимость остатка (слайс EX) — **только когда она названа в файле**. Иначе `null`, и
+   * применение её не трогает: «что не названо, не меняется» (обещание EN), иначе файл с
+   * ценами тихо раскрывал бы остаток или прятал его.
+   */
+  stock: StockVisibilityValue | null;
   /** Отказ, при котором строка не годится ни на что. */
   hardError: string | null;
 };
@@ -47,7 +57,15 @@ export function parseSku(raw: string): string | null {
 }
 
 function emptyFail(keys: RowKeys, reason: string): ReadRow {
-  return { keys, product: {}, productError: reason, offer: null, offerError: null, hardError: reason };
+  return {
+    keys,
+    product: {},
+    productError: reason,
+    offer: null,
+    offerError: null,
+    stock: null,
+    hardError: reason,
+  };
 }
 
 export function readRow(rec: Record<ImportColumn, string>): ReadRow {
@@ -95,6 +113,14 @@ export function readRow(rec: Record<ImportColumn, string>): ReadRow {
 
   let offer: OfferValue | null = null;
   let offerError: string | null = null;
+  // Видимость остатка названа, только если непуста хоть одна её ячейка.
+  let stock: StockVisibilityValue | null = null;
+  const stockNamed = Boolean(rec.stock_visibility.trim() || rec.stock_low_qty.trim());
+  if (stockNamed) {
+    const parsed = parseStockVisibility(rec.stock_visibility, rec.stock_low_qty);
+    if (parsed.ok) stock = parsed.value;
+    else offerError = parsed.reason;
+  }
   if (rec.price.trim()) {
     // Валюту при цене спрашиваем явно: подставить свою значило бы назначить продавцу
     // валюту, в которой он не торгует (решение BC «цена в валюту сайта не пересчитывается»).
@@ -123,6 +149,7 @@ export function readRow(rec: Record<ImportColumn, string>): ReadRow {
     productError,
     offer,
     offerError,
+    stock,
     // Негодная цена роняет строку целиком: применить её без цены значило бы выставить
     // позицию, которую продавец собирался продавать за названные деньги.
     hardError: offerError,

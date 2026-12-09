@@ -15,11 +15,15 @@ export function PolicySummary({ settings, empty }: { settings: PolicySettings; e
   const t = useTranslations("cabinetPolicies.field");
   const ta = useTranslations("cabinetProducts.access.mode");
   const to = useTranslations("offers.mode");
+  const tst = useTranslations("offers.stock");
   const lines: string[] = [];
 
   if (settings.sellerAccess) lines.push(t("sellerAccess", { value: ta(`${settings.sellerAccess}.label`) }));
   if (settings.priceMode) lines.push(t("priceMode", { value: to(`${settings.priceMode}.name`) }));
   if (settings.currency) lines.push(t("currency", { value: settings.currency }));
+  // Видимость остатка (слайс EX): уровень словами, порог числом.
+  if (settings.stockVisibility) lines.push(t("stockVisibility", { value: tst(`${settings.stockVisibility}.name`) }));
+  if (settings.stockLowQty !== undefined) lines.push(t("stockLow", { value: settings.stockLowQty }));
   if (settings.negotiateReplyHours !== undefined) {
     lines.push(t("replyHours", { value: settings.negotiateReplyHours }));
   }

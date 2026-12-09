@@ -18,6 +18,7 @@ import {
 } from "@/lib/products/offers-rules";
 import { formatOf, showsPhysicalPlaces } from "@/lib/products/formats";
 import { parseVariantValues } from "@/lib/products/variants";
+import { stockView, type StockView, type StockVisibility } from "@/lib/products/stock-visibility";
 import { readCategoryRates, readCompanyRates } from "@/lib/loyalty/read";
 import { effectiveCashback, type CashbackSource } from "@/lib/loyalty/rates";
 import { applySale } from "@/lib/promos/offer-sale";
@@ -47,6 +48,12 @@ export type SellerPlace = {
    * по записи «кончиться на складе» не может, и «нет в наличии» было бы неправдой.
    */
   inStock: boolean | null;
+  /**
+   * То же наличие словами продавца (ТЗ WPP раздел 7, слайс EX): точное число, полоса
+   * «есть / мало / нет» или «не раскрывает». `inStock` рядом остаётся **фактом** — по
+   * нему отбираются места и работают фильтры, а `stock` это только показ.
+   */
+  stock: StockView;
 };
 
 export type SellerOffer = {
@@ -112,6 +119,14 @@ export type SellerOffer = {
   sellsHere: boolean;
   /** Хоть где-то на полке есть. У услуги — `null`: полки у неё нет по построению. */
   inStock: boolean | null;
+  /**
+   * Наличие так, как его разрешил показать продавец (слайс EX). При точном числе здесь
+   * сумма по тем же полкам, что в `places`: у онлайн-продавца место одно, и строка без
+   * числа выглядела бы недоделкой.
+   */
+  stock: StockView;
+  /** Уровень видимости — чтобы экран мог объяснить, почему числа нет. */
+  stockVisibility: StockVisibility;
   places: SellerPlace[];
   /**
    * Чем у этого продавца можно заплатить (блок 3 карточки, ТЗ WPP 10). Монеты
@@ -230,6 +245,9 @@ export async function readProductOffers(
       price: true,
       currency: true,
       unit: true,
+      // Видимость остатка и порог «мало» (слайс EX, ТЗ WPP раздел 7).
+      stockVisibility: true,
+      stockLowQty: true,
       // Режим цены, ступени и поля торга (слайс ER).
       priceMode: true,
       negotiateFromQty: true,
@@ -355,8 +373,18 @@ export async function readProductOffers(
   const rows: SellerOffer[] = visible
     .map((o) => {
       const service = isServiceUnit(o.unit);
-      const shelfPlaces: SellerPlace[] = o.company.warehouses.map((w) => {
-        const qty = w.balances.reduce((sum, b) => sum + Number(b.qty), 0);
+      // Видимость остатка (слайс EX) — одна чистая функция на все места показа: число у
+      // полки, полоса или «продавец не раскрывает».
+      const lowQty = o.stockLowQty === null ? null : Number(o.stockLowQty);
+      const viewOf = (qty: number | null): StockView =>
+        stockView({ visibility: o.stockVisibility, lowQty, qty, service });
+      // Остаток по полкам считается до показа: сумма у продавца нужна и при полосе, и
+      // при скрытом числе, а из `stock` места её уже не вынуть.
+      const shelfQty = o.company.warehouses.map((w) =>
+        w.balances.reduce((sum, b) => sum + Number(b.qty), 0),
+      );
+      const shelfPlaces: SellerPlace[] = o.company.warehouses.map((w, i) => {
+        const qty = shelfQty[i] ?? 0;
         return {
           pointId: w.point?.id ?? null,
           // У онлайн-полки имени точки нет — её называет сам склад.
@@ -366,6 +394,7 @@ export async function readProductOffers(
           lat: w.point?.lat ?? null,
           lon: w.point?.lon ?? null,
           inStock: availabilityOf([{ qty }]),
+          stock: viewOf(qty),
         };
       });
       const servicePlaces: SellerPlace[] = o.company.points.map((pt) => ({
@@ -376,6 +405,7 @@ export async function readProductOffers(
         lat: pt.lat,
         lon: pt.lon,
         inStock: null,
+        stock: { kind: "none" } as StockView,
       }));
       // Место из точек предприятия есть только у очного вида (ТЗ: «на карте
       // показывается только очный формат»). Онлайн-занятие и видеокурс точек не
@@ -502,6 +532,11 @@ export async function readProductOffers(
         priceFromCountry: terms.priceFromCountry,
         sellsHere: sellsToCountry(countries, country),
         inStock: service ? null : places.some((p) => p.inStock === true),
+        // При точном числе — сумма по тем же полкам, что уходят в `places`. Отрицательный
+        // остаток в сумму не идёт: минус это след незаписанного прихода (правило BC), а
+        // не товар, который можно забрать.
+        stock: viewOf(service ? null : shelfQty.reduce((sum, q) => sum + (q > 0 ? q : 0), 0)),
+        stockVisibility: o.stockVisibility,
         places: service ? places : places.filter((p) => p.inStock === true),
         payLinkLive: Boolean(o.company.payLink && o.company.payLink.hiddenAt === null),
         acceptsCrypto: o.company.acceptsCrypto,
@@ -564,6 +599,8 @@ export type ShowcaseOffer = {
   cashbackPercent: number | null;
   /** У услуги наличия нет: `null`, а не `false` (то же правило, что в «где взять»). */
   inStock: boolean | null;
+  /** Наличие словами продавца (слайс EX): то же правило, что в «где взять». */
+  stock: StockView;
   /**
    * Живая акция продавца (слайс EU): `price` уже уценён, `priceBefore` показывают
    * зачёркнутым. Витрина и карточка товара читают один слой — вторая сборка разошлась бы
@@ -583,6 +620,9 @@ export async function readCompanyOffers(companyId: string, take = 24): Promise<S
       price: true,
       currency: true,
       unit: true,
+      // Видимость остатка (слайс EX): витрина показывает то же, что «где взять».
+      stockVisibility: true,
+      stockLowQty: true,
       cashbackPercent: true,
       // Живая акция продавца (слайс EU).
       offerPromos: {
@@ -663,6 +703,12 @@ export async function readCompanyOffers(companyId: string, take = 24): Promise<S
           company: rates.base,
         })?.percent ?? null,
       inStock: isServiceUnit(o.unit) ? null : (stock.get(o.productId) ?? 0) > 0,
+      stock: stockView({
+        visibility: o.stockVisibility,
+        lowQty: o.stockLowQty === null ? null : Number(o.stockLowQty),
+        qty: stock.get(o.productId) ?? 0,
+        service: isServiceUnit(o.unit),
+      }),
       sale: applied.applied
         ? { discountPercent: applied.discountPercent, priceBefore: applied.priceBefore, urgent: promo!.urgent }
         : null,
@@ -712,6 +758,9 @@ export async function readOfferForCabinet(companyId: string, productId: string) 
       providerCancelTerms: true,
       // Согласие показать продажи производителю (слайс EL): его правит та же форма.
       shareSalesWithOwner: true,
+      // Видимость остатка и порог «мало» (слайс EX): их правит та же форма предложения.
+      stockVisibility: true,
+      stockLowQty: true,
       // Режим цены, ступени и поля торга (слайс ER, ТЗ WPP 19.1).
       priceMode: true,
       negotiateMinPrice: true,

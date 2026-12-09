@@ -5104,6 +5104,33 @@
       "cashback": "Cashback de {percent}% durante a promoção",
       "bulk": "O vendedor está pronto para negociar todo o estoque restante",
       "bulkAsk": "Pergunte sobre todo o estoque"
+    },
+    "stock": {
+      "band": {
+        "in": "Em estoque",
+        "low": "Poucas unidades",
+        "out": "Esgotado"
+      },
+      "exact": "Restam: {qty} {unit}",
+      "sellerSays": "informado pelo vendedor",
+      "hidden": "O vendedor não informa quanto resta",
+      "unit": {
+        "pcs": "pçs",
+        "pack": "pacotes",
+        "set": "conjuntos",
+        "kg": "kg",
+        "g": "g",
+        "l": "l",
+        "ml": "ml",
+        "m": "m",
+        "m2": "m²",
+        "hour": "h",
+        "service": "serv.",
+        "place": "lugares",
+        "visit": "visitas",
+        "license": "lic.",
+        "portion": "porções"
+      }
     }
   },
   "cabinetProducts": {
@@ -6404,7 +6431,9 @@
       "from_qty_invalid": "O modo misto precisa da quantidade a partir da qual o preço se torna negociável.",
       "from_qty_unexpected": "Essa quantidade é apenas para o modo misto.",
       "cashback_forbidden": "Sua política comercial não permite cashback em ofertas.",
-      "cashback_out_of_range": "Sua política comercial permite uma faixa de cashback diferente — verifique a política antes de alterar a taxa."
+      "cashback_out_of_range": "Sua política comercial permite uma faixa de cashback diferente — verifique a política antes de alterar a taxa.",
+      "stock_visibility_invalid": "Escolha uma das três opções de estoque.",
+      "stock_low_invalid": "Informe o limite de «restam apenas alguns» como um número ou deixe em branco."
     },
     "unitsForKind": "Compatível com este tipo",
     "unitsAll": "Todas as unidades",
@@ -6524,6 +6553,25 @@
       "minPrice": "Preço mínimo",
       "replyHours": "Prazo de resposta, horas",
       "note": "O mínimo não é mostrado aos compradores: uma oferta abaixo dele é recusada enquanto é digitada. O prazo de resposta é a sua promessa — se perdido, é mostrado em palavras e não encerra a solicitação."
+    },
+    "stock": {
+      "heading": "O que os compradores veem sobre o estoque",
+      "BANDS": {
+        "name": "Em estoque / sem estoque",
+        "hint": "Sem números. Adicione um limite abaixo para também mostrar «restam apenas alguns»."
+      },
+      "EXACT": {
+        "name": "Quantidade exata",
+        "hint": "Os compradores veem quanto resta em cada prateleira."
+      },
+      "HIDDEN": {
+        "name": "Não divulgar",
+        "hint": "Nem número nem «sem estoque». Seu preço e locais permanecem no cartão."
+      },
+      "lowLabel": "Limite de «restam apenas alguns»",
+      "lowPlaceholder": "por exemplo 5",
+      "lowNote": "Deixe em branco e não haverá a linha «restam apenas alguns».",
+      "note": "Isso só altera o que os compradores veem. Seu caixa, o filtro do mapa e a conciliação de estoque sempre usam o número real."
     }
   },
   "warehouses": {
@@ -10546,7 +10594,9 @@
       "exportLicense": "Licença de exportação obrigatória",
       "exportKyc": "Verificação de identidade do comprador obrigatória",
       "exportEndUse": "Declaração de uso final obrigatória",
-      "minAge": "Idade mínima do comprador: {value}"
+      "minAge": "Idade mínima do comprador: {value}",
+      "stockVisibility": "Estoque mostrado aos compradores: {value}",
+      "stockLow": "«Restam poucos» abaixo de {value}"
     },
     "form": {
       "name": "Nome do modelo",
@@ -10587,7 +10637,9 @@
       "categoriesHint": "Escolha as categorias do catálogo para as quais este modelo será o padrão. Uma categoria pertence a um único modelo.",
       "save": "Salvar modelo",
       "saving": "Salvando…",
-      "cancel": "Cancelar"
+      "cancel": "Cancelar",
+      "stockHeading": "Visibilidade do estoque",
+      "stockLow": "Limite de «Restam poucos»"
     },
     "error": {
       "unauth": "Faça login primeiro.",
@@ -10613,7 +10665,8 @@
       "warranty_invalid": "Garantia: um número inteiro de meses ou vazio.",
       "return_invalid": "Devoluções: um número inteiro de dias ou vazio.",
       "cancel_cutoff_invalid": "Cancelamento gratuito: um número inteiro de horas ou vazio.",
-      "failed": "Não foi possível salvar."
+      "failed": "Não foi possível salvar.",
+      "stock_visibility_invalid": "Escolha o que os compradores veem sobre o estoque e defina o limite como um número."
     },
     "archivedNote": "Arquivado: não é mais oferecido, e seu padrão da empresa e atribuições de categoria foram removidos. Restaurar não os traz de volta — defina-os novamente se precisar."
   },

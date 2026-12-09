@@ -57,6 +57,9 @@ export async function readCompanyCatalogue(companyId: string, take = MAX_IMPORT_
           taxPercent: true,
           saleRules: true,
           onlineUrl: true,
+          // Видимость остатка (слайс EX): формат один в обе стороны.
+          stockVisibility: true,
+          stockLowQty: true,
         },
       },
     },
@@ -89,6 +92,8 @@ export async function readCompanyCatalogue(companyId: string, take = MAX_IMPORT_
             taxPercent: offer.taxPercent === null ? null : offer.taxPercent.toString(),
             saleRules: offer.saleRules,
             onlineUrl: offer.onlineUrl,
+            stockVisibility: offer.stockVisibility,
+            stockLowQty: offer.stockLowQty === null ? null : offer.stockLowQty.toString(),
           }
         : null,
     };

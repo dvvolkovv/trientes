@@ -49,6 +49,9 @@ const ROW: OfferRow = {
   negotiateReplyHours: null,
   negotiateFromQty: null,
   priceTiers: [{ minQty: "10", price: "16.00", discountPercent: null }],
+  // Видимость остатка (слайс EX): её API меняет, но без своих полей не сбрасывает.
+  stockVisibility: "EXACT",
+  stockLowQty: "4",
 };
 
 describe("права ключа", () => {
@@ -199,6 +202,9 @@ describe("частичная запись предложения", () => {
       sell_countries: ["AT"],
       sell_channels: ["ONLINE"],
       share_sales_with_owner: false,
+      // Видимость остатка (слайс EX): её API меняет — учётная система знает свой склад.
+      stock_visibility: "EXACT",
+      stock_low_qty: "3",
       sku: "a",
       status: "ACTIVE",
     };
@@ -213,6 +219,8 @@ describe("частичная запись предложения", () => {
     const merged = mergeOfferInput(emptyOfferInput(), parsed.patch.offer);
     const v = validateOffer(merged);
     expect(v.ok, v.ok ? "" : v.reason).toBe(true);
+    expect(v.ok && v.value.stockVisibility).toBe("EXACT");
+    expect(v.ok && v.value.stockLowQty).toBe(3);
   });
 });
 

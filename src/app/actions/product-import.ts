@@ -423,6 +423,10 @@ async function attachOffer(
     taxPercent: row.offer.taxPercent === null ? null : new Prisma.Decimal(row.offer.taxPercent),
     saleRules: row.offer.saleRules,
     onlineUrl: row.offer.onlineUrl,
+    // Видимость остатка (слайс EX) пишется **только если названа в файле**: иначе файл с
+    // одними ценами тихо раскрывал бы остаток или прятал его (обещание EN «что не
+    // названо, не меняется»).
+    ...(row.stock ? { stockVisibility: row.stock.visibility, stockLowQty: row.stock.lowQty } : {}),
   };
   try {
     await prisma.productOffer.upsert({

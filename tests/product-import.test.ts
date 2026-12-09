@@ -265,6 +265,9 @@ describe("круг «выгрузил — поправил — загрузил�
       taxPercent: "20",
       saleRules: "Без возврата",
       onlineUrl: "https://example.org/chai",
+      // Видимость остатка (слайс EX): формат один в обе стороны.
+      stockVisibility: "EXACT",
+      stockLowQty: "5",
     },
   };
 
@@ -276,6 +279,22 @@ describe("круг «выгрузил — поправил — загрузил�
     expect(read.keys).toEqual({ slug: "chai-zelenyi", gtin: "5449000000996", sku: "A-1" });
     expect(read.offer).toMatchObject({ price: 9.9, currency: "EUR", unit: "pcs", cashbackPercent: 3, taxPercent: 20 });
     expect(read.product.attributes).toEqual(source.attributes);
+    // Видимость остатка доезжает через файл: иначе круг «выгрузил — поправил — загрузил»
+    // тихо сбрасывал бы её к умолчанию (слайс EX).
+    expect(read.stock).toEqual({ visibility: "EXACT", lowQty: 5 });
+  });
+
+  it("видимость остатка без своих столбцов не трогается вовсе", () => {
+    const row = exportRow(source, { prices: true });
+    const read = readRow({ ...row, stock_visibility: "", stock_low_qty: "" } as never);
+    expect(read.stock).toBeNull();
+    expect(read.hardError).toBeNull();
+  });
+
+  it("негодный уровень видимости роняет строку своими словами", () => {
+    const row = exportRow(source, { prices: true });
+    const read = readRow({ ...row, stock_visibility: "SOMETIMES" } as never);
+    expect(read.offerError).toBe("stock_visibility_invalid");
   });
 
   it("без права на цену столбцы денег пустые, а единица остаётся", () => {

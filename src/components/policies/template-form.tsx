@@ -7,6 +7,7 @@ import { savePolicyTemplate } from "@/app/actions/policies";
 import { PRODUCT_CATEGORIES } from "@/lib/products/categories";
 import { OFFER_CURRENCIES } from "@/lib/products/offers-rules";
 import { PRICE_MODES } from "@/lib/products/price-modes";
+import { STOCK_VISIBILITIES } from "@/lib/products/stock-visibility";
 import { SELLER_ACCESS_MODES, type PolicySettings } from "@/lib/policies/settings";
 import { SUPPORTED_LOCALES } from "@/lib/locales";
 import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY, ADMIN_TILE_CHOICE } from "@/lib/admin-ui";
@@ -34,6 +35,7 @@ export function PolicyTemplateForm({ companyId, row, onDone }: { companyId: stri
   const t = useTranslations("cabinetPolicies");
   const ta = useTranslations("cabinetProducts.access.mode");
   const to = useTranslations("offers.mode");
+  const tst = useTranslations("offers.stock");
   const tc = useTranslations("products.category");
   const router = useRouter();
   const [name, setName] = useState(row.name);
@@ -54,6 +56,8 @@ export function PolicyTemplateForm({ companyId, row, onDone }: { companyId: stri
     exportClass: row.settings.exportClass ?? "",
     exportCodes: row.settings.exportCodes ?? "",
     exportMinAge: str(row.settings.exportMinAge),
+    stockVisibility: row.settings.stockVisibility ?? "",
+    stockLowQty: str(row.settings.stockLowQty),
   });
   const [cashbackForbidden, setCashbackForbidden] = useState(row.settings.cashbackAllowed === false);
   const [flags, setFlags] = useState({
@@ -170,6 +174,22 @@ export function PolicyTemplateForm({ companyId, row, onDone }: { companyId: stri
               inputMode="numeric"
             />
           </div>
+        </div>
+      </section>
+
+      {/* Видимость остатка (ТЗ WPP раздел 7, слайс EX) — умолчание для новых предложений.
+          Предела тут нет: сколько своего товара раскрывать покупателю — дело продавца. */}
+      <section className="space-y-2">
+        <h3 className="text-[12px] uppercase tracking-[0.14em] text-muted">{t("form.stockHeading")}</h3>
+        {tiles(STOCK_VISIBILITIES, s.stockVisibility, (v) => set("stockVisibility", v), (v) => tst(`${v}.name`))}
+        <div>
+          <label className="mb-1 block text-[12px] text-muted">{t("form.stockLow")}</label>
+          <input
+            value={s.stockLowQty}
+            onChange={(e) => set("stockLowQty", e.target.value)}
+            className={short}
+            inputMode="decimal"
+          />
         </div>
       </section>
 

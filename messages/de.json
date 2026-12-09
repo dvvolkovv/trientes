@@ -5104,6 +5104,33 @@
       "cashback": "Cashback {percent}% während des Angebots",
       "bulk": "Der Verkäufer ist bereit, den gesamten Restbestand zu verhandeln",
       "bulkAsk": "Nach Gesamtbestand fragen"
+    },
+    "stock": {
+      "band": {
+        "in": "Auf Lager",
+        "low": "Nur wenige übrig",
+        "out": "Nicht auf Lager"
+      },
+      "exact": "Verfügbar: {qty} {unit}",
+      "sellerSays": "vom Verkäufer angegeben",
+      "hidden": "Der Verkäufer gibt nicht an, wie viel übrig ist",
+      "unit": {
+        "pcs": "Stk.",
+        "pack": "Packungen",
+        "set": "Sets",
+        "kg": "kg",
+        "g": "g",
+        "l": "l",
+        "ml": "ml",
+        "m": "m",
+        "m2": "m²",
+        "hour": "h",
+        "service": "Services",
+        "place": "Plätze",
+        "visit": "Besuche",
+        "license": "Liz.",
+        "portion": "Portionen"
+      }
     }
   },
   "cabinetProducts": {
@@ -6404,7 +6431,9 @@
       "from_qty_invalid": "Der Mischmodus benötigt die Menge, ab der der Preis verhandelbar wird.",
       "from_qty_unexpected": "Diese Menge gehört nur zum Mischmodus.",
       "cashback_forbidden": "Ihre Unternehmensrichtlinie erlaubt kein Cashback für Angebote",
-      "cashback_out_of_range": "Ihre Unternehmensrichtlinie erlaubt eine andere Cashback-Spanne — prüfen Sie die Richtlinie, bevor Sie den Satz ändern"
+      "cashback_out_of_range": "Ihre Unternehmensrichtlinie erlaubt eine andere Cashback-Spanne — prüfen Sie die Richtlinie, bevor Sie den Satz ändern",
+      "stock_visibility_invalid": "Wählen Sie eine der drei Bestandsoptionen.",
+      "stock_low_invalid": "Geben Sie den Schwellenwert «nur noch wenige übrig» als Zahl ein oder lassen Sie ihn leer."
     },
     "unitsForKind": "Passt zu diesem Typ",
     "unitsAll": "Alle Einheiten",
@@ -6524,6 +6553,25 @@
       "minPrice": "Mindestpreis",
       "replyHours": "Antwort innerhalb, Stunden",
       "note": "Das Minimum wird Käufern nicht angezeigt: Ein darunter liegendes Angebot wird beim Eingeben abgelehnt. Die Antwortzeit ist dein Versprechen — eine verpasste wird in Worten angezeigt und schließt die Anfrage nicht."
+    },
+    "stock": {
+      "heading": "Was Käufer zum Bestand sehen",
+      "BANDS": {
+        "name": "Auf Lager / Nicht auf Lager",
+        "hint": "Keine Zahlen. Unten einen Schwellenwert hinzufügen, um «nur noch wenige übrig» anzuzeigen."
+      },
+      "EXACT": {
+        "name": "Genaue Menge",
+        "hint": "Käufer sehen, wie viel auf jedem Regal übrig ist."
+      },
+      "HIDDEN": {
+        "name": "Nicht anzeigen",
+        "hint": "Weder Zahl noch «nicht auf Lager». Ihr Preis und die Standorte bleiben auf der Karte."
+      },
+      "lowLabel": "Schwellenwert für «nur noch wenige übrig»",
+      "lowPlaceholder": "zum Beispiel 5",
+      "lowNote": "Leer lassen und es gibt überhaupt keine Zeile «nur noch wenige übrig».",
+      "note": "Dies ändert nur, was Käufer sehen. Ihre Kasse, der Kartenfilter und der Bestandsabgleich verwenden immer die echte Zahl."
     }
   },
   "warehouses": {
@@ -10546,7 +10594,9 @@
       "exportLicense": "Exportlizenz erforderlich",
       "exportKyc": "Käufer-Identitätsprüfung erforderlich",
       "exportEndUse": "Endverbleibserklärung erforderlich",
-      "minAge": "Mindestalter des Käufers: {value}"
+      "minAge": "Mindestalter des Käufers: {value}",
+      "stockVisibility": "Bestand, der Käufern angezeigt wird: {value}",
+      "stockLow": "«Nur noch wenige verfügbar» unter {value}"
     },
     "form": {
       "name": "Vorlagenname",
@@ -10587,7 +10637,9 @@
       "categoriesHint": "Wähle die Katalogkategorien, für die diese Vorlage der Standard ist. Eine Kategorie gehört zu einer Vorlage.",
       "save": "Vorlage speichern",
       "saving": "Speichern…",
-      "cancel": "Abbrechen"
+      "cancel": "Abbrechen",
+      "stockHeading": "Bestandsanzeige",
+      "stockLow": "Schwellenwert für «Nur noch wenige verfügbar»"
     },
     "error": {
       "unauth": "Melden Sie sich zuerst an.",
@@ -10613,7 +10665,8 @@
       "warranty_invalid": "Gewährleistung: eine ganze Zahl an Monaten oder leer.",
       "return_invalid": "Rückgaben: eine ganze Zahl an Tagen oder leer.",
       "cancel_cutoff_invalid": "Kostenlose Stornierung: eine ganze Zahl an Stunden oder leer.",
-      "failed": "Speichern fehlgeschlagen."
+      "failed": "Speichern fehlgeschlagen.",
+      "stock_visibility_invalid": "Wählen Sie, was Käufer zum Bestand sehen, und legen Sie den Schwellenwert als Zahl fest."
     },
     "archivedNote": "Archiviert: Es wird nicht mehr angeboten, und seine Unternehmensstandard- und Kategoriezuweisungen wurden gelöscht. Durch das Wiederherstellen kommen sie nicht zurück — legen Sie sie bei Bedarf erneut fest."
   },

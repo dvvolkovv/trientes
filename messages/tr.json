@@ -5104,6 +5104,33 @@
       "cashback": "İndirim sırasında {percent}% nakit iade",
       "bulk": "Satıcı kalan tüm stok için görüşmeye hazır",
       "bulkAsk": "Tüm stok hakkında sor"
+    },
+    "stock": {
+      "band": {
+        "in": "Stokta",
+        "low": "Yalnızca birkaç tane kaldı",
+        "out": "Stokta yok"
+      },
+      "exact": "Kalan: {qty} {unit}",
+      "sellerSays": "satıcı tarafından bildirildi",
+      "hidden": "Satıcı ne kadar kaldığını açıklamıyor",
+      "unit": {
+        "pcs": "adet",
+        "pack": "paket",
+        "set": "set",
+        "kg": "kg",
+        "g": "g",
+        "l": "l",
+        "ml": "ml",
+        "m": "m",
+        "m2": "m²",
+        "hour": "h",
+        "service": "hizmet",
+        "place": "yer",
+        "visit": "ziyaret",
+        "license": "lisans",
+        "portion": "porsiyon"
+      }
     }
   },
   "cabinetProducts": {
@@ -6404,7 +6431,9 @@
       "from_qty_invalid": "Karışık mod, fiyatın hangi miktardan itibaren pazarlık edilebilir olacağını belirten miktarı gerektirir.",
       "from_qty_unexpected": "Bu miktar yalnızca karışık moda aittir.",
       "cashback_forbidden": "İşletme politikanız tekliflerde cashback kullanımına izin vermiyor",
-      "cashback_out_of_range": "İşletme politikanız farklı bir cashback aralığına izin veriyor — oranı değiştirmeden önce politikayı kontrol edin"
+      "cashback_out_of_range": "İşletme politikanız farklı bir cashback aralığına izin veriyor — oranı değiştirmeden önce politikayı kontrol edin",
+      "stock_visibility_invalid": "Üç stok seçeneğinden birini seçin.",
+      "stock_low_invalid": "«yalnızca birkaç tane kaldı» eşiğini bir sayı olarak girin ya da boş bırakın."
     },
     "unitsForKind": "Bu türe uygun",
     "unitsAll": "Tüm birimler",
@@ -6524,6 +6553,25 @@
       "minPrice": "Minimum fiyat",
       "replyHours": "Şu sürede yanıtla, saat",
       "note": "Minimum alıcılara gösterilmez: bunun altındaki teklif yazılırken reddedilir. Yanıt süresi sizin taahhüdünüzdür — kaçırılırsa yazıyla gösterilir ve isteği kapatmaz."
+    },
+    "stock": {
+      "heading": "Alıcıların stokla ilgili gördükleri",
+      "BANDS": {
+        "name": "Stokta / stokta yok",
+        "hint": "Sayı yok. Aşağıda bir eşik ekleyerek «yalnızca birkaç tane kaldı» bilgisini de gösterin."
+      },
+      "EXACT": {
+        "name": "Kesin miktar",
+        "hint": "Alıcılar her rafta ne kadar kaldığını görür."
+      },
+      "HIDDEN": {
+        "name": "Gizleme",
+        "hint": "Ne sayı ne de «stokta yok». Fiyatınız ve konumlarınız kartta kalır."
+      },
+      "lowLabel": "«Yalnızca birkaç kaldı» eşiği",
+      "lowPlaceholder": "örneğin 5",
+      "lowNote": "Boş bırakın, «yalnızca birkaç kaldı» satırı hiç görünmez.",
+      "note": "Bu yalnızca alıcıların gördüğünü değiştirir. Yazar kasa, harita filtresi ve stok mutabakatı her zaman gerçek sayıyı kullanır."
     }
   },
   "warehouses": {
@@ -10546,7 +10594,9 @@
       "exportLicense": "İhracat lisansı gerekli",
       "exportKyc": "Alıcı kimlik doğrulaması gerekli",
       "exportEndUse": "Nihai kullanım beyanı gerekli",
-      "minAge": "Asgari alıcı yaşı: {value}"
+      "minAge": "Asgari alıcı yaşı: {value}",
+      "stockVisibility": "Alıcılara gösterilen stok: {value}",
+      "stockLow": "«Yalnızca birkaç kaldı» {value} altı"
     },
     "form": {
       "name": "Şablon adı",
@@ -10587,7 +10637,9 @@
       "categoriesHint": "Bu şablonun varsayılan olacağı katalog kategorilerini seçin. Bir kategori bir şablona aittir.",
       "save": "Şablonu kaydet",
       "saving": "Kaydediliyor…",
-      "cancel": "İptal"
+      "cancel": "İptal",
+      "stockHeading": "Stok görünürlüğü",
+      "stockLow": "«Yalnızca birkaç kaldı» eşiği"
     },
     "error": {
       "unauth": "Önce oturum açın.",
@@ -10613,7 +10665,8 @@
       "warranty_invalid": "Garanti: ay cinsinden bir tam sayı ya da boş.",
       "return_invalid": "İadeler: gün cinsinden bir tam sayı ya da boş.",
       "cancel_cutoff_invalid": "Ücretsiz iptal: saat cinsinden bir tam sayı ya da boş.",
-      "failed": "Kaydedilemedi."
+      "failed": "Kaydedilemedi.",
+      "stock_visibility_invalid": "Alıcıların stokla ilgili ne göreceğini seçin ve eşiği bir sayı olarak ayarlayın."
     },
     "archivedNote": "Arşivlendi: artık sunulmuyor ve şirket varsayılanı ile kategori atamaları temizlendi. Geri yüklemek bunları geri getirmez — ihtiyacınız varsa yeniden ayarlayın."
   },
