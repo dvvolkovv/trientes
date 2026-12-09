@@ -25,6 +25,8 @@ export const COMPANY_ACTIONS = [
   "PRODUCT_UPDATED",
   "PRODUCT_EDIT_REVERTED",
   "PRODUCT_CLAIM_SUBMITTED",
+  // Слайс FC: владение паспортом получено по доказанному домену бренда.
+  "PRODUCT_OWNERSHIP_TAKEN",
   "PRODUCT_REVISION_DECIDED",
   "PRODUCT_REVISION_WITHDRAWN",
   "PRODUCT_VOICED",

@@ -63,6 +63,7 @@ export default async function ClaimProductPage({
         <ClaimProductForm
           productId={product.id}
           locale={locale}
+          brandWebsite={product.brandWebsite}
           companies={members.map((m) => ({ id: m.company.id, name: m.company.displayName }))}
         />
       )}

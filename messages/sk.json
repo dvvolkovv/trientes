@@ -1000,7 +1000,8 @@
         "owned": "Už má vlastníka — cez tieto dvere sa neodovzdáva.",
         "kind": {
           "COIN_CARD": "Karta mince",
-          "FINTECH": "Fintech profil"
+          "FINTECH": "Fintech profil",
+          "PRODUCT": "Produktový pas"
         },
         "letters": "Listy",
         "sideProject": "Projekt",
@@ -4195,6 +4196,10 @@
       "reported": {
         "subject": "Kupujúci nahlásil váš pas",
         "body": "Niekto nahlásil „{name}“ ({number}). Otvorte prípad, prečítajte si hlásenie a odpovedzte — vaša odpoveď pôjde moderátorovi."
+      },
+      "owner_assigned": {
+        "subject": "Pas „{name}“: prevzal ho vlastník značky",
+        "body": "Pas „{name}“ ({number}) teraz patrí tejto spoločnosti: {actor}. Značka potvrdila svoju doménu listom a moderátor pas odovzdal. Vaša ponuka a vaša cena zostávajú nezmenené; odteraz budú vaše úpravy pasu smerovať vlastníkovi ako návrhy."
       }
     },
     "classes": {
@@ -4574,8 +4579,25 @@
         "already_pending": "Tento pas ste si už nárokovali.",
         "claim_pending": "Iná spoločnosť si práve nárokuje tento pas.",
         "evidence_required": "Prosím, opíšte svoj dôkaz (aspoň 10 znakov).",
-        "failed": "Žiadosť sa nepodarilo odoslať."
-      }
+        "failed": "Žiadosť sa nepodarilo odoslať.",
+        "evidence_too_long": "Skráťte popis — najviac 2000 znakov.",
+        "trademark_invalid": "Číslo ochrannej známky je jeden riadok s dĺžkou 2–40 znakov bez odkazov.",
+        "trademark_office_required": "Uveďte register, ktorý toto číslo vydal: samotné číslo sa nedá overiť.",
+        "trademark_number_required": "Pridajte číslo ochrannej známky alebo nechajte pole registra prázdne.",
+        "trademark_office_invalid": "Uveďte názov registra v 2–60 znakoch.",
+        "trademark_url_invalid": "Odkaz na register musí byť úplná adresa https://.",
+        "brand_domain_invalid": "To nie je doména. Napíšte ju v tvare brand.example."
+      },
+      "proofTitle": "Dôkaz práv k značke",
+      "proofHint": "Vyplňte, čo máte. Nič sa tu neoveruje automaticky — moderátor to prečíta a rozhodne; registre ochranných známok sú národné a neposielame do nich dopyty.",
+      "trademarkNumber": "Číslo ochrannej známky",
+      "trademarkNumberPlaceholder": "018123456",
+      "trademarkOffice": "Register, ktorý ho vydal",
+      "trademarkOfficePlaceholder": "EUIPO, USPTO, WIPO…",
+      "trademarkUrl": "Odkaz na záznam v registri",
+      "brandDomain": "Doména značky",
+      "brandDomainHint": "Vaša samotná doména nie je dôkaz — uveďte tú, ktorú vlastníte. Na preukázanie nám napíšte z adresy na tejto doméne: správu podpisuje váš poštový server a my podpis overíme.",
+      "documentsHint": "Firemné dokumenty — certifikát, licenčná zmluva, dodávateľská zmluva — priložte ako prílohy do vlákna prípadu po odoslaní žiadosti: tam sú súkromné a viditeľné len pre vás a posudzovateľa."
     },
     "scanLooking": "Hľadáme pas…",
     "scanNotFound": "Žiadny pas zatiaľ nemá čiarový kód {code}.",
@@ -6930,6 +6952,7 @@
       "PRODUCT_UPDATED": "Produkt upravený",
       "PRODUCT_EDIT_REVERTED": "Úprava produktu vrátená",
       "PRODUCT_CLAIM_SUBMITTED": "Nárok výrobcu odoslaný",
+      "PRODUCT_OWNERSHIP_TAKEN": "Vlastníctvo pasu prevzala overená doména",
       "PRODUCT_REVISION_DECIDED": "Navrhovaná úprava rozhodnutá",
       "PRODUCT_REVISION_WITHDRAWN": "Navrhovaná úprava stiahnutá",
       "OFFER_SAVED": "Ponuka uložená",
@@ -7987,8 +8010,13 @@
     "proved": "Potvrdili sme, že e‑mail prišiel z {domain}.",
     "what": {
       "COIN_CARD": "Prijmite to a karta mince bude vaša: popis, logo, odkazy, tokenomika a zvyšok sú upraviteľné vo vašom profile.",
-      "FINTECH": "Prijmite to a fintech profil bude váš, aby ste ho udržiavali aktuálny."
+      "FINTECH": "Prijmite to a fintech profil bude váš, aby ste ho udržiavali aktuálny.",
+      "PRODUCT": "Prijmite to a produktový pas sa stane vašej spoločnosti: rozhodujete o úpravách navrhovaných predajcami a nastavujete fakty o značke — záruka, dokumenty, certifikácia."
     },
+    "companyLabel": "Spoločnosť, ktorá preberá pas",
+    "companyHint": "Produktový pas patrí spoločnosti, nie osobe: spoločnosť, ktorá stojí za faktami o značke, je tá, ktorá prešla našimi kontrolami. Predajcovia, ktorí už tento produkt uvádzajú, si ponechajú svoje ceny.",
+    "needCompany": "Najprv zaregistrujte svoju spoločnosť — produktový pas sa odovzdáva spoločnosti, nie osobnému účtu.",
+    "toCabinet": "Zaregistrovať spoločnosť",
     "accept": "Toto je náš projekt — prijať",
     "accepted": "Hotovo. Presúvame vás na stránku…",
     "guest": "Prihláste sa alebo si vytvorte účet a tento odkaz priradí stránku k tomuto účtu.",
@@ -8002,6 +8030,8 @@
       "revoked": "Tento odkaz bol odvolaný.",
       "already_owned": "Tá stránka už má vlastníka.",
       "subject_gone": "Tá stránka už neexistuje.",
+      "company_required": "Vyberte spoločnosť, ktorá prevezme pas.",
+      "company_forbidden": "Tá spoločnosť nie je vaša alebo nie je uvedená na Trientes.",
       "unauth": "Najprv sa prihláste.",
       "failed": "Pozvánku sa nepodarilo prijať."
     }

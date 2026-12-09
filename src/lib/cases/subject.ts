@@ -3,6 +3,8 @@ import type { CaseSubjectType } from "@prisma/client";
 import { independentReporters } from "@/lib/points/report-rules";
 import { parseChanges } from "@/lib/company-edit";
 import { adDiff, readPendingPayload } from "@/lib/ads/moderation";
+import { checkBrandDomain, type BrandDomainCheck } from "@/lib/products/claim-proof";
+import { domainMatches } from "@/lib/claims/domain-subject";
 
 export type SubjectField = { label: string; value: string };
 export type SubjectSummary = {
@@ -20,6 +22,47 @@ function day(d: Date): string {
 function text(v: unknown): string {
   if (v === null || v === undefined || v === "") return "—";
   return String(v);
+}
+
+/** Сверка домена заявки с сайтом бренда в паспорте, словами (слайс FC). */
+function brandDomainNote(check: BrandDomainCheck): string {
+  switch (check.kind) {
+    case "no_claim_domain":
+      return "no domain claimed";
+    case "no_passport_domain":
+      return `the passport has no brand site to compare with ${check.claimed}`;
+    case "mismatch":
+      return `differs: claim ${check.claimed}, passport ${check.passport}`;
+    case "match":
+      return `matches the passport brand site (${check.match}): ${check.passport}`;
+  }
+}
+
+/**
+ * Доказал ли заявитель этот домен письмом (слайс CI): есть ли у него принятое
+ * приглашение одобренной заявки, чей доказанный домен сходится с названным.
+ * Это и есть настоящее доказательство — подпись письма проверял наш сервер.
+ */
+async function provenDomainInvite(
+  userId: string,
+  brandDomain: string,
+): Promise<{ domain: string; proofKind: string; at: Date } | false> {
+  const invites = await prisma.domainClaimInvite.findMany({
+    where: { acceptedById: userId, acceptedAt: { not: null }, claim: { status: "APPROVED" } },
+    select: { acceptedAt: true, claim: { select: { provedDomain: true, proofKind: true } } },
+    orderBy: { acceptedAt: "desc" },
+    take: 50,
+  });
+  for (const invite of invites) {
+    if (domainMatches(invite.claim.provedDomain, brandDomain) !== null) {
+      return {
+        domain: invite.claim.provedDomain,
+        proofKind: invite.claim.proofKind,
+        at: invite.acceptedAt as Date,
+      };
+    }
+  }
+  return false;
 }
 
 export async function loadSubject(
@@ -280,10 +323,29 @@ export async function loadSubject(
         where: { id: subjectId },
         include: {
           company: { select: { displayName: true, ownerUserId: true, kybStatus: true } },
-          product: { select: { name: true, slug: true, gtin: true, brand: true, ownerCompanyId: true } },
+          product: {
+            select: {
+              name: true,
+              slug: true,
+              gtin: true,
+              brand: true,
+              brandWebsite: true,
+              ownerCompanyId: true,
+            },
+          },
         },
       });
       if (!claim) return null;
+      // Доказательства прав на бренд (ТЗ 13А.3, слайс FC). Два разных факта, и
+      // путать их нельзя: сверка домена заявки с сайтом бренда в паспорте — это
+      // сверка двух заявлений, а подтверждение письмом — настоящее
+      // доказательство (подпись DKIM проверял наш сервер, ссылку мы отправляли
+      // на адрес того же домена).
+      const domainCheck = checkBrandDomain(claim.brandDomain, claim.product.brandWebsite);
+      const provenByEmail =
+        claim.brandDomain === null
+          ? null
+          : await provenDomainInvite(claim.userId, claim.brandDomain);
       return {
         title: claim.product.name,
         applicantUserId: claim.userId,
@@ -296,6 +358,25 @@ export async function loadSubject(
           // Паспорт, у которого хозяин уже есть, второй заявке не достаётся: решающий
           // должен видеть это до того, как нажмёт «одобрить».
           { label: "alreadyOwned", value: claim.product.ownerCompanyId ? "yes" : "no" },
+          {
+            label: "trademark",
+            value:
+              claim.trademarkNumber === null
+                ? "—"
+                : `${claim.trademarkNumber} · ${text(claim.trademarkOffice)}`,
+          },
+          { label: "trademarkUrl", value: text(claim.trademarkUrl) },
+          { label: "brandDomain", value: text(claim.brandDomain) },
+          { label: "brandDomainCheck", value: brandDomainNote(domainCheck) },
+          {
+            label: "domainProvenByEmail",
+            value:
+              provenByEmail === null
+                ? "no domain claimed"
+                : provenByEmail === false
+                  ? "no — only the applicant's word"
+                  : `yes — ${provenByEmail.proofKind}, ${provenByEmail.at.toISOString().slice(0, 10)}, ${provenByEmail.domain}`,
+          },
           { label: "evidence", value: claim.evidence.slice(0, 500) },
         ],
       };

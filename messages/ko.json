@@ -1000,7 +1000,8 @@
         "owned": "이미 소유자가 있음 — 이 경로로는 넘겨주지 않음.",
         "kind": {
           "COIN_CARD": "코인 카드",
-          "FINTECH": "핀테크 프로필"
+          "FINTECH": "핀테크 프로필",
+          "PRODUCT": "제품 여권"
         },
         "letters": "서신",
         "sideProject": "프로젝트",
@@ -4195,6 +4196,10 @@
       "reported": {
         "subject": "구매자가 귀하의 패스포트를 신고했습니다",
         "body": "누군가 “{name}” ({number})를 신고했습니다. 사건을 열어 신고 내용을 읽고 답변하세요 — 귀하의 답변은 중재자에게 전달됩니다."
+      },
+      "owner_assigned": {
+        "subject": "패스포트 “{name}”: 브랜드 소유자가 인수했습니다",
+        "body": "패스포트 “{name}” ({number})는 이제 이 회사에 속합니다: {actor}. 브랜드는 편지로 도메인을 증명했고, 모더레이터가 패스포트를 넘겼습니다. 귀하의 제안과 가격은 그대로 유지됩니다; 이제부터 패스포트에 대한 귀하의 수정은 소유자에게 제안으로 전달됩니다."
       }
     },
     "classes": {
@@ -4574,8 +4579,25 @@
         "already_pending": "이미 이 패스포트에 소유 신청을 하셨습니다.",
         "claim_pending": "다른 회사가 지금 이 패스포트에 소유 신청을 진행 중입니다.",
         "evidence_required": "증빙을 설명해 주세요(최소 10자).",
-        "failed": "소유 신청을 전송할 수 없습니다."
-      }
+        "failed": "소유 신청을 전송할 수 없습니다.",
+        "evidence_too_long": "설명을 줄이세요 — 최대 2000자입니다.",
+        "trademark_invalid": "상표 번호는 링크 없이 2–40자의 한 줄이어야 합니다.",
+        "trademark_office_required": "이 번호를 발급한 등록처를 기입하세요: 번호만으로는 확인할 수 없습니다.",
+        "trademark_number_required": "상표 번호를 추가하거나, 등록처 필드를 비워 두세요.",
+        "trademark_office_invalid": "등록처 이름은 2–60자로 입력하세요.",
+        "trademark_url_invalid": "등록처 링크는 전체 https:// 주소여야 합니다.",
+        "brand_domain_invalid": "도메인이 아닙니다. brand.example처럼 작성하세요."
+      },
+      "proofTitle": "브랜드 권리 증명",
+      "proofHint": "가지고 있는 것을 작성하세요. 여기의 항목은 자동으로 확인되지 않습니다 — 모더레이터가 읽고 결정합니다; 상표 등록부는 국가별이며 저희는 이를 조회하지 않습니다.",
+      "trademarkNumber": "상표 번호",
+      "trademarkNumberPlaceholder": "018123456",
+      "trademarkOffice": "발급한 등록처",
+      "trademarkOfficePlaceholder": "EUIPO, USPTO, WIPO…",
+      "trademarkUrl": "등록부 항목 링크",
+      "brandDomain": "브랜드 도메인",
+      "brandDomainHint": "귀하의 도메인만으로는 증명이 되지 않습니다 — 소유한 도메인을 기입하는 것입니다. 이를 증명하려면 해당 도메인의 주소에서 저희에게 메일을 보내주세요: 메일은 귀하의 메일 서버에 의해 서명되며, 저희는 그 서명을 확인합니다.",
+      "documentsHint": "회사 문서 — 인증서, 라이선스 계약, 공급 계약 — 는 클레임을 보낸 후 케이스 스레드에 첨부 파일로 올려주세요: 그곳에서는 비공개이며 귀하와 검토자만 볼 수 있습니다."
     },
     "scanLooking": "패스포트를 찾는 중…",
     "scanNotFound": "바코드 {code}를 가진 패스포트가 아직 없습니다.",
@@ -6930,6 +6952,7 @@
       "PRODUCT_UPDATED": "상품 수정됨",
       "PRODUCT_EDIT_REVERTED": "상품 수정 되돌림",
       "PRODUCT_CLAIM_SUBMITTED": "제조사 신청 제출됨",
+      "PRODUCT_OWNERSHIP_TAKEN": "검증된 도메인이 패스포트 소유권을 인수함",
       "PRODUCT_REVISION_DECIDED": "제안 수정 결정됨",
       "PRODUCT_REVISION_WITHDRAWN": "제안 수정 철회됨",
       "OFFER_SAVED": "오퍼 저장됨",
@@ -7987,8 +8010,13 @@
     "proved": "편지가 {domain}에서 왔음을 확인했습니다.",
     "what": {
       "COIN_CARD": "수락하면 코인 카드가 귀하의 것이 됩니다: 설명, 로고, 링크, 토크노믹스 등은 내 대시보드에서 편집할 수 있습니다.",
-      "FINTECH": "수락하면 핀테크 프로필이 귀하의 것이 되어 최신 상태로 유지할 수 있습니다."
+      "FINTECH": "수락하면 핀테크 프로필이 귀하의 것이 되어 최신 상태로 유지할 수 있습니다.",
+      "PRODUCT": "수락하면 제품 패스포트가 귀사의 소유가 됩니다: 판매자가 제안한 수정은 귀사가 결정하고, 보증, 문서, 인증 같은 브랜드 정보를 설정합니다."
     },
+    "companyLabel": "패스포트를 인수할 회사",
+    "companyHint": "제품 패스포트는 개인이 아닌 회사에 속합니다: 브랜드 정보를 책임지는 회사가 당사의 심사를 통과한 회사입니다. 이미 이 제품을 등록한 판매자들은 자신의 가격을 유지합니다.",
+    "needCompany": "먼저 회사를 등록하세요 — 제품 패스포트는 개인 계정이 아니라 회사에 양도됩니다.",
+    "toCabinet": "회사 등록",
     "accept": "이건 우리 프로젝트입니다 — 수락",
     "accepted": "완료. 페이지로 이동합니다…",
     "guest": "로그인하거나 계정을 만들면, 이 링크가 그 계정으로 페이지를 넘깁니다.",
@@ -8002,6 +8030,8 @@
       "revoked": "이 링크는 철회되었습니다.",
       "already_owned": "해당 페이지는 이미 소유자가 있습니다.",
       "subject_gone": "해당 페이지는 더 이상 존재하지 않습니다.",
+      "company_required": "패스포트를 인수할 회사를 선택하세요.",
+      "company_forbidden": "그 회사는 귀사 소유가 아니거나 Trientes에 등재되어 있지 않습니다.",
       "unauth": "먼저 로그인하세요.",
       "failed": "초대를 수락할 수 없습니다."
     }

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { ADMIN_BUTTON } from "@/lib/admin-ui";
 import { askEngineering, replyToClaim, setClaimTarget } from "@/app/actions/domain-claims";
+import type { ClaimSubjectKind } from "@/lib/claims/domain-subject";
 
 /**
  * Раздел «Письмо с домена» в деле (слайс CI).
@@ -27,7 +28,7 @@ export type ClaimEmailView = {
 
 export type ClaimTargetView = {
   id: string;
-  kind: "COIN_CARD" | "FINTECH";
+  kind: ClaimSubjectKind;
   name: string;
   domain: string;
   href: string;

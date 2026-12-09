@@ -29,6 +29,7 @@ import { notifyStaffAboutAiCheck } from "@/lib/products/ai-staff-notify";
 import { pickLocale } from "@/lib/locales";
 import { levelInputOf } from "@/lib/products/level-input";
 import { sellerAccessActor, sellerAccessDecision } from "@/lib/products/seller-access";
+import { parseClaimProof, type ClaimProofInput } from "@/lib/products/claim-proof";
 import { TRACKED_FIELDS, diffProduct, validateProductInput, type ProductInput, type TrackedField } from "@/lib/products/validate";
 import { BLOCK_LABEL_KEY, blocksOutside } from "@/lib/products/blocks";
 import { applyProductFields } from "@/lib/products/apply-fields";
@@ -521,7 +522,16 @@ export async function revertProductEdit(companyId: string, editId: string) {
 }
 
 /** Заявка производителя на владение паспортом: дело в очереди `products`. */
-export async function submitProductClaim(companyId: string, productId: string, evidence: string) {
+export async function submitProductClaim(
+  companyId: string,
+  productId: string,
+  /**
+   * Доказательства прав на бренд (ТЗ 13А.3, слайс FC). Одной строкой слов это
+   * быть не может: лист проверок требует от модератора ответить «право на бренд
+   * доказано», а доказательства в деле не было ни одного.
+   */
+  proof: ClaimProofInput,
+) {
   const userId = await requireUser();
   if (!userId) return fail("unauth");
   const company = await editorCompany(companyId, userId);
@@ -532,8 +542,8 @@ export async function submitProductClaim(companyId: string, productId: string, e
   if (!product) return fail("not_found");
   if (product.ownerCompanyId) return fail("already_owned");
 
-  const text = (evidence ?? "").trim();
-  if (text.length < 10) return fail("evidence_required");
+  const parsed = parseClaimProof(proof);
+  if (!parsed.ok) return fail(parsed.reason);
 
   const pending = await prisma.productClaim.findFirst({
     where: { productId, status: "PENDING" },
@@ -542,7 +552,16 @@ export async function submitProductClaim(companyId: string, productId: string, e
   if (pending) return fail(pending.companyId === companyId ? "already_pending" : "claim_pending");
 
   const claim = await prisma.productClaim.create({
-    data: { productId, companyId, userId, evidence: text },
+    data: {
+      productId,
+      companyId,
+      userId,
+      evidence: parsed.value.evidence,
+      trademarkNumber: parsed.value.trademarkNumber,
+      trademarkOffice: parsed.value.trademarkOffice,
+      trademarkUrl: parsed.value.trademarkUrl,
+      brandDomain: parsed.value.brandDomain,
+    },
     select: { id: true },
   });
   await ensureCase({

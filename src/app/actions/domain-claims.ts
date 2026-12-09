@@ -7,7 +7,7 @@ import { logAdminAction } from "@/lib/admin/audit";
 import { sendEmail } from "@/lib/email";
 import { appendCaseEvent } from "@/lib/cases/journal";
 import { INVITE_TTL_MS, hashToken, inviteToken, inviteUrl } from "@/lib/claims/invite";
-import { rejectionEmail, welcomeEmail } from "@/lib/claims/letters";
+import { rejectionEmail, welcomeEmail, type InviteLink } from "@/lib/claims/letters";
 
 /** Адрес сайта для ссылок письма: за nginx `req.url` указывает на localhost. */
 function publicOrigin(): string {
@@ -203,7 +203,7 @@ export async function approveDomainClaim(claimId: string, locale = "en"): Promis
 
   const origin = publicOrigin();
   const expiresAt = new Date(Date.now() + INVITE_TTL_MS);
-  const links: { name: string; url: string }[] = [];
+  const links: InviteLink[] = [];
   for (const target of chosen) {
     const token = inviteToken();
     await prisma.domainClaimInvite.create({
@@ -216,7 +216,11 @@ export async function approveDomainClaim(claimId: string, locale = "en"): Promis
         expiresAt,
       },
     });
-    links.push({ name: target.subjectName, url: inviteUrl(origin, token, locale) });
+    links.push({
+      name: target.subjectName,
+      url: inviteUrl(origin, token, locale),
+      kind: target.subjectKind,
+    });
   }
 
   const letter = welcomeEmail({

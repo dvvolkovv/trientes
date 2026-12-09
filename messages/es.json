@@ -1000,7 +1000,8 @@
         "owned": "Ya tiene propietario — no se cede por esta vía.",
         "kind": {
           "COIN_CARD": "Tarjeta de la moneda",
-          "FINTECH": "Perfil fintech"
+          "FINTECH": "Perfil fintech",
+          "PRODUCT": "Pasaporte de producto"
         },
         "letters": "Correos",
         "sideProject": "Proyecto",
@@ -4195,6 +4196,10 @@
       "reported": {
         "subject": "Un comprador denunció tu pasaporte",
         "body": "Alguien denunció “{name}” ({number}). Abre el caso para leer el informe y responder — tu respuesta irá al moderador."
+      },
+      "owner_assigned": {
+        "subject": "Pasaporte “{name}”: un propietario de la marca ha tomado el control",
+        "body": "El pasaporte “{name}” ({number}) ahora pertenece a esta empresa: {actor}. La marca demostró su dominio mediante una carta, y un moderador entregó el pasaporte. Tu oferta y tu precio se mantienen; a partir de ahora, tus ediciones del pasaporte se enviarán al propietario como propuestas."
       }
     },
     "classes": {
@@ -4574,8 +4579,25 @@
         "already_pending": "Ya reclamaste este pasaporte.",
         "claim_pending": "Otra empresa está reclamando este pasaporte en este momento.",
         "evidence_required": "Por favor, describe tu prueba (al menos 10 caracteres).",
-        "failed": "No se pudo enviar la reclamación."
-      }
+        "failed": "No se pudo enviar la reclamación.",
+        "evidence_too_long": "Acorta la descripción — 2000 caracteres como máximo.",
+        "trademark_invalid": "Un número de marca es una sola línea de 2–40 caracteres sin enlaces.",
+        "trademark_office_required": "Indica el registro que emitió este número: el número por sí solo no se puede comprobar.",
+        "trademark_number_required": "Añade el número de la marca, o deja vacío el campo del registro.",
+        "trademark_office_invalid": "Indica el registro en 2–60 caracteres.",
+        "trademark_url_invalid": "El enlace al registro debe ser una dirección https:// completa.",
+        "brand_domain_invalid": "Eso no es un dominio. Escríbelo como brand.example."
+      },
+      "proofTitle": "Prueba de derechos de marca",
+      "proofHint": "Completa lo que tengas. Aquí no se comprueba nada automáticamente — un moderador lo lee y decide; los registros de marcas son nacionales y no los consultamos.",
+      "trademarkNumber": "Número de la marca",
+      "trademarkNumberPlaceholder": "018123456",
+      "trademarkOffice": "Registro que lo emitió",
+      "trademarkOfficePlaceholder": "EUIPO, USPTO, WIPO…",
+      "trademarkUrl": "Enlace a la entrada del registro",
+      "brandDomain": "Dominio de la marca",
+      "brandDomainHint": "Tu dominio por sí solo no es una prueba — indicarías el que posees. Para probarlo, escríbenos desde una dirección de ese dominio: tu servidor de correo firma el mensaje y nosotros verificamos la firma.",
+      "documentsHint": "Los documentos de la empresa — certificado, contrato de licencia, contrato de suministro — van como adjuntos en el hilo del caso una vez enviada la solicitud: allí son privados y solo los ven tú y el revisor."
     },
     "scanLooking": "Buscando el pasaporte…",
     "scanNotFound": "Ningún pasaporte lleva aún el código de barras {code}.",
@@ -6930,6 +6952,7 @@
       "PRODUCT_UPDATED": "Producto editado",
       "PRODUCT_EDIT_REVERTED": "Edición de producto revertida",
       "PRODUCT_CLAIM_SUBMITTED": "Reclamación de fabricante enviada",
+      "PRODUCT_OWNERSHIP_TAKEN": "La propiedad del pasaporte asumida por el dominio verificado",
       "PRODUCT_REVISION_DECIDED": "Edición sugerida decidida",
       "PRODUCT_REVISION_WITHDRAWN": "Edición sugerida retirada",
       "OFFER_SAVED": "Oferta guardada",
@@ -7987,8 +8010,13 @@
     "proved": "Confirmamos que el correo vino de {domain}.",
     "what": {
       "COIN_CARD": "Acéptala y la tarjeta de la moneda pasa a ser tuya: la descripción, el logo, los enlaces, la tokenomics y el resto son editables en tu panel.",
-      "FINTECH": "Acéptala y el perfil fintech pasa a ser tuyo para mantenerlo actualizado."
+      "FINTECH": "Acéptala y el perfil fintech pasa a ser tuyo para mantenerlo actualizado.",
+      "PRODUCT": "Acéptalo y el pasaporte del producto pasará a ser de tu empresa: tú decides sobre las ediciones propuestas por los vendedores y estableces los datos de la marca — garantía, documentos, certificación."
     },
+    "companyLabel": "Empresa que recibe el pasaporte",
+    "companyHint": "Un pasaporte de producto pertenece a una empresa, no a una persona: la empresa que respalda los datos de la marca es la que superó nuestras verificaciones. Los vendedores que ya publican este producto mantienen sus precios.",
+    "needCompany": "Registra primero tu empresa — un pasaporte de producto se entrega a una empresa, no a una cuenta personal.",
+    "toCabinet": "Registrar una empresa",
     "accept": "Este es nuestro proyecto — aceptar",
     "accepted": "Listo. Te llevamos a la página…",
     "guest": "Inicia sesión o crea una cuenta, y este enlace cederá la página a esa cuenta.",
@@ -8002,6 +8030,8 @@
       "revoked": "Este enlace fue retirado.",
       "already_owned": "Esa página ya tiene un propietario.",
       "subject_gone": "Esa página ya no existe.",
+      "company_required": "Elige la empresa que recibe el pasaporte.",
+      "company_forbidden": "Esa empresa no es tuya o no está registrada en Trientes.",
       "unauth": "Primero inicia sesión.",
       "failed": "No se pudo aceptar la invitación."
     }

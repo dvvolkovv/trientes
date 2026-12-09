@@ -23,7 +23,11 @@ export type InviteError =
   | "accepted"
   | "revoked"
   | "already_owned"
-  | "subject_gone";
+  | "subject_gone"
+  /** Паспорт товара достаётся предприятию, а человек его не назвал. */
+  | "company_required"
+  /** Названное предприятие не его, снято надзором или не прошло очередь. */
+  | "company_forbidden";
 
 type Db = PrismaClient | Prisma.TransactionClient;
 
@@ -51,9 +55,22 @@ export async function acceptInvite(
   db: Db,
   token: string,
   userId: string,
+  /**
+   * Предприятие, которым человек принимает паспорт товара (слайс FC).
+   * Куратором карточки монеты становится человек, а владельцем карточки мира —
+   * лицо, прошедшее KYB: за её содержание отвечает оно (разбор CC).
+   */
+  companyId: string | null = null,
   now: Date = new Date(),
 ): Promise<
-  | { ok: true; subjectKind: ClaimSubjectKind; subjectId: string; claimId: string }
+  | {
+      ok: true;
+      subjectKind: ClaimSubjectKind;
+      subjectId: string;
+      claimId: string;
+      companyId: string | null;
+      subjectName: string;
+    }
   | { ok: false; reason: InviteError }
 > {
   const invite = await db.domainClaimInvite.findUnique({
@@ -75,31 +92,67 @@ export async function acceptInvite(
 
   // Объект мог обрести владельца между письмом и переходом: передавать его
   // этой дверью нельзя (та же причина, по которой занятая цель не выбирается).
+  let subjectName = "";
+  let takerCompanyId: string | null = null;
   if (invite.subjectKind === "COIN_CARD") {
     const card = await db.coinCard.findUnique({
       where: { id: invite.subjectId },
-      select: { stewardUserId: true, companyId: true },
+      select: { name: true, symbol: true, stewardUserId: true, companyId: true },
     });
     if (card === null) return { ok: false, reason: "subject_gone" };
     if (card.stewardUserId !== null || card.companyId !== null) {
       return { ok: false, reason: "already_owned" };
     }
+    subjectName = `${card.name} (${card.symbol})`;
+  } else if (invite.subjectKind === "PRODUCT") {
+    const product = await db.product.findFirst({
+      where: { id: invite.subjectId, deletedAt: null },
+      select: { name: true, ownerCompanyId: true, suspendedAt: true, mergedIntoId: true },
+    });
+    if (product === null || product.suspendedAt !== null || product.mergedIntoId !== null) {
+      return { ok: false, reason: "subject_gone" };
+    }
+    if (product.ownerCompanyId !== null) return { ok: false, reason: "already_owned" };
+    if (companyId === null || companyId === "") return { ok: false, reason: "company_required" };
+    // Человек назвал предприятие сам, значит проверяем и членство, и листинг:
+    // паспорт нельзя отдать предприятию, которого нет на витрине (то же правило,
+    // что у одобрения заявки производителя).
+    const member = await db.companyMember.findFirst({
+      where: {
+        userId,
+        companyId,
+        role: { in: ["OWNER", "EDITOR"] },
+        company: { status: "APPROVED", deletedAt: null, suspendedAt: null },
+      },
+      select: { companyId: true },
+    });
+    if (member === null) return { ok: false, reason: "company_forbidden" };
+    subjectName = product.name;
+    takerCompanyId = companyId;
   } else {
     const row = await db.fintechCompany.findUnique({
       where: { id: invite.subjectId },
-      select: { ownerUserId: true },
+      select: { displayName: true, ownerUserId: true },
     });
     if (row === null) return { ok: false, reason: "subject_gone" };
     if (row.ownerUserId !== null) return { ok: false, reason: "already_owned" };
+    subjectName = row.displayName;
   }
 
   const taken = await db.domainClaimInvite.updateMany({
     where: { id: invite.id, acceptedAt: null, revokedAt: null },
-    data: { acceptedAt: now, acceptedById: userId },
+    data: { acceptedAt: now, acceptedById: userId, acceptedCompanyId: takerCompanyId },
   });
   if (taken.count === 0) return { ok: false, reason: "accepted" };
 
-  if (invite.subjectKind === "COIN_CARD") {
+  if (invite.subjectKind === "PRODUCT") {
+    await db.product.update({
+      where: { id: invite.subjectId },
+      // Хозяином карточки мира становится предприятие — то же поле, что ставит
+      // одобренная заявка производителя: у владения один автор.
+      data: { ownerCompanyId: takerCompanyId },
+    });
+  } else if (invite.subjectKind === "COIN_CARD") {
     await db.coinCard.update({
       where: { id: invite.subjectId },
       // Куратором становится тот, кто доказал домен письмом и пришёл по ссылке.
@@ -119,5 +172,7 @@ export async function acceptInvite(
     subjectKind: invite.subjectKind as ClaimSubjectKind,
     subjectId: invite.subjectId,
     claimId: invite.claimId,
+    companyId: takerCompanyId,
+    subjectName,
   };
 }

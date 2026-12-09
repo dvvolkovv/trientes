@@ -1000,7 +1000,8 @@
         "owned": "Već ima vlasnika — ne predaje se kroz ova vrata.",
         "kind": {
           "COIN_CARD": "Kartica kovanice",
-          "FINTECH": "Fintech profil"
+          "FINTECH": "Fintech profil",
+          "PRODUCT": "Putovnica proizvoda"
         },
         "letters": "Pisma",
         "sideProject": "Projekt",
@@ -4195,6 +4196,10 @@
       "reported": {
         "subject": "Kupac je prijavio vašu putovnicu",
         "body": "Netko je prijavio “{name}” ({number}). Otvorite predmet kako biste pročitali prijavu i odgovorili — vaš odgovor ide moderatoru."
+      },
+      "owner_assigned": {
+        "subject": "Putovnica “{name}”: vlasnik brenda ju je preuzeo",
+        "body": "Putovnica “{name}” ({number}) sada pripada ovoj tvrtki: {actor}. Brend je dokazao vlasništvo nad domenom pismom, a moderator je predao putovnicu. Vaša ponuda i vaša cijena ostaju nepromijenjene; od sada vaše izmjene putovnice idu vlasniku kao prijedlozi."
       }
     },
     "classes": {
@@ -4574,8 +4579,25 @@
         "already_pending": "Već ste zatražili ovu putovnicu.",
         "claim_pending": "Druga tvrtka trenutačno zatražuje ovu putovnicu.",
         "evidence_required": "Opišite svoj dokaz (najmanje 10 znakova).",
-        "failed": "Nije moguće poslati zahtjev."
-      }
+        "failed": "Nije moguće poslati zahtjev.",
+        "evidence_too_long": "Skratite opis — najviše 2000 znakova.",
+        "trademark_invalid": "Broj žiga je jedan redak od 2–40 znakova bez poveznica.",
+        "trademark_office_required": "Navedite registar koji je izdao ovaj broj: sam broj se ne može provjeriti.",
+        "trademark_number_required": "Dodajte broj žiga ili ostavite polje registra prazno.",
+        "trademark_office_invalid": "Navedite naziv registra u 2–60 znakova.",
+        "trademark_url_invalid": "Poveznica na registar mora biti puna https:// adresa.",
+        "brand_domain_invalid": "To nije domena. Napišite je kao brand.example."
+      },
+      "proofTitle": "Dokaz prava na brend",
+      "proofHint": "Ispunite ono što imate. Ovdje se ništa ne provjerava automatski — moderator to čita i odlučuje; registri žigova su nacionalni i mi ih ne upitujemo.",
+      "trademarkNumber": "Broj žiga",
+      "trademarkNumberPlaceholder": "018123456",
+      "trademarkOffice": "Registar koji ga je izdao",
+      "trademarkOfficePlaceholder": "EUIPO, USPTO, WIPO…",
+      "trademarkUrl": "Poveznica na unos u registru",
+      "brandDomain": "Domena brenda",
+      "brandDomainHint": "Sama vaša domena nije dokaz — naveli biste onu koju posjedujete. Za dokaz, pišite nam s adrese na toj domeni: pismo potpisuje vaš poslužitelj e‑pošte, a mi provjeravamo potpis.",
+      "documentsHint": "Dokumenti tvrtke — certifikat, licencni ugovor, ugovor o opskrbi — šalju se kao privici u temi predmeta nakon što se zahtjev pošalje: ondje su privatni i vidljivi samo vama i pregledavatelju."
     },
     "scanLooking": "Traži se putovnica…",
     "scanNotFound": "Još nijedna putovnica ne sadrži barkod {code}.",
@@ -6930,6 +6952,7 @@
       "PRODUCT_UPDATED": "Proizvod uređen",
       "PRODUCT_EDIT_REVERTED": "Uređivanje proizvoda vraćeno",
       "PRODUCT_CLAIM_SUBMITTED": "Zahtjev proizvođača predan",
+      "PRODUCT_OWNERSHIP_TAKEN": "Vlasništvo nad putovnicom proizvoda preuzeto od strane verificirane domene",
       "PRODUCT_REVISION_DECIDED": "O predloženoj izmjeni odlučeno",
       "PRODUCT_REVISION_WITHDRAWN": "Predložena izmjena povučena",
       "OFFER_SAVED": "Ponuda spremljena",
@@ -7987,8 +8010,13 @@
     "proved": "Potvrdili smo da je poruka došla s {domain}.",
     "what": {
       "COIN_CARD": "Prihvatite i kartica kovanice postaje vaša: opis, logo, poveznice, tokenomika i ostalo uređuju se u vašem profilu.",
-      "FINTECH": "Prihvatite i fintech profil postaje vaš da ga održavate ažurnim."
+      "FINTECH": "Prihvatite i fintech profil postaje vaš da ga održavate ažurnim.",
+      "PRODUCT": "Prihvatite i putovnica proizvoda postaje vlasništvo vaše tvrtke: vi odlučujete o izmjenama koje predlažu prodavatelji i postavljate činjenice o brendu — jamstvo, dokumenti, certifikacija."
     },
+    "companyLabel": "Tvrtka koja preuzima putovnicu proizvoda",
+    "companyHint": "Putovnica proizvoda pripada tvrtki, ne osobi: tvrtka koja stoji iza činjenica o brendu jest ona koja je prošla naše provjere. Prodavatelji koji već uvršćuju ovaj proizvod zadržavaju svoje cijene.",
+    "needCompany": "Najprije registrirajte svoju tvrtku — putovnica proizvoda predaje se tvrtki, a ne osobnom računu.",
+    "toCabinet": "Registrirati tvrtku",
     "accept": "Ovo je naš projekt — prihvatite",
     "accepted": "Gotovo. Vodimo vas na stranicu…",
     "guest": "Prijavite se ili izradite račun i ova će poveznica predati stranicu tom računu.",
@@ -8002,6 +8030,8 @@
       "revoked": "Ova je poveznica povučena.",
       "already_owned": "Ta stranica već ima vlasnika.",
       "subject_gone": "Ta stranica više ne postoji.",
+      "company_required": "Odabrati tvrtku koja preuzima putovnicu.",
+      "company_forbidden": "Ta tvrtka nije vaša ili nije uvrštena na Trientes.",
       "unauth": "Najprije se prijavite.",
       "failed": "Nije moguće prihvatiti poziv."
     }

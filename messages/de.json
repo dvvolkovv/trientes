@@ -1000,7 +1000,8 @@
         "owned": "Hat bereits einen Eigentümer — wird nicht über diese Tür übergeben.",
         "kind": {
           "COIN_CARD": "Coin-Karte",
-          "FINTECH": "Fintech-Profil"
+          "FINTECH": "Fintech-Profil",
+          "PRODUCT": "Produktpass"
         },
         "letters": "Schreiben",
         "sideProject": "Projekt",
@@ -4195,6 +4196,10 @@
       "reported": {
         "subject": "Ein Käufer hat Ihren Pass gemeldet",
         "body": "Jemand hat „{name}“ ({number}) gemeldet. Öffnen Sie den Fall, um den Bericht zu lesen und zu antworten — Ihre Antwort geht an den Moderator."
+      },
+      "owner_assigned": {
+        "subject": "Pass „{name}“: Ein Markeninhaber hat ihn übernommen",
+        "body": "Der Pass „{name}“ ({number}) gehört jetzt diesem Unternehmen: {actor}. Die Marke hat ihre Domain per Schreiben bestätigt, und ein Moderator hat den Pass übertragen. Ihr Angebot und Ihr Preis bleiben wie sie sind; von nun an gehen Ihre Bearbeitungen am Pass als Vorschläge an den Inhaber."
       }
     },
     "classes": {
@@ -4574,8 +4579,25 @@
         "already_pending": "Sie haben diesen Produktpass bereits beansprucht.",
         "claim_pending": "Ein anderes Unternehmen beansprucht diesen Produktpass gerade.",
         "evidence_required": "Bitte beschreiben Sie Ihren Nachweis (mindestens 10 Zeichen).",
-        "failed": "Konnte den Anspruch nicht senden."
-      }
+        "failed": "Konnte den Anspruch nicht senden.",
+        "evidence_too_long": "Kürzen Sie die Beschreibung — höchstens 2000 Zeichen.",
+        "trademark_invalid": "Eine Markennummer ist eine einzelne Zeile mit 2–40 Zeichen ohne Links.",
+        "trademark_office_required": "Nennen Sie das Register, das diese Nummer ausgestellt hat: Die Nummer allein kann nicht geprüft werden.",
+        "trademark_number_required": "Fügen Sie die Markennummer hinzu oder lassen Sie das Registerfeld leer.",
+        "trademark_office_invalid": "Nennen Sie das Register in 2–60 Zeichen.",
+        "trademark_url_invalid": "Der Registerlink muss eine vollständige https://-Adresse sein.",
+        "brand_domain_invalid": "Das ist keine Domain. Schreiben Sie sie als brand.example."
+      },
+      "proofTitle": "Nachweis von Markenrechten",
+      "proofHint": "Tragen Sie ein, was Sie haben. Hier wird nichts automatisch geprüft — ein Moderator liest es und entscheidet; Markenregister sind national, und wir fragen sie nicht ab.",
+      "trademarkNumber": "Markennummer",
+      "trademarkNumberPlaceholder": "018123456",
+      "trademarkOffice": "Register, das sie ausgestellt hat",
+      "trademarkOfficePlaceholder": "EUIPO, USPTO, WIPO…",
+      "trademarkUrl": "Link zum Registereintrag",
+      "brandDomain": "Markendomain",
+      "brandDomainHint": "Ihre Domain allein ist kein Beweis — Sie würden die angeben, die Ihnen gehört. Um sie zu beweisen, schreiben Sie uns von einer Adresse auf dieser Domain: Die E-Mail wird von Ihrem Mailserver signiert, und wir prüfen die Signatur.",
+      "documentsHint": "Unternehmensdokumente — Zertifikat, Lizenzvertrag, Liefervertrag — fügen Sie nach dem Absenden des Anspruchs als Anhänge im Fall-Thread hinzu: Dort sind sie privat und nur für Sie und den Prüfer sichtbar."
     },
     "scanLooking": "Suche nach dem Pass…",
     "scanNotFound": "Noch enthält kein Pass den Barcode {code}.",
@@ -6930,6 +6952,7 @@
       "PRODUCT_UPDATED": "Produkt bearbeitet",
       "PRODUCT_EDIT_REVERTED": "Produktbearbeitung rückgängig gemacht",
       "PRODUCT_CLAIM_SUBMITTED": "Herstelleranspruch eingereicht",
+      "PRODUCT_OWNERSHIP_TAKEN": "Passporteigentum von verifizierter Domain übernommen",
       "PRODUCT_REVISION_DECIDED": "Vorgeschlagene Bearbeitung entschieden",
       "PRODUCT_REVISION_WITHDRAWN": "Vorgeschlagene Bearbeitung zurückgezogen",
       "OFFER_SAVED": "Angebot gespeichert",
@@ -7987,8 +8010,13 @@
     "proved": "Wir haben bestätigt, dass die E-Mail von {domain} kam.",
     "what": {
       "COIN_CARD": "Akzeptiere sie und die Coin-Karte gehört dir: Beschreibung, Logo, Links, Tokenomics und der Rest sind in deinem Bereich bearbeitbar.",
-      "FINTECH": "Akzeptiere sie und das Fintech-Profil gehört dir, um es aktuell zu halten."
+      "FINTECH": "Akzeptiere sie und das Fintech-Profil gehört dir, um es aktuell zu halten.",
+      "PRODUCT": "Akzeptieren Sie es, und der Produktpass gehört Ihrem Unternehmen: Sie entscheiden über von Verkäufern vorgeschlagene Änderungen, und Sie legen die Markenfakten fest — Garantie, Dokumente, Zertifizierung."
     },
+    "companyLabel": "Unternehmen, das den Pass übernimmt",
+    "companyHint": "Ein Produktpass gehört einem Unternehmen, nicht einer Person: Das Unternehmen, das hinter den Markenfakten steht, ist dasjenige, das unsere Prüfungen bestanden hat. Verkäufer, die dieses Produkt bereits anbieten, behalten ihre Preise.",
+    "needCompany": "Registrieren Sie zuerst Ihr Unternehmen — ein Produktpass wird an ein Unternehmen übergeben, nicht an ein persönliches Konto.",
+    "toCabinet": "Unternehmen registrieren",
     "accept": "Das ist unser Projekt — annehmen",
     "accepted": "Erledigt. Wir leiten dich zur Seite weiter…",
     "guest": "Melde dich an oder erstelle ein Konto, dann überträgt dieser Link die Seite an dieses Konto.",
@@ -8002,6 +8030,8 @@
       "revoked": "Dieser Link wurde widerrufen.",
       "already_owned": "Diese Seite hat bereits einen Inhaber.",
       "subject_gone": "Diese Seite existiert nicht mehr.",
+      "company_required": "Wählen Sie das Unternehmen, das den Pass übernimmt.",
+      "company_forbidden": "Dieses Unternehmen gehört Ihnen nicht oder ist nicht auf Trientes gelistet.",
       "unauth": "Melde dich zuerst an.",
       "failed": "Konnte die Einladung nicht annehmen."
     }

@@ -1000,7 +1000,8 @@
         "owned": "Already has an owner — not handed over through this door.",
         "kind": {
           "COIN_CARD": "Coin card",
-          "FINTECH": "Fintech profile"
+          "FINTECH": "Fintech profile",
+          "PRODUCT": "Product passport"
         },
         "letters": "Letters",
         "sideProject": "Project",
@@ -4195,6 +4196,10 @@
       "reported": {
         "subject": "A buyer reported your passport",
         "body": "Someone reported “{name}” ({number}). Open the case to read the report and answer — your reply goes to the moderator."
+      },
+      "owner_assigned": {
+        "subject": "Passport “{name}”: a brand owner has taken it over",
+        "body": "The passport “{name}” ({number}) now belongs to this company: {actor}. The brand proved its domain by letter, and a moderator handed the passport over. Your offer and your price stay as they are; from now on your edits to the passport go to the owner as proposals."
       }
     },
     "classes": {
@@ -4558,7 +4563,7 @@
       "subtitle": "Claim the passport of «{name}» for your company.",
       "companyLabel": "Company",
       "evidenceLabel": "How can we tell it is yours?",
-      "evidencePlaceholder": "Trademark number, the domain on the packaging, a contract — anything staff can check.",
+      "evidencePlaceholder": "Why this passport should go to your company: you make this product, you own the brand, you hold the contract.",
       "submit": "Send the claim",
       "sending": "Sending…",
       "back": "Back to the passport",
@@ -4574,8 +4579,25 @@
         "already_pending": "You have already claimed this passport.",
         "claim_pending": "Another company is claiming this passport right now.",
         "evidence_required": "Please describe your proof (at least 10 characters).",
-        "failed": "Could not send the claim."
-      }
+        "failed": "Could not send the claim.",
+        "evidence_too_long": "Shorten the description — 2000 characters at most.",
+        "trademark_invalid": "A trademark number is a single line of 2–40 characters without links.",
+        "trademark_office_required": "Name the registry that issued this number: the number alone cannot be checked.",
+        "trademark_number_required": "Add the trademark number, or leave the registry field empty.",
+        "trademark_office_invalid": "Name the registry in 2–60 characters.",
+        "trademark_url_invalid": "The registry link must be a full https:// address.",
+        "brand_domain_invalid": "That is not a domain. Write it as brand.example."
+      },
+      "proofTitle": "Proof of brand rights",
+      "proofHint": "Fill in what you have. Nothing here is checked automatically — a moderator reads it and decides; trademark registers are national and we do not query them.",
+      "trademarkNumber": "Trademark number",
+      "trademarkNumberPlaceholder": "018123456",
+      "trademarkOffice": "Registry that issued it",
+      "trademarkOfficePlaceholder": "EUIPO, USPTO, WIPO…",
+      "trademarkUrl": "Link to the registry entry",
+      "brandDomain": "Brand domain",
+      "brandDomainHint": "Your domain alone is not proof — you would name the one you own. To prove it, write to us from an address at that domain: the letter is signed by your mail server, and we check the signature.",
+      "documentsHint": "Company documents — certificate, licence agreement, supply contract — go as attachments in the case thread once the claim is sent: there they are private and visible only to you and the reviewer."
     },
     "scanLooking": "Looking for the passport…",
     "scanNotFound": "No passport carries the barcode {code} yet.",
@@ -6930,6 +6952,7 @@
       "PRODUCT_UPDATED": "Product edited",
       "PRODUCT_EDIT_REVERTED": "Product edit reverted",
       "PRODUCT_CLAIM_SUBMITTED": "Manufacturer claim submitted",
+      "PRODUCT_OWNERSHIP_TAKEN": "Passport ownership taken over by proven domain",
       "PRODUCT_REVISION_DECIDED": "Suggested edit decided",
       "PRODUCT_REVISION_WITHDRAWN": "Suggested edit withdrawn",
       "OFFER_SAVED": "Offer saved",
@@ -7987,8 +8010,13 @@
     "proved": "We confirmed the letter came from {domain}.",
     "what": {
       "COIN_CARD": "Accept it and the coin card becomes yours: description, logo, links, tokenomics and the rest are editable in your cabinet.",
-      "FINTECH": "Accept it and the fintech profile becomes yours to keep current."
+      "FINTECH": "Accept it and the fintech profile becomes yours to keep current.",
+      "PRODUCT": "Accept it and the product passport becomes your company's: you decide on edits proposed by sellers, and you set the brand facts — warranty, documents, certification."
     },
+    "companyLabel": "Company that takes the passport",
+    "companyHint": "A product passport belongs to a company, not to a person: the company that stands behind the brand facts is the one that passed our checks. Sellers who already list this product keep their prices.",
+    "needCompany": "Register your company first — a product passport is handed over to a company, not to a personal account.",
+    "toCabinet": "Register a company",
     "accept": "This is our project — accept",
     "accepted": "Done. Taking you to the page…",
     "guest": "Sign in or create an account, and this link hands the page to that account.",
@@ -8002,6 +8030,8 @@
       "revoked": "This link was withdrawn.",
       "already_owned": "That page already has an owner.",
       "subject_gone": "That page no longer exists.",
+      "company_required": "Choose the company that takes the passport.",
+      "company_forbidden": "That company is not yours, or it is not listed on Trientes.",
       "unauth": "Sign in first.",
       "failed": "Could not accept the invite."
     }

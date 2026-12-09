@@ -103,6 +103,36 @@ export async function findTargets(
     });
   }
 
+  // Паспорта товара мира (слайс FC): домен бренда у них свой, и кандидатами идут
+  // только опубликованные — черновик снаружи не существует (правило DH), а снятый
+  // надзором и слитый дубль передавать нечего.
+  const products = await db.product.findMany({
+    where: {
+      deletedAt: null,
+      publishedAt: { not: null },
+      suspendedAt: null,
+      mergedIntoId: null,
+      brandWebsite: { not: null },
+    },
+    select: { id: true, name: true, brand: true, brandWebsite: true, ownerCompanyId: true },
+  });
+  for (const row of products) {
+    const domain = subjectDomain({ kind: "PRODUCT", brandWebsite: row.brandWebsite });
+    if (domain === null) continue;
+    const match = domainMatches(provedDomain, domain);
+    if (match === null) continue;
+    out.push({
+      subjectKind: "PRODUCT",
+      subjectId: row.id,
+      // Имя с брендом: у одного домена бывает десяток паспортов, и «Чай» без
+      // бренда в списке целей не отличить от соседнего «Чая».
+      subjectName: row.brand ? `${row.name} (${row.brand})` : row.name,
+      subjectDomain: domain,
+      match,
+      owned: row.ownerCompanyId !== null,
+    });
+  }
+
   const fintechs = await db.fintechCompany.findMany({
     where: { status: "APPROVED" },
     select: { id: true, displayName: true, website: true, ownerUserId: true },

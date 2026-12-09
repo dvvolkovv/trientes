@@ -8,7 +8,7 @@
  */
 
 /** Какие объекты умеют принимать такое доказательство. */
-export type ClaimSubjectKind = "COIN_CARD" | "FINTECH";
+export type ClaimSubjectKind = "COIN_CARD" | "FINTECH" | "PRODUCT";
 
 export type SubjectSource =
   | {
@@ -21,6 +21,15 @@ export type SubjectSource =
   | {
       kind: "FINTECH";
       website: string;
+    }
+  | {
+      /**
+       * Паспорт товара мира (слайс FC): домен бренда у него свой
+       * (`Product.brandWebsite`, слайс ET) — его-то и сверяем. В день слайса CI
+       * этого поля не существовало вовсе, поэтому паспортов в двери не было.
+       */
+      kind: "PRODUCT";
+      brandWebsite: string | null;
     };
 
 /** Как домен письма сошёлся с доменом объекта. */
@@ -83,6 +92,7 @@ export function siteDomain(raw: unknown): string | null {
 /** Домен объекта: что именно считается его сайтом, решает вид объекта. */
 export function subjectDomain(source: SubjectSource): string | null {
   if (source.kind === "FINTECH") return siteDomain(source.website);
+  if (source.kind === "PRODUCT") return siteDomain(source.brandWebsite);
   const declared = siteDomain((source.links as { website?: unknown } | null)?.website);
   return declared ?? siteDomain(source.coinWebsiteUrl);
 }

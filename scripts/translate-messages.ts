@@ -262,6 +262,10 @@ const GLOSSARY: Record<string, string> = {
     // покупатель (решение BC). Одно слово на две вещи — болезнь BQ.
     "stock (quantity on hand) → остаток (never «наличие»)",
     "purchase order → заказ поставщику (never «заявка на закупку» в кабинете)",
+    // Слайс FC: «claim» в паспорте товара — заявка производителя, а не жалоба.
+    "manufacturer claim → заявка производителя (never «жалоба», never «претензия»)",
+    "trademark → товарный знак; registry (trademark office) → реестр",
+    "moderator / reviewer → проверяющий (never «согласующий» вне раздела согласования)",
     "item type → тип позиции; basics (first wizard step) → основное",
     // Там же: «Preview and publish» прогон перевёл как «Предпросмотр и опубликовать» —
     // в названии шага обе части обязаны быть существительными.

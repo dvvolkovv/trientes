@@ -1100,6 +1100,7 @@ model Company {
   owner               User                  @relation(fields: [ownerUserId], references: [id], onDelete: Cascade)
   members             CompanyMember[]
   dossierAccesses     DossierAccess[]       @relation("DossierAccessCompany")
+  domainClaimInvites  DomainClaimInvite[]   @relation("DomainClaimInviteCompany")
   invites             CompanyInvite[]
   memberInvites       CompanyMemberInvite[]
   serviceOrders       ServiceOrder[]
@@ -2276,6 +2277,8 @@ enum AdminNotificationKind {
 enum ClaimSubjectKind {
   COIN_CARD
   FINTECH
+  /// Паспорт товара мира: домен бренда в самом паспорте (слайс FC).
+  PRODUCT
 }
 
 enum DomainClaimStatus {
@@ -2411,6 +2414,10 @@ model DomainClaimInvite {
   acceptedAt   DateTime?
   acceptedById String?
   acceptedBy   User?     @relation("DomainClaimInviteAcceptor", fields: [acceptedById], references: [id], onDelete: SetNull)
+  /// Паспорт товара достаётся предприятию, а не человеку: за содержание карточки
+  /// мира отвечает лицо, прошедшее KYB (слайс FC).
+  acceptedCompanyId String?
+  acceptedCompany   Company? @relation("DomainClaimInviteCompany", fields: [acceptedCompanyId], references: [id], onDelete: SetNull)
   revokedAt    DateTime?
 
   createdAt DateTime @default(now())
@@ -3093,6 +3100,18 @@ model ProductClaim {
 
   evidence  String @db.Text
   documents Json?
+
+  /// Доказательства прав на бренд (ТЗ 13А.3, слайс FC). Формата номера не
+  /// проверяем: номера знаков национальны, и своя таблица отстала бы в тот же
+  /// месяц (тот же разбор, что у реквизитов BV).
+  trademarkNumber String?
+  trademarkOffice String?
+  /// Адрес, по которому знак проверяют в реестре — другое обещание, чем наше
+  /// слово, поэтому своё поле (правило BV).
+  trademarkUrl    String?
+  /// Домен бренда, названный заявителем. Доказательством не является: он назовёт
+  /// тот, которым владеет. Доказывает письмо с домена (слайс CI).
+  brandDomain     String?
 
   status       RequestStatus @default(PENDING)
   decidedById  String?

@@ -1000,7 +1000,8 @@
         "owned": "A déjà un propriétaire — non remis par cette porte.",
         "kind": {
           "COIN_CARD": "Fiche de coin",
-          "FINTECH": "Profil fintech"
+          "FINTECH": "Profil fintech",
+          "PRODUCT": "Passeport produit"
         },
         "letters": "Lettres",
         "sideProject": "Projet",
@@ -4195,6 +4196,10 @@
       "reported": {
         "subject": "Un acheteur a signalé votre passeport",
         "body": "Quelqu'un a signalé « {name} » ({number}). Ouvrez le dossier pour lire le signalement et répondre — votre réponse sera envoyée au modérateur"
+      },
+      "owner_assigned": {
+        "subject": "Passeport « {name} » : un propriétaire de marque en a pris le contrôle",
+        "body": "Le passeport « {name} » ({number}) appartient désormais à cette entreprise : {actor}. La marque a prouvé la propriété de son domaine par courrier, et un modérateur a transféré le passeport. Votre offre et votre prix restent inchangés ; dorénavant, vos modifications du passeport seront envoyées au propriétaire comme propositions."
       }
     },
     "classes": {
@@ -4574,8 +4579,25 @@
         "already_pending": "Vous avez déjà revendiqué ce passeport.",
         "claim_pending": "Une autre entreprise revendique ce passeport en ce moment.",
         "evidence_required": "Veuillez décrire votre preuve (au moins 10 caractères).",
-        "failed": "Impossible d’envoyer la demande."
-      }
+        "failed": "Impossible d’envoyer la demande.",
+        "evidence_too_long": "Raccourcissez la description — 2000 caractères au maximum",
+        "trademark_invalid": "Un numéro de marque tient sur une seule ligne de 2 à 40 caractères, sans liens",
+        "trademark_office_required": "Indiquez le registre qui a délivré ce numéro : le numéro seul ne peut pas être vérifié",
+        "trademark_number_required": "Ajoutez le numéro de marque, ou laissez le champ du registre vide",
+        "trademark_office_invalid": "Indiquez le registre en 2 à 60 caractères",
+        "trademark_url_invalid": "Le lien vers le registre doit être une adresse https:// complète",
+        "brand_domain_invalid": "Ce n’est pas un domaine. Écrivez-le sous la forme brand.example"
+      },
+      "proofTitle": "Preuve des droits sur la marque",
+      "proofHint": "Remplissez ce que vous avez. Rien n’est vérifié automatiquement — un modérateur lit et décide ; les registres de marques sont nationaux et nous ne les consultons pas",
+      "trademarkNumber": "Numéro de marque",
+      "trademarkNumberPlaceholder": "018123456",
+      "trademarkOffice": "Registre qui l’a délivré",
+      "trademarkOfficePlaceholder": "EUIPO, USPTO, WIPO…",
+      "trademarkUrl": "Lien vers l’inscription au registre",
+      "brandDomain": "Domaine de la marque",
+      "brandDomainHint": "Votre domaine à lui seul ne constitue pas une preuve — vous pourriez simplement indiquer celui que vous possédez. Pour le prouver, écrivez‑nous depuis une adresse sur ce domaine : le courriel est signé par votre serveur de messagerie, et nous vérifions la signature.",
+      "documentsHint": "Les documents de l’entreprise — certificat, contrat de licence, contrat de fourniture — doivent être ajoutés en pièces jointes dans le fil du dossier une fois la demande envoyée : ils y sont privés et visibles uniquement par vous et l’examinateur."
     },
     "scanLooking": "Recherche du passeport…",
     "scanNotFound": "Aucun passeport ne porte encore le code-barres {code}.",
@@ -6930,6 +6952,7 @@
       "PRODUCT_UPDATED": "Produit modifié",
       "PRODUCT_EDIT_REVERTED": "Modification de produit annulée",
       "PRODUCT_CLAIM_SUBMITTED": "Revendication de fabricant soumise",
+      "PRODUCT_OWNERSHIP_TAKEN": "La propriété du passeport a été reprise par un domaine vérifié",
       "PRODUCT_REVISION_DECIDED": "Proposition de modification décidée",
       "PRODUCT_REVISION_WITHDRAWN": "Proposition de modification retirée",
       "OFFER_SAVED": "Offre enregistrée",
@@ -7987,8 +8010,13 @@
     "proved": "Nous avons confirmé que le courrier venait de {domain}.",
     "what": {
       "COIN_CARD": "Acceptez et la fiche de la pièce devient la vôtre : description, logo, liens, tokenomics et le reste sont modifiables dans votre espace.",
-      "FINTECH": "Acceptez et le profil fintech devient le vôtre à tenir à jour."
+      "FINTECH": "Acceptez et le profil fintech devient le vôtre à tenir à jour.",
+      "PRODUCT": "Acceptez-la et le passeport produit devient celui de votre entreprise : vous décidez des modifications proposées par les vendeurs, et vous définissez les informations de la marque — garantie, documents, certification."
     },
+    "companyLabel": "Entreprise qui reçoit le passeport",
+    "companyHint": "Un passeport produit appartient à une entreprise, pas à une personne : l'entreprise qui soutient les informations de la marque est celle qui a passé nos vérifications. Les vendeurs qui répertorient déjà ce produit conservent leurs prix.",
+    "needCompany": "Enregistrez d'abord votre entreprise — un passeport produit est remis à une entreprise, pas à un compte personnel.",
+    "toCabinet": "Enregistrer une entreprise",
     "accept": "C’est notre projet — accepter",
     "accepted": "C’est fait. Nous vous emmenons vers la page…",
     "guest": "Connectez-vous ou créez un compte, et ce lien remettra la page à ce compte.",
@@ -8002,6 +8030,8 @@
       "revoked": "Ce lien a été retiré.",
       "already_owned": "Cette page a déjà un propriétaire.",
       "subject_gone": "Cette page n’existe plus.",
+      "company_required": "Choisissez l’entreprise qui reçoit le passeport.",
+      "company_forbidden": "Cette entreprise ne vous appartient pas, ou elle n’est pas répertoriée sur Trientes.",
       "unauth": "Connectez-vous d’abord.",
       "failed": "Impossible d’accepter l’invitation."
     }

@@ -128,6 +128,20 @@ export default async function AdminCasePage({
         })
       : null;
 
+  // Адреса паспортов среди целей заявки: страница паспорта живёт по `slug`, а в
+  // цели лежит id. Один запрос на дело, а не на строку (слайс FC).
+  const claimProductSlugs = new Map<string, string>();
+  if (claim !== null) {
+    const ids = claim.targets.filter((t) => t.subjectKind === "PRODUCT").map((t) => t.subjectId);
+    if (ids.length > 0) {
+      const rows = await prisma.product.findMany({
+        where: { id: { in: ids } },
+        select: { id: true, slug: true },
+      });
+      for (const row of rows) claimProductSlugs.set(row.id, row.slug);
+    }
+  }
+
   // Жалоба правообладателя: сам материал, довод и где он стоял (слайс EK).
   const mediaClaim =
     c.subjectType === "MEDIA_CLAIM"
@@ -574,7 +588,11 @@ export default async function AdminCasePage({
                 href:
                   target.subjectKind === "COIN_CARD"
                     ? `/${locale}/admin/coin-cards`
-                    : `/${locale}/fintech`,
+                    : target.subjectKind === "PRODUCT"
+                      // Паспорт открывается своей страницей: проверяющий решает про
+                      // конкретную вещь, а не про каталог (слайс FC).
+                      ? `/${locale}/product/${claimProductSlugs.get(target.subjectId) ?? target.subjectId}`
+                      : `/${locale}/fintech`,
                 selected: target.selected,
                 owned: target.owned,
               }))}

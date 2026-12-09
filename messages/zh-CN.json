@@ -1000,7 +1000,8 @@
         "owned": "已有人认领—不会通过此入口移交。",
         "kind": {
           "COIN_CARD": "币种卡片",
-          "FINTECH": "金融科技资料"
+          "FINTECH": "金融科技资料",
+          "PRODUCT": "产品护照"
         },
         "letters": "信件",
         "sideProject": "项目",
@@ -4195,6 +4196,10 @@
       "reported": {
         "subject": "有买家举报了您的护照",
         "body": "有人举报了“{name}” ({number})。打开案件阅读报告并回复——您的答复将发送给版主。"
+      },
+      "owner_assigned": {
+        "subject": "护照“{name}”：品牌所有者已接管",
+        "body": "护照“{name}”（{number}）现归属于此公司：{actor}。该品牌已通过函件证明其域名所有权，管理员已将护照移交。你的要约和你的价格保持不变；从现在起，你对该护照的修改将作为提案提交给所有者。"
       }
     },
     "classes": {
@@ -4574,8 +4579,25 @@
         "already_pending": "你已认领过此护照。",
         "claim_pending": "目前有另一家公司正在认领此护照。",
         "evidence_required": "请描述你的证明（至少 10 个字符）。",
-        "failed": "无法提交认领请求。"
-      }
+        "failed": "无法提交认领请求。",
+        "evidence_too_long": "请缩短描述 — 最多 2000 个字符.",
+        "trademark_invalid": "商标号须为一行、2–40 个字符，且不含链接.",
+        "trademark_office_required": "请注明签发此编号的注册机构：仅有编号无法核验.",
+        "trademark_number_required": "请填写商标号，或将注册机构字段留空.",
+        "trademark_office_invalid": "请用 2–60 个字符注明注册机构名称.",
+        "trademark_url_invalid": "注册机构链接须为完整的 https:// 地址.",
+        "brand_domain_invalid": "这不是域名。请按 brand.example 的格式填写."
+      },
+      "proofTitle": "品牌权利证明",
+      "proofHint": "把你掌握的信息填上。此处不会自动核验 — 将由版主阅读并裁定；商标注册簿具有国家属性，我们不会查询它们.",
+      "trademarkNumber": "商标号",
+      "trademarkNumberPlaceholder": "018123456",
+      "trademarkOffice": "签发该编号的注册机构",
+      "trademarkOfficePlaceholder": "EUIPO, USPTO, WIPO…",
+      "trademarkUrl": "注册条目的链接",
+      "brandDomain": "品牌域名",
+      "brandDomainHint": "仅有你的域名并不能作为证明 — 此处请填写你所拥有的那个。要证明，请从该域名下的地址给我们写信：邮件由你的邮件服务器签名，我们会检查该签名.",
+      "documentsHint": "公司文件 — 证书、许可协议、供货合同 — 在提交申诉后请作为附件发到案件讨论串中：在那里它们是私密的，仅你和审核员可见."
     },
     "scanLooking": "正在查找该护照…",
     "scanNotFound": "尚无带有条码 {code} 的护照。",
@@ -4784,14 +4806,14 @@
       "cm": "厘米",
       "l": "升",
       "mm": "毫米",
-      "oz": "oz",
-      "lb": "lb",
-      "in": "in",
-      "ft": "ft",
-      "flozUs": "fl oz",
-      "flozUk": "fl oz",
-      "galUs": "gal",
-      "galUk": "gal"
+      "oz": "盎司",
+      "lb": "磅",
+      "in": "英寸",
+      "ft": "英尺",
+      "flozUs": "美制液体盎司",
+      "flozUk": "英制液体盎司",
+      "galUs": "美制加仑",
+      "galUk": "英制加仑"
     },
     "attrNotSet": "未指定",
     "attrExtra": "自定义属性",
@@ -6930,6 +6952,7 @@
       "PRODUCT_UPDATED": "商品已编辑",
       "PRODUCT_EDIT_REVERTED": "商品编辑已回退",
       "PRODUCT_CLAIM_SUBMITTED": "制造商认领已提交",
+      "PRODUCT_OWNERSHIP_TAKEN": "护照所有权已被经验证域名接管",
       "PRODUCT_REVISION_DECIDED": "建议编辑已裁定",
       "PRODUCT_REVISION_WITHDRAWN": "建议编辑已撤回",
       "OFFER_SAVED": "报价已保存",
@@ -7987,8 +8010,13 @@
     "proved": "我们确认这封邮件来自 {domain}.",
     "what": {
       "COIN_CARD": "接受后，该币种页面将归你管理：简介、标志、链接、代币经济等都可在你的控制台编辑。",
-      "FINTECH": "接受后，该金融科技资料将归你维护更新。"
+      "FINTECH": "接受后，该金融科技资料将归你维护更新。",
+      "PRODUCT": "接受后，产品护照将归属于你的公司：你决定卖家提出的修改，并设置品牌事实——保修、文件、认证."
     },
+    "companyLabel": "接管该护照的公司",
+    "companyHint": "产品护照属于公司，而非个人：对品牌事实负责的公司是已通过我们审核的那一家。已上架此产品的卖家将保留其价格.",
+    "needCompany": "请先注册你的公司——产品护照会移交给公司，而非个人账户.",
+    "toCabinet": "注册公司",
     "accept": "这是我们的项目——接受",
     "accepted": "已完成。正在带你前往页面…",
     "guest": "登录或创建账户，此链接会将该页面交给该账户。",
@@ -8002,6 +8030,8 @@
       "revoked": "此链接已被撤回。",
       "already_owned": "该页面已有人认领。",
       "subject_gone": "该页面已不存在。",
+      "company_required": "请选择接管该护照的公司.",
+      "company_forbidden": "该公司不属于你，或尚未在 Trientes 列出.",
       "unauth": "请先登录。",
       "failed": "无法接受该邀请。"
     }

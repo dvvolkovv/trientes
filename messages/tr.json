@@ -1000,7 +1000,8 @@
         "owned": "Zaten bir sahibi var — bu kapıdan devredilmez.",
         "kind": {
           "COIN_CARD": "Coin kartı",
-          "FINTECH": "Fintech profili"
+          "FINTECH": "Fintech profili",
+          "PRODUCT": "Ürün pasaportu"
         },
         "letters": "Mektuplar",
         "sideProject": "Proje",
@@ -4195,6 +4196,10 @@
       "reported": {
         "subject": "Bir alıcı pasaportunuzu bildirdi",
         "body": "Birisi “{name}” ({number}) için bildirim yaptı. Raporu okumak ve yanıtlamak için dosyayı açın — yanıtınız moderatöre gider."
+      },
+      "owner_assigned": {
+        "subject": "Pasaport “{name}”: bir marka sahibi devraldı",
+        "body": "“{name}” ({number}) pasaportu artık şu şirkete ait: {actor}. Marka, alan adını mektupla doğruladı ve bir moderatör pasaportu devretti. Teklifiniz ve fiyatınız olduğu gibi kalır; bundan sonra pasaport üzerindeki düzenlemeleriniz sahibine öneri olarak gidecek."
       }
     },
     "classes": {
@@ -4574,8 +4579,25 @@
         "already_pending": "Bu pasaportu zaten talep ettiniz.",
         "claim_pending": "Şu anda başka bir şirket bu pasaportu talep ediyor.",
         "evidence_required": "Lütfen kanıtınızı açıklayın (en az 10 karakter).",
-        "failed": "Talep gönderilemedi."
-      }
+        "failed": "Talep gönderilemedi.",
+        "evidence_too_long": "Açıklamayı kısaltın — en fazla 2000 karakter.",
+        "trademark_invalid": "Bir marka numarası, bağlantı içermeyen, 2–40 karakterlik tek bir satırdır.",
+        "trademark_office_required": "Bu numarayı veren sicilin adını yazın: tek başına numara doğrulanamaz.",
+        "trademark_number_required": "Marka numarasını ekleyin ya da sicil alanını boş bırakın.",
+        "trademark_office_invalid": "Sicilin adını 2–60 karakterle yazın.",
+        "trademark_url_invalid": "Sicil bağlantısı tam bir https:// adresi olmalıdır.",
+        "brand_domain_invalid": "Bu bir alan adı değil. brand.example şeklinde yazın."
+      },
+      "proofTitle": "Marka haklarının kanıtı",
+      "proofHint": "Elinizde olanı doldurun. Burada hiçbir şey otomatik olarak kontrol edilmez — bir moderatör okur ve karar verir; marka sicilleri ulusaldır ve onları sorgulamıyoruz.",
+      "trademarkNumber": "Marka numarası",
+      "trademarkNumberPlaceholder": "018123456",
+      "trademarkOffice": "Bunu veren sicil kurumu",
+      "trademarkOfficePlaceholder": "EUIPO, USPTO, WIPO…",
+      "trademarkUrl": "Sicil kaydına bağlantı",
+      "brandDomain": "Marka alan adı",
+      "brandDomainHint": "Alan adınız tek başına kanıt değildir — sahip olduğunuz alan adını belirtirsiniz. Bunu kanıtlamak için, o alan adındaki bir e‑posta adresinden bize yazın: iletiniz posta sunucunuz tarafından imzalanır ve biz de imzayı kontrol ederiz.",
+      "documentsHint": "Şirket belgeleri — sertifika, lisans sözleşmesi, tedarik sözleşmesi — talep gönderildikten sonra konu dizisine ek olarak iletilir: orada gizlidir ve yalnızca siz ve değerlendirici tarafından görülebilir."
     },
     "scanLooking": "Pasaport aranıyor…",
     "scanNotFound": "Henüz hiçbir pasaport {code} barkodunu taşımıyor.",
@@ -6930,6 +6952,7 @@
       "PRODUCT_UPDATED": "Ürün düzenlendi",
       "PRODUCT_EDIT_REVERTED": "Ürün düzenlemesi geri alındı",
       "PRODUCT_CLAIM_SUBMITTED": "Üretici talebi gönderildi",
+      "PRODUCT_OWNERSHIP_TAKEN": "Pasaport sahipliği doğrulanmış alan adı tarafından devralındı",
       "PRODUCT_REVISION_DECIDED": "Önerilen düzenleme karara bağlandı",
       "PRODUCT_REVISION_WITHDRAWN": "Önerilen düzenleme geri çekildi",
       "OFFER_SAVED": "Teklif kaydedildi",
@@ -7987,8 +8010,13 @@
     "proved": "Mektubun {domain}’den geldiğini doğruladık.",
     "what": {
       "COIN_CARD": "Kabul edin, coin kartı sizin olur: açıklama, logo, bağlantılar, tokenomics ve diğerleri panelinizden düzenlenebilir.",
-      "FINTECH": "Kabul edin, fintech profili sizin olur; onu güncel tutabilirsiniz."
+      "FINTECH": "Kabul edin, fintech profili sizin olur; onu güncel tutabilirsiniz.",
+      "PRODUCT": "Kabul edin ve ürün pasaportu şirketinize ait olur: satıcıların önerdiği düzenlemelere siz karar verirsiniz ve marka bilgilerini siz belirlersiniz — garanti, belgeler, sertifikasyon."
     },
+    "companyLabel": "Pasaportu devralacak şirket",
+    "companyHint": "Bir ürün pasaportu bir kişiye değil bir şirkete aittir: marka bilgilerinin arkasında duran şirket, kontrollerimizden geçmiş olandır. Bu ürünü zaten listeleyen satıcılar fiyatlarını korur.",
+    "needCompany": "Önce şirketinizi kaydedin — ürün pasaportu bir kişisel hesaba değil bir şirkete devredilir.",
+    "toCabinet": "Şirket kaydı yap",
     "accept": "Bu bizim projemiz — kabul et",
     "accepted": "Tamam. Sizi sayfaya götürüyoruz…",
     "guest": "Oturum açın veya bir hesap oluşturun; bu bağlantı sayfayı o hesaba devreder.",
@@ -8002,6 +8030,8 @@
       "revoked": "Bu bağlantı geri çekildi.",
       "already_owned": "Bu sayfanın zaten bir sahibi var.",
       "subject_gone": "Bu sayfa artık mevcut değil.",
+      "company_required": "Pasaportu devralacak şirketi seçin.",
+      "company_forbidden": "Bu şirket size ait değil ya da Trientes'te listelenmiyor.",
       "unauth": "Önce oturum açın.",
       "failed": "Davet kabul edilemedi."
     }

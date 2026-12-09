@@ -1000,7 +1000,8 @@
         "owned": "Já tem proprietário — não será transferida por aqui.",
         "kind": {
           "COIN_CARD": "Cartão da moeda",
-          "FINTECH": "Perfil de fintech"
+          "FINTECH": "Perfil de fintech",
+          "PRODUCT": "Passaporte do produto"
         },
         "letters": "E-mails",
         "sideProject": "Projeto",
@@ -4195,6 +4196,10 @@
       "reported": {
         "subject": "Um comprador denunciou seu passaporte",
         "body": "Alguém denunciou “{name}” ({number}). Abra o caso para ler o relatório e responder — sua resposta vai para o moderador."
+      },
+      "owner_assigned": {
+        "subject": "Passaporte “{name}”: um proprietário de marca assumiu o controle",
+        "body": "O passaporte “{name}” ({number}) agora pertence a esta empresa: {actor}. A marca comprovou seu domínio por carta, e um moderador transferiu o passaporte. Sua oferta e seu preço permanecem como estão; a partir de agora, suas edições ao passaporte vão para o proprietário como propostas"
       }
     },
     "classes": {
@@ -4574,8 +4579,25 @@
         "already_pending": "Você já reivindicou este passaporte.",
         "claim_pending": "Outra empresa está reivindicando este passaporte agora.",
         "evidence_required": "Descreva sua prova (ao menos 10 caracteres).",
-        "failed": "Não foi possível enviar a reivindicação."
-      }
+        "failed": "Não foi possível enviar a reivindicação.",
+        "evidence_too_long": "Encurte a descrição — no máximo 2000 caracteres.",
+        "trademark_invalid": "Um número de marca registrada é uma única linha de 2–40 caracteres, sem links.",
+        "trademark_office_required": "Informe o registro que emitiu esse número: o número sozinho não pode ser verificado.",
+        "trademark_number_required": "Adicione o número da marca registrada ou deixe o campo de registro em branco.",
+        "trademark_office_invalid": "Informe o registro em 2–60 caracteres.",
+        "trademark_url_invalid": "O link do registro deve ser um endereço https:// completo.",
+        "brand_domain_invalid": "Isso não é um domínio. Escreva como brand.example."
+      },
+      "proofTitle": "Prova de direitos da marca",
+      "proofHint": "Preencha o que você tiver. Nada aqui é verificado automaticamente — um moderador lê e decide; os registros de marcas são nacionais e nós não os consultamos.",
+      "trademarkNumber": "Número do registro de marca",
+      "trademarkNumberPlaceholder": "018123456",
+      "trademarkOffice": "Órgão de registro que a emitiu",
+      "trademarkOfficePlaceholder": "EUIPO, USPTO, WIPO…",
+      "trademarkUrl": "Link para o registro",
+      "brandDomain": "Domínio da marca",
+      "brandDomainHint": "Seu domínio por si só não é prova — você informaria o que possui. Para comprovar, escreva para nós de um endereço nesse domínio: a mensagem é assinada pelo seu servidor de e-mail, e nós verificamos a assinatura.",
+      "documentsHint": "Documentos da empresa — certificado, contrato de licença, contrato de fornecimento — vão como anexos no tópico do caso assim que a solicitação for enviada: lá eles são privados e visíveis apenas para você e o revisor."
     },
     "scanLooking": "Procurando o passaporte…",
     "scanNotFound": "Nenhum passaporte possui o código de barras {code} ainda.",
@@ -5378,7 +5400,7 @@
       "saved": "Termos para {country} salvos.",
       "allCovered": "Cada país para o qual você vende tem seus próprios termos.",
       "summaryTax": "imposto {percent}%",
-      "summaryCashback": "cashback {percent}%",
+      "summaryCashback": "cashback de {percent}%",
       "summaryDelivery": "entrega {days} d",
       "summaryReturn": "devolução {days} d",
       "error": {
@@ -6343,7 +6365,7 @@
       "noOffer": "Defina um preço primeiro: uma promoção reduz um preço que já existe.",
       "limits": "Limites definidos pelo proprietário do passaporte e pela sua própria política: {limits}.",
       "limitDiscount": "desconto de até {percent}%",
-      "limitCashback": "cashback {min}–{max}%",
+      "limitCashback": "cashback de {min}–{max}%",
       "limitCashbackMax": "cashback de até {percent}%",
       "limitCashbackOff": "cashback não permitido",
       "limitsNone": "Nenhum limite definido",
@@ -6361,7 +6383,7 @@
       "stopAgain": "Pressione novamente para encerrar",
       "running": "Promoção em andamento até {date}",
       "runningDiscount": "Desconto {percent}%",
-      "runningCashback": "Cashback {percent}%",
+      "runningCashback": "Cashback de {percent}%",
       "runningPlace": "Apenas em: {place}",
       "runningUrgent": "Marcada como queima de estoque urgente",
       "runningBulk": "Negociações para todo o estoque abertas",
@@ -6930,6 +6952,7 @@
       "PRODUCT_UPDATED": "Produto editado",
       "PRODUCT_EDIT_REVERTED": "Edição do produto revertida",
       "PRODUCT_CLAIM_SUBMITTED": "Reivindicação de fabricante enviada",
+      "PRODUCT_OWNERSHIP_TAKEN": "Propriedade do passaporte assumida por domínio verificado",
       "PRODUCT_REVISION_DECIDED": "Revisão sugerida decidida",
       "PRODUCT_REVISION_WITHDRAWN": "Revisão sugerida retirada",
       "OFFER_SAVED": "Oferta salva",
@@ -7324,7 +7347,7 @@
       },
       "until": "até {date}",
       "discount": "−{percent}%",
-      "cashback": "cashback {percent}%",
+      "cashback": "cashback de {percent}%",
       "place": "em {place}",
       "sold": "vendidos: {lines} · {total}",
       "open": "Abrir o passaporte",
@@ -7987,8 +8010,13 @@
     "proved": "Confirmamos que o e-mail veio de {domain}.",
     "what": {
       "COIN_CARD": "Aceite e o card da moeda se torna seu: descrição, logo, links, tokenomics e o restante ficam editáveis no seu painel.",
-      "FINTECH": "Aceite e o perfil de fintech se torna seu para manter atualizado."
+      "FINTECH": "Aceite e o perfil de fintech se torna seu para manter atualizado.",
+      "PRODUCT": "Aceite e o passaporte do produto passa a ser da sua empresa: você decide sobre as edições propostas pelos vendedores e define os fatos da marca — garantia, documentos, certificação."
     },
+    "companyLabel": "Empresa que assume o passaporte",
+    "companyHint": "Um passaporte de produto pertence a uma empresa, não a uma pessoa: a empresa que sustenta os fatos da marca é aquela que passou nas nossas verificações. Vendedores que já anunciam este produto mantêm seus preços.",
+    "needCompany": "Cadastre primeiro sua empresa — um passaporte de produto é transferido para uma empresa, não para uma conta pessoal.",
+    "toCabinet": "Cadastrar empresa",
     "accept": "Este é nosso projeto — aceitar",
     "accepted": "Pronto. Levando você para a página…",
     "guest": "Entre ou crie uma conta, e este link entregará a página a essa conta.",
@@ -8002,6 +8030,8 @@
       "revoked": "Este link foi revogado.",
       "already_owned": "Essa página já tem um proprietário.",
       "subject_gone": "Essa página não existe mais.",
+      "company_required": "Escolha a empresa que assumirá o passaporte.",
+      "company_forbidden": "Essa empresa não é sua ou não está listada na Trientes.",
       "unauth": "Entre primeiro.",
       "failed": "Não foi possível aceitar o convite."
     }
