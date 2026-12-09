@@ -4464,6 +4464,12 @@
         "subject": "가격 요청 거절됨: {product}",
         "body": "{product}에 대한 귀하의 가격 요청이 거절되었습니다. {extra}"
       }
+    },
+    "productNote": {
+      "mentioned": {
+        "subject": "«{product}» 워크스페이스에서 언급되셨습니다",
+        "body": "여권 «{product}»의 블록 노트에서 당신을 언급했습니다."
+      }
     }
   },
   "captcha": {
@@ -6608,6 +6614,67 @@
       "removeStep": "단계 제거",
       "moveUp": "위로 이동",
       "chainFull": "최대치입니다: {max}단계."
+    },
+    "workspace": {
+      "title": "패스포트 작업 공간",
+      "subtitle": "무엇이 아직 부족한지, 누가 담당 중인지, 동료들이 표시한 항목.",
+      "backToPassport": "패스포트로 돌아가기",
+      "blocksHeading": "패스포트의 블록",
+      "notesHint": "노트는 채팅이 아니라 블록에 존재하며, 여기에는 읽지 않음 카운터가 없습니다. 누군가를 호출하려면 @login으로 언급하거나 작업을 설정하세요",
+      "blockDone": "완료",
+      "blockMissingCount": "아직 필요: {count}",
+      "attestationDone": "확인: 전문가가 이 패스포트의 블록에 서명했습니다.",
+      "attestationNone": "확인: 아직 없음. Trientes에서 검증한 전문가가 소유자의 요청에 따라 서명합니다.",
+      "noteOpen": "노트 추가",
+      "notePlaceholder": "문제점 또는 확인할 사항을 적어주세요. 링크는 넣지 마세요.",
+      "noteSend": "노트 게시",
+      "noteCancel": "취소",
+      "noteResolve": "질문 닫기",
+      "noteReopen": "질문 다시 열기",
+      "notesClosed": "닫힌 노트: {count}",
+      "noteResolvedBy": "{who}가 닫음",
+      "presetTask": "작업: {what}",
+      "preset": {
+        "ingredients": "성분을 입력",
+        "certificate": "인증서 업로드",
+        "photos": "사진 업로드",
+        "description": "설명 작성",
+        "attributes": "사양을 입력",
+        "origin": "이력을 입력"
+      },
+      "tasksHeading": "이 항목의 작업",
+      "tasksNone": "이 항목에 열린 작업이 없습니다.",
+      "tasksOpen": "작업 보드 열기",
+      "peopleHeading": "누가 연결되어 있는지",
+      "peopleSteward": "이 패스포트에 연결된 조직: {count}",
+      "peopleMember": "이 패스포트에 연결된 조직으로 작업 중입니다.",
+      "peopleManage": "패스포트 페이지에서 접근 권한 관리",
+      "approvalHeading": "승인 대기열",
+      "approvalWaiting": "결정 대기 중: {count}",
+      "approvalQuiet": "승인을 기다리는 항목이 없습니다.",
+      "approvalOpen": "승인 대기열 열기",
+      "journalHeading": "기록",
+      "journalNone": "아직 기록된 변경이 없습니다.",
+      "errors": {
+        "block_invalid": "패스포트의 블록을 선택하세요.",
+        "body_required": "무엇을 확인해야 하는지 작성하세요.",
+        "body_too_long": "메모가 너무 깁니다.",
+        "body_has_link": "링크를 제거하세요: 메모는 다른 조직의 사람들이 읽으며, 우리 발신 문서의 링크에 대해서는 우리가 책임을 집니다.",
+        "too_many_mentions": "한 개의 메모에 언급된 사람이 너무 많습니다.",
+        "open_limit": "이 패스포트에 열린 메모가 너무 많습니다. 먼저 일부를 정리하세요.",
+        "daily_limit": "오늘 작성할 수 있는 메모를 모두 사용했습니다 — 내일 다시 시도하세요.",
+        "unauth": "먼저 로그인하세요.",
+        "forbidden": "이 작업을 수행할 수 없습니다.",
+        "not_in_workspace": "이 패스포트의 워크스페이스는 사용자에게 열려 있지 않습니다.",
+        "company_unavailable": "현재 귀사에서는 게시할 수 없습니다.",
+        "not_found": "찾을 수 없습니다.",
+        "already_resolved": "이 메모는 이미 정리되었습니다."
+      }
+    },
+    "workspacePointer": {
+      "heading": "워크스페이스",
+      "hint": "블록별 완성도, 블록에 대한 메모와 이 항목의 작업 — 한 페이지에서.",
+      "open": "워크스페이스 열기"
     }
   },
   "scanner": {

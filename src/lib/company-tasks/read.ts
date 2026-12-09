@@ -28,6 +28,8 @@ export type TaskFilters = {
   assigneeId?: string | null;
   status?: TaskStatus | null;
   pointId?: string | null;
+  /** Задачи одной позиции: рабочее пространство паспорта (FF) читает их этой же дверью. */
+  productId?: string | null;
   /** Только просроченные: `dueAt` в прошлом и задача не закрыта. */
   overdue?: boolean;
 };
@@ -71,6 +73,7 @@ function filterWhere(filters: TaskFilters, now: Date): Prisma.CompanyTaskWhereIn
   if (filters.assigneeId) where.assigneeId = filters.assigneeId;
   if (filters.status) where.status = filters.status;
   if (filters.pointId) where.pointId = filters.pointId;
+  if (filters.productId) where.productId = filters.productId;
   if (filters.overdue) {
     where.dueAt = { lt: now };
     where.status = filters.status ?? { in: ["NEW", "IN_PROGRESS", "ON_REVIEW"] };

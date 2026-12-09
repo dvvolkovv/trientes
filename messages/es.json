@@ -4464,6 +4464,12 @@
         "subject": "Solicitud de precio rechazada: {product}",
         "body": "Tu solicitud de precio para {product} fue rechazada. {extra}"
       }
+    },
+    "productNote": {
+      "mentioned": {
+        "subject": "Te mencionaron en el espacio de trabajo de «{product}»",
+        "body": "Una nota en un bloque del pasaporte «{product}» te menciona."
+      }
     }
   },
   "captcha": {
@@ -6608,6 +6614,67 @@
       "removeStep": "Eliminar paso",
       "moveUp": "Subir",
       "chainFull": "Ese es el límite: {max} pasos."
+    },
+    "workspace": {
+      "title": "Espacio de trabajo de pasaporte",
+      "subtitle": "Qué falta, quién lo está haciendo y qué han marcado los colegas.",
+      "backToPassport": "Volver al pasaporte",
+      "blocksHeading": "Bloques del pasaporte",
+      "notesHint": "Las notas viven en un bloque, no en un chat, y aquí no hay contador de no leídos. Para mencionar a una persona, menciónala con @login o crea una tarea.",
+      "blockDone": "Completo",
+      "blockMissingCount": "Aún faltan: {count}",
+      "attestationDone": "Confirmaciones: un experto ha firmado un bloque de este pasaporte.",
+      "attestationNone": "Confirmaciones: ninguna aún. Un experto verificado por Trientes las firma a solicitud del propietario.",
+      "noteOpen": "Agregar una nota",
+      "notePlaceholder": "Qué está mal o qué revisar. Sin enlaces, por favor.",
+      "noteSend": "Publicar la nota",
+      "noteCancel": "Cancelar",
+      "noteResolve": "Cerrar la pregunta",
+      "noteReopen": "Reabrir la pregunta",
+      "notesClosed": "Notas cerradas: {count}",
+      "noteResolvedBy": "cerrado por {who}",
+      "presetTask": "Tarea: {what}",
+      "preset": {
+        "ingredients": "Completar los ingredientes",
+        "certificate": "Subir el certificado",
+        "photos": "Subir fotos",
+        "description": "Escribir la descripción",
+        "attributes": "Completar las especificaciones",
+        "origin": "Completar la procedencia"
+      },
+      "tasksHeading": "Tareas en este elemento",
+      "tasksNone": "No hay tareas abiertas en este elemento.",
+      "tasksOpen": "Abrir el tablero de tareas",
+      "peopleHeading": "Quién está conectado",
+      "peopleSteward": "Organizaciones conectadas a este pasaporte: {count}",
+      "peopleMember": "Trabajas en este pasaporte como organización conectada.",
+      "peopleManage": "Gestiona el acceso en la página del pasaporte",
+      "approvalHeading": "Cola de aprobación",
+      "approvalWaiting": "En espera de decisión: {count}",
+      "approvalQuiet": "No hay nada esperando aprobación.",
+      "approvalOpen": "Abrir la cola de aprobación",
+      "journalHeading": "Historial",
+      "journalNone": "Aún no se han registrado cambios.",
+      "errors": {
+        "block_invalid": "Elige un bloque del pasaporte.",
+        "body_required": "Escribe qué debe revisarse.",
+        "body_too_long": "La nota es demasiado larga.",
+        "body_has_link": "Elimina el enlace: personas de otras organizaciones leen las notas, y un enlace en nuestra carta corre por nuestra cuenta.",
+        "too_many_mentions": "Demasiadas personas mencionadas en una sola nota.",
+        "open_limit": "Demasiadas notas abiertas en este pasaporte. Resuelve algunas primero.",
+        "daily_limit": "Las notas de hoy se han agotado — inténtalo de nuevo mañana.",
+        "unauth": "Inicia sesión primero.",
+        "forbidden": "No puedes hacer esto.",
+        "not_in_workspace": "El espacio de trabajo de este pasaporte no está abierto para ti.",
+        "company_unavailable": "Tu empresa no puede publicar en este momento.",
+        "not_found": "No encontrado.",
+        "already_resolved": "Esta nota ya está resuelta."
+      }
+    },
+    "workspacePointer": {
+      "heading": "Espacio de trabajo",
+      "hint": "Integridad por bloque, notas en bloques y tareas de este elemento — en una sola página.",
+      "open": "Abrir el espacio de trabajo"
     }
   },
   "scanner": {

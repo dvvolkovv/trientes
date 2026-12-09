@@ -4464,6 +4464,12 @@
         "subject": "Preisanfrage abgelehnt: {product}",
         "body": "Deine Preisanfrage für {product} wurde abgelehnt. {extra}"
       }
+    },
+    "productNote": {
+      "mentioned": {
+        "subject": "Du wurdest im Arbeitsbereich von «{product}» erwähnt",
+        "body": "Eine Notiz zu einem Block des Passes «{product}» erwähnt dich"
+      }
     }
   },
   "captcha": {
@@ -6608,6 +6614,67 @@
       "removeStep": "Schritt entfernen",
       "moveUp": "Nach oben",
       "chainFull": "Das ist das Limit: {max} Schritte"
+    },
+    "workspace": {
+      "title": "Passport-Arbeitsbereich",
+      "subtitle": "Was noch fehlt, wer daran arbeitet und was Kolleginnen und Kollegen markiert haben.",
+      "backToPassport": "Zurück zum Pass",
+      "blocksHeading": "Blöcke des Passes",
+      "notesHint": "Notizen leben auf einem Block, nicht in einem Chat, und es gibt hier keinen Ungelesen-Zähler. Um eine Person aufzurufen, nenne sie mit @login oder setze eine Aufgabe.",
+      "blockDone": "Vollständig",
+      "blockMissingCount": "Noch benötigt: {count}",
+      "attestationDone": "Bestätigungen: Eine Expertin oder ein Experte hat einen Block dieses Passes signiert.",
+      "attestationNone": "Bestätigungen: noch keine. Eine von Trientes verifizierte Expertin oder ein Experte signiert sie auf Wunsch der Eigentümerin oder des Eigentümers.",
+      "noteOpen": "Notiz hinzufügen",
+      "notePlaceholder": "Was ist falsch oder zu prüfen. Bitte keine Links.",
+      "noteSend": "Notiz veröffentlichen",
+      "noteCancel": "Abbrechen",
+      "noteResolve": "Frage schließen",
+      "noteReopen": "Frage erneut öffnen",
+      "notesClosed": "Geschlossene Notizen: {count}",
+      "noteResolvedBy": "geschlossen von {who}",
+      "presetTask": "Aufgabe: {what}",
+      "preset": {
+        "ingredients": "Zutaten eintragen",
+        "certificate": "Zertifikat hochladen",
+        "photos": "Fotos hochladen",
+        "description": "Beschreibung schreiben",
+        "attributes": "Spezifikationen eintragen",
+        "origin": "Herkunft eintragen"
+      },
+      "tasksHeading": "Aufgaben zu diesem Artikel",
+      "tasksNone": "Keine offenen Aufgaben zu diesem Artikel.",
+      "tasksOpen": "Aufgabenboard öffnen",
+      "peopleHeading": "Wer ist verbunden",
+      "peopleSteward": "Mit diesem Pass verbundene Organisationen: {count}",
+      "peopleMember": "Sie arbeiten an diesem Pass als verbundene Organisation.",
+      "peopleManage": "Zugriff auf der Pass-Seite verwalten",
+      "approvalHeading": "Genehmigungswarteschlange",
+      "approvalWaiting": "Warten auf Entscheidung: {count}",
+      "approvalQuiet": "Nichts wartet auf Genehmigung.",
+      "approvalOpen": "Genehmigungswarteschlange öffnen",
+      "journalHeading": "Verlauf",
+      "journalNone": "Noch keine Änderungen erfasst.",
+      "errors": {
+        "block_invalid": "Wählen Sie einen Block des Passes.",
+        "body_required": "Schreiben Sie, was geprüft werden soll.",
+        "body_too_long": "Die Notiz ist zu lang.",
+        "body_has_link": "Entfernen Sie den Link: Notizen werden von Personen aus anderen Organisationen gelesen, und ein Link in unserem Schreiben liegt in unserer Verantwortung.",
+        "too_many_mentions": "Zu viele Personen in einer Notiz erwähnt.",
+        "open_limit": "Zu viele offene Notizen zu diesem Pass. Klären Sie zuerst einige.",
+        "daily_limit": "Die heutigen Notizen sind aufgebraucht — versuchen Sie es morgen erneut.",
+        "unauth": "Melden Sie sich zuerst an.",
+        "forbidden": "Sie können dies nicht tun.",
+        "not_in_workspace": "Der Arbeitsbereich dieses Passes ist nicht für Sie zugänglich.",
+        "company_unavailable": "Ihr Unternehmen kann derzeit nicht posten.",
+        "not_found": "Nicht gefunden.",
+        "already_resolved": "Diese Notiz ist bereits geklärt."
+      }
+    },
+    "workspacePointer": {
+      "heading": "Arbeitsbereich",
+      "hint": "Vollständigkeit nach Block, Notizen zu Blöcken und Aufgaben zu diesem Eintrag — auf einer Seite.",
+      "open": "Arbeitsbereich öffnen"
     }
   },
   "scanner": {

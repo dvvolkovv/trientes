@@ -4464,6 +4464,12 @@
         "subject": "Fiyat isteği reddedildi: {product}",
         "body": "{product} için fiyat isteğiniz reddedildi. {extra}"
       }
+    },
+    "productNote": {
+      "mentioned": {
+        "subject": "«{product}» çalışma alanında sizden bahsedildi",
+        "body": "Pasaportun «{product}» bloğundaki bir not adınızı anıyor."
+      }
     }
   },
   "captcha": {
@@ -6608,6 +6614,67 @@
       "removeStep": "Adımı kaldır",
       "moveUp": "Yukarı taşı",
       "chainFull": "Sınır bu: {max} adım."
+    },
+    "workspace": {
+      "title": "Pasaport çalışma alanı",
+      "subtitle": "Nelerin hâlâ eksik olduğunu, kimlerin üzerinde çalıştığını ve meslektaşların neleri işaretlediğini.",
+      "backToPassport": "Pasaporta geri dön",
+      "blocksHeading": "Pasaportun blokları",
+      "notesHint": "Notlar bir blokta bulunur, sohbette değil ve burada okunmamış sayacı yoktur. Birini çağırmak için onu @login ile anın veya bir görev atayın.",
+      "blockDone": "Tamamlandı",
+      "blockMissingCount": "Hâlâ gerekli: {count}",
+      "attestationDone": "Onaylar: bir uzman bu pasaportun bir bloğunu imzaladı.",
+      "attestationNone": "Onaylar: henüz yok. Trientes tarafından doğrulanmış bir uzman, sahibinin talebi üzerine onları imzalar.",
+      "noteOpen": "Not ekle",
+      "notePlaceholder": "Ne yanlış ya da neyin kontrol edileceği. Lütfen bağlantı eklemeyin.",
+      "noteSend": "Notu gönder",
+      "noteCancel": "İptal",
+      "noteResolve": "Soruyu kapat",
+      "noteReopen": "Soruyu yeniden aç",
+      "notesClosed": "Kapalı notlar: {count}",
+      "noteResolvedBy": "{who} kapattı",
+      "presetTask": "Görev: {what}",
+      "preset": {
+        "ingredients": "İçindekileri doldurun",
+        "certificate": "Sertifikayı yükleyin",
+        "photos": "Fotoğrafları yükleyin",
+        "description": "Açıklamayı yazın",
+        "attributes": "Özellikleri doldurun",
+        "origin": "Menşe bilgisini doldurun"
+      },
+      "tasksHeading": "Bu öğedeki görevler",
+      "tasksNone": "Bu öğede açık görev yok.",
+      "tasksOpen": "Görev panosunu aç",
+      "peopleHeading": "Kimler bağlı",
+      "peopleSteward": "Bu pasaporta bağlı kuruluşlar: {count}",
+      "peopleMember": "Bu pasaport üzerinde bağlı bir kuruluş olarak çalışıyorsunuz.",
+      "peopleManage": "Erişimi pasaport sayfasından yönetin",
+      "approvalHeading": "Onay kuyruğu",
+      "approvalWaiting": "Karar bekleyen: {count}",
+      "approvalQuiet": "Onay bekleyen yok.",
+      "approvalOpen": "Onay kuyruğunu aç",
+      "journalHeading": "Geçmiş",
+      "journalNone": "Henüz değişiklik kaydedilmedi.",
+      "errors": {
+        "block_invalid": "Pasaportun bir bloğunu seçin.",
+        "body_required": "Kontrol edilmesi gerekeni yazın.",
+        "body_too_long": "Not çok uzun.",
+        "body_has_link": "Bağlantıyı kaldırın: Notlar diğer kuruluşlardan kişiler tarafından okunur ve yazımızdaki bir bağlantının sorumluluğu bize aittir.",
+        "too_many_mentions": "Bir notta çok fazla kişiden bahsedildi.",
+        "open_limit": "Bu pasaportta çok fazla açık not var. Önce bazılarını sonuçlandırın.",
+        "daily_limit": "Bugünün not kotası doldu — yarın tekrar deneyin.",
+        "unauth": "Önce oturum açın.",
+        "forbidden": "Bunu yapamazsınız.",
+        "not_in_workspace": "Bu pasaportun çalışma alanı size açık değil.",
+        "company_unavailable": "İşletmeniz şu anda gönderi paylaşamaz.",
+        "not_found": "Bulunamadı.",
+        "already_resolved": "Bu not zaten sonuçlandırıldı."
+      }
+    },
+    "workspacePointer": {
+      "heading": "Çalışma alanı",
+      "hint": "Bloklara göre tamamlanma, bloklardaki notlar ve bu öğedeki görevler — tek sayfada.",
+      "open": "Çalışma alanını aç"
     }
   },
   "scanner": {

@@ -195,6 +195,8 @@ model User {
   expertGrants             Company[]                @relation("CompanyExpertGrantedBy")
   attestationsRequested    ProductAttestation[]     @relation("AttestationRequestedBy")
   attestationsIssued       ProductAttestation[]     @relation("AttestationIssuer")
+  productNotes             ProductNote[]            @relation("ProductNoteAuthor")
+  productNotesResolved     ProductNote[]            @relation("ProductNoteResolver")
   attestationsRevoked      ProductAttestation[]     @relation("AttestationRevoker")
   productAudio             ProductAudio[]           @relation("ProductAudioAuthor")
   productAiChecks          ProductAiCheck[]
@@ -1267,6 +1269,7 @@ model Company {
   productMemberships ProductMember[]       @relation("ProductMemberCompany")
   blockChanges       ProductBlockChange[]  @relation("BlockChangeCompany")
   blockVersions      ProductBlockVersion[] @relation("BlockVersionCompany")
+  productNotes       ProductNote[]         @relation("ProductNoteCompany")
   warehouses         Warehouse[]
   stockMovements     StockMovement[]
   productLots        ProductLot[]             @relation("CompanyProductLots")
@@ -3044,6 +3047,7 @@ model Product {
   blockChanges   ProductBlockChange[]
   blockVersions  ProductBlockVersion[]
   attestations   ProductAttestation[]
+  notes          ProductNote[]
   wholesale      WholesalePrice[]
   priceRequests  PriceRequest[]
 
@@ -7066,4 +7070,43 @@ model ProductAttestation {
   @@unique([productId, block, expertCompanyId])
   @@index([expertCompanyId, status, createdAt])
   @@index([productId, status])
+}
+
+/// Заметка на блоке паспорта (ТЗ WPP 6.1 «комментарии прямо к полю или блоку»), слайс FF.
+///
+/// Общего чата паспорта нет: пятой модели непрочитанного в проекте не заводим (отказ ED,
+/// прежде BP, BQ, DB), а у разговора должен быть предмет — здесь предмет блок, как нитка
+/// BQ привязана к покупателю, а переписка EW — к заказу. Своей колонки «прочитано» тоже
+/// нет: позвать человека можно упоминанием (весть каналами) или задачей (BF).
+model ProductNote {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  /// Блок паспорта из реестра `src/lib/products/blocks.ts`.
+  block String
+
+  /// От чьего имени сказано. Каскад: заметка принадлежит рабочему пространству паспорта,
+  /// а не человеку — ушедшее предприятие своих заметок за собой не оставляет.
+  companyId String
+  company   Company @relation("ProductNoteCompany", fields: [companyId], references: [id], onDelete: Cascade)
+  /// Автор. `SetNull`, а не `RESTRICT`: уход сотрудника не уносит заметку и не блокирует
+  /// удаление учётной записи (уборка AU уже упиралась в это с `AdminAuditLog`).
+  authorUserId String?
+  author       User?   @relation("ProductNoteAuthor", fields: [authorUserId], references: [id], onDelete: SetNull)
+
+  body String @db.Text
+
+  /// Кого позвали. Разбор идёт на сервере по списку людей, видящих паспорт (правило BP).
+  mentions String[]
+
+  /// Вопрос снят. Текст не правится (правило BP) — у заметки два состояния, а не редактор.
+  resolvedAt   DateTime?
+  resolvedById String?
+  resolvedBy   User?     @relation("ProductNoteResolver", fields: [resolvedById], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+
+  @@index([productId, block, createdAt])
+  @@index([companyId, createdAt])
 }

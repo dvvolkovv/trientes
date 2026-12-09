@@ -4464,6 +4464,12 @@
         "subject": "Demande de prix refusée : {product}",
         "body": "Votre demande de prix pour {product} a été refusée. {extra}"
       }
+    },
+    "productNote": {
+      "mentioned": {
+        "subject": "Vous avez été mentionné dans l'espace de travail de «{product}»",
+        "body": "Une note sur un bloc du passeport «{product}» vous mentionne."
+      }
     }
   },
   "captcha": {
@@ -6608,6 +6614,67 @@
       "removeStep": "Supprimer l'étape",
       "moveUp": "Monter",
       "chainFull": "C'est la limite : {max} étapes."
+    },
+    "workspace": {
+      "title": "Espace de travail du passeport",
+      "subtitle": "Ce qui manque encore, qui s’en occupe et ce que les collègues ont signalé.",
+      "backToPassport": "Retour au passeport",
+      "blocksHeading": "Blocs du passeport",
+      "notesHint": "Les notes sont liées à un bloc, pas à un chat, et il n’y a pas de compteur de non lus ici. Pour mentionner quelqu’un, utilisez @login ou créez une tâche.",
+      "blockDone": "Complet",
+      "blockMissingCount": "Encore nécessaire : {count}",
+      "attestationDone": "Confirmations : un expert a signé un bloc de ce passeport.",
+      "attestationNone": "Confirmations : aucune pour l’instant. Un expert vérifié par Trientes les signe à la demande du propriétaire.",
+      "noteOpen": "Ajouter une note",
+      "notePlaceholder": "Ce qui ne va pas ou ce qu’il faut vérifier. Pas de liens, s’il vous plaît.",
+      "noteSend": "Publier la note",
+      "noteCancel": "Annuler",
+      "noteResolve": "Clore la question",
+      "noteReopen": "Rouvrir la question",
+      "notesClosed": "Notes closes : {count}",
+      "noteResolvedBy": "fermée par {who}",
+      "presetTask": "Tâche : {what}",
+      "preset": {
+        "ingredients": "Renseignez les ingrédients",
+        "certificate": "Téléversez le certificat",
+        "photos": "Téléversez des photos",
+        "description": "Rédigez la description",
+        "attributes": "Renseignez les spécifications",
+        "origin": "Renseignez la provenance"
+      },
+      "tasksHeading": "Tâches sur cet article",
+      "tasksNone": "Aucune tâche ouverte sur cet article.",
+      "tasksOpen": "Ouvrir le tableau des tâches",
+      "peopleHeading": "Qui est connecté",
+      "peopleSteward": "Organisations connectées à ce passeport : {count}",
+      "peopleMember": "Vous travaillez sur ce passeport en tant qu'organisation connectée.",
+      "peopleManage": "Gérer l'accès sur la page du passeport",
+      "approvalHeading": "File d'approbation",
+      "approvalWaiting": "En attente d'une décision : {count}",
+      "approvalQuiet": "Rien n'attend d'approbation.",
+      "approvalOpen": "Ouvrir la file d'approbation",
+      "journalHeading": "Historique",
+      "journalNone": "Aucune modification enregistrée pour le moment.",
+      "errors": {
+        "block_invalid": "Choisissez un bloc du passeport.",
+        "body_required": "Indiquez ce qui doit être vérifié.",
+        "body_too_long": "La note est trop longue.",
+        "body_has_link": "Supprimez le lien : les notes sont lues par des personnes d'autres organisations, et un lien dans notre courrier est sous notre responsabilité.",
+        "too_many_mentions": "Trop de personnes mentionnées dans une seule note.",
+        "open_limit": "Trop de notes ouvertes sur ce passeport. Réglez-en quelques-unes d'abord.",
+        "daily_limit": "Le quota de notes d'aujourd'hui est épuisé — réessayez demain.",
+        "unauth": "Connectez-vous d'abord.",
+        "forbidden": "Vous ne pouvez pas faire cela.",
+        "not_in_workspace": "L'espace de travail de ce passeport ne vous est pas accessible.",
+        "company_unavailable": "Votre entreprise ne peut pas publier pour le moment.",
+        "not_found": "Introuvable.",
+        "already_resolved": "Cette note est déjà réglée."
+      }
+    },
+    "workspacePointer": {
+      "heading": "Espace de travail",
+      "hint": "Exhaustivité par bloc, notes sur les blocs et tâches sur cet article — sur une seule page.",
+      "open": "Ouvrir l'espace de travail"
     }
   },
   "scanner": {

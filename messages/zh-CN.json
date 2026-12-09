@@ -4464,6 +4464,12 @@
         "subject": "询价被拒绝：{product}",
         "body": "您对{product}的询价被拒绝。{extra}"
       }
+    },
+    "productNote": {
+      "mentioned": {
+        "subject": "你在«{product}»的工作区中被提及",
+        "body": "护照«{product}»的某个区块中的一条笔记提到了你。"
+      }
     }
   },
   "captcha": {
@@ -6608,6 +6614,67 @@
       "removeStep": "移除步骤",
       "moveUp": "上移",
       "chainFull": "已达上限：{max} 个步骤。"
+    },
+    "workspace": {
+      "title": "护照工作区",
+      "subtitle": "还有哪些缺失，谁在处理，哪些被同事标记。",
+      "backToPassport": "返回护照",
+      "blocksHeading": "护照的模块",
+      "notesHint": "笔记存在于区块中，而不是在聊天中，这里也没有未读计数。要呼叫某人，请用 @login 提及他们或创建一个任务。",
+      "blockDone": "已完成",
+      "blockMissingCount": "仍需：{count}",
+      "attestationDone": "确认：已有专家签署了此护照的一个模块。",
+      "attestationNone": "确认：尚无。经 Trientes 认证的专家会在所有者请求下签署。",
+      "noteOpen": "添加备注",
+      "notePlaceholder": "说明问题或需要检查的内容。请不要放链接。",
+      "noteSend": "发布备注",
+      "noteCancel": "取消",
+      "noteResolve": "关闭问题",
+      "noteReopen": "重新打开问题",
+      "notesClosed": "已关闭的备注: {count}",
+      "noteResolvedBy": "由{who}关闭",
+      "presetTask": "任务：{what}",
+      "preset": {
+        "ingredients": "填写成分",
+        "certificate": "上传证书",
+        "photos": "上传照片",
+        "description": "撰写描述",
+        "attributes": "填写规格",
+        "origin": "填写溯源信息"
+      },
+      "tasksHeading": "此项的任务",
+      "tasksNone": "此项没有未完成的任务。",
+      "tasksOpen": "打开任务看板",
+      "peopleHeading": "谁已关联",
+      "peopleSteward": "与此护照关联的组织：{count}",
+      "peopleMember": "您作为关联组织参与此护照的工作。",
+      "peopleManage": "在护照页面管理访问权限",
+      "approvalHeading": "审批队列",
+      "approvalWaiting": "等待决策：{count}",
+      "approvalQuiet": "没有等待审批的内容。",
+      "approvalOpen": "打开审批队列",
+      "journalHeading": "历史记录",
+      "journalNone": "尚未记录任何更改。",
+      "errors": {
+        "block_invalid": "选择护照的一个模块。",
+        "body_required": "写下需要检查的内容。",
+        "body_too_long": "备注过长。",
+        "body_has_link": "请移除链接：备注会被其他机构的人阅读，而我们邮件中的链接责任由我们承担。",
+        "too_many_mentions": "一条备注中提及的人太多。",
+        "open_limit": "此护照上未结备注过多。请先处理一些。",
+        "daily_limit": "今日可用备注已用完—请明天再试。",
+        "unauth": "请先登录。",
+        "forbidden": "您不能执行此操作。",
+        "not_in_workspace": "此护照的工作区未向您开放。",
+        "company_unavailable": "您所在企业目前无法发布。",
+        "not_found": "未找到。",
+        "already_resolved": "此备注已处理。"
+      }
+    },
+    "workspacePointer": {
+      "heading": "工作区",
+      "hint": "按模块的完整度、各模块的备注以及此条目的任务——都在同一页面。",
+      "open": "打开工作区"
     }
   },
   "scanner": {

@@ -1060,6 +1060,22 @@ export default async function CompanyProductEditor({
         </section>
       ) : null}
 
+      {/* Рабочее пространство паспорта (ТЗ WPP 6.1, слайс FF) — указатель на свою
+          страницу: полнота по блокам, заметки на блоках и задачи этой позиции. Видят его
+          те, кто в нём работает: команда стюарда и подключённый участник. */}
+      {product && (stewardCompanyId(product) === company.id || membership) ? (
+        <section className="mt-10 border border-hairline rounded-lg p-4">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("workspacePointer.heading")}</h2>
+          <p className="text-[13px] text-muted">{t("workspacePointer.hint")}</p>
+          <Link
+            href={`/${locale}/cabinet/companies/${company.id}/products/${product.id}/workspace`}
+            className="mt-3 inline-block text-[13px] underline"
+          >
+            {t("workspacePointer.open")}
+          </Link>
+        </section>
+      ) : null}
+
       {/* Этикетки на упаковку (ТЗ WPP 13А.1, слайс FA) — указатель на свою страницу: QR
           паспорта и QR каждой партии, лист под печать. */}
       {product ? (

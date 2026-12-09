@@ -4464,6 +4464,12 @@
         "subject": "価格リクエストが拒否されました: {product}",
         "body": "{product}の価格リクエストは拒否されました. {extra}"
       }
+    },
+    "productNote": {
+      "mentioned": {
+        "subject": "«{product}» のワークスペースであなたがメンションされました",
+        "body": "パスポート«{product}»のブロックのノートがあなたの名前を挙げています。"
+      }
     }
   },
   "captcha": {
@@ -6608,6 +6614,67 @@
       "removeStep": "工程を削除",
       "moveUp": "上へ移動",
       "chainFull": "これが上限です: {max} ステップ."
+    },
+    "workspace": {
+      "title": "Passport ワークスペース",
+      "subtitle": "不足しているもの、担当者、同僚のフラグを把握できます。",
+      "backToPassport": "Passport に戻る",
+      "blocksHeading": "パスポートのブロック",
+      "notesHint": "ノートはチャットではなくブロック上にあり、ここには未読カウンターはありません。人に呼びかけるには、@login でメンションするか、タスクを作成してください",
+      "blockDone": "完了",
+      "blockMissingCount": "まだ必要: {count}",
+      "attestationDone": "確認: このパスポートのブロックに専門家が署名しました。",
+      "attestationNone": "確認: まだありません。Trientes によって確認された専門家が、所有者の依頼で署名します。",
+      "noteOpen": "ノートを追加",
+      "notePlaceholder": "何が問題か、何を確認すべきか。リンクは貼らないでください。",
+      "noteSend": "ノートを投稿",
+      "noteCancel": "キャンセル",
+      "noteResolve": "質問を閉じる",
+      "noteReopen": "質問を再開する",
+      "notesClosed": "閉じたノート: {count}",
+      "noteResolvedBy": "closed by {who}",
+      "presetTask": "タスク: {what}",
+      "preset": {
+        "ingredients": "原材料を入力",
+        "certificate": "証明書をアップロード",
+        "photos": "写真をアップロード",
+        "description": "説明を書く",
+        "attributes": "仕様を入力",
+        "origin": "由来を入力"
+      },
+      "tasksHeading": "このアイテムのタスク",
+      "tasksNone": "このアイテムに未対応のタスクはありません。",
+      "tasksOpen": "タスクボードを開く",
+      "peopleHeading": "接続している人",
+      "peopleSteward": "このパスポートに接続している組織: {count}",
+      "peopleMember": "接続済み組織としてこのパスポートに取り組んでいます。",
+      "peopleManage": "パスポートページでアクセスを管理",
+      "approvalHeading": "承認待ちキュー",
+      "approvalWaiting": "決定待ち: {count}",
+      "approvalQuiet": "承認待ちのものはありません。",
+      "approvalOpen": "承認キューを開く",
+      "journalHeading": "履歴",
+      "journalNone": "変更はまだ記録されていません。",
+      "errors": {
+        "block_invalid": "パスポートのブロックを選択してください。",
+        "body_required": "確認すべき内容を記入してください。",
+        "body_too_long": "メモが長すぎます。",
+        "body_has_link": "リンクを削除してください: メモは他組織の人も読み、手紙内のリンクの責任は当方にあります。",
+        "too_many_mentions": "1つのメモで言及した人数が多すぎます。",
+        "open_limit": "このパスポートには未解決のメモが多すぎます。先にいくつか解決してください。",
+        "daily_limit": "本日のメモ作成上限に達しました—明日お試しください。",
+        "unauth": "まずサインインしてください。",
+        "forbidden": "この操作はできません。",
+        "not_in_workspace": "このパスポートのワークスペースはあなたには公開されていません。",
+        "company_unavailable": "現在、あなたの事業は投稿できません。",
+        "not_found": "見つかりません。",
+        "already_resolved": "このメモはすでに解決済みです。"
+      }
+    },
+    "workspacePointer": {
+      "heading": "ワークスペース",
+      "hint": "ブロックごとの完成度、ブロックへのメモ、このアイテムのタスクを1ページで確認できます。",
+      "open": "ワークスペースを開く"
     }
   },
   "scanner": {

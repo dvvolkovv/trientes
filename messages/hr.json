@@ -4464,6 +4464,12 @@
         "subject": "Zahtjev za cijenu odbijen: {product}",
         "body": "Vaš zahtjev za cijenu za {product} je odbijen. {extra}"
       }
+    },
+    "productNote": {
+      "mentioned": {
+        "subject": "Spomenuti ste u radnom prostoru «{product}»",
+        "body": "Bilješka na bloku putovnice «{product}» spominje vas."
+      }
     }
   },
   "captcha": {
@@ -6608,6 +6614,67 @@
       "removeStep": "Ukloniti korak",
       "moveUp": "Pomaknuti gore",
       "chainFull": "To je ograničenje: {max} koraka"
+    },
+    "workspace": {
+      "title": "Radni prostor putovnice",
+      "subtitle": "Što još nedostaje, tko na tome radi i što su kolege označili.",
+      "backToPassport": "Natrag na putovnicu",
+      "blocksHeading": "Blokovi putovnice",
+      "notesHint": "Bilješke žive na bloku, ne u chatu, i ovdje nema brojača nepročitanih. Da biste pozvali osobu, označite je s @login ili postavite zadatak.",
+      "blockDone": "Dovršeno",
+      "blockMissingCount": "Još potrebno: {count}",
+      "attestationDone": "Potvrde: stručnjak je potpisao blok ove putovnice.",
+      "attestationNone": "Potvrde: još nema. Stručnjak verificiran od strane Trientesa potpisuje ih na zahtjev vlasnika.",
+      "noteOpen": "Dodati bilješku",
+      "notePlaceholder": "Što nije u redu ili što provjeriti. Bez linkova, molimo.",
+      "noteSend": "Objaviti bilješku",
+      "noteCancel": "Odustati",
+      "noteResolve": "Zatvoriti pitanje",
+      "noteReopen": "Ponovno otvoriti pitanje",
+      "notesClosed": "Zatvorene bilješke: {count}",
+      "noteResolvedBy": "zatvorio/la {who}",
+      "presetTask": "Zadatak: {what}",
+      "preset": {
+        "ingredients": "Popuniti sastojke",
+        "certificate": "Prenijeti certifikat",
+        "photos": "Prenijeti fotografije",
+        "description": "Napisati opis",
+        "attributes": "Popuniti specifikacije",
+        "origin": "Popuniti podrijetlo"
+      },
+      "tasksHeading": "Zadaci za ovu stavku",
+      "tasksNone": "Nema otvorenih zadataka za ovu stavku.",
+      "tasksOpen": "Otvoriti ploču zadataka",
+      "peopleHeading": "Tko je povezan",
+      "peopleSteward": "Organizacije povezane s ovom putovnicom: {count}",
+      "peopleMember": "Radite na ovoj putovnici kao povezana organizacija.",
+      "peopleManage": "Upravljati pristupom na stranici putovnice",
+      "approvalHeading": "Red za odobrenje",
+      "approvalWaiting": "Čeka odluku: {count}",
+      "approvalQuiet": "Ništa ne čeka odobrenje.",
+      "approvalOpen": "Otvoriti red za odobrenje",
+      "journalHeading": "Povijest",
+      "journalNone": "Još nema zabilježenih promjena.",
+      "errors": {
+        "block_invalid": "Odaberite blok putovnice.",
+        "body_required": "Napišite što treba provjeriti.",
+        "body_too_long": "Bilješka je preduga.",
+        "body_has_link": "Uklonite poveznicu: bilješke čitaju ljudi iz drugih organizacija, a poveznica u našem pismu je na nama.",
+        "too_many_mentions": "Previše osoba je spomenuto u jednoj bilješci.",
+        "open_limit": "Previše otvorenih bilješki na ovoj putovnici. Najprije razriješite neke.",
+        "daily_limit": "Današnje bilješke su iskorištene — pokušajte ponovno sutra.",
+        "unauth": "Najprije se prijavite.",
+        "forbidden": "To ne možete učiniti.",
+        "not_in_workspace": "Radni prostor ove putovnice nije vam dostupan.",
+        "company_unavailable": "Vaše poduzeće trenutačno ne može objavljivati.",
+        "not_found": "Nije pronađeno.",
+        "already_resolved": "Ova je bilješka već razriješena."
+      }
+    },
+    "workspacePointer": {
+      "heading": "Radni prostor",
+      "hint": "Potpunost po blokovima, bilješke o blokovima i zadaci za ovu stavku — na jednoj stranici.",
+      "open": "Otvoriti radni prostor"
     }
   },
   "scanner": {

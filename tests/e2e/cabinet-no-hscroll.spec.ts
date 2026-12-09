@@ -323,6 +323,30 @@ test.beforeAll(async () => {
       note: "Просим подтвердить вес и модель по заключению испытательной лаборатории.",
     },
   });
+  // Рабочее пространство паспорта (слайс FF): заметка на блоке с длинным неразрывным
+  // словом и закрытая заметка — свёрнутый раздел мерить бессмысленно (находка CC).
+  await prisma.productNote.create({
+    data: {
+      productId: product.id,
+      block: "documents",
+      companyId: company.id,
+      authorUserId: user.id,
+      body: "В декларации стоит состав прошлой партии: Lebensmittelkennzeichnungsverordnung-Anlage-4.",
+      mentions: [],
+    },
+  });
+  await prisma.productNote.create({
+    data: {
+      productId: product.id,
+      block: "attributes",
+      companyId: company.id,
+      authorUserId: user.id,
+      body: "Вес на упаковке не сходится с характеристиками.",
+      mentions: [],
+      resolvedAt: new Date("2026-12-08"),
+      resolvedById: user.id,
+    },
+  });
   await prisma.priceRequest.create({
     data: {
       productId: product.id,
@@ -549,6 +573,9 @@ test("экраны кабинета предприятия не ездят по 
     // файла со своими кодами отказа — поле выбора файла и есть то, что уезжало вбок на
     // 280 px у бумаг предприятия (находка CC).
     `${base}/products/import`,
+    // Рабочее пространство паспорта (слайс FF): полнота по блокам, заметки с длинными
+    // неразрывными словами и заготовки задач в одной узкой колонке.
+    `${base}/products/${productId}/workspace`,
     // Этикетки на упаковку (слайс FA): лист QR-кодов с длинными адресами GS1 и кодами
     // партий — неразрывные строки в узкой карточке.
     `${base}/products/${productId}/labels`,

@@ -4464,6 +4464,12 @@
         "subject": "Cenová žiadosť zamietnutá: {product}",
         "body": "Vaša cenová žiadosť pre {product} bola zamietnutá. {extra}"
       }
+    },
+    "productNote": {
+      "mentioned": {
+        "subject": "Boli ste spomenutí v pracovnom priestore «{product}»",
+        "body": "Poznámka v bloku pasu «{product}» vás spomína"
+      }
     }
   },
   "captcha": {
@@ -6608,6 +6614,67 @@
       "removeStep": "Odstrániť krok",
       "moveUp": "Posunúť hore",
       "chainFull": "To je limit: {max} krokov."
+    },
+    "workspace": {
+      "title": "Pracovný priestor pasu",
+      "subtitle": "Čo ešte chýba, kto na tom pracuje a čo kolegovia označili.",
+      "backToPassport": "Späť na pas",
+      "blocksHeading": "Bloky pasu",
+      "notesHint": "Poznámky sú viazané na blok, nie na chat, a nie je tu počítadlo neprečítaných. Ak chcete osloviť osobu, označte ju pomocou @login alebo vytvorte úlohu",
+      "blockDone": "Hotovo",
+      "blockMissingCount": "Ešte treba: {count}",
+      "attestationDone": "Potvrdenia: expert podpísal blok tohto pasu.",
+      "attestationNone": "Potvrdenia: zatiaľ žiadne. Expert overený Trientes ich podpisuje na žiadosť vlastníka.",
+      "noteOpen": "Pridať poznámku",
+      "notePlaceholder": "Čo je zle alebo čo preveriť. Prosíme, bez odkazov.",
+      "noteSend": "Odoslať poznámku",
+      "noteCancel": "Zrušiť",
+      "noteResolve": "Uzavrieť otázku",
+      "noteReopen": "Znova otvoriť otázku",
+      "notesClosed": "Uzavreté poznámky: {count}",
+      "noteResolvedBy": "uzavrel(a) {who}",
+      "presetTask": "Úloha: {what}",
+      "preset": {
+        "ingredients": "Vyplňte ingrediencie",
+        "certificate": "Nahrajte certifikát",
+        "photos": "Nahrajte fotografie",
+        "description": "Napíšte popis",
+        "attributes": "Vyplňte špecifikácie",
+        "origin": "Vyplňte pôvod"
+      },
+      "tasksHeading": "Úlohy k tejto položke",
+      "tasksNone": "Žiadne otvorené úlohy pre túto položku.",
+      "tasksOpen": "Otvoriť tabuľu úloh",
+      "peopleHeading": "Kto je prepojený",
+      "peopleSteward": "Organizácie prepojené s týmto pasom: {count}",
+      "peopleMember": "Na tomto pase pracujete ako prepojená organizácia.",
+      "peopleManage": "Spravovať prístupy na stránke pasu",
+      "approvalHeading": "Schvaľovací front",
+      "approvalWaiting": "Čaká na rozhodnutie: {count}",
+      "approvalQuiet": "Nič nečaká na schválenie.",
+      "approvalOpen": "Otvoriť schvaľovací front",
+      "journalHeading": "História",
+      "journalNone": "Zatiaľ nie sú zaznamenané žiadne zmeny.",
+      "errors": {
+        "block_invalid": "Vyberte blok pasu.",
+        "body_required": "Napíšte, čo sa má skontrolovať.",
+        "body_too_long": "Poznámka je príliš dlhá.",
+        "body_has_link": "Odstráňte odkaz: poznámky čítajú ľudia z iných organizácií a odkaz v našom liste zabezpečíme my.",
+        "too_many_mentions": "V jednej poznámke je spomenutých príliš veľa ľudí.",
+        "open_limit": "Príliš veľa otvorených poznámok k tomuto pasu. Najprv niektoré uzavrite.",
+        "daily_limit": "Dnešné poznámky sú vyčerpané — skúste to znova zajtra.",
+        "unauth": "Najprv sa prihláste.",
+        "forbidden": "Nemôžete to urobiť.",
+        "not_in_workspace": "Pracovný priestor tohto pasu pre vás nie je otvorený.",
+        "company_unavailable": "Vaša firma teraz nemôže nič zverejniť.",
+        "not_found": "Nenašlo sa.",
+        "already_resolved": "Táto poznámka je už uzavretá."
+      }
+    },
+    "workspacePointer": {
+      "heading": "Pracovný priestor",
+      "hint": "Úplnosť podľa blokov, poznámky k blokom a úlohy k tejto položke — na jednej stránke.",
+      "open": "Otvoriť pracovný priestor"
     }
   },
   "scanner": {

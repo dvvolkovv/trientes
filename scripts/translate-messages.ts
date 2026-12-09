@@ -132,6 +132,11 @@ const GLOSSARY: Record<string, string> = {
     "conversion (of units) → пересчёт (never «конвертация»)",
     "certification mark → знак сертификации; HS code → HS-код; country of origin → страна происхождения",
     "banned → запрещённый; taken down (by supervision) → снято надзором, never «страйк»",
+    // Слайс FF: рабочее пространство паспорта. «resolve» прогон перевёл как
+    // «урегулировать» — три слова на одно состояние (болезнь BQ).
+    "passport workspace → рабочее пространство паспорта; note (on a block) → заметка",
+    "to resolve a note → закрыть вопрос (never «урегулировать», never «решить»)",
+    "completeness → полнота; block (of a passport) → блок",
     // Слайс DB: услуги заказывают, а не покупают — вторая сторона нитки со
     // специалистом это заказчик, а «свободен сейчас» взято из согласованного макета.
     "specialist → специалист; in a services thread the other side → заказчик",

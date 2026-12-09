@@ -4464,6 +4464,12 @@
         "subject": "Price request declined: {product}",
         "body": "Your price request for {product} was declined. {extra}"
       }
+    },
+    "productNote": {
+      "mentioned": {
+        "subject": "You were mentioned in the workspace of «{product}»",
+        "body": "A note on a block of the passport «{product}» names you."
+      }
     }
   },
   "captcha": {
@@ -6608,6 +6614,67 @@
       "removeStep": "Remove step",
       "moveUp": "Move up",
       "chainFull": "That is the limit: {max} steps."
+    },
+    "workspace": {
+      "title": "Passport workspace",
+      "subtitle": "What is still missing, who is on it, and what colleagues have flagged.",
+      "backToPassport": "Back to the passport",
+      "blocksHeading": "Blocks of the passport",
+      "notesHint": "Notes live on a block, not in a chat, and there is no unread counter here. To call a person, name them with @login or set a task.",
+      "blockDone": "Complete",
+      "blockMissingCount": "Still needed: {count}",
+      "attestationDone": "Confirmations: an expert has signed a block of this passport.",
+      "attestationNone": "Confirmations: none yet. An expert verified by Trientes signs them at the owner's request.",
+      "noteOpen": "Add a note",
+      "notePlaceholder": "What is wrong or what to check. No links, please.",
+      "noteSend": "Post the note",
+      "noteCancel": "Cancel",
+      "noteResolve": "Close the question",
+      "noteReopen": "Reopen the question",
+      "notesClosed": "Closed notes: {count}",
+      "noteResolvedBy": "closed by {who}",
+      "presetTask": "Task: {what}",
+      "preset": {
+        "ingredients": "Fill in the ingredients",
+        "certificate": "Upload the certificate",
+        "photos": "Upload photos",
+        "description": "Write the description",
+        "attributes": "Fill in the specifications",
+        "origin": "Fill in the provenance"
+      },
+      "tasksHeading": "Tasks on this item",
+      "tasksNone": "No open tasks on this item.",
+      "tasksOpen": "Open the task board",
+      "peopleHeading": "Who is connected",
+      "peopleSteward": "Organisations connected to this passport: {count}",
+      "peopleMember": "You work on this passport as a connected organisation.",
+      "peopleManage": "Manage access on the passport page",
+      "approvalHeading": "Approval queue",
+      "approvalWaiting": "Waiting for a decision: {count}",
+      "approvalQuiet": "Nothing is waiting for approval.",
+      "approvalOpen": "Open the approval queue",
+      "journalHeading": "History",
+      "journalNone": "No changes recorded yet.",
+      "errors": {
+        "block_invalid": "Pick a block of the passport.",
+        "body_required": "Write what should be checked.",
+        "body_too_long": "The note is too long.",
+        "body_has_link": "Remove the link: notes are read by people from other organisations, and a link in our letter is on us.",
+        "too_many_mentions": "Too many people mentioned in one note.",
+        "open_limit": "Too many open notes on this passport. Settle some first.",
+        "daily_limit": "Today's notes are used up — try again tomorrow.",
+        "unauth": "Sign in first.",
+        "forbidden": "You cannot do this.",
+        "not_in_workspace": "This passport's workspace is not open to you.",
+        "company_unavailable": "Your business cannot post right now.",
+        "not_found": "Not found.",
+        "already_resolved": "This note is already settled."
+      }
+    },
+    "workspacePointer": {
+      "heading": "Workspace",
+      "hint": "Completeness by block, notes on blocks and tasks on this item — on one page.",
+      "open": "Open the workspace"
     }
   },
   "scanner": {
