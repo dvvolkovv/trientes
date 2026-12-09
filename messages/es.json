@@ -5149,6 +5149,19 @@
         "license": "lic.",
         "portion": "porciones"
       }
+    },
+    "lotCheck": {
+      "kicker": "Lote del paquete",
+      "recalled": "Este lote ha sido retirado por el fabricante.",
+      "reason": "Motivo",
+      "instruction": "Qué hacer",
+      "notRecalled": "Este lote no ha sido retirado.",
+      "notRecalledOther": "Este lote no está en la retirada. Otros lotes de este artículo fueron retirados — consulta el aviso abajo.",
+      "unknownLot": "No tenemos registro de este lote: es posible que el vendedor no haga seguimiento de los lotes. Verifica el código impreso en el paquete.",
+      "noExpiry": "No se indicó fecha de caducidad para este lote.",
+      "mixedExpiry": "Los vendedores dan fechas de caducidad distintas para este código de lote — usa la fecha del paquete.",
+      "expires": "Consumir preferentemente antes de {date}",
+      "expired": "Caducó el {date}"
     }
   },
   "cabinetProducts": {
@@ -6345,6 +6358,11 @@
       "producer": "Pedidos que los compradores hicieron contigo para esta posición, con la conversación en cada uno.",
       "buyer": "Pide esta posición a su productor y consulta los pedidos y la conversación.",
       "open": "Abrir compras"
+    },
+    "labels": {
+      "heading": "Etiquetas del paquete",
+      "hint": "Códigos QR para el paquete: uno para el pasaporte y uno por lote — quien escanee el paquete verá si su lote fue retirado.",
+      "open": "Abrir etiquetas"
     }
   },
   "scanner": {
@@ -10776,5 +10794,22 @@
       "daily_limit": "Demasiados pedidos hoy. Inténtalo mañana.",
       "failed": "No se pudo guardar. Inténtalo de nuevo."
     }
+  },
+  "cabinetProductLabels": {
+    "title": "Etiquetas del paquete",
+    "subtitle": "Códigos QR para el paquete: uno para el pasaporte y uno por lote. Imprime esta hoja y pégalos.",
+    "draft": "Este pasaporte aún es un borrador, así que el código abre una página que solo tu equipo puede ver.",
+    "passportHeading": "Código del pasaporte",
+    "gs1Note": "El código es un GS1 Digital Link creado a partir del código de barras: otros sistemas lo leen y la página se abre en el idioma propio del escáner.",
+    "plainNote": "Este pasaporte no tiene código de barras, así que el código lleva un enlace directo a su página. Agrega un código de barras y la etiqueta se convierte en un GS1 Digital Link.",
+    "nfcNote": "Una etiqueta NFC lleva la misma dirección — escríbela con tu teléfono o un grabador de etiquetas; no programamos etiquetas.",
+    "printNote": "Para escanear no hace falta ninguna app: la cámara del teléfono abre la página.",
+    "lotsHeading": "Códigos de lote",
+    "lotsEmpty": "Aún no hay lotes. Agrega uno cuando recibas stock y su etiqueta aparecerá aquí.",
+    "lotsNoAccess": "Los códigos de lote son datos de stock: necesitas acceso a los almacenes para verlos.",
+    "expires": "Consumir preferentemente antes de {date}",
+    "expiredLabel": "Caducado el {date} — no imprimir",
+    "recalledLabel": "Retirado por el fabricante — no imprimir",
+    "noExpiry": "Sin fecha de caducidad"
   }
 }

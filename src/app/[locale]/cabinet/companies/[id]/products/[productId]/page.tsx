@@ -1053,6 +1053,21 @@ export default async function CompanyProductEditor({
         </section>
       ) : null}
 
+      {/* Этикетки на упаковку (ТЗ WPP 13А.1, слайс FA) — указатель на свою страницу: QR
+          паспорта и QR каждой партии, лист под печать. */}
+      {product ? (
+        <section className="mt-10 border border-hairline rounded-lg p-4">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("labels.heading")}</h2>
+          <p className="text-[13px] text-muted">{t("labels.hint")}</p>
+          <Link
+            href={`/${locale}/cabinet/companies/${company.id}/products/${product.id}/labels`}
+            className="mt-3 inline-block text-[13px] underline"
+          >
+            {t("labels.open")}
+          </Link>
+        </section>
+      ) : null}
+
       {/* Аналитика (слайс EL, ТЗ WPP 12.8) — указатель на свою страницу: чисел там много,
           и форме правки они не место. */}
       {product && insightsFor ? (

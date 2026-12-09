@@ -15,6 +15,8 @@ export type LifecycleView = {
   discontinuedAt: Date | null;
   discontinuedNote: string | null;
   replacedBy: { slug: string; name: string; publishedAt: Date | null } | null;
+  /** Отзыв уже показан адресно — здесь его не повторяем (слайс FA). */
+  hideRecall?: boolean;
   recall: {
     mode: string;
     scope: string;
@@ -26,7 +28,11 @@ export type LifecycleView = {
 
 export function LifecycleBanner({ view }: { view: LifecycleView }) {
   const t = useTranslations("products.lifecycle");
-  const { recall, replacedBy, discontinuedAt } = view;
+  const { replacedBy, discontinuedAt } = view;
+  // Пришёл по метке с упаковки, и его партия отозвана (слайс FA): адресный блок уже
+  // назвал причину и инструкцию, а два блока об одном читаются как два события
+  // (правило CV «один факт — одно место»). Прочие состояния остаются: они о другом.
+  const recall = view.hideRecall ? null : view.recall;
   // Ссылка на черновик вела бы в 404 у всех, кроме его команды: такой замены для
   // покупателя не существует (правило `checkReplacement`).
   const next = replacedBy && replacedBy.publishedAt ? replacedBy : null;
@@ -87,7 +93,7 @@ export function LifecycleBanner({ view }: { view: LifecycleView }) {
         </p>
       ) : null}
 
-      {discontinuedAt && !recall ? (
+      {discontinuedAt && !view.recall ? (
         <p className="rounded-[14px] border border-hairline p-3 text-[12.5px] leading-snug text-muted">
           {t("discontinued")}
           {view.discontinuedNote ? ` · ${view.discontinuedNote}` : ""}

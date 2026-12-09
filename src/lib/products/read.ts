@@ -349,7 +349,7 @@ export async function readProductBySlug(slug: string) {
         where: { liftedAt: null },
         orderBy: { createdAt: "desc" as const },
         take: 1,
-        select: { id: true, mode: true, scope: true, batches: true, reason: true, instruction: true, createdAt: true },
+        select: { id: true, mode: true, scope: true, batches: true, batchCodes: true, reason: true, instruction: true, createdAt: true },
       },
       // Рубрика (слайс DX): путь печатается в хлебных крошках, а шаблон направления
       // даёт подписи характеристикам, которых нет ни в типе, ни в категории.
@@ -376,7 +376,7 @@ export async function readProductBySlug(slug: string) {
             where: { liftedAt: null },
             orderBy: { createdAt: "desc" as const },
             take: 1,
-            select: { id: true, mode: true, scope: true, batches: true, reason: true, instruction: true, createdAt: true },
+            select: { id: true, mode: true, scope: true, batches: true, batchCodes: true, reason: true, instruction: true, createdAt: true },
           },
           brand: true,
           manufacturerName: true,

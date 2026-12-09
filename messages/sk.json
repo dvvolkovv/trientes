@@ -5149,6 +5149,19 @@
         "license": "lic.",
         "portion": "porcie"
       }
+    },
+    "lotCheck": {
+      "kicker": "Šarža z balenia",
+      "recalled": "Táto šarža bola výrobcom stiahnutá z trhu.",
+      "reason": "Dôvod",
+      "instruction": "Čo robiť",
+      "notRecalled": "Táto šarža nebola stiahnutá z trhu.",
+      "notRecalledOther": "Táto šarža nie je predmetom stiahnutia. Iné šarže tejto položky boli stiahnuté — pozrite si upozornenie nižšie.",
+      "unknownLot": "O tejto šarži nemáme záznam: predajca nemusí sledovať šarže. Skontrolujte kód vytlačený na balení.",
+      "noExpiry": "Pre túto šaržu nie je uvedený dátum exspirácie.",
+      "mixedExpiry": "Predajcovia uvádzajú pre tento kód šarže rôzne dátumy exspirácie — riaďte sa dátumom na balení.",
+      "expires": "Minimálna trvanlivosť do {date}",
+      "expired": "Platnosť vypršala {date}"
     }
   },
   "cabinetProducts": {
@@ -6345,6 +6358,11 @@
       "producer": "Objednávky, ktoré u vás kupujúci zadali pre túto položku, s vláknom pri každej.",
       "buyer": "Objednajte túto položku od jej výrobcu a pozrite si objednávky a vlákno.",
       "open": "Otvoriť nákup"
+    },
+    "labels": {
+      "heading": "Štítky balenia",
+      "hint": "QR kódy pre balenie: jeden pre pas, jeden na šaržu — kupujúci, ktorý naskenuje balenie, uvidí, či bola jeho šarža stiahnutá z predaja.",
+      "open": "Otvoriť štítky"
     }
   },
   "scanner": {
@@ -10776,5 +10794,22 @@
       "daily_limit": "Dnes príliš veľa objednávok. Skúste znova zajtra.",
       "failed": "Nepodarilo sa uložiť. Skúste znova."
     }
+  },
+  "cabinetProductLabels": {
+    "title": "Štítky balenia",
+    "subtitle": "QR kódy pre balenie: jeden pre pas, jeden pre každú šaržu. Vytlačte tento list a nalepte ich.",
+    "draft": "Tento pas je stále v návrhu, takže kód otvorí stránku, ktorú vidí iba váš tím.",
+    "passportHeading": "Kód pasu",
+    "gs1Note": "Kód je GS1 Digital Link vytvorený z čiarového kódu: iné systémy ho prečítajú a stránka sa otvorí v jazyku samotného skenera.",
+    "plainNote": "Tento pas nemá čiarový kód, takže kód nesie priamy odkaz na jeho stránku. Pridajte čiarový kód a štítok sa zmení na GS1 Digital Link.",
+    "nfcNote": "NFC tag nesie rovnakú adresu — zapíšte ju telefónom alebo zapisovačom tagov; tagy neprogramujeme.",
+    "printNote": "Na skenovanie netreba aplikáciu: stránku otvorí fotoaparát telefónu.",
+    "lotsHeading": "Kódy šarží",
+    "lotsEmpty": "Zatiaľ žiadne šarže. Pridajte ju, keď dostanete zásoby, a jej štítok sa zobrazí tu.",
+    "lotsNoAccess": "Kódy šarží sú skladové údaje: na ich zobrazenie potrebujete prístup do skladov.",
+    "expires": "Minimálna trvanlivosť do {date}",
+    "expiredLabel": "Platnosť uplynula {date} — netlačiť",
+    "recalledLabel": "Stiahnuté výrobcom — netlačiť",
+    "noExpiry": "Bez dátumu exspirácie"
   }
 }

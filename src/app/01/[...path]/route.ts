@@ -1,5 +1,6 @@
 import { resolvePublicSlug } from "@/lib/public-api/read";
 import { parseGs1Path } from "@/lib/public-api/gs1";
+import { LOT_QUERY, normalizeLotQuery } from "@/lib/products/lot-check";
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES, type Locale } from "@/lib/locales";
 
 export const runtime = "nodejs";
@@ -13,9 +14,11 @@ export const dynamic = "force-dynamic";
  * снятый надзором (EH, BB) обязан отдавать 404, тогда как постоянный редирект браузер
  * кэширует навсегда (дословно разбор DY о виде по умолчанию).
  *
- * Хвост `/10/<партия>` и `/21/<серия>` принимается и ведёт туда же: партий и серий в
- * данных нет ни одной строкой (BC, DV), и на портале разработчика это сказано прямо, а
- * не выдано за поддержку.
+ * **Хвост `/10/<партия>` доезжает до страницы** (слайс FA): партии завёл EY, адресный
+ * отзыв по кодам — EZ, поэтому обещание EM исполнено, и код с упаковки уходит в
+ * `?lot=<код>` — там страница отвечает про **эту** партию. Серию (`/21/`) по-прежнему не
+ * переносим: серийных номеров в данных нет ни одной строкой, и показать по ней нечего —
+ * дверь к тому, чего нет, хуже её отсутствия (правило BI).
  */
 export async function GET(req: Request, ctx: { params: Promise<{ path: string[] }> }) {
   const { path } = await ctx.params;
@@ -27,10 +30,12 @@ export async function GET(req: Request, ctx: { params: Promise<{ path: string[] 
   if (!slug) return new Response("not found", { status: 404 });
 
   const locale = localeOf(req);
+  const lot = normalizeLotQuery(link.qualifiers["10"]);
+  const query = lot ? `?${LOT_QUERY}=${encodeURIComponent(lot)}` : "";
   return new Response(null, {
     status: 307,
     headers: {
-      location: `/${locale}/product/${slug}`,
+      location: `/${locale}/product/${slug}${query}`,
       "cache-control": "no-store",
     },
   });

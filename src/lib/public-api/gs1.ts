@@ -55,3 +55,22 @@ export function gs1DigitalLink(origin: string, gtin: string | null | undefined):
   const code = parseGtin(gtin ?? null);
   return code ? `${origin}/01/${code}` : null;
 }
+
+/**
+ * Адрес метки **партии** (слайс FA): `/01/<GTIN>/10/<партия>`. Автор адреса один — этикетка
+ * для печати и маршрут разбора читают его отсюда, иначе напечатанный на упаковке код
+ * однажды разошёлся бы с тем, что мы умеем прочесть.
+ *
+ * Нет GTIN — нет и GS1-линка: стандарт стоит на нём. Этикетка в таком случае печатает
+ * прямую ссылку с `?lot=` (товар без штрихкода живёт своим паспортом — правило BB).
+ */
+export function gs1LotLink(
+  origin: string,
+  gtin: string | null | undefined,
+  lot: string,
+): string | null {
+  const base = gs1DigitalLink(origin, gtin);
+  const code = lot.trim();
+  if (!base || !code) return null;
+  return `${base}/10/${encodeURIComponent(code)}`;
+}

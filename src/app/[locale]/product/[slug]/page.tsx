@@ -46,6 +46,9 @@ import { countryName } from "@/lib/countries";
 import { safeHttpUrl } from "@/lib/safe-url";
 import { AiModeratorBlock } from "@/components/product/ai-moderator-block";
 import { LifecycleBanner } from "@/components/product/lifecycle-banner";
+import { LotCheckBlock } from "@/components/product/lot-check";
+import { LOT_QUERY, lotCheck, normalizeLotQuery } from "@/lib/products/lot-check";
+import { readLotsByCode } from "@/lib/products/lot-check-read";
 import { LifecycleModeratorBlock } from "@/components/product/lifecycle-moderator-block";
 import { readReviewPhotos, readReviewSummaries } from "@/lib/reviews/read";
 import { serializeJsonLd } from "@/lib/json-ld";
@@ -315,6 +318,26 @@ export default async function ProductPage({
   ]);
   const chapters = playable(audioStates);
   const manuals = documents.filter((d) => d.kind === "manual");
+  // Партия с упаковки (ТЗ 13А.1, слайс FA): метка привела человека сюда с кодом в адресе,
+  // и его вопрос конкретнее общей плашки — моя ли это партия. Отзыв читается и у модели:
+  // он объявляется на паспорт и каскадит на варианты (DV, EZ).
+  const liveRecall = product.recalls[0] ?? product.parent?.recalls[0] ?? null;
+  const askedLot = normalizeLotQuery(query[LOT_QUERY]);
+  const lotView = askedLot
+    ? lotCheck({
+        code: askedLot,
+        lots: await readLotsByCode(product.id, askedLot),
+        recall: liveRecall
+          ? {
+              mode: liveRecall.mode,
+              scope: liveRecall.scope,
+              codes: liveRecall.batchCodes,
+              reason: liveRecall.reason,
+              instruction: liveRecall.instruction,
+            }
+          : null,
+      })
+    : null;
   // Глава «Условия у продавца» — живые числа предложения, поэтому синтезом её не
   // записываем (решение DL): текст собирается здесь, на языке страницы, и читается
   // голосом устройства.
@@ -480,6 +503,9 @@ export default async function ProductPage({
       {draft ? (
         <p className="mb-6 rounded-md border border-hairline bg-card p-3 text-sm">{t("draftNotice")}</p>
       ) : null}
+      {/* Пришёл по метке с упаковки (слайс FA) — его партия стоит первой: вопрос «моя
+          ли это партия» конкретнее общего перечня отозванных. */}
+      {lotView ? <LotCheckBlock view={lotView} /> : null}
       {/* Состояние паспорта (ТЗ 12.3): отзыв партии громко и с инструкцией, снятие с
           производства — спокойной строкой, замена — ссылкой. Выше описания и цены:
           «не используйте эту вещь» человек обязан увидеть до того, как решит купить. */}
@@ -491,7 +517,10 @@ export default async function ProductPage({
           replacedBy: product.replacedBy,
           // У варианта строка отзыва лежит у модели: отзыв объявляется на паспорт и
           // каскадит на варианты (слайс DV).
-          recall: product.recalls[0] ?? product.parent?.recalls[0] ?? null,
+          recall: liveRecall,
+          // Партия человека отозвана — адресный блок уже назвал причину и инструкцию, и
+          // второй блок об одном читался бы как второе событие (правило CV).
+          hideRecall: !!lotView?.recalled,
         }}
       />
       <nav className="text-xs text-muted mb-6">

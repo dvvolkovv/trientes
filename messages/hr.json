@@ -5149,6 +5149,19 @@
         "license": "lic.",
         "portion": "porcije"
       }
+    },
+    "lotCheck": {
+      "kicker": "Serija iz pakiranja",
+      "recalled": "Ova serija je povučena od strane proizvođača.",
+      "reason": "Razlog",
+      "instruction": "Što učiniti",
+      "notRecalled": "Ova serija nije povučena.",
+      "notRecalledOther": "Ova serija nije u opozivu. Druge serije ovog proizvoda su povučene — pogledajte obavijest u nastavku.",
+      "unknownLot": "Nemamo evidenciju o ovoj seriji: prodavatelj možda ne prati serije. Provjerite kod otisnut na pakiranju.",
+      "noExpiry": "Za ovu seriju nije naveden rok trajanja.",
+      "mixedExpiry": "Prodavatelji navode različite rokove trajanja za ovaj kod serije — ravnajte se prema datumu na pakiranju.",
+      "expires": "Najbolje upotrijebiti do {date}",
+      "expired": "Isteklo {date}"
     }
   },
   "cabinetProducts": {
@@ -6345,6 +6358,11 @@
       "producer": "Narudžbe koje su kupci predali kod vas za ovu stavku, s raspravom za svaku.",
       "buyer": "Naručite ovu stavku od njezina proizvođača i pogledajte narudžbe i raspravu.",
       "open": "Otvoriti nabavu"
+    },
+    "labels": {
+      "heading": "Oznake pakiranja",
+      "hint": "QR kodovi za pakiranje: jedan za putovnicu, jedan po seriji — kupac koji skenira pakiranje vidi je li njegova serija povučena.",
+      "open": "Otvorite oznake"
     }
   },
   "scanner": {
@@ -10776,5 +10794,22 @@
       "daily_limit": "Previše narudžbi danas. Pokušajte ponovno sutra.",
       "failed": "Nije bilo moguće spremiti. Pokušajte ponovno."
     }
+  },
+  "cabinetProductLabels": {
+    "title": "Naljepnice paketa",
+    "subtitle": "QR kodovi za paket: jedan za putovnicu, jedan po seriji. Ispišite ovaj list i zalijepite ih.",
+    "draft": "Ova putovnica je još u nacrtu, stoga kod otvara stranicu koju može vidjeti samo vaš tim.",
+    "passportHeading": "Kod putovnice",
+    "gs1Note": "Kod je GS1 Digital Link izrađen iz crtičnog koda: drugi sustavi ga čitaju, a stranica se otvara na jeziku skenera.",
+    "plainNote": "Ova putovnica nema crtični kod, pa kod nosi izravnu poveznicu na njezinu stranicu. Dodajte crtični kod i naljepnica postaje GS1 Digital Link.",
+    "nfcNote": "NFC oznaka nosi istu adresu — upišite je telefonom ili uređajem za pisanje oznaka; mi ne programiramo oznake.",
+    "printNote": "Za skeniranje nije potrebna aplikacija: kamera telefona otvara stranicu.",
+    "lotsHeading": "Kodovi serija",
+    "lotsEmpty": "Još nema serija. Dodajte jednu kada zaprimite zalihu i njezina će se naljepnica pojaviti ovdje.",
+    "lotsNoAccess": "Kodovi serija su podaci o zalihama: za njihov prikaz potreban je pristup skladištima.",
+    "expires": "Najbolje upotrijebiti do {date}",
+    "expiredLabel": "Isteklo {date} — ne ispisivati",
+    "recalledLabel": "Povučeno od proizvođača — ne tiskati",
+    "noExpiry": "Bez roka trajanja"
   }
 }

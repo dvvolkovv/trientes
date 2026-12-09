@@ -5149,6 +5149,19 @@
         "license": "lisans",
         "portion": "porsiyon"
       }
+    },
+    "lotCheck": {
+      "kicker": "Paketteki parti",
+      "recalled": "Bu parti üretici tarafından geri çağrıldı.",
+      "reason": "Gerekçe",
+      "instruction": "Ne yapmalı",
+      "notRecalled": "Bu parti geri çağrılmadı.",
+      "notRecalledOther": "Bu parti geri çağırma kapsamında değil. Bu ürünün diğer partileri geri çağrıldı — aşağıdaki duyuruya bakın.",
+      "unknownLot": "Bu partiye dair kaydımız yok: satıcı partileri takip etmiyor olabilir. Paketin üzerindeki kodu kontrol edin.",
+      "noExpiry": "Bu parti için son kullanma tarihi verilmemiş.",
+      "mixedExpiry": "Satıcılar bu parti kodu için farklı son kullanma tarihleri bildiriyor — paketin üzerindeki tarihe göre hareket edin.",
+      "expires": "Tavsiye edilen tüketim tarihi {date}",
+      "expired": "{date} tarihinde süresi doldu"
     }
   },
   "cabinetProducts": {
@@ -6345,6 +6358,11 @@
       "producer": "Bu pozisyon için alıcıların size verdiği siparişler ve her biri için ileti dizisi.",
       "buyer": "Bu pozisyonu üreticisinden sipariş edin ve siparişleri ile ileti dizisini görün.",
       "open": "Satın almayı aç"
+    },
+    "labels": {
+      "heading": "Paket etiketleri",
+      "hint": "Paket için QR kodları: pasaport için bir tane, parti başına bir tane — paketi tarayan alıcı, partilerinin geri çağrılıp çağrılmadığını görür.",
+      "open": "Etiketleri aç"
     }
   },
   "scanner": {
@@ -10776,5 +10794,22 @@
       "daily_limit": "Bugün çok fazla sipariş var. Yarın tekrar deneyin.",
       "failed": "Kaydedilemedi. Tekrar deneyin."
     }
+  },
+  "cabinetProductLabels": {
+    "title": "Paket etiketleri",
+    "subtitle": "Paket için QR kodları: pasaport için bir tane, parti başına bir tane. Bu sayfayı yazdırın ve yapıştırın.",
+    "draft": "Bu pasaport hâlâ taslak, bu yüzden kod yalnızca ekibinizin görebileceği bir sayfayı açar.",
+    "passportHeading": "Pasaport kodu",
+    "gs1Note": "Kod, barkoddan oluşturulmuş bir GS1 Digital Link'tir: diğer sistemler onu okur ve sayfa, tarayıcının kendi dilinde açılır.",
+    "plainNote": "Bu pasaportun barkodu yok, bu yüzden kod sayfasına doğrudan bir bağlantı taşır. Bir barkod ekleyin ve etiket bir GS1 Digital Link olur.",
+    "nfcNote": "Bir NFC etiketi aynı adresi taşır — onu telefonunuzla veya etiket yazma aygıtıyla yazın; etiketleri programlamıyoruz.",
+    "printNote": "Taramak için uygulama gerekmez: telefon kamerası sayfayı açar.",
+    "lotsHeading": "Parti kodları",
+    "lotsEmpty": "Henüz parti yok. Stok aldığınızda bir tane ekleyin, etiketi burada görünür.",
+    "lotsNoAccess": "Parti kodları stok verisidir: onları görmek için depolara erişime ihtiyacınız var.",
+    "expires": "Tavsiye edilen tüketim tarihi {date}",
+    "expiredLabel": "{date} tarihinde süresi doldu — yazdırmayın",
+    "recalledLabel": "Üretici tarafından geri çağrıldı — yazdırmayın",
+    "noExpiry": "Tavsiye edilen tüketim tarihi yok"
   }
 }

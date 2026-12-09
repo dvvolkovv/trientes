@@ -5149,6 +5149,19 @@
         "license": "Liz.",
         "portion": "Portionen"
       }
+    },
+    "lotCheck": {
+      "kicker": "Charge aus der Verpackung",
+      "recalled": "Diese Charge wurde vom Hersteller zurückgerufen.",
+      "reason": "Grund",
+      "instruction": "Was zu tun ist",
+      "notRecalled": "Diese Charge wurde nicht zurückgerufen.",
+      "notRecalledOther": "Diese Charge ist nicht vom Rückruf betroffen. Andere Chargen dieses Artikels wurden zurückgerufen — siehe Hinweis unten.",
+      "unknownLot": "Wir haben keinen Eintrag zu dieser Charge: Der Verkäufer verfolgt möglicherweise keine Chargen. Prüfen Sie den auf der Verpackung aufgedruckten Code.",
+      "noExpiry": "Für diese Charge ist kein Verfallsdatum angegeben.",
+      "mixedExpiry": "Verkäufer nennen unterschiedliche Verfallsdaten für diesen Chargencode — richten Sie sich nach dem Datum auf der Verpackung.",
+      "expires": "Mindestens haltbar bis {date}",
+      "expired": "Abgelaufen am {date}"
     }
   },
   "cabinetProducts": {
@@ -6345,6 +6358,11 @@
       "producer": "Bestellungen, die Käufer für diese Position bei Ihnen aufgegeben haben, jeweils mit dem Thread.",
       "buyer": "Bestellen Sie diese Position beim Hersteller und sehen Sie die Bestellungen und den Thread.",
       "open": "Einkauf öffnen"
+    },
+    "labels": {
+      "heading": "Paketetiketten",
+      "hint": "QR-Codes für das Paket: einer für den Pass, einer pro Charge — ein Käufer, der das Paket scannt, sieht, ob seine Charge zurückgerufen wurde.",
+      "open": "Etiketten öffnen"
     }
   },
   "scanner": {
@@ -10776,5 +10794,22 @@
       "daily_limit": "Zu viele Bestellungen heute. Versuchen Sie es morgen erneut.",
       "failed": "Konnte nicht speichern. Versuchen Sie es erneut."
     }
+  },
+  "cabinetProductLabels": {
+    "title": "Paketetiketten",
+    "subtitle": "QR-Codes für das Paket: einer für den Pass, einer pro Charge. Drucken Sie dieses Blatt aus und kleben Sie sie auf.",
+    "draft": "Dieser Produktpass ist noch ein Entwurf, daher öffnet der Code eine Seite, die nur Ihr Team sehen kann.",
+    "passportHeading": "Code des Produktpasses",
+    "gs1Note": "Der Code ist ein GS1 Digital Link, der aus dem Barcode erzeugt wird: Andere Systeme können ihn lesen, und die Seite öffnet sich in der Sprache des Scanners.",
+    "plainNote": "Dieser Produktpass hat keinen Barcode, daher enthält der Code einen direkten Link zu seiner Seite. Fügen Sie einen Barcode hinzu, und das Etikett wird zu einem GS1 Digital Link.",
+    "nfcNote": "Ein NFC-Tag trägt dieselbe Adresse — schreiben Sie sie mit Ihrem Telefon oder einem Tag-Writer; wir programmieren keine Tags.",
+    "printNote": "Zum Scannen ist keine App nötig: Die Smartphone-Kamera öffnet die Seite.",
+    "lotsHeading": "Chargencodes",
+    "lotsEmpty": "Noch keine Chargen. Fügen Sie eine hinzu, wenn Sie Bestand erhalten, dann erscheint ihr Etikett hier.",
+    "lotsNoAccess": "Chargencodes sind Bestandsdaten: Sie benötigen Zugriff auf Lager, um sie zu sehen.",
+    "expires": "Mindestens haltbar bis {date}",
+    "expiredLabel": "Abgelaufen am {date} — nicht drucken",
+    "recalledLabel": "Vom Hersteller zurückgerufen — nicht drucken",
+    "noExpiry": "Kein Mindesthaltbarkeitsdatum"
   }
 }

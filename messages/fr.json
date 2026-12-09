@@ -5149,6 +5149,19 @@
         "license": "lic.",
         "portion": "portions"
       }
+    },
+    "lotCheck": {
+      "kicker": "Lot indiqué sur l’emballage",
+      "recalled": "Ce lot a été rappelé par le fabricant.",
+      "reason": "Motif",
+      "instruction": "Que faire",
+      "notRecalled": "Ce lot n’a pas été rappelé.",
+      "notRecalledOther": "Ce lot n’est pas concerné par le rappel. D’autres lots de cet article ont été rappelés — voir l’avis ci‑dessous.",
+      "unknownLot": "Nous n’avons aucun enregistrement de ce lot : le vendeur ne suit peut‑être pas les lots. Vérifiez le code imprimé sur l’emballage.",
+      "noExpiry": "Aucune date d’expiration indiquée pour ce lot.",
+      "mixedExpiry": "Les vendeurs donnent des dates d’expiration différentes pour ce code de lot — fiez‑vous à la date figurant sur l’emballage.",
+      "expires": "À consommer de préférence avant le {date}",
+      "expired": "Expiré le {date}"
     }
   },
   "cabinetProducts": {
@@ -6345,6 +6358,11 @@
       "producer": "Les commandes que les acheteurs ont passées chez vous pour cette position, avec le fil de discussion pour chacune.",
       "buyer": "Commandez cette position auprès de son producteur et consultez les commandes et le fil de discussion.",
       "open": "Ouvrir les achats"
+    },
+    "labels": {
+      "heading": "Étiquettes de l'emballage",
+      "hint": "Codes QR pour l'emballage : un pour le passeport, un par lot — un acheteur qui scanne l'emballage voit si son lot a été rappelé.",
+      "open": "Ouvrir les étiquettes"
     }
   },
   "scanner": {
@@ -10776,5 +10794,22 @@
       "daily_limit": "Trop de commandes aujourd'hui. Réessayez demain.",
       "failed": "Enregistrement impossible. Réessayez."
     }
+  },
+  "cabinetProductLabels": {
+    "title": "Étiquettes du colis",
+    "subtitle": "Codes QR pour le colis : un pour le passeport, un par lot. Imprimez cette feuille et collez-les.",
+    "draft": "Ce passeport est encore un brouillon, donc le code ouvre une page que seule votre équipe peut voir.",
+    "passportHeading": "Code du passeport",
+    "gs1Note": "Le code est un GS1 Digital Link créé à partir du code-barres : d'autres systèmes le lisent et la page s'ouvre dans la langue du lecteur.",
+    "plainNote": "Ce passeport n'a pas de code-barres, donc le code contient un lien direct vers sa page. Ajoutez un code-barres et l'étiquette devient un GS1 Digital Link.",
+    "nfcNote": "Un tag NFC porte la même adresse — écrivez-la avec votre téléphone ou un programmateur de tags ; nous ne programmons pas les tags.",
+    "printNote": "Le scan ne nécessite aucune application : l'appareil photo du téléphone ouvre la page.",
+    "lotsHeading": "Codes de lots",
+    "lotsEmpty": "Pas encore de lots. Ajoutez-en un lorsque vous recevez du stock, et son étiquette apparaîtra ici.",
+    "lotsNoAccess": "Les codes de lot sont des données de stock : vous devez avoir accès aux entrepôts pour les voir.",
+    "expires": "À consommer de préférence avant le {date}",
+    "expiredLabel": "Expiré le {date} — ne pas imprimer",
+    "recalledLabel": "Rappelé par le fabricant — ne pas imprimer",
+    "noExpiry": "Aucune date de péremption"
   }
 }

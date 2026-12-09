@@ -5149,6 +5149,19 @@
         "license": "许可",
         "portion": "份"
       }
+    },
+    "lotCheck": {
+      "kicker": "包装上的批次",
+      "recalled": "该批次已被制造商召回.",
+      "reason": "原因",
+      "instruction": "该怎么做",
+      "notRecalled": "该批次未被召回.",
+      "notRecalledOther": "该批次不在召回范围内。此商品的其他批次已被召回——请见下方通知.",
+      "unknownLot": "我们没有该批次的记录：卖家可能未追踪批次。请核对包装上印刷的代码.",
+      "noExpiry": "该批次未提供有效期.",
+      "mixedExpiry": "卖家为此批次代码给出了不同的有效期——以包装上的日期为准.",
+      "expires": "保质期至 {date}",
+      "expired": "已于 {date} 过期"
     }
   },
   "cabinetProducts": {
@@ -6345,6 +6358,11 @@
       "producer": "买家针对该条目向你下的订单，每个订单都有各自的讨论串。",
       "buyer": "向其生产商订购此条目，并查看订单与讨论串。",
       "open": "开启采购"
+    },
+    "labels": {
+      "heading": "包装标签",
+      "hint": "包装用的二维码：一个用于护照，一个用于每个批次——买家扫码后可查看其批次是否被召回。",
+      "open": "打开标签"
     }
   },
   "scanner": {
@@ -10776,5 +10794,22 @@
       "daily_limit": "今日下单过多。请明天再试。",
       "failed": "无法保存。请重试。"
     }
+  },
+  "cabinetProductLabels": {
+    "title": "包装标签",
+    "subtitle": "包装用的二维码：一个用于护照，一个用于每个批次。打印此页并贴上。",
+    "draft": "此护照仍为草稿，因此该代码只会打开你团队可见的页面。",
+    "passportHeading": "护照代码",
+    "gs1Note": "该代码是由条码构建的 GS1 Digital Link：其他系统可读取，页面将以扫描设备的语言打开。",
+    "plainNote": "此护照没有条码，因此代码包含其页面的直接链接。添加条码后，标签将变为 GS1 Digital Link。",
+    "nfcNote": "NFC 标签包含相同地址——可用手机或写卡器写入；我们不为标签编程。",
+    "printNote": "扫码无需应用：手机相机即可打开页面。",
+    "lotsHeading": "批次代码",
+    "lotsEmpty": "尚无批次。收到库存时添加一个，其标签将显示在此处。",
+    "lotsNoAccess": "批次代码属于库存数据：你需要仓库访问权限才能查看。",
+    "expires": "最佳食用期 {date}",
+    "expiredLabel": "已于{date}过期 — 请勿打印",
+    "recalledLabel": "由制造商召回 — 请勿打印",
+    "noExpiry": "无到期日"
   }
 }

@@ -5149,6 +5149,19 @@
         "license": "lic.",
         "portion": "portions"
       }
+    },
+    "lotCheck": {
+      "kicker": "Batch from the package",
+      "recalled": "This batch has been recalled by the manufacturer.",
+      "reason": "Reason",
+      "instruction": "What to do",
+      "notRecalled": "This batch has not been recalled.",
+      "notRecalledOther": "This batch is not in the recall. Other batches of this item were recalled — see the notice below.",
+      "unknownLot": "We have no record of this batch: the seller may not track batches. Check the code printed on the package.",
+      "noExpiry": "No expiry date given for this batch.",
+      "mixedExpiry": "Sellers give different expiry dates for this batch code — go by the date on the package.",
+      "expires": "Best before {date}",
+      "expired": "Expired on {date}"
     }
   },
   "cabinetProducts": {
@@ -6345,6 +6358,11 @@
       "producer": "Orders buyers placed with you for this position, with the thread on each.",
       "buyer": "Order this position from its producer and see the orders and thread.",
       "open": "Open purchasing"
+    },
+    "labels": {
+      "heading": "Package labels",
+      "hint": "QR codes for the package: one for the passport, one per batch — a buyer who scans the package sees whether their batch was recalled.",
+      "open": "Open labels"
     }
   },
   "scanner": {
@@ -10776,5 +10794,22 @@
       "daily_limit": "Too many orders today. Try again tomorrow.",
       "failed": "Could not save. Try again."
     }
+  },
+  "cabinetProductLabels": {
+    "title": "Package labels",
+    "subtitle": "QR codes for the package: one for the passport, one per batch. Print this sheet and stick them on.",
+    "draft": "This passport is still a draft, so the code opens a page only your team can see.",
+    "passportHeading": "Passport code",
+    "gs1Note": "The code is a GS1 Digital Link built from the barcode: other systems read it, and the page opens in the scanner's own language.",
+    "plainNote": "This passport has no barcode, so the code carries a direct link to its page. Add a barcode and the label becomes a GS1 Digital Link.",
+    "nfcNote": "An NFC tag carries the same address — write it with your phone or tag writer; we do not program tags.",
+    "printNote": "Scanning needs no app: the phone camera opens the page.",
+    "lotsHeading": "Batch codes",
+    "lotsEmpty": "No batches yet. Add one when you receive stock, and its label appears here.",
+    "lotsNoAccess": "Batch codes are stock data: you need access to warehouses to see them.",
+    "expires": "Best before {date}",
+    "expiredLabel": "Expired on {date} — do not print",
+    "recalledLabel": "Recalled by the manufacturer — do not print",
+    "noExpiry": "No expiry date"
   }
 }
