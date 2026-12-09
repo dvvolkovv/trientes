@@ -11,6 +11,7 @@ import { canSeeDraft } from "@/lib/products/draft-access";
 import { hasQueueAccess } from "@/lib/authz/guard";
 import { tokenizationReadiness } from "@/lib/products/rules";
 import { passportLevel } from "@/lib/products/level";
+import { liveCount, publicAttestations, readProductAttestations } from "@/lib/products/attestation-read";
 import { templateFor } from "@/lib/products/templates";
 import { VariantPicker, type PickerAxis } from "@/components/product/variant-picker";
 import { FormatSwitch, type FormatOption } from "@/components/product/format-switch";
@@ -228,9 +229,12 @@ export default async function ProductPage({
   setRequestLocale(locale);
   // Подписи полей — из области кабинета, как в истории паспорта: набор тот же, и вторая
   // копия пятнадцати строк разошлась бы с первой (болезнь списка локалей, AU).
-  const [t, tf, format] = await Promise.all([
+  const [t, tf, tAttest, format] = await Promise.all([
     getTranslations("products"),
     getTranslations("cabinetProducts"),
+    // Слова состояния и рода эксперта живут одной копией в `attest` (слайс FD): три
+    // словаря одного и того же разошлись в первом же прогоне переводов.
+    getTranslations("attest"),
     getFormatter(),
   ]);
 
@@ -416,6 +420,10 @@ export default async function ProductPage({
 
   // Уровень полноты L1–L4 (ТЗ WPP, раздел 5): бейдж покупателю и список недостающего
   // продавцу в кабинете считает одна и та же чистая функция.
+  // Подтверждения экспертов (ТЗ WPP 5, слайс FD): живое даёт L4 и бейдж «Проверено
+  // экспертом», истёкшее и устаревшее после правки блока показываются с пометкой —
+  // «лаборатория проверяла прежний вид паспорта» честнее молчания (правило BN).
+  const attestRows = publicAttestations(await readProductAttestations(product.id));
   const level = passportLevel({
     kind: product.kind,
     category: product.category,
@@ -426,7 +434,7 @@ export default async function ProductPage({
     usage: product.usage,
     hasOrigin: Boolean(product.ownerCompanyId || product.manufacturerName),
     attributes,
-    attestations: 0,
+    attestations: liveCount(attestRows),
   });
   // Подпись характеристики берётся из шаблона: ключ `netWeight` покупателю ничего не
   // говорит, а у шаблонного поля подпись есть на всех языках.
@@ -614,6 +622,12 @@ export default async function ProductPage({
               </span>
             ) : null}
             <span className="text-[12px] uppercase tracking-[0.14em] text-muted">{t(`level.name.${level.level}`)}</span>
+            {/* Бейдж «Проверено экспертом» (ТЗ WPP 10) — только при живом подтверждении. */}
+            {attestRows.some((a) => a.state === "live") ? (
+              <span className="inline-flex h-7 items-center rounded-full border border-accent px-3 text-[12px] font-semibold text-accent">
+                {t("attest.badge")}
+              </span>
+            ) : null}
           </div>
           <h1 className="text-[28px] md:text-[34px] font-bold tracking-[-0.02em] leading-tight mb-2">{product.name}</h1>
           {product.brand ? <p className="text-muted mb-1">{product.brand}</p> : null}
@@ -894,6 +908,63 @@ export default async function ProductPage({
             <p className="mt-1 whitespace-pre-line text-sm">{product.warrantyTerms}</p>
           ) : null}
           <p className="mt-2 text-[12px] text-muted">{t("warranty.byManufacturer")}</p>
+        </section>
+      ) : null}
+
+      {/* Подтверждения экспертов (ТЗ WPP 5 «Подтверждения», слайс FD). Отозванное не
+          показывается вовсе: это больше не утверждение эксперта. В смарт-контракт подпись
+          не пишется — ни одной транзакции проект не отправлял (решение DH). */}
+      {attestRows.length > 0 ? (
+        <section className="mt-10">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("attest.heading")}</h2>
+          <ul className="flex flex-col gap-3">
+            {attestRows.map((a) => (
+              <li key={a.id} className="rounded-lg border border-hairline p-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  {a.expert.logoUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={a.expert.logoUrl} alt="" className="h-5 w-5 rounded-full object-cover" />
+                  ) : null}
+                  <Link href={`/${locale}/companies/${a.expert.id}`} className="text-sm font-semibold text-accent">
+                    {a.expert.name}
+                  </Link>
+                  {a.expert.kind ? (
+                    <span className="text-[11px] uppercase tracking-[0.12em] text-muted">
+                      {tAttest(`kind.${a.expert.kind}`)}
+                    </span>
+                  ) : null}
+                  {a.state !== "live" ? (
+                    <span className="rounded-full bg-hairline/40 px-2 py-0.5 text-[11px] text-muted">
+                      {tAttest(`state.${a.state}`)}
+                    </span>
+                  ) : null}
+                </div>
+                <p className="text-[13px] text-muted">
+                  {t("attest.checked", { block: tf(`blocks.${a.block}`) })}
+                </p>
+                {a.scope ? <p className="text-[13px]">{a.scope}</p> : null}
+                {a.expert.scope ? <p className="text-[12px] text-muted">{a.expert.scope}</p> : null}
+                {a.docNumber ? (
+                  <p className="text-[13px] text-muted num">{t("attest.docNumber", { value: a.docNumber })}</p>
+                ) : null}
+                <p className="text-[12px] text-muted">
+                  {a.issuedAt ? t("attest.issuedAt", { date: a.issuedAt.toLocaleDateString(locale) }) : ""}
+                  {a.expiresAt
+                    ? ` · ${t(a.state === "expired" ? "attest.expiredOn" : "attest.until", {
+                        date: a.expiresAt.toLocaleDateString(locale),
+                      })}`
+                    : ""}
+                </p>
+                {a.docUrl ? (
+                  <a href={a.docUrl} target="_blank" rel="noopener noreferrer nofollow" className="text-[13px] text-accent">
+                    {t("attest.docLink")}
+                  </a>
+                ) : null}
+                {a.state === "stale" ? <p className="text-[12.5px] text-muted">{t("attest.staleHint")}</p> : null}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-[12px] text-muted">{t("attest.footer")}</p>
         </section>
       ) : null}
 

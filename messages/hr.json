@@ -1258,6 +1258,50 @@
       },
       "strikes": {
         "over": "Sada pod nadzorom — objekti: {count} (putovnice: {products}, lokacije: {points}). Razdoblje: {days} dana. Suspendiranje tvrtke je ljudska odluka; platforma to nikada ne čini po rasporedu."
+      },
+      "expert": {
+        "title": "Stručnjak / verifikator",
+        "summaryYes": "Verificirano kao: {kind}",
+        "summaryNo": "Nema stručnu oznaku",
+        "hint": "Oznaka omogućuje ovoj tvrtki potpisivanje potvrda na blokovima putovnica drugih tvrtki; aktivna potvrda podiže putovnicu na L4. Trientes navodi vrstu organizacije, stoga oznaku dodijeliti samo na temelju akreditacijske dokumentacije.",
+        "none": "Ova tvrtka nema stručnu oznaku.",
+        "currentLine": "Verificirano kao {kind}, stručnjak od {since}.",
+        "kindLabel": "Vrsta organizacije",
+        "scopeLabel": "Područje, riječima same tvrtke",
+        "scopePlaceholder": "Na primjer: sigurnost hrane i označavanje",
+        "scopeHint": "Prikazuje se kupcima uz potvrdu. Trientes ne provjerava područje — ne postoji registar kompetencija.",
+        "noteLabel": "Interna bilješka",
+        "noteHint": "Na temelju čega je dodijeljena oznaka. Nikada se ne prikazuje izvan administracije",
+        "grant": "Dodijeliti stručnu oznaku",
+        "update": "Spremiti",
+        "saved": "Spremljeno.",
+        "revoke": "Povući oznaku",
+        "revokePlaceholder": "Razlog povlačenja",
+        "revokeHint": "Potvrde koje je ova tvrtka već potpisala odmah prestaju vrijediti; njihovi zapisi ostaju — kome se vjerovalo i kada jest činjenica.",
+        "revoked": "Oznaka je povučena.",
+        "kind": {
+          "LAB": "Laboratorij",
+          "CERTIFIER": "Tijelo za certificiranje",
+          "ASSOCIATION": "Udruga"
+        },
+        "kindHint": {
+          "LAB": "Provodi ispitivanja i mjerenja, izdaje izvješća o ispitivanju",
+          "CERTIFIER": "Izdaje certifikate i izjave o sukladnosti",
+          "ASSOCIATION": "Strukovno tijelo koje jamči za svoje članove"
+        },
+        "errors": {
+          "kind_invalid": "Odaberite vrstu organizacije.",
+          "scope_too_long": "Opseg je predug.",
+          "note_too_long": "Bilješka je preduga.",
+          "kyb_required": "Tvrtka nije prošla KYB: stručna oznaka bez verificiranog pravnog subjekta bila bi potpis nikoga.",
+          "listing_required": "Tvrtka još nije uvrštena.",
+          "not_found": "Tvrtka nije pronađena.",
+          "not_expert": "Ova tvrtka nema stručnu oznaku.",
+          "reason_required": "Ukratko navedite razlog.",
+          "forbidden": "Samo vlasnik platforme može dodijeliti stručnu oznaku.",
+          "unauth": "Prijavite se.",
+          "failed": "Nije moguće spremiti."
+        }
       }
     },
     "points": {
@@ -2073,7 +2117,8 @@
       "passes": "Propusnice",
       "reviews": "Recenzije i pitanja",
       "priceRequests": "Zahtjevi za cijenu",
-      "policies": "Politike putovnica"
+      "policies": "Politike putovnica",
+      "attestations": "Stručne potvrde"
     },
     "tileUnit": {
       "points": "{count} na karti",
@@ -2099,7 +2144,8 @@
       "passes": "aktivno",
       "reviews": "recenzije",
       "priceRequests": "otvoreno",
-      "policies": "{count} predložaka"
+      "policies": "{count} predložaka",
+      "attestations": "zahtjevi: {count}"
     },
     "tileEmpty": "još ništa",
     "tileBadge": {
@@ -4200,6 +4246,22 @@
       "owner_assigned": {
         "subject": "Putovnica “{name}”: vlasnik brenda ju je preuzeo",
         "body": "Putovnica “{name}” ({number}) sada pripada ovoj tvrtki: {actor}. Brend je dokazao vlasništvo nad domenom pismom, a moderator je predao putovnicu. Vaša ponuda i vaša cijena ostaju nepromijenjene; od sada vaše izmjene putovnice idu vlasniku kao prijedlozi."
+      },
+      "attestation_requested": {
+        "subject": "Prodavatelj traži da potvrdite putovnicu: {name}",
+        "body": "{name} (putovnica {number}) — prodavatelj traži da vaša tvrtka potvrdi jedan od njezinih blokova. Otvorite zahtjeve da potpišete ili odbijete"
+      },
+      "attestation_issued": {
+        "subject": "Stručnjak je potvrdio vašu putovnicu: {name}",
+        "body": "{name} (putovnica {number}) — stručnjak je potpisao potvrdu. Putovnica sada prikazuje oznaku „Provjerio stručnjak”."
+      },
+      "attestation_declined": {
+        "subject": "Stručnjak je odbio potvrditi: {name}",
+        "body": "{name} (putovnica {number}) — stručnjak je odbio vaš zahtjev i ostavio razlog. Otvorite putovnicu da biste ga pročitali."
+      },
+      "attestation_revoked": {
+        "subject": "Stručnjak je povukao potvrdu: {name}",
+        "body": "{name} (putovnica {number}) — stručnjak je povukao potvrdu. Više se ne uračunava u razinu putovnice."
       }
     },
     "classes": {
@@ -4680,7 +4742,7 @@
         "4": "Verificirana"
       },
       "next": "da biste dosegli L{level} još trebate",
-      "l4Note": "L4 se dodjeljuje na temelju potpisane atestacije od strane stručnjaka ili laboratorija. Atestacije se još ne izdaju na platformi."
+      "l4Note": "L4 se dodjeljuje na temelju potvrde uživo od stručnjaka — laboratorija, certifikacijskog tijela ili udruge koju je verificirao Trientes. Vlasnik putovnice je traži; stručnjak je potpisuje"
     },
     "levelMissing": {
       "name": "naziv",
@@ -4690,7 +4752,7 @@
       "origin": "proizvođača: ili je brend preuzeo putovnicu ili je navedeno njegovo ime",
       "document": "najmanje jedan dokument: certifikat, deklaracija ili priručnik",
       "usageRules": "pravila uporabe: skladištenje, njega, kontraindikacije",
-      "attestation": "atest stručnjaka"
+      "attestation": "potvrda verificiranog stručnjaka"
     },
     "attr": {
       "abv": "Volumni udio alkohola",
@@ -5213,6 +5275,18 @@
       "noColumn": "Prodavatelj nije naveo veličine za vašu zemlju.",
       "marked": "Stupac za vašu zemlju je označen.",
       "pickCountry": "Odaberite svoju zemlju u nastavku i označit ćemo vaš stupac."
+    },
+    "attest": {
+      "badge": "Provjereno od stručnjaka",
+      "heading": "Stručne potvrde",
+      "checked": "Provjereno: {block}",
+      "docNumber": "Izvješće br. {value}",
+      "docLink": "Gdje provjeriti izvješće",
+      "issuedAt": "Potpisano {date}",
+      "until": "vrijedi do {date}",
+      "expiredOn": "isteklo {date}",
+      "staleHint": "Prodavatelj je uredio ovaj blok nakon provjere — stručnjak je potvrdio raniju verziju",
+      "footer": "Potvrda je vlastita izjava stručnjaka o podacima ove putovnice. Trientes provjerava tko je stručnjak, a ne sadržaj izvješća"
     }
   },
   "cabinetProducts": {
@@ -6433,7 +6507,51 @@
     },
     "addSizeRow": "Dodajte veličinu",
     "removeSizeRow": "Uklonite ovu veličinu",
-    "sizeRowsFull": "Tablica može sadržavati do {max} veličina."
+    "sizeRowsFull": "Tablica može sadržavati do {max} veličina.",
+    "attest": {
+      "heading": "Stručne potvrde",
+      "hint": "Zatražiti od laboratorija, certifikacijskog tijela ili udruge koje je verificirao Trientes da potvrde blok ove putovnice. Potvrda u stvarnom vremenu podiže putovnicu na L4.",
+      "empty": "Još nema potvrda.",
+      "askOpen": "Pitati stručnjaka",
+      "searchLabel": "Stručnjak",
+      "searchPlaceholder": "Naziv laboratorija ili tijela",
+      "search": "Pronađite",
+      "noExperts": "Nije pronađen nijedan verificirani stručnjak s tim imenom.",
+      "blockLabel": "Koji blok treba potvrditi",
+      "noteLabel": "Što točno tražite",
+      "notePlaceholder": "Na primjer: potvrdite sastav i označavanje",
+      "ask": "Pošaljite zahtjev",
+      "close": "Zatvoriti",
+      "asked": "Zahtjev je poslan stručnjaku.",
+      "cancel": "Povući zahtjev",
+      "onBlock": "Blok: {block}",
+      "docNumber": "Izvješće br. {value}",
+      "docLink": "Gdje provjeriti izvješće",
+      "issuedAt": "Potpisano {date}",
+      "expiresAt": "Vrijedi do {date}",
+      "staleHint": "Ovaj blok ste uredili nakon provjere — zatražite od stručnjaka da potvrdi novu verziju.",
+      "declinedReason": "Razlog: {reason}",
+      "chainNote": "Potpis bilježi Trientes. Ne zapisuje se u blockchain: projekt još nije poslao nijednu transakciju.",
+      "errors": {
+        "expert_required": "Odaberite stručnjaka s popisa.",
+        "block_invalid": "Odaberite blok putovnice.",
+        "not_found": "Putovnica ili zahtjev više ne postoji.",
+        "forbidden": "Nemate pravo raditi s putovnicama u ovoj tvrtki.",
+        "not_steward": "Samo tvrtka koja posjeduje ovu putovnicu može zatražiti potvrdu.",
+        "not_expert": "Ova tvrtka više nema oznaku stručnjaka.",
+        "self_steward": "Stručnjak ne može potvrditi putovnicu u svom vlasništvu.",
+        "self_seller": "Ovaj stručnjak prodaje ovaj artikl — potpis na vlastitoj robi nije potpis.",
+        "self_member": "Ovaj stručnjak uređuje ovu putovnicu kao sudionik — potpis na vlastitom radu nije potpis.",
+        "already_issued": "Ovaj je stručnjak već potvrdio ovaj blok.",
+        "already_requested": "Ovaj je stručnjak već upitan za ovaj blok.",
+        "note_too_long": "Bilješka je preduga.",
+        "too_many": "Ova putovnica već ima maksimalan broj važećih potvrda.",
+        "daily_limit": "Danas su zahtjevi iskorišteni — sljedeće se mogu poslati sutra.",
+        "not_pending": "Stručnjak je već odgovorio na ovaj zahtjev.",
+        "unauth": "Prijavite se.",
+        "failed": "Spremanje nije uspjelo."
+      }
+    }
   },
   "scanner": {
     "open": "Skenirati",
@@ -7130,7 +7248,12 @@
       "ORDER_FROM_PASSPORT": "Naručeno od proizvođača putem putovnice",
       "ORDER_CHANGES_PROPOSED": "Predložene promjene nabavne narudžbe",
       "ORDER_CHANGES_ACCEPTED": "Prihvaćene promjene dobavljača",
-      "ORDER_MESSAGE_SENT": "Poslana poruka o nabavnoj narudžbi"
+      "ORDER_MESSAGE_SENT": "Poslana poruka o nabavnoj narudžbi",
+      "ATTESTATION_REQUESTED": "Zatražena potvrda stručnjaka",
+      "ATTESTATION_CANCELLED": "Zahtjev za potvrdu povučen",
+      "ATTESTATION_ISSUED": "Potvrda potpisana",
+      "ATTESTATION_DECLINED": "Potvrda odbijena",
+      "ATTESTATION_REVOKED": "Potvrda povučena"
     }
   },
   "cabinetTasks": {
@@ -10548,7 +10671,7 @@
     "subtitle": "Svjetska putovnica proizvoda je strojno čitljiva. Za javne podatke ključ nije potreban; vlastite podatke tvrtke čita se ključem izdanim u njezinu profilu.",
     "public": {
       "title": "Javno čitanje — bez ključa",
-      "body": "Pretraživati i čitati putovnice: naziv, brend, fotografije, atributi, tablica veličina, dokumenti, jamstvo, ograničenja, blok izvoza, životni ciklus, varijante, prosječna ocjena i aktivne ponude s cijenama i lokacijama. Putovnici se može pristupiti putem našeg slug‑a, našeg ID‑a ili putem njezina barkoda.",
+      "body": "Pretražite i čitajte putovnice: naziv, brend, fotografije, atributi, tablica veličina, dokumenti, jamstvo, ograničenja, blok izvoza, životni ciklus, varijante, prosječna ocjena, potvrde stručnjaka i aktivne ponude s cijenama i lokacijama. Putovnici se može pristupiti putem našeg slug-a, našeg ID-a ili njezina barkoda.",
       "limits": "Ograničenje po adresi: {minute} zahtjeva u minuti i {hour} na sat. Svaki odgovor nosi zaglavlja x-ratelimit-*, odbijeni odgovor nosi retry-after. Ako nam je predmemorija nedostupna ne zaključavamo vrata — čitanje i dalje radi.",
       "closed": "Što nikada nije javno: točni brojevi zaliha (to je prodavačev vlastiti podatak i mi ga nismo provjerili), imena osoba, kupovne cijene, zahtjevi za kupnju i prepiska. Nacrti, putovnice koje su naši moderatori uklonili i putovnice spojene u neku drugu uopće se ne pronalaze — vrijedi isto pravilo koje ih skriva iz kataloga.",
       "socials": "Poveznice brenda (web-mjesto i stranice na društvenim mrežama) dolaze uz putovnicu te u schema.org `sameAs`: mreža se izvodi iz domene, pa nepoznati host zadržava svoje ime. One su samo za čitanje — sama putovnica se ne zapisuje putem API-ja.",
@@ -10890,5 +11013,76 @@
     "expiredLabel": "Isteklo {date} — ne ispisivati",
     "recalledLabel": "Povučeno od proizvođača — ne tiskati",
     "noExpiry": "Bez roka trajanja"
+  },
+  "attest": {
+    "title": "Zahtjevi za potvrdu",
+    "subtitle": "Trientes je verificirao vašu tvrtku kao: {kind}. Prodavatelji traže da potvrdite blokove svojih putovnica.",
+    "scopeLine": "Vaš navedeni opseg: {scope}",
+    "waiting": "Čeka se vaš odgovor: {count}",
+    "chainNote": "Vaš potpis bilježi Trientes. Ne zapisuje se na blockchain: projekt još nije poslao nijednu transakciju.",
+    "empty": "Još nitko nije zatražio vašu potvrdu.",
+    "state": {
+      "requested": "Čeka se stručnjak",
+      "declined": "Stručnjak je odbio",
+      "revoked": "Stručnjak je povukao",
+      "unverified": "Stručnjak više nije verificiran od strane Trientes",
+      "expired": "Potvrda je istekla",
+      "stale": "Putovnica je promijenjena nakon provjere",
+      "live": "Potvrđeno"
+    },
+    "kind": {
+      "LAB": "Laboratorij",
+      "CERTIFIER": "Certifikacijsko tijelo",
+      "ASSOCIATION": "Udruga"
+    },
+    "row": {
+      "block": "Blok: {block}",
+      "asker": "Zatražio: {name}",
+      "note": "Zahtjev: {note}",
+      "docNumber": "Izvješće br. {value}",
+      "docLink": "Gdje provjeriti izvješće",
+      "issuedAt": "Potpisano {date}",
+      "expiresAt": "Vrijedi do {date}",
+      "staleHint": "Prodavatelj je uredio ovaj blok nakon vaše provjere — vaša potvrda se više ne računa za razinu.",
+      "declined": "Odbili ste: {reason}",
+      "revoked": "Povukli ste je: {reason}"
+    },
+    "actions": {
+      "issue": "Potvrdi",
+      "decline": "Odbij",
+      "revoke": "Povuci potvrdu"
+    },
+    "form": {
+      "scope": "Što ste provjerili",
+      "scopePlaceholder": "Na primjer: sastav i označavanje prema ispitnom izvješću",
+      "docNumber": "Broj izvješća",
+      "docNumberPlaceholder": "Na primjer: 2026/4471-TR",
+      "docUrl": "Gdje se izvješće može provjeriti",
+      "docHint": "Navedite broj izvješća, poveznicu na njega ili oboje — potrebno je barem jedno: potvrdu bez upućivanja na dokument nitko ne može provjeriti.",
+      "expiresAt": "Vrijedi do (neobvezno)",
+      "declineReason": "Zašto odbijate — prodavatelj će to pročitati",
+      "revokeReason": "Zašto je povlačite — prodavatelj će to pročitati",
+      "confirmIssue": "Potpiši potvrdu",
+      "confirmDecline": "Odbij s ovim razlogom",
+      "confirmRevoke": "Povuci s ovim razlogom",
+      "close": "Zatvori"
+    },
+    "errors": {
+      "owner_only": "Samo vlasnik tvrtke može potpisati potvrdu.",
+      "not_expert": "Vaša tvrtka više nema oznaku stručnjaka.",
+      "not_found": "Zahtjev više ne postoji.",
+      "not_pending": "Već ste odgovorili na ovaj zahtjev.",
+      "not_issued": "Nema važeće potvrde za povlačenje.",
+      "block_invalid": "Nepoznat blok putovnice.",
+      "scope_too_long": "Opis onoga što ste provjerili predugačak je.",
+      "doc_required": "Navedite broj izvješća ili poveznicu na njega.",
+      "doc_number_invalid": "Provjerite broj izvješća: 2 do 40 znakova, bez poveznica.",
+      "doc_url_invalid": "Poveznica mora biti puna https adresa.",
+      "expires_invalid": "Provjerite datum.",
+      "expires_past": "Datum je u prošlosti.",
+      "reason_required": "Ukratko navedite razlog.",
+      "unauth": "Prijavite se.",
+      "failed": "Spremanje nije uspjelo."
+    }
   }
 }

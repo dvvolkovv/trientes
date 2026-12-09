@@ -46,6 +46,7 @@ export function ProductForm({
   mode,
   willPropose,
   published,
+  attestations = 0,
   aiCheck = null,
   rubricTree = [],
   memberBlocks = null,
@@ -57,6 +58,8 @@ export function ProductForm({
   willPropose: boolean;
   /** Опубликован ли паспорт: черновик не выбрасывает автора на публичную страницу. */
   published: boolean;
+  /** Живые подтверждения экспертов (слайс FD): их число даёт L4. */
+  attestations?: number;
   /** Последняя ИИ-проверка из базы (слайс DQ): страница её не заказывает, а читает. */
   aiCheck?: StoredAiCheck | null;
   /** Живое дерево справочника рубрик (слайс DX). Пусто — куска рубрики нет вовсе. */
@@ -109,7 +112,7 @@ export function ProductForm({
     usage: v.usage,
     hasOrigin: Boolean(v.manufacturerName.trim() || v.brand.trim()),
     attributes: v.attributes,
-    attestations: 0,
+    attestations,
   });
 
   const [queuedBlocks, setQueuedBlocks] = useState<string[]>([]);

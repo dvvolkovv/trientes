@@ -44,7 +44,7 @@ export function attributesOf(raw: unknown): AttrValue[] {
     }));
 }
 
-export function levelInputOf(product: ProductLevelRow): LevelInput {
+export function levelInputOf(product: ProductLevelRow, attestations = 0): LevelInput {
   return {
     kind: product.kind,
     category: product.category,
@@ -56,7 +56,8 @@ export function levelInputOf(product: ProductLevelRow): LevelInput {
     // Происхождение: хозяин забрал паспорт или производитель назван словами.
     hasOrigin: Boolean(product.ownerCompanyId || product.manufacturerName),
     attributes: attributesOf(product.attributes),
-    // Подписанных подтверждений экспертов в проекте нет вовсе — модель относится к волне 3.
-    attestations: 0,
+    // Живые подтверждения экспертов (слайс FD). Считает их вызывающий: число приходит из
+    // базы, а не из полей паспорта, и пересчитывать его на каждый набранный знак незачем.
+    attestations,
   };
 }

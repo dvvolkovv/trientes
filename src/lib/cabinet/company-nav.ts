@@ -37,6 +37,11 @@ export type CompanyTileDef = {
   everyone?: true;
   /** Видно только владельцу: команда и журнал правами не настраиваются (BE). */
   ownerOnly?: true;
+  /**
+   * Видно только предприятию с признаком эксперта (слайс FD). Плитка, за которой у
+   * обычного предприятия нет ничего, — дверь в пустоту (правило BI).
+   */
+  expertOnly?: true;
 };
 
 export const COMPANY_TILES: CompanyTileDef[] = [
@@ -92,6 +97,11 @@ export const COMPANY_TILES: CompanyTileDef[] = [
   // цена, а не переписка с покупателем (BQ), и своего раздела под торг не заводим
   // (правило BE). Группа «витрина» была бы неверна: торг — работа с ценой, как прайс.
   { key: "priceRequests", group: "household", icon: "🤝", section: "pricing", path: "price-requests" },
+  // Подтверждения экспертов (слайс FD, ТЗ WPP 5 и 6). Подписывает **владелец**
+  // предприятия-эксперта: подпись — заявление от имени проверенного лица, а не
+  // настройка раздела (как приём платежей CP и ключи API CL). Группа «хозяйство»:
+  // проверка по просьбе — операционная работа, а не витрина.
+  { key: "attestations", group: "household", icon: "🔬", section: "card", path: "attestations", ownerOnly: true, expertOnly: true },
 
   // Команда — дверь раздела `hiring` (слайс CH): кадровик выпускает приглашения, и
   // плитка нужна ему, а не только владельцу. Состав команды и роли внутри страницы
@@ -116,9 +126,10 @@ export const COMPANY_TILES: CompanyTileDef[] = [
   { key: "journal", group: "order", icon: "🧾", section: "card", path: "journal", ownerOnly: true },
 ];
 
-export type NavGate = { permissions: TeamPermissions; isOwner: boolean };
+export type NavGate = { permissions: TeamPermissions; isOwner: boolean; isExpert?: boolean };
 
 export function tileVisible(tile: CompanyTileDef, gate: NavGate): boolean {
+  if (tile.expertOnly && !gate.isExpert) return false;
   if (tile.ownerOnly) return gate.isOwner;
   if (tile.everyone) return true;
   return can(gate.permissions, tile.section, "VIEW");

@@ -6,6 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { editKind } from "@/lib/products/rules";
 import { findSimilarProducts } from "@/lib/products/read";
 import { levelInputOf } from "@/lib/products/level-input";
+import { liveAttestationCount } from "@/lib/products/attestation-read";
 import { publishReadiness } from "@/lib/products/publish";
 import { stewardCompanyId } from "@/lib/products/notify";
 import { ADMIN_COLUMN } from "@/lib/admin-ui";
@@ -50,7 +51,7 @@ export default async function PublishPassportPage({
   // Уже опубликованному здесь делать нечего: возврата в черновик нет (решение DH).
   if (product.publishedAt) redirect(base);
 
-  const readiness = publishReadiness(levelInputOf(product));
+  const readiness = publishReadiness(levelInputOf(product, await liveAttestationCount(product.id)));
   const similar = await findSimilarProducts({ name: product.name, brand: product.brand, excludeId: product.id });
   const canSign = editKind(product, editor, null) === "direct";
   // Записанную проверку читаем, а не заказываем: открытие окна публикации не должно

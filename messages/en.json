@@ -1258,6 +1258,50 @@
       },
       "strikes": {
         "over": "Under supervision now — objects: {count} (passports: {products}, points: {points}). Window: {days} days. Suspending the company is a human decision; the platform never does it on a timer."
+      },
+      "expert": {
+        "title": "Expert / verifier",
+        "summaryYes": "Verified as: {kind}",
+        "summaryNo": "No expert mark",
+        "hint": "The mark lets this company sign confirmations on blocks of other companies' passports; a live confirmation raises a passport to L4. Trientes states the kind of organisation, so grant the mark only against accreditation papers.",
+        "none": "This company has no expert mark.",
+        "currentLine": "Verified as {kind}, expert since {since}.",
+        "kindLabel": "Kind of organisation",
+        "scopeLabel": "Scope, in the company's own words",
+        "scopePlaceholder": "For example: food safety and labelling",
+        "scopeHint": "Shown to buyers next to the confirmation. Trientes does not check the scope — there is no register of competences.",
+        "noteLabel": "Internal note",
+        "noteHint": "On what grounds the mark was granted. Never shown outside the admin.",
+        "grant": "Grant the expert mark",
+        "update": "Save",
+        "saved": "Saved.",
+        "revoke": "Revoke the mark",
+        "revokePlaceholder": "Reason for revoking",
+        "revokeHint": "Confirmations already signed by this company stop counting at once; their records stay — who was trusted and when is a fact.",
+        "revoked": "The mark has been revoked.",
+        "kind": {
+          "LAB": "Laboratory",
+          "CERTIFIER": "Certification body",
+          "ASSOCIATION": "Association"
+        },
+        "kindHint": {
+          "LAB": "Tests and measures, issues test reports",
+          "CERTIFIER": "Issues certificates and declarations of conformity",
+          "ASSOCIATION": "Industry body that vouches for its members"
+        },
+        "errors": {
+          "kind_invalid": "Choose the kind of organisation.",
+          "scope_too_long": "The scope is too long.",
+          "note_too_long": "The note is too long.",
+          "kyb_required": "The company has not passed KYB: an expert mark without a verified legal entity would be a signature by nobody.",
+          "listing_required": "The company is not listed yet.",
+          "not_found": "Company not found.",
+          "not_expert": "This company has no expert mark.",
+          "reason_required": "Briefly state the reason.",
+          "forbidden": "Only the platform owner can grant the expert mark.",
+          "unauth": "Sign in.",
+          "failed": "Could not save."
+        }
       }
     },
     "points": {
@@ -2073,7 +2117,8 @@
       "passes": "Passes",
       "reviews": "Reviews and questions",
       "priceRequests": "Price requests",
-      "policies": "Passport policies"
+      "policies": "Passport policies",
+      "attestations": "Expert confirmations"
     },
     "tileUnit": {
       "points": "{count} on the map",
@@ -2099,7 +2144,8 @@
       "passes": "active",
       "reviews": "reviews",
       "priceRequests": "open",
-      "policies": "{count} templates"
+      "policies": "{count} templates",
+      "attestations": "requests: {count}"
     },
     "tileEmpty": "nothing yet",
     "tileBadge": {
@@ -4200,6 +4246,22 @@
       "owner_assigned": {
         "subject": "Passport “{name}”: a brand owner has taken it over",
         "body": "The passport “{name}” ({number}) now belongs to this company: {actor}. The brand proved its domain by letter, and a moderator handed the passport over. Your offer and your price stay as they are; from now on your edits to the passport go to the owner as proposals."
+      },
+      "attestation_requested": {
+        "subject": "A seller asks you to confirm a passport: {name}",
+        "body": "{name} (passport {number}) — a seller asks your company to confirm one of its blocks. Open the requests to sign or decline."
+      },
+      "attestation_issued": {
+        "subject": "An expert confirmed your passport: {name}",
+        "body": "{name} (passport {number}) — the expert has signed a confirmation. The passport now shows the “Checked by an expert” badge."
+      },
+      "attestation_declined": {
+        "subject": "An expert declined to confirm: {name}",
+        "body": "{name} (passport {number}) — the expert declined your request and left a reason. Open the passport to read it."
+      },
+      "attestation_revoked": {
+        "subject": "An expert withdrew a confirmation: {name}",
+        "body": "{name} (passport {number}) — the expert has withdrawn the confirmation. It no longer counts towards the passport level."
       }
     },
     "classes": {
@@ -4680,7 +4742,7 @@
         "4": "Verified"
       },
       "next": "to reach L{level} you still need",
-      "l4Note": "L4 is granted by a signed attestation from an expert or a laboratory. Attestations are not issued on the platform yet."
+      "l4Note": "L4 is granted by a live confirmation from an expert — a laboratory, certification body or association verified by Trientes. The owner of the passport asks for it; the expert signs it."
     },
     "levelMissing": {
       "name": "a name",
@@ -4690,7 +4752,7 @@
       "origin": "the manufacturer: either the brand took over the passport or its name is stated",
       "document": "at least one document: a certificate, a declaration or a manual",
       "usageRules": "rules of use: storage, care, contraindications",
-      "attestation": "an expert attestation"
+      "attestation": "a confirmation from a verified expert"
     },
     "attr": {
       "abv": "Alcohol by volume",
@@ -5213,6 +5275,18 @@
       "noColumn": "The seller has not given sizes for your country.",
       "marked": "The column for your country is marked.",
       "pickCountry": "Pick your country below and we will mark your column."
+    },
+    "attest": {
+      "badge": "Checked by an expert",
+      "heading": "Expert confirmations",
+      "checked": "Checked: {block}",
+      "docNumber": "Report no. {value}",
+      "docLink": "Where to verify the report",
+      "issuedAt": "Signed {date}",
+      "until": "valid until {date}",
+      "expiredOn": "expired {date}",
+      "staleHint": "The seller edited this block after the check — the expert confirmed the earlier version.",
+      "footer": "A confirmation is the expert's own statement about the data of this passport. Trientes verifies who the expert is, not the contents of the report."
     }
   },
   "cabinetProducts": {
@@ -6433,7 +6507,51 @@
     },
     "addSizeRow": "Add a size",
     "removeSizeRow": "Remove this size",
-    "sizeRowsFull": "A chart holds up to {max} sizes."
+    "sizeRowsFull": "A chart holds up to {max} sizes.",
+    "attest": {
+      "heading": "Expert confirmations",
+      "hint": "Ask a laboratory, certification body or association verified by Trientes to confirm a block of this passport. A live confirmation raises the passport to L4.",
+      "empty": "No confirmations yet.",
+      "askOpen": "Ask an expert",
+      "searchLabel": "Expert",
+      "searchPlaceholder": "Name of the laboratory or body",
+      "search": "Find",
+      "noExperts": "No verified experts found by that name.",
+      "blockLabel": "Which block to confirm",
+      "noteLabel": "What exactly you are asking for",
+      "notePlaceholder": "For example: confirm the composition and the labelling",
+      "ask": "Send the request",
+      "close": "Close",
+      "asked": "The request has been sent to the expert.",
+      "cancel": "Withdraw the request",
+      "onBlock": "Block: {block}",
+      "docNumber": "Report no. {value}",
+      "docLink": "Where to verify the report",
+      "issuedAt": "Signed {date}",
+      "expiresAt": "Valid until {date}",
+      "staleHint": "You edited this block after the check — ask the expert to confirm the new version.",
+      "declinedReason": "Reason: {reason}",
+      "chainNote": "The signature is recorded by Trientes. It is not written to the blockchain: the project has not sent a single transaction yet.",
+      "errors": {
+        "expert_required": "Choose an expert from the list.",
+        "block_invalid": "Choose a block of the passport.",
+        "not_found": "The passport or the request is gone.",
+        "forbidden": "You do not have the right to work with passports in this company.",
+        "not_steward": "Only the company that owns this passport can ask for a confirmation.",
+        "not_expert": "This company no longer has the expert mark.",
+        "self_steward": "An expert cannot confirm a passport it owns itself.",
+        "self_seller": "This expert sells this item — a signature on your own goods is not a signature.",
+        "self_member": "This expert edits this passport as a participant — a signature on your own work is not a signature.",
+        "already_issued": "This expert has already confirmed this block.",
+        "already_requested": "This expert has already been asked about this block.",
+        "note_too_long": "The note is too long.",
+        "too_many": "This passport already has the maximum number of live confirmations.",
+        "daily_limit": "Today's requests are used up — the next ones can be sent tomorrow.",
+        "not_pending": "The expert has already answered this request.",
+        "unauth": "Sign in.",
+        "failed": "Could not save."
+      }
+    }
   },
   "scanner": {
     "open": "Scan",
@@ -7130,7 +7248,12 @@
       "ORDER_FROM_PASSPORT": "Ordered from the producer via the passport",
       "ORDER_CHANGES_PROPOSED": "Proposed changes to a purchase order",
       "ORDER_CHANGES_ACCEPTED": "Accepted the supplier's changes",
-      "ORDER_MESSAGE_SENT": "Wrote about a purchase order"
+      "ORDER_MESSAGE_SENT": "Wrote about a purchase order",
+      "ATTESTATION_REQUESTED": "Expert confirmation requested",
+      "ATTESTATION_CANCELLED": "Confirmation request withdrawn",
+      "ATTESTATION_ISSUED": "Confirmation signed",
+      "ATTESTATION_DECLINED": "Confirmation declined",
+      "ATTESTATION_REVOKED": "Confirmation withdrawn"
     }
   },
   "cabinetTasks": {
@@ -10548,7 +10671,7 @@
     "subtitle": "The world product passport is readable by machine. Public data needs no key; a company's own data is read with a key issued in its cabinet.",
     "public": {
       "title": "Public reading — no key",
-      "body": "Search and read passports: name, brand, photos, attributes, size chart, documents, warranty, restrictions, export block, lifecycle, variants, average rating and live offers with prices and places. A passport can be addressed by our slug, by our id or by its barcode.",
+      "body": "Search and read passports: name, brand, photos, attributes, size chart, documents, warranty, restrictions, export block, lifecycle, variants, average rating, expert confirmations and live offers with prices and places. A passport can be addressed by our slug, by our id or by its barcode.",
       "limits": "Rate limit per address: {minute} requests a minute and {hour} an hour. Every answer carries x-ratelimit-* headers; a refusal carries retry-after. If our cache is down we do not lock the door — reading keeps working.",
       "closed": "What is never public: exact stock numbers (that is the seller's own figure and we did not verify it), people's names, purchase prices, purchase requests and correspondence. Drafts, passports taken down by our moderators and passports merged into another one are not found at all — the same rule that hides them from the catalogue.",
       "socials": "Brand links (website and social pages) come with the passport and in schema.org `sameAs`: the network is derived from the domain, so an unknown host keeps its own name. They are read-only — the passport itself is not written through the API.",
@@ -10890,5 +11013,76 @@
     "expiredLabel": "Expired on {date} — do not print",
     "recalledLabel": "Recalled by the manufacturer — do not print",
     "noExpiry": "No expiry date"
+  },
+  "attest": {
+    "title": "Confirmation requests",
+    "subtitle": "Trientes has verified your company as: {kind}. Sellers ask you to confirm blocks of their passports.",
+    "scopeLine": "Your stated scope: {scope}",
+    "waiting": "Awaiting your answer: {count}",
+    "chainNote": "Your signature is recorded by Trientes. It is not written to the blockchain: the project has not sent a single transaction yet.",
+    "empty": "Nobody has asked you for a confirmation yet.",
+    "state": {
+      "requested": "Awaiting the expert",
+      "declined": "Expert declined",
+      "revoked": "Withdrawn by the expert",
+      "unverified": "Expert no longer verified by Trientes",
+      "expired": "Certificate expired",
+      "stale": "Passport changed after the check",
+      "live": "Confirmed"
+    },
+    "kind": {
+      "LAB": "Laboratory",
+      "CERTIFIER": "Certification body",
+      "ASSOCIATION": "Association"
+    },
+    "row": {
+      "block": "Block: {block}",
+      "asker": "Asked by: {name}",
+      "note": "Request: {note}",
+      "docNumber": "Report no. {value}",
+      "docLink": "Where to verify the report",
+      "issuedAt": "Signed {date}",
+      "expiresAt": "Valid until {date}",
+      "staleHint": "The seller edited this block after your check — your confirmation no longer counts towards the level.",
+      "declined": "You declined: {reason}",
+      "revoked": "You withdrew it: {reason}"
+    },
+    "actions": {
+      "issue": "Confirm",
+      "decline": "Decline",
+      "revoke": "Withdraw the confirmation"
+    },
+    "form": {
+      "scope": "What you checked",
+      "scopePlaceholder": "For example: composition and labelling against the test report",
+      "docNumber": "Report number",
+      "docNumberPlaceholder": "For example: 2026/4471-TR",
+      "docUrl": "Where the report can be verified",
+      "docHint": "Give the report number, the link to it, or both — at least one is required: a confirmation without a reference to the paper cannot be checked by anyone.",
+      "expiresAt": "Valid until (optional)",
+      "declineReason": "Why you are declining — the seller will read this",
+      "revokeReason": "Why you are withdrawing it — the seller will read this",
+      "confirmIssue": "Sign the confirmation",
+      "confirmDecline": "Decline with this reason",
+      "confirmRevoke": "Withdraw with this reason",
+      "close": "Close"
+    },
+    "errors": {
+      "owner_only": "Only the owner of the company can sign a confirmation.",
+      "not_expert": "Your company no longer has the expert mark.",
+      "not_found": "The request is gone.",
+      "not_pending": "You have already answered this request.",
+      "not_issued": "There is no live confirmation to withdraw.",
+      "block_invalid": "Unknown block of the passport.",
+      "scope_too_long": "The description of what you checked is too long.",
+      "doc_required": "Give the report number or a link to it.",
+      "doc_number_invalid": "Check the report number: 2 to 40 characters, no links.",
+      "doc_url_invalid": "The link must be a full https address.",
+      "expires_invalid": "Check the date.",
+      "expires_past": "The date is in the past.",
+      "reason_required": "Briefly state the reason.",
+      "unauth": "Sign in.",
+      "failed": "Could not save."
+    }
   }
 }

@@ -6,6 +6,7 @@ import { getViewerCompanyById, canManageMembers } from "@/lib/business";
 import { CabinetTile, TILE_GRID } from "@/components/cabinet/cabinet-tile";
 import { ADMIN_COLUMN } from "@/lib/admin-ui";
 import { groupByKey, visibleTiles, GROUP_ICONS, type CompanyTileDef } from "@/lib/cabinet/company-nav";
+import { isExpertCompany } from "@/lib/products/attestation";
 import { NOT_DELETED } from "@/lib/soft-delete";
 import { storeUnreadTotal } from "@/lib/customer-messages/read";
 import { readChatUnread } from "@/lib/company-chat/read";
@@ -37,7 +38,7 @@ export default async function CompanyGroupPage({
   if (!company) notFound();
 
   const isOwner = canManageMembers(role);
-  const tiles = visibleTiles(group, { permissions, isOwner });
+  const tiles = visibleTiles(group, { permissions, isOwner, isExpert: isExpertCompany(company) });
   // Группа без ни одной доступной плитки не существует для этого человека: 404, а
   // не пустая страница — пустая читалась бы как «тут ничего нет», а дело в правах.
   if (tiles.length === 0) notFound();
@@ -133,6 +134,19 @@ async function countTiles(
           storeUnreadTotal(companyId),
         ]);
         out.customers = { value: all, badge: unread > 0 ? String(unread) : null };
+      })(),
+    );
+  }
+  if (want.has("attestations")) {
+    jobs.push(
+      (async () => {
+        // Число — все обращения к нам как к эксперту, значок — ждущие ответа: подпись
+        // ждут от нас, и это личное дело владельца (слайс FD).
+        const [all, waiting] = await Promise.all([
+          prisma.productAttestation.count({ where: { expertCompanyId: companyId } }),
+          prisma.productAttestation.count({ where: { expertCompanyId: companyId, status: "REQUESTED" } }),
+        ]);
+        out.attestations = { value: all, badge: waiting > 0 ? String(waiting) : null };
       })(),
     );
   }

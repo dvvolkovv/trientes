@@ -1258,6 +1258,50 @@
       },
       "strikes": {
         "over": "当前处于监管中 — 对象：{count}（护照：{products}，网点：{points}）。窗口：{days} 天。是否暂停该公司由人工决定；平台不会基于计时器自动执行。"
+      },
+      "expert": {
+        "title": "专家 / 验证者",
+        "summaryYes": "已验证为：{kind}",
+        "summaryNo": "无专家标记",
+        "hint": "该标记使此公司可以在其他公司的护照区块上签署确认；一条有效的确认可将护照提升至 L4。Trientes 会注明机构类型，因此仅在核验其资质文件后再授予该标记。",
+        "none": "该公司没有专家标记。",
+        "currentLine": "已验证为 {kind}，自 {since} 起为专家。",
+        "kindLabel": "机构类型",
+        "scopeLabel": "范围（公司自述）",
+        "scopePlaceholder": "例如：食品安全与标签",
+        "scopeHint": "在确认旁显示给买方。Trientes 不核查适用范围——没有能力登记册。",
+        "noteLabel": "内部备注",
+        "noteHint": "授予该标记的依据。绝不会在管理后台之外展示。",
+        "grant": "授予专家标记",
+        "update": "保存",
+        "saved": "已保存。",
+        "revoke": "撤销标记",
+        "revokePlaceholder": "撤销原因",
+        "revokeHint": "该公司已签署的确认将立即停止计入；其记录会保留——谁被信任、何时被信任是客观事实。",
+        "revoked": "标记已被撤销。",
+        "kind": {
+          "LAB": "实验室",
+          "CERTIFIER": "认证机构",
+          "ASSOCIATION": "协会"
+        },
+        "kindHint": {
+          "LAB": "进行测试与测量，出具测试报告",
+          "CERTIFIER": "颁发合格证书和符合性声明",
+          "ASSOCIATION": "为其成员作背书的行业机构"
+        },
+        "errors": {
+          "kind_invalid": "请选择组织类型。",
+          "scope_too_long": "范围过长。",
+          "note_too_long": "备注过长。",
+          "kyb_required": "该公司尚未通过 KYB：没有经过验证的法人实体，专家标记相当于无人签名。",
+          "listing_required": "该公司尚未收录。",
+          "not_found": "未找到公司。",
+          "not_expert": "该公司没有专家标记。",
+          "reason_required": "请简要说明原因。",
+          "forbidden": "只有平台所有者可以授予专家标记。",
+          "unauth": "请登录。",
+          "failed": "无法保存。"
+        }
       }
     },
     "points": {
@@ -2073,7 +2117,8 @@
       "passes": "通行证",
       "reviews": "评价与问题",
       "priceRequests": "价格请求",
-      "policies": "护照政策"
+      "policies": "护照政策",
+      "attestations": "专家确认"
     },
     "tileUnit": {
       "points": "地图上{count}个",
@@ -2099,7 +2144,8 @@
       "passes": "在用",
       "reviews": "评价",
       "priceRequests": "未处理",
-      "policies": "{count} 个模板"
+      "policies": "{count} 个模板",
+      "attestations": "请求：{count}"
     },
     "tileEmpty": "尚无内容",
     "tileBadge": {
@@ -4200,6 +4246,22 @@
       "owner_assigned": {
         "subject": "护照“{name}”：品牌所有者已接管",
         "body": "护照“{name}”（{number}）现归属于此公司：{actor}。该品牌已通过函件证明其域名所有权，管理员已将护照移交。你的要约和你的价格保持不变；从现在起，你对该护照的修改将作为提案提交给所有者。"
+      },
+      "attestation_requested": {
+        "subject": "卖家请求你确认护照：{name}",
+        "body": "{name}（护照 {number}）— 有卖家请求贵公司确认其中一个区块。打开请求以签署或拒绝。"
+      },
+      "attestation_issued": {
+        "subject": "专家已确认你的护照：{name}",
+        "body": "{name}（护照 {number}）— 专家已签署确认。该护照现在显示“专家核验”徽章。"
+      },
+      "attestation_declined": {
+        "subject": "专家拒绝确认：{name}",
+        "body": "{name}（护照 {number}）— 专家已拒绝你的请求并留下了原因。打开护照阅读。"
+      },
+      "attestation_revoked": {
+        "subject": "专家撤回了确认：{name}",
+        "body": "{name}（护照 {number}）— 专家已撤回该确认。它不再计入护照等级。"
       }
     },
     "classes": {
@@ -4680,7 +4742,7 @@
         "4": "已验证"
       },
       "next": "要达到 L{level}，你还需要",
-      "l4Note": "L4 由专家或实验室签署的证明授予。平台上尚未签发证明。"
+      "l4Note": "L4 由专家实时确认后授予——该专家可以是经 Trientes 验证的实验室、认证机构或协会。护照所有者提出申请；由专家签署。"
     },
     "levelMissing": {
       "name": "一个名称",
@@ -4690,7 +4752,7 @@
       "origin": "制造商：要么品牌已接管该护照，要么注明其名称",
       "document": "至少一份文件: 证书、声明或手册",
       "usageRules": "使用规则: 储存、护理、禁忌",
-      "attestation": "专家证明"
+      "attestation": "经验证专家的确认"
     },
     "attr": {
       "abv": "酒精度",
@@ -5213,6 +5275,18 @@
       "noColumn": "卖家未提供你所在国家/地区的尺码。",
       "marked": "你所在国家/地区的列已标记。",
       "pickCountry": "在下方选择你的国家，我们会为你标注对应的列。"
+    },
+    "attest": {
+      "badge": "专家核验",
+      "heading": "专家确认",
+      "checked": "已核验：{block}",
+      "docNumber": "报告编号 {value}",
+      "docLink": "在哪里验证报告",
+      "issuedAt": "签署于 {date}",
+      "until": "有效期至 {date}",
+      "expiredOn": "于 {date} 过期",
+      "staleHint": "卖家在核查之后编辑了此区块——专家确认的是较早的版本。",
+      "footer": "确认是专家就此护照数据作出的个人声明。Trientes 核验的是专家身份，而非报告内容。"
     }
   },
   "cabinetProducts": {
@@ -6433,7 +6507,51 @@
     },
     "addSizeRow": "添加尺码",
     "removeSizeRow": "移除该尺码",
-    "sizeRowsFull": "每张表最多包含 {max} 个尺码。"
+    "sizeRowsFull": "每张表最多包含 {max} 个尺码。",
+    "attest": {
+      "heading": "专家确认",
+      "hint": "请联系已通过 Trientes 验证的实验室、认证机构或协会来确认此护照的一个区块。实时确认会将护照提升至 L4。",
+      "empty": "暂无确认。",
+      "askOpen": "请求专家",
+      "searchLabel": "专家",
+      "searchPlaceholder": "实验室或机构名称",
+      "search": "查找",
+      "noExperts": "未找到使用该名称的已验证专家。",
+      "blockLabel": "要确认哪个区块",
+      "noteLabel": "你具体在请求什么",
+      "notePlaceholder": "例如：确认成分与标签",
+      "ask": "发送请求",
+      "close": "关闭",
+      "asked": "请求已发送给专家。",
+      "cancel": "撤回请求",
+      "onBlock": "区块：{block}",
+      "docNumber": "报告编号 {value}",
+      "docLink": "在哪里验证该报告",
+      "issuedAt": "签署于{date}",
+      "expiresAt": "有效期至{date}",
+      "staleHint": "您在核查后编辑了此区块 — 请让专家确认新版本。",
+      "declinedReason": "原因：{reason}",
+      "chainNote": "签名由 Trientes 记录。它未写入区块链：该项目尚未发送任何交易。",
+      "errors": {
+        "expert_required": "从列表中选择一位专家。",
+        "block_invalid": "选择护照的一个区块。",
+        "not_found": "护照或请求已不存在。",
+        "forbidden": "你无权在此公司处理护照。",
+        "not_steward": "只有拥有此护照的公司可以发起确认请求。",
+        "not_expert": "此公司不再具有专家标识。",
+        "self_steward": "专家不能确认自己拥有的护照。",
+        "self_seller": "该专家销售此商品 — 给自己商品签名不算签名。",
+        "self_member": "该专家以参与者身份编辑此护照 — 给自己的工作签名不算签名。",
+        "already_issued": "该专家已确认此区块。",
+        "already_requested": "已向该专家就此区块发起过请求。",
+        "note_too_long": "备注过长。",
+        "too_many": "此护照的有效确认数量已达上限。",
+        "daily_limit": "今日的请求已用完 — 明天才能继续发送。",
+        "not_pending": "专家已对此请求作出答复。",
+        "unauth": "登录。",
+        "failed": "无法保存。"
+      }
+    }
   },
   "scanner": {
     "open": "扫描",
@@ -7130,7 +7248,12 @@
       "ORDER_FROM_PASSPORT": "通过该护照向生产商下单",
       "ORDER_CHANGES_PROPOSED": "对采购订单提出了变更",
       "ORDER_CHANGES_ACCEPTED": "已接受供应商的变更",
-      "ORDER_MESSAGE_SENT": "就采购订单发了消息"
+      "ORDER_MESSAGE_SENT": "就采购订单发了消息",
+      "ATTESTATION_REQUESTED": "已请求专家确认",
+      "ATTESTATION_CANCELLED": "已撤回确认请求",
+      "ATTESTATION_ISSUED": "已签署确认",
+      "ATTESTATION_DECLINED": "已拒绝确认",
+      "ATTESTATION_REVOKED": "已撤销确认"
     }
   },
   "cabinetTasks": {
@@ -10548,7 +10671,7 @@
     "subtitle": "全球产品护照可被机器读取。公共数据无需密钥；公司的自有数据需使用其在控制台中签发的密钥读取。",
     "public": {
       "title": "公开读取 — 无需密钥",
-      "body": "搜索并读取护照：名称、品牌、照片、属性、尺码表、文档、保修、限制、出口封锁、生命周期、变体、平均评分以及带有价格和地点的实时报价。护照可通过我们的 slug、我们的 id 或其条形码进行寻址。",
+      "body": "搜索并读取护照：名称、品牌、照片、属性、尺码表、文档、保修、限制、出口封锁、生命周期、变体、平均评分、专家确认以及含价格与地点的实时报价。护照可通过我们的 slug、我们的 id 或其条形码进行寻址。",
       "limits": "按地址限流：每分钟 {minute} 次请求、每小时 {hour} 次。每个响应都带有 x-ratelimit-* 头；被拒绝时带有 retry-after。即使我们的缓存宕机也不会上锁 — 读取仍可继续工作。",
       "closed": "永不公开的内容：精确库存数量（那是卖家自己的数字，我们未予核验）、人员姓名、采购价格、采购请求和往来通信。草稿、被版主下架的护照，以及已并入另一条的护照将完全无法被找到——与将其从目录中隐藏的规则相同。",
       "socials": "品牌链接（网站和社交页面）随护照一起提供，并在 schema.org `sameAs` 中给出：网络由域名推断，因此未知主机会保留其自身名称。它们是只读的——护照本身不会通过 API 写入。",
@@ -10890,5 +11013,76 @@
     "expiredLabel": "已于{date}过期 — 请勿打印",
     "recalledLabel": "由制造商召回 — 请勿打印",
     "noExpiry": "无到期日"
+  },
+  "attest": {
+    "title": "确认请求",
+    "subtitle": "Trientes 已将您的公司验证为：{kind}。卖家会请求您确认其护照的区块。",
+    "scopeLine": "您声明的范围：{scope}",
+    "waiting": "等待您的答复：{count}",
+    "chainNote": "您的签名由 Trientes 记录。它不会写入区块链：该项目尚未发送任何交易。",
+    "empty": "尚无人向您请求确认。",
+    "state": {
+      "requested": "等待专家",
+      "declined": "专家已拒绝",
+      "revoked": "已被专家撤回",
+      "unverified": "该专家不再通过 Trientes 验证",
+      "expired": "证书已过期",
+      "stale": "护照在审核后已变更",
+      "live": "已确认"
+    },
+    "kind": {
+      "LAB": "实验室",
+      "CERTIFIER": "认证机构",
+      "ASSOCIATION": "协会"
+    },
+    "row": {
+      "block": "区块：{block}",
+      "asker": "请求方：{name}",
+      "note": "请求：{note}",
+      "docNumber": "报告编号 {value}",
+      "docLink": "在哪里验证该报告",
+      "issuedAt": "签署于 {date}",
+      "expiresAt": "有效期至 {date}",
+      "staleHint": "卖家在您核查后编辑了此区块 — 您的确认将不再计入等级。",
+      "declined": "你已拒绝：{reason}",
+      "revoked": "你已撤回：{reason}"
+    },
+    "actions": {
+      "issue": "确认",
+      "decline": "拒绝",
+      "revoke": "撤回确认"
+    },
+    "form": {
+      "scope": "你检查了什么",
+      "scopePlaceholder": "例如：依据检测报告核对成分与标签",
+      "docNumber": "报告编号",
+      "docNumberPlaceholder": "例如：2026/4471-TR",
+      "docUrl": "报告可在哪里验证",
+      "docHint": "请提供报告编号、其链接，或两者兼有 — 至少需提供一项：没有报告编号或链接的确认无法被任何人核查。",
+      "expiresAt": "有效期至（可选）",
+      "declineReason": "你为何拒绝——卖家会看到此内容",
+      "revokeReason": "你为何撤回——卖家会看到此内容",
+      "confirmIssue": "签署确认",
+      "confirmDecline": "以此原因拒绝",
+      "confirmRevoke": "以此原因撤回",
+      "close": "关闭"
+    },
+    "errors": {
+      "owner_only": "只有该公司的所有者可以签署确认。",
+      "not_expert": "你的公司不再拥有专家标记。",
+      "not_found": "该请求已不存在。",
+      "not_pending": "你已回应了此请求。",
+      "not_issued": "没有可撤回的有效确认。",
+      "block_invalid": "未知的护照区块。",
+      "scope_too_long": "对所检内容的描述过长。",
+      "doc_required": "请提供报告编号或其链接。",
+      "doc_number_invalid": "请检查报告编号：2 到 40 个字符，且不得包含链接。",
+      "doc_url_invalid": "链接必须是完整的 https 地址。",
+      "expires_invalid": "请检查日期。",
+      "expires_past": "日期早于当前时间。",
+      "reason_required": "请简要说明原因。",
+      "unauth": "请登录。",
+      "failed": "无法保存。"
+    }
   }
 }

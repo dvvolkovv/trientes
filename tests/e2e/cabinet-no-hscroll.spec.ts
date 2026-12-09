@@ -268,6 +268,47 @@ test.beforeAll(async () => {
     ],
   });
   await prisma.product.update({ where: { id: product.id }, data: { rrpPrice: 120, rrpCurrency: "EUR" } });
+
+  // Подтверждения экспертов (слайс FD): мерим обе стороны — раздел стюарда с живыми
+  // строками и очередь эксперта с открытой формой подписи. Для этого предприятие само
+  // носит признак эксперта и просит подтверждение у соседа, а сосед — у него: пустой
+  // раздел мерить бессмысленно (находка CC).
+  await prisma.company.updateMany({
+    where: { id: { in: [company.id, buyerCo.id] } },
+    data: {
+      kybStatus: "APPROVED",
+      expertKind: "LAB",
+      expertScope: "пищевая безопасность и маркировка, аккредитация ÖAS 0123",
+      expertSince: new Date("2026-06-01"),
+    },
+  });
+  await prisma.productAttestation.create({
+    data: {
+      productId: product.id,
+      block: "documents",
+      expertCompanyId: buyerCo.id,
+      requestedByCompanyId: company.id,
+      requestedById: user.id,
+      note: "Просим подтвердить декларацию и состав по заключению лаборатории.",
+      status: "ISSUED",
+      scope: "Состав и маркировка сверены с заключением 2026/4471-TR.",
+      docNumber: "2026/4471-TR",
+      docUrl: "https://trientes.org/ru/for-projects",
+      issuedAt: new Date("2026-12-01"),
+      expiresAt: new Date("2027-06-30"),
+      snapshotHash: "неактуальный хэш — строка нарочно устарела",
+    },
+  });
+  await prisma.productAttestation.create({
+    data: {
+      productId: product.id,
+      block: "attributes",
+      expertCompanyId: company.id,
+      requestedByCompanyId: buyerCo.id,
+      requestedById: user.id,
+      note: "Просим подтвердить вес и модель по заключению испытательной лаборатории.",
+    },
+  });
   await prisma.priceRequest.create({
     data: {
       productId: product.id,
@@ -553,6 +594,9 @@ test("экраны кабинета предприятия не ездят по 
     `${base}/policies`,
     // Та же страница с раскрытой формой: свёрнутую мерить бессмысленно (находка CC).
     `${base}/policies?new=1`,
+    // Подтверждения экспертов (слайс FD): очередь с живой заявкой и открытой формой
+    // подписи — три поля, подсказка про бумагу и срок.
+    `${base}/attestations`,
     `${base}/journal`,
   ];
 

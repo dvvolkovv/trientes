@@ -1258,6 +1258,50 @@
       },
       "strikes": {
         "over": "Ahora bajo supervisión — objetos: {count} (pasaportes: {products}, puntos: {points}). Ventana: {days} días. Suspender a la empresa es una decisión humana; la plataforma nunca lo hace con un temporizador."
+      },
+      "expert": {
+        "title": "Experto / verificador",
+        "summaryYes": "Verificado como: {kind}",
+        "summaryNo": "Sin marca de experto",
+        "hint": "La marca permite que esta empresa firme confirmaciones en bloques de los pasaportes de otras empresas; una confirmación en vivo eleva un pasaporte a L4. Trientes indica el tipo de organización, así que otorga la marca solo contra documentos de acreditación.",
+        "none": "Esta empresa no tiene marca de experto.",
+        "currentLine": "Verificado como {kind}, experto desde {since}.",
+        "kindLabel": "Tipo de organización",
+        "scopeLabel": "Alcance, en palabras de la propia empresa",
+        "scopePlaceholder": "Por ejemplo: seguridad alimentaria y etiquetado",
+        "scopeHint": "Se muestra a los compradores junto a la confirmación. Trientes no verifica el alcance — no hay un registro de competencias.",
+        "noteLabel": "Nota interna",
+        "noteHint": "En base a qué se otorgó la marca. Nunca se muestra fuera del admin",
+        "grant": "Conceder la marca de experto",
+        "update": "Guardar",
+        "saved": "Guardado.",
+        "revoke": "Revocar la marca",
+        "revokePlaceholder": "Motivo de la revocación",
+        "revokeHint": "Las confirmaciones ya firmadas por esta empresa dejan de contar de inmediato; sus registros permanecen — quién fue de confianza y cuándo es un hecho.",
+        "revoked": "La marca ha sido revocada.",
+        "kind": {
+          "LAB": "Laboratorio",
+          "CERTIFIER": "Organismo de certificación",
+          "ASSOCIATION": "Asociación"
+        },
+        "kindHint": {
+          "LAB": "Realiza pruebas y mediciones, emite informes de ensayo",
+          "CERTIFIER": "Emite certificados y declaraciones de conformidad",
+          "ASSOCIATION": "Entidad del sector que avala a sus miembros"
+        },
+        "errors": {
+          "kind_invalid": "Elige el tipo de organización.",
+          "scope_too_long": "El alcance es demasiado largo.",
+          "note_too_long": "La nota es demasiado larga.",
+          "kyb_required": "La empresa no ha pasado KYB: una marca de experto sin una entidad jurídica verificada sería la firma de nadie.",
+          "listing_required": "La empresa aún no está listada.",
+          "not_found": "Empresa no encontrada.",
+          "not_expert": "Esta empresa no tiene marca de experto.",
+          "reason_required": "Indica brevemente el motivo.",
+          "forbidden": "Solo el propietario de la plataforma puede conceder la marca de experto.",
+          "unauth": "Inicia sesión.",
+          "failed": "No se pudo guardar."
+        }
       }
     },
     "points": {
@@ -2073,7 +2117,8 @@
       "passes": "Pases",
       "reviews": "Reseñas y preguntas",
       "priceRequests": "Solicitudes de precio",
-      "policies": "Políticas de pasaporte"
+      "policies": "Políticas de pasaporte",
+      "attestations": "Confirmaciones de expertos"
     },
     "tileUnit": {
       "points": "{count} en el mapa",
@@ -2099,7 +2144,8 @@
       "passes": "activos",
       "reviews": "reseñas",
       "priceRequests": "abiertas",
-      "policies": "{count} plantillas"
+      "policies": "{count} plantillas",
+      "attestations": "solicitudes: {count}"
     },
     "tileEmpty": "nada todavía",
     "tileBadge": {
@@ -4200,6 +4246,22 @@
       "owner_assigned": {
         "subject": "Pasaporte “{name}”: un propietario de la marca ha tomado el control",
         "body": "El pasaporte “{name}” ({number}) ahora pertenece a esta empresa: {actor}. La marca demostró su dominio mediante una carta, y un moderador entregó el pasaporte. Tu oferta y tu precio se mantienen; a partir de ahora, tus ediciones del pasaporte se enviarán al propietario como propuestas."
+      },
+      "attestation_requested": {
+        "subject": "Un vendedor te pide confirmar un pasaporte: {name}",
+        "body": "{name} (pasaporte {number}) — un vendedor pide a tu empresa confirmar uno de sus bloques. Abre las solicitudes para firmar o rechazar."
+      },
+      "attestation_issued": {
+        "subject": "Un experto confirmó tu pasaporte: {name}",
+        "body": "{name} (pasaporte {number}) — el experto ha firmado una confirmación. El pasaporte ahora muestra la insignia “Verificado por un experto”."
+      },
+      "attestation_declined": {
+        "subject": "Un experto rechazó confirmar: {name}",
+        "body": "{name} (pasaporte {number}) — el experto rechazó tu solicitud y dejó un motivo. Abre el pasaporte para leerlo."
+      },
+      "attestation_revoked": {
+        "subject": "Un experto retiró una confirmación: {name}",
+        "body": "{name} (pasaporte {number}) — el experto ha retirado la confirmación. Ya no cuenta para el nivel del pasaporte."
       }
     },
     "classes": {
@@ -4680,7 +4742,7 @@
         "4": "Verificado"
       },
       "next": "para alcanzar L{level} aún necesitas",
-      "l4Note": "L4 se concede mediante una certificación firmada por un experto o un laboratorio. Aún no se emiten certificaciones en la plataforma."
+      "l4Note": "L4 se otorga mediante una confirmación en vivo de un experto — un laboratorio, organismo de certificación o asociación verificados por Trientes. El propietario del pasaporte lo solicita; el experto lo firma."
     },
     "levelMissing": {
       "name": "un nombre",
@@ -4690,7 +4752,7 @@
       "origin": "el fabricante: o bien la marca se hizo cargo del pasaporte o se indica su nombre",
       "document": "al menos un documento: un certificado, una declaración o un manual",
       "usageRules": "reglas de uso: almacenamiento, cuidado, contraindicaciones",
-      "attestation": "una certificación de un experto"
+      "attestation": "una confirmación de un experto verificado"
     },
     "attr": {
       "abv": "Graduación alcohólica",
@@ -5213,6 +5275,18 @@
       "noColumn": "El vendedor no ha proporcionado tallas para tu país.",
       "marked": "La columna de tu país está marcada.",
       "pickCountry": "Selecciona tu país a continuación y marcaremos tu columna."
+    },
+    "attest": {
+      "badge": "Revisado por un experto",
+      "heading": "Confirmaciones de expertos",
+      "checked": "Revisado: {block}",
+      "docNumber": "Informe n.º {value}",
+      "docLink": "Dónde verificar el informe",
+      "issuedAt": "Firmado {date}",
+      "until": "válido hasta {date}",
+      "expiredOn": "expirado {date}",
+      "staleHint": "El vendedor editó este bloque después de la verificación — el experto confirmó la versión anterior.",
+      "footer": "Una confirmación es la declaración del propio experto sobre los datos de este pasaporte. Trientes verifica quién es el experto, no el contenido del informe."
     }
   },
   "cabinetProducts": {
@@ -6433,7 +6507,51 @@
     },
     "addSizeRow": "Agregar una talla",
     "removeSizeRow": "Eliminar esta talla",
-    "sizeRowsFull": "Una tabla admite hasta {max} tallas."
+    "sizeRowsFull": "Una tabla admite hasta {max} tallas.",
+    "attest": {
+      "heading": "Confirmaciones de expertos",
+      "hint": "Pide a un laboratorio, organismo de certificación o asociación verificados por Trientes que confirmen un bloque de este pasaporte. Una confirmación en vivo eleva el pasaporte a L4",
+      "empty": "Aún no hay confirmaciones.",
+      "askOpen": "Consultar a un experto",
+      "searchLabel": "Experto",
+      "searchPlaceholder": "Nombre del laboratorio u organismo",
+      "search": "Buscar",
+      "noExperts": "No se encontraron expertos verificados con ese nombre.",
+      "blockLabel": "Qué bloque confirmar",
+      "noteLabel": "Qué estás solicitando exactamente",
+      "notePlaceholder": "Por ejemplo: confirma la composición y el etiquetado",
+      "ask": "Enviar la solicitud",
+      "close": "Cerrar",
+      "asked": "La solicitud se ha enviado al experto.",
+      "cancel": "Retirar la solicitud",
+      "onBlock": "Bloque: {block}",
+      "docNumber": "Informe n.º {value}",
+      "docLink": "Dónde verificar el informe",
+      "issuedAt": "Firmado {date}",
+      "expiresAt": "Válido hasta {date}",
+      "staleHint": "Editaste este bloque después de la verificación — pide al experto que confirme la nueva versión",
+      "declinedReason": "Motivo: {reason}",
+      "chainNote": "La firma está registrada por Trientes. No está escrita en la blockchain: el proyecto aún no ha enviado ninguna transacción.",
+      "errors": {
+        "expert_required": "Elige un experto de la lista.",
+        "block_invalid": "Elige un bloque del pasaporte.",
+        "not_found": "El pasaporte o la solicitud ya no existe.",
+        "forbidden": "No tienes permiso para trabajar con pasaportes en esta empresa.",
+        "not_steward": "Solo la empresa propietaria de este pasaporte puede pedir una confirmación.",
+        "not_expert": "Esta empresa ya no tiene la marca de experto.",
+        "self_steward": "Un experto no puede confirmar un pasaporte que le pertenece.",
+        "self_seller": "Este experto vende este artículo — una firma sobre tus propios bienes no es una firma.",
+        "self_member": "Este experto edita este pasaporte como participante — una firma sobre tu propio trabajo no es una firma.",
+        "already_issued": "Este experto ya ha confirmado este bloque.",
+        "already_requested": "A este experto ya se le ha consultado sobre este bloque.",
+        "note_too_long": "La nota es demasiado larga.",
+        "too_many": "Este pasaporte ya tiene el número máximo de confirmaciones vigentes.",
+        "daily_limit": "Las solicitudes de hoy se han agotado — las próximas se podrán enviar mañana.",
+        "not_pending": "El experto ya ha respondido a esta solicitud.",
+        "unauth": "Inicia sesión.",
+        "failed": "No se pudo guardar."
+      }
+    }
   },
   "scanner": {
     "open": "Escanear",
@@ -7130,7 +7248,12 @@
       "ORDER_FROM_PASSPORT": "Se pidió al productor a través del pasaporte",
       "ORDER_CHANGES_PROPOSED": "Se propusieron cambios a un pedido de compra",
       "ORDER_CHANGES_ACCEPTED": "Se aceptaron los cambios del proveedor",
-      "ORDER_MESSAGE_SENT": "Se escribió sobre un pedido de compra"
+      "ORDER_MESSAGE_SENT": "Se escribió sobre un pedido de compra",
+      "ATTESTATION_REQUESTED": "Confirmación de experto solicitada",
+      "ATTESTATION_CANCELLED": "Solicitud de confirmación retirada",
+      "ATTESTATION_ISSUED": "Confirmación firmada",
+      "ATTESTATION_DECLINED": "Confirmación rechazada",
+      "ATTESTATION_REVOKED": "Confirmación retirada"
     }
   },
   "cabinetTasks": {
@@ -10548,7 +10671,7 @@
     "subtitle": "El pasaporte mundial de producto es legible por máquina. Los datos públicos no requieren clave; los datos propios de una empresa se leen con una clave emitida en su panel.",
     "public": {
       "title": "Lectura pública — sin clave",
-      "body": "Busca y lee pasaportes: nombre, marca, fotos, atributos, tabla de tallas, documentos, garantía, restricciones, bloqueo de exportación, ciclo de vida, variantes, valoración media y ofertas en tiempo real con precios y lugares. Un pasaporte puede consultarse por nuestro slug, por nuestro id o por su código de barras.",
+      "body": "Busca y lee pasaportes: nombre, marca, fotos, atributos, tabla de tallas, documentos, garantía, restricciones, bloqueo de exportación, ciclo de vida, variantes, valoración media, confirmaciones de expertos y ofertas en tiempo real con precios y ubicaciones. Un pasaporte puede identificarse por nuestro slug, por nuestro id o por su código de barras.",
       "limits": "Límite por dirección: {minute} solicitudes por minuto y {hour} por hora. Cada respuesta lleva cabeceras x-ratelimit-*; una negativa lleva retry-after. Si nuestro caché cae no cerramos la puerta — la lectura sigue funcionando.",
       "closed": "Lo que nunca es público: cifras exactas de existencias (esa es la cifra del propio vendedor y no la hemos verificado), nombres de personas, precios de compra, solicitudes de compra y correspondencia. Los borradores, los pasaportes retirados por nuestros moderadores y los pasaportes fusionados con otro no se encuentran en absoluto — la misma norma que los oculta del catálogo.",
       "socials": "Los enlaces de marca (sitio web y páginas sociales) vienen con el pasaporte y en schema.org `sameAs`: la red se deriva del dominio, así que un host desconocido mantiene su propio nombre. Son de solo lectura — el propio pasaporte no se escribe a través de la API.",
@@ -10890,5 +11013,76 @@
     "expiredLabel": "Caducado el {date} — no imprimir",
     "recalledLabel": "Retirado por el fabricante — no imprimir",
     "noExpiry": "Sin fecha de caducidad"
+  },
+  "attest": {
+    "title": "Solicitudes de confirmación",
+    "subtitle": "Trientes ha verificado tu empresa como: {kind}. Los vendedores te piden que confirmes bloques de sus pasaportes.",
+    "scopeLine": "Tu alcance declarado: {scope}",
+    "waiting": "En espera de tu respuesta: {count}",
+    "chainNote": "Tu firma es registrada por Trientes. No se escribe en la blockchain: el proyecto aún no ha enviado ni una sola transacción.",
+    "empty": "Nadie te ha pedido una confirmación aún.",
+    "state": {
+      "requested": "En espera del experto",
+      "declined": "Rechazado por el experto",
+      "revoked": "Retirado por el experto",
+      "unverified": "Experto ya no verificado por Trientes",
+      "expired": "Certificado caducado",
+      "stale": "Pasaporte cambiado después de la verificación",
+      "live": "Confirmado"
+    },
+    "kind": {
+      "LAB": "Laboratorio",
+      "CERTIFIER": "Organismo de certificación",
+      "ASSOCIATION": "Asociación"
+    },
+    "row": {
+      "block": "Bloque: {block}",
+      "asker": "Solicitado por: {name}",
+      "note": "Solicitud: {note}",
+      "docNumber": "Informe n.º {value}",
+      "docLink": "Dónde verificar el informe",
+      "issuedAt": "Firmado {date}",
+      "expiresAt": "Válido hasta {date}",
+      "staleHint": "El vendedor editó este bloque después de tu verificación — tu confirmación ya no cuenta para el nivel.",
+      "declined": "Rechazaste: {reason}",
+      "revoked": "La retiraste: {reason}"
+    },
+    "actions": {
+      "issue": "Confirmar",
+      "decline": "Rechazar",
+      "revoke": "Retirar la confirmación"
+    },
+    "form": {
+      "scope": "Qué verificaste",
+      "scopePlaceholder": "Por ejemplo: composición y etiquetado según el informe de prueba",
+      "docNumber": "Número de informe",
+      "docNumberPlaceholder": "Por ejemplo: 2026/4471-TR",
+      "docUrl": "Dónde se puede verificar el informe",
+      "docHint": "Indica el número de informe, el enlace a este o ambos — se requiere al menos uno: una confirmación sin referencia al documento no puede ser verificada por nadie.",
+      "expiresAt": "Válido hasta (opcional)",
+      "declineReason": "Por qué rechazas — el vendedor lo leerá",
+      "revokeReason": "Por qué la retiras — el vendedor lo leerá",
+      "confirmIssue": "Firmar la confirmación",
+      "confirmDecline": "Rechazar con este motivo",
+      "confirmRevoke": "Retirar con este motivo",
+      "close": "Cerrar"
+    },
+    "errors": {
+      "owner_only": "Solo el propietario de la empresa puede firmar una confirmación.",
+      "not_expert": "Tu empresa ya no tiene la marca de experto.",
+      "not_found": "La solicitud ya no existe.",
+      "not_pending": "Ya has respondido a esta solicitud.",
+      "not_issued": "No hay una confirmación activa que retirar.",
+      "block_invalid": "Bloque desconocido del pasaporte.",
+      "scope_too_long": "La descripción de lo que verificaste es demasiado larga.",
+      "doc_required": "Indica el número de informe o un enlace a este.",
+      "doc_number_invalid": "Revisa el número de informe: de 2 a 40 caracteres, sin enlaces.",
+      "doc_url_invalid": "El enlace debe ser una dirección https completa.",
+      "expires_invalid": "Revisa la fecha.",
+      "expires_past": "La fecha está en el pasado.",
+      "reason_required": "Indica brevemente el motivo.",
+      "unauth": "Inicia sesión.",
+      "failed": "No se pudo guardar."
+    }
   }
 }

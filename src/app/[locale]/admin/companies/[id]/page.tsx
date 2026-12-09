@@ -1,4 +1,4 @@
-import { requireQueue } from "@/lib/authz/guard";
+import { requireQueue, requireOwner } from "@/lib/authz/guard";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -7,6 +7,7 @@ import { STRIKE_WINDOW_DAYS, countCompanyStrikes } from "@/lib/compliance/strike
 import { AdminNav } from "@/components/admin/nav";
 import { CaseSection } from "@/components/admin/case-section";
 import { CompanySupervision, type SupervisionLabels } from "@/components/admin/company-supervision";
+import { CompanyExpert } from "@/components/admin/company-expert";
 import { ADMIN_COLUMN } from "@/lib/admin-ui";
 import { reviewDueSoon } from "@/lib/company-visibility";
 
@@ -31,6 +32,8 @@ export default async function AdminCompanyPage({
   // История решений по своей очереди: нет доступа — нет страницы.
   if (!(await requireQueue("companies", "VIEW")).ok) notFound();
   const t = await getTranslations("admin");
+  // Признак эксперта (слайс FD) выдаёт владелец платформы: блок виден только ему.
+  const isPlatformOwner = (await requireOwner()).ok;
 
   const company = await prisma.company.findUnique({
     where: { id },
@@ -208,6 +211,31 @@ export default async function AdminCompanyPage({
             show="review"
           />
         </CaseSection>
+
+        {/* Эксперт / верификатор (ТЗ WPP 6, слайс FD): род организации подтверждаем мы, а
+            KYB означает лишь «лицо проверено». Дай право подписи всякому с KYB — и бейдж
+            «Проверено экспертом» перестанет что-либо значить. */}
+        {isPlatformOwner ? (
+          <CaseSection
+            n={nextNo()}
+            title={t("company.expert.title")}
+            summary={
+              company.expertKind
+                ? t("company.expert.summaryYes", { kind: t(`company.expert.kind.${company.expertKind}`) })
+                : t("company.expert.summaryNo")
+            }
+          >
+            <CompanyExpert
+              companyId={company.id}
+              current={{
+                kind: company.expertKind,
+                scope: company.expertScope,
+                note: company.expertNote,
+                since: company.expertSince ? fmtDate(company.expertSince) : null,
+              }}
+            />
+          </CaseSection>
+        ) : null}
 
         <CaseSection
           n={nextNo()}

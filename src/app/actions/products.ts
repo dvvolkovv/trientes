@@ -28,6 +28,7 @@ import { ensureAiCheck, readStoredCheck } from "@/lib/products/ai-check-run";
 import { notifyStaffAboutAiCheck } from "@/lib/products/ai-staff-notify";
 import { pickLocale } from "@/lib/locales";
 import { levelInputOf } from "@/lib/products/level-input";
+import { liveAttestationCount } from "@/lib/products/attestation-read";
 import { sellerAccessActor, sellerAccessDecision } from "@/lib/products/seller-access";
 import { parseClaimProof, type ClaimProofInput } from "@/lib/products/claim-proof";
 import { TRACKED_FIELDS, diffProduct, validateProductInput, type ProductInput, type TrackedField } from "@/lib/products/validate";
@@ -674,7 +675,7 @@ export async function publishPreflight(companyId: string, productId: string, loc
   // Вариант своей подписи не требует: он уходит в облако вместе с моделью (слайс DT).
   if (product.parentId) return fail("variant_follows_parent");
 
-  const readiness = publishReadiness(levelInputOf(product));
+  const readiness = publishReadiness(levelInputOf(product, await liveAttestationCount(product.id)));
   const similar = product.publishedAt
     ? []
     : await findSimilarProducts({ name: product.name, brand: product.brand, excludeId: product.id });
@@ -731,7 +732,7 @@ export async function publishProduct(
   if (product.parentId) return fail("variant_follows_parent");
   if (!consent) return fail("consent_required");
 
-  const readiness = publishReadiness(levelInputOf(product));
+  const readiness = publishReadiness(levelInputOf(product, await liveAttestationCount(product.id)));
   if (!readiness.ready) return { ok: false as const, reason: "incomplete" as const, missing: readiness.missing };
 
   // Запрещённая группа держит публикацию (ТЗ WPP 12.4, слайс EH). Черновик при этом

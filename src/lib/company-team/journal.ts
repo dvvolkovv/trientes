@@ -268,6 +268,14 @@ export const COMPANY_ACTIONS = [
   // доставка и возврат для одной страны.
   "OFFER_COUNTRY_TERMS_SET",
   "OFFER_COUNTRY_TERMS_CLEARED",
+  // Подтверждения экспертов (слайс FD, ТЗ WPP 5 и 6). Просьба и её отмена пишутся в
+  // журнал **стюарда**, подпись, отказ и отзыв — в журнал эксперта: журнал отвечает на
+  // «кто у нас что сделал», а узнаёт другая сторона уведомлением.
+  "ATTESTATION_REQUESTED",
+  "ATTESTATION_CANCELLED",
+  "ATTESTATION_ISSUED",
+  "ATTESTATION_DECLINED",
+  "ATTESTATION_REVOKED",
 ] as const;
 
 export type CompanyAction = (typeof COMPANY_ACTIONS)[number];

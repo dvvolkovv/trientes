@@ -192,6 +192,10 @@ model User {
   blockChanges             ProductBlockChange[]     @relation("BlockChangeAuthor")
   blockChangesClosed       ProductBlockChange[]     @relation("BlockChangeCloser")
   blockVersions            ProductBlockVersion[]    @relation("BlockVersionAuthor")
+  expertGrants             Company[]                @relation("CompanyExpertGrantedBy")
+  attestationsRequested    ProductAttestation[]     @relation("AttestationRequestedBy")
+  attestationsIssued       ProductAttestation[]     @relation("AttestationIssuer")
+  attestationsRevoked      ProductAttestation[]     @relation("AttestationRevoker")
   productAudio             ProductAudio[]           @relation("ProductAudioAuthor")
   productAiChecks          ProductAiCheck[]
   productReviews           ProductReview[]          @relation("ProductReviewAuthor")
@@ -279,6 +283,21 @@ enum KybStatus {
   PENDING
   APPROVED
   REJECTED
+}
+
+/// Род организации-эксперта (ТЗ WPP 6: «лаборатория, сертификационный орган, ассоциация»).
+/// Четвёртого значения «на всякий случай» не заводим: значение без своего смысла — обещание,
+/// а не род (правило BE).
+enum ExpertKind {
+  LAB
+  CERTIFIER
+  ASSOCIATION
+}
+
+enum AttestationStatus {
+  REQUESTED
+  ISSUED
+  DECLINED
 }
 
 model CompanyMember {
@@ -957,6 +976,10 @@ enum AdminAction {
   REJECT_COMPANY_AD
   APPROVE_MEDIA_CLAIM
   REJECT_MEDIA_CLAIM
+  // Слайс FD: признак эксперта выдаёт владелец платформы — это выдача права, видимого
+  // каждому покупателю, то есть то же, что выдача прав сотруднику (AS).
+  GRANT_COMPANY_EXPERT
+  REVOKE_COMPANY_EXPERT
 }
 
 model AdminAuditLog {
@@ -1203,6 +1226,20 @@ model Company {
   kybReviewedAt      DateTime?
   kybRejectionReason String?
 
+  /// Признак эксперта (ТЗ WPP 5, 6), слайс FD. Выдаёт **владелец платформы**: род
+  /// организации (лаборатория, сертификационный орган, ассоциация) — утверждение, которое
+  /// подтверждаем мы, а KYB означает лишь «лицо проверено». Дай право подписи всякому с
+  /// KYB — и бейдж «Проверено экспертом» перестанет что-либо значить.
+  expertKind        ExpertKind?
+  /// Что эксперт вправе проверять, его словами. Показывается покупателю; **действием не
+  /// проверяется**: таблицы компетенций у нас нет (разборы DX и FC).
+  expertScope       String?
+  expertSince       DateTime?
+  expertGrantedById String?
+  expertGrantedBy   User?       @relation("CompanyExpertGrantedBy", fields: [expertGrantedById], references: [id], onDelete: SetNull)
+  /// Служебная заметка платформы: на каком основании выдан признак. Наружу не идёт.
+  expertNote        String?
+
   // Надзор: предприятие снято с витрины до выяснения. Статус APPROVED при этом
   // не трогаем — это мера надзора, а не отмена решения модератора, и вернуть
   // предприятие должно быть одним действием, а не проходом через очередь.
@@ -1224,6 +1261,8 @@ model Company {
   productsOwned      Product[]             @relation("ProductOwner")
   productEdits       ProductEdit[]         @relation("ProductEditCompany")
   productClaims      ProductClaim[]        @relation("ProductClaimCompany")
+  attestations       ProductAttestation[]  @relation("AttestationExpert")
+  attestationsAsked  ProductAttestation[]  @relation("AttestationRequester")
   productRevisions   ProductRevision[]     @relation("ProductRevisionCompany")
   productMemberships ProductMember[]       @relation("ProductMemberCompany")
   blockChanges       ProductBlockChange[]  @relation("BlockChangeCompany")
@@ -2994,6 +3033,7 @@ model Product {
   blockApprovers ProductBlockApprover[]
   blockChanges   ProductBlockChange[]
   blockVersions  ProductBlockVersion[]
+  attestations   ProductAttestation[]
   wholesale      WholesalePrice[]
   priceRequests  PriceRequest[]
 
@@ -6949,4 +6989,71 @@ model PolicyTemplate {
 
   @@unique([companyId, name])
   @@index([companyId, archivedAt])
+}
+
+/// Подтверждение эксперта на блок паспорта (ТЗ WPP 5 «Подтверждения», 6 «Эксперт /
+/// верификатор», 8 `attest`), слайс FD. Спека
+/// `docs/superpowers/specs/2026-12-09-wpp-expert-attestations-design.md`.
+///
+/// Одна строка — один разговор о блоке: стюард просит, эксперт подписывает или
+/// отказывает. Самостоятельного подтверждения чужого паспорта нет: у лаборатории нет
+/// способа доказать нам испытание, и без просьбы хозяина мы публиковали бы чужие
+/// утверждения о чужом товаре.
+model ProductAttestation {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  /// Блок паспорта из реестра `src/lib/products/blocks.ts`.
+  block String
+
+  /// Предприятие-эксперт. Каскад, а не `SetNull`: подпись исчезнувшего лица проверить
+  /// нечем, и «подтверждено неизвестно кем» утверждением не является.
+  expertCompanyId String
+  expertCompany   Company @relation("AttestationExpert", fields: [expertCompanyId], references: [id], onDelete: Cascade)
+
+  /// Кто просил: предприятие-стюард и человек в нём.
+  requestedByCompanyId String
+  requestedByCompany   Company @relation("AttestationRequester", fields: [requestedByCompanyId], references: [id], onDelete: Cascade)
+  requestedById        String?
+  requestedBy          User?   @relation("AttestationRequestedBy", fields: [requestedById], references: [id], onDelete: SetNull)
+  /// Записка стюарда: что именно он просит проверить.
+  note                 String?
+
+  status AttestationStatus @default(REQUESTED)
+
+  /// Что проверено — словами эксперта.
+  scope String?
+  /// Номер заключения и адрес его публикации. Хотя бы одно обязательно: «мы проверили»
+  /// без ссылки на бумагу неопровержимо. Формат номера не проверяем — он национален
+  /// (разборы BV о реквизитах и FC о номере знака).
+  docNumber String?
+  docUrl    String?
+
+  issuedAt   DateTime?
+  issuedById String?
+  issuedBy   User?     @relation("AttestationIssuer", fields: [issuedById], references: [id], onDelete: SetNull)
+  /// Срок действия бумаги. Истёкшее подтверждение не скрываем, а подписываем «истекло»
+  /// (правило EP об истёкшем знаке).
+  expiresAt  DateTime?
+
+  /// Снимок блока и его хэш: подтверждение относится к тому виду паспорта, который
+  /// эксперт видел. Правка блока делает его устаревшим — приём `audioTextHash` в BZ/DL.
+  snapshot     Json?
+  snapshotHash String?
+
+  declinedAt    DateTime?
+  declineReason String?
+
+  revokedAt    DateTime?
+  revokeReason String?
+  revokedById  String?
+  revokedBy    User?     @relation("AttestationRevoker", fields: [revokedById], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([productId, block, expertCompanyId])
+  @@index([expertCompanyId, status, createdAt])
+  @@index([productId, status])
 }

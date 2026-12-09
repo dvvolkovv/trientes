@@ -121,6 +121,22 @@ export type PublicProduct = {
    * остатка в EX), а внешняя система считает сама и знает, какая система ей нужна.
    */
   size_chart: { measure_label: string | null; rows: { label: string; us: string | null; eu: string | null; uk: string | null; jp: string | null; cn: string | null; measure_cm: number | null }[] } | null;
+  /**
+   * Подтверждения экспертов (ТЗ WPP 5, слайс FD). Отдаём то же, что видит покупатель:
+   * живое, истёкшее и устаревшее после правки блока. Отозванное наружу не идёт — это
+   * больше не утверждение эксперта. В schema.org поля под подтверждение третьей стороны
+   * нет, и свой ключ в `additionalProperty` внешняя система не прочтёт.
+   */
+  attestations: {
+    block: string;
+    state: string;
+    expert: { id: string; name: string; kind: string | null; scope: string | null; url: string };
+    scope: string | null;
+    doc_number: string | null;
+    doc_url: string | null;
+    issued_at: string | null;
+    expires_at: string | null;
+  }[];
   restrictions: string[];
   export_control: {
     class: string;
@@ -300,12 +316,25 @@ export function publicLifecycleState(src: {
   return "ACTIVE";
 }
 
+export type AttestationForApi = {
+  block: string;
+  state: string;
+  expert: { id: string; name: string; kind: string | null; scope: string | null };
+  scope: string | null;
+  docNumber: string | null;
+  docUrl: string | null;
+  issuedAt: Date | null;
+  expiresAt: Date | null;
+};
+
 export function publicProductView(input: {
   product: ProductSource;
   offers: readonly OfferSource[];
   rating: { average: number; count: number } | null;
   origin: string;
   locale: string;
+  /** Подтверждения экспертов (слайс FD): считает состояние вызывающий, тем же правилом. */
+  attestations?: readonly AttestationForApi[];
 }): PublicProduct {
   const { product: p, origin, locale } = input;
   const recall = p.recalls[0] ?? null;
@@ -336,6 +365,22 @@ export function publicProductView(input: {
     brand_website: safeHttpUrl(p.brandWebsite),
     socials: asProductSocials(p.socials),
     size_chart: publicSizeChart(p.sizeChart),
+    attestations: (input.attestations ?? []).map((a) => ({
+      block: a.block,
+      state: a.state,
+      expert: {
+        id: a.expert.id,
+        name: a.expert.name,
+        kind: a.expert.kind,
+        scope: a.expert.scope,
+        url: `${origin}/${locale}/companies/${a.expert.id}`,
+      },
+      scope: a.scope,
+      doc_number: a.docNumber,
+      doc_url: a.docUrl,
+      issued_at: a.issuedAt ? a.issuedAt.toISOString() : null,
+      expires_at: a.expiresAt ? a.expiresAt.toISOString() : null,
+    })),
     restrictions: p.restrictions,
     export_control: {
       class: p.exportClass,

@@ -1258,6 +1258,50 @@
       },
       "strikes": {
         "over": "Jetzt unter Aufsicht — Objekte: {count} (Pässe: {products}, Punkte: {points}). Zeitraum: {days} Tage. Das Aussetzen des Unternehmens ist eine menschliche Entscheidung; die Plattform macht das niemals per Timer."
+      },
+      "expert": {
+        "title": "Experte / Prüfer",
+        "summaryYes": "Verifiziert als: {kind}",
+        "summaryNo": "Keine Expertenkennzeichnung",
+        "hint": "Das Zeichen ermöglicht diesem Unternehmen, Bestätigungen auf Blöcken der Pässe anderer Unternehmen zu signieren; eine Live-Bestätigung hebt einen Pass auf L4. Trientes gibt die Art der Organisation an, daher das Zeichen nur gegen Akkreditierungsunterlagen vergeben.",
+        "none": "Dieses Unternehmen hat keine Expertenkennzeichnung.",
+        "currentLine": "Verifiziert als {kind}, Experte seit {since}.",
+        "kindLabel": "Art der Organisation",
+        "scopeLabel": "Geltungsbereich, in den eigenen Worten des Unternehmens",
+        "scopePlaceholder": "Zum Beispiel: Lebensmittelsicherheit und Kennzeichnung",
+        "scopeHint": "Wird Käufern neben der Bestätigung angezeigt. Trientes prüft den Umfang nicht — es gibt kein Register der Kompetenzen.",
+        "noteLabel": "Interne Notiz",
+        "noteHint": "Auf welcher Grundlage die Kennzeichnung vergeben wurde. Wird außerhalb des Adminbereichs nie angezeigt.",
+        "grant": "Expertenkennzeichnung vergeben",
+        "update": "Speichern",
+        "saved": "Gespeichert.",
+        "revoke": "Kennzeichnung widerrufen",
+        "revokePlaceholder": "Grund für den Widerruf",
+        "revokeHint": "Von diesem Unternehmen bereits unterzeichnete Bestätigungen zählen ab sofort nicht mehr; ihre Einträge bleiben — wer wann vertraut wurde, ist eine Tatsache.",
+        "revoked": "Die Kennzeichnung wurde widerrufen.",
+        "kind": {
+          "LAB": "Labor",
+          "CERTIFIER": "Zertifizierungsstelle",
+          "ASSOCIATION": "Verband"
+        },
+        "kindHint": {
+          "LAB": "Testet und misst, stellt Prüfberichte aus",
+          "CERTIFIER": "Stellt Zertifikate und Konformitätserklärungen aus",
+          "ASSOCIATION": "Branchenverband, der für seine Mitglieder bürgt"
+        },
+        "errors": {
+          "kind_invalid": "Wählen Sie die Art der Organisation.",
+          "scope_too_long": "Der Geltungsbereich ist zu lang.",
+          "note_too_long": "Die Notiz ist zu lang.",
+          "kyb_required": "Das Unternehmen hat KYB nicht bestanden: Ein Expertensiegel ohne verifizierte juristische Person wäre eine Unterschrift von niemandem.",
+          "listing_required": "Das Unternehmen ist noch nicht gelistet.",
+          "not_found": "Unternehmen nicht gefunden.",
+          "not_expert": "Dieses Unternehmen hat kein Expertensiegel.",
+          "reason_required": "Geben Sie den Grund kurz an.",
+          "forbidden": "Nur der Plattforminhaber kann das Expertensiegel vergeben.",
+          "unauth": "Anmelden.",
+          "failed": "Konnte nicht gespeichert werden."
+        }
       }
     },
     "points": {
@@ -2073,7 +2117,8 @@
       "passes": "Pässe",
       "reviews": "Bewertungen und Fragen",
       "priceRequests": "Preisanfragen",
-      "policies": "Pass-Richtlinien"
+      "policies": "Pass-Richtlinien",
+      "attestations": "Expertenbestätigungen"
     },
     "tileUnit": {
       "points": "{count} auf der Karte",
@@ -2099,7 +2144,8 @@
       "passes": "aktiv",
       "reviews": "Bewertungen",
       "priceRequests": "offen",
-      "policies": "{count} Vorlagen"
+      "policies": "{count} Vorlagen",
+      "attestations": "Anfragen: {count}"
     },
     "tileEmpty": "noch nichts",
     "tileBadge": {
@@ -4200,6 +4246,22 @@
       "owner_assigned": {
         "subject": "Pass „{name}“: Ein Markeninhaber hat ihn übernommen",
         "body": "Der Pass „{name}“ ({number}) gehört jetzt diesem Unternehmen: {actor}. Die Marke hat ihre Domain per Schreiben bestätigt, und ein Moderator hat den Pass übertragen. Ihr Angebot und Ihr Preis bleiben wie sie sind; von nun an gehen Ihre Bearbeitungen am Pass als Vorschläge an den Inhaber."
+      },
+      "attestation_requested": {
+        "subject": "Ein Verkäufer bittet Sie, einen Pass zu bestätigen: {name}",
+        "body": "{name} (Pass {number}) — ein Verkäufer bittet Ihr Unternehmen, einen seiner Blöcke zu bestätigen. Öffnen Sie die Anfragen, um zu unterschreiben oder abzulehnen."
+      },
+      "attestation_issued": {
+        "subject": "Ein Experte hat Ihren Pass bestätigt: {name}",
+        "body": "{name} (Pass {number}) — der Experte hat eine Bestätigung unterschrieben. Der Pass zeigt nun das Abzeichen “Von einem Experten geprüft”."
+      },
+      "attestation_declined": {
+        "subject": "Ein Experte hat die Bestätigung abgelehnt: {name}",
+        "body": "{name} (Pass {number}) — der Experte hat deine Anfrage abgelehnt und einen Grund hinterlassen. Öffne den Pass, um ihn zu lesen."
+      },
+      "attestation_revoked": {
+        "subject": "Ein Experte hat eine Bestätigung zurückgezogen: {name}",
+        "body": "{name} (Pass {number}) — der Experte hat die Bestätigung zurückgezogen. Sie zählt nicht mehr zum Pass-Level."
       }
     },
     "classes": {
@@ -4680,7 +4742,7 @@
         "4": "Verifiziert"
       },
       "next": "um L{level} zu erreichen, benötigen Sie noch",
-      "l4Note": "L4 wird durch eine unterschriebene Bescheinigung eines Experten oder Labors vergeben. Bescheinigungen werden auf der Plattform noch nicht ausgestellt"
+      "l4Note": "L4 wird durch eine Live-Bestätigung eines Experten vergeben — eines von Trientes verifizierten Labors, einer Zertifizierungsstelle oder eines Verbands. Der Inhaber des Passes beantragt sie; der Experte unterzeichnet sie."
     },
     "levelMissing": {
       "name": "einen Namen",
@@ -4690,7 +4752,7 @@
       "origin": "der Hersteller: Entweder die Marke hat den Pass übernommen oder ihr Name ist angegeben",
       "document": "mindestens ein Dokument: ein Zertifikat, eine Erklärung oder eine Anleitung",
       "usageRules": "Nutzungsregeln: Lagerung, Pflege, Kontraindikationen",
-      "attestation": "eine Expertenbescheinigung"
+      "attestation": "eine Bestätigung eines verifizierten Experten"
     },
     "attr": {
       "abv": "Alkoholgehalt",
@@ -5213,6 +5275,18 @@
       "noColumn": "Der Verkäufer hat keine Größen für Ihr Land angegeben.",
       "marked": "Die Spalte für Ihr Land ist markiert.",
       "pickCountry": "Wählen Sie unten Ihr Land aus, und wir markieren Ihre Spalte."
+    },
+    "attest": {
+      "badge": "Von einem Experten geprüft",
+      "heading": "Expertenbestätigungen",
+      "checked": "Geprüft: {block}",
+      "docNumber": "Bericht-Nr. {value}",
+      "docLink": "Wo der Bericht verifiziert werden kann",
+      "issuedAt": "Unterzeichnet am {date}",
+      "until": "gültig bis {date}",
+      "expiredOn": "abgelaufen am {date}",
+      "staleHint": "Der Verkäufer hat diesen Block nach der Prüfung bearbeitet — der Experte hat die frühere Version bestätigt.",
+      "footer": "Eine Bestätigung ist die eigene Aussage des Experten zu den Daten dieses Passes. Trientes überprüft, wer der Experte ist, nicht den Inhalt des Berichts."
     }
   },
   "cabinetProducts": {
@@ -6433,7 +6507,51 @@
     },
     "addSizeRow": "Größe hinzufügen",
     "removeSizeRow": "Diese Größe entfernen",
-    "sizeRowsFull": "Eine Tabelle fasst bis zu {max} Größen."
+    "sizeRowsFull": "Eine Tabelle fasst bis zu {max} Größen.",
+    "attest": {
+      "heading": "Expertenbestätigungen",
+      "hint": "Bitten Sie ein von Trientes verifiziertes Labor, eine Zertifizierungsstelle oder einen Verband, einen Block dieses Passes zu bestätigen. Eine Live-Bestätigung stuft den Pass auf L4 hoch.",
+      "empty": "Noch keine Bestätigungen.",
+      "askOpen": "Experten anfragen",
+      "searchLabel": "Experte",
+      "searchPlaceholder": "Name des Labors oder der Stelle",
+      "search": "Suchen",
+      "noExperts": "Keine verifizierten Experten mit diesem Namen gefunden.",
+      "blockLabel": "Welcher Block soll bestätigt werden",
+      "noteLabel": "Worum Sie genau bitten",
+      "notePlaceholder": "Zum Beispiel: Zusammensetzung und Kennzeichnung bestätigen",
+      "ask": "Anfrage senden",
+      "close": "Schließen",
+      "asked": "Die Anfrage wurde an den Experten gesendet.",
+      "cancel": "Anfrage zurückziehen",
+      "onBlock": "Block: {block}",
+      "docNumber": "Bericht-Nr. {value}",
+      "docLink": "Wo der Bericht geprüft werden kann",
+      "issuedAt": "Unterzeichnet am {date}",
+      "expiresAt": "Gültig bis {date}",
+      "staleHint": "Sie haben diesen Block nach der Prüfung bearbeitet — bitten Sie den Experten, die neue Version zu bestätigen.",
+      "declinedReason": "Grund: {reason}",
+      "chainNote": "Die Signatur wird von Trientes protokolliert. Sie ist nicht in die Blockchain geschrieben: Das Projekt hat bisher noch keine einzige Transaktion gesendet.",
+      "errors": {
+        "expert_required": "Wählen Sie einen Experten aus der Liste.",
+        "block_invalid": "Wählen Sie einen Block des Passes.",
+        "not_found": "Der Pass oder die Anfrage ist nicht mehr vorhanden.",
+        "forbidden": "Sie haben in diesem Unternehmen keine Berechtigung, mit Pässen zu arbeiten.",
+        "not_steward": "Nur das Unternehmen, dem dieser Pass gehört, kann eine Bestätigung anfordern.",
+        "not_expert": "Dieses Unternehmen hat den Expertenstatus nicht mehr.",
+        "self_steward": "Ein Experte kann einen Pass, der ihm selbst gehört, nicht bestätigen.",
+        "self_seller": "Dieser Experte verkauft diesen Artikel — eine Signatur auf eigenen Waren ist keine Signatur.",
+        "self_member": "Dieser Experte bearbeitet diesen Pass als Beteiligter — eine Signatur an der eigenen Arbeit ist keine Signatur.",
+        "already_issued": "Dieser Experte hat diesen Block bereits bestätigt.",
+        "already_requested": "Dieser Experte wurde zu diesem Block bereits angefragt.",
+        "note_too_long": "Die Notiz ist zu lang.",
+        "too_many": "Dieser Pass hat bereits die maximale Anzahl aktiver Bestätigungen.",
+        "daily_limit": "Die heutigen Anfragen sind aufgebraucht — die nächsten können morgen gesendet werden.",
+        "not_pending": "Der Experte hat diese Anfrage bereits beantwortet.",
+        "unauth": "Anmelden.",
+        "failed": "Konnte nicht speichern."
+      }
+    }
   },
   "scanner": {
     "open": "Scannen",
@@ -7130,7 +7248,12 @@
       "ORDER_FROM_PASSPORT": "Von dem Hersteller über den Pass bestellt",
       "ORDER_CHANGES_PROPOSED": "Änderungen an einer Bestellung vorgeschlagen",
       "ORDER_CHANGES_ACCEPTED": "Die Änderungen des Lieferanten akzeptiert",
-      "ORDER_MESSAGE_SENT": "Über eine Bestellung geschrieben"
+      "ORDER_MESSAGE_SENT": "Über eine Bestellung geschrieben",
+      "ATTESTATION_REQUESTED": "Expertenbestätigung angefordert",
+      "ATTESTATION_CANCELLED": "Bestätigungsanfrage zurückgezogen",
+      "ATTESTATION_ISSUED": "Bestätigung unterzeichnet",
+      "ATTESTATION_DECLINED": "Bestätigung abgelehnt",
+      "ATTESTATION_REVOKED": "Bestätigung widerrufen"
     }
   },
   "cabinetTasks": {
@@ -10548,7 +10671,7 @@
     "subtitle": "Der weltweite Produktpass ist maschinenlesbar. Öffentliche Daten benötigen keinen Schlüssel; firmeneigene Daten werden mit einem im Firmenbereich ausgestellten Schlüssel gelesen.",
     "public": {
       "title": "Öffentliches Lesen — kein Schlüssel",
-      "body": "Suchen und lesen Sie Pässe: Name, Marke, Fotos, Attribute, Größentabelle, Dokumente, Garantie, Einschränkungen, Exportblock, Lebenszyklus, Varianten, durchschnittliche Bewertung und Live-Angebote mit Preisen und Standorten. Ein Pass kann über unseren Slug, über unsere ID oder über seinen Barcode angesprochen werden.",
+      "body": "Suche und lies Pässe: Name, Marke, Fotos, Attribute, Größentabelle, Dokumente, Garantie, Einschränkungen, Exportblock, Lebenszyklus, Varianten, durchschnittliche Bewertung, Expertenbestätigungen und Live-Angebote mit Preisen und Orten. Ein Pass kann über unseren slug, unsere id oder über seinen Barcode adressiert werden.",
       "limits": "Ratenlimit pro Adresse: {minute} Anfragen pro Minute und {hour} pro Stunde. Jede Antwort trägt x-ratelimit-* Header; eine Ablehnung trägt retry-after. Wenn unser Cache ausfällt, schließen wir nicht ab — Lesen funktioniert weiter.",
       "closed": "Was niemals öffentlich ist: genaue Bestandszahlen (das ist die eigene Angabe des Verkäufers und wir haben sie nicht verifiziert), Namen von Personen, Einkaufspreise, Kaufanfragen und Korrespondenz. Entwürfe, von unseren Moderatoren entfernte Pässe und mit einem anderen zusammengeführte Pässe sind überhaupt nicht auffindbar — die gleiche Regel, die sie aus dem Katalog ausblendet.",
       "socials": "Markenlinks (Website und Social-Seiten) kommen mit dem Pass und in schema.org `sameAs`: Das Netzwerk wird aus der Domain abgeleitet, daher behält ein unbekannter Host seinen eigenen Namen. Sie sind nur lesbar — der Pass selbst wird nicht über die API beschrieben.",
@@ -10890,5 +11013,76 @@
     "expiredLabel": "Abgelaufen am {date} — nicht drucken",
     "recalledLabel": "Vom Hersteller zurückgerufen — nicht drucken",
     "noExpiry": "Kein Mindesthaltbarkeitsdatum"
+  },
+  "attest": {
+    "title": "Bestätigungsanfragen",
+    "subtitle": "Trientes hat Ihr Unternehmen verifiziert als: {kind}. Verkäufer bitten Sie, Blöcke ihrer Pässe zu bestätigen.",
+    "scopeLine": "Ihr angegebener Umfang: {scope}",
+    "waiting": "Warten auf Ihre Antwort: {count}",
+    "chainNote": "Ihre Signatur wird von Trientes aufgezeichnet. Sie wird nicht in die Blockchain geschrieben: Das Projekt hat noch keine einzige Transaktion gesendet.",
+    "empty": "Niemand hat Sie bisher um eine Bestätigung gebeten.",
+    "state": {
+      "requested": "Wartet auf Expertin/Experten",
+      "declined": "Von Expertin/Experten abgelehnt",
+      "revoked": "Von Expertin/Experten zurückgezogen",
+      "unverified": "Experte nicht mehr von Trientes verifiziert",
+      "expired": "Zertifikat abgelaufen",
+      "stale": "Pass nach der Prüfung geändert",
+      "live": "Bestätigt"
+    },
+    "kind": {
+      "LAB": "Labor",
+      "CERTIFIER": "Zertifizierungsstelle",
+      "ASSOCIATION": "Verband"
+    },
+    "row": {
+      "block": "Block: {block}",
+      "asker": "Angefragt von: {name}",
+      "note": "Anfrage: {note}",
+      "docNumber": "Bericht Nr. {value}",
+      "docLink": "Wo der Bericht verifiziert werden kann",
+      "issuedAt": "Unterzeichnet am {date}",
+      "expiresAt": "Gültig bis {date}",
+      "staleHint": "Der Verkäufer hat diesen Block nach Ihrer Prüfung bearbeitet — Ihre Bestätigung zählt nicht mehr für die Stufe.",
+      "declined": "Sie haben abgelehnt: {reason}",
+      "revoked": "Sie haben sie zurückgezogen: {reason}"
+    },
+    "actions": {
+      "issue": "Bestätigen",
+      "decline": "Ablehnen",
+      "revoke": "Bestätigung zurückziehen"
+    },
+    "form": {
+      "scope": "Was Sie geprüft haben",
+      "scopePlaceholder": "Zum Beispiel: Zusammensetzung und Kennzeichnung gemäß Prüfbericht",
+      "docNumber": "Berichtsnummer",
+      "docNumberPlaceholder": "Zum Beispiel: 2026/4471-TR",
+      "docUrl": "Wo der Bericht verifiziert werden kann",
+      "docHint": "Geben Sie die Berichtsnummer, den Link dazu oder beides an — mindestens eines ist erforderlich: Eine Bestätigung ohne Verweis auf das Dokument kann niemand überprüfen.",
+      "expiresAt": "Gültig bis (optional)",
+      "declineReason": "Warum Sie ablehnen — der Verkäufer wird dies lesen",
+      "revokeReason": "Warum Sie sie zurückziehen — der Verkäufer wird dies lesen",
+      "confirmIssue": "Bestätigung unterschreiben",
+      "confirmDecline": "Mit diesem Grund ablehnen",
+      "confirmRevoke": "Mit diesem Grund zurückziehen",
+      "close": "Schließen"
+    },
+    "errors": {
+      "owner_only": "Nur der Inhaber des Unternehmens kann eine Bestätigung unterschreiben.",
+      "not_expert": "Ihr Unternehmen hat das Expertenabzeichen nicht mehr.",
+      "not_found": "Die Anfrage ist nicht mehr vorhanden.",
+      "not_pending": "Sie haben diese Anfrage bereits beantwortet.",
+      "not_issued": "Es gibt keine aktive Bestätigung zum Zurückziehen.",
+      "block_invalid": "Unbekannter Block des Passes.",
+      "scope_too_long": "Die Beschreibung dessen, was Sie geprüft haben, ist zu lang.",
+      "doc_required": "Geben Sie die Berichtsnummer oder einen Link dazu an.",
+      "doc_number_invalid": "Prüfen Sie die Berichtsnummer: 2 bis 40 Zeichen, keine Links.",
+      "doc_url_invalid": "Der Link muss eine vollständige https-Adresse sein.",
+      "expires_invalid": "Prüfen Sie das Datum.",
+      "expires_past": "Das Datum liegt in der Vergangenheit.",
+      "reason_required": "Geben Sie den Grund kurz an.",
+      "unauth": "Melden Sie sich an.",
+      "failed": "Konnte nicht gespeichert werden."
+    }
   }
 }

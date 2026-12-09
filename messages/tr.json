@@ -1258,6 +1258,50 @@
       },
       "strikes": {
         "over": "Bu şirkete ait {count} nesne şu anda denetim altında ({products} pasaport, {points} puan, son {days} gün içinde kaldırıldı). Şirketi askıya alma insan kararına bağlıdır — platform bunu zamanlayıcıyla yapmaz"
+      },
+      "expert": {
+        "title": "Uzman / doğrulayıcı",
+        "summaryYes": "Şu olarak doğrulandı: {kind}",
+        "summaryNo": "Uzman işareti yok",
+        "hint": "Bu işaret, bu şirketin diğer şirketlerin pasaport blokları üzerinde onaylar imzalamasını sağlar; canlı bir onay bir pasaportu L4'e yükseltir. Trientes kuruluş türünü belirtir, bu yüzden işareti yalnızca akreditasyon belgelerine dayanarak verin.",
+        "none": "Bu şirketin uzman işareti yok.",
+        "currentLine": "{kind} olarak doğrulandı, {since} tarihinden beri uzman.",
+        "kindLabel": "Kuruluş türü",
+        "scopeLabel": "Kapsam, şirketin kendi ifadeleriyle",
+        "scopePlaceholder": "Örneğin: gıda güvenliği ve etiketleme",
+        "scopeHint": "Onayın yanında alıcılara gösterilir. Trientes kapsamı kontrol etmez — yetkinliklerin bir sicili yoktur.",
+        "noteLabel": "Dahili not",
+        "noteHint": "İşaretin hangi gerekçeyle verildiği. Yönetici dışında hiçbir yerde gösterilmez.",
+        "grant": "Uzman işaretini ver",
+        "update": "Kaydet",
+        "saved": "Kaydedildi.",
+        "revoke": "İşareti geri al",
+        "revokePlaceholder": "Geri alma nedeni",
+        "revokeHint": "Bu şirket tarafından daha önce imzalanmış onaylar hemen sayılmaktan çıkar; kayıtları kalır — kime ve ne zaman güvenildiği bir olgudur.",
+        "revoked": "İşaret geri alındı.",
+        "kind": {
+          "LAB": "Laboratuvar",
+          "CERTIFIER": "Sertifikasyon kurumu",
+          "ASSOCIATION": "Birlik"
+        },
+        "kindHint": {
+          "LAB": "Testler ve ölçümler yapar, test raporları düzenler",
+          "CERTIFIER": "Sertifikalar ve uygunluk beyanları düzenler",
+          "ASSOCIATION": "Üyelerine kefil olan sektör kuruluşu"
+        },
+        "errors": {
+          "kind_invalid": "Kuruluş türünü seçin.",
+          "scope_too_long": "Kapsam çok uzun.",
+          "note_too_long": "Not çok uzun.",
+          "kyb_required": "Şirket KYB'den geçmedi: doğrulanmış bir tüzel kişilik olmadan uzman işareti, hiç kimsenin imzası olurdu.",
+          "listing_required": "Şirket henüz listelenmedi.",
+          "not_found": "Şirket bulunamadı.",
+          "not_expert": "Bu şirketin uzman işareti yok.",
+          "reason_required": "Kısaca nedeni belirtin.",
+          "forbidden": "Uzman işaretini yalnızca platform sahibi verebilir.",
+          "unauth": "Oturum açın.",
+          "failed": "Kaydedilemedi."
+        }
       }
     },
     "points": {
@@ -2073,7 +2117,8 @@
       "passes": "Geçişler",
       "reviews": "İncelemeler ve sorular",
       "priceRequests": "Fiyat talepleri",
-      "policies": "Pasaport politikaları"
+      "policies": "Pasaport politikaları",
+      "attestations": "Uzman onayları"
     },
     "tileUnit": {
       "points": "{count} haritada",
@@ -2099,7 +2144,8 @@
       "passes": "aktif",
       "reviews": "inceleme",
       "priceRequests": "açık",
-      "policies": "{count} şablon"
+      "policies": "{count} şablon",
+      "attestations": "istekler: {count}"
     },
     "tileEmpty": "henüz bir şey yok",
     "tileBadge": {
@@ -4200,6 +4246,22 @@
       "owner_assigned": {
         "subject": "Pasaport “{name}”: bir marka sahibi devraldı",
         "body": "“{name}” ({number}) pasaportu artık şu şirkete ait: {actor}. Marka, alan adını mektupla doğruladı ve bir moderatör pasaportu devretti. Teklifiniz ve fiyatınız olduğu gibi kalır; bundan sonra pasaport üzerindeki düzenlemeleriniz sahibine öneri olarak gidecek."
+      },
+      "attestation_requested": {
+        "subject": "Bir satıcı sizden bir pasaportu doğrulamanızı istiyor: {name}",
+        "body": "{name} (pasaport {number}) — bir satıcı şirketinizden onun bloklarından birini doğrulamanızı istiyor. İmzalamak veya reddetmek için istekleri açın."
+      },
+      "attestation_issued": {
+        "subject": "Bir uzman pasaportunuzu doğruladı: {name}",
+        "body": "{name} (pasaport {number}) — uzman bir onay imzaladı. Pasaport artık “Bir uzman tarafından kontrol edildi” rozetini gösteriyor."
+      },
+      "attestation_declined": {
+        "subject": "Bir uzman doğrulamayı reddetti: {name}",
+        "body": "{name} (pasaport {number}) — uzman isteğinizi reddetti ve bir gerekçe bıraktı. Okumak için pasaportu açın."
+      },
+      "attestation_revoked": {
+        "subject": "Bir uzman onayı geri çekti: {name}",
+        "body": "{name} (pasaport {number}) — uzman onayı geri çekti. Artık pasaport seviyesine katkıda bulunmuyor."
       }
     },
     "classes": {
@@ -4680,7 +4742,7 @@
         "4": "Doğrulanmış"
       },
       "next": "L{level} seviyesine ulaşmak için hâlâ ihtiyacınız var",
-      "l4Note": "L4, bir uzman veya laboratuvardan imzalı bir onay belgesi ile verilir. Onay belgeleri platformda henüz düzenlenmiyor"
+      "l4Note": "L4, Trientes tarafından doğrulanmış bir uzmanın — bir laboratuvar, belgelendirme kuruluşu veya dernek — canlı onayıyla verilir. Pasaportun sahibi bunu talep eder; uzman imzalar."
     },
     "levelMissing": {
       "name": "bir ad",
@@ -4690,7 +4752,7 @@
       "origin": "üretici: ya marka pasaportu devraldı ya da adı belirtilmiş",
       "document": "en az bir belge: bir sertifika, bir beyan veya bir kılavuz",
       "usageRules": "kullanım kuralları: depolama, bakım, kontrendikasyonlar",
-      "attestation": "bir uzman onay belgesi"
+      "attestation": "doğrulanmış bir uzmandan onay"
     },
     "attr": {
       "abv": "Hacmen alkol oranı",
@@ -5213,6 +5275,18 @@
       "noColumn": "Satıcı ülkeniz için bedenleri belirtmemiş.",
       "marked": "Ülkenize ait sütun işaretlendi.",
       "pickCountry": "Aşağıdan ülkenizi seçin, sütununuzu işaretleyeceğiz."
+    },
+    "attest": {
+      "badge": "Uzman tarafından kontrol edildi",
+      "heading": "Uzman onayları",
+      "checked": "Kontrol edildi: {block}",
+      "docNumber": "Rapor no {value}",
+      "docLink": "Raporu nerede doğrulayabilirsiniz",
+      "issuedAt": "İmzalandı {date}",
+      "until": "{date} tarihine kadar geçerli",
+      "expiredOn": "{date} tarihinde süresi doldu",
+      "staleHint": "Satıcı bu bloğu kontrolden sonra düzenledi — uzman önceki sürümü onayladı.",
+      "footer": "Bir onay, bu pasaportun verileri hakkında uzmanın kendi beyanıdır. Trientes uzmanın kim olduğunu doğrular, raporun içeriğini değil."
     }
   },
   "cabinetProducts": {
@@ -6433,7 +6507,51 @@
     },
     "addSizeRow": "Beden ekle",
     "removeSizeRow": "Bu bedeni kaldır",
-    "sizeRowsFull": "Bir tablo en fazla {max} beden içerir."
+    "sizeRowsFull": "Bir tablo en fazla {max} beden içerir.",
+    "attest": {
+      "heading": "Uzman onayları",
+      "hint": "Bu pasaportun bir bloğunu onaylaması için Trientes tarafından doğrulanmış bir laboratuvar, sertifikasyon kurumu veya dernekten talepte bulunun. Canlı bir onay pasaportu L4'e yükseltir.",
+      "empty": "Henüz onay yok.",
+      "askOpen": "Uzmandan iste",
+      "searchLabel": "Uzman",
+      "searchPlaceholder": "Laboratuvarın veya kurumun adı",
+      "search": "Bul",
+      "noExperts": "Bu adla doğrulanmış uzman bulunamadı.",
+      "blockLabel": "Hangi blok onaylanacak",
+      "noteLabel": "Tam olarak ne istediğiniz",
+      "notePlaceholder": "Örneğin: bileşimi ve etiketlemeyi doğrulayın",
+      "ask": "İsteği gönder",
+      "close": "Kapat",
+      "asked": "İstek uzmana gönderildi.",
+      "cancel": "İsteği geri çek",
+      "onBlock": "Blok: {block}",
+      "docNumber": "Rapor no {value}",
+      "docLink": "Raporu nerede doğrulayabilirsiniz",
+      "issuedAt": "İmzalandı {date}",
+      "expiresAt": "{date} tarihine kadar geçerli",
+      "staleHint": "Bu bloğu kontrolden sonra düzenlediniz — uzmandan yeni sürümü onaylamasını isteyin.",
+      "declinedReason": "Gerekçe: {reason}",
+      "chainNote": "İmza Trientes tarafından kaydedilir. Blockchain'e yazılmaz: proje henüz tek bir işlem bile göndermedi.",
+      "errors": {
+        "expert_required": "Listeden bir uzman seçin.",
+        "block_invalid": "Pasaportun bir bloğunu seçin.",
+        "not_found": "Pasaport veya istek artık yok.",
+        "forbidden": "Bu şirkette pasaportlarla çalışmaya yetkiniz yok.",
+        "not_steward": "Yalnızca bu pasaportun sahibi şirket onay isteyebilir.",
+        "not_expert": "Bu şirketin artık uzman rozeti yok.",
+        "self_steward": "Bir uzman, kendi sahip olduğu bir pasaportu onaylayamaz.",
+        "self_seller": "Bu uzman bu ürünü satıyor — kendi malınıza atılan imza imza değildir.",
+        "self_member": "Bu uzman bu pasaportu bir katılımcı olarak düzenliyor — kendi çalışmanıza atılan imza imza değildir.",
+        "already_issued": "Bu uzman bu bloğu zaten onayladı.",
+        "already_requested": "Bu uzmana bu blok hakkında zaten başvuruldu.",
+        "note_too_long": "Not çok uzun.",
+        "too_many": "Bu pasaportun zaten en fazla sayıda aktif onayı var.",
+        "daily_limit": "Bugünkü istekler tükendi — yenileri yarın gönderilebilir.",
+        "not_pending": "Uzman bu isteği zaten yanıtladı.",
+        "unauth": "Oturum açın.",
+        "failed": "Kaydedilemedi."
+      }
+    }
   },
   "scanner": {
     "open": "Tara",
@@ -7130,7 +7248,12 @@
       "ORDER_FROM_PASSPORT": "Pasaport üzerinden üreticiden sipariş verdi",
       "ORDER_CHANGES_PROPOSED": "Satın alma siparişine değişiklikler önerdi",
       "ORDER_CHANGES_ACCEPTED": "Tedarikçinin değişikliklerini kabul etti",
-      "ORDER_MESSAGE_SENT": "Satın alma siparişi hakkında yazdı"
+      "ORDER_MESSAGE_SENT": "Satın alma siparişi hakkında yazdı",
+      "ATTESTATION_REQUESTED": "Uzman onayı istendi",
+      "ATTESTATION_CANCELLED": "Onay isteği geri çekildi",
+      "ATTESTATION_ISSUED": "Onay imzalandı",
+      "ATTESTATION_DECLINED": "Onay reddedildi",
+      "ATTESTATION_REVOKED": "Onay geri çekildi"
     }
   },
   "cabinetTasks": {
@@ -10548,7 +10671,7 @@
     "subtitle": "Dünya ürün pasaportu makinelerce okunabilir. Genel veriler anahtar gerektirmez; şirketin kendi verileri panelinde verilen bir anahtarla okunur.",
     "public": {
       "title": "Herkese açık okuma — anahtar yok",
-      "body": "Pasaportları arayın ve okuyun: ad, marka, fotoğraflar, öznitelikler, belgeler, garanti, kısıtlamalar, ihracat engeli, yaşam döngüsü, varyantlar, ortalama puan ve fiyatlar ile konumları olan canlı teklifler. Bir pasaport, bizim slug’ımızla, id’mizle ya da barkodu ile adreslenebilir.",
+      "body": "Pasaportları arayın ve okuyun: ad, marka, fotoğraflar, özellikler, beden tablosu, belgeler, garanti, kısıtlamalar, ihracat engeli, yaşam döngüsü, varyantlar, orta lama puan, uzman onayları ve fiyatlar ve yerler içeren canlı teklifler. Bir pasaport, bizim slug'ımızla, id'mizle ya da kendi barkodu ile adreslenebilir.",
       "limits": "Adres başına hız limiti: dakikada {minute} ve saatte {hour} istek. Her yanıt x-ratelimit-* başlıkları taşır; bir ret yanıtı retry-after taşır. Önbelleğimiz çökerse kapıyı kilitlemeyiz — okuma çalışmaya devam eder.",
       "closed": "Asla herkese açık olmayanlar: kesin stok sayıları (bu satıcının kendi rakamıdır ve biz bunu doğrulamadık), kişilerin adları, satın alma fiyatları, satın alma talepleri ve yazışmalar. Taslaklar, moderatörlerimiz tarafından kaldırılmış pasaportlar ve başka birine birleştirilmiş pasaportlar hiç bulunmaz — onları katalogdan gizleyen aynı kural",
       "socials": "Marka bağlantıları (web sitesi ve sosyal sayfalar) pasaportla birlikte ve schema.org `sameAs` içinde gelir: ağ alan adından türetilir, bu yüzden bilinmeyen bir host kendi adını korur. Bunlar salt okunurdur — pasaportun kendisi API üzerinden yazılmaz.",
@@ -10890,5 +11013,76 @@
     "expiredLabel": "{date} tarihinde süresi doldu — yazdırmayın",
     "recalledLabel": "Üretici tarafından geri çağrıldı — yazdırmayın",
     "noExpiry": "Tavsiye edilen tüketim tarihi yok"
+  },
+  "attest": {
+    "title": "Onay talepleri",
+    "subtitle": "Trientes şirketinizi şu olarak doğruladı: {kind}. Satıcılar, pasaportlarının bloklarını onaylamanızı istiyor.",
+    "scopeLine": "Belirttiğiniz kapsam: {scope}",
+    "waiting": "Yanıtınızı bekliyor: {count}",
+    "chainNote": "İmzanız Trientes tarafından kaydedilir. Blockchain'e yazılmaz: proje henüz tek bir işlem bile göndermedi.",
+    "empty": "Henüz sizden bir onay istenmedi.",
+    "state": {
+      "requested": "Uzman bekleniyor",
+      "declined": "Uzman reddetti",
+      "revoked": "Uzman tarafından geri çekildi",
+      "unverified": "Uzman artık Trientes tarafından doğrulanmıyor",
+      "expired": "Sertifikanın süresi doldu",
+      "stale": "Kontrolden sonra pasaport değişti",
+      "live": "Onaylandı"
+    },
+    "kind": {
+      "LAB": "Laboratuvar",
+      "CERTIFIER": "Belgelendirme kuruluşu",
+      "ASSOCIATION": "Birlik"
+    },
+    "row": {
+      "block": "Blok: {block}",
+      "asker": "Talep eden: {name}",
+      "note": "Talep: {note}",
+      "docNumber": "Rapor no. {value}",
+      "docLink": "Raporun nerede doğrulanabileceği",
+      "issuedAt": "İmzalandı {date}",
+      "expiresAt": "{date} tarihine kadar geçerli",
+      "staleHint": "Satıcı, kontrolünüzden sonra bu bloğu düzenledi — onayınız artık seviye için sayılmıyor.",
+      "declined": "Reddettiniz: {reason}",
+      "revoked": "Geri çektiniz: {reason}"
+    },
+    "actions": {
+      "issue": "Onayla",
+      "decline": "Reddet",
+      "revoke": "Onayı geri çek"
+    },
+    "form": {
+      "scope": "Neyi kontrol ettiniz",
+      "scopePlaceholder": "Örneğin: test raporuna göre bileşim ve etiketleme",
+      "docNumber": "Rapor numarası",
+      "docNumberPlaceholder": "Örneğin: 2026/4471-TR",
+      "docUrl": "Raporun nerede doğrulanabileceği",
+      "docHint": "Rapor numarasını, rapora bağlantıyı veya her ikisini birden verin — en az biri gerekli: belgeye atıf olmadan yapılan bir onay kimse tarafından doğrulanamaz.",
+      "expiresAt": "Geçerlilik tarihi (opsiyonel)",
+      "declineReason": "Neden reddediyorsunuz — satıcı bunu okuyacak",
+      "revokeReason": "Neden geri çekiyorsunuz — satıcı bunu okuyacak",
+      "confirmIssue": "Onayı imzala",
+      "confirmDecline": "Bu nedenle reddet",
+      "confirmRevoke": "Bu nedenle geri çek",
+      "close": "Kapat"
+    },
+    "errors": {
+      "owner_only": "Yalnızca şirketin sahibi bir onayı imzalayabilir.",
+      "not_expert": "Şirketinizin artık uzman rozeti yok.",
+      "not_found": "İstek artık yok.",
+      "not_pending": "Bu isteği zaten yanıtladınız.",
+      "not_issued": "Geri çekilecek geçerli bir onay yok.",
+      "block_invalid": "Pasaportun bilinmeyen bloğu.",
+      "scope_too_long": "Ne kontrol ettiğinizin açıklaması çok uzun.",
+      "doc_required": "Rapor numarasını ya da rapora bir bağlantı verin.",
+      "doc_number_invalid": "Rapor numarasını kontrol edin: 2 ila 40 karakter, bağlantı yok.",
+      "doc_url_invalid": "Bağlantı tam bir https adresi olmalı.",
+      "expires_invalid": "Tarihi kontrol edin.",
+      "expires_past": "Tarih geçmişte.",
+      "reason_required": "Nedeni kısaca belirtin.",
+      "unauth": "Oturum açın.",
+      "failed": "Kaydedilemedi."
+    }
   }
 }

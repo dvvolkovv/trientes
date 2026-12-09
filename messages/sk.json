@@ -1258,6 +1258,50 @@
       },
       "strikes": {
         "over": "Aktuálne pod dohľadom — objekty: {count} (pasporty: {products}, miesta: {points}). Obdobie: {days} dní. Pozastavenie spoločnosti je ľudské rozhodnutie; platforma to nikdy nerobí na základe časovača."
+      },
+      "expert": {
+        "title": "Expert / overovateľ",
+        "summaryYes": "Overené ako: {kind}",
+        "summaryNo": "Žiadna expertná značka",
+        "hint": "Označenie umožní tejto spoločnosti podpisovať potvrdenia na blokoch pasov iných spoločností; živé potvrdenie zvýši pas na L4. Trientes uvádza druh organizácie, preto udeľte označenie iba na základe akreditačných dokumentov.",
+        "none": "Táto spoločnosť nemá expertnú značku.",
+        "currentLine": "Overené ako {kind}, expert od {since}.",
+        "kindLabel": "Druh organizácie",
+        "scopeLabel": "Rozsah, vlastnými slovami spoločnosti",
+        "scopePlaceholder": "Napríklad: bezpečnosť potravín a označovanie",
+        "scopeHint": "Zobrazuje sa kupujúcim pri potvrdení. Trientes neoveruje rozsah — register kompetencií neexistuje.",
+        "noteLabel": "Interná poznámka",
+        "noteHint": "Na akom základe bola značka udelená. Nikdy sa nezobrazuje mimo adminu.",
+        "grant": "Udeliť expertnú značku",
+        "update": "Uložiť",
+        "saved": "Uložené.",
+        "revoke": "Odobrať značku",
+        "revokePlaceholder": "Dôvod odobratia",
+        "revokeHint": "Potvrdenia už podpísané touto spoločnosťou sa okamžite prestanú započítavať; ich záznamy zostanú — komu sa dôverovalo a kedy, je fakt.",
+        "revoked": "Značka bola odobratá.",
+        "kind": {
+          "LAB": "Laboratórium",
+          "CERTIFIER": "Certifikačný orgán",
+          "ASSOCIATION": "Asociácia"
+        },
+        "kindHint": {
+          "LAB": "Testuje a meria, vydáva skúšobné protokoly",
+          "CERTIFIER": "Vydáva certifikáty a vyhlásenia o zhode",
+          "ASSOCIATION": "Odvetvová organizácia, ktorá sa zaručuje za svojich členov"
+        },
+        "errors": {
+          "kind_invalid": "Zvoľte typ organizácie.",
+          "scope_too_long": "Rozsah je príliš dlhý.",
+          "note_too_long": "Poznámka je príliš dlhá.",
+          "kyb_required": "Spoločnosť neprešla KYB: expertná značka bez overeného právneho subjektu by bola podpisom nikoho.",
+          "listing_required": "Spoločnosť ešte nie je zaradená.",
+          "not_found": "Spoločnosť sa nenašla.",
+          "not_expert": "Táto spoločnosť nemá expertnú značku.",
+          "reason_required": "Stručne uveďte dôvod.",
+          "forbidden": "Expertnú značku môže udeliť iba vlastník platformy.",
+          "unauth": "Prihláste sa.",
+          "failed": "Nepodarilo sa uložiť."
+        }
       }
     },
     "points": {
@@ -2073,7 +2117,8 @@
       "passes": "Preukazy",
       "reviews": "Recenzie a otázky",
       "priceRequests": "Žiadosti o cenu",
-      "policies": "Zásady pasu"
+      "policies": "Zásady pasu",
+      "attestations": "Odborné potvrdenia"
     },
     "tileUnit": {
       "points": "{count} na mape",
@@ -2099,7 +2144,8 @@
       "passes": "aktívne",
       "reviews": "recenzie",
       "priceRequests": "otvorené",
-      "policies": "{count} šablón"
+      "policies": "{count} šablón",
+      "attestations": "žiadosti: {count}"
     },
     "tileEmpty": "zatiaľ nič",
     "tileBadge": {
@@ -4200,6 +4246,22 @@
       "owner_assigned": {
         "subject": "Pas „{name}“: prevzal ho vlastník značky",
         "body": "Pas „{name}“ ({number}) teraz patrí tejto spoločnosti: {actor}. Značka potvrdila svoju doménu listom a moderátor pas odovzdal. Vaša ponuka a vaša cena zostávajú nezmenené; odteraz budú vaše úpravy pasu smerovať vlastníkovi ako návrhy."
+      },
+      "attestation_requested": {
+        "subject": "Obchodník vás žiada o potvrdenie pasu: {name}",
+        "body": "{name} (pas {number}) — obchodník žiada vašu spoločnosť o potvrdenie jedného z jeho blokov. Otvorte žiadosti a podpíšte alebo zamietnite."
+      },
+      "attestation_issued": {
+        "subject": "Odborník potvrdil váš pas: {name}",
+        "body": "{name} (pas {number}) — odborník podpísal potvrdenie. Pas teraz zobrazuje odznak „Skontrolované odborníkom“."
+      },
+      "attestation_declined": {
+        "subject": "Odborník odmietol potvrdiť: {name}",
+        "body": "{name} (pas {number}) — odborník zamietol vašu žiadosť a uviedol dôvod. Otvorte pas a prečítajte si ho."
+      },
+      "attestation_revoked": {
+        "subject": "Odborník stiahol potvrdenie: {name}",
+        "body": "{name} (pas {number}) — odborník stiahol potvrdenie. Už sa nezapočítava do úrovne pasu."
       }
     },
     "classes": {
@@ -4680,7 +4742,7 @@
         "4": "Overený"
       },
       "next": "na dosiahnutie L{level} ešte potrebujete",
-      "l4Note": "Úroveň L4 sa udeľuje na základe podpísanej atestácie od experta alebo laboratória. Atestácie sa na platforme zatiaľ nevydávajú."
+      "l4Note": "Úroveň L4 sa udeľuje na základe živého potvrdenia od odborníka — laboratória, certifikačného orgánu alebo združenia overeného Trientes. Vlastník pasu oň požiada; odborník ho podpíše"
     },
     "levelMissing": {
       "name": "názov",
@@ -4690,7 +4752,7 @@
       "origin": "výrobcu: buď značka prevzala pas alebo je uvedený jej názov",
       "document": "aspoň jeden dokument: certifikát, vyhlásenie alebo návod",
       "usageRules": "pravidlá používania: skladovanie, starostlivosť, kontraindikácie",
-      "attestation": "odbornú atestáciu"
+      "attestation": "potvrdenie od overeného odborníka"
     },
     "attr": {
       "abv": "Obsah alkoholu",
@@ -5213,6 +5275,18 @@
       "noColumn": "Predajca neuviedol veľkosti pre vašu krajinu.",
       "marked": "Stĺpec pre vašu krajinu je označený.",
       "pickCountry": "Vyberte nižšie svoju krajinu a označíme váš stĺpec."
+    },
+    "attest": {
+      "badge": "Overené odborníkom",
+      "heading": "Potvrdenia odborníkov",
+      "checked": "Overené: {block}",
+      "docNumber": "Správa č. {value}",
+      "docLink": "Kde overiť správu",
+      "issuedAt": "Podpísané {date}",
+      "until": "platné do {date}",
+      "expiredOn": "platnosť vypršala {date}",
+      "staleHint": "Predajca upravil tento blok po kontrole — expert potvrdil skoršiu verziu.",
+      "footer": "Potvrdenie je vlastné vyhlásenie experta o údajoch tohto pasu. Trientes overuje, kto je expert, nie obsah správy."
     }
   },
   "cabinetProducts": {
@@ -6433,7 +6507,51 @@
     },
     "addSizeRow": "Pridať veľkosť",
     "removeSizeRow": "Odstrániť túto veľkosť",
-    "sizeRowsFull": "Tabuľka pojme najviac {max} veľkostí."
+    "sizeRowsFull": "Tabuľka pojme najviac {max} veľkostí.",
+    "attest": {
+      "heading": "Potvrdenia odborníkov",
+      "hint": "Požiadajte laboratórium, certifikačný orgán alebo asociáciu overenú Trientes o potvrdenie bloku tohto pasu. Živé potvrdenie posúva pas na L4.",
+      "empty": "Zatiaľ žiadne potvrdenia.",
+      "askOpen": "Požiadať odborníka",
+      "searchLabel": "Odborník",
+      "searchPlaceholder": "Názov laboratória alebo orgánu",
+      "search": "Nájsť",
+      "noExperts": "Pod týmto názvom sa nenašli žiadni overení odborníci.",
+      "blockLabel": "Ktorý blok potvrdiť",
+      "noteLabel": "Čo presne požadujete",
+      "notePlaceholder": "Napríklad: potvrďte zloženie a označovanie",
+      "ask": "Odoslať žiadosť",
+      "close": "Zavrieť",
+      "asked": "Žiadosť bola odoslaná odborníkovi.",
+      "cancel": "Stiahnuť žiadosť",
+      "onBlock": "Blok: {block}",
+      "docNumber": "Správa č. {value}",
+      "docLink": "Kde overiť správu",
+      "issuedAt": "Podpísané {date}",
+      "expiresAt": "Platné do {date}",
+      "staleHint": "Upravili ste tento blok po kontrole — požiadajte experta o potvrdenie novej verzie.",
+      "declinedReason": "Dôvod: {reason}",
+      "chainNote": "Podpis je zaznamenaný v Trientes. Nie je zapísaný do blockchainu: projekt zatiaľ neodoslal ani jednu transakciu.",
+      "errors": {
+        "expert_required": "Vyberte odborníka zo zoznamu.",
+        "block_invalid": "Vyberte blok pasu.",
+        "not_found": "Pas alebo žiadosť už neexistuje.",
+        "forbidden": "Nemáte právo pracovať s pasmi v tejto spoločnosti.",
+        "not_steward": "O potvrdenie môže požiadať iba spoločnosť, ktorá tento pas vlastní.",
+        "not_expert": "Táto spoločnosť už nemá označenie experta",
+        "self_steward": "Expert nemôže potvrdiť pas, ktorý sám vlastní",
+        "self_seller": "Tento expert predáva túto položku — podpis na vlastnom tovare nie je podpis",
+        "self_member": "Tento expert upravuje tento pas ako účastník — podpis na vlastnej práci nie je podpis",
+        "already_issued": "Tento expert už potvrdil tento blok",
+        "already_requested": "Tento expert už bol požiadaný ohľadom tohto bloku",
+        "note_too_long": "Poznámka je príliš dlhá",
+        "too_many": "Tento pas už má maximálny počet aktívnych potvrdení",
+        "daily_limit": "Dnešné žiadosti sú vyčerpané — ďalšie môžete poslať zajtra",
+        "not_pending": "Expert už na túto žiadosť odpovedal",
+        "unauth": "Prihláste sa",
+        "failed": "Nepodarilo sa uložiť"
+      }
+    }
   },
   "scanner": {
     "open": "Skenovať",
@@ -7130,7 +7248,12 @@
       "ORDER_FROM_PASSPORT": "Objednané od výrobcu cez pas",
       "ORDER_CHANGES_PROPOSED": "Navrhnuté zmeny nákupnej objednávky",
       "ORDER_CHANGES_ACCEPTED": "Prijaté zmeny od dodávateľa",
-      "ORDER_MESSAGE_SENT": "Odoslaná správa o nákupnej objednávke"
+      "ORDER_MESSAGE_SENT": "Odoslaná správa o nákupnej objednávke",
+      "ATTESTATION_REQUESTED": "Vyžiadané potvrdenie experta",
+      "ATTESTATION_CANCELLED": "Žiadosť o potvrdenie stiahnutá",
+      "ATTESTATION_ISSUED": "Potvrdenie podpísané",
+      "ATTESTATION_DECLINED": "Potvrdenie zamietnuté",
+      "ATTESTATION_REVOKED": "Potvrdenie stiahnuté"
     }
   },
   "cabinetTasks": {
@@ -10548,7 +10671,7 @@
     "subtitle": "Svetový produktový pas je strojovo čitateľný. Verejné dáta nepotrebujú kľúč; vlastné dáta spoločnosti sa čítajú kľúčom vydaným v jej profile.",
     "public": {
       "title": "Verejné čítanie — bez kľúča",
-      "body": "Vyhľadávajte a čítajte pasy: názov, značka, fotografie, atribúty, tabuľka veľkostí, dokumenty, záruka, obmedzenia, exportný blok, životný cyklus, varianty, priemerné hodnotenie a živé ponuky s cenami a miestami. Na pas možno odkazovať naším slugom, naším ID alebo jeho čiarovým kódom.",
+      "body": "Vyhľadávajte a čítajte pasy: názov, značka, fotografie, atribúty, tabuľka veľkostí, dokumenty, záruka, obmedzenia, exportný blok, životný cyklus, varianty, priemerné hodnotenie, potvrdenia odborníkov a živé ponuky s cenami a miestami. K pasu je možné pristupovať pomocou nášho slugu, nášho id alebo jeho čiarového kódu.",
       "limits": "Limit na adresu: {minute} požiadaviek za minútu a {hour} za hodinu. Každá odpoveď nesie hlavičky x-ratelimit-*; odmietnutie nesie retry-after. Ak naša cache vypadne, dvere nezamykáme — čítanie ďalej funguje.",
       "closed": "Čo nikdy nie je verejné: presné skladové počty (to je vlastný údaj predávajúceho a my sme ho neoverovali), mená ľudí, nákupné ceny, nákupné žiadosti a korešpondencia. Návrhy, pasy odstránené našimi moderátormi a pasy zlúčené do iného sa vôbec nezobrazujú — platí pre ne to isté pravidlo, ktoré ich skrýva z katalógu.",
       "socials": "Odkazy na značku (web a profily na sociálnych sieťach) sú súčasťou pasu a v schema.org `sameAs`: sieť sa odvodzuje z domény, takže neznámy hostiteľ si ponechá vlastné meno. Sú len na čítanie — samotný pas sa cez API nezapisuje.",
@@ -10890,5 +11013,76 @@
     "expiredLabel": "Platnosť uplynula {date} — netlačiť",
     "recalledLabel": "Stiahnuté výrobcom — netlačiť",
     "noExpiry": "Bez dátumu exspirácie"
+  },
+  "attest": {
+    "title": "Žiadosti o potvrdenie",
+    "subtitle": "Trientes overil vašu spoločnosť ako: {kind}. Predajcovia vás žiadajú, aby ste potvrdili bloky ich pasov.",
+    "scopeLine": "Vami uvedený rozsah: {scope}",
+    "waiting": "Čaká na vašu odpoveď: {count}",
+    "chainNote": "Váš podpis je zaznamenaný v Trientes. Nie je zapísaný do blockchainu: projekt zatiaľ neposlal ani jednu transakciu.",
+    "empty": "Zatiaľ vás nikto nepožiadal o potvrdenie.",
+    "state": {
+      "requested": "Čaká sa na experta",
+      "declined": "Expert zamietol",
+      "revoked": "Stiahnuté expertom",
+      "unverified": "Expert už nie je overený Trientes",
+      "expired": "Platnosť certifikátu vypršala",
+      "stale": "Pas zmenený po kontrole",
+      "live": "Potvrdené"
+    },
+    "kind": {
+      "LAB": "Laboratórium",
+      "CERTIFIER": "Certifikačný orgán",
+      "ASSOCIATION": "Asociácia"
+    },
+    "row": {
+      "block": "Blok: {block}",
+      "asker": "Žiadateľ: {name}",
+      "note": "Žiadosť: {note}",
+      "docNumber": "Správa č. {value}",
+      "docLink": "Kde overiť správu",
+      "issuedAt": "Podpísané {date}",
+      "expiresAt": "Platí do {date}",
+      "staleHint": "Predajca upravil tento blok po vašej kontrole — vaše potvrdenie sa už nezapočítava do úrovne.",
+      "declined": "Odmietli ste: {reason}",
+      "revoked": "Stiahli ste to: {reason}"
+    },
+    "actions": {
+      "issue": "Potvrdiť",
+      "decline": "Odmietnuť",
+      "revoke": "Stiahnuť potvrdenie"
+    },
+    "form": {
+      "scope": "Čo ste skontrolovali",
+      "scopePlaceholder": "Napríklad: zloženie a označenie v porovnaní s testovacou správou",
+      "docNumber": "Číslo správy",
+      "docNumberPlaceholder": "Napríklad: 2026/4471-TR",
+      "docUrl": "Kde možno správu overiť",
+      "docHint": "Uveďte číslo správy, odkaz na ňu alebo oboje — aspoň jedno je povinné: potvrdenie bez odkazu na dokument si nikto nemôže overiť.",
+      "expiresAt": "Platné do (voliteľné)",
+      "declineReason": "Prečo to odmietate — toto si prečíta predajca",
+      "revokeReason": "Prečo to sťahujete — toto si prečíta predajca",
+      "confirmIssue": "Podpísať potvrdenie",
+      "confirmDecline": "Odmietnuť s týmto dôvodom",
+      "confirmRevoke": "Stiahnuť s týmto dôvodom",
+      "close": "Zavrieť"
+    },
+    "errors": {
+      "owner_only": "Potvrdenie môže podpísať len vlastník spoločnosti.",
+      "not_expert": "Vaša spoločnosť už nemá značku experta.",
+      "not_found": "Žiadosť už neexistuje.",
+      "not_pending": "Na túto žiadosť ste už odpovedali.",
+      "not_issued": "Nie je žiadne aktívne potvrdenie na stiahnutie.",
+      "block_invalid": "Neznámy blok pasu.",
+      "scope_too_long": "Opis toho, čo ste skontrolovali, je príliš dlhý.",
+      "doc_required": "Uveďte číslo správy alebo odkaz na ňu.",
+      "doc_number_invalid": "Skontrolujte číslo správy: 2 až 40 znakov, bez odkazov.",
+      "doc_url_invalid": "Odkaz musí byť úplná adresa https.",
+      "expires_invalid": "Skontrolujte dátum.",
+      "expires_past": "Dátum je v minulosti.",
+      "reason_required": "Stručne uveďte dôvod.",
+      "unauth": "Prihláste sa.",
+      "failed": "Nepodarilo sa uložiť."
+    }
   }
 }

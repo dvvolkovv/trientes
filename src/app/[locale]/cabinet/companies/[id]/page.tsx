@@ -15,6 +15,7 @@ import { CabinetTile, TILE_GRID } from "@/components/cabinet/cabinet-tile";
 import { ADMIN_COLUMN } from "@/lib/admin-ui";
 import { parseChanges } from "@/lib/company-edit";
 import { visibleGroups, visibleTiles, GROUP_ICONS } from "@/lib/cabinet/company-nav";
+import { isExpertCompany } from "@/lib/products/attestation";
 import { visibleDashCards } from "@/lib/dashboard/cards";
 import { NOT_DELETED, LIVE_POINT } from "@/lib/soft-delete";
 import { CompanyDocsSection } from "@/components/business/company-docs-section";
@@ -100,7 +101,8 @@ export default async function CompanyManagementPage({
   // предпросмотра тоже: показывать то, чего никто снаружи не видит, значит обещать.
   const publicCard = editing ? null : await buildCompanyCard({ companyId: company.id, locale });
 
-  const gate = { permissions, isOwner };
+  // Плитка эксперта (слайс FD) видна только предприятию с живым признаком.
+  const gate = { permissions, isOwner, isExpert: isExpertCompany(company) };
   const groups = visibleGroups(gate);
   const dashCards = visibleDashCards(permissions);
   const counts = groups.length > 0 ? await countsFor(company.id, canSeeSection(permissions, "sales")) : null;

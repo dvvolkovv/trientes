@@ -245,6 +245,7 @@ export function ProductWizard({
     usage: v.usage,
     hasOrigin: Boolean(v.manufacturerName.trim() || v.brand.trim()),
     attributes: v.attributes,
+    // Новый паспорт подтверждений не имеет: эксперта просит стюард уже у заведённого.
     attestations: 0,
   });
 

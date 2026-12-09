@@ -47,6 +47,8 @@ import { CountryTermsManager } from "@/components/offers/country-terms-manager";
 import { ComplianceBlock } from "@/components/product/compliance-block";
 import { complianceForOffer } from "@/lib/country/read";
 import { LifecycleTools } from "@/components/product/lifecycle-tools";
+import { AttestationTools } from "@/components/product/attestation-tools";
+import { readProductAttestations, liveCount } from "@/lib/products/attestation-read";
 import { RecallSellerNotice } from "@/components/product/recall-seller-notice";
 import { canSellerClearHold } from "@/lib/products/lifecycle";
 import { readOwnLots, readRecalledLots } from "@/lib/products/recall-read";
@@ -298,6 +300,9 @@ export default async function CompanyProductEditor({
   // продавца — только то, что ему видно: своя действующая цена, цепочка её расчёта и
   // свои торги. Чужих индивидуальных договоров он не видит (так в ТЗ).
   const wholesaleRows = product && accessActor ? await readWholesaleRows(product.id) : [];
+  // Подтверждения экспертов (слайс FD, ТЗ WPP 5 и 6). Читаются у стюарда: просить вправе
+  // он, и список подписей показывается там же, где просьба.
+  const attestations = product ? await readProductAttestations(product.id) : [];
   const wholesaleRequests = product && accessActor ? await readProductRequests(product.id) : [];
   const buyerPrice =
     product && !accessActor && accessProduct
@@ -601,6 +606,9 @@ export default async function CompanyProductEditor({
           willPropose={gate === "revision"}
           memberBlocks={gate === "member" ? (membership?.blocks ?? []) : null}
           published={product ? product.publishedAt !== null : false}
+          /* Живые подтверждения экспертов (слайс FD): число приходит из базы, а не
+             считается на каждый набранный знак. */
+          attestations={liveCount(attestations)}
           aiCheck={
             storedAi
               ? {
@@ -931,6 +939,33 @@ export default async function CompanyProductEditor({
             expiresAt: l.expiresAt ? l.expiresAt.toISOString() : null,
           }))}
           actor="OWNER"
+        />
+      ) : null}
+
+      {/* Подтверждения экспертов (ТЗ WPP 5 «Подтверждения», слайс FD) — у **стюарда**:
+          просьба означает согласие хозяина на то, что имя эксперта встанет в его паспорт,
+          и самостоятельного подтверждения чужого паспорта нет вовсе. */}
+      {product && accessActor && canEditSection(permissions, "products") ? (
+        <AttestationTools
+          companyId={company.id}
+          productId={product.id}
+          locale={locale}
+          rows={attestations.map((a) => ({
+            id: a.id,
+            block: a.block,
+            state: a.state,
+            expertName: a.expert.name,
+            expertKind: a.expert.kind,
+            expertScope: a.expert.scope,
+            scope: a.scope,
+            docNumber: a.docNumber,
+            docUrl: a.docUrl,
+            issuedAt: a.issuedAt ? a.issuedAt.toISOString() : null,
+            expiresAt: a.expiresAt ? a.expiresAt.toISOString() : null,
+            note: a.note,
+            declineReason: a.declineReason,
+            mine: a.requestedByCompanyId === company.id,
+          }))}
         />
       ) : null}
 
