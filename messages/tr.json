@@ -7334,6 +7334,8 @@
       "CLASS_SLOTS_CREATED": "Dersler programa eklendi",
       "CLASS_SLOT_CANCELLED": "Ders iptal edildi",
       "CLASS_ATTENDANCE_MARKED": "Yoklama işaretlendi",
+      "CLASS_STUDENT_NOTE_SET": "Bir öğrenci hakkında özel not kaydedildi",
+      "CLASS_STUDENT_NOTE_CLEARED": "Bir öğrenci hakkında özel not kaldırıldı",
       "PRODUCT_VOICED": "Pasaport bölümü seslendirildi",
       "PRODUCT_AUDIO_SET": "Pasaport bölümüne kendi kaydı eklendi",
       "PRODUCT_AUDIO_REMOVED": "Pasaport bölümünün kaydı kaldırıldı",
@@ -9328,7 +9330,7 @@
     "cancel": "İptal",
     "unblock": "Görüşmeyi yeniden aç",
     "blockedByYou": "Bu görüşmeyi kapattınız: {reason}",
-    "blockedForYou": "Bu görüşmeyi uzman kapattı.",
+    "blockedForYou": "Diğer kişi bu konuşmayı kapattı.",
     "blockedMark": "kapalı",
     "role": {
       "SPECIALIST": "Burada uzmansınız",
@@ -9755,7 +9757,8 @@
         "wrong_product": "Bu kart başka bir ders içindir.",
         "not_active": "Kart aktif değil."
       },
-      "withPass": "Kartımı kullan ({pass})"
+      "withPass": "Kartımı kullan ({pass})",
+      "shareName": "Sınıfı yöneten kişiye adımı göster (@kullanıcıadım yerine)"
     },
     "ticket": {
       "title": "Ders bileti",
@@ -9911,6 +9914,19 @@
         "reason_required": "Bir neden belirtin.",
         "not_specialist": "Bunu yalnızca öğretmen yapabilir."
       }
+    },
+    "shareName": {
+      "on": "Bu sınıfı kim yönetiyorsa adınızı görür.",
+      "off": "Bu dersi kim yürütüyorsa yalnızca @username'inizi görür.",
+      "show": "Adımı göster",
+      "hide": "Adımı gizle",
+      "noName": "Profilinizin henüz bir adı yok, bu yüzden gösterilecek bir şey yok.",
+      "noNameLink": "Bir ad ekle",
+      "err": {
+        "unauth": "Lütfen yeniden oturum açın.",
+        "not_found": "Bu rezervasyonu bulamadık.",
+        "no_name": "Önce profilinize bir ad ekleyin."
+      }
     }
   },
   "cabinetClasses": {
@@ -10040,6 +10056,52 @@
         "reason_required": "Derslerin neden iptal edildiğini kısaca belirtin",
         "range_empty": "Bu döneme denk gelen yaklaşan ders yok",
         "too_many": "Bu döneme 100'den fazla ders denk geliyor — dönemi bölün"
+      }
+    },
+    "nameShared": "adı rızasıyla gösteriliyor",
+    "visits": "Burada katıldığı dersler: {count}",
+    "firstTime": "Sizinle ilk ders",
+    "byPass": "bir abonmanla karşılandı",
+    "note": {
+      "add": "Özel not ekle",
+      "edit": "Notu düzenle",
+      "save": "Notu kaydet",
+      "clear": "Notu kaldır",
+      "cancel": "İptal",
+      "placeholder": "Öğretmenin bilmesi gerekenler — bir sakatlık, seviye, tercih",
+      "privacy": "Öğrenci bu notu panelinde görmez, ancak kişisel veri dışa aktarımında talep edebilir.",
+      "by": "Özel not · son düzenleyen {who}",
+      "byUnknown": "Özel not",
+      "err": {
+        "unauth": "Lütfen yeniden oturum açın.",
+        "forbidden": "Bu dersi siz yürütmüyorsunuz.",
+        "not_found": "Bu rezervasyonu bulamadık.",
+        "note_required": "Önce notu yazın.",
+        "note_too_long": "Not çok uzun."
+      }
+    },
+    "writeStudent": {
+      "open": "Öğrenciye yaz",
+      "placeholder": "Bu dersle ilgili bir mesaj",
+      "hint": "Hangi ders hakkında yazdığınızı görecekler. Bu, aranızdaki özel bir sohbet.",
+      "send": "Gönder",
+      "cancel": "İptal",
+      "err": {
+        "unauth": "Lütfen yeniden oturum açın.",
+        "not_found": "Bu rezervasyonu bulamadık.",
+        "not_instructor": "Yalnızca bu derse atanmış öğretmen öğrenciye yazabilir.",
+        "booking_cancelled": "Bu rezervasyon iptal edildi.",
+        "slot_cancelled": "Bu ders iptal edildi.",
+        "window_closed": "Dersten bu yana 30 günden fazla geçti.",
+        "blocked": "Öğrenci bu sohbeti kapattı.",
+        "self_thread": "Bu, sizin kendi rezervasyonunuz.",
+        "profile_off": "Bu sohbet açık değil.",
+        "body_required": "Önce bir mesaj yaz.",
+        "body_too_long": "Mesaj çok uzun.",
+        "daily_limit": "Bugünün mesaj sınırına ulaştın.",
+        "unanswered_limit": "Yeniden yazmadan önce yanıt bekle.",
+        "reason_required": "Bir neden belirt.",
+        "not_specialist": "Bunu yalnızca öğretmen yapabilir."
       }
     }
   },

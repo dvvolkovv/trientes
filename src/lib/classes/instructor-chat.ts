@@ -49,3 +49,36 @@ export function instructorChatAllowed(
   if (!ctx.named) return { ok: false, reason: "not_named" };
   return { ok: true };
 }
+
+export type StudentChatReason =
+  | "not_instructor"
+  | "booking_cancelled"
+  | "slot_cancelled"
+  | "window_closed";
+
+/**
+ * Обратная дверь той же нитки (слайс FL): **преподаватель пишет своему ученику**.
+ *
+ * Инициировать вправе только **назначенный инструктор** этого занятия, а не любой
+ * носитель права `classes`: личная нитка это разговор двух людей, а у студии своя дверь —
+ * нитка с магазином (BQ, пометка «по занятию» FI).
+ *
+ * Окно то же, что у двери ученика (`INSTRUCTOR_CHAT_DAYS_AFTER`): второго числа рядом с
+ * первым не заводим, иначе у одного разговора два срока. Согласия на имя эта дверь не
+ * требует: писать можно и не зная имени.
+ */
+export function instructorToStudentAllowed(
+  booking: { status: string },
+  slot: { startsAt: Date; status: string; instructorUserId: string | null },
+  ctx: { userId: string; now?: Date },
+): { ok: true } | { ok: false; reason: StudentChatReason } {
+  if (!slot.instructorUserId || slot.instructorUserId !== ctx.userId) {
+    return { ok: false, reason: "not_instructor" };
+  }
+  if (booking.status === "CANCELLED") return { ok: false, reason: "booking_cancelled" };
+  if (slot.status !== "SCHEDULED") return { ok: false, reason: "slot_cancelled" };
+  const now = ctx.now ?? new Date();
+  const closesAt = slot.startsAt.getTime() + INSTRUCTOR_CHAT_DAYS_AFTER * 24 * 3600_000;
+  if (now.getTime() > closesAt) return { ok: false, reason: "window_closed" };
+  return { ok: true };
+}

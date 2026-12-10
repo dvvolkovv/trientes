@@ -7334,6 +7334,8 @@
       "CLASS_SLOTS_CREATED": "Hodiny pridané do rozvrhu",
       "CLASS_SLOT_CANCELLED": "Hodina zrušená",
       "CLASS_ATTENDANCE_MARKED": "Účasť označená",
+      "CLASS_STUDENT_NOTE_SET": "Súkromná poznámka o študentovi uložená",
+      "CLASS_STUDENT_NOTE_CLEARED": "Súkromná poznámka o študentovi odstránená",
       "PRODUCT_VOICED": "Kapitola pasu nahovorená",
       "PRODUCT_AUDIO_SET": "Kapitole pasu pripojená vlastná nahrávka",
       "PRODUCT_AUDIO_REMOVED": "Odstránená nahrávka kapitoly pasu",
@@ -9328,7 +9330,7 @@
     "cancel": "Zrušiť",
     "unblock": "Znova otvoriť konverzáciu",
     "blockedByYou": "Túto konverzáciu ste zatvorili: {reason}",
-    "blockedForYou": "Špecialista túto konverzáciu zatvoril.",
+    "blockedForYou": "Druhá strana ukončila túto konverzáciu.",
     "blockedMark": "zatvorené",
     "role": {
       "SPECIALIST": "Tu ste špecialista",
@@ -9755,7 +9757,8 @@
         "wrong_product": "Táto permanentka je pre iný kurz.",
         "not_active": "Permanentka nie je aktívna."
       },
-      "withPass": "Použiť moju permanentku ({pass})"
+      "withPass": "Použiť moju permanentku ({pass})",
+      "shareName": "Zobraziť moje meno tomu, kto vedie hodinu (namiesto môjho @username)"
     },
     "ticket": {
       "title": "Lístok na hodinu",
@@ -9911,6 +9914,19 @@
         "reason_required": "Uveďte dôvod.",
         "not_specialist": "To môže urobiť iba učiteľ."
       }
+    },
+    "shareName": {
+      "on": "Ten, kto vedie túto hodinu, vidí vaše meno.",
+      "off": "Ten, kto vedie túto hodinu, vidí len váš @username.",
+      "show": "Zobraziť moje meno",
+      "hide": "Skryť moje meno",
+      "noName": "Váš profil zatiaľ nemá meno, takže nie je čo zobraziť.",
+      "noNameLink": "Pridať meno",
+      "err": {
+        "unauth": "Prihláste sa znova.",
+        "not_found": "Túto rezerváciu sa nám nepodarilo nájsť.",
+        "no_name": "Najprv pridajte do svojho profilu meno."
+      }
     }
   },
   "cabinetClasses": {
@@ -10040,6 +10056,52 @@
         "reason_required": "Stručne uveďte, prečo sú hodiny zrušené",
         "range_empty": "Do tohto obdobia nespadajú žiadne nadchádzajúce hodiny",
         "too_many": "Spadá viac ako 100 hodín — rozdeľte obdobie"
+      }
+    },
+    "nameShared": "meno zobrazené s ich súhlasom",
+    "visits": "Tu absolvované hodiny: {count}",
+    "firstTime": "Prvá hodina s vami",
+    "byPass": "kryté permanentkou",
+    "note": {
+      "add": "Pridať súkromnú poznámku",
+      "edit": "Upraviť poznámku",
+      "save": "Uložiť poznámku",
+      "clear": "Odstrániť poznámku",
+      "cancel": "Zrušiť",
+      "placeholder": "Čo by mal učiteľ vedieť — zranenie, úroveň, preferencia",
+      "privacy": "Študent túto poznámku vo svojom profile nevidí, ale môže si ju vyžiadať v exporte osobných údajov.",
+      "by": "Súkromná poznámka · naposledy upravil(a) {who}",
+      "byUnknown": "Súkromná poznámka",
+      "err": {
+        "unauth": "Prihláste sa znova.",
+        "forbidden": "Túto hodinu nevediete.",
+        "not_found": "Túto rezerváciu sa nám nepodarilo nájsť.",
+        "note_required": "Najprv napíšte poznámku.",
+        "note_too_long": "Poznámka je príliš dlhá."
+      }
+    },
+    "writeStudent": {
+      "open": "Napísať študentovi",
+      "placeholder": "Správa o tejto hodine",
+      "hint": "Uvidia, o ktorej hodine píšete. Je to súkromná konverzácia medzi vami dvoma.",
+      "send": "Odoslať",
+      "cancel": "Zrušiť",
+      "err": {
+        "unauth": "Prihláste sa znova.",
+        "not_found": "Túto rezerváciu sa nepodarilo nájsť.",
+        "not_instructor": "Študentovi môže písať len učiteľ priradený k tejto hodine.",
+        "booking_cancelled": "Táto rezervácia je zrušená.",
+        "slot_cancelled": "Táto hodina je zrušená.",
+        "window_closed": "Od hodiny uplynulo viac ako 30 dní.",
+        "blocked": "Študent ukončil túto konverzáciu.",
+        "self_thread": "Toto je vaša vlastná rezervácia.",
+        "profile_off": "Táto konverzácia nie je otvorená.",
+        "body_required": "Najprv napíšte správu.",
+        "body_too_long": "Správa je príliš dlhá.",
+        "daily_limit": "Dosiahli ste dnešný limit správ.",
+        "unanswered_limit": "Pred ďalším písaním počkajte na odpoveď.",
+        "reason_required": "Uveďte dôvod.",
+        "not_specialist": "To môže urobiť len učiteľ."
       }
     }
   },

@@ -7334,6 +7334,8 @@
       "CLASS_SLOTS_CREATED": "スケジュールにクラスが追加されました",
       "CLASS_SLOT_CANCELLED": "クラスがキャンセルされました",
       "CLASS_ATTENDANCE_MARKED": "出席が記録されました",
+      "CLASS_STUDENT_NOTE_SET": "学生に関する非公開メモを保存しました",
+      "CLASS_STUDENT_NOTE_CLEARED": "学生に関する非公開メモを削除しました",
       "PRODUCT_VOICED": "パスポートの章を音声化",
       "PRODUCT_AUDIO_SET": "パスポートの章に自分の録音を添付",
       "PRODUCT_AUDIO_REMOVED": "パスポートの章の録音を削除",
@@ -9328,7 +9330,7 @@
     "cancel": "キャンセル",
     "unblock": "会話を再開する",
     "blockedByYou": "この会話を閉じました: {reason}",
-    "blockedForYou": "スペシャリストがこの会話を閉じました。",
+    "blockedForYou": "相手がこの会話を終了しました。",
     "blockedMark": "終了",
     "role": {
       "SPECIALIST": "ここではあなたがスペシャリストです",
@@ -9755,7 +9757,8 @@
         "wrong_product": "このパスは別のクラス用です.",
         "not_active": "そのパスは有効ではありません."
       },
-      "withPass": "自分のパスを使う ({pass})"
+      "withPass": "自分のパスを使う ({pass})",
+      "shareName": "クラスの主催者に（@username の代わりに）自分の名前を表示する"
     },
     "ticket": {
       "title": "クラスチケット",
@@ -9911,6 +9914,19 @@
         "reason_required": "理由を入力してください。",
         "not_specialist": "それができるのは講師だけです。"
       }
+    },
+    "shareName": {
+      "on": "このクラスの主催者にはあなたの名前が表示されます。",
+      "off": "このクラスの主催者には @username のみが表示されます。",
+      "show": "名前を表示",
+      "hide": "名前を非表示",
+      "noName": "プロフィールにまだ名前がないため、表示できるものがありません。",
+      "noNameLink": "名前を追加",
+      "err": {
+        "unauth": "もう一度サインインしてください。",
+        "not_found": "この予約が見つかりませんでした。",
+        "no_name": "まずプロフィールに名前を追加してください。"
+      }
     }
   },
   "cabinetClasses": {
@@ -10040,6 +10056,52 @@
         "reason_required": "クラスをキャンセルする理由を簡潔に記入してください",
         "range_empty": "この期間に該当する今後のクラスはありません",
         "too_many": "100件を超えるクラスが該当しています — 期間を分割してください"
+      }
+    },
+    "nameShared": "本人の同意により名前を表示",
+    "visits": "ここで受講したクラス: {count}",
+    "firstTime": "あなたとの初回クラス",
+    "byPass": "パス適用",
+    "note": {
+      "add": "非公開メモを追加",
+      "edit": "メモを編集",
+      "save": "メモを保存",
+      "clear": "メモを削除",
+      "cancel": "キャンセル",
+      "placeholder": "先生が知っておくべきこと—けが、レベル、好み",
+      "privacy": "このメモは学生のキャビネットには表示されませんが、個人データのエクスポートで請求できます。",
+      "by": "非公開メモ · 最終編集者 {who}",
+      "byUnknown": "非公開メモ",
+      "err": {
+        "unauth": "もう一度サインインしてください。",
+        "forbidden": "あなたはこのクラスの主催者ではありません。",
+        "not_found": "この予約が見つかりませんでした。",
+        "note_required": "先にメモを入力してください。",
+        "note_too_long": "メモが長すぎます。"
+      }
+    },
+    "writeStudent": {
+      "open": "学生にメッセージを書く",
+      "placeholder": "このクラスに関するメッセージ",
+      "hint": "どのクラスについて書いているかが相手に表示されます。これはあなたと相手だけの非公開の会話です。",
+      "send": "送信",
+      "cancel": "キャンセル",
+      "err": {
+        "unauth": "もう一度サインインしてください.",
+        "not_found": "この予約が見つかりませんでした。",
+        "not_instructor": "このクラスに割り当てられた講師のみが生徒にメッセージを送信できます。",
+        "booking_cancelled": "この予約はキャンセルされています。",
+        "slot_cancelled": "このクラスは中止されています。",
+        "window_closed": "クラスから30日以上が経過しています。",
+        "blocked": "生徒がこの会話を閉じました。",
+        "self_thread": "これはあなた自身の予約です。",
+        "profile_off": "この会話は開いていません。",
+        "body_required": "まずメッセージを書いてください。",
+        "body_too_long": "メッセージが長すぎます。",
+        "daily_limit": "本日のメッセージ上限に達しました。",
+        "unanswered_limit": "返信を待ってから再度送信してください。",
+        "reason_required": "理由を入力してください。",
+        "not_specialist": "それができるのは講師だけです。"
       }
     }
   },

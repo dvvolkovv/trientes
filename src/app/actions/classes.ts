@@ -27,6 +27,7 @@ import { offerAcceptable, waitlistAllowed, type WaitlistReason } from "@/lib/cla
 import { handoffSeat } from "@/lib/classes/handoff";
 import { rescheduleAllowed, rescheduleTargetAllowed, type RescheduleReason } from "@/lib/products/warranty";
 import { generateTicketToken, hashTicketToken, ticketUrl } from "@/lib/classes/ticket";
+import { nameShareable, validateStudentNote, type StudentNoteReason } from "@/lib/classes/roster";
 import { validateLive } from "@/lib/classes/live";
 import { AUTO_REVERT_REASONS, markAllowed, type MarkReason } from "@/lib/passes/rules";
 import { pickLocale } from "@/lib/locales";
@@ -396,6 +397,11 @@ export async function bookClassSlot(input: {
    * абонемент. Отмена записи возвращает посещение; неявка — нет: место держали.
    */
   passId?: string | null;
+  /**
+   * Согласие показать преподавателю **имя** вместо `@имени входа` (слайс FL). Opt-in:
+   * умолчание — нет. Отзывается всегда, своим переключателем у записи в кабинете.
+   */
+  shareName?: boolean;
 }): Promise<
   | { ok: true; ticket: string; passLeft?: number | null }
   | Fail<"slot_cancelled" | "slot_started" | "slot_full" | "already_booked" | "too_many" | MarkReason | "pass_not_found">
@@ -511,13 +517,21 @@ export async function bookClassSlot(input: {
             cancelledBySeller: false,
             markedAt: null,
             markedById: null,
+            // Согласие на имя — ответ этой записи: повторная запись после отмены
+            // спрашивает его заново, а не наследует прошлый выбор молча.
+            nameSharedAt: input.shareName ? new Date() : null,
           },
           select: { id: true },
         });
         bookingId = row.id;
       } else {
         const row = await tx.classBooking.create({
-          data: { slotId: slot.id, userId, ticketHash: hashTicketToken(token) },
+          data: {
+            slotId: slot.id,
+            userId,
+            ticketHash: hashTicketToken(token),
+            nameSharedAt: input.shareName ? new Date() : null,
+          },
           select: { id: true },
         });
         bookingId = row.id;
@@ -1229,4 +1243,130 @@ export async function acceptClassWaitlistOffer(input: {
   revalidatePath(`/product/${entry.slot.offer.product.slug}`);
   revalidatePath("/cabinet/classes");
   return { ok: true, ticket: token };
+}
+
+/**
+ * Показать или скрыть **своё имя** у записи (слайс FL, решение B2).
+ *
+ * Своё согласие человек отзывает всегда — это его данные, — а имя читается на момент
+ * показа, поэтому отзыв действует тем же запросом (правило FJ о согласиях DD). Чужая
+ * запись читается как несуществующая (правило DH).
+ */
+export async function setBookingNameSharing(
+  bookingIdRaw: unknown,
+  share: unknown,
+): Promise<{ ok: true; shared: boolean } | Fail<"no_name">> {
+  const userId = await viewer();
+  if (!userId) return { ok: false, reason: "unauth" };
+  const bookingId = typeof bookingIdRaw === "string" ? bookingIdRaw.trim() : "";
+  if (!bookingId) return { ok: false, reason: "not_found" };
+
+  const booking = await prisma.classBooking.findFirst({
+    where: { id: bookingId, userId },
+    select: { id: true, user: { select: { firstName: true, lastName: true, name: true } } },
+  });
+  if (!booking) return { ok: false, reason: "not_found" };
+  const wanted = share === true;
+  // Согласие показать то, чего нет, ничего не даёт: у записи без имени в профиле
+  // переключателя нет вовсе, а прямой вызов отвечает словами (правило BI).
+  if (wanted && !nameShareable(booking.user)) return { ok: false, reason: "no_name" };
+
+  await prisma.classBooking.update({
+    where: { id: booking.id },
+    data: { nameSharedAt: wanted ? new Date() : null },
+  });
+  revalidatePath("/", "layout");
+  return { ok: true, shared: wanted };
+}
+
+/**
+ * Приватная заметка студии об ученике (слайс FL). Правит тот, кто ведёт занятие:
+ * назначенный инструктор своего слота или носитель `classes: EDIT` — тот же гейт, что у
+ * отметки прихода. Строка одна на пару «предприятие × ученик» и правится.
+ *
+ * **Ученик её в кабинете не видит, но получает в выгрузке своих данных** (FG) — и это
+ * сказано на экране: приватных от самого человека данных о человеке не бывает.
+ */
+export async function setStudentNote(input: {
+  slotId: string;
+  studentUserId: string;
+  body: string;
+}): Promise<{ ok: true } | Fail<StudentNoteReason>> {
+  const booking = await prisma.classBooking.findUnique({
+    where: { slotId_userId: { slotId: input.slotId, userId: input.studentUserId } },
+    select: {
+      slot: {
+        select: {
+          id: true,
+          companyId: true,
+          pointId: true,
+          instructorUserId: true,
+          product: { select: { name: true } },
+        },
+      },
+      user: { select: { id: true, username: true } },
+    },
+  });
+  if (!booking) return { ok: false, reason: "not_found" };
+  const slot = booking.slot;
+  const g = await scheduleGate(slot.companyId);
+  if (!g.userId) return { ok: false, reason: "unauth" };
+  if (!g.company) return { ok: false, reason: "forbidden" };
+  if (!slotManagedBy(slot, { userId: g.userId, canEdit: g.canEdit })) return { ok: false, reason: "forbidden" };
+  if (!pointScopeAllows(g.scope, slot.pointId)) return { ok: false, reason: "forbidden" };
+
+  const check = validateStudentNote(typeof input.body === "string" ? input.body : "");
+  if (!check.ok) return { ok: false, reason: check.reason };
+
+  await prisma.classStudentNote.upsert({
+    where: { companyId_studentUserId: { companyId: slot.companyId, studentUserId: booking.user.id } },
+    create: {
+      companyId: slot.companyId,
+      studentUserId: booking.user.id,
+      body: check.body,
+      authorUserId: g.userId,
+    },
+    update: { body: check.body, authorUserId: g.userId },
+  });
+  await logCompanyAction({
+    companyId: slot.companyId,
+    actorUserId: g.userId,
+    action: "CLASS_STUDENT_NOTE_SET",
+    subject: `@${booking.user.username ?? "—"}`,
+  });
+  revalidatePath(`/cabinet/companies/${slot.companyId}/classes/${slot.id}`);
+  return { ok: true };
+}
+
+/** Убрать заметку — своей кнопкой: пустой текст отказывается, а не стирает (правило BW). */
+export async function clearStudentNote(input: {
+  slotId: string;
+  studentUserId: string;
+}): Promise<{ ok: true } | Fail<never>> {
+  const booking = await prisma.classBooking.findUnique({
+    where: { slotId_userId: { slotId: input.slotId, userId: input.studentUserId } },
+    select: {
+      slot: { select: { id: true, companyId: true, pointId: true, instructorUserId: true } },
+      user: { select: { id: true, username: true } },
+    },
+  });
+  if (!booking) return { ok: false, reason: "not_found" };
+  const slot = booking.slot;
+  const g = await scheduleGate(slot.companyId);
+  if (!g.userId) return { ok: false, reason: "unauth" };
+  if (!g.company) return { ok: false, reason: "forbidden" };
+  if (!slotManagedBy(slot, { userId: g.userId, canEdit: g.canEdit })) return { ok: false, reason: "forbidden" };
+  if (!pointScopeAllows(g.scope, slot.pointId)) return { ok: false, reason: "forbidden" };
+
+  await prisma.classStudentNote.deleteMany({
+    where: { companyId: slot.companyId, studentUserId: booking.user.id },
+  });
+  await logCompanyAction({
+    companyId: slot.companyId,
+    actorUserId: g.userId,
+    action: "CLASS_STUDENT_NOTE_CLEARED",
+    subject: `@${booking.user.username ?? "—"}`,
+  });
+  revalidatePath(`/cabinet/companies/${slot.companyId}/classes/${slot.id}`);
+  return { ok: true };
 }

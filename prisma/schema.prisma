@@ -147,6 +147,9 @@ model User {
   classMarks               ClassBooking[]           @relation("ClassBookingMarker")
   /// Очередь на освободившееся место (слайс EA).
   classWaitlist            ClassWaitlist[]          @relation("ClassWaitlistUser")
+  /// Заметки студии обо мне как ученике и мои заметки о чужих учениках (слайс FL).
+  studentNotesAboutMe      ClassStudentNote[]       @relation("ClassStudentNoteStudent")
+  studentNotesWritten      ClassStudentNote[]       @relation("ClassStudentNoteAuthor")
   passesHeld               Pass[]                   @relation("PassHolder")
   passesIssued             Pass[]                   @relation("PassIssuedBy")
   passVisitsMarked         PassVisit[]              @relation("PassVisitMarker")
@@ -1143,6 +1146,7 @@ model Company {
   memberInvites       CompanyMemberInvite[]
   serviceOrders       ServiceOrder[]
   classSlots          ClassSlot[]
+  studentNotes        ClassStudentNote[]    @relation("ClassStudentNoteCompany")
   legalName           String
   /// Публичные реквизиты (слайс BV): номер в торговом реестре и налоговый номер.
   /// Класс правки — документальный, вместе с `legalName`: номер регистрации это имя
@@ -1285,7 +1289,7 @@ model Company {
   productNotes       ProductNote[]         @relation("ProductNoteCompany")
   warehouses         Warehouse[]
   stockMovements     StockMovement[]
-  productLots        ProductLot[]             @relation("CompanyProductLots")
+  productLots        ProductLot[]          @relation("CompanyProductLots")
   productOffers      ProductOffer[]
   productImports     ProductImport[]
   recallsDeclared    ProductRecall[]       @relation("RecallCompany")
@@ -2468,15 +2472,15 @@ model DomainClaimInvite {
   tokenHash String @unique
   email     String
 
-  expiresAt    DateTime
-  acceptedAt   DateTime?
-  acceptedById String?
-  acceptedBy   User?     @relation("DomainClaimInviteAcceptor", fields: [acceptedById], references: [id], onDelete: SetNull)
+  expiresAt         DateTime
+  acceptedAt        DateTime?
+  acceptedById      String?
+  acceptedBy        User?     @relation("DomainClaimInviteAcceptor", fields: [acceptedById], references: [id], onDelete: SetNull)
   /// Паспорт товара достаётся предприятию, а не человеку: за содержание карточки
   /// мира отвечает лицо, прошедшее KYB (слайс FC).
   acceptedCompanyId String?
-  acceptedCompany   Company? @relation("DomainClaimInviteCompany", fields: [acceptedCompanyId], references: [id], onDelete: SetNull)
-  revokedAt    DateTime?
+  acceptedCompany   Company?  @relation("DomainClaimInviteCompany", fields: [acceptedCompanyId], references: [id], onDelete: SetNull)
+  revokedAt         DateTime?
 
   createdAt DateTime @default(now())
 
@@ -3370,14 +3374,14 @@ model ProductRecall {
   /// Партии или серии, как их называет производитель. Пусто при `scope = ALL`.
   /// **Производная строка для печати** (`batchCodes.join(", ")`), а не источник: у факта
   /// один автор (прецеденты `lotKey` EY и выводимого адреса BM). Печатается покупателю.
-  batches     String? @db.Text
+  batches     String?  @db.Text
   /// Коды отозванных партий — источник сопоставления (слайс EZ). Сравниваются с
   /// `ProductLot.code` **без учёта регистра**: код напечатан на упаковке, и это
   /// единственное общее между производителем и продавцом (правило CJ — опознаём по ключу).
   batchCodes  String[]
-  reason      String  @db.Text
+  reason      String   @db.Text
   /// Что делать покупателю: вернуть в магазин, прекратить использование, обменять.
-  instruction String  @db.Text
+  instruction String   @db.Text
 
   /// Сколько покупателей оповестили при объявлении — число, а не список: оповещение
   /// одноразовое, а список покупателей это уже CRM (CN).
@@ -3546,7 +3550,7 @@ model ProductLot {
   producedAt DateTime?
   /// Срок годности — дата, а не час: часового пояса у партии нет, и «до 18:00» означало бы
   /// неизвестно чей вечер (приём BF и BN). Хранится концом дня по UTC.
-  expiresAt DateTime?
+  expiresAt  DateTime?
 
   note String? @db.Text
 
@@ -3740,7 +3744,7 @@ model ProductOffer {
   /// Порог «мало осталось», в единицах предложения. Пусто — полосы «мало» нет вовсе, а не
   /// «мало это пять»: своего числа мы тут не выдумываем (правило BD). Видимость — только
   /// показ: кассу, фильтр карты и сверку остатков она не меняет.
-  stockLowQty Decimal? @db.Decimal(18, 3)
+  stockLowQty     Decimal?        @db.Decimal(18, 3)
 
   /// Ставка продавца, а не наша выплата: начисление появится вместе с эквайрингом.
   cashbackPercent Decimal? @db.Decimal(5, 2)
@@ -4781,9 +4785,9 @@ model SaleLine {
   /// Какая партия ушла (слайс EY). Строка чека — **одна** партия: два `lotId` означали бы,
   /// что покупатель не знает, что купил. Код и срок печатаются снимком рядом — партию
   /// могут архивировать, а чек неизменяем.
-  lotId   String?
-  lot     ProductLot? @relation(fields: [lotId], references: [id], onDelete: SetNull)
-  lotCode String?
+  lotId        String?
+  lot          ProductLot? @relation(fields: [lotId], references: [id], onDelete: SetNull)
+  lotCode      String?
   lotExpiresAt DateTime?
 
   @@index([saleId])
@@ -5300,10 +5304,14 @@ model SpecialistThread {
   specialistReadAt DateTime?
   customerReadAt   DateTime?
 
-  /// Блокировка — право специалиста; причина внутренняя, заказчик видит только
-  /// «специалист закрыл этот разговор».
-  blockedAt   DateTime?
-  blockReason String?
+  /// Блокировка. Закрыть нитку вправе **любая сторона** (слайс FL): с четвёртой дверью
+  /// разговор начинает и специалист, а дверь, которую адресат не может закрыть, — не
+  /// дверь, а право. Причина внутренняя: другая сторона видит только «собеседник закрыл
+  /// этот разговор» (дословно решение BQ). Пустая сторона у живых строк читается как
+  /// `SPECIALIST` — до слайса закрыть мог только он, и выдумывать ей значение нельзя.
+  blockedAt     DateTime?
+  blockedBySide SpecialistSide?
+  blockReason   String?
 
   createdAt     DateTime @default(now())
   lastMessageAt DateTime @default(now())
@@ -5660,11 +5668,11 @@ model ClassSlot {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  bookings   ClassBooking[]
+  bookings         ClassBooking[]
   /// Очередь на освободившееся место (слайс EA).
-  waitlist   ClassWaitlist[]
+  waitlist         ClassWaitlist[]
   /// Посещения, списанные с абонементов на этом занятии (слайс DJ).
-  passVisits PassVisit[]     @relation("PassVisitSlot")
+  passVisits       PassVisit[]       @relation("PassVisitSlot")
   /// Сообщения студии, помеченные этим занятием (слайс FI).
   customerMessages CustomerMessage[] @relation("CustomerMessageSlot")
 
@@ -5716,6 +5724,14 @@ model ClassBooking {
   /// нельзя, иначе место гуляет по расписанию и продавец не может планировать зал.
   movedFromSlotId String?
   movedAt         DateTime?
+
+  /// Согласие показать преподавателю **имя** вместо `@имени входа` (слайс FL, решение
+  /// B2 разбора от 10 декабря). Поле у записи, а не у человека: согласие относится к
+  /// этому занятию и этой студии, а глобальный выключатель означал бы «все студии мира
+  /// видят моё имя». Умолчание — нет (opt-in), читается **на момент показа** (правило
+  /// FJ о согласиях DD): отозвал — имя исчезло тем же запросом. Снимка имени не делаем:
+  /// снимок пережил бы отзыв согласия.
+  nameSharedAt DateTime?
 
   /// Напоминание о занятии отправлено (слайс DZ). Штамп на **записи**, а не на слоте:
   /// записавшийся за минуту до рассылки иначе не получил бы его вовсе. Один раз на запись
@@ -5790,6 +5806,40 @@ enum ClassWaitlistStatus {
   LEFT
   /// Удержание истекло: место ушло следующему или вернулось в слот.
   EXPIRED
+}
+
+/// Приватная заметка студии об ученике (слайс FL, решение B2 разбора от 10 декабря).
+///
+/// Строка одна на пару «предприятие × ученик» и **правится**: «берегите левое колено»
+/// относится к человеку, а не к одному занятию, а лента заметок была бы шестой лентой
+/// непрочитанного (разборы BP, BQ, DB, DN, ED, FF). След даёт журнал предприятия
+/// (`CLASS_STUDENT_NOTE_SET`) — кто и когда, как во всех прочих правках (приём AQ).
+///
+/// **Ученик не видит её в кабинете, но получает в выгрузке своих данных (FG)** — и это
+/// сказано преподавателю на экране: приватных от самого человека данных о человеке не
+/// бывает, Art. 15 даёт ему право их получить. Автор из выгрузки вырезан — чужая
+/// личность (приём `replyByUserId` в FJ).
+model ClassStudentNote {
+  id String @id @default(cuid())
+
+  companyId String
+  company   Company @relation("ClassStudentNoteCompany", fields: [companyId], references: [id], onDelete: Cascade)
+
+  /// Ученик. Удаление его учётной записи уносит заметку: это его персональные данные.
+  studentUserId String
+  student       User   @relation("ClassStudentNoteStudent", fields: [studentUserId], references: [id], onDelete: Cascade)
+
+  body String @db.Text
+
+  /// Автор последней правки снимается `SET NULL`: уборка AU уже упиралась в `RESTRICT`.
+  authorUserId String?
+  author       User?   @relation("ClassStudentNoteAuthor", fields: [authorUserId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([companyId, studentUserId])
+  @@index([studentUserId])
 }
 
 /// Абонемент (слайс DJ, ТЗ WPP 4 и 11). Выпускается продажей в кассе или рукой продавца,
@@ -7078,7 +7128,7 @@ model ProductAttestation {
   status AttestationStatus @default(REQUESTED)
 
   /// Что проверено — словами эксперта.
-  scope String?
+  scope     String?
   /// Номер заключения и адрес его публикации. Хотя бы одно обязательно: «мы проверили»
   /// без ссылки на бумагу неопровержимо. Формат номера не проверяем — он национален
   /// (разборы BV о реквизитах и FC о номере знака).
@@ -7129,8 +7179,8 @@ model ProductNote {
 
   /// От чьего имени сказано. Каскад: заметка принадлежит рабочему пространству паспорта,
   /// а не человеку — ушедшее предприятие своих заметок за собой не оставляет.
-  companyId String
-  company   Company @relation("ProductNoteCompany", fields: [companyId], references: [id], onDelete: Cascade)
+  companyId    String
+  company      Company @relation("ProductNoteCompany", fields: [companyId], references: [id], onDelete: Cascade)
   /// Автор. `SetNull`, а не `RESTRICT`: уход сотрудника не уносит заметку и не блокирует
   /// удаление учётной записи (уборка AU уже упиралась в это с `AdminAuditLog`).
   authorUserId String?

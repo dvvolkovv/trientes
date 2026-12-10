@@ -7334,6 +7334,8 @@
       "CLASS_SLOTS_CREATED": "Zeitfenster zum Kursplan hinzugefügt",
       "CLASS_SLOT_CANCELLED": "Zeitfenster abgesagt",
       "CLASS_ATTENDANCE_MARKED": "Anwesenheit erfasst",
+      "CLASS_STUDENT_NOTE_SET": "Private Notiz über einen Schüler gespeichert",
+      "CLASS_STUDENT_NOTE_CLEARED": "Private Notiz über einen Schüler entfernt",
       "PRODUCT_VOICED": "Passkapitel vertont",
       "PRODUCT_AUDIO_SET": "Eigene Aufnahme an ein Passkapitel angehängt",
       "PRODUCT_AUDIO_REMOVED": "Aufnahme des Passkapitels entfernt",
@@ -9328,7 +9330,7 @@
     "cancel": "Abbrechen",
     "unblock": "Unterhaltung wieder öffnen",
     "blockedByYou": "Du hast diese Unterhaltung geschlossen: {reason}",
-    "blockedForYou": "Der Spezialist hat diese Unterhaltung geschlossen.",
+    "blockedForYou": "Die andere Person hat dieses Gespräch geschlossen.",
     "blockedMark": "geschlossen",
     "role": {
       "SPECIALIST": "Du bist hier der Spezialist",
@@ -9755,7 +9757,8 @@
         "wrong_product": "Dieser Pass gilt für einen anderen Kurs.",
         "not_active": "Der Pass ist nicht aktiv."
       },
-      "withPass": "Meinen Pass verwenden ({pass})"
+      "withPass": "Meinen Pass verwenden ({pass})",
+      "shareName": "Meinen Namen der Kursleitung anzeigen (statt meines @username)"
     },
     "ticket": {
       "title": "Kurs-Ticket",
@@ -9911,6 +9914,19 @@
         "reason_required": "Gib einen Grund an.",
         "not_specialist": "Das kann nur der Lehrer."
       }
+    },
+    "shareName": {
+      "on": "Die Kursleitung dieses Kurses sieht deinen Namen.",
+      "off": "Die Kursleitung dieses Kurses sieht nur deinen @username.",
+      "show": "Meinen Namen anzeigen",
+      "hide": "Meinen Namen verbergen",
+      "noName": "Dein Profil hat noch keinen Namen, daher gibt es nichts anzuzeigen.",
+      "noNameLink": "Namen hinzufügen",
+      "err": {
+        "unauth": "Bitte melde dich erneut an.",
+        "not_found": "Wir konnten diese Buchung nicht finden.",
+        "no_name": "Füge zuerst deinem Profil einen Namen hinzu."
+      }
     }
   },
   "cabinetClasses": {
@@ -10040,6 +10056,52 @@
         "reason_required": "Kurz angeben, warum die Kurse storniert werden",
         "range_empty": "Keine bevorstehenden Kurse fallen in diesen Zeitraum",
         "too_many": "Mehr als 100 Kurse fallen hinein — Zeitraum aufteilen"
+      }
+    },
+    "nameShared": "Name mit Zustimmung angezeigt",
+    "visits": "Hier besuchte Kurse: {count}",
+    "firstTime": "Erster Kurs bei dir",
+    "byPass": "durch einen Pass abgedeckt",
+    "note": {
+      "add": "Private Notiz hinzufügen",
+      "edit": "Notiz bearbeiten",
+      "save": "Notiz speichern",
+      "clear": "Notiz entfernen",
+      "cancel": "Abbrechen",
+      "placeholder": "Was die Lehrkraft wissen sollte — eine Verletzung, ein Level, eine Präferenz",
+      "privacy": "Der/die Schüler/in sieht diese Notiz nicht in seinem/ihrem Bereich, kann sie aber im Export seiner/ihrer personenbezogenen Daten anfordern.",
+      "by": "Private Notiz · zuletzt bearbeitet von {who}",
+      "byUnknown": "Private Notiz",
+      "err": {
+        "unauth": "Bitte melde dich erneut an.",
+        "forbidden": "Du leitest diesen Kurs nicht.",
+        "not_found": "Wir konnten diese Buchung nicht finden.",
+        "note_required": "Schreibe zuerst die Notiz.",
+        "note_too_long": "Die Notiz ist zu lang."
+      }
+    },
+    "writeStudent": {
+      "open": "Schüler/in schreiben",
+      "placeholder": "Eine Nachricht zu diesem Kurs",
+      "hint": "Der/die Schüler/in sieht, zu welchem Kurs du schreibst. Dies ist eine private Unterhaltung nur zwischen euch beiden.",
+      "send": "Senden",
+      "cancel": "Abbrechen",
+      "err": {
+        "unauth": "Bitte melde dich erneut an.",
+        "not_found": "Wir konnten diese Buchung nicht finden.",
+        "not_instructor": "Nur die diesem Kurs zugewiesene Lehrkraft kann dem/der Schüler/in schreiben.",
+        "booking_cancelled": "Diese Buchung ist storniert.",
+        "slot_cancelled": "Dieser Kurs ist abgesagt.",
+        "window_closed": "Seit dem Unterricht sind mehr als 30 Tage vergangen.",
+        "blocked": "Der Student hat dieses Gespräch geschlossen.",
+        "self_thread": "Dies ist deine eigene Buchung.",
+        "profile_off": "Dieses Gespräch ist nicht geöffnet.",
+        "body_required": "Schreibe zuerst eine Nachricht.",
+        "body_too_long": "Die Nachricht ist zu lang.",
+        "daily_limit": "Du hast das heutige Nachrichtenlimit erreicht.",
+        "unanswered_limit": "Warte auf eine Antwort, bevor du erneut schreibst.",
+        "reason_required": "Gib einen Grund an.",
+        "not_specialist": "Nur der Lehrer kann das tun."
       }
     }
   },

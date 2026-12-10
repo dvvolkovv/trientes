@@ -3,7 +3,11 @@ import { notFound, redirect } from "next/navigation";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { getViewerCompanyById, canEditSection } from "@/lib/business";
 import { pointScopeAllows } from "@/lib/company-team/permissions";
-import { readSlotForCabinet } from "@/lib/classes/read";
+import { readRosterExtras, readSlotForCabinet } from "@/lib/classes/read";
+import { rosterIdentity } from "@/lib/classes/roster";
+import { instructorToStudentAllowed } from "@/lib/classes/instructor-chat";
+import { StudentNote } from "@/components/classes/student-note";
+import { WriteStudent } from "@/components/classes/write-student";
 import { canMarkAttendance, formatSlotTime, seatsLeft, slotCancellable, slotManagedBy } from "@/lib/classes/rules";
 import { queuePosition } from "@/lib/classes/waitlist";
 import { liveUrlOf } from "@/lib/classes/live";
@@ -36,6 +40,13 @@ export default async function ClassSlotPage({
   const when = formatSlotTime(slot, locale);
   const now = new Date();
   const base = `/${locale}/cabinet/companies/${company.id}`;
+  // Рабочий лист (слайс FL): сколько занятий человек уже посетил и что студия о нём
+  // записала — **одним запросом на страницу**, а не запросом на строку (дефект AD).
+  const extras = await readRosterExtras({
+    companyId: company.id,
+    slotId: slot.id,
+    userIds: slot.bookings.map((b) => b.user.id),
+  });
 
   return (
     <main className="mx-auto max-w-[760px] px-4 py-10 md:px-12">
@@ -92,12 +103,17 @@ export default async function ClassSlotPage({
           <p className="text-sm text-muted">{t("noBookings")}</p>
         ) : (
           <ul className="flex flex-col gap-2">
-            {slot.bookings.map((b) => (
+            {slot.bookings.map((b) => {
+              // Имя — только по согласию этой записи и только пока согласие живо
+              // (слайс FL): читается на момент показа, снимка имени мы не делаем.
+              const who = rosterIdentity(b);
+              const visits = extras.visits.get(b.user.id) ?? 0;
+              const note = extras.notes.get(b.user.id) ?? null;
+              const canWrite = instructorToStudentAllowed(b, slot, { userId, now }).ok;
+              return (
               <li key={b.id} className="rounded-[18px] border border-hairline bg-card p-3">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="num text-sm font-semibold">
-                    @{b.user.username ?? b.user.name ?? "—"}
-                  </span>
+                  <span className={`text-sm font-semibold${who.named ? "" : " num"}`}>{who.label}</span>
                   <span className="text-[13px]">
                     {b.status === "ATTENDED"
                       ? t("state.attended")
@@ -110,6 +126,18 @@ export default async function ClassSlotPage({
                           : t("state.booked")}
                   </span>
                 </div>
+                {/* Имя названо по согласию — сказано словами: преподаватель должен
+                    понимать, почему у одного человека имя, а у другого `@логин`. */}
+                {who.named ? (
+                  <p className="num mt-1 text-[11.5px] text-muted">@{b.user.username ?? "—"} · {t("nameShared")}</p>
+                ) : null}
+                {/* Сколько занятий этого предприятия человек уже посетил. Без порядковых
+                    числительных: «12-е занятие» не согласуется ни в одном языке, а
+                    ICU-множественное прогон переводов не осиливает (находки BD, BQ, BX). */}
+                <p className="mt-1 text-[12.5px] text-muted">
+                  {visits > 0 ? t("visits", { count: visits }) : t("firstTime")}
+                  {b.passVisit.length > 0 ? ` · ${t("byPass")}` : ""}
+                </p>
                 {b.status === "CANCELLED" && b.lateCancel ? (
                   <p className="mt-1 text-[12.5px] text-muted">{t("lateCancel")}</p>
                 ) : null}
@@ -118,8 +146,15 @@ export default async function ClassSlotPage({
                     <MarkAttendance bookingId={b.id} current={b.status} />
                   </div>
                 ) : null}
+                {/* Приватная заметка студии: правит тот, кто ведёт занятие, — тот же
+                    гейт, что у отметки прихода. */}
+                <StudentNote slotId={slot.id} studentUserId={b.user.id} note={note} />
+                {/* «Написать» — только назначенному инструктору: личная нитка это
+                    разговор двух людей, а у студии своя дверь (нитка с магазином BQ). */}
+                {canWrite ? <WriteStudent bookingId={b.id} locale={locale} /> : null}
               </li>
-            ))}
+              );
+            })}
           </ul>
         )}
       </section>

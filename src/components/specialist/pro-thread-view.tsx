@@ -40,6 +40,7 @@ export function ProThreadView({
   threadId,
   side,
   blocked,
+  blockedBySide,
   blockReason,
   rows,
   locale,
@@ -47,7 +48,12 @@ export function ProThreadView({
   threadId: string;
   side: ProSide;
   blocked: boolean;
-  /** Причина видна только специалисту: он её и написал (решение BQ). */
+  /**
+   * Кто закрыл разговор (слайс FL). Закрыть вправе любая сторона, и слова у них разные:
+   * «вы закрыли» с причиной — тому, кто закрыл, и «собеседник закрыл» — другому.
+   */
+  blockedBySide: ProSide | null;
+  /** Причина видна тому, кто её написал (решение BQ). */
   blockReason: string | null;
   rows: ProMessageRow[];
   locale: string;
@@ -116,7 +122,11 @@ export function ProThreadView({
     });
   }
 
-  const canPost = side === "SPECIALIST" || !blocked;
+  // Правило одно на сервер и на браузер (`postBlockedFor`): писать нельзя в нитку,
+  // закрытую **собеседником**; свою блокировку сторона снимает сама, а объяснить её
+  // словами вправе тот, кто закрыл.
+  const blockedByMe = blocked && (blockedBySide ?? "SPECIALIST") === side;
+  const canPost = !blocked || blockedByMe;
 
   return (
     <div className="space-y-3">
@@ -178,7 +188,7 @@ export function ProThreadView({
 
       {blocked && (
         <p className="rounded-[14px] border border-down/40 bg-down/10 px-4 py-3 text-[13px] font-semibold text-down">
-          {side === "SPECIALIST" ? t("blockedByYou", { reason: blockReason ?? "" }) : t("blockedForYou")}
+          {blockedByMe ? t("blockedByYou", { reason: blockReason ?? "" }) : t("blockedForYou")}
         </p>
       )}
 
@@ -208,7 +218,10 @@ export function ProThreadView({
 
       {err && <p className="text-[12.5px] font-semibold text-down">{err}</p>}
 
-      {side === "SPECIALIST" && (
+      {/* Закрыть разговор вправе любая сторона (слайс FL): дверь, которую адресат не
+          может закрыть, — не дверь, а право. Снимает блокировку только тот, кто её
+          поставил: закрыл собеседник — ему и открывать. */}
+      {!blocked || blockedByMe ? (
         <div className="space-y-2">
           {blocked ? (
             <button type="button" disabled={pending} onClick={unblock} className={CARD_ACTION}>
@@ -237,7 +250,7 @@ export function ProThreadView({
             </button>
           )}
         </div>
-      )}
+      ) : null}
     </div>
   );
 }

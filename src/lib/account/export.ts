@@ -219,6 +219,15 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     select: { instructorStars: true, hiddenAt: true, createdAt: true, companyId: true },
     take,
   });
+  // Заметки студий обо мне как ученике (слайс FL). Входят в выгрузку: приватных от
+  // самого человека данных о человеке не бывает (Art. 15), и преподавателю это сказано
+  // на экране. Автор вырезан — чужая личность (приём `replyByUserId` в FJ).
+  const studentNotes = await prisma.classStudentNote.findMany({
+    where: { studentUserId: userId },
+    take,
+    orderBy: { updatedAt: "desc" },
+  });
+
   const instructorSummary = summarizeInstructor(instructorRows);
   const instructorRatings = instructorRows.length
     ? [
@@ -262,6 +271,8 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     productReviews: section(reviews, ["replyByUserId", "hiddenByUserId", "reportedByUserId", "instructorUserId"]),
     /** Оценки, поставленные мне как преподавателю занятий (слайс FJ). */
     classRatingsAboutMe: section(instructorRatings),
+    /** Заметки студий обо мне как ученике (слайс FL) — без автора. */
+    teacherNotesAboutMe: section(studentNotes, ["authorUserId"]),
     productQuestions: section(questions, ["hiddenByUserId"]),
     questionAnswers: section(answers, ["hiddenByUserId"]),
     companyFollows: section(follows),

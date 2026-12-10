@@ -7334,6 +7334,8 @@
       "CLASS_SLOTS_CREATED": "Classes added to the schedule",
       "CLASS_SLOT_CANCELLED": "Class cancelled",
       "CLASS_ATTENDANCE_MARKED": "Attendance marked",
+      "CLASS_STUDENT_NOTE_SET": "Private note about a student saved",
+      "CLASS_STUDENT_NOTE_CLEARED": "Private note about a student removed",
       "PRODUCT_VOICED": "Passport chapter voiced",
       "PRODUCT_AUDIO_SET": "Own recording attached to a passport chapter",
       "PRODUCT_AUDIO_REMOVED": "Passport chapter recording removed",
@@ -9328,7 +9330,7 @@
     "cancel": "Cancel",
     "unblock": "Reopen the conversation",
     "blockedByYou": "You closed this conversation: {reason}",
-    "blockedForYou": "The specialist closed this conversation.",
+    "blockedForYou": "The other person closed this conversation.",
     "blockedMark": "closed",
     "role": {
       "SPECIALIST": "You are the specialist here",
@@ -9755,7 +9757,8 @@
         "wrong_product": "This pass is for another class.",
         "not_active": "The pass is not active."
       },
-      "withPass": "Use my pass ({pass})"
+      "withPass": "Use my pass ({pass})",
+      "shareName": "Show my name to whoever runs the class (instead of my @username)"
     },
     "ticket": {
       "title": "Class ticket",
@@ -9911,6 +9914,19 @@
         "reason_required": "Give a reason.",
         "not_specialist": "Only the teacher can do that."
       }
+    },
+    "shareName": {
+      "on": "Whoever runs this class sees your name.",
+      "off": "Whoever runs this class sees only your @username.",
+      "show": "Show my name",
+      "hide": "Hide my name",
+      "noName": "Your profile has no name yet, so there is nothing to show.",
+      "noNameLink": "Add a name",
+      "err": {
+        "unauth": "Please sign in again.",
+        "not_found": "We could not find this booking.",
+        "no_name": "Add a name to your profile first."
+      }
     }
   },
   "cabinetClasses": {
@@ -10040,6 +10056,52 @@
         "reason_required": "Say briefly why the classes are cancelled",
         "range_empty": "No upcoming classes fall into this period",
         "too_many": "More than 100 classes fall in — split the period"
+      }
+    },
+    "nameShared": "name shown with their consent",
+    "visits": "Classes attended here: {count}",
+    "firstTime": "First class with you",
+    "byPass": "covered by a pass",
+    "note": {
+      "add": "Add a private note",
+      "edit": "Edit the note",
+      "save": "Save the note",
+      "clear": "Remove the note",
+      "cancel": "Cancel",
+      "placeholder": "What the teacher should know — an injury, a level, a preference",
+      "privacy": "The student does not see this note in their cabinet, but they can request it in their personal data export.",
+      "by": "Private note · last edited by {who}",
+      "byUnknown": "Private note",
+      "err": {
+        "unauth": "Please sign in again.",
+        "forbidden": "You do not run this class.",
+        "not_found": "We could not find this booking.",
+        "note_required": "Write the note first.",
+        "note_too_long": "The note is too long."
+      }
+    },
+    "writeStudent": {
+      "open": "Write to the student",
+      "placeholder": "A message about this class",
+      "hint": "They will see which class you are writing about. This is a private conversation between the two of you.",
+      "send": "Send",
+      "cancel": "Cancel",
+      "err": {
+        "unauth": "Please sign in again.",
+        "not_found": "We could not find this booking.",
+        "not_instructor": "Only the teacher assigned to this class can write to the student.",
+        "booking_cancelled": "This booking is cancelled.",
+        "slot_cancelled": "This class is cancelled.",
+        "window_closed": "More than 30 days have passed since the class.",
+        "blocked": "The student has closed this conversation.",
+        "self_thread": "This is your own booking.",
+        "profile_off": "This conversation is not open.",
+        "body_required": "Write a message first.",
+        "body_too_long": "The message is too long.",
+        "daily_limit": "You have reached today's message limit.",
+        "unanswered_limit": "Wait for a reply before writing again.",
+        "reason_required": "Give a reason.",
+        "not_specialist": "Only the teacher can do that."
       }
     }
   },

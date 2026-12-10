@@ -7334,6 +7334,8 @@
       "CLASS_SLOTS_CREATED": "Sati dodani u raspored",
       "CLASS_SLOT_CANCELLED": "Sat otkazan",
       "CLASS_ATTENDANCE_MARKED": "Prisustvo označeno",
+      "CLASS_STUDENT_NOTE_SET": "Privatna bilješka o polazniku spremljena",
+      "CLASS_STUDENT_NOTE_CLEARED": "Privatna bilješka o polazniku uklonjena",
       "PRODUCT_VOICED": "Poglavlje putovnice ozvučeno",
       "PRODUCT_AUDIO_SET": "Vlastita snimka priložena poglavlju putovnice",
       "PRODUCT_AUDIO_REMOVED": "Snimka poglavlja putovnice uklonjena",
@@ -9328,7 +9330,7 @@
     "cancel": "Odustati",
     "unblock": "Ponovno otvoriti razgovor",
     "blockedByYou": "Zatvorili ste ovaj razgovor: {reason}",
-    "blockedForYou": "Stručnjak je zatvorio ovaj razgovor.",
+    "blockedForYou": "Druga strana je zatvorila ovaj razgovor.",
     "blockedMark": "zatvoreno",
     "role": {
       "SPECIALIST": "Ovdje ste stručnjak",
@@ -9755,7 +9757,8 @@
         "wrong_product": "Ova je propusnica za drugi sat.",
         "not_active": "Propusnica nije aktivna."
       },
-      "withPass": "Upotrijebiti moju propusnicu ({pass})"
+      "withPass": "Upotrijebiti moju propusnicu ({pass})",
+      "shareName": "Prikazati moje ime onome tko vodi sat (umjesto mog @username)"
     },
     "ticket": {
       "title": "Ulaznica za termin",
@@ -9911,6 +9914,19 @@
         "reason_required": "Navedite razlog.",
         "not_specialist": "To može učiniti samo predavač."
       }
+    },
+    "shareName": {
+      "on": "Osoba koja vodi ovaj sat vidi vaše ime.",
+      "off": "Osoba koja vodi ovaj sat vidi samo vaš @username.",
+      "show": "Prikazati moje ime",
+      "hide": "Sakriti moje ime",
+      "noName": "Vaš profil još nema ime, tako da nema što za prikazati.",
+      "noNameLink": "Dodati ime",
+      "err": {
+        "unauth": "Prijavite se ponovno.",
+        "not_found": "Nismo mogli pronaći ovu rezervaciju.",
+        "no_name": "Najprije dodajte ime u svoj profil."
+      }
     }
   },
   "cabinetClasses": {
@@ -10040,6 +10056,52 @@
         "reason_required": "Navedite ukratko zašto su sati otkazani",
         "range_empty": "U ovom razdoblju nema nadolazećih tečajeva",
         "too_many": "U ovom razdoblju je više od 100 tečajeva — podijelite razdoblje"
+      }
+    },
+    "nameShared": "ime prikazano uz njihov pristanak",
+    "visits": "Ovdje pohađanih satova: {count}",
+    "firstTime": "Prvi sat s vama",
+    "byPass": "pokriveno propusnicom",
+    "note": {
+      "add": "Dodati privatnu bilješku",
+      "edit": "Urediti bilješku",
+      "save": "Spremiti bilješku",
+      "clear": "Ukloniti bilješku",
+      "cancel": "Odustati",
+      "placeholder": "Što bi učitelj trebao znati — ozljeda, razina, preferencija",
+      "privacy": "Polaznik ne vidi ovu bilješku u svom profilu, ali je može zatražiti u izvozu osobnih podataka.",
+      "by": "Privatna bilješka · zadnji put uredio/la {who}",
+      "byUnknown": "Privatna bilješka",
+      "err": {
+        "unauth": "Prijavite se ponovno.",
+        "forbidden": "Ne vodite ovaj sat.",
+        "not_found": "Nismo mogli pronaći ovu rezervaciju.",
+        "note_required": "Najprije napišite bilješku.",
+        "note_too_long": "Bilješka je preduga."
+      }
+    },
+    "writeStudent": {
+      "open": "Napisati studentu",
+      "placeholder": "Poruka o ovom satu",
+      "hint": "Vidjet će o kojem satu pišete. Ovo je privatni razgovor između vas dvoje.",
+      "send": "Poslati",
+      "cancel": "Otkazati",
+      "err": {
+        "unauth": "Prijavite se ponovno.",
+        "not_found": "Nismo mogli pronaći ovu rezervaciju.",
+        "not_instructor": "Samo nastavnik dodijeljen ovom satu može pisati studentu.",
+        "booking_cancelled": "Ova je rezervacija otkazana.",
+        "slot_cancelled": "Ovaj je sat otkazan.",
+        "window_closed": "Prošlo je više od 30 dana od sata.",
+        "blocked": "Student je zatvorio ovaj razgovor.",
+        "self_thread": "Ovo je vaša vlastita rezervacija.",
+        "profile_off": "Ovaj razgovor nije otvoren.",
+        "body_required": "Najprije napišite poruku.",
+        "body_too_long": "Poruka je preduga.",
+        "daily_limit": "Dosegli ste današnji limit poruka.",
+        "unanswered_limit": "Pričekajte odgovor prije ponovnog pisanja.",
+        "reason_required": "Navedite razlog.",
+        "not_specialist": "To može učiniti samo nastavnik."
       }
     }
   },

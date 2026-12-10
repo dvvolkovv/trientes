@@ -110,3 +110,45 @@ export function sideOf(
   if (thread.customerUserId === userId) return "CUSTOMER";
   return null;
 }
+
+/**
+ * Писать в закрытую нитку. Закрыть её вправе **любая сторона** (слайс FL), и правило
+ * одно: нельзя писать в нитку, закрытую **другой** стороной. Свою блокировку сторона
+ * снимает сама, а объяснить её словами вправе тот, кто закрыл (дословно решение BQ о
+ * блокировке у магазина).
+ *
+ * Пустая сторона у живых строк читается как `SPECIALIST`: до слайса закрыть мог только
+ * он, и выдумывать прежним блокировкам другую сторону нельзя.
+ */
+export function postBlockedFor(
+  side: ProSide,
+  thread: { blockedAt: Date | null; blockedBySide?: ProSide | null },
+): boolean {
+  if (!thread.blockedAt) return false;
+  return (thread.blockedBySide ?? "SPECIALIST") !== side;
+}
+
+/**
+ * Первое сообщение **специалиста** — четвёртая дверь той же нитки (слайс FL,
+ * преподаватель пишет своему ученику).
+ *
+ * У ответа специалиста потолков нет вовсе (`validateSpecialistReply`): он отвечает на
+ * заданный вопрос. Инициатор обязан идти под теми же числами, что человек с другой
+ * стороны, — иначе дверь, которую мы только что открыли, годилась бы, чтобы завалить
+ * ученика сообщениями. Поэтому проверка та же, что у заказчика, а не её копия.
+ */
+export function validateInstructorPost(
+  body: string,
+  ctx: { blocked: boolean; self: boolean; todayCount: number; unansweredCount: number },
+): Ok | Bad<ProPostReason> {
+  return validateCustomerPost(body, {
+    blocked: ctx.blocked,
+    self: ctx.self,
+    // Дверь уже открыта правилом занятия (`instructorToStudentAllowed`), и выключенного
+    // профиля у неё быть не может: профиль тут не при чём.
+    profileEnabled: true,
+    threadExists: true,
+    todayCount: ctx.todayCount,
+    unansweredCount: ctx.unansweredCount,
+  });
+}

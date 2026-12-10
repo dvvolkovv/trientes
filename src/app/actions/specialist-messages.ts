@@ -8,15 +8,23 @@ import { rawMessage } from "@/lib/messages-raw";
 import { pickLocale } from "@/lib/locales";
 import {
   PRO_BODY_CHARS,
+  postBlockedFor,
   sideOf,
   validateBlockReason,
   validateCustomerPost,
+  validateInstructorPost,
   validateSpecialistReply,
   type ProPostReason,
+  type ProSide,
 } from "@/lib/specialists/messages";
 import { specialistDisplayName } from "@/lib/specialists/read";
 import { miniState } from "@/lib/mini/rules";
-import { instructorChatAllowed, type InstructorChatReason } from "@/lib/classes/instructor-chat";
+import {
+  instructorChatAllowed,
+  instructorToStudentAllowed,
+  type InstructorChatReason,
+  type StudentChatReason,
+} from "@/lib/classes/instructor-chat";
 import { instructorNamed } from "@/lib/specialists/company-link";
 
 const SITE_ORIGIN = process.env.SITE_ORIGIN ?? "https://trientes.org";
@@ -39,6 +47,7 @@ type Fail = {
   reason:
     | ProPostReason
     | InstructorChatReason
+    | StudentChatReason
     | "unauth"
     | "not_found"
     | "reason_required"
@@ -95,7 +104,7 @@ async function postAsCustomer(input: {
 
   const thread = await prisma.specialistThread.findUnique({
     where: { specialistUserId_customerUserId: { specialistUserId: otherUserId, customerUserId: userId } },
-    select: { id: true, blockedAt: true },
+    select: { id: true, blockedAt: true, blockedBySide: true },
   });
 
   const [todayCount, lastMessages] = await Promise.all([
@@ -119,7 +128,9 @@ async function postAsCustomer(input: {
   }
 
   const check = validateCustomerPost(body, {
-    blocked: thread?.blockedAt != null,
+    // Закрыть нитку вправе любая сторона (слайс FL): нельзя писать в ту, которую
+    // закрыл собеседник, а свою блокировку сторона снимает сама.
+    blocked: thread ? postBlockedFor("CUSTOMER", thread) : false,
     profileEnabled: input.doorOpen,
     threadExists: thread !== null,
     self: otherUserId === userId,
@@ -134,7 +145,7 @@ async function postAsCustomer(input: {
       thread ??
       (await tx.specialistThread.create({
         data: { specialistUserId: otherUserId, customerUserId: userId },
-        select: { id: true, blockedAt: true },
+        select: { id: true, blockedAt: true, blockedBySide: true },
       }));
     await tx.specialistMessage.create({
       data: {
@@ -324,11 +335,20 @@ export async function replyInProThread(threadId: unknown, bodyRaw: unknown): Pro
 
   const thread = await prisma.specialistThread.findUnique({
     where: { id },
-    select: { id: true, specialistUserId: true, customerUserId: true, blockedAt: true },
+    select: {
+      id: true,
+      specialistUserId: true,
+      customerUserId: true,
+      blockedAt: true,
+      blockedBySide: true,
+    },
   });
   if (!thread) return { ok: false, reason: "not_found" };
   const side = sideOf(thread, userId);
   if (!side) return { ok: false, reason: "not_found" };
+  // Нитку, закрытую собеседником, не продолжает ни одна сторона (слайс FL): свою
+  // блокировку сторона снимает сама, а объяснить её словами вправе тот, кто закрыл.
+  if (postBlockedFor(side, thread)) return { ok: false, reason: "blocked" };
 
   if (side === "CUSTOMER") {
     // Заказчик в своей же нитке идёт теми же потолками, что при первом сообщении:
@@ -350,7 +370,7 @@ export async function replyInProThread(threadId: unknown, bodyRaw: unknown): Pro
       unanswered += 1;
     }
     const check = validateCustomerPost(body, {
-      blocked: thread.blockedAt != null,
+      blocked: false,
       profileEnabled: true,
       threadExists: true,
       self: false,
@@ -413,8 +433,9 @@ export async function markProThreadRead(threadId: unknown): Promise<{ ok: boolea
 }
 
 /**
- * Блокировка — право специалиста: это его дверь. Причина внутренняя, заказчик видит
- * только «специалист закрыл этот разговор» (дословно решение BQ).
+ * Закрыть разговор. С четвёртой дверью (слайс FL) его начинает и специалист, поэтому
+ * закрыть вправе **любая сторона**: дверь, которую адресат не может закрыть, — не дверь,
+ * а право. Причина внутренняя: собеседник видит только «разговор закрыт» (решение BQ).
  */
 export async function blockProThread(threadId: unknown, reasonRaw: unknown): Promise<ProMessageResult> {
   const userId = await requireUserId();
@@ -426,31 +447,145 @@ export async function blockProThread(threadId: unknown, reasonRaw: unknown): Pro
     select: { id: true, specialistUserId: true, customerUserId: true },
   });
   if (!thread) return { ok: false, reason: "not_found" };
-  if (sideOf(thread, userId) !== "SPECIALIST") return { ok: false, reason: "not_specialist" };
+  const side = sideOf(thread, userId);
+  if (!side) return { ok: false, reason: "not_found" };
   const check = validateBlockReason(reason);
   if (!check.ok) return { ok: false, reason: "reason_required" };
   await prisma.specialistThread.update({
     where: { id: thread.id },
-    data: { blockedAt: new Date(), blockReason: reason },
+    data: { blockedAt: new Date(), blockedBySide: side, blockReason: reason },
   });
   revalidatePath("/", "layout");
   return { ok: true, threadId: thread.id };
 }
 
+/** Снять свою блокировку. Чужую не снимаем: закрыл собеседник — ему и открывать. */
 export async function unblockProThread(threadId: unknown): Promise<ProMessageResult> {
   const userId = await requireUserId();
   if (!userId) return { ok: false, reason: "unauth" };
   const id = typeof threadId === "string" ? threadId : "";
   const thread = await prisma.specialistThread.findUnique({
     where: { id },
-    select: { id: true, specialistUserId: true, customerUserId: true },
+    select: {
+      id: true,
+      specialistUserId: true,
+      customerUserId: true,
+      blockedAt: true,
+      blockedBySide: true,
+    },
   });
   if (!thread) return { ok: false, reason: "not_found" };
-  if (sideOf(thread, userId) !== "SPECIALIST") return { ok: false, reason: "not_specialist" };
+  const side = sideOf(thread, userId);
+  if (!side) return { ok: false, reason: "not_found" };
+  if (thread.blockedAt && postBlockedFor(side, thread)) return { ok: false, reason: "not_specialist" };
   await prisma.specialistThread.update({
     where: { id: thread.id },
-    data: { blockedAt: null, blockReason: null },
+    data: { blockedAt: null, blockedBySide: null, blockReason: null },
   });
   revalidatePath("/", "layout");
   return { ok: true, threadId: thread.id };
+}
+
+/**
+ * **Преподаватель пишет своему ученику** (слайс FL, решение B2) — четвёртая дверь той же
+ * нитки и первая, которой разговор начинает сторона `SPECIALIST`.
+ *
+ * Инициировать вправе только назначенный инструктор занятия (`instructorToStudentAllowed`),
+ * и идёт он под **теми же потолками**, что человек с другой стороны: у ответа специалиста
+ * потолков нет вовсе, и без этого дверь годилась бы, чтобы завалить ученика сообщениями.
+ */
+export async function writeToClassStudent(
+  bookingIdRaw: unknown,
+  bodyRaw: unknown,
+): Promise<ProMessageResult> {
+  const userId = await requireUserId();
+  if (!userId) return { ok: false, reason: "unauth" };
+  const bookingId = typeof bookingIdRaw === "string" ? bookingIdRaw.trim() : "";
+  const body = typeof bodyRaw === "string" ? bodyRaw.slice(0, PRO_BODY_CHARS + 1) : "";
+  if (!bookingId) return { ok: false, reason: "not_found" };
+
+  const booking = await prisma.classBooking.findUnique({
+    where: { id: bookingId },
+    select: {
+      status: true,
+      userId: true,
+      slot: { select: { id: true, startsAt: true, status: true, instructorUserId: true } },
+    },
+  });
+  if (!booking) return { ok: false, reason: "not_found" };
+  const gate = instructorToStudentAllowed(booking, booking.slot, { userId });
+  if (!gate.ok) return { ok: false, reason: gate.reason };
+
+  const studentId = booking.userId;
+  const thread = await prisma.specialistThread.findUnique({
+    where: { specialistUserId_customerUserId: { specialistUserId: userId, customerUserId: studentId } },
+    select: { id: true, blockedAt: true, blockedBySide: true },
+  });
+
+  const [todayCount, lastMessages] = await Promise.all([
+    prisma.specialistMessage.count({
+      where: { authorUserId: userId, side: "SPECIALIST", createdAt: { gte: startOfToday() } },
+    }),
+    thread
+      ? prisma.specialistMessage.findMany({
+          where: { threadId: thread.id },
+          orderBy: { createdAt: "desc" },
+          take: 20,
+          select: { side: true },
+        })
+      : Promise.resolve([] as { side: ProSide }[]),
+  ]);
+  let unanswered = 0;
+  for (const m of lastMessages) {
+    if (m.side !== "SPECIALIST") break;
+    unanswered += 1;
+  }
+
+  const check = validateInstructorPost(body, {
+    blocked: thread ? postBlockedFor("SPECIALIST", thread) : false,
+    self: studentId === userId,
+    todayCount,
+    unansweredCount: unanswered,
+  });
+  if (!check.ok) return { ok: false, reason: check.reason };
+
+  const now = new Date();
+  const saved = await prisma.$transaction(async (tx) => {
+    const row =
+      thread ??
+      (await tx.specialistThread.create({
+        data: { specialistUserId: userId, customerUserId: studentId },
+        select: { id: true, blockedAt: true, blockedBySide: true },
+      }));
+    await tx.specialistMessage.create({
+      data: {
+        threadId: row.id,
+        side: "SPECIALIST",
+        authorUserId: userId,
+        body: body.trim(),
+        // Пометка «по занятию» — из самой записи, а не из параметра (правило FI).
+        classSlotId: booking.slot.id,
+      },
+    });
+    await tx.specialistThread.update({
+      where: { id: row.id },
+      data: { lastMessageAt: now, specialistReadAt: now },
+    });
+    return row;
+  });
+
+  const me = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { firstName: true, lastName: true, name: true, username: true },
+  });
+  await notifyOther({
+    userId: studentId,
+    fromName: me ? specialistDisplayName(me) || (me.username ?? "") : "",
+    threadId: saved.id,
+    body: body.trim(),
+    key: "toCustomer",
+  });
+
+  revalidatePath("/", "layout");
+  return { ok: true, threadId: saved.id };
 }

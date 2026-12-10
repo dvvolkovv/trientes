@@ -45,6 +45,7 @@ export default async function ProThreadPage({
         threadId={view.id}
         side={view.side}
         blocked={view.blocked}
+        blockedBySide={view.blockedBySide}
         blockReason={view.blockReason}
         rows={view.messages.map((m) => ({
           id: m.id,

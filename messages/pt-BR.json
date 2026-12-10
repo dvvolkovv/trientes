@@ -7334,6 +7334,8 @@
       "CLASS_SLOTS_CREATED": "Aulas adicionadas à agenda",
       "CLASS_SLOT_CANCELLED": "Aula cancelada",
       "CLASS_ATTENDANCE_MARKED": "Presença registrada",
+      "CLASS_STUDENT_NOTE_SET": "Nota privada sobre um aluno salva",
+      "CLASS_STUDENT_NOTE_CLEARED": "Nota privada sobre um aluno removida",
       "PRODUCT_VOICED": "Capítulo do passaporte narrado",
       "PRODUCT_AUDIO_SET": "Gravação própria anexada a um capítulo do passaporte",
       "PRODUCT_AUDIO_REMOVED": "Gravação do capítulo do passaporte removida",
@@ -9328,7 +9330,7 @@
     "cancel": "Cancelar",
     "unblock": "Reabrir a conversa",
     "blockedByYou": "Você encerrou esta conversa: {reason}",
-    "blockedForYou": "O especialista encerrou esta conversa.",
+    "blockedForYou": "A outra pessoa encerrou esta conversa.",
     "blockedMark": "encerrada",
     "role": {
       "SPECIALIST": "Você é o especialista aqui",
@@ -9755,7 +9757,8 @@
         "wrong_product": "Este passe é para outra aula.",
         "not_active": "O passe não está ativo."
       },
-      "withPass": "Usar meu passe ({pass})"
+      "withPass": "Usar meu passe ({pass})",
+      "shareName": "Mostrar meu nome para quem ministra a aula (em vez do meu @username)"
     },
     "ticket": {
       "title": "Ingresso da aula",
@@ -9911,6 +9914,19 @@
         "reason_required": "Informe um motivo.",
         "not_specialist": "Apenas o professor pode fazer isso."
       }
+    },
+    "shareName": {
+      "on": "Quem ministra esta aula vê seu nome.",
+      "off": "Quem ministra esta aula vê apenas seu @username.",
+      "show": "Mostrar meu nome",
+      "hide": "Ocultar meu nome",
+      "noName": "Seu perfil ainda não tem nome, então não há nada para mostrar.",
+      "noNameLink": "Adicionar um nome",
+      "err": {
+        "unauth": "Faça login novamente.",
+        "not_found": "Não conseguimos encontrar esta reserva.",
+        "no_name": "Adicione um nome ao seu perfil primeiro."
+      }
     }
   },
   "cabinetClasses": {
@@ -10040,6 +10056,52 @@
         "reason_required": "Diga brevemente por que as aulas foram canceladas",
         "range_empty": "Nenhuma aula futura se enquadra neste período",
         "too_many": "Mais de 100 aulas se enquadram — divida o período"
+      }
+    },
+    "nameShared": "nome exibido com consentimento",
+    "visits": "Aulas frequentadas aqui: {count}",
+    "firstTime": "Primeira aula com você",
+    "byPass": "coberta por um passe",
+    "note": {
+      "add": "Adicionar uma nota privada",
+      "edit": "Editar a nota",
+      "save": "Salvar a nota",
+      "clear": "Remover a nota",
+      "cancel": "Cancelar",
+      "placeholder": "O que o professor deve saber — uma lesão, um nível, uma preferência",
+      "privacy": "O aluno não vê esta nota no seu painel, mas pode solicitá-la na exportação de dados pessoais.",
+      "by": "Nota privada · última edição por {who}",
+      "byUnknown": "Nota privada",
+      "err": {
+        "unauth": "Faça login novamente.",
+        "forbidden": "Você não ministra esta aula.",
+        "not_found": "Não conseguimos encontrar esta reserva.",
+        "note_required": "Escreva a nota primeiro.",
+        "note_too_long": "A anotação é muito longa."
+      }
+    },
+    "writeStudent": {
+      "open": "Escrever para o aluno",
+      "placeholder": "Uma mensagem sobre esta aula",
+      "hint": "Eles verão sobre qual aula você está escrevendo. Esta é uma conversa privada entre vocês dois.",
+      "send": "Enviar",
+      "cancel": "Cancelar",
+      "err": {
+        "unauth": "Faça login novamente.",
+        "not_found": "Não foi possível encontrar esta reserva.",
+        "not_instructor": "Apenas o professor atribuído a esta aula pode escrever para o aluno.",
+        "booking_cancelled": "Esta reserva foi cancelada.",
+        "slot_cancelled": "Esta aula foi cancelada.",
+        "window_closed": "Já se passaram mais de 30 dias desde a aula.",
+        "blocked": "O aluno encerrou esta conversa.",
+        "self_thread": "Esta é a sua própria reserva.",
+        "profile_off": "Esta conversa não está aberta.",
+        "body_required": "Escreva uma mensagem primeiro.",
+        "body_too_long": "A mensagem é muito longa.",
+        "daily_limit": "Você atingiu o limite de mensagens de hoje.",
+        "unanswered_limit": "Aguarde uma resposta antes de escrever novamente.",
+        "reason_required": "Forneça um motivo.",
+        "not_specialist": "Somente o professor pode fazer isso."
       }
     }
   },

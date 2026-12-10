@@ -13,6 +13,8 @@ import { ShowTicket } from "@/components/classes/show-ticket";
 import { WaitlistEntryActions } from "@/components/classes/waitlist-entry";
 import { MessageStoreButton } from "@/components/customer-messages/message-store-button";
 import { WriteInstructor } from "@/components/classes/write-instructor";
+import { ShareName } from "@/components/classes/share-name";
+import { nameShareable } from "@/lib/classes/roster";
 import { instructorChatAllowed } from "@/lib/classes/instructor-chat";
 import { CARD_ACTION } from "@/lib/company-card-ui";
 import { prisma } from "@/lib/prisma";
@@ -58,6 +60,10 @@ export default async function MyClassesPage({ params }: { params: Promise<{ loca
       })
     : [];
   const memberOf = new Set(memberships.map((m) => m.companyId));
+
+  // Есть ли что показывать преподавателю по согласию (слайс FL): имя читается из своего
+  // же профиля — нет его, и переключателя нет вовсе (правило BI).
+  const hasName = nameShareable(user);
 
   const stamp = (at: Date, tz: string) =>
     new Intl.DateTimeFormat(intlLocale(locale), {
@@ -188,6 +194,18 @@ export default async function MyClassesPage({ params }: { params: Promise<{ loca
                       row.instructor.name
                     )}
                   </p>
+                ) : null}
+                {/* Согласие показать имя тем, кто ведёт занятие (слайс FL, решение B2).
+                    Отзывается всегда: это данные человека, и имя читается на момент
+                    показа — отзыв действует тем же запросом. У отменённой записи
+                    переключателя нет: списку группы её имя ни к чему. */}
+                {row.status !== "CANCELLED" ? (
+                  <ShareName
+                    bookingId={row.id}
+                    shared={row.nameSharedAt !== null}
+                    hasName={hasName}
+                    locale={locale}
+                  />
                 ) : null}
                 {/* «Что взять с собой» (слайс FI): поле шаблона занятия заполнено
                     продавцом с DG, и до слайса человек искал его на странице паспорта —

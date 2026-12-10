@@ -203,6 +203,10 @@ export const COMPANY_ACTIONS = [
   /// Снятие занятий за период — исключения серии (слайс EA).
   "CLASS_SLOTS_CANCELLED",
   "CLASS_ATTENDANCE_MARKED",
+  /// Слайс FL: приватная заметка студии об ученике. В журнале только «кто и когда» —
+  /// самого текста тут нет: журнал про изменения, а не про сведения о человеке.
+  "CLASS_STUDENT_NOTE_SET",
+  "CLASS_STUDENT_NOTE_CLEARED",
   "WEBHOOK_CREATED",
   "WEBHOOK_TOGGLED",
   "WEBHOOK_DELETED",

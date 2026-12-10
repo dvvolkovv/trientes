@@ -92,6 +92,8 @@ const GLOSSARY: Record<string, string> = {
     "brand online (card section) → бренд в сети; social link → ссылка бренда",
     "share link → ссылка «Поделиться»; communications gateway → шлюз связи",
     "policy template → шаблон политик; seller access → доступ продавцов",
+    "student (of a class) → ученик, never «студент»; private note → личная заметка",
+    "roster (class attendees) → список группы; teacher → преподаватель",
     // Слайс EU (акции продавца, ТЗ 25): «sale» в смысле уценки — **акция** (так в ТЗ
     // раздела 25), а не «распродажа» вперемешку; «sale» в смысле продажи остаётся
     // продажей (чек, касса). «Urgent clearance» — срочная распродажа (так в ТЗ 25.2),

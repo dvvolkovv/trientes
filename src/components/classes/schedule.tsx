@@ -9,6 +9,7 @@ import { BookSlotButton } from "@/components/classes/book-button";
 import { WaitlistButton } from "@/components/classes/waitlist-button";
 import { WaitlistEntryActions } from "@/components/classes/waitlist-entry";
 import { readUsablePassesForProduct } from "@/lib/passes/read";
+import { nameShareable } from "@/lib/classes/roster";
 import { intlLocale } from "@/lib/locales";
 
 /**
@@ -100,6 +101,15 @@ export async function ClassSchedule({
     userId && companyId
       ? await readUsablePassesForProduct({ userId, companyId, productId })
       : [];
+  // Есть ли что показать преподавателю по согласию (слайс FL): нет имени в профиле —
+  // галочки нет вовсе, и это читается один раз на раздел, а не на строку.
+  const me = userId
+    ? await prisma.user.findUnique({
+        where: { id: userId },
+        select: { firstName: true, lastName: true, name: true },
+      })
+    : null;
+  const canShareName = me ? nameShareable(me) : false;
   const passOptions = passes.map((p) => ({
     id: p.id,
     label:
@@ -242,6 +252,7 @@ export async function ClassSchedule({
                       locale={locale}
                       disabledReason={blocked}
                       passes={passOptions}
+                      canShareName={canShareName}
                     />
                   )}
                 </div>

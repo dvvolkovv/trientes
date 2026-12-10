@@ -8,6 +8,7 @@ import { PUBLIC_COMPANY } from "@/lib/company-visibility";
 import { VISIBLE_PRODUCT } from "@/lib/products/read";
 import { SELLABLE_OFFER, offerVisible } from "@/lib/products/offers-rules";
 import { instructorNamed } from "@/lib/specialists/company-link";
+import { specialistDisplayName } from "@/lib/specialists/read";
 import { PUBLIC_SLOTS_SHOWN, seatsLeft } from "@/lib/classes/rules";
 import { livePlatformLabel, liveUrlOf, opensMinutesOf } from "@/lib/classes/live";
 import { attrValueOf, pickAttributes } from "@/lib/products/variants";
@@ -31,6 +32,9 @@ export function bringWithOf(product: {
 }): string | null {
   return attrValueOf(pickAttributes(product.attributes, product.parent?.attributes ?? null), "bringWith");
 }
+
+/** Пустой человек: `specialistDisplayName` зовётся и там, где инструктора нет вовсе. */
+const EMPTY_NAME = { firstName: null, lastName: null, name: null, username: null } as const;
 
 export type PublicSlot = {
   id: string;
@@ -95,6 +99,8 @@ const SLOT_SELECT = {
     select: {
       id: true,
       name: true,
+      firstName: true,
+      lastName: true,
       username: true,
       specialistProfile: { select: { enabled: true } },
     },
@@ -224,7 +230,10 @@ export async function readProductSchedule(
         placeName: r.point?.name ?? null,
         placeCity: r.point?.city ?? null,
         pointId: r.point?.id ?? null,
-        instructorName: named ? (r.instructor?.name ?? r.instructor?.username ?? null) : null,
+        // Имя собирает одно правило на проект (`specialistDisplayName`): «фамилия и имя»
+        // из профиля (BT) заполнены у большинства, а `name` — только у входа через
+        // Google; читать лишь его значило бы молчать об имени, которое человек назвал.
+        instructorName: named ? specialistDisplayName(r.instructor ?? EMPTY_NAME) || null : null,
         instructorUsername: named ? (r.instructor?.username ?? null) : null,
         note: r.note,
         cancelCutoffHours: r.offer.cancelCutoffHours,
@@ -293,7 +302,7 @@ export async function readCompanySchedule(
       liveUrl: true,
       note: true,
       point: { select: { id: true, name: true } },
-      instructor: { select: { id: true, name: true, username: true } },
+      instructor: { select: { id: true, name: true, firstName: true, lastName: true, username: true } },
       product: { select: { name: true, slug: true } },
     },
   });
@@ -314,7 +323,7 @@ export async function readCompanySchedule(
     pointId: r.point?.id ?? null,
     placeName: r.point?.name ?? null,
     instructorUserId: r.instructor?.id ?? null,
-    instructorName: r.instructor?.name ?? r.instructor?.username ?? null,
+    instructorName: specialistDisplayName(r.instructor ?? EMPTY_NAME) || null,
     note: r.note,
   }));
 }
@@ -349,7 +358,7 @@ export async function readSlotForCabinet(slotId: string) {
         },
       },
       point: { select: { id: true, name: true, city: true } },
-      instructor: { select: { name: true, username: true } },
+      instructor: { select: { name: true, firstName: true, lastName: true, username: true } },
       product: { select: { name: true, slug: true } },
       bookings: {
         orderBy: [{ createdAt: "asc" }],
@@ -361,7 +370,15 @@ export async function readSlotForCabinet(slotId: string) {
           cancelledAt: true,
           cancelledBySeller: true,
           lateCancel: true,
-          user: { select: { id: true, username: true, name: true } },
+          /// Согласие показать имя (слайс FL): читается **на момент показа**, снимка
+          /// имени не делаем — он пережил бы отзыв согласия (правило FJ).
+          nameSharedAt: true,
+          user: {
+            select: { id: true, username: true, name: true, firstName: true, lastName: true },
+          },
+          /// Покрыта ли запись абонементом (DJ) — наш же факт. Оплату рядом не пишем:
+          /// платежа по позиции нет ни одного, и «разовое · оплачено» было бы выдумкой.
+          passVisit: { take: 1, select: { id: true } },
         },
       },
       /// Очередь (слайс EA): продавцу видно, сколько людей ждёт и кто именно — `@именами
@@ -396,6 +413,9 @@ export async function readMyBookings(userId: string, take = 50) {
       // раза нельзя, и кнопки у такой записи нет вовсе (правило BI).
       movedFromSlotId: true,
       movedAt: true,
+      /// Согласие показать преподавателю имя (слайс FL): переключатель у записи, и
+      /// отзывается он всегда — это данные человека.
+      nameSharedAt: true,
       slot: {
         select: {
           id: true,
@@ -417,7 +437,14 @@ export async function readMyBookings(userId: string, take = 50) {
           instructorUserId: true,
           companyId: true,
           instructor: {
-            select: { id: true, name: true, username: true, specialistProfile: { select: { enabled: true } } },
+            select: {
+              id: true,
+              name: true,
+              firstName: true,
+              lastName: true,
+              username: true,
+              specialistProfile: { select: { enabled: true } },
+            },
           },
           offer: {
             select: {
@@ -483,7 +510,7 @@ export async function readMyBookings(userId: string, take = 50) {
         named && teacher
           ? {
               userId: teacher.id,
-              name: teacher.name?.trim() || `@${teacher.username ?? ""}`,
+              name: specialistDisplayName(teacher) || `@${teacher.username ?? ""}`,
               username: teacher.username,
             }
           : null,
@@ -641,4 +668,47 @@ export async function readRescheduleTargets(
     if (rows.length > 0) out.set(b.id, rows);
   }
   return out;
+}
+
+/**
+ * Чем дополнить список группы (слайс FL): сколько занятий этого предприятия человек уже
+ * посетил и что студия о нём записала.
+ *
+ * Оба числа читаются **одним запросом на страницу**, а не запросом на строку: список
+ * бывает на тридцать человек (дефект производительности AD). Посещённым считается
+ * `ATTENDED` у этого предприятия, кроме текущего занятия.
+ */
+export async function readRosterExtras(input: {
+  companyId: string;
+  slotId: string;
+  userIds: string[];
+}): Promise<{ visits: Map<string, number>; notes: Map<string, { body: string; updatedAt: Date; author: string | null }> }> {
+  if (input.userIds.length === 0) return { visits: new Map(), notes: new Map() };
+  const [attended, notes] = await Promise.all([
+    prisma.classBooking.groupBy({
+      by: ["userId"],
+      where: {
+        userId: { in: input.userIds },
+        status: "ATTENDED",
+        slotId: { not: input.slotId },
+        slot: { companyId: input.companyId },
+      },
+      _count: { _all: true },
+    }),
+    prisma.classStudentNote.findMany({
+      where: { companyId: input.companyId, studentUserId: { in: input.userIds } },
+      select: {
+        studentUserId: true,
+        body: true,
+        updatedAt: true,
+        author: { select: { username: true } },
+      },
+    }),
+  ]);
+  return {
+    visits: new Map(attended.map((row) => [row.userId, row._count._all])),
+    notes: new Map(
+      notes.map((n) => [n.studentUserId, { body: n.body, updatedAt: n.updatedAt, author: n.author?.username ?? null }]),
+    ),
+  };
 }

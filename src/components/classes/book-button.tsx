@@ -24,17 +24,24 @@ export function BookSlotButton({
   locale,
   disabledReason,
   passes = [],
+  canShareName = false,
 }: {
   slotId: string;
   locale: string;
   /** Правило одно (`bookingAllowed`), и считает его сервер: кнопка только показывает. */
   disabledReason?: string | null;
   passes?: { id: string; label: string }[];
+  /**
+   * Есть ли имя в профиле (слайс FL). Нет — галочки согласия нет вовсе: согласие
+   * показать то, чего нет, ничего не даёт (правило BI).
+   */
+  canShareName?: boolean;
 }) {
   const t = useTranslations("classes");
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [passId, setPassId] = useState(passes[0]?.id ?? "");
+  const [shareName, setShareName] = useState(false);
   const [pending, start] = useTransition();
 
   if (disabledReason) {
@@ -44,7 +51,7 @@ export function BookSlotButton({
   const book = (usePass: boolean) =>
     start(async () => {
       setError(null);
-      const r = await bookClassSlot({ slotId, passId: usePass ? passId : null });
+      const r = await bookClassSlot({ slotId, passId: usePass ? passId : null, shareName });
       if (r.ok) {
         router.push(`/${locale}/ticket/${r.ticket}`);
         return;
@@ -54,6 +61,19 @@ export function BookSlotButton({
 
   return (
     <div className="space-y-2">
+      {/* Согласие показать преподавателю имя (слайс FL). Умолчание — нет: это opt-in, и
+          отозвать его человек может всегда у своей записи в кабинете. */}
+      {canShareName ? (
+        <label className="flex items-start gap-2 text-[12.5px] text-muted">
+          <input
+            type="checkbox"
+            checked={shareName}
+            onChange={(e) => setShareName(e.target.checked)}
+            className="mt-[3px] h-4 w-4"
+          />
+          <span>{t("book.shareName")}</span>
+        </label>
+      ) : null}
       <button type="button" className={ADMIN_BUTTON} disabled={pending} onClick={() => book(false)}>
         {pending ? t("book.sending") : t("book.action")}
       </button>

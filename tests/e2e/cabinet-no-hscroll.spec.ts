@@ -46,6 +46,7 @@ let warehouseId = "";
 let productId = "";
 let variantId = "";
 let classProductId = "";
+let classSlotId: string | null = null;
 let dealerCompanyId = "";
 let sessionToken = "";
 
@@ -531,14 +532,31 @@ test.beforeAll(async () => {
       capacity: 8,
       online: true,
       createdById: userId,
+      // Рабочий лист (слайс FL) мерится только у занятия, которое человек ведёт сам:
+      // иначе кнопки «написать ученику» на странице нет вовсе (правило BI).
+      instructorUserId: userId,
     },
   });
+  classSlotId = classSlot.id;
   await prisma.classBooking.create({
     data: {
       slotId: classSlot.id,
       userId,
       ticketHash: randomBytes(32).toString("hex"),
       status: "BOOKED",
+      // Согласие на имя (слайс FL): с ним в строке стоят имя, `@логин` и подпись о
+      // согласии разом — самое плотное место рабочего листа.
+      nameSharedAt: new Date(),
+    },
+  });
+  // Живая заметка: пустой раздел мерить бессмысленно (находка CC), а длинное
+  // неразрывное слово — ровно то, что уезжает вбок.
+  await prisma.classStudentNote.create({
+    data: {
+      companyId,
+      studentUserId: userId,
+      authorUserId: userId,
+      body: "Колено-левое-травма-2024-скрутки-только-с-опорой-и-непрерывное-слово-подольше",
     },
   });
   // Отзыв с оценкой преподавателя (слайс FJ): раздел «Преподаватели» в кабинете студии
@@ -672,7 +690,10 @@ test("экраны кабинета предприятия не ездят по 
     // Расписание занятий (слайс DI): семь плиток дней недели, список часовых поясов и
     // четыре числовых поля в одной сетке — самая плотная форма раздела «хозяйство».
     `${base}/classes`,
-    // Свои записи покупателя (слайс DI).
+    // Рабочий лист преподавателя (слайс FL): имя с согласия, `@логин`, счёт посещений,
+    // заметка с неразрывным словом и две кнопки действий в одной строке.
+    `${base}/classes/${classSlotId}`,
+    // Свои записи покупателя (слайс DI) плюс переключатель согласия на имя (FL).
     "/ru/cabinet/classes",
     // Мои курсы покупателя (слайс EC): плитки курсов и список своих устройств.
     "/ru/cabinet/courses",

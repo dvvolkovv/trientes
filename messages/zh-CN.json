@@ -7334,6 +7334,8 @@
       "CLASS_SLOTS_CREATED": "已将课程添加到日程",
       "CLASS_SLOT_CANCELLED": "课程已取消",
       "CLASS_ATTENDANCE_MARKED": "已标记出勤",
+      "CLASS_STUDENT_NOTE_SET": "已保存关于学生的私人备注",
+      "CLASS_STUDENT_NOTE_CLEARED": "已移除关于学生的私人备注",
       "PRODUCT_VOICED": "已为护照章节配音",
       "PRODUCT_AUDIO_SET": "已将自有录音附加到护照章节",
       "PRODUCT_AUDIO_REMOVED": "已移除护照章节录音",
@@ -9328,7 +9330,7 @@
     "cancel": "取消",
     "unblock": "重新打开会话",
     "blockedByYou": "你已关闭此会话: {reason}",
-    "blockedForYou": "专家已关闭此会话。",
+    "blockedForYou": "对方已关闭此对话.",
     "blockedMark": "已关闭",
     "role": {
       "SPECIALIST": "你在这里是专家",
@@ -9755,7 +9757,8 @@
         "wrong_product": "该通行证适用于其他课程",
         "not_active": "该通行证未处于有效状态"
       },
-      "withPass": "使用我的通行证 ({pass})"
+      "withPass": "使用我的通行证 ({pass})",
+      "shareName": "向开课者显示我的姓名（而不是我的@用户名）"
     },
     "ticket": {
       "title": "课程票",
@@ -9911,6 +9914,19 @@
         "reason_required": "请提供原因。",
         "not_specialist": "只有老师可以这么做。"
       }
+    },
+    "shareName": {
+      "on": "这节课的主理人会看到你的姓名.",
+      "off": "这节课的主理人只能看到你的@用户名.",
+      "show": "显示我的姓名",
+      "hide": "隐藏我的姓名",
+      "noName": "你的个人资料还没有姓名，因此无可显示.",
+      "noNameLink": "添加姓名",
+      "err": {
+        "unauth": "请重新登录.",
+        "not_found": "我们找不到此预订.",
+        "no_name": "请先在个人资料中添加姓名."
+      }
     }
   },
   "cabinetClasses": {
@@ -10040,6 +10056,52 @@
         "reason_required": "请简要说明取消课程的原因",
         "range_empty": "此时间段内没有即将开始的课程",
         "too_many": "超过100门课程落入范围 — 请拆分时间段"
+      }
+    },
+    "nameShared": "经其同意显示姓名",
+    "visits": "在此参加的课程：{count}",
+    "firstTime": "第一次与你上课",
+    "byPass": "由通票覆盖",
+    "note": {
+      "add": "添加私人备注",
+      "edit": "编辑备注",
+      "save": "保存备注",
+      "clear": "删除备注",
+      "cancel": "取消",
+      "placeholder": "老师需要了解的事项——伤病、水平、偏好",
+      "privacy": "学生在其个人中心看不到此备注，但可在个人数据导出中申请获取.",
+      "by": "私人备注 · 最近由{who}编辑",
+      "byUnknown": "私人备注",
+      "err": {
+        "unauth": "请重新登录.",
+        "forbidden": "你并未负责这节课.",
+        "not_found": "我们找不到此预订.",
+        "note_required": "请先填写备注.",
+        "note_too_long": "备注过长."
+      }
+    },
+    "writeStudent": {
+      "open": "给学生发消息",
+      "placeholder": "关于此课程的消息",
+      "hint": "他们会看到你所指的课程。这是你们两人之间的私密对话.",
+      "send": "发送",
+      "cancel": "取消",
+      "err": {
+        "unauth": "请重新登录。",
+        "not_found": "我们找不到此预约。",
+        "not_instructor": "只有分配到本节课的老师可以给学生发消息。",
+        "booking_cancelled": "此预约已取消。",
+        "slot_cancelled": "本节课已取消。",
+        "window_closed": "距离上课已超过30天。",
+        "blocked": "学生已关闭此对话。",
+        "self_thread": "这是你自己的预约。",
+        "profile_off": "此对话未开启。",
+        "body_required": "请先撰写消息。",
+        "body_too_long": "消息过长。",
+        "daily_limit": "你已达到今日消息上限。",
+        "unanswered_limit": "请等待回复后再发送。",
+        "reason_required": "请提供原因。",
+        "not_specialist": "只有老师可以这么做。"
       }
     }
   },

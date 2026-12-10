@@ -58,6 +58,10 @@ export const PERSONAL_SURFACE: Record<string, SurfaceEntry> = {
   Sale: { included: true },
   ClassBooking: { included: true },
   ClassWaitlist: { included: true },
+  /// Заметка студии обо мне как ученике (слайс FL). Входит в выгрузку: приватных от
+  /// самого человека данных о человеке не бывает — Art. 15 даёт ему право их получить,
+  /// и преподавателю это сказано на экране, а не умолчано. Автор вырезан: чужая личность.
+  ClassStudentNote: { included: true },
   Pass: { included: true },
   PassVisit: { included: false, why: "journal" },
   CourseAccess: { included: true },

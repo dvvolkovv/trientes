@@ -110,6 +110,8 @@ export type ProThreadView = {
   /** Есть ли у второй стороны включённый профиль: тогда из нитки ведёт его карточка. */
   otherIsSpecialist: boolean;
   blocked: boolean;
+  /** Кто закрыл (слайс FL): у сторон разные слова и разные кнопки. */
+  blockedBySide: ProSide | null;
   blockReason: string | null;
   messages: {
     id: string;
@@ -139,6 +141,7 @@ export async function readProThread(id: string, userId: string): Promise<ProThre
       specialistUserId: true,
       customerUserId: true,
       blockedAt: true,
+      blockedBySide: true,
       blockReason: true,
       specialist: { select: { ...SIDE_USER_SELECT, specialistProfile: { select: { enabled: true } } } },
       customer: { select: { ...SIDE_USER_SELECT, specialistProfile: { select: { enabled: true } } } },
@@ -173,9 +176,11 @@ export async function readProThread(id: string, userId: string): Promise<ProThre
     otherAvatar: other.image,
     otherIsSpecialist: other.specialistProfile?.enabled === true,
     blocked: row.blockedAt !== null,
-    // Причина блокировки внутренняя: заказчик видит только, что разговор закрыт
-    // (дословно решение BQ).
-    blockReason: side === "SPECIALIST" ? row.blockReason : null,
+    // Пустая сторона у прежних строк читается как `SPECIALIST`: до слайса FL закрыть
+    // мог только он, и выдумывать им другую сторону нельзя.
+    blockedBySide: row.blockedAt ? ((row.blockedBySide ?? "SPECIALIST") as ProSide) : null,
+    // Причина блокировки внутренняя: её видит тот, кто её написал (решение BQ).
+    blockReason: row.blockedAt && (row.blockedBySide ?? "SPECIALIST") === side ? row.blockReason : null,
     messages: row.messages.map((m) => ({
       id: m.id,
       side: m.side,
