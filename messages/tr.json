@@ -9350,7 +9350,8 @@
       "not_found": "Görüşme bulunamadı.",
       "reason_required": "Kısa bir gerekçe yazın (en az üç karakter).",
       "not_specialist": "Bunu yalnızca uzman yapabilir."
-    }
+    },
+    "aboutClass": "Ders hakkında: {name} · {when}"
   },
   "proDirectory": {
     "metaTitle": "Ustalar",
@@ -9885,6 +9886,31 @@
       "one": "Takvime ekle",
       "all": "Takvimdeki tüm derslerim",
       "calendarName": "Derslerim — Trientes"
+    },
+    "teacher": "Öğretmen:",
+    "writeTeacher": {
+      "open": "Öğretmene yaz",
+      "placeholder": "Bu ders hakkında öğretmeninize bir soru",
+      "send": "Gönder",
+      "cancel": "İptal",
+      "hint": "{name} hangi ders hakkında sorduğunuzu görecek. Stüdyo için sorular “Stüdyoya sor” üzerinden gider",
+      "err": {
+        "unauth": "Lütfen yeniden oturum açın.",
+        "not_found": "Bu dersi rezervasyonlarınızla eşleştiremedik.",
+        "booking_cancelled": "Rezervasyonunuz iptal edildi, bu yüzden bu konuşma açık değil.",
+        "slot_cancelled": "Ders iptal edildi — bunun yerine stüdyoya yazın.",
+        "window_closed": "Dersten bu yana 30 günden fazla geçti.",
+        "not_named": "Bu öğretmen platform üzerinden mesaj kabul etmiyor — bunun yerine stüdyoya yazın.",
+        "self_thread": "Bu sizin kendi dersiniz.",
+        "blocked": "Öğretmen bu konuşmayı kapattı.",
+        "profile_off": "Bu öğretmen platform üzerinden mesaj kabul etmiyor — bunun yerine stüdyoya yazın.",
+        "body_required": "Önce bir mesaj yazın.",
+        "body_too_long": "Mesaj çok uzun.",
+        "daily_limit": "Bugünkü mesaj limitine ulaştınız.",
+        "unanswered_limit": "Yeniden yazmadan önce yanıt bekleyin.",
+        "reason_required": "Bir neden belirtin.",
+        "not_specialist": "Bunu yalnızca öğretmen yapabilir."
+      }
     }
   },
   "cabinetClasses": {

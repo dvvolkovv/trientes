@@ -9350,7 +9350,8 @@
       "not_found": "未找到会话。",
       "reason_required": "请给出简短原因（至少三个字符）。",
       "not_specialist": "只有专家可以执行此操作。"
-    }
+    },
+    "aboutClass": "关于课程：{name} · {when}"
   },
   "proDirectory": {
     "metaTitle": "专业人士",
@@ -9885,6 +9886,31 @@
       "one": "添加到日历",
       "all": "将我的所有课程添加到日历",
       "calendarName": "我的课程 — Trientes"
+    },
+    "teacher": "老师：",
+    "writeTeacher": {
+      "open": "写信给老师",
+      "placeholder": "就本课程向老师提问",
+      "send": "发送",
+      "cancel": "取消",
+      "hint": "{name} 会看到你所咨询的课程。给工作室的问题请通过“询问工作室”。",
+      "err": {
+        "unauth": "请重新登录。",
+        "not_found": "我们无法将此课程与你的预订匹配。",
+        "booking_cancelled": "你的预订已被取消，因此此会话未开启。",
+        "slot_cancelled": "该课程已取消——请改为联系工作室。",
+        "window_closed": "距上课已超过30天。",
+        "not_named": "该教师不通过平台接收消息—请改为联系工作室。",
+        "self_thread": "这是你自己的课程。",
+        "blocked": "该老师已关闭此会话。",
+        "profile_off": "该教师不通过平台接收消息—请改为联系工作室。",
+        "body_required": "请先写一条消息。",
+        "body_too_long": "消息过长。",
+        "daily_limit": "你已达到今日消息上限。",
+        "unanswered_limit": "请等待回复后再写。",
+        "reason_required": "请提供原因。",
+        "not_specialist": "只有老师可以这么做。"
+      }
     }
   },
   "cabinetClasses": {

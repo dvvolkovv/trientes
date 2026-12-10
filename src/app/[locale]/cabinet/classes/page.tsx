@@ -12,6 +12,8 @@ import { RescheduleBooking } from "@/components/classes/reschedule-booking";
 import { ShowTicket } from "@/components/classes/show-ticket";
 import { WaitlistEntryActions } from "@/components/classes/waitlist-entry";
 import { MessageStoreButton } from "@/components/customer-messages/message-store-button";
+import { WriteInstructor } from "@/components/classes/write-instructor";
+import { instructorChatAllowed } from "@/lib/classes/instructor-chat";
 import { CARD_ACTION } from "@/lib/company-card-ui";
 import { prisma } from "@/lib/prisma";
 import { intlLocale } from "@/lib/locales";
@@ -173,6 +175,20 @@ export default async function MyClassesPage({ params }: { params: Promise<{ loca
                   </Link>
                 </p>
                 <p className="mt-2 text-[13px] font-semibold">{state}</p>
+                {/* Кто ведёт занятие. Имя названо двумя согласиями (DD) — до слайса FK
+                    кабинет его не показывал вовсе, и человек не знал, к кому идёт. */}
+                {row.instructor ? (
+                  <p className="mt-1 text-[13px]">
+                    {t("teacher")}{" "}
+                    {row.instructor.username ? (
+                      <Link href={`/${locale}/pro/${row.instructor.username}`} className="text-accent">
+                        {row.instructor.name}
+                      </Link>
+                    ) : (
+                      row.instructor.name
+                    )}
+                  </p>
+                ) : null}
                 {/* «Что взять с собой» (слайс FI): поле шаблона занятия заполнено
                     продавцом с DG, и до слайса человек искал его на странице паспорта —
                     то есть собирался на занятие, читая цену и время. */}
@@ -279,6 +295,18 @@ export default async function MyClassesPage({ params }: { params: Promise<{ loca
                       </div>
                     ) : null}
                   </>
+                ) : null}
+                {/* Личная нитка с преподавателем (слайс FK, решение D2). Дверь открывают
+                    запись и названное имя; окно закрывается через 30 дней после занятия,
+                    и уже начатый разговор это правило не трогает (`replyInProThread`). */}
+                {row.instructor && instructorChatAllowed(row, slot, { named: true, now }).ok ? (
+                  <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                    <WriteInstructor
+                      bookingId={row.id}
+                      instructorName={row.instructor.name}
+                      locale={locale}
+                    />
+                  </div>
                 ) : null}
               </li>
             );

@@ -16,6 +16,8 @@ import {
 } from "@/lib/specialists/messages";
 import { specialistDisplayName } from "@/lib/specialists/read";
 import { miniState } from "@/lib/mini/rules";
+import { instructorChatAllowed, type InstructorChatReason } from "@/lib/classes/instructor-chat";
+import { instructorNamed } from "@/lib/specialists/company-link";
 
 const SITE_ORIGIN = process.env.SITE_ORIGIN ?? "https://trientes.org";
 /** Сколько знаков сообщения уходит в уведомление: остальное человек прочтёт в нитке. */
@@ -34,7 +36,13 @@ function startOfToday(): Date {
 
 type Fail = {
   ok: false;
-  reason: ProPostReason | "unauth" | "not_found" | "reason_required" | "not_specialist";
+  reason:
+    | ProPostReason
+    | InstructorChatReason
+    | "unauth"
+    | "not_found"
+    | "reason_required"
+    | "not_specialist";
 };
 
 export type ProMessageResult = { ok: true; threadId: string } | Fail;
@@ -67,6 +75,101 @@ async function notifyOther(input: {
 }
 
 /**
+ * Общая часть всех дверей заказчика: счёт потолков, нитка, запись и уведомление.
+ *
+ * Дверей три (включённый профиль DB, живое объявление DN, запись на занятие FK), и они
+ * отличаются **только тем, чем открываются**. Третья копия этих сорока строк разошлась
+ * бы с первыми двумя — у записи один автор (правило BI, урок BX о двух сборках).
+ */
+async function postAsCustomer(input: {
+  userId: string;
+  otherUserId: string;
+  body: string;
+  /** Чем открыта дверь: для `validateCustomerPost` это и значит «профиль включён». */
+  doorOpen: boolean;
+  /** Пометка «по занятию» (FK): ставит её сервер, а не браузер. */
+  classSlotId?: string | null;
+}): Promise<ProMessageResult> {
+  const { userId, otherUserId } = input;
+  const body = input.body;
+
+  const thread = await prisma.specialistThread.findUnique({
+    where: { specialistUserId_customerUserId: { specialistUserId: otherUserId, customerUserId: userId } },
+    select: { id: true, blockedAt: true },
+  });
+
+  const [todayCount, lastMessages] = await Promise.all([
+    prisma.specialistMessage.count({
+      where: { authorUserId: userId, side: "CUSTOMER", createdAt: { gte: startOfToday() } },
+    }),
+    thread
+      ? prisma.specialistMessage.findMany({
+          where: { threadId: thread.id },
+          orderBy: { createdAt: "desc" },
+          take: 20,
+          select: { side: true },
+        })
+      : Promise.resolve([] as { side: "SPECIALIST" | "CUSTOMER" }[]),
+  ]);
+
+  let unanswered = 0;
+  for (const m of lastMessages) {
+    if (m.side !== "CUSTOMER") break;
+    unanswered += 1;
+  }
+
+  const check = validateCustomerPost(body, {
+    blocked: thread?.blockedAt != null,
+    profileEnabled: input.doorOpen,
+    threadExists: thread !== null,
+    self: otherUserId === userId,
+    todayCount,
+    unansweredCount: unanswered,
+  });
+  if (!check.ok) return { ok: false, reason: check.reason };
+
+  const now = new Date();
+  const saved = await prisma.$transaction(async (tx) => {
+    const row =
+      thread ??
+      (await tx.specialistThread.create({
+        data: { specialistUserId: otherUserId, customerUserId: userId },
+        select: { id: true, blockedAt: true },
+      }));
+    await tx.specialistMessage.create({
+      data: {
+        threadId: row.id,
+        side: "CUSTOMER",
+        authorUserId: userId,
+        body: body.trim(),
+        classSlotId: input.classSlotId ?? null,
+      },
+    });
+    await tx.specialistThread.update({
+      where: { id: row.id },
+      // Написавший своё прочёл: иначе значок зажигался бы от своих же слов.
+      data: { lastMessageAt: now, customerReadAt: now },
+    });
+    return row;
+  });
+
+  const me = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { firstName: true, lastName: true, name: true, username: true },
+  });
+  await notifyOther({
+    userId: otherUserId,
+    fromName: me ? specialistDisplayName(me) || (me.username ?? "") : "",
+    threadId: saved.id,
+    body: body.trim(),
+    key: "toSpecialist",
+  });
+
+  revalidatePath("/", "layout");
+  return { ok: true, threadId: saved.id };
+}
+
+/**
  * Написать специалисту. Нитка одна на пару (`@@unique`): второе обращение — та же
  * нитка, иначе ответ уходит в одну, а человек смотрит в другую (решение BQ).
  */
@@ -93,73 +196,12 @@ export async function writeToSpecialist(
   });
   if (!pro) return { ok: false, reason: "not_found" };
 
-  const thread = await prisma.specialistThread.findUnique({
-    where: { specialistUserId_customerUserId: { specialistUserId: pro.id, customerUserId: userId } },
-    select: { id: true, blockedAt: true },
+  return postAsCustomer({
+    userId,
+    otherUserId: pro.id,
+    body,
+    doorOpen: pro.specialistProfile?.enabled === true,
   });
-
-  const [todayCount, lastMessages] = await Promise.all([
-    prisma.specialistMessage.count({
-      where: { authorUserId: userId, side: "CUSTOMER", createdAt: { gte: startOfToday() } },
-    }),
-    thread
-      ? prisma.specialistMessage.findMany({
-          where: { threadId: thread.id },
-          orderBy: { createdAt: "desc" },
-          take: 20,
-          select: { side: true },
-        })
-      : Promise.resolve([] as { side: "SPECIALIST" | "CUSTOMER" }[]),
-  ]);
-
-  let unanswered = 0;
-  for (const m of lastMessages) {
-    if (m.side !== "CUSTOMER") break;
-    unanswered += 1;
-  }
-
-  const check = validateCustomerPost(body, {
-    blocked: thread?.blockedAt != null,
-    profileEnabled: pro.specialistProfile?.enabled === true,
-    threadExists: thread !== null,
-    self: pro.id === userId,
-    todayCount,
-    unansweredCount: unanswered,
-  });
-  if (!check.ok) return { ok: false, reason: check.reason };
-
-  const now = new Date();
-  const saved = await prisma.$transaction(async (tx) => {
-    const row =
-      thread ??
-      (await tx.specialistThread.create({
-        data: { specialistUserId: pro.id, customerUserId: userId },
-        select: { id: true, blockedAt: true },
-      }));
-    await tx.specialistMessage.create({
-      data: { threadId: row.id, side: "CUSTOMER", authorUserId: userId, body: body.trim() },
-    });
-    await tx.specialistThread.update({
-      where: { id: row.id },
-      data: { lastMessageAt: now, customerReadAt: now },
-    });
-    return row;
-  });
-
-  const me = await prisma.user.findUnique({
-    where: { id: userId },
-    select: { firstName: true, lastName: true, name: true, username: true },
-  });
-  await notifyOther({
-    userId: pro.id,
-    fromName: me ? specialistDisplayName(me) || (me.username ?? "") : "",
-    threadId: saved.id,
-    body: body.trim(),
-    key: "toSpecialist",
-  });
-
-  revalidatePath("/", "layout");
-  return { ok: true, threadId: saved.id };
 }
 
 /**
@@ -199,75 +241,78 @@ export async function writeToMiniSeller(
   // него больше нет ничего (то же, что выключенный профиль в `writeToSpecialist`).
   if (!mini || miniState(mini) !== "LIVE") return { ok: false, reason: "not_found" };
 
-  const seller = mini.author;
-  const thread = await prisma.specialistThread.findUnique({
-    where: { specialistUserId_customerUserId: { specialistUserId: seller.id, customerUserId: userId } },
-    select: { id: true, blockedAt: true },
-  });
-
-  const [todayCount, lastMessages] = await Promise.all([
-    prisma.specialistMessage.count({
-      where: { authorUserId: userId, side: "CUSTOMER", createdAt: { gte: startOfToday() } },
-    }),
-    thread
-      ? prisma.specialistMessage.findMany({
-          where: { threadId: thread.id },
-          orderBy: { createdAt: "desc" },
-          take: 20,
-          select: { side: true },
-        })
-      : Promise.resolve([] as { side: "SPECIALIST" | "CUSTOMER" }[]),
-  ]);
-
-  let unanswered = 0;
-  for (const m of lastMessages) {
-    if (m.side !== "CUSTOMER") break;
-    unanswered += 1;
-  }
-
-  const check = validateCustomerPost(body, {
-    blocked: thread?.blockedAt != null,
+  return postAsCustomer({
+    userId,
+    otherUserId: mini.author.id,
+    body,
     // Дверь открыло живое объявление — именно это здесь значит «профиль включён».
-    profileEnabled: true,
-    threadExists: thread !== null,
-    self: seller.id === userId,
-    todayCount,
-    unansweredCount: unanswered,
+    doorOpen: true,
   });
-  if (!check.ok) return { ok: false, reason: check.reason };
+}
 
-  const now = new Date();
-  const saved = await prisma.$transaction(async (tx) => {
-    const row =
-      thread ??
-      (await tx.specialistThread.create({
-        data: { specialistUserId: seller.id, customerUserId: userId },
-        select: { id: true, blockedAt: true },
-      }));
-    await tx.specialistMessage.create({
-      data: { threadId: row.id, side: "CUSTOMER", authorUserId: userId, body: body.trim() },
-    });
-    await tx.specialistThread.update({
-      where: { id: row.id },
-      data: { lastMessageAt: now, customerReadAt: now },
-    });
-    return row;
+/**
+ * Написать **преподавателю своего занятия** (слайс FK, решение D2). Третья дверь той же
+ * нитки: открывают её запись на занятие и названное имя (два согласия DD) — правило
+ * целиком в `instructorChatAllowed`, и то же правило решает, рисовать ли кнопку.
+ *
+ * Занятие берётся **из записи**, а не из параметра: пометка «по занятию» иначе была бы
+ * утверждением о занятии, к которому человек не имеет отношения (дословно правило FI).
+ */
+export async function writeToClassInstructor(
+  bookingIdRaw: unknown,
+  bodyRaw: unknown,
+): Promise<ProMessageResult> {
+  const userId = await requireUserId();
+  if (!userId) return { ok: false, reason: "unauth" };
+  const bookingId = typeof bookingIdRaw === "string" ? bookingIdRaw.trim() : "";
+  const body = typeof bodyRaw === "string" ? bodyRaw.slice(0, PRO_BODY_CHARS + 1) : "";
+  if (!bookingId) return { ok: false, reason: "not_found" };
+
+  // Чужая запись читается как несуществующая: знать, кто ещё ходит на занятие,
+  // посторонний не должен (правило DH о чужом черновике).
+  const booking = await prisma.classBooking.findFirst({
+    where: { id: bookingId, userId },
+    select: {
+      status: true,
+      slot: {
+        select: {
+          id: true,
+          startsAt: true,
+          status: true,
+          companyId: true,
+          instructorUserId: true,
+          instructor: { select: { id: true, specialistProfile: { select: { enabled: true } } } },
+          company: { select: { status: true, suspendedAt: true, deletedAt: true } },
+        },
+      },
+    },
+  });
+  const instructor = booking?.slot.instructor;
+  if (!booking || !instructor) return { ok: false, reason: "not_found" };
+  const slot = booking.slot;
+
+  const mark = await prisma.companyMember.findUnique({
+    where: { companyId_userId: { companyId: slot.companyId, userId: instructor.id } },
+    select: { canActForCompany: true },
+  });
+  const named = instructorNamed({
+    profileEnabled: instructor.specialistProfile?.enabled === true,
+    canActForCompany: mark?.canActForCompany === true,
+    companyPublic:
+      slot.company.status === "APPROVED" && !slot.company.suspendedAt && !slot.company.deletedAt,
   });
 
-  const me = await prisma.user.findUnique({
-    where: { id: userId },
-    select: { firstName: true, lastName: true, name: true, username: true },
-  });
-  await notifyOther({
-    userId: seller.id,
-    fromName: me ? specialistDisplayName(me) || (me.username ?? "") : "",
-    threadId: saved.id,
-    body: body.trim(),
-    key: "toSpecialist",
-  });
+  const gate = instructorChatAllowed(booking, slot, { named });
+  if (!gate.ok) return { ok: false, reason: gate.reason };
 
-  revalidatePath("/", "layout");
-  return { ok: true, threadId: saved.id };
+  return postAsCustomer({
+    userId,
+    otherUserId: instructor.id,
+    body,
+    // Дверь открыли запись и названное имя — именно это здесь значит «профиль включён».
+    doorOpen: true,
+    classSlotId: slot.id,
+  });
 }
 
 /** Ответ в нитке — своей стороной, какой бы она ни была. */

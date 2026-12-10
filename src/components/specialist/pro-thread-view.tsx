@@ -24,6 +24,8 @@ export type ProMessageRow = {
   orderId?: string | null;
   orderEvent?: string | null;
   orderNumber?: number | null;
+  /** Пометка «по занятию» (слайс FK): видят обе стороны, время — в поясе занятия. */
+  slot?: { name: string; startsAt: string; timezone: string } | null;
 };
 
 /** Раз в 15 секунд и только пока вкладка видна — вебсокетов в проекте нет (BP). */
@@ -151,6 +153,21 @@ export function ProThreadView({
                 {format.dateTime(new Date(row.createdAt), { dateStyle: "short", timeStyle: "short" })}
               </span>
             </div>
+            {/* Пометка «по занятию» (слайс FK): предмет разговора назвал ученик, и
+                преподавателю он нужен не меньше — иначе непонятно, откуда этот
+                разговор. Время в поясе занятия, как везде у расписания (правило BN). */}
+            {row.slot ? (
+              <p className="num mb-1 text-[12px] text-muted">
+                {t("aboutClass", {
+                  name: row.slot.name,
+                  when: format.dateTime(new Date(row.slot.startsAt), {
+                    timeZone: row.slot.timezone,
+                    dateStyle: "short",
+                    timeStyle: "short",
+                  }),
+                })}
+              </p>
+            ) : null}
             <p className="whitespace-pre-line text-[14px] leading-relaxed">
               {row.deleted ? <span className="text-muted">{t("withdrawn")}</span> : row.body}
             </p>

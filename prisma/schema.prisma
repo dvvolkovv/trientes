@@ -5341,10 +5341,18 @@ model SpecialistMessage {
   order      ServiceOrder? @relation(fields: [orderId], references: [id], onDelete: Cascade)
   orderEvent String?
 
+  /// Пометка «по занятию» (слайс FK, решение D2). Ставит её сервер из самой записи
+  /// человека: иначе она была бы утверждением о занятии, к которому он не имеет
+  /// отношения (дословно правило FI). Связь рвётся, а не каскадит — снятое занятие не
+  /// уносит разговор о нём.
+  classSlotId String?
+  classSlot   ClassSlot? @relation("SpecialistMessageSlot", fields: [classSlotId], references: [id], onDelete: SetNull)
+
   createdAt DateTime @default(now())
 
   @@index([threadId, createdAt])
   @@index([orderId, createdAt])
+  @@index([classSlotId])
 }
 
 /// Шаги заказа услуги (слайс DE, ТЗ § «Цикл заказа»). Денег в слайсе нет:
@@ -5659,6 +5667,9 @@ model ClassSlot {
   passVisits PassVisit[]     @relation("PassVisitSlot")
   /// Сообщения студии, помеченные этим занятием (слайс FI).
   customerMessages CustomerMessage[] @relation("CustomerMessageSlot")
+
+  /// Пометка «по занятию» в личной нитке с преподавателем (слайс FK).
+  proMessages SpecialistMessage[] @relation("SpecialistMessageSlot")
 
   @@index([offerId, startsAt])
   @@index([productId, status, startsAt])

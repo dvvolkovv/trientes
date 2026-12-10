@@ -9,7 +9,7 @@
  * предприятий: человек мог купить один и тот же чай у двоих, и у каждого своя оценка.
  */
 import { prisma } from "@/lib/prisma";
-import { companyMarkVisible } from "@/lib/specialists/company-link";
+import { instructorNamed } from "@/lib/specialists/company-link";
 import type { ReviewProofKey } from "@/lib/reviews/rules";
 
 export type PurchaseFact = {
@@ -118,17 +118,21 @@ export async function purchasesOf(userId: string, productId: string): Promise<Pu
   const markOf = new Map(
     marks.map((m) => [
       `${m.companyId}:${m.userId}`,
-      companyMarkVisible({
+      {
         canActForCompany: m.canActForCompany,
         companyPublic: m.company.status === "APPROVED" && !m.company.suspendedAt && !m.company.deletedAt,
-      }),
+      },
     ]),
   );
 
   for (const b of bookings) {
     const teacher = b.slot.instructor;
-    const named =
-      Boolean(teacher?.specialistProfile?.enabled) && markOf.get(`${b.slot.companyId}:${teacher?.id}`) === true;
+    const mark = markOf.get(`${b.slot.companyId}:${teacher?.id}`);
+    const named = instructorNamed({
+      profileEnabled: Boolean(teacher?.specialistProfile?.enabled),
+      canActForCompany: mark?.canActForCompany ?? false,
+      companyPublic: mark?.companyPublic ?? false,
+    });
     put({
       companyId: b.slot.companyId,
       companyName: b.slot.company.displayName,

@@ -122,6 +122,12 @@ export type ProThreadView = {
     orderId: string | null;
     orderEvent: string | null;
     orderNumber: number | null;
+    /**
+     * Пометка «по занятию» (слайс FK). Видят её **обе** стороны: предмет разговора назвал
+     * ученик, и преподавателю он нужен не меньше — иначе непонятно, откуда этот
+     * разговор. Время — в поясе занятия, как везде у расписания (правило BN).
+     */
+    slot: { id: string; name: string; startsAt: Date; timezone: string } | null;
   }[];
 };
 
@@ -147,6 +153,9 @@ export async function readProThread(id: string, userId: string): Promise<ProThre
           createdAt: true,
           orderEvent: true,
           order: { select: { id: true, number: true } },
+          classSlot: {
+            select: { id: true, startsAt: true, timezone: true, product: { select: { name: true } } },
+          },
         },
       },
     },
@@ -177,6 +186,14 @@ export async function readProThread(id: string, userId: string): Promise<ProThre
       orderId: m.order?.id ?? null,
       orderEvent: m.orderEvent,
       orderNumber: m.order?.number ?? null,
+      slot: m.classSlot
+        ? {
+            id: m.classSlot.id,
+            name: m.classSlot.product.name,
+            startsAt: m.classSlot.startsAt,
+            timezone: m.classSlot.timezone,
+          }
+        : null,
     })),
   };
 }

@@ -9350,7 +9350,8 @@
       "not_found": "대화를 찾을 수 없습니다.",
       "reason_required": "간단한 사유를 적어 주세요(최소 세 글자).",
       "not_specialist": "그건 전문가만 할 수 있습니다."
-    }
+    },
+    "aboutClass": "수업 정보: {name} · {when}"
   },
   "proDirectory": {
     "metaTitle": "전문가",
@@ -9885,6 +9886,31 @@
       "one": "캘린더에 추가",
       "all": "내 모든 수업을 캘린더에",
       "calendarName": "내 수업 — Trientes"
+    },
+    "teacher": "강사:",
+    "writeTeacher": {
+      "open": "교사에게 쓰기",
+      "placeholder": "이 수업에 대해 강사에게 묻고 싶은 내용",
+      "send": "보내기",
+      "cancel": "취소",
+      "hint": "{name}는 어떤 수업에 대한 질문인지 볼 수 있습니다. 스튜디오에 대한 질문은 “스튜디오에 문의”를 이용하세요.",
+      "err": {
+        "unauth": "다시 로그인해주세요.",
+        "not_found": "이 수업을 회원님의 예약과 연결할 수 없습니다.",
+        "booking_cancelled": "예약이 취소되어 이 대화를 열 수 없습니다.",
+        "slot_cancelled": "수업이 취소되었습니다 — 대신 스튜디오에 문의하세요.",
+        "window_closed": "수업 후 30일이 지났습니다.",
+        "not_named": "이 강사는 플랫폼을 통해 메시지를 받지 않습니다 — 대신 스튜디오로 연락해 주세요.",
+        "self_thread": "본인의 수업입니다.",
+        "blocked": "강사가 이 대화를 닫았습니다.",
+        "profile_off": "이 강사는 플랫폼을 통해 메시지를 받지 않습니다 — 대신 스튜디오로 연락해 주세요.",
+        "body_required": "먼저 메시지를 작성하세요.",
+        "body_too_long": "메시지가 너무 깁니다.",
+        "daily_limit": "오늘의 메시지 한도에 도달했습니다.",
+        "unanswered_limit": "다시 작성하기 전에 답장을 기다려주세요.",
+        "reason_required": "사유를 입력하세요.",
+        "not_specialist": "강사만 수행할 수 있습니다."
+      }
     }
   },
   "cabinetClasses": {

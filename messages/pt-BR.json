@@ -9350,7 +9350,8 @@
       "not_found": "Conversa não encontrada.",
       "reason_required": "Forneça um motivo curto (pelo menos três caracteres).",
       "not_specialist": "Apenas o especialista pode fazer isso."
-    }
+    },
+    "aboutClass": "Sobre a aula: {name} · {when}"
   },
   "proDirectory": {
     "metaTitle": "Especialistas",
@@ -9885,6 +9886,31 @@
       "one": "Adicionar ao calendário",
       "all": "Todas as minhas aulas no calendário",
       "calendarName": "Minhas aulas — Trientes"
+    },
+    "teacher": "Professor:",
+    "writeTeacher": {
+      "open": "Escrever para o professor",
+      "placeholder": "Uma pergunta para o seu professor sobre esta aula",
+      "send": "Enviar",
+      "cancel": "Cancelar",
+      "hint": "{name} verá sobre qual aula você está perguntando. Perguntas para o estúdio vão em “Perguntar ao estúdio”.",
+      "err": {
+        "unauth": "Faça login novamente, por favor.",
+        "not_found": "Não conseguimos relacionar esta aula às suas reservas.",
+        "booking_cancelled": "Sua reserva foi cancelada, então esta conversa não está aberta.",
+        "slot_cancelled": "A aula foi cancelada — escreva para o estúdio.",
+        "window_closed": "Já se passaram mais de 30 dias desde a aula.",
+        "not_named": "Este professor não recebe mensagens pela plataforma — escreva para o estúdio.",
+        "self_thread": "Esta é a sua própria aula.",
+        "blocked": "O professor encerrou esta conversa.",
+        "profile_off": "Este professor não recebe mensagens pela plataforma — escreva para o estúdio.",
+        "body_required": "Escreva uma mensagem primeiro.",
+        "body_too_long": "A mensagem é muito longa.",
+        "daily_limit": "Você atingiu o limite de mensagens de hoje.",
+        "unanswered_limit": "Aguarde uma resposta antes de escrever novamente.",
+        "reason_required": "Informe um motivo.",
+        "not_specialist": "Apenas o professor pode fazer isso."
+      }
     }
   },
   "cabinetClasses": {

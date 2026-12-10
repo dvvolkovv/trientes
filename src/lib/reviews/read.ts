@@ -4,7 +4,7 @@
  * (выключатели читал фид, а витрина показывала выключенное).
  */
 import { prisma } from "@/lib/prisma";
-import { companyMarkVisible } from "@/lib/specialists/company-link";
+import { instructorNamed } from "@/lib/specialists/company-link";
 import { reviewPhotos, summarizeReviews, type ReviewSummary } from "@/lib/reviews/rules";
 
 export type PublicReview = {
@@ -93,12 +93,11 @@ export async function readProductReviews(
   const markOf = new Map(marks.map((m) => [`${m.companyId}:${m.userId}`, m.canActForCompany]));
   const teacherOf = (r: (typeof rows)[number]): { name: string; stars: number } | null => {
     if (r.instructorStars === null || !r.instructor) return null;
-    const named =
-      Boolean(r.instructor.specialistProfile?.enabled) &&
-      companyMarkVisible({
-        canActForCompany: markOf.get(`${r.companyId}:${r.instructor.id}`) ?? false,
-        companyPublic: r.company.status === "APPROVED" && !r.company.suspendedAt && !r.company.deletedAt,
-      });
+    const named = instructorNamed({
+      profileEnabled: Boolean(r.instructor.specialistProfile?.enabled),
+      canActForCompany: markOf.get(`${r.companyId}:${r.instructor.id}`) ?? false,
+      companyPublic: r.company.status === "APPROVED" && !r.company.suspendedAt && !r.company.deletedAt,
+    });
     if (!named) return null;
     return {
       name: r.instructor.name?.trim() || `@${r.instructor.username ?? ""}`,

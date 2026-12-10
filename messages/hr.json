@@ -9350,7 +9350,8 @@
       "not_found": "Razgovor nije pronađen.",
       "reason_required": "Navedite kratak razlog (barem tri znaka).",
       "not_specialist": "To može učiniti samo stručnjak."
-    }
+    },
+    "aboutClass": "O satu: {name} · {when}"
   },
   "proDirectory": {
     "metaTitle": "Majstori",
@@ -9885,6 +9886,31 @@
       "one": "Dodati u kalendar",
       "all": "Svi moji sati u kalendaru",
       "calendarName": "Moji sati — Trientes"
+    },
+    "teacher": "Predavač:",
+    "writeTeacher": {
+      "open": "Napisati učitelju",
+      "placeholder": "Pitanje za vašeg predavača o ovom satu",
+      "send": "Pošalji",
+      "cancel": "Odustani",
+      "hint": "{name} će vidjeti o kojem satu pitate. Pitanja za studio idu kroz „Pitaj studio”.",
+      "err": {
+        "unauth": "Prijavite se ponovno.",
+        "not_found": "Nismo mogli povezati ovaj sat s vašim rezervacijama.",
+        "booking_cancelled": "Vaša je rezervacija otkazana, stoga ovaj razgovor nije otvoren.",
+        "slot_cancelled": "Sat je otkazan — pišite umjesto toga studiju.",
+        "window_closed": "Prošlo je više od 30 dana od sata.",
+        "not_named": "Ovaj predavač ne prima poruke putem platforme — umjesto toga pišite studiju.",
+        "self_thread": "Ovo je vaš vlastiti sat.",
+        "blocked": "Predavač je zatvorio ovaj razgovor.",
+        "profile_off": "Ovaj predavač ne prima poruke putem platforme — umjesto toga pišite studiju.",
+        "body_required": "Najprije napišite poruku.",
+        "body_too_long": "Poruka je preduga.",
+        "daily_limit": "Dosegli ste današnje ograničenje poruka.",
+        "unanswered_limit": "Pričekajte odgovor prije ponovnog pisanja.",
+        "reason_required": "Navedite razlog.",
+        "not_specialist": "To može učiniti samo predavač."
+      }
     }
   },
   "cabinetClasses": {

@@ -2331,7 +2331,7 @@
         "photos": "Fotos",
         "coins": "Akzeptierte Coins",
         "socials": "Social-Links",
-        "website": "Website",
+        "website": "Webseite",
         "products": "Produkte zum Verkauf",
         "promos": "Aktuelle Angebote"
       },
@@ -2906,7 +2906,7 @@
       "slug": "Slug",
       "slugHint": "Kleinbuchstaben / Ziffern / Bindestriche, 2–40",
       "displayName": "Anzeigename",
-      "website": "Website",
+      "website": "Webseite",
       "legalName": "Juristischer Name",
       "logoUrl": "Logo-URL",
       "foundedYear": "Gegründet",
@@ -2961,7 +2961,7 @@
     "legalName": "Rechtlicher Name",
     "registrationNumber": "Registrierungsnummer",
     "taxNumber": "Steuernummer",
-    "website": "Website",
+    "website": "Webseite",
     "email": "E-Mail",
     "phone": "Telefon",
     "address": "Adresse",
@@ -9350,7 +9350,8 @@
       "not_found": "Unterhaltung nicht gefunden.",
       "reason_required": "Gib einen kurzen Grund an (mindestens drei Zeichen).",
       "not_specialist": "Das kann nur der Spezialist."
-    }
+    },
+    "aboutClass": "Über die Klasse: {name} · {when}"
   },
   "proDirectory": {
     "metaTitle": "Spezialisten",
@@ -9885,6 +9886,31 @@
       "one": "Zum Kalender hinzufügen",
       "all": "Alle meine Kurse im Kalender",
       "calendarName": "Meine Kurse — Trientes"
+    },
+    "teacher": "Lehrer:",
+    "writeTeacher": {
+      "open": "An die Lehrkraft schreiben",
+      "placeholder": "Eine Frage an deinen Lehrer zu diesem Kurs",
+      "send": "Senden",
+      "cancel": "Abbrechen",
+      "hint": "{name} sieht, zu welchem Kurs du fragst. Fragen an das Studio laufen über „Studio fragen“.",
+      "err": {
+        "unauth": "Bitte melde dich erneut an.",
+        "not_found": "Wir konnten diesen Kurs deinen Buchungen nicht zuordnen.",
+        "booking_cancelled": "Deine Buchung ist storniert, daher ist dieses Gespräch nicht offen.",
+        "slot_cancelled": "Der Kurs ist abgesagt — schreibe stattdessen dem Studio.",
+        "window_closed": "Seit dem Kurs sind mehr als 30 Tage vergangen.",
+        "not_named": "Diese Lehrkraft nimmt über die Plattform keine Nachrichten entgegen — schreibe stattdessen dem Studio.",
+        "self_thread": "Dies ist dein eigener Kurs.",
+        "blocked": "Der Lehrer hat dieses Gespräch geschlossen.",
+        "profile_off": "Diese Lehrkraft nimmt über die Plattform keine Nachrichten entgegen — schreibe stattdessen dem Studio.",
+        "body_required": "Schreibe zuerst eine Nachricht.",
+        "body_too_long": "Die Nachricht ist zu lang.",
+        "daily_limit": "Du hast das heutige Nachrichtenlimit erreicht.",
+        "unanswered_limit": "Warte auf eine Antwort, bevor du erneut schreibst.",
+        "reason_required": "Gib einen Grund an.",
+        "not_specialist": "Das kann nur der Lehrer."
+      }
     }
   },
   "cabinetClasses": {

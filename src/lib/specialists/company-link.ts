@@ -65,6 +65,20 @@ export function companyMarkVisible(link: {
   return link.canActForCompany && link.companyPublic;
 }
 
+/**
+ * Можно ли **назвать** человека преподавателем этого занятия: включённый профиль
+ * специалиста (DB) плюс отметка компании (DD). Правило одно на весь проект — публичное
+ * расписание, строка оценки в отзыве (FJ) и дверь личной нитки (FK) зовут его, а не
+ * выписывают руками: своя копия правила в проекте уже однажды отставала (уборка AU).
+ */
+export function instructorNamed(link: {
+  profileEnabled: boolean;
+  canActForCompany: boolean;
+  companyPublic: boolean;
+}): boolean {
+  return link.profileEnabled && companyMarkVisible(link);
+}
+
 /** Занят ли человек взятой задачей предприятия. */
 export function busyWithInternalTask(statuses: readonly string[]): boolean {
   return statuses.some((s) => s === "IN_PROGRESS");

@@ -9350,7 +9350,8 @@
       "not_found": "Konverzácia sa nenašla.",
       "reason_required": "Uveďte krátky dôvod (aspoň tri znaky).",
       "not_specialist": "To môže urobiť iba špecialista."
-    }
+    },
+    "aboutClass": "O hodine: {name} · {when}"
   },
   "proDirectory": {
     "metaTitle": "Špecialisti",
@@ -9885,6 +9886,31 @@
       "one": "Pridať do kalendára",
       "all": "Všetky moje lekcie v kalendári",
       "calendarName": "Moje lekcie — Trientes"
+    },
+    "teacher": "Učiteľ:",
+    "writeTeacher": {
+      "open": "Napísať učiteľovi",
+      "placeholder": "Otázka pre vášho učiteľa k tejto hodine",
+      "send": "Odoslať",
+      "cancel": "Zrušiť",
+      "hint": "{name} uvidí, ktorej hodiny sa vaša otázka týka. Otázky pre štúdio posielajte cez „Opýtať sa štúdia“.",
+      "err": {
+        "unauth": "Prihláste sa znova.",
+        "not_found": "Túto hodinu sa nám nepodarilo priradiť k vašim rezerváciám.",
+        "booking_cancelled": "Vaša rezervácia je zrušená, preto tento rozhovor nie je otvorený.",
+        "slot_cancelled": "Hodina je zrušená — namiesto toho napíšte štúdiu.",
+        "window_closed": "Od hodiny uplynulo viac ako 30 dní.",
+        "not_named": "Tento učiteľ neprijíma správy cez platformu — napíšte namiesto toho do štúdia.",
+        "self_thread": "Toto je vaša vlastná hodina.",
+        "blocked": "Učiteľ tento rozhovor uzavrel.",
+        "profile_off": "Tento učiteľ neprijíma správy cez platformu — napíšte namiesto toho do štúdia.",
+        "body_required": "Najprv napíšte správu.",
+        "body_too_long": "Správa je príliš dlhá.",
+        "daily_limit": "Dosiahli ste dnešný limit správ.",
+        "unanswered_limit": "Pred ďalšou správou počkajte na odpoveď.",
+        "reason_required": "Uveďte dôvod.",
+        "not_specialist": "To môže urobiť iba učiteľ."
+      }
     }
   },
   "cabinetClasses": {

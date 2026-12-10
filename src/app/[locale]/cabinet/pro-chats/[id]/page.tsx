@@ -56,6 +56,9 @@ export default async function ProThreadPage({
           orderId: m.orderId,
           orderEvent: m.orderEvent,
           orderNumber: m.orderNumber,
+          slot: m.slot
+            ? { name: m.slot.name, startsAt: m.slot.startsAt.toISOString(), timezone: m.slot.timezone }
+            : null,
         }))}
       />
     </CabinetSectionShell>

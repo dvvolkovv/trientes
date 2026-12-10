@@ -7,7 +7,7 @@ import { prisma } from "@/lib/prisma";
 import { PUBLIC_COMPANY } from "@/lib/company-visibility";
 import { VISIBLE_PRODUCT } from "@/lib/products/read";
 import { SELLABLE_OFFER, offerVisible } from "@/lib/products/offers-rules";
-import { companyMarkVisible } from "@/lib/specialists/company-link";
+import { instructorNamed } from "@/lib/specialists/company-link";
 import { PUBLIC_SLOTS_SHOWN, seatsLeft } from "@/lib/classes/rules";
 import { livePlatformLabel, liveUrlOf, opensMinutesOf } from "@/lib/classes/live";
 import { attrValueOf, pickAttributes } from "@/lib/products/variants";
@@ -57,7 +57,7 @@ export type PublicSlot = {
   placeCity: string | null;
   pointId: string | null;
   /**
-   * Инструктор назван покупателю только при двух согласиях (`companyMarkVisible`, DD):
+   * Инструктор назван покупателю только при двух согласиях (`instructorNamed`, DD):
    * имя человека на публичной странице — публикация его имени, и одного решения
    * предприятия тут мало.
    */
@@ -192,12 +192,11 @@ export async function readProductSchedule(
       // Имя названо при двух согласиях: человек включил профиль специалиста, а
       // предприятие — «может работать от имени компании» (DD). Предприятие здесь уже
       // публичное: таким его отобрал запрос.
-      const named =
-        Boolean(r.instructor?.specialistProfile?.enabled) &&
-        companyMarkVisible({
-          canActForCompany: markOf.get(`${r.companyId}:${r.instructor?.id}`) ?? false,
-          companyPublic: true,
-        });
+      const named = instructorNamed({
+        profileEnabled: Boolean(r.instructor?.specialistProfile?.enabled),
+        canActForCompany: markOf.get(`${r.companyId}:${r.instructor?.id}`) ?? false,
+        companyPublic: true,
+      });
       return {
         id: r.id,
         offerId: r.offerId,
@@ -412,6 +411,14 @@ export async function readMyBookings(userId: string, take = 50) {
           bookedSeats: true,
           point: { select: { id: true, name: true, city: true } },
           product: { select: BOOKING_PRODUCT_SELECT },
+          // Преподаватель (слайс FK): его имя и дверь «написать» открываются двумя
+          // согласиями (`instructorNamed`, DD) — тем же правилом, которым имя названо в
+          // публичном расписании и в строке оценки FJ.
+          instructorUserId: true,
+          companyId: true,
+          instructor: {
+            select: { id: true, name: true, username: true, specialistProfile: { select: { enabled: true } } },
+          },
           offer: {
             select: {
               price: true,
@@ -430,14 +437,58 @@ export async function readMyBookings(userId: string, take = 50) {
               // читает тот, у кого занятие сняли, и читать он должен не причину, а
               // обещание.
               providerCancelTerms: true,
-              company: { select: { id: true, displayName: true, logoUrl: true } },
+              company: {
+                select: {
+                  id: true,
+                  displayName: true,
+                  logoUrl: true,
+                  status: true,
+                  suspendedAt: true,
+                  deletedAt: true,
+                },
+              },
             },
           },
         },
       },
     },
   });
-  return rows;
+
+  // Можно ли назвать преподавателя **сейчас**: членство читается одним запросом на всю
+  // страницу, а не запросом на запись (дефект производительности AD).
+  const teacherIds = [...new Set(rows.map((r) => r.slot.instructorUserId).filter((id): id is string => Boolean(id)))];
+  const marks = teacherIds.length
+    ? await prisma.companyMember.findMany({
+        where: { userId: { in: teacherIds }, companyId: { in: rows.map((r) => r.slot.companyId) } },
+        select: { userId: true, companyId: true, canActForCompany: true },
+      })
+    : [];
+  const markOf = new Map(marks.map((m) => [`${m.companyId}:${m.userId}`, m.canActForCompany]));
+
+  return rows.map((r) => {
+    const teacher = r.slot.instructor;
+    const named = instructorNamed({
+      profileEnabled: Boolean(teacher?.specialistProfile?.enabled),
+      canActForCompany: markOf.get(`${r.slot.companyId}:${teacher?.id}`) ?? false,
+      companyPublic:
+        r.slot.offer.company.status === "APPROVED" &&
+        !r.slot.offer.company.suspendedAt &&
+        !r.slot.offer.company.deletedAt,
+    });
+    return {
+      ...r,
+      /// Непусто **только** когда имя можно назвать: безымянный «преподаватель занятия» —
+      /// должность, а не человек, и писать ему нельзя (решение FK, то же правило в FJ).
+      instructor:
+        named && teacher
+          ? {
+              userId: teacher.id,
+              name: teacher.name?.trim() || `@${teacher.username ?? ""}`,
+              username: teacher.username,
+            }
+          : null,
+    };
+  });
 }
 
 /**

@@ -6573,7 +6573,7 @@
     "sizeMeasureCm": "Mesure, cm",
     "sizeColumn": {
       "us": "US",
-      "eu": "EU",
+      "eu": "UE",
       "uk": "UK",
       "jp": "JP",
       "cn": "CN"
@@ -9350,7 +9350,8 @@
       "not_found": "Conversation introuvable.",
       "reason_required": "Indiquez une brève raison (au moins trois caractères).",
       "not_specialist": "Seul le spécialiste peut le faire."
-    }
+    },
+    "aboutClass": "À propos du cours : {name} · {when}"
   },
   "proDirectory": {
     "metaTitle": "Spécialistes",
@@ -9885,6 +9886,31 @@
       "one": "Ajouter au calendrier",
       "all": "Tous mes cours dans le calendrier",
       "calendarName": "Mes cours — Trientes"
+    },
+    "teacher": "Professeur :",
+    "writeTeacher": {
+      "open": "Écrire à l’enseignant",
+      "placeholder": "Une question pour votre professeur à propos de ce cours",
+      "send": "Envoyer",
+      "cancel": "Annuler",
+      "hint": "{name} verra de quel cours il s'agit. Les questions pour le studio passent par « Demander au studio ».",
+      "err": {
+        "unauth": "Veuillez vous reconnecter.",
+        "not_found": "Nous n'avons pas pu associer ce cours à vos réservations.",
+        "booking_cancelled": "Votre réservation est annulée, cette conversation n'est donc pas ouverte.",
+        "slot_cancelled": "Le cours est annulé — écrivez plutôt au studio.",
+        "window_closed": "Plus de 30 jours se sont écoulés depuis le cours.",
+        "not_named": "Cet enseignant n'accepte pas de messages via la plateforme — écrivez plutôt au studio.",
+        "self_thread": "C'est votre propre cours.",
+        "blocked": "Le professeur a fermé cette conversation.",
+        "profile_off": "Cet enseignant n'accepte pas de messages via la plateforme — écrivez plutôt au studio.",
+        "body_required": "Écrivez d'abord un message.",
+        "body_too_long": "Le message est trop long.",
+        "daily_limit": "Vous avez atteint la limite de messages du jour.",
+        "unanswered_limit": "Attendez une réponse avant de réécrire.",
+        "reason_required": "Indiquez une raison.",
+        "not_specialist": "Seul le professeur peut le faire."
+      }
     }
   },
   "cabinetClasses": {

@@ -9350,7 +9350,8 @@
       "not_found": "Conversation not found.",
       "reason_required": "Give a short reason (at least three characters).",
       "not_specialist": "Only the specialist can do that."
-    }
+    },
+    "aboutClass": "About the class: {name} · {when}"
   },
   "proDirectory": {
     "metaTitle": "Specialists",
@@ -9885,6 +9886,31 @@
       "one": "Add to calendar",
       "all": "All my classes in calendar",
       "calendarName": "My classes — Trientes"
+    },
+    "teacher": "Teacher:",
+    "writeTeacher": {
+      "open": "Write to the teacher",
+      "placeholder": "A question for your teacher about this class",
+      "send": "Send",
+      "cancel": "Cancel",
+      "hint": "{name} will see which class you are asking about. Questions for the studio go through “Ask the studio”.",
+      "err": {
+        "unauth": "Please sign in again.",
+        "not_found": "We could not match this class to your bookings.",
+        "booking_cancelled": "Your booking is cancelled, so this conversation is not open.",
+        "slot_cancelled": "The class is cancelled — write to the studio instead.",
+        "window_closed": "More than 30 days have passed since the class.",
+        "not_named": "This teacher does not take messages through the platform — write to the studio instead.",
+        "self_thread": "This is your own class.",
+        "blocked": "The teacher has closed this conversation.",
+        "profile_off": "This teacher does not take messages through the platform — write to the studio instead.",
+        "body_required": "Write a message first.",
+        "body_too_long": "The message is too long.",
+        "daily_limit": "You have reached today's message limit.",
+        "unanswered_limit": "Wait for a reply before writing again.",
+        "reason_required": "Give a reason.",
+        "not_specialist": "Only the teacher can do that."
+      }
     }
   },
   "cabinetClasses": {
