@@ -55,6 +55,13 @@ const LANGUAGE_NAMES: Record<string, string> = {
 const GLOSSARY: Record<string, string> = {
   ru: [
     "Trientes — brand name, never translate.",
+    // Слайс FG (выгрузка и удаление): «export» здесь не «экспорт» — так в проекте
+    // зовётся вывоз номенклатуры (DU) и отчётов (CL); о своих данных по-русски
+    // говорят «выгрузка». «Account» — учётная запись, never «аккаунт»/«профиль»:
+    // профиль это экран, а удаляется именно запись.
+    "data export (own personal data) → выгрузка данных, never «экспорт»",
+    "account → учётная запись, never «аккаунт»; delete account → удалить учётную запись",
+    "session → сеанс, never «сессия»; two-factor → второй фактор; compliance case → дело комплайнса",
     "cashback → кэшбэк (never «кешбэк»); loyalty → лояльность; level (client tier) → уровень",
     "merchant → продавец; product passport → паспорт товара; offer → предложение",
     "rate (percentage) → ставка; shelf (sales warehouse) → полка",

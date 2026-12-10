@@ -400,7 +400,8 @@
       "reset": "Sıfırla",
       "resultCount": "{total} kayıt · {totalPages} sayfadan {page}. sayfa",
       "prev": "Önceki",
-      "next": "Sonraki"
+      "next": "Sonraki",
+      "actorRemoved": "Hesap silindi"
     },
     "business": {
       "title": "Şirket noktaları",
@@ -2663,6 +2664,35 @@
         "aloneHere": "Bu sizin tek oturumunuz.",
         "closed": "Kapatılan: {count}"
       }
+    },
+    "data": {
+      "title": "Dışa aktarma ve silme",
+      "downloadTitle": "Verilerinizi indirin",
+      "downloadHint": "Hakkınızda tuttuğumuz her şeyi içeren bir JSON dosyası: profil, ayarlar, yer imleri, satın alımlar, rezervasyonlar, geçişler, incelemeler, ilanlar ve mesajlarınız. Parolalar ve erişim belirteçleri asla dahil edilmez ve dosyalar paketlenmek yerine bağlantı ile referanslanır.",
+      "download": "Verilerimi indir",
+      "deleteTitle": "Hesabını sil",
+      "deleteHint": "Bu geri alınamaz. Verilerinin bir kopyasını istiyorsan, önce indir.",
+      "goesTitle": "Neler gider",
+      "goesList": "Profil ve avatar, oturum açma yöntemleri ve oturumlar, ayarlar ve uyarılar, yer imleri ve puanlar, yorumların ve soruların, özel ilanlar, uzman profili ve dosya belgeleri, ders rezervasyonları ve bekleme listesi yerleri, paketler ve kurs erişimi, mesajların, ekip üyelikleri.",
+      "staysTitle": "Neler kalır",
+      "staysList": "Satın alımlarının makbuzları (satıcı bunları muhasebe kaydı olarak saklar), uyumluluk vaka geçmişi, şirket günlükleri ve platform denetim girişleri — bunların hepsi adın olmadan. Çalışma istatistiklerin seninle birlikte gider.",
+      "blockedTitle": "Henüz mümkün değil",
+      "blockers": {
+        "owns_company": "Bir şirkete sahipsin. Önce şirketi sil:",
+        "platform_staff": "Platform personelisin. Önce erişimini iptal etmesi için sahibinden iste.",
+        "live_service_order": "Devam eden hizmet siparişleri: {count}. Önce bitir ya da iptal et."
+      },
+      "delete": "Hesabımı sil",
+      "deleteSure": "Tekrar bas — bu her şeyi siler",
+      "staleLogin": "Hesap silmek için yeni bir oturum açma gerekir. Sen olduğunu doğrula.",
+      "confirmIdentity": "Ben olduğumu onayla",
+      "errors": {
+        "unauth": "Lütfen tekrar oturum aç.",
+        "verify_first": "Önce iki faktörlü kodunu gir.",
+        "stale_login": "Sen olduğunu doğrula, sonra yeniden dene.",
+        "not_confirmed": "Onaylamak için düğmeye bir kez daha bas.",
+        "blocked": "Bir şey hâlâ engelliyor — yukarıdaki listeye bak."
+      }
     }
   },
   "register": {
@@ -4470,6 +4500,10 @@
         "subject": "«{product}» çalışma alanında sizden bahsedildi",
         "body": "Pasaportun «{product}» bloğundaki bir not adınızı anıyor."
       }
+    },
+    "accountDeleted": {
+      "subject": "Trientes hesabınız silindi",
+      "text": "trientes.org'daki hesabınız kişisel verilerinizle birlikte silindi. Bu siz değilseniz, hemen bu mesaja yanıt verin."
     }
   },
   "captcha": {

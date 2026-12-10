@@ -400,7 +400,8 @@
       "reset": "Reset",
       "resultCount": "{total} entries · page {page} of {totalPages}",
       "prev": "Prev",
-      "next": "Next"
+      "next": "Next",
+      "actorRemoved": "Account deleted"
     },
     "business": {
       "title": "Company points",
@@ -2663,6 +2664,35 @@
         "aloneHere": "This is your only session.",
         "closed": "Closed: {count}"
       }
+    },
+    "data": {
+      "title": "Export and deletion",
+      "downloadTitle": "Download your data",
+      "downloadHint": "A JSON file with everything we hold about you: profile, settings, bookmarks, purchases, bookings, passes, reviews, listings and your messages. Passwords and access tokens are never included, and files are referenced by link rather than packed in.",
+      "download": "Download my data",
+      "deleteTitle": "Delete your account",
+      "deleteHint": "This cannot be undone. If you want a copy of your data, download it first.",
+      "goesTitle": "What goes",
+      "goesList": "Profile and avatar, sign-in methods and sessions, settings and alerts, bookmarks and ratings, your reviews and questions, private listings, specialist profile and dossier files, class bookings and waitlist places, passes and course access, your messages, team memberships.",
+      "staysTitle": "What stays",
+      "staysList": "Receipts for your purchases (the seller keeps them as accounting records), compliance case history, company journals and platform audit entries — all of them without your name. Your work statistics leave with you.",
+      "blockedTitle": "Not possible yet",
+      "blockers": {
+        "owns_company": "You own a company. Delete the company first:",
+        "platform_staff": "You are platform staff. Ask the owner to revoke your access first.",
+        "live_service_order": "Service orders in progress: {count}. Finish or cancel them first."
+      },
+      "delete": "Delete my account",
+      "deleteSure": "Press again — this deletes everything",
+      "staleLogin": "Deleting an account needs a fresh sign-in. Confirm that it is you.",
+      "confirmIdentity": "Confirm it is me",
+      "errors": {
+        "unauth": "Sign in again, please.",
+        "verify_first": "Enter your two-factor code first.",
+        "stale_login": "Confirm that it is you, then try again.",
+        "not_confirmed": "Press the button once more to confirm.",
+        "blocked": "Something still stands in the way — see the list above."
+      }
     }
   },
   "register": {
@@ -4470,6 +4500,10 @@
         "subject": "You were mentioned in the workspace of «{product}»",
         "body": "A note on a block of the passport «{product}» names you."
       }
+    },
+    "accountDeleted": {
+      "subject": "Your Trientes account has been deleted",
+      "text": "Your account on trientes.org has been deleted together with your personal data. If this was not you, reply to this message right away."
     }
   },
   "captcha": {

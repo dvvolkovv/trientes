@@ -1,0 +1,169 @@
+/**
+ * Где у нас личные данные — реестр и граница (слайс FG, ТЗ 13А.4).
+ *
+ * Связей на `User` в схеме сто с лишним, и выгрузка «всего о человеке» без такого
+ * перечня через три слайса станет неправдой: новая модель просто не попадёт в файл, и
+ * узнать об этом будет негде. Поэтому у каждой модели со связью на `User` здесь стоит
+ * решение — входит она в выгрузку или нет, и почему, — а тест сверяет реестр **со
+ * схемой**: забытая модель падает на сборке.
+ *
+ * Судьбу при удалении реестр не повторяет: её задаёт сама схема (`onDelete`), и второй
+ * список тех же решений разошёлся бы с первым (правило «у факта один автор»).
+ */
+
+/** Почему область не входит в выгрузку. */
+export type SkipReason =
+  /** Ключи и токены: хэш пароля, подписи билетов, коды восстановления. Это не
+   *  сведения о человеке, а средства доступа — выдавать их файлом незачем. */
+  | "secret"
+  /** Авторство в хозяйственном журнале предприятия или платформы: сведения
+   *  принадлежат предприятию (приход на склад, решение по заявке), человек в них —
+   *  подпись. Свои действия он видит в журнале того предприятия. */
+  | "journal"
+  /** Служебная строка связи без собственных сведений (членство в счётчике
+   *  прочитанного, строка-приглашение, отметка о доставке). */
+  | "serviceRow"
+  /** Чужие персональные данные: вторая сторона — человек, и его слова его. */
+  | "otherParty";
+
+export type SurfaceEntry = { included: true } | { included: false; why: SkipReason };
+
+/**
+ * Решение по каждой модели со связью на `User`.
+ *
+ * Правило отбора: выгружаем то, что человек **завёл о себе** (профиль, настройки,
+ * закладки, объявления, отзывы, профиль специалиста) и то, что он **получил как
+ * покупатель** (чеки, записи, абонементы, доступы, переписки). Авторство в чужих
+ * хозяйственных журналах не выгружаем — там данные предприятия.
+ */
+export const PERSONAL_SURFACE: Record<string, SurfaceEntry> = {
+  // Вход и сеансы
+  Account: { included: true },
+  Session: { included: true },
+  LoginAttempt: { included: true },
+  PasswordResetToken: { included: false, why: "secret" },
+  StaffMfa: { included: false, why: "secret" },
+  PushSubscription: { included: true },
+
+  // Личные предпочтения и закладки
+  UserInterest: { included: true },
+  Watchlist: { included: true },
+  ExchangeWatchlist: { included: true },
+  CardWatchlist: { included: true },
+  CoinRating: { included: true },
+  PriceAlert: { included: true },
+  GeoAlert: { included: true },
+
+  // Покупатель
+  Sale: { included: true },
+  ClassBooking: { included: true },
+  ClassWaitlist: { included: true },
+  Pass: { included: true },
+  PassVisit: { included: false, why: "journal" },
+  CourseAccess: { included: true },
+  ProductReview: { included: true },
+  ProductQuestion: { included: true },
+  ProductQuestionAnswer: { included: true },
+  CompanyFollow: { included: true },
+  PromoDelivery: { included: true },
+  PromoClick: { included: false, why: "serviceRow" },
+  CustomerThread: { included: true },
+  CustomerMessage: { included: true },
+  PriceRequest: { included: true },
+  PriceRequestRound: { included: false, why: "otherParty" },
+
+  // Частное объявление и профиль специалиста
+  MiniPassport: { included: true },
+  SpecialistProfile: { included: true },
+  SpecialistDocument: { included: true },
+  DossierAccess: { included: true },
+  DossierView: { included: true },
+  SpecialistThread: { included: true },
+  SpecialistMessage: { included: true },
+  ServiceOrder: { included: true },
+
+  // Заявки и жалобы, которые подал он сам
+  CoinRequest: { included: true },
+  CoinCardClaim: { included: true },
+  ProductClaim: { included: true },
+  ProductReport: { included: true },
+  PointReport: { included: true },
+  MediaClaim: { included: true },
+  RegisteredExchange: { included: true },
+  FintechCompany: { included: true },
+  ComplianceCase: { included: true },
+  CaseMessage: { included: true },
+
+  // Команды и права
+  CompanyMember: { included: true },
+  CompanyMemberInvite: { included: true },
+  CompanyInvite: { included: false, why: "serviceRow" },
+  StaffMember: { included: true },
+  StaffGrant: { included: true },
+  StaffInvite: { included: false, why: "serviceRow" },
+  CoinCardMember: { included: true },
+  CoinCardInvite: { included: false, why: "serviceRow" },
+  ProductMember: { included: false, why: "serviceRow" },
+  ProductMemberInvite: { included: true },
+  DomainClaimInvite: { included: false, why: "serviceRow" },
+  SupplyResponsible: { included: false, why: "serviceRow" },
+  CompanyChatRead: { included: false, why: "serviceRow" },
+  CompanyDeletionApproval: { included: false, why: "journal" },
+  CompanyDeletionRequest: { included: false, why: "journal" },
+  ProductBlockApprover: { included: false, why: "serviceRow" },
+  AdminNotification: { included: false, why: "serviceRow" },
+  CaseTimeEntry: { included: false, why: "journal" },
+
+  // Авторство в журналах предприятий и платформы
+  AdminAuditLog: { included: false, why: "journal" },
+  CompanyActionLog: { included: false, why: "journal" },
+  CompanyEvent: { included: false, why: "journal" },
+  CompanyChatMessage: { included: false, why: "journal" },
+  CompanyTask: { included: false, why: "journal" },
+  CompanyTaskComment: { included: false, why: "journal" },
+  CompanyAd: { included: false, why: "journal" },
+  CompanyDocument: { included: false, why: "journal" },
+  CompanyRevision: { included: false, why: "journal" },
+  CompanyPoint: { included: false, why: "journal" },
+  CompanyRule: { included: false, why: "journal" },
+  CompanyWebhook: { included: false, why: "journal" },
+  CompanyDealer: { included: false, why: "journal" },
+  CompanyCryptoAddress: { included: false, why: "journal" },
+  CompanyCryptoOperation: { included: false, why: "journal" },
+  CompanyPayLink: { included: false, why: "journal" },
+  CompanyPayLinkPending: { included: false, why: "journal" },
+  CompanyPayLinkChange: { included: false, why: "journal" },
+  CompanyPayLinkCode: { included: false, why: "secret" },
+  MerchantApiKey: { included: false, why: "secret" },
+  StockMovement: { included: false, why: "journal" },
+  ProductLot: { included: false, why: "journal" },
+  ProductEdit: { included: false, why: "journal" },
+  ProductNote: { included: false, why: "journal" },
+  ProductAudio: { included: false, why: "journal" },
+  ProductAiCheck: { included: false, why: "journal" },
+  ProductImport: { included: false, why: "journal" },
+  ProductRevision: { included: false, why: "journal" },
+  ProductRecall: { included: false, why: "journal" },
+  ProductRecallCheck: { included: false, why: "journal" },
+  ProductAttestation: { included: false, why: "journal" },
+  ProductBlockChange: { included: false, why: "journal" },
+  ProductBlockVersion: { included: false, why: "journal" },
+  OfferPromo: { included: false, why: "journal" },
+  PromoSend: { included: false, why: "journal" },
+  SellerAccessRequest: { included: false, why: "journal" },
+  WholesalePrice: { included: false, why: "journal" },
+  SupplyOrder: { included: false, why: "journal" },
+  SupplyOrderMessage: { included: false, why: "journal" },
+  ClassSlot: { included: false, why: "journal" },
+  Company: { included: false, why: "journal" },
+  Coin: { included: false, why: "journal" },
+  CoinCard: { included: false, why: "journal" },
+  CoinCardRevision: { included: false, why: "journal" },
+  CountryProfile: { included: false, why: "journal" },
+  DomainClaim: { included: false, why: "journal" },
+  DomainClaimEmail: { included: false, why: "journal" },
+  MediaAsset: { included: false, why: "journal" },
+  CaseEvent: { included: false, why: "journal" },
+  CaseCheck: { included: false, why: "journal" },
+  CaseDocument: { included: false, why: "journal" },
+};

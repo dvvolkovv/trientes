@@ -7,6 +7,7 @@ import { ProfileHeader } from "@/components/cabinet/profile-header";
 import { ProfileSection } from "@/components/cabinet/profile-section";
 import { SettingsSection } from "@/components/cabinet/settings-section";
 import { SecuritySection } from "@/components/cabinet/security-section";
+import { DataSection } from "@/components/cabinet/data-section";
 
 export const dynamic = "force-dynamic";
 
@@ -76,6 +77,8 @@ export default async function CabinetSectionPage({
           hasPassword={!!user.passwordHash}
           currentSessionToken={jar.get(authSessionCookieName())?.value ?? null}
         />
+
+        <DataSection locale={locale} userId={user.id} />
       </div>
     </CabinetSectionShell>
   );

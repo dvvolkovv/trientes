@@ -400,7 +400,8 @@
       "reset": "Redefinir",
       "resultCount": "{total} registros · página {page} de {totalPages}",
       "prev": "Anterior",
-      "next": "Próxima"
+      "next": "Próxima",
+      "actorRemoved": "Conta excluída"
     },
     "business": {
       "title": "Pontos de empresa",
@@ -2663,6 +2664,35 @@
         "aloneHere": "Esta é sua única sessão.",
         "closed": "Encerradas: {count}"
       }
+    },
+    "data": {
+      "title": "Exportação e exclusão",
+      "downloadTitle": "Baixar seus dados",
+      "downloadHint": "Um arquivo JSON com tudo o que mantemos sobre você: perfil, configurações, favoritos, compras, reservas, passes, avaliações, anúncios e suas mensagens. Senhas e tokens de acesso nunca são incluídos, e os arquivos são referenciados por link em vez de empacotados.",
+      "download": "Baixar meus dados",
+      "deleteTitle": "Excluir sua conta",
+      "deleteHint": "Isso não pode ser desfeito. Se quiser uma cópia dos seus dados, baixe-a primeiro.",
+      "goesTitle": "O que é excluído",
+      "goesList": "Perfil e avatar, métodos de login e sessões, configurações e alertas, favoritos e avaliações, suas opiniões e perguntas, anúncios privados, perfil de especialista e arquivos do dossiê, reservas de aulas e lugares na lista de espera, passes e acesso a cursos, suas mensagens, participações em equipes.",
+      "staysTitle": "O que permanece",
+      "staysList": "Recibos das suas compras (o vendedor os mantém como registros contábeis), histórico de casos de conformidade, diários da empresa e entradas de auditoria da plataforma — todos sem o seu nome. As suas estatísticas de trabalho vão com você.",
+      "blockedTitle": "Ainda não é possível",
+      "blockers": {
+        "owns_company": "Você é proprietário de uma empresa. Exclua a empresa primeiro:",
+        "platform_staff": "Você faz parte da equipe da plataforma. Peça ao proprietário para revogar seu acesso primeiro.",
+        "live_service_order": "Ordens de serviço em andamento: {count}. Finalize ou cancele-as primeiro."
+      },
+      "delete": "Excluir minha conta",
+      "deleteSure": "Pressione novamente — isso apaga tudo",
+      "staleLogin": "Excluir uma conta requer um novo login. Confirme que é você.",
+      "confirmIdentity": "Confirmar que sou eu",
+      "errors": {
+        "unauth": "Entre novamente, por favor.",
+        "verify_first": "Insira primeiro o seu código de dois fatores.",
+        "stale_login": "Confirme que é você e tente novamente.",
+        "not_confirmed": "Pressione o botão mais uma vez para confirmar.",
+        "blocked": "Ainda há algo no caminho — veja a lista acima."
+      }
     }
   },
   "register": {
@@ -4470,6 +4500,10 @@
         "subject": "Você foi mencionado no espaço de trabalho de «{product}»",
         "body": "Uma nota em um bloco do passaporte «{product}» menciona você"
       }
+    },
+    "accountDeleted": {
+      "subject": "Sua conta Trientes foi excluída",
+      "text": "Sua conta em trientes.org foi excluída junto com seus dados pessoais. Se não foi você, responda a esta mensagem imediatamente."
     }
   },
   "captcha": {

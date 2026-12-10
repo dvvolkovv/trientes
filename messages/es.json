@@ -400,7 +400,8 @@
       "reset": "Restablecer",
       "resultCount": "{total} registros · página {page} de {totalPages}",
       "prev": "Anterior",
-      "next": "Siguiente"
+      "next": "Siguiente",
+      "actorRemoved": "Cuenta eliminada"
     },
     "business": {
       "title": "Puntos de empresa",
@@ -2663,6 +2664,35 @@
         "aloneHere": "Esta es tu única sesión.",
         "closed": "Cerradas: {count}"
       }
+    },
+    "data": {
+      "title": "Exportación y eliminación",
+      "downloadTitle": "Descarga tus datos",
+      "downloadHint": "Un archivo JSON con todo lo que guardamos sobre ti: perfil, configuración, favoritos, compras, reservas, pases, reseñas, listados y tus mensajes. Las contraseñas y los tokens de acceso nunca se incluyen, y los archivos se referencian mediante un enlace en lugar de ir incluidos.",
+      "download": "Descargar mis datos",
+      "deleteTitle": "Eliminar tu cuenta",
+      "deleteHint": "Esto no se puede deshacer. Si quieres una copia de tus datos, descárgala primero.",
+      "goesTitle": "Lo que se elimina",
+      "goesList": "Perfil y avatar, métodos de inicio de sesión y sesiones, configuración y alertas, favoritos y calificaciones, tus reseñas y preguntas, listados privados, perfil de especialista y archivos de expediente, reservas de clases y lugares en listas de espera, pases y acceso a cursos, tus mensajes, pertenencias a equipos.",
+      "staysTitle": "Lo que se conserva",
+      "staysList": "Recibos de tus compras (el vendedor los conserva como registros contables), historial de casos de cumplimiento, diarios de la empresa y entradas de auditoría de la plataforma — todos ellos sin tu nombre. Tus estadísticas de trabajo se van contigo.",
+      "blockedTitle": "Aún no es posible",
+      "blockers": {
+        "owns_company": "Eres propietario de una empresa. Elimina primero la empresa:",
+        "platform_staff": "Formas parte del equipo de la plataforma. Pide al propietario que revoque primero tu acceso.",
+        "live_service_order": "Órdenes de servicio en curso: {count}. Termínalas o cancélalas primero."
+      },
+      "delete": "Eliminar mi cuenta",
+      "deleteSure": "Pulsa de nuevo — esto elimina todo",
+      "staleLogin": "Para eliminar una cuenta necesitas iniciar sesión de nuevo. Confirma que eres tú.",
+      "confirmIdentity": "Confirmar que soy yo",
+      "errors": {
+        "unauth": "Inicia sesión de nuevo, por favor.",
+        "verify_first": "Introduce primero tu código de doble factor.",
+        "stale_login": "Confirma que eres tú y vuelve a intentarlo.",
+        "not_confirmed": "Pulsa el botón una vez más para confirmar.",
+        "blocked": "Aún hay algo que lo impide — consulta la lista de arriba."
+      }
     }
   },
   "register": {
@@ -4470,6 +4500,10 @@
         "subject": "Te mencionaron en el espacio de trabajo de «{product}»",
         "body": "Una nota en un bloque del pasaporte «{product}» te menciona."
       }
+    },
+    "accountDeleted": {
+      "subject": "Tu cuenta de Trientes ha sido eliminada",
+      "text": "Tu cuenta en trientes.org ha sido eliminada junto con tus datos personales. Si no fuiste tú, responde a este mensaje de inmediato."
     }
   },
   "captcha": {

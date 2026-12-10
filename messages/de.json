@@ -400,7 +400,8 @@
       "reset": "Zurücksetzen",
       "resultCount": "{total} Einträge · Seite {page} von {totalPages}",
       "prev": "Zurück",
-      "next": "Weiter"
+      "next": "Weiter",
+      "actorRemoved": "Konto gelöscht"
     },
     "business": {
       "title": "Firmenstandorte",
@@ -2663,6 +2664,35 @@
         "aloneHere": "Dies ist Ihre einzige Sitzung.",
         "closed": "Beendet: {count}"
       }
+    },
+    "data": {
+      "title": "Export und Löschung",
+      "downloadTitle": "Deine Daten herunterladen",
+      "downloadHint": "Eine JSON-Datei mit allem, was wir über dich gespeichert haben: Profil, Einstellungen, Lesezeichen, Käufe, Buchungen, Pässe, Bewertungen, Inserate und deine Nachrichten. Passwörter und Zugriffstoken sind niemals enthalten, und Dateien werden per Link referenziert statt mitgepackt.",
+      "download": "Meine Daten herunterladen",
+      "deleteTitle": "Dein Konto löschen",
+      "deleteHint": "Das kann nicht rückgängig gemacht werden. Wenn du eine Kopie deiner Daten möchtest, lade sie zuerst herunter.",
+      "goesTitle": "Was gelöscht wird",
+      "goesList": "Profil und Avatar, Anmeldemethoden und Sitzungen, Einstellungen und Benachrichtigungen, Lesezeichen und Bewertungen, deine Rezensionen und Fragen, private Inserate, Fachprofil und Dossierdateien, Kursbuchungen und Wartelistenplätze, Pässe und Kurszugänge, deine Nachrichten, Teammitgliedschaften.",
+      "staysTitle": "Was bleibt",
+      "staysList": "Belege für deine Käufe (der Verkäufer bewahrt sie als Buchhaltungsunterlagen auf), Compliance-Fallhistorie, Firmenjournale und Plattform-Audit-Einträge — alle ohne deinen Namen. Deine Arbeitsstatistiken gehen mit dir.",
+      "blockedTitle": "Noch nicht möglich",
+      "blockers": {
+        "owns_company": "Du besitzt ein Unternehmen. Lösche zuerst das Unternehmen:",
+        "platform_staff": "Du bist Plattform-Mitarbeiter. Bitte den Inhaber, deinen Zugriff zuerst zu entziehen.",
+        "live_service_order": "Laufende Serviceaufträge: {count}. Schließe sie zuerst ab oder storniere sie."
+      },
+      "delete": "Mein Konto löschen",
+      "deleteSure": "Nochmal drücken — das löscht alles",
+      "staleLogin": "Für das Löschen eines Kontos ist eine frische Anmeldung nötig. Bestätige, dass du es bist.",
+      "confirmIdentity": "Ich bin es bestätigen",
+      "errors": {
+        "unauth": "Bitte melde dich erneut an.",
+        "verify_first": "Gib zuerst deinen Zwei-Faktor-Code ein.",
+        "stale_login": "Bestätige, dass du es bist, und versuche es dann erneut.",
+        "not_confirmed": "Drücke den Button noch einmal zur Bestätigung.",
+        "blocked": "Etwas steht noch im Weg — siehe die Liste oben."
+      }
     }
   },
   "register": {
@@ -4470,6 +4500,10 @@
         "subject": "Du wurdest im Arbeitsbereich von «{product}» erwähnt",
         "body": "Eine Notiz zu einem Block des Passes «{product}» erwähnt dich"
       }
+    },
+    "accountDeleted": {
+      "subject": "Ihr Trientes-Konto wurde gelöscht",
+      "text": "Ihr Konto auf trientes.org wurde zusammen mit Ihren personenbezogenen Daten gelöscht. Falls Sie das nicht waren, antworten Sie umgehend auf diese Nachricht."
     }
   },
   "captcha": {

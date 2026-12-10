@@ -23,7 +23,15 @@ const COMPONENTS = "src/components/cabinet";
  * (решение BT — «настройки и безопасность внутри профиля»), и заголовок раздела
  * несут по праву. Имя человека в шапке профиля — тем более не заголовок раздела.
  */
-const NESTED = new Set(["settings-section", "security-section", "profile-header", "profile-section"]);
+const NESTED = new Set([
+  "settings-section",
+  "security-section",
+  "profile-header",
+  "profile-section",
+  // «Ваши данные» (слайс FG) — тоже внутри профиля, по тому же решению BT: выгрузка
+  // и удаление учётной записи это предмет профиля, а не свой раздел хаба.
+  "data-section",
+]);
 
 function pagesUsingShell(dir: string, out: string[] = []): string[] {
   for (const entry of readdirSync(dir)) {

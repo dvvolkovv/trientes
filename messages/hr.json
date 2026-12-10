@@ -400,7 +400,8 @@
       "reset": "Poništite",
       "resultCount": "{total} unosa · stranica {page} od {totalPages}",
       "prev": "Prethodno",
-      "next": "Sljedeće"
+      "next": "Sljedeće",
+      "actorRemoved": "Račun izbrisan"
     },
     "business": {
       "title": "Lokacije tvrtki",
@@ -2663,6 +2664,35 @@
         "aloneHere": "Ovo je vaša jedina sesija.",
         "closed": "Zatvoreno: {count}"
       }
+    },
+    "data": {
+      "title": "Izvoz i brisanje",
+      "downloadTitle": "Preuzeti svoje podatke",
+      "downloadHint": "JSON datoteka sa svime što imamo o vama: profil, postavke, zabilješke, kupnje, rezervacije, propusnice, recenzije, uvrštenja i vaše poruke. Lozinke i pristupni tokeni nikada nisu uključeni, a datoteke se navode poveznicom umjesto da budu zapakirane.",
+      "download": "Preuzeti moje podatke",
+      "deleteTitle": "Izbrisati svoj račun",
+      "deleteHint": "Ovo se ne može poništiti. Ako želite kopiju svojih podataka, najprije ih preuzmite.",
+      "goesTitle": "Što se briše",
+      "goesList": "Profil i avatar, metode prijave i sesije, postavke i upozorenja, zabilješke i ocjene, vaše recenzije i pitanja, privatna uvrštenja, profil stručnjaka i datoteke dosjea, rezervacije tečajeva i mjesta na listi čekanja, propusnice i pristup tečajevima, vaše poruke, članstva u timovima.",
+      "staysTitle": "Što ostaje",
+      "staysList": "Računi za vaše kupnje (prodavatelj ih zadržava kao računovodstvene zapise), povijest slučajeva usklađenosti, dnevnici tvrtke i zapisi revizije platforme — svi bez vašeg imena. Vaša radna statistika odlazi s vama.",
+      "blockedTitle": "Još nije moguće",
+      "blockers": {
+        "owns_company": "Vlasnik ste tvrtke. Najprije izbrišite tvrtku:",
+        "platform_staff": "Član ste osoblja platforme. Najprije zatražite od vlasnika da vam opozove pristup.",
+        "live_service_order": "Nalozi za uslugu u tijeku: {count}. Najprije ih dovršite ili otkažite."
+      },
+      "delete": "Izbrisati moj račun",
+      "deleteSure": "Pritisnuti ponovno — ovo briše sve",
+      "staleLogin": "Brisanje računa zahtijeva svježu prijavu. Potvrdite da ste to vi.",
+      "confirmIdentity": "Potvrditi da sam to ja",
+      "errors": {
+        "unauth": "Prijavite se ponovno, molimo.",
+        "verify_first": "Najprije unesite svoj dvofaktorski kod.",
+        "stale_login": "Potvrdite da ste to vi, zatim pokušajte ponovno.",
+        "not_confirmed": "Pritisnite gumb još jednom za potvrdu.",
+        "blocked": "Nešto još uvijek stoji na putu — pogledajte popis iznad."
+      }
     }
   },
   "register": {
@@ -4470,6 +4500,10 @@
         "subject": "Spomenuti ste u radnom prostoru «{product}»",
         "body": "Bilješka na bloku putovnice «{product}» spominje vas."
       }
+    },
+    "accountDeleted": {
+      "subject": "Vaš Trientes račun je izbrisan",
+      "text": "Vaš račun na trientes.org je izbrisan zajedno s vašim osobnim podacima. Ako to niste bili vi, odmah odgovorite na ovu poruku."
     }
   },
   "captcha": {

@@ -400,7 +400,8 @@
       "reset": "重置",
       "resultCount": "共 {total} 条 · 第 {page}/{totalPages} 页",
       "prev": "上一页",
-      "next": "下一页"
+      "next": "下一页",
+      "actorRemoved": "账户已删除"
     },
     "business": {
       "title": "公司地点",
@@ -2663,6 +2664,35 @@
         "aloneHere": "这是您唯一的会话。",
         "closed": "已关闭：{count}"
       }
+    },
+    "data": {
+      "title": "导出与删除",
+      "downloadTitle": "下载您的数据",
+      "downloadHint": "一个包含我们持有的关于您的全部信息的 JSON 文件：个人资料、设置、书签、购买、预订、通行证、评论、列表以及您的消息。绝不会包含密码和访问令牌，且文件以链接引用而非打包在内。",
+      "download": "下载我的数据",
+      "deleteTitle": "删除您的账户",
+      "deleteHint": "此操作无法撤销。如需您的数据副本，请先下载。",
+      "goesTitle": "将删除的内容",
+      "goesList": "个人资料和头像、登录方式和会话、设置和提醒、书签和评分、您的评论和提问、私密列表、专家档案和档案文件、课程预订和候补名额、通行证和课程访问权限、您的消息、团队成员关系。",
+      "staysTitle": "保留的内容",
+      "staysList": "您的购买收据（卖家作为会计记录保留）、合规案件历史、公司日志和平台审计记录——以上都不含您的姓名。您的工作统计将随您一同删除。",
+      "blockedTitle": "目前尚不可用",
+      "blockers": {
+        "owns_company": "你拥有一家公司。请先删除该公司：",
+        "platform_staff": "你是平台工作人员。请先请求所有者撤销你的访问权限。",
+        "live_service_order": "有进行中的服务订单：{count}。请先完成或取消它们。"
+      },
+      "delete": "删除我的账户",
+      "deleteSure": "请再次按下 — 这将删除所有内容",
+      "staleLogin": "删除账户需要重新登录。请确认是你本人。",
+      "confirmIdentity": "确认是我",
+      "errors": {
+        "unauth": "请重新登录。",
+        "verify_first": "请先输入你的双重验证码。",
+        "stale_login": "请先确认是你本人，然后重试。",
+        "not_confirmed": "请再按一次按钮以确认。",
+        "blocked": "仍有阻碍 — 请查看上方的列表。"
+      }
     }
   },
   "register": {
@@ -4470,6 +4500,10 @@
         "subject": "你在«{product}»的工作区中被提及",
         "body": "护照«{product}»的某个区块中的一条笔记提到了你。"
       }
+    },
+    "accountDeleted": {
+      "subject": "你的 Trientes 账户已被删除",
+      "text": "您在 trientes.org 的帐户已与您的个人数据一并删除。如果这不是您本人的操作，请立即回复此消息。"
     }
   },
   "captcha": {
@@ -4661,7 +4695,7 @@
       "trademarkNumber": "商标号",
       "trademarkNumberPlaceholder": "018123456",
       "trademarkOffice": "签发该编号的注册机构",
-      "trademarkOfficePlaceholder": "EUIPO, USPTO, WIPO…",
+      "trademarkOfficePlaceholder": "EUIPO、USPTO、WIPO…",
       "trademarkUrl": "注册条目的链接",
       "brandDomain": "品牌域名",
       "brandDomainHint": "仅有你的域名并不能作为证明 — 此处请填写你所拥有的那个。要证明，请从该域名下的地址给我们写信：邮件由你的邮件服务器签名，我们会检查该签名.",

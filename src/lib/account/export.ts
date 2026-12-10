@@ -1,0 +1,298 @@
+/**
+ * Выгрузка своих данных (слайс FG, ТЗ 13А.4 и раздел 13).
+ *
+ * Формат — JSON: сведения вложенные, и CSV отчётности (CL) тут не годится. Файл не
+ * кладётся на диск: он живёт одну секунду и отдаётся потоком своему сеансу.
+ *
+ * **Строка выгружается целиком, а секреты вычёркиваются по правилу имени.** Это
+ * обратное обычному `select`: перечисли поля руками — и новое личное поле не попадёт в
+ * файл молча, то есть выгрузка начнёт врать о полноте. Так, наоборот, новое поле
+ * выходит само, а новый секрет (`*Hash`, `*Token`, `*Secret`) отсекается по имени.
+ * Чужие люди вычёркиваются там, где у строки две стороны (`drop`).
+ */
+import { Prisma } from "@prisma/client";
+import { prisma } from "@/lib/prisma";
+import { PERSONAL_SURFACE } from "@/lib/account/surface";
+
+/** Потолок строк на область. Усечение называется в самом файле, а не обрезается молча. */
+export const EXPORT_LIMIT = 1000;
+
+/** Имена, которые не выгружаются никогда: это средства доступа, а не сведения. */
+const SECRET_KEY = /(hash|token|secret|p256dh|signature|passwordhash)/i;
+
+/** Ключи, которые у этой строки указывают на другого человека. */
+type Drop = readonly string[];
+
+export type MyDataSection = { rows: unknown[]; count: number; truncated: boolean };
+export type MyData = {
+  about: {
+    generatedAt: string;
+    note: string;
+    limitPerSection: number;
+  };
+  sections: Record<string, MyDataSection>;
+  skipped: Record<string, string>;
+};
+
+/**
+ * Вычеркнуть из строки секреты и чужих людей. Вынесена наружу затем, что это и есть
+ * правило полноты выгрузки, и его проверяет граница-тест.
+ */
+export function scrubForExport(row: unknown, drop: Drop = []): unknown {
+  return scrub(row, drop);
+}
+
+function scrub(row: unknown, drop: Drop): unknown {
+  if (row === null || typeof row !== "object") return row;
+  if (Array.isArray(row)) return row.map((r) => scrub(r, drop));
+  if (row instanceof Date) return row.toISOString();
+  // Денежное число Prisma сериализуется внутренним видом (`{"s":1,"e":0,"d":[9]}`) — в
+  // файле это не прочитать ни глазом, ни машиной. Отдаём строкой: точность денег
+  // двоичным `number` не передать (та же причина, по которой в базе `Decimal`).
+  if (Prisma.Decimal.isDecimal(row)) return row.toString();
+  const out: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(row as Record<string, unknown>)) {
+    if (SECRET_KEY.test(key)) continue;
+    if (drop.includes(key)) continue;
+    out[key] = scrub(value, drop);
+  }
+  return out;
+}
+
+function section(rows: unknown[], drop: Drop = []): MyDataSection {
+  const truncated = rows.length > EXPORT_LIMIT;
+  const kept = truncated ? rows.slice(0, EXPORT_LIMIT) : rows;
+  return { rows: kept.map((r) => scrub(r, drop)), count: kept.length, truncated };
+}
+
+const take = EXPORT_LIMIT + 1;
+
+/**
+ * Всё, что мы знаем о человеке и что принадлежит ему.
+ *
+ * Правило отбора — в реестре `PERSONAL_SURFACE`: его собственное и полученное им как
+ * покупателем. Авторство в хозяйственных журналах предприятий не выгружается: там
+ * сведения предприятия, а человек в них подпись.
+ */
+export async function collectMyData(userId: string, now: Date): Promise<MyData> {
+  const mine = { where: { userId }, take } as const;
+
+  const [
+    user,
+    accounts,
+    sessions,
+    loginAttempts,
+    pushSubscriptions,
+    interests,
+    coins,
+    exchanges,
+    cards,
+    ratings,
+    priceAlerts,
+    geoAlerts,
+    purchases,
+    bookings,
+    waitlist,
+    passes,
+    courses,
+    reviews,
+    questions,
+    answers,
+    follows,
+    promoDeliveries,
+    customerThreads,
+    customerMessages,
+    priceRequests,
+    minis,
+    specialist,
+    specialistDocuments,
+    dossierAccesses,
+    dossierViews,
+    specialistThreads,
+    specialistMessages,
+    serviceOrders,
+    coinRequests,
+    cardClaims,
+    productClaims,
+    productReports,
+    pointReports,
+    mediaClaims,
+    exchangeRegistrations,
+    fintechs,
+    cases,
+    caseMessages,
+    memberships,
+    memberInvites,
+    cardMemberships,
+    productInvites,
+    staffMember,
+    staffGrants,
+  ] = await Promise.all([
+    prisma.user.findUnique({ where: { id: userId } }),
+    prisma.account.findMany({ where: { userId }, take }),
+    prisma.session.findMany({ where: { userId }, take }),
+    prisma.loginAttempt.findMany({ where: { userId }, take, orderBy: { createdAt: "desc" } }),
+    prisma.pushSubscription.findMany(mine),
+    prisma.userInterest.findMany(mine),
+    prisma.watchlist.findMany(mine),
+    prisma.exchangeWatchlist.findMany(mine),
+    prisma.cardWatchlist.findMany(mine),
+    prisma.coinRating.findMany(mine),
+    prisma.priceAlert.findMany(mine),
+    prisma.geoAlert.findMany(mine),
+    prisma.sale.findMany({ where: { buyerUserId: userId }, take, include: { lines: true } }),
+    prisma.classBooking.findMany(mine),
+    prisma.classWaitlist.findMany(mine),
+    prisma.pass.findMany({ where: { holderUserId: userId }, take }),
+    prisma.courseAccess.findMany(mine),
+    prisma.productReview.findMany(mine),
+    prisma.productQuestion.findMany(mine),
+    prisma.productQuestionAnswer.findMany(mine),
+    prisma.companyFollow.findMany(mine),
+    prisma.promoDelivery.findMany(mine),
+    prisma.customerThread.findMany({ where: { customerUserId: userId }, take }),
+    prisma.customerMessage.findMany({
+      where: { thread: { customerUserId: userId } },
+      take,
+      orderBy: { createdAt: "asc" },
+    }),
+    prisma.priceRequest.findMany({ where: { buyerUserId: userId }, take }),
+    prisma.miniPassport.findMany({ where: { authorUserId: userId }, take }),
+    prisma.specialistProfile.findUnique({ where: { userId } }),
+    prisma.specialistDocument.findMany(mine),
+    prisma.dossierAccess.findMany({ where: { specialistUserId: userId }, take }),
+    prisma.dossierView.findMany({ where: { access: { specialistUserId: userId } }, take }),
+    prisma.specialistThread.findMany({
+      where: { OR: [{ specialistUserId: userId }, { customerUserId: userId }] },
+      take,
+    }),
+    prisma.specialistMessage.findMany({ where: { authorUserId: userId }, take }),
+    prisma.serviceOrder.findMany({
+      where: { OR: [{ specialistUserId: userId }, { customerUserId: userId }] },
+      take,
+      include: { quotes: true },
+    }),
+    prisma.coinRequest.findMany(mine),
+    prisma.coinCardClaim.findMany({ where: { claimantId: userId }, take }),
+    prisma.productClaim.findMany(mine),
+    prisma.productReport.findMany({ where: { reporterUserId: userId }, take }),
+    prisma.pointReport.findMany({ where: { reporterUserId: userId }, take }),
+    prisma.mediaClaim.findMany({ where: { reporterUserId: userId }, take }),
+    prisma.registeredExchange.findMany({ where: { ownerUserId: userId }, take }),
+    prisma.fintechCompany.findMany({ where: { ownerUserId: userId }, take }),
+    prisma.complianceCase.findMany({ where: { applicantUserId: userId }, take }),
+    prisma.caseMessage.findMany({ where: { authorId: userId }, take }),
+    prisma.companyMember.findMany({
+      where: { userId },
+      take,
+      include: { company: { select: { displayName: true } } },
+    }),
+    prisma.companyMemberInvite.findMany(mine),
+    prisma.coinCardMember.findMany(mine),
+    prisma.productMemberInvite.findMany(mine),
+    prisma.staffMember.findUnique({ where: { userId } }),
+    prisma.staffGrant.findMany(mine),
+  ]);
+
+  // Реплик второй стороны в нитке человек↔человек мы не выгружаем — её слова её, — но
+  // молчать о них нельзя: иначе выгрузка читалась бы как разговор с самим собой. Поэтому
+  // рядом с ниткой стоит **число** чужих реплик (правило BK: обрезанное называем вслух).
+  const otherSideCounts = specialistThreads.length
+    ? await prisma.specialistMessage.groupBy({
+        by: ["threadId"],
+        where: { threadId: { in: specialistThreads.map((t) => t.id) }, authorUserId: { not: userId } },
+        _count: { _all: true },
+      })
+    : [];
+  const otherSideByThread = new Map(otherSideCounts.map((c) => [c.threadId, c._count._all]));
+  const threadsWithCounts = specialistThreads.map((t) => ({
+    ...t,
+    otherPartyMessageCount: otherSideByThread.get(t.id) ?? 0,
+  }));
+
+  // Строка `User` — единственное место, где секрет лежит под именем без приставки:
+  // `passwordHash` отсекается правилом, но назван здесь прямо, чтобы это было видно.
+  const profile = user ? [user] : [];
+
+  const sections: Record<string, MyDataSection> = {
+    profile: section(profile),
+    logins: section(accounts, ["access_token", "refresh_token", "id_token"]),
+    sessions: section(sessions),
+    loginAttempts: section(loginAttempts),
+    pushSubscriptions: section(pushSubscriptions, ["keys"]),
+    interests: section(interests),
+    watchlistCoins: section(coins),
+    watchlistExchanges: section(exchanges),
+    watchlistCards: section(cards),
+    coinRatings: section(ratings),
+    priceAlerts: section(priceAlerts),
+    geoAlerts: section(geoAlerts),
+    purchases: section(purchases),
+    classBookings: section(bookings),
+    classWaitlist: section(waitlist),
+    passes: section(passes),
+    courseAccess: section(courses),
+    productReviews: section(reviews, ["replyByUserId", "hiddenByUserId", "reportedByUserId"]),
+    productQuestions: section(questions, ["hiddenByUserId"]),
+    questionAnswers: section(answers, ["hiddenByUserId"]),
+    companyFollows: section(follows),
+    promoDeliveries: section(promoDeliveries),
+    storeThreads: section(customerThreads),
+    storeMessages: section(customerMessages, ["authorUserId"]),
+    priceRequests: section(priceRequests, ["decidedByUserId", "createdById"]),
+    miniPassports: section(minis, ["suspendedById"]),
+    specialistProfile: section(specialist ? [specialist] : []),
+    specialistDocuments: section(specialistDocuments),
+    dossierAccesses: section(dossierAccesses, ["requestedByUserId"]),
+    // Журнал просмотров моего досье: кто смотрел — сотрудник другого предприятия, и
+    // его личность его. Остаётся предприятие и время (ровно то, что видно в кабинете).
+    dossierViews: section(dossierViews, ["viewerUserId"]),
+    specialistThreads: section(threadsWithCounts, ["specialistUserId", "customerUserId"]),
+    // В нитке человек↔человек выгружаются **свои** реплики: слова второй стороны её.
+    specialistMessages: section(specialistMessages),
+    serviceOrders: section(serviceOrders, ["specialistUserId", "customerUserId"]),
+    coinRequests: section(coinRequests),
+    coinCardClaims: section(cardClaims),
+    productClaims: section(productClaims, ["decidedById"]),
+    productReports: section(productReports),
+    pointReports: section(pointReports, ["reporterIpHash"]),
+    mediaClaims: section(mediaClaims, ["decidedById"]),
+    exchangeRegistrations: section(exchangeRegistrations, ["reviewerId"]),
+    fintechRecords: section(fintechs, ["reviewerId"]),
+    complianceCases: section(cases, ["assigneeId", "reviewedById", "approvedById"]),
+    caseMessages: section(caseMessages, ["authorId"]),
+    companyMemberships: section(memberships, ["invitedById"]),
+    companyInvitesReceived: section(memberInvites, ["invitedById"]),
+    coinCardMemberships: section(cardMemberships),
+    productInvitesReceived: section(productInvites, ["invitedById"]),
+    staffMember: section(staffMember ? [staffMember] : [], ["invitedById", "revokedById"]),
+    staffGrants: section(staffGrants, ["grantedById"]),
+  };
+
+  const skipped: Record<string, string> = {};
+  for (const [model, entry] of Object.entries(PERSONAL_SURFACE)) {
+    if (!entry.included) skipped[model] = entry.why;
+  }
+
+  return {
+    about: {
+      generatedAt: now.toISOString(),
+      note:
+        "Personal data export from trientes.org. Secrets (password hash, session and " +
+        "ticket tokens, recovery codes) are never included. Rows authored by you inside " +
+        "company or platform journals belong to those organisations and are listed under " +
+        "\"skipped\" with a reason. Files (avatar, photos, documents) are referenced by " +
+        "URL, not embedded.",
+      limitPerSection: EXPORT_LIMIT,
+    },
+    sections,
+    skipped,
+  };
+}
+
+/** Имя файла: дата и имя входа — чтобы две выгрузки не слились в одну. */
+export function exportFileName(username: string | null, now: Date): string {
+  const day = now.toISOString().slice(0, 10);
+  const who = (username ?? "account").replace(/[^a-z0-9_-]/gi, "").slice(0, 24) || "account";
+  return `trientes-my-data-${who}-${day}.json`;
+}

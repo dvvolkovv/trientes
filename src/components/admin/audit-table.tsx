@@ -7,7 +7,9 @@ type Row = {
   targetType: string;
   targetId: string;
   details: unknown;
-  actor: { email: string | null; name: string | null };
+  /** `null` — автор удалил учётную запись (слайс FG): строка журнала осталась,
+   *  имя из неё ушло. Это состояние, а не сбой чтения. */
+  actor: { email: string | null; name: string | null } | null;
 };
 
 export async function AuditTable({ rows }: { rows: Row[] }) {
@@ -53,7 +55,7 @@ export async function AuditTable({ rows }: { rows: Row[] }) {
                   {r.createdAt.toISOString().replace("T", " ").slice(0, 16)}
                 </td>
                 <td className="px-5 py-4 text-sm">
-                  {r.actor.email ?? r.actor.name ?? "(unknown)"}
+                  {r.actor?.email ?? r.actor?.name ?? t("actorRemoved")}
                 </td>
                 <td className="px-5 py-4">
                   <span className="bg-card-alt text-foreground num text-[10px] uppercase tracking-[0.15em] px-2 py-1 rounded-sm">
@@ -88,7 +90,7 @@ export async function AuditTable({ rows }: { rows: Row[] }) {
               </span>
             </div>
             <div className="text-[13px] mb-1.5">
-              {r.actor.email ?? r.actor.name ?? "(unknown)"}
+              {r.actor?.email ?? r.actor?.name ?? t("actorRemoved")}
             </div>
             <div className="num text-[11px] text-muted-strong mb-1">
               {r.targetType}:{r.targetId}

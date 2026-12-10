@@ -986,8 +986,11 @@ enum AdminAction {
 
 model AdminAuditLog {
   id         String      @id @default(cuid())
-  actorId    String
-  actor      User        @relation("AdminAuditActor", fields: [actorId], references: [id])
+  /// Автор снимается, а строка остаётся (слайс FG): журнал решений платформы — учёт
+  /// работы, а имя сотрудника в нём персональные данные, и законного основания держать
+  /// их против воли человека у нас нет. Удалив себя, он уносит и свою статистику труда.
+  actorId    String?
+  actor      User?       @relation("AdminAuditActor", fields: [actorId], references: [id], onDelete: SetNull)
   action     AdminAction
   targetType String
   targetId   String
@@ -1686,7 +1689,10 @@ model FintechCompany {
   // компаниями (миграция 20261106200000_company_multi_owner). Ограничение
   // держал уникальный индекс, теперь его заменяют явные лимиты.
   ownerUserId String?
-  owner       User?   @relation("FintechOwner", fields: [ownerUserId], references: [id], onDelete: Cascade)
+  /// SetNull, а не Cascade (слайс FG): запись каталога прошла нашу модерацию и
+  /// принадлежит сервису, а не человеку (дословно `CoinCard.steward`) — бесхозную
+  /// правит платформа, а удаление учётки владельца не должно снимать её с витрины.
+  owner       User?   @relation("FintechOwner", fields: [ownerUserId], references: [id], onDelete: SetNull)
 
   status          RequestStatus @default(APPROVED)
   rejectionReason String?

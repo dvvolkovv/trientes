@@ -400,7 +400,8 @@
       "reset": "Resetovať",
       "resultCount": "{total} záznamov · strana {page} z {totalPages}",
       "prev": "Predošlá",
-      "next": "Ďalšia"
+      "next": "Ďalšia",
+      "actorRemoved": "Účet zmazaný"
     },
     "business": {
       "title": "Firemné miesta",
@@ -2663,6 +2664,35 @@
         "aloneHere": "Toto je vaša jediná relácia",
         "closed": "Ukončené: {count}"
       }
+    },
+    "data": {
+      "title": "Export a vymazanie",
+      "downloadTitle": "Stiahnuť vaše údaje",
+      "downloadHint": "JSON súbor so všetkým, čo o vás uchovávame: profil, nastavenia, záložky, nákupy, rezervácie, pasy, recenzie, zaradenia a vaše správy. Heslá a prístupové tokeny nikdy nie sú zahrnuté a súbory sú uvedené odkazom, nie priložené.",
+      "download": "Stiahnuť moje údaje",
+      "deleteTitle": "Zmazať váš účet",
+      "deleteHint": "Toto sa nedá vrátiť späť. Ak chcete kópiu svojich údajov, najprv si ich stiahnite.",
+      "goesTitle": "Čo sa odstráni",
+      "goesList": "Profil a avatar, metódy prihlásenia a relácie, nastavenia a upozornenia, záložky a hodnotenia, vaše recenzie a otázky, súkromné zaradenia, profil špecialistu a súbory spisu, rezervácie lekcií a miesta na čakacej listine, pasy a prístupy ku kurzom, vaše správy, členstvá v tímoch.",
+      "staysTitle": "Čo zostáva",
+      "staysList": "Doklady o vašich nákupoch (predajca ich uchováva ako účtovné záznamy), história prípadov compliance, firemné denníky a záznamy auditu platformy — všetky bez vášho mena. Vaše pracovné štatistiky odchádzajú spolu s vami.",
+      "blockedTitle": "Zatiaľ nie je možné",
+      "blockers": {
+        "owns_company": "Vlastníte spoločnosť. Najprv zmažte spoločnosť:",
+        "platform_staff": "Ste člen personálu platformy. Požiadajte najprv vlastníka, aby vám zrušil prístup.",
+        "live_service_order": "Rozpracované servisné objednávky: {count}. Najprv ich dokončite alebo zrušte."
+      },
+      "delete": "Zmazať môj účet",
+      "deleteSure": "Stlačte znova — toto zmaže všetko",
+      "staleLogin": "Zmazanie účtu vyžaduje čerstvé prihlásenie. Potvrďte, že ste to vy.",
+      "confirmIdentity": "Potvrdiť, že som to ja",
+      "errors": {
+        "unauth": "Prihláste sa znova, prosím.",
+        "verify_first": "Najprv zadajte svoj dvojfaktorový kód.",
+        "stale_login": "Potvrďte, že ste to vy, potom to skúste znova.",
+        "not_confirmed": "Na potvrdenie stlačte tlačidlo ešte raz.",
+        "blocked": "Niečo tomu stále bráni — pozrite si zoznam vyššie."
+      }
     }
   },
   "register": {
@@ -4470,6 +4500,10 @@
         "subject": "Boli ste spomenutí v pracovnom priestore «{product}»",
         "body": "Poznámka v bloku pasu «{product}» vás spomína"
       }
+    },
+    "accountDeleted": {
+      "subject": "Váš účet Trientes bol vymazaný",
+      "text": "Váš účet na trientes.org bol vymazaný spolu s vašimi osobnými údajmi. Ak ste to neboli vy, okamžite odpovedzte na túto správu."
     }
   },
   "captcha": {

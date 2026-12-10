@@ -400,7 +400,8 @@
       "reset": "Réinitialiser",
       "resultCount": "{total} entrées · page {page} sur {totalPages}",
       "prev": "Précédent",
-      "next": "Suivant"
+      "next": "Suivant",
+      "actorRemoved": "Compte supprimé"
     },
     "business": {
       "title": "Points d'entreprise",
@@ -2663,6 +2664,35 @@
         "aloneHere": "C’est votre seule session.",
         "closed": "Fermées : {count}"
       }
+    },
+    "data": {
+      "title": "Exportation et suppression",
+      "downloadTitle": "Télécharger vos données",
+      "downloadHint": "Un fichier JSON contenant tout ce que nous détenons sur vous : profil, paramètres, favoris, achats, réservations, pass, avis, annonces et vos messages. Les mots de passe et les jetons d’accès ne sont jamais inclus, et les fichiers sont référencés par un lien plutôt qu’intégrés.",
+      "download": "Télécharger mes données",
+      "deleteTitle": "Supprimer votre compte",
+      "deleteHint": "Cette action est irréversible. Si vous voulez une copie de vos données, téléchargez-la d’abord.",
+      "goesTitle": "Ce qui est supprimé",
+      "goesList": "Profil et avatar, méthodes de connexion et sessions, paramètres et alertes, favoris et notes, vos avis et questions, annonces privées, profil spécialiste et fichiers de dossier, réservations de cours et places en liste d’attente, pass et accès aux cours, vos messages, appartenances à des équipes.",
+      "staysTitle": "Ce qui reste",
+      "staysList": "Reçus de vos achats (le vendeur les conserve comme pièces comptables), historique des dossiers de conformité, journaux de l’entreprise et entrées d’audit de la plateforme — tous sans votre nom. Vos statistiques de travail partent avec vous.",
+      "blockedTitle": "Pas encore possible",
+      "blockers": {
+        "owns_company": "Vous possédez une société. Supprimez d’abord la société :",
+        "platform_staff": "Vous faites partie de l’équipe de la plateforme. Demandez d’abord au propriétaire de révoquer votre accès.",
+        "live_service_order": "Commandes de service en cours : {count}. Terminez-les ou annulez-les d’abord."
+      },
+      "delete": "Supprimer mon compte",
+      "deleteSure": "Appuyez de nouveau — cela supprime tout",
+      "staleLogin": "La suppression d’un compte nécessite une nouvelle connexion. Confirmez que c’est bien vous.",
+      "confirmIdentity": "Confirmer que c’est moi",
+      "errors": {
+        "unauth": "Veuillez vous reconnecter.",
+        "verify_first": "Saisissez d’abord votre code à deux facteurs.",
+        "stale_login": "Confirmez que c’est vous, puis réessayez.",
+        "not_confirmed": "Appuyez encore une fois sur le bouton pour confirmer.",
+        "blocked": "Un obstacle subsiste — voyez la liste ci-dessus."
+      }
     }
   },
   "register": {
@@ -4470,6 +4500,10 @@
         "subject": "Vous avez été mentionné dans l'espace de travail de «{product}»",
         "body": "Une note sur un bloc du passeport «{product}» vous mentionne."
       }
+    },
+    "accountDeleted": {
+      "subject": "Votre compte Trientes a été supprimé",
+      "text": "Votre compte sur trientes.org a été supprimé ainsi que vos données personnelles. Si vous n'êtes pas à l'origine de cette action, répondez à ce message immédiatement"
     }
   },
   "captcha": {
@@ -6601,7 +6635,7 @@
       "material": "Matériau",
       "country": "Pays",
       "supplier": "Fournisseur",
-      "note": "Note",
+      "note": "Remarque",
       "addMaterial": "Ajouter un matériau",
       "removeMaterial": "Supprimer le matériau",
       "materialsFull": "C'est la limite: {max} matériaux.",
