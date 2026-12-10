@@ -75,8 +75,12 @@ async function customerThread(threadId: string, userId: string) {
 /**
  * Написать магазину с его карточки. Нитка завязывается здесь же: кнопка снаружи ведёт
  * в разговор, а не в форму «создать обращение».
+ *
+ * `classSlotId` — пометка «по занятию» (слайс FI, решение D1): человек пишет студии из
+ * кабинета записи, и магазин должен видеть, о каком занятии речь. Дверь одна — третий
+ * параметр, а не второе действие (правило BI).
  */
-export async function messageStore(companyId: string, body: string) {
+export async function messageStore(companyId: string, body: string, classSlotId?: string | null) {
   const userId = await requireUser();
   if (!userId) return fail("unauth");
 
@@ -110,6 +114,19 @@ export async function messageStore(companyId: string, body: string) {
   });
   if (!check.ok) return fail(check.reason);
 
+  // Пометка ставится только тем, у кого есть запись на это занятие **этого**
+  // предприятия: иначе она была бы утверждением о занятии, к которому человек не имеет
+  // отношения.
+  let slotId: string | null = null;
+  if (classSlotId) {
+    const own = await prisma.classBooking.findFirst({
+      where: { userId, slotId: classSlotId, slot: { companyId } },
+      select: { slotId: true },
+    });
+    if (!own) return fail("slot_unknown");
+    slotId = own.slotId;
+  }
+
   const text = body.trim();
   const now = new Date();
 
@@ -137,7 +154,7 @@ export async function messageStore(companyId: string, body: string) {
 
   await prisma.$transaction([
     prisma.customerMessage.create({
-      data: { threadId, side: "CUSTOMER", authorUserId: userId, body: text },
+      data: { threadId, side: "CUSTOMER", authorUserId: userId, body: text, classSlotId: slotId },
     }),
     // Написавший своё прочёл: иначе значок зажигался бы от своих же слов.
     prisma.customerThread.update({

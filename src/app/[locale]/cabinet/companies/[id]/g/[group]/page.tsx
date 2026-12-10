@@ -2,11 +2,13 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { prisma } from "@/lib/prisma";
-import { getViewerCompanyById, canManageMembers } from "@/lib/business";
+import { getViewerCompanyById, canManageMembers, canSeeSection } from "@/lib/business";
+import type { TeamPermissions } from "@/lib/company-team/permissions";
 import { CabinetTile, TILE_GRID } from "@/components/cabinet/cabinet-tile";
 import { ADMIN_COLUMN } from "@/lib/admin-ui";
 import { groupByKey, visibleTiles, GROUP_ICONS, type CompanyTileDef } from "@/lib/cabinet/company-nav";
 import { isExpertCompany } from "@/lib/products/attestation";
+import { selfWorkSections } from "@/lib/cabinet/self-work";
 import { NOT_DELETED } from "@/lib/soft-delete";
 import { storeUnreadTotal } from "@/lib/customer-messages/read";
 import { readChatUnread } from "@/lib/company-chat/read";
@@ -39,13 +41,18 @@ export default async function CompanyGroupPage({
   if (!company) notFound();
 
   const isOwner = canManageMembers(role);
-  const tiles = visibleTiles(group, { permissions, isOwner, isExpert: isExpertCompany(company) });
+  const tiles = visibleTiles(group, {
+    permissions,
+    isOwner,
+    isExpert: isExpertCompany(company),
+    selfWork: await selfWorkSections(company.id, userId),
+  });
   // Группа без ни одной доступной плитки не существует для этого человека: 404, а
   // не пустая страница — пустая читалась бы как «тут ничего нет», а дело в правах.
   if (tiles.length === 0) notFound();
 
   const base = `/${locale}/cabinet/companies/${company.id}`;
-  const counts = await countTiles(company.id, userId, tiles);
+  const counts = await countTiles(company.id, userId, tiles, permissions);
 
   return (
     <main className={`${ADMIN_COLUMN} overflow-x-clip py-8 space-y-6`}>
@@ -88,6 +95,7 @@ async function countTiles(
   companyId: string,
   userId: string,
   tiles: CompanyTileDef[],
+  permissions: TeamPermissions,
 ): Promise<Record<string, TileCount | undefined>> {
   const want = new Set(tiles.map((tile) => tile.key));
   const out: Record<string, TileCount | undefined> = {};
@@ -148,6 +156,27 @@ async function countTiles(
           prisma.productAttestation.count({ where: { expertCompanyId: companyId, status: "REQUESTED" } }),
         ]);
         out.attestations = { value: all, badge: waiting > 0 ? String(waiting) : null };
+      })(),
+    );
+  }
+  if (want.has("classes")) {
+    jobs.push(
+      (async () => {
+        // Число — будущие занятия, и считается оно **по тому же правилу**, по которому
+        // человек увидит список: носителю права — все занятия предприятия, назначенному
+        // инструктору без права — свои (слайс FI). Иначе плитка говорила бы «пока
+        // ничего» человеку, у которого внутри два своих занятия (поймано живым прогоном).
+        const mine = !canSeeSection(permissions, "classes");
+        out.classes = {
+          value: await prisma.classSlot.count({
+            where: {
+              companyId,
+              status: "SCHEDULED",
+              startsAt: { gt: new Date() },
+              ...(mine ? { instructorUserId: userId } : {}),
+            },
+          }),
+        };
       })(),
     );
   }

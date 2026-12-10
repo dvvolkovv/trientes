@@ -25,6 +25,11 @@ export type CustomerMessageRow = {
   /** Имя сотрудника — только своим: покупателю магазин отвечает одним голосом (§ 2.3). */
   authorLabel: string | null;
   authorUserId: string | null;
+  /**
+   * Пометка «по занятию» (слайс FI): предмет разговора, названный самим покупателем.
+   * `null` — сообщение не о занятии; снятое занятие пометку теряет (`SetNull`).
+   */
+  slot: { id: string; name: string; startsAt: Date; timezone: string } | null;
 };
 
 export type ThreadView = {
@@ -55,6 +60,7 @@ type RawMessage = {
   deletedAt: Date | null;
   authorUserId: string | null;
   author: { id: string; username: string | null; name: string | null; email: string | null } | null;
+  classSlot: { id: string; startsAt: Date; timezone: string; product: { name: string } } | null;
 };
 
 function row(raw: RawMessage, viewerSide: CustomerSideKey): CustomerMessageRow {
@@ -68,6 +74,14 @@ function row(raw: RawMessage, viewerSide: CustomerSideKey): CustomerMessageRow {
     // Имя сотрудника видно только внутри магазина — ответственность, а не лицо.
     authorLabel: viewerSide === "STORE" && raw.side === "STORE" ? label(raw.author) : null,
     authorUserId: raw.authorUserId,
+    slot: raw.classSlot
+      ? {
+          id: raw.classSlot.id,
+          name: raw.classSlot.product.name,
+          startsAt: raw.classSlot.startsAt,
+          timezone: raw.classSlot.timezone,
+        }
+      : null,
   };
 }
 
@@ -79,6 +93,9 @@ const MESSAGE_SELECT = {
   deletedAt: true,
   authorUserId: true,
   author: PERSON,
+  // Пометка «по занятию» (слайс FI) — её читают обе стороны: предмет разговора назван
+  // покупателем, и магазину он нужен не меньше.
+  classSlot: { select: { id: true, startsAt: true, timezone: true, product: { select: { name: true } } } },
 } as const;
 
 /**

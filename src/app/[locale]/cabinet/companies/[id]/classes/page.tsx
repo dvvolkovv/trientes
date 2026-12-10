@@ -7,6 +7,7 @@ import { pointScopeAllows } from "@/lib/company-team/permissions";
 import { allTimezones } from "@/lib/timezones";
 import { kindSpec } from "@/lib/products/kinds";
 import { readCompanySchedule } from "@/lib/classes/read";
+import { selfWorkSections } from "@/lib/cabinet/self-work";
 import { formatSlotTime, seatsLeft } from "@/lib/classes/rules";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { SlotForm, type ClassOfferOption } from "@/components/classes/slot-form";
@@ -35,11 +36,10 @@ export default async function CompanyClassesPage({
 
   const canSee = canSeeSection(permissions, "classes");
   const canEdit = canEditSection(permissions, "classes");
-  // Инструктор без права видит своё: иначе поручение пропадает молча.
-  const ledCount = canSee
-    ? 0
-    : await prisma.classSlot.count({ where: { companyId: company.id, instructorUserId: userId } });
-  if (!canSee && ledCount === 0) notFound();
+  // Инструктор без права видит своё: иначе поручение пропадает молча. Правило одно на
+  // страницу и на плитку кабинета (слайс FI): вторая копия разошлась бы в том, кого пускать.
+  const ledHere = canSee ? false : (await selfWorkSections(company.id, userId)).includes("classes");
+  if (!canSee && !ledHere) notFound();
   const onlyMine = canSee ? null : userId;
 
   const [slots, offerRows, members] = await Promise.all([

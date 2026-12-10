@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { auth } from "@/auth";
 import { getViewerCompanyById, canEditSection } from "@/lib/business";
-import { readBookingByTicket } from "@/lib/classes/read";
+import { bringWithOf, readBookingByTicket } from "@/lib/classes/read";
 import { hashTicketToken, ticketUrl } from "@/lib/classes/ticket";
 import { canMarkAttendance, formatSlotTime, slotManagedBy } from "@/lib/classes/rules";
 import { QrCodeSvg } from "@/components/qr-button";
@@ -78,6 +78,11 @@ export default async function TicketPage({
           {when.day} · {when.time}
         </p>
         <p className="text-[12px] text-muted">{t("inTimezone", { tz: slot.timezone })}</p>
+        {/* «Что взять с собой» (слайс FI): билет человек открывает по дороге, и это
+            единственное, что ему оттуда нужно помимо времени и места. */}
+        {bringWithOf(slot.product) ? (
+          <p className="mt-2 text-[13px]">{t("bringWith", { value: bringWithOf(slot.product) as string })}</p>
+        ) : null}
         <p className="mt-2 text-sm">
           {slot.online ? t("online") : (slot.point?.name ?? "—")}
           {slot.point?.city ? ` · ${slot.point.city}` : ""}

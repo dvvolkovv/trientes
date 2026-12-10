@@ -21,6 +21,8 @@ export function MessageStoreButton({
   threadId,
   isMember,
   primary = true,
+  classSlotId = null,
+  label,
 }: {
   companyId: string;
   locale: string;
@@ -35,6 +37,14 @@ export function MessageStoreButton({
    * в одном ряду быть не должно: «главная» значит одна.
    */
   primary?: boolean;
+  /**
+   * Пометка «по занятию» (слайс FI): кнопка стоит у записи в кабинете, и магазин должен
+   * видеть, о каком занятии речь. С пометкой форма открывается **и при начатом
+   * разговоре**: вести человека в нитку значило бы потерять предмет.
+   */
+  classSlotId?: string | null;
+  /** Своя подпись кнопки: у записи это «Спросить студию», а не «Написать магазину». */
+  label?: string;
 }) {
   const t = useTranslations("customerMessages");
   const router = useRouter();
@@ -44,6 +54,7 @@ export function MessageStoreButton({
   const [pending, start] = useTransition();
 
   const cls = primary ? CARD_ACTION_PRIMARY : CARD_ACTION;
+  const word = label ?? t("write");
 
   if (isMember) return null;
 
@@ -51,12 +62,12 @@ export function MessageStoreButton({
     const next = encodeURIComponent(`/${locale}/companies/${companyId}`);
     return (
       <a href={`/${locale}/login?next=${next}`} className={cls}>
-        {t("write")}
+        {word}
       </a>
     );
   }
 
-  if (threadId) {
+  if (threadId && !classSlotId) {
     return (
       <a href={`/${locale}/cabinet/messages/${threadId}`} className={cls}>
         {t("openThread")}
@@ -67,7 +78,7 @@ export function MessageStoreButton({
   if (!open) {
     return (
       <button type="button" onClick={() => setOpen(true)} className={cls}>
-        {t("write")}
+        {word}
       </button>
     );
   }
@@ -75,7 +86,7 @@ export function MessageStoreButton({
   function send() {
     setError(null);
     start(async () => {
-      const res = await messageStore(companyId, body);
+      const res = await messageStore(companyId, body, classSlotId);
       if (!res.ok) {
         setError(res.reason);
         return;
@@ -86,7 +97,7 @@ export function MessageStoreButton({
 
   return (
     <div className="w-full space-y-2 rounded-[14px] border border-hairline bg-card-alt p-3 sm:col-span-2">
-      <p className="text-sm font-semibold">{t("write")}</p>
+      <p className="text-sm font-semibold">{word}</p>
       <textarea
         value={body}
         onChange={(event) => setBody(event.target.value.slice(0, CUSTOMER_BODY_CHARS))}

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { requireCabinetUser } from "@/lib/cabinet/viewer";
-import { readMyBookings, readMyWaitlist, readRescheduleTargets } from "@/lib/classes/read";
+import { bringWithOf, readMyBookings, readMyWaitlist, readRescheduleTargets } from "@/lib/classes/read";
 import { cancelBookingAllowed, cancelCutoffAt, formatSlotTime, isLateCancel } from "@/lib/classes/rules";
 import { rescheduleAllowed } from "@/lib/products/warranty";
 import { queuePosition } from "@/lib/classes/waitlist";
@@ -11,6 +11,9 @@ import { CancelBooking } from "@/components/classes/cancel-booking";
 import { RescheduleBooking } from "@/components/classes/reschedule-booking";
 import { ShowTicket } from "@/components/classes/show-ticket";
 import { WaitlistEntryActions } from "@/components/classes/waitlist-entry";
+import { MessageStoreButton } from "@/components/customer-messages/message-store-button";
+import { CARD_ACTION } from "@/lib/company-card-ui";
+import { prisma } from "@/lib/prisma";
 import { intlLocale } from "@/lib/locales";
 
 export const dynamic = "force-dynamic";
@@ -39,6 +42,20 @@ export default async function MyClassesPage({ params }: { params: Promise<{ loca
   const targets = await readRescheduleTargets(
     movable.map((r) => ({ id: r.id, slotId: r.slot.id, offerId: r.slot.offerId })),
   );
+
+  // Дверь «написать студии по этому занятию» (слайс FI, решение D1). Своему же магазину
+  // снаружи не пишут (правило BQ), поэтому членство читается **одним** запросом на всю
+  // страницу, а не запросом на запись (дефект производительности AD). Номер нитки тут не
+  // нужен: форма с пометкой открывается и при начатом разговоре — `messageStore` найдёт
+  // ту же нитку, а вести человека в неё значило бы потерять предмет разговора.
+  const companyIds = [...new Set(rows.map((r) => r.slot.offer.company.id))];
+  const memberships = companyIds.length
+    ? await prisma.companyMember.findMany({
+        where: { userId: user.id, companyId: { in: companyIds } },
+        select: { companyId: true },
+      })
+    : [];
+  const memberOf = new Set(memberships.map((m) => m.companyId));
 
   const stamp = (at: Date, tz: string) =>
     new Intl.DateTimeFormat(intlLocale(locale), {
@@ -118,6 +135,7 @@ export default async function MyClassesPage({ params }: { params: Promise<{ loca
             const access = liveAccess(slot, slot.offer, row, now);
             const live = access.state === "not_online" ? null : access;
             const platform = livePlatformLabel(slot.offer.livePlatform, slot.offer.livePlatformCustom);
+            const bringWith = bringWithOf(slot.product);
             const openMin = opensMinutesOf(slot.offer);
             const state =
               row.status === "ATTENDED"
@@ -155,6 +173,12 @@ export default async function MyClassesPage({ params }: { params: Promise<{ loca
                   </Link>
                 </p>
                 <p className="mt-2 text-[13px] font-semibold">{state}</p>
+                {/* «Что взять с собой» (слайс FI): поле шаблона занятия заполнено
+                    продавцом с DG, и до слайса человек искал его на странице паспорта —
+                    то есть собирался на занятие, читая цену и время. */}
+                {bringWith ? (
+                  <p className="mt-2 text-[13px]">{t("bringWith", { value: bringWith })}</p>
+                ) : null}
                 {live ? (
                   <div className="mt-2 rounded-[14px] border border-hairline p-3">
                     <p className="text-[12px] uppercase tracking-[0.14em] text-muted">
@@ -224,7 +248,24 @@ export default async function MyClassesPage({ params }: { params: Promise<{ loca
                     ) : null}
                     <div className="mt-3 grid gap-2 sm:grid-cols-2">
                       <ShowTicket bookingId={row.id} locale={locale} />
+                      {/* Календарь (слайс FI). Ссылки на билет и на трансляцию в файле
+                          нет: билет — предъявитель, а файл уезжает в чужую службу. */}
+                      <a href={`/api/my-classes/ics?booking=${row.id}`} className={CARD_ACTION}>
+                        {t("ics.one")}
+                      </a>
                       {cancelBookingAllowed(row, slot, now) ? <CancelBooking bookingId={row.id} /> : null}
+                      {/* Письмо студии **по этому занятию** (решение D1 разбора): нитка со
+                          студией уже есть, и до слайса она не знала, о каком занятии речь. */}
+                      <MessageStoreButton
+                        companyId={slot.offer.company.id}
+                        locale={locale}
+                        signedIn
+                        threadId={null}
+                        isMember={memberOf.has(slot.offer.company.id)}
+                        primary={false}
+                        classSlotId={slot.id}
+                        label={t("askStudio")}
+                      />
                     </div>
                     {targets.has(row.id) ? (
                       <div className="mt-2">
@@ -244,6 +285,11 @@ export default async function MyClassesPage({ params }: { params: Promise<{ loca
           })}
         </ul>
       )}
+      {rows.some((r) => r.status === "BOOKED" && r.slot.status === "SCHEDULED" && r.slot.startsAt > now) ? (
+        <a href="/api/my-classes/ics" className={`${CARD_ACTION} mt-4`}>
+          {t("ics.all")}
+        </a>
+      ) : null}
       <p className="mt-4 text-[12px] text-muted">{t("payNote")}</p>
     </CabinetSectionShell>
   );

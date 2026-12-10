@@ -2141,7 +2141,7 @@
       "payments": "lien de paiement",
       "crypto": "jetons dans le grand livre",
       "dossiers": "Disponibles pour vous : {count}",
-      "classes": "à venir",
+      "classes": "dans le planning",
       "passes": "actifs",
       "reviews": "avis",
       "priceRequests": "ouvertes",
@@ -7987,8 +7987,10 @@
       "reason_too_short": "Écrivez la raison en quelques mots, ou laissez vide.",
       "forbidden": "Vous n'êtes pas autorisé à faire cela.",
       "not_found": "La conversation a disparu.",
-      "unauth": "Connectez-vous d'abord."
-    }
+      "unauth": "Connectez-vous d'abord.",
+      "slot_unknown": "Nous n'avons pas pu faire correspondre ce cours à vos réservations."
+    },
+    "aboutClass": "À propos du cours : {name} · {when}"
   },
   "companyCard": {
     "paymentsTitle": "Acceptés ici",
@@ -9861,6 +9863,13 @@
     "providerCancel": {
       "heading": "Si le vendeur annule",
       "line": "Si le cours est annulé par le studio : {terms}"
+    },
+    "bringWith": "À apporter : {value}",
+    "askStudio": "Demander au studio",
+    "ics": {
+      "one": "Ajouter au calendrier",
+      "all": "Tous mes cours dans le calendrier",
+      "calendarName": "Mes cours — Trientes"
     }
   },
   "cabinetClasses": {

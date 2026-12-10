@@ -2141,7 +2141,7 @@
       "payments": "支払いリンク",
       "crypto": "台帳内のコイン",
       "dossiers": "あなたに公開: {count}",
-      "classes": "開催予定",
+      "classes": "スケジュール内",
       "passes": "有効",
       "reviews": "レビュー",
       "priceRequests": "未処理",
@@ -7987,8 +7987,10 @@
       "reason_too_short": "数文字で理由を入力するか、空欄のままにしてください。",
       "forbidden": "その操作を行う権限がありません。",
       "not_found": "会話は見つかりません。",
-      "unauth": "最初にサインインしてください。"
-    }
+      "unauth": "最初にサインインしてください。",
+      "slot_unknown": "このクラスをお客様の予約に照合できませんでした。"
+    },
+    "aboutClass": "クラスについて: {name} · {when}"
   },
   "companyCard": {
     "paymentsTitle": "利用可能な支払い方法",
@@ -9861,6 +9863,13 @@
     "providerCancel": {
       "heading": "販売者がキャンセルする場合",
       "line": "スタジオによりクラスがキャンセルされた場合: {terms}"
+    },
+    "bringWith": "持ち物: {value}",
+    "askStudio": "スタジオに問い合わせ",
+    "ics": {
+      "one": "カレンダーに追加",
+      "all": "自分の全クラスをカレンダーに追加",
+      "calendarName": "自分のクラス — Trientes"
     }
   },
   "cabinetClasses": {

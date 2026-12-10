@@ -7,6 +7,7 @@ import { ADMIN_COLUMN } from "@/lib/admin-ui";
 import { companyAcceptsMessages } from "@/lib/customer-messages/rules";
 import { readThread } from "@/lib/customer-messages/read";
 import { ThreadView } from "@/components/customer-messages/thread-view";
+import { threadViewRows } from "@/lib/customer-messages/view-rows";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { DirArrow } from "@/components/dir-arrow";
 
@@ -83,16 +84,7 @@ export default async function CustomerThreadPage({
         canPost={active && !thread.blockedAt}
         isOwner={false}
         blocked={Boolean(thread.blockedAt)}
-        initial={thread.rows.map((row) => ({
-          id: row.id,
-          body: row.body,
-          side: row.side,
-          createdAt: row.createdAt.toISOString(),
-          mine: row.mine,
-          withdrawn: row.withdrawn,
-          authorLabel: row.authorLabel,
-          authorUserId: row.authorUserId,
-        }))}
+        initial={threadViewRows(thread.rows)}
         paged={Boolean(before)}
       />
     </main>

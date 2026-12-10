@@ -2141,7 +2141,7 @@
       "payments": "poveznica za plaćanje",
       "crypto": "kovanice u knjizi",
       "dossiers": "Otvoreno za vas: {count}",
-      "classes": "nadolazeće",
+      "classes": "u rasporedu",
       "passes": "aktivno",
       "reviews": "recenzije",
       "priceRequests": "otvoreno",
@@ -7987,8 +7987,10 @@
       "reason_too_short": "Napišite razlog u nekoliko riječi ili ostavite prazno.",
       "forbidden": "Nemate dopuštenje za tu radnju.",
       "not_found": "Razgovor više ne postoji.",
-      "unauth": "Prvo se prijavite."
-    }
+      "unauth": "Prvo se prijavite.",
+      "slot_unknown": "Nismo mogli povezati ovaj sat s vašim rezervacijama."
+    },
+    "aboutClass": "O satu: {name} · {when}"
   },
   "companyCard": {
     "paymentsTitle": "Prihvaćamo",
@@ -9861,6 +9863,13 @@
     "providerCancel": {
       "heading": "Ako prodavatelj otkaže",
       "line": "Ako studio otkaže termin: {terms}"
+    },
+    "bringWith": "Što ponijeti: {value}",
+    "askStudio": "Pitajte studio",
+    "ics": {
+      "one": "Dodati u kalendar",
+      "all": "Svi moji sati u kalendaru",
+      "calendarName": "Moji sati — Trientes"
     }
   },
   "cabinetClasses": {

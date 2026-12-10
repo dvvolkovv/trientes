@@ -42,6 +42,15 @@ export type CompanyTileDef = {
    * обычного предприятия нет ничего, — дверь в пустоту (правило BI).
    */
   expertOnly?: true;
+  /**
+   * Видно и тому, у кого в этом разделе есть **своя работа** (слайс FI). Не `everyone`:
+   * у задач своя работа есть у каждого по построению, а назначенные занятия бывают или
+   * нет, и плитка у кладовщика, которому их никто не поручал, вела бы в пустой список.
+   * Не своё право: право, которое выдают не за работу, а за наличие работы, — не право
+   * (правило BE). Признак стоит только у `classes`: абонементы инструктору не
+   * принадлежат — он ведёт занятие, а не выдаёт пропуска.
+   */
+  selfWork?: true;
 };
 
 export const COMPANY_TILES: CompanyTileDef[] = [
@@ -86,7 +95,7 @@ export const COMPANY_TILES: CompanyTileDef[] = [
   // Расписание занятий (слайс DI, ТЗ WPP 7). Группа «хозяйство» и место рядом со
   // складом не случайны: для занятия расписание и есть наличие — то же, чем склад
   // служит товару.
-  { key: "classes", group: "household", icon: "📅", section: "classes", path: "classes" },
+  { key: "classes", group: "household", icon: "📅", section: "classes", path: "classes", selfWork: true },
   // Абонементы (слайс DJ, ТЗ WPP 4). Своего раздела прав нет — работает `classes`:
   // абонемент на занятия это та же операционная работа, что расписание (правило BE о
   // правах, за которыми нет своих действий). Плитка отдельная, потому что это две разные
@@ -126,13 +135,23 @@ export const COMPANY_TILES: CompanyTileDef[] = [
   { key: "journal", group: "order", icon: "🧾", section: "card", path: "journal", ownerOnly: true },
 ];
 
-export type NavGate = { permissions: TeamPermissions; isOwner: boolean; isExpert?: boolean };
+export type NavGate = {
+  permissions: TeamPermissions;
+  isOwner: boolean;
+  isExpert?: boolean;
+  /**
+   * Разделы, где у человека есть своя работа: назначенные занятия и прочее, что он
+   * ведёт без права на раздел (слайс FI). Пусто — обычное правило прав.
+   */
+  selfWork?: readonly TeamSection[];
+};
 
 export function tileVisible(tile: CompanyTileDef, gate: NavGate): boolean {
   if (tile.expertOnly && !gate.isExpert) return false;
   if (tile.ownerOnly) return gate.isOwner;
   if (tile.everyone) return true;
-  return can(gate.permissions, tile.section, "VIEW");
+  if (can(gate.permissions, tile.section, "VIEW")) return true;
+  return Boolean(tile.selfWork && gate.selfWork?.includes(tile.section));
 }
 
 export function visibleTiles(group: CompanyGroupKey, gate: NavGate): CompanyTileDef[] {

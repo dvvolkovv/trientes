@@ -276,7 +276,7 @@ export function inheritProduct<T extends InheritableProduct>(
     photos: nonEmptyList(variant.photos) ? variant.photos : parent.photos,
     videoUrl: nonEmptyText(variant.videoUrl) ? variant.videoUrl : parent.videoUrl,
     documents: nonEmptyList(variant.documents) ? variant.documents : parent.documents,
-    attributes: mergeAttributes(nonEmptyList(variant.attributes) ? variant.attributes : parent.attributes, values),
+    attributes: mergeAttributes(pickAttributes(variant.attributes, parent.attributes), values),
     warrantyMonths: variant.warrantyMonths ?? parent.warrantyMonths ?? null,
     warrantyTerms: nonEmptyText(variant.warrantyTerms) ? variant.warrantyTerms : (parent.warrantyTerms ?? null),
     hsCode: nonEmptyText(variant.hsCode) ? variant.hsCode : (parent.hsCode ?? null),
@@ -287,6 +287,32 @@ export function inheritProduct<T extends InheritableProduct>(
     materials: nonEmptyList(variant.materials) ? variant.materials : (parent.materials ?? null),
     supplyChain: nonEmptyList(variant.supplyChain) ? variant.supplyChain : (parent.supplyChain ?? null),
   };
+}
+
+/**
+ * Какой список характеристик действует у вида: свой непустой сильнее родительского, и
+ * берётся он **целиком**, а не поле за полем (так наследование и устроено с DT).
+ *
+ * Отдельной функцией затем, что это правило нужно не только форме и карточке: кабинет
+ * клиента читает из характеристик «что взять с собой» (слайс FI), и второй копии правила
+ * там быть не должно — у правила один автор (BI, урок BX о двух сборках одной витрины).
+ */
+export function pickAttributes(variantAttrs: unknown, parentAttrs: unknown): unknown {
+  return nonEmptyList(variantAttrs) ? variantAttrs : parentAttrs;
+}
+
+/**
+ * Значение поля характеристик по ключу. `null` — поля нет или оно пустое: пустая строка
+ * значением не является (правило BD «пустое поле снимает ставку, а не пишет ноль»).
+ */
+export function attrValueOf(raw: unknown, key: string): string | null {
+  if (!Array.isArray(raw)) return null;
+  for (const row of raw as Record<string, unknown>[]) {
+    if (!row || row.key !== key) continue;
+    const value = typeof row.value === "string" ? row.value.trim() : "";
+    if (value) return value;
+  }
+  return null;
 }
 
 /**

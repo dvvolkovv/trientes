@@ -2141,7 +2141,7 @@
       "payments": "Zahlungslink",
       "crypto": "Coins im Ledger",
       "dossiers": "Für Sie offen: {count}",
-      "classes": "bevorstehend",
+      "classes": "im Zeitplan",
       "passes": "aktiv",
       "reviews": "Bewertungen",
       "priceRequests": "offen",
@@ -7987,8 +7987,10 @@
       "reason_too_short": "Schreibe den Grund in wenigen Worten oder lasse das Feld leer.",
       "forbidden": "Du bist nicht berechtigt, das zu tun.",
       "not_found": "Die Unterhaltung existiert nicht mehr.",
-      "unauth": "Melde dich zuerst an."
-    }
+      "unauth": "Melde dich zuerst an.",
+      "slot_unknown": "Wir konnten diesen Kurs nicht mit Ihren Buchungen abgleichen."
+    },
+    "aboutClass": "Zum Kurs: {name} · {when}"
   },
   "companyCard": {
     "paymentsTitle": "Hier akzeptiert",
@@ -9861,6 +9863,13 @@
     "providerCancel": {
       "heading": "Wenn der Anbieter storniert",
       "line": "Wenn der Kurs vom Studio abgesagt wird: {terms}"
+    },
+    "bringWith": "Mitbringen: {value}",
+    "askStudio": "Studio fragen",
+    "ics": {
+      "one": "Zum Kalender hinzufügen",
+      "all": "Alle meine Kurse im Kalender",
+      "calendarName": "Meine Kurse — Trientes"
     }
   },
   "cabinetClasses": {

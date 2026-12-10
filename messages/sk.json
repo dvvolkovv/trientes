@@ -2141,7 +2141,7 @@
       "payments": "platobný odkaz",
       "crypto": "mince v knihe",
       "dossiers": "Otvorené pre vás: {count}",
-      "classes": "nadchádzajúce",
+      "classes": "v rozvrhu",
       "passes": "aktívne",
       "reviews": "recenzie",
       "priceRequests": "otvorené",
@@ -7987,8 +7987,10 @@
       "reason_too_short": "Napíšte dôvod v niekoľkých slovách alebo ho nechajte prázdny.",
       "forbidden": "Na túto akciu nemáte oprávnenie.",
       "not_found": "Konverzácia sa nenašla.",
-      "unauth": "Najprv sa prihláste."
-    }
+      "unauth": "Najprv sa prihláste.",
+      "slot_unknown": "Nepodarilo sa nám priradiť túto hodinu k vašim rezerváciám."
+    },
+    "aboutClass": "O hodine: {name} · {when}"
   },
   "companyCard": {
     "paymentsTitle": "Prijímame",
@@ -9861,6 +9863,13 @@
     "providerCancel": {
       "heading": "Ak zruší predajca",
       "line": "Ak hodinu zruší štúdio: {terms}"
+    },
+    "bringWith": "Čo priniesť: {value}",
+    "askStudio": "Opýtať sa štúdia",
+    "ics": {
+      "one": "Pridať do kalendára",
+      "all": "Všetky moje lekcie v kalendári",
+      "calendarName": "Moje lekcie — Trientes"
     }
   },
   "cabinetClasses": {

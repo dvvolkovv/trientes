@@ -2141,7 +2141,7 @@
       "payments": "결제 링크",
       "crypto": "장부 내 코인",
       "dossiers": "열람 가능: {count}",
-      "classes": "예정",
+      "classes": "일정에",
       "passes": "활성",
       "reviews": "리뷰",
       "priceRequests": "열림",
@@ -7987,8 +7987,10 @@
       "reason_too_short": "사유를 몇 단어로 작성하거나 비워 두세요.",
       "forbidden": "이 작업을 수행할 권한이 없습니다.",
       "not_found": "대화가 삭제되었습니다.",
-      "unauth": "먼저 로그인해 주세요."
-    }
+      "unauth": "먼저 로그인해 주세요.",
+      "slot_unknown": "이 수업을 예약 내역과 매칭할 수 없었습니다."
+    },
+    "aboutClass": "수업 정보: {name} · {when}"
   },
   "companyCard": {
     "paymentsTitle": "여기에서 결제 가능",
@@ -9861,6 +9863,13 @@
     "providerCancel": {
       "heading": "판매자가 취소할 경우",
       "line": "스튜디오가 수업을 취소하는 경우: {terms}"
+    },
+    "bringWith": "준비물: {value}",
+    "askStudio": "스튜디오에 문의",
+    "ics": {
+      "one": "캘린더에 추가",
+      "all": "내 모든 수업을 캘린더에",
+      "calendarName": "내 수업 — Trientes"
     }
   },
   "cabinetClasses": {

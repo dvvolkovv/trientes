@@ -2141,7 +2141,7 @@
       "payments": "支付链接",
       "crypto": "账本中的币",
       "dossiers": "向你开放: {count}",
-      "classes": "即将开始",
+      "classes": "在时间表中",
       "passes": "在用",
       "reviews": "评价",
       "priceRequests": "未处理",
@@ -7987,8 +7987,10 @@
       "reason_too_short": "请简要说明原因，或留空。",
       "forbidden": "您无权执行此操作。",
       "not_found": "该对话已不存在。",
-      "unauth": "请先登录。"
-    }
+      "unauth": "请先登录。",
+      "slot_unknown": "我们无法将此课程与您的预订匹配。"
+    },
+    "aboutClass": "关于课程：{name} · {when}"
   },
   "companyCard": {
     "paymentsTitle": "此处可用",
@@ -9861,6 +9863,13 @@
     "providerCancel": {
       "heading": "如果卖家取消",
       "line": "若课程由工作室取消：{terms}"
+    },
+    "bringWith": "需携带：{value}",
+    "askStudio": "询问工作室",
+    "ics": {
+      "one": "添加到日历",
+      "all": "将我的所有课程添加到日历",
+      "calendarName": "我的课程 — Trientes"
     }
   },
   "cabinetClasses": {

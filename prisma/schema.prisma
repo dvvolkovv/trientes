@@ -553,6 +553,13 @@ model CustomerMessage {
 
   body String @db.Text
 
+  /// Пометка «по занятию» (слайс FI, решение D1 разбора 10.12.2026). Поле у сообщения, а
+  /// не у нитки: нитка одна на пару «покупатель × предприятие» (BQ), а занятий у человека
+  /// много. Ставит её только тот, у кого есть запись на это занятие; снятое занятие
+  /// пометку теряет (`SetNull`), сообщение остаётся.
+  classSlotId String?
+  classSlot   ClassSlot? @relation("CustomerMessageSlot", fields: [classSlotId], references: [id], onDelete: SetNull)
+
   /// Отзыв, а не правка: правка меняет смысл сказанного под ней (правило BP). Сообщение
   /// покупателя магазин не отзывает — против потока у него есть блокировка.
   deletedAt   DateTime?
@@ -5647,6 +5654,8 @@ model ClassSlot {
   waitlist   ClassWaitlist[]
   /// Посещения, списанные с абонементов на этом занятии (слайс DJ).
   passVisits PassVisit[]     @relation("PassVisitSlot")
+  /// Сообщения студии, помеченные этим занятием (слайс FI).
+  customerMessages CustomerMessage[] @relation("CustomerMessageSlot")
 
   @@index([offerId, startsAt])
   @@index([productId, status, startsAt])

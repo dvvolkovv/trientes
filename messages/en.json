@@ -2141,7 +2141,7 @@
       "payments": "payment link",
       "crypto": "coins in the book",
       "dossiers": "Open to you: {count}",
-      "classes": "upcoming",
+      "classes": "in the schedule",
       "passes": "active",
       "reviews": "reviews",
       "priceRequests": "open",
@@ -7987,8 +7987,10 @@
       "reason_too_short": "Write the reason in a few words, or leave it empty.",
       "forbidden": "You are not allowed to do that.",
       "not_found": "The conversation is gone.",
-      "unauth": "Sign in first."
-    }
+      "unauth": "Sign in first.",
+      "slot_unknown": "We could not match this class to your bookings."
+    },
+    "aboutClass": "About the class: {name} · {when}"
   },
   "companyCard": {
     "paymentsTitle": "Accepted here",
@@ -9861,6 +9863,13 @@
     "providerCancel": {
       "heading": "If the seller cancels",
       "line": "If the class is cancelled by the studio: {terms}"
+    },
+    "bringWith": "What to bring: {value}",
+    "askStudio": "Ask the studio",
+    "ics": {
+      "one": "Add to calendar",
+      "all": "All my classes in calendar",
+      "calendarName": "My classes — Trientes"
     }
   },
   "cabinetClasses": {

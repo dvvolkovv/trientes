@@ -2141,7 +2141,7 @@
       "payments": "enlace de pago",
       "crypto": "monedas en el libro",
       "dossiers": "Abiertos para ti: {count}",
-      "classes": "próximas",
+      "classes": "en el horario",
       "passes": "activos",
       "reviews": "reseñas",
       "priceRequests": "abiertas",
@@ -7987,8 +7987,10 @@
       "reason_too_short": "Escribe el motivo en pocas palabras o déjalo en blanco.",
       "forbidden": "No tienes permiso para hacer eso.",
       "not_found": "La conversación ha desaparecido.",
-      "unauth": "Inicia sesión primero."
-    }
+      "unauth": "Inicia sesión primero.",
+      "slot_unknown": "No pudimos asociar esta clase con tus reservas"
+    },
+    "aboutClass": "Sobre la clase: {name} · {when}"
   },
   "companyCard": {
     "paymentsTitle": "Se acepta aquí",
@@ -9861,6 +9863,13 @@
     "providerCancel": {
       "heading": "Si el vendedor cancela",
       "line": "Si la clase es cancelada por el estudio: {terms}"
+    },
+    "bringWith": "Qué llevar: {value}",
+    "askStudio": "Pregunta al estudio",
+    "ics": {
+      "one": "Añadir al calendario",
+      "all": "Todas mis clases en el calendario",
+      "calendarName": "Mis clases — Trientes"
     }
   },
   "cabinetClasses": {

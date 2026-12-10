@@ -9,7 +9,7 @@
     "watchlist": "قائمة المتابعة",
     "request": "طلب إدراج عملة",
     "exchanges": "منصات التداول",
-    "exchange": "DEX",
+    "exchange": "منصة لامركزية",
     "languageLabel": "اللغة",
     "currencyLabel": "العملة",
     "themeLabel": "المظهر",
@@ -2141,7 +2141,7 @@
       "payments": "رابط الدفع",
       "crypto": "عملات في السجل",
       "dossiers": "متاحة لكم: {count}",
-      "classes": "قادمة",
+      "classes": "في الجدول",
       "passes": "نشطة",
       "reviews": "تقييمات",
       "priceRequests": "مفتوحة",
@@ -3028,9 +3028,9 @@
     "empty": "اختر عملة واحدة على الأقل للمقارنة.",
     "rank": "الترتيب",
     "price": "السعر",
-    "change1h": "1h %",
-    "change24h": "24h %",
-    "change7d": "7d %",
+    "change1h": "1س %",
+    "change24h": "24س %",
+    "change7d": "7ي %",
     "marketCap": "القيمة السوقية",
     "volume24h": "حجم التداول (24h)",
     "circulating": "المعروض المتداول",
@@ -6049,7 +6049,7 @@
       "approversEmpty": "لم يتم تعيين أي مراجع، لذا يتم حفظ التعديلات على كل كتلة فوراً.",
       "assignTitle": "تعيين مراجع",
       "identifierLabel": "اسم المستخدم أو البريد الإلكتروني",
-      "identifierPlaceholder": "username",
+      "identifierPlaceholder": "اسم المستخدم",
       "blockLabel": "الكتلة",
       "stepLabel": "خطوة الموافقة",
       "stepHint": "تمت مراجعة الخطوة 1 أولاً. أعلى خطوة تقفل الإصدار.",
@@ -7987,8 +7987,10 @@
       "reason_too_short": "اكتبوا السبب في كلمات قليلة، أو اتركوه فارغاً.",
       "forbidden": "غير مسموح لكم بالقيام بذلك.",
       "not_found": "المحادثة لم تعد موجودة.",
-      "unauth": "يرجى تسجيل الدخول أولاً."
-    }
+      "unauth": "يرجى تسجيل الدخول أولاً.",
+      "slot_unknown": "تعذّر علينا مطابقة هذه الحصة مع حجوزاتكم."
+    },
+    "aboutClass": "حول الحصة: {name} · {when}"
   },
   "companyCard": {
     "paymentsTitle": "مقبول هنا",
@@ -9861,6 +9863,13 @@
     "providerCancel": {
       "heading": "في حال إلغاء البائع",
       "line": "إذا تم إلغاء الحصة من قبل الاستوديو: {terms}"
+    },
+    "bringWith": "ما الذي ينبغي إحضاره: {value}",
+    "askStudio": "اسألوا الاستوديو",
+    "ics": {
+      "one": "أضيفوا إلى التقويم",
+      "all": "كل حصصي في التقويم",
+      "calendarName": "حصصي — Trientes"
     }
   },
   "cabinetClasses": {

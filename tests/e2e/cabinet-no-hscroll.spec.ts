@@ -45,6 +45,7 @@ let supplierId = "";
 let warehouseId = "";
 let productId = "";
 let variantId = "";
+let classProductId = "";
 let dealerCompanyId = "";
 let sessionToken = "";
 
@@ -486,6 +487,60 @@ test.beforeAll(async () => {
   await prisma.session.create({
     data: { sessionToken, userId: user.id, expires: new Date(Date.now() + 3600_000) },
   });
+
+  // Своя запись покупателя (слайс FI): «что взять с собой», кнопки календаря и форма
+  // «Спросить студию» живут на `/ru/cabinet/classes`, и пустой список мерить
+  // бессмысленно — самое плотное место там это длинное слово в «что взять» рядом с
+  // четырьмя кнопками действий (находка CC про свёрнутую форму).
+  const classProduct = await prisma.product.create({
+    data: {
+      slug: `e2e-hscroll-class-${suffix}`,
+      kind: "CLASS",
+      name: "Временное занятие проверки ширины экрана",
+      category: "services",
+      language: "ru",
+      description: "Паспорт занятия для проверки кабинета клиента.",
+      createdByCompanyId: companyId,
+      publishedAt: new Date(),
+      publishedById: userId,
+      publishConsentVersion: "wpp-1",
+      attributes: [{ key: "bringWith", value: "Коврик-полотенце-бутылка-воды-и-непрерывное-слово-подольше" }] as never,
+    },
+  });
+  classProductId = classProduct.id;
+  const classOffer = await prisma.productOffer.create({
+    data: {
+      companyId,
+      productId: classProduct.id,
+      price: 18,
+      currency: "EUR",
+      unit: "place",
+      status: "ACTIVE",
+      cancelCutoffHours: 24,
+      cancelPolicy: "Отмена позже чем за сутки — занятие считается проведённым.",
+    },
+  });
+  const classSlot = await prisma.classSlot.create({
+    data: {
+      offerId: classOffer.id,
+      companyId,
+      productId: classProduct.id,
+      startsAt: new Date(Date.now() + 3 * 864e5),
+      endsAt: new Date(Date.now() + 3 * 864e5 + 75 * 60_000),
+      timezone: "Europe/Prague",
+      capacity: 8,
+      online: true,
+      createdById: userId,
+    },
+  });
+  await prisma.classBooking.create({
+    data: {
+      slotId: classSlot.id,
+      userId,
+      ticketHash: randomBytes(32).toString("hex"),
+      status: "BOOKED",
+    },
+  });
 });
 
 test.afterAll(async () => {
@@ -499,6 +554,9 @@ test.afterAll(async () => {
   if (supplierId) await prisma.supplier.delete({ where: { id: supplierId } }).catch(() => {});
   if (warehouseId) await prisma.warehouse.delete({ where: { id: warehouseId } }).catch(() => {});
   if (variantId) await prisma.product.delete({ where: { id: variantId } }).catch(() => {});
+  // Паспорт занятия переживает предприятие по тому же правилу BB — убираем руками
+  // (записи и слоты уходят каскадом за предприятием).
+  if (classProductId) await prisma.product.delete({ where: { id: classProductId } }).catch(() => {});
   if (productId) await prisma.product.delete({ where: { id: productId } }).catch(() => {});
   // Каскад уберёт предприятие, членство и сеанс вместе с записью.
   if (dealerCompanyId) await prisma.company.delete({ where: { id: dealerCompanyId } }).catch(() => {});

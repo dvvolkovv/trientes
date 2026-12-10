@@ -15,17 +15,10 @@ import {
   type CustomerSideKey,
 } from "@/lib/customer-messages/rules";
 import type { CustomerMessageRow } from "@/lib/customer-messages/read";
+import { threadViewRows, type ThreadViewRowData } from "@/lib/customer-messages/view-rows";
 
-export type ThreadViewRow = {
-  id: string;
-  body: string;
-  side: CustomerSideKey;
-  createdAt: string;
-  mine: boolean;
-  withdrawn: boolean;
-  authorLabel: string | null;
-  authorUserId: string | null;
-};
+/** Форма строки одна на обе страницы и на этот компонент (слайс FI). */
+export type ThreadViewRow = ThreadViewRowData;
 
 /** Раз в 15 секунд — и только пока вкладка видна (приём BP). */
 const POLL_MS = 15_000;
@@ -73,18 +66,13 @@ export function ThreadView({
     if (fresh.length === 0) return;
     setRows((prev) => {
       const known = new Set(prev.map((r) => r.id));
-      const add = fresh
-        .filter((r) => !known.has(r.id))
-        .map((r) => ({
-          id: r.id,
-          body: r.body,
-          side: r.side,
-          createdAt: new Date(r.createdAt).toISOString(),
-          mine: r.mine,
-          withdrawn: r.withdrawn,
-          authorLabel: r.authorLabel,
-          authorUserId: r.authorUserId,
-        }));
+      // Строки, пришедшие опросом, собираются **той же** функцией, что строки страницы:
+      // вторая копия разошлась бы с первой (слайс FI).
+      const add = threadViewRows(
+        fresh
+          .filter((r) => !known.has(r.id))
+          .map((r) => ({ ...r, createdAt: new Date(r.createdAt), slot: r.slot ? { ...r.slot, startsAt: new Date(r.slot.startsAt) } : null })),
+      );
       return add.length > 0 ? [...prev, ...add] : prev;
     });
   }, []);
@@ -180,6 +168,21 @@ export function ThreadView({
                 {format.dateTime(new Date(row.createdAt), { dateStyle: "short", timeStyle: "short" })}
               </span>
             </div>
+            {/* Пометка «по занятию» (слайс FI): её видят обе стороны — предмет разговора
+                назван покупателем, и магазину он нужен не меньше. Время — в поясе
+                занятия, как везде у расписания (правило BN). */}
+            {row.slot ? (
+              <p className="num mt-1 text-[12px] text-muted">
+                {t("aboutClass", {
+                  name: row.slot.name,
+                  when: format.dateTime(new Date(row.slot.startsAt), {
+                    timeZone: row.slot.timezone,
+                    dateStyle: "short",
+                    timeStyle: "short",
+                  }),
+                })}
+              </p>
+            ) : null}
             {row.withdrawn ? (
               <p className="mt-1 text-sm italic text-muted">{t("withdrawn")}</p>
             ) : (

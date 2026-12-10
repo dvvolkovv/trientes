@@ -10,6 +10,27 @@ import { SELLABLE_OFFER, offerVisible } from "@/lib/products/offers-rules";
 import { companyMarkVisible } from "@/lib/specialists/company-link";
 import { PUBLIC_SLOTS_SHOWN, seatsLeft } from "@/lib/classes/rules";
 import { livePlatformLabel, liveUrlOf, opensMinutesOf } from "@/lib/classes/live";
+import { attrValueOf, pickAttributes } from "@/lib/products/variants";
+
+/**
+ * Паспорт занятия для «моих записей» и билета: название, адрес и характеристики — свои и
+ * модели. Из характеристик человеку нужно одно — «что взять с собой» (слайс FI); правило
+ * «какой список действует» одно на проект (`pickAttributes`, DT).
+ */
+const BOOKING_PRODUCT_SELECT = {
+  name: true,
+  slug: true,
+  attributes: true,
+  parent: { select: { attributes: true } },
+} as const;
+
+/** «Что взять с собой» у записи: своё поле вида, иначе модели (слайс FI). */
+export function bringWithOf(product: {
+  attributes: unknown;
+  parent?: { attributes: unknown } | null;
+}): string | null {
+  return attrValueOf(pickAttributes(product.attributes, product.parent?.attributes ?? null), "bringWith");
+}
 
 export type PublicSlot = {
   id: string;
@@ -390,7 +411,7 @@ export async function readMyBookings(userId: string, take = 50) {
           capacity: true,
           bookedSeats: true,
           point: { select: { id: true, name: true, city: true } },
-          product: { select: { name: true, slug: true } },
+          product: { select: BOOKING_PRODUCT_SELECT },
           offer: {
             select: {
               price: true,
@@ -504,7 +525,7 @@ export async function readBookingByTicket(hash: string) {
           liveUrl: true,
           instructorUserId: true,
           point: { select: { name: true, city: true } },
-          product: { select: { name: true, slug: true } },
+          product: { select: BOOKING_PRODUCT_SELECT },
           offer: {
             select: {
               liveOpensMin: true,

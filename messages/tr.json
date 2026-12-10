@@ -2141,7 +2141,7 @@
       "payments": "ödeme bağlantısı",
       "crypto": "defterdeki coinler",
       "dossiers": "Size açık: {count}",
-      "classes": "yaklaşan",
+      "classes": "programda",
       "passes": "aktif",
       "reviews": "inceleme",
       "priceRequests": "açık",
@@ -7987,8 +7987,10 @@
       "reason_too_short": "Nedeni birkaç kelimeyle yazın veya boş bırakın.",
       "forbidden": "Bunu yapmaya izniniz yok.",
       "not_found": "Sohbet bulunamadı.",
-      "unauth": "Önce giriş yapın."
-    }
+      "unauth": "Önce giriş yapın.",
+      "slot_unknown": "Bu dersi rezervasyonlarınızla eşleştiremedik"
+    },
+    "aboutClass": "Ders hakkında: {name} · {when}"
   },
   "companyCard": {
     "paymentsTitle": "Burada kabul edilir",
@@ -9861,6 +9863,13 @@
     "providerCancel": {
       "heading": "Satıcı iptal ederse",
       "line": "Ders stüdyo tarafından iptal edilirse: {terms}"
+    },
+    "bringWith": "Getirilecekler: {value}",
+    "askStudio": "Stüdyoya sor",
+    "ics": {
+      "one": "Takvime ekle",
+      "all": "Takvimdeki tüm derslerim",
+      "calendarName": "Derslerim — Trientes"
     }
   },
   "cabinetClasses": {
