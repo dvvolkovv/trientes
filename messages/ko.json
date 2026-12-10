@@ -4969,6 +4969,12 @@
       "starsLabel": "내 평점",
       "starAria": "5점 만점에 {n}점",
       "starsRequired": "별 1개부터 5개까지 중에서 평점을 선택하세요.",
+      "instructorLabel": "강사 평가: {name}",
+      "instructorHint": "예약한 수업의 강사만, 전문가 프로필을 공개한 경우에만 평가할 수 있습니다. 선택 사항입니다.",
+      "instructorStarAria": "강사 {name}: 5점 만점에 {n}",
+      "instructorOptional": "비워 둘 수 있습니다.",
+      "instructorClear": "같은 별을 다시 탭하여 이 점수를 제거하세요.",
+      "instructorLine": "강사 {name}:",
       "bodyPlaceholder": "어땠나요? 별점만 남겨도 됩니다.",
       "addPhoto": "+ 사진",
       "uploading": "업로드 중…",
@@ -5012,7 +5018,8 @@
         "bad_type": "PNG, JPEG 또는 WebP만 가능합니다.",
         "too_large": "파일이 너무 큽니다.",
         "upload": "사진이 업로드되지 않았습니다.",
-        "failed": "저장할 수 없습니다. 다시 시도하세요."
+        "failed": "저장할 수 없습니다. 다시 시도하세요.",
+        "instructor_not_rateable": "이 수업에는 평가할 수 있는 강사가 없습니다: 점수는 이름이 명시되고 전문가 프로필을 공개한 사람에게만 매길 수 있습니다."
       },
       "replyLabel": "상점의 답글",
       "replyPlaceholder": "구매자에게 답변하세요 — 공개됩니다.",
@@ -9218,7 +9225,10 @@
     },
     "worksFor": "{company}를 대신해 작업합니다",
     "ratingVotes": "평점 수: {votes}",
-    "ordersDone": "완료된 주문: {done}"
+    "ordersDone": "완료된 주문: {done}",
+    "classRatingHeading": "수업 점수",
+    "classRatingVotes": "학생 점수: {votes}",
+    "classRatingNote": "수강한 수업의 강사를 학생들이 평가합니다. 이 평점은 서비스 주문 점수와는 별개입니다."
   },
   "cabinetSpecialist": {
     "title": "전문가 프로필",
@@ -9292,6 +9302,11 @@
     "marks": {
       "title": "카드에는 다음을 대신해 작업한다고 표시되어 있습니다:",
       "hint": "이 설정은 회사가 켰습니다. 해당 페이지에서 팀을 떠나면 이 표시는 사라집니다 — 프로필, 평점, 작업 이력은 그대로 유지됩니다."
+    },
+    "classRating": {
+      "title": "내 수업 점수",
+      "votes": "학생 점수: {votes}",
+      "hint": "귀하의 수업에 참석한 학생들은 수업 리뷰의 일부로 귀하를 평가합니다. 이 점수는 공개 카드에 표시됩니다."
     }
   },
   "proChats": {
@@ -10201,6 +10216,9 @@
     "unanswered": "답변 대기 — 리뷰: {reviews}, 질문: {questions}",
     "reviewsHeading": "리뷰",
     "reviewsEmpty": "아직 리뷰가 없습니다. 당신에게서 구매한 사람들이 작성합니다.",
+    "instructorsHeading": "강사",
+    "instructorVotes": "점수: {votes}",
+    "instructorsHint": "구매자는 예약한 수업의 강사를 평가합니다 — 같은 리뷰의 두 번째 평점입니다. 다른 스튜디오의 점수는 여기 포함되지 않습니다.",
     "questionsHeading": "질문",
     "questionsEmpty": "아직 당신의 상품에 대한 질문이 없습니다.",
     "needsReply": "응답 필요",

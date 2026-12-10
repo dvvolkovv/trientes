@@ -4969,6 +4969,12 @@
       "starsLabel": "Vaša ocjena",
       "starAria": "{n} od 5",
       "starsRequired": "Odaberite ocjenu od jedne do pet zvjezdica.",
+      "instructorLabel": "Ocijenite predavača: {name}",
+      "instructorHint": "Samo nastavnik tečaja koji ste rezervirali, i to samo ako objave stručni profil. Neobavezno.",
+      "instructorStarAria": "Instruktor {name}: {n} od 5",
+      "instructorOptional": "Možete ostaviti prazno.",
+      "instructorClear": "Dodirnite istu zvjezdicu ponovno da uklonite ovu ocjenu.",
+      "instructorLine": "Nastavnik {name}:",
       "bodyPlaceholder": "Kakvo je bilo? Možete ostaviti samo zvjezdice.",
       "addPhoto": "+ Fotografija",
       "uploading": "Učitavanje…",
@@ -5012,7 +5018,8 @@
         "bad_type": "Samo PNG, JPEG ili WebP.",
         "too_large": "Datoteka je prevelika.",
         "upload": "Fotografija nije prenesena.",
-        "failed": "Spremanje nije uspjelo. Pokušajte ponovno."
+        "failed": "Spremanje nije uspjelo. Pokušajte ponovno.",
+        "instructor_not_rateable": "Ovaj tečaj nema nastavnika kojeg možete ocijeniti: ocjena zahtijeva imenovanu osobu koja objavljuje stručni profil."
       },
       "replyLabel": "Vaš odgovor kao trgovac",
       "replyPlaceholder": "Odgovorite kupcu — ovo je javno.",
@@ -9218,7 +9225,10 @@
     },
     "worksFor": "Radi u ime {company}",
     "ratingVotes": "Glasova: {votes}",
-    "ordersDone": "Dovršenih narudžbi: {done}"
+    "ordersDone": "Dovršenih narudžbi: {done}",
+    "classRatingHeading": "Ocjene tečaja",
+    "classRatingVotes": "Ocjene polaznika: {votes}",
+    "classRatingNote": "Polaznici ocjenjuju predavača tečaja kojem su prisustvovali. Ova skala je odvojena od ocjena narudžbi usluga."
   },
   "cabinetSpecialist": {
     "title": "Profil stručnjaka",
@@ -9292,6 +9302,11 @@
     "marks": {
       "title": "Vaša kartica navodi da radite u ime:",
       "hint": "Tvrtka je to uključila. Napustite tim na njegovoj stranici i oznaka će nestati — vaš profil, ocjena i povijest rada ostaju s vama."
+    },
+    "classRating": {
+      "title": "Vaše ocjene tečajeva",
+      "votes": "Ocjene polaznika: {votes}",
+      "hint": "Polaznici koji su pohađali vaš tečaj ocjenjuju vas kao dio svoje recenzije tečaja. Ocjena se prikazuje na vašoj javnoj kartici."
     }
   },
   "proChats": {
@@ -10201,6 +10216,9 @@
     "unanswered": "Čekaju odgovor — recenzije: {reviews}, pitanja: {questions}",
     "reviewsHeading": "Recenzije",
     "reviewsEmpty": "Još nema recenzija. Pišu ih ljudi koji su kupovali od vas.",
+    "instructorsHeading": "Predavači",
+    "instructorVotes": "Ocjene: {votes}",
+    "instructorsHint": "Kupci ocjenjuju predavača tečaja koji su rezervirali — druga skala iste recenzije. Ocjene iz drugih studija ovdje se ne računaju.",
     "questionsHeading": "Pitanja",
     "questionsEmpty": "Još nema pitanja o vašim artiklima.",
     "needsReply": "treba odgovor",

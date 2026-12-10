@@ -4969,6 +4969,12 @@
       "starsLabel": "Deine Bewertung",
       "starAria": "{n} von 5",
       "starsRequired": "Wähle eine Bewertung von einem bis fünf Sternen.",
+      "instructorLabel": "Lehrkraft bewerten: {name}",
+      "instructorHint": "Nur die Lehrkraft des von dir gebuchten Kurses und nur, wenn sie ein Fachprofil veröffentlicht. Optional.",
+      "instructorStarAria": "Lehrer {name}: {n} von 5",
+      "instructorOptional": "Du kannst das leer lassen.",
+      "instructorClear": "Tippe denselben Stern erneut an, um diese Bewertung zu entfernen.",
+      "instructorLine": "Lehrkraft {name}:",
       "bodyPlaceholder": "Wie war es? Du kannst auch nur Sterne vergeben.",
       "addPhoto": "+ Foto",
       "uploading": "Wird hochgeladen…",
@@ -5012,7 +5018,8 @@
         "bad_type": "Nur PNG, JPEG oder WebP.",
         "too_large": "Die Datei ist zu groß.",
         "upload": "Das Foto wurde nicht hochgeladen.",
-        "failed": "Konnte nicht gespeichert werden. Versuchen Sie es erneut."
+        "failed": "Konnte nicht gespeichert werden. Versuchen Sie es erneut.",
+        "instructor_not_rateable": "Dieser Kurs hat keine bewertbare Lehrkraft: Eine Bewertung erfordert eine namentlich genannte Person, die ein Fachprofil veröffentlicht."
       },
       "replyLabel": "Ihre Antwort als Shop",
       "replyPlaceholder": "Antworten Sie dem Käufer — dies ist öffentlich.",
@@ -9218,7 +9225,10 @@
     },
     "worksFor": "Arbeitet im Auftrag von {company}",
     "ratingVotes": "Bewertungen: {votes}",
-    "ordersDone": "Abgeschlossene Aufträge: {done}"
+    "ordersDone": "Abgeschlossene Aufträge: {done}",
+    "classRatingHeading": "Kursbewertungen",
+    "classRatingVotes": "Bewertungen von Teilnehmern: {votes}",
+    "classRatingNote": "Teilnehmer bewerten die Lehrkraft eines von ihnen besuchten Kurses. Diese Skala ist getrennt von den Bewertungen von Serviceaufträgen."
   },
   "cabinetSpecialist": {
     "title": "Spezialistenprofil",
@@ -9292,6 +9302,11 @@
     "marks": {
       "title": "Auf deiner Karte steht, dass du im Auftrag von arbeitest:",
       "hint": "Das Unternehmen hat das aktiviert. Verlasse das Team auf dessen Seite, dann verschwindet die Markierung — dein Profil, deine Bewertung und deine Arbeitshistorie bleiben bei dir."
+    },
+    "classRating": {
+      "title": "Ihre Kursbewertungen",
+      "votes": "Bewertungen von Teilnehmern: {votes}",
+      "hint": "Teilnehmer, die Ihren Kurs besucht haben, bewerten Sie im Rahmen ihrer Rezension des Kurses. Die Bewertung wird auf Ihrer öffentlichen Karte angezeigt."
     }
   },
   "proChats": {
@@ -10201,6 +10216,9 @@
     "unanswered": "Warten auf Antwort — Bewertungen: {reviews}, Fragen: {questions}",
     "reviewsHeading": "Bewertungen",
     "reviewsEmpty": "Noch keine Bewertungen. Sie werden von Leuten geschrieben, die bei dir gekauft haben.",
+    "instructorsHeading": "Lehrkräfte",
+    "instructorVotes": "Bewertungen: {votes}",
+    "instructorsHint": "Käufer bewerten die Lehrkraft des gebuchten Kurses — die zweite Skala derselben Rezension. Bewertungen aus anderen Studios werden hier nicht mitgezählt.",
     "questionsHeading": "Fragen",
     "questionsEmpty": "Noch keine Fragen zu deinen Artikeln.",
     "needsReply": "braucht eine Rückmeldung",

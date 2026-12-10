@@ -1,9 +1,12 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   QUESTION_DAILY_LIMIT,
   REVIEW_PHOTOS_MAX,
   canHideReview,
   reviewPhotos,
+  summarizeInstructor,
   summarizeReviews,
   validateAnswer,
   validateQuestion,
@@ -67,6 +70,7 @@ describe("запись на занятие даёт право после нач
     saleId: null,
     bookingId: null,
     passId: null,
+    instructor: null,
   });
 
   it("занятие в будущем впечатлением не является", () => {
@@ -80,6 +84,60 @@ describe("запись на занятие даёт право после нач
   it("чек и абонемент ждать нечего", () => {
     expect(ripe(fact("SALE", "2026-12-20T10:00:00Z"), new Date("2026-12-04T10:00:00Z"))).toBe(true);
     expect(ripe(fact("PASS", "2026-12-20T10:00:00Z"), new Date("2026-12-04T10:00:00Z"))).toBe(true);
+  });
+});
+
+describe("оценка преподавателя — вторая ось того же отзыва (слайс FJ)", () => {
+  it("без права оценивать преподавателя оценка отвергается вслух", () => {
+    const r = validateReview(
+      { stars: 5, photoCount: 0, editing: false, instructorStars: 5 },
+      { ...live, proof: "BOOKING", instructorRateable: false },
+    );
+    expect(r).toEqual({ ok: false, reason: "instructor_not_rateable" });
+  });
+
+  it("с правом — принимается", () => {
+    expect(
+      validateReview(
+        { stars: 5, photoCount: 0, editing: false, instructorStars: 4 },
+        { ...live, proof: "BOOKING", instructorRateable: true },
+      ),
+    ).toEqual({ ok: true });
+  });
+
+  it("не оценивать преподавателя законно и права не требует", () => {
+    expect(
+      validateReview(
+        { stars: 5, photoCount: 0, editing: false, instructorStars: null },
+        { ...live, proof: "BOOKING", instructorRateable: false },
+      ),
+    ).toEqual({ ok: true });
+  });
+
+  it("негодное число — это форма, а не право: отказ другой", () => {
+    expect(
+      validateReview(
+        { stars: 5, photoCount: 0, editing: false, instructorStars: 9 },
+        { ...live, proof: "BOOKING", instructorRateable: true },
+      ),
+    ).toEqual({ ok: false, reason: "stars_invalid" });
+  });
+
+  it("средняя преподавателя: скрытое и неоценённое не считаются", () => {
+    const rows = [
+      { instructorStars: 5, hiddenAt: null },
+      { instructorStars: 4, hiddenAt: null },
+      { instructorStars: 1, hiddenAt: new Date() },
+      { instructorStars: null, hiddenAt: null },
+    ];
+    expect(summarizeInstructor(rows)).toMatchObject({ average: 4.5, count: 2 });
+  });
+
+  it("ни одной оценки — средняя пуста, а не ноль", () => {
+    expect(summarizeInstructor([{ instructorStars: null, hiddenAt: null }])).toMatchObject({
+      average: null,
+      count: 0,
+    });
   });
 });
 
@@ -180,5 +238,37 @@ describe("канал «Отзывы» баннер-экрана", () => {
     for (const channel of SCREEN_CHANNELS) {
       expect(en.products.screen.channel[channel], channel).toBeTruthy();
     }
+  });
+});
+
+describe("слова отказов отзыва", () => {
+  // Граница того же рода, что `tests/ad-diff-labels.test.ts` (CE) и подписи причин в
+  // EU: код, который умеет вернуть `validateReview`, обязан иметь строку — иначе
+  // человек прочтёт на экране сам ключ (болезнь DG и DJ).
+  const en = JSON.parse(
+    readFileSync(join(process.cwd(), "messages", "en.json"), "utf8"),
+  ) as { products: { reviews: { errors: Record<string, string> } } };
+
+  const codes = [
+    "not_purchased",
+    "stars_invalid",
+    "body_too_long",
+    "too_many_photos",
+    "already_replied",
+    "product_unavailable",
+    "instructor_not_rateable",
+  ] as const;
+
+  it("у каждого кода есть слова", () => {
+    const missing = codes.filter((c) => !en.products.reviews.errors[c]);
+    expect(missing, `нет строк: ${missing.join(", ")}`).toEqual([]);
+  });
+
+  it("список кодов формы и список правил совпадают", () => {
+    // Форма (`review-form.tsx`) держит явный список REASONS, и забытый код показал бы
+    // человеку «не удалось сохранить» вместо причины.
+    const form = readFileSync(join(process.cwd(), "src", "components", "product", "review-form.tsx"), "utf8");
+    const missing = codes.filter((c) => !form.includes(`"${c}"`));
+    expect(missing, `формa не знает: ${missing.join(", ")}`).toEqual([]);
   });
 });

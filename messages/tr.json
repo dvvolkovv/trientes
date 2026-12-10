@@ -4969,6 +4969,12 @@
       "starsLabel": "Puanınız",
       "starAria": "5 üzerinden {n}",
       "starsRequired": "Bir ile beş yıldız arasında bir puan seçin.",
+      "instructorLabel": "Öğretmeni puanla: {name}",
+      "instructorHint": "Yalnızca rezervasyon yaptığın dersteki öğretmen için ve yalnızca uzman profili yayımlıyorsa. İsteğe bağlı.",
+      "instructorStarAria": "Öğretmen {name}: 5 üzerinden {n}",
+      "instructorOptional": "Bunu boş bırakabilirsin.",
+      "instructorClear": "Bu puanı kaldırmak için aynı yıldıza tekrar dokun.",
+      "instructorLine": "Öğretmen {name}:",
       "bodyPlaceholder": "Nasıldı? Yalnızca yıldız bırakabilirsiniz.",
       "addPhoto": "+ Fotoğraf",
       "uploading": "Yükleniyor…",
@@ -5012,7 +5018,8 @@
         "bad_type": "Yalnızca PNG, JPEG veya WebP.",
         "too_large": "Dosya çok büyük.",
         "upload": "Fotoğraf yüklenmedi.",
-        "failed": "Kaydedilemedi. Tekrar deneyin."
+        "failed": "Kaydedilemedi. Tekrar deneyin.",
+        "instructor_not_rateable": "Bu derste puanlayabileceğin bir öğretmen yok: puan için, adı belirtilmiş ve uzman profili yayımlayan bir kişi gerekir."
       },
       "replyLabel": "Mağaza olarak yanıtınız",
       "replyPlaceholder": "Alıcıya yanıt verin — bu herkese açıktır.",
@@ -9218,7 +9225,10 @@
     },
     "worksFor": "{company} adına çalışıyor",
     "ratingVotes": "Puanlar: {votes}",
-    "ordersDone": "Tamamlanan siparişler: {done}"
+    "ordersDone": "Tamamlanan siparişler: {done}",
+    "classRatingHeading": "Sınıf puanları",
+    "classRatingVotes": "Öğrencilerden puanlar: {votes}",
+    "classRatingNote": "Katıldıkları dersin öğretmenine öğrenciler puan verir. Bu ölçek, hizmet siparişi puanlarından ayrıdır."
   },
   "cabinetSpecialist": {
     "title": "Uzman profili",
@@ -9292,6 +9302,11 @@
     "marks": {
       "title": "Kartınız, şu şirket adına çalıştığınızı gösteriyor:",
       "hint": "Bunu şirket açtı. Sayfasından takımdan ayrılırsanız işaret kaybolur — profiliniz, puanınız ve çalışma geçmişiniz sizde kalır."
+    },
+    "classRating": {
+      "title": "Ders puanlarınız",
+      "votes": "Öğrencilerden puanlar: {votes}",
+      "hint": "Dersinize katılan öğrenciler, ders değerlendirmelerinin bir parçası olarak sizi puanlar. Bu puan, herkese açık kartınızda görünür."
     }
   },
   "proChats": {
@@ -10201,6 +10216,9 @@
     "unanswered": "Yanıt bekleyen — incelemeler: {reviews}, sorular: {questions}",
     "reviewsHeading": "İncelemeler",
     "reviewsEmpty": "Henüz inceleme yok. Bunları senden satın alan kişiler yazar.",
+    "instructorsHeading": "Öğretmenler",
+    "instructorVotes": "Puanlar: {votes}",
+    "instructorsHint": "Satın alanlar, rezervasyon yaptıkları dersin öğretmenini puanlar — aynı değerlendirmenin ikinci ölçeği. Diğer stüdyolardan gelen puanlar burada sayılmaz.",
     "questionsHeading": "Sorular",
     "questionsEmpty": "Ürünlerin hakkında henüz soru yok.",
     "needsReply": "yanıt bekliyor",

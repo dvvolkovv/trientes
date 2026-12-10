@@ -4,6 +4,7 @@
  * (выключатели читал фид, а витрина показывала выключенное).
  */
 import { prisma } from "@/lib/prisma";
+import { companyMarkVisible } from "@/lib/specialists/company-link";
 import { reviewPhotos, summarizeReviews, type ReviewSummary } from "@/lib/reviews/rules";
 
 export type PublicReview = {
@@ -23,6 +24,13 @@ export type PublicReview = {
   reply: { body: string; at: Date } | null;
   reported: boolean;
   hidden: { reason: string | null } | null;
+  /**
+   * Оценка преподавателя (слайс FJ). Непусто **только** когда имя можно назвать сейчас
+   * (два согласия DD): сняли согласие — строки нет, а оценка остаётся в средней. Имя без
+   * согласий на публичной странице было бы публикацией имени человека, а безымянная
+   * оценка «кому-то» не говорит ничего.
+   */
+  instructor: { name: string; stars: number } | null;
 };
 
 const REVIEW_PAGE = 20;
@@ -63,10 +71,40 @@ export async function readProductReviews(
         userId: true,
         user: { select: { username: true, name: true } },
         companyId: true,
-        company: { select: { displayName: true, logoUrl: true } },
+        company: { select: { displayName: true, logoUrl: true, status: true, suspendedAt: true, deletedAt: true } },
+        instructorStars: true,
+        instructorUserId: true,
+        instructor: {
+          select: { id: true, name: true, username: true, specialistProfile: { select: { enabled: true } } },
+        },
       },
     }),
   ]);
+
+  // Можно ли назвать преподавателя **сейчас**: те же два согласия, которыми его называет
+  // расписание (`classes/read.ts`). Членство читается одним запросом на страницу.
+  const teacherIds = [...new Set(rows.map((r) => r.instructorUserId).filter((id): id is string => Boolean(id)))];
+  const marks = teacherIds.length
+    ? await prisma.companyMember.findMany({
+        where: { userId: { in: teacherIds }, companyId: { in: rows.map((r) => r.companyId) } },
+        select: { userId: true, companyId: true, canActForCompany: true },
+      })
+    : [];
+  const markOf = new Map(marks.map((m) => [`${m.companyId}:${m.userId}`, m.canActForCompany]));
+  const teacherOf = (r: (typeof rows)[number]): { name: string; stars: number } | null => {
+    if (r.instructorStars === null || !r.instructor) return null;
+    const named =
+      Boolean(r.instructor.specialistProfile?.enabled) &&
+      companyMarkVisible({
+        canActForCompany: markOf.get(`${r.companyId}:${r.instructor.id}`) ?? false,
+        companyPublic: r.company.status === "APPROVED" && !r.company.suspendedAt && !r.company.deletedAt,
+      });
+    if (!named) return null;
+    return {
+      name: r.instructor.name?.trim() || `@${r.instructor.username ?? ""}`,
+      stars: r.instructorStars,
+    };
+  };
   const mapped: PublicReview[] = rows.map((r) => ({
     id: r.id,
     stars: r.stars,
@@ -83,6 +121,7 @@ export async function readProductReviews(
     reply: r.replyBody && r.replyAt ? { body: r.replyBody, at: r.replyAt } : null,
     reported: Boolean(r.reportedAt),
     hidden: r.hiddenAt ? { reason: r.hiddenReason } : null,
+    instructor: teacherOf(r),
   }));
   const visible = mapped.filter(
     (r) => !r.hidden || viewer.moderator || (viewer.userId !== null && r.authorUserId === viewer.userId),

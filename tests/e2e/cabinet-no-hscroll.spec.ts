@@ -541,6 +541,20 @@ test.beforeAll(async () => {
       status: "BOOKED",
     },
   });
+  // Отзыв с оценкой преподавателя (слайс FJ): раздел «Преподаватели» в кабинете студии
+  // есть только при живой оценке, а пустой раздел мерить бессмысленно (находка CC).
+  await prisma.productReview.create({
+    data: {
+      productId: classProduct.id,
+      companyId,
+      userId,
+      stars: 5,
+      body: "Отзыв живого прогона ширины с непрерывным-словом-подлиннее-для-проверки-переноса.",
+      proof: "BOOKING",
+      instructorStars: 4,
+      instructorUserId: userId,
+    },
+  });
 });
 
 test.afterAll(async () => {
@@ -556,6 +570,7 @@ test.afterAll(async () => {
   if (variantId) await prisma.product.delete({ where: { id: variantId } }).catch(() => {});
   // Паспорт занятия переживает предприятие по тому же правилу BB — убираем руками
   // (записи и слоты уходят каскадом за предприятием).
+  if (classProductId) await prisma.productReview.deleteMany({ where: { productId: classProductId } }).catch(() => {});
   if (classProductId) await prisma.product.delete({ where: { id: classProductId } }).catch(() => {});
   if (productId) await prisma.product.delete({ where: { id: productId } }).catch(() => {});
   // Каскад уберёт предприятие, членство и сеанс вместе с записью.

@@ -9,6 +9,7 @@
  * предприятий: человек мог купить один и тот же чай у двоих, и у каждого своя оценка.
  */
 import { prisma } from "@/lib/prisma";
+import { companyMarkVisible } from "@/lib/specialists/company-link";
 import type { ReviewProofKey } from "@/lib/reviews/rules";
 
 export type PurchaseFact = {
@@ -19,6 +20,13 @@ export type PurchaseFact = {
   saleId: string | null;
   bookingId: string | null;
   passId: string | null;
+  /**
+   * Преподаватель занятия, которого можно оценить (слайс FJ). Непусто **только** при
+   * двух согласиях DD: человек включил профиль специалиста, предприятие включило «может
+   * принимать заказы от имени компании». Нет согласий — второй шкалы нет вовсе, а не
+   * «есть, но без имени»: оценивать должность нельзя.
+   */
+  instructor: { userId: string; name: string } | null;
 };
 
 /**
@@ -48,7 +56,17 @@ export async function purchasesOf(userId: string, productId: string): Promise<Pu
       select: {
         id: true,
         createdAt: true,
-        slot: { select: { companyId: true, startsAt: true, company: { select: { displayName: true } } } },
+        slot: {
+          select: {
+            companyId: true,
+            startsAt: true,
+            company: { select: { displayName: true } },
+            instructorUserId: true,
+            instructor: {
+              select: { id: true, name: true, username: true, specialistProfile: { select: { enabled: true } } },
+            },
+          },
+        },
       },
       orderBy: { createdAt: "desc" },
       take: 20,
@@ -82,9 +100,35 @@ export async function purchasesOf(userId: string, productId: string): Promise<Pu
       saleId: s.id,
       bookingId: null,
       passId: null,
+      instructor: null,
     });
   }
+  // Имя преподавателя названо двумя согласиями (DD) — тем же правилом, которым его
+  // называет расписание (`classes/read.ts`). Членство читается одним запросом на все
+  // записи, а не запросом на строку (дефект производительности AD).
+  const instructorIds = [
+    ...new Set(bookings.map((b) => b.slot.instructorUserId).filter((id): id is string => Boolean(id))),
+  ];
+  const marks = instructorIds.length
+    ? await prisma.companyMember.findMany({
+        where: { userId: { in: instructorIds }, companyId: { in: bookings.map((b) => b.slot.companyId) } },
+        select: { userId: true, companyId: true, canActForCompany: true, company: { select: { status: true, suspendedAt: true, deletedAt: true } } },
+      })
+    : [];
+  const markOf = new Map(
+    marks.map((m) => [
+      `${m.companyId}:${m.userId}`,
+      companyMarkVisible({
+        canActForCompany: m.canActForCompany,
+        companyPublic: m.company.status === "APPROVED" && !m.company.suspendedAt && !m.company.deletedAt,
+      }),
+    ]),
+  );
+
   for (const b of bookings) {
+    const teacher = b.slot.instructor;
+    const named =
+      Boolean(teacher?.specialistProfile?.enabled) && markOf.get(`${b.slot.companyId}:${teacher?.id}`) === true;
     put({
       companyId: b.slot.companyId,
       companyName: b.slot.company.displayName,
@@ -95,6 +139,10 @@ export async function purchasesOf(userId: string, productId: string): Promise<Pu
       saleId: null,
       bookingId: b.id,
       passId: null,
+      instructor:
+        named && teacher
+          ? { userId: teacher.id, name: teacher.name?.trim() || `@${teacher.username ?? ""}` }
+          : null,
     });
   }
   for (const p of passes) {
@@ -106,6 +154,7 @@ export async function purchasesOf(userId: string, productId: string): Promise<Pu
       saleId: null,
       bookingId: null,
       passId: p.id,
+      instructor: null,
     });
   }
   return [...out.values()].sort((a, b) => b.purchasedAt.getTime() - a.purchasedAt.getTime());

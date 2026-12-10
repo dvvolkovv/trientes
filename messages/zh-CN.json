@@ -4969,6 +4969,12 @@
       "starsLabel": "你的评分",
       "starAria": "满分5分中的{n}分",
       "starsRequired": "请选择一到五星的评分.",
+      "instructorLabel": "为教师评分：{name}",
+      "instructorHint": "仅限你预订课程的教师，且仅在其发布专家资料时可评。可选。",
+      "instructorStarAria": "教师 {name}：{n} / 5",
+      "instructorOptional": "可以留空。",
+      "instructorClear": "再次点同一颗星以移除此分数。",
+      "instructorLine": "教师{name}：",
       "bodyPlaceholder": "感觉如何？你也可以只打星.",
       "addPhoto": "+ 照片",
       "uploading": "正在上传…",
@@ -5012,7 +5018,8 @@
         "bad_type": "仅支持 PNG、JPEG 或 WebP.",
         "too_large": "文件过大.",
         "upload": "照片未上传。",
-        "failed": "无法保存。请重试。"
+        "failed": "无法保存。请重试。",
+        "instructor_not_rateable": "此课程没有可供你评分的教师：评分需针对已公布专家资料的具名个人。"
       },
       "replyLabel": "您作为商家的回复",
       "replyPlaceholder": "回复买家—这是公开的。",
@@ -9218,7 +9225,10 @@
     },
     "worksFor": "代表{company}工作",
     "ratingVotes": "评分数：{votes}",
-    "ordersDone": "已完成订单：{done}"
+    "ordersDone": "已完成订单：{done}",
+    "classRatingHeading": "课程评分",
+    "classRatingVotes": "学生评分次数：{votes}",
+    "classRatingNote": "学生会为他们参加过的课程的老师打分。该评分与服务订单评分分开计量。"
   },
   "cabinetSpecialist": {
     "title": "技师资料",
@@ -9292,6 +9302,11 @@
     "marks": {
       "title": "你的卡片显示你代表：",
       "hint": "这是公司开启的。在其页面中退出该团队后，该标记会消失——你的个人资料、评分和工作历史都会保留在你名下。"
+    },
+    "classRating": {
+      "title": "您的课程评分",
+      "votes": "学生评分次数：{votes}",
+      "hint": "参加过您课程的学生会在课程评价中为您打分。该评分会显示在您的公开名片上。"
     }
   },
   "proChats": {
@@ -10201,6 +10216,9 @@
     "unanswered": "等待回复 — 评价：{reviews}，问题：{questions}",
     "reviewsHeading": "评价",
     "reviewsEmpty": "还没有评价。这些由从你这里购买的买家撰写。",
+    "instructorsHeading": "教师",
+    "instructorVotes": "评分：{votes}",
+    "instructorsHint": "买家会为他们预订的课程的教师打分——这是同一条评价中的第二个评分维度。来自其他工作室的评分不会计入此处。",
     "questionsHeading": "提问",
     "questionsEmpty": "还没有关于你商品的提问。",
     "needsReply": "需要回复",

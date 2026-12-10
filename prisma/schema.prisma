@@ -201,6 +201,8 @@ model User {
   productAudio             ProductAudio[]           @relation("ProductAudioAuthor")
   productAiChecks          ProductAiCheck[]
   productReviews           ProductReview[]          @relation("ProductReviewAuthor")
+  /// Оценки за занятия, которые поставили ему как преподавателю (слайс FJ).
+  classRatings             ProductReview[]          @relation("ProductReviewInstructor")
   reviewReplies            ProductReview[]          @relation("ProductReviewReplier")
   reviewReports            ProductReview[]          @relation("ProductReviewReporter")
   reviewsHidden            ProductReview[]          @relation("ProductReviewHider")
@@ -568,6 +570,7 @@ model CustomerMessage {
   createdAt DateTime @default(now())
 
   @@index([threadId, createdAt])
+  @@index([classSlotId])
 }
 
 enum CompanyTaskStatus {
@@ -5971,6 +5974,17 @@ model ProductReview {
   /// — новый корень это каталог, который надо воссоздавать при переносе машины.
   photos Json?
 
+  /// Оценка преподавателя занятия — вторая ось того же отзыва (слайс FJ, решение C1).
+  /// Необязательна: оценка занятию без слова о преподавателе — тоже отзыв (правило DM
+  /// о необязательном тексте). Шкала та же пятизвёздная, что у занятия; рейтинг
+  /// заказов услуг (DE) считается своей шкалой 0…100 и с этой не складывается.
+  instructorStars  Int?
+  /// **Снимок** того, кого оценили: берётся из слота записи при создании и правкой не
+  /// переписывается — иначе оценка одного человека однажды стала бы оценкой другого.
+  /// Связь рвётся (`SetNull`): обезличенная оценка ни в чьей средней не считается.
+  instructorUserId String?
+  instructor       User?   @relation("ProductReviewInstructor", fields: [instructorUserId], references: [id], onDelete: SetNull)
+
   /// Снимок подтверждения и ссылка на сам факт (для разбора; рвётся, а не каскадит).
   proof       ReviewProof
   purchasedAt DateTime?
@@ -6007,6 +6021,7 @@ model ProductReview {
   @@index([productId, createdAt])
   @@index([companyId, createdAt])
   @@index([userId, createdAt])
+  @@index([instructorUserId])
 }
 
 /// Публичный вопрос о позиции (слайс DM, ТЗ 23.1 «Вопросы и ответы — покупатели ↔ все

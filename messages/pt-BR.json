@@ -4969,6 +4969,12 @@
       "starsLabel": "Sua nota",
       "starAria": "{n} de 5",
       "starsRequired": "Escolha uma nota de uma a cinco estrelas",
+      "instructorLabel": "Avalie o professor: {name}",
+      "instructorHint": "Apenas o professor da aula que você reservou, e somente se publicar um perfil de especialista. Opcional.",
+      "instructorStarAria": "Professor {name}: {n} de 5",
+      "instructorOptional": "Você pode deixar em branco.",
+      "instructorClear": "Toque na mesma estrela novamente para remover esta nota.",
+      "instructorLine": "Professor {name}:",
       "bodyPlaceholder": "Como foi? Você pode deixar só as estrelas",
       "addPhoto": "+ Foto",
       "uploading": "Enviando…",
@@ -5012,7 +5018,8 @@
         "bad_type": "Apenas PNG, JPEG ou WebP.",
         "too_large": "O arquivo é muito grande.",
         "upload": "A foto não foi enviada.",
-        "failed": "Não foi possível salvar. Tente novamente."
+        "failed": "Não foi possível salvar. Tente novamente.",
+        "instructor_not_rateable": "Esta aula não tem um professor que você possa avaliar: uma nota exige uma pessoa identificada que publique um perfil de especialista."
       },
       "replyLabel": "Sua resposta como loja",
       "replyPlaceholder": "Responda ao comprador — isto é público.",
@@ -9218,7 +9225,10 @@
     },
     "worksFor": "Trabalha em nome de {company}",
     "ratingVotes": "Avaliações: {votes}",
-    "ordersDone": "Serviços concluídos: {done}"
+    "ordersDone": "Serviços concluídos: {done}",
+    "classRatingHeading": "Avaliações das aulas",
+    "classRatingVotes": "Avaliações dos alunos: {votes}",
+    "classRatingNote": "Os alunos avaliam o professor da aula que frequentaram. Essa escala é separada das avaliações de pedidos de serviço."
   },
   "cabinetSpecialist": {
     "title": "Perfil de especialista",
@@ -9292,6 +9302,11 @@
     "marks": {
       "title": "Seu cartão diz que você trabalha em nome de:",
       "hint": "A empresa ativou isso. Saia da equipe na página dela e a marca desaparece — seu perfil, avaliação e histórico de trabalho ficam com você."
+    },
+    "classRating": {
+      "title": "Suas avaliações de aulas",
+      "votes": "Avaliações dos alunos: {votes}",
+      "hint": "Os alunos que participaram da sua aula o avaliam como parte da avaliação da aula. A pontuação aparece no seu cartão público."
     }
   },
   "proChats": {
@@ -10201,6 +10216,9 @@
     "unanswered": "Aguardando resposta — avaliações: {reviews}, perguntas: {questions}",
     "reviewsHeading": "Avaliações",
     "reviewsEmpty": "Ainda não há avaliações. Elas são escritas por quem comprou de você.",
+    "instructorsHeading": "Professores",
+    "instructorVotes": "Avaliações: {votes}",
+    "instructorsHint": "Os compradores avaliam o professor da aula que reservaram — a segunda escala da mesma avaliação. Avaliações de outros estúdios não são contadas aqui.",
     "questionsHeading": "Perguntas",
     "questionsEmpty": "Ainda não há perguntas sobre seus itens.",
     "needsReply": "precisa de resposta",

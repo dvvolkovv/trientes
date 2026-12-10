@@ -12,6 +12,8 @@ import { prisma } from "@/lib/prisma";
 import { PUBLIC_COMPANY } from "@/lib/company-visibility";
 import { busyOf, readBusyFlags, type BusyFlags } from "@/lib/specialists/busy";
 import { readSpecialistRatings, type SpecialistRating } from "@/lib/orders/stats";
+import { readInstructorRatings } from "@/lib/reviews/instructor";
+import type { ReviewSummary } from "@/lib/reviews/rules";
 import type { Bbox } from "@/lib/crypto-map";
 import { parseAvailability, type Availability } from "@/lib/specialists/availability";
 import { dutyState, visibleOnMap, type DutyState } from "@/lib/specialists/profile";
@@ -89,6 +91,13 @@ export type SpecialistCard = {
    * было (прецедент `levelFor(null)` в BD).
    */
   rating: SpecialistRating | null;
+  /**
+   * Оценки за занятия (слайс FJ): средняя по пятизвёздной шкале и число голосов.
+   * `null` — оценок нет вовсе, и карточка не показывает секции (правило BD/AA). С
+   * рейтингом заказов (0…100 по подписанному акту, DE) **не складывается**: одно число
+   * двух шкал не бывает.
+   */
+  classRating: ReviewSummary | null;
 };
 
 export type SpecialistProfileRow = {
@@ -136,6 +145,7 @@ export function buildSpecialistCard(
   now: Date,
   busy: BusyFlags = { internal: false, order: false },
   rating: SpecialistRating | null = null,
+  classRating: ReviewSummary | null = null,
 ): SpecialistCard {
   const availability = parseAvailability(row.availability);
   return {
@@ -163,6 +173,7 @@ export function buildSpecialistCard(
       logoUrl: m.company.logoUrl,
     })),
     rating,
+    classRating,
   };
 }
 
@@ -179,11 +190,18 @@ export async function readSpecialistCard(username: string, now = new Date()): Pr
     select: SPECIALIST_CARD_SELECT,
   });
   if (!row || !row.user.username) return null;
-  const [busy, ratings] = await Promise.all([
+  const [busy, ratings, classRatings] = await Promise.all([
     readBusyFlags([row.user.id]),
     readSpecialistRatings([row.user.id]),
+    readInstructorRatings([row.user.id]),
   ]);
-  return buildSpecialistCard(row, now, busyOf(busy, row.user.id), ratings.get(row.user.id) ?? null);
+  return buildSpecialistCard(
+    row,
+    now,
+    busyOf(busy, row.user.id),
+    ratings.get(row.user.id) ?? null,
+    classRatings.get(row.user.id) ?? null,
+  );
 }
 
 /** Свой профиль в кабинете — он читается и выключенным, и незаполненным. */
@@ -193,11 +211,18 @@ export async function readOwnProfile(userId: string, now = new Date()): Promise<
     select: SPECIALIST_CARD_SELECT,
   });
   if (!row) return null;
-  const [busy, ratings] = await Promise.all([
+  const [busy, ratings, classRatings] = await Promise.all([
     readBusyFlags([userId]),
     readSpecialistRatings([userId]),
+    readInstructorRatings([userId]),
   ]);
-  return buildSpecialistCard(row, now, busyOf(busy, userId), ratings.get(userId) ?? null);
+  return buildSpecialistCard(
+    row,
+    now,
+    busyOf(busy, userId),
+    ratings.get(userId) ?? null,
+    classRatings.get(userId) ?? null,
+  );
 }
 
 /** Сколько специалистов разом отдаёт кадр карты: столько булавок человек и разберёт. */
@@ -230,7 +255,11 @@ export async function readSpecialistsInBbox(
     orderBy: { updatedAt: "desc" },
   });
   const ids = rows.map((r) => r.user.id);
-  const [busy, ratings] = await Promise.all([readBusyFlags(ids), readSpecialistRatings(ids)]);
+  const [busy, ratings, classRatings] = await Promise.all([
+    readBusyFlags(ids),
+    readSpecialistRatings(ids),
+    readInstructorRatings(ids),
+  ]);
   return rows
     .filter((row) => {
       const flags = busyOf(busy, row.user.id);
@@ -249,6 +278,12 @@ export async function readSpecialistsInBbox(
       );
     })
     .map((row) =>
-      buildSpecialistCard(row, now, busyOf(busy, row.user.id), ratings.get(row.user.id) ?? null),
+      buildSpecialistCard(
+        row,
+        now,
+        busyOf(busy, row.user.id),
+        ratings.get(row.user.id) ?? null,
+        classRatings.get(row.user.id) ?? null,
+      ),
     );
 }

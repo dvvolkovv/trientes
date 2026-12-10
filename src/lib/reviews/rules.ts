@@ -47,7 +47,8 @@ export type ReviewPostReason =
   | "body_too_long"
   | "too_many_photos"
   | "already_replied"
-  | "product_unavailable";
+  | "product_unavailable"
+  | "instructor_not_rateable";
 
 export type ReviewGate = {
   /** Чем подтверждена покупка; `null` — покупки нет, и отзыв не принимается вовсе. */
@@ -56,6 +57,13 @@ export type ReviewGate = {
   productLive: boolean;
   /** У отзыва уже есть ответ продавца: правка меняет смысл сказанного под ней (BP). */
   replied: boolean;
+  /**
+   * Можно ли оценить преподавателя (слайс FJ, решение C1). `true` — только когда
+   * покупка это **запись на занятие**, у слота назначен инструктор и имя названо двумя
+   * согласиями DD. Оценивать безымянного нельзя: «преподаватель занятия» — должность, а
+   * не человек, и такая оценка не должна появиться в чужой карточке.
+   */
+  instructorRateable?: boolean;
 };
 
 /**
@@ -68,7 +76,14 @@ export type ReviewGate = {
  * данные, и ТЗ (раздел 13) требует удаления по запросу.
  */
 export function validateReview(
-  input: { stars: unknown; body?: string | null; photoCount: number; editing: boolean },
+  input: {
+    stars: unknown;
+    body?: string | null;
+    photoCount: number;
+    editing: boolean;
+    /** Оценка преподавателя: `null`/`undefined` — не оценивал, и это законно. */
+    instructorStars?: unknown;
+  },
   gate: ReviewGate,
 ): Ok | Bad<ReviewPostReason> {
   if (!gate.productLive) return { ok: false, reason: "product_unavailable" };
@@ -77,6 +92,13 @@ export function validateReview(
   if (!isValidStars(input.stars)) return { ok: false, reason: "stars_invalid" };
   if ((input.body ?? "").length > REVIEW_BODY_CHARS) return { ok: false, reason: "body_too_long" };
   if (input.photoCount > REVIEW_PHOTOS_MAX) return { ok: false, reason: "too_many_photos" };
+  // Оценка преподавателя проверяется последней и двумя разными отказами: негодное число
+  // — это форма, а оценка без права — это право. Путать их значило бы показать человеку
+  // «проверьте оценку» там, где оценивать нечего (правило BG о погасшей без слов кнопке).
+  if (input.instructorStars !== null && input.instructorStars !== undefined) {
+    if (!gate.instructorRateable) return { ok: false, reason: "instructor_not_rateable" };
+    if (!isValidStars(input.instructorStars)) return { ok: false, reason: "stars_invalid" };
+  }
   return { ok: true };
 }
 
@@ -151,6 +173,24 @@ export function summarizeReviews(rows: readonly ReviewRow[]): ReviewSummary {
     count: visible.length,
     histogram,
   };
+}
+
+/**
+ * Средняя оценка преподавателя (слайс FJ). Считается тем же правилом, что средняя
+ * занятия — `summarizeReviews`, — только по второй оси: скрытый модератором отзыв не
+ * участвует (его слов на экране нет), оценка без второй оси не считается вовсе.
+ *
+ * Обезличенная строка (`instructorUserId = null` после удаления учётной записи
+ * преподавателя — FG) сюда не попадает по построению: выборка идёт по человеку.
+ */
+export function summarizeInstructor(
+  rows: readonly { instructorStars: number | null; hiddenAt: Date | null }[],
+): ReviewSummary {
+  return summarizeReviews(
+    rows
+      .filter((r) => r.instructorStars !== null)
+      .map((r) => ({ stars: r.instructorStars as number, hiddenAt: r.hiddenAt })),
+  );
 }
 
 /** Фото отзыва из JSONB: наш корень и ничего больше (приём `isOwnMedia` в BY). */

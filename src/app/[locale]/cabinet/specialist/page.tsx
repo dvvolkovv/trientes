@@ -57,6 +57,21 @@ export default async function CabinetSpecialistPage({
           <p className="mt-2 text-[12px] text-muted">{t("cabinetSpecialist.marks.hint")}</p>
         </div>
       ) : null}
+      {/* Оценки за занятия (слайс FJ) — здесь, потому что это его оценка: карточка
+          бывает выключена, а знать, как оценили его работу, он вправе всегда. */}
+      {profile?.classRating && profile.classRating.average !== null ? (
+        <div className={`${CARD_PANEL} mb-4`}>
+          <div className="text-[13px] font-semibold">{t("cabinetSpecialist.classRating.title")}</div>
+          <p className="num mt-1 text-[22px] font-bold">
+            {profile.classRating.average.toFixed(1)}
+            <span className="text-accent"> ★</span>
+          </p>
+          <p className="mt-1 text-[13px] text-muted">
+            {t("cabinetSpecialist.classRating.votes", { votes: profile.classRating.count })}
+          </p>
+          <p className="mt-2 text-[12px] text-muted">{t("cabinetSpecialist.classRating.hint")}</p>
+        </div>
+      ) : null}
       <SpecialistProfileForm
         locale={locale}
         username={user.username ?? ""}

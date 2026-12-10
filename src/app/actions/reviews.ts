@@ -57,6 +57,13 @@ export async function saveReview(input: {
   stars: number;
   body?: string | null;
   photos?: { url: string }[];
+  /**
+   * Оценка преподавателя (слайс FJ). Три разных значения, и путать их нельзя: число —
+   * оценка, `null` — «снимаю оценку», **отсутствие поля** — «шкалы на экране не было,
+   * не трогай». Последнее нашёл живой прогон: студия сняла согласие DD, шкала у
+   * покупателя исчезла, и первая же правка текста молча стёрла бы поставленную оценку.
+   */
+  instructorStars?: number | null;
 }): Promise<Result> {
   const userId = await viewerId();
   if (!userId) return { ok: false, reason: "unauth" };
@@ -74,13 +81,29 @@ export async function saveReview(input: {
     where: {
       userId_productId_companyId: { userId, productId: product.id, companyId: input.companyId },
     },
-    select: { id: true, replyAt: true },
+    select: { id: true, replyAt: true, instructorUserId: true },
   });
 
   const photos = reviewPhotos(input.photos ?? []);
+  const teacherTouched = "instructorStars" in input;
+  const teacherStars = teacherTouched ? input.instructorStars ?? null : null;
   const check = validateReview(
-    { stars: input.stars, body: input.body, photoCount: photos.length, editing: existing !== null },
-    { proof: fact?.proof ?? null, productLive: productLive(product), replied: Boolean(existing?.replyAt) },
+    {
+      stars: input.stars,
+      body: input.body,
+      photoCount: photos.length,
+      editing: existing !== null,
+      instructorStars: teacherTouched ? teacherStars : undefined,
+    },
+    {
+      proof: fact?.proof ?? null,
+      productLive: productLive(product),
+      replied: Boolean(existing?.replyAt),
+      // Оценить преподавателя можно только того, кого назвали: право даёт тот же факт
+      // покупки (запись на занятие) плюс два согласия DD, а не то, что прислал браузер.
+      // У правки преподаватель уже назван снимком — его и держимся.
+      instructorRateable: existing ? existing.instructorUserId !== null : fact?.instructor !== null,
+    },
   );
   if (!check.ok) return { ok: false, reason: check.reason };
   if (!fact) return { ok: false, reason: "not_purchased" };
@@ -89,7 +112,16 @@ export async function saveReview(input: {
   if (existing) {
     await prisma.productReview.update({
       where: { id: existing.id },
-      data: { stars: input.stars, body, photos: photos.length ? photos : undefined },
+      // `instructorUserId` правкой **не переписывается**: правка — уточнение сказанного,
+      // а не новый отзыв (правило BP), и оценка одного человека не должна однажды утром
+      // стать оценкой другого.
+      data: {
+        stars: input.stars,
+        body,
+        photos: photos.length ? photos : undefined,
+        // Поля не было на экране — значит его и не меняем (см. разбор выше).
+        ...(teacherTouched ? { instructorStars: teacherStars } : {}),
+      },
     });
   } else {
     await prisma.productReview.create({
@@ -102,6 +134,9 @@ export async function saveReview(input: {
         photos: photos.length ? photos : undefined,
         proof: fact.proof,
         purchasedAt: fact.purchasedAt,
+        instructorStars: teacherStars,
+        instructorUserId: teacherStars !== null ? fact.instructor?.userId ?? null : null,
+        // Снимок ставится один раз, вместе с оценкой: без оценки оценивать некого.
         saleId: fact.saleId,
         bookingId: fact.bookingId,
         passId: fact.passId,

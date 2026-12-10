@@ -4969,6 +4969,12 @@
       "starsLabel": "Vaše hodnotenie",
       "starAria": "{n} z 5",
       "starsRequired": "Vyberte hodnotenie od jednej do piatich hviezdičiek.",
+      "instructorLabel": "Ohodnoťte učiteľa: {name}",
+      "instructorHint": "Len učiteľ kurzu, ktorý ste si rezervovali, a len ak zverejňuje odborný profil. Voliteľné.",
+      "instructorStarAria": "Učiteľ {name}: {n} z 5",
+      "instructorOptional": "Môžete to nechať prázdne.",
+      "instructorClear": "Ťuknite znova na tú istú hviezdičku, aby ste odstránili toto hodnotenie.",
+      "instructorLine": "Učiteľ {name}:",
       "bodyPlaceholder": "Aké to bolo? Môžete nechať iba hviezdičky.",
       "addPhoto": "+ Fotka",
       "uploading": "Nahráva sa…",
@@ -5012,7 +5018,8 @@
         "bad_type": "Len PNG, JPEG alebo WebP.",
         "too_large": "Súbor je príliš veľký.",
         "upload": "Fotku sa nepodarilo nahrať.",
-        "failed": "Nepodarilo sa uložiť. Skúste znova."
+        "failed": "Nepodarilo sa uložiť. Skúste znova.",
+        "instructor_not_rateable": "Tento kurz nemá učiteľa, ktorého môžete hodnotiť: hodnotenie vyžaduje menovanú osobu, ktorá zverejňuje odborný profil."
       },
       "replyLabel": "Vaša odpoveď ako obchod",
       "replyPlaceholder": "Odpovedzte kupujúcemu — toto je verejné.",
@@ -9218,7 +9225,10 @@
     },
     "worksFor": "Pracuje v mene {company}",
     "ratingVotes": "Hlasy: {votes}",
-    "ordersDone": "Dokončené objednávky: {done}"
+    "ordersDone": "Dokončené objednávky: {done}",
+    "classRatingHeading": "Hodnotenia kurzu",
+    "classRatingVotes": "Hodnotenia od študentov: {votes}",
+    "classRatingNote": "Študenti hodnotia učiteľa kurzu, ktorý absolvovali. Táto škála je oddelená od hodnotení objednávok služieb."
   },
   "cabinetSpecialist": {
     "title": "Profil špecialistu",
@@ -9292,6 +9302,11 @@
     "marks": {
       "title": "Vaša karta uvádza, že pracujete v mene:",
       "hint": "Spoločnosť to povolila. Opustite tím na jeho stránke a značka zmizne — váš profil, hodnotenie a pracovná história zostanú s vami"
+    },
+    "classRating": {
+      "title": "Vaše hodnotenia kurzu",
+      "votes": "Hodnotenia od študentov: {votes}",
+      "hint": "Študenti, ktorí sa zúčastnili vášho kurzu, vás hodnotia v rámci svojej recenzie kurzu. Hodnotenie sa zobrazuje na vašej verejnej karte."
     }
   },
   "proChats": {
@@ -10201,6 +10216,9 @@
     "unanswered": "Čakajú na odpoveď — recenzie: {reviews}, otázky: {questions}",
     "reviewsHeading": "Recenzie",
     "reviewsEmpty": "Zatiaľ žiadne recenzie. Píšu ich ľudia, ktorí u vás nakúpili.",
+    "instructorsHeading": "Učitelia",
+    "instructorVotes": "Hodnotenia: {votes}",
+    "instructorsHint": "Kupujúci hodnotia učiteľa kurzu, ktorý si rezervovali — druhá škála tej istej recenzie. Hodnotenia z iných štúdií sa sem nezapočítavajú.",
     "questionsHeading": "Otázky",
     "questionsEmpty": "Zatiaľ žiadne otázky k vašim položkám.",
     "needsReply": "potrebuje reakciu",

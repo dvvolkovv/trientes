@@ -247,6 +247,24 @@ export default async function SpecialistCardPage({
         </section>
       )}
 
+      {/* Оценки за занятия (слайс FJ, решение C1): вторая ось отзыва покупателя.
+          Своя секция, а не цифра рядом с рейтингом заказов: там шкала 0…100 по
+          подписанному акту, здесь пять звёзд — одно число двух шкал не бывает
+          (правило CV «один факт — одно место»). Оценок нет — секции нет вовсе. */}
+      {card.classRating && card.classRating.count > 0 && card.classRating.average !== null && (
+        <section className={CARD_PANEL}>
+          <div className={CARD_HEADING}>{t("specialist.classRatingHeading")}</div>
+          <p className="num text-[22px] font-bold">
+            {card.classRating.average.toFixed(1)}
+            <span className="text-accent"> ★</span>
+          </p>
+          <p className="mt-1 text-[13px] text-muted">
+            {t("specialist.classRatingVotes", { votes: card.classRating.count })}
+          </p>
+          <p className="mt-2 text-[12px] text-muted">{t("specialist.classRatingNote")}</p>
+        </section>
+      )}
+
       {/* Рейтинг (слайс DE): средняя оценка и число выполненных заказов. Оценок
           нет — говорим это словами: «0,0 ★» объявляло бы измерение, которого не
           было (прецедент `levelFor(null)` в BD). */}

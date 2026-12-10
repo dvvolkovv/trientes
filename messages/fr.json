@@ -4969,6 +4969,12 @@
       "starsLabel": "Votre note",
       "starAria": "{n} sur 5",
       "starsRequired": "Choisissez une note d’une à cinq étoiles.",
+      "instructorLabel": "Noter l'enseignant : {name}",
+      "instructorHint": "Uniquement l'enseignant du cours que vous avez réservé, et seulement si cette personne publie un profil de spécialiste. Facultatif.",
+      "instructorStarAria": "Enseignant {name} : {n} sur 5",
+      "instructorOptional": "Vous pouvez laisser vide.",
+      "instructorClear": "Touchez de nouveau la même étoile pour supprimer cette note.",
+      "instructorLine": "Enseignant {name} :",
       "bodyPlaceholder": "Comment c’était ? Vous pouvez laisser uniquement des étoiles.",
       "addPhoto": "+ Photo",
       "uploading": "Envoi…",
@@ -5012,7 +5018,8 @@
         "bad_type": "PNG, JPEG ou WebP uniquement.",
         "too_large": "Le fichier est trop volumineux.",
         "upload": "La photo n'a pas été téléversée.",
-        "failed": "Impossible d'enregistrer. Réessayez."
+        "failed": "Impossible d'enregistrer. Réessayez.",
+        "instructor_not_rateable": "Ce cours n'a pas d'enseignant que vous puissiez noter : une note nécessite une personne identifiée qui publie un profil de spécialiste."
       },
       "replyLabel": "Votre réponse en tant que boutique",
       "replyPlaceholder": "Répondez à l’acheteur — c’est public.",
@@ -9218,7 +9225,10 @@
     },
     "worksFor": "Travaille au nom de {company}",
     "ratingVotes": "Notes: {votes}",
-    "ordersDone": "Commandes terminées : {done}"
+    "ordersDone": "Commandes terminées : {done}",
+    "classRatingHeading": "Notes de cours",
+    "classRatingVotes": "Notes des élèves : {votes}",
+    "classRatingNote": "Les élèves notent l’enseignant du cours auquel ils ont assisté. Cette échelle est distincte des notes des commandes de service."
   },
   "cabinetSpecialist": {
     "title": "Profil du spécialiste",
@@ -9292,6 +9302,11 @@
     "marks": {
       "title": "Votre carte indique que vous travaillez au nom de :",
       "hint": "L'entreprise a activé cette option. Quittez l'équipe sur sa page et la mention disparaît — votre profil, votre note et votre historique de travail restent à vous."
+    },
+    "classRating": {
+      "title": "Vos notes de cours",
+      "votes": "Notes des élèves : {votes}",
+      "hint": "Les élèves ayant assisté à votre cours vous notent dans leur avis sur le cours. La note apparaît sur votre fiche publique."
     }
   },
   "proChats": {
@@ -10201,6 +10216,9 @@
     "unanswered": "En attente de réponse — avis : {reviews}, questions : {questions}",
     "reviewsHeading": "Avis",
     "reviewsEmpty": "Pas encore d'avis. Ils sont rédigés par des personnes qui ont acheté chez vous.",
+    "instructorsHeading": "Enseignants",
+    "instructorVotes": "Notes : {votes}",
+    "instructorsHint": "Les acheteurs notent l’enseignant du cours qu’ils ont réservé — la deuxième échelle du même avis. Les notes d’autres studios ne sont pas comptabilisées ici.",
     "questionsHeading": "Questions",
     "questionsEmpty": "Pas encore de questions sur vos articles.",
     "needsReply": "nécessite une réponse",

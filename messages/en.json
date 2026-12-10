@@ -4969,6 +4969,12 @@
       "starsLabel": "Your rating",
       "starAria": "{n} out of 5",
       "starsRequired": "Pick a rating from one to five stars.",
+      "instructorLabel": "Rate the teacher: {name}",
+      "instructorHint": "Only the teacher of the class you booked, and only if they publish a specialist profile. Optional.",
+      "instructorStarAria": "Teacher {name}: {n} of 5",
+      "instructorOptional": "You can leave this empty.",
+      "instructorClear": "Tap the same star again to remove this score.",
+      "instructorLine": "Teacher {name}:",
       "bodyPlaceholder": "What was it like? You can leave stars only.",
       "addPhoto": "+ Photo",
       "uploading": "Uploading…",
@@ -5012,7 +5018,8 @@
         "bad_type": "Only PNG, JPEG or WebP.",
         "too_large": "The file is too large.",
         "upload": "The photo did not upload.",
-        "failed": "Could not save. Try again."
+        "failed": "Could not save. Try again.",
+        "instructor_not_rateable": "This class has no teacher you can rate: a score needs a named person who publishes a specialist profile."
       },
       "replyLabel": "Your reply as the shop",
       "replyPlaceholder": "Answer the buyer — this is public.",
@@ -9218,7 +9225,10 @@
     },
     "worksFor": "Works on behalf of {company}",
     "ratingVotes": "Scores: {votes}",
-    "ordersDone": "Orders completed: {done}"
+    "ordersDone": "Orders completed: {done}",
+    "classRatingHeading": "Class scores",
+    "classRatingVotes": "Scores from students: {votes}",
+    "classRatingNote": "Students score the teacher of a class they attended. This scale is separate from service order scores."
   },
   "cabinetSpecialist": {
     "title": "Specialist profile",
@@ -9292,6 +9302,11 @@
     "marks": {
       "title": "Your card says you work on behalf of:",
       "hint": "The company turned this on. Leave the team in its page and the mark disappears — your profile, rating and work history stay with you."
+    },
+    "classRating": {
+      "title": "Your class scores",
+      "votes": "Scores from students: {votes}",
+      "hint": "Students who attended your class score you as part of their review of the class. The score shows on your public card."
     }
   },
   "proChats": {
@@ -10201,6 +10216,9 @@
     "unanswered": "Waiting for a reply — reviews: {reviews}, questions: {questions}",
     "reviewsHeading": "Reviews",
     "reviewsEmpty": "No reviews yet. They are written by people who bought from you.",
+    "instructorsHeading": "Teachers",
+    "instructorVotes": "Scores: {votes}",
+    "instructorsHint": "Buyers score the teacher of the class they booked — the second scale of the same review. Scores from other studios are not counted here.",
     "questionsHeading": "Questions",
     "questionsEmpty": "No questions about your items yet.",
     "needsReply": "needs a reply",

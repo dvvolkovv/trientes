@@ -13,6 +13,7 @@
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { PERSONAL_SURFACE } from "@/lib/account/surface";
+import { summarizeInstructor } from "@/lib/reviews/rules";
 
 /** Потолок строк на область. Усечение называется в самом файле, а не обрезается молча. */
 export const EXPORT_LIMIT = 1000;
@@ -210,6 +211,30 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     otherPartyMessageCount: otherSideByThread.get(t.id) ?? 0,
   }));
 
+  // Оценки меня как преподавателя занятий (слайс FJ): это факт обо мне, и в выгрузку он
+  // входит — но числами. Самих отзывов тут нет: слова принадлежат их авторам, и у них
+  // своя выгрузка (та же причина, по которой чужие реплики остаются числом).
+  const instructorRows = await prisma.productReview.findMany({
+    where: { instructorUserId: userId, instructorStars: { not: null } },
+    select: { instructorStars: true, hiddenAt: true, createdAt: true, companyId: true },
+    take,
+  });
+  const instructorSummary = summarizeInstructor(instructorRows);
+  const instructorRatings = instructorRows.length
+    ? [
+        {
+          average: instructorSummary.average,
+          votes: instructorSummary.count,
+          ratings: instructorRows.map((r) => ({
+            stars: r.instructorStars,
+            companyId: r.companyId,
+            at: r.createdAt,
+            hidden: Boolean(r.hiddenAt),
+          })),
+        },
+      ]
+    : [];
+
   // Строка `User` — единственное место, где секрет лежит под именем без приставки:
   // `passwordHash` отсекается правилом, но назван здесь прямо, чтобы это было видно.
   const profile = user ? [user] : [];
@@ -232,7 +257,11 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     classWaitlist: section(waitlist),
     passes: section(passes),
     courseAccess: section(courses),
-    productReviews: section(reviews, ["replyByUserId", "hiddenByUserId", "reportedByUserId"]),
+    // `instructorUserId` вырезан: это чужая личность (как `replyByUserId`), а свою
+    // оценку преподавателя человек видит рядом числом `instructorStars`.
+    productReviews: section(reviews, ["replyByUserId", "hiddenByUserId", "reportedByUserId", "instructorUserId"]),
+    /** Оценки, поставленные мне как преподавателю занятий (слайс FJ). */
+    classRatingsAboutMe: section(instructorRatings),
     productQuestions: section(questions, ["hiddenByUserId"]),
     questionAnswers: section(answers, ["hiddenByUserId"]),
     companyFollows: section(follows),

@@ -4969,6 +4969,12 @@
       "starsLabel": "Tu valoración",
       "starAria": "{n} de 5",
       "starsRequired": "Elige una valoración de una a cinco estrellas.",
+      "instructorLabel": "Califica al profesor: {name}",
+      "instructorHint": "Solo el profesor de la clase que reservaste, y solo si publica un perfil de especialista. Opcional.",
+      "instructorStarAria": "Profesor {name}: {n} de 5",
+      "instructorOptional": "Puedes dejarlo vacío.",
+      "instructorClear": "Toca de nuevo la misma estrella para quitar esta puntuación.",
+      "instructorLine": "Profesor {name}:",
       "bodyPlaceholder": "¿Cómo fue? Puedes dejar solo las estrellas.",
       "addPhoto": "+ Foto",
       "uploading": "Subiendo…",
@@ -5012,7 +5018,8 @@
         "bad_type": "Solo PNG, JPEG o WebP.",
         "too_large": "El archivo es demasiado grande.",
         "upload": "La foto no se cargó.",
-        "failed": "No se pudo guardar. Inténtalo de nuevo."
+        "failed": "No se pudo guardar. Inténtalo de nuevo.",
+        "instructor_not_rateable": "Esta clase no tiene un profesor al que puedas calificar: una puntuación requiere una persona identificada por nombre que publique un perfil de especialista."
       },
       "replyLabel": "Tu respuesta como la tienda",
       "replyPlaceholder": "Responde al comprador — esto es público.",
@@ -9218,7 +9225,10 @@
     },
     "worksFor": "Trabaja en nombre de {company}",
     "ratingVotes": "Votos: {votes}",
-    "ordersDone": "Órdenes completadas: {done}"
+    "ordersDone": "Órdenes completadas: {done}",
+    "classRatingHeading": "Puntuaciones de clase",
+    "classRatingVotes": "Puntuaciones de los estudiantes: {votes}",
+    "classRatingNote": "Los estudiantes puntúan al profesor de la clase a la que asistieron. Esta escala es independiente de las puntuaciones de los pedidos de servicios."
   },
   "cabinetSpecialist": {
     "title": "Perfil de especialista",
@@ -9292,6 +9302,11 @@
     "marks": {
       "title": "Tu tarjeta dice que trabajas en nombre de:",
       "hint": "La empresa activó esto. Abandona el equipo en su página y la marca desaparecerá — tu perfil, calificación e historial de trabajo se mantendrán contigo."
+    },
+    "classRating": {
+      "title": "Tus puntuaciones de clase",
+      "votes": "Puntuaciones de los estudiantes: {votes}",
+      "hint": "Los estudiantes que asistieron a tu clase te puntúan como parte de su reseña de la clase. La puntuación aparece en tu ficha pública."
     }
   },
   "proChats": {
@@ -10201,6 +10216,9 @@
     "unanswered": "En espera de respuesta — reseñas: {reviews}, preguntas: {questions}",
     "reviewsHeading": "Reseñas",
     "reviewsEmpty": "Aún no hay reseñas. Las escriben personas que te compraron.",
+    "instructorsHeading": "Profesores",
+    "instructorVotes": "Puntuaciones: {votes}",
+    "instructorsHint": "Los compradores puntúan al profesor de la clase que reservaron — la segunda escala de la misma reseña. Las puntuaciones de otros estudios no se contabilizan aquí.",
     "questionsHeading": "Preguntas",
     "questionsEmpty": "Aún no hay preguntas sobre tus artículos.",
     "needsReply": "necesita respuesta",

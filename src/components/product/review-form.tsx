@@ -14,7 +14,15 @@ import { MediaRightsConsent } from "@/components/media/rights-consent";
  * Звёзды — те же, что у монеты (AX): целые, полузвёзд нет. Текст необязателен: оценка
  * без слов тоже отзыв.
  */
-export type ReviewSeller = { companyId: string; companyName: string };
+export type ReviewSeller = {
+  companyId: string;
+  companyName: string;
+  /**
+   * Преподаватель занятия, которого можно оценить (слайс FJ). Непусто только при двух
+   * согласиях DD — имя приходит с сервера, браузер его не выбирает.
+   */
+  instructorName: string | null;
+};
 
 /**
  * Код отказа → слова. Список явный: `t()` по собранному ключу выдал бы человеку сам
@@ -27,6 +35,7 @@ const REASONS = new Set([
   "too_many_photos",
   "already_replied",
   "product_unavailable",
+  "instructor_not_rateable",
   "unauth",
 ]);
 
@@ -38,7 +47,14 @@ export function ReviewForm({
 }: {
   productId: string;
   sellers: readonly ReviewSeller[];
-  existing: { id: string; companyId: string; stars: number; body: string | null; photos: { url: string }[] } | null;
+  existing: {
+    id: string;
+    companyId: string;
+    stars: number;
+    body: string | null;
+    photos: { url: string }[];
+    instructorStars: number | null;
+  } | null;
   /** Ответ продавца уже стоит: правка меняет смысл сказанного под ней (правило BP). */
   locked: boolean;
 }) {
@@ -47,6 +63,8 @@ export function ReviewForm({
   const [stars, setStars] = useState(existing?.stars ?? 0);
   const [body, setBody] = useState(existing?.body ?? "");
   const [photos, setPhotos] = useState<{ url: string }[]>(existing?.photos ?? []);
+  /** Оценка преподавателя: ноль — «не оценивал», и наружу уходит `null`. */
+  const [teacherStars, setTeacherStars] = useState(existing?.instructorStars ?? 0);
   /** Согласие на права (слайс EK): без него кадр не грузится и маршрут его не примет. */
   const [rights, setRights] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -55,6 +73,8 @@ export function ReviewForm({
   const [pending, start] = useTransition();
   const fileRef = useRef<HTMLInputElement | null>(null);
   const message = (reason: string) => (REASONS.has(reason) ? t(`errors.${reason}`) : t("errors.failed"));
+  /** Преподаватель выбранного продавца: у каждого факта покупки он свой. */
+  const teacher = sellers.find((s) => s.companyId === companyId)?.instructorName ?? null;
 
   const addPhotos = async (files: FileList | null) => {
     if (!files || files.length === 0) return;
@@ -93,7 +113,17 @@ export function ReviewForm({
     setError(null);
     setSaved(false);
     start(async () => {
-      const res = await saveReview({ productId, companyId, stars, body, photos });
+      const res = await saveReview({
+        productId,
+        companyId,
+        stars,
+        body,
+        photos,
+        // Поле уходит **только когда шкала была на экране**: студия могла снять
+        // согласие DD, и тогда правка текста не должна молча стирать поставленную
+        // прежде оценку (дефект, найденный живым прогоном).
+        ...(teacher ? { instructorStars: teacherStars > 0 ? teacherStars : null } : {}),
+      });
       if (res.ok) {
         setSaved(true);
         return;
@@ -111,6 +141,7 @@ export function ReviewForm({
         setStars(0);
         setBody("");
         setPhotos([]);
+        setTeacherStars(0);
         setSaved(true);
       }
     });
@@ -164,6 +195,38 @@ export function ReviewForm({
         placeholder={t("bodyPlaceholder")}
         className="w-full rounded-md border border-hairline bg-background p-3 text-base mb-3"
       />
+
+      {/* Вторая ось отзыва — оценка преподавателя (слайс FJ, решение C1). Шкала есть
+          только там, где имя названо двумя согласиями DD: оценивать должность нельзя, а
+          кнопка, за которой нет человека, — обманка (правило BI). Нажатие на
+          поставленную звезду снимает оценку (приём AX). */}
+      {teacher ? (
+        <div className="mb-3 rounded-md border border-hairline p-3">
+          <p className="text-sm mb-1">{t("instructorLabel", { name: teacher })}</p>
+          <p className="text-xs text-muted mb-2">{t("instructorHint")}</p>
+          <div className="flex items-center gap-1" role="group" aria-label={t("instructorLabel", { name: teacher })}>
+            {[1, 2, 3, 4, 5].map((n) => (
+              <button
+                key={n}
+                type="button"
+                onClick={() => setTeacherStars(teacherStars === n ? 0 : n)}
+                disabled={locked}
+                aria-label={t("instructorStarAria", { n, name: teacher })}
+                className={`h-12 w-12 text-2xl leading-none ${n <= teacherStars ? "text-accent" : "text-muted/40"}`}
+              >
+                ★
+              </button>
+            ))}
+          </div>
+          {/* Подсказка «нажмите ту же звезду ещё раз» у запертой формы была бы
+              подписью-ложью: кнопки не нажимаются (правило AI, дефект живого прогона). */}
+          {!locked ? (
+            <p className="text-xs text-muted mt-1">
+              {teacherStars > 0 ? t("instructorClear") : t("instructorOptional")}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
 
       {photos.length > 0 ? (
         <div className="flex flex-wrap gap-2 mb-3">

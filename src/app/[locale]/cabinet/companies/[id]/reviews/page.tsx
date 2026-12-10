@@ -6,6 +6,7 @@ import { ADMIN_COLUMN, ADMIN_TILE } from "@/lib/admin-ui";
 import { can } from "@/lib/company-team/permissions";
 import { filledStars } from "@/lib/ratings";
 import { readSellerFeedback } from "@/lib/reviews/read";
+import { readCompanyInstructorRatings } from "@/lib/reviews/instructor";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { DirArrow } from "@/components/dir-arrow";
 
@@ -33,7 +34,12 @@ export default async function CompanyReviewsPage({
   if (!company) notFound();
   if (!can(permissions, "customers", "VIEW")) notFound();
 
-  const feedback = await readSellerFeedback(company.id);
+  const [feedback, instructors] = await Promise.all([
+    readSellerFeedback(company.id),
+    // Оценки преподавателей (слайс FJ) — только по отзывам этой студии: чужие оценки
+    // того же человека в другой студии её работой не являются.
+    readCompanyInstructorRatings(company.id),
+  ]);
   const base = `/${locale}/cabinet/companies/${company.id}`;
   const when = (value: Date) => format.dateTime(value, { dateStyle: "short" });
 
@@ -108,6 +114,34 @@ export default async function CompanyReviewsPage({
           </ul>
         )}
       </section>
+
+      {/* Преподаватели (слайс FJ). Пустой раздел не рисуем вовсе: оценок за занятия у
+          магазина без занятий не бывает, и строка о них была бы шумом (правило AA). */}
+      {instructors.length > 0 ? (
+        <section className="space-y-3">
+          <h2 className="text-[12px] uppercase tracking-[0.18em] text-muted">{t("instructorsHeading")}</h2>
+          <ul className="space-y-3">
+            {instructors.map((row) => (
+              <li key={row.userId} className={ADMIN_TILE}>
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <span className="text-sm font-semibold">{row.label}</span>
+                  <span className="num text-sm">
+                    <span className="text-accent" aria-hidden>
+                      {"★".repeat(filledStars(row.summary.average))}
+                      <span className="text-muted/40">{"★".repeat(5 - filledStars(row.summary.average))}</span>
+                    </span>{" "}
+                    {row.summary.average?.toFixed(1)}
+                  </span>
+                </div>
+                <p className="mt-1 text-[12px] text-muted">
+                  {t("instructorVotes", { votes: row.summary.count })}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <p className="text-[11px] text-muted">{t("instructorsHint")}</p>
+        </section>
+      ) : null}
 
       <section className="space-y-3">
         <h2 className="text-[12px] uppercase tracking-[0.18em] text-muted">{t("questionsHeading")}</h2>

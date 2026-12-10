@@ -70,7 +70,13 @@ export async function ReviewsSection({ productId, slug, locale }: { productId: s
   // «после занятия оставляет отзыв»).
   const facts = userId ? (await purchasesOf(userId, productId)).filter((f) => ripe(f)) : [];
   const mine = reviews.mine;
-  const sellers = facts.map((f) => ({ companyId: f.companyId, companyName: f.companyName }));
+  const sellers = facts.map((f) => ({
+    companyId: f.companyId,
+    companyName: f.companyName,
+    // Преподаватель приходит из факта покупки (слайс FJ): имя названо только при двух
+    // согласиях DD, иначе второй шкалы в форме нет вовсе.
+    instructorName: f.instructor?.name ?? null,
+  }));
 
   const date = (value: Date) => format.dateTime(value, { day: "2-digit", month: "2-digit", year: "numeric" });
 
@@ -106,7 +112,14 @@ export async function ReviewsSection({ productId, slug, locale }: { productId: s
             sellers={sellers}
             existing={
               mine
-                ? { id: mine.id, companyId: mine.companyId, stars: mine.stars, body: mine.body, photos: mine.photos }
+                ? {
+                    id: mine.id,
+                    companyId: mine.companyId,
+                    stars: mine.stars,
+                    body: mine.body,
+                    photos: mine.photos,
+                    instructorStars: mine.instructor?.stars ?? null,
+                  }
                 : null
             }
             locked={Boolean(mine?.reply)}
@@ -137,6 +150,19 @@ export async function ReviewsSection({ productId, slug, locale }: { productId: s
                 <p className="text-sm text-muted mb-2">
                   {t("reviews.hiddenNotice")}
                   {r.hidden.reason ? ` · ${r.hidden.reason}` : ""}
+                </p>
+              ) : null}
+              {/* Оценка преподавателя (слайс FJ): строка стоит только когда имя можно
+                  назвать сейчас — сняли согласие, и строки нет, а оценка остаётся в
+                  средней. */}
+              {r.instructor ? (
+                <p className="text-sm mb-2">
+                  <span className="text-muted">{t("reviews.instructorLine", { name: r.instructor.name })}</span>{" "}
+                  <span className="text-accent" aria-hidden>
+                    {"★".repeat(r.instructor.stars)}
+                    <span className="text-muted/40">{"★".repeat(5 - r.instructor.stars)}</span>
+                  </span>{" "}
+                  <span className="num">{r.instructor.stars}</span>
                 </p>
               ) : null}
               {r.body ? <p className="whitespace-pre-line leading-relaxed mb-2">{r.body}</p> : null}
