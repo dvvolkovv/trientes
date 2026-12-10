@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { readStorefrontPromos } from "@/lib/promos/read";
 import { CARD_HEADING, CARD_PANEL } from "@/lib/company-card-ui";
+import { DirArrow } from "@/components/dir-arrow";
 
 /**
  * Акции магазина на витрине. Текст идёт как написан продавцом — это его утверждение, и
@@ -30,12 +31,12 @@ export async function CompanyPromosBlock({ companyId, locale }: { companyId: str
               <span>{t("until", { date: format.dateTime(p.endsAt, { day: "numeric", month: "short" }) })}</span>
               {p.productSlug ? (
                 <Link href={`/${locale}/product/${p.productSlug}`} className="text-accent underline">
-                  {p.productName ?? t("product")} →
+                  {p.productName ?? t("product")} <DirArrow />
                 </Link>
               ) : null}
               {p.pointId ? (
                 <Link href={`/${locale}/crypto-map?point=${p.pointId}`} className="text-accent underline">
-                  {p.pointCity ? t("atPlaceIn", { city: p.pointCity }) : t("atPlace")} →
+                  {p.pointCity ? t("atPlaceIn", { city: p.pointCity }) : t("atPlace")} <DirArrow />
                 </Link>
               ) : null}
             </div>

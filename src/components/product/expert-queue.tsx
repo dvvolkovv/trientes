@@ -12,6 +12,7 @@ import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { ADMIN_BUTTON, ADMIN_BUTTON_DANGER, ADMIN_BUTTON_SECONDARY, ADMIN_TILE } from "@/lib/admin-ui";
 import { declineAttestation, issueAttestation, revokeAttestation } from "@/app/actions/attestations";
+import { intlLocale } from "@/lib/locales";
 
 export type ExpertRow = {
   id: string;
@@ -54,7 +55,7 @@ export function ExpertQueue({
   const [error, setError] = useState<string | null>(null);
 
   const fmt = (iso: string | null) =>
-    iso ? new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(new Date(iso)) : "—";
+    iso ? new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: "medium" }).format(new Date(iso)) : "—";
 
   function openForm(id: string, next: "issue" | "decline" | "revoke") {
     setOpenId(id);
@@ -89,7 +90,7 @@ export function ExpertQueue({
   return (
     <ul className="flex flex-col gap-3">
       {rows.map((r) => (
-        <li key={r.id} className={`${ADMIN_TILE} text-left`}>
+        <li key={r.id} className={`${ADMIN_TILE} text-start`}>
           <div className="flex flex-wrap items-center gap-2">
             <Link href={`/${locale}/product/${r.productSlug}`} className="text-sm font-semibold hover:text-accent">
               {r.productName}

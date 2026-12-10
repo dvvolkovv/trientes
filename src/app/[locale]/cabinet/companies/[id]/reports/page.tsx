@@ -10,6 +10,7 @@ import { ApiKeysPanel } from "@/components/reports/api-keys-panel";
 import { ReportPeriodForm } from "@/components/reports/period-form";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
+import { intlLocale } from "@/lib/locales";
 
 export const dynamic = "force-dynamic";
 
@@ -52,9 +53,9 @@ export default async function CompanyReportsPage({
   const keys = isOwner ? await readApiKeys(company.id) : [];
 
   const money = (value: number, currency: string) =>
-    new Intl.NumberFormat(locale, { style: "currency", currency }).format(value);
+    new Intl.NumberFormat(intlLocale(locale), { style: "currency", currency }).format(value);
   const dayLabel = (day: string) =>
-    new Intl.DateTimeFormat(locale, { day: "2-digit", month: "short", timeZone: "UTC" }).format(
+    new Intl.DateTimeFormat(intlLocale(locale), { day: "2-digit", month: "short", timeZone: "UTC" }).format(
       new Date(`${day}T00:00:00Z`),
     );
 

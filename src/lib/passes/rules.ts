@@ -7,6 +7,8 @@
  * посещение и что показывать на карточке. Вторая копия правила в браузере разошлась бы
  * с первой (прецеденты `canTransition` в BF и `bookingAllowed` в DI).
  */
+import { intlLocale } from "@/lib/locales";
+
 
 /** Посещений в абонементе: больше — почти наверняка набрали лишний ноль. */
 export const MAX_PASS_VISITS = 1000;
@@ -275,6 +277,6 @@ export function formatPassPeriod(
   locale: string,
 ): { from: string | null; to: string | null } {
   const fmt = (at: Date | null) =>
-    at ? new Intl.DateTimeFormat(locale, { dateStyle: "short", timeZone: "UTC" }).format(at) : null;
+    at ? new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: "short", timeZone: "UTC" }).format(at) : null;
   return { from: fmt(pass.activatedAt), to: fmt(pass.expiresAt) };
 }

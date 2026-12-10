@@ -156,7 +156,7 @@ export async function MarketsSection({
         <table className="w-full text-sm table-fixed">
           <thead className="text-muted text-[11px] uppercase tracking-[0.15em]">
             <tr className="border-b border-hairline">
-              <th className="text-left font-medium px-5 py-3.5 w-[22%]">{t("market.exchange")}</th>
+              <th className="text-start font-medium px-5 py-3.5 w-[22%]">{t("market.exchange")}</th>
               <th className="text-center font-medium px-3 py-3.5 w-[18%]">{t("market.pair")}</th>
               <th className="text-center font-medium px-3 py-3.5 w-[14%]">{t("market.kind")}</th>
               {hasPrices && (

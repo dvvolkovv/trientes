@@ -15,6 +15,7 @@ import { activeOrderIdForPair } from "@/lib/orders/stats";
 import { DutyPill } from "@/components/specialist/duty-pill";
 import { DossierRequestButton, type HiringCompany } from "@/components/specialist/dossier-request-button";
 import { readHiringCompanies } from "@/lib/specialists/dossier-read";
+import { intlLocale } from "@/lib/locales";
 
 export const dynamic = "force-dynamic";
 
@@ -118,7 +119,7 @@ export default async function SpecialistCardPage({
           <DutyPill duty={card.duty} />
           <span className="text-[12px] text-muted">
             {t("specialist.since", {
-              date: new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(card.since),
+              date: new Intl.DateTimeFormat(intlLocale(locale), { month: "long", year: "numeric" }).format(card.since),
             })}
           </span>
         </div>

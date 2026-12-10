@@ -111,7 +111,7 @@ export function CompanyRow({ row }: { row: CompanyRowData }) {
               })
             }
             disabled={pending || reason.trim().length < 3}
-            className="ml-2 text-xs uppercase tracking-wider px-3 py-1.5 rounded-md border border-red-500 text-red-400 disabled:opacity-50">
+            className="ms-2 text-xs uppercase tracking-wider px-3 py-1.5 rounded-md border border-red-500 text-red-400 disabled:opacity-50">
             {t("delete")}
           </button>
         </div>

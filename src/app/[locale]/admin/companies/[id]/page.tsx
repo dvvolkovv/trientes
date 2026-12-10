@@ -10,6 +10,7 @@ import { CompanySupervision, type SupervisionLabels } from "@/components/admin/c
 import { CompanyExpert } from "@/components/admin/company-expert";
 import { ADMIN_COLUMN } from "@/lib/admin-ui";
 import { reviewDueSoon } from "@/lib/company-visibility";
+import { intlLocale } from "@/lib/locales";
 
 export const dynamic = "force-dynamic";
 
@@ -90,7 +91,7 @@ export default async function AdminCompanyPage({
   const suspended = company.suspendedAt !== null;
   const reviewDue = reviewDueSoon(c?.nextReviewAt ?? null, now);
   const fmtDate = (d: Date | null) =>
-    d ? new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(d) : "—";
+    d ? new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: "medium" }).format(d) : "—";
 
   const labels: SupervisionLabels = {
     messagePlaceholder: t("company.contact.placeholder"),
@@ -200,7 +201,7 @@ export default async function AdminCompanyPage({
                 className="flex justify-between gap-3 border-b border-hairline py-2 last:border-b-0"
               >
                 <dt className="text-[11px] uppercase tracking-wider text-muted">{row.k}</dt>
-                <dd className="text-right text-[12.5px]">{row.v}</dd>
+                <dd className="text-end text-[12.5px]">{row.v}</dd>
               </div>
             ))}
           </dl>

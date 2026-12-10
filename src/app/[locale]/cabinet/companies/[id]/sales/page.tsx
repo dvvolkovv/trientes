@@ -7,6 +7,7 @@ import { readWarehouses } from "@/lib/warehouse/read";
 import { saleRightsFor } from "@/lib/sales/rules";
 import { TillForm } from "@/components/sales/till-form";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
+import { intlLocale } from "@/lib/locales";
 
 export const dynamic = "force-dynamic";
 
@@ -127,7 +128,7 @@ export default async function CompanySalesPage({
                       {r.status === "CANCELLED" ? ` · ${t("cancelledMark")}` : ""}
                     </span>
                     <span className="block text-[11.5px] text-muted">
-                      {new Intl.DateTimeFormat(locale, { dateStyle: "short", timeStyle: "short" }).format(r.createdAt)}
+                      {new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: "short", timeStyle: "short" }).format(r.createdAt)}
                       {" · "}
                       {t("rowLines", { count: r.lineCount })}
                       {r.pointName ? ` · ${r.pointName}` : ""}
@@ -135,7 +136,7 @@ export default async function CompanySalesPage({
                     </span>
                   </div>
                   <span className="shrink-0 text-[13px] num">
-                    {new Intl.NumberFormat(locale, { style: "currency", currency: r.currency }).format(r.total)}
+                    {new Intl.NumberFormat(intlLocale(locale), { style: "currency", currency: r.currency }).format(r.total)}
                   </span>
                 </Link>
               </li>

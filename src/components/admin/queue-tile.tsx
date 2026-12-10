@@ -34,7 +34,7 @@ export function QueueTileCard({
       {tile.unread > 0 && unreadLabel ? (
         <span
           title={unreadLabel}
-          className="absolute right-3 top-3 flex h-6 min-w-6 items-center justify-center rounded-full bg-accent px-1.5 text-[11px] font-bold text-accent-foreground"
+          className="absolute end-3 top-3 flex h-6 min-w-6 items-center justify-center rounded-full bg-accent px-1.5 text-[11px] font-bold text-accent-foreground"
         >
           🔔 {tile.unread}
         </span>

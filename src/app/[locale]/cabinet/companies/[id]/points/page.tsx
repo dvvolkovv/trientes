@@ -11,6 +11,7 @@ import { PointsList, type PointListItem } from "@/components/business/points-lis
 import { ADMIN_COLUMN } from "@/lib/admin-ui";
 import { NOT_DELETED } from "@/lib/soft-delete";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
+import { DirArrow } from "@/components/dir-arrow";
 
 export const dynamic = "force-dynamic";
 
@@ -91,7 +92,7 @@ export default async function CompanyPointsPage({
       <CabinetBackButton locale={locale} />
       <div>
         <Link href={`${base}/g/showcase`} className="text-[12px] text-muted underline">
-          ← {t("groups.showcase")}
+          <DirArrow back /> {t("groups.showcase")}
         </Link>
         <h1 className="mt-2 text-[26px] font-bold tracking-[-0.03em]">{t("yourPoints")}</h1>
       </div>

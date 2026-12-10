@@ -10,6 +10,7 @@ import { markAllowed } from "@/lib/passes/rules";
 import { PassCardBlock, revertReasonLabel } from "@/components/passes/pass-card-block";
 import { MarkVisit, RevertVisit } from "@/components/passes/pass-actions";
 import { ADMIN_COLUMN } from "@/lib/admin-ui";
+import { intlLocale } from "@/lib/locales";
 
 export const dynamic = "force-dynamic";
 
@@ -88,7 +89,7 @@ export default async function PassCheckPage({
                 <li key={v.id} className="rounded-[18px] border border-hairline bg-card p-3">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <span className="num text-[13px] font-semibold">
-                      {new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }).format(v.at)}
+                      {new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: "medium", timeStyle: "short" }).format(v.at)}
                     </span>
                     {v.revertedAt ? (
                       <span className="text-[12px] text-muted">{t("history.reverted")}</span>

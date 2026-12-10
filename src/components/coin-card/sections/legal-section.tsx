@@ -38,10 +38,10 @@ export async function LegalSection({ legal }: { legal: unknown }) {
         <table className="w-full text-sm">
           <thead className="text-muted text-[12px] uppercase tracking-[0.15em]">
             <tr className="border-b border-hairline">
-              <th className="text-left px-4 py-3">{t("country")}</th>
-              <th className="text-left px-4 py-3">{t("status")}</th>
-              <th className="text-left px-4 py-3">{t("note")}</th>
-              <th className="text-right px-4 py-3">{t("source")}</th>
+              <th className="text-start px-4 py-3">{t("country")}</th>
+              <th className="text-start px-4 py-3">{t("status")}</th>
+              <th className="text-start px-4 py-3">{t("note")}</th>
+              <th className="text-end px-4 py-3">{t("source")}</th>
             </tr>
           </thead>
           <tbody>
@@ -56,11 +56,11 @@ export async function LegalSection({ legal }: { legal: unknown }) {
                   </span>
                 </td>
                 <td className="px-4 py-3 text-muted max-w-[42ch]">{j.note ?? "—"}</td>
-                <td className="px-4 py-3 text-right whitespace-nowrap">
+                <td className="px-4 py-3 text-end whitespace-nowrap">
                   <ExternalLink href={j.sourceUrl} className="text-accent">
                     {t("sourceLink")}
                   </ExternalLink>
-                  <span className="num text-[11px] text-muted ml-2">{j.asOf}</span>
+                  <span className="num text-[11px] text-muted ms-2">{j.asOf}</span>
                 </td>
               </tr>
             ))}

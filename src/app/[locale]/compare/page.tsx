@@ -174,9 +174,9 @@ export default async function ComparePage({
           <table className="w-full">
             <thead>
               <tr className="border-b border-hairline">
-                <th className="text-left text-[11px] uppercase tracking-[0.18em] text-muted px-4 py-3"></th>
+                <th className="text-start text-[11px] uppercase tracking-[0.18em] text-muted px-4 py-3"></th>
                 {orderedRows.map((r) => (
-                  <th key={r.id} className="text-left px-4 py-3">
+                  <th key={r.id} className="text-start px-4 py-3">
                     <Link href={`/${locale}/coin/${r.slug}`} className="flex items-center gap-2 hover:text-accent">
                       {r.logoUrl ? (
                         // eslint-disable-next-line @next/next/no-img-element

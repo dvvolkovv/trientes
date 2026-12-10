@@ -86,7 +86,7 @@ export function ReorderRules({
                 {/* Порог достигнут — то же сравнение, которым сводка CM считает число
                     «ниже порога»: иначе число на плитке нечем разобрать глазом здесь. */}
                 {belowThreshold(r) ? (
-                  <span className="ml-2 rounded-full bg-accent px-2 py-0.5 text-[10.5px] font-bold text-accent-foreground">
+                  <span className="ms-2 rounded-full bg-accent px-2 py-0.5 text-[10.5px] font-bold text-accent-foreground">
                     {t("ruleBelow")}
                   </span>
                 ) : null}

@@ -7,6 +7,7 @@ import { NOT_DELETED } from "@/lib/soft-delete";
 import { claimBlockedBy, claimPrefillFromTags } from "@/lib/point-claim";
 import { isOsmPoiKey, osmKeyToPoiId } from "@/lib/osm-key";
 import { ClaimPointForm } from "@/components/business/claim-point-form";
+import { DirArrow } from "@/components/dir-arrow";
 
 export const dynamic = "force-dynamic";
 
@@ -75,7 +76,7 @@ export default async function ClaimPointPage({
         {pre.openingHours && <div className="text-[13px] text-muted">{pre.openingHours}</div>}
         <p className="text-[12px] leading-snug text-muted pt-2">{t("sourceNote")}</p>
         <Link href={mapHref} className="text-accent text-[13px] font-medium inline-block">
-          {t("showOnMap")} →
+          {t("showOnMap")} <DirArrow />
         </Link>
       </section>
 

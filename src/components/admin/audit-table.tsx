@@ -28,19 +28,19 @@ export async function AuditTable({ rows }: { rows: Row[] }) {
         <table className="w-full">
           <thead>
             <tr className="border-b border-hairline">
-              <th className="text-left text-[11px] uppercase tracking-[0.18em] text-muted font-medium px-5 py-4">
+              <th className="text-start text-[11px] uppercase tracking-[0.18em] text-muted font-medium px-5 py-4">
                 {t("when")}
               </th>
-              <th className="text-left text-[11px] uppercase tracking-[0.18em] text-muted font-medium px-5 py-4">
+              <th className="text-start text-[11px] uppercase tracking-[0.18em] text-muted font-medium px-5 py-4">
                 {t("who")}
               </th>
-              <th className="text-left text-[11px] uppercase tracking-[0.18em] text-muted font-medium px-5 py-4">
+              <th className="text-start text-[11px] uppercase tracking-[0.18em] text-muted font-medium px-5 py-4">
                 {t("action")}
               </th>
-              <th className="text-left text-[11px] uppercase tracking-[0.18em] text-muted font-medium px-5 py-4">
+              <th className="text-start text-[11px] uppercase tracking-[0.18em] text-muted font-medium px-5 py-4">
                 {t("target")}
               </th>
-              <th className="text-left text-[11px] uppercase tracking-[0.18em] text-muted font-medium px-5 py-4">
+              <th className="text-start text-[11px] uppercase tracking-[0.18em] text-muted font-medium px-5 py-4">
                 {t("details")}
               </th>
             </tr>

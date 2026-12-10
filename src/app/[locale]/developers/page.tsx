@@ -80,7 +80,7 @@ GET ${SITE}/api/public/v1/products/<slug>?country=AT&locale=${locale}`}</Code>
 
       <Card title={t("keys.title")}>
         <p>{t("keys.body")}</p>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 ps-5">
           {API_SCOPES.map((scope) => (
             <li key={scope}>
               <code className="text-[12px]">{scope}</code> — {t(`keys.scope.${scope}` as never)}
@@ -121,7 +121,7 @@ POST /api/merchant/v1/stock
 
       <Card title={t("hooks.title")}>
         <p>{t("hooks.body")}</p>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 ps-5">
           {AUTOMATION_EVENTS.map((kind) => (
             <li key={kind}>
               <code className="text-[12px]">{kind}</code>
@@ -143,7 +143,7 @@ ${SITE}/01/4006381333931/10/LOT42`}</Code>
       </Card>
 
       <Card title={t("absent.title")}>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 ps-5">
           <li>{t("absent.write")}</li>
           <li>{t("absent.chat")}</li>
           <li>{t("absent.sandbox")}</li>

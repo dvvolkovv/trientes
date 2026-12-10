@@ -11,6 +11,7 @@ import { contactFreezeUntil, loginFresh } from "@/lib/pay-link/rules";
 import { payCabinetHref, payHref } from "@/lib/pay-link/parse";
 import { readPayLinkState } from "@/lib/pay-link/store";
 import { hasAnyChannel, readChannels } from "@/lib/pay-link/channels";
+import { intlLocale } from "@/lib/locales";
 
 export const dynamic = "force-dynamic";
 
@@ -137,7 +138,7 @@ async function PayLinkJournal({ companyId, locale }: { companyId: string; locale
     },
   });
   if (rows.length === 0) return null;
-  const fmt = new Intl.DateTimeFormat(locale, { dateStyle: "short", timeStyle: "short" });
+  const fmt = new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: "short", timeStyle: "short" });
   const ACTIONS = ["SET", "SCHEDULED", "APPLIED", "CANCELLED", "REMOVED", "DISABLED", "HIDDEN"];
   return (
     <section className="mt-6 space-y-2">

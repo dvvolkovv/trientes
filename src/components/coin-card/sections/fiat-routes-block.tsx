@@ -56,7 +56,7 @@ export async function FiatRoutesBlock({ cardId }: { cardId: string }) {
                   <span className="text-[14px]">
                     {r.displayName}
                     {r.kycLevel ? (
-                      <span className="ml-2 text-[11px] text-muted">
+                      <span className="ms-2 text-[11px] text-muted">
                         {tf(`kyc.${r.kycLevel}`)}
                       </span>
                     ) : null}

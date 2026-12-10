@@ -7,6 +7,7 @@ import { createApiKey, revokeApiKey } from "@/app/actions/merchant-api-keys";
 import { ADMIN_BUTTON, ADMIN_BUTTON_DANGER, ADMIN_TILE_CHOICE } from "@/lib/admin-ui";
 import { MAX_API_KEYS } from "@/lib/merchant-api/keys";
 import { API_SCOPES, type ApiScope } from "@/lib/public-api/scopes";
+import { intlLocale } from "@/lib/locales";
 
 export type ApiKeyRow = {
   id: string;
@@ -50,7 +51,7 @@ export function ApiKeysPanel({
   const live = keys.filter((k) => !k.revokedAt).length;
   const field = "h-11 w-full rounded-[12px] border border-hairline bg-card px-3 text-[13px]";
   const when = (iso: string) =>
-    new Intl.DateTimeFormat(locale, { dateStyle: "short", timeStyle: "short" }).format(new Date(iso));
+    new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: "short", timeStyle: "short" }).format(new Date(iso));
 
   function create() {
     setError(null);

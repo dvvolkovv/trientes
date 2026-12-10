@@ -21,6 +21,7 @@ import { OFFER_CURRENCIES } from "@/lib/products/offers-rules";
 import { REPORT_RANGES, resolvePeriod, type ReportRange } from "@/lib/reports/period";
 import { reportTimezone } from "@/lib/reports/read";
 import { ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
+import { intlLocale } from "@/lib/locales";
 
 export const dynamic = "force-dynamic";
 
@@ -95,9 +96,9 @@ export default async function CompanyCryptoPage({
   ]);
 
   const num = (value: number, digits = 8) =>
-    new Intl.NumberFormat(locale, { maximumFractionDigits: digits }).format(value);
+    new Intl.NumberFormat(intlLocale(locale), { maximumFractionDigits: digits }).format(value);
   const money = (value: number, currency: string) =>
-    new Intl.NumberFormat(locale, { style: "currency", currency }).format(value);
+    new Intl.NumberFormat(intlLocale(locale), { style: "currency", currency }).format(value);
 
   function rateNoteFor(input: { rate: number | null; currency: string; coin: string; at: Date }) {
     const price = priceFor(prices, input.coin, input.at);
@@ -113,8 +114,8 @@ export default async function CompanyCryptoPage({
       if (verdict.reason === "no_rate") return { note: null, off: false };
       return { note: t(`rate.unchecked.${verdict.reason}` as never), off: false };
     }
-    const delta = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(Math.abs(verdict.deltaPct));
-    const ours = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(verdict.ourUsd);
+    const delta = new Intl.NumberFormat(intlLocale(locale), { maximumFractionDigits: 1 }).format(Math.abs(verdict.deltaPct));
+    const ours = new Intl.NumberFormat(intlLocale(locale), { maximumFractionDigits: 2 }).format(verdict.ourUsd);
     return verdict.state === "off"
       ? { note: t("rate.off", { delta, ours }), off: true }
       : { note: t("rate.ok", { delta, ours }), off: false };

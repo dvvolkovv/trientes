@@ -66,7 +66,7 @@ export function NewsRail({
             <div className="relative aspect-[16/9] overflow-hidden bg-bg-tint">
               {item.imageUrl ? <NewsCardImage src={item.imageUrl} fallback={placeholder} /> : placeholder}
               <span
-                className="absolute left-3 top-3 num text-[10px] font-semibold uppercase tracking-[0.16em] px-2 py-1 rounded-md backdrop-blur-sm"
+                className="absolute start-3 top-3 num text-[10px] font-semibold uppercase tracking-[0.16em] px-2 py-1 rounded-md backdrop-blur-sm"
                 style={{ color: theme.color, backgroundColor: `${theme.color}26` }}
               >
                 {theme.label}

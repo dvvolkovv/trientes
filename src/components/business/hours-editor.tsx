@@ -144,7 +144,7 @@ export function HoursEditor({
                           type="button"
                           onClick={() => removeSpan(day, i)}
                           aria-label={t("removeSpan")}
-                          className="ml-auto flex h-8 w-8 items-center justify-center rounded-md text-[13px] text-muted hover:bg-bg-tint"
+                          className="ms-auto flex h-8 w-8 items-center justify-center rounded-md text-[13px] text-muted hover:bg-bg-tint"
                         >
                           ✕
                         </button>

@@ -81,7 +81,7 @@ export function RevisionsSection({
                     })}
                   </span>
                 ) : null}
-                <span className="text-[11px] text-muted ml-auto">
+                <span className="text-[11px] text-muted ms-auto">
                   {r.createdAt.slice(0, 10)}
                 </span>
               </div>

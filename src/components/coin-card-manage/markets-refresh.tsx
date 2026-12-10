@@ -72,7 +72,7 @@ export function MarketsRefresh({
                 {m.exchangeName}
               </span>{" "}
               <span className="num text-xs">{m.pair}</span>
-              <span className="text-xs ml-2">
+              <span className="text-xs ms-2">
                 {m.checkError ? (
                   <span
                     className={

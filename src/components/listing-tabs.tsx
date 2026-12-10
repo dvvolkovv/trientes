@@ -39,7 +39,7 @@ export function ListingTabs({
         </button>
         <button type="button" className={cls(tab === "self")} onClick={() => setTab("self")}>
           {selfLabel}
-          <span className="num ml-2 text-muted">{selfCount}</span>
+          <span className="num ms-2 text-muted">{selfCount}</span>
         </button>
       </div>
       {tab === "market" ? market : self}

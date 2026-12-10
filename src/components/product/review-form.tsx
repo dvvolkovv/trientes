@@ -175,7 +175,7 @@ export function ReviewForm({
                 <button
                   type="button"
                   onClick={() => setPhotos(photos.filter((x) => x.url !== p.url))}
-                  className="absolute -right-2 -top-2 h-7 w-7 rounded-full border border-hairline bg-card text-xs"
+                  className="absolute -end-2 -top-2 h-7 w-7 rounded-full border border-hairline bg-card text-xs"
                   aria-label={t("removePhoto")}
                 >
                   ✕

@@ -111,11 +111,11 @@ export async function ExchangeCardCoins({ exchangeId }: { exchangeId: string }) 
         <table className="hidden sm:table w-full text-[13px] table-fixed">
           <thead>
             <tr className="text-muted text-[11px] uppercase tracking-[0.14em] border-b border-hairline">
-              <th className="text-left px-4 py-3 font-medium w-[38%]">{t("coins.columns.coin")}</th>
+              <th className="text-start px-4 py-3 font-medium w-[38%]">{t("coins.columns.coin")}</th>
               <th className="text-center px-3 py-3 font-medium w-[18%]">{t("coins.columns.pair")}</th>
-              <th className="text-right px-3 py-3 font-medium w-[16%]">{t("coins.columns.price")}</th>
-              <th className="text-right px-3 py-3 font-medium w-[12%]">{t("coins.columns.change24h")}</th>
-              <th className="text-right px-4 py-3 font-medium w-[16%]">{t("coins.columns.volume24h")}</th>
+              <th className="text-end px-3 py-3 font-medium w-[16%]">{t("coins.columns.price")}</th>
+              <th className="text-end px-3 py-3 font-medium w-[12%]">{t("coins.columns.change24h")}</th>
+              <th className="text-end px-4 py-3 font-medium w-[16%]">{t("coins.columns.volume24h")}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-hairline">
@@ -123,11 +123,11 @@ export async function ExchangeCardCoins({ exchangeId }: { exchangeId: string }) 
               <tr key={r.id} className="hover:bg-bg-tint/60 transition-colors">
                 <td className="px-4 py-3 truncate">{coinCell(r)}</td>
                 <td className="px-3 py-3 text-center">{pairCell(r)}</td>
-                <td className="px-3 py-3 text-right num whitespace-nowrap">{formatPrice(r.priceUsd)}</td>
-                <td className={`px-3 py-3 text-right num ${changeClass(r.changePct)}`}>
+                <td className="px-3 py-3 text-end num whitespace-nowrap">{formatPrice(r.priceUsd)}</td>
+                <td className={`px-3 py-3 text-end num ${changeClass(r.changePct)}`}>
                   {r.changePct != null ? formatPercent(r.changePct) : "—"}
                 </td>
-                <td className="px-4 py-3 text-right num whitespace-nowrap">
+                <td className="px-4 py-3 text-end num whitespace-nowrap">
                   {r.volumeUsd24h != null ? formatCompact(r.volumeUsd24h) : "—"}
                 </td>
               </tr>

@@ -484,7 +484,7 @@ export default async function AdminCasePage({
                   {/* Значение бывает длинной строкой без пробелов — путь файла в жалобе
                       правообладателя (слайс EK) растягивал страницу на 92 px (замер на
                       390 px). Перенос по знакам, а не прокрутка вбок. */}
-                  <dd className="min-w-0 break-all text-right text-[12.5px]">{f.value}</dd>
+                  <dd className="min-w-0 break-all text-end text-[12.5px]">{f.value}</dd>
                 </div>
               ))}
             </dl>

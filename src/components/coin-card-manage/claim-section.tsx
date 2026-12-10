@@ -62,7 +62,7 @@ export function ClaimSection({
         ) : claim ? (
           <>
             <p className="text-sm">
-              <span className="text-[11px] uppercase tracking-[0.14em] text-muted mr-2">
+              <span className="text-[11px] uppercase tracking-[0.14em] text-muted me-2">
                 {t(`method.${claim.method}`)}
               </span>
               <span className="text-muted text-xs">

@@ -17,6 +17,7 @@ import { CARD_ACTION, CARD_ACTION_PRIMARY } from "@/lib/company-card-ui";
 import { PayButton } from "@/components/company-card/pay-button";
 import { useCompanyCard } from "@/components/company-card/use-company-card";
 import { useTranslations } from "next-intl";
+import { DirArrow } from "@/components/dir-arrow";
 
 /**
  * Страница «Место» — **полная карточка предприятия** (просьба владельца
@@ -131,7 +132,7 @@ export function PoiPaneCard({
           <button type="button" onClick={onShowRoute} className={ROW_BTN}>
             <span aria-hidden>{routeSummary.icon}</span>
             <span className="num font-semibold">{routeSummary.text}</span>
-            <span className="ml-auto text-[12px] text-muted">{t("routeOnMap")} →</span>
+            <span className="ms-auto text-[12px] text-muted">{t("routeOnMap")} <DirArrow /></span>
           </button>
         )}
 
@@ -212,7 +213,7 @@ export function PoiPaneCard({
           {poi.promo && (
             <a href={`/${locale}/promo/${poi.promo.id}`} className={`${ROW_BTN} text-accent`}>
               <span aria-hidden>🎁</span>
-              <span className="flex-1 truncate text-left">{poi.promo.title}</span>
+              <span className="flex-1 truncate text-start">{poi.promo.title}</span>
             </a>
           )}
           {poi.description && (
@@ -221,7 +222,7 @@ export function PoiPaneCard({
               {/* Перевод — производный текст, а не само заявление продавца: знак
                   стоит там же, где на витрине (решение BB и карточки монеты). */}
               {poi.descriptionTranslated ? (
-                <span className="ml-2 rounded border border-hairline px-1.5 py-0.5 text-[10px] uppercase tracking-[0.12em] align-middle">
+                <span className="ms-2 rounded border border-hairline px-1.5 py-0.5 text-[10px] uppercase tracking-[0.12em] align-middle">
                   {tc("machineTranslated")}
                 </span>
               ) : null}
@@ -300,7 +301,7 @@ export function PoiPaneCard({
           <button type="button" onClick={onStreetView} className={`${ROW_BTN} ${near ? "border-up" : ""}`}>
             <span aria-hidden>👁</span>
             {t("streetview")}
-            {near && <span className="ml-auto text-[11px] text-up">{t("streetviewNear")}</span>}
+            {near && <span className="ms-auto text-[11px] text-up">{t("streetviewNear")}</span>}
           </button>
 
           {poi.underReview && (

@@ -62,7 +62,7 @@ export function SubscriptionsControls({
             await setPromoNotifications(next);
           });
         }}
-        className={`flex min-h-[48px] w-full items-center justify-between gap-3 rounded-[14px] border px-4 text-left text-[13px] transition-colors ${
+        className={`flex min-h-[48px] w-full items-center justify-between gap-3 rounded-[14px] border px-4 text-start text-[13px] transition-colors ${
           on ? "border-accent bg-accent/10" : "border-hairline bg-bg-tint text-muted"
         }`}
       >

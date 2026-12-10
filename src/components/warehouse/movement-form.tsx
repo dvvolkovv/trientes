@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { recordMovement } from "@/app/actions/warehouses";
 import { MOVE_KINDS } from "@/lib/warehouse/rules";
+import { intlLocale } from "@/lib/locales";
 
 export type MoveWarehouse = { id: string; name: string; kind: string };
 export type MoveProduct = { id: string; name: string };
@@ -213,7 +214,7 @@ export function MovementForm({
                   {l.code}
                   {needsFrom && fromId ? ` · ${l.stock[fromId] ?? 0}` : ""}
                   {l.recalled ? ` · ${t("lotRecalled")}` : ""}
-                  {l.expiresAt ? ` · ${l.expiresAt.toLocaleDateString(locale)}` : ""}
+                  {l.expiresAt ? ` · ${l.expiresAt.toLocaleDateString(intlLocale(locale))}` : ""}
                 </option>
               ))}
             </select>

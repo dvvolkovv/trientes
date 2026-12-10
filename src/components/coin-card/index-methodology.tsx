@@ -21,7 +21,7 @@ export function IndexMethodology({ marketCount }: { marketCount: number }) {
         {t("fromMarkets", { count: marketCount })}
       </button>
       {open && (
-        <p className="text-xs text-muted mt-2 max-w-prose border-l border-hairline pl-3">
+        <p className="text-xs text-muted mt-2 max-w-prose border-s border-hairline ps-3">
           {t("methodology")}
         </p>
       )}

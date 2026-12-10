@@ -67,7 +67,7 @@ export function TaxRegimeForm({
               disabled={pending}
               aria-pressed={on}
               onClick={() => pick(regime)}
-              className={`flex min-h-[48px] flex-col justify-center gap-0.5 rounded-[14px] border px-3 py-2 text-left text-[13px] transition-colors ${
+              className={`flex min-h-[48px] flex-col justify-center gap-0.5 rounded-[14px] border px-3 py-2 text-start text-[13px] transition-colors ${
                 on ? "border-accent bg-accent/10" : "border-hairline bg-bg-tint text-muted"
               }`}
             >

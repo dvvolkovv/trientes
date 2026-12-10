@@ -1,4 +1,5 @@
 import { attachmentUrl, type Attachment } from "@/lib/cases/attachments";
+import { intlLocale } from "@/lib/locales";
 
 export type ThreadMessage = {
   id: string;
@@ -35,7 +36,7 @@ export function CaseThread({
   }
 
   // Часы в языке страницы, а не браузера: тот же довод, что в ведении по маршруту.
-  const time = new Intl.DateTimeFormat(locale, {
+  const time = new Intl.DateTimeFormat(intlLocale(locale), {
     day: "2-digit",
     month: "short",
     hour: "2-digit",

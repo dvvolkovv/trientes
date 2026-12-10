@@ -9,6 +9,7 @@ import { LessonPlayer } from "@/components/course/lesson-player";
 import { DeviceList } from "@/components/course/device-list";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { ADMIN_COLUMN } from "@/lib/admin-ui";
+import { intlLocale } from "@/lib/locales";
 
 export const dynamic = "force-dynamic";
 
@@ -47,7 +48,7 @@ export default async function MyCoursePage({
   const total = courseDuration(lessons);
   const live = access.state === "live";
   const until = access.expiresAt
-    ? new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" }).format(access.expiresAt)
+    ? new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: "medium", timeZone: "UTC" }).format(access.expiresAt)
     : null;
 
   return (
@@ -109,7 +110,7 @@ export default async function MyCoursePage({
           devices={access.devices.map((d) => ({
             id: d.id,
             label: d.label,
-            lastSeen: new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" }).format(d.lastSeenAt),
+            lastSeen: new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: "medium", timeZone: "UTC" }).format(d.lastSeenAt),
           }))}
         />
       </section>

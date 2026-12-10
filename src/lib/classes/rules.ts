@@ -9,6 +9,7 @@
  * разошлась бы с первой (прецедент `canTransition` в BF).
  */
 import { zonedInstant } from "@/lib/reports/period";
+import { intlLocale } from "@/lib/locales";
 
 /** Глубже полугода расписание человек не ведёт — а двести строк в кабинете читаются. */
 export const MAX_FUTURE_SLOTS = 200;
@@ -281,19 +282,19 @@ export function formatSlotTime(
   slot: { startsAt: Date; endsAt: Date; timezone: string },
   locale: string,
 ): { day: string; time: string } {
-  const day = new Intl.DateTimeFormat(locale, {
+  const day = new Intl.DateTimeFormat(intlLocale(locale), {
     timeZone: slot.timezone,
     weekday: "short",
     day: "2-digit",
     month: "2-digit",
   }).format(slot.startsAt);
-  const from = new Intl.DateTimeFormat(locale, {
+  const from = new Intl.DateTimeFormat(intlLocale(locale), {
     timeZone: slot.timezone,
     hour: "2-digit",
     minute: "2-digit",
     hour12: false,
   }).format(slot.startsAt);
-  const to = new Intl.DateTimeFormat(locale, {
+  const to = new Intl.DateTimeFormat(intlLocale(locale), {
     timeZone: slot.timezone,
     hour: "2-digit",
     minute: "2-digit",

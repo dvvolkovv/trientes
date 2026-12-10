@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { deleteRule, saveRule, setRuleEnabled } from "@/app/actions/automation";
 import { ADMIN_BUTTON, ADMIN_BUTTON_DANGER, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
 import { AUTOMATION_EVENTS, EVENT_VARS, type AutomationEvent } from "@/lib/automation/events";
+import { intlLocale } from "@/lib/locales";
 import {
   MAX_DUE_DAYS,
   MAX_RULES,
@@ -96,7 +97,7 @@ export function RulesPanel({
 
   const field = "min-h-11 w-full rounded-[12px] border border-hairline bg-card px-3 py-2 text-[14px]";
   const when = (iso: string) =>
-    new Intl.DateTimeFormat(locale, { dateStyle: "short", timeStyle: "short" }).format(new Date(iso));
+    new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: "short", timeStyle: "short" }).format(new Date(iso));
 
   function openNew() {
     setError(null);
@@ -292,7 +293,7 @@ export function RulesPanel({
                 key={kind}
                 type="button"
                 onClick={() => setForm({ ...form, trigger: kind, conditions: {} })}
-                className={`min-h-11 rounded-[12px] border px-3 py-2 text-left text-[13px] ${
+                className={`min-h-11 rounded-[12px] border px-3 py-2 text-start text-[13px] ${
                   form.trigger === kind ? "border-accent bg-accent/10" : "border-hairline"
                 }`}
               >
@@ -377,7 +378,7 @@ export function RulesPanel({
                 key={action}
                 type="button"
                 onClick={() => setForm({ ...form, action })}
-                className={`min-h-11 rounded-[12px] border px-3 py-2 text-left text-[13px] ${
+                className={`min-h-11 rounded-[12px] border px-3 py-2 text-start text-[13px] ${
                   form.action === action ? "border-accent bg-accent/10" : "border-hairline"
                 }`}
               >

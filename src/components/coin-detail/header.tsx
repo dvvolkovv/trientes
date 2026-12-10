@@ -67,7 +67,7 @@ export function CoinHeader({
             </div>
           </div>
         </div>
-        <div className="text-left md:text-right md:flex-shrink-0">
+        <div className="text-start md:text-end md:flex-shrink-0">
           <div
             className="num text-[32px] sm:text-[44px] md:text-[60px] font-medium tracking-[-0.03em] leading-[1]"
             data-live-price={row.id}

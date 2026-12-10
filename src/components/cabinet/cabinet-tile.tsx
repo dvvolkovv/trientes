@@ -39,7 +39,7 @@ export function CabinetTile({
       className={`${ADMIN_TILE} @container transition-colors hover:border-accent/60`}
     >
       {badge ? (
-        <span className="absolute right-3 top-3 max-w-[80%] truncate rounded-full bg-accent px-2 py-0.5 text-[10.5px] font-bold text-accent-foreground">
+        <span className="absolute end-3 top-3 max-w-[80%] truncate rounded-full bg-accent px-2 py-0.5 text-[10.5px] font-bold text-accent-foreground">
           {badge}
         </span>
       ) : null}

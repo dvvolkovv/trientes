@@ -14,6 +14,7 @@ import { AdPreviewBar } from "@/components/ads/ad-preview-bar";
 import { DocList } from "@/components/company-card/doc-list";
 import { paymentMethod } from "@/lib/payment-methods";
 import { CARD_ACTION, CARD_HEADING, CARD_PANEL } from "@/lib/company-card-ui";
+import { DirArrow } from "@/components/dir-arrow";
 
 export const dynamic = "force-dynamic";
 
@@ -92,7 +93,7 @@ export default async function AdPage({
     <main className="mx-auto w-full max-w-[760px] space-y-4 px-4 py-8 md:px-6 md:py-12">
       <nav className="text-xs text-muted">
         <Link href={`/${locale}/companies/${card.id}`} className="hover:text-foreground">
-          ← {card.displayName}
+          <DirArrow back /> {card.displayName}
         </Link>
       </nav>
 
@@ -221,7 +222,7 @@ export default async function AdPage({
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={s.preview} alt="" className="h-[52px] w-[84px] shrink-0 rounded-[10px] object-cover" />
                   <span className="min-w-0 flex-1 truncate text-[13.5px] font-semibold">{s.title}</span>
-                  <span aria-hidden className="text-muted">→</span>
+                  <DirArrow className="text-muted" />
                 </Link>
               </li>
             ))}

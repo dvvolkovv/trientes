@@ -325,7 +325,7 @@ export function CardWeek({ hours }: { hours: CardHours }) {
             className={`flex items-baseline justify-between gap-3 text-[12.5px] ${today ? "font-semibold" : "text-muted"}`}
           >
             <span>{t(`day.${day}`)}</span>
-            <span className="num text-right">
+            <span className="num text-end">
               {d.kind === "allday"
                 ? t("kind.allday")
                 : d.kind === "closed"
@@ -419,7 +419,7 @@ export function CardPointBanner({
           предприятия уже стоит в шапке карточки, и второй такой же значок читался
           бы как другой факт (просьба владельца 2 декабря). */}
       {point.hours && showState ? (
-        <div className="absolute left-3 top-3"><CardOpenBadge state={point.hours.state} /></div>
+        <div className="absolute start-3 top-3"><CardOpenBadge state={point.hours.state} /></div>
       ) : null}
       <div className="absolute inset-x-3 bottom-3 flex items-end gap-3">
         <div className="min-w-0 flex-1">
@@ -477,14 +477,14 @@ export function CoinChips({ coins, locale }: { coins: AcceptedCoin[]; locale: st
           <Link
             key={`${c.own ? "card" : "coin"}-${c.key}`}
             href={`/${locale}/coin/${c.slug}`}
-            className={`inline-flex items-center gap-2 rounded-full border border-hairline bg-card py-1.5 pr-3 transition-colors hover:border-accent/60 ${c.logoUrl ? "pl-1.5" : "pl-3"}`}
+            className={`inline-flex items-center gap-2 rounded-full border border-hairline bg-card py-1.5 pe-3 transition-colors hover:border-accent/60 ${c.logoUrl ? "ps-1.5" : "ps-3"}`}
           >
             {chip}
           </Link>
         ) : (
           <span
             key={`${c.own ? "card" : "coin"}-${c.key}`}
-            className={`inline-flex items-center gap-2 rounded-full border border-hairline bg-card py-1.5 pr-3 ${c.logoUrl ? "pl-1.5" : "pl-3"}`}
+            className={`inline-flex items-center gap-2 rounded-full border border-hairline bg-card py-1.5 pe-3 ${c.logoUrl ? "ps-1.5" : "ps-3"}`}
           >
             {chip}
           </span>

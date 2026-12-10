@@ -83,7 +83,7 @@ export function ManeuverBanner({
 /** The full list of maneuvers under the route summary. */
 export function StepList({ steps, t }: { steps: RouteStep[]; t: StepTranslator }) {
   return (
-    <ol className="mt-2 max-h-56 space-y-1 overflow-y-auto pr-1">
+    <ol className="mt-2 max-h-56 space-y-1 overflow-y-auto pe-1">
       {steps.map((s, i) => (
         <li key={i} className="flex items-start gap-2 text-[12px] leading-snug">
           <span aria-hidden className="w-4 shrink-0 text-center text-muted">

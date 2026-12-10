@@ -63,7 +63,7 @@ export function CoinCardOwnershipRow({ card }: { card: OwnershipCard }) {
           href={`/ru/coin/${card.slug}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-[11px] underline text-muted ml-auto"
+          className="text-[11px] underline text-muted ms-auto"
         >
           /{card.slug} ↗
         </a>

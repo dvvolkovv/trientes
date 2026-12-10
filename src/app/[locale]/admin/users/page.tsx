@@ -71,19 +71,19 @@ export default async function AdminUsersPage({
         <table className="w-full">
           <thead>
             <tr className="border-b border-hairline">
-              <th className="text-left text-[11px] uppercase tracking-[0.18em] text-muted font-medium px-5 py-4">
+              <th className="text-start text-[11px] uppercase tracking-[0.18em] text-muted font-medium px-5 py-4">
                 {t("users.email")}
               </th>
-              <th className="text-left text-[11px] uppercase tracking-[0.18em] text-muted font-medium px-5 py-4">
+              <th className="text-start text-[11px] uppercase tracking-[0.18em] text-muted font-medium px-5 py-4">
                 {t("users.name")}
               </th>
-              <th className="text-left text-[11px] uppercase tracking-[0.18em] text-muted font-medium px-5 py-4">
+              <th className="text-start text-[11px] uppercase tracking-[0.18em] text-muted font-medium px-5 py-4">
                 {t("users.providers")}
               </th>
-              <th className="text-left text-[11px] uppercase tracking-[0.18em] text-muted font-medium px-5 py-4">
+              <th className="text-start text-[11px] uppercase tracking-[0.18em] text-muted font-medium px-5 py-4">
                 {t("users.role")}
               </th>
-              <th className="text-right text-[11px] uppercase tracking-[0.18em] text-muted font-medium px-5 py-4">
+              <th className="text-end text-[11px] uppercase tracking-[0.18em] text-muted font-medium px-5 py-4">
                 {t("users.action")}
               </th>
             </tr>
@@ -110,7 +110,7 @@ export default async function AdminUsersPage({
                     {u.role}
                   </span>
                 </td>
-                <td className="px-5 py-4 text-right">
+                <td className="px-5 py-4 text-end">
                   {admin.ok && admin.userId !== u.id && (
                     <UserRoleToggle userId={u.id} currentRole={u.role} />
                   )}

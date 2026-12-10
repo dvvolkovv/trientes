@@ -66,7 +66,7 @@ export function CoinCardMobile({
             {row.symbol}
           </span>
         </Link>
-        <div className="flex-shrink-0 ml-2">
+        <div className="flex-shrink-0 ms-2">
           {/* Закладка карточной монеты ложится в свою таблицу — см. CoinRow. */}
           <WatchlistButton
             coinId={row.id}

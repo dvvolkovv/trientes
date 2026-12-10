@@ -4,6 +4,7 @@ import { useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { revokeMemberInvite } from "@/app/actions/company-members";
+import { intlLocale } from "@/lib/locales";
 
 export type PendingInvite = {
   id: string;
@@ -54,7 +55,7 @@ export function MemberInvites({
               <div className="text-xs text-muted">
                 {t("row", {
                   role: i.role,
-                  date: new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(
+                  date: new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: "medium" }).format(
                     new Date(i.expiresAt),
                   ),
                 })}

@@ -1857,7 +1857,7 @@ export default function CryptoNavigator({
         <button type="button" onClick={toggle3D} className={btn(is3D)}>
           {t("threeD")}
         </button>
-        <span className="num text-[11px] uppercase tracking-[0.18em] text-muted ml-auto">
+        <span className="num text-[11px] uppercase tracking-[0.18em] text-muted ms-auto">
           {symbol.toUpperCase()} · {coinName}
         </span>
       </div>
@@ -1867,7 +1867,7 @@ export default function CryptoNavigator({
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-[11px] uppercase tracking-[0.16em] text-muted">{t("myPosition")}</span>
           {originLabel && (
-            <span className="flex items-center gap-1.5 text-[12px] text-foreground bg-bg-tint border border-hairline rounded-full pl-2.5 pr-1.5 py-0.5 max-w-full">
+            <span className="flex items-center gap-1.5 text-[12px] text-foreground bg-bg-tint border border-hairline rounded-full ps-2.5 pe-1.5 py-0.5 max-w-full">
               <span className="truncate max-w-[240px]">{originLabel}</span>
               <button
                 type="button"
@@ -1930,7 +1930,7 @@ export default function CryptoNavigator({
                   <button
                     type="button"
                     onClick={() => pickSearchResult(hit)}
-                    className="flex w-full min-h-[48px] flex-col items-start gap-0.5 px-3 py-2 text-left hover:bg-bg-tint"
+                    className="flex w-full min-h-[48px] flex-col items-start gap-0.5 px-3 py-2 text-start hover:bg-bg-tint"
                   >
                     <span className="text-[13px] font-medium text-foreground">{hit.title ?? hit.label}</span>
                     {hit.subtitle && <span className="text-[11px] text-muted">{hit.subtitle}</span>}
@@ -2003,7 +2003,7 @@ export default function CryptoNavigator({
           </div>
         )}
         {loading && (
-          <div className="absolute bottom-3 left-3 bg-card/95 border border-hairline rounded-full px-3 py-1 text-[11px] text-muted pointer-events-none">
+          <div className="absolute bottom-3 start-3 bg-card/95 border border-hairline rounded-full px-3 py-1 text-[11px] text-muted pointer-events-none">
             {t("loading")}
           </div>
         )}

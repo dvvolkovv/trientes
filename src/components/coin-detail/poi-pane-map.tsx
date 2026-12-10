@@ -339,13 +339,13 @@ export function PoiPaneMap({
               <span
                 aria-hidden
                 data-testid="poi-swipe-edge-left"
-                className="pointer-events-auto absolute inset-y-0 left-0"
+                className="pointer-events-auto absolute inset-y-0 start-0"
                 style={{ width: SWIPE_EDGE_PX }}
               />
               <span
                 aria-hidden
                 data-testid="poi-swipe-edge-right"
-                className="pointer-events-auto absolute inset-y-0 right-0"
+                className="pointer-events-auto absolute inset-y-0 end-0"
                 style={{ width: SWIPE_EDGE_PX }}
               />
             </>

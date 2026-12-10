@@ -11,6 +11,7 @@ import { ZoneField, type ZoneValue } from "@/components/specialist/zone-field";
 import { MiniMediaField } from "@/components/mini/media-field";
 import type { MiniFormValues } from "@/lib/mini/form-values";
 import { createMini, publishMini, saveMini } from "@/app/actions/mini";
+import { intlLocale } from "@/lib/locales";
 import {
   MINI_DESCRIPTION_MAX,
   MINI_HANDOVER,
@@ -283,7 +284,7 @@ export function MiniForm({
                   type="button"
                   onClick={() => patch({ categoryKey: c })}
                   aria-pressed={values.categoryKey === c}
-                  className={`${ADMIN_TILE_CHOICE} ${values.categoryKey === c ? "border-accent" : ""} text-left`}
+                  className={`${ADMIN_TILE_CHOICE} ${values.categoryKey === c ? "border-accent" : ""} text-start`}
                 >
                   <span className="min-w-0 break-words font-medium leading-snug">
                     {tp(`category.${c}`)}
@@ -350,7 +351,7 @@ export function MiniForm({
           {hint && (
             <p className="text-[12.5px] text-muted">
               {t("assist.priceHint", {
-                price: hint.price.toLocaleString(locale, { maximumFractionDigits: 2 }),
+                price: hint.price.toLocaleString(intlLocale(locale), { maximumFractionDigits: 2 }),
                 currency: hint.currency,
                 count: hint.count,
               })}

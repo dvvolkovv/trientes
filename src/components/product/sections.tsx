@@ -132,7 +132,7 @@ export function CategoryTiles({ v, set }: Base) {
           type="button"
           onClick={() => set("category", c)}
           aria-pressed={v.category === c}
-          className={`${ADMIN_TILE_CHOICE} ${v.category === c ? "border-accent" : ""} text-left`}
+          className={`${ADMIN_TILE_CHOICE} ${v.category === c ? "border-accent" : ""} text-start`}
         >
           <span className="font-medium min-w-0 break-words leading-snug">{t(`category.${c}`)}</span>
         </button>
@@ -715,7 +715,7 @@ export function PhotosSection({ v, set, upload, rights }: Base & Media) {
             <button
               type="button"
               onClick={() => set("photos", v.photos.filter((_, j) => j !== i))}
-              className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-card border border-hairline text-xs"
+              className="absolute -top-2 -end-2 w-6 h-6 rounded-full bg-card border border-hairline text-xs"
               aria-label={t("remove")}
             >
               ✕
@@ -969,7 +969,7 @@ export function RestrictionsSection({ v, set }: Base) {
             type="button"
             onClick={() => toggle(spec.key)}
             aria-pressed={picked.has(spec.key)}
-            className={`${ADMIN_TILE_CHOICE} ${picked.has(spec.key) ? "border-accent" : ""} text-left`}
+            className={`${ADMIN_TILE_CHOICE} ${picked.has(spec.key) ? "border-accent" : ""} text-start`}
           >
             <span className="min-w-0 break-words font-medium leading-snug">
               {tp(`restrictions.key.${spec.key}`)}

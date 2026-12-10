@@ -8,6 +8,7 @@ import { createCardInvite, revokeCardInvite } from "@/app/actions/coin-card-invi
 import { buildCardInviteUrl } from "@/lib/coin-card-invites";
 import { ShareButton } from "@/components/share-button";
 import { QrButton } from "@/components/qr-button";
+import { intlLocale } from "@/lib/locales";
 
 /** Действие в строке ссылки — кнопка под палец, а не подчёркнутое слово. */
 const ROW_BTN =
@@ -51,7 +52,7 @@ export function CardInviteLinks({
   function shareFor(inv: CardInviteItem) {
     return {
       title: t("shareTitle"),
-      text: t("shareText", { date: new Date(inv.expiresAt).toLocaleDateString(locale) }),
+      text: t("shareText", { date: new Date(inv.expiresAt).toLocaleDateString(intlLocale(locale)) }),
       url: buildCardInviteUrl(origin, locale, inv.token),
     };
   }
@@ -125,7 +126,7 @@ export function CardInviteLinks({
                 {pathFor(inv.token)}
               </code>
               <span className="text-muted whitespace-nowrap">
-                {t("expires", { date: new Date(inv.expiresAt).toLocaleDateString(locale) })}
+                {t("expires", { date: new Date(inv.expiresAt).toLocaleDateString(intlLocale(locale)) })}
               </span>
               <button type="button" onClick={() => void copy(inv.token)} className={ROW_BTN}>
                 {copied === inv.token ? t("copied") : t("copy")}

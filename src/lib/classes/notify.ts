@@ -15,7 +15,7 @@
 import { prisma } from "@/lib/prisma";
 import { notifyUser } from "@/lib/notify";
 import { rawMessage } from "@/lib/messages-raw";
-import { pickLocale } from "@/lib/locales";
+import { pickLocale, intlLocale } from "@/lib/locales";
 import { formatSlotTime } from "@/lib/classes/rules";
 
 const SITE_ORIGIN = process.env.SITE_ORIGIN ?? "https://trientes.org";
@@ -141,7 +141,7 @@ export async function notifyWaitlistOffer(input: {
     });
     const locale = pickLocale(person?.preferredLocale ?? null);
     const when = formatSlotTime(input.slot, locale);
-    const until = new Intl.DateTimeFormat(locale, {
+    const until = new Intl.DateTimeFormat(intlLocale(locale), {
       timeZone: input.slot.timezone,
       hour: "2-digit",
       minute: "2-digit",

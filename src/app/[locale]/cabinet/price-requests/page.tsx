@@ -4,6 +4,7 @@ import { requireCabinetUser } from "@/lib/cabinet/viewer";
 import { readBuyerPriceRequests } from "@/lib/products/retail-price";
 import { replyOverdue } from "@/lib/products/price-modes";
 import { CabinetSectionShell } from "@/components/cabinet/section-shell";
+import { intlLocale } from "@/lib/locales";
 
 export const dynamic = "force-dynamic";
 
@@ -21,12 +22,12 @@ export default async function MyPriceRequestsPage({ params }: { params: Promise<
 
   const money = (value: number, currency: string) => {
     try {
-      return new Intl.NumberFormat(locale, { style: "currency", currency }).format(value);
+      return new Intl.NumberFormat(intlLocale(locale), { style: "currency", currency }).format(value);
     } catch {
       return `${value} ${currency}`;
     }
   };
-  const day = (at: Date) => new Intl.DateTimeFormat(locale, { day: "2-digit", month: "2-digit", year: "numeric" }).format(at);
+  const day = (at: Date) => new Intl.DateTimeFormat(intlLocale(locale), { day: "2-digit", month: "2-digit", year: "numeric" }).format(at);
 
   return (
     <CabinetSectionShell locale={locale} kicker={t("kicker")} title={t("title")} backLabel={t("back")}>

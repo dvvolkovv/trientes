@@ -6,6 +6,7 @@ import { AdminNav } from "@/components/admin/nav";
 import { AuditTable } from "@/components/admin/audit-table";
 import { AuditFilters } from "@/components/admin/audit-filters";
 import type { Prisma, AdminAction } from "@prisma/client";
+import { DirArrow } from "@/components/dir-arrow";
 
 export const dynamic = "force-dynamic";
 
@@ -107,7 +108,7 @@ export default async function AdminAuditPage({
               href={pageHref(page - 1)}
               className="bg-card border border-hairline num text-[11px] uppercase tracking-[0.18em] px-4 py-2 rounded-[10px]"
             >
-              ← {t("prev")}
+              <DirArrow back /> {t("prev")}
             </a>
           )}
           <span className="num text-[11px] text-muted px-3">
@@ -118,7 +119,7 @@ export default async function AdminAuditPage({
               href={pageHref(page + 1)}
               className="bg-card border border-hairline num text-[11px] uppercase tracking-[0.18em] px-4 py-2 rounded-[10px]"
             >
-              {t("next")} →
+              {t("next")} <DirArrow />
             </a>
           )}
         </nav>

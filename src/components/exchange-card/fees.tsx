@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { DirArrow } from "@/components/dir-arrow";
 
 export async function ExchangeCardFees({
   makerFeePercent,
@@ -32,7 +33,7 @@ export async function ExchangeCardFees({
         {feesUrl ? (
           <div className="px-4 py-3 text-[12px]">
             <a href={feesUrl} target="_blank" rel="noopener noreferrer nofollow" className="text-accent hover:underline">
-              {t("fees.officialSchedule")} →
+              {t("fees.officialSchedule")} <DirArrow />
             </a>
           </div>
         ) : null}

@@ -207,7 +207,7 @@ function ScannerOverlay({ onClose, onCode }: { onClose: () => void; onCode: (cod
           </div>
         ) : null}
         <p
-          className="absolute left-0 right-0 top-0 px-4 py-3 text-white text-sm bg-black/50"
+          className="absolute start-0 end-0 top-0 px-4 py-3 text-white text-sm bg-black/50"
           style={{ paddingTop: "calc(env(safe-area-inset-top) + 0.75rem)" }}
         >
           {error ? t(`error.${error}`) : t("title")}

@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { getPublicCardHistory } from "@/lib/coin-card-history";
+import { DirArrow } from "@/components/dir-arrow";
 
 function short(v: unknown): string {
   if (v === null || v === undefined) return "—";
@@ -50,7 +51,7 @@ export async function CardHistorySection({ cardId }: { cardId: string }) {
                   // JSON целиком, без единого пробела. Без переноса такая
                   // строка распирала всю страницу на узком экране.
                   <li key={e.path} className="text-xs text-muted break-words">
-                    <span className="num break-all">{e.path}</span>: {short(e.before)} →{" "}
+                    <span className="num break-all">{e.path}</span>: {short(e.before)} <DirArrow />{" "}
                     {short(e.after)}
                   </li>
                 ))}

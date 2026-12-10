@@ -6,6 +6,8 @@ import { useFormatter, useTranslations } from "next-intl";
 import type { CardAd } from "@/lib/company-card/view";
 import { AD_SLIDE_SECONDS, adSlides } from "@/lib/ads/rules";
 import { CardIcon } from "@/components/company-card/icons";
+import { DirArrow } from "@/components/dir-arrow";
+import { documentDir, trackIndex, trackTarget } from "@/lib/direction";
 
 /**
  * Баннер карточки предприятия (слайс BY) — решение владельца, два круга макетов.
@@ -114,7 +116,7 @@ export function AdBanner({
   const onScroll = useCallback(() => {
     const el = trackRef.current;
     if (!el) return;
-    const next = Math.round(el.scrollLeft / Math.max(1, el.clientWidth));
+    const next = trackIndex(el.scrollLeft, el.clientWidth);
     const clamped = Math.max(0, Math.min(frames.length - 1, next));
     changeIndex(clamped, frames[clamped]?.ad.id === frames[pos]?.ad.id);
   }, [frames, pos, changeIndex]);
@@ -122,7 +124,7 @@ export function AdBanner({
   const goTo = useCallback((i: number) => {
     const el = trackRef.current;
     if (!el) return;
-    el.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
+    el.scrollTo({ left: trackTarget(i, el.clientWidth, documentDir()), behavior: "smooth" });
   }, []);
 
   /**
@@ -135,7 +137,7 @@ export function AdBanner({
     const el = trackRef.current;
     if (!el) return;
     const want = Math.min(Math.max(0, activeIndex), Math.max(0, frames.length - 1));
-    const at = Math.round(el.scrollLeft / Math.max(1, el.clientWidth));
+    const at = trackIndex(el.scrollLeft, el.clientWidth);
     if (at !== want) goTo(want);
   }, [activeIndex, frames.length, goTo]);
 
@@ -258,7 +260,7 @@ export function AdBanner({
           страницу вбок (живой замер 2 декабря). */}
       <div className="mt-2.5 flex flex-wrap items-center gap-2">
         {frames.length > 1 ? (
-          <div className="mr-auto flex items-center gap-1.5 pl-1" role="tablist" aria-label={t("ad.slides")}>
+          <div className="me-auto flex items-center gap-1.5 ps-1" role="tablist" aria-label={t("ad.slides")}>
             {frames.map((f, i) => (
               <button
                 key={f.key}
@@ -272,7 +274,7 @@ export function AdBanner({
             ))}
           </div>
         ) : (
-          <span className="mr-auto" />
+          <span className="me-auto" />
         )}
 
         {frame?.slide.kind === "VIDEO" && !playing ? (
@@ -369,7 +371,7 @@ export function AdBanner({
             >
               {ad.action.kind === "PRODUCT" ? "🛍" : ad.action.kind === "POINT" ? "📍" : "🔗"}
               {t(`ad.action.${ad.action.kind}`)}
-              <span aria-hidden className="text-muted">→</span>
+              <DirArrow className="text-muted" />
             </a>
           ) : null}
 
@@ -379,7 +381,7 @@ export function AdBanner({
             className="mt-2 flex h-12 items-center justify-center gap-2 rounded-[14px] bg-accent text-[13px] font-bold text-accent-foreground"
           >
             {t("ad.openPage")}
-            <span aria-hidden>→</span>
+            <DirArrow />
           </Link>
         </div>
       ) : null}

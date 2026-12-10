@@ -63,7 +63,7 @@ export function GrantMatrix({
         <table className="w-full border-collapse text-[12px]">
           <thead>
             <tr>
-              <th className="pb-2 text-left font-semibold" />
+              <th className="pb-2 text-start font-semibold" />
               {LEVELS.map((level) => (
                 <th
                   key={level ?? "none"}
@@ -77,7 +77,7 @@ export function GrantMatrix({
           <tbody>
             {queues.map((queue) => (
               <tr key={queue} className="border-t border-hairline">
-                <td className="py-1.5 pr-2">{labels.queues[queue]}</td>
+                <td className="py-1.5 pe-2">{labels.queues[queue]}</td>
                 {LEVELS.map((level) => (
                   <td key={level ?? "none"} className="px-1 py-1.5 text-center">
                     <input

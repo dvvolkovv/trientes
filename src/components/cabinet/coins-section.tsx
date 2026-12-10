@@ -39,7 +39,7 @@ export async function CoinsSection({ locale }: { locale: string }) {
                 >
                   {t(`status.${c.status}`)}
                 </span>
-                <span className="text-[11px] text-muted ml-auto">
+                <span className="text-[11px] text-muted ms-auto">
                   {t("role", { role: c.members[0]?.role ?? "" })} · {c.completeness}%
                 </span>
               </Link>

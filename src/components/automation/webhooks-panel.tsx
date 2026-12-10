@@ -7,6 +7,7 @@ import { createWebhook, deleteWebhook, setWebhookEnabled } from "@/app/actions/a
 import { ADMIN_BUTTON, ADMIN_BUTTON_DANGER, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
 import { AUTOMATION_EVENTS, type AutomationEvent } from "@/lib/automation/events";
 import { MAX_WEBHOOKS } from "@/lib/automation/webhooks";
+import { intlLocale } from "@/lib/locales";
 
 export type WebhookRow = {
   id: string;
@@ -56,7 +57,7 @@ export function WebhooksPanel({
 
   const field = "min-h-11 w-full rounded-[12px] border border-hairline bg-card px-3 py-2 text-[14px]";
   const when = (iso: string) =>
-    new Intl.DateTimeFormat(locale, { dateStyle: "short", timeStyle: "short" }).format(new Date(iso));
+    new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: "short", timeStyle: "short" }).format(new Date(iso));
 
   function create() {
     setError(null);

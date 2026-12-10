@@ -300,7 +300,7 @@ export async function Navbar() {
           )}
         </nav>
 
-        <div className="ml-auto hidden md:flex items-center gap-2 shrink-0 whitespace-nowrap">
+        <div className="ms-auto hidden md:flex items-center gap-2 shrink-0 whitespace-nowrap">
           <div className="w-[214px] min-[1800px]:w-[150px] shrink-0">
             <GlobalSearch />
           </div>
@@ -326,7 +326,7 @@ export async function Navbar() {
             ) : (
               <Link
                 href={`/${locale}/login`}
-                className="ml-2 text-xs px-4 py-1.5 rounded-full font-semibold uppercase tracking-wider bg-blue text-blue-foreground transition-all hover:brightness-110 whitespace-nowrap shrink-0"
+                className="ms-2 text-xs px-4 py-1.5 rounded-full font-semibold uppercase tracking-wider bg-blue text-blue-foreground transition-all hover:brightness-110 whitespace-nowrap shrink-0"
               >
                 {t("signIn")}
               </Link>

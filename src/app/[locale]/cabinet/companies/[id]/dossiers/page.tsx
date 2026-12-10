@@ -6,6 +6,7 @@ import { can } from "@/lib/company-team/permissions";
 import { ADMIN_COLUMN } from "@/lib/admin-ui";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { readCompanyDossiers } from "@/lib/specialists/dossier-read";
+import { DirArrow } from "@/components/dir-arrow";
 
 export const dynamic = "force-dynamic";
 
@@ -43,7 +44,7 @@ export default async function CompanyDossiersPage({
       <CabinetBackButton locale={locale} />
       <div>
         <Link href={`${base}/g/order`} className="text-[12px] text-muted underline">
-          ← {company.displayName}
+          <DirArrow back /> {company.displayName}
         </Link>
         <h1 className="mt-2 text-[26px] font-bold tracking-[-0.03em]">🎓 {t("company.title")}</h1>
         <p className="mt-1 text-sm text-muted">{t("company.subtitle")}</p>

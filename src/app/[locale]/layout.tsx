@@ -1,12 +1,44 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { Inter, JetBrains_Mono, Noto_Sans_Arabic } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { setRequestLocale, getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { SUPPORTED_LOCALES, type Locale } from "@/lib/locales";
+import { SUPPORTED_LOCALES, localeDir, type Locale } from "@/lib/locales";
+import { ThemeProvider } from "@/components/theme-provider";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { AnalyticsTracker } from "@/components/analytics-tracker";
+import "../globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-jetbrains",
+  display: "swap",
+});
+
+/**
+ * Арабская графика: Inter подключён латинским подмножеством и арабских глифов не знает
+ * вовсе, то есть арабский текст отрисовался бы запасным шрифтом системы. Шрифт грузится
+ * всегда (next/font кладёт его в сборку), но применяется только при `dir="rtl"` —
+ * латинским языкам он ничего не меняет.
+ */
+const notoArabic = Noto_Sans_Arabic({
+  subsets: ["arabic"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-arabic",
+  display: "swap",
+});
+
+const SITE = process.env.PUBLIC_ORIGIN ?? "https://trientes.org";
 
 export function generateStaticParams() {
   return SUPPORTED_LOCALES.map((locale) => ({ locale }));
@@ -38,14 +70,25 @@ export async function generateMetadata({
   const title = t("title");
   const description = t("description", { count: SUPPORTED_LOCALES.length });
   return {
-    // `absolute`, а не строка и не `default`: и то и другое корневая раскладка
-    // прогоняет через свой шаблон «%s · Trientes», и заголовок главной читался
-    // «Trientes — … · Trientes». Шаблон тут же объявлен заново — он нужен
-    // страницам ниже, у которых заголовок свой.
+    // Эти три поля стояли в корневой раскладке, пока она была (слайс FH увёл её под
+    // отрезок локали, чтобы у `<html>` появились `lang` и `dir`). Корневого
+    // `canonical` здесь нет намеренно: метаданные раскладки наследует каждая страница,
+    // и он объявил бы дубликатом главной всё, у чего нет своих метаданных.
+    metadataBase: new URL(SITE),
+    applicationName: "Trientes",
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, "max-image-preview": "large" },
+    },
+    // `absolute`, а не строка и не `default`: и то и другое корневой шаблон
+    // «%s · Trientes» прогонял через себя, и заголовок главной читался
+    // «Trientes — … · Trientes». Шаблон объявлен тут же — он нужен страницам ниже,
+    // у которых заголовок свой.
     title: { absolute: title, template: "%s · Trientes" },
     description,
-    openGraph: { title, description, locale },
-    twitter: { title, description },
+    openGraph: { type: "website", siteName: "Trientes", url: SITE, title, description, locale },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
@@ -60,17 +103,40 @@ export default async function LocaleLayout({
   if (!hasLocale(SUPPORTED_LOCALES, locale)) notFound();
   setRequestLocale(locale as Locale);
   const messages = await getMessages();
+  const dir = localeDir(locale);
 
+  // Это корневая раскладка: `<html>` и `<body>` стоят здесь, потому что только под
+  // отрезком локали известны язык и направление письма. Документация Next это прямо
+  // разрешает («The root layout can be under a dynamic segment… `app/[lang]/layout.js`»),
+  // а обёртка внутри `<body>` не годилась бы: карточка точки и оверлей баннера рисуются
+  // порталом в `document.body` и обёртку не наследуют.
   return (
-    <NextIntlClientProvider locale={locale} messages={messages}>
-      <div className="min-h-screen flex flex-col">
-        <Navbar />
-        <div className="flex-1">{children}</div>
-        <Footer />
-      </div>
-      <Suspense fallback={null}>
-        <AnalyticsTracker locale={locale} />
-      </Suspense>
-    </NextIntlClientProvider>
+    <html
+      lang={locale}
+      dir={dir}
+      suppressHydrationWarning
+      className={`${inter.variable} ${jetbrains.variable} ${notoArabic.variable}`}
+    >
+      <body className="font-sans antialiased">
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem={false}
+          forcedTheme="dark"
+          disableTransitionOnChange
+        >
+          <NextIntlClientProvider locale={locale} messages={messages}>
+            <div className="min-h-screen flex flex-col">
+              <Navbar />
+              <div className="flex-1">{children}</div>
+              <Footer />
+            </div>
+            <Suspense fallback={null}>
+              <AnalyticsTracker locale={locale} />
+            </Suspense>
+          </NextIntlClientProvider>
+        </ThemeProvider>
+      </body>
+    </html>
   );
 }

@@ -74,7 +74,7 @@ export function CardMemberRow({
         <div className="min-w-0">
           <div className="font-medium truncate">
             {displayLabel}
-            {isSelf ? <span className="text-xs text-muted ml-2">{t("you")}</span> : null}
+            {isSelf ? <span className="text-xs text-muted ms-2">{t("you")}</span> : null}
           </div>
           {handle ? <div className="text-xs text-muted truncate">{handle}</div> : null}
         </div>

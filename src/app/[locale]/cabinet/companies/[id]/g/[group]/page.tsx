@@ -11,6 +11,7 @@ import { NOT_DELETED } from "@/lib/soft-delete";
 import { storeUnreadTotal } from "@/lib/customer-messages/read";
 import { readChatUnread } from "@/lib/company-chat/read";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
+import { DirArrow } from "@/components/dir-arrow";
 
 export const dynamic = "force-dynamic";
 
@@ -51,7 +52,7 @@ export default async function CompanyGroupPage({
       <CabinetBackButton locale={locale} />
       <div>
         <Link href={base} className="text-[12px] text-muted underline">
-          ← {company.displayName}
+          <DirArrow back /> {company.displayName}
         </Link>
         <h1 className="mt-2 flex items-center gap-2 text-[26px] font-bold tracking-[-0.03em]">
           <span>{GROUP_ICONS[group]}</span>

@@ -72,7 +72,7 @@ export function KybRow({
           <ul className="mt-2 space-y-1 text-[12px]">
             {docs.map((d, i) => (
               <li key={i}>
-                <span className="text-muted uppercase tracking-wider mr-2">{d.kind ?? "OTHER"}</span>
+                <span className="text-muted uppercase tracking-wider me-2">{d.kind ?? "OTHER"}</span>
                 <a href={d.url} target="_blank" rel="noopener noreferrer nofollow" className="text-accent underline">
                   {d.label?.trim() || d.url || "—"}
                 </a>

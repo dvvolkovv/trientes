@@ -21,7 +21,7 @@ export async function ProvenanceBadge({ entry }: { entry: ProvenanceEntry }) {
   return (
     <span
       title={title}
-      className={`inline-block ml-2 align-middle text-[10px] uppercase tracking-[0.12em] px-1.5 py-0.5 rounded border ${TONE[entry.kind]}`}
+      className={`inline-block ms-2 align-middle text-[10px] uppercase tracking-[0.12em] px-1.5 py-0.5 rounded border ${TONE[entry.kind]}`}
     >
       {t(`${entry.kind}_short`)}
     </span>

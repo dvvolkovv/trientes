@@ -6,6 +6,7 @@ import { readRetailRequest, retailMoves } from "@/lib/products/retail-price";
 import { replyOverdue } from "@/lib/products/price-modes";
 import { CabinetSectionShell } from "@/components/cabinet/section-shell";
 import { PriceRequestTools } from "@/components/product/price-request-tools";
+import { intlLocale } from "@/lib/locales";
 
 export const dynamic = "force-dynamic";
 
@@ -31,13 +32,13 @@ export default async function PriceRequestPage({
 
   const money = (value: number, currency: string) => {
     try {
-      return new Intl.NumberFormat(locale, { style: "currency", currency }).format(value);
+      return new Intl.NumberFormat(intlLocale(locale), { style: "currency", currency }).format(value);
     } catch {
       return `${value} ${currency}`;
     }
   };
   const stamp = (at: Date) =>
-    new Intl.DateTimeFormat(locale, {
+    new Intl.DateTimeFormat(intlLocale(locale), {
       day: "2-digit",
       month: "2-digit",
       hour: "2-digit",
@@ -45,7 +46,7 @@ export default async function PriceRequestPage({
       hour12: false,
     }).format(at);
   const day = (at: Date) =>
-    new Intl.DateTimeFormat(locale, { day: "2-digit", month: "2-digit", year: "numeric" }).format(at);
+    new Intl.DateTimeFormat(intlLocale(locale), { day: "2-digit", month: "2-digit", year: "numeric" }).format(at);
 
   return (
     <CabinetSectionShell

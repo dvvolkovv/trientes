@@ -10,6 +10,7 @@ import { prisma } from "@/lib/prisma";
 import { expiryState, visibleDocIds } from "@/lib/specialists/dossier";
 import { readAccessRow, readOwnDocs, recordDossierView } from "@/lib/specialists/dossier-read";
 import { specialistDisplayName } from "@/lib/specialists/read";
+import { DirArrow } from "@/components/dir-arrow";
 
 export const dynamic = "force-dynamic";
 
@@ -74,7 +75,7 @@ export default async function CompanyDossierPage({
       <CabinetBackButton locale={locale} />
       <div>
         <Link href={`${base}/dossiers`} className="text-[12px] text-muted underline">
-          ← {t("company.title")}
+          <DirArrow back /> {t("company.title")}
         </Link>
         <h1 className="mt-2 text-[26px] font-bold tracking-[-0.03em] [overflow-wrap:anywhere]">
           {specialistDisplayName(person) || person.username}

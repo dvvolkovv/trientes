@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { COUNTRIES } from "@/lib/countries";
-import { SUPPORTED_LOCALES } from "@/lib/locales";
+import { SUPPORTED_LOCALES, intlLocale } from "@/lib/locales";
 import { REQUIRABLE_MARKS } from "@/lib/country/marks";
 import { UNIT_SYSTEMS } from "@/lib/country/profile";
 import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY, ADMIN_TILE, ADMIN_TILE_CHOICE } from "@/lib/admin-ui";
@@ -98,7 +98,7 @@ export function CountryProfiles({ rows, locale }: { rows: ProfileRow[]; locale: 
               </div>
               <div className="text-[12px] text-muted">
                 {row.reviewedOn
-                  ? t("reviewedOn", { date: new Date(row.reviewedOn).toLocaleDateString(locale) })
+                  ? t("reviewedOn", { date: new Date(row.reviewedOn).toLocaleDateString(intlLocale(locale)) })
                   : t("notReviewed")}
               </div>
             </div>

@@ -22,6 +22,7 @@ const WIKI_LOCALE: Record<Locale, string> = {
   "zh-CN": "zh",
   "hr": "hr",
   "sk": "sk",
+  "ar": "ar",
 };
 
 const TTL_SECONDS = 60 * 60 * 24; // 24h

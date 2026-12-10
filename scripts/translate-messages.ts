@@ -44,6 +44,7 @@ const LANGUAGE_NAMES: Record<string, string> = {
   tr: "Turkish",
   "zh-CN": "Simplified Chinese",
   sk: "Slovak (slovenčina)",
+  ar: "Modern Standard Arabic (العربية الفصحى)",
 };
 
 /**
@@ -327,6 +328,31 @@ const GLOSSARY: Record<string, string> = {
     "sign in → prihlásenie; sign up / register → registrácia; settings → nastavenia",
     "compliance case → prípad; queue → front; checklist → kontrolný zoznam",
     "Address the user as 'vy' (2nd person plural), the register common on Slovak product UIs.",
+  ].join("\n"),
+  // Слайс FH (письмо справа налево). Арабский — первая RTL-локаль проекта, и у него
+  // две особые просьбы, которых у латинских языков нет: стрелка внутри строки
+  // («было → стало») в арабском абзаце обязана смотреть влево, а латинские слова,
+  // которые мы не переводим (тикеры, названия сетей, бренд), должны остаться
+  // латиницей — транслитерация «بتكوين» рядом с числом ничего не говорит.
+  ar: [
+    "Trientes — brand name, never translate or transliterate.",
+    "Keep Latin script for tickers, network names and brands: BTC, ETH, TAL, Taler, Polkadot, Binance.",
+    "Arrows inside a sentence mean direction of change (before → after): write them as «←» in Arabic, not «→».",
+    "Digits stay Western Arabic (0123456789) — the UI formats numbers itself; never rewrite them as ٠١٢٣.",
+    "coin → عملة; token → رمز; blockchain → بلوكشين; wallet → محفظة",
+    "exchange (trading venue) → منصة تداول; swap → مبادلة; DEX → منصة لامركزية",
+    "watchlist → قائمة المتابعة; market cap → القيمة السوقية",
+    "circulating supply → المعروض المتداول; total supply → المعروض الكلي",
+    "fee → رسوم; gas → غاز; block → كتلة; finality → النهائية",
+    "staking → ستيكينغ; validator → مُدقِّق; mining → تعدين",
+    "listing → إدراج; request → طلب; alert → تنبيه; queue → قائمة الانتظار",
+    "cabinet (user area) → حسابي; business cabinet → حساب المنشأة; account → حساب",
+    "point (physical place accepting crypto) → موقع; navigator (map of places) → المستكشف",
+    "merchant → تاجر; product passport → بطاقة المنتج; offer → عرض البيع",
+    "customer → مشتري; conversation / thread → محادثة; receipt → إيصال",
+    "specialist → أخصائي; order (service order) → طلب خدمة; class (lesson) → حصة",
+    "data export (own personal data) → تصدير بياناتك; delete account → حذف الحساب",
+    "Address the user with the plural-polite form (أنتم/حسابك) as Arabic product UIs do.",
   ].join("\n"),
 };
 

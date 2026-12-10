@@ -7,6 +7,7 @@ import { isExpertCompany } from "@/lib/products/attestation";
 import { readExpertQueue } from "@/lib/products/attestation-read";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { ExpertQueue } from "@/components/product/expert-queue";
+import { DirArrow } from "@/components/dir-arrow";
 
 export const dynamic = "force-dynamic";
 
@@ -46,7 +47,7 @@ export default async function CompanyAttestationsPage({
       <CabinetBackButton locale={locale} />
       <div>
         <Link href={`${base}/g/household`} className="text-[12px] text-muted underline">
-          ← {company.displayName}
+          <DirArrow back /> {company.displayName}
         </Link>
         <h1 className="mt-2 text-[26px] font-bold tracking-[-0.03em]">🔬 {t("title")}</h1>
         <p className="mt-1 text-sm text-muted">

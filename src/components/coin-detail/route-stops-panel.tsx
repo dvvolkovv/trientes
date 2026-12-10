@@ -144,7 +144,7 @@ export function RouteStopsPanel({
                         <button
                           type="button"
                           onClick={() => onOpen(stop.poi)}
-                          className="truncate text-[13px] font-medium text-left hover:text-accent"
+                          className="truncate text-[13px] font-medium text-start hover:text-accent"
                           title={t("open")}
                         >
                           {stop.poi.name}

@@ -8,6 +8,7 @@ import { readThread } from "@/lib/customer-messages/read";
 import { ThreadView } from "@/components/customer-messages/thread-view";
 import { BlockCustomerForm } from "@/components/customer-messages/block-customer-form";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
+import { DirArrow } from "@/components/dir-arrow";
 
 export const dynamic = "force-dynamic";
 
@@ -43,7 +44,7 @@ export default async function CompanyThreadPage({
       <CabinetBackButton locale={locale} />
       <div>
         <Link href={`${base}/inbox`} className="text-[12px] text-muted underline">
-          ← {t("inboxTitle")}
+          <DirArrow back /> {t("inboxTitle")}
         </Link>
         <h1 className="mt-2 text-[26px] font-bold tracking-[-0.03em]">{thread.customerLabel}</h1>
         {thread.blockedAt ? (

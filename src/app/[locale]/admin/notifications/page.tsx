@@ -5,6 +5,7 @@ import { checkAdmin } from "@/lib/is-admin";
 import { AdminNav } from "@/components/admin/nav";
 import { NotificationsReadMarker } from "@/components/admin/notifications-read-marker";
 import { ADMIN_BUTTON_SECONDARY, ADMIN_COLUMN } from "@/lib/admin-ui";
+import { intlLocale } from "@/lib/locales";
 
 export const dynamic = "force-dynamic";
 
@@ -26,7 +27,7 @@ export default async function AdminNotificationsPage({
   });
   const unread = rows.filter((r) => !r.readAt).length;
 
-  const time = new Intl.DateTimeFormat(locale, {
+  const time = new Intl.DateTimeFormat(intlLocale(locale), {
     day: "2-digit",
     month: "short",
     hour: "2-digit",

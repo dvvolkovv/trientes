@@ -7,6 +7,8 @@ import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { ADMIN_COLUMN } from "@/lib/admin-ui";
 import { visibleDashCards, type DashCardKey } from "@/lib/dashboard/cards";
 import { readDashboard, type DashMoney } from "@/lib/dashboard/read";
+import { DirArrow } from "@/components/dir-arrow";
+import { intlLocale } from "@/lib/locales";
 
 export const dynamic = "force-dynamic";
 
@@ -42,7 +44,7 @@ export default async function CompanyDashboardPage({
 
   const money = (rows: DashMoney[]) =>
     rows
-      .map((r) => new Intl.NumberFormat(locale, { style: "currency", currency: r.currency }).format(r.revenue))
+      .map((r) => new Intl.NumberFormat(intlLocale(locale), { style: "currency", currency: r.currency }).format(r.revenue))
       .join(" · ");
 
   const view = (key: DashCardKey): { value: number; hint: string; badge: string | null } | null => {
@@ -93,7 +95,7 @@ export default async function CompanyDashboardPage({
       <CabinetBackButton locale={locale} />
       <div>
         <Link href={base} className="text-[12px] text-muted underline">
-          ← {company.displayName}
+          <DirArrow back /> {company.displayName}
         </Link>
         <h1 className="mt-2 flex items-center gap-2 text-[26px] font-bold tracking-[-0.03em]">
           <span>📈</span>

@@ -27,7 +27,7 @@ export function KindTiles({ value, onChange }: { value: string; onChange: (kind:
             type="button"
             onClick={() => onChange(k)}
             aria-pressed={active}
-            className={`${ADMIN_TILE_CHOICE} ${active ? "border-accent" : ""} text-left`}
+            className={`${ADMIN_TILE_CHOICE} ${active ? "border-accent" : ""} text-start`}
           >
             <span className="flex items-start gap-2">
               <CardIcon name={KIND_SPECS[k].icon} className="h-5 w-5 shrink-0" />

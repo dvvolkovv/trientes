@@ -98,7 +98,7 @@ export function MiniMediaField({
             <button
               type="button"
               onClick={() => onChange({ photos: photos.filter((p) => p !== url) })}
-              className="absolute -right-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full border border-hairline bg-card text-[13px] font-bold"
+              className="absolute -end-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full border border-hairline bg-card text-[13px] font-bold"
               aria-label={t("remove", { no: i + 1 })}
             >
               ×

@@ -8,6 +8,7 @@ import { CardOffers } from "@/components/company-card/offers";
 import { useCompanyCard } from "@/components/company-card/use-company-card";
 import { safeHttpUrl } from "@/lib/safe-url";
 import { poiIdToOsmKey } from "@/lib/osm-key";
+import { DirArrow } from "@/components/dir-arrow";
 
 const SOCIAL_LABELS: Record<string, string> = {
   instagram: "Instagram",
@@ -66,7 +67,7 @@ export function PoiPaneShowcase({
           <a href={`/${locale}/companies/${poi.companyId}`} className={ROW_BTN}>
             <span aria-hidden>🏢</span>
             {t("openCompany")}
-            <span className="ml-auto text-muted">→</span>
+            <DirArrow className="ms-auto text-muted" />
           </a>
         ) : null}
       </div>
@@ -98,7 +99,7 @@ export function PoiPaneShowcase({
         <p className="text-[14px] leading-relaxed">
           {poi.description}
           {poi.descriptionTranslated ? (
-            <span className="ml-2 rounded border border-hairline px-1.5 py-0.5 align-middle text-[10px] uppercase tracking-[0.12em]">
+            <span className="ms-2 rounded border border-hairline px-1.5 py-0.5 align-middle text-[10px] uppercase tracking-[0.12em]">
               {tc("machineTranslated")}
             </span>
           ) : null}
@@ -110,28 +111,28 @@ export function PoiPaneShowcase({
           <a href={`tel:${poi.phone}`} className={ROW_BTN}>
             <span aria-hidden>📞</span>
             {t("call")}
-            <span className="num ml-auto truncate text-[12px] text-muted">{poi.phone}</span>
+            <span className="num ms-auto truncate text-[12px] text-muted">{poi.phone}</span>
           </a>
         )}
         {poi.email && (
           <a href={`mailto:${poi.email}`} className={ROW_BTN}>
             <span aria-hidden>✉️</span>
             {t("write")}
-            <span className="ml-auto truncate text-[12px] text-muted">{poi.email}</span>
+            <span className="ms-auto truncate text-[12px] text-muted">{poi.email}</span>
           </a>
         )}
         {website && (
           <a href={website} target="_blank" rel="noopener noreferrer nofollow" className={ROW_BTN}>
             <span aria-hidden>🌐</span>
             {t("openSite")}
-            <span className="ml-auto text-muted">↗</span>
+            <span className="ms-auto text-muted">↗</span>
           </a>
         )}
         {poi.layer === "fintech" && poi.slug && (
           <a href={`/${locale}/fintech/${poi.slug}`} className={ROW_BTN}>
             <span aria-hidden>🏛</span>
             {t("viewProfile")}
-            <span className="ml-auto text-muted">→</span>
+            <DirArrow className="ms-auto text-muted" />
           </a>
         )}
       </section>

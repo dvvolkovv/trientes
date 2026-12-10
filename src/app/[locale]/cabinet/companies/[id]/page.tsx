@@ -32,6 +32,7 @@ import { LeaveCompanyButton } from "@/components/cabinet/leave-company";
 import { buildCompanyCard } from "@/lib/company-card/view";
 import { AdBanner } from "@/components/company-card/ad-banner";
 import { PayLinkCardBlock } from "@/components/business/pay-link-card-block";
+import { DirArrow } from "@/components/dir-arrow";
 
 export const dynamic = "force-dynamic";
 
@@ -306,7 +307,7 @@ export default async function CompanyManagementPage({
           {kybOpen ? (
             <section className="space-y-3">
               <Link href={base} className="text-[12px] text-muted underline">
-                ← {t("backToCard")}
+                <DirArrow back /> {t("backToCard")}
               </Link>
               <KybSection
                 companyId={company.id}

@@ -80,7 +80,7 @@ export default async function ForProjectsPage({
                 {inbox}
               </a>
             </p>
-            <ul className="mb-3 flex list-disc flex-col gap-1 pl-5">
+            <ul className="mb-3 flex list-disc flex-col gap-1 ps-5">
               <li>{t("claim.rule1")}</li>
               <li>{t("claim.rule2")}</li>
               <li>{t("claim.rule3")}</li>
@@ -90,7 +90,7 @@ export default async function ForProjectsPage({
         ) : null}
 
         <Card title={t("weRead.title")}>
-          <ul className="flex list-disc flex-col gap-1 pl-5">
+          <ul className="flex list-disc flex-col gap-1 ps-5">
             <li>{t("weRead.prices")}</li>
             <li>{t("weRead.chain")}</li>
             <li>{t("weRead.fee")}</li>

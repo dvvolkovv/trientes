@@ -8,6 +8,7 @@ import { WebhooksPanel } from "@/components/automation/webhooks-panel";
 import { readConditionOptions, readEvents, readRuleTargets, readRules, readWebhooks } from "@/lib/automation/read";
 import { automationKeyConfigured } from "@/lib/automation/secret";
 import { RULE_FIRES_PER_DAY } from "@/lib/automation/rules";
+import { intlLocale } from "@/lib/locales";
 
 export const dynamic = "force-dynamic";
 
@@ -43,7 +44,7 @@ export default async function CompanyAutomationPage({
   ]);
 
   const when = (at: Date) =>
-    new Intl.DateTimeFormat(locale, { dateStyle: "short", timeStyle: "short" }).format(at);
+    new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: "short", timeStyle: "short" }).format(at);
 
   return (
     <main className="mx-auto w-full max-w-[900px] overflow-x-clip px-4 py-8 md:px-6">

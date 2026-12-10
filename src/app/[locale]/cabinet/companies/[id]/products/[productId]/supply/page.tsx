@@ -177,12 +177,12 @@ export default async function PassportSupplyPage({
                   {o.counterpartName}
                 </Link>
                 {o.unread > 0 ? (
-                  <span className="ml-2 rounded-full bg-accent px-2 py-0.5 text-[10.5px] font-bold text-accent-foreground">
+                  <span className="ms-2 rounded-full bg-accent px-2 py-0.5 text-[10.5px] font-bold text-accent-foreground">
                     🔔 {o.unread}
                   </span>
                 ) : null}
                 {o.changesProposed ? (
-                  <span className="ml-2 rounded-full border border-hairline px-2 py-0.5 text-[10.5px]">
+                  <span className="ms-2 rounded-full border border-hairline px-2 py-0.5 text-[10.5px]">
                     {t("changesWaiting")}
                   </span>
                 ) : null}

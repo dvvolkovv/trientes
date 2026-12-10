@@ -53,7 +53,7 @@ export function CreateGeoAlertForm() {
         <button
           type="submit"
           disabled={pending || cc.length !== 2}
-          className="ml-auto px-3 py-1.5 rounded-md bg-accent text-accent-foreground text-sm font-medium disabled:opacity-50"
+          className="ms-auto px-3 py-1.5 rounded-md bg-accent text-accent-foreground text-sm font-medium disabled:opacity-50"
         >
           {pending ? t("submitting") : t("submit")}
         </button>

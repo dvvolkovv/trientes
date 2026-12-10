@@ -71,7 +71,7 @@ export function GlobalSearch() {
         className="w-full bg-bg-tint border border-hairline rounded-md px-3 py-1.5 text-[13px] placeholder:text-muted/60 focus:outline-none focus:border-accent"
       />
       {open && q.trim().length >= 2 && (
-        <div className="absolute top-full left-0 right-0 mt-1 bg-card border border-hairline rounded-md shadow-lg overflow-hidden z-50 max-h-[60vh] overflow-y-auto">
+        <div className="absolute top-full start-0 end-0 mt-1 bg-card border border-hairline rounded-md shadow-lg overflow-hidden z-50 max-h-[60vh] overflow-y-auto">
           {loading && hits.length === 0 ? (
             <div className="px-3 py-3 text-[12px] text-muted">{t("searching")}</div>
           ) : hits.length === 0 ? (

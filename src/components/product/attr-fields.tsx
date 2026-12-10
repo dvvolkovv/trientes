@@ -137,7 +137,7 @@ export function AttrFields({
               <button
                 type="button"
                 onClick={() => onChange(attributes.filter((x) => x.key !== a.key))}
-                className="ml-auto h-12 px-3 rounded-md border border-hairline"
+                className="ms-auto h-12 px-3 rounded-md border border-hairline"
                 aria-label={t("attrRemove")}
               >
                 ✕

@@ -3,6 +3,7 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { PUBLIC_COMPANY } from "@/lib/company-visibility";
+import { DirArrow } from "@/components/dir-arrow";
 
 export const dynamic = "force-dynamic";
 
@@ -128,7 +129,7 @@ export default async function OnlineServicesDirectory({
                 {r.website ? (
                   <a href={r.website} target="_blank" rel="noopener noreferrer nofollow"
                     className="text-accent hover:underline">
-                    {t("visit")} →
+                    {t("visit")} <DirArrow />
                   </a>
                 ) : null}
               </div>
@@ -141,12 +142,12 @@ export default async function OnlineServicesDirectory({
         <nav className="flex items-center justify-center gap-2 mt-10 text-sm">
           {page > 1 ? (
             <Link href={withParam(sp, "page", String(page - 1), locale)}
-              className="px-3 py-1.5 rounded-md border border-hairline">←</Link>
+              className="px-3 py-1.5 rounded-md border border-hairline"><DirArrow back /></Link>
           ) : null}
           <span className="text-muted">{t("pageOf", { page, pages })}</span>
           {page < pages ? (
             <Link href={withParam(sp, "page", String(page + 1), locale)}
-              className="px-3 py-1.5 rounded-md border border-hairline">→</Link>
+              className="px-3 py-1.5 rounded-md border border-hairline"><DirArrow /></Link>
           ) : null}
         </nav>
       ) : null}

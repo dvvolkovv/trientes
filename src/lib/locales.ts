@@ -11,6 +11,7 @@ export const SUPPORTED_LOCALES = [
   "tr",
   "hr",
   "sk",
+  "ar",
 ] as const;
 
 export type Locale = (typeof SUPPORTED_LOCALES)[number];
@@ -30,7 +31,38 @@ export const LOCALE_LABELS: Record<Locale, string> = {
   tr: "Türkçe",
   hr: "Hrvatski",
   sk: "Slovenčina",
+  ar: "العربية",
 };
+
+/**
+ * Языки с письмом справа налево (ТЗ 21).
+ *
+ * Направление — свойство языка, а не настройка человека: переключателя «писать справа
+ * налево» нет и быть не должно. Список живёт рядом с локалями по той же причине, что и
+ * голоса: своя копия списка в коде уже однажды отставала на язык (уборка AU).
+ */
+export const RTL_LOCALES: readonly Locale[] = ["ar"];
+
+export type TextDir = "ltr" | "rtl";
+
+/** Направление письма страницы. Незнакомое значение читается как `ltr`. */
+export function localeDir(locale: string): TextDir {
+  return (RTL_LOCALES as readonly string[]).includes(locale) ? "rtl" : "ltr";
+}
+
+/**
+ * Локаль для `Intl`: та же, но с латинскими цифрами там, где язык по умолчанию даёт
+ * свои.
+ *
+ * `Intl` для арабского отдаёт арабо-индийские цифры (`٠١٢٣`), и это верная арабская
+ * типографика — но у нас цены и количества набраны классом `.num` шрифтом JetBrains
+ * Mono, у которого таких глифов нет вовсе: цифры поехали бы запасным шрифтом, а
+ * табличное выравнивание сломалось. Плюс эти числа сравнивают и копируют. Поэтому
+ * просим `-u-nu-latn`; календарь остаётся григорианским.
+ */
+export function intlLocale(locale: string): string {
+  return locale === "ar" ? "ar-u-nu-latn" : locale;
+}
 
 /**
  * Язык голосовых подсказок навигатора.
@@ -54,6 +86,7 @@ export const SPEECH_LANG: Record<Locale, string> = {
   tr: "tr-TR",
   hr: "hr-HR",
   sk: "sk-SK",
+  ar: "ar-SA",
 };
 
 export function speechLang(locale: string): string {

@@ -80,12 +80,12 @@ function SlotInput({ value, onChange, placeholder }: { value: string; onChange: 
         className="w-44 bg-card border border-hairline rounded-md px-3 py-2 text-[13px]"
       />
       {open && hits.length > 0 && (
-        <ul className="absolute top-full left-0 right-0 mt-1 bg-card border border-hairline rounded-md shadow-lg z-50 max-h-60 overflow-y-auto">
+        <ul className="absolute top-full start-0 end-0 mt-1 bg-card border border-hairline rounded-md shadow-lg z-50 max-h-60 overflow-y-auto">
           {hits.map((h) => (
             <li key={h.id}>
               <button type="button"
                 onClick={() => { onChange(h.id); setOpen(false); }}
-                className="w-full text-left flex items-center gap-2 px-3 py-2 text-[13px] hover:bg-bg-tint">
+                className="w-full text-start flex items-center gap-2 px-3 py-2 text-[13px] hover:bg-bg-tint">
                 {h.logoUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={h.logoUrl} alt="" className="h-5 w-5 rounded-full" />

@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { AdBanner } from "@/components/company-card/ad-banner";
 import type { CardAd } from "@/lib/company-card/view";
 import type { AdDiffRow } from "@/lib/ads/moderation";
+import { DirArrow } from "@/components/dir-arrow";
 
 /**
  * Материал в деле (слайс CC): модератор смотрит **тот же баннер**, что увидит
@@ -42,7 +43,7 @@ export async function CaseAd({
                 </dt>
                 <dd className="mt-0.5 break-words text-[12.5px]">
                   <span className="text-muted line-through">{row.from}</span>
-                  <span className="mx-1.5 text-muted">→</span>
+                  <DirArrow className="mx-1.5 text-muted" />
                   <span className="font-semibold">{row.to}</span>
                 </dd>
               </div>

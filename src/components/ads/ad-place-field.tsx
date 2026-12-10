@@ -371,7 +371,7 @@ export function AdPlaceField({
               <button
                 type="button"
                 onClick={() => takeSuggestion(s)}
-                className="flex min-h-[48px] w-full flex-col justify-center rounded-[12px] border border-hairline bg-card px-3 py-2 text-left hover:border-accent"
+                className="flex min-h-[48px] w-full flex-col justify-center rounded-[12px] border border-hairline bg-card px-3 py-2 text-start hover:border-accent"
               >
                 <span className="text-[13px] font-semibold leading-tight">{s.title ?? s.label}</span>
                 {s.subtitle ? <span className="text-[11.5px] leading-tight text-muted">{s.subtitle}</span> : null}
@@ -399,7 +399,7 @@ export function AdPlaceField({
                   on ? "border-accent bg-accent/12 text-foreground" : "border-hairline bg-card text-muted"
                 }`}
               >
-                <span aria-hidden className="mr-1.5">{m.emoji}</span>
+                <span aria-hidden className="me-1.5">{m.emoji}</span>
                 {t(`payment.${m.key}`)}
               </button>
             );

@@ -8,6 +8,7 @@ import { createInvite, revokeInvite } from "@/app/actions/company-invites";
 import { buildInviteUrl } from "@/lib/company-invites";
 import { ShareButton } from "@/components/share-button";
 import { QrButton } from "@/components/qr-button";
+import { intlLocale } from "@/lib/locales";
 
 /** Действие в строке ссылки — кнопка под палец, а не подчёркнутое слово. */
 const ROW_BTN =
@@ -54,7 +55,7 @@ export function InviteLinks({
   function shareFor(inv: InviteListItem) {
     return {
       title: t("shareTitle"),
-      text: t("shareText", { date: new Date(inv.expiresAt).toLocaleDateString(locale) }),
+      text: t("shareText", { date: new Date(inv.expiresAt).toLocaleDateString(intlLocale(locale)) }),
       url: urlFor(inv.token),
     };
   }
@@ -120,7 +121,7 @@ export function InviteLinks({
                 {urlFor(inv.token)}
               </code>
               <span className="text-muted whitespace-nowrap">
-                {t("expires", { date: new Date(inv.expiresAt).toLocaleDateString(locale) })}
+                {t("expires", { date: new Date(inv.expiresAt).toLocaleDateString(intlLocale(locale)) })}
               </span>
               <button
                 type="button"

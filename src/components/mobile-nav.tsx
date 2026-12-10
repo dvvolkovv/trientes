@@ -43,7 +43,7 @@ export function MobileNav({ children }: { children: React.ReactNode }) {
         aria-hidden
       />
       <div
-        className="min-[1800px]:hidden fixed left-0 top-0 h-dvh w-80 max-w-[85vw] bg-bg-tint border-r border-hairline z-50 p-6 overflow-y-auto flex flex-col"
+        className="min-[1800px]:hidden fixed start-0 top-0 h-dvh w-80 max-w-[85vw] bg-bg-tint border-e border-hairline z-50 p-6 overflow-y-auto flex flex-col"
         role="dialog"
         aria-modal="true"
         style={{
@@ -54,7 +54,7 @@ export function MobileNav({ children }: { children: React.ReactNode }) {
           type="button"
           onClick={() => setOpen(false)}
           aria-label={t("closeMenu")}
-          className="absolute top-4 right-4 inline-flex items-center justify-center w-9 h-9 rounded-md text-muted hover:text-foreground hover:bg-card-alt transition-colors"
+          className="absolute top-4 end-4 inline-flex items-center justify-center w-9 h-9 rounded-md text-muted hover:text-foreground hover:bg-card-alt transition-colors"
         >
           <svg
             width="20"

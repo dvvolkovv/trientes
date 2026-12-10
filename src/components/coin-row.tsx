@@ -76,24 +76,24 @@ export function CoinRow({
         </Link>
       </td>
       <td
-        className="num text-right text-[15px] font-medium px-5 py-5"
+        className="num text-end text-[15px] font-medium px-5 py-5"
         data-live-price={row.id}
       >
         {rates
           ? formatPriceInCurrency(row.priceUsd, currency, ratesOrEmpty)
           : `$${row.priceUsd.toFixed(2)}`}
       </td>
-      <td className={`num text-right text-[13px] px-5 py-5 ${pctClass(row.pctChange1h)}`}>
+      <td className={`num text-end text-[13px] px-5 py-5 ${pctClass(row.pctChange1h)}`}>
         {formatPercent(row.pctChange1h)}
       </td>
-      <td className={`num text-right text-[13px] px-5 py-5 ${pctClass(row.pctChange24h)}`}>
+      <td className={`num text-end text-[13px] px-5 py-5 ${pctClass(row.pctChange24h)}`}>
         {formatPercent(row.pctChange24h)}
       </td>
-      <td className={`num text-right text-[13px] px-5 py-5 ${pctClass(row.pctChange7d)}`}>
+      <td className={`num text-end text-[13px] px-5 py-5 ${pctClass(row.pctChange7d)}`}>
         {formatPercent(row.pctChange7d)}
       </td>
       {/* Вместо капитализации — оборот в монетах, если капитализации нет. */}
-      <td className="num text-right text-[13px] px-5 py-5 text-muted">
+      <td className="num text-end text-[13px] px-5 py-5 text-muted">
         {row.marketCapUsd !== null
           ? rates
             ? formatCompactInCurrency(row.marketCapUsd, currency, ratesOrEmpty)
@@ -106,7 +106,7 @@ export function CoinRow({
               </span>
             : "—"}
       </td>
-      <td className="num text-right text-[13px] px-5 py-5 text-muted">
+      <td className="num text-end text-[13px] px-5 py-5 text-muted">
         {rates
           ? formatCompactInCurrency(row.volume24hUsd, currency, ratesOrEmpty)
           : `$${(row.volume24hUsd / 1e9).toFixed(2)}B`}

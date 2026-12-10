@@ -68,7 +68,7 @@ export function CoinRevisionRow({ revision }: { revision: AdminRevision }) {
             })}
           </span>
         ) : null}
-        <span className="text-[11px] text-muted ml-auto">
+        <span className="text-[11px] text-muted ms-auto">
           {revision.createdAt.slice(0, 16).replace("T", " ")}
         </span>
       </div>

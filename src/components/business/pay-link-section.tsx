@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { ADMIN_BUTTON } from "@/lib/admin-ui";
+import { intlLocale } from "@/lib/locales";
 import {
   cancelPayLinkChange,
   checkPayLink,
@@ -76,7 +77,7 @@ export function PayLinkSection({
   const [busy, start] = useTransition();
 
   const when = (iso: string) =>
-    new Intl.DateTimeFormat(locale, { dateStyle: "short", timeStyle: "short" }).format(new Date(iso));
+    new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: "short", timeStyle: "short" }).format(new Date(iso));
 
   // Единица суммы: `$` при `usd`, символ монеты при `coin`. Пустая сумма — «сумму
   // выбирает покупатель»: это не ноль и не «любая», а выбор на стороне покупателя.

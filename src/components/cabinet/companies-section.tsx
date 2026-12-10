@@ -91,7 +91,7 @@ export async function CompaniesSection({ locale, cardParam }: { locale: string; 
                 // Значок непрочитанного нужен раньше, чем внутри предприятия:
                 // владелец двух магазинов иначе не знает, в какой заходить. Считаются
                 // и покупатели, и комплайнс — но каждое тому, кто вправе их прочесть.
-                <span className="absolute right-2 top-2 rounded-full bg-accent/15 px-1.5 py-0.5 text-[10px] text-accent">
+                <span className="absolute end-2 top-2 rounded-full bg-accent/15 px-1.5 py-0.5 text-[10px] text-accent">
                   🔔 {s.unread}
                 </span>
               ) : null}

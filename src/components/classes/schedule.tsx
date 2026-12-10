@@ -9,6 +9,7 @@ import { BookSlotButton } from "@/components/classes/book-button";
 import { WaitlistButton } from "@/components/classes/waitlist-button";
 import { WaitlistEntryActions } from "@/components/classes/waitlist-entry";
 import { readUsablePassesForProduct } from "@/lib/passes/read";
+import { intlLocale } from "@/lib/locales";
 
 /**
  * Раздел «Расписание и запись» на паспорте занятия (слайс DI, ТЗ WPP 11).
@@ -21,7 +22,7 @@ import { readUsablePassesForProduct } from "@/lib/passes/read";
 /** Час удержания и час «бесплатно до» — в поясе занятия: оно происходит там (разбор BN). */
 function freeUntilLabel(at: Date | null, timezone: string, locale: string): string {
   if (!at) return "—";
-  const fmt = new Intl.DateTimeFormat(locale, {
+  const fmt = new Intl.DateTimeFormat(intlLocale(locale), {
     timeZone: timezone,
     day: "2-digit",
     month: "2-digit",

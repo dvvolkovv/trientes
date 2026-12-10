@@ -65,10 +65,10 @@ export async function ExchangeCardPairs({
           <table className="w-full text-[13px]">
             <thead>
               <tr className="text-muted text-[11px] uppercase tracking-[0.14em] border-b border-hairline">
-                <th className="text-left px-4 py-3 font-medium">{t("pairs.columns.pair")}</th>
-                <th className="text-right px-4 py-3 font-medium">{t("pairs.columns.price")}</th>
-                <th className="text-right px-4 py-3 font-medium">{t("pairs.columns.volume24h")}</th>
-                <th className="text-right px-4 py-3 font-medium hidden sm:table-cell">{t("pairs.columns.share")}</th>
+                <th className="text-start px-4 py-3 font-medium">{t("pairs.columns.pair")}</th>
+                <th className="text-end px-4 py-3 font-medium">{t("pairs.columns.price")}</th>
+                <th className="text-end px-4 py-3 font-medium">{t("pairs.columns.volume24h")}</th>
+                <th className="text-end px-4 py-3 font-medium hidden sm:table-cell">{t("pairs.columns.share")}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-hairline">
@@ -105,9 +105,9 @@ export async function ExchangeCardPairs({
                         pairLabel
                       )}
                     </td>
-                    <td className="px-4 py-3 text-right num">{fmtPrice(m.priceUsd)}</td>
-                    <td className="px-4 py-3 text-right num">{fmtUsd(m.volumeUsd24h)}</td>
-                    <td className="px-4 py-3 text-right num text-muted hidden sm:table-cell">
+                    <td className="px-4 py-3 text-end num">{fmtPrice(m.priceUsd)}</td>
+                    <td className="px-4 py-3 text-end num">{fmtUsd(m.volumeUsd24h)}</td>
+                    <td className="px-4 py-3 text-end num text-muted hidden sm:table-cell">
                       {m.volumeSharePct !== null ? `${m.volumeSharePct.toFixed(2)}%` : "—"}
                     </td>
                   </tr>

@@ -80,7 +80,7 @@ export function PolicyManager({
         {rows.map((row) => {
           const settings = readSettings(row.settings);
           return (
-            <div key={row.id} className={`${ADMIN_TILE} text-left`}>
+            <div key={row.id} className={`${ADMIN_TILE} text-start`}>
               <div className="flex flex-wrap items-baseline gap-2">
                 <span className="text-[15px] font-semibold">{row.name}</span>
                 {row.isDefault ? (
@@ -156,7 +156,7 @@ export function PolicyManager({
             <button
               key={key}
               type="button"
-              className={`${ADMIN_TILE_CHOICE} text-left`}
+              className={`${ADMIN_TILE_CHOICE} text-start`}
               onClick={() => setEditing(blank(t(`preset.${key}.name`), PRESET_SETTINGS[key]))}
             >
               <span className="text-[14px] font-semibold">{t(`preset.${key}.name`)}</span>

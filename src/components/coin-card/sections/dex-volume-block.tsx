@@ -94,7 +94,7 @@ export async function DexVolumeBlock({
                   <span className="block text-[11px] text-muted">{t("via", { coin: r.via })}</span>
                 )}
               </span>
-              <span className="shrink-0 text-right">
+              <span className="shrink-0 text-end">
                 <span className="num text-sm block">{amount(r.coinVolume)}</span>
                 {r.volumeUsd != null && (
                   <span className="num text-[11px] text-muted block">

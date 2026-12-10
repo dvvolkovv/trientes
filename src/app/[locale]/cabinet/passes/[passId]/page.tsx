@@ -7,6 +7,7 @@ import { readHolderPass } from "@/lib/passes/read";
 import { PassCardBlock } from "@/components/passes/pass-card-block";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { ADMIN_COLUMN } from "@/lib/admin-ui";
+import { intlLocale } from "@/lib/locales";
 
 export const dynamic = "force-dynamic";
 
@@ -64,7 +65,7 @@ export default async function MyPassPage({
             {live.map((v) => (
               <li key={v.id} className="rounded-[18px] border border-hairline bg-card p-3">
                 <span className="num block text-[13px] font-semibold">
-                  {new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }).format(v.at)}
+                  {new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: "medium", timeStyle: "short" }).format(v.at)}
                 </span>
                 <span className="block text-[12px] text-muted">
                   {v.slotProductName ?? t("history.atDoor")}

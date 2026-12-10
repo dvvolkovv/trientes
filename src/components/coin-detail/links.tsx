@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { DirArrow } from "@/components/dir-arrow";
 
 type LinkRow = { label: string; href: string | null };
 
@@ -43,7 +44,7 @@ export async function CoinLinks({ coin }: {
             className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm rounded-md bg-card border border-hairline text-foreground hover:bg-card-alt hover:border-muted transition-colors"
           >
             <span>{l.label}</span>
-            <span aria-hidden>→</span>
+            <DirArrow />
           </a>
         ))}
       </div>

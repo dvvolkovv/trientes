@@ -97,10 +97,10 @@ export async function MarketsTable({
           <table className="w-full">
             <thead>
               <tr className="text-[11px] uppercase tracking-[0.18em] text-muted border-b border-hairline">
-                <th className="text-left font-medium px-5 py-4">{t("exchange")}</th>
-                <th className="text-left font-medium px-5 py-4">{t("pair")}</th>
-                <th className="text-right font-medium px-5 py-4">{t("price")}</th>
-                <th className="text-right font-medium px-5 py-4">{t("volume")}</th>
+                <th className="text-start font-medium px-5 py-4">{t("exchange")}</th>
+                <th className="text-start font-medium px-5 py-4">{t("pair")}</th>
+                <th className="text-end font-medium px-5 py-4">{t("price")}</th>
+                <th className="text-end font-medium px-5 py-4">{t("volume")}</th>
               </tr>
             </thead>
             <tbody>
@@ -115,8 +115,8 @@ export async function MarketsTable({
                   <td className="px-5 py-4 text-muted">
                     {tk.base}/{tk.target}
                   </td>
-                  <td className="num text-right px-5 py-4">{fmtP(tk.priceUsd)}</td>
-                  <td className="num text-right px-5 py-4 text-muted">
+                  <td className="num text-end px-5 py-4">{fmtP(tk.priceUsd)}</td>
+                  <td className="num text-end px-5 py-4 text-muted">
                     {fmtV(tk.volumeUsd)}
                   </td>
                 </tr>
@@ -143,13 +143,13 @@ export async function MarketsTable({
               <span className="text-muted uppercase tracking-wider text-[11px]">
                 {t("price")}
               </span>
-              <span className="num text-right">{fmtP(tk.priceUsd)}</span>
+              <span className="num text-end">{fmtP(tk.priceUsd)}</span>
             </div>
             <div className="flex items-center justify-between text-[13px] mt-1">
               <span className="text-muted uppercase tracking-wider text-[11px]">
                 {t("volume")}
               </span>
-              <span className="num text-right text-muted">
+              <span className="num text-end text-muted">
                 {fmtV(tk.volumeUsd)}
               </span>
             </div>

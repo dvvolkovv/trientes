@@ -15,6 +15,7 @@ import { WHOLESALE_SCOPES } from "@/lib/products/wholesale";
 import { OFFER_CURRENCIES, OFFER_UNITS } from "@/lib/products/offers-rules";
 import { ADMIN_BUTTON, ADMIN_BUTTON_DANGER, ADMIN_BUTTON_SECONDARY, ADMIN_TILE_CHOICE } from "@/lib/admin-ui";
 import { PriceRequestCard, type RequestCard } from "@/components/product/price-request-card";
+import { intlLocale } from "@/lib/locales";
 
 export type PriceRowCard = {
   id: string;
@@ -65,7 +66,7 @@ export function WholesaleManager({
   const tu = useTranslations("offers.units");
   const locale = useLocale();
   const router = useRouter();
-  const fmt = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString(locale) : "—");
+  const fmt = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString(intlLocale(locale)) : "—");
   // Имя страны — на языке страницы: английское «Switzerland» рядом с русским текстом это
   // одна вещь двумя словами (болезнь BQ, поймана живым прогоном EI).
   const regions = useMemo(() => {

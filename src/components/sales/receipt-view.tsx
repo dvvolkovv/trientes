@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import type { Receipt } from "@/lib/sales/read";
+import { intlLocale } from "@/lib/locales";
 
 /**
  * Вид чека — один на три поверхности: касса продавца, страница по ссылке и свои чеки
@@ -25,9 +26,9 @@ export function ReceiptView({
   // списка разошлась бы с первыми двумя (болезнь списка локалей, уборка AU).
   const unit = useTranslations("offers.units");
   const money = (value: number) =>
-    new Intl.NumberFormat(locale, { style: "currency", currency: receipt.currency }).format(value);
-  const qty = (value: number) => new Intl.NumberFormat(locale, { maximumFractionDigits: 3 }).format(value);
-  const when = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }).format(
+    new Intl.NumberFormat(intlLocale(locale), { style: "currency", currency: receipt.currency }).format(value);
+  const qty = (value: number) => new Intl.NumberFormat(intlLocale(locale), { maximumFractionDigits: 3 }).format(value);
+  const when = new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: "medium", timeStyle: "short" }).format(
     receipt.createdAt,
   );
 
@@ -90,12 +91,12 @@ export function ReceiptView({
                   <span className="block text-[11.5px] text-muted">
                     {t("lotLine", { code: line.lotCode })}
                     {line.lotExpiresAt
-                      ? ` · ${t("lotExpires", { date: line.lotExpiresAt.toLocaleDateString(locale) })}`
+                      ? ` · ${t("lotExpires", { date: line.lotExpiresAt.toLocaleDateString(intlLocale(locale)) })}`
                       : ""}
                   </span>
                 ) : null}
               </div>
-              <div className="shrink-0 text-right">
+              <div className="shrink-0 text-end">
                 <span className="block num">{money(sum)}</span>
                 {line.taxPercent !== null ? (
                   <span className="block text-[11px] text-muted num">

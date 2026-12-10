@@ -60,19 +60,19 @@ export default async function AdminCoinsPage({
         <table className="w-full">
           <thead>
             <tr className="border-b border-hairline">
-              <th className="text-left text-[11px] uppercase tracking-[0.18em] text-muted font-medium px-5 py-4">
+              <th className="text-start text-[11px] uppercase tracking-[0.18em] text-muted font-medium px-5 py-4">
                 #
               </th>
-              <th className="text-left text-[11px] uppercase tracking-[0.18em] text-muted font-medium px-5 py-4">
+              <th className="text-start text-[11px] uppercase tracking-[0.18em] text-muted font-medium px-5 py-4">
                 {t("coins.name")}
               </th>
-              <th className="text-left text-[11px] uppercase tracking-[0.18em] text-muted font-medium px-5 py-4">
+              <th className="text-start text-[11px] uppercase tracking-[0.18em] text-muted font-medium px-5 py-4">
                 {t("coins.source")}
               </th>
-              <th className="text-left text-[11px] uppercase tracking-[0.18em] text-muted font-medium px-5 py-4">
+              <th className="text-start text-[11px] uppercase tracking-[0.18em] text-muted font-medium px-5 py-4">
                 {t("coins.metadata")}
               </th>
-              <th className="text-right text-[11px] uppercase tracking-[0.18em] text-muted font-medium px-5 py-4">
+              <th className="text-end text-[11px] uppercase tracking-[0.18em] text-muted font-medium px-5 py-4">
                 {t("coins.status")}
               </th>
             </tr>
@@ -120,7 +120,7 @@ export default async function AdminCoinsPage({
                     ? c.metadataFetchedAt.toISOString().slice(0, 10)
                     : "—"}
                 </td>
-                <td className="px-5 py-4 text-right">
+                <td className="px-5 py-4 text-end">
                   <CoinActiveToggle coinId={c.id} initialActive={c.isActive} />
                 </td>
               </tr>

@@ -3,6 +3,7 @@ import { auth } from "@/auth";
 import { LessonPlayer } from "@/components/course/lesson-player";
 import { readLessons, readViewerAccess } from "@/lib/courses/read";
 import { courseDuration } from "@/lib/courses/rules";
+import { intlLocale } from "@/lib/locales";
 
 /**
  * Уроки курса на карточке покупателя (слайс EC, ТЗ — «превью-урок бесплатно», «число
@@ -24,7 +25,7 @@ export async function CourseSection({ productId, locale }: { productId: string; 
   const live = access?.state === "live";
 
   const until = access?.expiresAt
-    ? new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" }).format(access.expiresAt)
+    ? new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: "medium", timeZone: "UTC" }).format(access.expiresAt)
     : null;
 
   return (

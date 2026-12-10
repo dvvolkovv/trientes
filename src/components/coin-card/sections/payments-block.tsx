@@ -147,7 +147,7 @@ export async function PaymentsBlock({
               <dd className="text-[14px] num">
                 {r.value}
                 <ProvenanceBadge entry={getProvenance(provenance, r.path)} />
-                {r.aside && <span className="text-muted text-xs ml-2">{r.aside}</span>}
+                {r.aside && <span className="text-muted text-xs ms-2">{r.aside}</span>}
               </dd>
             </div>
           ))}

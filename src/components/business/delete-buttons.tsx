@@ -22,7 +22,7 @@ export function DeletePointButton({ pointId, canDeleteOutright }: { pointId: str
   const router = useRouter();
 
   return (
-    <div className="text-right">
+    <div className="text-end">
       <button
         type="button"
         disabled={pending}

@@ -69,7 +69,7 @@ describe("claimsSwipe", () => {
 });
 
 describe("settlePage", () => {
-  const base = { pages: PHONE, page: "card" as PoiPage, width: 400, velocity: 0 };
+  const base = { pages: PHONE, page: "card" as PoiPage, width: 400, velocity: 0, dir: "ltr" as const };
 
   it("snaps back when the drag is too short and slow", () => {
     expect(settlePage({ ...base, dx: -40 })).toBe("card");
@@ -92,16 +92,31 @@ describe("settlePage", () => {
   it("knows nothing of the map page on desktop", () => {
     expect(settlePage({ ...base, pages: ["card", "showcase"], page: "card", dx: 200 })).toBe("card");
   });
+
+  it("слушается направления письма: в арабском палец влево ведёт назад", () => {
+    // Слайс FH. Логические отступы переворачивает Tailwind, а жест — нет: страницы
+    // в правом письме идут от правого края, и прежний знак увёл бы человека не туда.
+    expect(settlePage({ ...base, dx: -140, dir: "rtl" })).toBe("map");
+    expect(settlePage({ ...base, dx: 140, dir: "rtl" })).toBe("showcase");
+    expect(settlePage({ ...base, page: "map", dx: -200, dir: "rtl" })).toBe("map");
+  });
 });
 
 describe("dragOffset", () => {
   it("follows the finger inside the deck", () => {
-    expect(dragOffset({ pages: PHONE, page: "card", dx: -50, width: 400 })).toBe(-450);
+    expect(dragOffset({ pages: PHONE, page: "card", dx: -50, width: 400, dir: "ltr" })).toBe(-450);
   });
 
   it("resists past the first page instead of tearing off", () => {
-    const offset = dragOffset({ pages: PHONE, page: "map", dx: 100, width: 400 });
+    const offset = dragOffset({ pages: PHONE, page: "map", dx: 100, width: 400, dir: "ltr" });
     expect(offset).toBeGreaterThan(0);
     expect(offset).toBeLessThan(100);
+  });
+
+  it("в правом письме дорожка едет в другую сторону, и упор — у другого края", () => {
+    expect(dragOffset({ pages: PHONE, page: "card", dx: -50, width: 400, dir: "rtl" })).toBe(350);
+    const resisted = dragOffset({ pages: PHONE, page: "map", dx: -100, width: 400, dir: "rtl" });
+    expect(resisted).toBeLessThan(0);
+    expect(resisted).toBeGreaterThan(-100);
   });
 });

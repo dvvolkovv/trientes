@@ -273,7 +273,7 @@ export function SpecialistProfileForm({
           ))}
           {DAY_KEYS.map((day) => (
             <div key={day} className="contents">
-              <span className="flex min-h-11 items-center pr-1 text-[12px] font-semibold text-muted-strong">
+              <span className="flex min-h-11 items-center pe-1 text-[12px] font-semibold text-muted-strong">
                 {ts(`dayShort.${day}`)}
               </span>
               {SLOT_KEYS.map((slot, i) => {

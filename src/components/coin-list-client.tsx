@@ -37,7 +37,7 @@ function SortHeader({
 }) {
   const isActive = currentKey === field;
   const arrow = isActive ? (currentDir === "asc" ? " ▲" : " ▼") : "";
-  const alignCls = align === "right" ? "text-right" : "text-left";
+  const alignCls = align === "right" ? "text-end" : "text-start";
   return (
     <th
       className={`${alignCls} font-medium px-5 py-4 cursor-pointer select-none hover:text-foreground transition-colors`}
@@ -121,7 +121,7 @@ export function CoinListClient({
                 onSort={toggleSort}
                 align="left"
               />
-              <th className="text-left font-medium px-5 py-4">{t("name")}</th>
+              <th className="text-start font-medium px-5 py-4">{t("name")}</th>
               <SortHeader
                 label={t("price")}
                 field="price"
@@ -129,7 +129,7 @@ export function CoinListClient({
                 currentDir={sortDir}
                 onSort={toggleSort}
               />
-              <th className="text-right font-medium px-5 py-4">{t("change1h")}</th>
+              <th className="text-end font-medium px-5 py-4">{t("change1h")}</th>
               <SortHeader
                 label={t("change24h")}
                 field="pctChange24h"
@@ -137,7 +137,7 @@ export function CoinListClient({
                 currentDir={sortDir}
                 onSort={toggleSort}
               />
-              <th className="text-right font-medium px-5 py-4">{t("change7d")}</th>
+              <th className="text-end font-medium px-5 py-4">{t("change7d")}</th>
               <SortHeader
                 label={t("marketCap")}
                 field="marketCap"
@@ -152,7 +152,7 @@ export function CoinListClient({
                 currentDir={sortDir}
                 onSort={toggleSort}
               />
-              <th className="text-left font-medium px-5 py-4">{t("sparkline7d")}</th>
+              <th className="text-start font-medium px-5 py-4">{t("sparkline7d")}</th>
               <th className="px-5 py-4 font-medium" />
             </tr>
           </thead>

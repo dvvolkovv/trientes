@@ -291,7 +291,7 @@ export function PointForm({
               type="button"
               onClick={() => setType(tp)}
               aria-pressed={type === tp}
-              className={`flex min-h-[72px] flex-col items-start justify-center gap-0.5 rounded-[14px] border p-3 text-left transition-colors ${
+              className={`flex min-h-[72px] flex-col items-start justify-center gap-0.5 rounded-[14px] border p-3 text-start transition-colors ${
                 type === tp
                   ? "border-accent bg-accent/10"
                   : "border-hairline bg-card hover:border-accent/50"
@@ -433,7 +433,7 @@ export function PointForm({
             <img src={p.url} alt="" className="w-full h-full object-cover" />
             <button type="button"
               onClick={() => setPhotos((arr) => arr.filter((_, idx) => idx !== i))}
-              className="absolute top-0 right-0 bg-black/60 text-white text-[10px] w-4 h-4 leading-4 text-center">
+              className="absolute top-0 end-0 bg-black/60 text-white text-[10px] w-4 h-4 leading-4 text-center">
               ×
             </button>
           </div>

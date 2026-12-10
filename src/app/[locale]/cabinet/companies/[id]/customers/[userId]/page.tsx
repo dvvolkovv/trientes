@@ -7,6 +7,8 @@ import { can } from "@/lib/company-team/permissions";
 import { readCompanyCustomer, readCustomerSales, readCustomerThreadId } from "@/lib/crm/read";
 import { customerLabel, segmentsFor } from "@/lib/crm/segments";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
+import { DirArrow } from "@/components/dir-arrow";
+import { intlLocale } from "@/lib/locales";
 
 export const dynamic = "force-dynamic";
 
@@ -44,14 +46,14 @@ export default async function CompanyCustomerPage({
 
   const base = `/${locale}/cabinet/companies/${company.id}`;
   const money = (value: number, currency: string) =>
-    new Intl.NumberFormat(locale, { style: "currency", currency }).format(value);
+    new Intl.NumberFormat(intlLocale(locale), { style: "currency", currency }).format(value);
 
   return (
     <main className={`${ADMIN_COLUMN} overflow-x-clip py-8 space-y-5`}>
       <CabinetBackButton locale={locale} />
       <div>
         <Link href={`${base}/customers`} className="text-[12px] text-muted underline">
-          ← {t("title")}
+          <DirArrow back /> {t("title")}
         </Link>
         <h1 className="num mt-2 text-[26px] font-bold tracking-[-0.03em]">{customerLabel(facts)}</h1>
         <div className="mt-2 flex flex-wrap gap-1">

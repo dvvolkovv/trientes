@@ -8,6 +8,8 @@ import { readSellerPriceRequests, retailMoves } from "@/lib/products/retail-pric
 import { replyOverdue } from "@/lib/products/price-modes";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { PriceRequestTools } from "@/components/product/price-request-tools";
+import { DirArrow } from "@/components/dir-arrow";
+import { intlLocale } from "@/lib/locales";
 
 export const dynamic = "force-dynamic";
 
@@ -38,13 +40,13 @@ export default async function CompanyPriceRequestsPage({
 
   const money = (value: number, currency: string) => {
     try {
-      return new Intl.NumberFormat(locale, { style: "currency", currency }).format(value);
+      return new Intl.NumberFormat(intlLocale(locale), { style: "currency", currency }).format(value);
     } catch {
       return `${value} ${currency}`;
     }
   };
   const stamp = (at: Date) =>
-    new Intl.DateTimeFormat(locale, {
+    new Intl.DateTimeFormat(intlLocale(locale), {
       day: "2-digit",
       month: "2-digit",
       hour: "2-digit",
@@ -52,14 +54,14 @@ export default async function CompanyPriceRequestsPage({
       hour12: false,
     }).format(at);
   const day = (at: Date) =>
-    new Intl.DateTimeFormat(locale, { day: "2-digit", month: "2-digit", year: "numeric" }).format(at);
+    new Intl.DateTimeFormat(intlLocale(locale), { day: "2-digit", month: "2-digit", year: "numeric" }).format(at);
 
   return (
     <main className={`${ADMIN_COLUMN} space-y-5 overflow-x-clip py-8`}>
       <CabinetBackButton locale={locale} />
       <div>
         <Link href={`${base}/g/household`} className="text-[12px] text-muted underline">
-          ← {company.displayName}
+          <DirArrow back /> {company.displayName}
         </Link>
         <h1 className="mt-2 text-[26px] font-bold tracking-[-0.03em]">🤝 {t("sellerTitle")}</h1>
         <p className="mt-1 text-sm text-muted">{t("sellerSubtitle")}</p>

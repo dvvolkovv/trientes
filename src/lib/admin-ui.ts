@@ -36,7 +36,7 @@ export const ADMIN_TILE =
  * первый шаг заведения паспорта: он обязан быть видим целиком.
  */
 export const ADMIN_TILE_CHOICE =
-  "relative flex min-h-[84px] w-full flex-col justify-start overflow-hidden rounded-[22px] border border-hairline bg-card p-3 text-left transition-colors hover:border-accent";
+  "relative flex min-h-[84px] w-full flex-col justify-start overflow-hidden rounded-[22px] border border-hairline bg-card p-3 text-start transition-colors hover:border-accent";
 
 export const ADMIN_TILE_CENTERED =
   "relative flex aspect-square flex-col items-center justify-center overflow-hidden rounded-[22px] border border-hairline bg-card p-4";

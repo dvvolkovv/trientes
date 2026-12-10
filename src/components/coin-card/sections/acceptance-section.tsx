@@ -225,10 +225,10 @@ function MerchantActions({
           <a key={c.id} href={addPointHref(c.id, ctx)} className={outline}>
             {c.displayName}
             {c.status !== "APPROVED" && (
-              <span className="ml-2 text-[11px] text-muted">{t(`companyStatus.${c.status}`)}</span>
+              <span className="ms-2 text-[11px] text-muted">{t(`companyStatus.${c.status}`)}</span>
             )}
             {c.acceptedPoints > 0 && (
-              <span className="ml-2 text-[11px] text-accent num">{c.acceptedPoints}</span>
+              <span className="ms-2 text-[11px] text-accent num">{c.acceptedPoints}</span>
             )}
           </a>
         ))}

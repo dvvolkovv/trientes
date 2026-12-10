@@ -11,6 +11,7 @@ import { CancelBooking } from "@/components/classes/cancel-booking";
 import { RescheduleBooking } from "@/components/classes/reschedule-booking";
 import { ShowTicket } from "@/components/classes/show-ticket";
 import { WaitlistEntryActions } from "@/components/classes/waitlist-entry";
+import { intlLocale } from "@/lib/locales";
 
 export const dynamic = "force-dynamic";
 
@@ -40,7 +41,7 @@ export default async function MyClassesPage({ params }: { params: Promise<{ loca
   );
 
   const stamp = (at: Date, tz: string) =>
-    new Intl.DateTimeFormat(locale, {
+    new Intl.DateTimeFormat(intlLocale(locale), {
       timeZone: tz,
       day: "2-digit",
       month: "2-digit",

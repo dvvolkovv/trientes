@@ -191,7 +191,7 @@ export function PriceChart({
           </div>
         </div>
         {summary && (
-          <div className="num text-[12px] text-muted leading-relaxed text-right">
+          <div className="num text-[12px] text-muted leading-relaxed text-end">
             <div>
               {t("high")}: <span className="text-foreground">{formatPrice(summary.max)}</span>
             </div>

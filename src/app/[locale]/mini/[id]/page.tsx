@@ -10,6 +10,7 @@ import { CARD_PANEL, CARD_ACTION } from "@/lib/company-card-ui";
 import { readMini } from "@/lib/mini/read";
 import { MiniWriteButton } from "@/components/mini/write-seller";
 import { MiniReportTools } from "@/components/mini/report-tools";
+import { intlLocale } from "@/lib/locales";
 
 export const dynamic = "force-dynamic";
 
@@ -64,7 +65,7 @@ export default async function MiniPage({
 
   const price =
     row.price !== null
-      ? `${row.price.toLocaleString(locale, { maximumFractionDigits: 2 })} ${row.currency}`
+      ? `${row.price.toLocaleString(intlLocale(locale), { maximumFractionDigits: 2 })} ${row.currency}`
       : null;
 
   return (
@@ -91,7 +92,7 @@ export default async function MiniPage({
           {t(`products.category.${row.categoryKey}`)}
           {row.quantity !== null
             ? ` · ${t("mini.quantity", {
-                qty: row.quantity.toLocaleString(locale, { maximumFractionDigits: 3 }),
+                qty: row.quantity.toLocaleString(intlLocale(locale), { maximumFractionDigits: 3 }),
                 unit: t(`offers.units.${row.unit}`),
               })}`
             : ""}
@@ -126,7 +127,7 @@ export default async function MiniPage({
         <div className="text-[20px] font-bold">
           {price ?? t("mini.negotiable")}
           {price && row.unit ? (
-            <span className="ml-1 text-[13px] font-semibold text-muted">
+            <span className="ms-1 text-[13px] font-semibold text-muted">
               / {t(`offers.units.${row.unit}`)}
             </span>
           ) : null}

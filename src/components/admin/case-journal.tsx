@@ -1,5 +1,6 @@
 import { describeEvent } from "@/lib/cases/journal";
 import type { CaseEventKind } from "@prisma/client";
+import { intlLocale } from "@/lib/locales";
 
 export type JournalEntry = {
   id: string;
@@ -25,7 +26,7 @@ export function CaseJournal({
         return (
           <div key={e.id} className="flex gap-3 border-b border-hairline py-2.5 last:border-b-0">
             <div className="num w-[62px] shrink-0 text-[10px] text-muted">
-              {new Intl.DateTimeFormat(locale, {
+              {new Intl.DateTimeFormat(intlLocale(locale), {
                 day: "2-digit",
                 month: "2-digit",
                 hour: "2-digit",

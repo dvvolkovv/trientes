@@ -9,6 +9,7 @@ import { ReportPeriodForm } from "@/components/reports/period-form";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { insightsActor, INSIGHTS_MAX_LINES } from "@/lib/products/insights";
 import { familyProductIds, readProducerInsights } from "@/lib/products/insights-read";
+import { intlLocale } from "@/lib/locales";
 
 export const dynamic = "force-dynamic";
 
@@ -88,7 +89,7 @@ export default async function ProductAnalyticsPage({
   const country = (code: string) => regionNames?.of(code) ?? code;
 
   const money = (value: number, currency: string) =>
-    new Intl.NumberFormat(locale, { style: "currency", currency }).format(value);
+    new Intl.NumberFormat(intlLocale(locale), { style: "currency", currency }).format(value);
   const basePath = `/${locale}/cabinet/companies/${company.id}/products/${product.id}/analytics`;
   const card = "rounded-[12px] border border-hairline bg-card p-3";
 
@@ -266,7 +267,7 @@ export default async function ProductAnalyticsPage({
                   <span className="text-[13.5px] font-semibold">
                     {seller.companyName}
                     {seller.isSelf && actor === "OWNER" ? (
-                      <span className="ml-2 text-[11.5px] font-normal text-muted">{t("you")}</span>
+                      <span className="ms-2 text-[11.5px] font-normal text-muted">{t("you")}</span>
                     ) : null}
                   </span>
                   <span className="text-[13px] num">{money(seller.price, seller.currency)}</span>

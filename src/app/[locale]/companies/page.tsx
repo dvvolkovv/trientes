@@ -6,6 +6,7 @@ import { PUBLIC_COMPANY } from "@/lib/company-visibility";
 import { INDUSTRIES, isIndustry, industry as industryOf } from "@/lib/industries";
 import { ADMIN_FILTER_GRID, ADMIN_FILTER_TILE } from "@/lib/admin-ui";
 import { logoBoxClass, logoImageClass } from "@/lib/company-logo";
+import { DirArrow } from "@/components/dir-arrow";
 
 export const dynamic = "force-dynamic";
 
@@ -185,7 +186,7 @@ export default async function CompaniesDirectory({
               href={withParam(sp, "page", String(page - 1), locale)}
               className="px-3 py-1.5 rounded-md border border-hairline"
             >
-              ←
+              <DirArrow back />
             </Link>
           ) : null}
           <span className="text-muted">{t("pageOf", { page, pages })}</span>
@@ -194,7 +195,7 @@ export default async function CompaniesDirectory({
               href={withParam(sp, "page", String(page + 1), locale)}
               className="px-3 py-1.5 rounded-md border border-hairline"
             >
-              →
+              <DirArrow />
             </Link>
           ) : null}
         </nav>

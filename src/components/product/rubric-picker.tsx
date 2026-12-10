@@ -116,7 +116,7 @@ export function RubricPicker({
                     onStyles([]);
                     setQuery("");
                   }}
-                  className={`${ADMIN_TILE_CHOICE} text-left`}
+                  className={`${ADMIN_TILE_CHOICE} text-start`}
                 >
                   <span className="font-medium min-w-0 break-words leading-snug">
                     {rubricName(direction.names, locale)}

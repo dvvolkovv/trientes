@@ -73,6 +73,7 @@ import { CUSTOM_AXIS, axesOf, parseVariantValues, sortVariants } from "@/lib/pro
 import { axisFieldsFor } from "@/lib/products/templates";
 import { FORMAT_AXIS, FORMAT_ORDER, offersFormats } from "@/lib/products/formats";
 import { readRubricFormats } from "@/lib/rubrics/attach";
+import { intlLocale } from "@/lib/locales";
 
 export const dynamic = "force-dynamic";
 
@@ -1232,7 +1233,7 @@ export default async function CompanyProductEditor({
               id: m.id,
               companyName: m.companyName,
               blocks: m.blocks,
-              expiresAt: m.expiresAt ? m.expiresAt.toLocaleDateString(locale) : null,
+              expiresAt: m.expiresAt ? m.expiresAt.toLocaleDateString(intlLocale(locale)) : null,
               live: m.live,
               revokeReason: m.revokeReason,
             }))}
@@ -1240,7 +1241,7 @@ export default async function CompanyProductEditor({
               id: i.id,
               username: i.username,
               blocks: i.blocks,
-              expiresAt: i.expiresAt.toLocaleDateString(locale),
+              expiresAt: i.expiresAt.toLocaleDateString(intlLocale(locale)),
             }))}
           />
         </section>

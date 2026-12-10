@@ -4,6 +4,7 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { requireCabinetUser } from "@/lib/cabinet/viewer";
 import { readBuyerReceipts } from "@/lib/sales/read";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
+import { intlLocale } from "@/lib/locales";
 
 export const dynamic = "force-dynamic";
 
@@ -44,14 +45,14 @@ export default async function MyReceiptsPage({
               <div className="min-w-0 flex-1">
                 <span className="block truncate text-[13px] font-medium">{r.sellerName}</span>
                 <span className="block text-[11.5px] text-muted">
-                  {new Intl.DateTimeFormat(locale, { dateStyle: "short", timeStyle: "short" }).format(r.createdAt)}
+                  {new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: "short", timeStyle: "short" }).format(r.createdAt)}
                   {" · "}
                   {t("number", { number: r.number })}
                   {r.status === "CANCELLED" ? ` · ${t("cancelled")}` : ""}
                 </span>
               </div>
               <span className="shrink-0 text-[13px] num">
-                {new Intl.NumberFormat(locale, { style: "currency", currency: r.currency }).format(r.total)}
+                {new Intl.NumberFormat(intlLocale(locale), { style: "currency", currency: r.currency }).format(r.total)}
               </span>
               </Link>
             </li>

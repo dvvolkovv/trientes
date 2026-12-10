@@ -62,7 +62,7 @@ function Item({
         <div className="text-[12.5px] leading-snug">
           {item.label}
           {item.required ? (
-            <span className="ml-1.5 text-[10px] uppercase tracking-wider text-muted">
+            <span className="ms-1.5 text-[10px] uppercase tracking-wider text-muted">
               {labels.required}
             </span>
           ) : null}

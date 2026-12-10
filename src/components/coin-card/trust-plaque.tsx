@@ -38,14 +38,14 @@ export async function TrustPlaque({
   const variant: Variant = seeded ? "SEEDED" : trust;
   return (
     <div className={`rounded-md border px-4 py-3 text-sm ${TONE[variant]}`}>
-      <span className="font-semibold uppercase tracking-[0.12em] text-[12px] mr-2">
+      <span className="font-semibold uppercase tracking-[0.12em] text-[12px] me-2">
         {t(variant)}
       </span>
       <span className="text-muted">{t(`${variant}_note`)}</span>
       {seeded && locale && (
         <a
           href={`/${locale}/for-projects${claimDomain ? `?domain=${encodeURIComponent(claimDomain)}` : ""}`}
-          className="text-accent ml-2 underline"
+          className="text-accent ms-2 underline"
         >
           {t("SEEDED_cta")}
         </a>

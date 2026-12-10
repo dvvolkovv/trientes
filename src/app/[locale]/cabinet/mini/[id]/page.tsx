@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { requireCabinetUser } from "@/lib/cabinet/viewer";
 import { CabinetSectionShell } from "@/components/cabinet/section-shell";
 import { CARD_PANEL } from "@/lib/company-card-ui";
-import { pickLocale } from "@/lib/locales";
+import { pickLocale, intlLocale } from "@/lib/locales";
 import { PUBLIC_COMPANY } from "@/lib/company-visibility";
 import { can, parsePermissions, permissionsFor } from "@/lib/company-team/permissions";
 import { readMini } from "@/lib/mini/read";
@@ -71,7 +71,7 @@ export default async function EditMiniPage({
         <div className="text-[13px] font-semibold">{t(`cabinetMini.state.${row.state}`)}</div>
         {row.state === "LIVE" && row.expiresAt && (
           <p className="mt-1 text-[12.5px] text-muted">
-            {t("cabinetMini.until", { date: row.expiresAt.toLocaleDateString(locale) })}
+            {t("cabinetMini.until", { date: row.expiresAt.toLocaleDateString(intlLocale(locale)) })}
           </p>
         )}
         {row.state === "SUSPENDED" && row.suspendReason && (

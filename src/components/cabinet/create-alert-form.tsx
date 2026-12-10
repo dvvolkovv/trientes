@@ -75,7 +75,7 @@ export function CreateAlertForm({ coins }: { coins: Coin[] }) {
                       setCoinId(c.id);
                       setQuery(`${c.symbol.toUpperCase()} — ${c.name}`);
                     }}
-                    className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-sm hover:bg-bg-tint"
+                    className="flex w-full items-center gap-2 px-3 py-1.5 text-start text-sm hover:bg-bg-tint"
                   >
                     {c.logoUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element

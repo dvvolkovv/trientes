@@ -208,8 +208,8 @@ export async function TokenomicsSection({
               {bars.map((b, i) => (
                 <tr key={`${b.label ?? "rest"}-row-${i}`} className="border-t border-hairline">
                   <td className="py-1.5">{b.label ?? t("allocation.unallocated")}</td>
-                  <td className="py-1.5 num text-right">{b.pct}%</td>
-                  <td className="py-1.5 text-right text-xs text-muted">
+                  <td className="py-1.5 num text-end">{b.pct}%</td>
+                  <td className="py-1.5 text-end text-xs text-muted">
                     {b.cliffMonths != null && t("allocation.cliff", { months: b.cliffMonths })}
                     {b.cliffMonths != null && b.vestingMonths != null ? " · " : ""}
                     {b.vestingMonths != null && t("allocation.vesting", { months: b.vestingMonths })}
@@ -241,7 +241,7 @@ export async function TokenomicsSection({
                   <tr key={`${u.date}-${u.label}`} className="border-t border-hairline">
                     <td className="py-1.5 num whitespace-nowrap">{u.date}</td>
                     <td className="py-1.5">{u.label}</td>
-                    <td className="py-1.5 num text-right">
+                    <td className="py-1.5 num text-end">
                       {u.pct != null ? `${u.pct}%` : fmt(u.amount)}
                     </td>
                   </tr>

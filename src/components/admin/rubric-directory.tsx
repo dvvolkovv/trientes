@@ -188,7 +188,7 @@ export function RubricDirectory({
                             type="button"
                             aria-label={`${t("edit")}: ${rubricName(style.names, locale)}`}
                             onClick={() => setOpen(open === style.id ? null : style.id)}
-                            className={`flex min-h-11 min-w-0 items-center rounded-full border border-hairline px-3 py-1 text-left text-[12px] break-words hover:border-accent ${
+                            className={`flex min-h-11 min-w-0 items-center rounded-full border border-hairline px-3 py-1 text-start text-[12px] break-words hover:border-accent ${
                               style.archived ? "text-muted line-through" : ""
                             }`}
                           >

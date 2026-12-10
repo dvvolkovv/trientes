@@ -20,6 +20,7 @@ import type { CardAd } from "@/lib/company-card/view";
 import { AdVoiceField } from "@/components/ads/ad-voice-field";
 import type { PickerCoin } from "@/components/business/coin-picker";
 import { MediaRightsConsent } from "@/components/media/rights-consent";
+import { DirArrow } from "@/components/dir-arrow";
 
 export type AdFormValues = AdInput & { id?: string };
 
@@ -339,7 +340,7 @@ export function AdForm({
                   className="h-full w-full object-cover"
                 />
                 {s.kind === "VIDEO" ? (
-                  <span aria-hidden className="absolute left-1 top-1 rounded bg-card/85 px-1 text-[10px] leading-tight">▶</span>
+                  <span aria-hidden className="absolute start-1 top-1 rounded bg-card/85 px-1 text-[10px] leading-tight">▶</span>
                 ) : null}
                 {i === 0 ? (
                   <span className="absolute inset-x-0 bottom-0 bg-card/85 text-center text-[9px] uppercase tracking-wider text-accent">
@@ -384,11 +385,11 @@ export function AdForm({
               <>
                 <button type="button" onClick={() => moveSlide(cur, -1)} disabled={cur === 0}
                   className="h-11 rounded-[10px] border border-hairline px-3 text-[12px] disabled:opacity-40">
-                  ← {t("slideLeft")}
+                  <DirArrow back /> {t("slideLeft")}
                 </button>
                 <button type="button" onClick={() => moveSlide(cur, 1)} disabled={cur >= slides.length - 1}
                   className="h-11 rounded-[10px] border border-hairline px-3 text-[12px] disabled:opacity-40">
-                  {t("slideRight")} →
+                  {t("slideRight")} <DirArrow />
                 </button>
                 {slides[cur]?.kind === "VIDEO" ? (
                   <button type="button" onClick={() => { setPosterFor(cur); posterRef.current?.click(); }}
@@ -571,7 +572,7 @@ export function AdForm({
                       placeRef.current?.scrollIntoView({ block: "start", behavior: "smooth" }),
                     );
                   }}
-                  className={`flex min-h-[48px] flex-col justify-center rounded-[12px] border px-3 py-2 text-left ${
+                  className={`flex min-h-[48px] flex-col justify-center rounded-[12px] border px-3 py-2 text-start ${
                     !v.pointId ? "border-accent bg-accent/12" : "border-hairline bg-card"
                   }`}
                 >
@@ -586,7 +587,7 @@ export function AdForm({
                     type="button"
                     aria-pressed={v.pointId === p.id}
                     onClick={() => set({ pointId: p.id })}
-                    className={`flex min-h-[48px] items-center rounded-[12px] border px-3 py-2 text-left text-[13px] font-semibold ${
+                    className={`flex min-h-[48px] items-center rounded-[12px] border px-3 py-2 text-start text-[13px] font-semibold ${
                       v.pointId === p.id ? "border-accent bg-accent/12" : "border-hairline bg-card"
                     }`}
                   >

@@ -43,7 +43,7 @@ export function RequestRow({ row }: { row: RequestRowData }) {
           {row.symbol}
         </span>
         <span
-          className={`ml-auto num text-[10px] uppercase tracking-[0.18em] px-2 py-1 rounded-sm font-medium ${statusBadgeClasses}`}
+          className={`ms-auto num text-[10px] uppercase tracking-[0.18em] px-2 py-1 rounded-sm font-medium ${statusBadgeClasses}`}
         >
           {t(`status.${row.status}`)}
         </span>

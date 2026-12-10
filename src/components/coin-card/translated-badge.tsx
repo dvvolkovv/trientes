@@ -10,7 +10,7 @@ import { getTranslations } from "next-intl/server";
 export async function TranslatedBadge({ originalHref }: { originalHref: string }) {
   const t = await getTranslations("common");
   return (
-    <span className="inline-flex items-center gap-2 ml-2 align-middle">
+    <span className="inline-flex items-center gap-2 ms-2 align-middle">
       <span className="text-[10px] uppercase tracking-[0.12em] px-1.5 py-0.5 rounded border border-hairline text-muted">
         {t("machineTranslated")}
       </span>

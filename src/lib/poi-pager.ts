@@ -8,6 +8,9 @@
  * поэтому оно живёт в функции, накрытой тестами, а не в обработчике событий.
  * С раскрытием окна карты правило сузилось: край нужен только раскрытой карте.
  */
+import { deckOffset, swipeStep } from "@/lib/direction";
+import type { TextDir } from "@/lib/locales";
+
 
 /**
  * Страницы карточки. «Карта» — окно в живое полотно MapLibre, и оно бывает только на
@@ -80,23 +83,32 @@ export function settlePage(i: {
   dx: number;
   width: number;
   velocity: number;
+  /** Направление письма: палец влево ведёт «дальше» только в левом письме. */
+  dir: TextDir;
 }): PoiPage {
   const index = i.pages.indexOf(i.page);
   if (index < 0) return i.page;
   const far = Math.abs(i.dx) > i.width * SWIPE_SNAP_SHARE;
   const fast = Math.abs(i.velocity) > SWIPE_SNAP_VELOCITY;
   if (!far && !fast) return i.page;
-  // Палец влево — следующая страница приходит справа.
-  const step = i.dx < 0 ? 1 : -1;
+  // Палец влево — следующая страница приходит справа; в арабском экране наоборот.
+  const step = swipeStep(i.dx, i.dir);
   const next = Math.min(i.pages.length - 1, Math.max(0, index + step));
   return i.pages[next];
 }
 
 /** Смещение дорожки страниц в пикселях, пока палец на экране. */
-export function dragOffset(i: { pages: PoiPage[]; page: PoiPage; dx: number; width: number }): number {
+export function dragOffset(i: {
+  pages: PoiPage[];
+  page: PoiPage;
+  dx: number;
+  width: number;
+  dir: TextDir;
+}): number {
   const index = Math.max(0, i.pages.indexOf(i.page));
-  const atFirst = index === 0 && i.dx > 0;
-  const atLast = index === i.pages.length - 1 && i.dx < 0;
+  const forward = swipeStep(i.dx, i.dir) === 1;
+  const atFirst = index === 0 && !forward;
+  const atLast = index === i.pages.length - 1 && forward;
   const dx = atFirst || atLast ? i.dx * EDGE_RESISTANCE : i.dx;
-  return -index * i.width + dx;
+  return deckOffset(index, i.width, i.dir) + dx;
 }

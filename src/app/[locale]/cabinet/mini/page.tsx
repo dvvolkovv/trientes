@@ -6,6 +6,7 @@ import { ADMIN_BUTTON } from "@/lib/admin-ui";
 import { CARD_PANEL } from "@/lib/company-card-ui";
 import { listOwnMinis } from "@/lib/mini/read";
 import { MINI_LIVE_MAX } from "@/lib/mini/rules";
+import { intlLocale } from "@/lib/locales";
 
 export const dynamic = "force-dynamic";
 
@@ -64,7 +65,7 @@ export default async function CabinetMiniPage({ params }: { params: Promise<{ lo
                   <span className="mt-1 block text-[12.5px] text-muted">
                     {t(`cabinetMini.state.${row.state}`)}
                     {row.price !== null
-                      ? ` · ${row.price.toLocaleString(locale, { maximumFractionDigits: 2 })} ${row.currency}`
+                      ? ` · ${row.price.toLocaleString(intlLocale(locale), { maximumFractionDigits: 2 })} ${row.currency}`
                       : row.negotiable
                         ? ` · ${t("mini.negotiable")}`
                         : ""}
@@ -72,7 +73,7 @@ export default async function CabinetMiniPage({ params }: { params: Promise<{ lo
                   {row.expiresAt && row.state === "LIVE" && (
                     <span className="mt-1 block text-[12px] text-muted">
                       {t("cabinetMini.until", {
-                        date: row.expiresAt.toLocaleDateString(locale),
+                        date: row.expiresAt.toLocaleDateString(intlLocale(locale)),
                       })}
                     </span>
                   )}

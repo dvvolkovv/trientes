@@ -121,7 +121,7 @@ export function StreetViewOverlay({
               <button
                 type="button"
                 onClick={() => step(-1)}
-                className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/55 text-white text-xl hover:bg-black/80 transition-colors"
+                className="absolute start-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/55 text-white text-xl hover:bg-black/80 transition-colors"
                 aria-label="←"
               >
                 ‹
@@ -129,7 +129,7 @@ export function StreetViewOverlay({
               <button
                 type="button"
                 onClick={() => step(1)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/55 text-white text-xl hover:bg-black/80 transition-colors"
+                className="absolute end-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/55 text-white text-xl hover:bg-black/80 transition-colors"
                 aria-label="→"
               >
                 ›

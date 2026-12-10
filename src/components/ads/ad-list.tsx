@@ -196,11 +196,11 @@ export function AdList({
                       ничего не говорит — слово рядом обязательно (правило AN). */}
                   <button type="button" className={button} disabled={pending}
                     onClick={() => start(async () => { await moveAd(ad.id, "up"); })}>
-                    <span aria-hidden className="mr-1.5">↑</span>{t("up")}
+                    <span aria-hidden className="me-1.5">↑</span>{t("up")}
                   </button>
                   <button type="button" className={button} disabled={pending}
                     onClick={() => start(async () => { await moveAd(ad.id, "down"); })}>
-                    <span aria-hidden className="mr-1.5">↓</span>{t("down")}
+                    <span aria-hidden className="me-1.5">↓</span>{t("down")}
                   </button>
                 </>
               ) : null}

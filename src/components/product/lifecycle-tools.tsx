@@ -185,12 +185,12 @@ export function LifecycleTools({
                           type="button"
                           onClick={() => toggleCode(lot.code)}
                           aria-pressed={on}
-                          className={`min-h-11 rounded-[10px] border px-3 py-2 text-left text-[13px] ${
+                          className={`min-h-11 rounded-[10px] border px-3 py-2 text-start text-[13px] ${
                             on ? "border-accent text-accent" : "border-hairline text-foreground"
                           }`}
                         >
                           <span className="font-semibold break-all">{lot.code}</span>
-                          <span className="ml-2 text-[11.5px] text-muted">{t("ownLotQty", { qty: lot.qty })}</span>
+                          <span className="ms-2 text-[11.5px] text-muted">{t("ownLotQty", { qty: lot.qty })}</span>
                         </button>
                       );
                     })}

@@ -8,6 +8,7 @@ import { markAllowed } from "@/lib/passes/rules";
 import { PassCardBlock, revertReasonLabel, visitsValue } from "@/components/passes/pass-card-block";
 import { CancelPass, MarkVisit, ReissueCode, RevertVisit } from "@/components/passes/pass-actions";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
+import { intlLocale } from "@/lib/locales";
 
 export const dynamic = "force-dynamic";
 
@@ -71,7 +72,7 @@ export default async function CompanyPassPage({
         <div className="flex justify-between gap-3">
           <dt className="text-muted">{t("row.issued")}</dt>
           <dd className="num">
-            {new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(pass.createdAt)}
+            {new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: "medium" }).format(pass.createdAt)}
           </dd>
         </div>
         {pass.issuedToEmail ? (
@@ -99,7 +100,7 @@ export default async function CompanyPassPage({
         {pass.cancelReason ? (
           <div className="flex justify-between gap-3">
             <dt className="text-muted">{t("row.cancelReason")}</dt>
-            <dd className="text-right">{pass.cancelReason}</dd>
+            <dd className="text-end">{pass.cancelReason}</dd>
           </div>
         ) : null}
       </dl>
@@ -137,7 +138,7 @@ export default async function CompanyPassPage({
               <li key={v.id} className="rounded-[18px] border border-hairline bg-card p-3">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <span className="num text-[13px] font-semibold">
-                    {new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }).format(v.at)}
+                    {new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: "medium", timeStyle: "short" }).format(v.at)}
                   </span>
                   {v.revertedAt ? <span className="text-[12px] text-muted">{tp("history.reverted")}</span> : null}
                 </div>

@@ -239,7 +239,7 @@ export function ZoneField({
                 setList([]);
                 setStatus("pinned");
               }}
-              className="flex min-h-12 w-full flex-col justify-center rounded-[14px] border border-hairline bg-card-alt px-3 py-2 text-left"
+              className="flex min-h-12 w-full flex-col justify-center rounded-[14px] border border-hairline bg-card-alt px-3 py-2 text-start"
             >
               <span className="text-[13px] font-semibold">{s.title ?? s.label}</span>
               {s.subtitle && <span className="text-[12px] text-muted">{s.subtitle}</span>}

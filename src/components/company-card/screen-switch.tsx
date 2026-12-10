@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { documentDir, swipeStep } from "@/lib/direction";
 import {
   claimsScreenSwipe,
   nextCompanyScreen,
@@ -63,7 +64,7 @@ export function CompanyScreenSwitch({
       const dx = e.clientX - from.x;
       const dy = e.clientY - from.y;
       if (!claimsScreenSwipe({ dx, dy })) return;
-      const next = nextCompanyScreen(screens, current, dx < 0 ? 1 : -1);
+      const next = nextCompanyScreen(screens, current, swipeStep(dx, documentDir()));
       const href = next ? hrefs[next] : null;
       if (href) router.push(href);
     }

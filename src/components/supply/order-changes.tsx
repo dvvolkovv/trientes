@@ -77,7 +77,7 @@ export function OrderChanges({
                   {t("changeFromTo", { from: l.qty, to: l.supplierQty ?? 0, unit: l.unit })}
                 </span>
                 {l.supplierQty === 0 ? (
-                  <span className="ml-2 rounded-full border border-hairline px-2 py-0.5 text-[10.5px]">
+                  <span className="ms-2 rounded-full border border-hairline px-2 py-0.5 text-[10.5px]">
                     {t("changeDropped")}
                   </span>
                 ) : null}

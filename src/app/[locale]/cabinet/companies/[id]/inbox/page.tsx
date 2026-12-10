@@ -6,6 +6,7 @@ import { ADMIN_COLUMN, ADMIN_TILE } from "@/lib/admin-ui";
 import { can } from "@/lib/company-team/permissions";
 import { readStoreThreads } from "@/lib/customer-messages/read";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
+import { DirArrow } from "@/components/dir-arrow";
 
 export const dynamic = "force-dynamic";
 
@@ -35,7 +36,7 @@ export default async function CompanyInboxPage({
       <CabinetBackButton locale={locale} />
       <div>
         <Link href={`${base}/g/showcase`} className="text-[12px] text-muted underline">
-          ← {company.displayName}
+          <DirArrow back /> {company.displayName}
         </Link>
         <h1 className="mt-2 text-[26px] font-bold tracking-[-0.03em]">✉️ {t("inboxTitle")}</h1>
         <p className="mt-1 text-sm text-muted">{t("inboxSubtitle")}</p>

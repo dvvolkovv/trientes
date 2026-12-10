@@ -40,7 +40,7 @@ export async function LoyaltySection() {
           >
             <span className="font-medium">{t(`names.${l.key}`)}</span>
             <span className="num text-xs text-muted">{t("from", { amount: usd(l.minTurnoverUsd) })}</span>
-            <span className="num text-xs text-muted ml-auto">
+            <span className="num text-xs text-muted ms-auto">
               {l.platformBonusPercent > 0 ? t("bonus", { points: l.platformBonusPercent }) : t("noBonus")}
             </span>
           </li>

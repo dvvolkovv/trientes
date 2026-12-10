@@ -5,6 +5,8 @@ import { useLocale } from "next-intl";
 import type { TransitLeg } from "@/lib/crypto-map";
 import { vehicleKey, type TransitCue } from "@/lib/transit-guidance";
 import { spokenDistance, shortDistance, type StepTranslator } from "@/components/coin-detail/route-steps-panel";
+import { DirArrow } from "@/components/dir-arrow";
+import { intlLocale } from "@/lib/locales";
 
 /**
  * Составной маршрут человеческими словами: нитка поездки до неё и подсказка
@@ -40,7 +42,7 @@ export function clockTime(iso: string | null, locale: string): string | null {
   if (!iso) return null;
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return null;
-  return d.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
+  return d.toLocaleTimeString(intlLocale(locale), { hour: "2-digit", minute: "2-digit" });
 }
 
 function vehicleName(leg: TransitLeg, t: StepTranslator): string {
@@ -191,7 +193,7 @@ export function TransitItinerary({ legs, t }: { legs: readonly TransitLeg[]; t: 
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-muted">
                 {from && to && (
                   <span className="num">
-                    {from} → {to}
+                    {from} <DirArrow /> {to}
                   </span>
                 )}
                 {!leg.realTime && (from || to) && <span className="text-muted/70">{t("nav.transit.scheduled")}</span>}
@@ -212,7 +214,7 @@ export function TransitItinerary({ legs, t }: { legs: readonly TransitLeg[]; t: 
                     {t("nav.transit.stopsCount", { count: leg.stops.length + 1 })}
                   </button>
                   {openStops === i && (
-                    <ul className="space-y-0.5 border-l border-hairline pl-2.5 text-muted">
+                    <ul className="space-y-0.5 border-s border-hairline ps-2.5 text-muted">
                       {leg.stops.map((s, k) => (
                         <li key={k} className="flex items-center gap-2">
                           <span className="truncate">{s.name}</span>

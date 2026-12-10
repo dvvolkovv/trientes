@@ -6,6 +6,7 @@ import { ADMIN_BUTTON } from "@/lib/admin-ui";
 import { startOfferSale, stopOfferSale } from "@/app/actions/offer-sales";
 import { SALE_DISCOUNT_MAX, SALE_DISCOUNT_MIN, SALE_MAX_DAYS } from "@/lib/promos/offer-sale";
 import { CASHBACK_MAX, CASHBACK_MIN } from "@/lib/products/offers-rules";
+import { intlLocale } from "@/lib/locales";
 
 export type SaleLive = {
   id: string;
@@ -67,7 +68,7 @@ export function SaleManager({
   const field = "w-full rounded-[10px] border border-hairline bg-card px-3 py-2 text-[16px] md:text-[14px]";
   const label = "text-[12px] uppercase tracking-[0.14em] text-muted";
   const day = (iso: string) =>
-    new Date(iso).toLocaleDateString(locale, { day: "2-digit", month: "2-digit", year: "numeric" });
+    new Date(iso).toLocaleDateString(intlLocale(locale), { day: "2-digit", month: "2-digit", year: "numeric" });
 
   const limitWords: string[] = [];
   if (limits.discountMax !== null) limitWords.push(t("limitDiscount", { percent: limits.discountMax }));

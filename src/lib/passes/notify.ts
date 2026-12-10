@@ -16,7 +16,7 @@ import { prisma } from "@/lib/prisma";
 import { sendEmail } from "@/lib/email";
 import { notifyUser } from "@/lib/notify";
 import { rawMessage } from "@/lib/messages-raw";
-import { pickLocale } from "@/lib/locales";
+import { pickLocale, intlLocale } from "@/lib/locales";
 import { passActivateUrl } from "@/lib/passes/code";
 
 export async function notifyPassIssued(input: {
@@ -35,7 +35,7 @@ export async function notifyPassIssued(input: {
       select: { id: true, preferredLocale: true },
     });
     const locale = person ? pickLocale(person.preferredLocale ?? null) : pickLocale(input.locale);
-    const until = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" }).format(
+    const until = new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: "medium", timeZone: "UTC" }).format(
       input.activationExpiresAt,
     );
     const vars = {

@@ -60,7 +60,7 @@ export function AdminFintechRow({ row }: { row: AdminFintechRowData }) {
         <span className="num text-[11px] uppercase tracking-wider text-muted">{row.slug}</span>
         <span className={`num text-[11px] uppercase tracking-wider ${statusColor}`}>{row.status}</span>
         <span className="num text-[11px] uppercase tracking-wider text-muted">{row.source}</span>
-        <span className="ml-auto text-[11px] text-muted">{row.createdAt.split("T")[0]}</span>
+        <span className="ms-auto text-[11px] text-muted">{row.createdAt.split("T")[0]}</span>
       </div>
       <div className="flex flex-wrap gap-1 mb-3">
         {row.services.map((s) => (

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import type { CardAd } from "@/lib/company-card/view";
 import { adSlides } from "@/lib/ads/rules";
+import { documentDir, trackIndex, trackTarget } from "@/lib/direction";
 
 /**
  * Материал на своей странице (слайс BZ): медиа во всю ширину, текст целиком, голос и
@@ -92,7 +93,7 @@ export function AdDetail({ ad }: { ad: CardAd }) {
           onScroll={() => {
             const el = trackRef.current;
             if (!el) return;
-            const next = Math.round(el.scrollLeft / Math.max(1, el.clientWidth));
+            const next = trackIndex(el.scrollLeft, el.clientWidth);
             setFrame((prev) => {
               const clamped = Math.max(0, Math.min(slides.length - 1, next));
               if (clamped !== prev) setPlaying(false);
@@ -148,7 +149,7 @@ export function AdDetail({ ad }: { ad: CardAd }) {
                 aria-label={t("ad.slide", { n: i + 1, total: slides.length })}
                 onClick={() => {
                   const el = trackRef.current;
-                  if (el) el.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
+                  if (el) el.scrollTo({ left: trackTarget(i, el.clientWidth, documentDir()), behavior: "smooth" });
                 }}
                 className={`h-[7px] rounded-full transition-all ${i === frame ? "w-[18px] bg-accent" : "w-[7px] bg-card-alt"}`}
               />

@@ -104,7 +104,7 @@ export function ExchangesTable({
             {t("clear")}
           </button>
         )}
-        <span className="text-[11px] text-muted ml-auto">
+        <span className="text-[11px] text-muted ms-auto">
           {filtered.length}/{rows.length}
         </span>
       </div>
@@ -115,12 +115,12 @@ export function ExchangesTable({
           <thead>
             <tr className="text-[11px] uppercase tracking-[0.18em] text-muted border-b border-hairline">
               <th className="w-10 px-3 py-4" />
-              <th className="text-left font-medium px-5 py-4">{t("rank")}</th>
-              <th className="text-left font-medium px-5 py-4">{t("name")}</th>
-              <th className="text-left font-medium px-5 py-4">{t("trust")}</th>
-              <th className="text-left font-medium px-5 py-4">{t("country")}</th>
-              <th className="text-left font-medium px-5 py-4">{t("founded")}</th>
-              <th className="text-right font-medium px-5 py-4">{t("volume24h")}</th>
+              <th className="text-start font-medium px-5 py-4">{t("rank")}</th>
+              <th className="text-start font-medium px-5 py-4">{t("name")}</th>
+              <th className="text-start font-medium px-5 py-4">{t("trust")}</th>
+              <th className="text-start font-medium px-5 py-4">{t("country")}</th>
+              <th className="text-start font-medium px-5 py-4">{t("founded")}</th>
+              <th className="text-end font-medium px-5 py-4">{t("volume24h")}</th>
             </tr>
           </thead>
           <tbody>
@@ -157,7 +157,7 @@ export function ExchangesTable({
                 </td>
                 <td className="px-5 py-5 text-[13px] text-muted">{e.country ?? "—"}</td>
                 <td className="num px-5 py-5 text-[13px] text-muted">{e.yearEstablished ?? "—"}</td>
-                <td className="num text-right text-[13px] px-5 py-5 font-medium">{fmtV(e.volume24hUsd)}</td>
+                <td className="num text-end text-[13px] px-5 py-5 font-medium">{fmtV(e.volume24hUsd)}</td>
               </tr>
             ))}
           </tbody>

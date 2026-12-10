@@ -67,7 +67,7 @@ export function PromoList({
               <div className="font-medium">{p.title}</div>
               <p className="text-sm whitespace-pre-wrap text-muted mt-0.5">{p.body}</p>
             </div>
-            <div className="text-[11px] text-muted text-right shrink-0">
+            <div className="text-[11px] text-muted text-end shrink-0">
               <div>{p.window}</div>
               <div>{t(`state.${p.archived ? "archived" : p.state}`)}</div>
             </div>

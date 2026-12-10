@@ -63,7 +63,7 @@ export function CoinCardRow({ card }: { card: Card }) {
           {card.contracts.map((c) => (
             <li key={c.id} className="text-xs font-mono text-muted break-all">
               {c.chain}: {c.address}
-              {c.isCanonical && <span className="ml-2 text-accent">★</span>}
+              {c.isCanonical && <span className="ms-2 text-accent">★</span>}
             </li>
           ))}
         </ul>

@@ -115,7 +115,7 @@ export async function CompanyCard({
                 <dd className="min-w-0 flex-1 break-words text-[13px]">
                   {value ? value : <span className="text-muted">{t("notSet")}</span>}
                   {changed.has(field) ? (
-                    <span className="ml-2 rounded bg-yellow-500/15 px-1.5 py-0.5 text-[10px] text-yellow-500">
+                    <span className="ms-2 rounded bg-yellow-500/15 px-1.5 py-0.5 text-[10px] text-yellow-500">
                       {t("underReview")}
                     </span>
                   ) : null}

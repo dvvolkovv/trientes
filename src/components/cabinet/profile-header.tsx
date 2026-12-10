@@ -123,7 +123,7 @@ export function ProfileHeader({
           {email ? (
             <>
               {email}
-              {emailVerified ? <span className="ml-1 text-green-500">✓</span> : null}
+              {emailVerified ? <span className="ms-1 text-green-500">✓</span> : null}
             </>
           ) : (
             <span className="text-muted">{t("noEmail")}</span>

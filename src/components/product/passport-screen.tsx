@@ -305,7 +305,7 @@ export function PassportScreen({
             <button
               type="button"
               onClick={() => setPlayingVideo((v) => !v)}
-              className={`${PILL} ml-auto ${playingVideo ? "border-accent text-accent" : "border-hairline"}`}
+              className={`${PILL} ms-auto ${playingVideo ? "border-accent text-accent" : "border-hairline"}`}
             >
               <CardIcon name="play" className="h-4 w-4" />
               {playingVideo ? t("photos") : t("video")}
@@ -425,7 +425,7 @@ export function PassportScreen({
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/95" onClick={() => setFull(false)}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={photos[photo].url} alt="" className="max-h-full max-w-full object-contain" />
-          <button type="button" onClick={() => setFull(false)} className="absolute right-4 top-4 h-12 rounded-md bg-card px-4 text-sm">
+          <button type="button" onClick={() => setFull(false)} className="absolute end-4 top-4 h-12 rounded-md bg-card px-4 text-sm">
             {t("close")}
           </button>
         </div>

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound, permanentRedirect, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { setRequestLocale, getTranslations, getFormatter } from "next-intl/server";
-import { SUPPORTED_LOCALES } from "@/lib/locales";
+import { SUPPORTED_LOCALES, intlLocale } from "@/lib/locales";
 import { readProductBySlug } from "@/lib/products/read";
 import { readRubricTree } from "@/lib/rubrics/read";
 import { findRubricById, pathOf, rubricFields, rubricName } from "@/lib/rubrics/tree";
@@ -812,17 +812,17 @@ export default async function ProductPage({
             <table className="w-full min-w-[26rem] text-sm">
               <thead>
                 <tr className="border-b border-hairline text-[11px] uppercase tracking-[0.14em] text-muted">
-                  <th className="px-3 py-2 text-left font-normal">{t("sizeChart.label")}</th>
+                  <th className="px-3 py-2 text-start font-normal">{t("sizeChart.label")}</th>
                   {sizeCols.map((c) => (
-                    <th key={c} className="px-3 py-2 text-left font-normal">
+                    <th key={c} className="px-3 py-2 text-start font-normal">
                       {t(`sizeChart.column.${c}`)}
                       {c === buyerSizeColumn ? (
-                        <span className="ml-1 text-fg">· {t("sizeChart.yours")}</span>
+                        <span className="ms-1 text-fg">· {t("sizeChart.yours")}</span>
                       ) : null}
                     </th>
                   ))}
                   {sizeHasMeasure ? (
-                    <th className="px-3 py-2 text-left font-normal">
+                    <th className="px-3 py-2 text-start font-normal">
                       {sizeChart.measureLabel ?? t("sizeChart.measure")}
                     </th>
                   ) : null}
@@ -1018,10 +1018,10 @@ export default async function ProductPage({
                   <p className="text-[13px] text-muted num">{t("attest.docNumber", { value: a.docNumber })}</p>
                 ) : null}
                 <p className="text-[12px] text-muted">
-                  {a.issuedAt ? t("attest.issuedAt", { date: a.issuedAt.toLocaleDateString(locale) }) : ""}
+                  {a.issuedAt ? t("attest.issuedAt", { date: a.issuedAt.toLocaleDateString(intlLocale(locale)) }) : ""}
                   {a.expiresAt
                     ? ` · ${t(a.state === "expired" ? "attest.expiredOn" : "attest.until", {
-                        date: a.expiresAt.toLocaleDateString(locale),
+                        date: a.expiresAt.toLocaleDateString(intlLocale(locale)),
                       })}`
                     : ""}
                 </p>
@@ -1057,7 +1057,7 @@ export default async function ProductPage({
                       <span className={expired ? "text-danger" : "text-muted"}>
                         {" · "}
                         {t(expired ? "certExpired" : "certUntil", {
-                          date: new Date(c.expiresOn).toLocaleDateString(locale),
+                          date: new Date(c.expiresOn).toLocaleDateString(intlLocale(locale)),
                         })}
                       </span>
                     ) : null}

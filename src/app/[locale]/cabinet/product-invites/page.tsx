@@ -3,6 +3,7 @@ import { requireCabinetUser } from "@/lib/cabinet/viewer";
 import { CabinetSectionShell } from "@/components/cabinet/section-shell";
 import { readMyProductInvites } from "@/lib/products/member-read";
 import { ProductInviteInbox } from "@/components/product/invite-inbox";
+import { intlLocale } from "@/lib/locales";
 
 export const dynamic = "force-dynamic";
 
@@ -42,7 +43,7 @@ export default async function ProductInvitesPage({ params }: { params: Promise<{
             blocks: i.blocks,
             stewardName: i.stewardName,
             invitedByName: i.invitedByName,
-            expiresAt: i.expiresAt.toLocaleDateString(locale),
+            expiresAt: i.expiresAt.toLocaleDateString(intlLocale(locale)),
             companies: i.companies,
           }))}
         />

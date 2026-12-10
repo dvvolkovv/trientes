@@ -20,6 +20,7 @@ import { hasPublicPrice, isPriceMode, tierPrice } from "@/lib/products/price-mod
 import { activeSale, applySale, type SalePromoRow } from "@/lib/promos/offer-sale";
 import { lineTax, type TaxRegime } from "@/lib/tax/vat";
 import { lotState, pickFefo } from "@/lib/warehouse/lots";
+import { intlLocale } from "@/lib/locales";
 
 export type TillItem = {
   productId: string;
@@ -223,7 +224,7 @@ export function TillForm({
   }, [lines, byId, items, taxRegime, shelfCountry, shelfId]);
 
   const money = (value: number) =>
-    new Intl.NumberFormat(locale, { style: "currency", currency: preview.currency }).format(value);
+    new Intl.NumberFormat(intlLocale(locale), { style: "currency", currency: preview.currency }).format(value);
 
   const field =
     "w-full rounded-[10px] border border-hairline bg-card px-3 py-2 text-[16px] md:text-[14px]";
@@ -371,14 +372,14 @@ export function TillForm({
               <button
                 type="button"
                 onClick={() => add(i.productId)}
-                className="min-h-12 w-full rounded-[10px] border border-hairline px-3 text-left text-[13px] hover:border-accent"
+                className="min-h-12 w-full rounded-[10px] border border-hairline px-3 text-start text-[13px] hover:border-accent"
               >
                 <span className="block truncate">{i.name}</span>
                 <span className="block text-[11.5px] text-muted num">
                   {/* У договорного режима публичной цены нет вовсе (слайс ER): «12,00 €»
                       читалось бы как «продаём по 12», а продавец этого не обещал. */}
                   {hasPublicPrice(isPriceMode(i.priceMode) ? i.priceMode : "FIXED")
-                    ? new Intl.NumberFormat(locale, { style: "currency", currency: i.currency }).format(
+                    ? new Intl.NumberFormat(intlLocale(locale), { style: "currency", currency: i.currency }).format(
                         shownPrice(i, 1),
                       )
                     : t("negotiablePrice")}
@@ -470,8 +471,8 @@ export function TillForm({
                             {lot.expiresAt && state !== "recalled"
                               ? ` · ${
                                   state === "expired"
-                                    ? t("lotExpired", { date: lot.expiresAt.toLocaleDateString(locale) })
-                                    : t("lotExpires", { date: lot.expiresAt.toLocaleDateString(locale) })
+                                    ? t("lotExpired", { date: lot.expiresAt.toLocaleDateString(intlLocale(locale)) })
+                                    : t("lotExpires", { date: lot.expiresAt.toLocaleDateString(intlLocale(locale)) })
                                 }`
                               : ""}
                           </option>

@@ -56,7 +56,7 @@ export function PublicFieldsForm({
               disabled={pending}
               aria-pressed={on}
               onClick={() => toggle(key)}
-              className={`flex min-h-[48px] items-center justify-between gap-3 rounded-[14px] border px-3 text-left text-[13px] transition-colors ${
+              className={`flex min-h-[48px] items-center justify-between gap-3 rounded-[14px] border px-3 text-start text-[13px] transition-colors ${
                 on ? "border-accent bg-accent/10" : "border-hairline bg-bg-tint text-muted"
               }`}
             >

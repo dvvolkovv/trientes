@@ -62,7 +62,7 @@ export async function CoinRequestList() {
             <span className="num text-[11px] uppercase tracking-wider text-muted">
               {r.symbol}
             </span>
-            <span className={`ml-auto ${badgeCls(r.status)}`}>
+            <span className={`ms-auto ${badgeCls(r.status)}`}>
               {t(`status.${r.status}`)}
             </span>
           </div>

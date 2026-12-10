@@ -26,6 +26,8 @@ import type { StepTranslator } from "@/components/coin-detail/route-steps-panel"
 import type { CompassMode } from "@/lib/compass-mode";
 import { useTranslations } from "next-intl";
 import { merchantCategory } from "@/lib/merchant-categories";
+import { DirArrow } from "@/components/dir-arrow";
+import { deckOffset, documentDir } from "@/lib/direction";
 
 export { MODE_ICON };
 export type { SheetRoute };
@@ -225,6 +227,7 @@ export function PoiSheet({
         dx,
         width: deckWidth || 1,
         velocity: dx / ms,
+        dir: documentDir(),
       });
       if (next !== page) onPageChange(next);
     },
@@ -232,10 +235,13 @@ export function PoiSheet({
   );
 
   const index = Math.max(0, pages.indexOf(page));
+  // Направление читается у живой страницы, а не из свойства: оно уже стоит на
+  // `<html>`, и тащить его через полдюжины компонентов значило бы однажды забыть.
+  const dir = documentDir();
   const offset =
     drag === null
-      ? -index * deckWidth
-      : dragOffset({ pages, page, dx: drag, width: deckWidth || 1 });
+      ? deckOffset(index, deckWidth, dir)
+      : dragOffset({ pages, page, dx: drag, width: deckWidth || 1, dir });
   const onMapPage = page === "map";
 
   const container = [
@@ -254,7 +260,7 @@ export function PoiSheet({
     // не нажать вовсе (жалоба владельца 2 декабря). `dvh` следует за видимой
     // высотой, а `env(safe-area-inset-bottom)` оставляет место домашней полоске.
     "fixed inset-x-0 top-0 h-[100dvh] pb-[env(safe-area-inset-bottom)]",
-    "md:absolute md:inset-y-3 md:right-auto md:left-3 md:top-3 md:bottom-3 md:h-auto md:w-[380px] md:rounded-[18px] md:border md:border-hairline md:bg-card md:shadow-none md:pointer-events-auto md:pb-0",
+    "md:absolute md:inset-y-3 md:end-auto md:start-3 md:top-3 md:bottom-3 md:h-auto md:w-[380px] md:rounded-[18px] md:border md:border-hairline md:bg-card md:shadow-none md:pointer-events-auto md:pb-0",
   ].join(" ");
 
   // Шапка и закладки стоят в разметке раньше окна карты, а тень-заливка
@@ -288,7 +294,7 @@ export function PoiSheet({
           href={backTo.href}
           className={`flex min-h-[44px] shrink-0 items-center gap-2 border-b border-hairline px-4 text-[13px] font-semibold text-muted-strong hover:text-foreground ${chrome}`}
         >
-          <span aria-hidden>←</span>
+          <DirArrow back />
           <span className="truncate">{backTo.label}</span>
         </a>
       ) : null}
@@ -324,7 +330,7 @@ export function PoiSheet({
           type="button"
           onClick={onClose}
           aria-label={t("close")}
-          className="-mr-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[18px] text-muted hover:bg-bg-tint hover:text-foreground"
+          className="-me-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[18px] text-muted hover:bg-bg-tint hover:text-foreground"
         >
           ✕
         </button>

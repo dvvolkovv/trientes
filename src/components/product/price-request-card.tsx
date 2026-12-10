@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { canAccept, canMove } from "@/lib/products/wholesale";
 import { OFFER_CURRENCIES } from "@/lib/products/offers-rules";
 import { ADMIN_BUTTON, ADMIN_BUTTON_DANGER, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
+import { intlLocale } from "@/lib/locales";
 
 export type RequestRoundCard = {
   id: string;
@@ -74,7 +75,7 @@ export function PriceRequestCard({
   const locale = useLocale();
   const router = useRouter();
   // Дата — в формате языка страницы, а не браузера (находка DD).
-  const fmt = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString(locale) : "");
+  const fmt = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString(intlLocale(locale)) : "");
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const [moving, setMoving] = useState(false);

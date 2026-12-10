@@ -103,7 +103,7 @@ export async function NativeChainBlock({
               <dd className="text-[14px] num">
                 {t("seconds", { value: verified.blockSeconds })}
                 {verified.bestNumber != null && (
-                  <span className="text-muted text-xs ml-2">
+                  <span className="text-muted text-xs ms-2">
                     {t("measuredAt", { block: verified.bestNumber.toLocaleString("en-US") })}
                   </span>
                 )}
@@ -137,7 +137,7 @@ export async function NativeChainBlock({
               <dd className="text-[14px] num">
                 {verified.minGasPrice}
                 {cosmos ? ` ${cosmos.denom}` : ""}
-                <span className="text-muted text-xs ml-2">{t("feeNotMeasured")}</span>
+                <span className="text-muted text-xs ms-2">{t("feeNotMeasured")}</span>
               </dd>
             </div>
           )}
@@ -153,11 +153,11 @@ export async function NativeChainBlock({
                       verified.tokenSymbol ?? cardSymbol
                     }`}
                 {priceUsd != null && priceUsd > 0 && verified.transferFeeTokens > 0 && (
-                  <span className="text-muted text-xs ml-2 num">
+                  <span className="text-muted text-xs ms-2 num">
                     ≈ ${formatFeeAmount(verified.transferFeeTokens * priceUsd)}
                   </span>
                 )}
-                <span className="text-muted text-xs ml-2">
+                <span className="text-muted text-xs ms-2">
                   {probabilisticFinality
                     ? t("transferFeeHintUtxo")
                     : facts?.family === "EVM"
@@ -175,7 +175,7 @@ export async function NativeChainBlock({
           <dt className="text-[14px] text-muted">{t("supplyHere")}</dt>
           <dd className="text-[14px] num">
             {networkSupply}
-            <span className="text-muted text-xs ml-2">{t("supplyHereHint")}</span>
+            <span className="text-muted text-xs ms-2">{t("supplyHereHint")}</span>
           </dd>
         </div>
       )}

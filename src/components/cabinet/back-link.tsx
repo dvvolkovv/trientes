@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DirArrow } from "@/components/dir-arrow";
 
 /**
  * Кнопка возврата — одна на кабинет человека и на кабинет предприятия.
@@ -13,7 +14,7 @@ export function CabinetBackLink({ href, label }: { href: string; label: string }
       href={href}
       className="inline-flex h-11 items-center rounded-full border border-hairline px-4 text-[13px] font-semibold uppercase tracking-wider text-muted transition-colors hover:border-accent/60 hover:text-foreground"
     >
-      ← {label}
+      <DirArrow back /> {label}
     </Link>
   );
 }

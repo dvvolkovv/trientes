@@ -15,6 +15,7 @@ import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY, ADMIN_TILE_CHOICE } from "@/lib/a
 import { PRODUCT_BLOCKS } from "@/lib/products/blocks";
 import { cancelAttestationRequest, requestAttestation } from "@/app/actions/attestations";
 import { findExperts } from "@/app/actions/attestation-search";
+import { intlLocale } from "@/lib/locales";
 
 export type AttestationRowView = {
   id: string;
@@ -62,7 +63,7 @@ export function AttestationTools({
   const [done, setDone] = useState<string | null>(null);
 
   const fmtDate = (iso: string | null) =>
-    iso ? new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(new Date(iso)) : "—";
+    iso ? new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: "medium" }).format(new Date(iso)) : "—";
 
   function search() {
     setError(null);

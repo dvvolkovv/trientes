@@ -89,7 +89,7 @@ export function ExportControlForm({
 
   return (
     <div className="space-y-2">
-      <button type="button" onClick={() => setOpen(!open)} className={`${ADMIN_TILE_CHOICE} text-left`}>
+      <button type="button" onClick={() => setOpen(!open)} className={`${ADMIN_TILE_CHOICE} text-start`}>
         <span className="font-semibold">{t("heading")}</span>
         <span className="block text-[12.5px] text-muted leading-tight">{summary}</span>
       </button>

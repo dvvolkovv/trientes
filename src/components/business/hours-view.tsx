@@ -69,7 +69,7 @@ export async function HoursTable({
             className={`flex items-baseline justify-between gap-3 text-[12.5px] ${today ? "font-semibold" : "text-muted"}`}
           >
             <span>{t(`day.${day}`)}</span>
-            <span className="num text-right">
+            <span className="num text-end">
               {d.kind === "allday"
                 ? t("kind.allday")
                 : d.kind === "closed"
