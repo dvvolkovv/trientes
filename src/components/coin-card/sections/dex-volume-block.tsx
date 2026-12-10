@@ -26,9 +26,17 @@ export type DexVolumeRow = {
 export async function DexVolumeBlock({
   rows,
   symbol,
+  /**
+   * Несёт ли строка рынка выше цену. Торговлю закрыли — цены в ней нет, и
+   * оговорка «пара там — источник нашей цены» становится неправдой: подпись,
+   * которая спорит с таблицей над ней, хуже её отсутствия (правило CV «один
+   * факт — одно место»).
+   */
+  rowHasPrice = true,
 }: {
   rows: DexVolumeRow[];
   symbol: string;
+  rowHasPrice?: boolean;
 }) {
   const t = await getTranslations("coinCard.dexVolume");
   if (rows.length === 0) return null;
@@ -82,7 +90,7 @@ export async function DexVolumeBlock({
       {/* Строка рынка выше несёт ту же сумму, а пара в ней — та, по которой у
           нас цена: без этой оговорки число в таблице читалось бы как объём
           одной пары. */}
-      <p className="text-[11px] text-muted mt-1">{t("rowNote")}</p>
+      {rowHasPrice && <p className="text-[11px] text-muted mt-1">{t("rowNote")}</p>}
 
       {traded.length > 0 && (
         <ul className="mt-3 divide-y divide-hairline border-t border-hairline">

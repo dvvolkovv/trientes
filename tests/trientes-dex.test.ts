@@ -162,6 +162,20 @@ describe("readPairPrice", () => {
   it("пара, которой сеть не котирует, — отказ, а не выдуманная цена", async () => {
     const node = nodeOf([]);
     expect(await readPairPrice(REGISTRY, "TAL", "LINK", node.fetch)).toEqual({ error: "pair_not_found" });
+  });
+
+  // Закрытая монета — свой код: цену по ней больше никто не подтверждает, и
+  // прежний `pair_not_found` прятал это среди нормы (слайс FM).
+  it("закрытая монета отвечает coin_closed, а не pair_not_found", async () => {
+    const node = nodeOf([]);
+    const closed = {
+      ...REGISTRY,
+      coins: REGISTRY.coins.map((c) => (c.symbol === "TAL" ? { ...c, open: false } : c)),
+    };
+    expect(await readPairPrice(closed, "TAL", "USDT", node.fetch)).toEqual({ error: "coin_closed" });
+    expect(await readPairPrice(closed, "ZZZ", "USDT", node.fetch)).toEqual({
+      error: "pair_not_found",
+    });
     expect(node.quoteCalls()).toBe(0);
   });
 

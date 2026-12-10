@@ -271,7 +271,11 @@ export async function MarketsSection({
         })}
       </ul>
 
-      <DexVolumeBlock rows={dexVolumes} symbol={symbol} />
+      <DexVolumeBlock
+        rows={dexVolumes}
+        symbol={symbol}
+        rowHasPrice={markets.some((m) => isOwnDexMarket(m) && m.priceUsd != null)}
+      />
     </section>
   );
 }

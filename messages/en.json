@@ -3147,7 +3147,8 @@
         "base_mismatch": "this pair is not about this coin",
         "no_usd_route": "this quote cannot be routed to the dollar",
         "exchange_unreachable": "the exchange was unreachable, we will retry",
-        "exchange_error": "the exchange returned something unreadable, we will retry"
+        "exchange_error": "the exchange returned something unreadable, we will retry",
+        "coin_closed": "trading in this coin is closed here"
       }
     },
     "dexVolume": {
@@ -3920,7 +3921,8 @@
         "no_markets": "This card lists no markets",
         "forbidden": "No rights to the markets section",
         "card_not_found": "Card not found"
-      }
+      },
+      "stale": "last known price, no one has confirmed it since"
     },
     "claim": {
       "title": "Ownership verification",

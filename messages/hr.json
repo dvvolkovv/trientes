@@ -3147,7 +3147,8 @@
         "base_mismatch": "ovaj par se ne odnosi na ovu kovanicu",
         "no_usd_route": "ovu kotaciju nije moguće usmjeriti prema dolaru",
         "exchange_unreachable": "burza nije bila dostupna, pokušat ćemo ponovno",
-        "exchange_error": "burza je vratila nešto nečitljivo, pokušat ćemo ponovno"
+        "exchange_error": "burza je vratila nešto nečitljivo, pokušat ćemo ponovno",
+        "coin_closed": "trgovanje ovom kovanicom je ovdje zatvoreno"
       }
     },
     "dexVolume": {
@@ -3920,7 +3921,8 @@
         "no_markets": "Ova kartica ne navodi nijedno tržište",
         "forbidden": "Nemate prava za odjeljak tržišta",
         "card_not_found": "Kartica nije pronađena"
-      }
+      },
+      "stale": "posljednja poznata cijena, nitko je od tada nije potvrdio"
     },
     "claim": {
       "title": "Potvrda vlasništva",

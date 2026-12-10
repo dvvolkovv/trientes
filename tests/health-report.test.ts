@@ -88,7 +88,7 @@ describe("probe, ageWords", () => {
 const facts = (patch: Partial<HealthFacts> = {}): HealthFacts => ({
   at: NOW,
   probes: [probe("цены монет", new Date("2026-11-09T21:55:00Z"), 40, NOW), probe("новости", new Date("2026-11-09T18:00:00Z"), 120, NOW)],
-  cards: { cards: 56, factsErrors: {}, factsStale: 0, supplyErrors: { supply_unsupported: 19 }, mismatched: 0 },
+  cards: { cards: 56, factsErrors: {}, factsStale: 0, supplyErrors: { supply_unsupported: 19 }, mismatched: 0, ownDexClosed: [] },
   queue: { cards: 0, points: 0 },
   log: null,
   pages: [{ path: "/en", status: 200, ms: 120 }],

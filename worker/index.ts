@@ -906,9 +906,10 @@ async function runOwnDexMarketJob() {
     }
     // Молчит прогон, которому нечего сказать: строка о девяти карточках без
     // единого чтения каждые две минуты утопила бы лог (правило слайса AA).
-    if (stats.failed > 0 || stats.volumeReads > 0) {
+    if (stats.failed > 0 || stats.closed > 0 || stats.volumeReads > 0) {
       console.log(
-        `[worker] own-dex markets ok: ${stats.written} written, ${stats.failed} failed ` +
+        `[worker] own-dex markets ok: ${stats.written} written, ${stats.failed} failed, ` +
+          `${stats.closed} closed ` +
           `${JSON.stringify(stats.errors)}; volume: ${stats.volumeTraded}/${stats.volumePairs} ` +
           `pairs traded, ${stats.volumeReads} read, ${stats.volumeActive} active, ` +
           `${stats.volumeFailed} failed, ${stats.volumeSkipped} skipped in ${Date.now() - t0}ms`,

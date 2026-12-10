@@ -3147,7 +3147,8 @@
         "base_mismatch": "tento pár sa netýka tejto mince",
         "no_usd_route": "túto kotáciu nemožno previesť na dolár",
         "exchange_unreachable": "burza bola nedostupná, skúsime znova",
-        "exchange_error": "burza vrátila nečitateľnú odpoveď, skúsime znova"
+        "exchange_error": "burza vrátila nečitateľnú odpoveď, skúsime znova",
+        "coin_closed": "obchodovanie s touto mincou je tu uzavreté"
       }
     },
     "dexVolume": {
@@ -3920,7 +3921,8 @@
         "no_markets": "Táto karta neuvádza žiadne trhy",
         "forbidden": "Nemáte práva na sekciu trhov",
         "card_not_found": "Karta sa nenašla"
-      }
+      },
+      "stale": "posledná známa cena, odvtedy ju nikto nepotvrdil"
     },
     "claim": {
       "title": "Overenie vlastníctva",

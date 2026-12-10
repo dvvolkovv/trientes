@@ -3147,7 +3147,8 @@
         "base_mismatch": "dieses Paar betrifft nicht diese Münze",
         "no_usd_route": "diese Notierung lässt sich nicht in Dollar umrechnen",
         "exchange_unreachable": "die Börse war nicht erreichbar, wir versuchen es erneut",
-        "exchange_error": "die Börse antwortete unverständlich, wir versuchen es erneut"
+        "exchange_error": "die Börse antwortete unverständlich, wir versuchen es erneut",
+        "coin_closed": "Der Handel mit diesem Coin ist hier geschlossen"
       }
     },
     "dexVolume": {
@@ -3920,7 +3921,8 @@
         "no_markets": "In dieser Karte ist kein Markt angegeben",
         "forbidden": "Keine Rechte für den Bereich Märkte",
         "card_not_found": "Karte nicht gefunden"
-      }
+      },
+      "stale": "zuletzt bekannter Preis, seitdem nicht bestätigt"
     },
     "claim": {
       "title": "Eigentumsnachweis",

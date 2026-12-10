@@ -77,6 +77,12 @@ export interface CardsHealth {
   supplyErrors: Record<string, number>;
   /** Карточки, где сеть расходится с заявленным. */
   mismatched: number;
+  /**
+   * Монеты, по которым наш обмен закрыл торговлю (`coin_closed`, слайс FM).
+   * Строка рынка такой карточки остаётся без цены, и это состояние обмена, а
+   * не сбой прогона: сам прогон при нём свеж, и по свежести его не поймать.
+   */
+  ownDexClosed: string[];
 }
 
 /**
@@ -300,6 +306,10 @@ export function renderHealthReport(f: HealthFacts): string {
   if (c.factsStale) cardLines.push(`Факты старше суток: ${c.factsStale}.`);
   if (Object.keys(c.supplyErrors).length) cardLines.push(`Ошибки выпуска: ${codes(c.supplyErrors)}.`);
   if (c.mismatched) cardLines.push(`Расхождений с сетью: ${c.mismatched}.`);
+  // Закрытая торговля — громко и по именам: «монета закрыта» без имени не
+  // говорит, чью карточку смотреть (правило AA про безымянную ветхую строку).
+  if (c.ownDexClosed.length)
+    cardLines.push(`Наш обмен закрыл торговлю: ${c.ownDexClosed.join(", ")} — цены у этих карточек нет.`);
   out.push("", ...cardLines);
 
   if (f.log) {
@@ -502,7 +512,7 @@ export async function collectHealth(deps: HealthDeps): Promise<HealthFacts> {
     });
   }
 
-  const [cards, factsErr, factsStale, supplyErr, mismatched, pendingCards, pendingPoints, signups] = await Promise.all([
+  const [cards, factsErr, factsStale, supplyErr, mismatched, pendingCards, pendingPoints, signups, ownDexClosedRows] = await Promise.all([
     prisma.coinCardChainFacts.count(),
     prisma.coinCardChainFacts.groupBy({ by: ["checkError"], _count: true, where: { checkError: { not: null } } }) as never as Promise<
       { _count: number; checkError: string | null }[]
@@ -515,6 +525,13 @@ export async function collectHealth(deps: HealthDeps): Promise<HealthFacts> {
     prisma.coinCard.count({ where: { status: "PENDING" } }),
     prisma.companyPoint.count({ where: { status: "PENDING" } }),
     prisma.user.count({ where: { createdAt: { gte: dayAgo } } }),
+    // Закрытая торговля на своём обмене: читается по самой строке рынка, а не
+    // по свежести прогона — прогон при этом ходит и отвечает исправно.
+    prisma.coinCardMarket.findMany({
+      where: { kind: "DEX", exchangeName: OWN_DEX_NAME, checkError: "coin_closed" },
+      select: { card: { select: { symbol: true } } },
+      take: 20,
+    }) as never as Promise<{ card: { symbol: string } }[]>,
   ]);
 
   let log: LogSummary | null = null;
@@ -547,6 +564,7 @@ export async function collectHealth(deps: HealthDeps): Promise<HealthFacts> {
       factsStale,
       supplyErrors: count(supplyErr.map((r) => ({ _count: r._count, key: r.checkError }))),
       mismatched,
+      ownDexClosed: ownDexClosedRows.map((r) => r.card.symbol),
     },
     queue: { cards: pendingCards, points: pendingPoints },
     log,

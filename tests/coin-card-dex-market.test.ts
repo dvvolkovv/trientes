@@ -8,7 +8,16 @@ import {
   type PrismaLike,
 } from "../src/lib/coin-card-dex-market";
 import type { FetchLike } from "../src/lib/trientes-dex";
-import { COINS, PAIRS, QUOTE_OK, QUOTE_REFUSED, TICKERS } from "./fixtures/trientes-dex";
+import {
+  COINS,
+  COINS_V3_CLOSED,
+  PAIRS,
+  PAIRS_V3_CLOSED,
+  QUOTE_OK,
+  QUOTE_REFUSED,
+  TICKERS,
+  TICKERS_V3_CLOSED,
+} from "./fixtures/trientes-dex";
 
 const NOW = new Date("2026-11-11T20:00:00.000Z");
 
@@ -78,6 +87,25 @@ function nodeOf(quotes: string[], series?: Record<string, unknown>): FetchLike {
   };
 }
 
+/** Узел, отдающий живой снимок 10 декабря: TAL закрыт, остальные монеты открыты. */
+function closedNode(quotes: string[] = []): FetchLike {
+  const queue = [...quotes];
+  return async (url, init) => {
+    if (String(url).includes("/exchange-api/")) {
+      return new Response(JSON.stringify({ pairs: [] }), { status: 200 });
+    }
+    const body = JSON.parse(String(init?.body)) as { params: [string, string] };
+    const map: Record<string, string> = {
+      SwapApi_tickers: TICKERS_V3_CLOSED,
+      SwapApi_pairs: PAIRS_V3_CLOSED,
+      SwapApi_coins: COINS_V3_CLOSED,
+    };
+    const result =
+      body.params[0] === "SwapApi_quote" ? (queue.shift() ?? QUOTE_REFUSED) : map[body.params[0]];
+    return new Response(JSON.stringify({ jsonrpc: "2.0", id: 1, result }), { status: 200 });
+  };
+}
+
 function prismaOf(rows: Array<{ id: string; symbol: string }>, existing: string | null = null) {
   const writes: Array<{ op: string; data: Record<string, unknown> }> = [];
   const volumes: Array<{ pair: string; data: Record<string, unknown> }> = [];
@@ -132,6 +160,13 @@ describe("readOwnDexMarket", () => {
     expect(r).toEqual({ fact: null, error: "pair_not_found" });
   });
 
+  // «Монеты у нас нет» и «торговлю закрыли» — разные ответы обмена: первый
+  // норма для большинства карточек, второй означает, что рынок пропал.
+  it("закрытая монета отличается от отсутствующей своим кодом", async () => {
+    const r = await readOwnDexMarket({ id: "c1", symbol: "TAL" }, closedNode());
+    expect(r).toEqual({ fact: null, error: "coin_closed" });
+  });
+
   // Монета без стейбловой пары с обмена не пропадает: рынок наш и настоящий,
   // а цена в долларах через второе наше же число не считается.
   it("у LTC пары только к BTC и ETH — рынок есть, цены нет", async () => {
@@ -174,6 +209,7 @@ describe("syncOwnDexMarkets", () => {
       cards: 0,
       written: 0,
       failed: 0,
+      closed: 0,
       errors: {},
       volumePairs: 0,
       volumeTraded: 0,
@@ -194,6 +230,44 @@ describe("syncOwnDexMarkets", () => {
     expect(stats.failed).toBe(1);
     expect(stats.errors.rpc_unreachable).toBe(1);
     expect(writes).toHaveLength(0);
+  });
+
+  // Живой случай 10 декабря: обмен закрыл торговлю TAL, прогон считал это
+  // нормой, и цена карточки простояла двенадцать часов.
+  it("закрытая торговля — не сбой и не тишина: строка остаётся без цены", async () => {
+    const { prisma, writes } = prismaOf([{ id: "c1", symbol: "TAL" }], "m1");
+    const stats = await syncOwnDexMarkets({ prisma, fetchImpl: closedNode(), now: NOW });
+    expect(stats.closed).toBe(1);
+    expect(stats.failed).toBe(0);
+    expect(stats.errors).toEqual({ coin_closed: 1 });
+    expect(writes).toHaveLength(1);
+    expect(writes[0].op).toBe("update");
+    expect(writes[0].data).toMatchObject({
+      priceUsd: null,
+      volumeUsd24h: null,
+      confirmedAt: null,
+      checkedAt: NOW,
+      checkError: "coin_closed",
+    });
+  });
+
+  it("закрытая монета без строки рынка ничего не заводит", async () => {
+    const { prisma, writes } = prismaOf([{ id: "c1", symbol: "TAL" }]);
+    const stats = await syncOwnDexMarkets({ prisma, fetchImpl: closedNode(), now: NOW });
+    expect(stats.closed).toBe(1);
+    expect(writes).toHaveLength(0);
+  });
+
+  it("открытые монеты того же снимка пишутся как раньше", async () => {
+    const { prisma, writes } = prismaOf([{ id: "c2", symbol: "BTC" }]);
+    const stats = await syncOwnDexMarkets({
+      prisma,
+      fetchImpl: closedNode([QUOTE_OK, QUOTE_OK]),
+      now: NOW,
+    });
+    expect(stats.closed).toBe(0);
+    expect(stats.written).toBe(1);
+    expect(writes[0].data.checkError).toBeNull();
   });
 });
 

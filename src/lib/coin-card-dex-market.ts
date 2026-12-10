@@ -122,8 +122,12 @@ export async function readOwnDexMarket(
   if ("error" in registry) return { fact: null, error: registry.error };
 
   const symbol = card.symbol.trim().toUpperCase();
-  const coin = registry.coins.find((c) => c.symbol === symbol && c.open);
-  if (!coin) return { fact: null, error: "pair_not_found" };
+  const listed = registry.coins.find((c) => c.symbol === symbol);
+  if (!listed) return { fact: null, error: "pair_not_found" };
+  // Монета есть, но торговля закрыта — свой код: цену по ней больше никто не
+  // подтверждает, и молчать об этом нельзя (разбор `coin_closed`).
+  if (!listed.open) return { fact: null, error: "coin_closed" };
+  const coin = listed;
 
   const asBase = registry.pairs.filter((p) => p.base === coin.ticker);
   const asQuote = registry.pairs.filter((p) => p.quote === coin.ticker);
@@ -158,11 +162,11 @@ export async function readOwnDexMarket(
   // записать такую карточку без цены значило бы стереть прежнюю верную.
   if (last) return { fact: null, error: last };
 
-  const listed = pairLabel(registry, asBase[0] ?? asQuote[0]);
-  if (!listed) return { fact: null, error: "registry_unreadable" };
+  const noPrice = pairLabel(registry, asBase[0] ?? asQuote[0]);
+  if (!noPrice) return { fact: null, error: "registry_unreadable" };
   return {
     error: null,
-    fact: { pair: listed.label, quote: listed.quote, priceUsd: null, spreadPct: null, markupPct: null },
+    fact: { pair: noPrice.label, quote: noPrice.quote, priceUsd: null, spreadPct: null, markupPct: null },
   };
 }
 
@@ -187,6 +191,12 @@ export type DexMarketStats = {
   cards: number;
   written: number;
   failed: number;
+  /**
+   * Монет, по которым обмен закрыл торговлю. Не `failed`: это ответ обмена, а
+   * не сбой чтения (тот же разбор, что `unsupported` у выпуска в слайсе Y), —
+   * но и не тишина: закрытая монета остаётся в карточке с пометкой и без цены.
+   */
+  closed: number;
   errors: Record<string, number>;
   /** Пар записано разбивкой, из них с сделками за сутки. */
   volumePairs: number;
@@ -237,6 +247,41 @@ async function writeDexVolumes(args: {
 }
 
 /**
+ * Торговля монетой на обмене закрыта: строка рынка остаётся, цена уходит.
+ *
+ * Цену не сохраняем намеренно. Обмен **ответил** и сказал «этой монетой не
+ * торгуем» — значит рынка сейчас нет, и держать по нему число значило бы
+ * выдавать вчерашнюю котировку за живую; сохранять цену правило слайса C
+ * разрешает только при `exchange_unreachable`, когда мы не знаем ответа вовсе.
+ * `checkedAt` при этом ставим: проверка состоялась, ответ получен, — а видно
+ * беду по `checkError` (его читает и карточка, и ночной отчёт).
+ */
+async function markOwnDexClosed(args: {
+  prisma: PrismaLike;
+  cardId: string;
+  now: Date;
+}): Promise<void> {
+  const { prisma, cardId, now } = args;
+  const existing = await prisma.coinCardMarket.findFirst({
+    where: { cardId, kind: "DEX", exchangeName: OWN_DEX_NAME },
+    select: { id: true },
+  });
+  if (!existing) return;
+  await prisma.coinCardMarket.update({
+    where: { id: existing.id },
+    data: {
+      priceUsd: null,
+      volumeUsd24h: null,
+      change24h: null,
+      isOutlier: false,
+      confirmedAt: null,
+      checkedAt: now,
+      checkError: "coin_closed",
+    },
+  });
+}
+
+/**
  * Прогон по карточкам: у кого символ есть в реестре обмена — у того появляется
  * (или обновляется) строка рынка. Сбой чтения не стирает прежнюю цену, но и не
  * продлевает ей жизнь: индекс сам перестанет её брать через `OWN_DEX_MAX_AGE_MS`.
@@ -259,6 +304,7 @@ export async function syncOwnDexMarkets(args: {
     cards: 0,
     written: 0,
     failed: 0,
+    closed: 0,
     errors: {},
     volumePairs: 0,
     volumeTraded: 0,
@@ -285,6 +331,16 @@ export async function syncOwnDexMarkets(args: {
   for (const card of cards) {
     const res = await readOwnDexMarket(card, fetchImpl, registry);
     if (res.error) {
+      // Обмен закрыл торговлю монетой: цену по ней больше никто не
+      // подтверждает, поэтому строка остаётся с пометкой и **без цены**. Это
+      // исчезнувший рынок, а не недоступная биржа, — то же решение, которым
+      // сверка слайса C сохраняет цену только при `exchange_unreachable`.
+      if (res.error === "coin_closed") {
+        stats.closed++;
+        stats.errors[res.error] = (stats.errors[res.error] ?? 0) + 1;
+        await markOwnDexClosed({ prisma, cardId: card.id, now });
+        continue;
+      }
       // Нет пары — это не сбой карточки, а норма: таких карточек большинство.
       if (res.error !== "pair_not_found") {
         stats.failed++;

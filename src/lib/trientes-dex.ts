@@ -44,6 +44,17 @@ export type DexReadError =
    */
   | "quote_unreadable"
   | "pair_not_found"
+  /**
+   * Монета в реестре есть, но обмен закрыл по ней торговлю (`open: false`).
+   *
+   * Отдельный код от `pair_not_found`, и разница не косметическая: «монеты у
+   * нас нет» — норма для большинства карточек, а «торговлю закрыли» означает,
+   * что рынок был и пропал, то есть цена в карточке больше не подтверждается
+   * никем. Живой случай 10 декабря: TAL закрыт на обмене, прогон считал это
+   * нормой и молчал, цена карточки простояла двенадцать часов, и беду заметил
+   * только ночной отчёт по ветхой строке рынка.
+   */
+  | "coin_closed"
   | "quote_refused"
   | "spread_too_wide";
 
@@ -406,9 +417,12 @@ export async function readPairPrice(
   quoteSymbol: string,
   fetchImpl: FetchLike = fetch,
 ): Promise<DexPrice | { error: DexReadError }> {
-  const base = registry.coins.find((c) => c.symbol === baseSymbol.toUpperCase() && c.open);
-  const quote = registry.coins.find((c) => c.symbol === quoteSymbol.toUpperCase() && c.open);
+  // Закрытую монету отличаем от отсутствующей: «торговлю закрыли» и «монеты у
+  // нас нет» — разные ответы обмена, и первый обязан быть слышен.
+  const base = registry.coins.find((c) => c.symbol === baseSymbol.toUpperCase());
+  const quote = registry.coins.find((c) => c.symbol === quoteSymbol.toUpperCase());
   if (!base || !quote) return { error: "pair_not_found" };
+  if (!base.open || !quote.open) return { error: "coin_closed" };
   const pair = registry.pairs.find(
     (p) =>
       (p.base === base.ticker && p.quote === quote.ticker) ||

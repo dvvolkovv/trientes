@@ -3147,7 +3147,8 @@
         "base_mismatch": "el par no es de esta moneda",
         "no_usd_route": "esta cotización no se puede llevar a dólares",
         "exchange_unreachable": "el exchange no respondió, lo repetiremos",
-        "exchange_error": "el exchange respondió algo ilegible, lo repetiremos"
+        "exchange_error": "el exchange respondió algo ilegible, lo repetiremos",
+        "coin_closed": "el comercio de esta moneda está cerrado aquí"
       }
     },
     "dexVolume": {
@@ -3920,7 +3921,8 @@
         "no_markets": "La tarjeta no declara ningún mercado",
         "forbidden": "Sin permisos para la sección de mercados",
         "card_not_found": "Tarjeta no encontrada"
-      }
+      },
+      "stale": "último precio conocido, nadie lo ha confirmado desde entonces"
     },
     "claim": {
       "title": "Verificación de propiedad",

@@ -3147,7 +3147,8 @@
         "base_mismatch": "bu parite bu coine ait değil",
         "no_usd_route": "bu kotasyon dolara çevrilemiyor",
         "exchange_unreachable": "borsaya ulaşılamadı, yeniden denenecek",
-        "exchange_error": "borsa anlaşılmaz yanıt verdi, yeniden denenecek"
+        "exchange_error": "borsa anlaşılmaz yanıt verdi, yeniden denenecek",
+        "coin_closed": "bu coin için alım satım burada kapalı"
       }
     },
     "dexVolume": {
@@ -3920,7 +3921,8 @@
         "no_markets": "Bu kartta hiç piyasa bildirilmemiş",
         "forbidden": "Piyasalar bölümü için yetki yok",
         "card_not_found": "Kart bulunamadı"
-      }
+      },
+      "stale": "bilinen son fiyat, o zamandan beri kimse doğrulamadı"
     },
     "claim": {
       "title": "Sahiplik doğrulaması",

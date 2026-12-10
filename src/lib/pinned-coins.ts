@@ -4,6 +4,7 @@ import { redis } from "@/lib/redis";
 import { KEYS, TTL } from "@/lib/sync/keys";
 import { circulatingCoins } from "@/lib/coin-card-circulating";
 import { coinsToNumber } from "@/lib/coin-card-supply";
+import { indexStale } from "@/lib/coin-card-index-age";
 
 /**
  * Строка основного списка монет. От `MarketRow` отличается одним: капитализации
@@ -42,13 +43,6 @@ export const PINNED_CARD_COINS: readonly { slug: string; position: number }[] = 
   { slug: "taler", position: 8 },
 ];
 
-/**
- * Свежесть индекса, при которой цену ещё можно ставить в список. Прогон своего
- * обмена ходит раз в час; молчавший пять дней читатель (живой случай 13–18
- * ноября) не должен оставлять в списке цену, которой никто не подтверждал —
- * лучше строки нет вовсе, чем строка с ценой прошлой недели.
- */
-const INDEX_FRESH_MS = 6 * 60 * 60 * 1000;
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -166,7 +160,11 @@ export function buildPinnedRow(
   if (card.coinId) return null;
   const index = card.priceIndex;
   if (!index) return null;
-  if (now.getTime() - index.computedAt.getTime() > INDEX_FRESH_MS) return null;
+  // Свежесть индекса — одно правило на проект (`coin-card-index-age.ts`): его
+  // читает и этот список, и шапка карточки. Молчавший пять дней читатель (живой
+  // случай 13–18 ноября) не должен оставлять в списке цену, которой никто не
+  // подтверждал — лучше строки нет вовсе, чем строка с ценой прошлой недели.
+  if (indexStale(index.computedAt, now)) return null;
 
   const circulating = circulatingCoins(card);
   const claimed = (card.tokenomics ?? {}) as { max?: number | null };

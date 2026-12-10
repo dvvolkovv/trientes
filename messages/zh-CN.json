@@ -3147,7 +3147,8 @@
         "base_mismatch": "该交易对不属于这枚币",
         "no_usd_route": "该计价币无法换算成美元",
         "exchange_unreachable": "交易所暂时无法访问，稍后重试",
-        "exchange_error": "交易所返回了无法解析的数据，稍后重试"
+        "exchange_error": "交易所返回了无法解析的数据，稍后重试",
+        "coin_closed": "此处该币种交易已关闭"
       }
     },
     "dexVolume": {
@@ -3920,7 +3921,8 @@
         "no_markets": "这张卡片没有申报任何市场",
         "forbidden": "没有市场板块的权限",
         "card_not_found": "未找到卡片"
-      }
+      },
+      "stale": "最后一次已知价格，此后无人确认"
     },
     "claim": {
       "title": "所有权验证",

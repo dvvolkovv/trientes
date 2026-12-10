@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { formatCompact, formatPercent, formatPrice } from "@/lib/format";
 import { getProvenance } from "@/lib/coin-card-provenance";
+import { indexStale } from "@/lib/coin-card-index-age";
 import { ProvenanceBadge } from "./provenance-badge";
 import { IndexMethodology } from "./index-methodology";
 import { CirculatingLine } from "./circulating-line";
@@ -36,11 +37,21 @@ export async function PriceIndexBlock({
   const t = await getTranslations("coinCard.index");
   const up = (index.change24h ?? 0) >= 0;
   const at = new Date(index.computedAt).toISOString().slice(0, 16).replace("T", " ");
+  // Индекс пересчитывается из подтверждённых рынков, и сбой прежние числа не
+  // стирает (слайс C). Поэтому цена, которой никто не подтверждал полдня,
+  // подписывается «последняя известная» и показывается приглушённо: тот же
+  // шрифт, что у живой цены, выдавал бы вчерашнюю котировку за сегодняшнюю
+  // (живой случай 10 декабря — закрытая торговля TAL на нашем обмене).
+  const stale = indexStale(index.computedAt, new Date());
 
   return (
     <div className="mt-5">
       <div className="flex flex-wrap items-baseline gap-3">
-        <span className="num text-[32px] md:text-[40px] font-bold tracking-[-0.03em]">
+        <span
+          className={`num text-[32px] md:text-[40px] font-bold tracking-[-0.03em] ${
+            stale ? "text-muted" : ""
+          }`}
+        >
           {formatPrice(index.priceUsd)}
         </span>
         {index.change24h != null && (
@@ -56,6 +67,7 @@ export async function PriceIndexBlock({
         {index.volumeUsd24h > 0 && (
           <>{t("volume", { value: formatCompact(index.volumeUsd24h) })} · </>
         )}
+        {stale ? <>{t("stale")} · </> : null}
         {t(`confidence.${index.confidence}`)} · {at} UTC
       </div>
       <CirculatingLine view={circulating} symbol={symbol} at={supplyAt} />
