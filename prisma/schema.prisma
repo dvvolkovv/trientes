@@ -5356,6 +5356,19 @@ model SpecialistMessage {
   classSlotId String?
   classSlot   ClassSlot? @relation("SpecialistMessageSlot", fields: [classSlotId], references: [id], onDelete: SetNull)
 
+  /// Вложения (слайс FP): фото, документ, голосовое. Лежат **приватно**
+  /// (`PRO_CHAT_MEDIA_ROOT`) и отдаются маршрутом с проверкой стороны нитки — это
+  /// снимки чужой квартиры и чужой голос, а не логотип (приём AO, BI, DE).
+  /// Форма записи — `{ name, filename, size, mime, at }`, читается терпимо.
+  attachments Json?
+
+  /// Точка на карте (ТЗ: «геолокация — например, точка, куда ехать»). Поля, а не
+  /// вложение: это не файл. Координат человека мы не храним (решение BG) — здесь он
+  /// отправляет их сам, и нажатие и есть согласие.
+  geoLat   Float?
+  geoLon   Float?
+  geoLabel String?
+
   createdAt DateTime @default(now())
 
   @@index([threadId, createdAt])

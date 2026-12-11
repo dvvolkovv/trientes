@@ -60,6 +60,8 @@ export default async function ProThreadPage({
           slot: m.slot
             ? { name: m.slot.name, startsAt: m.slot.startsAt.toISOString(), timezone: m.slot.timezone }
             : null,
+          attachments: m.attachments,
+          geo: m.geo,
         }))}
       />
     </CabinetSectionShell>

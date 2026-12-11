@@ -4,14 +4,13 @@ import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
-import {
-  blockProThread,
-  markProThreadRead,
-  replyInProThread,
-  unblockProThread,
-} from "@/app/actions/specialist-messages";
-import { PRO_BODY_CHARS, type ProSide } from "@/lib/specialists/messages";
-import { CARD_ACTION, CARD_ACTION_PRIMARY } from "@/lib/company-card-ui";
+import { blockProThread, markProThreadRead, unblockProThread } from "@/app/actions/specialist-messages";
+import { type ProSide } from "@/lib/specialists/messages";
+import { CARD_ACTION } from "@/lib/company-card-ui";
+import type { ProAttachment } from "@/lib/specialists/chat-media";
+import { ChatAttachment } from "@/components/specialist/chat-attachment";
+import { ChatGeo } from "@/components/specialist/chat-geo";
+import { ChatComposer } from "@/components/specialist/chat-composer";
 
 export type ProMessageRow = {
   id: string;
@@ -26,6 +25,10 @@ export type ProMessageRow = {
   orderNumber?: number | null;
   /** Пометка «по занятию» (слайс FK): видят обе стороны, время — в поясе занятия. */
   slot?: { name: string; startsAt: string; timezone: string } | null;
+  /** Вложения (слайс FP): фото, документ, голосовое. */
+  attachments?: ProAttachment[];
+  /** Точка на карте: поля сообщения, а не вложение — это не файл. */
+  geo?: { lat: number; lon: number; label: string | null } | null;
 };
 
 /** Раз в 15 секунд и только пока вкладка видна — вебсокетов в проекте нет (BP). */
@@ -62,7 +65,6 @@ export function ProThreadView({
   const to = useTranslations("serviceOrder");
   const format = useFormatter();
   const router = useRouter();
-  const [body, setBody] = useState("");
   const [reason, setReason] = useState("");
   const [askBlock, setAskBlock] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -82,19 +84,6 @@ export function ProThreadView({
     const id = window.setInterval(tick, POLL_MS);
     return () => window.clearInterval(id);
   }, [router]);
-
-  function send() {
-    start(async () => {
-      const res = await replyInProThread(threadId, body);
-      if (res.ok) {
-        setBody("");
-        setErr(null);
-        router.refresh();
-      } else {
-        setErr(t(`err.${res.reason}`));
-      }
-    });
-  }
 
   function block() {
     start(async () => {
@@ -178,9 +167,25 @@ export function ProThreadView({
                 })}
               </p>
             ) : null}
-            <p className="whitespace-pre-line text-[14px] leading-relaxed">
-              {row.deleted ? <span className="text-muted">{t("withdrawn")}</span> : row.body}
-            </p>
+            {row.body || row.deleted ? (
+              <p className="whitespace-pre-line text-[14px] leading-relaxed">
+                {row.deleted ? <span className="text-muted">{t("withdrawn")}</span> : row.body}
+              </p>
+            ) : null}
+            {/* Вложения и точка (слайс FP). Сообщение из одного снимка законно: файл
+                сам по себе высказывание, и подписи к нему не требуем. */}
+            {(row.attachments ?? []).length > 0 && (
+              <div className="mt-2 space-y-2">
+                {(row.attachments ?? []).map((media) => (
+                  <ChatAttachment key={media.name} messageId={row.id} media={media} />
+                ))}
+              </div>
+            )}
+            {row.geo ? (
+              <div className="mt-2">
+                <ChatGeo locale={locale} geo={row.geo} />
+              </div>
+            ) : null}
           </div>
           ),
         )}
@@ -193,22 +198,7 @@ export function ProThreadView({
       )}
 
       {canPost ? (
-        <div className="space-y-2">
-          <textarea
-            value={body}
-            rows={4}
-            maxLength={PRO_BODY_CHARS}
-            onChange={(e) => {
-              setBody(e.target.value);
-              setErr(null);
-            }}
-            placeholder={t("placeholder")}
-            className="w-full rounded-[14px] border border-hairline bg-bg-tint px-3 py-2 text-base"
-          />
-          <button type="button" disabled={pending} onClick={send} className={CARD_ACTION_PRIMARY}>
-            {t("send")}
-          </button>
-        </div>
+        <ChatComposer threadId={threadId} disabled={pending} onSent={() => router.refresh()} />
       ) : (
         // Строки «только чтение» тут нет: плашка выше уже сказала, что разговор
         // закрыт, и второе предложение о том же читается как сбой (та же

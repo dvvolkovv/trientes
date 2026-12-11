@@ -9354,9 +9354,36 @@
       "unauth": "Reconnectez-vous.",
       "not_found": "Conversation introuvable.",
       "reason_required": "Indiquez une brève raison (au moins trois caractères).",
-      "not_specialist": "Seul le spécialiste peut le faire."
+      "not_specialist": "Seul le spécialiste peut le faire.",
+      "too_many": "Trop de fichiers pour un message : quatre au maximum.",
+      "bad_type": "Ce type de fichier n'est pas accepté : photo (PNG, JPEG, WebP), PDF ou note vocale.",
+      "too_large": "Ce fichier est trop volumineux.",
+      "daily_limit_files": "Vous avez atteint la limite de fichiers du jour.",
+      "no_mic": "Nous n'avons pas pu accéder au microphone.",
+      "no_geo": "Nous n'avons pas pu obtenir votre position. Autorisez l'accès à la localisation et réessayez.",
+      "geo_invalid": "Nous n'avons pas pu lire ce lieu.",
+      "empty": "Écrivez quelques mots ou joignez quelque chose.",
+      "failed": "Échec de l'envoi. Réessayez.",
+      "bad_form": "Échec de l'envoi. Réessayez.",
+      "bad_name": "Ce fichier n'est pas disponible."
     },
-    "aboutClass": "À propos du cours : {name} · {when}"
+    "aboutClass": "À propos du cours : {name} · {when}",
+    "addPhoto": "Ajouter une photo",
+    "addFile": "Joindre un document",
+    "recordVoice": "Enregistrer un message vocal",
+    "stopRecording": "Arrêter l'enregistrement · {seconds} s",
+    "sendPlace": "Envoyer ma position",
+    "removeFile": "Supprimer",
+    "voiceNote": "Message vocal",
+    "geoTitle": "Lieu sur la carte",
+    "geoOpen": "Ouvrir sur la carte",
+    "mediaHint": "Les photos, documents et notes vocales restent privés : seuls vous deux pouvez les ouvrir.",
+    "mediaPreview": {
+      "photo": "Photo",
+      "file": "Document",
+      "voice": "Message vocal",
+      "geo": "Lieu sur la carte"
+    }
   },
   "proDirectory": {
     "metaTitle": "Spécialistes",

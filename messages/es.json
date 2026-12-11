@@ -9354,9 +9354,36 @@
       "unauth": "Vuelve a iniciar sesión.",
       "not_found": "Conversación no encontrada.",
       "reason_required": "Da un motivo breve (al menos tres caracteres).",
-      "not_specialist": "Solo el especialista puede hacer eso."
+      "not_specialist": "Solo el especialista puede hacer eso.",
+      "too_many": "Demasiados archivos para un mensaje: cuatro como máximo.",
+      "bad_type": "Este tipo de archivo no se admite: foto (PNG, JPEG, WebP), PDF o una nota de voz.",
+      "too_large": "Este archivo es demasiado grande.",
+      "daily_limit_files": "Has alcanzado el límite de archivos de hoy.",
+      "no_mic": "No pudimos acceder al micrófono.",
+      "no_geo": "No pudimos obtener tu ubicación. Permite el acceso a la ubicación e inténtalo de nuevo.",
+      "geo_invalid": "No pudimos leer esa ubicación.",
+      "empty": "Escribe algunas palabras o adjunta algo.",
+      "failed": "Error al enviar. Inténtalo de nuevo.",
+      "bad_form": "Error al enviar. Inténtalo de nuevo.",
+      "bad_name": "Este archivo no está disponible."
     },
-    "aboutClass": "Sobre la clase: {name} · {when}"
+    "aboutClass": "Sobre la clase: {name} · {when}",
+    "addPhoto": "Añadir una foto",
+    "addFile": "Adjuntar un documento",
+    "recordVoice": "Grabar un mensaje de voz",
+    "stopRecording": "Detener grabación · {seconds} s",
+    "sendPlace": "Enviar mi ubicación",
+    "removeFile": "Eliminar",
+    "voiceNote": "Mensaje de voz",
+    "geoTitle": "Ubicación en el mapa",
+    "geoOpen": "Abrir en el mapa",
+    "mediaHint": "Las fotos, los documentos y las notas de voz permanecen privados: solo ustedes dos pueden abrirlos.",
+    "mediaPreview": {
+      "photo": "Foto",
+      "file": "Documento",
+      "voice": "Mensaje de voz",
+      "geo": "Lugar en el mapa"
+    }
   },
   "proDirectory": {
     "metaTitle": "Especialistas",

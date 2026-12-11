@@ -9354,9 +9354,36 @@
       "unauth": "もう一度サインインしてください.",
       "not_found": "会話が見つかりません。",
       "reason_required": "簡潔な理由を入力してください（3文字以上）。",
-      "not_specialist": "スペシャリストのみが実行できます。"
+      "not_specialist": "スペシャリストのみが実行できます。",
+      "too_many": "1件のメッセージに添付できるファイルが多すぎます。最大4件です。",
+      "bad_type": "このファイル形式は受け付けていません。写真（PNG、JPEG、WebP）、PDF、またはボイスメモのみ対応しています。",
+      "too_large": "このファイルはサイズが大きすぎます。",
+      "daily_limit_files": "本日のファイル上限に達しました。",
+      "no_mic": "マイクにアクセスできませんでした。",
+      "no_geo": "現在地を取得できませんでした。位置情報へのアクセスを許可して、もう一度お試しください。",
+      "geo_invalid": "その場所を読み取れませんでした。",
+      "empty": "短いメッセージを書くか、何かを添付してください。",
+      "failed": "送信に失敗しました。もう一度お試しください。",
+      "bad_form": "送信に失敗しました。もう一度お試しください。",
+      "bad_name": "このファイルは利用できません。"
     },
-    "aboutClass": "クラスについて: {name} · {when}"
+    "aboutClass": "クラスについて: {name} · {when}",
+    "addPhoto": "写真を追加",
+    "addFile": "ドキュメントを添付",
+    "recordVoice": "音声メッセージを録音",
+    "stopRecording": "録音を停止 · {seconds} 秒",
+    "sendPlace": "現在地を送信",
+    "removeFile": "削除",
+    "voiceNote": "音声メッセージ",
+    "geoTitle": "地図上の場所",
+    "geoOpen": "地図で開く",
+    "mediaHint": "写真、ドキュメント、ボイスメモは非公開のままです。あなたと相手だけが開けます。",
+    "mediaPreview": {
+      "photo": "写真",
+      "file": "ドキュメント",
+      "voice": "音声メッセージ",
+      "geo": "地図上の場所"
+    }
   },
   "proDirectory": {
     "metaTitle": "専門家",

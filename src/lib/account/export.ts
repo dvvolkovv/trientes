@@ -13,6 +13,7 @@
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { PERSONAL_SURFACE } from "@/lib/account/surface";
+import { chatMediaUrl, parseProAttachments } from "@/lib/specialists/chat-media";
 import { summarizeInstructor } from "@/lib/reviews/rules";
 
 /** Потолок строк на область. Усечение называется в самом файле, а не обрезается молча. */
@@ -228,6 +229,20 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     orderBy: { updatedAt: "desc" },
   });
 
+  // Вложения своих реплик (слайс FP) уходят **адресами**, а не именами файлов: имя в
+  // файле выгрузки ничего не открывает, а адрес человек откроет своим же сеансом.
+  const messagesWithFiles = specialistMessages.map((m) => ({
+    ...m,
+    attachments: parseProAttachments(m.attachments).map((a) => ({
+      url: chatMediaUrl(m.id, a.name),
+      filename: a.filename,
+      kind: a.kind,
+      size: a.size,
+      mime: a.mime,
+      at: a.at,
+    })),
+  }));
+
   const instructorSummary = summarizeInstructor(instructorRows);
   const instructorRatings = instructorRows.length
     ? [
@@ -289,7 +304,7 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     dossierViews: section(dossierViews, ["viewerUserId"]),
     specialistThreads: section(threadsWithCounts, ["specialistUserId", "customerUserId"]),
     // В нитке человек↔человек выгружаются **свои** реплики: слова второй стороны её.
-    specialistMessages: section(specialistMessages),
+    specialistMessages: section(messagesWithFiles),
     serviceOrders: section(serviceOrders, ["specialistUserId", "customerUserId"]),
     coinRequests: section(coinRequests),
     coinCardClaims: section(cardClaims),

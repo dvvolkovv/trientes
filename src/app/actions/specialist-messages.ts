@@ -3,9 +3,6 @@
 import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
-import { notifyUser } from "@/lib/notify";
-import { rawMessage } from "@/lib/messages-raw";
-import { pickLocale } from "@/lib/locales";
 import {
   PRO_BODY_CHARS,
   postBlockedFor,
@@ -13,7 +10,6 @@ import {
   validateBlockReason,
   validateCustomerPost,
   validateInstructorPost,
-  validateSpecialistReply,
   type ProPostReason,
   type ProSide,
 } from "@/lib/specialists/messages";
@@ -26,10 +22,9 @@ import {
   type StudentChatReason,
 } from "@/lib/classes/instructor-chat";
 import { instructorNamed } from "@/lib/specialists/company-link";
+import { notifyProOther, postProReply } from "@/lib/specialists/post-reply";
+import { parseProGeo } from "@/lib/specialists/chat-media";
 
-const SITE_ORIGIN = process.env.SITE_ORIGIN ?? "https://trientes.org";
-/** Сколько знаков сообщения уходит в уведомление: остальное человек прочтёт в нитке. */
-const EXCERPT = 300;
 
 async function requireUserId(): Promise<string | null> {
   const session = await auth();
@@ -51,37 +46,17 @@ type Fail = {
     | "unauth"
     | "not_found"
     | "reason_required"
-    | "not_specialist";
+    | "not_specialist"
+    | "geo_invalid";
 };
 
 export type ProMessageResult = { ok: true; threadId: string } | Fail;
 
-async function notifyOther(input: {
-  userId: string;
-  fromName: string;
-  threadId: string;
-  body: string;
-  key: "toSpecialist" | "toCustomer";
-}): Promise<void> {
-  try {
-    const user = await prisma.user.findUnique({
-      where: { id: input.userId },
-      select: { id: true, preferredLocale: true },
-    });
-    if (!user) return;
-    const locale = pickLocale(user.preferredLocale);
-    const url = `${SITE_ORIGIN}/${locale}/cabinet/pro-chats/${input.threadId}`;
-    const vars = { who: input.fromName };
-    const subject = await rawMessage(locale, `notify.specialistMessage.${input.key}.subject`, vars);
-    const body = await rawMessage(locale, `notify.specialistMessage.${input.key}.body`, vars);
-    const excerpt = input.body.length > EXCERPT ? `${input.body.slice(0, EXCERPT)}…` : input.body;
-    await notifyUser({ userId: user.id, subject, text: [body, excerpt, url].join("\n\n"), url });
-  } catch (error) {
-    // Сбой уведомления разговор не роняет (прецеденты `ensureCase` AN и BE):
-    // сообщение в нитке дороже письма о нём.
-    console.error("specialist_message_notify_failed", input.threadId, error);
-  }
-}
+/**
+ * Уведомление второй стороне живёт в ядре ответа (`notifyProOther`, слайс FP): у
+ * текста вести один автор, и вторая копия разошлась бы с первой (болезнь AU).
+ */
+const notifyOther = notifyProOther;
 
 /**
  * Общая часть всех дверей заказчика: счёт потолков, нитка, запись и уведомление.
@@ -326,91 +301,52 @@ export async function writeToClassInstructor(
   });
 }
 
-/** Ответ в нитке — своей стороной, какой бы она ни была. */
+/**
+ * Ответ в нитке — своей стороной, какой бы она ни была.
+ *
+ * Проверки, транзакция и уведомление живут в ядре (`postProReply`, слайс FP): у записи
+ * один автор, а дверей две — эта и маршрут с файлами. Вложения действие **не принимает
+ * вовсе**: серверное действие вызывается прямым запросом (дыра BA), и список имён из
+ * браузера означал бы «припиши к сообщению вот эти файлы».
+ */
 export async function replyInProThread(threadId: unknown, bodyRaw: unknown): Promise<ProMessageResult> {
   const userId = await requireUserId();
   if (!userId) return { ok: false, reason: "unauth" };
   const id = typeof threadId === "string" ? threadId : "";
   const body = typeof bodyRaw === "string" ? bodyRaw.slice(0, PRO_BODY_CHARS + 1) : "";
 
-  const thread = await prisma.specialistThread.findUnique({
-    where: { id },
-    select: {
-      id: true,
-      specialistUserId: true,
-      customerUserId: true,
-      blockedAt: true,
-      blockedBySide: true,
-    },
-  });
-  if (!thread) return { ok: false, reason: "not_found" };
-  const side = sideOf(thread, userId);
-  if (!side) return { ok: false, reason: "not_found" };
-  // Нитку, закрытую собеседником, не продолжает ни одна сторона (слайс FL): свою
-  // блокировку сторона снимает сама, а объяснить её словами вправе тот, кто закрыл.
-  if (postBlockedFor(side, thread)) return { ok: false, reason: "blocked" };
-
-  if (side === "CUSTOMER") {
-    // Заказчик в своей же нитке идёт теми же потолками, что при первом сообщении:
-    // иначе поток в тишину обходил бы ограничитель через готовую нитку.
-    const [todayCount, lastMessages] = await Promise.all([
-      prisma.specialistMessage.count({
-        where: { authorUserId: userId, side: "CUSTOMER", createdAt: { gte: startOfToday() } },
-      }),
-      prisma.specialistMessage.findMany({
-        where: { threadId: thread.id },
-        orderBy: { createdAt: "desc" },
-        take: 20,
-        select: { side: true },
-      }),
-    ]);
-    let unanswered = 0;
-    for (const m of lastMessages) {
-      if (m.side !== "CUSTOMER") break;
-      unanswered += 1;
-    }
-    const check = validateCustomerPost(body, {
-      blocked: false,
-      profileEnabled: true,
-      threadExists: true,
-      self: false,
-      todayCount,
-      unansweredCount: unanswered,
-    });
-    if (!check.ok) return { ok: false, reason: check.reason };
-  } else {
-    const check = validateSpecialistReply(body);
-    if (!check.ok) return { ok: false, reason: check.reason };
-  }
-
-  const now = new Date();
-  await prisma.$transaction([
-    prisma.specialistMessage.create({
-      data: { threadId: thread.id, side, authorUserId: userId, body: body.trim() },
-    }),
-    prisma.specialistThread.update({
-      where: { id: thread.id },
-      data:
-        side === "SPECIALIST"
-          ? { lastMessageAt: now, specialistReadAt: now }
-          : { lastMessageAt: now, customerReadAt: now },
-    }),
-  ]);
-
-  const me = await prisma.user.findUnique({
-    where: { id: userId },
-    select: { firstName: true, lastName: true, name: true, username: true },
-  });
-  await notifyOther({
-    userId: side === "SPECIALIST" ? thread.customerUserId : thread.specialistUserId,
-    fromName: me ? specialistDisplayName(me) || (me.username ?? "") : "",
-    threadId: thread.id,
-    body: body.trim(),
-    key: side === "SPECIALIST" ? "toCustomer" : "toSpecialist",
-  });
-
+  const res = await postProReply({ userId, threadId: id, body });
+  if (!res.ok) return { ok: false, reason: res.reason };
   revalidatePath("/", "layout");
-  return { ok: true, threadId: thread.id };
+  return { ok: true, threadId: res.threadId };
+}
+
+/**
+ * Отправить точку на карте (слайс FP; ТЗ: «геолокация — например, точка, куда ехать»).
+ *
+ * Своё действие, а не параметр ответа: это другое высказывание, и подпись у него своя.
+ * Координаты приходят из браузера — у него их и спрашивает человек нажатием, и это
+ * законно: своих координат мы не храним (решение BG), а здесь он отправляет их сам.
+ * (0,0) точкой не считается — это незаполненная форма, а не Атлантика.
+ */
+export async function sendProGeo(
+  threadId: unknown,
+  latRaw: unknown,
+  lonRaw: unknown,
+  labelRaw: unknown,
+  bodyRaw?: unknown,
+): Promise<ProMessageResult> {
+  const userId = await requireUserId();
+  if (!userId) return { ok: false, reason: "unauth" };
+  const id = typeof threadId === "string" ? threadId : "";
+  const body = typeof bodyRaw === "string" ? bodyRaw.slice(0, PRO_BODY_CHARS + 1) : "";
+  const geo = parseProGeo(latRaw, lonRaw, labelRaw);
+  if (!geo) return { ok: false, reason: "geo_invalid" };
+
+  const res = await postProReply({ userId, threadId: id, body, geo });
+  if (!res.ok) return { ok: false, reason: res.reason };
+  revalidatePath("/", "layout");
+  return { ok: true, threadId: res.threadId };
 }
 
 /** Пометить нитку прочитанной — своей стороной (непрочитанное считается на человека). */

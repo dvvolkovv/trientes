@@ -9354,9 +9354,36 @@
       "unauth": "Prijavite se ponovno.",
       "not_found": "Razgovor nije pronađen.",
       "reason_required": "Navedite kratak razlog (barem tri znaka).",
-      "not_specialist": "To može učiniti samo stručnjak."
+      "not_specialist": "To može učiniti samo stručnjak.",
+      "too_many": "Previše datoteka za jednu poruku: najviše četiri.",
+      "bad_type": "Ova vrsta datoteke nije prihvaćena: fotografija (PNG, JPEG, WebP), PDF ili glasovna poruka.",
+      "too_large": "Ova je datoteka prevelika.",
+      "daily_limit_files": "Dosegnuli ste današnje ograničenje za datoteke.",
+      "no_mic": "Nismo mogli pristupiti mikrofonu.",
+      "no_geo": "Nismo mogli dohvatiti vašu lokaciju. Dopustite pristup lokaciji i pokušajte ponovno.",
+      "geo_invalid": "Nismo mogli pročitati tu lokaciju.",
+      "empty": "Napišite nekoliko riječi ili nešto priložite.",
+      "failed": "Slanje nije uspjelo. Pokušajte ponovno.",
+      "bad_form": "Slanje nije uspjelo. Pokušajte ponovno.",
+      "bad_name": "Ova datoteka nije dostupna."
     },
-    "aboutClass": "O satu: {name} · {when}"
+    "aboutClass": "O satu: {name} · {when}",
+    "addPhoto": "Dodajte fotografiju",
+    "addFile": "Priložite dokument",
+    "recordVoice": "Snimiti glasovnu poruku",
+    "stopRecording": "Zaustavite snimanje · {seconds} s",
+    "sendPlace": "Poslati moju lokaciju",
+    "removeFile": "Uklonite",
+    "voiceNote": "Glasovna poruka",
+    "geoTitle": "Lokacija na karti",
+    "geoOpen": "Otvorite na karti",
+    "mediaHint": "Fotografije, dokumenti i glasovne poruke ostaju privatni: samo ih vas dvoje možete otvoriti.",
+    "mediaPreview": {
+      "photo": "Fotografija",
+      "file": "Dokument",
+      "voice": "Glasovna poruka",
+      "geo": "Lokacija na karti"
+    }
   },
   "proDirectory": {
     "metaTitle": "Majstori",

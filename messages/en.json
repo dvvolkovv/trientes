@@ -9354,9 +9354,36 @@
       "unauth": "Sign in again.",
       "not_found": "Conversation not found.",
       "reason_required": "Give a short reason (at least three characters).",
-      "not_specialist": "Only the specialist can do that."
+      "not_specialist": "Only the specialist can do that.",
+      "too_many": "Too many files for one message: four at most.",
+      "bad_type": "This file type is not accepted: photo (PNG, JPEG, WebP), PDF or a voice note.",
+      "too_large": "This file is too large.",
+      "daily_limit_files": "You have reached today's file limit.",
+      "no_mic": "We could not reach the microphone.",
+      "no_geo": "We could not get your place. Allow location access and try again.",
+      "geo_invalid": "We could not read that place.",
+      "empty": "Write a few words or attach something.",
+      "failed": "Sending failed. Try again.",
+      "bad_form": "Sending failed. Try again.",
+      "bad_name": "This file is not available."
     },
-    "aboutClass": "About the class: {name} · {when}"
+    "aboutClass": "About the class: {name} · {when}",
+    "addPhoto": "Add a photo",
+    "addFile": "Attach a document",
+    "recordVoice": "Record a voice message",
+    "stopRecording": "Stop recording · {seconds} s",
+    "sendPlace": "Send my place",
+    "removeFile": "Remove",
+    "voiceNote": "Voice message",
+    "geoTitle": "Place on the map",
+    "geoOpen": "Open on the map",
+    "mediaHint": "Photos, documents and voice notes stay private: only the two of you can open them.",
+    "mediaPreview": {
+      "photo": "Photo",
+      "file": "Document",
+      "voice": "Voice message",
+      "geo": "Place on the map"
+    }
   },
   "proDirectory": {
     "metaTitle": "Specialists",

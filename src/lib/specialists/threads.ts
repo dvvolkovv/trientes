@@ -9,6 +9,7 @@
 import { prisma } from "@/lib/prisma";
 import { PRO_PAGE, sideOf, unreadFor, type ProSide } from "@/lib/specialists/messages";
 import { specialistDisplayName } from "@/lib/specialists/read";
+import { parseProAttachments, type ProAttachment } from "@/lib/specialists/chat-media";
 
 const SIDE_USER_SELECT = {
   id: true,
@@ -34,6 +35,12 @@ export type ProThreadRow = {
    * словами на своём языке: текст карточки не хранится (решение DE).
    */
   previewEvent: string | null;
+  /**
+   * Последним стоит вложение или точка (слайс FP) — слова подставляет страница на
+   * своём языке, как и у шага заказа: сообщение из одного снимка законно, и пустая
+   * строка превью читалась бы как сбой.
+   */
+  previewMedia: "photo" | "file" | "voice" | "geo" | null;
   unread: boolean;
   blocked: boolean;
 };
@@ -56,7 +63,13 @@ export async function listProThreads(userId: string): Promise<ProThreadRow[]> {
       messages: {
         orderBy: { createdAt: "desc" },
         take: 1,
-        select: { body: true, deletedAt: true, orderEvent: true },
+        select: {
+          body: true,
+          deletedAt: true,
+          orderEvent: true,
+          attachments: true,
+          geoLat: true,
+        },
       },
     },
   });
@@ -76,6 +89,12 @@ export async function listProThreads(userId: string): Promise<ProThreadRow[]> {
         lastMessageAt: row.lastMessageAt,
         preview: last ? (last.deletedAt ? "" : last.body.replace(/\s+/g, " ").slice(0, 120)) : "",
         previewEvent: last?.orderEvent ?? null,
+        previewMedia:
+          last && !last.deletedAt
+            ? last.geoLat !== null
+              ? "geo"
+              : (parseProAttachments(last.attachments)[0]?.kind ?? null)
+            : null,
         unread: unreadFor(row, side),
         blocked: row.blockedAt !== null,
       },
@@ -130,6 +149,10 @@ export type ProThreadView = {
      * разговор. Время — в поясе занятия, как везде у расписания (правило BN).
      */
     slot: { id: string; name: string; startsAt: Date; timezone: string } | null;
+    /** Вложения сообщения (слайс FP): фото, документ, голосовое. */
+    attachments: ProAttachment[];
+    /** Точка на карте: поля сообщения, а не вложение — это не файл. */
+    geo: { lat: number; lon: number; label: string | null } | null;
   }[];
 };
 
@@ -155,6 +178,10 @@ export async function readProThread(id: string, userId: string): Promise<ProThre
           deletedAt: true,
           createdAt: true,
           orderEvent: true,
+          attachments: true,
+          geoLat: true,
+          geoLon: true,
+          geoLabel: true,
           order: { select: { id: true, number: true } },
           classSlot: {
             select: { id: true, startsAt: true, timezone: true, product: { select: { name: true } } },
@@ -191,6 +218,13 @@ export async function readProThread(id: string, userId: string): Promise<ProThre
       orderId: m.order?.id ?? null,
       orderEvent: m.orderEvent,
       orderNumber: m.order?.number ?? null,
+      // Отозванное сообщение вложений не показывает: отзыв и значит «я этого не
+      // говорил» (правило BP), а маршрут файла такому сообщению отвечает 404.
+      attachments: m.deletedAt ? [] : parseProAttachments(m.attachments),
+      geo:
+        !m.deletedAt && m.geoLat !== null && m.geoLon !== null
+          ? { lat: m.geoLat, lon: m.geoLon, label: m.geoLabel }
+          : null,
       slot: m.classSlot
         ? {
             id: m.classSlot.id,

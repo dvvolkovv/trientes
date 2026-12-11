@@ -49,6 +49,8 @@ let classProductId = "";
 let classSlotId: string | null = null;
 let dealerCompanyId = "";
 let sessionToken = "";
+let proThreadId = "";
+let proUserId = "";
 
 test.beforeAll(async () => {
   const suffix = randomBytes(4).toString("hex");
@@ -573,6 +575,48 @@ test.beforeAll(async () => {
       instructorUserId: userId,
     },
   });
+
+  // Разговор с вложениями (слайс FP): пустую нитку мерить бессмысленно (находка CC),
+  // а самое плотное место там — строка документа с длинным именем рядом с размером и
+  // блок точки на карте.
+  const other = await prisma.user.create({
+    data: { username: `e2e_hscroll_pro_${suffix}`, name: "E2E hscroll мастер" },
+  });
+  proUserId = other.id;
+  const thread = await prisma.specialistThread.create({
+    data: {
+      specialistUserId: other.id,
+      customerUserId: userId,
+      messages: {
+        create: [
+          {
+            side: "CUSTOMER",
+            authorUserId: userId,
+            body: "Вложение с длинным именем файла для проверки переноса.",
+            attachments: [
+              {
+                name: `${"a".repeat(24)}.pdf`,
+                filename: "Смета-на-замену-стояка-и-подводки-горячей-воды-2026-12-11-подробная.pdf",
+                size: 220_000,
+                mime: "application/pdf",
+                at: new Date().toISOString(),
+              },
+            ] as never,
+          },
+          {
+            side: "SPECIALIST",
+            authorUserId: other.id,
+            body: "",
+            geoLat: 50.0874,
+            geoLon: 14.4213,
+            geoLabel: "Угол дома, вход со двора — там, где непрерывное-слово-подлиннее",
+          },
+        ],
+      },
+    },
+    select: { id: true },
+  });
+  proThreadId = thread.id;
 });
 
 test.afterAll(async () => {
@@ -591,6 +635,7 @@ test.afterAll(async () => {
   if (classProductId) await prisma.productReview.deleteMany({ where: { productId: classProductId } }).catch(() => {});
   if (classProductId) await prisma.product.delete({ where: { id: classProductId } }).catch(() => {});
   if (productId) await prisma.product.delete({ where: { id: productId } }).catch(() => {});
+  if (proUserId) await prisma.user.delete({ where: { id: proUserId } }).catch(() => {});
   // Каскад уберёт предприятие, членство и сеанс вместе с записью.
   if (dealerCompanyId) await prisma.company.delete({ where: { id: dealerCompanyId } }).catch(() => {});
   if (userId) await prisma.user.delete({ where: { id: userId } }).catch(() => {});
@@ -619,6 +664,7 @@ test("экраны кабинета предприятия не ездят по 
     "/ru/cabinet/specialist",
     "/ru/cabinet/orders",
     "/ru/cabinet/pro-chats",
+    `/ru/cabinet/pro-chats/${proThreadId}`,
     // Закрытое досье (слайс DF): форма бумаги с двумя полями даты, плитками
     // видов и файловым полем — у него подпись у браузера своя и по-русски
     // длиннее (находка живого прогона CC).

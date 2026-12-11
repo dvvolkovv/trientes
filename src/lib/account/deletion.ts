@@ -14,6 +14,7 @@ import { join } from "node:path";
 import { prisma } from "@/lib/prisma";
 import { avatarFilePath, avatarRoot } from "@/lib/avatar";
 import { dossierRoot } from "@/lib/specialists/dossier-files";
+import { proChatRoot } from "@/lib/specialists/chat-media-root";
 import { NOT_DELETED } from "@/lib/soft-delete";
 
 /** Что мешает удалить запись. Код — ключ слов на экране, подробности рядом. */
@@ -116,11 +117,17 @@ function urlsFromJson(value: unknown): unknown[] {
 }
 
 export async function collectFilesToErase(userId: string): Promise<FilesToErase> {
-  const [user, minis, reviews, orders] = await Promise.all([
+  const [user, minis, reviews, orders, threads] = await Promise.all([
     prisma.user.findUnique({ where: { id: userId }, select: { image: true } }),
     prisma.miniPassport.findMany({ where: { authorUserId: userId }, select: { photos: true, videoUrl: true } }),
     prisma.productReview.findMany({ where: { userId }, select: { photos: true } }),
     prisma.serviceOrder.findMany({
+      where: { OR: [{ specialistUserId: userId }, { customerUserId: userId }] },
+      select: { id: true },
+    }),
+    // Вложения переписки (слайс FP) лежат каталогом на нитку, а нитка уходит каскадом
+    // вместе с человеком — значит и файлы обеих сторон уходят с ней.
+    prisma.specialistThread.findMany({
       where: { OR: [{ specialistUserId: userId }, { customerUserId: userId }] },
       select: { id: true },
     }),
@@ -147,6 +154,7 @@ export async function collectFilesToErase(userId: string): Promise<FilesToErase>
     join(avatarRoot(), userId),
     join(dossierRoot(), userId),
     ...orders.map((o) => join(orderRoot, o.id)),
+    ...threads.map((t) => join(proChatRoot(), t.id)),
   ];
 
   return { dirs, files: [...files] };

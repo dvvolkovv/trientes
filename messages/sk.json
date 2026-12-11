@@ -9354,9 +9354,36 @@
       "unauth": "Prihláste sa znova.",
       "not_found": "Konverzácia sa nenašla.",
       "reason_required": "Uveďte krátky dôvod (aspoň tri znaky).",
-      "not_specialist": "To môže urobiť iba špecialista."
+      "not_specialist": "To môže urobiť iba špecialista.",
+      "too_many": "Príliš veľa súborov v jednej správe: najviac štyri.",
+      "bad_type": "Tento typ súboru nie je podporovaný: fotografia (PNG, JPEG, WebP), PDF alebo hlasová poznámka.",
+      "too_large": "Tento súbor je príliš veľký.",
+      "daily_limit_files": "Dosiahli ste dnešný limit súborov.",
+      "no_mic": "Nepodarilo sa nám získať prístup k mikrofónu.",
+      "no_geo": "Nepodarilo sa získať vašu polohu. Povoľte prístup k polohe a skúste znova.",
+      "geo_invalid": "Nepodarilo sa načítať túto polohu.",
+      "empty": "Napíšte pár slov alebo niečo priložte.",
+      "failed": "Odoslanie zlyhalo. Skúste znova.",
+      "bad_form": "Odoslanie zlyhalo. Skúste znova.",
+      "bad_name": "Tento súbor nie je dostupný."
     },
-    "aboutClass": "O hodine: {name} · {when}"
+    "aboutClass": "O hodine: {name} · {when}",
+    "addPhoto": "Pridať fotografiu",
+    "addFile": "Priložiť dokument",
+    "recordVoice": "Nahrať hlasovú správu",
+    "stopRecording": "Zastaviť nahrávanie · {seconds} s",
+    "sendPlace": "Odoslať moju polohu",
+    "removeFile": "Odstrániť",
+    "voiceNote": "Hlasová správa",
+    "geoTitle": "Miesto na mape",
+    "geoOpen": "Otvoriť na mape",
+    "mediaHint": "Fotografie, dokumenty a hlasové poznámky zostanú súkromné: otvoriť ich môžete len vy dvaja.",
+    "mediaPreview": {
+      "photo": "Fotografia",
+      "file": "Dokument",
+      "voice": "Hlasová správa",
+      "geo": "Miesto na mape"
+    }
   },
   "proDirectory": {
     "metaTitle": "Špecialisti",

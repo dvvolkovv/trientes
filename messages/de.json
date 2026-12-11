@@ -9354,9 +9354,36 @@
       "unauth": "Melde dich erneut an.",
       "not_found": "Unterhaltung nicht gefunden.",
       "reason_required": "Gib einen kurzen Grund an (mindestens drei Zeichen).",
-      "not_specialist": "Das kann nur der Spezialist."
+      "not_specialist": "Das kann nur der Spezialist.",
+      "too_many": "Zu viele Dateien für eine Nachricht: höchstens vier.",
+      "bad_type": "Dieser Dateityp wird nicht akzeptiert: Foto (PNG, JPEG, WebP), PDF oder eine Sprachnachricht.",
+      "too_large": "Diese Datei ist zu groß.",
+      "daily_limit_files": "Du hast das heutige Dateilimit erreicht.",
+      "no_mic": "Wir konnten das Mikrofon nicht erreichen.",
+      "no_geo": "Wir konnten deinen Standort nicht abrufen. Erlaube den Standortzugriff und versuche es erneut.",
+      "geo_invalid": "Wir konnten diesen Ort nicht erkennen.",
+      "empty": "Schreibe ein paar Worte oder hänge etwas an.",
+      "failed": "Senden fehlgeschlagen. Versuche es erneut.",
+      "bad_form": "Senden fehlgeschlagen. Versuche es erneut.",
+      "bad_name": "Diese Datei ist nicht verfügbar."
     },
-    "aboutClass": "Über die Klasse: {name} · {when}"
+    "aboutClass": "Über die Klasse: {name} · {when}",
+    "addPhoto": "Foto hinzufügen",
+    "addFile": "Dokument anhängen",
+    "recordVoice": "Sprachnachricht aufnehmen",
+    "stopRecording": "Aufnahme stoppen · {seconds} s",
+    "sendPlace": "Meinen Standort senden",
+    "removeFile": "Entfernen",
+    "voiceNote": "Sprachnachricht",
+    "geoTitle": "Ort auf der Karte",
+    "geoOpen": "Auf der Karte öffnen",
+    "mediaHint": "Fotos, Dokumente und Sprachnotizen bleiben privat: nur ihr beide könnt sie öffnen.",
+    "mediaPreview": {
+      "photo": "Foto",
+      "file": "Dokument",
+      "voice": "Sprachnachricht",
+      "geo": "Ort auf der Karte"
+    }
   },
   "proDirectory": {
     "metaTitle": "Spezialisten",

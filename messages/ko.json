@@ -9354,9 +9354,36 @@
       "unauth": "다시 로그인하세요.",
       "not_found": "대화를 찾을 수 없습니다.",
       "reason_required": "간단한 사유를 적어 주세요(최소 세 글자).",
-      "not_specialist": "그건 전문가만 할 수 있습니다."
+      "not_specialist": "그건 전문가만 할 수 있습니다.",
+      "too_many": "한 메시지에 파일이 너무 많습니다: 최대 네 개.",
+      "bad_type": "이 파일 형식은 허용되지 않습니다: 사진(PNG, JPEG, WebP), PDF 또는 음성 메모.",
+      "too_large": "파일이 너무 큽니다.",
+      "daily_limit_files": "오늘의 파일 한도에 도달했습니다.",
+      "no_mic": "마이크에 접근할 수 없습니다.",
+      "no_geo": "현재 위치를 가져올 수 없습니다. 위치 권한을 허용하고 다시 시도하세요.",
+      "geo_invalid": "해당 위치를 읽을 수 없습니다.",
+      "empty": "짧게라도 입력하거나 무언가를 첨부하세요.",
+      "failed": "전송에 실패했습니다. 다시 시도하세요.",
+      "bad_form": "전송에 실패했습니다. 다시 시도하세요.",
+      "bad_name": "이 파일을 사용할 수 없습니다."
     },
-    "aboutClass": "수업 정보: {name} · {when}"
+    "aboutClass": "수업 정보: {name} · {when}",
+    "addPhoto": "사진 추가",
+    "addFile": "문서 첨부",
+    "recordVoice": "음성 메시지 녹음",
+    "stopRecording": "녹음 중지 · {seconds}초",
+    "sendPlace": "내 위치 보내기",
+    "removeFile": "삭제",
+    "voiceNote": "음성 메시지",
+    "geoTitle": "지도상의 위치",
+    "geoOpen": "지도에서 열기",
+    "mediaHint": "사진, 문서, 음성 메모는 비공개로 유지됩니다: 둘만 열어볼 수 있습니다.",
+    "mediaPreview": {
+      "photo": "사진",
+      "file": "문서",
+      "voice": "음성 메시지",
+      "geo": "지도상의 위치"
+    }
   },
   "proDirectory": {
     "metaTitle": "전문가",

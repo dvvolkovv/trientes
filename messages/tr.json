@@ -9354,9 +9354,36 @@
       "unauth": "Yeniden oturum açın.",
       "not_found": "Görüşme bulunamadı.",
       "reason_required": "Kısa bir gerekçe yazın (en az üç karakter).",
-      "not_specialist": "Bunu yalnızca uzman yapabilir."
+      "not_specialist": "Bunu yalnızca uzman yapabilir.",
+      "too_many": "Bir mesaj için çok fazla dosya: en fazla dört.",
+      "bad_type": "Bu dosya türü kabul edilmiyor: fotoğraf (PNG, JPEG, WebP), PDF veya sesli not.",
+      "too_large": "Bu dosya çok büyük.",
+      "daily_limit_files": "Bugünkü dosya limitine ulaştınız.",
+      "no_mic": "Mikrofona erişemedik.",
+      "no_geo": "Konumunuzu alamadık. Konum erişimine izin verip tekrar deneyin.",
+      "geo_invalid": "Bu konumu okuyamadık.",
+      "empty": "Birkaç kelime yazın veya bir şey ekleyin",
+      "failed": "Gönderilemedi. Tekrar deneyin",
+      "bad_form": "Gönderilemedi. Tekrar deneyin",
+      "bad_name": "Bu dosya mevcut değil"
     },
-    "aboutClass": "Ders hakkında: {name} · {when}"
+    "aboutClass": "Ders hakkında: {name} · {when}",
+    "addPhoto": "Fotoğraf ekle",
+    "addFile": "Belge ekle",
+    "recordVoice": "Sesli mesaj kaydet",
+    "stopRecording": "Kaydı durdur · {seconds} sn",
+    "sendPlace": "Konumumu gönder",
+    "removeFile": "Kaldır",
+    "voiceNote": "Sesli mesaj",
+    "geoTitle": "Haritadaki konum",
+    "geoOpen": "Haritada aç",
+    "mediaHint": "Fotoğraflar, belgeler ve sesli notlar gizli kalır: yalnızca ikiniz açabilirsiniz",
+    "mediaPreview": {
+      "photo": "Fotoğraf",
+      "file": "Belge",
+      "voice": "Sesli mesaj",
+      "geo": "Haritadaki konum"
+    }
   },
   "proDirectory": {
     "metaTitle": "Ustalar",

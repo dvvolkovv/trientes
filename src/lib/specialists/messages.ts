@@ -54,13 +54,19 @@ export function validateCustomerPost(
     self: boolean;
     todayCount: number;
     unansweredCount: number;
+    /**
+     * Есть ли вложение или точка на карте (слайс FP). Сообщение из одного снимка
+     * законно: файл сам по себе высказывание, и требовать к нему подпись значило бы
+     * заставлять человека писать «вот фото».
+     */
+    withMedia?: boolean;
   },
 ): Ok | Bad<ProPostReason> {
   if (ctx.self) return { ok: false, reason: "self_thread" };
   if (ctx.blocked) return { ok: false, reason: "blocked" };
   if (!ctx.profileEnabled && !ctx.threadExists) return { ok: false, reason: "profile_off" };
   const text = body.trim();
-  if (!text) return { ok: false, reason: "body_required" };
+  if (!text && !ctx.withMedia) return { ok: false, reason: "body_required" };
   if (body.length > PRO_BODY_CHARS) return { ok: false, reason: "body_too_long" };
   if (ctx.todayCount >= PRO_DAILY_MESSAGES) return { ok: false, reason: "daily_limit" };
   if (ctx.unansweredCount >= PRO_UNANSWERED) return { ok: false, reason: "unanswered_limit" };
@@ -74,9 +80,12 @@ export type ProReplyReason = "body_required" | "body_too_long";
  * а не начинает разговор. Блокировка ответу не мешает — объяснить её словами
  * специалист вправе, и это честнее молчания (дословно решение BQ).
  */
-export function validateSpecialistReply(body: string): Ok | Bad<ProReplyReason> {
+export function validateSpecialistReply(
+  body: string,
+  opts: { withMedia?: boolean } = {},
+): Ok | Bad<ProReplyReason> {
   const text = body.trim();
-  if (!text) return { ok: false, reason: "body_required" };
+  if (!text && !opts.withMedia) return { ok: false, reason: "body_required" };
   if (body.length > PRO_BODY_CHARS) return { ok: false, reason: "body_too_long" };
   return { ok: true };
 }
@@ -139,11 +148,18 @@ export function postBlockedFor(
  */
 export function validateInstructorPost(
   body: string,
-  ctx: { blocked: boolean; self: boolean; todayCount: number; unansweredCount: number },
+  ctx: {
+    blocked: boolean;
+    self: boolean;
+    todayCount: number;
+    unansweredCount: number;
+    withMedia?: boolean;
+  },
 ): Ok | Bad<ProPostReason> {
   return validateCustomerPost(body, {
     blocked: ctx.blocked,
     self: ctx.self,
+    withMedia: ctx.withMedia,
     // Дверь уже открыта правилом занятия (`instructorToStudentAllowed`), и выключенного
     // профиля у неё быть не может: профиль тут не при чём.
     profileEnabled: true,

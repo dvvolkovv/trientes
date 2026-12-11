@@ -31,7 +31,10 @@ export default async function ProChatsPage({ params }: { params: Promise<{ local
       {rows.length === 0 ? (
         <p className="text-[13px] text-muted">{t("proChats.none")}</p>
       ) : (
-        <div className="grid gap-2">
+        // `grid-cols-1` — это `minmax(0, 1fr)`: у голого `grid` ячейка получает ширину
+        // по содержимому и ниже `min-content` не сжимается, поэтому длинное имя
+        // растягивало список за край окна (поймано измерением на 280 px).
+        <div className="grid grid-cols-1 gap-2">
           {rows.map((row) => (
             <Link
               key={row.id}
@@ -50,14 +53,22 @@ export default async function ProChatsPage({ params }: { params: Promise<{ local
                 )}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="flex items-center gap-2">
+                {/* `min-w-0` обязателен и вложенному ряду: без него `truncate` внутри
+                    не работает вовсе, и длинное имя растягивает строку за край окна
+                    (поймано измерением на 280 px, дефект живёт с DB). */}
+                <span className="flex min-w-0 items-center gap-2">
                   <span className="truncate text-[14px] font-semibold">{row.otherName || row.otherUsername}</span>
                   {row.unread && <span className="h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden />}
                 </span>
                 <span className="block truncate text-[12.5px] text-muted">
                   {row.previewEvent
                     ? t(`serviceOrder.event.${row.previewEvent}`)
-                    : row.preview || t("proChats.noPreview")}
+                    : row.preview ||
+                      // Вложение или точка вместо текста (слайс FP): слова подставляет
+                      // страница на своём языке, пустая строка читалась бы как сбой.
+                      (row.previewMedia
+                        ? t(`proChats.mediaPreview.${row.previewMedia}`)
+                        : t("proChats.noPreview"))}
                 </span>
                 <span className="num block text-[11px] text-muted">
                   {t(`proChats.role.${row.side}`)} ·{" "}

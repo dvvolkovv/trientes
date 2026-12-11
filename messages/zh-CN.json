@@ -9354,9 +9354,36 @@
       "unauth": "请重新登录。",
       "not_found": "未找到会话。",
       "reason_required": "请给出简短原因（至少三个字符）。",
-      "not_specialist": "只有专家可以执行此操作。"
+      "not_specialist": "只有专家可以执行此操作。",
+      "too_many": "单条消息的文件过多：最多四个。",
+      "bad_type": "不接受此文件类型：照片（PNG、JPEG、WebP）、PDF 或语音留言。",
+      "too_large": "此文件过大。",
+      "daily_limit_files": "你已达到今日的文件上限。",
+      "no_mic": "我们无法访问麦克风。",
+      "no_geo": "我们无法获取你的位置。请允许位置访问后重试。",
+      "geo_invalid": "我们无法读取该位置。",
+      "empty": "写几句话或附加点什么。",
+      "failed": "发送失败。请重试。",
+      "bad_form": "发送失败。请重试。",
+      "bad_name": "此文件不可用。"
     },
-    "aboutClass": "关于课程：{name} · {when}"
+    "aboutClass": "关于课程：{name} · {when}",
+    "addPhoto": "添加照片",
+    "addFile": "附加文档",
+    "recordVoice": "录制语音消息",
+    "stopRecording": "停止录音 · {seconds} 秒",
+    "sendPlace": "发送我的位置",
+    "removeFile": "移除",
+    "voiceNote": "语音消息",
+    "geoTitle": "地图上的位置",
+    "geoOpen": "在地图上打开",
+    "mediaHint": "照片、文档和语音留言是私密的：只有你们两个人可以打开它们。",
+    "mediaPreview": {
+      "photo": "照片",
+      "file": "文档",
+      "voice": "语音消息",
+      "geo": "地图上的位置"
+    }
   },
   "proDirectory": {
     "metaTitle": "专业人士",
