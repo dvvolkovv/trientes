@@ -18,16 +18,57 @@
  *   npx tsx scripts/set-card-declared-volume.ts --card=taler \
  *     --volume="485 778 521,58 EUR" --volume="75 828 124,91 USDC" \
  *     --volume="22 324 187,25 USDT"
+ *   npx tsx scripts/set-card-declared-volume.ts --card=taler \\
+ *     --provider-name="Имя провайдера" \\
+ *     --provider-logo-src="https://…/logo.png" --provider-url="https://…"
  *   npx tsx scripts/set-card-declared-volume.ts --card=taler --clear
  *   npx tsx scripts/set-card-declared-volume.ts --dump
  */
+import { randomBytes } from "node:crypto";
+import { mkdir, writeFile } from "node:fs/promises";
+import { join } from "node:path";
 import { Prisma } from "@prisma/client";
 import { prisma } from "../src/lib/prisma";
 import {
   parseDeclaredLegs,
+  parseDeclaredProvider,
   declaredVolumeView,
+  declaredProviderView,
   type DeclaredLegsParse,
 } from "../src/lib/coin-card-declared-volume";
+
+const LOGO_ROOT =
+  process.env.COIN_CARD_LOGO_ROOT ?? join(process.cwd(), "public", "uploads", "coin-cards");
+/** Растр и только он: `<script>` внутри svg с нашего домена — хранимый XSS. */
+const LOGO_TYPES: { ext: string; test: (b: Buffer) => boolean }[] = [
+  { ext: "png", test: (b) => b.subarray(0, 8).toString("hex") === "89504e470d0a1a0a" },
+  { ext: "jpg", test: (b) => b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff },
+  {
+    ext: "webp",
+    test: (b) => b.subarray(0, 4).toString() === "RIFF" && b.subarray(8, 12).toString() === "WEBP",
+  },
+];
+
+/**
+ * Логотип провайдера кладём **к себе**: чужой адрес исчезнет в день, когда его
+ * уберут, и унесёт с собой строку (правило BY `isOwnMedia`). Тип читается по
+ * первым байтам, а не по заголовку чужой стороны (правило BB).
+ */
+async function fetchLogo(cardId: string, src: string): Promise<string> {
+  const url = new URL(src);
+  if (url.protocol !== "https:") throw new Error("логотип берём только по https");
+  const res = await fetch(url, { signal: AbortSignal.timeout(15_000) });
+  if (!res.ok) throw new Error(`логотип не отдан: ${res.status}`);
+  const buf = Buffer.from(await res.arrayBuffer());
+  if (buf.length > 6 * 1024 * 1024) throw new Error("логотип больше 6 МБ");
+  const kind = LOGO_TYPES.find((t) => t.test(buf));
+  if (!kind) throw new Error("это не png, jpeg или webp");
+  const dir = join(LOGO_ROOT, cardId);
+  await mkdir(dir, { recursive: true });
+  const name = `provider-${randomBytes(8).toString("hex")}.${kind.ext}`;
+  await writeFile(join(dir, name), buf);
+  return `/uploads/coin-cards/${cardId}/${name}`;
+}
 
 const args = process.argv.slice(2);
 const flag = (name: string): string | null => {
@@ -57,10 +98,18 @@ async function dump() {
   // Пустую колонку отбираем в коде, а не фильтром: у `Json?` в Prisma пустота
   // это два разных значения (`DbNull` и `JsonNull`), а карточек всего десятки.
   const all = await prisma.coinCard.findMany({
-    select: { slug: true, symbol: true, declaredVolume: true, declaredVolumeAt: true },
+    select: {
+      slug: true,
+      symbol: true,
+      declaredVolume: true,
+      declaredVolumeAt: true,
+      declaredVolumeProvider: true,
+    },
     orderBy: { slug: "asc" },
   });
-  const cards = all.filter((c) => c.declaredVolume != null || c.declaredVolumeAt != null);
+  const cards = all.filter(
+    (c) => c.declaredVolume != null || c.declaredVolumeAt != null || c.declaredVolumeProvider != null,
+  );
   if (cards.length === 0) {
     console.log("заявленного объёма нет ни у одной карточки");
     return;
@@ -74,8 +123,14 @@ async function dump() {
     console.log(
       `${c.slug.padEnd(16)} ${view.legs
         .map((l) => `${money(l.amount)} ${l.currency}`)
-        .join("  ·  ")}   заявлено ${view.at.toISOString()}`,
+        .join("  ·  ")}   записано ${view.at.toISOString()}`,
     );
+    const provider = declaredProviderView(c.declaredVolumeProvider);
+    if (provider) {
+      console.log(
+        `${" ".repeat(16)} обменивает ${provider.name}${provider.logoUrl ? ` · ${provider.logoUrl}` : ""}`,
+      );
+    }
   }
 }
 
@@ -111,9 +166,48 @@ async function main() {
     return;
   }
 
+  // Провайдер ликвидности правится отдельно от чисел: это разные факты и
+  // разные дни, и требовать числа ради смены логотипа незачем.
+  if (flag("provider-clear") !== null) {
+    await prisma.coinCard.update({
+      where: { id: card.id },
+      data: { declaredVolumeProvider: Prisma.DbNull },
+    });
+    console.log(`${card.slug}: провайдер ликвидности снят`);
+    return;
+  }
+  const providerName = flag("provider-name");
+  if (providerName !== null) {
+    const src = flag("provider-logo-src");
+    let logoUrl = flag("provider-logo");
+    if (src) logoUrl = await fetchLogo(card.id, src);
+    const parsed = parseDeclaredProvider({
+      name: providerName,
+      logoUrl,
+      url: flag("provider-url"),
+    });
+    if (!parsed.ok) {
+      console.error(`провайдер не записан (${parsed.reason})`);
+      process.exitCode = 1;
+      return;
+    }
+    await prisma.coinCard.update({
+      where: { id: card.id },
+      data: { declaredVolumeProvider: parsed.provider },
+    });
+    console.log(
+      `${card.slug}: средства обменивает ${parsed.provider.name}` +
+        `${parsed.provider.logoUrl ? ` · логотип ${parsed.provider.logoUrl}` : " · логотипа нет"}` +
+        `${parsed.provider.url ? ` · ${parsed.provider.url}` : ""}`,
+    );
+    return;
+  }
+
   const raws = flags("volume");
   if (raws.length === 0) {
-    console.error('нужен --volume="<сумма> <валюта>" (можно несколько) или --clear');
+    console.error(
+      'нужен --volume="<сумма> <валюта>" (можно несколько), --provider-name=…, --clear или --dump',
+    );
     process.exitCode = 1;
     return;
   }

@@ -1799,6 +1799,10 @@ model CoinCard {
   /// объёмов (`coin-card-dex-volume.ts`) заявление не трогает.
   declaredVolume     Json?
   declaredVolumeAt   DateTime?
+  /// Провайдер ликвидности, который и обменивает эти средства: `{"name":…,
+  /// "logoUrl":…,"url":…}`. Логотип — только наш файл (чужой адрес исчезнет в
+  /// день, когда его уберут, и унесёт с собой строку — правило BY).
+  declaredVolumeProvider Json?
   // {"<путь поля>": {kind, source, at}} — откуда взято каждое значение.
   provenance    Json?
   rejectReason  String?

@@ -168,3 +168,59 @@ export function declaredVolumeView(
   }
   return { legs, at: stamp };
 }
+
+/**
+ * Провайдер ликвидности, который обменивает эти средства. Показывается там же,
+ * где числа: оборот делает он, и назвать его — честнее, чем молчать о том, чья
+ * это работа (решение владельца 11.12.2026).
+ *
+ * Логотип принимаем **только наш файл** (`/uploads/…`): чужой адрес исчезнет в
+ * день, когда его уберут, и унесёт с собой строку (правило BY `isOwnMedia`).
+ * Ссылка — только `https` и парсером адресов, а не началом строки (правило CP).
+ */
+export type DeclaredProvider = { name: string; logoUrl: string | null; url: string | null };
+
+export type DeclaredProviderParse =
+  | { ok: true; provider: DeclaredProvider }
+  | { ok: false; reason: "name_required" | "name_too_long" | "logo_not_ours" | "url_invalid" };
+
+const PROVIDER_NAME_MAX = 60;
+
+export function parseDeclaredProvider(input: {
+  name: string;
+  logoUrl?: string | null;
+  url?: string | null;
+}): DeclaredProviderParse {
+  const name = input.name.trim().replace(/\s+/g, " ");
+  if (!name) return { ok: false, reason: "name_required" };
+  if (name.length > PROVIDER_NAME_MAX) return { ok: false, reason: "name_too_long" };
+
+  const logoRaw = (input.logoUrl ?? "").trim();
+  if (logoRaw && !logoRaw.startsWith("/uploads/")) return { ok: false, reason: "logo_not_ours" };
+
+  const urlRaw = (input.url ?? "").trim();
+  let url: string | null = null;
+  if (urlRaw) {
+    try {
+      const parsed = new URL(urlRaw);
+      if (parsed.protocol !== "https:") return { ok: false, reason: "url_invalid" };
+      url = parsed.toString();
+    } catch {
+      return { ok: false, reason: "url_invalid" };
+    }
+  }
+  return { ok: true, provider: { name, logoUrl: logoRaw || null, url } };
+}
+
+/** Вид провайдера для рендера: негодная запись читается как отсутствие. */
+export function declaredProviderView(raw: unknown): DeclaredProvider | null {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const { name, logoUrl, url } = raw as Record<string, unknown>;
+  if (typeof name !== "string" || !name.trim()) return null;
+  const parsed = parseDeclaredProvider({
+    name,
+    logoUrl: typeof logoUrl === "string" ? logoUrl : null,
+    url: typeof url === "string" ? url : null,
+  });
+  return parsed.ok ? parsed.provider : null;
+}

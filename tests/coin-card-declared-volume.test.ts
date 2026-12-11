@@ -2,9 +2,11 @@ import { describe, expect, it } from "vitest";
 import {
   DECLARED_VOLUME_MAX,
   DECLARED_VOLUME_MAX_LEGS,
+  declaredProviderView,
   declaredVolumeView,
   parseDeclaredLeg,
   parseDeclaredLegs,
+  parseDeclaredProvider,
 } from "@/lib/coin-card-declared-volume";
 
 describe("разбор одной валютной строки заявленного объёма", () => {
@@ -127,5 +129,53 @@ describe("вид заявленного объёма", () => {
     expect(declaredVolumeView([stored[0], { currency: "", amount: "1" }], at)).toBeNull();
     expect(declaredVolumeView([{ currency: "EUR", amount: "0" }], at)).toBeNull();
     expect(declaredVolumeView("485778521.58", at)).toBeNull();
+  });
+});
+
+describe("провайдер ликвидности", () => {
+  it("имя обязательно, логотип — только наш файл, ссылка — только https", () => {
+    expect(parseDeclaredProvider({ name: "  " })).toEqual({ ok: false, reason: "name_required" });
+    expect(parseDeclaredProvider({ name: "X".repeat(61) })).toEqual({
+      ok: false,
+      reason: "name_too_long",
+    });
+    // Чужой адрес исчезнет в день, когда его уберут, и унесёт с собой строку.
+    expect(parseDeclaredProvider({ name: "LP", logoUrl: "https://chужой/logo.png" })).toEqual({
+      ok: false,
+      reason: "logo_not_ours",
+    });
+    expect(parseDeclaredProvider({ name: "LP", url: "http://example.org" })).toEqual({
+      ok: false,
+      reason: "url_invalid",
+    });
+    // Подложный хост в логине адреса парсер видит, а «начинается на» — нет.
+    expect(parseDeclaredProvider({ name: "LP", url: "javascript:alert(1)" })).toEqual({
+      ok: false,
+      reason: "url_invalid",
+    });
+  });
+
+  it("принимает своё и нормализует имя", () => {
+    expect(
+      parseDeclaredProvider({
+        name: "  Market   Maker  ",
+        logoUrl: "/uploads/coin-cards/abc/provider-1.png",
+        url: "https://example.org/lp",
+      }),
+    ).toEqual({
+      ok: true,
+      provider: {
+        name: "Market Maker",
+        logoUrl: "/uploads/coin-cards/abc/provider-1.png",
+        url: "https://example.org/lp",
+      },
+    });
+  });
+
+  it("негодная запись читается как отсутствие", () => {
+    expect(declaredProviderView(null)).toBeNull();
+    expect(declaredProviderView({ name: "" })).toBeNull();
+    expect(declaredProviderView({ name: "LP", logoUrl: "https://чужой/l.png" })).toBeNull();
+    expect(declaredProviderView({ name: "LP" })).toEqual({ name: "LP", logoUrl: null, url: null });
   });
 });

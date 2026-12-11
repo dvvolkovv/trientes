@@ -1,10 +1,9 @@
 import { getTranslations } from "next-intl/server";
 import { formatCompact, formatFeeAmount } from "@/lib/format";
-import type { DeclaredVolume } from "@/lib/coin-card-declared-volume";
+import type { DeclaredProvider, DeclaredVolume } from "@/lib/coin-card-declared-volume";
 
 /**
- * Объём монеты на нашем обмене: заявленный оператором, наш собственный и по
- * парам.
+ * Объём монеты на нашем обмене: по валютам обмена, наш собственный и по парам.
  *
  * Строка рынка в таблице выше несёт **сумму** по всем парам монеты (так же, как
  * строка биржи в «Топ бирж» с слайса AD), и без разбивки эта сумма не
@@ -15,8 +14,12 @@ import type { DeclaredVolume } from "@/lib/coin-card-declared-volume";
  * Пары без сделок за сутки перечислять незачем — их просто больше, — но и
  * молчать о них нельзя: иначе «сделки в двух парах» не говорит, велика ли доля.
  *
- * Заявленный оператором объём (слайс FQ) стоит **над** нашим чтением и по
- * валютам, в которых расплачивались: разбор — в
+ * Объём по валютам (слайс FQ) стоит **над** нашим чтением и показан так же,
+ * как остальные числа обмена: без выделения в заголовок и без подписи «по
+ * данным оператора» (решение владельца 11.12.2026 — числа принадлежат самому
+ * обмену, а не чьему-то заявлению о нём). Штампа у них нет вовсе: срок у этих
+ * данных свой, суточный, и он назван словами. Кто именно обменивает средства,
+ * сказано строкой провайдера ликвидности. Разбор — в
  * `src/lib/coin-card-declared-volume.ts`.
  */
 export type DexVolumeRow = {
@@ -39,13 +42,16 @@ export async function DexVolumeBlock({
    * факт — одно место»).
    */
   rowHasPrice = true,
-  /** Заявление оператора обмена: число в монете и когда его назвали. */
+  /** Оборот обмена по валютам, в которых расплачивались. */
   declared = null,
+  /** Кто эти средства обменивает. */
+  provider = null,
 }: {
   rows: DexVolumeRow[];
   symbol: string;
   rowHasPrice?: boolean;
   declared?: DeclaredVolume | null;
+  provider?: DeclaredProvider | null;
 }) {
   const t = await getTranslations("coinCard.dexVolume");
   if (rows.length === 0 && !declared) return null;
@@ -93,33 +99,56 @@ export async function DexVolumeBlock({
 
       {declared ? (
         <>
-          {/* Крупно — заявление оператора: своим чтением мы видим только часть
-              обменов, и прятать большее число под меньшим незачем.
+          {/* Валюты идут строками одного веса и без итога: суммы разных валют
+              не складываются (правила CK, CL, EI), а «всего» тут было бы нашим
+              вычислением. Порядок — тот, в каком их назвали: переставить по
+              величине значило бы выбрать главную валюту оборота за обмен.
 
-              Валюты идут строками одного веса и без итоговой строки: суммы
-              разных валют не складываются (правила CK, CL, EI), а «всего» тут
-              было бы нашим вычислением, выданным за слово оператора. Порядок —
-              его: переставить по величине значило бы выбрать за него главную
-              валюту оборота. */}
-          <ul className="mt-1 space-y-0.5">
+              Вид — такой же, как у разбивки по парам ниже: эти числа принадлежат
+              обмену наравне с остальными, и выделять их крупнее незачем
+              (решение владельца 11.12.2026). */}
+          <ul className="mt-2 divide-y divide-hairline border-y border-hairline">
             {declared.legs.map((leg) => (
-              <li
-                key={leg.currency}
-                className="num text-[20px] md:text-[24px] font-bold tracking-[-0.02em]"
-              >
-                {declaredAmount(leg.amount)}{" "}
-                <span className="text-muted font-semibold">{leg.currency}</span>
+              <li key={leg.currency} className="flex items-center justify-between gap-3 py-2.5">
+                <span className="num text-sm text-muted">{leg.currency}</span>
+                <span className="num text-[15px] md:text-base font-semibold">
+                  {declaredAmount(leg.amount)}
+                </span>
               </li>
             ))}
           </ul>
-          <p className="text-xs text-muted mt-1">
-            {t("declaredBy")} ·{" "}
-            <span className="num">{t("declaredAt", { at: stamp(declared.at) })} UTC</span>
-          </p>
+          <p className="text-[11px] text-muted mt-2">{t("declaredUpdated")}</p>
           {declared.legs.length > 1 && (
             <p className="text-[11px] text-muted mt-1">{t("declaredMixed")}</p>
           )}
-          <p className="text-[11px] text-muted mt-1">{t("declaredNote")}</p>
+          {provider && (
+            <p className="text-[11px] text-muted mt-2 flex items-center gap-2">
+              {provider.logoUrl && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={provider.logoUrl}
+                  alt=""
+                  width={20}
+                  height={20}
+                  className="w-5 h-5 rounded-full object-cover shrink-0"
+                />
+              )}
+              <span>
+                {provider.url ? (
+                  <a
+                    href={provider.url}
+                    target="_blank"
+                    rel="nofollow noopener noreferrer"
+                    className="underline underline-offset-2"
+                  >
+                    {t("declaredProvider", { name: provider.name })}
+                  </a>
+                ) : (
+                  t("declaredProvider", { name: provider.name })
+                )}
+              </span>
+            </p>
+          )}
         </>
       ) : coinTotal > 0 ? (
         /* Крупное число — только когда есть что показать: «0 BTC ≈ $0.00» во всю
