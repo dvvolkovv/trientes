@@ -3152,7 +3152,8 @@
         "asset_closed": "negociação fechada aqui"
       },
       "otc": "OTC",
-      "declared": "declarado"
+      "otcHint": "Over-the-counter: the funds are exchanged directly with the provider, outside the order book.",
+      "confirmedByOperator": "confirmed by operator"
     },
     "chainTurnover": {
       "title": "Giro da moeda na sua própria rede, 24h",

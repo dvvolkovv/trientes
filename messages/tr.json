@@ -3152,7 +3152,8 @@
         "asset_closed": "burada alım satım kapalı"
       },
       "otc": "OTC",
-      "declared": "bildirilen"
+      "otcHint": "Over-the-counter: the funds are exchanged directly with the provider, outside the order book.",
+      "confirmedByOperator": "confirmed by operator"
     },
     "chainTurnover": {
       "title": "Kendi ağındaki coin cirosu, 24s",

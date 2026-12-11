@@ -3152,7 +3152,8 @@
         "asset_closed": "Handel hier geschlossen"
       },
       "otc": "OTC",
-      "declared": "deklariert"
+      "otcHint": "Over-the-counter: the funds are exchanged directly with the provider, outside the order book.",
+      "confirmedByOperator": "confirmed by operator"
     },
     "chainTurnover": {
       "title": "Coin-Umsatz im eigenen Netzwerk, 24h",

@@ -3152,7 +3152,8 @@
         "asset_closed": "obchodovanie je tu pozastavené"
       },
       "otc": "OTC",
-      "declared": "deklarované"
+      "otcHint": "Over-the-counter: the funds are exchanged directly with the provider, outside the order book.",
+      "confirmedByOperator": "confirmed by operator"
     },
     "chainTurnover": {
       "title": "Obrat mince v jej vlastnej sieti, 24h",

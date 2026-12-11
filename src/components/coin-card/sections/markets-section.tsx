@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -259,31 +260,47 @@ export async function MarketsSection({
                 </td>
                 {/* Пар столько же, сколько валют расчёта, и числа напротив них
                     стоят строка в строку: сумма каждой валюты своя, в один итог
-                    они не складываются (правила CK, CL, EI). */}
-                <td className="px-3 py-3.5 text-center num whitespace-nowrap leading-5">
-                  {provider.legs.map((leg) => (
-                    <span key={leg.currency} className="block">
-                      {leg.pair}
-                    </span>
-                  ))}
+                    они не складываются (правила CK, CL, EI).
+
+                    Столбики выравниваются сеткой, а не центровкой каждой
+                    строки: у «485.78M» и «22.32M» разная длина, и по центру их
+                    края разъезжаются. Сетка держит число правым краем, валюту
+                    левым, а весь блок стоит по середине ячейки — и по
+                    горизонтали, и по вертикали. */}
+                <td className="px-3 py-3.5 align-middle text-center num whitespace-nowrap leading-5">
+                  <span className="inline-grid justify-items-start gap-y-0.5">
+                    {provider.legs.map((leg) => (
+                      <span key={leg.currency}>{leg.pair}</span>
+                    ))}
+                  </span>
                 </td>
-                <td className="px-3 py-3.5 text-center text-muted text-[12px] whitespace-nowrap">
+                <td
+                  className="px-3 py-3.5 align-middle text-center text-muted text-[12px] whitespace-nowrap"
+                  title={t("market.otcHint")}
+                >
                   {t("market.otc")}
                 </td>
-                {hasPrices && <td className="px-3 py-3.5 text-center num text-muted">—</td>}
-                {hasPrices && <td className="px-3 py-3.5 text-center num text-muted">—</td>}
                 {hasPrices && (
-                  <td className="px-3 py-3.5 text-center num whitespace-nowrap leading-5">
-                    {provider.legs.map((leg) => (
-                      <span key={leg.currency} className="block">
-                        {leg.compact} <span className="text-muted">{leg.currency}</span>
-                      </span>
-                    ))}
+                  <td className="px-3 py-3.5 align-middle text-center num text-muted">—</td>
+                )}
+                {hasPrices && (
+                  <td className="px-3 py-3.5 align-middle text-center num text-muted">—</td>
+                )}
+                {hasPrices && (
+                  <td className="px-3 py-3.5 align-middle text-center num whitespace-nowrap leading-5">
+                    <span className="inline-grid grid-cols-[auto_auto] gap-x-1.5 gap-y-0.5 items-baseline">
+                      {provider.legs.map((leg) => (
+                        <Fragment key={leg.currency}>
+                          <span className="text-end">{leg.compact}</span>
+                          <span className="text-muted text-start">{leg.currency}</span>
+                        </Fragment>
+                      ))}
+                    </span>
                   </td>
                 )}
-                <td className="px-3 py-3.5 text-center">
-                  <span className="inline-block text-[10px] uppercase tracking-[0.1em] border rounded-full px-2 py-0.5 text-muted border-hairline bg-bg-tint">
-                    {t("market.declared")}
+                <td className="px-3 py-3.5 align-middle text-center">
+                  <span className="inline-block text-[10px] uppercase tracking-[0.1em] border rounded-full px-2 py-0.5 text-up border-up/40 bg-up/10">
+                    {t("market.confirmedByOperator")}
                   </span>
                 </td>
               </tr>
@@ -362,16 +379,21 @@ export async function MarketsSection({
                 <span className="truncate">{provider.provider.name}</span>
               </span>
               <span className="shrink-0 text-[10px] uppercase tracking-[0.1em] border rounded-full px-2 py-0.5 text-muted border-hairline bg-bg-tint">
-                {t("market.declared")}
+                {t("market.confirmedByOperator")}
               </span>
             </div>
-            <div className="mt-1 text-center text-muted text-[11px]">{t("market.otc")}</div>
+            <div className="mt-0.5 text-muted text-[11px]">
+              {t("market.otc")} · {t("market.otcHint")}
+            </div>
             <ul className="mt-2 divide-y divide-hairline border-t border-hairline">
               {provider.legs.map((leg) => (
                 <li key={leg.currency} className="flex items-center justify-between gap-3 py-2">
                   <span className="num text-[13px] text-muted">{leg.pair}</span>
-                  <span className="num text-[13px]">
-                    {leg.compact} {leg.currency}
+                  {/* Число правым краем, валюта своим столбиком: суммы разной
+                      длины иначе разъезжаются краями. */}
+                  <span className="num text-[13px] grid grid-cols-[auto_auto] gap-x-1.5 items-baseline">
+                    <span className="text-end">{leg.compact}</span>
+                    <span className="text-muted text-start w-10">{leg.currency}</span>
                   </span>
                 </li>
               ))}

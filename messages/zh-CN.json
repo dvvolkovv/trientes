@@ -3152,7 +3152,8 @@
         "asset_closed": "此处已关闭交易"
       },
       "otc": "OTC",
-      "declared": "已申报"
+      "otcHint": "Over-the-counter: the funds are exchanged directly with the provider, outside the order book.",
+      "confirmedByOperator": "confirmed by operator"
     },
     "chainTurnover": {
       "title": "币种在其自有链上的周转量，24小时",

@@ -3152,7 +3152,8 @@
         "asset_closed": "ここでは取引が停止されています"
       },
       "otc": "OTC",
-      "declared": "申告済み"
+      "otcHint": "Over-the-counter: the funds are exchanged directly with the provider, outside the order book.",
+      "confirmedByOperator": "confirmed by operator"
     },
     "chainTurnover": {
       "title": "独自ネットワークでのコインの移動量、24時間",

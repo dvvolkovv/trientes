@@ -3152,7 +3152,8 @@
         "asset_closed": "여기서는 거래가 중단됨"
       },
       "otc": "OTC",
-      "declared": "신고됨"
+      "otcHint": "Over-the-counter: the funds are exchanged directly with the provider, outside the order book.",
+      "confirmedByOperator": "confirmed by operator"
     },
     "chainTurnover": {
       "title": "자체 네트워크에서의 코인 회전량, 24시간",
