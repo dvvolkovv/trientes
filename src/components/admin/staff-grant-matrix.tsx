@@ -1,6 +1,8 @@
 "use client";
 
+import { useId } from "react";
 import type { PresetKey } from "@/lib/staff/presets";
+import { ADMIN_LEVEL_TILE, adminChoiceLook } from "@/lib/admin-ui";
 
 export type Level = "VIEW" | "HANDLE" | "APPROVE";
 /** Очередь → уровень; `null` значит «нет доступа»: запрет по умолчанию. */
@@ -18,9 +20,22 @@ export type MatrixLabels = {
 const LEVELS: (Level | null)[] = [null, "VIEW", "HANDLE", "APPROVE"];
 
 /**
- * Матрица «очередь × уровень». Радиокнопки, а не галочки: уровни не
- * складываются — `APPROVE` уже включает `HANDLE`, и две отметки в одной строке
- * означали бы противоречие.
+ * Выбор уровня по очередям: на каждую очередь — свой блок с четырьмя плитками.
+ *
+ * Прежде это была таблица «очередь × уровень» с радиокнопками в ячейках, и на
+ * телефоне она **молча прятала колонку «одобряет»**: живой замер 11.12.2026 дал
+ * таблицу 465 px в окне 292 px при ширине экрана 390 — за правым краем
+ * оставались «обрабатывает» и «одобряет», а на 320 и 280 px видны были только
+ * «нет» и первая колонка. Прокрутка вбок жила внутри рамки и ничем себя не
+ * объявляла, поэтому владелец, выдавая права с телефона, видел три уровня из
+ * четырёх и отметил средний — сотрудник получил «обрабатывает» вместо
+ * «одобряет» и не мог принять ни одного решения. Жалоба дословно: «этой опции
+ * нету в списке».
+ *
+ * Поэтому плитки в сетке, а не колонки в таблице: сетка переносит их вниз, и
+ * боковой прокрутки на экране не остаётся вовсе (то же решение и та же причина,
+ * что у плиток фильтра и у выбора типа точки в слайсе BM). Радиокнопка остаётся
+ * под плиткой — уровни не складываются, и группа читается с экрана читалкой.
  */
 export function GrantMatrix({
   value,
@@ -35,6 +50,10 @@ export function GrantMatrix({
   presets?: { key: PresetKey; levels: MatrixValue }[];
 }) {
   const queues = Object.keys(labels.queues);
+  // Матрица бывает на странице не одна (форма приглашения плюс строки
+  // сотрудников в правке): без своей приставки группы радио склеились бы, и
+  // нажатие в одной форме снимало бы отметку в другой.
+  const group = useId();
 
   return (
     <div className="mb-3">
@@ -59,43 +78,38 @@ export function GrantMatrix({
         </div>
       ) : null}
 
-      <div className="overflow-x-auto">
-        <table className="w-full border-collapse text-[12px]">
-          <thead>
-            <tr>
-              <th className="pb-2 text-start font-semibold" />
-              {LEVELS.map((level) => (
-                <th
-                  key={level ?? "none"}
-                  className="px-1 pb-2 text-center text-[9.5px] uppercase tracking-[0.12em] text-muted"
-                >
-                  {level === null ? labels.noneLevel : labels.levels[level]}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {queues.map((queue) => (
-              <tr key={queue} className="border-t border-hairline">
-                <td className="py-1.5 pe-2">{labels.queues[queue]}</td>
-                {LEVELS.map((level) => (
-                  <td key={level ?? "none"} className="px-1 py-1.5 text-center">
+      <div className="flex flex-col gap-2.5">
+        {queues.map((queue) => (
+          <fieldset key={queue} className="rounded-[18px] border border-hairline bg-bg-tint p-3">
+            <legend className="px-1 text-[12px] font-semibold text-foreground">
+              {labels.queues[queue]}
+            </legend>
+            <div className="mt-1 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {LEVELS.map((level) => {
+                const active = (value[queue] ?? null) === level;
+                const look = adminChoiceLook(null, active);
+                const text = level === null ? labels.noneLevel : labels.levels[level];
+                return (
+                  <label
+                    key={level ?? "none"}
+                    className={`${ADMIN_LEVEL_TILE} ${look.className} cursor-pointer`}
+                  >
                     <input
                       type="radio"
-                      name={`grant-${queue}`}
-                      checked={(value[queue] ?? null) === level}
+                      name={`${group}-${queue}`}
+                      checked={active}
                       onChange={() => onChange({ ...value, [queue]: level })}
-                      className="h-6 w-6 accent-[var(--accent)]"
-                      aria-label={`${labels.queues[queue]}: ${
-                        level === null ? labels.noneLevel : labels.levels[level]
-                      }`}
+                      className="sr-only"
                     />
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                    <span className="text-center text-[11.5px] font-semibold leading-tight">
+                      {text}
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
+        ))}
       </div>
     </div>
   );

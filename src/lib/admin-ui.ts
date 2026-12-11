@@ -116,3 +116,12 @@ export const ADMIN_FILTER_TILE =
   "flex min-h-[72px] flex-col justify-center gap-1.5 rounded-[18px] border bg-card px-4 py-3 transition-colors";
 
 export const ADMIN_FILTER_GRID = "grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4";
+
+/**
+ * Плитка выбора уровня доступа в матрице прав (починка 11.12.2026). Ниже плитки
+ * фильтра (52 px против 72) по числу: уровней четыре на каждую из двенадцати
+ * очередей, то есть сорок восемь плиток на экране, и квадратом это был бы
+ * свиток на три экрана. 52 px выше порога пальца 44 px.
+ */
+export const ADMIN_LEVEL_TILE =
+  "flex min-h-[52px] items-center justify-center rounded-[14px] border bg-card px-2 py-2 transition-colors";
