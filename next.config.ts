@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { BUY_PAGE_CSP } from "./src/lib/csp";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n.ts");
 
@@ -35,21 +36,11 @@ const nextConfig: NextConfig = {
          * где кнопка «Купить» и состояние заказа действительно есть.
          */
         source: "/:locale/product/:slug*",
-        headers: [
-          {
-            key: "Content-Security-Policy",
-            value: "connect-src 'self' https://pay.trientes.com",
-          },
-        ],
+        headers: [{ key: "Content-Security-Policy", value: BUY_PAGE_CSP }],
       },
       {
         source: "/:locale/order/:number",
-        headers: [
-          {
-            key: "Content-Security-Policy",
-            value: "connect-src 'self' https://pay.trientes.com",
-          },
-        ],
+        headers: [{ key: "Content-Security-Policy", value: BUY_PAGE_CSP }],
       },
       {
         source: "/:locale/cabinet/companies/:id/payments",

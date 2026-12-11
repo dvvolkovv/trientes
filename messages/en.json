@@ -5429,6 +5429,11 @@
         "EXPIRED": "The invoice expired",
         "REFUNDED": "Refunded"
       }
+    },
+    "service": {
+      "heading": "About this passport",
+      "slug": "Passport: {slug}",
+      "level": "Completeness: {level} · {name}"
     }
   },
   "cabinetProducts": {
@@ -6793,7 +6798,11 @@
       "heading": "Workspace",
       "hint": "Completeness by block, notes on blocks and tasks on this item — on one page.",
       "open": "Open the workspace"
-    }
+    },
+    "photosHint": "The first frame is the cover: it stands in the catalogue and in a shared link. Pick several files at once; arrows change the order.",
+    "photosCover": "cover",
+    "photosLeft": "Move left",
+    "photosRight": "Move right"
   },
   "scanner": {
     "open": "Scan",

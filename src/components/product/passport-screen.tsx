@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { CardIcon, type CardIconName } from "@/components/company-card/icons";
 import type { ScreenChannel } from "@/lib/products/audio";
+import { frameRatio } from "@/lib/image-size";
 
 /**
  * Баннер-экран паспорта (ТЗ WPP 10.1), слайс DL.
@@ -25,8 +26,18 @@ import type { ScreenChannel } from "@/lib/products/audio";
  * голос устройства: платный файл при каждой правке цены был бы либо сожжёнными
  * деньгами, либо устаревшей записью.
  */
-export type ScreenPhoto = { url: string; label?: string };
-export type ScreenChapter = { chapter: string; url: string; text: string; generated: boolean };
+export type ScreenPhoto = {
+  url: string;
+  label?: string;
+  w?: number;
+  h?: number;
+};
+export type ScreenChapter = {
+  chapter: string;
+  url: string;
+  text: string;
+  generated: boolean;
+};
 export type ScreenManual = { url: string; label: string; image: boolean };
 export type ScreenPromo = { id: string; title: string; body: string };
 /** Фото покупателей (слайс DM): канал «Отзывы» из ТЗ 10.1. */
@@ -41,7 +52,15 @@ const ICON: Record<ScreenChannel, CardIconName> = {
   promo: "tag",
 };
 
-const FRAME = "relative w-full aspect-[4/3] md:aspect-[16/10] overflow-hidden rounded-lg bg-hairline/30";
+/**
+ * Кадр без своей пропорции: её задаёт сам снимок (слайс FV). Жалоба владельца 11 декабря:
+ * вертикальное фото 990×1646 в окне 4:3 теряло голову и низ. Размеры приходят с загрузки,
+ * а у снимков постарше их нет — тогда кадр остаётся прежним 4:3 и браузер поправляет его
+ * сам, когда картинка загрузилась.
+ */
+const FRAME =
+  "relative w-full overflow-hidden rounded-lg bg-hairline/30 transition-[aspect-ratio] duration-200";
+const FRAME_FALLBACK = 4 / 3;
 const PILL =
   "h-11 shrink-0 rounded-full border px-4 text-[13px] font-medium flex items-center gap-2 whitespace-nowrap";
 
@@ -90,14 +109,44 @@ export function PassportScreen({
   const [chapter, setChapter] = useState(0);
   const [speaking, setSpeaking] = useState(false);
   const [termsVoice, setTermsVoice] = useState(false);
+  /**
+   * Размеры снимков, измеренные браузером. Нужны только тем, у кого их нет в базе:
+   * кадр обязан принять форму и у фотографии, загруженной до слайса.
+   */
+  const [measured, setMeasured] = useState<
+    Record<string, { w: number; h: number }>
+  >({});
   const trackRef = useRef<HTMLDivElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const cover = photos[0]?.url ?? null;
+  const shown = photos[photo] ?? photos[0] ?? null;
+  const shownSize = shown
+    ? shown.w && shown.h
+      ? { w: shown.w, h: shown.h }
+      : measured[shown.url]
+    : null;
+  /** Видео показываем широким кадром: у него своя форма, и мерить её нечем. */
+  const ratio =
+    playingVideo && videoUrl
+      ? FRAME_FALLBACK
+      : (frameRatio(shownSize ?? null) ?? FRAME_FALLBACK);
   /** Полный список глав экрана: записанные плюс условия, если их есть чем наполнить. */
-  const parts: { key: string; text: string; url: string | null; generated: boolean }[] = [
-    ...chapters.map((c) => ({ key: c.chapter, text: c.text, url: c.url, generated: c.generated })),
-    ...(terms ? [{ key: "TERMS", text: terms, url: null, generated: false }] : []),
+  const parts: {
+    key: string;
+    text: string;
+    url: string | null;
+    generated: boolean;
+  }[] = [
+    ...chapters.map((c) => ({
+      key: c.chapter,
+      text: c.text,
+      url: c.url,
+      generated: c.generated,
+    })),
+    ...(terms
+      ? [{ key: "TERMS", text: terms, url: null, generated: false }]
+      : []),
   ];
   const pos = Math.min(Math.max(0, chapter), Math.max(0, parts.length - 1));
   const current = parts[pos] ?? null;
@@ -106,7 +155,12 @@ export function PassportScreen({
 
   /** Голос устройства — только у главы условий: файла у неё нет по построению. */
   const speakTerms = useCallback(() => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window) || !terms) return;
+    if (
+      typeof window === "undefined" ||
+      !("speechSynthesis" in window) ||
+      !terms
+    )
+      return;
     const synth = window.speechSynthesis;
     if (termsVoice) {
       synth.cancel();
@@ -124,7 +178,8 @@ export function PassportScreen({
 
   useEffect(() => {
     return () => {
-      if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+      if (typeof window !== "undefined" && "speechSynthesis" in window)
+        window.speechSynthesis.cancel();
     };
   }, []);
 
@@ -133,7 +188,12 @@ export function PassportScreen({
    * «назад» ведут по главам — иначе в машине человек не может переключиться вовсе.
    */
   useEffect(() => {
-    if (typeof navigator === "undefined" || !("mediaSession" in navigator) || !current) return;
+    if (
+      typeof navigator === "undefined" ||
+      !("mediaSession" in navigator) ||
+      !current
+    )
+      return;
     const ms = navigator.mediaSession;
     ms.metadata = new MediaMetadata({
       title: t(`chapter.${current.key}`),
@@ -150,10 +210,44 @@ export function PassportScreen({
     }
   }, [current, chapters.length, lastRecorded, cover, productName, t]);
 
+  useEffect(() => {
+    // Снимок из кэша браузера бывает готов раньше, чем React навесил `onLoad`, —
+    // события тогда нет вовсе, и кадр остался бы прежним (поймано живым прогоном FV).
+    const el = trackRef.current;
+    if (!el) return;
+    const found: Record<string, { w: number; h: number }> = {};
+    el.querySelectorAll<HTMLImageElement>("img[data-photo]").forEach((img) => {
+      const url = img.dataset.photo;
+      if (!url || !img.complete || !img.naturalWidth || !img.naturalHeight)
+        return;
+      found[url] = { w: img.naturalWidth, h: img.naturalHeight };
+    });
+    if (Object.keys(found).length === 0) return;
+    setMeasured((prev) => {
+      const next = { ...prev };
+      let changed = false;
+      for (const [url, size] of Object.entries(found)) {
+        if (!next[url]) {
+          next[url] = size;
+          changed = true;
+        }
+      }
+      return changed ? next : prev;
+    });
+  }, [photos]);
+
   const onPhotoScroll = useCallback(() => {
     const el = trackRef.current;
     if (!el) return;
-    setPhoto(Math.max(0, Math.min(photos.length - 1, Math.round(el.scrollLeft / Math.max(1, el.clientWidth)))));
+    setPhoto(
+      Math.max(
+        0,
+        Math.min(
+          photos.length - 1,
+          Math.round(el.scrollLeft / Math.max(1, el.clientWidth)),
+        ),
+      ),
+    );
   }, [photos.length]);
 
   return (
@@ -161,12 +255,25 @@ export function PassportScreen({
     // содержимое, и полоса каналов с её `overflow-x-auto` растягивала страницу до 717 px
     // на экране 390 (поймано измерением, а не глазом).
     <div className="min-w-0">
-      <div className={FRAME}>
+      <div
+        className={FRAME}
+        style={
+          channel === "overview"
+            ? { aspectRatio: String(ratio) }
+            : { aspectRatio: String(FRAME_FALLBACK) }
+        }
+      >
         {channel === "overview" ? (
           playingVideo && videoUrl ? (
             // Свой проигрыватель: чужой принёс бы в карточку свою рекламу и свои слежения.
             // eslint-disable-next-line jsx-a11y/media-has-caption
-            <video src={videoUrl} controls autoPlay playsInline className="w-full h-full object-contain bg-black" />
+            <video
+              src={videoUrl}
+              controls
+              autoPlay
+              playsInline
+              className="w-full h-full object-contain bg-black"
+            />
           ) : photos.length > 0 ? (
             <div
               ref={trackRef}
@@ -182,13 +289,41 @@ export function PassportScreen({
                   aria-label={p.label ?? productName}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.url} alt={p.label ?? productName} className="h-full w-full object-cover" />
+                  <img
+                    src={p.url}
+                    alt={p.label ?? productName}
+                    data-photo={p.url}
+                    className="h-full w-full object-cover"
+                    onLoad={(e) => {
+                      // Снимок без размеров в базе: меряем сам элемент, иначе кадр
+                      // остался бы 4:3 и резал вертикальную фотографию.
+                      if (p.w && p.h) return;
+                      const el = e.currentTarget;
+                      if (!el.naturalWidth || !el.naturalHeight) return;
+                      setMeasured((prev) =>
+                        prev[p.url]
+                          ? prev
+                          : {
+                              ...prev,
+                              [p.url]: {
+                                w: el.naturalWidth,
+                                h: el.naturalHeight,
+                              },
+                            },
+                      );
+                    }}
+                  />
                 </button>
               ))}
             </div>
           ) : videoUrl ? (
             // eslint-disable-next-line jsx-a11y/media-has-caption
-            <video src={videoUrl} controls playsInline className="w-full h-full object-contain bg-black" />
+            <video
+              src={videoUrl}
+              controls
+              playsInline
+              className="w-full h-full object-contain bg-black"
+            />
           ) : null
         ) : null}
 
@@ -196,22 +331,32 @@ export function PassportScreen({
           <div className="absolute inset-0 flex">
             {cover ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={cover} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25" />
+              <img
+                src={cover}
+                alt=""
+                className="absolute inset-0 h-full w-full object-cover opacity-25"
+              />
             ) : null}
             <div className="relative flex-1 overflow-y-auto p-4 md:p-6">
               <p className="text-[11px] uppercase tracking-[0.18em] text-muted mb-2">
                 {current ? t(`chapter.${current.key}`) : ""}
               </p>
               {/* Субтитры главы: на экране ровно тот текст, который звучит. */}
-              <p className="whitespace-pre-line leading-relaxed text-[15px]">{current?.text ?? ""}</p>
+              <p className="whitespace-pre-line leading-relaxed text-[15px]">
+                {current?.text ?? ""}
+              </p>
             </div>
           </div>
         ) : null}
 
         {channel === "usage" ? (
           <div className="absolute inset-0 overflow-y-auto p-4 md:p-6">
-            <p className="text-[11px] uppercase tracking-[0.18em] text-muted mb-2">{t("channel.usage")}</p>
-            <p className="whitespace-pre-line leading-relaxed text-[15px]">{usage ?? ""}</p>
+            <p className="text-[11px] uppercase tracking-[0.18em] text-muted mb-2">
+              {t("channel.usage")}
+            </p>
+            <p className="whitespace-pre-line leading-relaxed text-[15px]">
+              {usage ?? ""}
+            </p>
           </div>
         ) : null}
 
@@ -219,7 +364,11 @@ export function PassportScreen({
           <div className="absolute inset-0 overflow-y-auto">
             {manuals[0]?.image ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={manuals[0].url} alt={manuals[0].label} className="w-full object-contain" />
+              <img
+                src={manuals[0].url}
+                alt={manuals[0].label}
+                className="w-full object-contain"
+              />
             ) : (
               <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
                 <CardIcon name="book" className="h-8 w-8 opacity-60" />
@@ -230,47 +379,54 @@ export function PassportScreen({
         ) : null}
 
         {channel === "reviews" ? (
-
           <div className="absolute inset-0 overflow-y-auto p-2">
-
             <div className="grid grid-cols-2 gap-2 md:grid-cols-3">
-
               {reviewPhotos.map((p) => (
-
                 <figure key={p.url} className="overflow-hidden rounded-md">
-
                   {/* eslint-disable-next-line @next/next/no-img-element */}
 
-                  <img src={p.url} alt="" className="h-28 w-full object-cover" />
+                  <img
+                    src={p.url}
+                    alt=""
+                    className="h-28 w-full object-cover"
+                  />
 
-                  <figcaption className="px-1 py-0.5 text-[11px] text-muted">{p.author}</figcaption>
-
+                  <figcaption className="px-1 py-0.5 text-[11px] text-muted">
+                    {p.author}
+                  </figcaption>
                 </figure>
-
               ))}
-
             </div>
-
           </div>
-
         ) : null}
-
 
         {channel === "promo" ? (
           <div className="absolute inset-0 overflow-y-auto p-4 md:p-6">
-            <p className="text-[11px] uppercase tracking-[0.18em] text-muted mb-2">{t("channel.promo")}</p>
+            <p className="text-[11px] uppercase tracking-[0.18em] text-muted mb-2">
+              {t("channel.promo")}
+            </p>
             {promos.map((p) => (
               <div key={p.id} className="mb-4">
                 <p className="font-semibold mb-1">{p.title}</p>
-                <p className="whitespace-pre-line text-[15px] leading-relaxed">{p.body}</p>
+                <p className="whitespace-pre-line text-[15px] leading-relaxed">
+                  {p.body}
+                </p>
               </div>
             ))}
           </div>
         ) : null}
       </div>
 
-      {/* Полоса каналов. Кнопка 44 px и подпись словами: голый значок не говорит ничего. */}
-      <div className="mt-3 flex gap-2 overflow-x-auto scrollbar-none" role="tablist" aria-label={t("tabs")}>
+      {/*
+        Полоса каналов. Кнопка 44 px и подпись словами: голый значок не говорит ничего.
+        Канал один — полосы нет вовсе (слайс FV): жалоба владельца «кнопка «Обзор» не
+        работает» была верной, нажимать там было нечего (правило BI).
+      */}
+      <div
+        className={`mt-3 flex gap-2 overflow-x-auto scrollbar-none ${channels.length > 1 ? "" : "hidden"}`}
+        role="tablist"
+        aria-label={t("tabs")}
+      >
         {channels.map((c) => (
           <button
             key={c}
@@ -289,46 +445,49 @@ export function PassportScreen({
         ))}
       </div>
 
-      {channel === "overview" ? (
-        <div className="mt-3 flex items-center gap-3">
-          {photos.length > 1 ? (
-            <div className="flex gap-1.5" aria-hidden>
-              {photos.map((p, i) => (
-                <span
-                  key={p.url}
-                  className={`h-1.5 w-1.5 rounded-full ${i === photo && !playingVideo ? "bg-accent" : "bg-hairline"}`}
-                />
-              ))}
-            </div>
-          ) : null}
+      {/*
+        Лента миниатюр вместо точек (слайс FV): точки говорят «снимков пять», а лента —
+        какие именно. Нажатие ведёт прямо к нужному, а не листает по одному.
+      */}
+      {channel === "overview" && (photos.length > 1 || videoUrl) ? (
+        <div className="mt-3 flex gap-2 overflow-x-auto scrollbar-none">
+          {photos.map((p, i) => (
+            <button
+              key={p.url}
+              type="button"
+              onClick={() => {
+                setPlayingVideo(false);
+                setPhoto(i);
+                const el = trackRef.current;
+                if (el)
+                  el.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
+              }}
+              aria-label={p.label ?? `${i + 1}`}
+              aria-current={i === photo && !playingVideo}
+              className={`h-14 w-14 shrink-0 overflow-hidden rounded-md border-2 ${
+                i === photo && !playingVideo
+                  ? "border-accent"
+                  : "border-transparent opacity-70"
+              }`}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={p.url} alt="" className="h-full w-full object-cover" />
+            </button>
+          ))}
           {videoUrl ? (
             <button
               type="button"
               onClick={() => setPlayingVideo((v) => !v)}
-              className={`${PILL} ms-auto ${playingVideo ? "border-accent text-accent" : "border-hairline"}`}
+              aria-label={t("video")}
+              className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-md border-2 bg-hairline/40 ${
+                playingVideo
+                  ? "border-accent text-accent"
+                  : "border-transparent"
+              }`}
             >
-              <CardIcon name="play" className="h-4 w-4" />
-              {playingVideo ? t("photos") : t("video")}
+              <CardIcon name="play" className="h-5 w-5" />
             </button>
           ) : null}
-        </div>
-      ) : null}
-
-      {/*
-        Права на материал (ТЗ ядра 12.7, слайс EK). Ссылка несёт **показанный сейчас**
-        кадр, а не первый: правообладатель заявляет права на то, что видит, и
-        подставленный не тот файл скрыл бы невиновный кадр.
-      */}
-      {channel === "overview" && (playingVideo ? videoUrl : photos[photo]?.url) ? (
-        <div className="mt-2">
-          <Link
-            href={`/${locale}/media-claim?a=${encodeURIComponent(
-              (playingVideo ? videoUrl : photos[photo]?.url) ?? "",
-            )}`}
-            className="text-[11.5px] text-muted underline decoration-dotted"
-          >
-            {t("rightsClaim")}
-          </Link>
         </div>
       ) : null}
 
@@ -342,7 +501,11 @@ export function PassportScreen({
                 onClick={() => {
                   setChapter(i);
                   setSpeaking(Boolean(c.url));
-                  if (!c.url && typeof window !== "undefined" && "speechSynthesis" in window) {
+                  if (
+                    !c.url &&
+                    typeof window !== "undefined" &&
+                    "speechSynthesis" in window
+                  ) {
                     window.speechSynthesis.cancel();
                     setTermsVoice(false);
                   }
@@ -376,7 +539,9 @@ export function PassportScreen({
                 }}
               />
               <p className="mt-2 text-[11px] text-muted">
-                {current.generated ? t("voiceSynth", { lang: language }) : t("voiceOwn")}
+                {current.generated
+                  ? t("voiceSynth", { lang: language })
+                  : t("voiceOwn")}
               </p>
             </>
           ) : current ? (
@@ -401,7 +566,12 @@ export function PassportScreen({
         <ul className="mt-3 flex flex-col gap-2">
           {manuals.map((m) => (
             <li key={m.url}>
-              <a href={m.url} target="_blank" rel="noopener noreferrer" className={`${PILL} inline-flex border-hairline`}>
+              <a
+                href={m.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${PILL} inline-flex border-hairline`}
+              >
                 <CardIcon name="book" className="h-4 w-4" />
                 {m.label}
               </a>
@@ -413,7 +583,11 @@ export function PassportScreen({
       {channel === "promo" ? (
         <div className="mt-3 flex flex-wrap gap-2">
           {promos.map((p) => (
-            <Link key={p.id} href={`/${locale}/promo/${p.id}`} className={`${PILL} border-hairline`}>
+            <Link
+              key={p.id}
+              href={`/${locale}/promo/${p.id}`}
+              className={`${PILL} border-hairline`}
+            >
               <CardIcon name="tag" className="h-4 w-4" />
               {p.title}
             </Link>
@@ -422,10 +596,21 @@ export function PassportScreen({
       ) : null}
 
       {full && photos[photo] ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/95" onClick={() => setFull(false)}>
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/95"
+          onClick={() => setFull(false)}
+        >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={photos[photo].url} alt="" className="max-h-full max-w-full object-contain" />
-          <button type="button" onClick={() => setFull(false)} className="absolute end-4 top-4 h-12 rounded-md bg-card px-4 text-sm">
+          <img
+            src={photos[photo].url}
+            alt=""
+            className="max-h-full max-w-full object-contain"
+          />
+          <button
+            type="button"
+            onClick={() => setFull(false)}
+            className="absolute end-4 top-4 h-12 rounded-md bg-card px-4 text-sm"
+          >
             {t("close")}
           </button>
         </div>

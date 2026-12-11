@@ -4719,7 +4719,7 @@
       "trademarkNumber": "商標番号",
       "trademarkNumberPlaceholder": "018123456",
       "trademarkOffice": "発行した登録機関",
-      "trademarkOfficePlaceholder": "EUIPO, USPTO, WIPO…",
+      "trademarkOfficePlaceholder": "EUIPO、USPTO、WIPO…",
       "trademarkUrl": "登録記載へのリンク",
       "brandDomain": "ブランドのドメイン",
       "brandDomainHint": "自分のドメイン名だけでは証明になりません—あなたが所有するドメイン名を記載してください。証明するには、そのドメインのアドレスから当方にメールしてください。メールはあなたのメールサーバーにより署名され、当方はその署名を確認します.",
@@ -5310,11 +5310,11 @@
         "ml": "ml",
         "m": "m",
         "m2": "m²",
-        "hour": "h",
-        "service": "svc",
+        "hour": "時間",
+        "service": "件",
         "place": "席",
         "visit": "訪問",
-        "license": "lic.",
+        "license": "ライセンス",
         "portion": "人前"
       }
     },
@@ -5429,6 +5429,11 @@
         "EXPIRED": "請求書の有効期限切れ",
         "REFUNDED": "返金済み"
       }
+    },
+    "service": {
+      "heading": "このパスポートについて",
+      "slug": "パスポート: {slug}",
+      "level": "完成度: {level} · {name}"
     }
   },
   "cabinetProducts": {
@@ -6793,7 +6798,11 @@
       "heading": "ワークスペース",
       "hint": "ブロックごとの完成度、ブロックへのメモ、このアイテムのタスクを1ページで確認できます。",
       "open": "ワークスペースを開く"
-    }
+    },
+    "photosHint": "最初の一枚がカバー画像となり、カタログや共有リンクで使用されます。複数のファイルを一度に選択できます。矢印で順番を変更できます。",
+    "photosCover": "カバー",
+    "photosLeft": "左へ移動",
+    "photosRight": "右へ移動"
   },
   "scanner": {
     "open": "スキャン",

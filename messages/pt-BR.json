@@ -4934,7 +4934,7 @@
       "mm": "mm",
       "oz": "oz",
       "lb": "lb",
-      "in": "in",
+      "in": "pol.",
       "ft": "ft",
       "flozUs": "fl oz",
       "flozUk": "fl oz",
@@ -5429,6 +5429,11 @@
         "EXPIRED": "A fatura expirou",
         "REFUNDED": "Reembolsado"
       }
+    },
+    "service": {
+      "heading": "Sobre este passaporte",
+      "slug": "Passaporte: {slug}",
+      "level": "Integridade: {level} · {name}"
     }
   },
   "cabinetProducts": {
@@ -6793,7 +6798,11 @@
       "heading": "Espaço de trabalho",
       "hint": "Completude por bloco, notas nos blocos e tarefas deste item — em uma única página.",
       "open": "Abrir o espaço de trabalho"
-    }
+    },
+    "photosHint": "A primeira imagem é a capa: ela aparece no catálogo e nos links compartilhados. Escolha vários arquivos de uma vez; as setas alteram a ordem.",
+    "photosCover": "capa",
+    "photosLeft": "Mover para a esquerda",
+    "photosRight": "Mover para a direita"
   },
   "scanner": {
     "open": "Escanear",

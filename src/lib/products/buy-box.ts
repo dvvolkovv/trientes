@@ -46,6 +46,7 @@ export function primaryAction({
   offerCount,
   format = null,
   priceMode = null,
+  hasSlots,
 }: {
   kind: string;
   offerCount: number;
@@ -57,8 +58,17 @@ export function primaryAction({
    * Ведёт туда же, где запрос действительно подаётся, — к строке продавца.
    */
   priceMode?: PriceMode | null;
+  /**
+   * Есть ли у занятия хотя бы одно живое занятие впереди (слайс FV). Нет — кнопки
+   * «Записаться» нет вовсе: живая карточка `hatha-yoga` 11 декабря вела ею в раздел, где
+   * честно написано «занятия ещё не опубликованы». Кнопка, обещающая невозможное, хуже
+   * её отсутствия (правило BI), а вместо неё раздел расписания говорит это словами и
+   * предлагает спросить студию.
+   */
+  hasSlots?: boolean;
 }): PrimaryAction | null {
   if (kindSpec(kind).meter === "slots") {
+    if (hasSlots === false) return null;
     return { key: formatActionKey(format) ?? "book", anchor: "schedule" };
   }
   if (offerCount === 0) return null;

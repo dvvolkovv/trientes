@@ -1,11 +1,16 @@
 import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
 import type { AcceptedCoin } from "@/lib/crypto-map";
-import { CARD_ACTION_PRIMARY, CARD_HEADING, CARD_PANEL } from "@/lib/company-card-ui";
+import {
+  CARD_ACTION_PRIMARY,
+  CARD_HEADING,
+  CARD_PANEL,
+} from "@/lib/company-card-ui";
 import type { PrimaryAction } from "@/lib/products/buy-box";
 import type { PriceView } from "@/lib/products/price-modes";
 import type { StockView } from "@/lib/products/stock-visibility";
 import { StockLine } from "@/components/product/stock-line";
+import { StickyReveal } from "@/components/product/sticky-reveal";
 import { BuyNow } from "@/components/product/buy-now";
 
 /**
@@ -40,7 +45,12 @@ export type BuyBoxOffer = {
    * Живая акция продавца (ТЗ WPP 25.2, слайс EU). Цена выше — уже уценённая, поэтому
    * рядом стоит прежняя: уценка без прежней цены ничего не говорит.
    */
-  sale?: { discountPercent: number | null; priceBefore: number; urgent: boolean; endsAt: Date } | null;
+  sale?: {
+    discountPercent: number | null;
+    priceBefore: number;
+    urgent: boolean;
+    endsAt: Date;
+  } | null;
   /**
    * Наличие так, как его разрешил показать продавец (ТЗ WPP раздел 7, слайс EX). Тот же
    * компонент, что в «Где взять» и на витрине: вторая сборка той же строки разошлась бы
@@ -48,6 +58,9 @@ export type BuyBoxOffer = {
    */
   stock?: StockView;
 };
+
+/** Якорь блока цены: по нему закреплённая полоса понимает, что он ушёл с экрана. */
+const BUY_BOX_ID = "buy-box";
 
 export async function BuyBox({
   locale,
@@ -62,14 +75,22 @@ export async function BuyBox({
   coins: AcceptedCoin[];
   action: PrimaryAction | null;
 }) {
-  const [t, format] = await Promise.all([getTranslations("products"), getFormatter()]);
+  const [t, format] = await Promise.all([
+    getTranslations("products"),
+    getFormatter(),
+  ]);
   if (!offer && !action) return null;
 
-  const view = offer?.priceView ?? (offer ? ({ kind: "amount", price: offer.price } as PriceView) : null);
+  const view =
+    offer?.priceView ??
+    (offer ? ({ kind: "amount", price: offer.price } as PriceView) : null);
   const amount = (value: number) => {
     if (!offer) return null;
     try {
-      return format.number(value, { style: "currency", currency: offer.currency });
+      return format.number(value, {
+        style: "currency",
+        currency: offer.currency,
+      });
     } catch {
       return `${value} ${offer.currency}`;
     }
@@ -86,16 +107,23 @@ export async function BuyBox({
           : view.kind === "from"
             ? t("whereToBuy.fromPrice", { price: amount(view.price) ?? "" })
             : amount(view.price);
-  const showUnit = view !== null && (view.kind === "amount" || view.kind === "from");
+  const showUnit =
+    view !== null && (view.kind === "amount" || view.kind === "from");
 
   return (
-    <div className={`${CARD_PANEL} mb-4`}>
+    // `id` читает закреплённая полоса (слайс FV): пока блок цены на экране, второй
+    // кнопки внизу быть не должно.
+    <div id={BUY_BOX_ID} className={`${CARD_PANEL} mb-4`}>
       {offer ? (
         <>
           <p className="flex flex-wrap items-baseline gap-x-2">
-            <span className="num text-[26px] font-bold leading-none tracking-[-0.01em]">{money}</span>
+            <span className="num text-[26px] font-bold leading-none tracking-[-0.01em]">
+              {money}
+            </span>
             {showUnit ? (
-              <span className="text-[13px] text-muted">/ {t(`whereToBuy.units.${offer.unit}`)}</span>
+              <span className="text-[13px] text-muted">
+                / {t(`whereToBuy.units.${offer.unit}`)}
+              </span>
             ) : null}
           </p>
           {offer.sale ? (
@@ -106,10 +134,16 @@ export async function BuyBox({
                   ? ` · ${t("sale.discount", { percent: offer.sale.discountPercent })}`
                   : ""}
               </span>
-              <span className="num text-muted line-through">{amount(offer.sale.priceBefore)}</span>
+              <span className="num text-muted line-through">
+                {amount(offer.sale.priceBefore)}
+              </span>
               <span className="text-muted">
                 {t("sale.until", {
-                  date: format.dateTime(offer.sale.endsAt, { day: "2-digit", month: "2-digit", year: "numeric" }),
+                  date: format.dateTime(offer.sale.endsAt, {
+                    day: "2-digit",
+                    month: "2-digit",
+                    year: "numeric",
+                  }),
                 })}
               </span>
             </p>
@@ -119,10 +153,19 @@ export async function BuyBox({
               {t("whereToBuy.cashback", { percent: offer.cashbackPercent })}
             </p>
           ) : null}
-          {offer.stock ? <StockLine stock={offer.stock} unit={offer.unit} className="mt-1 text-[13px] text-muted" /> : null}
+          {offer.stock ? (
+            <StockLine
+              stock={offer.stock}
+              unit={offer.unit}
+              className="mt-1 text-[13px] text-muted"
+            />
+          ) : null}
           <p className="mt-1 text-[13px] text-muted">
             {t("buy.seller")}{" "}
-            <Link href={`/${locale}/companies/${offer.companyId}`} className="text-foreground hover:text-accent">
+            <Link
+              href={`/${locale}/companies/${offer.companyId}`}
+              className="text-foreground hover:text-accent"
+            >
               {offer.companyName}
             </Link>
           </p>
@@ -138,7 +181,11 @@ export async function BuyBox({
                 <span className="flex items-center gap-1.5 rounded-full border border-hairline bg-card-alt px-2.5 py-1 text-[12px]">
                   {c.logoUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={c.logoUrl} alt="" className="h-4 w-4 rounded-full object-cover" />
+                    <img
+                      src={c.logoUrl}
+                      alt=""
+                      className="h-4 w-4 rounded-full object-cover"
+                    />
                   ) : null}
                   <span className="num">{c.symbol}</span>
                 </span>
@@ -146,13 +193,19 @@ export async function BuyBox({
             ))}
           </ul>
           {/* Оплата идёт мимо нас: платежа по позиции у сайта нет ни одного. */}
-          <p className="mt-2 text-[11px] leading-snug text-muted">{t("buy.coinsNote")}</p>
+          <p className="mt-2 text-[11px] leading-snug text-muted">
+            {t("buy.coinsNote")}
+          </p>
         </div>
       ) : null}
 
       {offer?.canBuy && offer.productId ? (
         <div className="mt-4">
-          <BuyNow productId={offer.productId} companyId={offer.companyId} className={CARD_ACTION_PRIMARY} />
+          <BuyNow
+            productId={offer.productId}
+            companyId={offer.companyId}
+            className={CARD_ACTION_PRIMARY}
+          />
         </div>
       ) : action ? (
         <div className="mt-4">
@@ -189,15 +242,22 @@ export async function BuyBar({
   offer: BuyBoxOffer | null;
   action: PrimaryAction | null;
 }) {
-  const [t, format] = await Promise.all([getTranslations("products"), getFormatter()]);
+  const [t, format] = await Promise.all([
+    getTranslations("products"),
+    getFormatter(),
+  ]);
   if (!action) return null;
   let money: string | null = null;
   let unitShown = false;
   if (offer) {
-    const view = offer.priceView ?? ({ kind: "amount", price: offer.price } as PriceView);
+    const view =
+      offer.priceView ?? ({ kind: "amount", price: offer.price } as PriceView);
     const amount = (value: number) => {
       try {
-        return format.number(value, { style: "currency", currency: offer.currency });
+        return format.number(value, {
+          style: "currency",
+          currency: offer.currency,
+        });
       } catch {
         return `${value} ${offer.currency}`;
       }
@@ -213,29 +273,38 @@ export async function BuyBar({
     unitShown = view.kind === "amount" || view.kind === "from";
   }
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-hairline bg-card/95 px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
-      <div className="flex items-center gap-3">
-        {money ? (
-          <div className="min-w-0">
-            <p className="num truncate text-[15px] font-semibold leading-tight">{money}</p>
-            {offer && unitShown ? (
-              <p className="truncate text-[11px] text-muted">/ {t(`whereToBuy.units.${offer.unit}`)}</p>
-            ) : null}
-          </div>
-        ) : null}
-        {offer?.canBuy && offer.productId ? (
-          <BuyNow
-            productId={offer.productId}
-            companyId={offer.companyId}
-            className={`${CARD_ACTION_PRIMARY} flex-1`}
-            compact
-          />
-        ) : (
-          <a href={`#${action.anchor}`} className={`${CARD_ACTION_PRIMARY} flex-1`}>
-            {t(`buy.action.${action.key}`)}
-          </a>
-        )}
+    <StickyReveal watchId={BUY_BOX_ID}>
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-hairline bg-card/95 px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
+        <div className="flex items-center gap-3">
+          {money ? (
+            <div className="min-w-0">
+              <p className="num truncate text-[15px] font-semibold leading-tight">
+                {money}
+              </p>
+              {offer && unitShown ? (
+                <p className="truncate text-[11px] text-muted">
+                  / {t(`whereToBuy.units.${offer.unit}`)}
+                </p>
+              ) : null}
+            </div>
+          ) : null}
+          {offer?.canBuy && offer.productId ? (
+            <BuyNow
+              productId={offer.productId}
+              companyId={offer.companyId}
+              className={`${CARD_ACTION_PRIMARY} flex-1`}
+              compact
+            />
+          ) : (
+            <a
+              href={`#${action.anchor}`}
+              className={`${CARD_ACTION_PRIMARY} flex-1`}
+            >
+              {t(`buy.action.${action.key}`)}
+            </a>
+          )}
+        </div>
       </div>
-    </div>
+    </StickyReveal>
   );
 }

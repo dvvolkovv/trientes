@@ -11,6 +11,7 @@ import { selfWorkSections } from "@/lib/cabinet/self-work";
 import { formatSlotTime, seatsLeft } from "@/lib/classes/rules";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { SlotForm, type ClassOfferOption } from "@/components/classes/slot-form";
+import { capacityFromAttributes } from "@/lib/classes/rules";
 import { CancelClassRange } from "@/components/classes/cancel-range";
 
 export const dynamic = "force-dynamic";
@@ -47,7 +48,12 @@ export default async function CompanyClassesPage({
     canEdit
       ? prisma.productOffer.findMany({
           where: { companyId: company.id, status: "ACTIVE" },
-          select: { productId: true, product: { select: { name: true, kind: true } } },
+          select: {
+            productId: true,
+            // `attributes` — там живёт «мест в группе» шаблона рубрики (DX): его
+            // подставляет новое занятие (слайс FV).
+            product: { select: { name: true, kind: true, attributes: true } },
+          },
           orderBy: [{ updatedAt: "desc" }],
           take: 100,
         })
@@ -77,7 +83,12 @@ export default async function CompanyClassesPage({
   // заказ (правило типа позиции DG).
   const offers: ClassOfferOption[] = offerRows
     .filter((o) => kindSpec(o.product.kind).meter === "slots")
-    .map((o) => ({ productId: o.productId, name: o.product.name, places }));
+    .map((o) => ({
+      productId: o.productId,
+      name: o.product.name,
+      places,
+      defaultCapacity: capacityFromAttributes(o.product.attributes),
+    }));
 
   // Ждущие места (слайс EA) — одним `groupBy` на экран, а не запросом на строку (дефект
   // производительности AD).

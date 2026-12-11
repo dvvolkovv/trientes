@@ -18,6 +18,8 @@ import { DictateButton } from "@/components/product/dictate-button";
 import { BarcodeScanButton } from "@/components/barcode/scan-button";
 import { FieldFindings } from "@/components/product/ai-check";
 import { ADMIN_TILE_CHOICE } from "@/lib/admin-ui";
+import { DirArrow } from "@/components/dir-arrow";
+import { blockApplies } from "@/lib/products/card-layout";
 import { MAX_SIZE_ROWS, SIZE_COLUMNS, sizeChartApplies } from "@/lib/products/size-chart";
 import { MAX_MATERIALS, MAX_SUPPLY_STEPS, SUPPLY_STAGES, originApplies } from "@/lib/products/origin";
 import type { ProductFormValues } from "@/lib/products/form-values";
@@ -77,12 +79,24 @@ export function useProductMedia(companyId: string, v: ProductFormValues, set: Se
       form.set("file", file);
       form.set("rights", "1");
       const res = await fetch("/api/products/media/upload", { method: "POST", body: form });
-      const data = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
+      const data = (await res.json().catch(() => ({}))) as {
+        url?: string;
+        error?: string;
+        w?: number;
+        h?: number;
+      };
       if (!res.ok || !data.url) {
         setError(`upload_${data.error ?? "failed"}`);
         return;
       }
-      if (slot === "photo") set("photos", [...v.photos, { url: data.url }].slice(0, MAX_PHOTOS));
+      if (slot === "photo")
+        set(
+          "photos",
+          [...v.photos, { url: data.url, ...(data.w && data.h ? { w: data.w, h: data.h } : {}) }].slice(
+            0,
+            MAX_PHOTOS,
+          ),
+        );
       else if (slot === "video") set("videoUrl", data.url);
       else set("documents", [...v.documents, { kind: "certificate", url: data.url }].slice(0, MAX_DOCS));
     } finally {
@@ -90,8 +104,47 @@ export function useProductMedia(companyId: string, v: ProductFormValues, set: Se
     }
   }
 
+  /**
+   * Пачка снимков (слайс FV): «зарядить много фотографий» — живая просьба владельца, а
+   * до него каждая загрузка шла своим кругом и вторая затирала бы список, собранный по
+   * устаревшему `v.photos`. Поэтому файлы грузятся по очереди, а список пишется **один
+   * раз** в конце.
+   */
+  async function uploadPhotos(files: File[]) {
+    if (files.length === 0) return;
+    setUploading(true);
+    setError(null);
+    const added: { url: string; w?: number; h?: number }[] = [];
+    try {
+      const room = Math.max(0, MAX_PHOTOS - v.photos.length);
+      for (const file of files.slice(0, room)) {
+        const form = new FormData();
+        form.set("companyId", companyId);
+        form.set("slot", "photo");
+        form.set("file", file);
+        form.set("rights", "1");
+        const res = await fetch("/api/products/media/upload", { method: "POST", body: form });
+        const data = (await res.json().catch(() => ({}))) as {
+          url?: string;
+          error?: string;
+          w?: number;
+          h?: number;
+        };
+        if (!res.ok || !data.url) {
+          setError(`upload_${data.error ?? "failed"}`);
+          break;
+        }
+        added.push({ url: data.url, ...(data.w && data.h ? { w: data.w, h: data.h } : {}) });
+      }
+      if (added.length > 0) set("photos", [...v.photos, ...added].slice(0, MAX_PHOTOS));
+    } finally {
+      setUploading(false);
+    }
+  }
+
   return {
     upload,
+    uploadPhotos,
     uploading,
     rights,
     setRights,
@@ -169,6 +222,9 @@ export function GtinSection({
   duplicateSlug,
   locale,
 }: Base & { onCheck: (raw?: string) => void; duplicateSlug: string | null; locale: string }) {
+  // Секция сама отвечает, бывает ли она у этого типа (слайс FV): иначе обе двери —
+  // форма паспорта и мастер — чинились бы по отдельности, и одну из них забыли бы.
+  if (!blockApplies(v.kind, "gtin")) return null;
   const t = useTranslations("cabinetProducts");
   if (!countsPieces(v.kind)) return null;
   return (
@@ -248,6 +304,7 @@ export function BrandSection({ v, set, withCategory }: Base & { withCategory?: b
  * разошёлся бы с первыми двумя (болезнь AU).
  */
 export function BrandLinksSection({ v, set }: Base) {
+  if (!blockApplies(v.kind, "brand")) return null;
   const t = useTranslations("cabinetProducts");
   const rows = v.socials;
   const setRow = (i: number, url: string) => set("socials", rows.map((r, k) => (k === i ? { url } : r)));
@@ -319,6 +376,7 @@ export function BrandLinksSection({ v, set }: Base) {
  * страны свои, и поля под них мы не заводим, пока не умеем их проверить ни в одной.
  */
 export function CustomsSection({ v, set }: Base) {
+  if (!blockApplies(v.kind, "customs")) return null;
   const t = useTranslations("cabinetProducts");
   const countryLabel = useCountryLabel();
   return (
@@ -563,6 +621,9 @@ export function OriginSection({ v, set }: Base) {
 
 /** Длинные тексты с диктовкой. Какие именно — выбирает дверь: у мастера они на своём шаге. */
 export function TextSection({ v, set, field, rows }: Base & { field: "description" | "usage" | "ingredients"; rows: number }) {
+  // Состав бывает у товара (слайс FV): у занятия, услуги и абонемента его не бывает, а
+  // поле, которого не бывает, — обманка (правило BI).
+  if (field === "ingredients" && !blockApplies(v.kind, "ingredients")) return null;
   const t = useTranslations("cabinetProducts");
   return (
     <div className="space-y-2">
@@ -694,39 +755,80 @@ export function SizeChartSection({ v, set }: Base) {
 
 type Media = {
   upload: (slot: "photo" | "video" | "document", file: File) => void;
+  /** Пачка снимков одной дверью (слайс FV): «зарядить много фотографий» сразу. */
+  uploadPhotos?: (files: File[]) => void;
   /** Согласие на права дано — иначе поле выбора файла погашено (слайс EK). */
   rights: boolean;
 };
 
-export function PhotosSection({ v, set, upload, rights }: Base & Media) {
+export function PhotosSection({ v, set, upload, uploadPhotos, rights }: Base & Media) {
   const t = useTranslations("cabinetProducts");
+  const move = (i: number, step: number) => {
+    const to = i + step;
+    if (to < 0 || to >= v.photos.length) return;
+    const next = [...v.photos];
+    [next[i], next[to]] = [next[to], next[i]];
+    set("photos", next);
+  };
   return (
     <section className="space-y-2">
       <span className={LABEL}>{t("field.photos")}</span>
+      {/* Первый кадр — обложка: он же стоит в каталоге, в ленте новостей и в превью
+          пересланной ссылки. Поэтому порядок правится здесь, а не угадывается. */}
+      <p className="text-[12px] text-muted">{t("photosHint")}</p>
       <div className="flex flex-wrap gap-2">
         {v.photos.map((p, i) => (
           <div key={p.url} className="relative">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={p.url} alt="" className="w-20 h-20 object-cover rounded-md border border-hairline" />
+            <img src={p.url} alt="" className="h-20 w-20 rounded-md border border-hairline object-cover" />
+            {i === 0 ? (
+              <span className="absolute inset-x-0 top-0 rounded-t-md bg-accent px-1 text-center text-[10px] font-semibold text-accent-foreground">
+                {t("photosCover")}
+              </span>
+            ) : null}
             <button
               type="button"
               onClick={() => set("photos", v.photos.filter((_, j) => j !== i))}
-              className="absolute -top-2 -end-2 w-6 h-6 rounded-full bg-card border border-hairline text-xs"
+              className="absolute -top-2 -end-2 h-6 w-6 rounded-full border border-hairline bg-card text-xs"
               aria-label={t("remove")}
             >
               ✕
             </button>
+            {v.photos.length > 1 ? (
+              <span className="absolute inset-x-0 bottom-0 flex">
+                <button
+                  type="button"
+                  onClick={() => move(i, -1)}
+                  disabled={i === 0}
+                  aria-label={t("photosLeft")}
+                  className="flex-1 bg-black/60 text-[12px] text-white disabled:opacity-40"
+                >
+                  <DirArrow back />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => move(i, 1)}
+                  disabled={i === v.photos.length - 1}
+                  aria-label={t("photosRight")}
+                  className="flex-1 bg-black/60 text-[12px] text-white disabled:opacity-40"
+                >
+                  <DirArrow />
+                </button>
+              </span>
+            ) : null}
           </div>
         ))}
       </div>
       {v.photos.length < MAX_PHOTOS ? (
         <input
           type="file"
+          multiple
           disabled={!rights}
           accept="image/png,image/jpeg,image/webp"
           onChange={(e) => {
-            const f = e.target.files?.[0];
-            if (f) upload("photo", f);
+            const files = Array.from(e.target.files ?? []);
+            if (files.length > 1 && uploadPhotos) uploadPhotos(files);
+            else if (files[0]) upload("photo", files[0]);
             e.target.value = "";
           }}
           // Поле выбора файла: подпись у браузера своя (по-русски длиннее), и без
@@ -946,6 +1048,7 @@ export function DocsSection({ v, set, upload, rights }: Base & Media) {
  * словам описания у нас нет, и ложный запрет хуже пропущенного паспорта (разбор DQ).
  */
 export function RestrictionsSection({ v, set }: Base) {
+  if (!blockApplies(v.kind, "restrictions")) return null;
   const t = useTranslations("cabinetProducts");
   const tp = useTranslations("products");
   const picked = new Set(v.restrictions);
@@ -1005,6 +1108,7 @@ export function RestrictionsSection({ v, set }: Base) {
  * общей единицы у них нет. Пусто — гарантии не названо; ноль гарантией не является.
  */
 export function WarrantySection({ v, set }: Base) {
+  if (!blockApplies(v.kind, "warranty")) return null;
   const t = useTranslations("cabinetProducts");
   return (
     <section className="space-y-2">

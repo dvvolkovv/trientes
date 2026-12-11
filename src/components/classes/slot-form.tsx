@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { createClassSlots } from "@/app/actions/classes";
@@ -12,6 +12,13 @@ export type ClassOfferOption = {
   name: string;
   /** Пояс зала подставляется сам (BN); у онлайн-занятия его выбирает продавец. */
   places: { pointId: string; name: string; timezone: string | null }[];
+  /**
+   * Мест в группе из паспорта (слайс FV): «Максимум участников — 15» было текстом
+   * характеристики и с ёмкостью занятия никак не связано — у числа оказалось два
+   * автора. Теперь паспорт **подставляет** его новому занятию, а правит продавец,
+   * когда зал другой (правило BI).
+   */
+  defaultCapacity?: number | null;
 };
 
 /**
@@ -41,7 +48,9 @@ export function SlotForm({
   const [startDay, setStartDay] = useState(new Date().toISOString().slice(0, 10));
   const [time, setTime] = useState("19:00");
   const [duration, setDuration] = useState("60");
-  const [capacity, setCapacity] = useState("12");
+  const [capacity, setCapacity] = useState(String(offers[0]?.defaultCapacity ?? 12));
+  /** Ёмкость, которую человек поправил руками: подстановка из паспорта её не затирает. */
+  const [capacityTouched, setCapacityTouched] = useState(false);
   /** Безлимит — свойство онлайн-занятия (слайс DZ): в зал бесконечно людей не впустишь. */
   const [unlimited, setUnlimited] = useState(false);
   const [liveUrl, setLiveUrl] = useState("");
@@ -55,6 +64,12 @@ export function SlotForm({
   const [pending, start] = useTransition();
 
   const offer = offers.find((o) => o.productId === productId) ?? offers[0];
+  useEffect(() => {
+    // Сменили занятие — подставляем его мест в группе; набранное руками не трогаем.
+    if (capacityTouched) return;
+    const fromPassport = offer?.defaultCapacity;
+    if (fromPassport) setCapacity(String(fromPassport));
+  }, [offer?.productId, offer?.defaultCapacity, capacityTouched]);
   const field = "w-full bg-card border border-hairline rounded-md px-3 py-2 text-sm";
   const label = "text-[12px] uppercase tracking-[0.14em] text-muted";
   const online = placeId === "online";
@@ -152,7 +167,10 @@ export function SlotForm({
             value={unlimited ? "" : capacity}
             disabled={unlimited}
             placeholder={unlimited ? t("form.capacityAny") : undefined}
-            onChange={(e) => setCapacity(e.target.value)}
+            onChange={(e) => {
+              setCapacityTouched(true);
+              setCapacity(e.target.value);
+            }}
           />
         </label>
       </div>

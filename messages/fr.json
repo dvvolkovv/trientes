@@ -2227,7 +2227,7 @@
       "wholesale": "Commerce de gros",
       "food": "Restauration",
       "hospitality": "Hôtellerie et tourisme",
-      "construction": "Construction",
+      "construction": "BTP / Construction",
       "realEstate": "Immobilier",
       "oilGas": "Pétrole, gaz et raffinage",
       "energy": "Énergie",
@@ -4925,7 +4925,7 @@
       "%": "%",
       "W": "W",
       "V": "V",
-      "GB": "GB",
+      "GB": "Go",
       "m": "m",
       "year": "ans",
       "lesson": "leçons",
@@ -5336,7 +5336,7 @@
       "label": "Sur l'étiquette",
       "column": {
         "us": "US",
-        "eu": "EU",
+        "eu": "UE",
         "uk": "UK",
         "jp": "JP",
         "cn": "CN"
@@ -5429,6 +5429,11 @@
         "EXPIRED": "La facture a expiré",
         "REFUNDED": "Remboursé"
       }
+    },
+    "service": {
+      "heading": "À propos de ce passeport",
+      "slug": "Passeport : {slug}",
+      "level": "Niveau de complétude : {level} · {name}"
     }
   },
   "cabinetProducts": {
@@ -6793,7 +6798,11 @@
       "heading": "Espace de travail",
       "hint": "Exhaustivité par bloc, notes sur les blocs et tâches sur cet article — sur une seule page.",
       "open": "Ouvrir l'espace de travail"
-    }
+    },
+    "photosHint": "La première image est la couverture : elle apparaît dans le catalogue et dans les liens partagés. Sélectionnez plusieurs fichiers à la fois ; les flèches permettent de modifier l'ordre.",
+    "photosCover": "couverture",
+    "photosLeft": "Déplacer vers la gauche",
+    "photosRight": "Déplacer vers la droite"
   },
   "scanner": {
     "open": "Scanner",

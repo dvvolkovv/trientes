@@ -5429,6 +5429,11 @@
         "EXPIRED": "Faktúra vypršala",
         "REFUNDED": "Vrátené"
       }
+    },
+    "service": {
+      "heading": "O tomto pase",
+      "slug": "Pas: {slug}",
+      "level": "Úplnosť: {level} · {name}"
     }
   },
   "cabinetProducts": {
@@ -6793,7 +6798,11 @@
       "heading": "Pracovný priestor",
       "hint": "Úplnosť podľa blokov, poznámky k blokom a úlohy k tejto položke — na jednej stránke.",
       "open": "Otvoriť pracovný priestor"
-    }
+    },
+    "photosHint": "Prvý obrázok je titulný: zobrazuje sa v katalógu a vo zdieľanom odkaze. Vyberte niekoľko súborov naraz; šípky menia poradie.",
+    "photosCover": "titulka",
+    "photosLeft": "Posunúť doľava",
+    "photosRight": "Posunúť doprava"
   },
   "scanner": {
     "open": "Skenovať",

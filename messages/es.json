@@ -5429,6 +5429,11 @@
         "EXPIRED": "La factura venció",
         "REFUNDED": "Reembolsado"
       }
+    },
+    "service": {
+      "heading": "Acerca de este pasaporte",
+      "slug": "Pasaporte: {slug}",
+      "level": "Nivel de integridad: {level} · {name}"
     }
   },
   "cabinetProducts": {
@@ -6793,7 +6798,11 @@
       "heading": "Espacio de trabajo",
       "hint": "Integridad por bloque, notas en bloques y tareas de este elemento — en una sola página.",
       "open": "Abrir el espacio de trabajo"
-    }
+    },
+    "photosHint": "La primera imagen es la portada: se muestra en el catálogo y al compartir el enlace. Seleccione varios archivos a la vez; las flechas cambian el orden.",
+    "photosCover": "portada",
+    "photosLeft": "Mover a la izquierda",
+    "photosRight": "Mover a la derecha"
   },
   "scanner": {
     "open": "Escanear",

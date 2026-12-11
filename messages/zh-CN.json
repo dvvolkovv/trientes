@@ -5429,6 +5429,11 @@
         "EXPIRED": "发票已过期",
         "REFUNDED": "已退款"
       }
+    },
+    "service": {
+      "heading": "关于此通行证",
+      "slug": "通行证：{slug}",
+      "level": "完整度：{level} · {name}"
     }
   },
   "cabinetProducts": {
@@ -6793,7 +6798,11 @@
       "heading": "工作区",
       "hint": "按模块的完整度、各模块的备注以及此条目的任务——都在同一页面。",
       "open": "打开工作区"
-    }
+    },
+    "photosHint": "第一张为主图：将展示在目录和分享链接中。可一次选择多个文件；使用箭头调整顺序。",
+    "photosCover": "主图",
+    "photosLeft": "向左移动",
+    "photosRight": "向右移动"
   },
   "scanner": {
     "open": "扫描",

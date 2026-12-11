@@ -5283,7 +5283,7 @@
     "sale": {
       "badge": "İndirim",
       "urgent": "Acil tasfiye",
-      "discount": "−{percent}%",
+      "discount": "−%{percent}",
       "was": "önce {price}",
       "until": "Şu tarihe kadar {date}",
       "place": "İndirimli fiyat şu yerde: {place}",
@@ -5310,7 +5310,7 @@
         "ml": "ml",
         "m": "m",
         "m2": "m²",
-        "hour": "h",
+        "hour": "saat",
         "service": "hizmet",
         "place": "yer",
         "visit": "ziyaret",
@@ -5429,6 +5429,11 @@
         "EXPIRED": "Faturanın süresi doldu",
         "REFUNDED": "İade edildi"
       }
+    },
+    "service": {
+      "heading": "Bu pasaport hakkında",
+      "slug": "Pasaport: {slug}",
+      "level": "Tamamlık: {level} · {name}"
     }
   },
   "cabinetProducts": {
@@ -6793,7 +6798,11 @@
       "heading": "Çalışma alanı",
       "hint": "Bloklara göre tamamlanma, bloklardaki notlar ve bu öğedeki görevler — tek sayfada.",
       "open": "Çalışma alanını aç"
-    }
+    },
+    "photosHint": "İlk kare kapaktır: katalogda ve paylaşılan bağlantıda yer alır. Birden fazla dosyayı aynı anda seçin; oklar sırayı değiştirir.",
+    "photosCover": "kapak",
+    "photosLeft": "Sola taşı",
+    "photosRight": "Sağa taşı"
   },
   "scanner": {
     "open": "Tara",
@@ -7713,7 +7722,7 @@
         "finished": "Sona erdi"
       },
       "until": "{date} tarihine kadar",
-      "discount": "−{percent}%",
+      "discount": "%−{percent}",
       "cashback": "nakit iade {percent}%",
       "place": "{place} konumunda",
       "sold": "satıldı: {lines} · {total}",

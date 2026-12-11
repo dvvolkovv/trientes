@@ -190,7 +190,7 @@ export function ProductWizard({
     ai.markStale();
     setV((prev) => ({ ...prev, [key]: value }));
   };
-  const { upload, uploading, rights, setRights, mediaError } = useProductMedia(companyId, v, set);
+  const { upload, uploadPhotos, uploading, rights, setRights, mediaError } = useProductMedia(companyId, v, set);
 
   const shownKind = mode === "sell" ? sellRow?.kind ?? "GOODS" : v.kind;
   // Допустимые виды называет направление справочника (слайс DX): плавание онлайн не
@@ -662,7 +662,7 @@ export function ProductWizard({
               <BrandLinksSection v={v} set={set} />
               {/* Согласие на права — одно на форму (слайс EK). */}
               <MediaRightsConsent checked={rights} onChange={setRights} disabled={uploading} />
-              <PhotosSection v={v} set={set} upload={upload} rights={rights} />
+              <PhotosSection v={v} set={set} upload={upload} uploadPhotos={uploadPhotos} rights={rights} />
             </div>
           ) : null}
 

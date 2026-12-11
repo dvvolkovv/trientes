@@ -14,7 +14,7 @@
  * пересчитать в дюймы (слайс FB, `units/convert.ts`).
  */
 
-import { isProductKind } from "@/lib/products/kinds";
+import { blockApplies } from "@/lib/products/card-layout";
 
 export const SIZE_COLUMNS = ["us", "eu", "uk", "jp", "cn"] as const;
 export type SizeColumn = (typeof SIZE_COLUMNS)[number];
@@ -102,7 +102,7 @@ export function sizeColumnFor(country: string | null | undefined): SizeColumn | 
  * «прочем»), а подпись поля говорит, для чего сетка.
  */
 export function sizeChartApplies(kind: string): boolean {
-  return isProductKind(kind) ? kind === "GOODS" : false;
+  return blockApplies(kind, "sizeChart");
 }
 
 function text(v: unknown): string {

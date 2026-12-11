@@ -1431,7 +1431,7 @@
       "unit": {
         "METRIC": "Metrisch",
         "US": "US-amerikanisch",
-        "UK": "Imperial (UK)"
+        "UK": "Imperiales System (UK)"
       },
       "error": {
         "country_invalid": "Wählen Sie ein Land.",
@@ -5310,7 +5310,7 @@
         "ml": "ml",
         "m": "m",
         "m2": "m²",
-        "hour": "h",
+        "hour": "Std.",
         "service": "Services",
         "place": "Plätze",
         "visit": "Besuche",
@@ -5429,6 +5429,11 @@
         "EXPIRED": "Die Rechnung ist abgelaufen",
         "REFUNDED": "Erstattet"
       }
+    },
+    "service": {
+      "heading": "Über diesen Pass",
+      "slug": "Pass: {slug}",
+      "level": "Vollständigkeit: {level} · {name}"
     }
   },
   "cabinetProducts": {
@@ -6793,7 +6798,11 @@
       "heading": "Arbeitsbereich",
       "hint": "Vollständigkeit nach Block, Notizen zu Blöcken und Aufgaben zu diesem Eintrag — auf einer Seite.",
       "open": "Arbeitsbereich öffnen"
-    }
+    },
+    "photosHint": "Das erste Bild ist das Cover: Es steht im Katalog und in einem geteilten Link. Wählen Sie mehrere Dateien auf einmal aus; Pfeile ändern die Reihenfolge.",
+    "photosCover": "Cover",
+    "photosLeft": "Nach links bewegen",
+    "photosRight": "Nach rechts bewegen"
   },
   "scanner": {
     "open": "Scannen",
@@ -7967,7 +7976,7 @@
     "proposeIntro": "Geben Sie an, wie viel Sie pro Position liefern können, und ggf. warum. Lassen Sie eine Position leer, um sie wie bestellt zu belassen; geben Sie 0 ein, um anzuzeigen, dass die Position wegfällt. An der Bestellung ändert sich nichts, bis der Käufer annimmt.",
     "proposeCurrent": "bestellt {qty} {unit}",
     "proposeSubmit": "Vorschlag senden",
-    "threadHeading": "Thread",
+    "threadHeading": "Verlauf",
     "threadEmpty": "Noch keine Nachrichten.",
     "threadPlaceholder": "Schreiben Sie an die Gegenseite dieser Bestellung",
     "threadSend": "Senden",

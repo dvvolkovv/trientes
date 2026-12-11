@@ -5310,7 +5310,7 @@
         "ml": "ml",
         "m": "m",
         "m2": "m²",
-        "hour": "h",
+        "hour": "시간",
         "service": "서비스",
         "place": "개소",
         "visit": "회",
@@ -5429,6 +5429,11 @@
         "EXPIRED": "청구서가 만료됨",
         "REFUNDED": "환불됨"
       }
+    },
+    "service": {
+      "heading": "이 패스포트 정보",
+      "slug": "패스포트: {slug}",
+      "level": "완성도: {level} · {name}"
     }
   },
   "cabinetProducts": {
@@ -6793,7 +6798,11 @@
       "heading": "워크스페이스",
       "hint": "블록별 완성도, 블록에 대한 메모와 이 항목의 작업 — 한 페이지에서.",
       "open": "워크스페이스 열기"
-    }
+    },
+    "photosHint": "첫 번째 프레임이 커버가 되며, 카탈로그 및 공유 링크에 표시됩니다. 여러 파일을 한 번에 선택할 수 있으며 화살표로 순서를 변경합니다.",
+    "photosCover": "커버",
+    "photosLeft": "왼쪽으로 이동",
+    "photosRight": "오른쪽으로 이동"
   },
   "scanner": {
     "open": "스캔",
@@ -9349,7 +9358,7 @@
       "statusEmpty": "아직 핀이 없습니다: 지도를 탭하거나 장소를 검색하세요.",
       "noMap": "이 브라우저는 지도를 표시할 수 없습니다; 장소를 이름으로 검색하세요.",
       "radius": "반경",
-      "radiusValue": "{km} km",
+      "radiusValue": "{km}km",
       "label": "이곳의 이름",
       "labelPlaceholder": "Fleischmarkt, Zizkov 지구",
       "hint": "지도에는 자택이 아닌 활동 지역의 중심이 표시됩니다: 자택 주소는 전혀 묻지 않습니다."
@@ -10546,7 +10555,7 @@
       "statusEmpty": "아직 핀이 없습니다: 지도를 탭하거나 장소를 검색하세요.",
       "noMap": "이 브라우저는 지도를 표시할 수 없습니다; 장소를 이름으로 검색하세요.",
       "radius": "반경",
-      "radiusValue": "{km} km",
+      "radiusValue": "{km}km",
       "label": "이곳을 무엇이라 부를까요",
       "labelPlaceholder": "지슈코프 지구, 시장 근처",
       "hint": "지도에는 집이 아니라 판매하시는 지역이 표시됩니다: 저희는 집 주소를 전혀 요청하지 않습니다. 정확한 만남 위치는 채팅에서 구매자에게 알려주세요."

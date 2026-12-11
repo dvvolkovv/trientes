@@ -6,6 +6,7 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { MAX_DOC_BYTES, MAX_PHOTO_BYTES, MAX_VIDEO_BYTES, isMp4 } from "@/lib/products/rules";
 import { MAX_AUDIO_BYTES } from "@/lib/products/audio";
+import { imageSize } from "@/lib/image-size";
 import { registerMediaAsset } from "@/lib/media/consent";
 import { rightsConfirmed } from "@/lib/media/rights";
 
@@ -128,10 +129,16 @@ export async function POST(req: Request) {
     bytes: bytes.length,
   });
 
+  // Размеры снимка (слайс FV): кадр галереи принимает форму фотографии, и форма
+  // обязана быть известна серверу — иначе первый рендер рисует её не в своём окне и
+  // прыгает после загрузки. Не разобрали — поля просто нет (правило BD).
+  const dims = slot === "photo" ? imageSize(bytes) : null;
+
   return NextResponse.json({
     ok: true,
     url,
     size: bytes.length,
     filename: file.name,
+    ...(dims ?? {}),
   });
 }

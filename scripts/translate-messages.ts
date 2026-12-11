@@ -16,7 +16,7 @@
  *   npx tsx scripts/translate-messages.ts hr --dump      # что осталось непереведённым
  *   npx tsx scripts/translate-messages.ts hr --restyle   # привести подписи кнопок к одной форме
  *
- * Переводят две службы: gpt-5 (OpenAI) и, когда у него кончились деньги или
+ * Переводят две службы: OpenAI (`TRANSLATE_MODEL`) и, когда у него кончились деньги или
  * ключа нет вовсе, gemini (`TRANSLATE_ENGINE`, `TRANSLATE_GEMINI_MODEL`).
  * Переключение автоматическое — разбор см. у `completeJson`.
  */
@@ -419,7 +419,14 @@ const RESTYLE: Record<string, { match: RegExp; instruction: string }> = {
 
 const BATCH = 40;
 const CONCURRENCY = 4;
-const MODEL = process.env.TRANSLATE_MODEL ?? "gpt-5";
+/**
+ * Модель OpenAI. 11 декабря 2026 прогон встал на `404 The model gpt-5 has been
+ * deprecated` — служба сняла её с обслуживания, и все батчи падали; переводы догнал
+ * запасной путь (`TRANSLATE_ENGINE=gemini`, слайс BQ). Имя снова живое и проверено
+ * списком `/v1/models`, но запасной путь остаётся: чужая служба вправе снять модель
+ * и в следующий раз.
+ */
+const MODEL = process.env.TRANSLATE_MODEL ?? "gpt-5.1";
 const GEMINI_MODEL = process.env.TRANSLATE_GEMINI_MODEL ?? "gemini-3.6-flash";
 
 /**

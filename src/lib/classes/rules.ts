@@ -302,3 +302,28 @@ export function formatSlotTime(
   }).format(slot.endsAt);
   return { day, time: `${from}–${to}` };
 }
+
+/**
+ * «Мест в группе» из характеристик паспорта (слайс FV).
+ *
+ * Поле `capacity` шаблона рубрики (DX) было **текстом**: живая карточка говорила
+ * «Максимум участников — 15 мест», а ёмкость занятия задавалась отдельно и начиналась с
+ * двенадцати. У числа оказалось два автора, и жалоба владельца 11 декабря звучала как
+ * «бухгалтерия должна считать: записался один — осталось четырнадцать».
+ *
+ * Теперь паспорт подставляет это число новому занятию. Не подставляет, а **задаёт
+ * намертво**, потому что зал бывает другой: продавец правит ёмкость руками, и его
+ * значение сильнее (правило BI «у числа один автор», подстановка — не второй автор).
+ */
+export function capacityFromAttributes(attributes: unknown): number | null {
+  if (!Array.isArray(attributes)) return null;
+  for (const row of attributes) {
+    const r = (row ?? {}) as Record<string, unknown>;
+    if (r.key !== "capacity") continue;
+    const n = Number(String(r.value ?? "").replace(",", "."));
+    if (!Number.isFinite(n)) return null;
+    const rounded = Math.floor(n);
+    return rounded >= 1 && rounded <= MAX_CAPACITY ? rounded : null;
+  }
+  return null;
+}

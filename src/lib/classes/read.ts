@@ -145,12 +145,14 @@ const SLOT_SELECT = {
  * Отмеченные «может работать от имени компании» члены читаются одним запросом на всех
  * продавцов, а не запросом на слот: у студии расписание на месяц это сотня строк.
  */
-export async function readProductSchedule(
-  productId: string,
-  take: number = PUBLIC_SLOTS_SHOWN,
-): Promise<{ slots: PublicSlot[]; more: number }> {
-  const now = new Date();
-  const where = {
+/**
+ * Условие «это занятие видно покупателю». Вынесено из `readProductSchedule` (слайс FV),
+ * чтобы счётчик для главного действия карточки и сам список считали **одно и то же**:
+ * кнопка «Записаться» есть ровно тогда, когда в разделе расписания есть хоть одна
+ * строка (правило BI; у числа один автор, BI).
+ */
+function publicSlotWhere(productId: string, now: Date) {
+  return {
     productId,
     status: "SCHEDULED" as const,
     startsAt: { gt: now },
@@ -164,6 +166,19 @@ export async function readProductSchedule(
       { point: { status: "APPROVED" as const, suspendedAt: null, deletedAt: null } },
     ],
   };
+}
+
+/** Сколько занятий впереди — для главного действия карточки (слайс FV). */
+export async function countPublicSlots(productId: string): Promise<number> {
+  return prisma.classSlot.count({ where: publicSlotWhere(productId, new Date()) });
+}
+
+export async function readProductSchedule(
+  productId: string,
+  take: number = PUBLIC_SLOTS_SHOWN,
+): Promise<{ slots: PublicSlot[]; more: number }> {
+  const now = new Date();
+  const where = publicSlotWhere(productId, now);
   const [rows, total] = await Promise.all([
     prisma.classSlot.findMany({ where, orderBy: [{ startsAt: "asc" }], take, select: SLOT_SELECT }),
     prisma.classSlot.count({ where }),

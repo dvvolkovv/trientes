@@ -30,6 +30,8 @@ import {
   valueOfAxis,
 } from "@/lib/products/variants";
 import { PassportScreen, type ScreenPhoto } from "@/components/product/passport-screen";
+import { ServiceBlock } from "@/components/product/service-block";
+import { countPublicSlots } from "@/lib/classes/read";
 import { SpeakButton } from "@/components/product/speak-button";
 import { readAudioState, playable } from "@/lib/products/audio-read";
 import { initialChannel, screenChannels } from "@/lib/products/audio";
@@ -61,6 +63,7 @@ import { serializeJsonLd } from "@/lib/json-ld";
 import { productJsonLd, publicProductView, type ProductSource } from "@/lib/public-api/product-view";
 import { WhereToBuy } from "@/components/product/where-to-buy";
 import { ClassSchedule } from "@/components/classes/schedule";
+import { blockApplies } from "@/lib/products/card-layout";
 import { kindSpec } from "@/lib/products/kinds";
 import { isProductCategory } from "@/lib/products/categories";
 import { BuyBar, BuyBox } from "@/components/product/buy-box";
@@ -92,7 +95,10 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { locale, slug } = await params;
   const product = await readProductBySlug(slug);
   if (!product) return {};
-  const title = product.brand ? `${product.name} — ${product.brand}` : product.name;
+  // Бренд в заголовке — у тех же типов, у кого он есть на карточке (слайс FV): у
+  // занятия его роль исполняет сама студия, и «Йога — FV бренд» во вкладке не помогает.
+  const title =
+    product.brand && blockApplies(product.kind, "brand") ? `${product.name} — ${product.brand}` : product.name;
   return {
     title: { absolute: `${title} · Trientes` },
     // Черновик поисковым машинам не отдаём: страница и так 404 для чужого, но помета
@@ -122,7 +128,15 @@ function photosOf(raw: unknown): ScreenPhoto[] {
   for (const row of raw) {
     const r = (row ?? {}) as Record<string, unknown>;
     if (typeof r.url === "string" && r.url.startsWith("/uploads/products/")) {
-      out.push({ url: r.url, label: typeof r.label === "string" ? r.label : undefined });
+      const w = Number(r.w);
+      const h = Number(r.h);
+      out.push({
+        url: r.url,
+        label: typeof r.label === "string" ? r.label : undefined,
+        // Размеры пишет загрузка (слайс FV). Их нет у снимков, загруженных раньше —
+        // тогда кадр остаётся прежним и форму поправляет браузер.
+        ...(Number.isFinite(w) && Number.isFinite(h) && w > 0 && h > 0 ? { w, h } : {}),
+      });
     }
   }
   return out;
@@ -248,7 +262,14 @@ export default async function ProductPage({
   // заявления производителя (`exportMinAge`, EG). Читаем cookie на сервере — страница
   // `force-dynamic`, поэтому до подтверждения содержимое не отдаётся вовсе. Это
   // подтверждение, а не проверка документа, и так сказано на экране.
-  const ageLimit = ageThreshold(product.restrictions, product.exportMinAge);
+  // Заслонка читает только то, что этот тип позиции вообще заявляет (слайс FV): у
+  // занятия, брони и абонемента групп ограничений нет, и остаток «alcohol» от прежнего
+  // типа закрывал бы страницу «18+» без единого слова о причине — объясняющий блок у
+  // такого паспорта не рисуется вовсе.
+  const ageLimit = ageThreshold(
+    blockApplies(product.kind, "restrictions") ? product.restrictions : [],
+    blockApplies(product.kind, "exportControl") ? product.exportMinAge : null,
+  );
   if (ageLimit !== null) {
     const jar = await cookies();
     if (!ageConfirmed(ageLimit, parseConfirmedAge(jar.get(AGE_COOKIE)?.value))) {
@@ -336,7 +357,9 @@ export default async function ProductPage({
   });
 
   const sizeParsed = parseSizeChart(product.sizeChart);
-  const sizeChart = sizeParsed.ok ? sizeParsed.value : null;
+  // Сетка бывает у товара (FB): у занятия в базе могла остаться с прежнего типа, но
+  // показывать «обхват груди» занятию по йоге нельзя (слайс FV).
+  const sizeChart = sizeParsed.ok && blockApplies(product.kind, "sizeChart") ? sizeParsed.value : null;
   const sizeCols = sizeChart ? filledColumns(sizeChart) : [];
   const buyerSizeColumn = sizeColumnFor(buyerCountry);
   const sizeHasMeasure = Boolean(sizeChart?.rows.some((r) => r.measureCm !== undefined));
@@ -376,10 +399,14 @@ export default async function ProductPage({
   // (запрос на каждого из пятидесяти продавцов рисовал бы страницу вдвое дольше),
   // действие — чистой функцией по типу позиции, места — с координатами.
   const coins = first ? await readOfferCoins(first) : [];
+  // Есть ли куда записываться (слайс FV): у занятия без единого живого слота кнопки
+  // «Записаться» нет вовсе — она вела бы в раздел, где написано «занятий ещё нет».
+  const slotCount = kindSpec(product.kind).meter === "slots" ? await countPublicSlots(product.id) : 0;
   const action = primaryAction({
     kind: product.kind,
     offerCount: offers.offers.length,
     format: myFormat,
+    hasSlots: slotCount > 0,
     // Режим цены ведущего предложения (слайс ER): у договорной и «по запросу» главное
     // действие — попросить цену, и оно ведёт туда, где просьба подаётся.
     priceMode: first?.priceMode ?? null,
@@ -609,13 +636,12 @@ export default async function ProductPage({
         )}
 
         <div>
-          <div className="mb-2 flex flex-wrap items-center gap-2">
-            {level.level > 0 ? (
-              <span className="inline-flex h-7 items-center rounded-full bg-accent px-3 text-[12px] font-semibold text-accent-foreground">
-                L{level.level}
-              </span>
-            ) : null}
-            <span className="text-[12px] uppercase tracking-[0.14em] text-muted">{t(`level.name.${level.level}`)}</span>
+          {/*
+            Уровень полноты паспорта (DG) уехал в служебный раздел внизу (слайс FV):
+            покупателю «L1 · Базовый» над названием не говорит ничего и читается как
+            оценка самой вещи. Бейдж эксперта остаётся: это утверждение о вещи.
+          */}
+          <div className="mb-2 flex flex-wrap items-center gap-2 empty:hidden">
             {/* Бейдж «Проверено экспертом» (ТЗ WPP 10) — только при живом подтверждении. */}
             {attestRows.some((a) => a.state === "live") ? (
               <span className="inline-flex h-7 items-center rounded-full border border-accent px-3 text-[12px] font-semibold text-accent">
@@ -624,7 +650,9 @@ export default async function ProductPage({
             ) : null}
           </div>
           <h1 className="text-[28px] md:text-[34px] font-bold tracking-[-0.02em] leading-tight mb-2">{product.name}</h1>
-          {product.brand ? <p className="text-muted mb-1">{product.brand}</p> : null}
+          {product.brand && blockApplies(product.kind, "brand") ? (
+            <p className="text-muted mb-1">{product.brand}</p>
+          ) : null}
 
           {product.owner ? (
             <Link href={`/${locale}/companies/${product.owner.id}`} className="inline-flex items-center gap-2 text-sm text-accent mb-4">
@@ -634,13 +662,16 @@ export default async function ProductPage({
               ) : null}
               {t("byManufacturer", { name: product.owner.displayName })}
             </Link>
-          ) : product.manufacturerName ? (
+          ) : product.manufacturerName && blockApplies(product.kind, "origin") ? (
             <p className="text-sm text-muted mb-4">{t("manufacturerStated", { name: product.manufacturerName })}</p>
-          ) : (
-            <p className="text-sm text-muted mb-4">{t("noManufacturer")}</p>
-          )}
+          ) : null}
+          {/* «Ни один производитель не подтвердил этот паспорт» — служебная строка: про
+              занятие по йоге она читается как «студия непроверенная». Она осталась, но в
+              служебном разделе внизу (слайс FV). */}
 
-          {product.gtin ? (
+          {/* Штрихкод носит упаковка: у услуги, занятия, брони и абонемента его не бывает
+              вовсе, и у таких паспортов он остаётся служебной строкой внизу. */}
+          {product.gtin && blockApplies(product.kind, "gtin") ? (
             <p className="num text-sm mb-4">
               <span className="text-muted">{t("gtin")}: </span>
               {product.gtin}
@@ -650,7 +681,9 @@ export default async function ProductPage({
           {/* Ссылки бренда (ТЗ WPP 23.2, слайс ET): сайт и соцсети — рядом с брендом, а
               не внизу страницы: это часть опознания вещи. У черновика они видны своей
               команде вместе со всей страницей (слайс DH). */}
-          <BrandLinks website={product.brandWebsite} socials={product.socials} />
+          {blockApplies(product.kind, "brand") ? (
+            <BrandLinks website={product.brandWebsite} socials={product.socials} />
+          ) : null}
 
           {/* Ряд действий карточки: озвучка (если записей нет), заявка на владение,
               «Поделиться» и QR (ТЗ 23.2). Сетка в два столбца — четыре кнопки во всю
@@ -668,11 +701,6 @@ export default async function ProductPage({
                 label={t("listen")}
                 stopLabel={t("listenStop")}
               />
-            ) : null}
-            {!product.ownerCompanyId ? (
-              <Link href={`/${locale}/product/${product.slug}/claim`} className={CARD_ACTION}>
-                {t("claimButton")}
-              </Link>
             ) : null}
             {/* Адресный `?screen=` остаётся для ссылки «сразу на инструкцию», но
                 человек делится товаром, а не каналом. Черновиком делиться нечем:
@@ -730,8 +758,11 @@ export default async function ProductPage({
             action={action}
           />
 
-          {/* Блок 5: где есть рядом — расстояние, наличие, маршрут. */}
-          <Nearby places={places} locale={locale} slug={product.slug} />
+          {/* Блок 5: где есть рядом — расстояние, наличие, маршрут. У лицензии места
+              не бывает, поэтому цифровому товару раздела нет вовсе (слайс FV). */}
+          {blockApplies(product.kind, "nearby") ? (
+            <Nearby places={places} locale={locale} slug={product.slug} />
+          ) : null}
         </div>
       </div>
 
@@ -752,7 +783,7 @@ export default async function ProductPage({
             </section>
           ) : null}
 
-          {product.ingredients ? (
+          {product.ingredients && blockApplies(product.kind, "ingredients") ? (
             <section className="mb-6">
               <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-2">{t("ingredientsHeading")}</h2>
               <p className="whitespace-pre-line leading-relaxed">{product.ingredients}</p>
@@ -909,7 +940,7 @@ export default async function ProductPage({
           не наша проверка: платёжного шага с покупателем в проекте нет ни одного, и
           обещать «мы проверим ваш возраст» значило бы обещать то, чего мы не делаем.
           Пустого блока не рисуем (правило AA). */}
-      {hasExportLimits(product) ? (
+      {hasExportLimits(product) && blockApplies(product.kind, "exportControl") ? (
         <section className="mt-10 border border-hairline rounded-lg p-4">
           <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("export.heading")}</h2>
           <ul className="flex flex-col gap-2 text-[13px]">
@@ -934,7 +965,7 @@ export default async function ProductPage({
       {/* Группы ограничений (ТЗ WPP 12.4, слайс EH). Покупателю это честная строка о
           том, чем товар является, а не предупреждение о нашей проверке: лицензию
           продавца и возраст заявляет он сам, а судит их модератор и жалоба. */}
-      {product.restrictions.length > 0 ? (
+      {product.restrictions.length > 0 && blockApplies(product.kind, "restrictions") ? (
         <section className="mt-10 rounded-lg border border-hairline p-4">
           <h2 className="mb-3 text-xs uppercase tracking-[0.2em] text-muted">{t("restrictions.heading")}</h2>
           <ul className="flex flex-col gap-2 text-[13px]">
@@ -950,7 +981,7 @@ export default async function ProductPage({
           его строке раздела «Где взять»: ТЗ требует показывать обе, и ни одна не
           переопределяет другую. Пусто — раздела нет вовсе: «гарантия не названа» это
           утверждение продавца, а не производителя, и выдумывать его нельзя. */}
-      {product.warrantyMonths !== null || product.warrantyTerms ? (
+      {(product.warrantyMonths !== null || product.warrantyTerms) && blockApplies(product.kind, "warranty") ? (
         <section className="mt-10">
           <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("warranty.heading")}</h2>
           {product.warrantyMonths !== null ? (
@@ -1023,7 +1054,7 @@ export default async function ProductPage({
       {/* Сертификация и таможня (ТЗ WPP 17, слайс EP). Истёкший знак **не скрываем**, а
           подписываем: скрытая бумага читалась бы как «её нет», а это факт, который
           покупатель вправе видеть (правило DF). */}
-      {certificates.length > 0 || product.hsCode ? (
+      {certificates.length > 0 || (product.hsCode && blockApplies(product.kind, "customs")) ? (
         <section className="mt-10">
           <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("certHeading")}</h2>
           {certificates.length > 0 ? (
@@ -1067,7 +1098,7 @@ export default async function ProductPage({
               })}
             </ul>
           ) : null}
-          {product.hsCode ? (
+          {product.hsCode && blockApplies(product.kind, "customs") ? (
             <p className="text-[13px] text-muted num">{t("hsCode", { code: formatHsCode(product.hsCode) ?? product.hsCode })}</p>
           ) : null}
         </section>
@@ -1094,7 +1125,14 @@ export default async function ProductPage({
       {kindSpec(product.kind).meter === "slots" ? (
         // Привязка `#schedule` — цель главного действия «Записаться» (ТЗ 10, блок 4).
         <div id="schedule" className="scroll-mt-24">
-          <ClassSchedule productId={product.id} slug={product.slug} locale={locale} />
+          <ClassSchedule
+            productId={product.id}
+            slug={product.slug}
+            locale={locale}
+            // Пустому расписанию нужен адресат вопроса (слайс FV): кнопки «Записаться»
+            // у такого паспорта нет, и «занятий нет» без двери к студии — тупик.
+            sellerCompanyId={slotCount === 0 ? (first?.companyId ?? null) : null}
+          />
         </div>
       ) : null}
 
@@ -1120,7 +1158,25 @@ export default async function ProductPage({
         <LifecycleModeratorBlock productId={product.id} />
       </div>
 
-      <section className="mt-10 border border-hairline rounded-lg p-4">
+      {/*
+        Служебное о паспорте (слайс FV): уровень полноты, кто ведёт карточку, готовность
+        к токенизации, заявка производителя, права на медиа, жалоба и история правок.
+        Всё это про **паспорт**, а не про вещь, и покупателю занятия по йоге не говорит
+        ничего — но двери заявки и жалобы остаются единственными снаружи, поэтому
+        сворачиваем, а не убираем.
+      */}
+      <ServiceBlock
+        locale={locale}
+        slug={product.slug}
+        level={level.level}
+        levelName={t(`level.name.${level.level}`)}
+        owner={product.owner ? { id: product.owner.id, name: product.owner.displayName } : null}
+        manufacturerName={product.manufacturerName}
+        gtin={blockApplies(product.kind, "gtin") ? null : product.gtin}
+        canClaim={!product.ownerCompanyId}
+        mediaUrl={photos[0]?.url ?? product.videoUrl ?? null}
+      >
+      <div className="mt-5">
         <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-2">{t("tokenHeading")}</h2>
         {product.tokenChain && product.tokenAsset ? (
           <p className="text-sm">
@@ -1140,9 +1196,9 @@ export default async function ProductPage({
         )}
         {/* Токен выпускает сеть, а не сайт: право собственности — это деньги. */}
         <p className="text-[11px] text-muted mt-3">{t("tokenNote")}</p>
-      </section>
+      </div>
 
-      <section className="mt-10">
+      <div className="mt-5">
         <ProductReportDialog
           productId={product.id}
           labels={{
@@ -1170,10 +1226,12 @@ export default async function ProductPage({
             },
           }}
         />
-      </section>
+      </div>
 
       {/* Блок 9 (ТЗ 10): история паспорта — предприятия и даты, без имён людей. */}
-      <PassportStory productId={product.id} />
+      <div className="mt-5"><PassportStory productId={product.id} /></div>
+
+      </ServiceBlock>
 
       {/* На телефоне главное действие закреплено внизу экрана (ТЗ 10). */}
       <BuyBar offer={first ? { ...first, productId: product.id } : null} action={action} />

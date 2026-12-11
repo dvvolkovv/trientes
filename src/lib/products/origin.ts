@@ -15,7 +15,7 @@
  * Паспорт описывает вещь, а не экземпляр.
  */
 import { isCountryCode } from "@/lib/country/profile";
-import { isProductKind } from "@/lib/products/kinds";
+import { blockApplies } from "@/lib/products/card-layout";
 
 /**
  * Происхождение бывает у **товара**. У услуги, занятия, брони и абонемента сырья и
@@ -25,7 +25,7 @@ import { isProductKind } from "@/lib/products/kinds";
  * нет вовсе.
  */
 export function originApplies(kind: string): boolean {
-  return isProductKind(kind) ? kind === "GOODS" : false;
+  return blockApplies(kind, "origin");
 }
 
 /**

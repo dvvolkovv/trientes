@@ -5429,6 +5429,11 @@
         "EXPIRED": "Račun je istekao",
         "REFUNDED": "Refundirano"
       }
+    },
+    "service": {
+      "heading": "O ovoj putovnici",
+      "slug": "Putovnica: {slug}",
+      "level": "Potpunost: {level} · {name}"
     }
   },
   "cabinetProducts": {
@@ -6793,7 +6798,11 @@
       "heading": "Radni prostor",
       "hint": "Potpunost po blokovima, bilješke o blokovima i zadaci za ovu stavku — na jednoj stranici.",
       "open": "Otvoriti radni prostor"
-    }
+    },
+    "photosHint": "Prva slika je naslovna: prikazuje se u katalogu i na podijeljenoj poveznici. Odaberite više datoteka odjednom; strelice mijenjaju redoslijed.",
+    "photosCover": "naslovna",
+    "photosLeft": "Pomakni ulijevo",
+    "photosRight": "Pomakni udesno"
   },
   "scanner": {
     "open": "Skenirati",

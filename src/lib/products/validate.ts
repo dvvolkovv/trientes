@@ -28,7 +28,13 @@ import {
 export const DOCUMENT_KINDS = ["certificate", "datasheet", "manual", "declaration", "other"] as const;
 export type DocumentKind = (typeof DOCUMENT_KINDS)[number];
 
-export type ProductPhoto = { url: string; label?: string };
+/**
+ * Снимок паспорта. Размеры пишет загрузка (слайс FV) — по ним кадр галереи принимает
+ * форму фотографии, а не режет вертикальную по окну 4:3. Их **нет** у снимков,
+ * загруженных раньше, и это законно: такой кадр остаётся прежним, а браузер поправляет
+ * форму после загрузки картинки (задним числом ничего не приписываем — прецеденты AR, DV).
+ */
+export type ProductPhoto = { url: string; label?: string; w?: number; h?: number };
 /**
  * Документ паспорта. Поля сертификации (слайс EP, ТЗ WPP 17) необязательны и живут
  * **здесь**, а не своей таблицей: у `documents` уже есть блок прав (ED), согласование
@@ -243,7 +249,10 @@ export function validateProductInput(
     const r = (row ?? {}) as Record<string, unknown>;
     if (!isOwnMediaUrl(r.url)) return { ok: false, reason: "bad_media_url" };
     const label = text(r.label);
-    photos.push(label ? { url: r.url, label: label.slice(0, MAX_SHORT) } : { url: r.url });
+    const w = Number(r.w);
+    const h = Number(r.h);
+    const size = Number.isFinite(w) && Number.isFinite(h) && w > 0 && h > 0 ? { w, h } : {};
+    photos.push({ url: r.url, ...(label ? { label: label.slice(0, MAX_SHORT) } : {}), ...size });
   }
 
   const videoRaw = text(input.videoUrl);

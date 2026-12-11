@@ -2,7 +2,6 @@ import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
 import type { WhereToBuy as WhereToBuyData } from "@/lib/products/offers-read";
 import { readProductPromos } from "@/lib/promos/read";
-import { countryName } from "@/lib/countries";
 import { CountrySwitch } from "@/components/product/country-switch";
 import { StockLine } from "@/components/product/stock-line";
 import { PriceAsk } from "@/components/product/price-ask";
@@ -349,16 +348,9 @@ export async function WhereToBuy({
             ))}
           </ul>
 
-          {/* Карта открывается прямоугольником полок с товаром — а не там, где стоит
-              нажавший: единственный магазин может оказаться в другой стране. */}
-          {data.area ? (
-            <Link
-              href={`/${locale}/crypto-map?product=${encodeURIComponent(slug)}`}
-              className="inline-flex items-center h-12 px-4 mt-4 rounded-md border border-hairline text-sm hover:border-accent"
-            >
-              {t("openMap")}
-            </Link>
-          ) : null}
+          {/* «Открыть на карте» стоит в разделе «Где есть рядом» — там, где карта и
+              есть (слайс FV). Второй такой же кнопкой раздел продавцов повторял бы
+              один факт дважды (правило CV). */}
         </>
       )}
     </section>

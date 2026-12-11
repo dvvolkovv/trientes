@@ -92,7 +92,7 @@ export function ProductForm({
     setV((prev) => ({ ...prev, [key]: value }));
   };
 
-  const { upload, uploading, rights, setRights, mediaError } = useProductMedia(companyId, v, set);
+  const { upload, uploadPhotos, uploading, rights, setRights, mediaError } = useProductMedia(companyId, v, set);
 
   // Шаблон выбранного направления: он сильнее категории, и считается в браузере по тому
   // же чистому правилу, которым сервер проверяет присланные значения.
@@ -250,7 +250,7 @@ export function ProductForm({
         {/* Согласие на права — одно на форму (слайс EK): без него поля выбора файла
             погашены, и маршрут загрузки отвечает `rights_required`. */}
         <MediaRightsConsent checked={rights} onChange={setRights} disabled={uploading} />
-        <PhotosSection v={v} set={set} upload={upload} rights={rights} />
+        <PhotosSection v={v} set={set} upload={upload} uploadPhotos={uploadPhotos} rights={rights} />
         <VideoSection v={v} set={set} upload={upload} rights={rights} />
       </Block>
       <Block open={opened("documents")}>

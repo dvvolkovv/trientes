@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { MessageStoreButton } from "@/components/customer-messages/message-store-button";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { readProductSchedule } from "@/lib/classes/read";
@@ -38,10 +39,21 @@ export async function ClassSchedule({
   productId,
   slug,
   locale,
+  sellerCompanyId = null,
+  sellerThreadId = null,
+  isSellerMember = false,
 }: {
   productId: string;
   slug: string;
   locale: string;
+  /**
+   * Продавец занятия (слайс FV). Нужен **пустому** расписанию: кнопки «Записаться» у
+   * такого паспорта нет вовсе, и вместо неё человек должен иметь возможность спросить
+   * студию — иначе страница просто говорит «занятий нет» и заканчивается.
+   */
+  sellerCompanyId?: string | null;
+  sellerThreadId?: string | null;
+  isSellerMember?: boolean;
 }) {
   const t = await getTranslations("classes");
   const { slots, more } = await readProductSchedule(productId);
@@ -122,7 +134,21 @@ export async function ClassSchedule({
     <section className="mt-10">
       <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("heading")}</h2>
       {slots.length === 0 ? (
-        <p className="text-sm text-muted border border-hairline rounded-lg p-4">{t("empty")}</p>
+        <div className="rounded-lg border border-hairline p-4">
+          <p className="text-sm text-muted">{t("empty")}</p>
+          {sellerCompanyId ? (
+            <div className="mt-3">
+              <MessageStoreButton
+                companyId={sellerCompanyId}
+                locale={locale}
+                signedIn={Boolean(userId)}
+                threadId={sellerThreadId}
+                isMember={isSellerMember}
+                primary={false}
+              />
+            </div>
+          ) : null}
+        </div>
       ) : (
         <ul className="flex flex-col gap-3">
           {slots.map((slot) => {

@@ -21,7 +21,8 @@ export type ProductFormValues = {
   usage: string;
   ingredients: string;
   attributes: { key: string; value: string; unit?: string }[];
-  photos: { url: string; label?: string }[];
+  /** Размеры пишет загрузка (слайс FV): по ним кадр галереи принимает форму снимка. */
+  photos: { url: string; label?: string; w?: number; h?: number }[];
   videoUrl: string | null;
   documents: {
     kind: string;
