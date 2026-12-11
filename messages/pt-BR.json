@@ -5376,6 +5376,59 @@
         "storage": "Armazenamento",
         "transport": "Transporte"
       }
+    },
+    "buyNow": {
+      "label": "Comprar",
+      "busy": "Preparando o pagamento…",
+      "error": {
+        "failed": "Não foi possível iniciar o pagamento. Tente novamente em instantes.",
+        "offline": "Nenhuma resposta do serviço de pagamento. Tente novamente em instantes.",
+        "bad_body": "Não foi possível iniciar o pagamento para este item.",
+        "offer_unavailable": "Este vendedor não está mais oferecendo este item.",
+        "no_pay_link": "Este vendedor desativou os pagamentos com cartão.",
+        "unit_unsupported": "Este preço não pode ser pago pelo Trientes — pague o vendedor diretamente.",
+        "price_not_public": "O preço é combinado com o vendedor primeiro.",
+        "too_many": "Pedidos demais daqui hoje. Tente novamente amanhã.",
+        "no_secret": "Os pagamentos estão temporariamente indisponíveis.",
+        "bad_csrf": "A página ficou desatualizada. Recarregue e tente novamente.",
+        "no_owner": "A página ficou desatualizada. Recarregue e tente novamente.",
+        "not_found": "Pedido não encontrado.",
+        "already_attached": "Este pedido já tem uma fatura ativa — abra a página do pedido.",
+        "taken": "Essa fatura pertence a outro pedido.",
+        "link_mismatch": "A fatura foi emitida por outra loja.",
+        "amount_mismatch": "O valor da fatura não corresponde ao preço.",
+        "unit_mismatch": "A moeda da fatura não corresponde ao preço.",
+        "not_new": "Essa fatura deixou de ser nova.",
+        "service_silent": "O serviço de pagamento não está respondendo. Tente novamente em instantes.",
+        "bad_invoice": "O serviço de pagamento não retornou uma fatura válida.",
+        "belowMin": "O serviço de pagamento aceita {min} ou mais para esta loja.",
+        "aboveMax": "O serviço de pagamento aceita até {max} para esta loja.",
+        "tooManyService": "Tentativas demais de pagamento. Aguarde alguns segundos.",
+        "unavailable": "A loja não está aceitando pagamentos no momento.",
+        "linkMissing": "O serviço de pagamento não conhece o link desta loja."
+      }
+    },
+    "order": {
+      "title": "Seu pedido",
+      "seller": "Vendedor:",
+      "pay": "Pagar agora",
+      "note": "O pagamento é feito pelo serviço de pagamentos Trientes; os bens são entregues pelo vendedor. Nós vemos o pagamento, não a entrega.",
+      "taxIncluded": "Imposto incluído: {percent}%",
+      "paidAt": "Pago em {at}",
+      "expiresAt": "A fatura é válida até {at}",
+      "watch": "Estamos monitorando o pagamento — esta página se atualiza automaticamente.",
+      "watchDone": "Nada mais a esperar.",
+      "again": "Iniciar um novo pagamento",
+      "backToProduct": "Voltar ao item",
+      "status": {
+        "AWAITING_INVOICE": "Aguardando uma fatura",
+        "AWAITING_PAYMENT": "Aguardando seu pagamento",
+        "PROCESSING": "O pagamento está sendo confirmado",
+        "PAID": "Pago",
+        "UNDERPAID": "Pago abaixo do valor da fatura",
+        "EXPIRED": "A fatura expirou",
+        "REFUNDED": "Reembolsado"
+      }
     }
   },
   "cabinetProducts": {

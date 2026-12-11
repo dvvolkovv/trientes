@@ -5376,6 +5376,59 @@
         "storage": "Skladištenje",
         "transport": "Prijevoz"
       }
+    },
+    "buyNow": {
+      "label": "Kupi",
+      "busy": "Priprema plaćanja…",
+      "error": {
+        "failed": "Nije moguće pokrenuti plaćanje. Pokušajte ponovno za trenutak.",
+        "offline": "Nema odgovora od usluge plaćanja. Pokušajte ponovno za trenutak.",
+        "bad_body": "Nije moguće pokrenuti plaćanje za ovaj artikl.",
+        "offer_unavailable": "Ovaj prodavatelj više ne nudi ovaj artikl.",
+        "no_pay_link": "Ovaj prodavatelj je isključio kartična plaćanja.",
+        "unit_unsupported": "Ovu cijenu nije moguće platiti preko Trientes — platite izravno prodavatelju.",
+        "price_not_public": "Cijena se prethodno dogovara s prodavateljem.",
+        "too_many": "Previše narudžbi odavde danas. Pokušajte ponovno sutra.",
+        "no_secret": "Plaćanja su privremeno nedostupna.",
+        "bad_csrf": "Stranica je zastarjela. Osvježite stranicu i pokušajte ponovno.",
+        "no_owner": "Stranica je zastarjela. Osvježite stranicu i pokušajte ponovno.",
+        "not_found": "Narudžba nije pronađena.",
+        "already_attached": "Ova narudžba već ima aktivan račun — otvorite stranicu narudžbe.",
+        "taken": "Taj račun pripada drugoj narudžbi.",
+        "link_mismatch": "Račun je izdala druga trgovina.",
+        "amount_mismatch": "Iznos računa ne odgovara cijeni.",
+        "unit_mismatch": "Valuta računa ne odgovara cijeni.",
+        "not_new": "Taj račun više nije nov.",
+        "service_silent": "Usluga plaćanja ne odgovara. Pokušajte ponovno za trenutak.",
+        "bad_invoice": "Usluga plaćanja nije vratila upotrebljiv račun.",
+        "belowMin": "Platna usluga za ovu trgovinu prihvaća {min} ili više.",
+        "aboveMax": "Platna usluga za ovu trgovinu prihvaća do {max}.",
+        "tooManyService": "Previše pokušaja plaćanja. Pričekajte nekoliko sekundi.",
+        "unavailable": "Trgovina trenutačno ne prima plaćanja.",
+        "linkMissing": "Platna usluga ne poznaje poveznicu ove trgovine."
+      }
+    },
+    "order": {
+      "title": "Vaša narudžba",
+      "seller": "Prodavatelj:",
+      "pay": "Platiti sada",
+      "note": "Plaćanje ide preko platne usluge Trientes; robu predaje prodavatelj. Vidimo plaćanje, ne i predaju.",
+      "taxIncluded": "Uključeni porez: {percent}%",
+      "paidAt": "Plaćeno {at}",
+      "expiresAt": "Račun vrijedi do {at}",
+      "watch": "Pratimo plaćanje — ova se stranica sama osvježava.",
+      "watchDone": "Ništa više za čekati.",
+      "again": "Započeti novo plaćanje",
+      "backToProduct": "Natrag na artikl",
+      "status": {
+        "AWAITING_INVOICE": "Čeka se račun",
+        "AWAITING_PAYMENT": "Čeka se vaše plaćanje",
+        "PROCESSING": "Plaćanje se potvrđuje",
+        "PAID": "Plaćeno",
+        "UNDERPAID": "Plaćeno manje od računa",
+        "EXPIRED": "Račun je istekao",
+        "REFUNDED": "Refundirano"
+      }
     }
   },
   "cabinetProducts": {

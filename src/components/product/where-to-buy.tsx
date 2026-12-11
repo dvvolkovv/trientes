@@ -6,6 +6,8 @@ import { countryName } from "@/lib/countries";
 import { CountrySwitch } from "@/components/product/country-switch";
 import { StockLine } from "@/components/product/stock-line";
 import { PriceAsk } from "@/components/product/price-ask";
+import { BuyNow } from "@/components/product/buy-now";
+import { ADMIN_BUTTON } from "@/lib/admin-ui";
 import { auth } from "@/auth";
 import { allowsBuyerPrice, canAskPrice } from "@/lib/products/price-modes";
 import { countryLabel } from "@/lib/country-label";
@@ -213,6 +215,20 @@ export async function WhereToBuy({
                           mayPrice={allowsBuyerPrice(o.priceMode) || Boolean(o.sale?.bulkDeal)}
                           fromQty={o.negotiateFromQty}
                           signedIn={signedIn}
+                        />
+                      </div>
+                    ) : null}
+                    {/* «Купить» у строки продавца (слайс FU): счёт на точную сумму
+                        выписывает служба оплаты. Кнопка есть только там, где единица
+                        цены совпала с единицей ссылки магазина, — иначе служба отвергла
+                        бы счёт, а кнопка-обманка хуже её отсутствия (BI). */}
+                    {o.canBuy && o.sellsHere ? (
+                      <div className="mt-2">
+                        <BuyNow
+                          productId={productId}
+                          companyId={o.companyId}
+                          compact
+                          className={`${ADMIN_BUTTON} border-accent text-accent`}
                         />
                       </div>
                     ) : null}

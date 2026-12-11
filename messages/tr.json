@@ -5376,6 +5376,59 @@
         "storage": "Depolama",
         "transport": "Nakliye"
       }
+    },
+    "buyNow": {
+      "label": "Satın Al",
+      "busy": "Ödeme hazırlanıyor…",
+      "error": {
+        "failed": "Ödeme başlatılamadı. Biraz sonra tekrar deneyin.",
+        "offline": "Ödeme hizmetinden yanıt yok. Biraz sonra tekrar deneyin.",
+        "bad_body": "Bu ürün için ödeme başlatılamadı.",
+        "offer_unavailable": "Bu satıcı artık bu ürünü sunmuyor.",
+        "no_pay_link": "Bu satıcı kartla ödemeleri kapattı.",
+        "unit_unsupported": "Bu fiyat Trientes üzerinden ödenemez — satıcıya doğrudan ödeme yapın.",
+        "price_not_public": "Fiyat önce satıcıyla kararlaştırılır.",
+        "too_many": "Bugün buradan çok fazla sipariş verildi. Yarın tekrar deneyin.",
+        "no_secret": "Ödemeler geçici olarak kullanılamıyor.",
+        "bad_csrf": "Sayfa güncelliğini yitirdi. Yenileyip tekrar deneyin.",
+        "no_owner": "Sayfa güncelliğini yitirdi. Yenileyip tekrar deneyin.",
+        "not_found": "Sipariş bulunamadı.",
+        "already_attached": "Bu siparişin zaten etkin bir faturası var — sipariş sayfasını açın.",
+        "taken": "Bu fatura başka bir siparişe ait.",
+        "link_mismatch": "Fatura farklı bir mağaza tarafından düzenlenmiş.",
+        "amount_mismatch": "Fatura tutarı fiyatla uyuşmuyor.",
+        "unit_mismatch": "Faturanın para birimi fiyatla uyuşmuyor.",
+        "not_new": "Bu fatura artık yeni değil.",
+        "service_silent": "Ödeme hizmeti yanıt vermiyor. Biraz sonra tekrar deneyin.",
+        "bad_invoice": "Ödeme hizmeti kullanılabilir bir fatura döndürmedi.",
+        "belowMin": "Ödeme hizmeti bu mağaza için en az {min} kabul eder.",
+        "aboveMax": "Ödeme hizmeti bu mağaza için en fazla {max} kabul eder.",
+        "tooManyService": "Çok fazla ödeme denemesi. Birkaç saniye bekleyin.",
+        "unavailable": "Mağaza şu anda ödeme almıyor.",
+        "linkMissing": "Ödeme hizmeti bu mağazanın bağlantısını tanımıyor."
+      }
+    },
+    "order": {
+      "title": "Siparişiniz",
+      "seller": "Satıcı:",
+      "pay": "Şimdi öde",
+      "note": "Ödeme Trientes ödeme hizmeti üzerinden yapılır; ürünler satıcı tarafından teslim edilir. Biz ödemeyi görürüz, teslimatı değil.",
+      "taxIncluded": "Vergi dahil: {percent}%",
+      "paidAt": "Ödendi {at}",
+      "expiresAt": "Fatura {at} tarihine kadar geçerli",
+      "watch": "Ödemeyi izliyoruz — bu sayfa kendini güncelliyor.",
+      "watchDone": "Beklenecek başka bir şey yok.",
+      "again": "Yeni bir ödeme başlat",
+      "backToProduct": "Ürüne geri dön",
+      "status": {
+        "AWAITING_INVOICE": "Fatura bekleniyor",
+        "AWAITING_PAYMENT": "Ödemeniz bekleniyor",
+        "PROCESSING": "Ödeme onaylanıyor",
+        "PAID": "Ödendi",
+        "UNDERPAID": "Faturadan daha az ödendi",
+        "EXPIRED": "Faturanın süresi doldu",
+        "REFUNDED": "İade edildi"
+      }
     }
   },
   "cabinetProducts": {

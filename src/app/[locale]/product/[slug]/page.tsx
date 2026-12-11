@@ -724,7 +724,7 @@ export default async function ProductPage({
               прокрутки, а три абзаца описания их вытесняли. */}
           <BuyBox
             locale={locale}
-            offer={first}
+            offer={first ? { ...first, productId: product.id } : null}
             offerCount={offers.offers.length}
             coins={coins}
             action={action}
@@ -1176,7 +1176,7 @@ export default async function ProductPage({
       <PassportStory productId={product.id} />
 
       {/* На телефоне главное действие закреплено внизу экрана (ТЗ 10). */}
-      <BuyBar offer={first} action={action} />
+      <BuyBar offer={first ? { ...first, productId: product.id } : null} action={action} />
     </main>
   );
 }

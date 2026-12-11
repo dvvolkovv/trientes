@@ -5376,6 +5376,59 @@
         "storage": "仓储",
         "transport": "运输"
       }
+    },
+    "buyNow": {
+      "label": "购买",
+      "busy": "正在准备付款…",
+      "error": {
+        "failed": "无法发起付款。请稍后重试。",
+        "offline": "支付服务无响应。请稍后重试。",
+        "bad_body": "无法为此商品发起付款。",
+        "offer_unavailable": "该卖家已不再提供此商品。",
+        "no_pay_link": "该卖家已关闭银行卡支付。",
+        "unit_unsupported": "此价格无法通过 Trientes 支付 — 请直接向卖家付款。",
+        "price_not_public": "价格需先与卖家协商。",
+        "too_many": "今天来自此处的订单过多。请明天再试。",
+        "no_secret": "付款暂时不可用。",
+        "bad_csrf": "页面已过期。请重新加载后重试。",
+        "no_owner": "页面已过期。请重新加载后重试。",
+        "not_found": "未找到订单。",
+        "already_attached": "此订单已有关联的有效发票 — 请打开订单页面。",
+        "taken": "该发票属于另一笔订单。",
+        "link_mismatch": "该发票由其他商店开具。",
+        "amount_mismatch": "发票金额与价格不匹配。",
+        "unit_mismatch": "发票币种与价格不匹配。",
+        "not_new": "该发票不再为新。",
+        "service_silent": "支付服务无响应。请稍后重试。",
+        "bad_invoice": "支付服务未返回可用的发票。",
+        "belowMin": "该商店的支付服务最低接受 {min}。",
+        "aboveMax": "该商店的支付服务最高接受 {max}。",
+        "tooManyService": "支付尝试过多。请等待几秒钟。",
+        "unavailable": "该商店当前不接受付款。",
+        "linkMissing": "支付服务不识别该商店的链接。"
+      }
+    },
+    "order": {
+      "title": "您的订单",
+      "seller": "卖家：",
+      "pay": "立即支付",
+      "note": "付款通过 Trientes 支付服务进行；商品由卖家交付。我们看到的是付款，而非交付。",
+      "taxIncluded": "含税：{percent}%",
+      "paidAt": "已于 {at} 支付",
+      "expiresAt": "发票有效期至 {at}",
+      "watch": "我们正在监控付款——此页面会自动更新。",
+      "watchDone": "无需再等待。",
+      "again": "开始新的付款",
+      "backToProduct": "返回该商品",
+      "status": {
+        "AWAITING_INVOICE": "正在等待发票",
+        "AWAITING_PAYMENT": "正在等待您的付款",
+        "PROCESSING": "付款正在确认中",
+        "PAID": "已支付",
+        "UNDERPAID": "支付金额低于发票金额",
+        "EXPIRED": "发票已过期",
+        "REFUNDED": "已退款"
+      }
     }
   },
   "cabinetProducts": {

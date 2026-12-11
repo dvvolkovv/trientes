@@ -6,6 +6,7 @@ import type { PrimaryAction } from "@/lib/products/buy-box";
 import type { PriceView } from "@/lib/products/price-modes";
 import type { StockView } from "@/lib/products/stock-visibility";
 import { StockLine } from "@/components/product/stock-line";
+import { BuyNow } from "@/components/product/buy-now";
 
 /**
  * Блок 3 и блок 4 карточки покупателя (ТЗ WPP, раздел 10): цена с кэшбэком и монетами
@@ -17,6 +18,13 @@ import { StockLine } from "@/components/product/stock-line";
  */
 export type BuyBoxOffer = {
   companyId: string;
+  /**
+   * Можно ли оплатить позицию счётом службы (слайс FU). Считает чистая `buyable`:
+   * живая ссылка приёма платежей плюс совпавшая единица цены. Не сошлось — главное
+   * действие остаётся прежним («у кого купить»), а не превращается в обманку (BI).
+   */
+  canBuy?: boolean;
+  productId?: string;
   companyName: string;
   price: number;
   currency: string;
@@ -142,7 +150,11 @@ export async function BuyBox({
         </div>
       ) : null}
 
-      {action ? (
+      {offer?.canBuy && offer.productId ? (
+        <div className="mt-4">
+          <BuyNow productId={offer.productId} companyId={offer.companyId} className={CARD_ACTION_PRIMARY} />
+        </div>
+      ) : action ? (
         <div className="mt-4">
           <a href={`#${action.anchor}`} className={CARD_ACTION_PRIMARY}>
             {t(`buy.action.${action.key}`)}
@@ -211,9 +223,18 @@ export async function BuyBar({
             ) : null}
           </div>
         ) : null}
-        <a href={`#${action.anchor}`} className={`${CARD_ACTION_PRIMARY} flex-1`}>
-          {t(`buy.action.${action.key}`)}
-        </a>
+        {offer?.canBuy && offer.productId ? (
+          <BuyNow
+            productId={offer.productId}
+            companyId={offer.companyId}
+            className={`${CARD_ACTION_PRIMARY} flex-1`}
+            compact
+          />
+        ) : (
+          <a href={`#${action.anchor}`} className={`${CARD_ACTION_PRIMARY} flex-1`}>
+            {t(`buy.action.${action.key}`)}
+          </a>
+        )}
       </div>
     </div>
   );

@@ -28,6 +28,30 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        /**
+         * Браузер покупателя создаёт черновик счёта **сам** (слайс FU): у службы три
+         * живых черновика на адрес, и сервер сайта сжёг бы их за всех разом. Значит
+         * запрос к `pay.trientes.com` надо разрешить явно — и только на тех страницах,
+         * где кнопка «Купить» и состояние заказа действительно есть.
+         */
+        source: "/:locale/product/:slug*",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value: "connect-src 'self' https://pay.trientes.com",
+          },
+        ],
+      },
+      {
+        source: "/:locale/order/:number",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value: "connect-src 'self' https://pay.trientes.com",
+          },
+        ],
+      },
+      {
         source: "/:locale/cabinet/companies/:id/payments",
         headers: [
           { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },

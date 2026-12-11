@@ -45,6 +45,7 @@ import { runCaseDueSweep } from "../src/lib/cases/due-sweep";
 import { runClaimMailboxSweep } from "../src/lib/claims/sweep";
 import { runPointReportSweep } from "../src/lib/points/report-sweep";
 import { runPayLinkDueSweep, runPayLinkSweep } from "../src/lib/pay-link/sweep";
+import { runShopOrderSweep } from "../src/lib/shop-orders/store";
 import { refreshAcquiringTerms } from "../src/lib/pay-link/terms-cache";
 import { runCompanyReviewSweep } from "../src/lib/cases/company-review-sweep";
 import { runReorderSweep } from "../src/lib/supply/reorder-sweep";
@@ -714,6 +715,24 @@ async function runPayLinkDueJob() {
   }
 }
 
+/**
+ * Состояние заказов оплаты (слайс FU). Молчит, когда спрашивать нечего: прогон, который
+ * каждые две минуты пишет «ноль», приучает не читать лог (правило AA).
+ */
+async function runShopOrderJob() {
+  const t0 = Date.now();
+  try {
+    const stats = await runShopOrderSweep();
+    if (stats.checked > 0) {
+      console.log(
+        `[worker] shop orders: ${stats.checked} checked, ${stats.changed} changed, ${stats.silent} silent in ${Date.now() - t0}ms`,
+      );
+    }
+  } catch (err) {
+    console.error("[worker] shop order sweep failed:", err);
+  }
+}
+
 async function runClaimMailboxJob() {
   const t0 = Date.now();
   try {
@@ -1158,6 +1177,7 @@ async function main() {
   // Приём платежей (слайс CP): суточная проверка ссылок и исполнение отложенных смен.
   cron.schedule("40 5 * * *", () => void runPayLinkJob());
   cron.schedule("*/10 * * * *", () => void runPayLinkDueJob());
+  cron.schedule("*/2 * * * *", () => void runShopOrderJob());
   cron.schedule("7,37 * * * *", () => void runAcquiringTermsJob());
   // И сразу при старте: воркер перезапускается по нескольку раз в день, а пустой
   // запас означает, что первую карточку рисует запрос в чужую службу.

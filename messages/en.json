@@ -5376,6 +5376,59 @@
         "storage": "Storage",
         "transport": "Transport"
       }
+    },
+    "buyNow": {
+      "label": "Buy",
+      "busy": "Preparing payment…",
+      "error": {
+        "failed": "Could not start the payment. Try again in a moment.",
+        "offline": "No answer from the payment service. Try again in a moment.",
+        "bad_body": "Could not start the payment for this item.",
+        "offer_unavailable": "This seller is no longer offering this item.",
+        "no_pay_link": "This seller has switched card payments off.",
+        "unit_unsupported": "This price cannot be paid through Trientes — pay the seller directly.",
+        "price_not_public": "The price is agreed with the seller first.",
+        "too_many": "Too many orders from here today. Try again tomorrow.",
+        "no_secret": "Payments are temporarily unavailable.",
+        "bad_csrf": "The page has gone stale. Reload it and try again.",
+        "no_owner": "The page has gone stale. Reload it and try again.",
+        "not_found": "Order not found.",
+        "already_attached": "This order already has a live invoice — open the order page.",
+        "taken": "That invoice belongs to another order.",
+        "link_mismatch": "The invoice was issued by a different shop.",
+        "amount_mismatch": "The invoice amount does not match the price.",
+        "unit_mismatch": "The invoice currency does not match the price.",
+        "not_new": "That invoice is no longer new.",
+        "service_silent": "The payment service is not answering. Try again in a moment.",
+        "bad_invoice": "The payment service did not return a usable invoice.",
+        "belowMin": "The payment service takes {min} or more for this shop.",
+        "aboveMax": "The payment service takes up to {max} for this shop.",
+        "tooManyService": "Too many payment attempts. Wait a few seconds.",
+        "unavailable": "The shop is not taking payments right now.",
+        "linkMissing": "The payment service does not know this shop's link."
+      }
+    },
+    "order": {
+      "title": "Your order",
+      "seller": "Seller:",
+      "pay": "Pay now",
+      "note": "Payment goes through the Trientes payment service; the goods are handed over by the seller. We see the payment, not the handover.",
+      "taxIncluded": "Tax included: {percent}%",
+      "paidAt": "Paid {at}",
+      "expiresAt": "The invoice is valid until {at}",
+      "watch": "We are watching the payment — this page updates itself.",
+      "watchDone": "Nothing more to wait for.",
+      "again": "Start a new payment",
+      "backToProduct": "Back to the item",
+      "status": {
+        "AWAITING_INVOICE": "Waiting for an invoice",
+        "AWAITING_PAYMENT": "Waiting for your payment",
+        "PROCESSING": "Payment is being confirmed",
+        "PAID": "Paid",
+        "UNDERPAID": "Paid less than the invoice",
+        "EXPIRED": "The invoice expired",
+        "REFUNDED": "Refunded"
+      }
     }
   },
   "cabinetProducts": {

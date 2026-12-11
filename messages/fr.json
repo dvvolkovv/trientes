@@ -5376,6 +5376,59 @@
         "storage": "Stockage",
         "transport": "Transport"
       }
+    },
+    "buyNow": {
+      "label": "Acheter",
+      "busy": "Préparation du paiement…",
+      "error": {
+        "failed": "Impossible de démarrer le paiement. Réessayez dans un instant.",
+        "offline": "Pas de réponse du service de paiement. Réessayez dans un instant.",
+        "bad_body": "Impossible de démarrer le paiement pour cet article.",
+        "offer_unavailable": "Ce vendeur ne propose plus cet article.",
+        "no_pay_link": "Ce vendeur a désactivé les paiements par carte.",
+        "unit_unsupported": "Ce prix ne peut pas être payé via Trientes — payez le vendeur directement.",
+        "price_not_public": "Le prix est d'abord convenu avec le vendeur.",
+        "too_many": "Trop de commandes depuis ici aujourd'hui. Réessayez demain.",
+        "no_secret": "Les paiements sont temporairement indisponibles.",
+        "bad_csrf": "La page est périmée. Rechargez-la et réessayez.",
+        "no_owner": "La page est périmée. Rechargez-la et réessayez.",
+        "not_found": "Commande introuvable.",
+        "already_attached": "Cette commande a déjà une facture active — ouvrez la page de commande.",
+        "taken": "Cette facture appartient à une autre commande.",
+        "link_mismatch": "La facture a été émise par une autre boutique.",
+        "amount_mismatch": "Le montant de la facture ne correspond pas au prix.",
+        "unit_mismatch": "La devise de la facture ne correspond pas au prix.",
+        "not_new": "Cette facture n'est plus nouvelle.",
+        "service_silent": "Le service de paiement ne répond pas. Réessayez dans un instant.",
+        "bad_invoice": "Le service de paiement n'a pas renvoyé de facture utilisable.",
+        "belowMin": "Le service de paiement accepte {min} ou plus pour cette boutique.",
+        "aboveMax": "Le service de paiement accepte jusqu'à {max} pour cette boutique.",
+        "tooManyService": "Trop de tentatives de paiement. Attendez quelques secondes.",
+        "unavailable": "La boutique n'accepte pas de paiements pour le moment.",
+        "linkMissing": "Le service de paiement ne connaît pas le lien de cette boutique."
+      }
+    },
+    "order": {
+      "title": "Votre commande",
+      "seller": "Vendeur:",
+      "pay": "Payer maintenant",
+      "note": "Le paiement passe par le service de paiement Trientes ; les marchandises sont remises par le vendeur. Nous voyons le paiement, pas la remise.",
+      "taxIncluded": "Taxes incluses: {percent}%",
+      "paidAt": "Payé {at}",
+      "expiresAt": "La facture est valable jusqu’au {at}",
+      "watch": "Nous surveillons le paiement — cette page se met à jour automatiquement.",
+      "watchDone": "Plus rien à attendre.",
+      "again": "Commencer un nouveau paiement",
+      "backToProduct": "Retour à l’article",
+      "status": {
+        "AWAITING_INVOICE": "En attente d’une facture",
+        "AWAITING_PAYMENT": "En attente de votre paiement",
+        "PROCESSING": "Le paiement est en cours de confirmation",
+        "PAID": "Payé",
+        "UNDERPAID": "Payé moins que la facture",
+        "EXPIRED": "La facture a expiré",
+        "REFUNDED": "Remboursé"
+      }
     }
   },
   "cabinetProducts": {
@@ -9401,7 +9454,7 @@
     "mediaHint": "Les photos, documents et notes vocales restent privés : seuls vous deux pouvez les ouvrir.",
     "mediaPreview": {
       "photo": "Photo",
-      "file": "Document",
+      "file": "Fichier",
       "voice": "Message vocal",
       "geo": "Lieu sur la carte"
     }

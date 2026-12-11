@@ -243,6 +243,7 @@ model User {
   payLinkChanges           CompanyPayLinkChange[]   @relation("PayLinkChangeActor")
   payLinkPending           CompanyPayLinkPending[]  @relation("PayLinkPendingRequester")
   payLinkCodes             CompanyPayLinkCode[]     @relation("PayLinkCodeUser")
+  shopOrders               ShopOrder[]              @relation("ShopOrderBuyer")
   cryptoAddresses          CompanyCryptoAddress[]   @relation("CryptoAddressAuthor")
   cryptoOperations         CompanyCryptoOperation[] @relation("CryptoOpAuthor")
   countryProfiles          CountryProfile[]         @relation("CountryProfileEditor")
@@ -1369,6 +1370,7 @@ model Company {
   /// Приём платежей Trientes в карточке (слайс CP). Деньги идут прямо на кошелёк
   /// владельца, минуя сайт; у сайта лежит только номер ссылки оплаты.
   payLink        CompanyPayLink?
+  shopOrders     ShopOrder[]
   payLinkPending CompanyPayLinkPending?
   payLinkChanges CompanyPayLinkChange[]
   payLinkCodes   CompanyPayLinkCode[]
@@ -3083,6 +3085,7 @@ model Product {
   revisions      ProductRevision[]
   reports        ProductReport[]
   offers         ProductOffer[]
+  shopOrders     ShopOrder[]
   passes         Pass[]                 @relation("PassProduct")
   passesFor      Pass[]                 @relation("PassAppliesTo")
   offerPassFor   ProductOffer[]         @relation("OfferPassAppliesTo")
@@ -7259,4 +7262,83 @@ model ProductNote {
 
   @@index([productId, block, createdAt])
   @@index([companyId, createdAt])
+}
+
+// ---------------------------------------------------------------------------
+// Заказ оплаты позиции (слайс FU)
+// ---------------------------------------------------------------------------
+
+enum ShopOrderStatus {
+  /// Заказ создан, счёт ещё не привязан: черновик у службы берёт браузер покупателя.
+  AWAITING_INVOICE
+  AWAITING_PAYMENT
+  PROCESSING
+  PAID
+  UNDERPAID
+  EXPIRED
+  REFUNDED
+}
+
+/// Заказ покупателя на одну позицию, оплачиваемый счётом службы оплаты.
+///
+/// Это **документ об оплате**, а не продажа: остаток меняет движение склада (BI), чек
+/// пишет касса (CK), кэшбэк начисляется кошельком, которого нет (BD). Что покупатель
+/// получил товар, знает продавец.
+model ShopOrder {
+  id String @id @default(cuid())
+
+  /// Номер для человека и для адреса страницы заказа. **Случайный**, а не
+  /// последовательный: последовательный раскрывал бы поток покупок магазина.
+  number String @unique
+
+  companyId String
+  company   Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  /// Предложение на момент создания; могло исчезнуть позже — заказ от этого не пропадает.
+  offerId String?
+
+  /// `pl_…` **из нашей базы**. Тот же номер в теле запроса браузера игнорируется.
+  linkId String
+
+  /// Сумма и единица, запомненные при создании (задание, § 2.2): смена цены продавцом
+  /// или единицы ссылки не должна менять то, за что человек собрался заплатить.
+  amount     Decimal @db.Decimal(30, 8)
+  /// `usd` | `coin` | код валюты.
+  unit       String
+  currency   String?
+  coinSymbol String?
+
+  /// Счёт службы. @unique — один счёт не больше одного заказа, и гонку двух привязок
+  /// проигрывает **индекс**, а не чтение (задание, § 3.2).
+  invoice   String?   @unique
+  payUrl    String?
+  expiresAt DateTime?
+  /// Версия счёта у службы: с ней идёт долгий опрос (`?wait=25&version=N`).
+  version   Int?
+
+  status ShopOrderStatus @default(AWAITING_INVOICE)
+  /// Последнее слово службы, как она его сказала: незнакомое не трогает статус.
+  serviceStatus String?
+
+  /// Кому заказ принадлежит: сессия вошедшего или кука гостя. Привязку счёта и страницу
+  /// заказа видит только он.
+  ownerKey String
+
+  createdByUserId String?
+  createdBy       User?   @relation("ShopOrderBuyer", fields: [createdByUserId], references: [id], onDelete: SetNull)
+  /// Хэш адреса: по нему считается предел создания заказов, самого адреса не храним.
+  ipHash          String?
+
+  checkedAt DateTime?
+  paidAt    DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([companyId, createdAt])
+  @@index([ownerKey, createdAt])
+  @@index([status, checkedAt])
 }

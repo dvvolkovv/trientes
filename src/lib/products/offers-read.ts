@@ -6,6 +6,7 @@
  */
 import { prisma } from "@/lib/prisma";
 import { PUBLIC_COMPANY } from "@/lib/company-visibility";
+import { buyable } from "@/lib/shop-orders/rules";
 import { areaOf } from "@/lib/coin-card-acceptance";
 import type { MapArea } from "@/lib/map-start";
 import { firstPhotoUrl, VISIBLE_PRODUCT } from "@/lib/products/read";
@@ -137,6 +138,12 @@ export type SellerOffer = {
    * пятидесяти продавцов рисовал бы страницу вдвое дольше.
    */
   payLinkLive: boolean;
+  /**
+   * Можно ли оплатить это предложение счётом службы (слайс FU). Считает чистая
+   * `buyable`: живая ссылка плюс совпавшая единица цены. Не сошлось — кнопки «Купить»
+   * нет, и остаётся прежнее «Оплатить» без суммы (правило BI).
+   */
+  canBuy: boolean;
   /** Продавец принимает криптовалюту — один факт вместо набора монет. */
   acceptsCrypto: boolean;
   /**
@@ -322,7 +329,7 @@ export async function readProductOffers(
           returnDays: true,
           publicFields: true,
           acceptsCrypto: true,
-          payLink: { select: { hiddenAt: true } },
+          payLink: { select: { hiddenAt: true, unit: true, coinSymbol: true } },
           warehouses: {
             where: LIVE_SHELF,
             select: {
@@ -541,6 +548,7 @@ export async function readProductOffers(
         stockVisibility: o.stockVisibility,
         places: service ? places : places.filter((p) => p.inStock === true),
         payLinkLive: Boolean(o.company.payLink && o.company.payLink.hiddenAt === null),
+        canBuy: buyable({ currency: terms.currency, priceMode: o.priceMode, payLink: o.company.payLink }),
         acceptsCrypto: o.company.acceptsCrypto,
         priceMode: o.priceMode,
         // Ступени считаются от **действующей** цены: страновое переопределение (EI) уже

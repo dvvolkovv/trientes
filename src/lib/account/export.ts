@@ -93,6 +93,7 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     priceAlerts,
     geoAlerts,
     purchases,
+    shopOrders,
     bookings,
     waitlist,
     passes,
@@ -143,6 +144,7 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     prisma.priceAlert.findMany(mine),
     prisma.geoAlert.findMany(mine),
     prisma.sale.findMany({ where: { buyerUserId: userId }, take, include: { lines: true } }),
+    prisma.shopOrder.findMany({ where: { createdByUserId: userId }, take, orderBy: { createdAt: "desc" } }),
     prisma.classBooking.findMany(mine),
     prisma.classWaitlist.findMany(mine),
     prisma.pass.findMany({ where: { holderUserId: userId }, take }),
@@ -277,6 +279,11 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     priceAlerts: section(priceAlerts),
     geoAlerts: section(geoAlerts),
     purchases: section(purchases),
+    // Заказы оплаты позиций (слайс FU): его покупка, сумма и состояние платежа.
+    // Ключа владельца (`ownerKey`) тут нет — это средство доступа, а не сведения.
+    shopOrders: section(
+      shopOrders.map(({ ownerKey: _ownerKey, ipHash: _ipHash, ...rest }) => rest),
+    ),
     classBookings: section(bookings),
     classWaitlist: section(waitlist),
     passes: section(passes),

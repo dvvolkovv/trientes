@@ -5376,6 +5376,59 @@
         "storage": "Lagerung",
         "transport": "Transport"
       }
+    },
+    "buyNow": {
+      "label": "Kaufen",
+      "busy": "Zahlung wird vorbereitet…",
+      "error": {
+        "failed": "Die Zahlung konnte nicht gestartet werden. Versuchen Sie es in Kürze erneut.",
+        "offline": "Keine Antwort vom Zahlungsdienst. Versuchen Sie es in Kürze erneut.",
+        "bad_body": "Für diesen Artikel konnte die Zahlung nicht gestartet werden.",
+        "offer_unavailable": "Dieser Verkäufer bietet diesen Artikel nicht mehr an.",
+        "no_pay_link": "Dieser Verkäufer hat Kartenzahlungen deaktiviert.",
+        "unit_unsupported": "Dieser Preis kann nicht über Trientes bezahlt werden — zahlen Sie direkt beim Verkäufer.",
+        "price_not_public": "Der Preis wird zunächst mit dem Verkäufer vereinbart.",
+        "too_many": "Zu viele Bestellungen von hier heute. Versuchen Sie es morgen erneut.",
+        "no_secret": "Zahlungen sind vorübergehend nicht verfügbar.",
+        "bad_csrf": "Die Seite ist veraltet. Laden Sie sie neu und versuchen Sie es erneut.",
+        "no_owner": "Die Seite ist veraltet. Laden Sie sie neu und versuchen Sie es erneut.",
+        "not_found": "Bestellung nicht gefunden.",
+        "already_attached": "Diese Bestellung hat bereits eine aktive Rechnung — öffnen Sie die Bestellseite.",
+        "taken": "Diese Rechnung gehört zu einer anderen Bestellung.",
+        "link_mismatch": "Die Rechnung wurde von einem anderen Shop ausgestellt.",
+        "amount_mismatch": "Der Rechnungsbetrag stimmt nicht mit dem Preis überein.",
+        "unit_mismatch": "Die Rechnungswährung stimmt nicht mit dem Preis überein.",
+        "not_new": "Diese Rechnung ist nicht mehr neu.",
+        "service_silent": "Der Zahlungsdienst antwortet nicht. Versuchen Sie es in Kürze erneut.",
+        "bad_invoice": "Der Zahlungsdienst hat keine brauchbare Rechnung zurückgegeben.",
+        "belowMin": "Der Zahlungsdienst akzeptiert für diesen Shop mindestens {min}.",
+        "aboveMax": "Der Zahlungsdienst akzeptiert für diesen Shop bis zu {max}.",
+        "tooManyService": "Zu viele Zahlungsversuche. Warten Sie ein paar Sekunden.",
+        "unavailable": "Der Shop nimmt derzeit keine Zahlungen an.",
+        "linkMissing": "Der Zahlungsdienst kennt den Link dieses Shops nicht."
+      }
+    },
+    "order": {
+      "title": "Ihre Bestellung",
+      "seller": "Verkäufer:",
+      "pay": "Jetzt bezahlen",
+      "note": "Die Zahlung erfolgt über den Zahlungsdienst Trientes; die Waren werden vom Verkäufer übergeben. Wir sehen die Zahlung, nicht die Übergabe.",
+      "taxIncluded": "Steuern enthalten: {percent}%",
+      "paidAt": "Bezahlt {at}",
+      "expiresAt": "Die Rechnung ist gültig bis {at}",
+      "watch": "Wir überwachen die Zahlung — diese Seite aktualisiert sich automatisch.",
+      "watchDone": "Kein Warten mehr.",
+      "again": "Neue Zahlung starten",
+      "backToProduct": "Zurück zum Artikel",
+      "status": {
+        "AWAITING_INVOICE": "Warten auf eine Rechnung",
+        "AWAITING_PAYMENT": "Warten auf Ihre Zahlung",
+        "PROCESSING": "Zahlung wird bestätigt",
+        "PAID": "Bezahlt",
+        "UNDERPAID": "Weniger als den Rechnungsbetrag bezahlt",
+        "EXPIRED": "Die Rechnung ist abgelaufen",
+        "REFUNDED": "Erstattet"
+      }
     }
   },
   "cabinetProducts": {

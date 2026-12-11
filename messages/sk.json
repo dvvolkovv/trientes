@@ -5376,6 +5376,59 @@
         "storage": "Skladovanie",
         "transport": "Doprava"
       }
+    },
+    "buyNow": {
+      "label": "Kúpiť",
+      "busy": "Pripravuje sa platba…",
+      "error": {
+        "failed": "Platbu sa nepodarilo spustiť. Skúste to znova o chvíľu.",
+        "offline": "Žiadna odpoveď od platobnej služby. Skúste to znova o chvíľu.",
+        "bad_body": "Platbu za túto položku sa nepodarilo spustiť.",
+        "offer_unavailable": "Tento predajca už túto položku neponúka.",
+        "no_pay_link": "Tento predajca vypol platby kartou.",
+        "unit_unsupported": "Túto cenu nie je možné zaplatiť cez Trientes — zaplaťte priamo predajcovi.",
+        "price_not_public": "Cena sa najprv dohodne s predajcom.",
+        "too_many": "Príliš veľa objednávok odtiaľto dnes. Skúste to znova zajtra.",
+        "no_secret": "Platby sú dočasne nedostupné.",
+        "bad_csrf": "Stránka je zastaraná. Obnovte ju a skúste to znova.",
+        "no_owner": "Stránka je zastaraná. Obnovte ju a skúste to znova.",
+        "not_found": "Objednávka nebola nájdená.",
+        "already_attached": "Táto objednávka už má aktívnu faktúru — otvorte stránku objednávky.",
+        "taken": "Tá faktúra patrí k inej objednávke.",
+        "link_mismatch": "Faktúru vystavil iný obchod.",
+        "amount_mismatch": "Suma na faktúre sa nezhoduje s cenou.",
+        "unit_mismatch": "Mena na faktúre sa nezhoduje s cenou.",
+        "not_new": "Tá faktúra už nie je nová.",
+        "service_silent": "Platobná služba neodpovedá. Skúste to o chvíľu znova.",
+        "bad_invoice": "Platobná služba nevrátila použiteľnú faktúru.",
+        "belowMin": "Platobná služba pre tento obchod akceptuje {min} alebo viac.",
+        "aboveMax": "Platobná služba pre tento obchod akceptuje najviac {max}.",
+        "tooManyService": "Príliš veľa pokusov o platbu. Počkajte pár sekúnd.",
+        "unavailable": "Obchod momentálne neprijíma platby.",
+        "linkMissing": "Platobná služba nepozná odkaz tohto obchodu."
+      }
+    },
+    "order": {
+      "title": "Vaša objednávka",
+      "seller": "Predajca:",
+      "pay": "Zaplaťte teraz",
+      "note": "Platba prechádza cez platobnú službu Trientes; tovar odovzdáva predajca. Vidíme platbu, nie odovzdanie.",
+      "taxIncluded": "Daň zahrnutá: {percent}%",
+      "paidAt": "Zaplatené {at}",
+      "expiresAt": "Faktúra je platná do {at}",
+      "watch": "Sledujeme platbu — táto stránka sa sama aktualizuje.",
+      "watchDone": "Už nie je na čo čakať.",
+      "again": "Začnite novú platbu",
+      "backToProduct": "Späť k položke",
+      "status": {
+        "AWAITING_INVOICE": "Čaká sa na faktúru",
+        "AWAITING_PAYMENT": "Čaká sa na vašu platbu",
+        "PROCESSING": "Platba sa potvrdzuje",
+        "PAID": "Zaplatené",
+        "UNDERPAID": "Zaplatené menej, než je na faktúre",
+        "EXPIRED": "Faktúra vypršala",
+        "REFUNDED": "Vrátené"
+      }
     }
   },
   "cabinetProducts": {
