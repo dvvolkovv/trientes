@@ -3154,6 +3154,11 @@
     },
     "dexVolume": {
       "title": "24h volume on our exchange",
+      "declaredBy": "Reported by the exchange operator",
+      "declaredAt": "stated {at}",
+      "declaredNote": "Swaps run through the chain, past the order books our service reads, so the full figure comes from the operator, who sees the exchange from the inside. The amounts stay in the currencies the operator named: converting them at our own rate would state an amount nobody measured.",
+      "declaredMixed": "These are different currencies — they do not add up into a single total.",
+      "oursLabel": "Our own reading, through the order books",
       "pairs": "Pairs with trades: {traded} of {total}",
       "clientTrades": "client trades, summed across every pair of this coin",
       "rowNote": "The Trientes DEX row above carries this same sum — the pair shown there is the one our price comes from.",
@@ -3906,6 +3911,7 @@
       "fromMarkets": "from {count} markets",
       "methodology": "The price is the median across confirmed markets weighted by 24h volume — the value at which cumulative volume passes half. Markets under $1,000 of daily volume, and markets more than 20% away from that median, are left out. Stablecoins (USDT, USDC, DAI and others) are taken as one dollar; quotes in BTC, ETH, BNB and SOL are converted through our own index for those coins. Pairs quoted in euro or other fiat are not counted.",
       "volume": "volume {value}",
+      "volumeDeclared": "volume {value}, reported by the exchange",
       "confidence": {
         "HIGH": "high confidence",
         "MEDIUM": "medium confidence",
@@ -4025,7 +4031,7 @@
     },
     "dexChart": {
       "title": "Our exchange · {pair}",
-      "caption": "Price — the quote of our exchange's market maker; volume — client trades only. This is not an aggregated market.",
+      "caption": "Price — the quote of our exchange's market maker; the volume on this chart is client trades only. This is not an aggregated market.",
       "asOf": "chain block {block}",
       "stale": "the series did not load — the numbers shown are the previous ones"
     }

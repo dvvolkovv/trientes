@@ -9,6 +9,7 @@ import { connectorIdOfMarket, exchangeDirectoryForMarkets } from "@/lib/exchange
 import { ProvenanceBadge } from "../provenance-badge";
 import { ExternalLink } from "../external-link";
 import { DexVolumeBlock, type DexVolumeRow } from "./dex-volume-block";
+import type { DeclaredVolume } from "@/lib/coin-card-declared-volume";
 
 type Market = {
   id: string;
@@ -51,12 +52,15 @@ export async function MarketsSection({
   provenance,
   dexVolumes = [],
   symbol,
+  declaredVolume = null,
 }: {
   markets: Market[];
   provenance: unknown;
   /** Разбивка объёма нашего обмена по парам монеты (слайс CX). */
   dexVolumes?: DexVolumeRow[];
   symbol: string;
+  /** Объём, заявленный оператором обмена (слайс FQ). */
+  declaredVolume?: DeclaredVolume | null;
 }) {
   const t = await getTranslations("coinCard");
   if (markets.length === 0) return null;
@@ -275,6 +279,7 @@ export async function MarketsSection({
         rows={dexVolumes}
         symbol={symbol}
         rowHasPrice={markets.some((m) => isOwnDexMarket(m) && m.priceUsd != null)}
+        declared={declaredVolume}
       />
     </section>
   );

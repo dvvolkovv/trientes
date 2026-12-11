@@ -3154,6 +3154,11 @@
     },
     "dexVolume": {
       "title": "Volumen de 24h en nuestro exchange",
+      "declaredBy": "Reportado por el operador del exchange",
+      "declaredAt": "declarado {at}",
+      "declaredNote": "Los swaps se ejecutan en la cadena, más allá de los libros de órdenes que nuestro servicio lee, por lo que la cifra total proviene del operador, que ve el intercambio desde dentro. Los importes se mantienen en las divisas que indicó el operador: convertirlos a nuestra propia tasa daría como resultado un importe que nadie ha medido.",
+      "declaredMixed": "Son divisas diferentes — no se suman en un único total.",
+      "oursLabel": "Nuestra propia lectura, a través de los libros de órdenes",
       "pairs": "Pares con operaciones: {traded} de {total}",
       "clientTrades": "operaciones de clientes, sumadas en todos los pares de esta moneda",
       "rowNote": "La fila de Trientes DEX de arriba contiene esta misma suma — el par que se muestra allí es del que proviene nuestro precio.",
@@ -3906,6 +3911,7 @@
       "fromMarkets": "de {count} mercados",
       "methodology": "El precio es la mediana de los mercados confirmados ponderada por el volumen de 24 h: el valor en el que el volumen acumulado pasa la mitad. Quedan fuera los mercados con menos de 1000 $ de volumen diario y los que se alejan más del 20 % de esa mediana. Las stablecoins (USDT, USDC, DAI y otras) se toman como un dólar; las cotizaciones en BTC, ETH, BNB y SOL se convierten con nuestro propio índice de esas monedas. Los pares en euros u otra moneda fiat no se cuentan.",
       "volume": "volumen {value}",
+      "volumeDeclared": "volumen {value}, reportado por el exchange",
       "confidence": {
         "HIGH": "confianza alta",
         "MEDIUM": "confianza media",
@@ -4025,7 +4031,7 @@
     },
     "dexChart": {
       "title": "Nuestro intercambio · {pair}",
-      "caption": "El precio es la cotización del creador de mercado de nuestro intercambio; el volumen, solo operaciones de clientes. No es un mercado agregado.",
+      "caption": "Precio: la cotización del creador de mercado de nuestro exchange; el volumen en este gráfico son solo operaciones de clientes. Este no es un mercado agregado.",
       "asOf": "bloque de la red {block}",
       "stale": "la serie no se cargó: se muestran las cifras anteriores"
     }

@@ -3154,6 +3154,11 @@
     },
     "dexVolume": {
       "title": "Volume sur 24 h sur notre plateforme d'échange",
+      "declaredBy": "Déclaré par l'opérateur de la plateforme",
+      "declaredAt": "indiqué {at}",
+      "declaredNote": "Les swaps passent par la chaîne, en dehors des carnets d’ordres que notre service lit, donc le chiffre total provient de l’opérateur, qui voit l’échange de l’intérieur. Les montants restent dans les devises indiquées par l’opérateur : les convertir à notre propre taux reviendrait à afficher un montant que personne n’a mesuré.",
+      "declaredMixed": "Ce sont des devises différentes — elles ne s’additionnent pas en un total unique.",
+      "oursLabel": "Notre propre lecture, via les carnets d'ordres",
       "pairs": "Paires avec transactions : {traded} sur {total}",
       "clientTrades": "transactions des clients, cumulées sur toutes les paires de cette crypto",
       "rowNote": "La ligne Trientes DEX ci-dessus affiche la même somme — la paire qui y est affichée est celle dont provient notre prix",
@@ -3906,6 +3911,7 @@
       "fromMarkets": "sur {count} marchés",
       "methodology": "Le prix est la médiane des marchés confirmés pondérée par le volume sur 24 h : la valeur à laquelle le volume cumulé dépasse la moitié. Les marchés dont le volume quotidien est inférieur à 1 000 $ et ceux qui s’écartent de plus de 20 % de cette médiane sont exclus. Les stablecoins (USDT, USDC, DAI et autres) sont pris pour un dollar ; les cotations en BTC, ETH, BNB et SOL sont converties via notre propre indice de ces monnaies. Les paires en euro ou autre monnaie fiduciaire ne comptent pas.",
       "volume": "volume {value}",
+      "volumeDeclared": "volume {value}, déclaré par la plateforme d'échange",
       "confidence": {
         "HIGH": "confiance élevée",
         "MEDIUM": "confiance moyenne",
@@ -4025,7 +4031,7 @@
     },
     "dexChart": {
       "title": "Notre échange · {pair}",
-      "caption": "Le prix est la cotation du teneur de marché de notre échange ; le volume, uniquement les transactions des clients. Ce n'est pas un marché agrégé.",
+      "caption": "Prix — la cotation du market maker de notre plateforme d'échange ; le volume sur ce graphique correspond uniquement aux transactions des clients. Ce n'est pas un marché agrégé.",
       "asOf": "bloc du réseau {block}",
       "stale": "la série n'a pas été chargée — les chiffres affichés sont les précédents"
     }

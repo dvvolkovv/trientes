@@ -3154,6 +3154,11 @@
     },
     "dexVolume": {
       "title": "24h-Volumen auf unserer Börse",
+      "declaredBy": "Vom Börsenbetreiber gemeldet",
+      "declaredAt": "angegeben {at}",
+      "declaredNote": "Swaps laufen über die Chain, an den Orderbüchern vorbei, die unser Dienst ausliest, daher stammt die Gesamtsumme vom Betreiber, der die Börse von innen sieht. Die Beträge bleiben in den vom Betreiber angegebenen Währungen: eine Umrechnung zu unserem eigenen Kurs würde einen Betrag ausweisen, den niemand gemessen hat.",
+      "declaredMixed": "Das sind unterschiedliche Währungen — sie lassen sich nicht zu einer einzigen Gesamtsumme addieren.",
+      "oursLabel": "Unsere eigene Auswertung, über die Orderbücher",
       "pairs": "Paare mit Trades: {traded} von {total}",
       "clientTrades": "Kunden-Trades, über alle Paare dieses Coins summiert",
       "rowNote": "Die Trientes-DEX-Zeile oben enthält dieselbe Summe — das dort angezeigte Paar ist das, aus dem unser Preis stammt.",
@@ -3906,6 +3911,7 @@
       "fromMarkets": "aus {count} Märkten",
       "methodology": "Der Preis ist der mit dem Tagesvolumen gewichtete Median über die bestätigten Märkte — der Wert, bei dem das kumulierte Volumen die Hälfte überschreitet. Märkte mit weniger als 1.000 $ Tagesvolumen und Märkte, die mehr als 20 % von diesem Median abweichen, bleiben außen vor. Stablecoins (USDT, USDC, DAI und andere) gelten als ein Dollar; Notierungen in BTC, ETH, BNB und SOL werden über unseren eigenen Index dieser Münzen umgerechnet. Paare in Euro oder anderem Fiat zählen nicht mit.",
       "volume": "Volumen {value}",
+      "volumeDeclared": "Volumen {value}, von der Börse gemeldet",
       "confidence": {
         "HIGH": "hohe Verlässlichkeit",
         "MEDIUM": "mittlere Verlässlichkeit",
@@ -4025,7 +4031,7 @@
     },
     "dexChart": {
       "title": "Unsere Börse · {pair}",
-      "caption": "Preis — die Notierung des Market Makers unserer Börse; Volumen — nur Kundengeschäfte. Das ist kein aggregierter Markt.",
+      "caption": "Preis — die Notierung des Market Makers unserer Börse; das Volumen in diesem Chart besteht ausschließlich aus Kundentrades. Dies ist kein aggregierter Markt.",
       "asOf": "Netzblock {block}",
       "stale": "die Reihe wurde nicht geladen — es stehen die vorherigen Zahlen"
     }

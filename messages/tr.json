@@ -3154,6 +3154,11 @@
     },
     "dexVolume": {
       "title": "Borsamızda 24 saatlik hacim",
+      "declaredBy": "Borsa işletmecisi tarafından bildirildi",
+      "declaredAt": "{at} tarihinde belirtildi",
+      "declaredNote": "Swaplar, servisimizin okuduğu emir defterlerinin dışında, zincir üzerinden gerçekleşir; bu yüzden tam rakam, borsayı içeriden gören operatörden gelir. Tutarlar, operatörün belirttiği para birimlerinde kalır: bunları kendi kurumuzla çevirmek, hiç kimsenin ölçmediği bir tutarı ifade ederdi.",
+      "declaredMixed": "Bunlar farklı para birimleri — tek bir toplam oluşturmazlar.",
+      "oursLabel": "Kendi okumamız, emir defterleri üzerinden",
       "pairs": "İşlem yapılan pariteler: {traded} / {total}",
       "clientTrades": "müşteri işlemleri, bu coin için tüm pariteler genelinde toplanmış",
       "rowNote": "Yukarıdaki Trientes DEX satırı aynı toplamı içerir — orada gösterilen parite, fiyatımızın alındığı paritedir",
@@ -3906,6 +3911,7 @@
       "fromMarkets": "{count} piyasadan",
       "methodology": "Fiyat, doğrulanmış piyasaların 24 saatlik hacimle ağırlıklandırılmış medyanıdır: birikmiş hacmin yarıyı geçtiği değer. Günlük hacmi 1.000 doların altındaki piyasalar ve bu medyandan %20’den fazla sapanlar hesaba katılmaz. Stabilcoinler (USDT, USDC, DAI ve diğerleri) bir dolar sayılır; BTC, ETH, BNB ve SOL cinsinden kotasyonlar bu coinler için kendi endeksimizle çevrilir. Euro veya başka itibari para cinsinden pariteler sayılmaz.",
       "volume": "hacim {value}",
+      "volumeDeclared": "hacim {value}, borsa tarafından bildirildi",
       "confidence": {
         "HIGH": "güven yüksek",
         "MEDIUM": "güven orta",
@@ -4025,7 +4031,7 @@
     },
     "dexChart": {
       "title": "Kendi borsamız · {pair}",
-      "caption": "Fiyat, borsamızın piyasa yapıcısının kotasyonudur; hacim yalnızca müşteri işlemleridir. Bu toplu bir piyasa değildir.",
+      "caption": "Fiyat — borsamızın piyasa yapıcısının kotasyonu; bu grafikteki hacim yalnızca müşteri işlemleridir. Bu bir birleştirilmiş piyasa değildir.",
       "asOf": "ağ bloğu {block}",
       "stale": "seri okunamadı — önceki sayılar gösteriliyor"
     }

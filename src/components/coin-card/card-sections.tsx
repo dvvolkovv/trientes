@@ -1,4 +1,5 @@
 import type { PublicCoinCard } from "@/lib/coin-card-public";
+import { declaredVolumeView } from "@/lib/coin-card-declared-volume";
 import { ContractsSection } from "./sections/contracts-section";
 import { TokenomicsSection } from "./sections/tokenomics-section";
 import { MarketsSection } from "./sections/markets-section";
@@ -61,6 +62,7 @@ export function CoinCardSections({
         provenance={card.provenance}
         dexVolumes={card.dexVolumes}
         symbol={card.symbol}
+        declaredVolume={declaredVolumeView(card.declaredVolume, card.declaredVolumeAt)}
       />
       <AcceptanceSection
         cardId={card.id}

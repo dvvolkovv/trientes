@@ -3154,6 +3154,11 @@
     },
     "dexVolume": {
       "title": "Volume 24h na nossa exchange",
+      "declaredBy": "Reportado pelo operador da exchange",
+      "declaredAt": "declarado em {at}",
+      "declaredNote": "Os swaps passam pela cadeia, fora dos livros de ordens que o nosso serviço lê, então o valor total vem do operador, que vê a corretora por dentro. Os valores permanecem nas moedas indicadas pelo operador: convertê-los à nossa própria taxa exibiria um montante que ninguém mediu.",
+      "declaredMixed": "São moedas diferentes — não se somam em um único total.",
+      "oursLabel": "Nossa própria leitura, pelos livros de ordens",
       "pairs": "Pares com negociações: {traded} de {total}",
       "clientTrades": "negociações de clientes, somadas em todos os pares desta moeda",
       "rowNote": "A linha da Trientes DEX acima traz a mesma soma — o par mostrado ali é de onde vem nosso preço.",
@@ -3906,6 +3911,7 @@
       "fromMarkets": "de {count} mercados",
       "methodology": "O preço é a mediana dos mercados confirmados ponderada pelo volume de 24 h: o valor em que o volume acumulado passa da metade. Ficam de fora os mercados com menos de US$ 1.000 de volume diário e os que se afastam mais de 20% dessa mediana. Stablecoins (USDT, USDC, DAI e outras) valem um dólar; cotações em BTC, ETH, BNB e SOL são convertidas pelo nosso próprio índice dessas moedas. Pares em euro ou outra moeda fiduciária não entram na conta.",
       "volume": "volume {value}",
+      "volumeDeclared": "volume {value}, reportado pela exchange",
       "confidence": {
         "HIGH": "confiança alta",
         "MEDIUM": "confiança média",
@@ -4025,7 +4031,7 @@
     },
     "dexChart": {
       "title": "Nossa troca · {pair}",
-      "caption": "O preço é a cotação do formador de mercado da nossa troca; o volume, apenas negócios de clientes. Não é um mercado agregado.",
+      "caption": "Preço — a cotação do formador de mercado da nossa exchange; o volume neste gráfico é apenas de negociações de clientes. Este não é um mercado agregado.",
       "asOf": "bloco da rede {block}",
       "stale": "a série não foi carregada — os números exibidos são os anteriores"
     }

@@ -3154,6 +3154,11 @@
     },
     "dexVolume": {
       "title": "24h volumen na našoj burzi",
+      "declaredBy": "Prijavio operater burze",
+      "declaredAt": "navedeno {at}",
+      "declaredNote": "Zamjene se odvijaju na lancu, mimo knjiga naloga koje naš servis očitava, pa cjelokupan iznos dolazi od operatora, koji vidi zamjene iznutra. Iznosi ostaju u valutama koje je operator naveo: preračunavanje po našoj stopi dalo bi iznos koji nitko nije izmjerio.",
+      "declaredMixed": "Ovo su različite valute — ne zbrajaju se u jedan ukupni iznos.",
+      "oursLabel": "Naše očitanje, kroz knjige naloga",
       "pairs": "Parovi s trgovanjima: {traded} od {total}",
       "clientTrades": "trgovanja klijenata, zbrojeno preko svakog para ove kovanice",
       "rowNote": "Redak za Trientes DEX iznad sadrži isti zbroj — par prikazan tamo jest onaj iz kojeg dolazi naša cijena.",
@@ -3906,6 +3911,7 @@
       "fromMarkets": "iz {count} tržišta",
       "methodology": "Cijena je medijan među potvrđenim tržištima ponderiran 24-satnim volumenom — vrijednost pri kojoj kumulativni volumen prelazi polovicu. Tržišta s dnevnim volumenom ispod 1.000 $ i tržišta koja odstupaju više od 20% od tog medijana izostavljena su. Stablecoini (USDT, USDC, DAI i drugi) uzimaju se kao jedan dolar; kotacije u BTC, ETH, BNB i SOL pretvaraju se putem našeg indeksa za te kovanice. Parovi kotirani u euru ili drugoj fiat valuti ne uračunavaju se.",
       "volume": "volumen {value}",
+      "volumeDeclared": "volumen {value}, prijavila burza",
       "confidence": {
         "HIGH": "visoka pouzdanost",
         "MEDIUM": "srednja pouzdanost",
@@ -4025,7 +4031,7 @@
     },
     "dexChart": {
       "title": "Naša burza · {pair}",
-      "caption": "Cijena je kotacija održavatelja tržišta naše burze; obujam su samo klijentske transakcije. Ovo nije zbirno tržište.",
+      "caption": "Cijena — kotacija market makera naše burze; volumen na ovom grafikonu odnosi se samo na trgovanja klijenata. Ovo nije agregirano tržište.",
       "asOf": "blok mreže {block}",
       "stale": "niz nije učitan — prikazani su prethodni brojevi"
     }

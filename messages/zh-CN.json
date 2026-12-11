@@ -3154,6 +3154,11 @@
     },
     "dexVolume": {
       "title": "我们交易所24小时成交量",
+      "declaredBy": "由交易所运营方报告",
+      "declaredAt": "声明于 {at}",
+      "declaredNote": "兑换通过链上进行，绕过我们服务读取的订单簿，因此总额由运营方提供，他们能从内部看到交易情况。金额保留为运营方指定的计价货币：若按我们自己的汇率换算，将得到一个无人实际测量过的数值。",
+      "declaredMixed": "这些是不同的货币——无法相加成一个总计。",
+      "oursLabel": "我们自己的读数，通过订单簿",
       "pairs": "有成交的交易对：{traded}/{total}",
       "clientTrades": "客户端交易，汇总此币的所有交易对",
       "rowNote": "上方的 Trientes DEX 行包含相同的总额——其中显示的交易对是我们价格的来源。",
@@ -3906,6 +3911,7 @@
       "fromMarkets": "来自 {count} 个市场",
       "methodology": "价格取已确认市场按 24 小时成交额加权的中位数——累计成交额超过一半处的那个值。日成交额低于 1000 美元的市场，以及偏离该中位数超过 20% 的市场，都不计入。稳定币（USDT、USDC、DAI 等）按一美元计；以 BTC、ETH、BNB、SOL 计价的报价，按我们自己计算的这些币的指数换算。以欧元等其他法币计价的交易对不计入。",
       "volume": "成交额 {value}",
+      "volumeDeclared": "成交量 {value}，由交易所报告",
       "confidence": {
         "HIGH": "可信度高",
         "MEDIUM": "可信度中",
@@ -6575,11 +6581,11 @@
     "sizeLabel": "标签上的尺码",
     "sizeMeasureCm": "测量值，厘米",
     "sizeColumn": {
-      "us": "US",
-      "eu": "EU",
-      "uk": "UK",
-      "jp": "JP",
-      "cn": "CN"
+      "us": "美码",
+      "eu": "欧码",
+      "uk": "英码",
+      "jp": "日码",
+      "cn": "中国码"
     },
     "addSizeRow": "添加尺码",
     "removeSizeRow": "移除该尺码",

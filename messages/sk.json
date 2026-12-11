@@ -3154,6 +3154,11 @@
     },
     "dexVolume": {
       "title": "24h objem na našej burze",
+      "declaredBy": "Uvedené operátorom burzy",
+      "declaredAt": "uvedené {at}",
+      "declaredNote": "Swapy prebiehajú cez blockchain, mimo kníh objednávok, ktoré naša služba číta, preto úplný údaj pochádza od operátora, ktorý vidí výmenu zvnútra. Sumy zostávajú v menách, ktoré určil operátor: prepočet naším vlastným kurzom by uvádzal sumu, ktorú nikto nezmeral.",
+      "declaredMixed": "Sú to rôzne meny — nedajú sa sčítať do jedného súčtu.",
+      "oursLabel": "Naše vlastné meranie, cez knihy objednávok",
       "pairs": "Páry s obchodmi: {traded} z {total}",
       "clientTrades": "obchody klientov, sčítané naprieč každým párom tejto mince",
       "rowNote": "Riadok Trientes DEX vyššie uvádza rovnaký súčet — zobrazený pár je ten, z ktorého pochádza naša cena",
@@ -3906,6 +3911,7 @@
       "fromMarkets": "z {count} trhov",
       "methodology": "Cena je medián naprieč potvrdenými trhmi, vážený 24 h objemom — hodnota, pri ktorej kumulatívny objem prejde cez polovicu. Trhy s denným objemom pod 1 000 $ a trhy vzdialené viac ako o 20 % od tohto mediánu sú vynechané. Stablecoiny (USDT, USDC, DAI a ďalšie) sa berú ako jeden dolár; kotácie v BTC, ETH, BNB a SOL sa prepočítavajú cez náš vlastný index pre tieto mince. Páry kotované v eurách alebo iných fiat menách sa nezapočítavajú.",
       "volume": "objem {value}",
+      "volumeDeclared": "objem {value}, nahlásený burzou",
       "confidence": {
         "HIGH": "vysoká dôvera",
         "MEDIUM": "stredná dôvera",
@@ -4025,7 +4031,7 @@
     },
     "dexChart": {
       "title": "Naša burza · {pair}",
-      "caption": "Cena — kotácia market makera našej burzy; objem — iba klientske obchody. Toto nie je agregovaný trh.",
+      "caption": "Cena — kotácia tvorcu trhu našej burzy; objem na tomto grafe sú iba obchody klientov. Toto nie je agregovaný trh.",
       "asOf": "blok siete {block}",
       "stale": "séria sa nenačítala — zobrazené sú predchádzajúce čísla"
     }

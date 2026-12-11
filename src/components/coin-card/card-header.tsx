@@ -3,6 +3,7 @@ import { getProvenance } from "@/lib/coin-card-provenance";
 import type { PublicCoinCard } from "@/lib/coin-card-public";
 import { ProvenanceBadge } from "./provenance-badge";
 import { PriceIndexBlock } from "./price-index-block";
+import { declaredVolumeView } from "@/lib/coin-card-declared-volume";
 import { DexCandlesChart } from "./dex-candles-chart";
 import { isOwnDexMarket } from "@/lib/coin-card-dex-market";
 import { dexPairKey } from "@/lib/dex-candles";
@@ -73,6 +74,7 @@ export async function CoinCardHeader({
           circulating={circulating}
           symbol={card.symbol}
           supplyAt={card.supply?.checkedAt ?? null}
+          declaredVolume={declaredVolumeView(card.declaredVolume, card.declaredVolumeAt)}
         />
       )}
       {pairKey && <DexCandlesChart pairKey={pairKey} />}
