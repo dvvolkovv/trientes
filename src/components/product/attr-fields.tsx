@@ -1,5 +1,6 @@
 "use client";
 
+import { attrOptionLabel, attrUnitLabel } from "@/lib/products/attr-label";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { templateFor, type AttrField } from "@/lib/products/templates";
@@ -99,14 +100,14 @@ export function AttrFields({
             {/* Своё поле справочника (слайс DX) приходит с названием словами: перевода
                 по ключу у него нет и быть не может — так и сказано администратору. */}
             {f.label ?? t(`attr.${f.key}`)}
-            {f.unit ? <span className="normal-case tracking-normal text-muted"> · {t(`attrUnit.${f.unit}`)}</span> : null}
+            {f.unit ? <span className="normal-case tracking-normal text-muted"> · {attrUnitLabel(t, f.unit)}</span> : null}
           </span>
           {f.type === "select" ? (
             <select value={valueOf(f.key)} onChange={(e) => setField(f, e.target.value)} className={INPUT}>
               <option value="">{t("attrNotSet")}</option>
               {(f.options ?? []).map((o) => (
                 <option key={o} value={o}>
-                  {f.label ? o : t(`attrOption.${f.key}.${o}`)}
+                  {f.label ? o : attrOptionLabel(t, f.key, o)}
                 </option>
               ))}
             </select>

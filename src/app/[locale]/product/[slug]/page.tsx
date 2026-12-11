@@ -44,6 +44,7 @@ import { isCourseKind } from "@/lib/courses/rules";
 import { certMarkLabel } from "@/lib/country/marks";
 import { formatHsCode } from "@/lib/country/profile";
 import { readUnitSystem } from "@/lib/country/read";
+import { attrOptionLabel, attrUnitLabel, type AttrTranslator } from "@/lib/products/attr-label";
 import { convertUnit, numberFromText, type UnitSystem } from "@/lib/units/convert";
 import { filledColumns, parseSizeChart, sizeColumnFor } from "@/lib/products/size-chart";
 import { asMaterials, asSupplyChain, hasOriginFacts, originApplies } from "@/lib/products/origin";
@@ -184,32 +185,19 @@ function documentsOf(raw: unknown): {
 /**
  * Значение характеристики словами: у закрытого списка в базе лежит ключ (`beginner`), и
  * печатать его покупателю нельзя. Единица шаблона тоже переводится — «мин», а не «min».
+ * Спрашиваем словарь вопросом (`attrOptionLabel`), а не исключением: свободное значение
+ * продавца иначе роняло `MISSING_MESSAGE` в лог прода на каждом показе.
  */
 function attrValueLabel(
   a: { key: string; value: string; unit?: string },
-  t: (key: string, values?: Record<string, string | number>) => string,
+  t: AttrTranslator,
   system: UnitSystem = "METRIC",
   /** Наше число печатается разделителем страницы: «37,8», а не «37.8» (правило EQ). */
   num: (v: number) => string = (v) => String(v),
 ): string {
-  const option = `attrOption.${a.key}.${a.value}`;
-  let value = a.value;
-  try {
-    const translated = t(option);
-    // next-intl отдаёт сам ключ, когда строки нет: значение свободное, а не из списка.
-    if (translated && !translated.includes(option)) value = translated;
-  } catch {
-    value = a.value;
-  }
+  const value = attrOptionLabel(t, a.key, a.value);
   if (!a.unit) return value;
-  const unitWord = (key: string): string => {
-    try {
-      const translated = t(`attrUnit.${key}`);
-      return translated && !translated.includes("attrUnit.") ? translated : key;
-    } catch {
-      return key;
-    }
-  };
+  const unitWord = (key: string): string => attrUnitLabel(t, key);
   const unit = unitWord(a.unit);
   // Пересчёт в систему страны покупателя (ТЗ WPP 17, слайс FB) стоит **рядом**, в
   // скобках: исходное значение заявил продавец, а пересчёт — наша арифметика, и

@@ -1,3 +1,4 @@
+import { attrOptionLabel, attrUnitLabel } from "@/lib/products/attr-label";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { setRequestLocale, getTranslations } from "next-intl/server";
@@ -236,7 +237,7 @@ export default async function ProductCatalog({
             <option value="">{field.label ?? t(`attr.${field.key}`)}</option>
             {(field.options ?? []).map((o) => (
               <option key={o} value={o}>
-                {field.label ? o : t(`attrOption.${field.key}.${o}`)}
+                {field.label ? o : attrOptionLabel(t, field.key, o)}
               </option>
             ))}
           </select>

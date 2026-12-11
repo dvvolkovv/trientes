@@ -1,3 +1,4 @@
+import { attrOptionLabel, attrUnitLabel } from "@/lib/products/attr-label";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { setRequestLocale, getTranslations } from "next-intl/server";
@@ -471,8 +472,8 @@ export default async function CompanyProductEditor({
           key: f.key,
           label: tp(`attr.${f.key}`),
           type: f.type,
-          unit: f.unit ? tp(`attrUnit.${f.unit}`) : undefined,
-          options: f.options?.map((o) => ({ value: o, label: tp(`attrOption.${f.key}.${o}`) })),
+          unit: f.unit ? attrUnitLabel(tp, f.unit) : undefined,
+          options: f.options?.map((o) => ({ value: o, label: attrOptionLabel(tp, f.key, o) })),
         })),
       ]
     : [];
