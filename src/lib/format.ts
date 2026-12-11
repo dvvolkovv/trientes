@@ -58,3 +58,17 @@ export function formatFeeAmount(value: number, significant = 3): string {
   const trimmed = frac.replace(/0+$/, "").padEnd(floor, "0");
   return trimmed ? `${whole}.${trimmed}` : whole;
 }
+
+/**
+ * Количество монет для подписи: два знака после запятой и разделители языка
+ * страницы (по-русски «7 967,67», по-английски «7,967.67»).
+ *
+ * Меньше копейки показывается как «< 0,01», а не нулём: округлённый до нуля
+ * ноль читался бы как «ничего не было», тогда как перенос был (то же правило,
+ * которым слайс BD различает пустое поле и ноль).
+ */
+export function formatCoinAmount(value: number, locale: string): string {
+  const opts = { minimumFractionDigits: 2, maximumFractionDigits: 2 } as const;
+  if (value > 0 && value < 0.005) return `< ${(0.01).toLocaleString(locale, opts)}`;
+  return value.toLocaleString(locale, opts);
+}

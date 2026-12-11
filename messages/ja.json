@@ -3138,6 +3138,7 @@
       "confirmed": "確認済み",
       "change24h": "24時間",
       "volume24h": "24時間出来高",
+      "transfersIncluded": "ネットワーク間送金を含む: {amount} {ticker}",
       "outlier": "指数に未算入",
       "outlierHint": "出来高加重中央値から大きく外れているため、表示はしますが計算には含めていません",
       "error": {
@@ -3152,8 +3153,8 @@
         "asset_closed": "ここでは取引が停止されています"
       },
       "otc": "OTC",
-      "otcHint": "Over-the-counter: the funds are exchanged directly with the provider, outside the order book.",
-      "confirmedByOperator": "confirmed by operator"
+      "otcHint": "店頭取引: 資金はオーダーブック外で提供者と直接交換されます",
+      "confirmedByOperator": "運営者により確認済み"
     },
     "chainTurnover": {
       "title": "独自ネットワークでのコインの移動量、24時間",
@@ -3169,6 +3170,7 @@
       "pairs": "取引のあったペア: {total}中{traded}",
       "clientTrades": "このコインの全ペアで合算したクライアント取引",
       "rowNote": "上の Trientes DEX の行には同じ合計が反映されています — そこで表示されているペアが当社の価格の参照元です。",
+      "rowNoteTransfers": "上のTrientes DEXの行は、この合計にコインのネットワーク間送金も合わせて計上しています",
       "none": "直近24時間に取引なし",
       "via": "{coin}経由",
       "quiet": "直近24時間に取引のなかったペア: {count}",

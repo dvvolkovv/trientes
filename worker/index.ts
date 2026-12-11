@@ -929,7 +929,14 @@ async function runOwnDexMarketJob() {
           `${stats.closed} closed ` +
           `${JSON.stringify(stats.errors)}; volume: ${stats.volumeTraded}/${stats.volumePairs} ` +
           `pairs traded, ${stats.volumeReads} read, ${stats.volumeActive} active, ` +
-          `${stats.volumeFailed} failed, ${stats.volumeSkipped} skipped in ${Date.now() - t0}ms`,
+          `${stats.volumeFailed} failed, ${stats.volumeSkipped} skipped` +
+          // Переносы монеты между её сетями (слайс FS): их вклад назван числом,
+          // иначе «переносов не было» и «ряд не прочитался» в логе неотличимы.
+          (stats.transferCards > 0 || stats.transferFailed > 0
+            ? `; transfers: ${stats.transferCoin.toFixed(4)} coin ≈ $${stats.transferUsd.toFixed(2)} ` +
+              `on ${stats.transferCards} card(s), ${stats.transferFailed} unread`
+            : "") +
+          ` in ${Date.now() - t0}ms`,
       );
     }
   } catch (err) {

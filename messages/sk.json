@@ -3138,6 +3138,7 @@
       "confirmed": "potvrdené",
       "change24h": "24 h",
       "volume24h": "24h objem",
+      "transfersIncluded": "vrátane medzisieťových prevodov: {amount} {ticker}",
       "outlier": "mimo indexu",
       "outlierHint": "Cena je príliš ďaleko od objemom váženého mediánu — trh je zobrazený, ale vynechaný z výpočtu",
       "error": {
@@ -3152,8 +3153,8 @@
         "asset_closed": "obchodovanie je tu pozastavené"
       },
       "otc": "OTC",
-      "otcHint": "Over-the-counter: the funds are exchanged directly with the provider, outside the order book.",
-      "confirmedByOperator": "confirmed by operator"
+      "otcHint": "Over-the-counter: prostriedky sa vymieňajú priamo s poskytovateľom, mimo knihy objednávok.",
+      "confirmedByOperator": "potvrdené prevádzkovateľom"
     },
     "chainTurnover": {
       "title": "Obrat mince v jej vlastnej sieti, 24h",
@@ -3169,6 +3170,7 @@
       "pairs": "Páry s obchodmi: {traded} z {total}",
       "clientTrades": "obchody klientov, sčítané naprieč každým párom tejto mince",
       "rowNote": "Riadok Trientes DEX vyššie uvádza rovnaký súčet — zobrazený pár je ten, z ktorého pochádza naša cena",
+      "rowNoteTransfers": "Riadok Trientes DEX vyššie zahŕňa túto sumu spolu s prevodmi mince medzi jej sieťami.",
       "none": "žiadne obchody za posledných 24 hodín",
       "via": "cez {coin}",
       "quiet": "Páry bez obchodov za posledných 24 hodín: {count}",

@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getProvenance } from "@/lib/coin-card-provenance";
-import { formatCompact, formatPercent, formatPrice } from "@/lib/format";
+import { formatCoinAmount, formatCompact, formatPercent, formatPrice } from "@/lib/format";
 import { isOwnDexMarket } from "@/lib/coin-card-dex-market";
 import { dexUrlWithLang } from "@/lib/dex-link";
 import { connectorIdOfMarket, exchangeDirectoryForMarkets } from "@/lib/exchange-directory";
@@ -24,6 +24,8 @@ type Market = {
   chain: string | null;
   priceUsd: number | null;
   volumeUsd24h: number | null;
+  /** Сколько из объёма пришло переносами монеты между её сетями (слайс FS). */
+  transferCoin24h: number | null;
   change24h: number | null;
   isOutlier: boolean;
   checkError: string | null;
@@ -96,6 +98,19 @@ export async function MarketsSection({
 
   const price = (m: Market) => (m.priceUsd != null ? formatPrice(m.priceUsd) : "—");
   const volume = (m: Market) => (m.volumeUsd24h != null ? formatCompact(m.volumeUsd24h) : "—");
+  /**
+   * Переносы монеты между её сетями входят в объём строки (слайс FS), и это
+   * сказано у самого числа: иначе объём расходился бы с разбивкой по парам под
+   * таблицей, и человек не узнал бы, откуда разница. Отдельной строки «переносы»
+   * в таблице нет — это тот же обмен, а не второй рынок.
+   */
+  const transferNote = (m: Market) =>
+    m.volumeUsd24h != null && m.transferCoin24h != null && m.transferCoin24h > 0
+      ? t("market.transfersIncluded", {
+          amount: formatCoinAmount(m.transferCoin24h, locale),
+          ticker: symbol.toUpperCase(),
+        })
+      : null;
   const changeClass = (m: Market) =>
     m.change24h == null ? "text-muted" : m.change24h >= 0 ? "text-up" : "text-down";
 
@@ -213,7 +228,14 @@ export async function MarketsSection({
                     </td>
                   )}
                   {hasPrices && (
-                    <td className="px-3 py-3.5 text-center num whitespace-nowrap">{volume(m)}</td>
+                    <td className="px-3 py-3.5 text-center whitespace-nowrap">
+                      <span className="num">{volume(m)}</span>
+                      {transferNote(m) && (
+                        <span className="block text-[10px] text-muted whitespace-normal mt-0.5 leading-tight">
+                          {transferNote(m)}
+                        </span>
+                      )}
+                    </td>
                   )}
                   <td className="px-3 py-3.5 text-center">
                     <span
@@ -357,6 +379,9 @@ export async function MarketsSection({
                   </div>
                 </dl>
               )}
+              {hasPrices && transferNote(m) && (
+                <p className="mt-2 text-[11px] text-muted leading-tight">{transferNote(m)}</p>
+              )}
             </li>
           );
         })}
@@ -406,6 +431,9 @@ export async function MarketsSection({
         rows={dexVolumes}
         symbol={symbol}
         rowHasPrice={markets.some((m) => isOwnDexMarket(m) && m.priceUsd != null)}
+        rowHasTransfers={markets.some(
+          (m) => isOwnDexMarket(m) && (m.transferCoin24h ?? 0) > 0 && m.volumeUsd24h != null,
+        )}
       />
       {provider && <ProviderVolumeBlock row={provider} />}
     </section>

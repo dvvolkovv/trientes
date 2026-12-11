@@ -3138,6 +3138,7 @@
       "confirmed": "confirmado",
       "change24h": "24 h",
       "volume24h": "Volume 24 h",
+      "transfersIncluded": "incl. transferências entre redes: {amount} {ticker}",
       "outlier": "fora do índice",
       "outlierHint": "O preço está longe da mediana ponderada por volume — o mercado aparece, mas não entra no cálculo",
       "error": {
@@ -3152,8 +3153,8 @@
         "asset_closed": "negociação fechada aqui"
       },
       "otc": "OTC",
-      "otcHint": "Over-the-counter: the funds are exchanged directly with the provider, outside the order book.",
-      "confirmedByOperator": "confirmed by operator"
+      "otcHint": "Over-the-counter: os fundos são trocados diretamente com o provedor, fora do livro de ordens.",
+      "confirmedByOperator": "confirmado pelo operador"
     },
     "chainTurnover": {
       "title": "Giro da moeda na sua própria rede, 24h",
@@ -3169,6 +3170,7 @@
       "pairs": "Pares com negociações: {traded} de {total}",
       "clientTrades": "negociações de clientes, somadas em todos os pares desta moeda",
       "rowNote": "A linha da Trientes DEX acima traz a mesma soma — o par mostrado ali é de onde vem nosso preço.",
+      "rowNoteTransfers": "A linha Trientes DEX acima inclui essa soma junto com as transferências da moeda entre suas redes.",
       "none": "nenhuma negociação nas últimas 24 horas",
       "via": "via {coin}",
       "quiet": "Pares sem negociações nas últimas 24 horas: {count}",

@@ -1750,43 +1750,43 @@ model OsmCryptoPoi {
 // ---------------------------------------------------------------------------
 
 model CoinCard {
-  id            String        @id @default(cuid())
-  slug          String        @unique
-  coinId        String?       @unique
-  coin          Coin?         @relation("CoinCardCoin", fields: [coinId], references: [id], onDelete: SetNull)
-  companyId     String?
-  company       Company?      @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  id                     String        @id @default(cuid())
+  slug                   String        @unique
+  coinId                 String?       @unique
+  coin                   Coin?         @relation("CoinCardCoin", fields: [coinId], references: [id], onDelete: SetNull)
+  companyId              String?
+  company                Company?      @relation(fields: [companyId], references: [id], onDelete: SetNull)
   // Первый подавший карточку. Владеет ею как куратор, пока проект не докажет
   // права (слайс D) — тогда вытесняется. Защита от сквоттинга листингов.
-  stewardUserId String?
-  steward       User?         @relation("CoinCardSteward", fields: [stewardUserId], references: [id], onDelete: SetNull)
-  trust         CoinCardTrust @default(UNVERIFIED)
-  status        RequestStatus @default(PENDING)
-  completeness  Int           @default(0)
-  name          String
-  symbol        String
-  tagline       String?
-  description   String?       @db.Text
-  logoUrl       String?
-  launchDate    DateTime?
-  tags          String[]      @default([])
+  stewardUserId          String?
+  steward                User?         @relation("CoinCardSteward", fields: [stewardUserId], references: [id], onDelete: SetNull)
+  trust                  CoinCardTrust @default(UNVERIFIED)
+  status                 RequestStatus @default(PENDING)
+  completeness           Int           @default(0)
+  name                   String
+  symbol                 String
+  tagline                String?
+  description            String?       @db.Text
+  logoUrl                String?
+  launchDate             DateTime?
+  tags                   String[]      @default([])
   // Язык, на котором проект ввёл прозу. Пусто → определяется один раз
   // автоматически при первом публичном рендере и сохраняется.
-  sourceLocale  String?
-  consensus     String?
-  hashAlgo      String?
+  sourceLocale           String?
+  consensus              String?
+  hashAlgo               String?
   /// Ключ сети из substrate-chains, если монета — нативная единица собственной
   /// сети. Контракта у такой монеты нет: идентичность сети — хэш генезиса.
-  nativeChain   String?
-  links         Json?
-  tokenomics    Json?
-  teamInfo      Json?
-  marketing     Json?
-  security      Json?
+  nativeChain            String?
+  links                  Json?
+  tokenomics             Json?
+  teamInfo               Json?
+  marketing              Json?
+  security               Json?
   // Слайс F2 (платёжный профиль) и F4 (правовой статус) — поля создаются одной
   // миграцией со всем слайсом F, наполняются позже.
-  payments      Json?
-  legal         Json?
+  payments               Json?
+  legal                  Json?
   /// Суточный объём торгов, **заявленный оператором обмена** (слайс FQ, валюты
   /// с 11.12.2026). Своим чтением мы видим только сделки через книги заявок
   /// службы заявок, а обмены идут через цепь мимо них, и объёма сеть не
@@ -1797,20 +1797,20 @@ model CoinCard {
   /// JSON это двоичная дробь (485778521.58 → …57999998). Суммы разных валют не
   /// складываются и не пересчитываются — ни в итог, ни в доллары. Прогон
   /// объёмов (`coin-card-dex-volume.ts`) заявление не трогает.
-  declaredVolume     Json?
-  declaredVolumeAt   DateTime?
+  declaredVolume         Json?
+  declaredVolumeAt       DateTime?
   /// Провайдер ликвидности, который и обменивает эти средства: `{"name":…,
   /// "logoUrl":…,"url":…}`. Логотип — только наш файл (чужой адрес исчезнет в
   /// день, когда его уберут, и унесёт с собой строку — правило BY).
   declaredVolumeProvider Json?
   // {"<путь поля>": {kind, source, at}} — откуда взято каждое значение.
-  provenance    Json?
-  rejectReason  String?
-  reviewedById  String?
-  reviewer      User?         @relation("CoinCardReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
-  reviewedAt    DateTime?
-  createdAt     DateTime      @default(now())
-  updatedAt     DateTime      @updatedAt
+  provenance             Json?
+  rejectReason           String?
+  reviewedById           String?
+  reviewer               User?         @relation("CoinCardReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  reviewedAt             DateTime?
+  createdAt              DateTime      @default(now())
+  updatedAt              DateTime      @updatedAt
 
   contracts  CoinCardContract[]
   markets    CoinCardMarket[]
@@ -1864,27 +1864,31 @@ model CoinCardContract {
 // Где монета торгуется. claimedAt — заявлено проектом, confirmedAt — сверено
 // нашим агрегатором (слайс C). priceUsd/volumeUsd24h в слайсе A всегда null.
 model CoinCardMarket {
-  id           String    @id @default(cuid())
-  cardId       String
-  card         CoinCard  @relation(fields: [cardId], references: [id], onDelete: Cascade)
-  kind         String // "CEX" | "DEX"
-  exchangeId   String? // мягкая ссылка на Exchange.id, без FK
-  exchangeName String
-  pair         String
-  tradeUrl     String?
-  chain        String?
-  poolAddress  String?
-  priceUsd     Float?
-  volumeUsd24h Float?
-  claimedAt    DateTime  @default(now())
-  confirmedAt  DateTime?
+  id              String    @id @default(cuid())
+  cardId          String
+  card            CoinCard  @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  kind            String // "CEX" | "DEX"
+  exchangeId      String? // мягкая ссылка на Exchange.id, без FK
+  exchangeName    String
+  pair            String
+  tradeUrl        String?
+  chain           String?
+  poolAddress     String?
+  priceUsd        Float?
+  volumeUsd24h    Float?
+  // Слайс FS: сколько из объёма пришло переносами монеты между её сетями
+  // (TAL ↔ tTAL), в монете — для подсказки у числа. Доллар переносов уже
+  // внутри volumeUsd24h; null — переносов не было или их не прочитали.
+  transferCoin24h Float?
+  claimedAt       DateTime  @default(now())
+  confirmedAt     DateTime?
   // Слайс C: результат сверки с публичным API биржи.
-  nativeSymbol String? // символ пары на бирже, как он найден в снимке тикеров
-  quote        String? // нормализованная котировка: USDT, BTC, ...
-  change24h    Float?
-  isOutlier    Boolean   @default(false) // виден в таблице, но не в индексе
-  checkedAt    DateTime?
-  checkError   String?
+  nativeSymbol    String? // символ пары на бирже, как он найден в снимке тикеров
+  quote           String? // нормализованная котировка: USDT, BTC, ...
+  change24h       Float?
+  isOutlier       Boolean   @default(false) // виден в таблице, но не в индексе
+  checkedAt       DateTime?
+  checkError      String?
 
   @@unique([cardId, kind, exchangeName, pair])
   @@index([cardId])

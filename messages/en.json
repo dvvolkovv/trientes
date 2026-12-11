@@ -3138,6 +3138,7 @@
       "confirmed": "confirmed",
       "change24h": "24h",
       "volume24h": "24h volume",
+      "transfersIncluded": "incl. cross-network transfers: {amount} {ticker}",
       "outlier": "not in index",
       "outlierHint": "Price sits too far from the volume-weighted median — the market is shown but left out of the calculation",
       "error": {
@@ -3169,6 +3170,7 @@
       "pairs": "Pairs with trades: {traded} of {total}",
       "clientTrades": "client trades, summed across every pair of this coin",
       "rowNote": "The Trientes DEX row above carries this same sum — the pair shown there is the one our price comes from.",
+      "rowNoteTransfers": "The Trientes DEX row above carries this sum together with the coin's transfers between its networks.",
       "none": "no trades over the last 24 hours",
       "via": "through {coin}",
       "quiet": "Pairs without trades over the last 24 hours: {count}",

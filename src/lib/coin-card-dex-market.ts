@@ -17,6 +17,13 @@
  * строками `CoinCardDexVolume` и видна под таблицей рынков. Тот же смысл у
  * строки биржи в «Топ бирж» с слайса AD: объём биржи — сумма по её парам, пара
  * в строке — представитель.
+ *
+ * Слайс FS добавил к этой сумме **переносы монеты между её сетями** (TAL ↔
+ * tTAL, `dex-transfers.ts`): для человека это обмен — он отдал TAL и получил
+ * TAL, — а в парах его нет вовсе, потому что это расчёт заявки, а не сделка в
+ * книге. Доллар переносов приходит от службы готовым, и у числа остаётся один
+ * автор. Касается только монеты из `CROSS_TRANSFER_TICKERS`; у остальных объём
+ * ровно тот же, что был.
  */
 
 import {
@@ -36,6 +43,7 @@ import {
   type DexVolumeCache,
 } from "@/lib/coin-card-dex-volume";
 import { countActive } from "@/lib/dex-pair-activity";
+import { hasCrossTransfers, readCoinTransfers } from "@/lib/dex-transfers";
 
 /** Адрес сайта: и обмен, и служба заявок стоят за ним же. */
 export const DEX_ORIGIN = process.env.PUBLIC_ORIGIN ?? "https://trientes.org";
@@ -224,6 +232,16 @@ export type DexMarketStats = {
   /** Запросов ряда ушло к службе и сколько пар карты считаются активными. */
   volumeReads: number;
   volumeActive: number;
+  /**
+   * Переносы монеты между её сетями, вошедшие в объём: сумма в монете, их
+   * доллар и число карточек, у которых они учтены. Молчать о них нельзя — иначе
+   * по логу не отличить «переносов не было» от «ряд переносов не прочитался».
+   */
+  transferCoin: number;
+  transferUsd: number;
+  transferCards: number;
+  /** Карточек, у которых переносы положены, а ряд не прочитался. */
+  transferFailed: number;
 };
 
 /**
@@ -291,6 +309,9 @@ async function markOwnDexClosed(args: {
     data: {
       priceUsd: null,
       volumeUsd24h: null,
+      // Подсказка о переносах уходит вместе с числом, которое она объясняла:
+      // «вкл. переносы» под пустым объёмом не значит ничего.
+      transferCoin24h: null,
       change24h: null,
       isOutlier: false,
       confirmedAt: null,
@@ -331,6 +352,10 @@ export async function syncOwnDexMarkets(args: {
     volumeSkipped: 0,
     volumeReads: 0,
     volumeActive: 0,
+    transferCoin: 0,
+    transferUsd: 0,
+    transferCards: 0,
+    transferFailed: 0,
   };
 
   const cards = await prisma.coinCard.findMany({
@@ -384,7 +409,32 @@ export async function syncOwnDexMarkets(args: {
     stats.volumeSkipped += volume.skipped;
     // Неполный обход прежние числа не трогает: заниженная сумма хуже вчерашней
     // верной (то же правило, что у цены в слайсе AB).
-    const volumeUsd24h = volume.complete ? dexVolumeUsd(volume.coinVolume, res.fact.priceUsd) : null;
+    const pairsUsd = volume.complete ? dexVolumeUsd(volume.coinVolume, res.fact.priceUsd) : null;
+    // Переносы монеты между её сетями (TAL ↔ tTAL) — обмен, которого нет ни в
+    // одной паре: в свечах его не видно вовсе. Спрашиваем их у той монеты, у
+    // которой они бывают, и только когда есть к чему прибавлять — объём пар в
+    // долларах. Его нет (обход неполон или у монеты нет стейбловой пары) —
+    // переносы не читаем: число, собранное из одного слагаемого, выдавало бы
+    // часть за целое.
+    const wantsTransfers = pairsUsd != null && hasCrossTransfers(card.symbol);
+    const transfers = wantsTransfers
+      ? await readCoinTransfers({ symbol: card.symbol, fetchImpl, origin: DEX_ORIGIN, now })
+      : null;
+    if (wantsTransfers) {
+      if (transfers) {
+        stats.transferCards++;
+        stats.transferCoin += transfers.coin;
+        stats.transferUsd += transfers.usd;
+      } else {
+        // Ряд переносов не прочитался: объём остаётся без них и без подсказки,
+        // но в логе это видно числом, а не тишиной.
+        stats.transferFailed++;
+      }
+    }
+    const volumeUsd24h = pairsUsd == null ? null : pairsUsd + (transfers?.usd ?? 0);
+    // Подсказка — только когда переносы были и учтены. Ноль переносов тоже
+    // проверенное утверждение, но говорить о нём у числа нечего.
+    const transferCoin24h = transfers && transfers.coin > 0 ? transfers.coin : null;
     if (volume.complete) {
       stats.volumePairs += volume.pairs.length;
       stats.volumeTraded += volume.traded;
@@ -410,8 +460,10 @@ export async function syncOwnDexMarkets(args: {
       checkError: null,
     };
     // Объём — отдельный факт и отдельное чтение: сорвалось оно — остаётся
-    // прежнее число, а не ноль и не пустота.
-    const withVolume = volumeUsd24h == null ? data : { ...data, volumeUsd24h };
+    // прежнее число, а не ноль и не пустота. Подсказка о переносах пишется тем
+    // же разом: число и его объяснение обязаны быть из одного прогона.
+    const withVolume =
+      volumeUsd24h == null ? data : { ...data, volumeUsd24h, transferCoin24h };
     if (existing) {
       await prisma.coinCardMarket.update({ where: { id: existing.id }, data: withVolume });
     } else {

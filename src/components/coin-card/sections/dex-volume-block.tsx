@@ -39,10 +39,17 @@ export async function DexVolumeBlock({
    * факт — одно место»).
    */
   rowHasPrice = true,
+  /**
+   * Вошли ли в объём строки рынка переносы монеты между её сетями (слайс FS).
+   * Тогда суммы здесь и там **не равны**, и подпись «та же сумма» становится
+   * неправдой — а подпись-ложь хуже её отсутствия (правило AI).
+   */
+  rowHasTransfers = false,
 }: {
   rows: DexVolumeRow[];
   symbol: string;
   rowHasPrice?: boolean;
+  rowHasTransfers?: boolean;
 }) {
   const t = await getTranslations("coinCard.dexVolume");
   if (rows.length === 0) return null;
@@ -101,7 +108,11 @@ export async function DexVolumeBlock({
           {/* Строка рынка выше несёт ту же сумму, а пара в ней — та, по которой у
               нас цена: без этой оговорки число в таблице читалось бы как объём
               одной пары. */}
-          {rowHasPrice && <p className="text-[11px] text-muted mt-1">{t("rowNote")}</p>}
+          {rowHasPrice && (
+            <p className="text-[11px] text-muted mt-1">
+              {rowHasTransfers ? t("rowNoteTransfers") : t("rowNote")}
+            </p>
+          )}
 
           {traded.length > 0 && (
             <ul className="mt-3 divide-y divide-hairline border-t border-hairline">

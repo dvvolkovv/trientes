@@ -3138,6 +3138,7 @@
       "confirmed": "확인됨",
       "change24h": "24시간",
       "volume24h": "24시간 거래대금",
+      "transfersIncluded": "교차 네트워크 전송 포함: {amount} {ticker}",
       "outlier": "지수 미반영",
       "outlierHint": "거래량 가중 중앙값에서 너무 멀어 표시만 하고 계산에는 넣지 않았습니다",
       "error": {
@@ -3152,8 +3153,8 @@
         "asset_closed": "여기서는 거래가 중단됨"
       },
       "otc": "OTC",
-      "otcHint": "Over-the-counter: the funds are exchanged directly with the provider, outside the order book.",
-      "confirmedByOperator": "confirmed by operator"
+      "otcHint": "장외거래: 주문서 외부에서 공급자와 직접 자금을 교환합니다.",
+      "confirmedByOperator": "운영자 확인됨"
     },
     "chainTurnover": {
       "title": "자체 네트워크에서의 코인 회전량, 24시간",
@@ -3169,6 +3170,7 @@
       "pairs": "거래 발생 페어: {total}개 중 {traded}개",
       "clientTrades": "이 코인의 모든 페어에서 합산된 고객 거래",
       "rowNote": "위의 Trientes DEX 행에는 동일한 합계가 표시됩니다 — 거기에 표시된 거래쌍이 우리 가격의 기준입니다.",
+      "rowNoteTransfers": "위의 Trientes DEX 행에는 이 합계가 코인의 네트워크 간 전송량과 함께 포함됩니다.",
       "none": "지난 24시간 동안 거래 없음",
       "via": "{coin}을 통해",
       "quiet": "지난 24시간 동안 거래가 없는 페어: {count}",

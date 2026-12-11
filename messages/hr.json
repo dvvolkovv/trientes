@@ -3138,6 +3138,7 @@
       "confirmed": "potvrđeno",
       "change24h": "24 h",
       "volume24h": "24h volumen",
+      "transfersIncluded": "uklj. prijenose između mreža: {amount} {ticker}",
       "outlier": "nije u indeksu",
       "outlierHint": "Cijena je predaleko od volumenski ponderirane medijane — tržište je prikazano, ali je isključeno iz izračuna",
       "error": {
@@ -3152,8 +3153,8 @@
         "asset_closed": "trgovanje je ovdje zatvoreno"
       },
       "otc": "OTC",
-      "otcHint": "Over-the-counter: the funds are exchanged directly with the provider, outside the order book.",
-      "confirmedByOperator": "confirmed by operator"
+      "otcHint": "Izvanburzovno: sredstva se razmjenjuju izravno s pružateljem, izvan knjige naloga.",
+      "confirmedByOperator": "potvrdio operater"
     },
     "chainTurnover": {
       "title": "Promet kovanice na vlastitoj mreži, 24 h",
@@ -3169,6 +3170,7 @@
       "pairs": "Parovi s trgovanjima: {traded} od {total}",
       "clientTrades": "trgovanja klijenata, zbrojeno preko svakog para ove kovanice",
       "rowNote": "Redak za Trientes DEX iznad sadrži isti zbroj — par prikazan tamo jest onaj iz kojeg dolazi naša cijena.",
+      "rowNoteTransfers": "Redak Trientes DEX-a iznad uključuje ovaj zbroj zajedno s prijenosima kovanice između njezinih mreža.",
       "none": "nema trgovanja u posljednja 24 sata",
       "via": "putem {coin}",
       "quiet": "Parovi bez trgovanja u posljednja 24 sata: {count}",

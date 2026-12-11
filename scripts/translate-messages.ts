@@ -56,6 +56,11 @@ const LANGUAGE_NAMES: Record<string, string> = {
 const GLOSSARY: Record<string, string> = {
   ru: [
     "Trientes — brand name, never translate.",
+    // Слайс FS: обмен монеты между её сетями (TAL ↔ tTAL) по-русски «перенос
+    // между сетями» — «трансфер» калька, а «перевод» занят переводами в самой
+    // сети Taler (следующий слайс), и одно слово на две вещи — болезнь BQ.
+    "cross-network transfer → перенос между сетями, never «трансфер»",
+    "transfer (inside the Taler network) → перевод; transfer count → число переводов",
     // Слайс FG (выгрузка и удаление): «export» здесь не «экспорт» — так в проекте
     // зовётся вывоз номенклатуры (DU) и отчётов (CL); о своих данных по-русски
     // говорят «выгрузка». «Account» — учётная запись, never «аккаунт»/«профиль»:

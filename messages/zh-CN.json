@@ -3138,6 +3138,7 @@
       "confirmed": "已确认",
       "change24h": "24 小时",
       "volume24h": "24 小时成交额",
+      "transfersIncluded": "含跨网络转账：{amount} {ticker}",
       "outlier": "未计入指数",
       "outlierHint": "价格与成交量加权中位数相差过大——仍然展示，但不参与计算",
       "error": {
@@ -3152,8 +3153,8 @@
         "asset_closed": "此处已关闭交易"
       },
       "otc": "OTC",
-      "otcHint": "Over-the-counter: the funds are exchanged directly with the provider, outside the order book.",
-      "confirmedByOperator": "confirmed by operator"
+      "otcHint": "场外交易：资金直接与提供方交换，脱离订单簿。",
+      "confirmedByOperator": "运营方已确认"
     },
     "chainTurnover": {
       "title": "币种在其自有链上的周转量，24小时",
@@ -3169,6 +3170,7 @@
       "pairs": "有成交的交易对：{traded}/{total}",
       "clientTrades": "客户端交易，汇总此币的所有交易对",
       "rowNote": "上方的 Trientes DEX 行包含相同的总额——其中显示的交易对是我们价格的来源。",
+      "rowNoteTransfers": "上方的 Trientes DEX 行将此总额与该代币在其网络之间的转账合并统计",
       "none": "过去24小时内无交易",
       "via": "通过{coin}",
       "quiet": "过去24小时无交易的交易对：{count}",

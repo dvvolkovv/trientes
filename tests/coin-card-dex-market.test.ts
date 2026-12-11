@@ -225,6 +225,10 @@ describe("syncOwnDexMarkets", () => {
       volumeSkipped: 0,
       volumeReads: 0,
       volumeActive: 0,
+      transferCoin: 0,
+      transferUsd: 0,
+      transferCards: 0,
+      transferFailed: 0,
     });
     expect(writes).toHaveLength(0);
   });
@@ -253,6 +257,8 @@ describe("syncOwnDexMarkets", () => {
     expect(writes[0].data).toMatchObject({
       priceUsd: null,
       volumeUsd24h: null,
+      // Подсказка о переносах уходит вместе с числом, которое объясняла.
+      transferCoin24h: null,
       confirmedAt: null,
       checkedAt: NOW,
       checkError: "coin_closed",
@@ -413,5 +419,184 @@ describe("суточный объём нашего обмена", () => {
     expect(deletes).toEqual([
       { cardId: "c1", pair: { notIn: ["TAL/USDT", "TAL/DOT", "TRI/TAL"] } },
     ]);
+  });
+});
+
+/**
+ * Переносы монеты между её сетями (слайс FS): обмен TAL ↔ tTAL — расчёт заявки,
+ * которого нет ни в одной паре, и в объёме пар его не видно вовсе. Решение
+ * владельца 11.12.2026 — он входит в «Объём 24 ч» карточки TAL, и только её.
+ */
+describe("переносы между сетями в объёме", () => {
+  const SERIES = (now: Date) => ({
+    "TAL-USDT": CANDLES(now, "TAL/USDT", [0.001, 0.002]),
+  });
+
+  const HOUR = 3_600_000;
+  const hourStart = (now: Date) => Math.floor(now.getTime() / HOUR) * HOUR;
+  const at = (now: Date, hoursAgo: number) => Math.floor((hourStart(now) - hoursAgo * HOUR) / 1000);
+
+  /** Ответ службы заявок по переносам, свежий на текущий час. */
+  const transfersBody = (
+    now: Date,
+    rows: Array<{ t: number; count: number; amount: number; usd: number | null }>,
+  ) => ({
+    source: "trientes",
+    ticker: "TAL",
+    interval: "1h",
+    fetchedAt: now.getTime(),
+    asOf: { block: 935_670, time: hourStart(now) + 60_000 },
+    ageS: 13,
+    rows,
+  });
+
+  /**
+   * Та же заглушка узла и свечей, плюс ряд переносов. Запрошенные адреса
+   * переносов записываются: «не спрашивали» — такое же утверждение, как
+   * «спросили и не получили», и проверять его надо числом.
+   */
+  function nodeWithTransfers(
+    quotes: string[],
+    series: Record<string, unknown>,
+    transfers: { body?: unknown; status?: number } | null,
+    seen: string[],
+  ): FetchLike {
+    const base = nodeOf(quotes, series);
+    return async (url, init) => {
+      const path = String(url);
+      if (!init?.body && path.includes("/exchange-api/transfers/")) {
+        seen.push(path);
+        if (!transfers || transfers.status) {
+          return new Response(JSON.stringify({ error: "transfers_unavailable" }), {
+            status: transfers?.status ?? 503,
+          });
+        }
+        return new Response(JSON.stringify(transfers.body), { status: 200 });
+      }
+      return base(url, init);
+    };
+  }
+
+  const pairsUsd = 0.003 * 11_929.6719;
+
+  // Пункт 1 раздела 5: объём = пары + доллары переносов, у числа — подсказка.
+  it("доллары переносов прибавляются к объёму пар, а монеты идут в подсказку", async () => {
+    const seen: string[] = [];
+    const { prisma, writes } = prismaOf([{ id: "c1", symbol: "TAL" }]);
+    const stats = await syncOwnDexMarkets({
+      prisma,
+      fetchImpl: nodeWithTransfers(
+        [QUOTE_OK, QUOTE_OK],
+        SERIES(NOW),
+        {
+          body: transfersBody(NOW, [
+            { t: at(NOW, 5), count: 2, amount: 40, usd: 50.25 },
+            { t: at(NOW, 2), count: 1, amount: 10.5, usd: 0.75 },
+          ]),
+        },
+        seen,
+      ),
+      now: NOW,
+      paceMs: 0,
+    });
+    expect(seen).toEqual(["https://trientes.org/exchange-api/transfers/TAL/1h"]);
+    expect(writes[0].data.volumeUsd24h).toBeCloseTo(pairsUsd + 51, 6);
+    expect(writes[0].data.transferCoin24h).toBeCloseTo(50.5, 10);
+    expect(stats.transferCards).toBe(1);
+    expect(stats.transferFailed).toBe(0);
+    expect(stats.transferUsd).toBeCloseTo(51, 6);
+    expect(stats.transferCoin).toBeCloseTo(50.5, 10);
+  });
+
+  // Пункт 3: отказ службы, кривая форма и час без цены — объём без переносов и
+  // без подсказки. Объём пар при этом не прячем: он свой факт.
+  it("отказ службы переносов оставляет объём пар и убирает подсказку", async () => {
+    for (const transfers of [
+      null,
+      { status: 404 },
+      { body: { source: "other" } },
+      {
+        body: transfersBody(NOW, [{ t: at(NOW, 3), count: 1, amount: 5, usd: null }]),
+      },
+    ]) {
+      const seen: string[] = [];
+      const { prisma, writes } = prismaOf([{ id: "c1", symbol: "TAL" }]);
+      const stats = await syncOwnDexMarkets({
+        prisma,
+        fetchImpl: nodeWithTransfers([QUOTE_OK, QUOTE_OK], SERIES(NOW), transfers, seen),
+        now: NOW,
+        paceMs: 0,
+      });
+      expect(seen).toHaveLength(1);
+      expect(writes[0].data.volumeUsd24h).toBeCloseTo(pairsUsd, 6);
+      expect(writes[0].data.transferCoin24h).toBeNull();
+      expect(stats.transferFailed).toBe(1);
+      expect(stats.transferCards).toBe(0);
+    }
+  });
+
+  // Пункт 4: строк в окне нет — переносов не было, прибавлять нечего. Это
+  // проверенный ноль, но говорить о нём у числа нечего.
+  it("пустое окно переносов объём не меняет и подсказки не даёт", async () => {
+    const seen: string[] = [];
+    const { prisma, writes } = prismaOf([{ id: "c1", symbol: "TAL" }]);
+    const stats = await syncOwnDexMarkets({
+      prisma,
+      fetchImpl: nodeWithTransfers(
+        [QUOTE_OK, QUOTE_OK],
+        SERIES(NOW),
+        { body: transfersBody(NOW, [{ t: at(NOW, 30), count: 1, amount: 99, usd: 99 }]) },
+        seen,
+      ),
+      now: NOW,
+      paceMs: 0,
+    });
+    expect(writes[0].data.volumeUsd24h).toBeCloseTo(pairsUsd, 6);
+    expect(writes[0].data.transferCoin24h).toBeNull();
+    expect(stats.transferCards).toBe(1);
+    expect(stats.transferCoin).toBe(0);
+  });
+
+  // Пункт 5: другие монеты — без изменений, и ряд переносов им не спрашивается.
+  it("у чужой монеты переносы не спрашиваются вовсе", async () => {
+    const seen: string[] = [];
+    const { prisma, writes } = prismaOf([{ id: "c2", symbol: "BTC" }]);
+    const stats = await syncOwnDexMarkets({
+      prisma,
+      fetchImpl: nodeWithTransfers(
+        [QUOTE_OK, QUOTE_OK],
+        { "BTC-USDT": CANDLES(NOW, "BTC/USDT", [0.5, 0.25]) },
+        { body: transfersBody(NOW, [{ t: at(NOW, 2), count: 1, amount: 1000, usd: 1000 }]) },
+        seen,
+      ),
+      now: NOW,
+      paceMs: 0,
+    });
+    expect(seen).toEqual([]);
+    expect(stats.transferCards).toBe(0);
+    expect(writes[0].data.volumeUsd24h).toBeCloseTo(0.75 * 11_929.6719, 6);
+    expect(writes[0].data.transferCoin24h).toBeNull();
+  });
+
+  // Нет к чему прибавлять — не спрашиваем: число из одного слагаемого выдавало
+  // бы часть за целое, а неполный обход прежние числа не трогает вовсе.
+  it("неполный обход пар переносы не читает", async () => {
+    const seen: string[] = [];
+    const { prisma, writes } = prismaOf([{ id: "c1", symbol: "TAL" }], "m1");
+    await syncOwnDexMarkets({
+      prisma,
+      fetchImpl: nodeWithTransfers(
+        [QUOTE_OK, QUOTE_OK],
+        SERIES(NOW),
+        { body: transfersBody(NOW, [{ t: at(NOW, 2), count: 1, amount: 10, usd: 10 }]) },
+        seen,
+      ),
+      now: NOW,
+      paceMs: 0,
+      maxReads: 0,
+    });
+    expect(seen).toEqual([]);
+    expect("volumeUsd24h" in writes[0].data).toBe(false);
+    expect("transferCoin24h" in writes[0].data).toBe(false);
   });
 });
