@@ -3152,6 +3152,15 @@
         "asset_closed": "Handel hier geschlossen"
       }
     },
+    "chainTurnover": {
+      "title": "Coin-Umsatz im eigenen Netzwerk, 24h",
+      "what": "Transfers zwischen Konten auf der eigenen Chain des Coins — jede Bewegung des Coins, nicht nur Handel. Transfers: {transfers}.",
+      "window": "Gezählt aus den eigenen Chain-Events der letzten 24 Stunden.",
+      "windowPartial": "Gezählt aus den eigenen Chain-Events. Der Node speichert Events etwa 100 Minuten, daher hören wir kontinuierlich zu — bisher seit {from}; ein vollständiges 24-Stunden-Fenster füllt sich später.",
+      "missed": "Blöcke, die wir nicht lesen konnten: {count}. Deren Bewegungen sind in dieser Zahl nicht enthalten.",
+      "rateNote": "Zweifach umgerechnet: Coin zu Dollar nach unserem Preisindex, Dollar zu den anderen Währungen zu heutigen Kursen.",
+      "readAt": "gelesen {at}"
+    },
     "dexVolume": {
       "title": "24h-Volumen auf unserer Börse",
       "declaredUpdated": "Aktualisiert alle 24 Stunden, über alle Währungen hinweg, in die dieser Coin getauscht wird.",

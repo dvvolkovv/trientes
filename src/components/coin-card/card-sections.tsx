@@ -3,6 +3,7 @@ import { declaredProviderView, declaredVolumeView } from "@/lib/coin-card-declar
 import { ContractsSection } from "./sections/contracts-section";
 import { TokenomicsSection } from "./sections/tokenomics-section";
 import { MarketsSection } from "./sections/markets-section";
+import { ChainTurnoverSection } from "./sections/chain-turnover-section";
 import { AcceptanceSection } from "./sections/acceptance-section";
 import { LegalSection } from "./sections/legal-section";
 import { SecuritySection } from "./sections/security-section";
@@ -64,6 +65,13 @@ export function CoinCardSections({
         symbol={card.symbol}
         declaredVolume={declaredVolumeView(card.declaredVolume, card.declaredVolumeAt)}
         declaredProvider={declaredProviderView(card.declaredVolumeProvider)}
+      />
+      {/* Оборот в сети стоит рядом с объёмом обмена и подписан своими словами:
+          это всё движение монеты между счетами, а не торги одной площадки. */}
+      <ChainTurnoverSection
+        chainKey={card.nativeChain}
+        symbol={card.symbol}
+        priceUsd={priceUsd}
       />
       <AcceptanceSection
         cardId={card.id}

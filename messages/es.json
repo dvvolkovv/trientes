@@ -3152,6 +3152,15 @@
         "asset_closed": "trading cerrado aquí"
       }
     },
+    "chainTurnover": {
+      "title": "Movimiento de la moneda en su propia red, 24 h",
+      "what": "Transferencias entre cuentas en la propia cadena de la moneda — cada movimiento de la moneda, no solo el trading. Transferencias: {transfers}.",
+      "window": "Contado a partir de los eventos propios de la cadena durante las últimas 24 horas.",
+      "windowPartial": "Contado a partir de los eventos propios de la cadena. El nodo conserva eventos durante unos 100 minutos, así que escuchamos de forma continua — por ahora desde {from}; una ventana completa de 24 horas se completa más tarde.",
+      "missed": "Bloques que no pudimos leer: {count}. Su movimiento no está en esta cifra.",
+      "rateNote": "Convertido dos veces: de la moneda a dólares según nuestro índice de precios, y de dólares a las demás monedas a los tipos de hoy.",
+      "readAt": "leído {at}"
+    },
     "dexVolume": {
       "title": "Volumen de 24h en nuestro exchange",
       "declaredUpdated": "Actualizado cada 24 horas, en todas las divisas a las que se intercambia esta moneda.",

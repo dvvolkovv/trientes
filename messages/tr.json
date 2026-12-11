@@ -3152,6 +3152,15 @@
         "asset_closed": "burada alım satım kapalı"
       }
     },
+    "chainTurnover": {
+      "title": "Kendi ağındaki coin cirosu, 24s",
+      "what": "Coin'in kendi zincirinde hesaplar arası transferler — yalnızca alım satım değil, coin'in her hareketi. Transferler: {transfers}.",
+      "window": "Son 24 saat için zincirin kendi olaylarına göre hesaplandı.",
+      "windowPartial": "Zincirin kendi olaylarına göre hesaplandı. Düğüm olayları yaklaşık 100 dakika saklıyor, bu yüzden sürekli dinliyoruz — şu ana kadar {from} itibarıyla; tam 24 saatlik pencere daha sonra dolar.",
+      "missed": "Okuyamadığımız bloklar: {count}. Onlardaki hareket bu sayıya dahil değil.",
+      "rateNote": "İki kez dönüştürüldü: coin fiyat endeksimize göre dolara, dolar da bugünkü kurlarla diğer para birimlerine.",
+      "readAt": "okundu {at}"
+    },
     "dexVolume": {
       "title": "Borsamızda 24 saatlik hacim",
       "declaredUpdated": "Her 24 saatte bir, bu coin'in takas edildiği tüm para birimleri genelinde güncellenir.",

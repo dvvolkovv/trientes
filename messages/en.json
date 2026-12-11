@@ -3152,6 +3152,15 @@
         "asset_closed": "trading closed here"
       }
     },
+    "chainTurnover": {
+      "title": "Coin turnover on its own network, 24h",
+      "what": "Transfers between accounts on the coin's own chain — every movement of the coin, not just trading. Transfers: {transfers}.",
+      "window": "Counted from the chain's own events over the last 24 hours.",
+      "windowPartial": "Counted from the chain's own events. The node keeps events for about 100 minutes, so we listen continuously — so far since {from}; a full 24-hour window fills up later.",
+      "missed": "Blocks we could not read: {count}. Their movement is not in this figure.",
+      "rateNote": "Converted twice: coin to dollars at our price index, dollars to the other currencies at today's rates.",
+      "readAt": "read {at}"
+    },
     "dexVolume": {
       "title": "24h volume on our exchange",
       "declaredUpdated": "Updated every 24 hours, across every currency this coin is exchanged into.",

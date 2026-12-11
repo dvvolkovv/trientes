@@ -10,6 +10,7 @@ import { fetchFearGreed } from "../src/lib/fear-greed";
 import { fetchMarkets } from "../src/lib/markets";
 import { syncPrices, syncGlobal, syncExchangeRates, syncCoinMetadata, syncExchanges, syncAdminAddedPrices, syncCardedCoinPrices, staleCardedIds, syncNews, syncFearGreed, syncMarkets, syncCoinPaprikaExchanges, syncCoinloreExchanges } from "../src/lib/sync/orchestrator";
 import { syncCgExchangeDetails } from "../src/lib/sync/cg-exchange-details";
+import { runChainTurnover } from "../src/lib/sync/chain-turnover-run";
 import { fetchCoinPaprikaExchanges, fetchCoinPaprikaExchangeDetail } from "../src/lib/coinpaprika";
 import { fetchCoinloreExchanges, fetchCoinlorePairs } from "../src/lib/coinlore";
 import { CpHttpError, CpQuotaBlockedError } from "../src/lib/coinpaprika-http";
@@ -276,6 +277,22 @@ async function runCgExchangeDetails() {
     );
   } catch (err) {
     console.error("[worker] cg-exchange-details failed", err);
+  }
+}
+
+async function runChainTurnoverSync() {
+  const t0 = Date.now();
+  try {
+    const stats = await runChainTurnover();
+    for (const s of stats) {
+      console.log(
+        `[worker] chain-turnover ${s.chain}: ${s.blocks} blocks, ${s.transfers} transfers, ` +
+          `${s.coinVolume}${s.missed ? `, missed ${s.missed}` : ""}` +
+          `${s.error ? `, error ${s.error}` : ""} in ${Date.now() - t0}ms`,
+      );
+    }
+  } catch (e) {
+    console.error("[worker] chain-turnover failed", e);
   }
 }
 
@@ -1055,6 +1072,9 @@ async function main() {
   // Пары бирж от Coinlore — в 02:15, перед синком BTC Map (02:40) и вдали от
   // часового обхода CoinPaprika (:25). Служба бесплатна, но ходить к ней чаще
   // незачем: число пар и состав пар меняются медленнее суток.
+  // Оборот в сети: узел помнит события около ста минут, поэтому слушаем
+  // чаще, чем он забывает, — иначе в сутках появятся дыры.
+  cron.schedule("*/10 * * * *", () => void runChainTurnoverSync());
   cron.schedule("15 2 * * *", () => void runCoinloreSync());
 
   // Подробности бирж у CoinGecko — в :55, вдали от списка бирж (:5, :35) и от

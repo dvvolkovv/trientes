@@ -3152,6 +3152,15 @@
         "asset_closed": "obchodovanie je tu pozastavené"
       }
     },
+    "chainTurnover": {
+      "title": "Obrat mince v jej vlastnej sieti, 24h",
+      "what": "Prevody medzi účtami na vlastnom blockchaine mince — každý pohyb mince, nielen obchodovanie. Prevody: {transfers}.",
+      "window": "Počítané z udalostí vlastného blockchainu za posledných 24 hodín.",
+      "windowPartial": "Počítané z udalostí vlastného blockchainu. Uzol uchováva udalosti asi 100 minút, preto počúvame nepretržite — zatiaľ od {from}; celé 24-hodinové okno sa doplní neskôr.",
+      "missed": "Bloky, ktoré sme nemohli prečítať: {count}. Ich pohyb nie je v tomto údaji.",
+      "rateNote": "Prepočítané dvakrát: minca na doláre podľa nášho cenového indexu, doláre na ostatné meny dnešnými kurzmi.",
+      "readAt": "prečítané {at}"
+    },
     "dexVolume": {
       "title": "24h objem na našej burze",
       "declaredUpdated": "Aktualizované každých 24 hodín, naprieč všetkými menami, za ktoré sa táto minca vymieňa.",
@@ -4717,7 +4726,7 @@
       "empty": "Toto ešte nikto nepredáva. Ak áno, zverejnite svoju cenu zo svojho firemného profilu",
       "inStock": "Skladom",
       "outOfStock": "Momentálne nie je na sklade",
-      "cashback": "cashback {percent}%",
+      "cashback": "cashback {percent} %",
       "toShop": "Do obchodu",
       "whereExactly": "kde presne",
       "openMap": "Otvoriť na mape",

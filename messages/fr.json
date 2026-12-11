@@ -3152,6 +3152,15 @@
         "asset_closed": "négociation fermée ici"
       }
     },
+    "chainTurnover": {
+      "title": "Volume de circulation sur son propre réseau, 24 h",
+      "what": "Transferts entre comptes sur la propre chaîne de la pièce — chaque mouvement de la pièce, pas seulement les échanges. Transferts : {transfers}.",
+      "window": "Compté à partir des événements propres de la chaîne au cours des 24 dernières heures.",
+      "windowPartial": "Compté à partir des événements propres de la chaîne. Le nœud conserve les événements pendant environ 100 minutes, donc nous écoutons en continu — pour l'instant depuis {from} ; une fenêtre complète de 24 heures se remplira plus tard.",
+      "missed": "Blocs que nous n'avons pas pu lire : {count}. Leurs mouvements ne sont pas inclus dans ce chiffre.",
+      "rateNote": "Converti deux fois : pièce vers dollars selon notre indice de prix, dollars vers les autres devises aux taux d'aujourd'hui.",
+      "readAt": "lu {at}"
+    },
     "dexVolume": {
       "title": "Volume sur 24 h sur notre plateforme d'échange",
       "declaredUpdated": "Mis à jour toutes les 24 heures, pour toutes les devises dans lesquelles cette pièce est échangée.",

@@ -3152,6 +3152,15 @@
         "asset_closed": "trgovanje je ovdje zatvoreno"
       }
     },
+    "chainTurnover": {
+      "title": "Promet kovanice na vlastitoj mreži, 24 h",
+      "what": "Prijenosi između računa na vlastitom lancu kovanice — svako kretanje kovanice, ne samo trgovanje. Prijenosi: {transfers}.",
+      "window": "Broji se iz vlastitih događaja lanca tijekom posljednja 24 sata.",
+      "windowPartial": "Broji se iz vlastitih događaja lanca. Čvor čuva događaje oko 100 minuta, pa kontinuirano slušamo — zasad od {from}; cijeli prozor od 24 sata popunjava se kasnije.",
+      "missed": "Blokovi koje nismo mogli pročitati: {count}. Njihovo kretanje nije u ovoj brojci.",
+      "rateNote": "Dvaput preračunato: kovanica u dolare po našem cjenovnom indeksu, dolari u ostale valute po današnjim tečajevima.",
+      "readAt": "pročitano {at}"
+    },
     "dexVolume": {
       "title": "24h volumen na našoj burzi",
       "declaredUpdated": "Ažurira se svakih 24 sata, za sve valute u koje se ova kovanica mijenja.",
