@@ -22,6 +22,7 @@
 import {
   readPairPrice,
   readSwapRegistry,
+  tickerOpen,
   type DexReadError,
   type DexRegistry,
   type FetchLike,
@@ -48,6 +49,19 @@ export const OWN_DEX_NAME = "Trientes DEX";
 export const OWN_DEX_CHAIN = "trientes";
 /** Старше этого возраста цена нашего обмена в индекс не идёт. */
 export const OWN_DEX_MAX_AGE_MS = 3 * 60 * 60 * 1000;
+
+/**
+ * Два выключателя обмена, по которым цена монеты перестаёт быть ценой: закрыт
+ * сам актив (тикер) или закрыта монета в её сети. Оба стирают цену строки —
+ * купить настоящую монету нельзя ни при том, ни при другом, — и оба это
+ * состояние обмена, а не сбой нашего чтения.
+ */
+export const CLOSED_CODES = ["asset_closed", "coin_closed"] as const;
+export type ClosedCode = (typeof CLOSED_CODES)[number];
+
+export function isClosedCode(code: DexReadError): code is ClosedCode {
+  return (CLOSED_CODES as readonly string[]).includes(code);
+}
 
 export function isOwnDexMarket(m: { kind: string; exchangeName: string }): boolean {
   return m.kind.toUpperCase() === "DEX" && m.exchangeName === OWN_DEX_NAME;
@@ -124,8 +138,11 @@ export async function readOwnDexMarket(
   const symbol = card.symbol.trim().toUpperCase();
   const listed = registry.coins.find((c) => c.symbol === symbol);
   if (!listed) return { fact: null, error: "pair_not_found" };
-  // Монета есть, но торговля закрыта — свой код: цену по ней больше никто не
-  // подтверждает, и молчать об этом нельзя (разбор `coin_closed`).
+  // Монета есть, но обмен её выключил — свой код: цену по ней больше никто не
+  // подтверждает, и молчать об этом нельзя. Выключателей два, и спрашиваем их
+  // в порядке силы: закрытый тикер значит «актив не торгуют вовсе», закрытая
+  // монета — «торгуют, но не её» (разбор `asset_closed` в `trientes-dex.ts`).
+  if (!tickerOpen(registry, listed)) return { fact: null, error: "asset_closed" };
   if (!listed.open) return { fact: null, error: "coin_closed" };
   const coin = listed;
 
@@ -260,8 +277,10 @@ async function markOwnDexClosed(args: {
   prisma: PrismaLike;
   cardId: string;
   now: Date;
+  /** Какой выключатель обмена сработал: `coin_closed` или `asset_closed`. */
+  code: ClosedCode;
 }): Promise<void> {
-  const { prisma, cardId, now } = args;
+  const { prisma, cardId, now, code } = args;
   const existing = await prisma.coinCardMarket.findFirst({
     where: { cardId, kind: "DEX", exchangeName: OWN_DEX_NAME },
     select: { id: true },
@@ -276,7 +295,7 @@ async function markOwnDexClosed(args: {
       isOutlier: false,
       confirmedAt: null,
       checkedAt: now,
-      checkError: "coin_closed",
+      checkError: code,
     },
   });
 }
@@ -335,10 +354,10 @@ export async function syncOwnDexMarkets(args: {
       // подтверждает, поэтому строка остаётся с пометкой и **без цены**. Это
       // исчезнувший рынок, а не недоступная биржа, — то же решение, которым
       // сверка слайса C сохраняет цену только при `exchange_unreachable`.
-      if (res.error === "coin_closed") {
+      if (isClosedCode(res.error)) {
         stats.closed++;
         stats.errors[res.error] = (stats.errors[res.error] ?? 0) + 1;
-        await markOwnDexClosed({ prisma, cardId: card.id, now });
+        await markOwnDexClosed({ prisma, cardId: card.id, now, code: res.error });
         continue;
       }
       // Нет пары — это не сбой карточки, а норма: таких карточек большинство.

@@ -3148,7 +3148,8 @@
         "no_usd_route": "esta cotización no se puede llevar a dólares",
         "exchange_unreachable": "el exchange no respondió, lo repetiremos",
         "exchange_error": "el exchange respondió algo ilegible, lo repetiremos",
-        "coin_closed": "el comercio de esta moneda está cerrado aquí"
+        "coin_closed": "depósitos y retiros cerrados aquí",
+        "asset_closed": "trading cerrado aquí"
       }
     },
     "dexVolume": {

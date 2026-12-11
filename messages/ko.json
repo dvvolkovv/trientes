@@ -3148,7 +3148,8 @@
         "no_usd_route": "이 호가는 달러로 환산할 수 없습니다",
         "exchange_unreachable": "거래소에 접속하지 못했습니다. 다시 시도합니다",
         "exchange_error": "거래소 응답을 해석하지 못했습니다. 다시 시도합니다",
-        "coin_closed": "여기에서는 이 코인 거래가 중지되었습니다"
+        "coin_closed": "여기서는 입금 및 출금이 중단됨",
+        "asset_closed": "여기서는 거래가 중단됨"
       }
     },
     "dexVolume": {

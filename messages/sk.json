@@ -3148,7 +3148,8 @@
         "no_usd_route": "túto kotáciu nemožno previesť na dolár",
         "exchange_unreachable": "burza bola nedostupná, skúsime znova",
         "exchange_error": "burza vrátila nečitateľnú odpoveď, skúsime znova",
-        "coin_closed": "obchodovanie s touto mincou je tu uzavreté"
+        "coin_closed": "vklady a výbery sú tu pozastavené",
+        "asset_closed": "obchodovanie je tu pozastavené"
       }
     },
     "dexVolume": {

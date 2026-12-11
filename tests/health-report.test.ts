@@ -107,6 +107,26 @@ describe("renderHealthReport", () => {
     expect(text).not.toContain("цены монет");
   });
 
+  // Отчёт обязан называть, каким выключателем монета выключена: «актив не
+  // торгуют» и «монету не вводят и не выводят» — разные беды с разной ценой
+  // (разбор 11 декабря), а код на экране не читается (правило журналов).
+  it("выключенные обменом монеты названы словами, а не кодом", () => {
+    const text = renderHealthReport(
+      facts({
+        cards: {
+          ...facts().cards,
+          ownDexClosed: [
+            { symbol: "TAL", code: "coin_closed" },
+            { symbol: "EURE", code: "asset_closed" },
+          ],
+        },
+      }),
+    );
+    expect(text).toContain("TAL — закрыт ввод и вывод в её сети");
+    expect(text).toContain("EURE — актив закрыт, не торгуют вовсе");
+    expect(text).not.toContain("coin_closed");
+  });
+
   it("все прогоны свежие — одна строка вместо списка", () => {
     const text = renderHealthReport(facts({ probes: [probe("цены монет", NOW, 40, NOW)] }));
     expect(text).toContain("Прогоны: все 1 свежие.");

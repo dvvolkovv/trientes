@@ -3148,7 +3148,8 @@
         "no_usd_route": "ovu kotaciju nije moguće usmjeriti prema dolaru",
         "exchange_unreachable": "burza nije bila dostupna, pokušat ćemo ponovno",
         "exchange_error": "burza je vratila nešto nečitljivo, pokušat ćemo ponovno",
-        "coin_closed": "trgovanje ovom kovanicom je ovdje zatvoreno"
+        "coin_closed": "depoziti i isplate su ovdje zatvoreni",
+        "asset_closed": "trgovanje je ovdje zatvoreno"
       }
     },
     "dexVolume": {

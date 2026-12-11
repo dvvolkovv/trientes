@@ -3148,7 +3148,8 @@
         "no_usd_route": "bu kotasyon dolara çevrilemiyor",
         "exchange_unreachable": "borsaya ulaşılamadı, yeniden denenecek",
         "exchange_error": "borsa anlaşılmaz yanıt verdi, yeniden denenecek",
-        "coin_closed": "bu coin için alım satım burada kapalı"
+        "coin_closed": "burada yatırma ve ödeme işlemleri kapalı",
+        "asset_closed": "burada alım satım kapalı"
       }
     },
     "dexVolume": {

@@ -3148,7 +3148,8 @@
         "no_usd_route": "cette cotation ne peut pas être ramenée au dollar",
         "exchange_unreachable": "la plateforme était injoignable, nous réessaierons",
         "exchange_error": "la plateforme a répondu de façon illisible, nous réessaierons",
-        "coin_closed": "les échanges sur cette pièce sont fermés ici"
+        "coin_closed": "dépôts et retraits fermés ici",
+        "asset_closed": "négociation fermée ici"
       }
     },
     "dexVolume": {

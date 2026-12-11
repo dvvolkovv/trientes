@@ -3148,7 +3148,8 @@
         "no_usd_route": "この建値をドルに換算できません",
         "exchange_unreachable": "取引所に接続できませんでした。再試行します",
         "exchange_error": "取引所の応答を解釈できませんでした。再試行します",
-        "coin_closed": "このコインの取引はここでは停止されています"
+        "coin_closed": "ここでは入金と出金が停止されています",
+        "asset_closed": "ここでは取引が停止されています"
       }
     },
     "dexVolume": {

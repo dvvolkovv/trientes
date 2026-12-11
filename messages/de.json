@@ -3148,7 +3148,8 @@
         "no_usd_route": "diese Notierung lässt sich nicht in Dollar umrechnen",
         "exchange_unreachable": "die Börse war nicht erreichbar, wir versuchen es erneut",
         "exchange_error": "die Börse antwortete unverständlich, wir versuchen es erneut",
-        "coin_closed": "Der Handel mit diesem Coin ist hier geschlossen"
+        "coin_closed": "Einzahlungen und Auszahlungen hier geschlossen",
+        "asset_closed": "Handel hier geschlossen"
       }
     },
     "dexVolume": {

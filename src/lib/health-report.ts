@@ -16,7 +16,7 @@ import type { PrismaClient } from "@prisma/client";
 import type Redis from "ioredis";
 import { KEYS, TTL } from "@/lib/sync/keys";
 import { RUN_COINPAPRIKA, quotaBlocked, readRunState } from "@/lib/sync/run-state";
-import { OWN_DEX_NAME } from "@/lib/coin-card-dex-market";
+import { CLOSED_CODES, OWN_DEX_NAME } from "@/lib/coin-card-dex-market";
 import { stalestQuote, type MarketQuote } from "@/lib/markets";
 import { QUOTA_SERVICES, budgetVerdict, type BudgetVerdict } from "@/lib/quota/budget";
 import { readSpend } from "@/lib/quota/ledger";
@@ -78,11 +78,14 @@ export interface CardsHealth {
   /** Карточки, где сеть расходится с заявленным. */
   mismatched: number;
   /**
-   * Монеты, по которым наш обмен закрыл торговлю (`coin_closed`, слайс FM).
-   * Строка рынка такой карточки остаётся без цены, и это состояние обмена, а
-   * не сбой прогона: сам прогон при нём свеж, и по свежести его не поймать.
+   * Монеты, которые наш обмен выключил, и каким из двух выключателей
+   * (`asset_closed` — закрыт сам актив, `coin_closed` — закрыта монета в её
+   * сети). Строка рынка такой карточки остаётся без цены, и это состояние
+   * обмена, а не сбой прогона: сам прогон при нём свеж, и по свежести его не
+   * поймать. Код называется в отчёте: «актив не торгуют» и «монету не вводят и
+   * не выводят» — разные беды с разной ценой (разбор 11 декабря).
    */
-  ownDexClosed: string[];
+  ownDexClosed: { symbol: string; code: string }[];
 }
 
 /**
@@ -267,6 +270,17 @@ export function renderQuotaSection(rows: QuotaRow[]): string[] {
  * Отчёт одним сообщением Telegram: сначала то, что требует человека, потом ровные
  * строки. Молчание — хорошая новость: у прогона, который успел, строки нет.
  */
+/**
+ * Чем именно обмен выключил монету — словами, а не кодом: строка отчёта должна
+ * читаться рассказом (правило журналов проекта). Незнакомый код показываем как
+ * есть: отчёт старого вида обязан остаться читаемым.
+ */
+function closedWhat(code: string): string {
+  if (code === "asset_closed") return "актив закрыт, не торгуют вовсе";
+  if (code === "coin_closed") return "закрыт ввод и вывод в её сети";
+  return code;
+}
+
 export function renderHealthReport(f: HealthFacts): string {
   const out: string[] = [];
   const date = f.at.toISOString().slice(0, 16).replace("T", " ");
@@ -309,7 +323,11 @@ export function renderHealthReport(f: HealthFacts): string {
   // Закрытая торговля — громко и по именам: «монета закрыта» без имени не
   // говорит, чью карточку смотреть (правило AA про безымянную ветхую строку).
   if (c.ownDexClosed.length)
-    cardLines.push(`Наш обмен закрыл торговлю: ${c.ownDexClosed.join(", ")} — цены у этих карточек нет.`);
+    cardLines.push(
+      `Наш обмен выключил монеты (цены у этих карточек нет): ${c.ownDexClosed
+        .map((x) => `${x.symbol} — ${closedWhat(x.code)}`)
+        .join("; ")}.`,
+    );
   out.push("", ...cardLines);
 
   if (f.log) {
@@ -528,10 +546,10 @@ export async function collectHealth(deps: HealthDeps): Promise<HealthFacts> {
     // Закрытая торговля на своём обмене: читается по самой строке рынка, а не
     // по свежести прогона — прогон при этом ходит и отвечает исправно.
     prisma.coinCardMarket.findMany({
-      where: { kind: "DEX", exchangeName: OWN_DEX_NAME, checkError: "coin_closed" },
-      select: { card: { select: { symbol: true } } },
+      where: { kind: "DEX", exchangeName: OWN_DEX_NAME, checkError: { in: [...CLOSED_CODES] } },
+      select: { checkError: true, card: { select: { symbol: true } } },
       take: 20,
-    }) as never as Promise<{ card: { symbol: string } }[]>,
+    }) as never as Promise<{ checkError: string | null; card: { symbol: string } }[]>,
   ]);
 
   let log: LogSummary | null = null;
@@ -564,7 +582,7 @@ export async function collectHealth(deps: HealthDeps): Promise<HealthFacts> {
       factsStale,
       supplyErrors: count(supplyErr.map((r) => ({ _count: r._count, key: r.checkError }))),
       mismatched,
-      ownDexClosed: ownDexClosedRows.map((r) => r.card.symbol),
+      ownDexClosed: ownDexClosedRows.map((r) => ({ symbol: r.card.symbol, code: r.checkError ?? "" })),
     },
     queue: { cards: pendingCards, points: pendingPoints },
     log,

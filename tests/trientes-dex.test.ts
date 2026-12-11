@@ -11,13 +11,16 @@ import {
 import {
   COINS,
   COINS_V2,
+  COINS_V3_CLOSED,
   PAIRS,
+  PAIRS_V3_CLOSED,
   QUOTE_OK,
   QUOTE_OK_V3,
   QUOTE_OK_V3_BUY,
   QUOTE_REFUSED,
   TICKERS,
   TICKERS_V2,
+  TICKERS_V3_CLOSED,
 } from "./fixtures/trientes-dex";
 
 describe("decodeTickers", () => {
@@ -175,6 +178,27 @@ describe("readPairPrice", () => {
     expect(await readPairPrice(closed, "TAL", "USDT", node.fetch)).toEqual({ error: "coin_closed" });
     expect(await readPairPrice(closed, "ZZZ", "USDT", node.fetch)).toEqual({
       error: "pair_not_found",
+    });
+    expect(node.quoteCalls()).toBe(0);
+  });
+
+  // Два выключателя обмена, и живой снимок 10 декабря держит оба состояния
+  // разом: у TAL закрыта монета при открытом тикере (торгуют обёртку в сети
+  // Trientes), у EURE закрыты и тикер, и монета (актив не торгуют вовсе).
+  // Один код на оба говорил бы про TAL то, что верно только для EURE.
+  it("закрытый тикер и закрытая монета — разные коды", async () => {
+    const node = nodeOf([]);
+    const tickers = decodeTickers(TICKERS_V3_CLOSED);
+    const live = {
+      tickers,
+      coins: decodeCoins(COINS_V3_CLOSED, tickers),
+      pairs: decodePairs(PAIRS_V3_CLOSED),
+    };
+    expect(tickers.find((t) => t.symbol === "TAL")?.open).toBe(true);
+    expect(live.coins.find((c) => c.symbol === "TAL")?.open).toBe(false);
+    expect(await readPairPrice(live, "TAL", "USDT", node.fetch)).toEqual({ error: "coin_closed" });
+    expect(await readPairPrice(live, "EURE", "USDT", node.fetch)).toEqual({
+      error: "asset_closed",
     });
     expect(node.quoteCalls()).toBe(0);
   });

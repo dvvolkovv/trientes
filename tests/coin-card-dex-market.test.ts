@@ -167,6 +167,14 @@ describe("readOwnDexMarket", () => {
     expect(r).toEqual({ fact: null, error: "coin_closed" });
   });
 
+  // У TAL закрыта монета при открытом тикере, у EURE закрыт сам тикер: это
+  // разные беды, и разбор 11 декабря показал, что цена у них разная — закрытую
+  // монету обмен продолжает торговать обёрткой, закрытый актив не торгует.
+  it("закрытый тикер отвечает asset_closed, а не coin_closed", async () => {
+    const r = await readOwnDexMarket({ id: "c1", symbol: "EURE" }, closedNode());
+    expect(r).toEqual({ fact: null, error: "asset_closed" });
+  });
+
   // Монета без стейбловой пары с обмена не пропадает: рынок наш и настоящий,
   // а цена в долларах через второе наше же число не считается.
   it("у LTC пары только к BTC и ETH — рынок есть, цены нет", async () => {
@@ -249,6 +257,15 @@ describe("syncOwnDexMarkets", () => {
       checkedAt: NOW,
       checkError: "coin_closed",
     });
+  });
+
+  it("закрытый актив тоже стирает цену, и своим кодом", async () => {
+    const { prisma, writes } = prismaOf([{ id: "c1", symbol: "EURE" }], "m1");
+    const stats = await syncOwnDexMarkets({ prisma, fetchImpl: closedNode(), now: NOW });
+    expect(stats.closed).toBe(1);
+    expect(stats.failed).toBe(0);
+    expect(stats.errors).toEqual({ asset_closed: 1 });
+    expect(writes[0].data).toMatchObject({ priceUsd: null, checkError: "asset_closed" });
   });
 
   it("закрытая монета без строки рынка ничего не заводит", async () => {
