@@ -5,6 +5,10 @@
  * сознательно: мы не умеем ответить тому, чей домен не доказан, а ящик с
  * непрочитанным письмом виден человеку. Прочитанным помечается только то, что
  * мы действительно разобрали.
+ *
+ * Исключение — служебная почта (отчёты DMARC, отбивки, автоответы): за ней нет
+ * человека, она не станет заявкой никогда, а копится и через месяц упирается в
+ * `MAX_FETCH`, вытесняя настоящие письма. Её убираем в архив со своей причиной.
  */
 
 import { acceptInbound, type SkipReason } from "@/lib/claims/inbound";
@@ -47,10 +51,14 @@ export async function runClaimMailboxSweep(): Promise<ClaimSweepStats> {
         handled.push(message.uid);
       } else {
         const reason: SkipReason = outcome.reason;
-        stats.skipped[reason] = (stats.skipped[reason] ?? 0) + 1;
+        // В логе виден вид служебного письма: «ящик копит отчёты DMARC» и
+        // «кто-то бомбит отбивками» — разные беды, и различать их надо глазом.
+        const key = reason === "service_mail" && outcome.service ? `service_${outcome.service}` : reason;
+        stats.skipped[key] = (stats.skipped[key] ?? 0) + 1;
         // Прочитанное ранее письмо помечаем: иначе оно попадало бы в выборку
-        // каждый прогон и вечно считалось бы заново.
-        if (reason === "already_read") handled.push(message.uid);
+        // каждый прогон и вечно считалось бы заново. Служебное — по той же
+        // причине: человека за ним нет, ждать его незачем.
+        if (reason === "already_read" || reason === "service_mail") handled.push(message.uid);
       }
     } catch (err) {
       // Одно негодное письмо не должно ронять весь прогон: остальные ждут

@@ -63,6 +63,7 @@ GET https://trientes.org/api/public/v1/products
 | `category` | catalogue category key |
 | `kind` | `GOODS` \| `DIGITAL` \| `SERVICE` \| `CLASS` \| `BOOKING` \| `PASS` |
 | `format` | `onsite` \| `online` \| `course` — service format |
+| `rubric` | rubric key: a section (all its directions), a direction, or a style |
 | `lang` | the language the passport itself is written in |
 | `priceMax` + `cur` | price ceiling; **without a currency the filter is not applied** (currencies are never added up) |
 | `cashback` | `1` — only offers with a declared cashback rate |
@@ -73,8 +74,9 @@ GET https://trientes.org/api/public/v1/products
 An unusable filter value means «no filter», not an empty list: links get edited by hand,
 and an empty page would read as «there are no such products».
 
-**There is no rubric (class discipline) filter in the API** — only on the site; the answer
-names the rubric as `rubric_id`, so you can filter on it yourself.
+The rubric filter works as it does on the site: a section means "all its directions", a
+direction means itself, a style means passports of that direction carrying the style. The
+answer names the rubric as `rubric_id`.
 
 **Live answer** (10 Dec 2026, `?q=sangita&limit=3`):
 

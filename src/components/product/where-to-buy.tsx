@@ -8,6 +8,7 @@ import { StockLine } from "@/components/product/stock-line";
 import { PriceAsk } from "@/components/product/price-ask";
 import { auth } from "@/auth";
 import { allowsBuyerPrice, canAskPrice } from "@/lib/products/price-modes";
+import { countryLabel } from "@/lib/country-label";
 
 /**
  * «Где взять»: продавцы, их цена, ставка кэшбэка и места, где товар лежит на полке.
@@ -59,21 +60,10 @@ export async function WhereToBuy({
   // только при двух и более: кнопка-одиночка ничего не переключает (правило DY), а
   // названия считает сервер — иначе разметка сервера и браузера расходятся.
   const offered = [...new Set(data.offers.flatMap((o) => o.sellCountries))].sort();
-  const regions = (() => {
-    try {
-      return new Intl.DisplayNames([locale], { type: "region" });
-    } catch {
-      return null;
-    }
-  })();
-  const countryLabel = (code: string) => {
-    try {
-      return regions?.of(code) ?? countryName(code) ?? code;
-    } catch {
-      return countryName(code) ?? code;
-    }
-  };
-  const names = Object.fromEntries(offered.map((c) => [c, countryLabel(c)]));
+  // Имя страны — общей функцией: второй её расчёт рядом с первым однажды уже дал два
+  // разных имени одной страны на одном экране (разбор `src/lib/country-label.ts`).
+  const landName = (code: string) => countryLabel(locale, code);
+  const names = Object.fromEntries(offered.map((c) => [c, landName(c)]));
 
   const money = (price: number, currency: string) => {
     try {
@@ -97,7 +87,7 @@ export async function WhereToBuy({
           ) : null}
           {data.country ? (
             <p className="mb-3 text-[12px] text-muted">
-              {t("countryNotice", { country: countryLabel(data.country) })}
+              {t("countryNotice", { country: landName(data.country) })}
             </p>
           ) : null}
           <ul className="flex flex-col gap-3">
@@ -151,7 +141,7 @@ export async function WhereToBuy({
                       {/* Цена взята у страны, а не у предложения — подписываем, а не
                           выдаём за общую (слайс EI). */}
                       {o.priceFromCountry && data.country ? (
-                        <span className="text-muted"> · {t("priceForCountry", { country: countryLabel(data.country) })}</span>
+                        <span className="text-muted"> · {t("priceForCountry", { country: landName(data.country) })}</span>
                       ) : null}
                     </div>
                     {/* Срок, место и подпись акции — строками: обещание «до 15 декабря» и
@@ -231,7 +221,7 @@ export async function WhereToBuy({
                         раздел читался бы как «никто не продаёт». */}
                     {!o.sellsHere && data.country ? (
                       <div className="text-[12px] text-muted mt-0.5">
-                        {t("notSellingHere", { country: countryLabel(data.country) })}
+                        {t("notSellingHere", { country: landName(data.country) })}
                       </div>
                     ) : null}
                     {/* Доставка — заявление продавца, а не наш расчёт: заказа и доставки
@@ -314,7 +304,7 @@ export async function WhereToBuy({
                 {o.sellCountries.length > 0 ? (
                   <p className="mt-2 text-[12px] text-muted">
                     <span className="uppercase tracking-wider text-[10.5px]">{t("sellCountries")}: </span>
-                    {o.sellCountries.map((c) => countryLabel(c)).join(", ")}
+                    {o.sellCountries.map((c) => landName(c)).join(", ")}
                   </p>
                 ) : null}
 
@@ -325,7 +315,7 @@ export async function WhereToBuy({
                         <span className="truncate">
                           {p.name}
                           {p.city ? `, ${p.city}` : ""}
-                          {p.countryCode ? ` · ${countryLabel(p.countryCode)}` : ""}
+                          {p.countryCode ? ` · ${landName(p.countryCode)}` : ""}
                         </span>
                         {p.pointId && p.lat !== null && p.lon !== null ? (
                           <Link

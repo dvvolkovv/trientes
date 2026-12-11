@@ -18,6 +18,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { POI_LAYERS, LAYER_COLOR, type PoiLayer } from "@/lib/poi-layers";
+import { useCountryName } from "@/components/common/country-names";
 
 type ExchangeRow = { id: string; name: string; logoUrl: string | null };
 type FintechRow = { id: string; slug: string; displayName: string; logoUrl: string | null };
@@ -40,13 +41,10 @@ export function AvailableNearPanel({
   // Код страны человеку ничего не говорит: «AT» в заголовке — это не язык,
   // на котором он читает. Имя страны даёт сам браузер на языке страницы,
   // переводить его своими руками не нужно.
+  const regionName = useCountryName();
   const country = useMemo(() => {
     if (!cc) return "";
-    try {
-      return new Intl.DisplayNames([locale], { type: "region" }).of(cc) ?? cc;
-    } catch {
-      return cc;
-    }
+    return regionName(cc) || cc;
   }, [cc, locale]);
 
   // Запрос каталога — только когда полосу раскрыли: свёрнутая полоса ничего

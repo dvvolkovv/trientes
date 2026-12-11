@@ -31,7 +31,7 @@ async function main() {
       continue;
     }
     const total = spend.bgMonth + spend.uiMonth;
-    const v = budgetVerdict(service, total, now);
+    const v = budgetVerdict(service, spend, now);
     const daily = dailyBackgroundAllowance(service, spend.bgMonth, now);
     // Те же числа, что получит часовой обход каталога: один вызов списка,
     // потолок 25 подробностей.

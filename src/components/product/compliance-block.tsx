@@ -1,6 +1,7 @@
 import { getTranslations, getLocale } from "next-intl/server";
 import { countryName } from "@/lib/countries";
 import type { ComplianceResult } from "@/lib/country/compliance";
+import { countryLabel } from "@/lib/country-label";
 
 /**
  * Соответствие по странам (ТЗ WPP 17, слайс EP) — серверный блок: правило чистое и
@@ -21,13 +22,6 @@ export async function ComplianceBlock({
   const locale = await getLocale();
   // Страну и язык зовём на языке страницы, а не ключом реестра: «Germany» и «de» на
   // русском экране — ровно та болезнь, которую живой прогон EI ловил у списка стран.
-  const region = (() => {
-    try {
-      return new Intl.DisplayNames([locale], { type: "region" });
-    } catch {
-      return null;
-    }
-  })();
   const language = (() => {
     try {
       return new Intl.DisplayNames([locale], { type: "language" });
@@ -35,7 +29,7 @@ export async function ComplianceBlock({
       return null;
     }
   })();
-  const countryLabel = (code: string) => region?.of(code) ?? countryName(code) ?? code;
+  const landName = (code: string) => countryLabel(locale, code);
   if (results.length === 0) return null;
 
   return (
@@ -47,7 +41,7 @@ export async function ComplianceBlock({
         {results.map((r) => (
           <li key={r.country} className="border border-hairline rounded-md p-3">
             <div className="font-medium text-sm">
-              {countryLabel(r.country)}
+              {landName(r.country)}
               {r.items.length === 0 ? <span className="text-muted"> · {t("allGood")}</span> : null}
             </div>
             {r.items.length > 0 ? (

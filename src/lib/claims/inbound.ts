@@ -19,6 +19,7 @@ import {
   type DomainMatch,
 } from "@/lib/claims/domain-subject";
 import type { InboundMessage } from "@/lib/claims/mailbox";
+import { serviceMailKind, type ServiceMailKind } from "@/lib/claims/service-mail";
 
 /** Больше открытых дел на один домен не заводим: это уже разговор, а не заявки. */
 export const MAX_OPEN_PER_DOMAIN = 5;
@@ -28,10 +29,11 @@ export const MAX_EMAILS_PER_DOMAIN_DAY = 20;
 export type InboundOutcome =
   | { kind: "claimed"; claimId: string; caseId: string | null; targets: number }
   | { kind: "appended"; claimId: string }
-  | { kind: "skipped"; reason: SkipReason };
+  | { kind: "skipped"; reason: SkipReason; service?: ServiceMailKind };
 
 export type SkipReason =
   | "already_read"
+  | "service_mail"
   | "no_from"
   | "no_proof"
   | "no_subject_match"
@@ -166,6 +168,7 @@ export function strongestMatch(targets: readonly TargetCandidate[]): DomainMatch
  * Разобрать одно письмо.
  *
  * Порядок проверок — порядок их силы: прочитанное письмо не разбираем вовсе,
+ * служебная почта уходит из очереди,
  * письмо без доказанного домена заявки не заводит (иначе «домен совпал» в деле
  * означало бы проверку, которой не было), и только потом считаются потолки.
  */
@@ -180,6 +183,15 @@ export async function acceptInbound(
     select: { id: true },
   });
   if (existing !== null) return { kind: "skipped", reason: "already_read" };
+
+  // Служебная почта (отчёт DMARC, отбивка, автоответ) заявкой не станет
+  // никогда: за ней нет человека. Её мы убираем из очереди, а не оставляем
+  // ждать — иначе ящик копит её и упирается в `MAX_FETCH`, вытесняя настоящие
+  // письма. Проверка стоит до доказательства домена нарочно: у отчёта DMARC
+  // подпись как раз **есть** (его шлёт Google со своего домена), и по правилу
+  // ниже он выглядел бы обычным письмом без совпавших объектов.
+  const service = serviceMailKind(message);
+  if (service !== null) return { kind: "skipped", reason: "service_mail", service };
 
   const address = fromAddress(message.from);
   if (address === null) return { kind: "skipped", reason: "no_from" };

@@ -8,6 +8,7 @@ import { OFFER_CURRENCIES } from "@/lib/products/offers-rules";
 import { countryTaxHint, type TaxRegime } from "@/lib/tax/vat";
 import type { CountryTermsRow } from "@/lib/products/country-terms";
 import { countryName } from "@/lib/countries";
+import { useCountryName } from "@/components/common/country-names";
 
 /**
  * Условия предложения по странам (ТЗ WPP 12.5), слайс EI.
@@ -103,16 +104,10 @@ export function CountryTermsManager({
   const shown = [...countries, ...orphan];
   // Название на языке экрана: кнопки покупателя говорят «Германия», и кабинет обязан
   // звать ту же страну тем же словом (болезнь «одна вещь двумя именами», BQ).
-  const regions = useMemo(() => {
-    try {
-      return new Intl.DisplayNames([locale], { type: "region" });
-    } catch {
-      return null;
-    }
-  }, [locale]);
+  const regionName = useCountryName();
   const name = (code: string) => {
     try {
-      return regions?.of(code) ?? countryName(code) ?? code;
+      return regionName(code) || countryName(code) || code;
     } catch {
       return countryName(code) ?? code;
     }

@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { useLocale } from "next-intl";
 import { COUNTRIES } from "@/lib/countries";
 import { EMBARGO_COUNTRIES } from "@/lib/export-control/embargo";
+import { useCountryName } from "@/components/common/country-names";
 
 /**
  * Выбор нескольких стран: поиск, чипы под палец, выбранные первыми (приём `CoinPicker`
@@ -40,14 +41,8 @@ export function CountryPicker({
    * прогон EP увидел на одном экране «DE · Germany» в выборе стран и «Германия» в
    * соответствии ниже — одна вещь двумя словами (болезнь BQ).
    */
-  const names = useMemo(() => {
-    try {
-      return new Intl.DisplayNames([locale], { type: "region" });
-    } catch {
-      return null;
-    }
-  }, [locale]);
-  const label2 = (code: string, fallback: string) => names?.of(code) ?? fallback;
+  const regionName = useCountryName();
+  const label2 = (code: string, fallback: string) => regionName(code) || fallback;
 
   const list = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -58,7 +53,7 @@ export function CountryPicker({
       ? pool.filter(
           (c) =>
             c.name.toLowerCase().includes(q) ||
-            (names?.of(c.code) ?? "").toLowerCase().includes(q) ||
+            regionName(c.code).toLowerCase().includes(q) ||
             c.code.toLowerCase() === q,
         )
       : pool;
@@ -66,7 +61,7 @@ export function CountryPicker({
     const rest = found.filter((c) => !value.includes(c.code));
     // Без поиска длинный список стран не разворачиваем: выбранные плюс первая горстка.
     return [...chosen, ...(q ? rest : rest.slice(0, 12))];
-  }, [query, value, banned, names]);
+  }, [query, value, banned, regionName]);
 
   function toggle(code: string) {
     if (value.includes(code)) onChange(value.filter((c) => c !== code));

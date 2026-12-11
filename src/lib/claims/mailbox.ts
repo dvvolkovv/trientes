@@ -34,6 +34,10 @@ export type InboundMessage = {
   bodyText: string | null;
   /** Все `Authentication-Results` сверху вниз, как в письме. */
   authResults: string[];
+  /** `Auto-Submitted` (RFC 3834) — им письмо признаётся машинным. */
+  autoSubmitted: string | null;
+  /** `Content-Type` письма целиком: `multipart/report` — формат отчёта. */
+  contentType: string | null;
   receivedAt: Date;
 };
 
@@ -179,6 +183,8 @@ export async function readInbox(
         // внутри каждой части.
         bodyText: plainBody(raw),
         authResults: headers.get("authentication-results") ?? [],
+        autoSubmitted: header(headers, "auto-submitted"),
+        contentType: header(headers, "content-type"),
         // `internalDate` приходит и строкой: приведение обязательно, иначе в
         // базу уехала бы строка вместо времени.
         receivedAt: msg.internalDate ? new Date(msg.internalDate) : new Date(),

@@ -27,6 +27,7 @@ import {
   needsSellerLicense,
   restrictionsOfLevel,
 } from "@/lib/products/restrictions";
+import { useCountryName } from "@/components/common/country-names";
 
 /**
  * Поля паспорта кусками (слайс DK). Их рисуют **две** двери — полная форма правки
@@ -41,15 +42,10 @@ import {
  * ловил у списка стран.
  */
 function useCountryLabel() {
-  const locale = useLocale();
-  const names = (() => {
-    try {
-      return new Intl.DisplayNames([locale], { type: "region" });
-    } catch {
-      return null;
-    }
-  })();
-  return (code: string, fallback: string) => names?.of(code) ?? fallback;
+  // Имя страны считает сервер: у Node и у браузера свои версии ICU, и у части
+  // стран имена расходятся (разбор `src/lib/country-label.ts`).
+  const name = useCountryName();
+  return (code: string, fallback: string) => name(code) || fallback;
 }
 
 export const INPUT = "w-full bg-card border border-hairline rounded-md px-3 py-2 text-base md:text-sm";

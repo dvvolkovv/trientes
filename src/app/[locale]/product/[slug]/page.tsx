@@ -79,6 +79,7 @@ import {
   ageThreshold,
   parseConfirmedAge,
 } from "@/lib/products/restrictions";
+import { countryLabel } from "@/lib/country-label";
 
 export const dynamic = "force-dynamic";
 
@@ -306,14 +307,7 @@ export default async function ProductPage({
   const certificates = documents.filter((d) => d.mark);
   // Страну зовём на языке страницы: ключ реестра даёт английское имя, и «Germany» на
   // русском экране — болезнь, которую живой прогон EI уже ловил.
-  const regionNames = (() => {
-    try {
-      return new Intl.DisplayNames([locale], { type: "region" });
-    } catch {
-      return null;
-    }
-  })();
-  const countryLabel = (code: string) => regionNames?.of(code) ?? countryName(code) ?? code;
+  const landName = (code: string) => countryLabel(locale, code);
 
   // Баннер-экран (ТЗ 10.1): каналы считает чистая функция, пустых не бывает.
   const asked = query["screen"];
@@ -880,7 +874,7 @@ export default async function ProductPage({
               <li>{t("origin.manufacturer", { name: product.manufacturerName })}</li>
             ) : null}
             {product.originCountry ? (
-              <li>{t("origin.country", { country: countryLabel(product.originCountry) })}</li>
+              <li>{t("origin.country", { country: landName(product.originCountry) })}</li>
             ) : null}
           </ul>
 
@@ -891,7 +885,7 @@ export default async function ProductPage({
                 {materials.map((m, i) => (
                   <li key={`${m.material}-${i}`}>
                     <span className="font-medium">{m.material}</span>
-                    {m.country ? <span className="text-muted"> · {countryLabel(m.country)}</span> : null}
+                    {m.country ? <span className="text-muted"> · {landName(m.country)}</span> : null}
                     {m.supplier ? <span className="text-muted"> · {m.supplier}</span> : null}
                     {m.note ? <span className="block text-muted">{m.note}</span> : null}
                   </li>
@@ -910,7 +904,7 @@ export default async function ProductPage({
                   <li key={`${step.stage}-${i}`}>
                     <span className="num text-muted">{i + 1}.</span>{" "}
                     <span className="font-medium">{t(`origin.stage.${step.stage}`)}</span>
-                    {step.country ? <span className="text-muted"> · {countryLabel(step.country)}</span> : null}
+                    {step.country ? <span className="text-muted"> · {landName(step.country)}</span> : null}
                     {step.company ? <span className="text-muted"> · {step.company}</span> : null}
                     {step.note ? <span className="block text-muted">{step.note}</span> : null}
                   </li>
@@ -1064,7 +1058,7 @@ export default async function ProductPage({
                     {c.countries && c.countries.length > 0 ? (
                       <span className="text-muted">
                         {" · "}
-                        {c.countries.map((code) => countryLabel(code)).join(", ")}
+                        {c.countries.map((code) => landName(code)).join(", ")}
                       </span>
                     ) : null}
                     <span className="block">

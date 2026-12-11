@@ -12,13 +12,14 @@
 //    ротации это не сутки, и отчёт говорит, сколько именно);
 //  • страницы — живой GET снаружи, через тот же домен.
 
-import type { PrismaClient } from "@prisma/client";
+import type { Prisma, PrismaClient } from "@prisma/client";
 import type Redis from "ioredis";
 import { KEYS, TTL } from "@/lib/sync/keys";
 import { RUN_COINPAPRIKA, quotaBlocked, readRunState } from "@/lib/sync/run-state";
 import { CLOSED_CODES, OWN_DEX_NAME } from "@/lib/coin-card-dex-market";
 import { stalestQuote, type MarketQuote } from "@/lib/markets";
 import { QUOTA_SERVICES, budgetVerdict, type BudgetVerdict } from "@/lib/quota/budget";
+import { mismatchedLimits, readPmLimits, type PmLimit } from "@/lib/health-pm2";
 import { readSpend } from "@/lib/quota/ledger";
 
 /**
@@ -121,7 +122,15 @@ export interface HealthFacts {
   probes: Probe[];
   cards: CardsHealth;
   /** Ждут человека: карточки, точки, заявки. */
-  queue: { cards: number; points: number };
+  /**
+   * Ждёт человека. Карточки и точки считаются своими числами, но главное число —
+   * **открытые дела**: очередь обещает «всё, что ждёт решения» (мотив AT), и до
+   * 11 декабря отчёт о ней врал — живая заявка предприятия висела просроченной,
+   * а строка говорила «ждут модерации: ничего», потому что предприятий отчёт не
+   * считал вовсе. Дела покрывают все типы заявок разом, то есть новый тип не
+   * выпадет из отчёта молча.
+   */
+  queue: { cards: number; points: number; cases: number; overdue: number };
   /** null — лог nginx недоступен (нет прав, нет файла). */
   log: LogSummary | null;
   pages: PageCheck[];
@@ -137,6 +146,12 @@ export interface HealthFacts {
    * приучила бы не читать отчёт целиком (правило AA).
    */
   sanctionHits: number;
+  /**
+   * Процессы, у которых живой лимит памяти разошёлся с `ecosystem.config.js`.
+   * Пусто — в согласии; `null` — pm2 не ответил, и отчёт скажет это прямо, а не
+   * промолчит (разбор `src/lib/health-pm2.ts`).
+   */
+  pmLimits: PmLimit[] | null;
 }
 
 /** Страницы живого GET: главная, карточка монеты и фид навигатора — три разных пути через базу и кэш. */
@@ -211,6 +226,9 @@ export function probe(name: string, at: Date | null, maxAgeMinutes: number, now:
   const ageMinutes = Math.round((now.getTime() - at.getTime()) / 60_000);
   return { name, ageMinutes, maxAgeMinutes, state: ageMinutes > maxAgeMinutes ? "stale" : "ok" };
 }
+
+/** Байты лимита словами: в отчёте читают мегабайты, а не 1073741824. */
+const mb = (bytes: number | null) => (bytes === null ? "неизвестно" : `${Math.round(bytes / (1024 * 1024))} МБ`);
 
 const pluralRu = (n: number, one: string, few: string, many: string) => {
   const t = n % 100;
@@ -343,10 +361,30 @@ export function renderHealthReport(f: HealthFacts): string {
   }
 
   const waiting: string[] = [];
+  if (f.queue.cases) waiting.push(`дела ${f.queue.cases}`);
   if (f.queue.cards) waiting.push(`карточки ${f.queue.cards}`);
   if (f.queue.points) waiting.push(`точки ${f.queue.points}`);
   out.push("", waiting.length ? `Ждут модерации: ${waiting.join(", ")}.` : "Ждут модерации: ничего.");
+  // Просрочка — громко и отдельной строкой: срок перед заявителем уже нарушен,
+  // и «дела 3» этого не говорит.
+  if (f.queue.overdue) out.push(`Просрочено дел: ${f.queue.overdue} — смотреть в /admin/queues.`);
   out.push(`Новых людей за сутки: ${f.signups}.`);
+  // Лимит памяти процесса против конфига: громко только при расхождении — ровная
+  // строка «лимиты в согласии» каждую ночь приучила бы не читать отчёт (AA).
+  if (f.pmLimits === null) {
+    out.push("", "Лимиты памяти процессов: pm2 не ответил — отчёт их не проверял.");
+  } else {
+    const bad = mismatchedLimits(f.pmLimits);
+    if (bad.length) {
+      out.push(
+        "",
+        `Лимит памяти расходится с конфигом: ${bad
+          .map((x) => `${x.name} — живой ${mb(x.liveBytes)}, в конфиге ${mb(x.wantBytes)}`)
+          .join("; ")}. Лечится \`scripts/pm2-restart.sh <имя>\`.`,
+      );
+    }
+  }
+
   // Санкционное совпадение — громкая строка, и только при ненулевом числе.
   if (f.sanctionHits > 0) {
     out.push(
@@ -526,11 +564,13 @@ export async function collectHealth(deps: HealthDeps): Promise<HealthFacts> {
     const spend = await readSpend(redis as never, service.key, now);
     quotaSpend.push({
       label: service.label,
-      verdict: spend ? budgetVerdict(service, spend.bgMonth + spend.uiMonth, now) : null,
+      verdict: spend ? budgetVerdict(service, spend, now) : null,
     });
   }
 
-  const [cards, factsErr, factsStale, supplyErr, mismatched, pendingCards, pendingPoints, signups, ownDexClosedRows] = await Promise.all([
+  // Открытое дело — то, по которому решения ещё нет (AN).
+  const OPEN_CASE: Prisma.ComplianceCaseWhereInput = { status: { notIn: ["APPROVED", "REJECTED", "CLOSED"] } };
+  const [cards, factsErr, factsStale, supplyErr, mismatched, pendingCards, pendingPoints, signups, ownDexClosedRows, openCases, overdueCases] = await Promise.all([
     prisma.coinCardChainFacts.count(),
     prisma.coinCardChainFacts.groupBy({ by: ["checkError"], _count: true, where: { checkError: { not: null } } }) as never as Promise<
       { _count: number; checkError: string | null }[]
@@ -550,6 +590,8 @@ export async function collectHealth(deps: HealthDeps): Promise<HealthFacts> {
       select: { checkError: true, card: { select: { symbol: true } } },
       take: 20,
     }) as never as Promise<{ checkError: string | null; card: { symbol: string } }[]>,
+    prisma.complianceCase.count({ where: OPEN_CASE }),
+    prisma.complianceCase.count({ where: { ...OPEN_CASE, dueAt: { lt: now } } }),
   ]);
 
   let log: LogSummary | null = null;
@@ -584,13 +626,16 @@ export async function collectHealth(deps: HealthDeps): Promise<HealthFacts> {
       mismatched,
       ownDexClosed: ownDexClosedRows.map((r) => ({ symbol: r.card.symbol, code: r.checkError ?? "" })),
     },
-    queue: { cards: pendingCards, points: pendingPoints },
+    queue: { cards: pendingCards, points: pendingPoints, cases: openCases, overdue: overdueCases },
     log,
     pages,
     quotaBlocks,
     quotaSpend,
     signups,
     sanctionHits: Number(sanctionHits[0]?.count ?? 0),
+    // pm2 молчит — это «не проверяли», а не «всё в согласии» (правило BJ о
+    // непрочитанном факте прогона).
+    pmLimits: await readPmLimits().catch(() => null),
   };
 }
 

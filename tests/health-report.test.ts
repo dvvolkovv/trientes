@@ -89,14 +89,48 @@ const facts = (patch: Partial<HealthFacts> = {}): HealthFacts => ({
   at: NOW,
   probes: [probe("цены монет", new Date("2026-11-09T21:55:00Z"), 40, NOW), probe("новости", new Date("2026-11-09T18:00:00Z"), 120, NOW)],
   cards: { cards: 56, factsErrors: {}, factsStale: 0, supplyErrors: { supply_unsupported: 19 }, mismatched: 0, ownDexClosed: [] },
-  queue: { cards: 0, points: 0 },
+  queue: { cards: 0, points: 0, cases: 0, overdue: 0 },
   log: null,
   pages: [{ path: "/en", status: 200, ms: 120 }],
   quotaBlocks: [],
   sanctionHits: 0,
   quotaSpend: [],
   signups: 3,
+  pmLimits: [],
   ...patch,
+});
+
+describe("очередь в отчёте", () => {
+  it("открытые дела названы числом, просрочка — своей строкой", () => {
+    const text = renderHealthReport(facts({ queue: { cards: 0, points: 1, cases: 3, overdue: 1 } }));
+    expect(text).toContain("Ждут модерации: дела 3, точки 1.");
+    expect(text).toContain("Просрочено дел: 1");
+  });
+
+  it("пусто — одна честная строка и ни слова о просрочке", () => {
+    const text = renderHealthReport(facts());
+    expect(text).toContain("Ждут модерации: ничего.");
+    expect(text).not.toContain("Просрочено");
+  });
+});
+
+describe("лимит памяти процессов в отчёте", () => {
+  it("лимиты в согласии — строки нет: ровная строка каждую ночь приучила бы не читать отчёт", () => {
+    const text = renderHealthReport(facts({ pmLimits: [{ name: "trientes-web", liveBytes: 1024 * 1024 * 1024, wantBytes: 1024 * 1024 * 1024 }] }));
+    expect(text).not.toContain("Лимит памяти");
+  });
+
+  it("лимит разошёлся — громко, с числами и с дверью починки", () => {
+    const text = renderHealthReport(
+      facts({ pmLimits: [{ name: "trientes-web", liveBytes: 300 * 1024 * 1024, wantBytes: 1024 * 1024 * 1024 }] }),
+    );
+    expect(text).toContain("Лимит памяти расходится с конфигом: trientes-web — живой 300 МБ, в конфиге 1024 МБ");
+    expect(text).toContain("scripts/pm2-restart.sh");
+  });
+
+  it("pm2 молчит — это «не проверяли», а не «в согласии»", () => {
+    expect(renderHealthReport(facts({ pmLimits: null }))).toContain("pm2 не ответил");
+  });
 });
 
 describe("renderHealthReport", () => {
@@ -193,7 +227,7 @@ describe("renderHealthReport", () => {
   });
 
   it("очередь модерации названа, когда в ней кто-то есть", () => {
-    expect(renderHealthReport(facts({ queue: { cards: 2, points: 1 } }))).toContain("Ждут модерации: карточки 2, точки 1.");
+    expect(renderHealthReport(facts({ queue: { cards: 2, points: 1, cases: 0, overdue: 0 } }))).toContain("Ждут модерации: карточки 2, точки 1.");
   });
 });
 

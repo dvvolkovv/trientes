@@ -10,6 +10,7 @@ import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { insightsActor, INSIGHTS_MAX_LINES } from "@/lib/products/insights";
 import { familyProductIds, readProducerInsights } from "@/lib/products/insights-read";
 import { intlLocale } from "@/lib/locales";
+import { countryLabel } from "@/lib/country-label";
 
 export const dynamic = "force-dynamic";
 
@@ -79,14 +80,7 @@ export default async function ProductAnalyticsPage({
 
   // Страну зовём одним словом на языке страницы: своя таблица имён отстала бы, а два
   // разных имени на одном экране читались бы как разные страны (болезнь BQ, решение EI).
-  const regionNames = (() => {
-    try {
-      return new Intl.DisplayNames([locale], { type: "region" });
-    } catch {
-      return null;
-    }
-  })();
-  const country = (code: string) => regionNames?.of(code) ?? code;
+  const country = (code: string) => countryLabel(locale, code);
 
   const money = (value: number, currency: string) =>
     new Intl.NumberFormat(intlLocale(locale), { style: "currency", currency }).format(value);

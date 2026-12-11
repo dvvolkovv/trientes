@@ -16,6 +16,7 @@ import { OFFER_CURRENCIES, OFFER_UNITS } from "@/lib/products/offers-rules";
 import { ADMIN_BUTTON, ADMIN_BUTTON_DANGER, ADMIN_BUTTON_SECONDARY, ADMIN_TILE_CHOICE } from "@/lib/admin-ui";
 import { PriceRequestCard, type RequestCard } from "@/components/product/price-request-card";
 import { intlLocale } from "@/lib/locales";
+import { useCountryName } from "@/components/common/country-names";
 
 export type PriceRowCard = {
   id: string;
@@ -69,14 +70,8 @@ export function WholesaleManager({
   const fmt = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString(intlLocale(locale)) : "—");
   // Имя страны — на языке страницы: английское «Switzerland» рядом с русским текстом это
   // одна вещь двумя словами (болезнь BQ, поймана живым прогоном EI).
-  const regions = useMemo(() => {
-    try {
-      return new Intl.DisplayNames([locale], { type: "region" });
-    } catch {
-      return null;
-    }
-  }, [locale]);
-  const land = (code: string | null) => (code ? regions?.of(code) ?? code : null);
+  const regionName = useCountryName();
+  const land = (code: string | null) => (code ? regionName(code) || code : null);
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const [editing, setEditing] = useState<string | null>(null);

@@ -1,4 +1,6 @@
 import { readCatalog } from "@/lib/products/read";
+import { readRubricTree } from "@/lib/rubrics/read";
+import { findRubricById, findRubricBySlug, resolveRubricFilter, rubricFields } from "@/lib/rubrics/tree";
 import { catalogTemplateFields, parseCatalogFilters } from "@/lib/products/filters";
 import { FORMAT_ORDER } from "@/lib/products/formats";
 import { publicError, publicJson, publicRate } from "@/lib/public-api/rate";
@@ -33,9 +35,18 @@ export async function GET(req: Request) {
   const pageRaw = Number(url.searchParams.get("page") ?? 1);
   const page = Number.isFinite(pageRaw) ? Math.max(Math.trunc(pageRaw), 1) : 1;
 
+  // Отбор по рубрике — тот же, что на странице каталога (DX): раздел означает «все его
+  // направления», направление — себя, стиль — паспорта направления с этим стилем. Своего
+  // правила тут не заводим: вторая копия разошлась бы с первой (урок BX, болезнь AU).
+  // Выдуманный ключ отбором не считается (правило DC), а не отвечает пустым списком.
+  const rubricSlug = url.searchParams.get("rubric");
+  const rubricTree = rubricSlug ? await readRubricTree() : [];
+  const rubricFilter = rubricSlug ? resolveRubricFilter(rubricTree, rubricSlug) : null;
+  const picked = rubricSlug ? findRubricBySlug(rubricTree, rubricSlug) : null;
+  const direction =
+    picked?.level === "DIRECTION" ? picked : picked?.level === "STYLE" ? findRubricById(rubricTree, picked.parentId) : null;
+
   // Поля шаблона для отбора берутся из того же набора, что на странице каталога (EB).
-  // Рубрика сюда не передаётся: направление задаётся своим параметром на сайте, а в API
-  // отбор по рубрике живёт отдельным ключом и шаблонных полей не добавляет.
   const params: Record<string, string | string[] | undefined> = {};
   url.searchParams.forEach((value, key) => {
     params[key] = value;
@@ -45,13 +56,14 @@ export async function GET(req: Request) {
     kind: url.searchParams.get("kind"),
     format: FORMAT_ORDER.find((f) => f === formatRaw) ?? null,
     category: url.searchParams.get("category"),
-    rubricFields: [],
+    rubricFields: direction ? rubricFields(direction) : [],
   });
 
   const result = await readCatalog({
     q: url.searchParams.get("q") ?? undefined,
     category: url.searchParams.get("category") ?? undefined,
     kind: url.searchParams.get("kind") ?? undefined,
+    rubric: rubricFilter,
     page,
     // Фильтры вида, языка, цены и кэшбэка — те же, что у страницы каталога (слайс EB):
     // негодное значение там «без отбора», а не пустой список (правило DC).

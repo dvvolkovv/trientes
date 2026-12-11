@@ -252,6 +252,20 @@ export type BudgetVerdict = {
 export const VERDICT_LOUD_SHARE = 0.5;
 
 /**
+ * Доля **суточной** доли фона, после которой строка печатается у службы без
+ * месячного запаса.
+ *
+ * У такой службы (CoinGecko, Coinlore, DefiLlama) запаса нет вовсе — ограничена
+ * только частота, — поэтому сравнивать с запасом нечего, а сравнивать с долей
+ * **сумму фона и страниц** нельзя: доли у страниц там нет по построению, и
+ * дневной всплеск посетителей выглядел бы как перерасход прогонов (правило BL:
+ * два счётчика и два окна, путать нельзя). Беда у такой службы одна и
+ * наблюдаемая: **фон выбрал свою суточную долю**, то есть прогоны начали
+ * упираться и отставать. Это и печатаем.
+ */
+export const VERDICT_LOUD_DAY_SHARE = 0.9;
+
+/**
  * Прогноз расхода, считая, что пределы будут действовать.
  *
  * Чистый темп прошедших суток врёт, когда пределы только что появились: 2
@@ -271,7 +285,15 @@ export function cappedMonthProjection(service: QuotaService, spentMonth: number,
   return Math.min(byPace, spentMonth + daysLeftInMonth(now) * perDayCap);
 }
 
-export function budgetVerdict(service: QuotaService, spentMonth: number, now: Date): BudgetVerdict {
+/**
+ * Расход, как его читает счётчик (`readSpend`). Тип структурный нарочно: имена
+ * полей те же, что в счётчике, — второе имя одному числу в проекте уже однажды
+ * расходилось (болезнь BQ).
+ */
+export type QuotaSpend = { bgMonth: number; uiMonth: number; bgToday: number };
+
+export function budgetVerdict(service: QuotaService, spend: QuotaSpend, now: Date): BudgetVerdict {
+  const spentMonth = spend.bgMonth + spend.uiMonth;
   const budget = service.monthlyBudget;
   const projected = cappedMonthProjection(service, spentMonth, now);
   const remaining = budget === null ? null : Math.max(0, budget - spentMonth);
@@ -287,10 +309,10 @@ export function budgetVerdict(service: QuotaService, spentMonth: number, now: Da
   }
 
   const loud =
-    (budget !== null && (spentMonth >= budget * VERDICT_LOUD_SHARE || projected > budget)) ||
-    (budget === null &&
-      service.dailyBackgroundCap !== null &&
-      projected > service.dailyBackgroundCap * daysInMonth(now) * VERDICT_LOUD_SHARE);
+    budget !== null
+      ? spentMonth >= budget * VERDICT_LOUD_SHARE || projected > budget
+      : service.dailyBackgroundCap !== null &&
+        spend.bgToday >= service.dailyBackgroundCap * VERDICT_LOUD_DAY_SHARE;
 
   return { level: loud ? "loud" : "quiet", spent: spentMonth, budget, remaining, projected, exhaustsOn };
 }

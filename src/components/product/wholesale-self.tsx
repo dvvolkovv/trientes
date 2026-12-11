@@ -8,6 +8,7 @@ import { resolveWholesale, type WholesaleRow } from "@/lib/products/wholesale";
 import { OFFER_CURRENCIES } from "@/lib/products/offers-rules";
 import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
 import { PriceRequestCard, type RequestCard } from "@/components/product/price-request-card";
+import { useCountryName } from "@/components/common/country-names";
 
 const field = "w-full rounded-lg border border-line bg-card px-3 py-2 text-base";
 const label = "block text-[12.5px] text-muted mb-1";
@@ -45,14 +46,8 @@ export function WholesaleSelf({
   const locale = useLocale();
   // Имя страны — на языке страницы: английское «Switzerland» рядом с русским текстом это
   // одна вещь двумя словами (болезнь BQ, поймана живым прогоном EI).
-  const regions = useMemo(() => {
-    try {
-      return new Intl.DisplayNames([locale], { type: "region" });
-    } catch {
-      return null;
-    }
-  }, [locale]);
-  const land = (code: string | null) => (code ? regions?.of(code) ?? code : null);
+  const regionName = useCountryName();
+  const land = (code: string | null) => (code ? regionName(code) || code : null);
   // Единицы — тот же словарь, что у предложения и у «где взять»: своей копии не заводим
   // (болезнь списка локалей из уборки AU).
   const tu = useTranslations("offers.units");

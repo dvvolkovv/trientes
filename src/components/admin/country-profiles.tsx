@@ -8,6 +8,7 @@ import { REQUIRABLE_MARKS } from "@/lib/country/marks";
 import { UNIT_SYSTEMS } from "@/lib/country/profile";
 import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY, ADMIN_TILE, ADMIN_TILE_CHOICE } from "@/lib/admin-ui";
 import { saveCountryProfile } from "@/app/actions/country-profiles";
+import { useCountryName } from "@/components/common/country-names";
 
 /**
  * Страновые профили глазами владельца (ТЗ WPP 17, слайс EP). Один экран: профилей
@@ -129,15 +130,8 @@ export function CountryProfiles({ rows, locale }: { rows: ProfileRow[]; locale: 
 
 /** Имя страны на языке страницы (то же правило, что в форме паспорта). */
 function useCountryLabel() {
-  const locale = useLocale();
-  const names = (() => {
-    try {
-      return new Intl.DisplayNames([locale], { type: "region" });
-    } catch {
-      return null;
-    }
-  })();
-  return (code: string, fallback: string) => names?.of(code) ?? fallback;
+  const name = useCountryName();
+  return (code: string, fallback: string) => name(code) || fallback;
 }
 
 function ProfileForm({

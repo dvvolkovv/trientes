@@ -17,6 +17,9 @@ import {
 /** Ноябрь 2026 — тридцать суток; все окна считаются по UTC. */
 const nov = (d: number, h = 0) => new Date(Date.UTC(2026, 10, d, h, 0, 0));
 
+/** Расход одним числом: разбивка в этих проверках не важна. */
+const spend = (month: number) => ({ bgMonth: month, uiMonth: 0, bgToday: 0 });
+
 describe("реестр служб", () => {
   it("у CoinPaprika наш запас ниже настоящего", () => {
     const cp = QUOTA_SERVICES.coinpaprika;
@@ -122,19 +125,37 @@ describe("прогноз и вердикт", () => {
     expect(projectedMonthSpend(0, nov(1, 0))).toBe(0);
   });
 
+  it("у службы без месячного запаса громко только когда фон выбрал суточную долю", () => {
+    // Сумма фона и страниц у CoinGecko вдвое выше месячной доли фона — и это не
+    // беда: доли у страниц там нет вовсе, а предел у службы только по частоте.
+    const quiet = budgetVerdict(
+      QUOTA_SERVICES.coingecko,
+      { bgMonth: 10_000, uiMonth: 18_000, bgToday: 300 },
+      nov(10, 12),
+    );
+    expect(quiet.level).toBe("quiet");
+    // Фон упёрся в свою суточную долю — прогоны начали отставать, и об этом надо сказать.
+    const loud = budgetVerdict(
+      QUOTA_SERVICES.coingecko,
+      { bgMonth: 10_000, uiMonth: 0, bgToday: 1_150 },
+      nov(10, 12),
+    );
+    expect(loud.level).toBe("loud");
+  });
+
   it("молчит, пока расход мал", () => {
-    expect(budgetVerdict(QUOTA_SERVICES.coinpaprika, 1_000, nov(10, 12)).level).toBe("quiet");
+    expect(budgetVerdict(QUOTA_SERVICES.coinpaprika, spend(1_000), nov(10, 12)).level).toBe("quiet");
   });
 
   it("говорит, когда истрачено больше половины", () => {
-    const v = budgetVerdict(QUOTA_SERVICES.coinpaprika, 9_000, nov(20, 12));
+    const v = budgetVerdict(QUOTA_SERVICES.coinpaprika, spend(9_000), nov(20, 12));
     expect(v.level).toBe("loud");
     expect(v.spent).toBe(9_000);
     expect(v.remaining).toBe(7_000);
   });
 
   it("предупреждает о стене с датой", () => {
-    const v = budgetVerdict(QUOTA_SERVICES.coinpaprika, 8_000, nov(10, 12));
+    const v = budgetVerdict(QUOTA_SERVICES.coinpaprika, spend(8_000), nov(10, 12));
     expect(v.level).toBe("loud");
     // Темп обещал 24 000, но пределы держат суточный расход в ровной доле:
     // 8 000 + 21 сутки × floor(16000/30).
@@ -179,7 +200,7 @@ describe("прогноз с учётом пределов", () => {
     // Темп первых суток был выше пределов (у дозаказа их не было вовсе), и
     // чистый темп обещал стену 21-го числа. С пределами расход упирается в
     // ровную долю месяца — сумма долей фона и страниц её не превышает.
-    const v = budgetVerdict(QUOTA_SERVICES.coinpaprika, 1_500, nov(2, 21));
+    const v = budgetVerdict(QUOTA_SERVICES.coinpaprika, spend(1_500), nov(2, 21));
     expect(projectedMonthSpend(1_500, nov(2, 21))).toBe(22_500);
     // 1500 + 29 суток × floor(16000/30) = 1500 + 29 × 533
     expect(v.projected).toBe(16_957);
@@ -187,13 +208,13 @@ describe("прогноз с учётом пределов", () => {
   });
 
   it("малый расход прогноза не завышает: берётся темп", () => {
-    const v = budgetVerdict(QUOTA_SERVICES.coinpaprika, 300, nov(10, 12));
+    const v = budgetVerdict(QUOTA_SERVICES.coinpaprika, spend(300), nov(10, 12));
     expect(v.projected).toBe(900);
     expect(v.level).toBe("quiet");
   });
 
   it("у службы без месячного запаса прогноз остаётся темповым", () => {
-    const v = budgetVerdict(QUOTA_SERVICES.coingecko, 3_000, nov(2, 12));
+    const v = budgetVerdict(QUOTA_SERVICES.coingecko, spend(3_000), nov(2, 12));
     expect(v.projected).toBe(45_000);
   });
 });

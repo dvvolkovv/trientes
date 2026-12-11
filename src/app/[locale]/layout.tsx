@@ -6,6 +6,8 @@ import { setRequestLocale, getMessages, getTranslations } from "next-intl/server
 import { notFound } from "next/navigation";
 import { SUPPORTED_LOCALES, localeDir, type Locale } from "@/lib/locales";
 import { ThemeProvider } from "@/components/theme-provider";
+import { CountryNamesProvider } from "@/components/common/country-names";
+import { countryNames } from "@/lib/country-label";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { AnalyticsTracker } from "@/components/analytics-tracker";
@@ -126,6 +128,13 @@ export default async function LocaleLayout({
           disableTransitionOnChange
         >
           <NextIntlClientProvider locale={locale} messages={messages}>
+            {/*
+              Имена стран считает сервер и отдаёт картой: у Node и у браузера
+              свои версии ICU, и у части стран имена расходятся — для React это
+              ошибка гидратации, для человека два разных имени одной страны на
+              одном экране (разбор `src/lib/country-label.ts`).
+            */}
+            <CountryNamesProvider names={countryNames(locale)}>
             <div className="min-h-screen flex flex-col">
               <Navbar />
               <div className="flex-1">{children}</div>
@@ -134,6 +143,7 @@ export default async function LocaleLayout({
             <Suspense fallback={null}>
               <AnalyticsTracker locale={locale} />
             </Suspense>
+            </CountryNamesProvider>
           </NextIntlClientProvider>
         </ThemeProvider>
       </body>
