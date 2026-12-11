@@ -3150,7 +3150,9 @@
         "exchange_error": "burza vrátila nečitateľnú odpoveď, skúsime znova",
         "coin_closed": "vklady a výbery sú tu pozastavené",
         "asset_closed": "obchodovanie je tu pozastavené"
-      }
+      },
+      "otc": "OTC",
+      "declared": "deklarované"
     },
     "chainTurnover": {
       "title": "Obrat mince v jej vlastnej sieti, 24h",
@@ -3163,10 +3165,6 @@
     },
     "dexVolume": {
       "title": "24h objem na našej burze",
-      "declaredUpdated": "Aktualizované každých 24 hodín, naprieč všetkými menami, za ktoré sa táto minca vymieňa.",
-      "declaredProvider": "Prostriedky vymieňa {name}.",
-      "oursLabel": "Cez knihy objednávok",
-      "declaredMixed": "Sú to rôzne meny — nedajú sa sčítať do jedného súčtu.",
       "pairs": "Páry s obchodmi: {traded} z {total}",
       "clientTrades": "obchody klientov, sčítané naprieč každým párom tejto mince",
       "rowNote": "Riadok Trientes DEX vyššie uvádza rovnaký súčet — zobrazený pár je ten, z ktorého pochádza naša cena",
@@ -4042,6 +4040,12 @@
       "caption": "Cena — kotácia tvorcu trhu našej burzy; objem na tomto grafe sú iba obchody klientov. Toto nie je agregovaný trh.",
       "asOf": "blok siete {block}",
       "stale": "séria sa nenačítala — zobrazené sú predchádzajúce čísla"
+    },
+    "providerVolume": {
+      "title": "Obrat za 24 h",
+      "role": "Poskytovateľ likvidity",
+      "updated": "Aktualizované každých 24 hodín, naprieč všetkými menami, za ktoré sa táto minca vymieňa.",
+      "mixed": "Sú to rôzne meny — nedajú sa sčítať do jedného súčtu."
     }
   },
   "inviteCoin": {

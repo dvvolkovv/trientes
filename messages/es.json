@@ -3150,7 +3150,9 @@
         "exchange_error": "el exchange respondió algo ilegible, lo repetiremos",
         "coin_closed": "depósitos y retiros cerrados aquí",
         "asset_closed": "trading cerrado aquí"
-      }
+      },
+      "otc": "OTC",
+      "declared": "declarado"
     },
     "chainTurnover": {
       "title": "Movimiento de la moneda en su propia red, 24 h",
@@ -3163,10 +3165,6 @@
     },
     "dexVolume": {
       "title": "Volumen de 24h en nuestro exchange",
-      "declaredUpdated": "Actualizado cada 24 horas, en todas las divisas a las que se intercambia esta moneda.",
-      "declaredProvider": "Los fondos se intercambian a través de {name}.",
-      "oursLabel": "A través de los libros de órdenes",
-      "declaredMixed": "Son divisas diferentes — no se suman en un único total.",
       "pairs": "Pares con operaciones: {traded} de {total}",
       "clientTrades": "operaciones de clientes, sumadas en todos los pares de esta moneda",
       "rowNote": "La fila de Trientes DEX de arriba contiene esta misma suma — el par que se muestra allí es del que proviene nuestro precio.",
@@ -4042,6 +4040,12 @@
       "caption": "Precio: la cotización del creador de mercado de nuestro exchange; el volumen en este gráfico son solo operaciones de clientes. Este no es un mercado agregado.",
       "asOf": "bloque de la red {block}",
       "stale": "la serie no se cargó: se muestran las cifras anteriores"
+    },
+    "providerVolume": {
+      "title": "Volumen 24 h",
+      "role": "Proveedor de liquidez",
+      "updated": "Actualizado cada 24 horas, en todas las divisas a las que se intercambia esta moneda.",
+      "mixed": "Son divisas diferentes — no se suman en un único total."
     }
   },
   "inviteCoin": {

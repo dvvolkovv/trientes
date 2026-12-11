@@ -9,6 +9,8 @@ import { connectorIdOfMarket, exchangeDirectoryForMarkets } from "@/lib/exchange
 import { ProvenanceBadge } from "../provenance-badge";
 import { ExternalLink } from "../external-link";
 import { DexVolumeBlock, type DexVolumeRow } from "./dex-volume-block";
+import { ProviderVolumeBlock } from "./provider-volume-block";
+import { providerMarketRow } from "@/lib/coin-card-provider-market";
 import type { DeclaredProvider, DeclaredVolume } from "@/lib/coin-card-declared-volume";
 
 type Market = {
@@ -70,6 +72,10 @@ export async function MarketsSection({
   const locale = await getLocale();
   // Логотип и адрес карточки биржи — из каталога, одним запросом на таблицу.
   const directory = await exchangeDirectoryForMarkets(markets);
+
+  // Провайдер ликвидности: своя строка в таблице и своя плитка под ней. Числа
+  // принадлежат ему, а не нашему обмену, — разбор в `coin-card-provider-market.ts`.
+  const provider = providerMarketRow(symbol, declaredVolume, declaredProvider);
 
   const hasPrices = markets.some((m) => m.priceUsd != null);
   // Свой обмен — первой строкой: у монеты, которой нет на биржах, он
@@ -221,6 +227,67 @@ export async function MarketsSection({
                 </tr>
               );
             })}
+            {provider && (
+              <tr className="border-b border-hairline last:border-0 align-middle bg-bg-tint/60">
+                <td className="px-5 py-3.5 truncate">
+                  <span className="inline-flex items-center gap-2 whitespace-nowrap">
+                    {provider.provider.logoUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={provider.provider.logoUrl}
+                        alt=""
+                        width={20}
+                        height={20}
+                        className="w-5 h-5 rounded-full border border-hairline object-cover shrink-0"
+                      />
+                    ) : (
+                      <span className="w-5 h-5 shrink-0 rounded-full bg-bg-tint border border-hairline" />
+                    )}
+                    {provider.provider.url ? (
+                      <a
+                        href={provider.provider.url}
+                        target="_blank"
+                        rel="nofollow noopener noreferrer"
+                        className="text-accent hover:underline"
+                      >
+                        {provider.provider.name}
+                      </a>
+                    ) : (
+                      provider.provider.name
+                    )}
+                  </span>
+                </td>
+                {/* Пар столько же, сколько валют расчёта, и числа напротив них
+                    стоят строка в строку: сумма каждой валюты своя, в один итог
+                    они не складываются (правила CK, CL, EI). */}
+                <td className="px-3 py-3.5 text-center num whitespace-nowrap leading-5">
+                  {provider.legs.map((leg) => (
+                    <span key={leg.currency} className="block">
+                      {leg.pair}
+                    </span>
+                  ))}
+                </td>
+                <td className="px-3 py-3.5 text-center text-muted text-[12px] whitespace-nowrap">
+                  {t("market.otc")}
+                </td>
+                {hasPrices && <td className="px-3 py-3.5 text-center num text-muted">—</td>}
+                {hasPrices && <td className="px-3 py-3.5 text-center num text-muted">—</td>}
+                {hasPrices && (
+                  <td className="px-3 py-3.5 text-center num whitespace-nowrap leading-5">
+                    {provider.legs.map((leg) => (
+                      <span key={leg.currency} className="block">
+                        {leg.compact} <span className="text-muted">{leg.currency}</span>
+                      </span>
+                    ))}
+                  </td>
+                )}
+                <td className="px-3 py-3.5 text-center">
+                  <span className="inline-block text-[10px] uppercase tracking-[0.1em] border rounded-full px-2 py-0.5 text-muted border-hairline bg-bg-tint">
+                    {t("market.declared")}
+                  </span>
+                </td>
+              </tr>
+            )}
           </tbody>
         </table>
       </div>
@@ -276,15 +343,49 @@ export async function MarketsSection({
             </li>
           );
         })}
+        {provider && (
+          <li className="border border-hairline rounded-[14px] p-3.5 bg-bg-tint/60">
+            <div className="flex items-center justify-between gap-3">
+              <span className="min-w-0 truncate inline-flex items-center gap-2">
+                {provider.provider.logoUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={provider.provider.logoUrl}
+                    alt=""
+                    width={20}
+                    height={20}
+                    className="w-5 h-5 rounded-full border border-hairline object-cover shrink-0"
+                  />
+                ) : (
+                  <span className="w-5 h-5 shrink-0 rounded-full bg-bg-tint border border-hairline" />
+                )}
+                <span className="truncate">{provider.provider.name}</span>
+              </span>
+              <span className="shrink-0 text-[10px] uppercase tracking-[0.1em] border rounded-full px-2 py-0.5 text-muted border-hairline bg-bg-tint">
+                {t("market.declared")}
+              </span>
+            </div>
+            <div className="mt-1 text-center text-muted text-[11px]">{t("market.otc")}</div>
+            <ul className="mt-2 divide-y divide-hairline border-t border-hairline">
+              {provider.legs.map((leg) => (
+                <li key={leg.currency} className="flex items-center justify-between gap-3 py-2">
+                  <span className="num text-[13px] text-muted">{leg.pair}</span>
+                  <span className="num text-[13px]">
+                    {leg.compact} {leg.currency}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </li>
+        )}
       </ul>
 
       <DexVolumeBlock
         rows={dexVolumes}
         symbol={symbol}
         rowHasPrice={markets.some((m) => isOwnDexMarket(m) && m.priceUsd != null)}
-        declared={declaredVolume}
-        provider={declaredProvider}
       />
+      {provider && <ProviderVolumeBlock row={provider} />}
     </section>
   );
 }

@@ -3150,7 +3150,9 @@
         "exchange_error": "the exchange returned something unreadable, we will retry",
         "coin_closed": "deposits and payouts closed here",
         "asset_closed": "trading closed here"
-      }
+      },
+      "otc": "OTC",
+      "declared": "declared"
     },
     "chainTurnover": {
       "title": "Coin turnover on its own network, 24h",
@@ -3163,10 +3165,6 @@
     },
     "dexVolume": {
       "title": "24h volume on our exchange",
-      "declaredUpdated": "Updated every 24 hours, across every currency this coin is exchanged into.",
-      "declaredProvider": "Funds are exchanged by {name}.",
-      "oursLabel": "Through the order books",
-      "declaredMixed": "These are different currencies — they do not add up into a single total.",
       "pairs": "Pairs with trades: {traded} of {total}",
       "clientTrades": "client trades, summed across every pair of this coin",
       "rowNote": "The Trientes DEX row above carries this same sum — the pair shown there is the one our price comes from.",
@@ -4042,6 +4040,12 @@
       "caption": "Price — the quote of our exchange's market maker; the volume on this chart is client trades only. This is not an aggregated market.",
       "asOf": "chain block {block}",
       "stale": "the series did not load — the numbers shown are the previous ones"
+    },
+    "providerVolume": {
+      "title": "24h turnover",
+      "role": "Liquidity provider",
+      "updated": "Updated every 24 hours, across every currency this coin is exchanged into.",
+      "mixed": "These are different currencies — they do not add up into a single total."
     }
   },
   "inviteCoin": {
