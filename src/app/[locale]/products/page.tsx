@@ -458,7 +458,17 @@ export default async function ProductCatalog({
       </p>
 
       {rows.length === 0 ? (
-        <p className="text-muted">{t("empty")}</p>
+        <div>
+          <p className="text-muted">{t("empty")}</p>
+          {country && worldTotal > 0 ? (
+            <Link
+              href={query({ scope: "world", country: null, city: null, page: null })}
+              className="mt-3 inline-flex min-h-11 items-center rounded-xl border border-accent px-4 text-sm font-medium text-accent"
+            >
+              {t("moreWorld", { count: worldTotal })}
+            </Link>
+          ) : null}
+        </div>
       ) : (
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {rows.map((r) => (
@@ -495,7 +505,7 @@ export default async function ProductCatalog({
       )}
 
       {/* Страновой отбор прячет позиции без продавца в этой стране — выход должен быть виден. */}
-      {country && worldTotal > total ? (
+      {country && rows.length > 0 && worldTotal > total ? (
         <p className="mt-5 text-sm">
           <Link href={query({ scope: "world", country: null, city: null, page: null })} className="underline">
             {t("moreWorld", { count: worldTotal - total })}

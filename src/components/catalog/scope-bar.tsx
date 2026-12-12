@@ -95,15 +95,19 @@ export function ScopeBar(props: ScopeBarProps) {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex w-full min-h-12 items-center gap-2 rounded-xl border border-hairline bg-card px-3.5 text-start"
+        className="flex w-full min-h-12 items-center gap-2 rounded-xl border border-hairline bg-card px-3.5 py-2 text-start"
         aria-expanded={open}
       >
         <span aria-hidden>📍</span>
-        <b className="min-w-0 truncate text-[15px]">{title}</b>
-        {props.guessed && props.mode === "country" ? (
-          <span className="hidden sm:inline text-[11.5px] text-muted">{props.labels.guess}</span>
-        ) : null}
-        <span className="ms-auto text-muted">{open ? "▴" : "▾"}</span>
+        {/* Подпись догадки видна и на телефоне: иначе человек не поймёт, почему ему
+            показывают Германию, а молча выдать догадку за факт нельзя (правило BD). */}
+        <span className="min-w-0 flex-1">
+          <b className="block truncate text-[15px]">{title}</b>
+          {props.guessed && props.mode === "country" ? (
+            <span className="block truncate text-[11.5px] font-normal text-muted">{props.labels.guess}</span>
+          ) : null}
+        </span>
+        <span className="text-muted">{open ? "▴" : "▾"}</span>
       </button>
 
       {open ? (
