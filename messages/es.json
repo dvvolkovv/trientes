@@ -5331,8 +5331,8 @@
       "label": "En la etiqueta",
       "column": {
         "us": "US",
-        "eu": "EU",
-        "uk": "UK",
+        "eu": "UE",
+        "uk": "RU",
         "jp": "JP",
         "cn": "CN"
       },
@@ -5778,19 +5778,28 @@
       "draftSaved": "Borrador guardado.",
       "companyNote": "Todo aquí se guarda para {company}.",
       "step": {
+        "own": "De quién es el producto",
         "find": "Buscar existente",
+        "policy": "Política",
         "kind": "Tipo de artículo",
         "category": "Categoría",
-        "basics": "Básicos",
-        "details": "Detalles y descripción",
-        "offer": "Mi oferta",
-        "stock": "Disponibilidad",
-        "finish": "Previsualizar y publicar",
+        "photos": "Fotos y video",
+        "name": "Nombre",
+        "desc": "Descripción",
+        "attrs": "Atributos",
+        "voice": "Locución",
         "formats": "Formatos",
-        "members": "Participantes",
-        "policy": "Política"
+        "place": "Dónde se vende",
+        "offer": "Mi oferta",
+        "check": "Vista previa",
+        "finish": "Previsualizar y publicar"
       },
       "blocked": {
+        "own": "Elige una de las dos respuestas: de ahí se desprende todo lo demás.",
+        "kind": "Elige qué estás agregando.",
+        "category": "Elige un grupo de catálogo.",
+        "direction": "Elige una dirección: define qué preguntaremos después.",
+        "photos": "Añade al menos una foto: sin portada la ficha no se puede publicar.",
         "name": "Introduce primero un nombre — un pasaporte sin él no se puede guardar.",
         "passport": "Guarda primero lo básico: este paso escribe en el pasaporte."
       },
@@ -5807,26 +5816,22 @@
         "dealersOnly": "Solo distribuidores autorizados"
       },
       "category": {
-        "hint": "La categoría decide qué características se piden a continuación."
-      },
-      "basics": {
-        "hint": "Nombre, origen y una foto de portada. Después de este paso el pasaporte ya se puede publicar."
+        "hint": "La categoría decide qué características se piden a continuación.",
+        "directionHint": "La dirección determina qué preguntaremos después: nivel, duración, qué llevar.",
+        "autoGroup": "El grupo de catálogo se completa solo: no lo pedimos dos veces.",
+        "noDirections": "Las direcciones de clases no se muestran aquí: solo existen para clases y pases.",
+        "title": "Grupo de catálogo"
       },
       "offer": {
         "hint": "El precio, la unidad y el cashback son solo tuyos: el pasaporte permanece compartido."
-      },
-      "stock": {
-        "piecesHint": "Pon el primer stock en un estante — eso hace que el artículo aparezca con existencias.",
-        "current": "En tus estantes ahora: {qty}",
-        "slotsHint": "La disponibilidad de una clase es su horario: los asientos se cuentan por sesión.",
-        "slotCount": "Sesiones en el horario: {count}",
-        "toSchedule": "Abrir el horario"
       },
       "finish": {
         "loading": "Comprobando el pasaporte…",
         "publishedHint": "El pasaporte está publicado en la nube de Trientes y tu oferta está en el escaparate.",
         "viewAsBuyer": "Ver como comprador",
-        "toPassport": "Abrir el pasaporte en el gabinete"
+        "toPassport": "Abrir el pasaporte en el gabinete",
+        "claimHint": "Dijiste que este es tu propio producto. Confirma los derechos de fabricante y la ficha recibirá una marca de marca.",
+        "claim": "Confirmar que es tu marca"
       },
       "preview": {
         "heading": "Como lo ve el comprador",
@@ -5845,10 +5850,6 @@
         "tabsHint": "Cada formato mantiene su propio precio, cashback y horario — ábrelo para completarlos.",
         "toTab": "Abrir «{name}»: precio y horario"
       },
-      "members": {
-        "hint": "Invita a una empresa de confianza para ayudar a completar este pasaporte — una agencia de contenidos, un responsable de producto, un socio. Solo editarán los bloques que abras, y nada más del pasaporte cambia de manos.",
-        "skip": "Este paso es opcional: la mayoría de los vendedores completan el pasaporte por sí mismos. Puedes invitar participantes más tarde desde la página del pasaporte."
-      },
       "policy": {
         "hint": "Una plantilla de política rellena previamente la configuración de este pasaporte y de tu oferta: acceso del vendedor, países, modo de precio, cashback, garantía y devoluciones. Cambia solo lo que necesites.",
         "auto": "Como en tu política empresarial",
@@ -5860,6 +5861,58 @@
         "fills": "Qué precompleta",
         "fillsEmpty": "Nada: cada campo queda como lo escribas.",
         "note": "La plantilla rellena los campos; los valores siguen siendo tuyos para editarlos. Cambiar la plantilla más tarde no afecta a los pasaportes ya creados."
+      },
+      "phase": {
+        "what": "Qué es",
+        "make": "Cómo se ve",
+        "sell": "Dónde y por cuánto",
+        "publish": "Publicar"
+      },
+      "own": {
+        "hint": "De esto se desprende todo lo demás: quién responde por la ficha y qué vas a rellenar.",
+        "mine": "Nuestro",
+        "mineAbout": "Lo hacemos nosotros mismos, o es nuestra marca, o prestamos el servicio.",
+        "mineNext": "empezamos un pasaporte desde cero",
+        "resale": "Revendemos algo de otro",
+        "resaleAbout": "Producto de otro fabricante. Su pasaporte probablemente ya existe — entonces solo añades tu precio y disponibilidad.",
+        "resaleNext": "buscamos primero en la nube",
+        "note": "El comprador ve la respuesta: tu propio producto puede llevar una marca de fabricante verificado; el de otro te muestra como vendedor."
+      },
+      "kind": {
+        "hint": "Mostrando lo que suele tener tu línea de negocio — {business}.",
+        "more": "Otra cosa — {count} más",
+        "note": "Esto decide solo una cosa: cómo se mide la disponibilidad — estantería, horario o nada — y qué botón recibe el comprador."
+      },
+      "photos": {
+        "hint": "La primera toma se convierte en la portada. Dispara directamente desde tu teléfono — puedes elegir varias a la vez."
+      },
+      "name": {
+        "hint": "Lo primero que lee el comprador. Después de este paso el pasaporte ya se puede publicar."
+      },
+      "desc": {
+        "hint": "Con tus propias palabras. Puedes dictarlo — el texto cae en el campo y lo editas."
+      },
+      "attrs": {
+        "hint": "Solo preguntamos por lo que realmente tiene la dirección o el grupo que elegiste."
+      },
+      "voice": {
+        "hint": "El comprador puede escuchar la descripción — en el coche o en movimiento. Este paso es opcional.",
+        "loading": "Recopilando capítulos…",
+        "nothing": "Nada que locutar aún: añade una descripción."
+      },
+      "check": {
+        "hint": "Así ve el comprador la ficha. La comprobación lee el sentido: contradicciones y promesas exageradas."
+      },
+      "skipStep": {
+        "photos": "Saltar — lo fotografiaré más tarde",
+        "voice": "Saltar — lo locutaré más tarde"
+      },
+      "place": {
+        "piecesHint": "Pon el primer stock en una estantería — el artículo entonces aparece como disponible y el comprador ve adónde ir.",
+        "current": "En tus estanterías ahora: {qty}",
+        "slotsHint": "La disponibilidad de una clase es su horario: las plazas se cuentan por sesión.",
+        "slotCount": "Sesiones en el horario: {count}",
+        "toSchedule": "Abrir el horario"
       }
     },
     "audio": {

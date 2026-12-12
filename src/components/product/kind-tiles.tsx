@@ -15,11 +15,24 @@ import { KIND_SPECS, PRODUCT_KINDS } from "@/lib/products/kinds";
  * Вид — `ADMIN_TILE` из общего модуля правил вида: своей копии правил не заводим
  * (болезнь списка локалей, уборка AU).
  */
-export function KindTiles({ value, onChange }: { value: string; onChange: (kind: string) => void }) {
+export function KindTiles({
+  value,
+  onChange,
+  only,
+}: {
+  value: string;
+  onChange: (kind: string) => void;
+  /**
+   * Какие типы показать и в каком порядке (слайс FX): мастер ставит первыми те, что
+   * бывают у этого рода занятий. Не передали — показываем все, как было.
+   */
+  only?: readonly string[];
+}) {
   const t = useTranslations("products");
+  const shown = only ? only.filter((k) => (PRODUCT_KINDS as readonly string[]).includes(k)) : PRODUCT_KINDS;
   return (
     <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
-      {PRODUCT_KINDS.map((k) => {
+      {shown.map((k) => {
         const active = value === k;
         return (
           <button
@@ -30,7 +43,7 @@ export function KindTiles({ value, onChange }: { value: string; onChange: (kind:
             className={`${ADMIN_TILE_CHOICE} ${active ? "border-accent" : ""} text-start`}
           >
             <span className="flex items-start gap-2">
-              <CardIcon name={KIND_SPECS[k].icon} className="h-5 w-5 shrink-0" />
+              <CardIcon name={KIND_SPECS[k as keyof typeof KIND_SPECS].icon} className="h-5 w-5 shrink-0" />
               {/* Имя типа переносится: по-русски «Занятие или мероприятие» в колонку
                   280-пиксельного экрана одной строкой не влезает и уезжало вбок
                   (найдено измерением, а не глазом). */}

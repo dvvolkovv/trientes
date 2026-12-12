@@ -5778,21 +5778,30 @@
       "draftSaved": "Draft saved.",
       "companyNote": "Everything here is saved for {company}.",
       "step": {
+        "own": "Whose product",
         "find": "Find existing",
-        "kind": "Item type",
-        "category": "Category",
-        "basics": "Basics",
-        "details": "Details and description",
-        "offer": "My offer",
-        "stock": "Availability",
-        "finish": "Preview and publish",
+        "policy": "Policy",
+        "kind": "What you add",
+        "category": "Kind of thing",
+        "photos": "Photos and video",
+        "name": "Name",
+        "desc": "Description",
+        "attrs": "Attributes",
+        "voice": "Voice-over",
         "formats": "Formats",
-        "members": "Participants",
-        "policy": "Policy"
+        "place": "Where it is sold",
+        "offer": "My offer",
+        "check": "Preview",
+        "finish": "Publish"
       },
       "blocked": {
-        "name": "Enter a name first — a passport without one cannot be saved.",
-        "passport": "Save the basics first: this step writes to the passport."
+        "own": "Pick one of the two answers — everything else follows from it.",
+        "kind": "Pick what you are adding.",
+        "category": "Pick a catalogue group.",
+        "direction": "Pick a direction — it decides what we ask next.",
+        "photos": "Add at least one photo: without a cover the card cannot be published.",
+        "name": "Enter a name — the passport cannot be saved without one.",
+        "passport": "Save the name first: this step writes into the passport."
       },
       "find": {
         "hint": "A passport may already exist in the Trientes cloud — then you only add your own offer instead of a second passport.",
@@ -5807,26 +5816,22 @@
         "dealersOnly": "Authorised dealers only"
       },
       "category": {
-        "hint": "The category decides which characteristics are asked for next."
-      },
-      "basics": {
-        "hint": "Name, origin and a cover photo. After this step the passport can already be published."
+        "hint": "The group decides which attributes we ask for next.",
+        "directionHint": "The direction decides what we ask next: level, duration, what to bring.",
+        "autoGroup": "The catalogue group fills itself in — we do not ask for it twice.",
+        "noDirections": "Class directions are not shown here: they only exist for classes and passes.",
+        "title": "Catalogue group"
       },
       "offer": {
         "hint": "Price, unit and cashback are yours alone: the passport stays shared."
-      },
-      "stock": {
-        "piecesHint": "Put the first stock on a shelf — that is what makes the item show as in stock.",
-        "current": "On your shelves now: {qty}",
-        "slotsHint": "Availability of a class is its schedule: seats are counted per session.",
-        "slotCount": "Sessions in the schedule: {count}",
-        "toSchedule": "Open the schedule"
       },
       "finish": {
         "loading": "Checking the passport…",
         "publishedHint": "The passport is published in the Trientes cloud and your offer is on the showcase.",
         "viewAsBuyer": "See it as a buyer",
-        "toPassport": "Open the passport in the cabinet"
+        "toPassport": "Open the passport in the cabinet",
+        "claimHint": "You said this is your own product. Confirm maker's rights and the card gets a brand mark.",
+        "claim": "Confirm this is your brand"
       },
       "preview": {
         "heading": "As the buyer sees it",
@@ -5845,10 +5850,6 @@
         "tabsHint": "Each format keeps its own price, cashback and schedule — open it to fill them in.",
         "toTab": "Open «{name}»: price and schedule"
       },
-      "members": {
-        "hint": "Invite a company you trust to help fill in this passport — a content agency, a product manager, a partner. They edit only the blocks you open, and nothing else about the passport changes hands.",
-        "skip": "This step is optional: most sellers fill the passport in themselves. You can invite participants later from the passport page."
-      },
       "policy": {
         "hint": "A policy template pre-fills the settings of this passport and of your offer: seller access, countries, price mode, cashback, warranty and returns. You change only what you need.",
         "auto": "As in your business policy",
@@ -5860,6 +5861,58 @@
         "fills": "What it pre-fills",
         "fillsEmpty": "Nothing: every field stays as you type it.",
         "note": "The template fills the fields; the values stay yours to edit. Changing the template later does not touch passports already created."
+      },
+      "phase": {
+        "what": "What it is",
+        "make": "How it looks",
+        "sell": "Where and how much",
+        "publish": "Publish"
+      },
+      "own": {
+        "hint": "Everything else follows from this: who answers for the card and what you will fill in.",
+        "mine": "Ours",
+        "mineAbout": "We make it ourselves, or it is our brand, or we provide the service.",
+        "mineNext": "we start a passport from scratch",
+        "resale": "We resell someone else's",
+        "resaleAbout": "Another maker's product. Its passport most likely exists — then you only add your price and availability.",
+        "resaleNext": "we search the cloud first",
+        "note": "The buyer sees the answer: your own product can carry a verified-maker mark, someone else's shows you as the seller."
+      },
+      "kind": {
+        "hint": "Showing what your line of business usually has — {business}.",
+        "more": "Something else — {count} more",
+        "note": "This decides one thing only: how availability is measured — shelf, schedule or nothing — and which button the buyer gets."
+      },
+      "photos": {
+        "hint": "The first shot becomes the cover. Shoot straight from your phone — you can pick several at once."
+      },
+      "name": {
+        "hint": "What the buyer reads first. After this step the passport can already be published."
+      },
+      "desc": {
+        "hint": "In your own words. You can dictate — the text lands in the field and you edit it."
+      },
+      "attrs": {
+        "hint": "We only ask what the direction or group you picked actually has."
+      },
+      "voice": {
+        "hint": "The buyer can listen to the description — in the car or on the move. This step is optional.",
+        "loading": "Collecting chapters…",
+        "nothing": "Nothing to voice yet: add a description."
+      },
+      "check": {
+        "hint": "This is how the buyer sees the card. The check reads meaning: contradictions and overblown promises."
+      },
+      "skipStep": {
+        "photos": "Skip — I will photograph it later",
+        "voice": "Skip — I will voice it later"
+      },
+      "place": {
+        "piecesHint": "Put the first stock on a shelf — the item then shows as available and the buyer sees where to go.",
+        "current": "On your shelves now: {qty}",
+        "slotsHint": "Availability of a class is its schedule: seats are counted per session.",
+        "slotCount": "Sessions in the schedule: {count}",
+        "toSchedule": "Open the schedule"
       }
     },
     "audio": {

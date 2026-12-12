@@ -5778,19 +5778,28 @@
       "draftSaved": "Nacrt je spremljen.",
       "companyNote": "Sve se ovdje sprema za {company}.",
       "step": {
+        "own": "Čiji je proizvod",
         "find": "Pronaći postojeće",
+        "policy": "Politika",
         "kind": "Vrsta artikla",
         "category": "Kategorija",
-        "basics": "Osnove",
-        "details": "Pojedinosti i opis",
-        "offer": "Moja ponuda",
-        "stock": "Dostupnost",
-        "finish": "Pregled i objava",
+        "photos": "Fotografije i video",
+        "name": "Naziv",
+        "desc": "Opis",
+        "attrs": "Svojstva",
+        "voice": "Govorna obrada",
         "formats": "Formati",
-        "members": "Sudionici",
-        "policy": "Politika"
+        "place": "Gdje se prodaje",
+        "offer": "Moja ponuda",
+        "check": "Pregled",
+        "finish": "Pregled i objava"
       },
       "blocked": {
+        "own": "Odabrati jedan od dva odgovora — sve ostalo proizlazi iz toga",
+        "kind": "Odabrati što dodajete",
+        "category": "Odabrati grupu kataloga",
+        "direction": "Odabrati smjer — određuje što ćemo dalje pitati",
+        "photos": "Dodati barem jednu fotografiju: bez naslovnice kartica se ne može objaviti",
         "name": "Prvo unijeti naziv — putovnicu bez njega nije moguće spremiti.",
         "passport": "Najprije spremiti osnove: ovaj korak zapisuje u putovnicu."
       },
@@ -5807,26 +5816,22 @@
         "dealersOnly": "Samo ovlašteni distributeri"
       },
       "category": {
-        "hint": "Kategorija određuje koja se svojstva traže dalje."
-      },
-      "basics": {
-        "hint": "Naziv, podrijetlo i naslovna fotografija. Nakon ovog koraka putovnica se već može objaviti."
+        "hint": "Kategorija određuje koja se svojstva traže dalje.",
+        "directionHint": "Smjer određuje što ćemo dalje pitati: razinu, trajanje, što ponijeti",
+        "autoGroup": "Grupa kataloga popunjava se sama — ne tražimo je dvaput",
+        "noDirections": "Smjerovi tečajeva se ovdje ne prikazuju: postoje samo za tečajeve i propusnice",
+        "title": "Kataloška grupa"
       },
       "offer": {
         "hint": "Cijena, jedinica i povrat novca su samo vaši: putovnica ostaje zajednička."
-      },
-      "stock": {
-        "piecesHint": "Staviti prvu zalihu na policu — time će se artikl prikazati kao dostupan.",
-        "current": "Na vašim policama sada: {qty}",
-        "slotsHint": "Dostupnost tečaja je njegov raspored: mjesta se broje po terminu.",
-        "slotCount": "Termina u rasporedu: {count}",
-        "toSchedule": "Otvoriti raspored"
       },
       "finish": {
         "loading": "Provjera putovnice…",
         "publishedHint": "Putovnica je objavljena u oblaku Trientes, a vaša ponuda je u izlogu.",
         "viewAsBuyer": "Pogledati kao kupac",
-        "toPassport": "Otvoriti putovnicu u profilu"
+        "toPassport": "Otvoriti putovnicu u profilu",
+        "claimHint": "Naveli ste da je ovo vaš vlastiti proizvod. Potvrdite prava proizvođača i kartica dobiva oznaku brenda",
+        "claim": "Potvrditi da je ovo vaš brend"
       },
       "preview": {
         "heading": "Kako to vidi kupac",
@@ -5845,10 +5850,6 @@
         "tabsHint": "Svaki format ima vlastitu cijenu, povrat novca i raspored — otvorite ga da ih popunite.",
         "toTab": "Otvorite «{name}»: cijena i raspored"
       },
-      "members": {
-        "hint": "Pozovite tvrtku kojoj vjerujete da pomogne ispuniti ovu putovnicu — sadržajnu agenciju, voditelja proizvoda, partnera. Uređuju samo blokove koje otvorite, a ništa drugo u vezi s putovnicom ne mijenja vlasnika.",
-        "skip": "Ovaj je korak opcionalan: većina prodavatelja putovnicu ispunjava sama. Sudionike možete pozvati kasnije sa stranice putovnice."
-      },
       "policy": {
         "hint": "Predložak politike unaprijed ispunjava postavke ove putovnice i vaše ponude: pristup prodavača, zemlje, način određivanja cijene, cashback, jamstvo i povrate. Promijenite samo što trebate",
         "auto": "Kao u vašoj poslovnoj politici",
@@ -5860,6 +5861,58 @@
         "fills": "Što unaprijed ispunjava",
         "fillsEmpty": "Ništa: svako polje ostaje onako kako ga upišete.",
         "note": "Predložak ispunjava polja; vrijednosti i dalje možete uređivati. Naknadna promjena predloška ne utječe na već izrađene putovnice."
+      },
+      "phase": {
+        "what": "Što je to",
+        "make": "Kako izgleda",
+        "sell": "Gdje i koliko",
+        "publish": "Objaviti"
+      },
+      "own": {
+        "hint": "Sve ostalo proizlazi iz toga: tko odgovara za karticu i što ćete popunjavati.",
+        "mine": "Naše",
+        "mineAbout": "Radimo ga sami, ili je to naš brend, ili mi pružamo uslugu.",
+        "mineNext": "pokrećemo putovnicu od nule",
+        "resale": "Preprodajemo tuđe",
+        "resaleAbout": "Proizvod drugog proizvođača. Njegova putovnica najvjerojatnije postoji — tada samo dodajete svoju cijenu i dostupnost.",
+        "resaleNext": "prvo pretražujemo oblak",
+        "note": "Kupac vidi odgovor: vaš vlastiti proizvod može nositi oznaku verificiranog proizvođača, za tuđi se prikazujete kao prodavatelj."
+      },
+      "kind": {
+        "hint": "Prikazuje ono što vaš poslovni pravac obično ima — {business}.",
+        "more": "Nešto drugo — još {count}",
+        "note": "Ovo odlučuje samo jednu stvar: kako se mjeri dostupnost — polica, raspored ili ništa — i koju tipku kupac dobiva."
+      },
+      "photos": {
+        "hint": "Prva fotografija postaje naslovnica. Snimiti izravno telefonom — može se odabrati nekoliko odjednom."
+      },
+      "name": {
+        "hint": "Ono što kupac prvo čita. Nakon ovog koraka putovnica se već može objaviti."
+      },
+      "desc": {
+        "hint": "Vlastitim riječima. Možete diktirati — tekst se upisuje u polje i zatim ga urediti."
+      },
+      "attrs": {
+        "hint": "Pitajmo samo ono što odabrani smjer ili grupa zaista ima."
+      },
+      "voice": {
+        "hint": "Kupac može slušati opis — u autu ili u hodu. Ovaj je korak opcionalan.",
+        "loading": "Sastavljanje poglavlja…",
+        "nothing": "Još nema što snimiti: dodajte opis."
+      },
+      "check": {
+        "hint": "Tako kupac vidi karticu. Provjera čita smisao: proturječnosti i prenapuhana obećanja."
+      },
+      "skipStep": {
+        "photos": "Preskočiti — fotografirati ću kasnije",
+        "voice": "Preskočiti — snimit ću glas kasnije"
+      },
+      "place": {
+        "piecesHint": "Staviti prvi zalihu na policu — stavka se tada prikazuje kao dostupna i kupac vidi kamo ići.",
+        "current": "Na vašim policama sada: {qty}",
+        "slotsHint": "Dostupnost razreda je njegov raspored: mjesta se broje po terminu.",
+        "slotCount": "Termini u rasporedu: {count}",
+        "toSchedule": "Otvoriti raspored"
       }
     },
     "audio": {

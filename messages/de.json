@@ -190,7 +190,7 @@
     "indicators": "Indikatoren",
     "volumePane": "Volumen",
     "reducedGranularity": "Begrenzte Daten – diese Münze ist nicht auf Binance, zeige Tageskerzen",
-    "ma": "MA",
+    "ma": "GD",
     "ema": "EMA",
     "bollinger": "Bollinger",
     "rsi": "RSI",
@@ -5778,19 +5778,28 @@
       "draftSaved": "Entwurf gespeichert.",
       "companyNote": "Alles hier wird für {company} gespeichert.",
       "step": {
+        "own": "Wessen Produkt",
         "find": "Vorhandenes finden",
+        "policy": "Richtlinie",
         "kind": "Artikeltyp",
         "category": "Kategorie",
-        "basics": "Grundlagen",
-        "details": "Details und Beschreibung",
-        "offer": "Mein Angebot",
-        "stock": "Verfügbarkeit",
-        "finish": "Vorschau und veröffentlichen",
+        "photos": "Fotos und Video",
+        "name": "Name",
+        "desc": "Beschreibung",
+        "attrs": "Attribute",
+        "voice": "Vertonung",
         "formats": "Formate",
-        "members": "Teilnehmer",
-        "policy": "Richtlinie"
+        "place": "Wo es verkauft wird",
+        "offer": "Mein Angebot",
+        "check": "Vorschau",
+        "finish": "Vorschau und veröffentlichen"
       },
       "blocked": {
+        "own": "Wähle eine der beiden Antworten — alles Weitere ergibt sich daraus.",
+        "kind": "Wähle, was du hinzufügst.",
+        "category": "Wähle eine Kataloggruppe.",
+        "direction": "Wähle eine Ausrichtung — sie bestimmt, was wir als Nächstes fragen.",
+        "photos": "Füge mindestens ein Foto hinzu: Ohne Titelbild kann die Karte nicht veröffentlicht werden.",
         "name": "Gib zuerst einen Namen ein — ein Pass ohne Namen kann nicht gespeichert werden",
         "passport": "Speichere zuerst die Grundlagen: Dieser Schritt schreibt in den Pass"
       },
@@ -5807,26 +5816,22 @@
         "dealersOnly": "Nur autorisierte Händler"
       },
       "category": {
-        "hint": "Die Kategorie bestimmt, welche Merkmale als Nächstes abgefragt werden"
-      },
-      "basics": {
-        "hint": "Name, Herkunft und ein Titelbild. Nach diesem Schritt kann der Pass bereits veröffentlicht werden"
+        "hint": "Die Kategorie bestimmt, welche Merkmale als Nächstes abgefragt werden",
+        "directionHint": "Die Ausrichtung bestimmt, was wir als Nächstes fragen: Niveau, Dauer, was mitzubringen ist.",
+        "autoGroup": "Die Kataloggruppe füllt sich von selbst aus — wir fragen sie nicht doppelt ab.",
+        "noDirections": "Kursausrichtungen werden hier nicht angezeigt: Sie gibt es nur für Kurse und Pässe.",
+        "title": "Kataloggruppe"
       },
       "offer": {
         "hint": "Preis, Einheit und Cashback gehören nur dir: Der Pass bleibt geteilt"
-      },
-      "stock": {
-        "piecesHint": "Lege den ersten Bestand in ein Regal — so wird der Artikel als verfügbar angezeigt",
-        "current": "Jetzt in deinen Regalen: {qty}",
-        "slotsHint": "Die Verfügbarkeit einer Klasse ist ihr Zeitplan: Plätze werden pro Sitzung gezählt",
-        "slotCount": "Sitzungen im Zeitplan: {count}",
-        "toSchedule": "Zeitplan öffnen"
       },
       "finish": {
         "loading": "Pass wird geprüft…",
         "publishedHint": "Der Pass ist in der Trientes-Cloud veröffentlicht und dein Angebot steht im Schaufenster",
         "viewAsBuyer": "Als Käufer ansehen",
-        "toPassport": "Pass im Cabinet öffnen"
+        "toPassport": "Pass im Cabinet öffnen",
+        "claimHint": "Du hast angegeben, dass dies dein eigenes Produkt ist. Bestätige die Herstellerrechte, dann erhält die Karte ein Markenzeichen.",
+        "claim": "Bestätigen, dass dies deine Marke ist"
       },
       "preview": {
         "heading": "So sieht es der Käufer",
@@ -5845,10 +5850,6 @@
         "tabsHint": "Jedes Format hat eigenen Preis, Cashback und Zeitplan — öffne es, um sie auszufüllen",
         "toTab": "Öffne «{name}»: Preis und Zeitplan"
       },
-      "members": {
-        "hint": "Laden Sie ein vertrauenswürdiges Unternehmen ein, beim Ausfüllen dieses Passes zu helfen — z. B. eine Content-Agentur, einen Product Manager, einen Partner. Es bearbeitet nur die von Ihnen geöffneten Blöcke, und sonst wechselt nichts am Pass den Besitzer.",
-        "skip": "Dieser Schritt ist optional: Die meisten Verkäufer füllen den Pass selbst aus. Sie können Teilnehmer später über die Pass-Seite einladen."
-      },
       "policy": {
         "hint": "Eine Richtlinienvorlage füllt die Einstellungen dieses Passes und Ihres Angebots vorab aus: Verkäuferzugriff, Länder, Preismodus, Cashback, Garantie und Rückgaben. Sie ändern nur, was Sie benötigen",
         "auto": "Wie in Ihrer Geschäftsrichtlinie",
@@ -5860,6 +5861,58 @@
         "fills": "Was vorausgefüllt wird",
         "fillsEmpty": "Nichts: Jedes Feld bleibt so, wie Sie es eingeben.",
         "note": "Die Vorlage füllt die Felder aus; die Werte bleiben von Ihnen bearbeitbar. Eine spätere Änderung der Vorlage wirkt sich nicht auf bereits erstellte Pässe aus."
+      },
+      "phase": {
+        "what": "Was es ist",
+        "make": "Wie es aussieht",
+        "sell": "Wo und wie viel",
+        "publish": "Veröffentlichen"
+      },
+      "own": {
+        "hint": "Alles Weitere ergibt sich daraus: wer für die Karte verantwortlich ist und was du ausfüllst.",
+        "mine": "Unseres",
+        "mineAbout": "Wir stellen es selbst her, oder es ist unsere Marke, oder wir erbringen die Dienstleistung.",
+        "mineNext": "wir starten einen Pass von Grund auf",
+        "resale": "Wir verkaufen etwas von jemand anderem weiter",
+        "resaleAbout": "Das Produkt eines anderen Herstellers. Sein Pass existiert höchstwahrscheinlich bereits — dann fügst du nur deinen Preis und deine Verfügbarkeit hinzu.",
+        "resaleNext": "wir durchsuchen zuerst die Cloud",
+        "note": "Der Käufer sieht die Antwort: Dein eigenes Produkt kann ein verifiziertes Herstellerzeichen tragen, bei fremden Produkten wirst du als Verkäufer angezeigt."
+      },
+      "kind": {
+        "hint": "Wir zeigen, was dein Geschäftsbereich üblicherweise hat — {business}.",
+        "more": "Etwas anderes — {count} weitere",
+        "note": "Das entscheidet nur eines: wie die Verfügbarkeit gemessen wird — Regal, Zeitplan oder nichts — und welche Schaltfläche der Käufer bekommt"
+      },
+      "photos": {
+        "hint": "Die erste Aufnahme wird zum Titelbild. Fotografiere direkt mit deinem Handy — du kannst mehrere auf einmal auswählen"
+      },
+      "name": {
+        "hint": "Was der Käufer zuerst liest. Nach diesem Schritt kann der Pass bereits veröffentlicht werden"
+      },
+      "desc": {
+        "hint": "Mit deinen eigenen Worten. Du kannst diktieren — der Text landet im Feld und du bearbeitest ihn"
+      },
+      "attrs": {
+        "hint": "Wir fragen nur nach dem, was die Richtung oder Gruppe, die du gewählt hast, tatsächlich hat"
+      },
+      "voice": {
+        "hint": "Der Käufer kann sich die Beschreibung anhören — im Auto oder unterwegs. Dieser Schritt ist optional",
+        "loading": "Kapitel werden gesammelt…",
+        "nothing": "Noch nichts zum Vertonen: Füge eine Beschreibung hinzu"
+      },
+      "check": {
+        "hint": "So sieht der Käufer die Karte. Die Prüfung liest den Sinn: Widersprüche und übertriebene Versprechen"
+      },
+      "skipStep": {
+        "photos": "Überspringen — ich fotografiere es später",
+        "voice": "Überspringen — ich vertone es später"
+      },
+      "place": {
+        "piecesHint": "Lege den ersten Bestand ins Regal — der Artikel wird dann als verfügbar angezeigt und der Käufer sieht, wohin er gehen soll",
+        "current": "Jetzt auf deinen Regalen: {qty}",
+        "slotsHint": "Die Verfügbarkeit einer Klasse ist ihr Zeitplan: Plätze werden pro Termin gezählt",
+        "slotCount": "Termine im Zeitplan: {count}",
+        "toSchedule": "Zeitplan öffnen"
       }
     },
     "audio": {

@@ -644,11 +644,18 @@ export function TextSection({ v, set, field, rows }: Base & { field: "descriptio
  * категорию каталога и меняет состав полей характеристик, то есть это решение, а не
  * настройка. Справочник пуст — куска нет вовсе (правило BI «обманка хуже отказа»).
  */
-export function RubricSection({ v, set, tree, locale }: Base & { tree: RubricNode[]; locale: string }) {
+export function RubricSection({
+  v,
+  set,
+  tree,
+  locale,
+  compact,
+}: Base & { tree: RubricNode[]; locale: string; compact?: boolean }) {
   return (
     <RubricPicker
       tree={tree}
       locale={locale}
+      compact={compact}
       rubricId={v.rubricId}
       styleIds={v.rubricStyleIds}
       onPick={(id) => set("rubricId", id)}

@@ -30,6 +30,7 @@ export function RubricPicker({
   styleIds,
   onPick,
   onStyles,
+  compact = false,
 }: {
   tree: RubricNode[];
   locale: string;
@@ -37,6 +38,11 @@ export function RubricPicker({
   styleIds: string[];
   onPick: (id: string | null) => void;
   onStyles: (ids: string[]) => void;
+  /**
+   * В мастере заголовок шага уже назвал, что спрашивается, и вторая подпись «Рубрика
+   * занятия» давала одной вещи два имени (болезнь BQ, поймано живым прогоном FX).
+   */
+  compact?: boolean;
 }) {
   const t = useTranslations("cabinetProducts");
   const [query, setQuery] = useState("");
@@ -52,8 +58,12 @@ export function RubricPicker({
 
   return (
     <section className="space-y-2">
-      <span className={LABEL}>{t("field.rubric")}</span>
-      <span className="block text-[11px] text-muted">{t("rubricHint")}</span>
+      {compact ? null : (
+        <>
+          <span className={LABEL}>{t("field.rubric")}</span>
+          <span className="block text-[11px] text-muted">{t("rubricHint")}</span>
+        </>
+      )}
 
       {chosen ? (
         <div className="space-y-2 rounded-[18px] border border-accent bg-card p-3">

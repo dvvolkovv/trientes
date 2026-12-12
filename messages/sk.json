@@ -5778,19 +5778,28 @@
       "draftSaved": "Koncept uložený.",
       "companyNote": "Všetko sa tu ukladá pre {company}.",
       "step": {
+        "own": "Čí produkt",
         "find": "Nájsť existujúci",
+        "policy": "Politika",
         "kind": "Typ položky",
         "category": "Kategória",
-        "basics": "Základné údaje",
-        "details": "Detaily a popis",
-        "offer": "Moja ponuka",
-        "stock": "Dostupnosť",
-        "finish": "Náhľad a publikovanie",
+        "photos": "Fotky a video",
+        "name": "Názov",
+        "desc": "Popis",
+        "attrs": "Atribúty",
+        "voice": "Dabing",
         "formats": "Formáty",
-        "members": "Účastníci",
-        "policy": "Politika"
+        "place": "Kde sa predáva",
+        "offer": "Moja ponuka",
+        "check": "Náhľad",
+        "finish": "Náhľad a publikovanie"
       },
       "blocked": {
+        "own": "Vyberte jednu z dvoch odpovedí — všetko ostatné z nej vyplýva.",
+        "kind": "Vyberte, čo pridávate.",
+        "category": "Vyberte skupinu v katalógu.",
+        "direction": "Vyberte smer — určí, na čo sa budeme ďalej pýtať.",
+        "photos": "Pridajte aspoň jednu fotku: bez titulnej fotky sa karta nedá zverejniť.",
         "name": "Najprv zadajte názov — pas bez neho nemožno uložiť.",
         "passport": "Najprv uložte základy: tento krok zapisuje do pasu."
       },
@@ -5807,26 +5816,22 @@
         "dealersOnly": "Len autorizovaní predajcovia"
       },
       "category": {
-        "hint": "Kategória určuje, ktoré vlastnosti sa budú vyžadovať ďalej."
-      },
-      "basics": {
-        "hint": "Názov, pôvod a titulná fotka. Po tomto kroku možno pas už publikovať."
+        "hint": "Kategória určuje, ktoré vlastnosti sa budú vyžadovať ďalej.",
+        "directionHint": "Smer určuje, na čo sa budeme ďalej pýtať: úroveň, trvanie, čo si priniesť.",
+        "autoGroup": "Skupina v katalógu sa vyplní sama — nepýtame sa na ňu dvakrát.",
+        "noDirections": "Smery kurzov sa tu nezobrazujú: existujú iba pre kurzy a permanentky.",
+        "title": "Katalógová skupina"
       },
       "offer": {
         "hint": "Cena, jednotka a cashback sú len vaše: pas zostáva zdieľaný."
-      },
-      "stock": {
-        "piecesHint": "Umiestnite prvé zásoby na poličku — tým sa položka zobrazí ako skladom.",
-        "current": "Na vašich poličkách teraz: {qty}",
-        "slotsHint": "Dostupnosť kurzu je jeho rozvrh: miesta sa počítajú na reláciu.",
-        "slotCount": "Relácie v rozvrhu: {count}",
-        "toSchedule": "Otvoriť rozvrh"
       },
       "finish": {
         "loading": "Kontroluje sa pas…",
         "publishedHint": "Pas je publikovaný v cloude Trientes a vaša ponuka je vo výklade.",
         "viewAsBuyer": "Zobraziť ako kupujúci",
-        "toPassport": "Otvoriť pas v profile"
+        "toPassport": "Otvoriť pas v profile",
+        "claimHint": "Povedali ste, že je to váš vlastný produkt. Potvrďte práva výrobcu a karta dostane značku značky.",
+        "claim": "Potvrďte, že je to vaša značka"
       },
       "preview": {
         "heading": "Ako to vidí kupujúci",
@@ -5845,10 +5850,6 @@
         "tabsHint": "Každý formát má vlastnú cenu, cashback a rozvrh — otvorte ho a vyplňte ich.",
         "toTab": "Otvoriť «{name}»: cena a rozvrh"
       },
-      "members": {
-        "hint": "Pozvite spoločnosť, ktorej dôverujete, aby pomohla vyplniť tento pas — obsahovú agentúru, produktového manažéra, partnera. Upravujú iba bloky, ktoré im otvoríte, a nič iné ohľadom pasu nemení vlastníctvo.",
-        "skip": "Tento krok je voliteľný: väčšina predajcov vypĺňa pas sama. Účastníkov môžete pozvať neskôr zo stránky pasu."
-      },
       "policy": {
         "hint": "Šablóna politiky predvyplní nastavenia tohto pasu a vašej ponuky: prístup predajcu, krajiny, cenový režim, cashback, záruka a vrátenia. Meníte len to, čo potrebujete",
         "auto": "Ako vo vašej firemnej politike",
@@ -5860,6 +5861,58 @@
         "fills": "Čo predvyplní",
         "fillsEmpty": "Nič: každé pole zostane tak, ako ho zadáte.",
         "note": "Šablóna vypĺňa polia; hodnoty zostávajú na vás na úpravu. Neskoršia zmena šablóny sa nedotkne už vytvorených pasov."
+      },
+      "phase": {
+        "what": "Čo to je",
+        "make": "Ako vyzerá",
+        "sell": "Kde a za koľko",
+        "publish": "Zverejniť"
+      },
+      "own": {
+        "hint": "Všetko ostatné z toho vyplýva: kto zodpovedá za kartu a čo budete vypĺňať.",
+        "mine": "Naše",
+        "mineAbout": "Vyrábame to sami, alebo je to naša značka, alebo poskytujeme službu.",
+        "mineNext": "začíname pas od nuly",
+        "resale": "Ďalej predávame cudzie",
+        "resaleAbout": "Produkt iného výrobcu. Jeho pas s najväčšou pravdepodobnosťou existuje — potom pridáte iba svoju cenu a dostupnosť.",
+        "resaleNext": "najprv hľadáme v cloude",
+        "note": "Kupujúci vidí odpoveď: váš vlastný produkt môže niesť značku overeného výrobcu, pri cudzom sa zobrazíte ako predajca."
+      },
+      "kind": {
+        "hint": "Zobrazujeme to, čo vaša oblasť podnikania zvyčajne má — {business}.",
+        "more": "Niečo iné — ešte {count}",
+        "note": "Rozhoduje iba o jednom: ako sa meria dostupnosť — regál, rozvrh alebo nič — a aké tlačidlo kupujúci dostane."
+      },
+      "photos": {
+        "hint": "Prvý záber sa stane titulnou fotkou. Odfoťte priamo z telefónu — môžete vybrať viac naraz."
+      },
+      "name": {
+        "hint": "To, čo si kupujúci prečíta ako prvé. Po tomto kroku sa už pas dá zverejniť."
+      },
+      "desc": {
+        "hint": "Vlastnými slovami. Môžete diktovať — text sa vloží do poľa a upravíte ho."
+      },
+      "attrs": {
+        "hint": "Pýtame sa iba na to, čo má skutočne smer alebo skupina, ktorú ste vybrali."
+      },
+      "voice": {
+        "hint": "Kupujúci si môže popis vypočuť — v aute alebo na cestách. Tento krok je voliteľný.",
+        "loading": "Zbierame kapitoly…",
+        "nothing": "Zatiaľ niet čo nahovoriť: pridajte popis."
+      },
+      "check": {
+        "hint": "Takto kupujúci vidí kartu. Kontrola číta význam: rozpory a prehnané sľuby."
+      },
+      "skipStep": {
+        "photos": "Preskočiť — odfotím to neskôr",
+        "voice": "Preskočiť — nahovorím to neskôr"
+      },
+      "place": {
+        "piecesHint": "Dajte prvý kus na regál — položka sa potom ukáže ako dostupná a kupujúci uvidí, kam má ísť.",
+        "current": "Na vašich regáloch teraz: {qty}",
+        "slotsHint": "Dostupnosť kurzu je jeho rozvrh: miesta sa rátajú na každé stretnutie.",
+        "slotCount": "Stretnutia v rozvrhu: {count}",
+        "toSchedule": "Otvoriť harmonogram"
       }
     },
     "audio": {

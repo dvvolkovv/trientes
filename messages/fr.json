@@ -5778,19 +5778,28 @@
       "draftSaved": "Brouillon enregistré.",
       "companyNote": "Tout ici est enregistré pour {company}.",
       "step": {
+        "own": "À qui est le produit",
         "find": "Trouver un article existant",
+        "policy": "Politique",
         "kind": "Type d'article",
         "category": "Catégorie",
-        "basics": "Bases",
-        "details": "Détails et description",
-        "offer": "Mon offre",
-        "stock": "Disponibilité",
-        "finish": "Aperçu et publication",
+        "photos": "Photos et vidéo",
+        "name": "Nom",
+        "desc": "Description",
+        "attrs": "Attributs",
+        "voice": "Voix off",
         "formats": "Formats",
-        "members": "Participants",
-        "policy": "Politique"
+        "place": "Où il est vendu",
+        "offer": "Mon offre",
+        "check": "Aperçu",
+        "finish": "Aperçu et publication"
       },
       "blocked": {
+        "own": "Choisissez l’une des deux réponses — tout le reste en découle.",
+        "kind": "Choisissez ce que vous ajoutez.",
+        "category": "Choisissez un groupe de catalogue.",
+        "direction": "Choisissez une orientation — cela détermine ce que nous demandons ensuite.",
+        "photos": "Ajoutez au moins une photo : sans couverture, la fiche ne peut pas être publiée.",
         "name": "Saisissez d'abord un nom — un passeport sans nom ne peut pas être enregistré.",
         "passport": "Enregistrez d'abord les bases : cette étape écrit dans le passeport."
       },
@@ -5807,26 +5816,22 @@
         "dealersOnly": "Revendeurs agréés uniquement"
       },
       "category": {
-        "hint": "La catégorie détermine quelles caractéristiques seront demandées ensuite."
-      },
-      "basics": {
-        "hint": "Nom, origine et une photo de couverture. Après cette étape, le passeport peut déjà être publié."
+        "hint": "La catégorie détermine quelles caractéristiques seront demandées ensuite.",
+        "directionHint": "L’orientation détermine ce que nous demandons ensuite : niveau, durée, quoi apporter.",
+        "autoGroup": "Le groupe de catalogue se remplit automatiquement — nous ne le demandons pas deux fois.",
+        "noDirections": "Les orientations de cours ne sont pas affichées ici : elles existent uniquement pour les cours et les abonnements.",
+        "title": "Groupe de catalogue"
       },
       "offer": {
         "hint": "Le prix, l’unité et le cashback n’engagent que vous : le passeport reste partagé."
-      },
-      "stock": {
-        "piecesHint": "Mettez le premier stock en rayon — c’est cela qui fait apparaître l’article comme en stock.",
-        "current": "Sur vos rayons maintenant : {qty}",
-        "slotsHint": "La disponibilité d’un cours dépend de son planning : les places sont comptées par séance.",
-        "slotCount": "Séances au planning : {count}",
-        "toSchedule": "Ouvrir le planning"
       },
       "finish": {
         "loading": "Vérification du passeport…",
         "publishedHint": "Le passeport est publié dans le cloud Trientes et votre offre est en vitrine.",
         "viewAsBuyer": "Voir comme un acheteur",
-        "toPassport": "Ouvrir le passeport dans le cabinet"
+        "toPassport": "Ouvrir le passeport dans le cabinet",
+        "claimHint": "Vous avez indiqué qu’il s’agit de votre propre produit. Confirmez les droits du fabricant et la fiche recevra un marquage de marque.",
+        "claim": "Confirmer que c’est votre marque"
       },
       "preview": {
         "heading": "Tel que l’acheteur le voit",
@@ -5845,10 +5850,6 @@
         "tabsHint": "Chaque format conserve son propre prix, cashback et planning — ouvrez-le pour les renseigner.",
         "toTab": "Ouvrir «{name}»: prix et planning"
       },
-      "members": {
-        "hint": "Invitez une entreprise de confiance pour aider à remplir ce passeport — une agence de contenu, un chef de produit, un partenaire. Elle ne modifie que les blocs que vous ouvrez, et rien d'autre du passeport ne change de mains.",
-        "skip": "Cette étape est facultative : la plupart des vendeurs remplissent eux-mêmes le passeport. Vous pourrez inviter des participants plus tard depuis la page du passeport."
-      },
       "policy": {
         "hint": "Un modèle de politique préremplit les paramètres de ce passeport et de votre offre : accès vendeur, pays, mode de prix, cashback, garantie et retours. Vous ne modifiez que ce dont vous avez besoin.",
         "auto": "Comme dans votre politique commerciale",
@@ -5860,6 +5861,58 @@
         "fills": "Ce qu'il pré-remplit",
         "fillsEmpty": "Rien : chaque champ reste tel que vous le saisissez.",
         "note": "Le modèle remplit les champs ; les valeurs restent modifiables par vous. Modifier le modèle plus tard ne touche pas aux passeports déjà créés."
+      },
+      "phase": {
+        "what": "Ce que c’est",
+        "make": "À quoi ça ressemble",
+        "sell": "Où et combien",
+        "publish": "Publier"
+      },
+      "own": {
+        "hint": "Tout découle de cela : qui répond de la fiche et ce que vous remplirez.",
+        "mine": "À nous",
+        "mineAbout": "Nous le fabriquons nous-mêmes, ou c'est notre marque, ou nous fournissons le service.",
+        "mineNext": "nous lançons un passeport à partir de zéro",
+        "resale": "Nous revendons celui de quelqu'un d'autre",
+        "resaleAbout": "Produit d'un autre fabricant. Son passeport existe très probablement — vous n'ajoutez alors que votre prix et votre disponibilité.",
+        "resaleNext": "nous cherchons d'abord dans le cloud",
+        "note": "L'acheteur voit la réponse : votre propre produit peut porter un badge de fabricant vérifié, celui de quelqu'un d'autre vous montre comme vendeur."
+      },
+      "kind": {
+        "hint": "Affiche ce que propose habituellement votre secteur d'activité — {business}.",
+        "more": "Autre chose — {count} de plus",
+        "note": "Cela décide une seule chose : comment la disponibilité est mesurée — en stock, au planning ou pas du tout — et quel bouton l'acheteur reçoit."
+      },
+      "photos": {
+        "hint": "La première prise devient la couverture. Prenez-les directement avec votre téléphone — vous pouvez en choisir plusieurs à la fois."
+      },
+      "name": {
+        "hint": "Ce que l'acheteur lit en premier. Après cette étape, le passeport peut déjà être publié."
+      },
+      "desc": {
+        "hint": "Avec vos propres mots. Vous pouvez dicter — le texte arrive dans le champ et vous l'éditez."
+      },
+      "attrs": {
+        "hint": "Nous demandons uniquement ce que la direction ou le groupe que vous avez choisi comporte réellement."
+      },
+      "voice": {
+        "hint": "L'acheteur peut écouter la description — en voiture ou en déplacement. Cette étape est facultative.",
+        "loading": "Collecte des chapitres…",
+        "nothing": "Rien à mettre en voix pour l'instant : ajoutez une description."
+      },
+      "check": {
+        "hint": "Voici comment l'acheteur voit la fiche. La vérification lit le sens : contradictions et promesses exagérées."
+      },
+      "skipStep": {
+        "photos": "Passer — je le prendrai en photo plus tard",
+        "voice": "Passer — je le mettrai en voix plus tard"
+      },
+      "place": {
+        "piecesHint": "Mettez le premier stock sur une étagère — l'article apparaît alors comme disponible et l'acheteur voit où aller.",
+        "current": "Sur vos étagères maintenant : {qty}",
+        "slotsHint": "La disponibilité d'une catégorie, c'est son planning : les places sont comptées par session.",
+        "slotCount": "Sessions au planning : {count}",
+        "toSchedule": "Ouvrir le planning"
       }
     },
     "audio": {

@@ -8,7 +8,7 @@ import { editKind } from "@/lib/products/rules";
 import { logCompanyAction } from "@/lib/company-team/journal";
 import { isAdVoice, isAdVoiceStyle } from "@/lib/ads/rules";
 import { isAudioChapter, isOwnProductMedia } from "@/lib/products/audio";
-import { VISIBLE_PRODUCT } from "@/lib/products/read";
+import { readAudioState } from "@/lib/products/audio-read";
 
 /**
  * Запись главы аудиоверсии паспорта (слайс DL): наша озвучка или своя запись автора.
@@ -29,8 +29,11 @@ async function gateFor(companyId: string, productId: string) {
   const gate = await editorCompany(companyId, userId);
   if (!canWrite(gate, "products")) return { error: fail("forbidden") as Fail };
 
+  // Черновик тоже озвучивается (слайс FX): мастер ставит шаг озвучки до публикации, а
+  // `VISIBLE_PRODUCT` требует опубликованного — на нём шаг висел «Собираем главы…»
+  // молча (поймано живым прогоном). Право решает `editKind`, как у правки полей.
   const product = await prisma.product.findFirst({
-    where: { id: productId, ...VISIBLE_PRODUCT },
+    where: { id: productId, deletedAt: null, suspendedAt: null, mergedIntoId: null },
     select: {
       id: true,
       slug: true,
@@ -153,4 +156,37 @@ export async function removeProductAudio(companyId: string, productId: string, c
   revalidatePath(`/cabinet/companies/${companyId}/products/${productId}`);
   revalidatePath(`/product/${product.slug}`);
   return { ok: true as const };
+}
+
+/**
+ * Главы студии для мастера (слайс FX): в мастере паспорт только что создан, а состояние
+ * глав собирает сервер (`readAudioState`) — то же, что рисует студию на странице
+ * паспорта. Своей сборки глав мастер не заводит: она разошлась бы с первой (урок BX).
+ */
+export async function loadProductAudio(companyId: string, productId: string) {
+  const g = await gateFor(companyId, productId);
+  if ("error" in g) return g.error;
+
+  const row = await prisma.product.findFirst({
+    where: { id: productId },
+    select: {
+      name: true, brand: true, description: true, usage: true,
+      kind: true, category: true, attributes: true, language: true,
+    },
+  });
+  if (!row) return fail("not_found");
+
+  const states = await readAudioState(productId, row);
+  return {
+    ok: true as const,
+    chapters: states.map((c) => ({
+      chapter: c.chapter,
+      text: c.text,
+      url: c.row?.url ?? null,
+      generated: c.row?.generated ?? false,
+      voice: c.row?.voice ?? null,
+      stale: c.stale,
+      bytes: c.row?.bytes ?? null,
+    })),
+  };
 }

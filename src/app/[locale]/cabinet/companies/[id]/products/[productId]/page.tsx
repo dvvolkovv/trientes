@@ -1392,6 +1392,10 @@ async function ProductWizardScreen({
           rubricTree={rubricTree}
           policies={policies}
           companyName={company.displayName}
+          // Род занятий (BN и BU): по нему мастер решает, что предлагать первым, —
+          // лавке товар, студии занятие (слайс FX).
+          companyCategory={company.category ?? null}
+          companyIndustry={company.industry ?? null}
           // Полки первыми: шаг «Наличие» обещает покупателю «в наличии», а это считается
           // только по полкам (правило BC) — оптовый склад остаётся в списке.
           shelves={warehouses

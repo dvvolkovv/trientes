@@ -193,12 +193,18 @@ describe("умолчания предложения", () => {
 });
 
 describe("шаг политики в мастере", () => {
-  it("первый шаг создания, и в режиме «продаю это» его нет", () => {
-    const base = { kind: "GOODS", canPrice: true, canStock: true, canClasses: false } as const;
+  it("идёт до наполнения паспорта, и в режиме «продаю это» его нет", () => {
+    // Слайс FX: шаг появляется, только когда шаблонов два и больше — выбор из одного
+    // переключать нечем (правило DY), и цепочку тогда считает сервер.
+    const base = {
+      kind: "GOODS", canPrice: true, canStock: true, canClasses: false,
+      own: "mine" as const, policyChoices: 2,
+    };
     const create = wizardSteps({ mode: "create", ...base });
-    expect(create[0]).toBe("find");
-    expect(create[1]).toBe("policy");
+    expect(create[0]).toBe("own");
+    expect(create.indexOf("policy")).toBeLessThan(create.indexOf("photos"));
     expect(wizardSteps({ mode: "sell", ...base })).not.toContain("policy");
+    expect(wizardSteps({ mode: "create", ...base, policyChoices: 1 })).not.toContain("policy");
   });
 });
 

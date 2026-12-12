@@ -6,15 +6,21 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { createProduct, findProductByGtin, publishPreflight, searchProductsToSell, updateProduct } from "@/app/actions/products";
 import { passportLevel } from "@/lib/products/level";
-import { kindSpec, unitsForKind } from "@/lib/products/kinds";
+import { kindSpec } from "@/lib/products/kinds";
 import {
+  WIZARD_PHASES,
   nextStep,
+  phaseOf,
+  phaseProgress,
   prevStep,
   stepBlocker,
   stepPosition,
   wizardSteps,
+  type WizardOwn,
   type WizardStep,
 } from "@/lib/products/wizard";
+import { axisFor, kindsForBusiness } from "@/lib/products/kind-order";
+import { stockStepApplies } from "@/lib/products/wizard";
 import { emptyProduct, productPayload, type ProductFormValues } from "@/lib/products/form-values";
 import { LevelMeter } from "@/components/product/level-meter";
 import { ProductCardView } from "@/components/product/card-view";
@@ -35,17 +41,12 @@ import {
   SizeChartSection,
   CategoryTiles,
   DocsSection,
-  BrandLinksSection,
-  CustomsSection,
   GtinSection,
   INPUT,
-  KindSection,
-  LABEL,
   NameSection,
   BrandSection,
   OriginSection,
   RestrictionsSection,
-  WarrantySection,
   RubricSection,
   PhotosSection,
   TextSection,
@@ -54,7 +55,9 @@ import {
 } from "@/components/product/sections";
 import { AiCheckPanel, AiFindingsProvider, useAiCheck, type StoredAiCheck } from "@/components/product/ai-check";
 import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY, ADMIN_FILTER_GRID, ADMIN_TILE_CHOICE } from "@/lib/admin-ui";
-import { MemberInviteForm } from "@/components/product/members-manager";
+import { ProductAudioStudio, type StudioChapter } from "@/components/product/audio-studio";
+import { loadProductAudio } from "@/app/actions/product-audio";
+import { KindTiles } from "@/components/product/kind-tiles";
 import { findRubricById, rubricFields, type RubricNode } from "@/lib/rubrics/tree";
 import { MediaRightsConsent } from "@/components/media/rights-consent";
 
@@ -103,6 +106,8 @@ export function ProductWizard({
   companyId,
   locale,
   companyName,
+  companyCategory = null,
+  companyIndustry = null,
   shelves,
   perms,
   draft,
@@ -117,6 +122,9 @@ export function ProductWizard({
   companyId: string;
   locale: string;
   companyName: string;
+  /** Вид заведения (BN) и отрасль (BU): по ним мастер решает, что предлагать первым. */
+  companyCategory?: string | null;
+  companyIndustry?: string | null;
   shelves: WizardShelf[];
   perms: { price: boolean; stock: boolean; classes: boolean };
   /** Возврат в черновик (`?draft=`): паспорт уже заведён, шаги до «Основного» пройдены. */
@@ -146,7 +154,14 @@ export function ProductWizard({
     target ? { id: target.id, slug: target.slug } : null,
   );
   const [sellRow, setSellRow] = useState<WizardTarget | null>(sell);
-  const [step, setStep] = useState<WizardStep>(sell ? "offer" : draft ? "details" : "find");
+  /**
+   * Чья продукция (слайс FX). В базу не пишется: это свойство пути, а не вещи. Возврат
+   * в черновик и «продаю это» отвечают на вопрос сами — переспрашивать там нечего.
+   */
+  const [own, setOwn] = useState<WizardOwn | null>(sell ? "resale" : draft ? "mine" : null);
+  const [step, setStep] = useState<WizardStep>(sell ? "place" : draft ? "desc" : "own");
+  /** Главы аудиоверсии (слайс DL): их собирает сервер, своей сборки мастер не заводит. */
+  const [audio, setAudio] = useState<StudioChapter[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [savedMark, setSavedMark] = useState(false);
   const [info, setInfo] = useState<string | null>(null);
@@ -198,12 +213,19 @@ export function ProductWizard({
   const allowedFormats = (chosenRubric?.formats ?? []).filter(isProductFormat);
   const steps = wizardSteps({
     mode,
+    own,
     kind: shownKind,
     canPrice: perms.price,
     canStock: perms.stock && shelves.length > 0,
     canClasses: perms.classes,
     formatsAllowed: allowedFormats,
+    // Шаг политики — только когда есть из чего выбирать: один шаблон переключать
+    // нечем (правило DY), и цепочку тогда считает сервер.
+    policyChoices: policies.length,
   });
+  const phases = phaseProgress(steps, step);
+  const kindOrder = kindsForBusiness(companyCategory, companyIndustry);
+  const axis = axisFor(shownKind);
   // Действующая политика (слайс ES). У «как в политике предприятия» считаем ту же
   // цепочку, что посчитает сервер: шаблон категории → умолчание предприятия. Поэтому
   // человек видит на экране ровно то, что запишется.
@@ -233,7 +255,15 @@ export function ProductWizard({
       : t("wizard.policy.autoNone");
 
   const position = stepPosition(steps, step);
-  const blocker = stepBlocker(step, { name: v.name, passportId: passport?.id ?? null });
+  const blocker = stepBlocker(step, {
+    own,
+    kind: mode === "sell" ? "GOODS" : v.kind,
+    category: v.category,
+    rubricId: v.rubricId,
+    photoCount: v.photos.length,
+    name: v.name,
+    passportId: passport?.id ?? null,
+  });
   const companyBase = `/${locale}/cabinet/companies/${companyId}`;
 
   const level = passportLevel({
@@ -264,12 +294,23 @@ export function ProductWizard({
   }
 
   /**
-   * Шаблон заполняет форму **один раз**, на входе в «Основное»: к этому шагу уже известна
+   * Переход к заведению своего паспорта: первый шаг создания зависит от того, есть ли
+   * из чего выбирать политику, — жёстко вписанный шаг перескакивал бы её (поймано
+   * живым прогоном DK).
+   */
+  function goCreate() {
+    setMode("create");
+    setError(null);
+    setStep(policies.length >= 2 ? "policy" : "kind");
+  }
+
+  /**
+   * Шаблон заполняет форму **один раз**, на входе в наполнение: к этому шагу уже известна
    * категория (а значит и шаблон категории), а повторное применение затирало бы набранное
    * человеком — «автор меняет только нужное» (ТЗ 19.3).
    */
   useEffect(() => {
-    if (step !== "basics" || policyApplied) return;
+    if (step !== "photos" || policyApplied) return;
     const s = resolvedPolicy.settings;
     setPolicyApplied(true);
     if (s.language === undefined && s.warrantyMonths === undefined && s.warrantyTerms === undefined) return;
@@ -280,6 +321,26 @@ export function ProductWizard({
       ...(s.warrantyTerms === undefined ? {} : { warrantyTerms: s.warrantyTerms }),
     }));
   }, [step, policyApplied, resolvedPolicy]);
+
+  // Главы озвучки собирает сервер — той же функцией, что рисует студию на странице
+  // паспорта (слайс DL): своей сборки мастер не заводит (урок BX).
+  useEffect(() => {
+    if (step !== "voice" || !passport) return;
+    let alive = true;
+    void loadProductAudio(companyId, passport.id).then((r) => {
+      if (!alive) return;
+      // Отказ — словами: вечное «собираем главы…» и было дефектом живого прогона
+      // (правило BG: кнопка и строка не молчат).
+      if (r && "ok" in r && r.ok) setAudio(r.chapters as StudioChapter[]);
+      else {
+        setAudio([]);
+        setError(r && "reason" in r ? String(r.reason) : "not_found");
+      }
+    });
+    return () => {
+      alive = false;
+    };
+  }, [step, passport, companyId]);
 
   // Виды, заведённые раньше (возврат в черновик через `?draft=`): их надо показать, а не
   // предлагать завести второй раз.
@@ -330,12 +391,18 @@ export function ProductWizard({
   }
 
   /**
-   * Пишет ли этот шаг в паспорт. Тип и категория до появления строки — два нажатия, и
-   * записывать там нечего: `createProduct` отверг бы паспорт без названия
-   * (`name_required`), и человек встал бы на втором шаге с отказом, которого не заслужил
-   * (поймано при сборке мастера). Как только черновик есть, правка типа пишется сразу.
+   * Пишет ли этот шаг в паспорт. До шага «Название» записывать нечего: `createProduct`
+   * отверг бы паспорт без имени (`name_required`), и человек встал бы на первых шагах с
+   * отказом, которого не заслужил. Фото, набранные раньше имени, уходят в тот же
+   * `productPayload` при создании (слайс FX). Как только черновик есть, правка пишется сразу.
    */
-  const writes = mode === "create" && (passport !== null || step === "basics");
+  /**
+   * Поля паспорта правят только четыре шага. На прочих (озвучка, место, виды,
+   * предпросмотр) запись не нужна, а кнопка «Сохранить и продолжить» там была
+   * подписью-ложью: шаг ничего не меняет (поймано живым прогоном, правило AI).
+   */
+  const FIELD_STEPS: WizardStep[] = ["photos", "name", "desc", "attrs"];
+  const writes = mode === "create" && FIELD_STEPS.includes(step) && (passport !== null || step === "name");
 
   /** Шаг «Основное»: здесь черновик и появляется в базе (ТЗ 9: «после этого шага…»). */
   function saveAndNext() {
@@ -409,9 +476,9 @@ export function ProductWizard({
     setMode("create");
     setV((prev) => ({ ...prev, gtin: code }));
     setFound([]);
-    // Первый шаг создания, а не «Тип позиции»: с слайса ES первым идёт выбор политики
-    // (ТЗ 19.3), и жёстко вписанный шаг его перескакивал.
-    setStep("policy");
+    // Первый шаг создания — тот, что идёт следом за поиском: жёстко вписанный шаг
+    // перескакивал бы политику (поймано живым прогоном DK).
+    goCreate();
   }
 
   /** «Проверить» у штрихкода на шаге «Основное»: тот же вопрос, что в полной форме. */
@@ -441,7 +508,10 @@ export function ProductWizard({
     setSellRow({ ...row, published: true });
     setPassport({ id: row.id, slug: row.slug });
     setMode("sell");
-    setStep("offer");
+    setStep(stockStepApplies({
+      mode: "sell", own, kind: row.kind, canPrice: perms.price,
+      canStock: perms.stock && shelves.length > 0, canClasses: perms.classes,
+    }) ? "place" : "offer");
   }
 
   // Умолчания нового предложения — один набор на мастер и страницу паспорта
@@ -486,41 +556,82 @@ export function ProductWizard({
   return (
     <AiFindingsProvider findings={ai.findings}>
     <div className="space-y-5">
-      {/* Полоса шагов: номер словами и имена шагов — нажатием можно вернуться назад.
-          Вперёд через полосу не прыгаем: шаг записывает, а не только показывает. */}
+      {/* Четыре этапа вместо десяти кнопок (слайс FX): прогресс показывает, где человек
+          сейчас, и не обещает нажатия там, где шаг ещё не готов принять запись. Серые
+          кнопки-обманки были главной жалобой — их больше нет. */}
       <div className="space-y-2">
-        <div className="text-[12px] text-muted num">
-          {t("wizard.position", { no: position.no, total: position.total })}
-        </div>
-        <div className="flex flex-wrap gap-1.5">
-          {steps.map((s, i) => {
-            const current = s === step;
-            const behind = i < position.no - 1;
+        <div className="flex gap-1.5">
+          {WIZARD_PHASES.map((ph) => {
+            const current = phaseOf(step) === ph;
+            const done = phases[ph] === 100 && !current;
             return (
-              <button
-                key={s}
-                type="button"
-                disabled={!behind && !current}
-                onClick={() => (behind ? go(s) : undefined)}
-                aria-current={current ? "step" : undefined}
-                className={`h-9 rounded-full px-3 text-[12px] ${
-                  current
-                    ? "bg-accent text-accent-foreground"
-                    : behind
-                      ? "border border-hairline"
-                      : "border border-hairline text-muted"
-                }`}
-              >
-                {t(`wizard.step.${s}`)}
-              </button>
+              <div key={ph} className="min-w-0 flex-1">
+                <div className="h-1 overflow-hidden rounded-full bg-hairline">
+                  <div
+                    className={`h-full rounded-full transition-[width] ${done ? "bg-emerald-500" : "bg-accent"}`}
+                    style={{ width: `${done ? 100 : phases[ph]}%` }}
+                  />
+                </div>
+                <div
+                  className={`mt-1.5 truncate text-[10.5px] ${current ? "font-semibold" : "text-muted"}`}
+                  aria-current={current ? "step" : undefined}
+                >
+                  {t(`wizard.phase.${ph}`)}
+                </div>
+              </div>
             );
           })}
         </div>
+        {/* Пока не ответили, чьё это, пути ещё нет — и «шаг 1 из 1» читался бы как
+            «мастер из одного шага» (поймано живым прогоном). */}
+        {own ? (
+          <div className="text-[11px] text-muted num">
+            {t("wizard.position", { no: position.no, total: position.total })}
+          </div>
+        ) : null}
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_260px]">
         <div className="min-w-0 space-y-5">
-          <h2 className="text-[20px] font-semibold tracking-[-0.02em]">{t(`wizard.step.${step}`)}</h2>
+          {/* Заголовок шага «что это» зависит от оси: «Направление» над плитками групп
+              каталога было бы подписью-ложью (правило AI, поймано живым прогоном). */}
+          <h2 className="text-[20px] font-semibold tracking-[-0.02em]">
+            {step === "category" && axis === "category"
+              ? t("wizard.category.title")
+              : t(`wizard.step.${step}`)}
+          </h2>
+
+          {/* Первый вопрос — чьё это (слайс FX). От ответа зависит весь путь: своему
+              производителю поиск чужого паспорта не предлагается вовсе, а продавцу
+              чужого он предлагается первым — иначе на один товар заводят второй паспорт. */}
+          {step === "own" ? (
+            <div className="space-y-4">
+              <p className="text-[13px] text-muted">{t("wizard.own.hint")}</p>
+              <div className="grid gap-2">
+                {(["mine", "resale"] as const).map((k) => (
+                  <button
+                    key={k}
+                    type="button"
+                    aria-pressed={own === k}
+                    onClick={() => {
+                      setOwn(k);
+                      setError(null);
+                    }}
+                    className={`${ADMIN_TILE_CHOICE} ${own === k ? "border-accent" : ""}`}
+                  >
+                    <span className="block text-[14px] font-semibold">{t(`wizard.own.${k}`)}</span>
+                    <span className="mt-1 block text-[12px] text-muted leading-snug">
+                      {t(`wizard.own.${k}About`)}
+                    </span>
+                    <span className="mt-2 block text-[11px] uppercase tracking-[0.1em] text-accent">
+                      {t(`wizard.own.${k}Next`)}
+                    </span>
+                  </button>
+                ))}
+              </div>
+              <p className="text-[12px] text-muted">{t("wizard.own.note")}</p>
+            </div>
+          ) : null}
 
           {step === "find" ? (
             <div className="space-y-4">
@@ -578,10 +689,7 @@ export function ProductWizard({
                 <p className="text-[13px]">{t("wizard.find.createHint")}</p>
                 <button
                   type="button"
-                  onClick={() => {
-                    setMode("create");
-                    setStep("policy");
-                  }}
+                  onClick={goCreate}
                   className={ADMIN_BUTTON}
                 >
                   {t("wizard.find.createNew")}
@@ -633,69 +741,118 @@ export function ProductWizard({
             </div>
           ) : null}
 
-          {step === "kind" ? <KindSection v={v} set={set} /> : null}
-
-          {step === "category" ? (
+          {/* «Что вы заводите», а не «тип позиции» (слайс FX): первыми стоит то, что
+              бывает у этого рода занятий, остальное — за строкой «другое». Сам реестр
+              типов не меняется: это порядок, а не калитка. */}
+          {step === "kind" ? (
             <div className="space-y-4">
-              <p className="text-[13px] text-muted">{t("wizard.category.hint")}</p>
-              {/* Сперва рубрика (ТЗ: шаг 1 мастера — раздел › направление › стиль), и
-                  только если её не выбрали — плитки категорий: у направления категория
-                  своя, и спрашивать её второй раз значило бы иметь две правды об одном. */}
-              <RubricSection v={v} set={set} tree={rubricTree} locale={locale} />
-              {v.rubricId ? null : <CategoryTiles v={v} set={set} />}
+              <p className="text-[13px] text-muted">
+                {t("wizard.kind.hint", { business: companyName })}
+              </p>
+              <KindTiles value={v.kind} onChange={(kind) => set("kind", kind)} only={kindOrder.first} />
+              <details open={(kindOrder.rest as readonly string[]).includes(v.kind)} className="rounded-[18px] border border-hairline p-3">
+                <summary className="cursor-pointer text-[13px] text-muted">
+                  {t("wizard.kind.more", { count: kindOrder.rest.length })}
+                </summary>
+                <div className="mt-3">
+                  <KindTiles value={v.kind} onChange={(kind) => set("kind", kind)} only={kindOrder.rest} />
+                </div>
+              </details>
+              <p className="text-[12px] text-muted">{t("wizard.kind.note")}</p>
             </div>
           ) : null}
 
-          {step === "basics" ? (
+          {/* Одна ось на экране (слайс FX). У занятия и абонемента — направление
+              справочника, у прочего — группа каталога. Две оси подряд и были жалобой:
+              продуктовой лавке йога с боксом не нужны ни одной строкой, а у занятия
+              группа подставляется сама (`Rubric.categoryKey`). */}
+          {step === "category" ? (
+            <div className="space-y-4">
+              <p className="text-[13px] text-muted">
+                {axis === "direction" ? t("wizard.category.directionHint") : t("wizard.category.hint")}
+              </p>
+              {axis === "direction" ? (
+                <>
+                  <RubricSection v={v} set={set} tree={rubricTree} locale={locale} compact />
+                  {v.rubricId ? <p className="text-[12px] text-muted">{t("wizard.category.autoGroup")}</p> : null}
+                </>
+              ) : (
+                <>
+                  <CategoryTiles v={v} set={set} />
+                  <p className="text-[12px] text-muted">{t("wizard.category.noDirections")}</p>
+                </>
+              )}
+            </div>
+          ) : null}
+
+          {/* Сначала показать (слайс FX): фото делают телефоном у полки, это самое
+              лёгкое действие и оно же обложка уровня L1. */}
+          {step === "photos" ? (
             <div className="space-y-5">
-              <p className="text-[13px] text-muted">{t("wizard.basics.hint")}</p>
+              <p className="text-[13px] text-muted">{t("wizard.photos.hint")}</p>
+              <MediaRightsConsent checked={rights} onChange={setRights} disabled={uploading} />
+              <PhotosSection v={v} set={set} upload={upload} uploadPhotos={uploadPhotos} rights={rights} />
+              <VideoSection v={v} set={set} upload={upload} rights={rights} />
+            </div>
+          ) : null}
+
+          {/* Потом назвать. Здесь же появляется строка паспорта: `createProduct` отверг
+              бы его без имени. Группы ограничений (EH) спрашиваются рядом — запрещённая
+              группа держит публикацию, и узнать об этом надо до набора всего паспорта. */}
+          {step === "name" ? (
+            <div className="space-y-5">
+              <p className="text-[13px] text-muted">{t("wizard.name.hint")}</p>
               <NameSection v={v} set={set} />
               <BrandSection v={v} set={set} />
               <GtinSection v={v} set={set} onCheck={() => void checkGtinField()} duplicateSlug={duplicateSlug} locale={locale} />
-              {/* Группы ограничений (слайс EH) спрашиваются на том же шаге, где тип и
-                  категория: запрещённая группа держит публикацию, и человек должен
-                  узнать об этом до того, как наберёт весь паспорт. */}
               <RestrictionsSection v={v} set={set} />
-              <WarrantySection v={v} set={set} />
-              <CustomsSection v={v} set={set} />
-              {/* Ссылки бренда (ТЗ WPP 23.2, слайс ET) — блок «Основное». */}
-              <BrandLinksSection v={v} set={set} />
-              {/* Согласие на права — одно на форму (слайс EK). */}
-              <MediaRightsConsent checked={rights} onChange={setRights} disabled={uploading} />
-              <PhotosSection v={v} set={set} upload={upload} uploadPhotos={uploadPhotos} rights={rights} />
             </div>
           ) : null}
 
-          {step === "details" ? (
+          {/* Потом объяснить. ИИ-проверка здесь, а не раньше: до описания ей нечего
+              читать (ТЗ 13.1 проверяет смысл, а не наличие названия). */}
+          {step === "desc" ? (
             <div className="space-y-5">
+              <p className="text-[13px] text-muted">{t("wizard.desc.hint")}</p>
               <LevelMeter result={level} />
-              {/* ИИ-проверка здесь, а не на первом шаге: до описания и характеристик ей
-                  нечего читать (ТЗ 13.1 проверяет смысл, а не наличие названия). */}
               <AiCheckPanel ai={ai} />
               <TextSection v={v} set={set} field="description" rows={5} />
               <TextSection v={v} set={set} field="usage" rows={3} />
               <TextSection v={v} set={set} field="ingredients" rows={3} />
-              <AttributesSection v={v} set={set} rubricFields={rFields} />
-              <SizeChartSection v={v} set={set} />
-              {/* Происхождение (ТЗ WPP 5, слайс FE): сырьё и цепочка поставки — на шаге
-                  подробностей, рядом с характеристиками, а не на первом: до описания
-                  вещи маршрут её материалов спрашивать рано. */}
-              <OriginSection v={v} set={set} />
-              <MediaRightsConsent checked={rights} onChange={setRights} disabled={uploading} />
-              <VideoSection v={v} set={set} upload={upload} rights={rights} />
-              <DocsSection v={v} set={set} upload={upload} rights={rights} />
             </div>
           ) : null}
 
-          {step === "members" && passport ? (
+          {step === "attrs" ? (
+            <div className="space-y-5">
+              <p className="text-[13px] text-muted">{t("wizard.attrs.hint")}</p>
+              <AttributesSection v={v} set={set} rubricFields={rFields} />
+              <SizeChartSection v={v} set={set} />
+              {/* Происхождение (ТЗ WPP 5, слайс FE) — рядом с характеристиками: до
+                  описания вещи маршрут её материалов спрашивать рано. */}
+              <OriginSection v={v} set={set} />
+              <MediaRightsConsent checked={rights} onChange={setRights} disabled={uploading} />
+              <DocsSection v={v} set={set} upload={upload} rights={rights} />
+              <LevelMeter result={level} />
+            </div>
+          ) : null}
+
+          {/* Озвучка (слайс DL) — после описания: читать ей нечего, пока текста нет.
+              Шаг необязательный, и это сказано словами, а не оставлено на догадку. */}
+          {step === "voice" && passport ? (
             <div className="space-y-4">
-              <p className="text-[13px] text-muted">{t("wizard.members.hint")}</p>
-              <MemberInviteForm
-                companyId={companyId}
-                productId={passport.id}
-                onDone={() => router.refresh()}
-              />
-              <p className="text-[12.5px] text-muted">{t("wizard.members.skip")}</p>
+              <p className="text-[13px] text-muted">{t("wizard.voice.hint")}</p>
+              {audio === null ? (
+                <p className="text-[13px] text-muted">{t("wizard.voice.loading")}</p>
+              ) : audio.length === 0 ? (
+                <p className="text-[13px] text-muted">{t("wizard.voice.nothing")}</p>
+              ) : (
+                <ProductAudioStudio
+                  companyId={companyId}
+                  productId={passport.id}
+                  language={v.language}
+                  chapters={audio}
+                />
+              )}
             </div>
           ) : null}
 
@@ -790,13 +947,13 @@ export function ProductWizard({
             </div>
           ) : null}
 
-          {step === "stock" && passport ? (
+          {step === "place" && passport ? (
             <div className="space-y-4">
               {kindSpec(shownKind).meter === "pieces" ? (
                 <>
-                  <p className="text-[13px] text-muted">{t("wizard.stock.piecesHint")}</p>
+                  <p className="text-[13px] text-muted">{t("wizard.place.piecesHint")}</p>
                   {stockQty !== 0 ? (
-                    <p className="text-[13px] num">{t("wizard.stock.current", { qty: stockQty })}</p>
+                    <p className="text-[13px] num">{t("wizard.place.current", { qty: stockQty })}</p>
                   ) : null}
                   <MovementForm
                     companyId={companyId}
@@ -812,13 +969,28 @@ export function ProductWizard({
                 </>
               ) : (
                 <>
-                  <p className="text-[13px] text-muted">{t("wizard.stock.slotsHint")}</p>
-                  <p className="text-[13px] num">{t("wizard.stock.slotCount", { count: slotCount })}</p>
+                  <p className="text-[13px] text-muted">{t("wizard.place.slotsHint")}</p>
+                  <p className="text-[13px] num">{t("wizard.place.slotCount", { count: slotCount })}</p>
                   <Link href={`${companyBase}/classes`} className={ADMIN_BUTTON_SECONDARY}>
-                    {t("wizard.stock.toSchedule")}
+                    {t("wizard.place.toSchedule")}
                   </Link>
                 </>
               )}
+            </div>
+          ) : null}
+
+          {/* Проверка отделена от подписи (слайс FX): одним экраном это читалось как
+              «подпишите то, что внизу». Здесь карточка глазами покупателя, уровень
+              полноты и проверка ИИ — и ни одного действия, кроме «дальше». */}
+          {step === "check" && passport ? (
+            <div className="space-y-4">
+              <p className="text-[13px] text-muted">{t("wizard.check.hint")}</p>
+              <div className="max-w-[260px]">{preview}</div>
+              <LevelMeter result={level} />
+              <AiCheckPanel ai={ai} />
+              {/* Какая политика применилась: шага выбора у большинства нет вовсе, и
+                  молчание о ней читалось бы как «ничего не подставилось». */}
+              <p className="text-[12px] text-muted">{autoNote}</p>
             </div>
           ) : null}
 
@@ -836,21 +1008,42 @@ export function ProductWizard({
                     <Link href={`${companyBase}/products/${passport.id}`} className={ADMIN_BUTTON_SECONDARY}>
                       {t("wizard.finish.toPassport")}
                     </Link>
+                    {own === "mine" ? (
+                      <Link href={`/${locale}/product/${preflight.slug}/claim`} className={ADMIN_BUTTON_SECONDARY}>
+                        {t("wizard.finish.claim")}
+                      </Link>
+                    ) : null}
                   </div>
                 </div>
               ) : (
-                <PublishPanel
-                  companyId={companyId}
-                  productId={passport.id}
-                  locale={locale}
-                  slug={preflight.slug}
-                  ready={preflight.ready}
-                  missing={preflight.missing}
-                  similar={preflight.similar}
-                  canSign={preflight.canSign}
-                  aiCheck={preflight.ai}
-                  bannedGroup={hasBanned(v.restrictions)}
-                />
+                <>
+                  <PublishPanel
+                    companyId={companyId}
+                    productId={passport.id}
+                    locale={locale}
+                    slug={preflight.slug}
+                    ready={preflight.ready}
+                    missing={preflight.missing}
+                    similar={preflight.similar}
+                    canSign={preflight.canSign}
+                    aiCheck={preflight.ai}
+                    bannedGroup={hasBanned(v.restrictions)}
+                  />
+                  {/* Своя продукция (слайс FX): заявку производителя не подаём молча —
+                      она просит номер товарного знака, ведомство и адрес реестра (FC),
+                      и пустая заявка у модератора это работа, которой он не заслужил. */}
+                  {own === "mine" ? (
+                    <div className="rounded-[18px] border border-hairline p-3 space-y-2">
+                      <p className="text-[13px]">{t("wizard.finish.claimHint")}</p>
+                      <Link
+                        href={`/${locale}/product/${preflight.slug}/claim`}
+                        className={`${ADMIN_BUTTON_SECONDARY} block`}
+                      >
+                        {t("wizard.finish.claim")}
+                      </Link>
+                    </div>
+                  ) : null}
+                </>
               )}
             </div>
           ) : null}
@@ -872,7 +1065,7 @@ export function ProductWizard({
               ) : null}
               <button
                 type="button"
-                onClick={step === "offer" || step === "members" ? () => go(nextStep(steps, step)) : saveAndNext}
+                onClick={step === "offer" || !writes ? () => go(nextStep(steps, step)) : saveAndNext}
                 disabled={pending || uploading || Boolean(blocker)}
                 className={ADMIN_BUTTON}
               >
@@ -892,6 +1085,20 @@ export function ProductWizard({
           ) : null}
 
           {blocker ? <p className="text-[12px] text-muted">{t(`wizard.blocked.${blocker}`)}</p> : null}
+
+          {/* Пропуск там, где шаг не обязателен. Фото обязательно для публикации, но
+              запирать им человека нельзя: он доснимет позже, а чего не хватает, скажет
+              шаг проверки (правило BK — молчаливого обрезания не бывает). */}
+          {(step === "photos" || step === "voice") && nextStep(steps, step) ? (
+            <button
+              type="button"
+              onClick={() => go(nextStep(steps, step))}
+              disabled={pending || uploading}
+              className="block w-full pt-1 text-[12.5px] text-muted underline"
+            >
+              {t(`wizard.skipStep.${step}`)}
+            </button>
+          ) : null}
         </div>
 
         {/* Предпросмотр: на компьютере стоит рядом, на телефоне открывается кнопкой — так

@@ -5778,19 +5778,28 @@
       "draftSaved": "Taslak kaydedildi.",
       "companyNote": "Buradaki her şey {company} için kaydedilir.",
       "step": {
+        "own": "Kimin ürünü",
         "find": "Mevcut olanı bul",
+        "policy": "Politika",
         "kind": "Ürün türü",
         "category": "Kategori",
-        "basics": "Temel bilgiler",
-        "details": "Ayrıntılar ve açıklama",
-        "offer": "Teklifim",
-        "stock": "Uygunluk",
-        "finish": "Önizle ve yayımla",
+        "photos": "Fotoğraflar ve video",
+        "name": "Ad",
+        "desc": "Açıklama",
+        "attrs": "Özellikler",
+        "voice": "Seslendirme",
         "formats": "Biçimler",
-        "members": "Katılımcılar",
-        "policy": "Politika"
+        "place": "Nerede satıldığı",
+        "offer": "Teklifim",
+        "check": "Önizleme",
+        "finish": "Önizle ve yayımla"
       },
       "blocked": {
+        "own": "İki cevaptan birini seçin — geri kalan her şey buna bağlı.",
+        "kind": "Ne eklediğinizi seçin.",
+        "category": "Bir katalog grubu seçin.",
+        "direction": "Bir yön seçin — sonraki sorularımızı bu belirler.",
+        "photos": "En az bir fotoğraf ekleyin: kapak olmadan kart yayınlanamaz.",
         "name": "Önce bir ad girin — adı olmayan bir pasaport kaydedilemez.",
         "passport": "Önce temel bilgileri kaydedin: bu adım pasaporta yazar."
       },
@@ -5807,26 +5816,22 @@
         "dealersOnly": "Yalnızca yetkili bayiler"
       },
       "category": {
-        "hint": "Kategori, sonraki adımda hangi özelliklerin sorulacağını belirler."
-      },
-      "basics": {
-        "hint": "Ad, menşei ve kapak fotoğrafı. Bu adımdan sonra pasaport artık yayımlanabilir."
+        "hint": "Kategori, sonraki adımda hangi özelliklerin sorulacağını belirler.",
+        "directionHint": "Yön, sonraki soruları belirler: seviye, süre, ne getirilmeli.",
+        "autoGroup": "Katalog grubu kendiliğinden doldurulur — bunu iki kez sormuyoruz.",
+        "noDirections": "Ders yönleri burada gösterilmez: yalnızca dersler ve çoklu girişler için geçerlidir.",
+        "title": "Katalog grubu"
       },
       "offer": {
         "hint": "Fiyat, birim ve cashback yalnızca size aittir: pasaport paylaşımlı kalır."
-      },
-      "stock": {
-        "piecesHint": "İlk stoğu bir rafa koyun — ürünü stokta gösteren şey budur.",
-        "current": "Şu anda raflarınızda: {qty}",
-        "slotsHint": "Bir sınıfın müsaitliği programıdır: kontenjanlar oturum başına sayılır",
-        "slotCount": "Programdaki oturumlar: {count}",
-        "toSchedule": "Programı aç"
       },
       "finish": {
         "loading": "Pasaport kontrol ediliyor…",
         "publishedHint": "Pasaport Trientes bulutunda yayımlandı ve teklifiniz vitrinde",
         "viewAsBuyer": "Alıcı olarak gör",
-        "toPassport": "Pasaportu panelde aç"
+        "toPassport": "Pasaportu panelde aç",
+        "claimHint": "Bunun kendi ürününüz olduğunu söylediniz. Üretici haklarını onaylayın, kart bir marka işareti alır.",
+        "claim": "Bu sizin markanız, onaylayın"
       },
       "preview": {
         "heading": "Alıcının gördüğü gibi",
@@ -5845,10 +5850,6 @@
         "tabsHint": "Her biçimin kendi fiyatı, cashback ve programı vardır — doldurmak için açın.",
         "toTab": "«{name}» öğesini aç: fiyat ve program"
       },
-      "members": {
-        "hint": "Bu pasaportu doldurmaya yardımcı olması için güvendiğiniz bir şirketi davet edin — bir içerik ajansı, bir ürün yöneticisi, bir ortak. Sadece açtığınız blokları düzenlerler ve pasaportla ilgili başka hiçbir şey el değiştirmez.",
-        "skip": "Bu adım isteğe bağlıdır: satıcıların çoğu pasaportu kendileri doldurur. Katılımcıları daha sonra pasaport sayfasından davet edebilirsiniz."
-      },
       "policy": {
         "hint": "Bir politika şablonu bu pasaportun ve teklifinizin ayarlarını önceden doldurur: satıcı erişimi, ülkeler, fiyat modu, cashback, garanti ve iadeler. Yalnızca ihtiyacınız olanı değiştirirsiniz",
         "auto": "İşletme politikanızdaki gibi",
@@ -5860,6 +5861,58 @@
         "fills": "Önceden doldurdukları",
         "fillsEmpty": "Hiçbir şey: her alan yazdığınız gibi kalır.",
         "note": "Şablon alanları doldurur; değerler düzenlemeniz için sizde kalır. Şablonu daha sonra değiştirmek, zaten oluşturulmuş pasaportlara dokunmaz."
+      },
+      "phase": {
+        "what": "Ne olduğu",
+        "make": "Nasıl göründüğü",
+        "sell": "Nerede ve kaça",
+        "publish": "Yayınla"
+      },
+      "own": {
+        "hint": "Geri kalan her şey buna bağlı: karttan kimin sorumlu olduğu ve neleri dolduracağınız.",
+        "mine": "Bizim",
+        "mineAbout": "Kendimiz üretiyoruz ya da bu bizim markamız ya da hizmeti biz sağlıyoruz.",
+        "mineNext": "pasaportu sıfırdan başlatıyoruz",
+        "resale": "Başkalarının ürününü satıyoruz",
+        "resaleAbout": "Başka bir üreticinin ürünü. Pasaportu büyük ihtimalle vardır — o zaman sadece fiyatınızı ve uygunluğunu eklersiniz.",
+        "resaleNext": "önce bulut içinde arıyoruz",
+        "note": "Alıcı bu cevabı görür: kendi ürününüz doğrulanmış üretici işareti taşıyabilir, başkasının ürününde ise siz satıcı olarak görünürsünüz."
+      },
+      "kind": {
+        "hint": "Genelde sizin iş kolunuzda olanları gösteriyoruz — {business}.",
+        "more": "Başka bir şey — {count} tane daha",
+        "note": "Bu sadece tek bir şeyi belirler: uygunluğun nasıl ölçüldüğünü — raf, program ya da hiçbiri — ve alıcının hangi düğmeyi göreceğini."
+      },
+      "photos": {
+        "hint": "İlk kare kapak olur. Doğrudan telefonunuzdan çekin — aynı anda birkaç tane seçebilirsiniz."
+      },
+      "name": {
+        "hint": "Alıcının ilk okuduğu şey. Bu adımdan sonra pasaport zaten yayınlanabilir."
+      },
+      "desc": {
+        "hint": "Kendi sözlerinizle. Sesle dikte edebilirsiniz — metin alana düşer, siz de düzenlersiniz."
+      },
+      "attrs": {
+        "hint": "Sadece seçtiğiniz yön veya grupta gerçekten olanları soruyoruz."
+      },
+      "voice": {
+        "hint": "Alıcı açıklamayı dinleyebilir — arabada ya da yoldayken. Bu adım isteğe bağlı.",
+        "loading": "Bölümler toplanıyor…",
+        "nothing": "Henüz seslendirilecek bir şey yok: bir açıklama ekleyin."
+      },
+      "check": {
+        "hint": "Alıcının kartı gördüğü hali bu. Kontrol anlamı okur: çelişkileri ve abartılı vaatleri."
+      },
+      "skipStep": {
+        "photos": "Geç — Sonra fotoğraf çekeceğim",
+        "voice": "Geç — Sonra seslendireceğim"
+      },
+      "place": {
+        "piecesHint": "İlk stoğu bir rafa koyun — ürün o zaman mevcut görünür ve alıcı nereye gideceğini görür.",
+        "current": "Şu anda raflarınızda: {qty}",
+        "slotsHint": "Bir sınıfın kullanılabilirliği, programıdır: koltuklar oturum başına sayılır",
+        "slotCount": "Programdaki oturum sayısı: {count}",
+        "toSchedule": "Programı aç"
       }
     },
     "audio": {
