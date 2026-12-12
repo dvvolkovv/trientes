@@ -14,6 +14,9 @@ import { productLifecycle } from "@/lib/products/lifecycle";
 import { inheritProduct, overriddenFields, parseVariantValues, sortVariants } from "@/lib/products/variants";
 import { FORMAT_AXIS, defaultFormatVariant, formatsOffered, type ProductFormat } from "@/lib/products/formats";
 import { NO_FILTERS, type CatalogFilters } from "@/lib/products/filters";
+import { scopeWhereCountry } from "@/lib/catalog/scope";
+import { effectiveSellCountries } from "@/lib/export-control/rules";
+import { kindsOfBranch, parseSectionKey, type CatalogBranch, type CatalogCombo } from "@/lib/catalog/tree";
 import { OFFER_CURRENCIES, SELLABLE_OFFER } from "@/lib/products/offers-rules";
 import { PUBLIC_COMPANY } from "@/lib/company-visibility";
 
@@ -99,6 +102,18 @@ export async function readCatalog(opts: {
    * «набрали ерунду» для запроса одно и то же (правило DC).
    */
   filters?: CatalogFilters;
+  /**
+   * Где смотрим (слайс FW): код страны — «продают сюда», `null` — весь мир. Правило
+   * одно и то же, что у `effectiveSellCountries` (EG): страны предложения, а пустой
+   * список означает страну предприятия.
+   */
+  country?: string | null;
+  /** Город внутри страны: он есть только там, где есть место — полка или точка занятия. */
+  city?: string | null;
+  /** Ветка «что ищете»: товары или услуги. Тип позиции из неё следует (слайс FW). */
+  branch?: CatalogBranch | null;
+  /** Раздел: `r:<рубрика>` или `c:<категория>` — один параметр, однозначный разбор. */
+  section?: string | null;
 }): Promise<{ rows: CatalogCard[]; total: number; page: number; pages: number }> {
   const page = Math.max(1, Math.floor(opts.page ?? 1));
   const q = (opts.q ?? "").trim();
@@ -107,6 +122,11 @@ export async function readCatalog(opts: {
   // Выдуманный тип — это «без отбора», а не пустой список: ссылку правят руками, и пустая
   // страница читалась бы как «таких позиций нет» (правило DC).
   if (opts.kind && isProductKind(opts.kind)) where.kind = opts.kind;
+  // Ветка и раздел — ось «что ищете» слайса FW. Тип позиции из ветки следует, поэтому
+  // отдельного отбора по типу на экране больше нет.
+  if (opts.branch) where.kind = { in: kindsOfBranch(opts.branch) };
+  const section = parseSectionKey(opts.section);
+  if (section?.kind === "category") where.category = section.key;
   if (opts.rubric) {
     // Пустой список направлений означает «ни одного», а не «все»: у раздела без
     // направлений паспортов нет (тот же разбор, что у фильтра товара на карте, BC).
@@ -148,6 +168,26 @@ export async function readCatalog(opts: {
       currency: f.priceCurrency,
       price: { lte: f.priceMax },
     };
+    and.push({ OR: [{ offers: { some: offer } }, { variants: { some: { ...liveVariant, offers: { some: offer } } } }] });
+  }
+  if (opts.country) {
+    // «Продают сюда» — живое предложение, объявившее эту страну (или предприятие этой
+    // страны при пустом списке, правило EG). Паспорт без единого предложения в страновом
+    // отборе не показывается вовсе: «карточка мира без продавца» — это весь мир, и
+    // страница честно зовёт туда ссылкой «ещё N по всему миру».
+    const offer: Prisma.ProductOfferWhereInput = {
+      ...SELLABLE_OFFER,
+      company: { ...PUBLIC_COMPANY },
+      ...scopeWhereCountry(opts.country),
+    };
+    if (opts.city) {
+      // Город есть только там, где есть место: своя одобренная точка продавца. Онлайн и
+      // видеокурс города не имеют вовсе — у них его и не спрашивают.
+      offer.company = {
+        ...PUBLIC_COMPANY,
+        points: { some: { city: opts.city, status: "APPROVED", suspendedAt: null, deletedAt: null } },
+      };
+    }
     and.push({ OR: [{ offers: { some: offer } }, { variants: { some: { ...liveVariant, offers: { some: offer } } } }] });
   }
   if (f.cashbackOnly) {
@@ -254,21 +294,137 @@ export async function readCatalog(opts: {
 }
 
 /**
+ * Свод уровней «что ищете» (слайс FW): сколько позиций у каждой пары «тип × категория ×
+ * направление» при нынешнем отборе. **Один запрос на всю лестницу**, а не запрос на
+ * плитку: запрос на строку — ровно тот дефект производительности, который живой прогон
+ * нашёл в AD. Числа по веткам, разделам и направлениям сводит чистый `catalog/tree.ts`.
+ */
+export async function readCatalogCombos(opts: {
+  country?: string | null;
+  city?: string | null;
+  q?: string;
+  branch?: CatalogBranch | null;
+}): Promise<CatalogCombo[]> {
+  const where: Prisma.ProductWhereInput = { ...VISIBLE_PRODUCT, parentId: null };
+  const and: Prisma.ProductWhereInput[] = [];
+  if (opts.country) {
+    const offer: Prisma.ProductOfferWhereInput = {
+      ...SELLABLE_OFFER,
+      company: opts.city
+        ? { ...PUBLIC_COMPANY, points: { some: { city: opts.city, status: "APPROVED", suspendedAt: null, deletedAt: null } } }
+        : { ...PUBLIC_COMPANY },
+      ...scopeWhereCountry(opts.country),
+    };
+    const liveVariant = { deletedAt: null, suspendedAt: null, publishedAt: { not: null } } as const;
+    and.push({ OR: [{ offers: { some: offer } }, { variants: { some: { ...liveVariant, offers: { some: offer } } } }] });
+  }
+  const q = (opts.q ?? "").trim();
+  if (q) {
+    const gtin = parseGtin(q);
+    and.push(
+      gtin
+        ? { gtin }
+        : {
+            OR: [
+              { name: { contains: q, mode: "insensitive" } },
+              { brand: { contains: q, mode: "insensitive" } },
+              { manufacturerName: { contains: q, mode: "insensitive" } },
+            ],
+          },
+    );
+  }
+  if (and.length) where.AND = and;
+  const rows = await prisma.product.groupBy({
+    by: ["kind", "category", "rubricId"],
+    where,
+    _count: { _all: true },
+  });
+  return rows.map((r) => ({
+    kind: r.kind as string,
+    category: r.category as string,
+    rubricId: r.rubricId,
+    count: r._count._all,
+  }));
+}
+
+/**
+ * Какие стили направления встречаются при нынешнем отборе. Стили лежат массивом
+ * (`rubricStyleIds`), а по массиву `groupBy` не считает — поэтому их сводим в памяти по
+ * позициям одного направления: их немного по построению.
+ */
+export async function readStyleCounts(opts: {
+  directionIds: readonly string[];
+  country?: string | null;
+  city?: string | null;
+}): Promise<Map<string, number>> {
+  if (!opts.directionIds.length) return new Map();
+  const where: Prisma.ProductWhereInput = { ...VISIBLE_PRODUCT, parentId: null, rubricId: { in: [...opts.directionIds] } };
+  if (opts.country) {
+    const offer: Prisma.ProductOfferWhereInput = {
+      ...SELLABLE_OFFER,
+      company: opts.city
+        ? { ...PUBLIC_COMPANY, points: { some: { city: opts.city, status: "APPROVED", suspendedAt: null, deletedAt: null } } }
+        : { ...PUBLIC_COMPANY },
+      ...scopeWhereCountry(opts.country),
+    };
+    const liveVariant = { deletedAt: null, suspendedAt: null, publishedAt: { not: null } } as const;
+    where.AND = [{ OR: [{ offers: { some: offer } }, { variants: { some: { ...liveVariant, offers: { some: offer } } } }] }];
+  }
+  const rows = await prisma.product.findMany({ where, select: { rubricStyleIds: true } });
+  const sums = new Map<string, number>();
+  for (const r of rows) for (const id of r.rubricStyleIds) sums.set(id, (sums.get(id) ?? 0) + 1);
+  return sums;
+}
+
+/** Города, где у продавцов этой страны есть одобренные точки. Пустых не предлагаем (BI). */
+export async function readScopeCities(country: string): Promise<string[]> {
+  const rows = await prisma.companyPoint.findMany({
+    where: {
+      status: "APPROVED",
+      suspendedAt: null,
+      deletedAt: null,
+      city: { not: null },
+      OR: [{ countryCode: country }, { company: { countryCode: country } }],
+      company: { ...PUBLIC_COMPANY },
+    },
+    select: { city: true },
+    distinct: ["city"],
+    take: 60,
+  });
+  return rows.map((r) => (r.city ?? "").trim()).filter(Boolean).sort((a, b) => a.localeCompare(b));
+}
+
+/**
  * Значения, которые в каталоге **есть**: языки паспортов и валюты живых предложений.
  * Пустой выбор в фильтре — обманка (правило BI), а своего списка языков мы не держим
  * вовсе: в мире их больше, чем наших двенадцати локалей, и чешская студия иначе не могла
  * бы сказать, на каком языке ведёт занятие.
  */
-export async function readCatalogFacets(): Promise<{ languages: string[]; currencies: string[] }> {
-  const [langs, currencies] = await Promise.all([
+export async function readCatalogFacets(): Promise<{ languages: string[]; currencies: string[]; countries: string[] }> {
+  const [langs, currencies, offers] = await Promise.all([
     prisma.product.groupBy({ by: ["language"], where: { ...VISIBLE_PRODUCT, parentId: null }, _count: true }),
     prisma.productOffer.groupBy({
       by: ["currency"],
       where: { ...SELLABLE_OFFER, company: { ...PUBLIC_COMPANY }, product: { ...VISIBLE_PRODUCT } },
       _count: true,
     }),
+    // Страны выбора — те, куда продавцы объявили продажу (плюс страна самого предприятия
+    // при пустом списке, правило EG). Массив `sellCountries` не умеет `groupBy`, поэтому
+    // сводим в памяти по верхней тысяче живых предложений: страна, которой в списке нет,
+    // всё равно отдала бы пустой экран, а пустой выбор — обманка (правило BI).
+    prisma.productOffer.findMany({
+      where: { ...SELLABLE_OFFER, company: { ...PUBLIC_COMPANY }, product: { ...VISIBLE_PRODUCT } },
+      select: { sellCountries: true, company: { select: { countryCode: true, country: true } } },
+      take: 1000,
+    }),
   ]);
+  const countries = new Set<string>();
+  for (const o of offers) {
+    const list = effectiveSellCountries({ sellCountries: o.sellCountries }, o.company);
+    for (const c of list) countries.add(c);
+  }
   return {
+    countries: [...countries].sort(),
     languages: langs.map((l) => l.language).filter(Boolean).sort(),
     // Валюта, которой в списке цен нет, в выбор не идёт: отбор её всё равно не примет
     // (правило DC), а предложенный и ничего не делающий выбор — обманка (правило BI).

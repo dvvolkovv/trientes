@@ -4601,9 +4601,7 @@
     }
   },
   "products": {
-    "kicker": "Catalogue",
     "title": "Passeports produits",
-    "subtitle": "Un passeport par produit — ce qu'est l'objet. Les vendeurs le remplissent, le fabricant le confirme.",
     "searchPlaceholder": "Nom, marque ou code-barres",
     "search": "Rechercher",
     "allCategories": "Toutes les catégories",
@@ -5197,15 +5195,12 @@
     },
     "filters": {
       "allFormats": "Tous les formats",
-      "formatNote": "Le format est indiqué par le vendeur sur le passeport : un cours dans un lieu, un cours en ligne en direct ou un cours enregistré.",
-      "onsiteNote": "Cours dans un lieu. La distance jusqu'au lieu est mesurée par votre propre téléphone sur la page du passeport.",
       "language": "Langue du passeport",
       "anyLanguage": "Toute langue",
       "priceMax": "Prix jusqu'à",
       "currency": "Devise",
       "currencyNeeded": "Choisissez une devise pour le prix : les montants dans des devises différentes ne s'additionnent pas.",
       "cashback": "Avec cashback",
-      "cashbackNote": "Vendeurs avec leur propre taux ou un taux valable pour toute la boutique. Un taux défini pour une seule catégorie n'est pas compté ici.",
       "reset": "Réinitialiser les filtres"
     },
     "export": {
@@ -5434,7 +5429,41 @@
       "heading": "À propos de ce passeport",
       "slug": "Passeport : {slug}",
       "level": "Niveau de complétude : {level} · {name}"
-    }
+    },
+    "scope": {
+      "here": "Où nous cherchons",
+      "world": "Monde entier",
+      "near": "Près de moi",
+      "guess": "détecté à partir de votre adresse",
+      "pickCountry": "Ou choisissez un pays:",
+      "city": "Ville (pour les cours et les rayons):",
+      "wholeCountry": "Tout le pays",
+      "note": "Nous montrons ce que les vendeurs ont accepté de vendre dans le pays choisi. Votre choix est mémorisé.",
+      "locating": "Recherche de votre position…",
+      "denied": "Votre navigateur n’a pas partagé la position. Choisissez un pays ci-dessous.",
+      "change": "modifier"
+    },
+    "steps": {
+      "branch": "Que cherchez-vous",
+      "section": "Rubrique",
+      "direction": "Quoi exactement",
+      "style": "Style",
+      "change": "modifier",
+      "refine": "Affiner",
+      "any": "N’importe lequel"
+    },
+    "branch": {
+      "goods": "Produits",
+      "services": "Services et cours"
+    },
+    "moreWorld": "{count} de plus dans le monde entier",
+    "saved": {
+      "remember": "Mémoriser cette recherche",
+      "none": "",
+      "title": "Recherches enregistrées",
+      "remove": "supprimer"
+    },
+    "metaDescription": "Produits et services de vendeurs vérifiés : trouvez ce qui est vendu dans votre pays."
   },
   "cabinetProducts": {
     "title": "Produits",

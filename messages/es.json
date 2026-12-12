@@ -4601,9 +4601,7 @@
     }
   },
   "products": {
-    "kicker": "Catálogo",
     "title": "Pasaportes de producto",
-    "subtitle": "Un pasaporte por producto — qué es el producto. Los vendedores lo rellenan, el fabricante lo confirma.",
     "searchPlaceholder": "Nombre, marca o código de barras",
     "search": "Buscar",
     "allCategories": "Todas las categorías",
@@ -5197,15 +5195,12 @@
     },
     "filters": {
       "allFormats": "Todos los formatos",
-      "formatNote": "El formato lo indica el vendedor en el pasaporte: una clase en un lugar, una clase en vivo en línea o un curso grabado.",
-      "onsiteNote": "Clases en un lugar. La distancia al sitio se mide con tu propio teléfono en la página del pasaporte.",
       "language": "Idioma del pasaporte",
       "anyLanguage": "Cualquier idioma",
       "priceMax": "Precio hasta",
       "currency": "Moneda",
       "currencyNeeded": "Elige una moneda para el precio: los importes en distintas monedas no se suman.",
       "cashback": "Con cashback",
-      "cashbackNote": "Vendedores con su propia tasa o una tasa para toda la tienda. Una tasa establecida solo para una categoría no se cuenta aquí.",
       "reset": "Restablecer filtros"
     },
     "export": {
@@ -5434,7 +5429,41 @@
       "heading": "Acerca de este pasaporte",
       "slug": "Pasaporte: {slug}",
       "level": "Nivel de integridad: {level} · {name}"
-    }
+    },
+    "scope": {
+      "here": "Dónde buscamos",
+      "world": "Todo el mundo",
+      "near": "Cerca de mí",
+      "guess": "detectado a partir de tu dirección",
+      "pickCountry": "O elige un país:",
+      "city": "Ciudad (para clases y estanterías):",
+      "wholeCountry": "Todo el país",
+      "note": "Mostramos lo que los vendedores aceptaron vender en el país elegido. Tu elección se recordará",
+      "locating": "Buscando tu ubicación…",
+      "denied": "Tu navegador no compartió la ubicación. Elige un país abajo",
+      "change": "cambiar"
+    },
+    "steps": {
+      "branch": "Qué estás buscando",
+      "section": "Sección",
+      "direction": "Qué exactamente",
+      "style": "Estilo",
+      "change": "cambiar",
+      "refine": "Refinar",
+      "any": "Cualquiera"
+    },
+    "branch": {
+      "goods": "Productos",
+      "services": "Servicios y clases"
+    },
+    "moreWorld": "{count} más en todo el mundo",
+    "saved": {
+      "remember": "Recordar esta búsqueda",
+      "none": "",
+      "title": "Búsquedas guardadas",
+      "remove": "eliminar"
+    },
+    "metaDescription": "Bienes y servicios de vendedores verificados: encuentra lo que se vende en tu país"
   },
   "cabinetProducts": {
     "title": "Productos",

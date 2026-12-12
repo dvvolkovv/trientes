@@ -131,18 +131,33 @@ describe("слова", () => {
     const f = (en as { products: { filters: Record<string, string> } }).products.filters;
     for (const key of [
       "allFormats",
-      "formatNote",
-      "onsiteNote",
       "language",
       "anyLanguage",
       "priceMax",
       "currency",
       "currencyNeeded",
       "cashback",
-      "cashbackNote",
       "reset",
     ]) {
       expect(f[key], key).toBeTruthy();
     }
+  });
+
+  it("у каждого шага и ветки есть подпись (слайс FW)", () => {
+    const p = (en as { products: { steps: Record<string, string>; branch: Record<string, string>; scope: Record<string, string> } }).products;
+    for (const key of ["branch", "section", "direction", "style", "change", "refine", "any"]) {
+      expect(p.steps[key], `steps.${key}`).toBeTruthy();
+    }
+    for (const key of ["goods", "services"]) expect(p.branch[key], `branch.${key}`).toBeTruthy();
+    for (const key of ["here", "world", "near", "guess", "pickCountry", "city", "wholeCountry", "note", "locating", "denied", "change"]) {
+      expect(p.scope[key], `scope.${key}`).toBeTruthy();
+    }
+  });
+
+  it("слов, объясняющих устройство платформы, в каталоге нет (решение FW)", () => {
+    const p = (en as { products: Record<string, unknown> }).products;
+    expect(p.subtitle).toBeUndefined();
+    expect((p.filters as Record<string, string>).formatNote).toBeUndefined();
+    expect((p.filters as Record<string, string>).cashbackNote).toBeUndefined();
   });
 });

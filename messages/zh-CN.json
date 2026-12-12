@@ -4601,9 +4601,7 @@
     }
   },
   "products": {
-    "kicker": "目录",
     "title": "产品护照",
-    "subtitle": "每个产品一个护照——说明这是什么。卖家填写，制造商确认。",
     "searchPlaceholder": "名称、品牌或条码",
     "search": "搜索",
     "allCategories": "所有类别",
@@ -5197,15 +5195,12 @@
     },
     "filters": {
       "allFormats": "所有形式",
-      "formatNote": "形式由卖家在护照中注明：线下场地授课、在线直播课或录播课程。",
-      "onsiteNote": "线下场地授课。到场地的距离将由你自己的手机在护照页面测量。",
       "language": "护照语言",
       "anyLanguage": "任意语言",
       "priceMax": "最高价格",
       "currency": "货币",
       "currencyNeeded": "请选择用于定价的货币：不同货币的金额不能相加。",
       "cashback": "含返现",
-      "cashbackNote": "卖家设置了自有返现比例或全店返现比例。仅针对某一分类设置的比例不计入此处。",
       "reset": "重置筛选"
     },
     "export": {
@@ -5434,7 +5429,41 @@
       "heading": "关于此通行证",
       "slug": "通行证：{slug}",
       "level": "完整度：{level} · {name}"
-    }
+    },
+    "scope": {
+      "here": "我们会在哪里寻找",
+      "world": "全世界",
+      "near": "在我附近",
+      "guess": "根据你的地址检测",
+      "pickCountry": "或者选择一个国家：",
+      "city": "城市（用于课程和货架）：",
+      "wholeCountry": "整个国家",
+      "note": "我们展示同意在所选国家销售的卖家商品。你的选择会被记住",
+      "locating": "正在获取你的位置…",
+      "denied": "你的浏览器没有共享位置信息。请在下方选择一个国家",
+      "change": "更改"
+    },
+    "steps": {
+      "branch": "你在找什么",
+      "section": "类别",
+      "direction": "具体是什么",
+      "style": "风格",
+      "change": "更改",
+      "refine": "筛选",
+      "any": "任意"
+    },
+    "branch": {
+      "goods": "商品",
+      "services": "服务和课程"
+    },
+    "moreWorld": "全球范围内还有 {count} 个",
+    "saved": {
+      "remember": "记住此搜索",
+      "none": "",
+      "title": "已保存的搜索",
+      "remove": "移除"
+    },
+    "metaDescription": "来自已验证卖家的商品和服务：查找你所在国家/地区正在出售的内容"
   },
   "cabinetProducts": {
     "title": "产品",

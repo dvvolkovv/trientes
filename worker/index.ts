@@ -59,6 +59,7 @@ import { runCountryRulesSweep } from "../src/lib/country/sweep";
 import { runWebhookSweep } from "../src/lib/automation/deliver";
 import { startBinance, stopBinance } from "./binance";
 import { syncSanctions } from "../src/lib/sanctions/ofac";
+import { syncGeoip } from "../src/lib/geoip/sync";
 
 async function runPriceSync() {
   const t0 = Date.now();
@@ -636,6 +637,22 @@ async function runCaseDueJob() {
 }
 
 /**
+ * База «адрес → страна» для каталога (слайс FW). Раз в сутки проверяем возраст, качаем
+ * только устаревшую: источник выкладывает новый файл раз в месяц, и 4,5 МБ каждый день
+ * были бы расходом впустую. Пустой разбор прежнюю базу **не затирает** (приём BO).
+ */
+async function runGeoipJob() {
+  const t0 = Date.now();
+  try {
+    const res = await syncGeoip();
+    if (res.ok) console.log(`[worker] geoip ok: ${res.count} ranges in ${Date.now() - t0}ms`);
+    else if (res.reason !== "fresh") console.error(`[worker] geoip failed: ${res.reason}`);
+  } catch (err) {
+    console.error("[worker] geoip sync failed:", err);
+  }
+}
+
+/**
  * Санкционный список OFAC (слайс CR, ТЗ 6.8). Раз в сутки: список публикуется по
  * рабочим дням, и чаще спрашивать тридцать мегабайт незачем. Пустой разбор прежний
  * список **не затирает** — ноль адресов означает смену формата, а не отмену санкций.
@@ -1185,6 +1202,8 @@ async function main() {
   // Санкционный список (слайс CR): в 05:50, до ночного отчёта в 06:00 — тогда отчёт
   // говорит о сегодняшнем состоянии списка, а не о вчерашнем.
   cron.schedule("50 5 * * *", () => void runSanctionsJob());
+  // Проверка возраста базы стран — раз в сутки, качает только устаревшую (слайс FW).
+  cron.schedule("5 4 * * *", () => void runGeoipJob());
 
   // Live price feed via Binance WebSocket — top 20 coins.
   startBinance();

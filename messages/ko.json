@@ -4601,9 +4601,7 @@
     }
   },
   "products": {
-    "kicker": "카탈로그",
     "title": "제품 여권",
-    "subtitle": "제품마다 하나의 여권 — 어떤 제품인지 알려줍니다. 판매자가 입력하고 제조사가 확인합니다.",
     "searchPlaceholder": "이름, 브랜드 또는 바코드",
     "search": "검색",
     "allCategories": "모든 카테고리",
@@ -5197,15 +5195,12 @@
     },
     "filters": {
       "allFormats": "모든 형식",
-      "formatNote": "형식은 판매자가 패스포트에 명시합니다: 장소 수업, 실시간 온라인 수업 또는 녹화 강좌.",
-      "onsiteNote": "현장 수업입니다. 해당 장소까지의 거리는 패스포트 페이지에서 본인 휴대폰으로 측정됩니다.",
       "language": "패스포트 언어",
       "anyLanguage": "모든 언어",
       "priceMax": "최대 가격",
       "currency": "통화",
       "currencyNeeded": "가격에 사용할 통화를 선택하세요: 서로 다른 통화의 금액은 합산되지 않습니다.",
       "cashback": "캐시백 포함",
-      "cashbackNote": "개별 비율이나 전체 상점 공통 비율을 제공하는 판매자. 특정 한 카테고리에만 설정된 비율은 여기에는 포함되지 않습니다.",
       "reset": "필터 초기화"
     },
     "export": {
@@ -5434,7 +5429,41 @@
       "heading": "이 패스포트 정보",
       "slug": "패스포트: {slug}",
       "level": "완성도: {level} · {name}"
-    }
+    },
+    "scope": {
+      "here": "검색 범위",
+      "world": "전 세계",
+      "near": "내 주변",
+      "guess": "주소에서 추정됨",
+      "pickCountry": "또는 국가를 선택하세요:",
+      "city": "도시 (수업 및 매장용):",
+      "wholeCountry": "전체 국가",
+      "note": "선택한 국가에서 판매자가 판매하기로 동의한 상품만 보여줍니다 이 선택은 저장됩니다",
+      "locating": "위치를 찾는 중…",
+      "denied": "브라우저가 위치 정보를 공유하지 않았습니다 아래에서 국가를 선택하세요",
+      "change": "변경"
+    },
+    "steps": {
+      "branch": "무엇을 찾고 계신가요",
+      "section": "섹션",
+      "direction": "구체적으로",
+      "style": "스타일",
+      "change": "변경",
+      "refine": "더 자세히",
+      "any": "전체"
+    },
+    "branch": {
+      "goods": "상품",
+      "services": "서비스 및 수업"
+    },
+    "moreWorld": "전 세계에 {count}개 더 있음",
+    "saved": {
+      "remember": "이 검색 저장",
+      "none": "",
+      "title": "저장된 검색",
+      "remove": "제거"
+    },
+    "metaDescription": "검증된 판매자의 상품과 서비스를 확인하세요. 귀하의 국가에서 판매 중인 상품을 찾아보세요"
   },
   "cabinetProducts": {
     "title": "제품",

@@ -4601,9 +4601,7 @@
     }
   },
   "products": {
-    "kicker": "Katalog",
     "title": "Produktpässe",
-    "subtitle": "Ein Pass pro Produkt — was das Ding ist. Verkäufer füllen ihn aus, der Hersteller bestätigt ihn.",
     "searchPlaceholder": "Name, Marke oder Barcode",
     "search": "Suchen",
     "allCategories": "Alle Kategorien",
@@ -5197,15 +5195,12 @@
     },
     "filters": {
       "allFormats": "Alle Formate",
-      "formatNote": "Das Format wird vom Verkäufer im Pass angegeben: ein Kurs vor Ort, ein Live-Online-Kurs oder ein aufgezeichneter Kurs.",
-      "onsiteNote": "Kurse vor Ort. Die Entfernung zum Ort wird auf der Pass-Seite von Ihrem eigenen Telefon gemessen.",
       "language": "Pass-Sprache",
       "anyLanguage": "Beliebige Sprache",
       "priceMax": "Preis bis",
       "currency": "Währung",
       "currencyNeeded": "Wählen Sie eine Währung für den Preis: Beträge in unterschiedlichen Währungen werden nicht zusammengerechnet.",
       "cashback": "Mit Cashback",
-      "cashbackNote": "Verkäufer mit eigenem Prozentsatz oder einem shopweiten Prozentsatz. Ein nur für eine Kategorie festgelegter Prozentsatz wird hier nicht berücksichtigt.",
       "reset": "Filter zurücksetzen"
     },
     "export": {
@@ -5434,7 +5429,41 @@
       "heading": "Über diesen Pass",
       "slug": "Pass: {slug}",
       "level": "Vollständigkeit: {level} · {name}"
-    }
+    },
+    "scope": {
+      "here": "Wo wir suchen",
+      "world": "Ganze Welt",
+      "near": "In meiner Nähe",
+      "guess": "aus Ihrer Adresse ermittelt",
+      "pickCountry": "Oder wählen Sie ein Land:",
+      "city": "Stadt (für Kurse und Regale):",
+      "wholeCountry": "Ganzes Land",
+      "note": "Wir zeigen, was Verkäufer im gewählten Land zu verkaufen zugestimmt haben. Ihre Auswahl wird gespeichert.",
+      "locating": "Standort wird ermittelt…",
+      "denied": "Ihr Browser hat den Standort nicht freigegeben. Wählen Sie unten ein Land.",
+      "change": "ändern"
+    },
+    "steps": {
+      "branch": "Wonach suchen Sie",
+      "section": "Bereich",
+      "direction": "Was genau",
+      "style": "Stil",
+      "change": "ändern",
+      "refine": "Verfeinern",
+      "any": "Beliebig"
+    },
+    "branch": {
+      "goods": "Waren",
+      "services": "Dienstleistungen und Kurse"
+    },
+    "moreWorld": "{count} weitere weltweit",
+    "saved": {
+      "remember": "Diese Suche merken",
+      "none": "",
+      "title": "Gespeicherte Suchen",
+      "remove": "entfernen"
+    },
+    "metaDescription": "Waren und Dienstleistungen von verifizierten Verkäufern: Finden Sie heraus, was in Ihrem Land verkauft wird."
   },
   "cabinetProducts": {
     "title": "Produkte",

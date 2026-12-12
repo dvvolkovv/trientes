@@ -4601,13 +4601,11 @@
     }
   },
   "products": {
-    "kicker": "Catalogue",
-    "title": "Product passports",
-    "subtitle": "One passport per product — what the thing is. Sellers fill it in, the manufacturer confirms it.",
+    "title": "Catalogue of goods and services",
     "searchPlaceholder": "Name, brand or barcode",
     "search": "Search",
     "allCategories": "All categories",
-    "found": "Product passports: {count}",
+    "found": "Found: {count}",
     "empty": "Nothing found yet.",
     "prev": "Previous",
     "next": "Next",
@@ -5197,15 +5195,12 @@
     },
     "filters": {
       "allFormats": "All formats",
-      "formatNote": "The format is stated by the seller on the passport: a class at a venue, a live online class or a recorded course.",
-      "onsiteNote": "Classes at a venue. The distance to the place is measured by your own phone on the passport page.",
       "language": "Passport language",
       "anyLanguage": "Any language",
       "priceMax": "Price up to",
       "currency": "Currency",
       "currencyNeeded": "Pick a currency for the price: amounts in different currencies do not add up.",
       "cashback": "With cashback",
-      "cashbackNote": "Sellers with their own rate or a shop-wide rate. A rate set for one category only is not counted here.",
       "reset": "Reset filters"
     },
     "export": {
@@ -5434,7 +5429,41 @@
       "heading": "About this passport",
       "slug": "Passport: {slug}",
       "level": "Completeness: {level} · {name}"
-    }
+    },
+    "scope": {
+      "here": "Where we look",
+      "world": "Whole world",
+      "near": "Near me",
+      "guess": "detected from your address",
+      "pickCountry": "Or pick a country:",
+      "city": "City (for classes and shelves):",
+      "wholeCountry": "Whole country",
+      "note": "We show what sellers agreed to sell in the chosen country. Your choice is remembered.",
+      "locating": "Looking for your location…",
+      "denied": "Your browser did not share the location. Pick a country below.",
+      "change": "change"
+    },
+    "steps": {
+      "branch": "What are you looking for",
+      "section": "Section",
+      "direction": "What exactly",
+      "style": "Style",
+      "change": "change",
+      "refine": "Refine",
+      "any": "Any"
+    },
+    "branch": {
+      "goods": "Goods",
+      "services": "Services and classes"
+    },
+    "moreWorld": "{count} more across the whole world",
+    "saved": {
+      "remember": "Remember this search",
+      "none": "",
+      "title": "Saved searches",
+      "remove": "remove"
+    },
+    "metaDescription": "Goods and services from verified sellers: find what is sold in your country."
   },
   "cabinetProducts": {
     "title": "Products",

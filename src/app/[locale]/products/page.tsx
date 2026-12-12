@@ -1,41 +1,42 @@
-import { attrOptionLabel, attrUnitLabel } from "@/lib/products/attr-label";
+import { attrOptionLabel } from "@/lib/products/attr-label";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { cookies, headers } from "next/headers";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { SUPPORTED_LOCALES } from "@/lib/locales";
 import { PRODUCT_CATEGORIES } from "@/lib/products/categories";
-import { PRODUCT_KINDS, kindSpec } from "@/lib/products/kinds";
-import { readCatalog, readCatalogFacets } from "@/lib/products/read";
+import { kindSpec } from "@/lib/products/kinds";
+import { readCatalog, readCatalogCombos, readCatalogFacets, readScopeCities, readStyleCounts } from "@/lib/products/read";
 import { ProductBarcodeSearch } from "@/components/product/barcode-search";
 import { ProductCardView } from "@/components/product/card-view";
+import { ScopeBar } from "@/components/catalog/scope-bar";
+import { SavedSearches } from "@/components/catalog/saved-searches";
 import { readReviewSummaries } from "@/lib/reviews/read";
 import { readRubricTree } from "@/lib/rubrics/read";
-import {
-  findRubricById,
-  findRubricBySlug,
-  pathOf,
-  resolveRubricFilter,
-  rubricFields,
-  rubricName,
-} from "@/lib/rubrics/tree";
+import { findRubricById, findRubricBySlug, pathOf, resolveRubricFilter, rubricFields, rubricName } from "@/lib/rubrics/tree";
 import { FORMAT_ORDER } from "@/lib/products/formats";
+import { ATTR_PARAM_PREFIX, catalogTemplateFields, hasAnyFilter, parseCatalogFilters, priceNeedsCurrency } from "@/lib/products/filters";
 import {
-  ATTR_PARAM_PREFIX,
-  catalogTemplateFields,
-  hasAnyFilter,
-  parseCatalogFilters,
-  priceNeedsCurrency,
-} from "@/lib/products/filters";
+  buildBranchTiles,
+  buildDirectionTiles,
+  buildSectionTiles,
+  isCatalogBranch,
+  parseSectionKey,
+  type CatalogBranch,
+} from "@/lib/catalog/tree";
+import { parseScopeParams, resolveScope, SCOPE_WORLD } from "@/lib/catalog/scope";
+import { BUYER_COUNTRY_COOKIE } from "@/lib/products/country-terms";
+import { countryByIp } from "@/lib/geoip/store";
+import { clientIp } from "@/lib/client-ip";
+import { countryLabel } from "@/lib/country-label";
 
 export const dynamic = "force-dynamic";
 
 const SITE = "https://trientes.org";
 
-/**
- * Параметры открытые: слайс EB добавил `format`, `lang`, `priceMax`, `cur`, `cashback` и
- * поля шаблона приставкой `attr.` — перечислять каждое поле в типе означало бы править
- * его при каждом новом поле справочника.
- */
+/** Страны выбора: те, куда наши продавцы объявили продажу, плюс выбранная сейчас. */
+const SCOPE_COUNTRY_LIMIT = 24;
+
 type SearchParams = Record<string, string | string[] | undefined>;
 
 function one(raw: string | string[] | undefined): string {
@@ -46,9 +47,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "products" });
   return {
-    // Абсолютный заголовок: корневой шаблон иначе дописал бы «· Trientes» второй раз.
     title: { absolute: `${t("title")} · Trientes` },
-    description: t("subtitle"),
+    description: t("metaDescription"),
     alternates: {
       canonical: `${SITE}/${locale}/products`,
       languages: Object.fromEntries(SUPPORTED_LOCALES.map((l) => [l, `${SITE}/${l}/products`])),
@@ -69,51 +69,116 @@ export default async function ProductCatalog({
   const t = await getTranslations("products");
 
   const q = one(sp.q);
-  const category = one(sp.category);
-  const kind = one(sp.kind);
-  const rubricSlug = one(sp.rubric);
-  // Дерево читается всегда: по нему же собираются подписи путей в карточках.
+
+  // ——— где смотрим ———
+  // Выбор в адресе старше cookie, cookie старше догадки по адресу посетителя: спорить с
+  // человеком о том, где он находится, нам нечем (разбор в `catalog/scope.ts`).
+  const cookieStore = await cookies();
+  const hdrs = await headers();
+  const guess = await countryByIp(clientIp(new Request(SITE, { headers: hdrs })));
+  const scope = resolveScope({
+    param: parseScopeParams(sp),
+    cookie: cookieStore.get(BUYER_COUNTRY_COOKIE)?.value ?? null,
+    guess,
+  });
+  const country = scope.mode === "country" ? scope.country : null;
+  const city = scope.city;
+
+  // ——— что ищете ———
+  const branchRaw = one(sp.b);
+  const branch: CatalogBranch | null = isCatalogBranch(branchRaw) ? branchRaw : null;
+  const sectionKey = one(sp.sec) || null;
+  const section = parseSectionKey(sectionKey);
+  const dirSlug = one(sp.dir) || null;
+  const styleSlug = one(sp.style) || null;
+
   const rubricTree = await readRubricTree();
+
+  // Старый адрес `?rubric=<slug>` (ссылки из крошек паспорта и карточек, слайс DX)
+  // остаётся живым: он раскладывается на нынешние шаги, а не отвечает пустотой.
+  const legacyRubric = one(sp.rubric);
+  let effectiveSection = sectionKey;
+  let effectiveDir = dirSlug;
+  let effectiveStyle = styleSlug;
+  let effectiveBranch = branch;
+  if (legacyRubric && !sectionKey && !dirSlug) {
+    const node = findRubricBySlug(rubricTree, legacyRubric);
+    if (node) {
+      effectiveBranch = effectiveBranch ?? "services";
+      if (node.level === "SECTION") effectiveSection = `r:${node.slug}`;
+      if (node.level === "DIRECTION") {
+        const parent = findRubricById(rubricTree, node.parentId);
+        effectiveSection = parent ? `r:${parent.slug}` : effectiveSection;
+        effectiveDir = node.slug;
+      }
+      if (node.level === "STYLE") {
+        const dir = findRubricById(rubricTree, node.parentId);
+        const parent = dir ? findRubricById(rubricTree, dir.parentId) : null;
+        effectiveSection = parent ? `r:${parent.slug}` : effectiveSection;
+        effectiveDir = dir?.slug ?? null;
+        effectiveStyle = node.slug;
+      }
+    }
+  }
+  const effectiveSectionRef = parseSectionKey(effectiveSection);
+
+  // Отбор по рубрике: стиль сильнее направления, направление — раздела.
+  const rubricSlug = effectiveStyle ?? effectiveDir ?? (effectiveSectionRef?.kind === "rubric" ? effectiveSectionRef.key : null);
   const rubricFilter = rubricSlug ? resolveRubricFilter(rubricTree, rubricSlug) : null;
 
-  // Фильтры шаблона (ТЗ: «плюс фильтры шаблона — уровень, язык, цена, кэшбэк») берутся
-  // из того самого шаблона, которым спрашивают продавца. Направление даёт свои поля;
-  // раздел — нет: у двух его направлений шаблоны разные, и общий фильтр был бы ложью.
-  const picked = rubricSlug ? findRubricBySlug(rubricTree, rubricSlug) : null;
-  const direction =
-    picked?.level === "DIRECTION" ? picked : picked?.level === "STYLE" ? findRubricById(rubricTree, picked.parentId) : null;
-  const formatRaw = one(sp.format);
+  // ——— уточнения ———
+  const picked = effectiveDir ? findRubricBySlug(rubricTree, effectiveDir) : null;
+  const direction = picked?.level === "DIRECTION" ? picked : null;
   const templateFields = catalogTemplateFields({
-    kind,
-    format: FORMAT_ORDER.find((f) => f === formatRaw) ?? null,
-    category: category || direction?.categoryKey || null,
+    kind: null,
+    format: FORMAT_ORDER.find((f) => f === one(sp.format)) ?? null,
+    category: effectiveSectionRef?.kind === "category" ? effectiveSectionRef.key : direction?.categoryKey ?? null,
     rubricFields: direction ? rubricFields(direction) : [],
   });
   const filters = parseCatalogFilters(sp, templateFields);
   const needCurrency = priceNeedsCurrency(sp);
-  const facets = await readCatalogFacets();
+
+  const [combos, facets, cities] = await Promise.all([
+    readCatalogCombos({ country, city, q }),
+    readCatalogFacets(),
+    country ? readScopeCities(country) : Promise.resolve([] as string[]),
+  ]);
+
+  const branchTiles = buildBranchTiles(combos);
+  const sectionTiles = buildSectionTiles(combos, rubricTree, effectiveBranch, locale);
+  const directionTiles = buildDirectionTiles(combos, rubricTree, effectiveSection, locale);
+  const styleCounts = direction ? await readStyleCounts({ directionIds: [direction.id], country, city }) : new Map<string, number>();
+  const styleTiles = direction
+    ? direction.children.map((s) => ({ key: s.slug, label: rubricName(s.names, locale), count: styleCounts.get(s.id) ?? 0 })).filter((s) => s.count > 0)
+    : [];
 
   const { rows, total, page, pages } = await readCatalog({
     q,
-    category,
-    kind,
     rubric: rubricFilter,
     filters,
     page: Number(one(sp.page) || "1"),
+    country,
+    city,
+    branch: effectiveBranch,
+    section: effectiveSection,
   });
-  // Средние оценки — одним запросом на страницу, а не на карточку: запрос на строку это
-  // ровно тот дефект производительности, который живой прогон нашёл в AD.
   const ratings = await readReviewSummaries(rows.map((r) => r.id));
+  // Сколько того же самого нашлось бы по всему миру: страновой отбор прячет позиции без
+  // продавца в этой стране, и выход из пустого экрана должен быть виден (правило BK).
+  const worldTotal = country ? (await readCatalog({ q, rubric: rubricFilter, filters, branch: effectiveBranch, section: effectiveSection, page: 1 })).total : total;
 
-  // Ссылка строится из **всех** набранных параметров, а не из перечисленных руками:
-  // иначе нажатие на вид молча сбрасывало бы поля шаблона, которые человек уже выбрал.
   const query = (next: Record<string, string | number | null>) => {
     const u = new URLSearchParams();
     for (const [k, v] of Object.entries(sp)) {
-      if (k === "page") continue;
+      if (k === "page" || k === "rubric") continue;
       const value = one(v);
       if (value) u.set(k, value);
     }
+    // Старый адрес раскладывается на шаги, чтобы ссылки внутри страницы были нынешнего вида.
+    if (effectiveSection) u.set("sec", effectiveSection);
+    if (effectiveDir) u.set("dir", effectiveDir);
+    if (effectiveStyle) u.set("style", effectiveStyle);
+    if (effectiveBranch) u.set("b", effectiveBranch);
     for (const [k, v] of Object.entries(next)) {
       if (v === null || v === "") u.delete(k);
       else u.set(k, String(v));
@@ -124,205 +189,287 @@ export default async function ProductCatalog({
 
   const languageLabel = (code: string) => {
     try {
-      // Названия языков знает платформа: своя таблица отстала бы в тот же месяц, когда
-      // паспорт заведут на языке, которого нет среди наших локалей (разбор BN о поясах).
       return new Intl.DisplayNames([locale], { type: "language" }).of(code) ?? code;
     } catch {
       return code;
     }
   };
+  const sectionLabel = (key: string, label: string | null) => {
+    const ref = parseSectionKey(key);
+    return label ?? (ref?.kind === "category" ? t(`category.${ref.key}`) : key);
+  };
 
-  const PILL = "min-h-11 px-3 py-2 rounded-md border text-sm flex items-center";
+  const TILE = "min-h-16 flex flex-col items-start gap-1 rounded-xl border px-3 py-2.5 text-start";
+  const CHIP = "min-h-9 rounded-full border px-3 text-[13px] inline-flex items-center gap-1.5";
   const FIELD = "min-w-0 max-w-full flex-1 basis-32 bg-card border border-hairline rounded-md px-3 py-2 text-base md:text-sm";
 
+  const scopeCountries = Array.from(new Set([...(country ? [country] : []), ...facets.countries])).slice(0, SCOPE_COUNTRY_LIMIT);
+
+  // Отвеченный шаг сворачивается в строку с «изменить», следующий открывается под ним.
+  const doneRow = (key: string, value: string, reset: Record<string, string | null>) => (
+    <div className="mb-2 flex min-h-12 items-center gap-3 rounded-xl border border-hairline px-3.5">
+      <span className="text-[11px] uppercase tracking-[0.12em] text-muted">{key}</span>
+      <span className="min-w-0 flex-1 truncate text-[15px] font-semibold">{value}</span>
+      <Link href={query({ ...reset, page: null })} className="text-[12.5px] text-accent">
+        {t("steps.change")}
+      </Link>
+    </div>
+  );
+
   return (
-    <main className="max-w-[1100px] mx-auto px-4 md:px-12 py-12">
-      <header className="mb-8">
-        <div className="num text-[11px] uppercase tracking-[0.3em] text-muted mb-2">{t("kicker")}</div>
-        <h1 className="text-[36px] md:text-[44px] font-bold tracking-[-0.03em] mb-2">{t("title")}</h1>
-        <p className="text-muted">{t("subtitle")}</p>
-      </header>
+    <main className="mx-auto max-w-[1100px] px-4 py-10 md:px-12 md:py-12">
+      <h1 className="mb-4 text-[28px] font-bold tracking-[-0.03em] md:text-[40px]">{t("title")}</h1>
 
-      {/* Вид — отбор «сразу на входе» (ТЗ): три плитки, а не строка в выпадающем списке.
-          Слово «рядом» на плитке не пишем: координат человека мы не храним (решение BG),
-          расстояние считает его же телефон на странице позиции (слайс DS). */}
-      <div className="mb-2 flex flex-wrap gap-2">
-        <Link
-          href={query({ format: null, page: null })}
-          className={`${PILL} ${filters.format ? "border-hairline text-muted" : "border-accent bg-accent text-accent-foreground font-medium"}`}
-        >
-          {t("filters.allFormats")}
-        </Link>
-        {FORMAT_ORDER.map((f) => (
-          <Link
-            key={f}
-            href={query({ format: filters.format === f ? null : f, page: null })}
-            className={`${PILL} ${filters.format === f ? "border-accent bg-accent text-accent-foreground font-medium" : "border-hairline"}`}
-          >
-            {t(`format.${f}`)}
-          </Link>
-        ))}
-      </div>
-      <p className="text-[11px] text-muted mb-6">
-        {filters.format === "onsite" ? t("filters.onsiteNote") : t("filters.formatNote")}
-      </p>
+      <ScopeBar
+        mode={scope.mode}
+        country={country}
+        countryLabel={country ? countryLabel(locale, country) : null}
+        city={city}
+        guessed={scope.source === "guess"}
+        countries={scopeCountries.map((c) => ({ code: c, label: countryLabel(locale, c) }))}
+        cities={cities}
+        labels={{
+          here: t("scope.here"),
+          world: t("scope.world"),
+          near: t("scope.near"),
+          guess: t("scope.guess"),
+          pickCountry: t("scope.pickCountry"),
+          city: t("scope.city"),
+          wholeCountry: t("scope.wholeCountry"),
+          note: t("scope.note"),
+          locating: t("scope.locating"),
+          denied: t("scope.denied"),
+          change: t("scope.change"),
+        }}
+      />
 
-      <form action="" method="get" className="flex flex-wrap gap-2 mb-3">
+      <form action="" method="get" className="mb-3 flex gap-2">
         <input
           name="q"
           defaultValue={q}
           placeholder={t("searchPlaceholder")}
-          className="flex-1 min-w-0 basis-40 bg-card border border-hairline rounded-md px-3 py-2 text-base md:text-sm"
+          className="min-h-12 min-w-0 flex-1 rounded-xl border border-hairline bg-card px-3.5 text-base"
         />
-        <select
-          name="kind"
-          defaultValue={kind}
-          className="min-w-0 max-w-full flex-1 basis-32 bg-card border border-hairline rounded-md px-3 py-2 text-base md:text-sm"
-        >
-          <option value="">{t("allKinds")}</option>
-          {PRODUCT_KINDS.map((k) => (
-            <option key={k} value={k}>
-              {t(`kind.${k}`)}
-            </option>
-          ))}
-        </select>
-        <select
-          name="category"
-          defaultValue={category}
-          className="min-w-0 max-w-full flex-1 basis-32 bg-card border border-hairline rounded-md px-3 py-2 text-base md:text-sm"
-        >
-          <option value="">{t("allCategories")}</option>
-          {PRODUCT_CATEGORIES.map((c) => (
-            <option key={c} value={c}>
-              {t(`category.${c}`)}
-            </option>
-          ))}
-        </select>
-        {/* Рубрика — третий отбор каталога (слайс DX): раздел берёт все свои
-            направления, направление — себя, стиль — паспорта с отмеченным стилем. */}
-        {rubricTree.length ? (
-          <select
-            name="rubric"
-            defaultValue={rubricSlug}
-            className="min-w-0 max-w-full flex-1 basis-32 bg-card border border-hairline rounded-md px-3 py-2 text-base md:text-sm"
-          >
-            <option value="">{t("allRubrics")}</option>
-            {rubricTree.map((section) => (
-              <optgroup key={section.id} label={rubricName(section.names, locale)}>
-                <option value={section.slug}>{rubricName(section.names, locale)}</option>
-                {section.children.map((direction) => (
-                  <option key={direction.id} value={direction.slug}>
-                    {"\u00a0\u00a0"}
-                    {rubricName(direction.names, locale)}
-                  </option>
-                ))}
-              </optgroup>
-            ))}
-          </select>
-        ) : null}
-        {/* Вид выбран плитками выше — форма несёт его скрытым полем, иначе поиск по слову
-            молча сбрасывал бы отбор, который человек уже сделал. */}
-        {filters.format ? <input type="hidden" name="format" value={filters.format} /> : null}
-
-        {/* Поля шаблона: фильтром годится только закрытый список — «средний уровень»
-            продавец напишет двадцатью написаниями (разбор в `products/filters.ts`). */}
-        {templateFields.map((field) => (
-          <select
-            key={field.key}
-            name={`${ATTR_PARAM_PREFIX}${field.key}`}
-            defaultValue={filters.attrs.find((a) => a.key === field.key)?.value ?? ""}
-            className={FIELD}
-            aria-label={field.label ?? t(`attr.${field.key}`)}
-          >
-            <option value="">{field.label ?? t(`attr.${field.key}`)}</option>
-            {(field.options ?? []).map((o) => (
-              <option key={o} value={o}>
-                {field.label ? o : attrOptionLabel(t, field.key, o)}
-              </option>
-            ))}
-          </select>
-        ))}
-
-        {/* Языки и валюты — те, что в каталоге есть: пустой выбор это обманка (BI). */}
-        {facets.languages.length > 1 ? (
-          <select name="lang" defaultValue={filters.language ?? ""} className={FIELD} aria-label={t("filters.language")}>
-            <option value="">{t("filters.anyLanguage")}</option>
-            {facets.languages.map((code) => (
-              <option key={code} value={code}>
-                {languageLabel(code)}
-              </option>
-            ))}
-          </select>
-        ) : null}
-
-        {facets.currencies.length ? (
-          <>
-            <input
-              name="priceMax"
-              defaultValue={one(sp.priceMax)}
-              inputMode="decimal"
-              placeholder={t("filters.priceMax")}
-              aria-label={t("filters.priceMax")}
-              className="min-w-0 basis-24 flex-1 bg-card border border-hairline rounded-md px-3 py-2 text-base md:text-sm"
-            />
-            <select name="cur" defaultValue={filters.priceCurrency ?? ""} className={FIELD} aria-label={t("filters.currency")}>
-              <option value="">{t("filters.currency")}</option>
-              {facets.currencies.map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
-          </>
-        ) : null}
-
-        <label className="min-h-11 px-3 py-2 rounded-md border border-hairline flex items-center gap-2 text-sm">
-          <input type="checkbox" name="cashback" value="1" defaultChecked={filters.cashbackOnly} className="w-4 h-4" />
-          {t("filters.cashback")}
-        </label>
-
-        <button type="submit" className="px-4 py-2 rounded-md bg-accent text-accent-foreground text-sm font-medium">
-          {t("search")}
-        </button>
+        {/* Шаги и страна остаются при поиске словом: иначе набранное слово молча
+            сбрасывало бы отбор, который человек уже сделал. */}
+        {effectiveBranch ? <input type="hidden" name="b" value={effectiveBranch} /> : null}
+        {effectiveSection ? <input type="hidden" name="sec" value={effectiveSection} /> : null}
+        {effectiveDir ? <input type="hidden" name="dir" value={effectiveDir} /> : null}
+        {effectiveStyle ? <input type="hidden" name="style" value={effectiveStyle} /> : null}
+        {scope.mode === "world" ? <input type="hidden" name="scope" value="world" /> : null}
+        {country ? <input type="hidden" name="country" value={country} /> : null}
+        {city ? <input type="hidden" name="city" value={city} /> : null}
+        <button type="submit" className="min-h-12 shrink-0 rounded-xl bg-accent px-4 text-sm font-medium text-accent-foreground">{t("search")}</button>
       </form>
 
-      {/* Цена без валюты условием не является — суммы разных валют не складываются
-          (решения CK и CL), и молчать об этом значило бы показать отбор, которого нет. */}
-      {needCurrency ? <p className="text-xs text-accent mb-3">{t("filters.currencyNeeded")}</p> : null}
-      {filters.cashbackOnly ? <p className="text-[11px] text-muted mb-3">{t("filters.cashbackNote")}</p> : null}
-      {hasAnyFilter(filters) ? (
-        <p className="mb-5">
-          <Link href={query({ format: null, lang: null, priceMax: null, cur: null, cashback: null, page: null, ...Object.fromEntries(templateFields.map((f) => [`${ATTR_PARAM_PREFIX}${f.key}`, null])) })} className="text-xs underline">
+      <SavedSearches
+        name={
+          (effectiveDir ? rubricName(findRubricBySlug(rubricTree, effectiveDir)?.names ?? { en: effectiveDir }, locale) : null) ??
+          (effectiveSection ? sectionLabel(effectiveSection, sectionTiles.find((s) => s.key === effectiveSection)?.label ?? null) : null) ??
+          (effectiveBranch ? t(`branch.${effectiveBranch}`) : q || t("title"))
+        }
+        canSave={Boolean(effectiveBranch || effectiveSection || effectiveDir || q)}
+        labels={{ remember: t("saved.remember"), remove: t("saved.remove") }}
+      />
+
+      {/* ——— ступени ——— */}
+      {effectiveBranch ? (
+        doneRow(t("steps.branch"), t(`branch.${effectiveBranch}`), { b: null, sec: null, dir: null, style: null })
+      ) : branchTiles.length > 1 ? (
+        <section className="mb-2 rounded-xl border border-hairline bg-card p-3.5">
+          <div className="mb-2 text-[12px] uppercase tracking-[0.14em] text-muted">{t("steps.branch")}</div>
+          <div className="grid grid-cols-2 gap-2">
+            {branchTiles.map((b) => (
+              <Link key={b.key} href={query({ b: b.key, page: null })} className={`${TILE} border-hairline bg-card-alt`}>
+                <span className="text-[15px] font-semibold leading-tight">{t(`branch.${b.key}`)}</span>
+                <span className="num text-[11.5px] text-muted">{b.count}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {effectiveSection ? (
+        doneRow(
+          t("steps.section"),
+          sectionLabel(effectiveSection, sectionTiles.find((s) => s.key === effectiveSection)?.label ?? null),
+          { sec: null, dir: null, style: null },
+        )
+      ) : sectionTiles.length ? (
+        <section className="mb-2 rounded-xl border border-hairline bg-card p-3.5">
+          <div className="mb-2 text-[12px] uppercase tracking-[0.14em] text-muted">{t("steps.section")}</div>
+          <div className="grid grid-cols-2 gap-2 md:grid-cols-3">
+            {sectionTiles.map((s) => (
+              <Link key={s.key} href={query({ sec: s.key, dir: null, style: null, page: null })} className={`${TILE} border-hairline bg-card-alt`}>
+                <span className="text-[14.5px] font-semibold leading-tight">{sectionLabel(s.key, s.label)}</span>
+                <span className="num text-[11.5px] text-muted">{s.count}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {effectiveSection && effectiveDir ? (
+        doneRow(
+          t("steps.direction"),
+          rubricName(findRubricBySlug(rubricTree, effectiveDir)?.names ?? { en: effectiveDir }, locale),
+          { dir: null, style: null },
+        )
+      ) : effectiveSection && directionTiles.length ? (
+        <section className="mb-2 rounded-xl border border-hairline bg-card p-3.5">
+          <div className="mb-2 text-[12px] uppercase tracking-[0.14em] text-muted">{t("steps.direction")}</div>
+          <div className="grid grid-cols-2 gap-2 md:grid-cols-3">
+            {directionTiles.map((d) => (
+              <Link key={d.key} href={query({ dir: d.key, style: null, page: null })} className={`${TILE} border-hairline bg-card-alt`}>
+                <span className="text-[14.5px] font-semibold leading-tight">{d.label}</span>
+                <span className="num text-[11.5px] text-muted">{d.count}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {styleTiles.length ? (
+        <section className="mb-2 rounded-xl border border-hairline bg-card p-3.5">
+          <div className="mb-2 text-[12px] uppercase tracking-[0.14em] text-muted">{t("steps.style")}</div>
+          <div className="flex flex-wrap gap-2">
+            <Link href={query({ style: null, page: null })} className={`${CHIP} ${effectiveStyle ? "border-hairline bg-card-alt" : "border-accent bg-accent font-medium text-accent-foreground"}`}>
+              {t("steps.any")}
+            </Link>
+            {styleTiles.map((s) => (
+              <Link
+                key={s.key}
+                href={query({ style: effectiveStyle === s.key ? null : s.key, page: null })}
+                className={`${CHIP} ${effectiveStyle === s.key ? "border-accent bg-accent font-medium text-accent-foreground" : "border-hairline bg-card-alt"}`}
+              >
+                {s.label} <span className="num text-[11.5px] opacity-70">{s.count}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {/* ——— уточнения: последними и свёрнутыми ——— */}
+      {effectiveSection || q ? (
+        <details className="mb-4 rounded-xl border border-hairline bg-card">
+          <summary className="flex min-h-12 cursor-pointer items-center px-3.5 text-[12px] uppercase tracking-[0.14em] text-muted">
+            {t("steps.refine")}
+          </summary>
+          <form action="" method="get" className="flex flex-wrap gap-2 px-3.5 pb-3.5">
+            {q ? <input type="hidden" name="q" value={q} /> : null}
+            {effectiveBranch ? <input type="hidden" name="b" value={effectiveBranch} /> : null}
+            {effectiveSection ? <input type="hidden" name="sec" value={effectiveSection} /> : null}
+            {effectiveDir ? <input type="hidden" name="dir" value={effectiveDir} /> : null}
+            {effectiveStyle ? <input type="hidden" name="style" value={effectiveStyle} /> : null}
+            {scope.mode === "world" ? <input type="hidden" name="scope" value="world" /> : null}
+            {country ? <input type="hidden" name="country" value={country} /> : null}
+            {city ? <input type="hidden" name="city" value={city} /> : null}
+
+            {effectiveBranch === "services" ? (
+              <select name="format" defaultValue={filters.format ?? ""} className={FIELD} aria-label={t("filters.allFormats")}>
+                <option value="">{t("filters.allFormats")}</option>
+                {FORMAT_ORDER.map((f) => (
+                  <option key={f} value={f}>
+                    {t(`format.${f}`)}
+                  </option>
+                ))}
+              </select>
+            ) : null}
+
+            {templateFields.map((field) => (
+              <select
+                key={field.key}
+                name={`${ATTR_PARAM_PREFIX}${field.key}`}
+                defaultValue={filters.attrs.find((a) => a.key === field.key)?.value ?? ""}
+                className={FIELD}
+                aria-label={field.label ?? t(`attr.${field.key}`)}
+              >
+                <option value="">{field.label ?? t(`attr.${field.key}`)}</option>
+                {(field.options ?? []).map((o) => (
+                  <option key={o} value={o}>
+                    {field.label ? o : attrOptionLabel(t, field.key, o)}
+                  </option>
+                ))}
+              </select>
+            ))}
+
+            {facets.languages.length > 1 ? (
+              <select name="lang" defaultValue={filters.language ?? ""} className={FIELD} aria-label={t("filters.language")}>
+                <option value="">{t("filters.anyLanguage")}</option>
+                {facets.languages.map((code) => (
+                  <option key={code} value={code}>
+                    {languageLabel(code)}
+                  </option>
+                ))}
+              </select>
+            ) : null}
+
+            {facets.currencies.length ? (
+              <>
+                <input
+                  name="priceMax"
+                  defaultValue={one(sp.priceMax)}
+                  inputMode="decimal"
+                  placeholder={t("filters.priceMax")}
+                  aria-label={t("filters.priceMax")}
+                  className="min-w-0 flex-1 basis-24 rounded-md border border-hairline bg-card px-3 py-2 text-base md:text-sm"
+                />
+                <select name="cur" defaultValue={filters.priceCurrency ?? ""} className={FIELD} aria-label={t("filters.currency")}>
+                  <option value="">{t("filters.currency")}</option>
+                  {facets.currencies.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              </>
+            ) : null}
+
+            <label className="flex min-h-11 items-center gap-2 rounded-md border border-hairline px-3 py-2 text-sm">
+              <input type="checkbox" name="cashback" value="1" defaultChecked={filters.cashbackOnly} className="h-4 w-4" />
+              {t("filters.cashback")}
+            </label>
+
+            <button type="submit" className="min-h-12 shrink-0 rounded-xl bg-accent px-4 text-sm font-medium text-accent-foreground">{t("search")}</button>
+          </form>
+        </details>
+      ) : null}
+
+      {needCurrency ? <p className="mb-3 text-xs text-accent">{t("filters.currencyNeeded")}</p> : null}
+
+      {hasAnyFilter(filters) || effectiveBranch || q ? (
+        <p className="mb-4">
+          <Link
+            href={`/${locale}/products${scope.mode === "world" ? "?scope=world" : country ? `?country=${country}${city ? `&city=${encodeURIComponent(city)}` : ""}` : ""}`}
+            className="text-xs underline"
+          >
             {t("filters.reset")}
           </Link>
         </p>
       ) : null}
 
-      {/* Камерой — отдельно от формы поиска: снятый код ведёт прямо в паспорт, а не в
-          список совпадений, и перезагружать страницу для этого незачем. */}
-      <div className="mb-8">
+      <div className="mb-6">
         <ProductBarcodeSearch locale={locale} />
       </div>
 
-      <p className="text-xs text-muted mb-4">{t("found", { count: total })}</p>
+      <p className="mb-4 text-xs text-muted">
+        {t("found", { count: total })}
+        {country ? <> · {countryLabel(locale, country)}{city ? `, ${city}` : ""}</> : <> · {t("scope.world")}</>}
+      </p>
 
       {rows.length === 0 ? (
         <p className="text-muted">{t("empty")}</p>
       ) : (
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {rows.map((r) => (
             <ProductCardView
               key={r.id}
-              // Ссылка ведёт сразу на вид по умолчанию (слайс DY): модель с осью видов
-              // всё равно отдала бы 307 на него, и лишний переход тут ни к чему.
               href={`/${locale}/product/${r.defaultSlug ?? r.slug}`}
               name={r.name}
               brand={r.brand}
               photoUrl={r.photoUrl}
               icon={kindSpec(r.kind).icon}
               kindLabel={t(`kind.${r.kind}`)}
-              // Путь рубрики вместо категории: «Спорт и фитнес › Йога» говорит о занятии
-              // больше, чем «Услуги», а у товара рубрики нет и остаётся категория.
               categoryLabel={(() => {
                 const node = findRubricById(rubricTree, r.rubricId);
                 return node ? pathOf(rubricTree, node, locale).join(" › ") : t(`category.${r.category}`);
@@ -330,8 +477,6 @@ export default async function ProductCatalog({
               hasVideo={r.hasVideo}
               videoTitle={t("hasVideo")}
               ownerLine={r.ownerName ? t("byManufacturer", { name: r.ownerName }) : null}
-              // У занятия в карточке стоят его виды («В студии · Онлайн»), а у товара —
-              // число вариантов: это разные вопросы, и слова у них свои.
               variantsLine={
                 r.formats.length > 0
                   ? r.formats.map((f) => t(`format.${f}`)).join(" · ")
@@ -339,11 +484,7 @@ export default async function ProductCatalog({
                     ? t("variants.count", { count: r.variantCount })
                     : null
               }
-              lifecycle={
-                r.lifecycle === "ACTIVE"
-                  ? null
-                  : { label: t(`lifecycle.mark.${r.lifecycle}`), loud: r.lifecycle === "RECALLED" }
-              }
+              lifecycle={r.lifecycle === "ACTIVE" ? null : { label: t(`lifecycle.mark.${r.lifecycle}`), loud: r.lifecycle === "RECALLED" }}
               rating={(() => {
                 const sum = ratings.get(r.id);
                 return sum && sum.average !== null ? { average: sum.average, count: sum.count } : null;
@@ -353,16 +494,25 @@ export default async function ProductCatalog({
         </div>
       )}
 
+      {/* Страновой отбор прячет позиции без продавца в этой стране — выход должен быть виден. */}
+      {country && worldTotal > total ? (
+        <p className="mt-5 text-sm">
+          <Link href={query({ scope: "world", country: null, city: null, page: null })} className="underline">
+            {t("moreWorld", { count: worldTotal - total })}
+          </Link>
+        </p>
+      ) : null}
+
       {pages > 1 ? (
-        <nav className="flex items-center gap-3 mt-8 text-sm">
+        <nav className="mt-8 flex items-center gap-3 text-sm">
           {page > 1 ? (
-            <Link href={query({ page: page - 1 })} className="px-3 py-2 border border-hairline rounded-md">
+            <Link href={query({ page: page - 1 })} className="rounded-md border border-hairline px-3 py-2">
               {t("prev")}
             </Link>
           ) : null}
           <span className="num text-muted">{t("pageOf", { page, pages })}</span>
           {page < pages ? (
-            <Link href={query({ page: page + 1 })} className="px-3 py-2 border border-hairline rounded-md">
+            <Link href={query({ page: page + 1 })} className="rounded-md border border-hairline px-3 py-2">
               {t("next")}
             </Link>
           ) : null}

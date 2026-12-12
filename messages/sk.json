@@ -4601,9 +4601,7 @@
     }
   },
   "products": {
-    "kicker": "Katalóg",
     "title": "Produktové pasy",
-    "subtitle": "Jeden pas na produkt — čo tá vec je. Predajcovia ho vyplnia, výrobca ho potvrdí.",
     "searchPlaceholder": "Názov, značka alebo čiarový kód",
     "search": "Hľadať",
     "allCategories": "Všetky kategórie",
@@ -5197,15 +5195,12 @@
     },
     "filters": {
       "allFormats": "Všetky formáty",
-      "formatNote": "Formát uvádza predajca v pase: hodina na mieste, živá online hodina alebo nahratý kurz.",
-      "onsiteNote": "Hodiny na mieste. Vzdialenosť k miestu sa meria vaším vlastným telefónom na stránke pasu.",
       "language": "Jazyk pasu",
       "anyLanguage": "Ľubovoľný jazyk",
       "priceMax": "Cena do",
       "currency": "Mena",
       "currencyNeeded": "Vyberte menu pre cenu: sumy v rôznych menách sa nesčítavajú.",
       "cashback": "S cashbackom",
-      "cashbackNote": "Predajcovia s vlastnou sadzbou alebo celopredajňovou sadzbou. Sadzba nastavená iba pre jednu kategóriu sa tu nezapočítava.",
       "reset": "Resetovať filtre"
     },
     "export": {
@@ -5434,7 +5429,41 @@
       "heading": "O tomto pase",
       "slug": "Pas: {slug}",
       "level": "Úplnosť: {level} · {name}"
-    }
+    },
+    "scope": {
+      "here": "Kde hľadáme",
+      "world": "Celý svet",
+      "near": "V mojom okolí",
+      "guess": "zistené z vašej adresy",
+      "pickCountry": "Alebo vyberte krajinu:",
+      "city": "Mesto (pre kurzy a regály):",
+      "wholeCountry": "Celá krajina",
+      "note": "Zobrazujeme, čo sú predajcovia ochotní predávať v zvolenej krajine. Vaša voľba sa zapamätá.",
+      "locating": "Hľadáme vašu polohu…",
+      "denied": "Váš prehliadač nezdieľal polohu. Nižšie vyberte krajinu",
+      "change": "zmeniť"
+    },
+    "steps": {
+      "branch": "Čo hľadáte",
+      "section": "Sekcia",
+      "direction": "Čo presne",
+      "style": "Štýl",
+      "change": "zmeniť",
+      "refine": "Spresniť",
+      "any": "Ľubovoľné"
+    },
+    "branch": {
+      "goods": "Tovar",
+      "services": "Služby a kurzy"
+    },
+    "moreWorld": "ďalších {count} po celom svete",
+    "saved": {
+      "remember": "Zapamätať toto vyhľadávanie",
+      "none": "",
+      "title": "Uložené vyhľadávania",
+      "remove": "odstrániť"
+    },
+    "metaDescription": "Tovar a služby od overených predajcov: zistite, čo sa predáva vo vašej krajine"
   },
   "cabinetProducts": {
     "title": "Produkty",

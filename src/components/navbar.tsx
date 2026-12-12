@@ -9,6 +9,7 @@ import { GlobalSearch } from "./global-search";
 import { getCurrency } from "@/lib/get-currency";
 import { dexHref } from "@/lib/dex-link";
 import { isStaffRole, type ViewerRole } from "@/lib/authz/policy";
+import { CardIcon } from "./company-card/icons";
 
 export async function Navbar() {
   const session = await auth();
@@ -299,6 +300,30 @@ export async function Navbar() {
             </Link>
           )}
         </nav>
+
+        {/* Кабинет на телефоне (слайс FW). Жалоба владельца дословно: «непонятно, как
+            оттуда выходить — приходится через аккордеон сверху». До слайса шапка на
+            узком экране не показывала ничего, кроме знака и бургера: кабинет, поиск и
+            вход жили только в меню. Ссылка в бургере остаётся — это другой путь, а не
+            дубль решения. */}
+        <div className="ms-auto flex md:hidden items-center shrink-0">
+          {session?.user ? (
+            <Link
+              href={cabinetHref}
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-hairline bg-card-alt px-3 text-[13px] font-medium"
+            >
+              <CardIcon name="user" className="h-4 w-4" />
+              <span className="max-[359px]:hidden">{cabinetLabel}</span>
+            </Link>
+          ) : (
+            <Link
+              href={`/${locale}/login`}
+              className="inline-flex min-h-11 items-center rounded-full bg-blue px-3.5 text-[13px] font-semibold uppercase tracking-wider text-blue-foreground"
+            >
+              {t("signIn")}
+            </Link>
+          )}
+        </div>
 
         <div className="ms-auto hidden md:flex items-center gap-2 shrink-0 whitespace-nowrap">
           <div className="w-[214px] min-[1800px]:w-[150px] shrink-0">

@@ -4601,9 +4601,7 @@
     }
   },
   "products": {
-    "kicker": "Katalog",
     "title": "Putovnice proizvoda",
-    "subtitle": "Jedna putovnica po proizvodu — što je ta stvar. Prodavači je popunjavaju, proizvođač je potvrđuje.",
     "searchPlaceholder": "Naziv, marka ili barkod",
     "search": "Pretraži",
     "allCategories": "Sve kategorije",
@@ -5197,15 +5195,12 @@
     },
     "filters": {
       "allFormats": "Svi formati",
-      "formatNote": "Format navodi prodavatelj u putovnici: nastava na lokaciji, online uživo ili snimljeni tečaj.",
-      "onsiteNote": "Nastava na lokaciji. Udaljenost do mjesta mjeri se vašim telefonom na stranici putovnice.",
       "language": "Jezik putovnice",
       "anyLanguage": "Bilo koji jezik",
       "priceMax": "Cijena do",
       "currency": "Valuta",
       "currencyNeeded": "Odaberite valutu za cijenu: iznosi u različitim valutama ne zbrajaju se.",
       "cashback": "S povratom novca",
-      "cashbackNote": "Prodavatelji s vlastitom stopom ili stopom za cijelu trgovinu. Stopa postavljena samo za jednu kategoriju ovdje se ne računa.",
       "reset": "Poništi filtre"
     },
     "export": {
@@ -5434,7 +5429,41 @@
       "heading": "O ovoj putovnici",
       "slug": "Putovnica: {slug}",
       "level": "Potpunost: {level} · {name}"
-    }
+    },
+    "scope": {
+      "here": "Gdje tražimo",
+      "world": "Cijeli svijet",
+      "near": "Blizu mene",
+      "guess": "prepoznato iz vaše adrese",
+      "pickCountry": "Ili odabrati državu:",
+      "city": "Grad (za tečajeve i police):",
+      "wholeCountry": "Cijela država",
+      "note": "Prikazujemo što su prodavatelji pristali prodavati u odabranoj državi. Vaš odabir se pamti.",
+      "locating": "Tražimo vašu lokaciju…",
+      "denied": "Vaš preglednik nije podijelio lokaciju. Odaberite državu u nastavku.",
+      "change": "promijeniti"
+    },
+    "steps": {
+      "branch": "Što tražite",
+      "section": "Odjeljak",
+      "direction": "Što točno",
+      "style": "Stil",
+      "change": "promijeniti",
+      "refine": "Precizirati",
+      "any": "Bilo što"
+    },
+    "branch": {
+      "goods": "Roba",
+      "services": "Usluge i tečajevi"
+    },
+    "moreWorld": "{count} još diljem svijeta",
+    "saved": {
+      "remember": "Zapamtiti ovu pretragu",
+      "none": "",
+      "title": "Spremljena pretraživanja",
+      "remove": "ukloniti"
+    },
+    "metaDescription": "Roba i usluge od provjerenih prodavača: pronaći što se prodaje u vašoj zemlji."
   },
   "cabinetProducts": {
     "title": "Proizvodi",

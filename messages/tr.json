@@ -4601,9 +4601,7 @@
     }
   },
   "products": {
-    "kicker": "Katalog",
     "title": "Ürün pasaportları",
-    "subtitle": "Ürün başına bir pasaport — bu şeyin ne olduğudur. Satıcılar doldurur, üretici onaylar.",
     "searchPlaceholder": "Ad, marka veya barkod",
     "search": "Ara",
     "allCategories": "Tüm kategoriler",
@@ -5197,15 +5195,12 @@
     },
     "filters": {
       "allFormats": "Tüm formatlar",
-      "formatNote": "Format, pasaportta satıcı tarafından belirtilir: bir mekanda ders, canlı çevrimiçi ders veya kaydedilmiş kurs.",
-      "onsiteNote": "Mekanda dersler. Mekana olan mesafe, pasaport sayfasında kendi telefonunuz tarafından ölçülür.",
       "language": "Pasaport dili",
       "anyLanguage": "Herhangi bir dil",
       "priceMax": "En fazla fiyat",
       "currency": "Para birimi",
       "currencyNeeded": "Fiyat için bir para birimi seçin: farklı para birimlerindeki tutarlar toplanmaz.",
       "cashback": "Nakit iade ile",
-      "cashbackNote": "Kendi oranına veya mağaza genelinde bir orana sahip satıcılar. Yalnızca tek bir kategori için belirlenen oran burada sayılmaz.",
       "reset": "Filtreleri sıfırla"
     },
     "export": {
@@ -5336,8 +5331,8 @@
       "label": "Etikette",
       "column": {
         "us": "US",
-        "eu": "EU",
-        "uk": "UK",
+        "eu": "AB",
+        "uk": "BK",
         "jp": "JP",
         "cn": "CN"
       },
@@ -5434,7 +5429,41 @@
       "heading": "Bu pasaport hakkında",
       "slug": "Pasaport: {slug}",
       "level": "Tamamlık: {level} · {name}"
-    }
+    },
+    "scope": {
+      "here": "Nerede arıyoruz",
+      "world": "Tüm dünya",
+      "near": "Yakınımda",
+      "guess": "adresinizden tespit edildi",
+      "pickCountry": "Ya da bir ülke seçin:",
+      "city": "Şehir (sınıflar ve raflar için):",
+      "wholeCountry": "Tüm ülke",
+      "note": "Seçilen ülkede satıcıların satmayı kabul ettiği ürünleri gösteriyoruz. Seçiminiz hatırlanır.",
+      "locating": "Konumunuz aranıyor…",
+      "denied": "Tarayıcınız konumu paylaşmadı. Aşağıdan bir ülke seçin.",
+      "change": "değiştir"
+    },
+    "steps": {
+      "branch": "Ne arıyorsunuz",
+      "section": "Bölüm",
+      "direction": "Tam olarak ne",
+      "style": "Stil",
+      "change": "değiştir",
+      "refine": "Daralt",
+      "any": "Fark etmez"
+    },
+    "branch": {
+      "goods": "Ürünler",
+      "services": "Hizmetler ve dersler"
+    },
+    "moreWorld": "Dünyanın her yerinde {count} tane daha",
+    "saved": {
+      "remember": "Bu aramayı hatırla",
+      "none": "",
+      "title": "Kaydedilmiş aramalar",
+      "remove": "kaldır"
+    },
+    "metaDescription": "Doğrulanmış satıcılardan ürün ve hizmetler: ülkenizde nelerin satıldığını bulun."
   },
   "cabinetProducts": {
     "title": "Ürünler",

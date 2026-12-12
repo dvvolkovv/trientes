@@ -19,6 +19,11 @@ const PAGES = [
   // Фильтры слайса EB: плитки видов, поля шаблона, язык, цена с валютой и кэшбэк разом —
   // именно на них живой прогон мерил ширину, и держать это должен тест, а не память.
   "/ru/products?kind=CLASS&format=onsite&attr.level=beginner&lang=ru&priceMax=15&cur=EUR&cashback=1",
+  // Ступени слайса FW: страна, свёрнутый шаг с «изменить», открытый шаг с плитками и
+  // раскрытое «Уточнить» — свёрнутый отбор мерить бессмысленно (находка CC).
+  "/ru/products?country=AT",
+  "/ru/products?country=AT&b=services&sec=r:sport",
+  "/ru/products?scope=world&b=services&sec=r:sport&dir=yoga&format=onsite&lang=ru&priceMax=15&cur=EUR&cashback=1",
   "/en/products",
   // Портал разработчика (слайс EM): на нём блоки кода, а они растягивают страницу охотнее
   // любого текста — мерить его надо, а не надеяться на `break-all`.
