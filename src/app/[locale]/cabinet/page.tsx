@@ -9,12 +9,22 @@ import { readViewerSectionColors } from "@/lib/admin-appearance";
 import { sectionColorHex } from "@/lib/section-colors";
 import {
   cabinetColorKey,
-  visibleCabinetTiles,
+  cabinetContextKey,
+  cabinetContexts,
+  cabinetGroupKey,
+  cabinetGroups,
+  parseCabinetContext,
   type CabinetCounter,
 } from "@/lib/cabinet/personal-nav";
 import { CabinetTile, TILE_GRID } from "@/components/cabinet/cabinet-tile";
 import { CabinetHashRedirect } from "@/components/cabinet/hash-redirect";
-import { ADMIN_COLUMN } from "@/lib/admin-ui";
+import {
+  ADMIN_BUTTON_SECONDARY,
+  ADMIN_COLUMN,
+  ADMIN_TAB,
+  ADMIN_TAB_STRIP,
+  adminChoiceLook,
+} from "@/lib/admin-ui";
 
 export const dynamic = "force-dynamic";
 
@@ -25,8 +35,15 @@ export const dynamic = "force-dynamic";
  * число, а не строки, и прежняя страница из тринадцати секций грузила заявки,
  * предприятия, карточки, биржи и 250 монет даже тому, кто зашёл сменить валюту.
  */
-export default async function CabinetPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function CabinetPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const { locale } = await params;
+  const query = await searchParams;
   setRequestLocale(locale);
   const user = await requireCabinetUser(locale);
   const t = await getTranslations();
@@ -86,6 +103,24 @@ export default async function CabinetPage({ params }: { params: Promise<{ locale
       // документ со сроком, и человек должен её найти.
       prisma.priceRequest.count({ where: { kind: "RETAIL", buyerUserId: userId } }),
     ]);
+
+  // Контекст специалиста появляется вместе со строкой профиля, а не с его
+  // выключателем: поставивший роль на паузу обязан остаться способным включить
+  // её обратно, а дверь к этому — как раз контекст (ТЗ: «роли включаются и
+  // выключаются, не затрагивая личный профиль»).
+  const [specialistProfile, myCompanies] = await Promise.all([
+    prisma.specialistProfile.findUnique({ where: { userId }, select: { id: true } }),
+    prisma.companyMember.findMany({
+      where: { userId },
+      select: { company: { select: { id: true, displayName: true, legalName: true } } },
+      orderBy: { createdAt: "asc" },
+      take: 4,
+    }),
+  ]);
+  const hasPro = Boolean(specialistProfile);
+  const ctx = parseCabinetContext(query.ctx, hasPro);
+  const contexts = cabinetContexts(hasPro);
+  const groups = cabinetGroups(ctx, { isStaff, hasPro });
 
   const counts: Record<CabinetCounter, number> = {
     cases,
@@ -161,35 +196,76 @@ export default async function CabinetPage({ params }: { params: Promise<{ locale
           </div>
           <Link
             href={`/${locale}/cabinet/profile`}
-            className="mt-4 flex h-12 w-full items-center justify-center rounded-[14px] border border-hairline bg-card-alt px-4 text-sm font-semibold transition-colors hover:border-accent/60 sm:w-fit sm:px-8"
+            className={`${ADMIN_BUTTON_SECONDARY} mt-4 sm:w-fit sm:px-8`}
           >
             {t("cabinet.hub.editProfile")}
           </Link>
         </div>
       </header>
 
-      <div className={TILE_GRID}>
-        {visibleCabinetTiles(isStaff).map((tile) => (
-          <CabinetTile
-            key={tile.key}
-            href={tile.external ? `/${locale}/${tile.path}` : `/${locale}/cabinet/${tile.path}`}
-            icon={tile.icon}
-            label={t(tile.labelKey)}
-            value={tile.counter ? counts[tile.counter] : null}
-            hint={tile.hintKey ? t(tile.hintKey) : null}
-            badge={
-              tile.key === "messages" && unread > 0
-                ? `🔔 ${unread}`
-                : tile.key === "companies" && companyInvites > 0
-                  ? `🔔 ${companyInvites}`
-                  : tile.key === "productInvites" && productInvites > 0
-                    ? `🔔 ${productInvites}`
-                    : null
-            }
-            colorHex={sectionColorHex(colors, cabinetColorKey(tile.key))}
-          />
-        ))}
-      </div>
+      {/* Полоса контекста (ТЗ универсального профиля): она меняет набор разделов,
+          но не учётную запись. Компания контекстом не становится — её кнопка
+          ведёт в кабинет предприятия, у которого свои группы с слайса BM. */}
+      {contexts.length > 1 || myCompanies.length > 0 ? (
+        <nav className={`${ADMIN_TAB_STRIP} -mx-4 mb-7 md:mx-0`}>
+          {contexts.map((key) => {
+            const look = adminChoiceLook(null, key === ctx);
+            return (
+              <Link
+                key={key}
+                href={key === "client" ? `/${locale}/cabinet` : `/${locale}/cabinet?ctx=${key}`}
+                className={`${ADMIN_TAB} ${look.className}`}
+              >
+                {t(cabinetContextKey(key))}
+              </Link>
+            );
+          })}
+          {myCompanies.map(({ company }) => {
+            const look = adminChoiceLook(null, false);
+            return (
+              <Link
+                key={company.id}
+                href={`/${locale}/cabinet/companies/${company.id}`}
+                className={`${ADMIN_TAB} ${look.className} max-w-[200px] truncate`}
+              >
+                {company.displayName || company.legalName}
+              </Link>
+            );
+          })}
+        </nav>
+      ) : null}
+
+      {groups.map(({ group, tiles }) => (
+        <section key={group} className="mb-8 last:mb-0">
+          {groups.length > 1 ? (
+            <h2 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">
+              {t(cabinetGroupKey(group))}
+            </h2>
+          ) : null}
+          <div className={TILE_GRID}>
+            {tiles.map((tile) => (
+              <CabinetTile
+                key={tile.key}
+                href={tile.external ? `/${locale}/${tile.path}` : `/${locale}/cabinet/${tile.path}`}
+                icon={tile.icon}
+                label={t(tile.labelKey)}
+                value={tile.counter ? counts[tile.counter] : null}
+                hint={tile.hintKey ? t(tile.hintKey) : null}
+                badge={
+                  tile.key === "messages" && unread > 0
+                    ? `🔔 ${unread}`
+                    : tile.key === "companies" && companyInvites > 0
+                      ? `🔔 ${companyInvites}`
+                      : tile.key === "productInvites" && productInvites > 0
+                        ? `🔔 ${productInvites}`
+                        : null
+                }
+                colorHex={sectionColorHex(colors, cabinetColorKey(tile.key))}
+              />
+            ))}
+          </div>
+        </section>
+      ))}
     </main>
   );
 }

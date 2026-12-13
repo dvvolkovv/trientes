@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { isStaffRole, type ViewerRole } from "@/lib/authz/policy";
 import { PasswordForm } from "@/components/cabinet/password-form";
 import { DisableOwnMfaButton, SignOutOthersButton } from "@/components/cabinet/security-controls";
+import { ADMIN_BUTTON } from "@/lib/admin-ui";
 
 /**
  * «Безопасность» (слайс BT): пароль, второй фактор и чужие сеансы — в одном
@@ -70,7 +71,7 @@ export async function SecuritySection({
         <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
           <Link
             href={setupHref}
-            className="flex h-12 items-center justify-center rounded-[14px] bg-accent px-6 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90"
+            className={`${ADMIN_BUTTON} w-fit px-6`}
           >
             {on ? t("mfa.rotate") : t("mfa.enable")}
           </Link>

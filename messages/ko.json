@@ -2625,6 +2625,19 @@
         "courses": "구매한 비디오 강좌",
         "productInvites": "다른 사람의 패스포트를 작성하도록 하는 초대",
         "priceRequests": "협상 가능 및 요청 시 가격"
+      },
+      "ctx": {
+        "client": "나는 고객입니다",
+        "pro": "나는 전문가입니다"
+      },
+      "group": {
+        "me": "내 정보",
+        "buy": "구매 및 주문",
+        "talk": "커뮤니케이션",
+        "earn": "수익 얻기",
+        "market": "마켓",
+        "work": "내 작업",
+        "service": "도구"
       }
     },
     "appearance": {

@@ -3,7 +3,7 @@
 import { useRef, useState, useTransition } from "react";
 import { sendApplicantMessage, sendStaffMessage } from "@/app/actions/case-messages";
 import { ATTACHMENT_MAX_PER_MESSAGE, type Attachment } from "@/lib/cases/attachments";
-import { ADMIN_BUTTON } from "@/lib/admin-ui";
+import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
 
 export type ComposerLabels = {
   placeholder: string;
@@ -128,7 +128,7 @@ export function CaseComposer({
           type="button"
           disabled={uploading || files.length >= ATTACHMENT_MAX_PER_MESSAGE}
           onClick={() => fileInput.current?.click()}
-          className="flex h-12 items-center gap-2 rounded-[14px] border border-hairline bg-card px-4 text-[12.5px] font-semibold disabled:opacity-40"
+          className={`${ADMIN_BUTTON_SECONDARY} w-fit gap-2`}
         >
           📎 {uploading ? labels.attaching : labels.attach}
         </button>

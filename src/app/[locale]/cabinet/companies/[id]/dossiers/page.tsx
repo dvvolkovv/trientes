@@ -3,7 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { setRequestLocale, getTranslations, getFormatter } from "next-intl/server";
 import { getViewerCompanyById } from "@/lib/business";
 import { can } from "@/lib/company-team/permissions";
-import { ADMIN_COLUMN } from "@/lib/admin-ui";
+import { ADMIN_COLUMN, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { readCompanyDossiers } from "@/lib/specialists/dossier-read";
 import { DirArrow } from "@/components/dir-arrow";
@@ -55,7 +55,7 @@ export default async function CompanyDossiersPage({
           <p className="text-[13px] text-muted">{t("company.none")}</p>
           <Link
             href={`/${locale}/pro`}
-            className="flex h-12 items-center justify-center rounded-[14px] border border-hairline bg-card-alt px-4 text-sm font-semibold transition-colors hover:border-accent/60"
+            className={`${ADMIN_BUTTON_SECONDARY} w-fit`}
           >
             {t("company.findPro")}
           </Link>

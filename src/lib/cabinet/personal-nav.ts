@@ -15,10 +15,28 @@
  * разных предметов. Прежние адреса отвечают 30x на профиль с якорем.
  */
 
+/**
+ * Контекст — «шапка», в которой человек сейчас работает (ТЗ универсального
+ * профиля). Их два, и оба наши: клиент и специалист. Компании контекстом не
+ * становятся — у предприятия уже есть свой кабинет со своими группами (BM), и
+ * второе меню рядом с ним разошлось бы с первым (болезнь AU). Кнопка компании
+ * в полосе ведёт прямо туда.
+ */
+export type CabinetContext = "client" | "pro";
+
+/** Группы внутри контекста. Порядок здесь — порядок на экране. */
+export const CABINET_GROUPS = ["me", "buy", "talk", "earn", "market", "work", "service"] as const;
+export type CabinetGroup = (typeof CABINET_GROUPS)[number];
+
 export type CabinetTileDef = {
   key: string;
   /** Путь внутри `/{locale}/cabinet/`. */
   path: string;
+  /**
+   * В каком контексте и в какой группе плитка стоит. Нет ключа контекста —
+   * плитки там нет вовсе: «пусто» честнее, чем раздел, которому нечего показать.
+   */
+  at: Partial<Record<CabinetContext, CabinetGroup>>;
   /** Знак на плитке. Один символ: растр и svg чужого хоста тут не нужны. */
   icon: string;
   /** Полный путь строки в переводах — подпись плитки и заголовок раздела. */
@@ -31,6 +49,12 @@ export type CabinetTileDef = {
   staffOnly?: true;
   /** Ведёт наружу кабинета (админка) — тогда `path` это готовый адрес. */
   external?: true;
+  /**
+   * Прячется у клиента, когда профессиональный профиль включён: ТЗ требует,
+   * чтобы «Стать специалистом» стояло в меню, пока роль не активирована, а
+   * после активации на его месте появлялся переключатель контекста.
+   */
+  hideInClientWhenPro?: true;
 };
 
 export type CabinetCounter =
@@ -54,6 +78,7 @@ export type CabinetCounter =
 export const CABINET_TILES: CabinetTileDef[] = [
   {
     key: "alerts",
+    at: { client: "me" },
     path: "alerts",
     icon: "🔔",
     labelKey: "cabinet.alerts.title",
@@ -61,6 +86,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
   },
   {
     key: "interests",
+    at: { client: "me" },
     path: "interests",
     icon: "🧭",
     labelKey: "cabinetInterests.title",
@@ -72,6 +98,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
   // Ведёт наружу кабинета: каталог публичный, его читают и без входа.
   {
     key: "findPro",
+    at: { client: "buy" },
     path: "pro",
     icon: "🔎",
     labelKey: "proDirectory.title",
@@ -83,6 +110,8 @@ export const CABINET_TILES: CabinetTileDef[] = [
   // ведут.
   {
     key: "specialist",
+    at: { client: "earn", pro: "work" },
+    hideInClientWhenPro: true,
     path: "specialist",
     icon: "🧰",
     labelKey: "cabinetSpecialist.title",
@@ -92,6 +121,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
   // ведут, а разговор идёт вокруг него.
   {
     key: "orders",
+    at: { client: "buy", pro: "work" },
     path: "orders",
     icon: "📋",
     labelKey: "serviceOrder.listTitle",
@@ -103,6 +133,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
   // чего не видит никто, пока человек сам не откроет.
   {
     key: "dossier",
+    at: { pro: "work" },
     path: "dossier",
     icon: "🎓",
     labelKey: "dossier.title",
@@ -113,6 +144,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
   // предлагаю соседям», только вещью, а не работой.
   {
     key: "minis",
+    at: { client: "earn" },
     path: "mini",
     icon: "🥕",
     labelKey: "cabinetMini.title",
@@ -121,6 +153,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
   },
   {
     key: "proChats",
+    at: { client: "talk", pro: "work" },
     path: "pro-chats",
     icon: "🛠",
     labelKey: "proChats.title",
@@ -131,6 +164,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
   // покупка, только до неё.
   {
     key: "priceRequests",
+    at: { client: "buy" },
     path: "price-requests",
     icon: "🤝",
     labelKey: "priceRequests.title",
@@ -142,23 +176,40 @@ export const CABINET_TILES: CabinetTileDef[] = [
   // предприятиями: решение принимается до того, как он войдёт в их кабинет.
   {
     key: "productInvites",
+    at: { client: "market" },
     path: "product-invites",
     icon: "🤝",
     labelKey: "cabinetProductInvites.title",
     hintKey: "cabinet.hub.hint.productInvites",
     counter: "productInvites",
   },
-  { key: "cases", path: "cases", icon: "📨", labelKey: "cabinet.cases.title", counter: "cases" },
+  {
+    key: "cases",
+    path: "cases",
+    icon: "📨",
+    labelKey: "cabinet.cases.title",
+    counter: "cases",
+    at: { client: "talk" },
+  },
   {
     key: "companies",
+    at: { client: "market" },
     path: "companies",
     icon: "🏢",
     labelKey: "cabinet.companies.title",
     counter: "companies",
   },
-  { key: "coins", path: "coins", icon: "🪙", labelKey: "cabinet.coins.title", counter: "coins" },
+  {
+    key: "coins",
+    path: "coins",
+    icon: "🪙",
+    labelKey: "cabinet.coins.title",
+    counter: "coins",
+    at: { client: "market" },
+  },
   {
     key: "exchanges",
+    at: { client: "market" },
     path: "exchanges",
     icon: "🏦",
     labelKey: "cabinet.exchanges.title",
@@ -166,6 +217,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
   },
   {
     key: "messages",
+    at: { client: "talk" },
     path: "messages",
     icon: "✉️",
     labelKey: "customerMessages.myTitle",
@@ -173,6 +225,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
   },
   {
     key: "subscriptions",
+    at: { client: "me" },
     path: "subscriptions",
     icon: "📣",
     labelKey: "promos.subscriptions.title",
@@ -182,6 +235,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
   // входе. Плитка рядом с чеками — это тоже про покупки, только услуги по расписанию.
   {
     key: "classes",
+    at: { client: "buy" },
     path: "classes",
     icon: "📅",
     labelKey: "classes.myBookings.title",
@@ -192,6 +246,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
   // записями на занятия — это та же линия, только оплаченная вперёд.
   {
     key: "passes",
+    at: { client: "buy" },
     path: "passes",
     icon: "🎟",
     labelKey: "passes.mine.title",
@@ -203,6 +258,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
   // откуда угодно.
   {
     key: "courses",
+    at: { client: "buy" },
     path: "courses",
     icon: "▶",
     labelKey: "myCourses.title",
@@ -213,6 +269,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
   // продавца. Плитка стоит рядом с кэшбэком — это про одни и те же покупки.
   {
     key: "receipts",
+    at: { client: "buy" },
     path: "receipts",
     icon: "🧾",
     labelKey: "receipt.myTitle",
@@ -221,6 +278,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
   },
   {
     key: "loyalty",
+    at: { client: "buy" },
     path: "loyalty",
     icon: "🎁",
     labelKey: "loyalty.levels.title",
@@ -228,6 +286,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
   },
   {
     key: "admin",
+    at: { client: "service" },
     path: "admin/queues",
     icon: "🛡️",
     labelKey: "cabinet.admin.title",
@@ -237,6 +296,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
   },
   {
     key: "appearance",
+    at: { client: "service" },
     path: "appearance",
     icon: "🎨",
     labelKey: "cabinet.appearance.title",
@@ -253,6 +313,54 @@ export const CABINET_COLOR_KEYS = CABINET_TILES.map((t) => cabinetColorKey(t.key
 
 export function visibleCabinetTiles(isStaff: boolean): CabinetTileDef[] {
   return CABINET_TILES.filter((t) => !t.staffOnly || isStaff);
+}
+
+/**
+ * Плитки одного контекста, разложенные по группам в порядке `CABINET_GROUPS`.
+ *
+ * Правило чистое и под тестом: его читает и хаб, и будущие экраны. Пустая
+ * группа не возвращается вовсе — заголовок без единой плитки читался бы как
+ * «тут пусто, но что-то должно быть» (правило AA о строках, которых нет).
+ */
+export function cabinetGroups(
+  ctx: CabinetContext,
+  opts: { isStaff: boolean; hasPro: boolean },
+): { group: CabinetGroup; tiles: CabinetTileDef[] }[] {
+  const tiles = visibleCabinetTiles(opts.isStaff).filter((t) => {
+    const group = t.at[ctx];
+    if (!group) return false;
+    if (ctx === "client" && t.hideInClientWhenPro && opts.hasPro) return false;
+    return true;
+  });
+  return CABINET_GROUPS.map((group) => ({
+    group,
+    tiles: tiles.filter((t) => t.at[ctx] === group),
+  })).filter((g) => g.tiles.length > 0);
+}
+
+/**
+ * Какие контексты вообще есть у этого человека. Контекст специалиста
+ * появляется только вместе с профилем: переключатель из одной кнопки ничего не
+ * переключает (правило DY), и до включения на его месте стоит плитка
+ * «Стать специалистом».
+ */
+export function cabinetContexts(hasPro: boolean): CabinetContext[] {
+  return hasPro ? ["client", "pro"] : ["client"];
+}
+
+/** Разбор `?ctx=` из адреса: чужое значение — это «клиент», а не пустой экран. */
+export function parseCabinetContext(raw: unknown, hasPro: boolean): CabinetContext {
+  return raw === "pro" && hasPro ? "pro" : "client";
+}
+
+/** Полный путь строки перевода для подписи группы. */
+export function cabinetGroupKey(group: CabinetGroup): string {
+  return `cabinet.hub.group.${group}`;
+}
+
+/** Полный путь строки перевода для кнопки контекста. */
+export function cabinetContextKey(ctx: CabinetContext): string {
+  return `cabinet.hub.ctx.${ctx}`;
 }
 
 export function cabinetTileByPath(path: string): CabinetTileDef | null {

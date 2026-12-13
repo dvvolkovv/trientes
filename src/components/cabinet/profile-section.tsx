@@ -6,6 +6,7 @@ import { setUsername, updateProfile } from "@/app/actions/account";
 import { requestEmailVerification } from "@/app/actions/email-verify";
 import { useLocale } from "next-intl";
 import { useSearchParams } from "next/navigation";
+import { ADMIN_BUTTON } from "@/lib/admin-ui";
 
 const fieldCls =
   "w-full bg-card-alt border border-hairline rounded-md px-3 py-2 text-sm placeholder:text-muted focus:ring-1 focus:ring-accent outline-none";
@@ -122,7 +123,7 @@ export function ProfileSection({
             <button
               type="submit"
               disabled={pending}
-              className="flex h-12 items-center justify-center rounded-[14px] bg-accent px-6 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90 disabled:opacity-40"
+              className={`${ADMIN_BUTTON} w-fit px-6`}
             >
               {t("save")}
             </button>
@@ -166,7 +167,7 @@ export function ProfileSection({
           <button
             type="submit"
             disabled={pending}
-            className="flex h-12 items-center justify-center self-start rounded-[14px] bg-accent px-6 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90 disabled:opacity-40"
+            className={`${ADMIN_BUTTON} w-fit px-6 self-start`}
           >
             {t("save")}
           </button>

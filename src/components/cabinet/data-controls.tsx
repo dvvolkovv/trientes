@@ -12,12 +12,11 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { ADMIN_BUTTON_SECONDARY, ADMIN_BUTTON_DANGER } from "@/lib/admin-ui";
 import { deleteMyAccount } from "@/app/actions/my-account";
 
-const BTN =
-  "flex h-12 w-full items-center justify-center rounded-[14px] border border-hairline bg-card-alt px-4 text-sm font-semibold transition-colors hover:border-accent/60 disabled:opacity-40 sm:w-fit sm:px-8";
-const DANGER =
-  "flex h-12 w-full items-center justify-center rounded-[14px] border border-red-500/40 bg-card-alt px-4 text-sm font-semibold text-red-500 transition-colors hover:border-red-500 disabled:opacity-40 sm:w-fit sm:px-8";
+const BTN = `${ADMIN_BUTTON_SECONDARY} sm:w-fit sm:px-8`;
+const DANGER = `${ADMIN_BUTTON_DANGER} sm:w-fit sm:px-8`;
 
 export function DownloadMyDataButton() {
   const t = useTranslations("cabinet.data");

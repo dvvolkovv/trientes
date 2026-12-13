@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { CARD_HEADING, CARD_PANEL } from "@/lib/company-card-ui";
+import { CARD_HEADING, CARD_PANEL, CARD_ACTION } from "@/lib/company-card-ui";
 import { CardOpenBadge } from "@/components/company-card/open-badge";
 import { layoutPointsField, type FieldPoint } from "@/lib/points-field";
 import { merchantCategory } from "@/lib/merchant-categories";
@@ -133,7 +133,7 @@ export function CompanyPointsField({
           </div>
           <Link
             href={`/${locale}/crypto-map?point=${open.id}`}
-            className="mt-3 flex h-11 items-center justify-center gap-2 rounded-[14px] border border-hairline bg-card px-3 text-[12.5px] font-semibold transition-colors hover:border-accent/60"
+            className={`${CARD_ACTION} mt-3`}
           >
             <CardIcon name="pin" />
             {t("openOnMap")}

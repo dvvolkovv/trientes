@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { shareFileName, shareText, vcardText, type ShareBlock } from "@/lib/share/contact-card";
 import { hoursIcs } from "@/lib/share/hours-ics";
 import type { CardHours } from "@/lib/company-card/view";
+import { CARD_ACTION } from "@/lib/company-card-ui";
 
 /**
  * «Поделиться», «Скопировать» и «Сохранить в контакты» (ТЗ от 29.11.2026, § 5).
@@ -21,8 +22,7 @@ import type { CardHours } from "@/lib/company-card/view";
  * (живой прогон BY).
  */
 
-const BTN =
-  "inline-flex h-11 w-full items-center justify-center gap-2 rounded-[14px] border border-hairline bg-card-alt px-3.5 text-[12.5px] font-semibold text-foreground transition-colors hover:border-accent/60";
+const BTN = CARD_ACTION;
 
 function download(name: string, mime: string, body: string) {
   const url = URL.createObjectURL(new Blob([body], { type: mime }));

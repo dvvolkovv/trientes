@@ -16,6 +16,7 @@ import {
 } from "@/lib/customer-messages/rules";
 import type { CustomerMessageRow } from "@/lib/customer-messages/read";
 import { threadViewRows, type ThreadViewRowData } from "@/lib/customer-messages/view-rows";
+import { ADMIN_BUTTON } from "@/lib/admin-ui";
 
 /** Форма строки одна на обе страницы и на этот компонент (слайс FI). */
 export type ThreadViewRow = ThreadViewRowData;
@@ -216,7 +217,7 @@ export function ThreadView({
             type="button"
             onClick={send}
             disabled={pending || body.trim().length === 0}
-            className="flex h-12 w-full items-center justify-center rounded-[14px] bg-accent px-4 text-sm font-semibold text-accent-foreground disabled:opacity-40"
+            className={ADMIN_BUTTON}
           >
             {pending ? t("sending") : t("send")}
           </button>

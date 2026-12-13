@@ -2625,6 +2625,19 @@
         "courses": "Satın aldığınız video kursları",
         "productInvites": "Başkasının pasaportunu doldurmak için davetler",
         "priceRequests": "Pazarlığa açık ve talep üzerine fiyatlar"
+      },
+      "ctx": {
+        "client": "Müşteriyim",
+        "pro": "Uzmanım"
+      },
+      "group": {
+        "me": "Hakkımda",
+        "buy": "Satın almalar ve siparişler",
+        "talk": "İletişim",
+        "earn": "Kazanç",
+        "market": "Piyasa",
+        "work": "Çalışmalarım",
+        "service": "Araçlar"
       }
     },
     "appearance": {

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { prisma } from "@/lib/prisma";
 import { checkAdmin } from "@/lib/is-admin";
+import { ADMIN_TAB } from "@/lib/admin-ui";
 
 /**
  * Колокольчик живёт в полосе закладок админки — там, где он виден на любом
@@ -20,7 +21,7 @@ export async function AdminBell({ locale }: { locale: string }) {
     <Link
       href={`/${locale}/admin/notifications`}
       title={t("title")}
-      className="flex h-11 shrink-0 items-center gap-1.5 rounded-full border border-hairline px-3 text-[13px] font-semibold transition-colors hover:border-accent/60"
+      className={`${ADMIN_TAB} gap-1.5 border-hairline normal-case tracking-normal hover:border-accent/60`}
     >
       🔔
       {count > 0 ? (

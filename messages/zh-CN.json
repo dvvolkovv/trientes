@@ -2212,7 +2212,7 @@
       },
       "kind": {
         "open": "营业时段",
-        "allday": "24/7",
+        "allday": "全天 24/7",
         "closed": "已关闭"
       },
       "copyFromCompany": "与办公时间相同"
@@ -2625,6 +2625,19 @@
         "courses": "你购买的视频课程",
         "productInvites": "填写他人护照的邀请",
         "priceRequests": "可协商和按需定价"
+      },
+      "ctx": {
+        "client": "我是客户",
+        "pro": "我是专业人士"
+      },
+      "group": {
+        "me": "关于我",
+        "buy": "购买和订单",
+        "talk": "交流",
+        "earn": "赚取",
+        "market": "市场",
+        "work": "我的工作",
+        "service": "工具"
       }
     },
     "appearance": {
@@ -3152,7 +3165,7 @@
         "coin_closed": "此处已关闭充值与提现",
         "asset_closed": "此处已关闭交易"
       },
-      "otc": "OTC",
+      "otc": "场外交易",
       "otcHint": "场外交易：资金直接与提供方交换，脱离订单簿。",
       "confirmedByOperator": "运营方已确认"
     },

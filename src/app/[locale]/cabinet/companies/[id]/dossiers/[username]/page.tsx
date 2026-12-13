@@ -3,7 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { setRequestLocale, getTranslations, getFormatter } from "next-intl/server";
 import { getViewerCompanyById } from "@/lib/business";
 import { can } from "@/lib/company-team/permissions";
-import { ADMIN_COLUMN } from "@/lib/admin-ui";
+import { ADMIN_COLUMN, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
 import { CARD_HEADING, CARD_PANEL } from "@/lib/company-card-ui";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { prisma } from "@/lib/prisma";
@@ -84,7 +84,7 @@ export default async function CompanyDossierPage({
         <div className="mt-2 flex flex-wrap gap-2">
           <Link
             href={`/${locale}/pro/${person.username}`}
-            className="flex h-12 items-center justify-center rounded-[14px] border border-hairline bg-card-alt px-4 text-[13px] font-semibold transition-colors hover:border-accent/60"
+            className={`${ADMIN_BUTTON_SECONDARY} w-fit`}
           >
             {t("company.openCard")}
           </Link>

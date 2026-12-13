@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { messageStore } from "@/app/actions/customer-messages";
 import { CUSTOMER_BODY_CHARS } from "@/lib/customer-messages/rules";
 import { CARD_ACTION, CARD_ACTION_PRIMARY } from "@/lib/company-card-ui";
+import { ADMIN_BUTTON } from "@/lib/admin-ui";
 
 /**
  * «Написать магазину» — первая дверь снаружи внутрь кабинета мерчанта (слайс BQ).
@@ -111,7 +112,7 @@ export function MessageStoreButton({
           type="button"
           onClick={send}
           disabled={pending || body.trim().length === 0}
-          className="flex h-12 flex-1 items-center justify-center rounded-[14px] bg-accent px-4 text-sm font-semibold text-accent-foreground disabled:opacity-40"
+          className={`${ADMIN_BUTTON} flex-1`}
         >
           {pending ? t("sending") : t("send")}
         </button>

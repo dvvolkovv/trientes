@@ -8,6 +8,7 @@ import { AD_SLIDE_SECONDS, adSlides } from "@/lib/ads/rules";
 import { CardIcon } from "@/components/company-card/icons";
 import { DirArrow } from "@/components/dir-arrow";
 import { documentDir, trackIndex, trackTarget } from "@/lib/direction";
+import { CARD_ACTION } from "@/lib/company-card-ui";
 
 /**
  * Баннер карточки предприятия (слайс BY) — решение владельца, два круга макетов.
@@ -309,7 +310,7 @@ export function AdBanner({
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          className="flex h-11 items-center gap-2 rounded-[14px] border border-hairline bg-card-alt px-3 text-[12.5px] font-semibold"
+          className={`${CARD_ACTION} w-fit`}
         >
           {open ? t("ad.less") : t("ad.more")}
           <span aria-hidden>{open ? "⌃" : "⌄"}</span>

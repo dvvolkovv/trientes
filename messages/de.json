@@ -2625,6 +2625,19 @@
         "courses": "Gekaufte Videokurse",
         "productInvites": "Einladungen, den Pass einer anderen Person auszufüllen",
         "priceRequests": "Verhandelbare und auf Anfrage verfügbare Preise"
+      },
+      "ctx": {
+        "client": "Ich bin Kunde",
+        "pro": "Ich bin Spezialist"
+      },
+      "group": {
+        "me": "Über mich",
+        "buy": "Käufe und Bestellungen",
+        "talk": "Kommunikation",
+        "earn": "Verdienst",
+        "market": "Markt",
+        "work": "Meine Arbeit",
+        "service": "Tools"
       }
     },
     "appearance": {
@@ -3264,7 +3277,7 @@
       "tradeUrl": "Handels-Link",
       "poolAddress": "Pool-Adresse",
       "addMarket": "Markt hinzufügen",
-      "auditsLabel": "Audits",
+      "auditsLabel": "Prüfungen",
       "auditFirm": "Prüfer",
       "auditDate": "Datum",
       "auditReport": "Link zum Bericht",
@@ -3373,7 +3386,7 @@
       "partners": "Partner",
       "milestoneDate": "Datum",
       "milestoneStatus": "Status",
-      "audit": "Audit",
+      "audit": "Prüfung",
       "market": "Markt",
       "member": "Teammitglied",
       "milestone": "Meilenstein",

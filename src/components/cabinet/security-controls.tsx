@@ -9,11 +9,11 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
 import { disableOwnMfa } from "@/app/actions/mfa";
 import { signOutOtherSessions } from "@/app/actions/account";
 
-const BTN =
-  "flex h-12 w-full items-center justify-center rounded-[14px] border border-hairline bg-card-alt px-4 text-sm font-semibold transition-colors hover:border-accent/60 disabled:opacity-40 sm:w-fit sm:px-8";
+const BTN = `${ADMIN_BUTTON_SECONDARY} sm:w-fit sm:px-8`;
 
 export function DisableOwnMfaButton() {
   const t = useTranslations("cabinet.security");

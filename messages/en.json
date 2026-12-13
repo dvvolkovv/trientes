@@ -2625,6 +2625,19 @@
         "courses": "Video courses you bought",
         "productInvites": "Invitations to fill in someone else’s passport",
         "priceRequests": "Negotiable and on-request prices"
+      },
+      "ctx": {
+        "client": "I'm a customer",
+        "pro": "I'm a specialist"
+      },
+      "group": {
+        "me": "About me",
+        "buy": "Purchases and orders",
+        "talk": "Communication",
+        "earn": "Earning",
+        "market": "Market",
+        "work": "My work",
+        "service": "Tools"
       }
     },
     "appearance": {

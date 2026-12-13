@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { updatePreferences } from "@/app/actions/settings";
 import { useTranslations } from "next-intl";
+import { ADMIN_BUTTON } from "@/lib/admin-ui";
 import { SUPPORTED_LOCALES, LOCALE_LABELS } from "@/lib/locales";
 
 const CURRENCIES = ["USD", "EUR", "RUB", "GBP", "JPY", "CNY", "BTC", "ETH", "DASH"];
@@ -94,7 +95,7 @@ export function SettingsForm(props: {
       <button
         type="submit"
         disabled={pending}
-        className="flex h-12 w-full items-center justify-center rounded-[14px] bg-accent px-6 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90 disabled:opacity-40 sm:w-fit sm:self-start"
+        className={ADMIN_BUTTON}
       >
         {t("save")}
       </button>

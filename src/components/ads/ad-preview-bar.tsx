@@ -6,6 +6,7 @@ import { useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { submitAd, withdrawAd } from "@/app/actions/company-ads";
 import { adSubmittable, adWithdrawable, type AdStatus } from "@/lib/ads/moderation";
+import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
 
 /**
  * Полоса предпросмотра (слайс CB). Материал снаружи ещё не виден, а эту страницу
@@ -39,9 +40,9 @@ export function AdPreviewBar({
   const [pending, start] = useTransition();
 
   const button =
-    "flex h-12 items-center justify-center rounded-[14px] border border-hairline bg-card-alt px-4 text-[13px] font-semibold disabled:opacity-50";
+    `${ADMIN_BUTTON_SECONDARY} w-fit`;
   const primary =
-    "flex h-12 items-center justify-center rounded-[14px] bg-accent px-4 text-[13px] font-bold text-accent-foreground disabled:opacity-50";
+    `${ADMIN_BUTTON} w-fit`;
 
   const headline =
     status === "PENDING"

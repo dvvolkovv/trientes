@@ -2625,6 +2625,19 @@
         "courses": "購入したビデオコース",
         "productInvites": "他者のパスポートを記入するための招待",
         "priceRequests": "交渉可能およびリクエスト制の価格"
+      },
+      "ctx": {
+        "client": "利用者です",
+        "pro": "専門家です"
+      },
+      "group": {
+        "me": "自分について",
+        "buy": "購入と注文",
+        "talk": "コミュニケーション",
+        "earn": "収益",
+        "market": "マーケット",
+        "work": "自分の作業",
+        "service": "ツール"
       }
     },
     "appearance": {
@@ -11186,7 +11199,7 @@
     "moneyHidden": "売上は非表示です：レジまたはレポートへのアクセスが必要です。",
     "sharingNote": "販売数は{total}人の販売者のうち{sharing}人分で集計しています—残りは共有に同意していません。",
     "priceRange": "価格帯",
-    "fromTo": "{min} — {max}",
+    "fromTo": "{min} 〜 {max}",
     "whereHeading": "販売場所",
     "countriesLine": "国: {list}",
     "noPlaces": "現在、在庫のある棚はありません。",

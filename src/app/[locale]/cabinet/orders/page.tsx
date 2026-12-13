@@ -3,6 +3,7 @@ import { setRequestLocale, getTranslations, getFormatter } from "next-intl/serve
 import { requireCabinetUser } from "@/lib/cabinet/viewer";
 import { CabinetSectionShell } from "@/components/cabinet/section-shell";
 import { listOrders } from "@/lib/orders/read";
+import { ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
 
 export const dynamic = "force-dynamic";
 
@@ -33,7 +34,7 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
           <p className="text-[13px] text-muted">{t("serviceOrder.none")}</p>
           <Link
             href={`/${locale}/pro`}
-            className="flex h-12 items-center justify-center rounded-[14px] border border-hairline bg-card-alt px-4 text-sm font-semibold transition-colors hover:border-accent/60"
+            className={`${ADMIN_BUTTON_SECONDARY} w-fit`}
           >
             {t("proDirectory.title")}
           </Link>

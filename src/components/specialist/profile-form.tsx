@@ -12,7 +12,7 @@ import {
 import { SPECIALIST_SKILLS, MAX_SKILLS } from "@/lib/specialists/skills";
 import { DAY_KEYS, SLOT_KEYS, type Availability } from "@/lib/specialists/availability";
 import { ABOUT_MAX, HEADLINE_MAX, PRICE_MAX } from "@/lib/specialists/profile";
-import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY, ADMIN_FILTER_GRID, ADMIN_FILTER_TILE } from "@/lib/admin-ui";
+import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY, ADMIN_FILTER_GRID, ADMIN_FILTER_TILE, ADMIN_LEVEL_TILE } from "@/lib/admin-ui";
 import { CARD_ACTION, CARD_HEADING, CARD_PANEL } from "@/lib/company-card-ui";
 import { CardIcon } from "@/components/company-card/icons";
 import { ZoneField, type ZoneValue } from "@/components/specialist/zone-field";
@@ -174,7 +174,7 @@ export function SpecialistProfileForm({
               onClick={() => flipFree(false)}
               className={
                 !v.availableNow
-                  ? "flex min-h-12 items-center justify-center rounded-[14px] border border-down bg-down/10 px-3 text-[13px] font-semibold"
+                  ? `${ADMIN_LEVEL_TILE} min-h-12 border-down bg-down/10 text-[13px] font-semibold`
                   : CARD_ACTION
               }
             >

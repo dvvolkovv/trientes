@@ -2625,6 +2625,19 @@
         "courses": "Video tečajevi koje ste kupili",
         "productInvites": "Pozivnice za popunjavanje tuđe putovnice",
         "priceRequests": "Cijene po dogovoru i na zahtjev"
+      },
+      "ctx": {
+        "client": "Ja sam korisnik",
+        "pro": "Ja sam stručnjak"
+      },
+      "group": {
+        "me": "O meni",
+        "buy": "Kupnje i narudžbe",
+        "talk": "Komunikacija",
+        "earn": "Zarada",
+        "market": "Tržište",
+        "work": "Moj rad",
+        "service": "Alati"
       }
     },
     "appearance": {

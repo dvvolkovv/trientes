@@ -2625,6 +2625,19 @@
         "courses": "Videokurzy, ktoré ste si kúpili",
         "productInvites": "Pozvánky na vyplnenie niekoho iného pasu",
         "priceRequests": "Ceny dohodou a na požiadanie"
+      },
+      "ctx": {
+        "client": "Som zákazník",
+        "pro": "Som špecialista"
+      },
+      "group": {
+        "me": "O mne",
+        "buy": "Nákupy a objednávky",
+        "talk": "Komunikácia",
+        "earn": "Zarábanie",
+        "market": "Trh",
+        "work": "Moja práca",
+        "service": "Nástroje"
       }
     },
     "appearance": {

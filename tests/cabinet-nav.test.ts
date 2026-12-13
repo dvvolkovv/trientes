@@ -5,8 +5,14 @@ import en from "../messages/en.json";
 import {
   CABINET_TILES,
   CABINET_COLOR_KEYS,
+  CABINET_GROUPS,
   CABINET_HASH_ALIASES,
   cabinetColorKey,
+  cabinetContextKey,
+  cabinetContexts,
+  cabinetGroupKey,
+  cabinetGroups,
+  parseCabinetContext,
   visibleCabinetTiles,
 } from "../src/lib/cabinet/personal-nav";
 import { ADMIN_SECTIONS } from "../src/lib/admin-sections";
@@ -74,6 +80,80 @@ describe("карта личного кабинета", () => {
       const known = path === "profile" || CABINET_TILES.some((t) => t.path === path);
       expect(known, `#${hash} → ${target}`).toBe(true);
     }
+  });
+});
+
+describe("контексты и группы кабинета", () => {
+  // Плитка без места — плитка, которой нет ни на одном экране: она была бы
+  // написана, переведена и невидима.
+  it("у каждой плитки названо место хотя бы в одном контексте", () => {
+    for (const tile of CABINET_TILES) {
+      const places = Object.values(tile.at).filter(Boolean);
+      expect(places.length, tile.key).toBeGreaterThan(0);
+      for (const g of places) expect(CABINET_GROUPS).toContain(g);
+    }
+  });
+
+  it("у каждой группы и каждого контекста есть подпись", () => {
+    for (const g of CABINET_GROUPS) {
+      expect(typeof lookup(cabinetGroupKey(g)), g).toBe("string");
+    }
+    for (const c of ["client", "pro"] as const) {
+      expect(typeof lookup(cabinetContextKey(c)), c).toBe("string");
+    }
+  });
+
+  it("пустых групп не возвращается", () => {
+    for (const ctx of ["client", "pro"] as const) {
+      for (const hasPro of [false, true]) {
+        for (const isStaff of [false, true]) {
+          for (const g of cabinetGroups(ctx, { isStaff, hasPro })) {
+            expect(g.tiles.length, `${ctx}/${g.group}`).toBeGreaterThan(0);
+          }
+        }
+      }
+    }
+  });
+
+  // ТЗ: пока роль не активирована, в меню стоит «Стать специалистом»; после
+  // активации на его месте появляется переключатель контекста.
+  it("«Стать специалистом» стоит у клиента, пока профиля нет", () => {
+    const off = cabinetGroups("client", { isStaff: false, hasPro: false })
+      .flatMap((g) => g.tiles.map((t) => t.key));
+    const on = cabinetGroups("client", { isStaff: false, hasPro: true })
+      .flatMap((g) => g.tiles.map((t) => t.key));
+    expect(off).toContain("specialist");
+    expect(on).not.toContain("specialist");
+  });
+
+  it("контекст специалиста появляется только вместе с профилем", () => {
+    expect(cabinetContexts(false)).toEqual(["client"]);
+    expect(cabinetContexts(true)).toEqual(["client", "pro"]);
+  });
+
+  // Чужое значение в адресе — это «клиент», а не пустой экран (правило DC).
+  it("разбор адреса не ломается от чужого значения", () => {
+    expect(parseCabinetContext("pro", true)).toBe("pro");
+    expect(parseCabinetContext("pro", false)).toBe("client");
+    expect(parseCabinetContext("nope", true)).toBe("client");
+    expect(parseCabinetContext(undefined, true)).toBe("client");
+    expect(parseCabinetContext(["pro"], true)).toBe("client");
+  });
+
+  it("служебная плитка не попадает к обычному человеку ни в одном контексте", () => {
+    for (const ctx of ["client", "pro"] as const) {
+      const keys = cabinetGroups(ctx, { isStaff: false, hasPro: true })
+        .flatMap((g) => g.tiles.map((t) => t.key));
+      expect(keys).not.toContain("admin");
+    }
+  });
+
+  it("у специалиста в его контексте есть своя работа", () => {
+    const keys = cabinetGroups("pro", { isStaff: false, hasPro: true })
+      .flatMap((g) => g.tiles.map((t) => t.key));
+    expect(keys).toContain("specialist");
+    expect(keys).toContain("orders");
+    expect(keys).toContain("dossier");
   });
 });
 

@@ -5,6 +5,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { markChatRead, pollChat, postChatMessage, withdrawChatMessage } from "@/app/actions/company-chat";
 import { CHAT_BODY_CHARS } from "@/lib/company-chat/rules";
 import type { ChatRow } from "@/lib/company-chat/read";
+import { ADMIN_BUTTON } from "@/lib/admin-ui";
 
 export type ChatRoomRow = {
   id: string;
@@ -204,7 +205,7 @@ export function ChatRoom({
             type="button"
             onClick={send}
             disabled={pending || body.trim().length === 0}
-            className="flex h-12 w-full items-center justify-center rounded-[14px] bg-accent px-4 text-sm font-semibold text-accent-foreground disabled:opacity-40"
+            className={ADMIN_BUTTON}
           >
             {pending ? t("sending") : t("send")}
           </button>

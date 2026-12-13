@@ -2625,6 +2625,19 @@
         "courses": "Cursos em vídeo que você comprou",
         "productInvites": "Convites para preencher o passaporte de outra pessoa",
         "priceRequests": "Preços negociáveis e sob solicitação"
+      },
+      "ctx": {
+        "client": "Sou cliente",
+        "pro": "Sou especialista"
+      },
+      "group": {
+        "me": "Sobre mim",
+        "buy": "Compras e pedidos",
+        "talk": "Comunicação",
+        "earn": "Ganhos",
+        "market": "Mercado",
+        "work": "Meu trabalho",
+        "service": "Ferramentas"
       }
     },
     "appearance": {

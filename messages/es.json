@@ -2625,6 +2625,19 @@
         "courses": "Cursos en video que compraste",
         "productInvites": "Invitaciones para completar el pasaporte de otra persona",
         "priceRequests": "Precios negociables y a petición"
+      },
+      "ctx": {
+        "client": "Soy cliente",
+        "pro": "Soy especialista"
+      },
+      "group": {
+        "me": "Sobre mí",
+        "buy": "Compras y pedidos",
+        "talk": "Comunicación",
+        "earn": "Ganancias",
+        "market": "Mercado",
+        "work": "Mi trabajo",
+        "service": "Herramientas"
       }
     },
     "appearance": {

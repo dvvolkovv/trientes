@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { DirArrow } from "@/components/dir-arrow";
+import { ADMIN_TAB } from "@/lib/admin-ui";
 
 /**
  * Кнопка возврата — одна на кабинет человека и на кабинет предприятия.
@@ -12,7 +13,7 @@ export function CabinetBackLink({ href, label }: { href: string; label: string }
   return (
     <Link
       href={href}
-      className="inline-flex h-11 items-center rounded-full border border-hairline px-4 text-[13px] font-semibold uppercase tracking-wider text-muted transition-colors hover:border-accent/60 hover:text-foreground"
+      className={`${ADMIN_TAB} border-hairline text-muted hover:border-accent/60 hover:text-foreground`}
     >
       <DirArrow back /> {label}
     </Link>
