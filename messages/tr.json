@@ -3178,6 +3178,22 @@
       "rateNote": "İki kez dönüştürüldü: coin fiyat endeksimize göre dolara, dolar da bugünkü kurlarla diğer para birimlerine.",
       "readAt": "okundu {at}"
     },
+    "talerNetwork": {
+      "title": "Taler ağ transferleri",
+      "line": "Taler ağı transferleri, 24 sa: {amount} {symbol} ({count, plural, one {# transfer} other {# transfer}}), bunlardan Trientes köprüsü transferleri: {ours} {symbol} ({oursCount})",
+      "note": "Bir köprü transferi iki Taler transferidir: kullanıcının sipariş adresine yaptığı transfer ve köprünün ortak hesaba yaptığı süpürme. İkincisi Trientes olarak sayılır, bu nedenle ağ hacmi köprü transferlerinin toplamını aşar.",
+      "noDay": "Hizmet henüz tam bir 24 saati kapsamıyor, bu yüzden günlük bir veri yok.",
+      "chartTitle": "Taler ağ transferleri, {symbol}",
+      "byDay": "Güne göre",
+      "byHour": "Saate göre",
+      "legendTotal": "Tüm transferler",
+      "legendOurs": "Trientes köprüsü",
+      "hover": "{amount} {symbol} ({count, plural, one {# transfer} other {# transfer}}) · Trientes köprüsü: {ours} {symbol} ({oursCount})",
+      "windowDays": "Son 90 gün gösteriliyor",
+      "windowHours": "Son 72 saat gösteriliyor",
+      "asOf": "veri tarihi {at}",
+      "backfill": "{date} tarihinden itibaren veri; geçmiş hâlâ yükleniyor."
+    },
     "dexVolume": {
       "title": "Borsamızda 24 saatlik hacim",
       "pairs": "İşlem yapılan pariteler: {traded} / {total}",

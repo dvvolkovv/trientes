@@ -3178,6 +3178,22 @@
       "rateNote": "Zweifach umgerechnet: Coin zu Dollar nach unserem Preisindex, Dollar zu den anderen Währungen zu heutigen Kursen.",
       "readAt": "gelesen {at}"
     },
+    "talerNetwork": {
+      "title": "Taler-Netzwerküberweisungen",
+      "line": "Taler-Netzwerküberweisungen, 24 Std.: {amount} {symbol} ({count, plural, one {# Überweisung} other {# Überweisungen}}), davon Überweisungen der Trientes-Bridge: {ours} {symbol} ({oursCount})",
+      "note": "Eine Bridge-Überweisung besteht aus zwei Taler-Überweisungen: der des Nutzers an die Order-Adresse und der Ausschüttung der Bridge auf das Sammelkonto. Die zweite wird als Trientes gezählt, daher übersteigt das Netzwerkvolumen die Summe der Bridge-Überweisungen.",
+      "noDay": "Der Dienst läuft noch keine vollen 24 Stunden, daher gibt es noch keinen Tageswert.",
+      "chartTitle": "Taler-Netzwerküberweisungen, {symbol}",
+      "byDay": "Nach Tag",
+      "byHour": "Nach Stunde",
+      "legendTotal": "Alle Überweisungen",
+      "legendOurs": "Trientes-Bridge",
+      "hover": "{amount} {symbol} ({count, plural, one {# Überweisung} other {# Überweisungen}}) · Trientes-Bridge: {ours} {symbol} ({oursCount})",
+      "windowDays": "Letzte 90 Tage angezeigt",
+      "windowHours": "Letzte 72 Stunden angezeigt",
+      "asOf": "Datenstand: {at}",
+      "backfill": "Daten ab {date}; Verlauf wird noch geladen."
+    },
     "dexVolume": {
       "title": "24h-Volumen auf unserer Börse",
       "pairs": "Paare mit Trades: {traded} von {total}",

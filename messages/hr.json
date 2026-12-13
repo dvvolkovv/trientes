@@ -3178,6 +3178,22 @@
       "rateNote": "Dvaput preračunato: kovanica u dolare po našem cjenovnom indeksu, dolari u ostale valute po današnjim tečajevima.",
       "readAt": "pročitano {at}"
     },
+    "talerNetwork": {
+      "title": "Prijenosi u Taler mreži",
+      "line": "Prijenosi u Taler mreži, 24 h: {amount} {symbol} ({count, plural, one {# prijenos} few {# prijenosa} other {# prijenosa}}), od toga prijenosi Trientes mosta: {ours} {symbol} ({oursCount})",
+      "note": "Prijenos preko mosta zapravo su dva Taler prijenosa: korisnikov na adresu naloga i povlačenje mosta na objedinjeni račun. Drugi se računa kao Trientes, pa je volumen mreže veći od zbroja prijenosa preko mosta.",
+      "noDay": "Usluga još nije obuhvatila punih 24 sata, pa nema dnevne vrijednosti.",
+      "chartTitle": "Prijenosi u Taler mreži, {symbol}",
+      "byDay": "Po danu",
+      "byHour": "Po satu",
+      "legendTotal": "Svi prijenosi",
+      "legendOurs": "Trientes most",
+      "hover": "{amount} {symbol} ({count, plural, one {# prijenos} few {# prijenosa} other {# prijenosa}}) · Trientes most: {ours} {symbol} ({oursCount})",
+      "windowDays": "Prikazano posljednjih 90 dana",
+      "windowHours": "Prikazano posljednjih 72 sata",
+      "asOf": "podaci na dan {at}",
+      "backfill": "Podaci od {date}; povijest se još učitava."
+    },
     "dexVolume": {
       "title": "24h volumen na našoj burzi",
       "pairs": "Parovi s trgovanjima: {traded} od {total}",

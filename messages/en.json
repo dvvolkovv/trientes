@@ -3178,6 +3178,22 @@
       "rateNote": "Converted twice: coin to dollars at our price index, dollars to the other currencies at today's rates.",
       "readAt": "read {at}"
     },
+    "talerNetwork": {
+      "title": "Taler network transfers",
+      "line": "Taler network transfers, 24h: {amount} {symbol} ({count, plural, one {# transfer} other {# transfers}}), incl. Trientes bridge transfers: {ours} {symbol} ({oursCount})",
+      "note": "A bridge transfer is two Taler transfers: the user's to the order address and the bridge's sweep to the pooled account. The second counts as Trientes, so network volume exceeds the sum of bridge transfers.",
+      "noDay": "The service has not covered a full 24 hours yet, so there is no daily figure.",
+      "chartTitle": "Taler network transfers, {symbol}",
+      "byDay": "By day",
+      "byHour": "By hour",
+      "legendTotal": "All transfers",
+      "legendOurs": "Trientes bridge",
+      "hover": "{amount} {symbol} ({count, plural, one {# transfer} other {# transfers}}) · Trientes bridge: {ours} {symbol} ({oursCount})",
+      "windowDays": "Last 90 days shown",
+      "windowHours": "Last 72 hours shown",
+      "asOf": "data as of {at}",
+      "backfill": "Data from {date}; history is still loading."
+    },
     "dexVolume": {
       "title": "24h volume on our exchange",
       "pairs": "Pairs with trades: {traded} of {total}",

@@ -3178,6 +3178,22 @@
       "rateNote": "Convertido dos veces: de la moneda a dólares según nuestro índice de precios, y de dólares a las demás monedas a los tipos de hoy.",
       "readAt": "leído {at}"
     },
+    "talerNetwork": {
+      "title": "Transferencias en la red Taler",
+      "line": "Transferencias en la red Taler, 24 h: {amount} {symbol} ({count, plural, one {# transferencia} other {# transferencias}}), incl. transferencias del puente Trientes: {ours} {symbol} ({oursCount})",
+      "note": "Una transferencia por puente son dos transferencias Taler: la del usuario a la dirección de la orden y el barrido del puente a la cuenta agrupada. La segunda se cuenta como Trientes, por lo que el volumen de la red supera la suma de las transferencias por puente.",
+      "noDay": "El servicio aún no ha cubierto 24 horas completas, por lo que no hay una cifra diaria.",
+      "chartTitle": "Transferencias en la red Taler, {symbol}",
+      "byDay": "Por día",
+      "byHour": "Por hora",
+      "legendTotal": "Todas las transferencias",
+      "legendOurs": "Puente Trientes",
+      "hover": "{amount} {symbol} ({count, plural, one {# transferencia} other {# transferencias}}) · puente Trientes: {ours} {symbol} ({oursCount})",
+      "windowDays": "Se muestran los últimos 90 días",
+      "windowHours": "Se muestran las últimas 72 horas",
+      "asOf": "datos a {at}",
+      "backfill": "Datos desde {date}; el historial aún se está cargando"
+    },
     "dexVolume": {
       "title": "Volumen de 24h en nuestro exchange",
       "pairs": "Pares con operaciones: {traded} de {total}",

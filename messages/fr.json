@@ -3178,6 +3178,22 @@
       "rateNote": "Converti deux fois : pièce vers dollars selon notre indice de prix, dollars vers les autres devises aux taux d'aujourd'hui.",
       "readAt": "lu {at}"
     },
+    "talerNetwork": {
+      "title": "Transferts réseau Taler",
+      "line": "Transferts sur le réseau Taler, 24 h : {amount} {symbol} ({count, plural, one {# transfert} other {# transferts}}), dont transferts du pont Trientes : {ours} {symbol} ({oursCount})",
+      "note": "Un transfert via la passerelle correspond à deux transferts Taler : celui de l'utilisateur vers l'adresse de l'ordre et le sweep de la passerelle vers le compte mutualisé. Le second est compté comme Trientes, de sorte que le volume du réseau dépasse la somme des transferts via la passerelle",
+      "noDay": "Le service n’a pas encore couvert 24 heures complètes, il n’y a donc pas de chiffre quotidien",
+      "chartTitle": "Transferts réseau Taler, {symbol}",
+      "byDay": "Par jour",
+      "byHour": "Par heure",
+      "legendTotal": "Tous les transferts",
+      "legendOurs": "Passerelle Trientes",
+      "hover": "{amount} {symbol} ({count, plural, one {# transfert} other {# transferts}}) · pont Trientes : {ours} {symbol} ({oursCount})",
+      "windowDays": "90 derniers jours affichés",
+      "windowHours": "72 dernières heures affichées",
+      "asOf": "données au {at}",
+      "backfill": "Données du {date} ; l’historique est encore en cours de chargement"
+    },
     "dexVolume": {
       "title": "Volume sur 24 h sur notre plateforme d'échange",
       "pairs": "Paires avec transactions : {traded} sur {total}",

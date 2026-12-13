@@ -3178,6 +3178,22 @@
       "rateNote": "两次换算：按我们的价格指数将币折算为美元，再按今日汇率将美元换算为其他货币。",
       "readAt": "读取于 {at}"
     },
+    "talerNetwork": {
+      "title": "Taler 网络转账",
+      "line": "Taler 网络转账（24 小时）：{amount} {symbol}（{count, plural, other {# 笔}}），其中 Trientes 桥转账：{ours} {symbol}（{oursCount}）",
+      "note": "一次跨桥转账包含两笔 Taler 转账：用户向订单地址的转账，以及跨桥服务向资金池账户的归集转账。第二笔记作 Trientes，因此网络总量会大于跨桥转账总和",
+      "noDay": "该服务尚未运行满 24 小时，因此还没有日度数据",
+      "chartTitle": "Taler 网络转账，{symbol}",
+      "byDay": "按天",
+      "byHour": "按小时",
+      "legendTotal": "全部转账",
+      "legendOurs": "Trientes 跨链桥",
+      "hover": "{amount} {symbol}（{count, plural, other {# 笔}}） · Trientes 桥：{ours} {symbol}（{oursCount}）",
+      "windowDays": "显示最近 90 天",
+      "windowHours": "显示最近 72 小时",
+      "asOf": "数据时间：{at}",
+      "backfill": "数据自 {date} 起；历史记录仍在加载中"
+    },
     "dexVolume": {
       "title": "我们交易所24小时成交量",
       "pairs": "有成交的交易对：{traded}/{total}",
@@ -6607,7 +6623,7 @@
       "selfNoPrice": "没有适用于该数量和国家的价格行。",
       "selfPaymentNote": "这是制造商的批发价。付款在平台外进行；采购订单仅记录已达成的约定。",
       "chainPrice": "{price, number} {currency} — {level}",
-      "chainDiscount": "−{percent}% ({level}) = {result, number}",
+      "chainDiscount": "−{percent}%（{level}）= {result, number}",
       "selfUnusable": "无法应用的折扣行：{count}。它们需要在其下方有一条价格行。",
       "selfRrp": "建议零售价：{price, number} {currency}",
       "selfRrpHint": "来自制造商的参考。你可自行设置零售价。",

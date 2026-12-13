@@ -3178,6 +3178,22 @@
       "rateNote": "두 번 환산됨: 코인은 당사 가격 지수로 달러로, 달러는 오늘 환율로 다른 통화로.",
       "readAt": "읽음 {at}"
     },
+    "talerNetwork": {
+      "title": "Taler 네트워크 이체",
+      "line": "Taler 네트워크 이체(24시간): {amount} {symbol}({count, plural, other {#건}}), 그중 Trientes 브리지 이체: {ours} {symbol}({oursCount})",
+      "note": "브리지 전송은 두 번의 Taler 전송으로 이루어집니다. 사용자가 주문 주소로 보내는 전송과 브리지가 풀 계정으로 스윕하는 전송입니다. 두 번째 전송은 Trientes로 집계되므로, 네트워크 거래량은 브리지 전송 합계를 초과합니다.",
+      "noDay": "서비스가 아직 24시간 전체를 운영하지 않아, 일일 수치가 없습니다.",
+      "chartTitle": "Taler 네트워크 전송, {symbol}",
+      "byDay": "일별",
+      "byHour": "시간별",
+      "legendTotal": "전체 전송",
+      "legendOurs": "Trientes 브리지",
+      "hover": "{amount} {symbol}({count, plural, other {#건}}) · Trientes 브리지: {ours} {symbol}({oursCount})",
+      "windowDays": "최근 90일 표시",
+      "windowHours": "최근 72시간 표시",
+      "asOf": "{at} 기준 데이터",
+      "backfill": "{date} 이후 데이터 제공 중이며, 이전 기록을 불러오는 중입니다."
+    },
     "dexVolume": {
       "title": "우리 거래소의 24시간 거래량",
       "pairs": "거래 발생 페어: {total}개 중 {traded}개",

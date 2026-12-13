@@ -33,8 +33,17 @@ function load(locale: string): [string, string][] {
   return out;
 }
 
+/**
+ * Имена аргументов строки, а не дословные куски в фигурных скобках: с появлением
+ * ICU-множественного (`{count, plural, one {# transfer} other {# transfers}}`)
+ * дословное сравнение не могло сойтись ни у одного языка по построению — формы
+ * там и обязаны быть разными. Граница остаётся той же по смыслу: переводчик,
+ * выбросивший `{count}`, по-прежнему падает.
+ */
 function placeholders(s: string): string {
-  return (s.match(/\{[^}]+\}/g) ?? []).sort().join("|");
+  const names = new Set<string>();
+  for (const m of s.matchAll(/\{\s*([a-zA-Z0-9_]+)\s*(?:,|\})/g)) names.add(m[1]);
+  return [...names].sort().join("|");
 }
 
 const en = load(DEFAULT_LOCALE);

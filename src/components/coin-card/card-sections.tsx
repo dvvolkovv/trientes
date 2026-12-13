@@ -4,6 +4,7 @@ import { ContractsSection } from "./sections/contracts-section";
 import { TokenomicsSection } from "./sections/tokenomics-section";
 import { MarketsSection } from "./sections/markets-section";
 import { ChainTurnoverSection } from "./sections/chain-turnover-section";
+import { TalerNetworkBlock } from "./taler-network-block";
 import { AcceptanceSection } from "./sections/acceptance-section";
 import { LegalSection } from "./sections/legal-section";
 import { SecuritySection } from "./sections/security-section";
@@ -38,6 +39,9 @@ export function CoinCardSections({
     ? <TranslatedBadge originalHref={originalHref} />
     : null;
   const priceUsd = card.priceIndex?.priceUsd ?? fallbackPriceUsd;
+  const turnover = (
+    <ChainTurnoverSection chainKey={card.nativeChain} symbol={card.symbol} priceUsd={priceUsd} />
+  );
   return (
     <>
       <ContractsSection
@@ -67,12 +71,18 @@ export function CoinCardSections({
         declaredProvider={declaredProviderView(card.declaredVolumeProvider)}
       />
       {/* Оборот в сети стоит рядом с объёмом обмена и подписан своими словами:
-          это всё движение монеты между счетами, а не торги одной площадки. */}
-      <ChainTurnoverSection
-        chainKey={card.nativeChain}
-        symbol={card.symbol}
-        priceUsd={priceUsd}
-      />
+          это всё движение монеты между счетами, а не торги одной площадки.
+
+          У Taler это же число ведёт служба статистики сети, и ведёт полнее: вся
+          история, ноль пропусков, сверка со вторым источником и доля моста,
+          которой у нас нет вовсе. Поэтому там показывается она, а наше чтение
+          уходит в запасной путь — двух чисел об одном факте не бывает (правило
+          CV). Молчит служба — возвращается наше, со своей подписью. */}
+      {card.nativeChain === "taler" ? (
+        <TalerNetworkBlock symbol={card.symbol} fallback={turnover} />
+      ) : (
+        turnover
+      )}
       <AcceptanceSection
         cardId={card.id}
         slug={card.slug}

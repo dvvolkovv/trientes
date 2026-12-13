@@ -3178,6 +3178,22 @@
       "rateNote": "2段階の換算: コイン→ドルは当社の価格指数、ドル→他通貨は本日のレート。",
       "readAt": "読取 {at}"
     },
+    "talerNetwork": {
+      "title": "Taler ネットワーク送金",
+      "line": "Taler ネットワーク送金（24 時間）: {amount} {symbol}（{count, plural, other {# 件}}）、うち Trientes ブリッジの送金: {ours} {symbol}（{oursCount}）",
+      "note": "ブリッジ送金は 2 件の Taler 送金から成ります。ユーザーから注文用アドレスへの送金と、ブリッジによるプール口座へのスイープです。2 件目は Trientes として計上されるため、ネットワーク全体の送金量はブリッジ送金の合計を上回ります",
+      "noDay": "このサービスはまだ 24 時間を通して稼働していないため、日次の数値はありません",
+      "chartTitle": "Taler ネットワーク送金、{symbol}",
+      "byDay": "日別",
+      "byHour": "時間別",
+      "legendTotal": "すべての送金",
+      "legendOurs": "Trientes ブリッジ",
+      "hover": "{amount} {symbol}（{count, plural, other {# 件}}） · Trientes ブリッジ: {ours} {symbol}（{oursCount}）",
+      "windowDays": "直近 90 日間を表示",
+      "windowHours": "直近 72 時間を表示",
+      "asOf": "データ時点 {at}",
+      "backfill": "{date} 以降のデータ。履歴を読み込み中です"
+    },
     "dexVolume": {
       "title": "当社取引所の24時間出来高",
       "pairs": "取引のあったペア: {total}中{traded}",
