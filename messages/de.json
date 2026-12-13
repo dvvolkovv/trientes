@@ -2706,6 +2706,75 @@
         "not_confirmed": "Drücke den Button noch einmal zur Bestätigung.",
         "blocked": "Etwas steht noch im Weg — siehe die Liste oben."
       }
+    },
+    "person": {
+      "title": "Über mich und Lebenslauf",
+      "intro": "Dies ist deine öffentliche Seite. Alles ist zunächst privat – du entscheidest, was du für wen freigibst. Dein Login-Name und Avatar sind immer sichtbar: So können andere dich einladen.",
+      "noLinks": "Links sind in diesem Text nicht erlaubt: Die Seite ist öffentlich, daher wäre ein Link darin Werbung und keine Geschichte über dich.",
+      "save": "Speichern",
+      "saving": "Speichern…",
+      "saved": "Gespeichert.",
+      "openPublic": "Meine öffentliche Seite öffnen",
+      "levelFor": "Sichtbar für: {field}",
+      "level": {
+        "PUBLIC": "Alle",
+        "COMPANIES": "Unternehmen",
+        "PRIVATE": "Nur ich"
+      },
+      "field": {
+        "photo": "Foto",
+        "name": "Name",
+        "email": "E-Mail",
+        "phone": "Telefon",
+        "city": "Stadt und Land",
+        "languages": "Sprachen",
+        "socials": "Social-Links",
+        "bio": "Über mich",
+        "experience": "Berufserfahrung",
+        "education": "Ausbildung",
+        "skills": "Fähigkeiten",
+        "certificates": "Zertifikate",
+        "portfolio": "Portfolio-Link"
+      },
+      "placeholder": {
+        "bio": "Was du machst und worin du gut bist",
+        "city": "Prag",
+        "skills": "Verdrahtung, Schalttafeln, Beleuchtung"
+      },
+      "entry": {
+        "title": "Position",
+        "org": "Organisation",
+        "from": "Von",
+        "to": "Bis",
+        "note": "Details",
+        "add": "Eintrag hinzufügen",
+        "remove": "Eintrag entfernen"
+      },
+      "errors": {
+        "unauth": "Melde dich an, um dein Profil zu bearbeiten.",
+        "verify_first": "Gib zuerst deinen Zwei-Faktor-Code ein.",
+        "bad_input": "Wir konnten das Formular nicht lesen. Versuche es erneut.",
+        "bio_too_long": "„Über mich“ ist zu lang: maximal 2000 Zeichen.",
+        "bio_has_link": "Entferne den Link aus „Über mich“: Dieser Text ist öffentlich und Links sind hier nicht erlaubt.",
+        "city_too_long": "Der Stadtname ist zu lang.",
+        "country_invalid": "Verwende einen zweibuchstabigen Ländercode, zum Beispiel CZ.",
+        "language_invalid": "Wir erkennen eine der Sprachen nicht. Verwende Codes wie ru, cs, en.",
+        "languages_too_many": "Höchstens zwölf Sprachen.",
+        "social_invalid": "Ein Social-Link muss eine vollständige https-Adresse sein.",
+        "socials_too_many": "Höchstens acht Social-Links.",
+        "skill_too_long": "Eine der Fähigkeiten ist zu lang.",
+        "skills_too_many": "Höchstens dreißig Fähigkeiten.",
+        "experience_invalid": "Fülle den Titel jedes Berufseintrags aus und lasse Links weg.",
+        "experience_too_many": "Höchstens zwanzig Berufseinträge.",
+        "education_invalid": "Fülle den Titel jedes Ausbildungseintrags aus und lasse Links weg.",
+        "education_too_many": "Höchstens zehn Ausbildungseinträge.",
+        "certificates_invalid": "Fülle den Titel jedes Zertifikats aus und lasse Links weg.",
+        "certificates_too_many": "Höchstens zwanzig Zertifikate.",
+        "portfolio_invalid": "Der Portfolio-Link muss eine vollständige https-Adresse sein.",
+        "visibility_invalid": "Wir konnten die Sichtbarkeitseinstellungen nicht lesen.",
+        "level_invalid": "Unbekanntes Sichtbarkeitsniveau."
+      },
+      "levelsHint": "„Unternehmen“ meint die Unternehmen, mit denen du zusammenarbeitest – die, bei denen du Teammitglied bist"
     }
   },
   "register": {
@@ -3311,7 +3380,7 @@
       "investorsHint": "Eine pro Zeile",
       "pitch": "Kurzvorstellung",
       "pitchHint": "Mindestens 80 Zeichen, damit es zählt",
-      "roadmap": "Roadmap",
+      "roadmap": "Fahrplan",
       "milestoneTitle": "Meilenstein",
       "addMilestone": "Meilenstein hinzufügen",
       "mediaKit": "Link zum Medienkit",
@@ -11648,5 +11717,26 @@
       "unauth": "Melden Sie sich an.",
       "failed": "Konnte nicht gespeichert werden."
     }
+  },
+  "person": {
+    "metaTitle": "{name} · Trientes",
+    "notFoundTitle": "Profil nicht gefunden · Trientes",
+    "previewTitle": "So sehen andere dich",
+    "preview": {
+      "self": "Du",
+      "company": "Ein Unternehmen, mit dem du arbeitest",
+      "guest": "Ein Gast"
+    },
+    "openSpecialist": "Spezialistenprofil",
+    "about": "Über mich",
+    "contacts": "Kontakte",
+    "portfolio": "Portfolio",
+    "languages": "Sprachen",
+    "skills": "Fähigkeiten",
+    "experience": "Erfahrung",
+    "education": "Ausbildung",
+    "certificates": "Zertifikate",
+    "empty": "Diese Person hat noch nichts in ihrem Profil freigegeben",
+    "emptySelf": "Dein Profil ist geschlossen: Alles ist zunächst privat, und du entscheidest, was du freigibst. Öffne Felder in deinem Bereich"
   }
 }

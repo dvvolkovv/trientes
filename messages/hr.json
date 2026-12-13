@@ -2706,6 +2706,75 @@
         "not_confirmed": "Pritisnite gumb još jednom za potvrdu.",
         "blocked": "Nešto još uvijek stoji na putu — pogledajte popis iznad."
       }
+    },
+    "person": {
+      "title": "O meni i životopis",
+      "intro": "Ovo je vaš javni dio. Sve je na početku privatno — vi odlučujete što ćete otvoriti i kome. Vaše prijavno ime i avatar uvijek su vidljivi: tako vas ljudi pozivaju.",
+      "noLinks": "Poveznice nisu dopuštene u ovom tekstu: stranica je javna, pa bi poveznica u njoj bila oglas, a ne priča o vama.",
+      "save": "Spremiti",
+      "saving": "Spremanje…",
+      "saved": "Spremljeno",
+      "openPublic": "Otvoriti moju javnu stranicu",
+      "levelFor": "Tko vidi: {field}",
+      "level": {
+        "PUBLIC": "Svi",
+        "COMPANIES": "Tvrtke",
+        "PRIVATE": "Samo ja"
+      },
+      "field": {
+        "photo": "Fotografija",
+        "name": "Ime",
+        "email": "Email",
+        "phone": "Telefon",
+        "city": "Grad i država",
+        "languages": "Jezici",
+        "socials": "Društvene poveznice",
+        "bio": "O meni",
+        "experience": "Iskustvo",
+        "education": "Obrazovanje",
+        "skills": "Vještine",
+        "certificates": "Certifikati",
+        "portfolio": "Poveznica na portfolio"
+      },
+      "placeholder": {
+        "bio": "Čime se bavite i u čemu ste dobri",
+        "city": "Prag",
+        "skills": "Ožičenje, razvodni ormari, rasvjeta"
+      },
+      "entry": {
+        "title": "Naziv pozicije",
+        "org": "Organizacija",
+        "from": "Od",
+        "to": "Do",
+        "note": "Detalji",
+        "add": "Dodati stavku",
+        "remove": "Ukloniti stavku"
+      },
+      "errors": {
+        "unauth": "Prijavite se za uređivanje profila.",
+        "verify_first": "Najprije unesite svoj dvofaktorski kod",
+        "bad_input": "Ne možemo pročitati obrazac. Pokušajte ponovno",
+        "bio_too_long": "„O meni“ je predugačko: najviše 2000 znakova",
+        "bio_has_link": "Uklonite poveznicu iz „O meni“: ovaj je tekst javan i poveznice ovdje nisu dopuštene",
+        "city_too_long": "Naziv grada je predugačak",
+        "country_invalid": "Koristite dvoslovni kôd države, na primjer CZ",
+        "language_invalid": "Ne prepoznajemo jedan od jezika. Koristite kodove poput ru, cs, en",
+        "languages_too_many": "Najviše dvanaest jezika",
+        "social_invalid": "Poveznica na društvenu mrežu mora biti puna https adresa",
+        "socials_too_many": "Najviše osam poveznica na društvene mreže",
+        "skill_too_long": "Jedna od vještina je predugačka",
+        "skills_too_many": "Najviše trideset vještina",
+        "experience_invalid": "Unesite naslov svakog zapisa iskustva i izostavite poveznice",
+        "experience_too_many": "Najviše dvadeset zapisa iskustva",
+        "education_invalid": "Unesite naslov svakog zapisa obrazovanja i izostavite poveznice",
+        "education_too_many": "Najviše deset zapisa obrazovanja",
+        "certificates_invalid": "Unesite naslov svake potvrde i izostavite poveznice",
+        "certificates_too_many": "Najviše dvadeset potvrda",
+        "portfolio_invalid": "Poveznica na portfolio mora biti puna https adresa",
+        "visibility_invalid": "Ne možemo pročitati postavke vidljivosti",
+        "level_invalid": "Nepoznata razina vidljivosti"
+      },
+      "levelsHint": "„Companies” označava tvrtke s kojima surađujete — one u čijim ste timovima član."
     }
   },
   "register": {
@@ -11648,5 +11717,26 @@
       "unauth": "Prijavite se.",
       "failed": "Spremanje nije uspjelo."
     }
+  },
+  "person": {
+    "metaTitle": "{name} · Trientes",
+    "notFoundTitle": "Profil nije pronađen · Trientes",
+    "previewTitle": "Kako vas drugi vide",
+    "preview": {
+      "self": "Vi",
+      "company": "Tvrtka s kojom surađujete",
+      "guest": "Gost"
+    },
+    "openSpecialist": "Profil stručnjaka",
+    "about": "O vama",
+    "contacts": "Kontakti",
+    "portfolio": "Portfelj",
+    "languages": "Jezici",
+    "skills": "Vještine",
+    "experience": "Iskustvo",
+    "education": "Obrazovanje",
+    "certificates": "Certifikati",
+    "empty": "Ova osoba još nije ništa otvorila na svom profilu",
+    "emptySelf": "Vaš profil je zatvoren: sve je na početku privatno, a vi odlučujete što ćete otvoriti. Otvorite polja u svom profilu"
   }
 }

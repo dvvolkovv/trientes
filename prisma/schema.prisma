@@ -135,6 +135,7 @@ model User {
   miniPassports            MiniPassport[]           @relation("MiniPassportAuthor")
   minisSuspended           MiniPassport[]           @relation("MiniPassportSuspender")
   specialistProfile        SpecialistProfile?       @relation("SpecialistProfileUser")
+  personProfile            PersonProfile?           @relation("PersonProfileUser")
   specialistThreads        SpecialistThread[]       @relation("SpecialistThreadPro")
   specialistRequests       SpecialistThread[]       @relation("SpecialistThreadCustomer")
   specialistMessages       SpecialistMessage[]      @relation("SpecialistMessageAuthor")
@@ -4793,14 +4794,14 @@ model Sale {
   createdAt    DateTime       @default(now())
   courseAccess CourseAccess[] @relation("SaleCourseAccess")
 
-  lines     SaleLine[]
-  movements StockMovement[] @relation("MovementSale")
+  lines         SaleLine[]
+  movements     StockMovement[] @relation("MovementSale")
   /// Абонементы, выпущенные этой продажей (слайс DJ): «деньги попали» — это факт,
   /// который заявил кассир, и выпуск идёт в той же транзакции.
-  passes    Pass[]          @relation("PassSale")
-  reviews   ProductReview[] @relation("SaleReview")
+  passes        Pass[]          @relation("PassSale")
+  reviews       ProductReview[] @relation("SaleReview")
   /// Записи на занятия, оплату которых подтвердил этот чек (слайс FZ).
-  classBookings ClassBooking[] @relation("SaleClassBooking")
+  classBookings ClassBooking[]  @relation("SaleClassBooking")
 
   @@unique([companyId, number])
   @@index([companyId, createdAt])
@@ -5296,6 +5297,52 @@ model SanctionedCryptoAddress {
 ///
 /// На карте стоит **центр зоны выезда, а не дом**: домашнего адреса мы не
 /// спрашиваем вовсе, у булавки человека смысл «отсюда выезжаю».
+/// Личный профиль человека: «о себе», место, языки, соцсети и резюме, плюс
+/// уровень видимости каждого поля (ТЗ универсального профиля, разделы
+/// «Публичная страница профиля и CV» и «Уровни видимости»).
+///
+/// Отдельная таблица, а не колонки в `User`: это **публичная** сторона
+/// человека, у неё своя дверь, своя калитка видимости и своя страница, тогда
+/// как `User` несёт вход, права и настройки. Поля, которые уже есть у `User`
+/// (имя, аватар, почта, телефон), здесь не повторяются — повторить значило бы
+/// завести у них второго автора (правило BI); хранится только **уровень** их
+/// видимости.
+model PersonProfile {
+  id     String @id @default(cuid())
+  userId String @unique
+  user   User   @relation("PersonProfileUser", fields: [userId], references: [id], onDelete: Cascade)
+
+  /// Рассказ о себе. Машинно не переводим (решение BB): это слова человека.
+  bio String? @db.Text
+
+  /// Где человек находится. Строка, а не точка: публичная страница — не карта,
+  /// и координат дома мы не спрашиваем вовсе (решение DB).
+  city        String?
+  countryCode String?
+
+  /// Языки человека — ключи локалей и свободные строки вперемешку не держим:
+  /// это коды ISO 639-1 из общего списка `src/lib/person/languages.ts`.
+  languages String[]
+
+  /// Ссылки на соцсети: `[{ url }]`, сеть выводится из домена (приём ET).
+  socials Json?
+
+  /// Резюме. Каждый блок — список записей своей формы; разбор и пределы в
+  /// `src/lib/person/profile.ts`.
+  experience   Json?
+  education    Json?
+  skills       String[]
+  certificates Json?
+  portfolioUrl String?
+
+  /// Уровень видимости каждого поля: `{ "bio": "PUBLIC", "phone": "PRIVATE" }`.
+  /// Запись без ключа читается как умолчание (приём `Company.publicFields`).
+  visibility Json?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 model SpecialistProfile {
   id     String @id @default(cuid())
   userId String @unique
@@ -5812,17 +5859,17 @@ model ClassBooking {
 
   /// Оплата записи (слайс FZ). Способ назван покупателем при записи; `paidAt` ставит тот,
   /// кто платёж **наблюдал**, и это разные вещи: место занято и без денег.
-  payMethod ClassPayMethod?
+  payMethod   ClassPayMethod?
   /// Цена **снимком на момент записи**: продавец поменяет её завтра, а человек собрался
   /// платить сегодняшнюю (приём снимка ставки кэшбэка в CK и суммы заказа в FU).
-  payAmount   Decimal? @db.Decimal(18, 2)
+  payAmount   Decimal?        @db.Decimal(18, 2)
   payCurrency String?
 
-  paidAt    DateTime?
+  paidAt   DateTime?
   /// Кто подтвердил наличные. У онлайн-оплаты автора нет вовсе: её подтвердила служба, а
   /// не человек (приём задачи без автора в CO).
-  paidById  String?
-  paidBy    User?     @relation("ClassBookingPayer", fields: [paidById], references: [id], onDelete: SetNull)
+  paidById String?
+  paidBy   User?     @relation("ClassBookingPayer", fields: [paidById], references: [id], onDelete: SetNull)
 
   /// Чек кассы, рождённый этой оплатой (CK). У денег один автор: отдельного журнала
   /// занятий не заводим, строки идут в ту же отчётность (CL) и тот же API (EM).
@@ -7369,7 +7416,7 @@ model ShopOrder {
   /// Версия счёта у службы: с ней идёт долгий опрос (`?wait=25&version=N`).
   version   Int?
 
-  status ShopOrderStatus @default(AWAITING_INVOICE)
+  status        ShopOrderStatus @default(AWAITING_INVOICE)
   /// Последнее слово службы, как она его сказала: незнакомое не трогает статус.
   serviceStatus String?
 

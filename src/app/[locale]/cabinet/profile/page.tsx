@@ -8,6 +8,9 @@ import { ProfileSection } from "@/components/cabinet/profile-section";
 import { SettingsSection } from "@/components/cabinet/settings-section";
 import { SecuritySection } from "@/components/cabinet/security-section";
 import { DataSection } from "@/components/cabinet/data-section";
+import { PersonProfileSection } from "@/components/cabinet/person-profile-section";
+import { prisma } from "@/lib/prisma";
+import { PERSON_FIELD_KEYS, levelOf, type CvEntry } from "@/lib/person/profile";
 
 export const dynamic = "force-dynamic";
 
@@ -27,6 +30,21 @@ export default async function CabinetSectionPage({
   const user = await requireCabinetUser(locale, "/cabinet/profile");
   const t = await getTranslations();
   const jar = await cookies();
+  // Публичная сторона человека: «о себе» и резюме с уровнем видимости у
+  // каждого поля (ТЗ универсального профиля).
+  const person = await prisma.personProfile.findUnique({ where: { userId: user.id } });
+  const entries = (raw: unknown): CvEntry[] =>
+    Array.isArray(raw)
+      ? (raw as Record<string, unknown>[]).map((r) => ({
+          title: String(r.title ?? ""),
+          org: String(r.org ?? ""),
+          from: String(r.from ?? ""),
+          to: String(r.to ?? ""),
+          note: String(r.note ?? ""),
+        }))
+      : [];
+  const levels: Record<string, string> = {};
+  for (const key of PERSON_FIELD_KEYS) levels[key] = levelOf(person?.visibility, key);
 
   const fullName =
     [user.firstName, user.lastName].filter(Boolean).join(" ") || user.name || (user.username ?? "");
@@ -63,6 +81,25 @@ export default async function CabinetSectionPage({
             }}
           />
         </section>
+
+        <PersonProfileSection
+          initial={{
+            bio: person?.bio ?? "",
+            city: person?.city ?? "",
+            countryCode: person?.countryCode ?? "",
+            languages: person?.languages ?? [],
+            socials: Array.isArray(person?.socials)
+              ? (person?.socials as Record<string, unknown>[]).map((s) => String(s.url ?? "")).filter(Boolean)
+              : [],
+            experience: entries(person?.experience),
+            education: entries(person?.education),
+            skills: person?.skills ?? [],
+            certificates: entries(person?.certificates),
+            portfolioUrl: person?.portfolioUrl ?? "",
+            visibility: levels,
+            username: user.username ?? "",
+          }}
+        />
 
         <SettingsSection
           initialLocale={user.preferredLocale}

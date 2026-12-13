@@ -2706,6 +2706,75 @@
         "not_confirmed": "Na potvrdenie stlačte tlačidlo ešte raz.",
         "blocked": "Niečo tomu stále bráni — pozrite si zoznam vyššie."
       }
+    },
+    "person": {
+      "title": "O mne a životopis",
+      "intro": "Toto je vaša verejná strana. Všetko je najprv súkromné — vy rozhodujete, čo a komu sprístupníte. Vaše prihlasovacie meno a avatar sú vždy viditeľné: takto vás ostatní pozývajú.",
+      "noLinks": "Odkazy nie sú v tomto texte povolené: stránka je verejná, takže odkaz by bol reklamou, nie príbehom o vás.",
+      "save": "Uložiť",
+      "saving": "Ukladá sa…",
+      "saved": "Uložené.",
+      "openPublic": "Otvoriť moju verejnú stránku",
+      "levelFor": "Kto vidí: {field}",
+      "level": {
+        "PUBLIC": "Všetci",
+        "COMPANIES": "Spoločnosti",
+        "PRIVATE": "Len ja"
+      },
+      "field": {
+        "photo": "Fotka",
+        "name": "Meno",
+        "email": "Email",
+        "phone": "Telefón",
+        "city": "Mesto a krajina",
+        "languages": "Jazyky",
+        "socials": "Odkazy na sociálne siete",
+        "bio": "O mne",
+        "experience": "Skúsenosti",
+        "education": "Vzdelanie",
+        "skills": "Zručnosti",
+        "certificates": "Certifikáty",
+        "portfolio": "Odkaz na portfólio"
+      },
+      "placeholder": {
+        "bio": "Čomu sa venujete a v čom ste dobrí",
+        "city": "Praha",
+        "skills": "Elektroinštalácia, rozvádzače, osvetlenie"
+      },
+      "entry": {
+        "title": "Názov",
+        "org": "Organizácia",
+        "from": "Od",
+        "to": "Do",
+        "note": "Podrobnosti",
+        "add": "Pridať záznam",
+        "remove": "Odstrániť záznam"
+      },
+      "errors": {
+        "unauth": "Na úpravu profilu sa prihláste.",
+        "verify_first": "Najprv zadajte svoj dvojfaktorový kód.",
+        "bad_input": "Formulár sa nepodarilo prečítať. Skúste znova.",
+        "bio_too_long": "„O mne“ je príliš dlhé: najviac 2000 znakov.",
+        "bio_has_link": "Odstráňte odkaz z „O mne“: tento text je verejný a odkazy tu nie sú povolené.",
+        "city_too_long": "Názov mesta je príliš dlhý.",
+        "country_invalid": "Použite dvojpísmenový kód krajiny, napríklad CZ.",
+        "language_invalid": "Jednému z jazykov nerozumieme. Použite kódy ako ru, cs, en.",
+        "languages_too_many": "Najviac dvanásť jazykov.",
+        "social_invalid": "Odkaz na sociálnu sieť musí byť úplná https adresa.",
+        "socials_too_many": "Najviac osem odkazov na sociálne siete.",
+        "skill_too_long": "Jedna zo zručností je príliš dlhá.",
+        "skills_too_many": "Najviac tridsať zručností.",
+        "experience_invalid": "Vyplňte názov každého záznamu skúseností a neuvádzajte v ňom odkazy.",
+        "experience_too_many": "Najviac dvadsať záznamov skúseností.",
+        "education_invalid": "Vyplňte názov každého záznamu vzdelania a neuvádzajte v ňom odkazy.",
+        "education_too_many": "Najviac desať záznamov vzdelania.",
+        "certificates_invalid": "Vyplňte názov každého certifikátu a neuvádzajte v ňom odkazy.",
+        "certificates_too_many": "Najviac dvadsať certifikátov.",
+        "portfolio_invalid": "Odkaz na portfólio musí byť úplná https adresa.",
+        "visibility_invalid": "Nastavenia viditeľnosti sa nepodarilo prečítať.",
+        "level_invalid": "Neznáma úroveň viditeľnosti."
+      },
+      "levelsHint": "„Spoločnosti“ znamenajú spoločnosti, s ktorými pracujete — tie, kde ste členom tímu"
     }
   },
   "register": {
@@ -11648,5 +11717,26 @@
       "unauth": "Prihláste sa.",
       "failed": "Nepodarilo sa uložiť."
     }
+  },
+  "person": {
+    "metaTitle": "{name} · Trientes",
+    "notFoundTitle": "Profil sa nenašiel · Trientes",
+    "previewTitle": "Ako vás vidia ostatní",
+    "preview": {
+      "self": "Vy",
+      "company": "Spoločnosť, s ktorou spolupracujete",
+      "guest": "Hosť"
+    },
+    "openSpecialist": "Profil špecialistu",
+    "about": "O mne",
+    "contacts": "Kontakty",
+    "portfolio": "Portfólio",
+    "languages": "Jazyky",
+    "skills": "Zručnosti",
+    "experience": "Skúsenosti",
+    "education": "Vzdelanie",
+    "certificates": "Certifikáty",
+    "empty": "Táto osoba ešte nemá v profile nič otvorené",
+    "emptySelf": "Váš profil je zatvorený: všetko je na začiatku súkromné a vy rozhodujete, čo otvoríte. Otvorte polia vo svojom profile"
   }
 }

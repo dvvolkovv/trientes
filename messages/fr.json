@@ -2371,7 +2371,7 @@
         "stock": "stock",
         "tasks": "tâches",
         "promos": "promotions",
-        "customers": "messages"
+        "customers": "clients"
       }
     },
     "acceptsCrypto": "Nous acceptons le paiement en cryptomonnaie",
@@ -2706,6 +2706,75 @@
         "not_confirmed": "Appuyez encore une fois sur le bouton pour confirmer.",
         "blocked": "Un obstacle subsiste — voyez la liste ci-dessus."
       }
+    },
+    "person": {
+      "title": "À propos de moi et CV",
+      "intro": "C’est votre partie publique. Tout commence en privé — à vous de décider ce que vous ouvrez et à qui. Votre identifiant et votre avatar sont toujours visibles : c’est ainsi que les gens vous invitent.",
+      "noLinks": "Les liens ne sont pas autorisés dans ce texte : la page est publique, donc un lien y serait une publicité et non une présentation de vous.",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…",
+      "saved": "Enregistré.",
+      "openPublic": "Ouvrir ma page publique",
+      "levelFor": "Qui voit : {field}",
+      "level": {
+        "PUBLIC": "Tout le monde",
+        "COMPANIES": "Entreprises",
+        "PRIVATE": "Moi seulement"
+      },
+      "field": {
+        "photo": "Photo",
+        "name": "Nom",
+        "email": "E-mail",
+        "phone": "Téléphone",
+        "city": "Ville et pays",
+        "languages": "Langues",
+        "socials": "Liens vers les réseaux sociaux",
+        "bio": "À propos de moi",
+        "experience": "Expérience",
+        "education": "Formation",
+        "skills": "Compétences",
+        "certificates": "Certificats",
+        "portfolio": "Lien vers le portfolio"
+      },
+      "placeholder": {
+        "bio": "Ce que vous faites et ce dans quoi vous êtes bon",
+        "city": "Prague",
+        "skills": "Câblage, tableaux électriques, éclairage"
+      },
+      "entry": {
+        "title": "Intitulé",
+        "org": "Organisation",
+        "from": "De",
+        "to": "À",
+        "note": "Détails",
+        "add": "Ajouter une entrée",
+        "remove": "Supprimer l’entrée"
+      },
+      "errors": {
+        "unauth": "Connectez-vous pour modifier votre profil",
+        "verify_first": "Saisissez d’abord votre code de second facteur",
+        "bad_input": "Nous n’avons pas pu lire le formulaire. Réessayez",
+        "bio_too_long": "La section « À propos de moi » est trop longue : 2000 caractères au maximum",
+        "bio_has_link": "Retirez le lien de la section « À propos de moi » : ce texte est public et les liens n’y sont pas autorisés",
+        "city_too_long": "Le nom de la ville est trop long",
+        "country_invalid": "Utilisez un code pays à deux lettres, par exemple CZ",
+        "language_invalid": "Nous ne reconnaissons pas l’une des langues. Utilisez des codes comme ru, cs, en",
+        "languages_too_many": "Douze langues au maximum",
+        "social_invalid": "Un lien de réseau social doit être une adresse https complète",
+        "socials_too_many": "Huit liens de réseaux sociaux au maximum",
+        "skill_too_long": "L’une des compétences est trop longue",
+        "skills_too_many": "Trente compétences au maximum",
+        "experience_invalid": "Renseignez le titre de chaque expérience et n’y mettez pas de lien",
+        "experience_too_many": "Vingt expériences au maximum",
+        "education_invalid": "Renseignez le titre de chaque formation et n’y mettez pas de lien",
+        "education_too_many": "Dix formations au maximum",
+        "certificates_invalid": "Renseignez le titre de chaque certificat et n’y mettez pas de lien",
+        "certificates_too_many": "Vingt certificats au maximum",
+        "portfolio_invalid": "Le lien du portfolio doit être une adresse https complète",
+        "visibility_invalid": "Nous n’avons pas pu lire les paramètres de visibilité",
+        "level_invalid": "Niveau de visibilité inconnu"
+      },
+      "levelsHint": "« Companies » désigne les entreprises avec lesquelles vous travaillez — celles où vous faites partie de l’équipe"
     }
   },
   "register": {
@@ -11205,7 +11274,7 @@
     },
     "noReceipts": "Aucune vente pour l’instant",
     "noReviews": "Aucune note pour l’instant",
-    "cancelledValue": "{count} · {rate}%",
+    "cancelledValue": "{count} · {rate} %",
     "ratingValue": "{avg} ★ · {count}",
     "soldIn": "Vendu en {currency}",
     "qtyAndRevenue": "{qty} unités · {revenue}",
@@ -11648,5 +11717,26 @@
       "unauth": "Connectez-vous.",
       "failed": "Impossible d'enregistrer."
     }
+  },
+  "person": {
+    "metaTitle": "{name} · Trientes",
+    "notFoundTitle": "Profil introuvable · Trientes",
+    "previewTitle": "Comment les autres vous voient",
+    "preview": {
+      "self": "Vous",
+      "company": "Une entreprise avec laquelle vous travaillez",
+      "guest": "Un invité"
+    },
+    "openSpecialist": "Profil spécialiste",
+    "about": "À propos",
+    "contacts": "Contacts",
+    "portfolio": "Portfolio",
+    "languages": "Langues",
+    "skills": "Compétences",
+    "experience": "Expérience",
+    "education": "Éducation",
+    "certificates": "Certificats",
+    "empty": "Cette personne n’a encore rien ouvert sur son profil",
+    "emptySelf": "Votre profil est fermé : tout commence en privé, et c’est vous qui décidez quoi ouvrir. Ouvrez des champs dans votre cabinet"
   }
 }

@@ -13,27 +13,11 @@ import { loadMfaGate } from "@/lib/authz/guard";
 import { authSessionCookieName } from "@/lib/session";
 import { avatarFilePath } from "@/lib/avatar";
 import { channelsBeforeChange, stampContactChange } from "@/lib/pay-link/freeze";
+import { requireOwnAccount } from "@/lib/account/gate";
 
 async function requireUserId(): Promise<string | null> {
   const session = await auth();
   return (session?.user as { id?: string } | undefined)?.id ?? null;
-}
-
-/**
- * Кто перед нами — и показал ли он второй фактор, если тот заведён.
- *
- * Проверка не только на странице: страница кабинета отправляет на ввод кода
- * сама, но серверное действие вызывается прямым запросом, и без этой строки
- * украденного пароля хватало бы, чтобы сменить почту и пароль мимо фактора —
- * ровно та дыра, которую живой прогон слайса BA нашёл у `startMfaEnrollment`.
- */
-async function requireOwnAccount(): Promise<
-  { ok: true; userId: string } | { ok: false; reason: string }
-> {
-  const userId = await requireUserId();
-  if (!userId) return { ok: false, reason: "unauth" };
-  if ((await loadMfaGate()) === "verify") return { ok: false, reason: "verify_first" };
-  return { ok: true, userId };
 }
 
 export async function setUsername(next: string): Promise<{ ok: true } | { ok: false; reason: string }> {

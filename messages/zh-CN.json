@@ -2706,6 +2706,75 @@
         "not_confirmed": "请再按一次按钮以确认。",
         "blocked": "仍有阻碍 — 请查看上方的列表。"
       }
+    },
+    "person": {
+      "title": "关于我和简历",
+      "intro": "这是你的公开信息。一切默认是私密的——由你决定向谁公开什么。你的登录名和头像始终可见：这是别人邀请你的方式",
+      "noLinks": "此文本中不允许包含链接：该页面是公开的，所以其中的链接会被视为广告，而不是关于你的故事",
+      "save": "保存",
+      "saving": "正在保存…",
+      "saved": "已保存",
+      "openPublic": "打开我的公开页面",
+      "levelFor": "谁可以看到：{field}",
+      "level": {
+        "PUBLIC": "所有人",
+        "COMPANIES": "公司",
+        "PRIVATE": "仅自己"
+      },
+      "field": {
+        "photo": "照片",
+        "name": "姓名",
+        "email": "邮箱",
+        "phone": "电话",
+        "city": "城市和国家",
+        "languages": "语言",
+        "socials": "社交链接",
+        "bio": "个人简介",
+        "experience": "工作经历",
+        "education": "教育背景",
+        "skills": "技能",
+        "certificates": "证书",
+        "portfolio": "作品集链接"
+      },
+      "placeholder": {
+        "bio": "你的工作及擅长领域",
+        "city": "布拉格",
+        "skills": "布线、配电箱、照明"
+      },
+      "entry": {
+        "title": "标题",
+        "org": "机构",
+        "from": "开始时间",
+        "to": "结束时间",
+        "note": "详情",
+        "add": "添加条目",
+        "remove": "删除条目"
+      },
+      "errors": {
+        "unauth": "请先登录以编辑你的个人资料",
+        "verify_first": "请先输入你的二步验证码",
+        "bad_input": "表单无法读取，请重试",
+        "bio_too_long": "“个人简介”太长：最多 2000 个字符",
+        "bio_has_link": "请从“个人简介”中移除链接：该文本将公开显示，不允许包含链接",
+        "city_too_long": "城市名称太长",
+        "country_invalid": "请使用两个字母的国家代码，例如 CZ",
+        "language_invalid": "有一种语言代码无法识别。请使用 ru、cs、en 之类的代码",
+        "languages_too_many": "最多填写十二种语言",
+        "social_invalid": "社交链接必须是完整的 https 地址",
+        "socials_too_many": "最多填写八个社交链接",
+        "skill_too_long": "有一项技能的内容太长",
+        "skills_too_many": "最多填写三十项技能",
+        "experience_invalid": "请填写每条工作经历的标题，并且不要包含链接",
+        "experience_too_many": "最多填写二十条工作经历",
+        "education_invalid": "请填写每条教育经历的标题，并且不要包含链接",
+        "education_too_many": "最多填写十条教育经历",
+        "certificates_invalid": "请填写每个证书的标题，并且不要包含链接",
+        "certificates_too_many": "最多二十个证书",
+        "portfolio_invalid": "作品集链接必须是完整的 https 地址",
+        "visibility_invalid": "我们无法读取可见性设置",
+        "level_invalid": "未知的可见性级别"
+      },
+      "levelsHint": "“公司”是指与你合作的公司——也就是你作为团队成员所在的公司"
     }
   },
   "register": {
@@ -11648,5 +11717,26 @@
       "unauth": "请登录。",
       "failed": "无法保存。"
     }
+  },
+  "person": {
+    "metaTitle": "{name} · Trientes",
+    "notFoundTitle": "未找到个人资料 · Trientes",
+    "previewTitle": "他人如何看到你",
+    "preview": {
+      "self": "你",
+      "company": "与你合作的公司",
+      "guest": "访客"
+    },
+    "openSpecialist": "专家资料",
+    "about": "简介",
+    "contacts": "联系方式",
+    "portfolio": "作品集",
+    "languages": "语言",
+    "skills": "技能",
+    "experience": "工作经验",
+    "education": "教育",
+    "certificates": "证书",
+    "empty": "此人尚未在其个人资料中公开任何内容",
+    "emptySelf": "你的个人资料当前为关闭状态：一切默认私密，由你决定要公开哪些内容。请在你的控制台中打开相应字段"
   }
 }

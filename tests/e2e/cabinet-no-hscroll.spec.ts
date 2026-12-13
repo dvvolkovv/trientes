@@ -51,6 +51,7 @@ let dealerCompanyId = "";
 let sessionToken = "";
 let proThreadId = "";
 let proUserId = "";
+let publicUsername = "";
 
 test.beforeAll(async () => {
   const suffix = randomBytes(4).toString("hex");
@@ -58,6 +59,20 @@ test.beforeAll(async () => {
     data: { username: `e2e_hscroll_${suffix}`, name: "E2E hscroll" },
   });
   userId = user.id;
+  publicUsername = user.username!;
+  // Заполненный профиль: пустую страницу мерить бессмысленно (находка CC).
+  await prisma.personProfile.create({
+    data: {
+      userId: user.id,
+      bio: "Электрик с двадцатилетним стажем: щиты, освещение, умный дом и срочные вызовы.",
+      city: "Прага",
+      countryCode: "CZ",
+      languages: ["ru", "cs", "en"],
+      skills: ["Электрика", "Щиты и автоматика", "Освещение"],
+      experience: [{ title: "Электрик", org: "ČEZ Distribuce a.s.", from: "2015", to: "2020", note: "Промышленные щиты." }],
+      visibility: { bio: "PUBLIC", skills: "PUBLIC", name: "PUBLIC", city: "PUBLIC", experience: "PUBLIC" },
+    },
+  });
   const company = await prisma.company.create({
     data: {
       ownerUserId: user.id,
@@ -662,6 +677,8 @@ test("экраны кабинета предприятия не ездят по 
     // блок препятствий со ссылкой на предприятие и красная кнопка во всю ширину.
     "/ru/cabinet/profile",
     "/ru/cabinet/subscriptions",
+    // Публичная страница человека (слайс GD).
+    `/ru/u/${publicUsername}`,
     // Свои чеки покупателя (слайс CK).
     "/ru/cabinet/receipts",
     // Профиль специалиста (слайс DB): плитки профессий, редактор графика семь на

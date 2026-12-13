@@ -2706,6 +2706,75 @@
         "not_confirmed": "確認のためもう一度ボタンを押してください。",
         "blocked": "まだ障害があります — 上の一覧を確認してください。"
       }
+    },
+    "person": {
+      "title": "自己紹介とCV",
+      "intro": "ここはあなたの公開プロフィールです。最初はすべて非公開で、何を誰に公開するかはあなたが決めます。ログイン名とアバターは常に表示されます。それが、他の人があなたを招待するための手がかりになります",
+      "noLinks": "このテキストにはリンクを含めることはできません。このページは公開されているため、ここにリンクを書くと、あなたの物語ではなく広告になってしまいます",
+      "save": "保存",
+      "saving": "保存中…",
+      "saved": "保存しました。",
+      "openPublic": "自分の公開ページを開く",
+      "levelFor": "誰に表示: {field}",
+      "level": {
+        "PUBLIC": "全員",
+        "COMPANIES": "企業",
+        "PRIVATE": "自分のみ"
+      },
+      "field": {
+        "photo": "写真",
+        "name": "名前",
+        "email": "メールアドレス",
+        "phone": "電話番号",
+        "city": "市区町村と国",
+        "languages": "使用言語",
+        "socials": "SNSリンク",
+        "bio": "自己紹介",
+        "experience": "職務経験",
+        "education": "学歴",
+        "skills": "スキル",
+        "certificates": "認定・資格",
+        "portfolio": "ポートフォリオリンク"
+      },
+      "placeholder": {
+        "bio": "何をしていて、何が得意か",
+        "city": "プラハ",
+        "skills": "配線、分電盤、照明"
+      },
+      "entry": {
+        "title": "役職・タイトル",
+        "org": "組織名",
+        "from": "開始",
+        "to": "終了",
+        "note": "詳細",
+        "add": "項目を追加",
+        "remove": "項目を削除"
+      },
+      "errors": {
+        "unauth": "プロフィールを編集するにはサインインしてください.",
+        "verify_first": "先に二要素認証コードを入力してください.",
+        "bad_input": "フォームを読み取れませんでした。もう一度お試しください.",
+        "bio_too_long": "「自己紹介」が長すぎます: 最大2000文字です.",
+        "bio_has_link": "「自己紹介」からリンクを削除してください: このテキストは公開され、ここではリンクは許可されていません.",
+        "city_too_long": "市区町村名が長すぎます.",
+        "country_invalid": "2文字の国コードを使用してください（例: CZ）.",
+        "language_invalid": "言語のうち1つを認識できません。ru、cs、en のようなコードを使用してください.",
+        "languages_too_many": "言語は最大12個までです.",
+        "social_invalid": "SNSリンクは完全な https アドレスである必要があります.",
+        "socials_too_many": "SNSリンクは最大8個までです.",
+        "skill_too_long": "スキルのうち1つが長すぎます.",
+        "skills_too_many": "スキルは最大30個までです.",
+        "experience_invalid": "すべての職務経歴項目のタイトルを入力し、リンクは含めないでください",
+        "experience_too_many": "職務経歴項目は最大20件までです",
+        "education_invalid": "すべての学歴項目のタイトルを入力し、リンクは含めないでください",
+        "education_too_many": "学歴項目は最大10件までです",
+        "certificates_invalid": "すべての証明書のタイトルを入力し、リンクは含めないでください",
+        "certificates_too_many": "証明書は最大20件までです",
+        "portfolio_invalid": "ポートフォリオリンクは完全な https アドレスである必要があります",
+        "visibility_invalid": "公開範囲設定を読み取れませんでした",
+        "level_invalid": "不明な公開レベルです"
+      },
+      "levelsHint": "“Companies” とは、あなたがチームメンバーとして関わっている取引先企業を指します。"
     }
   },
   "register": {
@@ -11648,5 +11717,26 @@
       "unauth": "サインインしてください。",
       "failed": "保存できませんでした."
     }
+  },
+  "person": {
+    "metaTitle": "{name} · Trientes",
+    "notFoundTitle": "プロフィールが見つかりません · Trientes",
+    "previewTitle": "他の人からのあなたの見え方",
+    "preview": {
+      "self": "あなた",
+      "company": "あなたが関わる企業",
+      "guest": "ゲスト"
+    },
+    "openSpecialist": "スペシャリストプロフィール",
+    "about": "概要",
+    "contacts": "連絡先",
+    "portfolio": "ポートフォリオ",
+    "languages": "言語",
+    "skills": "スキル",
+    "experience": "職務経験",
+    "education": "学歴",
+    "certificates": "証明書",
+    "empty": "このユーザーは、まだプロフィールで何も公開していません",
+    "emptySelf": "あなたのプロフィールは非公開です。すべては非公開から始まり、何を公開するかはあなたが決めます。キャビネットで公開する項目を選んでください"
   }
 }

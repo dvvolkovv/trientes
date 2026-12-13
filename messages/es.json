@@ -2706,6 +2706,75 @@
         "not_confirmed": "Pulsa el botón una vez más para confirmar.",
         "blocked": "Aún hay algo que lo impide — consulta la lista de arriba."
       }
+    },
+    "person": {
+      "title": "Sobre mí y CV",
+      "intro": "Esta es tu parte pública. Todo empieza como privado: tú decides qué abrir y a quién. Tu nombre de inicio de sesión y tu avatar siempre son visibles: así es como la gente te invita.",
+      "noLinks": "No se permiten enlaces en este texto: la página es pública, por lo que un enlace en ella sería un anuncio, no una historia sobre ti.",
+      "save": "Guardar",
+      "saving": "Guardando…",
+      "saved": "Guardado.",
+      "openPublic": "Abrir mi página pública",
+      "levelFor": "Quién ve: {field}",
+      "level": {
+        "PUBLIC": "Todos",
+        "COMPANIES": "Empresas",
+        "PRIVATE": "Solo yo"
+      },
+      "field": {
+        "photo": "Foto",
+        "name": "Nombre",
+        "email": "Correo electrónico",
+        "phone": "Teléfono",
+        "city": "Ciudad y país",
+        "languages": "Idiomas",
+        "socials": "Enlaces a redes sociales",
+        "bio": "Sobre mí",
+        "experience": "Experiencia",
+        "education": "Formación",
+        "skills": "Habilidades",
+        "certificates": "Certificados",
+        "portfolio": "Enlace al porfolio"
+      },
+      "placeholder": {
+        "bio": "Qué haces y en qué eres bueno",
+        "city": "Praga",
+        "skills": "Cableado, cuadros eléctricos, iluminación"
+      },
+      "entry": {
+        "title": "Cargo",
+        "org": "Organización",
+        "from": "Desde",
+        "to": "Hasta",
+        "note": "Detalles",
+        "add": "Agregar entrada",
+        "remove": "Eliminar entrada"
+      },
+      "errors": {
+        "unauth": "Inicia sesión para editar tu perfil.",
+        "verify_first": "Introduce primero tu código de segundo factor.",
+        "bad_input": "No pudimos leer el formulario. Inténtalo de nuevo.",
+        "bio_too_long": "“Sobre mí” es demasiado largo: 2000 caracteres como máximo.",
+        "bio_has_link": "Elimina el enlace de “Sobre mí”: este texto es público y no se permiten enlaces aquí.",
+        "city_too_long": "El nombre de la ciudad es demasiado largo.",
+        "country_invalid": "Usa un código de país de dos letras, por ejemplo CZ.",
+        "language_invalid": "No reconocemos uno de los idiomas. Usa códigos como ru, cs, en.",
+        "languages_too_many": "Doce idiomas como máximo.",
+        "social_invalid": "Un enlace de red social debe ser una dirección https completa.",
+        "socials_too_many": "Ocho enlaces de redes sociales como máximo.",
+        "skill_too_long": "Una de las habilidades es demasiado larga.",
+        "skills_too_many": "Treinta habilidades como máximo.",
+        "experience_invalid": "Rellena el título de cada entrada de experiencia y no incluyas enlaces en él.",
+        "experience_too_many": "Veinte entradas de experiencia como máximo.",
+        "education_invalid": "Rellena el título de cada entrada de educación y no incluyas enlaces en él.",
+        "education_too_many": "Diez entradas de educación como máximo.",
+        "certificates_invalid": "Rellena el título de cada certificado y no incluyas enlaces en él.",
+        "certificates_too_many": "Veinte certificados como máximo.",
+        "portfolio_invalid": "El enlace al portafolio debe ser una dirección https completa.",
+        "visibility_invalid": "No pudimos leer la configuración de visibilidad.",
+        "level_invalid": "Nivel de visibilidad desconocido."
+      },
+      "levelsHint": "“Companies” se refiere a las empresas con las que trabajas — aquellas en las que eres miembro del equipo."
     }
   },
   "register": {
@@ -11648,5 +11717,26 @@
       "unauth": "Inicia sesión.",
       "failed": "No se pudo guardar."
     }
+  },
+  "person": {
+    "metaTitle": "{name} · Trientes",
+    "notFoundTitle": "Perfil no encontrado · Trientes",
+    "previewTitle": "Cómo te ven los demás",
+    "preview": {
+      "self": "Tú",
+      "company": "Una empresa con la que trabajas",
+      "guest": "Un invitado"
+    },
+    "openSpecialist": "Perfil de especialista",
+    "about": "Acerca de",
+    "contacts": "Contactos",
+    "portfolio": "Portafolio",
+    "languages": "Idiomas",
+    "skills": "Habilidades",
+    "experience": "Experiencia",
+    "education": "Educación",
+    "certificates": "Certificados",
+    "empty": "Esta persona aún no ha abierto nada en su perfil",
+    "emptySelf": "Tu perfil está cerrado: todo empieza como privado y tú decides qué abrir. Abre campos en tu gabinete"
   }
 }

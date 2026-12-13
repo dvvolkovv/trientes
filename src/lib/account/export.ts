@@ -108,6 +108,7 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     priceRequests,
     minis,
     specialist,
+    person,
     specialistDocuments,
     dossierAccesses,
     dossierViews,
@@ -163,6 +164,7 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     prisma.priceRequest.findMany({ where: { buyerUserId: userId }, take }),
     prisma.miniPassport.findMany({ where: { authorUserId: userId }, take }),
     prisma.specialistProfile.findUnique({ where: { userId } }),
+    prisma.personProfile.findUnique({ where: { userId } }),
     prisma.specialistDocument.findMany(mine),
     prisma.dossierAccess.findMany({ where: { specialistUserId: userId }, take }),
     prisma.dossierView.findMany({ where: { access: { specialistUserId: userId } }, take }),
@@ -307,6 +309,7 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     priceRequests: section(priceRequests, ["decidedByUserId", "createdById"]),
     miniPassports: section(minis, ["suspendedById"]),
     specialistProfile: section(specialist ? [specialist] : []),
+    personProfile: section(person ? [person] : []),
     specialistDocuments: section(specialistDocuments),
     dossierAccesses: section(dossierAccesses, ["requestedByUserId"]),
     // Журнал просмотров моего досье: кто смотрел — сотрудник другого предприятия, и

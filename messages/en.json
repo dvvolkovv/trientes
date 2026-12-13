@@ -2706,6 +2706,75 @@
         "not_confirmed": "Press the button once more to confirm.",
         "blocked": "Something still stands in the way — see the list above."
       }
+    },
+    "person": {
+      "title": "About me and CV",
+      "intro": "This is your public side. Everything starts private — you decide what to open and to whom. Your login name and avatar are always visible: that is how people invite you.",
+      "noLinks": "Links are not allowed in this text: the page is public, so a link in it would be an ad, not a story about you.",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Saved.",
+      "openPublic": "Open my public page",
+      "levelFor": "Who sees: {field}",
+      "level": {
+        "PUBLIC": "Everyone",
+        "COMPANIES": "Companies",
+        "PRIVATE": "Only me"
+      },
+      "field": {
+        "photo": "Photo",
+        "name": "Name",
+        "email": "Email",
+        "phone": "Phone",
+        "city": "City and country",
+        "languages": "Languages",
+        "socials": "Social links",
+        "bio": "About me",
+        "experience": "Experience",
+        "education": "Education",
+        "skills": "Skills",
+        "certificates": "Certificates",
+        "portfolio": "Portfolio link"
+      },
+      "placeholder": {
+        "bio": "What you do and what you are good at",
+        "city": "Prague",
+        "skills": "Wiring, switchboards, lighting"
+      },
+      "entry": {
+        "title": "Title",
+        "org": "Organisation",
+        "from": "From",
+        "to": "To",
+        "note": "Details",
+        "add": "Add entry",
+        "remove": "Remove entry"
+      },
+      "errors": {
+        "unauth": "Sign in to edit your profile.",
+        "verify_first": "Enter your second-factor code first.",
+        "bad_input": "We could not read the form. Try again.",
+        "bio_too_long": "“About me” is too long: 2000 characters at most.",
+        "bio_has_link": "Remove the link from “About me”: this text is public and links are not allowed here.",
+        "city_too_long": "The city name is too long.",
+        "country_invalid": "Use a two-letter country code, for example CZ.",
+        "language_invalid": "We do not recognise one of the languages. Use codes like ru, cs, en.",
+        "languages_too_many": "Twelve languages at most.",
+        "social_invalid": "A social link must be a full https address.",
+        "socials_too_many": "Eight social links at most.",
+        "skill_too_long": "One of the skills is too long.",
+        "skills_too_many": "Thirty skills at most.",
+        "experience_invalid": "Fill in the title of every experience entry, and keep links out of it.",
+        "experience_too_many": "Twenty experience entries at most.",
+        "education_invalid": "Fill in the title of every education entry, and keep links out of it.",
+        "education_too_many": "Ten education entries at most.",
+        "certificates_invalid": "Fill in the title of every certificate, and keep links out of it.",
+        "certificates_too_many": "Twenty certificates at most.",
+        "portfolio_invalid": "The portfolio link must be a full https address.",
+        "visibility_invalid": "We could not read the visibility settings.",
+        "level_invalid": "Unknown visibility level."
+      },
+      "levelsHint": "“Companies” means the companies you work with — the ones where you are a team member."
     }
   },
   "register": {
@@ -11648,5 +11717,26 @@
       "unauth": "Sign in.",
       "failed": "Could not save."
     }
+  },
+  "person": {
+    "metaTitle": "{name} · Trientes",
+    "notFoundTitle": "Profile not found · Trientes",
+    "previewTitle": "How people see you",
+    "preview": {
+      "self": "You",
+      "company": "A company you work with",
+      "guest": "A guest"
+    },
+    "openSpecialist": "Specialist profile",
+    "about": "About",
+    "contacts": "Contacts",
+    "portfolio": "Portfolio",
+    "languages": "Languages",
+    "skills": "Skills",
+    "experience": "Experience",
+    "education": "Education",
+    "certificates": "Certificates",
+    "empty": "This person has not opened anything on their profile yet.",
+    "emptySelf": "Your profile is closed: everything starts private, and you decide what to open. Open fields in your cabinet."
   }
 }

@@ -2706,6 +2706,75 @@
         "not_confirmed": "Onaylamak için düğmeye bir kez daha bas.",
         "blocked": "Bir şey hâlâ engelliyor — yukarıdaki listeye bak."
       }
+    },
+    "person": {
+      "title": "Hakkımda ve CV",
+      "intro": "Burası herkese açık tarafın. Her şey özel başlar — neyi, kime açacağına sen karar verirsin. Giriş adın ve avatarın her zaman görünür: insanlar seni bu şekilde davet eder",
+      "noLinks": "Bu metinde bağlantılara izin verilmez: sayfa herkese açıktır, bu yüzden içindeki bir bağlantı seninle ilgili bir hikâye değil, bir reklam olur",
+      "save": "Kaydet",
+      "saving": "Kaydediliyor…",
+      "saved": "Kaydedildi.",
+      "openPublic": "Genel sayfamı aç",
+      "levelFor": "Kim görüyor: {field}",
+      "level": {
+        "PUBLIC": "Herkes",
+        "COMPANIES": "Şirketler",
+        "PRIVATE": "Sadece ben"
+      },
+      "field": {
+        "photo": "Fotoğraf",
+        "name": "İsim",
+        "email": "E-posta",
+        "phone": "Telefon",
+        "city": "Şehir ve ülke",
+        "languages": "Diller",
+        "socials": "Sosyal bağlantılar",
+        "bio": "Hakkımda",
+        "experience": "Deneyim",
+        "education": "Eğitim",
+        "skills": "Yetenekler",
+        "certificates": "Sertifikalar",
+        "portfolio": "Portföy bağlantısı"
+      },
+      "placeholder": {
+        "bio": "Ne yaptığınız ve neyde iyi olduğunuz",
+        "city": "Prag",
+        "skills": "Tesisat, pano, aydınlatma"
+      },
+      "entry": {
+        "title": "Başlık",
+        "org": "Kurum",
+        "from": "Başlangıç",
+        "to": "Bitiş",
+        "note": "Detaylar",
+        "add": "Kayıt ekle",
+        "remove": "Kaydı kaldır"
+      },
+      "errors": {
+        "unauth": "Profilini düzenlemek için giriş yap.",
+        "verify_first": "Önce ikinci faktör kodunu gir.",
+        "bad_input": "Formu okuyamadık. Tekrar dene.",
+        "bio_too_long": "“Hakkımda” çok uzun: en fazla 2000 karakter.",
+        "bio_has_link": "“Hakkımda” kısmındaki bağlantıyı kaldır: bu metin herkese açıktır ve burada bağlantıya izin verilmiyor.",
+        "city_too_long": "Şehir adı çok uzun.",
+        "country_invalid": "İki harfli ülke kodu kullan, örneğin CZ.",
+        "language_invalid": "Dillerden birini tanıyamadık. ru, cs, en gibi kodlar kullan.",
+        "languages_too_many": "En fazla on iki dil.",
+        "social_invalid": "Bir sosyal bağlantı tam bir https adresi olmalıdır.",
+        "socials_too_many": "En fazla sekiz sosyal bağlantı.",
+        "skill_too_long": "Yeteneklerden biri çok uzun.",
+        "skills_too_many": "En fazla otuz beceri",
+        "experience_invalid": "Her deneyim girdisinin başlığını doldurun ve başlığa bağlantı koymayın",
+        "experience_too_many": "En fazla yirmi deneyim girdisi",
+        "education_invalid": "Her eğitim girdisinin başlığını doldurun ve başlığa bağlantı koymayın",
+        "education_too_many": "En fazla on eğitim girdisi",
+        "certificates_invalid": "Her sertifikanın başlığını doldurun ve başlığa bağlantı koymayın",
+        "certificates_too_many": "En fazla yirmi sertifika",
+        "portfolio_invalid": "Portföy bağlantısı tam bir https adresi olmalı",
+        "visibility_invalid": "Görünürlük ayarlarını okuyamadık",
+        "level_invalid": "Bilinmeyen görünürlük seviyesi"
+      },
+      "levelsHint": "“Companies” terimi, birlikte çalıştığınız şirketleri ifade eder — ekip üyesi olduğunuz şirketleri."
     }
   },
   "register": {
@@ -11648,5 +11717,26 @@
       "unauth": "Oturum açın.",
       "failed": "Kaydedilemedi."
     }
+  },
+  "person": {
+    "metaTitle": "{name} · Trientes",
+    "notFoundTitle": "Profil bulunamadı · Trientes",
+    "previewTitle": "İnsanlar sizi böyle görüyor",
+    "preview": {
+      "self": "Siz",
+      "company": "Birlikte çalıştığınız bir şirket",
+      "guest": "Bir misafir"
+    },
+    "openSpecialist": "Uzman profili",
+    "about": "Hakkında",
+    "contacts": "İletişim",
+    "portfolio": "Portföy",
+    "languages": "Diller",
+    "skills": "Yetenekler",
+    "experience": "Deneyim",
+    "education": "Eğitim",
+    "certificates": "Sertifikalar",
+    "empty": "Bu kişi profilinde henüz hiçbir şeyi açmadı",
+    "emptySelf": "Profiliniz kapalı: her şey gizli başlar ve neyi açacağınıza siz karar verirsiniz. Alanlarınızı panelinizden açın"
   }
 }
