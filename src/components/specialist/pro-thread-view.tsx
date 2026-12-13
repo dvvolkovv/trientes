@@ -1,35 +1,24 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
-import { blockProThread, markProThreadRead, unblockProThread } from "@/app/actions/specialist-messages";
+import {
+  blockProThread,
+  markProThreadRead,
+  pollProThread,
+  unblockProThread,
+} from "@/app/actions/specialist-messages";
 import { type ProSide } from "@/lib/specialists/messages";
 import { CARD_ACTION } from "@/lib/company-card-ui";
-import type { ProAttachment } from "@/lib/specialists/chat-media";
 import { ChatAttachment } from "@/components/specialist/chat-attachment";
 import { ChatGeo } from "@/components/specialist/chat-geo";
 import { ChatComposer } from "@/components/specialist/chat-composer";
+import type { ProViewRow } from "@/lib/specialists/view-rows";
 
-export type ProMessageRow = {
-  id: string;
-  side: ProSide;
-  body: string;
-  deleted: boolean;
-  createdAt: string;
-  mine: boolean;
-  /** Шаг заказа вместо текста (слайс DE): карточка документа в разговоре. */
-  orderId?: string | null;
-  orderEvent?: string | null;
-  orderNumber?: number | null;
-  /** Пометка «по занятию» (слайс FK): видят обе стороны, время — в поясе занятия. */
-  slot?: { name: string; startsAt: string; timezone: string } | null;
-  /** Вложения (слайс FP): фото, документ, голосовое. */
-  attachments?: ProAttachment[];
-  /** Точка на карте: поля сообщения, а не вложение — это не файл. */
-  geo?: { lat: number; lon: number; label: string | null } | null;
-};
+/** Форма строки одна на страницу, опрос и этот компонент (починка FZ-2). */
+export type ProMessageRow = ProViewRow;
 
 /** Раз в 15 секунд и только пока вкладка видна — вебсокетов в проекте нет (BP). */
 const POLL_MS = 15_000;
@@ -68,6 +57,39 @@ export function ProThreadView({
   const [reason, setReason] = useState("");
   const [askBlock, setAskBlock] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  const [shown, setShown] = useState<ProMessageRow[]>(rows);
+
+  // Страница перерисовалась (блокировка, новый заказ) — её строки главнее
+  // набранных опросом: у состояния один источник правды.
+  const seedRef = useRef(rows);
+  useEffect(() => {
+    if (seedRef.current !== rows) {
+      seedRef.current = rows;
+      setShown(rows);
+    }
+  }, [rows]);
+
+  // Последняя строка нужна опросу, а не отрисовке: пишем ref эффектом, иначе
+  // линтер прав — доступ к ref во время рендера прячет обновления.
+  const shownRef = useRef(shown);
+  useEffect(() => {
+    shownRef.current = shown;
+  }, [shown]);
+
+  const append = useCallback((fresh: ProMessageRow[]) => {
+    if (fresh.length === 0) return;
+    setShown((prev) => {
+      const known = new Set(prev.map((r) => r.id));
+      const add = fresh.filter((r) => !known.has(r.id));
+      return add.length > 0 ? [...prev, ...add] : prev;
+    });
+  }, []);
+
+  const pull = useCallback(async () => {
+    const last = shownRef.current[shownRef.current.length - 1]?.createdAt ?? null;
+    const res = await pollProThread(threadId, last);
+    if (res.ok) append(res.rows);
+  }, [append, threadId]);
   const [pending, start] = useTransition();
 
   // Открыл разговор — прочёл (правило BP: непрочитанное считается на человека).
@@ -75,15 +97,26 @@ export function ProThreadView({
     void markProThreadRead(threadId);
   }, [threadId]);
 
-  // Свежие сообщения приносит обновление самой страницы: своей выборки у ответа
-  // нет, страница лёгкая, а второй путь к тем же строкам разошёлся бы с первым.
+  /**
+   * Свежие реплики приносит своя выборка, а не обновление страницы (починка FZ-2):
+   * `router.refresh()` сбрасывает кэш роутера, и Next заново префетчит каждую ссылку
+   * шапки и подвала — живой замер дал 14 запросов к страницам на один тик и 429 от
+   * меры nginx. Два других чата проекта (BP, BQ) так и работают.
+   */
   useEffect(() => {
+    let alive = true;
     const tick = () => {
-      if (document.visibilityState === "visible") router.refresh();
+      if (!alive || document.visibilityState !== "visible") return;
+      void pull();
     };
     const id = window.setInterval(tick, POLL_MS);
-    return () => window.clearInterval(id);
-  }, [router]);
+    document.addEventListener("visibilitychange", tick);
+    return () => {
+      alive = false;
+      window.clearInterval(id);
+      document.removeEventListener("visibilitychange", tick);
+    };
+  }, [pull]);
 
   function block() {
     start(async () => {
@@ -120,8 +153,8 @@ export function ProThreadView({
   return (
     <div className="space-y-3">
       <div className="space-y-2">
-        {rows.length === 0 && <p className="text-[13px] text-muted">{t("empty")}</p>}
-        {rows.map((row) =>
+        {shown.length === 0 && <p className="text-[13px] text-muted">{t("empty")}</p>}
+        {shown.map((row) =>
           row.orderEvent && row.orderId ? (
             // Карточка шага заказа: текста у неё нет — слова подставляет
             // страница на своём языке (решение DE), а ссылка ведёт в заказ.
@@ -198,7 +231,7 @@ export function ProThreadView({
       )}
 
       {canPost ? (
-        <ChatComposer threadId={threadId} disabled={pending} onSent={() => router.refresh()} />
+        <ChatComposer threadId={threadId} disabled={pending} onSent={() => void pull()} />
       ) : (
         // Строки «только чтение» тут нет: плашка выше уже сказала, что разговор
         // закрыт, и второе предложение о том же читается как сбой (та же

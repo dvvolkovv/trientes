@@ -132,29 +132,94 @@ export type ProThreadView = {
   /** Кто закрыл (слайс FL): у сторон разные слова и разные кнопки. */
   blockedBySide: ProSide | null;
   blockReason: string | null;
-  messages: {
-    id: string;
-    side: ProSide;
-    body: string;
-    deleted: boolean;
-    createdAt: Date;
-    mine: boolean;
-    /** Шаг заказа вместо текста: карточка документа в разговоре (слайс DE). */
-    orderId: string | null;
-    orderEvent: string | null;
-    orderNumber: number | null;
-    /**
-     * Пометка «по занятию» (слайс FK). Видят её **обе** стороны: предмет разговора назвал
-     * ученик, и преподавателю он нужен не меньше — иначе непонятно, откуда этот
-     * разговор. Время — в поясе занятия, как везде у расписания (правило BN).
-     */
-    slot: { id: string; name: string; startsAt: Date; timezone: string } | null;
-    /** Вложения сообщения (слайс FP): фото, документ, голосовое. */
-    attachments: ProAttachment[];
-    /** Точка на карте: поля сообщения, а не вложение — это не файл. */
-    geo: { lat: number; lon: number; label: string | null } | null;
-  }[];
+  messages: ProThreadMessage[];
 };
+
+export type ProThreadMessage = {
+  id: string;
+  side: ProSide;
+  body: string;
+  deleted: boolean;
+  createdAt: Date;
+  mine: boolean;
+  /** Шаг заказа вместо текста: карточка документа в разговоре (слайс DE). */
+  orderId: string | null;
+  orderEvent: string | null;
+  orderNumber: number | null;
+  /**
+   * Пометка «по занятию» (слайс FK). Видят её **обе** стороны: предмет разговора назвал
+   * ученик, и преподавателю он нужен не меньше — иначе непонятно, откуда этот
+   * разговор. Время — в поясе занятия, как везде у расписания (правило BN).
+   */
+  slot: { id: string; name: string; startsAt: Date; timezone: string } | null;
+  /** Вложения сообщения (слайс FP): фото, документ, голосовое. */
+  attachments: ProAttachment[];
+  /** Точка на карте: поля сообщения, а не вложение — это не файл. */
+  geo: { lat: number; lon: number; label: string | null } | null;
+};
+
+/** Поля сообщения одни на оба чтения — страницу и опрос (починка FZ-2). */
+const PRO_MESSAGE_SELECT = {
+  id: true,
+  side: true,
+  body: true,
+  deletedAt: true,
+  createdAt: true,
+  orderEvent: true,
+  attachments: true,
+  geoLat: true,
+  geoLon: true,
+  geoLabel: true,
+  order: { select: { id: true, number: true } },
+  classSlot: {
+    select: { id: true, startsAt: true, timezone: true, product: { select: { name: true } } },
+  },
+} as const;
+
+type ProMessageRaw = {
+  id: string;
+  side: string;
+  body: string;
+  deletedAt: Date | null;
+  createdAt: Date;
+  orderEvent: string | null;
+  attachments: unknown;
+  geoLat: number | null;
+  geoLon: number | null;
+  geoLabel: string | null;
+  order: { id: string; number: number } | null;
+  classSlot: { id: string; startsAt: Date; timezone: string; product: { name: string } } | null;
+};
+
+/** Разбор строки сообщения — один автор на страницу и на опрос (правило BI). */
+function mapProMessage(m: ProMessageRaw, side: ProSide): ProThreadMessage {
+  return {
+    id: m.id,
+    side: m.side as ProSide,
+    body: m.body,
+    deleted: m.deletedAt !== null,
+    createdAt: m.createdAt,
+    mine: m.side === side,
+    orderId: m.order?.id ?? null,
+    orderEvent: m.orderEvent,
+    orderNumber: m.order?.number ?? null,
+    // Отозванное сообщение вложений не показывает: отзыв и значит «я этого не
+    // говорил» (правило BP), а маршрут файла такому сообщению отвечает 404.
+    attachments: m.deletedAt ? [] : parseProAttachments(m.attachments),
+    geo:
+      !m.deletedAt && m.geoLat !== null && m.geoLon !== null
+        ? { lat: m.geoLat, lon: m.geoLon, label: m.geoLabel }
+        : null,
+    slot: m.classSlot
+      ? {
+          id: m.classSlot.id,
+          name: m.classSlot.product.name,
+          startsAt: m.classSlot.startsAt,
+          timezone: m.classSlot.timezone,
+        }
+      : null,
+  };
+}
 
 export async function readProThread(id: string, userId: string): Promise<ProThreadView | null> {
   const row = await prisma.specialistThread.findUnique({
@@ -171,22 +236,7 @@ export async function readProThread(id: string, userId: string): Promise<ProThre
       messages: {
         orderBy: { createdAt: "asc" },
         take: PRO_PAGE,
-        select: {
-          id: true,
-          side: true,
-          body: true,
-          deletedAt: true,
-          createdAt: true,
-          orderEvent: true,
-          attachments: true,
-          geoLat: true,
-          geoLon: true,
-          geoLabel: true,
-          order: { select: { id: true, number: true } },
-          classSlot: {
-            select: { id: true, startsAt: true, timezone: true, product: { select: { name: true } } },
-          },
-        },
+        select: PRO_MESSAGE_SELECT,
       },
     },
   });
@@ -208,31 +258,45 @@ export async function readProThread(id: string, userId: string): Promise<ProThre
     blockedBySide: row.blockedAt ? ((row.blockedBySide ?? "SPECIALIST") as ProSide) : null,
     // Причина блокировки внутренняя: её видит тот, кто её написал (решение BQ).
     blockReason: row.blockedAt && (row.blockedBySide ?? "SPECIALIST") === side ? row.blockReason : null,
-    messages: row.messages.map((m) => ({
-      id: m.id,
-      side: m.side,
-      body: m.body,
-      deleted: m.deletedAt !== null,
-      createdAt: m.createdAt,
-      mine: m.side === side,
-      orderId: m.order?.id ?? null,
-      orderEvent: m.orderEvent,
-      orderNumber: m.order?.number ?? null,
-      // Отозванное сообщение вложений не показывает: отзыв и значит «я этого не
-      // говорил» (правило BP), а маршрут файла такому сообщению отвечает 404.
-      attachments: m.deletedAt ? [] : parseProAttachments(m.attachments),
-      geo:
-        !m.deletedAt && m.geoLat !== null && m.geoLon !== null
-          ? { lat: m.geoLat, lon: m.geoLon, label: m.geoLabel }
-          : null,
-      slot: m.classSlot
-        ? {
-            id: m.classSlot.id,
-            name: m.classSlot.product.name,
-            startsAt: m.classSlot.startsAt,
-            timezone: m.classSlot.timezone,
-          }
-        : null,
-    })),
+    messages: row.messages.map((m) => mapProMessage(m, side)),
   };
+}
+
+/**
+ * Новые реплики после названного времени — то, чем живёт опрос разговора.
+ *
+ * До починки FZ-2 опрос звал `router.refresh()`, а тот сбрасывает кэш роутера, и
+ * Next заново префетчит каждую ссылку шапки и подвала: живой замер 13.12.2026 —
+ * **14 запросов к страницам на один тик, ~56 в минуту в покое**, и человек в
+ * разговоре упирался в меру nginx (429). Два других чата проекта (BP, BQ) так не
+ * делают — у них своя выборка, и теперь она есть у третьего.
+ */
+export async function readProThreadSince(
+  id: string,
+  userId: string,
+  after: Date | null,
+): Promise<ProThreadMessage[] | null> {
+  const row = await prisma.specialistThread.findUnique({
+    where: { id },
+    select: {
+      specialistUserId: true,
+      customerUserId: true,
+      messages: {
+        // Граница включительная, а не `gt`: два сообщения рождаются в одной
+        // транзакции с одним штампом (живая проверка 13.12.2026 — карточка шага
+        // заказа рядом с репликой), и строгое «больше» потеряло бы вторую
+        // навсегда. Повтор последней строки отсеивается по id в браузере, а
+        // потерянная реплика не возвращается ничем.
+        where: after ? { createdAt: { gte: after } } : undefined,
+        orderBy: { createdAt: "asc" },
+        take: PRO_PAGE,
+        select: PRO_MESSAGE_SELECT,
+      },
+    },
+  });
+  if (!row) return null;
+  const side = sideOf(row, userId);
+  // Третьей стороны у нитки нет: незваный не читает её вовсе (правило BQ).
+  if (!side) return null;
+  return row.messages.map((m) => mapProMessage(m, side));
 }

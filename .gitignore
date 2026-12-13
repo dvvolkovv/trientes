@@ -60,6 +60,9 @@ next-env.d.ts
 /bot/logs/
 incoming/
 .next-preview
+# Каталог сборки scripts/deploy.sh (слайс FT): живая .next переключается в него
+# двумя mv, и в репозитории ему делать нечего.
+.next-build
 
 # assistant work artifacts (voice reports, screenshots) — archived in
 # /home/dv/trientes-artifacts/, never part of the site

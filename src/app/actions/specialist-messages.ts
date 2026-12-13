@@ -24,6 +24,8 @@ import {
 import { instructorNamed } from "@/lib/specialists/company-link";
 import { notifyProOther, postProReply } from "@/lib/specialists/post-reply";
 import { parseProGeo } from "@/lib/specialists/chat-media";
+import { readProThreadSince } from "@/lib/specialists/threads";
+import { proViewRows, type ProViewRow } from "@/lib/specialists/view-rows";
 
 
 async function requireUserId(): Promise<string | null> {
@@ -347,6 +349,34 @@ export async function sendProGeo(
   if (!res.ok) return { ok: false, reason: res.reason };
   revalidatePath("/", "layout");
   return { ok: true, threadId: res.threadId };
+}
+
+/**
+ * Новые реплики разговора (починка FZ-2, 13.12.2026).
+ *
+ * Прежде опрос звал `router.refresh()`, и каждый тик сбрасывал кэш роутера — Next
+ * заново префетчил все ссылки шапки и подвала, то есть 14 запросов к страницам на
+ * один тик и ~56 в минуту в покое; человек упирался в меру nginx и видел 429.
+ * Теперь опрос спрашивает только то, за чем пришёл, — ровно как в двух других
+ * чатах проекта (BP, BQ).
+ *
+ * Третьей стороны у нитки нет: незваный получает пустой ответ, а не чужие строки
+ * (правило BQ).
+ */
+export async function pollProThread(
+  threadId: unknown,
+  afterIso: unknown,
+): Promise<{ ok: true; rows: ProViewRow[] } | { ok: false }> {
+  const userId = await requireUserId();
+  if (!userId) return { ok: false };
+  const id = typeof threadId === "string" ? threadId : "";
+  // Пустое «после» — законный ответ «принеси всё с начала»: так опрос начинает
+  // работу, если строк на экране ещё нет.
+  const after = typeof afterIso === "string" && afterIso ? new Date(afterIso) : null;
+  if (after && Number.isNaN(after.getTime())) return { ok: false };
+  const messages = await readProThreadSince(id, userId, after);
+  if (!messages) return { ok: false };
+  return { ok: true, rows: proViewRows(messages) };
 }
 
 /** Пометить нитку прочитанной — своей стороной (непрочитанное считается на человека). */
