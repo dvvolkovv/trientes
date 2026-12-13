@@ -7,10 +7,10 @@ import { prisma } from "@/lib/prisma";
 import { editorCompany } from "@/lib/products/editor-company";
 import { pointScopeAllows } from "@/lib/company-team/permissions";
 import { logCompanyAction } from "@/lib/company-team/journal";
-import { NegativeBalance, applyDeltas, type AppliedDelta } from "@/lib/warehouse/apply";
+import { NegativeBalance, applyDeltas } from "@/lib/warehouse/apply";
 import { emitCompanyEvent } from "@/lib/automation/emit";
-import { emitStockEvents } from "@/lib/automation/stock-emit";
 import { readTillProducts } from "@/lib/sales/read";
+import { writeSale } from "@/lib/sales/write";
 import {
   cancelAllowed,
   canClaimReceipt,
@@ -20,10 +20,9 @@ import {
   type SaleLineInput,
 } from "@/lib/sales/rules";
 import { generateReceiptToken, hashReceiptToken, receiptExpiry, receiptUrl } from "@/lib/sales/token";
-import { issuePassesTx } from "@/lib/passes/issue";
 import { grantCourseAccessForSaleTx, revokeCourseAccessForSaleTx } from "@/lib/courses/access";
 import { notifyPassIssued } from "@/lib/passes/notify";
-import { MAX_PASSES_PER_SALE_LINE, activationExpiry } from "@/lib/passes/rules";
+import { activationExpiry } from "@/lib/passes/rules";
 import { rawMessage } from "@/lib/messages-raw";
 import { pickLocale } from "@/lib/locales";
 
@@ -133,160 +132,23 @@ export async function recordSale(companyId: string, locale: string, input: SaleF
 
   const token = generateReceiptToken();
 
-  const applied: AppliedDelta[] = [];
-  const issuedPasses: {
-    id: string;
-    number: number;
-    code: string;
-    productName: string;
-    totalVisits: number | null;
-    validDays: number | null;
-  }[] = [];
   try {
-    const created = await prisma.$transaction(async (tx) => {
-      // Номер — `increment` по строке предприятия: строка блокируется, два кассира
-      // номера не повторят.
-      const company = await tx.company.update({
-        where: { id: companyId },
-        data: { saleSeq: { increment: 1 } },
-        select: { saleSeq: true },
-      });
-      const row = await tx.sale.create({
-        data: {
-          companyId,
-          number: company.saleSeq,
-          warehouseId: warehouse?.id ?? null,
-          pointId: warehouse?.pointId ?? null,
-          currency: sale.totals.currency,
-          listTotal: new Prisma.Decimal(sale.totals.listTotal),
-          total: new Prisma.Decimal(sale.totals.total),
-          cashbackTotal: new Prisma.Decimal(sale.totals.cashbackTotal),
-          taxTotal: new Prisma.Decimal(sale.totals.taxTotal),
-          taxRegime: taxOwner?.taxRegime ?? "UNSPECIFIED",
-          // Номер печатается только у плательщика: документ с НДС обязан называть
-          // плательщика, а у неплательщика печатать его незачем.
-          taxNumber: taxOwner?.taxRegime === "VAT" ? (taxOwner.taxNumber ?? null) : null,
-          payment: sale.payment,
-          payCoin: sale.payCoin,
-          payRate: sale.payRate === null ? null : new Prisma.Decimal(sale.payRate),
-          payCoinAmount: sale.payCoinAmount === null ? null : new Prisma.Decimal(sale.payCoinAmount),
-          payAddress: sale.payAddress,
-          payTxHash: sale.payTxHash,
-          payNote: input.payNote?.trim() || null,
-          note: input.note?.trim() || null,
-          receiptTokenHash: hashReceiptToken(token),
-          receiptExpiresAt: receiptExpiry(),
-          createdById: userId,
-          lines: {
-            create: sale.lines.map((l) => ({
-              productId: l.productId,
-              name: l.name,
-              unit: l.unit,
-              qty: new Prisma.Decimal(l.qty),
-              listPrice: new Prisma.Decimal(l.listPrice),
-              price: new Prisma.Decimal(l.price),
-              cashbackPercent: l.cashbackPercent === null ? null : new Prisma.Decimal(l.cashbackPercent),
-              cashbackAmount: new Prisma.Decimal(l.cashbackAmount),
-              taxPercent: l.taxPercent === null ? null : new Prisma.Decimal(l.taxPercent),
-              taxAmount: new Prisma.Decimal(l.taxAmount),
-              // По какой акции продано (ТЗ WPP 25.3), слайс EU: цена и ставка уже лежат
-              // снимком, а ссылка отвечает на вопрос «по какой уценке ушёл товар».
-              offerPromoId: l.salePromoId,
-              // Партия (слайс EY): ссылка плюс снимок кода и срока — партию могут
-              // архивировать, а чек неизменяем.
-              lotId: l.lotId,
-              lotCode: l.lotCode,
-              lotExpiresAt: l.lotExpiresAt,
-            })),
-          },
-        },
-        select: { id: true, number: true },
-      });
-
-      for (const d of deltas) {
-        await tx.stockMovement.create({
-          data: {
-            companyId,
-            productId: d.productId,
-            kind: "ISSUE",
-            status: "DONE",
-            fromWarehouseId: warehouse!.id,
-            qty: new Prisma.Decimal(d.qty),
-            lotId: d.lotId,
-            saleId: row.id,
-            createdById: userId,
-          },
-        });
-        applied.push(
-          ...(await applyDeltas(
-            tx,
-            d.productId,
-            [{ warehouseId: warehouse!.id, delta: -d.qty, lotId: d.lotId }],
-            "ISSUE",
-          )),
-        );
-      }
-
-      // Абонементы: «деньги попали» — это тот же факт, что записанный чек, и выпуск идёт
-      // в его транзакции. Половина факта (чек без абонемента) хуже, чем ни одной.
-      // Количество в строке — число абонементов: продали три — выпускаем три.
-      for (const line of sale.lines) {
-        const offer = offers.find((o) => o.productId === line.productId);
-        if (!offer || offer.kind !== "PASS") continue;
-        const count = Math.min(Math.round(line.qty), MAX_PASSES_PER_SALE_LINE);
-        if (count < 1) continue;
-        issuedPasses.push(
-          ...(await issuePassesTx(
-            tx,
-            {
-              companyId,
-              productId: offer.productId,
-              offerId: offer.offerId,
-              totalVisits: offer.passVisits,
-              validDays: offer.passValidDays,
-              appliesToProductId: offer.passAppliesToProductId,
-              issuedToName: input.passName?.trim() || null,
-              issuedToEmail: input.passEmail?.trim() || null,
-              saleId: row.id,
-              issuedById: userId,
-            },
-            count,
-          )).map((p) => ({ ...p, productName: offer.name, totalVisits: offer.passVisits, validDays: offer.passValidDays })),
-        );
-      }
-      return row;
-    });
-
-    await logCompanyAction({
+    // Ядро записи — одно на кассу и на оплату записи занятия (слайс FZ): номер, налог,
+    // движения с полки, абонементы, журнал и события. Вторая копия разошлась бы с первой.
+    const { id, number, issuedPasses } = await writeSale({
       companyId,
+      warehouse: warehouse ? { id: warehouse.id, pointId: warehouse.pointId } : null,
+      sale,
+      offers,
       actorUserId: userId,
-      action: "SALE_RECORDED",
-      subject: `#${created.number}`,
-      meta: { total: sale.totals.total, currency: sale.totals.currency, lines: sale.lines.length },
+      receiptToken: token,
+      payNote: input.payNote,
+      note: input.note,
+      passName: input.passName,
+      passEmail: input.passEmail,
     });
-    // События автоматизации (CO) — **после коммита**: откатившаяся продажа факта не
-    // оставляет, а оповещение о том, чего не было, хуже молчания.
-    const point = warehouse?.pointId
-      ? await prisma.companyPoint.findUnique({ where: { id: warehouse.pointId }, select: { name: true } })
-      : null;
-    await emitCompanyEvent({
-      companyId,
-      kind: "SALE_RECORDED",
-      subject: `#${created.number}`,
-      actorUserId: userId,
-      data: {
-        number: created.number,
-        total: sale.totals.total,
-        currency: sale.totals.currency,
-        payment: sale.payment,
-        cashbackTotal: sale.totals.cashbackTotal,
-        pointId: warehouse?.pointId ?? null,
-        pointName: point?.name ?? null,
-        warehouseId: warehouse?.id ?? null,
-        lines: sale.lines.map((l) => ({ productId: l.productId, name: l.name, qty: l.qty })),
-      },
-    });
-    await emitStockEvents({ companyId, actorUserId: userId, applied, movement: "ISSUE" });
+    const created = { id, number };
+
 
     // Письма — **после коммита**: откатившаяся продажа не должна рассылать коды к
     // абонементам, которых нет. Сбой письма продажу не роняет: код виден продавцу в

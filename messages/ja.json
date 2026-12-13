@@ -5400,7 +5400,9 @@
         "aboveMax": "決済サービスはこのショップでは最大{max}までです。",
         "tooManyService": "決済試行が多すぎます。数秒待ってください。",
         "unavailable": "現在、このショップは支払いを受け付けていません。",
-        "linkMissing": "決済サービスはこのショップのリンクを認識していません。"
+        "linkMissing": "決済サービスはこのショップのリンクを認識していません。",
+        "booking_not_found": "この予約は存在しません",
+        "booking_not_payable": "この予約はオンライン決済待ちではありません"
       }
     },
     "order": {
@@ -7498,6 +7500,7 @@
       "AD_DELETED": "バナー項目が削除されました",
       "SALE_RECORDED": "販売を記録しました",
       "SALE_CANCELLED": "レシートを取り消しました",
+      "CLASS_CASH_TAKEN": "クラス予約の現金支払いを受領",
       "REPORT_EXPORTED": "レポートをエクスポートしました",
       "API_KEY_CREATED": "APIキーを発行しました",
       "API_KEY_REVOKED": "APIキーを取り消しました",
@@ -8544,6 +8547,7 @@
     "coinAmount": "コイン建て金額",
     "rate": "コインあたりの為替レート",
     "coinStated": "コイン、レート、金額はあなたが申告するものです：プラットフォームには支払い自体が見えません。",
+    "serviceConfirmed": "Trientes決済サービスにより支払いが確認されました · 請求書 {invoice}",
     "note": "メモ",
     "discount": "割引",
     "total": "合計",
@@ -8650,6 +8654,7 @@
     "payTxHash": "トランザクションハッシュ",
     "rate": "1コインあたり {rate}",
     "coinStated": "コインと為替レートは販売者が指定したものです: プラットフォームはこの支払いを確認していません.",
+    "serviceConfirmed": "Trientes決済サービスにより支払いが確認されました · 請求書 {invoice}",
     "cashback": "この購入のキャッシュバック：{amount}",
     "cashbackPending": "販売者が公開したレートで。付与はプラットフォームのウォレットから始まります。",
     "outsidePlatform": "支払いはプラットフォーム外で行われます。販売者が販売に責任を負います。",
@@ -9971,10 +9976,14 @@
         "cancelled": "そのパスはキャンセルされました.",
         "too_soon": "数分前に1回の利用が計上されました.",
         "wrong_product": "このパスは別のクラス用です.",
-        "not_active": "そのパスは有効ではありません."
+        "not_active": "そのパスは有効ではありません.",
+        "pay_method_unavailable": "このスタジオではその支払い方法は利用できません"
       },
       "withPass": "自分のパスを使う ({pass})",
-      "shareName": "クラスの主催者に（@username の代わりに）自分の名前を表示する"
+      "shareName": "クラスの主催者に（@username の代わりに）自分の名前を表示する",
+      "payOnline": "{price} をオンラインで予約・支払い",
+      "payCash": "予約して、会場で支払う",
+      "cashOnlyHint": "このスタジオはまだオンライン決済に対応していません — 料金は会場でお支払いください"
     },
     "ticket": {
       "title": "クラスチケット",
@@ -10035,7 +10044,8 @@
       "reschedule": "別のクラスに振替",
       "rescheduleHint": "同じオファーの別のクラスを選んでください。チケットは引き継がれ、パスの利用回数が二重に消費されることはありません。1件の予約につき振替は1回まで。",
       "wasMoved": "別のクラスからの振替 — 予約の振替は1回までです。",
-      "rescheduleTooLate": "この予約の変更は遅すぎます：無料キャンセル期間は終了しています。引き続きキャンセルするか、予約どおりにお越しください。"
+      "rescheduleTooLate": "この予約の変更は遅すぎます：無料キャンセル期間は終了しています。引き続きキャンセルするか、予約どおりにお越しください。",
+      "payFailed": "支払いが完了しませんでした — 席は確保されていますので、もう一度お支払いください"
     },
     "seatsAny": "定員なし",
     "live": {
@@ -10142,6 +10152,32 @@
         "unauth": "もう一度サインインしてください。",
         "not_found": "この予約が見つかりませんでした。",
         "no_name": "まずプロフィールに名前を追加してください。"
+      }
+    },
+    "pay": {
+      "heading": "支払い",
+      "state": {
+        "awaiting_cash": "会場で {amount} を支払ってください あなたの席は確保されています",
+        "awaiting_online": "お支払い待ちです {amount}",
+        "paid_cash": "現金で支払い済み · {amount}",
+        "paid_online": "オンラインで支払い済み · {amount}",
+        "pass": "パスでカバーされています"
+      },
+      "payNow": "今すぐ支払う",
+      "receipt": "領収書を開く",
+      "takeCash": "現金を受け取る · {amount}",
+      "taking": "記録中…",
+      "taken": "現金を記録しました · 領収書 #{number}",
+      "error": {
+        "unauth": "先にサインインしてください",
+        "forbidden": "このクラスのインストラクターか、レジ権限のある人だけが集金できます",
+        "not_found": "この予約は見つかりません",
+        "already_paid": "この予約はすでに支払済みです",
+        "booking_cancelled": "この予約はキャンセルされました — 支払うものはありません",
+        "slot_cancelled": "このクラスは中止になりました — 支払うものはありません",
+        "not_cash": "この予約は現金払いではありません：オンライン決済は決済サービスにより確認され、パスは来場時に確認されます",
+        "price_not_public": "このオファーには公開価格がありません — 先に合意してください",
+        "sale_failed": "領収書を記録できませんでした — オファー価格を確認してください"
       }
     }
   },
@@ -10318,6 +10354,16 @@
         "unanswered_limit": "返信を待ってから再度送信してください。",
         "reason_required": "理由を入力してください。",
         "not_specialist": "それができるのは講師だけです。"
+      }
+    },
+    "pay": {
+      "summary": "支払済み: {paid} · 保留中: {awaiting} · パスで: {pass}",
+      "staff": {
+        "awaiting_cash": "会場での現金支払い待ち · {amount}",
+        "awaiting_online": "オンライン支払い待ち · {amount}",
+        "paid_cash": "現金で支払い済み · {amount}",
+        "paid_online": "オンラインで支払い済み · {amount}",
+        "pass": "回数券で支払い済み"
       }
     }
   },

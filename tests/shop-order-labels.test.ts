@@ -45,6 +45,9 @@ const ERROR_CODES = [
   "tooManyService",
   "unavailable",
   "linkMissing",
+  // Оплата записи на занятие (слайс FZ): дверь заказа отвечает и этими кодами.
+  "booking_not_found",
+  "booking_not_payable",
 ] as const;
 
 const STATUSES = [

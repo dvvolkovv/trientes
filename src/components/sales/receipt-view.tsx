@@ -164,7 +164,16 @@ export function ReceiptView({
         </p>
       ) : null}
 
-      {receipt.payCoin ? <p className="mt-2 text-[11.5px] leading-snug text-muted">{t("coinStated")}</p> : null}
+      {/* Кто наблюдал платёж. Найдено живым прогоном FZ: у чека, рождённого
+          подтверждением службы оплаты, строка «монету и курс назвал продавец» —
+          подпись-ложь (правило AI): монету назвала служба, и платёж наблюдала она. */}
+      {receipt.serviceInvoice ? (
+        <p className="num mt-2 break-all text-[11.5px] leading-snug text-muted">
+          {t("serviceConfirmed", { invoice: receipt.serviceInvoice })}
+        </p>
+      ) : receipt.payCoin ? (
+        <p className="mt-2 text-[11.5px] leading-snug text-muted">{t("coinStated")}</p>
+      ) : null}
 
       {/* Адрес получения и хеш — только продавцу (слайс CR): ссылка на чек это
           предъявитель, и в копии покупателю адрес стал бы известен любому, кто её держит. */}

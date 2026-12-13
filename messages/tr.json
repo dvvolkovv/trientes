@@ -3152,7 +3152,7 @@
         "coin_closed": "burada yatırma ve ödeme işlemleri kapalı",
         "asset_closed": "burada alım satım kapalı"
       },
-      "otc": "OTC",
+      "otc": "Tezgahüstü",
       "otcHint": "Tezgah üstü: fonlar emir defteri dışında, doğrudan sağlayıcıyla takas edilir",
       "confirmedByOperator": "operatör tarafından doğrulandı"
     },
@@ -5400,7 +5400,9 @@
         "aboveMax": "Ödeme hizmeti bu mağaza için en fazla {max} kabul eder.",
         "tooManyService": "Çok fazla ödeme denemesi. Birkaç saniye bekleyin.",
         "unavailable": "Mağaza şu anda ödeme almıyor.",
-        "linkMissing": "Ödeme hizmeti bu mağazanın bağlantısını tanımıyor."
+        "linkMissing": "Ödeme hizmeti bu mağazanın bağlantısını tanımıyor.",
+        "booking_not_found": "Bu rezervasyon artık mevcut değil",
+        "booking_not_payable": "Bu rezervasyon çevrimiçi ödemeyi beklemiyor"
       }
     },
     "order": {
@@ -7498,6 +7500,7 @@
       "AD_DELETED": "Banner öğesi silindi",
       "SALE_RECORDED": "Satış kaydedildi",
       "SALE_CANCELLED": "Fiş iptal edildi",
+      "CLASS_CASH_TAKEN": "Bir ders rezervasyonu için nakit alındı",
       "REPORT_EXPORTED": "Rapor dışa aktarıldı",
       "API_KEY_CREATED": "API anahtarı oluşturuldu",
       "API_KEY_REVOKED": "API anahtarı iptal edildi",
@@ -8544,6 +8547,7 @@
     "coinAmount": "Coin cinsinden tutar",
     "rate": "Coin başına kur",
     "coinStated": "Coin, kur ve tutar sizin beyanınızdır: platform ödemenin kendisini görmez.",
+    "serviceConfirmed": "Ödeme Trientes ödeme servisi tarafından onaylandı · fatura {invoice}",
     "note": "Not",
     "discount": "İndirim",
     "total": "Toplam",
@@ -8650,6 +8654,7 @@
     "payTxHash": "İşlem karması (TxHash)",
     "rate": "coin başına {rate}",
     "coinStated": "Coin ve kur satıcı tarafından belirtilmiştir: platform bu ödemeyi gözlemlemedi.",
+    "serviceConfirmed": "Ödeme Trientes ödeme servisi tarafından onaylandı · fatura {invoice}",
     "cashback": "Bu alışverişte nakit iadesi: {amount}",
     "cashbackPending": "Satıcının yayınladığı kurdan. Alacak kaydı platform cüzdanıyla başlar.",
     "outsidePlatform": "Ödeme platform dışında gerçekleşir; satıştan satıcı sorumludur.",
@@ -9971,10 +9976,14 @@
         "cancelled": "Kart iptal edildi.",
         "too_soon": "Birkaç dakika önce bir giriş sayıldı.",
         "wrong_product": "Bu kart başka bir ders içindir.",
-        "not_active": "Kart aktif değil."
+        "not_active": "Kart aktif değil.",
+        "pay_method_unavailable": "Bu stüdyo bu ödeme yöntemini kabul etmiyor"
       },
       "withPass": "Kartımı kullan ({pass})",
-      "shareName": "Sınıfı yöneten kişiye adımı göster (@kullanıcıadım yerine)"
+      "shareName": "Sınıfı yöneten kişiye adımı göster (@kullanıcıadım yerine)",
+      "payOnline": "Rezerve et ve öde {price}",
+      "payCash": "Rezerve et, kapıda öde",
+      "cashOnlyHint": "Bu stüdyo henüz çevrim içi ödeme almıyor — ödemeyi kapıda yapacaksınız."
     },
     "ticket": {
       "title": "Ders bileti",
@@ -10035,7 +10044,8 @@
       "reschedule": "Başka bir derse taşı",
       "rescheduleHint": "Aynı tekliften başka bir ders seçin. Biletiniz değişmez ve bir geçiş ziyareti iki kez harcanmaz. Rezervasyon başına bir kez taşıma.",
       "wasMoved": "Başka bir dersten taşındı — bir rezervasyon bir kez taşınabilir.",
-      "rescheduleTooLate": "Bu rezervasyonu yeniden planlamak için çok geç: ücretsiz iptal süresi geçti. Yine de iptal edebilir veya planlandığı gibi gelebilirsiniz."
+      "rescheduleTooLate": "Bu rezervasyonu yeniden planlamak için çok geç: ücretsiz iptal süresi geçti. Yine de iptal edebilir veya planlandığı gibi gelebilirsiniz.",
+      "payFailed": "Ödeme gerçekleşmedi — yeriniz tutuldu, tekrar ödemeyi deneyin"
     },
     "seatsAny": "Yerler sınırlı değil",
     "live": {
@@ -10142,6 +10152,32 @@
         "unauth": "Lütfen yeniden oturum açın.",
         "not_found": "Bu rezervasyonu bulamadık.",
         "no_name": "Önce profilinize bir ad ekleyin."
+      }
+    },
+    "pay": {
+      "heading": "Ödeme",
+      "state": {
+        "awaiting_cash": "Kapıda ödeyin: {amount}. Yeriniz ayrıldı.",
+        "awaiting_online": "Ödemeniz bekleniyor: {amount}",
+        "paid_cash": "Nakit ödendi · {amount}",
+        "paid_online": "Çevrim içi ödendi · {amount}",
+        "pass": "Aboneliğiniz tarafından karşılandı"
+      },
+      "payNow": "Şimdi öde",
+      "receipt": "Fişi aç",
+      "takeCash": "Nakit al · {amount}",
+      "taking": "Kaydediliyor…",
+      "taken": "Nakit kaydedildi · fiş #{number}",
+      "error": {
+        "unauth": "Önce oturum açın",
+        "forbidden": "Yalnızca sınıf eğitmeni veya kasaya yetkisi olan biri parayı alabilir",
+        "not_found": "Bu rezervasyon artık yok",
+        "already_paid": "Bu rezervasyon zaten ödendi",
+        "booking_cancelled": "Bu rezervasyon iptal edildi — ödenecek bir şey yok",
+        "slot_cancelled": "Bu sınıf iptal edildi — ödenecek bir şey yok",
+        "not_cash": "Bu rezervasyon nakit ödenmedi: çevrimiçi ödeme, ödeme servisi tarafından doğrulandı, geçiş ise ziyaretin kendisiyle doğrulandı",
+        "price_not_public": "Bu teklifin herkese açık bir fiyatı yok — önce anlaşın",
+        "sale_failed": "Fiş yazılamadı — teklif fiyatını kontrol edin"
       }
     }
   },
@@ -10318,6 +10354,16 @@
         "unanswered_limit": "Yeniden yazmadan önce yanıt bekle.",
         "reason_required": "Bir neden belirt.",
         "not_specialist": "Bunu yalnızca öğretmen yapabilir."
+      }
+    },
+    "pay": {
+      "summary": "Ödendi: {paid} · bekleyen: {awaiting} · pass ile: {pass}",
+      "staff": {
+        "awaiting_cash": "Kapıda nakit bekleniyor · {amount}",
+        "awaiting_online": "Çevrimiçi ödeme bekleniyor · {amount}",
+        "paid_cash": "Nakit ödendi · {amount}",
+        "paid_online": "Çevrimiçi ödendi · {amount}",
+        "pass": "Kart ile karşılandı"
       }
     }
   },

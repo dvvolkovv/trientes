@@ -43,7 +43,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ number: 
 
   const row = await prisma.shopOrder.findUnique({
     where: { number },
-    select: { id: true, invoice: true, status: true, version: true },
+    select: { id: true, invoice: true, status: true, version: true, classBookingId: true, createdByUserId: true },
   });
   if (row) await refreshOrder(row, { wait: true });
   try {

@@ -4717,7 +4717,7 @@
       "trademarkNumber": "Numéro de marque",
       "trademarkNumberPlaceholder": "018123456",
       "trademarkOffice": "Registre qui l’a délivré",
-      "trademarkOfficePlaceholder": "EUIPO, USPTO, WIPO…",
+      "trademarkOfficePlaceholder": "EUIPO, USPTO, OMPI…",
       "trademarkUrl": "Lien vers l’inscription au registre",
       "brandDomain": "Domaine de la marque",
       "brandDomainHint": "Votre domaine à lui seul ne constitue pas une preuve — vous pourriez simplement indiquer celui que vous possédez. Pour le prouver, écrivez‑nous depuis une adresse sur ce domaine : le courriel est signé par votre serveur de messagerie, et nous vérifions la signature.",
@@ -5400,7 +5400,9 @@
         "aboveMax": "Le service de paiement accepte jusqu'à {max} pour cette boutique.",
         "tooManyService": "Trop de tentatives de paiement. Attendez quelques secondes.",
         "unavailable": "La boutique n'accepte pas de paiements pour le moment.",
-        "linkMissing": "Le service de paiement ne connaît pas le lien de cette boutique."
+        "linkMissing": "Le service de paiement ne connaît pas le lien de cette boutique.",
+        "booking_not_found": "Cette réservation n'existe plus",
+        "booking_not_payable": "Cette réservation n'attend pas de paiement en ligne"
       }
     },
     "order": {
@@ -7498,6 +7500,7 @@
       "AD_DELETED": "Élément de bannière supprimé",
       "SALE_RECORDED": "Vente enregistrée",
       "SALE_CANCELLED": "Reçu annulé",
+      "CLASS_CASH_TAKEN": "Espèces encaissées pour une réservation de cours",
       "REPORT_EXPORTED": "Rapport exporté",
       "API_KEY_CREATED": "Clé API émise",
       "API_KEY_REVOKED": "Clé API révoquée",
@@ -8544,6 +8547,7 @@
     "coinAmount": "Montant en devise",
     "rate": "Taux de change par pièce",
     "coinStated": "La devise, le taux et le montant sont ceux que vous indiquez : la plateforme ne voit pas le paiement lui-même",
+    "serviceConfirmed": "Paiement confirmé par le service de paiement Trientes · facture {invoice}",
     "note": "Remarque",
     "discount": "Remise",
     "total": "Total",
@@ -8650,6 +8654,7 @@
     "payTxHash": "Hash de la transaction",
     "rate": "à {rate} par pièce",
     "coinStated": "La devise et le taux de change sont indiqués par le vendeur : la plateforme n'a pas observé ce paiement.",
+    "serviceConfirmed": "Paiement confirmé par le service de paiement Trientes · facture {invoice}",
     "cashback": "Cashback sur cet achat : {amount}",
     "cashbackPending": "Au taux publié par le vendeur. Le crédit commence avec le portefeuille de la plateforme.",
     "outsidePlatform": "Le paiement a lieu en dehors de la plateforme ; le vendeur est responsable de la vente.",
@@ -9971,10 +9976,14 @@
         "cancelled": "Le pass a été annulé.",
         "too_soon": "Une visite a été comptabilisée il y a quelques minutes.",
         "wrong_product": "Ce pass est pour un autre cours.",
-        "not_active": "Le pass n'est pas actif."
+        "not_active": "Le pass n'est pas actif.",
+        "pay_method_unavailable": "Ce studio n’accepte pas ce moyen de paiement"
       },
       "withPass": "Utiliser mon pass ({pass})",
-      "shareName": "Afficher mon nom à la personne qui dirige le cours (au lieu de mon @username)"
+      "shareName": "Afficher mon nom à la personne qui dirige le cours (au lieu de mon @username)",
+      "payOnline": "Réserver et payer {price}",
+      "payCash": "Réserver, payer sur place",
+      "cashOnlyHint": "Ce studio n’accepte pas encore le paiement en ligne — vous payez sur place"
     },
     "ticket": {
       "title": "Billet de cours",
@@ -10035,7 +10044,8 @@
       "reschedule": "Changer de cours",
       "rescheduleHint": "Choisissez un autre cours de la même offre. Votre billet reste le même et une visite de votre pass n'est pas décomptée deux fois. Un seul déplacement par réservation.",
       "wasMoved": "Déplacé depuis un autre cours — une réservation peut être déplacée une fois.",
-      "rescheduleTooLate": "Trop tard pour déplacer cette réservation : la période d’annulation gratuite est passée. Vous pouvez encore annuler, ou venir comme prévu."
+      "rescheduleTooLate": "Trop tard pour déplacer cette réservation : la période d’annulation gratuite est passée. Vous pouvez encore annuler, ou venir comme prévu.",
+      "payFailed": "Le paiement n’a pas abouti — votre place est réservée, réessayez de payer"
     },
     "seatsAny": "Le nombre de places n'est pas limité",
     "live": {
@@ -10142,6 +10152,32 @@
         "unauth": "Veuillez vous reconnecter.",
         "not_found": "Nous n’avons pas trouvé cette réservation.",
         "no_name": "Ajoutez d’abord un nom à votre profil."
+      }
+    },
+    "pay": {
+      "heading": "Paiement",
+      "state": {
+        "awaiting_cash": "Payer sur place : {amount}. Votre place est réservée",
+        "awaiting_online": "En attente de votre paiement : {amount}",
+        "paid_cash": "Payé en espèces · {amount}",
+        "paid_online": "Payé en ligne · {amount}",
+        "pass": "Couvert par votre pass"
+      },
+      "payNow": "Payer maintenant",
+      "receipt": "Ouvrir le reçu",
+      "takeCash": "Encaisser · {amount}",
+      "taking": "Enregistrement…",
+      "taken": "Espèces enregistrées · reçu n°{number}",
+      "error": {
+        "unauth": "Connectez-vous d’abord",
+        "forbidden": "Seul l’instructeur du cours ou une personne autorisée à tenir la caisse peut encaisser l’argent",
+        "not_found": "Cette réservation n’existe plus",
+        "already_paid": "Cette réservation est déjà payée",
+        "booking_cancelled": "Cette réservation a été annulée — il n’y a rien à payer",
+        "slot_cancelled": "Ce cours a été annulé — il n’y a rien à payer",
+        "not_cash": "Cette réservation n’est pas payée en espèces : un paiement en ligne est confirmé par le service de paiement, un pass par la visite elle-même",
+        "price_not_public": "Cette offre n’a pas de prix public — mettez-vous d’accord d’abord",
+        "sale_failed": "Le reçu n’a pas pu être enregistré — vérifiez le prix de l’offre"
       }
     }
   },
@@ -10318,6 +10354,16 @@
         "unanswered_limit": "Attendez une réponse avant d'écrire à nouveau.",
         "reason_required": "Indiquez une raison.",
         "not_specialist": "Seul l'enseignant peut faire cela."
+      }
+    },
+    "pay": {
+      "summary": "Payé : {paid} · en attente : {awaiting} · par pass : {pass}",
+      "staff": {
+        "awaiting_cash": "En attente d’espèces à l’entrée · {amount}",
+        "awaiting_online": "En attente d’un paiement en ligne · {amount}",
+        "paid_cash": "Payé en espèces · {amount}",
+        "paid_online": "Payé en ligne · {amount}",
+        "pass": "Couvert par un pass"
       }
     }
   },

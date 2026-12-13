@@ -5,6 +5,8 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { auth } from "@/auth";
 import { getViewerCompanyById, canEditSection } from "@/lib/business";
 import { bringWithOf, readBookingByTicket } from "@/lib/classes/read";
+import { cashAcceptAllowed, paymentState } from "@/lib/classes/payment";
+import { AcceptCash } from "@/components/classes/accept-cash";
 import { hashTicketToken, ticketUrl } from "@/lib/classes/ticket";
 import { canMarkAttendance, formatSlotTime, slotManagedBy } from "@/lib/classes/rules";
 import { QrCodeSvg } from "@/components/qr-button";
@@ -52,6 +54,16 @@ export default async function TicketPage({
 
   // Имя предприятия — то же, что в карточке; логотип берём из него же.
   const company = slot.offer.company;
+  // Состояние оплаты — одно правило на кабинет, билет и рабочий лист студии.
+  const payState = paymentState(booking);
+  const cashable = managed
+    ? cashAcceptAllowed(booking, { status: slot.status === "SCHEDULED" ? "SCHEDULED" : "CANCELLED" }, {
+        // Право `sales` сюда не передаём: страница билета открыта всякому, у кого ссылка,
+        // и спрашивать его права незачем — решающей проверкой остаётся само действие.
+        canSell: false,
+        managesSlot: true,
+      }).ok
+    : false;
   const attendedLabel =
     booking.status === "ATTENDED"
       ? t("ticket.state.attended")
@@ -102,6 +114,17 @@ export default async function TicketPage({
         ) : null}
         <p className="num mt-3 text-[13px]">{t("ticket.holder", { name: holder })}</p>
         <p className="mt-1 text-[13px] font-semibold">{attendedLabel}</p>
+        {/* Полоса оплаты (слайс FZ): её смотрит и человек у двери, и сам покупатель.
+            Чека и адресов тут нет — билет предъявитель, и состав покупки по нему не
+            показывают (правило CK о копии чека). */}
+        {payState !== "none" ? (
+          <p className="mt-1 text-[13px]">
+            {t(`pay.state.${payState}`, {
+              amount:
+                booking.payAmount === null ? "" : `${Number(booking.payAmount)} ${booking.payCurrency ?? ""}`,
+            })}
+          </p>
+        ) : null}
         {slot.cancelReason ? (
           <p className="mt-1 text-[13px] text-muted">{t("ticket.reason", { reason: slot.cancelReason })}</p>
         ) : null}
@@ -111,6 +134,20 @@ export default async function TicketPage({
         <section className="mt-4 flex flex-col items-center rounded-[22px] border border-hairline bg-card p-4">
           <QrCodeSvg text={ticketUrl(locale, token)} label={t("ticket.qrLabel")} size={200} />
           <p className="mt-2 text-center text-[12px] text-muted">{t("ticket.qrHint")}</p>
+        </section>
+      ) : null}
+
+      {/* Наличные принимает тот, кто ведёт занятие (решение 5 спеки FZ): он стоит у
+          двери и уже отмечает приход. Две кнопки, а не одна: деньги и приход — разные
+          факты. */}
+      {cashable ? (
+        <section className="mt-4">
+          <AcceptCash
+            bookingId={booking.id}
+            amountLabel={
+              booking.payAmount === null ? "" : `${Number(booking.payAmount)} ${booking.payCurrency ?? ""}`
+            }
+          />
         </section>
       ) : null}
 
@@ -124,8 +161,9 @@ export default async function TicketPage({
         </section>
       ) : null}
 
-      {/* Денег в билете нет: оплата у продавца, вне платформы (правило CK). */}
-      <p className="mt-4 text-[12px] text-muted">{t("payNote")}</p>
+      {/* Строка «платите у продавца» стоит, только пока способ не назван: у оплаченной
+          онлайн записи она была бы неправдой (правило AI о подписи-лжи). */}
+      {payState === "none" ? <p className="mt-4 text-[12px] text-muted">{t("payNote")}</p> : null}
     </main>
   );
 }

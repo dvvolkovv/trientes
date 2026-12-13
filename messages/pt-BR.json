@@ -5331,8 +5331,8 @@
       "label": "Na etiqueta",
       "column": {
         "us": "EUA",
-        "eu": "EU",
-        "uk": "UK",
+        "eu": "UE",
+        "uk": "RU",
         "jp": "JP",
         "cn": "CN"
       },
@@ -5400,7 +5400,9 @@
         "aboveMax": "O serviço de pagamento aceita até {max} para esta loja.",
         "tooManyService": "Tentativas demais de pagamento. Aguarde alguns segundos.",
         "unavailable": "A loja não está aceitando pagamentos no momento.",
-        "linkMissing": "O serviço de pagamento não conhece o link desta loja."
+        "linkMissing": "O serviço de pagamento não conhece o link desta loja.",
+        "booking_not_found": "Esta reserva não existe mais",
+        "booking_not_payable": "Esta reserva não está aguardando um pagamento online"
       }
     },
     "order": {
@@ -6757,11 +6759,11 @@
     "sizeLabel": "Na etiqueta",
     "sizeMeasureCm": "Medida, cm",
     "sizeColumn": {
-      "us": "US",
-      "eu": "EU",
-      "uk": "UK",
-      "jp": "JP",
-      "cn": "CN"
+      "us": "EUA",
+      "eu": "UE",
+      "uk": "Reino Unido",
+      "jp": "Japão",
+      "cn": "China"
     },
     "addSizeRow": "Adicionar um tamanho",
     "removeSizeRow": "Remover este tamanho",
@@ -7498,6 +7500,7 @@
       "AD_DELETED": "Item do banner excluído",
       "SALE_RECORDED": "Venda registrada",
       "SALE_CANCELLED": "Recibo cancelado",
+      "CLASS_CASH_TAKEN": "Dinheiro retirado para reserva de aula",
       "REPORT_EXPORTED": "Relatório exportado",
       "API_KEY_CREATED": "Chave de API emitida",
       "API_KEY_REVOKED": "Chave de API revogada",
@@ -8544,6 +8547,7 @@
     "coinAmount": "Quantidade na moeda",
     "rate": "Taxa de câmbio por moeda",
     "coinStated": "A moeda, a cotação e o valor são os que você informa: a plataforma não vê o pagamento em si.",
+    "serviceConfirmed": "Pagamento confirmado pelo serviço de pagamento Trientes · fatura {invoice}",
     "note": "Observação",
     "discount": "Desconto",
     "total": "Total",
@@ -8650,6 +8654,7 @@
     "payTxHash": "Hash da transação",
     "rate": "a {rate} por moeda",
     "coinStated": "A moeda e a taxa de câmbio são informadas pelo vendedor: a plataforma não observou este pagamento.",
+    "serviceConfirmed": "Pagamento confirmado pelo serviço de pagamento Trientes · fatura {invoice}",
     "cashback": "Cashback nesta compra: {amount}",
     "cashbackPending": "Na taxa publicada pelo vendedor. O crédito começa na carteira da plataforma.",
     "outsidePlatform": "O pagamento ocorre fora da plataforma; o vendedor é responsável pela venda.",
@@ -9971,10 +9976,14 @@
         "cancelled": "O passe foi cancelado.",
         "too_soon": "Uma visita foi contabilizada há poucos minutos.",
         "wrong_product": "Este passe é para outra aula.",
-        "not_active": "O passe não está ativo."
+        "not_active": "O passe não está ativo.",
+        "pay_method_unavailable": "Este estúdio não aceita esse método de pagamento"
       },
       "withPass": "Usar meu passe ({pass})",
-      "shareName": "Mostrar meu nome para quem ministra a aula (em vez do meu @username)"
+      "shareName": "Mostrar meu nome para quem ministra a aula (em vez do meu @username)",
+      "payOnline": "Reservar e pagar {price}",
+      "payCash": "Reservar, pagar na entrada",
+      "cashOnlyHint": "Este estúdio ainda não aceita pagamento online — você paga na entrada"
     },
     "ticket": {
       "title": "Ingresso da aula",
@@ -10035,7 +10044,8 @@
       "reschedule": "Mover para outra aula",
       "rescheduleHint": "Escolha outra aula da mesma oferta. Seu ingresso continua o mesmo e uma visita do passe não é debitada duas vezes. Uma mudança por reserva.",
       "wasMoved": "Transferido de outra aula — uma reserva pode ser movida uma vez.",
-      "rescheduleTooLate": "Tarde demais para remarcar esta reserva: o período de cancelamento gratuito já passou. Você ainda pode cancelar ou comparecer conforme o agendado."
+      "rescheduleTooLate": "Tarde demais para remarcar esta reserva: o período de cancelamento gratuito já passou. Você ainda pode cancelar ou comparecer conforme o agendado.",
+      "payFailed": "O pagamento não foi concluído — sua vaga está reservada, tente pagar novamente"
     },
     "seatsAny": "Vagas não são limitadas",
     "live": {
@@ -10142,6 +10152,32 @@
         "unauth": "Faça login novamente.",
         "not_found": "Não conseguimos encontrar esta reserva.",
         "no_name": "Adicione um nome ao seu perfil primeiro."
+      }
+    },
+    "pay": {
+      "heading": "Pagamento",
+      "state": {
+        "awaiting_cash": "Pagar na entrada: {amount}. Sua vaga está reservada",
+        "awaiting_online": "Aguardando seu pagamento: {amount}",
+        "paid_cash": "Pago em dinheiro · {amount}",
+        "paid_online": "Pago online · {amount}",
+        "pass": "Coberto pelo seu passe"
+      },
+      "payNow": "Pagar agora",
+      "receipt": "Abrir recibo",
+      "takeCash": "Receber em dinheiro · {amount}",
+      "taking": "Registrando…",
+      "taken": "Dinheiro registrado · recibo nº {number}",
+      "error": {
+        "unauth": "Entre primeiro",
+        "forbidden": "Somente o instrutor da aula ou alguém com permissão de caixa pode receber o dinheiro",
+        "not_found": "Esta reserva não existe mais",
+        "already_paid": "Esta reserva já está paga",
+        "booking_cancelled": "Esta reserva foi cancelada — não há nada a pagar",
+        "slot_cancelled": "Esta aula foi cancelada — não há nada a pagar",
+        "not_cash": "Esta reserva não é paga em dinheiro: um pagamento online é confirmado pelo serviço de pagamento, um passe pela própria visita",
+        "price_not_public": "Esta oferta não tem preço público — combine antes",
+        "sale_failed": "Não foi possível registrar o recibo — verifique o preço da oferta"
       }
     }
   },
@@ -10318,6 +10354,16 @@
         "unanswered_limit": "Aguarde uma resposta antes de escrever novamente.",
         "reason_required": "Forneça um motivo.",
         "not_specialist": "Somente o professor pode fazer isso."
+      }
+    },
+    "pay": {
+      "summary": "Pago: {paid} · aguardando: {awaiting} · por passe: {pass}",
+      "staff": {
+        "awaiting_cash": "Aguardando pagamento em dinheiro na entrada · {amount}",
+        "awaiting_online": "Aguardando pagamento online · {amount}",
+        "paid_cash": "Pago em dinheiro · {amount}",
+        "paid_online": "Pago online · {amount}",
+        "pass": "Coberto por um passe"
       }
     }
   },

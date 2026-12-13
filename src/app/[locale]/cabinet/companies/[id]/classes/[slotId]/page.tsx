@@ -14,6 +14,8 @@ import { liveUrlOf } from "@/lib/classes/live";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { CancelSlot } from "@/components/classes/cancel-slot";
 import { MarkAttendance } from "@/components/classes/mark-attendance";
+import { AcceptCash } from "@/components/classes/accept-cash";
+import { cashAcceptAllowed, paymentState } from "@/lib/classes/payment";
 
 export const dynamic = "force-dynamic";
 
@@ -33,11 +35,21 @@ export default async function ClassSlotPage({
   const slot = await readSlotForCabinet(slotId);
   if (!slot || slot.companyId !== company.id) notFound();
   const canEdit = canEditSection(permissions, "classes");
+  /** Право кассы (CK): наличные принимает и носитель `sales`, и инструктор занятия. */
+  const canSell = canEditSection(permissions, "sales");
   // Своё ведёт назначенный инструктор без права вовсе; чужой слот ему не виден (BF).
   if (!slotManagedBy(slot, { userId, canEdit })) notFound();
   if (!pointScopeAllows(pointScope, slot.point?.id ?? null)) notFound();
 
   const when = formatSlotTime(slot, locale);
+  // Сводка оплат: считается по живым записям того же списка — у числа один автор.
+  const live = slot.bookings.filter((b) => b.status !== "CANCELLED");
+  const money = {
+    total: live.length,
+    paid: live.filter((b) => paymentState(b) === "paid_cash" || paymentState(b) === "paid_online").length,
+    awaiting: live.filter((b) => paymentState(b) === "awaiting_cash" || paymentState(b) === "awaiting_online").length,
+    pass: live.filter((b) => paymentState(b) === "pass").length,
+  };
   const now = new Date();
   const base = `/${locale}/cabinet/companies/${company.id}`;
   // Рабочий лист (слайс FL): сколько занятий человек уже посетил и что студия о нём
@@ -82,6 +94,14 @@ export default async function ClassSlotPage({
               ? t("seatsUnlimited", { booked: slot.bookedSeats })
               : t("seats", { booked: slot.bookedSeats, capacity: slot.capacity, left: seatsLeft(slot) ?? 0 })}
         </p>
+        {/* Сводка по деньгам (слайс FZ): администратор видит её **до** занятия, а не
+            узнаёт у двери. Числа считаются по тем же записям, что ниже, — второго
+            источника не заводим. */}
+        {money.total > 0 ? (
+          <p className="num mt-1 text-[13px]">
+            {t("pay.summary", { paid: money.paid, awaiting: money.awaiting, pass: money.pass })}
+          </p>
+        ) : null}
         {slot.cancelReason ? (
           <p className="mt-1 text-[13px] text-muted">{t("cancelSlot.reasonShown", { reason: slot.cancelReason })}</p>
         ) : null}
@@ -138,6 +158,28 @@ export default async function ClassSlotPage({
                   {visits > 0 ? t("visits", { count: visits }) : t("firstTime")}
                   {b.passVisit.length > 0 ? ` · ${t("byPass")}` : ""}
                 </p>
+                {/* Оплата (слайс FZ) — своей строкой у каждого: до слайса продавец узнавал
+                    о деньгах у двери, а не до занятия. */}
+                {paymentState(b) !== "none" ? (
+                  <p className="mt-1 text-[12.5px]">
+                    {t(`pay.staff.${paymentState(b)}`, {
+                      amount: b.payAmount === null ? "" : `${Number(b.payAmount)} ${b.payCurrency ?? ""}`,
+                    })}
+                  </p>
+                ) : null}
+                {/* «Принял наличные»: правило одно (`cashAcceptAllowed`) на экран и на
+                    действие — вторая копия в браузере разошлась бы с первой (BF). */}
+                {cashAcceptAllowed(b, { status: slot.status === "SCHEDULED" ? "SCHEDULED" : "CANCELLED" }, {
+                  canSell,
+                  managesSlot: slotManagedBy(slot, { userId, canEdit }),
+                }).ok ? (
+                  <div className="mt-2">
+                    <AcceptCash
+                      bookingId={b.id}
+                      amountLabel={b.payAmount === null ? "" : `${Number(b.payAmount)} ${b.payCurrency ?? ""}`}
+                    />
+                  </div>
+                ) : null}
                 {b.status === "CANCELLED" && b.lateCancel ? (
                   <p className="mt-1 text-[12.5px] text-muted">{t("lateCancel")}</p>
                 ) : null}

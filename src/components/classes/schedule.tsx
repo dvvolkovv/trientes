@@ -278,6 +278,8 @@ export async function ClassSchedule({
                       disabledReason={blocked}
                       passes={passOptions}
                       canShareName={canShareName}
+                      canPayOnline={slot.canPayOnline}
+                      priceLabel={`${slot.price} ${slot.currency}`}
                     />
                   )}
                 </div>

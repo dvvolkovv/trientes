@@ -78,7 +78,45 @@ export async function createShopOrder(input: {
   ownerKey: string;
   userId: string | null;
   ip: string | null;
+  /**
+   * Заказ ради записи на занятие (слайс FZ). Сумма берётся **снимком записи**, а не
+   * нынешней ценой предложения: человек собрался платить ту, что ему назвали при записи.
+   * Живой заказ у записи один (`classBookingId @unique`) — повторная попытка
+   * возвращает тот же заказ, а новый черновик счёта берётся к нему (правило `canRetry`).
+   */
+  forBooking?: { id: string; amount: string; currency: string } | null;
 }): Promise<CreateOutcome> {
+  if (input.forBooking) {
+    const existing = await prisma.shopOrder.findUnique({
+      where: { classBookingId: input.forBooking.id },
+      select: {
+        number: true,
+        linkId: true,
+        amount: true,
+        unit: true,
+        currency: true,
+        coinSymbol: true,
+        status: true,
+        product: { select: { name: true } },
+        company: { select: { displayName: true, legalName: true } },
+      },
+    });
+    if (existing) {
+      const unit = storedUnit(existing);
+      if (!unit) return { ok: false, reason: "unit_unsupported" };
+      return {
+        ok: true,
+        order: {
+          number: existing.number,
+          linkId: existing.linkId,
+          amount: money(existing.amount),
+          unit,
+          productName: existing.product.name,
+          companyName: existing.company.displayName ?? existing.company.legalName,
+        },
+      };
+    }
+  }
   const offer = await prisma.productOffer.findFirst({
     where: {
       productId: input.productId,
@@ -115,7 +153,8 @@ export async function createShopOrder(input: {
     return { ok: false, reason: "price_not_public" };
   }
 
-  const unit = offerUnit(offer.currency);
+  // Валюта — та, в которой назван платёж: у записи это снимок, иначе цена предложения.
+  const unit = offerUnit(input.forBooking?.currency ?? offer.currency);
   const shopUnit = linkUnit(link);
   if (!unit || !shopUnit || !sameUnit(unit, shopUnit)) return { ok: false, reason: "unit_unsupported" };
 
@@ -139,7 +178,8 @@ export async function createShopOrder(input: {
       productId: offer.product.id,
       offerId: offer.id,
       linkId: link.linkId,
-      amount: offer.price,
+      classBookingId: input.forBooking?.id ?? null,
+      amount: input.forBooking ? new Prisma.Decimal(input.forBooking.amount) : offer.price,
       unit: unit.kind === "usd" ? "usd" : unit.kind === "coin" ? "coin" : unit.currency,
       currency: unit.kind === "fiat" ? unit.currency : unit.kind === "usd" ? "USD" : null,
       coinSymbol: unit.kind === "coin" ? unit.symbol : null,
@@ -320,7 +360,15 @@ export async function readOrder(number: string, ownerKey: string | null): Promis
  * службы тоже не трогает статус, но штамп проверки ставится: проверка состоялась.
  */
 export async function refreshOrder(
-  order: { id: string; invoice: string | null; status: ShopOrderStatus; version: number | null },
+  order: {
+    id: string;
+    invoice: string | null;
+    status: ShopOrderStatus;
+    version: number | null;
+    /** Запись на занятие, ради которой заведён заказ (слайс FZ). */
+    classBookingId?: string | null;
+    createdByUserId?: string | null;
+  },
   opts: { wait?: boolean; fetchImpl?: typeof fetch } = {},
 ): Promise<{ status: ShopOrderStatus; changed: boolean; silent: boolean }> {
   if (!order.invoice) return { status: order.status, changed: false, silent: false };
@@ -347,14 +395,47 @@ export async function refreshOrder(
         : {}),
     },
   });
-  return { status: next ?? order.status, changed: Boolean(next && next !== order.status), silent: false };
+  const changed = Boolean(next && next !== order.status);
+  // Оплата записи на занятие (слайс FZ): чек рождается от подтверждения службы, а не от
+  // нажатия человека. Сбой записи чека статус заказа не роняет — он уже подтверждён
+  // службой, и переписывать её слово нашим сбоем нельзя (приём `ensureCase` в AN).
+  if (changed && next === "PAID" && order.classBookingId) {
+    try {
+      const { recordClassPayment } = await import("@/lib/classes/pay-write");
+      const coin = (read.facts.coinSymbol ?? "").trim().toUpperCase();
+      // Монету называет служба, а не продавец. Не назвала — способ «иное» с запиской:
+      // «карта» была бы нашей догадкой о том, чего мы не наблюдали.
+      await recordClassPayment({
+        bookingId: order.classBookingId,
+        method: "ONLINE",
+        payment: coin ? "CRYPTO" : "OTHER",
+        payCoin: coin || null,
+        actorUserId: null,
+        serviceInvoice: read.facts.invoice,
+        buyerUserId: order.createdByUserId ?? null,
+      });
+    } catch (e) {
+      console.error("class_payment_on_paid_failed", order.id, e);
+    }
+  }
+  return { status: next ?? order.status, changed, silent: false };
 }
 
 /** Заказы, которым пора спросить службу (прогон воркера). */
 export async function ordersToPoll(now: Date, take = 100) {
   const rows = await prisma.shopOrder.findMany({
     where: { invoice: { not: null }, status: { in: ["AWAITING_PAYMENT", "PROCESSING", "UNDERPAID"] } },
-    select: { id: true, invoice: true, status: true, version: true, createdAt: true, checkedAt: true, expiresAt: true },
+    select: {
+      id: true,
+      invoice: true,
+      status: true,
+      version: true,
+      createdAt: true,
+      checkedAt: true,
+      expiresAt: true,
+      classBookingId: true,
+      createdByUserId: true,
+    },
     orderBy: { checkedAt: { sort: "asc", nulls: "first" } },
     take,
   });

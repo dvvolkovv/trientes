@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { bookClassSlot } from "@/app/actions/classes";
+import { runPayFlow } from "@/components/product/pay-flow";
 import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
 
 /**
@@ -18,6 +19,11 @@ import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
  * кнопками, а не выпадающий список при одной — иначе непонятно, спишется ли посещение.
  * Посещение списывается **при записи**: место занято, и покрыть его обязан абонемент;
  * отмена записи его возвращает.
+ *
+ * Оплата (слайс FZ) — третья кнопка, и только когда предприятие **в самом деле** умеет
+ * её принять: живая ссылка приёма платежей и та же единица (CP, FU). Нет её — кнопки нет
+ * вовсе, а не погашена (правило BI), и остаётся запись с оплатой на входе. Способ —
+ * слово покупателя; факт платежа подтвердит тот, кто его наблюдал.
  */
 export function BookSlotButton({
   slotId,
@@ -25,12 +31,18 @@ export function BookSlotButton({
   disabledReason,
   passes = [],
   canShareName = false,
+  canPayOnline = false,
+  priceLabel = null,
 }: {
   slotId: string;
   locale: string;
   /** Правило одно (`bookingAllowed`), и считает его сервер: кнопка только показывает. */
   disabledReason?: string | null;
   passes?: { id: string; label: string }[];
+  /** Принимает ли предприятие онлайн-оплату этой позиции (слайс FZ). */
+  canPayOnline?: boolean;
+  /** Цена занятия словами — её же человек увидит на странице оплаты. */
+  priceLabel?: string | null;
   /**
    * Есть ли имя в профиле (слайс FL). Нет — галочки согласия нет вовсе: согласие
    * показать то, чего нет, ничего не даёт (правило BI).
@@ -38,6 +50,7 @@ export function BookSlotButton({
   canShareName?: boolean;
 }) {
   const t = useTranslations("classes");
+  const tPay = useTranslations("products.buyNow");
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [passId, setPassId] = useState(passes[0]?.id ?? "");
@@ -48,15 +61,37 @@ export function BookSlotButton({
     return <p className="text-[12px] text-muted">{t(`book.blocked.${disabledReason}`)}</p>;
   }
 
-  const book = (usePass: boolean) =>
+  const book = (mode: "cash" | "online" | "pass") =>
     start(async () => {
       setError(null);
-      const r = await bookClassSlot({ slotId, passId: usePass ? passId : null, shareName });
-      if (r.ok) {
+      const r = await bookClassSlot({
+        slotId,
+        passId: mode === "pass" ? passId : null,
+        shareName,
+        payMethod: mode === "pass" ? null : mode === "online" ? "ONLINE" : "CASH",
+      });
+      if (!r.ok) {
+        setError(r.reason);
+        return;
+      }
+      if (mode !== "online") {
         router.push(`/${locale}/ticket/${r.ticket}`);
         return;
       }
-      setError(r.reason);
+      // Место уже закреплено: дальше идёт оплата тем же путём, что «Купить» (FU). Счёт не
+      // взялся — запись остаётся, и человек видит её в кабинете со строкой «ждём оплату»,
+      // а не теряет место из-за молчания чужой службы.
+      const paid = await runPayFlow({ bookingId: r.bookingId });
+      if (!paid.ok) {
+        // Найдено живым прогоном: сказать об отказе прямо тут нельзя — запись уже
+        // прошла, сервер перерисовал строку, и вместо кнопок встало «вы записаны». То
+        // есть человек остался бы без единого слова о том, что платёж не прошёл
+        // (дефект класса BG). Ведём в кабинет: там место за ним, строка «ждём вашу
+        // оплату» и кнопка «Оплатить сейчас».
+        router.push(`/${locale}/cabinet/classes?pay=failed`);
+        return;
+      }
+      router.push(`/${locale}/order/${paid.number}?go=1`);
     });
 
   return (
@@ -74,9 +109,25 @@ export function BookSlotButton({
           <span>{t("book.shareName")}</span>
         </label>
       ) : null}
-      <button type="button" className={ADMIN_BUTTON} disabled={pending} onClick={() => book(false)}>
-        {pending ? t("book.sending") : t("book.action")}
-      </button>
+      {canPayOnline ? (
+        <>
+          <button type="button" className={ADMIN_BUTTON} disabled={pending} onClick={() => book("online")}>
+            {pending ? t("book.sending") : t("book.payOnline", { price: priceLabel ?? "" })}
+          </button>
+          <button type="button" className={ADMIN_BUTTON_SECONDARY} disabled={pending} onClick={() => book("cash")}>
+            {pending ? t("book.sending") : t("book.payCash")}
+          </button>
+        </>
+      ) : (
+        <>
+          <button type="button" className={ADMIN_BUTTON} disabled={pending} onClick={() => book("cash")}>
+            {pending ? t("book.sending") : t("book.action")}
+          </button>
+          {/* Онлайн-оплаты у этого продавца нет — и это сказано словами, а не умолчано:
+              молчание читалось бы как «платить не нужно» (правило BN). */}
+          <p className="text-[12px] text-muted">{t("book.cashOnlyHint")}</p>
+        </>
+      )}
 
       {passes.length > 0 ? (
         <div className="space-y-2">
@@ -97,14 +148,20 @@ export function BookSlotButton({
             type="button"
             className={ADMIN_BUTTON_SECONDARY}
             disabled={pending || !passId}
-            onClick={() => book(true)}
+            onClick={() => book("pass")}
           >
             {pending ? t("book.sending") : t("book.withPass", { pass: passes.find((p) => p.id === passId)?.label ?? "" })}
           </button>
         </div>
       ) : null}
 
-      {error ? <p className="text-[12px] text-down">{t(`book.error.${error}`)}</p> : null}
+      {/* Отказ пути оплаты показываем словами службы (её код), а не «не вышло»: человек
+          должен понимать, почему (правило BG). */}
+      {error ? (
+        <p className="text-[12px] text-down">
+          {error.startsWith("pay:") ? tPay(error.slice(4)) : t(`book.error.${error}`)}
+        </p>
+      ) : null}
     </div>
   );
 }

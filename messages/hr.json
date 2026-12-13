@@ -4329,7 +4329,7 @@
       },
       "reminder": {
         "subject": "Podsjetnik: {name} u {when}",
-        "body": "{company} · “{name}”\n{when}\n{place}",
+        "body": "{company} · „{name}“\n{when}\n{place}",
         "link": "Poveznica za prijenos: {url}",
         "linkSoon": "Poveznica za prijenos pojavljuje se u vašem profilu {min} min prije početka."
       },
@@ -5400,7 +5400,9 @@
         "aboveMax": "Platna usluga za ovu trgovinu prihvaća do {max}.",
         "tooManyService": "Previše pokušaja plaćanja. Pričekajte nekoliko sekundi.",
         "unavailable": "Trgovina trenutačno ne prima plaćanja.",
-        "linkMissing": "Platna usluga ne poznaje poveznicu ove trgovine."
+        "linkMissing": "Platna usluga ne poznaje poveznicu ove trgovine.",
+        "booking_not_found": "Ova rezervacija više ne postoji",
+        "booking_not_payable": "Ova rezervacija ne čeka online plaćanje"
       }
     },
     "order": {
@@ -7498,6 +7500,7 @@
       "AD_DELETED": "Stavka banera izbrisana",
       "SALE_RECORDED": "Prodaja zabilježena",
       "SALE_CANCELLED": "Račun poništen",
+      "CLASS_CASH_TAKEN": "Gotovina uzeta za rezervaciju sata",
       "REPORT_EXPORTED": "Izvješće izvezeno",
       "API_KEY_CREATED": "API ključ izdan",
       "API_KEY_REVOKED": "API ključ opozvan",
@@ -8544,6 +8547,7 @@
     "coinAmount": "Iznos u kovanici",
     "rate": "Tečaj po kovanici",
     "coinStated": "Kovanicu, tečaj i iznos navodite vi: platforma ne vidi samo plaćanje",
+    "serviceConfirmed": "Plaćanje je potvrđeno putem Trientes usluge plaćanja · račun {invoice}",
     "note": "Napomena",
     "discount": "Popust",
     "total": "Ukupno",
@@ -8650,6 +8654,7 @@
     "payTxHash": "Sažetak transakcije",
     "rate": "po {rate} za kovanicu",
     "coinStated": "Kovanicu i tečaj određuje prodavatelj: platforma nije nadzirala ovu uplatu.",
+    "serviceConfirmed": "Plaćanje je potvrđeno putem Trientes usluge plaćanja · račun {invoice}",
     "cashback": "Povrat novca na ovu kupnju: {amount}",
     "cashbackPending": "Po objavljenoj stopi prodavatelja. Pripisivanje započinje u novčaniku platforme.",
     "outsidePlatform": "Plaćanje se odvija izvan platforme; za prodaju je odgovoran prodavatelj.",
@@ -9971,10 +9976,14 @@
         "cancelled": "Propusnica je otkazana.",
         "too_soon": "Prije nekoliko minuta je zabilježen posjet.",
         "wrong_product": "Ova je propusnica za drugi sat.",
-        "not_active": "Propusnica nije aktivna."
+        "not_active": "Propusnica nije aktivna.",
+        "pay_method_unavailable": "Ovaj studio ne prihvaća taj način plaćanja"
       },
       "withPass": "Upotrijebiti moju propusnicu ({pass})",
-      "shareName": "Prikazati moje ime onome tko vodi sat (umjesto mog @username)"
+      "shareName": "Prikazati moje ime onome tko vodi sat (umjesto mog @username)",
+      "payOnline": "Rezervirati i platiti {price}",
+      "payCash": "Rezervirati, platiti na ulazu",
+      "cashOnlyHint": "Ovaj studio još ne prihvaća online plaćanje — platit ćete na ulazu"
     },
     "ticket": {
       "title": "Ulaznica za termin",
@@ -10035,7 +10044,8 @@
       "reschedule": "Premjestiti u drugi termin",
       "rescheduleHint": "Odaberite drugi termin unutar iste ponude. Vaša ulaznica ostaje ista, a posjet iz paketa ne troši se dvaput. Jedno premještanje po rezervaciji.",
       "wasMoved": "Premješteno iz drugog termina — rezervaciju je moguće premjestiti jednom.",
-      "rescheduleTooLate": "Prekasno je za premještanje ove rezervacije: rok za besplatno otkazivanje je prošao. I dalje možete otkazati ili doći kako je rezervirano"
+      "rescheduleTooLate": "Prekasno je za premještanje ove rezervacije: rok za besplatno otkazivanje je prošao. I dalje možete otkazati ili doći kako je rezervirano",
+      "payFailed": "Plaćanje nije prošlo — vaše je mjesto zadržano, pokušajte ponovno platiti"
     },
     "seatsAny": "Mjesta nisu ograničena",
     "live": {
@@ -10142,6 +10152,32 @@
         "unauth": "Prijavite se ponovno.",
         "not_found": "Nismo mogli pronaći ovu rezervaciju.",
         "no_name": "Najprije dodajte ime u svoj profil."
+      }
+    },
+    "pay": {
+      "heading": "Plaćanje",
+      "state": {
+        "awaiting_cash": "Platiti na ulazu: {amount}. Vaše mjesto je rezervirano.",
+        "awaiting_online": "Čekamo vašu uplatu: {amount}",
+        "paid_cash": "Plaćeno gotovinom · {amount}",
+        "paid_online": "Plaćeno online · {amount}",
+        "pass": "Pokiveno vašom članskom iskaznicom"
+      },
+      "payNow": "Platiti sada",
+      "receipt": "Otvoriti račun",
+      "takeCash": "Preuzeti gotovinu · {amount}",
+      "taking": "Evidentiranje…",
+      "taken": "Gotovina evidentirana · račun #{number}",
+      "error": {
+        "unauth": "Prijavite se prvo",
+        "forbidden": "Samo instruktor sata ili osoba s blagajničkim pravima može uzeti novac",
+        "not_found": "Ova rezervacija više ne postoji",
+        "already_paid": "Ova rezervacija je već plaćena",
+        "booking_cancelled": "Ova rezervacija je otkazana — nema ništa za platiti",
+        "slot_cancelled": "Ovaj sat je otkazan — nema ništa za platiti",
+        "not_cash": "Ova rezervacija nije plaćena gotovinom: online plaćanje potvrđuje platni servis, a propusnicu sama posjeta",
+        "price_not_public": "Ova ponuda nema javnu cijenu — prvo je dogovoriti",
+        "sale_failed": "Račun nije moguće zapisati — provjeriti cijenu ponude"
       }
     }
   },
@@ -10318,6 +10354,16 @@
         "unanswered_limit": "Pričekajte odgovor prije ponovnog pisanja.",
         "reason_required": "Navedite razlog.",
         "not_specialist": "To može učiniti samo nastavnik."
+      }
+    },
+    "pay": {
+      "summary": "Plaćeno: {paid} · na čekanju: {awaiting} · po prolazu: {pass}",
+      "staff": {
+        "awaiting_cash": "Čeka se gotovina na ulazu · {amount}",
+        "awaiting_online": "Čeka se online plaćanje · {amount}",
+        "paid_cash": "Plaćeno gotovinom · {amount}",
+        "paid_online": "Plaćeno online · {amount}",
+        "pass": "Pokrićeno propusnicom"
       }
     }
   },

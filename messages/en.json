@@ -5400,7 +5400,9 @@
         "aboveMax": "The payment service takes up to {max} for this shop.",
         "tooManyService": "Too many payment attempts. Wait a few seconds.",
         "unavailable": "The shop is not taking payments right now.",
-        "linkMissing": "The payment service does not know this shop's link."
+        "linkMissing": "The payment service does not know this shop's link.",
+        "booking_not_found": "This booking is gone",
+        "booking_not_payable": "This booking is not waiting for an online payment"
       }
     },
     "order": {
@@ -7498,6 +7500,7 @@
       "AD_DELETED": "Banner item deleted",
       "SALE_RECORDED": "Sale recorded",
       "SALE_CANCELLED": "Receipt cancelled",
+      "CLASS_CASH_TAKEN": "Cash taken for a class booking",
       "REPORT_EXPORTED": "Report exported",
       "API_KEY_CREATED": "API key issued",
       "API_KEY_REVOKED": "API key revoked",
@@ -8544,6 +8547,7 @@
     "coinAmount": "Amount in coin",
     "rate": "Exchange rate per coin",
     "coinStated": "The coin, rate and amount are what you state: the platform does not see the payment itself.",
+    "serviceConfirmed": "Payment confirmed by the Trientes payment service · invoice {invoice}",
     "note": "Note",
     "discount": "Discount",
     "total": "Total",
@@ -8650,6 +8654,7 @@
     "payTxHash": "Transaction hash",
     "rate": "at {rate} per coin",
     "coinStated": "The coin and the exchange rate are stated by the seller: the platform did not observe this payment.",
+    "serviceConfirmed": "Payment confirmed by the Trientes payment service · invoice {invoice}",
     "cashback": "Cashback on this purchase: {amount}",
     "cashbackPending": "At the seller's published rate. Crediting starts with the platform wallet.",
     "outsidePlatform": "Payment happens outside the platform; the seller is responsible for the sale.",
@@ -9971,10 +9976,14 @@
         "cancelled": "The pass was cancelled.",
         "too_soon": "A visit was counted a few minutes ago.",
         "wrong_product": "This pass is for another class.",
-        "not_active": "The pass is not active."
+        "not_active": "The pass is not active.",
+        "pay_method_unavailable": "This studio does not take that payment method"
       },
       "withPass": "Use my pass ({pass})",
-      "shareName": "Show my name to whoever runs the class (instead of my @username)"
+      "shareName": "Show my name to whoever runs the class (instead of my @username)",
+      "payOnline": "Book and pay {price}",
+      "payCash": "Book, pay at the door",
+      "cashOnlyHint": "This studio does not take online payment yet — you pay at the door."
     },
     "ticket": {
       "title": "Class ticket",
@@ -10035,7 +10044,8 @@
       "reschedule": "Move to another class",
       "rescheduleHint": "Pick another class of the same offer. Your ticket stays the same, and a pass visit is not spent twice. One move per booking.",
       "wasMoved": "Moved from another class — a booking can be moved once.",
-      "rescheduleTooLate": "Too late to move this booking: free cancellation has passed. You can still cancel, or come as booked."
+      "rescheduleTooLate": "Too late to move this booking: free cancellation has passed. You can still cancel, or come as booked.",
+      "payFailed": "The payment did not go through — your place is held, try paying again."
     },
     "seatsAny": "Places are not limited",
     "live": {
@@ -10142,6 +10152,32 @@
         "unauth": "Please sign in again.",
         "not_found": "We could not find this booking.",
         "no_name": "Add a name to your profile first."
+      }
+    },
+    "pay": {
+      "heading": "Payment",
+      "state": {
+        "awaiting_cash": "Pay at the door: {amount}. Your place is held.",
+        "awaiting_online": "Waiting for your payment: {amount}",
+        "paid_cash": "Paid in cash · {amount}",
+        "paid_online": "Paid online · {amount}",
+        "pass": "Covered by your pass"
+      },
+      "payNow": "Pay now",
+      "receipt": "Open receipt",
+      "takeCash": "Take cash · {amount}",
+      "taking": "Recording…",
+      "taken": "Cash recorded · receipt #{number}",
+      "error": {
+        "unauth": "Sign in first",
+        "forbidden": "Only the class instructor or someone with till rights can take the money",
+        "not_found": "This booking is gone",
+        "already_paid": "This booking is already paid",
+        "booking_cancelled": "This booking was cancelled — there is nothing to pay",
+        "slot_cancelled": "This class was cancelled — there is nothing to pay",
+        "not_cash": "This booking is not paid in cash: an online payment is confirmed by the payment service, a pass by the visit itself",
+        "price_not_public": "This offer has no public price — agree it first",
+        "sale_failed": "The receipt could not be written — check the offer price"
       }
     }
   },
@@ -10318,6 +10354,16 @@
         "unanswered_limit": "Wait for a reply before writing again.",
         "reason_required": "Give a reason.",
         "not_specialist": "Only the teacher can do that."
+      }
+    },
+    "pay": {
+      "summary": "Paid: {paid} · waiting: {awaiting} · by pass: {pass}",
+      "staff": {
+        "awaiting_cash": "Waiting for cash at the door · {amount}",
+        "awaiting_online": "Waiting for an online payment · {amount}",
+        "paid_cash": "Paid in cash · {amount}",
+        "paid_online": "Paid online · {amount}",
+        "pass": "Covered by a pass"
       }
     }
   },

@@ -5400,7 +5400,9 @@
         "aboveMax": "Platobná služba pre tento obchod akceptuje najviac {max}.",
         "tooManyService": "Príliš veľa pokusov o platbu. Počkajte pár sekúnd.",
         "unavailable": "Obchod momentálne neprijíma platby.",
-        "linkMissing": "Platobná služba nepozná odkaz tohto obchodu."
+        "linkMissing": "Platobná služba nepozná odkaz tohto obchodu.",
+        "booking_not_found": "Táto rezervácia už neexistuje",
+        "booking_not_payable": "Táto rezervácia nečaká na online platbu"
       }
     },
     "order": {
@@ -7498,6 +7500,7 @@
       "AD_DELETED": "Položka banneru odstránená",
       "SALE_RECORDED": "Predaj zaznamenaný",
       "SALE_CANCELLED": "Účtenka zrušená",
+      "CLASS_CASH_TAKEN": "Hotovosť prijatá pri rezervácii hodiny",
       "REPORT_EXPORTED": "Prehľad exportovaný",
       "API_KEY_CREATED": "API kľúč vydaný",
       "API_KEY_REVOKED": "API kľúč zrušený",
@@ -8544,6 +8547,7 @@
     "coinAmount": "Suma v minci",
     "rate": "Výmenný kurz za mincu",
     "coinStated": "Mincu, kurz aj sumu určujete vy: platforma samotnú platbu nevidí.",
+    "serviceConfirmed": "Platba potvrdená platobnou službou Trientes · faktúra {invoice}",
     "note": "Poznámka",
     "discount": "Zľava",
     "total": "Spolu",
@@ -8650,6 +8654,7 @@
     "payTxHash": "Haš transakcie",
     "rate": "pri kurze {rate} za mincu",
     "coinStated": "Minca a výmenný kurz sú uvedené predajcom: platforma túto platbu nezaznamenala.",
+    "serviceConfirmed": "Platba potvrdená platobnou službou Trientes · faktúra {invoice}",
     "cashback": "Cashback za tento nákup: {amount}",
     "cashbackPending": "Podľa kurzu uverejneného predajcom. Pripisovanie sa začne s peňaženkou platformy.",
     "outsidePlatform": "Platba prebieha mimo platformy; za predaj zodpovedá predajca.",
@@ -9971,10 +9976,14 @@
         "cancelled": "Permanentka bola zrušená.",
         "too_soon": "Pred niekoľkými minútami bola započítaná návšteva.",
         "wrong_product": "Táto permanentka je pre iný kurz.",
-        "not_active": "Permanentka nie je aktívna."
+        "not_active": "Permanentka nie je aktívna.",
+        "pay_method_unavailable": "Toto štúdio túto platobnú metódu neprijíma"
       },
       "withPass": "Použiť moju permanentku ({pass})",
-      "shareName": "Zobraziť moje meno tomu, kto vedie hodinu (namiesto môjho @username)"
+      "shareName": "Zobraziť moje meno tomu, kto vedie hodinu (namiesto môjho @username)",
+      "payOnline": "Rezervovať a zaplatiť {price}",
+      "payCash": "Rezervovať, zaplatiť pri vstupe",
+      "cashOnlyHint": "Toto štúdio zatiaľ neponúka online platbu — zaplatíte pri vstupe."
     },
     "ticket": {
       "title": "Lístok na hodinu",
@@ -10035,7 +10044,8 @@
       "reschedule": "Presunúť na inú hodinu",
       "rescheduleHint": "Vyberte si inú hodinu z tej istej ponuky. Váš lístok zostáva rovnaký a návšteva z permanentky sa neodpočíta dvakrát. Jeden presun na rezerváciu.",
       "wasMoved": "Presunuté z inej hodiny — rezerváciu možno presunúť raz.",
-      "rescheduleTooLate": "Príliš neskoro na presun tejto rezervácie: lehota na bezplatné zrušenie už uplynula. Stále ju môžete zrušiť alebo prísť podľa rezervácie."
+      "rescheduleTooLate": "Príliš neskoro na presun tejto rezervácie: lehota na bezplatné zrušenie už uplynula. Stále ju môžete zrušiť alebo prísť podľa rezervácie.",
+      "payFailed": "Platba neprešla — vaše miesto je rezervované, skúste zaplatiť znova"
     },
     "seatsAny": "Miesta nie sú obmedzené",
     "live": {
@@ -10142,6 +10152,32 @@
         "unauth": "Prihláste sa znova.",
         "not_found": "Túto rezerváciu sa nám nepodarilo nájsť.",
         "no_name": "Najprv pridajte do svojho profilu meno."
+      }
+    },
+    "pay": {
+      "heading": "Platba",
+      "state": {
+        "awaiting_cash": "Zaplaťte pri vstupe: {amount}. Vaše miesto je rezervované.",
+        "awaiting_online": "Čakáme na vašu platbu: {amount}",
+        "paid_cash": "Zaplatené v hotovosti · {amount}",
+        "paid_online": "Zaplatené online · {amount}",
+        "pass": "Uhradené cez permanentku"
+      },
+      "payNow": "Zaplaťte teraz",
+      "receipt": "Otvoriť účtenku",
+      "takeCash": "Prijať hotovosť · {amount}",
+      "taking": "Zaznamenávam…",
+      "taken": "Hotovosť zaznamenaná · účtenka #{number}",
+      "error": {
+        "unauth": "Najprv sa prihláste",
+        "forbidden": "Peniaze môže prevziať iba inštruktor hodiny alebo osoba s právom na pokladňu",
+        "not_found": "Táto rezervácia už neexistuje",
+        "already_paid": "Táto rezervácia je už zaplatená",
+        "booking_cancelled": "Táto rezervácia bola zrušená — nie je čo platiť",
+        "slot_cancelled": "Táto hodina bola zrušená — nie je čo platiť",
+        "not_cash": "Táto rezervácia nie je platená v hotovosti: online platba sa potvrdzuje platobnou službou, vstup samotnou návštevou",
+        "price_not_public": "Táto ponuka nemá verejnú cenu — najprv sa na nej dohodnite",
+        "sale_failed": "Účtenku sa nepodarilo vystaviť — skontrolujte cenu ponuky"
       }
     }
   },
@@ -10318,6 +10354,16 @@
         "unanswered_limit": "Pred ďalším písaním počkajte na odpoveď.",
         "reason_required": "Uveďte dôvod.",
         "not_specialist": "To môže urobiť len učiteľ."
+      }
+    },
+    "pay": {
+      "summary": "Zaplatené: {paid} · čaká sa: {awaiting} · permanentkou: {pass}",
+      "staff": {
+        "awaiting_cash": "Čaká sa na platbu v hotovosti pri vstupe · {amount}",
+        "awaiting_online": "Čaká sa na online platbu · {amount}",
+        "paid_cash": "Zaplatené v hotovosti · {amount}",
+        "paid_online": "Zaplatené online · {amount}",
+        "pass": "Uhradené permanentkou"
       }
     }
   },

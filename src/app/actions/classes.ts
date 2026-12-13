@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
+import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { getViewerCompanyById, canEditSection } from "@/lib/business";
 import { pointScopeAllows } from "@/lib/company-team/permissions";
@@ -29,6 +30,7 @@ import { rescheduleAllowed, rescheduleTargetAllowed, type RescheduleReason } fro
 import { generateTicketToken, hashTicketToken, ticketUrl } from "@/lib/classes/ticket";
 import { nameShareable, validateStudentNote, type StudentNoteReason } from "@/lib/classes/roster";
 import { validateLive } from "@/lib/classes/live";
+import { cashAcceptAllowed, isClassPayMethod, payMethodsFor, type ClassPayMethodValue } from "@/lib/classes/payment";
 import { AUTO_REVERT_REASONS, markAllowed, type MarkReason } from "@/lib/passes/rules";
 import { pickLocale } from "@/lib/locales";
 import {
@@ -402,9 +404,24 @@ export async function bookClassSlot(input: {
    * умолчание — нет. Отзывается всегда, своим переключателем у записи в кабинете.
    */
   shareName?: boolean;
+  /**
+   * Как человек собирается платить (слайс FZ): наличными на входе или онлайн. Способ —
+   * его слово, а не наш вывод; факт платежа подтвердит тот, кто его наблюдал. Пусто —
+   * способ не назван, и денег никто не ждёт (старые записи и бесплатные занятия).
+   */
+  payMethod?: string | null;
 }): Promise<
-  | { ok: true; ticket: string; passLeft?: number | null }
-  | Fail<"slot_cancelled" | "slot_started" | "slot_full" | "already_booked" | "too_many" | MarkReason | "pass_not_found">
+  | { ok: true; ticket: string; passLeft?: number | null; bookingId: string; payMethod: ClassPayMethodValue | null }
+  | Fail<
+      | "slot_cancelled"
+      | "slot_started"
+      | "slot_full"
+      | "already_booked"
+      | "too_many"
+      | MarkReason
+      | "pass_not_found"
+      | "pay_method_unavailable"
+    >
 > {
   const userId = await viewer();
   if (!userId) return { ok: false, reason: "unauth" };
@@ -426,7 +443,19 @@ export async function bookClassSlot(input: {
           accessRevokedAt: true,
           exportHoldAt: true,
           licenseHoldAt: true,
-          company: { select: { status: true, suspendedAt: true, deletedAt: true } },
+          // Цена и режим — для снимка оплаты (слайс FZ): человек платит ту цену, что ему
+          // назвали при записи, а не ту, что продавец поставит завтра.
+          price: true,
+          currency: true,
+          priceMode: true,
+          company: {
+            select: {
+              status: true,
+              suspendedAt: true,
+              deletedAt: true,
+              payLink: { select: { linkId: true, unit: true, coinSymbol: true, hiddenAt: true } },
+            },
+          },
           product: { select: { publishedAt: true, suspendedAt: true, deletedAt: true, mergedIntoId: true, slug: true } },
         },
       },
@@ -491,8 +520,36 @@ export async function bookClassSlot(input: {
     if (!okPass.ok) return { ok: false, reason: okPass.reason };
   }
 
+  // Способ оплаты (слайс FZ). Абонемент называет себя сам: записался по нему — значит
+  // место покрыто посещением, и просить второй ответ незачем (правило BI).
+  const priced =
+    slot.offer.priceMode === "NEGOTIABLE" || slot.offer.priceMode === "ON_REQUEST"
+      ? null
+      : { amount: Number(slot.offer.price), currency: slot.offer.currency };
+  const offered = payMethodsFor({
+    price: priced,
+    payLink: slot.offer.company.payLink,
+    hasPass: Boolean(pass),
+  });
+  let payMethod: ClassPayMethodValue | null = null;
+  if (pass) {
+    payMethod = "PASS";
+  } else if (input.payMethod) {
+    const raw = input.payMethod;
+    if (!isClassPayMethod(raw) || raw === "PASS") return { ok: false, reason: "pay_method_unavailable" };
+    // Способ, которого предприятие не предлагает, не принимаем вслух: онлайн без живой
+    // ссылки приёма платежей вёл бы человека на страницу, которой нет (правило BI).
+    if ((raw === "CASH" && !offered.cash) || (raw === "ONLINE" && !offered.online)) {
+      return { ok: false, reason: "pay_method_unavailable" };
+    }
+    payMethod = raw;
+  }
+  // Снимок цены — только у денежных способов: у абонемента денег не было вовсе.
+  const payAmount = payMethod === "CASH" || payMethod === "ONLINE" ? priced : null;
+
   const token = generateTicketToken();
   let passLeft: number | null | undefined;
+  let bookingIdOut = "";
   try {
     await prisma.$transaction(async (tx) => {
       const updated = await tx.classSlot.update({
@@ -520,6 +577,14 @@ export async function bookClassSlot(input: {
             // Согласие на имя — ответ этой записи: повторная запись после отмены
             // спрашивает его заново, а не наследует прошлый выбор молча.
             nameSharedAt: input.shareName ? new Date() : null,
+            // Оплата прежней, снятой записи к новой не относится: место занято заново,
+            // и способ человек называет заново (слайс FZ).
+            payMethod,
+            payAmount: payAmount ? new Prisma.Decimal(payAmount.amount.toFixed(2)) : null,
+            payCurrency: payAmount?.currency ?? null,
+            paidAt: null,
+            paidById: null,
+            saleId: null,
           },
           select: { id: true },
         });
@@ -531,6 +596,9 @@ export async function bookClassSlot(input: {
             userId,
             ticketHash: hashTicketToken(token),
             nameSharedAt: input.shareName ? new Date() : null,
+            payMethod,
+            payAmount: payAmount ? new Prisma.Decimal(payAmount.amount.toFixed(2)) : null,
+            payCurrency: payAmount?.currency ?? null,
           },
           select: { id: true },
         });
@@ -567,6 +635,7 @@ export async function bookClassSlot(input: {
         });
         passLeft = after.totalVisits === null ? null : Math.max(0, after.totalVisits - after.usedVisits);
       }
+      bookingIdOut = bookingId;
     });
   } catch (e) {
     if (e instanceof Error && e.message === "slot_full") return { ok: false, reason: "slot_full" };
@@ -577,7 +646,7 @@ export async function bookClassSlot(input: {
   revalidatePath(`/product/${slot.offer.product.slug}`);
   revalidatePath("/cabinet/classes");
   if (pass) revalidatePath("/cabinet/passes");
-  return { ok: true, ticket: token, passLeft };
+  return { ok: true, ticket: token, passLeft, bookingId: bookingIdOut, payMethod };
 }
 
 /** Снять свою запись — до начала занятия. Освободившееся место возвращается в слот. */
@@ -1369,4 +1438,86 @@ export async function clearStudentNote(input: {
   });
   revalidatePath(`/cabinet/companies/${slot.companyId}/classes/${slot.id}`);
   return { ok: true };
+}
+
+/**
+ * Принять наличные по записи (слайс FZ).
+ *
+ * Вправе носитель права `sales` **или назначенный инструктор занятия**: он стоит у двери
+ * и уже отмечает приход (FL), а требовать для денег второго человека значит, что деньги
+ * не примет никто. Дверь узкая по построению: только эта запись и только её сумма —
+ * свободной кассы инструктор не получает.
+ *
+ * Чек пишет касса (CK) тем же ядром, что нажатие кассира: строки идут в ту же отчётность
+ * (CL), тот же API (EM) и те же события (CO).
+ */
+export async function acceptClassCash(input: {
+  bookingId: string;
+}): Promise<
+  | { ok: true; number: number; amount: number; currency: string }
+  | Fail<"already_paid" | "booking_cancelled" | "slot_cancelled" | "not_cash" | "price_not_public" | "sale_failed">
+> {
+  const userId = await viewer();
+  if (!userId) return { ok: false, reason: "unauth" };
+
+  const booking = await prisma.classBooking.findUnique({
+    where: { id: input.bookingId },
+    select: {
+      id: true,
+      status: true,
+      payMethod: true,
+      paidAt: true,
+      slot: { select: { id: true, status: true, companyId: true, pointId: true, instructorUserId: true } },
+    },
+  });
+  if (!booking) return { ok: false, reason: "not_found" };
+
+  const { company, permissions, pointScope } = await getViewerCompanyById(booking.slot.companyId);
+  if (!company || company.suspendedAt || company.deletedAt) return { ok: false, reason: "not_found" };
+  if (!pointScopeAllows(pointScope, booking.slot.pointId)) return { ok: false, reason: "forbidden" };
+
+  const allowed = cashAcceptAllowed(
+    { status: booking.status, payMethod: booking.payMethod, paidAt: booking.paidAt },
+    { status: booking.slot.status === "SCHEDULED" ? "SCHEDULED" : "CANCELLED" },
+    {
+      canSell: canEditSection(permissions, "sales"),
+      managesSlot: slotManagedBy(booking.slot, { userId, canEdit: canEditSection(permissions, "classes") }),
+    },
+  );
+  if (!allowed.ok) {
+    return { ok: false, reason: allowed.reason === "forbidden" ? "forbidden" : allowed.reason };
+  }
+
+  const { recordClassPayment } = await import("@/lib/classes/pay-write");
+  const paid = await recordClassPayment({
+    bookingId: booking.id,
+    method: "CASH",
+    payment: "CASH",
+    actorUserId: userId,
+    // Покупатель известен: он вошёл, чтобы записаться, — чек появляется в его кабинете
+    // сам, и письма с чеком не нужно (решение 8 спеки).
+    buyerUserId: await bookingOwner(booking.id),
+  });
+  if (!paid.ok) {
+    if (paid.reason === "not_found" || paid.reason === "offer_missing") return { ok: false, reason: "not_found" };
+    return { ok: false, reason: paid.reason };
+  }
+
+  await logCompanyAction({
+    companyId: booking.slot.companyId,
+    actorUserId: userId,
+    action: "CLASS_CASH_TAKEN",
+    subject: `#${paid.number}`,
+    meta: { amount: paid.amount, currency: paid.currency, bookingId: booking.id },
+  });
+
+  revalidatePath(`/cabinet/companies/${booking.slot.companyId}/classes/${booking.slot.id}`);
+  revalidatePath("/cabinet/classes");
+  return { ok: true, number: paid.number, amount: paid.amount, currency: paid.currency };
+}
+
+/** Кому принадлежит запись: чек привязывается к покупателю сразу (решение 8 спеки FZ). */
+async function bookingOwner(bookingId: string): Promise<string | null> {
+  const row = await prisma.classBooking.findUnique({ where: { id: bookingId }, select: { userId: true } });
+  return row?.userId ?? null;
 }

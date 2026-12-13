@@ -395,6 +395,8 @@ export type Receipt = {
   payAddress: string | null;
   payTxHash: string | null;
   payNote: string | null;
+  /** Счёт службы оплаты, подтвердившей платёж (слайс FZ). */
+  serviceInvoice: string | null;
   status: "COMPLETED" | "CANCELLED";
   cancelledAt: Date | null;
   cancelReason: string | null;
@@ -429,6 +431,7 @@ const RECEIPT_SELECT = {
   payAddress: true,
   payTxHash: true,
   payNote: true,
+  serviceInvoice: true,
   status: true,
   cancelledAt: true,
   cancelReason: true,
@@ -475,6 +478,7 @@ type Row = {
   payAddress: string | null;
   payTxHash: string | null;
   payNote: string | null;
+  serviceInvoice: string | null;
   status: "COMPLETED" | "CANCELLED";
   cancelledAt: Date | null;
   cancelReason: string | null;
@@ -535,6 +539,7 @@ function shape(row: Row): Receipt {
     payAddress: row.payAddress,
     payTxHash: row.payTxHash,
     payNote: row.payNote,
+    serviceInvoice: row.serviceInvoice,
     status: row.status,
     cancelledAt: row.cancelledAt,
     cancelReason: row.cancelReason,

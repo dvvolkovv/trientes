@@ -4329,7 +4329,7 @@
       },
       "reminder": {
         "subject": "Recordatorio: {name} a {when}",
-        "body": "{company} · “{name}”\n{when}\n{place}",
+        "body": "{company} · «{name}»\n{when}\n{place}",
         "link": "Enlace de la transmisión: {url}",
         "linkSoon": "El enlace de la transmisión aparece en tu panel {min} min antes del inicio"
       },
@@ -5400,7 +5400,9 @@
         "aboveMax": "El servicio de pago acepta hasta {max} para esta tienda.",
         "tooManyService": "Demasiados intentos de pago. Espera unos segundos.",
         "unavailable": "La tienda no está aceptando pagos ahora mismo.",
-        "linkMissing": "El servicio de pago no conoce el enlace de esta tienda."
+        "linkMissing": "El servicio de pago no conoce el enlace de esta tienda.",
+        "booking_not_found": "Esta reserva ya no existe",
+        "booking_not_payable": "Esta reserva no está esperando un pago en línea"
       }
     },
     "order": {
@@ -7498,6 +7500,7 @@
       "AD_DELETED": "Elemento del banner eliminado",
       "SALE_RECORDED": "Venta registrada",
       "SALE_CANCELLED": "Recibo anulado",
+      "CLASS_CASH_TAKEN": "Efectivo cobrado por una reserva de clase",
       "REPORT_EXPORTED": "Informe exportado",
       "API_KEY_CREATED": "Clave API emitida",
       "API_KEY_REVOKED": "Clave API revocada",
@@ -8544,6 +8547,7 @@
     "coinAmount": "Importe en moneda",
     "rate": "Tipo de cambio por moneda",
     "coinStated": "La moneda, el precio y el importe son los que indiques: la plataforma no ve el pago en sí.",
+    "serviceConfirmed": "Pago confirmado por el servicio de pago de Trientes · factura {invoice}",
     "note": "Nota",
     "discount": "Descuento",
     "total": "Total",
@@ -8650,6 +8654,7 @@
     "payTxHash": "Hash de la transacción",
     "rate": "a {rate} por moneda",
     "coinStated": "La moneda y el tipo de cambio los indica el vendedor: la plataforma no observó este pago.",
+    "serviceConfirmed": "Pago confirmado por el servicio de pago de Trientes · factura {invoice}",
     "cashback": "Cashback en esta compra: {amount}",
     "cashbackPending": "A la tasa publicada por el vendedor. La acreditación comienza con el monedero de la plataforma.",
     "outsidePlatform": "El pago se realiza fuera de la plataforma; el vendedor es responsable de la venta.",
@@ -9971,10 +9976,14 @@
         "cancelled": "El pase fue cancelado.",
         "too_soon": "Se contó una visita hace unos minutos.",
         "wrong_product": "Este pase es para otra clase.",
-        "not_active": "El pase no está activo."
+        "not_active": "El pase no está activo.",
+        "pay_method_unavailable": "Este estudio no acepta ese método de pago"
       },
       "withPass": "Usar mi pase ({pass})",
-      "shareName": "Mostrar mi nombre a quien dirige la clase (en lugar de mi @username)"
+      "shareName": "Mostrar mi nombre a quien dirige la clase (en lugar de mi @username)",
+      "payOnline": "Reservar y pagar {price}",
+      "payCash": "Reservar, pagar en la puerta",
+      "cashOnlyHint": "Este estudio todavía no acepta pagos en línea — pagas en la puerta"
     },
     "ticket": {
       "title": "Ticket de clase",
@@ -10035,7 +10044,8 @@
       "reschedule": "Cambiar a otra clase",
       "rescheduleHint": "Elige otra clase de la misma oferta. Tu entrada se mantiene y una visita del pase no se consume dos veces. Un cambio por reserva.",
       "wasMoved": "Movida desde otra clase — una reserva puede moverse una vez.",
-      "rescheduleTooLate": "Demasiado tarde para mover esta reserva: el periodo de cancelación gratuita ya pasó. Aún puedes cancelarla o asistir según lo reservado."
+      "rescheduleTooLate": "Demasiado tarde para mover esta reserva: el periodo de cancelación gratuita ya pasó. Aún puedes cancelarla o asistir según lo reservado.",
+      "payFailed": "El pago no se realizó: tu lugar está reservado, intenta pagar de nuevo"
     },
     "seatsAny": "Las plazas no están limitadas",
     "live": {
@@ -10142,6 +10152,32 @@
         "unauth": "Vuelve a iniciar sesión.",
         "not_found": "No pudimos encontrar esta reserva.",
         "no_name": "Primero agrega un nombre a tu perfil."
+      }
+    },
+    "pay": {
+      "heading": "Pago",
+      "state": {
+        "awaiting_cash": "Paga en la puerta: {amount}. Tu plaza está reservada",
+        "awaiting_online": "Esperando tu pago: {amount}",
+        "paid_cash": "Pagado en efectivo · {amount}",
+        "paid_online": "Pagado en línea · {amount}",
+        "pass": "Cubierto por tu pase"
+      },
+      "payNow": "Pagar ahora",
+      "receipt": "Abrir recibo",
+      "takeCash": "Cobrar en efectivo · {amount}",
+      "taking": "Registrando…",
+      "taken": "Efectivo registrado · recibo #{number}",
+      "error": {
+        "unauth": "Inicia sesión primero",
+        "forbidden": "Solo el instructor de la clase o alguien con permisos de caja puede cobrar el dinero",
+        "not_found": "Esta reserva ya no existe",
+        "already_paid": "Esta reserva ya está pagada",
+        "booking_cancelled": "Esta reserva fue cancelada — no hay nada que pagar",
+        "slot_cancelled": "Esta clase fue cancelada — no hay nada que pagar",
+        "not_cash": "Esta reserva no se paga en efectivo: un pago en línea se confirma por el servicio de pago, un pase por la propia visita",
+        "price_not_public": "Esta oferta no tiene un precio público — acúerda el precio primero",
+        "sale_failed": "No se pudo emitir el recibo — revisa el precio de la oferta"
       }
     }
   },
@@ -10318,6 +10354,16 @@
         "unanswered_limit": "Espera una respuesta antes de volver a escribir.",
         "reason_required": "Indica un motivo.",
         "not_specialist": "Solo el profesor puede hacer eso."
+      }
+    },
+    "pay": {
+      "summary": "Pagado: {paid} · en espera: {awaiting} · por pase: {pass}",
+      "staff": {
+        "awaiting_cash": "Esperando efectivo en la puerta · {amount}",
+        "awaiting_online": "Esperando un pago en línea · {amount}",
+        "paid_cash": "Pagado en efectivo · {amount}",
+        "paid_online": "Pagado en línea · {amount}",
+        "pass": "Cubierto por un pase"
       }
     }
   },

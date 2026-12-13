@@ -14,6 +14,8 @@ import { WaitlistEntryActions } from "@/components/classes/waitlist-entry";
 import { MessageStoreButton } from "@/components/customer-messages/message-store-button";
 import { WriteInstructor } from "@/components/classes/write-instructor";
 import { ShareName } from "@/components/classes/share-name";
+import { PayBooking } from "@/components/classes/pay-booking";
+import { paymentState } from "@/lib/classes/payment";
 import { nameShareable } from "@/lib/classes/roster";
 import { instructorChatAllowed } from "@/lib/classes/instructor-chat";
 import { CARD_ACTION } from "@/lib/company-card-ui";
@@ -26,8 +28,17 @@ export const dynamic = "force-dynamic";
  * «Мои занятия» — записи человека (слайс DI). Прошедшие видны тоже: это его история, а
  * не очередь дел. Билет выдаётся нажатием: в базе от него только sha256 (правило CK).
  */
-export default async function MyClassesPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function MyClassesPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams?: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const { locale } = await params;
+  // Сюда ведёт неудачный путь оплаты при записи (слайс FZ): место за человеком, а слова
+  // об отказе он на прежней странице уже не увидел бы — её перерисовал сервер.
+  const payFailed = (await searchParams)?.pay === "failed";
   setRequestLocale(locale);
   const user = await requireCabinetUser(locale);
   const t = await getTranslations("classes");
@@ -64,6 +75,13 @@ export default async function MyClassesPage({ params }: { params: Promise<{ loca
   // Есть ли что показывать преподавателю по согласию (слайс FL): имя читается из своего
   // же профиля — нет его, и переключателя нет вовсе (правило BI).
   const hasName = nameShareable(user);
+
+  // Состояние оплаты считает одно правило на кабинет, билет и рабочий лист студии.
+  const payState = (row: {
+    status: "BOOKED" | "CANCELLED" | "ATTENDED" | "NO_SHOW";
+    payMethod: "CASH" | "ONLINE" | "PASS" | null;
+    paidAt: Date | null;
+  }) => paymentState(row);
 
   const stamp = (at: Date, tz: string) =>
     new Intl.DateTimeFormat(intlLocale(locale), {
@@ -127,6 +145,11 @@ export default async function MyClassesPage({ params }: { params: Promise<{ loca
         </section>
       ) : null}
 
+      {payFailed ? (
+        <p className="mb-4 rounded-[18px] border border-hairline bg-card p-3 text-[13px] text-down">
+          {t("myBookings.payFailed")}
+        </p>
+      ) : null}
       {rows.length === 0 ? (
         <p className="rounded-[22px] border border-hairline bg-card p-4 text-sm text-muted">
           {t("myBookings.empty")}
@@ -181,6 +204,32 @@ export default async function MyClassesPage({ params }: { params: Promise<{ loca
                   </Link>
                 </p>
                 <p className="mt-2 text-[13px] font-semibold">{state}</p>
+                {/* Оплата (слайс FZ) — своей строкой: деньги и приход разные факты, и
+                    «записано» ничего не говорит о том, заплачено ли. Строка стоит и когда
+                    платить нечего — молчание читалось бы как «платить не нужно» (BN). */}
+                {row.status !== "CANCELLED" && payState(row) !== "none" ? (
+                  <div className="mt-2 rounded-[14px] border border-hairline p-3">
+                    <p className="text-[12px] uppercase tracking-[0.14em] text-muted">{t("pay.heading")}</p>
+                    <p className="mt-1 text-[13px]">
+                      {t(`pay.state.${payState(row)}`, {
+                        amount: row.payAmount === null ? "" : `${Number(row.payAmount)} ${row.payCurrency ?? ""}`,
+                      })}
+                    </p>
+                    {/* Счёт берёт браузер (путь FU): закрыл окно оплаты — кнопка берёт
+                        новый черновик к тому же заказу, а место всё это время за ним. */}
+                    {payState(row) === "awaiting_online" && !past && slot.status === "SCHEDULED" ? (
+                      <PayBooking bookingId={row.id} locale={locale} label={t("pay.payNow")} />
+                    ) : null}
+                    {row.saleId ? (
+                      <Link
+                        href={`/${locale}/cabinet/receipts/${row.saleId}`}
+                        className="mt-2 inline-block text-[13px] text-accent"
+                      >
+                        {t("pay.receipt")}
+                      </Link>
+                    ) : null}
+                  </div>
+                ) : null}
                 {/* Кто ведёт занятие. Имя названо двумя согласиями (DD) — до слайса FK
                     кабинет его не показывал вовсе, и человек не знал, к кому идёт. */}
                 {row.instructor ? (
@@ -336,7 +385,9 @@ export default async function MyClassesPage({ params }: { params: Promise<{ loca
           {t("ics.all")}
         </a>
       ) : null}
-      <p className="mt-4 text-[12px] text-muted">{t("payNote")}</p>
+      {rows.every((r) => payState(r) === "none") ? (
+        <p className="mt-4 text-[12px] text-muted">{t("payNote")}</p>
+      ) : null}
     </CabinetSectionShell>
   );
 }

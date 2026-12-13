@@ -145,6 +145,7 @@ model User {
   classSlotsCreated        ClassSlot[]              @relation("ClassSlotAuthor")
   classBookings            ClassBooking[]           @relation("ClassBookingUser")
   classMarks               ClassBooking[]           @relation("ClassBookingMarker")
+  classPayments            ClassBooking[]           @relation("ClassBookingPayer")
   /// Очередь на освободившееся место (слайс EA).
   classWaitlist            ClassWaitlist[]          @relation("ClassWaitlistUser")
   /// Заметки студии обо мне как ученике и мои заметки о чужих учениках (слайс FL).
@@ -4761,6 +4762,13 @@ model Sale {
   payAddress    String?
   payTxHash     String?
 
+  /// Счёт службы оплаты, подтвердившей платёж (слайс FZ). Непусто — значит деньги
+  /// наблюдали **не мы и не продавец**, а служба, и в чеке это сказано своими словами:
+  /// строка «монету и курс назвал продавец» тут была бы подписью-ложью (правило AI,
+  /// дефект, который поймал живой прогон). Заодно это ответ на вопрос «по какому счёту
+  /// пришли деньги» — тот же приём, что `supplyLineId` у движения в BI.
+  serviceInvoice String?
+
   status        SaleStatus @default(COMPLETED)
   cancelledAt   DateTime?
   cancelReason  String?
@@ -4791,6 +4799,8 @@ model Sale {
   /// который заявил кассир, и выпуск идёт в той же транзакции.
   passes    Pass[]          @relation("PassSale")
   reviews   ProductReview[] @relation("SaleReview")
+  /// Записи на занятия, оплату которых подтвердил этот чек (слайс FZ).
+  classBookings ClassBooking[] @relation("SaleClassBooking")
 
   @@unique([companyId, number])
   @@index([companyId, createdAt])
@@ -5800,6 +5810,28 @@ model ClassBooking {
   /// — два письма об одном занятии это спам (правила BG, BP, BQ).
   remindedAt DateTime?
 
+  /// Оплата записи (слайс FZ). Способ назван покупателем при записи; `paidAt` ставит тот,
+  /// кто платёж **наблюдал**, и это разные вещи: место занято и без денег.
+  payMethod ClassPayMethod?
+  /// Цена **снимком на момент записи**: продавец поменяет её завтра, а человек собрался
+  /// платить сегодняшнюю (приём снимка ставки кэшбэка в CK и суммы заказа в FU).
+  payAmount   Decimal? @db.Decimal(18, 2)
+  payCurrency String?
+
+  paidAt    DateTime?
+  /// Кто подтвердил наличные. У онлайн-оплаты автора нет вовсе: её подтвердила служба, а
+  /// не человек (приём задачи без автора в CO).
+  paidById  String?
+  paidBy    User?     @relation("ClassBookingPayer", fields: [paidById], references: [id], onDelete: SetNull)
+
+  /// Чек кассы, рождённый этой оплатой (CK). У денег один автор: отдельного журнала
+  /// занятий не заводим, строки идут в ту же отчётность (CL) и тот же API (EM).
+  saleId String?
+  sale   Sale?   @relation("SaleClassBooking", fields: [saleId], references: [id], onDelete: SetNull)
+
+  /// Заказ оплаты (слайс FU), заведённый ради этой записи.
+  shopOrders ShopOrder[] @relation("ShopOrderClassBooking")
+
   createdAt DateTime @default(now())
 
   reviews ProductReview[] @relation("BookingReview")
@@ -5812,6 +5844,19 @@ model ClassBooking {
   @@index([userId, createdAt])
   @@index([slotId, status])
   @@index([status, remindedAt])
+}
+
+/// Чем покрыта запись на занятие (слайс FZ, ТЗ конструктора занятий 11 «оплачивает или
+/// списывает с абонемента»).
+///
+/// Способ называет покупатель, а **факт платежа подтверждает тот, кто его наблюдал**:
+/// онлайн — служба оплаты (путь FU), наличные — человек у двери кнопкой, абонемент —
+/// само списание посещения (DJ). Пустое поле означает «способ не назван»: запись
+/// бесплатна по построению, и ноль тут был бы утверждением, которого никто не делал.
+enum ClassPayMethod {
+  CASH
+  ONLINE
+  PASS
 }
 
 enum ClassBookingStatus {
@@ -7302,6 +7347,11 @@ model ShopOrder {
 
   /// `pl_…` **из нашей базы**. Тот же номер в теле запроса браузера игнорируется.
   linkId String
+
+  /// Запись на занятие, ради которой заведён заказ (слайс FZ). @unique — живой заказ у
+  /// записи один: два счёта на одно место означали бы, что человек заплатит дважды.
+  classBookingId String?       @unique
+  classBooking   ClassBooking? @relation("ShopOrderClassBooking", fields: [classBookingId], references: [id], onDelete: SetNull)
 
   /// Сумма и единица, запомненные при создании (задание, § 2.2): смена цены продавцом
   /// или единицы ссылки не должна менять то, за что человек собрался заплатить.

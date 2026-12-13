@@ -5400,7 +5400,9 @@
         "aboveMax": "该商店的支付服务最高接受 {max}。",
         "tooManyService": "支付尝试过多。请等待几秒钟。",
         "unavailable": "该商店当前不接受付款。",
-        "linkMissing": "支付服务不识别该商店的链接。"
+        "linkMissing": "支付服务不识别该商店的链接。",
+        "booking_not_found": "此预订已不存在",
+        "booking_not_payable": "此预订未在等待在线支付"
       }
     },
     "order": {
@@ -7498,6 +7500,7 @@
       "AD_DELETED": "横幅条目已删除",
       "SALE_RECORDED": "已记录销售",
       "SALE_CANCELLED": "小票已取消",
+      "CLASS_CASH_TAKEN": "为课程预订收取现金",
       "REPORT_EXPORTED": "报表已导出",
       "API_KEY_CREATED": "API 密钥已生成",
       "API_KEY_REVOKED": "API 密钥已撤销",
@@ -8544,6 +8547,7 @@
     "coinAmount": "以币计金额",
     "rate": "每枚币的汇率",
     "coinStated": "币种、汇率和金额由你填写；平台无法看到付款本身。",
+    "serviceConfirmed": "付款已由 Trientes 支付服务确认 · 发票 {invoice}",
     "note": "备注",
     "discount": "折扣",
     "total": "总计",
@@ -8650,6 +8654,7 @@
     "payTxHash": "交易哈希",
     "rate": "按每枚币 {rate}",
     "coinStated": "币种和汇率由卖方指定：平台未观察到此笔付款.",
+    "serviceConfirmed": "付款已由 Trientes 支付服务确认 · 发票 {invoice}",
     "cashback": "本次购买返现: {amount}",
     "cashbackPending": "以卖家发布的汇率。入账自平台钱包开始。",
     "outsidePlatform": "付款发生在平台外；卖家对本次交易负责。",
@@ -9971,10 +9976,14 @@
         "cancelled": "该通行证已被取消",
         "too_soon": "几分钟前已计入一次到访",
         "wrong_product": "该通行证适用于其他课程",
-        "not_active": "该通行证未处于有效状态"
+        "not_active": "该通行证未处于有效状态",
+        "pay_method_unavailable": "该工作室不接受此支付方式"
       },
       "withPass": "使用我的通行证 ({pass})",
-      "shareName": "向开课者显示我的姓名（而不是我的@用户名）"
+      "shareName": "向开课者显示我的姓名（而不是我的@用户名）",
+      "payOnline": "预订并支付 {price}",
+      "payCash": "预订，现场付款",
+      "cashOnlyHint": "该工作室暂不支持在线支付 — 您需到店现场付款"
     },
     "ticket": {
       "title": "课程票",
@@ -10035,7 +10044,8 @@
       "reschedule": "改到其他课程",
       "rescheduleHint": "请选择同一报价下的另一堂课。您的票据保持不变，通行证的次数不会重复扣减。每个预订可移动一次。",
       "wasMoved": "已从其他课程移来——每个预订可移动一次。",
-      "rescheduleTooLate": "现在已无法改期此预订：免费取消期限已过。你仍可取消，或按原时间到店。"
+      "rescheduleTooLate": "现在已无法改期此预订：免费取消期限已过。你仍可取消，或按原时间到店。",
+      "payFailed": "付款未成功——您的名额已保留，请重试付款"
     },
     "seatsAny": "名额不限",
     "live": {
@@ -10142,6 +10152,32 @@
         "unauth": "请重新登录.",
         "not_found": "我们找不到此预订.",
         "no_name": "请先在个人资料中添加姓名."
+      }
+    },
+    "pay": {
+      "heading": "支付",
+      "state": {
+        "awaiting_cash": "到店付款：{amount}。您的名额已保留",
+        "awaiting_online": "等待您的付款：{amount}",
+        "paid_cash": "现金支付 · {amount}",
+        "paid_online": "在线支付 · {amount}",
+        "pass": "由您的通行证支付"
+      },
+      "payNow": "立即支付",
+      "receipt": "打开收据",
+      "takeCash": "收取现金 · {amount}",
+      "taking": "记录中…",
+      "taken": "现金已记录 · 收据 #{number}",
+      "error": {
+        "unauth": "请先登录",
+        "forbidden": "只有该课程教练或拥有收银权限的人可以收款",
+        "not_found": "该预订已不存在",
+        "already_paid": "此预订已支付",
+        "booking_cancelled": "该预订已取消 — 无需付款",
+        "slot_cancelled": "该课程已取消 — 无需付款",
+        "not_cash": "此预订并非现金支付：在线支付由支付服务确认，通行则由到访本身确认",
+        "price_not_public": "该方案未公开价格 — 请先协商确定",
+        "sale_failed": "无法写入收据 — 请检查方案价格"
       }
     }
   },
@@ -10318,6 +10354,16 @@
         "unanswered_limit": "请等待回复后再发送。",
         "reason_required": "请提供原因。",
         "not_specialist": "只有老师可以这么做。"
+      }
+    },
+    "pay": {
+      "summary": "已支付: {paid} · 待支付: {awaiting} · 通行证支付: {pass}",
+      "staff": {
+        "awaiting_cash": "等待到店现金支付 · {amount}",
+        "awaiting_online": "等待线上支付 · {amount}",
+        "paid_cash": "已现金支付 · {amount}",
+        "paid_online": "已线上支付 · {amount}",
+        "pass": "由通行证覆盖"
       }
     }
   },

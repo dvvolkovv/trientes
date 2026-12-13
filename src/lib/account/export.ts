@@ -284,7 +284,10 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     shopOrders: section(
       shopOrders.map(({ ownerKey: _ownerKey, ipHash: _ipHash, ...rest }) => rest),
     ),
-    classBookings: section(bookings),
+    // `markedById` и `paidById` вырезаны: это чужая личность — кто отметил приход и кто
+    // принял наличные (приём `replyByUserId` в FJ). Свой способ оплаты, сумма и штамп
+    // остаются: это его покупка.
+    classBookings: section(bookings, ["markedById", "paidById"]),
     classWaitlist: section(waitlist),
     passes: section(passes),
     courseAccess: section(courses),

@@ -296,7 +296,7 @@
       "requests": "Anfragen",
       "coins": "Coins",
       "users": "Benutzer",
-      "audit": "Audit",
+      "audit": "Prüfung",
       "business": "Unternehmen",
       "exchanges": "Börsen",
       "fintech": "Fintech",
@@ -5400,7 +5400,9 @@
         "aboveMax": "Der Zahlungsdienst akzeptiert für diesen Shop bis zu {max}.",
         "tooManyService": "Zu viele Zahlungsversuche. Warten Sie ein paar Sekunden.",
         "unavailable": "Der Shop nimmt derzeit keine Zahlungen an.",
-        "linkMissing": "Der Zahlungsdienst kennt den Link dieses Shops nicht."
+        "linkMissing": "Der Zahlungsdienst kennt den Link dieses Shops nicht.",
+        "booking_not_found": "Diese Buchung ist nicht mehr verfügbar",
+        "booking_not_payable": "Diese Buchung wartet nicht auf eine Online-Zahlung"
       }
     },
     "order": {
@@ -6715,7 +6717,7 @@
       "stopAgain": "Zum Beenden erneut drücken",
       "running": "Aktion läuft bis {date}",
       "runningDiscount": "Rabatt {percent}%",
-      "runningCashback": "Cashback {percent}%",
+      "runningCashback": "Laufender Cashback {percent}%",
       "runningPlace": "Nur bei: {place}",
       "runningUrgent": "Als dringender Abverkauf markiert",
       "runningBulk": "Deals über den gesamten Bestand sind möglich",
@@ -7072,7 +7074,7 @@
       "label": "Kanäle",
       "ONLINE": "Online",
       "OFFLINE": "Physische Standorte",
-      "EXPORT": "Export",
+      "EXPORT": "Exportieren",
       "hint": "Physische Standorte gleichen wir mit Ihren freigegebenen Standorten ab; Online und Export bleiben Ihre eigene Angabe"
     },
     "licenseHold": {
@@ -7498,6 +7500,7 @@
       "AD_DELETED": "Banner-Element gelöscht",
       "SALE_RECORDED": "Verkauf erfasst",
       "SALE_CANCELLED": "Beleg storniert",
+      "CLASS_CASH_TAKEN": "Bargeld für eine Kursbuchung entnommen",
       "REPORT_EXPORTED": "Bericht exportiert",
       "API_KEY_CREATED": "API-Schlüssel erstellt",
       "API_KEY_REVOKED": "API-Schlüssel widerrufen",
@@ -8544,6 +8547,7 @@
     "coinAmount": "Betrag in Coin",
     "rate": "Wechselkurs pro Coin",
     "coinStated": "Coin, Kurs und Betrag stammen von dir: Die Plattform sieht die Zahlung selbst nicht.",
+    "serviceConfirmed": "Zahlung bestätigt durch den Trientes-Zahlungsdienst · Rechnung {invoice}",
     "note": "Notiz",
     "discount": "Rabatt",
     "total": "Gesamt",
@@ -8650,6 +8654,7 @@
     "payTxHash": "Transaktions-Hash",
     "rate": "zu {rate} pro Coin",
     "coinStated": "Die Coin und der Wechselkurs werden vom Verkäufer angegeben: die Plattform hat diese Zahlung nicht beobachtet.",
+    "serviceConfirmed": "Zahlung bestätigt durch den Trientes-Zahlungsdienst · Rechnung {invoice}",
     "cashback": "Cashback für diesen Kauf: {amount}",
     "cashbackPending": "Zum vom Verkäufer veröffentlichten Kurs. Die Gutschrift beginnt mit dem Plattform-Wallet.",
     "outsidePlatform": "Die Zahlung erfolgt außerhalb der Plattform; der Verkäufer ist für den Verkauf verantwortlich.",
@@ -9971,10 +9976,14 @@
         "cancelled": "Der Pass wurde storniert.",
         "too_soon": "Vor wenigen Minuten wurde ein Besuch gezählt.",
         "wrong_product": "Dieser Pass gilt für einen anderen Kurs.",
-        "not_active": "Der Pass ist nicht aktiv."
+        "not_active": "Der Pass ist nicht aktiv.",
+        "pay_method_unavailable": "Dieses Studio akzeptiert diese Zahlungsmethode nicht"
       },
       "withPass": "Meinen Pass verwenden ({pass})",
-      "shareName": "Meinen Namen der Kursleitung anzeigen (statt meines @username)"
+      "shareName": "Meinen Namen der Kursleitung anzeigen (statt meines @username)",
+      "payOnline": "Buchen und zahlen {price}",
+      "payCash": "Buchen, an der Tür zahlen",
+      "cashOnlyHint": "Dieses Studio nimmt noch keine Online-Zahlung an — du zahlst an der Tür"
     },
     "ticket": {
       "title": "Kurs-Ticket",
@@ -10035,7 +10044,8 @@
       "reschedule": "In einen anderen Kurs verschieben",
       "rescheduleHint": "Wählen Sie einen anderen Kurs desselben Angebots. Ihr Ticket bleibt dasselbe, und ein Pass-Besuch wird nicht doppelt abgezogen. Einmaliges Verschieben pro Buchung.",
       "wasMoved": "Aus einem anderen Kurs verschoben — eine Buchung kann einmal verschoben werden.",
-      "rescheduleTooLate": "Zu spät, um diese Buchung zu verschieben: Die kostenlose Stornierungsfrist ist abgelaufen. Sie können weiterhin stornieren oder wie gebucht erscheinen."
+      "rescheduleTooLate": "Zu spät, um diese Buchung zu verschieben: Die kostenlose Stornierungsfrist ist abgelaufen. Sie können weiterhin stornieren oder wie gebucht erscheinen.",
+      "payFailed": "Die Zahlung ist nicht durchgegangen – dein Platz ist reserviert, versuche erneut zu zahlen"
     },
     "seatsAny": "Plätze sind nicht begrenzt",
     "live": {
@@ -10142,6 +10152,32 @@
         "unauth": "Bitte melde dich erneut an.",
         "not_found": "Wir konnten diese Buchung nicht finden.",
         "no_name": "Füge zuerst deinem Profil einen Namen hinzu."
+      }
+    },
+    "pay": {
+      "heading": "Zahlung",
+      "state": {
+        "awaiting_cash": "An der Tür zahlen: {amount}. Dein Platz ist reserviert",
+        "awaiting_online": "Warte auf deine Zahlung: {amount}",
+        "paid_cash": "Bar bezahlt · {amount}",
+        "paid_online": "Online bezahlt · {amount}",
+        "pass": "Durch deine Karte abgedeckt"
+      },
+      "payNow": "Jetzt zahlen",
+      "receipt": "Beleg öffnen",
+      "takeCash": "Bar kassieren · {amount}",
+      "taking": "Wird erfasst…",
+      "taken": "Bargeld erfasst · Beleg #{number}",
+      "error": {
+        "unauth": "Melde dich zuerst an",
+        "forbidden": "Nur der Kursleiter oder jemand mit Kassenrechten kann das Geld annehmen",
+        "not_found": "Diese Buchung ist weg",
+        "already_paid": "Diese Buchung ist bereits bezahlt",
+        "booking_cancelled": "Diese Buchung wurde storniert — es gibt nichts zu zahlen",
+        "slot_cancelled": "Dieser Kurs wurde abgesagt — es gibt nichts zu zahlen",
+        "not_cash": "Diese Buchung wird nicht in bar bezahlt: Eine Online-Zahlung wird vom Zahlungsdienst bestätigt, ein Pass durch den eigentlichen Besuch",
+        "price_not_public": "Dieses Angebot hat keinen öffentlichen Preis — vereinbart ihn zuerst",
+        "sale_failed": "Der Beleg konnte nicht geschrieben werden — prüfe den Angebotspreis"
       }
     }
   },
@@ -10319,6 +10355,16 @@
         "reason_required": "Gib einen Grund an.",
         "not_specialist": "Nur der Lehrer kann das tun."
       }
+    },
+    "pay": {
+      "summary": "Bezahlt: {paid} · ausstehend: {awaiting} · per Pass: {pass}",
+      "staff": {
+        "awaiting_cash": "Wartet auf Barzahlung an der Tür · {amount}",
+        "awaiting_online": "Wartet auf eine Onlinezahlung · {amount}",
+        "paid_cash": "Bar bezahlt · {amount}",
+        "paid_online": "Online bezahlt · {amount}",
+        "pass": "Durch einen Pass abgedeckt"
+      }
     }
   },
   "passes": {
@@ -10448,7 +10494,7 @@
     "issue": {
       "heading": "Pass manuell ausstellen",
       "tillHint": "Ein Verkauf an der Kasse stellt den Pass automatisch aus und sendet den Code per E-Mail. Verwenden Sie dieses Formular für Pässe, die auf Papier verkauft oder verschenkt wurden.",
-      "product": "Pass",
+      "product": "Karte",
       "defaults": "Angebotsbedingungen: {visits}, {days}",
       "unlimited": "unbegrenzte Besuche",
       "noExpiry": "kein Ablauf",

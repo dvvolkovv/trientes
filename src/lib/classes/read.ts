@@ -10,6 +10,7 @@ import { SELLABLE_OFFER, offerVisible } from "@/lib/products/offers-rules";
 import { instructorNamed } from "@/lib/specialists/company-link";
 import { specialistDisplayName } from "@/lib/specialists/read";
 import { PUBLIC_SLOTS_SHOWN, seatsLeft } from "@/lib/classes/rules";
+import { payMethodsFor } from "@/lib/classes/payment";
 import { livePlatformLabel, liveUrlOf, opensMinutesOf } from "@/lib/classes/live";
 import { attrValueOf, pickAttributes } from "@/lib/products/variants";
 
@@ -78,6 +79,8 @@ export type PublicSlot = {
   providerCancelTerms: string | null;
   /** Сколько человек ждёт освободившееся место. Ноль — очереди нет. */
   waiting: number;
+  /** Принимает ли предприятие онлайн-оплату этой записи (слайс FZ). */
+  canPayOnline: boolean;
 };
 
 const SLOT_SELECT = {
@@ -122,6 +125,8 @@ const SLOT_SELECT = {
       cancelCutoffHours: true,
       cancelPolicy: true,
       providerCancelTerms: true,
+      /** Режим цены (ER): у договорной платить по позиции нечего (слайс FZ). */
+      priceMode: true,
       company: {
         select: {
           id: true,
@@ -130,6 +135,8 @@ const SLOT_SELECT = {
           status: true,
           suspendedAt: true,
           deletedAt: true,
+          /** Приём платежей предприятия (CP): им решается, есть ли онлайн-оплата записи. */
+          payLink: { select: { linkId: true, unit: true, coinSymbol: true, hiddenAt: true } },
         },
       },
       product: {
@@ -255,6 +262,16 @@ export async function readProductSchedule(
         providerCancelTerms: r.offer.providerCancelTerms,
         cancelPolicy: r.offer.cancelPolicy,
         waiting: waitingOf.get(r.id) ?? 0,
+        // Можно ли заплатить онлайн (слайс FZ). Правило одно (`payMethodsFor`) на экран и
+        // на действие: вторая копия в браузере разошлась бы с первой.
+        canPayOnline: payMethodsFor({
+          price:
+            r.offer.priceMode === "NEGOTIABLE" || r.offer.priceMode === "ON_REQUEST"
+              ? null
+              : { amount: Number(r.offer.price), currency: r.offer.currency },
+          payLink: r.offer.company.payLink,
+          hasPass: false,
+        }).online,
       };
     });
 
@@ -391,9 +408,15 @@ export async function readSlotForCabinet(slotId: string) {
           user: {
             select: { id: true, username: true, name: true, firstName: true, lastName: true },
           },
-          /// Покрыта ли запись абонементом (DJ) — наш же факт. Оплату рядом не пишем:
-          /// платежа по позиции нет ни одного, и «разовое · оплачено» было бы выдумкой.
+          /// Покрыта ли запись абонементом (DJ) — наш же факт.
           passVisit: { take: 1, select: { id: true } },
+          /// Оплата (слайс FZ): способ, снимок суммы и штамп. Деньги и приход — разные
+          /// факты и две кнопки: человек платит и не приходит, приходит и не платит.
+          payMethod: true,
+          payAmount: true,
+          payCurrency: true,
+          paidAt: true,
+          saleId: true,
         },
       },
       /// Очередь (слайс EA): продавцу видно, сколько людей ждёт и кто именно — `@именами
@@ -431,6 +454,15 @@ export async function readMyBookings(userId: string, take = 50) {
       /// Согласие показать преподавателю имя (слайс FL): переключатель у записи, и
       /// отзывается он всегда — это данные человека.
       nameSharedAt: true,
+      /// Оплата (слайс FZ): способ, снимок цены и штамп подтверждения. Деньги и приход —
+      /// разные факты, поэтому состояние оплаты показывается своей строкой.
+      payMethod: true,
+      payAmount: true,
+      payCurrency: true,
+      paidAt: true,
+      saleId: true,
+      /// Заказ оплаты: по нему человек возвращается на страницу платежа, если закрыл её.
+      shopOrders: { select: { number: true, status: true }, orderBy: { createdAt: "desc" }, take: 1 },
       slot: {
         select: {
           id: true,
@@ -602,6 +634,12 @@ export async function readBookingByTicket(hash: string) {
       createdAt: true,
       markedAt: true,
       cancelledBySeller: true,
+      /// Оплата (слайс FZ): полоса состояния на самом билете — её же смотрит человек у
+      /// двери. Сумму показываем, адресов и чеков тут нет: билет — предъявитель.
+      payMethod: true,
+      payAmount: true,
+      payCurrency: true,
+      paidAt: true,
       user: { select: { id: true, username: true, name: true } },
       slot: {
         select: {
