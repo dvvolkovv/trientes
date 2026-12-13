@@ -4950,7 +4950,7 @@
     "screen": {
       "tabs": "Qué muestra la pantalla",
       "channel": {
-        "overview": "Resumen",
+        "overview": "Fotos",
         "listen": "Escuchar",
         "usage": "Cómo usar",
         "manual": "Manual",
@@ -5463,7 +5463,28 @@
       "title": "Búsquedas guardadas",
       "remove": "eliminar"
     },
-    "metaDescription": "Bienes y servicios de vendedores verificados: encuentra lo que se vende en tu país"
+    "metaDescription": "Bienes y servicios de vendedores verificados: encuentra lo que se vende en tu país",
+    "boxes": {
+      "overview": "Descripción general",
+      "schedule": "Reservar una clase",
+      "lessons": "Lecciones del curso",
+      "whereToBuy": "Dónde comprar",
+      "specs": "Especificaciones",
+      "nearby": "Dónde encontrarlo",
+      "reviews": "Reseñas y preguntas",
+      "ask": "Preguntar al vendedor",
+      "docs": "Documentos y cumplimiento",
+      "service": "Acerca de este pasaporte",
+      "slotCount": "Clases disponibles: {count}",
+      "noSlots": "Aún no hay clases publicadas",
+      "offerCount": "Vendedores: {count}",
+      "placeCount": "Lugares: {count}"
+    },
+    "ask": {
+      "note": "Tu pregunta llegará al buzón del vendedor; la respuesta aparecerá en tus «Mensajes a las tiendas».",
+      "button": "Preguntar al vendedor",
+      "member": "Esta es tu propia tienda: responde desde el panel de la empresa"
+    }
   },
   "cabinetProducts": {
     "title": "Productos",
@@ -6737,7 +6758,7 @@
     "sizeMeasureCm": "Medida, cm",
     "sizeColumn": {
       "us": "US",
-      "eu": "EU",
+      "eu": "UE",
       "uk": "UK",
       "jp": "JP",
       "cn": "CN"

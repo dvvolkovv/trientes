@@ -4950,7 +4950,7 @@
     "screen": {
       "tabs": "Ce que l'écran affiche",
       "channel": {
-        "overview": "Aperçu",
+        "overview": "Photos",
         "listen": "Écouter",
         "usage": "Mode d'emploi",
         "manual": "Manuel",
@@ -5463,7 +5463,28 @@
       "title": "Recherches enregistrées",
       "remove": "supprimer"
     },
-    "metaDescription": "Produits et services de vendeurs vérifiés : trouvez ce qui est vendu dans votre pays."
+    "metaDescription": "Produits et services de vendeurs vérifiés : trouvez ce qui est vendu dans votre pays.",
+    "boxes": {
+      "overview": "Aperçu",
+      "schedule": "Réserver un cours",
+      "lessons": "Leçons du cours",
+      "whereToBuy": "Où acheter",
+      "specs": "Caractéristiques",
+      "nearby": "Où le trouver",
+      "reviews": "Avis et questions",
+      "ask": "Contacter le vendeur",
+      "docs": "Documents et conformité",
+      "service": "À propos de ce passeport",
+      "slotCount": "Cours à venir : {count}",
+      "noSlots": "Aucun cours publié pour le moment",
+      "offerCount": "Vendeurs : {count}",
+      "placeCount": "Lieux : {count}"
+    },
+    "ask": {
+      "note": "Votre question est envoyée dans la messagerie du vendeur ; la réponse arrive dans vos «Messages aux boutiques».",
+      "button": "Contacter le vendeur",
+      "member": "C'est votre propre boutique — répondez depuis l'espace entreprise."
+    }
   },
   "cabinetProducts": {
     "title": "Produits",
@@ -6694,7 +6715,7 @@
       "stopAgain": "Appuyez de nouveau pour arrêter",
       "running": "La promotion est en cours jusqu’au {date}",
       "runningDiscount": "Remise {percent}%",
-      "runningCashback": "Cashback {percent}%",
+      "runningCashback": "Cashback en cours {percent}%",
       "runningPlace": "Uniquement à : {place}",
       "runningUrgent": "Marqué comme déstockage urgent",
       "runningBulk": "Des offres sur tout le stock sont ouvertes",

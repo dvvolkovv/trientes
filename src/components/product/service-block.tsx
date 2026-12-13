@@ -48,11 +48,7 @@ export async function ServiceBlock({
 }) {
   const t = await getTranslations("products");
   return (
-    <details className="mt-10 rounded-lg border border-hairline">
-      <summary className="cursor-pointer list-none px-4 py-3 text-[13px] text-muted">
-        {t("service.heading")}
-      </summary>
-      <div className="border-t border-hairline px-4 py-4">
+    <div>
         <ul className="flex flex-col gap-1 text-[13px] text-muted">
           <li className="num">{t("service.slug", { slug })}</li>
           {gtin ? (
@@ -97,7 +93,6 @@ export async function ServiceBlock({
         </div>
 
         {children}
-      </div>
-    </details>
+    </div>
   );
 }

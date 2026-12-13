@@ -190,8 +190,8 @@
     "indicators": "Göstergeler",
     "volumePane": "Hacim",
     "reducedGranularity": "Sınırlı veri — bu coin Binance'te yok, günlük mumlar gösteriliyor",
-    "ma": "MA",
-    "ema": "EMA",
+    "ma": "HO",
+    "ema": "EHO",
     "bollinger": "Bollinger",
     "rsi": "RSI",
     "macd": "MACD",
@@ -4950,7 +4950,7 @@
     "screen": {
       "tabs": "Ekranda görünenler",
       "channel": {
-        "overview": "Genel bakış",
+        "overview": "Fotoğraflar",
         "listen": "Dinle",
         "usage": "Nasıl kullanılır",
         "manual": "Kılavuz",
@@ -5463,7 +5463,28 @@
       "title": "Kaydedilmiş aramalar",
       "remove": "kaldır"
     },
-    "metaDescription": "Doğrulanmış satıcılardan ürün ve hizmetler: ülkenizde nelerin satıldığını bulun."
+    "metaDescription": "Doğrulanmış satıcılardan ürün ve hizmetler: ülkenizde nelerin satıldığını bulun.",
+    "boxes": {
+      "overview": "Genel bakış",
+      "schedule": "Ders ayırt",
+      "lessons": "Kurs dersleri",
+      "whereToBuy": "Nereden alınır",
+      "specs": "Teknik özellikler",
+      "nearby": "Nerede bulunur",
+      "reviews": "Yorumlar ve sorular",
+      "ask": "Satıcıya soru sor",
+      "docs": "Belgeler ve uyumluluk",
+      "service": "Bu pasaport hakkında",
+      "slotCount": "Öndeki dersler: {count}",
+      "noSlots": "Henüz ders yayınlanmadı",
+      "offerCount": "Satıcılar: {count}",
+      "placeCount": "Yerler: {count}"
+    },
+    "ask": {
+      "note": "Sorunuz satıcının gelen kutusuna gider; yanıt «Mağazalara mesajlarınız» bölümüne düşer",
+      "button": "Satıcıya soru sor",
+      "member": "Bu sizin kendi mağazanız — şirket panelinden yanıt verin"
+    }
   },
   "cabinetProducts": {
     "title": "Ürünler",
@@ -5492,7 +5513,7 @@
       "ingredients": "Bileşim",
       "attributes": "Özellikler",
       "photos": "Fotoğraflar",
-      "videoUrl": "Video",
+      "videoUrl": "Video URL'si",
       "video": "Video",
       "documents": "Belgeler",
       "kind": "Ürün türü",
@@ -6737,8 +6758,8 @@
     "sizeMeasureCm": "Ölçü, cm",
     "sizeColumn": {
       "us": "US",
-      "eu": "EU",
-      "uk": "UK",
+      "eu": "AB",
+      "uk": "BK",
       "jp": "JP",
       "cn": "CN"
     },
@@ -10314,7 +10335,7 @@
       "visits": "Girişler",
       "visitsOf": "{total} üzerinden {left} kaldı",
       "unlimitedUsed": "Sınırsız · {used} kullanıldı",
-      "number": "No.",
+      "number": "No",
       "qrHint": "Bu kodu girişte gösterin",
       "appliesTo": "Geçerli olduğu",
       "noPeriod": "Etkinleştirildiğinde başlar"
@@ -11300,7 +11321,7 @@
     "editHeading": "Politika şablonu",
     "defaultMark": "Şirket varsayılanı",
     "archivedMark": "Arşivlendi",
-    "versionMark": "v{version}",
+    "versionMark": "sürüm {version}",
     "categoriesLine": "Şunun için varsayılan: {list}",
     "passportsLine": "Bununla oluşturulan pasaportlar: {count}",
     "summaryEmpty": "Hiçbir şey ayarlanmadı.",

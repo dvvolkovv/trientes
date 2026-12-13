@@ -4950,7 +4950,7 @@
     "screen": {
       "tabs": "Was der Bildschirm zeigt",
       "channel": {
-        "overview": "Übersicht",
+        "overview": "Fotos",
         "listen": "Anhören",
         "usage": "Verwendung",
         "manual": "Handbuch",
@@ -5463,7 +5463,28 @@
       "title": "Gespeicherte Suchen",
       "remove": "entfernen"
     },
-    "metaDescription": "Waren und Dienstleistungen von verifizierten Verkäufern: Finden Sie heraus, was in Ihrem Land verkauft wird."
+    "metaDescription": "Waren und Dienstleistungen von verifizierten Verkäufern: Finden Sie heraus, was in Ihrem Land verkauft wird.",
+    "boxes": {
+      "overview": "Übersicht",
+      "schedule": "Kurs buchen",
+      "lessons": "Kurslektionen",
+      "whereToBuy": "Wo kaufen",
+      "specs": "Spezifikationen",
+      "nearby": "Wo zu finden",
+      "reviews": "Bewertungen und Fragen",
+      "ask": "Verkäufer fragen",
+      "docs": "Dokumente und Konformität",
+      "service": "Über diesen Pass",
+      "slotCount": "Anstehende Kurse: {count}",
+      "noSlots": "Noch keine Kurse veröffentlicht",
+      "offerCount": "Verkäufer: {count}",
+      "placeCount": "Orte: {count}"
+    },
+    "ask": {
+      "note": "Ihre Frage geht in das Postfach des Verkäufers; die Antwort landet in Ihren «Nachrichten an Shops».",
+      "button": "Verkäufer fragen",
+      "member": "Das ist Ihr eigener Shop – antworten Sie aus dem Firmenkonto."
+    }
   },
   "cabinetProducts": {
     "title": "Produkte",

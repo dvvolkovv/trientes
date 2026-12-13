@@ -4950,7 +4950,7 @@
     "screen": {
       "tabs": "화면에 표시되는 내용",
       "channel": {
-        "overview": "개요",
+        "overview": "사진",
         "listen": "듣기",
         "usage": "사용 방법",
         "manual": "매뉴얼",
@@ -5463,7 +5463,28 @@
       "title": "저장된 검색",
       "remove": "제거"
     },
-    "metaDescription": "검증된 판매자의 상품과 서비스를 확인하세요. 귀하의 국가에서 판매 중인 상품을 찾아보세요"
+    "metaDescription": "검증된 판매자의 상품과 서비스를 확인하세요. 귀하의 국가에서 판매 중인 상품을 찾아보세요",
+    "boxes": {
+      "overview": "개요",
+      "schedule": "수업 예약",
+      "lessons": "강의 목록",
+      "whereToBuy": "구매처",
+      "specs": "제품 사양",
+      "nearby": "근처에서 찾기",
+      "reviews": "리뷰 및 질문",
+      "ask": "판매자에게 문의",
+      "docs": "문서 및 규정 준수",
+      "service": "이 패스포트 정보",
+      "slotCount": "예정된 수업: {count}",
+      "noSlots": "아직 공개된 수업이 없습니다",
+      "offerCount": "판매자: {count}",
+      "placeCount": "장소: {count}"
+    },
+    "ask": {
+      "note": "질문은 판매자의 받은편지함으로 전송되며, 답장은 «매장 메시지»에 도착합니다",
+      "button": "판매자에게 문의",
+      "member": "이곳은 회원님의 직접 운영 매장입니다 — 회사 관리자 페이지에서 답변하세요"
+    }
   },
   "cabinetProducts": {
     "title": "제품",

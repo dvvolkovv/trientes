@@ -76,8 +76,7 @@ export async function WhereToBuy({
   };
 
   return (
-    <section id="where-to-buy" className="mt-10 scroll-mt-24">
-      <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("heading")}</h2>
+    <>
 
       {data.offers.length === 0 ? (
         <p className="text-sm text-muted border border-hairline rounded-lg p-4">{t("empty")}</p>
@@ -353,6 +352,6 @@ export async function WhereToBuy({
               один факт дважды (правило CV). */}
         </>
       )}
-    </section>
+    </>
   );
 }

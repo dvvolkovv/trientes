@@ -4950,7 +4950,7 @@
     "screen": {
       "tabs": "Što zaslon prikazuje",
       "channel": {
-        "overview": "Pregled",
+        "overview": "Fotografije",
         "listen": "Slušanje",
         "usage": "Kako koristiti",
         "manual": "Priručnik",
@@ -5463,7 +5463,28 @@
       "title": "Spremljena pretraživanja",
       "remove": "ukloniti"
     },
-    "metaDescription": "Roba i usluge od provjerenih prodavača: pronaći što se prodaje u vašoj zemlji."
+    "metaDescription": "Roba i usluge od provjerenih prodavača: pronaći što se prodaje u vašoj zemlji.",
+    "boxes": {
+      "overview": "Pregled",
+      "schedule": "Rezervirati sat",
+      "lessons": "Lekcije tečaja",
+      "whereToBuy": "Gdje kupiti",
+      "specs": "Specifikacije",
+      "nearby": "Gdje ga pronaći",
+      "reviews": "Recenzije i pitanja",
+      "ask": "Pitati prodavača",
+      "docs": "Dokumenti i usklađenost",
+      "service": "O ovoj putovnici",
+      "slotCount": "Predstojećih sati: {count}",
+      "noSlots": "Još nema objavljenih satova",
+      "offerCount": "Prodavača: {count}",
+      "placeCount": "Lokacija: {count}"
+    },
+    "ask": {
+      "note": "Vaše pitanje ide u sandučić prodavača; odgovor će se prikazati u vašim „Porukama trgovinama“",
+      "button": "Pitati prodavača",
+      "member": "Ovo je vaša vlastita trgovina — odgovoriti iz profila tvrtke"
+    }
   },
   "cabinetProducts": {
     "title": "Proizvodi",

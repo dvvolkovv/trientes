@@ -5463,7 +5463,28 @@
       "title": "保存した検索条件",
       "remove": "削除"
     },
-    "metaDescription": "認証済みセラーによる商品とサービス: 自分の国で販売されているものを見つけましょう"
+    "metaDescription": "認証済みセラーによる商品とサービス: 自分の国で販売されているものを見つけましょう",
+    "boxes": {
+      "overview": "概要",
+      "schedule": "クラスを予約",
+      "lessons": "コースレッスン",
+      "whereToBuy": "購入先",
+      "specs": "仕様",
+      "nearby": "見つかる場所",
+      "reviews": "レビューと質問",
+      "ask": "出品者に質問",
+      "docs": "書類と適合性情報",
+      "service": "このパスポートについて",
+      "slotCount": "予定されているクラス数: {count}",
+      "noSlots": "まだクラスが公開されていません",
+      "offerCount": "出品者数: {count}",
+      "placeCount": "場所数: {count}"
+    },
+    "ask": {
+      "note": "あなたの質問は出品者の受信箱に届き、返信は「店舗からのメッセージ」に表示されます",
+      "button": "出品者に質問",
+      "member": "これはあなた自身のストアです — 企業用管理画面から返信してください"
+    }
   },
   "cabinetProducts": {
     "title": "製品",

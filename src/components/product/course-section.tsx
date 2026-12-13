@@ -29,9 +29,8 @@ export async function CourseSection({ productId, locale }: { productId: string; 
     : null;
 
   return (
-    <section id="course" className="mt-10 scroll-mt-24">
-      <h2 className="text-lg font-semibold">{t("title")}</h2>
-      <p className="mt-1 text-sm text-muted">
+    <>
+      <p className="text-sm text-muted">
         {t("summary", { lessons: total.lessons, minutes: total.minutes })}
         {total.partial ? ` · ${t("partialDuration")}` : ""}
       </p>
@@ -79,6 +78,6 @@ export async function CourseSection({ productId, locale }: { productId: string; 
           {t("deviceNote", { limit: access.deviceLimit, used: access.devices.length })}
         </p>
       ) : null}
-    </section>
+    </>
   );
 }

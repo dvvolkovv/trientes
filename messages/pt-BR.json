@@ -4950,7 +4950,7 @@
     "screen": {
       "tabs": "O que a tela mostra",
       "channel": {
-        "overview": "Visão geral",
+        "overview": "Fotos",
         "listen": "Ouvir",
         "usage": "Como usar",
         "manual": "Manual",
@@ -5463,7 +5463,28 @@
       "title": "Buscas salvas",
       "remove": "remover"
     },
-    "metaDescription": "Produtos e serviços de vendedores verificados: encontre o que é vendido no seu país."
+    "metaDescription": "Produtos e serviços de vendedores verificados: encontre o que é vendido no seu país.",
+    "boxes": {
+      "overview": "Visão geral",
+      "schedule": "Agendar uma aula",
+      "lessons": "Aulas do curso",
+      "whereToBuy": "Onde comprar",
+      "specs": "Especificações",
+      "nearby": "Onde encontrar",
+      "reviews": "Avaliações e perguntas",
+      "ask": "Perguntar ao vendedor",
+      "docs": "Documentos e conformidade",
+      "service": "Sobre este passaporte",
+      "slotCount": "Aulas à frente: {count}",
+      "noSlots": "Nenhuma aula publicada ainda",
+      "offerCount": "Vendedores: {count}",
+      "placeCount": "Lugares: {count}"
+    },
+    "ask": {
+      "note": "Sua pergunta vai para a caixa de entrada do vendedor; a resposta aparecerá em «Mensagens às lojas»",
+      "button": "Perguntar ao vendedor",
+      "member": "Esta é a sua própria loja — responda pelo painel da empresa"
+    }
   },
   "cabinetProducts": {
     "title": "Produtos",

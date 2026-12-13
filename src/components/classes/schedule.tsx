@@ -131,8 +131,7 @@ export async function ClassSchedule({
   }));
 
   return (
-    <section className="mt-10">
-      <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("heading")}</h2>
+    <>
       {slots.length === 0 ? (
         <div className="rounded-lg border border-hairline p-4">
           <p className="text-sm text-muted">{t("empty")}</p>
@@ -318,6 +317,6 @@ export async function ClassSchedule({
       {more > 0 ? <p className="text-[12px] text-muted mt-3">{t("more", { count: more })}</p> : null}
       {/* Денег тут нет, и это сказано прямо: место занимается, платит человек у продавца. */}
       <p className="text-[12px] text-muted mt-3">{t("payNote")}</p>
-    </section>
+    </>
   );
 }

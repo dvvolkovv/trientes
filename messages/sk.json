@@ -4950,7 +4950,7 @@
     "screen": {
       "tabs": "Čo zobrazuje obrazovka",
       "channel": {
-        "overview": "Prehľad",
+        "overview": "Fotky",
         "listen": "Počúvať",
         "usage": "Ako používať",
         "manual": "Príručka",
@@ -5463,7 +5463,28 @@
       "title": "Uložené vyhľadávania",
       "remove": "odstrániť"
     },
-    "metaDescription": "Tovar a služby od overených predajcov: zistite, čo sa predáva vo vašej krajine"
+    "metaDescription": "Tovar a služby od overených predajcov: zistite, čo sa predáva vo vašej krajine",
+    "boxes": {
+      "overview": "Prehľad",
+      "schedule": "Rezervovať kurz",
+      "lessons": "Lekcie kurzu",
+      "whereToBuy": "Kde kúpiť",
+      "specs": "Špecifikácie",
+      "nearby": "Kde ho nájsť",
+      "reviews": "Recenzie a otázky",
+      "ask": "Spýtať sa predajcu",
+      "docs": "Dokumenty a compliance",
+      "service": "O tomto pase",
+      "slotCount": "Tried pred vami: {count}",
+      "noSlots": "Ešte neboli zverejnené žiadne triedy",
+      "offerCount": "Predajcovia: {count}",
+      "placeCount": "Miesta: {count}"
+    },
+    "ask": {
+      "note": "Vaša otázka príde do schránky predajcu; odpoveď nájdete v časti „Správy obchodom“.",
+      "button": "Opýtať sa predajcu",
+      "member": "Toto je váš vlastný obchod — odpovedzte z firemného profilu."
+    }
   },
   "cabinetProducts": {
     "title": "Produkty",

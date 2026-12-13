@@ -4950,7 +4950,7 @@
     "screen": {
       "tabs": "What the screen shows",
       "channel": {
-        "overview": "Overview",
+        "overview": "Photos",
         "listen": "Listen",
         "usage": "How to use",
         "manual": "Manual",
@@ -5463,7 +5463,28 @@
       "title": "Saved searches",
       "remove": "remove"
     },
-    "metaDescription": "Goods and services from verified sellers: find what is sold in your country."
+    "metaDescription": "Goods and services from verified sellers: find what is sold in your country.",
+    "boxes": {
+      "overview": "Overview",
+      "schedule": "Book a class",
+      "lessons": "Course lessons",
+      "whereToBuy": "Where to buy",
+      "specs": "Specifications",
+      "nearby": "Where to find it",
+      "reviews": "Reviews and questions",
+      "ask": "Ask the seller",
+      "docs": "Documents and compliance",
+      "service": "About this passport",
+      "slotCount": "Classes ahead: {count}",
+      "noSlots": "No classes published yet",
+      "offerCount": "Sellers: {count}",
+      "placeCount": "Places: {count}"
+    },
+    "ask": {
+      "note": "Your question goes to the seller's inbox; the reply lands in your «Messages to stores».",
+      "button": "Ask the seller",
+      "member": "This is your own store — answer from the company cabinet."
+    }
   },
   "cabinetProducts": {
     "title": "Products",

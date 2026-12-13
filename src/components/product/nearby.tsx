@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { CARD_ACTION, CARD_HEADING, CARD_PANEL } from "@/lib/company-card-ui";
+import { CARD_ACTION } from "@/lib/company-card-ui";
 import { PlaceMap } from "@/components/map/place-map";
 import { distanceParts, withDistance, type NearbyPlace } from "@/lib/products/nearby";
 import { countryName } from "@/lib/countries";
@@ -53,8 +53,7 @@ export function Nearby({
   }
 
   return (
-    <section id="nearby" className={`${CARD_PANEL} scroll-mt-24`}>
-      <p className={CARD_HEADING}>{t("heading")}</p>
+    <>
 
       <PlaceMap
         label={t("mapLabel")}
@@ -104,6 +103,6 @@ export function Nearby({
           {tw("openMap")}
         </Link>
       </p>
-    </section>
+    </>
   );
 }

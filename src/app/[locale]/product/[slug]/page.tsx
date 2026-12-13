@@ -50,7 +50,6 @@ import { attrOptionLabel, attrUnitLabel, type AttrTranslator } from "@/lib/produ
 import { convertUnit, numberFromText, type UnitSystem } from "@/lib/units/convert";
 import { filledColumns, parseSizeChart, sizeColumnFor } from "@/lib/products/size-chart";
 import { asMaterials, asSupplyChain, hasOriginFacts, originApplies } from "@/lib/products/origin";
-import { countryName } from "@/lib/countries";
 import { safeHttpUrl } from "@/lib/safe-url";
 import { AiModeratorBlock } from "@/components/product/ai-moderator-block";
 import { LifecycleBanner } from "@/components/product/lifecycle-banner";
@@ -67,6 +66,10 @@ import { blockApplies } from "@/lib/products/card-layout";
 import { kindSpec } from "@/lib/products/kinds";
 import { isProductCategory } from "@/lib/products/categories";
 import { BuyBar, BuyBox } from "@/components/product/buy-box";
+import { CardBox } from "@/components/product/card-box";
+import { BoxGroup } from "@/components/product/box-group";
+import { AskSeller } from "@/components/product/ask-seller";
+import { cardBoxes, defaultOpenBox } from "@/lib/products/card-boxes";
 import { Nearby } from "@/components/product/nearby";
 import { PassportStory } from "@/components/product/passport-story";
 import { ShareButton } from "@/components/share-button";
@@ -546,6 +549,47 @@ export default async function ProductPage({
           }),
         );
 
+  /*
+    Ящики карточки (слайс FY). Страница отвечает на один вопрос — **есть ли чем
+    наполнить**, а порядок и отсев по типу решает чистая `cardBoxes`: вторая копия
+    порядка разошлась бы с первой в первую же правку (болезнь AU).
+
+    Пустой ящик не рисуется вовсе: раздел, который нечем наполнить, это шум (BI).
+  */
+  const boxes = cardBoxes(product.kind, {
+    overview:
+      Boolean(product.description) ||
+      Boolean(product.usage && !channels.includes("usage")) ||
+      Boolean(product.ingredients && blockApplies(product.kind, "ingredients")),
+    schedule: kindSpec(product.kind).meter === "slots",
+    lessons: isCourseKind(product.kind),
+    // «Где купить» показываем всегда: ноль — это ноль, и раздел честно говорит «пока
+    // никто не продаёт», а молчание читалось бы как «тут ничего нет» (правило BC).
+    "where-to-buy": true,
+    specs:
+      attributes.length > 0 ||
+      sizeChart !== null ||
+      ((product.warrantyMonths !== null || Boolean(product.warrantyTerms)) &&
+        blockApplies(product.kind, "warranty")),
+    nearby: places.length > 0,
+    // Черновик отзывов не показывает: снаружи его нет, а своей команде обсуждать нечего.
+    reviews: !draft,
+    ask: Boolean(first),
+    docs:
+      showOrigin ||
+      (hasExportLimits(product) && blockApplies(product.kind, "exportControl")) ||
+      attestRows.length > 0 ||
+      certificates.length > 0 ||
+      Boolean(product.hsCode && blockApplies(product.kind, "customs")) ||
+      documents.length > 0,
+    service: true,
+  });
+  // Один штамп «сейчас» на всю отрисовку: вызов часов внутри JSX — нечистая функция в
+  // рендере, и у двух сертификатов он давал бы два разных «сейчас».
+  const now = new Date();
+  const openBox = defaultOpenBox(boxes);
+  const box = (key: (typeof boxes)[number]) => boxes.includes(key);
+
   return (
     <main
       className={`max-w-[1100px] mx-auto px-4 md:px-12 py-10 ${
@@ -757,19 +801,43 @@ export default async function ProductPage({
             coins={coins}
             action={action}
           />
-
-          {/* Блок 5: где есть рядом — расстояние, наличие, маршрут. У лицензии места
-              не бывает, поэтому цифровому товару раздела нет вовсе (слайс FV). */}
-          {blockApplies(product.kind, "nearby") ? (
-            <Nearby places={places} locale={locale} slug={product.slug} />
-          ) : null}
         </div>
       </div>
 
-      {/* Блок 6: описание и характеристики. */}
-      <div className="mt-10 max-w-[760px]">
+      {/* Группы ограничений — предупреждение, а не справка, поэтому остаются на виду:
+          прятать «18+» или «алкоголь» за раскрытием нельзя (ТЗ WPP 12.4, слайс EH). */}
+      {/* Группы ограничений (ТЗ WPP 12.4, слайс EH). Покупателю это честная строка о
+          том, чем товар является, а не предупреждение о нашей проверке: лицензию
+          продавца и возраст заявляет он сам, а судит их модератор и жалоба. */}
+      {product.restrictions.length > 0 && blockApplies(product.kind, "restrictions") ? (
+        <section className="mt-6 rounded-lg border border-hairline p-4">
+          <h2 className="mb-3 text-xs uppercase tracking-[0.2em] text-muted">{t("restrictions.heading")}</h2>
+          <ul className="flex flex-col gap-2 text-[13px]">
+            {product.restrictions.map((key) => (
+              <li key={key}>{t(`restrictions.key.${key}`)}</li>
+            ))}
+          </ul>
+          <p className="mt-3 text-[12px] text-muted">{t("restrictions.note")}</p>
+        </section>
+      ) : null}
+
+      {/*
+        Ящики (слайс FY). Баннер и цена остаются наверху, всё остальное свёрнуто, и
+        открыт ровно один — замер живой карточки 13 декабря дал 3664 пикселя одной
+        лентой на экране 390, описание пятым блоком, а запись седьмым.
+
+        Порядок и отсев — чистая `cardBoxes`: страница отвечает, есть ли чем наполнить,
+        а правило живёт в одном месте (урок BX о двух сборках витрины). Якоря те же,
+        что были у разделов (`schedule`, `where-to-buy`, `reviews`, `nearby`): по ним
+        ведут главное действие и ссылки из кабинета продавца.
+      */}
+      <BoxGroup className="mt-8 max-w-[860px]">
+        {box("overview") ? (
+          <CardBox id="overview" icon="book" title={t("boxes.overview")} open={openBox === "overview"}>
+          {/* Подзаголовка «Описание» тут нет: он дословно повторял бы имя ящика —
+              одна вещь двумя именами (болезнь BQ). Применение и состав подписаны: их
+              в ящике несколько. */}
           <section className="mb-6">
-            <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-2">{t("descriptionHeading")}</h2>
             <p className="whitespace-pre-line leading-relaxed">{product.description}</p>
           </section>
 
@@ -789,11 +857,54 @@ export default async function ProductPage({
               <p className="whitespace-pre-line leading-relaxed">{product.ingredients}</p>
             </section>
           ) : null}
-      </div>
+          </CardBox>
+        ) : null}
 
+        {/* Расписание — главное действие занятия: человек пришёл записаться, а цена и
+            место названы в самой строке расписания (слайс DI). */}
+        {box("schedule") ? (
+          <CardBox
+            id="schedule"
+            icon="cal"
+            title={t("boxes.schedule")}
+            note={slotCount > 0 ? t("boxes.slotCount", { count: slotCount }) : t("boxes.noSlots")}
+            open={openBox === "schedule"}
+          >
+            <ClassSchedule
+              productId={product.id}
+              slug={product.slug}
+              locale={locale}
+              sellerCompanyId={slotCount === 0 ? (first?.companyId ?? null) : null}
+            />
+          </CardBox>
+        ) : null}
+
+        {box("lessons") ? (
+          <CardBox id="lessons" icon="play" title={t("boxes.lessons")} open={openBox === "lessons"}>
+      {/* Уроки видеокурса (слайс EC): бесплатное превью смотрят все, остальное — по
+          доступу. Раздел стоит перед «где взять» по той же причине, что расписание:
+          сперва что внутри, потом у кого купить. */}
+      {isCourseKind(product.kind) ? <CourseSection productId={product.id} locale={locale} /> : null}
+          </CardBox>
+        ) : null}
+
+        {box("where-to-buy") ? (
+          <CardBox
+            id="where-to-buy"
+            icon="bag"
+            title={t("boxes.whereToBuy")}
+            note={offers.offers.length > 0 ? t("boxes.offerCount", { count: offers.offers.length }) : null}
+            open={openBox === "where-to-buy"}
+          >
+      {/* Где взять — предложения продавцов и полки с остатком (слайс BC). */}
+      <WhereToBuy productId={product.id} slug={product.slug} locale={locale} data={offers} />
+          </CardBox>
+        ) : null}
+
+        {box("specs") ? (
+          <CardBox id="specs" icon="list" title={t("boxes.specs")} open={openBox === "specs"}>
       {attributes.length > 0 ? (
-        <section className="mt-10">
-          <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("attributesHeading")}</h2>
+        <section className="mt-7 first:mt-0">
           {/* `table-fixed` и перенос по словам: длинное значение иначе не даёт таблице
               сжаться, и страница ехала вбок на 280 px (измерение, не глаз). */}
           <table className="w-full table-fixed text-sm border border-hairline rounded-lg overflow-hidden">
@@ -810,14 +921,13 @@ export default async function ProductPage({
           </table>
         </section>
       ) : null}
-
       {/* Размерная сетка (ТЗ WPP 17, слайс FB). Это **заявление продавца**, а не наша
           таблица соответствия: сетки у брендов разные, и общая таблица «M = US 8» врала
           бы у половины марок. Платформа делает два дела — показывает таблицу и помечает
           колонку покупателя по выбранной им стране. Порядок колонок не меняется:
           переставленные колонки читались бы как другая таблица. */}
       {sizeChart ? (
-        <section className="mt-10">
+        <section className="mt-7 first:mt-0">
           <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("sizeChart.heading")}</h2>
           {/* Колонок до семи, и на 280 px они сжались бы в нечитаемое. Поэтому таблица
               прокручивается **внутри своей рамки**, а не растягивает страницу. */}
@@ -877,13 +987,65 @@ export default async function ProductPage({
           <p className="mt-2 text-[11px] text-muted">{t("sizeChart.note")}</p>
         </section>
       ) : null}
+      {/* Гарантия **производителя** (ТЗ WPP 12.6, слайс EJ). Гарантия продавца стоит в
+          его строке раздела «Где взять»: ТЗ требует показывать обе, и ни одна не
+          переопределяет другую. Пусто — раздела нет вовсе: «гарантия не названа» это
+          утверждение продавца, а не производителя, и выдумывать его нельзя. */}
+      {(product.warrantyMonths !== null || product.warrantyTerms) && blockApplies(product.kind, "warranty") ? (
+        <section className="mt-7 first:mt-0">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("warranty.heading")}</h2>
+          {product.warrantyMonths !== null ? (
+            <p className="num text-sm font-semibold">{t("warranty.months", { months: product.warrantyMonths })}</p>
+          ) : null}
+          {product.warrantyTerms ? (
+            <p className="mt-1 whitespace-pre-line text-sm">{product.warrantyTerms}</p>
+          ) : null}
+          <p className="mt-2 text-[12px] text-muted">{t("warranty.byManufacturer")}</p>
+        </section>
+      ) : null}
+          </CardBox>
+        ) : null}
 
+        {/* Навигатор живёт внутри ящика: карта и маршрут раскрываются по нажатию, а не
+            занимают пол-экрана у того, кто ещё не решил, идёт ли он. Это уточнение
+            порядка DS, а не его отмена: блок остался, переехало место. */}
+        {box("nearby") ? (
+          <CardBox
+            id="nearby"
+            icon="pin"
+            title={t("boxes.nearby")}
+            note={t("boxes.placeCount", { count: places.length })}
+            open={openBox === "nearby"}
+          >
+          {blockApplies(product.kind, "nearby") ? (
+            <Nearby places={places} locale={locale} slug={product.slug} />
+          ) : null}
+          </CardBox>
+        ) : null}
+
+        {box("reviews") ? (
+          <CardBox id="reviews" icon="star" title={t("boxes.reviews")} open={openBox === "reviews"}>
+      {/* Блок 8 карточки (ТЗ WPP 10): отзывы и вопросы — после «где взять», до
+          служебных разделов. Черновик их не показывает: снаружи его нет, а своей
+          команде обсуждать нечего. */}
+      {!draft ? <ReviewsSection productId={product.id} slug={product.slug} locale={locale} /> : null}
+          </CardBox>
+        ) : null}
+
+        {box("ask") && first ? (
+          <CardBox id="ask" icon="chat" title={t("boxes.ask")} open={openBox === "ask"}>
+            <AskSeller companyId={first.companyId} locale={locale} />
+          </CardBox>
+        ) : null}
+
+        {box("docs") ? (
+          <CardBox id="docs" icon="doc" title={t("boxes.docs")} open={openBox === "docs"}>
       {/* Происхождение (ТЗ WPP 5, слайс FE): производитель, страна выпуска, сырьё и
           путь вещи. Это **заявление производителя**, а не наша проверка — так и сказано
           строкой внизу. Партии здесь нет: она принадлежит продавцу и печатается на
           упаковке (EY), а проверяется по метке (FA). */}
       {showOrigin ? (
-        <section id="origin" className="mt-10">
+        <section id="origin" className="mt-7 first:mt-0">
           <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("origin.heading")}</h2>
           <ul className="flex flex-col gap-1 text-[13px]">
             {/* Хозяина паспорта здесь не печатаем: он уже назван в шапке со своим
@@ -935,13 +1097,12 @@ export default async function ProductPage({
           <p className="mt-3 text-[12px] text-muted">{t("origin.note")}</p>
         </section>
       ) : null}
-
       {/* Экспортный контроль (ТЗ WPP 9.3, слайс EG). Это **объявление производителя**, а
           не наша проверка: платёжного шага с покупателем в проекте нет ни одного, и
           обещать «мы проверим ваш возраст» значило бы обещать то, чего мы не делаем.
           Пустого блока не рисуем (правило AA). */}
       {hasExportLimits(product) && blockApplies(product.kind, "exportControl") ? (
-        <section className="mt-10 border border-hairline rounded-lg p-4">
+        <section className="mt-7 first:mt-0 border border-hairline rounded-lg p-4">
           <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("export.heading")}</h2>
           <ul className="flex flex-col gap-2 text-[13px]">
             {product.exportClass === "DUAL_USE" ? <li className="font-semibold">{t("export.dualUse")}</li> : null}
@@ -961,44 +1122,11 @@ export default async function ProductPage({
           <p className="text-[12px] text-muted mt-3">{t("export.note")}</p>
         </section>
       ) : null}
-
-      {/* Группы ограничений (ТЗ WPP 12.4, слайс EH). Покупателю это честная строка о
-          том, чем товар является, а не предупреждение о нашей проверке: лицензию
-          продавца и возраст заявляет он сам, а судит их модератор и жалоба. */}
-      {product.restrictions.length > 0 && blockApplies(product.kind, "restrictions") ? (
-        <section className="mt-10 rounded-lg border border-hairline p-4">
-          <h2 className="mb-3 text-xs uppercase tracking-[0.2em] text-muted">{t("restrictions.heading")}</h2>
-          <ul className="flex flex-col gap-2 text-[13px]">
-            {product.restrictions.map((key) => (
-              <li key={key}>{t(`restrictions.key.${key}`)}</li>
-            ))}
-          </ul>
-          <p className="mt-3 text-[12px] text-muted">{t("restrictions.note")}</p>
-        </section>
-      ) : null}
-
-      {/* Гарантия **производителя** (ТЗ WPP 12.6, слайс EJ). Гарантия продавца стоит в
-          его строке раздела «Где взять»: ТЗ требует показывать обе, и ни одна не
-          переопределяет другую. Пусто — раздела нет вовсе: «гарантия не названа» это
-          утверждение продавца, а не производителя, и выдумывать его нельзя. */}
-      {(product.warrantyMonths !== null || product.warrantyTerms) && blockApplies(product.kind, "warranty") ? (
-        <section className="mt-10">
-          <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("warranty.heading")}</h2>
-          {product.warrantyMonths !== null ? (
-            <p className="num text-sm font-semibold">{t("warranty.months", { months: product.warrantyMonths })}</p>
-          ) : null}
-          {product.warrantyTerms ? (
-            <p className="mt-1 whitespace-pre-line text-sm">{product.warrantyTerms}</p>
-          ) : null}
-          <p className="mt-2 text-[12px] text-muted">{t("warranty.byManufacturer")}</p>
-        </section>
-      ) : null}
-
       {/* Подтверждения экспертов (ТЗ WPP 5 «Подтверждения», слайс FD). Отозванное не
           показывается вовсе: это больше не утверждение эксперта. В смарт-контракт подпись
           не пишется — ни одной транзакции проект не отправлял (решение DH). */}
       {attestRows.length > 0 ? (
-        <section className="mt-10">
+        <section className="mt-7 first:mt-0">
           <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("attest.heading")}</h2>
           <ul className="flex flex-col gap-3">
             {attestRows.map((a) => (
@@ -1050,17 +1178,16 @@ export default async function ProductPage({
           <p className="mt-2 text-[12px] text-muted">{t("attest.footer")}</p>
         </section>
       ) : null}
-
       {/* Сертификация и таможня (ТЗ WPP 17, слайс EP). Истёкший знак **не скрываем**, а
           подписываем: скрытая бумага читалась бы как «её нет», а это факт, который
           покупатель вправе видеть (правило DF). */}
       {certificates.length > 0 || (product.hsCode && blockApplies(product.kind, "customs")) ? (
-        <section className="mt-10">
+        <section className="mt-7 first:mt-0">
           <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("certHeading")}</h2>
           {certificates.length > 0 ? (
             <ul className="flex flex-col gap-2 mb-3">
               {certificates.map((c) => {
-                const expired = c.expiresOn ? new Date(c.expiresOn).getTime() < Date.now() : false;
+                const expired = c.expiresOn ? new Date(c.expiresOn).getTime() < now.getTime() : false;
                 return (
                   <li key={c.url} className="text-[13px]">
                     <span className="font-medium">{certMarkLabel(c.mark ?? "", c.markCustom)}</span>
@@ -1103,9 +1230,8 @@ export default async function ProductPage({
           ) : null}
         </section>
       ) : null}
-
       {documents.length > 0 ? (
-        <section className="mt-10">
+        <section className="mt-7 first:mt-0">
           <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("documentsHeading")}</h2>
           <ul className="flex flex-col gap-2">
             {documents.map((d) => (
@@ -1118,46 +1244,13 @@ export default async function ProductPage({
           </ul>
         </section>
       ) : null}
+          </CardBox>
+        ) : null}
 
-      {/* Расписание и запись — у занятия наличие меряется местами в слоте (слайс DI).
-          Раздел стоит перед «где взять»: человек пришёл записаться, а цена и место
-          продавца названы в самой строке расписания. */}
-      {kindSpec(product.kind).meter === "slots" ? (
-        // Привязка `#schedule` — цель главного действия «Записаться» (ТЗ 10, блок 4).
-        <div id="schedule" className="scroll-mt-24">
-          <ClassSchedule
-            productId={product.id}
-            slug={product.slug}
-            locale={locale}
-            // Пустому расписанию нужен адресат вопроса (слайс FV): кнопки «Записаться»
-            // у такого паспорта нет, и «занятий нет» без двери к студии — тупик.
-            sellerCompanyId={slotCount === 0 ? (first?.companyId ?? null) : null}
-          />
-        </div>
-      ) : null}
-
-      {/* Уроки видеокурса (слайс EC): бесплатное превью смотрят все, остальное — по
-          доступу. Раздел стоит перед «где взять» по той же причине, что расписание:
-          сперва что внутри, потом у кого купить. */}
-      {isCourseKind(product.kind) ? <CourseSection productId={product.id} locale={locale} /> : null}
-
-      {/* Где взять — предложения продавцов и полки с остатком (слайс BC). */}
-      <WhereToBuy productId={product.id} slug={product.slug} locale={locale} data={offers} />
-
-      {/* Блок 8 карточки (ТЗ WPP 10): отзывы и вопросы — после «где взять», до
-          служебных разделов. Черновик их не показывает: снаружи его нет, а своей
-          команде обсуждать нечего. */}
-      {!draft ? <ReviewsSection productId={product.id} slug={product.slug} locale={locale} /> : null}
-
-      {/* Исход ИИ-проверки и кнопка снятия — только модератору очереди `products`
-          (слайс DQ): `REVIEW` публикацию не держит, значит звонок обязан вести туда,
-          где решение можно принять. */}
-      <div className="mt-8">
-        <AiModeratorBlock productId={product.id} />
-        {/* Отзыв бесхозного паспорта объявляет платформа (слайс DV). */}
-        <LifecycleModeratorBlock productId={product.id} />
-      </div>
-
+        {/* Служебное о паспорте (слайс FV): уровень, кто ведёт карточку, заявка
+            производителя, жалоба и история. Покупателю это не говорит ничего, но двери
+            заявки и жалобы — единственные снаружи, поэтому ящик, а не удаление. */}
+        <CardBox id="service" icon="doc" title={t("boxes.service")} open={openBox === "service"}>
       {/*
         Служебное о паспорте (слайс FV): уровень полноты, кто ведёт карточку, готовность
         к токенизации, заявка производителя, права на медиа, жалоба и история правок.
@@ -1232,6 +1325,17 @@ export default async function ProductPage({
       <div className="mt-5"><PassportStory productId={product.id} /></div>
 
       </ServiceBlock>
+        </CardBox>
+      </BoxGroup>
+
+      {/* Исход ИИ-проверки и кнопка снятия — только модератору очереди `products`
+          (слайс DQ): `REVIEW` публикацию не держит, значит звонок обязан вести туда,
+          где решение можно принять. */}
+      <div className="mt-8">
+        <AiModeratorBlock productId={product.id} />
+        {/* Отзыв бесхозного паспорта объявляет платформа (слайс DV). */}
+        <LifecycleModeratorBlock productId={product.id} />
+      </div>
 
       {/* На телефоне главное действие закреплено внизу экрана (ТЗ 10). */}
       <BuyBar offer={first ? { ...first, productId: product.id } : null} action={action} />

@@ -81,8 +81,7 @@ export async function ReviewsSection({ productId, slug, locale }: { productId: s
   const date = (value: Date) => format.dateTime(value, { day: "2-digit", month: "2-digit", year: "numeric" });
 
   return (
-    <section id="reviews" className="mt-10 scroll-mt-24">
-      <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("reviews.heading")}</h2>
+    <>
 
       {reviews.summary.average !== null ? (
         <div className="mb-4 flex flex-wrap items-center gap-3">
@@ -239,6 +238,6 @@ export async function ReviewsSection({ productId, slug, locale }: { productId: s
           ))}
         </ul>
       )}
-    </section>
+    </>
   );
 }

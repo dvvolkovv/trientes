@@ -4950,7 +4950,7 @@
     "screen": {
       "tabs": "屏幕展示内容",
       "channel": {
-        "overview": "概览",
+        "overview": "照片",
         "listen": "收听",
         "usage": "如何使用",
         "manual": "手册",
@@ -5463,7 +5463,28 @@
       "title": "已保存的搜索",
       "remove": "移除"
     },
-    "metaDescription": "来自已验证卖家的商品和服务：查找你所在国家/地区正在出售的内容"
+    "metaDescription": "来自已验证卖家的商品和服务：查找你所在国家/地区正在出售的内容",
+    "boxes": {
+      "overview": "概览",
+      "schedule": "预约课程",
+      "lessons": "课程课时",
+      "whereToBuy": "购买渠道",
+      "specs": "规格参数",
+      "nearby": "附近地点",
+      "reviews": "评价与提问",
+      "ask": "询问卖家",
+      "docs": "文件与合规",
+      "service": "关于此通行证",
+      "slotCount": "已排课程：{count}",
+      "noSlots": "尚未发布课程",
+      "offerCount": "卖家数：{count}",
+      "placeCount": "地点数：{count}"
+    },
+    "ask": {
+      "note": "你的问题会发送到卖家的收件箱；回复会出现在你的「店铺消息」中",
+      "button": "询问卖家",
+      "member": "这是你自己的店铺——请在公司后台回复"
+    }
   },
   "cabinetProducts": {
     "title": "产品",
