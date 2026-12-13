@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { setCustomerBlocked } from "@/app/actions/customer-messages";
 
@@ -20,6 +21,7 @@ export function BlockCustomerForm({
   buttonClass: string;
 }) {
   const t = useTranslations("customerMessages");
+  const router = useRouter();
   const [reason, setReason] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
@@ -28,7 +30,12 @@ export function BlockCustomerForm({
     setError(null);
     start(async () => {
       const res = await setCustomerBlocked(companyId, threadId, next, next ? reason : null);
-      if (!res.ok) setError(res.reason);
+      // Плашку, поле ввода и кнопки блокировки рисует сервер, поэтому перерисовку
+      // просит браузер — ровно одним нажатием (починка GB): прежде её делал
+      // `revalidatePath` в действии, а он заодно сбрасывал весь кэш роутера и
+      // заставлял Next перепрефетчить шапку с подвалом при **каждой** отправке.
+      if (res.ok) router.refresh();
+      else setError(res.reason);
     });
   }
 

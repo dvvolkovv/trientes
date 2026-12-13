@@ -1,6 +1,5 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { editorCompany } from "@/lib/products/editor-company";
@@ -23,10 +22,17 @@ async function requireUser() {
   return (session?.user as { id?: string } | undefined)?.id ?? null;
 }
 
-function touch(companyId: string) {
-  revalidatePath(`/[locale]/cabinet/companies/${companyId}/chat`, "page");
-  revalidatePath(`/[locale]/cabinet/companies/${companyId}/g/order`, "page");
-}
+/**
+ * Страницу отсюда никто не обновляет (починка GB, 13.12.2026).
+ *
+ * Прежде отправка и отзыв звали `revalidatePath` двух страниц, и живой замер дал
+ * **6–12 запросов к страницам на одну отправку**: точечный `revalidatePath` в
+ * серверном действии сбрасывает **весь** кэш роутера, и Next заново префетчит ссылки
+ * шапки и подвала. Инвалидировать ему тут нечего (пререндера и `use cache` в проекте
+ * нет вовсе), а комната и так живёт состоянием: новое приносит `pollChat`, отзыв
+ * правит свою строку на месте. Значок на плитке «Командный чат» свеж по построению —
+ * страница группы динамическая и рисуется заново при каждом заходе.
+ */
 
 /** Пометить комнату прочитанной. Личная строка на человека, а не на сторону (§ 2.3). */
 async function markRead(companyId: string, userId: string) {
@@ -86,7 +92,6 @@ export async function postChatMessage(companyId: string, body: string) {
     });
   }
 
-  touch(companyId);
   return { ok: true as const, id: message.id };
 }
 
@@ -123,7 +128,6 @@ export async function withdrawChatMessage(companyId: string, messageId: string) 
     });
   }
 
-  touch(companyId);
   return { ok: true as const };
 }
 

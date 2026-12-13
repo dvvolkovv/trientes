@@ -100,3 +100,39 @@ describe("сборка строк разговора", () => {
     expect(rows.map((r) => r.id)).toEqual(["m1", "m2"]);
   });
 });
+
+/**
+ * Граница починки GB (13.12.2026).
+ *
+ * Чаты обновляют экран своей выборкой, локальным состоянием или `router.refresh()` на
+ * редкое нажатие. `revalidatePath` в их действиях — чистая цена: инвалидировать ему
+ * нечего (пререндера нет ни у одной страницы, `use cache` не стоит нигде), а весь кэш
+ * роутера он сбрасывает, и Next заново префетчит шапку с подвалом. Живой замер:
+ * **13 запросов к страницам на одно нажатие** против нуля у того же пути без него.
+ */
+describe("действия чатов не обновляют страницу с сервера", () => {
+  const files = [
+    "src/app/actions/specialist-messages.ts",
+    "src/app/actions/customer-messages.ts",
+    "src/app/actions/company-chat.ts",
+    "src/app/api/pro-chat/send/route.ts",
+  ];
+
+  it("ни одно действие переписки не зовёт revalidatePath", () => {
+    const offenders: string[] = [];
+    for (const file of files) {
+      const text = stripComments(readFileSync(file, "utf8"));
+      if (/revalidatePath\s*\(/.test(text)) offenders.push(file);
+    }
+    expect(offenders, `переписка обновляет страницы с сервера: ${offenders.join(", ")}`).toEqual([]);
+  });
+
+  // Список имён протухает молча: файл переименуют, тест найдёт пустоту и промолчит.
+  it("каждый названный файл на месте и остаётся дверью записи", () => {
+    for (const file of files) {
+      const text = readFileSync(file, "utf8");
+      const isDoor = text.includes('"use server"') || /export async function POST/.test(text);
+      expect(isDoor, `${file} больше не дверь записи — поправьте список`).toBe(true);
+    }
+  });
+});

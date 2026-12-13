@@ -1,6 +1,5 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import {
@@ -27,6 +26,24 @@ import { parseProGeo } from "@/lib/specialists/chat-media";
 import { readProThreadSince } from "@/lib/specialists/threads";
 import { proViewRows, type ProViewRow } from "@/lib/specialists/view-rows";
 
+/**
+ * Страницу из этих действий никто не обновляет (починка GB, 13.12.2026).
+ *
+ * Прежде каждое из них звало `revalidatePath("/", "layout")`, а он сбрасывает **весь**
+ * кэш роутера: Next заново префетчит каждую ссылку шапки, меню и подвала. Живой замер
+ * на одной и той же нитке дал **13 запросов к страницам на одно нажатие** против
+ * **нуля** у того же пути без него (отправка текста идёт маршрутом с файлами).
+ * Инвалидировать ему в этом проекте нечего вовсе: пререндера нет ни у одной страницы
+ * (`prerender-manifest` знает только `robots.txt`, `sitemap.xml` и значки), `use cache`
+ * не стоит нигде, а клиентский кэш динамических страниц выключен по умолчанию — то
+ * есть он работал как «router.refresh() с сервера».
+ *
+ * Чем обновляется экран вместо него: новые реплики приносит своя выборка
+ * (`pollProThread`), начало разговора — переход на страницу нитки (`router.push`),
+ * а редкое нажатие блокировки — `router.refresh()` в браузере. Значок непрочитанного
+ * на плитках кабинета свеж по построению: эти страницы динамические и рисуются заново
+ * при каждом заходе.
+ */
 
 async function requireUserId(): Promise<string | null> {
   const session = await auth();
@@ -153,7 +170,6 @@ async function postAsCustomer(input: {
     key: "toSpecialist",
   });
 
-  revalidatePath("/", "layout");
   return { ok: true, threadId: saved.id };
 }
 
@@ -304,26 +320,6 @@ export async function writeToClassInstructor(
 }
 
 /**
- * Ответ в нитке — своей стороной, какой бы она ни была.
- *
- * Проверки, транзакция и уведомление живут в ядре (`postProReply`, слайс FP): у записи
- * один автор, а дверей две — эта и маршрут с файлами. Вложения действие **не принимает
- * вовсе**: серверное действие вызывается прямым запросом (дыра BA), и список имён из
- * браузера означал бы «припиши к сообщению вот эти файлы».
- */
-export async function replyInProThread(threadId: unknown, bodyRaw: unknown): Promise<ProMessageResult> {
-  const userId = await requireUserId();
-  if (!userId) return { ok: false, reason: "unauth" };
-  const id = typeof threadId === "string" ? threadId : "";
-  const body = typeof bodyRaw === "string" ? bodyRaw.slice(0, PRO_BODY_CHARS + 1) : "";
-
-  const res = await postProReply({ userId, threadId: id, body });
-  if (!res.ok) return { ok: false, reason: res.reason };
-  revalidatePath("/", "layout");
-  return { ok: true, threadId: res.threadId };
-}
-
-/**
  * Отправить точку на карте (слайс FP; ТЗ: «геолокация — например, точка, куда ехать»).
  *
  * Своё действие, а не параметр ответа: это другое высказывание, и подпись у него своя.
@@ -347,7 +343,6 @@ export async function sendProGeo(
 
   const res = await postProReply({ userId, threadId: id, body, geo });
   if (!res.ok) return { ok: false, reason: res.reason };
-  revalidatePath("/", "layout");
   return { ok: true, threadId: res.threadId };
 }
 
@@ -421,7 +416,6 @@ export async function blockProThread(threadId: unknown, reasonRaw: unknown): Pro
     where: { id: thread.id },
     data: { blockedAt: new Date(), blockedBySide: side, blockReason: reason },
   });
-  revalidatePath("/", "layout");
   return { ok: true, threadId: thread.id };
 }
 
@@ -448,7 +442,6 @@ export async function unblockProThread(threadId: unknown): Promise<ProMessageRes
     where: { id: thread.id },
     data: { blockedAt: null, blockedBySide: null, blockReason: null },
   });
-  revalidatePath("/", "layout");
   return { ok: true, threadId: thread.id };
 }
 
@@ -552,6 +545,5 @@ export async function writeToClassStudent(
     key: "toCustomer",
   });
 
-  revalidatePath("/", "layout");
   return { ok: true, threadId: saved.id };
 }

@@ -365,7 +365,7 @@ export default async function MyClassesPage({
                 ) : null}
                 {/* Личная нитка с преподавателем (слайс FK, решение D2). Дверь открывают
                     запись и названное имя; окно закрывается через 30 дней после занятия,
-                    и уже начатый разговор это правило не трогает (`replyInProThread`). */}
+                    и уже начатый разговор это правило не трогает (`postProReply`). */}
                 {row.instructor && instructorChatAllowed(row, slot, { named: true, now }).ok ? (
                   <div className="mt-3 grid gap-2 sm:grid-cols-2">
                     <WriteInstructor

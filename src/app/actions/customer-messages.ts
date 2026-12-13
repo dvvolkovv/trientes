@@ -1,6 +1,5 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { emitCompanyEvent } from "@/lib/automation/emit";
@@ -40,16 +39,18 @@ async function requireUser(): Promise<string | null> {
   return (session?.user as { id?: string } | undefined)?.id ?? null;
 }
 
-function touchStore(companyId: string, threadId?: string) {
-  revalidatePath(`/[locale]/cabinet/companies/${companyId}/inbox`, "page");
-  revalidatePath(`/[locale]/cabinet/companies/${companyId}/g/showcase`, "page");
-  if (threadId) revalidatePath(`/[locale]/cabinet/companies/${companyId}/inbox/${threadId}`, "page");
-}
-
-function touchCustomer(threadId: string) {
-  revalidatePath(`/[locale]/cabinet/messages`, "page");
-  revalidatePath(`/[locale]/cabinet/messages/${threadId}`, "page");
-}
+/**
+ * Страницы отсюда никто не обновляет (починка GB, 13.12.2026).
+ *
+ * Прежде каждое действие звало `revalidatePath` пяти страниц разом, а он — даже
+ * точечный — сбрасывает **весь** кэш роутера: Next заново префетчит ссылки шапки и
+ * подвала (живой замер в том же чате — 6–12 запросов к страницам на одну отправку).
+ * Инвалидировать ему в проекте нечего вовсе: пререндера нет ни у одной страницы,
+ * `use cache` не стоит нигде. Нитка и так живёт состоянием (`pollThread` приносит
+ * новое, отзыв правит свою строку), начало разговора уводит на страницу нитки, а
+ * блокировку покупателя перерисовывает `router.refresh()` в браузере — одно редкое
+ * нажатие платит за перерисовку само.
+ */
 
 async function markRead(threadId: string, side: CustomerSideKey) {
   const now = new Date();
@@ -191,8 +192,6 @@ export async function messageStore(companyId: string, body: string, classSlotId?
     },
   });
 
-  touchStore(companyId, threadId);
-  touchCustomer(threadId);
   return { ok: true as const, threadId };
 }
 
@@ -239,8 +238,6 @@ export async function replyAsStore(companyId: string, threadId: string, body: st
     subject: text.slice(0, 80),
   });
 
-  touchStore(companyId, threadId);
-  touchCustomer(threadId);
   return { ok: true as const };
 }
 
@@ -314,8 +311,6 @@ export async function setCustomerBlocked(
     subject: who,
   });
 
-  touchStore(companyId, threadId);
-  touchCustomer(threadId);
   return { ok: true as const };
 }
 
@@ -381,8 +376,6 @@ export async function withdrawCustomerMessage(threadId: string, messageId: strin
   }
   void companyName;
 
-  touchStore(message.thread.companyId, threadId);
-  touchCustomer(threadId);
   return { ok: true as const };
 }
 
