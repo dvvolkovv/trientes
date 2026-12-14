@@ -37,7 +37,7 @@ export async function notifyGeoForFintech(fintech: FintechSummary): Promise<{ se
     const text =
       `🌍 ${fintech.displayName} is now available in ${a.countryCode}\n` +
       `${SITE_ORIGIN}/en/fintech/${fintech.slug}`;
-    await notifyUser({
+    await notifyUser({ source: "alerts",
       userId: a.userId,
       text,
       subject: `New fintech in ${a.countryCode}: ${fintech.displayName}`,
@@ -59,7 +59,7 @@ export async function notifyGeoForPoint(point: PointSummary): Promise<{ sent: nu
     const text =
       `📍 New crypto-friendly place in ${cc}: ${point.name}\n` +
       `${SITE_ORIGIN}/en/navigator`;
-    await notifyUser({
+    await notifyUser({ source: "alerts",
       userId: a.userId,
       text,
       subject: `New place in ${cc}: ${point.name}`,

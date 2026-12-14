@@ -91,7 +91,7 @@ export async function notifySellersAboutRecall(
           : "recall_seller_untouched";
       const subject = await rawMessage(locale, `notify.recall.${key}.subject`, vars);
       const body = await rawMessage(locale, `notify.recall.${key}.body`, vars);
-      await notifyUser({ userId: member.userId, subject, text: [body, url].join("\n\n"), url });
+      await notifyUser({ source: "market", userId: member.userId, subject, text: [body, url].join("\n\n"), url });
       sent += 1;
     }
     return sent;
@@ -199,7 +199,7 @@ export async function notifyBuyersAboutRecall(
       };
       const subject = await rawMessage(locale, `notify.recall.${pick.key}.subject`, vars);
       const body = await rawMessage(locale, `notify.recall.${pick.key}.body`, vars);
-      await notifyUser({ userId: user.id, subject, text: [body, url].join("\n\n"), url });
+      await notifyUser({ source: "orders", userId: user.id, subject, text: [body, url].join("\n\n"), url });
       sent += 1;
     }
     return sent;
@@ -231,7 +231,7 @@ export async function notifySellersRecallLifted(notice: {
       const url = `${SITE_ORIGIN}/${locale}/cabinet/companies/${member.companyId}/products`;
       const subject = await rawMessage(locale, "notify.recall.lifted.subject", { name: notice.productName });
       const body = await rawMessage(locale, "notify.recall.lifted.body", { name: notice.productName });
-      await notifyUser({ userId: member.userId, subject, text: [body, url].join("\n\n"), url });
+      await notifyUser({ source: "market", userId: member.userId, subject, text: [body, url].join("\n\n"), url });
       sent += 1;
     }
     return sent;

@@ -186,13 +186,13 @@ export async function checkClaim(claimId: string, signature?: string): Promise<C
     contractVerified: contract?.verifiedAt != null,
   });
 
-  void notifyUser({
+  void notifyUser({ source: "market",
     userId: user.id,
     text: `🪙 Ownership of the "${claim.card.name}" card is confirmed — it is yours.`,
     subject: `${claim.card.name}: ownership confirmed`,
   }).catch(() => {});
   if (previousSteward && previousSteward !== user.id) {
-    void notifyUser({
+    void notifyUser({ source: "market",
       userId: previousSteward,
       text: `🪙 The project proved ownership of the "${claim.card.name}" card. Your role is now editor.`,
       subject: `${claim.card.name}: ownership passed to the project`,

@@ -104,7 +104,7 @@ export async function notifySupplyEvent(input: {
       const vars = { company: input.companyName };
       const subject = await rawMessage(locale, `notify.supply.${input.kind}.subject`, vars);
       const body = await rawMessage(locale, `notify.supply.${input.kind}.body`, vars);
-      await notifyUser({
+      await notifyUser({ source: "company", companyId: input.companyId,
         userId: user.id,
         subject,
         text: [body, input.extra ?? "", url].filter(Boolean).join("\n\n"),

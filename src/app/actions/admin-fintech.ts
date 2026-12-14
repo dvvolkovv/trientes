@@ -79,7 +79,7 @@ export async function approveFintech(input: { id: string }) {
     id: row.id, slug: row.slug, displayName: row.displayName, availableIn: row.availableIn,
   }).catch(() => {});
   if (row.ownerUserId) {
-    void notifyUser({
+    void notifyUser({ source: "compliance",
       userId: row.ownerUserId,
       text: `✅ Your fintech "${row.displayName}" was approved on Trientes.\nhttps://trientes.org/en/fintech/${row.slug}`,
       subject: `Fintech approved: ${row.displayName}`,
@@ -112,7 +112,7 @@ export async function rejectFintech(input: { id: string; rejectionReason: string
   });
   await bustAvailabilityCache(row.availableIn);
   if (row.ownerUserId && !input.silent) {
-    void notifyUser({
+    void notifyUser({ source: "compliance",
       userId: row.ownerUserId,
       text: `❌ Your fintech "${row.displayName}" was not approved.\nReason: ${reason}`,
       subject: `Fintech not approved: ${row.displayName}`,

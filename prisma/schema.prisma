@@ -105,6 +105,17 @@ model User {
   /// Общий выключатель рассылок магазинов (ТЗ 4.3). Канальные выключатели старше:
   /// выключивший почту не получит почту и от магазина.
   notifyPromos             Boolean                   @default(true)
+  /// Часовой пояс человека (слайс GH). Без него тихих часов нет вовсе: «22:00» —
+  /// неизвестно чей вечер (разбор BN). Список берёт платформа, своей таблицы нет.
+  timezone                 String?
+  /// Тихие часы: минуты от полуночи, оба конца или ни одного. Окно через полночь
+  /// принадлежит ночи — это одно окно, а не два.
+  quietFrom                Int?
+  quietTo                  Int?
+  /// Сколько прерываний в сутки человек себе разрешил (ТЗ: 1–5). Пусто — без
+  /// предела: умолчание ничего не меняет у живых записей (прецеденты AR, DR, EI).
+  notifyDailyLimit         Int?
+  notifications            UserNotification[]        @relation("UserNotificationUser")
   /// Цвет контура кнопки раздела админки, лично у этого оператора: словарь
   /// «ключ раздела → ключ цвета» (слайс BS). Своей таблицы нет — словарь
   /// читается и пишется целиком, искать в нём нечего.
@@ -1401,6 +1412,8 @@ model Company {
   @@index([kybStatus])
   @@index([deletedAt])
   @@index([suspendedAt])
+  /// Уведомления людей, помеченные этим предприятием (слайс GH).
+  userNotifications UserNotification[] @relation("UserNotificationCompany")
 }
 
 /// Правка карточки предприятия, ждущая решения модератора.
@@ -2674,6 +2687,50 @@ model CaseMessage {
 
 /// Личный колокольчик сотрудника. Непрочитанное с тем же (userId, kind, caseId)
 /// не плодится, а обновляется — иначе пять ответов дают пять звонков.
+/// Общий поток уведомлений человека (слайс GH, ТЗ универсального профиля:
+/// «уведомления приходят из всех контекстов в общий поток с меткой источника»).
+///
+/// Запись кладёт единственная дверь `notifyUser` — значит лента наполняется от
+/// всех прежних слайсов сразу, и второго автора у неё нет (правило BI). Лента
+/// получает всё и всегда: тихие часы и дневной предел гасят **каналы**, а не её.
+model UserNotification {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation("UserNotificationUser", fields: [userId], references: [id], onDelete: Cascade)
+
+  /// Ключ реестра `src/lib/notifications/sources.ts`. Не enum: новый источник не
+  /// должен требовать миграции, а негодный отсекается разбором (решение CO).
+  source String
+
+  /// Какого предприятия касается уведомление — своего или чужого магазина.
+  /// Метка контекста выводится из пары «источник + предприятие», своей колонки
+  /// под неё нет (правило BI).
+  companyId String?
+  company   Company? @relation("UserNotificationCompany", fields: [companyId], references: [id], onDelete: SetNull)
+
+  title String
+  body  String?
+  /// Куда ведёт нажатие. Свой адрес сайта, а не чужой хост.
+  url   String?
+
+  /// Исход доставки: какие каналы сработали и почему остальные нет. Пусто — в
+  /// каналы не уходило вовсе.
+  channels    String[] @default([])
+  /// Причина молчания каналов: `quiet_hours`, `daily_limit` или пусто.
+  heldReason  String?
+  /// Когда ушло в каналы. По нему считается дневной предел — своей таблицы под
+  /// один счётчик не заводим (решение BZ).
+  deliveredAt DateTime?
+
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, createdAt])
+  @@index([userId, readAt])
+  @@index([userId, source, createdAt])
+  @@index([userId, deliveredAt])
+}
+
 model AdminNotification {
   id     String                @id @default(cuid())
   userId String

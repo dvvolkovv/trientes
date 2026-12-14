@@ -116,7 +116,7 @@ export async function runClassReminders(now: Date = new Date()): Promise<ClassRe
       }
       lines.push(url);
 
-      await notifyUser({ userId: row.userId, subject, text: lines.join("\n\n"), url });
+      await notifyUser({ source: "orders", userId: row.userId, subject, text: lines.join("\n\n"), url });
       stats.sent += 1;
     } catch (e) {
       // Сбой вести занятие не роняет и штамп не снимает: иначе следующий прогон

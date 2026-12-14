@@ -60,7 +60,7 @@ export async function POST(req: Request) {
 
     // First-time signup via Telegram — send a welcome DM. The chat is already
     // open because they just used the Telegram Login Widget.
-    void notifyUser({
+    void notifyUser({ source: "account",
       userId,
       text: "👋 Welcome to Trientes! Open your cabinet: https://trientes.org/en/cabinet",
       subject: "Welcome to Trientes",

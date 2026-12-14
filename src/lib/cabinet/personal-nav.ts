@@ -58,6 +58,7 @@ export type CabinetTileDef = {
 };
 
 export type CabinetCounter =
+  | "notifications"
   | "cases"
   | "companies"
   | "coins"
@@ -77,11 +78,23 @@ export type CabinetCounter =
   | "offers";
 
 export const CABINET_TILES: CabinetTileDef[] = [
+  // Общий поток (слайс GH, ТЗ универсального профиля): одна лента на все
+  // контексты, чтобы заказ специалисту не потерялся, пока человек в режиме
+  // клиента. Стоит в обоих контекстах — поток общий по построению.
+  {
+    key: "notifications",
+    at: { client: "me", pro: "work" },
+    path: "notifications",
+    icon: "🔔",
+    labelKey: "notifications.title",
+    hintKey: "cabinet.hub.hint.notifications",
+    counter: "notifications",
+  },
   {
     key: "alerts",
     at: { client: "me" },
     path: "alerts",
-    icon: "🔔",
+    icon: "📈",
     labelKey: "cabinet.alerts.title",
     counter: "alerts",
   },
@@ -403,4 +416,5 @@ export const CABINET_HASH_ALIASES: Record<string, string> = {
   offers: "offers",
   mini: "mini",
   mfa: "profile#security",
+  notifications: "notifications",
 };

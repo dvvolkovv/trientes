@@ -115,7 +115,7 @@ export async function notifyPassportEvent(input: {
       const vars = { name: input.productName, number: input.number, actor: input.actor ?? "" };
       const subject = await rawMessage(locale, `notify.passport.${input.kind}.subject`, vars);
       const body = await rawMessage(locale, `notify.passport.${input.kind}.body`, vars);
-      await notifyUser({ userId: member.userId, subject, text: [body, url].join("\n\n"), url });
+      await notifyUser({ source: "market", userId: member.userId, subject, text: [body, url].join("\n\n"), url });
     }
   } catch (error) {
     console.error("passport_notify_failed", input.productId, input.kind, error);

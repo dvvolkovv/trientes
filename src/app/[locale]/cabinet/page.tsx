@@ -51,8 +51,11 @@ export default async function CabinetPage({
   const isStaff = isStaffRole(user.role as ViewerRole);
   const userId = user.id;
 
-  const [cases, companies, coins, exchanges, messages, unread, subscriptions, priceAlerts, geoAlerts, receipts, proChats, orders, classes, passes, courses, minis, companyInvites, productInvites, priceRequests, offers, offerUnread] =
+  const [feedUnread, feedTotal, cases, companies, coins, exchanges, messages, unread, subscriptions, priceAlerts, geoAlerts, receipts, proChats, orders, classes, passes, courses, minis, companyInvites, productInvites, priceRequests, offers, offerUnread] =
     await Promise.all([
+      // Общий поток (слайс GH): число на плитке — непрочитанное, значок — оно же.
+      prisma.userNotification.count({ where: { userId, readAt: null } }),
+      prisma.userNotification.count({ where: { userId } }),
       prisma.complianceCase.count({ where: { applicantUserId: userId } }),
       prisma.companyMember.count({ where: { userId } }),
       prisma.coinCard.count({ where: { members: { some: { userId } } } }),
@@ -138,6 +141,7 @@ export default async function CabinetPage({
   const groups = cabinetGroups(ctx, { isStaff, hasPro });
 
   const counts: Record<CabinetCounter, number> = {
+    notifications: feedTotal,
     cases,
     companies,
     coins,
@@ -268,7 +272,11 @@ export default async function CabinetPage({
                 value={tile.counter ? counts[tile.counter] : null}
                 hint={tile.hintKey ? t(tile.hintKey) : null}
                 badge={
-                  tile.key === "messages" && unread > 0
+                  // У ленты знак плитки — сам колокольчик, и значок с вторым
+                  // колокольчиком читался бы как «🔔 🔔»: тут хватает числа.
+                  tile.key === "notifications" && feedUnread > 0
+                    ? String(feedUnread)
+                    : tile.key === "messages" && unread > 0
                     ? `🔔 ${unread}`
                     : tile.key === "companies" && companyInvites > 0
                       ? `🔔 ${companyInvites}`

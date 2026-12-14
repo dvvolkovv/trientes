@@ -101,7 +101,7 @@ export async function POST(req: Request) {
 
   // Welcome message — best-effort, never blocks signup. Goes to email since
   // Telegram isn't linked at signup time via this path.
-  void notifyUser({
+  void notifyUser({ source: "account",
     userId,
     text: `👋 Welcome to Trientes!\nYour cabinet: ${SITE_ORIGIN}/${locale}/cabinet`,
     subject: "Welcome to Trientes",

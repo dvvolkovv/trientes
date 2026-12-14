@@ -45,7 +45,7 @@ export async function notifySlotCancelled(input: {
       const subject = await rawMessage(locale, "notify.classes.cancelled.subject", vars);
       const body = await rawMessage(locale, "notify.classes.cancelled.body", vars);
       const url = `${SITE_ORIGIN}/${locale}/cabinet/classes`;
-      await notifyUser({ userId: person.id, subject, text: [body, url].join("\n\n"), url });
+      await notifyUser({ source: "orders", userId: person.id, subject, text: [body, url].join("\n\n"), url });
     }
   } catch (e) {
     console.error("class_cancel_notify_failed", e);
@@ -76,7 +76,7 @@ export async function notifyInstructorAssigned(input: {
     const subject = await rawMessage(locale, "notify.classes.assigned.subject", vars);
     const body = await rawMessage(locale, "notify.classes.assigned.body", vars);
     const url = `${SITE_ORIGIN}/${locale}/cabinet/companies/${input.companyId}/classes`;
-    await notifyUser({ userId: input.userId, subject, text: [body, url].join("\n\n"), url });
+    await notifyUser({ source: "work", companyId: input.companyId, userId: input.userId, subject, text: [body, url].join("\n\n"), url });
   } catch (e) {
     console.error("class_assign_notify_failed", e);
   }
@@ -116,7 +116,7 @@ export async function notifySlotsCancelledBatch(input: {
       const subject = await rawMessage(locale, "notify.classes.cancelledBatch.subject", vars);
       const body = await rawMessage(locale, "notify.classes.cancelledBatch.body", vars);
       const url = `${SITE_ORIGIN}/${locale}/cabinet/classes`;
-      await notifyUser({ userId: person.id, subject, text: [body, url].join("\n\n"), url });
+      await notifyUser({ source: "orders", userId: person.id, subject, text: [body, url].join("\n\n"), url });
     }
   } catch (e) {
     console.error("class_cancel_batch_notify_failed", e);
@@ -156,7 +156,7 @@ export async function notifyWaitlistOffer(input: {
     const subject = await rawMessage(locale, "notify.classes.waitlistOffer.subject", vars);
     const body = await rawMessage(locale, "notify.classes.waitlistOffer.body", vars);
     const url = `${SITE_ORIGIN}/${locale}/cabinet/classes`;
-    await notifyUser({ userId: input.userId, subject, text: [body, url].join("\n\n"), url });
+    await notifyUser({ source: "orders", userId: input.userId, subject, text: [body, url].join("\n\n"), url });
   } catch (e) {
     console.error("class_waitlist_offer_notify_failed", e);
   }
@@ -192,7 +192,7 @@ export async function notifyWaitlistCancelled(input: {
       const subject = await rawMessage(locale, "notify.classes.waitlistCancelled.subject", vars);
       const body = await rawMessage(locale, "notify.classes.waitlistCancelled.body", vars);
       const url = `${SITE_ORIGIN}/${locale}/cabinet/classes`;
-      await notifyUser({ userId: person.id, subject, text: [body, url].join("\n\n"), url });
+      await notifyUser({ source: "orders", userId: person.id, subject, text: [body, url].join("\n\n"), url });
     }
   } catch (e) {
     console.error("class_waitlist_cancel_notify_failed", e);

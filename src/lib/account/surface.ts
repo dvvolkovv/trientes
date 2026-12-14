@@ -76,6 +76,12 @@ export const PERSONAL_SURFACE: Record<string, SurfaceEntry> = {
   ProductQuestion: { included: true },
   ProductQuestionAnswer: { included: true },
   CompanyFollow: { included: true },
+  /**
+   * Общий поток уведомлений (слайс GH). Выгружаем: это всё, что платформа ему
+   * говорила, и единственное место, где эта переписка сведена. Уходит каскадом
+   * вместе с записью — адресат у неё один.
+   */
+  UserNotification: { included: true },
   PromoDelivery: { included: true },
   PromoClick: { included: false, why: "serviceRow" },
   CustomerThread: { included: true },

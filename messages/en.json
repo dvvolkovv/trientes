@@ -2460,7 +2460,7 @@
       "title": "Preferences"
     },
     "alerts": {
-      "title": "Price alerts",
+      "title": "Price and place alerts",
       "subtitle": "Get a notification the moment a coin crosses your threshold.",
       "add": "Add alert",
       "submit": "Add",
@@ -2493,7 +2493,8 @@
         "too_many": "You have reached the alert limit.",
         "unknown_coin": "Unknown coin.",
         "not_found": "Alert not found."
-      }
+      },
+      "channelsMoved": "Channels moved to your profile → Notifications"
     },
     "companies": {
       "title": "My companies",
@@ -2628,7 +2629,8 @@
         "courses": "Video courses you bought",
         "productInvites": "Invitations to fill in someone else’s passport",
         "priceRequests": "Negotiable and on-request prices",
-        "offers": "What businesses offer you"
+        "offers": "What businesses offer you",
+        "notifications": "Everything in one feed"
       },
       "ctx": {
         "client": "I'm a customer",
@@ -11968,6 +11970,55 @@
       "country_invalid": "Pick a country from the list.",
       "too_many_areas": "Too many countries or cities.",
       "kind_required": "Pick at least one kind of work you are open to."
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "intro": "Everything the platform told you — purchases, work, companies, applications — in one feed with a source label.",
+    "empty": "Nothing yet. Notifications about your purchases, work and companies will show up here.",
+    "filterAll": "All",
+    "settingsLink": "Channels, daily limit and quiet hours →",
+    "source": {
+      "account": "Account",
+      "alerts": "Price and place alerts",
+      "orders": "Purchases and orders",
+      "messages": "Messages",
+      "work": "My work",
+      "market": "What I curate",
+      "company": "Company",
+      "compliance": "Applications and decisions",
+      "promos": "Offers from shops",
+      "platform": "Platform"
+    },
+    "held": {
+      "quiet_hours": "Not sent to your channels: quiet hours.",
+      "daily_limit": "Not sent to your channels: daily limit reached."
+    },
+    "settings": {
+      "title": "Notifications",
+      "intro": "Where we reach you, how often, and when to stay quiet. The feed in your cabinet always keeps everything — these settings only decide whether we interrupt you.",
+      "timezone": "Your time zone",
+      "timezoneNone": "Not set",
+      "timezoneGuess": "Use {zone}",
+      "timezoneHint": "Quiet hours need a time zone: without one, «22:00» is nobody's evening in particular.",
+      "quietFrom": "Quiet from",
+      "quietTo": "Quiet until",
+      "quietHint": "Inside this window we don't write to Telegram, email or push. A window across midnight belongs to the night: 22:00–07:00 is one window.",
+      "dailyLimit": "Interruptions per day",
+      "dailyLimitNone": "No limit",
+      "dailyLimitHint": "Beyond this count the day's notifications stay in the feed only.",
+      "urgentNote": "Security and money reach you always: hiding «your payment failed» is worse than a night-time ping.",
+      "save": "Save",
+      "saved": "Saved",
+      "error": {
+        "unauth": "Sign in to change this.",
+        "timezone_invalid": "We don't know that time zone — pick one from the list.",
+        "clock_invalid": "Enter the time as HH:MM.",
+        "clock_pair": "Set both ends of the quiet window, or neither.",
+        "clock_same": "The window's start and end are the same — that's not a window.",
+        "timezone_required": "Pick your time zone first: without it quiet hours mean nothing.",
+        "limit_invalid": "Pick a number between 1 and 5, or «no limit»."
+      }
     }
   }
 }

@@ -227,6 +227,7 @@ export async function replyAsStore(companyId: string, threadId: string, body: st
 
   await notifyCustomerOfStoreReply({
     userId: thread.customerUserId,
+    companyId,
     companyName: gate.displayName,
     threadId,
     body: text,

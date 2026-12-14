@@ -151,7 +151,7 @@ async function notifySigners(cardId: string, cardName: string, exceptUserId: str
   });
   for (const s of signers) {
     if (s.userId === exceptUserId) continue;
-    void notifyUser({
+    void notifyUser({ source: "market",
       userId: s.userId,
       text: `✍️ A change to "${cardName}" on Trientes needs your signature.`,
       subject: `Signature needed for ${cardName}`,
@@ -309,7 +309,7 @@ export async function voteOnRevision(input: {
       rev.card.trust as CardTrust,
       rev.kind,
     );
-    void notifyUser({
+    void notifyUser({ source: "market",
       userId: rev.authorId,
       text: `✅ Your change to "${rev.card.name}" collected enough signatures.`,
       subject: `Signatures collected for ${rev.card.name}`,
@@ -322,7 +322,7 @@ export async function voteOnRevision(input: {
       where: { id: rev.id },
       data: { status: "REJECTED", decidedAt: new Date() },
     });
-    void notifyUser({
+    void notifyUser({ source: "market",
       userId: rev.authorId,
       text: `❌ Your change to "${rev.card.name}" cannot reach the signature threshold and was closed.`,
       subject: `Change to ${rev.card.name} declined`,

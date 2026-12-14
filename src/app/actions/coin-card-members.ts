@@ -86,7 +86,7 @@ export async function inviteCardMember(input: {
     },
   });
 
-  void notifyUser({
+  void notifyUser({ source: "market",
     userId: target.id,
     text: `🪙 You were added to the "${card.name}" coin card on Trientes as ${input.role}.`,
     subject: `Added to ${card.name} on Trientes`,

@@ -144,7 +144,7 @@ async function notifyRequested(userId: string, locale: string | null, companyNam
   try {
     const text = await rawMessage(locale, "notify.dossierRequest.text", { company: companyName });
     const subject = await rawMessage(locale, "notify.dossierRequest.subject", { company: companyName });
-    void notifyUser({ userId, text: `🎓 ${text}`, subject }).catch(() => {});
+    void notifyUser({ source: "work", userId, text: `🎓 ${text}`, subject }).catch(() => {});
   } catch (e) {
     console.error("dossier request notify failed", e);
   }
@@ -211,7 +211,7 @@ async function notifyDecision(userId: string, granted: boolean) {
     const key = granted ? "notify.dossierGranted" : "notify.dossierDenied";
     const text = await rawMessage(row?.preferredLocale ?? null, `${key}.text`);
     const subject = await rawMessage(row?.preferredLocale ?? null, `${key}.subject`);
-    void notifyUser({ userId, text: `🎓 ${text}`, subject }).catch(() => {});
+    void notifyUser({ source: "work", userId, text: `🎓 ${text}`, subject }).catch(() => {});
   } catch (e) {
     console.error("dossier decision notify failed", e);
   }

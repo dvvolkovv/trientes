@@ -38,7 +38,7 @@ export async function notifyTaskEvent(input: {
       const vars = { title: input.taskTitle, company: input.companyName };
       const subject = await rawMessage(locale, `notify.task.${input.kind}.subject`, vars);
       const body = await rawMessage(locale, `notify.task.${input.kind}.body`, vars);
-      await notifyUser({
+      await notifyUser({ source: "company", companyId: input.companyId,
         userId: user.id,
         subject,
         text: [body, input.extra ?? "", url].filter(Boolean).join("\n\n"),

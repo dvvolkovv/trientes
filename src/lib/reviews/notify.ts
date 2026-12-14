@@ -47,6 +47,7 @@ async function repliers(companyId: string): Promise<string[]> {
 }
 
 async function send(
+  companyId: string,
   userIds: readonly string[],
   key: string,
   vars: Record<string, string>,
@@ -66,7 +67,7 @@ async function send(
       const url = `${SITE_ORIGIN}${path(locale)}`;
       const subject = await rawMessage(locale, `${key}.subject`, vars);
       const text = await rawMessage(locale, `${key}.body`, vars);
-      await notifyUser({ userId: user.id, subject, text: [text, excerpt(body), url].join("\n\n"), url });
+      await notifyUser({ source: "company", companyId, userId: user.id, subject, text: [text, excerpt(body), url].join("\n\n"), url });
     }
   } catch (error) {
     console.error("review_notify_failed", key, error);
@@ -85,6 +86,7 @@ export async function notifySellerOfReview(input: {
 }): Promise<void> {
   const userIds = await repliers(input.companyId);
   await send(
+    input.companyId,
     userIds,
     "notify.productReview.toSeller",
     { product: input.productName, stars: String(input.stars) },
@@ -97,12 +99,14 @@ export async function notifySellerOfReview(input: {
 /** Ответ продавца → автору отзыва: ответа ждут (правило BQ). */
 export async function notifyAuthorOfReply(input: {
   authorUserId: string;
+  companyId: string;
   productName: string;
   productSlug: string;
   companyName: string;
   body: string;
 }): Promise<void> {
   await send(
+    input.companyId,
     [input.authorUserId],
     "notify.productReview.toAuthor",
     { product: input.productName, company: input.companyName },
@@ -131,6 +135,7 @@ export async function notifyParticipantsOfQuestion(input: {
   for (const company of list) {
     const userIds = await repliers(company.id);
     await send(
+      company.id,
       userIds,
       "notify.productQuestion.toParticipant",
       { product: input.productName },
@@ -144,12 +149,14 @@ export async function notifyParticipantsOfQuestion(input: {
 /** Ответ на вопрос → автору вопроса. */
 export async function notifyAskerOfAnswer(input: {
   askerUserId: string;
+  companyId: string;
   productName: string;
   productSlug: string;
   companyName: string;
   body: string;
 }): Promise<void> {
   await send(
+    input.companyId,
     [input.askerUserId],
     "notify.productQuestion.toAsker",
     { product: input.productName, company: input.companyName },

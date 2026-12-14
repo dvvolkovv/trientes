@@ -264,7 +264,7 @@ export async function grantStaffByIdentifier(input: {
     details: { changes: diff(before, parsed.grants), invited: true },
   });
 
-  await notifyUser({
+  await notifyUser({ source: "platform",
     userId: user.id,
     subject: "Trientes — compliance access granted",
     text: `You have been granted compliance access on trientes.org (${parsed.grants

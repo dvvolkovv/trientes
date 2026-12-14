@@ -2460,7 +2460,7 @@
       "title": "偏好设置"
     },
     "alerts": {
-      "title": "价格提醒",
+      "title": "价格与地点提醒",
       "subtitle": "当代币越过你的阈值时立即收到通知。",
       "add": "添加提醒",
       "submit": "添加",
@@ -2493,7 +2493,8 @@
         "too_many": "已达到提醒上限。",
         "unknown_coin": "未知的代币。",
         "not_found": "未找到提醒。"
-      }
+      },
+      "channelsMoved": "频道已移至你的个人资料 → 通知"
     },
     "companies": {
       "title": "我的公司",
@@ -2628,7 +2629,8 @@
         "courses": "你购买的视频课程",
         "productInvites": "填写他人护照的邀请",
         "priceRequests": "可协商和按需定价",
-        "offers": "商家向你提供的内容"
+        "offers": "商家向你提供的内容",
+        "notifications": "所有内容汇总在一个信息流中"
       },
       "ctx": {
         "client": "我是客户",
@@ -11968,6 +11970,55 @@
       "country_invalid": "请从列表中选择一个国家",
       "too_many_areas": "国家或城市数量过多",
       "kind_required": "请选择至少一种你愿意接受的工作类型"
+    }
+  },
+  "notifications": {
+    "title": "通知",
+    "intro": "平台告诉你的所有内容——购买、工作、公司、申请——都在一个带来源标记的信息流中",
+    "empty": "暂时还没有。与你的购买、工作和公司相关的通知会显示在这里",
+    "filterAll": "全部",
+    "settingsLink": "渠道、每日上限和安静时段 →",
+    "source": {
+      "account": "账号",
+      "alerts": "价格和位置提醒",
+      "orders": "购买和订单",
+      "messages": "消息",
+      "work": "我的工作",
+      "market": "我策展的内容",
+      "company": "公司",
+      "compliance": "申请和决策",
+      "promos": "商店优惠",
+      "platform": "平台"
+    },
+    "held": {
+      "quiet_hours": "未发送到你的渠道：安静时段",
+      "daily_limit": "未发送到你的渠道：已达到每日上限"
+    },
+    "settings": {
+      "title": "通知",
+      "intro": "我们通过哪些方式联系你、多频繁联系、何时保持安静。你的个人中心里的信息流始终保留所有内容——这些设置只决定我们是否打断你",
+      "timezone": "你的时区",
+      "timezoneNone": "未设置",
+      "timezoneGuess": "使用 {zone}",
+      "timezoneHint": "安静时段需要时区：没有时区，「22:00」就不对应任何人的特定晚上",
+      "quietFrom": "安静开始于",
+      "quietTo": "安静结束于",
+      "quietHint": "在这段时间里我们不会通过 Telegram、邮箱或推送联系你。跨越午夜的时间段算作夜间：22:00–07:00 是一个时间段",
+      "dailyLimit": "每天打扰次数",
+      "dailyLimitNone": "不限",
+      "dailyLimitHint": "超过这个数量，当天的通知仅保留在信息流中",
+      "urgentNote": "安全和资金相关的信息始终会送达你：隐去「你的支付失败了」要比夜间一次提示更糟糕",
+      "save": "保存",
+      "saved": "已保存",
+      "error": {
+        "unauth": "登录后才能修改这些设置",
+        "timezone_invalid": "我们不认识这个时区——请从列表中选择一个",
+        "clock_invalid": "请按 HH:MM 格式输入时间",
+        "clock_pair": "请同时设置安静时段的开始和结束时间，或者都不设置",
+        "clock_same": "时段的开始和结束时间相同——这不算是一个时段",
+        "timezone_required": "请先选择你的时区：没有时区，安静时段就没有意义",
+        "limit_invalid": "请选择 1 到 5 之间的数字，或者选择「无限制」"
+      }
     }
   }
 }

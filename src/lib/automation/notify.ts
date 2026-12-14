@@ -35,7 +35,7 @@ export async function notifyRuleRecipients(input: {
         company: input.companyName,
         rule: input.ruleName,
       });
-      await notifyUser({ userId: user.id, subject, text: [input.text, url].join("\n\n"), url });
+      await notifyUser({ source: "company", companyId: input.companyId, userId: user.id, subject, text: [input.text, url].join("\n\n"), url });
     }
   } catch (error) {
     console.error("automation_notify_failed", input.companyId, input.ruleName, error);

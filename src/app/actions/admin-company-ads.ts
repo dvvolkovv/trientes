@@ -93,7 +93,7 @@ export async function approveAd(input: { adId: string }): Promise<Res> {
     action: "AD_APPROVED",
     subject: ad.title,
   });
-  void notifyUser({
+  void notifyUser({ source: "compliance",
     userId: ad.company.ownerUserId,
     text: `✅ Your banner item "${ownerText(ad.title)}" was approved and is now live on Trientes.`,
     subject: `Banner item approved: ${ownerText(ad.title)}`,
@@ -146,7 +146,7 @@ export async function rejectAd(input: {
     subject: ad.title,
   });
   if (input.silent !== true) {
-    void notifyUser({
+    void notifyUser({ source: "compliance",
       userId: ad.company.ownerUserId,
       text: `❌ Your banner item "${ownerText(ad.title)}" was not accepted.\nReason: ${reason}`,
       subject: `Banner item rejected: ${ownerText(ad.title)}`,

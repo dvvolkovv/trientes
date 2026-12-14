@@ -2460,7 +2460,7 @@
       "title": "Einstellungen"
     },
     "alerts": {
-      "title": "Preis-Alerts",
+      "title": "Preis- und Platzierungsalarme",
       "subtitle": "Bekomme eine Benachrichtigung, sobald ein Coin deinen Schwellenwert kreuzt.",
       "add": "Alert hinzufügen",
       "submit": "Hinzufügen",
@@ -2493,7 +2493,8 @@
         "too_many": "Alert-Limit erreicht.",
         "unknown_coin": "Unbekannter Coin.",
         "not_found": "Alert nicht gefunden."
-      }
+      },
+      "channelsMoved": "Kanäle wurden in dein Profil verschoben → Benachrichtigungen"
     },
     "companies": {
       "title": "Meine Unternehmen",
@@ -2628,7 +2629,8 @@
         "courses": "Gekaufte Videokurse",
         "productInvites": "Einladungen, den Pass einer anderen Person auszufüllen",
         "priceRequests": "Verhandelbare und auf Anfrage verfügbare Preise",
-        "offers": "Was Unternehmen dir anbieten"
+        "offers": "Was Unternehmen dir anbieten",
+        "notifications": "Alles in einem Feed"
       },
       "ctx": {
         "client": "Ich bin Kunde",
@@ -11968,6 +11970,55 @@
       "country_invalid": "Wähle ein Land aus der Liste.",
       "too_many_areas": "Zu viele Länder oder Städte.",
       "kind_required": "Wähle mindestens eine Art von Arbeit, für die du offen bist."
+    }
+  },
+  "notifications": {
+    "title": "Benachrichtigungen",
+    "intro": "Alles, was dir die Plattform mitgeteilt hat – Käufe, Arbeit, Unternehmen, Anträge – in einem Feed mit Quellangabe.",
+    "empty": "Noch nichts. Benachrichtigungen über deine Käufe, Arbeit und Unternehmen erscheinen hier.",
+    "filterAll": "Alle",
+    "settingsLink": "Kanäle, Tageslimit und Ruhezeiten →",
+    "source": {
+      "account": "Konto",
+      "alerts": "Kurs- und Ortsalarme",
+      "orders": "Käufe und Bestellungen",
+      "messages": "Nachrichten",
+      "work": "Meine Arbeit",
+      "market": "Was ich kuratiere",
+      "company": "Unternehmen",
+      "compliance": "Anträge und Entscheidungen",
+      "promos": "Angebote von Shops",
+      "platform": "Plattform"
+    },
+    "held": {
+      "quiet_hours": "Nicht an deine Kanäle gesendet: Ruhezeiten.",
+      "daily_limit": "Nicht an deine Kanäle gesendet: Tageslimit erreicht."
+    },
+    "settings": {
+      "title": "Benachrichtigungen",
+      "intro": "Wo wir dich erreichen, wie oft und wann wir still bleiben. Der Feed in deinem Bereich behält immer alles – diese Einstellungen bestimmen nur, ob wir dich unterbrechen.",
+      "timezone": "Deine Zeitzone",
+      "timezoneNone": "Nicht festgelegt",
+      "timezoneGuess": "{zone} verwenden",
+      "timezoneHint": "Ruhezeiten brauchen eine Zeitzone: Ohne ist «22:00» niemandes Abend im Besonderen.",
+      "quietFrom": "Ruhe von",
+      "quietTo": "Ruhe bis",
+      "quietHint": "In diesem Zeitraum schreiben wir nicht an Telegram, E-Mail oder Push. Ein Zeitraum über Mitternacht gehört zur Nacht: 22:00–07:00 ist ein Zeitraum.",
+      "dailyLimit": "Unterbrechungen pro Tag",
+      "dailyLimitNone": "Kein Limit",
+      "dailyLimitHint": "Darüber hinaus erscheinen die Benachrichtigungen des Tages nur im Feed",
+      "urgentNote": "Sicherheit und Geld erreichen dich immer: «Zahlung fehlgeschlagen» zu verstecken ist schlimmer als ein nächtlicher Ping",
+      "save": "Speichern",
+      "saved": "Gespeichert",
+      "error": {
+        "unauth": "Melde dich an, um das zu ändern",
+        "timezone_invalid": "Diese Zeitzone kennen wir nicht – wähle eine aus der Liste",
+        "clock_invalid": "Gib die Uhrzeit als HH:MM ein",
+        "clock_pair": "Lege beide Enden des Ruhezeitfensters fest – oder keins",
+        "clock_same": "Start und Ende des Fensters sind identisch – das ist kein Fenster",
+        "timezone_required": "Wähle zuerst deine Zeitzone – ohne sie bedeuten Ruhezeiten nichts",
+        "limit_invalid": "Wähle eine Zahl zwischen 1 und 5 oder «kein Limit»"
+      }
     }
   }
 }

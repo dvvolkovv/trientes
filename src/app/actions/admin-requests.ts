@@ -31,7 +31,7 @@ export async function approveRequest(input: { requestId: string; coingeckoIdOver
         select: { userId: true, symbol: true, name: true },
       });
       if (r) {
-        void notifyUser({
+        void notifyUser({ source: "compliance",
           userId: r.userId,
           text: `✅ Your coin request "${r.name} (${r.symbol})" was approved. It should appear on trientes.org within ~30 minutes.`,
           subject: `Coin request approved: ${r.symbol}`,
@@ -76,7 +76,7 @@ export async function rejectRequest(input: { requestId: string; rejectReason: st
   // Notify requestor (best-effort, never blocks the action). Goes to
   // whichever channel(s) the user opted into (Telegram and/or email).
   try {
-    if (!input.silent) void notifyUser({
+    if (!input.silent) void notifyUser({ source: "compliance",
       userId: req.userId,
       text: `❌ Your coin request "${req.name} (${req.symbol})" was not approved.\nReason: ${reason}\nYou can submit a new request with updated info if needed.`,
       subject: `Coin request not approved: ${req.symbol}`,

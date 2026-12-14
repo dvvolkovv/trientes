@@ -93,7 +93,7 @@ export async function raiseAndNotify(input: RaiseInput): Promise<void> {
   const url = input.caseId
     ? `${SITE_ORIGIN}/en/admin/cases/${input.caseId}`
     : `${SITE_ORIGIN}${input.url ?? "/en/admin/staff"}`;
-  void notifyUser({
+  void notifyUser({ source: "platform",
     userId: input.userId,
     subject: `${TELEGRAM_LINE[input.kind]}: ${input.title}`,
     text: `${TELEGRAM_LINE[input.kind]}\n${input.title}\n${url}`,

@@ -93,7 +93,7 @@ async function notifyPerson(input: {
     const subject = await rawMessage(locale, `notify.companyOffer.${input.key}.subject`, vars);
     const body = await rawMessage(locale, `notify.companyOffer.${input.key}.body`, vars);
     const excerpt = input.body.length > EXCERPT ? `${input.body.slice(0, EXCERPT)}…` : input.body;
-    await notifyUser({ userId: user.id, subject, text: [body, excerpt, url].join("\n\n"), url });
+    await notifyUser({ source: "work", userId: user.id, subject, text: [body, excerpt, url].join("\n\n"), url });
   } catch (error) {
     // Сбой вести работу не роняет (прецеденты `ensureCase` AN и `logCompanyAction` BE).
     console.error("company_offer_notify_failed", input.offerId, error);
@@ -332,7 +332,7 @@ async function notifyCompanyStaff(companyId: string, offerId: string, companyNam
       const body = await rawMessage(locale, "notify.companyOffer.personReplied.body", {
         company: companyName,
       });
-      await notifyUser({ userId: m.userId, subject, text: [body, url].join("\n\n"), url });
+      await notifyUser({ source: "work", userId: m.userId, subject, text: [body, url].join("\n\n"), url });
     }
   } catch (error) {
     console.error("company_offer_staff_notify_failed", offerId, error);

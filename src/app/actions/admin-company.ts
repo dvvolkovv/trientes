@@ -32,7 +32,7 @@ export async function approveCompany(input: { companyId: string }) {
     targetId: company.id,
     details: { displayName: company.displayName, legalName: company.legalName },
   });
-  void notifyUser({
+  void notifyUser({ source: "compliance",
     userId: company.ownerUserId,
     text: `✅ Your company "${company.displayName}" was approved on Trientes.\nhttps://trientes.org/en/companies/${company.id}`,
     subject: `Company approved: ${company.displayName}`,
@@ -69,7 +69,7 @@ export async function rejectCompany(input: { companyId: string; rejectionReason:
     details: { reason },
   });
   if (!input.silent) {
-    void notifyUser({
+    void notifyUser({ source: "compliance",
       userId: company.ownerUserId,
       text: `❌ Your company "${company.displayName}" was not approved.\nReason: ${reason}`,
       subject: `Company not approved: ${company.displayName}`,

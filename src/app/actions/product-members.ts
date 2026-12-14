@@ -404,7 +404,7 @@ async function notifyInvited(userId: string, vars: { product: string; steward: s
     steward: vars.steward,
     blocks: vars.blocks,
   });
-  await notifyUser({ userId, subject, text: `🤝 ${text}`, url: `/${locale}/cabinet/product-invites` });
+  await notifyUser({ source: "market", userId, subject, text: `🤝 ${text}`, url: `/${locale}/cabinet/product-invites` });
 }
 
 async function notifyRevoked(companyId: string, actorUserId: string, vars: { product: string; reason: string }) {
@@ -420,7 +420,7 @@ async function notifyRevoked(companyId: string, actorUserId: string, vars: { pro
       product: vars.product,
       reason: vars.reason,
     });
-    await notifyUser({ userId: m.userId, subject, text });
+    await notifyUser({ source: "market", userId: m.userId, subject, text });
   }
 }
 
@@ -445,6 +445,6 @@ async function notifySteward(
       product: product.name,
       company: vars.company ?? "",
     });
-    await notifyUser({ userId: m.userId, subject, text });
+    await notifyUser({ source: "market", userId: m.userId, subject, text });
   }
 }

@@ -205,6 +205,7 @@ export async function replyToReview(reviewId: string, body: string): Promise<Res
   });
   await notifyAuthorOfReply({
     authorUserId: review.userId,
+    companyId: review.companyId,
     productName: review.product.name,
     productSlug: review.product.slug,
     companyName: gate!.displayName,
@@ -362,6 +363,7 @@ export async function answerQuestion(input: {
   });
   await notifyAskerOfAnswer({
     askerUserId: question.userId,
+    companyId: input.companyId,
     productName: question.product.name,
     productSlug: question.product.slug,
     companyName: gate!.displayName,

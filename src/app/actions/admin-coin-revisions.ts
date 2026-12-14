@@ -42,7 +42,7 @@ export async function applyCoinRevision(revisionId: string): Promise<AdminRevisi
       details: { cardId: rev.cardId },
     },
   });
-  void notifyUser({
+  void notifyUser({ source: "market",
     userId: rev.authorId,
     text: `✅ Your change to "${rev.card.name}" is live.`,
     subject: `${rev.card.name} updated`,
@@ -80,7 +80,7 @@ export async function rejectCoinRevision(
       details: { cardId: rev.cardId, reason: note },
     },
   });
-  void notifyUser({
+  void notifyUser({ source: "market",
     userId: rev.authorId,
     text: `❌ Your change to "${rev.card.name}" was rejected: ${note}`,
     subject: `${rev.card.name}: change rejected`,
@@ -209,7 +209,7 @@ export async function transferCoinCard(input: {
       details: { toUserId: target.id, fromUserId: card.stewardUserId },
     },
   });
-  void notifyUser({
+  void notifyUser({ source: "market",
     userId: target.id,
     text: `🪙 You are now the owner of the "${card.name}" card on Trientes.`,
     subject: `${card.name}: ownership transferred`,

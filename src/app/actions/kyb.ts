@@ -138,7 +138,7 @@ export async function approveKyb(input: { companyId: string }) {
     actorId: admin.userId, action: "APPROVE_COMPANY", targetType: "Company", targetId: input.companyId,
     details: { kyb: true, displayName: company.displayName },
   });
-  void notifyUser({
+  void notifyUser({ source: "compliance",
     userId: company.ownerUserId,
     text: `🔒 KYB verification approved for "${company.displayName}". Your company now shows a Verified badge.`,
     subject: `KYB approved: ${company.displayName}`,
@@ -166,7 +166,7 @@ export async function rejectKyb(input: { companyId: string; reason: string }) {
     actorId: admin.userId, action: "REJECT_COMPANY", targetType: "Company", targetId: input.companyId,
     details: { kyb: true, reason },
   });
-  void notifyUser({
+  void notifyUser({ source: "compliance",
     userId: company.ownerUserId,
     text: `🔒 KYB verification not approved for "${company.displayName}".\nReason: ${reason}`,
     subject: `KYB not approved: ${company.displayName}`,

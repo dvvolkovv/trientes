@@ -75,7 +75,7 @@ export async function postOrderEvent(input: {
     const vars = { number: String(input.number), what };
     const subject = await rawMessage(locale, "notify.serviceOrder.subject", vars);
     const body = await rawMessage(locale, "notify.serviceOrder.body", vars);
-    await notifyUser({ userId: user.id, subject, text: [body, url].join("\n\n"), url });
+    await notifyUser({ source: "orders", userId: user.id, subject, text: [body, url].join("\n\n"), url });
   } catch (error) {
     console.error("order_event_notify_failed", input.orderId, input.event, error);
   }

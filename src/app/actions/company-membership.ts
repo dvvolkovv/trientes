@@ -156,7 +156,7 @@ async function notifyOwners(companyId: string, actorUserId: string, accepted: bo
   const what = accepted ? "accepted" : "declined";
   for (const o of owners) {
     if (o.userId === actorUserId) continue;
-    void notifyUser({
+    void notifyUser({ source: "company",
       userId: o.userId,
       text: `🤝 ${who} ${what} your team invitation for "${company?.displayName ?? "your company"}".`,
       subject: `Team invitation ${what}`,

@@ -2460,7 +2460,7 @@
       "title": "Postavke"
     },
     "alerts": {
-      "title": "Upozorenja o cijeni",
+      "title": "Upozorenja za cijene i lokacije",
       "subtitle": "Primite obavijest čim kovanica prijeđe vaš prag.",
       "add": "Dodajte upozorenje",
       "submit": "Dodajte",
@@ -2493,7 +2493,8 @@
         "too_many": "Dosegnuli ste ograničenje upozorenja.",
         "unknown_coin": "Nepoznata kovanica.",
         "not_found": "Upozorenje nije pronađeno."
-      }
+      },
+      "channelsMoved": "Kanali su premješteni u vaš profil → Obavijesti"
     },
     "companies": {
       "title": "Moje tvrtke",
@@ -2628,7 +2629,8 @@
         "courses": "Video tečajevi koje ste kupili",
         "productInvites": "Pozivnice za popunjavanje tuđe putovnice",
         "priceRequests": "Cijene po dogovoru i na zahtjev",
-        "offers": "Što vam poduzeća nude"
+        "offers": "Što vam poduzeća nude",
+        "notifications": "Sve u jednom feedu"
       },
       "ctx": {
         "client": "Ja sam korisnik",
@@ -11968,6 +11970,55 @@
       "country_invalid": "Odabrati državu s popisa",
       "too_many_areas": "Previše država ili gradova",
       "kind_required": "Odabrati barem jednu vrstu posla za koji ste otvoreni"
+    }
+  },
+  "notifications": {
+    "title": "Obavijesti",
+    "intro": "Sve što vam je platforma priopćila — kupnje, rad, poduzeća, prijave — u jednom feedu s oznakom izvora.",
+    "empty": "Još nema ničega. Ovdje će se prikazivati obavijesti o vašim kupnjama, radu i poduzećima.",
+    "filterAll": "Sve",
+    "settingsLink": "Kanali, dnevno ograničenje i tihi sati →",
+    "source": {
+      "account": "Račun",
+      "alerts": "Upozorenja o cijenama i lokacijama",
+      "orders": "Kupnje i narudžbe",
+      "messages": "Poruke",
+      "work": "Moj rad",
+      "market": "Što ja uređujem",
+      "company": "Tvrtka",
+      "compliance": "Prijave i odluke",
+      "promos": "Ponude trgovina",
+      "platform": "Platforma"
+    },
+    "held": {
+      "quiet_hours": "Nije poslano na vaše kanale: mirni sati.",
+      "daily_limit": "Nije poslano na vaše kanale: dosegnut je dnevni limit."
+    },
+    "settings": {
+      "title": "Obavijesti",
+      "intro": "Gdje vam se javljamo, koliko često i kada ostajemo tihi. Sažetak u vašem profilu uvijek čuva sve — ove postavke samo određuju hoćemo li vas prekidati.",
+      "timezone": "Vaša vremenska zona",
+      "timezoneNone": "Nije postavljeno",
+      "timezoneGuess": "Upotrijebiti {zone}",
+      "timezoneHint": "Mirni sati trebaju vremensku zonu: bez nje, «22:00» nije ničija večer posebno.",
+      "quietFrom": "Tišina od",
+      "quietTo": "Tišina do",
+      "quietHint": "Unutar ovog razdoblja ne pišemo na Telegram, email ni putem push poruka. Razdoblje preko ponoći pripada noći: 22:00–07:00 je jedno razdoblje.",
+      "dailyLimit": "Prekidi po danu",
+      "dailyLimitNone": "Bez limita",
+      "dailyLimitHint": "Iznad ovog broja obavijesti za taj dan ostaju samo u sažetku.",
+      "urgentNote": "Sigurnosne i novčane poruke uvijek vam stižu: sakriti «vaše plaćanje nije uspjelo» gore je od poruke usred noći.",
+      "save": "Spremiti",
+      "saved": "Spremljeno",
+      "error": {
+        "unauth": "Prijaviti se za promjenu ovoga.",
+        "timezone_invalid": "Ne poznajemo tu vremensku zonu — odabrati jednu s popisa.",
+        "clock_invalid": "Unijeti vrijeme kao HH:MM.",
+        "clock_pair": "Postaviti oba kraja razdoblja tišine ili nijedan.",
+        "clock_same": "Početak i kraj razdoblja isti su — to nije razdoblje.",
+        "timezone_required": "Najprije odabrati svoju vremensku zonu: bez nje mirni sati ne znače ništa.",
+        "limit_invalid": "Odabrati broj između 1 i 5 ili «bez limita»."
+      }
     }
   }
 }

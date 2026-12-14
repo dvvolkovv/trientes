@@ -228,7 +228,7 @@ export async function sendPromo(promoId: string, segment?: string | null) {
       body: promo.body,
       promoId: promo.id,
     });
-    const result = await notifyUser({
+    const result = await notifyUser({ source: "promos",
       userId: recipientId,
       subject: `${promo.company.displayName}: ${promo.title}`,
       text: message.text,

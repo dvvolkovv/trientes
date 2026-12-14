@@ -79,7 +79,7 @@ async function ownersOf(companyId: string): Promise<string[]> {
 function notifyOwners(owners: string[], exceptUserId: string, text: string, subject: string, url: string) {
   for (const uid of owners) {
     if (uid === exceptUserId) continue;
-    void notifyUser({ userId: uid, text, subject, url }).catch(() => {});
+    void notifyUser({ source: "company", userId: uid, text, subject, url }).catch(() => {});
   }
 }
 

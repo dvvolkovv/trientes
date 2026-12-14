@@ -69,7 +69,9 @@ export async function deleteMyAccount(confirm: boolean): Promise<Result> {
   // канал): человек должен узнать, если его запись удалил не он.
   if (user) {
     const locale = user.preferredLocale || "en";
-    await notifyUser({
+    await notifyUser({ source: "account",
+      // Запись уходит каскадом вместе с человеком — в ленту её не кладём.
+      skipFeed: true,
       userId,
       subject: await rawMessage(locale, "notify.accountDeleted.subject"),
       text: await rawMessage(locale, "notify.accountDeleted.text"),

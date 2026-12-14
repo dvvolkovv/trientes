@@ -38,7 +38,7 @@ export async function notifyBlockApproval(input: {
       const vars = { name: input.productName, block, comment: input.comment ?? "" };
       const subject = await rawMessage(locale, `notify.blockApproval.${input.kind}.subject`, vars);
       const body = await rawMessage(locale, `notify.blockApproval.${input.kind}.body`, vars);
-      await notifyUser({ userId: user.id, subject, text: [body, url].join("\n\n"), url });
+      await notifyUser({ source: "market", userId: user.id, subject, text: [body, url].join("\n\n"), url });
     }
   } catch (error) {
     console.error("block_approval_notify_failed", input.productId, input.kind, error);

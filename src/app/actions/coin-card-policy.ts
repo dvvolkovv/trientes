@@ -100,7 +100,7 @@ export async function updateCardPolicy(input: {
   });
   for (const s of signers) {
     if (s.userId === userId) continue;
-    void notifyUser({
+    void notifyUser({ source: "market",
       userId: s.userId,
       text: `✍️ A multisig policy change on "${card.name}" needs your signature.`,
       subject: `Signature needed for ${card.name}`,

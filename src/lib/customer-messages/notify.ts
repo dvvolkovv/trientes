@@ -64,7 +64,7 @@ export async function notifyStoreOfCustomerMessage(input: {
       const vars = { company: input.companyName };
       const subject = await rawMessage(locale, "notify.customerMessage.toStore.subject", vars);
       const body = await rawMessage(locale, "notify.customerMessage.toStore.body", vars);
-      await notifyUser({ userId: user.id, subject, text: [body, excerpt(input.body), url].join("\n\n"), url });
+      await notifyUser({ source: "messages", companyId: input.companyId, userId: user.id, subject, text: [body, excerpt(input.body), url].join("\n\n"), url });
     }
   } catch (error) {
     console.error("customer_message_notify_failed", input.threadId, error);
@@ -73,6 +73,7 @@ export async function notifyStoreOfCustomerMessage(input: {
 
 export async function notifyCustomerOfStoreReply(input: {
   userId: string;
+  companyId: string;
   companyName: string;
   threadId: string;
   body: string;
@@ -88,7 +89,7 @@ export async function notifyCustomerOfStoreReply(input: {
     const vars = { company: input.companyName };
     const subject = await rawMessage(locale, "notify.customerMessage.toCustomer.subject", vars);
     const body = await rawMessage(locale, "notify.customerMessage.toCustomer.body", vars);
-    await notifyUser({ userId: user.id, subject, text: [body, excerpt(input.body), url].join("\n\n"), url });
+    await notifyUser({ source: "messages", companyId: input.companyId, userId: user.id, subject, text: [body, excerpt(input.body), url].join("\n\n"), url });
   } catch (error) {
     console.error("store_reply_notify_failed", input.threadId, error);
   }

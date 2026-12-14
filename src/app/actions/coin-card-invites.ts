@@ -131,7 +131,7 @@ export async function acceptCardInvite(input: { token: string }) {
   const who = joiner?.username ?? joiner?.email ?? userId.slice(0, 6);
   for (const o of owners) {
     if (o.userId === userId) continue;
-    void notifyUser({
+    void notifyUser({ source: "market",
       userId: o.userId,
       text: `🪙 ${who} joined the "${invite.card.name}" coin card team as ${invite.role}.`,
       subject: `New teammate on ${invite.card.name}`,

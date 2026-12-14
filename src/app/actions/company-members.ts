@@ -155,7 +155,7 @@ async function notifyInvited(userId: string, companyName: string) {
     const locale = row?.preferredLocale ?? null;
     const text = await rawMessage(locale, "notify.companyInvite.text", { company: companyName });
     const subject = await rawMessage(locale, "notify.companyInvite.subject", { company: companyName });
-    void notifyUser({ userId, text: `🤝 ${text}`, subject }).catch(() => {});
+    void notifyUser({ source: "company", userId, text: `🤝 ${text}`, subject }).catch(() => {});
   } catch (e) {
     console.error("member invite notify failed", e);
   }

@@ -37,7 +37,7 @@ export async function notifyChatMention(input: {
       const vars = { author: input.authorLabel, company: input.companyName };
       const subject = await rawMessage(locale, "notify.chat.mention.subject", vars);
       const body = await rawMessage(locale, "notify.chat.mention.body", vars);
-      await notifyUser({ userId: user.id, subject, text: [body, excerpt, url].join("\n\n"), url });
+      await notifyUser({ source: "messages", companyId: input.companyId, userId: user.id, subject, text: [body, excerpt, url].join("\n\n"), url });
     }
   } catch (error) {
     // Сбой уведомления разговор не роняет: сказанное дороже письма о сказанном.

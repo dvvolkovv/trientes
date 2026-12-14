@@ -5,6 +5,8 @@
 import { prisma } from "@/lib/prisma";
 import { sendEmail } from "@/lib/email";
 import { sendWebPushToUser } from "@/lib/notify-web-push";
+import { channelVerdict, dayStart } from "@/lib/notifications/rules";
+import { URGENT_SOURCES, type NotifySource } from "@/lib/notifications/sources";
 
 export type NotifyChannel = "telegram" | "email" | "webpush";
 
@@ -14,11 +16,29 @@ export type NotifyInput = {
   subject?: string;    // email subject; falls back to first line of `text`
   html?: string;       // optional rich HTML for email; falls back to <pre>text</pre>
   url?: string;        // deep link used by the web-push notification onclick
+  /**
+   * Метка источника для общего потока (слайс GH, ТЗ универсального профиля).
+   * Поле обязательное и без умолчания: забытый вызов должен падать на сборке, а
+   * не класть в ленту «Прочее» (правило BE об обязательном разделе у `canWrite`).
+   */
+  source: NotifySource;
+  /** Чьё это предприятие, когда уведомление рабочее. */
+  companyId?: string | null;
+  /**
+   * Не класть запись в ленту: для уведомлений, которые человек получает **до**
+   * того, как у него есть кабинет, или вместо него (подтверждение почты).
+   * Умолчание — класть.
+   */
+  skipFeed?: true;
 };
 
 export type NotifyResult = {
   delivered: NotifyChannel[];
   skipped: { channel: NotifyChannel; reason: string }[];
+  /** Почему каналы промолчали целиком: тихие часы или дневной предел человека. */
+  held?: "quiet_hours" | "daily_limit";
+  /** Строка ленты, если она заведена. */
+  notificationId?: string;
 };
 
 // Send a Telegram message via the existing TELEGRAM_BOT_TOKEN. The user must
@@ -70,12 +90,52 @@ export async function notifyUser(input: NotifyInput): Promise<NotifyResult> {
     select: {
       email: true, emailVerified: true,
       notifyTelegram: true, notifyEmail: true, notifyWebPush: true,
+      timezone: true, quietFrom: true, quietTo: true, notifyDailyLimit: true,
     },
   });
   if (!user) return { delivered: [], skipped: [{ channel: "telegram", reason: "no_user" }] };
 
+  const now = new Date();
+  const title = input.subject ?? input.text.split("\n", 1)[0]!.slice(0, 160);
+
+  // Тихие часы и дневной предел гасят каналы, а не ленту: запись о событии
+  // человек должен найти в любом случае (спека GH, раздел 3).
+  const settings = {
+    timezone: user.timezone,
+    quietFrom: user.quietFrom,
+    quietTo: user.quietTo,
+    dailyLimit: user.notifyDailyLimit,
+  };
+  let sentToday = 0;
+  if (settings.dailyLimit != null) {
+    // Предел считает **несрочные** прерывания: иначе весть о деньгах тихо
+    // отбирала бы у человека его же настройку, и после трёх платежей он не
+    // услышал бы ни одного сообщения (поймано живым прогоном GH).
+    sentToday = await prisma.userNotification.count({
+      where: {
+        userId: input.userId,
+        deliveredAt: { gte: dayStart(now, settings.timezone) },
+        source: { notIn: [...URGENT_SOURCES] },
+      },
+    });
+  }
+  const verdict = channelVerdict(input.source, settings, sentToday, now);
+
   const delivered: NotifyChannel[] = [];
   const skipped: { channel: NotifyChannel; reason: string }[] = [];
+
+  if (!verdict.send) {
+    const notificationId = await recordFeed(input, title, [], verdict.reason, now);
+    return {
+      delivered: [],
+      skipped: (["telegram", "email", "webpush"] as NotifyChannel[]).map((channel) => ({
+        channel,
+        reason: verdict.reason,
+      })),
+      held: verdict.reason,
+      ...(notificationId ? { notificationId } : {}),
+    };
+  }
 
   if (user.notifyTelegram) {
     const chatId = await telegramChatIdForUser(input.userId);
@@ -121,5 +181,48 @@ export async function notifyUser(input: NotifyInput): Promise<NotifyResult> {
     skipped.push({ channel: "webpush", reason: "opted_out" });
   }
 
-  return { delivered, skipped };
+  const notificationId = await recordFeed(
+    input,
+    title,
+    delivered,
+    null,
+    delivered.length > 0 ? now : null,
+  );
+  return { delivered, skipped, ...(notificationId ? { notificationId } : {}) };
+}
+
+/**
+ * Строка общего потока. Сбой записи уведомление не роняет (прецеденты `ensureCase`
+ * AN и `logCompanyAction` BE): весть человеку дороже строки в ленте.
+ */
+async function recordFeed(
+  input: NotifyInput,
+  title: string,
+  channels: NotifyChannel[],
+  heldReason: "quiet_hours" | "daily_limit" | null,
+  deliveredAt: Date | null,
+): Promise<string | null> {
+  if (input.skipFeed) return null;
+  try {
+    const row = await prisma.userNotification.create({
+      data: {
+        userId: input.userId,
+        source: input.source,
+        companyId: input.companyId ?? null,
+        title,
+        // Первая строка уже ушла в заголовок — в тело кладём текст целиком:
+        // обрезать его значило бы потерять то, чего в канале не было.
+        body: input.text.slice(0, 4000),
+        url: input.url ?? null,
+        channels,
+        heldReason,
+        deliveredAt,
+      },
+      select: { id: true },
+    });
+    return row.id;
+  } catch (e) {
+    console.error("notification_feed_failed", input.userId, input.source, e);
+    return null;
+  }
 }

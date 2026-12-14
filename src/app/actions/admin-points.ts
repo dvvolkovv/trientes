@@ -33,7 +33,7 @@ export async function approvePoint(input: { pointId: string }) {
   void (async () => {
     const ownerId = await ownerIdOfPoint(point.companyId);
     if (!ownerId) return;
-    await notifyUser({
+    await notifyUser({ source: "compliance",
       userId: ownerId,
       text: `✅ Your point "${point.name}" was approved and is now visible on the navigator.\nhttps://trientes.org/en/companies/${point.companyId}`,
       subject: `Point approved: ${point.name}`,
@@ -66,7 +66,7 @@ export async function rejectPoint(input: { pointId: string; rejectReason: string
     if (input.silent) return;
     const ownerId = await ownerIdOfPoint(point.companyId);
     if (!ownerId) return;
-    await notifyUser({
+    await notifyUser({ source: "compliance",
       userId: ownerId,
       text: `❌ Your point "${point.name}" was not approved.\nReason: ${reason}`,
       subject: `Point not approved: ${point.name}`,

@@ -36,7 +36,7 @@ export async function notifyMediaClaim(input: {
     const subject = await rawMessage(locale, `notify.media.${input.kind}.subject`, vars);
     const body = await rawMessage(locale, `notify.media.${input.kind}.body`, vars);
     const url = input.urlPath ? `${SITE_ORIGIN}/${locale}${input.urlPath}` : undefined;
-    await notifyUser({
+    await notifyUser({ source: "compliance",
       userId: input.userId,
       subject,
       text: url ? [body, url].join("\n\n") : body,

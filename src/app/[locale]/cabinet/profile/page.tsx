@@ -8,6 +8,7 @@ import { ProfileSection } from "@/components/cabinet/profile-section";
 import { SettingsSection } from "@/components/cabinet/settings-section";
 import { SecuritySection } from "@/components/cabinet/security-section";
 import { DataSection } from "@/components/cabinet/data-section";
+import { NotificationsSection } from "@/components/cabinet/notifications-section";
 import { PersonProfileSection } from "@/components/cabinet/person-profile-section";
 import { prisma } from "@/lib/prisma";
 import { PERSON_FIELD_KEYS, levelOf, type CvEntry } from "@/lib/person/profile";
@@ -106,6 +107,10 @@ export default async function CabinetSectionPage({
           initialCurrency={user.preferredCurrency}
           initialTheme={user.preferredTheme}
         />
+
+        {/* Уведомления (слайс GH): каналы, предел и тихие часы — одно место на
+            все уведомления проекта, а не настройка ценовых оповещений. */}
+        <NotificationsSection userId={user.id} locale={locale} />
 
         <SecuritySection
           locale={locale}

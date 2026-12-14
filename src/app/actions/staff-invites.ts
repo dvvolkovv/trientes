@@ -148,7 +148,7 @@ export async function acceptStaffInvite(input: { token: string }) {
     where: { id: userId },
     select: { username: true, email: true, preferredLocale: true },
   });
-  await notifyUser({
+  await notifyUser({ source: "platform",
     userId: invite.invitedById,
     subject: "Trientes — compliance invite accepted",
     text: `${joiner?.username ?? joiner?.email ?? userId} accepted the compliance access invite (${parsed.grants

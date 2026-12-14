@@ -404,7 +404,7 @@ async function notifyRetail(input: {
       const vars = { product: input.productName, extra: input.extra ?? "" };
       const subject = await rawMessage(locale, `notify.priceRequest.${input.kind}.subject`, vars);
       const body = await rawMessage(locale, `notify.priceRequest.${input.kind}.body`, vars);
-      await notifyUser({ userId: user.id, subject, text: [body, url].filter(Boolean).join("\n\n"), url });
+      await notifyUser({ source: "market", userId: user.id, subject, text: [body, url].filter(Boolean).join("\n\n"), url });
     }
   } catch (error) {
     console.error("retail_price_notify_failed", input.kind, input.requestId, error);

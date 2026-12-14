@@ -3,28 +3,14 @@ import { getTranslations } from "next-intl/server";
 import { prisma } from "@/lib/prisma";
 import { CreateAlertForm } from "@/components/cabinet/create-alert-form";
 import { AlertRow } from "@/components/cabinet/alert-row";
-import { NotifyChannelsForm } from "@/components/cabinet/notify-channels-form";
 import { GeoAlertsBlock } from "@/components/cabinet/geo-alerts-block";
 
 type Props = {
   userId: string;
-  notifyTelegram: boolean;
-  notifyEmail: boolean;
-  hasEmail: boolean;
-  emailVerified: boolean;
-  hasTelegramLinked: boolean;
   locale: string;
 };
 
-export async function AlertsSection({
-  userId,
-  notifyTelegram,
-  notifyEmail,
-  hasEmail,
-  emailVerified,
-  hasTelegramLinked,
-  locale,
-}: Props) {
+export async function AlertsSection({ userId, locale }: Props) {
   const t = await getTranslations("cabinet.alerts");
   const [alerts, coins] = await Promise.all([
     prisma.priceAlert.findMany({
@@ -50,13 +36,14 @@ export async function AlertsSection({
           в «Подписках», и болезнь была общей для всех разделов (слайс BX). */}
       <p className="text-sm text-muted">{t("subtitle")}</p>
 
-      <NotifyChannelsForm
-        notifyTelegram={notifyTelegram}
-        notifyEmail={notifyEmail}
-        hasEmail={hasEmail}
-        emailVerified={emailVerified}
-        hasTelegramLinked={hasTelegramLinked}
-      />
+      {/* Каналы переехали в профиль (слайс GH): они управляют всеми
+          уведомлениями, а не только ценой монеты. Здесь остаётся ссылка —
+          двух дверей к одной настройке не держим (правило BW). */}
+      <p className="text-sm text-muted">
+        <Link href={`/${locale}/cabinet/profile#notifications`} className="underline">
+          {t("channelsMoved")}
+        </Link>
+      </p>
 
       <CreateAlertForm coins={coins} />
 

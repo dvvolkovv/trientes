@@ -53,7 +53,7 @@ export async function notifyPassIssued(input: {
     // Та же запись у нас есть — продублируем её каналами: человек мог привязать Telegram,
     // а письмо уйти в спам. Автору своего действия мы не пишем, но покупатель не автор.
     if (person) {
-      await notifyUser({ userId: person.id, subject, text, url: vars.url });
+      await notifyUser({ source: "orders", userId: person.id, subject, text, url: vars.url });
     }
     return sent;
   } catch (e) {
@@ -91,7 +91,7 @@ export async function notifyPassVisit(input: {
     const body = await rawMessage(locale, "notify.passes.visit.body", vars);
     const origin = (process.env.SITE_ORIGIN ?? "https://trientes.org").replace(/\/+$/, "");
     const url = `${origin}/${locale}/cabinet/passes/${input.passId}`;
-    await notifyUser({ userId: input.holderUserId, subject, text: [body, url].join("\n\n"), url });
+    await notifyUser({ source: "orders", userId: input.holderUserId, subject, text: [body, url].join("\n\n"), url });
   } catch (e) {
     console.error("pass_visit_notify_failed", e);
   }

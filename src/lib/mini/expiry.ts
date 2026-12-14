@@ -47,7 +47,7 @@ export async function runMiniExpirySweep(now: Date = new Date()): Promise<MiniEx
       const url = `${SITE_ORIGIN}/${locale}/cabinet/mini/${row.id}`;
       const subject = await rawMessage(locale, "notify.miniExpired.subject", { title: row.title });
       const body = await rawMessage(locale, "notify.miniExpired.body", { title: row.title });
-      await notifyUser({ userId: row.authorUserId, subject, text: [body, url].join("\n\n"), url });
+      await notifyUser({ source: "work", userId: row.authorUserId, subject, text: [body, url].join("\n\n"), url });
       // Штамп ставится и при сбое отправки ниже — иначе один замолчавший канал
       // заставил бы прогон звонить каждую ночь по одному и тому же поводу.
       await prisma.miniPassport.update({

@@ -101,7 +101,7 @@ export async function approveCompanyRevision(input: { revisionId: string }): Pro
     targetId: rev.companyId,
     details: { revisionId: rev.id, fields: changes.map((c) => c.field), reverifies },
   });
-  void notifyUser({
+  void notifyUser({ source: "compliance",
     userId: rev.company.ownerUserId,
     text: `✅ Changes to your company card "${rev.company.displayName}" were approved on Trientes.`,
     subject: `Company changes approved: ${rev.company.displayName}`,
@@ -139,7 +139,7 @@ export async function rejectCompanyRevision(input: {
     details: { revisionId: rev.id, reason },
   });
   if (input.silent !== true) {
-    void notifyUser({
+    void notifyUser({ source: "compliance",
       userId: rev.company.ownerUserId,
       text: `❌ Changes to your company card "${rev.company.displayName}" were not accepted.\nReason: ${reason}`,
       subject: `Company changes rejected: ${rev.company.displayName}`,

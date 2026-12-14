@@ -33,7 +33,7 @@ export async function notifyApplicantOfMessage(input: {
     const url = `${SITE_ORIGIN}/${locale}/cabinet/cases/${input.caseId}`;
     const body = await rawMessage(locale, "notify.caseMessage.body", vars);
     const subject = await rawMessage(locale, "notify.caseMessage.subject", vars);
-    await notifyUser({
+    await notifyUser({ source: "compliance",
       userId: input.applicantUserId,
       subject,
       text: [body, input.preview, url].join("\n\n"),

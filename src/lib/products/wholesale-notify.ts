@@ -65,7 +65,7 @@ export async function notifyWholesale(input: {
       const vars = { product: input.productName, extra: input.extra ?? "" };
       const subject = await rawMessage(locale, `notify.wholesale.${input.kind}.subject`, vars);
       const body = await rawMessage(locale, `notify.wholesale.${input.kind}.body`, vars);
-      await notifyUser({
+      await notifyUser({ source: "market",
         userId: user.id,
         subject,
         text: [body, url].filter(Boolean).join("\n\n"),

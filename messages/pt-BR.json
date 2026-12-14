@@ -2160,7 +2160,7 @@
     "categoryHint": "Define o rótulo no seu cartão público, a cor do alfinete no mapa e quais viajantes veem você na rota deles.",
     "category": {
       "grocery": "Mercearia",
-      "cafe": "Café",
+      "cafe": "Cafeteria",
       "restaurant": "Restaurante",
       "bar": "Bar",
       "fuel": "Posto de combustível",
@@ -2460,7 +2460,7 @@
       "title": "Preferências"
     },
     "alerts": {
-      "title": "Alertas de preço",
+      "title": "Alertas de preço e locais",
       "subtitle": "Receba um aviso assim que o preço cruzar seu limite.",
       "add": "Adicionar alerta",
       "submit": "Adicionar",
@@ -2493,7 +2493,8 @@
         "too_many": "Limite de alertas atingido.",
         "unknown_coin": "Moeda desconhecida.",
         "not_found": "Alerta não encontrado."
-      }
+      },
+      "channelsMoved": "Canais movidos para seu perfil → Notificações"
     },
     "companies": {
       "title": "Minhas empresas",
@@ -2628,7 +2629,8 @@
         "courses": "Cursos em vídeo que você comprou",
         "productInvites": "Convites para preencher o passaporte de outra pessoa",
         "priceRequests": "Preços negociáveis e sob solicitação",
-        "offers": "O que os estabelecimentos oferecem para você"
+        "offers": "O que os estabelecimentos oferecem para você",
+        "notifications": "Tudo em um só feed"
       },
       "ctx": {
         "client": "Sou cliente",
@@ -11968,6 +11970,55 @@
       "country_invalid": "Escolha um país da lista.",
       "too_many_areas": "Países ou cidades demais.",
       "kind_required": "Escolha pelo menos um tipo de trabalho ao qual você está aberto."
+    }
+  },
+  "notifications": {
+    "title": "Notificações",
+    "intro": "Tudo o que a plataforma informou a você — compras, trabalho, empresas, solicitações — em um só feed com indicação da origem",
+    "empty": "Nada ainda. As notificações sobre suas compras, trabalho e empresas vão aparecer aqui",
+    "filterAll": "Tudo",
+    "settingsLink": "Canais, limite diário e horário de silêncio →",
+    "source": {
+      "account": "Conta",
+      "alerts": "Alertas de preço e lugar",
+      "orders": "Compras e pedidos",
+      "messages": "Mensagens",
+      "work": "Meu trabalho",
+      "market": "O que eu curo",
+      "company": "Empresa",
+      "compliance": "Solicitações e decisões",
+      "promos": "Ofertas das lojas",
+      "platform": "Plataforma"
+    },
+    "held": {
+      "quiet_hours": "Não enviado para seus canais: horário de silêncio",
+      "daily_limit": "Não enviado para seus canais: limite diário atingido"
+    },
+    "settings": {
+      "title": "Notificações",
+      "intro": "Por onde vamos falar com você, com que frequência e quando ficar em silêncio. O feed no seu painel sempre guarda tudo — estas configurações só definem se vamos interromper você",
+      "timezone": "Seu fuso horário",
+      "timezoneNone": "Não definido",
+      "timezoneGuess": "Usar {zone}",
+      "timezoneHint": "O horário de silêncio precisa de um fuso horário: sem ele, «22:00» não é a noite de ninguém em particular",
+      "quietFrom": "Silenciar de",
+      "quietTo": "Silenciar até",
+      "quietHint": "Dentro desse intervalo não enviamos nada por Telegram, email nem push. Um intervalo que passa da meia-noite pertence à noite: 22:00–07:00 é um único intervalo",
+      "dailyLimit": "Interrupções por dia",
+      "dailyLimitNone": "Sem limite",
+      "dailyLimitHint": "Depois desse número, as notificações do dia ficam só no feed",
+      "urgentNote": "Segurança e dinheiro sempre chegam até você: esconder «seu pagamento falhou» é pior que um alerta no meio da noite",
+      "save": "Salvar",
+      "saved": "Salvo",
+      "error": {
+        "unauth": "Faça login para alterar isso",
+        "timezone_invalid": "Não conhecemos esse fuso horário — escolha um da lista",
+        "clock_invalid": "Informe a hora como HH:MM",
+        "clock_pair": "Defina as duas pontas do intervalo de silêncio ou nenhuma",
+        "clock_same": "O início e o fim do intervalo são iguais — isso não é um intervalo",
+        "timezone_required": "Escolha primeiro seu fuso horário: sem ele o horário de silêncio não significa nada",
+        "limit_invalid": "Escolha um número entre 1 e 5 ou «sem limite»"
+      }
     }
   }
 }

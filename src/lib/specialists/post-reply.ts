@@ -62,7 +62,7 @@ export async function notifyProOther(input: {
     const subject = await rawMessage(locale, `notify.specialistMessage.${input.key}.subject`, vars);
     const body = await rawMessage(locale, `notify.specialistMessage.${input.key}.body`, vars);
     const excerpt = input.body.length > EXCERPT ? `${input.body.slice(0, EXCERPT)}…` : input.body;
-    await notifyUser({ userId: user.id, subject, text: [body, excerpt, url].join("\n\n"), url });
+    await notifyUser({ source: "messages", userId: user.id, subject, text: [body, excerpt, url].join("\n\n"), url });
   } catch (error) {
     // Сбой уведомления разговор не роняет (прецеденты `ensureCase` AN и BE):
     // сообщение в нитке дороже письма о нём.

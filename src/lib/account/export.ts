@@ -102,6 +102,7 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     questions,
     answers,
     follows,
+    notifications,
     promoDeliveries,
     customerThreads,
     customerMessages,
@@ -157,6 +158,8 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     prisma.productQuestion.findMany(mine),
     prisma.productQuestionAnswer.findMany(mine),
     prisma.companyFollow.findMany(mine),
+    // Общий поток (слайс GH): всё, что платформа ему говорила, одним списком.
+    prisma.userNotification.findMany({ ...mine, orderBy: { createdAt: "desc" } }),
     prisma.promoDelivery.findMany(mine),
     prisma.customerThread.findMany({ where: { customerUserId: userId }, take }),
     prisma.customerMessage.findMany({
@@ -316,6 +319,7 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     productQuestions: section(questions, ["hiddenByUserId"]),
     questionAnswers: section(answers, ["hiddenByUserId"]),
     companyFollows: section(follows),
+    notifications: section(notifications),
     promoDeliveries: section(promoDeliveries),
     storeThreads: section(customerThreads),
     storeMessages: section(customerMessages, ["authorUserId"]),

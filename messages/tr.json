@@ -2460,7 +2460,7 @@
       "title": "Tercihler"
     },
     "alerts": {
-      "title": "Fiyat uyarıları",
+      "title": "Fiyat ve konum uyarıları",
       "subtitle": "Eşiği aştığı anda bildirim al.",
       "add": "Uyarı ekle",
       "submit": "Ekle",
@@ -2493,7 +2493,8 @@
         "too_many": "Uyarı limitine ulaşıldı.",
         "unknown_coin": "Bilinmeyen coin.",
         "not_found": "Uyarı bulunamadı."
-      }
+      },
+      "channelsMoved": "Kanallar profilinize taşındı → Bildirimler"
     },
     "companies": {
       "title": "Şirketlerim",
@@ -2628,7 +2629,8 @@
         "courses": "Satın aldığınız video kursları",
         "productInvites": "Başkasının pasaportunu doldurmak için davetler",
         "priceRequests": "Pazarlığa açık ve talep üzerine fiyatlar",
-        "offers": "İşletmelerin size sundukları"
+        "offers": "İşletmelerin size sundukları",
+        "notifications": "Her şey tek akışta"
       },
       "ctx": {
         "client": "Müşteriyim",
@@ -11968,6 +11970,55 @@
       "country_invalid": "Listeden bir ülke seçin.",
       "too_many_areas": "Çok fazla ülke veya şehir.",
       "kind_required": "Açık olduğunuz en az bir iş türü seçin."
+    }
+  },
+  "notifications": {
+    "title": "Bildirimler",
+    "intro": "Platformun size söylediği her şey — alışverişler, işler, şirketler, başvurular — kaynak etiketli tek bir akışta",
+    "empty": "Henüz bir şey yok. Alışverişleriniz, işleriniz ve şirketlerinizle ilgili bildirimler burada görünecek",
+    "filterAll": "Tümü",
+    "settingsLink": "Kanallar, günlük limit ve sessiz saatler →",
+    "source": {
+      "account": "Hesap",
+      "alerts": "Fiyat ve yer uyarıları",
+      "orders": "Satın almalar ve siparişler",
+      "messages": "Mesajlar",
+      "work": "İşim",
+      "market": "Küratörlüğüm",
+      "company": "Şirket",
+      "compliance": "Başvurular ve kararlar",
+      "promos": "Mağaza teklifleri",
+      "platform": "Platform"
+    },
+    "held": {
+      "quiet_hours": "Kanallarınıza gönderilmedi: sessiz saatler",
+      "daily_limit": "Kanallarınıza gönderilmedi: günlük sınıra ulaşıldı"
+    },
+    "settings": {
+      "title": "Bildirimler",
+      "intro": "Size nereden, ne sıklıkla ulaşacağımız ve ne zaman sessiz kalacağımız. Panelinizdeki akış her şeyi her zaman saklar — bu ayarlar yalnızca sizi bölüp bölmeyeceğimizi belirler.",
+      "timezone": "Saat diliminiz",
+      "timezoneNone": "Ayarlı değil",
+      "timezoneGuess": "{zone} kullan",
+      "timezoneHint": "Sessiz saatler için saat dilimi gerekir: olmadan, «22:00» kimsenin özel akşamı değildir.",
+      "quietFrom": "Şu saatten itibaren sessiz",
+      "quietTo": "Şu saate kadar sessiz",
+      "quietHint": "Bu zaman aralığında Telegram, e‑posta veya push ile yazmayız. Gece yarısını geçen bir aralık geceye aittir: 22:00–07:00 tek bir aralıktır.",
+      "dailyLimit": "Günlük kesinti sayısı",
+      "dailyLimitNone": "Sınır yok",
+      "dailyLimitHint": "Bu sayının ötesindeki bildirimler o gün yalnızca akışta kalır.",
+      "urgentNote": "Güvenlik ve para size her zaman ulaşır: «ödemeniz başarısız oldu»nu gizlemek, gece bildiriminden daha kötüdür.",
+      "save": "Kaydet",
+      "saved": "Kaydedildi",
+      "error": {
+        "unauth": "Bunu değiştirmek için oturum açın.",
+        "timezone_invalid": "Bu saat dilimini bilmiyoruz — listeden birini seçin.",
+        "clock_invalid": "Saati SS:DD biçiminde girin.",
+        "clock_pair": "Sessiz pencerenin her iki ucunu da ayarlayın ya da hiçbirini.",
+        "clock_same": "Pencerenin başlangıcı ve sonu aynı — bu bir pencere değil.",
+        "timezone_required": "Önce saat diliminizi seçin: onsuz sessiz saatlerin bir anlamı olmaz.",
+        "limit_invalid": "1 ile 5 arasında bir sayı ya da «sınır yok» seçin."
+      }
     }
   }
 }

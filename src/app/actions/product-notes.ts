@@ -204,7 +204,7 @@ async function notifyMentions(input: {
       const vars = { product: input.productName };
       const subject = await rawMessage(locale, "notify.productNote.mentioned.subject", vars);
       const body = await rawMessage(locale, "notify.productNote.mentioned.body", vars);
-      await notifyUser({
+      await notifyUser({ source: "market",
         userId: user.id,
         subject,
         text: [body, input.body, url].join("\n\n"),

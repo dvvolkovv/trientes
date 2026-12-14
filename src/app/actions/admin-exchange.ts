@@ -29,7 +29,7 @@ export async function approveExchange(input: { exchangeId: string }) {
     targetId: exchange.id,
     details: { displayName: exchange.displayName },
   });
-  void notifyUser({
+  void notifyUser({ source: "compliance",
     userId: exchange.ownerUserId,
     text: `✅ Your exchange "${exchange.displayName}" was approved on Trientes.\nhttps://trientes.org/en/exchanges`,
     subject: `Exchange approved: ${exchange.displayName}`,
@@ -61,7 +61,7 @@ export async function rejectExchange(input: { exchangeId: string; rejectionReaso
     details: { reason },
   });
   if (!input.silent) {
-    void notifyUser({
+    void notifyUser({ source: "compliance",
       userId: exchange.ownerUserId,
       text: `❌ Your exchange "${exchange.displayName}" was not approved.\nReason: ${reason}`,
       subject: `Exchange not approved: ${exchange.displayName}`,

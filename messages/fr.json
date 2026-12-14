@@ -2460,7 +2460,7 @@
       "title": "Préférences"
     },
     "alerts": {
-      "title": "Alertes de prix",
+      "title": "Alertes de prix et de lieu",
       "subtitle": "Sois notifié dès qu'une crypto franchit ton seuil.",
       "add": "Ajouter une alerte",
       "submit": "Ajouter",
@@ -2493,7 +2493,8 @@
         "too_many": "Limite d'alertes atteinte.",
         "unknown_coin": "Coin inconnu.",
         "not_found": "Alerte introuvable."
-      }
+      },
+      "channelsMoved": "Les canaux ont été déplacés vers votre profil → Notifications"
     },
     "companies": {
       "title": "Mes entreprises",
@@ -2628,7 +2629,8 @@
         "courses": "Cours vidéo que vous avez achetés",
         "productInvites": "Invitations pour remplir le passeport de quelqu’un d’autre",
         "priceRequests": "Prix négociables et sur demande",
-        "offers": "Ce que les entreprises vous proposent"
+        "offers": "Ce que les entreprises vous proposent",
+        "notifications": "Tout dans un seul fil"
       },
       "ctx": {
         "client": "Je suis client",
@@ -11968,6 +11970,55 @@
       "country_invalid": "Choisissez un pays dans la liste",
       "too_many_areas": "Trop de pays ou de villes",
       "kind_required": "Choisissez au moins un type de travail que vous acceptez"
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "intro": "Tout ce que la plateforme vous a indiqué — achats, travail, entreprises, candidatures — dans un seul fil avec une indication de la source",
+    "empty": "Rien pour l’instant. Les notifications concernant vos achats, votre travail et vos entreprises apparaîtront ici",
+    "filterAll": "Tout",
+    "settingsLink": "Canaux, limite quotidienne et heures silencieuses →",
+    "source": {
+      "account": "Compte",
+      "alerts": "Alertes de prix et de lieu",
+      "orders": "Achats et commandes",
+      "messages": "Messages",
+      "work": "Mon travail",
+      "market": "Ce que je sélectionne",
+      "company": "Entreprise",
+      "compliance": "Demandes et décisions",
+      "promos": "Offres des boutiques",
+      "platform": "Plateforme"
+    },
+    "held": {
+      "quiet_hours": "Non envoyées à vos canaux : heures calmes.",
+      "daily_limit": "Non envoyées à vos canaux : limite quotidienne atteinte."
+    },
+    "settings": {
+      "title": "Notifications",
+      "intro": "Où nous vous joignons, à quelle fréquence, et quand rester discret. Le flux dans votre espace conserve toujours tout — ces réglages décident seulement si nous vous interrompons.",
+      "timezone": "Votre fuseau horaire",
+      "timezoneNone": "Non défini",
+      "timezoneGuess": "Utiliser {zone}",
+      "timezoneHint": "Les heures calmes ont besoin d’un fuseau horaire : sans lui, «22:00» n’est le soir de personne en particulier.",
+      "quietFrom": "Calme de",
+      "quietTo": "Calme jusqu’à",
+      "quietHint": "Dans cette plage, nous n’écrivons pas sur Telegram, par email ni en push. Une plage qui traverse minuit appartient à la nuit : 22:00–07:00 est une seule plage.",
+      "dailyLimit": "Interruptions par jour",
+      "dailyLimitNone": "Aucune limite",
+      "dailyLimitHint": "Au-delà de ce nombre, les notifications du jour restent seulement dans le flux.",
+      "urgentNote": "Sécurité et argent vous parviennent toujours : masquer «votre paiement a échoué» est pire qu’un ping nocturne.",
+      "save": "Enregistrer",
+      "saved": "Enregistré",
+      "error": {
+        "unauth": "Connectez-vous pour modifier ceci.",
+        "timezone_invalid": "Nous ne connaissons pas ce fuseau horaire — choisissez-en un dans la liste.",
+        "clock_invalid": "Saisissez l’heure au format HH:MM.",
+        "clock_pair": "Définissez les deux extrémités de la plage calme, ou aucune.",
+        "clock_same": "Le début et la fin de la plage sont identiques — ce n’est pas une plage.",
+        "timezone_required": "Choisissez d’abord votre fuseau horaire : sans lui, les heures calmes ne veulent rien dire.",
+        "limit_invalid": "Choisissez un nombre entre 1 et 5, ou «aucune limite»."
+      }
     }
   }
 }

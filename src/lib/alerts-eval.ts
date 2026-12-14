@@ -108,6 +108,7 @@ export async function runAlertsEval(deps: Deps): Promise<EvalSummary> {
           data: { triggered: true, lastFiredAt: new Date() },
         });
         await notify({
+          source: "alerts",
           userId: a.userId,
           text: formatAlertText(a.symbol, a.op, a.threshold, price),
           subject: `Trientes alert: ${a.symbol.toUpperCase()} ${a.op === "GTE" ? "≥" : "≤"} $${a.threshold}`,

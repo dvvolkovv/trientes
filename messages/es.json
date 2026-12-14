@@ -2460,7 +2460,7 @@
       "title": "Preferencias"
     },
     "alerts": {
-      "title": "Alertas de precio",
+      "title": "Alertas de precio y de ubicación",
       "subtitle": "Recibe un aviso en cuanto el precio cruce tu umbral.",
       "add": "Añadir alerta",
       "submit": "Añadir",
@@ -2493,7 +2493,8 @@
         "too_many": "Has alcanzado el límite de alertas.",
         "unknown_coin": "Moneda desconocida.",
         "not_found": "Alerta no encontrada."
-      }
+      },
+      "channelsMoved": "Canales trasladados a tu perfil → Notificaciones"
     },
     "companies": {
       "title": "Mis empresas",
@@ -2628,7 +2629,8 @@
         "courses": "Cursos en video que compraste",
         "productInvites": "Invitaciones para completar el pasaporte de otra persona",
         "priceRequests": "Precios negociables y a petición",
-        "offers": "Lo que los negocios te ofrecen"
+        "offers": "Lo que los negocios te ofrecen",
+        "notifications": "Todo en un solo feed"
       },
       "ctx": {
         "client": "Soy cliente",
@@ -11968,6 +11970,55 @@
       "country_invalid": "Elige un país de la lista.",
       "too_many_areas": "Demasiados países o ciudades.",
       "kind_required": "Elige al menos un tipo de trabajo al que estás abierto."
+    }
+  },
+  "notifications": {
+    "title": "Notificaciones",
+    "intro": "Todo lo que la plataforma te dijo — compras, trabajo, empresas, solicitudes — en un solo feed con una etiqueta de origen",
+    "empty": "Nada todavía. Aquí aparecerán las notificaciones sobre tus compras, trabajo y empresas",
+    "filterAll": "Todo",
+    "settingsLink": "Canales, límite diario y horas de silencio →",
+    "source": {
+      "account": "Cuenta",
+      "alerts": "Alertas de precio y lugar",
+      "orders": "Compras y pedidos",
+      "messages": "Mensajes",
+      "work": "Mi trabajo",
+      "market": "Lo que yo curé",
+      "company": "Empresa",
+      "compliance": "Solicitudes y decisiones",
+      "promos": "Ofertas de tiendas",
+      "platform": "Plataforma"
+    },
+    "held": {
+      "quiet_hours": "No se envió a tus canales: horas de silencio",
+      "daily_limit": "No se envió a tus canales: se alcanzó el límite diario"
+    },
+    "settings": {
+      "title": "Notificaciones",
+      "intro": "Dónde te contactamos, con qué frecuencia y cuándo guardar silencio. El feed en tu panel siempre guarda todo: estos ajustes solo deciden si te interrumpimos.",
+      "timezone": "Tu zona horaria",
+      "timezoneNone": "Sin establecer",
+      "timezoneGuess": "Usar {zone}",
+      "timezoneHint": "Las horas de silencio necesitan una zona horaria: sin una, «22:00» no es la noche de nadie en particular.",
+      "quietFrom": "Silencio desde",
+      "quietTo": "Silencio hasta",
+      "quietHint": "Dentro de esta franja no escribimos por Telegram, correo ni push. Una franja que cruza la medianoche pertenece a la noche: 22:00–07:00 es una sola franja.",
+      "dailyLimit": "Interrupciones por día",
+      "dailyLimitNone": "Sin límite",
+      "dailyLimitHint": "Más allá de este número, las notificaciones del día se quedan solo en el feed.",
+      "urgentNote": "Seguridad y dinero siempre te llegan: ocultar «tu pago falló» es peor que un aviso nocturno.",
+      "save": "Guardar",
+      "saved": "Guardado",
+      "error": {
+        "unauth": "Inicia sesión para cambiar esto.",
+        "timezone_invalid": "No conocemos esa zona horaria: elige una de la lista.",
+        "clock_invalid": "Introduce la hora como HH:MM.",
+        "clock_pair": "Configura ambos extremos de la franja de silencio o ninguno.",
+        "clock_same": "El inicio y el final de la franja son iguales: eso no es una franja.",
+        "timezone_required": "Elige primero tu zona horaria: sin ella las horas de silencio no significan nada.",
+        "limit_invalid": "Elige un número entre 1 y 5, o «sin límite»."
+      }
     }
   }
 }

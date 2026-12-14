@@ -145,7 +145,7 @@ export async function acceptInvite(input: { token: string }) {
   const who = joiner?.username ?? joiner?.email ?? userId.slice(0, 6);
   for (const o of owners) {
     if (o.userId === userId) continue;
-    void notifyUser({
+    void notifyUser({ source: "company",
       userId: o.userId,
       text: `🤝 ${who} joined "${invite.company.displayName}" on Trientes as ${invite.role}.`,
       subject: `New teammate in ${invite.company.displayName}`,

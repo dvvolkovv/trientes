@@ -2460,7 +2460,7 @@
       "title": "Nastavenia"
     },
     "alerts": {
-      "title": "Cenové upozornenia",
+      "title": "Upozornenia na ceny a miesta",
       "subtitle": "Dostanete upozornenie, keď minca prekročí vašu hranicu.",
       "add": "Pridať upozornenie",
       "submit": "Pridať",
@@ -2493,7 +2493,8 @@
         "too_many": "Dosiahli ste limit upozornení.",
         "unknown_coin": "Neznáma minca.",
         "not_found": "Upozornenie sa nenašlo."
-      }
+      },
+      "channelsMoved": "Kanály boli presunuté do vášho profilu → Upozornenia"
     },
     "companies": {
       "title": "Moje spoločnosti",
@@ -2628,7 +2629,8 @@
         "courses": "Videokurzy, ktoré ste si kúpili",
         "productInvites": "Pozvánky na vyplnenie niekoho iného pasu",
         "priceRequests": "Ceny dohodou a na požiadanie",
-        "offers": "Čo vám ponúkajú podniky"
+        "offers": "Čo vám ponúkajú podniky",
+        "notifications": "Všetko v jednom feede"
       },
       "ctx": {
         "client": "Som zákazník",
@@ -11968,6 +11970,55 @@
       "country_invalid": "Vyberte krajinu zo zoznamu",
       "too_many_areas": "Príliš veľa krajín alebo miest",
       "kind_required": "Vyberte aspoň jeden typ práce, na ktorý ste otvorení"
+    }
+  },
+  "notifications": {
+    "title": "Upozornenia",
+    "intro": "Všetko, čo vám platforma povedala — nákupy, práca, firmy, žiadosti — v jednom feede so štítkom zdroja.",
+    "empty": "Zatiaľ nič. Tu sa zobrazia upozornenia o vašich nákupoch, práci a firmách.",
+    "filterAll": "Všetko",
+    "settingsLink": "Kanály, denný limit a tiché hodiny →",
+    "source": {
+      "account": "Účet",
+      "alerts": "Cenové a miestne upozornenia",
+      "orders": "Nákupy a objednávky",
+      "messages": "Správy",
+      "work": "Moja práca",
+      "market": "Čo kurátorujem",
+      "company": "Firma",
+      "compliance": "Žiadosti a rozhodnutia",
+      "promos": "Ponuky od obchodov",
+      "platform": "Platforma"
+    },
+    "held": {
+      "quiet_hours": "Neposlané do vašich kanálov: tiché hodiny.",
+      "daily_limit": "Neposlané do vašich kanálov: dosiahnutý denný limit."
+    },
+    "settings": {
+      "title": "Upozornenia",
+      "intro": "Kam vás zastihneme, ako často a kedy zostať ticho. Feed vo vašom profile vždy uchová všetko — tieto nastavenia len určujú, či vás budeme prerušovať.",
+      "timezone": "Vaše časové pásmo",
+      "timezoneNone": "Nenastavené",
+      "timezoneGuess": "Použiť {zone}",
+      "timezoneHint": "Tichý režim potrebuje časové pásmo: bez neho nie je «22:00» večerom nikoho konkrétneho.",
+      "quietFrom": "Ticho od",
+      "quietTo": "Ticho do",
+      "quietHint": "V tomto intervale vám nepíšeme na Telegram, e‑mail ani cez push. Interval, ktorý prechádza cez polnoc, patrí do noci: 22:00–07:00 je jedno okno.",
+      "dailyLimit": "Prerušení za deň",
+      "dailyLimitNone": "Bez limitu",
+      "dailyLimitHint": "Po prekročení tohto počtu zostanú denné upozornenia len vo feede.",
+      "urgentNote": "Bezpečnosť a peniaze sa k vám vždy dostanú: skryť «vaša platba zlyhala» je horšie než ping v noci.",
+      "save": "Uložiť",
+      "saved": "Uložené",
+      "error": {
+        "unauth": "Na zmenu sa prihláste.",
+        "timezone_invalid": "Toto časové pásmo nepoznáme — vyberte si ho zo zoznamu.",
+        "clock_invalid": "Zadajte čas v tvare HH:MM.",
+        "clock_pair": "Nastavte oba konce tichého intervalu, alebo ani jeden.",
+        "clock_same": "Začiatok a koniec intervalu sú rovnaké — to nie je okno.",
+        "timezone_required": "Najprv si vyberte časové pásmo: bez neho tiché hodiny nedávajú zmysel.",
+        "limit_invalid": "Vyberte číslo medzi 1 a 5, alebo «bez limitu»."
+      }
     }
   }
 }

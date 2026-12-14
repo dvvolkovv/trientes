@@ -50,7 +50,7 @@ export async function notifyNewLesson(lessonId: string): Promise<{ sent: number 
       const subject = await rawMessage(locale, "notify.courses.newLesson.subject", vars);
       const body = await rawMessage(locale, "notify.courses.newLesson.body", vars);
       const url = `${SITE_ORIGIN}/${locale}/cabinet/courses/${lesson.product.id}`;
-      await notifyUser({ userId: a.userId, subject, text: `${body}\n\n${url}`, url });
+      await notifyUser({ source: "orders", userId: a.userId, subject, text: `${body}\n\n${url}`, url });
       sent += 1;
     }
     return { sent };

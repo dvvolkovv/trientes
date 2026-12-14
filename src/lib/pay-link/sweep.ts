@@ -62,7 +62,7 @@ async function raiseAlarm(companyId: string, linkId: string, was: string, now: s
     select: { id: true },
   });
   for (const row of staff) {
-    await notifyUser({
+    await notifyUser({ source: "company",
       userId: row.id,
       subject: "Pay link merchant mismatch",
       text:
