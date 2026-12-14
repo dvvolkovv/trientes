@@ -12101,5 +12101,40 @@
         "expired": "Expired without a purchase"
       }
     }
+  },
+  "voiceInput": {
+    "open": "Dictate a message",
+    "close": "Close",
+    "intro": "Record your message, and speech becomes text. The AI edit fixes recognition, punctuation and filler words — nothing is sent until you insert the text and press send yourself.",
+    "record": "Start recording",
+    "listening": "Listening… {seconds} s",
+    "stop": "Stop",
+    "working": "Working…",
+    "rawTitle": "Recognised",
+    "polish": "Edit with AI",
+    "insertRaw": "Insert as is",
+    "again": "Record again",
+    "draftTitle": "Draft after AI",
+    "showCompare": "Compare with the recognised text",
+    "hideCompare": "Hide the recognised text",
+    "wasLabel": "Before:",
+    "insert": "Insert into the message",
+    "inserted": "The text is in the message field — edit it and press send.",
+    "always": "Always edit with AI before sending",
+    "promise": "The AI adds no meaning of its own: it only fixes recognition, punctuation and repetitions. The recording is used for recognition only and is not stored. To send your voice itself, use the voice message button.",
+    "err": {
+      "no_mic": "The microphone is not available — allow it in the browser settings.",
+      "unauth": "Sign in to use voice input.",
+      "empty": "Nothing was recognised — try recording again, closer to the microphone.",
+      "too_large": "The recording is too large.",
+      "too_long": "The text is too long for an AI edit.",
+      "bad_type": "This browser produced an audio format we cannot read.",
+      "daily_limit": "You have used today's voice input — it will be available again tomorrow.",
+      "not_configured": "AI editing is not available right now — you can insert the recognised text as is.",
+      "upstream": "AI editing is not available right now — you can insert the recognised text as is.",
+      "timeout": "The service did not answer in time — try again or insert the recognised text as is.",
+      "unreadable": "The AI edit did not come out right — insert the recognised text as is or record again.",
+      "failed": "Something went wrong — try again."
+    }
   }
 }

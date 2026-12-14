@@ -12101,5 +12101,40 @@
         "expired": "Expirou sem uma compra"
       }
     }
+  },
+  "voiceInput": {
+    "open": "Ditado de mensagem",
+    "close": "Fechar",
+    "intro": "Grave sua mensagem e a fala vira texto. A edição com IA corrige o reconhecimento, a pontuação e palavras de preenchimento — nada é enviado até você inserir o texto e apertar enviar.",
+    "record": "Iniciar gravação",
+    "listening": "Ouvindo… {seconds} s",
+    "stop": "Parar",
+    "working": "Processando…",
+    "rawTitle": "Reconhecido",
+    "polish": "Editar com IA",
+    "insertRaw": "Inserir como está",
+    "again": "Gravar novamente",
+    "draftTitle": "Rascunho após IA",
+    "showCompare": "Comparar com o texto reconhecido",
+    "hideCompare": "Ocultar o texto reconhecido",
+    "wasLabel": "Antes:",
+    "insert": "Inserir na mensagem",
+    "inserted": "O texto está no campo da mensagem — edite e aperte enviar.",
+    "always": "Sempre editar com IA antes de enviar",
+    "promise": "A IA não adiciona significado próprio: ela só corrige reconhecimento, pontuação e repetições. A gravação é usada apenas para reconhecimento e não é armazenada. Para enviar sua voz em si, use o botão de mensagem de voz.",
+    "err": {
+      "no_mic": "O microfone não está disponível — permita-o nas configurações do navegador.",
+      "unauth": "Entre na conta para usar a entrada por voz.",
+      "empty": "Nada foi reconhecido — tente gravar novamente, mais perto do microfone.",
+      "too_large": "A gravação é muito grande.",
+      "too_long": "O texto é muito longo para edição com IA.",
+      "bad_type": "Este navegador gerou um formato de áudio que não conseguimos ler.",
+      "daily_limit": "Você já usou a entrada por voz de hoje — ela ficará disponível novamente amanhã.",
+      "not_configured": "A edição por IA não está disponível agora — você pode inserir o texto reconhecido como está",
+      "upstream": "A edição por IA não está disponível agora — você pode inserir o texto reconhecido como está",
+      "timeout": "O serviço não respondeu a tempo — tente de novo ou insira o texto reconhecido como está",
+      "unreadable": "A edição da IA não saiu direito — insira o texto reconhecido como está ou grave de novo",
+      "failed": "Algo deu errado — tente de novo"
+    }
   }
 }

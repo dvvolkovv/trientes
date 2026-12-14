@@ -12101,5 +12101,40 @@
         "expired": "Venció sin una compra"
       }
     }
+  },
+  "voiceInput": {
+    "open": "Dictar un mensaje",
+    "close": "Cerrar",
+    "intro": "Graba tu mensaje y el habla se convertirá en texto. La edición con IA corrige el reconocimiento, la puntuación y las muletillas: nada se envía hasta que insertes el texto y pulses enviar tú mismo",
+    "record": "Comenzar a grabar",
+    "listening": "Escuchando… {seconds} s",
+    "stop": "Detener",
+    "working": "Procesando…",
+    "rawTitle": "Reconocido",
+    "polish": "Editar con IA",
+    "insertRaw": "Insertar tal cual",
+    "again": "Grabar de nuevo",
+    "draftTitle": "Borrador tras IA",
+    "showCompare": "Comparar con el texto reconocido",
+    "hideCompare": "Ocultar el texto reconocido",
+    "wasLabel": "Antes:",
+    "insert": "Insertar en el mensaje",
+    "inserted": "El texto está en el campo del mensaje — edítalo y pulsa enviar.",
+    "always": "Editar siempre con IA antes de enviar",
+    "promise": "La IA no añade significado propio: solo corrige el reconocimiento, la puntuación y las repeticiones. La grabación se usa solo para el reconocimiento y no se almacena. Para enviar tu voz como tal, usa el botón de mensaje de voz.",
+    "err": {
+      "no_mic": "El micrófono no está disponible — permítelo en la configuración del navegador.",
+      "unauth": "Inicia sesión para usar la entrada de voz.",
+      "empty": "No se reconoció nada — intenta grabar de nuevo, más cerca del micrófono.",
+      "too_large": "La grabación es demasiado grande.",
+      "too_long": "El texto es demasiado largo para que la IA lo edite.",
+      "bad_type": "Este navegador produjo un formato de audio que no podemos leer.",
+      "daily_limit": "Ya has usado la entrada de voz de hoy — volverá a estar disponible mañana.",
+      "not_configured": "La edición con IA no está disponible ahora mismo — puedes insertar el texto reconocido tal cual.",
+      "upstream": "La edición con IA no está disponible ahora mismo — puedes insertar el texto reconocido tal cual.",
+      "timeout": "El servicio no respondió a tiempo — inténtalo de nuevo o inserta el texto reconocido tal cual.",
+      "unreadable": "La edición de la IA no salió bien — inserta el texto reconocido tal cual o graba de nuevo.",
+      "failed": "Algo salió mal — inténtalo de nuevo."
+    }
   }
 }

@@ -2644,7 +2644,7 @@
         "earn": "Verdienst",
         "market": "Markt",
         "work": "Meine Arbeit",
-        "service": "Tools"
+        "service": "Werkzeuge"
       }
     },
     "appearance": {
@@ -12100,6 +12100,41 @@
         "cancelled": "Storniert",
         "expired": "Abgelaufen ohne Kauf"
       }
+    }
+  },
+  "voiceInput": {
+    "open": "Nachricht diktieren",
+    "close": "Schließen",
+    "intro": "Nimm deine Nachricht auf, und Sprache wird zu Text. Die KI-Bearbeitung korrigiert Erkennung, Zeichensetzung und Füllwörter – nichts wird gesendet, bis du den Text einfügst und selbst auf Senden drückst.",
+    "record": "Aufnahme starten",
+    "listening": "Hört zu… {seconds} s",
+    "stop": "Stopp",
+    "working": "Arbeite…",
+    "rawTitle": "Erkannt",
+    "polish": "Mit KI bearbeiten",
+    "insertRaw": "Unverändert einfügen",
+    "again": "Nochmal aufnehmen",
+    "draftTitle": "Entwurf nach KI",
+    "showCompare": "Mit dem erkannten Text vergleichen",
+    "hideCompare": "Erkannten Text ausblenden",
+    "wasLabel": "Vorher:",
+    "insert": "In die Nachricht einfügen",
+    "inserted": "Der Text steht im Nachrichtenfeld – bearbeite ihn und drücke auf Senden.",
+    "always": "Vor dem Senden immer mit KI bearbeiten",
+    "promise": "Die KI fügt keinen eigenen Inhalt hinzu: Sie korrigiert nur Erkennung, Zeichensetzung und Wiederholungen. Die Aufnahme dient nur zur Erkennung und wird nicht gespeichert. Um deine Stimme selbst zu senden, nutze die Sprachnachrichten-Taste.",
+    "err": {
+      "no_mic": "Das Mikrofon ist nicht verfügbar – erlaube es in den Browser-Einstellungen.",
+      "unauth": "Melde dich an, um Spracheingabe zu nutzen.",
+      "empty": "Es wurde nichts erkannt – versuche es erneut und gehe näher an das Mikrofon.",
+      "too_large": "Die Aufnahme ist zu groß.",
+      "too_long": "Der Text ist zu lang für eine KI-Bearbeitung.",
+      "bad_type": "Dieser Browser hat ein Audioformat erzeugt, das wir nicht lesen können.",
+      "daily_limit": "Du hast das heutige Kontingent für Spracheingabe verbraucht – morgen ist es wieder verfügbar.",
+      "not_configured": "KI-Bearbeitung ist gerade nicht verfügbar – du kannst den erkannten Text unverändert einfügen.",
+      "upstream": "KI-Bearbeitung ist gerade nicht verfügbar – du kannst den erkannten Text unverändert einfügen.",
+      "timeout": "Der Dienst hat nicht rechtzeitig geantwortet – versuche es erneut oder füge den erkannten Text unverändert ein",
+      "unreadable": "Die KI-Bearbeitung ist nicht gelungen – füge den erkannten Text unverändert ein oder nimm erneut auf",
+      "failed": "Etwas ist schiefgelaufen – versuche es erneut"
     }
   }
 }

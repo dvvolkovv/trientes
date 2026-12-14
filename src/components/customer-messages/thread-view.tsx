@@ -17,6 +17,7 @@ import {
 import type { CustomerMessageRow } from "@/lib/customer-messages/read";
 import { threadViewRows, type ThreadViewRowData } from "@/lib/customer-messages/view-rows";
 import { ADMIN_BUTTON } from "@/lib/admin-ui";
+import { VoiceInput } from "@/components/voice/voice-input";
 
 /** Форма строки одна на обе страницы и на этот компонент (слайс FI). */
 export type ThreadViewRow = ThreadViewRowData;
@@ -212,6 +213,7 @@ export function ThreadView({
             placeholder={side === "STORE" ? t("replyPlaceholder") : t("placeholder")}
             className="w-full rounded-md border border-hairline bg-card-alt px-3 py-2 text-sm"
           />
+          <VoiceInput value={body} onChange={(next) => setBody(next.slice(0, CUSTOMER_BODY_CHARS))} disabled={pending} />
           {error ? <p className="text-[12px] text-down">{t(`errors.${error}`)}</p> : null}
           <button
             type="button"

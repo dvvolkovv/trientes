@@ -12101,5 +12101,40 @@
         "expired": "Isteklo bez kupnje"
       }
     }
+  },
+  "voiceInput": {
+    "open": "Diktirati poruku",
+    "close": "Zatvoriti",
+    "intro": "Snimit će se vaša poruka, a govor će postati tekst. AI uređivanje ispravlja prepoznavanje, interpunkciju i suvišne riječi — ništa se ne šalje dok sami ne umetnete tekst i pritisnete slanje",
+    "record": "Započeti snimanje",
+    "listening": "Slušanje… {seconds} s",
+    "stop": "Zaustaviti",
+    "working": "Obrada…",
+    "rawTitle": "Prepoznato",
+    "polish": "Urediti pomoću AI",
+    "insertRaw": "Umetnuti neizmijenjeno",
+    "again": "Ponovno snimiti",
+    "draftTitle": "Skica nakon AI obrade",
+    "showCompare": "Usporediti s prepoznatim tekstom",
+    "hideCompare": "Sakriti prepoznati tekst",
+    "wasLabel": "Prije:",
+    "insert": "Unijeti u poruku",
+    "inserted": "Tekst je u polju poruke — uredite ga i pritisnite Pošalji",
+    "always": "Uvijek urediti pomoću AI prije slanja",
+    "promise": "AI ne dodaje vlastito značenje: samo ispravlja prepoznavanje, interpunkciju i ponavljanja. Snimka se koristi samo za prepoznavanje i ne pohranjuje se. Za slanje samog glasa upotrijebite gumb za glasovnu poruku",
+    "err": {
+      "no_mic": "Mikrofon nije dostupan — omogućiti ga u postavkama preglednika",
+      "unauth": "Prijaviti se za korištenje glasovnog unosa",
+      "empty": "Ništa nije prepoznato — pokušati ponovo snimiti, bliže mikrofonu",
+      "too_large": "Snimka je prevelika",
+      "too_long": "Tekst je predugačak za AI uređivanje",
+      "bad_type": "Ovaj preglednik je proizveo audio format koji ne možemo pročitati",
+      "daily_limit": "Iskoristili ste današnji glasovni unos — bit će ponovno dostupan sutra",
+      "not_configured": "AI uređivanje trenutačno nije dostupno — možete unijeti prepoznati tekst takav kakav jest",
+      "upstream": "AI uređivanje trenutačno nije dostupno — možete unijeti prepoznati tekst takav kakav jest",
+      "timeout": "Usluga nije odgovorila na vrijeme — pokušati ponovo ili unijeti prepoznati tekst takav kakav jest",
+      "unreadable": "AI uređivanje nije uspjelo ispravno — unijeti prepoznati tekst takav kakav jest ili ponovo snimiti",
+      "failed": "Nešto je pošlo po zlu — pokušati ponovo"
+    }
   }
 }

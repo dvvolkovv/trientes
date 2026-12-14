@@ -12101,5 +12101,40 @@
         "expired": "Satın alma olmadan süresi doldu"
       }
     }
+  },
+  "voiceInput": {
+    "open": "Mesaj dikte et",
+    "close": "Kapat",
+    "intro": "Mesajınızı kaydedin, konuşma metne dönüşsün. Yapay zeka düzenlemesi tanımayı, noktalama işaretlerini ve gereksiz doldurucu sözcükleri düzeltir — metni ekleyip kendi başınıza gönder tuşuna basmadığınız sürece hiçbir şey gönderilmez",
+    "record": "Kaydı başlat",
+    "listening": "Dinleniyor… {seconds} sn",
+    "stop": "Durdur",
+    "working": "Çalışıyor…",
+    "rawTitle": "Tanıma sonucu",
+    "polish": "Yapay zeka ile düzenle",
+    "insertRaw": "Olduğu gibi ekle",
+    "again": "Tekrar kaydet",
+    "draftTitle": "Yapay zekadan sonra taslak",
+    "showCompare": "Tanınan metinle karşılaştır",
+    "hideCompare": "Tanınan metni gizle",
+    "wasLabel": "Önce:",
+    "insert": "Mesaja ekle",
+    "inserted": "Metin mesaj alanında — düzenleyip gönder'e bas",
+    "always": "Göndermeden önce her zaman yapay zeka ile düzenle",
+    "promise": "Yapay zeka kendi anlamını katmaz: yalnızca tanıma hatalarını, noktalama işaretlerini ve tekrarları düzeltir. Kayıt yalnızca tanıma için kullanılır ve saklanmaz. Sesinizi olduğu gibi göndermek için sesli mesaj düğmesini kullanın.",
+    "err": {
+      "no_mic": "Mikrofon kullanılamıyor — tarayıcı ayarlarından izin verin.",
+      "unauth": "Sesli girişi kullanmak için giriş yapın.",
+      "empty": "Hiçbir şey tanınmadı — mikrofona daha yakın olarak yeniden kaydetmeyi deneyin.",
+      "too_large": "Kayıt çok büyük.",
+      "too_long": "Metin yapay zeka ile düzenleme için çok uzun.",
+      "bad_type": "Bu tarayıcı, okuyamadığımız bir ses formatı üretti.",
+      "daily_limit": "Bugünkü sesli giriş hakkınızı kullandınız — yarın tekrar kullanılabilir olacak.",
+      "not_configured": "Şu anda yapay zeka ile düzenleme kullanılamıyor — tanınan metni olduğu gibi ekleyebilirsiniz.",
+      "upstream": "Şu anda yapay zeka ile düzenleme kullanılamıyor — tanınan metni olduğu gibi ekleyebilirsiniz.",
+      "timeout": "Hizmet zamanında yanıt vermedi — yeniden deneyin veya tanınan metni olduğu gibi ekleyin.",
+      "unreadable": "Yapay zeka düzenlemesi düzgün olmadı — tanınan metni olduğu gibi ekleyin veya tekrar kaydedin.",
+      "failed": "Bir şeyler ters gitti — yeniden deneyin."
+    }
   }
 }

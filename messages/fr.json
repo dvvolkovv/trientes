@@ -12101,5 +12101,40 @@
         "expired": "Expiré sans achat"
       }
     }
+  },
+  "voiceInput": {
+    "open": "Dicter un message",
+    "close": "Fermer",
+    "intro": "Enregistrez votre message, et la parole devient du texte. L’édition par l’IA corrige la reconnaissance, la ponctuation et les tics de langage — rien n’est envoyé tant que vous n’insérez pas le texte et n’appuyez pas vous‑même sur envoyer",
+    "record": "Commencer l’enregistrement",
+    "listening": "Écoute… {seconds} s",
+    "stop": "Arrêter",
+    "working": "Traitement…",
+    "rawTitle": "Reconnu",
+    "polish": "Éditer avec l’IA",
+    "insertRaw": "Insérer tel quel",
+    "again": "Réenregistrer",
+    "draftTitle": "Brouillon après IA",
+    "showCompare": "Comparer avec le texte reconnu",
+    "hideCompare": "Masquer le texte reconnu",
+    "wasLabel": "Avant :",
+    "insert": "Insérer dans le message",
+    "inserted": "Le texte est dans le champ de message — modifiez-le puis appuyez sur envoyer.",
+    "always": "Toujours corriger avec l’IA avant d’envoyer",
+    "promise": "L’IA n’ajoute aucun sens de son cru : elle corrige seulement la reconnaissance, la ponctuation et les répétitions. L’enregistrement sert uniquement à la reconnaissance et n’est pas conservé. Pour envoyer votre voix elle-même, utilisez le bouton de message vocal.",
+    "err": {
+      "no_mic": "Le microphone n’est pas disponible — autorisez-le dans les paramètres du navigateur.",
+      "unauth": "Connectez-vous pour utiliser la saisie vocale.",
+      "empty": "Rien n’a été reconnu — essayez d’enregistrer de nouveau, plus près du microphone.",
+      "too_large": "L’enregistrement est trop volumineux.",
+      "too_long": "Le texte est trop long pour une correction par IA.",
+      "bad_type": "Ce navigateur a produit un format audio que nous ne pouvons pas lire.",
+      "daily_limit": "Vous avez utilisé la saisie vocale d’aujourd’hui — elle sera de nouveau disponible demain.",
+      "not_configured": "La correction par IA n’est pas disponible pour le moment — vous pouvez insérer le texte reconnu tel quel.",
+      "upstream": "La correction par IA n’est pas disponible pour le moment — vous pouvez insérer le texte reconnu tel quel.",
+      "timeout": "Le service n’a pas répondu à temps — réessayez ou insérez le texte reconnu tel quel.",
+      "unreadable": "La correction par IA n’a pas fonctionné correctement — insérez le texte reconnu tel quel ou réenregistrez.",
+      "failed": "Un problème est survenu — réessayez."
+    }
   }
 }

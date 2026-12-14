@@ -2731,7 +2731,7 @@
       "field": {
         "photo": "Fotka",
         "name": "Meno",
-        "email": "Email",
+        "email": "E-mail",
         "phone": "Telefón",
         "city": "Mesto a krajina",
         "languages": "Jazyky",
@@ -4880,7 +4880,7 @@
         "portion": "porcia"
       },
       "returns": "Vrátenie tovaru",
-      "returnDays": "{days} d",
+      "returnDays": "{days} dní",
       "returnsUnknown": "neuvedené predajcom",
       "sellCountries": "Predáva v",
       "countryLabel": "Podmienky pre krajinu",
@@ -4888,7 +4888,7 @@
       "priceForCountry": "cena pre vybranú krajinu",
       "notSellingHere": "Nepredáva do vybranej krajiny — {country}",
       "delivery": "Doručenie",
-      "deliveryDays": "{days} d",
+      "deliveryDays": "{days} dní",
       "deliveryBySeller": "Doručenie zabezpečuje predajca, mimo platformy.",
       "warranty": "Záruka",
       "warrantyMonths": "{months} mes",
@@ -12100,6 +12100,41 @@
         "cancelled": "Zrušený",
         "expired": "Vypršal bez nákupu"
       }
+    }
+  },
+  "voiceInput": {
+    "open": "Diktovať správu",
+    "close": "Zavrieť",
+    "intro": "Nahrajte svoju správu a reč sa zmení na text. Úprava pomocou AI opraví rozpoznávanie, interpunkciu a výplňové slová — nič sa neodošle, kým text sami nevložíte a nestlačíte odoslať.",
+    "record": "Spustiť nahrávanie",
+    "listening": "Počúvam… {seconds} s",
+    "stop": "Zastaviť",
+    "working": "Pracujem…",
+    "rawTitle": "Rozpoznaný text",
+    "polish": "Upraviť pomocou AI",
+    "insertRaw": "Vložiť bez úprav",
+    "again": "Nahrať znova",
+    "draftTitle": "Návrh po úprave AI",
+    "showCompare": "Porovnať s rozpoznaným textom",
+    "hideCompare": "Skryť rozpoznaný text",
+    "wasLabel": "Predtým:",
+    "insert": "Vložiť do správy",
+    "inserted": "Text je v poli správy — upravte ho a stlačte odoslať.",
+    "always": "Pred odoslaním vždy upraviť pomocou AI",
+    "promise": "AI nepridáva vlastný význam: iba opravuje rozpoznávanie, interpunkciu a opakovania. Nahrávka sa používa len na rozpoznanie a neukladá sa. Ak chcete odoslať samotný hlas, použite tlačidlo hlasovej správy.",
+    "err": {
+      "no_mic": "Mikrofón nie je dostupný — povoľte ho v nastaveniach prehliadača.",
+      "unauth": "Prihláste sa, aby ste mohli používať hlasový vstup.",
+      "empty": "Nič sa nerozpoznalo — skúste nahrať znova, bližšie k mikrofónu.",
+      "too_large": "Nahrávka je príliš veľká.",
+      "too_long": "Text je príliš dlhý na úpravu pomocou AI.",
+      "bad_type": "Tento prehliadač vytvoril audioformát, ktorý nevieme prečítať",
+      "daily_limit": "Dnešné hlasové zadávanie ste už použili — bude opäť dostupné zajtra",
+      "not_configured": "Úprava pomocou AI teraz nie je k dispozícii — môžete vložiť rozpoznaný text tak, ako je",
+      "upstream": "Úprava pomocou AI teraz nie je k dispozícii — môžete vložiť rozpoznaný text tak, ako je",
+      "timeout": "Služba včas neodpovedala — skúste to znova alebo vložte rozpoznaný text tak, ako je",
+      "unreadable": "Úprava pomocou AI sa nepodarila — vložte rozpoznaný text tak, ako je alebo nahrávku uskutočnite znova",
+      "failed": "Niečo sa pokazilo — skúste to znova"
     }
   }
 }

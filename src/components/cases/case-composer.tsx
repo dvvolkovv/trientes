@@ -4,6 +4,7 @@ import { useRef, useState, useTransition } from "react";
 import { sendApplicantMessage, sendStaffMessage } from "@/app/actions/case-messages";
 import { ATTACHMENT_MAX_PER_MESSAGE, type Attachment } from "@/lib/cases/attachments";
 import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
+import { VoiceInput } from "@/components/voice/voice-input";
 
 export type ComposerLabels = {
   placeholder: string;
@@ -112,6 +113,8 @@ export function CaseComposer({
         rows={4}
         className="w-full rounded-[14px] border border-hairline bg-card-alt p-3 text-[13px] outline-none focus:border-accent/60"
       />
+
+      <VoiceInput value={body} onChange={setBody} disabled={pending || uploading} />
 
       <div className="flex flex-wrap items-center gap-2">
         <input

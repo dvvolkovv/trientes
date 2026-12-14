@@ -6,6 +6,7 @@ import { markChatRead, pollChat, postChatMessage, withdrawChatMessage } from "@/
 import { CHAT_BODY_CHARS } from "@/lib/company-chat/rules";
 import type { ChatRow } from "@/lib/company-chat/read";
 import { ADMIN_BUTTON } from "@/lib/admin-ui";
+import { VoiceInput } from "@/components/voice/voice-input";
 
 export type ChatRoomRow = {
   id: string;
@@ -185,6 +186,7 @@ export function ChatRoom({
             placeholder={t("placeholder")}
             className="w-full rounded-md border border-hairline bg-card-alt px-3 py-2 text-sm"
           />
+          <VoiceInput value={body} onChange={(next) => setBody(next.slice(0, CHAT_BODY_CHARS))} disabled={pending} />
           {members.length > 0 ? (
             <div className="flex flex-wrap gap-2">
               {members.map((m) => (

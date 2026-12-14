@@ -11,6 +11,7 @@ import {
   type ProAttachKind,
 } from "@/lib/specialists/chat-media";
 import { sendProGeo } from "@/app/actions/specialist-messages";
+import { VoiceInput } from "@/components/voice/voice-input";
 
 type Picked = { file: File; kind: ProAttachKind; url: string | null };
 
@@ -212,6 +213,8 @@ export function ChatComposer({
         placeholder={t("placeholder")}
         className="w-full rounded-[14px] border border-hairline bg-bg-tint px-3 py-2 text-base"
       />
+
+      <VoiceInput value={body} onChange={setBody} disabled={stop} />
 
       {picked.length > 0 && (
         <ul className="space-y-2">
