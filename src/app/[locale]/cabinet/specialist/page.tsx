@@ -5,6 +5,8 @@ import { SpecialistProfileForm } from "@/components/specialist/profile-form";
 import { readOwnProfile } from "@/lib/specialists/read";
 import { readOwnServices } from "@/lib/specialists/service-read";
 import { ServicesManager } from "@/components/specialist/services-manager";
+import { OpenToOffersForm } from "@/components/specialist/open-to-offers-form";
+import { readOpenToOffers } from "@/lib/specialists/offers-read";
 import { allTimezones } from "@/lib/timezones";
 import Link from "next/link";
 import { CARD_PANEL } from "@/lib/company-card-ui";
@@ -27,7 +29,11 @@ export default async function CabinetSpecialistPage({
   setRequestLocale(locale);
   const user = await requireCabinetUser(locale, "/cabinet/specialist");
   const t = await getTranslations();
-  const [profile, services] = await Promise.all([readOwnProfile(user.id), readOwnServices(user.id)]);
+  const [profile, services, offers] = await Promise.all([
+    readOwnProfile(user.id),
+    readOwnServices(user.id),
+    readOpenToOffers(user.id),
+  ]);
 
   return (
     <CabinetSectionShell
@@ -84,6 +90,16 @@ export default async function CabinetSpecialistPage({
           timezone: profile?.timezone ?? "",
         }}
       />
+
+      {/* Открыт для предложений компаний (слайс GG) — между профилем и
+          направлениями: это настройка человека, но говорит она о работе, и
+          направления она же и перечисляет. */}
+      <div className="mt-4">
+        <OpenToOffersForm
+          initial={offers}
+          services={services.map((s) => ({ id: s.id, title: s.title }))}
+        />
+      </div>
 
       {/* Направления (слайс GF) — ниже профиля: сперва «я на платформе», потом
           «вот что я делаю». Список и карточка те же, что видит покупатель. */}

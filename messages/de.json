@@ -1089,7 +1089,8 @@
         "REVIEW_REPORTED": "Ein Verkäufer meldet eine Kundenbewertung",
         "MINI_REPORTED": "Meldung zu einem privaten Listing",
         "PASSPORT_AI_REVIEW": "KI-Prüfung erfordert menschliche Prüfung eines Passes",
-        "MEDIA_CLAIMED": "Ein Rechteinhaber beansprucht eine Mediendatei"
+        "MEDIA_CLAIMED": "Ein Rechteinhaber beansprucht eine Mediendatei",
+        "COMPANY_OFFER_REPORTED": "Ein Spezialist meldet ein Geschäftsangebot"
       }
     },
     "movedToQueues": {
@@ -2119,7 +2120,8 @@
       "reviews": "Bewertungen und Fragen",
       "priceRequests": "Preisanfragen",
       "policies": "Pass-Richtlinien",
-      "attestations": "Expertenbestätigungen"
+      "attestations": "Expertenbestätigungen",
+      "specialists": "Spezialisten und Angebote"
     },
     "tileUnit": {
       "points": "{count} auf der Karte",
@@ -2146,7 +2148,8 @@
       "reviews": "Bewertungen",
       "priceRequests": "offen",
       "policies": "{count} Vorlagen",
-      "attestations": "Anfragen: {count}"
+      "attestations": "Anfragen: {count}",
+      "specialists": "Versandte Angebote: {count}"
     },
     "tileEmpty": "noch nichts",
     "tileBadge": {
@@ -2624,7 +2627,8 @@
         "minis": "Verkaufe etwas Eigenes in deiner Nähe",
         "courses": "Gekaufte Videokurse",
         "productInvites": "Einladungen, den Pass einer anderen Person auszufüllen",
-        "priceRequests": "Verhandelbare und auf Anfrage verfügbare Preise"
+        "priceRequests": "Verhandelbare und auf Anfrage verfügbare Preise",
+        "offers": "Was Unternehmen dir anbieten"
       },
       "ctx": {
         "client": "Ich bin Kunde",
@@ -4626,6 +4630,24 @@
     "accountDeleted": {
       "subject": "Ihr Trientes-Konto wurde gelöscht",
       "text": "Ihr Konto auf trientes.org wurde zusammen mit Ihren personenbezogenen Daten gelöscht. Falls Sie das nicht waren, antworten Sie umgehend auf diese Nachricht."
+    },
+    "companyOffer": {
+      "offer": {
+        "subject": "{company} hat ein Angebot für dich",
+        "body": "{company} hat dir auf Trientes geschrieben. Öffne dein Konto, um anzunehmen, abzulehnen oder zu antworten"
+      },
+      "reply": {
+        "subject": "{company} hat geantwortet",
+        "body": "Neue Antwort in deinem Gespräch mit {company}"
+      },
+      "cvAsked": {
+        "subject": "{company} bittet um deinen Lebenslauf",
+        "body": "{company} möchte deinen Lebenslauf sehen. Du entscheidest, was du freigibst"
+      },
+      "personReplied": {
+        "subject": "Eine Fachkraft hat {company} geantwortet",
+        "body": "Es gibt eine neue Antwort in einem Gespräch mit einer Fachkraft"
+      }
     }
   },
   "captcha": {
@@ -11794,5 +11816,158 @@
     "certificates": "Zertifikate",
     "empty": "Diese Person hat noch nichts in ihrem Profil freigegeben",
     "emptySelf": "Dein Profil ist geschlossen: Alles ist zunächst privat, und du entscheidest, was du freigibst. Öffne Felder in deinem Bereich"
+  },
+  "companyOffers": {
+    "personTitle": "Angebote von Unternehmen",
+    "personIntro": "Unternehmen können dich nur erreichen, wenn du „Offen für Angebote von Unternehmen“ in deinem beruflichen Profil eingeschaltet hast. Du nimmst hier an, lehnst ab oder antwortest.",
+    "personNone": "Noch keine Angebote",
+    "companyTitle": "Spezialisten und Angebote",
+    "companySubtitle": "Suche Personen, die für Angebote offen sind, schreibe ihnen und stelle sie ein. Hier erscheinen nur diejenigen, die es selbst erlaubt haben.",
+    "companySent": "Deine Angebote",
+    "companyNone": "Du hast noch niemandem geschrieben",
+    "companyProfile": "Unternehmensprofil",
+    "blockedMark": "du hast diese Tür geschlossen",
+    "blockedMarkCompany": "Der Spezialist hat diese Tür geschlossen",
+    "aboutService": "Über: {title}",
+    "kind": {
+      "JOB": "Stellenangebot",
+      "GIG": "Einmaliger Job",
+      "PARTNERSHIP": "Partnerschaft"
+    },
+    "status": {
+      "SENT": "Wartet auf deine Antwort",
+      "ACCEPTED": "Angenommen",
+      "DECLINED": "Abgelehnt"
+    },
+    "statusCompany": {
+      "SENT": "Warten auf den Spezialisten",
+      "ACCEPTED": "Vom Spezialisten akzeptiert",
+      "DECLINED": "Vom Spezialisten abgelehnt"
+    },
+    "open": {
+      "heading": "Offen für Angebote von Unternehmen",
+      "onText": "Unternehmen, die einstellen, können dich in der Suche finden und dir schreiben.",
+      "offText": "Aus: Unternehmen sehen dich nicht in der Suche und können dir nicht schreiben.",
+      "turnOn": "Offen für Angebote",
+      "turnOff": "Keine Angebote mehr annehmen",
+      "kinds": "Was zu dir passt",
+      "kindsHint": "Wähle mindestens eine Option – sonst erfährt ein Unternehmen nichts durch deinen Schalter.",
+      "kind": {
+        "gig": "Einmalige Aufträge",
+        "part": "Teilzeit",
+        "full": "Vollzeit"
+      },
+      "services": "Welche Leistungsbereiche",
+      "servicesHint": "Wählst du keinen, sind alle deine Bereiche offen für Angebote.",
+      "countries": "Länder, die dich interessieren",
+      "countriesHint": "Wählst du keins, zählt jedes Land.",
+      "countrySearch": "Ländername oder Code",
+      "cities": "Städte, die dich interessieren",
+      "citiesHint": "Wählst du keine, zählt jede Stadt. Du schreibst die Stadt selbst – wir gleichen sie nicht per Namen ab.",
+      "cityPlaceholder": "Wien",
+      "cityAdd": "Stadt hinzufügen",
+      "save": "Speichern",
+      "saved": "Gespeichert."
+    },
+    "search": {
+      "heading": "Suche",
+      "skill": "Tätigkeit",
+      "format": "Format",
+      "country": "Ländercode",
+      "city": "Stadt",
+      "any": "Beliebig",
+      "submit": "Suchen",
+      "hint": "Nur Personen, die „Offen für Angebote von Unternehmen“ eingeschaltet haben, werden angezeigt. Die Bewertung ist kein Filter: Ein neuer Spezialist hat noch keine, und ein Filtern danach würde alle ausschließen.",
+      "results": "Gefunden",
+      "none": "Niemand passt. Versuche eine breitere Suche.",
+      "truncated": "Mehr als {max} Personen passen – schränke die Suche ein.",
+      "openProfile": "Profil",
+      "openServices": "Leistungsbereiche",
+      "openOffer": "Konversation öffnen",
+      "viewOnly": "Du kannst schauen, aber zum Schreiben brauchst du das Einstellungsrecht und ein gelistetes Unternehmen.",
+      "openDeclined": "Ihr früheres Angebot wurde abgelehnt — öffnen Sie diese Unterhaltung"
+    },
+    "send": {
+      "open": "Angebot schreiben",
+      "kind": "Was du anbietest",
+      "service": "Welcher Leistungsbereich",
+      "serviceAny": "Nicht zu einem bestimmten Bereich",
+      "message": "Deine Nachricht",
+      "submit": "Angebot senden"
+    },
+    "thread": {
+      "heading": "Konversation",
+      "empty": "Noch keine Antworten",
+      "sideCompany": "Unternehmen",
+      "sidePerson": "Spezialist",
+      "replyLabel": "Ihre Nachricht",
+      "send": "Senden",
+      "noLinks": "Bitte keine Links: Diese Nachricht kommt von uns, also liegen Links darin in unserer Verantwortung",
+      "closedDeclined": "Das Angebot wurde abgelehnt — dieses Gespräch ist beendet",
+      "closedBlocked": "Sie haben diese Tür geschlossen: Das Unternehmen kann Ihnen nicht schreiben",
+      "closedBlockedCompany": "Der Spezialist hat diese Tür geschlossen: Sie können ihm nicht schreiben"
+    },
+    "decide": {
+      "heading": "Ihre Antwort",
+      "hint": "Durch Annehmen beginnt ein Arbeitsgespräch. Sie werden dadurch nicht Mitglied des Teams: Zum Beitreten ist eine separate Einladung nötig, die Sie selbst annehmen",
+      "accept": "Annehmen",
+      "decline": "Ablehnen",
+      "reasonLabel": "Sagen Sie kurz warum — das Unternehmen liest es",
+      "declineConfirm": "Mit diesem Grund bestätigen"
+    },
+    "cv": {
+      "heading": "Ihr Lebenslauf",
+      "closed": "Das Unternehmen sieht Ihren Lebenslauf nicht",
+      "open": {
+        "FULL": "Das Unternehmen sieht Ihren vollständigen Lebenslauf",
+        "NO_CONTACTS": "Das Unternehmen sieht Ihren Lebenslauf ohne Kontaktdaten"
+      },
+      "sendFull": "Vollständigen Lebenslauf senden",
+      "sendNoContacts": "Lebenslauf ohne Kontaktdaten senden",
+      "revoke": "Zugriff widerrufen",
+      "docsHint": "Diplome und Genehmigungen werden hier nicht gesendet: Sie liegen in Ihrem Dossier, und ein Unternehmen fordert sie separat an"
+    },
+    "cvCard": {
+      "heading": "Lebenslauf",
+      "none": "Der Spezialist hat keinen Lebenslauf gesendet",
+      "scope": {
+        "FULL": "Vom Spezialisten gesendet: vollständiger Lebenslauf",
+        "NO_CONTACTS": "Vom Spezialisten gesendet: Lebenslauf ohne Kontaktdaten"
+      }
+    },
+    "hire": {
+      "heading": "Einstellen",
+      "hint": "Die Einladung geht über den Benutzernamen und die Person nimmt sie selbst an — dieselbe Tür wie in „Team“"
+    },
+    "guard": {
+      "heading": "Spamschutz",
+      "block": "Ablehnen und nie wieder schreiben",
+      "unblock": "Dieses Unternehmen wieder zulassen",
+      "report": "An Trientes melden",
+      "reportLabel": "Sagen Sie kurz, was nicht stimmt",
+      "reportConfirm": "Meldung senden",
+      "hint": "Das Schließen der Tür stoppt dieses Unternehmen dauerhaft, bis Sie sie wieder öffnen. Wir lesen Meldungen, sperren ein Unternehmen aber nicht aufgrund eines einzigen Wortes — das ist eine menschliche Entscheidung"
+    },
+    "err": {
+      "unauth": "Melden Sie sich zuerst an",
+      "not_found": "Wir können dieses Angebot nicht finden",
+      "forbidden": "Dazu ist das Einstellrecht im Unternehmen erforderlich",
+      "company_unavailable": "Das Unternehmen ist nicht gelistet oder steht unter Aufsicht und kann daher keine Spezialisten anschreiben",
+      "kind_invalid": "Wählen Sie, was Sie anbieten",
+      "reason_required": "Sag kurz warum – mindestens drei Zeichen.",
+      "too_many_messages": "Dieses Gespräch ist voll. Führe es woanders fort.",
+      "not_open": "Diese Person nimmt keine Angebote von Unternehmen an.",
+      "blocked_by_person": "Diese Person hat die Tür für dein Geschäft geschlossen.",
+      "already_open": "Du hast bereits ein Gespräch mit dieser Person – mach dort weiter.",
+      "daily_limit": "Die heutigen Angebote sind aufgebraucht – die nächsten gehen morgen raus.",
+      "empty": "Schreibe eine Nachricht.",
+      "too_long": "Die Nachricht ist zu lang.",
+      "has_link": "Entferne den Link aus der Nachricht.",
+      "bad_chars": "Die Nachricht enthält Zeichen, die wir nicht akzeptieren können.",
+      "city_invalid": "Prüfe die Stadt: eine kurze Zeile, keine Links.",
+      "country_invalid": "Wähle ein Land aus der Liste.",
+      "too_many_areas": "Zu viele Länder oder Städte.",
+      "kind_required": "Wähle mindestens eine Art von Arbeit, für die du offen bist."
+    }
   }
 }

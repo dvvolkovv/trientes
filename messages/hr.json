@@ -1089,7 +1089,8 @@
         "REVIEW_REPORTED": "Prodavatelj prijavljuje recenziju kupca",
         "MINI_REPORTED": "Prijava privatnog uvrštenja",
         "PASSPORT_AI_REVIEW": "AI provjera traži ljudski pregled putovnice",
-        "MEDIA_CLAIMED": "Nositelj prava polaže pravo na medijsku datoteku"
+        "MEDIA_CLAIMED": "Nositelj prava polaže pravo na medijsku datoteku",
+        "COMPANY_OFFER_REPORTED": "Stručnjak je prijavio poslovnu ponudu"
       }
     },
     "movedToQueues": {
@@ -2119,7 +2120,8 @@
       "reviews": "Recenzije i pitanja",
       "priceRequests": "Zahtjevi za cijenu",
       "policies": "Politike putovnica",
-      "attestations": "Stručne potvrde"
+      "attestations": "Stručne potvrde",
+      "specialists": "Specijalisti i ponude"
     },
     "tileUnit": {
       "points": "{count} na karti",
@@ -2146,7 +2148,8 @@
       "reviews": "recenzije",
       "priceRequests": "otvoreno",
       "policies": "{count} predložaka",
-      "attestations": "zahtjevi: {count}"
+      "attestations": "zahtjevi: {count}",
+      "specialists": "Poslano ponuda: {count}"
     },
     "tileEmpty": "još ništa",
     "tileBadge": {
@@ -2624,7 +2627,8 @@
         "minis": "Prodajte nešto svoje u blizini",
         "courses": "Video tečajevi koje ste kupili",
         "productInvites": "Pozivnice za popunjavanje tuđe putovnice",
-        "priceRequests": "Cijene po dogovoru i na zahtjev"
+        "priceRequests": "Cijene po dogovoru i na zahtjev",
+        "offers": "Što vam poduzeća nude"
       },
       "ctx": {
         "client": "Ja sam korisnik",
@@ -4626,6 +4630,24 @@
     "accountDeleted": {
       "subject": "Vaš Trientes račun je izbrisan",
       "text": "Vaš račun na trientes.org je izbrisan zajedno s vašim osobnim podacima. Ako to niste bili vi, odmah odgovorite na ovu poruku."
+    },
+    "companyOffer": {
+      "offer": {
+        "subject": "{company} ima ponudu za vas",
+        "body": "{company} vam je pisao na Trientes. Otvoriti profil kako biste prihvatili, odbili ili odgovorili"
+      },
+      "reply": {
+        "subject": "{company} je odgovorio",
+        "body": "Novi odgovor u vašem razgovoru s {company}"
+      },
+      "cvAsked": {
+        "subject": "{company} traži vaš životopis",
+        "body": "{company} želi vidjeti vaš životopis. Vi birate što ćete otvoriti"
+      },
+      "personReplied": {
+        "subject": "Stručnjak je odgovorio za {company}",
+        "body": "Postoji novi odgovor u razgovoru sa stručnjakom"
+      }
     }
   },
   "captcha": {
@@ -11794,5 +11816,158 @@
     "certificates": "Certifikati",
     "empty": "Ova osoba još nije ništa otvorila na svom profilu",
     "emptySelf": "Vaš profil je zatvoren: sve je na početku privatno, a vi odlučujete što ćete otvoriti. Otvorite polja u svom profilu"
+  },
+  "companyOffers": {
+    "personTitle": "Ponude od poduzeća",
+    "personIntro": "Poduzeća vas mogu kontaktirati samo ako ste uključili „Otvoren(a) za ponude poduzeća” u svom profesionalnom profilu. Prihvatiti, odbiti ili odgovoriti možete izravno ovdje",
+    "personNone": "Još nema ponuda",
+    "companyTitle": "Specijalisti i ponude",
+    "companySubtitle": "Pretražiti osobe koje su otvorene za ponude, pisati im i zapošljavati ih. Ovdje se prikazuju samo oni koji su to sami dopustili.",
+    "companySent": "Vaše ponude",
+    "companyNone": "Još niste nikome pisali",
+    "companyProfile": "Poslovni profil",
+    "blockedMark": "zatvorili ste ova vrata",
+    "blockedMarkCompany": "specijalist je zatvorio ova vrata",
+    "aboutService": "O usluzi: {title}",
+    "kind": {
+      "JOB": "Ponuda za posao",
+      "GIG": "Jednokratni posao",
+      "PARTNERSHIP": "Partnerstvo"
+    },
+    "status": {
+      "SENT": "Čeka se vaš odgovor",
+      "ACCEPTED": "Prihvaćeno",
+      "DECLINED": "Odbijeno"
+    },
+    "statusCompany": {
+      "SENT": "Čeka se specijalist",
+      "ACCEPTED": "Prihvatio je specijalist",
+      "DECLINED": "Odbio je specijalist"
+    },
+    "open": {
+      "heading": "Otvoreno za ponude poduzeća",
+      "onText": "Poduzeća koja zapošljavaju mogu vas pronaći u pretraživanju i pisati vam",
+      "offText": "Isključeno: poduzeća vas ne vide u pretraživanju i ne mogu vam pisati",
+      "turnOn": "Otvoriti za ponude",
+      "turnOff": "Prestanak primanja ponuda",
+      "kinds": "Što vam odgovara",
+      "kindsHint": "Odabrati barem jednu opciju — inače poduzeće ne saznaje ništa iz vaše postavke",
+      "kind": {
+        "gig": "Jednokratni poslovi",
+        "part": "Djelomično radno vrijeme",
+        "full": "Puno radno vrijeme"
+      },
+      "services": "Koje linije usluga",
+      "servicesHint": "Ako ništa ne odaberete, sve vaše linije su otvorene za ponude",
+      "countries": "Zemlje koje vas zanimaju",
+      "countriesHint": "Ako ništa ne odaberete, svaka zemlja vrijedi",
+      "countrySearch": "Naziv ili šifra zemlje",
+      "cities": "Gradovi koji vas zanimaju",
+      "citiesHint": "Ako ništa ne odaberete, svaki grad vrijedi. Grad unosite sami — mi ga ne uspoređujemo po nazivu.",
+      "cityPlaceholder": "Beč",
+      "cityAdd": "Dodati grad",
+      "save": "Spremiti",
+      "saved": "Spremljeno"
+    },
+    "search": {
+      "heading": "Pretraživanje",
+      "skill": "Djelatnost",
+      "format": "Format",
+      "country": "Šifra zemlje",
+      "city": "Grad",
+      "any": "Bilo koja",
+      "submit": "Pretražiti",
+      "hint": "Prikazani su samo ljudi koji su uključili „Otvoren za ponude tvrtki“. Ocjena nije filter: novi specijalist je još nema, a filtriranje po njoj isključilo bi ih sve.",
+      "results": "Pronađeno",
+      "none": "Nema podudaranja. Pokušajte šire pretraživanje.",
+      "truncated": "Više od {max} osoba se podudara — suzite pretragu.",
+      "openProfile": "Profil",
+      "openServices": "Linije usluga",
+      "openOffer": "Otvoriti razgovor",
+      "viewOnly": "Možete samo pregledavati, ali za pisanje su potrebna pravo zapošljavanja i uvršteni poslovni subjekt.",
+      "openDeclined": "Vaša ranija ponuda je odbijena — otvoriti taj razgovor"
+    },
+    "send": {
+      "open": "Napisati ponudu",
+      "kind": "Što nudite",
+      "service": "Koja linija usluga",
+      "serviceAny": "Ne odnosi se na određenu liniju",
+      "message": "Vaša poruka",
+      "submit": "Poslati ponudu"
+    },
+    "thread": {
+      "heading": "Razgovor",
+      "empty": "Još nema odgovora.",
+      "sideCompany": "Poslovni subjekt",
+      "sidePerson": "Specijalist",
+      "replyLabel": "Vaša poruka",
+      "send": "Poslati",
+      "noLinks": "Molimo bez poveznica: ova poruka stiže od nas, pa su poveznice u njoj na naš teret.",
+      "closedDeclined": "Ponuda je odbijena — ovaj je razgovor zatvoren.",
+      "closedBlocked": "Zatvorili ste ova vrata: poslovni subjekt vam ne može pisati.",
+      "closedBlockedCompany": "Specijalist je zatvorio ova vrata: ne možete mu pisati"
+    },
+    "decide": {
+      "heading": "Vaš odgovor",
+      "hint": "Prihvaćanje otvara radni razgovor. Ne čini vas članom tima: za pridruživanje je potrebna zasebna pozivnica koju sami prihvaćate.",
+      "accept": "Prihvatiti",
+      "decline": "Odbiti",
+      "reasonLabel": "Ukratko navedite zašto — poslovni subjekt to čita",
+      "declineConfirm": "Potvrditi ovim razlogom"
+    },
+    "cv": {
+      "heading": "Vaš životopis",
+      "closed": "Poslovni subjekt ne vidi vaš životopis.",
+      "open": {
+        "FULL": "Poslovni subjekt vidi vaš puni životopis.",
+        "NO_CONTACTS": "Poslovni subjekt vidi vaš životopis bez kontakata."
+      },
+      "sendFull": "Poslati puni životopis",
+      "sendNoContacts": "Poslati životopis bez kontakata",
+      "revoke": "Povući pristup",
+      "docsHint": "Diplome i dozvole se ne šalju ovdje: nalaze se u vašem dosjeu, a poslovni subjekt ih traži zasebno."
+    },
+    "cvCard": {
+      "heading": "Životopis",
+      "none": "Specijalist nije poslao životopis.",
+      "scope": {
+        "FULL": "Poslao stručnjak: potpun životopis",
+        "NO_CONTACTS": "Poslao stručnjak: životopis bez kontakata"
+      }
+    },
+    "hire": {
+      "heading": "Zaposliti",
+      "hint": "Poziv ide po korisničkom imenu i osoba ga sama prihvaća — ista vrata kao u „Tim”"
+    },
+    "guard": {
+      "heading": "Zaštita od spama",
+      "block": "Odbiti i više ne pisati",
+      "unblock": "Ponovno dopustiti ovom poslovnom profilu",
+      "report": "Prijaviti Trientesu",
+      "reportLabel": "Ukratko navedite što nije u redu",
+      "reportConfirm": "Poslati prijavu",
+      "hint": "Zatvaranjem vrata ovaj poslovni profil trajno se zaustavlja dok ga ponovno ne otvorite. Čitamo prijave, ali ne suspendiramo poslovni profil samo na jednu riječ — to je ljudska odluka."
+    },
+    "err": {
+      "unauth": "Prvo se prijaviti",
+      "not_found": "Ne možemo pronaći ovu ponudu",
+      "forbidden": "Za ovo je potrebno pravo zapošljavanja u poslovnom profilu",
+      "company_unavailable": "Poslovni profil nije uvršten ili je pod nadzorom, pa ne može pisati stručnjacima",
+      "kind_invalid": "Odabrati što nudite",
+      "reason_required": "Ukratko navedite zašto — najmanje tri znaka",
+      "too_many_messages": "Ovaj je razgovor popunjen. Nastaviti ga drugdje",
+      "not_open": "Ova osoba ne prima ponude od poslovnih profila",
+      "blocked_by_person": "Ova je osoba zatvorila vrata vašem poslovnom profilu",
+      "already_open": "Već imate razgovor s ovom osobom — nastavite ga tamo",
+      "daily_limit": "Današnje ponude su iskorištene — sljedeće idu sutra",
+      "empty": "Napisati poruku",
+      "too_long": "Poruka je preduga",
+      "has_link": "Uklonite poveznicu iz poruke",
+      "bad_chars": "Poruka sadrži znakove koje ne možemo prihvatiti",
+      "city_invalid": "Provjerite grad: jedan kratak red, bez poveznica",
+      "country_invalid": "Odabrati državu s popisa",
+      "too_many_areas": "Previše država ili gradova",
+      "kind_required": "Odabrati barem jednu vrstu posla za koji ste otvoreni"
+    }
   }
 }

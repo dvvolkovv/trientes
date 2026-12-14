@@ -6,11 +6,25 @@ import { useTranslations } from "next-intl";
 import { inviteMember } from "@/app/actions/company-members";
 import type { CompanyRole } from "@prisma/client";
 
-export function InviteMemberForm({ companyId }: { companyId: string }) {
+/**
+ * Приглашение в команду (фаза 10, согласие — DD).
+ *
+ * С слайса GG форму открывает и экран предложения специалисту: ТЗ говорит
+ * «прямо из чата отправляет предложение о найме — после принятия создаётся
+ * членство», и зовётся **та же** дверь, а не копия её логики (правило BI). Имя
+ * входа тогда подставлено — набирать его второй раз незачем.
+ */
+export function InviteMemberForm({
+  companyId,
+  initialIdentifier = "",
+}: {
+  companyId: string;
+  initialIdentifier?: string;
+}) {
   const t = useTranslations("business.members");
   const router = useRouter();
   const [pending, startTransition] = useTransition();
-  const [identifier, setIdentifier] = useState("");
+  const [identifier, setIdentifier] = useState(initialIdentifier);
   const [role, setRole] = useState<CompanyRole>("EDITOR");
   const [error, setError] = useState<string | null>(null);
   /**

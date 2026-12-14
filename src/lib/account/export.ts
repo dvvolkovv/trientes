@@ -115,6 +115,8 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     dossierViews,
     specialistThreads,
     specialistMessages,
+    companyOffers,
+    companyOfferMessages,
     serviceOrders,
     coinRequests,
     cardClaims,
@@ -175,6 +177,15 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
       take,
     }),
     prisma.specialistMessage.findMany({ where: { authorUserId: userId }, take }),
+    // Предложения предприятий и разговор по ним (слайс GG): обращённые к нему слова
+    // и его ответы. Реплики предприятия выгружаем целиком — организация не человек
+    // (то же деление, что у нитки с магазином BQ).
+    prisma.companyOffer.findMany({ where: { specialistUserId: userId }, take }),
+    prisma.companyOfferMessage.findMany({
+      where: { offer: { specialistUserId: userId } },
+      take,
+      orderBy: { createdAt: "asc" },
+    }),
     prisma.serviceOrder.findMany({
       where: { OR: [{ specialistUserId: userId }, { customerUserId: userId }] },
       take,
@@ -320,6 +331,8 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     // его личность его. Остаётся предприятие и время (ровно то, что видно в кабинете).
     dossierViews: section(dossierViews, ["viewerUserId"]),
     specialistThreads: section(threadsWithCounts, ["specialistUserId", "customerUserId"]),
+    companyOffers: section(companyOffers, ["specialistUserId", "sentById"]),
+    companyOfferMessages: section(companyOfferMessages, ["authorUserId"]),
     // В нитке человек↔человек выгружаются **свои** реплики: слова второй стороны её.
     specialistMessages: section(messagesWithFiles),
     serviceOrders: section(serviceOrders, ["specialistUserId", "customerUserId"]),

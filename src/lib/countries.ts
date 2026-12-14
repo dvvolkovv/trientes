@@ -136,3 +136,8 @@ export function countryName(code: string | null | undefined): string | null {
   const upper = code.toUpperCase();
   return COUNTRIES.find((c) => c.code === upper)?.name ?? null;
 }
+
+/** Знает ли платформа такой код страны (слайс GG: разбор предпочтений). */
+export function isCountryCode(code: string | null | undefined): boolean {
+  return countryName(code) !== null;
+}

@@ -349,6 +349,16 @@ export function visibleProfile(
   };
 }
 
+/**
+ * То же резюме без контактов (слайс GG, ТЗ § «CV в чате»: «полное CV, без
+ * контактов»). Срезается ровно то, чем с человеком связываются помимо
+ * платформы: почта, телефон и соцсети. Остальное — его работа, и прятать её у
+ * «без контактов» было бы третьим уровнем, которого ТЗ не называет.
+ */
+export function withoutContacts(card: PersonCard): PersonCard {
+  return { ...card, email: null, phone: null, socials: [] };
+}
+
 /** Есть ли что показать этому зрителю: пустая страница говорит это словами. */
 export function hasAnything(card: PersonCard): boolean {
   return Boolean(

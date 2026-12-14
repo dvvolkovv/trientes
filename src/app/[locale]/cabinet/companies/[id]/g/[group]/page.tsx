@@ -194,6 +194,27 @@ async function countTiles(
       })(),
     );
   }
+  if (want.has("specialists")) {
+    jobs.push(
+      (async () => {
+        // Число — свои предложения, значок — непрочитанные ответы: по стороне
+        // предприятия (решение AO/BQ), иначе значок гас бы у смены по одному.
+        const [sent, unread] = await Promise.all([
+          prisma.companyOffer.count({ where: { companyId } }),
+          prisma.companyOffer.count({
+            where: {
+              companyId,
+              OR: [
+                { companyReadAt: null },
+                { lastMessageAt: { gt: prisma.companyOffer.fields.companyReadAt } },
+              ],
+            },
+          }),
+        ]);
+        out.specialists = { value: sent, badge: unread > 0 ? String(unread) : null };
+      })(),
+    );
+  }
   if (want.has("crm")) {
     jobs.push(
       (async () => {

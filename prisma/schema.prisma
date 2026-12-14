@@ -161,6 +161,10 @@ model User {
   dossierAccessesOwned     DossierAccess[]          @relation("DossierAccessSpecialist")
   dossierAccessesAsked     DossierAccess[]          @relation("DossierAccessRequester")
   dossierViews             DossierView[]            @relation("DossierViewViewer")
+  /// Предложения предприятий этому человеку и его реплики в них (слайс GG).
+  companyOffersReceived    CompanyOffer[]           @relation("CompanyOfferSpecialist")
+  companyOffersSent        CompanyOffer[]           @relation("CompanyOfferSender")
+  companyOfferMessages     CompanyOfferMessage[]    @relation("CompanyOfferMessageAuthor")
   casesApplied             ComplianceCase[]         @relation("CaseApplicant")
   casesAssigned            ComplianceCase[]         @relation("CaseAssignee")
   caseEvents               CaseEvent[]              @relation("CaseEventActor")
@@ -1145,6 +1149,7 @@ model Company {
   owner               User                  @relation(fields: [ownerUserId], references: [id], onDelete: Cascade)
   members             CompanyMember[]
   dossierAccesses     DossierAccess[]       @relation("DossierAccessCompany")
+  companyOffers       CompanyOffer[]        @relation("CompanyOfferCompany")
   domainClaimInvites  DomainClaimInvite[]   @relation("DomainClaimInviteCompany")
   invites             CompanyInvite[]
   memberInvites       CompanyMemberInvite[]
@@ -2384,6 +2389,10 @@ enum AdminNotificationKind {
   PASSPORT_AI_REVIEW
   /// Правообладатель заявил права на материал — он уже скрыт (слайс EK).
   MEDIA_CLAIMED
+  /// Человек пожаловался на предложение работы от предприятия (слайс GG). Своей
+  /// таблицы жалоб нет, пока их не было ни одной (правило AT); дверь предприятию
+  /// человек закрывает сам, а звонок говорит платформе, что пора посмотреть.
+  COMPANY_OFFER_REPORTED
 }
 
 /// Объекты, права на которые доказываются письмом с домена (слайс CI).
@@ -5383,6 +5392,21 @@ model SpecialistProfile {
   /// внутри транзакции: два одновременных вызова номера не повторят (приём CK).
   orderSeq Int @default(0)
 
+  /// «Открыт для предложений компаний» (слайс GG, ТЗ § «Видимость для компаний»).
+  /// Выключен по умолчанию: компании видят специалиста только если он сам это
+  /// разрешил. Выключен — наниматель видит ровно то же, что гость.
+  openToOffers Boolean @default(false)
+
+  /// Что именно ему интересно: тип занятости ключами `src/lib/specialists/offers.ts`
+  /// (разовые заказы, частичная, полная), какие направления и какие страны или
+  /// города. Пустой список читается как «все» — требовать перечисления значило бы,
+  /// что заведший первое направление молча выпал из поиска.
+  offerKinds      String[]
+  offerServiceIds String[]
+  offerCountries  String[]
+  /// Города — свободные строки (решение FW: по имени города мы не опознаём).
+  offerCities     String[]
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -5679,6 +5703,9 @@ model SpecialistService {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  /// Предложения предприятий, адресованные этому направлению (слайс GG).
+  companyOffers CompanyOffer[] @relation("CompanyOfferService")
+
   @@index([userId])
   @@index([status, zoneLat, zoneLon])
 }
@@ -5792,6 +5819,113 @@ model DossierView {
   count   Int      @default(1)
 
   @@index([accessId, lastAt])
+}
+
+/// Вид предложения предприятия специалисту (слайс GG, ТЗ § «Видимость для компаний»):
+/// предложение работы, разовый заказ, запрос на сотрудничество.
+enum CompanyOfferKind {
+  JOB
+  GIG
+  PARTNERSHIP
+}
+
+enum CompanyOfferStatus {
+  SENT
+  ACCEPTED
+  DECLINED
+}
+
+enum CompanyOfferSide {
+  COMPANY
+  PERSON
+}
+
+/// Сколько CV открыто предприятию. «С документами» тут нет намеренно: закрытое
+/// досье живёт своей дверью (DF) со своим журналом просмотров и своим отзывом, и
+/// второй путь к тем же файлам разошёлся бы с первым (правило BI).
+enum CvScope {
+  FULL
+  NO_CONTACTS
+}
+
+/// Предложение предприятия специалисту и рабочий разговор по нему (слайс GG).
+///
+/// Одна строка на пару «предприятие × человек» (приём DF): новое предложение
+/// после отказа переписывает её, а `blocked` закрывает дверь, пока человек сам
+/// её не откроет. Разговор принадлежит предложению, а не покупательской нитке
+/// BQ: та отдала бы кадровую переписку праву `customers`, то есть менеджер по
+/// продажам читал бы её, а кадровик (`hiring`) не видел бы вовсе.
+model CompanyOffer {
+  id String @id @default(cuid())
+
+  companyId String
+  company   Company @relation("CompanyOfferCompany", fields: [companyId], references: [id], onDelete: Cascade)
+
+  specialistUserId String
+  specialist       User   @relation("CompanyOfferSpecialist", fields: [specialistUserId], references: [id], onDelete: Cascade)
+
+  kind    CompanyOfferKind   @default(JOB)
+  status  CompanyOfferStatus @default(SENT)
+  message String             @db.Text
+
+  /// Направление, ради которого пишут (слайс GF). Необязательно: предложение о
+  /// работе бывает про человека целиком. `SetNull` — снятое направление строку
+  /// не держит (урок AU про `RESTRICT`).
+  serviceId String?
+  service   SpecialistService? @relation("CompanyOfferService", fields: [serviceId], references: [id], onDelete: SetNull)
+
+  /// Кто из предприятия написал. `SetNull`: ушедший человек строку не держит.
+  sentById String?
+  sentBy   User?   @relation("CompanyOfferSender", fields: [sentById], references: [id], onDelete: SetNull)
+
+  /// «Отклонить и больше не писать»: дверь этому предприятию закрыта, повторное
+  /// предложение не заводится вовсе. Снимает только сам человек.
+  blocked Boolean @default(false)
+
+  /// Жалоба платформе. Строки жалоб своей таблицей не заводим, пока их не было ни
+  /// одной (правило AT): здесь штамп и слова человека, звонок — сотрудникам.
+  reportedAt   DateTime?
+  reportReason String?
+
+  /// CV, открытое этому предприятию в рамках предложения. Отзыв действует тем же
+  /// запросом: право читается из базы на каждом чтении (правило AS).
+  cvScope     CvScope?
+  cvSentAt    DateTime?
+  cvRevokedAt DateTime?
+
+  /// Штампы прочтения **на сторону**, а не на человека: предприятие отвечает
+  /// одним голосом (решение AO/BQ).
+  companyReadAt DateTime?
+  personReadAt  DateTime?
+
+  createdAt     DateTime  @default(now())
+  decidedAt     DateTime?
+  lastMessageAt DateTime  @default(now())
+
+  messages CompanyOfferMessage[]
+
+  @@unique([companyId, specialistUserId])
+  @@index([specialistUserId, lastMessageAt])
+  @@index([companyId, lastMessageAt])
+}
+
+model CompanyOfferMessage {
+  id      String       @id @default(cuid())
+  offerId String
+  offer   CompanyOffer @relation(fields: [offerId], references: [id], onDelete: Cascade)
+
+  side CompanyOfferSide
+
+  /// Автор — ответственность внутри предприятия, а не лицо для человека
+  /// (дословно `CustomerMessage.authorUserId`).
+  authorUserId String?
+  author       User?   @relation("CompanyOfferMessageAuthor", fields: [authorUserId], references: [id], onDelete: SetNull)
+
+  body String @db.Text
+
+  createdAt DateTime @default(now())
+
+  @@index([offerId, createdAt])
 }
 
 /// Слот расписания занятия (слайс DI, ТЗ WPP разделы 4, 7 и 11). Для занятия расписание

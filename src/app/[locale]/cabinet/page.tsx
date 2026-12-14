@@ -51,7 +51,7 @@ export default async function CabinetPage({
   const isStaff = isStaffRole(user.role as ViewerRole);
   const userId = user.id;
 
-  const [cases, companies, coins, exchanges, messages, unread, subscriptions, priceAlerts, geoAlerts, receipts, proChats, orders, classes, passes, courses, minis, companyInvites, productInvites, priceRequests] =
+  const [cases, companies, coins, exchanges, messages, unread, subscriptions, priceAlerts, geoAlerts, receipts, proChats, orders, classes, passes, courses, minis, companyInvites, productInvites, priceRequests, offers, offerUnread] =
     await Promise.all([
       prisma.complianceCase.count({ where: { applicantUserId: userId } }),
       prisma.companyMember.count({ where: { userId } }),
@@ -102,6 +102,21 @@ export default async function CabinetPage({
       // Заявки о цене (слайс ER): свои, включая решённые — согласованная цена это
       // документ со сроком, и человек должен её найти.
       prisma.priceRequest.count({ where: { kind: "RETAIL", buyerUserId: userId } }),
+      // Предложения компаний (слайс GG): все, включая отклонённые — человек
+      // вправе увидеть, кто ему писал и что он ответил.
+      prisma.companyOffer.count({ where: { specialistUserId: userId } }),
+      // Непрочитанное — по стороне (правило BQ/AO). Отклонённое в значок не идёт:
+      // решение принято, и звать человека обратно незачем.
+      prisma.companyOffer.count({
+        where: {
+          specialistUserId: userId,
+          status: { not: "DECLINED" },
+          OR: [
+            { personReadAt: null },
+            { lastMessageAt: { gt: prisma.companyOffer.fields.personReadAt } },
+          ],
+        },
+      }),
     ]);
 
   // Контекст специалиста появляется вместе со строкой профиля, а не с его
@@ -139,6 +154,7 @@ export default async function CabinetPage({
     minis,
     priceRequests,
     productInvites,
+    offers,
   };
 
   return (
@@ -258,7 +274,9 @@ export default async function CabinetPage({
                       ? `🔔 ${companyInvites}`
                       : tile.key === "productInvites" && productInvites > 0
                         ? `🔔 ${productInvites}`
-                        : null
+                        : tile.key === "offers" && offerUnread > 0
+                          ? `🔔 ${offerUnread}`
+                          : null
                 }
                 colorHex={sectionColorHex(colors, cabinetColorKey(tile.key))}
               />

@@ -1089,7 +1089,8 @@
         "REVIEW_REPORTED": "A seller reports a customer review",
         "MINI_REPORTED": "Report on a private listing",
         "PASSPORT_AI_REVIEW": "AI check asks for a human look at a passport",
-        "MEDIA_CLAIMED": "A rights holder claims a media file"
+        "MEDIA_CLAIMED": "A rights holder claims a media file",
+        "COMPANY_OFFER_REPORTED": "A specialist reports a business offer"
       }
     },
     "movedToQueues": {
@@ -2119,7 +2120,8 @@
       "reviews": "Reviews and questions",
       "priceRequests": "Price requests",
       "policies": "Passport policies",
-      "attestations": "Expert confirmations"
+      "attestations": "Expert confirmations",
+      "specialists": "Specialists and offers"
     },
     "tileUnit": {
       "points": "{count} on the map",
@@ -2146,7 +2148,8 @@
       "reviews": "reviews",
       "priceRequests": "open",
       "policies": "{count} templates",
-      "attestations": "requests: {count}"
+      "attestations": "requests: {count}",
+      "specialists": "Offers sent: {count}"
     },
     "tileEmpty": "nothing yet",
     "tileBadge": {
@@ -2624,7 +2627,8 @@
         "minis": "Sell something of your own nearby",
         "courses": "Video courses you bought",
         "productInvites": "Invitations to fill in someone else’s passport",
-        "priceRequests": "Negotiable and on-request prices"
+        "priceRequests": "Negotiable and on-request prices",
+        "offers": "What businesses offer you"
       },
       "ctx": {
         "client": "I'm a customer",
@@ -4626,6 +4630,24 @@
     "accountDeleted": {
       "subject": "Your Trientes account has been deleted",
       "text": "Your account on trientes.org has been deleted together with your personal data. If this was not you, reply to this message right away."
+    },
+    "companyOffer": {
+      "offer": {
+        "subject": "{company} has an offer for you",
+        "body": "{company} wrote to you on Trientes. Open your cabinet to accept, decline or reply."
+      },
+      "reply": {
+        "subject": "{company} replied",
+        "body": "A new reply in your conversation with {company}."
+      },
+      "cvAsked": {
+        "subject": "{company} asks for your CV",
+        "body": "{company} would like to see your CV. You choose what to open."
+      },
+      "personReplied": {
+        "subject": "A specialist replied to {company}",
+        "body": "There is a new reply in a conversation with a specialist."
+      }
     }
   },
   "captcha": {
@@ -11794,5 +11816,158 @@
     "certificates": "Certificates",
     "empty": "This person has not opened anything on their profile yet.",
     "emptySelf": "Your profile is closed: everything starts private, and you decide what to open. Open fields in your cabinet."
+  },
+  "companyOffers": {
+    "personTitle": "Offers from businesses",
+    "personIntro": "Businesses can reach you only if you turned on “Open to offers from businesses” in your professional profile. You accept, decline or reply right here.",
+    "personNone": "No offers yet.",
+    "companyTitle": "Specialists and offers",
+    "companySubtitle": "Search people who are open to offers, write to them and hire. Only those who allowed it themselves appear here.",
+    "companySent": "Your offers",
+    "companyNone": "You have not written to anyone yet.",
+    "companyProfile": "Business profile",
+    "blockedMark": "you closed this door",
+    "blockedMarkCompany": "the specialist closed this door",
+    "aboutService": "About: {title}",
+    "kind": {
+      "JOB": "Job offer",
+      "GIG": "One-off job",
+      "PARTNERSHIP": "Partnership"
+    },
+    "status": {
+      "SENT": "Waiting for your answer",
+      "ACCEPTED": "Accepted",
+      "DECLINED": "Declined"
+    },
+    "statusCompany": {
+      "SENT": "Waiting for the specialist",
+      "ACCEPTED": "Accepted by the specialist",
+      "DECLINED": "Declined by the specialist"
+    },
+    "open": {
+      "heading": "Open to offers from businesses",
+      "onText": "Businesses that hire can find you in search and write to you.",
+      "offText": "Off: businesses do not see you in search and cannot write to you.",
+      "turnOn": "Open to offers",
+      "turnOff": "Stop taking offers",
+      "kinds": "What suits you",
+      "kindsHint": "Pick at least one — otherwise a business learns nothing from your switch.",
+      "kind": {
+        "gig": "One-off jobs",
+        "part": "Part-time",
+        "full": "Full-time"
+      },
+      "services": "Which service lines",
+      "servicesHint": "Pick none and all of your lines are open to offers.",
+      "countries": "Countries you are interested in",
+      "countriesHint": "Pick none and every country counts.",
+      "countrySearch": "Country name or code",
+      "cities": "Cities you are interested in",
+      "citiesHint": "Pick none and every city counts. You write the city yourself — we do not match it by name.",
+      "cityPlaceholder": "Vienna",
+      "cityAdd": "Add city",
+      "save": "Save",
+      "saved": "Saved."
+    },
+    "search": {
+      "heading": "Search",
+      "skill": "Trade",
+      "format": "Format",
+      "country": "Country code",
+      "city": "City",
+      "any": "Any",
+      "submit": "Search",
+      "hint": "Only people who turned on “Open to offers from businesses” are listed. Rating is not a filter: a new specialist has none yet, and filtering by it would drop them all.",
+      "results": "Found",
+      "none": "Nobody matches. Try a wider search.",
+      "truncated": "More than {max} people match — narrow the search.",
+      "openProfile": "Profile",
+      "openServices": "Service lines",
+      "openOffer": "Open the conversation",
+      "viewOnly": "You can look, but writing needs the hiring right and a listed business.",
+      "openDeclined": "Your earlier offer was declined — open that conversation"
+    },
+    "send": {
+      "open": "Write an offer",
+      "kind": "What are you offering",
+      "service": "Which service line",
+      "serviceAny": "Not about a particular line",
+      "message": "Your message",
+      "submit": "Send the offer"
+    },
+    "thread": {
+      "heading": "Conversation",
+      "empty": "No replies yet.",
+      "sideCompany": "Business",
+      "sidePerson": "Specialist",
+      "replyLabel": "Your message",
+      "send": "Send",
+      "noLinks": "No links, please: this message arrives from us, so links in it are on us.",
+      "closedDeclined": "The offer was declined — this conversation is closed.",
+      "closedBlocked": "You closed this door: the business cannot write to you.",
+      "closedBlockedCompany": "The specialist closed this door: you cannot write to him."
+    },
+    "decide": {
+      "heading": "Your answer",
+      "hint": "Accepting opens a working conversation. It does not make you a member of the team: joining needs a separate invitation that you accept yourself.",
+      "accept": "Accept",
+      "decline": "Decline",
+      "reasonLabel": "Say briefly why — the business reads it",
+      "declineConfirm": "Confirm with this reason"
+    },
+    "cv": {
+      "heading": "Your CV",
+      "closed": "The business does not see your CV.",
+      "open": {
+        "FULL": "The business sees your full CV.",
+        "NO_CONTACTS": "The business sees your CV without contacts."
+      },
+      "sendFull": "Send full CV",
+      "sendNoContacts": "Send CV without contacts",
+      "revoke": "Revoke access",
+      "docsHint": "Diplomas and permits are not sent here: they live in your dossier, and a business asks for them separately."
+    },
+    "cvCard": {
+      "heading": "CV",
+      "none": "The specialist has not sent a CV.",
+      "scope": {
+        "FULL": "Sent by the specialist: full CV.",
+        "NO_CONTACTS": "Sent by the specialist: CV without contacts."
+      }
+    },
+    "hire": {
+      "heading": "Hire",
+      "hint": "The invitation goes by username and the person accepts it himself — the same door as in “Team”."
+    },
+    "guard": {
+      "heading": "Spam guard",
+      "block": "Decline and never write again",
+      "unblock": "Allow this business again",
+      "report": "Report to Trientes",
+      "reportLabel": "Say briefly what is wrong",
+      "reportConfirm": "Send the report",
+      "hint": "Closing the door stops this business for good until you open it again. We read reports but do not suspend a business on one word — that is a human decision."
+    },
+    "err": {
+      "unauth": "Sign in first.",
+      "not_found": "We cannot find this offer.",
+      "forbidden": "This needs the hiring right in the business.",
+      "company_unavailable": "The business is not listed or is under supervision, so it cannot write to specialists.",
+      "kind_invalid": "Pick what you are offering.",
+      "reason_required": "Say briefly why — at least three characters.",
+      "too_many_messages": "This conversation is full. Continue it elsewhere.",
+      "not_open": "This person does not take offers from businesses.",
+      "blocked_by_person": "This person closed the door to your business.",
+      "already_open": "You already have a conversation with this person — continue it there.",
+      "daily_limit": "Today’s offers are used up — the next ones go out tomorrow.",
+      "empty": "Write a message.",
+      "too_long": "The message is too long.",
+      "has_link": "Remove the link from the message.",
+      "bad_chars": "The message has characters we cannot accept.",
+      "city_invalid": "Check the city: one short line, no links.",
+      "country_invalid": "Pick a country from the list.",
+      "too_many_areas": "Too many countries or cities.",
+      "kind_required": "Pick at least one kind of work you are open to."
+    }
   }
 }

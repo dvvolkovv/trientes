@@ -96,6 +96,15 @@ export const PERSONAL_SURFACE: Record<string, SurfaceEntry> = {
   DossierView: { included: true },
   SpecialistThread: { included: true },
   SpecialistMessage: { included: true },
+  /**
+   * Предложение предприятия и разговор по нему (слайс GG). Выгружаем: это
+   * обращённые к нему слова и его ответы. Уходит каскадом вместе с учётной
+   * записью — второй стороной тут предприятие, а не человек, и держать за ним
+   * кадровую переписку с исчезнувшим человеком нам нечем (прецедент нитки с
+   * магазином `CustomerThread`).
+   */
+  CompanyOffer: { included: true },
+  CompanyOfferMessage: { included: true },
   ServiceOrder: { included: true },
 
   // Заявки и жалобы, которые подал он сам

@@ -1089,7 +1089,8 @@
         "REVIEW_REPORTED": "Um vendedor reportou uma avaliação de cliente",
         "MINI_REPORTED": "Denúncia em uma listagem privada",
         "PASSPORT_AI_REVIEW": "Checagem de IA solicita revisão humana de um passaporte",
-        "MEDIA_CLAIMED": "Um titular de direitos reivindica um arquivo de mídia"
+        "MEDIA_CLAIMED": "Um titular de direitos reivindica um arquivo de mídia",
+        "COMPANY_OFFER_REPORTED": "Um especialista relata uma oferta de negócios"
       }
     },
     "movedToQueues": {
@@ -2119,7 +2120,8 @@
       "reviews": "Avaliações e perguntas",
       "priceRequests": "Pedidos de cotação",
       "policies": "Políticas de passaporte",
-      "attestations": "Confirmações de especialistas"
+      "attestations": "Confirmações de especialistas",
+      "specialists": "Especialistas e ofertas"
     },
     "tileUnit": {
       "points": "{count} no mapa",
@@ -2146,7 +2148,8 @@
       "reviews": "avaliações",
       "priceRequests": "abertos",
       "policies": "{count} modelos",
-      "attestations": "solicitações: {count}"
+      "attestations": "solicitações: {count}",
+      "specialists": "Ofertas enviadas: {count}"
     },
     "tileEmpty": "ainda nada",
     "tileBadge": {
@@ -2624,7 +2627,8 @@
         "minis": "Venda algo seu por perto",
         "courses": "Cursos em vídeo que você comprou",
         "productInvites": "Convites para preencher o passaporte de outra pessoa",
-        "priceRequests": "Preços negociáveis e sob solicitação"
+        "priceRequests": "Preços negociáveis e sob solicitação",
+        "offers": "O que os estabelecimentos oferecem para você"
       },
       "ctx": {
         "client": "Sou cliente",
@@ -4626,6 +4630,24 @@
     "accountDeleted": {
       "subject": "Sua conta Trientes foi excluída",
       "text": "Sua conta em trientes.org foi excluída junto com seus dados pessoais. Se não foi você, responda a esta mensagem imediatamente."
+    },
+    "companyOffer": {
+      "offer": {
+        "subject": "{company} tem uma oferta para você",
+        "body": "{company} escreveu para você no Trientes. Abra o seu painel para aceitar, recusar ou responder."
+      },
+      "reply": {
+        "subject": "{company} respondeu",
+        "body": "Há uma nova resposta na sua conversa com {company}."
+      },
+      "cvAsked": {
+        "subject": "{company} pediu o seu currículo",
+        "body": "{company} gostaria de ver o seu currículo. Você escolhe o que abrir."
+      },
+      "personReplied": {
+        "subject": "Um especialista respondeu para {company}",
+        "body": "Há uma nova resposta em uma conversa com um especialista."
+      }
     }
   },
   "captcha": {
@@ -11794,5 +11816,158 @@
     "certificates": "Certificados",
     "empty": "Esta pessoa ainda não abriu nada no perfil",
     "emptySelf": "Seu perfil está fechado: tudo começa como privado, e você decide o que abrir. Abra campos no seu painel"
+  },
+  "companyOffers": {
+    "personTitle": "Ofertas de empresas",
+    "personIntro": "As empresas só podem entrar em contato com você se você tiver ativado “Aberto a ofertas de empresas” no seu perfil profissional. Você aceita, recusa ou responde aqui mesmo.",
+    "personNone": "Nenhuma oferta ainda",
+    "companyTitle": "Especialistas e ofertas",
+    "companySubtitle": "Procure pessoas que estejam abertas a ofertas, escreva para elas e contrate. Só aparecem aqui aquelas que autorizaram isso.",
+    "companySent": "Suas ofertas",
+    "companyNone": "Você ainda não escreveu para ninguém",
+    "companyProfile": "Perfil empresarial",
+    "blockedMark": "você fechou esta porta",
+    "blockedMarkCompany": "o especialista fechou esta porta",
+    "aboutService": "Sobre: {title}",
+    "kind": {
+      "JOB": "Oferta de emprego",
+      "GIG": "Trabalho pontual",
+      "PARTNERSHIP": "Parceria"
+    },
+    "status": {
+      "SENT": "Aguardando sua resposta",
+      "ACCEPTED": "Aceita",
+      "DECLINED": "Recusada"
+    },
+    "statusCompany": {
+      "SENT": "Aguardando o especialista",
+      "ACCEPTED": "Aceito pelo especialista",
+      "DECLINED": "Recusado pelo especialista"
+    },
+    "open": {
+      "heading": "Aberto a ofertas de empresas",
+      "onText": "Empresas que contratam podem encontrá-lo na busca e escrever para você.",
+      "offText": "Desligado: as empresas não o veem na busca e não podem escrever para você.",
+      "turnOn": "Aceitar ofertas",
+      "turnOff": "Parar de receber ofertas",
+      "kinds": "O que combina com você",
+      "kindsHint": "Escolha pelo menos uma — caso contrário, uma empresa não aprende nada com a sua ativação.",
+      "kind": {
+        "gig": "Trabalhos pontuais",
+        "part": "Meio período",
+        "full": "Período integral"
+      },
+      "services": "Quais linhas de serviço",
+      "servicesHint": "Não escolha nenhuma e todas as suas linhas ficarão abertas a ofertas.",
+      "countries": "Países do seu interesse",
+      "countriesHint": "Não escolha nenhum e todos os países contam.",
+      "countrySearch": "Nome ou código do país",
+      "cities": "Cidades do seu interesse",
+      "citiesHint": "Não escolha nenhuma e todas as cidades contam. Você escreve a cidade por conta própria — nós não fazemos correspondência pelo nome.",
+      "cityPlaceholder": "Viena",
+      "cityAdd": "Adicionar cidade",
+      "save": "Salvar",
+      "saved": "Salvo."
+    },
+    "search": {
+      "heading": "Pesquisa",
+      "skill": "Atividade",
+      "format": "Formato",
+      "country": "Código do país",
+      "city": "Cidade",
+      "any": "Qualquer",
+      "submit": "Pesquisar",
+      "hint": "Só são listadas pessoas que ativaram “Aberto a ofertas de empresas”. A avaliação não é um filtro: um novo especialista ainda não tem nenhuma, e filtrar por ela eliminaria todos.",
+      "results": "Encontrados",
+      "none": "Ninguém corresponde. Tente uma busca mais ampla.",
+      "truncated": "Mais de {max} pessoas correspondem — reduza a busca.",
+      "openProfile": "Perfil",
+      "openServices": "Linhas de serviço",
+      "openOffer": "Abrir a conversa",
+      "viewOnly": "Você pode olhar, mas para escrever é preciso ter direito de contratação e uma empresa listada.",
+      "openDeclined": "Sua oferta anterior foi recusada — abra essa conversa"
+    },
+    "send": {
+      "open": "Escrever uma oferta",
+      "kind": "O que você está oferecendo",
+      "service": "Qual linha de serviço",
+      "serviceAny": "Não é sobre uma linha em particular",
+      "message": "Sua mensagem",
+      "submit": "Enviar proposta"
+    },
+    "thread": {
+      "heading": "Conversa",
+      "empty": "Ainda sem respostas.",
+      "sideCompany": "Empresa",
+      "sidePerson": "Especialista",
+      "replyLabel": "Sua mensagem",
+      "send": "Enviar",
+      "noLinks": "Sem links, por favor: esta mensagem chega por nós, então links nela ficam por nossa conta.",
+      "closedDeclined": "A proposta foi recusada — esta conversa está encerrada.",
+      "closedBlocked": "Você fechou esta porta: a empresa não pode escrever para você.",
+      "closedBlockedCompany": "O especialista fechou esta porta: você não pode escrever para ele"
+    },
+    "decide": {
+      "heading": "Sua resposta",
+      "hint": "Aceitar abre uma conversa de trabalho. Isso não faz de você membro da equipe: entrar exige um convite separado que você mesmo aceita.",
+      "accept": "Aceitar",
+      "decline": "Recusar",
+      "reasonLabel": "Diga brevemente o porquê — a empresa lê isso",
+      "declineConfirm": "Confirmar com este motivo"
+    },
+    "cv": {
+      "heading": "Seu currículo",
+      "closed": "A empresa não vê seu currículo.",
+      "open": {
+        "FULL": "A empresa vê seu currículo completo.",
+        "NO_CONTACTS": "A empresa vê seu currículo sem contatos."
+      },
+      "sendFull": "Enviar currículo completo",
+      "sendNoContacts": "Enviar currículo sem contatos",
+      "revoke": "Revogar acesso",
+      "docsHint": "Diplomas e licenças não são enviados aqui: eles vivem no seu dossiê, e uma empresa os pede separadamente."
+    },
+    "cvCard": {
+      "heading": "Currículo",
+      "none": "O especialista não enviou um currículo.",
+      "scope": {
+        "FULL": "Enviado pelo especialista: currículo completo.",
+        "NO_CONTACTS": "Enviado pelo especialista: currículo sem contatos."
+      }
+    },
+    "hire": {
+      "heading": "Contratar",
+      "hint": "O convite vai pelo nome de usuário e a pessoa o aceita por conta própria — a mesma porta que em “Equipe”."
+    },
+    "guard": {
+      "heading": "Proteção contra spam",
+      "block": "Recusar e nunca mais escrever",
+      "unblock": "Permitir esta empresa novamente",
+      "report": "Denunciar à Trientes",
+      "reportLabel": "Diga brevemente o que está errado",
+      "reportConfirm": "Enviar denúncia",
+      "hint": "Fechar a porta bloqueia esta empresa de vez até você reabrir. Lemos denúncias mas não suspendemos uma empresa só por uma palavra — essa é uma decisão humana."
+    },
+    "err": {
+      "unauth": "Entre primeiro.",
+      "not_found": "Não encontramos esta oferta.",
+      "forbidden": "Isso exige o direito de contratação no negócio.",
+      "company_unavailable": "O negócio não está listado ou está sob supervisão, então não pode escrever para especialistas.",
+      "kind_invalid": "Escolha o que você está oferecendo.",
+      "reason_required": "Explique brevemente o motivo — pelo menos três caracteres.",
+      "too_many_messages": "Esta conversa está cheia. Continue em outro lugar.",
+      "not_open": "Esta pessoa não recebe ofertas de negócios.",
+      "blocked_by_person": "Esta pessoa fechou a porta para o seu negócio.",
+      "already_open": "Você já tem uma conversa com essa pessoa — continue por lá.",
+      "daily_limit": "As ofertas de hoje acabaram — as próximas serão enviadas amanhã.",
+      "empty": "Escreva uma mensagem.",
+      "too_long": "A mensagem é muito longa.",
+      "has_link": "Remova o link da mensagem.",
+      "bad_chars": "A mensagem tem caracteres que não podemos aceitar.",
+      "city_invalid": "Verifique a cidade: uma linha curta, sem links.",
+      "country_invalid": "Escolha um país da lista.",
+      "too_many_areas": "Países ou cidades demais.",
+      "kind_required": "Escolha pelo menos um tipo de trabalho ao qual você está aberto."
+    }
   }
 }

@@ -1089,7 +1089,8 @@
         "REVIEW_REPORTED": "Bir satıcı bir müşteri incelemesini bildiriyor",
         "MINI_REPORTED": "Özel bir listeleme raporu",
         "PASSPORT_AI_REVIEW": "Yapay zekâ kontrolü pasaport için insan incelemesi istiyor",
-        "MEDIA_CLAIMED": "Bir hak sahibi bir medya dosyası üzerinde hak iddia ediyor"
+        "MEDIA_CLAIMED": "Bir hak sahibi bir medya dosyası üzerinde hak iddia ediyor",
+        "COMPANY_OFFER_REPORTED": "Bir uzman bir iş teklifini bildiriyor"
       }
     },
     "movedToQueues": {
@@ -2119,7 +2120,8 @@
       "reviews": "İncelemeler ve sorular",
       "priceRequests": "Fiyat talepleri",
       "policies": "Pasaport politikaları",
-      "attestations": "Uzman onayları"
+      "attestations": "Uzman onayları",
+      "specialists": "Uzmanlar ve teklifleri"
     },
     "tileUnit": {
       "points": "{count} haritada",
@@ -2146,7 +2148,8 @@
       "reviews": "inceleme",
       "priceRequests": "açık",
       "policies": "{count} şablon",
-      "attestations": "istekler: {count}"
+      "attestations": "istekler: {count}",
+      "specialists": "Gönderilen teklifler: {count}"
     },
     "tileEmpty": "henüz bir şey yok",
     "tileBadge": {
@@ -2624,7 +2627,8 @@
         "minis": "Yakınında kendine ait bir şey sat",
         "courses": "Satın aldığınız video kursları",
         "productInvites": "Başkasının pasaportunu doldurmak için davetler",
-        "priceRequests": "Pazarlığa açık ve talep üzerine fiyatlar"
+        "priceRequests": "Pazarlığa açık ve talep üzerine fiyatlar",
+        "offers": "İşletmelerin size sundukları"
       },
       "ctx": {
         "client": "Müşteriyim",
@@ -4626,6 +4630,24 @@
     "accountDeleted": {
       "subject": "Trientes hesabınız silindi",
       "text": "trientes.org'daki hesabınız kişisel verilerinizle birlikte silindi. Bu siz değilseniz, hemen bu mesaja yanıt verin."
+    },
+    "companyOffer": {
+      "offer": {
+        "subject": "{company} sizin için bir teklif yaptı",
+        "body": "{company}, Trientes üzerinden size yazdı. Kabul etmek, reddetmek veya yanıtlamak için panelinizi açın"
+      },
+      "reply": {
+        "subject": "{company} yanıtladı",
+        "body": "{company} ile olan konuşmanızda yeni bir yanıt var"
+      },
+      "cvAsked": {
+        "subject": "{company} sizden CV istiyor",
+        "body": "{company} CV’nizi görmek istiyor. Hangilerini açacağınıza siz karar verirsiniz"
+      },
+      "personReplied": {
+        "subject": "Bir uzman {company}ye yanıt verdi",
+        "body": "Bir uzmanla yapılan konuşmada yeni bir yanıt var"
+      }
     }
   },
   "captcha": {
@@ -11794,5 +11816,158 @@
     "certificates": "Sertifikalar",
     "empty": "Bu kişi profilinde henüz hiçbir şeyi açmadı",
     "emptySelf": "Profiliniz kapalı: her şey gizli başlar ve neyi açacağınıza siz karar verirsiniz. Alanlarınızı panelinizden açın"
+  },
+  "companyOffers": {
+    "personTitle": "İşletmelerden gelen teklifler",
+    "personIntro": "İşletmeler, profesyonel profilinizde “İşletmelerden gelen tekliflere açığım” seçeneğini açtıysanız size ulaşabilir. Buradan kabul edebilir, reddedebilir veya yanıt verebilirsiniz",
+    "personNone": "Henüz teklif yok",
+    "companyTitle": "Uzmanlar ve teklifler",
+    "companySubtitle": "Tekliflere açık olan kişileri arayın, onlara yazın ve işe alın. Yalnızca bunu kendisi izin verenler burada görünür",
+    "companySent": "Teklifleriniz",
+    "companyNone": "Henüz kimseye yazmadınız",
+    "companyProfile": "İşletme profili",
+    "blockedMark": "bu kapıyı siz kapattınız",
+    "blockedMarkCompany": "uzman bu kapıyı kapattı",
+    "aboutService": "Hakkında: {title}",
+    "kind": {
+      "JOB": "İş teklifi",
+      "GIG": "Tek seferlik iş",
+      "PARTNERSHIP": "Ortaklık"
+    },
+    "status": {
+      "SENT": "Yanıtınızı bekliyor",
+      "ACCEPTED": "Kabul edildi",
+      "DECLINED": "Reddedildi"
+    },
+    "statusCompany": {
+      "SENT": "Uzman bekleniyor",
+      "ACCEPTED": "Uzman tarafından kabul edildi",
+      "DECLINED": "Uzman tarafından reddedildi"
+    },
+    "open": {
+      "heading": "İşletmelerden gelen tekliflere açık",
+      "onText": "İşe alım yapan işletmeler aramada sizi bulabilir ve size yazabilir.",
+      "offText": "Kapalı: işletmeler sizi aramada görmez ve size yazamaz.",
+      "turnOn": "Tekliflere aç",
+      "turnOff": "Teklif almayı durdur",
+      "kinds": "Size uyanlar",
+      "kindsHint": "En az birini seçin — yoksa bir işletme bu ayarınızdan hiçbir şey anlayamaz.",
+      "kind": {
+        "gig": "Tek seferlik işler",
+        "part": "Yarı zamanlı",
+        "full": "Tam zamanlı"
+      },
+      "services": "Hangi hizmet alanları",
+      "servicesHint": "Hiçbirini seçmezseniz tüm alanlarınız tekliflere açık olur.",
+      "countries": "İlgilendiğiniz ülkeler",
+      "countriesHint": "Hiçbirini seçmezseniz her ülke geçerlidir.",
+      "countrySearch": "Ülke adı veya kodu",
+      "cities": "İlgilendiğiniz şehirler",
+      "citiesHint": "Hiçbirini seçmezseniz her şehir geçerlidir. Şehri kendiniz yazarsınız — ismine göre eşleştirme yapmayız.",
+      "cityPlaceholder": "Viyana",
+      "cityAdd": "Şehir ekle",
+      "save": "Kaydet",
+      "saved": "Kaydedildi"
+    },
+    "search": {
+      "heading": "Ara",
+      "skill": "Alan",
+      "format": "Biçim",
+      "country": "Ülke kodu",
+      "city": "Şehir",
+      "any": "Farketmez",
+      "submit": "Ara",
+      "hint": "Yalnızca “Şirketlerden gelen tekliflere açığım” seçeneğini açmış kişiler listelenir. Puanlama bir filtre değildir: yeni bir uzmanın henüz puanı yoktur ve puanlamaya göre filtrelemek hepsini eler.",
+      "results": "Bulunan",
+      "none": "Kimse uymuyor. Aramayı genişletmeyi deneyin.",
+      "truncated": "{max} kişiden fazla eşleşme var — aramayı daraltın.",
+      "openProfile": "Profil",
+      "openServices": "Hizmet alanları",
+      "openOffer": "Konuşmayı aç",
+      "viewOnly": "Bakabilirsiniz, ancak yazmak için işe alım yetkisi ve listelenmiş bir şirket gerekir.",
+      "openDeclined": "Önceki teklifiniz reddedildi — o sohbeti açın"
+    },
+    "send": {
+      "open": "Teklif yaz",
+      "kind": "Ne teklif ediyorsunuz",
+      "service": "Hangi hizmet alanı",
+      "serviceAny": "Belirli bir alana dair değil",
+      "message": "Mesajınız",
+      "submit": "Teklifi gönder"
+    },
+    "thread": {
+      "heading": "Konuşma",
+      "empty": "Henüz yanıt yok.",
+      "sideCompany": "Şirket",
+      "sidePerson": "Uzman",
+      "replyLabel": "Mesajınız",
+      "send": "Gönder",
+      "noLinks": "Lütfen bağlantı eklemeyin: bu mesaj sizden bize geliyor, içindeki tüm bağlantılardan biz sorumlu oluruz.",
+      "closedDeclined": "Teklif reddedildi — bu konuşma kapalı.",
+      "closedBlocked": "Bu kapıyı kapattınız: şirket size yazamaz.",
+      "closedBlockedCompany": "Uzman bu kapıyı kapattı: ona yazamazsınız"
+    },
+    "decide": {
+      "heading": "Yanıtınız",
+      "hint": "Kabul etmek, çalışma konuşmasını açar. Bu, sizi ekibin bir üyesi yapmaz: katılmak için ayrıca size gönderilen ayrı bir daveti kendiniz kabul etmeniz gerekir.",
+      "accept": "Kabul et",
+      "decline": "Reddet",
+      "reasonLabel": "Kısaca nedenini yazın — şirket bunu okur",
+      "declineConfirm": "Bu nedenle onayla"
+    },
+    "cv": {
+      "heading": "Özgeçmişiniz",
+      "closed": "Şirket özgeçmişinizi görmez.",
+      "open": {
+        "FULL": "Şirket tam özgeçmişinizi görür.",
+        "NO_CONTACTS": "Şirket, iletişim bilgileri olmadan özgeçmişinizi görür."
+      },
+      "sendFull": "Tam özgeçmiş gönder",
+      "sendNoContacts": "İletişimsiz özgeçmiş gönder",
+      "revoke": "Erişimi geri al",
+      "docsHint": "Diplomalar ve izinler buradan gönderilmez: dosyanızda durur ve bir işletme onları ayrıca ister."
+    },
+    "cvCard": {
+      "heading": "CV",
+      "none": "Uzman bir CV göndermemiş.",
+      "scope": {
+        "FULL": "Uzman tarafından gönderildi: tam CV.",
+        "NO_CONTACTS": "Uzman tarafından gönderildi: iletişim bilgileri olmayan CV."
+      }
+    },
+    "hire": {
+      "heading": "İşe al",
+      "hint": "Davet, kullanıcı adına göre gider ve kişi onu kendisi kabul eder — “Ekip” ile aynı kapı."
+    },
+    "guard": {
+      "heading": "Spam koruması",
+      "block": "Reddet ve bir daha yazma",
+      "unblock": "Bu işletmeye yeniden izin ver",
+      "report": "Trientes'e bildir",
+      "reportLabel": "Kısaca neyin yanlış olduğunu söyle",
+      "reportConfirm": "Raporu gönder",
+      "hint": "Kapıyı kapatmak, bu işletmeyi siz tekrar açana kadar kalıcı olarak durdurur. Raporları okuruz ama tek kelimeyle bir işletmeyi askıya almayız — bu insan kararıdır."
+    },
+    "err": {
+      "unauth": "Önce oturum açın.",
+      "not_found": "Bu teklifi bulamıyoruz.",
+      "forbidden": "Bunun için işletmede işe alma yetkisi gerekir.",
+      "company_unavailable": "İşletme listelenmemiş veya denetim altında, bu yüzden uzmanlara yazamaz.",
+      "kind_invalid": "Ne teklif ettiğinizi seçin.",
+      "reason_required": "Nedenini kısaca söyleyin — en az üç karakter.",
+      "too_many_messages": "Bu sohbet dolu. Başka bir yerde devam edin.",
+      "not_open": "Bu kişi işletmelerden teklif almıyor.",
+      "blocked_by_person": "Bu kişi işletmenize kapıyı kapattı.",
+      "already_open": "Bu kişiyle zaten bir sohbetiniz var — oradan devam edin.",
+      "daily_limit": "Bugünkü teklifler tükendi — sonraki teklifler yarın gönderilecek.",
+      "empty": "Bir mesaj yazın.",
+      "too_long": "Mesaj çok uzun.",
+      "has_link": "Bağlantıyı mesajdan kaldırın.",
+      "bad_chars": "Mesajda kabul edemediğimiz karakterler var.",
+      "city_invalid": "Şehri kontrol edin: tek kısa satır, bağlantı yok.",
+      "country_invalid": "Listeden bir ülke seçin.",
+      "too_many_areas": "Çok fazla ülke veya şehir.",
+      "kind_required": "Açık olduğunuz en az bir iş türü seçin."
+    }
   }
 }

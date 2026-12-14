@@ -1089,7 +1089,8 @@
         "REVIEW_REPORTED": "Un vendeur signale un avis client",
         "MINI_REPORTED": "Signalement d'une annonce privée",
         "PASSPORT_AI_REVIEW": "La vérification IA demande un examen humain d'un passeport",
-        "MEDIA_CLAIMED": "Un ayant droit revendique un fichier média"
+        "MEDIA_CLAIMED": "Un ayant droit revendique un fichier média",
+        "COMPANY_OFFER_REPORTED": "Un spécialiste signale une offre commerciale"
       }
     },
     "movedToQueues": {
@@ -2119,7 +2120,8 @@
       "reviews": "Avis et questions",
       "priceRequests": "Demandes de prix",
       "policies": "Politiques de passeport",
-      "attestations": "Confirmations d’experts"
+      "attestations": "Confirmations d’experts",
+      "specialists": "Spécialistes et offres"
     },
     "tileUnit": {
       "points": "{count} sur la carte",
@@ -2146,7 +2148,8 @@
       "reviews": "avis",
       "priceRequests": "ouvertes",
       "policies": "{count} modèles",
-      "attestations": "demandes : {count}"
+      "attestations": "demandes : {count}",
+      "specialists": "Offres envoyées : {count}"
     },
     "tileEmpty": "rien pour l’instant",
     "tileBadge": {
@@ -2624,7 +2627,8 @@
         "minis": "Vendez quelque chose près de chez vous",
         "courses": "Cours vidéo que vous avez achetés",
         "productInvites": "Invitations pour remplir le passeport de quelqu’un d’autre",
-        "priceRequests": "Prix négociables et sur demande"
+        "priceRequests": "Prix négociables et sur demande",
+        "offers": "Ce que les entreprises vous proposent"
       },
       "ctx": {
         "client": "Je suis client",
@@ -4626,6 +4630,24 @@
     "accountDeleted": {
       "subject": "Votre compte Trientes a été supprimé",
       "text": "Votre compte sur trientes.org a été supprimé ainsi que vos données personnelles. Si vous n'êtes pas à l'origine de cette action, répondez à ce message immédiatement"
+    },
+    "companyOffer": {
+      "offer": {
+        "subject": "{company} a une offre pour vous",
+        "body": "{company} vous a écrit sur Trientes. Ouvrez votre compte pour accepter, refuser ou répondre"
+      },
+      "reply": {
+        "subject": "{company} a répondu",
+        "body": "Une nouvelle réponse dans votre conversation avec {company}"
+      },
+      "cvAsked": {
+        "subject": "{company} demande votre CV",
+        "body": "{company} souhaite voir votre CV. C’est vous qui choisissez quoi ouvrir"
+      },
+      "personReplied": {
+        "subject": "Un spécialiste a répondu à {company}",
+        "body": "Il y a une nouvelle réponse dans une conversation avec un spécialiste"
+      }
     }
   },
   "captcha": {
@@ -11794,5 +11816,158 @@
     "certificates": "Certificats",
     "empty": "Cette personne n’a encore rien ouvert sur son profil",
     "emptySelf": "Votre profil est fermé : tout commence en privé, et c’est vous qui décidez quoi ouvrir. Ouvrez des champs dans votre cabinet"
+  },
+  "companyOffers": {
+    "personTitle": "Offres d'entreprises",
+    "personIntro": "Les entreprises peuvent vous contacter uniquement si vous avez activé “Open to offers from businesses” dans votre profil professionnel. Vous acceptez, refusez ou répondez directement ici.",
+    "personNone": "Aucune offre pour le moment.",
+    "companyTitle": "Spécialistes et offres",
+    "companySubtitle": "Cherchez des personnes ouvertes aux offres, écrivez-leur et embauchez-les. Seules celles qui l’ont autorisé apparaissent ici.",
+    "companySent": "Vos offres",
+    "companyNone": "Vous n’avez encore écrit à personne.",
+    "companyProfile": "Profil entreprise",
+    "blockedMark": "vous avez fermé cette porte",
+    "blockedMarkCompany": "le spécialiste a fermé cette porte",
+    "aboutService": "À propos : {title}",
+    "kind": {
+      "JOB": "Offre d’emploi",
+      "GIG": "Mission ponctuelle",
+      "PARTNERSHIP": "Partenariat"
+    },
+    "status": {
+      "SENT": "En attente de votre réponse",
+      "ACCEPTED": "Acceptée",
+      "DECLINED": "Refusée"
+    },
+    "statusCompany": {
+      "SENT": "En attente du spécialiste",
+      "ACCEPTED": "Accepté par le spécialiste",
+      "DECLINED": "Refusé par le spécialiste"
+    },
+    "open": {
+      "heading": "Ouvert aux offres des entreprises",
+      "onText": "Les entreprises qui recrutent peuvent vous trouver dans la recherche et vous écrire.",
+      "offText": "Désactivé : les entreprises ne vous voient pas dans la recherche et ne peuvent pas vous écrire.",
+      "turnOn": "Ouvrir aux offres",
+      "turnOff": "Arrêter de recevoir des offres",
+      "kinds": "Ce qui vous convient",
+      "kindsHint": "Choisissez au moins une option — sinon une entreprise n’apprendra rien de votre bascule.",
+      "kind": {
+        "gig": "Missions ponctuelles",
+        "part": "Temps partiel",
+        "full": "Temps plein"
+      },
+      "services": "Quelles lignes de service",
+      "servicesHint": "Ne choisissez rien et toutes vos lignes seront ouvertes aux offres.",
+      "countries": "Pays qui vous intéressent",
+      "countriesHint": "Ne choisissez rien et chaque pays comptera.",
+      "countrySearch": "Nom ou code du pays",
+      "cities": "Villes qui vous intéressent",
+      "citiesHint": "Ne choisissez rien et chaque ville comptera. Vous écrivez la ville vous-même — nous ne la faisons pas correspondre par le nom.",
+      "cityPlaceholder": "Vienne",
+      "cityAdd": "Ajouter une ville",
+      "save": "Enregistrer",
+      "saved": "Enregistré."
+    },
+    "search": {
+      "heading": "Recherche",
+      "skill": "Métier",
+      "format": "Format",
+      "country": "Code pays",
+      "city": "Ville",
+      "any": "N’importe lequel",
+      "submit": "Rechercher",
+      "hint": "Seules les personnes ayant activé « Ouvert aux offres des entreprises » sont listées. La note n’est pas un filtre : un nouveau spécialiste n’en a pas encore, et filtrer par elle les exclurait tous.",
+      "results": "Trouvé",
+      "none": "Aucune correspondance. Essayez une recherche plus large.",
+      "truncated": "Plus de {max} personnes correspondent — affinez la recherche.",
+      "openProfile": "Profil",
+      "openServices": "Lignes de service",
+      "openOffer": "Ouvrir la conversation",
+      "viewOnly": "Vous pouvez regarder, mais pour écrire il faut le droit de recruter et une entreprise répertoriée.",
+      "openDeclined": "Votre précédente offre a été refusée — ouvrir cette conversation"
+    },
+    "send": {
+      "open": "Rédiger une offre",
+      "kind": "Ce que vous proposez",
+      "service": "Quelle ligne de service",
+      "serviceAny": "Pas sur une ligne en particulier",
+      "message": "Votre message",
+      "submit": "Envoyer l’offre"
+    },
+    "thread": {
+      "heading": "Conversation",
+      "empty": "Pas encore de réponses.",
+      "sideCompany": "Entreprise",
+      "sidePerson": "Spécialiste",
+      "replyLabel": "Votre message",
+      "send": "Envoyer",
+      "noLinks": "Pas de liens, s’il vous plaît : ce message arrive de notre part, donc les liens qu’il contient engagent notre responsabilité.",
+      "closedDeclined": "L’offre a été refusée — cette conversation est fermée.",
+      "closedBlocked": "Vous avez fermé cette porte : l’entreprise ne peut pas vous écrire.",
+      "closedBlockedCompany": "Le spécialiste a fermé cette porte : vous ne pouvez pas lui écrire."
+    },
+    "decide": {
+      "heading": "Votre réponse",
+      "hint": "Accepter ouvre une conversation de travail. Cela ne fait pas de vous un membre de l’équipe : rejoindre nécessite une invitation séparée que vous acceptez vous-même.",
+      "accept": "Accepter",
+      "decline": "Refuser",
+      "reasonLabel": "Expliquez brièvement pourquoi — l’entreprise le lira",
+      "declineConfirm": "Confirmer avec ce motif"
+    },
+    "cv": {
+      "heading": "Votre CV",
+      "closed": "L’entreprise ne voit pas votre CV.",
+      "open": {
+        "FULL": "L’entreprise voit votre CV complet.",
+        "NO_CONTACTS": "L’entreprise voit votre CV sans les contacts."
+      },
+      "sendFull": "Envoyer le CV complet",
+      "sendNoContacts": "Envoyer le CV sans contacts",
+      "revoke": "Révoquer l’accès",
+      "docsHint": "Les diplômes et autorisations ne sont pas envoyés ici : ils se trouvent dans votre dossier, et une entreprise les demande séparément."
+    },
+    "cvCard": {
+      "heading": "CV",
+      "none": "Le spécialiste n’a pas envoyé de CV.",
+      "scope": {
+        "FULL": "Envoyé par le spécialiste : CV complet",
+        "NO_CONTACTS": "Envoyé par le spécialiste : CV sans coordonnées"
+      }
+    },
+    "hire": {
+      "heading": "Embaucher",
+      "hint": "L’invitation est envoyée par nom d’utilisateur et la personne l’accepte elle-même — c’est la même porte que dans « Équipe »"
+    },
+    "guard": {
+      "heading": "Anti‑spam",
+      "block": "Refuser et ne plus jamais écrire",
+      "unblock": "Autoriser à nouveau cette entreprise",
+      "report": "Signaler à Trientes",
+      "reportLabel": "Dites brièvement ce qui ne va pas",
+      "reportConfirm": "Envoyer le signalement",
+      "hint": "Fermer la porte bloque définitivement cette entreprise jusqu’à ce que vous la rouvriez. Nous lisons les signalements mais ne suspendons pas une entreprise sur un seul mot — c’est une décision humaine"
+    },
+    "err": {
+      "unauth": "Connectez‑vous d’abord",
+      "not_found": "Nous ne trouvons pas cette offre",
+      "forbidden": "Il faut avoir le droit de recruter dans l’entreprise",
+      "company_unavailable": "L’entreprise n’est pas listée ou est sous supervision, elle ne peut donc pas écrire aux spécialistes",
+      "kind_invalid": "Choisissez ce que vous proposez",
+      "reason_required": "Dites brièvement pourquoi — au moins trois caractères",
+      "too_many_messages": "Cette conversation est pleine. Continuez ailleurs",
+      "not_open": "Cette personne n’accepte pas les offres d’entreprises",
+      "blocked_by_person": "Cette personne a fermé la porte à votre entreprise",
+      "already_open": "Vous avez déjà une conversation avec cette personne — continuez‑la là‑bas",
+      "daily_limit": "Les offres d’aujourd’hui sont épuisées — les prochaines partiront demain",
+      "empty": "Écrivez un message",
+      "too_long": "Le message est trop long",
+      "has_link": "Retirez le lien du message",
+      "bad_chars": "Le message contient des caractères que nous ne pouvons pas accepter",
+      "city_invalid": "Vérifiez la ville : une ligne courte, sans liens",
+      "country_invalid": "Choisissez un pays dans la liste",
+      "too_many_areas": "Trop de pays ou de villes",
+      "kind_required": "Choisissez au moins un type de travail que vous acceptez"
+    }
   }
 }

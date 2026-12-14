@@ -50,6 +50,7 @@ let classSlotId: string | null = null;
 let dealerCompanyId = "";
 let sessionToken = "";
 let proThreadId = "";
+let offerId = "";
 let proUserId = "";
 let publicUsername = "";
 let serviceId = "";
@@ -680,6 +681,42 @@ test.beforeAll(async () => {
     select: { id: true },
   });
   proThreadId = thread.id;
+
+  // Предложение компании специалисту (слайс GG): пустой раздел мерить
+  // бессмысленно (находка CC) — самое плотное тут строка с длинным именем
+  // предприятия, реплика и открытое резюме.
+  await prisma.specialistProfile.update({
+    where: { userId },
+    data: {
+      openToOffers: true,
+      offerKinds: ["gig", "part"],
+      offerCountries: ["AT", "CZ"],
+      offerCities: ["Вена", "непрерывное-слово-подлиннее-для-переноса"],
+    },
+  });
+  const hiringOffer = await prisma.companyOffer.create({
+    data: {
+      companyId,
+      specialistUserId: userId,
+      kind: "JOB",
+      status: "SENT",
+      message: "Ищем электрика на объект, работа на три недели, оплата по договорённости.",
+      sentById: userId,
+      cvScope: "FULL",
+      cvSentAt: new Date(),
+      messages: {
+        create: [
+          {
+            side: "PERSON",
+            authorUserId: userId,
+            body: "Здравствуйте! Расскажите подробнее про объект и сроки.",
+          },
+        ],
+      },
+    },
+    select: { id: true },
+  });
+  offerId = hiringOffer.id;
 });
 
 test.afterAll(async () => {
@@ -731,6 +768,10 @@ test("экраны кабинета предприятия не ездят по 
     // неделя семь на три и выбор «от чьего имени» — самая плотная сетка кабинета.
     `/ru/cabinet/specialist/services/${serviceId}`,
     "/ru/cabinet/orders",
+    // Предложения компаний глазами человека (слайс GG): разговор, решение с
+    // причиной и кнопки резюме в одной узкой колонке.
+    "/ru/cabinet/offers",
+    `/ru/cabinet/offers/${offerId}`,
     "/ru/cabinet/pro-chats",
     `/ru/cabinet/pro-chats/${proThreadId}`,
     // Закрытое досье (слайс DF): форма бумаги с двумя полями даты, плитками
@@ -753,6 +794,10 @@ test("экраны кабинета предприятия не ездят по 
     `${base}/points`,
     // Досье специалистов глазами нанимателя (слайс DF).
     `${base}/dossiers`,
+    // Поиск специалистов и предложения (слайс GG): форма отбора в два столбца,
+    // карточки выдачи с ником и списком направлений.
+    `${base}/specialists`,
+    `${base}/specialists/${offerId}`,
     // Приём платежей (слайс CP): номер магазина, номер ссылки и код — самые длинные
     // неразрывные строки кабинета, и ровно они уезжают вбок на 280 px.
     `${base}/payments`,

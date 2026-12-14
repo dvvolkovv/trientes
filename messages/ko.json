@@ -1089,7 +1089,8 @@
         "REVIEW_REPORTED": "판매자가 고객 리뷰를 신고함",
         "MINI_REPORTED": "개인 등록에 대한 신고",
         "PASSPORT_AI_REVIEW": "AI 검토가 여권에 대한 사람의 확인을 요청합니다",
-        "MEDIA_CLAIMED": "권리자가 미디어 파일을 주장함"
+        "MEDIA_CLAIMED": "권리자가 미디어 파일을 주장함",
+        "COMPANY_OFFER_REPORTED": "전문가가 비즈니스 제안을 신고함"
       }
     },
     "movedToQueues": {
@@ -2119,7 +2120,8 @@
       "reviews": "리뷰 및 질문",
       "priceRequests": "가격 요청",
       "policies": "여권 정책",
-      "attestations": "전문가 확인"
+      "attestations": "전문가 확인",
+      "specialists": "전문가 및 제안"
     },
     "tileUnit": {
       "points": "지도에 {count}개",
@@ -2146,7 +2148,8 @@
       "reviews": "리뷰",
       "priceRequests": "열림",
       "policies": "{count}개 템플릿",
-      "attestations": "요청: {count}"
+      "attestations": "요청: {count}",
+      "specialists": "보낸 제안: {count}"
     },
     "tileEmpty": "아직 없음",
     "tileBadge": {
@@ -2624,7 +2627,8 @@
         "minis": "내 물건을 가까운 곳에서 판매하세요",
         "courses": "구매한 비디오 강좌",
         "productInvites": "다른 사람의 패스포트를 작성하도록 하는 초대",
-        "priceRequests": "협상 가능 및 요청 시 가격"
+        "priceRequests": "협상 가능 및 요청 시 가격",
+        "offers": "비즈니스가 당신에게 제공하는 것"
       },
       "ctx": {
         "client": "나는 고객입니다",
@@ -3234,7 +3238,7 @@
         "coin_closed": "여기서는 입금 및 출금이 중단됨",
         "asset_closed": "여기서는 거래가 중단됨"
       },
-      "otc": "OTC",
+      "otc": "장외거래",
       "otcHint": "장외거래: 주문서 외부에서 공급자와 직접 자금을 교환합니다.",
       "confirmedByOperator": "운영자 확인됨"
     },
@@ -4626,6 +4630,24 @@
     "accountDeleted": {
       "subject": "귀하의 Trientes 계정이 삭제되었습니다",
       "text": "trientes.org의 귀하 계정이 개인 데이터와 함께 삭제되었습니다. 본인이 한 것이 아니라면 즉시 이 메시지에 회신하세요."
+    },
+    "companyOffer": {
+      "offer": {
+        "subject": "{company}에서 제안을 보냈습니다",
+        "body": "{company}가 Trientes에서 메시지를 보냈습니다 Open your cabinet to accept, decline or reply"
+      },
+      "reply": {
+        "subject": "{company}가 답장했습니다",
+        "body": "{company}와의 대화에 새 답장이 있습니다"
+      },
+      "cvAsked": {
+        "subject": "{company}에서 이력서를 요청했습니다",
+        "body": "{company}가 당신의 이력서를 보고 싶어 합니다 공개 범위는 직접 선택할 수 있습니다"
+      },
+      "personReplied": {
+        "subject": "전문가가 {company}에 답장했습니다",
+        "body": "전문가와의 대화에 새 답장이 있습니다"
+      }
     }
   },
   "captcha": {
@@ -11794,5 +11816,158 @@
     "certificates": "증명서",
     "empty": "이 사람은 아직 프로필에서 아무것도 공개하지 않았습니다",
     "emptySelf": "현재 내 프로필은 비공개입니다. 모든 정보는 처음에 비공개이며, 어떤 내용을 공개할지는 사용자가 결정합니다. 내 캐비닛에서 공개할 항목을 선택하세요"
+  },
+  "companyOffers": {
+    "personTitle": "비즈니스 제안",
+    "personIntro": "비즈니스는 귀하의 프로 프로필에서 \"비즈니스 제안 받기\"를 켜 둔 경우에만 연락할 수 있습니다. 여기에서 바로 수락·거절·답장을 할 수 있습니다.",
+    "personNone": "아직 제안이 없습니다.",
+    "companyTitle": "전문가와 제안",
+    "companySubtitle": "제안에 열려 있는 사람을 검색하고, 메시지를 보내 고용하세요. 이곳에는 스스로 허용한 사람만 표시됩니다.",
+    "companySent": "보낸 제안",
+    "companyNone": "아직 누구에게도 연락하지 않았습니다.",
+    "companyProfile": "비즈니스 프로필",
+    "blockedMark": "이 문을 닫았습니다",
+    "blockedMarkCompany": "전문가가 이 문을 닫았습니다",
+    "aboutService": "정보: {title}",
+    "kind": {
+      "JOB": "채용 제안",
+      "GIG": "단발성 작업",
+      "PARTNERSHIP": "파트너십"
+    },
+    "status": {
+      "SENT": "답변 대기 중",
+      "ACCEPTED": "수락됨",
+      "DECLINED": "거절됨"
+    },
+    "statusCompany": {
+      "SENT": "전문가 응답 대기",
+      "ACCEPTED": "전문가가 수락함",
+      "DECLINED": "전문가가 거절함"
+    },
+    "open": {
+      "heading": "비즈니스 제안 받기",
+      "onText": "채용 중인 비즈니스가 검색에서 귀하를 찾고 메시지를 보낼 수 있습니다.",
+      "offText": "끄기: 비즈니스는 검색에서 귀하를 볼 수 없고, 메시지를 보낼 수 없습니다.",
+      "turnOn": "제안 받기",
+      "turnOff": "제안 받기 중지",
+      "kinds": "어떤 형태가 맞나요",
+      "kindsHint": "최소 하나는 골라야 합니다 — 그렇지 않으면 회사는 당신의 전환에서 아무것도 배울 수 없습니다.",
+      "kind": {
+        "gig": "단발성 작업",
+        "part": "파트타임",
+        "full": "풀타임"
+      },
+      "services": "어떤 서비스 라인",
+      "servicesHint": "아무것도 고르지 않으면 모든 라인이 제안 대상이 됩니다.",
+      "countries": "관심 있는 국가",
+      "countriesHint": "아무것도 고르지 않으면 모든 국가가 포함됩니다.",
+      "countrySearch": "국가명 또는 코드",
+      "cities": "관심 있는 도시",
+      "citiesHint": "아무것도 고르지 않으면 모든 도시가 포함됩니다. 도시는 직접 입력합니다 — 이름으로 매칭하지 않습니다.",
+      "cityPlaceholder": "Vienna",
+      "cityAdd": "도시 추가",
+      "save": "저장",
+      "saved": "저장됨."
+    },
+    "search": {
+      "heading": "검색",
+      "skill": "업종",
+      "format": "형태",
+      "country": "국가 코드",
+      "city": "도시",
+      "any": "전체",
+      "submit": "검색",
+      "hint": "“기업의 제안 받기”를 켠 사람만 표시됩니다. 평점은 필터가 아닙니다: 신규 전문가는 아직 평점이 없고, 평점으로 필터링하면 모두 제외됩니다.",
+      "results": "검색 결과",
+      "none": "일치하는 사람이 없습니다. 검색 범위를 넓혀 보세요.",
+      "truncated": "{max}명보다 많은 사람이 일치합니다 — 검색 범위를 좁히세요.",
+      "openProfile": "프로필",
+      "openServices": "서비스 라인",
+      "openOffer": "대화 시작",
+      "viewOnly": "열람만 가능하며, 글을 보내려면 채용 권한과 등록된 비즈니스가 필요합니다.",
+      "openDeclined": "이전에 제안하신 내용이 거절되었습니다 — 그 대화를 다시 여세요"
+    },
+    "send": {
+      "open": "제안 작성",
+      "kind": "무엇을 제안하나요",
+      "service": "어떤 서비스 라인",
+      "serviceAny": "특정 라인에 대한 것이 아님",
+      "message": "메시지",
+      "submit": "제안 보내기"
+    },
+    "thread": {
+      "heading": "대화",
+      "empty": "아직 답장이 없습니다.",
+      "sideCompany": "비즈니스",
+      "sidePerson": "전문가",
+      "replyLabel": "메시지 입력",
+      "send": "보내기",
+      "noLinks": "링크는 삼가 주세요. 이 메시지는 저희가 보내는 것이므로, 안의 링크도 저희 책임입니다.",
+      "closedDeclined": "제안을 거절해서 이 대화는 닫혔습니다.",
+      "closedBlocked": "당신이 이 문을 닫았습니다. 이 비즈니스는 더 이상 당신에게 쓸 수 없습니다.",
+      "closedBlockedCompany": "전문가가 이 문을 닫았습니다: 더 이상 메시지를 보낼 수 없습니다."
+    },
+    "decide": {
+      "heading": "당신의 답변",
+      "hint": "수락하면 업무 대화가 열립니다. 이것만으로 팀의 일원이 되지는 않습니다. 합류는 따로 초대를 받고 직접 수락해야 합니다.",
+      "accept": "수락",
+      "decline": "거절",
+      "reasonLabel": "간단히 이유를 적어 주세요 — 비즈니스가 읽습니다",
+      "declineConfirm": "이 이유로 확정"
+    },
+    "cv": {
+      "heading": "당신의 이력서",
+      "closed": "비즈니스는 당신의 이력서를 볼 수 없습니다.",
+      "open": {
+        "FULL": "비즈니스는 당신의 전체 이력서를 봅니다.",
+        "NO_CONTACTS": "비즈니스는 연락처 없이 이력서를 봅니다."
+      },
+      "sendFull": "전체 이력서 보내기",
+      "sendNoContacts": "연락처 없는 이력서 보내기",
+      "revoke": "접근 권한 회수",
+      "docsHint": "졸업증명서와 인가 서류는 여기서 보내지 않습니다. 그것들은 당신의 서류철에 있고, 비즈니스가 따로 요청합니다."
+    },
+    "cvCard": {
+      "heading": "이력서",
+      "none": "전문가가 이력서를 보내지 않았습니다.",
+      "scope": {
+        "FULL": "전문가가 보냄: 전체 이력서.",
+        "NO_CONTACTS": "전문가가 보냄: 연락처 없는 이력서."
+      }
+    },
+    "hire": {
+      "heading": "채용",
+      "hint": "초대장은 사용자 이름으로 가며, 상대가 직접 수락합니다 — “팀”과 같은 문입니다."
+    },
+    "guard": {
+      "heading": "스팸 방지",
+      "block": "거절하고 다시는 받지 않기",
+      "unblock": "이 비즈니스를 다시 허용",
+      "report": "Trientes에 신고",
+      "reportLabel": "무엇이 문제인지 간단히 적어 주세요",
+      "reportConfirm": "신고 보내기",
+      "hint": "문을 닫으면 당신이 다시 열 때까지 이 비즈니스는 영구히 중단됩니다. 저희는 신고를 읽지만, 한 번의 말만으로 비즈니스를 정지시키지는 않습니다. 그것은 사람의 판단입니다."
+    },
+    "err": {
+      "unauth": "먼저 로그인해 주세요.",
+      "not_found": "이 제안을 찾을 수 없습니다.",
+      "forbidden": "이 작업에는 비즈니스의 채용 권한이 필요합니다.",
+      "company_unavailable": "이 비즈니스는 목록에 없거나 감독 중이어서 전문가에게 쓸 수 없습니다.",
+      "kind_invalid": "무엇을 제안하는지 선택해 주세요.",
+      "reason_required": "간단히 이유를 적어 주세요 — 최소 세 글자.",
+      "too_many_messages": "이 대화가 가득 찼습니다 다른 곳에서 이어가세요.",
+      "not_open": "이 사람은 기업의 제안을 받지 않습니다.",
+      "blocked_by_person": "이 사람이 당신의 비즈니스 제안을 차단했습니다.",
+      "already_open": "이미 이 사람과의 대화가 있습니다 — 그 대화에서 이어가세요.",
+      "daily_limit": "오늘 보낼 수 있는 제안을 다 사용했습니다 — 다음 제안은 내일 전송됩니다.",
+      "empty": "메시지를 입력하세요.",
+      "too_long": "메시지가 너무 깁니다.",
+      "has_link": "메시지에서 링크를 제거하세요.",
+      "bad_chars": "메시지에 허용되지 않는 문자가 있습니다.",
+      "city_invalid": "도시를 확인하세요 한 줄로 짧게, 링크는 없이 입력하세요.",
+      "country_invalid": "목록에서 국가를 선택하세요.",
+      "too_many_areas": "국가 또는 도시가 너무 많습니다.",
+      "kind_required": "받을 수 있는 업무 종류를 최소 하나 이상 선택하세요."
+    }
   }
 }

@@ -3,6 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
+import { parseOpenToOffers, type OffersRefusal, type OpenToOffersInput } from "@/lib/specialists/offers";
+import { isCountryCode } from "@/lib/countries";
 import {
   enableBlocker,
   parseProfileInput,
@@ -15,6 +17,10 @@ async function requireUserId(): Promise<string | null> {
   const session = await auth();
   return (session?.user as { id?: string } | undefined)?.id ?? null;
 }
+
+export type OffersResult =
+  | { ok: true; openToOffers: boolean }
+  | { ok: false; reason: "unauth" | OffersRefusal };
 
 export type SpecialistActionResult =
   | { ok: true; enabled: boolean }
@@ -88,4 +94,42 @@ export async function setSpecialistEnabled(enabled: unknown): Promise<Specialist
   await prisma.specialistProfile.update({ where: { userId }, data: { enabled: true } });
   revalidatePath("/", "layout");
   return { ok: true, enabled: true };
+}
+
+/**
+ * «Открыт для предложений компаний» (слайс GG, ТЗ § «Видимость для компаний»).
+ *
+ * Выключатель и его уточнения пишутся одной дверью: это одна настройка одного
+ * человека, и вторая дверь к ней разошлась бы с первой (правило BW). Профиля
+ * ещё нет — заводим черновиком, как это делает `setSpecialistEnabled`: включать
+ * переключатель до профиля незачем, но и терять набранное нельзя.
+ */
+export async function saveOpenToOffers(input: OpenToOffersInput): Promise<OffersResult> {
+  const userId = await requireUserId();
+  if (!userId) return { ok: false, reason: "unauth" };
+
+  const services = await prisma.specialistService.findMany({
+    where: { userId },
+    select: { id: true },
+  });
+  const parsed = parseOpenToOffers(input, {
+    serviceIds: services.map((s) => s.id),
+    isCountry: isCountryCode,
+  });
+  if (!parsed.ok) return { ok: false, reason: parsed.reason };
+  const v = parsed.values;
+
+  const data = {
+    openToOffers: v.openToOffers,
+    offerKinds: v.kinds,
+    offerServiceIds: v.serviceIds,
+    offerCountries: v.countries,
+    offerCities: v.cities,
+  };
+  await prisma.specialistProfile.upsert({
+    where: { userId },
+    create: { userId, enabled: false, skills: [], radiusKm: 5, ...data },
+    update: data,
+  });
+  return { ok: true, openToOffers: v.openToOffers };
 }

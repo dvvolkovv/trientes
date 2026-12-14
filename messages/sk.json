@@ -1089,7 +1089,8 @@
         "REVIEW_REPORTED": "Predávajúci nahlásil recenziu zákazníka",
         "MINI_REPORTED": "Nahlásenie súkromného zaradenia",
         "PASSPORT_AI_REVIEW": "Kontrola AI žiada ľudské posúdenie pasu",
-        "MEDIA_CLAIMED": "Držiteľ práv si nárokuje mediálny súbor"
+        "MEDIA_CLAIMED": "Držiteľ práv si nárokuje mediálny súbor",
+        "COMPANY_OFFER_REPORTED": "Špecialista nahlásil obchodnú ponuku"
       }
     },
     "movedToQueues": {
@@ -2119,7 +2120,8 @@
       "reviews": "Recenzie a otázky",
       "priceRequests": "Žiadosti o cenu",
       "policies": "Zásady pasu",
-      "attestations": "Odborné potvrdenia"
+      "attestations": "Odborné potvrdenia",
+      "specialists": "Špecialisti a ponuky"
     },
     "tileUnit": {
       "points": "{count} na mape",
@@ -2146,7 +2148,8 @@
       "reviews": "recenzie",
       "priceRequests": "otvorené",
       "policies": "{count} šablón",
-      "attestations": "žiadosti: {count}"
+      "attestations": "žiadosti: {count}",
+      "specialists": "Odoslané ponuky: {count}"
     },
     "tileEmpty": "zatiaľ nič",
     "tileBadge": {
@@ -2624,7 +2627,8 @@
         "minis": "Predajte niečo svoje v okolí",
         "courses": "Videokurzy, ktoré ste si kúpili",
         "productInvites": "Pozvánky na vyplnenie niekoho iného pasu",
-        "priceRequests": "Ceny dohodou a na požiadanie"
+        "priceRequests": "Ceny dohodou a na požiadanie",
+        "offers": "Čo vám ponúkajú podniky"
       },
       "ctx": {
         "client": "Som zákazník",
@@ -4626,6 +4630,24 @@
     "accountDeleted": {
       "subject": "Váš účet Trientes bol vymazaný",
       "text": "Váš účet na trientes.org bol vymazaný spolu s vašimi osobnými údajmi. Ak ste to neboli vy, okamžite odpovedzte na túto správu."
+    },
+    "companyOffer": {
+      "offer": {
+        "subject": "{company} má pre vás ponuku",
+        "body": "{company} vám napísal na Trientes. Otvorte svoj profil a ponuku prijmite, odmietnite alebo na ňu odpovedzte"
+      },
+      "reply": {
+        "subject": "{company} odpovedal",
+        "body": "Nová odpoveď v konverzácii s {company}"
+      },
+      "cvAsked": {
+        "subject": "{company} žiada váš životopis",
+        "body": "{company} by si rád pozrel váš životopis. Vy rozhodnete, čo sprístupníte"
+      },
+      "personReplied": {
+        "subject": "Špecialista odpovedal {company}",
+        "body": "Nová odpoveď v konverzácii so špecialistom"
+      }
     }
   },
   "captcha": {
@@ -11794,5 +11816,158 @@
     "certificates": "Certifikáty",
     "empty": "Táto osoba ešte nemá v profile nič otvorené",
     "emptySelf": "Váš profil je zatvorený: všetko je na začiatku súkromné a vy rozhodujete, čo otvoríte. Otvorte polia vo svojom profile"
+  },
+  "companyOffers": {
+    "personTitle": "Ponuky od firiem",
+    "personIntro": "Firmy vás môžu osloviť len vtedy, ak ste si vo svojom profesionálnom profile zapli možnosť „Otvorený ponukám od firiem“. Tu ich môžete prijať, odmietnuť alebo na ne odpovedať.",
+    "personNone": "Zatiaľ žiadne ponuky",
+    "companyTitle": "Špecialisti a ponuky",
+    "companySubtitle": "Nájdite ľudí otvorených ponukám, napíšte im a najmite si ich. Zobrazujú sa tu iba tí, ktorí to sami povolili.",
+    "companySent": "Vaše ponuky",
+    "companyNone": "Zatiaľ ste nikomu nenapísali",
+    "companyProfile": "Firemný profil",
+    "blockedMark": "tieto dvere ste zatvorili",
+    "blockedMarkCompany": "špecialista zatvoril tieto dvere",
+    "aboutService": "O službe: {title}",
+    "kind": {
+      "JOB": "Pracovná ponuka",
+      "GIG": "Jednorazová práca",
+      "PARTNERSHIP": "Partnerstvo"
+    },
+    "status": {
+      "SENT": "Čaká sa na vašu odpoveď",
+      "ACCEPTED": "Prijaté",
+      "DECLINED": "Odmietnuté"
+    },
+    "statusCompany": {
+      "SENT": "Čaká sa na špecialistu",
+      "ACCEPTED": "Akceptované špecialistom",
+      "DECLINED": "Odmietnuté špecialistom"
+    },
+    "open": {
+      "heading": "Otvorené ponukám od firiem",
+      "onText": "Firmy, ktoré naberajú ľudí, vás môžu nájsť vo vyhľadávaní a napísať vám.",
+      "offText": "Vypnuté: firmy vás vo vyhľadávaní nevidia a nemôžu vám napísať.",
+      "turnOn": "Otvorené ponukám",
+      "turnOff": "Prestať prijímať ponuky",
+      "kinds": "Čo vám vyhovuje",
+      "kindsHint": "Vyberte aspoň jednu možnosť — inak sa firma z prepínača nič nedozvie.",
+      "kind": {
+        "gig": "Jednorazové zákazky",
+        "part": "Polovičný úväzok",
+        "full": "Plný úväzok"
+      },
+      "services": "Ktoré produktové línie",
+      "servicesHint": "Neoznačte nič a ponuky sú otvorené pre všetky vaše línie.",
+      "countries": "Krajiny, o ktoré máte záujem",
+      "countriesHint": "Neoznačte nič a počíta sa každá krajina.",
+      "countrySearch": "Názov alebo kód krajiny",
+      "cities": "Mestá, o ktoré máte záujem",
+      "citiesHint": "Neoznačte nič a počíta sa každé mesto. Mesto píšete sami — nespájame ho podľa názvu.",
+      "cityPlaceholder": "Viedeň",
+      "cityAdd": "Pridať mesto",
+      "save": "Uložiť",
+      "saved": "Uložené"
+    },
+    "search": {
+      "heading": "Hľadať",
+      "skill": "Odbor",
+      "format": "Formát",
+      "country": "Kód krajiny",
+      "city": "Mesto",
+      "any": "Nezáleží",
+      "submit": "Hľadať",
+      "hint": "Zobrazujú sa len ľudia, ktorí majú zapnuté „Otvorené ponukám od firiem“. Hodnotenie nie je filter: nový špecialista ho ešte nemá a filtrovaním podľa neho by ste všetkých vyradili.",
+      "results": "Nájdených",
+      "none": "Nenašla sa zhoda. Skúste širšie vyhľadávanie.",
+      "truncated": "Vyhovuje viac než {max} ľudí — zúžte vyhľadávanie.",
+      "openProfile": "Profil",
+      "openServices": "Produktové línie",
+      "openOffer": "Otvoriť konverzáciu",
+      "viewOnly": "Môžete sa pozerať, ale na písanie potrebujete náborové oprávnenie a zaradenú firmu.",
+      "openDeclined": "Vaša skoršia ponuka bola zamietnutá — otvorte túto konverzáciu"
+    },
+    "send": {
+      "open": "Napísať ponuku",
+      "kind": "Čo ponúkate",
+      "service": "Ktorej oblasti služieb sa to týka",
+      "serviceAny": "Netýka sa konkrétnej oblasti",
+      "message": "Vaša správa",
+      "submit": "Poslať ponuku"
+    },
+    "thread": {
+      "heading": "Konverzácia",
+      "empty": "Zatiaľ žiadne odpovede",
+      "sideCompany": "Firma",
+      "sidePerson": "Špecialista",
+      "replyLabel": "Vaša správa",
+      "send": "Poslať",
+      "noLinks": "Prosíme bez odkazov: táto správa prichádza od nás, takže odkazy v nej sú na našej strane.",
+      "closedDeclined": "Ponuka bola zamietnutá — táto konverzácia je uzavretá.",
+      "closedBlocked": "Tieto dvere ste zatvorili: firma vám nemôže písať.",
+      "closedBlockedCompany": "Špecialista zatvoril tieto dvere: nemôžete mu napísať"
+    },
+    "decide": {
+      "heading": "Vaša odpoveď",
+      "hint": "Prijatím otvoríte pracovnú konverzáciu. Nestanete sa tým členom tímu: na pridanie je potrebná samostatná pozvánka, ktorú sami prijmete.",
+      "accept": "Prijať",
+      "decline": "Odmietnuť",
+      "reasonLabel": "Stručne napíšte prečo — firma si to prečíta",
+      "declineConfirm": "Potvrdiť s týmto dôvodom"
+    },
+    "cv": {
+      "heading": "Vaše CV",
+      "closed": "Firma vaše CV nevidí.",
+      "open": {
+        "FULL": "Firma vidí vaše celé CV.",
+        "NO_CONTACTS": "Firma vidí vaše CV bez kontaktov."
+      },
+      "sendFull": "Poslať celé CV",
+      "sendNoContacts": "Poslať CV bez kontaktov",
+      "revoke": "Zrušiť prístup",
+      "docsHint": "Diplomy a povolenia sa neposielajú sem: patria do vášho spisu a firma si ich pýta osobitne."
+    },
+    "cvCard": {
+      "heading": "Životopis",
+      "none": "Špecialista neposlal CV.",
+      "scope": {
+        "FULL": "Špecialista poslal: celé CV.",
+        "NO_CONTACTS": "Špecialista poslal: CV bez kontaktov."
+      }
+    },
+    "hire": {
+      "heading": "Prijať do tímu",
+      "hint": "Pozvánka ide podľa používateľského mena a človek ju prijíma sám — tie isté dvere ako v sekcii „Tím“."
+    },
+    "guard": {
+      "heading": "Ochrana pred spamom",
+      "block": "Odmietnuť a už nikdy nepísať",
+      "unblock": "Opäť povoliť tejto firme",
+      "report": "Nahlásiť Trientes",
+      "reportLabel": "Stručne napíšte, čo je zle",
+      "reportConfirm": "Poslať nahlásenie",
+      "hint": "Zatvorením dverí túto firmu natrvalo zastavíte, kým ich opäť neotvoríte. Nahlásenia čítame, ale firmu nepozastavujeme na jedno slovo — o tom rozhoduje človek."
+    },
+    "err": {
+      "unauth": "Najprv sa prihláste",
+      "not_found": "Túto ponuku nevieme nájsť",
+      "forbidden": "Na toto je vo firemnom profile potrebné náborové oprávnenie",
+      "company_unavailable": "Firma nie je zaradená alebo je pod dohľadom, preto nemôže písať špecialistom",
+      "kind_invalid": "Vyberte, čo ponúkate",
+      "reason_required": "Stručne uveďte dôvod — aspoň tri znaky",
+      "too_many_messages": "Tento rozhovor je plný. Pokračujte inde",
+      "not_open": "Táto osoba neprijíma ponuky od firiem",
+      "blocked_by_person": "Táto osoba zavrela dvere vašej firme",
+      "already_open": "S touto osobou už máte rozhovor — pokračujte v ňom tam",
+      "daily_limit": "Dnešné ponuky sú vyčerpané — ďalšie odídu zajtra",
+      "empty": "Napíšte správu",
+      "too_long": "Správa je príliš dlhá",
+      "has_link": "Odstráňte odkaz zo správy",
+      "bad_chars": "Správa obsahuje znaky, ktoré nevieme prijať",
+      "city_invalid": "Skontrolujte mesto: jeden krátky riadok, žiadne odkazy",
+      "country_invalid": "Vyberte krajinu zo zoznamu",
+      "too_many_areas": "Príliš veľa krajín alebo miest",
+      "kind_required": "Vyberte aspoň jeden typ práce, na ktorý ste otvorení"
+    }
   }
 }

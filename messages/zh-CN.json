@@ -1089,7 +1089,8 @@
         "REVIEW_REPORTED": "卖家举报了一条客户评价",
         "MINI_REPORTED": "对私人挂牌的举报",
         "PASSPORT_AI_REVIEW": "AI 检查请求人工审核护照",
-        "MEDIA_CLAIMED": "权利人对一份媒体文件提出主张"
+        "MEDIA_CLAIMED": "权利人对一份媒体文件提出主张",
+        "COMPANY_OFFER_REPORTED": "一位专家报告了一条商业报价"
       }
     },
     "movedToQueues": {
@@ -2119,7 +2120,8 @@
       "reviews": "评价与问题",
       "priceRequests": "价格请求",
       "policies": "护照政策",
-      "attestations": "专家确认"
+      "attestations": "专家确认",
+      "specialists": "专家和报价"
     },
     "tileUnit": {
       "points": "地图上{count}个",
@@ -2146,7 +2148,8 @@
       "reviews": "评价",
       "priceRequests": "未处理",
       "policies": "{count} 个模板",
-      "attestations": "请求：{count}"
+      "attestations": "请求：{count}",
+      "specialists": "已发送报价：{count}"
     },
     "tileEmpty": "尚无内容",
     "tileBadge": {
@@ -2624,7 +2627,8 @@
         "minis": "在附近卖点自己的东西",
         "courses": "你购买的视频课程",
         "productInvites": "填写他人护照的邀请",
-        "priceRequests": "可协商和按需定价"
+        "priceRequests": "可协商和按需定价",
+        "offers": "商家向你提供的内容"
       },
       "ctx": {
         "client": "我是客户",
@@ -4626,6 +4630,24 @@
     "accountDeleted": {
       "subject": "你的 Trientes 账户已被删除",
       "text": "您在 trientes.org 的帐户已与您的个人数据一并删除。如果这不是您本人的操作，请立即回复此消息。"
+    },
+    "companyOffer": {
+      "offer": {
+        "subject": "{company} 有一个给你的报价",
+        "body": "{company} 通过 Trientes 向你发来消息。打开你的控制台以接受、拒绝或回复。"
+      },
+      "reply": {
+        "subject": "{company} 已回复",
+        "body": "你与 {company} 的对话中有一条新回复。"
+      },
+      "cvAsked": {
+        "subject": "{company} 请求查看你的简历",
+        "body": "{company} 想查看你的简历。由你来选择要开放的内容。"
+      },
+      "personReplied": {
+        "subject": "一位专家已回复 {company}",
+        "body": "你与专家的对话中有一条新回复。"
+      }
     }
   },
   "captcha": {
@@ -11794,5 +11816,158 @@
     "certificates": "证书",
     "empty": "此人尚未在其个人资料中公开任何内容",
     "emptySelf": "你的个人资料当前为关闭状态：一切默认私密，由你决定要公开哪些内容。请在你的控制台中打开相应字段"
+  },
+  "companyOffers": {
+    "personTitle": "来自企业的邀约",
+    "personIntro": "只有当你在职业档案中打开“接受来自企业的邀约”时，企业才能联系你。你可以在这里直接接受、拒绝或回复。",
+    "personNone": "还没有任何邀约",
+    "companyTitle": "人才与邀约",
+    "companySubtitle": "搜索愿意接受邀约的人，与他们联系并雇用他们。只有主动允许被联系的人才会出现在这里。",
+    "companySent": "你发出的邀约",
+    "companyNone": "你还没有联系任何人",
+    "companyProfile": "企业档案",
+    "blockedMark": "你关闭了这扇门",
+    "blockedMarkCompany": "该专家关闭了这扇门",
+    "aboutService": "关于：{title}",
+    "kind": {
+      "JOB": "工作机会",
+      "GIG": "一次性工作",
+      "PARTNERSHIP": "合作机会"
+    },
+    "status": {
+      "SENT": "等待你的回应",
+      "ACCEPTED": "已接受",
+      "DECLINED": "已拒绝"
+    },
+    "statusCompany": {
+      "SENT": "等待该专家",
+      "ACCEPTED": "该专家已接受",
+      "DECLINED": "该专家已拒绝"
+    },
+    "open": {
+      "heading": "接受来自企业的邀约",
+      "onText": "正在招聘的企业可以在搜索中找到你并向你发消息。",
+      "offText": "已关闭：企业在搜索中看不到你，也无法联系你。",
+      "turnOn": "打开邀约",
+      "turnOff": "停止接受邀约",
+      "kinds": "适合你的形式",
+      "kindsHint": "至少选择一项——否则企业无法从你的开关中获得任何信息。",
+      "kind": {
+        "gig": "一次性工作",
+        "part": "兼职",
+        "full": "全职"
+      },
+      "services": "你可提供的服务线",
+      "servicesHint": "如果不选择，您所有的业务线都对外开放接收报价",
+      "countries": "您感兴趣的国家",
+      "countriesHint": "如果不选择，则默认所有国家都算在内",
+      "countrySearch": "国家名称或代码",
+      "cities": "您感兴趣的城市",
+      "citiesHint": "如果不选择，则默认所有城市都算在内。城市名称由您自行填写——我们不会按名称进行匹配",
+      "cityPlaceholder": "维也纳",
+      "cityAdd": "添加城市",
+      "save": "保存",
+      "saved": "已保存"
+    },
+    "search": {
+      "heading": "搜索",
+      "skill": "交易方向",
+      "format": "形式",
+      "country": "国家代码",
+      "city": "城市",
+      "any": "不限",
+      "submit": "搜索",
+      "hint": "这里只列出开启了“接受企业报价”的人。评分不是筛选条件：新专家还没有评分，用评分筛选会把他们全部排除掉",
+      "results": "找到",
+      "none": "没有匹配的人。请放宽搜索条件",
+      "truncated": "匹配人数超过 {max} 人——请缩小搜索范围",
+      "openProfile": "个人资料",
+      "openServices": "服务线路",
+      "openOffer": "打开对话",
+      "viewOnly": "您可以查看，但发消息需要招聘权限和已登记的企业",
+      "openDeclined": "你之前的报价被拒绝了 — 打开那段对话"
+    },
+    "send": {
+      "open": "发出报价",
+      "kind": "您提供的内容",
+      "service": "关联到哪条服务线",
+      "serviceAny": "不是针对特定服务线",
+      "message": "您的留言",
+      "submit": "发送报价"
+    },
+    "thread": {
+      "heading": "对话",
+      "empty": "还没有回复",
+      "sideCompany": "企业",
+      "sidePerson": "专家",
+      "replyLabel": "你的消息",
+      "send": "发送",
+      "noLinks": "请不要放链接：这条消息是通过我们发送的，其中的链接由我们负责",
+      "closedDeclined": "该报价已被拒绝——此对话已关闭",
+      "closedBlocked": "您关上了这扇门：该企业不能再给您写信",
+      "closedBlockedCompany": "该专家关闭了这扇门：你不能再给他写消息"
+    },
+    "decide": {
+      "heading": "你的回答",
+      "hint": "接受后会开始一段工作对话。这不会让你自动加入团队：加入团队需要另外的邀请，而且要由你自己接受。",
+      "accept": "接受",
+      "decline": "拒绝",
+      "reasonLabel": "简单说说原因——企业会看到",
+      "declineConfirm": "用这个原因确认"
+    },
+    "cv": {
+      "heading": "你的简历",
+      "closed": "企业看不到你的简历。",
+      "open": {
+        "FULL": "企业可以看到你完整的简历。",
+        "NO_CONTACTS": "企业可以看到你去掉联系方式的简历。"
+      },
+      "sendFull": "发送完整简历",
+      "sendNoContacts": "发送去掉联系方式的简历",
+      "revoke": "撤销访问权限",
+      "docsHint": "学历证书和许可证不在这里发送：它们放在你的档案里，企业会单独向你索取。"
+    },
+    "cvCard": {
+      "heading": "简历",
+      "none": "该专家还没有发送简历。",
+      "scope": {
+        "FULL": "专家已发送：完整简历。",
+        "NO_CONTACTS": "专家已发送：去掉联系方式的简历。"
+      }
+    },
+    "hire": {
+      "heading": "发出录用邀请",
+      "hint": "邀请会按用户名发出，对方由自己来接受——和“团队”里是同一扇门。"
+    },
+    "guard": {
+      "heading": "垃圾消息防护",
+      "block": "拒绝并不再联系",
+      "unblock": "再次允许这家企业",
+      "report": "向 Trientes 举报",
+      "reportLabel": "简单说说问题所在",
+      "reportConfirm": "发送举报",
+      "hint": "关上这扇门会永久拦住这家企业，直到你再次打开。我们会阅读举报，但不会只凭一面之词就封禁企业——这是人工决定。"
+    },
+    "err": {
+      "unauth": "请先登录。",
+      "not_found": "我们找不到这个邀约。",
+      "forbidden": "这需要你在该企业中具有招聘权限。",
+      "company_unavailable": "该企业未在列表中或正被监管，因此不能向专家发消息。",
+      "kind_invalid": "请选择你在提供什么。",
+      "reason_required": "简单说说原因——至少三个字符。",
+      "too_many_messages": "这段对话已满。请换个地方继续。",
+      "not_open": "此人目前不接受来自企业的邀约。",
+      "blocked_by_person": "此人已向你的企业关上这扇门。",
+      "already_open": "你已经和此人有一段对话——请在那里继续。",
+      "daily_limit": "今天的邀约次数已用完——新的邀约会在明天发出。",
+      "empty": "请写一条消息。",
+      "too_long": "这条消息太长。",
+      "has_link": "请从消息中移除链接",
+      "bad_chars": "消息中包含无法接受的字符",
+      "city_invalid": "请检查城市：一行简短文字，无链接",
+      "country_invalid": "请从列表中选择一个国家",
+      "too_many_areas": "国家或城市数量过多",
+      "kind_required": "请选择至少一种你愿意接受的工作类型"
+    }
   }
 }

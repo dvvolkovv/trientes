@@ -73,7 +73,8 @@ export type CabinetCounter =
   | "courses"
   | "minis"
   | "priceRequests"
-  | "productInvites";
+  | "productInvites"
+  | "offers";
 
 export const CABINET_TILES: CabinetTileDef[] = [
   {
@@ -127,6 +128,18 @@ export const CABINET_TILES: CabinetTileDef[] = [
     labelKey: "serviceOrder.listTitle",
     hintKey: "cabinet.hub.hint.orders",
     counter: "orders",
+  },
+  // Предложения компаний (слайс GG, ТЗ § «Видимость для компаний»): обращение
+  // чужого предприятия, которое человека ещё не наняло. Своя плитка, а не
+  // карточки в «Моих компаниях» (DD): там приглашения тех, где он уже состоит.
+  {
+    key: "offers",
+    at: { pro: "work" },
+    path: "offers",
+    icon: "💼",
+    labelKey: "companyOffers.personTitle",
+    hintKey: "cabinet.hub.hint.offers",
+    counter: "offers",
   },
   // Закрытое досье (слайс DF, ТЗ § «уровни доверия», уровень 2). Своя плитка, а
   // не часть профиля специалиста: там живёт то, что видят все, а здесь — то,
@@ -387,6 +400,7 @@ export const CABINET_HASH_ALIASES: Record<string, string> = {
   interests: "interests",
   specialist: "specialist",
   dossier: "dossier",
+  offers: "offers",
   mini: "mini",
   mfa: "profile#security",
 };
