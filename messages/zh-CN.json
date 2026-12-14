@@ -9437,15 +9437,10 @@
     "openMap": "在地图上显示",
     "editMine": "编辑我的专业人士资料",
     "aboutHeading": "关于",
-    "whereHeading": "地点与时间",
     "zone": "服务范围",
     "zoneRadius": "以所选中心为圆心的 {km} 公里范围",
     "zoneWithLabel": "以 {place} 为中心的 {km} 公里范围",
-    "now": "此刻",
     "noHours": "尚未设置工作时间。",
-    "zoneNote": "地图显示的是出行区域的中心位置，而非家庭住址。",
-    "priceHeading": "价格",
-    "priceNote": "具体金额在开工前于现场协商确定。",
     "ratingHeading": "评分与订单",
     "ratingSoon": "暂无评分：评分将在签署交接书后给出。",
     "duty": {
@@ -9492,6 +9487,8 @@
       "gardening": "园艺",
       "it": "电脑帮助",
       "tutor": "家教",
+      "music": "音乐课程",
+      "language": "语言课程",
       "beauty": "美容服务",
       "other": "其他"
     },
@@ -9522,11 +9519,29 @@
     "ordersDone": "已完成订单：{done}",
     "classRatingHeading": "课程评分",
     "classRatingVotes": "学生评分次数：{votes}",
-    "classRatingNote": "学生会为他们参加过的课程的老师打分。该评分与服务订单评分分开计量。"
+    "classRatingNote": "学生会为他们参加过的课程的老师打分。该评分与服务订单评分分开计量。",
+    "format": {
+      "onsite": "我上门到你那里",
+      "atPlace": "在我这里",
+      "online": "在线"
+    },
+    "service": {
+      "paused": "已暂停",
+      "hidden": "草稿",
+      "format": "形式",
+      "price": "价格",
+      "acting": "谁来执行工作",
+      "asSelf": "个体经营",
+      "asCompany": "代表 {company}",
+      "actingUnset": "尚未设置"
+    },
+    "servicesHeading": "服务项目",
+    "servicesNote": "每一项都有自己的价格、形式、领域、时间安排，以及各自的«available now»开关",
+    "servicesEmpty": "尚未发布任何服务项目。"
   },
   "cabinetSpecialist": {
     "title": "技师资料",
-    "intro": "你账户的第二层：开启后，当你空闲时邻居会在导航地图上看到你。随时可关闭——你的工种、服务范围和日程仍归你掌控。",
+    "intro": "你账户的第二层：开启它，添加一个服务项目，当你有空时，附近的人会在导航中看到该项目。你可以随时关闭——你的项目仍然归你所有。",
     "save": "保存",
     "saved": "已保存",
     "switch": {
@@ -9535,23 +9550,14 @@
       "offText": "已关闭：你不会出现在地图上，也不会收到请求。",
       "turnOn": "开启技师资料",
       "turnOff": "关闭资料",
-      "free": "现在可用",
-      "busy": "忙碌",
       "preview": "查看你的公开名片"
-    },
-    "skills": {
-      "heading": "工种",
-      "hint": "最多 {max} — 只选你真正从事的。"
     },
     "about": {
       "heading": "关于你",
       "headline": "一行简介",
       "headlinePlaceholder": "管道维修和小修小补，当天上门",
       "text": "描述",
-      "textPlaceholder": "你做什么、带哪些工具、如何工作。",
-      "price": "价格",
-      "pricePlaceholder": "起价45欧元，上门费15欧元",
-      "priceHint": "自由填写，而非固定数字：确切金额在现场商定。下单与支付功能尚未开启。"
+      "textPlaceholder": "你做什么、带哪些工具、如何工作。"
     },
     "zone": {
       "heading": "服务范围",
@@ -9573,11 +9579,9 @@
       "heading": "时间表",
       "on": "是",
       "timezone": "时区",
-      "timezoneEmpty": "未选择",
-      "hint": "用一天的三个时段替代精确时刻：跑外的师傅安排的是早晚时段，而不是按刻分的时间。"
+      "timezoneEmpty": "未选择"
     },
     "err": {
-      "too_many_skills": "最多选择五个工种：再多就像“我什么都修”，也就等于什么都不专。",
       "headline_too_long": "一句话简介过长。",
       "about_too_long": "描述过长。",
       "price_too_long": "价格一栏过长。",
@@ -9587,11 +9591,18 @@
       "zone_invalid": "请在地图上放置图钉：那将作为你的服务范围中心。",
       "radius_invalid": "出行半径为1到25公里。",
       "timezone_unknown": "请从列表中选择时区。",
-      "skills_required": "请至少选择一个工种。",
       "zone_required": "请在地图上放置图钉：没有服务范围就无从展示。",
       "timezone_required": "请选择你的时区：没有它就无法计算“现在可用”。",
       "hours_empty": "请在时间表中至少勾选一个时段。",
-      "unauth": "请重新登录。"
+      "unauth": "请重新登录。",
+      "skill_invalid": "请从列表中选择一个工种。",
+      "title_required": "请为项目起一个标题：这是人们首先看到的内容。",
+      "title_too_long": "标题过长。",
+      "format_required": "请至少选择一种形式：上门、在你这里或在线。",
+      "acting_required": "请选择谁来工作：你本人作为个体经营，或一家公司。",
+      "company_not_allowed": "该公司尚未允许你代表其工作。",
+      "too_many": "你已拥有允许的最大服务项目数量。",
+      "not_found": "未能找到该服务项目。"
     },
     "marks": {
       "title": "你的卡片显示你代表：",
@@ -9601,6 +9612,51 @@
       "title": "您的课程评分",
       "votes": "学生评分次数：{votes}",
       "hint": "参加过您课程的学生会在课程评价中为您打分。该评分会显示在您的公开名片上。"
+    },
+    "timezone": {
+      "heading": "时区",
+      "hint": "整个账户使用一个时区：“现在可接单”状态会在每个服务项目中按该时区计算。"
+    },
+    "services": {
+      "heading": "服务项目",
+      "hint": "一条业务线是你做的一件事：吉他课、电工、清洁等。每条都有自己的价格、形式、服务范围、日程安排和“当前可接单”开关",
+      "profileOff": "你的专家档案已关闭，因此所有项目都不可见——可在上方打开。",
+      "add": "添加服务项目",
+      "limit": "最多 {max} 个项目。",
+      "empty": "还没有项目。先添加第一个项目——在此之前没人能在地图上看到你。",
+      "edit": "编辑",
+      "publish": "发布",
+      "pause": "暂停",
+      "hide": "隐藏",
+      "free": "现在有空",
+      "busy": "忙碌",
+      "delete": "删除",
+      "deleteConfirm": "再次点击以删除"
+    },
+    "service": {
+      "newTitle": "新服务项目",
+      "editTitle": "服务项目",
+      "intro": "一行写一件你做的事。分部分填写；发布时会要求你补全剩下的内容",
+      "skillHeading": "工种",
+      "skillHint": "一行写一个工种：电工和家教要写成两行，不是一行",
+      "aboutHeading": "文字",
+      "title": "标题",
+      "titlePlaceholder": "零基础吉他课",
+      "about": "说明",
+      "aboutPlaceholder": "你具体做什么，你能带来什么，怎么开展",
+      "price": "价格",
+      "pricePlaceholder": "每节课 25 欧元起",
+      "priceHint": "自由填写的一行，而不是数字：具体金额与你的客户协商决定",
+      "formatHeading": "形式",
+      "formatHint": "至少选一种：没有的话，没人知道工作是怎么进行的",
+      "hoursHint": "时间安排属于这一行：周末教吉他，工作日晚上做电工",
+      "actingHeading": "以此身份工作",
+      "actingHint": "只有当公司为你打开了“可代表公司接单”时，它才会出现在这里",
+      "actingNoCompanies": "还没有任何公司授权你代表其工作，所以目前只有「个体」可选",
+      "save": "保存为草稿",
+      "saveAndPublish": "保存并发布",
+      "alreadyPublished": "这一行已发布：你保存时，修改会立即生效",
+      "savedDraft": "已保存。"
     }
   },
   "proChats": {
@@ -9677,19 +9733,19 @@
   "proDirectory": {
     "metaTitle": "专业人士",
     "title": "寻找专业人士",
-    "subtitle": "会上门的师傅：选工种，打开卡片，给他们发消息。带缺陷报告和验收凭证的订单稍后推出 — 目前只是先聊一聊。",
+    "subtitle": "会上门服务的师傅服务行：选工种，打开其中一行，给他们写消息。带缺陷报告和验收单的正式订单以后会有——现在只是沟通",
     "openMap": "在地图上显示",
     "becomePro": "我是师傅 — 开启我的个人资料",
     "skillsHeading": "工种",
     "all": "全部工种",
-    "emptyAll": "尚无专业人士",
-    "emptySkill": "该工种尚无人",
-    "emptyHint": "开启你的个人资料，你的图钉会显示在地图上，邻居即可看到。",
+    "emptyAll": "还没有任何服务行",
+    "emptySkill": "这个工种还没有服务行",
+    "emptyHint": "添加你自己的服务行，你的图钉就会出现在邻居的地图上",
     "showAll": "显示所有人",
     "truncated": "已显示前 {shown} 名，共 {total} 名。",
     "notesHeading": "此列表如何运作",
-    "orderNote": "排序：先按当前可用优先，其次按资料最近更新时间。",
-    "whereNote": "工作地点体现在地图上：专业人士标注的是服务范围，而不是地址。",
+    "orderNote": "排序：先是现在可接单的，然后按这行最近更新时间的新到旧",
+    "whereNote": "谁在哪里工作体现在地图上：一行对应的是上门服务范围，而不是具体地址",
     "orderSoonNote": "目前尚无评分 — 评分将在签署验收凭证后给出。",
     "mapFilter": "在地图上：仅显示 {skill}",
     "mapFilterClear": "显示所有人"

@@ -135,6 +135,7 @@ model User {
   miniPassports            MiniPassport[]           @relation("MiniPassportAuthor")
   minisSuspended           MiniPassport[]           @relation("MiniPassportSuspender")
   specialistProfile        SpecialistProfile?       @relation("SpecialistProfileUser")
+  specialistServices       SpecialistService[]      @relation("SpecialistServiceUser")
   personProfile            PersonProfile?           @relation("PersonProfileUser")
   specialistThreads        SpecialistThread[]       @relation("SpecialistThreadPro")
   specialistRequests       SpecialistThread[]       @relation("SpecialistThreadCustomer")
@@ -5617,6 +5618,71 @@ enum DossierScope {
 /// приватный — корень `SPECIALIST_DOSSIER_ROOT`, отдаёт маршрут с проверкой
 /// живого доступа; публичный `/uploads/` отдаётся nginx без проверки, а здесь
 /// лежат дипломы и допуски (та же причина, что у вложений AO и накладных BI).
+/// Статус направления (слайс GF, ТЗ § «Направления»). Три разных утверждения, а
+/// не выключатель: `PAUSED` — «сейчас не беру, но это моя работа» (отпуск), а
+/// `HIDDEN` — черновик, которого снаружи нет вовсе.
+enum SpecialistServiceStatus {
+  ACTIVE
+  PAUSED
+  HIDDEN
+}
+
+/// Направление услуг специалиста (слайс GF, ТЗ § «Направления»): 0…N карточек у
+/// одного человека, у каждой свои цена, формат, зона, расписание и статус.
+///
+/// Связь на `User`, а не на `SpecialistProfile`, хотя ТЗ говорит «принадлежат
+/// проф. профилю»: профиль 1:1 с записью, то есть данные ведут себя одинаково,
+/// зато модель со связью на `User` обязана объявить свою судьбу в реестре
+/// выгрузки и удаления (FG) — подвешенная за профиль прошла бы мимо теста молча.
+model SpecialistService {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation("SpecialistServiceUser", fields: [userId], references: [id], onDelete: Cascade)
+
+  /// Профессия ключом реестра `src/lib/specialists/skills.ts` — одна на
+  /// направление: «электрик и репетитор» это два направления, а не одно.
+  skill String
+
+  /// Заголовок словами человека («Уроки гитары»). Профессия отвечает «какого
+  /// рода работа» и служит отбору, заголовок — «что именно я делаю».
+  title     String
+  about     String? @db.Text
+  priceText String?
+
+  /// Формат (ТЗ): на выезде, у себя, онлайн. Хотя бы один — иначе непонятно,
+  /// как заказ вообще исполняется.
+  onsite  Boolean @default(true)
+  atPlace Boolean @default(false)
+  online  Boolean @default(false)
+
+  /// Зона выезда этого направления: центр, подпись и радиус в километрах.
+  /// У гитары дома и электрики по району радиусы разные — потому и не у профиля.
+  zoneLat   Float?
+  zoneLon   Float?
+  zoneLabel String?
+  radiusKm  Int     @default(5)
+
+  /// Неделя × три части суток и быстрый выключатель «свободен сейчас» — оба
+  /// переехали сюда из профиля: так в ТЗ дословно. Пояс остался у профиля: он
+  /// свойство человека, и второй разошёлся бы с первым.
+  availability Json?
+  availableNow Boolean @default(true)
+
+  status SpecialistServiceStatus @default(HIDDEN)
+
+  /// От чьего имени (ТЗ § «От чьего имени я работаю»): как физлицо и/или от
+  /// имени названных предприятий. Предприятие попадает сюда только при двух
+  /// согласиях DD, и снятая отметка убирает его из карточки тем же чтением.
+  asSelf     Boolean  @default(true)
+  companyIds String[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([status, zoneLat, zoneLon])
+}
+
 model SpecialistDocument {
   id     String @id @default(cuid())
   userId String

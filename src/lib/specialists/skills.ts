@@ -26,6 +26,11 @@ export const SPECIALIST_SKILLS = [
   "gardening",
   "it",
   "tutor",
+  // Примеры самого ТЗ: «учитель гитары», «преподаватель английского». Реестр и
+  // есть тот «общий справочник услуг» для человека — дерево рубрик (DX) сюда не
+  // тянем: его ветки несут поля шаблона паспорта и ось каталога позиций.
+  "music",
+  "language",
   "beauty",
   "other",
 ] as const;
@@ -52,4 +57,13 @@ export function normalizeSkills(raw: unknown): SpecialistSkill[] {
 
 export function skillLabelKey(skill: SpecialistSkill): string {
   return `specialist.skill.${skill}`;
+}
+
+/**
+ * Отбор по профессии из адреса (слайс DC; с GF им отбираются направления).
+ * Выдуманный ключ — это «без отбора», а не пустой список: ссылку правят руками,
+ * и пустая страница читалась бы как «таких мастеров нет» (правило DC).
+ */
+export function parseSkillFilter(raw: unknown): SpecialistSkill | null {
+  return isSpecialistSkill(raw) ? raw : null;
 }

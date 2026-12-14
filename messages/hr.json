@@ -9437,15 +9437,10 @@
     "openMap": "Prikažite na karti",
     "editMine": "Uredite moj profil specijalista",
     "aboutHeading": "O meni",
-    "whereHeading": "Gdje i kada",
     "zone": "Područje dolaska",
     "zoneRadius": "{km} km oko odabranog središta",
     "zoneWithLabel": "{km} km oko {place}",
-    "now": "Upravo sada",
     "noHours": "Radno vrijeme još nije postavljeno.",
-    "zoneNote": "Karta prikazuje središte područja dolaska, a ne kućnu adresu.",
-    "priceHeading": "Cijena",
-    "priceNote": "Točan iznos dogovara se na licu mjesta prije početka rada.",
     "ratingHeading": "Ocjena i poslovi",
     "ratingSoon": "Još nema ocjena: ocjena se daje nakon potpisivanja zapisnika o primopredaji.",
     "duty": {
@@ -9492,6 +9487,8 @@
       "gardening": "Vrtlarske usluge",
       "it": "Pomoć s računalom",
       "tutor": "Instrukcije",
+      "music": "Satovi glazbe",
+      "language": "Satovi jezika",
       "beauty": "Usluge ljepote",
       "other": "Nešto drugo"
     },
@@ -9522,11 +9519,29 @@
     "ordersDone": "Dovršenih narudžbi: {done}",
     "classRatingHeading": "Ocjene tečaja",
     "classRatingVotes": "Ocjene polaznika: {votes}",
-    "classRatingNote": "Polaznici ocjenjuju predavača tečaja kojem su prisustvovali. Ova skala je odvojena od ocjena narudžbi usluga."
+    "classRatingNote": "Polaznici ocjenjuju predavača tečaja kojem su prisustvovali. Ova skala je odvojena od ocjena narudžbi usluga.",
+    "format": {
+      "onsite": "Dolazim k vama",
+      "atPlace": "Kod mene",
+      "online": "Online"
+    },
+    "service": {
+      "paused": "Pauzirano",
+      "hidden": "Skica",
+      "format": "Format",
+      "price": "Cijena",
+      "acting": "Tko obavlja posao",
+      "asSelf": "Samostalna djelatnost",
+      "asCompany": "U ime {company}",
+      "actingUnset": "Još nije postavljeno"
+    },
+    "servicesHeading": "Linije usluga",
+    "servicesNote": "Svaki redak ima svoju cijenu, format, područje, raspored i vlastitu sklopku «dostupno sada».",
+    "servicesEmpty": "Još nema objavljenih linija usluga"
   },
   "cabinetSpecialist": {
     "title": "Profil stručnjaka",
-    "intro": "Drugi sloj vašeg računa: uključite ga i susjedi vas vide u navigatoru dok ste slobodni. Isključite ga bilo koji dan — vaše djelatnosti, područje i raspored ostaju vaši.",
+    "intro": "Drugi sloj vašeg računa: uključiti ga, dodati liniju usluge i susjedi vide tu liniju u navigatoru dok ste slobodni. Isključiti ga bilo koji dan — vaše linije ostaju vaše.",
     "save": "Spremi",
     "saved": "Spremljeno",
     "switch": {
@@ -9535,23 +9550,14 @@
       "offText": "Isključeno: niste na karti i zahtjevi ne stižu do vas.",
       "turnOn": "Uključite profil stručnjaka",
       "turnOff": "Isključite profil",
-      "free": "Dostupan sada",
-      "busy": "Zauzet",
       "preview": "Pogledajte svoju javnu karticu"
-    },
-    "skills": {
-      "heading": "Djelatnosti",
-      "hint": "Do {max} — odaberite što doista radite."
     },
     "about": {
       "heading": "O vama",
       "headline": "Jedan redak",
       "headlinePlaceholder": "Vodoinstalaterski radovi i sitni popravci, dolazak isti dan",
       "text": "Opis",
-      "textPlaceholder": "Što radite, koje alate donosite, kako radite.",
-      "price": "Cijena",
-      "pricePlaceholder": "od 45 EUR, izlazak 15 EUR",
-      "priceHint": "Slobodan tekst, ne broj: točan iznos dogovara se na licu mjesta. Narudžbe i plaćanje još nisu otvoreni."
+      "textPlaceholder": "Što radite, koje alate donosite, kako radite."
     },
     "zone": {
       "heading": "Područje dolaska",
@@ -9573,11 +9579,9 @@
       "heading": "Raspored",
       "on": "da",
       "timezone": "Vremenska zona",
-      "timezoneEmpty": "Nije odabrano",
-      "hint": "Tri dijela dana umjesto točnih sati: majstor na putu planira jutra i večeri, ne četvrtine sata."
+      "timezoneEmpty": "Nije odabrano"
     },
     "err": {
-      "too_many_skills": "Do pet zanata: više zvuči kao «Popravljam sve», to jest, ništa.",
       "headline_too_long": "Jednoredni naslov je predug.",
       "about_too_long": "Opis je predug.",
       "price_too_long": "Redak s cijenom je predug.",
@@ -9587,11 +9591,18 @@
       "zone_invalid": "Stavite iglu na kartu: to je središte vašeg područja dolaska.",
       "radius_invalid": "Radijus dolaska je 1 do 25 km.",
       "timezone_unknown": "Odaberite vremensku zonu s popisa.",
-      "skills_required": "Odaberite barem jedan zanat.",
       "zone_required": "Stavite iglu na kartu: bez područja dolaska nema što prikazati.",
       "timezone_required": "Odaberite svoju vremensku zonu: bez nje se «dostupan sada» ne može odrediti.",
       "hours_empty": "Označite barem jedan dio dana u rasporedu.",
-      "unauth": "Prijavite se ponovno."
+      "unauth": "Prijavite se ponovno.",
+      "skill_invalid": "Odaberite djelatnost s popisa.",
+      "title_required": "Dajte liniji naslov: to ljudi prvo pročitaju.",
+      "title_too_long": "Naslov je predugačak.",
+      "format_required": "Odaberite barem jedan format: dolazak, kod vas ili online.",
+      "acting_required": "Odaberite tko obavlja posao: vi kao samostalna djelatnost ili tvrtka.",
+      "company_not_allowed": "Ta vam tvrtka nije dopustila da radite u njezino ime.",
+      "too_many": "Već imate najveći dopušteni broj linija usluga.",
+      "not_found": "Nismo uspjeli pronaći tu liniju usluge."
     },
     "marks": {
       "title": "Vaša kartica navodi da radite u ime:",
@@ -9601,6 +9612,51 @@
       "title": "Vaše ocjene tečajeva",
       "votes": "Ocjene polaznika: {votes}",
       "hint": "Polaznici koji su pohađali vaš tečaj ocjenjuju vas kao dio svoje recenzije tečaja. Ocjena se prikazuje na vašoj javnoj kartici."
+    },
+    "timezone": {
+      "heading": "Vremenska zona",
+      "hint": "Jedna zona za cijeli račun: „dostupan sada” u svakoj liniji usluge računa se u njoj."
+    },
+    "services": {
+      "heading": "Linije usluga",
+      "hint": "Redak je jedna stvar koju radite: satovi gitare, elektrika, čišćenje. Svaki ima svoju cijenu, format, područje, raspored i sklopku «dostupno sada».",
+      "profileOff": "Vaš profil stručnjaka je isključen, pa nijedna linija nije vidljiva — uključite ga iznad.",
+      "add": "Dodati liniju usluge",
+      "limit": "Do {max} linija.",
+      "empty": "Još nema linija. Dodajte prvu — dok to ne učinite, nitko vas ne vidi na karti.",
+      "edit": "Urediti",
+      "publish": "Objaviti",
+      "pause": "Pauzirati",
+      "hide": "Sakriti",
+      "free": "Dostupan sada",
+      "busy": "Zauzet",
+      "delete": "Izbrisati",
+      "deleteConfirm": "Dodirnuti ponovno za brisanje"
+    },
+    "service": {
+      "newTitle": "Nova linija usluge",
+      "editTitle": "Linija usluge",
+      "intro": "Jedna linija je jedna stvar koju radite. Ispunite je dio po dio; objava će tražiti ostatak.",
+      "skillHeading": "Zanimanje",
+      "skillHint": "Jedno zanimanje po liniji: električarski radovi i instrukcije su dvije linije, ne jedna.",
+      "aboutHeading": "Riječi",
+      "title": "Naslov",
+      "titlePlaceholder": "Satovi gitare za početnike",
+      "about": "Opis",
+      "aboutPlaceholder": "Što točno radite, što donosite, kako to izgleda.",
+      "price": "Cijena",
+      "pricePlaceholder": "od 25 EUR po satu",
+      "priceHint": "Slobodna linija, ne broj: točan se iznos dogovara s klijentom.",
+      "formatHeading": "Format",
+      "formatHint": "Barem jedan: bez toga nitko ne može znati kako se posao obavlja.",
+      "hoursHint": "Raspored pripada ovoj liniji: gitara vikendom, električarski radovi radnim večerima.",
+      "actingHeading": "Rad kao",
+      "actingHint": "Tvrtka se ovdje pojavljuje samo ako je za vas uključila opciju «može primati narudžbe u ime tvrtke».",
+      "actingNoCompanies": "Još vam nijedna tvrtka nije dopustila da radite u njezino ime, pa je dostupno samo „samozaposlen“.",
+      "save": "Spremiti kao skicu",
+      "saveAndPublish": "Spremiti i objaviti",
+      "alreadyPublished": "Ova linija je objavljena: promjene postaju vidljive čim spremite.",
+      "savedDraft": "Spremljeno"
     }
   },
   "proChats": {
@@ -9677,19 +9733,19 @@
   "proDirectory": {
     "metaTitle": "Majstori",
     "title": "Pronađite majstora",
-    "subtitle": "Majstori koji dolaze k vama: odaberite zanat, otvorite karticu, napišite im. Narudžbe s izvješćima o nedostacima i zapisnicima o primopredaji dolaze kasnije — za sada je to razgovor.",
+    "subtitle": "Linije usluga majstora koji dolaze k vama: odaberite zanimanje, otvorite liniju, pišite im. Narudžbe s zapisnicima o kvaru i zapisnicima o primopredaji slijede kasnije — za sada je to razgovor.",
     "openMap": "Prikaži na karti",
     "becomePro": "Ja sam majstor — uključite moj profil",
     "skillsHeading": "Zanat",
     "all": "Svi zanati",
-    "emptyAll": "Još nema majstora",
-    "emptySkill": "Još nitko u ovom zanatu",
-    "emptyHint": "Uključite vlastiti profil i vaša će se oznaka pojaviti na karti za susjede.",
+    "emptyAll": "Još nema linija usluga",
+    "emptySkill": "U ovom zanimanju još nema linija",
+    "emptyHint": "Dodajte vlastitu liniju i vaš će se pin pojaviti na karti za susjede.",
     "showAll": "Prikaži sve",
     "truncated": "Prikazano prvih {shown} od {total}.",
     "notesHeading": "Kako ovaj popis funkcionira",
-    "orderNote": "Poredak: prvo oni dostupni odmah, zatim prema tome koliko je nedavno profil ažuriran.",
-    "whereNote": "Mjesto rada je na karti: stručnjak ima zonu usluge, ne adresu.",
+    "orderNote": "Poredak: prvo trenutno dostupni, zatim po tome koliko je nedavno redak ažuriran",
+    "whereNote": "Gdje netko radi prikazuje se na karti: redak ima zonu putovanja, a ne adresu",
     "orderSoonNote": "Još nema ocjena — ocjena se daje nakon potpisane potvrde o prihvatu.",
     "mapFilter": "Na karti: samo {skill}",
     "mapFilterClear": "Prikazati sve"

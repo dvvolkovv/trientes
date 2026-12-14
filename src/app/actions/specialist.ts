@@ -10,8 +10,6 @@ import {
   type EnableBlocker,
   type ProfileRefusal,
 } from "@/lib/specialists/profile";
-import { defaultAvailability, parseAvailability } from "@/lib/specialists/availability";
-import type { Prisma } from "@prisma/client";
 
 async function requireUserId(): Promise<string | null> {
   const session = await auth();
@@ -39,26 +37,16 @@ export async function saveSpecialistProfile(input: ProfileInput): Promise<Specia
     select: { enabled: true },
   });
 
-  // Включённый профиль правится только в полноту: иначе мастер, снявший у себя
-  // зону, остался бы на карте булавкой без места (правило `enableBlocker`).
+  // Включённый профиль правится только в полноту: без пояса «свободен сейчас» не
+  // считается, и человек остался бы в состоянии «не знаю» (правило BN).
   if (existing?.enabled) {
     const blocker = enableBlocker(v);
     if (blocker) return { ok: false, reason: blocker };
   }
 
-  const data = {
-    skills: v.skills,
-    headline: v.headline,
-    about: v.about,
-    priceText: v.priceText,
-    zoneLat: v.zoneLat,
-    zoneLon: v.zoneLon,
-    zoneLabel: v.zoneLabel,
-    radiusKm: v.radiusKm,
-    timezone: v.timezone,
-    availability: v.availability as unknown as Prisma.InputJsonValue,
-    availableNow: v.availableNow,
-  };
+  // Пишутся только поля человека: профессия, цена, зона и график принадлежат
+  // направлению (слайс GF), и писать их отсюда значило бы завести второго автора.
+  const data = { headline: v.headline, about: v.about, timezone: v.timezone };
 
   await prisma.specialistProfile.upsert({
     where: { userId },
@@ -86,47 +74,18 @@ export async function setSpecialistEnabled(enabled: unknown): Promise<Specialist
     return { ok: true, enabled: false };
   }
 
-  // Профиля нет вовсе — первое нажатие его заводит черновиком с умолчанием графика
-  // и честно отказывает во включении: профессии и зоны у черновика ещё нет.
+  // Профиля нет вовсе — первое нажатие заводит его черновиком и честно отказывает
+  // во включении: пояса у черновика ещё нет.
   if (!row) {
-    await prisma.specialistProfile.create({
-      data: {
-        userId,
-        enabled: false,
-        skills: [],
-        radiusKm: 5,
-        availability: defaultAvailability() as unknown as Prisma.InputJsonValue,
-      },
-    });
+    await prisma.specialistProfile.create({ data: { userId, enabled: false, skills: [], radiusKm: 5 } });
     revalidatePath("/", "layout");
-    return { ok: false, reason: "skills_required" };
+    return { ok: false, reason: "timezone_required" };
   }
 
-  const blocker = enableBlocker({
-    skills: row.skills,
-    zoneLat: row.zoneLat,
-    zoneLon: row.zoneLon,
-    timezone: row.timezone,
-    availability: parseAvailability(row.availability),
-  });
+  const blocker = enableBlocker({ timezone: row.timezone });
   if (blocker) return { ok: false, reason: blocker };
 
   await prisma.specialistProfile.update({ where: { userId }, data: { enabled: true } });
   revalidatePath("/", "layout");
   return { ok: true, enabled: true };
-}
-
-/**
- * «Свободен / занят» — отдельное действие, а не поле формы: его жмут одной рукой
- * стоя на лестнице, и перезаполнять ради этого форму никто не станет.
- */
-export async function setSpecialistAvailableNow(free: unknown): Promise<SpecialistActionResult> {
-  const userId = await requireUserId();
-  if (!userId) return { ok: false, reason: "unauth" };
-  const value = free === true || free === "true";
-  const row = await prisma.specialistProfile.findUnique({ where: { userId }, select: { enabled: true } });
-  if (!row) return { ok: false, reason: "skills_required" };
-  await prisma.specialistProfile.update({ where: { userId }, data: { availableNow: value } });
-  revalidatePath("/", "layout");
-  return { ok: true, enabled: row.enabled };
 }

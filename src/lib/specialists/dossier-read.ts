@@ -270,7 +270,12 @@ export async function readCompanyDossiers(companyId: string): Promise<CompanyDos
           lastName: true,
           name: true,
           image: true,
-          specialistProfile: { select: { skills: true } },
+          // Профессии — его направлений (слайс GF): набора у профиля больше нет,
+          // и второй автор того же факта тут не нужен.
+          specialistServices: {
+            where: { status: { in: ["ACTIVE", "PAUSED"] } },
+            select: { skill: true },
+          },
           _count: { select: { specialistDocuments: true } },
         },
       },
@@ -298,7 +303,7 @@ export async function readCompanyDossiers(companyId: string): Promise<CompanyDos
         row.specialist.name ||
         (row.specialist.username as string),
       avatarUrl: row.specialist.image,
-      skills: row.specialist.specialistProfile?.skills ?? [],
+      skills: [...new Set(row.specialist.specialistServices.map((x) => x.skill))],
     }));
 }
 

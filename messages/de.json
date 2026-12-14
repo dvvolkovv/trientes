@@ -9437,15 +9437,10 @@
     "openMap": "Auf der Karte anzeigen",
     "editMine": "Mein Spezialistenprofil bearbeiten",
     "aboutHeading": "Über",
-    "whereHeading": "Wo und wann",
     "zone": "Einsatzgebiet",
     "zoneRadius": "{km} km um das gewählte Zentrum",
     "zoneWithLabel": "{km} km um {place}",
-    "now": "Jetzt",
     "noHours": "Noch keine Arbeitszeiten festgelegt.",
-    "zoneNote": "Die Karte zeigt das Zentrum des Einsatzgebiets, nicht die Wohnadresse.",
-    "priceHeading": "Preis",
-    "priceNote": "Der genaue Betrag wird vor Arbeitsbeginn vor Ort vereinbart.",
     "ratingHeading": "Bewertung und Aufträge",
     "ratingSoon": "Noch keine Bewertungen: Die Bewertung wird vergeben, nachdem das Abnahmeprotokoll unterzeichnet wurde.",
     "duty": {
@@ -9492,6 +9487,8 @@
       "gardening": "Gartenarbeit",
       "it": "Computerhilfe",
       "tutor": "Nachhilfe",
+      "music": "Musikunterricht",
+      "language": "Sprachunterricht",
       "beauty": "Kosmetikdienstleistungen",
       "other": "Etwas anderes"
     },
@@ -9522,11 +9519,29 @@
     "ordersDone": "Abgeschlossene Aufträge: {done}",
     "classRatingHeading": "Kursbewertungen",
     "classRatingVotes": "Bewertungen von Teilnehmern: {votes}",
-    "classRatingNote": "Teilnehmer bewerten die Lehrkraft eines von ihnen besuchten Kurses. Diese Skala ist getrennt von den Bewertungen von Serviceaufträgen."
+    "classRatingNote": "Teilnehmer bewerten die Lehrkraft eines von ihnen besuchten Kurses. Diese Skala ist getrennt von den Bewertungen von Serviceaufträgen.",
+    "format": {
+      "onsite": "Ich komme zu Ihnen",
+      "atPlace": "Bei mir",
+      "online": "Online"
+    },
+    "service": {
+      "paused": "Pausiert",
+      "hidden": "Entwurf",
+      "format": "Format",
+      "price": "Preis",
+      "acting": "Wer die Arbeit macht",
+      "asSelf": "Selbstständig",
+      "asCompany": "Im Namen von {company}",
+      "actingUnset": "Noch nicht gesetzt"
+    },
+    "servicesHeading": "Dienstleistungszeilen",
+    "servicesNote": "Jede Zeile hat ihren eigenen Preis, ihr eigenes Format, Gebiet, ihren eigenen Zeitplan und ihren eigenen «Jetzt verfügbar»-Schalter",
+    "servicesEmpty": "Noch keine Dienstleistungszeilen veröffentlicht."
   },
   "cabinetSpecialist": {
     "title": "Spezialistenprofil",
-    "intro": "Eine zweite Ebene deines Kontos: Schalte sie ein, und Nachbarn sehen dich im Navigator, solange du frei bist. Schalte sie jederzeit aus — deine Gewerke, dein Gebiet und dein Zeitplan bleiben bei dir.",
+    "intro": "Eine zweite Ebene deines Kontos: schalte sie ein, füge eine Dienstleistungszeile hinzu, und Nachbarn sehen diese Zeile im Navigator, während du frei bist. Schalte sie an jedem Tag aus — deine Zeilen bleiben deine.",
     "save": "Speichern",
     "saved": "Gespeichert",
     "switch": {
@@ -9535,23 +9550,14 @@
       "offText": "Ausgeschaltet: Du bist nicht auf der Karte, und Anfragen erreichen dich nicht.",
       "turnOn": "Spezialistenprofil einschalten",
       "turnOff": "Profil ausschalten",
-      "free": "Jetzt verfügbar",
-      "busy": "Beschäftigt",
       "preview": "Öffentliche Karte ansehen"
-    },
-    "skills": {
-      "heading": "Gewerke",
-      "hint": "Bis zu {max} — wähle, was du wirklich machst."
     },
     "about": {
       "heading": "Über dich",
       "headline": "Eine Zeile",
       "headlinePlaceholder": "Sanitär und kleine Reparaturen, Termine am selben Tag",
       "text": "Beschreibung",
-      "textPlaceholder": "Was du tust, welche Werkzeuge du mitbringst, wie du arbeitest.",
-      "price": "Preis",
-      "pricePlaceholder": "ab 45 EUR, Anfahrt 15 EUR",
-      "priceHint": "Eine freie Zeile, keine Zahl: Der genaue Betrag wird vor Ort vereinbart. Aufträge und Bezahlung sind noch nicht verfügbar."
+      "textPlaceholder": "Was du tust, welche Werkzeuge du mitbringst, wie du arbeitest."
     },
     "zone": {
       "heading": "Einsatzgebiet",
@@ -9573,11 +9579,9 @@
       "heading": "Zeitplan",
       "on": "ja",
       "timezone": "Zeitzone",
-      "timezoneEmpty": "Nicht ausgewählt",
-      "hint": "Drei Tagesabschnitte statt exakter Stunden: Ein Meister unterwegs plant Vormittage und Abende, nicht Viertelstunden."
+      "timezoneEmpty": "Nicht ausgewählt"
     },
     "err": {
-      "too_many_skills": "Bis zu fünf Gewerke: Mehr wirkt wie «Ich repariere alles», also nichts.",
       "headline_too_long": "Der Einzeiler ist zu lang.",
       "about_too_long": "Die Beschreibung ist zu lang.",
       "price_too_long": "Die Preiszeile ist zu lang.",
@@ -9587,11 +9591,18 @@
       "zone_invalid": "Setzen Sie die Stecknadel auf die Karte: Das ist die Mitte Ihres Einsatzgebiets.",
       "radius_invalid": "Der Fahrtradius beträgt 1 bis 25 km.",
       "timezone_unknown": "Wählen Sie eine Zeitzone aus der Liste.",
-      "skills_required": "Wählen Sie mindestens ein Gewerk.",
       "zone_required": "Setzen Sie die Stecknadel auf die Karte: Ohne Einsatzgebiet gibt es nichts zu zeigen.",
       "timezone_required": "Wählen Sie Ihre Zeitzone: Ohne sie kann «jetzt verfügbar» nicht ermittelt werden.",
       "hours_empty": "Markieren Sie im Zeitplan mindestens einen Tagesabschnitt.",
-      "unauth": "Melden Sie sich erneut an."
+      "unauth": "Melden Sie sich erneut an.",
+      "skill_invalid": "Wähle ein Gewerk aus der Liste.",
+      "title_required": "Gib der Zeile einen Titel: das lesen die Leute zuerst.",
+      "title_too_long": "Der Titel ist zu lang.",
+      "format_required": "Wähle mindestens ein Format: Anfahrt, bei dir vor Ort oder online.",
+      "acting_required": "Wähle, wer die Arbeit macht: du als Selbständige(r) oder ein Unternehmen.",
+      "company_not_allowed": "Dieses Unternehmen hat dir nicht erlaubt, in seinem Namen zu arbeiten.",
+      "too_many": "Du hast bereits die maximale Anzahl an Dienstleistungszeilen.",
+      "not_found": "Wir konnten diese Dienstleistungszeile nicht finden."
     },
     "marks": {
       "title": "Auf deiner Karte steht, dass du im Auftrag von arbeitest:",
@@ -9601,6 +9612,51 @@
       "title": "Ihre Kursbewertungen",
       "votes": "Bewertungen von Teilnehmern: {votes}",
       "hint": "Teilnehmer, die Ihren Kurs besucht haben, bewerten Sie im Rahmen ihrer Rezension des Kurses. Die Bewertung wird auf Ihrer öffentlichen Karte angezeigt."
+    },
+    "timezone": {
+      "heading": "Zeitzone",
+      "hint": "Eine Zeitzone für das gesamte Konto: „jetzt verfügbar“ in jeder Dienstleistungszeile wird darin berechnet."
+    },
+    "services": {
+      "heading": "Dienstleistungszeilen",
+      "hint": "Eine Zeile ist eine Sache, die du tust: Gitarrenunterricht, Elektrik, Reinigung. Jede hat ihren eigenen Preis, ihr eigenes Format, Gebiet, ihren eigenen Zeitplan und einen «Jetzt verfügbar»-Schalter",
+      "profileOff": "Dein Spezialistenprofil ist ausgeschaltet, daher sind keine Zeilen sichtbar — schalte es oben ein.",
+      "add": "Dienstleistungszeile hinzufügen",
+      "limit": "Bis zu {max} Zeilen.",
+      "empty": "Noch keine Zeilen. Füge die erste hinzu — bis dahin sieht dich niemand auf der Karte.",
+      "edit": "Bearbeiten",
+      "publish": "Veröffentlichen",
+      "pause": "Pausieren",
+      "hide": "Ausblenden",
+      "free": "Jetzt verfügbar",
+      "busy": "Belegt",
+      "delete": "Löschen",
+      "deleteConfirm": "Zum Löschen erneut tippen"
+    },
+    "service": {
+      "newTitle": "Neue Dienstleistungszeile",
+      "editTitle": "Dienstleistungszeile",
+      "intro": "Eine Zeile ist eine Sache, die du tust. Fülle sie Teil für Teil aus; zum Veröffentlichen wird der Rest abgefragt.",
+      "skillHeading": "Gewerk",
+      "skillHint": "Ein Gewerk pro Zeile: Elektrik und Nachhilfe sind zwei Zeilen, nicht eine.",
+      "aboutHeading": "Worte",
+      "title": "Titel",
+      "titlePlaceholder": "Gitarrenunterricht für Anfänger",
+      "about": "Beschreibung",
+      "aboutPlaceholder": "Was du genau machst, was du mitbringst, wie es abläuft.",
+      "price": "Preis",
+      "pricePlaceholder": "ab 25 EUR pro Stunde",
+      "priceHint": "Eine freie Zeile, keine Zahl: Der genaue Betrag wird mit dem Kunden vereinbart.",
+      "formatHeading": "Format",
+      "formatHint": "Mindestens eines: Ohne das kann niemand erkennen, wie die Arbeit abläuft.",
+      "hoursHint": "Der Zeitplan gehört zu diesem Angebot: Gitarre am Wochenende, Elektrik an Wochentagsabenden.",
+      "actingHeading": "Tätig als",
+      "actingHint": "Ein Unternehmen erscheint hier nur, wenn es für dich «Darf Bestellungen im Namen des Unternehmens annehmen» eingeschaltet hat",
+      "actingNoCompanies": "Noch kein Unternehmen hat dir erlaubt, in seinem Namen zu arbeiten, daher ist nur «selbstständig» verfügbar.",
+      "save": "Als Entwurf speichern",
+      "saveAndPublish": "Speichern und veröffentlichen",
+      "alreadyPublished": "Dieses Angebot ist veröffentlicht: Änderungen gehen beim Speichern direkt live.",
+      "savedDraft": "Gespeichert"
     }
   },
   "proChats": {
@@ -9677,19 +9733,19 @@
   "proDirectory": {
     "metaTitle": "Spezialisten",
     "title": "Finde eine Fachkraft",
-    "subtitle": "Meister, die zu dir kommen: Wähle ein Handwerk, öffne die Karte, schreib ihnen. Aufträge mit Mängelprotokollen und Abnahmebescheinigungen kommen später — vorerst ist es ein Gespräch.",
+    "subtitle": "Serviceangebote von Profis, die zu dir kommen: Gewerbe wählen, Angebot öffnen, ihnen schreiben. Aufträge mit Mängelberichten und Abnahmeprotokollen kommen später – vorerst ist es ein Gespräch.",
     "openMap": "Auf der Karte zeigen",
     "becomePro": "Ich bin Meister — mein Profil einschalten",
     "skillsHeading": "Handwerk",
     "all": "Alle Handwerke",
-    "emptyAll": "Noch keine Spezialisten",
-    "emptySkill": "In diesem Handwerk noch niemand",
-    "emptyHint": "Schalte dein eigenes Profil ein und dein Pin erscheint auf der Karte für Nachbarn.",
+    "emptyAll": "Noch keine Serviceangebote",
+    "emptySkill": "In diesem Gewerk gibt es noch keine Angebote",
+    "emptyHint": "Füge dein eigenes Angebot hinzu und deine Markierung erscheint für Nachbarn auf der Karte.",
     "showAll": "Alle anzeigen",
     "truncated": "Zeige die ersten {shown} von {total}.",
     "notesHeading": "So funktioniert diese Liste",
-    "orderNote": "Reihenfolge: zuerst jetzt verfügbar, dann nach der letzten Profilaktualisierung.",
-    "whereNote": "Wo jemand arbeitet, steht auf der Karte: Eine Fachkraft hat eine Einsatzzone, keine Adresse.",
+    "orderNote": "Sortierung: zuerst aktuell verfügbare, dann nach dem Zeitpunkt der letzten Aktualisierung des Angebots.",
+    "whereNote": "Wo jemand arbeitet, steht auf der Karte: Ein Angebot hat eine Einsatzzone, keine Adresse.",
     "orderSoonNote": "Es gibt noch keine Bewertungen — eine Bewertung gibt es nach einer unterschriebenen Abnahmebescheinigung.",
     "mapFilter": "Auf der Karte: nur {skill}",
     "mapFilterClear": "Alle anzeigen"

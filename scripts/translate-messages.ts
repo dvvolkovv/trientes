@@ -178,6 +178,16 @@ const GLOSSARY: Record<string, string> = {
     // Слайс DE: «on-site findings» перевелось как «результаты осмотра», тогда как
     // ТЗ владельца зовёт этот документ дефектовкой — одна вещь двумя именами
     // (болезнь BQ). Акт и смета — тоже слова самого ТЗ.
+    // Слайс GF: у специалиста «направление услуг» (так в ТЗ), и это **не** то же
+    // «направление», что второй уровень справочника рубрик (DX) — полная форма их
+    // и различает; «format» тут способ исполнения, а не вид услуги (DY).
+    "service line → направление услуг (never «услуга», never «специализация»)",
+    "format (of a service line) → формат; paused (a service line) → на паузе",
+    // «Working as» — это от чьего имени исполняется заказ, и переводить его
+    // «форматом работы» нельзя: формат рядом и значит другое (болезнь BQ).
+    "working as (who performs the order) → от чьего имени (never «формат работы»)",
+    "availability (free now) → свободен сейчас (never «наличие»: оно про остаток)",
+    "language lessons → уроки языков (never «языковые уроки»)",
     "on-site findings → дефектовка; quote (service estimate) → смета",
     "handover act → акт сдачи-приёмки; service order → заказ; call (hire a specialist) → вызов",
     "listing (a private ad on the map) → объявление, never «листинг»; mini passport → мини-паспорт",

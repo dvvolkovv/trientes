@@ -1,11 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  dutyState,
-  enableBlocker,
-  parseProfileInput,
-  visibleOnMap,
-  RADIUS_MAX,
-} from "../src/lib/specialists/profile";
+import { dutyState, enableBlocker, parseProfileInput } from "../src/lib/specialists/profile";
 import {
   availabilityEmpty,
   defaultAvailability,
@@ -48,27 +42,14 @@ describe("профессии специалиста", () => {
 });
 
 describe("разбор формы профиля", () => {
-  const base = { skills: ["plumber"], radiusKm: 6, timezone: "Europe/Prague" };
+  const base = { timezone: "Europe/Prague" };
 
   it("ссылка в тексте отвергается вслух — страница публичная, а регистрация открытая", () => {
-    for (const field of ["headline", "about", "priceText", "zoneLabel"] as const) {
+    for (const field of ["headline", "about"] as const) {
       const res = parseProfileInput({ ...base, [field]: "пишите на example.com" });
       expect(res.ok, field).toBe(false);
       if (!res.ok) expect(res.reason).toBe("text_has_link");
     }
-  });
-
-  it("(0,0) местом не считается, и половина координаты тоже", () => {
-    expect(parseProfileInput({ ...base, zoneLat: 0, zoneLon: 0 }).ok).toBe(false);
-    expect(parseProfileInput({ ...base, zoneLat: 50.08 }).ok).toBe(false);
-  });
-
-  it("радиус держится в пределах", () => {
-    expect(parseProfileInput({ ...base, radiusKm: 0 }).ok).toBe(false);
-    expect(parseProfileInput({ ...base, radiusKm: RADIUS_MAX + 1 }).ok).toBe(false);
-    const ok = parseProfileInput({ ...base, radiusKm: "7,5" });
-    expect(ok.ok).toBe(true);
-    if (ok.ok) expect(ok.values.radiusKm).toBe(8);
   });
 
   it("имя пояса приводится к тому, которое знает платформа", () => {
@@ -85,41 +66,27 @@ describe("разбор формы профиля", () => {
   });
 
   it("пустые поля остаются пустыми, а не нулями", () => {
-    const res = parseProfileInput({ skills: [] });
+    const res = parseProfileInput({});
     expect(res.ok).toBe(true);
     if (res.ok) {
       expect(res.values.headline).toBeNull();
-      expect(res.values.zoneLat).toBeNull();
-      expect(res.values.skills).toEqual([]);
+      expect(res.values.about).toBeNull();
+      expect(res.values.timezone).toBeNull();
     }
   });
 
   it("перевод строки в рассказе о себе разрешён, управляющий знак — нет", () => {
     const ok = parseProfileInput({ ...base, about: "Первая строка\nвторая строка" });
     expect(ok.ok).toBe(true);
-    const bad = parseProfileInput({ ...base, about: "строказвонок" });
+    const bad = parseProfileInput({ ...base, about: "строка\u0007звонок" });
     expect(bad.ok).toBe(false);
   });
 });
 
 describe("почему профиль нельзя включить", () => {
-  const full = {
-    skills: ["plumber"],
-    zoneLat: 50.08,
-    zoneLon: 14.42,
-    timezone: "Europe/Prague",
-    availability: WEEK,
-  };
-
-  it("полный профиль включается", () => {
-    expect(enableBlocker(full)).toBeNull();
-  });
-
-  it("каждая нехватка названа своим кодом", () => {
-    expect(enableBlocker({ ...full, skills: [] })).toBe("skills_required");
-    expect(enableBlocker({ ...full, zoneLat: null })).toBe("zone_required");
-    expect(enableBlocker({ ...full, timezone: null })).toBe("timezone_required");
-    expect(enableBlocker({ ...full, availability: parseAvailability({}) })).toBe("hours_empty");
+  it("с слайса GF требование одно — пояс: по нему считается «свободен сейчас»", () => {
+    expect(enableBlocker({ timezone: "Europe/Prague" })).toBeNull();
+    expect(enableBlocker({ timezone: null })).toBe("timezone_required");
   });
 });
 
@@ -167,25 +134,6 @@ describe("график и состояние", () => {
     expect(dutyState(p, FRI_NIGHT)).toBe("off_schedule");
     expect(dutyState({ ...p, availableNow: false }, FRI_DAY)).toBe("busy");
     expect(dutyState({ ...p, timezone: null }, FRI_DAY)).toBe("unknown");
-  });
-});
-
-describe("видимость на карте", () => {
-  const live = {
-    enabled: true,
-    zoneLat: 50.08,
-    zoneLon: 14.42,
-    availableNow: true,
-    timezone: "Europe/Prague",
-    availability: WEEK,
-  };
-
-  it("три условия разом: включён, зона задана, свободен сейчас", () => {
-    expect(visibleOnMap(live, FRI_DAY)).toBe(true);
-    expect(visibleOnMap({ ...live, enabled: false }, FRI_DAY)).toBe(false);
-    expect(visibleOnMap({ ...live, zoneLat: null }, FRI_DAY)).toBe(false);
-    expect(visibleOnMap({ ...live, availableNow: false }, FRI_DAY)).toBe(false);
-    expect(visibleOnMap(live, FRI_NIGHT)).toBe(false);
   });
 });
 

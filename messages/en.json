@@ -9437,15 +9437,10 @@
     "openMap": "Show on the map",
     "editMine": "Edit my specialist profile",
     "aboutHeading": "About",
-    "whereHeading": "Where and when",
     "zone": "Travel area",
     "zoneRadius": "{km} km around the chosen centre",
     "zoneWithLabel": "{km} km around {place}",
-    "now": "Right now",
     "noHours": "No working hours set yet.",
-    "zoneNote": "The map shows the centre of the travel area, not a home address.",
-    "priceHeading": "Price",
-    "priceNote": "The exact amount is agreed on site before the work starts.",
     "ratingHeading": "Rating and jobs",
     "ratingSoon": "No scores yet: the score is given after the handover act is signed.",
     "duty": {
@@ -9492,6 +9487,8 @@
       "gardening": "Gardening",
       "it": "Computer help",
       "tutor": "Tutoring",
+      "music": "Music lessons",
+      "language": "Language lessons",
       "beauty": "Beauty services",
       "other": "Something else"
     },
@@ -9522,11 +9519,29 @@
     "ordersDone": "Orders completed: {done}",
     "classRatingHeading": "Class scores",
     "classRatingVotes": "Scores from students: {votes}",
-    "classRatingNote": "Students score the teacher of a class they attended. This scale is separate from service order scores."
+    "classRatingNote": "Students score the teacher of a class they attended. This scale is separate from service order scores.",
+    "format": {
+      "onsite": "I travel to you",
+      "atPlace": "At my place",
+      "online": "Online"
+    },
+    "service": {
+      "paused": "Paused",
+      "hidden": "Draft",
+      "format": "Format",
+      "price": "Price",
+      "acting": "Who does the work",
+      "asSelf": "Self-employed",
+      "asCompany": "On behalf of {company}",
+      "actingUnset": "Not set yet"
+    },
+    "servicesHeading": "Service lines",
+    "servicesNote": "Each line has its own price, format, area, schedule and its own «available now» switch.",
+    "servicesEmpty": "No service lines published yet."
   },
   "cabinetSpecialist": {
     "title": "Specialist profile",
-    "intro": "A second layer of your account: switch it on, and neighbours see you on the navigator while you are free. Switch it off any day — your trades, area and schedule stay yours.",
+    "intro": "A second layer of your account: switch it on, add a service line, and neighbours see that line on the navigator while you are free. Switch it off any day — your lines stay yours.",
     "save": "Save",
     "saved": "Saved",
     "switch": {
@@ -9535,23 +9550,14 @@
       "offText": "Switched off: you are not on the map and requests do not reach you.",
       "turnOn": "Turn the specialist profile on",
       "turnOff": "Turn the profile off",
-      "free": "Available now",
-      "busy": "Busy",
       "preview": "See your public card"
-    },
-    "skills": {
-      "heading": "Trades",
-      "hint": "Up to {max} — pick what you really do."
     },
     "about": {
       "heading": "About you",
       "headline": "One line",
       "headlinePlaceholder": "Plumbing and small repairs, same-day visits",
       "text": "Description",
-      "textPlaceholder": "What you do, what tools you bring, how you work.",
-      "price": "Price",
-      "pricePlaceholder": "from 45 EUR, call-out 15 EUR",
-      "priceHint": "A free line, not a number: the exact amount is agreed on site. Orders and payment are not open yet."
+      "textPlaceholder": "What you do, what tools you bring, how you work."
     },
     "zone": {
       "heading": "Travel area",
@@ -9573,11 +9579,9 @@
       "heading": "Schedule",
       "on": "yes",
       "timezone": "Time zone",
-      "timezoneEmpty": "Not chosen",
-      "hint": "Three parts of a day instead of exact hours: a master on the road keeps mornings and evenings, not quarter-hours."
+      "timezoneEmpty": "Not chosen"
     },
     "err": {
-      "too_many_skills": "Up to five trades: more reads as «I fix everything», that is, nothing.",
       "headline_too_long": "The one-liner is too long.",
       "about_too_long": "The description is too long.",
       "price_too_long": "The price line is too long.",
@@ -9587,11 +9591,18 @@
       "zone_invalid": "Put the pin on the map: that is the centre of your travel area.",
       "radius_invalid": "The travel radius is 1 to 25 km.",
       "timezone_unknown": "Pick a time zone from the list.",
-      "skills_required": "Pick at least one trade.",
       "zone_required": "Put the pin on the map: without a travel area there is nothing to show.",
       "timezone_required": "Pick your time zone: without it «available now» cannot be worked out.",
       "hours_empty": "Mark at least one part of a day in the schedule.",
-      "unauth": "Sign in again."
+      "unauth": "Sign in again.",
+      "skill_invalid": "Pick a trade from the list.",
+      "title_required": "Give the line a title: that is what people read first.",
+      "title_too_long": "The title is too long.",
+      "format_required": "Pick at least one format: travel, at your place or online.",
+      "acting_required": "Pick who does the work: you as self-employed, or a company.",
+      "company_not_allowed": "That company has not allowed you to work on its behalf.",
+      "too_many": "You already have the maximum number of service lines.",
+      "not_found": "We could not find that service line."
     },
     "marks": {
       "title": "Your card says you work on behalf of:",
@@ -9601,6 +9612,51 @@
       "title": "Your class scores",
       "votes": "Scores from students: {votes}",
       "hint": "Students who attended your class score you as part of their review of the class. The score shows on your public card."
+    },
+    "timezone": {
+      "heading": "Time zone",
+      "hint": "One zone for the whole account: «available now» in every service line is worked out in it."
+    },
+    "services": {
+      "heading": "Service lines",
+      "hint": "A line is one thing you do: guitar lessons, electrics, cleaning. Each has its own price, format, area, schedule and «available now» switch.",
+      "profileOff": "Your specialist profile is switched off, so none of the lines are visible — switch it on above.",
+      "add": "Add a service line",
+      "limit": "Up to {max} lines.",
+      "empty": "No lines yet. Add the first one — until then nobody sees you on the map.",
+      "edit": "Edit",
+      "publish": "Publish",
+      "pause": "Pause",
+      "hide": "Hide",
+      "free": "Available now",
+      "busy": "Busy",
+      "delete": "Delete",
+      "deleteConfirm": "Tap again to delete"
+    },
+    "service": {
+      "newTitle": "New service line",
+      "editTitle": "Service line",
+      "intro": "One line is one thing you do. Fill it in part by part; publishing asks for the rest.",
+      "skillHeading": "Trade",
+      "skillHint": "One trade per line: electrics and tutoring are two lines, not one.",
+      "aboutHeading": "Words",
+      "title": "Title",
+      "titlePlaceholder": "Guitar lessons for beginners",
+      "about": "Description",
+      "aboutPlaceholder": "What exactly you do, what you bring, how it goes.",
+      "price": "Price",
+      "pricePlaceholder": "from 25 EUR per lesson",
+      "priceHint": "A free line, not a number: the exact amount is agreed with the client.",
+      "formatHeading": "Format",
+      "formatHint": "At least one: without it nobody can tell how the work happens.",
+      "hoursHint": "The schedule belongs to this line: guitar at the weekend, electrics on weekday evenings.",
+      "actingHeading": "Working as",
+      "actingHint": "A company appears here only if it has switched on «may take orders on behalf of the company» for you.",
+      "actingNoCompanies": "No company has allowed you to work on its behalf yet, so only «self-employed» is available.",
+      "save": "Save as draft",
+      "saveAndPublish": "Save and publish",
+      "alreadyPublished": "This line is published: changes go live as you save.",
+      "savedDraft": "Saved."
     }
   },
   "proChats": {
@@ -9677,19 +9733,19 @@
   "proDirectory": {
     "metaTitle": "Specialists",
     "title": "Find a specialist",
-    "subtitle": "Masters who travel to you: pick a trade, open the card, write to them. Orders with defect reports and acceptance certificates come later — for now it is a conversation.",
+    "subtitle": "Service lines of masters who travel to you: pick a trade, open the line, write to them. Orders with defect reports and acceptance certificates come later — for now it is a conversation.",
     "openMap": "Show on the map",
     "becomePro": "I am a master — turn my profile on",
     "skillsHeading": "Trade",
     "all": "All trades",
-    "emptyAll": "No specialists yet",
-    "emptySkill": "Nobody in this trade yet",
-    "emptyHint": "Turn your own profile on and your pin appears on the map for neighbours.",
+    "emptyAll": "No service lines yet",
+    "emptySkill": "No lines in this trade yet",
+    "emptyHint": "Add a line of your own and your pin appears on the map for neighbours.",
     "showAll": "Show everyone",
     "truncated": "Showing the first {shown} of {total}.",
     "notesHeading": "How this list works",
-    "orderNote": "Order: available right now first, then by how recently the profile was updated.",
-    "whereNote": "Where someone works lives on the map: a specialist has a travel zone, not an address.",
+    "orderNote": "Order: available right now first, then by how recently the line was updated.",
+    "whereNote": "Where someone works lives on the map: a line has a travel zone, not an address.",
     "orderSoonNote": "There are no ratings yet — a rating is given after a signed acceptance certificate.",
     "mapFilter": "On the map: {skill} only",
     "mapFilterClear": "Show everyone"

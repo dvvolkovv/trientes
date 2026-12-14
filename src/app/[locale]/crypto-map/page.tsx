@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { readAdPlaceFocus } from "@/lib/company-card/ad-page";
 import { readSpecialistFocus } from "@/lib/specialists/focus";
 import { readMiniFocus } from "@/lib/mini/focus";
-import { parseSkillFilter } from "@/lib/specialists/directory";
+import { parseSkillFilter } from "@/lib/specialists/skills";
 import { LIVE_CARD_COMPANY, PUBLIC_COMPANY } from "@/lib/company-visibility";
 import { parseCoinSelector, parsePointId } from "@/lib/crypto-map";
 import { getAcceptanceArea } from "@/lib/coin-card-acceptance";

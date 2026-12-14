@@ -3,7 +3,8 @@ import { requireCabinetUser } from "@/lib/cabinet/viewer";
 import { CabinetSectionShell } from "@/components/cabinet/section-shell";
 import { SpecialistProfileForm } from "@/components/specialist/profile-form";
 import { readOwnProfile } from "@/lib/specialists/read";
-import { defaultAvailability } from "@/lib/specialists/availability";
+import { readOwnServices } from "@/lib/specialists/service-read";
+import { ServicesManager } from "@/components/specialist/services-manager";
 import { allTimezones } from "@/lib/timezones";
 import Link from "next/link";
 import { CARD_PANEL } from "@/lib/company-card-ui";
@@ -11,11 +12,11 @@ import { CARD_PANEL } from "@/lib/company-card-ui";
 export const dynamic = "force-dynamic";
 
 /**
- * Профиль специалиста — второй слой учётной записи (слайс DB).
+ * Профиль специалиста — второй слой учётной записи (слайс DB, перестроен в GF).
  *
- * Своей страницы «включить» и своей страницы «заполнить» нет: это один экран.
- * Выключатель стоит первым и отвечает на единственный вопрос, с которым сюда
- * заходят, — «видят меня соседи или нет».
+ * Экран один: выключатель, слова о себе, пояс — и список направлений. Своей
+ * страницы «мои направления» не заводим: это тот же вопрос «что я предлагаю», и
+ * вторая дверь к нему разошлась бы с первой (правило BW).
  */
 export default async function CabinetSpecialistPage({
   params,
@@ -26,7 +27,7 @@ export default async function CabinetSpecialistPage({
   setRequestLocale(locale);
   const user = await requireCabinetUser(locale, "/cabinet/specialist");
   const t = await getTranslations();
-  const profile = await readOwnProfile(user.id);
+  const [profile, services] = await Promise.all([readOwnProfile(user.id), readOwnServices(user.id)]);
 
   return (
     <CabinetSectionShell
@@ -78,21 +79,21 @@ export default async function CabinetSpecialistPage({
         enabled={profile?.enabled ?? false}
         timezones={allTimezones()}
         initial={{
-          skills: profile?.skills ? [...profile.skills] : [],
           headline: profile?.headline ?? "",
           about: profile?.about ?? "",
-          priceText: profile?.priceText ?? "",
-          zone: {
-            zoneLat: profile?.zoneLat ?? null,
-            zoneLon: profile?.zoneLon ?? null,
-            zoneLabel: profile?.zoneLabel ?? "",
-            radiusKm: profile?.radiusKm ?? 5,
-          },
           timezone: profile?.timezone ?? "",
-          availability: profile?.availability ?? defaultAvailability(),
-          availableNow: profile?.availableNow ?? true,
         }}
       />
+
+      {/* Направления (слайс GF) — ниже профиля: сперва «я на платформе», потом
+          «вот что я делаю». Список и карточка те же, что видит покупатель. */}
+      <div className="mt-4">
+        <ServicesManager
+          locale={locale}
+          services={services}
+          profileEnabled={profile?.enabled ?? false}
+        />
+      </div>
     </CabinetSectionShell>
   );
 }

@@ -52,6 +52,7 @@ let sessionToken = "";
 let proThreadId = "";
 let proUserId = "";
 let publicUsername = "";
+let serviceId = "";
 
 test.beforeAll(async () => {
   const suffix = randomBytes(4).toString("hex");
@@ -596,6 +597,48 @@ test.beforeAll(async () => {
     },
   });
 
+  // Профиль специалиста с направлением (слайс GF): пустой список мерить
+  // бессмысленно (находка CC), а самая плотная сетка кабинета — форма
+  // направления: плитки профессий, зона и неделя семь на три.
+  await prisma.specialistProfile.create({
+    data: {
+      userId,
+      enabled: true,
+      headline: "Электрика, освещение и щиты",
+      timezone: "Europe/Prague",
+      skills: [],
+      radiusKm: 5,
+    },
+  });
+  const service = await prisma.specialistService.create({
+    data: {
+      userId,
+      skill: "electrician",
+      title: "Электрика в квартире и срочные-вызовы-непрерывным-словом-подлиннее",
+      about: "Щиты, розетки, освещение, умный дом. Приезжаю со своим инструментом.",
+      priceText: "от 45 EUR, выезд 15 EUR",
+      onsite: true,
+      zoneLat: 50.0874,
+      zoneLon: 14.4213,
+      zoneLabel: "Староместская площадь и непрерывное-слово-подлиннее-для-переноса",
+      radiusKm: 8,
+      availability: {
+        mon: [false, true, true],
+        tue: [false, true, true],
+        wed: [false, true, true],
+        thu: [false, true, true],
+        fri: [false, true, true],
+        sat: [false, false, false],
+        sun: [false, false, false],
+      } as never,
+      status: "ACTIVE",
+      asSelf: true,
+      companyIds: [],
+    },
+    select: { id: true },
+  });
+  serviceId = service.id;
+
   // Разговор с вложениями (слайс FP): пустую нитку мерить бессмысленно (находка CC),
   // а самое плотное место там — строка документа с длинным именем рядом с размером и
   // блок точки на карте.
@@ -684,6 +727,9 @@ test("экраны кабинета предприятия не ездят по 
     // Профиль специалиста (слайс DB): плитки профессий, редактор графика семь на
     // три и список часовых поясов — самая плотная сетка личного кабинета.
     "/ru/cabinet/specialist",
+    // Форма направления услуг (слайс GF): плитки профессий, поле зоны с картой,
+    // неделя семь на три и выбор «от чьего имени» — самая плотная сетка кабинета.
+    `/ru/cabinet/specialist/services/${serviceId}`,
     "/ru/cabinet/orders",
     "/ru/cabinet/pro-chats",
     `/ru/cabinet/pro-chats/${proThreadId}`,

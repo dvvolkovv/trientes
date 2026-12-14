@@ -9437,15 +9437,10 @@
     "openMap": "Mostrar en el mapa",
     "editMine": "Editar mi perfil de especialista",
     "aboutHeading": "Acerca de",
-    "whereHeading": "Dónde y cuándo",
     "zone": "Zona de desplazamiento",
     "zoneRadius": "{km} km alrededor del centro elegido",
     "zoneWithLabel": "{km} km alrededor de {place}",
-    "now": "Ahora mismo",
     "noHours": "Aún no se han establecido horarios de trabajo.",
-    "zoneNote": "El mapa muestra el centro de la zona de desplazamiento, no una dirección del domicilio.",
-    "priceHeading": "Precio",
-    "priceNote": "El importe exacto se acuerda en el lugar antes de iniciar el trabajo.",
     "ratingHeading": "Valoración y trabajos",
     "ratingSoon": "Aún no hay puntuaciones: la puntuación se otorga después de que se firme el acta de entrega.",
     "duty": {
@@ -9492,6 +9487,8 @@
       "gardening": "Jardinería",
       "it": "Ayuda informática",
       "tutor": "Clases particulares",
+      "music": "Clases de música",
+      "language": "Clases de idiomas",
       "beauty": "Servicios de belleza",
       "other": "Otra cosa"
     },
@@ -9522,11 +9519,29 @@
     "ordersDone": "Órdenes completadas: {done}",
     "classRatingHeading": "Puntuaciones de clase",
     "classRatingVotes": "Puntuaciones de los estudiantes: {votes}",
-    "classRatingNote": "Los estudiantes puntúan al profesor de la clase a la que asistieron. Esta escala es independiente de las puntuaciones de los pedidos de servicios."
+    "classRatingNote": "Los estudiantes puntúan al profesor de la clase a la que asistieron. Esta escala es independiente de las puntuaciones de los pedidos de servicios.",
+    "format": {
+      "onsite": "Voy a tu ubicación",
+      "atPlace": "En mi ubicación",
+      "online": "En línea"
+    },
+    "service": {
+      "paused": "En pausa",
+      "hidden": "Borrador",
+      "format": "Formato",
+      "price": "Precio",
+      "acting": "Quién realiza el trabajo",
+      "asSelf": "Autónomo",
+      "asCompany": "En nombre de {company}",
+      "actingUnset": "Aún no especificado"
+    },
+    "servicesHeading": "Líneas de servicio",
+    "servicesNote": "Cada línea tiene su propio precio, formato, zona, horario y su propio interruptor de «disponible ahora».",
+    "servicesEmpty": "Aún no hay líneas de servicio publicadas"
   },
   "cabinetSpecialist": {
     "title": "Perfil de especialista",
-    "intro": "Una segunda capa de tu cuenta: actívala y los vecinos te verán en el navegador mientras estés libre. Desactívala cualquier día — tus oficios, zona y horario siguen siendo tuyos.",
+    "intro": "Una segunda capa de tu cuenta: actívala, añade una línea de servicio y los vecinos verán esa línea en el navegador mientras estés disponible. Desactívala cualquier día: tus líneas siguen siendo tuyas.",
     "save": "Guardar",
     "saved": "Guardado",
     "switch": {
@@ -9535,23 +9550,14 @@
       "offText": "Desactivado: no estás en el mapa y las solicitudes no te llegan.",
       "turnOn": "Activar el perfil de especialista",
       "turnOff": "Desactivar el perfil",
-      "free": "Disponible ahora",
-      "busy": "Ocupado",
       "preview": "Ver tu ficha pública"
-    },
-    "skills": {
-      "heading": "Oficios",
-      "hint": "Hasta {max} — elige lo que realmente haces."
     },
     "about": {
       "heading": "Sobre ti",
       "headline": "Una línea",
       "headlinePlaceholder": "Fontanería y pequeñas reparaciones, visitas el mismo día",
       "text": "Descripción",
-      "textPlaceholder": "Qué haces, qué herramientas llevas, cómo trabajas.",
-      "price": "Precio",
-      "pricePlaceholder": "desde 45 EUR, desplazamiento 15 EUR",
-      "priceHint": "Una línea libre, no una cifra: el importe exacto se acuerda en el lugar. Los pedidos y el pago aún no están abiertos."
+      "textPlaceholder": "Qué haces, qué herramientas llevas, cómo trabajas."
     },
     "zone": {
       "heading": "Área de servicio",
@@ -9573,11 +9579,9 @@
       "heading": "Horario",
       "on": "sí",
       "timezone": "Zona horaria",
-      "timezoneEmpty": "Sin seleccionar",
-      "hint": "Tres partes del día en lugar de horas exactas: un profesional en ruta reserva mañanas y tardes, no cuartos de hora."
+      "timezoneEmpty": "Sin seleccionar"
     },
     "err": {
-      "too_many_skills": "Hasta cinco oficios: más suena a «Lo arreglo todo», es decir, a nada.",
       "headline_too_long": "La línea de una frase es demasiado larga.",
       "about_too_long": "La descripción es demasiado larga.",
       "price_too_long": "La línea de precio es demasiado larga.",
@@ -9587,11 +9591,18 @@
       "zone_invalid": "Coloca el pin en el mapa: ese es el centro de tu zona de desplazamiento.",
       "radius_invalid": "El radio de desplazamiento es de 1 a 25 km.",
       "timezone_unknown": "Elige una zona horaria de la lista.",
-      "skills_required": "Elige al menos un oficio.",
       "zone_required": "Coloca el pin en el mapa: sin una zona de desplazamiento no hay nada que mostrar.",
       "timezone_required": "Elige tu zona horaria: sin ella no se puede determinar «disponible ahora».",
       "hours_empty": "Marca al menos una parte del día en el horario.",
-      "unauth": "Vuelve a iniciar sesión."
+      "unauth": "Vuelve a iniciar sesión.",
+      "skill_invalid": "Elige un oficio de la lista.",
+      "title_required": "Ponle un título a la línea: es lo primero que la gente lee.",
+      "title_too_long": "El título es demasiado largo.",
+      "format_required": "Elige al menos un formato: desplazamiento, en tu ubicación o en línea.",
+      "acting_required": "Elige quién hace el trabajo: tú como autónomo o una empresa.",
+      "company_not_allowed": "Esa empresa no te ha autorizado a trabajar en su nombre.",
+      "too_many": "Ya tienes el número máximo de líneas de servicio.",
+      "not_found": "No hemos podido encontrar esa línea de servicio"
     },
     "marks": {
       "title": "Tu tarjeta dice que trabajas en nombre de:",
@@ -9601,6 +9612,51 @@
       "title": "Tus puntuaciones de clase",
       "votes": "Puntuaciones de los estudiantes: {votes}",
       "hint": "Los estudiantes que asistieron a tu clase te puntúan como parte de su reseña de la clase. La puntuación aparece en tu ficha pública."
+    },
+    "timezone": {
+      "heading": "Zona horaria",
+      "hint": "Una zona para toda la cuenta: «disponible ahora» en cada línea de servicio se calcula en ella"
+    },
+    "services": {
+      "heading": "Líneas de servicio",
+      "hint": "Una línea es una cosa que haces: clases de guitarra, electricidad, limpieza. Cada una tiene su propio precio, formato, zona, horario e interruptor de «disponible ahora».",
+      "profileOff": "Tu perfil de especialista está desactivado, así que ninguna de las líneas es visible — actívalo arriba",
+      "add": "Añadir línea de servicio",
+      "limit": "Hasta {max} líneas",
+      "empty": "Aún no hay líneas. Añade la primera — hasta entonces nadie te ve en el mapa",
+      "edit": "Editar",
+      "publish": "Publicar",
+      "pause": "Pausar",
+      "hide": "Ocultar",
+      "free": "Disponible ahora",
+      "busy": "Ocupado",
+      "delete": "Eliminar",
+      "deleteConfirm": "Toca de nuevo para eliminar"
+    },
+    "service": {
+      "newTitle": "Nueva línea de servicio",
+      "editTitle": "Línea de servicio",
+      "intro": "Una línea es una cosa que haces. Complétala parte por parte; para publicar se pedirá el resto",
+      "skillHeading": "Oficio",
+      "skillHint": "Un oficio por línea: electricidad y clases particulares son dos líneas, no una",
+      "aboutHeading": "Texto",
+      "title": "Título",
+      "titlePlaceholder": "Clases de guitarra para principiantes",
+      "about": "Descripción",
+      "aboutPlaceholder": "Qué haces exactamente, qué aportas, cómo se desarrolla",
+      "price": "Precio",
+      "pricePlaceholder": "desde 25 EUR por clase",
+      "priceHint": "Una línea libre, no un número: el importe exacto se acuerda con el cliente",
+      "formatHeading": "Formato",
+      "formatHint": "Al menos uno: sin él nadie puede saber cómo se realiza el trabajo",
+      "hoursHint": "El horario pertenece a esta línea: guitarra el fin de semana, electricidad entre semana por la tarde",
+      "actingHeading": "Trabajando como",
+      "actingHint": "Una empresa aparece aquí solo si ha activado «puede aceptar pedidos en nombre de la empresa» para ti.",
+      "actingNoCompanies": "Ninguna empresa te ha permitido aún trabajar en su nombre, así que solo «autónomo» está disponible",
+      "save": "Guardar como borrador",
+      "saveAndPublish": "Guardar y publicar",
+      "alreadyPublished": "Esta línea está publicada: los cambios se hacen visibles al guardar",
+      "savedDraft": "Guardado"
     }
   },
   "proChats": {
@@ -9677,19 +9733,19 @@
   "proDirectory": {
     "metaTitle": "Especialistas",
     "title": "Encuentra un especialista",
-    "subtitle": "Especialistas que van a tu ubicación: elige un oficio, abre la ficha y escríbeles. Los pedidos con informes de defectos y certificados de aceptación llegarán después — por ahora es una conversación.",
+    "subtitle": "Líneas de servicio de maestros que se desplazan hasta ti: elige un oficio, abre la línea, escríbeles. Los pedidos con informes de defectos y actas de recepción vendrán después — por ahora es una conversación",
     "openMap": "Mostrar en el mapa",
     "becomePro": "Soy especialista — activa mi perfil",
     "skillsHeading": "Oficio",
     "all": "Todos los oficios",
-    "emptyAll": "Aún no hay especialistas",
-    "emptySkill": "Aún no hay nadie en este oficio",
-    "emptyHint": "Activa tu propio perfil y tu pin aparecerá en el mapa para los vecinos",
+    "emptyAll": "Todavía no hay líneas de servicio",
+    "emptySkill": "Todavía no hay líneas en este oficio",
+    "emptyHint": "Añade una línea tuya y tu pin aparecerá en el mapa para los vecinos",
     "showAll": "Mostrar a todos",
     "truncated": "Mostrando los primeros {shown} de {total}.",
     "notesHeading": "Cómo funciona esta lista",
-    "orderNote": "Orden: primero los disponibles ahora mismo, luego por lo reciente de la actualización del perfil",
-    "whereNote": "Dónde trabaja alguien vive en el mapa: un especialista tiene una zona de desplazamiento, no una dirección",
+    "orderNote": "Orden: primero los disponibles ahora mismo, luego por la fecha de actualización de la línea",
+    "whereNote": "Dónde trabaja alguien aparece en el mapa: una línea tiene una zona de desplazamiento, no una dirección",
     "orderSoonNote": "Aún no hay valoraciones — una valoración se otorga después de un certificado de aceptación firmado",
     "mapFilter": "En el mapa: solo {skill}",
     "mapFilterClear": "Mostrar a todos"

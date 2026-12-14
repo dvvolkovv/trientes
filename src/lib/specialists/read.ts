@@ -1,23 +1,19 @@
 /**
- * Чтение профилей специалистов (слайс DB): свой профиль, публичная карточка,
- * специалисты в кадре карты.
+ * Чтение профиля специалиста (слайс DB, перестроен в GF): свой профиль и
+ * публичная карточка человека.
  *
- * Одно место на все три поверхности. Правило видимости при этом живёт чистой
- * функцией (`visibleOnMap`), а условия запроса — её ускорение: сузить выборку
- * базой можно только по тому, что в базе лежит, а «свободен сейчас» считается
- * в поясе специалиста (приём `offerVisible` в BC).
+ * С слайса GF профиль — это человек: слова о себе, пояс, отметки компаний и
+ * общий рейтинг. Всё, что относится к работе (профессия, цена, зона, график,
+ * «свободен сейчас»), читается направлениями — `service-read.ts`, и карту с
+ * каталогом ведут они.
  */
 
 import { prisma } from "@/lib/prisma";
 import { PUBLIC_COMPANY } from "@/lib/company-visibility";
-import { busyOf, readBusyFlags, type BusyFlags } from "@/lib/specialists/busy";
 import { readSpecialistRatings, type SpecialistRating } from "@/lib/orders/stats";
 import { readInstructorRatings } from "@/lib/reviews/instructor";
 import type { ReviewSummary } from "@/lib/reviews/rules";
-import type { Bbox } from "@/lib/crypto-map";
-import { parseAvailability, type Availability } from "@/lib/specialists/availability";
-import { dutyState, visibleOnMap, type DutyState } from "@/lib/specialists/profile";
-import { normalizeSkills, type SpecialistSkill } from "@/lib/specialists/skills";
+
 
 const PROFILE_USER_SELECT = {
   id: true,
@@ -47,17 +43,9 @@ export type SpecialistCompanyMark = { id: string; name: string; logoUrl: string 
 /** Поля, из которых собирается карточка. Один набор на все четыре чтения. */
 export const SPECIALIST_CARD_SELECT = {
   enabled: true,
-  skills: true,
   headline: true,
   about: true,
-  priceText: true,
-  zoneLat: true,
-  zoneLon: true,
-  zoneLabel: true,
-  radiusKm: true,
   timezone: true,
-  availability: true,
-  availableNow: true,
   user: { select: PROFILE_USER_SELECT },
 } as const;
 
@@ -67,19 +55,10 @@ export type SpecialistCard = {
   /** Имя для глаза: имя с фамилией, иначе имя записи, иначе имя входа. */
   displayName: string;
   avatarUrl: string | null;
-  skills: SpecialistSkill[];
   headline: string | null;
   about: string | null;
-  priceText: string | null;
-  zoneLat: number | null;
-  zoneLon: number | null;
-  zoneLabel: string | null;
-  radiusKm: number;
+  /** Пояс человека: по нему считается «свободен сейчас» у каждого направления. */
   timezone: string | null;
-  availability: Availability;
-  duty: DutyState;
-  /** Ручной выключатель как он есть: форме в кабинете нужен он, а не выводимое состояние. */
-  availableNow: boolean;
   enabled: boolean;
   /** С какого месяца человек на платформе: в карточке это единственное «сколько лет». */
   since: Date;
@@ -89,6 +68,11 @@ export type SpecialistCard = {
    * Рейтинг и число выполненных заказов (слайс DE). `null` — оценок ещё нет, и
    * карточка говорит это словами: «0,0 ★» объявляло бы измерение, которого не
    * было (прецедент `levelFor(null)` в BD).
+   *
+   * Рейтинг общий по человеку, а не по направлению: заказ (DE) оси направления
+   * не знает, и приписать закрытым заказам направление задним числом значило бы
+   * придумать факт. Ось заводится вместе с вызовом с карточки направления —
+   * следующий слайс; ТЗ просит общий рейтинг рядом с ником дословно.
    */
   rating: SpecialistRating | null;
   /**
@@ -102,17 +86,9 @@ export type SpecialistCard = {
 
 export type SpecialistProfileRow = {
   enabled: boolean;
-  skills: string[];
   headline: string | null;
   about: string | null;
-  priceText: string | null;
-  zoneLat: number | null;
-  zoneLon: number | null;
-  zoneLabel: string | null;
-  radiusKm: number;
   timezone: string | null;
-  availability: unknown;
-  availableNow: boolean;
   user: {
     id: string;
     username: string | null;
@@ -142,29 +118,17 @@ export function specialistDisplayName(u: {
  */
 export function buildSpecialistCard(
   row: SpecialistProfileRow,
-  now: Date,
-  busy: BusyFlags = { internal: false, order: false },
   rating: SpecialistRating | null = null,
   classRating: ReviewSummary | null = null,
 ): SpecialistCard {
-  const availability = parseAvailability(row.availability);
   return {
     userId: row.user.id,
     username: row.user.username ?? "",
     displayName: specialistDisplayName(row.user),
     avatarUrl: row.user.image,
-    skills: normalizeSkills(row.skills),
     headline: row.headline,
     about: row.about,
-    priceText: row.priceText,
-    zoneLat: row.zoneLat,
-    zoneLon: row.zoneLon,
-    zoneLabel: row.zoneLabel,
-    radiusKm: row.radiusKm,
     timezone: row.timezone,
-    availability,
-    duty: dutyState({ ...row, availability, busyInternal: busy.internal, busyOrder: busy.order }, now),
-    availableNow: row.availableNow,
     enabled: row.enabled,
     since: row.user.createdAt,
     companies: (row.user.companyMemberships ?? []).map((m) => ({
@@ -182,7 +146,7 @@ export function buildSpecialistCard(
  * страница ответит 404: человек убрал себя из публичного, и показывать его
  * «просто без булавки» значило бы не послушать выключатель.
  */
-export async function readSpecialistCard(username: string, now = new Date()): Promise<SpecialistCard | null> {
+export async function readSpecialistCard(username: string): Promise<SpecialistCard | null> {
   const key = username.trim().toLowerCase();
   if (!key) return null;
   const row = await prisma.specialistProfile.findFirst({
@@ -190,100 +154,27 @@ export async function readSpecialistCard(username: string, now = new Date()): Pr
     select: SPECIALIST_CARD_SELECT,
   });
   if (!row || !row.user.username) return null;
-  const [busy, ratings, classRatings] = await Promise.all([
-    readBusyFlags([row.user.id]),
+  const [ratings, classRatings] = await Promise.all([
     readSpecialistRatings([row.user.id]),
     readInstructorRatings([row.user.id]),
   ]);
   return buildSpecialistCard(
     row,
-    now,
-    busyOf(busy, row.user.id),
     ratings.get(row.user.id) ?? null,
     classRatings.get(row.user.id) ?? null,
   );
 }
 
 /** Свой профиль в кабинете — он читается и выключенным, и незаполненным. */
-export async function readOwnProfile(userId: string, now = new Date()): Promise<SpecialistCard | null> {
+export async function readOwnProfile(userId: string): Promise<SpecialistCard | null> {
   const row = await prisma.specialistProfile.findUnique({
     where: { userId },
     select: SPECIALIST_CARD_SELECT,
   });
   if (!row) return null;
-  const [busy, ratings, classRatings] = await Promise.all([
-    readBusyFlags([userId]),
+  const [ratings, classRatings] = await Promise.all([
     readSpecialistRatings([userId]),
     readInstructorRatings([userId]),
   ]);
-  return buildSpecialistCard(
-    row,
-    now,
-    busyOf(busy, userId),
-    ratings.get(userId) ?? null,
-    classRatings.get(userId) ?? null,
-  );
-}
-
-/** Сколько специалистов разом отдаёт кадр карты: столько булавок человек и разберёт. */
-export const MAP_SPECIALIST_LIMIT = 60;
-
-/**
- * Специалисты в кадре. Центр зоны выезда, а не дом (решение слайса): булавка
- * говорит «отсюда выезжаю». Отбор по кадру делает база, «свободен сейчас» —
- * чистое правило в поясе самого специалиста.
- */
-export async function readSpecialistsInBbox(
-  bbox: Bbox,
-  now = new Date(),
-  skill: SpecialistSkill | null = null,
-): Promise<SpecialistCard[]> {
-  const rows = await prisma.specialistProfile.findMany({
-    where: {
-      enabled: true,
-      availableNow: true,
-      // Отбор по профессии (слайс DC): каталог ведёт на карту тем же отбором,
-      // и фид обязан понимать его сам — иначе «показать сантехников на карте»
-      // отдавало бы всех, а строка над картой обещала бы отбор, которого нет.
-      ...(skill ? { skills: { has: skill } } : {}),
-      zoneLat: { gte: bbox.minLat, lte: bbox.maxLat },
-      zoneLon: { gte: bbox.minLon, lte: bbox.maxLon },
-      user: { username: { not: null } },
-    },
-    select: SPECIALIST_CARD_SELECT,
-    take: MAP_SPECIALIST_LIMIT,
-    orderBy: { updatedAt: "desc" },
-  });
-  const ids = rows.map((r) => r.user.id);
-  const [busy, ratings, classRatings] = await Promise.all([
-    readBusyFlags(ids),
-    readSpecialistRatings(ids),
-    readInstructorRatings(ids),
-  ]);
-  return rows
-    .filter((row) => {
-      const flags = busyOf(busy, row.user.id);
-      return visibleOnMap(
-        {
-          enabled: row.enabled,
-          zoneLat: row.zoneLat,
-          zoneLon: row.zoneLon,
-          availableNow: row.availableNow,
-          timezone: row.timezone,
-          availability: parseAvailability(row.availability),
-          busyInternal: flags.internal,
-          busyOrder: flags.order,
-        },
-        now,
-      );
-    })
-    .map((row) =>
-      buildSpecialistCard(
-        row,
-        now,
-        busyOf(busy, row.user.id),
-        ratings.get(row.user.id) ?? null,
-        classRatings.get(row.user.id) ?? null,
-      ),
-    );
+  return buildSpecialistCard(row, ratings.get(userId) ?? null, classRatings.get(userId) ?? null);
 }

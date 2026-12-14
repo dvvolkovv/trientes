@@ -49,7 +49,13 @@ export default async function CompanyDossierPage({
       lastName: true,
       name: true,
       image: true,
-      specialistProfile: { select: { enabled: true, skills: true, headline: true } },
+      specialistProfile: { select: { enabled: true, headline: true } },
+      // Профессии — его направлений (слайс GF). Пауза считается: кадровику важно
+      // «чем он занимается», а не «берёт ли заказы прямо сейчас».
+      specialistServices: {
+        where: { status: { in: ["ACTIVE", "PAUSED"] } },
+        select: { skill: true },
+      },
     },
   });
   if (!person || !person.username) notFound();

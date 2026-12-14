@@ -4427,7 +4427,7 @@
       },
       "reminder": {
         "subject": "Hatırlatma: {when} tarihinde {name}",
-        "body": "{company} · “{name}”\n{when}\n{place}",
+        "body": "{company} · \"{name}\"\n{when}\n{place}",
         "link": "Yayın bağlantısı: {url}",
         "linkSoon": "Yayın bağlantısı, başlangıçtan {min} dk önce panelinizde görünür."
       },
@@ -9437,15 +9437,10 @@
     "openMap": "Haritada göster",
     "editMine": "Uzman profilimi düzenle",
     "aboutHeading": "Hakkında",
-    "whereHeading": "Nerede ve ne zaman",
     "zone": "Hizmet bölgesi",
     "zoneRadius": "Seçilen merkezin çevresinde {km} km",
     "zoneWithLabel": "{place} çevresinde {km} km",
-    "now": "Şu anda",
     "noHours": "Çalışma saatleri henüz ayarlanmadı.",
-    "zoneNote": "Harita, ev adresini değil, hizmet bölgesinin merkezini gösterir.",
-    "priceHeading": "Fiyat",
-    "priceNote": "Kesin tutar, işe başlamadan önce yerinde kararlaştırılır.",
     "ratingHeading": "Değerlendirme ve işler",
     "ratingSoon": "Henüz puan yok: puan, devir tutanağı imzalandıktan sonra verilir.",
     "duty": {
@@ -9492,6 +9487,8 @@
       "gardening": "Bahçe işleri",
       "it": "Bilgisayar yardımı",
       "tutor": "Özel ders",
+      "music": "Müzik dersleri",
+      "language": "Dil dersleri",
       "beauty": "Güzellik hizmetleri",
       "other": "Başka bir şey"
     },
@@ -9522,11 +9519,29 @@
     "ordersDone": "Tamamlanan siparişler: {done}",
     "classRatingHeading": "Sınıf puanları",
     "classRatingVotes": "Öğrencilerden puanlar: {votes}",
-    "classRatingNote": "Katıldıkları dersin öğretmenine öğrenciler puan verir. Bu ölçek, hizmet siparişi puanlarından ayrıdır."
+    "classRatingNote": "Katıldıkları dersin öğretmenine öğrenciler puan verir. Bu ölçek, hizmet siparişi puanlarından ayrıdır.",
+    "format": {
+      "onsite": "Size gelirim",
+      "atPlace": "Bende",
+      "online": "Çevrimiçi"
+    },
+    "service": {
+      "paused": "Duraklatıldı",
+      "hidden": "Taslak",
+      "format": "Biçim",
+      "price": "Fiyat",
+      "acting": "Çalışma şekli",
+      "asSelf": "Serbest çalışan",
+      "asCompany": "{company} adına",
+      "actingUnset": "Henüz ayarlanmadı"
+    },
+    "servicesHeading": "Hizmet satırları",
+    "servicesNote": "Her satırın kendi fiyatı, formatı, bölgesi, programı ve kendi «şimdi uygun» anahtarı vardır",
+    "servicesEmpty": "Henüz yayımlanmış hizmet satırı yok"
   },
   "cabinetSpecialist": {
     "title": "Uzman profili",
-    "intro": "Hesabınızın ikinci katmanı: Açtığınızda, müsaitken komşular sizi navigatörde görür. İstediğiniz gün kapatın — meslekleriniz, bölgeniz ve programınız sizde kalır.",
+    "intro": "Hesabınızın ikinci katmanı: açın, bir hizmet satırı ekleyin ve komşular siz müsaitken bu satırı gezgide görsün. İstediğiniz gün kapatın — satırlarınız sizde kalır.",
     "save": "Kaydet",
     "saved": "Kaydedildi",
     "switch": {
@@ -9535,23 +9550,14 @@
       "offText": "Kapalı: haritada yoksunuz ve istekler size ulaşmaz.",
       "turnOn": "Uzman profilini aç",
       "turnOff": "Profili kapat",
-      "free": "Şu anda müsait",
-      "busy": "Meşgul",
       "preview": "Herkese açık kartınızı görün"
-    },
-    "skills": {
-      "heading": "Meslekler",
-      "hint": "En fazla {max} — gerçekten yaptıklarınızı seçin."
     },
     "about": {
       "heading": "Hakkınızda",
       "headline": "Tek satır",
       "headlinePlaceholder": "Sıhhi tesisat ve küçük onarımlar, aynı gün ziyaret",
       "text": "Açıklama",
-      "textPlaceholder": "Ne yaptığınız, hangi araçları getirdiğiniz, nasıl çalıştığınız.",
-      "price": "Fiyat",
-      "pricePlaceholder": "45 EUR'dan itibaren, çağrı ücreti 15 EUR",
-      "priceHint": "Serbest bir satırdır, sayı değil: net tutar sahada kararlaştırılır. Sipariş ve ödeme henüz açık değil."
+      "textPlaceholder": "Ne yaptığınız, hangi araçları getirdiğiniz, nasıl çalıştığınız."
     },
     "zone": {
       "heading": "Hizmet alanı",
@@ -9573,11 +9579,9 @@
       "heading": "Program",
       "on": "evet",
       "timezone": "Saat dilimi",
-      "timezoneEmpty": "Seçilmedi",
-      "hint": "Günün belirli saatleri yerine üç bölüm: yolda olan usta çeyrek saatleri değil, sabahları ve akşamları tutar."
+      "timezoneEmpty": "Seçilmedi"
     },
     "err": {
-      "too_many_skills": "En fazla beş iş: daha fazlası «Her şeyi yaparım», yani hiçbir şey, diye anlaşılır.",
       "headline_too_long": "Tek satırlık ifade çok uzun.",
       "about_too_long": "Açıklama çok uzun.",
       "price_too_long": "Fiyat satırı çok uzun.",
@@ -9587,11 +9591,18 @@
       "zone_invalid": "Haritaya işaretçiyi koyun: bu, çalışma alanınızın merkezidir.",
       "radius_invalid": "Gezi yarıçapı 1–25 km'dir.",
       "timezone_unknown": "Listeden bir saat dilimi seçin.",
-      "skills_required": "En az bir iş seçin.",
       "zone_required": "Haritaya işaretçiyi koyun: çalışma alanı olmadan gösterilecek bir şey yok.",
       "timezone_required": "Saat diliminizi seçin: olmadan «şimdi müsait» hesaplanamaz.",
       "hours_empty": "Programda günün en az bir bölümünü işaretleyin.",
-      "unauth": "Yeniden oturum açın."
+      "unauth": "Yeniden oturum açın.",
+      "skill_invalid": "Listeden bir zanaat seçin.",
+      "title_required": "Satıra bir başlık verin: insanlar önce onu okur.",
+      "title_too_long": "Başlık çok uzun.",
+      "format_required": "En az bir format seçin: yolculuk, sizin yerinizde veya çevrimiçi.",
+      "acting_required": "Çalışmayı kimin yaptığını seçin: serbest çalışan olarak siz mi, yoksa bir şirket mi.",
+      "company_not_allowed": "Bu şirket sizin onun adına çalışmanıza izin vermedi.",
+      "too_many": "Zaten azami sayıda hizmet satırınız var.",
+      "not_found": "Bu hizmet satırını bulamadık."
     },
     "marks": {
       "title": "Kartınız, şu şirket adına çalıştığınızı gösteriyor:",
@@ -9601,6 +9612,51 @@
       "title": "Ders puanlarınız",
       "votes": "Öğrencilerden puanlar: {votes}",
       "hint": "Dersinize katılan öğrenciler, ders değerlendirmelerinin bir parçası olarak sizi puanlar. Bu puan, herkese açık kartınızda görünür."
+    },
+    "timezone": {
+      "heading": "Saat dilimi",
+      "hint": "Tüm hesap için tek bir dilim: her hizmet satırındaki «şu anda müsait» buna göre hesaplanır."
+    },
+    "services": {
+      "heading": "Hizmet satırları",
+      "hint": "Bir satır, yaptığınız tek bir iştir: gitar dersleri, elektrik işleri, temizlik. Her birinin kendi fiyatı, formatı, bölgesi, programı ve «şimdi uygun» anahtarı vardır",
+      "profileOff": "Uzman profiliniz kapalı, bu yüzden satırların hiçbiri görünmüyor — yukarıdan açın.",
+      "add": "Hizmet satırı ekle",
+      "limit": "En fazla {max} satır.",
+      "empty": "Henüz satır yok. İlkini ekleyin — o zamana kadar haritada görünmezsiniz.",
+      "edit": "Düzenle",
+      "publish": "Yayınla",
+      "pause": "Duraklat",
+      "hide": "Gizle",
+      "free": "Şu anda müsait",
+      "busy": "Meşgul",
+      "delete": "Sil",
+      "deleteConfirm": "Silmek için tekrar dokunun"
+    },
+    "service": {
+      "newTitle": "Yeni hizmet satırı",
+      "editTitle": "Hizmet satırı",
+      "intro": "Bir satır yaptığınız bir iştir. Bölüm bölüm doldurun; yayınlamak geri kalanını ister.",
+      "skillHeading": "Zanaat",
+      "skillHint": "Her satıra bir zanaat: elektrik ve özel ders iki satırdır, bir değil.",
+      "aboutHeading": "Sözler",
+      "title": "Başlık",
+      "titlePlaceholder": "Yeni başlayanlar için gitar dersleri",
+      "about": "Açıklama",
+      "aboutPlaceholder": "Tam olarak ne yaptığınız, ne sunduğunuz, nasıl ilerlediği.",
+      "price": "Fiyat",
+      "pricePlaceholder": "ders başına 25 EUR'dan itibaren",
+      "priceHint": "Serbest bir satır, sayı değil: kesin tutar müşteriyle birlikte kararlaştırılır.",
+      "formatHeading": "Biçim",
+      "formatHint": "En az bir tane: olmadan işin nasıl yapılacağını kimse anlayamaz.",
+      "hoursHint": "Bu plan bu satıra aittir: hafta sonları gitar, hafta içi akşamları elektrik işleri",
+      "actingHeading": "Çalışma şekli",
+      "actingHint": "Bir şirket burada yalnızca sizin için «şirket adına sipariş alabilir» seçeneğini açtıysa görünür",
+      "actingNoCompanies": "Henüz hiçbir şirket sizin onun adına çalışmanıza izin vermedi, bu yüzden yalnızca «serbest meslek» kullanılabilir",
+      "save": "Taslak olarak kaydet",
+      "saveAndPublish": "Kaydet ve yayımla",
+      "alreadyPublished": "Bu satır yayımlandı: yaptığınız değişiklikler kaydeder etmez yayına girer",
+      "savedDraft": "Kaydedildi"
     }
   },
   "proChats": {
@@ -9677,19 +9733,19 @@
   "proDirectory": {
     "metaTitle": "Ustalar",
     "title": "Bir usta bulun",
-    "subtitle": "Size gelen ustalar: bir meslek seçin, kartı açın, onlara yazın. Kusur raporları ve kabul tutanaklı siparişler sonra gelecek — şimdilik sohbet.",
+    "subtitle": "Size gelen ustaların hizmet satırları: bir zanaat seçin, satırı açın, onlara yazın. Arıza raporlu ve kabul tutanaklı siparişler daha sonra gelir — şimdilik sadece bir sohbet",
     "openMap": "Haritada göster",
     "becomePro": "Ustayım — profilimi aç",
     "skillsHeading": "Meslek",
     "all": "Tüm meslekler",
-    "emptyAll": "Henüz usta yok",
-    "emptySkill": "Bu meslekte henüz kimse yok",
-    "emptyHint": "Kendi profilini aç ve iğnen komşuların haritasında görünsün.",
+    "emptyAll": "Henüz hiç hizmet satırı yok",
+    "emptySkill": "Bu zanaatte henüz satır yok",
+    "emptyHint": "Kendi satırınızı ekleyin, böylece haritada komşular için bir iğneniz olur",
     "showAll": "Herkesi göster",
     "truncated": "Toplam {total} arasından ilk {shown} gösteriliyor.",
     "notesHeading": "Bu liste nasıl çalışır",
-    "orderNote": "Sıralama: önce şu anda müsait olanlar, sonra profilin en son güncellenme tarihine göre.",
-    "whereNote": "Çalışma alanı haritada gösterilir: ustanın bir adresi değil, bir seyahat bölgesi vardır.",
+    "orderNote": "Sıralama: önce şu anda müsait olanlar, ardından satırın en son ne zaman güncellendiğine göre",
+    "whereNote": "Birinin nerede çalıştığı haritada görünür: satırın bir seyahat bölgesi vardır, adresi değil",
     "orderSoonNote": "Henüz puanlama yok — imzalı kabul tutanağından sonra puan verilir.",
     "mapFilter": "Haritada: yalnızca {skill}",
     "mapFilterClear": "Herkesi göster"

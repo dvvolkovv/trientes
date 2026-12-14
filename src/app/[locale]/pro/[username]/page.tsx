@@ -5,14 +5,14 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { readSpecialistCard } from "@/lib/specialists/read";
-import { activeSlots, DAY_KEYS, SLOT_KEYS } from "@/lib/specialists/availability";
+import { readPublicServices } from "@/lib/specialists/service-read";
+import { ServiceCardView } from "@/components/specialist/service-card-view";
 import { CARD_ACTION, CARD_HEADING, CARD_PANEL } from "@/lib/company-card-ui";
 import { ADMIN_COLUMN } from "@/lib/admin-ui";
 import { CardIcon } from "@/components/company-card/icons";
 import { SpecialistWriteButton } from "@/components/specialist/write-button";
 import { CallSpecialistButton } from "@/components/orders/call-button";
 import { activeOrderIdForPair } from "@/lib/orders/stats";
-import { DutyPill } from "@/components/specialist/duty-pill";
 import { DossierRequestButton, type HiringCompany } from "@/components/specialist/dossier-request-button";
 import { readHiringCompanies } from "@/lib/specialists/dossier-read";
 import { intlLocale } from "@/lib/locales";
@@ -40,8 +40,13 @@ export async function generateMetadata({
 }
 
 /**
- * Публичная карточка специалиста (слайс DB) — первая публичная страница живого
- * человека на платформе.
+ * Публичная карточка специалиста (слайс DB, перестроена в GF) — первая публичная
+ * страница живого человека на платформе.
+ *
+ * С слайса GF «где, когда и почём» живёт в направлениях: у человека их 0…N, у
+ * каждого свои цена, формат, зона, график и состояние. Шапка отвечает «кто это»,
+ * направления — «что он делает», и карточка направления здесь та же, что в
+ * каталоге и в навигаторе (ТЗ: один источник данных).
  *
  * Экранов два, но страница одна: «на карте» — это навигатор, и уводить туда
  * тремя кнопками, как у предприятия (CU), незачем — у специалиста нет ни витрины,
@@ -84,10 +89,16 @@ export default async function SpecialistCardPage({
   const hiring = outsider
     ? await readHiringCompanies(viewerId!, card.userId)
     : { visible: false, blocked: false, companies: [] };
-  const week = activeSlots(card.availability);
-  const mapHref = card.zoneLat !== null ? `/${locale}/crypto-map?pro=${card.username}` : null;
+  const services = await readPublicServices(card.userId);
+  // Карта открывается, если у человека есть место, с которого он выезжает, —
+  // а не только когда он свободен прямо сейчас: ссылку сосед сохраняет, и ночью
+  // она не должна исчезать (правило DB «цель отдаётся и занятому»). Ссылки без
+  // единого места нет вовсе: она вела бы на пустое поле (правило CD).
+  const mapHref = services.some((s) => s.onsite && s.zoneLat !== null && s.status === "ACTIVE")
+    ? `/${locale}/crypto-map?pro=${card.username}`
+    : null;
   const initials = (card.displayName || card.username).trim().slice(0, 1).toUpperCase();
-  const dutyLabel = t(`specialist.duty.${card.duty}`);
+  const skills = [...new Set(services.map((s) => s.skill))];
 
   return (
     <main className={`${ADMIN_COLUMN} space-y-4 py-8 md:py-12`}>
@@ -106,8 +117,10 @@ export default async function SpecialistCardPage({
             )}
           </div>
           <div className="min-w-0 flex-1">
+            {/* Профессии — его направлений, а не отдельного набора: набор был
+                вторым автором того же факта и в GF убран. */}
             <div className="num text-[11px] uppercase tracking-[0.18em] text-muted">
-              {card.skills.map((s) => t(`specialist.skill.${s}`)).join(" · ") || t("specialist.noSkills")}
+              {skills.map((s) => t(`specialist.skill.${s}`)).join(" · ") || t("specialist.noSkills")}
             </div>
             <h1 className="mt-0.5 text-[22px] font-bold tracking-[-0.02em] [overflow-wrap:anywhere] sm:text-[26px]">
               {card.displayName || card.username}
@@ -116,7 +129,9 @@ export default async function SpecialistCardPage({
           </div>
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <DutyPill duty={card.duty} />
+          {/* Плашки состояния в шапке нет: «свободен» бывает у одного
+              направления и не бывает у другого, и одна плашка на всё врала бы
+              (правило CV «один факт — одно место»). */}
           <span className="text-[12px] text-muted">
             {t("specialist.since", {
               date: new Intl.DateTimeFormat(intlLocale(locale), { month: "long", year: "numeric" }).format(card.since),
@@ -202,50 +217,18 @@ export default async function SpecialistCardPage({
         </section>
       )}
 
-      {/* Где и когда: зона выезда (а не дом) и график по частям суток. */}
+      {/* Направления услуг (ТЗ § «Направления»): 0…N карточек, у каждой свои
+          цена, формат, зона, график и состояние. Ни одного — говорим это
+          словами: пустое место читалось бы как сбой (правило BN). */}
       <section className={CARD_PANEL}>
-        <div className={CARD_HEADING}>{t("specialist.whereHeading")}</div>
-        <dl className="grid max-w-[460px] gap-x-4 gap-y-2 text-[13.5px] sm:grid-cols-[auto_1fr]">
-          <dt className="text-muted">{t("specialist.zone")}</dt>
-          <dd className="font-semibold">
-            {card.zoneLabel
-              ? t("specialist.zoneWithLabel", { km: card.radiusKm, place: card.zoneLabel })
-              : t("specialist.zoneRadius", { km: card.radiusKm })}
-          </dd>
-          <dt className="text-muted">{t("specialist.now")}</dt>
-          <dd className="font-semibold">{dutyLabel}</dd>
-        </dl>
-        {/* Неделя идёт узкой колонкой: на широком экране день и части суток
-            иначе расходятся по краям полотна и перестают читаться парой. */}
-        {week.length > 0 ? (
-          <div className="mt-3 max-w-[460px] space-y-1">
-            {DAY_KEYS.filter((d) => week.some((r) => r.day === d)).map((day) => {
-              const row = week.find((r) => r.day === day)!;
-              return (
-                <div key={day} className="flex items-baseline justify-between gap-3 text-[13px]">
-                  <span className="text-muted">{t(`specialist.day.${day}`)}</span>
-                  <span className="font-semibold">
-                    {SLOT_KEYS.filter((s) => row.slots.includes(s))
-                      .map((s) => t(`specialist.slot.${s}`))
-                      .join(" · ")}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        ) : (
-          <p className="mt-3 text-[13px] text-muted">{t("specialist.noHours")}</p>
-        )}
-        <p className="mt-3 text-[12px] text-muted">{t("specialist.zoneNote")}</p>
+        <div className={CARD_HEADING}>{t("specialist.servicesHeading")}</div>
+        <p className="text-[13px] text-muted">
+          {services.length === 0 ? t("specialist.servicesEmpty") : t("specialist.servicesNote")}
+        </p>
       </section>
-
-      {card.priceText && (
-        <section className={CARD_PANEL}>
-          <div className={CARD_HEADING}>{t("specialist.priceHeading")}</div>
-          <p className="text-[14px] font-semibold">{card.priceText}</p>
-          <p className="mt-2 text-[12px] text-muted">{t("specialist.priceNote")}</p>
-        </section>
-      )}
+      {services.map((s) => (
+        <ServiceCardView key={s.id} locale={locale} card={s} />
+      ))}
 
       {/* Оценки за занятия (слайс FJ, решение C1): вторая ось отзыва покупателя.
           Своя секция, а не цифра рядом с рейтингом заказов: там шкала 0…100 по

@@ -118,6 +118,21 @@ export const ADMIN_FILTER_TILE =
 export const ADMIN_FILTER_GRID = "grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4";
 
 /**
+ * Переключатель-плитка: «включено» и «выключено» одним видом на весь проект
+ * (слайс GF). Таких пар в кабинете уже полдюжины — формат направления, «от чьего
+ * имени», «свободен / занят», — и собранные руками они расходились по цвету
+ * подложки и по скруглению; именно из таких мелочей складывается разнобой,
+ * о котором просил владелец 13 декабря.
+ *
+ * Нажатый — заливка цветом выделения, отпущенный — рамка волоском: разница
+ * видна и без цвета (у кнопки стоит `aria-pressed`).
+ */
+export const ADMIN_TOGGLE_ON =
+  "flex min-h-12 items-center justify-center rounded-[14px] border border-accent bg-accent/10 px-3 text-center text-[13px] font-semibold transition-colors";
+export const ADMIN_TOGGLE_OFF =
+  "flex min-h-12 items-center justify-center rounded-[14px] border border-hairline bg-card px-3 text-center text-[13px] font-semibold text-muted-strong transition-colors hover:border-accent/60";
+
+/**
  * Плитка выбора уровня доступа в матрице прав (починка 11.12.2026). Ниже плитки
  * фильтра (52 px против 72) по числу: уровней четыре на каждую из двенадцати
  * очередей, то есть сорок восемь плиток на экране, и квадратом это был бы

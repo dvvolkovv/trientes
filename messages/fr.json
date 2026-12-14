@@ -5454,7 +5454,7 @@
       "footer": "Une confirmation est la déclaration de l'expert concernant les données de ce passeport. Trientes vérifie l'identité de l'expert, pas le contenu du rapport"
     },
     "origin": {
-      "heading": "Provenance",
+      "heading": "Origine",
       "manufacturer": "Fabricant : {name}",
       "country": "Pays de fabrication : {country}",
       "materials": "Matières premières",
@@ -6267,7 +6267,7 @@
       "attributes": "Spécifications",
       "media": "Photos et vidéo",
       "documents": "Documents",
-      "origin": "Provenance"
+      "origin": "Origine"
     },
     "members": {
       "heading": "Participants au passeport",
@@ -9437,15 +9437,10 @@
     "openMap": "Afficher sur la carte",
     "editMine": "Modifier mon profil de spécialiste",
     "aboutHeading": "À propos",
-    "whereHeading": "Où et quand",
     "zone": "Zone de déplacement",
     "zoneRadius": "{km} km autour du centre choisi",
     "zoneWithLabel": "{km} km autour de {place}",
-    "now": "En ce moment",
     "noHours": "Aucun horaire de travail défini pour le moment.",
-    "zoneNote": "La carte indique le centre de la zone de déplacement, pas une adresse personnelle.",
-    "priceHeading": "Tarif",
-    "priceNote": "Le montant exact est convenu sur place avant le début des travaux.",
     "ratingHeading": "Évaluation et missions",
     "ratingSoon": "Pas encore de notes : la note est attribuée après la signature de l'acte de remise.",
     "duty": {
@@ -9492,6 +9487,8 @@
       "gardening": "Jardinage",
       "it": "Aide informatique",
       "tutor": "Soutien scolaire",
+      "music": "Cours de musique",
+      "language": "Cours de langue",
       "beauty": "Services de beauté",
       "other": "Autre chose"
     },
@@ -9522,11 +9519,29 @@
     "ordersDone": "Commandes terminées : {done}",
     "classRatingHeading": "Notes de cours",
     "classRatingVotes": "Notes des élèves : {votes}",
-    "classRatingNote": "Les élèves notent l’enseignant du cours auquel ils ont assisté. Cette échelle est distincte des notes des commandes de service."
+    "classRatingNote": "Les élèves notent l’enseignant du cours auquel ils ont assisté. Cette échelle est distincte des notes des commandes de service.",
+    "format": {
+      "onsite": "Je me déplace chez vous",
+      "atPlace": "À mon domicile",
+      "online": "En ligne"
+    },
+    "service": {
+      "paused": "En pause",
+      "hidden": "Brouillon",
+      "format": "Format",
+      "price": "Prix",
+      "acting": "Qui fait le travail",
+      "asSelf": "Indépendant",
+      "asCompany": "Au nom de {company}",
+      "actingUnset": "Pas encore défini"
+    },
+    "servicesHeading": "Lignes de service",
+    "servicesNote": "Chaque ligne a son propre prix, format, zone, horaire et son propre interrupteur «disponible maintenant».",
+    "servicesEmpty": "Aucune ligne de service encore publiée."
   },
   "cabinetSpecialist": {
     "title": "Profil du spécialiste",
-    "intro": "Une seconde couche de votre compte : activez-la et les voisins vous voient sur le navigateur quand vous êtes disponible. Désactivez-la n’importe quel jour — vos métiers, zone et horaires restent les vôtres.",
+    "intro": "Une deuxième couche de votre compte : activez-la, ajoutez une ligne de service, et les voisins voient cette ligne dans le navigateur quand vous êtes disponible. Désactivez-la n’importe quel jour — vos lignes restent les vôtres.",
     "save": "Enregistrer",
     "saved": "Enregistré",
     "switch": {
@@ -9535,23 +9550,14 @@
       "offText": "Désactivé : vous n’apparaissez pas sur la carte et les demandes ne vous parviennent pas",
       "turnOn": "Activer le profil spécialiste",
       "turnOff": "Désactiver le profil",
-      "free": "Disponible maintenant",
-      "busy": "Occupé",
       "preview": "Voir votre fiche publique"
-    },
-    "skills": {
-      "heading": "Métiers",
-      "hint": "Jusqu’à {max} — choisissez ce que vous faites vraiment."
     },
     "about": {
       "heading": "À propos de vous",
       "headline": "Une ligne",
       "headlinePlaceholder": "Plomberie et petites réparations, interventions le jour même",
       "text": "Description",
-      "textPlaceholder": "Ce que vous faites, les outils que vous apportez, votre façon de travailler.",
-      "price": "Prix",
-      "pricePlaceholder": "à partir de 45 EUR, déplacement 15 EUR",
-      "priceHint": "Une ligne libre, pas un chiffre : le montant exact se fixe sur place. Les commandes et le paiement ne sont pas encore ouverts."
+      "textPlaceholder": "Ce que vous faites, les outils que vous apportez, votre façon de travailler."
     },
     "zone": {
       "heading": "Zone d’intervention",
@@ -9573,11 +9579,9 @@
       "heading": "Horaires",
       "on": "oui",
       "timezone": "Fuseau horaire",
-      "timezoneEmpty": "Non choisi",
-      "hint": "Trois parties de la journée au lieu d’horaires précis : un artisan sur la route retient les matinées et les soirées, pas les quarts d’heure."
+      "timezoneEmpty": "Non choisi"
     },
     "err": {
-      "too_many_skills": "Jusqu’à cinq métiers : au-delà, cela sonne comme « je répare tout », donc rien.",
       "headline_too_long": "La ligne unique est trop longue.",
       "about_too_long": "La description est trop longue.",
       "price_too_long": "La ligne de prix est trop longue.",
@@ -9587,11 +9591,18 @@
       "zone_invalid": "Placez l'épingle sur la carte : c'est le centre de votre zone de déplacement.",
       "radius_invalid": "Le rayon de déplacement est de 1 à 25 km.",
       "timezone_unknown": "Choisissez un fuseau horaire dans la liste.",
-      "skills_required": "Choisissez au moins un métier.",
       "zone_required": "Placez l'épingle sur la carte : sans zone de déplacement il n'y a rien à montrer.",
       "timezone_required": "Choisissez votre fuseau horaire : sans lui «disponible maintenant» ne peut pas être calculé.",
       "hours_empty": "Cochez au moins une partie de journée dans le planning.",
-      "unauth": "Reconnectez-vous."
+      "unauth": "Reconnectez-vous.",
+      "skill_invalid": "Choisissez un métier dans la liste.",
+      "title_required": "Donnez un titre à la ligne : c’est ce que les gens lisent en premier.",
+      "title_too_long": "Le titre est trop long.",
+      "format_required": "Choisissez au moins un format : déplacement, à votre domicile ou en ligne.",
+      "acting_required": "Choisissez qui effectue le travail : vous en indépendant, ou une entreprise.",
+      "company_not_allowed": "Cette entreprise ne vous a pas autorisé à travailler en son nom.",
+      "too_many": "Vous avez déjà le nombre maximum de lignes de service.",
+      "not_found": "Nous n’avons pas trouvé cette ligne de service."
     },
     "marks": {
       "title": "Votre carte indique que vous travaillez au nom de :",
@@ -9601,6 +9612,51 @@
       "title": "Vos notes de cours",
       "votes": "Notes des élèves : {votes}",
       "hint": "Les élèves ayant assisté à votre cours vous notent dans leur avis sur le cours. La note apparaît sur votre fiche publique."
+    },
+    "timezone": {
+      "heading": "Fuseau horaire",
+      "hint": "Un seul fuseau pour tout le compte : «disponible maintenant» dans chaque ligne de service est calculé en fonction de celui-ci."
+    },
+    "services": {
+      "heading": "Lignes de service",
+      "hint": "Une ligne correspond à une chose que vous faites : cours de guitare, électricité, ménage. Chacune a son propre prix, format, zone, horaire et interrupteur «disponible maintenant».",
+      "profileOff": "Votre profil de spécialiste est désactivé, donc aucune ligne n’est visible — activez-le ci-dessus.",
+      "add": "Ajouter une ligne de service",
+      "limit": "Jusqu’à {max} lignes.",
+      "empty": "Aucune ligne pour l’instant. Ajoutez la première — jusque-là, personne ne vous voit sur la carte.",
+      "edit": "Modifier",
+      "publish": "Publier",
+      "pause": "Mettre en pause",
+      "hide": "Masquer",
+      "free": "Disponible maintenant",
+      "busy": "Occupé",
+      "delete": "Supprimer",
+      "deleteConfirm": "Touchez encore pour supprimer"
+    },
+    "service": {
+      "newTitle": "Nouvelle ligne de service",
+      "editTitle": "Ligne de service",
+      "intro": "Une ligne est une chose que vous faites. Remplissez-la partie par partie ; la publication demande le reste.",
+      "skillHeading": "Métier",
+      "skillHint": "Un seul métier par ligne : électricité et soutien scolaire font deux lignes, pas une.",
+      "aboutHeading": "Texte",
+      "title": "Titre",
+      "titlePlaceholder": "Cours de guitare pour débutants",
+      "about": "Description",
+      "aboutPlaceholder": "Ce que vous faites exactement, ce que vous apportez, comment ça se passe.",
+      "price": "Prix",
+      "pricePlaceholder": "à partir de 25 EUR par cours",
+      "priceHint": "Une ligne libre, pas un nombre : le montant exact est convenu avec le client.",
+      "formatHeading": "Format",
+      "formatHint": "Au moins un : sinon, personne ne peut savoir comment le travail se déroule.",
+      "hoursHint": "Le planning appartient à cette ligne : guitare le week-end, électricité en soirée en semaine.",
+      "actingHeading": "Fonction",
+      "actingHint": "Une entreprise apparaît ici uniquement si elle a activé «peut accepter des commandes au nom de l’entreprise» pour vous.",
+      "actingNoCompanies": "Aucune entreprise ne vous a encore autorisé à travailler en son nom, donc seul « indépendant » est disponible.",
+      "save": "Enregistrer comme brouillon",
+      "saveAndPublish": "Enregistrer et publier",
+      "alreadyPublished": "Cette ligne est publiée : les modifications sont mises en ligne dès que vous enregistrez.",
+      "savedDraft": "Enregistré"
     }
   },
   "proChats": {
@@ -9677,19 +9733,19 @@
   "proDirectory": {
     "metaTitle": "Spécialistes",
     "title": "Trouver un spécialiste",
-    "subtitle": "Artisans qui se déplacent chez vous : choisissez un métier, ouvrez la fiche, écrivez-leur. Les commandes avec rapports de défauts et procès-verbaux de réception viendront plus tard — pour l’instant, c’est une conversation.",
+    "subtitle": "Lignes de service de prestataires qui se déplacent chez vous : choisissez un métier, ouvrez la ligne, écrivez-leur. Les commandes avec rapports de défauts et procès-verbaux de réception viendront plus tard — pour l’instant, c’est une conversation.",
     "openMap": "Afficher sur la carte",
     "becomePro": "Je suis artisan — activer mon profil",
     "skillsHeading": "Métier",
     "all": "Tous les métiers",
-    "emptyAll": "Pas encore de spécialistes",
-    "emptySkill": "Personne dans ce métier pour l’instant",
-    "emptyHint": "Activez votre propre profil et votre épingle apparaît sur la carte pour les voisins.",
+    "emptyAll": "Aucune ligne de service pour l’instant",
+    "emptySkill": "Aucune ligne dans ce métier pour l’instant",
+    "emptyHint": "Ajoutez votre propre ligne et votre épingle apparaîtra sur la carte pour les voisins.",
     "showAll": "Afficher tout le monde",
     "truncated": "Affichage des {shown} premiers sur {total}.",
     "notesHeading": "Comment fonctionne cette liste",
-    "orderNote": "Ordre : d’abord les disponibles maintenant, puis selon la date de mise à jour du profil.",
-    "whereNote": "Le lieu d’intervention est sur la carte : un spécialiste a une zone de déplacement, pas une adresse.",
+    "orderNote": "Tri des lignes : d’abord disponibles maintenant, puis selon la date de mise à jour la plus récente.",
+    "whereNote": "L’endroit où quelqu’un travaille vit sur la carte : une ligne a une zone de déplacement, pas une adresse.",
     "orderSoonNote": "Il n’y a pas encore de notes — une note est donnée après un procès-verbal de réception signé.",
     "mapFilter": "Sur la carte : uniquement {skill}",
     "mapFilterClear": "Afficher tout le monde"

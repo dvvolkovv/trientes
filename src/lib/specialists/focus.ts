@@ -21,8 +21,18 @@ export async function readSpecialistFocus(
 ): Promise<MapFocus | null> {
   const username = usernameRaw.trim().toLowerCase();
   if (!/^[a-z0-9_]{2,40}$/.test(username)) return null;
-  const row = await prisma.specialistProfile.findFirst({
-    where: { enabled: true, zoneLat: { not: null }, zoneLon: { not: null }, user: { username } },
+  // Место берётся у **направления** (слайс GF): зона переехала туда, и у профиля
+  // она осталась только следом переезда. Если направлений несколько, цель —
+  // первое открытое с выездом: это и есть место, с которого человек выезжает.
+  const row = await prisma.specialistService.findFirst({
+    where: {
+      status: "ACTIVE",
+      onsite: true,
+      zoneLat: { not: null },
+      zoneLon: { not: null },
+      user: { username, specialistProfile: { enabled: true } },
+    },
+    orderBy: { createdAt: "asc" },
     select: {
       zoneLat: true,
       zoneLon: true,
