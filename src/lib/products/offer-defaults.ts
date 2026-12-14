@@ -23,6 +23,7 @@ export function emptyOfferInitial(args: { kind: string; policy?: PolicySettings 
     // Умолчание единицы — из типа позиции: у занятия это место, не штука.
     unit: unitsForKind(args.kind)[0],
     cashbackPercent: num(p.cashbackPercent),
+    referralPercent: "",
     taxPercent: "",
     saleRules: "",
     shareSalesWithOwner: false,

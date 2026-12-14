@@ -2630,7 +2630,8 @@
         "productInvites": "Başkasının pasaportunu doldurmak için davetler",
         "priceRequests": "Pazarlığa açık ve talep üzerine fiyatlar",
         "offers": "İşletmelerin size sundukları",
-        "notifications": "Her şey tek akışta"
+        "notifications": "Her şey tek akışta",
+        "referrals": "Oluşturduğunuz bağlantılar ve bunların sonuçları"
       },
       "ctx": {
         "client": "Müşteriyim",
@@ -4650,6 +4651,10 @@
         "subject": "Bir uzman {company}ye yanıt verdi",
         "body": "Bir uzmanla yapılan konuşmada yeni bir yanıt var"
       }
+    },
+    "referral": {
+      "subject": "Öneriniz bir satın almayla sonuçlandı",
+      "text": "Bağlantınız bir satın alma getirdi: {company} üzerinden {product}\n\nSize vaat edilen: {amount}. Satıcının iade süresi dolduğunda, yaklaşık {date} civarında hazır hale gelir\n\nHenüz hiçbir ödeme yapılmadı: platformun cüzdanı yok. Tüm tavsiyeleriniz panelinizde"
     }
   },
   "captcha": {
@@ -5608,7 +5613,8 @@
       "note": "Sorunuz satıcının gelen kutusuna gider; yanıt «Mağazalara mesajlarınız» bölümüne düşer",
       "button": "Satıcıya soru sor",
       "member": "Bu sizin kendi mağazanız — şirket panelinden yanıt verin"
-    }
+    },
+    "referralBadge": "{who} tarafından önerildi"
   },
   "cabinetProducts": {
     "title": "Ürünler",
@@ -5660,7 +5666,8 @@
       "sizeChart": "Beden tablosu",
       "sizeMeasureLabel": "Ölçü adı",
       "materials": "Hammaddeler",
-      "supplyChain": "Tedarik zinciri"
+      "supplyChain": "Tedarik zinciri",
+      "referralPercent": "Yönlendirme oranı"
     },
     "category": {
       "food": "Gıda",
@@ -5758,7 +5765,8 @@
       "origin_too_many": "Çok fazla menşe satırı.",
       "origin_row_empty": "Malzemenin adını yazın ya da bir aşama seçin — boş bir satır hiçbir şey söylemez.",
       "origin_country_invalid": "Listeden bir ülke seçin.",
-      "supply_stage_invalid": "Listeden bir tedarik zinciri aşaması seçin."
+      "supply_stage_invalid": "Listeden bir tedarik zinciri aşaması seçin.",
+      "referral_invalid": "Yönlendirme oranı 0,1 ile 50 yüzde arasında olmalı veya boş bırakılmalıdır"
     },
     "info": {
       "gtin_free": "Bu barkodla henüz pasaport yok — ilk sizsiniz.",
@@ -7029,7 +7037,12 @@
     "photosHint": "İlk kare kapaktır: katalogda ve paylaşılan bağlantıda yer alır. Birden fazla dosyayı aynı anda seçin; oklar sırayı değiştirir.",
     "photosCover": "kapak",
     "photosLeft": "Sola taşı",
-    "photosRight": "Sağa taşı"
+    "photosRight": "Sağa taşı",
+    "referral": {
+      "heading": "Yönlendirme oranı",
+      "percent": "Yönlendiren için oran, %",
+      "note": "Bu ürünün her satıcısı için varsayılan ayarınız: satıcı kendi oranını belirleyebilir ve en yakın olan kazanır. Boş bırakmak hiçbir taahhüt olmadığı anlamına gelir. Henüz hiçbir ödeme yapılmıyor: platformun cüzdanı yok."
+    }
   },
   "scanner": {
     "open": "Tara",
@@ -7062,6 +7075,8 @@
     "unit": "Başına",
     "cashback": "Nakit iade, %",
     "cashbackNote": "Cashback oranı, alıcıya verdiğiniz taahhüttür. Tahakkuk, platform cüzdanı üzerinden ödeme etkin olduğunda başlar.",
+    "referral": "Yönlendirme oranı, %",
+    "referralNote": "Alıcıyı getiren kişiye vaat ettiğiniz şey — alıcının nakit iadesi değil. Boş bırakırsanız yönlendirme programı olmaz: kartta «Tavsiye et» düğmesi görünmez. Henüz hiçbir ödeme yapılmıyor: platformun cüzdanı yok.",
     "tax": "Vergi oranı, %",
     "taxNote": "Yukarıdaki fiyata bu vergi dahildir; fişte ayrıca gösterilir. Oranı siz belirlersiniz — vergi danışmanlığı vermiyoruz.",
     "taxHint": "Ülkenizdeki yaygın oranlar, {date} tarihinde kontrol edildi",
@@ -7141,7 +7156,8 @@
       "cashback_forbidden": "İşletme politikanız tekliflerde cashback kullanımına izin vermiyor",
       "cashback_out_of_range": "İşletme politikanız farklı bir cashback aralığına izin veriyor — oranı değiştirmeden önce politikayı kontrol edin",
       "stock_visibility_invalid": "Üç stok seçeneğinden birini seçin.",
-      "stock_low_invalid": "«yalnızca birkaç tane kaldı» eşiğini bir sayı olarak girin ya da boş bırakın."
+      "stock_low_invalid": "«yalnızca birkaç tane kaldı» eşiğini bir sayı olarak girin ya da boş bırakın.",
+      "referral_invalid": "Yönlendirme oranı yüzde 0,1 ile 50 arasında olmalıdır."
     },
     "unitsForKind": "Bu türe uygun",
     "unitsAll": "Tüm birimler",
@@ -12018,6 +12034,71 @@
         "clock_same": "Pencerenin başlangıcı ve sonu aynı — bu bir pencere değil.",
         "timezone_required": "Önce saat diliminizi seçin: onsuz sessiz saatlerin bir anlamı olmaz.",
         "limit_invalid": "1 ile 5 arasında bir sayı ya da «sınır yok» seçin."
+      }
+    }
+  },
+  "referrals": {
+    "recommend": "Öner",
+    "creating": "Oluşturuluyor…",
+    "linkReady": "Bağlantınız hazır — size vaat edilen {percent, number}%",
+    "copy": "Bağlantıyı kopyala",
+    "copied": "Kopyalandı",
+    "shareText": "{product} ürününe bir göz at",
+    "qrLabel": "Öneri bağlantısının QR kodu",
+    "linkNote": "Bağlantı 24 saat yaşar ve tek bir kişi için çalışır: onu ilk talep eden. Bu satıcıdan bu ürünü satın alırlarsa, vaadiniz bir kez sayılır. Yeniden önermek için yeni bir bağlantı oluşturun.",
+    "error": {
+      "unauth": "Önce oturum açın: bir bağlantı birine ait olmalı.",
+      "not_found": "Bu bağlantıyı bilmiyoruz.",
+      "no_program": "Bu satıcı bir öneri için hiçbir şey vaat etmiyor — bunun yerine kartı paylaşın.",
+      "too_many": "Bugün çok fazla bağlantı oluşturdunuz. Yarın tekrar deneyin.",
+      "own_company": "Bu sizin kendi dükkânınız: kendi ürününüzü önermek öneri değil, şişirme olurdu.",
+      "link_expired": "Bu bağlantının süresi dolmuş.",
+      "already_taken": "Bu bağlantı zaten biri tarafından talep edilmiş.",
+      "self_referral": "Bu sizin kendi bağlantınız: bir ürünü kendinize öneremezsiniz.",
+      "already_bound": "Bu ürün için hâlihazırda canlı bir öneriniz var — ilki geçerlidir.",
+      "failed": "Yapılamadı."
+    },
+    "landing": {
+      "kicker": "Öneri",
+      "notFound": "Bu bağlantıyı bilmiyoruz",
+      "toCatalog": "Kataloğu aç",
+      "recommends": "{who} tarafından önerildi",
+      "seller": "{company} tarafından satılıyor",
+      "someone": "Trientes üyesi",
+      "signIn": "Bu bağlantıyı talep etmek için oturum açın",
+      "claim": "Talep et ve ürünü aç",
+      "claiming": "Talep ediliyor…",
+      "openProduct": "Ürünü aç",
+      "note": "Bu satıcıdan bu ürünü satın alırsanız, alışverişinizin {percent, number}%’i onu öneren kişiye vaat edilir. Sizden hiçbir şey alınmaz ve henüz hiçbir ödeme yapılmaz: platformun cüzdanı yok.",
+      "state": {
+        "active": "Bu bağlantı canlı.",
+        "claimed": "Bu bağlantı zaten talep edilmiş.",
+        "hold": "Bu bağlantı için bir satın alma zaten sayıldı.",
+        "ready": "Bu bağlantı için bir satın alma zaten sayıldı.",
+        "cancelled": "Bu bağlantının arkasındaki satın alma iptal edildi.",
+        "expired": "Bu bağlantının süresi doldu: 24 saat yaşar."
+      },
+      "yours": "Bu bağlantı size ait — bu satıcıdan yapacağınız alışveriş, onu size öneren kişi için sayılacak"
+    },
+    "mine": {
+      "title": "Önerilerim",
+      "intro": "Yaptığınız her bağlantı ve sonucunda ne olduğu. Bir bağlantı 24 saat yaşar ve bir satın alımı sayar. Satıcının iade süresi bittiğinde — ya da satıcı bir süre belirtmediyse satın alma işleminden {days} gün sonra — vaat hazır hale gelir.",
+      "empty": "Henüz hiçbir şeyi önermediniz. «Öner» düğmesi, satıcının bir oran vaat ettiği ürün kartında.",
+      "seller": "{company} tarafından satılıyor",
+      "reward": "size vaat edilen: {amount}",
+      "rewardPercent": "size vaat edilen: satın alımın %{percent, number}’i",
+      "expires": "{at} tarihine kadar geçerli",
+      "hold": "Yaklaşık {at} tarihinde hazır",
+      "cancelled": "Satın alma iptal edildi, bu yüzden vaat geçersiz.",
+      "claimedBy": "{who} tarafından talep edildi",
+      "note": "Henüz hiçbir ödeme yapılmıyor: platformun cüzdanı yok ve biz de para vaat etmek yerine bunu açıkça söylüyoruz.",
+      "state": {
+        "active": "Birinin bunu talep etmesini bekliyor",
+        "claimed": "Talep edildi, satın alma bekleniyor",
+        "hold": "Satın alındı, iade süresi içinde",
+        "ready": "Ödeme için hazır",
+        "cancelled": "İptal edildi",
+        "expired": "Satın alma olmadan süresi doldu"
       }
     }
   }

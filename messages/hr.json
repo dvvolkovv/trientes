@@ -2630,7 +2630,8 @@
         "productInvites": "Pozivnice za popunjavanje tuđe putovnice",
         "priceRequests": "Cijene po dogovoru i na zahtjev",
         "offers": "Što vam poduzeća nude",
-        "notifications": "Sve u jednom feedu"
+        "notifications": "Sve u jednom feedu",
+        "referrals": "Poveznice koje ste izradili i što je iz njih proizašlo"
       },
       "ctx": {
         "client": "Ja sam korisnik",
@@ -4650,6 +4651,10 @@
         "subject": "Stručnjak je odgovorio za {company}",
         "body": "Postoji novi odgovor u razgovoru sa stručnjakom"
       }
+    },
+    "referral": {
+      "subject": "Vaša preporuka je dovela do kupnje",
+      "text": "Vaša je poveznica dovela do kupnje: {product} na {company}.\n\nObećano vama: {amount}. Bit će spremno oko {date}, kada istekne rok za povrat kod prodavatelja.\n\nJoš ništa nije isplaćeno: platforma nema novčanik. Sve vaše preporuke nalaze se u vašem profilu."
     }
   },
   "captcha": {
@@ -5608,7 +5613,8 @@
       "note": "Vaše pitanje ide u sandučić prodavača; odgovor će se prikazati u vašim „Porukama trgovinama“",
       "button": "Pitati prodavača",
       "member": "Ovo je vaša vlastita trgovina — odgovoriti iz profila tvrtke"
-    }
+    },
+    "referralBadge": "Preporučio {who}"
   },
   "cabinetProducts": {
     "title": "Proizvodi",
@@ -5660,7 +5666,8 @@
       "sizeChart": "Tablica veličina",
       "sizeMeasureLabel": "Naziv mjere",
       "materials": "Sirovine",
-      "supplyChain": "Opskrbni lanac"
+      "supplyChain": "Opskrbni lanac",
+      "referralPercent": "Referral postotak"
     },
     "category": {
       "food": "Hrana",
@@ -5758,7 +5765,8 @@
       "origin_too_many": "Previše redaka o podrijetlu.",
       "origin_row_empty": "Navedite materijal ili odaberite fazu — prazan redak ne govori ništa.",
       "origin_country_invalid": "Odaberite državu s popisa.",
-      "supply_stage_invalid": "Odaberite fazu opskrbnog lanca s popisa."
+      "supply_stage_invalid": "Odaberite fazu opskrbnog lanca s popisa.",
+      "referral_invalid": "Referral postotak mora biti između 0,1 i 50 posto ili prazan"
     },
     "info": {
       "gtin_free": "Još nema putovnice s ovim barkodom — vi ste prvi.",
@@ -7029,7 +7037,12 @@
     "photosHint": "Prva slika je naslovna: prikazuje se u katalogu i na podijeljenoj poveznici. Odaberite više datoteka odjednom; strelice mijenjaju redoslijed.",
     "photosCover": "naslovna",
     "photosLeft": "Pomakni ulijevo",
-    "photosRight": "Pomakni udesno"
+    "photosRight": "Pomakni udesno",
+    "referral": {
+      "heading": "Preporučiteljska stopa",
+      "percent": "Stopa za preporučitelja, %",
+      "note": "Vaša zadana postavka za svakog prodavatelja ove stavke: prodavatelj može odrediti svoju stopu, a pobjeđuje ona koja je bliža. Prazno znači da nema nikakvog obećanja. Još se ništa ne isplaćuje: platforma nema novčanik"
+    }
   },
   "scanner": {
     "open": "Skenirati",
@@ -7062,6 +7075,8 @@
     "unit": "Po",
     "cashback": "Povrat novca, %",
     "cashbackNote": "Stopa cashbacka vaša je obveza prema kupcu. Obračun počinje kada je omogućeno plaćanje putem novčanika platforme.",
+    "referral": "Preporučiteljska stopa, %",
+    "referralNote": "Ono što obećavate osobi koja dovede kupca — ne kupčev cashback. Ostavite prazno i nema preporučiteljskog programa: gumb «Preporuči» neće se pojaviti na kartici. Još se ništa ne isplaćuje: platforma nema novčanik",
     "tax": "Porezna stopa, %",
     "taxNote": "Gornja cijena uključuje ovaj porez; račun ga iskazuje odvojeno. Stopa je vaš izbor — ne pružamo porezne savjete.",
     "taxHint": "Uobičajene stope u vašoj zemlji, provjereno {date}",
@@ -7141,7 +7156,8 @@
       "cashback_forbidden": "Vaša poslovna politika ne dopušta povrat novca na ponude.",
       "cashback_out_of_range": "Vaša poslovna politika dopušta drukčiji raspon povrata novca — provjerite politiku prije promjene stope.",
       "stock_visibility_invalid": "Odaberite jednu od tri opcije zaliha.",
-      "stock_low_invalid": "Unesite prag «preostalo još malo» kao broj ili ostavite prazno."
+      "stock_low_invalid": "Unesite prag «preostalo još malo» kao broj ili ostavite prazno.",
+      "referral_invalid": "Preporučiteljska stopa mora biti između 0,1 i 50 posto"
     },
     "unitsForKind": "Odgovara ovoj vrsti",
     "unitsAll": "Sve jedinice",
@@ -12018,6 +12034,71 @@
         "clock_same": "Početak i kraj razdoblja isti su — to nije razdoblje.",
         "timezone_required": "Najprije odabrati svoju vremensku zonu: bez nje mirni sati ne znače ništa.",
         "limit_invalid": "Odabrati broj između 1 i 5 ili «bez limita»."
+      }
+    }
+  },
+  "referrals": {
+    "recommend": "Preporučiti",
+    "creating": "Stvaranje…",
+    "linkReady": "Vaša poveznica je spremna — {percent, number}% obećano vama",
+    "copy": "Kopirati poveznicu",
+    "copied": "Kopirano",
+    "shareText": "Pogledajte {product}",
+    "qrLabel": "QR kod preporučne poveznice",
+    "linkNote": "Poveznica vrijedi 24 sata i radi za jednu osobu: onu koja je prva iskoristi. Ako ta osoba kupi ovaj artikl od ovog prodavatelja, vaše obećanje se broji jednom. Za novu preporuku izraditi novu poveznicu.",
+    "error": {
+      "unauth": "Prijaviti se najprije: poveznica mora nekome pripadati.",
+      "not_found": "Ne poznajemo ovu poveznicu.",
+      "no_program": "Ovaj prodavatelj ništa ne obećava za preporuku — umjesto toga podijeliti karticu.",
+      "too_many": "Danas ste izradili previše poveznica. Pokušati ponovno sutra.",
+      "own_company": "Ovo je vaša vlastita trgovina: preporučivati vlastiti artikl bilo bi napuhavanje, a ne preporuka.",
+      "link_expired": "Ova je poveznica istekla.",
+      "already_taken": "Ovu je poveznicu već iskoristio netko drugi.",
+      "self_referral": "Ovo je vaša vlastita poveznica: ne može se preporučiti artikl samome sebi.",
+      "already_bound": "Već imate aktivnu preporuku za ovaj artikl — prva se računa.",
+      "failed": "Nije uspjelo."
+    },
+    "landing": {
+      "kicker": "Preporuka",
+      "notFound": "Ne poznajemo ovu poveznicu",
+      "toCatalog": "Otvoriti katalog",
+      "recommends": "Preporučuje {who}",
+      "seller": "Prodaje {company}",
+      "someone": "član Trientesa",
+      "signIn": "Prijaviti se za preuzimanje ove poveznice",
+      "claim": "Preuzeti je i otvoriti artikl",
+      "claiming": "Preuzimanje…",
+      "openProduct": "Otvoriti artikl",
+      "note": "Ako kupite ovaj artikl od ovog prodavatelja, {percent, number}% vaše kupnje obećano je osobi koja ga je preporučila. Vama se ništa ne oduzima, i ništa još nije isplaćeno: platforma nema novčanik.",
+      "state": {
+        "active": "Ova je poveznica aktivna.",
+        "claimed": "Ova je poveznica već preuzeta.",
+        "hold": "Kupnja je već zabilježena za ovu poveznicu.",
+        "ready": "Kupnja je već zabilježena za ovu poveznicu.",
+        "cancelled": "Kupnja iza ove poveznice je otkazana.",
+        "expired": "Ova je poveznica istekla: vrijedi 24 sata."
+      },
+      "yours": "Ova je poveznica pripisana vama — vaša kupnja od ovog prodavatelja bit će pripisana osobi koja ju je preporučila"
+    },
+    "mine": {
+      "title": "Moje preporuke",
+      "intro": "Svaka poveznica koju ste izradili i što je iz nje proizašlo. Poveznica vrijedi 24 sata i broji jednu kupnju. Obećanje postaje spremno kada istekne prodavateljev rok za povrat — ili {days} dana nakon kupnje, ako prodavatelj nije naveo rok.",
+      "empty": "Još niste ništa preporučili. Gumb «Preporučiti» nalazi se na kartici artikla, gdje prodavatelj obećava stopu.",
+      "seller": "Prodaje {company}",
+      "reward": "obećano vama: {amount}",
+      "rewardPercent": "obećano vama: {percent, number}% kupnje",
+      "expires": "Vrijedi do {at}",
+      "hold": "Spremno oko {at}",
+      "cancelled": "Kupnja je otkazana, pa je i obećanje poništeno",
+      "claimedBy": "Preuzeo {who}",
+      "note": "Još ništa nije isplaćeno: platforma nema novčanik i to jasno kažemo, umjesto da obećavamo novac",
+      "state": {
+        "active": "Čeka da netko preuzme",
+        "claimed": "Preuzeto, čeka kupnju",
+        "hold": "Kupljeno, unutar roka za povrat",
+        "ready": "Spremno za isplatu",
+        "cancelled": "Otkazano",
+        "expired": "Isteklo bez kupnje"
       }
     }
   }

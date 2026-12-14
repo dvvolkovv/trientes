@@ -46,6 +46,9 @@ export const BLOCK_FIELDS: Record<ProductBlock, readonly TrackedField[]> = {
     // Ссылки бренда (ET): куда идти за брендом — утверждение бренда, а не описание.
     "brandWebsite",
     "socials",
+    // Ставка рекомендателю (GI): обещание владельца паспорта тому, кто приведёт
+    // покупателя. Такое же утверждение о вещи, как гарантия, — и доверено тому же.
+    "referralPercent",
   ],
   description: ["description", "usage", "ingredients"],
   // Размерная сетка (FB) — такая же характеристика вещи, как состав и вес: доверена

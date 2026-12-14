@@ -27,6 +27,8 @@ export type OfferInitial = {
   currency: string;
   unit: string;
   cashbackPercent: string;
+  /** Ставка рекомендателю (слайс GI). */
+  referralPercent: string;
   /** Ставка налога, включённого в цену (слайс DR). Пусто — ставки нет. */
   taxPercent: string;
   saleRules: string;
@@ -145,6 +147,7 @@ export function OfferForm({
   const [currency, setCurrency] = useState(initial.currency);
   const [unit, setUnit] = useState(initial.unit);
   const [cashback, setCashback] = useState(initial.cashbackPercent);
+  const [referral, setReferral] = useState(initial.referralPercent);
   const [tax, setTax] = useState(initial.taxPercent);
   const [rules, setRules] = useState(initial.saleRules);
   const [shareSales, setShareSales] = useState(initial.shareSalesWithOwner);
@@ -390,6 +393,21 @@ export function OfferForm({
 
       {/* Ставка — обещание продавца, а не наша выплата: кошелька и эквайринга ещё нет. */}
       <p className="text-[11px] text-muted">{t("cashbackNote")}</p>
+
+      {/* Ставка рекомендателю (слайс GI, ТЗ универсального профиля). Это **не кэшбэк**:
+          кэшбэк обещан тому, кто купил, а эта ставка — тому, кто привёл покупателя.
+          Пусто — программы нет, и кнопки «Рекомендовать» на карточке не будет вовсе. */}
+      <label className="block space-y-1">
+        <span className={label}>{t("referral")}</span>
+        <input
+          value={referral}
+          onChange={(e) => setReferral(e.target.value)}
+          inputMode="decimal"
+          placeholder="—"
+          className={`${field} num`}
+        />
+      </label>
+      <p className="text-[11px] text-muted">{t("referralNote")}</p>
 
       {/* Налог (слайс DR). У неплательщика поля нет вовсе: он его не считает, и
           кнопка-обманка хуже отказа (правило BI). Режим меняется на карточке
@@ -800,6 +818,7 @@ export function OfferForm({
                 currency,
                 unit,
                 cashbackPercent: cashback,
+                referralPercent: referral,
                 taxPercent: tax,
                 onlineUrl: url,
                 saleRules: rules,

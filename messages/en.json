@@ -2630,7 +2630,8 @@
         "productInvites": "Invitations to fill in someone else’s passport",
         "priceRequests": "Negotiable and on-request prices",
         "offers": "What businesses offer you",
-        "notifications": "Everything in one feed"
+        "notifications": "Everything in one feed",
+        "referrals": "Links you created and what came of them"
       },
       "ctx": {
         "client": "I'm a customer",
@@ -4650,6 +4651,10 @@
         "subject": "A specialist replied to {company}",
         "body": "There is a new reply in a conversation with a specialist."
       }
+    },
+    "referral": {
+      "subject": "Your recommendation led to a purchase",
+      "text": "Your link brought a purchase: {product} at {company}.\n\nPromised to you: {amount}. It becomes ready around {date}, when the seller’s return window closes.\n\nNothing is paid out yet: the platform has no wallet. All your recommendations are in your cabinet."
     }
   },
   "captcha": {
@@ -5608,7 +5613,8 @@
       "note": "Your question goes to the seller's inbox; the reply lands in your «Messages to stores».",
       "button": "Ask the seller",
       "member": "This is your own store — answer from the company cabinet."
-    }
+    },
+    "referralBadge": "Recommended by {who}"
   },
   "cabinetProducts": {
     "title": "Products",
@@ -5660,7 +5666,8 @@
       "sizeChart": "Size chart",
       "sizeMeasureLabel": "Measurement name",
       "materials": "Raw materials",
-      "supplyChain": "Supply chain"
+      "supplyChain": "Supply chain",
+      "referralPercent": "Referral rate"
     },
     "category": {
       "food": "Food",
@@ -5758,7 +5765,8 @@
       "origin_too_many": "Too many provenance rows.",
       "origin_row_empty": "Name the material, or pick a stage — an empty row says nothing.",
       "origin_country_invalid": "Pick a country from the list.",
-      "supply_stage_invalid": "Pick a supply chain stage from the list."
+      "supply_stage_invalid": "Pick a supply chain stage from the list.",
+      "referral_invalid": "The referral rate must be between 0.1 and 50 percent, or empty."
     },
     "info": {
       "gtin_free": "No passport with this barcode yet — you are the first.",
@@ -7029,7 +7037,12 @@
     "photosHint": "The first frame is the cover: it stands in the catalogue and in a shared link. Pick several files at once; arrows change the order.",
     "photosCover": "cover",
     "photosLeft": "Move left",
-    "photosRight": "Move right"
+    "photosRight": "Move right",
+    "referral": {
+      "heading": "Referral rate",
+      "percent": "Rate for the recommender, %",
+      "note": "Your default for every seller of this item: a seller may name their own rate, and the closer one wins. Empty means no promise at all. Nothing is paid out yet: the platform has no wallet."
+    }
   },
   "scanner": {
     "open": "Scan",
@@ -7062,6 +7075,8 @@
     "unit": "Per",
     "cashback": "Cashback, %",
     "cashbackNote": "The cashback rate is your promise to the buyer. Accrual starts once payment through the platform wallet is live.",
+    "referral": "Referral rate, %",
+    "referralNote": "What you promise to the person who brings a buyer — not the buyer’s cashback. Leave it empty and there is no referral programme: the «Recommend» button will not appear on the card. Nothing is paid out yet: the platform has no wallet.",
     "tax": "Tax rate, %",
     "taxNote": "The price above includes this tax; the receipt splits it out. The rate is yours to choose — we give no tax advice.",
     "taxHint": "Usual rates in your country, checked {date}",
@@ -7141,7 +7156,8 @@
       "cashback_forbidden": "Your business policy does not allow cashback on offers.",
       "cashback_out_of_range": "Your business policy allows a different cashback range — check the policy before changing the rate.",
       "stock_visibility_invalid": "Pick one of the three stock options.",
-      "stock_low_invalid": "Enter the «only a few left» threshold as a number, or leave it empty."
+      "stock_low_invalid": "Enter the «only a few left» threshold as a number, or leave it empty.",
+      "referral_invalid": "The referral rate must be between 0.1 and 50 percent."
     },
     "unitsForKind": "Fits this type",
     "unitsAll": "All units",
@@ -12018,6 +12034,71 @@
         "clock_same": "The window's start and end are the same — that's not a window.",
         "timezone_required": "Pick your time zone first: without it quiet hours mean nothing.",
         "limit_invalid": "Pick a number between 1 and 5, or «no limit»."
+      }
+    }
+  },
+  "referrals": {
+    "recommend": "Recommend",
+    "creating": "Creating…",
+    "linkReady": "Your link is ready — {percent, number}% promised to you",
+    "copy": "Copy link",
+    "copied": "Copied",
+    "shareText": "Have a look at {product}",
+    "qrLabel": "QR code of the recommendation link",
+    "linkNote": "The link lives 24 hours and works for one person: the first to claim it. If they buy this item from this seller, your promise is counted once. To recommend again, make a new link.",
+    "error": {
+      "unauth": "Sign in first: a link has to belong to someone.",
+      "not_found": "We do not know this link.",
+      "no_program": "This seller promises nothing for a recommendation — share the card instead.",
+      "too_many": "You have made too many links today. Try again tomorrow.",
+      "own_company": "This is your own shop: recommending your own item would be padding, not a recommendation.",
+      "link_expired": "This link has expired.",
+      "already_taken": "This link is already claimed by someone else.",
+      "self_referral": "This is your own link: you cannot recommend an item to yourself.",
+      "already_bound": "You already have a live recommendation for this item — the first one counts.",
+      "failed": "Could not do it."
+    },
+    "landing": {
+      "kicker": "Recommendation",
+      "notFound": "We do not know this link",
+      "toCatalog": "Open the catalogue",
+      "recommends": "Recommended by {who}",
+      "seller": "Sold by {company}",
+      "someone": "a member of Trientes",
+      "signIn": "Sign in to claim this link",
+      "claim": "Claim it and open the item",
+      "claiming": "Claiming…",
+      "openProduct": "Open the item",
+      "note": "If you buy this item from this seller, {percent, number}% of your purchase is promised to the person who recommended it. Nothing is taken from you, and nothing is paid out yet: the platform has no wallet.",
+      "state": {
+        "active": "This link is live.",
+        "claimed": "This link is already claimed.",
+        "hold": "A purchase is already counted for this link.",
+        "ready": "A purchase is already counted for this link.",
+        "cancelled": "The purchase behind this link was cancelled.",
+        "expired": "This link has expired: it lives 24 hours."
+      },
+      "yours": "This link is claimed by you — your purchase from this seller will count for the person who recommended it."
+    },
+    "mine": {
+      "title": "My recommendations",
+      "intro": "Every link you made and what came of it. A link lives 24 hours and counts one purchase. A promise becomes ready when the seller’s return window closes — or {days} days after the purchase, if the seller named no window.",
+      "empty": "You have not recommended anything yet. The «Recommend» button is on the item’s card, where the seller promises a rate.",
+      "seller": "Sold by {company}",
+      "reward": "promised to you: {amount}",
+      "rewardPercent": "promised to you: {percent, number}% of the purchase",
+      "expires": "Live until {at}",
+      "hold": "Ready around {at}",
+      "cancelled": "The purchase was cancelled, so the promise is off.",
+      "claimedBy": "Claimed by {who}",
+      "note": "Nothing is paid out yet: the platform has no wallet, and we say so rather than promise money.",
+      "state": {
+        "active": "Waiting for someone to claim it",
+        "claimed": "Claimed, waiting for the purchase",
+        "hold": "Purchased, within the return window",
+        "ready": "Ready to be paid out",
+        "cancelled": "Cancelled",
+        "expired": "Expired without a purchase"
       }
     }
   }

@@ -472,6 +472,9 @@ export async function readProductBySlug(slug: string) {
       // карточка покупателя, а вариант наследует её от модели (`inheritProduct`).
       warrantyMonths: true,
       warrantyTerms: true,
+      // Ставка рекомендателю (слайс GI): умолчание владельца паспорта, наследуемое
+      // продавцами. Карточка считает действующую вместе со ставкой предложения.
+      referralPercent: true,
       // Таможня (ТЗ WPP 17, слайс EP): код HS и страна происхождения — факты о вещи, и
       // покупатель вправе их видеть.
       hsCode: true,

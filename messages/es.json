@@ -2630,7 +2630,8 @@
         "productInvites": "Invitaciones para completar el pasaporte de otra persona",
         "priceRequests": "Precios negociables y a petición",
         "offers": "Lo que los negocios te ofrecen",
-        "notifications": "Todo en un solo feed"
+        "notifications": "Todo en un solo feed",
+        "referrals": "Enlaces que creaste y qué llegó de ellos"
       },
       "ctx": {
         "client": "Soy cliente",
@@ -4650,6 +4651,10 @@
         "subject": "Un especialista respondió a {company}",
         "body": "Hay una nueva respuesta en una conversación con un especialista"
       }
+    },
+    "referral": {
+      "subject": "Tu recomendación llevó a una compra",
+      "text": "Tu enlace ha traído una compra: {product} en {company}.\n\nLo prometido para ti: {amount}. Estará listo alrededor de {date}, cuando finalice el plazo de devoluciones del vendedor.\n\nAún no se paga nada: la plataforma no tiene monedero. Todas tus recomendaciones están en tu panel"
     }
   },
   "captcha": {
@@ -5608,7 +5613,8 @@
       "note": "Tu pregunta llegará al buzón del vendedor; la respuesta aparecerá en tus «Mensajes a las tiendas».",
       "button": "Preguntar al vendedor",
       "member": "Esta es tu propia tienda: responde desde el panel de la empresa"
-    }
+    },
+    "referralBadge": "Recomendado por {who}"
   },
   "cabinetProducts": {
     "title": "Productos",
@@ -5660,7 +5666,8 @@
       "sizeChart": "Tabla de tallas",
       "sizeMeasureLabel": "Nombre de la medida",
       "materials": "Materias primas",
-      "supplyChain": "Cadena de suministro"
+      "supplyChain": "Cadena de suministro",
+      "referralPercent": "Tasa de referidos"
     },
     "category": {
       "food": "Alimentos",
@@ -5758,7 +5765,8 @@
       "origin_too_many": "Demasiadas filas de procedencia.",
       "origin_row_empty": "Indica el material o elige una etapa — una fila vacía no dice nada.",
       "origin_country_invalid": "Elige un país de la lista.",
-      "supply_stage_invalid": "Elige una etapa de la cadena de suministro de la lista."
+      "supply_stage_invalid": "Elige una etapa de la cadena de suministro de la lista.",
+      "referral_invalid": "La tasa de referidos debe estar entre 0,1 y 50 por ciento, o vacía"
     },
     "info": {
       "gtin_free": "Aún no hay un pasaporte con este código de barras — eres el primero.",
@@ -7029,7 +7037,12 @@
     "photosHint": "La primera imagen es la portada: se muestra en el catálogo y al compartir el enlace. Seleccione varios archivos a la vez; las flechas cambian el orden.",
     "photosCover": "portada",
     "photosLeft": "Mover a la izquierda",
-    "photosRight": "Mover a la derecha"
+    "photosRight": "Mover a la derecha",
+    "referral": {
+      "heading": "Tasa de recomendación",
+      "percent": "Tasa para quien recomienda, %",
+      "note": "Tu valor por defecto para cada vendedor de este artículo: un vendedor puede definir su propia tasa, y gana la más cercana. Vacío significa que no hay ninguna promesa. Aún no se paga nada: la plataforma no tiene monedero"
+    }
   },
   "scanner": {
     "open": "Escanear",
@@ -7062,6 +7075,8 @@
     "unit": "Por",
     "cashback": "Reembolso, %",
     "cashbackNote": "La tasa de cashback es tu promesa al comprador. La acumulación comienza cuando el pago a través del monedero de la plataforma esté activo.",
+    "referral": "Tasa de recomendación, %",
+    "referralNote": "Lo que prometes a la persona que trae un comprador — no el cashback del comprador. Déjalo vacío y no habrá programa de recomendación: el botón «Recomendar» no aparecerá en la tarjeta. Aún no se paga nada: la plataforma no tiene monedero",
     "tax": "Tasa de impuesto, %",
     "taxNote": "El precio anterior incluye este impuesto; el recibo lo desglosa. La tasa la eliges tú — no ofrecemos asesoramiento fiscal.",
     "taxHint": "Tarifas habituales en tu país, verificadas el {date}",
@@ -7141,7 +7156,8 @@
       "cashback_forbidden": "Su política empresarial no permite cashback en las ofertas.",
       "cashback_out_of_range": "Su política empresarial permite un rango de cashback diferente — consulte la política antes de cambiar la tasa.",
       "stock_visibility_invalid": "Elige una de las tres opciones de existencias.",
-      "stock_low_invalid": "Introduce el umbral de «quedan pocas» como un número, o déjalo vacío."
+      "stock_low_invalid": "Introduce el umbral de «quedan pocas» como un número, o déjalo vacío.",
+      "referral_invalid": "La tasa de recomendación debe estar entre 0,1 y 50 por ciento"
     },
     "unitsForKind": "Compatible con este tipo",
     "unitsAll": "Todas las unidades",
@@ -12018,6 +12034,71 @@
         "clock_same": "El inicio y el final de la franja son iguales: eso no es una franja.",
         "timezone_required": "Elige primero tu zona horaria: sin ella las horas de silencio no significan nada.",
         "limit_invalid": "Elige un número entre 1 y 5, o «sin límite»."
+      }
+    }
+  },
+  "referrals": {
+    "recommend": "Recomendar",
+    "creating": "Creando…",
+    "linkReady": "Tu enlace está listo — {percent, number}% prometido para ti",
+    "copy": "Copiar enlace",
+    "copied": "Copiado",
+    "shareText": "Echa un vistazo a {product}",
+    "qrLabel": "Código QR del enlace de recomendación",
+    "linkNote": "El enlace vive 24 horas y funciona para una persona: la primera que lo reclame. Si compra este artículo a este vendedor, tu promesa se cuenta una vez. Para volver a recomendar, crea un enlace nuevo.",
+    "error": {
+      "unauth": "Inicia sesión primero: un enlace tiene que pertenecerle a alguien.",
+      "not_found": "No conocemos este enlace.",
+      "no_program": "Este vendedor no promete nada por una recomendación — comparte la ficha en su lugar.",
+      "too_many": "Has creado demasiados enlaces hoy. Inténtalo de nuevo mañana.",
+      "own_company": "Esta es tu propia tienda: recomendar tu propio artículo sería inflarlo, no una recomendación.",
+      "link_expired": "Este enlace ha caducado.",
+      "already_taken": "Este enlace ya está reclamado por otra persona.",
+      "self_referral": "Este es tu propio enlace: no puedes recomendarte un artículo a ti mismo.",
+      "already_bound": "Ya tienes una recomendación activa para este artículo — la primera es la que cuenta.",
+      "failed": "No se pudo hacer."
+    },
+    "landing": {
+      "kicker": "Recomendación",
+      "notFound": "No conocemos este enlace",
+      "toCatalog": "Abrir el catálogo",
+      "recommends": "Recomendado por {who}",
+      "seller": "Vendido por {company}",
+      "someone": "un miembro de Trientes",
+      "signIn": "Inicia sesión para reclamar este enlace",
+      "claim": "Reclamarlo y abrir el artículo",
+      "claiming": "Reclamando…",
+      "openProduct": "Abrir el artículo",
+      "note": "Si compras este artículo a este vendedor, se promete {percent, number}% de tu compra a la persona que lo recomendó. A ti no se te quita nada, y aún no se paga nada: la plataforma no tiene monedero.",
+      "state": {
+        "active": "Este enlace está activo.",
+        "claimed": "Este enlace ya está reclamado.",
+        "hold": "Ya se ha contado una compra para este enlace.",
+        "ready": "Ya se ha contado una compra para este enlace.",
+        "cancelled": "La compra vinculada a este enlace fue cancelada.",
+        "expired": "Este enlace ha caducado: vive 24 horas."
+      },
+      "yours": "Este enlace está reclamado por ti — tu compra a este vendedor contará para la persona que lo recomendó"
+    },
+    "mine": {
+      "title": "Mis recomendaciones",
+      "intro": "Cada enlace que creaste y qué resultó de él. Un enlace vive 24 horas y cuenta una compra. Una promesa queda lista cuando se cierra la ventana de devolución del vendedor — o {days} días después de la compra, si el vendedor no indicó ventana.",
+      "empty": "Todavía no has recomendado nada. El botón «Recomendar» está en la ficha del artículo, donde el vendedor promete una tasa.",
+      "seller": "Vendido por {company}",
+      "reward": "prometido para ti: {amount}",
+      "rewardPercent": "prometido para ti: {percent, number}% de la compra",
+      "expires": "Válido hasta {at}",
+      "hold": "Listo alrededor de {at}",
+      "cancelled": "La compra fue cancelada, así que la promesa ya no aplica",
+      "claimedBy": "Reclamado por {who}",
+      "note": "Aún no se paga nada: la plataforma no tiene monedero, y lo decimos en lugar de prometer dinero",
+      "state": {
+        "active": "Esperando a que alguien lo reclame",
+        "claimed": "Reclamado, esperando la compra",
+        "hold": "Comprado, dentro del período de devolución",
+        "ready": "Listo para pagar",
+        "cancelled": "Cancelado",
+        "expired": "Venció sin una compra"
       }
     }
   }

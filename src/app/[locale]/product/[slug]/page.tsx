@@ -74,6 +74,12 @@ import { Nearby } from "@/components/product/nearby";
 import { PassportStory } from "@/components/product/passport-story";
 import { ShareButton } from "@/components/share-button";
 import { QrButton } from "@/components/qr-button";
+import { RecommendButton } from "@/components/product/recommend-button";
+import { auth } from "@/auth";
+import { prisma } from "@/lib/prisma";
+import { effectiveReferral } from "@/lib/referrals/rules";
+import { activeClaim } from "@/lib/referrals/store";
+import { visibleProfile, type StoredPersonProfile } from "@/lib/person/profile";
 import { BrandLinks } from "@/components/product/brand-links";
 import { primaryAction } from "@/lib/products/buy-box";
 import { nearbyPlaces } from "@/lib/products/nearby";
@@ -255,6 +261,8 @@ export default async function ProductPage({
   // кнопка «Вернуть» живёт на этой же странице (поймано живым прогоном DQ). Тот же приём,
   // что у снятого мини-объявления в DN.
   const moderator = await hasQueueAccess("products", "VIEW");
+  // Кто смотрит: нужен метке «Рекомендует @ник» и кнопке «Рекомендовать» (слайс GI).
+  const viewerId = ((await auth())?.user as { id?: string } | undefined)?.id ?? null;
   if (product.suspendedAt && !moderator) notFound();
   // Черновик — только своей команде: ей нужно посмотреть страницу покупателя до того, как
   // она подпишет согласие на публикацию (слайс DH).
@@ -416,6 +424,27 @@ export default async function ProductPage({
   });
   const places = nearbyPlaces(offers.offers);
   const shareUrl = `${SITE}/${locale}/product/${product.slug}`;
+
+  // Реферальная рекомендация (слайс GI, ТЗ универсального профиля). Ставку обещает
+  // ведущий продавец, умолчание наследуется от паспорта — ближайшая к продавцу
+  // побеждает (порядок BD). Нет ставки — программы нет, и кнопки не будет вовсе: «без
+  // неё кнопка работает как обычное «Поделиться»» (ТЗ дословно), а она тут и так есть.
+  const referralRate =
+    first && !draft
+      ? effectiveReferral({
+          offer: first.referralPercent,
+          passport: product.referralPercent === null ? null : Number(product.referralPercent),
+        })
+      : null;
+  // Метка «Рекомендует @ник» — у того, за кем закреплена живая ссылка на этот паспорт.
+  const myReferral = viewerId ? await activeClaim(viewerId, product.id) : null;
+  const referrerCard = myReferral
+    ? visibleProfile(
+        (await prisma.personProfile.findUnique({ where: { userId: myReferral.recommender.id } })) as StoredPersonProfile | null,
+        myReferral.recommender,
+        "guest",
+      )
+    : null;
   const termsText = first
     ? [
         t("screen.termsSeller", { name: first.companyName }),
@@ -757,6 +786,21 @@ export default async function ProductPage({
                   panelClassName="col-span-2 bg-card"
                 />
                 <QrButton text={shareUrl} className={CARD_ACTION} panelClassName="col-span-2 bg-card" />
+                {/* «Рекомендовать» (слайс GI) — только когда за кнопкой стоит обещание
+                    продавца: без ставки она была бы вторым словом для «Поделиться»
+                    (ТЗ дословно, правило BI). Вошедшему: ссылку надо за кем-то числить. */}
+                {referralRate && viewerId ? (
+                  <RecommendButton
+                    productId={product.id}
+                    companyId={first!.companyId}
+                    productName={product.name}
+                    percent={referralRate.percent}
+                    origin={SITE}
+                    locale={locale}
+                    className={CARD_ACTION}
+                    panelClassName="col-span-2"
+                  />
+                ) : null}
               </>
             ) : null}
           </div>
@@ -794,6 +838,16 @@ export default async function ProductPage({
           {/* Блоки 3 и 4 (ТЗ 10): цена с кэшбэком и монетами, затем главное действие.
               Описание уехало **под** них: на десктопе блоки 1–5 обязаны быть видны без
               прокрутки, а три абзаца описания их вытесняли. */}
+          {/* «Рекомендует @ник» (ТЗ): метка стоит над ценой — человек пришёл по чужой
+              ссылке, и знать об этом он должен до того, как купит. */}
+          {myReferral && referrerCard ? (
+            <p className="mb-3 rounded-xl border border-accent/40 bg-accent/5 p-3 text-sm">
+              {t("referralBadge", {
+                who: referrerCard.name ?? (referrerCard.username ? `@${referrerCard.username}` : ""),
+              })}
+            </p>
+          ) : null}
+
           <BuyBox
             locale={locale}
             offer={first ? { ...first, productId: product.id } : null}

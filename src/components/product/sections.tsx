@@ -1144,3 +1144,32 @@ export function WarrantySection({ v, set }: Base) {
     </section>
   );
 }
+
+/**
+ * Ставка рекомендателю (слайс GI, ТЗ универсального профиля: «параметры реферального
+ * кешбэка хранятся в паспорте и наследуются карточками продавцов»).
+ *
+ * Умолчание для всех продавцов этой вещи: своя ставка предложения сильнее — ближайшая к
+ * продавцу побеждает (порядок BD). Это **не кэшбэк**: кэшбэк обещан тому, кто купил, а
+ * эта ставка — тому, кто привёл покупателя. Блок `general`: такое же утверждение о вещи,
+ * как гарантия производителя, и доверено тому же.
+ */
+export function ReferralSection({ v, set }: Base) {
+  const t = useTranslations("cabinetProducts");
+  return (
+    <section className="space-y-2">
+      <span className={LABEL}>{t("referral.heading")}</span>
+      <label className="block space-y-1">
+        <span className="block text-[11px] text-muted">{t("referral.percent")}</span>
+        <input
+          value={v.referralPercent}
+          onChange={(e) => set("referralPercent", e.target.value)}
+          inputMode="decimal"
+          placeholder="—"
+          className={`${INPUT} num`}
+        />
+      </label>
+      <p className="text-[11px] leading-snug text-muted">{t("referral.note")}</p>
+    </section>
+  );
+}

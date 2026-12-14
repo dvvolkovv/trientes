@@ -2630,7 +2630,8 @@
         "productInvites": "填写他人护照的邀请",
         "priceRequests": "可协商和按需定价",
         "offers": "商家向你提供的内容",
-        "notifications": "所有内容汇总在一个信息流中"
+        "notifications": "所有内容汇总在一个信息流中",
+        "referrals": "你创建的链接及其带来的结果"
       },
       "ctx": {
         "client": "我是客户",
@@ -4650,6 +4651,10 @@
         "subject": "一位专家已回复 {company}",
         "body": "你与专家的对话中有一条新回复。"
       }
+    },
+    "referral": {
+      "subject": "你的推荐带来了购买",
+      "text": "你的链接带来了一个购买：{company} 的 {product}。\n\n承诺给你的：{amount}。大约在 {date} 左右，当卖家的退货期结束时，它将变为可领取。\n\n现在还不会向你支付任何款项：平台暂时没有钱包。你所有的推荐都在你的个人中心。"
     }
   },
   "captcha": {
@@ -5608,7 +5613,8 @@
       "note": "你的问题会发送到卖家的收件箱；回复会出现在你的「店铺消息」中",
       "button": "询问卖家",
       "member": "这是你自己的店铺——请在公司后台回复"
-    }
+    },
+    "referralBadge": "由 {who} 推荐"
   },
   "cabinetProducts": {
     "title": "产品",
@@ -5660,7 +5666,8 @@
       "sizeChart": "尺码表",
       "sizeMeasureLabel": "测量名称",
       "materials": "原材料",
-      "supplyChain": "供应链"
+      "supplyChain": "供应链",
+      "referralPercent": "推荐佣金比例"
     },
     "category": {
       "food": "食品",
@@ -5758,7 +5765,8 @@
       "origin_too_many": "溯源行过多。",
       "origin_row_empty": "请填写材料名称或选择阶段——空行无法提供信息。",
       "origin_country_invalid": "请从列表中选择国家。",
-      "supply_stage_invalid": "请从列表中选择供应链阶段。"
+      "supply_stage_invalid": "请从列表中选择供应链阶段。",
+      "referral_invalid": "推荐佣金比例必须在 0.1 到 50 之间，或留空。"
     },
     "info": {
       "gtin_free": "该条形码尚无护照——您是第一个。",
@@ -7029,7 +7037,12 @@
     "photosHint": "第一张为主图：将展示在目录和分享链接中。可一次选择多个文件；使用箭头调整顺序。",
     "photosCover": "主图",
     "photosLeft": "向左移动",
-    "photosRight": "向右移动"
+    "photosRight": "向右移动",
+    "referral": {
+      "heading": "推荐佣金比例",
+      "percent": "推荐人佣金比例，％",
+      "note": "你为该商品每位卖家设定的默认比例：卖家可以设置自己的比例，较接近的一方生效。留空表示完全不作任何承诺。目前尚未有任何佣金发放：平台还没有钱包。"
+    }
   },
   "scanner": {
     "open": "扫描",
@@ -7062,6 +7075,8 @@
     "unit": "每",
     "cashback": "返现，%",
     "cashbackNote": "返现比例是您对买家的承诺。通过平台钱包的支付上线后开始计提。",
+    "referral": "推荐佣金比例，％",
+    "referralNote": "这是你承诺给带来买家的那个人的奖励——不是买家的返现。留空则没有推荐计划：卡片上不会出现「推荐」按钮。现在不会支付任何东西：平台没有钱包",
     "tax": "税率，%",
     "taxNote": "上面的价格已包含此税；收据会单独列出。税率由你自行选择——我们不提供税务建议。",
     "taxHint": "你所在国家的常见税率，已于 {date} 核对",
@@ -7141,7 +7156,8 @@
       "cashback_forbidden": "您的业务政策不允许对报价提供返现。",
       "cashback_out_of_range": "您的业务政策规定了不同的返现范围——在更改费率前请检查该政策。",
       "stock_visibility_invalid": "请选择三种库存选项之一。",
-      "stock_low_invalid": "将“仅剩少量”的阈值填写为数字，或留空。"
+      "stock_low_invalid": "将“仅剩少量”的阈值填写为数字，或留空。",
+      "referral_invalid": "推荐比例必须在 0.1 到 50 之间"
     },
     "unitsForKind": "适用于此类型",
     "unitsAll": "所有单位",
@@ -12018,6 +12034,71 @@
         "clock_same": "时段的开始和结束时间相同——这不算是一个时段",
         "timezone_required": "请先选择你的时区：没有时区，安静时段就没有意义",
         "limit_invalid": "请选择 1 到 5 之间的数字，或者选择「无限制」"
+      }
+    }
+  },
+  "referrals": {
+    "recommend": "推荐",
+    "creating": "正在创建…",
+    "linkReady": "你的链接已就绪——承诺给你 {percent, number}%",
+    "copy": "复制链接",
+    "copied": "已复制",
+    "shareText": "看看 {product}",
+    "qrLabel": "推荐链接的二维码",
+    "linkNote": "该链接有效期为 24 小时，只对一个人有效：第一个领取的人。如果 TA 从该卖家购买此商品，你的承诺会被记一次。想再次推荐，请创建新链接",
+    "error": {
+      "unauth": "请先登录：链接必须属于某个人",
+      "not_found": "我们不认识这个链接",
+      "no_program": "此卖家未对推荐作出任何承诺——可以改为转发商品卡片",
+      "too_many": "你今天创建的链接太多了。请明天再试",
+      "own_company": "这是你自己的店铺：推荐自己的商品算灌水，不算推荐",
+      "link_expired": "此链接已过期",
+      "already_taken": "此链接已被他人领取",
+      "self_referral": "这是你自己的链接：你不能把商品推荐给自己",
+      "already_bound": "你已经有该商品的有效推荐了——以第一个为准",
+      "failed": "操作未能完成"
+    },
+    "landing": {
+      "kicker": "推荐",
+      "notFound": "我们不认识这个链接",
+      "toCatalog": "打开目录",
+      "recommends": "{who} 的推荐",
+      "seller": "由 {company} 销售",
+      "someone": "一位 Trientes 用户",
+      "signIn": "登录以领取此链接",
+      "claim": "领取并打开此商品",
+      "claiming": "正在领取…",
+      "openProduct": "打开此商品",
+      "note": "如果你从该卖家购买此商品，你的购买金额中有 {percent, number}% 承诺给向你推荐它的人。不会从你这里扣除任何费用，也还不会有任何付款：平台没有钱包",
+      "state": {
+        "active": "此链接当前有效",
+        "claimed": "此链接已被领取",
+        "hold": "此链接已记上一笔购买",
+        "ready": "此链接已记上一笔购买",
+        "cancelled": "此链接对应的购买已被取消",
+        "expired": "此链接已过期：有效期为 24 小时"
+      },
+      "yours": "此链接已被你认领——你从该卖家处的购买将计入向你推荐此链接的人名下"
+    },
+    "mine": {
+      "title": "我的推荐",
+      "intro": "你创建的每个链接，以及它们的结果。一个链接有效期为 24 小时，并记一笔购买。当卖家的退货期结束时，承诺将变为就绪——如果卖家未注明退货期，则在购买后 {days} 天变为就绪",
+      "empty": "你还没有推荐任何商品。「推荐」按钮在商品卡片上，卖家承诺返佣的地方",
+      "seller": "由 {company} 销售",
+      "reward": "承诺给你：{amount}",
+      "rewardPercent": "承诺给你：购买金额的 {percent, number}%",
+      "expires": "有效至 {at}",
+      "hold": "预计于 {at} 就绪",
+      "cancelled": "该购买已被取消，因此承诺失效",
+      "claimedBy": "由 {who} 领取",
+      "note": "目前不会有任何付款：平台没有钱包，我们会明说这一点，而不是承诺给你钱",
+      "state": {
+        "active": "等待有人领取",
+        "claimed": "已被领取，等待购买发生",
+        "hold": "已购买，仍在退货期内",
+        "ready": "可结算",
+        "cancelled": "已取消",
+        "expired": "在没有购买的情况下过期"
       }
     }
   }

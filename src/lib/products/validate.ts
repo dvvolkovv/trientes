@@ -13,6 +13,7 @@ import { parseGtin } from "@/lib/products/gtin";
 import { cleanRestrictions } from "@/lib/products/restrictions";
 import { MAX_DOCS, MAX_PHOTOS, cleanAttributes, type ProductAttribute } from "@/lib/products/rules";
 import { parseWarranty } from "@/lib/products/warranty";
+import { parseReferralRate } from "@/lib/products/offers-rules";
 import { isCertMark } from "@/lib/country/marks";
 import { safeHttpUrl } from "@/lib/safe-url";
 import { isCountryCode, parseHsCode } from "@/lib/country/profile";
@@ -80,6 +81,9 @@ export type ProductInput = {
   rubricStyleIds?: unknown;
   restrictions?: unknown;
   warrantyMonths?: unknown;
+  /// Ставка рекомендателю (слайс GI): умолчание владельца паспорта, наследуемое
+  /// продавцами. Пусто — обещания нет.
+  referralPercent?: unknown;
   warrantyTerms?: unknown;
   hsCode?: unknown;
   originCountry?: unknown;
@@ -120,6 +124,7 @@ export type ProductData = {
    * карточке стоят обе. Пусто — гарантии не названо; ноль гарантией не является.
    */
   warrantyMonths: number | null;
+  referralPercent: number | null;
   warrantyTerms: string | null;
   /**
    * Таможня (ТЗ WPP 17, слайс EP): шесть знаков HS и страна происхождения. Проверяем
@@ -163,6 +168,7 @@ export type ValidationReason =
   | "rubric_invalid"
   | "too_many_styles"
   | "warranty_invalid"
+  | "referral_invalid"
   | "hs_code_invalid"
   | "origin_invalid"
   | "cert_invalid"
@@ -345,6 +351,11 @@ export function validateProductInput(
   });
   if (!warranty.ok) return { ok: false, reason: "warranty_invalid" };
 
+  // Ставка рекомендателю (слайс GI) — тем же разбором, которым её читает форма
+  // предложения: второй копии правила не заводим.
+  const referral = parseReferralRate(typeof input.referralPercent === "string" ? input.referralPercent : "");
+  if (!referral.ok) return { ok: false, reason: "referral_invalid" };
+
   const hs = parseHsCode(typeof input.hsCode === "string" ? input.hsCode : null);
   if (!hs.ok) return { ok: false, reason: "hs_code_invalid" };
   const originRaw = text(input.originCountry).toUpperCase();
@@ -393,6 +404,7 @@ export function validateProductInput(
       restrictions: cleanRestrictions(input.restrictions),
       warrantyMonths: warranty.value.warrantyMonths,
       warrantyTerms: warranty.value.warrantyTerms,
+      referralPercent: referral.value,
       hsCode: hs.value,
       originCountry: originRaw || null,
       brandWebsite: brandWebsiteRaw || null,
@@ -435,6 +447,8 @@ export const TRACKED_FIELDS = [
   // Ссылки бренда (слайс ET, ТЗ 23.2): утверждение о бренде, блок тот же `general`.
   "brandWebsite",
   "socials",
+  // Ставка рекомендателю (слайс GI): обещание владельца паспорта, блок тот же `general`.
+  "referralPercent",
   // Размерная сетка (слайс FB, ТЗ 17): характеристика вещи, блок `attributes`.
   "sizeChart",
   // Происхождение (слайс FE, ТЗ 5): свой блок `origin` — его правят производитель и

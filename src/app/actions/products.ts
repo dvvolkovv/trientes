@@ -265,6 +265,9 @@ export async function createProduct(
       // забудь её здесь — набранное в мастере при заведении паспорта пропало бы молча.
       warrantyMonths: v.data.warrantyMonths,
       warrantyTerms: v.data.warrantyTerms,
+      // Ставка рекомендателю (слайс GI) — там же, на шаге «Основное»: забудь её здесь, и
+      // набранное в мастере пропало бы молча.
+      referralPercent: v.data.referralPercent,
       hsCode: v.data.hsCode,
       originCountry: v.data.originCountry,
       // Ссылки бренда (слайс ET): их спрашивают на том же шаге, где название, и забудь их

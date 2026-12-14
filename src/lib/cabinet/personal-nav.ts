@@ -75,7 +75,8 @@ export type CabinetCounter =
   | "minis"
   | "priceRequests"
   | "productInvites"
-  | "offers";
+  | "offers"
+  | "referrals";
 
 export const CABINET_TILES: CabinetTileDef[] = [
   // Общий поток (слайс GH, ТЗ универсального профиля): одна лента на все
@@ -164,6 +165,19 @@ export const CABINET_TILES: CabinetTileDef[] = [
     icon: "🎓",
     labelKey: "dossier.title",
     hintKey: "cabinet.hub.hint.dossier",
+  },
+  // Мои рекомендации (слайс GI, ТЗ § «Рекомендации и реферальный кешбэк»): ссылки,
+  // которые человек создал, и их состояние. Группа «Заработок» — это его заработок, а
+  // не покупка; контекст только клиентский: рекомендовать вправе любой человек, роль
+  // специалиста тут ни при чём.
+  {
+    key: "referrals",
+    at: { client: "earn" },
+    path: "referrals",
+    icon: "🎁",
+    labelKey: "referrals.mine.title",
+    hintKey: "cabinet.hub.hint.referrals",
+    counter: "referrals",
   },
   // Мини-паспорта частного лица (слайс DN, ТЗ WPP раздел 20): объявление за 1–2
   // минуты из личного кабинета. Стоит рядом с профилем специалиста: это тоже «что я

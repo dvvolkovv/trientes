@@ -248,5 +248,29 @@ export async function writeSale(input: WriteSaleInput): Promise<WriteSaleResult>
   });
   await emitStockEvents({ companyId, actorUserId, applied, movement: "ISSUE" });
 
+  // Рекомендация, приведшая покупателя (слайс GI). Покупатель известен **не всегда**: у
+  // кассы он называет себя сам, привязывая чек, — и тогда рекомендацию засчитывает та же
+  // дверь привязки. Сбой учёта чек не роняет (приём `ensureCase` в AN).
+  if (input.buyerUserId) {
+    try {
+      const { attachReferralPurchase } = await import("@/lib/referrals/attach");
+      await attachReferralPurchase({
+        buyerUserId: input.buyerUserId,
+        companyId,
+        kind: "SALE",
+        purchaseId: created.id,
+        items: sale.lines.map((l) => ({
+          // Сумма строки — то, за что заплатили: количество на цену. Своего поля «итог
+          // строки» у чека нет, и второе число рядом с этими двумя разошлось бы с ними.
+          productId: l.productId,
+          amount: Math.round(l.qty * l.price * 100) / 100,
+          currency: sale.totals.currency,
+        })),
+      });
+    } catch (e) {
+      console.error("referral_attach_on_sale_failed", created.id, e);
+    }
+  }
+
   return { id: created.id, number: created.number, issuedPasses, applied };
 }

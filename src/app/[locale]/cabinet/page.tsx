@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { countPendingCompanyInvites } from "@/lib/cabinet/company-invites";
 import { countMyProductInvites } from "@/lib/products/member-read";
 import { isStaffRole, type ViewerRole } from "@/lib/authz/policy";
+import { countLiveLinks } from "@/lib/referrals/store";
 import { requireCabinetUser } from "@/lib/cabinet/viewer";
 import { readViewerSectionColors } from "@/lib/admin-appearance";
 import { sectionColorHex } from "@/lib/section-colors";
@@ -51,7 +52,7 @@ export default async function CabinetPage({
   const isStaff = isStaffRole(user.role as ViewerRole);
   const userId = user.id;
 
-  const [feedUnread, feedTotal, cases, companies, coins, exchanges, messages, unread, subscriptions, priceAlerts, geoAlerts, receipts, proChats, orders, classes, passes, courses, minis, companyInvites, productInvites, priceRequests, offers, offerUnread] =
+  const [feedUnread, feedTotal, cases, companies, coins, exchanges, messages, unread, subscriptions, priceAlerts, geoAlerts, receipts, proChats, orders, classes, passes, courses, minis, companyInvites, productInvites, priceRequests, offers, offerUnread, referrals] =
     await Promise.all([
       // Общий поток (слайс GH): число на плитке — непрочитанное, значок — оно же.
       prisma.userNotification.count({ where: { userId, readAt: null } }),
@@ -120,6 +121,9 @@ export default async function CabinetPage({
           ],
         },
       }),
+      // Рекомендации (слайс GI): живые ссылки и покупки, по которым обещание ещё не
+      // погашено. Сгоревшая ссылка в значок не идёт — с ней делать нечего.
+      countLiveLinks(userId),
     ]);
 
   // Контекст специалиста появляется вместе со строкой профиля, а не с его
@@ -159,6 +163,7 @@ export default async function CabinetPage({
     priceRequests,
     productInvites,
     offers,
+    referrals,
   };
 
   return (

@@ -20,6 +20,7 @@ const ROW: OfferRow = {
   currency: "EUR",
   unit: "place",
   cashbackPercent: "3",
+  referralPercent: null,
   taxPercent: "20",
   saleRules: "Приходите за десять минут",
   lotTracking: false,

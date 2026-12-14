@@ -116,6 +116,11 @@ model User {
   /// предела: умолчание ничего не меняет у живых записей (прецеденты AR, DR, EI).
   notifyDailyLimit         Int?
   notifications            UserNotification[]        @relation("UserNotificationUser")
+  /// Рекомендации этого человека и ссылки, закреплённые за ним как за покупателем
+  /// (слайс GI). Две разные стороны одной строки: свою он завёл сам (уходит
+  /// каскадом), чужая принадлежит рекомендателю (отвязывается — `SetNull`).
+  referralsMade           ReferralLink[]            @relation("ReferralRecommender")
+  referralsTaken          ReferralLink[]            @relation("ReferralClaimer")
   /// Цвет контура кнопки раздела админки, лично у этого оператора: словарь
   /// «ключ раздела → ключ цвета» (слайс BS). Своей таблицы нет — словарь
   /// читается и пишется целиком, искать в нём нечего.
@@ -1414,6 +1419,8 @@ model Company {
   @@index([suspendedAt])
   /// Уведомления людей, помеченные этим предприятием (слайс GH).
   userNotifications UserNotification[] @relation("UserNotificationCompany")
+  /// Рекомендации на товары этого продавца (слайс GI).
+  referralLinks     ReferralLink[]
 }
 
 /// Правка карточки предприятия, ждущая решения модератора.
@@ -3139,6 +3146,13 @@ model Product {
   materials   Json?
   supplyChain Json?
 
+  /// Ставка реферальной рекомендации, которую объявляет **владелец паспорта** (ТЗ
+  /// универсального профиля: «параметры хранятся в паспорте и наследуются карточками
+  /// продавцов», слайс GI). Умолчание для продавцов: своя ставка предложения сильнее —
+  /// ближайшая к продавцу побеждает, дословно порядок `effectiveCashback` (BD). Пусто —
+  /// обещания нет вовсе, и кнопка «Рекомендовать» на карточке не рисуется.
+  referralPercent Decimal? @db.Decimal(5, 2)
+
   /// Токен, выпущенный сетью. Сайт его не выпускает — только показывает.
   tokenChain String?
   tokenAsset String?
@@ -3155,6 +3169,7 @@ model Product {
   reports        ProductReport[]
   offers         ProductOffer[]
   shopOrders     ShopOrder[]
+  referralLinks  ReferralLink[]
   passes         Pass[]                 @relation("PassProduct")
   passesFor      Pass[]                 @relation("PassAppliesTo")
   offerPassFor   ProductOffer[]         @relation("OfferPassAppliesTo")
@@ -3866,6 +3881,12 @@ model ProductOffer {
 
   /// Ставка продавца, а не наша выплата: начисление появится вместе с эквайрингом.
   cashbackPercent Decimal? @db.Decimal(5, 2)
+
+  /// Ставка реферальной рекомендации **этого продавца** (слайс GI). Сильнее ставки
+  /// паспорта. Это не кэшбэк покупателю: кэшбэк обещан тому, кто купил, а эта ставка —
+  /// тому, кто привёл покупателя, и путать их нельзя. Начисления нет: кошелька у
+  /// платформы нет (BD, CK), и на экране это сказано словами.
+  referralPercent Decimal? @db.Decimal(5, 2)
 
   /// Ставка налога, **включённого в цену** (слайс DR): розничная цена в ЕС обязана быть
   /// с НДС, и налог выделяется из неё, а не добавляется сверху — иначе в чеке человек
@@ -7695,4 +7716,81 @@ model ShopOrder {
   @@index([companyId, createdAt])
   @@index([ownerKey, createdAt])
   @@index([status, checkedAt])
+}
+
+/// Реферальная рекомендация: одноразовая ссылка на 24 часа (слайс GI, ТЗ
+/// универсального профиля, раздел «Рекомендации и реферальный кешбэк»).
+///
+/// **Денег здесь нет и не обещается:** кошелька у платформы нет (BD, CK), платежа по
+/// позиции у службы оплаты нет, блокчейн не отправлял ни одной транзакции (DH).
+/// Слайс строит ровно то, что названо порядком разбора: ссылку, привязку покупателя и
+/// учёт, — а про начисление говорит словами, как BD говорит про кэшбэк.
+///
+/// Код хранится **как есть**, а не хэшем: ссылку надо показать владельцу снова — он
+/// пересылает её в мессенджерах, — а прав она не даёт никаких, только метку (прецедент
+/// `/promo/[id]` в BG). Хэш нужен там, где предъявитель открывает дверь (билет DI,
+/// абонемент DJ, чек CK).
+///
+/// Одноуровневость ТЗ выражена построением: у строки один рекомендатель и нет поля
+/// «кто привёл рекомендателя» — второго уровня нет вовсе.
+model ReferralLink {
+  id   String @id @default(cuid())
+  /// Часть адреса `/{locale}/r/<code>`.
+  code String @unique
+
+  recommenderUserId String
+  recommender       User   @relation("ReferralRecommender", fields: [recommenderUserId], references: [id], onDelete: Cascade)
+
+  /// Паспорт **и** продавец: у товара бывает двадцать продавцов (BB), и покупка у
+  /// другого засчиталась бы тому, кого не рекомендовали. Продавец — снимок на момент
+  /// создания ссылки.
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  companyId String
+  company   Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  /// Предложение на момент создания; могло исчезнуть позже — ссылка от этого не пропадает.
+  offerId   String?
+
+  /// Снимок ставки: «на карточке рекомендатель заранее видит, сколько получит» (ТЗ), и
+  /// завтрашняя правка продавца это обещание не меняет (приём CK).
+  rewardPercent Decimal @db.Decimal(5, 2)
+
+  createdAt DateTime @default(now())
+  /// 24 часа от создания (ТЗ дословно). Сгорание выводится из этого штампа, а не
+  /// хранится статусом: прогон мог бы не состояться, и ссылка прожила бы лишний день
+  /// (правило AS).
+  expiresAt DateTime
+
+  /// Первый, кто по ней зашёл **с учётной записью**: без неё покупку не с чем связать —
+  /// у чека `buyerUserId`, у записи `userId`. Гость видит карточку и кнопку входа с
+  /// `?next=` на ту же ссылку — это и есть «при необходимости зарегистрировался» из ТЗ.
+  claimedByUserId String?
+  claimedBy       User?     @relation("ReferralClaimer", fields: [claimedByUserId], references: [id], onDelete: SetNull)
+  claimedAt       DateTime?
+
+  /// Покупка, которую привела ссылка. Вид — `SALE` | `CLASS` | `ORDER`: не enum, потому
+  /// что новый вид покупки не должен требовать миграции, а негодный отсекается разбором
+  /// (решение CO).
+  purchaseKind String?
+  purchaseId   String?
+  purchasedAt  DateTime?
+  /// Сумма покупки и обещанное вознаграждение — снимком, в валюте покупки. Валюты не
+  /// складываются (CK, CL, EI), поэтому итога поверх них в кабинете нет.
+  purchaseAmount Decimal? @db.Decimal(30, 8)
+  rewardAmount   Decimal? @db.Decimal(30, 8)
+  currency       String?
+
+  /// Когда кончается срок возврата продавца и обещание становится готовым к начислению
+  /// (ТЗ: «кешбэк начисляется после окончания срока возврата»). Срок — названный
+  /// продавцом возврат, иначе `REFERRAL_HOLD_DAYS` как правило платформы.
+  holdUntil DateTime?
+
+  /// Отмена покупки (отмена чека CK, отмена записи DI) — единственное, что гасит
+  /// обещание: возврата денег в проекте нет вовсе.
+  cancelledAt  DateTime?
+  cancelReason String?
+
+  @@index([recommenderUserId, createdAt])
+  @@index([claimedByUserId, productId])
+  @@index([companyId, productId])
 }

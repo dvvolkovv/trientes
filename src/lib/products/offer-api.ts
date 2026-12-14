@@ -20,6 +20,7 @@ export type OfferRow = {
   currency: string;
   unit: string;
   cashbackPercent: unknown;
+  referralPercent: unknown;
   taxPercent: unknown;
   saleRules: string | null;
   onlineUrl: string | null;
@@ -87,6 +88,7 @@ export function offerInputFromRow(row: OfferRow): OfferInput {
     currency: row.currency,
     unit: row.unit,
     cashbackPercent: num(row.cashbackPercent),
+    referralPercent: num(row.referralPercent),
     taxPercent: num(row.taxPercent),
     onlineUrl: row.onlineUrl,
     saleRules: row.saleRules,
@@ -211,6 +213,7 @@ export function parseOfferPatch(body: unknown): PatchOk | PatchFail {
   push(text("currency", (v) => (offer.currency = v.toUpperCase())));
   push(text("unit", (v) => (offer.unit = v)));
   push(text("cashback_percent", (v) => (offer.cashbackPercent = v)));
+  push(text("referral_percent", (v) => (offer.referralPercent = v)));
   push(text("tax_percent", (v) => (offer.taxPercent = v)));
   push(text("sale_rules", (v) => (offer.saleRules = v || null)));
   push(text("online_url", (v) => (offer.onlineUrl = v || null)));
@@ -269,6 +272,7 @@ export function emptyOfferInput(): OfferInput {
     currency: "",
     unit: "pcs",
     cashbackPercent: "",
+    referralPercent: "",
     taxPercent: "",
     onlineUrl: null,
     saleRules: null,

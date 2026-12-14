@@ -326,6 +326,14 @@ export async function cancelClassSlot(input: {
     reason,
   });
 
+  // Снятое занятие гасит обещания рекомендателям (слайс GI): покупки не стало.
+  try {
+    const { cancelReferralsForSlots } = await import("@/lib/referrals/attach");
+    await cancelReferralsForSlots([slot.id], "purchase_cancelled");
+  } catch (e) {
+    console.error("referral_cancel_on_slot_failed", slot.id, e);
+  }
+
   revalidatePath(`/cabinet/companies/${slot.companyId}/classes`);
   return { ok: true, notified: slot.bookings.length };
 }
@@ -643,6 +651,28 @@ export async function bookClassSlot(input: {
     throw e;
   }
 
+  // Рекомендация, приведшая человека на занятие (слайс GI). Сумма — снимок цены записи:
+  // у бесплатного занятия и у записи по абонементу её нет вовсе, и тогда обещание
+  // считается процентом, а не числом (правило BD).
+  try {
+    const { attachReferralPurchase } = await import("@/lib/referrals/attach");
+    await attachReferralPurchase({
+      buyerUserId: userId,
+      companyId: slot.companyId,
+      kind: "CLASS",
+      purchaseId: bookingIdOut,
+      items: [
+        {
+          productId: slot.productId,
+          amount: payAmount ? payAmount.amount : null,
+          currency: payAmount ? payAmount.currency : null,
+        },
+      ],
+    });
+  } catch (e) {
+    console.error("referral_attach_on_booking_failed", bookingIdOut, e);
+  }
+
   revalidatePath(`/product/${slot.offer.product.slug}`);
   revalidatePath("/cabinet/classes");
   if (pass) revalidatePath("/cabinet/passes");
@@ -732,6 +762,14 @@ export async function cancelClassBooking(input: {
       slot: booking.slot,
       holdUntil: seat.holdUntil,
     });
+  }
+
+  // Отменённая запись гасит обещание рекомендателю (слайс GI).
+  try {
+    const { cancelReferralPurchase } = await import("@/lib/referrals/attach");
+    await cancelReferralPurchase({ kind: "CLASS", purchaseId: booking.id, reason: "purchase_cancelled" });
+  } catch (e) {
+    console.error("referral_cancel_on_booking_failed", booking.id, e);
   }
 
   revalidatePath("/cabinet/classes");
@@ -1085,6 +1123,13 @@ export async function cancelClassSlotRange(input: {
       slot: picked.slots[0],
       reason,
     });
+  }
+
+  try {
+    const { cancelReferralsForSlots } = await import("@/lib/referrals/attach");
+    await cancelReferralsForSlots(ids, "purchase_cancelled");
+  } catch (e) {
+    console.error("referral_cancel_on_range_failed", e);
   }
 
   revalidatePath(`/cabinet/companies/${g.company.id}/classes`);

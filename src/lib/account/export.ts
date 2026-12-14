@@ -11,6 +11,7 @@
  * Чужие люди вычёркиваются там, где у строки две стороны (`drop`).
  */
 import { Prisma } from "@prisma/client";
+import type { ReferralLink, ServiceOrder } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { PERSONAL_SURFACE } from "@/lib/account/surface";
 import { chatMediaUrl, parseProAttachments } from "@/lib/specialists/chat-media";
@@ -61,7 +62,7 @@ function scrub(row: unknown, drop: Drop): unknown {
   return out;
 }
 
-function section(rows: unknown[], drop: Drop = []): MyDataSection {
+function section<T extends object>(rows: readonly T[], drop: readonly (keyof T & string)[] = []): MyDataSection {
   const truncated = rows.length > EXPORT_LIMIT;
   const kept = truncated ? rows.slice(0, EXPORT_LIMIT) : rows;
   return { rows: kept.map((r) => scrub(r, drop)), count: kept.length, truncated };
@@ -119,6 +120,8 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     companyOffers,
     companyOfferMessages,
     serviceOrders,
+    referralsMade,
+    referralsTaken,
     coinRequests,
     cardClaims,
     productClaims,
@@ -194,6 +197,14 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
       take,
       include: { quotes: true },
     }),
+    // Рекомендации (слайс GI): свои ссылки и те, что закреплены за ним как за
+    // покупателем, — два разных факта, и в файле они двумя разделами. Порядок здесь
+    // обязан совпасть с порядком имён выше: живой прогон GI поймал сдвиг на одну
+    // строку, из-за которого заказы услуг уезжали в раздел рекомендаций, а вырезание
+    // чужой личности не срабатывало ни там, ни там. Теперь такой сдвиг не собирается —
+    // `section()` принимает только поля самой строки.
+    prisma.referralLink.findMany({ where: { recommenderUserId: userId }, take, orderBy: { createdAt: "asc" } }),
+    prisma.referralLink.findMany({ where: { claimedByUserId: userId }, take, orderBy: { createdAt: "asc" } }),
     prisma.coinRequest.findMany(mine),
     prisma.coinCardClaim.findMany({ where: { claimantId: userId }, take }),
     prisma.productClaim.findMany(mine),
@@ -288,7 +299,12 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     logins: section(accounts, ["access_token", "refresh_token", "id_token"]),
     sessions: section(sessions),
     loginAttempts: section(loginAttempts),
-    pushSubscriptions: section(pushSubscriptions, ["keys"]),
+    // Ключи веб-push и адрес подписки — средства доступа, а не сведения о человеке:
+    // с ними чужой может слать ему уведомления (то же деление, что `ownerKey` в FU и
+    // хэши билетов в FG). Прежде здесь стояло поле `keys`, которого у модели нет вовсе,
+    // то есть ключи уходили в файл — поймано, когда `section()` стал принимать только
+    // поля самой строки (живой прогон GI).
+    pushSubscriptions: section(pushSubscriptions, ["endpoint", "p256dh", "auth"]),
     interests: section(interests),
     watchlistCoins: section(coins),
     watchlistExchanges: section(exchanges),
@@ -311,26 +327,26 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     courseAccess: section(courses),
     // `instructorUserId` вырезан: это чужая личность (как `replyByUserId`), а свою
     // оценку преподавателя человек видит рядом числом `instructorStars`.
-    productReviews: section(reviews, ["replyByUserId", "hiddenByUserId", "reportedByUserId", "instructorUserId"]),
+    productReviews: section(reviews, ["replyByUserId", "hiddenById", "reportedById", "instructorUserId"]),
     /** Оценки, поставленные мне как преподавателю занятий (слайс FJ). */
     classRatingsAboutMe: section(instructorRatings),
     /** Заметки студий обо мне как ученике (слайс FL) — без автора. */
     teacherNotesAboutMe: section(studentNotes, ["authorUserId"]),
-    productQuestions: section(questions, ["hiddenByUserId"]),
-    questionAnswers: section(answers, ["hiddenByUserId"]),
+    productQuestions: section(questions, ["hiddenById"]),
+    questionAnswers: section(answers, ["hiddenById"]),
     companyFollows: section(follows),
     notifications: section(notifications),
     promoDeliveries: section(promoDeliveries),
     storeThreads: section(customerThreads),
     storeMessages: section(customerMessages, ["authorUserId"]),
-    priceRequests: section(priceRequests, ["decidedByUserId", "createdById"]),
+    priceRequests: section(priceRequests, ["decidedById", "createdById"]),
     miniPassports: section(minis, ["suspendedById"]),
     specialistProfile: section(specialist ? [specialist] : []),
     // Направления услуг (слайс GF): он завёл их о себе сам — выгружаем целиком.
     specialistServices: section(specialistServices),
     personProfile: section(person ? [person] : []),
     specialistDocuments: section(specialistDocuments),
-    dossierAccesses: section(dossierAccesses, ["requestedByUserId"]),
+    dossierAccesses: section(dossierAccesses, ["requestedById"]),
     // Журнал просмотров моего досье: кто смотрел — сотрудник другого предприятия, и
     // его личность его. Остаётся предприятие и время (ровно то, что видно в кабинете).
     dossierViews: section(dossierViews, ["viewerUserId"]),
@@ -339,15 +355,26 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     companyOfferMessages: section(companyOfferMessages, ["authorUserId"]),
     // В нитке человек↔человек выгружаются **свои** реплики: слова второй стороны её.
     specialistMessages: section(messagesWithFiles),
-    serviceOrders: section(serviceOrders, ["specialistUserId", "customerUserId"]),
+    serviceOrders: section<ServiceOrder>(serviceOrders, ["specialistUserId", "customerUserId"]),
+    // Свои ссылки целиком; у чужой закреплённой вырезан рекомендатель — чужая личность
+    // его (приём `replyByUserId` в FJ).
+    //
+    // Вид строки назван **явно**: список выше позиционный, и сдвиг на одну строку уже
+    // случался (живой прогон GI — заказы услуг уехали в раздел рекомендаций). С явным
+    // видом такой сдвиг не собирается.
+    referralsMade: section<ReferralLink>(referralsMade, ["claimedByUserId"]),
+    referralsTaken: section<ReferralLink>(referralsTaken, ["recommenderUserId"]),
     coinRequests: section(coinRequests),
     coinCardClaims: section(cardClaims),
     productClaims: section(productClaims, ["decidedById"]),
     productReports: section(productReports),
     pointReports: section(pointReports, ["reporterIpHash"]),
     mediaClaims: section(mediaClaims, ["decidedById"]),
-    exchangeRegistrations: section(exchangeRegistrations, ["reviewerId"]),
-    fintechRecords: section(fintechs, ["reviewerId"]),
+    // У заявки биржи проверяющего в данных нет вовсе — вырезать нечего. Прежде здесь
+    // стояло несуществующее поле `reviewerId`: такие мёртвые вырезания тоже поймал
+    // типизированный `section()`.
+    exchangeRegistrations: section(exchangeRegistrations),
+    fintechRecords: section(fintechs, ["reviewedById"]),
     complianceCases: section(cases, ["assigneeId", "reviewedById", "approvedById"]),
     caseMessages: section(caseMessages, ["authorId"]),
     companyMemberships: section(memberships, ["invitedById"]),

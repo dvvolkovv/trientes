@@ -112,6 +112,14 @@ export const PERSONAL_SURFACE: Record<string, SurfaceEntry> = {
   CompanyOffer: { included: true },
   CompanyOfferMessage: { included: true },
   ServiceOrder: { included: true },
+  /**
+   * Реферальные рекомендации (слайс GI). Входят в выгрузку **обеим** сторонам: своя
+   * ссылка — то, что человек завёл сам, чужая закреплённая — то, что ему обещали. У
+   * рекомендателя строка уходит каскадом, у закреплённого покупателя отвязывается
+   * (`SetNull`): у неё есть вторая сторона, и стирать обещание по уходу покупателя
+   * нельзя (дословно решение по чеку CK).
+   */
+  ReferralLink: { included: true },
 
   // Заявки и жалобы, которые подал он сам
   CoinRequest: { included: true },

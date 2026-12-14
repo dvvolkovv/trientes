@@ -2630,7 +2630,8 @@
         "productInvites": "Pozvánky na vyplnenie niekoho iného pasu",
         "priceRequests": "Ceny dohodou a na požiadanie",
         "offers": "Čo vám ponúkajú podniky",
-        "notifications": "Všetko v jednom feede"
+        "notifications": "Všetko v jednom feede",
+        "referrals": "Odkazy, ktoré ste vytvorili, a čo z nich vzišlo"
       },
       "ctx": {
         "client": "Som zákazník",
@@ -4650,6 +4651,10 @@
         "subject": "Špecialista odpovedal {company}",
         "body": "Nová odpoveď v konverzácii so špecialistom"
       }
+    },
+    "referral": {
+      "subject": "Vaše odporúčanie viedlo k nákupu",
+      "text": "Váš odkaz priniesol nákup: {product} u {company}.\n\nPrisľúbená odmena pre vás: {amount}. Bude pripravená približne {date}, keď sa skončí lehota na vrátenie u predajcu.\n\nZatiaľ sa nič nevypláca: platforma nemá peňaženku. Všetky vaše odporúčania sú vo vašom profile."
     }
   },
   "captcha": {
@@ -5608,7 +5613,8 @@
       "note": "Vaša otázka príde do schránky predajcu; odpoveď nájdete v časti „Správy obchodom“.",
       "button": "Opýtať sa predajcu",
       "member": "Toto je váš vlastný obchod — odpovedzte z firemného profilu."
-    }
+    },
+    "referralBadge": "Odporúča {who}"
   },
   "cabinetProducts": {
     "title": "Produkty",
@@ -5660,7 +5666,8 @@
       "sizeChart": "Tabuľka veľkostí",
       "sizeMeasureLabel": "Názov merania",
       "materials": "Suroviny",
-      "supplyChain": "Dodávateľský reťazec"
+      "supplyChain": "Dodávateľský reťazec",
+      "referralPercent": "Výška provízie"
     },
     "category": {
       "food": "Potraviny",
@@ -5758,7 +5765,8 @@
       "origin_too_many": "Príliš veľa riadkov pôvodu.",
       "origin_row_empty": "Pomenujte materiál alebo vyberte etapu — prázdny riadok nič nehovorí.",
       "origin_country_invalid": "Vyberte krajinu zo zoznamu.",
-      "supply_stage_invalid": "Vyberte etapu dodávateľského reťazca zo zoznamu."
+      "supply_stage_invalid": "Vyberte etapu dodávateľského reťazca zo zoznamu.",
+      "referral_invalid": "Výška provízie musí byť medzi 0,1 a 50 percentami alebo prázdna"
     },
     "info": {
       "gtin_free": "S týmto čiarovým kódom zatiaľ neexistuje žiadny pas — ste prví.",
@@ -7029,7 +7037,12 @@
     "photosHint": "Prvý obrázok je titulný: zobrazuje sa v katalógu a vo zdieľanom odkaze. Vyberte niekoľko súborov naraz; šípky menia poradie.",
     "photosCover": "titulka",
     "photosLeft": "Posunúť doľava",
-    "photosRight": "Posunúť doprava"
+    "photosRight": "Posunúť doprava",
+    "referral": {
+      "heading": "Sadzba za odporúčanie",
+      "percent": "Sadzba pre odporúčateľa, %",
+      "note": "Vaše predvolené nastavenie pre každého predajcu tejto položky: predajca si môže určiť vlastnú sadzbu a vyhrá tá nižšia. Prázdne znamená žiadny prísľub. Zatiaľ sa nič nevypláca: platforma nemá peňaženku"
+    }
   },
   "scanner": {
     "open": "Skenovať",
@@ -7062,6 +7075,8 @@
     "unit": "Za",
     "cashback": "Cashback, %",
     "cashbackNote": "Sadzba cashbacku je váš sľub kupujúcemu. Pripisovanie sa začne, keď bude platba cez peňaženku platformy aktívna.",
+    "referral": "Sadzba za odporúčanie, %",
+    "referralNote": "To, čo sľubujete osobe, ktorá privedie kupujúceho — nie cashback pre kupujúceho. Ak necháte prázdne, referral program nebude: na karte sa nezobrazí tlačidlo „Odporučiť“. Zatiaľ sa nič nevypláca: platforma nemá peňaženku",
     "tax": "Sadzba dane, %",
     "taxNote": "Cena vyššie zahŕňa túto daň; na účtenke je uvedená samostatne. Sadzbu si volíte vy — neposkytujeme daňové poradenstvo.",
     "taxHint": "Bežné sadzby vo vašej krajine, overené {date}",
@@ -7141,7 +7156,8 @@
       "cashback_forbidden": "Vaša firemná politika nepovoľuje cashback pri ponukách",
       "cashback_out_of_range": "Vaša firemná politika povoľuje iné rozpätie cashbacku — pred zmenou sadzby skontrolujte politiku",
       "stock_visibility_invalid": "Vyberte jednu z troch možností zobrazenia zásob.",
-      "stock_low_invalid": "Zadajte «only a few left» prah ako číslo, alebo ho nechajte prázdny."
+      "stock_low_invalid": "Zadajte «only a few left» prah ako číslo, alebo ho nechajte prázdny.",
+      "referral_invalid": "Sadzba za odporúčanie musí byť medzi 0,1 a 50 percentami"
     },
     "unitsForKind": "Hodí sa pre tento typ",
     "unitsAll": "Všetky jednotky",
@@ -12018,6 +12034,71 @@
         "clock_same": "Začiatok a koniec intervalu sú rovnaké — to nie je okno.",
         "timezone_required": "Najprv si vyberte časové pásmo: bez neho tiché hodiny nedávajú zmysel.",
         "limit_invalid": "Vyberte číslo medzi 1 a 5, alebo «bez limitu»."
+      }
+    }
+  },
+  "referrals": {
+    "recommend": "Odporučiť",
+    "creating": "Vytváranie…",
+    "linkReady": "Váš odkaz je pripravený — {percent, number}% sľúbených pre vás",
+    "copy": "Kopírovať odkaz",
+    "copied": "Skopírované",
+    "shareText": "Pozrite si {product}",
+    "qrLabel": "QR kód odporúčacieho odkazu",
+    "linkNote": "Odkaz platí 24 hodín a funguje pre jednu osobu: pre tú, ktorá ho uplatní ako prvá. Ak si od tohto predajcu kúpi túto položku, váš sľub sa započíta raz. Ak chcete odporučiť znova, vytvorte nový odkaz.",
+    "error": {
+      "unauth": "Najprv sa prihláste: odkaz musí niekomu patriť.",
+      "not_found": "Tento odkaz nepoznáme.",
+      "no_program": "Tento predajca za odporúčanie nič nesľubuje — namiesto toho zdieľajte kartu.",
+      "too_many": "Dnes ste vytvorili príliš veľa odkazov. Skúste to znova zajtra.",
+      "own_company": "Toto je váš vlastný obchod: odporúčať si vlastnú položku by bolo nafukovanie, nie odporúčanie",
+      "link_expired": "Tento odkaz vypršal",
+      "already_taken": "Tento odkaz si už nárokoval niekto iný",
+      "self_referral": "Toto je váš vlastný odkaz: položku si nemôžete odporučiť sami sebe",
+      "already_bound": "Pre túto položku už máte aktívne odporúčanie — počíta sa prvé",
+      "failed": "Nepodarilo sa"
+    },
+    "landing": {
+      "kicker": "Odporúčanie",
+      "notFound": "Tento odkaz nepoznáme",
+      "toCatalog": "Otvoriť katalóg",
+      "recommends": "Odporúča {who}",
+      "seller": "Predáva {company}",
+      "someone": "člen Trientes",
+      "signIn": "Prihláste sa a získajte tento odkaz",
+      "claim": "Získať ho a otvoriť položku",
+      "claiming": "Získava sa…",
+      "openProduct": "Otvoriť položku",
+      "note": "Ak kúpite túto položku od tohto predajcu, {percent, number}% z vášho nákupu je prisľúbených človeku, ktorý ju odporučil. Vám sa nič nestrháva a nič sa zatiaľ nevypláca: platforma nemá peňaženku",
+      "state": {
+        "active": "Tento odkaz je aktívny",
+        "claimed": "Tento odkaz je už získaný",
+        "hold": "Tomuto odkazu sa už počíta nákup",
+        "ready": "Tomuto odkazu sa už počíta nákup",
+        "cancelled": "Nákup za týmto odkazom bol zrušený",
+        "expired": "Tomuto odkazu skončila platnosť: platí 24 hodín"
+      },
+      "yours": "Tento odkaz je priradený vám — váš nákup od tohto predajcu sa započíta osobe, ktorá vám ho odporučila"
+    },
+    "mine": {
+      "title": "Moje odporúčania",
+      "intro": "Každý odkaz, ktorý ste vytvorili, a čo z neho bolo. Odkaz platí 24 hodín a počíta jeden nákup. Prísľub sa stane pripraveným, keď predajcovi skončí reklamačná lehota — alebo po {days} dňoch od nákupu, ak predajca lehotu neurčil",
+      "empty": "Zatiaľ ste nič neodporučili. Tlačidlo «Odporučiť» je na karte položky, pri ktorej predajca sľubuje odmenu",
+      "seller": "Predáva {company}",
+      "reward": "prisľúbené vám: {amount}",
+      "rewardPercent": "prisľúbené vám: {percent, number}% z nákupu",
+      "expires": "Platí do {at}",
+      "hold": "Pripravené okolo {at}",
+      "cancelled": "Nákup bol zrušený, takže prísľub neplatí",
+      "claimedBy": "Získal {who}",
+      "note": "Nič sa zatiaľ nevypláca: platforma nemá peňaženku a hovoríme to otvorene, namiesto sľubovania peňazí",
+      "state": {
+        "active": "Čaká, kým ho niekto získa",
+        "claimed": "Získaný, čaká na nákup",
+        "hold": "Zakúpený, v reklamačnej lehote",
+        "ready": "Pripravený na vyplatenie",
+        "cancelled": "Zrušený",
+        "expired": "Vypršal bez nákupu"
       }
     }
   }

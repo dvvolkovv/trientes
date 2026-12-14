@@ -75,6 +75,8 @@ describe("validateOffer", () => {
       returnDays: null,
       returnPolicy: null,
       providerCancelTerms: null,
+      // Ставка рекомендателю (слайс GI): пусто — обещания нет вовсе, и это не ноль.
+      referralPercent: null,
       // Согласие показать продажи производителю (слайс EL): умолчание — «нет».
       shareSalesWithOwner: false,
       // Режим цены (слайс ER, ТЗ WPP 19.1): умолчание — фиксированная цена. Так жили

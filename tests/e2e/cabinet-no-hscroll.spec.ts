@@ -51,6 +51,7 @@ let dealerCompanyId = "";
 let sessionToken = "";
 let proThreadId = "";
 let offerId = "";
+let referralCode = "";
 let proUserId = "";
 let publicUsername = "";
 let serviceId = "";
@@ -742,6 +743,24 @@ test.beforeAll(async () => {
     select: { id: true },
   });
   offerId = hiringOffer.id;
+
+  // Рекомендации (слайс GI): раздел «Мои рекомендации» и страница ссылки. Мерить их
+  // пустыми бессмысленно — у пустого раздела одна строка (находка CC), поэтому в посеве
+  // живая ссылка с длинным именем товара и закреплённым покупателем.
+  const referral = await prisma.referralLink.create({
+    data: {
+      code: `e2e${Date.now().toString(36)}`.slice(0, 10),
+      recommenderUserId: userId,
+      productId,
+      companyId,
+      rewardPercent: "7.50",
+      expiresAt: new Date(Date.now() + 20 * 3_600_000),
+      claimedByUserId: proUserId,
+      claimedAt: new Date(),
+    },
+    select: { code: true },
+  });
+  referralCode = referral.code;
 });
 
 test.afterAll(async () => {
@@ -798,6 +817,8 @@ test("экраны кабинета предприятия не ездят по 
     "/ru/cabinet/orders",
     // Предложения компаний глазами человека (слайс GG): разговор, решение с
     // причиной и кнопки резюме в одной узкой колонке.
+    "/ru/cabinet/referrals",
+    `/ru/r/${referralCode}`,
     "/ru/cabinet/offers",
     `/ru/cabinet/offers/${offerId}`,
     "/ru/cabinet/pro-chats",

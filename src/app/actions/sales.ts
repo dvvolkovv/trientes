@@ -305,6 +305,14 @@ export async function cancelSale(companyId: string, saleId: string, reason: stri
       reason: note,
     },
   });
+  // Отменённая покупка гасит обещание рекомендателю (слайс GI): возврата денег в
+  // проекте нет, и отмена чека — единственный повод его погасить.
+  try {
+    const { cancelReferralPurchase } = await import("@/lib/referrals/attach");
+    await cancelReferralPurchase({ kind: "SALE", purchaseId: sale.id, reason: "purchase_cancelled" });
+  } catch (e) {
+    console.error("referral_cancel_on_sale_failed", sale.id, e);
+  }
   revalidatePath(`/[locale]/cabinet/companies/${companyId}/sales`, "page");
   return { ok: true as const };
 }
@@ -355,6 +363,44 @@ export async function claimReceipt(token: string) {
     return [];
   });
   if (courses.length > 0) revalidatePath("/[locale]/cabinet/courses", "page");
+
+  // Та же мысль у рекомендаций (слайс GI): привязка чека — единственный миг, когда
+  // покупатель называет себя, и только теперь видно, привела ли его чья-то ссылка.
+  try {
+    const full = await prisma.sale.findUnique({
+      where: { id: sale.id },
+      select: {
+        companyId: true,
+        currency: true,
+        status: true,
+        lines: { select: { productId: true, qty: true, price: true } },
+      },
+    });
+    // Отменённый чек покупкой не является: гасить нечего и засчитывать нечего.
+    if (full && full.status === "COMPLETED") {
+      const { attachReferralPurchase } = await import("@/lib/referrals/attach");
+      await attachReferralPurchase({
+        buyerUserId: userId,
+        companyId: full.companyId,
+        kind: "SALE",
+        purchaseId: sale.id,
+        items: full.lines.flatMap((l) =>
+          l.productId
+            ? [
+                {
+                  productId: l.productId,
+                  amount: Math.round(Number(l.qty) * Number(l.price) * 100) / 100,
+                  currency: full.currency,
+                },
+              ]
+            : [],
+        ),
+      });
+    }
+  } catch (e) {
+    console.error("referral_attach_on_claim_failed", sale.id, e);
+  }
+
   revalidatePath("/[locale]/cabinet/receipts", "page");
   return { ok: true as const, id: sale.id, courses: courses.length };
 }

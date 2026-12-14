@@ -71,6 +71,15 @@ const GLOSSARY: Record<string, string> = {
     "account → учётная запись, never «аккаунт»; delete account → удалить учётную запись",
     "session → сеанс, never «сессия»; two-factor → второй фактор; compliance case → дело комплайнса",
     "cashback → кэшбэк (never «кешбэк»); loyalty → лояльность; level (client tier) → уровень",
+    // Слайс GI (реферальные рекомендации): «claim a link» по-русски — **закрепить за
+    // собой**, а не «забрать»: забирают вещь, а ссылка закрепляется за человеком, и
+    // «забрал(а)» ещё и обязывает к роду (правило DI). Начисления, а не «выплаты»:
+    // выплачивает кошелёк, которого нет.
+    "referral → реферальный; recommender → рекомендатель; recommendation → рекомендация",
+    "claim a link → закрепить за собой (never «забрать»); payout → начисление",
+    // «return window» — это тот же **срок возврата**, что в условиях продавца (DR, EJ):
+    // «окно возврата» читается калькой и разводит одну вещь по двум словам (BQ).
+    "return window → срок возврата (never «окно возврата»)",
     "merchant → продавец; product passport → паспорт товара; offer → предложение",
     "rate (percentage) → ставка; shelf (sales warehouse) → полка",
     "customer → покупатель (never «клиент»); conversation / thread → диалог",

@@ -69,6 +69,12 @@ export type SellerOffer = {
   /** Действующая ставка: товар → категория → «на всё» (`effectiveCashback`). */
   cashbackPercent: number | null;
   cashbackSource: CashbackSource | null;
+  /**
+   * Ставка **рекомендателю** этого продавца (слайс GI). Это не кэшбэк покупателю:
+   * кэшбэк обещан тому, кто купил, а эта ставка — тому, кто привёл покупателя.
+   * Действующую считает `effectiveReferral` вместе со ставкой паспорта.
+   */
+  referralPercent: number | null;
   saleRules: string | null;
   onlineUrl: string | null;
   /**
@@ -262,6 +268,9 @@ export async function readProductOffers(
       negotiateReplyHours: true,
       priceTiers: { select: { minQty: true, price: true, discountPercent: true } },
       cashbackPercent: true,
+      /// Ставка рекомендателю (слайс GI) — сырое число продавца: действующую считает
+      /// `effectiveReferral` там, где известна и ставка паспорта.
+      referralPercent: true,
       taxPercent: true,
       saleRules: true,
       onlineUrl: true,
@@ -526,6 +535,7 @@ export async function readProductOffers(
         unit: o.unit,
         cashbackPercent: cashback?.percent ?? null,
         cashbackSource: cashback?.source ?? null,
+        referralPercent: o.referralPercent === null ? null : Number(o.referralPercent),
         saleRules: o.saleRules,
         onlineUrl: o.onlineUrl,
         returnPolicy: terms.returnPolicy,
@@ -738,6 +748,9 @@ export async function readOfferForCabinet(companyId: string, productId: string) 
       currency: true,
       unit: true,
       cashbackPercent: true,
+      /// Ставка рекомендателю (слайс GI): в форме стоит своё число продавца, а не
+      /// действующее — иначе он не поймёт, своё оно или унаследованное от паспорта.
+      referralPercent: true,
       /// Ставка налога, включённого в цену (слайс DR).
       taxPercent: true,
       saleRules: true,

@@ -753,6 +753,10 @@ export default async function CompanyProductEditor({
               // Умолчание единицы — из типа позиции: у занятия это место, не штука.
               unit: offer?.unit ?? unitsForKind(product.kind)[0],
               cashbackPercent: offer?.cashbackPercent === null || offer === null ? "" : String(offer.cashbackPercent),
+              // Ставка рекомендателю (слайс GI): своя ставка продавца сильнее ставки
+              // паспорта, и в форме стоит именно его число.
+              referralPercent:
+                offer?.referralPercent === null || offer === null ? "" : String(offer.referralPercent),
               taxPercent: offer?.taxPercent === null || offer === null ? "" : String(offer.taxPercent),
               saleRules: offer?.saleRules ?? "",
               shareSalesWithOwner: offer?.shareSalesWithOwner ?? false,
@@ -1423,6 +1427,7 @@ async function ProductWizardScreen({
                   currency: offer.currency,
                   unit: offer.unit,
                   cashbackPercent: offer.cashbackPercent === null ? "" : String(offer.cashbackPercent),
+                  referralPercent: offer.referralPercent === null ? "" : String(offer.referralPercent),
                   taxPercent: offer.taxPercent === null ? "" : String(offer.taxPercent),
                   saleRules: offer.saleRules ?? "",
                   shareSalesWithOwner: offer.shareSalesWithOwner,

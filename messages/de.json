@@ -2630,7 +2630,8 @@
         "productInvites": "Einladungen, den Pass einer anderen Person auszufüllen",
         "priceRequests": "Verhandelbare und auf Anfrage verfügbare Preise",
         "offers": "Was Unternehmen dir anbieten",
-        "notifications": "Alles in einem Feed"
+        "notifications": "Alles in einem Feed",
+        "referrals": "Von dir erstellte Links und was daraus geworden ist"
       },
       "ctx": {
         "client": "Ich bin Kunde",
@@ -4650,6 +4651,10 @@
         "subject": "Eine Fachkraft hat {company} geantwortet",
         "body": "Es gibt eine neue Antwort in einem Gespräch mit einer Fachkraft"
       }
+    },
+    "referral": {
+      "subject": "Deine Empfehlung hat zu einem Kauf geführt",
+      "text": "Dein Link hat einen Kauf gebracht: {product} bei {company}.\n\nDir zugesagt: {amount}. Es wird etwa um {date} bereit, wenn die Rückgabefrist des Verkäufers endet.\n\nEs wird noch nichts ausgezahlt: Die Plattform hat kein Wallet. Alle deine Empfehlungen findest du in deinem Bereich."
     }
   },
   "captcha": {
@@ -5608,7 +5613,8 @@
       "note": "Ihre Frage geht in das Postfach des Verkäufers; die Antwort landet in Ihren «Nachrichten an Shops».",
       "button": "Verkäufer fragen",
       "member": "Das ist Ihr eigener Shop – antworten Sie aus dem Firmenkonto."
-    }
+    },
+    "referralBadge": "Empfohlen von {who}"
   },
   "cabinetProducts": {
     "title": "Produkte",
@@ -5660,7 +5666,8 @@
       "sizeChart": "Größentabelle",
       "sizeMeasureLabel": "Bezeichnung des Maßes",
       "materials": "Rohstoffe",
-      "supplyChain": "Lieferkette"
+      "supplyChain": "Lieferkette",
+      "referralPercent": "Referral-Rate"
     },
     "category": {
       "food": "Lebensmittel",
@@ -5758,7 +5765,8 @@
       "origin_too_many": "Zu viele Herkunftszeilen.",
       "origin_row_empty": "Benennen Sie das Material oder wählen Sie eine Stufe — eine leere Zeile sagt nichts aus.",
       "origin_country_invalid": "Wählen Sie ein Land aus der Liste.",
-      "supply_stage_invalid": "Wählen Sie eine Stufe der Lieferkette aus der Liste."
+      "supply_stage_invalid": "Wählen Sie eine Stufe der Lieferkette aus der Liste.",
+      "referral_invalid": "Die Referral-Rate muss zwischen 0,1 und 50 Prozent liegen oder leer sein."
     },
     "info": {
       "gtin_free": "Noch kein Pass mit diesem Barcode — Sie sind die/der Erste.",
@@ -7029,7 +7037,12 @@
     "photosHint": "Das erste Bild ist das Cover: Es steht im Katalog und in einem geteilten Link. Wählen Sie mehrere Dateien auf einmal aus; Pfeile ändern die Reihenfolge.",
     "photosCover": "Cover",
     "photosLeft": "Nach links bewegen",
-    "photosRight": "Nach rechts bewegen"
+    "photosRight": "Nach rechts bewegen",
+    "referral": {
+      "heading": "Referral-Rate",
+      "percent": "Rate für den Empfehlenden, %",
+      "note": "Ihre Standardeinstellung für jeden Verkäufer dieses Artikels: Ein Verkäufer kann seinen eigenen Satz festlegen, und der nähere gewinnt. Leer bedeutet keinerlei Zusage. Es wird noch nichts ausgezahlt: Die Plattform hat kein Wallet"
+    }
   },
   "scanner": {
     "open": "Scannen",
@@ -7062,6 +7075,8 @@
     "unit": "Pro",
     "cashback": "Cashback, %",
     "cashbackNote": "Der Cashback-Satz ist Ihr Versprechen an den Käufer. Die Gutschrift beginnt, sobald Zahlungen über die Plattform-Wallet live sind.",
+    "referral": "Referral-Satz, %",
+    "referralNote": "Was Sie der Person versprechen, die einen Käufer bringt – nicht der Cashback des Käufers. Lassen Sie es leer, gibt es kein Referral-Programm: Die Schaltfläche «Empfehlen» erscheint nicht auf der Karte. Es wird noch nichts ausgezahlt: Die Plattform hat kein Wallet",
     "tax": "Steuersatz, %",
     "taxNote": "Der obige Preis enthält diese Steuer; der Beleg weist sie getrennt aus. Den Steuersatz wählen Sie selbst — wir erteilen keine Steuerberatung.",
     "taxHint": "Übliche Sätze in Ihrem Land, geprüft {date}",
@@ -7141,7 +7156,8 @@
       "cashback_forbidden": "Ihre Unternehmensrichtlinie erlaubt kein Cashback für Angebote",
       "cashback_out_of_range": "Ihre Unternehmensrichtlinie erlaubt eine andere Cashback-Spanne — prüfen Sie die Richtlinie, bevor Sie den Satz ändern",
       "stock_visibility_invalid": "Wählen Sie eine der drei Bestandsoptionen.",
-      "stock_low_invalid": "Geben Sie den Schwellenwert «nur noch wenige übrig» als Zahl ein oder lassen Sie ihn leer."
+      "stock_low_invalid": "Geben Sie den Schwellenwert «nur noch wenige übrig» als Zahl ein oder lassen Sie ihn leer.",
+      "referral_invalid": "Der Referral-Satz muss zwischen 0,1 und 50 Prozent liegen"
     },
     "unitsForKind": "Passt zu diesem Typ",
     "unitsAll": "Alle Einheiten",
@@ -12018,6 +12034,71 @@
         "clock_same": "Start und Ende des Fensters sind identisch – das ist kein Fenster",
         "timezone_required": "Wähle zuerst deine Zeitzone – ohne sie bedeuten Ruhezeiten nichts",
         "limit_invalid": "Wähle eine Zahl zwischen 1 und 5 oder «kein Limit»"
+      }
+    }
+  },
+  "referrals": {
+    "recommend": "Empfehlen",
+    "creating": "Wird erstellt…",
+    "linkReady": "Dein Link ist fertig – dir sind {percent, number}% versprochen",
+    "copy": "Link kopieren",
+    "copied": "Kopiert",
+    "shareText": "Schau dir {product} an",
+    "qrLabel": "QR-Code des Empfehlungsslinks",
+    "linkNote": "Der Link lebt 24 Stunden und gilt für eine Person: für die erste, die ihn einlöst. Kauft sie diesen Artikel bei diesem Verkäufer, wird dein Versprechen einmal gezählt. Um erneut zu empfehlen, erstelle einen neuen Link.",
+    "error": {
+      "unauth": "Melde dich zuerst an: Ein Link muss jemandem gehören.",
+      "not_found": "Diesen Link kennen wir nicht.",
+      "no_program": "Dieser Verkäufer verspricht nichts für eine Empfehlung – teile stattdessen die Karte.",
+      "too_many": "Du hast heute zu viele Links erstellt. Versuche es morgen noch einmal.",
+      "own_company": "Das ist dein eigener Shop: Deine eigenen Artikel zu empfehlen wäre Schönfärberei, keine Empfehlung.",
+      "link_expired": "Dieser Link ist abgelaufen.",
+      "already_taken": "Dieser Link wurde bereits von jemand anderem eingelöst.",
+      "self_referral": "Das ist dein eigener Link: Du kannst dir keinen Artikel selbst empfehlen.",
+      "already_bound": "Du hast bereits eine aktive Empfehlung für diesen Artikel — die erste zählt",
+      "failed": "Konnte nicht ausgeführt werden"
+    },
+    "landing": {
+      "kicker": "Empfehlung",
+      "notFound": "Wir kennen diesen Link nicht",
+      "toCatalog": "Katalog öffnen",
+      "recommends": "Empfohlen von {who}",
+      "seller": "Verkauft von {company}",
+      "someone": "ein Mitglied von Trientes",
+      "signIn": "Anmelden, um diesen Link zu beanspruchen",
+      "claim": "Beanspruchen und Artikel öffnen",
+      "claiming": "Wird beansprucht…",
+      "openProduct": "Artikel öffnen",
+      "note": "Wenn du diesen Artikel bei diesem Verkäufer kaufst, werden {percent, number}% deines Einkaufs der Person versprochen, die ihn empfohlen hat. Dir wird nichts abgezogen, und es wird noch nichts ausgezahlt: Die Plattform hat keine Wallet",
+      "state": {
+        "active": "Dieser Link ist aktiv",
+        "claimed": "Dieser Link ist bereits beansprucht",
+        "hold": "Ein Kauf wird für diesen Link bereits gezählt",
+        "ready": "Ein Kauf wird für diesen Link bereits gezählt",
+        "cancelled": "Der Kauf hinter diesem Link wurde storniert",
+        "expired": "Dieser Link ist abgelaufen: Er ist 24 Stunden gültig"
+      },
+      "yours": "Dieser Link ist dir zugeordnet – dein Kauf bei diesem Verkäufer wird der Person angerechnet, die ihn empfohlen hat"
+    },
+    "mine": {
+      "title": "Meine Empfehlungen",
+      "intro": "Jeder Link, den du erstellt hast, und was daraus wurde. Ein Link ist 24 Stunden gültig und zählt einen Kauf. Ein Versprechen wird fällig, wenn das Rückgaberecht des Verkäufers endet — oder {days} Tage nach dem Kauf, falls der Verkäufer kein Zeitfenster genannt hat",
+      "empty": "Du hast noch nichts empfohlen. Der Button «Empfehlen» ist auf der Artikelseite, wenn der Verkäufer einen Satz verspricht",
+      "seller": "Verkauft von {company}",
+      "reward": "dir versprochen: {amount}",
+      "rewardPercent": "dir versprochen: {percent, number}% des Einkaufs",
+      "expires": "Gültig bis {at}",
+      "hold": "Voraussichtlich fällig um {at}",
+      "cancelled": "Der Kauf wurde storniert, daher ist das Versprechen hinfällig",
+      "claimedBy": "Beansprucht von {who}",
+      "note": "Es wird noch nichts ausgezahlt: Die Plattform hat keine Wallet, und wir sagen das, statt Geld zu versprechen",
+      "state": {
+        "active": "Wartet darauf, dass es jemand beansprucht",
+        "claimed": "Beansprucht, wartet auf den Kauf",
+        "hold": "Gekauft, innerhalb des Rückgaberechts",
+        "ready": "Bereit zur Auszahlung",
+        "cancelled": "Storniert",
+        "expired": "Abgelaufen ohne Kauf"
       }
     }
   }

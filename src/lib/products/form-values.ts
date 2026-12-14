@@ -48,6 +48,12 @@ export type ProductFormValues = {
    */
   warrantyMonths: string;
   warrantyTerms: string;
+  /**
+   * Ставка рекомендателю (слайс GI, ТЗ универсального профиля): умолчание владельца
+   * паспорта, наследуемое карточками продавцов. Пусто — обещания нет, и кнопки
+   * «Рекомендовать» у продавцов этой вещи не будет, пока они не назовут своё число.
+   */
+  referralPercent: string;
   /** Таможня (ТЗ WPP 17, слайс EP): шесть знаков HS и страна происхождения. */
   hsCode: string;
   originCountry: string;
@@ -93,6 +99,7 @@ export function emptyProduct(language: string): ProductFormValues {
     restrictions: [],
     warrantyMonths: "",
     warrantyTerms: "",
+    referralPercent: "",
     hsCode: "",
     originCountry: "",
     brandWebsite: "",
@@ -131,6 +138,7 @@ export function productFormValues(row: {
   restrictions: string[];
   warrantyMonths: number | null;
   warrantyTerms: string | null;
+  referralPercent: unknown;
   hsCode: string | null;
   originCountry: string | null;
   brandWebsite: string | null;
@@ -163,6 +171,8 @@ export function productFormValues(row: {
     // Гарантия производителя (слайс EJ): пусто — не названа, ноль гарантией не является.
     warrantyMonths: row.warrantyMonths ? String(row.warrantyMonths) : "",
     warrantyTerms: row.warrantyTerms ?? "",
+    // Ставка рекомендателю (слайс GI): пусто — обещания нет (правило BD).
+    referralPercent: row.referralPercent === null || row.referralPercent === undefined ? "" : String(row.referralPercent),
     hsCode: row.hsCode ?? "",
     originCountry: row.originCountry ?? "",
     // Ссылки бренда (слайс ET): в форме только адрес — сеть выводит сервер из домена.

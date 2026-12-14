@@ -418,6 +418,38 @@ export async function refreshOrder(
       console.error("class_payment_on_paid_failed", order.id, e);
     }
   }
+  // Рекомендация, приведшая покупателя (слайс GI). Запись на занятие сюда не идёт: её
+  // обещание засчитано в момент записи, а не оплаты — иначе одна покупка засчиталась бы
+  // дважды (правило BI «у факта один автор»).
+  if (changed && next === "PAID" && !order.classBookingId) {
+    try {
+      const paid = await prisma.shopOrder.findUnique({
+        where: { id: order.id },
+        select: { companyId: true, productId: true, amount: true, unit: true, currency: true, createdByUserId: true },
+      });
+      if (paid?.createdByUserId) {
+        const { attachReferralPurchase } = await import("@/lib/referrals/attach");
+        // Единица счёта бывает монетой (`coin`) и долларом службы: в валюте покупки
+        // число есть только у фиатной единицы, иначе обещание считается процентом.
+        const fiat = paid.unit !== "coin" ? Number(paid.amount) : null;
+        await attachReferralPurchase({
+          buyerUserId: paid.createdByUserId,
+          companyId: paid.companyId,
+          kind: "ORDER",
+          purchaseId: order.id,
+          items: [
+            {
+              productId: paid.productId,
+              amount: fiat,
+              currency: paid.unit === "usd" ? "USD" : (paid.currency ?? null),
+            },
+          ],
+        });
+      }
+    } catch (e) {
+      console.error("referral_attach_on_order_failed", order.id, e);
+    }
+  }
   return { status: next ?? order.status, changed, silent: false };
 }
 

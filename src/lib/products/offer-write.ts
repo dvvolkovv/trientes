@@ -168,6 +168,10 @@ export async function writeOffer(input: {
     currency: v.value.currency,
     unit: v.value.unit,
     cashbackPercent: v.value.cashbackPercent === null ? null : new Prisma.Decimal(v.value.cashbackPercent),
+    // Ставка рекомендателю (слайс GI). Пределов политики у неё нет: сколько продавец
+    // обещает тому, кто приведёт покупателя, — его дело, в отличие от кэшбэка, который
+    // ограничивает владелец своим же сотрудникам (решение ES).
+    referralPercent: v.value.referralPercent === null ? null : new Prisma.Decimal(v.value.referralPercent),
     // Ставка налога (слайс DR) — заявление продавца: платформа налогового права не
     // исполняет и консультаций не даёт, но арифметику считает и печатает в чеке.
     taxPercent: v.value.taxPercent === null ? null : new Prisma.Decimal(v.value.taxPercent),
@@ -280,6 +284,7 @@ export async function writeOffer(input: {
       price: v.value.price,
       currency: v.value.currency,
       cashbackPercent: v.value.cashbackPercent,
+      referralPercent: v.value.referralPercent,
       taxPercent: v.value.taxPercent,
       // Режим цены (слайс ER): «цена договорная» это другое обещание покупателю, чем
       // число, и в журнале «кто, что и когда» ему место.

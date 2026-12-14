@@ -70,6 +70,26 @@ export const CASHBACK_MAX = 50;
 export const MAX_SALE_RULES = 2000;
 
 /**
+ * Ставка **рекомендателю** (слайс GI). Живёт здесь, рядом с пределами и разбором цены,
+ * а не в `src/lib/referrals/rules.ts`: иначе два модуля ссылались бы друг на друга, а
+ * `referrals/rules.ts` её только переэкспортирует — читающему она видна одним местом.
+ *
+ * Пустая строка значит «обещания нет» и снимает его: ноль сюда не проходит —
+ * «рекомендация за 0 %» это обещание, которого никто не давал (правило BD).
+ */
+export function parseReferralRate(
+  raw: string,
+): { ok: true; value: number | null } | { ok: false; reason: "referral_invalid" } {
+  const text = raw.trim();
+  if (!text) return { ok: true, value: null };
+  const parsed = parseAmount(text);
+  if (parsed === null || parsed < CASHBACK_MIN || parsed > CASHBACK_MAX) {
+    return { ok: false, reason: "referral_invalid" };
+  }
+  return { ok: true, value: parsed };
+}
+
+/**
  * Цена с клавиатуры телефона: запятая и точка значат одно и то же. Больше двух знаков
  * после запятой — не цена, а опечатка: валюты с тремя знаками у нас в списке нет.
  */
@@ -85,6 +105,10 @@ export type OfferInput = {
   currency: string;
   unit: string;
   cashbackPercent: string;
+  /// Ставка **рекомендателю** (слайс GI, ТЗ универсального профиля). Пусто — программы
+  /// нет, и кнопка «Рекомендовать» на карточке не рисуется вовсе: у неё за спиной должно
+  /// стоять обещание, а не ноль (правило BD).
+  referralPercent?: string;
   /// Ставка налога, включённого в цену (слайс DR). Пусто — ставки нет, и чек о налоге
   /// молчит: «не указано» и «ноль» это разные вещи.
   taxPercent?: string;
@@ -154,6 +178,7 @@ export type OfferValue = {
   currency: string;
   unit: string;
   cashbackPercent: number | null;
+  referralPercent: number | null;
   taxPercent: number | null;
   onlineUrl: string | null;
   saleRules: string | null;
@@ -202,6 +227,7 @@ export type OfferReason =
   | "currency_invalid"
   | "unit_invalid"
   | "cashback_invalid"
+  | "referral_invalid"
   | "tax_invalid"
   | "url_invalid"
   | "visits_invalid"
@@ -232,6 +258,11 @@ export function validateOffer(input: OfferInput): { ok: true; value: OfferValue 
     }
     cashbackPercent = parsed;
   }
+
+  // Ставку рекомендателю разбирает свой модуль: её читают форма предложения, форма
+  // паспорта и дверь создания ссылки — три копии одного правила разошлись бы (AU).
+  const referral = parseReferralRate(input.referralPercent ?? "");
+  if (!referral.ok) return { ok: false, reason: "referral_invalid" };
 
   // Ставку налога разбирает свой модуль: правило одно и на предложение, и на кассу
   // (вторая копия разошлась бы с первой — болезнь списка локалей из уборки AU).
@@ -320,6 +351,7 @@ export function validateOffer(input: OfferInput): { ok: true; value: OfferValue 
       currency: input.currency,
       unit: input.unit,
       cashbackPercent,
+      referralPercent: referral.value,
       taxPercent: tax.value,
       onlineUrl,
       saleRules: rules ? rules.slice(0, MAX_SALE_RULES) : null,

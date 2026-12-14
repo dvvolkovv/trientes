@@ -2630,7 +2630,8 @@
         "productInvites": "Invitations pour remplir le passeport de quelqu’un d’autre",
         "priceRequests": "Prix négociables et sur demande",
         "offers": "Ce que les entreprises vous proposent",
-        "notifications": "Tout dans un seul fil"
+        "notifications": "Tout dans un seul fil",
+        "referrals": "Les liens que vous avez créés et ce qu'ils ont donné"
       },
       "ctx": {
         "client": "Je suis client",
@@ -4650,6 +4651,10 @@
         "subject": "Un spécialiste a répondu à {company}",
         "body": "Il y a une nouvelle réponse dans une conversation avec un spécialiste"
       }
+    },
+    "referral": {
+      "subject": "Votre recommandation a mené à un achat",
+      "text": "Votre lien a apporté un achat : {product} chez {company}.\n\nPromis pour vous : {amount}. Il sera prêt vers {date}, lorsque le délai de retour du vendeur sera expiré.\n\nRien n’est encore versé : la plateforme n’a pas de portefeuille. Toutes vos recommandations sont dans votre espace"
     }
   },
   "captcha": {
@@ -5608,7 +5613,8 @@
       "note": "Votre question est envoyée dans la messagerie du vendeur ; la réponse arrive dans vos «Messages aux boutiques».",
       "button": "Contacter le vendeur",
       "member": "C'est votre propre boutique — répondez depuis l'espace entreprise."
-    }
+    },
+    "referralBadge": "Recommandé par {who}"
   },
   "cabinetProducts": {
     "title": "Produits",
@@ -5660,7 +5666,8 @@
       "sizeChart": "Guide des tailles",
       "sizeMeasureLabel": "Nom de la mesure",
       "materials": "Matières premières",
-      "supplyChain": "Chaîne d’approvisionnement"
+      "supplyChain": "Chaîne d’approvisionnement",
+      "referralPercent": "Taux de parrainage"
     },
     "category": {
       "food": "Alimentation",
@@ -5758,7 +5765,8 @@
       "origin_too_many": "Trop de lignes de provenance.",
       "origin_row_empty": "Nommez la matière ou choisissez une étape — une ligne vide ne dit rien.",
       "origin_country_invalid": "Choisissez un pays dans la liste.",
-      "supply_stage_invalid": "Choisissez une étape de la chaîne d’approvisionnement dans la liste."
+      "supply_stage_invalid": "Choisissez une étape de la chaîne d’approvisionnement dans la liste.",
+      "referral_invalid": "Le taux de parrainage doit être entre 0,1 et 50 %, ou vide."
     },
     "info": {
       "gtin_free": "Aucun passeport avec ce code-barres pour le moment — vous êtes le premier.",
@@ -5802,7 +5810,7 @@
       "saved": "Conditions pour {country} enregistrées.",
       "allCovered": "Chaque pays auquel vous vendez a ses propres conditions.",
       "summaryTax": "taxe {percent}%",
-      "summaryCashback": "cashback {percent}%",
+      "summaryCashback": "cashback de {percent}%",
       "summaryDelivery": "livraison {days} j",
       "summaryReturn": "retours {days} j",
       "error": {
@@ -6821,7 +6829,7 @@
       "noOffer": "Définissez d’abord un prix : une promotion réduit un prix qui existe déjà.",
       "limits": "Limites définies par le détenteur du passeport et par votre propre politique : {limits}.",
       "limitDiscount": "remise jusqu’à {percent}%",
-      "limitCashback": "cashback {min}–{max}%",
+      "limitCashback": "cashback de {min} à {max}%",
       "limitCashbackMax": "cashback jusqu’à {percent}%",
       "limitCashbackOff": "cashback non autorisé",
       "limitsNone": "Aucune limite n’est définie",
@@ -7029,7 +7037,12 @@
     "photosHint": "La première image est la couverture : elle apparaît dans le catalogue et dans les liens partagés. Sélectionnez plusieurs fichiers à la fois ; les flèches permettent de modifier l'ordre.",
     "photosCover": "couverture",
     "photosLeft": "Déplacer vers la gauche",
-    "photosRight": "Déplacer vers la droite"
+    "photosRight": "Déplacer vers la droite",
+    "referral": {
+      "heading": "Taux de parrainage",
+      "percent": "Taux pour le parrain, %",
+      "note": "Votre valeur par défaut pour chaque vendeur de cet article : un vendeur peut définir son propre taux, et le plus proche l’emporte. Vide signifie aucune promesse du tout. Rien n’est encore versé : la plateforme n’a pas de portefeuille"
+    }
   },
   "scanner": {
     "open": "Scanner",
@@ -7062,6 +7075,8 @@
     "unit": "Par",
     "cashback": "Cashback, %",
     "cashbackNote": "Le taux de cashback est votre engagement envers l’acheteur. L’accumulation commence dès que le paiement via le portefeuille de la plateforme est activé.",
+    "referral": "Taux de parrainage, %",
+    "referralNote": "Ce que vous promettez à la personne qui amène un acheteur — pas le cashback de l’acheteur. Laissez vide et il n’y aura pas de programme de parrainage : le bouton « Recommander » n’apparaîtra pas sur la fiche. Rien n’est encore versé : la plateforme n’a pas de portefeuille",
     "tax": "Taux d'imposition, %",
     "taxNote": "Le prix ci-dessus inclut cette taxe ; le reçu la détaille séparément. Le taux est à votre choix — nous ne fournissons aucun conseil fiscal.",
     "taxHint": "Taux habituels dans votre pays, vérifiés {date}",
@@ -7141,7 +7156,8 @@
       "cashback_forbidden": "Votre politique d'entreprise n'autorise pas le cashback sur les offres",
       "cashback_out_of_range": "Votre politique d'entreprise autorise une autre plage de cashback — vérifiez la politique avant de modifier le taux",
       "stock_visibility_invalid": "Choisissez l’une des trois options de stock.",
-      "stock_low_invalid": "Saisissez le seuil « plus que quelques exemplaires » sous forme de nombre, ou laissez vide."
+      "stock_low_invalid": "Saisissez le seuil « plus que quelques exemplaires » sous forme de nombre, ou laissez vide.",
+      "referral_invalid": "Le taux de parrainage doit être compris entre 0,1 et 50 pour cent"
     },
     "unitsForKind": "Convient à ce type",
     "unitsAll": "Toutes les unités",
@@ -12018,6 +12034,71 @@
         "clock_same": "Le début et la fin de la plage sont identiques — ce n’est pas une plage.",
         "timezone_required": "Choisissez d’abord votre fuseau horaire : sans lui, les heures calmes ne veulent rien dire.",
         "limit_invalid": "Choisissez un nombre entre 1 et 5, ou «aucune limite»."
+      }
+    }
+  },
+  "referrals": {
+    "recommend": "Recommander",
+    "creating": "Création…",
+    "linkReady": "Votre lien est prêt — {percent, number}% promis pour vous",
+    "copy": "Copier le lien",
+    "copied": "Copié",
+    "shareText": "Regarde {product}",
+    "qrLabel": "Code QR du lien de recommandation",
+    "linkNote": "Le lien est valable 24 heures et fonctionne pour une seule personne : la première à le réclamer. Si elle achète cet article auprès de ce vendeur, votre promesse est comptée une fois. Pour recommander à nouveau, créez un nouveau lien.",
+    "error": {
+      "unauth": "Connectez-vous d’abord : un lien doit appartenir à quelqu’un.",
+      "not_found": "Nous ne connaissons pas ce lien.",
+      "no_program": "Ce vendeur ne promet rien pour une recommandation — partagez plutôt la fiche.",
+      "too_many": "Vous avez créé trop de liens aujourd’hui. Réessayez demain.",
+      "own_company": "C’est votre propre boutique : recommander votre propre article serait du gonflage, pas une recommandation.",
+      "link_expired": "Ce lien a expiré.",
+      "already_taken": "Ce lien est déjà réclamé par quelqu’un d’autre.",
+      "self_referral": "C’est votre propre lien : vous ne pouvez pas vous recommander un article à vous-même.",
+      "already_bound": "Vous avez déjà une recommandation active pour cet article — seule la première compte.",
+      "failed": "Impossible de le faire."
+    },
+    "landing": {
+      "kicker": "Recommandation",
+      "notFound": "Nous ne connaissons pas ce lien",
+      "toCatalog": "Ouvrir le catalogue",
+      "recommends": "Recommandé par {who}",
+      "seller": "Vendu par {company}",
+      "someone": "un membre de Trientes",
+      "signIn": "Connectez-vous pour réclamer ce lien",
+      "claim": "Réclamez-le et ouvrez l’article",
+      "claiming": "Réclamation…",
+      "openProduct": "Ouvrir l’article",
+      "note": "Si vous achetez cet article auprès de ce vendeur, {percent, number}% de votre achat est promis à la personne qui l’a recommandé. Rien n’est pris sur vous, et rien n’est encore versé : la plateforme n’a pas de portefeuille.",
+      "state": {
+        "active": "Ce lien est actif.",
+        "claimed": "Ce lien est déjà réclamé.",
+        "hold": "Un achat est déjà comptabilisé pour ce lien.",
+        "ready": "Un achat est déjà comptabilisé pour ce lien.",
+        "cancelled": "L’achat derrière ce lien a été annulé.",
+        "expired": "Ce lien a expiré : sa durée de vie est de 24 heures."
+      },
+      "yours": "Ce lien est revendiqué par vous — votre achat auprès de ce vendeur comptera pour la personne qui vous l’a recommandé"
+    },
+    "mine": {
+      "title": "Mes recommandations",
+      "intro": "Chaque lien que vous avez créé et ce qu’il en est advenu. Un lien vit 24 heures et compte un achat. Une promesse devient prête lorsque le délai de retour du vendeur se termine — ou {days} jours après l’achat, si le vendeur n’a indiqué aucun délai.",
+      "empty": "Vous n’avez encore rien recommandé. Le bouton « Recommander » se trouve sur la fiche de l’article, là où le vendeur promet un taux.",
+      "seller": "Vendu par {company}",
+      "reward": "promis pour vous : {amount}",
+      "rewardPercent": "promis pour vous : {percent, number}% de l’achat",
+      "expires": "Valide jusqu’au {at}",
+      "hold": "Prêt vers le {at}",
+      "cancelled": "L’achat a été annulé, donc la promesse est caduque.",
+      "claimedBy": "Réclamé par {who}",
+      "note": "Rien n’est encore versé : la plateforme n’a pas de portefeuille, et nous le disons plutôt que de promettre de l’argent.",
+      "state": {
+        "active": "En attente de quelqu’un pour le réclamer",
+        "claimed": "Réclamé, en attente de l’achat",
+        "hold": "Acheté, dans le délai de retour",
+        "ready": "Prêt à être versé",
+        "cancelled": "Annulé",
+        "expired": "Expiré sans achat"
       }
     }
   }

@@ -19,6 +19,7 @@ import {
   OriginSection,
   RestrictionsSection,
   WarrantySection,
+  ReferralSection,
   RubricSection,
   PhotosSection,
   TextSection,
@@ -231,6 +232,8 @@ export function ProductForm({
         <CustomsSection v={v} set={set} />
         {/* Ссылки бренда (ТЗ WPP 23.2, слайс ET) — блок «Основное». */}
         <BrandLinksSection v={v} set={set} />
+        {/* Ставка рекомендателю (слайс GI) — умолчание для всех продавцов этой вещи. */}
+        <ReferralSection v={v} set={set} />
       </Block>
       <Block open={opened("description")}>
         <TextSection v={v} set={set} field="description" rows={5} />
