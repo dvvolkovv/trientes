@@ -1092,7 +1092,9 @@
         "MINI_REPORTED": "Signalement d'une annonce privée",
         "PASSPORT_AI_REVIEW": "La vérification IA demande un examen humain d'un passeport",
         "MEDIA_CLAIMED": "Un ayant droit revendique un fichier média",
-        "COMPANY_OFFER_REPORTED": "Un spécialiste signale une offre commerciale"
+        "COMPANY_OFFER_REPORTED": "Un spécialiste signale une offre commerciale",
+        "CASE_OPENED": "Nouvelle demande dans votre file d’attente",
+        "CASE_READY_FOR_APPROVAL": "Vérifié et en attente de votre signature"
       }
     },
     "movedToQueues": {

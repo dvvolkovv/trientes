@@ -1092,7 +1092,9 @@
         "MINI_REPORTED": "بلاغ عن عرض بيع خاص",
         "PASSPORT_AI_REVIEW": "يتطلب الفحص الذكي مراجعة بشرية لبطاقة المنتج",
         "MEDIA_CLAIMED": "مالك حقوق يطالب بملف وسائط",
-        "COMPANY_OFFER_REPORTED": "أخصائي يبلّغ عن عرض بيع لمنشأة"
+        "COMPANY_OFFER_REPORTED": "أخصائي يبلّغ عن عرض بيع لمنشأة",
+        "CASE_OPENED": "طلب جديد في قائمة الانتظار الخاصة بكم",
+        "CASE_READY_FOR_APPROVAL": "تمت المراجعة وينتظر توقيعكم"
       }
     },
     "movedToQueues": {

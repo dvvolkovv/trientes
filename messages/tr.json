@@ -1092,7 +1092,9 @@
         "MINI_REPORTED": "Özel bir listeleme raporu",
         "PASSPORT_AI_REVIEW": "Yapay zekâ kontrolü pasaport için insan incelemesi istiyor",
         "MEDIA_CLAIMED": "Bir hak sahibi bir medya dosyası üzerinde hak iddia ediyor",
-        "COMPANY_OFFER_REPORTED": "Bir uzman bir iş teklifini bildiriyor"
+        "COMPANY_OFFER_REPORTED": "Bir uzman bir iş teklifini bildiriyor",
+        "CASE_OPENED": "Kuyruğunuzda yeni başvuru",
+        "CASE_READY_FOR_APPROVAL": "Kontrol edildi ve imzanızı bekliyor"
       }
     },
     "movedToQueues": {

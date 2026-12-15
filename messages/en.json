@@ -1092,7 +1092,9 @@
         "MINI_REPORTED": "Report on a private listing",
         "PASSPORT_AI_REVIEW": "AI check asks for a human look at a passport",
         "MEDIA_CLAIMED": "A rights holder claims a media file",
-        "COMPANY_OFFER_REPORTED": "A specialist reports a business offer"
+        "COMPANY_OFFER_REPORTED": "A specialist reports a business offer",
+        "CASE_OPENED": "New application in your queue",
+        "CASE_READY_FOR_APPROVAL": "Checked and waiting for your signature"
       }
     },
     "movedToQueues": {

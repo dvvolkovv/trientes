@@ -76,13 +76,16 @@ export async function ensureCompanyCase(company: CompanyCaseRow): Promise<string
   if (company.status === "APPROVED") return openSettledCase(company);
 
   try {
-    return await ensureCaseCore(prisma, {
+    // Звонка тут нет намеренно: это починка потерянного дела, а не поданная
+    // сейчас заявка — прогон нашёл строку, о которой никто не просил сегодня.
+    const { id } = await ensureCaseCore(prisma, {
       subjectType: "COMPANY",
       subjectId: company.id,
       title: company.displayName,
       applicantUserId: company.ownerUserId,
       openedAt: company.createdAt,
     });
+    return id;
   } catch (err) {
     console.error("[company-case] failed to ensure", { companyId: company.id, err });
     return null;

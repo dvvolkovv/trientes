@@ -20,6 +20,8 @@ const TELEGRAM_LINE: Record<AdminNotificationKind, string> = {
   PASSPORT_AI_REVIEW: "🤖 AI check asks for a human look at a passport",
   MEDIA_CLAIMED: "⚖️ A rights holder claims a media file — it is already hidden",
   COMPANY_OFFER_REPORTED: "💼 A specialist reports a business offer",
+  CASE_OPENED: "📥 New application in your queue",
+  CASE_READY_FOR_APPROVAL: "✍️ A case is checked and waits for your signature",
 };
 
 export type RaiseInput = {

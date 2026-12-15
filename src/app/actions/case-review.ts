@@ -13,6 +13,7 @@ import { countOtherApprovers } from "@/lib/cases/approvers";
 import { applyDecision, isAlreadySettled } from "@/lib/cases/decide";
 import { closePatch } from "@/lib/cases/time";
 import { isOpen } from "@/lib/cases/types";
+import { callReadyForApproval } from "@/lib/cases/queue-bell";
 
 const NOTE_MIN = 3;
 
@@ -162,6 +163,16 @@ export async function markReviewed(input: { caseId: string }) {
       payload: { from: c.status, to: "READY_FOR_APPROVAL" },
     });
   }
+  // Дело ждёт второй подписи — и об этом надо сказать тем, кто её поставит.
+  // Прежде оно стояло молча, пока утверждающий сам не заглянет в очередь.
+  await callReadyForApproval({
+    caseId: c.id,
+    subjectType: c.subjectType,
+    subjectId: c.subjectId,
+    title: c.title,
+    reviewedById: admin.userId,
+    applicantUserId: c.applicantUserId,
+  });
   revalidatePath("/", "layout");
   return { ok: true as const };
 }

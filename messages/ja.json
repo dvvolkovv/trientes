@@ -1092,7 +1092,9 @@
         "MINI_REPORTED": "プライベートリスティングの報告",
         "PASSPORT_AI_REVIEW": "AIチェックがパスポートの人手確認を要請",
         "MEDIA_CLAIMED": "権利者がメディアファイルの権利を主張",
-        "COMPANY_OFFER_REPORTED": "スペシャリストがビジネスオファーを報告しました"
+        "COMPANY_OFFER_REPORTED": "スペシャリストがビジネスオファーを報告しました",
+        "CASE_OPENED": "あなたのキューに新しい申請があります",
+        "CASE_READY_FOR_APPROVAL": "確認済みであなたの承認待ちです"
       }
     },
     "movedToQueues": {

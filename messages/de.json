@@ -1092,7 +1092,9 @@
         "MINI_REPORTED": "Meldung zu einem privaten Listing",
         "PASSPORT_AI_REVIEW": "KI-Prüfung erfordert menschliche Prüfung eines Passes",
         "MEDIA_CLAIMED": "Ein Rechteinhaber beansprucht eine Mediendatei",
-        "COMPANY_OFFER_REPORTED": "Ein Spezialist meldet ein Geschäftsangebot"
+        "COMPANY_OFFER_REPORTED": "Ein Spezialist meldet ein Geschäftsangebot",
+        "CASE_OPENED": "Neuer Antrag in deiner Warteschlange",
+        "CASE_READY_FOR_APPROVAL": "Geprüft und wartet auf deine Unterschrift"
       }
     },
     "movedToQueues": {

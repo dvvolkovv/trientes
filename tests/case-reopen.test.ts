@@ -92,8 +92,9 @@ describe("ensureCaseCore при повторной подаче", () => {
   it("открытое дело не трогает вовсе", async () => {
     const f = fakeDb({ id: "c1", status: "WAITING_APPLICANT" });
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const id = await ensureCaseCore(f.db as any, INPUT);
-    expect(id).toBe("c1");
+    const opened = await ensureCaseCore(f.db as any, INPUT);
+    // Исход назван словом: живое дело — пустое действие, и звонка по нему нет.
+    expect(opened).toEqual({ id: "c1", state: "unchanged" });
     expect(f.calls.update).toHaveLength(0);
     expect(f.calls.events).toHaveLength(0);
   });
@@ -101,8 +102,9 @@ describe("ensureCaseCore при повторной подаче", () => {
   it("решённое дело открывает заново и пишет это в журнал", async () => {
     const f = fakeDb({ id: "c2", status: "REJECTED" });
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const id = await ensureCaseCore(f.db as any, INPUT);
-    expect(id).toBe("c2");
+    const opened = await ensureCaseCore(f.db as any, INPUT);
+    // Вернувшееся в очередь дело зовёт людей так же, как новое.
+    expect(opened).toEqual({ id: "c2", state: "reopened" });
     const data = f.calls.update[0].data as AnyRec;
     expect(data.status).toBe("NEW");
     expect(data.decision).toBe(null);

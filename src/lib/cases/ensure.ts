@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { computeDue } from "./sla";
 import { reopenPatch } from "./reopen";
 import { isOpen } from "./types";
+import { callCaseOpened } from "./queue-bell";
 
 export type EnsureCaseInput = {
   subjectType: CaseSubjectType;
@@ -19,6 +20,14 @@ export type EnsureDb = Pick<
 >;
 
 /**
+ * Что случилось с делом. Нужно звонку: «заведено» и «вернулось повторной
+ * подачей» зовут людей, а «уже открыто» — пустое действие, и звонить по нему
+ * значило бы будить очередь на каждое сохранение формы.
+ */
+export type EnsureState = "created" | "reopened" | "unchanged";
+export type EnsureResult = { id: string; state: EnsureState };
+
+/**
  * Идемпотентно: у объекта ровно одно дело (@@unique([subjectType, subjectId])).
  * Параллельная подача ловится P2002 и читает чужое дело, а не падает.
  *
@@ -30,15 +39,15 @@ export type EnsureDb = Pick<
 export async function ensureCaseCore(
   db: EnsureDb,
   input: EnsureCaseInput,
-): Promise<string> {
+): Promise<EnsureResult> {
   const key = {
     subjectType_subjectId: { subjectType: input.subjectType, subjectId: input.subjectId },
   };
   const existing = await db.complianceCase.findUnique({ where: key });
   if (existing) {
-    if (isOpen(existing.status)) return existing.id;
+    if (isOpen(existing.status)) return { id: existing.id, state: "unchanged" };
     await reopen(db, existing.id, input.subjectType, input.openedAt ?? new Date());
-    return existing.id;
+    return { id: existing.id, state: "reopened" };
   }
 
   const openedAt = input.openedAt ?? new Date();
@@ -65,11 +74,13 @@ export async function ensureCaseCore(
         payload: { title: input.title.slice(0, 200) },
       },
     });
-    return created.id;
+    return { id: created.id, state: "created" };
   } catch (err) {
     if ((err as { code?: string }).code === "P2002") {
       const other = await db.complianceCase.findUnique({ where: key });
-      if (other) return other.id;
+      // Гонка двух подач: чужое дело — такой же годный исход, как своё, но
+      // звонок по нему уже сделал тот, кто успел первым.
+      if (other) return { id: other.id, state: "unchanged" };
     }
     throw err;
   }
@@ -110,7 +121,21 @@ async function reopen(
 
 export async function ensureCase(input: EnsureCaseInput): Promise<string | null> {
   try {
-    return await ensureCaseCore(prisma, input);
+    const { id, state } = await ensureCaseCore(prisma, input);
+    // Звонок — у этой двери, а не в ядре: ядром пользуется и починка потерянных
+    // дел (`ensureCompanyCase`), а она находит старую строку, а не принимает
+    // заявку человека, и будить ею очередь незачем.
+    if (state !== "unchanged") {
+      await callCaseOpened({
+        caseId: id,
+        subjectType: input.subjectType,
+        subjectId: input.subjectId,
+        title: input.title,
+        applicantUserId: input.applicantUserId,
+        ...(state === "reopened" ? { reopened: true } : {}),
+      });
+    }
+    return id;
   } catch (err) {
     console.error(`[cases] failed to open case for ${input.subjectType}:${input.subjectId}`, err);
     return null;

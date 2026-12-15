@@ -1092,7 +1092,9 @@
         "MINI_REPORTED": "Informe sobre un listado privado",
         "PASSPORT_AI_REVIEW": "La verificación de IA solicita una revisión humana de un pasaporte",
         "MEDIA_CLAIMED": "Un titular de derechos reclama un archivo multimedia",
-        "COMPANY_OFFER_REPORTED": "Un especialista informa de una oferta comercial"
+        "COMPANY_OFFER_REPORTED": "Un especialista informa de una oferta comercial",
+        "CASE_OPENED": "Nueva solicitud en tu cola",
+        "CASE_READY_FOR_APPROVAL": "Revisada y esperando tu firma"
       }
     },
     "movedToQueues": {

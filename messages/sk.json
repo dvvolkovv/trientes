@@ -1092,7 +1092,9 @@
         "MINI_REPORTED": "Nahlásenie súkromného zaradenia",
         "PASSPORT_AI_REVIEW": "Kontrola AI žiada ľudské posúdenie pasu",
         "MEDIA_CLAIMED": "Držiteľ práv si nárokuje mediálny súbor",
-        "COMPANY_OFFER_REPORTED": "Špecialista nahlásil obchodnú ponuku"
+        "COMPANY_OFFER_REPORTED": "Špecialista nahlásil obchodnú ponuku",
+        "CASE_OPENED": "Nová žiadosť vo vašom fronte",
+        "CASE_READY_FOR_APPROVAL": "Skontrolované a čaká na váš podpis"
       }
     },
     "movedToQueues": {

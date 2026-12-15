@@ -1092,7 +1092,9 @@
         "MINI_REPORTED": "Prijava privatnog uvrštenja",
         "PASSPORT_AI_REVIEW": "AI provjera traži ljudski pregled putovnice",
         "MEDIA_CLAIMED": "Nositelj prava polaže pravo na medijsku datoteku",
-        "COMPANY_OFFER_REPORTED": "Stručnjak je prijavio poslovnu ponudu"
+        "COMPANY_OFFER_REPORTED": "Stručnjak je prijavio poslovnu ponudu",
+        "CASE_OPENED": "Novi zahtjev u vašem redu",
+        "CASE_READY_FOR_APPROVAL": "Provjereno i čeka vaš potpis"
       }
     },
     "movedToQueues": {

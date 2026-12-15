@@ -1092,7 +1092,9 @@
         "MINI_REPORTED": "对私人挂牌的举报",
         "PASSPORT_AI_REVIEW": "AI 检查请求人工审核护照",
         "MEDIA_CLAIMED": "权利人对一份媒体文件提出主张",
-        "COMPANY_OFFER_REPORTED": "一位专家报告了一条商业报价"
+        "COMPANY_OFFER_REPORTED": "一位专家报告了一条商业报价",
+        "CASE_OPENED": "您的队列中有新的申请",
+        "CASE_READY_FOR_APPROVAL": "已检查，正等待您的签名"
       }
     },
     "movedToQueues": {

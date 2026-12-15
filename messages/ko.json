@@ -1092,7 +1092,9 @@
         "MINI_REPORTED": "개인 등록에 대한 신고",
         "PASSPORT_AI_REVIEW": "AI 검토가 여권에 대한 사람의 확인을 요청합니다",
         "MEDIA_CLAIMED": "권리자가 미디어 파일을 주장함",
-        "COMPANY_OFFER_REPORTED": "전문가가 비즈니스 제안을 신고함"
+        "COMPANY_OFFER_REPORTED": "전문가가 비즈니스 제안을 신고함",
+        "CASE_OPENED": "대기 중인 새 신청이 있습니다",
+        "CASE_READY_FOR_APPROVAL": "검토 완료, 서명 대기 중입니다"
       }
     },
     "movedToQueues": {

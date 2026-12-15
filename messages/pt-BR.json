@@ -1092,7 +1092,9 @@
         "MINI_REPORTED": "Denúncia em uma listagem privada",
         "PASSPORT_AI_REVIEW": "Checagem de IA solicita revisão humana de um passaporte",
         "MEDIA_CLAIMED": "Um titular de direitos reivindica um arquivo de mídia",
-        "COMPANY_OFFER_REPORTED": "Um especialista relata uma oferta de negócios"
+        "COMPANY_OFFER_REPORTED": "Um especialista relata uma oferta de negócios",
+        "CASE_OPENED": "Nova aplicação na sua fila",
+        "CASE_READY_FOR_APPROVAL": "Verificado e aguardando sua assinatura"
       }
     },
     "movedToQueues": {

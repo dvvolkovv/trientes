@@ -49,8 +49,8 @@ describe("ensureCaseCore", () => {
   it("заводит дело со сроком и журнальной записью", async () => {
     const f = makeFakePrisma();
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const id = await ensureCaseCore(f.prisma as any, INPUT);
-    expect(id).toBe("case1");
+    const opened = await ensureCaseCore(f.prisma as any, INPUT);
+    expect(opened).toEqual({ id: "case1", state: "created" });
     const created = f.state.cases["COMPANY:co1"] as AnyRec;
     expect((created.dueAt as Date).toISOString()).toBe("2026-11-20T10:00:00.000Z");
     expect(created.slaSeconds).toBe(7 * 24 * 3600);
@@ -65,7 +65,10 @@ describe("ensureCaseCore", () => {
     const a = await ensureCaseCore(f.prisma as any, INPUT);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const b = await ensureCaseCore(f.prisma as any, INPUT);
-    expect(b).toBe(a);
+    expect(b.id).toBe(a.id);
+    // Исход назван словом: по нему звонок решает, будить ли очередь. Повторный
+    // вызов на живом деле — пустое действие, и звонка по нему быть не должно.
+    expect(b.state).toBe("unchanged");
     expect(Object.keys(f.state.cases)).toHaveLength(1);
     expect(f.state.events).toHaveLength(1);
   });
@@ -82,7 +85,10 @@ describe("ensureCaseCore", () => {
       throw err;
     });
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    await expect(ensureCaseCore(f.prisma as any, INPUT)).resolves.toBe("case9");
+    await expect(ensureCaseCore(f.prisma as any, INPUT)).resolves.toEqual({
+      id: "case9",
+      state: "unchanged",
+    });
   });
 
   it("длинное название обрезается, а не роняет вставку", async () => {
