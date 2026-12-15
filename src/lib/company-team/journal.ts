@@ -30,6 +30,10 @@ export const COMPANY_ACTIONS = [
   "PRODUCT_REVISION_DECIDED",
   "PRODUCT_REVISION_WITHDRAWN",
   "PRODUCT_VOICED",
+  // Слайс GL: картинка товара сделана ИИ и сохранена в паспорт. Две строки, потому что
+  // это два разных факта: платный вызов и попадание кадра на витрину.
+  "PRODUCT_IMAGE_GENERATED",
+  "PRODUCT_IMAGE_SAVED",
   // Слайс DQ: ИИ-проверка паспорта. По этой строке считается суточный предел — своей
   // таблицы под счётчик не заводим (решение BZ).
   "PRODUCT_AI_CHECKED",

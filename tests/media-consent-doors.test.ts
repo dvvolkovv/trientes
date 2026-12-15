@@ -16,6 +16,8 @@ const DOORS = [
   "src/app/api/mini/media/upload/route.ts",
   "src/app/api/ads/media/upload/route.ts",
   "src/app/api/course-video/upload/route.ts",
+  // Слайс GL: сохранение картинки, сделанной ИИ, — такая же дверь загрузки.
+  "src/app/api/products/image/[jobId]/save/route.ts",
 ];
 
 const REF_KINDS = [
