@@ -1,0 +1,151 @@
+import { describe, expect, it } from "vitest";
+import {
+  IMAGE_CHAIN_MAX,
+  IMAGE_ISSUES_MAX,
+  IMAGE_PER_DAY,
+  IMAGE_PRICE_USD,
+  IMAGE_TEXT_PRICE_USD,
+  chainDepthOk,
+  isOwnCompanyPhoto,
+  jobStuck,
+  parseInstruction,
+  parsePlan,
+  parseVerify,
+  priceOf,
+} from "@/lib/products/image-rules";
+
+/**
+ * Граница слайса GL. Здесь вся защита: что мы берём источником, что принимаем от чужой
+ * модели и во что это обходится. Платный вызов такое не проверяет — он только тратит
+ * деньги, поэтому правила чистые и накрыты тестом (приём DQ и GJ).
+ */
+const C = "cmx0ivjni0001wj1lafk7lyr7";
+const HEX = "0123456789abcdef0123456789abcdef";
+
+describe("источник — только своё фото", () => {
+  it("принимает свой кадр во всех трёх расширениях", () => {
+    for (const ext of ["png", "jpg", "webp"]) {
+      expect(isOwnCompanyPhoto(`/uploads/products/${C}/${HEX}.${ext}`, C)).toBe(true);
+    }
+  });
+
+  it("отвергает чужое предприятие", () => {
+    expect(isOwnCompanyPhoto(`/uploads/products/other-company/${HEX}.png`, C)).toBe(false);
+  });
+
+  it("отвергает имя не из 32 hex, выход из каталога и исполняемую разметку", () => {
+    expect(isOwnCompanyPhoto(`/uploads/products/${C}/short.png`, C)).toBe(false);
+    expect(isOwnCompanyPhoto(`/uploads/products/${C}/${HEX.toUpperCase()}.png`, C)).toBe(false);
+    expect(isOwnCompanyPhoto(`/uploads/products/${C}/../${HEX}.png`, C)).toBe(false);
+    expect(isOwnCompanyPhoto(`/uploads/products/${C}/${HEX}.svg`, C)).toBe(false);
+    expect(isOwnCompanyPhoto(`/uploads/ads/${C}/${HEX}.png`, C)).toBe(false);
+  });
+
+  it("отвергает чужой хост и не-строку", () => {
+    expect(isOwnCompanyPhoto(`https://evil.example/uploads/products/${C}/${HEX}.png`, C)).toBe(false);
+    expect(isOwnCompanyPhoto(null, C)).toBe(false);
+  });
+});
+
+describe("цепочка правок", () => {
+  it("пятый шаг законен, шестого нет", () => {
+    expect(chainDepthOk(0)).toBe(true);
+    expect(chainDepthOk(IMAGE_CHAIN_MAX - 1)).toBe(true);
+    expect(chainDepthOk(IMAGE_CHAIN_MAX)).toBe(false);
+  });
+});
+
+describe("цена", () => {
+  it("резерв считает все три шага, а отказ — только разбор", () => {
+    expect(priceOf("reserve")).toBeCloseTo(IMAGE_PRICE_USD + IMAGE_TEXT_PRICE_USD * 2, 6);
+    expect(priceOf("refused")).toBeCloseTo(IMAGE_TEXT_PRICE_USD, 6);
+    expect(priceOf("generate")).toBeCloseTo(IMAGE_PRICE_USD + IMAGE_TEXT_PRICE_USD, 6);
+    expect(priceOf("edit")).toBeCloseTo(IMAGE_PRICE_USD + IMAGE_TEXT_PRICE_USD * 2, 6);
+  });
+
+  it("суточный потолок — десять кадров", () => {
+    expect(IMAGE_PER_DAY).toBe(10);
+  });
+});
+
+describe("повисшее задание", () => {
+  it("свежее — работает, старое — сорвалось", () => {
+    const now = Date.now();
+    expect(jobStuck("RUNNING", new Date(now - 60_000), now)).toBe(false);
+    expect(jobStuck("RUNNING", new Date(now - 30 * 60_000), now)).toBe(true);
+    expect(jobStuck("PENDING", new Date(now - 30 * 60_000), now)).toBe(true);
+    // Ждёт человека — часы ему не судьи: подтверждение он даст, когда прочтёт.
+    expect(jobStuck("NEEDS_CONFIRM", new Date(now - 30 * 60_000), now)).toBe(false);
+    expect(jobStuck("DONE", new Date(now - 30 * 60_000), now)).toBe(false);
+  });
+});
+
+describe("задание человека", () => {
+  it("пустое не принимается, длинное обрезается молча не бывает", () => {
+    expect(parseInstruction("   ")).toBeNull();
+    expect(parseInstruction("убери фон")).toBe("убери фон");
+    expect(parseInstruction("x".repeat(5000))).toBeNull();
+  });
+});
+
+describe("разбор ответа шага «разобрать задание»", () => {
+  it("читает годный ответ", () => {
+    const r = parsePlan(
+      JSON.stringify({ action: "edit", prompt: "Remove the background", changesProduct: false, note: "" }),
+    );
+    expect(r).toEqual({
+      ok: true,
+      value: { action: "edit", prompt: "Remove the background", changesProduct: false, note: null },
+    });
+  });
+
+  it("читает ответ в заборе из обратных кавычек", () => {
+    const r = parsePlan('```json\n{"action":"generate","prompt":"A cup of tea on a table"}\n```');
+    expect(r.ok).toBe(true);
+    if (r.ok) expect(r.value.action).toBe("generate");
+  });
+
+  it("принимает отказ модели с причиной и без промпта", () => {
+    const r = parsePlan(JSON.stringify({ action: "refuse", note: "просят подделать сертификат" }));
+    expect(r.ok).toBe(true);
+    if (r.ok) {
+      expect(r.value.action).toBe("refuse");
+      expect(r.value.note).toContain("сертификат");
+    }
+  });
+
+  it("отвергает мусор, чужое действие и пустой промпт", () => {
+    expect(parsePlan("не json").ok).toBe(false);
+    expect(parsePlan(JSON.stringify({ action: "delete", prompt: "x" })).ok).toBe(false);
+    expect(parsePlan(JSON.stringify({ action: "edit", prompt: "   " })).ok).toBe(false);
+  });
+
+  it("промпт не на латинице отвергает: модель рисует по-английски", () => {
+    expect(parsePlan(JSON.stringify({ action: "edit", prompt: "убери фон у банки" })).ok).toBe(false);
+  });
+
+  it("не-булев признак правки товара читает как «нет», а не как «да»", () => {
+    const r = parsePlan(JSON.stringify({ action: "edit", prompt: "Remove background", changesProduct: "yes" }));
+    expect(r.ok).toBe(true);
+    if (r.ok) expect(r.value.changesProduct).toBe(false);
+  });
+});
+
+describe("разбор ответа сверки", () => {
+  it("читает годный ответ", () => {
+    const r = parseVerify(JSON.stringify({ verdict: "changed", issues: ["цвет крышки другой"] }));
+    expect(r).toEqual({ verdict: "changed", issues: ["цвет крышки другой"] });
+  });
+
+  it("незнакомый вердикт читает как «не разобрать», а не как «сошлось»", () => {
+    expect(parseVerify(JSON.stringify({ verdict: "ok" })).verdict).toBe("unclear");
+    expect(parseVerify("мусор").verdict).toBe("unclear");
+  });
+
+  it("список расхождений чистит и ограничивает", () => {
+    const many = Array.from({ length: 20 }, (_, i) => `строка ${i}`);
+    const r = parseVerify(JSON.stringify({ verdict: "changed", issues: [...many, 7, null, "  "] }));
+    expect(r.issues).toHaveLength(IMAGE_ISSUES_MAX);
+    expect(parseVerify(JSON.stringify({ verdict: "intact", issues: "нет" })).issues).toEqual([]);
+  });
+});
