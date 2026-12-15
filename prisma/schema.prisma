@@ -121,8 +121,8 @@ model User {
   /// Рекомендации этого человека и ссылки, закреплённые за ним как за покупателем
   /// (слайс GI). Две разные стороны одной строки: свою он завёл сам (уходит
   /// каскадом), чужая принадлежит рекомендателю (отвязывается — `SetNull`).
-  referralsMade           ReferralLink[]            @relation("ReferralRecommender")
-  referralsTaken          ReferralLink[]            @relation("ReferralClaimer")
+  referralsMade            ReferralLink[]            @relation("ReferralRecommender")
+  referralsTaken           ReferralLink[]            @relation("ReferralClaimer")
   /// Цвет контура кнопки раздела админки, лично у этого оператора: словарь
   /// «ключ раздела → ключ цвета» (слайс BS). Своей таблицы нет — словарь
   /// читается и пишется целиком, искать в нём нечего.
@@ -227,6 +227,7 @@ model User {
   productNotesResolved     ProductNote[]            @relation("ProductNoteResolver")
   attestationsRevoked      ProductAttestation[]     @relation("AttestationRevoker")
   productAudio             ProductAudio[]           @relation("ProductAudioAuthor")
+  productImageJobs         ProductImageJob[]        @relation("ProductImageActor")
   productAiChecks          ProductAiCheck[]
   productReviews           ProductReview[]          @relation("ProductReviewAuthor")
   /// Оценки за занятия, которые поставили ему как преподавателю (слайс FJ).
@@ -1319,6 +1320,7 @@ model Company {
   productLots        ProductLot[]          @relation("CompanyProductLots")
   productOffers      ProductOffer[]
   productImports     ProductImport[]
+  productImageJobs   ProductImageJob[]     @relation("ProductImageCompany")
   recallsDeclared    ProductRecall[]       @relation("RecallCompany")
   recallChecks       ProductRecallCheck[]  @relation("RecallCheckCompany")
 
@@ -1403,26 +1405,26 @@ model Company {
 
   /// Криптоучёт (слайс CR, ТЗ 6.8): адреса получения и книга операций в монете и
   /// фиате. Приход из кассы строкой операции не дублируется — у числа один автор.
-  accessRequests   SellerAccessRequest[]    @relation("SellerAccessApplicant")
-  dealerList       CompanyDealer[]          @relation("DealerListOwner")
-  wholesaleSet     WholesalePrice[]         @relation("WholesaleOwner")
-  wholesaleGot     WholesalePrice[]         @relation("WholesaleBuyer")
-  priceAsked       PriceRequest[]           @relation("PriceRequestBuyer")
-  priceAskedOf     PriceRequest[]           @relation("PriceRequestOwner")
-  dealerFor        CompanyDealer[]          @relation("DealerListMember")
-  cryptoAddresses  CompanyCryptoAddress[]
-  cryptoOperations CompanyCryptoOperation[]
-  mediaAssets      MediaAsset[]             @relation("MediaAssetCompany")
+  accessRequests    SellerAccessRequest[]    @relation("SellerAccessApplicant")
+  dealerList        CompanyDealer[]          @relation("DealerListOwner")
+  wholesaleSet      WholesalePrice[]         @relation("WholesaleOwner")
+  wholesaleGot      WholesalePrice[]         @relation("WholesaleBuyer")
+  priceAsked        PriceRequest[]           @relation("PriceRequestBuyer")
+  priceAskedOf      PriceRequest[]           @relation("PriceRequestOwner")
+  dealerFor         CompanyDealer[]          @relation("DealerListMember")
+  cryptoAddresses   CompanyCryptoAddress[]
+  cryptoOperations  CompanyCryptoOperation[]
+  mediaAssets       MediaAsset[]             @relation("MediaAssetCompany")
+  /// Уведомления людей, помеченные этим предприятием (слайс GH).
+  userNotifications UserNotification[]       @relation("UserNotificationCompany")
+  /// Рекомендации на товары этого продавца (слайс GI).
+  referralLinks     ReferralLink[]
 
   @@index([ownerUserId])
   @@index([status, createdAt])
   @@index([kybStatus])
   @@index([deletedAt])
   @@index([suspendedAt])
-  /// Уведомления людей, помеченные этим предприятием (слайс GH).
-  userNotifications UserNotification[] @relation("UserNotificationCompany")
-  /// Рекомендации на товары этого продавца (слайс GI).
-  referralLinks     ReferralLink[]
 }
 
 /// Правка карточки предприятия, ждущая решения модератора.
@@ -2724,7 +2726,7 @@ model UserNotification {
 
   /// Исход доставки: какие каналы сработали и почему остальные нет. Пусто — в
   /// каналы не уходило вовсе.
-  channels    String[] @default([])
+  channels    String[]  @default([])
   /// Причина молчания каналов: `quiet_hours`, `daily_limit` или пусто.
   heldReason  String?
   /// Когда ушло в каналы. По нему считается дневной предел — своей таблицы под
@@ -3205,6 +3207,7 @@ model Product {
   notes          ProductNote[]
   wholesale      WholesalePrice[]
   priceRequests  PriceRequest[]
+  imageJobs      ProductImageJob[]
 
   @@index([category, createdAt])
   @@index([ownerCompanyId])
@@ -6612,6 +6615,112 @@ model ProductAiCheck {
   @@index([verdict, checkedAt])
 }
 
+/// Задание на картинку товара (слайс GL): правка своего фото или создание с нуля.
+///
+/// Своя таблица, а не строка журнала предприятия (которым меряются озвучки DL и BZ):
+/// журнал хранит «кто, что и когда», а здесь нужны **деньги, модель, вердикт, цепочка
+/// и адрес результата** — и нужны они будущей оплате в TRI, которую владелец назвал
+/// отдельным проектом. Журнал при этом тоже пишется: он читается рассказом, а таблица
+/// служит счётом.
+///
+/// Строка заводится **до** вызова Google, в одной транзакции с подсчётом суточного и
+/// месячного расхода (решение владельца): открытая дверь — открытый кошелёк, и двойной
+/// клик не должен пройти дважды.
+model ProductImageJob {
+  id String @id @default(cuid())
+
+  companyId String
+  company   Company @relation("ProductImageCompany", fields: [companyId], references: [id], onDelete: Cascade)
+
+  /// Паспорт переживает предприятие, которое его набрало (правило BB), поэтому SetNull.
+  productId String?
+  product   Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  /// Кто нажал. Авторство в хозяйственном журнале — подпись, а не владение (правило FG).
+  actorUserId String?
+  actor       User?   @relation("ProductImageActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  /// Повтор правки над результатом: у каждого шага свой промпт, своя цена и свой
+  /// вердикт, и «правка правки» одной строкой не дала бы ответить, за что заплачено.
+  parentId String?
+  parent   ProductImageJob?  @relation("ProductImageChain", fields: [parentId], references: [id], onDelete: SetNull)
+  children ProductImageJob[] @relation("ProductImageChain")
+
+  status ProductImageStatus  @default(PENDING)
+  action ProductImageAction?
+
+  /// Задание человека, как он его дал (набрал или надиктовал).
+  instruction    String    @db.Text
+  /// Язык речи, если диктовал: его называет whisper, своей таблицы языков не держим.
+  spokenLanguage String?
+  /// Английский промпт от шага разбора. Пишет его модель, а не мы.
+  prompt         String?   @db.Text
+  /// Пояснение модели: причина отказа или оговорка «это изменит сам товар».
+  note           String?   @db.Text
+  changesProduct Boolean   @default(false)
+  /// «Всё равно сделать»: подтверждение человека на правку, меняющую сам товар.
+  confirmedAt    DateTime?
+
+  /// Адрес исходника — из базы, а не из запроса (решение владельца о путях от клиента).
+  sourceUrl    String?
+  /// Исходное фото **цепочки**: с ним сверяет шаг 3, иначе пятая правка сверялась бы с
+  /// четвёртой и «товар тот же» ничего не значило бы.
+  chainRootUrl String?
+
+  /// Имя файла черновика в приватном корне. Публичным он становится только нажатием.
+  resultName  String?
+  resultBytes Int?
+  width       Int?
+  height      Int?
+
+  verdict ProductImageVerdict?
+  /// Список расхождений словами. `changed` ничего не запрещает (решение владельца).
+  issues  Json?
+
+  textModel  String?
+  imageModel String?
+  /// Расход по прайсу Google. У `PENDING` это резерв (разбор + кадр + сверка), у
+  /// законченной строки — цена по факту сделанных шагов.
+  priceUsd   Decimal @default(0) @db.Decimal(10, 6)
+
+  failReason String?
+
+  /// Куда сохранён публичный файл. По нему же сервер ставит флаг «ИИ» у кадра паспорта.
+  savedUrl String?
+  savedAt  DateTime?
+
+  createdAt  DateTime  @default(now())
+  finishedAt DateTime?
+
+  @@index([companyId, createdAt])
+  @@index([status, createdAt])
+  @@index([savedUrl])
+}
+
+/// Состояние задания. `NEEDS_CONFIRM` — шаг разбора сказал «это изменит сам товар», и
+/// дальше решает человек; `REFUSED` — модель отказалась, и слот суток возвращается.
+enum ProductImageStatus {
+  PENDING
+  NEEDS_CONFIRM
+  RUNNING
+  DONE
+  REFUSED
+  FAILED
+}
+
+enum ProductImageAction {
+  EDIT
+  GENERATE
+  REFUSE
+}
+
+/// Сверка результата с исходником цепочки: товар тот же, товар изменился, не разобрать.
+enum ProductImageVerdict {
+  INTACT
+  CHANGED
+  UNCLEAR
+}
+
 /// Мини-паспорт частного лица (ТЗ WPP раздел 20), слайс DN.
 ///
 /// Своя таблица, а не `Product` с флагом: тот — карточка мира с чужими продавцами,
@@ -7773,13 +7882,13 @@ model ReferralLink {
   /// Покупка, которую привела ссылка. Вид — `SALE` | `CLASS` | `ORDER`: не enum, потому
   /// что новый вид покупки не должен требовать миграции, а негодный отсекается разбором
   /// (решение CO).
-  purchaseKind String?
-  purchaseId   String?
-  purchasedAt  DateTime?
+  purchaseKind   String?
+  purchaseId     String?
+  purchasedAt    DateTime?
   /// Сумма покупки и обещанное вознаграждение — снимком, в валюте покупки. Валюты не
   /// складываются (CK, CL, EI), поэтому итога поверх них в кабинете нет.
-  purchaseAmount Decimal? @db.Decimal(30, 8)
-  rewardAmount   Decimal? @db.Decimal(30, 8)
+  purchaseAmount Decimal?  @db.Decimal(30, 8)
+  rewardAmount   Decimal?  @db.Decimal(30, 8)
   currency       String?
 
   /// Когда кончается срок возврата продавца и обещание становится готовым к начислению

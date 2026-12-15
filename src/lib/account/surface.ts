@@ -45,6 +45,11 @@ export const PERSONAL_SURFACE: Record<string, SurfaceEntry> = {
   StaffMfa: { included: false, why: "secret" },
   PushSubscription: { included: true },
 
+  // Хозяйственные расходы предприятия, где человек — подпись
+  /// Задание на картинку товара (GL): расход предприятия, а не сведения о человеке.
+  /// Свои действия он видит в журнале того же предприятия.
+  ProductImageJob: { included: false, why: "journal" },
+
   // Личные предпочтения и закладки
   UserInterest: { included: true },
   Watchlist: { included: true },
