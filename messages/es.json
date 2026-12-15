@@ -3257,6 +3257,10 @@
     "talerNetwork": {
       "title": "Transferencias en la red Taler",
       "line": "Transferencias en la red Taler, 24 h: {amount} {symbol} ({count, plural, one {# transferencia} other {# transferencias}}), incl. transferencias del puente Trientes: {ours} {symbol} ({oursCount})",
+      "total": "Todo el tiempo (desde {date}): {amount} {symbol} ({count, plural, one {# transferencia} other {# transferencias}}), incl. transferencias del puente Trientes: {ours} {symbol} ({oursCount})",
+      "totalPartial": "Desde {date}: {amount} {symbol} ({count, plural, one {# transferencia} other {# transferencias}}), incl. transferencias del puente Trientes: {ours} {symbol} ({oursCount})",
+      "last30": "Últimos 30 días: {amount} {symbol} ({count, plural, one {# transferencia} other {# transferencias}}), incl. transferencias del puente Trientes: {ours} {symbol} ({oursCount})",
+      "bigDays": "Los días con grandes volúmenes reflejan participantes individuales moviendo fondos entre sus propias cuentas.",
       "note": "Una transferencia por puente son dos transferencias Taler: la del usuario a la dirección de la orden y el barrido del puente a la cuenta agrupada. La segunda se cuenta como Trientes, por lo que el volumen de la red supera la suma de las transferencias por puente.",
       "noDay": "El servicio aún no ha cubierto 24 horas completas, por lo que no hay una cifra diaria.",
       "chartTitle": "Transferencias en la red Taler, {symbol}",
@@ -3265,7 +3269,7 @@
       "legendTotal": "Todas las transferencias",
       "legendOurs": "Puente Trientes",
       "hover": "{amount} {symbol} ({count, plural, one {# transferencia} other {# transferencias}}) · puente Trientes: {ours} {symbol} ({oursCount})",
-      "windowDays": "Se muestran los últimos 90 días",
+      "windowDays": "Desde {date}",
       "windowHours": "Se muestran las últimas 72 horas",
       "asOf": "datos a {at}",
       "backfill": "Datos desde {date}; el historial aún se está cargando"

@@ -3257,6 +3257,10 @@
     "talerNetwork": {
       "title": "Taler-Netzwerküberweisungen",
       "line": "Taler-Netzwerküberweisungen, 24 Std.: {amount} {symbol} ({count, plural, one {# Überweisung} other {# Überweisungen}}), davon Überweisungen der Trientes-Bridge: {ours} {symbol} ({oursCount})",
+      "total": "Gesamt (seit {date}): {amount} {symbol} ({count, plural, one {# Überweisung} other {# Überweisungen}}), davon Überweisungen der Trientes-Bridge: {ours} {symbol} ({oursCount})",
+      "totalPartial": "Seit {date}: {amount} {symbol} ({count, plural, one {# Überweisung} other {# Überweisungen}}), davon Überweisungen der Trientes-Bridge: {ours} {symbol} ({oursCount})",
+      "last30": "Letzte 30 Tage: {amount} {symbol} ({count, plural, one {# Überweisung} other {# Überweisungen}}), davon Überweisungen der Trientes-Bridge: {ours} {symbol} ({oursCount})",
+      "bigDays": "Große Tage spiegeln einzelne Teilnehmer wider, die Gelder zwischen ihren eigenen Konten verschieben.",
       "note": "Eine Bridge-Überweisung besteht aus zwei Taler-Überweisungen: der des Nutzers an die Order-Adresse und der Ausschüttung der Bridge auf das Sammelkonto. Die zweite wird als Trientes gezählt, daher übersteigt das Netzwerkvolumen die Summe der Bridge-Überweisungen.",
       "noDay": "Der Dienst läuft noch keine vollen 24 Stunden, daher gibt es noch keinen Tageswert.",
       "chartTitle": "Taler-Netzwerküberweisungen, {symbol}",
@@ -3265,7 +3269,7 @@
       "legendTotal": "Alle Überweisungen",
       "legendOurs": "Trientes-Bridge",
       "hover": "{amount} {symbol} ({count, plural, one {# Überweisung} other {# Überweisungen}}) · Trientes-Bridge: {ours} {symbol} ({oursCount})",
-      "windowDays": "Letzte 90 Tage angezeigt",
+      "windowDays": "Seit {date}",
       "windowHours": "Letzte 72 Stunden angezeigt",
       "asOf": "Datenstand: {at}",
       "backfill": "Daten ab {date}; Verlauf wird noch geladen."

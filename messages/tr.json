@@ -3257,6 +3257,10 @@
     "talerNetwork": {
       "title": "Taler ağ transferleri",
       "line": "Taler ağı transferleri, 24 sa: {amount} {symbol} ({count, plural, one {# transfer} other {# transfer}}), bunlardan Trientes köprüsü transferleri: {ours} {symbol} ({oursCount})",
+      "total": "Tüm zamanlar ({date} tarihinden beri): {amount} {symbol} ({count, plural, one {# transfer} other {# transfer}}), bunlardan Trientes köprüsü transferleri: {ours} {symbol} ({oursCount})",
+      "totalPartial": "{date} tarihinden beri: {amount} {symbol} ({count, plural, one {# transfer} other {# transfer}}), bunlardan Trientes köprüsü transferleri: {ours} {symbol} ({oursCount})",
+      "last30": "Son 30 gün: {amount} {symbol} ({count, plural, one {# transfer} other {# transfer}}), bunlardan Trientes köprüsü transferleri: {ours} {symbol} ({oursCount})",
+      "bigDays": "Büyük günler, bireysel katılımcıların kendi hesapları arasında fon taşımasını yansıtır",
       "note": "Bir köprü transferi iki Taler transferidir: kullanıcının sipariş adresine yaptığı transfer ve köprünün ortak hesaba yaptığı süpürme. İkincisi Trientes olarak sayılır, bu nedenle ağ hacmi köprü transferlerinin toplamını aşar.",
       "noDay": "Hizmet henüz tam bir 24 saati kapsamıyor, bu yüzden günlük bir veri yok.",
       "chartTitle": "Taler ağ transferleri, {symbol}",
@@ -3265,7 +3269,7 @@
       "legendTotal": "Tüm transferler",
       "legendOurs": "Trientes köprüsü",
       "hover": "{amount} {symbol} ({count, plural, one {# transfer} other {# transfer}}) · Trientes köprüsü: {ours} {symbol} ({oursCount})",
-      "windowDays": "Son 90 gün gösteriliyor",
+      "windowDays": "{date} tarihinden beri",
       "windowHours": "Son 72 saat gösteriliyor",
       "asOf": "veri tarihi {at}",
       "backfill": "{date} tarihinden itibaren veri; geçmiş hâlâ yükleniyor."

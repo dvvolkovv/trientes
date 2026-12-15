@@ -3257,6 +3257,10 @@
     "talerNetwork": {
       "title": "تحويلات شبكة Taler",
       "line": "تحويلات شبكة Taler خلال 24 ساعة: {amount} {symbol} ({count, plural, other {# تحويل}})، منها تحويلات جسر Trientes: {ours} {symbol} ({oursCount})",
+      "total": "الإجمالي (منذ {date}): {amount} {symbol} ({count, plural, other {# تحويل}})، منها تحويلات جسر Trientes: {ours} {symbol} ({oursCount})",
+      "totalPartial": "منذ {date}: {amount} {symbol} ({count, plural, other {# تحويل}})، منها تحويلات جسر Trientes: {ours} {symbol} ({oursCount})",
+      "last30": "آخر 30 يومًا: {amount} {symbol} ({count, plural, other {# تحويل}})، منها تحويلات جسر Trientes: {ours} {symbol} ({oursCount})",
+      "bigDays": "تعكس الأيام الكبيرة قيام مشاركين أفراد بنقل الأموال بين حساباتهم الخاصة.",
       "note": "تحويل الجسر هو عمليتا تحويل عبر Taler: تحويل المستخدِم إلى عنوان الطلب وتحويل السحب من الجسر إلى الحساب المجمَّع. تُحتسب العملية الثانية كـ Trientes، لذلك يكون حجم الشبكة أعلى من مجموع تحويلات الجسر.",
       "noDay": "لم يُغطِّ الخدمة بعد فترة 24 ساعة كاملة، لذلك لا يوجد رقم يومي.",
       "chartTitle": "تحويلات شبكة Taler، {symbol}",
@@ -3265,7 +3269,7 @@
       "legendTotal": "جميع التحويلات",
       "legendOurs": "جسر Trientes",
       "hover": "{amount} {symbol} ({count, plural, other {# تحويل}}) · جسر Trientes: {ours} {symbol} ({oursCount})",
-      "windowDays": "إظهار آخر 90 يومًا",
+      "windowDays": "منذ {date}",
       "windowHours": "إظهار آخر 72 ساعة",
       "asOf": "البيانات حتى {at}",
       "backfill": "البيانات اعتبارًا من {date}؛ لا يزال السجل يُحمَّل."

@@ -5,9 +5,13 @@ import {
   formatPlanck,
   isSummaryStale,
   takeSeriesWindow,
-  TALER_DAY_WINDOW,
+  talerTotals,
+  serializeTotals,
+  parseTotals,
   TALER_HOUR_WINDOW,
+  TALER_RECENT_DAYS,
 } from "@/lib/taler-network";
+import { talerServerData } from "@/lib/taler-network-read";
 
 /** Живой ответ службы 13.12.2026, обрезанный до полей, которые мы читаем. */
 const SUMMARY = {
@@ -153,14 +157,128 @@ describe("устаревание", () => {
 
 describe("окно графика", () => {
   const mk = (t: number) => ({ t, transfers: 1, amount: BigInt(1), txs: 1, oursTransfers: 0, oursAmount: BigInt(0) });
-  it("дневной ряд обрезается до последних 90 строк, часовой до 72", () => {
+  it("дневной ряд не обрезается вовсе, часовой — до 72", () => {
     const days = Array.from({ length: 300 }, (_, i) => mk(i * 86400));
-    expect(takeSeriesWindow(days, "1d")).toHaveLength(TALER_DAY_WINDOW);
+    expect(takeSeriesWindow(days, "1d")).toHaveLength(300);
     const hours = Array.from({ length: 2160 }, (_, i) => mk(i * 3600));
     expect(takeSeriesWindow(hours, "1h")).toHaveLength(TALER_HOUR_WINDOW);
   });
   it("короткий ряд не растягивается и порядок сохраняется", () => {
     const rows = [mk(1), mk(2), mk(3)];
     expect(takeSeriesWindow(rows, "1d")).toEqual(rows);
+  });
+});
+
+describe("итоги ряда (этап 3)", () => {
+  const mk = (t: number, amount: string, transfers = 1, oursAmount = "0", oursTransfers = 0) => ({
+    t,
+    transfers,
+    amount: BigInt(amount),
+    txs: null,
+    oursTransfers,
+    oursAmount: BigInt(oursAmount),
+  });
+
+  /** Тест 1 задания: сумма за пределом точного целого JavaScript. */
+  it("две строки по 9007199254740993 дают ровно 18014398509481986 планок", () => {
+    const rows = [mk(1, "9007199254740993"), mk(2, "9007199254740993")];
+    const totals = talerTotals(rows)!;
+    expect(totals.all.amount).toBe(BigInt("18014398509481986"));
+    // Через number это было бы 18014398509481984 — и «18 014,39» не сошлось бы.
+    expect(formatPlanck(totals.all.amount, 12, "ru").replace(/[\u00a0\u202f]/g, " ")).toBe("18 014,39");
+  });
+
+  /** Тест 2: из 31 строки берутся 30 последних, первая не входит. */
+  it("за 30 суток — тридцать последних строк, первая из тридцати одной не входит", () => {
+    const rows = Array.from({ length: 31 }, (_, i) =>
+      mk(i + 1, i === 0 ? "1000000000000000" : "1000000000000"),
+    );
+    const totals = talerTotals(rows)!;
+    expect(totals.all.transfers).toBe(31);
+    expect(totals.last30!.transfers).toBe(TALER_RECENT_DAYS);
+    expect(totals.last30!.amount).toBe(BigInt("30000000000000"));
+    expect(totals.all.amount).toBe(BigInt("1030000000000000"));
+  });
+
+  /** Тест 3: доля моста в итогах — сумма пятого и шестого элементов строк. */
+  it("доля моста складывается своими столбцами и не превышает целого", () => {
+    const rows = [mk(1, "100", 4, "40", 2), mk(2, "200", 6, "60", 1)];
+    const totals = talerTotals(rows)!;
+    expect(totals.all.amount).toBe(BigInt(300));
+    expect(totals.all.oursAmount).toBe(BigInt(100));
+    expect(totals.all.oursTransfers).toBe(3);
+    expect(totals.all.oursAmount <= totals.all.amount).toBe(true);
+    // Строка, где доля больше целого, не доходит до суммы вовсе: её отвергает разбор.
+    expect(parseTalerSeries({ interval: "1d", rows: [[1, 1, "100", 1, 1, "200"]] }, "1d")).toBeNull();
+  });
+
+  /** Тест 4: меньше тридцати строк — строки «за 30 суток» нет. */
+  it("двадцать девять суток — второго итога нет, а не «почти 30»", () => {
+    const rows = Array.from({ length: 29 }, (_, i) => mk(i + 1, "1"));
+    expect(talerTotals(rows)!.last30).toBeNull();
+    expect(talerTotals(rows.slice(0, 30 - 1))!.all.transfers).toBe(29);
+  });
+
+  it("пустой ряд итогов не даёт вовсе (не нули)", () => {
+    expect(talerTotals([])).toBeNull();
+  });
+
+  /** Тест 6: дневной ряд рисуется целиком, а часовой по-прежнему окном. */
+  it("«по дням» отдаёт все строки, «по часам» — последние 72", () => {
+    const days = Array.from({ length: 1011 }, (_, i) => mk(i * 86400 + 1, "1"));
+    expect(takeSeriesWindow(days, "1d")).toHaveLength(1011);
+    const hours = Array.from({ length: 2160 }, (_, i) => mk(i * 3600 + 1, "1"));
+    expect(takeSeriesWindow(hours, "1h")).toHaveLength(TALER_HOUR_WINDOW);
+  });
+
+  it("итоги переживают дорогу до браузера без потери точности", () => {
+    const rows = [mk(1, "9007199254740993", 3, "9007199254740993", 3), mk(2, "1", 1)];
+    const totals = talerTotals(rows)!;
+    const back = parseTotals(JSON.parse(JSON.stringify(serializeTotals(totals))));
+    expect(back).toEqual(totals);
+    expect(back!.all.amount).toBe(BigInt("9007199254740994"));
+  });
+
+  it("итоги не той формы — итогов нет, а не нули", () => {
+    expect(parseTotals(null)).toBeNull();
+    expect(parseTotals({ all: [1, "1", 0] })).toBeNull();
+    // Сумма числом, а не строкой: точность уже потеряна где-то по дороге.
+    expect(parseTotals({ all: [1, 100, 0, "0"], last30: null })).toBeNull();
+    // Доля больше целого — ответ не верен.
+    expect(parseTotals({ all: [1, "100", 1, "200"], last30: null })).toBeNull();
+    expect(parseTotals({ all: [1, "100", 0, "0"], last30: [1, "100", 2, "0"] })).toBeNull();
+  });
+});
+
+/**
+ * Серверная половина блока (этап 3, раздел 4): что получается из двух ответов
+ * службы. Сам запрос с кэшем здесь не проверяется — он проверен живым прогоном.
+ */
+describe("данные блока на сервере", () => {
+  it("оба ответа живые — есть и сводка, и итоги", () => {
+    const data = talerServerData(SUMMARY, SERIES);
+    expect(data).not.toBeNull();
+    expect(data!.summaryRaw).toBe(SUMMARY);
+    expect(data!.totals!.all[1]).toBe("72620916622063343");
+    // Суток меньше тридцати — второго итога нет.
+    expect(data!.totals!.last30).toBeNull();
+  });
+
+  /** Тест 5 задания: ряд отдал 503 — итогов нет, строка за сутки остаётся. */
+  it("ряд не ответил — итогов нет, а сводка остаётся", () => {
+    const data = talerServerData(SUMMARY, null);
+    expect(data).not.toBeNull();
+    expect(data!.totals).toBeNull();
+    expect(parseTalerSummary(data!.summaryRaw)?.last24h?.transfers).toBe(12);
+  });
+
+  it("ряд не той формы — итогов нет (а не половина ряда)", () => {
+    expect(talerServerData(SUMMARY, { interval: "1h", rows: [] })!.totals).toBeNull();
+    expect(talerServerData(SUMMARY, { interval: "1d", rows: [[1, 1, "1", 1, 0]] })!.totals).toBeNull();
+  });
+
+  it("сводка молчит или не прошла разбор — блока службы нет вовсе", () => {
+    expect(talerServerData(null, SERIES)).toBeNull();
+    expect(talerServerData({ ...SUMMARY, check: "mismatch" }, SERIES)).toBeNull();
   });
 });

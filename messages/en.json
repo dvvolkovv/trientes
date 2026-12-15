@@ -3257,6 +3257,10 @@
     "talerNetwork": {
       "title": "Taler network transfers",
       "line": "Taler network transfers, 24h: {amount} {symbol} ({count, plural, one {# transfer} other {# transfers}}), incl. Trientes bridge transfers: {ours} {symbol} ({oursCount})",
+      "total": "All time (since {date}): {amount} {symbol} ({count, plural, one {# transfer} other {# transfers}}), incl. Trientes bridge transfers: {ours} {symbol} ({oursCount})",
+      "totalPartial": "Since {date}: {amount} {symbol} ({count, plural, one {# transfer} other {# transfers}}), incl. Trientes bridge transfers: {ours} {symbol} ({oursCount})",
+      "last30": "Last 30 days: {amount} {symbol} ({count, plural, one {# transfer} other {# transfers}}), incl. Trientes bridge transfers: {ours} {symbol} ({oursCount})",
+      "bigDays": "Large days reflect individual participants moving funds between their own accounts.",
       "note": "A bridge transfer is two Taler transfers: the user's to the order address and the bridge's sweep to the pooled account. The second counts as Trientes, so network volume exceeds the sum of bridge transfers.",
       "noDay": "The service has not covered a full 24 hours yet, so there is no daily figure.",
       "chartTitle": "Taler network transfers, {symbol}",
@@ -3265,7 +3269,7 @@
       "legendTotal": "All transfers",
       "legendOurs": "Trientes bridge",
       "hover": "{amount} {symbol} ({count, plural, one {# transfer} other {# transfers}}) · Trientes bridge: {ours} {symbol} ({oursCount})",
-      "windowDays": "Last 90 days shown",
+      "windowDays": "Since {date}",
       "windowHours": "Last 72 hours shown",
       "asOf": "data as of {at}",
       "backfill": "Data from {date}; history is still loading."

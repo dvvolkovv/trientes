@@ -3257,6 +3257,10 @@
     "talerNetwork": {
       "title": "Taler ネットワーク送金",
       "line": "Taler ネットワーク送金（24 時間）: {amount} {symbol}（{count, plural, other {# 件}}）、うち Trientes ブリッジの送金: {ours} {symbol}（{oursCount}）",
+      "total": "全期間（{date} 以降）: {amount} {symbol}（{count, plural, other {# 件}}）、うち Trientes ブリッジの送金: {ours} {symbol}（{oursCount}）",
+      "totalPartial": "{date} 以降: {amount} {symbol}（{count, plural, other {# 件}}）、うち Trientes ブリッジの送金: {ours} {symbol}（{oursCount}）",
+      "last30": "直近 30 日間: {amount} {symbol}（{count, plural, other {# 件}}）、うち Trientes ブリッジの送金: {ours} {symbol}（{oursCount}）",
+      "bigDays": "大きな日数は、個々の参加者が自分のアカウント間で資金を移動していることを反映しています。",
       "note": "ブリッジ送金は 2 件の Taler 送金から成ります。ユーザーから注文用アドレスへの送金と、ブリッジによるプール口座へのスイープです。2 件目は Trientes として計上されるため、ネットワーク全体の送金量はブリッジ送金の合計を上回ります",
       "noDay": "このサービスはまだ 24 時間を通して稼働していないため、日次の数値はありません",
       "chartTitle": "Taler ネットワーク送金、{symbol}",
@@ -3265,7 +3269,7 @@
       "legendTotal": "すべての送金",
       "legendOurs": "Trientes ブリッジ",
       "hover": "{amount} {symbol}（{count, plural, other {# 件}}） · Trientes ブリッジ: {ours} {symbol}（{oursCount}）",
-      "windowDays": "直近 90 日間を表示",
+      "windowDays": "{date}以降",
       "windowHours": "直近 72 時間を表示",
       "asOf": "データ時点 {at}",
       "backfill": "{date} 以降のデータ。履歴を読み込み中です"

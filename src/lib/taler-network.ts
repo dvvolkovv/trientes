@@ -31,13 +31,18 @@ export const TALER_NETWORK_POLL_MS = 120_000;
 export const TALER_STALE_MS = 10 * 60 * 1000;
 
 /**
- * Окна графика. Служба отдаёт дневной ряд за всю историю (живьём 1010 строк) и
- * часовой за 90 суток (2160): тысяча столбцов на экране 390 px неразличима, а
- * сотня килобайт разметки карточке не нужна. Обрезание названо вслух подписью
- * (правило BK), а не сделано молча.
+ * Окно часового графика. Служба отдаёт часовой ряд за 90 суток (2160 строк), а
+ * показываем последние трое: подпись говорит, какое окно показано (правило BK).
+ *
+ * **Дневной ряд не режем вовсе** (этап 3, раздел 3): «весь объём сети» — это вся
+ * история, и график под строкой итогов обязан показывать те же строки, которые в
+ * ней сложены. Тысяча столбцов — её и рисуем, а масштаб и прокрутку человек
+ * выбирает сам, как у свечей.
  */
-export const TALER_DAY_WINDOW = 90;
 export const TALER_HOUR_WINDOW = 72;
+
+/** Второй итог — тридцать последних полных суток (этап 3, раздел 2). */
+export const TALER_RECENT_DAYS = 30;
 
 export const TALER_INTERVALS = ["1d", "1h"] as const;
 export type TalerInterval = (typeof TALER_INTERVALS)[number];
@@ -201,6 +206,98 @@ export function isSummaryStale(updatedAt: number, now: number): boolean {
 }
 
 export function takeSeriesWindow(rows: readonly TalerRow[], interval: TalerInterval): TalerRow[] {
-  const keep = interval === "1d" ? TALER_DAY_WINDOW : TALER_HOUR_WINDOW;
-  return rows.slice(Math.max(0, rows.length - keep));
+  if (interval === "1d") return rows.slice();
+  return rows.slice(Math.max(0, rows.length - TALER_HOUR_WINDOW));
+}
+
+/**
+ * Итоги ряда: за всё время и за тридцать последних полных суток.
+ *
+ * Считаются **суммой строк `1d.json`**, а не берутся готовым полем службы, хотя
+ * с 15.12 она отдаёт и `total`, и `last30d`. Их определения другие — все полные
+ * **часы** до сейчас и скользящие 720 часов против полных **суток**, — и числа
+ * расходятся. Строка итогов стоит прямо над графиком этих же строк: человек
+ * вправе сложить столбцы и получить её число (правило CV, «один факт — одно
+ * место»).
+ *
+ * `last30` — `null`, пока суток меньше тридцати: число за неполное окно под
+ * подписью «за 30 суток» занижает его молча (правило BK).
+ */
+export type TalerTotals = {
+  transfers: number;
+  amount: bigint;
+  oursTransfers: number;
+  oursAmount: bigint;
+};
+
+export function sumTalerRows(rows: readonly TalerRow[]): TalerTotals {
+  let transfers = 0;
+  let oursTransfers = 0;
+  let amount = BigInt(0);
+  let oursAmount = BigInt(0);
+  for (const r of rows) {
+    transfers += r.transfers;
+    oursTransfers += r.oursTransfers;
+    amount += r.amount;
+    oursAmount += r.oursAmount;
+  }
+  return { transfers, amount, oursTransfers, oursAmount };
+}
+
+export type TalerSeriesTotals = {
+  all: TalerTotals;
+  last30: TalerTotals | null;
+};
+
+export function talerTotals(rows: readonly TalerRow[]): TalerSeriesTotals | null {
+  if (rows.length === 0) return null;
+  return {
+    all: sumTalerRows(rows),
+    last30:
+      rows.length >= TALER_RECENT_DAYS
+        ? sumTalerRows(rows.slice(rows.length - TALER_RECENT_DAYS))
+        : null,
+  };
+}
+
+/**
+ * Итоги через границу сервер → браузер. `BigInt` в полезной нагрузке не
+ * передаётся, поэтому суммы едут **строкой из цифр** — той же записью, какой их
+ * пишет сама служба, и тем же разбором поднимаются обратно.
+ */
+export type SerializedTotals = {
+  all: [transfers: number, amount: string, oursTransfers: number, oursAmount: string];
+  last30: [transfers: number, amount: string, oursTransfers: number, oursAmount: string] | null;
+};
+
+const packTotals = (t: TalerTotals): SerializedTotals["all"] => [
+  t.transfers,
+  t.amount.toString(),
+  t.oursTransfers,
+  t.oursAmount.toString(),
+];
+
+export function serializeTotals(totals: TalerSeriesTotals): SerializedTotals {
+  return { all: packTotals(totals.all), last30: totals.last30 ? packTotals(totals.last30) : null };
+}
+
+const unpackTotals = (p: unknown): TalerTotals | null => {
+  if (!Array.isArray(p) || p.length !== 4) return null;
+  const transfers = whole(p[0]);
+  const amount = planck(p[1]);
+  const oursTransfers = whole(p[2]);
+  const oursAmount = planck(p[3]);
+  if (transfers == null || amount == null || oursTransfers == null || oursAmount == null) return null;
+  if (oursAmount > amount || oursTransfers > transfers) return null;
+  return { transfers, amount, oursTransfers, oursAmount };
+};
+
+/** Разбор итогов на стороне браузера; форма не та — итогов нет (не «нули»). */
+export function parseTotals(raw: unknown): TalerSeriesTotals | null {
+  if (!isObject(raw)) return null;
+  const all = unpackTotals(raw.all);
+  if (!all) return null;
+  if (raw.last30 === null) return { all, last30: null };
+  const last30 = unpackTotals(raw.last30);
+  return last30 ? { all, last30 } : null;
 }

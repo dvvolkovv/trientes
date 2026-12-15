@@ -9,7 +9,7 @@
     "watchlist": "Избранное",
     "request": "Предложить монету",
     "exchanges": "Биржи",
-    "exchange": "DEX",
+    "exchange": "Обмен",
     "languageLabel": "Язык",
     "currencyLabel": "Валюта",
     "themeLabel": "Тема",
@@ -3257,6 +3257,10 @@
     "talerNetwork": {
       "title": "Переводы в сети Taler",
       "line": "Переводы в сети Taler за 24 ч: {amount} {symbol} ({count, plural, one {# перевод} few {# перевода} many {# переводов} other {# перевода}}), из них переводы моста Trientes: {ours} {symbol} ({oursCount})",
+      "total": "За всё время (с {date}): {amount} {symbol} ({count, plural, one {# перевод} few {# перевода} many {# переводов} other {# перевода}}), из них переводы моста Trientes: {ours} {symbol} ({oursCount})",
+      "totalPartial": "С {date}: {amount} {symbol} ({count, plural, one {# перевод} few {# перевода} many {# переводов} other {# перевода}}), из них переводы моста Trientes: {ours} {symbol} ({oursCount})",
+      "last30": "За 30 суток: {amount} {symbol} ({count, plural, one {# перевод} few {# перевода} many {# переводов} other {# перевода}}), из них переводы моста Trientes: {ours} {symbol} ({oursCount})",
+      "bigDays": "Крупные дни — обороты отдельных участников между своими счетами.",
       "note": "Перенос через мост — два перевода в сети Taler: пользователя на адрес заявки и сбор моста на общий счёт. Второй входит в долю Trientes, поэтому объём сети больше суммы переносов.",
       "noDay": "Служба ещё не покрыла полные сутки, поэтому суточного числа нет.",
       "chartTitle": "Переводы в сети Taler, {symbol}",
@@ -3265,7 +3269,7 @@
       "legendTotal": "Все переводы",
       "legendOurs": "Мост Trientes",
       "hover": "{amount} {symbol} ({count, plural, one {# перевод} few {# перевода} many {# переводов} other {# перевода}}) · мост Trientes: {ours} {symbol} ({oursCount})",
-      "windowDays": "Показаны последние 90 дней",
+      "windowDays": "С {date}",
       "windowHours": "Показаны последние 72 часа",
       "asOf": "данные на {at}",
       "backfill": "Данные с {date}; история догружается."

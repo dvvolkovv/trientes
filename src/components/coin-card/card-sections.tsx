@@ -4,7 +4,7 @@ import { ContractsSection } from "./sections/contracts-section";
 import { TokenomicsSection } from "./sections/tokenomics-section";
 import { MarketsSection } from "./sections/markets-section";
 import { ChainTurnoverSection } from "./sections/chain-turnover-section";
-import { TalerNetworkBlock } from "./taler-network-block";
+import { TalerNetworkSection } from "./sections/taler-network-section";
 import { AcceptanceSection } from "./sections/acceptance-section";
 import { LegalSection } from "./sections/legal-section";
 import { SecuritySection } from "./sections/security-section";
@@ -79,7 +79,7 @@ export function CoinCardSections({
           уходит в запасной путь — двух чисел об одном факте не бывает (правило
           CV). Молчит служба — возвращается наше, со своей подписью. */}
       {card.nativeChain === "taler" ? (
-        <TalerNetworkBlock symbol={card.symbol} fallback={turnover} />
+        <TalerNetworkSection symbol={card.symbol} fallback={turnover} />
       ) : (
         turnover
       )}

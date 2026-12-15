@@ -3257,6 +3257,10 @@
     "talerNetwork": {
       "title": "Prevody v sieti Taler",
       "line": "Prevody v sieti Taler za 24 h: {amount} {symbol} ({count, plural, one {# prevod} few {# prevody} other {# prevodov}}), z toho prevody mosta Trientes: {ours} {symbol} ({oursCount})",
+      "total": "Celkovo (od {date}): {amount} {symbol} ({count, plural, one {# prevod} few {# prevody} other {# prevodov}}), z toho prevody mosta Trientes: {ours} {symbol} ({oursCount})",
+      "totalPartial": "Od {date}: {amount} {symbol} ({count, plural, one {# prevod} few {# prevody} other {# prevodov}}), z toho prevody mosta Trientes: {ours} {symbol} ({oursCount})",
+      "last30": "Posledných 30 dní: {amount} {symbol} ({count, plural, one {# prevod} few {# prevody} other {# prevodov}}), z toho prevody mosta Trientes: {ours} {symbol} ({oursCount})",
+      "bigDays": "Veľké dni odrážajú individuálnych účastníkov, ktorí presúvajú prostriedky medzi vlastnými účtami",
       "note": "Prevod cez most sú dva prevody v sieti Taler: používateľov na adresu objednávky a zmetenie mosta na spoločný účet. Druhý sa počíta ako Trientes, takže objem siete presahuje súčet prevodov cez most.",
       "noDay": "Služba ešte nepokryla celý interval 24 hodín, takže denný údaj zatiaľ nie je k dispozícii.",
       "chartTitle": "Prevody v sieti Taler, {symbol}",
@@ -3265,7 +3269,7 @@
       "legendTotal": "Všetky prevody",
       "legendOurs": "Most Trientes",
       "hover": "{amount} {symbol} ({count, plural, one {# prevod} few {# prevody} other {# prevodov}}) · most Trientes: {ours} {symbol} ({oursCount})",
-      "windowDays": "Zobrazených posledných 90 dní",
+      "windowDays": "Od {date}",
       "windowHours": "Zobrazených posledných 72 hodín",
       "asOf": "údaje k {at}",
       "backfill": "Údaje od {date}; história sa ešte načítava"

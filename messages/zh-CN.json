@@ -3257,6 +3257,10 @@
     "talerNetwork": {
       "title": "Taler 网络转账",
       "line": "Taler 网络转账（24 小时）：{amount} {symbol}（{count, plural, other {# 笔}}），其中 Trientes 桥转账：{ours} {symbol}（{oursCount}）",
+      "total": "全部时间（自 {date} 起）：{amount} {symbol}（{count, plural, other {# 笔}}），其中 Trientes 桥转账：{ours} {symbol}（{oursCount}）",
+      "totalPartial": "自 {date} 起：{amount} {symbol}（{count, plural, other {# 笔}}），其中 Trientes 桥转账：{ours} {symbol}（{oursCount}）",
+      "last30": "最近 30 天：{amount} {symbol}（{count, plural, other {# 笔}}），其中 Trientes 桥转账：{ours} {symbol}（{oursCount}）",
+      "bigDays": "大额日期反映的是个体参与者在其自身账户之间转移资金",
       "note": "一次跨桥转账包含两笔 Taler 转账：用户向订单地址的转账，以及跨桥服务向资金池账户的归集转账。第二笔记作 Trientes，因此网络总量会大于跨桥转账总和",
       "noDay": "该服务尚未运行满 24 小时，因此还没有日度数据",
       "chartTitle": "Taler 网络转账，{symbol}",
@@ -3265,7 +3269,7 @@
       "legendTotal": "全部转账",
       "legendOurs": "Trientes 跨链桥",
       "hover": "{amount} {symbol}（{count, plural, other {# 笔}}） · Trientes 桥：{ours} {symbol}（{oursCount}）",
-      "windowDays": "显示最近 90 天",
+      "windowDays": "自 {date} 起",
       "windowHours": "显示最近 72 小时",
       "asOf": "数据时间：{at}",
       "backfill": "数据自 {date} 起；历史记录仍在加载中"
