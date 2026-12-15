@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { updatePreferences } from "@/app/actions/settings";
 import { useTranslations } from "next-intl";
-import { ADMIN_BUTTON } from "@/lib/admin-ui";
+import { saveButtonClass } from "@/lib/admin-ui";
 import { SUPPORTED_LOCALES, LOCALE_LABELS } from "@/lib/locales";
 
 const CURRENCIES = ["USD", "EUR", "RUB", "GBP", "JPY", "CNY", "BTC", "ETH", "DASH"];
@@ -36,6 +36,15 @@ export function SettingsForm(props: {
   const [pending, start] = useTransition();
   const router = useRouter();
   const t = useTranslations("common");
+
+  /**
+   * Пока ничего не выбрано заново — кнопка тихая (правило GM). Сравниваем с тем,
+   * что пришло с сервера: вернул прежнее значение — сохранять снова нечего.
+   */
+  const dirty =
+    locale !== props.initialLocale ||
+    currency !== props.initialCurrency ||
+    theme !== props.initialTheme;
 
   return (
     <form
@@ -92,13 +101,20 @@ export function SettingsForm(props: {
       </div>
       {/* Слово на кнопке было вписано по-английски и выходило «SAVE» на всех
           двенадцати языках — та же дыра, что чинила уборка AU. */}
-      <button
-        type="submit"
-        disabled={pending}
-        className={ADMIN_BUTTON}
-      >
-        {t("save")}
-      </button>
+      <div className="flex flex-col gap-2">
+        <button
+          type="submit"
+          disabled={pending || !dirty}
+          className={saveButtonClass(dirty && !pending)}
+        >
+          {dirty ? t("saveChanges") : t("save")}
+        </button>
+        {dirty ? null : (
+          <p className="text-[13px] text-muted">
+            <span className="text-up">✓</span> {t("allSaved")}
+          </p>
+        )}
+      </div>
     </form>
   );
 }

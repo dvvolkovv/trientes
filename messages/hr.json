@@ -87,7 +87,9 @@
     },
     "specialists": "Stručnjaci",
     "mediaClaim": "Autorska prava",
-    "developers": "Portal za programere"
+    "developers": "Portal za programere",
+    "saveChanges": "Spremiti promjene",
+    "allSaved": "Sve je spremljeno"
   },
   "home": {
     "title": "Dobrodošli",
@@ -2781,7 +2783,8 @@
         "visibility_invalid": "Ne možemo pročitati postavke vidljivosti",
         "level_invalid": "Nepoznata razina vidljivosti"
       },
-      "levelsHint": "„Companies” označava tvrtke s kojima surađujete — one u čijim ste timovima član."
+      "levelsHint": "„Tvrtke” označava tvrtke s kojima surađujete — one u čijim ste timovima član.",
+      "changedList": "Promijenjeno: {fields}"
     }
   },
   "register": {

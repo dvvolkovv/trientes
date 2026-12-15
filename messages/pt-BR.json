@@ -87,7 +87,9 @@
     },
     "specialists": "Especialistas",
     "mediaClaim": "Direitos de mídia",
-    "developers": "Portal do desenvolvedor"
+    "developers": "Portal do desenvolvedor",
+    "saveChanges": "Salvar alterações",
+    "allSaved": "Tudo foi salvo"
   },
   "home": {
     "title": "Bem-vindo",
@@ -2781,7 +2783,8 @@
         "visibility_invalid": "Não foi possível ler as configurações de visibilidade.",
         "level_invalid": "Nível de visibilidade desconhecido."
       },
-      "levelsHint": "“Empresas” significa as empresas com as quais você trabalha — aquelas em que você é membro da equipe."
+      "levelsHint": "“Empresas” significa as empresas com as quais você trabalha — aquelas em que você é membro da equipe.",
+      "changedList": "Alterado: {fields}"
     }
   },
   "register": {

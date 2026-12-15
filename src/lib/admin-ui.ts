@@ -15,6 +15,29 @@ export const ADMIN_BUTTON =
 export const ADMIN_BUTTON_SECONDARY =
   "flex h-12 w-full items-center justify-center gap-2 rounded-[14px] border border-hairline bg-card px-4 text-sm font-semibold text-foreground transition-colors hover:bg-card-alt disabled:opacity-40";
 
+/**
+ * Кнопка, которой сейчас нечего делать (просьба владельца 15.12.2026:
+ * «притушить, пока уже сохранено»). Не `disabled` у обычной кнопки: та даёт
+ * ту же оранжевую заливку в полсилы, то есть всё равно кричит. Здесь другой
+ * **вид** — обводка и приглушённая подпись, — поэтому «работы нет» читается
+ * без цвета и без наведения.
+ *
+ * Кнопку при этом не прячем: человек должен видеть, что она есть и что для
+ * неё сейчас нет работы, иначе исчезнувшая кнопка читается как поломка
+ * (правило BG о погасшей без объяснения кнопке).
+ */
+export const ADMIN_BUTTON_QUIET =
+  "flex h-12 w-full items-center justify-center gap-2 rounded-[14px] border border-hairline bg-card px-4 text-sm font-semibold text-muted cursor-default";
+
+/**
+ * Главное действие формы: кричит ровно тогда, когда есть что сохранять.
+ * Правило одно на проект — своя копия «если менялось, то ярко» в каждой форме
+ * разошлась бы первой же правкой (болезнь AU).
+ */
+export function saveButtonClass(dirty: boolean): string {
+  return dirty ? ADMIN_BUTTON : ADMIN_BUTTON_QUIET;
+}
+
 export const ADMIN_BUTTON_DANGER =
   "flex h-12 w-full items-center justify-center gap-2 rounded-[14px] border border-down/40 bg-transparent px-4 text-sm font-semibold text-down transition-colors hover:bg-down/10 disabled:opacity-40";
 
@@ -103,6 +126,22 @@ export function adminChoiceLook(
   };
 }
 
+
+/**
+ * Пилюля выбора внутри формы — «кто это видит», «за сколько предупредить» и
+ * прочие наборы из двух-четырёх коротких ответов (слайс GM).
+ *
+ * Заведена вместо `<select>`: список рисует система, его ширину задать нельзя,
+ * и длинное слово в нём обрезается хвостом («Предприяти⌄» на живом экране
+ * профиля), а сам он на узкой колонке налезал на поле ввода. Пилюли переносятся
+ * на вторую строку и ничего не режут.
+ *
+ * Высота 44 px — порог пальца, тот же, что у кнопки полосы разделов; цвет
+ * выбранной берёт `adminChoiceLook`, то есть правило «нажатое отличается
+ * яркостью контура» в проекте по-прежнему одно.
+ */
+export const ADMIN_PILL =
+  "inline-flex h-11 shrink-0 items-center rounded-full border px-3 text-[13px] font-semibold transition-colors";
 
 /**
  * Плитка фильтра внутри раздела. Не кнопка полосы: полосу листают вбок, а

@@ -87,7 +87,9 @@
     },
     "specialists": "Specialists",
     "mediaClaim": "Media rights",
-    "developers": "Developer portal"
+    "developers": "Developer portal",
+    "saveChanges": "Save changes",
+    "allSaved": "Everything is saved"
   },
   "home": {
     "title": "Welcome",
@@ -2781,7 +2783,8 @@
         "visibility_invalid": "We could not read the visibility settings.",
         "level_invalid": "Unknown visibility level."
       },
-      "levelsHint": "“Companies” means the companies you work with — the ones where you are a team member."
+      "levelsHint": "“Companies” means the companies you work with — the ones where you are a team member.",
+      "changedList": "Changed: {fields}"
     }
   },
   "register": {

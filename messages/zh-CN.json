@@ -87,7 +87,9 @@
     },
     "specialists": "专家",
     "mediaClaim": "媒体权利",
-    "developers": "开发者门户"
+    "developers": "开发者门户",
+    "saveChanges": "保存更改",
+    "allSaved": "全部已保存"
   },
   "home": {
     "title": "欢迎",
@@ -2781,7 +2783,8 @@
         "visibility_invalid": "我们无法读取可见性设置",
         "level_invalid": "未知的可见性级别"
       },
-      "levelsHint": "“公司”是指与你合作的公司——也就是你作为团队成员所在的公司"
+      "levelsHint": "“公司”是指与你合作的公司——也就是你作为团队成员所在的公司",
+      "changedList": "已更改：{fields}"
     }
   },
   "register": {

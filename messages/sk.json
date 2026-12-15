@@ -87,7 +87,9 @@
     },
     "specialists": "Špecialisti",
     "mediaClaim": "Mediálne práva",
-    "developers": "Vývojársky portál"
+    "developers": "Vývojársky portál",
+    "saveChanges": "Uložiť zmeny",
+    "allSaved": "Všetko je uložené"
   },
   "home": {
     "title": "Vitajte",
@@ -2781,7 +2783,8 @@
         "visibility_invalid": "Nastavenia viditeľnosti sa nepodarilo prečítať.",
         "level_invalid": "Neznáma úroveň viditeľnosti."
       },
-      "levelsHint": "„Spoločnosti“ znamenajú spoločnosti, s ktorými pracujete — tie, kde ste členom tímu"
+      "levelsHint": "„Spoločnosti“ znamenajú spoločnosti, s ktorými pracujete — tie, kde ste členom tímu",
+      "changedList": "Zmenené: {fields}"
     }
   },
   "register": {

@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
+import {
+  ADMIN_BUTTON,
+  ADMIN_BUTTON_QUIET,
+  ADMIN_PILL,
+  saveButtonClass,
+} from "@/lib/admin-ui";
 
 /**
  * Граница единого вида кнопок (просьба владельца 13.12.2026: «чтобы не было
@@ -57,6 +63,27 @@ describe("единый вид кнопок", () => {
       });
     }
     expect(found, `своя кнопка вместо ADMIN_BUTTON*:\n${found.join("\n")}`).toEqual([]);
+  });
+
+  /**
+   * Тихая кнопка (слайс GM) — часть того же правила: «нечего делать» выглядит
+   * одинаково во всём кабинете. Своя пара `disabled`-классов в компоненте
+   * разошлась бы с общей (болезнь AU), поэтому вид берут из `saveButtonClass`.
+   */
+  it("тихая кнопка отличается от громкой видом, а не прозрачностью", () => {
+    expect(saveButtonClass(true)).toBe(ADMIN_BUTTON);
+    expect(saveButtonClass(false)).toBe(ADMIN_BUTTON_QUIET);
+    // Не «та же оранжевая, но бледнее»: заливки у тихой нет вовсе.
+    expect(ADMIN_BUTTON_QUIET).not.toContain("bg-accent");
+    expect(ADMIN_BUTTON_QUIET).toContain("border-hairline");
+    // Высота одна и та же: кнопка не должна прыгать, когда правка появилась.
+    expect(ADMIN_BUTTON_QUIET).toContain("h-12");
+    expect(ADMIN_BUTTON).toContain("h-12");
+  });
+
+  /** Пилюля выбора — палец, а не мышь: тот же порог, что у кнопки полосы. */
+  it("пилюля выбора не ниже порога пальца", () => {
+    expect(ADMIN_PILL).toContain("h-11");
   });
 
   // Сторож самого сторожа: правило, которое ничего не ловит, — не правило.

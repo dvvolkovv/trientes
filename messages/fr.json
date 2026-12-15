@@ -87,7 +87,9 @@
     },
     "specialists": "Spécialistes",
     "mediaClaim": "Droits des médias",
-    "developers": "Portail développeurs"
+    "developers": "Portail développeurs",
+    "saveChanges": "Enregistrer les modifications",
+    "allSaved": "Tout est enregistré"
   },
   "home": {
     "title": "Bienvenue",
@@ -2781,7 +2783,8 @@
         "visibility_invalid": "Nous n’avons pas pu lire les paramètres de visibilité",
         "level_invalid": "Niveau de visibilité inconnu"
       },
-      "levelsHint": "« Companies » désigne les entreprises avec lesquelles vous travaillez — celles où vous faites partie de l’équipe"
+      "levelsHint": "« Entreprises » désigne les entreprises avec lesquelles vous travaillez — celles où vous faites partie de l’équipe",
+      "changedList": "Modifié : {fields}"
     }
   },
   "register": {

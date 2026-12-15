@@ -87,7 +87,9 @@
     },
     "specialists": "専門家",
     "mediaClaim": "メディア権利",
-    "developers": "開発者ポータル"
+    "developers": "開発者ポータル",
+    "saveChanges": "変更を保存",
+    "allSaved": "すべて保存されました"
   },
   "home": {
     "title": "ようこそ",
@@ -2781,7 +2783,8 @@
         "visibility_invalid": "公開範囲設定を読み取れませんでした",
         "level_invalid": "不明な公開レベルです"
       },
-      "levelsHint": "“Companies” とは、あなたがチームメンバーとして関わっている取引先企業を指します。"
+      "levelsHint": "“Companies” とは、あなたがチームメンバーとして関わっている取引先企業を指します。",
+      "changedList": "変更済み: {fields}"
     }
   },
   "register": {

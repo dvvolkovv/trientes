@@ -6,7 +6,7 @@ import { setUsername, updateProfile } from "@/app/actions/account";
 import { requestEmailVerification } from "@/app/actions/email-verify";
 import { useLocale } from "next-intl";
 import { useSearchParams } from "next/navigation";
-import { ADMIN_BUTTON } from "@/lib/admin-ui";
+import { ADMIN_BUTTON_SECONDARY, saveButtonClass } from "@/lib/admin-ui";
 
 const fieldCls =
   "w-full bg-card-alt border border-hairline rounded-md px-3 py-2 text-sm placeholder:text-muted focus:ring-1 focus:ring-accent outline-none";
@@ -25,6 +25,7 @@ export function ProfileSection({
   };
 }) {
   const t = useTranslations("cabinet.profile");
+  const tc = useTranslations("common");
   const locale = useLocale();
   const searchParams = useSearchParams();
   const verifyResult = searchParams.get("verify");
@@ -46,6 +47,19 @@ export function ProfileSection({
   const [email, setEmail] = useState(initial.email);
   const [profileMsg, setProfileMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [usernameMsg, setUsernameMsg] = useState<{ ok: boolean; text: string } | null>(null);
+
+  /**
+   * «Сохранить» молчит, пока сохранять нечего (правило GM): сравниваем с тем,
+   * что пришло с сервера, по нормализованному значению — поставил пробел и
+   * стёр, значит ничего не менялось.
+   */
+  const trimmed = (v: string) => v.trim();
+  const contactDirty =
+    trimmed(firstName) !== trimmed(initial.firstName) ||
+    trimmed(lastName) !== trimmed(initial.lastName) ||
+    trimmed(phone) !== trimmed(initial.phone) ||
+    trimmed(email) !== trimmed(initial.email);
+  const usernameDirty = trimmed(username) !== trimmed(initial.username);
 
   return (
     <section id="profile" className="scroll-mt-24 flex flex-col gap-4">
@@ -85,7 +99,9 @@ export function ProfileSection({
             {email ? (
               <div className="mt-1.5 flex items-center gap-2 text-[11px]">
                 {initial.emailVerified ? (
-                  <span className="text-green-500">✓ {t("emailVerify.verified")}</span>
+                  // Подтверждённое — тихо: цветом кричит то, что ждёт действия
+                  // (просьба владельца 15.12.2026), а подтверждение это факт.
+                  <span className="text-muted"><span className="text-up">✓</span> {t("emailVerify.verified")}</span>
                 ) : (
                   <>
                     <span className="text-yellow-500">⚠ {t("emailVerify.notVerified")}</span>
@@ -93,7 +109,7 @@ export function ProfileSection({
                       type="button"
                       onClick={onSendVerification}
                       disabled={pending}
-                      className="text-accent underline disabled:opacity-50"
+                      className={`${ADMIN_BUTTON_SECONDARY} h-9 w-auto px-3 text-[12px]`}
                     >
                       {t("emailVerify.send")}
                     </button>
@@ -119,14 +135,19 @@ export function ProfileSection({
           {profileMsg ? (
             <p className={`sm:col-span-2 text-sm ${profileMsg.ok ? "text-green-500" : "text-red-500"}`}>{profileMsg.text}</p>
           ) : null}
-          <div className="sm:col-span-2">
+          <div className="sm:col-span-2 flex flex-col gap-2">
             <button
               type="submit"
-              disabled={pending}
-              className={`${ADMIN_BUTTON} w-fit px-6`}
+              disabled={pending || !contactDirty}
+              className={`${saveButtonClass(contactDirty && !pending)} w-full sm:w-fit sm:px-6`}
             >
-              {t("save")}
+              {contactDirty ? tc("saveChanges") : t("save")}
             </button>
+            {contactDirty || profileMsg ? null : (
+              <p className="text-[13px] text-muted">
+                <span className="text-up">✓</span> {tc("allSaved")}
+              </p>
+            )}
           </div>
         </form>
       </div>
@@ -166,11 +187,16 @@ export function ProfileSection({
           ) : null}
           <button
             type="submit"
-            disabled={pending}
-            className={`${ADMIN_BUTTON} w-fit px-6 self-start`}
+            disabled={pending || !usernameDirty}
+            className={`${saveButtonClass(usernameDirty && !pending)} w-full sm:w-fit sm:px-6 self-start`}
           >
-            {t("save")}
+            {usernameDirty ? tc("saveChanges") : t("save")}
           </button>
+          {usernameDirty || usernameMsg ? null : (
+            <p className="text-[13px] text-muted">
+              <span className="text-up">✓</span> {tc("allSaved")}
+            </p>
+          )}
         </form>
       </div>
     </section>

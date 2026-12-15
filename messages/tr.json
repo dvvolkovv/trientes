@@ -87,7 +87,9 @@
     },
     "specialists": "Uzmanlar",
     "mediaClaim": "Medya hakları",
-    "developers": "Geliştirici portalı"
+    "developers": "Geliştirici portalı",
+    "saveChanges": "Değişiklikleri kaydet",
+    "allSaved": "Her şey kaydedildi"
   },
   "home": {
     "title": "Hoş geldiniz",
@@ -2781,7 +2783,8 @@
         "visibility_invalid": "Görünürlük ayarlarını okuyamadık",
         "level_invalid": "Bilinmeyen görünürlük seviyesi"
       },
-      "levelsHint": "“Companies” terimi, birlikte çalıştığınız şirketleri ifade eder — ekip üyesi olduğunuz şirketleri."
+      "levelsHint": "“Şirketler” terimi, birlikte çalıştığınız şirketleri ifade eder — ekip üyesi olduğunuz şirketleri.",
+      "changedList": "Değiştirildi: {fields}"
     }
   },
   "register": {
