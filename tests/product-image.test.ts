@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   IMAGE_CHAIN_MAX,
   IMAGE_ISSUES_MAX,
@@ -147,5 +147,37 @@ describe("разбор ответа сверки", () => {
     const r = parseVerify(JSON.stringify({ verdict: "changed", issues: [...many, 7, null, "  "] }));
     expect(r.issues).toHaveLength(IMAGE_ISSUES_MAX);
     expect(parseVerify(JSON.stringify({ verdict: "intact", issues: "нет" })).issues).toEqual([]);
+  });
+});
+
+/**
+ * Метка «ИИ» (решение владельца 6). Проверяется с подменённым доступом к базе: правило
+ * в том, что флаг ставит **сервер по журналу**, и клиентский флаг не читается вовсе.
+ */
+describe("метка «ИИ» у кадров", () => {
+  it("ставит флаг только адресам из журнала и стирает присланный клиентом", async () => {
+    vi.resetModules();
+    const saved = [`/uploads/products/${C}/${HEX}.png`];
+    vi.doMock("@/lib/prisma", () => ({
+      prisma: {
+        productImageJob: {
+          findMany: async ({ where }: { where: { savedUrl: { in: string[] } } }) =>
+            saved.filter((u) => where.savedUrl.in.includes(u)).map((savedUrl) => ({ savedUrl })),
+        },
+      },
+    }));
+    const { markAiPhotos } = await import("@/lib/products/image-mark");
+
+    const rows = await markAiPhotos([
+      { url: saved[0] },
+      // Клиент объявил чужой кадр нарисованным — флага не будет.
+      { url: `/uploads/products/${C}/${"f".repeat(32)}.jpg`, ai: true },
+    ]);
+
+    expect(rows).toEqual([
+      { url: saved[0], ai: true },
+      { url: `/uploads/products/${C}/${"f".repeat(32)}.jpg` },
+    ]);
+    vi.doUnmock("@/lib/prisma");
   });
 });

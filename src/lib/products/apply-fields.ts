@@ -7,6 +7,7 @@
 import { prisma } from "@/lib/prisma";
 import { emitPassportEvent } from "@/lib/automation/passport-emit";
 import { TRACKED_FIELDS, type TrackedField } from "@/lib/products/validate";
+import { markAiPhotos } from "@/lib/products/image-mark";
 
 export async function applyProductFields(
   productId: string,
@@ -23,6 +24,14 @@ export async function applyProductFields(
     if (c.field === "rubricStyleIds") data[c.field] = Array.isArray(c.after) ? c.after : [];
     else data[c.field] = c.after ?? null;
   }
+
+  /**
+   * Метка «ИИ» у кадров (слайс GL, решение владельца 6): флаг ставит **сервер по
+   * журналу заданий**, а не клиент. Здесь, потому что это единственная дверь записи
+   * полей (правило BI): форма, мастер, слепок согласования EE и массовая загрузка DU
+   * получают его сами, а снять его нечем — поле перезаписывается целиком.
+   */
+  if ("photos" in data) data.photos = await markAiPhotos(data.photos);
   await prisma.$transaction([
     prisma.product.update({ where: { id: productId }, data }),
     prisma.productEdit.createMany({

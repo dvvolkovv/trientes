@@ -31,6 +31,8 @@ export type ScreenPhoto = {
   label?: string;
   w?: number;
   h?: number;
+  /** Кадр сделан ИИ (слайс GL): значок ставит сам кадр, снять его продавец не может. */
+  ai?: boolean;
 };
 export type ScreenChapter = {
   chapter: string;
@@ -285,7 +287,7 @@ export function PassportScreen({
                   key={p.url}
                   type="button"
                   onClick={() => setFull(true)}
-                  className="h-full w-full shrink-0 snap-center"
+                  className="relative h-full w-full shrink-0 snap-center"
                   aria-label={p.label ?? productName}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -313,6 +315,14 @@ export function PassportScreen({
                       );
                     }}
                   />
+                  {/* Метка «ИИ» (слайс GL): покупатель должен знать, что кадр
+                      нарисован, а не снят. Снять её продавец не может — флаг ставит
+                      сервер при записи полей. */}
+                  {p.ai ? (
+                    <span className="absolute bottom-2 end-2 rounded-md bg-black/70 px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
+                      {t("aiPhoto")}
+                    </span>
+                  ) : null}
                 </button>
               ))}
             </div>
@@ -606,6 +616,11 @@ export function PassportScreen({
             alt=""
             className="max-h-full max-w-full object-contain"
           />
+          {photos[photo].ai ? (
+            <span className="absolute bottom-6 start-1/2 -translate-x-1/2 rounded-md bg-black/70 px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
+              {t("aiPhoto")}
+            </span>
+          ) : null}
           <button
             type="button"
             onClick={() => setFull(false)}
