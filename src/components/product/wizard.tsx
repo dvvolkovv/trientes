@@ -118,6 +118,8 @@ export function ProductWizard({
   stockQty,
   rubricTree = [],
   policies = [],
+  imageAiReady = false,
+  imageAiRemaining = 0,
 }: {
   companyId: string;
   locale: string;
@@ -139,6 +141,12 @@ export function ProductWizard({
   rubricTree?: RubricNode[];
   /** Живые шаблоны политик предприятия (слайс ES, ТЗ 19.3). */
   policies?: PolicyRow[];
+  /**
+   * Картинки с ИИ (слайс GL): ключ службы есть и остаток суток. Студия включается
+   * только когда черновик паспорта уже заведён — до шага «Основное» править нечего.
+   */
+  imageAiReady?: boolean;
+  imageAiRemaining?: number;
 }) {
   const t = useTranslations("cabinetProducts");
   const tp = useTranslations("products");
@@ -224,6 +232,12 @@ export function ProductWizard({
     policyChoices: policies.length,
   });
   const phases = phaseProgress(steps, step);
+  // Студия картинок — только у заведённого черновика: до него паспорта ещё нет, и
+  // заданию неоткуда взять название с описанием (правило BI «обманка хуже отказа»).
+  const imageAi =
+    imageAiReady && passport
+      ? { companyId, productId: passport.id, remaining: imageAiRemaining }
+      : null;
   const kindOrder = kindsForBusiness(companyCategory, companyIndustry);
   const axis = axisFor(shownKind);
   // Действующая политика (слайс ES). У «как в политике предприятия» считаем ту же
@@ -791,7 +805,7 @@ export function ProductWizard({
             <div className="space-y-5">
               <p className="text-[13px] text-muted">{t("wizard.photos.hint")}</p>
               <MediaRightsConsent checked={rights} onChange={setRights} disabled={uploading} />
-              <PhotosSection v={v} set={set} upload={upload} uploadPhotos={uploadPhotos} rights={rights} />
+              <PhotosSection v={v} set={set} upload={upload} uploadPhotos={uploadPhotos} rights={rights} imageAi={imageAi} />
               <VideoSection v={v} set={set} upload={upload} rights={rights} />
             </div>
           ) : null}

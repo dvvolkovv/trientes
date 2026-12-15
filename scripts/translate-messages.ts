@@ -339,6 +339,11 @@ const GLOSSARY: Record<string, string> = {
     // «проект» или «набросок», а Trientes cloud — в «облако Триентес» латиницей.
     "draft (unpublished passport) → черновик (never «проект», never «набросок»)",
     "Trientes cloud → облако Trientes; publish → опубликовать; consent → согласие",
+    // Слайс GL: картинки товара с ИИ. «Prompt» на экране не показываем вовсе — у
+    // человека это **задание**; «edit» здесь — правка кадра, а не редактирование текста.
+    "edit (of a photo) → правка (never «редактирование»)",
+    "task (what the seller asks the AI to do) → задание (never «промпт», never «запрос»)",
+    "AI-made picture → картинка, созданная ИИ; verdict → вердикт",
     // Слайс DK: мастер создания. «Wizard» нельзя переводить «волшебником», а шаг
     // «Availability» — это наличие (ТЗ), не «доступность»: доступность у нас про
     // права доступа. «Item type» — тип позиции, как в реестре DG.

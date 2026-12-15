@@ -5107,7 +5107,8 @@
       "close": "Schließen",
       "termsRead": "Mit dem Gerät vorlesen",
       "termsStop": "Stopp",
-      "rightsClaim": "Rechteanspruch für dieses Material"
+      "rightsClaim": "Rechteanspruch für dieses Material",
+      "aiPhoto": "KI"
     },
     "reviews": {
       "heading": "Bewertungen und Fragen",
@@ -7046,6 +7047,62 @@
       "heading": "Referral-Rate",
       "percent": "Rate für den Empfehlenden, %",
       "note": "Ihre Standardeinstellung für jeden Verkäufer dieses Artikels: Ein Verkäufer kann seinen eigenen Satz festlegen, und der nähere gewinnt. Leer bedeutet keinerlei Zusage. Es wird noch nichts ausgezahlt: Die Plattform hat kein Wallet"
+    },
+    "image": {
+      "editPhoto": "✨ Foto {n} mit KI ändern",
+      "createPhoto": "✨ Bild mit KI erstellen",
+      "titleEdit": "Foto mit KI ändern",
+      "titleCreate": "Bild mit KI erstellen",
+      "introEdit": "Beschreibe mit eigenen Worten, was geändert werden soll – zum Beispiel den Hintergrund entfernen oder den Artikel auf einen Tisch stellen. Das Originalfoto bleibt unverändert, bis du das Ergebnis speicherst.",
+      "introCreate": "Beschreibe das Bild, das du brauchst. Der Passname und die Beschreibung werden mitgesendet, damit das Bild zum Artikel passt.",
+      "task": "Was zu tun ist",
+      "taskPlaceholderEdit": "Den Hintergrund entfernen und das Glas auf einen Holztisch stellen",
+      "taskPlaceholderCreate": "Ein Glas Apfelmarmelade auf einem Holztisch, Tageslicht",
+      "left": "Heute verbleibende Bilder: {count}",
+      "run": "Bild erstellen",
+      "working": "Wird bearbeitet — das kann bis zu einer Minute dauern",
+      "close": "Schließen",
+      "before": "Vorher",
+      "after": "Nachher",
+      "again": "Noch eine Bearbeitung",
+      "addPhoto": "Als neues Foto hinzufügen",
+      "replacePhoto": "Dieses Foto ersetzen",
+      "doAnyway": "Trotzdem machen",
+      "changesProduct": "Diese Bearbeitung ändert den Artikel selbst, nicht nur die Szene. Das Bild muss zeigen, was der Käufer tatsächlich erhält",
+      "refused": "Das Modell hat diese Aufgabe abgelehnt.",
+      "aiMarkNote": "Ein gespeichertes Bild wird auf der öffentlichen Karte mit „KI“ markiert. Wir vergeben diese Markierung, und sie kann nicht entfernt werden",
+      "verdict": {
+        "INTACT": "Der Artikel sieht gleich aus — nur die Szene hat sich geändert.",
+        "CHANGED": "Achtung: Der Artikel selbst sieht anders aus als auf dem Originalfoto.",
+        "UNCLEAR": "Wir konnten nicht erkennen, ob der Artikel gleich geblieben ist.",
+        "none": "Von Grund auf neu erstellt, daher gibt es nichts, womit man es vergleichen könnte."
+      },
+      "err": {
+        "failed": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+        "not_configured": "Die Bilderzeugung ist auf dieser Seite nicht eingerichtet.",
+        "instruction_required": "Sage, was mit dem Bild gemacht werden soll.",
+        "image_daily_limit": "Die heutigen kostenlosen Bilder sind aufgebraucht — die nächsten sind morgen verfügbar.",
+        "image_budget_limit": "Das monatliche Bildbudget der Plattform ist aufgebraucht. Bitte versuche es nächsten Monat erneut.",
+        "chain_too_long": "Du kannst ein Bild fünfmal hintereinander bearbeiten. Speichere es und starte neu.",
+        "photo_not_found": "Wir konnten dieses Foto im Pass nicht finden.",
+        "parent_not_found": "Das vorherige Bild ist weg — starte neu.",
+        "rights_required": "Setze vor dem Speichern des Bildes oben das Häkchen für die Rechte.",
+        "source_missing": "Die Originaldatei fehlt.",
+        "unreadable": "Die Antwort des Modells konnte nicht gelesen werden. Versuche, die Aufgabe anders zu formulieren.",
+        "upstream": "Der Bilddienst antwortet nicht. Versuche es später erneut.",
+        "timeout": "Der Bilddienst hat zu lange gebraucht. Versuche es erneut.",
+        "blocked": "Der Dienst hat für diese Aufgabe kein Bild zurückgegeben.",
+        "bad_result": "Der Dienst hat etwas zurückgegeben, das kein Bild ist.",
+        "too_large": "Das Bild ist für den Pass zu groß geworden.",
+        "stuck": "Der Auftrag wurde nicht fertiggestellt. Versuche es erneut.",
+        "internal": "Auf unserer Seite ist etwas schiefgelaufen. Versuche es erneut.",
+        "not_ready": "Das Bild ist noch nicht fertig.",
+        "not_waiting": "Dieser Auftrag wartet nicht auf eine Bestätigung.",
+        "forbidden": "Du kannst diesen Pass nicht bearbeiten.",
+        "not_found": "Nicht gefunden.",
+        "gone": "Der Entwurf ist weg — Entwürfe werden einen Tag lang gespeichert",
+        "bad_type": "Die Datei ist kein von uns akzeptiertes Bild"
+      }
     }
   },
   "scanner": {
@@ -7754,7 +7811,9 @@
       "ATTESTATION_CANCELLED": "Bestätigungsanfrage zurückgezogen",
       "ATTESTATION_ISSUED": "Bestätigung unterzeichnet",
       "ATTESTATION_DECLINED": "Bestätigung abgelehnt",
-      "ATTESTATION_REVOKED": "Bestätigung widerrufen"
+      "ATTESTATION_REVOKED": "Bestätigung widerrufen",
+      "PRODUCT_IMAGE_GENERATED": "Produktbild mit KI erstellt",
+      "PRODUCT_IMAGE_SAVED": "KI-Bild im Pass gespeichert"
     }
   },
   "cabinetTasks": {

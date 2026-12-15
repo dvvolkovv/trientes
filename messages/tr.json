@@ -5107,7 +5107,8 @@
       "close": "Kapat",
       "termsRead": "Cihazla oku",
       "termsStop": "Durdur",
-      "rightsClaim": "Bu materyal üzerinde hak iddiası"
+      "rightsClaim": "Bu materyal üzerinde hak iddiası",
+      "aiPhoto": "Yapay Zekâ"
     },
     "reviews": {
       "heading": "Değerlendirmeler ve sorular",
@@ -7046,6 +7047,62 @@
       "heading": "Yönlendirme oranı",
       "percent": "Yönlendiren için oran, %",
       "note": "Bu ürünün her satıcısı için varsayılan ayarınız: satıcı kendi oranını belirleyebilir ve en yakın olan kazanır. Boş bırakmak hiçbir taahhüt olmadığı anlamına gelir. Henüz hiçbir ödeme yapılmıyor: platformun cüzdanı yok."
+    },
+    "image": {
+      "editPhoto": "✨ Fotoğraf {n} öğesini yapay zeka ile değiştir",
+      "createPhoto": "✨ Yapay zekâ ile bir görsel oluştur",
+      "titleEdit": "Fotoğrafı yapay zeka ile değiştir",
+      "titleCreate": "Yapay zekâ ile görsel oluştur",
+      "introEdit": "Nelerin değişeceğini kendi sözlerinle anlat — örneğin arka planı kaldır ya da ürünü bir masanın üzerine koy. Sonucu kaydedene kadar orijinal fotoğrafa dokunulmaz.",
+      "introCreate": "İhtiyacın olan görseli tarif et. Ürün adı ve açıklaması da gönderilir, böylece görsel ürünle uyumlu olur.",
+      "task": "Ne yapılacak",
+      "taskPlaceholderEdit": "Arka planı kaldır ve kavanozu ahşap bir masanın üzerine koy",
+      "taskPlaceholderCreate": "Ahşap masanın üzerinde, gün ışığında bir cam elma reçeli kavanozu",
+      "left": "Bugün kalan görsel hakkı: {count}",
+      "run": "Görseli oluştur",
+      "working": "Çalışıyor — bu işlem bir dakikaya kadar sürebilir",
+      "close": "Kapat",
+      "before": "Önce",
+      "after": "Sonra",
+      "again": "Bir düzenleme daha",
+      "addPhoto": "Yeni fotoğraf olarak ekle",
+      "replacePhoto": "Bu fotoğrafı değiştir",
+      "doAnyway": "Yine de yap",
+      "changesProduct": "Bu düzenleme sadece sahneyi değil, öğenin kendisini değiştirir. Fotoğraf, alıcının gerçekte ne alacağını göstermelidir",
+      "refused": "Model bu görevi reddetti.",
+      "aiMarkNote": "Kaydedilen fotoğraf, herkese açık kartta “AI” olarak işaretlenir. Bu işareti biz koyarız ve kaldırılamaz",
+      "verdict": {
+        "INTACT": "Ürün aynı görünüyor — sadece sahne değişmiş.",
+        "CHANGED": "Dikkat: Ürünün kendisi orijinal fotoğraftan farklı görünüyor.",
+        "UNCLEAR": "Ürünün aynı kalıp kalmadığını anlayamadık.",
+        "none": "Sıfırdan oluşturuldu, bu yüzden karşılaştırılacak bir şey yok."
+      },
+      "err": {
+        "failed": "Bir şeyler ters gitti. Tekrar dene.",
+        "not_configured": "Bu sitede görsel oluşturma ayarlanmamış.",
+        "instruction_required": "Görselle ne yapılacağını söyle.",
+        "image_daily_limit": "Bugünkü ücretsiz görsel hakları bitti — yenileri yarın kullanılabilir.",
+        "image_budget_limit": "Platformun aylık görsel bütçesi doldu. Lütfen gelecek ay tekrar dene.",
+        "chain_too_long": "Bir görseli art arda beş kez düzenleyebilirsin. Kaydet ve yeniden başla.",
+        "photo_not_found": "O fotoğrafı pasaporta ait olarak bulamadık.",
+        "parent_not_found": "Önceki görsel kaybolmuş — yeniden başla.",
+        "rights_required": "Görseli kaydetmeden önce yukarıdaki haklar kutusunu işaretle.",
+        "source_missing": "Orijinal dosya eksik.",
+        "unreadable": "Modelin yanıtı okunamadı. Görevi yeniden ifade etmeyi deneyin.",
+        "upstream": "Görsel servisi yanıt vermiyor. Daha sonra tekrar deneyin.",
+        "timeout": "Görsel servisi çok uzun sürdü. Tekrar deneyin.",
+        "blocked": "Bu görev için servis herhangi bir görsel döndürmedi.",
+        "bad_result": "Servis bir görsel olmayan bir şey döndürdü.",
+        "too_large": "Görsel pasaport için fazla büyük çıktı.",
+        "stuck": "İşlem tamamlanmadı. Tekrar deneyin.",
+        "internal": "Bizim tarafımızda bir sorun oluştu. Tekrar deneyin.",
+        "not_ready": "Görsel henüz hazır değil.",
+        "not_waiting": "Bu işlem onay beklemiyor.",
+        "forbidden": "Bu pasaportu düzenleyemezsiniz.",
+        "not_found": "Bulunamadı.",
+        "gone": "Taslak silindi — taslaklar bir gün boyunca saklanır.",
+        "bad_type": "Dosya kabul ettiğimiz bir görsel türünde değil."
+      }
     }
   },
   "scanner": {
@@ -7754,7 +7811,9 @@
       "ATTESTATION_CANCELLED": "Onay isteği geri çekildi",
       "ATTESTATION_ISSUED": "Onay imzalandı",
       "ATTESTATION_DECLINED": "Onay reddedildi",
-      "ATTESTATION_REVOKED": "Onay geri çekildi"
+      "ATTESTATION_REVOKED": "Onay geri çekildi",
+      "PRODUCT_IMAGE_GENERATED": "Ürün görseli yapay zeka ile oluşturuldu",
+      "PRODUCT_IMAGE_SAVED": "Yapay zeka görseli pasaporta kaydedildi"
     }
   },
   "cabinetTasks": {
@@ -11950,7 +12009,7 @@
       "docsHint": "Diplomalar ve izinler buradan gönderilmez: dosyanızda durur ve bir işletme onları ayrıca ister."
     },
     "cvCard": {
-      "heading": "CV",
+      "heading": "Özgeçmiş",
       "none": "Uzman bir CV göndermemiş.",
       "scope": {
         "FULL": "Uzman tarafından gönderildi: tam CV.",

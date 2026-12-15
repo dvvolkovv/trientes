@@ -2731,7 +2731,7 @@
       "field": {
         "photo": "Foto",
         "name": "Nome",
-        "email": "Email",
+        "email": "E-mail",
         "phone": "Telefone",
         "city": "Cidade e país",
         "languages": "Idiomas",
@@ -5107,7 +5107,8 @@
       "close": "Fechar",
       "termsRead": "Ler pelo dispositivo",
       "termsStop": "Parar",
-      "rightsClaim": "Reivindicação de direitos sobre este material"
+      "rightsClaim": "Reivindicação de direitos sobre este material",
+      "aiPhoto": "IA"
     },
     "reviews": {
       "heading": "Avaliações e perguntas",
@@ -7046,6 +7047,62 @@
       "heading": "Taxa de indicação",
       "percent": "Taxa para quem indica, %",
       "note": "Seu padrão para cada vendedor deste item: um vendedor pode definir sua própria taxa, e vence a que estiver mais próxima. Vazio significa nenhuma promessa. Ainda não há pagamentos: a plataforma não tem carteira"
+    },
+    "image": {
+      "editPhoto": "✨ Alterar foto {n} com IA",
+      "createPhoto": "✨ Criar uma imagem com IA",
+      "titleEdit": "Alterar a foto com IA",
+      "titleCreate": "Criar uma imagem com IA",
+      "introEdit": "Descreva com suas próprias palavras o que mudar — por exemplo, remover o fundo ou colocar o item sobre uma mesa. A foto original permanece intacta até você salvar o resultado.",
+      "introCreate": "Descreva a imagem de que você precisa. O nome e a descrição do produto são enviados junto para que a imagem corresponda ao item.",
+      "task": "O que fazer",
+      "taskPlaceholderEdit": "Remover o fundo e colocar o pote em uma mesa de madeira",
+      "taskPlaceholderCreate": "Um pote de vidro de geleia de maçã em uma mesa de madeira, luz do dia",
+      "left": "Imagens restantes hoje: {count}",
+      "run": "Gerar imagem",
+      "working": "Processando — isso pode levar até um minuto",
+      "close": "Fechar",
+      "before": "Antes",
+      "after": "Depois",
+      "again": "Mais uma edição",
+      "addPhoto": "Adicionar como nova foto",
+      "replacePhoto": "Substituir esta foto",
+      "doAnyway": "Fazer mesmo assim",
+      "changesProduct": "Esta edição altera o item em si, não só a cena. A imagem deve mostrar o que o comprador realmente recebe.",
+      "refused": "O modelo recusou esta tarefa.",
+      "aiMarkNote": "Uma imagem salva é marcada como “IA” no card público. Nós definimos essa marca e ela não pode ser removida.",
+      "verdict": {
+        "INTACT": "O item parece o mesmo — apenas a cena mudou.",
+        "CHANGED": "Cuidado: o item em si está diferente da foto original.",
+        "UNCLEAR": "Não foi possível dizer se o item permaneceu o mesmo.",
+        "none": "Criada do zero, então não há com o que comparar."
+      },
+      "err": {
+        "failed": "Algo deu errado. Tente novamente.",
+        "not_configured": "A geração de imagens não está configurada neste site.",
+        "instruction_required": "Diga o que fazer com a imagem.",
+        "image_daily_limit": "As imagens grátis de hoje acabaram — as próximas estarão disponíveis amanhã.",
+        "image_budget_limit": "O orçamento mensal de imagens da plataforma acabou. Tente novamente no próximo mês.",
+        "chain_too_long": "Você pode editar uma imagem cinco vezes seguidas. Salve e comece de novo.",
+        "photo_not_found": "Não encontramos essa foto no passaporte.",
+        "parent_not_found": "A imagem anterior não existe mais — comece de novo.",
+        "rights_required": "Marque a caixa de direitos acima antes de salvar a imagem.",
+        "source_missing": "O arquivo original está faltando.",
+        "unreadable": "A resposta do modelo não pôde ser lida. Tente reformular a tarefa.",
+        "upstream": "O serviço de imagens não está respondendo. Tente novamente mais tarde.",
+        "timeout": "O serviço de imagens demorou demais. Tente novamente.",
+        "blocked": "O serviço não retornou uma imagem para essa tarefa.",
+        "bad_result": "O serviço retornou algo que não é uma imagem.",
+        "too_large": "A imagem ficou pesada demais para o passaporte.",
+        "stuck": "A tarefa não foi concluída. Tente novamente.",
+        "internal": "Algo deu errado do nosso lado. Tente novamente.",
+        "not_ready": "A imagem ainda não está pronta.",
+        "not_waiting": "Esta tarefa não está aguardando confirmação.",
+        "forbidden": "Você não pode editar este passaporte.",
+        "not_found": "Não encontrado.",
+        "gone": "O rascunho não existe mais — rascunhos são mantidos por um dia.",
+        "bad_type": "O arquivo não é uma imagem que aceitamos."
+      }
     }
   },
   "scanner": {
@@ -7754,7 +7811,9 @@
       "ATTESTATION_CANCELLED": "Solicitação de confirmação retirada",
       "ATTESTATION_ISSUED": "Confirmação assinada",
       "ATTESTATION_DECLINED": "Confirmação recusada",
-      "ATTESTATION_REVOKED": "Confirmação revogada"
+      "ATTESTATION_REVOKED": "Confirmação revogada",
+      "PRODUCT_IMAGE_GENERATED": "Imagem do produto criada com IA",
+      "PRODUCT_IMAGE_SAVED": "Imagem de IA salva no passaporte"
     }
   },
   "cabinetTasks": {

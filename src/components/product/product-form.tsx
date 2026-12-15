@@ -52,6 +52,7 @@ export function ProductForm({
   aiCheck = null,
   rubricTree = [],
   memberBlocks = null,
+  imageAi = null,
 }: {
   companyId: string;
   locale: string;
@@ -66,6 +67,11 @@ export function ProductForm({
   aiCheck?: StoredAiCheck | null;
   /** Живое дерево справочника рубрик (слайс DX). Пусто — куска рубрики нет вовсе. */
   rubricTree?: RubricNode[];
+  /**
+   * Картинки с ИИ (слайс GL): `null` — ключа службы нет, и кнопок студии нет вовсе.
+   * Остаток суток приходит с сервера: считать его в браузере нечем.
+   */
+  imageAi?: { companyId: string; productId: string; remaining: number } | null;
   /**
    * Блоки, открытые участнику паспорта (слайс ED). `null` — правит стюард, все поля его.
    * Поля чужих блоков показываются **только для чтения**: они нужны участнику как
@@ -253,7 +259,7 @@ export function ProductForm({
         {/* Согласие на права — одно на форму (слайс EK): без него поля выбора файла
             погашены, и маршрут загрузки отвечает `rights_required`. */}
         <MediaRightsConsent checked={rights} onChange={setRights} disabled={uploading} />
-        <PhotosSection v={v} set={set} upload={upload} uploadPhotos={uploadPhotos} rights={rights} />
+        <PhotosSection v={v} set={set} upload={upload} uploadPhotos={uploadPhotos} rights={rights} imageAi={imageAi} />
         <VideoSection v={v} set={set} upload={upload} rights={rights} />
       </Block>
       <Block open={opened("documents")}>

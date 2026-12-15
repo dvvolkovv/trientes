@@ -5107,7 +5107,8 @@
       "close": "Close",
       "termsRead": "Read it out",
       "termsStop": "Stop",
-      "rightsClaim": "Rights claim on this material"
+      "rightsClaim": "Rights claim on this material",
+      "aiPhoto": "AI"
     },
     "reviews": {
       "heading": "Reviews and questions",
@@ -7046,6 +7047,62 @@
       "heading": "Referral rate",
       "percent": "Rate for the recommender, %",
       "note": "Your default for every seller of this item: a seller may name their own rate, and the closer one wins. Empty means no promise at all. Nothing is paid out yet: the platform has no wallet."
+    },
+    "image": {
+      "editPhoto": "✨ Change photo {n} with AI",
+      "createPhoto": "✨ Create a picture with AI",
+      "titleEdit": "Change the photo with AI",
+      "titleCreate": "Create a picture with AI",
+      "introEdit": "Describe in your own words what to change — for example, remove the background or put the item on a table. The original photo stays untouched until you save the result.",
+      "introCreate": "Describe the picture you need. The passport name and description are sent along so the picture matches the item.",
+      "task": "What to do",
+      "taskPlaceholderEdit": "Remove the background and put the jar on a wooden table",
+      "taskPlaceholderCreate": "A glass jar of apple jam on a wooden table, daylight",
+      "left": "Pictures left today: {count}",
+      "run": "Make the picture",
+      "working": "Working — this takes up to a minute",
+      "close": "Close",
+      "before": "Before",
+      "after": "After",
+      "again": "One more edit",
+      "addPhoto": "Add as a new photo",
+      "replacePhoto": "Replace this photo",
+      "doAnyway": "Do it anyway",
+      "changesProduct": "This edit changes the item itself, not just the scene. The picture must show what the buyer actually gets.",
+      "refused": "The model declined this task.",
+      "aiMarkNote": "A saved picture is marked “AI” on the public card. We set that mark, and it cannot be removed.",
+      "verdict": {
+        "INTACT": "The item looks the same — only the scene changed.",
+        "CHANGED": "Careful: the item itself looks different from the original photo.",
+        "UNCLEAR": "We could not tell whether the item stayed the same.",
+        "none": "Created from scratch, so there is nothing to compare it with."
+      },
+      "err": {
+        "failed": "Something went wrong. Try again.",
+        "not_configured": "Picture generation is not set up on this site.",
+        "instruction_required": "Say what to do with the picture.",
+        "image_daily_limit": "Today's free pictures are used up — the next ones are available tomorrow.",
+        "image_budget_limit": "The platform's monthly picture budget is used up. Please try next month.",
+        "chain_too_long": "You can edit a picture five times in a row. Save it and start again.",
+        "photo_not_found": "We could not find that photo in the passport.",
+        "parent_not_found": "The previous picture is gone — start again.",
+        "rights_required": "Tick the rights box above before saving the picture.",
+        "source_missing": "The original file is missing.",
+        "unreadable": "The model's answer could not be read. Try rewording the task.",
+        "upstream": "The picture service is not answering. Try again later.",
+        "timeout": "The picture service took too long. Try again.",
+        "blocked": "The service returned no picture for this task.",
+        "bad_result": "The service returned something that is not a picture.",
+        "too_large": "The picture came out too heavy for the passport.",
+        "stuck": "The job did not finish. Try again.",
+        "internal": "Something went wrong on our side. Try again.",
+        "not_ready": "The picture is not ready yet.",
+        "not_waiting": "This job is not waiting for confirmation.",
+        "forbidden": "You cannot edit this passport.",
+        "not_found": "Not found.",
+        "gone": "The draft is gone — drafts are kept for a day.",
+        "bad_type": "The file is not a picture we accept."
+      }
     }
   },
   "scanner": {
@@ -7754,7 +7811,9 @@
       "ATTESTATION_CANCELLED": "Confirmation request withdrawn",
       "ATTESTATION_ISSUED": "Confirmation signed",
       "ATTESTATION_DECLINED": "Confirmation declined",
-      "ATTESTATION_REVOKED": "Confirmation withdrawn"
+      "ATTESTATION_REVOKED": "Confirmation withdrawn",
+      "PRODUCT_IMAGE_GENERATED": "Product picture made with AI",
+      "PRODUCT_IMAGE_SAVED": "AI picture saved to the passport"
     }
   },
   "cabinetTasks": {

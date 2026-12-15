@@ -5107,7 +5107,8 @@
       "close": "关闭",
       "termsRead": "用设备朗读",
       "termsStop": "停止",
-      "rightsClaim": "对此素材的权利主张"
+      "rightsClaim": "对此素材的权利主张",
+      "aiPhoto": "AI"
     },
     "reviews": {
       "heading": "评论与问答",
@@ -7046,6 +7047,62 @@
       "heading": "推荐佣金比例",
       "percent": "推荐人佣金比例，％",
       "note": "你为该商品每位卖家设定的默认比例：卖家可以设置自己的比例，较接近的一方生效。留空表示完全不作任何承诺。目前尚未有任何佣金发放：平台还没有钱包。"
+    },
+    "image": {
+      "editPhoto": "✨ 使用 AI 更改照片 {n}",
+      "createPhoto": "✨ 使用 AI 创建图片",
+      "titleEdit": "使用 AI 更改照片",
+      "titleCreate": "使用 AI 创建图片",
+      "introEdit": "用你自己的话描述要修改的内容，例如去除背景或把商品放到桌子上。原始照片在你保存结果前不会被修改",
+      "introCreate": "描述你需要的图片。会同时发送护照名称和描述，以便生成的图片与该商品匹配",
+      "task": "要做什么",
+      "taskPlaceholderEdit": "去除背景，把玻璃罐放在木桌上",
+      "taskPlaceholderCreate": "一只装苹果果酱的玻璃罐放在木桌上，白天自然光",
+      "left": "今日剩余可用图片数：{count}",
+      "run": "生成图片",
+      "working": "处理中 — 可能需要一分钟时间",
+      "close": "关闭",
+      "before": "前",
+      "after": "后",
+      "again": "再编辑一次",
+      "addPhoto": "添加为新照片",
+      "replacePhoto": "替换此照片",
+      "doAnyway": "仍然继续",
+      "changesProduct": "此编辑会更改商品本身，而不仅仅是场景。图片必须展示买家实际收到的商品",
+      "refused": "模型拒绝了此任务。",
+      "aiMarkNote": "保存的图片会在公开卡片上标记为“AI”。该标记由我们添加，且无法移除",
+      "verdict": {
+        "INTACT": "商品看起来相同 — 只改变了场景。",
+        "CHANGED": "注意：商品本身与原始照片看起来不同。",
+        "UNCLEAR": "我们无法判断商品是否保持不变。",
+        "none": "从零生成，因此没有可对比的原图。"
+      },
+      "err": {
+        "failed": "发生错误。请重试。",
+        "not_configured": "本站尚未开通图片生成功能。",
+        "instruction_required": "请说明要对图片进行什么操作。",
+        "image_daily_limit": "今天的免费图片额度已用完 — 明天会恢复新额度。",
+        "image_budget_limit": "平台本月的图片预算已用完。请下个月再试。",
+        "chain_too_long": "同一张图片最多可连续编辑五次。请先保存，然后重新开始。",
+        "photo_not_found": "我们在该证件中找不到这张照片。",
+        "parent_not_found": "上一张图片已不存在 — 请重新开始。",
+        "rights_required": "保存图片前，请先勾选上方的权利声明。",
+        "source_missing": "原始文件缺失。",
+        "unreadable": "无法读取模型的回答。请尝试换种表述方式。",
+        "upstream": "图片服务暂无响应。请稍后再试。",
+        "timeout": "图片服务响应超时。请重试。",
+        "blocked": "服务对该任务未返回图片。",
+        "bad_result": "服务返回的内容不是图片。",
+        "too_large": "图片体积过大，不适用于该证件。",
+        "stuck": "任务未完成。请重试。",
+        "internal": "我们这边出现问题。请重试。",
+        "not_ready": "图片尚未准备好。",
+        "not_waiting": "此任务不在待确认状态。",
+        "forbidden": "你无法编辑此证件。",
+        "not_found": "未找到。",
+        "gone": "草稿已不存在 — 草稿仅保留一天。",
+        "bad_type": "该文件不是我们接受的图片"
+      }
     }
   },
   "scanner": {
@@ -7754,7 +7811,9 @@
       "ATTESTATION_CANCELLED": "已撤回确认请求",
       "ATTESTATION_ISSUED": "已签署确认",
       "ATTESTATION_DECLINED": "已拒绝确认",
-      "ATTESTATION_REVOKED": "已撤销确认"
+      "ATTESTATION_REVOKED": "已撤销确认",
+      "PRODUCT_IMAGE_GENERATED": "使用 AI 生成了商品图片",
+      "PRODUCT_IMAGE_SAVED": "AI 图片已保存到通行证"
     }
   },
   "cabinetTasks": {

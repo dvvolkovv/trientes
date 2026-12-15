@@ -5107,7 +5107,8 @@
       "close": "Zavrieť",
       "termsRead": "Prečítať zariadením",
       "termsStop": "Zastaviť",
-      "rightsClaim": "Nárok na práva k tomuto materiálu"
+      "rightsClaim": "Nárok na práva k tomuto materiálu",
+      "aiPhoto": "AI"
     },
     "reviews": {
       "heading": "Recenzie a otázky",
@@ -7046,6 +7047,62 @@
       "heading": "Sadzba za odporúčanie",
       "percent": "Sadzba pre odporúčateľa, %",
       "note": "Vaše predvolené nastavenie pre každého predajcu tejto položky: predajca si môže určiť vlastnú sadzbu a vyhrá tá nižšia. Prázdne znamená žiadny prísľub. Zatiaľ sa nič nevypláca: platforma nemá peňaženku"
+    },
+    "image": {
+      "editPhoto": "✨ Zmeniť fotku {n} pomocou AI",
+      "createPhoto": "✨ Vytvoriť obrázok pomocou AI",
+      "titleEdit": "Zmeniť fotku pomocou AI",
+      "titleCreate": "Vytvoriť obrázok pomocou AI",
+      "introEdit": "Vlastnými slovami opíšte, čo zmeniť — napríklad odstrániť pozadie alebo položiť predmet na stôl. Pôvodná fotka zostane nedotknutá, kým neuložíte výsledok.",
+      "introCreate": "Opíšte obrázok, ktorý potrebujete. Názov a popis z pasu sa pošlú spolu s tým, aby obrázok zodpovedal predmetu.",
+      "task": "Čo urobiť",
+      "taskPlaceholderEdit": "Odstrániť pozadie a položiť pohár na drevený stôl",
+      "taskPlaceholderCreate": "Sklenený pohár jablkového džemu na drevenom stole, denné svetlo",
+      "left": "Zostávajúce obrázky na dnes: {count}",
+      "run": "Vytvoriť obrázok",
+      "working": "Prebieha spracovanie — môže to trvať až minútu",
+      "close": "Zavrieť",
+      "before": "Predtým",
+      "after": "Potom",
+      "again": "Ešte jedna úprava",
+      "addPhoto": "Pridať ako novú fotku",
+      "replacePhoto": "Nahradiť túto fotku",
+      "doAnyway": "Aj tak vykonať",
+      "changesProduct": "Táto úprava mení samotnú položku, nielen scénu. Na fotke musí byť to, čo kupujúci skutočne dostane.",
+      "refused": "Model túto úlohu odmietol.",
+      "aiMarkNote": "Uložená fotka je na verejnej karte označená „AI“. Toto označenie nastavujeme my a nedá sa odstrániť.",
+      "verdict": {
+        "INTACT": "Predmet vyzerá rovnako — zmenila sa iba scéna.",
+        "CHANGED": "Pozor: samotný predmet vyzerá inak ako na pôvodnej fotke.",
+        "UNCLEAR": "Nepodarilo sa zistiť, či predmet zostal rovnaký.",
+        "none": "Vytvorené od nuly, takže nie je s čím porovnať."
+      },
+      "err": {
+        "failed": "Niečo sa pokazilo. Skúste to znova.",
+        "not_configured": "Generovanie obrázkov nie je na tomto webe nastavené.",
+        "instruction_required": "Povedzte, čo urobiť s obrázkom",
+        "image_daily_limit": "Dnešné bezplatné obrázky sú minuté — ďalšie budú k dispozícii zajtra",
+        "image_budget_limit": "Mesačný rozpočet platformy na obrázky je minutý. Skúste to prosím budúci mesiac",
+        "chain_too_long": "Obrázok môžete upraviť päťkrát za sebou. Uložte ho a začnite znova",
+        "photo_not_found": "Túto fotografiu sme v pase nenašli",
+        "parent_not_found": "Predchádzajúci obrázok je preč — začnite znova",
+        "rights_required": "Pred uložením obrázka zaškrtnite vyššie políčko o právach",
+        "source_missing": "Pôvodný súbor chýba",
+        "unreadable": "Odpoveď modelu sa nedala prečítať. Skúste úlohu preformulovať",
+        "upstream": "Služba obrázkov neodpovedá. Skúste to znova neskôr",
+        "timeout": "Služba obrázkov trvala príliš dlho. Skúste to znova",
+        "blocked": "Služba pre túto úlohu nevrátila žiadny obrázok",
+        "bad_result": "Služba vrátila niečo, čo nie je obrázok",
+        "too_large": "Obrázok je príliš veľký pre pas",
+        "stuck": "Úloha sa nedokončila. Skúste to znova",
+        "internal": "Na našej strane sa niečo pokazilo. Skúste to znova",
+        "not_ready": "Obrázok ešte nie je pripravený",
+        "not_waiting": "Táto úloha nečaká na potvrdenie",
+        "forbidden": "Tento pas nemôžete upravovať",
+        "not_found": "Nenašlo sa",
+        "gone": "Náhľad je preč — náhľady sa uchovávajú jeden deň",
+        "bad_type": "Súbor nie je obrázok, ktorý akceptujeme"
+      }
     }
   },
   "scanner": {
@@ -7754,7 +7811,9 @@
       "ATTESTATION_CANCELLED": "Žiadosť o potvrdenie stiahnutá",
       "ATTESTATION_ISSUED": "Potvrdenie podpísané",
       "ATTESTATION_DECLINED": "Potvrdenie zamietnuté",
-      "ATTESTATION_REVOKED": "Potvrdenie stiahnuté"
+      "ATTESTATION_REVOKED": "Potvrdenie stiahnuté",
+      "PRODUCT_IMAGE_GENERATED": "Obrázok produktu vytvorený pomocou AI",
+      "PRODUCT_IMAGE_SAVED": "AI obrázok uložený do pasu"
     }
   },
   "cabinetTasks": {

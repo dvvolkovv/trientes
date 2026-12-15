@@ -2731,7 +2731,7 @@
       "field": {
         "photo": "Fotografija",
         "name": "Ime",
-        "email": "Email",
+        "email": "E-mail",
         "phone": "Telefon",
         "city": "Grad i država",
         "languages": "Jezici",
@@ -5107,7 +5107,8 @@
       "close": "Zatvori",
       "termsRead": "Pročitaj uređajem",
       "termsStop": "Zaustavi",
-      "rightsClaim": "Zahtjev za prava na ovom materijalu"
+      "rightsClaim": "Zahtjev za prava na ovom materijalu",
+      "aiPhoto": "AI"
     },
     "reviews": {
       "heading": "Recenzije i pitanja",
@@ -7046,6 +7047,62 @@
       "heading": "Preporučiteljska stopa",
       "percent": "Stopa za preporučitelja, %",
       "note": "Vaša zadana postavka za svakog prodavatelja ove stavke: prodavatelj može odrediti svoju stopu, a pobjeđuje ona koja je bliža. Prazno znači da nema nikakvog obećanja. Još se ništa ne isplaćuje: platforma nema novčanik"
+    },
+    "image": {
+      "editPhoto": "✨ Promijeniti fotografiju {n} pomoću AI",
+      "createPhoto": "✨ Stvoriti sliku pomoću AI",
+      "titleEdit": "Promijeniti fotografiju pomoću AI",
+      "titleCreate": "Stvoriti sliku uz pomoć AI",
+      "introEdit": "Svojim riječima opišite što treba promijeniti — na primjer, ukloniti pozadinu ili staviti artikl na stol. Izvorna fotografija ostaje nepromijenjena dok ne spremite rezultat",
+      "introCreate": "Opišite sliku koja vam treba. Naziv i opis iz putovnice šalju se zajedno kako bi slika odgovarala artiklu",
+      "task": "Što učiniti",
+      "taskPlaceholderEdit": "Ukloniti pozadinu i staviti staklenku na drveni stol",
+      "taskPlaceholderCreate": "Staklena staklenka džema od jabuka na drvenom stolu, dnevno svjetlo",
+      "left": "Preostalo slika za danas: {count}",
+      "run": "Izraditi sliku",
+      "working": "Obrađuje se — ovo može potrajati do jedne minute",
+      "close": "Zatvoriti",
+      "before": "Prije",
+      "after": "Poslije",
+      "again": "Još jedno uređivanje",
+      "addPhoto": "Dodati kao novu fotografiju",
+      "replacePhoto": "Zamijeniti ovu fotografiju",
+      "doAnyway": "Ipak učiniti",
+      "changesProduct": "Ova izmjena mijenja sam predmet, ne samo scenu. Slika mora prikazivati ono što kupac stvarno dobiva",
+      "refused": "Model je odbio ovaj zadatak",
+      "aiMarkNote": "Spremljena slika označena je \"AI\" na javnoj kartici. Tu oznaku postavljamo mi i ne može se ukloniti",
+      "verdict": {
+        "INTACT": "Artikl izgleda isto — promijenila se samo scena",
+        "CHANGED": "Oprez: sam artikl izgleda drukčije nego na izvornoj fotografiji",
+        "UNCLEAR": "Nije se moglo utvrditi je li artikl ostao isti",
+        "none": "Stvoreno od nule, pa nema s čime usporediti"
+      },
+      "err": {
+        "failed": "Nešto je pošlo po zlu. Pokušajte ponovno",
+        "not_configured": "Generiranje slika nije podešeno na ovoj stranici",
+        "instruction_required": "Navedite što učiniti sa slikom",
+        "image_daily_limit": "Današnje besplatne slike su iskorištene — sljedeće će biti dostupne sutra",
+        "image_budget_limit": "Mjesečni budžet platforme za slike je iskorišten. Pokušajte ponovno idući mjesec",
+        "chain_too_long": "Sliku možete urediti pet puta zaredom. Spremite je i krenite ispočetka",
+        "photo_not_found": "Ta fotografija se ne može pronaći u putovnici",
+        "parent_not_found": "Prethodna slika je nestala — krenite ispočetka",
+        "rights_required": "Označite kućicu s pravima iznad prije spremanja slike",
+        "source_missing": "Izvorna datoteka nedostaje",
+        "unreadable": "Odgovor modela se ne može pročitati. Pokušajte preformulirati zadatak",
+        "upstream": "Servis za slike ne odgovara. Pokušajte ponovno kasnije",
+        "timeout": "Servisu za slike je trebalo predugo. Pokušajte ponovno",
+        "blocked": "Servis nije vratio sliku za ovaj zadatak",
+        "bad_result": "Servis je vratio nešto što nije slika",
+        "too_large": "Slika je ispala prevelika za putovnicu",
+        "stuck": "Zadatak nije dovršen. Pokušajte ponovno",
+        "internal": "Nešto je pošlo po zlu na našoj strani. Pokušajte ponovno",
+        "not_ready": "Slika još nije spremna",
+        "not_waiting": "Ovaj zadatak ne čeka potvrdu",
+        "forbidden": "Ne možete uređivati ovu putovnicu",
+        "not_found": "Nije pronađeno",
+        "gone": "Skica je nestala — skice se čuvaju jedan dan",
+        "bad_type": "Datoteka nije slika koju prihvaćamo"
+      }
     }
   },
   "scanner": {
@@ -7754,7 +7811,9 @@
       "ATTESTATION_CANCELLED": "Zahtjev za potvrdu povučen",
       "ATTESTATION_ISSUED": "Potvrda potpisana",
       "ATTESTATION_DECLINED": "Potvrda odbijena",
-      "ATTESTATION_REVOKED": "Potvrda povučena"
+      "ATTESTATION_REVOKED": "Potvrda povučena",
+      "PRODUCT_IMAGE_GENERATED": "Slika proizvoda izrađena pomoću AI",
+      "PRODUCT_IMAGE_SAVED": "AI slika spremljena u putovnicu"
     }
   },
   "cabinetTasks": {

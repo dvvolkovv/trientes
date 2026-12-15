@@ -5107,7 +5107,8 @@
       "close": "Cerrar",
       "termsRead": "Leer con el dispositivo",
       "termsStop": "Detener",
-      "rightsClaim": "Reclamación de derechos sobre este material"
+      "rightsClaim": "Reclamación de derechos sobre este material",
+      "aiPhoto": "IA"
     },
     "reviews": {
       "heading": "Reseñas y preguntas",
@@ -7046,6 +7047,62 @@
       "heading": "Tasa de recomendación",
       "percent": "Tasa para quien recomienda, %",
       "note": "Tu valor por defecto para cada vendedor de este artículo: un vendedor puede definir su propia tasa, y gana la más cercana. Vacío significa que no hay ninguna promesa. Aún no se paga nada: la plataforma no tiene monedero"
+    },
+    "image": {
+      "editPhoto": "✨ Cambiar foto {n} con IA",
+      "createPhoto": "✨ Crear una imagen con IA",
+      "titleEdit": "Cambiar la foto con IA",
+      "titleCreate": "Crear una imagen con IA",
+      "introEdit": "Describe con tus propias palabras qué hay que cambiar; por ejemplo, quitar el fondo o poner el artículo sobre una mesa. La foto original no se modifica hasta que guardes el resultado",
+      "introCreate": "Describe la imagen que necesitas. El nombre y la descripción del pasaporte se envían junto con la solicitud para que la imagen coincida con el artículo",
+      "task": "Qué hacer",
+      "taskPlaceholderEdit": "Quita el fondo y pon el frasco sobre una mesa de madera",
+      "taskPlaceholderCreate": "Un frasco de vidrio de mermelada de manzana sobre una mesa de madera, luz de día",
+      "left": "Imágenes que quedan hoy: {count}",
+      "run": "Crear la imagen",
+      "working": "Procesando; esto puede tardar hasta un minuto",
+      "close": "Cerrar",
+      "before": "Antes",
+      "after": "Después",
+      "again": "Otra edición",
+      "addPhoto": "Añadir como nueva foto",
+      "replacePhoto": "Reemplazar esta foto",
+      "doAnyway": "Hacerlo de todos modos",
+      "changesProduct": "Esta edición cambia el artículo en sí, no solo la escena. La imagen debe mostrar lo que el comprador realmente recibe",
+      "refused": "El modelo ha rechazado esta tarea",
+      "aiMarkNote": "Una imagen guardada se marca como “IA” en la ficha pública. Nosotros aplicamos esa marca y no se puede eliminar",
+      "verdict": {
+        "INTACT": "El artículo se ve igual; solo ha cambiado la escena",
+        "CHANGED": "Cuidado: el artículo en sí se ve diferente de la foto original",
+        "UNCLEAR": "No hemos podido saber si el artículo se ha mantenido igual",
+        "none": "Creada desde cero, así que no hay con qué compararla"
+      },
+      "err": {
+        "failed": "Algo ha salido mal. Inténtalo de nuevo",
+        "not_configured": "La generación de imágenes no está configurada en este sitio",
+        "instruction_required": "Indica qué hacer con la imagen",
+        "image_daily_limit": "Se han agotado las imágenes gratuitas de hoy; las siguientes estarán disponibles mañana",
+        "image_budget_limit": "Se ha agotado el presupuesto mensual de imágenes de la plataforma. Inténtalo el mes que viene",
+        "chain_too_long": "Puedes editar una imagen cinco veces seguidas. Guárdala y empieza de nuevo",
+        "photo_not_found": "No hemos podido encontrar esa foto en el pasaporte",
+        "parent_not_found": "La imagen anterior ha desaparecido; empieza de nuevo",
+        "rights_required": "Marca la casilla de derechos de arriba antes de guardar la imagen",
+        "source_missing": "Falta el archivo original",
+        "unreadable": "No se ha podido leer la respuesta del modelo. Intenta reformular la tarea",
+        "upstream": "El servicio de imágenes no responde. Inténtalo más tarde",
+        "timeout": "El servicio de imágenes ha tardado demasiado. Inténtalo de nuevo",
+        "blocked": "El servicio no ha devuelto ninguna imagen para esta tarea",
+        "bad_result": "El servicio ha devuelto algo que no es una imagen",
+        "too_large": "La imagen ha salido demasiado pesada para el pasaporte",
+        "stuck": "La tarea no ha terminado. Inténtalo de nuevo",
+        "internal": "Algo ha salido mal por nuestra parte. Inténtalo de nuevo",
+        "not_ready": "La imagen aún no está lista",
+        "not_waiting": "Este trabajo no está en espera de confirmación",
+        "forbidden": "No puedes editar este pasaporte",
+        "not_found": "No encontrado",
+        "gone": "El borrador ha desaparecido — los borradores se guardan durante un día",
+        "bad_type": "El archivo no es una imagen que aceptemos"
+      }
     }
   },
   "scanner": {
@@ -7754,7 +7811,9 @@
       "ATTESTATION_CANCELLED": "Solicitud de confirmación retirada",
       "ATTESTATION_ISSUED": "Confirmación firmada",
       "ATTESTATION_DECLINED": "Confirmación rechazada",
-      "ATTESTATION_REVOKED": "Confirmación retirada"
+      "ATTESTATION_REVOKED": "Confirmación retirada",
+      "PRODUCT_IMAGE_GENERATED": "Imagen de producto creada con IA",
+      "PRODUCT_IMAGE_SAVED": "Imagen de IA guardada en el pasaporte"
     }
   },
   "cabinetTasks": {

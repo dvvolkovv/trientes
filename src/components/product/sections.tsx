@@ -19,6 +19,8 @@ import { BarcodeScanButton } from "@/components/barcode/scan-button";
 import { FieldFindings } from "@/components/product/ai-check";
 import { ADMIN_TILE_CHOICE } from "@/lib/admin-ui";
 import { DirArrow } from "@/components/dir-arrow";
+import { ImageStudio } from "@/components/product/image-studio";
+import { INPUT, LABEL } from "@/components/product/form-ui";
 import { blockApplies } from "@/lib/products/card-layout";
 import { MAX_SIZE_ROWS, SIZE_COLUMNS, sizeChartApplies } from "@/lib/products/size-chart";
 import { MAX_MATERIALS, MAX_SUPPLY_STEPS, SUPPLY_STAGES, originApplies } from "@/lib/products/origin";
@@ -50,8 +52,9 @@ function useCountryLabel() {
   return (code: string, fallback: string) => name(code) || fallback;
 }
 
-export const INPUT = "w-full bg-card border border-hairline rounded-md px-3 py-2 text-base md:text-sm";
-export const LABEL = "text-[12px] uppercase tracking-[0.14em] text-muted";
+// Вид полей живёт в своём модуле: студия картинок рисует те же поля, а кольцо
+// импортов «секции ↔ студия» обнулило бы константу (см. `form-ui.ts`).
+export { INPUT, LABEL } from "@/components/product/form-ui";
 
 export type Setter = <K extends keyof ProductFormValues>(key: K, value: ProductFormValues[K]) => void;
 
@@ -768,8 +771,24 @@ type Media = {
   rights: boolean;
 };
 
-export function PhotosSection({ v, set, upload, uploadPhotos, rights }: Base & Media) {
+export function PhotosSection({
+  v,
+  set,
+  upload,
+  uploadPhotos,
+  rights,
+  imageAi,
+}: Base & Media & {
+  /**
+   * Картинки с ИИ (слайс GL). `null` — ключа службы нет, и кнопок нет вовсе: кнопка,
+   * за которой ничего не стоит, хуже её отсутствия (правило BI). Признак приходит с
+   * сервера страницы, а не спрашивается браузером.
+   */
+  imageAi?: { companyId: string; productId: string; remaining: number } | null;
+}) {
   const t = useTranslations("cabinetProducts");
+  // Какой кадр правим: номер в ленте, `-1` — создаём новый, `null` — окно закрыто.
+  const [studio, setStudio] = useState<number | null>(null);
   const move = (i: number, step: number) => {
     const to = i + step;
     if (to < 0 || to >= v.photos.length) return;
@@ -826,6 +845,47 @@ export function PhotosSection({ v, set, upload, uploadPhotos, rights }: Base & M
           </div>
         ))}
       </div>
+      {imageAi ? (
+        <div className="flex flex-wrap gap-2">
+          {v.photos.map((p, i) => (
+            <button
+              key={`ai-${p.url}`}
+              type="button"
+              onClick={() => setStudio(i)}
+              className="h-12 rounded-[14px] border border-hairline bg-card px-3 text-[12.5px] font-semibold"
+            >
+              {t("image.editPhoto", { n: i + 1 })}
+            </button>
+          ))}
+          {v.photos.length < MAX_PHOTOS ? (
+            <button
+              type="button"
+              onClick={() => setStudio(-1)}
+              className="h-12 rounded-[14px] border border-hairline bg-card px-3 text-[12.5px] font-semibold"
+            >
+              {t("image.createPhoto")}
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+      {imageAi && studio !== null ? (
+        <ImageStudio
+          companyId={imageAi.companyId}
+          productId={imageAi.productId}
+          photoIndex={studio >= 0 ? studio : null}
+          sourceUrl={studio >= 0 ? (v.photos[studio]?.url ?? null) : null}
+          remaining={imageAi.remaining}
+          rights={rights}
+          onClose={() => setStudio(null)}
+          onSaved={(photo) => set("photos", [...v.photos, photo].slice(0, MAX_PHOTOS))}
+          onReplace={(photo) => {
+            if (studio < 0) return;
+            const next = [...v.photos];
+            next[studio] = photo;
+            set("photos", next);
+          }}
+        />
+      ) : null}
       {v.photos.length < MAX_PHOTOS ? (
         <input
           type="file"

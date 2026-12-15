@@ -34,6 +34,8 @@ import { policyForOffer } from "@/lib/policies/resolve";
 import { emptyOfferInitial } from "@/lib/products/offer-defaults";
 import { ProductForm } from "@/components/product/product-form";
 import { ProductWizard, type WizardTarget } from "@/components/product/wizard";
+import { imageAiEnabled } from "@/lib/products/image-ai";
+import { imageUsage } from "@/lib/products/image-jobs";
 import { readWarehouses } from "@/lib/warehouse/read";
 import { VISIBLE_PRODUCT, firstPhotoUrl } from "@/lib/products/read";
 import { emptyProduct, productFormValues, type ProductFormValues } from "@/lib/products/form-values";
@@ -250,6 +252,9 @@ export default async function CompanyProductEditor({
   // Записанная ИИ-проверка (слайс DQ): страница её только читает — платный вызов на
   // отрисовку не делаем (правило BH «страницу не рисует сетевой запрос»).
   const storedAi = product ? await readStoredCheck(product, locale) : null;
+  // Остаток суточного запаса картинок (слайс GL): считает сервер, в браузере считать
+  // нечем — строка «осталось N сегодня» обязана быть правдой.
+  const imageRemaining = imageAiEnabled() ? (await imageUsage(company.id)).remainingToday : 0;
 
   // Занятия этого предприятия — чтобы абонемент можно было сузить до одного из них
   // (слайс DJ, ТЗ 11 «ссылается на паспорт занятия»). Спрашиваем только у абонемента:
@@ -602,6 +607,13 @@ export default async function CompanyProductEditor({
         <ProductForm
           companyId={company.id}
           locale={locale}
+          /* Студия картинок (слайс GL). Нет ключа службы — `null`, и кнопок нет вовсе:
+             кнопка, за которой ничего не стоит, хуже её отсутствия (правило BI). */
+          imageAi={
+            imageAiEnabled() && product
+              ? { companyId: company.id, productId: product.id, remaining: imageRemaining }
+              : null
+          }
           rubricTree={rubricTree}
           initial={initial}
           mode="edit"
@@ -1339,6 +1351,7 @@ async function ProductWizardScreen({
 
   const current = draft ?? sellRow;
   const rubricTree = await readRubricTree();
+  const wizardImageRemaining = imageAiEnabled() ? (await imageUsage(company.id)).remainingToday : 0;
   // Живые шаблоны политик (слайс ES): выбор из них — первый шаг создания (ТЗ 19.3).
   const policies = (await readPolicyRows(company.id)).filter((r) => r.archivedAt === null);
   const [warehouses, offer, stock, classOffers, slotCount] = await Promise.all([
@@ -1393,6 +1406,9 @@ async function ProductWizardScreen({
         <ProductWizard
           companyId={company.id}
           locale={locale}
+          /* Студия картинок (слайс GL): включается, когда черновик паспорта заведён. */
+          imageAiReady={imageAiEnabled()}
+          imageAiRemaining={wizardImageRemaining}
           rubricTree={rubricTree}
           policies={policies}
           companyName={company.displayName}

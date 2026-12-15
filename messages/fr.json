@@ -5107,7 +5107,8 @@
       "close": "Fermer",
       "termsRead": "Lire par l'appareil",
       "termsStop": "Arrêter",
-      "rightsClaim": "Réclamation de droits sur ce matériel"
+      "rightsClaim": "Réclamation de droits sur ce matériel",
+      "aiPhoto": "IA"
     },
     "reviews": {
       "heading": "Avis et questions",
@@ -7046,6 +7047,62 @@
       "heading": "Taux de parrainage",
       "percent": "Taux pour le parrain, %",
       "note": "Votre valeur par défaut pour chaque vendeur de cet article : un vendeur peut définir son propre taux, et le plus proche l’emporte. Vide signifie aucune promesse du tout. Rien n’est encore versé : la plateforme n’a pas de portefeuille"
+    },
+    "image": {
+      "editPhoto": "✨ Changer la photo {n} avec l’IA",
+      "createPhoto": "✨ Créer une image avec l’IA",
+      "titleEdit": "Changer la photo avec l’IA",
+      "titleCreate": "Créer une image avec l’IA",
+      "introEdit": "Décrivez avec vos mots ce qu’il faut changer — par exemple, retirer l’arrière‑plan ou placer l’article sur une table. La photo originale reste inchangée tant que vous n’enregistrez pas le résultat.",
+      "introCreate": "Décrivez l’image dont vous avez besoin. Le nom et la description du passeport sont envoyés pour que l’image corresponde à l’article.",
+      "task": "Que faire",
+      "taskPlaceholderEdit": "Retirer l’arrière‑plan et placer le bocal sur une table en bois",
+      "taskPlaceholderCreate": "Un bocal en verre de confiture de pommes sur une table en bois, en pleine lumière du jour",
+      "left": "Images restantes aujourd’hui : {count}",
+      "run": "Générer l’image",
+      "working": "En cours — cela peut prendre jusqu’à une minute",
+      "close": "Fermer",
+      "before": "Avant",
+      "after": "Après",
+      "again": "Une modification de plus",
+      "addPhoto": "Ajouter comme nouvelle photo",
+      "replacePhoto": "Remplacer cette photo",
+      "doAnyway": "Le faire quand même",
+      "changesProduct": "Cette modification change l’article lui-même, pas seulement la scène. L’image doit montrer ce que l’acheteur reçoit réellement",
+      "refused": "Le modèle a refusé cette tâche.",
+      "aiMarkNote": "Une image enregistrée est marquée « IA » sur la fiche publique. Nous appliquons cette marque et elle ne peut pas être retirée",
+      "verdict": {
+        "INTACT": "L’article a le même aspect — seule la scène a changé.",
+        "CHANGED": "Attention : l’article lui‑même est différent de la photo originale.",
+        "UNCLEAR": "Nous n’avons pas pu déterminer si l’article est resté identique.",
+        "none": "Créée à partir de zéro, il n’y a donc rien avec quoi comparer."
+      },
+      "err": {
+        "failed": "Un problème est survenu. Réessayez.",
+        "not_configured": "La génération d’images n’est pas configurée sur ce site.",
+        "instruction_required": "Indiquez quoi faire avec l’image.",
+        "image_daily_limit": "Le quota gratuit d’images d’aujourd’hui est épuisé — les prochaines seront disponibles demain.",
+        "image_budget_limit": "Le budget mensuel d’images de la plateforme est épuisé. Veuillez réessayer le mois prochain.",
+        "chain_too_long": "Vous pouvez modifier une image cinq fois de suite. Enregistrez‑la puis recommencez.",
+        "photo_not_found": "Nous n’avons pas trouvé cette photo dans le passeport.",
+        "parent_not_found": "L’image précédente a disparu — recommencez.",
+        "rights_required": "Cochez la case des droits ci‑dessus avant d’enregistrer l’image.",
+        "source_missing": "Le fichier original est manquant",
+        "unreadable": "La réponse du modèle n’a pas pu être lue. Essayez de reformuler la tâche",
+        "upstream": "Le service d’images ne répond pas. Réessayez plus tard",
+        "timeout": "Le service d’images a mis trop de temps. Réessayez",
+        "blocked": "Le service n’a renvoyé aucune image pour cette tâche",
+        "bad_result": "Le service a renvoyé quelque chose qui n’est pas une image",
+        "too_large": "L’image est trop lourde pour le passeport",
+        "stuck": "La tâche ne s’est pas terminée. Réessayez",
+        "internal": "Un problème est survenu de notre côté. Réessayez",
+        "not_ready": "L’image n’est pas encore prête",
+        "not_waiting": "Cette tâche n’attend pas de confirmation",
+        "forbidden": "Vous ne pouvez pas modifier ce passeport",
+        "not_found": "Introuvable",
+        "gone": "Le brouillon a disparu — les brouillons sont conservés un jour",
+        "bad_type": "Le fichier n’est pas une image que nous acceptons"
+      }
     }
   },
   "scanner": {
@@ -7754,7 +7811,9 @@
       "ATTESTATION_CANCELLED": "Demande de confirmation retirée",
       "ATTESTATION_ISSUED": "Confirmation signée",
       "ATTESTATION_DECLINED": "Confirmation refusée",
-      "ATTESTATION_REVOKED": "Confirmation retirée"
+      "ATTESTATION_REVOKED": "Confirmation retirée",
+      "PRODUCT_IMAGE_GENERATED": "Photo produit créée avec l’IA",
+      "PRODUCT_IMAGE_SAVED": "Photo IA enregistrée dans le passeport"
     }
   },
   "cabinetTasks": {

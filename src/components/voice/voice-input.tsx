@@ -36,10 +36,17 @@ export function VoiceInput({
   value,
   onChange,
   disabled,
+  allowPolish = true,
 }: {
   value: string;
   onChange: (next: string) => void;
   disabled?: boolean;
+  /**
+   * Предлагать ли правку ИИ (слайс GL). В студии картинок — нет: там надиктованное идёт
+   * заданием модели, а не сообщением человеку, и платить за вторую модель незачем
+   * (решение владельца: «голос — существующий transcribe, без polish»).
+   */
+  allowPolish?: boolean;
 }) {
   const t = useTranslations("voiceInput");
   const canRecord = useSyncExternalStore(subscribeNever, hasRecorder, () => false);
@@ -141,6 +148,11 @@ export function VoiceInput({
       }
       setRaw(data.text);
       setLanguage(data.language ?? null);
+      if (!allowPolish) {
+        // Правки нет вовсе: распознанное сразу идёт в поле, человек правит руками.
+        insert(data.text);
+        return;
+      }
       if (alwaysRef.current) {
         await polish(data.text, data.language ?? null);
         return;
@@ -200,6 +212,7 @@ export function VoiceInput({
             reset();
             setOpen(true);
             // Настройку спрашиваем при открытии: она нужна только здесь.
+            if (!allowPolish) return;
             void getVoiceAlwaysPolish().then((res) => {
               if (res.ok) setAlways(res.always);
             });
@@ -244,9 +257,11 @@ export function VoiceInput({
           <p className="text-[11px] uppercase tracking-[0.08em] text-muted">{t("rawTitle")}</p>
           <p className="whitespace-pre-wrap break-words text-[14px]">{raw}</p>
           <div className="grid grid-cols-2 gap-2">
-            <button type="button" onClick={() => void polish(raw, language)} className={CARD_ACTION_PRIMARY}>
-              {t("polish")}
-            </button>
+            {allowPolish ? (
+              <button type="button" onClick={() => void polish(raw, language)} className={CARD_ACTION_PRIMARY}>
+                {t("polish")}
+              </button>
+            ) : null}
             <button type="button" onClick={() => insert(raw)} className={CARD_ACTION}>
               {t("insertRaw")}
             </button>
@@ -295,15 +310,17 @@ export function VoiceInput({
 
       {err ? <p className="text-[12.5px] font-semibold text-down">{t(`err.${err}`)}</p> : null}
 
-      <label className="flex items-start gap-2 text-[12.5px]">
-        <input
-          type="checkbox"
-          checked={always}
-          onChange={(e) => void toggleAlways(e.target.checked)}
-          className="mt-[3px] h-4 w-4 shrink-0"
-        />
-        <span>{t("always")}</span>
-      </label>
+      {allowPolish ? (
+        <label className="flex items-start gap-2 text-[12.5px]">
+          <input
+            type="checkbox"
+            checked={always}
+            onChange={(e) => void toggleAlways(e.target.checked)}
+            className="mt-[3px] h-4 w-4 shrink-0"
+          />
+          <span>{t("always")}</span>
+        </label>
+      ) : null}
       <p className="text-[11.5px] text-muted">{t("promise")}</p>
     </div>
   );
