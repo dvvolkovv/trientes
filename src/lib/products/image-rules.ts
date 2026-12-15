@@ -119,11 +119,25 @@ function note(raw: unknown): string | null {
 }
 
 /**
+ * Промпт написан по-английски, как мы и просили?
+ *
+ * Считаем **буквы**, а не знаки: промпт обязан быть английским, но надпись, которую
+ * просят напечатать на упаковке, бывает любой — живой прогон 15.12.2026 получил
+ * годный ответ `… label with the text 'Клубничное варенье' …` и отверг его как
+ * нечитаемый. Поэтому правило мягче и по сути: латинских букв больше половины и они
+ * вообще есть. Промпт целиком по-русски (модель не поняла подсказку) по-прежнему
+ * отвергается — рисовать по нему значило бы платить за угадывание (правило AV).
+ */
+export function promptInEnglish(prompt: string): boolean {
+  const latin = (prompt.match(/[A-Za-z]/g) ?? []).length;
+  if (latin < 3) return false;
+  const other = (prompt.match(/\p{L}/gu) ?? []).length - latin;
+  return latin >= other;
+}
+
+/**
  * Разбор ответа шага «разобрать задание».
  *
- * Промпт обязан быть **латиницей**: мы просим модель писать его по-английски, и
- * кириллица в ответе означает, что подсказку не поняли — рисовать по такому промпту
- * значило бы платить за угадывание (правило AV: догадка о чужих данных падает громко).
  * `changesProduct` не булев — читаем как «нет»: «да» остановило бы работу и потребовало
  * бы подтверждения на ровном месте.
  */
@@ -146,8 +160,7 @@ export function parsePlan(raw: string): { ok: true; value: PlannedTask } | { ok:
   }
   const prompt = typeof o.prompt === "string" ? o.prompt.trim() : "";
   if (!prompt || prompt.length > 2000) return { ok: false, reason: "unreadable" };
-  // Латиница с обычной пунктуацией: английский промпт, как мы и просили.
-  if (!/^[\x20-\x7E‘’“”]+$/.test(prompt)) return { ok: false, reason: "unreadable" };
+  if (!promptInEnglish(prompt)) return { ok: false, reason: "unreadable" };
   return {
     ok: true,
     value: { action, prompt, changesProduct: o.changesProduct === true, note: n },

@@ -12,6 +12,7 @@ import {
   parsePlan,
   parseVerify,
   priceOf,
+  promptInEnglish,
 } from "@/lib/products/image-rules";
 
 /**
@@ -120,8 +121,29 @@ describe("разбор ответа шага «разобрать задание
     expect(parsePlan(JSON.stringify({ action: "edit", prompt: "   " })).ok).toBe(false);
   });
 
-  it("промпт не на латинице отвергает: модель рисует по-английски", () => {
+  it("промпт целиком по-русски отвергает: модель рисует по-английски", () => {
     expect(parsePlan(JSON.stringify({ action: "edit", prompt: "убери фон у банки" })).ok).toBe(false);
+  });
+
+  // Живой прогон 15.12.2026: годный английский промпт с надписью для упаковки
+  // по-русски отвергался как нечитаемый, и человек читал «переформулируйте задание»
+  // там, где модель ответила верно.
+  it("чужую надпись внутри английского промпта принимает", () => {
+    const r = parsePlan(
+      JSON.stringify({
+        action: "edit",
+        prompt: "Add a white paper label with the text 'Клубничное варенье' on the jar.",
+        changesProduct: true,
+      }),
+    );
+    expect(r.ok).toBe(true);
+    if (r.ok) expect(r.value.changesProduct).toBe(true);
+  });
+
+  it("буквы считает, а не знаки: латиницы меньше половины — отказ", () => {
+    expect(promptInEnglish("Add label 'Клубничное варенье со смородиной и мятой'")).toBe(false);
+    expect(promptInEnglish("Remove the background and keep the jar intact")).toBe(true);
+    expect(promptInEnglish("123 456 789")).toBe(false);
   });
 
   it("не-булев признак правки товара читает как «нет», а не как «да»", () => {

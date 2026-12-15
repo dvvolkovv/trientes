@@ -1015,6 +1015,24 @@ test("экраны кабинета предприятия не ездят по 
     expect(over, `country terms open @ ${width}px`).toBeNull();
   }
 
+  // Студия картинок (слайс GL) раскрывается нажатием: свёрнутая кнопка — одна строка,
+  // мерить в ней нечего. Результат «до/после» сюда не заводим: его показывает только
+  // задание, заведённое этим же окном, то есть платный вызов чужой службы — в границе
+  // ширины экрана ему не место. Нет ключа — нет и кнопки: тогда шаг пропускаем.
+  for (const width of WIDTHS) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(`${base}/products/${productId}`, { waitUntil: "domcontentloaded" });
+    const open = page.getByRole("button", { name: /Создать картинку с ИИ/ }).first();
+    if ((await open.count()) === 0) break;
+    await open.click();
+    await expect(page.getByRole("textbox", { name: "Задание" })).toBeVisible();
+    const over = await page.evaluate(() => {
+      const doc = document.documentElement;
+      return doc.scrollWidth <= doc.clientWidth + 1 ? null : { scrollWidth: doc.scrollWidth, clientWidth: doc.clientWidth };
+    });
+    expect(over, `image studio open @ ${width}px`).toBeNull();
+  }
+
   // Вторая половина той же жалобы, и причина у неё другая: Safari на iPhone
   // приближает страницу, когда фокус попадает в поле с кеглем меньше 16 px, и
   // после этого страница ездит боком. Мерим кегль, а не последствие: прокрутки

@@ -115,7 +115,9 @@ export async function createImageJob(input: CreateJobInput): Promise<CreateJobRe
   const monthStart = new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), 1));
 
   return prisma.$transaction(async (tx) => {
-    await tx.$queryRaw`SELECT pg_advisory_xact_lock(${LOCK_KEY})`;
+    // `$executeRaw`, а не `$queryRaw`: функция лока возвращает `void`, и разбор ответа
+    // падает «Failed to deserialize column of type 'void'» — поймано живым прогоном.
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(${LOCK_KEY})`;
 
     const usedToday = await tx.productImageJob.count({
       where: {
