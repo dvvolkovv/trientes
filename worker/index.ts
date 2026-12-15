@@ -52,6 +52,7 @@ import { runReorderSweep } from "../src/lib/supply/reorder-sweep";
 import { runLotExpirySweep } from "../src/lib/warehouse/lot-expiry-sweep";
 import { runStaffAccessReviewSweep } from "../src/lib/staff-access-sweep";
 import { runMiniExpirySweep } from "../src/lib/mini/expiry";
+import { runImageDraftSweep } from "../src/lib/products/image-sweep";
 import { runClassReminders } from "../src/lib/classes/reminders";
 import { runClassWaitlistSweep } from "../src/lib/classes/waitlist-sweep";
 import { runExportControlSweep } from "../src/lib/export-control/sweep";
@@ -468,6 +469,23 @@ async function runClassWaitlistJob() {
     }
   } catch (err) {
     console.error("[worker] class waitlist failed:", err);
+  }
+}
+
+/**
+ * Уборка за картинками ИИ (слайс GL): черновики старше суток и повисшие задания.
+ */
+async function runImageDraftJob() {
+  const t0 = Date.now();
+  try {
+    const stats = await runImageDraftSweep();
+    if (stats.removed > 0 || stats.stuck > 0) {
+      console.log(
+        `[worker] product image drafts ok: ${stats.removed} removed, ${stats.stuck} stuck in ${Date.now() - t0}ms`,
+      );
+    }
+  } catch (err) {
+    console.error("[worker] product image draft sweep failed:", err);
   }
 }
 
@@ -1161,6 +1179,8 @@ async function main() {
   cron.schedule("45 5 * * *", () => void runStaffAccessReviewJob());
   // Мини-паспорта: весть об истёкшем сроке (слайс DN). Раз в сутки — срок меряется днями.
   cron.schedule("55 5 * * *", () => void runMiniExpiryJob());
+  // Слайс GL: черновики картинок живут сутки, повисшее задание держит слот.
+  cron.schedule("40 3 * * *", () => void runImageDraftJob());
   // Партии к сроку (слайс EY) — перед автозаказом: правило «уценить истекающее» и порог
   // заказа смотрят на один и тот же остаток, и видеть их в одном утре удобнее.
   cron.schedule("25 5 * * *", () => void runLotExpiryJob());

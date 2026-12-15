@@ -21,6 +21,7 @@ import { stalestQuote, type MarketQuote } from "@/lib/markets";
 import { QUOTA_SERVICES, budgetVerdict, type BudgetVerdict } from "@/lib/quota/budget";
 import { mismatchedLimits, readPmLimits, type PmLimit } from "@/lib/health-pm2";
 import { readSpend } from "@/lib/quota/ledger";
+import { IMAGE_MONTH_BUDGET_USD } from "@/lib/products/image-rules";
 
 /**
  * Старше этого — карточка табло считается брошенной. С 21 ноября 2026 все три
@@ -146,6 +147,12 @@ export interface HealthFacts {
    * приучила бы не читать отчёт целиком (правило AA).
    */
   sanctionHits: number;
+  /**
+   * Слайс GL: расход на картинки ИИ за календарный месяц, доллары. Строка печатается
+   * только при расходе больше половины потолка — правило AA, дословно как у чужих
+   * служб в BL.
+   */
+  imageSpendUsd: number;
   /**
    * Процессы, у которых живой лимит памяти разошёлся с `ecosystem.config.js`.
    * Пусто — в согласии; `null` — pm2 не ответил, и отчёт скажет это прямо, а не
@@ -386,6 +393,14 @@ export function renderHealthReport(f: HealthFacts): string {
   }
 
   // Санкционное совпадение — громкая строка, и только при ненулевом числе.
+  if (f.imageSpendUsd > IMAGE_MONTH_BUDGET_USD / 2) {
+    out.push(
+      "",
+      `Картинки ИИ: за месяц истрачено $${f.imageSpendUsd.toFixed(2)} из $${IMAGE_MONTH_BUDGET_USD}` +
+        `${f.imageSpendUsd >= IMAGE_MONTH_BUDGET_USD ? " — потолок выбран, продавцам отказываем" : ""}.`,
+    );
+  }
+
   if (f.sanctionHits > 0) {
     out.push(
       "",
@@ -494,6 +509,15 @@ export async function collectHealth(deps: HealthDeps): Promise<HealthFacts> {
       _max: { detailsFetchedAt: Date | null };
     }>,
   ]);
+
+  // Расход на картинки ИИ за календарный месяц (слайс GL). Считается по нашей же
+  // таблице заданий: ни одного запроса наружу (правило раздела запасов).
+  const monthStart = new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), 1));
+  const imageSpend = await prisma.productImageJob.aggregate({
+    _sum: { priceUsd: true },
+    where: { createdAt: { gte: monthStart } },
+  });
+  const imageSpendUsd = Number(imageSpend._sum.priceUsd ?? 0);
 
   const [sanctionsRow, sanctionHits] = await Promise.all([
     prisma.sanctionedCryptoAddress.aggregate({ _max: { fetchedAt: true } }) as never as Promise<{
@@ -633,6 +657,7 @@ export async function collectHealth(deps: HealthDeps): Promise<HealthFacts> {
     quotaSpend,
     signups,
     sanctionHits: Number(sanctionHits[0]?.count ?? 0),
+    imageSpendUsd,
     // pm2 молчит — это «не проверяли», а не «всё в согласии» (правило BJ о
     // непрочитанном факте прогона).
     pmLimits: await readPmLimits().catch(() => null),
