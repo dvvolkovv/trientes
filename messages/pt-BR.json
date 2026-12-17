@@ -130,6 +130,7 @@
     "rank": "#",
     "name": "Nome",
     "price": "Preço",
+    "priceStale": "Último preço conhecido — ninguém o confirmou há algum tempo. A página da moeda mostra quando foi confirmado pela última vez.",
     "change1h": "1 h %",
     "change24h": "24 h %",
     "change7d": "7 d %",

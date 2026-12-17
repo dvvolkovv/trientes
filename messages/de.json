@@ -130,6 +130,7 @@
     "rank": "#",
     "name": "Name",
     "price": "Preis",
+    "priceStale": "Zuletzt bekannter Preis — er wurde seit einiger Zeit nicht mehr bestätigt. Die Coin-Seite zeigt, wann er zuletzt bestätigt wurde",
     "change1h": "1 Std. %",
     "change24h": "24 Std. %",
     "change7d": "7 T. %",

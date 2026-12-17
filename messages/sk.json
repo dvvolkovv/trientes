@@ -130,6 +130,7 @@
     "rank": "#",
     "name": "Názov",
     "price": "Cena",
+    "priceStale": "Posledná známa cena — už nejaký čas ju nikto nepotvrdil. Na stránke mince je uvedené, kedy bola naposledy potvrdená",
     "change1h": "1 h %",
     "change24h": "24 h %",
     "change7d": "7 d %",
@@ -1503,7 +1504,7 @@
         "coin": "Minca",
         "pair": "Pár",
         "price": "Cena",
-        "change24h": "24h",
+        "change24h": "24 h",
         "volume24h": "24h objem"
       },
       "pairsCount": "{count} stabilných párov na tejto burze",

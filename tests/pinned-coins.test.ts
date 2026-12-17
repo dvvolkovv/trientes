@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import {
+  buildPinnedRow,
   insertPinned,
   changeFromPoints,
   sparklineFromPoints,
@@ -158,5 +159,79 @@ describe("sparklineFromPoints", () => {
 
   it("одна точка линией не рисуется", () => {
     expect(sparklineFromPoints([{ at: now, priceUsd: 1 }], now)).toBeNull();
+  });
+});
+
+const card = (over: Partial<Parameters<typeof buildPinnedRow>[0]> = {}) => ({
+  slug: "taler",
+  symbol: "TAL",
+  name: "Taler",
+  logoUrl: null,
+  coinId: null,
+  tokenomics: {},
+  priceIndex: {
+    priceUsd: 11_596.5,
+    change24h: 1.5,
+    volumeUsd24h: 11_850,
+    computedAt: new Date(now.getTime() - 10 * 60 * 1000),
+  },
+  supply: { circulating: "359806514.6", totalSupply: "1448770402.6", checkError: null },
+  pricePoints: [
+    { at: new Date(now.getTime() - 24 * hour), priceUsd: 11_000 },
+    { at: new Date(now.getTime() - hour), priceUsd: 11_500 },
+  ],
+  ...over,
+});
+
+describe("buildPinnedRow", () => {
+  it("свежая цена идёт как есть и без пометки", () => {
+    const row = buildPinnedRow(card(), 8, now)!;
+    expect(row.priceUsd).toBe(11_596.5);
+    expect(row.priceStale).toBe(false);
+    expect(row.volume24hUsd).toBe(11_850);
+    expect(row.pctChange24h).toBe(1.5);
+  });
+
+  it("ветхая цена строку не отменяет — монета остаётся на своём месте", () => {
+    const row = buildPinnedRow(
+      card({
+        priceIndex: {
+          priceUsd: 11_596.5,
+          change24h: 1.5,
+          volumeUsd24h: 11_850,
+          computedAt: new Date(now.getTime() - 30 * hour),
+        },
+        // Ряд цен пишется из того же индекса, поэтому вместе с ним он тоже
+        // замолкает: свежего хвоста при ветхом индексе не бывает.
+        pricePoints: [
+          { at: new Date(now.getTime() - 54 * hour), priceUsd: 11_000 },
+          { at: new Date(now.getTime() - 30 * hour), priceUsd: 11_596.5 },
+        ],
+      }),
+      8,
+      now,
+    )!;
+    expect(row).not.toBeNull();
+    expect(row.position).toBe(8);
+    expect(row.priceUsd).toBe(11_596.5);
+    // Цена есть, но её давно никто не подтверждал — подписываем, а не прячем.
+    expect(row.priceStale).toBe(true);
+    // Вчерашний суточный объём и вчерашнее суточное изменение суточными не являются.
+    expect(row.volume24hUsd).toBeNull();
+    expect(row.pctChange24h).toBeNull();
+    // Оборот в монетах — факт сети, он от молчания обмена не зависит.
+    expect(row.circulatingSupply).toBeGreaterThan(0);
+  });
+
+  it("цены не было никогда — строка есть, цены нет, подписывать нечего", () => {
+    const row = buildPinnedRow(card({ priceIndex: null }), 8, now)!;
+    expect(row).not.toBeNull();
+    expect(row.priceUsd).toBeNull();
+    expect(row.priceStale).toBe(false);
+    expect(row.volume24hUsd).toBeNull();
+  });
+
+  it("монету рыночного фида не закрепляет", () => {
+    expect(buildPinnedRow(card({ coinId: "taler" }), 8, now)).toBeNull();
   });
 });

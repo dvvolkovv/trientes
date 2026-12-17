@@ -130,6 +130,7 @@
     "rank": "#",
     "name": "Name",
     "price": "Price",
+    "priceStale": "Last known price — nobody has confirmed it in a while. The coin page shows when it was last confirmed.",
     "change1h": "1h %",
     "change24h": "24h %",
     "change7d": "7d %",

@@ -13,11 +13,12 @@ type SortDir = "asc" | "desc";
 
 const SORT_FIELDS: Record<SortKey, (r: ListRow) => number> = {
   rank: (r) => r.rank,
-  price: (r) => r.priceUsd,
+  // Монета без цены или без объёма в сортировке по ним встаёт в хвост, а не
+  // врёт нулём рядом с живыми — тот же приём, что у капитализации.
+  price: (r) => r.priceUsd ?? 0,
   pctChange24h: (r) => r.pctChange24h ?? 0,
-  // Монета без капитализации в сортировке по ней встаёт в хвост, а не врёт нулём рядом с живыми.
   marketCap: (r) => r.marketCapUsd ?? 0,
-  volume: (r) => r.volume24hUsd,
+  volume: (r) => r.volume24hUsd ?? 0,
 };
 
 function SortHeader({
@@ -184,6 +185,7 @@ export function CoinListClient({
                 }
                 isAuthed={isAuthed}
                 circulatingLabel={t("circulating")}
+                priceStaleLabel={t("priceStale")}
               />
             ))}
           </tbody>

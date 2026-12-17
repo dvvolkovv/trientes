@@ -97,7 +97,9 @@ export default async function Home({
   // BTC with its 7-day chart, followed immediately by the aggregate 24h
   // turnover of all crypto across all exchanges.
   const btcGroup: TickerItem[] = [];
-  if (btc && rates) {
+  // Цены у строки может не быть вовсе (монета, живущая одной карточкой, до
+  // первого подтверждённого рынка) — тогда в бегущую строку ей нечего нести.
+  if (btc && rates && btc.priceUsd !== null) {
     // Ряд за неделю — 168 часовых точек; прорежённый, он читается линией, а не
     // шумом на 132 px строки. Правило одно на оба места показа: своя копия
     // прореживания лежала здесь и однажды разошлась бы со списком.

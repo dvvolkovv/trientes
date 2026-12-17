@@ -130,6 +130,7 @@
     "rank": "#",
     "name": "İsim",
     "price": "Fiyat",
+    "priceStale": "Son bilinen fiyat — bir süredir kimse bunu doğrulamadı. Coin sayfası en son ne zaman doğrulandığını gösterir",
     "change1h": "1s %",
     "change24h": "24s %",
     "change7d": "7g %",

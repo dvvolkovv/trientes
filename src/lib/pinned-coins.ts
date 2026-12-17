@@ -18,8 +18,22 @@ import { indexStale } from "@/lib/coin-card-index-age";
  * рейтинг и есть порядок по капитализации, поэтому такая строка `unranked`, а
  * `rank` у неё только ключ сортировки.
  */
-export type ListRow = Omit<MarketRow, "marketCapUsd"> & {
+export type ListRow = Omit<MarketRow, "marketCapUsd" | "priceUsd" | "volume24hUsd"> & {
   marketCapUsd: number | null;
+  /**
+   * Цены может не быть вовсе: у монеты, живущей одной карточкой, её считает
+   * сверка рынков, и до первого подтверждённого рынка числа нет ни одного.
+   * Строку это не отменяет — см. `buildPinnedRow`.
+   */
+  priceUsd: number | null;
+  /** Объём за сутки. Нет свежей цены — нет и объёма: вчерашний суточный объём суточным не является. */
+  volume24hUsd: number | null;
+  /**
+   * `true` — цена есть, но её давно никто не подтверждал (`indexStale`). Число
+   * показывается приглушённым и с подсказкой: ветхая цена, набранная тем же
+   * шрифтом, что живая, выдаёт себя за сегодняшнюю (разбор FM).
+   */
+  priceStale?: boolean;
   unranked?: boolean;
   /**
    * Номер строки в нашем списке, считая с единицы. Это не место в мировом
@@ -158,13 +172,25 @@ export function buildPinnedRow(
 ): PinnedListRow | null {
   // Монета рыночного фида приходит общим списком — закреплять нечего.
   if (card.coinId) return null;
+
   const index = card.priceIndex;
-  if (!index) return null;
   // Свежесть индекса — одно правило на проект (`coin-card-index-age.ts`): его
-  // читает и этот список, и шапка карточки. Молчавший пять дней читатель (живой
-  // случай 13–18 ноября) не должен оставлять в списке цену, которой никто не
-  // подтверждал — лучше строки нет вовсе, чем строка с ценой прошлой недели.
-  if (indexStale(index.computedAt, now)) return null;
+  // читает и этот список, и шапка карточки.
+  //
+  // Решение владельца 17 декабря: строка стоит на своём месте, **пока жива
+  // карточка**, а не пока свежа цена. Прежде ветхий индекс выбрасывал строку
+  // целиком, и монета пропадала из списка каждый раз, когда замолкал
+  // единственный её читатель, — у Taler это случилось трижды за месяц (AV, CJ,
+  // GQ) и каждый раз выглядело как исчезнувшая монета. Присутствие монеты в
+  // каталоге — факт о ней самой, он не зависит от того, ответил ли сегодня
+  // чужой обмен.
+  //
+  // Цену при этом за сегодняшнюю не выдаём: ветхая идёт приглушённой с
+  // подсказкой (`priceStale`, разбор FM), а объём за сутки и суточное
+  // изменение из индекса не берём вовсе — вчерашнее суточное число суточным не
+  // является. Изменения и линия считаются по нашему ряду, и он сам отвергает
+  // устаревший хвост (`changeFromPoints`).
+  const stale = !index || indexStale(index.computedAt, now);
 
   const circulating = circulatingCoins(card);
   const claimed = (card.tokenomics ?? {}) as { max?: number | null };
@@ -175,18 +201,22 @@ export function buildPinnedRow(
     name: card.name,
     logoUrl: card.logoUrl,
     rank: 0, // настоящий ключ сортировки ставит insertPinned по соседям
-    priceUsd: index.priceUsd,
+    priceUsd: index?.priceUsd ?? null,
+    // Подписываем только то, что есть: цены не было никогда — подписывать
+    // нечего, в столбце стоит «—».
+    priceStale: index ? stale : false,
     // Капитализации у такой монеты нет по решению: см. комментарий к ListRow.
     marketCapUsd: null,
     unranked: true,
-    volume24hUsd: index.volumeUsd24h,
+    volume24hUsd: index && !stale ? index.volumeUsd24h : null,
     circulatingSupply: circulating?.coins ?? null,
     totalSupply: card.supply && !card.supply.checkError
       ? coinsToNumber(card.supply.totalSupply)
       : null,
     maxSupply: typeof claimed.max === "number" && claimed.max > 0 ? claimed.max : null,
     pctChange1h: changeFromPoints(card.pricePoints, now, 1),
-    pctChange24h: index.change24h ?? changeFromPoints(card.pricePoints, now, 24),
+    pctChange24h:
+      (index && !stale ? index.change24h : null) ?? changeFromPoints(card.pricePoints, now, 24),
     pctChange7d: changeFromPoints(card.pricePoints, now, 24 * 7),
     sparkline7d: sparklineFromPoints(card.pricePoints, now),
   };

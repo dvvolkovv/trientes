@@ -35,6 +35,7 @@ export function CoinRow({
   isWatched,
   isAuthed,
   circulatingLabel,
+  priceStaleLabel,
 }: {
   row: ListRow;
   currency: Currency;
@@ -43,6 +44,7 @@ export function CoinRow({
   isWatched: boolean;
   isAuthed: boolean;
   circulatingLabel: string;
+  priceStaleLabel: string;
 }) {
   const ratesOrEmpty = rates ?? {};
   const isBtc = row.symbol.toUpperCase() === "BTC";
@@ -101,13 +103,25 @@ export function CoinRow({
           </span>
         </Link>
       </td>
+      {/* Цена: нет вовсе — «—», есть, но давно не подтверждалась — приглушена и
+          с подсказкой (`priceStale`). Строка при этом остаётся на своём месте:
+          присутствие монеты в списке — факт о ней, а не о свежести чужого
+          ответа. */}
       <td
-        className={`num text-end text-[15px] font-medium ${CELL} max-md:col-start-2 max-md:row-start-2 max-md:row-span-2 max-md:text-center max-md:text-[15px] min-[360px]:max-md:text-[18px] max-md:truncate max-md:min-w-0`}
+        className={
+          `num text-end text-[15px] ${CELL} max-md:col-start-2 max-md:row-start-2 ` +
+          `max-md:row-span-2 max-md:text-center max-md:text-[15px] ` +
+          `min-[360px]:max-md:text-[18px] max-md:truncate max-md:min-w-0 ` +
+          (row.priceStale ? "text-muted font-normal" : "font-medium")
+        }
         data-live-price={row.id}
+        title={row.priceStale ? priceStaleLabel : undefined}
       >
-        {rates
-          ? formatPriceInCurrency(row.priceUsd, currency, ratesOrEmpty)
-          : `$${row.priceUsd.toFixed(2)}`}
+        {row.priceUsd === null
+          ? "—"
+          : rates
+            ? formatPriceInCurrency(row.priceUsd, currency, ratesOrEmpty)
+            : `$${row.priceUsd.toFixed(2)}`}
       </td>
       <td className={`num text-end text-[13px] ${CELL} max-md:hidden ${pctClass(row.pctChange1h)}`}>
         {formatPercent(row.pctChange1h)}
@@ -135,9 +149,11 @@ export function CoinRow({
             : "—"}
       </td>
       <td className={`num text-end text-[13px] text-muted ${CELL} max-md:hidden`}>
-        {rates
-          ? formatCompactInCurrency(row.volume24hUsd, currency, ratesOrEmpty)
-          : `$${(row.volume24hUsd / 1e9).toFixed(2)}B`}
+        {row.volume24hUsd === null
+          ? "—"
+          : rates
+            ? formatCompactInCurrency(row.volume24hUsd, currency, ratesOrEmpty)
+            : `$${(row.volume24hUsd / 1e9).toFixed(2)}B`}
       </td>
       <td className={`${CELL} max-md:col-start-3 max-md:row-start-2 max-md:row-span-2 max-md:justify-self-end`}>
         {/* Один график на обе ширины: размер задаёт класс, а не атрибуты —
