@@ -188,18 +188,34 @@ function coinNameLen(b: number[], at: number): number | null {
   return len;
 }
 
-/** Хвост записи, когда он сходится с реестром тикеров; иначе null. */
-function coinTail(b: number[], at: number, byId: Map<number, DexTicker>): DexCoin | null {
+/**
+ * Хвост записи: тикер, знаки и признак «открыта». Null, когда прочитанное
+ * хвостом быть не может — тикера нет в реестре, знаков больше, чем бывает у
+ * живых сетей, признак не 0 и не 1.
+ *
+ * `strict` добавляет к этому границы заявки (нижняя больше нуля, верхняя больше
+ * нижней). Это не свойство данных, а **способ выбрать разбивку**: нулевой кусок
+ * встречается внутри адреса токена, и строгие границы отличают настоящий хвост
+ * от такого куска. У самих данных нулевые границы законны — так выглядит монета,
+ * которую на обмене завели и ещё не настроили (живой случай 16 декабря: XMR), —
+ * поэтому там, где разбивка однозначна, границы не проверяются вовсе.
+ */
+function coinTail(
+  b: number[],
+  at: number,
+  byId: Map<number, DexTicker>,
+  strict: boolean,
+): DexCoin | null {
   const t = byId.get(b[at]);
   if (!t) return null;
   const decimals = b[at + 1];
   if (decimals === undefined || decimals > COIN_DECIMALS_MAX) return null;
   if (b[at + 2] === undefined || b[at + 2] > 1) return null;
-  // Границы заявки сеть держит у каждой монеты: нижняя больше нуля, верхняя
-  // больше нижней. Это и отличает настоящий хвост от нулей внутри адреса.
-  const min = u128le(b, at + 3);
-  const max = u128le(b, at + 19);
-  if (min <= BigInt(0) || max <= min) return null;
+  if (strict) {
+    const min = u128le(b, at + 3);
+    const max = u128le(b, at + 19);
+    if (min <= BigInt(0) || max <= min) return null;
+  }
   return { id: -1, ticker: t.id, symbol: t.symbol, decimals, open: b[at + 2] === 1 };
 }
 
@@ -217,11 +233,19 @@ function coinTail(b: number[], at: number, byId: Map<number, DexTicker>): DexCoi
  * номером на единицу больше (новые монеты получили номера 34 и 35 после 16).
  * Обе догадки стоили пяти дней без цены у карточки Taler.
  *
- * Ложное начало внутри чужого адреса возможно, поэтому разбивка выбирается с
- * возвратом: годной считается только та, в которой записей ровно столько,
- * сколько объявил ответ, каждый хвост сошёлся с реестром и последняя запись
- * заканчивается концом ответа. Ни одной — `registry_unreadable`, и ни одного
- * числа: выдуманная цена хуже отсутствующей.
+ * Начала и задают разбивку: во всяком живом снимке сети их ровно столько,
+ * сколько монет объявил ответ, и тогда хвост остаётся прочитать. Ложное начало
+ * внутри чужого адреса возможно — на этот случай ниже перебор с возвратом, где
+ * настоящий хвост от нулей внутри адреса отличают строгие границы заявки.
+ *
+ * Строгость эта принадлежит **выбору**, а не данным, и 16 декабря разница
+ * стоила суток: на обмене завели XMR — закрытым и без границ, — строгий
+ * охранник отверг его хвост, разбивка не сложилась, и `registry_unreadable`
+ * отнял цену у всех пятидесяти пяти карточек разом. Разбивка при этом была
+ * однозначна с самого начала.
+ *
+ * Не сложилась ни одна — `registry_unreadable`, и ни одного числа: выдуманная
+ * цена хуже отсутствующей.
  */
 export function decodeCoins(hex: string, tickers: DexTicker[]): DexCoin[] {
   const b = hexToBytes(hex);
@@ -238,8 +262,30 @@ export function decodeCoins(hex: string, tickers: DexTicker[]): DexCoin[] {
     const len = coinNameLen(b, q);
     if (len !== null && q + 7 + len + COIN_TAIL <= b.length) starts.push(q);
   }
-  const nextAt = new Map(starts.map((q, i) => [q, i]));
+  if (starts[0] !== 1) throw new Error("coins: no segmentation");
 
+  // Кандидатов ровно столько, сколько монет объявил ответ, — разбивка этим и
+  // определена, и хвост остаётся прочитать, а не выбрать. Так выглядит каждый
+  // живой снимок сети; перебор ниже существует на случай ложного начала внутри
+  // адреса токена, которого живьём не случалось ни разу.
+  if (starts.length === count) {
+    const ends = [...starts.slice(1), b.length];
+    const out: DexCoin[] = [];
+    for (let k = 0; k < count; k++) {
+      const len = coinNameLen(b, starts[k]);
+      if (len === null) throw new Error("coins: no segmentation");
+      if (ends[k] < starts[k] + 7 + len + COIN_TAIL) throw new Error("coins: no segmentation");
+      const tail = coinTail(b, ends[k] - COIN_TAIL, byId, false);
+      if (!tail) throw new Error("coins: tail mismatch");
+      out.push({ ...tail, id: b[starts[k]] });
+    }
+    return out;
+  }
+
+  // Кандидатов больше, чем монет: одно из начал ложное. Разбивка выбирается с
+  // возвратом, и строгие границы заявки — единственное, чем настоящий хвост
+  // отличается от нулей внутри адреса.
+  const nextAt = new Map(starts.map((q, i) => [q, i]));
   const chosen: DexCoin[] = [];
   const walk = (k: number, at: number): boolean => {
     const len = coinNameLen(b, at);
@@ -250,7 +296,7 @@ export function decodeCoins(hex: string, tickers: DexTicker[]): DexCoin[] {
     if (from === undefined) return false;
     for (const end of last ? [b.length] : starts.slice(from + 1)) {
       if (end < least) continue;
-      const tail = coinTail(b, end - COIN_TAIL, byId);
+      const tail = coinTail(b, end - COIN_TAIL, byId, true);
       if (!tail) continue;
       chosen.push({ ...tail, id: b[at] });
       if (last || walk(k + 1, end)) return true;
@@ -259,7 +305,7 @@ export function decodeCoins(hex: string, tickers: DexTicker[]): DexCoin[] {
     return false;
   };
 
-  if (starts[0] !== 1 || !walk(0, 1)) throw new Error("coins: no segmentation");
+  if (!walk(0, 1)) throw new Error("coins: no segmentation");
   return chosen;
 }
 

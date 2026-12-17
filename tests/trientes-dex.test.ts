@@ -21,6 +21,9 @@ import {
   TICKERS,
   TICKERS_V2,
   TICKERS_V3_CLOSED,
+  COINS_V4,
+  PAIRS_V4,
+  TICKERS_V4,
 } from "./fixtures/trientes-dex";
 
 describe("decodeTickers", () => {
@@ -80,6 +83,42 @@ describe("decodeCoins", () => {
 
   it("не принимает обрезанный ответ", () => {
     expect(() => decodeCoins(COINS_V2.slice(0, 600), decodeTickers(TICKERS_V2))).toThrow();
+  });
+
+  it("читает реестр 2026-12-17: монета без заданных границ заявки не роняет разбор", () => {
+    const tickers = decodeTickers(TICKERS_V4);
+    const coins = decodeCoins(COINS_V4, tickers);
+    expect(coins).toHaveLength(23);
+    // XMR завели закрытым и без границ заявки — на строгой попытке его хвост
+    // отвергался, и вместе с ним отвергался весь список монет.
+    expect(coins.at(-1)).toEqual({ id: 44, ticker: 20, symbol: "XMR", decimals: 12, open: false });
+    // Торговлю TAL к этому дню снова открыли.
+    expect(coins.find((c) => c.symbol === "TAL")).toEqual({
+      id: 9, ticker: 9, symbol: "TAL", decimals: 12, open: true,
+    });
+  });
+
+  it("во всяком живом снимке начал ровно столько, сколько монет: разбивка однозначна", () => {
+    // На этом и стоит разбор: пока начал ровно по числу монет, хвост читается, а
+    // не выбирается, и границы заявки ни на что не влияют.
+    for (const [coins, tickers] of [
+      [COINS, TICKERS],
+      [COINS_V2, TICKERS_V2],
+      [COINS_V3_CLOSED, TICKERS_V3_CLOSED],
+      [COINS_V4, TICKERS_V4],
+    ] as const) {
+      const declared = parseInt(coins.slice(2, 4), 16) >> 2;
+      expect(decodeCoins(coins, decodeTickers(tickers))).toHaveLength(declared);
+    }
+  });
+
+  it("хвост с незнакомым тикером не принимается и при однозначной разбивке", () => {
+    // Подменяем тикер последней записи на номер, которого в реестре нет: это
+    // единственное, чем хвост можно опровергнуть, когда границы не проверяются.
+    const body = COINS_V4.slice(2);
+    const at = (body.length / 2 - 35) * 2;
+    const broken = "0x" + body.slice(0, at) + "fe" + body.slice(at + 2);
+    expect(() => decodeCoins(broken, decodeTickers(TICKERS_V4))).toThrow();
   });
 });
 
