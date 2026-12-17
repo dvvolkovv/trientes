@@ -12,6 +12,7 @@ import {
   isAuthenticated,
 } from "@/lib/watchlist";
 import { readCardRowsBySlugs } from "@/lib/pinned-coins";
+import { thinRowsForList } from "@/lib/sparkline-points";
 import { CoinListClient } from "@/components/coin-list-client";
 import { ExchangesTable } from "@/components/exchanges-table";
 
@@ -67,7 +68,11 @@ export default async function WatchlistPage({
   // Монета, живущая одной карточкой, в рыночном фиде не лежит вовсе, и
   // отфильтровать её из `allRows` нечем — её строка читается из карточки.
   const cardRows = await readCardRowsBySlugs([...watchedCardSet]);
-  const rows = [...allRows.filter((r) => watchedSet.has(r.id)), ...cardRows];
+  // Прорежённые ряды: клиентский список получает каждое поле строки свойствами.
+  const rows = thinRowsForList([
+    ...allRows.filter((r) => watchedSet.has(r.id)),
+    ...cardRows,
+  ]);
   const exchanges = allExchanges.filter((e) => watchedExSet.has(e.id));
 
   return (

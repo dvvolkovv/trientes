@@ -1,3 +1,5 @@
+import { LINE_POINTS, linePath, thinSeries } from "@/lib/sparkline-points";
+
 export function Sparkline({
   points,
   width = 120,
@@ -30,19 +32,14 @@ export function Sparkline({
       <div style={{ width, height }} className="opacity-30" />
     );
   }
-  const min = Math.min(...points);
-  const max = Math.max(...points);
-  const range = max - min || 1;
-  const stepX = width / (points.length - 1);
-  const linePath = points
-    .map((v, i) => {
-      const x = i * stepX;
-      const y = height - ((v - min) / range) * height;
-      return `${i === 0 ? "M" : "L"}${x.toFixed(2)},${y.toFixed(2)}`;
-    })
-    .join(" ");
+  // Прореживание тем же правилом, что готовит точки к отправке: оно
+  // идемпотентно, поэтому прорежённый ряд остаётся как есть, а сырой (чужой
+  // вызов, забывший `thinLinePoints`) не превращается в путь на две тысячи
+  // знаков. Автор правила формы один — `src/lib/sparkline-points.ts`.
+  const shown = thinSeries(points, LINE_POINTS);
+  const line = linePath(shown, width, height);
   // Closed path for gradient fill (line, then down to baseline, then close).
-  const fillPath = `${linePath} L${width.toFixed(2)},${height.toFixed(2)} L0,${height.toFixed(2)} Z`;
+  const fillPath = `${line} L${width},${height} L0,${height} Z`;
   const uid = gradientId ?? `spark-${Math.random().toString(36).slice(2, 8)}`;
   return (
     <svg
@@ -59,7 +56,7 @@ export function Sparkline({
       </defs>
       <path d={fillPath} fill={`url(#${uid})`} />
       <path
-        d={linePath}
+        d={line}
         fill="none"
         stroke={stroke}
         strokeWidth={strokeWidth}

@@ -1,10 +1,12 @@
 import { Suspense } from "react";
+import { headers } from "next/headers";
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Noto_Sans_Arabic } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { setRequestLocale, getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { SUPPORTED_LOCALES, localeDir, type Locale } from "@/lib/locales";
+import { namespacesForPathname, pickNamespaces } from "@/lib/i18n/client-messages";
 import { ThemeProvider } from "@/components/theme-provider";
 import { CountryNamesProvider } from "@/components/common/country-names";
 import { countryNames } from "@/lib/country-label";
@@ -104,7 +106,14 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(SUPPORTED_LOCALES, locale)) notFound();
   setRequestLocale(locale as Locale);
-  const messages = await getMessages();
+  const all = await getMessages();
+  // В браузер уезжают области этой страницы, а не словарь целиком: прежде на
+  // главную ехали строки мастера паспорта и кабинета продавца — 900 КБ из 2,4 МБ
+  // разметки (замер 17.12.2026). Путь приходит заголовком от мидлвара; он
+  // неизвестен — отдаём всё, как раньше (`src/lib/i18n/client-messages.ts`).
+  const pathname = (await headers()).get("x-pathname");
+  const clientNamespaces = namespacesForPathname(pathname);
+  const messages = clientNamespaces ? pickNamespaces(all, clientNamespaces) : all;
   const dir = localeDir(locale);
 
   // Это корневая раскладка: `<html>` и `<body>` стоят здесь, потому что только под

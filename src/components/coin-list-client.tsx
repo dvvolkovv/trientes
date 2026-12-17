@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import type { ExchangeRates } from "@/lib/coingecko";
 import type { ListRow } from "@/lib/pinned-coins";
+import type { ListRowForClient } from "@/lib/sparkline-points";
 import { CoinRow } from "./coin-row";
 import type { Currency } from "@/lib/currency";
 
@@ -57,7 +58,13 @@ export function CoinListClient({
   watchedCardSet,
   isAuthed,
 }: {
-  rows: ListRow[];
+  /**
+   * Строки уже прорежены: каждое их поле уезжает посетителю свойствами
+   * клиентского компонента, и недельный ряд из 168 точек по семнадцать знаков
+   * весил треть главной (замер 17.12.2026). Метку ставит только
+   * `thinRowsForList` — передать сырые строки не компилируется.
+   */
+  rows: ListRowForClient<ListRow>[];
   currency: Currency;
   rates: ExchangeRates | null;
   locale: string;

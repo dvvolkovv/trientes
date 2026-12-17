@@ -11,6 +11,7 @@ import { NewsRail } from "@/components/news-rail";
 import { DonateRail } from "@/components/donate-rail";
 import { LivePrices } from "@/components/live-prices";
 import { HomeTicker, type TickerItem } from "@/components/home-ticker";
+import { thinLinePoints, thinRowsForList } from "@/lib/sparkline-points";
 import { MarketMoodAnimal } from "@/components/market-mood-animal";
 import { getCurrency } from "@/lib/get-currency";
 import { readUserWatchedIds, readUserWatchedCardSlugs, isAuthenticated } from "@/lib/watchlist";
@@ -65,6 +66,8 @@ export default async function Home({
   // Монеты, закреплённые в списке решением владельца (Taler — восьмая строка):
   // рыночного фида у них нет, цену и оборот даёт наша же карточка.
   const rows = insertPinned(feedRows, pinned);
+  // Клиентскому списку — прорежённые ряды: см. `src/lib/sparkline-points.ts`.
+  const listRows = thinRowsForList(rows);
 
   const tlist = await getTranslations("listing");
 
@@ -95,11 +98,10 @@ export default async function Home({
   // turnover of all crypto across all exchanges.
   const btcGroup: TickerItem[] = [];
   if (btc && rates) {
-    // The 7-day series has ~168 hourly points; thinned down it reads as a
-    // line instead of noise at the ticker's 132px width.
-    const raw = btc.sparkline7d;
-    const step = raw && raw.length > 56 ? Math.ceil(raw.length / 56) : 1;
-    const points = raw ? raw.filter((_, i) => i % step === 0 || i === raw.length - 1) : null;
+    // Ряд за неделю — 168 часовых точек; прорежённый, он читается линией, а не
+    // шумом на 132 px строки. Правило одно на оба места показа: своя копия
+    // прореживания лежала здесь и однажды разошлась бы со списком.
+    const points = thinLinePoints(btc.sparkline7d);
     btcGroup.push({
       kind: "chart",
       label: btc.symbol,
@@ -222,7 +224,7 @@ export default async function Home({
             market={
               rows.length > 0 ? (
                 <CoinListClient
-                  rows={rows}
+                  rows={listRows}
                   currency={currency}
                   rates={rates}
                   locale={locale}
