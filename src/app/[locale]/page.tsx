@@ -169,11 +169,19 @@ export default async function Home({
       <div className="max-w-[1600px] mx-auto px-4 md:px-12 xl:px-20">
         {/* HERO */}
         <section className="py-12 md:py-20">
-          <div className="grid grid-cols-12 gap-8 items-center">
-            <div className="col-span-12 lg:col-span-8">
+          {/*
+            Двенадцать колонок заводятся только с `lg:`. На узком экране
+            `grid-cols-12` с `gap-8` требует 11 промежутков по 32 px — 352 px
+            только на воздух, — и сетка выходила шире окна: на 320 px зверь и
+            числа обрезались справа на 48 px (замер 17.12.2026, виновник найден
+            обходом элементов, а не глазом). Одна колонка на телефоне даёт то
+            же расположение без переполнения.
+          */}
+          <div className="grid gap-8 items-center lg:grid-cols-12">
+            <div className="lg:col-span-8">
               <MarketMoodAnimal mood={mood} label={th(`mood.${mood}`)} />
             </div>
-            <div className="col-span-12 lg:col-span-4">
+            <div className="lg:col-span-4">
               <GlobalStatsHero stats={stats} currency={currency} rates={rates} fearGreed={fearGreed} />
             </div>
           </div>

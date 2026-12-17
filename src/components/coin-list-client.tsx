@@ -5,7 +5,6 @@ import { useTranslations } from "next-intl";
 import type { ExchangeRates } from "@/lib/coingecko";
 import type { ListRow } from "@/lib/pinned-coins";
 import { CoinRow } from "./coin-row";
-import { CoinCardMobile } from "./coin-card-mobile";
 import type { Currency } from "@/lib/currency";
 
 type SortKey = "rank" | "price" | "pctChange24h" | "marketCap" | "volume";
@@ -108,10 +107,17 @@ export function CoinListClient({
         onChange={(e) => setQuery(e.target.value)}
         className="bg-card border border-hairline rounded-md px-3 py-2 text-sm placeholder:text-muted focus:ring-1 focus:ring-accent outline-none w-full max-w-sm"
       />
-      {/* Desktop table */}
-      <div className="hidden md:block bg-card border border-hairline rounded-[20px] overflow-hidden overflow-x-auto">
-        <table className="w-full">
-          <thead>
+      {/*
+        Список один на обе ширины. Прежде тут стояли две разметки — таблица
+        `hidden md:block` и карточки `md:hidden`, — и каждый посетитель получал
+        обе: на телефоне треть элементов страницы не показывалась вовсе.
+        Теперь строка одна (см. `CoinRow`), а вид задаёт ширина; поэтому у
+        обёртки фон и рамка только с `md:` — на телефоне рамку носит сама
+        строка-карточка.
+      */}
+      <div className="md:bg-card md:border md:border-hairline md:rounded-[20px] md:overflow-hidden md:overflow-x-auto">
+        <table className="w-full max-md:block">
+          <thead className="max-md:hidden">
             <tr className="text-[11px] uppercase tracking-[0.18em] text-muted border-b border-hairline">
               <SortHeader
                 label={t("rank")}
@@ -156,7 +162,7 @@ export function CoinListClient({
               <th className="px-5 py-4 font-medium" />
             </tr>
           </thead>
-          <tbody>
+          <tbody className="max-md:block max-md:space-y-2">
             {filtered.map((row) => (
               <CoinRow
                 key={row.id}
@@ -175,25 +181,6 @@ export function CoinListClient({
             ))}
           </tbody>
         </table>
-      </div>
-
-      {/* Mobile cards */}
-      <div className="md:hidden space-y-2">
-        {filtered.map((row) => (
-          <CoinCardMobile
-            key={row.id}
-            row={row}
-            currency={currency}
-            rates={rates}
-            locale={locale}
-            isWatched={
-              row.unranked
-                ? (watchedCardSet?.has(row.id) ?? false)
-                : watchedSet.has(row.id)
-            }
-            isAuthed={isAuthed}
-          />
-        ))}
       </div>
     </div>
   );

@@ -15,10 +15,9 @@ import { describe, expect, it } from "vitest";
 
 const ROOT = path.resolve(__dirname, "..");
 
-const LIST_COMPONENTS = [
-  "src/components/coin-row.tsx",
-  "src/components/coin-card-mobile.tsx",
-];
+// Разметка списка одна на обе ширины (прежде их было две — таблица и
+// карточки для телефона), поэтому и файл один.
+const LIST_COMPONENTS = ["src/components/coin-row.tsx"];
 
 function imageAttributes(file: string): { name: string; shorthand: boolean }[][] {
   const source = ts.createSourceFile(

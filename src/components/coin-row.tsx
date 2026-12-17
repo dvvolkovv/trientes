@@ -12,6 +12,21 @@ function pctClass(v: number | null): string {
   return v >= 0 ? "text-up" : "text-down";
 }
 
+/**
+ * Одна строка на обе ширины. Прежде список монет рисовался дважды — таблицей
+ * для компьютера и карточками для телефона, — и обе разметки уходили по
+ * проводу каждому: треть элементов главной человек с телефона не видел
+ * никогда, но платил за них трафиком и временем. Теперь строка одна, а вид
+ * задаёт ширина: на компьютере это ячейки таблицы, на узком экране та же
+ * строка раскладывается сеткой в карточку.
+ *
+ * Отсюда правило вёрстки: отступы ячеек ставятся с `md:`, а на телефоне
+ * место каждой ячейки названо явно (`max-md:col-start-*`/`row-start-*`).
+ * Четыре столбца, которых в карточке не было и нет (1 ч, 7 дн,
+ * капитализация, объём), на узком экране скрыты.
+ */
+const CELL = "md:px-5 md:py-5";
+
 export function CoinRow({
   row,
   currency,
@@ -36,17 +51,28 @@ export function CoinRow({
     : "bg-card-alt text-foreground";
 
   return (
-    <tr className="border-b border-hairline hover:bg-bg-tint transition-colors">
+    <tr
+      className={
+        "border-hairline hover:bg-bg-tint transition-colors md:border-b " +
+        // Карточка на узком экране: та же строка, другая раскладка.
+        "max-md:grid max-md:grid-cols-[auto_1fr_auto] max-md:items-center " +
+        "max-md:gap-x-3 max-md:gap-y-1 max-md:border max-md:rounded-[16px] " +
+        "max-md:bg-card max-md:p-4"
+      }
+    >
       {/* Номер строки в списке (`listNo`), а не место в мировом рейтинге:
           числа идут подряд, и у закреплённой монеты номер тоже есть. Там, где
           номера списка нет (закладки), по-прежнему виден `rank`. */}
-      <td className="num px-5 py-5 text-[13px] text-muted">
+      <td
+        className={`num text-[13px] text-muted ${CELL} max-md:col-start-1 max-md:row-start-2 max-md:text-[11px]`}
+      >
+        <span className="md:hidden">#</span>
         {row.listNo ?? (row.unranked ? "—" : row.rank)}
       </td>
-      <td className="px-5 py-5">
+      <td className={`${CELL} max-md:col-start-1 max-md:col-span-2 max-md:row-start-1 max-md:min-w-0`}>
         <Link
           href={`/${locale}/coin/${row.id}`}
-          className="flex items-center gap-3 hover:underline"
+          className="flex items-center gap-3 hover:underline max-md:min-w-0"
         >
           {row.logoUrl ? (
             <Image
@@ -54,7 +80,7 @@ export function CoinRow({
               alt=""
               width={28}
               height={28}
-              className="rounded-full"
+              className="rounded-full shrink-0"
               // Картинка идёт через свой домен: ссылка на чужой CDN в браузере
               // посетителя может и не открыться, а у нас всё будет «работать».
               // Пропускаем оптимизатор только для пути не-http(s) — файл из
@@ -63,37 +89,39 @@ export function CoinRow({
             />
           ) : (
             <div
-              className={`w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold ${fallbackBg}`}
+              className={`w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 ${fallbackBg}`}
               aria-hidden
             >
               {row.symbol[0]?.toUpperCase()}
             </div>
           )}
-          <span className="font-medium text-[15px]">{row.name}</span>
-          <span className="num text-[11px] uppercase tracking-wider text-muted">
+          <span className="font-medium text-[15px] max-md:truncate">{row.name}</span>
+          <span className="num text-[11px] uppercase tracking-wider text-muted shrink-0">
             {row.symbol}
           </span>
         </Link>
       </td>
       <td
-        className="num text-end text-[15px] font-medium px-5 py-5"
+        className={`num text-end text-[15px] font-medium ${CELL} max-md:col-start-2 max-md:row-start-2 max-md:row-span-2 max-md:text-center max-md:text-[15px] min-[360px]:max-md:text-[18px] max-md:truncate max-md:min-w-0`}
         data-live-price={row.id}
       >
         {rates
           ? formatPriceInCurrency(row.priceUsd, currency, ratesOrEmpty)
           : `$${row.priceUsd.toFixed(2)}`}
       </td>
-      <td className={`num text-end text-[13px] px-5 py-5 ${pctClass(row.pctChange1h)}`}>
+      <td className={`num text-end text-[13px] ${CELL} max-md:hidden ${pctClass(row.pctChange1h)}`}>
         {formatPercent(row.pctChange1h)}
       </td>
-      <td className={`num text-end text-[13px] px-5 py-5 ${pctClass(row.pctChange24h)}`}>
+      <td
+        className={`num text-end text-[13px] ${CELL} max-md:col-start-1 max-md:row-start-3 max-md:text-[12px] max-md:text-start ${pctClass(row.pctChange24h)}`}
+      >
         {formatPercent(row.pctChange24h)}
       </td>
-      <td className={`num text-end text-[13px] px-5 py-5 ${pctClass(row.pctChange7d)}`}>
+      <td className={`num text-end text-[13px] ${CELL} max-md:hidden ${pctClass(row.pctChange7d)}`}>
         {formatPercent(row.pctChange7d)}
       </td>
       {/* Вместо капитализации — оборот в монетах, если капитализации нет. */}
-      <td className="num text-end text-[13px] px-5 py-5 text-muted">
+      <td className={`num text-end text-[13px] text-muted ${CELL} max-md:hidden`}>
         {row.marketCapUsd !== null
           ? rates
             ? formatCompactInCurrency(row.marketCapUsd, currency, ratesOrEmpty)
@@ -106,15 +134,24 @@ export function CoinRow({
               </span>
             : "—"}
       </td>
-      <td className="num text-end text-[13px] px-5 py-5 text-muted">
+      <td className={`num text-end text-[13px] text-muted ${CELL} max-md:hidden`}>
         {rates
           ? formatCompactInCurrency(row.volume24hUsd, currency, ratesOrEmpty)
           : `$${(row.volume24hUsd / 1e9).toFixed(2)}B`}
       </td>
-      <td className="px-5 py-5">
-        <Sparkline points={row.sparkline7d} />
+      <td className={`${CELL} max-md:col-start-3 max-md:row-start-2 max-md:row-span-2 max-md:justify-self-end`}>
+        {/* Один график на обе ширины: размер задаёт класс, а не атрибуты —
+            иначе пришлось бы рисовать его дважды. */}
+        <Sparkline
+          points={row.sparkline7d}
+          // Ниже 360 px график ужимается: цена — главное число строки, и
+          // обрезать её ради графика нельзя (замер на 280 и 320 px).
+          className="w-16 min-[360px]:w-20 h-6 md:w-[120px] md:h-9"
+        />
       </td>
-      <td className="px-5 py-5 text-center">
+      <td
+        className={`text-center ${CELL} max-md:col-start-3 max-md:row-start-1 max-md:justify-self-end`}
+      >
         {/* Звёздочка есть у каждой строки: у монеты, живущей одной карточкой,
             закладка ложится в свою таблицу (`CardWatchlist`) — строки `Coin`
             у неё нет по замыслу. */}

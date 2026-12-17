@@ -5,6 +5,7 @@ export function Sparkline({
   gradientId,
   stroke = "var(--color-accent)",
   strokeWidth = 1.5,
+  className,
 }: {
   points: number[] | null | undefined;
   width?: number;
@@ -14,9 +15,20 @@ export function Sparkline({
   gradientId?: string;
   stroke?: string;
   strokeWidth?: number;
+  /**
+   * Размер классом вместо атрибутов. Нужен там, где один и тот же график
+   * показывается на двух ширинах (список монет): с атрибутами пришлось бы
+   * рисовать его дважды — по разу на каждую ширину, — и обе копии уходили бы
+   * по проводу. `viewBox` остаётся прежним, поэтому форма не меняется.
+   */
+  className?: string;
 }) {
   if (!points || points.length < 2) {
-    return <div style={{ width, height }} className="opacity-30" />;
+    return className ? (
+      <div className={`${className} opacity-30`} />
+    ) : (
+      <div style={{ width, height }} className="opacity-30" />
+    );
   }
   const min = Math.min(...points);
   const max = Math.max(...points);
@@ -34,11 +46,10 @@ export function Sparkline({
   const uid = gradientId ?? `spark-${Math.random().toString(36).slice(2, 8)}`;
   return (
     <svg
-      width={width}
-      height={height}
+      {...(className ? { preserveAspectRatio: "none" } : { width, height })}
       viewBox={`0 0 ${width} ${height}`}
       aria-hidden
-      className="overflow-visible"
+      className={className ? `${className} overflow-visible` : "overflow-visible"}
     >
       <defs>
         <linearGradient id={uid} x1="0" y1="0" x2="0" y2="1">
@@ -52,6 +63,8 @@ export function Sparkline({
         fill="none"
         stroke={stroke}
         strokeWidth={strokeWidth}
+        // Растянутый по классу график не должен менять толщину линии.
+        vectorEffect="non-scaling-stroke"
         strokeLinecap="round"
         strokeLinejoin="round"
       />

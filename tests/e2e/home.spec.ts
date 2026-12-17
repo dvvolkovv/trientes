@@ -58,3 +58,68 @@ test("coin icons come from our own origin, not a third-party CDN", async ({ page
   const external = srcs.filter((s) => /^https?:\/\//.test(s));
   expect(external, external.join("\n")).toEqual([]);
 });
+
+/**
+ * Узкий экран главной (починка веса, 17.12.2026).
+ *
+ * Список монет рисуется одной разметкой на обе ширины, то есть на телефоне
+ * таблица раскладывается сеткой в карточку — а это ровно тот случай, когда
+ * ширина уезжает молча. Заодно граница держит и героя страницы: обходом
+ * элементов нашлось, что `grid-cols-12 gap-8` на 320 px требует 352 px только
+ * на промежутки, и зверь с числами обрезались справа на 48 px.
+ *
+ * 280 px — не придуманная ширина: текстовое увеличение Safari («Aa» 150 % на
+ * iPhone 15) даёт эффективные 262–280 px (разбор BX).
+ */
+for (const width of [280, 320, 390]) {
+  test(`главная не едет вбок на ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of ["/ru", "/en"]) {
+      await page.goto(path, { waitUntil: "domcontentloaded" });
+      const sizes = await page.evaluate(() => {
+        const doc = document.documentElement;
+        let worst: { tag: string; cls: string; right: number; text: string } | null = null;
+        for (const el of Array.from(document.querySelectorAll("body *"))) {
+          const r = el.getBoundingClientRect();
+          if (r.width === 0 && r.height === 0) continue;
+          // Бегущую строку отсекаем по её же признаку: она шире окна во много
+          // раз, но обрезана `overflow-x: clip` и в прокрутку не входит —
+          // названная виновником, она увела бы починку не туда.
+          if (r.right > doc.scrollWidth + 1) continue;
+          if (r.right > doc.clientWidth + 1 && (!worst || r.right > worst.right)) {
+            worst = {
+              tag: el.tagName.toLowerCase(),
+              cls: String((el as HTMLElement).className ?? "").slice(0, 120),
+              right: Math.round(r.right),
+              text: (el.textContent ?? "").slice(0, 60),
+            };
+          }
+        }
+        return { scroll: doc.scrollWidth, client: doc.clientWidth, worst };
+      });
+      expect(
+        sizes.scroll,
+        `${path} на ${width} px — ${JSON.stringify(sizes.worst)}`,
+      ).toBeLessThanOrEqual(sizes.client);
+    }
+  });
+}
+
+test("на телефоне строка списка показывает цену, график и закладку", async ({ page }) => {
+  // Прежде на узком экране рисовалась вторая разметка (карточки `md:hidden`),
+  // и строки таблицы прятались целиком. Теперь строка одна: проверяем, что на
+  // телефоне у неё видно то же, что видела карточка.
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto("/ru", { waitUntil: "domcontentloaded" });
+
+  const first = page.locator("tbody tr").first();
+  await expect(first).toBeVisible();
+  await expect(first.locator("[data-live-price]")).toBeVisible();
+  await expect(first.locator("svg").last()).toBeVisible();
+  await expect(first.locator("button").first()).toBeVisible();
+
+  // Столбцы, которых в карточке не было, на телефоне скрыты — но строка одна,
+  // а не две: второго списка в разметке нет.
+  const lists = await page.locator("tbody").count();
+  expect(lists).toBe(1);
+});

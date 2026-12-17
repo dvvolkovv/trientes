@@ -14,10 +14,8 @@ import { join } from "node:path";
  */
 const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
 
-const VIEWS = [
-  "src/components/coin-row.tsx",
-  "src/components/coin-card-mobile.tsx",
-];
+// Строка списка одна на обе ширины — см. `tests/coin-list-single-markup.test.ts`.
+const VIEWS = ["src/components/coin-row.tsx"];
 
 describe("звёздочка закладки в списке монет", () => {
   for (const file of VIEWS) {
