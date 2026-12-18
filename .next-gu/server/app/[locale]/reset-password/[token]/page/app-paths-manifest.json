@@ -1,0 +1,3 @@
+{
+  "/[locale]/reset-password/[token]/page": "app/[locale]/reset-password/[token]/page.js"
+}

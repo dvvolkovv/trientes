@@ -1,0 +1,55 @@
+{
+  "node": {
+    "4045cb8f32430a98301b2d7200a845a768ba327599": {
+      "workers": {
+        "app/[locale]/admin/coins/page": {
+          "moduleId": 687378,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_0",
+      "filename": "src/components/navbar.tsx"
+    },
+    "40c5db805e138e40e0108f08df56bac22df8d77a35": {
+      "workers": {
+        "app/[locale]/admin/coins/page": {
+          "moduleId": 687378,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_1",
+      "filename": "src/components/navbar.tsx"
+    },
+    "4097fb6931fb472f1fdd5ca833d8d72e7741c8972d": {
+      "workers": {
+        "app/[locale]/admin/coins/page": {
+          "moduleId": 687378,
+          "async": false
+        }
+      },
+      "exportedName": "setCurrency",
+      "filename": "src/app/actions/currency.ts"
+    },
+    "40089188d5c48a05e9f85c630b00ef9771758b34e2": {
+      "workers": {
+        "app/[locale]/admin/coins/page": {
+          "moduleId": 687378,
+          "async": false
+        }
+      },
+      "exportedName": "toggleCoinActive",
+      "filename": "src/app/actions/admin-coins.ts"
+    },
+    "40ed0e00903e819abfc68f086c8c13a6094c74ae7f": {
+      "workers": {
+        "app/[locale]/admin/coins/page": {
+          "moduleId": 687378,
+          "async": false
+        }
+      },
+      "exportedName": "addAdminCoin",
+      "filename": "src/app/actions/admin-coins.ts"
+    }
+  },
+  "edge": {}
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CardIcon } from "@/components/company-card/icons";
+import { LineIcon } from "@/components/icons/line-icon";
 import { useTranslations } from "next-intl";
 import { shareFileName, shareText, vcardText, type ShareBlock } from "@/lib/share/contact-card";
 import { hoursIcs } from "@/lib/share/hours-ics";
@@ -72,7 +72,7 @@ export function ShareIconButton({ block, label }: { block: ShareBlock; label: st
       }}
       className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-hairline bg-card-alt text-[15px] transition-colors hover:border-accent/60"
     >
-      {state === "copied" ? <span aria-hidden>✓</span> : state === "failed" ? <span aria-hidden>⚠</span> : <CardIcon name="share" />}
+      {state === "copied" ? <span aria-hidden>✓</span> : state === "failed" ? <span aria-hidden>⚠</span> : <LineIcon name="share" />}
     </button>
   );
 }
@@ -109,7 +109,7 @@ export function ShareRow({
           });
         }}
       >
-        <CardIcon name="share" />
+        <LineIcon name="share" />
         {t("share")}
       </button>
       <button
@@ -125,7 +125,7 @@ export function ShareRow({
           }
         }}
       >
-        {copied ? <span aria-hidden>✓</span> : <CardIcon name="copy" />}
+        {copied ? <span aria-hidden>✓</span> : <LineIcon name="copy" />}
         {copied ? t("copied") : t("copy")}
       </button>
       {vcard ? (
@@ -138,7 +138,7 @@ export function ShareRow({
             setTimeout(() => setSaved(false), 2500);
           }}
         >
-          {saved ? <span aria-hidden>✓</span> : <CardIcon name="user" />}
+          {saved ? <span aria-hidden>✓</span> : <LineIcon name="user" />}
           {t("vcard")}
         </button>
       ) : null}
@@ -195,7 +195,7 @@ export function HoursCalendarButton({
         setTimeout(() => setSaved(false), 2500);
       }}
     >
-      {saved ? <span aria-hidden>✓</span> : <CardIcon name="cal" />}
+      {saved ? <span aria-hidden>✓</span> : <LineIcon name="cal" />}
       {saved ? t("calendarSaved") : t("calendar")}
     </button>
   );

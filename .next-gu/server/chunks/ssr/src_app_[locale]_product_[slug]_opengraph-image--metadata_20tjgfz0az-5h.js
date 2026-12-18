@@ -1,0 +1,3 @@
+module.exports=[726726,a=>{"use strict";a.i(907997),a.i(599475),a.i(683443),a.i(233471),a.i(621290),a.i(43230);var b=a.i(352425);let c={alt:"Trientes product passport",contentType:"image/png",runtime:"nodejs",size:{width:1200,height:630}};async function d(a){let{__metadata_id__:d,...e}=await a.params,f=(0,b.fillMetadataSegment)("/[locale]/product/[slug]",e,"opengraph-image",!1);return[function(a){let b={alt:a.alt,type:a.contentType||"image/png",url:f+"?96e3d6e337d9feea"},{size:c}=a;return c&&(b.width=c.width,b.height=c.height),b}(c)]}a.s(["default",0,d],726726)},475654,function(a){a.n(a.i(726726))}];
+
+//# sourceMappingURL=src_app_%5Blocale%5D_product_%5Bslug%5D_opengraph-image--metadata_20tjgfz0az-5h.js.map

@@ -9,7 +9,7 @@ import { readPublicServices } from "@/lib/specialists/service-read";
 import { ServiceCardView } from "@/components/specialist/service-card-view";
 import { CARD_ACTION, CARD_HEADING, CARD_PANEL } from "@/lib/company-card-ui";
 import { ADMIN_COLUMN } from "@/lib/admin-ui";
-import { CardIcon } from "@/components/company-card/icons";
+import { LineIcon } from "@/components/icons/line-icon";
 import { SpecialistWriteButton } from "@/components/specialist/write-button";
 import { CallSpecialistButton } from "@/components/orders/call-button";
 import { activeOrderIdForPair } from "@/lib/orders/stats";
@@ -197,14 +197,14 @@ export default async function SpecialistCardPage({
           ) : null}
           {mapHref && (
             <Link href={mapHref} className={CARD_ACTION}>
-              <CardIcon name="pin" />
+              <LineIcon name="pin" />
               {t("specialist.openMap")}
             </Link>
           )}
         </div>
         {viewerId === card.userId && (
           <Link href={`/${locale}/cabinet/specialist`} className={`${CARD_ACTION} mt-2`}>
-            <CardIcon name="user" />
+            <LineIcon name="user" />
             {t("specialist.editMine")}
           </Link>
         )}

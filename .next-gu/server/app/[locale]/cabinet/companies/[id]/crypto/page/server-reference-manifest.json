@@ -1,0 +1,75 @@
+{
+  "node": {
+    "4045cb8f32430a98301b2d7200a845a768ba327599": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/crypto/page": {
+          "moduleId": 953796,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_0",
+      "filename": "src/components/navbar.tsx"
+    },
+    "40c5db805e138e40e0108f08df56bac22df8d77a35": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/crypto/page": {
+          "moduleId": 953796,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_1",
+      "filename": "src/components/navbar.tsx"
+    },
+    "4097fb6931fb472f1fdd5ca833d8d72e7741c8972d": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/crypto/page": {
+          "moduleId": 953796,
+          "async": false
+        }
+      },
+      "exportedName": "setCurrency",
+      "filename": "src/app/actions/currency.ts"
+    },
+    "40a53c3fa3ed157d8a698616c27d7448d8dc0f9513": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/crypto/page": {
+          "moduleId": 953796,
+          "async": false
+        }
+      },
+      "exportedName": "addCryptoAddress",
+      "filename": "src/app/actions/crypto-ledger.ts"
+    },
+    "40e4550b09c9ef5f86b2ec6fd67af179ed9317ec04": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/crypto/page": {
+          "moduleId": 953796,
+          "async": false
+        }
+      },
+      "exportedName": "archiveCryptoAddress",
+      "filename": "src/app/actions/crypto-ledger.ts"
+    },
+    "40756fa4bc37823c21c08b12048fc9f77cf314b68c": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/crypto/page": {
+          "moduleId": 953796,
+          "async": false
+        }
+      },
+      "exportedName": "deleteCryptoOp",
+      "filename": "src/app/actions/crypto-ledger.ts"
+    },
+    "40adfb4b56a6cf7f00ce3072670135938b2a8980aa": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/crypto/page": {
+          "moduleId": 953796,
+          "async": false
+        }
+      },
+      "exportedName": "recordCryptoOp",
+      "filename": "src/app/actions/crypto-ledger.ts"
+    }
+  },
+  "edge": {}
+}

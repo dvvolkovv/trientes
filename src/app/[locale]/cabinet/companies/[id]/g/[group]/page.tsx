@@ -6,6 +6,7 @@ import { getViewerCompanyById, canManageMembers, canSeeSection } from "@/lib/bus
 import type { TeamPermissions } from "@/lib/company-team/permissions";
 import { CabinetTile, TILE_GRID } from "@/components/cabinet/cabinet-tile";
 import { ADMIN_COLUMN } from "@/lib/admin-ui";
+import { LineIcon } from "@/components/icons/line-icon";
 import { groupByKey, visibleTiles, GROUP_ICONS, tileBlocker, type CompanyTileDef } from "@/lib/cabinet/company-nav";
 import { companyNavGate } from "@/lib/cabinet/nav-gate";
 import { isExpertCompany } from "@/lib/products/attestation";
@@ -60,7 +61,7 @@ export default async function CompanyGroupPage({
           <DirArrow back /> {company.displayName}
         </Link>
         <h1 className="mt-2 flex items-center gap-2 text-[26px] font-bold tracking-[-0.03em]">
-          <span>{GROUP_ICONS[group]}</span>
+          <LineIcon name={GROUP_ICONS[group]} className="h-[26px] w-[26px] shrink-0 text-muted-strong" />
           {t(`groups.${group}`)}
         </h1>
         <p className="mt-1 text-sm text-muted">{t(`groupHint.${group}`)}</p>

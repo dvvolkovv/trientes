@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CardIcon, type CardIconName } from "@/components/company-card/icons";
+import { LineIcon, type LineIconName } from "@/components/icons/line-icon";
 
 /**
  * Карточка позиции в том виде, в каком её видит покупатель в каталоге. Один автор
@@ -15,7 +15,7 @@ export type ProductCardViewProps = {
   name: string;
   brand?: string | null;
   photoUrl?: string | null;
-  icon: CardIconName;
+  icon: LineIconName;
   kindLabel: string;
   categoryLabel: string;
   hasVideo?: boolean;
@@ -68,7 +68,7 @@ export function ProductCardView({
           <img src={photoUrl} alt={name} className="h-full w-full min-w-0 object-cover" loading="lazy" />
         ) : (
           // Знак типа позиции вместо эмодзи-коробки: у занятия коробки нет.
-          <CardIcon name={icon} className="h-8 w-8 opacity-40" />
+          <LineIcon name={icon} className="h-8 w-8 opacity-40" />
         )}
       </div>
       <div className="p-3">

@@ -13,6 +13,7 @@ import { HoursEditor } from "@/components/business/hours-editor";
 import { defaultWeek, isEmptyWeek, type WeekHours } from "@/lib/opening-hours";
 import { timezoneForCountry } from "@/lib/timezones";
 
+import { LineIcon } from "@/components/icons/line-icon";
 import { PAYMENT_METHODS } from "@/lib/payment-methods";
 
 type Initial = {
@@ -261,7 +262,7 @@ export function CompanyProfileForm({
                     on ? "border-accent bg-accent/12 text-foreground" : "border-hairline bg-bg-tint text-muted"
                   }`}
                 >
-                  <span aria-hidden>{m.emoji}</span>
+                  <LineIcon name={m.key} className="h-[17px] w-[17px]" />
                   {tCard(`payment.${m.key}`)}
                 </button>
               );

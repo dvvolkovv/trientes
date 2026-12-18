@@ -16,12 +16,19 @@
  */
 import { can, type TeamPermissions } from "@/lib/company-team/permissions";
 
+import type { LineIconName } from "@/lib/ui/line-icons";
+
 export const DASH_CARDS = ["sales", "stock", "tasks", "promos", "customers"] as const;
 export type DashCardKey = (typeof DASH_CARDS)[number];
 
 export type DashCardDef = {
   key: DashCardKey;
-  icon: string;
+  /**
+   * Знак — имя из набора линейных знаков (слайс GU). Карточка сводки отвечает за тот
+   * же смысл, что плитка раздела, поэтому и знак у них один: разные знаки у одного
+   * предмета сбивали бы с толку сильнее, чем повтор.
+   */
+  icon: LineIconName;
   /** Путь внутри `/cabinet/companies/<id>/` — число ведёт туда, где его разбирают. */
   path: string;
   /**
@@ -33,11 +40,11 @@ export type DashCardDef = {
 };
 
 export const DASH_DEFS: DashCardDef[] = [
-  { key: "sales", icon: "🧾", path: "sales", section: "sales" },
-  { key: "stock", icon: "🏬", path: "warehouses", section: "warehouses" },
-  { key: "tasks", icon: "✅", path: "tasks", section: null },
-  { key: "promos", icon: "📣", path: "promos", section: "promos" },
-  { key: "customers", icon: "✉️", path: "inbox", section: "customers" },
+  { key: "sales", icon: "receipt", path: "sales", section: "sales" },
+  { key: "stock", icon: "warehouse", path: "warehouses", section: "warehouses" },
+  { key: "tasks", icon: "check", path: "tasks", section: null },
+  { key: "promos", icon: "megaphone", path: "promos", section: "promos" },
+  { key: "customers", icon: "mail", path: "inbox", section: "customers" },
 ];
 
 export function dashCardVisible(def: DashCardDef, permissions: TeamPermissions): boolean {

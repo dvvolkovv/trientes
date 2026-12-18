@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { CardIcon, type CardIconName } from "@/components/company-card/icons";
+import { LineIcon, type LineIconName } from "@/components/icons/line-icon";
 
 /**
  * Один ящик карточки покупателя (слайс FY).
@@ -22,7 +22,7 @@ export function CardBox({
   children,
 }: {
   id: string;
-  icon: CardIconName;
+  icon: LineIconName;
   title: string;
   /** Что видно, не открывая: «4 занятия на этой неделе», «4,6 ★ · 12 отзывов». */
   note?: ReactNode;
@@ -37,12 +37,12 @@ export function CardBox({
       className="group border-b border-hairline scroll-mt-16 open:bg-card"
     >
       <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 [&::-webkit-details-marker]:hidden">
-        <CardIcon name={icon} className="h-5 w-5 shrink-0 text-muted group-open:text-accent" />
+        <LineIcon name={icon} className="h-5 w-5 shrink-0 text-muted group-open:text-accent" />
         <span className="min-w-0 flex-1">
           <b className="block text-[15px] font-semibold leading-tight">{title}</b>
           {note ? <i className="mt-0.5 block text-[12.5px] not-italic text-muted">{note}</i> : null}
         </span>
-        <CardIcon
+        <LineIcon
           name="chevron"
           className="h-4 w-4 shrink-0 text-muted transition-transform group-open:rotate-90 rtl:-scale-x-100 rtl:group-open:-rotate-90"
         />

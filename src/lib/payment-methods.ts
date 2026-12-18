@@ -8,10 +8,15 @@
  * их читает фид и по ним ищут.
  */
 
+/**
+ * Ключ способа — он же имя линейного знака (`src/lib/ui/line-icons.ts`, слайс GU).
+ * Прежде рядом лежал эмодзи, и выходило, что карточка рисует способ линией, а формы
+ * кабинета — наклейкой: одна вещь двумя видами (болезнь BQ).
+ */
 export const PAYMENT_METHODS = [
-  { key: "cash", emoji: "💵" },
-  { key: "card", emoji: "💳" },
-  { key: "transfer", emoji: "🏦" },
+  { key: "cash" },
+  { key: "card" },
+  { key: "transfer" },
 ] as const;
 
 export type PaymentMethodKey = (typeof PAYMENT_METHODS)[number]["key"];

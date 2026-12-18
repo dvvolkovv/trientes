@@ -9,6 +9,7 @@ import { addStaticMapAttribution, MAPLIBRE_ATTRIBUTION_OPTIONS } from "@/lib/map
 import { tryCreateMap } from "@/lib/maplibre-map";
 import { basemapStyle } from "@/lib/basemap";
 import type { PickerCoin } from "@/components/business/coin-picker";
+import { LineIcon } from "@/components/icons/line-icon";
 import { PAYMENT_METHODS } from "@/lib/payment-methods";
 import { placeQueryOrder } from "@/lib/geocode-place";
 import { hasCyrillic } from "@/lib/translit";
@@ -399,7 +400,7 @@ export function AdPlaceField({
                   on ? "border-accent bg-accent/12 text-foreground" : "border-hairline bg-card text-muted"
                 }`}
               >
-                <span aria-hidden className="me-1.5">{m.emoji}</span>
+                <LineIcon name={m.key} className="me-1.5 inline-block h-[17px] w-[17px] align-[-3px]" />
                 {t(`payment.${m.key}`)}
               </button>
             );

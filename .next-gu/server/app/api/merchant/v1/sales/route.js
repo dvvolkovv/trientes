@@ -1,0 +1,11 @@
+var R=require("../../../../../chunks/[turbopack]_runtime.js")("server/app/api/merchant/v1/sales/route.js")
+R.c("server/chunks/src_lib_reports_read_ts_0mvryier7-xa_._.js")
+R.c("server/chunks/_1mbmy9c7astio._.js")
+R.c("server/chunks/src_lib_merchant-api_auth_ts_1x2v601y4i0q1._.js")
+R.c("server/chunks/[root-of-the-server]__15bjnu5yieigz._.js")
+R.c("server/chunks/node_modules_1hunxfcmrt1sz._.js")
+R.c("server/chunks/node_modules_0sbylgim70yjt._.js")
+R.c("server/chunks/[root-of-the-server]__0--6o4yuqpuzl._.js")
+R.c("server/chunks/_next-internal_server_app_api_merchant_v1_sales_route_actions_0o0gzs1bvu3r4.js")
+R.m(989060)
+module.exports=R.m(989060).exports

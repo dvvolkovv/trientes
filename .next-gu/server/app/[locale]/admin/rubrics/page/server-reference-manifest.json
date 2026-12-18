@@ -1,0 +1,85 @@
+{
+  "node": {
+    "4045cb8f32430a98301b2d7200a845a768ba327599": {
+      "workers": {
+        "app/[locale]/admin/rubrics/page": {
+          "moduleId": 729094,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_0",
+      "filename": "src/components/navbar.tsx"
+    },
+    "40c5db805e138e40e0108f08df56bac22df8d77a35": {
+      "workers": {
+        "app/[locale]/admin/rubrics/page": {
+          "moduleId": 729094,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_1",
+      "filename": "src/components/navbar.tsx"
+    },
+    "4097fb6931fb472f1fdd5ca833d8d72e7741c8972d": {
+      "workers": {
+        "app/[locale]/admin/rubrics/page": {
+          "moduleId": 729094,
+          "async": false
+        }
+      },
+      "exportedName": "setCurrency",
+      "filename": "src/app/actions/currency.ts"
+    },
+    "4092a84637d7d689fccfe6851fdddedad3a97443d1": {
+      "workers": {
+        "app/[locale]/admin/rubrics/page": {
+          "moduleId": 729094,
+          "async": false
+        }
+      },
+      "exportedName": "archiveRubric",
+      "filename": "src/app/actions/rubrics.ts"
+    },
+    "402d765051985909841214b3a133a4a1aac86355cc": {
+      "workers": {
+        "app/[locale]/admin/rubrics/page": {
+          "moduleId": 729094,
+          "async": false
+        }
+      },
+      "exportedName": "createRubric",
+      "filename": "src/app/actions/rubrics.ts"
+    },
+    "601d6ccc9777ab4136fb41ca762c23209c631cd767": {
+      "workers": {
+        "app/[locale]/admin/rubrics/page": {
+          "moduleId": 729094,
+          "async": false
+        }
+      },
+      "exportedName": "moveRubric",
+      "filename": "src/app/actions/rubrics.ts"
+    },
+    "40584bb2bbfccaa3368ba0475fde51def008657817": {
+      "workers": {
+        "app/[locale]/admin/rubrics/page": {
+          "moduleId": 729094,
+          "async": false
+        }
+      },
+      "exportedName": "restoreRubric",
+      "filename": "src/app/actions/rubrics.ts"
+    },
+    "60ce276ae67d8f23884eae55969b60ed955de34317": {
+      "workers": {
+        "app/[locale]/admin/rubrics/page": {
+          "moduleId": 729094,
+          "async": false
+        }
+      },
+      "exportedName": "updateRubric",
+      "filename": "src/app/actions/rubrics.ts"
+    }
+  },
+  "edge": {}
+}

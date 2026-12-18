@@ -94,3 +94,85 @@ describe("messages parity", () => {
     });
   }
 });
+
+/**
+ * Английский текст, доживший до неанглийской локали.
+ *
+ * Прежняя граница меряла долю строк, дословно равных английским, — и пропускала
+ * ровно то, что видит человек: одну непереведённую фразу среди десяти тысяч
+ * переведённых. Хуже того, правка английского оригинала делала такую строку
+ * невидимой и для доли: `cryptoMap.dataNote` лежала по-английски в восьми
+ * языках и не считалась совпадением, потому что сам английский с тех пор
+ * дописали (находка BQ: идемпотентный прогон переводов изменённую строку не
+ * освежает).
+ *
+ * Опознаём по служебным словам английского — артиклям, предлогам и
+ * местоимениям: ими полна любая английская фраза и не полна ни одна чужая.
+ * Набор отобран по живым файлам: `not` выброшено (по-турецки это «заметка»),
+ * `was`/`will` тоже (по-немецки это «что» и «хочет»). Плейсхолдеры снимаются до
+ * поиска — иначе `{was}` и `{when}` ловили бы каждую локаль разом.
+ */
+const ENGLISH_STOP_WORDS = new Set([
+  "the", "and", "from", "with", "your", "this", "that", "have", "been", "only",
+  "what", "which", "their", "they", "who", "each", "into", "about", "after",
+  "before", "between", "during", "there", "these", "those", "than", "does",
+  "done", "we", "our",
+]);
+
+function englishStopWords(s: string): string[] {
+  const tokens = s.replace(/\{[^}]*\}/g, " ").toLowerCase().match(/[a-z]{2,}/g) ?? [];
+  return [...new Set(tokens.filter((w) => ENGLISH_STOP_WORDS.has(w)))];
+}
+
+/**
+ * Имена собственные и единицы, которые латиницей законны в любом языке. Список
+ * закрытый и короткий нарочно: он и есть ответ на вопрос «что мы не переводим»
+ * (решение AU — названия магазинов приложений, сетей и аббревиатуры). Слово, в
+ * нём не названное, в локали с иной письменностью означает непереведённую
+ * строку либо чужой язык, положенный прогоном не в тот файл.
+ */
+const LATIN_ALLOWED = new Set([
+  "Bitcoin", "CoinGecko", "coingecko", "Cosmos", "Discord", "GitHub",
+  "Lightning", "Nominatim", "OpenStreetMap", "Reddit", "Shopify", "Substrate",
+  "Telegram", "Trientes", "Twitter", "WhatsApp", "WooCommerce", "YouTube",
+  "fl", "oz", "gal",
+]);
+
+/** Письменность локали: строка без единого её знака и со словами латиницей — брак. */
+const OWN_SCRIPT: Record<string, RegExp> = {
+  ru: /[Ѐ-ӿ]/,
+  ar: /[؀-ۿ]/,
+  ja: /[぀-ヿ一-鿿]/,
+  ko: /[가-힯]/,
+  "zh-CN": /[一-鿿]/,
+};
+
+describe("messages: английский текст в чужом файле", () => {
+  for (const locale of SUPPORTED_LOCALES) {
+    if (locale === DEFAULT_LOCALE) continue;
+    const file = path.join(process.cwd(), "messages", `${locale}.json`);
+    if (!existsSync(file)) continue;
+    const rows = load(locale);
+
+    it(`${locale}: ни одной английской фразы`, () => {
+      const bad = rows
+        .filter(([, value]) => englishStopWords(value).length >= 2)
+        .map(([key, value]) => `${key} = ${JSON.stringify(value.slice(0, 80))}`);
+      expect(bad).toEqual([]);
+    });
+
+    const script = OWN_SCRIPT[locale];
+    if (!script) continue;
+
+    it(`${locale}: ни одного слова латиницей вне списка имён`, () => {
+      const bad: string[] = [];
+      for (const [key, value] of rows) {
+        if (script.test(value)) continue;
+        const words = (value.replace(/\{[^}]*\}/g, " ").match(/[A-Za-z][A-Za-zÀ-ɏ]{2,}/g) ?? [])
+          .filter((w) => w !== w.toUpperCase() && !LATIN_ALLOWED.has(w));
+        if (words.length) bad.push(`${key} = ${JSON.stringify(value.slice(0, 80))} → ${words.join(", ")}`);
+      }
+      expect(bad).toEqual([]);
+    });
+  }
+});

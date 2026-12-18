@@ -1,0 +1,3 @@
+{
+  "/api/media-quarantine/[claimId]/route": "app/api/media-quarantine/[claimId]/route.js"
+}

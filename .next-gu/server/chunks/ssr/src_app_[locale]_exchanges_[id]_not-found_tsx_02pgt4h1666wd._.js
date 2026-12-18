@@ -1,0 +1,3 @@
+module.exports=[947586,a=>{"use strict";var b=a.i(907997),c=a.i(897584),d=a.i(332776),e=a.i(395936);async function f(){let a=await (0,c.f)(),f=await (0,d.f)({locale:a,namespace:"exchangeCard.notFound"});return(0,b.jsxs)("main",{className:"max-w-2xl mx-auto px-5 py-16 text-center",children:[(0,b.jsx)("h1",{className:"text-[24px] font-semibold mb-4",children:f("title")}),(0,b.jsx)(e.default,{href:`/${a}/exchanges`,className:"text-accent hover:underline",children:f("back")})]})}a.s(["default",0,f])},165591,function(a){a.n(a.i(947586))}];
+
+//# sourceMappingURL=src_app_%5Blocale%5D_exchanges_%5Bid%5D_not-found_tsx_02pgt4h1666wd._.js.map

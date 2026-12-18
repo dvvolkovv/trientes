@@ -1,0 +1,55 @@
+{
+  "node": {
+    "4045cb8f32430a98301b2d7200a845a768ba327599": {
+      "workers": {
+        "app/[locale]/request/page": {
+          "moduleId": 390749,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_0",
+      "filename": "src/components/navbar.tsx"
+    },
+    "40c5db805e138e40e0108f08df56bac22df8d77a35": {
+      "workers": {
+        "app/[locale]/request/page": {
+          "moduleId": 390749,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_1",
+      "filename": "src/components/navbar.tsx"
+    },
+    "4097fb6931fb472f1fdd5ca833d8d72e7741c8972d": {
+      "workers": {
+        "app/[locale]/request/page": {
+          "moduleId": 390749,
+          "async": false
+        }
+      },
+      "exportedName": "setCurrency",
+      "filename": "src/app/actions/currency.ts"
+    },
+    "405e7da0af4f599c0e77e1e1710da0d272b7b7cdba": {
+      "workers": {
+        "app/[locale]/request/page": {
+          "moduleId": 390749,
+          "async": false
+        }
+      },
+      "exportedName": "createCoinCard",
+      "filename": "src/app/actions/coin-card.ts"
+    },
+    "4061372bfc106b0d6755f94de2cf38ba435f3c1067": {
+      "workers": {
+        "app/[locale]/request/page": {
+          "moduleId": 390749,
+          "async": false
+        }
+      },
+      "exportedName": "saveCoinCardSection",
+      "filename": "src/app/actions/coin-card.ts"
+    }
+  },
+  "edge": {}
+}

@@ -10,7 +10,7 @@ import { logoBoxClass, logoImageClass } from "@/lib/company-logo";
 import { merchantCategory } from "@/lib/merchant-categories";
 import { industry as industryOf } from "@/lib/industries";
 import { paymentMethod } from "@/lib/payment-methods";
-import { CardIcon, type CardIconName } from "@/components/company-card/icons";
+import { LineIcon, type LineIconName } from "@/components/icons/line-icon";
 import { HoursCalendarButton, ShareIconButton, ShareRow } from "@/components/company-card/share-actions";
 import type { CardHours, CardPoint, CompanyCardView } from "@/lib/company-card/view";
 import type { AcceptedCoin } from "@/lib/crypto-map";
@@ -113,7 +113,7 @@ export function CardPayWays({
   const t = useTranslations("companyCard");
   const [open, setOpen] = useState(false);
   const hasList = coins.length > 0;
-  const ways: { key: string; icon: CardIconName; label: string; note?: string }[] = [];
+  const ways: { key: string; icon: LineIconName; label: string; note?: string }[] = [];
   if (acceptsCrypto) {
     ways.push({
       key: "crypto",
@@ -125,7 +125,7 @@ export function CardPayWays({
   for (const key of payments) {
     const m = paymentMethod(key);
     if (!m) continue;
-    ways.push({ key: m.key, icon: m.key as CardIconName, label: t(`payment.${m.key}`) });
+    ways.push({ key: m.key, icon: m.key as LineIconName, label: t(`payment.${m.key}`) });
   }
   if (ways.length === 0) return null;
   const tile =
@@ -145,7 +145,7 @@ export function CardPayWays({
               data-testid="pay-way-crypto"
               className={`${tile} transition-colors hover:border-accent/60 ${open ? "border-accent" : ""}`}
             >
-              <CardIcon name={w.icon} className="h-[22px] w-[22px] text-muted-strong" />
+              <LineIcon name={w.icon} className="h-[22px] w-[22px] text-muted-strong" />
               {w.label}
               {w.note ? (
                 <span className="text-[11px] font-medium text-muted">
@@ -155,7 +155,7 @@ export function CardPayWays({
             </button>
           ) : (
             <div key={w.key} className={tile} data-testid={w.key === "crypto" ? "pay-way-crypto" : undefined}>
-              <CardIcon name={w.icon} className="h-[22px] w-[22px] text-muted-strong" />
+              <LineIcon name={w.icon} className="h-[22px] w-[22px] text-muted-strong" />
               {w.label}
             </div>
           ),
@@ -430,7 +430,7 @@ export function CardPointBanner({
         </div>
         {point.mappable ? (
           <span className="flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-white px-3 text-[12px] font-bold text-black">
-            <CardIcon name="pin" className="h-[15px] w-[15px]" />
+            <LineIcon name="pin" className="h-[15px] w-[15px]" />
             {t("openOnMap")}
           </span>
         ) : null}

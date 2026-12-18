@@ -1,0 +1,105 @@
+{
+  "node": {
+    "4045cb8f32430a98301b2d7200a845a768ba327599": {
+      "workers": {
+        "app/[locale]/admin/companies/[id]/page": {
+          "moduleId": 176976,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_0",
+      "filename": "src/components/navbar.tsx"
+    },
+    "40c5db805e138e40e0108f08df56bac22df8d77a35": {
+      "workers": {
+        "app/[locale]/admin/companies/[id]/page": {
+          "moduleId": 176976,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_1",
+      "filename": "src/components/navbar.tsx"
+    },
+    "4097fb6931fb472f1fdd5ca833d8d72e7741c8972d": {
+      "workers": {
+        "app/[locale]/admin/companies/[id]/page": {
+          "moduleId": 176976,
+          "async": false
+        }
+      },
+      "exportedName": "setCurrency",
+      "filename": "src/app/actions/currency.ts"
+    },
+    "40bab5ba0b1550224a80ea650756355d6d21d1621e": {
+      "workers": {
+        "app/[locale]/admin/companies/[id]/page": {
+          "moduleId": 176976,
+          "async": false
+        }
+      },
+      "exportedName": "messageCompany",
+      "filename": "src/app/actions/company-supervision.ts"
+    },
+    "40b02d53399f3d2d66a7a9af78311b2229f8b51a50": {
+      "workers": {
+        "app/[locale]/admin/companies/[id]/page": {
+          "moduleId": 176976,
+          "async": false
+        }
+      },
+      "exportedName": "passReview",
+      "filename": "src/app/actions/company-supervision.ts"
+    },
+    "40d9169454eea4c62c0815366e88485d4c999351c3": {
+      "workers": {
+        "app/[locale]/admin/companies/[id]/page": {
+          "moduleId": 176976,
+          "async": false
+        }
+      },
+      "exportedName": "restoreCompanyListing",
+      "filename": "src/app/actions/company-supervision.ts"
+    },
+    "401d44a2df73b856e84e94ed403a8ff6eed7cfec2f": {
+      "workers": {
+        "app/[locale]/admin/companies/[id]/page": {
+          "moduleId": 176976,
+          "async": false
+        }
+      },
+      "exportedName": "suspendCompany",
+      "filename": "src/app/actions/company-supervision.ts"
+    },
+    "405d53a01ef3aa6927156e2389b98a28d8e14c2da1": {
+      "workers": {
+        "app/[locale]/admin/companies/[id]/page": {
+          "moduleId": 176976,
+          "async": false
+        }
+      },
+      "exportedName": "warnCompany",
+      "filename": "src/app/actions/company-supervision.ts"
+    },
+    "40be6095124da02726ecb566f720873aff02cf7104": {
+      "workers": {
+        "app/[locale]/admin/companies/[id]/page": {
+          "moduleId": 176976,
+          "async": false
+        }
+      },
+      "exportedName": "grantCompanyExpert",
+      "filename": "src/app/actions/admin-expert.ts"
+    },
+    "40e84cd3edbebdd18d34ae2907dc72b3f79495c828": {
+      "workers": {
+        "app/[locale]/admin/companies/[id]/page": {
+          "moduleId": 176976,
+          "async": false
+        }
+      },
+      "exportedName": "revokeCompanyExpert",
+      "filename": "src/app/actions/admin-expert.ts"
+    }
+  },
+  "edge": {}
+}

@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { callSpecialist } from "@/app/actions/service-orders";
 import { ORDER_DETAILS_CHARS, ORDER_TITLE_CHARS, ORDER_ADDRESS_CHARS } from "@/lib/orders/rules";
 import { CARD_ACTION, CARD_ACTION_PRIMARY } from "@/lib/company-card-ui";
-import { CardIcon } from "@/components/company-card/icons";
+import { LineIcon } from "@/components/icons/line-icon";
 
 const FIELD =
   "w-full rounded-[14px] border border-hairline bg-bg-tint px-3 py-2 text-base";
@@ -49,7 +49,7 @@ export function CallSpecialistButton({
     const next = encodeURIComponent(`/${locale}/pro/${username}`);
     return (
       <Link href={`/${locale}/login?next=${next}`} className={CARD_ACTION_PRIMARY}>
-        <CardIcon name="user" />
+        <LineIcon name="user" />
         {t("signIn")}
       </Link>
     );
@@ -58,7 +58,7 @@ export function CallSpecialistButton({
   if (activeOrderId) {
     return (
       <Link href={`/${locale}/cabinet/orders/${activeOrderId}`} className={CARD_ACTION_PRIMARY}>
-        <CardIcon name="list" />
+        <LineIcon name="list" />
         {t("openOrder")}
       </Link>
     );
@@ -67,7 +67,7 @@ export function CallSpecialistButton({
   if (!open) {
     return (
       <button type="button" onClick={() => setOpen(true)} className={CARD_ACTION_PRIMARY}>
-        <CardIcon name="wrench" />
+        <LineIcon name="wrench" />
         {t("open")}
       </button>
     );

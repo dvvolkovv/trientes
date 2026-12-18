@@ -1,0 +1,45 @@
+{
+  "node": {
+    "4045cb8f32430a98301b2d7200a845a768ba327599": {
+      "workers": {
+        "app/[locale]/cabinet/passes/page": {
+          "moduleId": 786024,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_0",
+      "filename": "src/components/navbar.tsx"
+    },
+    "40c5db805e138e40e0108f08df56bac22df8d77a35": {
+      "workers": {
+        "app/[locale]/cabinet/passes/page": {
+          "moduleId": 786024,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_1",
+      "filename": "src/components/navbar.tsx"
+    },
+    "4097fb6931fb472f1fdd5ca833d8d72e7741c8972d": {
+      "workers": {
+        "app/[locale]/cabinet/passes/page": {
+          "moduleId": 786024,
+          "async": false
+        }
+      },
+      "exportedName": "setCurrency",
+      "filename": "src/app/actions/currency.ts"
+    },
+    "40e2f8d8af331d206b75fb13b780370581adfd49a2": {
+      "workers": {
+        "app/[locale]/cabinet/passes/page": {
+          "moduleId": 786024,
+          "async": false
+        }
+      },
+      "exportedName": "activatePass",
+      "filename": "src/app/actions/passes.ts"
+    }
+  },
+  "edge": {}
+}

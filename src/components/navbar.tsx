@@ -9,7 +9,7 @@ import { GlobalSearch } from "./global-search";
 import { getCurrency } from "@/lib/get-currency";
 import { dexHref } from "@/lib/dex-link";
 import { isStaffRole, type ViewerRole } from "@/lib/authz/policy";
-import { CardIcon } from "./company-card/icons";
+import { LineIcon } from "@/components/icons/line-icon";
 
 export async function Navbar() {
   const session = await auth();
@@ -312,7 +312,7 @@ export async function Navbar() {
               href={cabinetHref}
               className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-hairline bg-card-alt px-3 text-[13px] font-medium"
             >
-              <CardIcon name="user" className="h-4 w-4" />
+              <LineIcon name="user" className="h-4 w-4" />
               <span className="max-[359px]:hidden">{cabinetLabel}</span>
             </Link>
           ) : (

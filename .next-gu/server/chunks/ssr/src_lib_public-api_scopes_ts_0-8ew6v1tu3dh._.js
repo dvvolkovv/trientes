@@ -1,0 +1,3 @@
+module.exports=[937434,263987,a=>{"use strict";let b=["sales:read","events:read","catalogue:read","offers:write","stock:write"];a.s(["O",0,b,"e",0,function(a){if(!Array.isArray(a))return[];let c=new Set;for(let b of a)"string"==typeof b&&c.add(b.trim());return b.filter(a=>c.has(a))},"s",0,function(a){return a.length>0}],937434);var c=a.i(666680);a.s(["z",0,600,"u",0,5,"A",0,3,"L",0,function(a){return a.slice(0,8)},"g",0,function(){return`tri_${(0,c.randomBytes)(24).toString("base64url")}`},"n",0,function(a){return(0,c.createHash)("sha256").update(a).digest("hex")},"h",0,function(a){let b=a.trim();return!(b.length<2)&&!(b.length>60)&&!/[\u0000-\u001f\u007f]/.test(b)}],263987)}];
+
+//# sourceMappingURL=src_lib_public-api_scopes_ts_0-8ew6v1tu3dh._.js.map

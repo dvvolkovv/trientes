@@ -1599,7 +1599,7 @@
     "transfers": "乗換: {count}回",
     "transitDirect": "乗換なし",
     "noTransit": "ここでは公共交通の経路がありません",
-    "dataNote": "Places from OpenStreetMap contributors (crypto-payment tags); routing by OSRM; geocoding by Nominatim. Coverage is community-sourced and skewed toward Bitcoin/Lightning.",
+    "dataNote": "OpenStreetMap の貢献者による場所情報（暗号支払いタグ）；経路検索は OSRM（徒歩/車）および Transitous（公共交通機関）；ジオコーディングは Nominatim による。カバレッジはコミュニティ主導であり、Bitcoin/Lightning に偏っています",
     "watchVideo": "追加",
     "streetview": "周辺",
     "streetviewTitle": "この地点の周辺",
@@ -7014,7 +7014,7 @@
       "hint": "パッケージ用のQRコード: パスポート用が1つ、各ロットに1つ — 購入者がパッケージをスキャンすると、自分のロットがリコールされたかどうかが分かります。",
       "open": "ラベルを開く"
     },
-    "sizeChartHint": "衣類と靴について: 自分のサイズがUS、EU、UK、JP、CNの表記とどう対応するかを記入してください。購入者は入力に応じてこの表をそのまま表示して見ます — 当社はブランド間でサイズ換算を行いません。",
+    "sizeChartHint": "衣類と靴について：自社のサイズが US・EU・UK・JP・CN の各サイズとどのように対応しているかを入力してください。購入者は、あなたが入力したとおりの表を閲覧します — 異なるブランド間のサイズ変換は当社では行いません",
     "sizeMeasurePlaceholder": "胸囲、足の長さ…",
     "sizeLabel": "ラベル表記",
     "sizeMeasureCm": "計測値（cm）",
@@ -11615,7 +11615,7 @@
       "title": "書き込み — キーで",
       "body": "書き込み権限は2つ: 価格用のoffers:writeと残高用のstock:write。すべての書き込みは管理画面が使うのと同じ関数を通るため、同じガードが適用される: メーカーの販売許可、国フィルタ、ライセンス要件、進行中の製品リコール、そしてコースはコース所有者だけが販売できるという規則。",
       "partial": "書き込みは部分的: 指定しなかったものは変わらない。オファーにはさらに二十あまりのフィールド — class、pass、course、warranty、country terms — があり、行全体を置き換えると、あなたのシステムが知らない情報が黙って消えてしまう。未知のフィールドは無視されず、名前を挙げて拒否される。",
-      "idempotency": "PUTの繰り返しは本質的に無害だが、入庫の繰り返しはそうではない。movement用のあなた自身のキーであるexternal_idを渡すと、同じ入出庫を棚に二重に載せる代わりに、duplicate: true が付いたまったく同じ入出庫を返す。",
+      "idempotency": "PUT の繰り返しは本質的に無害ですが、入庫処理の繰り返しはそうではありません。movement を一意に識別するあなた側のキー external_id を渡すと、同じリクエストを繰り返しても在庫を二重で棚に上げる代わりに、同じ movement を duplicate: true を付けて返します。",
       "kinds": "受け付ける入出庫: RECEIPT、ISSUE、ADJUST（修正にはメモが必要）。運送業者を伴う振替は受け付けず、その旨を返す: それは各段階に責任者がいる三段階を要し、最初だけしかできない扉では、品物は永久に運送業者の手元に残ってしまう。",
       "limits": "人と同じ上限: 1社あたり1日500件、同じカウンターで数える。人が回避できない制限をキーが回避することはない。",
       "passport": "パスポートそのものはAPI経由では書き込まれない: それをクラウドに公開する同意は人が署名し、公開済みブロックの編集は承認プロセスを通る。ブロックチェーンに何かが署名されることもない — このプロジェクトはトランザクションを送信したことがない。"

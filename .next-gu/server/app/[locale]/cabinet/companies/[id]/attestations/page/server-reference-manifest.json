@@ -1,0 +1,65 @@
+{
+  "node": {
+    "4045cb8f32430a98301b2d7200a845a768ba327599": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/attestations/page": {
+          "moduleId": 695085,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_0",
+      "filename": "src/components/navbar.tsx"
+    },
+    "40c5db805e138e40e0108f08df56bac22df8d77a35": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/attestations/page": {
+          "moduleId": 695085,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_1",
+      "filename": "src/components/navbar.tsx"
+    },
+    "4097fb6931fb472f1fdd5ca833d8d72e7741c8972d": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/attestations/page": {
+          "moduleId": 695085,
+          "async": false
+        }
+      },
+      "exportedName": "setCurrency",
+      "filename": "src/app/actions/currency.ts"
+    },
+    "4046c48d5f7fd5ecae45f2658219fce43a6e6503d8": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/attestations/page": {
+          "moduleId": 695085,
+          "async": false
+        }
+      },
+      "exportedName": "declineAttestation",
+      "filename": "src/app/actions/attestations.ts"
+    },
+    "4038e07e7cd33347782f203f42e4e3e6febaaa8a96": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/attestations/page": {
+          "moduleId": 695085,
+          "async": false
+        }
+      },
+      "exportedName": "issueAttestation",
+      "filename": "src/app/actions/attestations.ts"
+    },
+    "40d4e5a536bbee3505bf6ee0cfca1eed1c255558f8": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/attestations/page": {
+          "moduleId": 695085,
+          "async": false
+        }
+      },
+      "exportedName": "revokeAttestation",
+      "filename": "src/app/actions/attestations.ts"
+    }
+  },
+  "edge": {}
+}

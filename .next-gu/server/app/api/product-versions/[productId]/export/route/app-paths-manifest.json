@@ -1,0 +1,3 @@
+{
+  "/api/product-versions/[productId]/export/route": "app/api/product-versions/[productId]/export/route.js"
+}

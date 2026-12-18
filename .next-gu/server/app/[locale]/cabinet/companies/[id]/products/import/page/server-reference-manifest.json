@@ -1,0 +1,75 @@
+{
+  "node": {
+    "4045cb8f32430a98301b2d7200a845a768ba327599": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/products/import/page": {
+          "moduleId": 134138,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_0",
+      "filename": "src/components/navbar.tsx"
+    },
+    "40c5db805e138e40e0108f08df56bac22df8d77a35": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/products/import/page": {
+          "moduleId": 134138,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_1",
+      "filename": "src/components/navbar.tsx"
+    },
+    "4097fb6931fb472f1fdd5ca833d8d72e7741c8972d": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/products/import/page": {
+          "moduleId": 134138,
+          "async": false
+        }
+      },
+      "exportedName": "setCurrency",
+      "filename": "src/app/actions/currency.ts"
+    },
+    "70ab79da0d305a6b62d7fe2d640bfb2e1545f7b789": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/products/import/page": {
+          "moduleId": 134138,
+          "async": false
+        }
+      },
+      "exportedName": "applyProductImport",
+      "filename": "src/app/actions/product-import.ts"
+    },
+    "6046baf8e40c4d9421eb2bb16f1b3e3125b7fb0dfb": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/products/import/page": {
+          "moduleId": 134138,
+          "async": false
+        }
+      },
+      "exportedName": "cancelProductImport",
+      "filename": "src/app/actions/product-import.ts"
+    },
+    "7816fe449c6b6fc1d5932e610b860f2f2e94811097": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/products/import/page": {
+          "moduleId": 134138,
+          "async": false
+        }
+      },
+      "exportedName": "setImportRowDecision",
+      "filename": "src/app/actions/product-import.ts"
+    },
+    "70cedbbef9532810e904d7fddb4db6f16d2a7c41c0": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/products/import/page": {
+          "moduleId": 134138,
+          "async": false
+        }
+      },
+      "exportedName": "uploadProductImport",
+      "filename": "src/app/actions/product-import.ts"
+    }
+  },
+  "edge": {}
+}

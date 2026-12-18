@@ -1,0 +1,55 @@
+{
+  "node": {
+    "4045cb8f32430a98301b2d7200a845a768ba327599": {
+      "workers": {
+        "app/[locale]/cabinet/companies/page": {
+          "moduleId": 82050,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_0",
+      "filename": "src/components/navbar.tsx"
+    },
+    "40c5db805e138e40e0108f08df56bac22df8d77a35": {
+      "workers": {
+        "app/[locale]/cabinet/companies/page": {
+          "moduleId": 82050,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_1",
+      "filename": "src/components/navbar.tsx"
+    },
+    "4097fb6931fb472f1fdd5ca833d8d72e7741c8972d": {
+      "workers": {
+        "app/[locale]/cabinet/companies/page": {
+          "moduleId": 82050,
+          "async": false
+        }
+      },
+      "exportedName": "setCurrency",
+      "filename": "src/app/actions/currency.ts"
+    },
+    "40d80cc152c36d93861de38a9587ddcc89d8f9dbb0": {
+      "workers": {
+        "app/[locale]/cabinet/companies/page": {
+          "moduleId": 82050,
+          "async": false
+        }
+      },
+      "exportedName": "acceptCompanyInvite",
+      "filename": "src/app/actions/company-membership.ts"
+    },
+    "4070f69bbfad889f5069255bfdbf2af348098ce748": {
+      "workers": {
+        "app/[locale]/cabinet/companies/page": {
+          "moduleId": 82050,
+          "async": false
+        }
+      },
+      "exportedName": "declineCompanyInvite",
+      "filename": "src/app/actions/company-membership.ts"
+    }
+  },
+  "edge": {}
+}

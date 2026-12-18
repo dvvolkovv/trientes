@@ -1,0 +1,95 @@
+{
+  "node": {
+    "4045cb8f32430a98301b2d7200a845a768ba327599": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/automation/page": {
+          "moduleId": 891300,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_0",
+      "filename": "src/components/navbar.tsx"
+    },
+    "40c5db805e138e40e0108f08df56bac22df8d77a35": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/automation/page": {
+          "moduleId": 891300,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_1",
+      "filename": "src/components/navbar.tsx"
+    },
+    "4097fb6931fb472f1fdd5ca833d8d72e7741c8972d": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/automation/page": {
+          "moduleId": 891300,
+          "async": false
+        }
+      },
+      "exportedName": "setCurrency",
+      "filename": "src/app/actions/currency.ts"
+    },
+    "6094d49fb61812a6003b2a34eca89a0842a211b425": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/automation/page": {
+          "moduleId": 891300,
+          "async": false
+        }
+      },
+      "exportedName": "deleteRule",
+      "filename": "src/app/actions/automation.ts"
+    },
+    "70dc2a0b890074656088ef66bf48fc57d0a98e5f57": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/automation/page": {
+          "moduleId": 891300,
+          "async": false
+        }
+      },
+      "exportedName": "saveRule",
+      "filename": "src/app/actions/automation.ts"
+    },
+    "70dd713d31510cd1c8d906c833bdd3277887298042": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/automation/page": {
+          "moduleId": 891300,
+          "async": false
+        }
+      },
+      "exportedName": "setRuleEnabled",
+      "filename": "src/app/actions/automation.ts"
+    },
+    "6021348444ce29d228b7ec07b3c55db489c980d030": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/automation/page": {
+          "moduleId": 891300,
+          "async": false
+        }
+      },
+      "exportedName": "createWebhook",
+      "filename": "src/app/actions/automation.ts"
+    },
+    "60cf155dac73890d53feb3384b9843256b492eebbb": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/automation/page": {
+          "moduleId": 891300,
+          "async": false
+        }
+      },
+      "exportedName": "deleteWebhook",
+      "filename": "src/app/actions/automation.ts"
+    },
+    "70a9ac2cfb82b040553eb2e2e4e6ec35739ea2d983": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/automation/page": {
+          "moduleId": 891300,
+          "async": false
+        }
+      },
+      "exportedName": "setWebhookEnabled",
+      "filename": "src/app/actions/automation.ts"
+    }
+  },
+  "edge": {}
+}

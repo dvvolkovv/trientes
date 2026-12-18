@@ -1,0 +1,32 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /cabinet
+Disallow: /business/fintech
+Disallow: /login
+Disallow: /register
+
+User-Agent: KeenableBot
+Disallow: /
+
+User-Agent: Amazonbot
+Disallow: /
+
+User-Agent: SemrushBot
+Disallow: /
+
+User-Agent: MJ12bot
+Disallow: /
+
+User-Agent: DotBot
+Disallow: /
+
+User-Agent: AhrefsBot
+Disallow: /
+
+User-Agent: Bytespider
+Disallow: /
+
+Host: https://trientes.org
+Sitemap: https://trientes.org/sitemap.xml

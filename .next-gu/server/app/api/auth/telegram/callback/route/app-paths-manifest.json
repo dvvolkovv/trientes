@@ -1,0 +1,3 @@
+{
+  "/api/auth/telegram/callback/route": "app/api/auth/telegram/callback/route.js"
+}

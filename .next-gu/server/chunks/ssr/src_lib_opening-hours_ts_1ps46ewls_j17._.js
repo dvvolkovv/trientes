@@ -1,0 +1,3 @@
+module.exports=[687,a=>{"use strict";let b=["mon","tue","wed","thu","fri","sat","sun"];a.s(["E",0,2,"L",0,b,"F",0,function(){let a={};for(let c of b)a[c]="sat"===c||"sun"===c?{kind:"closed"}:{kind:"open",spans:[["09:00","18:00"]]};return a},"u",0,function(a){return!a||!b.some(b=>{let c=a[b];return c?.kind==="allday"||c?.kind==="open"&&c.spans.length>0})}])}];
+
+//# sourceMappingURL=src_lib_opening-hours_ts_1ps46ewls_j17._.js.map

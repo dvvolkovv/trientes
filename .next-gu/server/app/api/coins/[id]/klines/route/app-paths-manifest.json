@@ -1,0 +1,3 @@
+{
+  "/api/coins/[id]/klines/route": "app/api/coins/[id]/klines/route.js"
+}

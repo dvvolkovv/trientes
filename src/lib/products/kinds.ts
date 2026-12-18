@@ -10,7 +10,7 @@
  * своей единицы наличия, ни своей кнопки, — обещание, а не тип (правило BE о правах, за
  * которыми нет действий).
  */
-import type { CardIconName } from "@/components/company-card/icons";
+import type { LineIconName } from "@/components/icons/line-icon";
 
 export const PRODUCT_KINDS = ["GOODS", "DIGITAL", "SERVICE", "CLASS", "BOOKING", "PASS"] as const;
 export type ProductKind = (typeof PRODUCT_KINDS)[number];
@@ -27,7 +27,7 @@ export type StockMeter = "pieces" | "slots" | "none";
 
 export type KindSpec = {
   key: ProductKind;
-  icon: CardIconName;
+  icon: LineIconName;
   /** Единицы предложения, которые этому типу осмысленны. Первая — умолчание формы. */
   units: readonly string[];
   meter: StockMeter;

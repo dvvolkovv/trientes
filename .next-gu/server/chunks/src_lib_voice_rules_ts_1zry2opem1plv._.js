@@ -1,0 +1,3 @@
+module.exports=[770747,186267,t=>{"use strict";t.s(["B",0,0x1400000,"K",0,4e3,"v",0,1.6,"W",0,80,"E",0,40],770747);var e=t.i(876974);async function r(t,r,i){try{let a=new Date().toISOString().slice(0,10),c=`voice:${t}:${r}:${a}`,n=await e.f.incr(c);return 1===n&&await e.f.expire(c,86400),n>i}catch{return!1}}t.s(["f",0,r],186267)}];
+
+//# sourceMappingURL=src_lib_voice_rules_ts_1zry2opem1plv._.js.map

@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { writeToMiniSeller } from "@/app/actions/specialist-messages";
 import { PRO_BODY_CHARS } from "@/lib/specialists/messages";
 import { CARD_ACTION, CARD_ACTION_PRIMARY } from "@/lib/company-card-ui";
-import { CardIcon } from "@/components/company-card/icons";
+import { LineIcon } from "@/components/icons/line-icon";
 
 /**
  * «Написать продавцу» на странице объявления (слайс DN).
@@ -38,7 +38,7 @@ export function MiniWriteButton({
     const next = encodeURIComponent(`/${locale}/mini/${miniId}`);
     return (
       <Link href={`/${locale}/login?next=${next}`} className={CARD_ACTION_PRIMARY}>
-        <CardIcon name="mail" />
+        <LineIcon name="mail" />
         {t("signIn")}
       </Link>
     );
@@ -47,7 +47,7 @@ export function MiniWriteButton({
   if (threadId) {
     return (
       <Link href={`/${locale}/cabinet/pro-chats/${threadId}`} className={CARD_ACTION_PRIMARY}>
-        <CardIcon name="mail" />
+        <LineIcon name="mail" />
         {t("openThread")}
       </Link>
     );
@@ -56,7 +56,7 @@ export function MiniWriteButton({
   if (!open) {
     return (
       <button type="button" onClick={() => setOpen(true)} className={CARD_ACTION_PRIMARY}>
-        <CardIcon name="mail" />
+        <LineIcon name="mail" />
         {t("open")}
       </button>
     );

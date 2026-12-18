@@ -1,0 +1,3 @@
+module.exports=[875592,a=>{"use strict";a.i(71254);let b=["general","description","attributes","origin","media","documents"],c={general:["name","kind","brand","category","language","gtin","rubricId","rubricStyleIds","restrictions","warrantyMonths","warrantyTerms","hsCode","brandWebsite","socials","referralPercent"],description:["description","usage","ingredients"],attributes:["attributes","sizeChart"],origin:["manufacturerName","originCountry","materials","supplyChain"],media:["photos","videoUrl"],documents:["documents"]};new Map(b.flatMap(a=>c[a].map(b=>[b,a]))),a.s(["f",0,b])}];
+
+//# sourceMappingURL=src_lib_products_blocks_ts_06l37p7nyuhzd._.js.map

@@ -1,0 +1,3 @@
+{
+  "/[locale]/coin/[slug]/badge.svg/route": "app/[locale]/coin/[slug]/badge.svg/route.js"
+}

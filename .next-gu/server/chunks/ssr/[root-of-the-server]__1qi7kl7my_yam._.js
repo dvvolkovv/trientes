@@ -1,0 +1,3 @@
+module.exports=[750227,(a,b,c)=>{b.exports=a.x("node:path",()=>require("node:path"))},847378,a=>{"use strict";let b={"application/pdf":"pdf","image/png":"png","image/jpeg":"jpg","image/webp":"webp"},c=/^[0-9a-f]{24}\.(pdf|png|jpg|webp)$/;a.s(["B",0,8388608,"n",0,5,"L",0,function(a){return b[a]??null},"S",0,function(a){return c.test(a)}])}];
+
+//# sourceMappingURL=%5Broot-of-the-server%5D__1qi7kl7my_yam._.js.map

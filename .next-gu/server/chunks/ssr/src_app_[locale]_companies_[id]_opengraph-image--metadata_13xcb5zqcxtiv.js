@@ -1,0 +1,3 @@
+module.exports=[286057,a=>{"use strict";a.i(907997),a.i(599475),a.i(766518),a.i(683443),a.i(686737);var b=a.i(352425);let c={alt:"Trientes company card",contentType:"image/png",runtime:"nodejs",size:{width:1200,height:630}};async function d(a){let{__metadata_id__:d,...e}=await a.params,f=(0,b.fillMetadataSegment)("/[locale]/companies/[id]",e,"opengraph-image",!1);return[function(a){let b={alt:a.alt,type:a.contentType||"image/png",url:f+"?fa1f4933bcbc19a0"},{size:c}=a;return c&&(b.width=c.width,b.height=c.height),b}(c)]}a.s(["default",0,d],286057)},57649,function(a){a.n(a.i(286057))}];
+
+//# sourceMappingURL=src_app_%5Blocale%5D_companies_%5Bid%5D_opengraph-image--metadata_13xcb5zqcxtiv.js.map

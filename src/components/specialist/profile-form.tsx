@@ -8,7 +8,7 @@ import { saveSpecialistProfile, setSpecialistEnabled } from "@/app/actions/speci
 import { ABOUT_MAX, HEADLINE_MAX } from "@/lib/specialists/profile";
 import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
 import { CARD_ACTION, CARD_HEADING, CARD_PANEL } from "@/lib/company-card-ui";
-import { CardIcon } from "@/components/company-card/icons";
+import { LineIcon } from "@/components/icons/line-icon";
 
 /**
  * Профиль специалиста в кабинете (слайс DB, перестроен в GF).
@@ -104,7 +104,7 @@ export function SpecialistProfileForm({
         </button>
         {on && (
           <Link href={`/${locale}/pro/${username}`} className={`${CARD_ACTION} mt-2`}>
-            <CardIcon name="user" />
+            <LineIcon name="user" />
             {t("switch.preview")}
           </Link>
         )}

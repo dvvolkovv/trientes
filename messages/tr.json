@@ -1599,7 +1599,7 @@
     "transfers": "Aktarma: {count}",
     "transitDirect": "Aktarmasız",
     "noTransit": "Burada toplu taşıma rotası yok",
-    "dataNote": "Places from OpenStreetMap contributors (crypto-payment tags); routing by OSRM; geocoding by Nominatim. Coverage is community-sourced and skewed toward Bitcoin/Lightning.",
+    "dataNote": "OpenStreetMap katkıcılarından gelen yerler (kripto-ödeme etiketleri); OSRM (yaya/arabayla) ve Transitous (toplu taşıma) ile rotalama; Nominatim ile jeokodlama. Kapsam, topluluk kaynaklıdır ve Bitcoin/Lightning'e doğru ağırlıklıdır.",
     "watchVideo": "İzle",
     "streetview": "Çevre",
     "streetviewTitle": "Bu noktanın çevresi",
@@ -7014,7 +7014,7 @@
       "hint": "Paket için QR kodları: pasaport için bir tane, parti başına bir tane — paketi tarayan alıcı, partilerinin geri çağrılıp çağrılmadığını görür.",
       "open": "Etiketleri aç"
     },
-    "sizeChartHint": "Kıyafet ve ayakkabılar için: bedenlerinizin US, EU, UK, JP ve CN ile nasıl eşleştiğini yazın. Alıcılar bu tabloyu siz doldurdukça görür — bir markanın bedenlerini başka bir markanınkine çevirmeyiz.",
+    "sizeChartHint": "Kıyafet ve ayakkabılar için: bedenlerinizin US, EU, UK, JP ve CN ile nasıl eşleştiğini yazın. Alıcılar bu tabloyu siz doldurdukça görür — bir markanın bedenlerini başka bir markaya çevirmiyoruz",
     "sizeMeasurePlaceholder": "Göğüs, ayak uzunluğu…",
     "sizeLabel": "Etikette",
     "sizeMeasureCm": "Ölçü, cm",
@@ -11615,7 +11615,7 @@
       "title": "Yazma — bir anahtarla",
       "body": "İki yazma yetkisi: fiyatlar için offers:write ve bakiyeler için stock:write. Her yazma, panelin kullandığı aynı işlevden geçer, bu yüzden aynı korumalar geçerlidir: üreticinin satış izni, ülke filtresi, lisans gerekliliği, aktif ürün geri çağırması ve yalnızca kurs sahibinin kurs satabileceği kuralı",
       "partial": "Yazma kısmi olur: adını anmadığınız şey değişmez. Bir teklif, sınıf, geçiş, kurs, garanti ve ülke koşulları gibi iki düzine daha alan taşır — ve tüm satırı değiştirmek, sisteminizin hakkında hiçbir şey bilmediği şeyleri sessizce siler. Bilinmeyen bir alan yok sayılmak yerine adıyla reddedilir",
-      "idempotency": "Bir PUT'u tekrarlamak doğası gereği zararsızdır; bir mal girişi tekrarı ise değildir. Hareket için kendi anahtarınız olan external_id'yi geçin — ve tekrar, malları raflara iki kez koymak yerine duplicate: true ile aynı hareketi geri döndürür",
+      "idempotency": "Bir PUT isteğini tekrarlamak doğası gereği zararsızdır; bir mal girişini tekrarlamak ise değildir. external_id — hareket için kendi anahtarınızı — iletin ve tekrarlandığında, malları raflara iki kez koymak yerine duplicate: true ile tam olarak aynı hareketi döndürür",
       "kinds": "Kabul edilen hareketler: RECEIPT, ISSUE ve ADJUST (bir düzeltme bir not gerektirir). Taşıyıcı ile bir transfer kabul edilmez ve bunu belirtir: her biri için sorumlu bir kişinin olduğu üç adım gerektirir ve yalnızca ilkini yapabilen bir kapı, malları sonsuza dek taşıyıcıda bırakır",
       "limits": "Bir kişi için olanla aynı tavanlar: şirket başına günde 500 hareket, aynı sayaçla sayılır. Bir anahtar, bir kişinin aşamayacağı bir sınırı aşamaz",
       "passport": "Pasaportun kendisi API üzerinden yazılmaz: onu buluta yayımlayan rıza bir kişi tarafından imzalanır ve yayımlanmış bir bloğun düzenlenmesi onaydan geçer. Bir blockchain'e de hiçbir şey imzalanmaz — proje hiç işlem göndermemiştir"

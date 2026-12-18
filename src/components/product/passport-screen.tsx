@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { CardIcon, type CardIconName } from "@/components/company-card/icons";
+import { LineIcon, type LineIconName } from "@/components/icons/line-icon";
 import type { ScreenChannel } from "@/lib/products/audio";
 import { frameRatio } from "@/lib/image-size";
 
@@ -45,7 +45,7 @@ export type ScreenPromo = { id: string; title: string; body: string };
 /** Фото покупателей (слайс DM): канал «Отзывы» из ТЗ 10.1. */
 export type ScreenReviewPhoto = { url: string; author: string };
 
-const ICON: Record<ScreenChannel, CardIconName> = {
+const ICON: Record<ScreenChannel, LineIconName> = {
   overview: "image",
   listen: "speak",
   usage: "list",
@@ -381,7 +381,7 @@ export function PassportScreen({
               />
             ) : (
               <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
-                <CardIcon name="book" className="h-8 w-8 opacity-60" />
+                <LineIcon name="book" className="h-8 w-8 opacity-60" />
                 <p className="text-sm text-muted">{t("manualHint")}</p>
               </div>
             )}
@@ -449,7 +449,7 @@ export function PassportScreen({
             }}
             className={`${PILL} ${c === channel ? "border-accent text-accent" : "border-hairline hover:border-accent"}`}
           >
-            <CardIcon name={ICON[c]} className="h-4 w-4" />
+            <LineIcon name={ICON[c]} className="h-4 w-4" />
             {t(`channel.${c}`)}
           </button>
         ))}
@@ -495,7 +495,7 @@ export function PassportScreen({
                   : "border-transparent"
               }`}
             >
-              <CardIcon name="play" className="h-5 w-5" />
+              <LineIcon name="play" className="h-5 w-5" />
             </button>
           ) : null}
         </div>
@@ -562,7 +562,7 @@ export function PassportScreen({
                 aria-pressed={termsVoice}
                 className={`${PILL} mt-3 border-hairline ${termsVoice ? "border-accent text-accent" : ""}`}
               >
-                <CardIcon name="speak" className="h-4 w-4" />
+                <LineIcon name="speak" className="h-4 w-4" />
                 {termsVoice ? t("termsStop") : t("termsRead")}
               </button>
               {/* Почему тут нет записи — сказано прямо, а не оставлено на догадку. */}
@@ -582,7 +582,7 @@ export function PassportScreen({
                 rel="noopener noreferrer"
                 className={`${PILL} inline-flex border-hairline`}
               >
-                <CardIcon name="book" className="h-4 w-4" />
+                <LineIcon name="book" className="h-4 w-4" />
                 {m.label}
               </a>
             </li>
@@ -598,7 +598,7 @@ export function PassportScreen({
               href={`/${locale}/promo/${p.id}`}
               className={`${PILL} border-hairline`}
             >
-              <CardIcon name="tag" className="h-4 w-4" />
+              <LineIcon name="tag" className="h-4 w-4" />
               {p.title}
             </Link>
           ))}

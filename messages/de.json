@@ -1599,7 +1599,7 @@
     "transfers": "Umstiege: {count}",
     "transitDirect": "Direkt",
     "noTransit": "Keine ÖPNV-Route hier",
-    "dataNote": "Places from OpenStreetMap contributors (crypto-payment tags); routing by OSRM; geocoding by Nominatim. Coverage is community-sourced and skewed toward Bitcoin/Lightning.",
+    "dataNote": "Orte von OpenStreetMap-Mitwirkenden (Krypto-Zahlungs-Tags); Routing durch OSRM (zu Fuß/Auto) und Transitous (öffentlicher Nahverkehr); Geokodierung durch Nominatim. Die Abdeckung ist gemeinschaftsbasiert und verzerrt zugunsten von Bitcoin/Lightning",
     "watchVideo": "Beobachten",
     "streetview": "Umgebung",
     "streetviewTitle": "Rund um diesen Punkt",
@@ -7014,7 +7014,7 @@
       "hint": "QR-Codes für das Paket: einer für den Pass, einer pro Charge — ein Käufer, der das Paket scannt, sieht, ob seine Charge zurückgerufen wurde.",
       "open": "Etiketten öffnen"
     },
-    "sizeChartHint": "Für Kleidung und Schuhe: Schreiben Sie, wie Ihre Größen US, EU, UK, JP und CN entsprechen. Käufer sehen diese Tabelle, während Sie sie ausfüllen — wir übersetzen die Größen einer Marke nicht in die einer anderen.",
+    "sizeChartHint": "Für Kleidung und Schuhe: Schreiben Sie, wie Ihre Größen US, EU, UK, JP und CN entsprechen. Käufer sehen diese Tabelle, während Sie sie ausfüllen – wir übersetzen die Größen einer Marke nicht in die einer anderen",
     "sizeMeasurePlaceholder": "Brust, Fußlänge…",
     "sizeLabel": "Auf dem Etikett",
     "sizeMeasureCm": "Maß, cm",
@@ -11615,7 +11615,7 @@
       "title": "Schreiben — mit einem Schlüssel",
       "body": "Zwei Schreibrechte: offers:write für Preise und stock:write für Bestände. Jeder Schreibvorgang läuft durch genau dieselbe Funktion, die das Cabinet benutzt, daher gelten dieselben Schutzmechanismen: die Verkaufserlaubnis des Herstellers, der Länderfilter, die Lizenzpflicht, ein aktiver Produktrückruf und die Regel, dass nur der Kursinhaber einen Kurs verkaufen darf.",
       "partial": "Ein Schreibvorgang ist partiell: Was du nicht nennst, ändert sich nicht. Ein Angebot trägt zwei Dutzend weitere Felder — Klasse, Pass, Kurs, Garantie- und Länderbedingungen — und das Ersetzen der ganzen Zeile würde stillschweigend löschen, was dein System nicht kennt. Ein unbekanntes Feld wird namentlich abgewiesen statt ignoriert.",
-      "idempotency": "Das Wiederholen eines PUT ist von Natur aus unbedenklich; das Wiederholen eines Wareneingangs nicht. Übergebe external_id — deinen eigenen Schlüssel für die Bewegung — und eine Wiederholung liefert genau dieselbe Bewegung mit duplicate: true zurück, statt die Ware doppelt ins Regal zu legen.",
+      "idempotency": "Das Wiederholen eines PUT ist seiner Natur nach unbedenklich; das Wiederholen eines Wareneingangs ist es nicht. Übergeben Sie external_id – Ihren eigenen Schlüssel für die Bewegung – und ein erneuter Aufruf liefert exakt dieselbe Bewegung mit duplicate: true zurück, statt die Ware doppelt ins Regal zu legen.",
       "kinds": "Zulässige Bewegungen: RECEIPT, ISSUE und ADJUST (eine Korrektur benötigt eine Notiz). Eine Übergabe mit Frachtführer wird nicht akzeptiert und sagt das auch: Sie erfordert drei Schritte mit je einer verantwortlichen Person, und eine Tür, die nur den ersten kann, ließe die Ware beim Frachtführer für immer.",
       "limits": "Dieselben Obergrenzen wie für eine Person: 500 Bewegungen pro Tag und Firma, gezählt vom selben Zähler. Ein Schlüssel umgeht kein Limit, das eine Person nicht umgehen kann.",
       "passport": "Der Pass selbst wird nicht über die API geschrieben: Die Einwilligung, die ihn in die Cloud veröffentlicht, wird von einer Person unterschrieben, und eine Änderung eines veröffentlichten Blocks geht durch eine Freigabe. Es wird auch nichts in eine Blockchain signiert — das Projekt hat nie eine Transaktion gesendet."

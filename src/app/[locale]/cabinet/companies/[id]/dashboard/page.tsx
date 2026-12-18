@@ -5,6 +5,7 @@ import { getViewerCompanyById } from "@/lib/business";
 import { CabinetTile, TILE_GRID } from "@/components/cabinet/cabinet-tile";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { ADMIN_COLUMN } from "@/lib/admin-ui";
+import { LineIcon } from "@/components/icons/line-icon";
 import { visibleDashCards, type DashCardKey } from "@/lib/dashboard/cards";
 import { readDashboard, type DashMoney } from "@/lib/dashboard/read";
 import { DirArrow } from "@/components/dir-arrow";
@@ -98,7 +99,7 @@ export default async function CompanyDashboardPage({
           <DirArrow back /> {company.displayName}
         </Link>
         <h1 className="mt-2 flex items-center gap-2 text-[26px] font-bold tracking-[-0.03em]">
-          <span>📈</span>
+          <LineIcon name="trend" className="h-[26px] w-[26px] shrink-0 text-muted-strong" />
           {t("title")}
         </h1>
         <p className="mt-1 text-sm text-muted">{t("subtitle")}</p>

@@ -12,7 +12,7 @@ import { PoiHours } from "@/components/coin-detail/poi-hours";
 import { AdBanner } from "@/components/company-card/ad-banner";
 import { CardPayWays, CardPointBanner, CardRequisites } from "@/components/company-card/panels";
 import { DocList } from "@/components/company-card/doc-list";
-import { CardIcon } from "@/components/company-card/icons";
+import { LineIcon } from "@/components/icons/line-icon";
 import { CARD_ACTION, CARD_ACTION_PRIMARY } from "@/lib/company-card-ui";
 import { PayButton } from "@/components/company-card/pay-button";
 import { useCompanyCard } from "@/components/company-card/use-company-card";
@@ -180,17 +180,17 @@ export function PoiPaneCard({
           {card ? (
             <div className="space-y-2">
               <button type="button" onClick={onShowShowcase} className={CARD_ACTION_PRIMARY}>
-                <CardIcon name="bag" />
+                <LineIcon name="bag" />
                 {tcp("showcaseAction")}
               </button>
               <div className="grid grid-cols-2 gap-2">
                 <a href={`/${locale}/companies/${card.id}`} className={CARD_ACTION}>
-                  <CardIcon name="user" />
+                  <LineIcon name="user" />
                   {t("openCompany")}
                 </a>
                 {card.requisites.phone ? (
                   <a href={`tel:${card.requisites.phone.replace(/[^\d+]/g, "")}`} className={CARD_ACTION}>
-                    <CardIcon name="phone" />
+                    <LineIcon name="phone" />
                     {tcp("call")}
                   </a>
                 ) : null}
@@ -201,7 +201,7 @@ export function PoiPaneCard({
                     rel="noopener noreferrer nofollow"
                     className={CARD_ACTION}
                   >
-                    <CardIcon name="globe" />
+                    <LineIcon name="globe" />
                     {tcp("website")}
                   </a>
                 ) : null}

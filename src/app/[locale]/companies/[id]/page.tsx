@@ -20,7 +20,7 @@ import {
   CardRequisites,
   CardWeek,
 } from "@/components/company-card/panels";
-import { CardIcon } from "@/components/company-card/icons";
+import { LineIcon } from "@/components/icons/line-icon";
 import { serializeJsonLd } from "@/lib/json-ld";
 import { TranslatedBadge } from "@/components/coin-card/translated-badge";
 import { DocList } from "@/components/company-card/doc-list";
@@ -177,7 +177,7 @@ export default async function PublicCompanyPage({
               перечень живёт в самой карточке, под плиткой «криптовалюта»
               (просьба владельца 2 декабря, вечер). */}
           <Link href={`/${locale}/companies/${card.id}/showcase`} className={CARD_ACTION_PRIMARY}>
-            <CardIcon name="bag" />
+            <LineIcon name="bag" />
             {t("showcaseAction")}
           </Link>
           <div className="grid grid-cols-2 gap-2">
@@ -191,13 +191,13 @@ export default async function PublicCompanyPage({
             />
             {card.mapPointId ? (
               <Link href={`/${locale}/crypto-map?point=${card.mapPointId}`} className={CARD_ACTION}>
-                <CardIcon name="pin" />
+                <LineIcon name="pin" />
                 {t("openOnMap")}
               </Link>
             ) : null}
             {telHref ? (
               <a href={telHref} className={CARD_ACTION}>
-                <CardIcon name="phone" />
+                <LineIcon name="phone" />
                 {t("call")}
               </a>
             ) : null}
@@ -208,7 +208,7 @@ export default async function PublicCompanyPage({
                 rel="noopener noreferrer nofollow"
                 className={CARD_ACTION}
               >
-                <CardIcon name="globe" />
+                <LineIcon name="globe" />
                 {t("website")}
               </a>
             ) : null}
@@ -254,7 +254,7 @@ export default async function PublicCompanyPage({
           {card.requisites.address ? (
             <div className="mb-3 flex items-start gap-2.5 text-sm">
               <span className="mt-0.5 shrink-0 text-muted">
-                <CardIcon name="pin" />
+                <LineIcon name="pin" />
               </span>
               {/* Адрес без второй ссылки «на карте»: кадр точки под ним сам ведёт
                   в навигатор, и три одинаковые двери на одной странице — шум. */}

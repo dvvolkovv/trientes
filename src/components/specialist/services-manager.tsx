@@ -11,7 +11,7 @@ import {
 } from "@/app/actions/specialist-services";
 import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY, ADMIN_TOGGLE_ON } from "@/lib/admin-ui";
 import { CARD_ACTION, CARD_PANEL } from "@/lib/company-card-ui";
-import { CardIcon } from "@/components/company-card/icons";
+import { LineIcon } from "@/components/icons/line-icon";
 import { ServiceCardView } from "@/components/specialist/service-card-view";
 import { MAX_SERVICES } from "@/lib/specialists/services";
 import type { ServiceCard } from "@/lib/specialists/service-read";
@@ -79,7 +79,7 @@ export function ServicesManager({
         services.map((s) => (
           <ServiceCardView key={s.id} locale={locale} card={s}>
             <Link href={`/${locale}/cabinet/specialist/services/${s.id}`} className={CARD_ACTION}>
-              <CardIcon name="edit" />
+              <LineIcon name="edit" />
               {t("services.edit")}
             </Link>
 

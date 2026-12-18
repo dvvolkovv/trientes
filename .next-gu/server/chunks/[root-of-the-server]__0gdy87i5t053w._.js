@@ -1,0 +1,3 @@
+module.exports=[912714,(e,s,r)=>{s.exports=e.x("node:fs/promises",()=>require("node:fs/promises"))},750227,(e,s,r)=>{s.exports=e.x("node:path",()=>require("node:path"))},333482,e=>{"use strict";var s=e.i(698043),r=e.i(789919);async function t(e){try{await s.f.mediaAsset.upsert({where:{path:e.path},create:{path:e.path,kind:e.kind,surface:e.surface,uploaderUserId:e.userId??null,companyId:e.companyId??null,bytes:e.bytes??null,consentVersion:r.n},update:{consentVersion:r.n,consentAt:new Date}})}catch(s){console.error("media_asset_register_failed",e.path,s)}}e.s(["f",0,t])}];
+
+//# sourceMappingURL=%5Broot-of-the-server%5D__0gdy87i5t053w._.js.map

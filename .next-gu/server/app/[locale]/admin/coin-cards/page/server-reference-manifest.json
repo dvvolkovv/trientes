@@ -1,0 +1,85 @@
+{
+  "node": {
+    "4045cb8f32430a98301b2d7200a845a768ba327599": {
+      "workers": {
+        "app/[locale]/admin/coin-cards/page": {
+          "moduleId": 625227,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_0",
+      "filename": "src/components/navbar.tsx"
+    },
+    "40c5db805e138e40e0108f08df56bac22df8d77a35": {
+      "workers": {
+        "app/[locale]/admin/coin-cards/page": {
+          "moduleId": 625227,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_1",
+      "filename": "src/components/navbar.tsx"
+    },
+    "4097fb6931fb472f1fdd5ca833d8d72e7741c8972d": {
+      "workers": {
+        "app/[locale]/admin/coin-cards/page": {
+          "moduleId": 625227,
+          "async": false
+        }
+      },
+      "exportedName": "setCurrency",
+      "filename": "src/app/actions/currency.ts"
+    },
+    "400497d80c4b670f85e1b1bceab6711fea2eb82068": {
+      "workers": {
+        "app/[locale]/admin/coin-cards/page": {
+          "moduleId": 625227,
+          "async": false
+        }
+      },
+      "exportedName": "applyCoinRevision",
+      "filename": "src/app/actions/admin-coin-revisions.ts"
+    },
+    "6049504ca5c60cf9c175d1735501a1aa91c4a69e31": {
+      "workers": {
+        "app/[locale]/admin/coin-cards/page": {
+          "moduleId": 625227,
+          "async": false
+        }
+      },
+      "exportedName": "rejectCoinRevision",
+      "filename": "src/app/actions/admin-coin-revisions.ts"
+    },
+    "60bc11ef2e25086f20f719805a6085efefbef025e9": {
+      "workers": {
+        "app/[locale]/admin/coin-cards/page": {
+          "moduleId": 625227,
+          "async": false
+        }
+      },
+      "exportedName": "forceCoinRevision",
+      "filename": "src/app/actions/admin-coin-revisions.ts"
+    },
+    "404b3b5223ca422ec407a70a7c6ba75c779c6ce7c6": {
+      "workers": {
+        "app/[locale]/admin/coin-cards/page": {
+          "moduleId": 625227,
+          "async": false
+        }
+      },
+      "exportedName": "transferCoinCard",
+      "filename": "src/app/actions/admin-coin-revisions.ts"
+    },
+    "60a14705f54ae3b10b122416c6a8b79dff7a6219a3": {
+      "workers": {
+        "app/[locale]/admin/coin-cards/page": {
+          "moduleId": 625227,
+          "async": false
+        }
+      },
+      "exportedName": "disableCoinMultisig",
+      "filename": "src/app/actions/admin-coin-revisions.ts"
+    }
+  },
+  "edge": {}
+}

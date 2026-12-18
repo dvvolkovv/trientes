@@ -1,0 +1,95 @@
+{
+  "node": {
+    "4045cb8f32430a98301b2d7200a845a768ba327599": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/chat/page": {
+          "moduleId": 755990,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_0",
+      "filename": "src/components/navbar.tsx"
+    },
+    "40c5db805e138e40e0108f08df56bac22df8d77a35": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/chat/page": {
+          "moduleId": 755990,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_1",
+      "filename": "src/components/navbar.tsx"
+    },
+    "4097fb6931fb472f1fdd5ca833d8d72e7741c8972d": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/chat/page": {
+          "moduleId": 755990,
+          "async": false
+        }
+      },
+      "exportedName": "setCurrency",
+      "filename": "src/app/actions/currency.ts"
+    },
+    "40a425aa0b7924c5c2f8b3719feee27bc36ac02c41": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/chat/page": {
+          "moduleId": 755990,
+          "async": false
+        }
+      },
+      "exportedName": "markChatRead",
+      "filename": "src/app/actions/company-chat.ts"
+    },
+    "6037a8029e89d727d4b7230fd7434e0318caa2c207": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/chat/page": {
+          "moduleId": 755990,
+          "async": false
+        }
+      },
+      "exportedName": "pollChat",
+      "filename": "src/app/actions/company-chat.ts"
+    },
+    "60c615e321b2b517fd033044d5b53e9d472cffcfc1": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/chat/page": {
+          "moduleId": 755990,
+          "async": false
+        }
+      },
+      "exportedName": "postChatMessage",
+      "filename": "src/app/actions/company-chat.ts"
+    },
+    "60198302d2f17dfe8eeade8cf9680ace78d96bc803": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/chat/page": {
+          "moduleId": 755990,
+          "async": false
+        }
+      },
+      "exportedName": "withdrawChatMessage",
+      "filename": "src/app/actions/company-chat.ts"
+    },
+    "008d4830d31c7bd9c465e7b3795bc9580cd262b529": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/chat/page": {
+          "moduleId": 755990,
+          "async": false
+        }
+      },
+      "exportedName": "getVoiceAlwaysPolish",
+      "filename": "src/app/actions/voice.ts"
+    },
+    "4004bd84390870206922060a7e1c6b0a44a7ab7693": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/chat/page": {
+          "moduleId": 755990,
+          "async": false
+        }
+      },
+      "exportedName": "setVoiceAlwaysPolish",
+      "filename": "src/app/actions/voice.ts"
+    }
+  },
+  "edge": {}
+}

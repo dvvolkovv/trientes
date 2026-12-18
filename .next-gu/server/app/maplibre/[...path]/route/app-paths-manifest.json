@@ -1,0 +1,3 @@
+{
+  "/maplibre/[...path]/route": "app/maplibre/[...path]/route.js"
+}

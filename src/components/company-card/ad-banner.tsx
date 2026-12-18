@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import type { CardAd } from "@/lib/company-card/view";
 import { AD_SLIDE_SECONDS, adSlides } from "@/lib/ads/rules";
-import { CardIcon } from "@/components/company-card/icons";
+import { LineIcon } from "@/components/icons/line-icon";
 import { DirArrow } from "@/components/dir-arrow";
 import { documentDir, trackIndex, trackTarget } from "@/lib/direction";
 import { CARD_ACTION } from "@/lib/company-card-ui";
@@ -301,7 +301,7 @@ export function AdBanner({
           >
             {/* Знак с подписью, а не один значок: на живом экране кнопку в 44 px
                 с громкоговорителем принимали за выключатель звука страницы. */}
-            <CardIcon name="speak" className="h-[17px] w-[17px]" />
+            <LineIcon name="speak" className="h-[17px] w-[17px]" />
             {speaking ? t("ad.stopVoice") : t("ad.listen")}
           </button>
         ) : null}

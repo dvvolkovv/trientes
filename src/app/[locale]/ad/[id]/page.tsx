@@ -12,6 +12,7 @@ import { FollowButton } from "@/components/company/follow-button";
 import { MessageStoreButton } from "@/components/customer-messages/message-store-button";
 import { AdPreviewBar } from "@/components/ads/ad-preview-bar";
 import { DocList } from "@/components/company-card/doc-list";
+import { LineIcon } from "@/components/icons/line-icon";
 import { paymentMethod } from "@/lib/payment-methods";
 import { CARD_ACTION, CARD_HEADING, CARD_PANEL } from "@/lib/company-card-ui";
 import { DirArrow } from "@/components/dir-arrow";
@@ -123,7 +124,10 @@ export default async function AdPage({
             {...(ad.action.kind === "WEBSITE" ? { target: "_blank", rel: "noopener noreferrer nofollow" } : {})}
             className="flex h-14 items-center justify-center gap-2 rounded-[16px] bg-accent text-[14px] font-bold text-accent-foreground"
           >
-            {ad.action.kind === "PRODUCT" ? "🛍" : ad.action.kind === "POINT" ? "📍" : "🔗"}
+            <LineIcon
+              name={ad.action.kind === "PRODUCT" ? "bag" : ad.action.kind === "POINT" ? "pin" : "globe"}
+              className="h-[18px] w-[18px]"
+            />
             {tc(`ad.action.${ad.action.kind}`)}: {ad.action.label}
           </a>
           {ad.action.kind === "PRODUCT" ? (
@@ -169,7 +173,7 @@ export default async function AdPage({
                     key={p}
                     className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-bg-tint px-2.5 py-1.5 text-[12px] font-semibold"
                   >
-                    <span aria-hidden>{paymentMethod(p)?.emoji}</span>
+                    <LineIcon name={p} className="h-[16px] w-[16px]" />
                     {tc(`payment.${p}`)}
                   </span>
                 ))}

@@ -1,0 +1,3 @@
+module.exports=[67537,a=>{"use strict";var b=a.i(666680);a.s(["a",0,20,"G",0,function(){return(0,b.randomBytes)(24).toString("base64url")},"h",0,function(a=new Date){return new Date(a.getTime()+12096e5)},"j",0,function(a,b=new Date){return a.revokedAt?"revoked":a.acceptedAt?"accepted":a.expiresAt.getTime()<=b.getTime()?"expired":"valid"}])}];
+
+//# sourceMappingURL=src_lib_invite-tokens_ts_1yc__xb5en_51._.js.map

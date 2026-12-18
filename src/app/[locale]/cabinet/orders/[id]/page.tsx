@@ -18,7 +18,7 @@ import {
   OrderRateForm,
 } from "@/components/orders/order-steps";
 import { CARD_ACTION, CARD_HEADING, CARD_PANEL } from "@/lib/company-card-ui";
-import { CardIcon } from "@/components/company-card/icons";
+import { LineIcon } from "@/components/icons/line-icon";
 
 export const dynamic = "force-dynamic";
 
@@ -49,7 +49,7 @@ function MediaStrip({ media, orderId }: { media: OrderMedia[]; orderId: string }
           </a>
         ) : (
           <a key={m.name} href={href} target="_blank" rel="noreferrer" className={CARD_ACTION}>
-            <CardIcon name="doc" />
+            <LineIcon name="doc" />
             {m.filename}
           </a>
         );
@@ -154,12 +154,12 @@ export default async function OrderPage({
         )}
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           <Link href={`/${locale}/cabinet/pro-chats/${order.threadId}`} className={CARD_ACTION}>
-            <CardIcon name="mail" />
+            <LineIcon name="mail" />
             {t("serviceOrder.openChat")}
           </Link>
           {order.otherUsername && order.side === "CUSTOMER" && (
             <Link href={`/${locale}/pro/${order.otherUsername}`} className={CARD_ACTION}>
-              <CardIcon name="user" />
+              <LineIcon name="user" />
               {t("serviceOrder.openCard")}
             </Link>
           )}

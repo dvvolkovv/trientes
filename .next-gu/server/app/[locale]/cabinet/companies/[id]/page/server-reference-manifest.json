@@ -1,0 +1,175 @@
+{
+  "node": {
+    "4045cb8f32430a98301b2d7200a845a768ba327599": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/page": {
+          "moduleId": 9358,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_0",
+      "filename": "src/components/navbar.tsx"
+    },
+    "40c5db805e138e40e0108f08df56bac22df8d77a35": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/page": {
+          "moduleId": 9358,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_1",
+      "filename": "src/components/navbar.tsx"
+    },
+    "4097fb6931fb472f1fdd5ca833d8d72e7741c8972d": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/page": {
+          "moduleId": 9358,
+          "async": false
+        }
+      },
+      "exportedName": "setCurrency",
+      "filename": "src/app/actions/currency.ts"
+    },
+    "70afe4d9d6cc9401908185cde4b901987b313d3966": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/page": {
+          "moduleId": 9358,
+          "async": false
+        }
+      },
+      "exportedName": "saveCompanyProfile",
+      "filename": "src/app/actions/company.ts"
+    },
+    "4070d863514f3921bbdf9661ba61c482426b271cc2": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/page": {
+          "moduleId": 9358,
+          "async": false
+        }
+      },
+      "exportedName": "requestOrDeleteCompany",
+      "filename": "src/app/actions/company-deletion.ts"
+    },
+    "40b9926a4754315e8f5b36556a5addc3293f7c07f5": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/page": {
+          "moduleId": 9358,
+          "async": false
+        }
+      },
+      "exportedName": "requestOrDeletePoint",
+      "filename": "src/app/actions/company-deletion.ts"
+    },
+    "4047de5b51c22e445358e57bdaaad0ede8568fe64a": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/page": {
+          "moduleId": 9358,
+          "async": false
+        }
+      },
+      "exportedName": "voteOnDeletion",
+      "filename": "src/app/actions/company-deletion.ts"
+    },
+    "402e0c451a22f7f47bb6f8fbb1b55e7ed977b62cc5": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/page": {
+          "moduleId": 9358,
+          "async": false
+        }
+      },
+      "exportedName": "withdrawDeletion",
+      "filename": "src/app/actions/company-deletion.ts"
+    },
+    "404e8ae69fff91308e2fbf5c27b895bc06a1a851fa": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/page": {
+          "moduleId": 9358,
+          "async": false
+        }
+      },
+      "exportedName": "submitKyb",
+      "filename": "src/app/actions/kyb.ts"
+    },
+    "402dd5d2710898c7ef7388a92e34d4e088ce2563b8": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/page": {
+          "moduleId": 9358,
+          "async": false
+        }
+      },
+      "exportedName": "withdrawKyb",
+      "filename": "src/app/actions/kyb.ts"
+    },
+    "6067e58f105d2f68cb3da201d8ee090d5a7918a57d": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/page": {
+          "moduleId": 9358,
+          "async": false
+        }
+      },
+      "exportedName": "addCompanyDocument",
+      "filename": "src/app/actions/company-docs.ts"
+    },
+    "40ab817624f4a92a60c8faee77d7b45ebcdaf97906": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/page": {
+          "moduleId": 9358,
+          "async": false
+        }
+      },
+      "exportedName": "deleteCompanyDocument",
+      "filename": "src/app/actions/company-docs.ts"
+    },
+    "60529e431c77e88f4d764bbf435785f73488f5baa0": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/page": {
+          "moduleId": 9358,
+          "async": false
+        }
+      },
+      "exportedName": "setCompanyDocumentPublished",
+      "filename": "src/app/actions/company-docs.ts"
+    },
+    "6077ce03fa4bc0509a1cfb63922ec2c495c3944cda": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/page": {
+          "moduleId": 9358,
+          "async": false
+        }
+      },
+      "exportedName": "updateCompanyDocument",
+      "filename": "src/app/actions/company-docs.ts"
+    },
+    "606f14f4268296215ed894ce6b75ee08a58c9bc0c4": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/page": {
+          "moduleId": 9358,
+          "async": false
+        }
+      },
+      "exportedName": "saveCompanyPublicFields",
+      "filename": "src/app/actions/company-docs.ts"
+    },
+    "600eac097b92d17645e7695ac82ce1e69f5badc7fc": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/page": {
+          "moduleId": 9358,
+          "async": false
+        }
+      },
+      "exportedName": "setCompanyTaxRegime",
+      "filename": "src/app/actions/company-docs.ts"
+    },
+    "4022f42dce009dda4781d44312bc935b7af3c34d49": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/page": {
+          "moduleId": 9358,
+          "async": false
+        }
+      },
+      "exportedName": "leaveCompany",
+      "filename": "src/app/actions/company-membership.ts"
+    }
+  },
+  "edge": {}
+}

@@ -7,7 +7,7 @@ import { CARD_HEADING, CARD_PANEL, CARD_ACTION } from "@/lib/company-card-ui";
 import { CardOpenBadge } from "@/components/company-card/open-badge";
 import { layoutPointsField, type FieldPoint } from "@/lib/points-field";
 import { merchantCategory } from "@/lib/merchant-categories";
-import { CardIcon } from "@/components/company-card/icons";
+import { LineIcon } from "@/components/icons/line-icon";
 import type { CardPoint } from "@/lib/company-card/view";
 
 /**
@@ -135,7 +135,7 @@ export function CompanyPointsField({
             href={`/${locale}/crypto-map?point=${open.id}`}
             className={`${CARD_ACTION} mt-3`}
           >
-            <CardIcon name="pin" />
+            <LineIcon name="pin" />
             {t("openOnMap")}
           </Link>
         </div>

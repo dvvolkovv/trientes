@@ -6,7 +6,7 @@ import { readServiceDirectory, SERVICE_DIRECTORY_LIMIT } from "@/lib/specialists
 import { ServiceCardView } from "@/components/specialist/service-card-view";
 import { ADMIN_COLUMN, ADMIN_FILTER_GRID, ADMIN_FILTER_TILE } from "@/lib/admin-ui";
 import { CARD_ACTION, CARD_ACTION_PRIMARY, CARD_HEADING, CARD_PANEL } from "@/lib/company-card-ui";
-import { CardIcon } from "@/components/company-card/icons";
+import { LineIcon } from "@/components/icons/line-icon";
 
 export const dynamic = "force-dynamic";
 
@@ -66,11 +66,11 @@ export default async function SpecialistDirectoryPage({
         <p className="mt-1 text-[13.5px] text-muted-strong">{t("proDirectory.subtitle")}</p>
         <div className="mt-4 grid gap-2 sm:grid-cols-2">
           <Link href={mapHref} className={CARD_ACTION_PRIMARY}>
-            <CardIcon name="pin" />
+            <LineIcon name="pin" />
             {t("proDirectory.openMap")}
           </Link>
           <Link href={`/${locale}/cabinet/specialist`} className={CARD_ACTION}>
-            <CardIcon name="user" />
+            <LineIcon name="user" />
             {t("proDirectory.becomePro")}
           </Link>
         </div>

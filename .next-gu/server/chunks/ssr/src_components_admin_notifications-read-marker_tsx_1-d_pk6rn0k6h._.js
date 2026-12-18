@@ -1,0 +1,3 @@
+module.exports=[127858,a=>{"use strict";var b=a.i(572131),c=a.i(405050);let d=(0,c.createServerReference)("007a36a8856579607749424b5f6f4576ed1dc1a52a",c.callServer,void 0,c.findSourceMapURL,"markNotificationsRead");a.s(["NotificationsReadMarker",0,function(){return(0,b.useEffect)(()=>{d()},[]),null}],127858)}];
+
+//# sourceMappingURL=src_components_admin_notifications-read-marker_tsx_1-d_pk6rn0k6h._.js.map

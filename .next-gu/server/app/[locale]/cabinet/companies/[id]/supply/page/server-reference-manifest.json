@@ -1,0 +1,115 @@
+{
+  "node": {
+    "4045cb8f32430a98301b2d7200a845a768ba327599": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/supply/page": {
+          "moduleId": 967841,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_0",
+      "filename": "src/components/navbar.tsx"
+    },
+    "40c5db805e138e40e0108f08df56bac22df8d77a35": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/supply/page": {
+          "moduleId": 967841,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_1",
+      "filename": "src/components/navbar.tsx"
+    },
+    "4097fb6931fb472f1fdd5ca833d8d72e7741c8972d": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/supply/page": {
+          "moduleId": 967841,
+          "async": false
+        }
+      },
+      "exportedName": "setCurrency",
+      "filename": "src/app/actions/currency.ts"
+    },
+    "70fe7cf1e15935b8f1ebe5241d71fb4c6cfab6d1f3": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/supply/page": {
+          "moduleId": 967841,
+          "async": false
+        }
+      },
+      "exportedName": "saveSupplier",
+      "filename": "src/app/actions/supply.ts"
+    },
+    "707ef26e58aad508d4a719737bb2fdaa5d8e81bb02": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/supply/page": {
+          "moduleId": 967841,
+          "async": false
+        }
+      },
+      "exportedName": "setSupplierArchived",
+      "filename": "src/app/actions/supply.ts"
+    },
+    "603ea8bb15f6e04c03b8b29ce17568b238c89dd56c": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/supply/page": {
+          "moduleId": 967841,
+          "async": false
+        }
+      },
+      "exportedName": "createOrder",
+      "filename": "src/app/actions/supply.ts"
+    },
+    "60333060c08a214de1efd1a142e1f0319dc1eebbb9": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/supply/page": {
+          "moduleId": 967841,
+          "async": false
+        }
+      },
+      "exportedName": "deleteReorderRule",
+      "filename": "src/app/actions/supply.ts"
+    },
+    "604ada84125a8faff4799ea0c29a7d143e0030c5bc": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/supply/page": {
+          "moduleId": 967841,
+          "async": false
+        }
+      },
+      "exportedName": "saveReorderRule",
+      "filename": "src/app/actions/supply.ts"
+    },
+    "6081d054c750d2ff384721944c64fdd2b2ec7244f3": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/supply/page": {
+          "moduleId": 967841,
+          "async": false
+        }
+      },
+      "exportedName": "removeSupplyResponsible",
+      "filename": "src/app/actions/supply.ts"
+    },
+    "60b5fb9cb45cf15ac0e676e59f7dd75045f7aeeb26": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/supply/page": {
+          "moduleId": 967841,
+          "async": false
+        }
+      },
+      "exportedName": "setSupplyApprovalLimit",
+      "filename": "src/app/actions/supply.ts"
+    },
+    "60f373faa2129be535edc78c2c58752339e3eca165": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/supply/page": {
+          "moduleId": 967841,
+          "async": false
+        }
+      },
+      "exportedName": "setSupplyResponsible",
+      "filename": "src/app/actions/supply.ts"
+    }
+  },
+  "edge": {}
+}

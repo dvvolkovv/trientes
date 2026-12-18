@@ -1,0 +1,3 @@
+module.exports=[438437,a=>{"use strict";var b=a.i(137936),c=a.i(577607),d=a.i(766518);async function e(){let a=await (0,c.Q)(),b=a?.user?.id;if(!b)return{ok:!1,reason:"unauth"};let e=await d.f.user.findUnique({where:{id:b},select:{voiceAlwaysPolish:!0}});return{ok:!0,always:e?.voiceAlwaysPolish??!1}}async function f(a){let b=await (0,c.Q)(),e=b?.user?.id;return e?(await d.f.user.update({where:{id:e},data:{voiceAlwaysPolish:a}}),{ok:!0}):{ok:!1,reason:"unauth"}}(0,a.i(713095).ensureServerEntryExports)([e,f]),(0,b.registerServerReference)(e,"008d4830d31c7bd9c465e7b3795bc9580cd262b529",null),(0,b.registerServerReference)(f,"4004bd84390870206922060a7e1c6b0a44a7ab7693",null),a.s(["H",0,e,"z",0,f])}];
+
+//# sourceMappingURL=src_app_actions_voice_ts_19mk1fte11450._.js.map

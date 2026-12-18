@@ -1,0 +1,3 @@
+{
+  "/[locale]/receipt/[token]/page": "app/[locale]/receipt/[token]/page.js"
+}

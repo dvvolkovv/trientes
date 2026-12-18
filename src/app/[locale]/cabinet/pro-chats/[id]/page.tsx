@@ -6,7 +6,7 @@ import { CabinetSectionShell } from "@/components/cabinet/section-shell";
 import { readProThread } from "@/lib/specialists/threads";
 import { ProThreadView } from "@/components/specialist/pro-thread-view";
 import { CARD_ACTION } from "@/lib/company-card-ui";
-import { CardIcon } from "@/components/company-card/icons";
+import { LineIcon } from "@/components/icons/line-icon";
 
 export const dynamic = "force-dynamic";
 
@@ -36,7 +36,7 @@ export default async function ProThreadPage({
     >
       {view.otherIsSpecialist && view.otherUsername && (
         <Link href={`/${locale}/pro/${view.otherUsername}`} className={`${CARD_ACTION} mb-3`}>
-          <CardIcon name="user" />
+          <LineIcon name="user" />
           {t("proChats.openCard")}
         </Link>
       )}

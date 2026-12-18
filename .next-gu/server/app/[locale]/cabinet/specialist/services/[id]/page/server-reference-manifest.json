@@ -1,0 +1,85 @@
+{
+  "node": {
+    "4045cb8f32430a98301b2d7200a845a768ba327599": {
+      "workers": {
+        "app/[locale]/cabinet/specialist/services/[id]/page": {
+          "moduleId": 971961,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_0",
+      "filename": "src/components/navbar.tsx"
+    },
+    "40c5db805e138e40e0108f08df56bac22df8d77a35": {
+      "workers": {
+        "app/[locale]/cabinet/specialist/services/[id]/page": {
+          "moduleId": 971961,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_1",
+      "filename": "src/components/navbar.tsx"
+    },
+    "4097fb6931fb472f1fdd5ca833d8d72e7741c8972d": {
+      "workers": {
+        "app/[locale]/cabinet/specialist/services/[id]/page": {
+          "moduleId": 971961,
+          "async": false
+        }
+      },
+      "exportedName": "setCurrency",
+      "filename": "src/app/actions/currency.ts"
+    },
+    "40b3d98c96b6db146a49a26f8ad672d047b707df99": {
+      "workers": {
+        "app/[locale]/cabinet/specialist/services/[id]/page": {
+          "moduleId": 971961,
+          "async": false
+        }
+      },
+      "exportedName": "saveSpecialistService",
+      "filename": "src/app/actions/specialist-services.ts"
+    },
+    "60886cd722688bb0cbd237f6acbcf0790ff5dc9ba0": {
+      "workers": {
+        "app/[locale]/cabinet/specialist/services/[id]/page": {
+          "moduleId": 971961,
+          "async": false
+        }
+      },
+      "exportedName": "setServiceStatus",
+      "filename": "src/app/actions/specialist-services.ts"
+    },
+    "407704222e6333eb2a6726b3e852ff8911904f84ac": {
+      "workers": {
+        "app/[locale]/cabinet/specialist/services/[id]/page": {
+          "moduleId": 971961,
+          "async": false
+        }
+      },
+      "exportedName": "deleteSpecialistService",
+      "filename": "src/app/actions/specialist-services.ts"
+    },
+    "40eddf9ab153c13b6cc48c833ccac99def5dbd00bd": {
+      "workers": {
+        "app/[locale]/cabinet/specialist/services/[id]/page": {
+          "moduleId": 971961,
+          "async": false
+        }
+      },
+      "exportedName": "allowedCompanyIds",
+      "filename": "src/app/actions/specialist-services.ts"
+    },
+    "60d67551ccd12e5757b33534f71204d22c059b2da8": {
+      "workers": {
+        "app/[locale]/cabinet/specialist/services/[id]/page": {
+          "moduleId": 971961,
+          "async": false
+        }
+      },
+      "exportedName": "setServiceAvailableNow",
+      "filename": "src/app/actions/specialist-services.ts"
+    }
+  },
+  "edge": {}
+}

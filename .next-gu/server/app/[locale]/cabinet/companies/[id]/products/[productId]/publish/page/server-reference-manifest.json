@@ -1,0 +1,55 @@
+{
+  "node": {
+    "4045cb8f32430a98301b2d7200a845a768ba327599": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/products/[productId]/publish/page": {
+          "moduleId": 210808,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_0",
+      "filename": "src/components/navbar.tsx"
+    },
+    "40c5db805e138e40e0108f08df56bac22df8d77a35": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/products/[productId]/publish/page": {
+          "moduleId": 210808,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_1",
+      "filename": "src/components/navbar.tsx"
+    },
+    "4097fb6931fb472f1fdd5ca833d8d72e7741c8972d": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/products/[productId]/publish/page": {
+          "moduleId": 210808,
+          "async": false
+        }
+      },
+      "exportedName": "setCurrency",
+      "filename": "src/app/actions/currency.ts"
+    },
+    "780814c757d1afba4474e50733a4d33f861f727c51": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/products/[productId]/publish/page": {
+          "moduleId": 210808,
+          "async": false
+        }
+      },
+      "exportedName": "publishProduct",
+      "filename": "src/app/actions/products.ts"
+    },
+    "7011031bed9a7f538f1d871a092e8946cb0260fa84": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/products/[productId]/publish/page": {
+          "moduleId": 210808,
+          "async": false
+        }
+      },
+      "exportedName": "checkProductWithAi",
+      "filename": "src/app/actions/product-ai.ts"
+    }
+  },
+  "edge": {}
+}

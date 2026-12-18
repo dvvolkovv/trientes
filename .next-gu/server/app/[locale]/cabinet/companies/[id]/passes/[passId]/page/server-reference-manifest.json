@@ -1,0 +1,75 @@
+{
+  "node": {
+    "4045cb8f32430a98301b2d7200a845a768ba327599": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/passes/[passId]/page": {
+          "moduleId": 165557,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_0",
+      "filename": "src/components/navbar.tsx"
+    },
+    "40c5db805e138e40e0108f08df56bac22df8d77a35": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/passes/[passId]/page": {
+          "moduleId": 165557,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_1",
+      "filename": "src/components/navbar.tsx"
+    },
+    "4097fb6931fb472f1fdd5ca833d8d72e7741c8972d": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/passes/[passId]/page": {
+          "moduleId": 165557,
+          "async": false
+        }
+      },
+      "exportedName": "setCurrency",
+      "filename": "src/app/actions/currency.ts"
+    },
+    "401b4421f9427ee71c6e05ecf34329cb9abb936753": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/passes/[passId]/page": {
+          "moduleId": 165557,
+          "async": false
+        }
+      },
+      "exportedName": "cancelPass",
+      "filename": "src/app/actions/passes.ts"
+    },
+    "40af11ccf470ce7fedd0085d821e43d3dc68a791bd": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/passes/[passId]/page": {
+          "moduleId": 165557,
+          "async": false
+        }
+      },
+      "exportedName": "markPassVisit",
+      "filename": "src/app/actions/passes.ts"
+    },
+    "78f942991262237396e2c37fe985a945d18669595d": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/passes/[passId]/page": {
+          "moduleId": 165557,
+          "async": false
+        }
+      },
+      "exportedName": "reissuePassCode",
+      "filename": "src/app/actions/passes.ts"
+    },
+    "40c17e6684c900884d36d56932b3e00cc77c4412e6": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/passes/[passId]/page": {
+          "moduleId": 165557,
+          "async": false
+        }
+      },
+      "exportedName": "revertPassVisit",
+      "filename": "src/app/actions/passes.ts"
+    }
+  },
+  "edge": {}
+}

@@ -1,0 +1,3 @@
+module.exports=[407882,a=>{"use strict";let b=["COIN_CARD","COMPANY","POINT","EXCHANGE","FINTECH","COIN_REQUEST"];function c(a){return b.includes(a)}a.s(["M",0,50,"J",0,c,"i",0,function(a){let b=[];return 0===a.caseIds.length&&b.push("empty"),a.caseIds.length>50&&b.push("too_many"),a.reason.trim().length<3&&b.push("reason_too_short"),a.subjectTypes.some(a=>!c(a))&&b.push("not_spam_closable"),b}])}];
+
+//# sourceMappingURL=src_lib_cases_spam_ts_1vp0yu5ped9uf._.js.map

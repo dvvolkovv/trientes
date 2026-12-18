@@ -1,0 +1,55 @@
+{
+  "node": {
+    "4045cb8f32430a98301b2d7200a845a768ba327599": {
+      "workers": {
+        "app/[locale]/admin/requests/page": {
+          "moduleId": 842403,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_0",
+      "filename": "src/components/navbar.tsx"
+    },
+    "40c5db805e138e40e0108f08df56bac22df8d77a35": {
+      "workers": {
+        "app/[locale]/admin/requests/page": {
+          "moduleId": 842403,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_1",
+      "filename": "src/components/navbar.tsx"
+    },
+    "4097fb6931fb472f1fdd5ca833d8d72e7741c8972d": {
+      "workers": {
+        "app/[locale]/admin/requests/page": {
+          "moduleId": 842403,
+          "async": false
+        }
+      },
+      "exportedName": "setCurrency",
+      "filename": "src/app/actions/currency.ts"
+    },
+    "4006f1d2c7759c1c81b275fd33ab797c65e2587a62": {
+      "workers": {
+        "app/[locale]/admin/requests/page": {
+          "moduleId": 842403,
+          "async": false
+        }
+      },
+      "exportedName": "approveRequest",
+      "filename": "src/app/actions/admin-requests.ts"
+    },
+    "4028cb1205faf945f031a30c96f9e96e785e46589c": {
+      "workers": {
+        "app/[locale]/admin/requests/page": {
+          "moduleId": 842403,
+          "async": false
+        }
+      },
+      "exportedName": "rejectRequest",
+      "filename": "src/app/actions/admin-requests.ts"
+    }
+  },
+  "edge": {}
+}

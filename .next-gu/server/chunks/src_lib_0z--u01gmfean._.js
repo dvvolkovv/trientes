@@ -1,0 +1,3 @@
+module.exports=[13968,t=>{"use strict";t.s(["f",0,function(t,e){let s=`/${e}/cabinet`;return"string"!=typeof t||!t.startsWith("/")||t.startsWith("//")||t.startsWith("/\\")?s:t}])},75601,t=>{"use strict";var e=t.i(666680),s=t.i(698043);function n(){return"__Secure-authjs.session-token"}async function a(t){let a=(0,e.randomBytes)(32).toString("hex"),r=new Date(Date.now()+2592e6);return await s.f.session.create({data:{sessionToken:a,userId:t,expires:r}}),{name:n(),value:a,expires:r,httpOnly:!0,sameSite:"lax",secure:!0,path:"/"}}t.s(["Q",0,n,"J",0,a])}];
+
+//# sourceMappingURL=src_lib_0z--u01gmfean._.js.map

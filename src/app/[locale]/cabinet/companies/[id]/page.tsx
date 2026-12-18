@@ -383,7 +383,7 @@ export default async function CompanyManagementPage({
               <div className={TILE_GRID}>
                 <CabinetTile
                   href={`${base}/dashboard`}
-                  icon="📈"
+                  icon="trend"
                   label={td("title")}
                   value={counts?.todaySales ?? null}
                   hint={dashCards.map((card) => t(`dashboard.part.${card.key}`)).join(" · ")}

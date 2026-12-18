@@ -1,0 +1,12 @@
+var R=require("../../../../../chunks/[turbopack]_runtime.js")("server/app/[locale]/fintech/[slug]/opengraph-image/route.js")
+R.c("server/chunks/[externals]_next_dist_compiled_@vercel_og_index_node_1l1rg8lufz9j0.js")
+R.c("server/chunks/src_lib_og-logo_ts_0nog_w9l2xm73._.js")
+R.c("server/chunks/[root-of-the-server]__0kbe-5-j-ru4b._.js")
+R.c("server/chunks/node_modules_next_1lo724y0ayaf6._.js")
+R.c("server/chunks/[root-of-the-server]__15bjnu5yieigz._.js")
+R.c("server/chunks/node_modules_next_dist_1zpao19gb4gey._.js")
+R.c("server/chunks/_0-34ivi8zwtbo._.js")
+R.c("server/chunks/node_modules_next_dist_0asya_d53xspt._.js")
+R.c("server/chunks/1oeh_server_app_[locale]_fintech_[slug]_opengraph-image_route_actions_1qor33regc5u4.js")
+R.m(577443)
+module.exports=R.m(577443).exports

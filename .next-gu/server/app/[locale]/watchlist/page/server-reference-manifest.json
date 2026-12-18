@@ -1,0 +1,65 @@
+{
+  "node": {
+    "4045cb8f32430a98301b2d7200a845a768ba327599": {
+      "workers": {
+        "app/[locale]/watchlist/page": {
+          "moduleId": 346447,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_0",
+      "filename": "src/components/navbar.tsx"
+    },
+    "40c5db805e138e40e0108f08df56bac22df8d77a35": {
+      "workers": {
+        "app/[locale]/watchlist/page": {
+          "moduleId": 346447,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_1",
+      "filename": "src/components/navbar.tsx"
+    },
+    "4097fb6931fb472f1fdd5ca833d8d72e7741c8972d": {
+      "workers": {
+        "app/[locale]/watchlist/page": {
+          "moduleId": 346447,
+          "async": false
+        }
+      },
+      "exportedName": "setCurrency",
+      "filename": "src/app/actions/currency.ts"
+    },
+    "40010561b4364b88c4a5030727740cee42633d4349": {
+      "workers": {
+        "app/[locale]/watchlist/page": {
+          "moduleId": 346447,
+          "async": false
+        }
+      },
+      "exportedName": "toggleWatchlist",
+      "filename": "src/app/actions/watchlist.ts"
+    },
+    "4055bc1410c51f3ab177841a13d65c862f488a2494": {
+      "workers": {
+        "app/[locale]/watchlist/page": {
+          "moduleId": 346447,
+          "async": false
+        }
+      },
+      "exportedName": "toggleCardWatchlist",
+      "filename": "src/app/actions/watchlist.ts"
+    },
+    "4051c4b0da133fba8329051b56a629e7ba36d17e99": {
+      "workers": {
+        "app/[locale]/watchlist/page": {
+          "moduleId": 346447,
+          "async": false
+        }
+      },
+      "exportedName": "toggleExchangeWatchlist",
+      "filename": "src/app/actions/watchlist.ts"
+    }
+  },
+  "edge": {}
+}

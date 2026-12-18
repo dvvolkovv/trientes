@@ -1,0 +1,95 @@
+{
+  "node": {
+    "4045cb8f32430a98301b2d7200a845a768ba327599": {
+      "workers": {
+        "app/[locale]/cabinet/price-requests/[id]/page": {
+          "moduleId": 81014,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_0",
+      "filename": "src/components/navbar.tsx"
+    },
+    "40c5db805e138e40e0108f08df56bac22df8d77a35": {
+      "workers": {
+        "app/[locale]/cabinet/price-requests/[id]/page": {
+          "moduleId": 81014,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_1",
+      "filename": "src/components/navbar.tsx"
+    },
+    "4097fb6931fb472f1fdd5ca833d8d72e7741c8972d": {
+      "workers": {
+        "app/[locale]/cabinet/price-requests/[id]/page": {
+          "moduleId": 81014,
+          "async": false
+        }
+      },
+      "exportedName": "setCurrency",
+      "filename": "src/app/actions/currency.ts"
+    },
+    "400e451a30b7314c8201613553aa63c8432f621f1d": {
+      "workers": {
+        "app/[locale]/cabinet/price-requests/[id]/page": {
+          "moduleId": 81014,
+          "async": false
+        }
+      },
+      "exportedName": "acceptPriceAsBuyer",
+      "filename": "src/app/actions/retail-price.ts"
+    },
+    "60d6884ffb8a090dd7bf9e52e1569f0dcf7342db81": {
+      "workers": {
+        "app/[locale]/cabinet/price-requests/[id]/page": {
+          "moduleId": 81014,
+          "async": false
+        }
+      },
+      "exportedName": "acceptPriceAsSeller",
+      "filename": "src/app/actions/retail-price.ts"
+    },
+    "60102bfe42b2fa6cedd54054b3bfaac3b36159e3fc": {
+      "workers": {
+        "app/[locale]/cabinet/price-requests/[id]/page": {
+          "moduleId": 81014,
+          "async": false
+        }
+      },
+      "exportedName": "movePriceRequestAsBuyer",
+      "filename": "src/app/actions/retail-price.ts"
+    },
+    "700eb266b3c111763d583d0522efede5e2777467fe": {
+      "workers": {
+        "app/[locale]/cabinet/price-requests/[id]/page": {
+          "moduleId": 81014,
+          "async": false
+        }
+      },
+      "exportedName": "movePriceRequestAsSeller",
+      "filename": "src/app/actions/retail-price.ts"
+    },
+    "70fb908c689f2d5b4a5adcfcdcdc67bdfac2ea1e6a": {
+      "workers": {
+        "app/[locale]/cabinet/price-requests/[id]/page": {
+          "moduleId": 81014,
+          "async": false
+        }
+      },
+      "exportedName": "rejectPriceAsSeller",
+      "filename": "src/app/actions/retail-price.ts"
+    },
+    "601ee82df272decfb1396affd9455fe637210cd887": {
+      "workers": {
+        "app/[locale]/cabinet/price-requests/[id]/page": {
+          "moduleId": 81014,
+          "async": false
+        }
+      },
+      "exportedName": "withdrawPriceAsBuyer",
+      "filename": "src/app/actions/retail-price.ts"
+    }
+  },
+  "edge": {}
+}

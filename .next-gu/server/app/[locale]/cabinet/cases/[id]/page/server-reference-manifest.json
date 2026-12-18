@@ -1,0 +1,85 @@
+{
+  "node": {
+    "4045cb8f32430a98301b2d7200a845a768ba327599": {
+      "workers": {
+        "app/[locale]/cabinet/cases/[id]/page": {
+          "moduleId": 706930,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_0",
+      "filename": "src/components/navbar.tsx"
+    },
+    "40c5db805e138e40e0108f08df56bac22df8d77a35": {
+      "workers": {
+        "app/[locale]/cabinet/cases/[id]/page": {
+          "moduleId": 706930,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_1",
+      "filename": "src/components/navbar.tsx"
+    },
+    "4097fb6931fb472f1fdd5ca833d8d72e7741c8972d": {
+      "workers": {
+        "app/[locale]/cabinet/cases/[id]/page": {
+          "moduleId": 706930,
+          "async": false
+        }
+      },
+      "exportedName": "setCurrency",
+      "filename": "src/app/actions/currency.ts"
+    },
+    "40838a20876b9796d6074c806e25a3da1efab7b883": {
+      "workers": {
+        "app/[locale]/cabinet/cases/[id]/page": {
+          "moduleId": 706930,
+          "async": false
+        }
+      },
+      "exportedName": "sendApplicantMessage",
+      "filename": "src/app/actions/case-messages.ts"
+    },
+    "40d9c27a6d33bbd0ad6cda34f3623a2508359d5831": {
+      "workers": {
+        "app/[locale]/cabinet/cases/[id]/page": {
+          "moduleId": 706930,
+          "async": false
+        }
+      },
+      "exportedName": "sendStaffMessage",
+      "filename": "src/app/actions/case-messages.ts"
+    },
+    "008d4830d31c7bd9c465e7b3795bc9580cd262b529": {
+      "workers": {
+        "app/[locale]/cabinet/cases/[id]/page": {
+          "moduleId": 706930,
+          "async": false
+        }
+      },
+      "exportedName": "getVoiceAlwaysPolish",
+      "filename": "src/app/actions/voice.ts"
+    },
+    "4004bd84390870206922060a7e1c6b0a44a7ab7693": {
+      "workers": {
+        "app/[locale]/cabinet/cases/[id]/page": {
+          "moduleId": 706930,
+          "async": false
+        }
+      },
+      "exportedName": "setVoiceAlwaysPolish",
+      "filename": "src/app/actions/voice.ts"
+    },
+    "407919ca3bb6b3ab9181fea817555c5dd2d47d8cfe": {
+      "workers": {
+        "app/[locale]/cabinet/cases/[id]/page": {
+          "moduleId": 706930,
+          "async": false
+        }
+      },
+      "exportedName": "markCaseRead",
+      "filename": "src/app/actions/case-messages.ts"
+    }
+  },
+  "edge": {}
+}

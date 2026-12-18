@@ -1,0 +1,12 @@
+var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/geo/country/route.js")
+R.c("server/chunks/[root-of-the-server]__1w2s_kc4seqg8._.js")
+R.c("server/chunks/src_lib_export-control_rules_ts_1qd6xhnp3m409._.js")
+R.c("server/chunks/node_modules_next_1lo724y0ayaf6._.js")
+R.c("server/chunks/src_lib_countries_ts_0bfchxatd8w-y._.js")
+R.c("server/chunks/node_modules_next_dist_0asya_d53xspt._.js")
+R.c("server/chunks/node_modules_next_dist_1zpao19gb4gey._.js")
+R.c("server/chunks/[root-of-the-server]__15bjnu5yieigz._.js")
+R.c("server/chunks/_14dbwvuig69n5._.js")
+R.c("server/chunks/_next-internal_server_app_api_geo_country_route_actions_0yo8oqjjlqwhb.js")
+R.m(847667)
+module.exports=R.m(847667).exports

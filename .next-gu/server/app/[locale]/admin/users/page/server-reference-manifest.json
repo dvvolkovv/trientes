@@ -1,0 +1,45 @@
+{
+  "node": {
+    "4045cb8f32430a98301b2d7200a845a768ba327599": {
+      "workers": {
+        "app/[locale]/admin/users/page": {
+          "moduleId": 133848,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_0",
+      "filename": "src/components/navbar.tsx"
+    },
+    "40c5db805e138e40e0108f08df56bac22df8d77a35": {
+      "workers": {
+        "app/[locale]/admin/users/page": {
+          "moduleId": 133848,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_1",
+      "filename": "src/components/navbar.tsx"
+    },
+    "4097fb6931fb472f1fdd5ca833d8d72e7741c8972d": {
+      "workers": {
+        "app/[locale]/admin/users/page": {
+          "moduleId": 133848,
+          "async": false
+        }
+      },
+      "exportedName": "setCurrency",
+      "filename": "src/app/actions/currency.ts"
+    },
+    "401d9c38f314bb1430478b93b67311b1800945807c": {
+      "workers": {
+        "app/[locale]/admin/users/page": {
+          "moduleId": 133848,
+          "async": false
+        }
+      },
+      "exportedName": "setUserRole",
+      "filename": "src/app/actions/admin-users.ts"
+    }
+  },
+  "edge": {}
+}

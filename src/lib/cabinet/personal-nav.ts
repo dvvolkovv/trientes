@@ -15,6 +15,8 @@
  * разных предметов. Прежние адреса отвечают 30x на профиль с якорем.
  */
 
+import type { LineIconName } from "@/lib/ui/line-icons";
+
 /**
  * Контекст — «шапка», в которой человек сейчас работает (ТЗ универсального
  * профиля). Их два, и оба наши: клиент и специалист. Компании контекстом не
@@ -37,8 +39,15 @@ export type CabinetTileDef = {
    * плитки там нет вовсе: «пусто» честнее, чем раздел, которому нечего показать.
    */
   at: Partial<Record<CabinetContext, CabinetGroup>>;
-  /** Знак на плитке. Один символ: растр и svg чужого хоста тут не нужны. */
-  icon: string;
+  /**
+   * Знак на плитке — имя из закрытого набора линейных знаков
+   * (`src/lib/ui/line-icons.ts`). Прежде это была строка-эмодзи, и повторов было
+   * восемь: 🧾 стоял и у кассы, и у журнала, 🤝 — сразу у трёх разделов. ТЗ
+   * просит «значок = один смысл, без повторов»; имя из набора делает повтор
+   * видимым глазом и проверяемым тестом, а эмодзи рядом с линейными знаками
+   * карточки читались как наклейки из другой программы (разбор CV).
+   */
+  icon: LineIconName;
   /** Полный путь строки в переводах — подпись плитки и заголовок раздела. */
   labelKey: string;
   /** Подпись помельче под названием. */
@@ -86,7 +95,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
     key: "notifications",
     at: { client: "me", pro: "work" },
     path: "notifications",
-    icon: "🔔",
+    icon: "bell",
     labelKey: "notifications.title",
     hintKey: "cabinet.hub.hint.notifications",
     counter: "notifications",
@@ -95,7 +104,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
     key: "alerts",
     at: { client: "me" },
     path: "alerts",
-    icon: "📈",
+    icon: "trend",
     labelKey: "cabinet.alerts.title",
     counter: "alerts",
   },
@@ -103,7 +112,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
     key: "interests",
     at: { client: "me" },
     path: "interests",
-    icon: "🧭",
+    icon: "compass",
     labelKey: "cabinetInterests.title",
     hintKey: "cabinet.hub.hint.interests",
   },
@@ -115,7 +124,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
     key: "findPro",
     at: { client: "buy" },
     path: "pro",
-    icon: "🔎",
+    icon: "search",
     labelKey: "proDirectory.title",
     hintKey: "cabinet.hub.hint.findPro",
     external: true,
@@ -128,7 +137,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
     at: { client: "earn", pro: "work" },
     hideInClientWhenPro: true,
     path: "specialist",
-    icon: "🧰",
+    icon: "wrench",
     labelKey: "cabinetSpecialist.title",
     hintKey: "cabinet.hub.hint.specialist",
   },
@@ -138,7 +147,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
     key: "orders",
     at: { client: "buy", pro: "work" },
     path: "orders",
-    icon: "📋",
+    icon: "list",
     labelKey: "serviceOrder.listTitle",
     hintKey: "cabinet.hub.hint.orders",
     counter: "orders",
@@ -150,7 +159,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
     key: "offers",
     at: { pro: "work" },
     path: "offers",
-    icon: "💼",
+    icon: "briefcase",
     labelKey: "companyOffers.personTitle",
     hintKey: "cabinet.hub.hint.offers",
     counter: "offers",
@@ -162,7 +171,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
     key: "dossier",
     at: { pro: "work" },
     path: "dossier",
-    icon: "🎓",
+    icon: "diploma",
     labelKey: "dossier.title",
     hintKey: "cabinet.hub.hint.dossier",
   },
@@ -174,7 +183,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
     key: "referrals",
     at: { client: "earn" },
     path: "referrals",
-    icon: "🎁",
+    icon: "gift",
     labelKey: "referrals.mine.title",
     hintKey: "cabinet.hub.hint.referrals",
     counter: "referrals",
@@ -186,7 +195,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
     key: "minis",
     at: { client: "earn" },
     path: "mini",
-    icon: "🥕",
+    icon: "basket",
     labelKey: "cabinetMini.title",
     hintKey: "cabinet.hub.hint.minis",
     counter: "minis",
@@ -195,7 +204,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
     key: "proChats",
     at: { client: "talk", pro: "work" },
     path: "pro-chats",
-    icon: "🛠",
+    icon: "chat",
     labelKey: "proChats.title",
     counter: "proChats",
   },
@@ -206,7 +215,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
     key: "priceRequests",
     at: { client: "buy" },
     path: "price-requests",
-    icon: "🤝",
+    icon: "handshake",
     labelKey: "priceRequests.title",
     hintKey: "cabinet.hub.hint.priceRequests",
     counter: "priceRequests",
@@ -218,7 +227,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
     key: "productInvites",
     at: { client: "market" },
     path: "product-invites",
-    icon: "🤝",
+    icon: "passport",
     labelKey: "cabinetProductInvites.title",
     hintKey: "cabinet.hub.hint.productInvites",
     counter: "productInvites",
@@ -226,7 +235,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
   {
     key: "cases",
     path: "cases",
-    icon: "📨",
+    icon: "inbox",
     labelKey: "cabinet.cases.title",
     counter: "cases",
     at: { client: "talk" },
@@ -235,14 +244,14 @@ export const CABINET_TILES: CabinetTileDef[] = [
     key: "companies",
     at: { client: "market" },
     path: "companies",
-    icon: "🏢",
+    icon: "building",
     labelKey: "cabinet.companies.title",
     counter: "companies",
   },
   {
     key: "coins",
     path: "coins",
-    icon: "🪙",
+    icon: "crypto",
     labelKey: "cabinet.coins.title",
     counter: "coins",
     at: { client: "market" },
@@ -251,7 +260,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
     key: "exchanges",
     at: { client: "market" },
     path: "exchanges",
-    icon: "🏦",
+    icon: "scales",
     labelKey: "cabinet.exchanges.title",
     counter: "exchanges",
   },
@@ -259,7 +268,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
     key: "messages",
     at: { client: "talk" },
     path: "messages",
-    icon: "✉️",
+    icon: "mail",
     labelKey: "customerMessages.myTitle",
     counter: "messages",
   },
@@ -267,7 +276,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
     key: "subscriptions",
     at: { client: "me" },
     path: "subscriptions",
-    icon: "📣",
+    icon: "megaphone",
     labelKey: "promos.subscriptions.title",
     counter: "subscriptions",
   },
@@ -277,7 +286,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
     key: "classes",
     at: { client: "buy" },
     path: "classes",
-    icon: "📅",
+    icon: "cal",
     labelKey: "classes.myBookings.title",
     hintKey: "cabinet.hub.hint.classes",
     counter: "classes",
@@ -288,7 +297,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
     key: "passes",
     at: { client: "buy" },
     path: "passes",
-    icon: "🎟",
+    icon: "ticket",
     labelKey: "passes.mine.title",
     hintKey: "cabinet.hub.hint.passes",
     counter: "passes",
@@ -300,7 +309,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
     key: "courses",
     at: { client: "buy" },
     path: "courses",
-    icon: "▶",
+    icon: "play",
     labelKey: "myCourses.title",
     hintKey: "cabinet.hub.hint.courses",
     counter: "courses",
@@ -311,7 +320,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
     key: "receipts",
     at: { client: "buy" },
     path: "receipts",
-    icon: "🧾",
+    icon: "receipt",
     labelKey: "receipt.myTitle",
     hintKey: "cabinet.hub.hint.receipts",
     counter: "receipts",
@@ -320,7 +329,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
     key: "loyalty",
     at: { client: "buy" },
     path: "loyalty",
-    icon: "🎁",
+    icon: "percent",
     labelKey: "loyalty.levels.title",
     hintKey: "cabinet.hub.hint.loyalty",
   },
@@ -328,7 +337,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
     key: "admin",
     at: { client: "service" },
     path: "admin/queues",
-    icon: "🛡️",
+    icon: "shield",
     labelKey: "cabinet.admin.title",
     hintKey: "cabinet.hub.hint.admin",
     staffOnly: true,
@@ -338,7 +347,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
     key: "appearance",
     at: { client: "service" },
     path: "appearance",
-    icon: "🎨",
+    icon: "palette",
     labelKey: "cabinet.appearance.title",
     hintKey: "cabinet.hub.hint.appearance",
   },

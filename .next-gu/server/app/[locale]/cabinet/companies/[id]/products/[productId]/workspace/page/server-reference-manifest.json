@@ -1,0 +1,75 @@
+{
+  "node": {
+    "4045cb8f32430a98301b2d7200a845a768ba327599": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/products/[productId]/workspace/page": {
+          "moduleId": 546503,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_0",
+      "filename": "src/components/navbar.tsx"
+    },
+    "40c5db805e138e40e0108f08df56bac22df8d77a35": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/products/[productId]/workspace/page": {
+          "moduleId": 546503,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_1",
+      "filename": "src/components/navbar.tsx"
+    },
+    "4097fb6931fb472f1fdd5ca833d8d72e7741c8972d": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/products/[productId]/workspace/page": {
+          "moduleId": 546503,
+          "async": false
+        }
+      },
+      "exportedName": "setCurrency",
+      "filename": "src/app/actions/currency.ts"
+    },
+    "603acf5061386965861efb4bc4cd8e9ae4633a20be": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/products/[productId]/workspace/page": {
+          "moduleId": 546503,
+          "async": false
+        }
+      },
+      "exportedName": "createTask",
+      "filename": "src/app/actions/company-tasks.ts"
+    },
+    "40f8b7ce9ff35a51bd402f9bd283767a8c112a2883": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/products/[productId]/workspace/page": {
+          "moduleId": 546503,
+          "async": false
+        }
+      },
+      "exportedName": "addProductNote",
+      "filename": "src/app/actions/product-notes.ts"
+    },
+    "40b3ee907e6f0888a7d79e19c6805a974545e31fa7": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/products/[productId]/workspace/page": {
+          "moduleId": 546503,
+          "async": false
+        }
+      },
+      "exportedName": "reopenProductNote",
+      "filename": "src/app/actions/product-notes.ts"
+    },
+    "405fb4b5e60bc9bfa9447b2e109fadf1d26b3593d6": {
+      "workers": {
+        "app/[locale]/cabinet/companies/[id]/products/[productId]/workspace/page": {
+          "moduleId": 546503,
+          "async": false
+        }
+      },
+      "exportedName": "resolveProductNote",
+      "filename": "src/app/actions/product-notes.ts"
+    }
+  },
+  "edge": {}
+}

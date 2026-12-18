@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ADMIN_TILE } from "@/lib/admin-ui";
+import { LineIcon, type LineIconName } from "@/components/icons/line-icon";
 
 /**
  * Плитка кабинета предприятия (слайс BM). Вид взят из `ADMIN_TILE` — того же
@@ -25,7 +26,11 @@ export function CabinetTile({
    * (правило BG), поэтому она остаётся на месте и говорит причину строкой подсказки.
    */
   href: string | null;
-  icon: string;
+  /**
+   * Имя линейного знака (слайс GU). Не строка-эмодзи: набор закрытый, повтор смысла
+   * виден глазом, а знак принимает цвет строки — как у карточки предприятия (CV).
+   */
+  icon: LineIconName;
   label: string;
   /** Число на плитке. `null` — числа у этой плитки нет (группа, например). */
   value?: number | null;
@@ -42,7 +47,7 @@ export function CabinetTile({
         className={`${ADMIN_TILE} @container opacity-60`}
         aria-disabled="true"
       >
-        <div className="flex h-9 w-9 items-center justify-center rounded-[11px] bg-card-alt text-base">{icon}</div>
+        <div className="flex h-9 w-9 items-center justify-center rounded-[11px] bg-card-alt text-muted-strong"><LineIcon name={icon} className="h-[19px] w-[19px]" /></div>
         <div>
           <div className="mt-1 text-[13px] font-semibold leading-tight">{label}</div>
           {hint ? <div className="mt-0.5 text-[10.5px] leading-snug text-muted">{hint}</div> : null}
@@ -66,9 +71,9 @@ export function CabinetTile({
       ) : null}
       <div
         style={colorHex ? { backgroundColor: `${colorHex}26` } : undefined}
-        className="flex h-9 w-9 items-center justify-center rounded-[11px] bg-card-alt text-base"
+        className="flex h-9 w-9 items-center justify-center rounded-[11px] bg-card-alt text-muted-strong"
       >
-        {icon}
+        <LineIcon name={icon} className="h-[19px] w-[19px]" />
       </div>
       <div>
         {value !== null && value !== undefined ? (

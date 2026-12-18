@@ -1599,7 +1599,7 @@
     "transfers": "Correspondances : {count}",
     "transitDirect": "Direct",
     "noTransit": "Pas d'itinéraire en transport ici",
-    "dataNote": "Places from OpenStreetMap contributors (crypto-payment tags); routing by OSRM; geocoding by Nominatim. Coverage is community-sourced and skewed toward Bitcoin/Lightning.",
+    "dataNote": "Lieux provenant des contributeurs OpenStreetMap (balises de paiement crypto) ; itinéraires par OSRM (à pied/voiture) et Transitous (transports publics) ; géocodage par Nominatim. La couverture est fournie par la communauté et biaisée en faveur de Bitcoin/Lightning",
     "watchVideo": "Suivre",
     "streetview": "Alentours",
     "streetviewTitle": "Autour de ce point",
@@ -7014,7 +7014,7 @@
       "hint": "Codes QR pour l'emballage : un pour le passeport, un par lot — un acheteur qui scanne l'emballage voit si son lot a été rappelé.",
       "open": "Ouvrir les étiquettes"
     },
-    "sizeChartHint": "Pour les vêtements et les chaussures : indiquez comment vos tailles correspondent aux systèmes US, EU, UK, JP et CN. Les acheteurs voient ce tableau au fur et à mesure que vous le remplissez — nous ne convertissons pas les tailles d'une marque en celles d'une autre.",
+    "sizeChartHint": "Pour les vêtements et les chaussures : indiquez comment vos tailles correspondent aux tailles US, EU, UK, JP et CN. Les acheteurs voient ce tableau au fur et à mesure que vous le remplissez — nous ne traduisons pas les tailles d’une marque vers une autre",
     "sizeMeasurePlaceholder": "Tour de poitrine, longueur du pied…",
     "sizeLabel": "Sur l'étiquette",
     "sizeMeasureCm": "Mesure, cm",
@@ -11615,7 +11615,7 @@
       "title": "Écriture — avec une clé",
       "body": "Deux droits d'écriture : offers:write pour les prix et stock:write pour les quantités. Chaque écriture passe par exactement la même fonction que celle utilisée par le cabinet, donc les mêmes garde‑fous s'appliquent : l'autorisation du fabricant de vendre, le filtre pays, l'exigence de licence, un rappel produit actif et la règle selon laquelle seul le propriétaire du cours peut vendre un cours.",
       "partial": "Une écriture est partielle : ce que vous ne nommez pas ne change pas. Une offre porte deux douzaines de champs de plus — classe, pass, cours, garantie et conditions par pays — et remplacer toute la ligne effacerait silencieusement ce que votre système ne connaît pas. Un champ inconnu est refusé par son nom plutôt qu'ignoré.",
-      "idempotency": "Répéter un PUT est inoffensif par nature ; répéter une entrée de marchandises ne l'est pas. Passez external_id — votre propre clé pour le mouvement — et une répétition renvoie exactement le même mouvement avec duplicate: true au lieu de mettre les articles en rayon deux fois.",
+      "idempotency": "Répéter un PUT est inoffensif par nature ; répéter une entrée de marchandises ne l’est pas. Passez external_id — votre propre clé pour le mouvement — et une répétition renverra exactement le même mouvement avec duplicate: true au lieu de mettre les marchandises en stock deux fois",
       "kinds": "Mouvements acceptés : RECEIPT, ISSUE et ADJUST (une correction nécessite une note). Un transfert avec un transporteur n'est pas accepté et le dit : il se fait en trois étapes avec une personne responsable de chacune, et une porte qui ne peut faire que la première laisserait les marchandises au transporteur pour de bon.",
       "limits": "Les mêmes plafonds que pour une personne : 500 mouvements par jour et par société, comptés par le même compteur. Une clé ne contourne pas une limite qu'une personne ne peut pas contourner.",
       "passport": "Le passeport lui‑même n'est pas écrit via l'API : le consentement qui le publie dans le cloud est signé par une personne, et une modification d'un bloc publié passe par une approbation. Rien n'est non plus signé dans une blockchain — le projet n'a jamais envoyé de transaction."
