@@ -1,3 +1,0 @@
-module.exports=[868791,t=>{"use strict";function r(t){let r=t.filter(t=>{var r;return!t.hiddenAt&&"number"==typeof(r=t.stars)&&Number.isInteger(r)&&r>=1&&r<=5}),e={};for(let t=1;t<=5;t++)e[t]=0;for(let t of r)e[t.stars]=(e[t.stars]??0)+1;return 0===r.length?{average:null,count:0,histogram:e}:{average:Math.round(r.reduce((t,r)=>t+r.stars,0)/r.length*10)/10,count:r.length,histogram:e}}t.i(698902),t.i(698043),t.s(["g",0,8388608,"M",0,function(t){return r(t.filter(t=>null!==t.instructorStars).map(t=>({stars:t.instructorStars,hiddenAt:t.hiddenAt})))},"o",0,r],868791)}];
-
-//# sourceMappingURL=src_lib_reviews_rules_ts_1rhlc8fp8bl8d._.js.map

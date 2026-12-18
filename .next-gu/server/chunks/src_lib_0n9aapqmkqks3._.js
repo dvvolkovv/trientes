@@ -1,3 +1,0 @@
-module.exports=[934752,e=>{"use strict";let t=["food","drinks","electronics","clothing","home","beauty","health","auto","industrial","materials","agriculture","services","other"];e.s(["w",0,t,"d",0,function(e){return"string"==typeof e&&t.includes(e)}])},14229,e=>{"use strict";e.s(["f",0,function(e){let t=(e??"").replace(/[\s-]/g,"");if(!/^\d+$/.test(t)||/^0+$/.test(t))return null;let l=12===t.length?`0${t}`:t;if(13!==l.length&&8!==l.length)return null;let r=l.slice(0,-1),n=Number(l.slice(-1));return function(e){let t=0;for(let l=e.length-1,r=3;l>=0;l-=1,r=3===r?1:3)t+=Number(e[l])*r;return(10-t%10)%10}(r)===n?l:null}])},913138,e=>{"use strict";e.s(["f",0,{deletedAt:null}])}];
-
-//# sourceMappingURL=src_lib_0n9aapqmkqks3._.js.map

@@ -1,3 +1,0 @@
-module.exports=[25435,a=>{"use strict";var b=a.i(405050);let c=(0,b.createServerReference)("4070d863514f3921bbdf9661ba61c482426b271cc2",b.callServer,void 0,b.findSourceMapURL,"requestOrDeleteCompany");a.s(["f",0,c])},116923,a=>{"use strict";var b=a.i(405050);let c=(0,b.createServerReference)("40b9926a4754315e8f5b36556a5addc3293f7c07f5",b.callServer,void 0,b.findSourceMapURL,"requestOrDeletePoint");a.s(["f",0,c])}];
-
-//# sourceMappingURL=src_app_actions_0cbbl71gtzax9._.js.map

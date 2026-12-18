@@ -1,3 +1,0 @@
-module.exports=[730929,a=>{"use strict";var c=a.i(698043);async function o(a){try{await c.f.companyActionLog.create({data:{companyId:a.companyId,actorUserId:a.actorUserId,action:a.action,subject:a.subject?.slice(0,200)??null,meta:a.meta??void 0}})}catch(c){console.error("company_action_log_failed",a.companyId,a.action,c)}}a.s(["f",0,o])}];
-
-//# sourceMappingURL=src_lib_company-team_journal_ts_1oczav87if6jg._.js.map

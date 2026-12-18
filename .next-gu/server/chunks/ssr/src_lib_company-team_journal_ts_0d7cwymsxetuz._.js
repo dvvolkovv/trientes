@@ -1,3 +1,0 @@
-module.exports=[928484,a=>{"use strict";var b=a.i(766518);async function c(a){try{await b.f.companyActionLog.create({data:{companyId:a.companyId,actorUserId:a.actorUserId,action:a.action,subject:a.subject?.slice(0,200)??null,meta:a.meta??void 0}})}catch(b){console.error("company_action_log_failed",a.companyId,a.action,b)}}async function d(a,c=200){return b.f.companyActionLog.findMany({where:{companyId:a},orderBy:{createdAt:"desc"},take:c,select:{id:!0,action:!0,subject:!0,meta:!0,createdAt:!0,actor:{select:{username:!0,name:!0,email:!0}}}})}a.s(["z",0,200,"H",0,c,"M",0,d])}];
-
-//# sourceMappingURL=src_lib_company-team_journal_ts_0d7cwymsxetuz._.js.map

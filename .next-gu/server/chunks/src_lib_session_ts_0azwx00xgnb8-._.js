@@ -1,3 +1,0 @@
-module.exports=[75601,e=>{"use strict";var t=e.i(666680),a=e.i(698043);function n(){return"__Secure-authjs.session-token"}async function s(e){let s=(0,t.randomBytes)(32).toString("hex"),r=new Date(Date.now()+2592e6);return await a.f.session.create({data:{sessionToken:s,userId:e,expires:r}}),{name:n(),value:s,expires:r,httpOnly:!0,sameSite:"lax",secure:!0,path:"/"}}e.s(["Q",0,n,"J",0,s])}];
-
-//# sourceMappingURL=src_lib_session_ts_0azwx00xgnb8-._.js.map

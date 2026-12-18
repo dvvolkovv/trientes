@@ -1,3 +1,0 @@
-module.exports=[912714,(e,p,t)=>{p.exports=e.x("node:fs/promises",()=>require("node:fs/promises"))},750227,(e,p,t)=>{p.exports=e.x("node:path",()=>require("node:path"))},110956,e=>{"use strict";let p={"application/pdf":"pdf","image/png":"png","image/jpeg":"jpg","image/webp":"webp"},t=/^[0-9a-f]{24}\.(pdf|png|jpg|webp)$/;e.s(["B",0,8388608,"L",0,function(e){return p[e]??null},"S",0,function(e){return t.test(e)}])},73069,e=>{"use strict";e.s(["x",0,3,"J",0,2e3,"f",0,30,"A",0,50,"U",0,10])}];
-
-//# sourceMappingURL=%5Broot-of-the-server%5D__1xkhu-j99lau0._.js.map

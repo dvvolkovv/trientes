@@ -1,3 +1,0 @@
-module.exports=[609220,a=>{"use strict";let b=null;a.s(["v",0,function(){if(b)return b;let a=Intl.supportedValuesOf;return b="function"==typeof a?a.call(Intl,"timeZone"):["UTC"]},"Y",0,function(a){try{return new Intl.DateTimeFormat("en-GB",{timeZone:a}).resolvedOptions().timeZone}catch{return null}},"h",0,function(a){if(!a)return!1;try{return new Intl.DateTimeFormat("en-GB",{timeZone:a}),!0}catch{return!1}}])}];
-
-//# sourceMappingURL=src_lib_timezones_ts_1env72082ng1f._.js.map

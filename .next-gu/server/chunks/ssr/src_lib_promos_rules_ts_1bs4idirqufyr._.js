@@ -1,3 +1,0 @@
-module.exports=[724674,a=>{"use strict";let b=new Set(["com","net","org","info","biz","shop","store","app","dev","io","me","co","xyz","top","site","online","link","cc","tv","cloud","ai","eu","ru","ua","by","kz","de","at","ch","cz","sk","pl","fr","it","es","nl","uk","tr","pt","ro","hu","hr","si","bg","gr","se","no","fi","dk","ie","be"]);a.s(["V",0,600,"P",0,function(a){let c=a.toLowerCase();if(c.includes("://")||/(^|[^a-z0-9])www\./.test(c)||/[a-z0-9][a-z0-9._%+-]*@[a-z0-9][a-z0-9.-]*\.[a-z]{2,}/.test(c)||/[a-z0-9][a-z0-9-]*\.[a-z]{2,24}\//.test(c))return!0;for(let a of c.matchAll(/[a-z0-9][a-z0-9-]*\.([a-z]{2,24})(?![a-z0-9-])/g))if(b.has(a[1]))return!0;return!1}])}];
-
-//# sourceMappingURL=src_lib_promos_rules_ts_1bs4idirqufyr._.js.map

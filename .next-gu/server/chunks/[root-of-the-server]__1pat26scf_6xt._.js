@@ -1,3 +1,0 @@
-module.exports=[300794,(e,s,d)=>{s.exports=e.x("node:dns/promises",()=>require("node:dns/promises"))},789436,e=>{"use strict";e.s(["i",0,{OR:[{companyId:null},{company:{deletedAt:null,suspendedAt:null}}]},"g",0,{status:"APPROVED",deletedAt:null,suspendedAt:null}])},73069,e=>{"use strict";e.s(["x",0,3,"J",0,2e3,"f",0,30,"A",0,50,"U",0,10])}];
-
-//# sourceMappingURL=%5Broot-of-the-server%5D__1pat26scf_6xt._.js.map

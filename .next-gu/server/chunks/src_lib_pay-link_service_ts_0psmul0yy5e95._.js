@@ -1,3 +1,0 @@
-module.exports=[430333,e=>{"use strict";async function t(e,t){let n=e.headers.get("content-length");if(null!==n&&Number(n)>t)return null;let r=e.body;if(!r){let n=await e.text();return n.length>t?null:n}let l=r.getReader(),a=[],u=0;for(;;){let{done:e,value:n}=await l.read();if(e)break;if(n){if((u+=n.byteLength)>t)return await l.cancel().catch(()=>{}),null;a.push(n)}}let i=new Uint8Array(u),c=0;for(let e of a)i.set(e,c),c+=e.byteLength;return new TextDecoder().decode(i)}e.s(["l",0,"https://pay.trientes.com","z",0,t])}];
-
-//# sourceMappingURL=src_lib_pay-link_service_ts_0psmul0yy5e95._.js.map

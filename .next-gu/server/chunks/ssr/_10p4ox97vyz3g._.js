@@ -1,3 +1,0 @@
-module.exports=[684739,a=>{"use strict";var b=a.i(438562),c=a.i(601521),d=a.i(616947);a.S([b,"4045cb8f32430a98301b2d7200a845a768ba327599,$,40c5db805e138e40e0108f08df56bac22df8d77a35,a",0,c,"4097fb6931fb472f1fdd5ca833d8d72e7741c8972d,f",0,d,"0061c93e08f921e6bdf3f0477f408e257f90d6d07c,p,40995f65b678a8c9282f8a0701480eda892d9ec4a9,s"],684739)},189754,a=>{"use strict";a.s(["f",0,function(a){let b=a.headers.get("x-forwarded-for");if(b){let a=b.split(",")[0]?.trim();if(a)return a}let c=a.headers.get("x-real-ip");return c?c.trim():"unknown"}])}];
-
-//# sourceMappingURL=_10p4ox97vyz3g._.js.map

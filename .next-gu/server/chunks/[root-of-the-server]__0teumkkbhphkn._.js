@@ -1,3 +1,0 @@
-module.exports=[912714,(e,t,s)=>{t.exports=e.x("node:fs/promises",()=>require("node:fs/promises"))},750227,(e,t,s)=>{t.exports=e.x("node:path",()=>require("node:path"))},75601,e=>{"use strict";var t=e.i(666680),s=e.i(698043);function n(){return"__Secure-authjs.session-token"}async function r(e){let r=(0,t.randomBytes)(32).toString("hex"),a=new Date(Date.now()+2592e6);return await s.f.session.create({data:{sessionToken:r,userId:e,expires:a}}),{name:n(),value:r,expires:a,httpOnly:!0,sameSite:"lax",secure:!0,path:"/"}}e.s(["Q",0,n,"J",0,r])}];
-
-//# sourceMappingURL=%5Broot-of-the-server%5D__0teumkkbhphkn._.js.map

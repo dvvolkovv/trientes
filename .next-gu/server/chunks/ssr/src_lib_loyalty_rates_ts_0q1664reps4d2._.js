@@ -1,3 +1,0 @@
-module.exports=[992162,a=>{"use strict";var b=a.i(25360);a.s(["n",0,function(a){let b=a.categories.length>0?Math.max(...a.categories):null,c=null!==b&&(null===a.base||b>a.base)?b:null;return null===a.base&&null===c?null:{base:a.base,max:c}},"W",0,function(a){return null!==a.offer?{percent:a.offer,source:"offer"}:null!==a.category?{percent:a.category,source:"category"}:null!==a.company?{percent:a.company,source:"company"}:null},"Z",0,function(a){let c=a.trim();if(!c)return{ok:!0,value:null};let d=(0,b.E)(c);return null===d||d<b.O||d>b.Q?{ok:!1,reason:"cashback_invalid"}:{ok:!0,value:d}}])}];
-
-//# sourceMappingURL=src_lib_loyalty_rates_ts_0q1664reps4d2._.js.map

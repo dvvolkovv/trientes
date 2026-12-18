@@ -1,3 +1,0 @@
-module.exports=[256440,a=>{"use strict";a.i(972123).R.map(a=>a.key),a.s(["S",0,{COIN_CARD:["coinCards"],COMPANY:["companies"],COMPANY_REVISION:["companies"],POINT:["points"],EXCHANGE:["exchanges"],FINTECH:["fintech"],KYB:["kyb"],COIN_REQUEST:["coinRequests"],POINT_REPORT:["points","pointReports"],PRODUCT_CLAIM:["products"],PRODUCT_REPORT:["products"],COMPANY_AD:["ads"],DOMAIN_CLAIM:["domainClaims"],MEDIA_CLAIM:["mediaClaims"]},"N",0,function(a,b){switch(a){case"unauth":return`/${b}/login?next=/${b}/admin`;case"mfa_setup":return`/${b}/mfa/setup`;case"mfa_verify":return`/${b}/mfa`;case"no_access":return`/${b}/cabinet`}}])}];
-
-//# sourceMappingURL=src_lib_authz_map_ts_1k6b59s3umqny._.js.map
