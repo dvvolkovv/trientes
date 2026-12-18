@@ -4631,6 +4631,14 @@
       "waitlistCancelled": {
         "subject": "Clase cancelada: {name}",
         "body": "Estabas en la cola para “{name}” ({company}), {when}. {company} canceló esta clase, por lo que la cola se cierra.\n\nMotivo: {reason}"
+      },
+      "contactsAsked": {
+        "subject": "{company} solicita tus datos de contacto",
+        "body": "El estudio {company} quiere ver tu teléfono y correo electrónico para poder contactarte sobre las clases. Tú decides: ábrelos en tu gabinete, en “Mis clases”, o deja los mensajes solo en Trientes"
+      },
+      "remindManual": {
+        "subject": "Recordatorio: {name}",
+        "body": "{company} te recuerda {name} el {when}"
       }
     },
     "passes": {
@@ -8006,7 +8014,10 @@
       "PRODUCT_IMAGE_SAVED": "Imagen de IA guardada en el pasaporte",
       "COMPANY_ACTIVITIES_SET": "Actividades comerciales establecidas",
       "COMPANY_MODULE_SET": "Módulo de gabinete cambiado",
-      "COMPANY_MODE_SET": "Modo de trabajo cambiado"
+      "COMPANY_MODE_SET": "Modo de trabajo cambiado",
+      "CLASS_GROUP_MESSAGE": "Escribió en el grupo de la clase",
+      "CLASS_GROUP_REMINDED": "Recordó a la clase",
+      "CLASS_CONTACTS_REQUESTED": "Pidió los contactos de un estudiante"
     }
   },
   "cabinetTasks": {
@@ -10629,6 +10640,20 @@
         "price_not_public": "Esta oferta no tiene un precio público — acúerda el precio primero",
         "sale_failed": "No se pudo emitir el recibo — revisa el precio de la oferta"
       }
+    },
+    "shareContacts": {
+      "on": "{company} puede ver tu teléfono y correo electrónico.",
+      "off": "{company} no puede ver tu teléfono ni tu correo electrónico, solo mensajes en Trientes.",
+      "asked": "{company} ha pedido tu teléfono y correo electrónico.",
+      "show": "Dárselos al estudio",
+      "hide": "Quitárselos",
+      "noContacts": "Primero agrega un teléfono o correo electrónico en tu perfil.",
+      "noContactsLink": "Abrir el perfil",
+      "err": {
+        "unauth": "Vuelve a iniciar sesión.",
+        "not_found": "No hemos podido encontrar este estudio.",
+        "no_contacts": "Todavía no hay teléfono ni correo electrónico en tu perfil."
+      }
     }
   },
   "cabinetClasses": {
@@ -10765,6 +10790,7 @@
     "firstTime": "Primera clase contigo",
     "byPass": "cubierta por un pase",
     "note": {
+      "heading": "Nota privada",
       "add": "Agregar una nota privada",
       "edit": "Editar la nota",
       "save": "Guardar la nota",
@@ -10814,6 +10840,84 @@
         "paid_cash": "Pagado en efectivo · {amount}",
         "paid_online": "Pagado en línea · {amount}",
         "pass": "Cubierto por un pase"
+      }
+    },
+    "roster": {
+      "tab": {
+        "mark": "Asistencia",
+        "talk": "Contacto"
+      },
+      "headingMark": "Quién está aquí",
+      "headingTalk": "A quién escribir",
+      "layout": {
+        "rows": "Filas",
+        "tiles": "Tarjetas"
+      },
+      "pick": "Seleccionar",
+      "pickDone": "Listo",
+      "selected": "Seleccionados: {count}",
+      "chip": {
+        "contactsOpen": "Contactos abiertos",
+        "contactsAsked": "Solicitud enviada"
+      },
+      "groupHint": "Un mensaje va a cada persona en su propia conversación. Una vez al día por clase.",
+      "sendGroup": "Escribir a todo el grupo",
+      "sendSelected": "Escribir a los seleccionados ({count})",
+      "groupBlocked": "Ya escribiste a este grupo hoy — el próximo puede ir mañana.",
+      "groupPlaceholder": "Por ejemplo: pasamos al jueves, a la misma hora",
+      "send": "Enviar",
+      "cancel": "Cancelar",
+      "write": "Escribir en Trientes",
+      "writeClosed": "Escribir está abierto para el profesor asignado, durante 30 días después de la clase.",
+      "doneSent": "Enviados: {count} · omitidos: {skipped}",
+      "doneMarked": "Marcados: {count} · omitidos: {skipped}",
+      "doneMarkedOne": "Asistencia guardada.",
+      "doneReminded": "Recordados: {count} · omitidos: {skipped}",
+      "doneRemindedOne": "Recordatorio enviado.",
+      "doneCash": "Efectivo recibido.",
+      "doneAsked": "Les pedimos sus contactos.",
+      "bulkAttended": "Marcar como asistió",
+      "bulkRemind": "Recordar",
+      "bulkMarkBlocked": "La clase aún no ha comenzado — es demasiado pronto para marcar la asistencia",
+      "bulkRemindBlocked": "A todos los que seleccionaste ya se les recordó hoy — el próximo recordatorio puede ser mañana",
+      "personTitle": "Alumno",
+      "close": "Cerrar",
+      "factVisits": "clases contigo",
+      "factState": "en esta clase",
+      "factPass": "Pase",
+      "factPassSmall": "cubierto por un pase",
+      "factPaySmall": "pago",
+      "contactsTitle": "Contactos",
+      "contactsShared": "Abrieron estos para tu estudio. Si los retiran, los contactos desaparecen aquí de inmediato.",
+      "contactsNone": "No han abierto su teléfono ni su correo electrónico. Escribe en Trientes: lo reciben por el canal que activaron.",
+      "contactsAsked": "Has pedido su teléfono y correo electrónico — esperando su respuesta. Puedes volver a pedirlo mañana.",
+      "contactsAskedAgain": "Has pedido el teléfono y el correo electrónico y todavía no hay respuesta — puedes volver a pedirlos",
+      "contactsNothing": "Aún no hay teléfono ni correo electrónico en su perfil.",
+      "askContacts": "Pedir contactos",
+      "call": "Llamar",
+      "mail": "Correo electrónico",
+      "lessonTitle": "En esta clase",
+      "remind": "Recordar sobre la clase",
+      "remindedToday": "Ya se envió un recordatorio hoy — el próximo puede ser mañana.",
+      "lastVisitTitle": "Última vez aquí",
+      "err": {
+        "unauth": "Vuelve a iniciar sesión.",
+        "forbidden": "No impartes esta clase.",
+        "not_found": "No hemos podido encontrar esta reserva.",
+        "empty": "Elige primero al menos a una persona.",
+        "too_many": "Son demasiadas personas a la vez.",
+        "too_soon": "Ya has escrito a este grupo hoy.",
+        "already_shared": "Ya han compartido sus datos de contacto contigo.",
+        "no_contacts": "No hay teléfono ni correo electrónico en su perfil.",
+        "status_invalid": "No hemos entendido esa marca.",
+        "body_required": "Escribe primero el mensaje.",
+        "body_too_long": "El mensaje es demasiado largo.",
+        "daily_limit": "Has escrito mucho hoy — inténtalo de nuevo mañana.",
+        "unanswered_limit": "Espera una respuesta antes de volver a escribir.",
+        "blocked": "Esta persona cerró la conversación.",
+        "profile_off": "Esta conversación está cerrada.",
+        "self_thread": "Eres tú.",
+        "unknown": "No hemos podido guardar eso."
       }
     }
   },

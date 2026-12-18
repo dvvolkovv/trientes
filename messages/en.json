@@ -4631,6 +4631,14 @@
       "waitlistCancelled": {
         "subject": "Class cancelled: {name}",
         "body": "You were in the queue for “{name}” ({company}), {when}. {company} cancelled this class, so the queue is closed.\n\nReason: {reason}"
+      },
+      "contactsAsked": {
+        "subject": "{company} asks for your contacts",
+        "body": "The studio {company} would like to see your phone and email so they can reach you about classes. You decide: open them in your cabinet, in “My classes”, or leave messages in Trientes only."
+      },
+      "remindManual": {
+        "subject": "Reminder: {name}",
+        "body": "{company} reminds you about {name} on {when}."
       }
     },
     "passes": {
@@ -8006,7 +8014,10 @@
       "PRODUCT_IMAGE_SAVED": "AI picture saved to the passport",
       "COMPANY_ACTIVITIES_SET": "Business activities set",
       "COMPANY_MODULE_SET": "Cabinet module switched",
-      "COMPANY_MODE_SET": "Work mode switched"
+      "COMPANY_MODE_SET": "Work mode switched",
+      "CLASS_GROUP_MESSAGE": "Wrote to the class group",
+      "CLASS_GROUP_REMINDED": "Reminded the class",
+      "CLASS_CONTACTS_REQUESTED": "Asked a student for contacts"
     }
   },
   "cabinetTasks": {
@@ -10629,6 +10640,20 @@
         "price_not_public": "This offer has no public price — agree it first",
         "sale_failed": "The receipt could not be written — check the offer price"
       }
+    },
+    "shareContacts": {
+      "on": "{company} can see your phone and email.",
+      "off": "{company} cannot see your phone or email — only messages in Trientes.",
+      "asked": "{company} asked for your phone and email.",
+      "show": "Give them to the studio",
+      "hide": "Take them back",
+      "noContacts": "Add a phone or email in your profile first.",
+      "noContactsLink": "Open the profile",
+      "err": {
+        "unauth": "Please sign in again.",
+        "not_found": "We could not find this studio.",
+        "no_contacts": "There is no phone or email in your profile yet."
+      }
     }
   },
   "cabinetClasses": {
@@ -10765,6 +10790,7 @@
     "firstTime": "First class with you",
     "byPass": "covered by a pass",
     "note": {
+      "heading": "Private note",
       "add": "Add a private note",
       "edit": "Edit the note",
       "save": "Save the note",
@@ -10814,6 +10840,84 @@
         "paid_cash": "Paid in cash · {amount}",
         "paid_online": "Paid online · {amount}",
         "pass": "Covered by a pass"
+      }
+    },
+    "roster": {
+      "tab": {
+        "mark": "Attendance",
+        "talk": "Contact"
+      },
+      "headingMark": "Who is here",
+      "headingTalk": "Who to write to",
+      "layout": {
+        "rows": "Rows",
+        "tiles": "Tiles"
+      },
+      "pick": "Select",
+      "pickDone": "Done",
+      "selected": "Selected: {count}",
+      "chip": {
+        "contactsOpen": "Contacts open",
+        "contactsAsked": "Request sent"
+      },
+      "groupHint": "One message goes to each person in their own conversation. Once a day per class.",
+      "sendGroup": "Write to the whole group",
+      "sendSelected": "Write to selected ({count})",
+      "groupBlocked": "You already wrote to this group today — the next one can go tomorrow.",
+      "groupPlaceholder": "For example: we move to Thursday, same time",
+      "send": "Send",
+      "cancel": "Cancel",
+      "write": "Write in Trientes",
+      "writeClosed": "Writing is open to the assigned teacher, for 30 days after the class.",
+      "doneSent": "Sent: {count} · skipped: {skipped}",
+      "doneMarked": "Marked: {count} · skipped: {skipped}",
+      "doneMarkedOne": "Attendance saved.",
+      "doneReminded": "Reminded: {count} · skipped: {skipped}",
+      "doneRemindedOne": "Reminder sent.",
+      "doneCash": "Cash taken.",
+      "doneAsked": "We asked them for their contacts.",
+      "bulkAttended": "Mark attended",
+      "bulkRemind": "Remind",
+      "bulkMarkBlocked": "The class has not started yet — it is too early to mark attendance.",
+      "bulkRemindBlocked": "Everyone you picked was already reminded today — the next one can go tomorrow.",
+      "personTitle": "Student",
+      "close": "Close",
+      "factVisits": "classes with you",
+      "factState": "on this class",
+      "factPass": "Pass",
+      "factPassSmall": "covered by a pass",
+      "factPaySmall": "payment",
+      "contactsTitle": "Contacts",
+      "contactsShared": "They opened these to your studio. If they take it back, the contacts disappear here at once.",
+      "contactsNone": "They have not opened their phone or email. Write in Trientes — they get it through the channel they turned on.",
+      "contactsAsked": "You asked for their phone and email — waiting for their answer. You can ask again tomorrow.",
+      "contactsAskedAgain": "You asked for the phone and email and there is still no answer — you can ask again.",
+      "contactsNothing": "There is no phone or email in their profile yet.",
+      "askContacts": "Ask for contacts",
+      "call": "Call",
+      "mail": "Email",
+      "lessonTitle": "On this class",
+      "remind": "Remind about the class",
+      "remindedToday": "A reminder already went out today — the next one can go tomorrow.",
+      "lastVisitTitle": "Last time here",
+      "err": {
+        "unauth": "Please sign in again.",
+        "forbidden": "You do not run this class.",
+        "not_found": "We could not find this booking.",
+        "empty": "Choose at least one person first.",
+        "too_many": "That is too many people at once.",
+        "too_soon": "You already wrote to this group today.",
+        "already_shared": "They have already opened their contacts to you.",
+        "no_contacts": "There is no phone or email in their profile.",
+        "status_invalid": "We did not understand that mark.",
+        "body_required": "Write the message first.",
+        "body_too_long": "The message is too long.",
+        "daily_limit": "You have written a lot today — try again tomorrow.",
+        "unanswered_limit": "Wait for an answer before writing again.",
+        "blocked": "This person closed the conversation.",
+        "profile_off": "This conversation is closed.",
+        "self_thread": "That is you.",
+        "unknown": "We could not save that."
       }
     }
   },

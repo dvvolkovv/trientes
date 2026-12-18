@@ -74,6 +74,9 @@ export const PERSONAL_SURFACE: Record<string, SurfaceEntry> = {
   /// самого человека данных о человеке не бывает — Art. 15 даёт ему право их получить,
   /// и преподавателю это сказано на экране, а не умолчано. Автор вырезан: чужая личность.
   ClassStudentNote: { included: true },
+  /// Согласие показать студии телефон и почту (слайс GZ). Его даёт сам человек —
+  /// выгружаем целиком и уносим каскадом: кому он открылся, это его данные.
+  StudentContactShare: { included: true },
   Pass: { included: true },
   PassVisit: { included: false, why: "journal" },
   CourseAccess: { included: true },

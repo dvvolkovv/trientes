@@ -375,6 +375,8 @@ export async function readSlotForCabinet(slotId: string) {
       bookedSeats: true,
       status: true,
       cancelReason: true,
+      /// Когда в последний раз писали группе (слайс GZ): потолок — одна рассылка в сутки.
+      groupMessageAt: true,
       online: true,
       liveUrl: true,
       note: true,
@@ -400,13 +402,28 @@ export async function readSlotForCabinet(slotId: string) {
           createdAt: true,
           markedAt: true,
           cancelledAt: true,
-          cancelledBySeller: true,
+              cancelledBySeller: true,
           lateCancel: true,
+          /// Своё напоминание (слайс GZ): штамп отдельный от автоматического (DZ).
+          manualRemindedAt: true,
           /// Согласие показать имя (слайс FL): читается **на момент показа**, снимка
           /// имени не делаем — он пережил бы отзыв согласия (правило FJ).
           nameSharedAt: true,
           user: {
-            select: { id: true, username: true, name: true, firstName: true, lastName: true },
+            select: {
+              id: true,
+              username: true,
+              name: true,
+              firstName: true,
+              lastName: true,
+              /// Аватар (слайс GZ): он и имя входа — то, чем человек виден на площадке
+              /// (решение BT, исключение GD), нового согласия на него не нужно.
+              image: true,
+              /// Почта и телефон читаются, но **наружу их отдаёт только согласие**
+              /// (`visibleContacts`): забытая проверка должна давать пустоту, а не утечку.
+              email: true,
+              phone: true,
+            },
           },
           /// Покрыта ли запись абонементом (DJ) — наш же факт.
           passVisit: { take: 1, select: { id: true } },
@@ -735,9 +752,19 @@ export async function readRosterExtras(input: {
   companyId: string;
   slotId: string;
   userIds: string[];
-}): Promise<{ visits: Map<string, number>; notes: Map<string, { body: string; updatedAt: Date; author: string | null }> }> {
-  if (input.userIds.length === 0) return { visits: new Map(), notes: new Map() };
-  const [attended, notes] = await Promise.all([
+}): Promise<{
+  visits: Map<string, number>;
+  notes: Map<string, { body: string; updatedAt: Date; author: string | null }>;
+  /// Согласие показать студии телефон и почту (слайс GZ) — пара «ученик × предприятие».
+  contacts: Map<string, { sharedAt: Date | null; requestedAt: Date | null; revokedAt: Date | null }>;
+  /// Когда человек был у этой студии в последний раз — одним запросом на страницу,
+  /// а не запросом на строку (дефект производительности AD).
+  lastVisit: Map<string, Date>;
+}> {
+  if (input.userIds.length === 0) {
+    return { visits: new Map(), notes: new Map(), contacts: new Map(), lastVisit: new Map() };
+  }
+  const [attended, notes, shares, lastSeen] = await Promise.all([
     prisma.classBooking.groupBy({
       by: ["userId"],
       where: {
@@ -757,11 +784,33 @@ export async function readRosterExtras(input: {
         author: { select: { username: true } },
       },
     }),
+    prisma.studentContactShare.findMany({
+      where: { companyId: input.companyId, studentUserId: { in: input.userIds } },
+      select: { studentUserId: true, sharedAt: true, requestedAt: true, revokedAt: true },
+    }),
+    prisma.classBooking.groupBy({
+      by: ["userId"],
+      where: {
+        userId: { in: input.userIds },
+        status: "ATTENDED",
+        slotId: { not: input.slotId },
+        slot: { companyId: input.companyId },
+      },
+      _max: { markedAt: true },
+    }),
   ]);
+  const lastVisit = new Map<string, Date>();
+  for (const row of lastSeen) {
+    if (row._max.markedAt) lastVisit.set(row.userId, row._max.markedAt);
+  }
   return {
     visits: new Map(attended.map((row) => [row.userId, row._count._all])),
     notes: new Map(
       notes.map((n) => [n.studentUserId, { body: n.body, updatedAt: n.updatedAt, author: n.author?.username ?? null }]),
     ),
+    contacts: new Map(
+      shares.map((r) => [r.studentUserId, { sharedAt: r.sharedAt, requestedAt: r.requestedAt, revokedAt: r.revokedAt }]),
+    ),
+    lastVisit,
   };
 }

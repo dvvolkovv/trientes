@@ -171,6 +171,8 @@ model User {
   /// Заметки студии обо мне как ученике и мои заметки о чужих учениках (слайс FL).
   studentNotesAboutMe      ClassStudentNote[]       @relation("ClassStudentNoteStudent")
   studentNotesWritten      ClassStudentNote[]       @relation("ClassStudentNoteAuthor")
+  contactSharesGiven       StudentContactShare[]    @relation("ContactShareStudent")
+  contactSharesRequested   StudentContactShare[]    @relation("ContactShareRequester")
   passesHeld               Pass[]                   @relation("PassHolder")
   passesIssued             Pass[]                   @relation("PassIssuedBy")
   passVisitsMarked         PassVisit[]              @relation("PassVisitMarker")
@@ -1176,6 +1178,7 @@ model Company {
   serviceOrders       ServiceOrder[]
   classSlots          ClassSlot[]
   studentNotes        ClassStudentNote[]    @relation("ClassStudentNoteCompany")
+  contactShares       StudentContactShare[] @relation("ContactShareCompany")
   legalName           String
   /// Публичные реквизиты (слайс BV): номер в торговом реестре и налоговый номер.
   /// Класс правки — документальный, вместе с `legalName`: номер регистрации это имя
@@ -1425,7 +1428,7 @@ model Company {
   /// реестра `BUSINESS_ACTIVITIES`. Пустой список означает «показываем все модули», а не
   /// «ничего не нужно»: иначе выкладка молча отняла бы кабинет у живых предприятий,
   /// которые видов деятельности не называли никогда (fail-open, приём FV).
-  activities      String[]            @default([])
+  activities      String[]        @default([])
   /// Поимённые «вкл» и «выкл» модулей владельцем поверх автоматического набора. Готовый
   /// набор модулей тут не храним: новый модуль, дописанный в реестр, не пришёл бы ни одной
   /// живой компании (критерий приёмки 6 ТЗ).
@@ -6081,15 +6084,20 @@ model CompanyOfferMessage {
 /// паспорту: паспорт отвечает «что это», а когда и где это ведут — свойство продавца
 /// (то же деление, что у цены в BC).
 model ClassSlot {
-  id        String       @id @default(cuid())
-  offerId   String
-  offer     ProductOffer @relation(fields: [offerId], references: [id], onDelete: Cascade)
+  id             String       @id @default(cuid())
+  /// Когда по этому занятию в последний раз писали **группе** (слайс GZ). Потолок —
+  /// одна рассылка в сутки: сообщение уходит каждому в личную переписку, и без потолка
+  /// это стало бы рассылкой без согласия (правило BG). Отправка одному адресату
+  /// рассылкой не считается и идёт по обычным потолкам нитки.
+  groupMessageAt DateTime?
+  offerId        String
+  offer          ProductOffer @relation(fields: [offerId], references: [id], onDelete: Cascade)
   /// Денормализация ради выборок кабинета и участков по точкам: предложение у пары
   /// «предприятие + паспорт» одно, поэтому второго источника правды тут не возникает.
-  companyId String
-  company   Company      @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  productId String
-  product   Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+  companyId      String
+  company        Company      @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  productId      String
+  product        Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
 
   startsAt DateTime
   endsAt   DateTime
@@ -6203,6 +6211,11 @@ model ClassBooking {
   /// записавшийся за минуту до рассылки иначе не получил бы его вовсе. Один раз на запись
   /// — два письма об одном занятии это спам (правила BG, BP, BQ).
   remindedAt DateTime?
+
+  /// Напоминание, посланное **рукой** из рабочего листа (слайс GZ). Свой штамп, а не
+  /// `remindedAt`: тот ведёт автоматическая рассылка DZ, и заняв его, мы отменили бы
+  /// её для этого человека. Не чаще раза в сутки на запись.
+  manualRemindedAt DateTime?
 
   /// Оплата записи (слайс FZ). Способ назван покупателем при записи; `paidAt` ставит тот,
   /// кто платёж **наблюдал**, и это разные вещи: место занято и без денег.
@@ -6335,6 +6348,43 @@ model ClassStudentNote {
   /// Автор последней правки снимается `SET NULL`: уборка AU уже упиралась в `RESTRICT`.
   authorUserId String?
   author       User?   @relation("ClassStudentNoteAuthor", fields: [authorUserId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([companyId, studentUserId])
+  @@index([studentUserId])
+}
+
+/// Согласие ученика показать студии **телефон и почту** (слайс GZ).
+///
+/// Пара «ученик × предприятие», а не запись, в отличие от согласия на имя (FL): имя
+/// относится к одному занятию, а телефон — утверждение «я доверяю этой студии писать и
+/// звонить мне». Десять галочек на десять записей — шум, который перестают читать; зато
+/// отзыв один и действует сразу везде.
+///
+/// Состояние выводится из штампов (правила AS, BC): открыто — `sharedAt != null`;
+/// попросили — `requestedAt != null` без согласия. Строка не удаляется: кто и когда
+/// просил — факт (правила BC, BV, DF).
+model StudentContactShare {
+  id String @id @default(cuid())
+
+  companyId String
+  company   Company @relation("ContactShareCompany", fields: [companyId], references: [id], onDelete: Cascade)
+
+  /// Ученик. Удаление учётной записи уносит согласие: это его данные.
+  studentUserId String
+  student       User   @relation("ContactShareStudent", fields: [studentUserId], references: [id], onDelete: Cascade)
+
+  /// Открыл контакты. Отзыв ставит `null` и штампует `revokedAt`: контакты читаются на
+  /// момент показа, поэтому отзыв действует тем же запросом (правило FJ).
+  sharedAt  DateTime?
+  revokedAt DateTime?
+
+  /// Студия попросила. Повтор не раньше суток — просьба раз в час это давление.
+  requestedAt   DateTime?
+  requestedById String?
+  requestedBy   User?     @relation("ContactShareRequester", fields: [requestedById], references: [id], onDelete: SetNull)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

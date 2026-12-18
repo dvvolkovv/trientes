@@ -4631,6 +4631,14 @@
       "waitlistCancelled": {
         "subject": "Cours annulé : {name}",
         "body": "Vous étiez en file d’attente pour “{name}” ({company}), {when}. {company} a annulé ce cours, la file est donc close.\n\nRaison : {reason}"
+      },
+      "contactsAsked": {
+        "subject": "{company} demande vos coordonnées",
+        "body": "Le studio {company} souhaite voir votre téléphone et votre e-mail afin de pouvoir vous contacter au sujet des cours. C’est vous qui décidez : ouvrez-les dans votre espace personnel, dans « Mes cours », ou laissez les messages uniquement dans Trientes."
+      },
+      "remindManual": {
+        "subject": "Rappel : {name}",
+        "body": "{company} vous rappelle {name} le {when}."
       }
     },
     "passes": {
@@ -8006,7 +8014,10 @@
       "PRODUCT_IMAGE_SAVED": "Photo IA enregistrée dans le passeport",
       "COMPANY_ACTIVITIES_SET": "Activités commerciales définies",
       "COMPANY_MODULE_SET": "Module de cabinet changé",
-      "COMPANY_MODE_SET": "Mode de travail modifié"
+      "COMPANY_MODE_SET": "Mode de travail modifié",
+      "CLASS_GROUP_MESSAGE": "A écrit au groupe de la classe",
+      "CLASS_GROUP_REMINDED": "A rappelé la classe",
+      "CLASS_CONTACTS_REQUESTED": "A demandé les contacts d’un élève"
     }
   },
   "cabinetTasks": {
@@ -10629,6 +10640,20 @@
         "price_not_public": "Cette offre n’a pas de prix public — mettez-vous d’accord d’abord",
         "sale_failed": "Le reçu n’a pas pu être enregistré — vérifiez le prix de l’offre"
       }
+    },
+    "shareContacts": {
+      "on": "{company} peut voir votre téléphone et votre e-mail.",
+      "off": "{company} ne peut pas voir votre téléphone ni votre e-mail — seulement les messages dans Trientes.",
+      "asked": "{company} a demandé votre téléphone et votre e-mail.",
+      "show": "Les donner au studio",
+      "hide": "Les reprendre",
+      "noContacts": "Ajoutez d’abord un téléphone ou un e-mail dans votre profil.",
+      "noContactsLink": "Ouvrir le profil",
+      "err": {
+        "unauth": "Veuillez vous reconnecter.",
+        "not_found": "Nous n’avons pas pu trouver ce studio.",
+        "no_contacts": "Il n’y a pas encore de téléphone ou d’e-mail dans votre profil."
+      }
     }
   },
   "cabinetClasses": {
@@ -10765,6 +10790,7 @@
     "firstTime": "Premier cours avec vous",
     "byPass": "couvert par un pass",
     "note": {
+      "heading": "Note privée",
       "add": "Ajouter une note privée",
       "edit": "Modifier la note",
       "save": "Enregistrer la note",
@@ -10814,6 +10840,84 @@
         "paid_cash": "Payé en espèces · {amount}",
         "paid_online": "Payé en ligne · {amount}",
         "pass": "Couvert par un pass"
+      }
+    },
+    "roster": {
+      "tab": {
+        "mark": "Présence",
+        "talk": "Contact"
+      },
+      "headingMark": "Qui est là",
+      "headingTalk": "À qui écrire",
+      "layout": {
+        "rows": "Lignes",
+        "tiles": "Tuiles"
+      },
+      "pick": "Sélectionner",
+      "pickDone": "Terminé",
+      "selected": "Sélectionné : {count}",
+      "chip": {
+        "contactsOpen": "Contacts ouverts",
+        "contactsAsked": "Demande envoyée"
+      },
+      "groupHint": "Un message est envoyé à chaque personne dans sa propre conversation. Une fois par jour et par cours.",
+      "sendGroup": "Écrire à tout le groupe",
+      "sendSelected": "Écrire aux sélectionnés ({count})",
+      "groupBlocked": "Vous avez déjà écrit à ce groupe aujourd’hui — le prochain pourra partir demain.",
+      "groupPlaceholder": "Par exemple : on passe au jeudi, à la même heure",
+      "send": "Envoyer",
+      "cancel": "Annuler",
+      "write": "Écrire dans Trientes",
+      "writeClosed": "L’écriture est ouverte à l’enseignant assigné, pendant 30 jours après le cours.",
+      "doneSent": "Envoyé : {count} · ignorés : {skipped}",
+      "doneMarked": "Marqués : {count} · ignorés : {skipped}",
+      "doneMarkedOne": "Présence enregistrée.",
+      "doneReminded": "Rappelés : {count} · ignorés : {skipped}",
+      "doneRemindedOne": "Rappel envoyé.",
+      "doneCash": "Espèces encaissées.",
+      "doneAsked": "Nous leur avons demandé leurs contacts.",
+      "bulkAttended": "Marquer présents",
+      "bulkRemind": "Rappeler",
+      "bulkMarkBlocked": "La séance n'a pas encore commencé — il est trop tôt pour saisir la présence",
+      "bulkRemindBlocked": "Toutes les personnes que vous avez sélectionnées ont déjà été relancées aujourd'hui — la prochaine relance pourra être envoyée demain",
+      "personTitle": "Élève",
+      "close": "Fermer",
+      "factVisits": "cours avec vous",
+      "factState": "sur ce cours",
+      "factPass": "Pass",
+      "factPassSmall": "couvert par un pass",
+      "factPaySmall": "paiement",
+      "contactsTitle": "Contacts",
+      "contactsShared": "Ils les ont ouverts à votre studio. S’ils les retirent, les contacts disparaissent aussitôt ici.",
+      "contactsNone": "Ils n’ont pas ouvert leur téléphone ni leur e-mail. Écrivez dans Trientes — ils le recevront par le canal qu’ils ont activé.",
+      "contactsAsked": "Vous avez demandé leur téléphone et leur e-mail — en attente de leur réponse. Vous pourrez redemander demain.",
+      "contactsAskedAgain": "Vous avez demandé le téléphone et l’email et il n’y a toujours pas de réponse — vous pouvez demander de nouveau.",
+      "contactsNothing": "Il n’y a pas encore de téléphone ni d’e-mail dans leur profil.",
+      "askContacts": "Demander les contacts",
+      "call": "Appeler",
+      "mail": "E-mail",
+      "lessonTitle": "À propos de ce cours",
+      "remind": "Rappeler le cours",
+      "remindedToday": "Un rappel est déjà parti aujourd’hui — le prochain pourra partir demain.",
+      "lastVisitTitle": "Dernière visite",
+      "err": {
+        "unauth": "Veuillez vous reconnecter.",
+        "forbidden": "Vous ne donnez pas ce cours.",
+        "not_found": "Nous n’avons pas trouvé cette réservation.",
+        "empty": "Choisissez d’abord au moins une personne.",
+        "too_many": "Cela fait trop de personnes à la fois.",
+        "too_soon": "Vous avez déjà écrit à ce groupe aujourd’hui.",
+        "already_shared": "Ils ont déjà ouvert leurs contacts pour vous.",
+        "no_contacts": "Il n’y a ni téléphone ni email dans leur profil.",
+        "status_invalid": "Nous n’avons pas compris cette marque.",
+        "body_required": "Écrivez d’abord le message.",
+        "body_too_long": "Le message est trop long.",
+        "daily_limit": "Vous avez beaucoup écrit aujourd’hui — réessayez demain.",
+        "unanswered_limit": "Attendez une réponse avant d’écrire à nouveau.",
+        "blocked": "Cette personne a fermé la conversation.",
+        "profile_off": "Cette conversation est fermée.",
+        "self_thread": "C’est vous.",
+        "unknown": "Nous n’avons pas pu enregistrer cela."
       }
     }
   },
@@ -12404,7 +12508,7 @@
     }
   },
   "cabinetSupport": {
-    "title": "Support",
+    "title": "Assistance",
     "subtitle": "Écrivez-nous : nous répondons dans le fil, et la réponse arrive sous forme de notification",
     "newTitle": "Nouvelle demande",
     "topicLabel": "Sujet",

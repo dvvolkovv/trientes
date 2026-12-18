@@ -4631,6 +4631,14 @@
       "waitlistCancelled": {
         "subject": "Aula cancelada: {name}",
         "body": "Você estava na fila para “{name}” ({company}), {when}. {company} cancelou esta aula, portanto a fila está encerrada.\n\nMotivo: {reason}"
+      },
+      "contactsAsked": {
+        "subject": "{company} pede seus contatos",
+        "body": "O estúdio {company} gostaria de ver seu telefone e e-mail para poder falar com você sobre as aulas. Você decide: abri-los no seu painel, em “Minhas aulas”, ou deixar mensagens apenas no Trientes."
+      },
+      "remindManual": {
+        "subject": "Lembrete: {name}",
+        "body": "{company} relembra você sobre {name} em {when}."
       }
     },
     "passes": {
@@ -8006,7 +8014,10 @@
       "PRODUCT_IMAGE_SAVED": "Imagem de IA salva no passaporte",
       "COMPANY_ACTIVITIES_SET": "Atividades comerciais definidas",
       "COMPANY_MODULE_SET": "Módulo do painel alternado",
-      "COMPANY_MODE_SET": "Modo de trabalho alterado"
+      "COMPANY_MODE_SET": "Modo de trabalho alterado",
+      "CLASS_GROUP_MESSAGE": "Escreveu no grupo da turma",
+      "CLASS_GROUP_REMINDED": "Lembrou a turma",
+      "CLASS_CONTACTS_REQUESTED": "Pediu contatos a um aluno"
     }
   },
   "cabinetTasks": {
@@ -10629,6 +10640,20 @@
         "price_not_public": "Esta oferta não tem preço público — combine antes",
         "sale_failed": "Não foi possível registrar o recibo — verifique o preço da oferta"
       }
+    },
+    "shareContacts": {
+      "on": "{company} pode ver seu telefone e e-mail.",
+      "off": "{company} não pode ver seu telefone ou e-mail — apenas mensagens no Trientes.",
+      "asked": "{company} pediu seu telefone e e-mail.",
+      "show": "Entregar para o estúdio",
+      "hide": "Retirar deles",
+      "noContacts": "Adicione um telefone ou e-mail ao seu perfil primeiro.",
+      "noContactsLink": "Abrir o perfil",
+      "err": {
+        "unauth": "Faça login novamente.",
+        "not_found": "Não encontramos este estúdio.",
+        "no_contacts": "Ainda não há telefone ou e-mail no seu perfil."
+      }
     }
   },
   "cabinetClasses": {
@@ -10765,6 +10790,7 @@
     "firstTime": "Primeira aula com você",
     "byPass": "coberta por um passe",
     "note": {
+      "heading": "Nota privada",
       "add": "Adicionar uma nota privada",
       "edit": "Editar a nota",
       "save": "Salvar a nota",
@@ -10814,6 +10840,84 @@
         "paid_cash": "Pago em dinheiro · {amount}",
         "paid_online": "Pago online · {amount}",
         "pass": "Coberto por um passe"
+      }
+    },
+    "roster": {
+      "tab": {
+        "mark": "Presença",
+        "talk": "Contato"
+      },
+      "headingMark": "Quem está aqui",
+      "headingTalk": "Para quem escrever",
+      "layout": {
+        "rows": "Linhas",
+        "tiles": "Blocos"
+      },
+      "pick": "Selecionar",
+      "pickDone": "Concluído",
+      "selected": "Selecionados: {count}",
+      "chip": {
+        "contactsOpen": "Contatos abertos",
+        "contactsAsked": "Solicitação enviada"
+      },
+      "groupHint": "Uma mensagem vai para cada pessoa em sua própria conversa. Uma vez por dia por turma.",
+      "sendGroup": "Escrever para o grupo todo",
+      "sendSelected": "Escrever para os selecionados ({count})",
+      "groupBlocked": "Você já escreveu para este grupo hoje — a próxima pode ser enviada amanhã.",
+      "groupPlaceholder": "Por exemplo: vamos mudar para quinta-feira, no mesmo horário",
+      "send": "Enviar",
+      "cancel": "Cancelar",
+      "write": "Escrever no Trientes",
+      "writeClosed": "A escrita fica aberta para o professor responsável por 30 dias após a aula",
+      "doneSent": "Enviado: {count} · ignorado: {skipped}",
+      "doneMarked": "Marcado: {count} · ignorado: {skipped}",
+      "doneMarkedOne": "Presença salva",
+      "doneReminded": "Lembrete enviado: {count} · ignorado: {skipped}",
+      "doneRemindedOne": "Lembrete enviado",
+      "doneCash": "Dinheiro recebido",
+      "doneAsked": "Pedimos os contatos deles",
+      "bulkAttended": "Marcar presente",
+      "bulkRemind": "Lembrar",
+      "bulkMarkBlocked": "A aula ainda não começou — é cedo demais para marcar presença",
+      "bulkRemindBlocked": "Todos que você selecionou já foram lembrados hoje — o próximo lembrete pode ser amanhã",
+      "personTitle": "Aluno",
+      "close": "Fechar",
+      "factVisits": "aulas com você",
+      "factState": "nesta aula",
+      "factPass": "Passe",
+      "factPassSmall": "coberto por um passe",
+      "factPaySmall": "pagamento",
+      "contactsTitle": "Contatos",
+      "contactsShared": "Eles abriram estes para o seu estúdio. Se eles retirarem o acesso, os contatos somem aqui na hora",
+      "contactsNone": "Eles não abriram o telefone nem o e-mail. Escreva no Trientes — eles recebem pelo canal que ativaram",
+      "contactsAsked": "Você pediu o telefone e o e-mail deles — esperando a resposta. Você pode pedir de novo amanhã",
+      "contactsAskedAgain": "Você pediu telefone e e-mail e ainda não houve resposta — você pode pedir de novo",
+      "contactsNothing": "Ainda não há telefone nem e-mail no perfil deles",
+      "askContacts": "Pedir contatos",
+      "call": "Ligar",
+      "mail": "E-mail",
+      "lessonTitle": "Nesta aula",
+      "remind": "Lembrar da aula",
+      "remindedToday": "Um lembrete já foi enviado hoje — o próximo pode ser amanhã",
+      "lastVisitTitle": "Última vez aqui",
+      "err": {
+        "unauth": "Entre novamente",
+        "forbidden": "Você não conduz esta aula",
+        "not_found": "Não encontramos esta reserva",
+        "empty": "Escolha pelo menos uma pessoa primeiro",
+        "too_many": "São pessoas demais de uma vez",
+        "too_soon": "Você já escreveu para este grupo hoje",
+        "already_shared": "Eles já abriram os contatos para você",
+        "no_contacts": "Ainda não há telefone nem e-mail no perfil deles",
+        "status_invalid": "Não entendemos essa marcação",
+        "body_required": "Escreva a mensagem primeiro",
+        "body_too_long": "A mensagem está longa demais",
+        "daily_limit": "Você escreveu muito hoje — tente novamente amanhã",
+        "unanswered_limit": "Espere uma resposta antes de escrever de novo",
+        "blocked": "Essa pessoa fechou a conversa",
+        "profile_off": "Essa conversa está fechada",
+        "self_thread": "Esse é você",
+        "unknown": "Não conseguimos salvar isso"
       }
     }
   },

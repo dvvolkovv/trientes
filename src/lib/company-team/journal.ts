@@ -218,6 +218,12 @@ export const COMPANY_ACTIONS = [
   /// самого текста тут нет: журнал про изменения, а не про сведения о человеке.
   "CLASS_STUDENT_NOTE_SET",
   "CLASS_STUDENT_NOTE_CLEARED",
+  /// Слайс GZ: работа с группой пачкой. Рассылка и напоминание — обращения к людям от
+  /// имени студии, и «кто и когда» по ним читается тут; просьба о контактах — доступ к
+  /// персональным данным, и её след тем более нужен.
+  "CLASS_GROUP_MESSAGE",
+  "CLASS_GROUP_REMINDED",
+  "CLASS_CONTACTS_REQUESTED",
   "WEBHOOK_CREATED",
   "WEBHOOK_TOGGLED",
   "WEBHOOK_DELETED",

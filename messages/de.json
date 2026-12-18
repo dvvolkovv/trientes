@@ -4631,6 +4631,14 @@
       "waitlistCancelled": {
         "subject": "Kurs abgesagt: {name}",
         "body": "Sie standen für „{name}” ({company}) in der Warteschlange, {when}. {company} hat diesen Kurs abgesagt, daher ist die Warteschlange geschlossen.\n\nGrund: {reason}"
+      },
+      "contactsAsked": {
+        "subject": "{company} bittet um deine Kontaktdaten",
+        "body": "Das Studio {company} möchte deine Telefonnummer und E-Mail-Adresse sehen, damit es dich zu Kursen kontaktieren kann. Du entscheidest: Öffne sie in deinem Konto unter „Meine Kurse“ oder lass Nachrichten nur in Trientes"
+      },
+      "remindManual": {
+        "subject": "Erinnerung: {name}",
+        "body": "{company} erinnert dich an {name} am {when}"
       }
     },
     "passes": {
@@ -8006,7 +8014,10 @@
       "PRODUCT_IMAGE_SAVED": "KI-Bild im Pass gespeichert",
       "COMPANY_ACTIVITIES_SET": "Geschäftstätigkeiten festgelegt",
       "COMPANY_MODULE_SET": "Cabinet-Modul gewechselt",
-      "COMPANY_MODE_SET": "Arbeitsmodus gewechselt"
+      "COMPANY_MODE_SET": "Arbeitsmodus gewechselt",
+      "CLASS_GROUP_MESSAGE": "Hat in die Klassengruppe geschrieben",
+      "CLASS_GROUP_REMINDED": "Hat die Klasse erinnert",
+      "CLASS_CONTACTS_REQUESTED": "Hat einen Schüler nach Kontaktdaten gefragt"
     }
   },
   "cabinetTasks": {
@@ -8625,7 +8636,7 @@
     "cryptoNoList": "Der Verkäufer akzeptiert Krypto. Die Zahlung wird außerhalb der Plattform abgewickelt; die genaue Liste der Coins erscheint hier, sobald der Verkäufer die Trientes-Zahlungsannahme verbindet.",
     "coinsStale": "Der Zahlungsdienst antwortet derzeit nicht, daher könnte diese Liste veraltet sein.",
     "coinsTitle": "Womit Sie bezahlen können",
-    "coinsCount": "Coins: {count}"
+    "coinsCount": "Münzen: {count}"
   },
   "cabinetAds": {
     "title": "Kartenbanner",
@@ -10629,6 +10640,20 @@
         "price_not_public": "Dieses Angebot hat keinen öffentlichen Preis — vereinbart ihn zuerst",
         "sale_failed": "Der Beleg konnte nicht geschrieben werden — prüfe den Angebotspreis"
       }
+    },
+    "shareContacts": {
+      "on": "{company} kann Ihre Telefonnummer und E-Mail sehen.",
+      "off": "{company} kann Ihre Telefonnummer oder E-Mail nicht sehen – nur Nachrichten in Trientes.",
+      "asked": "{company} hat nach Ihrer Telefonnummer und E-Mail gefragt.",
+      "show": "Der Studio geben",
+      "hide": "Wieder entziehen",
+      "noContacts": "Fügen Sie zuerst eine Telefonnummer oder E-Mail in Ihrem Profil hinzu.",
+      "noContactsLink": "Profil öffnen",
+      "err": {
+        "unauth": "Bitte melden Sie sich erneut an.",
+        "not_found": "Wir konnten dieses Studio nicht finden.",
+        "no_contacts": "In Ihrem Profil gibt es noch keine Telefonnummer oder E-Mail."
+      }
     }
   },
   "cabinetClasses": {
@@ -10765,6 +10790,7 @@
     "firstTime": "Erster Kurs bei dir",
     "byPass": "durch einen Pass abgedeckt",
     "note": {
+      "heading": "Private Notiz",
       "add": "Private Notiz hinzufügen",
       "edit": "Notiz bearbeiten",
       "save": "Notiz speichern",
@@ -10814,6 +10840,84 @@
         "paid_cash": "Bar bezahlt · {amount}",
         "paid_online": "Online bezahlt · {amount}",
         "pass": "Durch einen Pass abgedeckt"
+      }
+    },
+    "roster": {
+      "tab": {
+        "mark": "Anwesenheit",
+        "talk": "Kontakt"
+      },
+      "headingMark": "Wer ist da",
+      "headingTalk": "Wem man schreiben kann",
+      "layout": {
+        "rows": "Zeilen",
+        "tiles": "Kacheln"
+      },
+      "pick": "Auswählen",
+      "pickDone": "Fertig",
+      "selected": "Ausgewählt: {count}",
+      "chip": {
+        "contactsOpen": "Kontakte freigegeben",
+        "contactsAsked": "Anfrage gesendet"
+      },
+      "groupHint": "Eine Nachricht geht an jede Person in ihrem eigenen Chat. Einmal pro Tag und Kurs.",
+      "sendGroup": "An die ganze Gruppe schreiben",
+      "sendSelected": "An die Auswahl schreiben ({count})",
+      "groupBlocked": "Sie haben dieser Gruppe heute bereits geschrieben – die nächste Nachricht kann morgen gesendet werden.",
+      "groupPlaceholder": "Zum Beispiel: Wir wechseln auf Donnerstag, zur gleichen Zeit",
+      "send": "Senden",
+      "cancel": "Abbrechen",
+      "write": "In Trientes schreiben",
+      "writeClosed": "Schreiben ist für den zugewiesenen Lehrer geöffnet, für 30 Tage nach dem Kurs.",
+      "doneSent": "Gesendet: {count} · übersprungen: {skipped}",
+      "doneMarked": "Markiert: {count} · übersprungen: {skipped}",
+      "doneMarkedOne": "Anwesenheit gespeichert",
+      "doneReminded": "Erinnert: {count} · übersprungen: {skipped}",
+      "doneRemindedOne": "Erinnerung gesendet",
+      "doneCash": "Bargeld entgegengenommen",
+      "doneAsked": "Wir haben sie nach ihren Kontaktdaten gefragt",
+      "bulkAttended": "Als anwesend markieren",
+      "bulkRemind": "Erinnern",
+      "bulkMarkBlocked": "Der Kurs hat noch nicht begonnen – es ist zu früh, um die Anwesenheit zu markieren",
+      "bulkRemindBlocked": "Alle ausgewählten Personen wurden heute bereits erinnert – die nächste Erinnerung ist morgen möglich",
+      "personTitle": "Schüler",
+      "close": "Schließen",
+      "factVisits": "Kurse mit dir",
+      "factState": "in diesem Kurs",
+      "factPass": "Bestanden",
+      "factPassSmall": "durch eine Karte abgedeckt",
+      "factPaySmall": "Zahlung",
+      "contactsTitle": "Kontakte",
+      "contactsShared": "Sie haben diese für dein Studio freigegeben. Wenn sie es zurücknehmen, verschwinden die Kontakte hier sofort.",
+      "contactsNone": "Sie haben weder Telefon noch E-Mail freigegeben. Schreib in Trientes — sie erhalten es über den Kanal, den sie eingeschaltet haben.",
+      "contactsAsked": "Du hast nach ihrer Telefonnummer und E-Mail gefragt – wartest auf ihre Antwort. Du kannst morgen erneut fragen.",
+      "contactsAskedAgain": "Sie haben erneut nach Telefonnummer und E-Mail gefragt und es gibt immer noch keine Antwort — Sie können noch einmal nachfragen",
+      "contactsNothing": "In ihrem Profil gibt es noch keine Telefonnummer oder E-Mail.",
+      "askContacts": "Nach Kontakten fragen",
+      "call": "Anrufen",
+      "mail": "E-Mail",
+      "lessonTitle": "In diesem Kurs",
+      "remind": "An Kurs erinnern",
+      "remindedToday": "Heute wurde bereits eine Erinnerung gesendet — die nächste kann morgen gesendet werden.",
+      "lastVisitTitle": "Das letzte Mal hier",
+      "err": {
+        "unauth": "Bitte melde dich erneut an.",
+        "forbidden": "Du leitest diesen Kurs nicht.",
+        "not_found": "Wir konnten diese Buchung nicht finden.",
+        "empty": "Wähle zuerst mindestens eine Person aus.",
+        "too_many": "Das sind zu viele Personen auf einmal.",
+        "too_soon": "Du hast dieser Gruppe heute bereits geschrieben.",
+        "already_shared": "Sie haben ihre Kontakte bereits für dich freigegeben.",
+        "no_contacts": "In ihrem Profil gibt es keine Telefonnummer oder E-Mail.",
+        "status_invalid": "Wir haben diese Markierung nicht verstanden.",
+        "body_required": "Schreibe zuerst die Nachricht.",
+        "body_too_long": "Die Nachricht ist zu lang.",
+        "daily_limit": "Du hast heute schon viel geschrieben — versuche es morgen noch einmal.",
+        "unanswered_limit": "Warte auf eine Antwort, bevor du erneut schreibst",
+        "blocked": "Diese Person hat das Gespräch geschlossen",
+        "profile_off": "Dieses Gespräch ist geschlossen",
+        "self_thread": "Das bist du",
+        "unknown": "Wir konnten das nicht speichern"
       }
     }
   },

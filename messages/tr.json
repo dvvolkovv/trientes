@@ -4631,6 +4631,14 @@
       "waitlistCancelled": {
         "subject": "Sınıf iptal edildi: {name}",
         "body": "“{name}” ({company}) için {when} tarihinde kuyruğundaydınız. {company} bu sınıfı iptal etti, bu nedenle kuyruk kapatıldı.\n\nSebep: {reason}"
+      },
+      "contactsAsked": {
+        "subject": "{company} iletişim bilgilerinizi istiyor",
+        "body": "{company} stüdyosu, sizinle dersler hakkında iletişime geçebilmek için telefonunuzu ve e-posta adresinizi görmek istiyor. Karar sizin: bunları panelinizde, “Derslerim” bölümünde açın veya yalnızca Trientes üzerinden mesajlaşın."
+      },
+      "remindManual": {
+        "subject": "Hatırlatma: {name}",
+        "body": "{company}, {when} tarihindeki {name} hakkında sizi hatırlatıyor."
       }
     },
     "passes": {
@@ -6885,7 +6893,7 @@
       "removeConfirm": "Kaldır — tekrar dokunun",
       "save": "Kaydet",
       "cancel": "İptal",
-      "rowPrice": "{price, number} {currency} / {unit}",
+      "rowPrice": "{price, number} {currency} / {unit} başına",
       "rowDiscount": "−%{percent}",
       "fromQty": "{qty} ve üzeri",
       "period": "{from} — {to}",
@@ -8006,7 +8014,10 @@
       "PRODUCT_IMAGE_SAVED": "Yapay zeka görseli pasaporta kaydedildi",
       "COMPANY_ACTIVITIES_SET": "İş faaliyetleri ayarlandı",
       "COMPANY_MODULE_SET": "Kabine modülü değiştirildi",
-      "COMPANY_MODE_SET": "Çalışma modu değiştirildi"
+      "COMPANY_MODE_SET": "Çalışma modu değiştirildi",
+      "CLASS_GROUP_MESSAGE": "Sınıf grubuna yazdı",
+      "CLASS_GROUP_REMINDED": "Sınıfa hatırlatma gönderdi",
+      "CLASS_CONTACTS_REQUESTED": "Bir öğrenciden iletişim bilgilerini istedi"
     }
   },
   "cabinetTasks": {
@@ -10629,6 +10640,20 @@
         "price_not_public": "Bu teklifin herkese açık bir fiyatı yok — önce anlaşın",
         "sale_failed": "Fiş yazılamadı — teklif fiyatını kontrol edin"
       }
+    },
+    "shareContacts": {
+      "on": "{company} telefon numaranızı ve e-posta adresinizi görebilir.",
+      "off": "{company} telefon numaranızı veya e-posta adresinizi göremez — yalnızca Trientes içindeki mesajları görür.",
+      "asked": "{company} telefon numaranızı ve e-posta adresinizi istedi.",
+      "show": "Stüdyoyla paylaş",
+      "hide": "Geri al",
+      "noContacts": "Önce profilinize bir telefon numarası veya e-posta ekleyin.",
+      "noContactsLink": "Profili aç",
+      "err": {
+        "unauth": "Lütfen tekrar giriş yapın",
+        "not_found": "Bu stüdyoyu bulamadık",
+        "no_contacts": "Profilinizde henüz telefon veya e‑posta yok"
+      }
     }
   },
   "cabinetClasses": {
@@ -10765,6 +10790,7 @@
     "firstTime": "Sizinle ilk ders",
     "byPass": "bir abonmanla karşılandı",
     "note": {
+      "heading": "Özel not",
       "add": "Özel not ekle",
       "edit": "Notu düzenle",
       "save": "Notu kaydet",
@@ -10814,6 +10840,84 @@
         "paid_cash": "Nakit ödendi · {amount}",
         "paid_online": "Çevrimiçi ödendi · {amount}",
         "pass": "Kart ile karşılandı"
+      }
+    },
+    "roster": {
+      "tab": {
+        "mark": "Yoklama",
+        "talk": "İletişim"
+      },
+      "headingMark": "Kim burada",
+      "headingTalk": "Kime yazılacak",
+      "layout": {
+        "rows": "Satırlar",
+        "tiles": "Kutucuklar"
+      },
+      "pick": "Seç",
+      "pickDone": "Bitti",
+      "selected": "Seçildi: {count}",
+      "chip": {
+        "contactsOpen": "Kişiler açık",
+        "contactsAsked": "İstek gönderildi"
+      },
+      "groupHint": "Tek bir mesaj, herkesin kendi sohbetine gider. Sınıf başına günde bir kez",
+      "sendGroup": "Tüm gruba yaz",
+      "sendSelected": "Seçilene yaz ({count})",
+      "groupBlocked": "Bugün bu gruba zaten yazdınız — bir sonrakini yarın gönderebilirsiniz",
+      "groupPlaceholder": "Örneğin: Perşembe gününe geçiyoruz, aynı saat",
+      "send": "Gönder",
+      "cancel": "İptal",
+      "write": "Trientes’te yaz",
+      "writeClosed": "Yazma, atanmış öğretmene, dersten sonra 30 gün boyunca açıktır",
+      "doneSent": "Gönderildi: {count} · atlandı: {skipped}",
+      "doneMarked": "İşaretlendi: {count} · atlandı: {skipped}",
+      "doneMarkedOne": "Yoklama kaydedildi",
+      "doneReminded": "Hatırlatıldı: {count} · atlandı: {skipped}",
+      "doneRemindedOne": "Hatırlatma gönderildi",
+      "doneCash": "Nakit alındı",
+      "doneAsked": "Kendilerinden iletişim bilgilerini istedik",
+      "bulkAttended": "Katıldı olarak işaretle",
+      "bulkRemind": "Hatırlat",
+      "bulkMarkBlocked": "Sınıf henüz başlamadı — yoklama almak için çok erken",
+      "bulkRemindBlocked": "Seçtiğiniz herkes bugün zaten hatırlatıldı — bir sonrakini yarın gönderebilirsiniz",
+      "personTitle": "Öğrenci",
+      "close": "Kapat",
+      "factVisits": "sizinle yapılan ders",
+      "factState": "bu derste",
+      "factPass": "Paket",
+      "factPassSmall": "paket tarafından karşılandı",
+      "factPaySmall": "ödeme",
+      "contactsTitle": "Kişiler",
+      "contactsShared": "Bunları stüdyonuza açtılar. Geri alırlarsa, kişiler burada anında kaybolur",
+      "contactsNone": "Telefonlarını veya e-postalarını açmadılar. Trientes üzerinden yazın — açtıkları kanaldan ulaşır",
+      "contactsAsked": "Telefon ve e-postalarını istediniz — yanıtlarını bekliyorsunuz. Yarın tekrar isteyebilirsiniz",
+      "contactsAskedAgain": "Telefon ve e-posta istediniz ve hâlâ yanıt yok — tekrar isteyebilirsiniz",
+      "contactsNothing": "Profillerinde henüz telefon veya e-posta yok",
+      "askContacts": "Kişi iste",
+      "call": "Ara",
+      "mail": "E-posta",
+      "lessonTitle": "Bu derste",
+      "remind": "Dersi hatırlat",
+      "remindedToday": "Bugün zaten bir hatırlatma gitti — bir sonraki yarın gidebilir",
+      "lastVisitTitle": "Son gelişi",
+      "err": {
+        "unauth": "Lütfen yeniden oturum açın",
+        "forbidden": "Bu dersi siz yönetmiyorsunuz",
+        "not_found": "Bu rezervasyonu bulamadık",
+        "empty": "Önce en az bir kişi seçin",
+        "too_many": "Aynı anda çok fazla kişi",
+        "too_soon": "Bugün bu gruba zaten yazdınız",
+        "already_shared": "Kişilerini size zaten açtılar",
+        "no_contacts": "Profillerinde telefon veya e-posta yok",
+        "status_invalid": "Bu işareti anlamadık",
+        "body_required": "Önce mesajı yazın",
+        "body_too_long": "Mesaj çok uzun",
+        "daily_limit": "Bugün çok yazdınız — yarın tekrar deneyin",
+        "unanswered_limit": "Tekrar yazmadan önce yanıt bekleyin",
+        "blocked": "Bu kişi konuşmayı kapattı",
+        "profile_off": "Bu konuşma kapalı",
+        "self_thread": "O sizsiniz",
+        "unknown": "Bunu kaydedemedik"
       }
     }
   },

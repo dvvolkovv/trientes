@@ -25,6 +25,16 @@ import { notifyProOther, postProReply } from "@/lib/specialists/post-reply";
 import { parseProGeo } from "@/lib/specialists/chat-media";
 import { readProThreadSince } from "@/lib/specialists/threads";
 import { proViewRows, type ProViewRow } from "@/lib/specialists/view-rows";
+import { getViewerCompanyById, canEditSection } from "@/lib/business";
+import { pointScopeAllows } from "@/lib/company-team/permissions";
+import { logCompanyAction } from "@/lib/company-team/journal";
+import { slotManagedBy } from "@/lib/classes/rules";
+import {
+  groupSendAllowed,
+  validateBulkSelection,
+  type BulkReason,
+  type GroupSendReason,
+} from "@/lib/classes/roster-actions";
 
 /**
  * Страницу из этих действий никто не обновляет (починка GB, 13.12.2026).
@@ -453,39 +463,39 @@ export async function unblockProThread(threadId: unknown): Promise<ProMessageRes
  * и идёт он под **теми же потолками**, что человек с другой стороны: у ответа специалиста
  * потолков нет вовсе, и без этого дверь годилась бы, чтобы завалить ученика сообщениями.
  */
-export async function writeToClassStudent(
-  bookingIdRaw: unknown,
-  bodyRaw: unknown,
-): Promise<ProMessageResult> {
-  const userId = await requireUserId();
-  if (!userId) return { ok: false, reason: "unauth" };
-  const bookingId = typeof bookingIdRaw === "string" ? bookingIdRaw.trim() : "";
-  const body = typeof bodyRaw === "string" ? bodyRaw.slice(0, PRO_BODY_CHARS + 1) : "";
-  if (!bookingId) return { ok: false, reason: "not_found" };
-
-  const booking = await prisma.classBooking.findUnique({
-    where: { id: bookingId },
-    select: {
-      status: true,
-      userId: true,
-      slot: { select: { id: true, startsAt: true, status: true, instructorUserId: true } },
-    },
-  });
-  if (!booking) return { ok: false, reason: "not_found" };
-  const gate = instructorToStudentAllowed(booking, booking.slot, { userId });
-  if (!gate.ok) return { ok: false, reason: gate.reason };
-
-  const studentId = booking.userId;
+/**
+ * Общая часть обеих дверей **преподавателя** (слайс FL и рассылка группе GZ): потолки,
+ * нитка, запись с пометкой занятия и уведомление ученику.
+ *
+ * Вынесено из `writeToClassStudent`, когда появилась вторая дверь: вторая копия сорока
+ * строк разошлась бы с первой (правило BI, урок BX — дословно тот же разбор, по
+ * которому живёт `postAsCustomer` выше).
+ *
+ * `limits: false` — для рассылки группе: её потолок считается **по занятию** (одна в
+ * сутки, GZ), а «десять своих подряд без ответа» заперло бы объявление о переносе тому,
+ * кто просто никогда не отвечает. Блокировка ниткой уважается всегда: закрытая
+ * собеседником дверь закрыта и для рассылки.
+ */
+async function postAsSpecialist(input: {
+  userId: string;
+  studentId: string;
+  body: string;
+  classSlotId: string | null;
+  limits: boolean;
+}): Promise<ProMessageResult> {
+  const { userId, studentId, body } = input;
   const thread = await prisma.specialistThread.findUnique({
     where: { specialistUserId_customerUserId: { specialistUserId: userId, customerUserId: studentId } },
     select: { id: true, blockedAt: true, blockedBySide: true },
   });
 
   const [todayCount, lastMessages] = await Promise.all([
-    prisma.specialistMessage.count({
-      where: { authorUserId: userId, side: "SPECIALIST", createdAt: { gte: startOfToday() } },
-    }),
-    thread
+    input.limits
+      ? prisma.specialistMessage.count({
+          where: { authorUserId: userId, side: "SPECIALIST", createdAt: { gte: startOfToday() } },
+        })
+      : Promise.resolve(0),
+    input.limits && thread
       ? prisma.specialistMessage.findMany({
           where: { threadId: thread.id },
           orderBy: { createdAt: "desc" },
@@ -523,7 +533,7 @@ export async function writeToClassStudent(
         authorUserId: userId,
         body: body.trim(),
         // Пометка «по занятию» — из самой записи, а не из параметра (правило FI).
-        classSlotId: booking.slot.id,
+        classSlotId: input.classSlotId,
       },
     });
     await tx.specialistThread.update({
@@ -546,4 +556,129 @@ export async function writeToClassStudent(
   });
 
   return { ok: true, threadId: saved.id };
+}
+
+export async function writeToClassStudent(
+  bookingIdRaw: unknown,
+  bodyRaw: unknown,
+): Promise<ProMessageResult> {
+  const userId = await requireUserId();
+  if (!userId) return { ok: false, reason: "unauth" };
+  const bookingId = typeof bookingIdRaw === "string" ? bookingIdRaw.trim() : "";
+  const body = typeof bodyRaw === "string" ? bodyRaw.slice(0, PRO_BODY_CHARS + 1) : "";
+  if (!bookingId) return { ok: false, reason: "not_found" };
+
+  const booking = await prisma.classBooking.findUnique({
+    where: { id: bookingId },
+    select: {
+      status: true,
+      userId: true,
+      slot: { select: { id: true, startsAt: true, status: true, instructorUserId: true } },
+    },
+  });
+  if (!booking) return { ok: false, reason: "not_found" };
+  const gate = instructorToStudentAllowed(booking, booking.slot, { userId });
+  if (!gate.ok) return { ok: false, reason: gate.reason };
+
+  return postAsSpecialist({
+    userId,
+    studentId: booking.userId,
+    body,
+    classSlotId: booking.slot.id,
+    limits: true,
+  });
+}
+
+/**
+ * Рассылка **группе занятия** (слайс GZ): одно сообщение уходит каждому выбранному в
+ * его личную нитку с пометкой занятия.
+ *
+ * Своей ленты «сообщения группы» не заводим — это была бы шестая модель непрочитанного
+ * (отказы BP, BQ, DB, DN, ED, FF). Адресат тут не «подписчик магазина» (у рассылки BG
+ * своя аудитория и своя квота), а записавшийся на конкретное занятие, и разговор с ним
+ * уже есть.
+ *
+ * Дверь открывает `slotManagedBy` — тот же гейт, что у отметки прихода и заметки:
+ * назначенный инструктор своего занятия или носитель `classes: EDIT`. У личной двери
+ * (`writeToClassStudent`) гейт у́же нарочно: там это разговор двух людей.
+ *
+ * Закрытая собеседником нитка пропускается и **называется числом** (правило BK о
+ * молчаливом обрезании), а не роняет всю рассылку.
+ */
+export async function writeToClassGroup(input: {
+  slotId: unknown;
+  bookingIds: unknown;
+  body: unknown;
+}): Promise<
+  | { ok: true; sent: number; skipped: number }
+  | { ok: false; reason: ProPostReason | BulkReason | GroupSendReason | "unauth" | "forbidden" | "not_found" }
+> {
+  const userId = await requireUserId();
+  if (!userId) return { ok: false, reason: "unauth" };
+  const slotId = typeof input.slotId === "string" ? input.slotId.trim() : "";
+  const body = typeof input.body === "string" ? input.body.slice(0, PRO_BODY_CHARS + 1) : "";
+  if (!slotId) return { ok: false, reason: "not_found" };
+  const picked = validateBulkSelection(Array.isArray(input.bookingIds) ? (input.bookingIds as string[]) : []);
+  if (!picked.ok) return { ok: false, reason: picked.reason };
+
+  const slot = await prisma.classSlot.findUnique({
+    where: { id: slotId },
+    select: {
+      id: true,
+      companyId: true,
+      startsAt: true,
+      status: true,
+      instructorUserId: true,
+      groupMessageAt: true,
+      point: { select: { id: true } },
+    },
+  });
+  if (!slot) return { ok: false, reason: "not_found" };
+
+  const { company, permissions, pointScope } = await getViewerCompanyById(slot.companyId);
+  if (!company || company.suspendedAt || company.deletedAt) return { ok: false, reason: "forbidden" };
+  const canEdit = canEditSection(permissions, "classes");
+  if (!slotManagedBy(slot, { userId, canEdit })) return { ok: false, reason: "forbidden" };
+  if (!pointScopeAllows(pointScope, slot.point?.id ?? null)) return { ok: false, reason: "forbidden" };
+
+  const bookings = await prisma.classBooking.findMany({
+    where: { id: { in: picked.ids }, slotId: slot.id, status: { not: "CANCELLED" } },
+    select: { id: true, userId: true },
+  });
+  if (bookings.length === 0) return { ok: false, reason: "empty" };
+
+  const gate = groupSendAllowed(slot, bookings.length);
+  if (!gate.ok) return { ok: false, reason: gate.reason };
+
+  let sent = 0;
+  let skipped = 0;
+  let firstFail: ProPostReason | null = null;
+  for (const b of bookings) {
+    const res = await postAsSpecialist({
+      userId,
+      studentId: b.userId,
+      body,
+      classSlotId: slot.id,
+      limits: false,
+    });
+    if (res.ok) sent += 1;
+    else {
+      skipped += 1;
+      firstFail = firstFail ?? (res.reason as ProPostReason);
+    }
+  }
+  // Ни одному не ушло — это отказ формы со словами, а не «отправлено: 0» (правило BG).
+  if (sent === 0) return { ok: false, reason: firstFail ?? "empty" };
+
+  if (gate.counts) {
+    await prisma.classSlot.update({ where: { id: slot.id }, data: { groupMessageAt: new Date() } });
+  }
+  await logCompanyAction({
+    companyId: slot.companyId,
+    actorUserId: userId,
+    action: "CLASS_GROUP_MESSAGE",
+    subject: `${sent}`,
+    meta: { slotId: slot.id, sent, skipped },
+  });
+  return { ok: true, sent, skipped };
 }

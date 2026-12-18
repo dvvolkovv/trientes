@@ -1,139 +1,203 @@
 import { describe, expect, it } from "vitest";
 import {
-  STUDENT_NOTE_CHARS,
-  nameShareable,
-  realNameOf,
-  rosterIdentity,
-  validateStudentNote,
-} from "@/lib/classes/roster";
-import { instructorToStudentAllowed } from "@/lib/classes/instructor-chat";
-import { postBlockedFor, validateInstructorPost } from "@/lib/specialists/messages";
+  CONTACT_REQUEST_GAP_MS,
+  contactRequestAllowed,
+  contactState,
+  contactsShareable,
+  visibleContacts,
+} from "@/lib/classes/contacts";
+import {
+  BULK_MAX,
+  GROUP_MESSAGE_GAP_MS,
+  groupSendAllowed,
+  splitRemindable,
+  validateBulkSelection,
+} from "@/lib/classes/roster-actions";
+import { avatarInitial, avatarHue, avatarGradient } from "@/lib/ui/avatar";
+import { buildRosterRows, liveRows } from "@/lib/classes/roster-view";
 
-/**
- * Рабочий лист преподавателя (слайс FL, решение B2).
- */
+const NOW = new Date("2026-12-18T12:00:00Z");
 
-const user = (over: Partial<{ firstName: string | null; lastName: string | null; name: string | null; username: string | null }> = {}) => ({
-  firstName: null,
-  lastName: null,
-  name: null,
-  username: "anna_p",
-  ...over,
-});
-
-describe("имя по согласию", () => {
-  it("имя из профиля без подстановки имени входа", () => {
-    expect(realNameOf(user({ firstName: "Анна", lastName: "Петрова" }))).toBe("Анна Петрова");
-    expect(realNameOf(user({ name: "Анна П." }))).toBe("Анна П.");
-    // Имени нет — пусто, а не `anna_p`: иначе согласие «показать имя» показывало бы логин.
-    expect(realNameOf(user())).toBe("");
-    expect(nameShareable(user())).toBe(false);
-    expect(nameShareable(user({ firstName: "Анна" }))).toBe(true);
+describe("согласие на контакты (слайс GZ)", () => {
+  it("нет строки — нет согласия", () => {
+    expect(contactState(null)).toBe("none");
   });
 
-  it("согласие читается на момент показа, снимка имени нет", () => {
-    const u = user({ firstName: "Анна", lastName: "Петрова" });
-    expect(rosterIdentity({ nameSharedAt: new Date(), user: u })).toEqual({ named: true, label: "Анна Петрова" });
-    // Отозвал — имя исчезло тем же запросом (правило FJ).
-    expect(rosterIdentity({ nameSharedAt: null, user: u })).toEqual({ named: false, label: "@anna_p" });
+  it("просьба и согласие — разные состояния", () => {
+    expect(contactState({ sharedAt: null, requestedAt: NOW })).toBe("asked");
+    expect(contactState({ sharedAt: NOW, requestedAt: NOW })).toBe("shared");
   });
 
-  it("согласие без имени в профиле имени не создаёт", () => {
-    expect(rosterIdentity({ nameSharedAt: new Date(), user: user() })).toEqual({ named: false, label: "@anna_p" });
+  it("отзыв позже просьбы отвечает на неё: «ждём ответа» перестаёт быть правдой", () => {
+    const asked = new Date(NOW.getTime() - 2 * 3600_000);
+    // Человек открыл и закрыл доступ после просьбы — просьба отвечена.
+    expect(contactState({ sharedAt: null, requestedAt: asked, revokedAt: NOW })).toBe("none");
+    // Отзыв **до** просьбы её не отменяет: студия спросила уже после него.
+    expect(contactState({ sharedAt: null, requestedAt: NOW, revokedAt: asked })).toBe("asked");
+    // Просьба без отзыва — по-прежнему ожидание ответа.
+    expect(contactState({ sharedAt: null, requestedAt: asked, revokedAt: null })).toBe("asked");
   });
-});
 
-describe("заметка о ученике", () => {
-  it("пустая — отказ, а не удаление (правило BW)", () => {
-    expect(validateStudentNote("   ")).toEqual({ ok: false, reason: "note_required" });
+  it("контакты отдаются только при живом согласии", () => {
+    const user = { email: "a@example.org", phone: "+43 1" };
+    expect(visibleContacts("shared", user)).toEqual({ email: "a@example.org", phone: "+43 1" });
+    // Забытая проверка должна давать пустоту, а не утечку.
+    expect(visibleContacts("asked", user)).toEqual({ email: null, phone: null });
+    expect(visibleContacts("none", user)).toEqual({ email: null, phone: null });
   });
-  it("длинная отвергается, обычная обрезается по краям", () => {
-    expect(validateStudentNote("x".repeat(STUDENT_NOTE_CHARS + 1))).toEqual({
+
+  it("нечего открывать — согласие бессмысленно", () => {
+    expect(contactsShareable({ email: null, phone: null })).toBe(false);
+    expect(contactsShareable({ email: null, phone: "+43" })).toBe(true);
+  });
+
+  it("повтор просьбы не раньше суток, а у открытых контактов её нет вовсе", () => {
+    expect(contactRequestAllowed(null, NOW).ok).toBe(true);
+    const fresh = { sharedAt: null, requestedAt: new Date(NOW.getTime() - 3600_000) };
+    const res = contactRequestAllowed(fresh, NOW);
+    expect(res).toEqual({ ok: false, reason: "too_soon" });
+    const old = { sharedAt: null, requestedAt: new Date(NOW.getTime() - CONTACT_REQUEST_GAP_MS - 1) };
+    expect(contactRequestAllowed(old, NOW).ok).toBe(true);
+    expect(contactRequestAllowed({ sharedAt: NOW, requestedAt: null }, NOW)).toEqual({
       ok: false,
-      reason: "note_too_long",
-    });
-    expect(validateStudentNote("  колено  ")).toEqual({ ok: true, body: "колено" });
-  });
-});
-
-describe("дверь «преподаватель → ученик»", () => {
-  const slot = (over: Partial<{ startsAt: Date; status: string; instructorUserId: string | null }> = {}) => ({
-    startsAt: new Date("2026-12-10T10:00:00Z"),
-    status: "SCHEDULED",
-    instructorUserId: "pro",
-    ...over,
-  });
-  const now = new Date("2026-12-10T12:00:00Z");
-
-  it("пишет только назначенный инструктор", () => {
-    expect(instructorToStudentAllowed({ status: "BOOKED" }, slot(), { userId: "pro", now })).toEqual({ ok: true });
-    expect(instructorToStudentAllowed({ status: "BOOKED" }, slot(), { userId: "boss", now })).toEqual({
-      ok: false,
-      reason: "not_instructor",
-    });
-    expect(
-      instructorToStudentAllowed({ status: "BOOKED" }, slot({ instructorUserId: null }), { userId: "pro", now }),
-    ).toEqual({ ok: false, reason: "not_instructor" });
-  });
-
-  it("отменённая запись и снятое занятие двери не открывают", () => {
-    expect(instructorToStudentAllowed({ status: "CANCELLED" }, slot(), { userId: "pro", now })).toEqual({
-      ok: false,
-      reason: "booking_cancelled",
-    });
-    expect(instructorToStudentAllowed({ status: "BOOKED" }, slot({ status: "CANCELLED" }), { userId: "pro", now })).toEqual(
-      { ok: false, reason: "slot_cancelled" },
-    );
-  });
-
-  it("окно — то же, что у двери ученика: 30 дней", () => {
-    const late = new Date("2026-12-10T10:00:00Z");
-    late.setDate(late.getDate() + 31);
-    expect(instructorToStudentAllowed({ status: "BOOKED" }, slot(), { userId: "pro", now: late })).toEqual({
-      ok: false,
-      reason: "window_closed",
+      reason: "already_shared",
     });
   });
 });
 
-describe("блокировка любой стороной", () => {
-  it("живая нитка открыта обеим", () => {
-    const open = { blockedAt: null, blockedBySide: null } as const;
-    expect(postBlockedFor("CUSTOMER", open)).toBe(false);
-    expect(postBlockedFor("SPECIALIST", open)).toBe(false);
+describe("работа пачкой (слайс GZ)", () => {
+  it("пустой выбор — отказ со словами, повторы схлопываются", () => {
+    expect(validateBulkSelection([])).toEqual({ ok: false, reason: "empty" });
+    expect(validateBulkSelection(["a", "a", " ", "b"])).toEqual({ ok: true, ids: ["a", "b"] });
   });
 
-  it("нельзя писать в нитку, закрытую собеседником", () => {
-    const byPro = { blockedAt: new Date(), blockedBySide: "SPECIALIST" } as const;
-    expect(postBlockedFor("CUSTOMER", byPro)).toBe(true);
-    // Объяснить свою блокировку словами вправе тот, кто закрыл (решение BQ).
-    expect(postBlockedFor("SPECIALIST", byPro)).toBe(false);
-
-    const byStudent = { blockedAt: new Date(), blockedBySide: "CUSTOMER" } as const;
-    expect(postBlockedFor("SPECIALIST", byStudent)).toBe(true);
-    expect(postBlockedFor("CUSTOMER", byStudent)).toBe(false);
+  it("слишком большой выбор отвергается", () => {
+    const many = Array.from({ length: BULK_MAX + 1 }, (_, i) => `id${i}`);
+    expect(validateBulkSelection(many)).toEqual({ ok: false, reason: "too_many" });
   });
 
-  it("пустая сторона у прежних строк читается как «закрыл специалист»", () => {
-    const old = { blockedAt: new Date(), blockedBySide: null } as const;
-    expect(postBlockedFor("CUSTOMER", old)).toBe(true);
-    expect(postBlockedFor("SPECIALIST", old)).toBe(false);
+  it("одному писать можно всегда — рассылкой это не считается", () => {
+    const slot = { groupMessageAt: new Date(NOW.getTime() - 1000) };
+    expect(groupSendAllowed(slot, 1, NOW)).toEqual({ ok: true, counts: false });
+  });
+
+  it("группе — одна рассылка в сутки", () => {
+    const fresh = { groupMessageAt: new Date(NOW.getTime() - 3600_000) };
+    expect(groupSendAllowed(fresh, 5, NOW)).toEqual({ ok: false, reason: "too_soon" });
+    const old = { groupMessageAt: new Date(NOW.getTime() - GROUP_MESSAGE_GAP_MS - 1) };
+    expect(groupSendAllowed(old, 5, NOW)).toEqual({ ok: true, counts: true });
+    expect(groupSendAllowed({ groupMessageAt: null }, 2, NOW)).toEqual({ ok: true, counts: true });
+  });
+
+  it("напоминание: отменённые и сегодня напомненные пропускаются и считаются", () => {
+    const rows = [
+      { id: "a", status: "BOOKED", manualRemindedAt: null },
+      { id: "b", status: "CANCELLED", manualRemindedAt: null },
+      { id: "c", status: "BOOKED", manualRemindedAt: new Date(NOW.getTime() - 3600_000) },
+      { id: "d", status: "ATTENDED", manualRemindedAt: new Date(NOW.getTime() - 48 * 3600_000) },
+    ];
+    expect(splitRemindable(rows, NOW)).toEqual({ send: ["a", "d"], skipped: 2 });
   });
 });
 
-describe("первое сообщение преподавателя идёт под потолками заказчика", () => {
-  const ctx = { blocked: false, self: false, todayCount: 0, unansweredCount: 0 };
-  it("обычное проходит", () => {
-    expect(validateInstructorPost("как ваше колено?", ctx)).toEqual({ ok: true });
+describe("аватар (слайс GZ)", () => {
+  it("буква берётся из имени, иначе из логина", () => {
+    expect(avatarInitial("Анна Петрова", "anna_p")).toBe("А");
+    expect(avatarInitial(null, "@anna_p")).toBe("A");
+    expect(avatarInitial(null, null)).toBe("?");
   });
-  it("суточный потолок и поток в тишину держат и его", () => {
-    expect(validateInstructorPost("ещё", { ...ctx, todayCount: 30 })).toEqual({ ok: false, reason: "daily_limit" });
-    expect(validateInstructorPost("ещё", { ...ctx, unansweredCount: 10 })).toEqual({
-      ok: false,
-      reason: "unanswered_limit",
+
+  it("цвет один и тот же при каждой отрисовке", () => {
+    expect(avatarHue("anna_p")).toBe(avatarHue("anna_p"));
+    expect(avatarGradient("anna_p")).toBe(avatarGradient("anna_p"));
+    expect(avatarHue("anna_p")).not.toBe(avatarHue("petr88"));
+  });
+});
+
+describe("строки рабочего листа (слайс GZ)", () => {
+  const user = {
+    id: "u1",
+    username: "anna_p",
+    name: null,
+    firstName: "Анна",
+    lastName: "Петрова",
+    image: null,
+    email: "anna@example.org",
+    phone: "+43 660 1",
+  };
+  const booking = {
+    id: "b1",
+    status: "BOOKED" as const,
+    cancelledBySeller: false,
+    lateCancel: false,
+    nameSharedAt: null,
+    manualRemindedAt: null,
+    payMethod: "CASH" as const,
+    payAmount: 25,
+    payCurrency: "EUR",
+    paidAt: null,
+    passVisit: [],
+    user,
+  };
+  const can = () => ({ mark: true, cash: true, write: true });
+
+  it("без согласия — имя входа и ни одного контакта", () => {
+    const [row] = buildRosterRows({
+      bookings: [booking],
+      extras: { visits: new Map(), notes: new Map(), contacts: new Map(), lastVisit: new Map() },
+      can,
+      now: NOW,
     });
+    expect(row.title).toBe("@anna_p");
+    expect(row.named).toBe(false);
+    expect(row.contacts).toMatchObject({ state: "none", phone: null, email: null, canAsk: true });
+    expect(row.pay).toBe("awaiting_cash");
+    expect(row.payAmount).toBe("25 EUR");
   });
-  it("закрытая собеседником нитка не принимает первой фразы", () => {
-    expect(validateInstructorPost("привет", { ...ctx, blocked: true })).toEqual({ ok: false, reason: "blocked" });
+
+  it("с согласием на имя и контакты видно и то, и другое", () => {
+    const [row] = buildRosterRows({
+      bookings: [{ ...booking, nameSharedAt: NOW }],
+      extras: {
+        visits: new Map([["u1", 12]]),
+        notes: new Map([["u1", { body: "колено" }]]),
+        contacts: new Map([["u1", { sharedAt: NOW, requestedAt: null }]]),
+        lastVisit: new Map([["u1", new Date("2026-12-11T18:00:00Z")]]),
+      },
+      can,
+      now: NOW,
+    });
+    expect(row.title).toBe("Анна Петрова");
+    expect(row.visits).toBe(12);
+    expect(row.note).toBe("колено");
+    expect(row.contacts).toMatchObject({ state: "shared", phone: "+43 660 1", email: "anna@example.org" });
+    // Открытые контакты просить незачем — кнопки нет вовсе (правило BI).
+    expect(row.contacts.canAsk).toBe(false);
+    expect(row.lastVisitAt).toBe("2026-12-11T18:00:00.000Z");
+  });
+
+  it("сегодняшнее напоминание помечено, а отменённые не считаются группой", () => {
+    const rows = buildRosterRows({
+      bookings: [
+        { ...booking, manualRemindedAt: new Date(NOW.getTime() - 3600_000) },
+        { ...booking, id: "b2", status: "CANCELLED" as const },
+      ],
+      extras: { visits: new Map(), notes: new Map(), contacts: new Map(), lastVisit: new Map() },
+      can,
+      now: NOW,
+    });
+    expect(rows[0].remindedToday).toBe(true);
+    expect(liveRows(rows)).toHaveLength(1);
+  });
+
+  it("человек без телефона и почты: просить нечего, и это сказано полем", () => {
+    const [row] = buildRosterRows({
+      bookings: [{ ...booking, user: { ...user, email: null, phone: null } }],
+      extras: { visits: new Map(), notes: new Map(), contacts: new Map(), lastVisit: new Map() },
+      can,
+      now: NOW,
+    });
+    expect(row.contacts.nothingToShare).toBe(true);
+    expect(row.contacts.canAsk).toBe(false);
   });
 });

@@ -14,9 +14,11 @@ import { WaitlistEntryActions } from "@/components/classes/waitlist-entry";
 import { MessageStoreButton } from "@/components/customer-messages/message-store-button";
 import { WriteInstructor } from "@/components/classes/write-instructor";
 import { ShareName } from "@/components/classes/share-name";
+import { ShareContacts } from "@/components/classes/share-contacts";
 import { PayBooking } from "@/components/classes/pay-booking";
 import { paymentState } from "@/lib/classes/payment";
 import { nameShareable } from "@/lib/classes/roster";
+import { contactState, contactsShareable } from "@/lib/classes/contacts";
 import { instructorChatAllowed } from "@/lib/classes/instructor-chat";
 import { CARD_ACTION } from "@/lib/company-card-ui";
 import { prisma } from "@/lib/prisma";
@@ -72,9 +74,23 @@ export default async function MyClassesPage({
     : [];
   const memberOf = new Set(memberships.map((m) => m.companyId));
 
+  // Согласие показать студии телефон и почту (слайс GZ). Пара «ученик × предприятие»,
+  // поэтому читается **одним** запросом на страницу, а не запросом на запись (AD).
+  const shares = companyIds.length
+    ? await prisma.studentContactShare.findMany({
+        where: { studentUserId: user.id, companyId: { in: companyIds } },
+        select: { companyId: true, sharedAt: true, requestedAt: true, revokedAt: true },
+      })
+    : [];
+  const shareBy = new Map(
+    shares.map((r) => [r.companyId, { sharedAt: r.sharedAt, requestedAt: r.requestedAt, revokedAt: r.revokedAt }]),
+  );
+
   // Есть ли что показывать преподавателю по согласию (слайс FL): имя читается из своего
   // же профиля — нет его, и переключателя нет вовсе (правило BI).
   const hasName = nameShareable(user);
+  // То же самое для контактов: нечего открывать — переключателя нет вовсе.
+  const hasContacts = contactsShareable(user);
 
   // Состояние оплаты считает одно правило на кабинет, билет и рабочий лист студии.
   const payState = (row: {
@@ -156,7 +172,7 @@ export default async function MyClassesPage({
         </p>
       ) : (
         <ul className="flex flex-col gap-3">
-          {rows.map((row) => {
+          {rows.map((row, idx) => {
             const slot = row.slot;
             const when = formatSlotTime(slot, locale);
             const past = slot.startsAt.getTime() <= now.getTime();
@@ -249,12 +265,29 @@ export default async function MyClassesPage({
                     показа — отзыв действует тем же запросом. У отменённой записи
                     переключателя нет: списку группы её имя ни к чему. */}
                 {row.status !== "CANCELLED" ? (
-                  <ShareName
-                    bookingId={row.id}
-                    shared={row.nameSharedAt !== null}
-                    hasName={hasName}
-                    locale={locale}
-                  />
+                  <>
+                    <ShareName
+                      bookingId={row.id}
+                      shared={row.nameSharedAt !== null}
+                      hasName={hasName}
+                      locale={locale}
+                    />
+                    {/* Контакты — согласие **студии**, а не записи (слайс GZ): отзыв
+                        один и действует сразу у всех её занятий. Поэтому переключатель
+                        стоит у **первой** записи этой студии, а не у каждой: три кнопки
+                        об одном читались бы как три разных согласия (правило CV). */}
+                    {rows.findIndex(
+                      (r) => r.status !== "CANCELLED" && r.slot.offer.company.id === slot.offer.company.id,
+                    ) === idx ? (
+                    <ShareContacts
+                      companyId={slot.offer.company.id}
+                      companyName={slot.offer.company.displayName}
+                      state={contactState(shareBy.get(slot.offer.company.id) ?? null)}
+                      hasContacts={hasContacts}
+                      locale={locale}
+                    />
+                    ) : null}
+                  </>
                 ) : null}
                 {/* «Что взять с собой» (слайс FI): поле шаблона занятия заполнено
                     продавцом с DG, и до слайса человек искал его на странице паспорта —

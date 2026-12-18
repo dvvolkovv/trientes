@@ -59,7 +59,14 @@ let serviceId = "";
 test.beforeAll(async () => {
   const suffix = randomBytes(4).toString("hex");
   const user = await prisma.user.create({
-    data: { username: `e2e_hscroll_${suffix}`, name: "E2E hscroll" },
+    data: {
+      username: `e2e_hscroll_${suffix}`,
+      name: "E2E hscroll",
+      // Почта и телефон нужны карточке ученика (слайс GZ): без них блок контактов это
+      // одна строка, и мерить в нём нечего (находка CC).
+      email: `e2e-hscroll-${suffix}@example.org`,
+      phone: "+43 660 123 45 67",
+    },
   });
   userId = user.id;
   publicUsername = user.username!;
@@ -574,6 +581,11 @@ test.beforeAll(async () => {
       payCurrency: "EUR",
     },
   });
+  // Открытые контакты (слайс GZ): с ними в карточке ученика стоят номер, адрес почты и
+  // две кнопки связи — самое плотное место нового листа (находка CC).
+  await prisma.studentContactShare.create({
+    data: { companyId, studentUserId: userId, sharedAt: new Date() },
+  });
   // Живая заметка: пустой раздел мерить бессмысленно (находка CC), а длинное
   // неразрывное слово — ровно то, что уезжает вбок.
   await prisma.classStudentNote.create({
@@ -1052,6 +1064,21 @@ test("экраны кабинета предприятия не ездят по 
       return doc.scrollWidth <= doc.clientWidth + 1 ? null : { scrollWidth: doc.scrollWidth, clientWidth: doc.clientWidth };
     });
     expect(over, `image studio open @ ${width}px`).toBeNull();
+  }
+
+  // Карточка ученика (слайс GZ) раскрывается нажатием на строку группы: свёрнутая
+  // строка — три короткие строки текста, а внутри листа сетка фактов три в ряд, номер
+  // телефона, адрес почты и четыре кнопки действий (находка CC о свёрнутой форме).
+  for (const width of WIDTHS) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(`${base}/classes/${classSlotId}`, { waitUntil: "domcontentloaded" });
+    await page.getByRole("button", { name: /E2E hscroll/ }).first().click();
+    await expect(page.getByRole("button", { name: "Напомнить о занятии" })).toBeVisible();
+    const over = await page.evaluate(() => {
+      const doc = document.documentElement;
+      return doc.scrollWidth <= doc.clientWidth + 1 ? null : { scrollWidth: doc.scrollWidth, clientWidth: doc.clientWidth };
+    });
+    expect(over, `roster person sheet @ ${width}px`).toBeNull();
   }
 
   // Вторая половина той же жалобы, и причина у неё другая: Safari на iPhone

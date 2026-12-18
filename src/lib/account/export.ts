@@ -259,6 +259,13 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     take,
     orderBy: { updatedAt: "desc" },
   });
+  // Кому из студий я открыл телефон и почту (слайс GZ). Это его согласие — выгружаем
+  // целиком; кто именно просил, вырезано: чужая личность (приём `authorUserId` выше).
+  const contactShares = await prisma.studentContactShare.findMany({
+    where: { studentUserId: userId },
+    take,
+    orderBy: { updatedAt: "desc" },
+  });
 
   // Вложения своих реплик (слайс FP) уходят **адресами**, а не именами файлов: имя в
   // файле выгрузки ничего не открывает, а адрес человек откроет своим же сеансом.
@@ -332,6 +339,8 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     classRatingsAboutMe: section(instructorRatings),
     /** Заметки студий обо мне как ученике (слайс FL) — без автора. */
     teacherNotesAboutMe: section(studentNotes, ["authorUserId"]),
+    /** Кому из студий открыты мои телефон и почта (слайс GZ). */
+    studioContactShares: section(contactShares, ["requestedById"]),
     productQuestions: section(questions, ["hiddenById"]),
     questionAnswers: section(answers, ["hiddenById"]),
     companyFollows: section(follows),

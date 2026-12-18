@@ -198,3 +198,64 @@ export async function notifyWaitlistCancelled(input: {
     console.error("class_waitlist_cancel_notify_failed", e);
   }
 }
+
+/**
+ * Студия просит у ученика телефон и почту (слайс GZ).
+ *
+ * Источник `messages`: это обращение студии к человеку, а не срочное дело о его деньгах
+ * — срочные источники не глушатся тихими часами (GH), и просьба о контактах к ним не
+ * относится.
+ */
+export async function notifyContactsRequested(input: {
+  userId: string;
+  companyName: string;
+}): Promise<void> {
+  try {
+    const person = await prisma.user.findUnique({
+      where: { id: input.userId },
+      select: { preferredLocale: true },
+    });
+    const locale = pickLocale(person?.preferredLocale ?? null);
+    const vars = { company: input.companyName };
+    const subject = await rawMessage(locale, "notify.classes.contactsAsked.subject", vars);
+    const body = await rawMessage(locale, "notify.classes.contactsAsked.body", vars);
+    const url = `${SITE_ORIGIN}/${locale}/cabinet/classes`;
+    await notifyUser({ source: "messages", userId: input.userId, subject, text: [body, url].join("\n\n"), url });
+  } catch (e) {
+    console.error("contacts_request_notify_failed", e);
+  }
+}
+
+/**
+ * Напоминание о занятии, посланное **рукой** из рабочего листа (слайс GZ). Источник тот
+ * же, что у автоматического (DZ): для человека это одно и то же — весть о его занятии.
+ */
+export async function notifyManualReminder(input: {
+  userIds: readonly string[];
+  productName: string;
+  companyName: string;
+  slot: { startsAt: Date; endsAt: Date; timezone: string };
+}): Promise<void> {
+  if (input.userIds.length === 0) return;
+  try {
+    const people = await prisma.user.findMany({
+      where: { id: { in: [...input.userIds] } },
+      select: { id: true, preferredLocale: true },
+    });
+    for (const person of people) {
+      const locale = pickLocale(person.preferredLocale ?? null);
+      const when = formatSlotTime(input.slot, locale);
+      const vars = {
+        name: input.productName,
+        company: input.companyName,
+        when: `${when.day} ${when.time} (${input.slot.timezone})`,
+      };
+      const subject = await rawMessage(locale, "notify.classes.remindManual.subject", vars);
+      const body = await rawMessage(locale, "notify.classes.remindManual.body", vars);
+      const url = `${SITE_ORIGIN}/${locale}/cabinet/classes`;
+      await notifyUser({ source: "orders", userId: person.id, subject, text: [body, url].join("\n\n"), url });
+    }
+  } catch (e) {
+    console.error("manual_reminder_notify_failed", e);
+  }
+}

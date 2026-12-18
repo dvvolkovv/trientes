@@ -4631,6 +4631,14 @@
       "waitlistCancelled": {
         "subject": "Sat otkazan: {name}",
         "body": "Bili ste u redu čekanja za „{name}” ({company}), {when}. {company} je otkazao ovaj sat, pa je red zatvoren.\n\nRazlog: {reason}"
+      },
+      "contactsAsked": {
+        "subject": "{company} traži vaše kontakte",
+        "body": "Studio {company} želi vidjeti vaš telefon i e-poštu kako bi vas mogli kontaktirati u vezi s tečajevima. Vi odlučujete: otvoriti ih u svojem profilu, u „Moji tečajevi”, ili ostaviti poruke samo u Trientesu"
+      },
+      "remindManual": {
+        "subject": "Podsjetnik: {name}",
+        "body": "{company} vas podsjeća na {name} dana {when}"
       }
     },
     "passes": {
@@ -5074,7 +5082,7 @@
         "portion": "porcija"
       },
       "returns": "Povrat",
-      "returnDays": "{days} d",
+      "returnDays": "{days} dana",
       "returnsUnknown": "nije navedeno od prodavatelja",
       "sellCountries": "Prodaje u",
       "countryLabel": "Uvjeti za zemlju",
@@ -5082,7 +5090,7 @@
       "priceForCountry": "cijena za odabranu državu",
       "notSellingHere": "Ne prodaje u odabranu državu — {country}",
       "delivery": "Dostava",
-      "deliveryDays": "{days} d",
+      "deliveryDays": "{days} dana",
       "deliveryBySeller": "Dostavu organizira prodavač, izvan platforme.",
       "warranty": "Jamstvo",
       "warrantyMonths": "{months} mj",
@@ -8006,7 +8014,10 @@
       "PRODUCT_IMAGE_SAVED": "AI slika spremljena u putovnicu",
       "COMPANY_ACTIVITIES_SET": "Postavljene poslovne aktivnosti",
       "COMPANY_MODULE_SET": "Modul profila promijenjen",
-      "COMPANY_MODE_SET": "Radni način je promijenjen"
+      "COMPANY_MODE_SET": "Radni način je promijenjen",
+      "CLASS_GROUP_MESSAGE": "Pisali ste u razrednu grupu",
+      "CLASS_GROUP_REMINDED": "Podsjetili ste razred",
+      "CLASS_CONTACTS_REQUESTED": "Zatražili ste kontakt od učenika"
     }
   },
   "cabinetTasks": {
@@ -10629,6 +10640,20 @@
         "price_not_public": "Ova ponuda nema javnu cijenu — prvo je dogovoriti",
         "sale_failed": "Račun nije moguće zapisati — provjeriti cijenu ponude"
       }
+    },
+    "shareContacts": {
+      "on": "{company} može vidjeti vaš telefon i e-mail",
+      "off": "{company} ne može vidjeti vaš telefon ni e-mail — samo poruke u Trientes",
+      "asked": "{company} je zatražio vaš telefon i e-mail",
+      "show": "Dati studiju",
+      "hide": "Povući ih natrag",
+      "noContacts": "Najprije dodati telefon ili e-mail u profil",
+      "noContactsLink": "Otvoriti profil",
+      "err": {
+        "unauth": "Prijavite se ponovno",
+        "not_found": "Nismo mogli pronaći ovaj studio",
+        "no_contacts": "U vašem profilu još nema telefona ni e-maila"
+      }
     }
   },
   "cabinetClasses": {
@@ -10765,6 +10790,7 @@
     "firstTime": "Prvi sat s vama",
     "byPass": "pokriveno propusnicom",
     "note": {
+      "heading": "Privatna bilješka",
       "add": "Dodati privatnu bilješku",
       "edit": "Urediti bilješku",
       "save": "Spremiti bilješku",
@@ -10814,6 +10840,84 @@
         "paid_cash": "Plaćeno gotovinom · {amount}",
         "paid_online": "Plaćeno online · {amount}",
         "pass": "Pokrićeno propusnicom"
+      }
+    },
+    "roster": {
+      "tab": {
+        "mark": "Prisustvo",
+        "talk": "Kontakt"
+      },
+      "headingMark": "Tko je ovdje",
+      "headingTalk": "Kome pisati",
+      "layout": {
+        "rows": "Redci",
+        "tiles": "Pločice"
+      },
+      "pick": "Odabrati",
+      "pickDone": "Gotovo",
+      "selected": "Odabrano: {count}",
+      "chip": {
+        "contactsOpen": "Kontakti otvoreni",
+        "contactsAsked": "Zahtjev poslan"
+      },
+      "groupHint": "Jedna poruka ide svakoj osobi u njezin vlastiti razgovor. Jednom dnevno po grupi.",
+      "sendGroup": "Pisati cijeloj grupi",
+      "sendSelected": "Pisati odabranima ({count})",
+      "groupBlocked": "Već ste pisali ovoj grupi danas — sljedeća poruka može ići sutra",
+      "groupPlaceholder": "Na primjer: prebacujemo se na četvrtak u isto vrijeme",
+      "send": "Poslati",
+      "cancel": "Odustati",
+      "write": "Pisati u Trientesu",
+      "writeClosed": "Pisanje je otvoreno dodijeljenom učitelju, 30 dana nakon sata",
+      "doneSent": "Poslano: {count} · preskočeno: {skipped}",
+      "doneMarked": "Označeno: {count} · preskočeno: {skipped}",
+      "doneMarkedOne": "Dolazak spremljen",
+      "doneReminded": "Podsjetnik poslan: {count} · preskočeno: {skipped}",
+      "doneRemindedOne": "Podsjetnik poslan",
+      "doneCash": "Gotovina primljena",
+      "doneAsked": "Zatražili ste njihove kontakte",
+      "bulkAttended": "Označiti kao prisutan",
+      "bulkRemind": "Podsjetiti",
+      "bulkMarkBlocked": "Nastava još nije počela — prerano je za označavanje prisutnosti",
+      "bulkRemindBlocked": "Svi koje ste odabrali već su danas podsjećeni — sljedeći podsjetnik može ići sutra",
+      "personTitle": "Polaznik",
+      "close": "Zatvoriti",
+      "factVisits": "sati s vama",
+      "factState": "na ovom satu",
+      "factPass": "Članarina",
+      "factPassSmall": "pokriveno članarinom",
+      "factPaySmall": "plaćanje",
+      "contactsTitle": "Kontakti",
+      "contactsShared": "Otvorili su ove vaše studiju. Ako ih povuku natrag, kontakti odmah nestaju ovdje",
+      "contactsNone": "Nisu otvorili svoj telefon ili email. Pišite u Trientesu — dobit će poruku kroz kanal koji su uključili",
+      "contactsAsked": "Zatražili ste njihov telefon i email — čekamo njihov odgovor. Možete zatražiti ponovno sutra",
+      "contactsAskedAgain": "Tražili ste broj telefona i e‑poštu i još nema odgovora — možete ponovno zatražiti",
+      "contactsNothing": "U njihovom profilu još nema telefona ni emaila",
+      "askContacts": "Zatražiti kontakte",
+      "call": "Nazvati",
+      "mail": "E-pošta",
+      "lessonTitle": "Na ovom terminu",
+      "remind": "Podsjetiti na termin",
+      "remindedToday": "Podsjetnik je već poslan danas — sljedeći može ići sutra",
+      "lastVisitTitle": "Zadnji put ovdje",
+      "err": {
+        "unauth": "Prijavite se ponovno",
+        "forbidden": "Ne vodite ovaj termin",
+        "not_found": "Nismo mogli pronaći ovu rezervaciju",
+        "empty": "Najprije odaberite barem jednu osobu",
+        "too_many": "To je previše osoba odjednom",
+        "too_soon": "Već ste pisali ovoj grupi danas",
+        "already_shared": "Već su vam otvorili svoje kontakte",
+        "no_contacts": "U njihovom profilu nema telefona ni e-pošte",
+        "status_invalid": "Nismo razumjeli tu oznaku",
+        "body_required": "Najprije napišite poruku",
+        "body_too_long": "Poruka je predugačka",
+        "daily_limit": "Puno ste pisali danas — pokušajte ponovno sutra",
+        "unanswered_limit": "Pričekajte odgovor prije nego što ponovno pišete",
+        "blocked": "Ova je osoba zatvorila razgovor",
+        "profile_off": "Ovaj razgovor je zatvoren",
+        "self_thread": "To ste vi",
+        "unknown": "Nismo to mogli spremiti"
       }
     }
   },

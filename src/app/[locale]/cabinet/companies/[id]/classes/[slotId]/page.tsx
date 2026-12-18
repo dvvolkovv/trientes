@@ -6,9 +6,10 @@ import { pointScopeAllows } from "@/lib/company-team/permissions";
 import { readRosterExtras, readSlotForCabinet } from "@/lib/classes/read";
 import { rosterIdentity } from "@/lib/classes/roster";
 import { instructorToStudentAllowed } from "@/lib/classes/instructor-chat";
-import { StudentNote } from "@/components/classes/student-note";
-import { WriteStudent } from "@/components/classes/write-student";
+import { RosterBoard } from "@/components/classes/roster-board";
 import { canMarkAttendance, formatSlotTime, seatsLeft, slotCancellable, slotManagedBy } from "@/lib/classes/rules";
+import { buildRosterRows } from "@/lib/classes/roster-view";
+import { GROUP_MESSAGE_GAP_MS } from "@/lib/classes/roster-actions";
 import { queuePosition } from "@/lib/classes/waitlist";
 import { liveUrlOf } from "@/lib/classes/live";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
@@ -59,6 +60,26 @@ export default async function ClassSlotPage({
     slotId: slot.id,
     userIds: slot.bookings.map((b) => b.user.id),
   });
+  const manages = slotManagedBy(slot, { userId, canEdit });
+  const rows = buildRosterRows({
+    bookings: slot.bookings,
+    extras,
+    now,
+    can: (b) => ({
+      mark: canMarkAttendance(b, slot, now),
+      cash: cashAcceptAllowed(
+        b,
+        { status: slot.status === "SCHEDULED" ? "SCHEDULED" : "CANCELLED" },
+        { canSell, managesSlot: manages },
+      ).ok,
+      write: instructorToStudentAllowed(b, slot, { userId, now }).ok,
+    }),
+  });
+  // Потолок рассылки — одна в сутки на занятие (слайс GZ): кнопка гаснет со словами,
+  // а не молча (правило BG).
+  const groupBlocked = Boolean(
+    slot.groupMessageAt && now.getTime() - slot.groupMessageAt.getTime() < GROUP_MESSAGE_GAP_MS,
+  );
 
   return (
     <main className="mx-auto max-w-[760px] px-4 py-10 md:px-12">
@@ -117,88 +138,16 @@ export default async function ClassSlotPage({
         {slot.note ? <p className="mt-2 whitespace-pre-line text-[13px]">{slot.note}</p> : null}
       </header>
 
+      {/* Рабочий лист группы (слайс GZ): карточки с аватаром, лист человека и работа
+          пачкой. Строки и права считает сервер — второй автор правил в браузере
+          разошёлся бы с первым (правило BI). */}
       <section className="mb-8">
-        <h2 className="mb-3 text-xs uppercase tracking-[0.2em] text-muted">{t("bookingsHeading")}</h2>
-        {slot.bookings.length === 0 ? (
-          <p className="text-sm text-muted">{t("noBookings")}</p>
-        ) : (
-          <ul className="flex flex-col gap-2">
-            {slot.bookings.map((b) => {
-              // Имя — только по согласию этой записи и только пока согласие живо
-              // (слайс FL): читается на момент показа, снимка имени мы не делаем.
-              const who = rosterIdentity(b);
-              const visits = extras.visits.get(b.user.id) ?? 0;
-              const note = extras.notes.get(b.user.id) ?? null;
-              const canWrite = instructorToStudentAllowed(b, slot, { userId, now }).ok;
-              return (
-              <li key={b.id} className="rounded-[18px] border border-hairline bg-card p-3">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className={`text-sm font-semibold${who.named ? "" : " num"}`}>{who.label}</span>
-                  <span className="text-[13px]">
-                    {b.status === "ATTENDED"
-                      ? t("state.attended")
-                      : b.status === "NO_SHOW"
-                        ? t("state.noShow")
-                        : b.status === "CANCELLED"
-                          ? b.cancelledBySeller
-                            ? t("state.cancelledBySeller")
-                            : t("state.cancelled")
-                          : t("state.booked")}
-                  </span>
-                </div>
-                {/* Имя названо по согласию — сказано словами: преподаватель должен
-                    понимать, почему у одного человека имя, а у другого `@логин`. */}
-                {who.named ? (
-                  <p className="num mt-1 text-[11.5px] text-muted">@{b.user.username ?? "—"} · {t("nameShared")}</p>
-                ) : null}
-                {/* Сколько занятий этого предприятия человек уже посетил. Без порядковых
-                    числительных: «12-е занятие» не согласуется ни в одном языке, а
-                    ICU-множественное прогон переводов не осиливает (находки BD, BQ, BX). */}
-                <p className="mt-1 text-[12.5px] text-muted">
-                  {visits > 0 ? t("visits", { count: visits }) : t("firstTime")}
-                  {b.passVisit.length > 0 ? ` · ${t("byPass")}` : ""}
-                </p>
-                {/* Оплата (слайс FZ) — своей строкой у каждого: до слайса продавец узнавал
-                    о деньгах у двери, а не до занятия. */}
-                {paymentState(b) !== "none" ? (
-                  <p className="mt-1 text-[12.5px]">
-                    {t(`pay.staff.${paymentState(b)}`, {
-                      amount: b.payAmount === null ? "" : `${Number(b.payAmount)} ${b.payCurrency ?? ""}`,
-                    })}
-                  </p>
-                ) : null}
-                {/* «Принял наличные»: правило одно (`cashAcceptAllowed`) на экран и на
-                    действие — вторая копия в браузере разошлась бы с первой (BF). */}
-                {cashAcceptAllowed(b, { status: slot.status === "SCHEDULED" ? "SCHEDULED" : "CANCELLED" }, {
-                  canSell,
-                  managesSlot: slotManagedBy(slot, { userId, canEdit }),
-                }).ok ? (
-                  <div className="mt-2">
-                    <AcceptCash
-                      bookingId={b.id}
-                      amountLabel={b.payAmount === null ? "" : `${Number(b.payAmount)} ${b.payCurrency ?? ""}`}
-                    />
-                  </div>
-                ) : null}
-                {b.status === "CANCELLED" && b.lateCancel ? (
-                  <p className="mt-1 text-[12.5px] text-muted">{t("lateCancel")}</p>
-                ) : null}
-                {canMarkAttendance(b, slot, now) ? (
-                  <div className="mt-2">
-                    <MarkAttendance bookingId={b.id} current={b.status} />
-                  </div>
-                ) : null}
-                {/* Приватная заметка студии: правит тот, кто ведёт занятие, — тот же
-                    гейт, что у отметки прихода. */}
-                <StudentNote slotId={slot.id} studentUserId={b.user.id} note={note} />
-                {/* «Написать» — только назначенному инструктору: личная нитка это
-                    разговор двух людей, а у студии своя дверь (нитка с магазином BQ). */}
-                {canWrite ? <WriteStudent bookingId={b.id} locale={locale} /> : null}
-              </li>
-              );
-            })}
-          </ul>
-        )}
+        <RosterBoard
+          slotId={slot.id}
+          rows={rows}
+          groupSendBlocked={groupBlocked}
+          locale={locale}
+        />
       </section>
 
       {/* Очередь на место (слайс EA): продавцу видно, сколько людей ждёт и кто именно —

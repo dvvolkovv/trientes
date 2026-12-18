@@ -4631,6 +4631,14 @@
       "waitlistCancelled": {
         "subject": "クラスが中止されました: {name}",
         "body": "あなたは「{name}」（{company}）、{when} の順番待ちにいました。{company} がこのクラスを中止したため、順番待ちは終了しました。\n\n理由: {reason}"
+      },
+      "contactsAsked": {
+        "subject": "{company} があなたの連絡先を求めています",
+        "body": "スタジオ {company} は、クラスについて連絡できるように、あなたの電話番号とメールアドレスを確認したいと考えています。あなたが決めてください：「マイクラス」のキャビネットで公開するか、Trientes 内のメッセージのみにとどめるか"
+      },
+      "remindManual": {
+        "subject": "リマインダー: {name}",
+        "body": "{company} から {when} の {name} についてのリマインダーです"
       }
     },
     "passes": {
@@ -8006,7 +8014,10 @@
       "PRODUCT_IMAGE_SAVED": "AI画像をパスポートに保存",
       "COMPANY_ACTIVITIES_SET": "事業内容を設定",
       "COMPANY_MODULE_SET": "キャビネットモジュールを切り替え",
-      "COMPANY_MODE_SET": "ワークモードを切り替えました"
+      "COMPANY_MODE_SET": "ワークモードを切り替えました",
+      "CLASS_GROUP_MESSAGE": "クラスグループにメッセージを送信",
+      "CLASS_GROUP_REMINDED": "クラスにリマインドを送信",
+      "CLASS_CONTACTS_REQUESTED": "生徒に連絡先を依頼"
     }
   },
   "cabinetTasks": {
@@ -10629,6 +10640,20 @@
         "price_not_public": "このオファーには公開価格がありません — 先に合意してください",
         "sale_failed": "領収書を記録できませんでした — オファー価格を確認してください"
       }
+    },
+    "shareContacts": {
+      "on": "{company} はあなたの電話番号とメールアドレスを見ることができます",
+      "off": "{company} はあなたの電話番号やメールアドレスを見ることができません — Trientes 内のメッセージだけです",
+      "asked": "{company} があなたの電話番号とメールアドレスを求めています",
+      "show": "スタジオに渡す",
+      "hide": "取り消す",
+      "noContacts": "まずプロフィールに電話番号かメールアドレスを追加してください",
+      "noContactsLink": "プロフィールを開く",
+      "err": {
+        "unauth": "もう一度サインインしてください",
+        "not_found": "このスタジオが見つかりませんでした",
+        "no_contacts": "プロフィールにはまだ電話番号やメールアドレスがありません"
+      }
     }
   },
   "cabinetClasses": {
@@ -10765,6 +10790,7 @@
     "firstTime": "あなたとの初回クラス",
     "byPass": "パス適用",
     "note": {
+      "heading": "非公開メモ",
       "add": "非公開メモを追加",
       "edit": "メモを編集",
       "save": "メモを保存",
@@ -10814,6 +10840,84 @@
         "paid_cash": "現金で支払い済み · {amount}",
         "paid_online": "オンラインで支払い済み · {amount}",
         "pass": "回数券で支払い済み"
+      }
+    },
+    "roster": {
+      "tab": {
+        "mark": "出欠",
+        "talk": "連絡"
+      },
+      "headingMark": "出席者",
+      "headingTalk": "連絡する相手",
+      "layout": {
+        "rows": "リスト",
+        "tiles": "タイル"
+      },
+      "pick": "選択",
+      "pickDone": "完了",
+      "selected": "選択中: {count}",
+      "chip": {
+        "contactsOpen": "連絡先を公開中",
+        "contactsAsked": "リクエスト送信済み"
+      },
+      "groupHint": "1つのメッセージが、それぞれの個別の会話に送られます。クラスごとに1日1回までです",
+      "sendGroup": "グループ全員に書く",
+      "sendSelected": "選択した人に書く ({count})",
+      "groupBlocked": "今日はすでにこのグループに書いています — 次は明日送れます",
+      "groupPlaceholder": "例: 木曜日の同じ時間に移動します",
+      "send": "送信",
+      "cancel": "キャンセル",
+      "write": "Trientes で書く",
+      "writeClosed": "担当教師だけが書き込みできます。クラス終了後30日間有効です",
+      "doneSent": "送信: {count} · スキップ: {skipped}",
+      "doneMarked": "記録: {count} · スキップ: {skipped}",
+      "doneMarkedOne": "出欠を保存しました",
+      "doneReminded": "リマインド送信: {count} · スキップ: {skipped}",
+      "doneRemindedOne": "リマインダーを送信しました",
+      "doneCash": "現金を受け取りました",
+      "doneAsked": "連絡先の提供を依頼しました",
+      "bulkAttended": "出席にする",
+      "bulkRemind": "リマインドする",
+      "bulkMarkBlocked": "クラスはまだ開始されていないため、出席を記録するには早すぎます",
+      "bulkRemindBlocked": "選択した全員には本日すでにリマインド済みです。次のリマインドは明日行えます",
+      "personTitle": "生徒",
+      "close": "閉じる",
+      "factVisits": "あなたとの受講回数",
+      "factState": "このクラスで",
+      "factPass": "回数券",
+      "factPassSmall": "回数券で受講",
+      "factPaySmall": "支払い",
+      "contactsTitle": "連絡先",
+      "contactsShared": "スタジオに公開された連絡先です。公開が取り消されると、ここからもすぐに消えます。",
+      "contactsNone": "電話番号もメールも公開されていません。Trientes でメッセージを書いてください — 相手がオンにしている経路で届きます。",
+      "contactsAsked": "電話番号とメールアドレスを依頼済みです — 相手の返答をお待ちください。明日また依頼できます。",
+      "contactsAskedAgain": "電話番号とメールアドレスを依頼しましたが、まだ返答がありません — もう一度依頼できます",
+      "contactsNothing": "プロフィールに電話番号もメールアドレスもまだありません。",
+      "askContacts": "連絡先を依頼",
+      "call": "通話",
+      "mail": "メール",
+      "lessonTitle": "このクラスについて",
+      "remind": "クラスのリマインドを送る",
+      "remindedToday": "今日はすでにリマインダーを送信しました — 次は明日送れます。",
+      "lastVisitTitle": "前回来たとき",
+      "err": {
+        "unauth": "もう一度サインインしてください。",
+        "forbidden": "あなたはこのクラスの担当ではありません。",
+        "not_found": "この予約が見つかりませんでした。",
+        "empty": "先に少なくとも一人選んでください。",
+        "too_many": "一度に人数が多すぎます。",
+        "too_soon": "今日はすでにこのグループにメッセージを送っています。",
+        "already_shared": "すでに連絡先が公開されています。",
+        "no_contacts": "プロフィールに電話番号もメールもありません。",
+        "status_invalid": "その印の意味を理解できませんでした。",
+        "body_required": "先にメッセージを書いてください。",
+        "body_too_long": "メッセージが長すぎます。",
+        "daily_limit": "今日はたくさんメッセージを送りました — 明日またお試しください。",
+        "unanswered_limit": "もう一度送る前に、返事を待ってください。",
+        "blocked": "この相手は会話を終了しました。",
+        "profile_off": "この会話は終了しています。",
+        "self_thread": "それはあなた自身です。",
+        "unknown": "保存できませんでした。"
       }
     }
   },

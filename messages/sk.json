@@ -3487,7 +3487,7 @@
       "SELF_REPORTED": "Uvedené samotným projektom",
       "SELF_REPORTED_short": "uvedené",
       "VERIFIED_ONCHAIN": "Overené na blockchaine",
-      "VERIFIED_ONCHAIN_short": "on-chain",
+      "VERIFIED_ONCHAIN_short": "na blockchaine",
       "AGGREGATED": "Agregované naprieč trhmi",
       "AGGREGATED_short": "agregované",
       "ADMIN_SET": "Nastavené moderátorom",
@@ -4631,6 +4631,14 @@
       "waitlistCancelled": {
         "subject": "Zrušená hodina: {name}",
         "body": "Boli ste vo fronte na “{name}” ({company}), {when}. {company} zrušila túto hodinu, takže front je uzavretý.\n\nDôvod: {reason}"
+      },
+      "contactsAsked": {
+        "subject": "{company} žiada vaše kontakty",
+        "body": "Štúdio {company} by chcelo vidieť vaše telefónne číslo a e-mail, aby vás mohlo kontaktovať ohľadom kurzov. Je na vás: sprístupnite ich vo vašom profile v časti „Moje kurzy“, alebo nechajte správy iba v Trientes"
+      },
+      "remindManual": {
+        "subject": "Pripomenutie: {name}",
+        "body": "{company} vám pripomína {name} dňa {when}"
       }
     },
     "passes": {
@@ -8006,7 +8014,10 @@
       "PRODUCT_IMAGE_SAVED": "AI obrázok uložený do pasu",
       "COMPANY_ACTIVITIES_SET": "Obchodné aktivity nastavené",
       "COMPANY_MODULE_SET": "Modul profilu prepnutý",
-      "COMPANY_MODE_SET": "Pracovný režim prepnutý"
+      "COMPANY_MODE_SET": "Pracovný režim prepnutý",
+      "CLASS_GROUP_MESSAGE": "Napísal do triednej skupiny",
+      "CLASS_GROUP_REMINDED": "Pripomenul triede",
+      "CLASS_CONTACTS_REQUESTED": "Požiadal študenta o kontakty"
     }
   },
   "cabinetTasks": {
@@ -10629,6 +10640,20 @@
         "price_not_public": "Táto ponuka nemá verejnú cenu — najprv sa na nej dohodnite",
         "sale_failed": "Účtenku sa nepodarilo vystaviť — skontrolujte cenu ponuky"
       }
+    },
+    "shareContacts": {
+      "on": "{company} vidí váš telefón a e‑mail.",
+      "off": "{company} nevidí váš telefón ani e‑mail — iba správy v Trientes",
+      "asked": "{company} požiadala o váš telefón a e‑mail.",
+      "show": "Dajte ich štúdiu",
+      "hide": "Vezmite ich späť",
+      "noContacts": "Najprv pridajte telefón alebo e‑mail do svojho profilu.",
+      "noContactsLink": "Otvoriť profil",
+      "err": {
+        "unauth": "Prihláste sa, prosím, znova.",
+        "not_found": "Toto štúdio sa nám nepodarilo nájsť.",
+        "no_contacts": "Vo vašom profile zatiaľ nie je telefón ani e‑mail."
+      }
     }
   },
   "cabinetClasses": {
@@ -10765,6 +10790,7 @@
     "firstTime": "Prvá hodina s vami",
     "byPass": "kryté permanentkou",
     "note": {
+      "heading": "Súkromná poznámka",
       "add": "Pridať súkromnú poznámku",
       "edit": "Upraviť poznámku",
       "save": "Uložiť poznámku",
@@ -10814,6 +10840,84 @@
         "paid_cash": "Zaplatené v hotovosti · {amount}",
         "paid_online": "Zaplatené online · {amount}",
         "pass": "Uhradené permanentkou"
+      }
+    },
+    "roster": {
+      "tab": {
+        "mark": "Účasť",
+        "talk": "Kontakt"
+      },
+      "headingMark": "Kto je tu",
+      "headingTalk": "Komu napísať",
+      "layout": {
+        "rows": "Riadky",
+        "tiles": "Dlaždice"
+      },
+      "pick": "Vybrať",
+      "pickDone": "Hotovo",
+      "selected": "Vybrané: {count}",
+      "chip": {
+        "contactsOpen": "Kontakty otvorené",
+        "contactsAsked": "Žiadosť odoslaná"
+      },
+      "groupHint": "Jedna správa ide každému do jeho vlastnej konverzácie. Raz denne na jednu lekciu.",
+      "sendGroup": "Napísať celej skupine",
+      "sendSelected": "Napísať vybraným ({count})",
+      "groupBlocked": "Dnes ste už tejto skupine písali — ďalšiu správu môžete poslať zajtra.",
+      "groupPlaceholder": "Napríklad: presúvame sa na štvrtok v rovnakom čase",
+      "send": "Odoslať",
+      "cancel": "Zrušiť",
+      "write": "Napísať v Trientes",
+      "writeClosed": "Písanie je otvorené priradenému učiteľovi, počas 30 dní po lekcii.",
+      "doneSent": "Odoslané: {count} · preskočené: {skipped}",
+      "doneMarked": "Zapísané: {count} · preskočené: {skipped}",
+      "doneMarkedOne": "Dochádzka uložená.",
+      "doneReminded": "Pripomenuté: {count} · preskočené: {skipped}",
+      "doneRemindedOne": "Pripomienka odoslaná.",
+      "doneCash": "Hotovosť prijatá.",
+      "doneAsked": "Požiadali sme ich o kontakty.",
+      "bulkAttended": "Označiť ako prítomných",
+      "bulkRemind": "Pripomenúť",
+      "bulkMarkBlocked": "Trieda sa ešte nezačala — na označenie účasti je priskoro",
+      "bulkRemindBlocked": "Všetkým, ktorých ste vybrali, už bolo dnes pripomenuté — ďalšie pripomenutie môže ísť zajtra",
+      "personTitle": "Študent",
+      "close": "Zavrieť",
+      "factVisits": "lekcií s vami",
+      "factState": "na tejto lekcii",
+      "factPass": "Permanentka",
+      "factPassSmall": "uhradené permanentkou",
+      "factPaySmall": "platba",
+      "contactsTitle": "Kontakty",
+      "contactsShared": "Tieto sprístupnili vášmu štúdiu. Ak to vezmú späť, kontakty tu hneď zmiznú.",
+      "contactsNone": "Neotvorili svoj telefón ani email. Napíšte v Trientes — príde im to cez kanál, ktorý si zapli.",
+      "contactsAsked": "Požiadali ste ich o telefón a email — čakáme na ich odpoveď. Znova sa môžete opýtať zajtra.",
+      "contactsAskedAgain": "Žiadali ste o telefón a email a stále nie je odpoveď — môžete požiadať znova",
+      "contactsNothing": "V ich profile zatiaľ nie je telefón ani email.",
+      "askContacts": "Požiadať o kontakty",
+      "call": "Zavolať",
+      "mail": "Email",
+      "lessonTitle": "Na tejto lekcii",
+      "remind": "Pripomenúť lekciu",
+      "remindedToday": "Pripomienka už dnes odišla — ďalšia môže ísť zajtra.",
+      "lastVisitTitle": "Naposledy tu",
+      "err": {
+        "unauth": "Prihláste sa, prosím, znova.",
+        "forbidden": "Túto lekciu nevediete.",
+        "not_found": "Toto rezervovanie sa nám nepodarilo nájsť.",
+        "empty": "Najprv vyberte aspoň jednu osobu.",
+        "too_many": "Je to naraz príliš veľa ľudí.",
+        "too_soon": "Tejto skupine ste už dnes písali.",
+        "already_shared": "Svoje kontakty vám už sprístupnili.",
+        "no_contacts": "V ich profile nie je telefón ani email.",
+        "status_invalid": "Tomuto označeniu nerozumieme",
+        "body_required": "Najprv napíšte správu",
+        "body_too_long": "Správa je príliš dlhá",
+        "daily_limit": "Dnes ste napísali veľa — skúste to znova zajtra",
+        "unanswered_limit": "Pred ďalším písaním počkajte na odpoveď",
+        "blocked": "Táto osoba konverzáciu ukončila",
+        "profile_off": "Táto konverzácia je ukončená",
+        "self_thread": "To ste vy",
+        "unknown": "Toto sa nám nepodarilo uložiť"
       }
     }
   },

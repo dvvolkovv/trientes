@@ -4631,6 +4631,14 @@
       "waitlistCancelled": {
         "subject": "课程已取消：{name}",
         "body": "你曾排队等待“{name}”（{company}），时间：{when}。{company} 已取消此课程，队列已关闭。\n\n原因：{reason}"
+      },
+      "contactsAsked": {
+        "subject": "{company} 请求获取你的联系方式",
+        "body": "工作室 {company} 希望查看你的电话和邮箱，以便就课程事宜联系你。你可以自行决定：在“我的课程”的个人中心中开放，或者只在 Trientes 中留言。"
+      },
+      "remindManual": {
+        "subject": "提醒：{name}",
+        "body": "{company} 提醒你，{name} 将在 {when} 举行。"
       }
     },
     "passes": {
@@ -8006,7 +8014,10 @@
       "PRODUCT_IMAGE_SAVED": "AI 图片已保存到通行证",
       "COMPANY_ACTIVITIES_SET": "已设置业务活动",
       "COMPANY_MODULE_SET": "Cabinet 模块已切换",
-      "COMPANY_MODE_SET": "工作模式已切换"
+      "COMPANY_MODE_SET": "工作模式已切换",
+      "CLASS_GROUP_MESSAGE": "向课程群发送了消息",
+      "CLASS_GROUP_REMINDED": "向课程群发送了提醒",
+      "CLASS_CONTACTS_REQUESTED": "向学员请求了联系方式"
     }
   },
   "cabinetTasks": {
@@ -10629,6 +10640,20 @@
         "price_not_public": "该方案未公开价格 — 请先协商确定",
         "sale_failed": "无法写入收据 — 请检查方案价格"
       }
+    },
+    "shareContacts": {
+      "on": "{company} 可以看到你的电话和邮箱",
+      "off": "{company} 看不到你的电话和邮箱——只能在 Trientes 里发消息",
+      "asked": "{company} 请求获取你的电话和邮箱",
+      "show": "提供给工作室",
+      "hide": "收回联系方式",
+      "noContacts": "请先在个人资料中添加电话或邮箱",
+      "noContactsLink": "打开个人资料",
+      "err": {
+        "unauth": "请重新登录",
+        "not_found": "我们找不到这个工作室",
+        "no_contacts": "你的个人资料中还没有电话或邮箱"
+      }
     }
   },
   "cabinetClasses": {
@@ -10765,6 +10790,7 @@
     "firstTime": "第一次与你上课",
     "byPass": "由通票覆盖",
     "note": {
+      "heading": "私人备注",
       "add": "添加私人备注",
       "edit": "编辑备注",
       "save": "保存备注",
@@ -10814,6 +10840,84 @@
         "paid_cash": "已现金支付 · {amount}",
         "paid_online": "已线上支付 · {amount}",
         "pass": "由通行证覆盖"
+      }
+    },
+    "roster": {
+      "tab": {
+        "mark": "出勤",
+        "talk": "联系"
+      },
+      "headingMark": "谁在这里",
+      "headingTalk": "可以写信给谁",
+      "layout": {
+        "rows": "列表",
+        "tiles": "平铺"
+      },
+      "pick": "选择",
+      "pickDone": "完成",
+      "selected": "已选：{count}",
+      "chip": {
+        "contactsOpen": "联系方式已打开",
+        "contactsAsked": "请求已发送"
+      },
+      "groupHint": "一条消息会分别发送到每个人自己的对话中。每个班每天一次",
+      "sendGroup": "给全班写信",
+      "sendSelected": "给所选的人写信（{count}）",
+      "groupBlocked": "你今天已经给这个班写过信了——下一次可以在明天发送",
+      "groupPlaceholder": "例如：我们改到周四，同一时间",
+      "send": "发送",
+      "cancel": "取消",
+      "write": "在 Trientes 里写信",
+      "writeClosed": "只有指定老师可以写信，上课结束后 30 天内有效",
+      "doneSent": "已发送：{count} · 已跳过：{skipped}",
+      "doneMarked": "已标记：{count} · 已跳过：{skipped}",
+      "doneMarkedOne": "出勤已保存",
+      "doneReminded": "已提醒：{count} · 已跳过：{skipped}",
+      "doneRemindedOne": "提醒已发送",
+      "doneCash": "现金已收",
+      "doneAsked": "我们已向他们索要联系方式",
+      "bulkAttended": "标记已出勤",
+      "bulkRemind": "提醒",
+      "bulkMarkBlocked": "课程尚未开始——现在标记出勤为时过早",
+      "bulkRemindBlocked": "你选择的所有人今天都已经被提醒过了——下一次提醒可以在明天发送",
+      "personTitle": "学员",
+      "close": "关闭",
+      "factVisits": "次和你上课",
+      "factState": "在本节课中",
+      "factPass": "次卡",
+      "factPassSmall": "由次卡覆盖",
+      "factPaySmall": "支付",
+      "contactsTitle": "联系方式",
+      "contactsShared": "他们已向你的工作室开放了这些联系方式 如果他们收回，这里的联系方式会立刻消失",
+      "contactsNone": "他们还没有开放电话或邮箱 请在 Trientes 中写信——系统会通过他们开启的渠道送达",
+      "contactsAsked": "你已向他们索要电话和邮箱——正在等待回复 你可以在明天再请求一次",
+      "contactsAskedAgain": "你已请求过电话和邮箱，但仍然没有回应——你可以再次发起请求",
+      "contactsNothing": "他们的个人资料里还没有电话或邮箱",
+      "askContacts": "索要联系方式",
+      "call": "电话",
+      "mail": "邮箱",
+      "lessonTitle": "本节课",
+      "remind": "提醒上课",
+      "remindedToday": "今天已经发出过提醒——下一次可以在明天发送",
+      "lastVisitTitle": "上次到这儿",
+      "err": {
+        "unauth": "请重新登录",
+        "forbidden": "你不负责这节课",
+        "not_found": "我们没找到这条预约",
+        "empty": "请先至少选择一位学员",
+        "too_many": "一次选择的人太多了",
+        "too_soon": "你今天已经给这个群组发过消息了",
+        "already_shared": "他们已经向你开放过联系方式了",
+        "no_contacts": "他们的个人资料里没有电话或邮箱",
+        "status_invalid": "我们不明白这个标记的含义",
+        "body_required": "请先写好消息内容",
+        "body_too_long": "这条消息太长了",
+        "daily_limit": "你今天已经发了很多消息——请明天再试",
+        "unanswered_limit": "请等待回复后再发送新消息",
+        "blocked": "此人已关闭与你的对话",
+        "profile_off": "此对话已关闭",
+        "self_thread": "那是你自己",
+        "unknown": "我们没能保存这条信息"
       }
     }
   },
