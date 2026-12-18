@@ -2251,7 +2251,8 @@
       "priceRequests": "価格リクエスト",
       "policies": "パスポートポリシー",
       "attestations": "エキスパート確認",
-      "specialists": "専門家とオファー"
+      "specialists": "専門家とオファー",
+      "terms": "販売条件"
     },
     "tileUnit": {
       "points": "{count}件（地図上）",
@@ -2279,7 +2280,8 @@
       "priceRequests": "未処理",
       "policies": "{count}件のテンプレート",
       "attestations": "リクエスト: {count}",
-      "specialists": "送信済みオファー数: {count}"
+      "specialists": "送信済みオファー数: {count}",
+      "terms": "バージョン{count}"
     },
     "tileEmpty": "まだありません",
     "tileBadge": {
@@ -3364,7 +3366,9 @@
     "requisitesAndContacts": "会社情報と連絡先",
     "pointsCount": "拠点: {points} · 都市: {cities}",
     "pointsFieldHint": "点をタップすると住所、営業時間、地図への経路が表示されます。ネットワークが拡大すると、新しい拠点は自動的にここへ表示されます。",
-    "whereTitle": "所在地"
+    "whereTitle": "所在地",
+    "terms": "販売条件",
+    "termsLink": "バージョン{version}を読む"
   },
   "companiesDirectory": {
     "kicker": "ディレクトリ",
@@ -7451,7 +7455,7 @@
     "taxNotRegistered": "あなたはVAT未登録としてマークされているため、領収書には税額が表示されません。会社カードで変更してください。",
     "taxRegimeUnset": "税区分が未設定のため、領収書には税額が表示されません。会社カードで設定してください。",
     "onlineUrl": "あなたのウェブショップでのこの商品のリンク",
-    "saleRules": "販売条件",
+    "saleRules": "この商品のルール",
     "publish": "オファーを公開",
     "save": "オファーを保存",
     "pause": "一時停止",
@@ -7525,7 +7529,9 @@
       "cashback_out_of_range": "貴社のポリシーでは別のキャッシュバック範囲が定められています — 率を変更する前にポリシーを確認してください。",
       "stock_visibility_invalid": "在庫表示の3つのオプションから1つを選んでください。",
       "stock_low_invalid": "『残りわずか』のしきい値を数値で入力するか、空のままにしてください。",
-      "referral_invalid": "紹介料率は0.1〜50％の間でなければなりません"
+      "referral_invalid": "紹介料率は0.1〜50％の間でなければなりません",
+      "return_below_minimum": "返品受付期間がその国の法定最低期間より短いため、保存できません",
+      "warranty_below_minimum": "保証期間がその国の法定最低期間より短いため、保存できません"
     },
     "unitsForKind": "この種類に適合",
     "unitsAll": "すべての単位",
@@ -8126,7 +8132,9 @@
       "COMPANY_MODE_SET": "ワークモードを切り替えました",
       "CLASS_GROUP_MESSAGE": "クラスグループにメッセージを送信",
       "CLASS_GROUP_REMINDED": "クラスにリマインドを送信",
-      "CLASS_CONTACTS_REQUESTED": "生徒に連絡先を依頼"
+      "CLASS_CONTACTS_REQUESTED": "生徒に連絡先を依頼",
+      "SALE_TERMS_SAVED": "販売条件を編集しました",
+      "SALE_TERMS_PUBLISHED": "販売条件を公開しました"
     }
   },
   "cabinetTasks": {
@@ -12645,6 +12653,94 @@
       "daily_limit": "本日送信済みのリクエスト数: {max} 次のリクエストは明日送信できます",
       "open_limit": "未解決のリクエスト数: {max} それらへの回答が終わるまで新しいリクエストは受け付けできません",
       "failed": "リクエストを送信できませんでした。もう一度お試しください。"
+    }
+  },
+  "cabinetTerms": {
+    "title": "販売条件",
+    "subtitle": "あなたの返品期間とルールです。公開すると番号付きのバージョンが作成されます — 購入者は支払い時にそのバージョンに同意し、その後のあなたの編集はその購入には影響しません",
+    "readOnly": "これらのルールは読めますが、編集には会社カードへのアクセスが必要です",
+    "save": "変更を保存",
+    "allSaved": "✓ すべて保存済み",
+    "saved": "保存しました。まだ公開されていません — 下の公開を押してください",
+    "publishFirst": "バージョン1を公開",
+    "publishNext": "バージョン{version}を公開",
+    "publishNothing": "公開するものはありません: 公開済みバージョンはここにある内容と一致しています",
+    "state": {
+      "heading": "現在購入者に表示される内容",
+      "none": "まだ何も公開されていません。購入者にはあなたからのルールは表示されないため、あなたの国の法律がそのまま適用されます",
+      "published": "公開中: バージョン{version}。購入者は支払い時にこれに同意します",
+      "dirty": "公開中: バージョン{version}。未公開の編集があります — 購入者には公開済みのものだけが表示されます",
+      "open": "公開済みの文書を開く"
+    },
+    "returns": {
+      "heading": "返品",
+      "days": "返品期間（日数）",
+      "daysPlaceholder": "例: 14",
+      "text": "あなた自身の言葉での約束内容",
+      "minimum": "{country}の法律では少なくとも{days}日が必要です。より長くすることはできますが、これより短い期間は保存されません",
+      "minimumNone": "私たちは{country}の国別プロファイルを保持していますが、その中に最低返品期間は設定されていません",
+      "noProfile": "あなたの国のルールはまだ保持していないため、ここでは何もチェックしません。それでも法律はあなたに適用されます"
+    },
+    "items": {
+      "heading": "その他の条項",
+      "hint": "短く、あなた自身の言葉で書いてください。入力の代わりに音声入力も使えます。あなたの文章はそのまま表示され、機械翻訳されることはありません",
+      "template": "ひな型を使う",
+      "remove": "条項を削除",
+      "titlePlaceholder": "条項の名称"
+    },
+    "item": {
+      "exceptions": "例外",
+      "classCancel": "クラスのキャンセル",
+      "delivery": "配送",
+      "cryptoRefund": "暗号資産での支払い",
+      "custom": "独自の条項"
+    },
+    "itemHint": {
+      "exceptions": "返品できないもの: オーダーメイド品、傷みやすいもの、特定の日付のサービスなど",
+      "classCancel": "どれくらい遅くまでクラスをキャンセルできるか、その場合どうなるか",
+      "delivery": "誰が配送するか、どれくらいかかるか、返品送料は誰が負担するか",
+      "cryptoRefund": "暗号資産で支払われた代金をどのように返金するか",
+      "custom": "あなた独自の条項を、あなた自身の言葉で"
+    },
+    "history": {
+      "heading": "公開済みバージョン"
+    },
+    "error": {
+      "return_days_invalid": "返品期間は日数を整数（1〜3650）で入力するか、空欄のままにしてください",
+      "return_policy_long": "文章が長すぎます — 短くしてください",
+      "items_invalid": "条項を読み取れませんでした — ページを再読み込みしてください",
+      "item_key_invalid": "条項の一つの種類が不明です — ページを再読み込みしてください",
+      "item_text_required": "条項の本文を書くか、削除してください",
+      "item_text_long": "一つの条項が長すぎます — 短くしてください",
+      "item_title_required": "独自条項に名前を付けてください",
+      "item_title_long": "条項の名前が長すぎます",
+      "item_duplicate": "この条項はすでにあります — 各種類につき一つのみです",
+      "items_too_many": "条項が多すぎます",
+      "terms_empty": "まだ公開できる内容がありません：返品期間か、少なくとも一つの条項を追加してください",
+      "return_below_minimum": "{country}の法律では最低{minimum}日が必要です — それより短くは保存できません",
+      "warranty_below_minimum": "{country}の法律では最低{minimum}か月の保証が必要です — それより短くは保存できません",
+      "forbidden": "この企業カードへのアクセス権がありません",
+      "unauth": "もう一度サインインしてください",
+      "not_found": "この企業は削除されました — ページを再読み込みしてください",
+      "failed": "保存できませんでした"
+    }
+  },
+  "companyTerms": {
+    "title": "販売条件",
+    "meta": "バージョン {version} · 公開日 {date}",
+    "language": "原文の言語: {language}",
+    "legal": "販売者: {name}",
+    "note": "法的には原文の言語によるテキストが適用されます。お客様の購入には、お支払い時点で有効だった版が適用され、その番号は領収書に記載されています",
+    "returns": {
+      "heading": "返品",
+      "days": "返品期間: {days}日",
+      "none": "販売者は返品期間を定めていません。販売者の所在国の法律が適用されます"
+    },
+    "item": {
+      "exceptions": "例外",
+      "classCancel": "クラスのキャンセル",
+      "delivery": "配送",
+      "cryptoRefund": "暗号資産での支払い"
     }
   }
 }

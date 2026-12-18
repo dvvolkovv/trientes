@@ -2251,7 +2251,8 @@
       "priceRequests": "Demandes de prix",
       "policies": "Politiques de passeport",
       "attestations": "Confirmations d’experts",
-      "specialists": "Spécialistes et offres"
+      "specialists": "Spécialistes et offres",
+      "terms": "Conditions de vente"
     },
     "tileUnit": {
       "points": "{count} sur la carte",
@@ -2279,7 +2280,8 @@
       "priceRequests": "ouvertes",
       "policies": "{count} modèles",
       "attestations": "demandes : {count}",
-      "specialists": "Offres envoyées : {count}"
+      "specialists": "Offres envoyées : {count}",
+      "terms": "version {count}"
     },
     "tileEmpty": "rien pour l’instant",
     "tileBadge": {
@@ -3364,7 +3366,9 @@
     "requisitesAndContacts": "Détails de l'entreprise et contacts",
     "pointsCount": "Emplacements: {points} · villes: {cities}",
     "pointsFieldHint": "Touchez un point pour son adresse, ses horaires et un lien vers la carte. De nouveaux points apparaissent ici automatiquement à mesure que le réseau se développe.",
-    "whereTitle": "Où nous trouver"
+    "whereTitle": "Où nous trouver",
+    "terms": "Conditions de vente",
+    "termsLink": "Lire la version {version}"
   },
   "companiesDirectory": {
     "kicker": "Annuaire",
@@ -7451,7 +7455,7 @@
     "taxNotRegistered": "Vous êtes marqué comme non inscrit à la TVA, donc les reçus n'affichent aucune taxe. Modifiez ceci sur la fiche de l'entreprise.",
     "taxRegimeUnset": "Le régime fiscal n'est pas défini, donc les reçus n'affichent aucune taxe. Définissez-le sur la fiche de l'entreprise.",
     "onlineUrl": "Lien vers cet article dans votre boutique en ligne",
-    "saleRules": "Conditions de vente",
+    "saleRules": "Règles pour cet article",
     "publish": "Publier l’offre",
     "save": "Enregistrer l’offre",
     "pause": "Mettre en pause",
@@ -7525,7 +7529,9 @@
       "cashback_out_of_range": "Votre politique d'entreprise autorise une autre plage de cashback — vérifiez la politique avant de modifier le taux",
       "stock_visibility_invalid": "Choisissez l’une des trois options de stock.",
       "stock_low_invalid": "Saisissez le seuil « plus que quelques exemplaires » sous forme de nombre, ou laissez vide.",
-      "referral_invalid": "Le taux de parrainage doit être compris entre 0,1 et 50 pour cent"
+      "referral_invalid": "Le taux de parrainage doit être compris entre 0,1 et 50 pour cent",
+      "return_below_minimum": "La période de retour est plus courte que le minimum légal du pays — nous ne pouvons pas l’enregistrer",
+      "warranty_below_minimum": "La garantie est plus courte que le minimum légal du pays — nous ne pouvons pas l’enregistrer"
     },
     "unitsForKind": "Convient à ce type",
     "unitsAll": "Toutes les unités",
@@ -8126,7 +8132,9 @@
       "COMPANY_MODE_SET": "Mode de travail modifié",
       "CLASS_GROUP_MESSAGE": "A écrit au groupe de la classe",
       "CLASS_GROUP_REMINDED": "A rappelé la classe",
-      "CLASS_CONTACTS_REQUESTED": "A demandé les contacts d’un élève"
+      "CLASS_CONTACTS_REQUESTED": "A demandé les contacts d’un élève",
+      "SALE_TERMS_SAVED": "Conditions de vente modifiées",
+      "SALE_TERMS_PUBLISHED": "Conditions de vente publiées"
     }
   },
   "cabinetTasks": {
@@ -12645,6 +12653,94 @@
       "daily_limit": "Demandes envoyées aujourd'hui : {max}. La prochaine pourra être envoyée demain",
       "open_limit": "Demandes en cours : {max}. Nous y répondrons avant d'en accepter une nouvelle",
       "failed": "La demande n’a pas pu être envoyée. Réessayez"
+    }
+  },
+  "cabinetTerms": {
+    "title": "Conditions de vente",
+    "subtitle": "Votre délai de retour et vos règles. La publication crée une version numérotée — les acheteurs acceptent cette version lorsqu’ils paient, et vos modifications ultérieures ne changent pas leur achat.",
+    "readOnly": "Vous pouvez lire ces règles, mais leur modification nécessite l’accès à la fiche de l’entreprise.",
+    "save": "Enregistrer les modifications",
+    "allSaved": "✓ Tout est enregistré",
+    "saved": "Enregistré. Ce n’est pas encore publié — appuyez sur publier ci‑dessous.",
+    "publishFirst": "Publier la version 1",
+    "publishNext": "Publier la version {version}",
+    "publishNothing": "Rien à publier : la version publiée correspond à ce qui est ici.",
+    "state": {
+      "heading": "Ce que les acheteurs voient maintenant",
+      "none": "Rien n’est encore publié. Les acheteurs ne voient aucune règle de votre part, donc la loi de votre pays s’applique seule.",
+      "published": "Publié : version {version}. Les acheteurs l’acceptent lorsqu’ils paient.",
+      "dirty": "Publié : version {version}. Vous avez des modifications non publiées — les acheteurs voient encore la version publiée.",
+      "open": "Ouvrir le document publié"
+    },
+    "returns": {
+      "heading": "Retours",
+      "days": "Délai de retour, en jours",
+      "daysPlaceholder": "par exemple, 14",
+      "text": "Ce que vous promettez avec vos propres mots",
+      "minimum": "La loi de {country} exige au moins {days} jours. Plus est autorisé, moins n’est pas enregistré.",
+      "minimumNone": "Nous avons un profil pays pour {country}, mais aucun délai de retour minimum n’y est défini.",
+      "noProfile": "Nous ne conservons pas encore les règles de votre pays, donc nous ne vérifions rien ici. La loi s’applique toujours à vous."
+    },
+    "items": {
+      "heading": "Autres clauses",
+      "hint": "Court, avec vos propres mots. Vous pouvez dicter au lieu de taper. Votre texte est affiché tel qu’il est écrit et n’est jamais traduit automatiquement.",
+      "template": "Prendre le modèle",
+      "remove": "Supprimer la clause",
+      "titlePlaceholder": "Nom de votre clause"
+    },
+    "item": {
+      "exceptions": "Exceptions",
+      "classCancel": "Annulation d’un cours",
+      "delivery": "Livraison",
+      "cryptoRefund": "Payé en crypto",
+      "custom": "Votre propre clause"
+    },
+    "itemHint": {
+      "exceptions": "Ce qui ne peut pas être retourné : fait sur commande, périssable, service à date fixe.",
+      "classCancel": "Jusqu’à quand un cours peut être annulé et ce qui se passe ensuite.",
+      "delivery": "Qui livre, combien de temps cela prend, qui paie les frais de retour.",
+      "cryptoRefund": "Comment vous remboursez un paiement effectué en crypto.",
+      "custom": "Votre clause, avec vos propres mots."
+    },
+    "history": {
+      "heading": "Versions publiées"
+    },
+    "error": {
+      "return_days_invalid": "Indiquez le délai de retour en nombre entier de jours (1–3650), ou laissez vide.",
+      "return_policy_long": "Le texte est trop long — raccourcissez-le.",
+      "items_invalid": "Nous n’avons pas pu lire les clauses — rechargez la page.",
+      "item_key_invalid": "L’une des clauses est d’un type inconnu — rechargez la page.",
+      "item_text_required": "Rédigez le texte de la clause ou supprimez-la.",
+      "item_text_long": "Une clause est trop longue — raccourcissez-la.",
+      "item_title_required": "Nommez votre propre clause.",
+      "item_title_long": "Le nom de la clause est trop long.",
+      "item_duplicate": "Cette clause est déjà présente — une seule de chaque type.",
+      "items_too_many": "Trop de clauses.",
+      "terms_empty": "Il n’y a encore rien à publier : ajoutez un délai de retour ou au moins une clause.",
+      "return_below_minimum": "La loi de {country} exige au moins {minimum} jours — nous ne pouvons pas enregistrer moins.",
+      "warranty_below_minimum": "La loi de {country} exige une garantie d’au moins {minimum} mois — nous ne pouvons pas enregistrer moins.",
+      "forbidden": "Vous n’avez pas accès à la fiche de l’entreprise.",
+      "unauth": "Reconnectez-vous.",
+      "not_found": "Cette entreprise n’existe plus — rechargez la page.",
+      "failed": "Enregistrement impossible."
+    }
+  },
+  "companyTerms": {
+    "title": "Conditions de vente",
+    "meta": "Version {version} · publiée le {date}",
+    "language": "Langue de la version originale : {language}",
+    "legal": "Vendeur : {name}",
+    "note": "Légalement, seul le texte dans la langue originale s’applique. Votre achat est régi par la version en vigueur au moment du paiement — son numéro figure sur votre reçu.",
+    "returns": {
+      "heading": "Retours",
+      "days": "Délai de retour : {days} jours",
+      "none": "Le vendeur n’indique aucun délai de retour ; la loi de son pays s’applique."
+    },
+    "item": {
+      "exceptions": "Exceptions",
+      "classCancel": "Annulation d’un cours",
+      "delivery": "Livraison",
+      "cryptoRefund": "Payé en crypto"
     }
   }
 }

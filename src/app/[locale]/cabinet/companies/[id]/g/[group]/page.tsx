@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { prisma } from "@/lib/prisma";
+import { draftDiffers, draftFromCompany, readSnapshot } from "@/lib/terms/read";
 import { getViewerCompanyById, canManageMembers, canSeeSection } from "@/lib/business";
 import type { TeamPermissions } from "@/lib/company-team/permissions";
 import { CabinetTile, TILE_GRID } from "@/components/cabinet/cabinet-tile";
@@ -128,6 +129,33 @@ async function countTiles(
     jobs.push(
       (async () => {
         out.products = { value: await prisma.productOffer.count({ where: { companyId } }) };
+      })(),
+    );
+  }
+  if (want.has("terms")) {
+    jobs.push(
+      (async () => {
+        // Число — действующая версия правил, значок — «есть неопубликованные правки»:
+        // правка полей версию не создаёт (решение HC), и человек должен видеть, что
+        // покупателю показывается пока прежний документ.
+        const [last, company] = await Promise.all([
+          prisma.companyTerms.findFirst({
+            where: { companyId },
+            orderBy: { version: "desc" },
+            select: { version: true, snapshot: true },
+          }),
+          prisma.company.findUnique({
+            where: { id: companyId },
+            select: { returnDays: true, returnPolicy: true, saleTermsItems: true },
+          }),
+        ]);
+        const draft = company ? draftFromCompany(company) : null;
+        const published = last ? readSnapshot(last.snapshot) : null;
+        const dirty = draft ? draftDiffers(draft, published) : false;
+        out.terms = {
+          value: last?.version ?? 0,
+          badge: dirty ? "•" : null,
+        };
       })(),
     );
   }

@@ -2251,7 +2251,8 @@
       "priceRequests": "价格请求",
       "policies": "护照政策",
       "attestations": "专家确认",
-      "specialists": "专家和报价"
+      "specialists": "专家和报价",
+      "terms": "销售条款"
     },
     "tileUnit": {
       "points": "地图上{count}个",
@@ -2279,7 +2280,8 @@
       "priceRequests": "未处理",
       "policies": "{count} 个模板",
       "attestations": "请求：{count}",
-      "specialists": "已发送报价：{count}"
+      "specialists": "已发送报价：{count}",
+      "terms": "版本 {count}"
     },
     "tileEmpty": "尚无内容",
     "tileBadge": {
@@ -3364,7 +3366,9 @@
     "requisitesAndContacts": "公司信息和联系方式",
     "pointsCount": "地点：{points} · 城市：{cities}",
     "pointsFieldHint": "点按圆点可查看其地址、营业时间以及前往地图的方式。随着网络扩张，这里会自动出现新的网点。",
-    "whereTitle": "公司地址"
+    "whereTitle": "公司地址",
+    "terms": "销售条款",
+    "termsLink": "阅读版本 {version}"
   },
   "companiesDirectory": {
     "kicker": "目录",
@@ -7451,7 +7455,7 @@
     "taxNotRegistered": "你被标记为未注册增值税，因此收据将不显示税额。可在公司卡片中更改。",
     "taxRegimeUnset": "未设置税制，因此收据将不显示税额。请在公司卡片中设置。",
     "onlineUrl": "您网店中该商品的链接",
-    "saleRules": "销售条款",
+    "saleRules": "此商品的规则",
     "publish": "发布报价",
     "save": "保存报价",
     "pause": "暂停",
@@ -7525,7 +7529,9 @@
       "cashback_out_of_range": "您的业务政策规定了不同的返现范围——在更改费率前请检查该政策。",
       "stock_visibility_invalid": "请选择三种库存选项之一。",
       "stock_low_invalid": "将“仅剩少量”的阈值填写为数字，或留空。",
-      "referral_invalid": "推荐比例必须在 0.1 到 50 之间"
+      "referral_invalid": "推荐比例必须在 0.1 到 50 之间",
+      "return_below_minimum": "退货期限短于该国家法律规定的最短期限，无法保存",
+      "warranty_below_minimum": "质保期限短于该国家法律规定的最短期限，无法保存"
     },
     "unitsForKind": "适用于此类型",
     "unitsAll": "所有单位",
@@ -8126,7 +8132,9 @@
       "COMPANY_MODE_SET": "工作模式已切换",
       "CLASS_GROUP_MESSAGE": "向课程群发送了消息",
       "CLASS_GROUP_REMINDED": "向课程群发送了提醒",
-      "CLASS_CONTACTS_REQUESTED": "向学员请求了联系方式"
+      "CLASS_CONTACTS_REQUESTED": "向学员请求了联系方式",
+      "SALE_TERMS_SAVED": "销售条款已编辑",
+      "SALE_TERMS_PUBLISHED": "销售条款已发布"
     }
   },
   "cabinetTasks": {
@@ -12645,6 +12653,94 @@
       "daily_limit": "今日已发送请求：{max} 下一个可在明天发送",
       "open_limit": "当前未处理请求：{max} 我们会在接受新请求前先回复这些",
       "failed": "请求发送失败。请重试"
+    }
+  },
+  "cabinetTerms": {
+    "title": "销售条款",
+    "subtitle": "你的退货期限和规则。发布会创建一个编号版本——买家在付款时接受该版本，你之后的编辑不会改变他们的购买。",
+    "readOnly": "你可以阅读这些规则，但要编辑它们需要访问公司卡片。",
+    "save": "保存更改",
+    "allSaved": "✓ 全部已保存",
+    "saved": "已保存。尚未发布——请在下方点击发布。",
+    "publishFirst": "发布版本 1",
+    "publishNext": "发布版本 {version}",
+    "publishNothing": "没有可发布内容：已发布版本与此处内容一致。",
+    "state": {
+      "heading": "买家现在看到的内容",
+      "none": "尚未发布任何内容。买家看不到你提供的任何规则，因此仅适用你所在国家的法律本身。",
+      "published": "已发布：版本 {version}。买家在付款时接受该版本。",
+      "dirty": "已发布：版本 {version}。你有尚未发布的编辑——买家仍然看到已发布的版本。",
+      "open": "打开已发布文档"
+    },
+    "returns": {
+      "heading": "退货",
+      "days": "退货期限（天）",
+      "daysPlaceholder": "例如 14",
+      "text": "用你自己的话描述你承诺的内容",
+      "minimum": "{country} 的法律要求至少 {days} 天。可以更长，但少于该天数将不会被保存。",
+      "minimumNone": "我们保留了 {country} 的国家资料，但其中尚未设置最低退货期限。",
+      "noProfile": "我们尚未保存你所在国家的规则，因此在此处不会做任何检查。但法律仍然适用于你。"
+    },
+    "items": {
+      "heading": "其他条款",
+      "hint": "用你自己的话简短说明。你可以语音输入而不是打字。你的文字会按原文显示，绝不会被机器翻译。",
+      "template": "使用模板",
+      "remove": "移除条款",
+      "titlePlaceholder": "你的条款名称"
+    },
+    "item": {
+      "exceptions": "例外情况",
+      "classCancel": "取消课程",
+      "delivery": "配送",
+      "cryptoRefund": "用加密货币支付",
+      "custom": "自定义条款"
+    },
+    "itemHint": {
+      "exceptions": "不可退货的情况：定制商品、易腐物品、固定日期的服务等。",
+      "classCancel": "课程最晚可在何时取消，以及那时会发生什么。",
+      "delivery": "谁来配送、需要多长时间、谁承担退货运费",
+      "cryptoRefund": "如何退还以加密货币支付的款项",
+      "custom": "你的条款，用你自己的表述"
+    },
+    "history": {
+      "heading": "已发布的版本"
+    },
+    "error": {
+      "return_days_invalid": "请将退货期限填写为天数的整数（1–3650），或留空",
+      "return_policy_long": "文本太长 — 请缩短",
+      "items_invalid": "我们无法读取这些条款 — 请重新加载页面",
+      "item_key_invalid": "其中一条条款属于未知类型 — 请重新加载页面",
+      "item_text_required": "请输入条款内容或将其删除",
+      "item_text_long": "有一条条款太长 — 请缩短",
+      "item_title_required": "请为你自定义的条款命名",
+      "item_title_long": "条款名称太长",
+      "item_duplicate": "该条款已存在 — 每种类型只能有一条",
+      "items_too_many": "条款数量过多",
+      "terms_empty": "目前还没有可发布的内容：请添加退货期限或至少一条条款",
+      "return_below_minimum": "{country} 的法律要求至少 {minimum} 天 — 我们不能保存更少",
+      "warranty_below_minimum": "{country} 的法律要求至少 {minimum} 个月保修期 — 我们不能保存更少",
+      "forbidden": "你无权访问该公司卡片",
+      "unauth": "请重新登录",
+      "not_found": "该公司已不存在 — 请重新加载页面",
+      "failed": "无法保存"
+    }
+  },
+  "companyTerms": {
+    "title": "销售条款",
+    "meta": "版本 {version} · 发布于 {date}",
+    "language": "原文语言：{language}",
+    "legal": "销售方：{name}",
+    "note": "从法律上讲，以原文语言撰写的文本为准。你的购买受你付款时有效版本的约束 — 其编号在你的收据上",
+    "returns": {
+      "heading": "退货",
+      "days": "退货期限：{days} 天",
+      "none": "卖家未声明退货期限；适用其所在国家的法律"
+    },
+    "item": {
+      "exceptions": "例外情况",
+      "classCancel": "取消课程",
+      "delivery": "配送",
+      "cryptoRefund": "以加密货币支付"
     }
   }
 }

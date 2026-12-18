@@ -19,6 +19,9 @@ export const COMPANY_ACTIONS = [
   // Виды деятельности и модули кабинета (слайс GS).
   "COMPANY_ACTIVITIES_SET",
   "COMPANY_MODULE_SET",
+  // Правила продажи и версии документа (слайс HC).
+  "SALE_TERMS_SAVED",
+  "SALE_TERMS_PUBLISHED",
   // Режим работы предприятия: «только реклама» или «реклама и продажи» (слайс GT).
   "COMPANY_MODE_SET",
   "PROFILE_CHANGES_SUBMITTED",

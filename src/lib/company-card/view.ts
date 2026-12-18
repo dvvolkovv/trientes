@@ -143,6 +143,7 @@ export type CompanyCardView = {
     address: string | null;
     returnsShown: boolean;
     returnPolicy: string | null;
+    termsVersion: number | null;
     returnDays: number | null;
   };
   hours: CardHours | null;
@@ -269,6 +270,17 @@ export async function buildCompanyCard({
     },
   });
   if (!company || company.status !== "APPROVED" || company.suspendedAt) return null;
+
+  // Номер действующей версии правил продажи (слайс HC): одним лёгким запросом, а не
+  // полным документом — на карточке стоит ссылка, а текст живёт на своей странице.
+  const termsVersion =
+    (
+      await prisma.companyTerms.findFirst({
+        where: { companyId: company.id },
+        orderBy: { version: "desc" },
+        select: { version: true },
+      })
+    )?.version ?? null;
 
   const physical = company.points.filter((p) => p.type !== "ONLINE");
   const online = company.points.filter((p) => p.type === "ONLINE");
@@ -435,6 +447,10 @@ export async function buildCompanyCard({
       returnsShown: show.returnPolicy,
       returnPolicy: company.returnPolicy,
       returnDays: company.returnDays,
+      // Опубликованный документ правил (слайс HC). Выключателем публичности он не
+      // гасится: принятое покупателем обещание обязано оставаться читаемым, и
+      // выключатель убирает только строку о возврате выше.
+      termsVersion: termsVersion,
     },
     hours,
     points,

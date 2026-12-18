@@ -52,6 +52,7 @@ model User {
   courseGrants        CourseAccess[]       @relation("CourseAccessGrantedBy")
   accounts            Account[]
   sessions            Session[]
+  companyTermsPublished CompanyTerms[] @relation("CompanyTermsPublisher")
   watchlist           Watchlist[]
   exchangeWatchlist   ExchangeWatchlist[]
   cardWatchlist       CardWatchlist[]
@@ -1250,6 +1251,12 @@ model Company {
   /// создавать.
   returnPolicy        String?               @db.Text
   returnDays          Int?
+  /// Пункты правил продажи сверх срока возврата: исключения, отмена занятий,
+  /// доставка, возврат при оплате криптой и свои пункты продавца. Ключи —
+  /// реестр в коде (`src/lib/terms/items.ts`): пункту нужны слова на тринадцати
+  /// языках, а строка из базы вышла бы на экран пустой (развилка DX). Своя
+  /// проза продавца показывается как есть, без перевода.
+  saleTermsItems      Json?
   country             String?
   countryCode         String?
   city                String?
@@ -1428,6 +1435,7 @@ model Company {
   /// реестра `BUSINESS_ACTIVITIES`. Пустой список означает «показываем все модули», а не
   /// «ничего не нужно»: иначе выкладка молча отняла бы кабинет у живых предприятий,
   /// которые видов деятельности не называли никогда (fail-open, приём FV).
+  saleTerms       CompanyTerms[]
   activities      String[]        @default([])
   /// Поимённые «вкл» и «выкл» модулей владельцем поверх автоматического набора. Готовый
   /// набор модулей тут не храним: новый модуль, дописанный в реестр, не пришёл бы ни одной
@@ -4929,6 +4937,9 @@ model Sale {
   /// дефект, который поймал живой прогон). Заодно это ответ на вопрос «по какому счёту
   /// пришли деньги» — тот же приём, что `supplyLineId` у движения в BI.
   serviceInvoice String?
+  /// Версия правил продажи продавца на момент покупки. Снимок: правка правил
+  /// старые покупки не трогает (дословно пункт 4 ТЗ).
+  termsVersion Int?
 
   status        SaleStatus @default(COMPLETED)
   cancelledAt   DateTime?
@@ -7954,6 +7965,11 @@ model ShopOrder {
 
   /// Кому заказ принадлежит: сессия вошедшего или кука гостя. Привязку счёта и страницу
   /// заказа видит только он.
+  /// Версия правил продажи, которую покупатель принял галочкой на шаге оплаты.
+  /// Отдельного поля «галочку ставили» нет: версия и есть след согласия, а два
+  /// поля об одном разошлись бы (правило BI).
+  termsVersion Int?
+
   ownerKey String
 
   createdByUserId String?
@@ -8047,4 +8063,43 @@ model ReferralLink {
   @@index([recommenderUserId, createdAt])
   @@index([claimedByUserId, productId])
   @@index([companyId, productId])
+}
+
+/// Опубликованная версия правил продажи предприятия (Terms & Conditions).
+///
+/// Снимок, а не ссылка на нынешние поля: покупка живёт по той версии, которую
+/// покупатель принял, а продавец правит правила дальше (то же решение, что у
+/// снимка ставки кэшбэка в чеке CK и условий абонемента в DJ).
+///
+/// Версию создаёт **нажатие «Опубликовать»**, а не правка полей: номер версии —
+/// обещание покупателю, и плодить его на каждый набранный знак значит обесценить
+/// номер.
+model CompanyTerms {
+  id        String  @id @default(cuid())
+  companyId String
+  company   Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  /// Сквозной номер у предприятия: 1, 2, 3…
+  version Int
+
+  /// Снимок пунктов на момент публикации: срок и текст возврата плюс список
+  /// пунктов (`{ key, days?, months?, title?, text? }`). Разбирается при чтении
+  /// тем же кодом, что принимает форму, — иначе правило, добавленное после
+  /// публикации, обошли бы молча (приём `readPendingPayload` в CC).
+  snapshot Json
+
+  /// Язык, на котором правила написаны. Машинного перевода у документа нет
+  /// (решение BB), и на странице стоит пометка «юридически действует текст на
+  /// языке оригинала» — ровно как просит ТЗ.
+  language String
+
+  /// Страна предприятия на момент публикации: по ней считался законный минимум.
+  country String?
+
+  publishedAt   DateTime @default(now())
+  publishedById String?
+  publishedBy   User?    @relation("CompanyTermsPublisher", fields: [publishedById], references: [id], onDelete: SetNull)
+
+  @@unique([companyId, version])
+  @@index([companyId, publishedAt])
 }

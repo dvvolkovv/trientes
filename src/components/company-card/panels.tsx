@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { CardOpenBadge } from "@/components/company-card/open-badge";
 import { CARD_HEADING, CARD_PANEL } from "@/lib/company-card-ui";
 import { WEEK_DAYS } from "@/lib/opening-hours";
@@ -210,6 +210,7 @@ export function CardRequisites({
 }) {
   const t = useTranslations("companyPublic");
   const ts = useTranslations("companyShare");
+  const locale = useLocale();
   const r = card.requisites;
   const tel = r.phone ? `tel:${r.phone.replace(/[^\d+]/g, "")}` : null;
   const address = hideAddress ? null : r.address;
@@ -272,6 +273,20 @@ export function CardRequisites({
         {address ? (
           <div className="sm:col-span-2">
             <Field label={t("address")}><span>{address}</span></Field>
+          </div>
+        ) : null}
+        {r.termsVersion !== null ? (
+          <div className="sm:col-span-2">
+            <Field label={t("terms")}>
+              <a
+                className="underline"
+                href={`/${locale}/companies/${card.id}/terms`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {t("termsLink", { version: r.termsVersion })}
+              </a>
+            </Field>
           </div>
         ) : null}
         {r.returnsShown ? (

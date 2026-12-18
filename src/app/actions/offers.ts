@@ -4,6 +4,8 @@ import { revalidatePath } from "next/cache";
 import { Prisma } from "@prisma/client";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
+import { checkAgainstMinimum } from "@/lib/terms/legal-minimum";
+import { readLegalMinimum } from "@/lib/terms/read";
 import { canWrite, editorCompany } from "@/lib/products/editor-company";
 import { logCompanyAction } from "@/lib/company-team/journal";
 import { type OfferInput } from "@/lib/products/offers-rules";
@@ -118,8 +120,22 @@ export async function saveCountryTerms(companyId: string, productId: string, inp
 
   const existing = await prisma.offerCountryTerms.findUnique({
     where: { offerId_country: { offerId: offer.id, country: v.value.country } },
-    select: { id: true },
+    // Прежние сроки — чтобы законный минимум (слайс HC) проверял только
+    // меняющееся значение (приём ES).
+    select: { id: true, returnDays: true, warrantyMonths: true },
   });
+
+  // Законный минимум — страны **этих условий**, а не страны продавца: условия и
+  // заведены затем, что в каждой стране свой закон (решение EI).
+  const minimum = await readLegalMinimum(v.value.country);
+  if (minimum) {
+    const verdict = checkAgainstMinimum(
+      { returnDays: v.value.returnDays, warrantyMonths: v.value.warrantyMonths },
+      { returnDays: existing?.returnDays ?? null, warrantyMonths: existing?.warrantyMonths ?? null },
+      minimum,
+    );
+    if (!verdict.ok) return fail(verdict.reason);
+  }
   // Сторож, а не норма: шестьдесят стран в одном предложении — опечатка импорта.
   if (!existing && offer._count.countryTerms >= MAX_COUNTRY_TERMS) return fail("too_many_countries");
 

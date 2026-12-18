@@ -172,6 +172,10 @@ export const PERSONAL_SURFACE: Record<string, SurfaceEntry> = {
   CompanyTask: { included: false, why: "journal" },
   CompanyTaskComment: { included: false, why: "journal" },
   CompanyAd: { included: false, why: "journal" },
+  // Версия правил продажи (слайс HC): человек в ней — только тот, кто нажал
+  // «опубликовать». Документ принадлежит предприятию и переживает уход
+  // сотрудника (`SetNull`), а в выгрузку не идёт: это не сведения о человеке.
+  CompanyTerms: { included: false, why: "journal" },
   CompanyDocument: { included: false, why: "journal" },
   CompanyRevision: { included: false, why: "journal" },
   CompanyPoint: { included: false, why: "journal" },

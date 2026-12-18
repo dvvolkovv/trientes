@@ -12,6 +12,7 @@
  */
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import { readCurrentTerms } from "@/lib/terms/read";
 import { logCompanyAction } from "@/lib/company-team/journal";
 import { applyDeltas, type AppliedDelta } from "@/lib/warehouse/apply";
 import { emitCompanyEvent } from "@/lib/automation/emit";
@@ -89,6 +90,11 @@ export async function writeSale(input: WriteSaleInput): Promise<WriteSaleResult>
     select: { taxRegime: true, taxNumber: true },
   });
 
+  // Версия правил продажи — тоже снимок дня продажи (слайс HC, ТЗ пункт 4: «старые
+  // покупки живут по своей версии»). Правил нет — номера нет: чек не обязан ссылаться
+  // на документ, которого не существует.
+  const terms = await readCurrentTerms(companyId);
+
   const created = await prisma.$transaction(async (tx) => {
     // Номер — `increment` по строке предприятия: строка блокируется, два кассира номера
     // не повторят.
@@ -109,6 +115,7 @@ export async function writeSale(input: WriteSaleInput): Promise<WriteSaleResult>
         cashbackTotal: new Prisma.Decimal(sale.totals.cashbackTotal),
         taxTotal: new Prisma.Decimal(sale.totals.taxTotal),
         taxRegime: taxOwner?.taxRegime ?? "UNSPECIFIED",
+        termsVersion: terms?.version ?? null,
         // Номер печатается только у плательщика: документ с НДС обязан называть
         // плательщика, а у неплательщика печатать его незачем.
         taxNumber: taxOwner?.taxRegime === "VAT" ? (taxOwner.taxNumber ?? null) : null,

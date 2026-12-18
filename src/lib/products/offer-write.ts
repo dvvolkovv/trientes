@@ -13,6 +13,8 @@
  */
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import { checkAgainstMinimum } from "@/lib/terms/legal-minimum";
+import { readLegalMinimum } from "@/lib/terms/read";
 import { applyOfferHold } from "@/lib/export-control/apply";
 import { applyLicenseHold } from "@/lib/products/license-hold";
 import { sellerAccessAllows, sellerAccessFailCode } from "@/lib/products/seller-access";
@@ -127,8 +129,42 @@ export async function writeOffer(input: {
     // Прежняя ставка — чтобы предел политики (слайс ES) проверял только **меняющееся**
     // значение: сузил владелец вилку, а у живого предложения стоит больше — продавец
     // обязан остаться способным поправить цену.
-    select: { id: true, price: true, currency: true, unit: true, cashbackPercent: true },
+    // Прежние срок возврата и гарантия — чтобы законный минимум страны (слайс HC)
+    // проверял только **меняющееся** значение: у живых предложений сроки стоят с
+    // EJ, и ужесточение не должно запирать продавцу правку соседнего поля.
+    select: {
+      id: true,
+      price: true,
+      currency: true,
+      unit: true,
+      cashbackPercent: true,
+      returnDays: true,
+      warrantyMonths: true,
+    },
   });
+
+  // Законный минимум страны продавца (ТЗ «Правила продажи», пункт 3: «правила нельзя
+  // сделать хуже законного минимума — система предупреждает и не сохраняет»). Поля
+  // профиля заведены слайсом EP и до слайса HC не держали ничего.
+  //
+  // Нет профиля или он выключен — минимума нет (fail-open, дословно EP): выдать наше
+  // умолчание за закон страны нельзя.
+  const seller = await prisma.company.findUnique({
+    where: { id: companyId },
+    select: { country: true, countryCode: true },
+  });
+  const minimum = await readLegalMinimum(seller?.countryCode ?? seller?.country ?? null);
+  if (minimum) {
+    const verdict = checkAgainstMinimum(
+      { returnDays: v.value.returnDays, warrantyMonths: v.value.warrantyMonths },
+      {
+        returnDays: existed?.returnDays ?? null,
+        warrantyMonths: existed?.warrantyMonths ?? null,
+      },
+      minimum,
+    );
+    if (!verdict.ok) return fail(verdict.reason);
+  }
 
   // Предел кэшбэка из политики предприятия (ТЗ WPP 19.2 «разрешён ли, диапазон», слайс
   // ES). Стоит здесь, в единственной двери записи предложения, поэтому мимо него не

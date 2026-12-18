@@ -8,6 +8,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import { Prisma, type ShopOrderStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import { readCurrentTerms } from "@/lib/terms/read";
 import { SELLABLE_OFFER } from "@/lib/products/offers-rules";
 import { VISIBLE_PRODUCT } from "@/lib/products/read";
 import { PUBLIC_COMPANY } from "@/lib/company-visibility";
@@ -171,9 +172,16 @@ export async function createShopOrder(input: {
     return { ok: false, reason: "too_many" };
   }
 
+  // Версия правил продажи на момент покупки (слайс HC, ТЗ пункт 4: «версия
+  // записывается в чек, старые покупки живут по своей»). Отдельного поля «галочку
+  // ставили» нет: версия и есть след согласия (правило BI). Правил нет — версии нет,
+  // и галочки на оплате тоже: обманок не заводим (правило BI).
+  const terms = await readCurrentTerms(offer.company.id);
+
   const order = await prisma.shopOrder.create({
     data: {
       number: newOrderNumber(),
+      termsVersion: terms?.version ?? null,
       companyId: offer.company.id,
       productId: offer.product.id,
       offerId: offer.id,
