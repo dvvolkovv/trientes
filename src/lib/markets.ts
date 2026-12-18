@@ -1,4 +1,4 @@
-// Традиционные рынки — четырьмя открытыми источниками без ключа, по одному на
+// Традиционные рынки — двумя открытыми источниками без ключа, по одному на
 // то, что он действительно отдаёт. Данные задержанные/индикативные, не
 // биржевой поток.
 //
@@ -18,9 +18,6 @@
 //   официальный ряд самого индекса; задержка 0–1 день, ход за день считается
 //   по двум последним точкам **того же ряда** (автор числа один). Сверка с
 //   прежним источником сошлась дословно: DJIA 48 147,33 и −1,934 %.
-// • api.nasdaq.com — своя служба владельца индекса: Nasdaq Composite (COMP) с
-//   ходом за день, прошлым закрытием и дневным размахом. Индексы чужих бирж
-//   (Dow, S&P) она не знает, товарных контрактов тоже не отдаёт — проверено.
 // • api.gold-api.com — спотовая цена металла (XAU, XAG, XPT, XPD) без ключа,
 //   свежая на минуту. Хода за день она не сообщает, и мы его не выдумываем:
 //   карточка остаётся без процента, а не с нашим вычислением под видом факта.
@@ -31,6 +28,19 @@
 //   несколько дней, а не ближний контракт NYMEX, — ровно тот же выбор, что у
 //   металлов: карточка табло называется «нефть», то есть сырьё, и дата ряда у
 //   неё на виду.
+//
+// Почему больше нет api.nasdaq.com (служба владельца индекса, источник Nasdaq
+// Composite с 21 ноября по 18 декабря 2026). С 17 декабря она не отвечает
+// нашему адресу **вовсе**: соединение не устанавливается (curl отдаёт код 000
+// за 0,09 с) — ни с браузерным UA, ни с нашим, ни с `Accept: application/json`.
+// Это не бюджет окна и не 403, а отказ на уровне сети, и пережидать его
+// нечем. Карточка IXIC простояла ветхой 27 часов, и это видел ночной отчёт.
+// Nasdaq Composite переехал на **тот же FRED**, который уже обслуживает Dow и
+// S&P: ряд `NASDAQCOM` — официальное дневное закрытие индекса (живая сверка 18
+// декабря: 24 420,18 за 17 декабря). Цена переезда названа честно: у карточки
+// больше нет дневного размаха и прошлого закрытия от владельца индекса, а ход
+// за день считается по двум последним точкам ряда — ровно как у двух соседних
+// индексов. Единообразие здесь дороже двух полей, которых на табло и не видно.
 //
 // Почему Yahoo больше нет ни у одного инструмента. 21 ноября 2026 он отвечал
 // нашему адресу 429 **на всё** — на график одного символа, на многосимвольные
@@ -60,7 +70,7 @@ export type MarketGroup = "index" | "energy" | "metal";
 export type MarketUnit = "usd" | "pts";
 
 /** Кто отдаёт карточку. Один инструмент — один источник, второго автора нет. */
-export type MarketSource = "fred" | "nasdaq" | "metal";
+export type MarketSource = "fred" | "metal";
 
 export type MarketInstrument = {
   /**
@@ -99,7 +109,7 @@ export type MarketQuote = MarketInstrument & {
 
 export const MARKET_INSTRUMENTS: MarketInstrument[] = [
   { symbol: "DJI", name: "Dow Jones", group: "index", unit: "pts", source: "fred", sourceSymbol: "DJIA" },
-  { symbol: "IXIC", name: "Nasdaq Composite", group: "index", unit: "pts", source: "nasdaq", sourceSymbol: "COMP" },
+  { symbol: "IXIC", name: "Nasdaq Composite", group: "index", unit: "pts", source: "fred", sourceSymbol: "NASDAQCOM" },
   { symbol: "GSPC", name: "S&P 500", group: "index", unit: "pts", source: "fred", sourceSymbol: "SP500" },
   { symbol: "WTI", name: "crude", group: "energy", unit: "usd", source: "fred", sourceSymbol: "DCOILWTICO" },
   { symbol: "NGAS", name: "natgas", group: "energy", unit: "usd", source: "fred", sourceSymbol: "DHHNGSP" },
@@ -111,9 +121,23 @@ export const MARKET_INSTRUMENTS: MarketInstrument[] = [
 
 const BY_SYMBOL = new Map(MARKET_INSTRUMENTS.map((i) => [i.symbol, i]));
 
-/** Знает ли табло такой ключ. Снимок прежней формы им же и отсеивается. */
-export function isMarketSymbol(symbol: string): boolean {
-  return BY_SYMBOL.has(symbol);
+/**
+ * Годна ли карточка прежнего снимка: знаем ли ключ **и** тот ли у неё
+ * источник, которым инструмент читается сейчас.
+ *
+ * Источник проверяется затем, что инструмент переезжает (Nasdaq Composite —
+ * 18 декабря 2026 с api.nasdaq.com на FRED), а слияние снимка переносит
+ * прежние карточки, а не только обновляет их. Перенеси такую — и на табло
+ * висит число, снятое у службы, которой у нас больше нет, под её же подписью,
+ * а ночной отчёт жалуется на возраст несуществующего источника. Карточка
+ * исчезает до первого удачного чтения нового источника (ближайший прогон,
+ * он ходит трижды в час) — это честнее, чем чужая подпись под нашим числом.
+ */
+export function isCurrentQuote(quote: { symbol?: unknown; source?: unknown }): boolean {
+  if (typeof quote?.symbol !== "string") return false;
+  const inst = BY_SYMBOL.get(quote.symbol);
+  if (!inst) return false;
+  return quote.source === inst.source;
 }
 
 function num(raw: unknown): number | null {
@@ -178,75 +202,6 @@ export function parseFredCsv(symbol: string, body: string): MarketQuote | null {
   };
 }
 
-const MONTHS: Record<string, string> = {
-  jan: "01", feb: "02", mar: "03", apr: "04", may: "05", jun: "06",
-  jul: "07", aug: "08", sep: "09", oct: "10", nov: "11", dec: "12",
-};
-
-/**
- * «Nov 20, 2026» и «Nov 20, 2026 4:15 PM ET» → дата по записи ряда.
- *
- * Часы из этой подписи не берутся: они в восточном времени США, а перевод в
- * UTC зависит от перехода на летнее время, о котором строка не говорит.
- * Показать чужой час под нашей подписью «UTC» хуже, чем не показывать часа.
- */
-export function parseNasdaqDate(raw: unknown): string | null {
-  if (typeof raw !== "string") return null;
-  const m = /^([A-Za-z]{3})[a-z]*\s+(\d{1,2}),\s*(\d{4})/.exec(raw.trim());
-  if (!m) return null;
-  const month = MONTHS[m[1].toLowerCase()];
-  if (!month) return null;
-  return `${m[3]}-${month}-${m[2].padStart(2, "0")}`;
-}
-
-/** «22,513.01 - 23,837.76» → низ и верх дня. Одно число — не размах. */
-function parseRange(raw: unknown): { low: number | null; high: number | null } {
-  if (typeof raw !== "string") return { low: null, high: null };
-  const parts = raw.split(/\s*-\s*/);
-  if (parts.length !== 2) return { low: null, high: null };
-  return { low: num(parts[0]), high: num(parts[1]) };
-}
-
-/**
- * Ответ api.nasdaq.com (`/api/quote/<ряд>/info?assetclass=index`) → карточка.
- *
- * Служба владельца индекса отдаёт цену, ход за день, прошлое закрытие и
- * дневной размах. Пустое `data` — её обычный ответ на незнакомый символ
- * (`rCode: 400` в теле при коде 200 у запроса), и это `null`, а не бросок.
- */
-export function parseNasdaqQuote(symbol: string, body: string): MarketQuote | null {
-  const inst = BY_SYMBOL.get(symbol);
-  if (!inst || inst.source !== "nasdaq") return null;
-
-  let raw: unknown;
-  try {
-    raw = JSON.parse(body);
-  } catch {
-    return null;
-  }
-  const data = (raw as { data?: Record<string, unknown> | null })?.data;
-  if (!data || typeof data !== "object") return null;
-  if (typeof data.symbol === "string" && data.symbol.toUpperCase() !== inst.sourceSymbol) return null;
-
-  const primary = data.primaryData as Record<string, unknown> | undefined;
-  const last = num(primary?.lastSalePrice);
-  if (last === null) return null;
-
-  const stats = data.keyStats as Record<string, { value?: unknown }> | undefined;
-  const { low, high } = parseRange(stats?.dayrange?.value);
-
-  return {
-    ...inst,
-    date: parseNasdaqDate(primary?.lastTradeTimestamp),
-    time: null,
-    open: null,
-    low,
-    high,
-    last,
-    changePct: num(primary?.percentageChange) ?? movePct(last, num(stats?.previousclose?.value)),
-  };
-}
-
 /**
  * Ответ api.gold-api.com (`/price/<металл>`) → карточка металла.
  *
@@ -291,22 +246,16 @@ export function parseMetalPrice(symbol: string, body: string): MarketQuote | nul
 /** Адреса источников. Ключ сети переопределять незачем: все четыре открытые. */
 const SOURCE_URL: Record<MarketSource, (inst: MarketInstrument) => string> = {
   fred: (i) => `https://fred.stlouisfed.org/graph/fredgraph.csv?id=${encodeURIComponent(i.sourceSymbol)}`,
-  nasdaq: (i) =>
-    `https://api.nasdaq.com/api/quote/${encodeURIComponent(i.sourceSymbol)}/info?assetclass=index`,
   metal: (i) => `https://api.gold-api.com/price/${encodeURIComponent(i.sourceSymbol)}`,
 };
 
 const SOURCE_PARSE: Record<MarketSource, (symbol: string, body: string) => MarketQuote | null> = {
   fred: parseFredCsv,
-  nasdaq: parseNasdaqQuote,
   metal: parseMetalPrice,
 };
 
-// api.nasdaq.com голому клиенту отказывает — ему нужен браузерный UA.
-const BROWSER_UA =
-  "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 /**
- * FRED, наоборот, браузерному UA не отвечает **вовсе**: его защита (Akamai)
+ * FRED браузерному UA не отвечает **вовсе**: его защита (Akamai)
  * запрос с таким UA не отклоняет, а подвешивает — живой замер 21 ноября дал
  * обрыв по сроку на любом варианте с подписью Chrome и ответ за 20–100 мс с
  * любым другим, включая наш собственный. Поэтому подпись у каждого источника
@@ -316,7 +265,6 @@ const BROWSER_UA =
 const SELF_UA = "trientes.org/1.0 (+https://trientes.org)";
 
 const SOURCE_HEADERS: Record<MarketSource, Record<string, string>> = {
-  nasdaq: { accept: "application/json", "user-agent": BROWSER_UA },
   fred: { accept: "text/csv", "user-agent": SELF_UA },
   metal: { accept: "application/json", "user-agent": SELF_UA },
 };
@@ -325,7 +273,7 @@ const SOURCE_HEADERS: Record<MarketSource, Record<string, string>> = {
  * по частоте не дал ни у одного из трёх, и держать их за хвост незачем, —
  * но ноль означал бы обход всех девяти карточек одним залпом.
  */
-const SOURCE_GAP_MS: Record<MarketSource, number> = { fred: 300, nasdaq: 300, metal: 300 };
+const SOURCE_GAP_MS: Record<MarketSource, number> = { fred: 300, metal: 300 };
 /** Столько отказов по частоте подряд означает «бюджет окна этого источника исчерпан». */
 const THROTTLE_GIVE_UP = 3;
 

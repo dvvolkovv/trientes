@@ -1,19 +1,17 @@
 import { describe, expect, it } from "vitest";
 import {
   fetchMarkets,
-  isMarketSymbol,
+  isCurrentQuote,
   marketFetchOrder,
   parseFredCsv,
   parseMetalPrice,
-  parseNasdaqDate,
-  parseNasdaqQuote,
   stalestQuote,
   stalestQuoteAt,
   MARKET_INSTRUMENTS,
 } from "@/lib/markets";
 
 /**
- * Табло читается тремя открытыми источниками: по одному на то, что он
+ * Табло читается двумя открытыми источниками: по одному на то, что он
  * действительно отдаёт. Один источник на всё (Yahoo до 21 ноября 2026) означал
  * узкое место: его бюджет для нашего адреса — около одной котировки в
  * полминуты, а 21 ноября он отвечал нашему адресу 429 **на всё**, и его три
@@ -75,74 +73,6 @@ describe("parseFredCsv", () => {
 
   it("ряд FRED на ключ чужого источника не кладётся", () => {
     expect(parseFredCsv("XAU", csv)).toBeNull();
-  });
-});
-
-// ——— api.nasdaq.com: Nasdaq Composite от владельца индекса ———
-
-describe("parseNasdaqQuote", () => {
-  const body = JSON.stringify({
-    data: {
-      symbol: "COMP",
-      companyName: "NASDAQ Composite Index",
-      primaryData: {
-        lastSalePrice: "22,617.73",
-        netChange: "-1,261.47",
-        percentageChange: "-5.28%",
-        lastTradeTimestamp: "Nov 20, 2026",
-      },
-      keyStats: {
-        previousclose: { label: "Previous Close:", value: "23,879.20" },
-        dayrange: { label: "Day Range:", value: "22,513.01 - 23,837.76" },
-      },
-      marketStatus: "Closed",
-    },
-    status: { rCode: 200 },
-  });
-
-  it("читает цену, ход дня и размах", () => {
-    const q = parseNasdaqQuote("IXIC", body);
-    expect(q?.last).toBe(22617.73);
-    expect(q?.changePct).toBeCloseTo(-5.28, 2);
-    expect(q?.low).toBe(22513.01);
-    expect(q?.high).toBe(23837.76);
-    expect(q?.date).toBe("2026-11-20");
-    expect(q?.source).toBe("nasdaq");
-  });
-
-  it("считает ход от прошлого закрытия, если процента в ответе нет", () => {
-    const stripped = JSON.parse(body);
-    delete stripped.data.primaryData.percentageChange;
-    const q = parseNasdaqQuote("IXIC", JSON.stringify(stripped));
-    expect(q?.changePct).toBeCloseTo(((22617.73 - 23879.2) / 23879.2) * 100, 6);
-  });
-
-  it("незнакомый службе символ — её обычный ответ с пустым data", () => {
-    // Живой случай: SPX и DJI она не знает и отвечает 200 с rCode 400 в теле.
-    expect(parseNasdaqQuote("IXIC", JSON.stringify({ data: null, status: { rCode: 400 } }))).toBeNull();
-  });
-
-  it("ответ про чужой индекс на нашу карточку не кладётся", () => {
-    const other = JSON.parse(body);
-    other.data.symbol = "NDX";
-    expect(parseNasdaqQuote("IXIC", JSON.stringify(other))).toBeNull();
-  });
-});
-
-describe("parseNasdaqDate", () => {
-  it("читает дату закрытия", () => {
-    expect(parseNasdaqDate("Nov 20, 2026")).toBe("2026-11-20");
-    expect(parseNasdaqDate("Jan 5, 2027")).toBe("2027-01-05");
-  });
-
-  it("часы восточного времени отбрасывает — под подписью UTC они соврали бы", () => {
-    expect(parseNasdaqDate("Nov 21, 2026 4:15 PM ET")).toBe("2026-11-21");
-  });
-
-  it("мусор и пустое дают null", () => {
-    expect(parseNasdaqDate("")).toBeNull();
-    expect(parseNasdaqDate("Foo 20, 2026")).toBeNull();
-    expect(parseNasdaqDate(undefined)).toBeNull();
   });
 });
 
@@ -213,7 +143,7 @@ describe("реестр инструментов", () => {
   it("у каждой карточки один источник и его название инструмента", () => {
     for (const i of MARKET_INSTRUMENTS) {
       expect(i.sourceSymbol.length).toBeGreaterThan(0);
-      expect(["fred", "nasdaq", "metal"]).toContain(i.source);
+      expect(["fred", "metal"]).toContain(i.source);
     }
   });
 
@@ -223,7 +153,7 @@ describe("реестр инструментов", () => {
     // цену без ключа не отдаёт никто, а сам индекс стоит своей карточкой),
     // нефть и газ читаются спотовыми рядами FRED.
     const sources = new Set(MARKET_INSTRUMENTS.map((i) => i.source));
-    expect([...sources].sort()).toEqual(["fred", "metal", "nasdaq"]);
+    expect([...sources].sort()).toEqual(["fred", "metal"]);
     const energy = MARKET_INSTRUMENTS.filter((i) => i.group === "energy");
     expect(energy.map((i) => [i.symbol, i.sourceSymbol])).toEqual([
       ["WTI", "DCOILWTICO"],
@@ -231,14 +161,20 @@ describe("реестр инструментов", () => {
     ]);
   });
 
-  it("isMarketSymbol знает свои ключи и не знает чужих", () => {
-    expect(isMarketSymbol("XAU")).toBe(true);
+  it("карточка снимка годна только со своим ключом и своим источником", () => {
+    expect(isCurrentQuote({ symbol: "XAU", source: "metal" })).toBe(true);
     // Ключи прежней формы — чужие: снимок с ними должен отсеиваться, а не
     // оставаться на табло вторыми карточками того же металла. Так же уходит
     // снятая карточка: «ES=F» в снимке не оживает.
-    expect(isMarketSymbol("GC=F")).toBe(false);
-    expect(isMarketSymbol("^DJI")).toBe(false);
-    expect(isMarketSymbol("ES=F")).toBe(false);
+    expect(isCurrentQuote({ symbol: "GC=F", source: "metal" })).toBe(false);
+    expect(isCurrentQuote({ symbol: "^DJI", source: "fred" })).toBe(false);
+    expect(isCurrentQuote({ symbol: "ES=F", source: "fred" })).toBe(false);
+    // Переехавший инструмент: число, снятое у службы, которой у нас больше
+    // нет, на табло не переносится — оно стояло бы под её подписью, а отчёт
+    // мерил бы возраст несуществующего источника.
+    expect(isCurrentQuote({ symbol: "IXIC", source: "nasdaq" })).toBe(false);
+    expect(isCurrentQuote({ symbol: "IXIC", source: "fred" })).toBe(true);
+    expect(isCurrentQuote({ symbol: "XAU", source: undefined })).toBe(false);
   });
 });
 
@@ -298,12 +234,6 @@ describe("fetchMarkets", () => {
       const id = u.split("id=")[1];
       return new Response(`observation_date,${id}\n2026-11-19,2\n2026-11-20,3\n`, { status: 200 });
     }
-    if (u.includes("api.nasdaq.com")) {
-      return new Response(
-        JSON.stringify({ data: { symbol: "COMP", primaryData: { lastSalePrice: "4", percentageChange: "1%" } } }),
-        { status: 200 },
-      );
-    }
     const metal = u.split("/price/")[1];
     return new Response(
       JSON.stringify({ symbol: metal, price: 5, currency: "USD", updatedAt: "2026-11-21T07:21:37Z" }),
@@ -311,7 +241,7 @@ describe("fetchMarkets", () => {
     );
   };
 
-  it("берёт всё табло, когда все три службы отвечают", async () => {
+  it("берёт всё табло, когда обе службы отвечают", async () => {
     const { quotes, asked } = await fetchMarkets(MARKET_INSTRUMENTS, { gapMs: 0, fetchImpl: async (u) => answer(u as string) });
     expect(quotes).toHaveLength(9);
     expect(asked).toHaveLength(9);
@@ -319,19 +249,19 @@ describe("fetchMarkets", () => {
 
   it("отказ одной службы по частоте не лишает табло чужих карточек", async () => {
     // Главное решение: счёт отказов — по источнику, а не на всё табло. Один
-    // счёт означал бы, что три 429 от FRED гасят металлы и Nasdaq, за которыми
-    // стоят совсем другие службы.
+    // счёт означал бы, что три 429 от FRED гасят металлы, за которыми стоит
+    // совсем другая служба.
     const { quotes } = await fetchMarkets(MARKET_INSTRUMENTS, {
       gapMs: 0,
       fetchImpl: async (u) => (String(u).includes("fredgraph.csv") ? throttled() : answer(u as string)),
     });
-    expect(quotes.map((q) => q.symbol).sort()).toEqual(["IXIC", "XAG", "XAU", "XPD", "XPT"]);
+    expect(quotes.map((q) => q.symbol).sort()).toEqual(["XAG", "XAU", "XPD", "XPT"]);
   });
 
   it("прекращает обход источника после трёх отказов по частоте подряд", async () => {
     const seen: string[] = [];
     const fredOnly = [...MARKET_INSTRUMENTS].filter((i) => i.source === "fred");
-    expect(fredOnly).toHaveLength(4);
+    expect(fredOnly).toHaveLength(5);
     const { quotes, asked } = await fetchMarkets(fredOnly, {
       gapMs: 0,
       fetchImpl: async (u) => {
@@ -340,7 +270,7 @@ describe("fetchMarkets", () => {
       },
     });
     expect(quotes).toEqual([]);
-    expect(asked).toEqual(["DJI", "GSPC", "WTI"]);
+    expect(asked).toEqual(["DJI", "IXIC", "GSPC"]);
     expect(seen).toHaveLength(3);
   });
 
@@ -360,9 +290,8 @@ describe("fetchMarkets", () => {
   it("сообщает, о чём спросил: отказ по частоте — тоже спрос", async () => {
     const { quotes, asked } = await fetchMarkets(MARKET_INSTRUMENTS, { gapMs: 0, fetchImpl: async () => throttled() });
     expect(quotes).toEqual([]);
-    // По три спроса на каждую службу: дальше — заведомые отказы. У Nasdaq
-    // карточка одна, поэтому до трёх ей дойти нечем.
-    expect(asked).toEqual(["DJI", "IXIC", "GSPC", "WTI", "XAU", "XAG", "XPT"]);
+    // По три спроса на каждую службу: дальше — заведомые отказы.
+    expect(asked).toEqual(["DJI", "IXIC", "GSPC", "XAU", "XAG", "XPT"]);
   });
 
   it("отказ не по частоте обход не прекращает — он про инструмент, а не про бюджет", async () => {
