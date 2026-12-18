@@ -666,7 +666,8 @@
         "products": "产品护照",
         "ads": "横幅广告",
         "domainClaims": "域名认领",
-        "mediaClaims": "媒体权利"
+        "mediaClaims": "媒体权利",
+        "support": "客服"
       },
       "unread": "未读: {count}",
       "spam": {
@@ -833,7 +834,8 @@
         "rightsEvidence": "有可核查的权利依据",
         "materialMatchesClaim": "被主张的文件与争议对象一致",
         "uploaderAnswered": "上传者已回复",
-        "noAbuseSigns": "无表单被滥用的迹象"
+        "noAbuseSigns": "无表单被滥用的迹象",
+        "answeredOnPoint": "已针对问题进行回答"
       },
       "checklist": {
         "title": "检查",
@@ -895,6 +897,7 @@
         "title": "决定",
         "summary": "尚未决定",
         "summaryReviewed": "已检查，等待第二人审核",
+        "summaryReviewedSingle": "已检查 — 可关闭",
         "summaryDecided": "{decision}",
         "summaryClosed": "未作出决定即关闭",
         "review": "我已检查此案件",
@@ -958,6 +961,10 @@
         "mediaClaim": {
           "approve": "支持该主张 — 文件保持隐藏",
           "reject": "驳回该主张 — 恢复文件"
+        },
+        "support": {
+          "approve": "标记为已解决",
+          "reject": "关闭为未解决"
         }
       },
       "reports": {
@@ -1107,6 +1114,16 @@
           "AD_AUDIO": "横幅配音",
           "COURSE_VIDEO": "课程课时视频"
         }
+      },
+      "support": {
+        "title": "支持请求",
+        "topic": "主题",
+        "company": "关于该业务",
+        "locale": "账户语言",
+        "body": "用户所写内容",
+        "sent": "已发送",
+        "hint": "用户会在上方的对话中查看你的回复；关闭该请求时，还会按其账户语言向其发送一条通知",
+        "singleSignOff": "一个支持请求只需一个签名：关闭它不会公开任何内容"
       }
     },
     "bell": {
@@ -1184,7 +1201,8 @@
           "reviewer": "审核员",
           "senior": "高级审核员",
           "kybOfficer": "KYB 专员",
-          "hint": "职位只用于预填矩阵——之后请手动勾选。"
+          "hint": "职位只用于预填矩阵——之后请手动勾选。",
+          "support": "客服"
         },
         "save": "保存访问权限",
         "saved": "已保存访问权限.",
@@ -4819,6 +4837,18 @@
     "referral": {
       "subject": "你的推荐带来了购买",
       "text": "你的链接带来了一个购买：{company} 的 {product}。\n\n承诺给你的：{amount}。大约在 {date} 左右，当卖家的退货期结束时，它将变为可领取。\n\n现在还不会向你支付任何款项：平台暂时没有钱包。你所有的推荐都在你的个人中心。"
+    },
+    "support": {
+      "resolved": {
+        "subject": "您的客服请求已解决",
+        "body": "我们已将您的客服请求标记为已解决并关闭。完整对话仍保留在您的控制台中",
+        "bodyWithReason": "我们已将您的客服请求标记为已解决并关闭。{reason}"
+      },
+      "closed": {
+        "subject": "您的客服请求已关闭",
+        "body": "我们已关闭您的客服请求。完整对话仍保留在您的控制台中",
+        "bodyWithReason": "我们已关闭您的客服请求。{reason}"
+      }
     }
   },
   "captcha": {
@@ -12361,6 +12391,47 @@
       "timeout": "服务响应超时——请重试，或直接插入识别结果",
       "unreadable": "AI 编辑效果不理想——请直接插入识别结果或重新录制",
       "failed": "出现问题——请重试"
+    }
+  },
+  "support": {
+    "topic": {
+      "PAYMENT": "支付",
+      "CASHBACK": "返现",
+      "ORDER": "订单",
+      "ACCOUNT": "账户",
+      "KYB": "企业认证（KYB）",
+      "OTHER": "其他问题"
+    }
+  },
+  "cabinetSupport": {
+    "title": "客服支持",
+    "subtitle": "给我们写消息：我们会在该对话中回复，并通过通知提醒你",
+    "newTitle": "新请求",
+    "topicLabel": "主题",
+    "companyLabel": "涉及的企业（可选）",
+    "bodyLabel": "发生了什么",
+    "bodyPlaceholder": "请用自己的话描述一下。附上订单或护照的链接会更有帮助",
+    "send": "发送请求",
+    "sent": "请求已发送。回复会显示在该对话中",
+    "listTitle": "你的请求",
+    "empty": "你还没有给我们写过消息",
+    "open": "打开会话",
+    "state": {
+      "open": "处理中",
+      "waitingYou": "等待你的回复",
+      "resolved": "已解决",
+      "closed": "已关闭"
+    },
+    "reason": "原因：{reason}",
+    "quota": "今日剩余请求：{left}/{max}",
+    "hint": "客服可以看到你的用户名和你发送的文本。请求创建后，你可以在该对话中附加文件",
+    "error": {
+      "topic_invalid": "请从列表中选择一个主题",
+      "body_too_short": "请简单描述发生了什么——至少 {min} 个字符",
+      "body_too_long": "内容过长：请控制在 {max} 个字符以内",
+      "daily_limit": "今日已发送请求：{max} 下一个可在明天发送",
+      "open_limit": "当前未处理请求：{max} 我们会在接受新请求前先回复这些",
+      "failed": "请求发送失败。请重试"
     }
   }
 }

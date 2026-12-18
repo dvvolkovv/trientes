@@ -11,6 +11,7 @@ import { checklistFor, checklistProgress, noteRequired } from "@/lib/cases/check
 import { approvalBlockers, isSoleSignOff, rejectBlockers } from "@/lib/cases/approval";
 import { countOtherApprovers } from "@/lib/cases/approvers";
 import { applyDecision, isAlreadySettled } from "@/lib/cases/decide";
+import { needsSecondSignature } from "@/lib/cases/approval";
 import { closePatch } from "@/lib/cases/time";
 import { isOpen } from "@/lib/cases/types";
 import { callReadyForApproval } from "@/lib/cases/queue-bell";
@@ -225,6 +226,10 @@ export async function decideCase(input: {
       reviewedById: c.reviewedById,
       meId: admin.userId,
       otherApproversCount,
+      // Обращению в поддержку второй подписи не нужно: оно ничего не публикует,
+      // а требование двух людей означало бы, что смена из одного не закроет ни
+      // одного обращения (слайс GY).
+      singleSignOff: !needsSecondSignature(c.subjectType),
     };
     const blockers = approvalBlockers(gate);
     if (blockers.length > 0) return { ok: false as const, reason: blockers[0] };

@@ -38,6 +38,7 @@ export const SUBJECT_QUEUES: Record<CaseSubjectType, QueueKey[]> = {
   COMPANY_AD: ["ads"],
   DOMAIN_CLAIM: ["domainClaims"],
   MEDIA_CLAIM: ["mediaClaims"],
+  SUPPORT: ["support"],
 };
 
 export const ACCESS_MAP: Requirement[] = [

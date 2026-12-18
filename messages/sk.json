@@ -666,7 +666,8 @@
         "products": "Produktové pasy",
         "ads": "Banerové reklamy",
         "domainClaims": "Nároky na doménu",
-        "mediaClaims": "Mediálne práva"
+        "mediaClaims": "Mediálne práva",
+        "support": "Podpora"
       },
       "unread": "Neprečítané: {count}",
       "spam": {
@@ -833,7 +834,8 @@
         "rightsEvidence": "Existuje overiteľný dôkaz o právach",
         "materialMatchesClaim": "Nárokovaný súbor je tým, ktorý je predmetom sporu",
         "uploaderAnswered": "Osoba, ktorá ho nahrala, odpovedala",
-        "noAbuseSigns": "Žiadne známky zneužívania formulára"
+        "noAbuseSigns": "Žiadne známky zneužívania formulára",
+        "answeredOnPoint": "Odpoveď priamo k otázke"
       },
       "checklist": {
         "title": "Kontroly",
@@ -895,6 +897,7 @@
         "title": "Rozhodnutie",
         "summary": "zatiaľ nerozhodnuté",
         "summaryReviewed": "skontrolované, čaká sa na druhý pár očí",
+        "summaryReviewedSingle": "skontrolované — pripravené na uzavretie",
         "summaryDecided": "{decision}",
         "summaryClosed": "uzavreté bez rozhodnutia",
         "review": "Tento prípad som skontroloval(a)",
@@ -958,6 +961,10 @@
         "mediaClaim": {
           "approve": "Potvrdiť nárok — súbor zostane skrytý",
           "reject": "Zamietnuť nárok — vrátiť súbor späť"
+        },
+        "support": {
+          "approve": "Označiť ako vyriešené",
+          "reject": "Zatvoriť bez vyriešenia"
         }
       },
       "reports": {
@@ -1107,6 +1114,16 @@
           "AD_AUDIO": "Hlasový komentár bannera",
           "COURSE_VIDEO": "Video lekcie kurzu"
         }
+      },
+      "support": {
+        "title": "Žiadosť o podporu",
+        "topic": "Téma",
+        "company": "O firme",
+        "locale": "Jazyk profilu",
+        "body": "Čo používateľ napísal",
+        "sent": "Odoslané",
+        "hint": "Používateľ si číta vaše odpovede v konverzácii vyššie; uzavretie žiadosti mu tiež pošle jedno upozornenie v jazyku jeho profilu",
+        "singleSignOff": "Žiadosť o podporu potrebuje jeden podpis: jej uzavretie nič nezverejní"
       }
     },
     "bell": {
@@ -1184,7 +1201,8 @@
           "reviewer": "Kontrolór",
           "senior": "Senior kontrolór",
           "kybOfficer": "KYB pracovník",
-          "hint": "Pozícia len vyplní maticu — políčka potom zaškrtnite ručne."
+          "hint": "Pozícia len vyplní maticu — políčka potom zaškrtnite ručne.",
+          "support": "Podpora"
         },
         "save": "Uložiť prístup",
         "saved": "Prístup uložený.",
@@ -4819,6 +4837,18 @@
     "referral": {
       "subject": "Vaše odporúčanie viedlo k nákupu",
       "text": "Váš odkaz priniesol nákup: {product} u {company}.\n\nPrisľúbená odmena pre vás: {amount}. Bude pripravená približne {date}, keď sa skončí lehota na vrátenie u predajcu.\n\nZatiaľ sa nič nevypláca: platforma nemá peňaženku. Všetky vaše odporúčania sú vo vašom profile."
+    },
+    "support": {
+      "resolved": {
+        "subject": "Vaša žiadosť na podporu bola vyriešená",
+        "body": "Vašu žiadosť na podporu sme uzavreli ako vyriešenú. Celé vlákno zostáva vo vašom profile.",
+        "bodyWithReason": "Vašu žiadosť na podporu sme uzavreli ako vyriešenú. {reason}"
+      },
+      "closed": {
+        "subject": "Vaša žiadosť na podporu bola uzavretá",
+        "body": "Vašu žiadosť na podporu sme uzavreli. Celé vlákno zostáva vo vašom profile.",
+        "bodyWithReason": "Vašu žiadosť na podporu sme uzavreli. {reason}"
+      }
     }
   },
   "captcha": {
@@ -12361,6 +12391,47 @@
       "timeout": "Služba včas neodpovedala — skúste to znova alebo vložte rozpoznaný text tak, ako je",
       "unreadable": "Úprava pomocou AI sa nepodarila — vložte rozpoznaný text tak, ako je alebo nahrávku uskutočnite znova",
       "failed": "Niečo sa pokazilo — skúste to znova"
+    }
+  },
+  "support": {
+    "topic": {
+      "PAYMENT": "Platba",
+      "CASHBACK": "Cashback",
+      "ORDER": "Objednávka",
+      "ACCOUNT": "Účet",
+      "KYB": "Overenie firmy (KYB)",
+      "OTHER": "Niečo iné"
+    }
+  },
+  "cabinetSupport": {
+    "title": "Podpora",
+    "subtitle": "Napíšte nám: odpovieme v rámci vlákna a odpoveď vám príde ako notifikácia",
+    "newTitle": "Nová žiadosť",
+    "topicLabel": "Téma",
+    "companyLabel": "Ktorej firmy sa týka (po želaní)",
+    "bodyLabel": "Čo sa stalo",
+    "bodyPlaceholder": "Popíšte to vlastnými slovami. Pomôže odkaz na objednávku alebo doklad.",
+    "send": "Odoslať žiadosť",
+    "sent": "Žiadosť odoslaná. Odpoveď sa zobrazí v príslušnom vlákne",
+    "listTitle": "Vaše žiadosti",
+    "empty": "Ešte ste nám nenapísali.",
+    "open": "Otvoriť konverzáciu",
+    "state": {
+      "open": "V riešení",
+      "waitingYou": "Čakáme na vašu odpoveď",
+      "resolved": "Vyriešené",
+      "closed": "Uzavreté"
+    },
+    "reason": "Dôvod: {reason}",
+    "quota": "Zostávajúce žiadosti na dnes: {left} z {max}",
+    "hint": "Podpora vidí vaše používateľské meno a text, ktorý odošlete. Súbory môžete k žiadosti priložiť vo vlákne po jej otvorení",
+    "error": {
+      "topic_invalid": "Vyberte tému zo zoznamu.",
+      "body_too_short": "Napíšte pár slov o tom, čo sa stalo — aspoň {min} znakov.",
+      "body_too_long": "Je to príliš dlhé: nechajte to pod {max} znakmi.",
+      "daily_limit": "Dnes odoslané žiadosti: {max}. Ďalšiu môžete odoslať zajtra.",
+      "open_limit": "Otvorené žiadosti: {max}. Najprv odpovieme na ne, až potom prijmeme novú.",
+      "failed": "Žiadosť sa nepodarilo odoslať. Skúste znova."
     }
   }
 }

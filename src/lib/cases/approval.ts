@@ -1,3 +1,5 @@
+import type { CaseSubjectType } from "@prisma/client";
+
 /**
  * Правило четырёх глаз: проверил один, утвердил другой.
  *
@@ -40,6 +42,23 @@ export function countApprovers(rows: ApproverRow[], reviewedById: string, now: D
   return seen.size;
 }
 
+/**
+ * Типы дел, которым вторая подпись не нужна (слайс GY).
+ *
+ * Правило четырёх глаз охраняет **публикацию и выдачу прав**: одобрение ставит объект
+ * на витрину или отдаёт кому-то карточку. Закрытие обращения в поддержку не публикует
+ * ничего — оно ровно «мы ответили». Требуй двух людей, и смена из одного человека не
+ * закроет ни одного обращения, то есть правило станет запретом на работу.
+ *
+ * Это не молчаливый обход: признак назван, стоит рядом с самим правилом и накрыт
+ * тестом — иначе следующий тип дела проскользнул бы сюда без разбора.
+ */
+export const SINGLE_SIGN_OFF: CaseSubjectType[] = ["SUPPORT"];
+
+export function needsSecondSignature(subjectType: CaseSubjectType): boolean {
+  return !SINGLE_SIGN_OFF.includes(subjectType);
+}
+
 export type ApprovalBlocker =
   | "checks_pending"
   | "documents_resubmit"
@@ -57,6 +76,8 @@ export type ApprovalInput = {
   meId: string;
   /** Сотрудников, способных поставить вторую подпись, кроме проверившего. */
   otherApproversCount: number;
+  /** Тип дела, которому второй подписи не нужно (`SINGLE_SIGN_OFF`). */
+  singleSignOff?: boolean;
 };
 
 export function approvalBlockers(input: ApprovalInput): ApprovalBlocker[] {
@@ -64,8 +85,13 @@ export function approvalBlockers(input: ApprovalInput): ApprovalBlocker[] {
   if (input.requiredPending > 0) out.push("checks_pending");
   if (input.resubmitDocs > 0) out.push("documents_resubmit");
   if (!input.reviewedById) out.push("not_reviewed");
-  // Сам себя утвердить нельзя — но только пока есть кому утвердить вместо тебя.
-  else if (input.reviewedById === input.meId && input.otherApproversCount > 0) {
+  // Сам себя утвердить нельзя — но только пока есть кому утвердить вместо тебя
+  // и пока решение вообще требует двух подписей.
+  else if (
+    !input.singleSignOff &&
+    input.reviewedById === input.meId &&
+    input.otherApproversCount > 0
+  ) {
     out.push("same_person");
   }
   return out;
@@ -75,9 +101,15 @@ export function canApprove(input: ApprovalInput): boolean {
   return approvalBlockers(input).length === 0;
 }
 
-/** Утверждение проходит одним лицом: проверивший и утвердивший — один человек. */
+/**
+ * Утверждение проходит одним лицом: проверивший и утвердивший — один человек, и
+ * второго в системе не было. У дел `SINGLE_SIGN_OFF` отметка не ставится вовсе:
+ * второй сотрудник есть, он просто не требуется, и «второго не было» было бы
+ * неправдой в журнале.
+ */
 export function isSoleSignOff(input: ApprovalInput): boolean {
   return (
+    !input.singleSignOff &&
     !!input.reviewedById &&
     input.reviewedById === input.meId &&
     input.otherApproversCount === 0

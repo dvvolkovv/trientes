@@ -273,6 +273,7 @@ model User {
   cryptoAddresses          CompanyCryptoAddress[]   @relation("CryptoAddressAuthor")
   cryptoOperations         CompanyCryptoOperation[] @relation("CryptoOpAuthor")
   countryProfiles          CountryProfile[]         @relation("CountryProfileEditor")
+  supportTickets           SupportTicket[]
 }
 
 model PushSubscription {
@@ -1424,11 +1425,12 @@ model Company {
   /// реестра `BUSINESS_ACTIVITIES`. Пустой список означает «показываем все модули», а не
   /// «ничего не нужно»: иначе выкладка молча отняла бы кабинет у живых предприятий,
   /// которые видов деятельности не называли никогда (fail-open, приём FV).
-  activities      String[]
+  activities      String[]            @default([])
   /// Поимённые «вкл» и «выкл» модулей владельцем поверх автоматического набора. Готовый
   /// набор модулей тут не храним: новый модуль, дописанный в реестр, не пришёл бы ни одной
   /// живой компании (критерий приёмки 6 ТЗ).
   moduleOverrides Json?
+  supportTickets  SupportTicket[]
 
   @@index([ownerUserId])
   @@index([status, createdAt])
@@ -2290,6 +2292,47 @@ model CompanyDeletionApproval {
 // правды для публикации, дело ведёт работу и в конце проставляет этот статус.
 // ---------------------------------------------------------------------------
 
+/// Тема обращения в поддержку. Список живёт в коде (`src/lib/support/topics.ts`):
+/// ключу нужны слова на тринадцати языках, а строка из базы вышла бы на экран пустой.
+enum SupportTopic {
+  PAYMENT
+  CASHBACK
+  ORDER
+  ACCOUNT
+  KYB
+  OTHER
+}
+
+/// Обращение в поддержку (слайс GY). Переписка идёт ниткой дела (AO) — своей у
+/// обращения нет вовсе; здесь лежит только то, с чем человек пришёл.
+model SupportTicket {
+  id     String  @id @default(cuid())
+  /// Автор. `SetNull`: удалённая учётная запись не уносит работу смены.
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  topic SupportTopic
+  body  String       @db.Text
+
+  /// Предприятие, о котором речь. Названо для смены и **не даёт** его команде
+  /// видеть нитку: нитку видит только заявитель (правило AO).
+  companyId String?
+  company   Company? @relation(fields: [companyId], references: [id], onDelete: SetNull)
+
+  /// Язык кабинета автора на момент обращения: отвечать ему нужно на нём.
+  locale String
+
+  /// Исход. Проставляется решением дела; причина видна автору.
+  resolvedAt   DateTime?
+  closedAt     DateTime?
+  closedReason String?
+
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([createdAt])
+}
+
 enum CaseSubjectType {
   COIN_CARD
   COMPANY
@@ -2307,6 +2350,9 @@ enum CaseSubjectType {
   /// Жалоба правообладателя на материал (слайс EK). Объект дела — сама жалоба:
   /// у одного материала бывает несколько жалоб во времени.
   MEDIA_CLAIM
+  /// Обращение в поддержку (слайс GY). Объект дела — само обращение: два вопроса
+  /// одного человека это две разные работы, а не две реплики в одной нитке.
+  SUPPORT
 }
 
 enum CaseStatus {

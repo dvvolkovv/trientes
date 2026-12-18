@@ -666,7 +666,8 @@
         "products": "Passaportes de produtos",
         "ads": "Anúncios de banner",
         "domainClaims": "Reivindicações de domínio",
-        "mediaClaims": "Direitos de mídia"
+        "mediaClaims": "Direitos de mídia",
+        "support": "Suporte"
       },
       "unread": "Não lidos: {count}",
       "spam": {
@@ -833,7 +834,8 @@
         "rightsEvidence": "Há um argumento verificável sobre os direitos",
         "materialMatchesClaim": "O arquivo reivindicado é o que está em disputa",
         "uploaderAnswered": "A pessoa que o enviou respondeu",
-        "noAbuseSigns": "Não há sinais de abuso do formulário"
+        "noAbuseSigns": "Não há sinais de abuso do formulário",
+        "answeredOnPoint": "Respondeu exatamente à pergunta"
       },
       "checklist": {
         "title": "Verificações",
@@ -895,6 +897,7 @@
         "title": "Decisão",
         "summary": "ainda não decidido",
         "summaryReviewed": "verificado, aguardando segunda revisão",
+        "summaryReviewedSingle": "verificado — pronto para encerrar",
         "summaryDecided": "{decision}",
         "summaryClosed": "encerrado sem decisão",
         "review": "Eu verifiquei este caso",
@@ -958,6 +961,10 @@
         "mediaClaim": {
           "approve": "Manter a reivindicação — o arquivo permanece oculto",
           "reject": "Rejeitar a reivindicação — restaurar o arquivo"
+        },
+        "support": {
+          "approve": "Marcar como resolvido",
+          "reject": "Fechar sem resolver"
         }
       },
       "reports": {
@@ -1107,6 +1114,16 @@
           "AD_AUDIO": "Narração do banner",
           "COURSE_VIDEO": "Vídeo de aula do curso"
         }
+      },
+      "support": {
+        "title": "Solicitação de suporte",
+        "topic": "Assunto",
+        "company": "Sobre o negócio",
+        "locale": "Idioma do painel",
+        "body": "O que a pessoa escreveu",
+        "sent": "Enviado",
+        "hint": "A pessoa lê suas respostas no tópico acima; encerrar a solicitação também envia a ela um aviso no idioma do painel",
+        "singleSignOff": "Uma solicitação de suporte precisa de uma assinatura: encerrá-la não publica nada"
       }
     },
     "bell": {
@@ -1184,7 +1201,8 @@
           "reviewer": "Revisor",
           "senior": "Revisor sênior",
           "kybOfficer": "Oficial de KYB",
-          "hint": "Um cargo apenas preenche a matriz — marque as caixas manualmente depois."
+          "hint": "Um cargo apenas preenche a matriz — marque as caixas manualmente depois.",
+          "support": "Suporte"
         },
         "save": "Salvar acesso",
         "saved": "Acesso salvo.",
@@ -4819,6 +4837,18 @@
     "referral": {
       "subject": "Sua recomendação levou a uma compra",
       "text": "Seu link trouxe uma compra: {product} em {company}.\n\nPrometido para você: {amount}. Fica disponível por volta de {date}, quando a janela de devolução do vendedor se encerra.\n\nNada é pago ainda: a plataforma não tem carteira. Todas as suas recomendações estão no seu painel."
+    },
+    "support": {
+      "resolved": {
+        "subject": "Sua solicitação de suporte foi resolvida",
+        "body": "Encerramos sua solicitação de suporte como resolvida. O histórico completo permanece no seu painel.",
+        "bodyWithReason": "Encerramos sua solicitação de suporte como resolvida. {reason}"
+      },
+      "closed": {
+        "subject": "Sua solicitação de suporte foi encerrada",
+        "body": "Encerramos sua solicitação de suporte. O histórico completo permanece no seu painel.",
+        "bodyWithReason": "Encerramos sua solicitação de suporte. {reason}"
+      }
     }
   },
   "captcha": {
@@ -12361,6 +12391,47 @@
       "timeout": "O serviço não respondeu a tempo — tente de novo ou insira o texto reconhecido como está",
       "unreadable": "A edição da IA não saiu direito — insira o texto reconhecido como está ou grave de novo",
       "failed": "Algo deu errado — tente de novo"
+    }
+  },
+  "support": {
+    "topic": {
+      "PAYMENT": "Pagamento",
+      "CASHBACK": "Cashback",
+      "ORDER": "Pedido",
+      "ACCOUNT": "Conta",
+      "KYB": "Verificação de empresa (KYB)",
+      "OTHER": "Outro assunto"
+    }
+  },
+  "cabinetSupport": {
+    "title": "Suporte",
+    "subtitle": "Escreva para nós: respondemos no tópico e a resposta chega como notificação.",
+    "newTitle": "Nova solicitação",
+    "topicLabel": "Assunto",
+    "companyLabel": "Sobre qual empresa (opcional)",
+    "bodyLabel": "O que aconteceu",
+    "bodyPlaceholder": "Descreva com as suas próprias palavras. Um link para o pedido ou para o documento ajuda.",
+    "send": "Enviar solicitação",
+    "sent": "Solicitação enviada. A resposta aparecerá no respectivo tópico.",
+    "listTitle": "Suas solicitações",
+    "empty": "Você ainda não escreveu para nós.",
+    "open": "Abrir conversa",
+    "state": {
+      "open": "Em andamento",
+      "waitingYou": "Aguardando sua resposta",
+      "resolved": "Resolvido",
+      "closed": "Encerrado"
+    },
+    "reason": "Motivo: {reason}",
+    "quota": "Solicitações restantes hoje: {left} de {max}",
+    "hint": "O suporte vê seu nome de usuário e o texto que você enviar. Arquivos podem ser anexados no tópico assim que a solicitação estiver aberta.",
+    "error": {
+      "topic_invalid": "Escolha um assunto da lista.",
+      "body_too_short": "Escreva algumas palavras sobre o que aconteceu — pelo menos {min} caracteres.",
+      "body_too_long": "Isso está muito longo: mantenha abaixo de {max} caracteres.",
+      "daily_limit": "Solicitações enviadas hoje: {max}. A próxima poderá ser enviada amanhã",
+      "open_limit": "Solicitações em aberto: {max}. Vamos responder a elas antes de aceitar uma nova",
+      "failed": "Não foi possível enviar a solicitação. Tente novamente."
     }
   }
 }

@@ -26,7 +26,7 @@ import { loadSubject } from "@/lib/cases/subject";
 import { parseAttachments } from "@/lib/cases/attachments";
 import { TEMPLATE_KEYS, unreadCount } from "@/lib/cases/messages";
 import { checklistFor, checklistProgress } from "@/lib/cases/checklists";
-import { approvalBlockers, isSoleSignOff } from "@/lib/cases/approval";
+import { approvalBlockers, isSoleSignOff, needsSecondSignature } from "@/lib/cases/approval";
 import { syncCaseDocuments } from "@/lib/cases/documents";
 import { pickLocale } from "@/lib/locales";
 import { queueOfSubject } from "@/lib/cases/queues";
@@ -45,6 +45,11 @@ export default async function AdminCasePage({
   const { locale, id } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("admin");
+  // Темы обращений живут в своей области, а не внутри `admin`: их читает и кабинет
+  // человека. Без отдельного переводчика `t("support.topic.…")` искал бы
+  // `admin.support.topic.…` и печатал ключ на экране (болезнь DG, DJ, BF — поймано
+  // живым прогоном GY).
+  const tTopic = await getTranslations("support.topic");
 
   const c = await prisma.complianceCase.findUnique({
     where: { id },
@@ -142,6 +147,22 @@ export default async function AdminCasePage({
     }
   }
 
+  // Обращение в поддержку: слова человека целиком (слайс GY). В разделе «Заявка»
+  // стоит только заголовок — читать обращение по восьмидесяти знакам нельзя.
+  const ticket =
+    c.subjectType === "SUPPORT"
+      ? await prisma.supportTicket.findUnique({
+          where: { id: c.subjectId },
+          select: {
+            topic: true,
+            body: true,
+            locale: true,
+            createdAt: true,
+            company: { select: { displayName: true } },
+          },
+        })
+      : null;
+
   // Жалоба правообладателя: сам материал, довод и где он стоял (слайс EK).
   const mediaClaim =
     c.subjectType === "MEDIA_CLAIM"
@@ -220,6 +241,9 @@ export default async function AdminCasePage({
     reviewedById: c.reviewedById,
     meId: meId ?? "",
     otherApproversCount,
+    // То же правило, что в самом действии: экран без него погасил бы кнопку там,
+    // где действие её принимает (слайс GY).
+    singleSignOff: !needsSecondSignature(c.subjectType),
   };
   const approveBlocks = approvalBlockers(gate);
   const reviewBlocks = [
@@ -382,6 +406,13 @@ export default async function AdminCasePage({
                 approve: t("case.decision.mediaClaim.approve"),
                 reject: t("case.decision.mediaClaim.reject"),
               }
+          : c.subjectType === "SUPPORT"
+            ? {
+                // У обращения нет «одобрения»: оно либо решено, либо закрыто без
+                // решения (слайс GY).
+                approve: t("case.decision.support.approve"),
+                reject: t("case.decision.support.reject"),
+              }
             : { approve: t("case.decision.approve"), reject: t("case.decision.reject") };
 
   let sectionNo = 0;
@@ -512,6 +543,25 @@ export default async function AdminCasePage({
             open
           >
             <CaseAd ad={adView.ad} diff={adView.diff} revision={adView.revision} />
+          </CaseSection>
+        ) : null}
+
+        {ticket ? (
+          <CaseSection
+            n={nextNo()}
+            title={t("case.support.title")}
+            summary={tTopic(ticket.topic)}
+            open
+          >
+            <div className="flex flex-col gap-2 text-[12.5px] leading-snug">
+              <p className="whitespace-pre-wrap break-words">{ticket.body}</p>
+              <p className="text-[11px] text-muted">
+                {t("case.support.locale")}: <span className="num">{ticket.locale}</span>
+                {ticket.company ? ` · ${t("case.support.company")}: ${ticket.company.displayName}` : ""}
+              </p>
+              <p className="text-[11px] leading-snug text-muted">{t("case.support.hint")}</p>
+              <p className="text-[11px] leading-snug text-muted">{t("case.support.singleSignOff")}</p>
+            </div>
           </CaseSection>
         ) : null}
 
@@ -744,7 +794,12 @@ export default async function AdminCasePage({
                   // «ждём вторую подпись» было бы неправдой.
                   t("case.decision.summaryClosed")
                 : c.reviewedById
-                  ? t("case.decision.summaryReviewed")
+                  ? // У дела, которому второй подписи не нужно (обращение в
+                    // поддержку, GY), «ждём второй пары глаз» — подпись-ложь
+                    // (правило AI): закрывать его вправе тот же человек.
+                    needsSecondSignature(c.subjectType)
+                    ? t("case.decision.summaryReviewed")
+                    : t("case.decision.summaryReviewedSingle")
                   : t("case.decision.summary")
           }
           open={isOpen(c.status)}

@@ -666,7 +666,8 @@
         "products": "Passeports produits",
         "ads": "Bannières publicitaires",
         "domainClaims": "Revandications de domaine",
-        "mediaClaims": "Droits des médias"
+        "mediaClaims": "Droits des médias",
+        "support": "Support"
       },
       "unread": "Non lus : {count}",
       "spam": {
@@ -833,7 +834,8 @@
         "rightsEvidence": "Il existe un argument vérifiable concernant les droits",
         "materialMatchesClaim": "Le fichier revendiqué est bien celui en litige",
         "uploaderAnswered": "La personne qui l'a téléversé a répondu",
-        "noAbuseSigns": "Aucun signe d'abus du formulaire"
+        "noAbuseSigns": "Aucun signe d'abus du formulaire",
+        "answeredOnPoint": "Répondu précisément à la question"
       },
       "checklist": {
         "title": "Vérifications",
@@ -895,6 +897,7 @@
         "title": "Décision",
         "summary": "pas encore décidé",
         "summaryReviewed": "vérifié, en attente d’un second regard",
+        "summaryReviewedSingle": "vérifié — prêt à clôturer",
         "summaryDecided": "{decision}",
         "summaryClosed": "fermé sans décision",
         "review": "J’ai vérifié ce dossier",
@@ -958,6 +961,10 @@
         "mediaClaim": {
           "approve": "Confirmer la réclamation — le fichier reste masqué",
           "reject": "Rejeter la réclamation — remettre le fichier"
+        },
+        "support": {
+          "approve": "Marquer comme résolue",
+          "reject": "Fermer sans résoudre"
         }
       },
       "reports": {
@@ -1107,6 +1114,16 @@
           "AD_AUDIO": "Voix off de bannière",
           "COURSE_VIDEO": "Vidéo de leçon du cours"
         }
+      },
+      "support": {
+        "title": "Demande d’assistance",
+        "topic": "Sujet",
+        "company": "À propos de l’entreprise",
+        "locale": "Langue du cabinet",
+        "body": "Ce que la personne a écrit",
+        "sent": "Envoyé",
+        "hint": "La personne lit vos réponses dans le fil ci-dessus ; fermer la demande lui envoie aussi une notification dans la langue de son cabinet",
+        "singleSignOff": "Une demande d’assistance nécessite une signature : la fermer ne publie rien"
       }
     },
     "bell": {
@@ -1184,7 +1201,8 @@
           "reviewer": "Examinateur",
           "senior": "Examinateur principal",
           "kybOfficer": "Responsable KYB",
-          "hint": "Un poste ne fait que préremplir la matrice — cochez ensuite les cases manuellement."
+          "hint": "Un poste ne fait que préremplir la matrice — cochez ensuite les cases manuellement.",
+          "support": "Support"
         },
         "save": "Enregistrer les accès",
         "saved": "Accès enregistré.",
@@ -4819,6 +4837,18 @@
     "referral": {
       "subject": "Votre recommandation a mené à un achat",
       "text": "Votre lien a apporté un achat : {product} chez {company}.\n\nPromis pour vous : {amount}. Il sera prêt vers {date}, lorsque le délai de retour du vendeur sera expiré.\n\nRien n’est encore versé : la plateforme n’a pas de portefeuille. Toutes vos recommandations sont dans votre espace"
+    },
+    "support": {
+      "resolved": {
+        "subject": "Votre demande d’assistance est résolue",
+        "body": "Nous avons clôturé votre demande d’assistance en tant que résolue. La conversation complète reste disponible dans votre espace personnel",
+        "bodyWithReason": "Nous avons clôturé votre demande d’assistance en tant que résolue. {reason}"
+      },
+      "closed": {
+        "subject": "Votre demande d’assistance est clôturée",
+        "body": "Nous avons clôturé votre demande d'assistance. L'intégralité de la conversation reste dans votre espace personnel",
+        "bodyWithReason": "Nous avons clôturé votre demande d'assistance. {reason}"
+      }
     }
   },
   "captcha": {
@@ -12361,6 +12391,47 @@
       "timeout": "Le service n’a pas répondu à temps — réessayez ou insérez le texte reconnu tel quel.",
       "unreadable": "La correction par IA n’a pas fonctionné correctement — insérez le texte reconnu tel quel ou réenregistrez.",
       "failed": "Un problème est survenu — réessayez."
+    }
+  },
+  "support": {
+    "topic": {
+      "PAYMENT": "Paiement",
+      "CASHBACK": "Cashback",
+      "ORDER": "Commande",
+      "ACCOUNT": "Compte",
+      "KYB": "Vérification d’entreprise (KYB)",
+      "OTHER": "Autre chose"
+    }
+  },
+  "cabinetSupport": {
+    "title": "Support",
+    "subtitle": "Écrivez-nous : nous répondons dans le fil, et la réponse arrive sous forme de notification",
+    "newTitle": "Nouvelle demande",
+    "topicLabel": "Sujet",
+    "companyLabel": "Pour quelle entreprise (facultatif)",
+    "bodyLabel": "Ce qui s’est passé",
+    "bodyPlaceholder": "Décrivez-le avec vos mots. Un lien vers la commande ou le passeport aide",
+    "send": "Envoyer la demande",
+    "sent": "Demande envoyée. La réponse apparaîtra dans son fil",
+    "listTitle": "Vos demandes",
+    "empty": "Vous ne nous avez pas encore écrit",
+    "open": "Ouvrir le fil",
+    "state": {
+      "open": "En cours",
+      "waitingYou": "En attente de votre réponse",
+      "resolved": "Résolu",
+      "closed": "Fermé"
+    },
+    "reason": "Raison : {reason}",
+    "quota": "Demandes restantes aujourd'hui : {left} sur {max}",
+    "hint": "Le support voit votre nom d’utilisateur et le texte que vous envoyez. Des fichiers peuvent être joints dans le fil une fois la demande ouverte",
+    "error": {
+      "topic_invalid": "Choisissez un sujet dans la liste",
+      "body_too_short": "Écrivez quelques mots sur ce qui s’est passé — au moins {min} caractères",
+      "body_too_long": "C’est trop long : restez en dessous de {max} caractères",
+      "daily_limit": "Demandes envoyées aujourd'hui : {max}. La prochaine pourra être envoyée demain",
+      "open_limit": "Demandes en cours : {max}. Nous y répondrons avant d'en accepter une nouvelle",
+      "failed": "La demande n’a pas pu être envoyée. Réessayez"
     }
   }
 }

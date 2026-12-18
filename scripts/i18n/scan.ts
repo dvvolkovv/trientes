@@ -28,13 +28,24 @@ const APP_LOCALE = path.join(SRC, "app", "[locale]");
 export const MANUAL_NAMESPACES: Record<string, readonly string[]> = {
   "src/components/specialist/zone-field.tsx": ["cabinetSpecialist.zone", "cabinetMini.zone"],
   "src/components/orders/order-steps.tsx": ["serviceOrder.survey", "serviceOrder.act"],
+  // Плашка «свободен / занят» берёт ключ целым путём от корня: состояний четыре, и
+  // область у них одна.
+  "src/components/specialist/duty-pill.tsx": ["specialist.duty"],
 };
 
 const cache = new Map<string, string>();
+/**
+ * Содержимое файла **без комментариев**: пояснение к самому правилу называет
+ * `useTranslations()` словами, и сканер ловил бы сам текст объяснения (та же ловушка,
+ * что у границ опроса GA и списка монет GO).
+ */
 function read(file: string): string {
   let v = cache.get(file);
   if (v === undefined) {
-    v = fs.readFileSync(file, "utf8");
+    v = fs
+      .readFileSync(file, "utf8")
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .replace(/\/\/.*$/gm, "");
     cache.set(file, v);
   }
   return v;
@@ -68,12 +79,19 @@ function literalNamespaces(file: string): string[] {
   return out;
 }
 
-/** Вызовы, чьё имя области не литерал, — их разбирает `MANUAL_NAMESPACES`. */
+/**
+ * Вызовы, чьё имя области не литерал, — их разбирает `MANUAL_NAMESPACES`.
+ *
+ * Корневой вызов `useTranslations()` считается таким же: он берёт ключ целым путём
+ * (`t("support.topic.PAYMENT")`), и сканеру взять из него область неоткуда. Прежде он
+ * пропускался молча — то есть строка такого компонента выходила бы на урезанном
+ * словаре маршрута (слайс GP) как `MISSING_MESSAGE`, и видно это было бы только
+ * глазом на живой странице.
+ */
 export function dynamicCallSites(file: string): number {
   let n = 0;
   for (const m of read(file).matchAll(/useTranslations\(([^)]*)\)/g)) {
     const arg = m[1].trim();
-    if (arg === "") continue;
     if (/^["'`][^"'`]*["'`]$/.test(arg)) continue;
     n++;
   }

@@ -11,6 +11,7 @@ import { approveKyb, rejectKyb } from "@/app/actions/kyb";
 import { clearPointReview, suspendPoint } from "@/app/actions/point-supervision";
 import { approveDomainClaim, rejectDomainClaim } from "@/app/actions/domain-claims";
 import { approveMediaClaim, rejectMediaClaimCase } from "@/app/actions/media-claims";
+import { settleSupportTicket } from "@/app/actions/support-decision";
 import {
   approveProductClaim,
   rejectProductClaim,
@@ -134,6 +135,13 @@ export async function applyDecision(input: {
         approve
           ? await approveMediaClaim(subjectId, reason)
           : await rejectMediaClaimCase(subjectId, reason),
+      );
+    case "SUPPORT":
+      // У обращения нет «одобрения»: оно либо решено, либо закрыто без решения.
+      // Слова кнопок свои (`admin.case.decision.support.*`) — «одобрить» тут
+      // читалось бы как решение по заявке (прецедент AQ).
+      return normalize(
+        await settleSupportTicket({ ticketId: subjectId, resolved: approve, reason }),
       );
     case "PRODUCT_REPORT":
       // «Одобрено» значит «жалоба подтверждена»: паспорт уходит из каталога.

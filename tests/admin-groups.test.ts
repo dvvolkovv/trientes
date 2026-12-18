@@ -40,7 +40,9 @@ describe("группы админки", () => {
     }
   });
 
-  it("у каждой группы есть подпись во всех языках и знак из набора", async () => {
+  // Свой срок: тест импортирует тринадцать словарей по мегабайту, и под нагрузкой
+  // полного прогона пяти секунд не хватает (прецедент `tests/json-ld.test.ts` в CW).
+  it("у каждой группы есть подпись во всех языках и знак из набора", { timeout: 60_000 }, async () => {
     for (const locale of SUPPORTED_LOCALES) {
       const dict = (await import(`../messages/${locale}.json`)).default;
       for (const group of ADMIN_GROUPS) {

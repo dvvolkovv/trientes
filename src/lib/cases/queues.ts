@@ -13,7 +13,8 @@ export type QueueKey =
   | "products"
   | "ads"
   | "domainClaims"
-  | "mediaClaims";
+  | "mediaClaims"
+  | "support";
 
 export type QueueDef = {
   key: QueueKey;
@@ -47,6 +48,10 @@ export const QUEUES: QueueDef[] = [
   // Права на медиа — своя плитка (мотив AS): посмотреть спорный кадр и прочесть довод о
   // правах можно поручить человеку, которому незачем видеть KYB-документы и реквизиты.
   { key: "mediaClaims", subjectTypes: ["MEDIA_CLAIM"], icon: "⚖️" },
+  // Обращения в поддержку — своя очередь (слайс GY): тут не решают судьбу объекта, а
+  // отвечают человеку, и работу можно поручить тому, кому незачем видеть
+  // KYB-документы и реквизиты (мотив AS).
+  { key: "support", subjectTypes: ["SUPPORT"], icon: "🛟" },
 ];
 
 export function queueOfSubject(subjectType: CaseSubjectType): QueueDef | null {

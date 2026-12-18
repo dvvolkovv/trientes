@@ -204,6 +204,7 @@ export default async function AdminStaffPage({
       reviewer: t("staff.access.presets.reviewer"),
       senior: t("staff.access.presets.senior"),
       kybOfficer: t("staff.access.presets.kybOfficer"),
+      support: t("staff.access.presets.support"),
     },
     presetsHint: t("staff.access.presets.hint"),
   };

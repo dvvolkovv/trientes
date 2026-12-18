@@ -666,7 +666,8 @@
         "products": "Ürün pasaportları",
         "ads": "Banner reklamları",
         "domainClaims": "Alan adı talepleri",
-        "mediaClaims": "Medya hakları"
+        "mediaClaims": "Medya hakları",
+        "support": "Destek"
       },
       "unread": "Okunmamış: {count}",
       "spam": {
@@ -833,7 +834,8 @@
         "rightsEvidence": "Haklara ilişkin doğrulanabilir bir gerekçe var",
         "materialMatchesClaim": "Talep edilen dosya, ihtilaf konusu olan dosyanın kendisi",
         "uploaderAnswered": "Yükleyen kişi yanıt verdi",
-        "noAbuseSigns": "Formun suistimal edildiğine dair bir belirti yok"
+        "noAbuseSigns": "Formun suistimal edildiğine dair bir belirti yok",
+        "answeredOnPoint": "Sorunun özüne yanıt verdi"
       },
       "checklist": {
         "title": "Kontroller",
@@ -895,6 +897,7 @@
         "title": "Karar",
         "summary": "henüz karar verilmedi",
         "summaryReviewed": "kontrol edildi, ikinci bir göz bekleniyor",
+        "summaryReviewedSingle": "kontrol edildi — kapatmaya hazır",
         "summaryDecided": "{decision}",
         "summaryClosed": "karar verilmeden kapatıldı",
         "review": "Bu dosyayı kontrol ettim",
@@ -958,6 +961,10 @@
         "mediaClaim": {
           "approve": "Talebi onayla — dosya gizli kalır",
           "reject": "Talebi reddet — dosyayı geri getir"
+        },
+        "support": {
+          "approve": "Çözüldü olarak işaretle",
+          "reject": "Çözülmeden kapat"
         }
       },
       "reports": {
@@ -1107,6 +1114,16 @@
           "AD_AUDIO": "Banner seslendirmesi",
           "COURSE_VIDEO": "Kurs ders videosu"
         }
+      },
+      "support": {
+        "title": "Destek talebi",
+        "topic": "Konu",
+        "company": "İşletme hakkında",
+        "locale": "Panel dili",
+        "body": "Kişinin yazdığı metin",
+        "sent": "Gönderildi",
+        "hint": "Kişi, yanıtlarınızı yukarıdaki başlıkta okur; talebi kapatmak ayrıca onlara panel dillerinde bir bildirim gönderir",
+        "singleSignOff": "Bir destek talebi için bir imza gerekir: bunu kapatmak hiçbir şey yayımlamaz"
       }
     },
     "bell": {
@@ -1184,7 +1201,8 @@
           "reviewer": "İnceleyici",
           "senior": "Kıdemli inceleyici",
           "kybOfficer": "KYB görevlisi",
-          "hint": "Bir pozisyon yalnızca matrisi doldurur — sonrasında kutucukları elle işaretleyin."
+          "hint": "Bir pozisyon yalnızca matrisi doldurur — sonrasında kutucukları elle işaretleyin.",
+          "support": "Destek"
         },
         "save": "Erişimi kaydet",
         "saved": "Erişim kaydedildi.",
@@ -4819,6 +4837,18 @@
     "referral": {
       "subject": "Öneriniz bir satın almayla sonuçlandı",
       "text": "Bağlantınız bir satın alma getirdi: {company} üzerinden {product}\n\nSize vaat edilen: {amount}. Satıcının iade süresi dolduğunda, yaklaşık {date} civarında hazır hale gelir\n\nHenüz hiçbir ödeme yapılmadı: platformun cüzdanı yok. Tüm tavsiyeleriniz panelinizde"
+    },
+    "support": {
+      "resolved": {
+        "subject": "Destek talebiniz çözüldü",
+        "body": "Destek talebinizi çözüldü olarak kapattık. Tam konuşma geçmişi panelinizde duruyor",
+        "bodyWithReason": "Destek talebinizi çözüldü olarak kapattık. {reason}"
+      },
+      "closed": {
+        "subject": "Destek talebiniz kapatıldı",
+        "body": "Destek talebinizi kapattık. Tam konuşma geçmişi panelinizde duruyor",
+        "bodyWithReason": "Destek talebinizi kapattık. {reason}"
+      }
     }
   },
   "captcha": {
@@ -12361,6 +12391,47 @@
       "timeout": "Hizmet zamanında yanıt vermedi — yeniden deneyin veya tanınan metni olduğu gibi ekleyin.",
       "unreadable": "Yapay zeka düzenlemesi düzgün olmadı — tanınan metni olduğu gibi ekleyin veya tekrar kaydedin.",
       "failed": "Bir şeyler ters gitti — yeniden deneyin."
+    }
+  },
+  "support": {
+    "topic": {
+      "PAYMENT": "Ödeme",
+      "CASHBACK": "Cashback",
+      "ORDER": "Sipariş",
+      "ACCOUNT": "Hesap",
+      "KYB": "İşletme doğrulaması (KYB)",
+      "OTHER": "Başka bir şey"
+    }
+  },
+  "cabinetSupport": {
+    "title": "Destek",
+    "subtitle": "Bize yazın: yanıtlara sohbet içinde cevap veriyoruz ve yanıt bildirim olarak gelir.",
+    "newTitle": "Yeni talep",
+    "topicLabel": "Konu",
+    "companyLabel": "Hangi işletme hakkında (zorunlu değil)",
+    "bodyLabel": "Ne oldu",
+    "bodyPlaceholder": "Kendi sözlerinizle anlatın. Sipariş veya pasaport bağlantısı yardımcı olur",
+    "send": "Talep gönder",
+    "sent": "Talep gönderildi. Yanıt, ilgili sohbet içinde görünecek.",
+    "listTitle": "Talepleriniz",
+    "empty": "Bize henüz yazmadınız",
+    "open": "İleti dizisini aç",
+    "state": {
+      "open": "Devam ediyor",
+      "waitingYou": "Sizden yanıt bekleniyor",
+      "resolved": "Çözüldü",
+      "closed": "Kapalı"
+    },
+    "reason": "Neden: {reason}",
+    "quota": "Bugün kalan istek: {left} / {max}",
+    "hint": "Destek ekibi kullanıcı adınızı ve gönderdiğiniz metni görür. Talep açıldıktan sonra sohbete dosya ekleyebilirsiniz.",
+    "error": {
+      "topic_invalid": "Listeden bir konu seçin",
+      "body_too_short": "Ne olduğunu birkaç kelimeyle yazın — en az {min} karakter",
+      "body_too_long": "Bu çok uzun: {max} karakterin altında tutun",
+      "daily_limit": "Bugün gönderilen istek: {max}. Sonraki istek yarın gönderilebilir.",
+      "open_limit": "Açık istek sayısı: {max}. Yenisini almadan önce bunlara yanıt vereceğiz.",
+      "failed": "İstek gönderilemedi. Tekrar deneyin"
     }
   }
 }

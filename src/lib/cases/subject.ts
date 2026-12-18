@@ -446,5 +446,35 @@ export async function loadSubject(
         ],
       };
     }
+    // Обращение в поддержку (слайс GY): «объект» — само обращение, и смотреть в нём
+    // нужно тему и слова человека. Публичной стороны у него нет вовсе, поэтому
+    // `href: null`.
+    case "SUPPORT": {
+      const ticket = await prisma.supportTicket.findUnique({
+        where: { id: subjectId },
+        select: {
+          topic: true,
+          body: true,
+          locale: true,
+          createdAt: true,
+          userId: true,
+          user: { select: { username: true } },
+          company: { select: { displayName: true } },
+        },
+      });
+      if (!ticket) return null;
+      return {
+        title: `${ticket.topic}: ${ticket.body.replace(/\s+/g, " ").trim().slice(0, 80)}`,
+        applicantUserId: ticket.userId,
+        href: null,
+        fields: [
+          { label: "topic", value: ticket.topic },
+          { label: "applicant", value: ticket.user?.username ? `@${ticket.user.username}` : "—" },
+          { label: "company", value: text(ticket.company?.displayName) },
+          { label: "locale", value: ticket.locale },
+          { label: "sent", value: day(ticket.createdAt) },
+        ],
+      };
+    }
   }
 }

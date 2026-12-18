@@ -1,17 +1,18 @@
 /**
- * Четыре готовые должности. Это только заполнение матрицы — после нажатия
+ * Готовые должности. Это только заполнение матрицы — после нажатия
  * галочки правятся руками, иначе шаблон становится рамкой, из которой не выйти.
  */
 import type { StaffLevel } from "@/lib/authz/policy";
 import { QUEUES, type QueueKey } from "@/lib/cases/queues";
 
-export type PresetKey = "readOnly" | "reviewer" | "senior" | "kybOfficer";
+export type PresetKey = "readOnly" | "reviewer" | "senior" | "kybOfficer" | "support";
 
 export const STAFF_PRESETS: { key: PresetKey }[] = [
   { key: "readOnly" },
   { key: "reviewer" },
   { key: "senior" },
   { key: "kybOfficer" },
+  { key: "support" },
 ];
 
 export function presetGrants(key: PresetKey): Record<QueueKey, StaffLevel> {
@@ -33,5 +34,10 @@ export function presetGrants(key: PresetKey): Record<QueueKey, StaffLevel> {
       };
     case "kybOfficer":
       return { ...all("VIEW"), kyb: "APPROVE", companies: "APPROVE" };
+    // Поддержка (слайс GY): своя очередь целиком, остальное — только смотреть.
+    // Закрывать обращения она обязана сама, иначе ответ некому завершить, а вторая
+    // подпись обращению не нужна (`SINGLE_SIGN_OFF`).
+    case "support":
+      return { ...all("VIEW"), support: "APPROVE" };
   }
 }

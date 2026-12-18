@@ -125,6 +125,12 @@ export const CHECKLISTS: Record<CaseSubjectType, CheckDef[]> = {
     { key: "ownerAsked", required: true },
     { key: "pointStillListed", required: false },
   ],
+  // Обращение в поддержку: один пункт, и он обязателен. Поначалу он был
+  // необязательным («ответ виден в нитке, галочка ничего не охраняет»), но граница
+  // листов проверок это отвергла, и она права: закрыть обращение, не ответив, — ровно
+  // то, против чего стоит правило AP. «Проблема» с примечанием остаётся законным
+  // ответом («ответить не смогли, причина такая»), то есть пункт не учит врать.
+  SUPPORT: [{ key: "answeredOnPoint", required: true }],
 };
 
 export function checklistFor(subjectType: CaseSubjectType): CheckDef[] {

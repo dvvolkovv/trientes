@@ -96,6 +96,9 @@ export const PERSONAL_SURFACE: Record<string, SurfaceEntry> = {
 
   // Частное объявление и профиль специалиста
   MiniPassport: { included: true },
+  // Обращения в поддержку (слайс GY): человек написал это сам, и переписка по
+  // обращению — его разговор с нами.
+  SupportTicket: { included: true },
   SpecialistProfile: { included: true },
   /** Направления услуг (слайс GF): он завёл их о себе сам — выгружаем целиком. */
   SpecialistService: { included: true },

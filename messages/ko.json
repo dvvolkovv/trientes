@@ -666,7 +666,8 @@
         "products": "제품 패스포트",
         "ads": "배너 광고",
         "domainClaims": "도메인 클레임",
-        "mediaClaims": "미디어 권리"
+        "mediaClaims": "미디어 권리",
+        "support": "지원"
       },
       "unread": "읽지 않음: {count}",
       "spam": {
@@ -833,7 +834,8 @@
         "rightsEvidence": "권리에 대해 검증 가능한 근거가 있음",
         "materialMatchesClaim": "청구된 파일이 문제가 된 파일과 일치함",
         "uploaderAnswered": "업로더가 응답함",
-        "noAbuseSigns": "양식이 남용되고 있다는 징후가 없음"
+        "noAbuseSigns": "양식이 남용되고 있다는 징후가 없음",
+        "answeredOnPoint": "질문의 핵심에 답변함"
       },
       "checklist": {
         "title": "검토",
@@ -895,6 +897,7 @@
         "title": "결정",
         "summary": "아직 결정되지 않음",
         "summaryReviewed": "검토됨, 두 번째 확인 대기 중",
+        "summaryReviewedSingle": "검사 완료 — 종료할 준비 완료",
         "summaryDecided": "{decision}",
         "summaryClosed": "결정 없이 종료",
         "review": "이 케이스를 검토했습니다",
@@ -958,6 +961,10 @@
         "mediaClaim": {
           "approve": "청구 인용 — 파일은 계속 숨겨짐",
           "reject": "청구 기각 — 파일을 되돌림"
+        },
+        "support": {
+          "approve": "해결됨으로 표시",
+          "reject": "해결하지 않고 종료"
         }
       },
       "reports": {
@@ -1107,6 +1114,16 @@
           "AD_AUDIO": "배너 보이스오버",
           "COURSE_VIDEO": "코스 강의 동영상"
         }
+      },
+      "support": {
+        "title": "지원 요청",
+        "topic": "주제",
+        "company": "사업 정보",
+        "locale": "캐비닛 언어",
+        "body": "사용자가 작성한 내용",
+        "sent": "발송됨",
+        "hint": "사용자는 위의 스레드에서 귀하의 답장을 읽습니다; 요청을 종료하면 사용자의 캐비닛 언어로 한 번 알림도 전송됩니다",
+        "singleSignOff": "지원 요청에는 하나의 서명이 필요합니다: 이를 종료해도 아무것도 공개되지 않습니다"
       }
     },
     "bell": {
@@ -1184,7 +1201,8 @@
           "reviewer": "검토자",
           "senior": "선임 검토자",
           "kybOfficer": "KYB 담당자",
-          "hint": "직책은 매트릭스만 채웁니다 — 이후에는 직접 체크박스를 선택하세요"
+          "hint": "직책은 매트릭스만 채웁니다 — 이후에는 직접 체크박스를 선택하세요",
+          "support": "지원"
         },
         "save": "접근 권한 저장",
         "saved": "접근 권한이 저장되었습니다.",
@@ -4819,6 +4837,18 @@
     "referral": {
       "subject": "귀하의 추천으로 구매가 발생했습니다",
       "text": "귀하의 링크를 통해 구매가 발생했습니다: {company}의 {product}\n\n약속된 보상: {amount}. 판매자의 반품 가능 기간이 끝나는 {date} 즈음에 준비됩니다\n\n아직 아무 것도 지급되지 않았습니다. 이 플랫폼에는 지갑이 없습니다. 귀하의 모든 추천 내역은 내 캐비닛에 보관됩니다"
+    },
+    "support": {
+      "resolved": {
+        "subject": "고객님의 지원 요청이 해결되었습니다",
+        "body": "고객님의 지원 요청을 해결된 것으로 처리하여 종료했습니다. 전체 대화 내용은 고객님의 계정에서 계속 확인하실 수 있습니다",
+        "bodyWithReason": "고객님의 지원 요청을 해결된 것으로 처리하여 종료했습니다. {reason}"
+      },
+      "closed": {
+        "subject": "고객님의 지원 요청이 종료되었습니다",
+        "body": "고객님의 지원 요청을 종료했습니다. 전체 대화 내용은 고객님의 계정에서 계속 확인하실 수 있습니다",
+        "bodyWithReason": "고객님의 지원 요청을 종료했습니다. {reason}"
+      }
     }
   },
   "captcha": {
@@ -5622,11 +5652,11 @@
       "heading": "사이즈 차트",
       "label": "라벨 표기",
       "column": {
-        "us": "US",
-        "eu": "EU",
-        "uk": "UK",
-        "jp": "JP",
-        "cn": "CN"
+        "us": "미국",
+        "eu": "유럽",
+        "uk": "영국",
+        "jp": "일본",
+        "cn": "중국"
       },
       "yours": "내 것",
       "measure": "치수",
@@ -7054,11 +7084,11 @@
     "sizeLabel": "라벨 표기",
     "sizeMeasureCm": "치수, cm",
     "sizeColumn": {
-      "us": "US",
-      "eu": "EU",
-      "uk": "UK",
-      "jp": "JP",
-      "cn": "CN"
+      "us": "미국",
+      "eu": "유럽",
+      "uk": "영국",
+      "jp": "일본",
+      "cn": "중국"
     },
     "addSizeRow": "사이즈 추가",
     "removeSizeRow": "이 사이즈 제거",
@@ -12361,6 +12391,47 @@
       "timeout": "서비스 응답이 시간 안에 오지 않았습니다 — 다시 시도하거나 인식된 텍스트를 그대로 삽입하세요.",
       "unreadable": "AI 편집 결과가 올바르지 않습니다 — 인식된 텍스트를 그대로 삽입하거나 다시 녹음하세요.",
       "failed": "문제가 발생했습니다 — 다시 시도하세요."
+    }
+  },
+  "support": {
+    "topic": {
+      "PAYMENT": "결제",
+      "CASHBACK": "캐시백",
+      "ORDER": "주문",
+      "ACCOUNT": "계정",
+      "KYB": "기업 인증 (KYB)",
+      "OTHER": "기타 문의"
+    }
+  },
+  "cabinetSupport": {
+    "title": "지원",
+    "subtitle": "문의 내용을 작성해 주세요: 스레드에서 답변하고, 알림으로도 전송됩니다",
+    "newTitle": "새 요청",
+    "topicLabel": "주제",
+    "companyLabel": "어떤 사업에 대한 것인가요 (선택 사항)",
+    "bodyLabel": "무슨 일이 있었나요",
+    "bodyPlaceholder": "직접 상황을 설명해 주세요. 주문이나 여권 링크를 남기면 도움이 됩니다",
+    "send": "요청 보내기",
+    "sent": "요청이 전송되었습니다. 답변은 해당 스레드에 표시됩니다",
+    "listTitle": "내 요청",
+    "empty": "아직 저희에게 메시지를 보내지 않았어요",
+    "open": "스레드 열기",
+    "state": {
+      "open": "진행 중",
+      "waitingYou": "회원님의 답변 대기 중",
+      "resolved": "해결됨",
+      "closed": "닫힘"
+    },
+    "reason": "사유: {reason}",
+    "quota": "오늘 남은 요청: {max}개 중 {left}개",
+    "hint": "지원팀은 회원님의 사용자 이름과 전송한 텍스트를 볼 수 있습니다. 요청이 열린 후에는 스레드에 파일을 첨부할 수 있습니다",
+    "error": {
+      "topic_invalid": "목록에서 주제를 선택해 주세요",
+      "body_too_short": "무슨 일이 있었는지 몇 마디라도 적어 주세요 — 최소 {min}자 이상이어야 합니다",
+      "body_too_long": "너무 깁니다. {max}자 미만으로 작성해 주세요",
+      "daily_limit": "오늘 보낸 요청: {max}개. 다음 요청은 내일 보낼 수 있습니다.",
+      "open_limit": "열려 있는 요청: {max}개. 새 요청을 받기 전에 이 요청들에 먼저 답변하겠습니다.",
+      "failed": "요청을 전송하지 못했습니다. 다시 시도해 주세요"
     }
   }
 }

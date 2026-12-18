@@ -666,7 +666,8 @@
         "products": "Putovnice proizvoda",
         "ads": "Baner oglasi",
         "domainClaims": "Zahtjevi za domenu",
-        "mediaClaims": "Autorska prava"
+        "mediaClaims": "Autorska prava",
+        "support": "Podrška"
       },
       "unread": "Nepročitano: {count}",
       "spam": {
@@ -833,7 +834,8 @@
         "rightsEvidence": "Postoji provjerljiv dokaz o pravima",
         "materialMatchesClaim": "Prijavljena datoteka je ona koja je predmet spora",
         "uploaderAnswered": "Osoba koja ju je prenijela odgovorila je",
-        "noAbuseSigns": "Nema znakova zlouporabe obrasca"
+        "noAbuseSigns": "Nema znakova zlouporabe obrasca",
+        "answeredOnPoint": "Odgovoreno na samu bit pitanja"
       },
       "checklist": {
         "title": "Provjere",
@@ -895,6 +897,7 @@
         "title": "Odluka",
         "summary": "još nije odlučeno",
         "summaryReviewed": "provjereno, čeka se drugi par očiju",
+        "summaryReviewedSingle": "provjereno — spremno za zatvaranje",
         "summaryDecided": "{decision}",
         "summaryClosed": "zatvoreno bez odluke",
         "review": "Provjerio/la sam ovaj slučaj",
@@ -958,6 +961,10 @@
         "mediaClaim": {
           "approve": "Potvrditi zahtjev — datoteka ostaje skrivena",
           "reject": "Odbiti zahtjev — vratiti datoteku"
+        },
+        "support": {
+          "approve": "Označiti kao riješeno",
+          "reject": "Zatvoriti bez rješavanja"
         }
       },
       "reports": {
@@ -1107,6 +1114,16 @@
           "AD_AUDIO": "Govorna pratnja bannera",
           "COURSE_VIDEO": "Video lekcije tečaja"
         }
+      },
+      "support": {
+        "title": "Zahtjev za podršku",
+        "topic": "Tema",
+        "company": "O poduzeću",
+        "locale": "Jezik profila",
+        "body": "Što je osoba napisala",
+        "sent": "Poslano",
+        "hint": "Osoba čita vaše odgovore u niti iznad; zatvaranje zahtjeva također joj šalje jednu obavijest na jeziku njezina profila",
+        "singleSignOff": "Zahtjev za podršku zahtijeva jedan potpis: njegovo zatvaranje ništa ne objavljuje"
       }
     },
     "bell": {
@@ -1184,7 +1201,8 @@
           "reviewer": "Pregledavatelj",
           "senior": "Senior pregledavatelj",
           "kybOfficer": "KYB službenik",
-          "hint": "Pozicija samo popunjava matricu — kućice zatim označite ručno"
+          "hint": "Pozicija samo popunjava matricu — kućice zatim označite ručno",
+          "support": "Podrška"
         },
         "save": "Spremiti pristup",
         "saved": "Pristup spremljen.",
@@ -4819,6 +4837,18 @@
     "referral": {
       "subject": "Vaša preporuka je dovela do kupnje",
       "text": "Vaša je poveznica dovela do kupnje: {product} na {company}.\n\nObećano vama: {amount}. Bit će spremno oko {date}, kada istekne rok za povrat kod prodavatelja.\n\nJoš ništa nije isplaćeno: platforma nema novčanik. Sve vaše preporuke nalaze se u vašem profilu."
+    },
+    "support": {
+      "resolved": {
+        "subject": "Vaš zahtjev za podršku je riješen",
+        "body": "Zatvorili smo vaš zahtjev za podršku kao riješen. Cijela prepiska ostaje u vašem profilu.",
+        "bodyWithReason": "Zatvorili smo vaš zahtjev za podršku kao riješen. {reason}"
+      },
+      "closed": {
+        "subject": "Vaš zahtjev za podršku je zatvoren",
+        "body": "Zatvorili smo vaš zahtjev za podršku. Cijela prepiska ostaje u vašem profilu.",
+        "bodyWithReason": "Zatvorili smo vaš zahtjev za podršku. {reason}"
+      }
     }
   },
   "captcha": {
@@ -12361,6 +12391,47 @@
       "timeout": "Usluga nije odgovorila na vrijeme — pokušati ponovo ili unijeti prepoznati tekst takav kakav jest",
       "unreadable": "AI uređivanje nije uspjelo ispravno — unijeti prepoznati tekst takav kakav jest ili ponovo snimiti",
       "failed": "Nešto je pošlo po zlu — pokušati ponovo"
+    }
+  },
+  "support": {
+    "topic": {
+      "PAYMENT": "Plaćanje",
+      "CASHBACK": "Povrat novca",
+      "ORDER": "Narudžba",
+      "ACCOUNT": "Račun",
+      "KYB": "Poslovna verifikacija (KYB)",
+      "OTHER": "Nešto drugo"
+    }
+  },
+  "cabinetSupport": {
+    "title": "Podrška",
+    "subtitle": "Pišite nam: odgovaramo u niti, a odgovor stiže kao obavijest",
+    "newTitle": "Novi zahtjev",
+    "topicLabel": "Tema",
+    "companyLabel": "Za koji posao (po želji)",
+    "bodyLabel": "Što se dogodilo",
+    "bodyPlaceholder": "Opišite vlastitim riječima. Pomaže ako dodate poveznicu na narudžbu ili putovnicu.",
+    "send": "Poslati zahtjev",
+    "sent": "Zahtjev je poslan. Odgovor će se pojaviti u njegovoj niti",
+    "listTitle": "Vaši zahtjevi",
+    "empty": "Još nam se niste javili.",
+    "open": "Otvoriti nit",
+    "state": {
+      "open": "U tijeku",
+      "waitingYou": "Čekamo vaš odgovor",
+      "resolved": "Riješeno",
+      "closed": "Zatvoreno"
+    },
+    "reason": "Razlog: {reason}",
+    "quota": "Preostalih zahtjeva danas: {left} od {max}",
+    "hint": "Podrška vidi vaše korisničko ime i tekst koji pošaljete. Datoteke je moguće priložiti u niti nakon otvaranja zahtjeva",
+    "error": {
+      "topic_invalid": "Odaberite temu s popisa.",
+      "body_too_short": "Napišite nekoliko riječi o tome što se dogodilo — najmanje {min} znakova.",
+      "body_too_long": "To je predugačko: zadržite se ispod {max} znakova.",
+      "daily_limit": "Poslano zahtjeva danas: {max}. Sljedeći se može poslati sutra.",
+      "open_limit": "Otvorenih zahtjeva: {max}. Najprije ćemo odgovoriti na njih prije novog zahtjeva.",
+      "failed": "Zahtjev nije bilo moguće poslati. Pokušajte ponovno"
     }
   }
 }

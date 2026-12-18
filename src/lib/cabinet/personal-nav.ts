@@ -77,6 +77,7 @@ export type CabinetCounter =
   | "alerts"
   | "receipts"
   | "proChats"
+  | "support"
   | "orders"
   | "classes"
   | "passes"
@@ -263,6 +264,18 @@ export const CABINET_TILES: CabinetTileDef[] = [
     icon: "scales",
     labelKey: "cabinet.exchanges.title",
     counter: "exchanges",
+  },
+  // Обращения в поддержку (слайс GY, ТЗ аналитика): дверь к нам. Стоит в «Общении»
+  // обоих контекстов — писать нам вправе и покупатель, и специалист, а предприятие
+  // пишет из того же личного кабинета (своего адресата у команды нет: отвечаем
+  // человеку, а не организации).
+  {
+    key: "support",
+    at: { client: "talk", pro: "work" },
+    path: "support",
+    icon: "lifebuoy",
+    labelKey: "cabinetSupport.title",
+    counter: "support",
   },
   {
     key: "messages",

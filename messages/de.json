@@ -666,7 +666,8 @@
         "products": "Produktpässe",
         "ads": "Banneranzeigen",
         "domainClaims": "Domain-Ansprüche",
-        "mediaClaims": "Medienrechte"
+        "mediaClaims": "Medienrechte",
+        "support": "Support"
       },
       "unread": "Ungelesen: {count}",
       "spam": {
@@ -833,7 +834,8 @@
         "rightsEvidence": "Es gibt ein überprüfbares Argument zu den Rechten",
         "materialMatchesClaim": "Die beanspruchte Datei ist die strittige",
         "uploaderAnswered": "Die hochladende Person hat geantwortet",
-        "noAbuseSigns": "Keine Anzeichen für Missbrauch des Formulars"
+        "noAbuseSigns": "Keine Anzeichen für Missbrauch des Formulars",
+        "answeredOnPoint": "Auf die Frage eingegangen"
       },
       "checklist": {
         "title": "Prüfungen",
@@ -895,6 +897,7 @@
         "title": "Entscheidung",
         "summary": "noch nicht entschieden",
         "summaryReviewed": "geprüft, wartet auf eine zweite Prüfung",
+        "summaryReviewedSingle": "geprüft — bereit zum Schließen",
         "summaryDecided": "{decision}",
         "summaryClosed": "ohne Entscheidung geschlossen",
         "review": "Ich habe diesen Fall geprüft",
@@ -958,6 +961,10 @@
         "mediaClaim": {
           "approve": "Dem Anspruch stattgeben — die Datei bleibt verborgen",
           "reject": "Anspruch abweisen — Datei wiederherstellen"
+        },
+        "support": {
+          "approve": "Als gelöst markieren",
+          "reject": "Ohne Lösung schließen"
         }
       },
       "reports": {
@@ -1107,6 +1114,16 @@
           "AD_AUDIO": "Banner-Voice-over",
           "COURSE_VIDEO": "Video der Kurslektion"
         }
+      },
+      "support": {
+        "title": "Support-Anfrage",
+        "topic": "Thema",
+        "company": "Zum Unternehmen",
+        "locale": "Sprache des Kontos",
+        "body": "Was die Person geschrieben hat",
+        "sent": "Gesendet",
+        "hint": "Die Person liest deine Antworten im obigen Verlauf; das Schließen der Anfrage schickt ihr außerdem eine Benachrichtigung in der Sprache ihres Kontos",
+        "singleSignOff": "Eine Support-Anfrage braucht eine Unterschrift: Ihr Schließen veröffentlicht nichts"
       }
     },
     "bell": {
@@ -1184,7 +1201,8 @@
           "reviewer": "Prüfer",
           "senior": "Leitender Prüfer",
           "kybOfficer": "KYB-Beauftragter",
-          "hint": "Eine Position füllt nur die Matrix aus — die Kästchen danach manuell ankreuzen."
+          "hint": "Eine Position füllt nur die Matrix aus — die Kästchen danach manuell ankreuzen.",
+          "support": "Support"
         },
         "save": "Zugriff speichern",
         "saved": "Zugriff gespeichert.",
@@ -4819,6 +4837,18 @@
     "referral": {
       "subject": "Deine Empfehlung hat zu einem Kauf geführt",
       "text": "Dein Link hat einen Kauf gebracht: {product} bei {company}.\n\nDir zugesagt: {amount}. Es wird etwa um {date} bereit, wenn die Rückgabefrist des Verkäufers endet.\n\nEs wird noch nichts ausgezahlt: Die Plattform hat kein Wallet. Alle deine Empfehlungen findest du in deinem Bereich."
+    },
+    "support": {
+      "resolved": {
+        "subject": "Ihre Support-Anfrage wurde gelöst",
+        "body": "Wir haben Ihre Support-Anfrage als gelöst geschlossen. Der gesamte Verlauf bleibt in Ihrem Benutzerbereich",
+        "bodyWithReason": "Wir haben Ihre Support-Anfrage als gelöst geschlossen. {reason}"
+      },
+      "closed": {
+        "subject": "Ihre Support-Anfrage ist geschlossen",
+        "body": "Wir haben Ihre Support-Anfrage geschlossen. Der gesamte Verlauf bleibt in Ihrem Bereich erhalten",
+        "bodyWithReason": "Wir haben Ihre Support-Anfrage geschlossen. {reason}"
+      }
     }
   },
   "captcha": {
@@ -12361,6 +12391,47 @@
       "timeout": "Der Dienst hat nicht rechtzeitig geantwortet – versuche es erneut oder füge den erkannten Text unverändert ein",
       "unreadable": "Die KI-Bearbeitung ist nicht gelungen – füge den erkannten Text unverändert ein oder nimm erneut auf",
       "failed": "Etwas ist schiefgelaufen – versuche es erneut"
+    }
+  },
+  "support": {
+    "topic": {
+      "PAYMENT": "Zahlung",
+      "CASHBACK": "Cashback",
+      "ORDER": "Bestellung",
+      "ACCOUNT": "Konto",
+      "KYB": "Unternehmensverifizierung (KYB)",
+      "OTHER": "Etwas anderes"
+    }
+  },
+  "cabinetSupport": {
+    "title": "Support",
+    "subtitle": "Schreibe uns: Wir antworten im Thread, und die Antwort kommt als Benachrichtigung",
+    "newTitle": "Neue Anfrage",
+    "topicLabel": "Thema",
+    "companyLabel": "Zu welchem Unternehmen (optional)",
+    "bodyLabel": "Was ist passiert",
+    "bodyPlaceholder": "Beschreiben Sie es mit eigenen Worten. Ein Link zur Bestellung oder zum Ausweis hilft.",
+    "send": "Anfrage senden",
+    "sent": "Anfrage gesendet. Die Antwort erscheint in diesem Thread",
+    "listTitle": "Ihre Anfragen",
+    "empty": "Sie haben uns noch nicht geschrieben.",
+    "open": "Thread öffnen",
+    "state": {
+      "open": "In Bearbeitung",
+      "waitingYou": "Warten auf Ihre Antwort",
+      "resolved": "Gelöst",
+      "closed": "Geschlossen"
+    },
+    "reason": "Grund: {reason}",
+    "quota": "Heute verbleibende Anfragen: {left} von {max}",
+    "hint": "Der Support sieht deinen Benutzernamen und den Text, den du sendest. Dateien können im Thread angehängt werden, sobald die Anfrage geöffnet ist",
+    "error": {
+      "topic_invalid": "Wählen Sie ein Thema aus der Liste.",
+      "body_too_short": "Schreiben Sie ein paar Worte darüber, was passiert ist – mindestens {min} Zeichen.",
+      "body_too_long": "Das ist zu lang: Bitte bleiben Sie unter {max} Zeichen.",
+      "daily_limit": "Heute gesendete Anfragen: {max}. Die nächste kann morgen versendet werden.",
+      "open_limit": "Offene Anfragen: {max}. Wir beantworten diese, bevor wir eine neue annehmen.",
+      "failed": "Die Anfrage konnte nicht gesendet werden. Versuchen Sie es erneut."
     }
   }
 }
