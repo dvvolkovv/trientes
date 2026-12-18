@@ -26,8 +26,12 @@ export function CaseRowCard({
       href={href}
       className="block rounded-[18px] border border-hairline bg-card p-4 transition-colors hover:border-accent/50"
     >
-      <div className="mb-1.5 flex items-start justify-between gap-3">
-        <b className="text-[14px] font-semibold leading-tight">{title}</b>
+      <div className="mb-1.5 flex flex-col gap-1.5 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
+        {/* Заголовок обязан сжиматься: у ячейки flex минимум — `min-content`, и
+            без `min-w-0` длинное название дела растягивало документ (замер на
+            320 px дал 345 px — дефект жил с AN, пока в очереди не оказалось дела
+            с длинным именем). */}
+        <b className="min-w-0 break-words text-[14px] font-semibold leading-tight">{title}</b>
         <span className="flex shrink-0 items-center gap-1.5">
           {unreadLabel ? (
             <span className="rounded-full bg-accent px-2 py-1 text-[10px] font-bold text-accent-foreground">

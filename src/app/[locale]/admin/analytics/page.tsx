@@ -30,7 +30,7 @@ export default async function AdminAnalyticsPage({
   const { w } = await searchParams;
   setRequestLocale(locale);
   // Управление системой, а не работа по заявке: только владелец.
-  if (!(await requireOwner()).ok) redirect(`/${locale}/admin/queues`);
+  if (!(await requireOwner()).ok) redirect(`/${locale}/admin`);
   const t = await getTranslations("admin.analytics");
   const tk = await getTranslations("common");
 

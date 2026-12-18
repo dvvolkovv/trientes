@@ -314,11 +314,12 @@
   },
   "admin": {
     "tabs": {
-      "requests": "Žiadosti",
+      "inbox": "Všetky prípady",
+      "requests": "Žiadosti o mince",
       "coins": "Mince",
       "users": "Používatelia",
       "audit": "Audit",
-      "business": "Biznis",
+      "business": "Spoločnosti",
       "exchanges": "Burzy",
       "fintech": "Fintech",
       "analytics": "Analytika",
@@ -327,6 +328,22 @@
       "staff": "Tím",
       "rubrics": "Rubriky",
       "countryProfiles": "Krajiny"
+    },
+    "groups": {
+      "inbox": "Doručená pošta",
+      "people": "Členovia",
+      "catalog": "Katalóg",
+      "money": "Peniaze a spory",
+      "manage": "Správa"
+    },
+    "inbox": {
+      "title": "Doručená pošta",
+      "subtitle": "Otvorené prípady: {count}",
+      "mine": "Moje",
+      "late": "Po termíne",
+      "allQueues": "Všetky fronty",
+      "empty": "Nič nezodpovedá tomuto filtru",
+      "limit": "Zobrazené prípady: {count} — zúžte filter, aby ste videli zvyšok"
     },
     "status": {
       "PENDING": "Čakajúce",
@@ -651,7 +668,7 @@
         "domainClaims": "Nároky na doménu",
         "mediaClaims": "Mediálne práva"
       },
-      "unread": "{count} neprečítaných",
+      "unread": "Neprečítané: {count}",
       "spam": {
         "mark": "Označiť ako spam",
         "cancel": "Zrušiť",

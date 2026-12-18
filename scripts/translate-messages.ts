@@ -334,6 +334,11 @@ const GLOSSARY: Record<string, string> = {
     // в одиночку читается как литраж товара.
     "checkbox → галочка (never «флажок»); to tick → поставить; sales volume → объём продаж",
     "business / company → предприятие; nearby (places with the item) → где есть рядом",
+    // Слайс GX (группы админки): раздел «Companies» в полосе админки — это
+    // **Предприятия**, а не «Компании»: во всём проекте предприятие зовётся
+    // предприятием (глоссарий выше), и две разные подписи одной вещи — болезнь BQ.
+    // «Coin requests» — заявки, а не «запросы» (правило EF).
+    "admin section Companies → Предприятия; coin requests → заявки на монеты",
     // Слайс CM: «Receipts today» перевелось как «Чеки оформления заказа сегодня».
     "receipt (sales document) → чек (never «квитанция», never «оформление заказа»)",
     "pin (marker on the map) → метка (never «пин», never «булавка»)",

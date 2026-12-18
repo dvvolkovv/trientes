@@ -20,7 +20,7 @@ export default async function AdminUsersPage({
   const { q } = await searchParams;
   setRequestLocale(locale);
   // Управление системой, а не работа по заявке: только владелец.
-  if (!(await requireOwner()).ok) redirect(`/${locale}/admin/queues`);
+  if (!(await requireOwner()).ok) redirect(`/${locale}/admin`);
 
   const admin = await checkAdmin();
   const t = await getTranslations("admin");

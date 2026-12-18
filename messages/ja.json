@@ -314,11 +314,12 @@
   },
   "admin": {
     "tabs": {
-      "requests": "リクエスト",
+      "inbox": "すべての案件",
+      "requests": "コインのリクエスト",
       "coins": "コイン",
       "users": "ユーザー",
       "audit": "監査",
-      "business": "ビジネス",
+      "business": "企業",
       "exchanges": "取引所",
       "fintech": "フィンテック",
       "analytics": "アナリティクス",
@@ -327,6 +328,22 @@
       "staff": "スタッフ",
       "rubrics": "ルーブリック",
       "countryProfiles": "国"
+    },
+    "groups": {
+      "inbox": "受信箱",
+      "people": "メンバー",
+      "catalog": "カタログ",
+      "money": "資金と紛争",
+      "manage": "管理"
+    },
+    "inbox": {
+      "title": "受信箱",
+      "subtitle": "未処理案件: {count}",
+      "mine": "自分の案件",
+      "late": "期限超過",
+      "allQueues": "すべてのキュー",
+      "empty": "このフィルターに一致するものはありません",
+      "limit": "表示中の案件: {count} — 絞り込み条件を狭めると残りが表示されます"
     },
     "status": {
       "PENDING": "審査中",
@@ -651,7 +668,7 @@
         "domainClaims": "ドメイン申請",
         "mediaClaims": "メディア権利"
       },
-      "unread": "{count} 件の未読",
+      "unread": "未読: {count}",
       "spam": {
         "mark": "スパムとしてマーク",
         "cancel": "キャンセル",
@@ -833,7 +850,7 @@
         "set": {
           "OK": "OK",
           "FAIL": "問題",
-          "NA": "N/A"
+          "NA": "該当なし"
         },
         "notePlaceholder": "なぜですか？「問題」または「該当なし」の場合は必須",
         "checkedBy": "{name} が確認",

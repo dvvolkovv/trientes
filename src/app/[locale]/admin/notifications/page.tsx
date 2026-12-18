@@ -36,7 +36,7 @@ export default async function AdminNotificationsPage({
 
   return (
     <div className={ADMIN_COLUMN}>
-      <AdminNav locale={locale} active="queues" />
+      <AdminNav locale={locale} active="notifications" />
       {unread > 0 ? <NotificationsReadMarker /> : null}
       <header className="mb-6 text-center">
         <h1 className="text-[26px] font-bold tracking-[-0.03em]">{t("title")}</h1>

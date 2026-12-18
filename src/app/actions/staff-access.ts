@@ -270,7 +270,7 @@ export async function grantStaffByIdentifier(input: {
     text: `You have been granted compliance access on trientes.org (${parsed.grants
       .map((g) => `${g.queue}: ${g.level.toLowerCase()}`)
       .join(", ")}).`,
-    url: `/${user.preferredLocale}/admin/queues`,
+    url: `/${user.preferredLocale}/admin`,
   }).catch((e) => console.error("[staff-access] notify failed:", e));
 
   revalidatePath("/", "layout");

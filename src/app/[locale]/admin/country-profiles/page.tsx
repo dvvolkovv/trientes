@@ -15,7 +15,7 @@ export const dynamic = "force-dynamic";
 export default async function AdminCountryProfilesPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  if (!(await requireOwner()).ok) redirect(`/${locale}/admin/queues`);
+  if (!(await requireOwner()).ok) redirect(`/${locale}/admin`);
 
   const t = await getTranslations("admin.countryProfiles");
   const tk = await getTranslations("common");

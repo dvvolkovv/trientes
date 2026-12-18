@@ -314,11 +314,12 @@
   },
   "admin": {
     "tabs": {
-      "requests": "Zahtjevi",
+      "inbox": "Svi slučajevi",
+      "requests": "Zahtjevi za kovanice",
       "coins": "Kovanice",
       "users": "Korisnici",
       "audit": "Revizija",
-      "business": "Poslovanje",
+      "business": "Tvrtke",
       "exchanges": "Burze",
       "fintech": "Fintech",
       "analytics": "Analitika",
@@ -327,6 +328,22 @@
       "staff": "Osoblje",
       "rubrics": "Rubrike",
       "countryProfiles": "Profili država"
+    },
+    "groups": {
+      "inbox": "Sandučić",
+      "people": "Članovi",
+      "catalog": "Katalog",
+      "money": "Novac i sporovi",
+      "manage": "Upravljanje"
+    },
+    "inbox": {
+      "title": "Sandučić",
+      "subtitle": "Otvoreni slučajevi: {count}",
+      "mine": "Moji",
+      "late": "Zakasnjeli",
+      "allQueues": "Svi redovi",
+      "empty": "Ništa ne odgovara ovom filtru",
+      "limit": "Prikazani slučajevi: {count} — suzite filter da vidite ostale"
     },
     "status": {
       "PENDING": "Na čekanju",
@@ -651,7 +668,7 @@
         "domainClaims": "Zahtjevi za domenu",
         "mediaClaims": "Autorska prava"
       },
-      "unread": "{count} nepročitanih",
+      "unread": "Nepročitano: {count}",
       "spam": {
         "mark": "Označiti kao spam",
         "cancel": "Odustati",

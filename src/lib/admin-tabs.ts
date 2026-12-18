@@ -8,22 +8,85 @@ import type { QueueKey } from "@/lib/cases/queues";
  * монет незачем видеть «Coins». Прямой переход всё равно проверяется на
  * сервере — скрытая ссылка не защита.
  */
-export type AdminTab = { key: string; path: string; queues?: QueueKey[]; owner?: boolean };
+import type { LineIconName } from "@/lib/ui/line-icons";
+
+/**
+ * Группы разделов (слайс GX, ТЗ аналитика: «22 кнопки в шапке собрать в 5
+ * групп»). Порядок здесь — порядок кнопок на экране.
+ *
+ * Пятая группа — «Деньги и споры» — заведена пустой намеренно: ТЗ кладёт в неё
+ * очередь споров и возвратов и переходы в админки эквайринга и лояльности,
+ * а ни споров, ни возврата денег, ни чужих админок с единым входом в проекте
+ * нет. Место её названо, но пустая группа не рисуется вовсе (правило AA), и
+ * кнопка, за которой нет ни одного экрана, была бы обманкой (BI).
+ */
+export const ADMIN_GROUPS = ["inbox", "people", "catalog", "money", "manage"] as const;
+export type AdminGroup = (typeof ADMIN_GROUPS)[number];
+
+export type AdminTab = {
+  key: string;
+  path: string;
+  /**
+   * Группа обязательна: забытый у нового раздела ключ должен ронять сборку, а
+   * не показывать раздел всем молча (правило BE, приём `CompanyTileDef.module`
+   * в GS).
+   */
+  group: AdminGroup;
+  queues?: QueueKey[];
+  owner?: boolean;
+  /**
+   * Не рисуется в полосе разделов, но группу подсвечивает. Так живёт страница
+   * уведомлений: колокольчик с числом непрочитанного стоит в шапке на любом
+   * экране, и вторая ссылка рядом была бы повтором одного пути (правило CV).
+   */
+  strip?: false;
+  /** Знак группы в верхней полосе берётся у группы, а не у раздела. */
+};
 
 export const ADMIN_TABS: AdminTab[] = [
-  { key: "queues", path: "queues" },
-  { key: "staff", path: "staff", owner: true },
-  { key: "requests", path: "requests", queues: ["coinRequests"] },
-  { key: "coinCards", path: "coin-cards", queues: ["coinCards"] },
-  { key: "business", path: "business", queues: ["companies", "points", "kyb"] },
-  { key: "fintech", path: "fintech", queues: ["fintech"] },
-  { key: "exchanges", path: "exchanges", queues: ["exchanges"] },
-  { key: "coins", path: "coins", owner: true },
+  // Входящие — главный экран: сводный список дел со своими и просроченными.
+  { key: "inbox", path: "inbox", group: "inbox" },
+  { key: "queues", path: "queues", group: "inbox" },
+  { key: "notifications", path: "notifications", group: "inbox", strip: false },
+
+  { key: "business", path: "business", group: "people", queues: ["companies", "points", "kyb"] },
+  { key: "users", path: "users", group: "people", owner: true },
+
+  { key: "coinCards", path: "coin-cards", group: "catalog", queues: ["coinCards"] },
+  { key: "requests", path: "requests", group: "catalog", queues: ["coinRequests"] },
+  { key: "coins", path: "coins", group: "catalog", owner: true },
+  { key: "exchanges", path: "exchanges", group: "catalog", queues: ["exchanges"] },
+  { key: "fintech", path: "fintech", group: "catalog", queues: ["fintech"] },
   // Справочник рубрик (слайс DX): управление системой, а не очередь дел.
-  { key: "rubrics", path: "rubrics", owner: true },
+  { key: "rubrics", path: "rubrics", group: "catalog", owner: true },
   // Страновые профили (слайс EP): тот же разбор — управление системой, не очередь дел.
-  { key: "countryProfiles", path: "country-profiles", owner: true },
-  { key: "users", path: "users", owner: true },
-  { key: "audit", path: "audit", owner: true },
-  { key: "analytics", path: "analytics", owner: true },
+  { key: "countryProfiles", path: "country-profiles", group: "catalog", owner: true },
+
+  { key: "staff", path: "staff", group: "manage", owner: true },
+  { key: "audit", path: "audit", group: "manage", owner: true },
+  { key: "analytics", path: "analytics", group: "manage", owner: true },
+  { key: "appearance", path: "appearance", group: "manage" },
 ];
+
+/** Знак группы — имя из закрытого набора линейных знаков (слайс GU). */
+export const ADMIN_GROUP_ICON: Record<AdminGroup, LineIconName> = {
+  inbox: "inbox",
+  people: "people",
+  catalog: "box",
+  money: "scales",
+  manage: "gear",
+};
+
+export function tabByKey(key: string): AdminTab | null {
+  return ADMIN_TABS.find((t) => t.key === key) ?? null;
+}
+
+/** Группа активного раздела. Неизвестный ключ — «Входящие»: это главный экран. */
+export function groupOfTab(key: string): AdminGroup {
+  return tabByKey(key)?.group ?? "inbox";
+}
+
+/** Разделы группы в порядке реестра, без скрытых из полосы. */
+export function tabsOfGroup(group: AdminGroup): AdminTab[] {
+  return ADMIN_TABS.filter((t) => t.group === group && t.strip !== false);
+}

@@ -314,11 +314,12 @@
   },
   "admin": {
     "tabs": {
-      "requests": "申请",
+      "inbox": "所有案例",
+      "requests": "代币请求",
       "coins": "币种",
       "users": "用户",
       "audit": "审计",
-      "business": "企业",
+      "business": "公司",
       "exchanges": "交易所",
       "fintech": "金融科技",
       "analytics": "分析",
@@ -327,6 +328,22 @@
       "staff": "员工",
       "rubrics": "分类",
       "countryProfiles": "国家"
+    },
+    "groups": {
+      "inbox": "收件箱",
+      "people": "成员",
+      "catalog": "目录",
+      "money": "资金与争议",
+      "manage": "管理"
+    },
+    "inbox": {
+      "title": "收件箱",
+      "subtitle": "未结案件：{count}",
+      "mine": "我的",
+      "late": "逾期",
+      "allQueues": "所有队列",
+      "empty": "没有符合此筛选条件的内容",
+      "limit": "已显示案件：{count} — 请收窄筛选条件以查看其余案件"
     },
     "status": {
       "PENDING": "待审核",
@@ -651,7 +668,7 @@
         "domainClaims": "域名认领",
         "mediaClaims": "媒体权利"
       },
-      "unread": "{count} 条未读",
+      "unread": "未读: {count}",
       "spam": {
         "mark": "标记为垃圾信息",
         "cancel": "取消",
@@ -4581,7 +4598,7 @@
       },
       "reminder": {
         "subject": "提醒：{name} 于 {when}",
-        "body": "{company} · “{name}”\n{when}\n{place}",
+        "body": "{company} ·「{name}」\n{when}\n{place}",
         "link": "直播链接：{url}",
         "linkSoon": "开播链接会在开始前 {min} 分钟出现在你的个人中心。"
       },
@@ -8419,7 +8436,7 @@
     },
     "ruleToProducer": "该护照的生产商",
     "changesHeading": "供应商提出的变更",
-    "changeFromTo": "{from} → {to} {unit}",
+    "changeFromTo": "从 {from} 变为 {to} {unit}",
     "changeDropped": "该行取消",
     "acceptChanges": "接受变更",
     "rejectChangesHint": "不接受？请填写原因取消订单，或在下方的讨论串中沟通。",
@@ -8783,7 +8800,7 @@
     "placeAccepts": "此处接受",
     "paymentOutside": "付款由你与卖家协商安排——Trientes 不处理支付。",
     "moreTitle": "该商家的更多",
-    "eventRange": "{from} — {to}",
+    "eventRange": "自 {from} 至 {to}",
     "companyProfile": "商家资料",
     "documentsTitle": "文件与许可",
     "preview": {

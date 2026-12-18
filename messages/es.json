@@ -314,7 +314,8 @@
   },
   "admin": {
     "tabs": {
-      "requests": "Solicitudes",
+      "inbox": "Todos los casos",
+      "requests": "Solicitudes de monedas",
       "coins": "Monedas",
       "users": "Usuarios",
       "audit": "Auditoría",
@@ -327,6 +328,22 @@
       "staff": "Equipo",
       "rubrics": "Rúbricas",
       "countryProfiles": "Países"
+    },
+    "groups": {
+      "inbox": "Bandeja de entrada",
+      "people": "Miembros",
+      "catalog": "Catálogo",
+      "money": "Dinero y disputas",
+      "manage": "Gestión"
+    },
+    "inbox": {
+      "title": "Bandeja de entrada",
+      "subtitle": "Casos abiertos: {count}",
+      "mine": "Míos",
+      "late": "Atrasados",
+      "allQueues": "Todas las colas",
+      "empty": "Nada coincide con este filtro",
+      "limit": "Casos mostrados: {count} — reduce el filtro para ver el resto"
     },
     "status": {
       "PENDING": "Pendiente",
@@ -651,7 +668,7 @@
         "domainClaims": "Reclamaciones de dominio",
         "mediaClaims": "Derechos de medios"
       },
-      "unread": "{count} sin leer",
+      "unread": "No leídos: {count}",
       "spam": {
         "mark": "Marcar como spam",
         "cancel": "Cancelar",

@@ -374,7 +374,7 @@ export function renderHealthReport(f: HealthFacts): string {
   out.push("", waiting.length ? `Ждут модерации: ${waiting.join(", ")}.` : "Ждут модерации: ничего.");
   // Просрочка — громко и отдельной строкой: срок перед заявителем уже нарушен,
   // и «дела 3» этого не говорит.
-  if (f.queue.overdue) out.push(`Просрочено дел: ${f.queue.overdue} — смотреть в /admin/queues.`);
+  if (f.queue.overdue) out.push(`Просрочено дел: ${f.queue.overdue} — смотреть в /admin/inbox?late=1.`);
   out.push(`Новых людей за сутки: ${f.signups}.`);
   // Лимит памяти процесса против конфига: громко только при расхождении — ровная
   // строка «лимиты в согласии» каждую ночь приучила бы не читать отчёт (AA).

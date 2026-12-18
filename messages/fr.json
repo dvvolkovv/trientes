@@ -314,7 +314,8 @@
   },
   "admin": {
     "tabs": {
-      "requests": "Demandes",
+      "inbox": "Tous les dossiers",
+      "requests": "Demandes de tokens",
       "coins": "Monnaies",
       "users": "Utilisateurs",
       "audit": "Audit",
@@ -327,6 +328,22 @@
       "staff": "Équipe",
       "rubrics": "Rubriques",
       "countryProfiles": "Pays"
+    },
+    "groups": {
+      "inbox": "Boîte de réception",
+      "people": "Membres",
+      "catalog": "Catalogue",
+      "money": "Argent et litiges",
+      "manage": "Gestion"
+    },
+    "inbox": {
+      "title": "Boîte de réception",
+      "subtitle": "Dossiers ouverts : {count}",
+      "mine": "Les miens",
+      "late": "En retard",
+      "allQueues": "Toutes les files",
+      "empty": "Aucun élément ne correspond à ce filtre",
+      "limit": "Dossiers affichés : {count} — affinez le filtre pour voir le reste"
     },
     "status": {
       "PENDING": "En attente",
@@ -651,7 +668,7 @@
         "domainClaims": "Revandications de domaine",
         "mediaClaims": "Droits des médias"
       },
-      "unread": "{count} non lus",
+      "unread": "Non lus : {count}",
       "spam": {
         "mark": "Marquer comme spam",
         "cancel": "Annuler",
@@ -1474,7 +1491,7 @@
   "exchanges": {
     "title": "Plateformes",
     "subtitle": "Principales plateformes par trust score.",
-    "rank": "#",
+    "rank": "N°",
     "name": "Plateforme",
     "trust": "Confiance",
     "country": "Pays",

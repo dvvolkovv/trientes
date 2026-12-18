@@ -34,7 +34,7 @@ export function AcceptStaffInvite({
             }
             setDone(true);
             // Права читаются из базы на каждом запросе, перезаход не нужен.
-            router.push(`/${locale}/admin/queues`);
+            router.push(`/${locale}/admin`);
           })
         }
       >

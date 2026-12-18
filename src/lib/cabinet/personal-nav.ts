@@ -336,7 +336,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
   {
     key: "admin",
     at: { client: "service" },
-    path: "admin/queues",
+    path: "admin",
     icon: "shield",
     labelKey: "cabinet.admin.title",
     hintKey: "cabinet.hub.hint.admin",

@@ -314,7 +314,8 @@
   },
   "admin": {
     "tabs": {
-      "requests": "Anfragen",
+      "inbox": "Alle Fälle",
+      "requests": "Coin-Anfragen",
       "coins": "Coins",
       "users": "Benutzer",
       "audit": "Prüfung",
@@ -327,6 +328,22 @@
       "staff": "Team",
       "rubrics": "Rubriken",
       "countryProfiles": "Länder"
+    },
+    "groups": {
+      "inbox": "Posteingang",
+      "people": "Mitglieder",
+      "catalog": "Katalog",
+      "money": "Geld und Streitfälle",
+      "manage": "Verwaltung"
+    },
+    "inbox": {
+      "title": "Posteingang",
+      "subtitle": "Offene Fälle: {count}",
+      "mine": "Meine",
+      "late": "Überfällig",
+      "allQueues": "Alle Warteschlangen",
+      "empty": "Nichts entspricht diesem Filter",
+      "limit": "Angezeigte Fälle: {count} — Filter eingrenzen, um den Rest zu sehen"
     },
     "status": {
       "PENDING": "Wartend",
@@ -651,7 +668,7 @@
         "domainClaims": "Domain-Ansprüche",
         "mediaClaims": "Medienrechte"
       },
-      "unread": "{count} ungelesen",
+      "unread": "Ungelesen: {count}",
       "spam": {
         "mark": "Als Spam markieren",
         "cancel": "Abbrechen",

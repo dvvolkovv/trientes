@@ -39,7 +39,7 @@ export default async function AdminStaffPage({
   setRequestLocale(locale);
   // Управление системой, а не работа по заявке: только владелец.
   const owner = await requireOwner();
-  if (!owner.ok) redirect(`/${locale}/admin/queues`);
+  if (!owner.ok) redirect(`/${locale}/admin`);
   const viewerId = owner.userId;
   const t = await getTranslations("admin");
 

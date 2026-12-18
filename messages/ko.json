@@ -314,11 +314,12 @@
   },
   "admin": {
     "tabs": {
-      "requests": "요청",
+      "inbox": "전체 케이스",
+      "requests": "코인 요청",
       "coins": "코인",
       "users": "사용자",
       "audit": "감사",
-      "business": "비즈니스",
+      "business": "기업",
       "exchanges": "거래소",
       "fintech": "핀테크",
       "analytics": "애널리틱스",
@@ -327,6 +328,22 @@
       "staff": "직원",
       "rubrics": "분류",
       "countryProfiles": "국가"
+    },
+    "groups": {
+      "inbox": "받은 편지함",
+      "people": "멤버",
+      "catalog": "카탈로그",
+      "money": "자금 및 분쟁",
+      "manage": "관리"
+    },
+    "inbox": {
+      "title": "받은 편지함",
+      "subtitle": "열린 케이스: {count}",
+      "mine": "내 담당",
+      "late": "기한 초과",
+      "allQueues": "모든 대기열",
+      "empty": "이 필터와 일치하는 항목이 없습니다",
+      "limit": "표시된 케이스: {count} — 나머지를 보려면 필터를 더 좁히세요"
     },
     "status": {
       "PENDING": "검토 중",
@@ -651,7 +668,7 @@
         "domainClaims": "도메인 클레임",
         "mediaClaims": "미디어 권리"
       },
-      "unread": "{count}개 미읽음",
+      "unread": "읽지 않음: {count}",
       "spam": {
         "mark": "스팸으로 표시",
         "cancel": "취소",

@@ -15,7 +15,11 @@ export type AdminSectionKey = (typeof ADMIN_SECTIONS)[number]["key"];
  * раздел впервые встречает глаз.
  */
 export const ADMIN_SECTIONS = [
+  { key: "inbox", labelKey: "tabs.inbox" },
   { key: "queues", labelKey: "tabs.queues" },
+  // Страница уведомлений в полосе разделов не рисуется (колокольчик в шапке), но
+  // раздел у неё есть: ему принадлежат цвет и подсветка группы.
+  { key: "notifications", labelKey: "bell.title" },
   { key: "staff", labelKey: "tabs.staff" },
   { key: "requests", labelKey: "tabs.requests" },
   { key: "coinCards", labelKey: "tabs.coinCards" },
@@ -28,6 +32,7 @@ export const ADMIN_SECTIONS = [
   { key: "users", labelKey: "tabs.users" },
   { key: "audit", labelKey: "tabs.audit" },
   { key: "analytics", labelKey: "tabs.analytics" },
+  { key: "appearance", labelKey: "appearance.title" },
   { key: "companies", labelKey: "queues.names.companies" },
   { key: "points", labelKey: "queues.names.points" },
   { key: "kyb", labelKey: "queues.names.kyb" },
@@ -44,4 +49,13 @@ const SECTION_KEYS = new Set<string>(ADMIN_SECTIONS.map((s) => s.key));
 
 export function isAdminSectionKey(value: unknown): value is AdminSectionKey {
   return typeof value === "string" && SECTION_KEYS.has(value);
+}
+
+/**
+ * Путь подписи раздела внутри пространства `admin`. Подпись у раздела одна: в
+ * полосе закладок, в палитре и в заголовке экрана — иначе «Вид разделов» и
+ * «Цвета разделов» разъехались бы двумя именами одной вещи (болезнь BQ).
+ */
+export function adminSectionLabelKey(key: string): string {
+  return ADMIN_SECTIONS.find((s) => s.key === key)?.labelKey ?? `tabs.${key}`;
 }

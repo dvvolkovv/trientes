@@ -389,7 +389,7 @@ export default async function AdminCasePage({
 
   return (
     <div className={ADMIN_COLUMN}>
-      <AdminNav locale={locale} active="queues" />
+      <AdminNav locale={locale} active="inbox" />
       {mine ? <CaseTimer caseId={c.id} /> : null}
 
       <header className="mb-5 text-center">

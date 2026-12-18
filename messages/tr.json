@@ -314,11 +314,12 @@
   },
   "admin": {
     "tabs": {
-      "requests": "İstekler",
+      "inbox": "Tüm vakalar",
+      "requests": "Coin talepleri",
       "coins": "Coinler",
       "users": "Kullanıcılar",
       "audit": "Denetim",
-      "business": "İşletme",
+      "business": "Şirketler",
       "exchanges": "Borsalar",
       "fintech": "Fintek",
       "analytics": "Analitik",
@@ -327,6 +328,22 @@
       "staff": "Personel",
       "rubrics": "Bölümler",
       "countryProfiles": "Ülkeler"
+    },
+    "groups": {
+      "inbox": "Gelen kutusu",
+      "people": "Üyeler",
+      "catalog": "Katalog",
+      "money": "Para ve uyuşmazlıklar",
+      "manage": "Yönetim"
+    },
+    "inbox": {
+      "title": "Gelen kutusu",
+      "subtitle": "Açık vaka: {count}",
+      "mine": "Benimkiler",
+      "late": "Gecikenler",
+      "allQueues": "Tüm kuyruklar",
+      "empty": "Bu filtreyle eşleşen bir şey yok",
+      "limit": "Gösterilen vaka: {count} — kalanını görmek için filtreyi daraltın"
     },
     "status": {
       "PENDING": "Beklemede",
@@ -651,7 +668,7 @@
         "domainClaims": "Alan adı talepleri",
         "mediaClaims": "Medya hakları"
       },
-      "unread": "{count} okunmamış",
+      "unread": "Okunmamış: {count}",
       "spam": {
         "mark": "Spam olarak işaretle",
         "cancel": "İptal",

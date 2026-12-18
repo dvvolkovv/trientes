@@ -314,11 +314,12 @@
   },
   "admin": {
     "tabs": {
-      "requests": "Requests",
+      "inbox": "All cases",
+      "requests": "Coin requests",
       "coins": "Coins",
       "users": "Users",
       "audit": "Audit",
-      "business": "Business",
+      "business": "Companies",
       "exchanges": "Exchanges",
       "fintech": "Fintech",
       "analytics": "Analytics",
@@ -327,6 +328,22 @@
       "staff": "Staff",
       "rubrics": "Rubrics",
       "countryProfiles": "Countries"
+    },
+    "groups": {
+      "inbox": "Inbox",
+      "people": "Members",
+      "catalog": "Catalogue",
+      "money": "Money and disputes",
+      "manage": "Management"
+    },
+    "inbox": {
+      "title": "Inbox",
+      "subtitle": "Open cases: {count}",
+      "mine": "Mine",
+      "late": "Overdue",
+      "allQueues": "All queues",
+      "empty": "Nothing matches this filter",
+      "limit": "Cases shown: {count} — narrow the filter to see the rest"
     },
     "status": {
       "PENDING": "Pending",
@@ -651,7 +668,7 @@
         "domainClaims": "Domain claims",
         "mediaClaims": "Media rights"
       },
-      "unread": "{count} unread",
+      "unread": "Unread: {count}",
       "spam": {
         "mark": "Mark spam",
         "cancel": "Cancel",

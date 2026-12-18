@@ -43,6 +43,9 @@ export const SUBJECT_QUEUES: Record<CaseSubjectType, QueueKey[]> = {
 export const ACCESS_MAP: Requirement[] = [
   { key: "adminRoot", need: "staff", queues: [] },
   { key: "adminQueues", need: "staff", queues: [] },
+  // «Входящие» — главный экран: общая калитка, а содержимое сужено выданными
+  // очередями (`visibleQueues`), как у плиток.
+  { key: "adminInbox", need: "staff", queues: [] },
   { key: "adminNotifications", need: "staff", queues: [] },
   { key: "caseHeartbeat", need: "staff", queues: [] },
   { key: "releaseCase", need: "staff", queues: [] },

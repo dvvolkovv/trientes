@@ -16,7 +16,7 @@ export default async function AdminCoinsPage({
   const { locale } = await params;
   setRequestLocale(locale);
   // Управление системой, а не работа по заявке: только владелец.
-  if (!(await requireOwner()).ok) redirect(`/${locale}/admin/queues`);
+  if (!(await requireOwner()).ok) redirect(`/${locale}/admin`);
   const t = await getTranslations("admin");
   const tk = await getTranslations("common");
 
