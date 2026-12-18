@@ -6,7 +6,8 @@ import { getViewerCompanyById, canManageMembers, canSeeSection } from "@/lib/bus
 import type { TeamPermissions } from "@/lib/company-team/permissions";
 import { CabinetTile, TILE_GRID } from "@/components/cabinet/cabinet-tile";
 import { ADMIN_COLUMN } from "@/lib/admin-ui";
-import { groupByKey, visibleTiles, GROUP_ICONS, type CompanyTileDef } from "@/lib/cabinet/company-nav";
+import { groupByKey, visibleTiles, GROUP_ICONS, tileBlocker, type CompanyTileDef } from "@/lib/cabinet/company-nav";
+import { companyNavGate } from "@/lib/cabinet/nav-gate";
 import { isExpertCompany } from "@/lib/products/attestation";
 import { selfWorkSections } from "@/lib/cabinet/self-work";
 import { NOT_DELETED } from "@/lib/soft-delete";
@@ -36,17 +37,14 @@ export default async function CompanyGroupPage({
   const group = groupByKey(groupParam);
   if (!group) notFound();
   const t = await getTranslations("business");
+  const tModules = await getTranslations("business.modules");
   const { userId, company, role, permissions } = await getViewerCompanyById(id);
   if (!userId) redirect(`/${locale}/login`);
   if (!company) notFound();
 
   const isOwner = canManageMembers(role);
-  const tiles = visibleTiles(group, {
-    permissions,
-    isOwner,
-    isExpert: isExpertCompany(company),
-    selfWork: await selfWorkSections(company.id, userId),
-  });
+  const { gate } = await companyNavGate({ company, permissions, isOwner, userId });
+  const tiles = visibleTiles(group, gate);
   // Группа без ни одной доступной плитки не существует для этого человека: 404, а
   // не пустая страница — пустая читалась бы как «тут ничего нет», а дело в правах.
   if (tiles.length === 0) notFound();
@@ -69,21 +67,34 @@ export default async function CompanyGroupPage({
       </div>
 
       <div className={TILE_GRID}>
-        {tiles.map((tile) => (
-          <CabinetTile
-            key={tile.key}
-            href={`${base}/${tile.path}`}
-            icon={tile.icon}
-            label={t(`tiles.${tile.key}`)}
-            value={counts[tile.key]?.value ?? null}
-            hint={
-              counts[tile.key]?.value
-                ? t(`tileUnit.${tile.key}`, { count: counts[tile.key]!.value })
-                : t("tileEmpty")
-            }
-            badge={counts[tile.key]?.badge ?? null}
-          />
-        ))}
+        {tiles.map((tile) => {
+          // Модуль включён, а зависимость не выполнена — плитка видна и говорит причину,
+          // а не исчезает: исчезнувшая читается как поломка (правило BG, слайс GS).
+          const blocker = tileBlocker(tile, gate);
+          const blockedHint =
+            blocker === "kyb"
+              ? tModules("blockedKyb")
+              : blocker?.startsWith("module:")
+                ? tModules("blockedModule", { module: tModules(`module.${blocker.slice(7)}` as never) })
+                : null;
+          return (
+            <CabinetTile
+              key={tile.key}
+              href={blockedHint ? null : `${base}/${tile.path}`}
+              icon={tile.icon}
+              label={t(`tiles.${tile.key}`)}
+              value={blockedHint ? null : (counts[tile.key]?.value ?? null)}
+              hint={
+                blockedHint
+                  ? blockedHint
+                  : counts[tile.key]?.value
+                    ? t(`tileUnit.${tile.key}`, { count: counts[tile.key]!.value })
+                    : t("tileEmpty")
+              }
+              badge={blockedHint ? null : (counts[tile.key]?.badge ?? null)}
+            />
+          );
+        })}
       </div>
     </main>
   );

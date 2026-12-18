@@ -1,0 +1,155 @@
+"use client";
+
+import { useState, useTransition } from "react";
+import { useTranslations } from "next-intl";
+import {
+  ADMIN_TILE_CHOICE,
+  ADMIN_BUTTON_SECONDARY,
+  adminChoiceLook,
+  saveButtonClass,
+} from "@/lib/admin-ui";
+import {
+  BUSINESS_ACTIVITIES,
+  MODULE_KEYS,
+  moduleBlocker,
+  moduleDef,
+  enabledModules,
+  type BusinessActivity,
+  type ModuleKey,
+} from "@/lib/modules/registry";
+import { setCompanyActivities, setCompanyModule } from "@/app/actions/company-modules";
+
+/**
+ * Выбор видов деятельности и ручное управление модулями (слайс GS).
+ *
+ * Набор модулей здесь считается **той же** чистой функцией, что на сервере
+ * (`enabledModules`): вторая копия правила в браузере разошлась бы с первой (решение BF),
+ * и человек видел бы на экране не то, что запишется.
+ */
+export function ModulesForm({
+  companyId,
+  activities,
+  overrides,
+  unset,
+  kybApproved,
+  tilesPerModule,
+}: {
+  companyId: string;
+  activities: BusinessActivity[];
+  overrides: ModuleKey[];
+  unset: boolean;
+  kybApproved: boolean;
+  tilesPerModule: Record<string, number>;
+}) {
+  const t = useTranslations("business.modules");
+  const tc = useTranslations("common");
+  const [chosen, setChosen] = useState<BusinessActivity[]>(activities);
+  const [modules, setModules] = useState<ModuleKey[]>(overrides);
+  const [saved, setSaved] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [pending, start] = useTransition();
+
+  const dirty = chosen.join(",") !== activities.join(",");
+
+  function toggleActivity(key: BusinessActivity) {
+    setSaved(false);
+    setError(null);
+    setChosen((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]));
+  }
+
+  function save() {
+    start(async () => {
+      const res = await setCompanyActivities(companyId, chosen);
+      if (!res.ok) {
+        setError(t(`error.${res.reason}`));
+        return;
+      }
+      setError(null);
+      setSaved(true);
+      // Пересчитываем показ тем же правилом, что сервер: пустой выбор снова открывает всё.
+      setModules(enabledModules(res.activities, {}));
+    });
+  }
+
+  function switchModule(key: ModuleKey, value: boolean) {
+    setSaved(false);
+    start(async () => {
+      const res = await setCompanyModule(companyId, key, value);
+      if (!res.ok) {
+        setError(t(`error.${res.reason}`));
+        return;
+      }
+      setError(null);
+      setModules((prev) => (value ? [...prev, key] : prev.filter((k) => k !== key)));
+    });
+  }
+
+  return (
+    <div className="space-y-8">
+      {unset ? (
+        <p className="rounded-xl border border-border bg-muted/40 p-4 text-sm">{t("unset")}</p>
+      ) : null}
+
+      <section className="space-y-3">
+        <h2 className="text-lg font-semibold">{t("activitiesTitle")}</h2>
+        <p className="text-sm text-muted-foreground">{t("activitiesHint")}</p>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {BUSINESS_ACTIVITIES.map((key) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => toggleActivity(key)}
+              className={`${ADMIN_TILE_CHOICE} ${adminChoiceLook(null, chosen.includes(key)).className}`}
+            >
+              {t(`activity.${key}`)}
+            </button>
+          ))}
+        </div>
+        <button type="button" onClick={save} disabled={!dirty || pending} className={saveButtonClass(dirty)}>
+          {dirty ? tc("saveChanges") : saved ? t("saved") : tc("allSaved")}
+        </button>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-lg font-semibold">{t("modulesTitle")}</h2>
+        <p className="text-sm text-muted-foreground">{t("modulesHint")}</p>
+        <ul className="space-y-3">
+          {MODULE_KEYS.filter((k) => moduleDef(k).by !== "always").map((key) => {
+            const on = modules.includes(key);
+            const blocker = on ? moduleBlocker(key, modules, { kybApproved }) : null;
+            return (
+              <li key={key} className="rounded-xl border border-border p-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="font-medium">{t(`module.${key}`)}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {t("tilesCount", { count: tilesPerModule[key] ?? 0 })}
+                    </p>
+                    {blocker === "kyb" ? (
+                      <p className="mt-1 text-xs text-amber-600 dark:text-amber-400">{t("blockedKyb")}</p>
+                    ) : null}
+                    {blocker?.startsWith("module:") ? (
+                      <p className="mt-1 text-xs text-amber-600 dark:text-amber-400">
+                        {t("blockedModule", { module: t(`module.${blocker.slice(7)}` as never) })}
+                      </p>
+                    ) : null}
+                  </div>
+                  <button
+                    type="button"
+                    disabled={pending}
+                    onClick={() => switchModule(key, !on)}
+                    className={`${ADMIN_BUTTON_SECONDARY} ${on ? "" : "opacity-70"}`}
+                  >
+                    {on ? t("on") : t("off")}
+                  </button>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      {error ? <p className="text-sm text-destructive">{error}</p> : null}
+    </div>
+  );
+}

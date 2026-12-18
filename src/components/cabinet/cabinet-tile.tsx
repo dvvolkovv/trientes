@@ -19,7 +19,12 @@ export function CabinetTile({
   badge,
   colorHex,
 }: {
-  href: string;
+  /**
+   * Куда ведёт плитка. `null` — не ведёт никуда: модуль включён, а его зависимость не
+   * выполнена (слайс GS). Прятать такую плитку нельзя — исчезнувшая читается как поломка
+   * (правило BG), поэтому она остаётся на месте и говорит причину строкой подсказки.
+   */
+  href: string | null;
   icon: string;
   label: string;
   /** Число на плитке. `null` — числа у этой плитки нет (группа, например). */
@@ -30,6 +35,22 @@ export function CabinetTile({
   badge?: string | null;
   colorHex?: string | null;
 }) {
+  if (href === null) {
+    return (
+      <div
+        style={colorHex ? { borderColor: colorHex } : undefined}
+        className={`${ADMIN_TILE} @container opacity-60`}
+        aria-disabled="true"
+      >
+        <div className="flex h-9 w-9 items-center justify-center rounded-[11px] bg-card-alt text-base">{icon}</div>
+        <div>
+          <div className="mt-1 text-[13px] font-semibold leading-tight">{label}</div>
+          {hint ? <div className="mt-0.5 text-[10.5px] leading-snug text-muted">{hint}</div> : null}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <Link
       href={href}

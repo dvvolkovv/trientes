@@ -2384,7 +2384,51 @@
     },
     "acceptsCrypto": "Wir akzeptieren Zahlungen in Kryptowährung",
     "acquiringCoinsHint": "Die Zahlungsannahme ist angeschlossen, daher kommt die Coin-Liste vom Zahlungsdienst. Sie wählen keine Coins aus: Der Dienst entscheidet, womit ein Käufer tatsächlich zahlen kann, und Ihre Karte zeigt genau das.",
-    "tile": {}
+    "tile": {},
+    "modules": {
+      "title": "Geschäftsaktivitäten und Module",
+      "subtitle": "Wählen Sie aus, was das Unternehmen macht. Das Cockpit zeigt dann nur die Bereiche, die Sie brauchen — ein Yoga-Studio sieht keine Lager, ein Laden keinen Kursplan.",
+      "unset": "Geschäftsaktivitäten sind noch nicht gewählt, daher wird jedes Modul angezeigt. Wählen Sie die Aktivitäten, und das Cockpit behält nur, was Sie brauchen.",
+      "activitiesTitle": "Was das Unternehmen macht",
+      "activitiesHint": "Mehrere auf einmal sind in Ordnung: Ein Café mit Laden bekommt sowohl die Speisekarte als auch das Lager.",
+      "modulesTitle": "Module",
+      "modulesHint": "Aktivitäten schalten diese automatisch ein. Der Inhaber kann jedes Modul manuell ein- oder ausschalten.",
+      "on": "An",
+      "off": "Aus",
+      "auto": "Nach Aktivitäten",
+      "tilesCount": "Kacheln: {count}",
+      "saved": "Gespeichert",
+      "open": "Geschäftsaktivitäten und Module",
+      "blockedKyb": "Öffnet sich, nachdem die Unternehmensprüfung (KYB) genehmigt ist",
+      "blockedModule": "Benötigt ein anderes Modul: {module}",
+      "activity": {
+        "goods": "Handel mit Waren",
+        "services": "Dienstleistungen zur Bestellung",
+        "classes": "Kurse und Schulungen",
+        "food": "Gastronomie",
+        "lodging": "Unterkunft",
+        "manufacturing": "Produktion"
+      },
+      "module": {
+        "core": "Kern",
+        "goods": "Lager und Versorgung",
+        "classes": "Kurse und Karten",
+        "manufacturing": "Produktpässe eines Herstellers",
+        "payments": "Zahlungen annehmen",
+        "till": "Kasse",
+        "cryptoAccounting": "Krypto-Buchhaltung",
+        "accounting": "Buchhaltung und Berichte"
+      },
+      "error": {
+        "activity_invalid": "Eine der gewählten Aktivitäten ist uns unbekannt. Laden Sie die Seite neu und versuchen Sie es erneut.",
+        "module_invalid": "Dieses Modul ist uns unbekannt.",
+        "core_locked": "Der Kern kann nicht ausgeschaltet werden.",
+        "forbidden": "Nur der Inhaber kann Aktivitäten und Module ändern.",
+        "unauth": "Melden Sie sich erneut an.",
+        "not_found": "Unternehmen nicht gefunden."
+      },
+      "offCount": "Sektionen deaktiviert: {count}. Öffnen, um Kasse, Berichte oder Zahlungen zu aktivieren"
+    }
   },
   "cabinet": {
     "kicker": "Bereich · Kabinett",
@@ -7819,7 +7863,9 @@
       "ATTESTATION_DECLINED": "Bestätigung abgelehnt",
       "ATTESTATION_REVOKED": "Bestätigung widerrufen",
       "PRODUCT_IMAGE_GENERATED": "Produktbild mit KI erstellt",
-      "PRODUCT_IMAGE_SAVED": "KI-Bild im Pass gespeichert"
+      "PRODUCT_IMAGE_SAVED": "KI-Bild im Pass gespeichert",
+      "COMPANY_ACTIVITIES_SET": "Geschäftstätigkeiten festgelegt",
+      "COMPANY_MODULE_SET": "Cabinet-Modul gewechselt"
     }
   },
   "cabinetTasks": {

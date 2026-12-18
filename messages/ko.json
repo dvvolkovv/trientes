@@ -2384,7 +2384,51 @@
     },
     "acceptsCrypto": "암호화폐 결제를 받습니다",
     "acquiringCoinsHint": "결제 수납이 연결되어 있어 코인 목록은 결제 서비스에서 가져옵니다. 코인을 직접 선택하지 않습니다: 실제로 구매자가 결제할 수 있는 코인을 서비스가 결정하며, 귀하의 카드에는 그것이 그대로 표시됩니다.",
-    "tile": {}
+    "tile": {},
+    "modules": {
+      "title": "비즈니스 활동 및 모듈",
+      "subtitle": "회사가 무엇을 하는지 선택하세요. 그러면 필요한 섹션만 보관함에 표시됩니다 — 요가 스튜디오는 창고를 보지 않고, 상점은 수업 일정을 보지 않습니다.",
+      "unset": "비즈니스 활동이 아직 선택되지 않아 모든 모듈이 표시됩니다. 활동을 선택하면 필요한 것만 보관함에 남습니다.",
+      "activitiesTitle": "회사가 하는 일",
+      "activitiesHint": "여러 개를 동시에 선택해도 됩니다. 예: 상점을 겸한 카페는 메뉴와 창고를 모두 사용합니다.",
+      "modulesTitle": "모듈",
+      "modulesHint": "활동에 따라 자동으로 켜집니다. 소유자는 어떤 모듈이든 직접 켜거나 끌 수 있습니다.",
+      "on": "켜기",
+      "off": "끄기",
+      "auto": "활동 기준",
+      "tilesCount": "타일: {count}",
+      "saved": "저장됨",
+      "open": "비즈니스 활동 및 모듈",
+      "blockedKyb": "회사 심사(KYB)가 승인된 후 열립니다",
+      "blockedModule": "다른 모듈이 필요합니다: {module}",
+      "activity": {
+        "goods": "상품 거래",
+        "services": "주문형 서비스",
+        "classes": "강의 및 교육",
+        "food": "음식 서비스",
+        "lodging": "숙박",
+        "manufacturing": "제조"
+      },
+      "module": {
+        "core": "코어",
+        "goods": "창고 및 공급",
+        "classes": "강의 및 이용권",
+        "manufacturing": "제조사의 제품 패스포트",
+        "payments": "결제 수납",
+        "till": "금전 등록기",
+        "cryptoAccounting": "암호화폐 회계",
+        "accounting": "회계 및 보고"
+      },
+      "error": {
+        "activity_invalid": "선택한 활동 중 하나를 알 수 없습니다. 페이지를 새로고침한 뒤 다시 시도하세요",
+        "module_invalid": "이 모듈을 알 수 없습니다",
+        "core_locked": "코어는 끌 수 없습니다",
+        "forbidden": "소유자만 활동과 모듈을 변경할 수 있습니다",
+        "unauth": "다시 로그인하세요",
+        "not_found": "회사를 찾을 수 없습니다"
+      },
+      "offCount": "비활성화된 섹션: {count}. 결제대, 보고서 또는 결제를 활성화하려면 엽니다"
+    }
   },
   "cabinet": {
     "kicker": "섹션 · 캐비닛",
@@ -7819,7 +7863,9 @@
       "ATTESTATION_DECLINED": "확인을 거절함",
       "ATTESTATION_REVOKED": "확인 철회됨",
       "PRODUCT_IMAGE_GENERATED": "AI로 생성된 상품 이미지",
-      "PRODUCT_IMAGE_SAVED": "여권에 저장된 AI 이미지"
+      "PRODUCT_IMAGE_SAVED": "여권에 저장된 AI 이미지",
+      "COMPANY_ACTIVITIES_SET": "사업 활동이 설정됨",
+      "COMPANY_MODULE_SET": "Cabinet 모듈이 전환됨"
     }
   },
   "cabinetTasks": {

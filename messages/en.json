@@ -2384,7 +2384,51 @@
     },
     "acceptsCrypto": "We accept payment in cryptocurrency",
     "acquiringCoinsHint": "Payment acceptance is connected, so the coin list comes from the payment service. You do not pick coins: the service decides what a buyer can actually pay with, and your card shows exactly that.",
-    "tile": {}
+    "tile": {},
+    "modules": {
+      "title": "Business activities and modules",
+      "subtitle": "Choose what the company does. The cabinet then shows only the sections you need — a yoga studio will not see warehouses, a shop will not see class schedules.",
+      "unset": "Business activities are not chosen yet, so every module is shown. Pick the activities and the cabinet will keep only what you need.",
+      "activitiesTitle": "What the company does",
+      "activitiesHint": "Several at once is fine: a cafe with a shop gets both the menu and the warehouse.",
+      "modulesTitle": "Modules",
+      "modulesHint": "Activities switch these on by themselves. The owner may turn any module on or off by hand.",
+      "on": "On",
+      "off": "Off",
+      "auto": "By activities",
+      "tilesCount": "Tiles: {count}",
+      "saved": "Saved",
+      "open": "Business activities and modules",
+      "blockedKyb": "Opens after the company check (KYB) is approved",
+      "blockedModule": "Needs another module: {module}",
+      "activity": {
+        "goods": "Trade in goods",
+        "services": "Services to order",
+        "classes": "Classes and training",
+        "food": "Food service",
+        "lodging": "Lodging",
+        "manufacturing": "Manufacturing"
+      },
+      "module": {
+        "core": "Core",
+        "goods": "Warehouses and supply",
+        "classes": "Classes and passes",
+        "manufacturing": "Product passports of a manufacturer",
+        "payments": "Accepting payment",
+        "till": "Till",
+        "cryptoAccounting": "Crypto accounting",
+        "accounting": "Accounting and reports"
+      },
+      "error": {
+        "activity_invalid": "We do not know one of the chosen activities. Reload the page and try again.",
+        "module_invalid": "We do not know this module.",
+        "core_locked": "The core cannot be switched off.",
+        "forbidden": "Only the owner can change activities and modules.",
+        "unauth": "Sign in again.",
+        "not_found": "Company not found."
+      },
+      "offCount": "Sections switched off: {count}. Open to turn on the till, reports or payments."
+    }
   },
   "cabinet": {
     "kicker": "Section · Cabinet",
@@ -7819,7 +7863,9 @@
       "ATTESTATION_DECLINED": "Confirmation declined",
       "ATTESTATION_REVOKED": "Confirmation withdrawn",
       "PRODUCT_IMAGE_GENERATED": "Product picture made with AI",
-      "PRODUCT_IMAGE_SAVED": "AI picture saved to the passport"
+      "PRODUCT_IMAGE_SAVED": "AI picture saved to the passport",
+      "COMPANY_ACTIVITIES_SET": "Business activities set",
+      "COMPANY_MODULE_SET": "Cabinet module switched"
     }
   },
   "cabinetTasks": {

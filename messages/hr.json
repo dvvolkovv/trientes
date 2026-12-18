@@ -2384,7 +2384,51 @@
     },
     "acceptsCrypto": "Prihvaćamo plaćanje kriptovalutom",
     "acquiringCoinsHint": "Prihvat plaćanja je povezan, pa popis kovanica dolazi od usluge plaćanja. Ne birate kovanice: usluga odlučuje čime kupac zapravo može platiti, a vaša kartica prikazuje upravo to.",
-    "tile": {}
+    "tile": {},
+    "modules": {
+      "title": "Poslovne aktivnosti i moduli",
+      "subtitle": "Odabrati čime se tvrtka bavi. Profil će tada prikazivati samo potrebne odjeljke — studio joge neće vidjeti skladišta, trgovina neće vidjeti rasporede satova.",
+      "unset": "Poslovne aktivnosti još nisu odabrane, pa su prikazani svi moduli. Odabrati aktivnosti i profil će zadržati samo ono što je potrebno.",
+      "activitiesTitle": "Čime se tvrtka bavi",
+      "activitiesHint": "Može i nekoliko odjednom: kafić s trgovinom dobiva i jelovnik i skladište.",
+      "modulesTitle": "Moduli",
+      "modulesHint": "Aktivnosti ih uključuju same od sebe. Vlasnik može ručno uključiti ili isključiti bilo koji modul.",
+      "on": "Uključeno",
+      "off": "Isključeno",
+      "auto": "Prema aktivnostima",
+      "tilesCount": "Pločice: {count}",
+      "saved": "Spremljeno",
+      "open": "Poslovne aktivnosti i moduli",
+      "blockedKyb": "Otvara se nakon odobrenja provjere tvrtke (KYB)",
+      "blockedModule": "Potrebno je još jedan modul: {module}",
+      "activity": {
+        "goods": "Trgovina robom",
+        "services": "Usluge na narudžbu",
+        "classes": "Tečajevi i obuke",
+        "food": "Usluge prehrane",
+        "lodging": "Smještaj",
+        "manufacturing": "Proizvodnja"
+      },
+      "module": {
+        "core": "Jezgra",
+        "goods": "Skladišta i opskrba",
+        "classes": "Tečajevi i paketi",
+        "manufacturing": "Proizvodne putovnice proizvođača",
+        "payments": "Prihvat plaćanja",
+        "till": "Blagajna",
+        "cryptoAccounting": "Kripto računovodstvo",
+        "accounting": "Računovodstvo i izvještaji"
+      },
+      "error": {
+        "activity_invalid": "Ne poznajemo jednu od odabranih aktivnosti. Ponovno učitati stranicu i pokušati ponovno.",
+        "module_invalid": "Ne poznajemo ovaj modul.",
+        "core_locked": "Jezgru nije moguće isključiti.",
+        "forbidden": "Samo vlasnik može mijenjati aktivnosti i module.",
+        "unauth": "Ponovno se prijaviti.",
+        "not_found": "Tvrtka nije pronađena."
+      },
+      "offCount": "Isključeni odjeljci: {count}. Otvoriti za uključivanje blagajne, izvješća ili plaćanja"
+    }
   },
   "cabinet": {
     "kicker": "Odjeljak · Profil",
@@ -7819,7 +7863,9 @@
       "ATTESTATION_DECLINED": "Potvrda odbijena",
       "ATTESTATION_REVOKED": "Potvrda povučena",
       "PRODUCT_IMAGE_GENERATED": "Slika proizvoda izrađena pomoću AI",
-      "PRODUCT_IMAGE_SAVED": "AI slika spremljena u putovnicu"
+      "PRODUCT_IMAGE_SAVED": "AI slika spremljena u putovnicu",
+      "COMPANY_ACTIVITIES_SET": "Postavljene poslovne aktivnosti",
+      "COMPANY_MODULE_SET": "Modul profila promijenjen"
     }
   },
   "cabinetTasks": {

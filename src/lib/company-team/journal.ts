@@ -16,6 +16,9 @@ import { prisma } from "@/lib/prisma";
  */
 export const COMPANY_ACTIONS = [
   "PROFILE_SAVED",
+  // Виды деятельности и модули кабинета (слайс GS).
+  "COMPANY_ACTIVITIES_SET",
+  "COMPANY_MODULE_SET",
   "PROFILE_CHANGES_SUBMITTED",
   "POINT_SUBMITTED",
   "POINT_UPDATED",

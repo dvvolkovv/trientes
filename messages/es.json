@@ -2384,7 +2384,51 @@
     },
     "acceptsCrypto": "Aceptamos pagos en criptomonedas",
     "acquiringCoinsHint": "La aceptación de pagos está habilitada, por lo que la lista de monedas proviene del servicio de pagos. No eliges monedas: el servicio decide con qué puede pagar realmente el comprador, y tu tarjeta muestra exactamente eso",
-    "tile": {}
+    "tile": {},
+    "modules": {
+      "title": "Actividades y módulos del negocio",
+      "subtitle": "Elige a qué se dedica la empresa. El panel mostrará solo las secciones que necesitas: un estudio de yoga no verá almacenes, una tienda no verá horarios de clases.",
+      "unset": "Aún no se han elegido las actividades del negocio, así que se muestra cada módulo. Elige las actividades y el panel conservará solo lo que necesites.",
+      "activitiesTitle": "A qué se dedica la empresa",
+      "activitiesHint": "Varias a la vez está bien: una cafetería con tienda obtiene tanto el menú como el almacén.",
+      "modulesTitle": "Módulos",
+      "modulesHint": "Las actividades los activan automáticamente. El propietario puede activar o desactivar cualquier módulo manualmente.",
+      "on": "Activado",
+      "off": "Desactivado",
+      "auto": "Por actividades",
+      "tilesCount": "Bloques: {count}",
+      "saved": "Guardado",
+      "open": "Actividades y módulos del negocio",
+      "blockedKyb": "Se abre cuando se apruebe la verificación de la empresa (KYB)",
+      "blockedModule": "Necesita otro módulo: {module}",
+      "activity": {
+        "goods": "Comercio de bienes",
+        "services": "Servicios por encargo",
+        "classes": "Clases y formación",
+        "food": "Servicio de comida",
+        "lodging": "Alojamiento",
+        "manufacturing": "Fabricación"
+      },
+      "module": {
+        "core": "Núcleo",
+        "goods": "Almacenes y suministro",
+        "classes": "Clases y abonos",
+        "manufacturing": "Pasaportes de producto de un fabricante",
+        "payments": "Aceptación de pagos",
+        "till": "Caja",
+        "cryptoAccounting": "Contabilidad cripto",
+        "accounting": "Contabilidad e informes"
+      },
+      "error": {
+        "activity_invalid": "No reconocemos una de las actividades elegidas. Recarga la página e inténtalo de nuevo.",
+        "module_invalid": "No reconocemos este módulo.",
+        "core_locked": "El núcleo no se puede desactivar.",
+        "forbidden": "Solo el propietario puede cambiar actividades y módulos.",
+        "unauth": "Inicia sesión de nuevo.",
+        "not_found": "Empresa no encontrada."
+      },
+      "offCount": "Secciones desactivadas: {count}. Abre para activar la caja, los informes o los pagos"
+    }
   },
   "cabinet": {
     "kicker": "Sección · Panel",
@@ -7819,7 +7863,9 @@
       "ATTESTATION_DECLINED": "Confirmación rechazada",
       "ATTESTATION_REVOKED": "Confirmación retirada",
       "PRODUCT_IMAGE_GENERATED": "Imagen de producto creada con IA",
-      "PRODUCT_IMAGE_SAVED": "Imagen de IA guardada en el pasaporte"
+      "PRODUCT_IMAGE_SAVED": "Imagen de IA guardada en el pasaporte",
+      "COMPANY_ACTIVITIES_SET": "Actividades comerciales establecidas",
+      "COMPANY_MODULE_SET": "Módulo de gabinete cambiado"
     }
   },
   "cabinetTasks": {

@@ -11,6 +11,7 @@
  * он сначала выбирает, про что сейчас думает.
  */
 import { can, type TeamPermissions, type TeamSection } from "@/lib/company-team/permissions";
+import { moduleBlocker, type ModuleFacts, type ModuleKey } from "@/lib/modules/registry";
 
 export const COMPANY_GROUPS = ["showcase", "household", "order"] as const;
 export type CompanyGroupKey = (typeof COMPANY_GROUPS)[number];
@@ -24,6 +25,12 @@ export const GROUP_ICONS: Record<CompanyGroupKey, string> = {
 export type CompanyTileDef = {
   key: string;
   group: CompanyGroupKey;
+  /**
+   * Модуль, которому плитка принадлежит (слайс GS). Модуль не включён — плитки нет вовсе
+   * (критерий приёмки 1 ТЗ: йога-студия не видит склад). Поле обязательное: плитка без
+   * модуля молча показывалась бы всем, а должна падать на сборке (правило BE).
+   */
+  module: ModuleKey;
   /** Знак на плитке. Один символ: растры и svg чужих хостов тут не нужны (правило AN). */
   icon: string;
   /** Раздел прав, которым плитка охраняется. */
@@ -54,95 +61,103 @@ export type CompanyTileDef = {
 };
 
 export const COMPANY_TILES: CompanyTileDef[] = [
-  { key: "points", group: "showcase", icon: "📍", section: "points", path: "points" },
+  { key: "points", group: "showcase", module: "core", icon: "📍", section: "points", path: "points" },
   // Приём платежей (слайс CP). Своего раздела прав не заводим: это право, которым
   // меняется получатель денег, и настройке ролями оно не подлежит — как команда, KYB
   // и удаление предприятия (решение BE). Поэтому `ownerOnly`, как у журнала.
-  { key: "payments", group: "showcase", icon: "💳", section: "card", path: "payments", ownerOnly: true },
-  { key: "products", group: "showcase", icon: "📦", section: "products", path: "products" },
-  { key: "pricing", group: "showcase", icon: "💰", section: "pricing", path: "loyalty" },
-  { key: "promos", group: "showcase", icon: "📣", section: "promos", path: "promos" },
+  { key: "payments", group: "showcase", module: "payments", icon: "💳", section: "card", path: "payments", ownerOnly: true },
+  { key: "products", group: "showcase", module: "core", icon: "📦", section: "products", path: "products" },
+  { key: "pricing", group: "showcase", module: "core", icon: "💰", section: "pricing", path: "loyalty" },
+  { key: "promos", group: "showcase", module: "core", icon: "📣", section: "promos", path: "promos" },
   // Баннер карточки (слайс BY). Своего раздела прав не заводим: реклама — работа
   // маркетолога, а `promos` уже его. Отдельная плитка, потому что акция и баннер —
   // разные вещи: акцию рассылают с лимитами, баннер стоит на витрине.
-  { key: "ads", group: "showcase", icon: "🖼", section: "promos", path: "ads" },
+  { key: "ads", group: "showcase", module: "core", icon: "🖼", section: "promos", path: "ads" },
   // Переписка с покупателем — лицо магазина наружу, поэтому витрина, а не «порядок» (BQ).
-  { key: "customers", group: "showcase", icon: "✉️", section: "customers", path: "inbox" },
+  { key: "customers", group: "showcase", module: "core", icon: "✉️", section: "customers", path: "inbox" },
   // Отзывы и вопросы покупателей (слайс DM, ТЗ WPP 5 и 10). Своего раздела прав нет —
   // работает `customers`: это то же лицо магазина, и право «отвечать» без права
   // «видеть, что сказали» было бы правом вслепую. Плитка отдельная от переписки:
   // одну открывают, чтобы ответить лично, другую — чтобы увидеть, что говорят публично.
-  { key: "reviews", group: "showcase", icon: "⭐", section: "customers", path: "reviews" },
+  { key: "reviews", group: "showcase", module: "core", icon: "⭐", section: "customers", path: "reviews" },
   // Покупатели: сегменты и карточка человека (слайс CN). Своего раздела прав не
   // заводим — это то же лицо магазина, повёрнутое к тому же человеку, и право
   // «отвечать покупателю» без права «знать, кто он» было бы правом вслепую.
   // Плитка отдельная, потому что переписка и сегменты — разные работы: одну открывают,
   // чтобы ответить, другую — чтобы решить, кому написать.
-  { key: "crm", group: "showcase", icon: "🧑", section: "customers", path: "customers" },
+  { key: "crm", group: "showcase", module: "core", icon: "🧑", section: "customers", path: "customers" },
 
   // Касса (слайс CK). Группа «хозяйство»: продажа — операционная работа, а не витрина.
-  { key: "sales", group: "household", icon: "🧾", section: "sales", path: "sales" },
+  { key: "sales", group: "household", module: "till", icon: "🧾", section: "sales", path: "sales" },
   // Отчётность (слайс CL). Та же группа «хозяйство», рядом с кассой: сводка считается
   // по её чекам, и смотрят их один за другим.
-  { key: "reports", group: "household", icon: "📊", section: "reports", path: "reports" },
+  { key: "reports", group: "household", module: "accounting", icon: "📊", section: "reports", path: "reports" },
   // Криптоучёт (слайс CR, ТЗ 6.8). Своего раздела прав не заводим — работает `reports`:
   // книга монет это бухгалтерия, и ведёт её тот же человек, который видит чеки и
   // выгружает их для консультанта. Плитка отдельная от отчётности, потому что это две
   // разные работы: одну открывают, чтобы посчитать выручку, другую — чтобы сойтись по
   // монетам.
-  { key: "crypto", group: "household", icon: "🪙", section: "reports", path: "crypto" },
-  { key: "warehouses", group: "household", icon: "🏬", section: "warehouses", path: "warehouses" },
+  { key: "crypto", group: "household", module: "cryptoAccounting", icon: "🪙", section: "reports", path: "crypto" },
+  { key: "warehouses", group: "household", module: "goods", icon: "🏬", section: "warehouses", path: "warehouses" },
   // Расписание занятий (слайс DI, ТЗ WPP 7). Группа «хозяйство» и место рядом со
   // складом не случайны: для занятия расписание и есть наличие — то же, чем склад
   // служит товару.
-  { key: "classes", group: "household", icon: "📅", section: "classes", path: "classes", selfWork: true },
+  { key: "classes", group: "household", module: "classes", icon: "📅", section: "classes", path: "classes", selfWork: true },
   // Абонементы (слайс DJ, ТЗ WPP 4). Своего раздела прав нет — работает `classes`:
   // абонемент на занятия это та же операционная работа, что расписание (правило BE о
   // правах, за которыми нет своих действий). Плитка отдельная, потому что это две разные
   // работы: одну открывают, чтобы поставить занятие, другую — чтобы выдать пропуск.
-  { key: "passes", group: "household", icon: "🎟", section: "classes", path: "passes" },
-  { key: "supply", group: "household", icon: "🚚", section: "supply", path: "supply" },
+  { key: "passes", group: "household", module: "classes", icon: "🎟", section: "classes", path: "passes" },
+  { key: "supply", group: "household", module: "goods", icon: "🚚", section: "supply", path: "supply" },
   // Заявки о цене от покупателей (слайс ER, ТЗ WPP 19.1). Раздел прав — `pricing`: это
   // цена, а не переписка с покупателем (BQ), и своего раздела под торг не заводим
   // (правило BE). Группа «витрина» была бы неверна: торг — работа с ценой, как прайс.
-  { key: "priceRequests", group: "household", icon: "🤝", section: "pricing", path: "price-requests" },
+  { key: "priceRequests", group: "household", module: "core", icon: "🤝", section: "pricing", path: "price-requests" },
   // Подтверждения экспертов (слайс FD, ТЗ WPP 5 и 6). Подписывает **владелец**
   // предприятия-эксперта: подпись — заявление от имени проверенного лица, а не
   // настройка раздела (как приём платежей CP и ключи API CL). Группа «хозяйство»:
   // проверка по просьбе — операционная работа, а не витрина.
-  { key: "attestations", group: "household", icon: "🔬", section: "card", path: "attestations", ownerOnly: true, expertOnly: true },
+  { key: "attestations", group: "household", module: "manufacturing", icon: "🔬", section: "card", path: "attestations", ownerOnly: true, expertOnly: true },
 
   // Команда — дверь раздела `hiring` (слайс CH): кадровик выпускает приглашения, и
   // плитка нужна ему, а не только владельцу. Состав команды и роли внутри страницы
   // по-прежнему правит только владелец.
-  { key: "team", group: "order", icon: "👥", section: "hiring", path: "team" },
+  { key: "team", group: "order", module: "core", icon: "👥", section: "hiring", path: "team" },
   // Досье специалистов (слайс DF). Право `hiring` — то же, которым кадровик
   // зовёт людей в команду: ТЗ называет роль «компания-наниматель: знакомится со
   // специалистами, запрашивает доступ к досье, нанимает». Своего раздела прав не
   // заводим (правило BE).
-  { key: "dossiers", group: "order", icon: "🎓", section: "hiring", path: "dossiers" },
+  { key: "dossiers", group: "order", module: "core", icon: "🎓", section: "hiring", path: "dossiers" },
   // Поиск специалистов и предложения (слайс GG, ТЗ § «Поиск специалистов для
   // компаний»). То же право `hiring`: знакомиться, звать и нанимать — одна
   // работа одного человека, и второго раздела прав она не просит (правило BE).
-  { key: "specialists", group: "order", icon: "💼", section: "hiring", path: "specialists" },
-  { key: "tasks", group: "order", icon: "✅", section: "tasks", path: "tasks", everyone: true },
+  { key: "specialists", group: "order", module: "core", icon: "💼", section: "hiring", path: "specialists" },
+  { key: "tasks", group: "order", module: "core", icon: "✅", section: "tasks", path: "tasks", everyone: true },
   // Чат виден каждому члену и своего раздела прав не имеет: комната принадлежит
   // команде, а право, умеющее только замолчать человека, — управление, не доступ (BP).
-  { key: "chat", group: "order", icon: "💬", section: "card", path: "chat", everyone: true },
+  { key: "chat", group: "order", module: "core", icon: "💬", section: "card", path: "chat", everyone: true },
   // Автоматизация (слайс CO, ТЗ 6.7). Группа «порядок»: правило — это распорядок
   // работы, а не витрина. Исходящие оповещения внутри страницы видит только владелец.
-  { key: "automation", group: "order", icon: "⚙️", section: "automation", path: "automation" },
+  { key: "automation", group: "order", module: "core", icon: "⚙️", section: "automation", path: "automation" },
   // Политики паспорта (слайс ES, ТЗ WPP 19). Группа «порядок»: политика — распорядок
   // работы, как автоматизация CO, а не витрина. Только владельцу: политика ставит предел
   // носителю `pricing: EDIT`, и правь её он сам — поднял бы себе потолок (запрет AS).
-  { key: "policies", group: "order", icon: "📐", section: "card", path: "policies", ownerOnly: true },
-  { key: "journal", group: "order", icon: "🧾", section: "card", path: "journal", ownerOnly: true },
+  { key: "policies", group: "order", module: "manufacturing", icon: "📐", section: "card", path: "policies", ownerOnly: true },
+  { key: "journal", group: "order", module: "core", icon: "🧾", section: "card", path: "journal", ownerOnly: true },
 ];
 
 export type NavGate = {
   permissions: TeamPermissions;
   isOwner: boolean;
   isExpert?: boolean;
+  /**
+   * Включённые модули компании (слайс GS). `undefined` — правило модулей не применяется
+   * вовсе: так читают карту места, которым про модули знать незачем. Пустой список видов
+   * деятельности превращается в «все модули» ещё в `enabledModules`, сюда он не доходит.
+   */
+  modules?: readonly ModuleKey[];
+  /** Факты зависимостей модулей: одобренный KYB и прочее. */
+  moduleFacts?: ModuleFacts;
   /**
    * Разделы, где у человека есть своя работа: назначенные занятия и прочее, что он
    * ведёт без права на раздел (слайс FI). Пусто — обычное правило прав.
@@ -151,11 +166,24 @@ export type NavGate = {
 };
 
 export function tileVisible(tile: CompanyTileDef, gate: NavGate): boolean {
+  if (gate.modules && !gate.modules.includes(tile.module)) return false;
   if (tile.expertOnly && !gate.isExpert) return false;
   if (tile.ownerOnly) return gate.isOwner;
   if (tile.everyone) return true;
   if (can(gate.permissions, tile.section, "VIEW")) return true;
   return Boolean(tile.selfWork && gate.selfWork?.includes(tile.section));
+}
+
+/**
+ * Почему видимая плитка не работает: модуль включён, а его зависимость не выполнена
+ * (слайс GS). `null` — работает.
+ *
+ * Гасим **со словами**, а не прячем: «модуля нет» и «нужен одобренный KYB» — разные вещи,
+ * и второе человек ищет и не находит (дефект класса BG, правило BI об исчезнувшей кнопке).
+ */
+export function tileBlocker(tile: CompanyTileDef, gate: NavGate): string | null {
+  if (!gate.modules) return null;
+  return moduleBlocker(tile.module, gate.modules, gate.moduleFacts ?? {});
 }
 
 export function visibleTiles(group: CompanyGroupKey, gate: NavGate): CompanyTileDef[] {

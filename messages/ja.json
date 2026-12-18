@@ -2384,7 +2384,51 @@
     },
     "acceptsCrypto": "暗号資産での支払いを受け付けています",
     "acquiringCoinsHint": "決済の受け入れが連携されているため、コイン一覧は決済サービスに基づきます。コインを選択することはできません。購入者が実際に支払える通貨はそのサービスが決定し、あなたのカードにはその内容が正確に表示されます。",
-    "tile": {}
+    "tile": {},
+    "modules": {
+      "title": "事業内容とモジュール",
+      "subtitle": "会社が何をするかを選択します。キャビネットには、必要なセクションだけが表示されます — ヨガスタジオには倉庫は表示されず、ショップにはクラスのスケジュールは表示されません",
+      "unset": "事業内容がまだ選択されていないため、すべてのモジュールが表示されています。事業内容を選ぶと、キャビネットは必要なものだけを残します",
+      "activitiesTitle": "会社の事業内容",
+      "activitiesHint": "複数同時でも問題ありません。ショップ併設のカフェなら、メニューと倉庫の両方を利用できます",
+      "modulesTitle": "モジュール",
+      "modulesHint": "事業内容に応じて自動的に有効になります。オーナーは任意のモジュールを手動でオン・オフできます",
+      "on": "オン",
+      "off": "オフ",
+      "auto": "事業内容に応じる",
+      "tilesCount": "タイル数: {count}",
+      "saved": "保存しました",
+      "open": "事業内容とモジュール",
+      "blockedKyb": "企業審査（KYB）の承認後に開きます",
+      "blockedModule": "別のモジュールが必要です: {module}",
+      "activity": {
+        "goods": "商品の取引",
+        "services": "サービスの注文",
+        "classes": "クラスとトレーニング",
+        "food": "飲食サービス",
+        "lodging": "宿泊",
+        "manufacturing": "製造業"
+      },
+      "module": {
+        "core": "コア",
+        "goods": "倉庫と供給",
+        "classes": "クラスとパス",
+        "manufacturing": "製造業者のプロダクトパスポート",
+        "payments": "支払いの受け付け",
+        "till": "レジ",
+        "cryptoAccounting": "暗号資産会計",
+        "accounting": "会計とレポート"
+      },
+      "error": {
+        "activity_invalid": "選択されたアクティビティのうち一つが不明です。ページを再読み込みしてもう一度お試しください。",
+        "module_invalid": "このモジュールは不明です。",
+        "core_locked": "コアはオフにできません。",
+        "forbidden": "オーナーのみがアクティビティとモジュールを変更できます。",
+        "unauth": "再度サインインしてください。",
+        "not_found": "会社が見つかりません。"
+      },
+      "offCount": "オフになっているセクション: {count} レジ、レポート、または支払いを有効にするには開いてください。"
+    }
   },
   "cabinet": {
     "kicker": "セクション · キャビネット",
@@ -7819,7 +7863,9 @@
       "ATTESTATION_DECLINED": "確認を却下",
       "ATTESTATION_REVOKED": "確認を撤回",
       "PRODUCT_IMAGE_GENERATED": "AIで作成した商品画像",
-      "PRODUCT_IMAGE_SAVED": "AI画像をパスポートに保存"
+      "PRODUCT_IMAGE_SAVED": "AI画像をパスポートに保存",
+      "COMPANY_ACTIVITIES_SET": "事業内容を設定",
+      "COMPANY_MODULE_SET": "キャビネットモジュールを切り替え"
     }
   },
   "cabinetTasks": {

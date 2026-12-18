@@ -2384,7 +2384,51 @@
     },
     "acceptsCrypto": "Nous acceptons le paiement en cryptomonnaie",
     "acquiringCoinsHint": "L’acceptation des paiements est connectée, donc la liste des cryptos provient du service de paiement. Vous ne choisissez pas les cryptos : le service décide avec quoi un acheteur peut effectivement payer, et votre carte affiche exactement cela.",
-    "tile": {}
+    "tile": {},
+    "modules": {
+      "title": "Activités et modules commerciaux",
+      "subtitle": "Choisissez ce que fait l’entreprise. Le tableau de bord n’affiche alors que les sections dont vous avez besoin — un studio de yoga ne verra pas les entrepôts, une boutique ne verra pas les plannings de cours",
+      "unset": "Les activités de l’entreprise ne sont pas encore choisies, donc tous les modules sont affichés. Choisissez les activités et le tableau de bord ne gardera que ce dont vous avez besoin",
+      "activitiesTitle": "Ce que fait l’entreprise",
+      "activitiesHint": "Plusieurs à la fois, c’est possible : un café avec boutique obtient à la fois le menu et l’entrepôt",
+      "modulesTitle": "Modules",
+      "modulesHint": "Les activités les activent automatiquement. Le propriétaire peut activer ou désactiver chaque module manuellement",
+      "on": "Activé",
+      "off": "Désactivé",
+      "auto": "Par activités",
+      "tilesCount": "Vignettes : {count}",
+      "saved": "Enregistré",
+      "open": "Activités et modules de l’entreprise",
+      "blockedKyb": "S’ouvre une fois la vérification de l’entreprise (KYB) approuvée",
+      "blockedModule": "Nécessite un autre module : {module}",
+      "activity": {
+        "goods": "Commerce de biens",
+        "services": "Services à commander",
+        "classes": "Cours et formations",
+        "food": "Service de restauration",
+        "lodging": "Hébergement",
+        "manufacturing": "Fabrication"
+      },
+      "module": {
+        "core": "Noyau",
+        "goods": "Entrepôts et approvisionnement",
+        "classes": "Cours et abonnements",
+        "manufacturing": "Passeports produit d’un fabricant",
+        "payments": "Acceptation des paiements",
+        "till": "Caisse",
+        "cryptoAccounting": "Comptabilité crypto",
+        "accounting": "Comptabilité et rapports"
+      },
+      "error": {
+        "activity_invalid": "Nous ne connaissons pas l’une des activités choisies. Rechargez la page et réessayez",
+        "module_invalid": "Nous ne connaissons pas ce module",
+        "core_locked": "Le noyau ne peut pas être désactivé",
+        "forbidden": "Seul le propriétaire peut modifier les activités et les modules",
+        "unauth": "Reconnectez-vous",
+        "not_found": "Entreprise introuvable"
+      },
+      "offCount": "Sections désactivées : {count}. Ouvrez pour activer la caisse, les rapports ou les paiements"
+    }
   },
   "cabinet": {
     "kicker": "Section · Espace personnel",
@@ -7819,7 +7863,9 @@
       "ATTESTATION_DECLINED": "Confirmation refusée",
       "ATTESTATION_REVOKED": "Confirmation retirée",
       "PRODUCT_IMAGE_GENERATED": "Photo produit créée avec l’IA",
-      "PRODUCT_IMAGE_SAVED": "Photo IA enregistrée dans le passeport"
+      "PRODUCT_IMAGE_SAVED": "Photo IA enregistrée dans le passeport",
+      "COMPANY_ACTIVITIES_SET": "Activités commerciales définies",
+      "COMPANY_MODULE_SET": "Module de cabinet changé"
     }
   },
   "cabinetTasks": {

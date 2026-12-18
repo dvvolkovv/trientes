@@ -2384,7 +2384,51 @@
     },
     "acceptsCrypto": "我们接受加密货币付款",
     "acquiringCoinsHint": "已连接支付受理功能，因此币种列表来自支付服务。你不选择币种：由该服务决定买家实际可用的支付币种，你的卡片会如实显示这些。",
-    "tile": {}
+    "tile": {},
+    "modules": {
+      "title": "业务活动和模块",
+      "subtitle": "选择公司从事的业务。后台将只显示你需要的部分——瑜伽馆看不到仓库，商店看不到课程表",
+      "unset": "尚未选择业务活动，因此所有模块都已显示。请选择业务活动，后台就只会保留你需要的内容",
+      "activitiesTitle": "公司从事的业务",
+      "activitiesHint": "可以同时选择多个：带商店的咖啡馆会同时看到菜单和仓库",
+      "modulesTitle": "模块",
+      "modulesHint": "业务活动会自动开启对应模块。所有者也可以手动开启或关闭任何模块",
+      "on": "开",
+      "off": "关",
+      "auto": "按业务活动",
+      "tilesCount": "卡片：{count}",
+      "saved": "已保存",
+      "open": "业务活动和模块",
+      "blockedKyb": "公司审核（KYB）通过后开放",
+      "blockedModule": "需要另一个模块：{module}",
+      "activity": {
+        "goods": "商品贸易",
+        "services": "可预订服务",
+        "classes": "课程与培训",
+        "food": "餐饮服务",
+        "lodging": "住宿",
+        "manufacturing": "制造业"
+      },
+      "module": {
+        "core": "核心",
+        "goods": "仓储与供应",
+        "classes": "课程与通行证",
+        "manufacturing": "生产商产品护照",
+        "payments": "接受支付",
+        "till": "收银台",
+        "cryptoAccounting": "加密记账",
+        "accounting": "会计与报表"
+      },
+      "error": {
+        "activity_invalid": "我们无法识别所选活动之一 请重新加载页面后重试",
+        "module_invalid": "我们不认识此模块",
+        "core_locked": "核心模块无法关闭",
+        "forbidden": "只有所有者可以更改活动与模块",
+        "unauth": "请重新登录",
+        "not_found": "未找到公司"
+      },
+      "offCount": "已关闭的部分：{count} 打开以启用收银、报表或支付"
+    }
   },
   "cabinet": {
     "kicker": "板块 · 个人中心",
@@ -7819,7 +7863,9 @@
       "ATTESTATION_DECLINED": "已拒绝确认",
       "ATTESTATION_REVOKED": "已撤销确认",
       "PRODUCT_IMAGE_GENERATED": "使用 AI 生成了商品图片",
-      "PRODUCT_IMAGE_SAVED": "AI 图片已保存到通行证"
+      "PRODUCT_IMAGE_SAVED": "AI 图片已保存到通行证",
+      "COMPANY_ACTIVITIES_SET": "已设置业务活动",
+      "COMPANY_MODULE_SET": "Cabinet 模块已切换"
     }
   },
   "cabinetTasks": {

@@ -12,9 +12,11 @@ import { DeletionRequestsSection } from "@/components/business/deletion-requests
 import { DeleteCompanyBlock } from "@/components/business/delete-buttons";
 import { KybSection } from "@/components/business/kyb-section";
 import { CabinetTile, TILE_GRID } from "@/components/cabinet/cabinet-tile";
-import { ADMIN_COLUMN } from "@/lib/admin-ui";
+import { ADMIN_COLUMN, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
 import { parseChanges } from "@/lib/company-edit";
-import { visibleGroups, visibleTiles, GROUP_ICONS } from "@/lib/cabinet/company-nav";
+import { visibleGroups, visibleTiles, GROUP_ICONS, tileBlocker } from "@/lib/cabinet/company-nav";
+import { companyNavGate } from "@/lib/cabinet/nav-gate";
+import { MODULE_KEYS } from "@/lib/modules/registry";
 import { selfWorkSections } from "@/lib/cabinet/self-work";
 import { isExpertCompany } from "@/lib/products/attestation";
 import { visibleDashCards } from "@/lib/dashboard/cards";
@@ -59,6 +61,7 @@ export default async function CompanyManagementPage({
   // Подпись плитки сводки читается из её же области: одна вещь двумя словами — та же
   // болезнь, что «Сообщения клиентов» против «Сообщения покупателей» в BQ.
   const td = await getTranslations("cabinetDashboard");
+  const tModules = await getTranslations("business.modules");
   const { userId, company, role, permissions } = await getViewerCompanyById(id);
   if (!userId) redirect(`/${locale}/login`);
   if (!company) notFound();
@@ -105,12 +108,12 @@ export default async function CompanyManagementPage({
 
   // Плитка эксперта (слайс FD) видна только предприятию с живым признаком; своя работа
   // (слайс FI) открывает плитку расписания назначенному инструктору без права на раздел.
-  const gate = {
-    permissions,
-    isOwner,
-    isExpert: isExpertCompany(company),
-    selfWork: userId ? await selfWorkSections(company.id, userId) : [],
-  };
+  const { gate, modules } = await companyNavGate({ company, permissions, isOwner, userId });
+  // Сколько разделов выключено модулями: без этого числа владелец не узнает, что касса
+  // или отчёты ждут включения, — исчезнувшая плитка читается как поломка (правило BG).
+  const offModulesCount = MODULE_KEYS.filter(
+    (k) => k !== "core" && !modules.modules.includes(k),
+  ).length;
   const groups = visibleGroups(gate);
   const dashCards = visibleDashCards(permissions);
   const counts = groups.length > 0 ? await countsFor(company.id, canSeeSection(permissions, "sales")) : null;
@@ -296,6 +299,19 @@ export default async function CompanyManagementPage({
                   published: d.publishedAt !== null,
                 }))}
               />
+              {/* Виды деятельности и модули (слайс GS). Ссылкой, а не формой: набор
+                  правит только владелец, а карточку — носитель `card: EDIT`, и форма,
+                  которую действие всё равно отвергнет, была бы обманкой (правило BI). */}
+              {isOwner ? (
+                <div className="space-y-1">
+                  <Link href={`/${locale}/cabinet/companies/${company.id}/modules`} className={ADMIN_BUTTON_SECONDARY}>
+                    {tModules("open")}
+                  </Link>
+                  {offModulesCount > 0 ? (
+                    <p className="text-[12px] text-muted">{tModules("offCount", { count: offModulesCount })}</p>
+                  ) : null}
+                </div>
+              ) : null}
               <PublicFieldsForm
                 companyId={company.id}
                 initial={parsePublicFields(company.publicFields, { hasPhysicalPoints: physicalPoints > 0 })}

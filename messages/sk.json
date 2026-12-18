@@ -2384,7 +2384,51 @@
     },
     "acceptsCrypto": "Prijímame platby kryptomenami",
     "acquiringCoinsHint": "Prijímanie platieb je napojené, preto zoznam mincí prichádza z platobnej služby. Mince nevyberáte: služba rozhoduje, čím kupujúci môže skutočne zaplatiť, a vaša karta to zobrazuje presne tak.",
-    "tile": {}
+    "tile": {},
+    "modules": {
+      "title": "Obchodné aktivity a moduly",
+      "subtitle": "Vyberte, čomu sa firma venuje. Profil potom zobrazí iba sekcie, ktoré potrebujete — joga štúdio neuvidí sklady, obchod neuvidí rozvrh hodín.",
+      "unset": "Obchodné aktivity zatiaľ nie sú zvolené, preto sa zobrazujú všetky moduly. Vyberte aktivity a profil ponechá iba to, čo potrebujete.",
+      "activitiesTitle": "Čomu sa firma venuje",
+      "activitiesHint": "Viac naraz je v poriadku: kaviareň s obchodom dostane aj menu, aj sklad.",
+      "modulesTitle": "Moduly",
+      "modulesHint": "Aktivity ich zapínajú automaticky. Majiteľ môže akýkoľvek modul ručne zapnúť alebo vypnúť.",
+      "on": "Zap",
+      "off": "Vyp",
+      "auto": "Podľa aktivít",
+      "tilesCount": "Dlaždice: {count}",
+      "saved": "Uložené",
+      "open": "Obchodné aktivity a moduly",
+      "blockedKyb": "Otvorí sa po schválení kontroly firmy (KYB)",
+      "blockedModule": "Vyžaduje iný modul: {module}",
+      "activity": {
+        "goods": "Obchod s tovarom",
+        "services": "Služby na objednávku",
+        "classes": "Kurzy a školenia",
+        "food": "Stravovanie",
+        "lodging": "Ubytovanie",
+        "manufacturing": "Výroba"
+      },
+      "module": {
+        "core": "Jadro",
+        "goods": "Sklady a zásobovanie",
+        "classes": "Kurzy a permanentky",
+        "manufacturing": "Produktové pasy výrobcu",
+        "payments": "Prijímanie platieb",
+        "till": "Pokladňa",
+        "cryptoAccounting": "Krypto účtovníctvo",
+        "accounting": "Účtovníctvo a výkazy"
+      },
+      "error": {
+        "activity_invalid": "Jednu zo zvolených aktivít nepoznáme. Obnovte stránku a skúste to znova",
+        "module_invalid": "Tento modul nepoznáme",
+        "core_locked": "Jadro sa nedá vypnúť",
+        "forbidden": "Aktivity a moduly môže meniť iba vlastník",
+        "unauth": "Prihláste sa znova",
+        "not_found": "Spoločnosť sa nenašla"
+      },
+      "offCount": "Vypnuté sekcie: {count}. Otvorte ich, aby ste zapli pokladňu, reporty alebo platby"
+    }
   },
   "cabinet": {
     "kicker": "Sekcia · Profil",
@@ -7819,7 +7863,9 @@
       "ATTESTATION_DECLINED": "Potvrdenie zamietnuté",
       "ATTESTATION_REVOKED": "Potvrdenie stiahnuté",
       "PRODUCT_IMAGE_GENERATED": "Obrázok produktu vytvorený pomocou AI",
-      "PRODUCT_IMAGE_SAVED": "AI obrázok uložený do pasu"
+      "PRODUCT_IMAGE_SAVED": "AI obrázok uložený do pasu",
+      "COMPANY_ACTIVITIES_SET": "Obchodné aktivity nastavené",
+      "COMPANY_MODULE_SET": "Modul profilu prepnutý"
     }
   },
   "cabinetTasks": {

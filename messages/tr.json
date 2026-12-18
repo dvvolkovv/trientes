@@ -2384,7 +2384,51 @@
     },
     "acceptsCrypto": "Kripto para ile ödemeyi kabul ediyoruz",
     "acquiringCoinsHint": "Ödeme kabulü bağlandığı için coin listesi ödeme hizmetinden gelir. Coinleri siz seçmezsiniz: alıcının gerçekte hangi coinlerle ödeyebileceğine hizmet karar verir ve kartınız da tam olarak bunu gösterir.",
-    "tile": {}
+    "tile": {},
+    "modules": {
+      "title": "İş faaliyetleri ve modüller",
+      "subtitle": "Şirketin ne yaptığını seçin. Panel daha sonra yalnızca ihtiyacınız olan bölümleri gösterir — bir yoga stüdyosu depoları görmez, bir mağaza ders programlarını görmez",
+      "unset": "İş faaliyetleri henüz seçilmedi, bu yüzden tüm modüller gösteriliyor. Faaliyetleri seçin, panel yalnızca ihtiyacınız olanları tutacak",
+      "activitiesTitle": "Şirket ne yapıyor",
+      "activitiesHint": "Birden fazlası da olabilir: dükkânı olan bir kafe hem menüye hem de depoya sahip olur",
+      "modulesTitle": "Modüller",
+      "modulesHint": "Bu modüller faaliyetlere göre kendiliğinden açılır. Sahip, istediği modülü elle açıp kapatabilir",
+      "on": "Açık",
+      "off": "Kapalı",
+      "auto": "Faaliyetlere göre",
+      "tilesCount": "Döşeme: {count}",
+      "saved": "Kaydedildi",
+      "open": "İş faaliyetleri ve modüller",
+      "blockedKyb": "Şirket kontrolü (KYB) onaylandıktan sonra açılır",
+      "blockedModule": "Başka bir modüle ihtiyaç var: {module}",
+      "activity": {
+        "goods": "Mal ticareti",
+        "services": "Sipariş verilebilecek hizmetler",
+        "classes": "Dersler ve eğitim",
+        "food": "Yiyecek hizmeti",
+        "lodging": "Konaklama",
+        "manufacturing": "Üretim"
+      },
+      "module": {
+        "core": "Çekirdek",
+        "goods": "Depolar ve tedarik",
+        "classes": "Dersler ve kartlar",
+        "manufacturing": "Üreticinin ürün pasaportları",
+        "payments": "Ödeme kabulü",
+        "till": "Kasa",
+        "cryptoAccounting": "Kripto muhasebesi",
+        "accounting": "Muhasebe ve raporlar"
+      },
+      "error": {
+        "activity_invalid": "Seçilen faaliyetlerden birini bilmiyoruz. Sayfayı yenileyip tekrar deneyin",
+        "module_invalid": "Bu modülü bilmiyoruz",
+        "core_locked": "Çekirdek kapatılamaz",
+        "forbidden": "Yalnızca sahip, faaliyetleri ve modülleri değiştirebilir",
+        "unauth": "Tekrar giriş yapın",
+        "not_found": "Şirket bulunamadı"
+      },
+      "offCount": "Kapatılan bölümler: {count}. Kasa, raporlar veya ödemeleri açmak için açın"
+    }
   },
   "cabinet": {
     "kicker": "Bölüm · Kabin",
@@ -5468,11 +5512,11 @@
       "heading": "Beden tablosu",
       "label": "Etikette",
       "column": {
-        "us": "US",
+        "us": "ABD",
         "eu": "AB",
         "uk": "BK",
         "jp": "JP",
-        "cn": "CN"
+        "cn": "Çin"
       },
       "yours": "sizinki",
       "measure": "Ölçü",
@@ -7819,7 +7863,9 @@
       "ATTESTATION_DECLINED": "Onay reddedildi",
       "ATTESTATION_REVOKED": "Onay geri çekildi",
       "PRODUCT_IMAGE_GENERATED": "Ürün görseli yapay zeka ile oluşturuldu",
-      "PRODUCT_IMAGE_SAVED": "Yapay zeka görseli pasaporta kaydedildi"
+      "PRODUCT_IMAGE_SAVED": "Yapay zeka görseli pasaporta kaydedildi",
+      "COMPANY_ACTIVITIES_SET": "İş faaliyetleri ayarlandı",
+      "COMPANY_MODULE_SET": "Kabine modülü değiştirildi"
     }
   },
   "cabinetTasks": {
