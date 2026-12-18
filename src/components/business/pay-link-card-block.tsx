@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { CARD_ACTION, CARD_HEADING, CARD_PANEL } from "@/lib/company-card-ui";
 import { payCabinetHref } from "@/lib/pay-link/parse";
+import { LineIcon } from "@/components/icons/line-icon";
 
 /**
  * Приём платежей на самой карточке предприятия в кабинете (слайс CP, § 1).
@@ -36,7 +37,7 @@ export async function PayLinkCardBlock({
           {linked.hidden ? t("cardBlockHidden", { merchant: linked.merchantName }) : t("cardBlockOn", { merchant: linked.merchantName })}
         </p>
         <Link href={page} className={`${CARD_ACTION} mt-3`}>
-          <span aria-hidden>💳</span>
+          <LineIcon name="card" />
           {t("cardBlockManage")}
         </Link>
       </section>
@@ -54,7 +55,7 @@ export async function PayLinkCardBlock({
         data-testid="pay-connect"
         className={`${CARD_ACTION} mt-3 border-accent text-accent`}
       >
-        <span aria-hidden>💳</span>
+        <LineIcon name="card" />
         {t("connect")}
       </a>
       <p className="mt-2 text-[12.5px] text-muted">

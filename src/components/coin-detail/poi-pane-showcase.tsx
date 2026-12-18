@@ -9,6 +9,7 @@ import { useCompanyCard } from "@/components/company-card/use-company-card";
 import { safeHttpUrl } from "@/lib/safe-url";
 import { poiIdToOsmKey } from "@/lib/osm-key";
 import { DirArrow } from "@/components/dir-arrow";
+import { LineIcon } from "@/components/icons/line-icon";
 
 const SOCIAL_LABELS: Record<string, string> = {
   instagram: "Instagram",
@@ -65,7 +66,7 @@ export function PoiPaneShowcase({
         )}
         {poi.companyId ? (
           <a href={`/${locale}/companies/${poi.companyId}`} className={ROW_BTN}>
-            <span aria-hidden>🏢</span>
+            <LineIcon name="building" />
             {t("openCompany")}
             <DirArrow className="ms-auto text-muted" />
           </a>
@@ -109,7 +110,7 @@ export function PoiPaneShowcase({
       <section className="space-y-2">
         {poi.phone && (
           <a href={`tel:${poi.phone}`} className={ROW_BTN}>
-            <span aria-hidden>📞</span>
+            <LineIcon name="phone" />
             {t("call")}
             <span className="num ms-auto truncate text-[12px] text-muted">{poi.phone}</span>
           </a>
@@ -123,14 +124,14 @@ export function PoiPaneShowcase({
         )}
         {website && (
           <a href={website} target="_blank" rel="noopener noreferrer nofollow" className={ROW_BTN}>
-            <span aria-hidden>🌐</span>
+            <LineIcon name="globe" />
             {t("openSite")}
             <span className="ms-auto text-muted">↗</span>
           </a>
         )}
         {poi.layer === "fintech" && poi.slug && (
           <a href={`/${locale}/fintech/${poi.slug}`} className={ROW_BTN}>
-            <span aria-hidden>🏛</span>
+            <LineIcon name="transfer" />
             {t("viewProfile")}
             <DirArrow className="ms-auto text-muted" />
           </a>

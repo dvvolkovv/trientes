@@ -85,7 +85,7 @@ export function ProductCardView({
           <span>{kindLabel}</span>
           <span>·</span>
           <span>{categoryLabel}</span>
-          {hasVideo ? <span title={videoTitle}>🎬</span> : null}
+          {hasVideo ? <span title={videoTitle}><LineIcon name="play" className="h-[14px] w-[14px]" /></span> : null}
         </div>
         {rating ? (
           <div className="text-[11px] text-muted mt-1 num">

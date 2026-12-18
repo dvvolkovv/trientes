@@ -10,6 +10,7 @@ import { ADMIN_BUTTON } from "@/lib/admin-ui";
 import { auth } from "@/auth";
 import { allowsBuyerPrice, canAskPrice } from "@/lib/products/price-modes";
 import { countryLabel } from "@/lib/country-label";
+import { LineIcon } from "@/components/icons/line-icon";
 
 /**
  * «Где взять»: продавцы, их цена, ставка кэшбэка и места, где товар лежит на полке.
@@ -99,7 +100,7 @@ export async function WhereToBuy({
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={o.logoUrl} alt="" className="w-full h-full object-cover" />
                     ) : (
-                      <span className="opacity-40 text-[12px]">🏬</span>
+                      <LineIcon name="building" className="h-[14px] w-[14px] opacity-40" />
                     )}
                   </div>
                   <div className="min-w-0 flex-1">
@@ -253,7 +254,7 @@ export async function WhereToBuy({
                     {promoByCompany.has(o.companyId) ? (
                       <p className="text-[12px] mt-1">
                         <Link href={`/${locale}/promo/${promoByCompany.get(o.companyId)!.id}`} className="text-accent underline">
-                          🎁 {promoByCompany.get(o.companyId)!.title}
+                          <LineIcon name="gift" className="me-1 inline h-[13px] w-[13px] align-[-2px]" />{promoByCompany.get(o.companyId)!.title}
                         </Link>
                         <span className="text-muted">
                           {" · "}

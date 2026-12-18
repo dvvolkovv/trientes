@@ -11,6 +11,7 @@ import {
 import { logoBoxClass, logoImageClass } from "@/lib/company-logo";
 import { HoursTable, OpenBadge } from "@/components/business/hours-view";
 import type { WeekHours } from "@/lib/opening-hours";
+import { LineIcon } from "@/components/icons/line-icon";
 
 /**
  * Карточка предприятия: список «поле → значение» вместо всегда открытой формы
@@ -75,7 +76,7 @@ export async function CompanyCard({
               // eslint-disable-next-line @next/next/no-img-element
               <img src={company.logoUrl} alt="" className={logoImageClass(company.logoFit)} />
             ) : (
-              <span className="text-lg" aria-hidden>🏢</span>
+              <LineIcon name="building" className="h-5 w-5 text-muted" />
             )}
           </div>
           <div className="min-w-0 flex-1">

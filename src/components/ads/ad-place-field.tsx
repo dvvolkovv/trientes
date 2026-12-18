@@ -297,7 +297,7 @@ export function AdPlaceField({
       <div>
         <span className={label}>{t("placeTitle")}</span>
         <button type="button" className={button} onClick={() => onOpenChange(true)}>
-          📍 {t("placeAdd")}
+          <LineIcon name="pin" className="me-1 inline h-[13px] w-[13px] align-[-2px]" />{t("placeAdd")}
         </button>
         <p className="mt-1 text-[11px] text-muted">{t("placeHint")}</p>
       </div>

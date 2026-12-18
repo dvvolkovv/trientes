@@ -52,9 +52,15 @@ done
 if [[ $BUILD -eq 1 ]]; then
   echo "== сборка в .next-build (живая .next не тронута)"
   rm -rf .next-build
-  # 6 ГБ: на 4 ГБ по умолчанию шаг типизации падает «Ineffective mark-compacts
-  # near heap limit» и оставляет каталог без BUILD_ID (ловушка EW).
-  NEXT_DIST_DIR=.next-build NODE_OPTIONS=--max-old-space-size=6144 npm run build
+  # 4 ГБ, и это потолок с двух сторон. Мало (умолчание V8 на этой машине ≈2 ГБ)
+  # — шаг типизации падает «Ineffective mark-compacts near heap limit» и
+  # оставляет каталог без BUILD_ID (ловушка EW). Много (стояло 6 ГБ) — куча
+  # перерастает физическую память, V8 не собирает мусор, пока не упрётся в
+  # предел, и уходит в своп: 17 декабря сборка не кончилась ни разу из восьми
+  # попыток, шаг типизации шёл больше двадцати минут и выглядел зависанием.
+  # С 4 ГБ 18 декабря: компиляция 48 с, типизация 2,1 мин, пик памяти 5,4 ГБ
+  # из 7,9. Поднимать это число можно только вместе с памятью машины.
+  NEXT_DIST_DIR=.next-build NODE_OPTIONS=--max-old-space-size=4096 npm run build
 fi
 
 if [[ ! -f .next-build/BUILD_ID ]]; then
@@ -82,11 +88,18 @@ mv .next .next-prev
 mv .next-build .next
 # Кэш принадлежит не сборке, а месту: ISR-ответы и `fetch-cache` чужих служб
 # переживают выкладку, иначе первая минута после неё — это поход во все
-# внешние службы разом.
-if [[ -d .next-prev/cache ]]; then
-  rm -rf .next/cache
-  mv .next-prev/cache .next/cache
-fi
+# внешние службы разом. Переносим **только** их: прежде переезжал весь каталог
+# `cache/`, то есть свежий кэш турбопака (340 МБ) выбрасывался, а прежний
+# (2,3 ГБ, от давней сборки) ехал дальше и рос. Кэш турбопака принадлежит
+# сборке, а не месту, и на скорость выкладки не влияет: холодная компиляция и
+# так 50 с.
+for part in fetch-cache images; do
+  if [[ -d ".next-prev/cache/$part" ]]; then
+    mkdir -p .next/cache
+    rm -rf ".next/cache/$part"
+    mv ".next-prev/cache/$part" ".next/cache/$part"
+  fi
+done
 
 echo "== перезапуск: ${procs[*]}"
 scripts/pm2-restart.sh "${procs[@]}"

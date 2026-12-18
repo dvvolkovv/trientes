@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { LineIcon } from "@/components/icons/line-icon";
 
 /**
  * Прослушивание описания голосом. Синтез — браузерный (`speechSynthesis`), а не наш
@@ -61,7 +62,7 @@ export function SpeakButton({ text, lang, label, stopLabel }: { text: string; la
       aria-pressed={speaking}
       className="h-12 px-4 rounded-md border border-hairline text-sm font-medium flex items-center gap-2 hover:border-accent"
     >
-      <span aria-hidden>{speaking ? "⏹" : "🔊"}</span>
+      <LineIcon name={speaking ? "check" : "speak"} />
       {speaking ? stopLabel : label}
     </button>
   );

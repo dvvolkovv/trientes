@@ -6,6 +6,7 @@ import { setFollowMuted, setPromoNotifications, unfollowCompany } from "@/app/ac
 import { ADMIN_BUTTON_SECONDARY, ADMIN_TILE_CENTERED } from "@/lib/admin-ui";
 import { TILE_GRID } from "@/components/cabinet/cabinet-tile";
 import { logoBoxClass, logoImageClass } from "@/lib/company-logo";
+import { LineIcon } from "@/components/icons/line-icon";
 
 type Row = {
   companyId: string;
@@ -153,7 +154,7 @@ function TileShell({
           // eslint-disable-next-line @next/next/no-img-element
           <img src={row.logoUrl} alt="" className={logoImageClass(row.logoFit)} />
         ) : (
-          <span className="text-lg" aria-hidden>🏢</span>
+          <LineIcon name="building" className="h-5 w-5 text-muted" />
         )}
       </div>
       <div className="mt-2 min-w-0 w-full text-center">

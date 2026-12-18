@@ -281,7 +281,7 @@ export function CompanyProfileForm({
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={f.logoUrl} alt="" className={logoImageClass(f.logoFit)} />
               ) : (
-                <span className="text-xl" aria-hidden>🏢</span>
+                <LineIcon name="building" className="h-6 w-6 text-muted" />
               )}
             </div>
             <div className="min-w-0 flex-1">

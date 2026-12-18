@@ -47,7 +47,7 @@ export function CardIdentity({ card, compact = false }: { card: CompanyCardView;
           // eslint-disable-next-line @next/next/no-img-element
           <img src={card.logoUrl} alt="" className={logoImageClass(card.logoFit)} />
         ) : (
-          <span className="text-xl" aria-hidden>🏢</span>
+          <LineIcon name="building" className="h-6 w-6 text-muted" />
         )}
       </div>
       <div className="min-w-0 flex-1">
@@ -411,7 +411,7 @@ export function CardPointBanner({
         <img src={point.photo} alt="" loading="lazy" className="h-full w-full object-cover opacity-80" />
       ) : (
         <div className="flex h-full w-full items-center justify-center bg-card-alt text-[34px]" aria-hidden>
-          {category?.emoji ?? "📍"}
+          {category?.emoji ?? <LineIcon name="pin" className="h-8 w-8 text-muted" />}
         </div>
       )}
       <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/35 to-black/85" />

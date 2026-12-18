@@ -59,10 +59,12 @@ next-env.d.ts
 # runtime logs
 /bot/logs/
 incoming/
-.next-preview
-# Каталог сборки scripts/deploy.sh (слайс FT): живая .next переключается в него
-# двумя mv, и в репозитории ему делать нечего.
-.next-build
+# Каталоги сборки в сторону: scripts/deploy.sh (слайс FT) собирает в .next-build
+# и переключает живую .next двумя mv, а разовые проверки заводят свои (.next-gu,
+# .next-check, .next-preview). В репозитории им делать нечего — шаблон, а не
+# перечень: 18 декабря .next-gu уехал в коммит пятью тысячами файлов именно
+# потому, что имени не было в списке.
+.next-*
 
 # assistant work artifacts (voice reports, screenshots) — archived in
 # /home/dv/trientes-artifacts/, never part of the site

@@ -21,6 +21,7 @@ import { AdVoiceField } from "@/components/ads/ad-voice-field";
 import type { PickerCoin } from "@/components/business/coin-picker";
 import { MediaRightsConsent } from "@/components/media/rights-consent";
 import { DirArrow } from "@/components/dir-arrow";
+import { LineIcon } from "@/components/icons/line-icon";
 
 export type AdFormValues = AdInput & { id?: string };
 
@@ -576,7 +577,7 @@ export function AdForm({
                     !v.pointId ? "border-accent bg-accent/12" : "border-hairline bg-card"
                   }`}
                 >
-                  <span className="text-[13px] font-semibold leading-tight">📍 {t("pointTargetPlace")}</span>
+                  <span className="text-[13px] font-semibold leading-tight"><LineIcon name="pin" className="me-1 inline h-[13px] w-[13px] align-[-2px]" />{t("pointTargetPlace")}</span>
                   <span className="text-[11.5px] leading-tight text-muted">
                     {placeLine || t("pointTargetPlaceEmpty")}
                   </span>
@@ -591,7 +592,7 @@ export function AdForm({
                       v.pointId === p.id ? "border-accent bg-accent/12" : "border-hairline bg-card"
                     }`}
                   >
-                    🏬 {p.label}
+                    <LineIcon name="building" className="me-1 inline h-[13px] w-[13px] align-[-2px]" />{p.label}
                   </button>
                 ))}
               </div>

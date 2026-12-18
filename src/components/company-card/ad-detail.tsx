@@ -5,6 +5,7 @@ import { useFormatter, useLocale, useTranslations } from "next-intl";
 import type { CardAd } from "@/lib/company-card/view";
 import { adSlides } from "@/lib/ads/rules";
 import { documentDir, trackIndex, trackTarget } from "@/lib/direction";
+import { LineIcon } from "@/components/icons/line-icon";
 
 /**
  * Материал на своей странице (слайс BZ): медиа во всю ширину, текст целиком, голос и
@@ -182,11 +183,11 @@ export function AdDetail({ ad }: { ad: CardAd }) {
 
       <div className="flex flex-wrap gap-2 text-[12px] text-muted">
         {eventLine ? (
-          <span className="rounded-full border border-hairline bg-bg-tint px-3 py-2">📅 {eventLine}</span>
+          <span className="rounded-full border border-hairline bg-bg-tint px-3 py-2"><LineIcon name="cal" className="me-1 inline h-[13px] w-[13px] align-[-2px]" />{eventLine}</span>
         ) : null}
         {ad.endsAt ? (
           <span className="rounded-full border border-hairline bg-bg-tint px-3 py-2">
-            ⏳ {t("ad.until", { date: day(ad.endsAt) })}
+            <LineIcon name="clock" className="me-1 inline h-[13px] w-[13px] align-[-2px]" />{t("ad.until", { date: day(ad.endsAt) })}
           </span>
         ) : null}
         <button
@@ -197,7 +198,8 @@ export function AdDetail({ ad }: { ad: CardAd }) {
             speaking ? "border-accent bg-accent text-accent-foreground" : "border-hairline bg-card-alt text-foreground"
           }`}
         >
-          🔊 {speaking ? t("ad.stopVoice") : t("ad.listen")}
+          <LineIcon name="speak" />
+          {speaking ? t("ad.stopVoice") : t("ad.listen")}
         </button>
       </div>
 

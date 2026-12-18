@@ -184,7 +184,7 @@ export default async function AdPage({
           {/* Адрес называет материал, а не координату: тогда карта ставит на
               место знак предприятия (просьба владельца 23 ноября). */}
           <Link href={`/${locale}/crypto-map?ad=${ad.id}`} className={`${CARD_ACTION} mt-3`}>
-            <span aria-hidden>🗺</span>
+            <LineIcon name="pin" />
             {tp("openOnMap")}
           </Link>
         </section>
@@ -211,7 +211,7 @@ export default async function AdPage({
           signedIn={viewerId !== null}
         />
         <Link href={`/${locale}/companies/${card.id}`} className={CARD_ACTION}>
-          <span aria-hidden>🏢</span>
+          <LineIcon name="building" />
           {t("companyProfile")}
         </Link>
       </section>

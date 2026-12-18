@@ -10,6 +10,7 @@ import { logoBoxClass, logoImageClass } from "@/lib/company-logo";
 import { LIVE_POINT } from "@/lib/soft-delete";
 import { readPendingCompanyInvites } from "@/lib/cabinet/company-invites";
 import { CompanyInviteInbox } from "@/components/cabinet/company-invite-inbox";
+import { LineIcon } from "@/components/icons/line-icon";
 
 /**
  * Список предприятий в кабинете (слайсы BU и BV).
@@ -100,7 +101,7 @@ export async function CompaniesSection({ locale, cardParam }: { locale: string; 
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={c.logoUrl} alt="" className={logoImageClass(c.logoFit)} />
                 ) : (
-                  <span className="text-lg" aria-hidden>🏢</span>
+                  <LineIcon name="building" className="h-5 w-5 text-muted" />
                 )}
               </div>
               <div className="mt-2 min-w-0 text-center">

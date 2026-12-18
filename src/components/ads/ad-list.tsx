@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { deleteAd, moveAd, setAdStatus, submitAd, withdrawAd } from "@/app/actions/company-ads";
 import { MAX_CAROUSEL_SLIDES } from "@/lib/ads/rules";
 import { adSubmittable, adWithdrawable, type AdStatus } from "@/lib/ads/moderation";
+import { LineIcon } from "@/components/icons/line-icon";
 
 export type AdRow = {
   id: string;
@@ -93,7 +94,7 @@ export function AdList({
                   {t(`status.${ad.status}`)}
                 </span>
                 {ad.mediaKind === "VIDEO" ? <span className="text-[11px] text-muted">▶ {t("video")}</span> : null}
-                {ad.hasAudio ? <span className="text-[11px] text-muted">🔊 {t("voiced")}</span> : null}
+                {ad.hasAudio ? <span className="text-[11px] text-muted"><LineIcon name="speak" className="me-1 inline h-[13px] w-[13px] align-[-2px]" />{t("voiced")}</span> : null}
               </div>
               <div className="mt-1 truncate text-[14.5px] font-semibold">{ad.title}</div>
               {/* Место в карусели словами: голый номер «3.» не говорит, из скольких

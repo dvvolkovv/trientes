@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import type { RankedShot } from "@/lib/streetview";
+import { LineIcon } from "@/components/icons/line-icon";
 
 const SOURCE_LABEL: Record<string, { label: string; href: string }> = {
   mapillary: { label: "Mapillary", href: "https://www.mapillary.com" },
@@ -103,7 +104,7 @@ export function StreetViewOverlay({
         <div className="relative bg-black aspect-[16/10] flex items-center justify-center">
           {shots === null && <div className="text-muted text-sm">{t("loading")}</div>}
           {shots !== null && count === 0 && (
-            <div className="text-muted text-sm px-6 text-center">📷 {t("noStreetview")}</div>
+            <div className="text-muted text-sm px-6 text-center"><LineIcon name="camera" className="me-1 inline h-4 w-4 align-[-3px]" />{t("noStreetview")}</div>
           )}
           {cur && (
             <img

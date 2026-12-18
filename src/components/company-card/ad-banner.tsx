@@ -329,23 +329,23 @@ export function AdBanner({
           <div className="mt-3 flex flex-wrap gap-2 text-[11.5px] text-muted">
             {ad.eventAt ? (
               <span className="rounded-full border border-hairline bg-bg-tint px-2.5 py-1.5">
-                📅 {ad.eventEndAt && ad.eventEndAt.slice(0, 10) !== ad.eventAt.slice(0, 10)
+                <LineIcon name="cal" className="me-1 inline h-[13px] w-[13px] align-[-2px]" />{ad.eventEndAt && ad.eventEndAt.slice(0, 10) !== ad.eventAt.slice(0, 10)
                   ? `${day(ad.eventAt)} — ${day(ad.eventEndAt)}`
                   : day(ad.eventAt)}
               </span>
             ) : null}
             {ad.place ? (
               <span className="rounded-full border border-hairline bg-bg-tint px-2.5 py-1.5">
-                📍 {ad.place.name ?? ad.place.address ?? t("ad.placeHere")}
+                <LineIcon name="pin" className="me-1 inline h-[13px] w-[13px] align-[-2px]" />{ad.place.name ?? ad.place.address ?? t("ad.placeHere")}
               </span>
             ) : null}
             {ad.endsAt ? (
               <span className="rounded-full border border-hairline bg-bg-tint px-2.5 py-1.5">
-                ⏳ {t("ad.until", { date: day(ad.endsAt) })}
+                <LineIcon name="clock" className="me-1 inline h-[13px] w-[13px] align-[-2px]" />{t("ad.until", { date: day(ad.endsAt) })}
               </span>
             ) : null}
             {ad.audioUrl ? (
-              <span className="rounded-full border border-hairline bg-bg-tint px-2.5 py-1.5">🔊 {t("ad.voiced")}</span>
+              <span className="rounded-full border border-hairline bg-bg-tint px-2.5 py-1.5"><LineIcon name="speak" className="me-1 inline h-[13px] w-[13px] align-[-2px]" />{t("ad.voiced")}</span>
             ) : null}
           </div>
 
@@ -370,7 +370,7 @@ export function AdBanner({
                 : {})}
               className="mt-3 flex h-12 items-center justify-center gap-2 rounded-[14px] border border-hairline bg-card-alt text-[13px] font-bold"
             >
-              {ad.action.kind === "PRODUCT" ? "🛍" : ad.action.kind === "POINT" ? "📍" : "🔗"}
+              <LineIcon name={ad.action.kind === "PRODUCT" ? "bag" : ad.action.kind === "POINT" ? "pin" : "globe"} />
               {t(`ad.action.${ad.action.kind}`)}
               <DirArrow className="text-muted" />
             </a>

@@ -12,6 +12,7 @@
 import { useTranslations } from "next-intl";
 import { CardOpenBadge } from "@/components/company-card/open-badge";
 import { WEEK_DAYS, isEmptyWeek, openStateAt, type WeekHours } from "@/lib/opening-hours";
+import { LineIcon } from "@/components/icons/line-icon";
 
 export function PoiHours({
   hours,
@@ -39,7 +40,7 @@ export function PoiHours({
     if (!fallbackText) return null;
     return (
       <div className="flex gap-2 text-[13px] leading-snug">
-        <span aria-hidden className="w-5 shrink-0 text-center text-muted">🕒</span>
+        <LineIcon name="clock" className="mt-[1px] h-5 w-5 shrink-0 text-muted" />
         <span className="flex-1">{fallbackText}</span>
       </div>
     );
@@ -49,7 +50,7 @@ export function PoiHours({
 
   return (
     <div className="flex gap-2 text-[13px] leading-snug">
-      <span aria-hidden className="w-5 shrink-0 text-center text-muted">🕒</span>
+      <LineIcon name="clock" className="mt-[1px] h-5 w-5 shrink-0 text-muted" />
       <div className="flex-1 space-y-1">
         {/* Заголовок слева, состояние справа на той же строке: закрыто красным,
             открыто зелёным (решение владельца, слайс BY). Прежде «закрыто» было

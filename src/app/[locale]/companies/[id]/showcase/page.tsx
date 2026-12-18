@@ -11,6 +11,7 @@ import { PayButton } from "@/components/company-card/pay-button";
 import { companyScreenHref, companyScreens } from "@/lib/company-screens";
 import { CARD_HEADING, CARD_PANEL } from "@/lib/company-card-ui";
 import { logoBoxClass, logoImageClass } from "@/lib/company-logo";
+import { LineIcon } from "@/components/icons/line-icon";
 
 export const dynamic = "force-dynamic";
 
@@ -67,7 +68,7 @@ export default async function CompanyShowcasePage({
             // eslint-disable-next-line @next/next/no-img-element
             <img src={card.logoUrl} alt="" className={logoImageClass(card.logoFit)} />
           ) : (
-            <span className="text-lg" aria-hidden>🏢</span>
+            <LineIcon name="building" className="h-5 w-5 text-muted" />
           )}
         </Link>
         <div className="min-w-0">

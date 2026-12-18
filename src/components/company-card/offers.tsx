@@ -5,6 +5,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { CARD_HEADING, CARD_PANEL } from "@/lib/company-card-ui";
 import type { ShowcaseOffer } from "@/lib/products/offers-read";
 import { StockLine } from "@/components/product/stock-line";
+import { LineIcon } from "@/components/icons/line-icon";
 
 /**
  * Витрина товаров и услуг (слайс BC, вид — BY). Одна на две поверхности: страницу
@@ -49,7 +50,7 @@ export function CardOffers({
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={r.photoUrl} alt="" loading="lazy" className="h-full w-full object-cover" />
               ) : (
-                <span className="text-2xl opacity-40" aria-hidden>📦</span>
+                <LineIcon name="box" className="h-7 w-7 opacity-40" />
               )}
             </div>
             <div className="min-w-0 flex-1">

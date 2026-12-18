@@ -14,6 +14,7 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { SCOPE_WORLD } from "@/lib/catalog/scope";
+import { LineIcon } from "@/components/icons/line-icon";
 
 const YEAR = 60 * 60 * 24 * 365;
 
@@ -98,7 +99,7 @@ export function ScopeBar(props: ScopeBarProps) {
         className="flex w-full min-h-12 items-center gap-2 rounded-xl border border-hairline bg-card px-3.5 py-2 text-start"
         aria-expanded={open}
       >
-        <span aria-hidden>📍</span>
+        <LineIcon name="pin" />
         {/* Подпись догадки видна и на телефоне: иначе человек не поймёт, почему ему
             показывают Германию, а молча выдать догадку за факт нельзя (правило BD). */}
         <span className="min-w-0 flex-1">
@@ -118,10 +119,10 @@ export function ScopeBar(props: ScopeBarProps) {
               onClick={pickWorld}
               className={`min-h-11 rounded-lg border px-3 text-sm ${props.mode === "world" ? "border-accent bg-accent text-accent-foreground font-medium" : "border-hairline"}`}
             >
-              🌍 {props.labels.world}
+              <LineIcon name="globe" className="me-1 inline h-[13px] w-[13px] align-[-2px]" />{props.labels.world}
             </button>
             <button type="button" onClick={near} className="min-h-11 rounded-lg border border-hairline px-3 text-sm">
-              📍 {props.labels.near}
+              <LineIcon name="pin" className="me-1 inline h-[13px] w-[13px] align-[-2px]" />{props.labels.near}
             </button>
           </div>
           {busy ? (

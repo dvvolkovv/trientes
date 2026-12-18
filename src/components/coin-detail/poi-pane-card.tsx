@@ -212,7 +212,7 @@ export function PoiPaneCard({
               продавца не должно спорить за внимание с адресом и часами. */}
           {poi.promo && (
             <a href={`/${locale}/promo/${poi.promo.id}`} className={`${ROW_BTN} text-accent`}>
-              <span aria-hidden>🎁</span>
+              <LineIcon name="gift" />
               <span className="flex-1 truncate text-start">{poi.promo.title}</span>
             </a>
           )}
@@ -240,9 +240,7 @@ export function PoiPaneCard({
           />
           {poi.address && (
             <div className="flex gap-2 text-[13px] leading-snug">
-              <span aria-hidden className="w-5 shrink-0 text-center text-muted">
-                📍
-              </span>
+              <LineIcon name="pin" className="mt-[1px] h-5 w-5 shrink-0 text-muted" />
               <span className="flex-1">{poi.address}</span>
             </div>
           )}
@@ -299,7 +297,7 @@ export function PoiPaneCard({
           ) : null}
 
           <button type="button" onClick={onStreetView} className={`${ROW_BTN} ${near ? "border-up" : ""}`}>
-            <span aria-hidden>👁</span>
+            <LineIcon name="eye" />
             {t("streetview")}
             {near && <span className="ms-auto text-[11px] text-up">{t("streetviewNear")}</span>}
           </button>
@@ -316,7 +314,7 @@ export function PoiPaneCard({
               onClick={() => setReportOpen(true)}
               className={`${ROW_BTN} text-muted`}
             >
-              <span aria-hidden>🚩</span>
+              <LineIcon name="flag" />
               {t("report.button")}
             </button>
           )}
