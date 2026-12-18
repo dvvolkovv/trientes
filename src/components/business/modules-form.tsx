@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {
   ADMIN_TILE_CHOICE,
@@ -17,7 +18,8 @@ import {
   type BusinessActivity,
   type ModuleKey,
 } from "@/lib/modules/registry";
-import { setCompanyActivities, setCompanyModule } from "@/app/actions/company-modules";
+import { companyMode, LAUNCH_MODES, type LaunchMode } from "@/lib/modules/mode";
+import { setCompanyActivities, setCompanyModule, setCompanyMode } from "@/app/actions/company-modules";
 
 /**
  * Выбор видов деятельности и ручное управление модулями (слайс GS).
@@ -41,6 +43,7 @@ export function ModulesForm({
   kybApproved: boolean;
   tilesPerModule: Record<string, number>;
 }) {
+  const router = useRouter();
   const t = useTranslations("business.modules");
   const tc = useTranslations("common");
   const [chosen, setChosen] = useState<BusinessActivity[]>(activities);
@@ -50,6 +53,7 @@ export function ModulesForm({
   const [pending, start] = useTransition();
 
   const dirty = chosen.join(",") !== activities.join(",");
+  const mode = companyMode(modules);
 
   function toggleActivity(key: BusinessActivity) {
     setSaved(false);
@@ -68,6 +72,28 @@ export function ModulesForm({
       setSaved(true);
       // Пересчитываем показ тем же правилом, что сервер: пустой выбор снова открывает всё.
       setModules(enabledModules(res.activities, {}));
+    });
+  }
+
+  /**
+   * Режим работы (слайс GT, шаг 2 мастера). Своей колонки у него нет — он производная от
+   * включённых денежных модулей, и набор здесь пересчитывается **той же** функцией, что на
+   * сервере: вторая копия правила показала бы человеку не то, что запишется (решение BF).
+   */
+  function switchMode(mode: LaunchMode) {
+    setSaved(false);
+    start(async () => {
+      const res = await setCompanyMode(companyId, mode);
+      if (!res.ok) {
+        setError(t(`error.${res.reason}`));
+        return;
+      }
+      setError(null);
+      // Набор перечитываем с сервера, а не пересчитываем здесь: «продажи» снимают
+      // переопределения, а прочие (выключенный руками модуль) остаются — браузер их не
+      // знает, и вторая правда разошлась бы с первой (правило BI). Нажатие редкое, так
+      // что обновление страницы тут дешевле второго источника истины (разбор GB).
+      router.refresh();
     });
   }
 
@@ -108,6 +134,27 @@ export function ModulesForm({
         <button type="button" onClick={save} disabled={!dirty || pending} className={saveButtonClass(dirty)}>
           {dirty ? tc("saveChanges") : saved ? t("saved") : tc("allSaved")}
         </button>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-lg font-semibold">{t("mode.heading")}</h2>
+        <p className="text-sm text-muted-foreground">{t("mode.hint")}</p>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {LAUNCH_MODES.map((key) => (
+            <button
+              key={key}
+              type="button"
+              disabled={pending}
+              onClick={() => switchMode(key)}
+              className={`${ADMIN_TILE_CHOICE} ${adminChoiceLook(null, mode === key).className}`}
+            >
+              <span className="block text-[13px] font-semibold">{t(`mode.${key}`)}</span>
+              <span className="mt-1 block text-[11.5px] font-normal leading-snug text-muted">
+                {t(`mode.${key}Hint`)}
+              </span>
+            </button>
+          ))}
+        </div>
       </section>
 
       <section className="space-y-3">

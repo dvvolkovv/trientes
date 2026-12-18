@@ -2425,9 +2425,84 @@
         "core_locked": "O núcleo não pode ser desativado.",
         "forbidden": "Somente o proprietário pode alterar atividades e módulos.",
         "unauth": "Faça login novamente.",
-        "not_found": "Empresa não encontrada."
+        "not_found": "Empresa não encontrada.",
+        "mode_invalid": "Não conhecemos esse modo de trabalho"
       },
-      "offCount": "Seções desativadas: {count}. Abra para ativar o caixa, relatórios ou pagamentos"
+      "offCount": "Seções desativadas: {count}. Abra para ativar o caixa, relatórios ou pagamentos",
+      "mode": {
+        "heading": "Modo de trabalho",
+        "hint": "Somente anúncio significa sem caixa, sem relatórios e sem aceitação de pagamento — o painel mantém a vitrine e o mapa. Você pode mudar a qualquer momento.",
+        "ads": "Somente anúncio",
+        "adsHint": "Card, pontos no mapa, produtos e serviços com preços, promoções.",
+        "sales": "Anúncio e vendas",
+        "salesHint": "Tudo acima mais caixa, relatórios e contabilidade em cripto; a aceitação de pagamentos abre após a checagem da empresa.",
+        "current": "Agora: {mode}"
+      }
+    },
+    "launch": {
+      "title": "Lançando o negócio",
+      "subtitle": "Sete etapas, e só as que sua empresa precisa. Nada aqui é um formulário separado: cada etapa leva à página onde esse trabalho já é feito.",
+      "heading": "Lançar",
+      "progress": "{done} de {total}",
+      "open": "Continuar o lançamento",
+      "openHint": "Etapas restantes: {count}",
+      "note": "As etapas são um guia, não um portão: qualquer página permanece aberta, e a ordem é sua. A barra conta apenas as etapas de que sua empresa precisa.",
+      "optional": "opcional",
+      "missing": "Ainda necessário: {list}",
+      "step": {
+        "profile": "Dados da empresa",
+        "activities": "Atividades da empresa e modo de trabalho",
+        "place": "Card e ponto no mapa",
+        "items": "Produtos, serviços, aulas",
+        "marketing": "Marketing",
+        "payments": "Aceitar pagamento",
+        "publish": "Publicação"
+      },
+      "todoHint": {
+        "profile": "Razão social, país e cidade — o moderador os lê ao decidir sobre a listagem.",
+        "activities": "Escolha o que a empresa faz: o painel manterá apenas as seções de que você precisa.",
+        "place": "Preencha a descrição e o logo, adicione o ponto onde os clientes chegam.",
+        "items": "Crie o primeiro passaporte com seu preço — é isso que aparece na vitrine",
+        "marketing": "Uma promoção, um banner no cartão ou uma taxa de cashback",
+        "payments": "Conecte o link de pagamento para que o botão Pagar apareça no cartão",
+        "publish": "Envie a solicitação quando o cartão estiver pronto"
+      },
+      "doneHint": {
+        "profile": "Os detalhes estão em ordem",
+        "activities": "As atividades foram escolhidas, o painel foi ajustado para elas",
+        "place": "O cartão está preenchido e o ponto está no mapa",
+        "items": "Há algo para vender e está disponível",
+        "marketing": "O marketing foi iniciado",
+        "payments": "O pagamento está sendo aceito",
+        "publish": "A empresa está na vitrine"
+      },
+      "waiting": {
+        "publish": "A solicitação está com um moderador — nada é necessário de você"
+      },
+      "blocked": {
+        "kyb": "Abre depois que a verificação da empresa (KYB) for aprovada",
+        "suspended": "A empresa foi retirada da vitrine pela supervisão — o motivo está no cartão"
+      },
+      "need": {
+        "displayName": "nome de exibição",
+        "legalName": "razão social",
+        "country": "país",
+        "city": "cidade",
+        "description": "descrição",
+        "logo": "logo",
+        "point": "ponto no mapa",
+        "item": "primeira posição com um preço",
+        "stock": "estoque em uma prateleira",
+        "schedule": "uma aula no cronograma"
+      },
+      "kyb": {
+        "heading": "Verificação da empresa (KYB)",
+        "none": "Não enviada. É necessária para aceitar pagamento, e não é necessária para a vitrine ou o caixa",
+        "waiting": "Os documentos estão com um moderador — nada é necessário de você",
+        "approved": "Aprovada. Aceitar pagamento está liberado",
+        "rejected": "A verificação não foi aceita. Corrija o que está listado abaixo e envie novamente",
+        "cta": "Enviar documentos"
+      }
     }
   },
   "cabinet": {
@@ -7865,7 +7940,8 @@
       "PRODUCT_IMAGE_GENERATED": "Imagem do produto criada com IA",
       "PRODUCT_IMAGE_SAVED": "Imagem de IA salva no passaporte",
       "COMPANY_ACTIVITIES_SET": "Atividades comerciais definidas",
-      "COMPANY_MODULE_SET": "Módulo do painel alternado"
+      "COMPANY_MODULE_SET": "Módulo do painel alternado",
+      "COMPANY_MODE_SET": "Modo de trabalho alterado"
     }
   },
   "cabinetTasks": {

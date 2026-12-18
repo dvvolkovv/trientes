@@ -56,6 +56,14 @@ const LANGUAGE_NAMES: Record<string, string> = {
 const GLOSSARY: Record<string, string> = {
   ru: [
     "Trientes — brand name, never translate.",
+    // Слайс GT: мастер запуска предприятия. «Company details» — именно «данные компании»:
+    // «карточка предприятия» занята шагом «Карточка и точка на карте», и одно слово на две
+    // вещи — болезнь BQ. «Optional» рядом с подсказкой шага по-русски «по желанию».
+    "company details (launch step) → данные компании, never «карточка предприятия»",
+    "optional (a step that is not required) → по желанию",
+    "work mode → режим работы; advertising only → только реклама",
+    "business activities → виды деятельности, never «занятия» (занятие — тип позиции)",
+    "Pay button → кнопка «Оплатить»; company details → данные компании, never «реквизиты»",
     // Слайс FS: обмен монеты между её сетями (TAL ↔ tTAL) по-русски «перенос
     // между сетями» — «трансфер» калька, а «перевод» занят переводами в самой
     // сети Taler (следующий слайс), и одно слово на две вещи — болезнь BQ.
@@ -364,6 +372,14 @@ const GLOSSARY: Record<string, string> = {
   ].join("\n"),
   hr: [
     "Trientes — brand name, never translate.",
+    // Слайс GT: мастер запуска предприятия. «Company details» — именно «данные компании»:
+    // «карточка предприятия» занята шагом «Карточка и точка на карте», и одно слово на две
+    // вещи — болезнь BQ. «Optional» рядом с подсказкой шага по-русски «по желанию».
+    "company details (launch step) → данные компании, never «карточка предприятия»",
+    "optional (a step that is not required) → по желанию",
+    "work mode → режим работы; advertising only → только реклама",
+    "business activities → виды деятельности, never «занятия» (занятие — тип позиции)",
+    "Pay button → кнопка «Оплатить»; company details → данные компании, never «реквизиты»",
     "coin → kovanica; token → token; blockchain → blockchain; wallet → novčanik",
     "exchange (trading venue) → burza; swap → zamjena; DEX → DEX",
     "watchlist → popis praćenja; market cap → tržišna kapitalizacija",
@@ -379,6 +395,14 @@ const GLOSSARY: Record<string, string> = {
   ].join("\n"),
   sk: [
     "Trientes — brand name, never translate.",
+    // Слайс GT: мастер запуска предприятия. «Company details» — именно «данные компании»:
+    // «карточка предприятия» занята шагом «Карточка и точка на карте», и одно слово на две
+    // вещи — болезнь BQ. «Optional» рядом с подсказкой шага по-русски «по желанию».
+    "company details (launch step) → данные компании, never «карточка предприятия»",
+    "optional (a step that is not required) → по желанию",
+    "work mode → режим работы; advertising only → только реклама",
+    "business activities → виды деятельности, never «занятия» (занятие — тип позиции)",
+    "Pay button → кнопка «Оплатить»; company details → данные компании, never «реквизиты»",
     "coin → minca; token → token; blockchain → blockchain; wallet → peňaženka",
     "exchange (trading venue) → burza; swap → výmena; DEX → DEX",
     "watchlist → zoznam sledovaných; market cap → trhová kapitalizácia",

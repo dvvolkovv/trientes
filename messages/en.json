@@ -2425,9 +2425,84 @@
         "core_locked": "The core cannot be switched off.",
         "forbidden": "Only the owner can change activities and modules.",
         "unauth": "Sign in again.",
-        "not_found": "Company not found."
+        "not_found": "Company not found.",
+        "mode_invalid": "We do not know this work mode."
       },
-      "offCount": "Sections switched off: {count}. Open to turn on the till, reports or payments."
+      "offCount": "Sections switched off: {count}. Open to turn on the till, reports or payments.",
+      "mode": {
+        "heading": "Work mode",
+        "hint": "Advertising only means no till, no reports and no payment acceptance — the cabinet keeps the showcase and the map. You can switch at any time.",
+        "ads": "Advertising only",
+        "adsHint": "Card, points on the map, goods and services with prices, promos.",
+        "sales": "Advertising and sales",
+        "salesHint": "Everything above plus till, reports and crypto accounting; payment acceptance opens after the company check.",
+        "current": "Now: {mode}"
+      }
+    },
+    "launch": {
+      "title": "Launching the business",
+      "subtitle": "Seven steps, and only the ones your company needs. Nothing here is a separate form: every step takes you to the page where that work is already done.",
+      "heading": "Launch",
+      "progress": "{done} of {total}",
+      "open": "Continue the launch",
+      "openHint": "Steps left: {count}",
+      "note": "The steps are a guide, not a gate: any page stays open, and the order is yours. The bar counts only the steps that your company needs.",
+      "optional": "optional",
+      "missing": "Still needed: {list}",
+      "step": {
+        "profile": "Company details",
+        "activities": "Business activities and work mode",
+        "place": "Card and the point on the map",
+        "items": "Goods, services, classes",
+        "marketing": "Marketing",
+        "payments": "Accepting payment",
+        "publish": "Publication"
+      },
+      "todoHint": {
+        "profile": "Legal name, country and city — the moderator reads them when deciding on the listing.",
+        "activities": "Choose what the company does: the cabinet will keep only the sections you need.",
+        "place": "Fill in the description and the logo, add the point where customers come.",
+        "items": "Create the first passport with its price — that is what the showcase shows.",
+        "marketing": "A promo, a banner on the card or a cashback rate.",
+        "payments": "Connect the payment link so the Pay button appears on the card.",
+        "publish": "Submit the application once the card is ready."
+      },
+      "doneHint": {
+        "profile": "Details are in place.",
+        "activities": "Activities are chosen, the cabinet is tuned to them.",
+        "place": "The card is filled in and the point is on the map.",
+        "items": "There is something to sell and it is available.",
+        "marketing": "Marketing has been started.",
+        "payments": "Payment is being accepted.",
+        "publish": "The company is on the showcase."
+      },
+      "waiting": {
+        "publish": "The application is with a moderator — nothing is needed from you."
+      },
+      "blocked": {
+        "kyb": "Opens after the company check (KYB) is approved.",
+        "suspended": "The company has been taken off the showcase by supervision — the reason is on the card."
+      },
+      "need": {
+        "displayName": "display name",
+        "legalName": "legal name",
+        "country": "country",
+        "city": "city",
+        "description": "description",
+        "logo": "logo",
+        "point": "point on the map",
+        "item": "first position with a price",
+        "stock": "stock on a shelf",
+        "schedule": "a class in the schedule"
+      },
+      "kyb": {
+        "heading": "Company check (KYB)",
+        "none": "Not submitted. It is needed for accepting payment, and not needed for the showcase or the till.",
+        "waiting": "Documents are with a moderator — nothing is needed from you.",
+        "approved": "Approved. Accepting payment is open.",
+        "rejected": "The check was not accepted. Fix what is named below and submit again.",
+        "cta": "Submit documents"
+      }
     }
   },
   "cabinet": {
@@ -7865,7 +7940,8 @@
       "PRODUCT_IMAGE_GENERATED": "Product picture made with AI",
       "PRODUCT_IMAGE_SAVED": "AI picture saved to the passport",
       "COMPANY_ACTIVITIES_SET": "Business activities set",
-      "COMPANY_MODULE_SET": "Cabinet module switched"
+      "COMPANY_MODULE_SET": "Cabinet module switched",
+      "COMPANY_MODE_SET": "Work mode switched"
     }
   },
   "cabinetTasks": {

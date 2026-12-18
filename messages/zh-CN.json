@@ -2425,9 +2425,84 @@
         "core_locked": "核心模块无法关闭",
         "forbidden": "只有所有者可以更改活动与模块",
         "unauth": "请重新登录",
-        "not_found": "未找到公司"
+        "not_found": "未找到公司",
+        "mode_invalid": "我们不知道这种工作模式"
       },
-      "offCount": "已关闭的部分：{count} 打开以启用收银、报表或支付"
+      "offCount": "已关闭的部分：{count} 打开以启用收银、报表或支付",
+      "mode": {
+        "heading": "工作模式",
+        "hint": "仅广告意味着没有收银、没有报表、也不接受支付——后台只保留橱窗和地图展示。你可以随时切换",
+        "ads": "仅广告",
+        "adsHint": "卡片、地图上的点位、带价格的商品和服务、促销信息",
+        "sales": "广告和销售",
+        "salesHint": "包含上面所有功能，加上收银、报表和加密记账；公司审核通过后开启收款功能",
+        "current": "当前：{mode}"
+      }
+    },
+    "launch": {
+      "title": "启动业务",
+      "subtitle": "七个步骤，只包含你公司需要的部分。这里没有单独的表单：每个步骤都会带你进入相应页面，在那里工作已经完成",
+      "heading": "启动",
+      "progress": "{done} / {total}",
+      "open": "继续启动流程",
+      "openHint": "剩余步骤：{count}",
+      "note": "这些步骤是指引，而不是门槛：任何页面始终开放，顺序由你决定。进度条只统计你公司需要的步骤",
+      "optional": "可选",
+      "missing": "仍需完成：{list}",
+      "step": {
+        "profile": "公司详情",
+        "activities": "业务活动和工作方式",
+        "place": "卡片和地图上的位置点",
+        "items": "商品、服务、课程",
+        "marketing": "营销",
+        "payments": "接受支付",
+        "publish": "发布"
+      },
+      "todoHint": {
+        "profile": "法定名称、国家和城市——版主会在决定是否上架时查看这些信息",
+        "activities": "选择公司从事的业务：后台只会保留你需要的板块",
+        "place": "填写描述和 logo，添加顾客前往的地点",
+        "items": "创建第一个带价格的“通行证”——展示柜会展示它",
+        "marketing": "一个促销活动、卡片上的横幅或返现比例",
+        "payments": "连接支付链接，这样卡片上就会出现“支付”按钮",
+        "publish": "卡片准备好后提交申请"
+      },
+      "doneHint": {
+        "profile": "详细信息已就绪",
+        "activities": "业务活动已选择，后台已根据其进行调整",
+        "place": "卡片已填写，位置点已在地图上",
+        "items": "已有可售内容并且可用",
+        "marketing": "营销已启动",
+        "payments": "支付已在接受中",
+        "publish": "公司已在展示柜中"
+      },
+      "waiting": {
+        "publish": "申请已交由版主处理——你无需再做任何事"
+      },
+      "blocked": {
+        "kyb": "在公司审核（KYB）通过后开放",
+        "suspended": "公司已被监管从展示柜下架——原因在卡片上"
+      },
+      "need": {
+        "displayName": "展示名称",
+        "legalName": "法定名称",
+        "country": "国家",
+        "city": "城市",
+        "description": "描述",
+        "logo": "logo",
+        "point": "地图上的位置点",
+        "item": "第一条带价格的条目",
+        "stock": "货架上的库存",
+        "schedule": "日程表中的一节课程"
+      },
+      "kyb": {
+        "heading": "公司审核（KYB）",
+        "none": "尚未提交。它是接受支付所必需的，但展示柜和收银台不需要",
+        "waiting": "文件已交由版主处理——你无需再做任何事",
+        "approved": "已通过。可以开始接受支付",
+        "rejected": "审核未通过。请修正下方所列内容后再次提交",
+        "cta": "提交文件"
+      }
     }
   },
   "cabinet": {
@@ -7865,7 +7940,8 @@
       "PRODUCT_IMAGE_GENERATED": "使用 AI 生成了商品图片",
       "PRODUCT_IMAGE_SAVED": "AI 图片已保存到通行证",
       "COMPANY_ACTIVITIES_SET": "已设置业务活动",
-      "COMPANY_MODULE_SET": "Cabinet 模块已切换"
+      "COMPANY_MODULE_SET": "Cabinet 模块已切换",
+      "COMPANY_MODE_SET": "工作模式已切换"
     }
   },
   "cabinetTasks": {

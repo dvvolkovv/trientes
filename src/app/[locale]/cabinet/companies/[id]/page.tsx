@@ -24,6 +24,8 @@ import { NOT_DELETED, LIVE_POINT } from "@/lib/soft-delete";
 import { CompanyDocsSection } from "@/components/business/company-docs-section";
 import { AttentionBlock } from "@/components/business/attention-block";
 import { companyAttention } from "@/lib/cabinet/company-attention";
+import { launchFacts } from "@/lib/modules/launch-read";
+import { launchSteps, launchProgress, launchPending } from "@/lib/modules/launch";
 import { mapPresence } from "@/lib/cabinet/map-presence";
 import { PublicFieldsForm } from "@/components/business/public-fields-form";
 import { TaxRegimeForm } from "@/components/business/tax-regime-form";
@@ -62,6 +64,7 @@ export default async function CompanyManagementPage({
   // болезнь, что «Сообщения клиентов» против «Сообщения покупателей» в BQ.
   const td = await getTranslations("cabinetDashboard");
   const tModules = await getTranslations("business.modules");
+  const tLaunch = await getTranslations("business.launch");
   const { userId, company, role, permissions } = await getViewerCompanyById(id);
   if (!userId) redirect(`/${locale}/login`);
   if (!company) notFound();
@@ -114,6 +117,10 @@ export default async function CompanyManagementPage({
   const offModulesCount = MODULE_KEYS.filter(
     (k) => k !== "core" && !modules.modules.includes(k),
   ).length;
+  // Полоса запуска (слайс GT). Считается только владельцу: мастер показывает состояние
+  // проверки и приёма оплаты, а это владельческое (как `/modules` GS и `/payments` CP).
+  const launch = isOwner && !editing ? launchSteps(await launchFacts(company)) : null;
+  const launchLeft = launch ? launch.filter((s) => !s.optional && s.state === "todo").length : 0;
   const groups = visibleGroups(gate);
   const dashCards = visibleDashCards(permissions);
   const counts = groups.length > 0 ? await countsFor(company.id, canSeeSection(permissions, "sales")) : null;
@@ -172,6 +179,27 @@ export default async function CompanyManagementPage({
       )}
 
       <AttentionBlock locale={locale} companyId={company.id} attention={attention} />
+
+      {/* Дверь к мастеру запуска (слайс GT). Стоит, пока есть шаг, который ждёт владельца;
+          закрыты все — блок исчезает, а адрес остаётся живым (ссылка в ряду с модулями).
+          Пустая строка «запуск завершён» каждый раз приучила бы не читать шапку (AA). */}
+      {launch && launchPending(launch) ? (
+        <Link
+          href={`${base}/start`}
+          className="block rounded-md border border-accent/30 bg-accent/10 p-4 transition-colors hover:border-accent/60"
+        >
+          <div className="mb-1 flex items-baseline justify-between gap-3">
+            <span className="text-xs uppercase tracking-wider text-accent">{tLaunch("heading")}</span>
+            <span className="num text-[13px] text-muted">
+              {tLaunch("progress", launchProgress(launch))}
+            </span>
+          </div>
+          <div className="text-sm font-semibold">{tLaunch("open")}</div>
+          <div className="mt-0.5 text-[12px] text-muted">
+            {tLaunch("openHint", { count: launchLeft })}
+          </div>
+        </Link>
+      ) : null}
 
       {presence && (
         <div className="rounded-md border border-amber-500/30 bg-amber-500/10 p-4">
@@ -310,6 +338,9 @@ export default async function CompanyManagementPage({
                   {offModulesCount > 0 ? (
                     <p className="text-[12px] text-muted">{tModules("offCount", { count: offModulesCount })}</p>
                   ) : null}
+                  <Link href={`${base}/start`} className={ADMIN_BUTTON_SECONDARY}>
+                    {tLaunch("title")}
+                  </Link>
                 </div>
               ) : null}
               <PublicFieldsForm

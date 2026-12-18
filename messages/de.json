@@ -950,7 +950,7 @@
         "m": "Min"
       },
       "ad": {
-        "title": "Material",
+        "title": "Werbemittel",
         "publishSummary": "Erstveröffentlichung",
         "revisionSummary": "Änderungen angefordert: {count}",
         "publishHint": "Genau so werden es Käufer sehen und hören.",
@@ -2425,9 +2425,84 @@
         "core_locked": "Der Kern kann nicht ausgeschaltet werden.",
         "forbidden": "Nur der Inhaber kann Aktivitäten und Module ändern.",
         "unauth": "Melden Sie sich erneut an.",
-        "not_found": "Unternehmen nicht gefunden."
+        "not_found": "Unternehmen nicht gefunden.",
+        "mode_invalid": "Diesen Arbeitsmodus kennen wir nicht"
       },
-      "offCount": "Sektionen deaktiviert: {count}. Öffnen, um Kasse, Berichte oder Zahlungen zu aktivieren"
+      "offCount": "Sektionen deaktiviert: {count}. Öffnen, um Kasse, Berichte oder Zahlungen zu aktivieren",
+      "mode": {
+        "heading": "Arbeitsmodus",
+        "hint": "Nur Werbung bedeutet: keine Kasse, keine Berichte und keine Zahlungsannahme – im Cabinet bleiben die Karte und der Eintrag auf der Landkarte. Du kannst jederzeit umschalten.",
+        "ads": "Nur Werbung",
+        "adsHint": "Karte, Punkte auf der Landkarte, Waren und Dienstleistungen mit Preisen, Aktionen.",
+        "sales": "Werbung und Verkauf",
+        "salesHint": "Alles oben plus Kasse, Berichte und Krypto-Buchhaltung; die Zahlungsannahme öffnet nach der Unternehmensprüfung.",
+        "current": "Jetzt: {mode}"
+      }
+    },
+    "launch": {
+      "title": "Geschäftsstart",
+      "subtitle": "Sieben Schritte, und nur die, die dein Unternehmen braucht. Nichts davon ist ein separates Formular: Jeder Schritt führt dich auf die Seite, auf der diese Arbeit bereits erledigt wird.",
+      "heading": "Start",
+      "progress": "{done} von {total}",
+      "open": "Start fortsetzen",
+      "openHint": "Verbleibende Schritte: {count}",
+      "note": "Die Schritte sind eine Anleitung, keine Schranke: Jede Seite bleibt offen, und die Reihenfolge bestimmst du. Die Leiste zählt nur die Schritte, die dein Unternehmen braucht.",
+      "optional": "optional",
+      "missing": "Noch nötig: {list}",
+      "step": {
+        "profile": "Unternehmensdaten",
+        "activities": "Geschäftstätigkeiten und Arbeitsmodus",
+        "place": "Karte und Standort auf der Landkarte",
+        "items": "Waren, Dienstleistungen, Kurse",
+        "marketing": "Marketing",
+        "payments": "Zahlungsannahme",
+        "publish": "Veröffentlichung"
+      },
+      "todoHint": {
+        "profile": "Rechtlicher Name, Land und Stadt – der Moderator liest sie, wenn er über die Listung entscheidet.",
+        "activities": "Wähle, was das Unternehmen tut: Das Cabinet behält nur die Bereiche, die du brauchst.",
+        "place": "Beschreibung und Logo ausfüllen, den Ort hinzufügen, an den die Kunden kommen.",
+        "items": "Den ersten Pass mit seinem Preis anlegen – genau das zeigt das Schaufenster.",
+        "marketing": "Eine Aktion, ein Banner auf der Karte oder ein Cashback-Satz.",
+        "payments": "Den Zahlungslink verbinden, damit der Pay-Button auf der Karte erscheint.",
+        "publish": "Den Antrag einreichen, sobald die Karte fertig ist."
+      },
+      "doneHint": {
+        "profile": "Daten sind vorhanden.",
+        "activities": "Tätigkeiten sind gewählt, das Cabinet ist darauf abgestimmt.",
+        "place": "Die Karte ist ausgefüllt und der Punkt ist auf der Landkarte.",
+        "items": "Es gibt etwas zu verkaufen und es ist verfügbar.",
+        "marketing": "Marketing wurde gestartet.",
+        "payments": "Zahlungen werden angenommen.",
+        "publish": "Das Unternehmen ist im Schaufenster."
+      },
+      "waiting": {
+        "publish": "Die Bewerbung liegt bei einer Moderation – von dir ist nichts weiter nötig"
+      },
+      "blocked": {
+        "kyb": "Öffnet nach Genehmigung der Firmenprüfung (KYB)",
+        "suspended": "Das Unternehmen wurde von der Aufsicht aus dem Showcase entfernt – der Grund steht auf der Karte"
+      },
+      "need": {
+        "displayName": "Anzeigename",
+        "legalName": "Rechtlicher Name",
+        "country": "Land",
+        "city": "Stadt",
+        "description": "Beschreibung",
+        "logo": "Logo",
+        "point": "Punkt auf der Karte",
+        "item": "erste Position mit einem Preis",
+        "stock": "Bestand im Regal",
+        "schedule": "ein Kurs im Stundenplan"
+      },
+      "kyb": {
+        "heading": "Firmenprüfung (KYB)",
+        "none": "Nicht eingereicht. Wird für die Zahlungsannahme benötigt, aber nicht für den Showcase oder die Kasse",
+        "waiting": "Die Dokumente liegen bei einer Moderation – von dir ist nichts weiter nötig",
+        "approved": "Genehmigt. Zahlungsannahme ist freigeschaltet",
+        "rejected": "Die Prüfung wurde nicht akzeptiert. Behebe, was unten genannt ist, und reiche erneut ein",
+        "cta": "Dokumente einreichen"
+      }
     }
   },
   "cabinet": {
@@ -7865,7 +7940,8 @@
       "PRODUCT_IMAGE_GENERATED": "Produktbild mit KI erstellt",
       "PRODUCT_IMAGE_SAVED": "KI-Bild im Pass gespeichert",
       "COMPANY_ACTIVITIES_SET": "Geschäftstätigkeiten festgelegt",
-      "COMPANY_MODULE_SET": "Cabinet-Modul gewechselt"
+      "COMPANY_MODULE_SET": "Cabinet-Modul gewechselt",
+      "COMPANY_MODE_SET": "Arbeitsmodus gewechselt"
     }
   },
   "cabinetTasks": {

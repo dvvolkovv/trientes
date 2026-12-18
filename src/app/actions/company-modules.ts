@@ -15,6 +15,7 @@ import {
   type BusinessActivity,
   type ModuleKey,
 } from "@/lib/modules/registry";
+import { isLaunchMode, modeOverrides } from "@/lib/modules/mode";
 import type { Prisma } from "@prisma/client";
 
 /**
@@ -98,6 +99,41 @@ export async function setCompanyModule(companyId: string, key: string, value: bo
   });
   revalidatePath("/", "layout");
   return { ok: true as const };
+}
+
+/**
+ * Режим работы предприятия (слайс GT, ТЗ шаг 2 мастера). Своей колонки у режима нет: он
+ * выражается переопределениями денежных модулей (`src/lib/modules/mode.ts`), и у факта
+ * один автор (правило BI).
+ *
+ * «Реклама» выключает все четыре поимённо, «продажи» **снимают** переопределения — третье
+ * состояние у `setCompanyModule` уже есть, и двух путей к одному состоянию не заводим (BW).
+ */
+export async function setCompanyMode(companyId: string, mode: string) {
+  const gate = await ownerGate(companyId);
+  if (!gate.ok) return { ok: false as const, reason: gate.userId ? ("forbidden" as const) : ("unauth" as const) };
+  if (!isLaunchMode(mode)) return { ok: false as const, reason: "mode_invalid" as const };
+
+  const company = await prisma.company.findFirst({
+    where: { id: companyId, ...NOT_DELETED },
+    select: { id: true, displayName: true, moduleOverrides: true },
+  });
+  if (!company) return { ok: false as const, reason: "not_found" as const };
+
+  const next = modeOverrides(mode, parseModuleOverrides(company.moduleOverrides));
+  await prisma.company.update({
+    where: { id: company.id },
+    data: { moduleOverrides: next as unknown as Prisma.InputJsonValue },
+  });
+  await logCompanyAction({
+    companyId,
+    actorUserId: gate.userId,
+    action: "COMPANY_MODE_SET",
+    subject: company.displayName,
+    meta: { mode },
+  });
+  revalidatePath("/", "layout");
+  return { ok: true as const, mode };
 }
 
 export type { BusinessActivity, ModuleKey };

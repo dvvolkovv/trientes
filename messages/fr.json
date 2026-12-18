@@ -2425,9 +2425,84 @@
         "core_locked": "Le noyau ne peut pas être désactivé",
         "forbidden": "Seul le propriétaire peut modifier les activités et les modules",
         "unauth": "Reconnectez-vous",
-        "not_found": "Entreprise introuvable"
+        "not_found": "Entreprise introuvable",
+        "mode_invalid": "Nous ne connaissons pas ce mode de fonctionnement"
       },
-      "offCount": "Sections désactivées : {count}. Ouvrez pour activer la caisse, les rapports ou les paiements"
+      "offCount": "Sections désactivées : {count}. Ouvrez pour activer la caisse, les rapports ou les paiements",
+      "mode": {
+        "heading": "Mode de fonctionnement",
+        "hint": "« Publicité uniquement » signifie pas de caisse, pas de rapports et pas d’acceptation de paiements — le cabinet garde la vitrine et la carte. Vous pouvez changer à tout moment",
+        "ads": "Publicité uniquement",
+        "adsHint": "Fiche, points sur la carte, biens et services avec prix, promos",
+        "sales": "Publicité et ventes",
+        "salesHint": "Tout ce qui précède plus caisse, rapports et comptabilité crypto ; l’acceptation de paiements s’ouvre après la vérification de l’entreprise",
+        "current": "Actuellement : {mode}"
+      }
+    },
+    "launch": {
+      "title": "Lancement de l’entreprise",
+      "subtitle": "Sept étapes, et seulement celles dont votre entreprise a besoin. Rien ici n’est un formulaire séparé : chaque étape vous mène à la page où ce travail est déjà fait",
+      "heading": "Lancement",
+      "progress": "{done} sur {total}",
+      "open": "Continuer le lancement",
+      "openHint": "Étapes restantes : {count}",
+      "note": "Les étapes sont un guide, pas un portail : chaque page reste ouverte, et l’ordre vous appartient. La barre ne compte que les étapes dont votre entreprise a besoin",
+      "optional": "facultatif",
+      "missing": "Encore nécessaire : {list}",
+      "step": {
+        "profile": "Informations sur l’entreprise",
+        "activities": "Activités et mode de fonctionnement",
+        "place": "Fiche et point sur la carte",
+        "items": "Biens, services, cours",
+        "marketing": "Marketing",
+        "payments": "Acceptation des paiements",
+        "publish": "Publication"
+      },
+      "todoHint": {
+        "profile": "Raison sociale, pays et ville — le modérateur les lit pour décider de l’ajout à la liste",
+        "activities": "Choisissez ce que fait l’entreprise : le cabinet ne gardera que les sections dont vous avez besoin",
+        "place": "Remplissez la description et le logo, ajoutez le point où les clients viennent",
+        "items": "Créez le premier passeport avec son prix — c’est ce que la vitrine affiche",
+        "marketing": "Une promo, une bannière sur la fiche ou un taux de cashback",
+        "payments": "Connectez le lien de paiement pour que le bouton Payer apparaisse sur la fiche",
+        "publish": "Envoyez la demande une fois que la fiche est prête"
+      },
+      "doneHint": {
+        "profile": "Les informations sont en place",
+        "activities": "Les activités sont choisies, le cabinet est ajusté en conséquence",
+        "place": "La fiche est remplie et le point est sur la carte",
+        "items": "Il y a quelque chose à vendre et c’est disponible",
+        "marketing": "Le marketing a été lancé",
+        "payments": "Les paiements sont acceptés",
+        "publish": "L’entreprise est sur la vitrine"
+      },
+      "waiting": {
+        "publish": "La demande est chez un modérateur — rien n’est requis de votre part"
+      },
+      "blocked": {
+        "kyb": "S’ouvre après l’approbation de la vérification de l’entreprise (KYB)",
+        "suspended": "L’entreprise a été retirée de la vitrine par la supervision — la raison est indiquée sur la fiche"
+      },
+      "need": {
+        "displayName": "nom d’affichage",
+        "legalName": "dénomination légale",
+        "country": "pays",
+        "city": "ville",
+        "description": "description",
+        "logo": "logo",
+        "point": "point sur la carte",
+        "item": "première position avec un prix",
+        "stock": "stock sur une étagère",
+        "schedule": "un cours dans l’emploi du temps"
+      },
+      "kyb": {
+        "heading": "Vérification d’entreprise (KYB)",
+        "none": "Non soumis. Nécessaire pour accepter les paiements, mais pas pour la vitrine ni pour la caisse",
+        "waiting": "Les documents sont chez un modérateur — rien n’est requis de votre part",
+        "approved": "Approuvée. L’acceptation des paiements est ouverte",
+        "rejected": "La vérification n’a pas été acceptée. Corrigez ce qui est indiqué ci-dessous et soumettez de nouveau",
+        "cta": "Soumettre les documents"
+      }
     }
   },
   "cabinet": {
@@ -7865,7 +7940,8 @@
       "PRODUCT_IMAGE_GENERATED": "Photo produit créée avec l’IA",
       "PRODUCT_IMAGE_SAVED": "Photo IA enregistrée dans le passeport",
       "COMPANY_ACTIVITIES_SET": "Activités commerciales définies",
-      "COMPANY_MODULE_SET": "Module de cabinet changé"
+      "COMPANY_MODULE_SET": "Module de cabinet changé",
+      "COMPANY_MODE_SET": "Mode de travail modifié"
     }
   },
   "cabinetTasks": {
@@ -11941,7 +12017,7 @@
     "openSpecialist": "Profil spécialiste",
     "about": "À propos",
     "contacts": "Contacts",
-    "portfolio": "Portfolio",
+    "portfolio": "Portefeuille",
     "languages": "Langues",
     "skills": "Compétences",
     "experience": "Expérience",

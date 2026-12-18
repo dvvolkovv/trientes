@@ -2425,9 +2425,84 @@
         "core_locked": "Çekirdek kapatılamaz",
         "forbidden": "Yalnızca sahip, faaliyetleri ve modülleri değiştirebilir",
         "unauth": "Tekrar giriş yapın",
-        "not_found": "Şirket bulunamadı"
+        "not_found": "Şirket bulunamadı",
+        "mode_invalid": "Bu çalışma modunu bilmiyoruz"
       },
-      "offCount": "Kapatılan bölümler: {count}. Kasa, raporlar veya ödemeleri açmak için açın"
+      "offCount": "Kapatılan bölümler: {count}. Kasa, raporlar veya ödemeleri açmak için açın",
+      "mode": {
+        "heading": "Çalışma modu",
+        "hint": "Yalnızca reklam, yazar kasa, raporlar ve ödeme kabulü olmadığı anlamına gelir — panel yalnızca vitrini ve haritayı tutar. İstediğiniz zaman geçiş yapabilirsiniz.",
+        "ads": "Yalnızca reklam",
+        "adsHint": "Kart, harita üzerindeki noktalar, fiyatlı mal ve hizmetler, kampanyalar.",
+        "sales": "Reklam ve satış",
+        "salesHint": "Yukarıdakilerin hepsi artı yazar kasa, raporlar ve kripto muhasebesi; ödeme kabulü şirket kontrolünden sonra açılır.",
+        "current": "Şimdi: {mode}"
+      }
+    },
+    "launch": {
+      "title": "İşletmenin başlatılması",
+      "subtitle": "Yedi adım ve yalnızca şirketinizin ihtiyaç duyduğu adımlar. Burada hiçbir şey ayrı bir form değil: her adım, o işin zaten yapıldığı sayfaya götürür.",
+      "heading": "Başlat",
+      "progress": "{done} / {total}",
+      "open": "Başlatmaya devam et",
+      "openHint": "Kalan adım: {count}",
+      "note": "Adımlar bir kılavuzdur, engel değildir: her sayfa açık kalır ve sıralama size aittir. Çubuk yalnızca şirketinizin ihtiyaç duyduğu adımları sayar.",
+      "optional": "isteğe bağlı",
+      "missing": "Hâlâ gerekli: {list}",
+      "step": {
+        "profile": "Şirket bilgileri",
+        "activities": "İş faaliyetleri ve çalışma modu",
+        "place": "Kart ve haritadaki nokta",
+        "items": "Ürünler, hizmetler, dersler",
+        "marketing": "Pazarlama",
+        "payments": "Ödeme kabulü",
+        "publish": "Yayınlama"
+      },
+      "todoHint": {
+        "profile": "Tüzel ad, ülke ve şehir — moderatör bunları listelemeye karar verirken okur.",
+        "activities": "Şirketin ne yaptığını seçin: panel yalnızca ihtiyacınız olan bölümleri tutacak.",
+        "place": "Açıklamayı ve logoyu doldurun, müşterilerin geldiği noktayı ekleyin.",
+        "items": "Vitrinde görünecek ilk pasaportu fiyatıyla birlikte oluşturun.",
+        "marketing": "Bir promosyon, kartta bir banner veya bir cashback oranı.",
+        "payments": "Kartta Öde düğmesinin görünmesi için ödeme bağlantısını bağlayın.",
+        "publish": "Kart hazır olduğunda başvuruyu gönderin."
+      },
+      "doneHint": {
+        "profile": "Bilgiler yerli yerinde.",
+        "activities": "Faaliyetler seçildi, panel onlara göre ayarlandı.",
+        "place": "Kart dolduruldu ve nokta haritada.",
+        "items": "Satacak bir şey var ve erişilebilir.",
+        "marketing": "Pazarlama başlatıldı.",
+        "payments": "Ödeme kabul ediliyor.",
+        "publish": "Şirket vitrinde."
+      },
+      "waiting": {
+        "publish": "Başvuru moderatörde — sizden hiçbir şey gerekmiyor."
+      },
+      "blocked": {
+        "kyb": "Şirket kontrolü (KYB) onaylandıktan sonra açılır.",
+        "suspended": "Şirket denetim tarafından vitrinden kaldırıldı — nedeni kartta."
+      },
+      "need": {
+        "displayName": "görünen ad",
+        "legalName": "tüzel ad",
+        "country": "ülke",
+        "city": "şehir",
+        "description": "açıklama",
+        "logo": "logo",
+        "point": "haritada nokta",
+        "item": "fiyatlı ilk pozisyon",
+        "stock": "rafta stok",
+        "schedule": "programda bir ders"
+      },
+      "kyb": {
+        "heading": "Şirket kontrolü (KYB)",
+        "none": "Gönderilmedi. Ödeme almak için gereklidir, vitrin veya kasa için gerekli değildir",
+        "waiting": "Belgeler moderatörde — sizden hiçbir şey gerekmiyor",
+        "approved": "Onaylandı. Ödeme kabulü açık",
+        "rejected": "Kontrol kabul edilmedi. Aşağıda belirtilenleri düzeltin ve yeniden gönderin",
+        "cta": "Belgeleri gönder"
+      }
     }
   },
   "cabinet": {
@@ -7865,7 +7940,8 @@
       "PRODUCT_IMAGE_GENERATED": "Ürün görseli yapay zeka ile oluşturuldu",
       "PRODUCT_IMAGE_SAVED": "Yapay zeka görseli pasaporta kaydedildi",
       "COMPANY_ACTIVITIES_SET": "İş faaliyetleri ayarlandı",
-      "COMPANY_MODULE_SET": "Kabine modülü değiştirildi"
+      "COMPANY_MODULE_SET": "Kabine modülü değiştirildi",
+      "COMPANY_MODE_SET": "Çalışma modu değiştirildi"
     }
   },
   "cabinetTasks": {

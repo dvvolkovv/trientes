@@ -2425,9 +2425,84 @@
         "core_locked": "Jadro sa nedá vypnúť",
         "forbidden": "Aktivity a moduly môže meniť iba vlastník",
         "unauth": "Prihláste sa znova",
-        "not_found": "Spoločnosť sa nenašla"
+        "not_found": "Spoločnosť sa nenašla",
+        "mode_invalid": "Tento pracovný režim nepoznáme"
       },
-      "offCount": "Vypnuté sekcie: {count}. Otvorte ich, aby ste zapli pokladňu, reporty alebo platby"
+      "offCount": "Vypnuté sekcie: {count}. Otvorte ich, aby ste zapli pokladňu, reporty alebo platby",
+      "mode": {
+        "heading": "Pracovný režim",
+        "hint": "Reklamný režim znamená bez pokladne, bez reportov a bez prijímania platieb — profil ponechá výklad a mapu. Môžete ho kedykoľvek zmeniť.",
+        "ads": "Len reklama",
+        "adsHint": "Karta, miesta na mape, tovar a služby s cenami, promo akcie.",
+        "sales": "Reklama a predaj",
+        "salesHint": "Všetko vyššie plus pokladňa, reporty a účtovanie krypto; prijímanie platieb sa otvorí po kontrole spoločnosti.",
+        "current": "Teraz: {mode}"
+      }
+    },
+    "launch": {
+      "title": "Spustenie podnikania",
+      "subtitle": "Sedem krokov a iba tie, ktoré vaša spoločnosť potrebuje. Nič z toho nie je samostatný formulár: každý krok vás zoberie na stránku, kde sa táto práca už robí.",
+      "heading": "Spustenie",
+      "progress": "{done} z {total}",
+      "open": "Pokračovať v spustení",
+      "openHint": "Zostávajúce kroky: {count}",
+      "note": "Kroky sú návod, nie brána: každá stránka zostáva otvorená a poradie je na vás. Panel počíta len kroky, ktoré vaša spoločnosť potrebuje.",
+      "optional": "voliteľné",
+      "missing": "Stále potrebné: {list}",
+      "step": {
+        "profile": "Údaje o spoločnosti",
+        "activities": "Podnikateľské aktivity a pracovný režim",
+        "place": "Karta a miesto na mape",
+        "items": "Tovar, služby, kurzy",
+        "marketing": "Marketing",
+        "payments": "Prijímanie platieb",
+        "publish": "Zverejnenie"
+      },
+      "todoHint": {
+        "profile": "Právny názov, krajina a mesto — moderátor ich číta pri rozhodovaní o zaradení.",
+        "activities": "Vyberte, čo spoločnosť robí: profil nechá len sekcie, ktoré potrebujete.",
+        "place": "Vyplňte popis a logo, pridajte miesto, kam chodia zákazníci.",
+        "items": "Vytvorte prvý pas s jeho cenou — to je to, čo sa zobrazuje vo výklade.",
+        "marketing": "Promo, banner na karte alebo miera cashbacku.",
+        "payments": "Pripojte platobný odkaz, aby sa na karte zobrazilo tlačidlo Zaplatiť.",
+        "publish": "Odoslať žiadosť, keď je karta pripravená"
+      },
+      "doneHint": {
+        "profile": "Podrobnosti sú vyplnené",
+        "activities": "Aktivity sú zvolené, profil je im prispôsobený",
+        "place": "Karta je vyplnená a miesto je na mape",
+        "items": "Je čo predávať a je to dostupné",
+        "marketing": "Marketing bol spustený",
+        "payments": "Platby sa prijímajú",
+        "publish": "Spoločnosť je vo výklade"
+      },
+      "waiting": {
+        "publish": "Žiadosť je u moderátora — od vás nie je nič potrebné"
+      },
+      "blocked": {
+        "kyb": "Otvorí sa po schválení kontroly spoločnosti (KYB)",
+        "suspended": "Spoločnosť bola dohľadom stiahnutá z výkladu — dôvod je uvedený na karte"
+      },
+      "need": {
+        "displayName": "zobrazované meno",
+        "legalName": "právny názov",
+        "country": "krajina",
+        "city": "mesto",
+        "description": "popis",
+        "logo": "logo",
+        "point": "miesto na mape",
+        "item": "prvá pozícia s cenou",
+        "stock": "tovar na poličke",
+        "schedule": "hodina v rozvrhu"
+      },
+      "kyb": {
+        "heading": "Kontrola spoločnosti (KYB)",
+        "none": "Nepodaný. Je potrebný na prijímanie platieb, a nie je potrebný pre výklad ani pokladňu",
+        "waiting": "Dokumenty sú u moderátora — od vás nie je nič potrebné",
+        "approved": "Schválený. Prijímanie platieb je otvorené",
+        "rejected": "Kontrola nebola akceptovaná. Opravte to, čo je uvedené nižšie, a odošlite znova",
+        "cta": "Odoslať dokumenty"
+      }
     }
   },
   "cabinet": {
@@ -7865,7 +7940,8 @@
       "PRODUCT_IMAGE_GENERATED": "Obrázok produktu vytvorený pomocou AI",
       "PRODUCT_IMAGE_SAVED": "AI obrázok uložený do pasu",
       "COMPANY_ACTIVITIES_SET": "Obchodné aktivity nastavené",
-      "COMPANY_MODULE_SET": "Modul profilu prepnutý"
+      "COMPANY_MODULE_SET": "Modul profilu prepnutý",
+      "COMPANY_MODE_SET": "Pracovný režim prepnutý"
     }
   },
   "cabinetTasks": {

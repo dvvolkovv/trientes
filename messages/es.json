@@ -2425,9 +2425,84 @@
         "core_locked": "El núcleo no se puede desactivar.",
         "forbidden": "Solo el propietario puede cambiar actividades y módulos.",
         "unauth": "Inicia sesión de nuevo.",
-        "not_found": "Empresa no encontrada."
+        "not_found": "Empresa no encontrada.",
+        "mode_invalid": "No conocemos este modo de trabajo"
       },
-      "offCount": "Secciones desactivadas: {count}. Abre para activar la caja, los informes o los pagos"
+      "offCount": "Secciones desactivadas: {count}. Abre para activar la caja, los informes o los pagos",
+      "mode": {
+        "heading": "Modo de trabajo",
+        "hint": "«Solo publicidad» significa sin caja, sin informes y sin aceptación de pagos: el panel mantiene el escaparate y el mapa. Puedes cambiarlo en cualquier momento",
+        "ads": "Solo publicidad",
+        "adsHint": "Ficha, puntos en el mapa, bienes y servicios con precios, promos",
+        "sales": "Publicidad y ventas",
+        "salesHint": "Todo lo anterior más caja, informes y contabilidad cripto; la aceptación de pagos se abre después de la verificación de la empresa",
+        "current": "Ahora: {mode}"
+      }
+    },
+    "launch": {
+      "title": "Lanzamiento del negocio",
+      "subtitle": "Siete pasos, y solo los que tu empresa necesita. Aquí nada es un formulario aparte: cada paso te lleva a la página donde ese trabajo ya se hace",
+      "heading": "Lanzar",
+      "progress": "{done} de {total}",
+      "open": "Continuar el lanzamiento",
+      "openHint": "Pasos restantes: {count}",
+      "note": "Los pasos son una guía, no una barrera: cualquier página permanece abierta y el orden lo decides tú. La barra solo cuenta los pasos que tu empresa necesita",
+      "optional": "opcional",
+      "missing": "Aún hace falta: {list}",
+      "step": {
+        "profile": "Datos de la empresa",
+        "activities": "Actividades comerciales y modo de trabajo",
+        "place": "Ficha y punto en el mapa",
+        "items": "Bienes, servicios, clases",
+        "marketing": "Marketing",
+        "payments": "Aceptar pagos",
+        "publish": "Publicación"
+      },
+      "todoHint": {
+        "profile": "Nombre legal, país y ciudad: el moderador los lee al decidir sobre el listado",
+        "activities": "Elige qué hace la empresa: el panel mantendrá solo las secciones que necesitas",
+        "place": "Rellena la descripción y el logotipo, añade el punto donde llegan los clientes",
+        "items": "Crea el primer pasaporte con su precio: eso es lo que muestra el escaparate",
+        "marketing": "Una promo, un banner en la ficha o una tasa de cashback",
+        "payments": "Conecta el enlace de pago para que el botón Pagar aparezca en la ficha",
+        "publish": "Envía la solicitud cuando la ficha esté lista"
+      },
+      "doneHint": {
+        "profile": "Los datos están en su lugar",
+        "activities": "Las actividades están elegidas, el panel está ajustado a ellas",
+        "place": "La ficha está completada y el punto está en el mapa",
+        "items": "Hay algo que vender y está disponible",
+        "marketing": "El marketing se ha puesto en marcha",
+        "payments": "Se está aceptando el pago",
+        "publish": "La empresa está en el escaparate"
+      },
+      "waiting": {
+        "publish": "La solicitud está con un moderador — no se necesita nada de usted"
+      },
+      "blocked": {
+        "kyb": "Se abre después de que se apruebe la verificación de la empresa (KYB)",
+        "suspended": "La empresa ha sido retirada del escaparate por supervisión — el motivo está en la tarjeta"
+      },
+      "need": {
+        "displayName": "nombre visible",
+        "legalName": "nombre legal",
+        "country": "país",
+        "city": "ciudad",
+        "description": "descripción",
+        "logo": "logo",
+        "point": "punto en el mapa",
+        "item": "primera posición con un precio",
+        "stock": "existencias en un estante",
+        "schedule": "una clase en el horario"
+      },
+      "kyb": {
+        "heading": "Verificación de empresa (KYB)",
+        "none": "No enviado. Se necesita para aceptar pagos y no se necesita para el escaparate o la caja",
+        "waiting": "Los documentos están con un moderador — no se necesita nada de usted",
+        "approved": "Aprobado. La aceptación de pagos está abierta",
+        "rejected": "La verificación no fue aceptada. Corrija lo que se indica abajo y envíe de nuevo",
+        "cta": "Enviar documentos"
+      }
     }
   },
   "cabinet": {
@@ -7865,7 +7940,8 @@
       "PRODUCT_IMAGE_GENERATED": "Imagen de producto creada con IA",
       "PRODUCT_IMAGE_SAVED": "Imagen de IA guardada en el pasaporte",
       "COMPANY_ACTIVITIES_SET": "Actividades comerciales establecidas",
-      "COMPANY_MODULE_SET": "Módulo de gabinete cambiado"
+      "COMPANY_MODULE_SET": "Módulo de gabinete cambiado",
+      "COMPANY_MODE_SET": "Modo de trabajo cambiado"
     }
   },
   "cabinetTasks": {

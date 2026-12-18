@@ -2425,9 +2425,84 @@
         "core_locked": "Jezgru nije moguće isključiti.",
         "forbidden": "Samo vlasnik može mijenjati aktivnosti i module.",
         "unauth": "Ponovno se prijaviti.",
-        "not_found": "Tvrtka nije pronađena."
+        "not_found": "Tvrtka nije pronađena.",
+        "mode_invalid": "Ne poznajemo ovaj radni način."
       },
-      "offCount": "Isključeni odjeljci: {count}. Otvoriti za uključivanje blagajne, izvješća ili plaćanja"
+      "offCount": "Isključeni odjeljci: {count}. Otvoriti za uključivanje blagajne, izvješća ili plaćanja",
+      "mode": {
+        "heading": "Radni način",
+        "hint": "Samo oglašavanje znači bez blagajne, bez izvještaja i bez prihvata plaćanja — profil zadržava izlog i kartu. Način se može promijeniti u bilo kojem trenutku.",
+        "ads": "Samo oglašavanje",
+        "adsHint": "Kartica, lokacije na karti, roba i usluge s cijenama, promocije.",
+        "sales": "Oglašavanje i prodaja",
+        "salesHint": "Sve navedeno plus blagajna, izvještaji i kripto-računovodstvo; prihvat plaćanja otvara se nakon provjere tvrtke.",
+        "current": "Sada: {mode}"
+      }
+    },
+    "launch": {
+      "title": "Pokretanje poslovanja",
+      "subtitle": "Sedam koraka, i samo onih koji su potrebni vašoj tvrtki. Ništa ovdje nije poseban obrazac: svaki korak vodi na stranicu na kojoj je taj posao već odrađen.",
+      "heading": "Pokretanje",
+      "progress": "{done} od {total}",
+      "open": "Nastaviti pokretanje",
+      "openHint": "Preostali koraci: {count}",
+      "note": "Koraci su vodič, ne prepreka: svaka stranica ostaje otvorena, a redoslijed je po vašem izboru. Traka broji samo korake koji su potrebni vašoj tvrtki.",
+      "optional": "nije obavezno",
+      "missing": "Još je potrebno: {list}",
+      "step": {
+        "profile": "Podaci o tvrtki",
+        "activities": "Poslovne aktivnosti i radni način",
+        "place": "Kartica i lokacija na karti",
+        "items": "Roba, usluge, tečajevi",
+        "marketing": "Marketing",
+        "payments": "Prihvat plaćanja",
+        "publish": "Objava"
+      },
+      "todoHint": {
+        "profile": "Pravni naziv, država i grad — moderator ih čita pri odlučivanju o uvrštenju.",
+        "activities": "Odabrati čime se tvrtka bavi: profil će zadržati samo sekcije koje su vam potrebne.",
+        "place": "Ispuniti opis i logotip, dodati lokaciju na koju dolaze kupci.",
+        "items": "Stvoriti prvu putovnicu s njezinom cijenom — to je ono što se prikazuje na izlogu.",
+        "marketing": "Promocija, banner na kartici ili stopa povrata novca.",
+        "payments": "Povezati link za plaćanje kako bi se gumb Plati pojavio na kartici.",
+        "publish": "Poslati zahtjev kada je kartica spremna."
+      },
+      "doneHint": {
+        "profile": "Podaci su postavljeni.",
+        "activities": "Aktivnosti su odabrane, profil je prilagođen njima.",
+        "place": "Kartica je ispunjena i lokacija je na karti.",
+        "items": "Ima nešto za prodaju i dostupno je.",
+        "marketing": "Marketing je pokrenut.",
+        "payments": "Plaćanje se prihvaća.",
+        "publish": "Tvrtka je na izlogu."
+      },
+      "waiting": {
+        "publish": "Zahtjev je kod moderatora — ništa se ne traži od vas."
+      },
+      "blocked": {
+        "kyb": "Otvara se nakon što bude odobrena provjera tvrtke (KYB).",
+        "suspended": "Nadzor je uklonio tvrtku s izloga — razlog je na kartici"
+      },
+      "need": {
+        "displayName": "prikazano ime",
+        "legalName": "službeni naziv",
+        "country": "država",
+        "city": "grad",
+        "description": "opis",
+        "logo": "logo",
+        "point": "lokacija na karti",
+        "item": "prva pozicija s cijenom",
+        "stock": "zaliha na polici",
+        "schedule": "termin u rasporedu"
+      },
+      "kyb": {
+        "heading": "Provjera tvrtke (KYB)",
+        "none": "Nije poslano. Potrebno je za prihvat plaćanja, a nije potrebno za izlog ili blagajnu",
+        "waiting": "Dokumenti su kod moderatora — od vas se trenutačno ništa ne traži",
+        "approved": "Odobreno. Prihvat plaćanja je omogućen",
+        "rejected": "Provjera nije prihvaćena. Ispraviti navedeno u nastavku i poslati ponovno",
+        "cta": "Poslati dokumente"
+      }
     }
   },
   "cabinet": {
@@ -7865,7 +7940,8 @@
       "PRODUCT_IMAGE_GENERATED": "Slika proizvoda izrađena pomoću AI",
       "PRODUCT_IMAGE_SAVED": "AI slika spremljena u putovnicu",
       "COMPANY_ACTIVITIES_SET": "Postavljene poslovne aktivnosti",
-      "COMPANY_MODULE_SET": "Modul profila promijenjen"
+      "COMPANY_MODULE_SET": "Modul profila promijenjen",
+      "COMPANY_MODE_SET": "Radni način je promijenjen"
     }
   },
   "cabinetTasks": {
