@@ -1502,7 +1502,79 @@
         "note_too_long": "Poznámka je príliš dlhá.",
         "reviewed_invalid": "Vyberte platný dátum.",
         "not_owner": "Iba vlastník platformy môže upravovať profily krajín.",
-        "unauth": "Prihláste sa znova."
+        "unauth": "Prihláste sa znova.",
+        "rate_invalid": "Zadajte mieru ako číslo menšie než 100, s najviac jedným desatinným miestom",
+        "rate_duplicate": "Dva riadky majú rovnakú mieru — ponechajte jeden",
+        "activity_invalid": "Neznáma aktivita",
+        "regime_invalid": "Vyberte režim zo zoznamu",
+        "currency_invalid": "Mena je trojznakový kód, napríklad EUR",
+        "limit_invalid": "Zadajte hranicu ako celé číslo",
+        "bookkeeping_invalid": "Neznámy typ účtovníctva",
+        "filing_invalid": "Neznáme obdobie podania",
+        "receipt_field_invalid": "Neznáme pole účtenky",
+        "tax_reviewed_invalid": "Skontrolujte dátum daňovej kontroly"
+      },
+      "tax": {
+        "title": "Daňový profil krajiny",
+        "subtitle": "Vyplnené platformou spolu s daňovým poradcom tejto krajiny. Predajcovia to vidia ako usmernenie a sami to potvrdzujú: my robíme výpočty a vytlačíme to, čo predajca deklaruje – neuplatňujeme daňové právo",
+        "rates": "Sadzby DPH a činnosti, na ktoré sa vzťahujú",
+        "ratePercent": "Sadzba, percentá",
+        "addRate": "Pridať sadzbu",
+        "removeRate": "Odstrániť",
+        "generalHint": "Nie je vybraná žiadna činnosť — ide o všeobecnú sadzbu krajiny; sadzba s činnosťami má pred ňou prednosť",
+        "activity": {
+          "goods": "Tovar",
+          "services": "Služby",
+          "classes": "Kurzy",
+          "food": "Jedlo a nápoje",
+          "lodging": "Ubytovanie",
+          "manufacturing": "Výroba"
+        },
+        "regime": "Navrhovaný daňový režim",
+        "regimeNone": "Nenastavené",
+        "regimeVat": "Platca DPH",
+        "regimeNotVat": "Nie je platiteľom DPH (malý podnik)",
+        "regimeHint": "Blok na príjemke pozná iba dva režimy: tlačiť DPH alebo nie. Malý podnik oslobodený od DPH je druhý režim plus prah uvedený nižšie",
+        "currency": "Mena hraníc",
+        "currencyHint": "Hranica 55 000 bez meny nie je číslo",
+        "smallBusinessLimit": "Prah pre malý podnik",
+        "smallBusinessNote": "Poznámka k režimu malého podniku",
+        "ossLimit": "Hranica OSS",
+        "cashRegisterLimit": "Hranica pre registračnú pokladnicu",
+        "cashRegisterHint": "Obrat, od ktorého krajina vyžaduje certifikovanú registračnú pokladnicu. My ho iba zobrazujeme: účtenka Trientes nie je podpísaná",
+        "bookkeeping": "Typ účtovníctva",
+        "bookkeepingKind": {
+          "SIMPLE": "Príjmy a výdavky",
+          "DOUBLE": "Podvojné účtovníctvo s ročnou závierkou"
+        },
+        "bookkeepingHint": "Referencia pre predajcu a pre účtovný modul; zatiaľ sa z toho nič nepočíta",
+        "bookkeepingLimit": "Hranica pre podvojné účtovníctvo",
+        "vatFiling": "Daňové priznanie k DPH",
+        "filing": {
+          "MONTHLY": "Mesačne",
+          "QUARTERLY": "Štvrťročne",
+          "ANNUAL": "Ročne",
+          "NONE": "Nevyžaduje sa"
+        },
+        "filingNote": "Lehoty slovami",
+        "receiptFields": "Povinné údaje na doklade",
+        "receiptField": {
+          "sellerName": "Právny názov predávajúceho",
+          "sellerAddress": "Adresa predávajúceho",
+          "sellerTaxNumber": "Daňové číslo predávajúceho",
+          "receiptNumber": "Číslo dokladu",
+          "issuedAt": "Dátum a čas",
+          "lines": "Položky",
+          "netByRate": "Základ dane podľa sadzby",
+          "taxByRate": "Daň podľa sadzby",
+          "grossTotal": "Celková suma",
+          "buyerOnRequest": "Údaje kupujúceho na požiadanie",
+          "signature": "Podpis certifikovaného registra"
+        },
+        "receiptHint": "Zoznam pre predávajúceho: hovorí, čo krajina očakáva od dokladu. Samotný doklad nemení — nesľubujeme, čo údaje neobsahujú",
+        "taxReviewedOn": "Daňová časť skontrolovaná",
+        "taxReviewedNote": "Kto kontroloval daňovú časť",
+        "reviewHint": "Vlastné dátumy: produktové pravidlá kontroluje právnik, daňovú časť daňový poradca danej krajiny"
       }
     }
   },
@@ -2415,8 +2487,42 @@
       "numberOn": "Daňové číslo na účtenkách",
       "numberMissing": "Zatiaľ žiadne daňové číslo — pridajte ho v údajoch o spoločnosti, účtenka s DPH musí uvádzať platiteľa.",
       "ratesHint": "Bežné sadzby vo vašej krajine: {rates} (overené {date})",
+      "ratesHintNoDate": "Bežné sadzby vo vašej krajine: {rates} (dátum kontroly ešte nie je)",
       "disclaimer": "Režim a sadzby volíte vy; platforma vykoná výpočty a neposkytuje daňové poradenstvo.",
-      "err": "Nepodarilo sa uložiť. Skúste znova."
+      "err": "Nepodarilo sa uložiť. Skúste znova.",
+      "profile": {
+        "title": "Usmernenie z profilu krajiny",
+        "regime": "Navrhovaný režim pre vašu krajinu: {regime}",
+        "needsReview": "Váš režim sa líši od odporúčaného pre túto krajinu — vyžaduje kontrolu účtovníkom. Sami nič nemeníme",
+        "activity": {
+          "goods": "Tovar",
+          "services": "Služby",
+          "classes": "Kurzy",
+          "food": "Jedlo a nápoje",
+          "lodging": "Ubytovanie",
+          "manufacturing": "Výroba"
+        },
+        "rateUnknown": "v profile tejto krajiny nie je preň uvedená žiadna sadzba",
+        "generalRate": "Všeobecná sadzba krajiny: {rate} %",
+        "smallBusiness": "Limit pre malý podnik: {amount} {currency}",
+        "cashRegister": "Certifikovaná registračná pokladnica povinná od: {amount} {currency}",
+        "oss": "Hranica OSS: {amount} {currency}",
+        "bookkeeping": "Druh účtovníctva: {kind}",
+        "bookkeepingKind": {
+          "SIMPLE": "príjmy a výdavky",
+          "DOUBLE": "podvojné účtovníctvo s ročnou závierkou"
+        },
+        "bookkeepingLimit": "podvojné účtovníctvo od {amount} {currency}",
+        "filing": "Daňové priznanie k DPH: {period}",
+        "filingPeriod": {
+          "MONTHLY": "mesačne",
+          "QUARTERLY": "štvrťročne",
+          "ANNUAL": "ročne",
+          "NONE": "nevyžaduje sa"
+        },
+        "reviewedOn": "Daňová časť profilu skontrolovaná dňa {date}.",
+        "notReviewed": "Daňová časť tohto profilu ešte nebola skontrolovaná daňovým poradcom — berte ju ako návrh."
+      }
     },
     "attention": {
       "title": "Vyžaduje vašu pozornosť",
@@ -6001,6 +6107,7 @@
       "currency": "Mena",
       "tax": "Sadzba dane v tejto krajine, %",
       "taxHint": "Bežné sadzby tu: {rates}% · overené {date}",
+      "taxHintNoDate": "Bežné sadzby tu: {rates}% · dátum ešte nie je overený",
       "cashback": "Cashback v tejto krajine, %",
       "deliveryDays": "Doručenie, dni",
       "returnDays": "Vrátenie, dni",
@@ -7339,6 +7446,8 @@
     "tax": "Sadzba dane, %",
     "taxNote": "Cena vyššie zahŕňa túto daň; na účtenke je uvedená samostatne. Sadzbu si volíte vy — neposkytujeme daňové poradenstvo.",
     "taxHint": "Bežné sadzby vo vašej krajine, overené {date}",
+    "taxHintNoDate": "Bežné sadzby vo vašej krajine (dátum kontroly ešte nie je k dispozícii)",
+    "taxNeedsReview": "Táto sadzba nepatrí medzi sadzby vašej krajiny — vyžaduje kontrolu vaším účtovníkom. Sami nič nemeníme",
     "taxNotRegistered": "Máte označené, že nie ste registrovaní pre DPH, preto účtenky neobsahujú daň. Zmeňte to na karte firmy.",
     "taxRegimeUnset": "Daňový režim nie je nastavený, preto účtenky neobsahujú daň. Nastavte ho na karte firmy.",
     "onlineUrl": "Odkaz na túto položku vo vašom e-shope",

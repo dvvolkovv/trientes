@@ -29,6 +29,7 @@ import { launchSteps, launchProgress, launchPending } from "@/lib/modules/launch
 import { mapPresence } from "@/lib/cabinet/map-presence";
 import { PublicFieldsForm } from "@/components/business/public-fields-form";
 import { TaxRegimeForm } from "@/components/business/tax-regime-form";
+import { readCountryTaxView } from "@/lib/tax/company-tax-read";
 import { parsePublicFields } from "@/lib/company-public-fields";
 import { parseWeekHours } from "@/lib/opening-hours";
 import { industry as industryOf } from "@/lib/industries";
@@ -354,6 +355,7 @@ export default async function CompanyManagementPage({
                 initial={company.taxRegime}
                 countryCode={company.countryCode}
                 taxNumber={company.taxNumber}
+                country={await readCountryTaxView(company.countryCode, company.activities)}
               />
             </>
           ) : null}

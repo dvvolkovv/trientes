@@ -1502,7 +1502,79 @@
         "note_too_long": "A nota é muito longa.",
         "reviewed_invalid": "Escolha uma data válida.",
         "not_owner": "Somente o proprietário da plataforma pode editar perfis de países.",
-        "unauth": "Faça login novamente."
+        "unauth": "Faça login novamente.",
+        "rate_invalid": "Informe a taxa como um número abaixo de 100, com no máximo uma casa decimal",
+        "rate_duplicate": "Duas linhas têm a mesma taxa — mantenha apenas uma",
+        "activity_invalid": "Atividade desconhecida",
+        "regime_invalid": "Escolha um regime da lista",
+        "currency_invalid": "A moeda é um código de três letras, por exemplo EUR.",
+        "limit_invalid": "Insira o limite como um número inteiro.",
+        "bookkeeping_invalid": "Tipo de contabilidade desconhecido.",
+        "filing_invalid": "Período de declaração desconhecido.",
+        "receipt_field_invalid": "Campo de recibo desconhecido.",
+        "tax_reviewed_invalid": "Verifique a data da revisão fiscal."
+      },
+      "tax": {
+        "title": "Perfil tributário do país",
+        "subtitle": "Preenchido pela plataforma junto com um consultor tributário deste país. Os vendedores veem isso como orientação e confirmam por conta própria: nós fazemos os cálculos e imprimimos o que o vendedor declara — não aplicamos a legislação tributária.",
+        "rates": "Alíquotas de IVA e as atividades às quais se aplicam",
+        "ratePercent": "Alíquota, porcentagem",
+        "addRate": "Adicionar alíquota",
+        "removeRate": "Remover",
+        "generalHint": "Nenhuma atividade selecionada — esta é a alíquota geral do país; uma alíquota com atividades tem prioridade sobre ela.",
+        "activity": {
+          "goods": "Produtos",
+          "services": "Serviços",
+          "classes": "Aulas",
+          "food": "Comida e bebida",
+          "lodging": "Hospedagem",
+          "manufacturing": "Manufatura"
+        },
+        "regime": "Regime tributário sugerido",
+        "regimeNone": "Não definido",
+        "regimeVat": "Contribuinte de IVA",
+        "regimeNotVat": "Não contribuinte de IVA (microempresa)",
+        "regimeHint": "Um recibo conhece apenas dois regimes: imprimir IVA ou não. Uma microempresa isenta de IVA é o segundo regime mais o limite abaixo.",
+        "currency": "Moeda dos limites",
+        "currencyHint": "Um limite de 55 000 sem uma moeda não é um número.",
+        "smallBusinessLimit": "Limite de microempresa",
+        "smallBusinessNote": "Observação sobre o regime de pequena empresa",
+        "ossLimit": "Limite do OSS",
+        "cashRegisterLimit": "Limite para caixa registradora",
+        "cashRegisterHint": "Faturamento a partir do qual o país exige uma caixa registradora certificada. Nós apenas mostramos essa informação: o recibo do Trientes não é assinado.",
+        "bookkeeping": "Tipo de contabilidade",
+        "bookkeepingKind": {
+          "SIMPLE": "Receitas e despesas",
+          "DOUBLE": "Partida dobrada com balanço anual"
+        },
+        "bookkeepingHint": "Referência para o vendedor e para o módulo de contabilidade; nada é calculado a partir disso ainda.",
+        "bookkeepingLimit": "Limite para partida dobrada",
+        "vatFiling": "Declaração de IVA",
+        "filing": {
+          "MONTHLY": "Mensal",
+          "QUARTERLY": "Trimestral",
+          "ANNUAL": "Anual",
+          "NONE": "Não obrigatório"
+        },
+        "filingNote": "Prazos em palavras",
+        "receiptFields": "Campos que o recibo deve conter",
+        "receiptField": {
+          "sellerName": "Razão social do vendedor",
+          "sellerAddress": "Endereço do vendedor",
+          "sellerTaxNumber": "Número fiscal do vendedor",
+          "receiptNumber": "Número do recibo",
+          "issuedAt": "Data e hora",
+          "lines": "Itens de linha",
+          "netByRate": "Valor líquido por alíquota",
+          "taxByRate": "Imposto por alíquota",
+          "grossTotal": "Total bruto",
+          "buyerOnRequest": "Dados do comprador sob solicitação",
+          "signature": "Assinado por um registrador certificado"
+        },
+        "receiptHint": "Uma lista para o vendedor: indica o que o país espera de um recibo. Não altera o próprio recibo — não prometemos o que os dados não contêm",
+        "taxReviewedOn": "Parte fiscal verificada em",
+        "taxReviewedNote": "Quem verificou a parte fiscal",
+        "reviewHint": "Data própria: regras de produto são verificadas por um advogado, a parte fiscal por um consultor tributário do país"
       }
     }
   },
@@ -2415,8 +2487,42 @@
       "numberOn": "Número fiscal nos recibos",
       "numberMissing": "Ainda sem número fiscal — adicione-o nos dados da empresa, um recibo de IVA precisa identificar o pagador",
       "ratesHint": "Alíquotas usuais no seu país: {rates} (verificado em {date})",
+      "ratesHintNoDate": "Taxas habituais no seu país: {rates} (ainda sem data de verificação)",
       "disclaimer": "Você escolhe o regime e as alíquotas; a plataforma faz a aritmética e não oferece aconselhamento fiscal",
-      "err": "Não foi possível salvar. Tente novamente"
+      "err": "Não foi possível salvar. Tente novamente",
+      "profile": {
+        "title": "Orientações do perfil do país",
+        "regime": "Regime sugerido para o seu país: {regime}",
+        "needsReview": "Seu regime é diferente do sugerido para este país — ele precisa ser verificado pelo seu contador. Nós não alteramos nada por conta própria.",
+        "activity": {
+          "goods": "Bens",
+          "services": "Serviços",
+          "classes": "Aulas",
+          "food": "Comida e bebida",
+          "lodging": "Hospedagem",
+          "manufacturing": "Manufatura"
+        },
+        "rateUnknown": "o perfil deste país não indica nenhuma alíquota para isso",
+        "generalRate": "Taxa geral do país: {rate} %",
+        "smallBusiness": "Limite para pequena empresa: {amount} {currency}",
+        "cashRegister": "Caixa registradora certificada obrigatória a partir de: {amount} {currency}",
+        "oss": "Limite do OSS: {amount} {currency}",
+        "bookkeeping": "Tipo de contabilidade: {kind}",
+        "bookkeepingKind": {
+          "SIMPLE": "receitas e despesas",
+          "DOUBLE": "contabilidade em partidas dobradas com balanço anual"
+        },
+        "bookkeepingLimit": "partidas dobradas a partir de {amount} {currency}",
+        "filing": "Declaração de IVA: {period}",
+        "filingPeriod": {
+          "MONTHLY": "mensalmente",
+          "QUARTERLY": "trimestralmente",
+          "ANNUAL": "anualmente",
+          "NONE": "não exigida"
+        },
+        "reviewedOn": "Parte fiscal do perfil verificada em {date}",
+        "notReviewed": "A parte fiscal deste perfil ainda não foi verificada por um consultor tributário — trate-a como rascunho"
+      }
     },
     "attention": {
       "title": "Requer sua atenção",
@@ -6001,6 +6107,7 @@
       "currency": "Moeda",
       "tax": "Alíquota neste país, %",
       "taxHint": "Alíquotas usuais aqui: {rates}% · verificado {date}",
+      "taxHintNoDate": "Taxas usuais aqui: {rates}% · data de verificação ainda não disponível",
       "cashback": "Cashback neste país, %",
       "deliveryDays": "Entrega, dias",
       "returnDays": "Devoluções, dias",
@@ -7339,6 +7446,8 @@
     "tax": "Alíquota de imposto, %",
     "taxNote": "O preço acima inclui este imposto; o recibo o discrimina. A alíquota é você quem escolhe — não oferecemos aconselhamento fiscal.",
     "taxHint": "Alíquotas usuais no seu país, verificadas em {date}",
+    "taxHintNoDate": "Taxas habituais no seu país (sem data de verificação ainda)",
+    "taxNeedsReview": "Esta alíquota não está entre as alíquotas do seu país — precisa ser verificada pelo seu contador. Não alteramos nada por conta própria",
     "taxNotRegistered": "Você está marcado como não registrado para IVA, portanto os recibos não mostram imposto. Altere isso no cartão da empresa.",
     "taxRegimeUnset": "O regime tributário não está definido, portanto os recibos não mostram imposto. Defina-o no cartão da empresa.",
     "onlineUrl": "Link para este item na sua loja online",

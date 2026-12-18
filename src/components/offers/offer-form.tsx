@@ -7,7 +7,9 @@ import { deleteOffer, saveOffer, setOfferStatus } from "@/app/actions/offers";
 import { OFFER_CURRENCIES, OFFER_UNITS } from "@/lib/products/offers-rules";
 import { kindSpec, unitsForKind } from "@/lib/products/kinds";
 import { LIVE_OPENS_DEFAULT_MIN, LIVE_PLATFORMS } from "@/lib/classes/live";
-import { countryTaxHint, type TaxRegime } from "@/lib/tax/vat";
+import { parseTaxPercent, type TaxRegime } from "@/lib/tax/vat";
+import { rateNeedsReview } from "@/lib/tax/country-tax";
+import type { CountryTaxView } from "@/lib/tax/company-tax-read";
 import { CountryPicker } from "@/components/common/country-picker";
 import { SELL_CHANNELS } from "@/lib/export-control/rules";
 import {
@@ -100,6 +102,7 @@ export function OfferForm({
   classOffers = [],
   taxRegime = "UNSPECIFIED",
   countryCode = null,
+  rateHint = null,
   onSaved,
   scope = null,
   licenseHold = null,
@@ -111,6 +114,8 @@ export function OfferForm({
   taxRegime?: TaxRegime;
   /** Страна предприятия — для подсказок обычных ставок; не закон, а подсказка. */
   countryCode?: string | null;
+  /** Подсказка ставок страны продавца: её считает сервер (`taxRateHints`, слайс HA). */
+  rateHint?: CountryTaxView["rateHint"];
   /** Тип позиции паспорта (слайс DG): он решает, какие единицы предлагать первыми. */
   productKind?: string;
   /** Занятия этого же предприятия: к одному из них абонемент можно сузить (ТЗ 11). */
@@ -196,7 +201,12 @@ export function OfferForm({
   const [saved, setSaved] = useState(false);
   const [pending, start] = useTransition();
 
-  const hint = countryTaxHint(countryCode);
+  // Подсказка ставок приходит с сервера (слайс HA): профиль страны старше реестра в коде,
+  // и автор правила один (`taxRateHints`). Не передали — подсказки нет, а не выдумана.
+  const hint = rateHint ?? null;
+  // Расхождение со ставками страны: только когда страна их называет и ставка набрана.
+  const parsedTax = parseTaxPercent(tax);
+  const taxReview = rateNeedsReview(parsedTax.ok ? parsedTax.value : null, hint?.rates ?? []);
   const field = "w-full bg-card border border-hairline rounded-md px-3 py-2 text-sm";
   const label = "text-[12px] uppercase tracking-[0.14em] text-muted";
 
@@ -436,9 +446,14 @@ export function OfferForm({
                   {r} %
                 </button>
               ))}
-              <span className="text-[11px] text-muted">{t("taxHint", { date: hint.checkedOn })}</span>
+              <span className="text-[11px] text-muted">
+                {hint.checkedOn ? t("taxHint", { date: hint.checkedOn }) : t("taxHintNoDate")}
+              </span>
             </div>
           ) : null}
+          {/* Ставка вне набора страны — названная нестыковка из ТЗ: она ничего не
+              запрещает (решение HA), а говорит словами, что это стоит проверить. */}
+          {taxReview ? <p className="text-[11.5px] leading-snug text-danger">{t("taxNeedsReview")}</p> : null}
           <p className="text-[11px] leading-snug text-muted">{t("taxNote")}</p>
         </div>
       ) : (

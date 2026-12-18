@@ -1502,7 +1502,79 @@
         "note_too_long": "Der Hinweis ist zu lang.",
         "reviewed_invalid": "Wählen Sie ein gültiges Datum.",
         "not_owner": "Nur der Plattforminhaber kann Länderprofile bearbeiten.",
-        "unauth": "Melden Sie sich erneut an."
+        "unauth": "Melden Sie sich erneut an.",
+        "rate_invalid": "Geben Sie den Satz als Zahl unter 100 mit höchstens einer Dezimalstelle ein.",
+        "rate_duplicate": "Zwei Zeilen haben denselben Satz – behalten Sie eine.",
+        "activity_invalid": "Unbekannte Tätigkeit.",
+        "regime_invalid": "Wählen Sie ein Regime aus der Liste.",
+        "currency_invalid": "Die Währung ist ein Drei-Buchstaben-Code, zum Beispiel EUR.",
+        "limit_invalid": "Geben Sie den Schwellenwert als ganze Zahl ein.",
+        "bookkeeping_invalid": "Unbekannte Art der Buchführung.",
+        "filing_invalid": "Unbekannter Einreichungszeitraum.",
+        "receipt_field_invalid": "Unbekanntes Belegfeld.",
+        "tax_reviewed_invalid": "Prüfen Sie das Datum der Steuerprüfung."
+      },
+      "tax": {
+        "title": "Steuerprofil des Landes",
+        "subtitle": "Ausgefüllt von der Plattform zusammen mit einem Steuerberater dieses Landes. Verkäufer sehen dies als Orientierungshilfe und bestätigen es selbst: Wir machen die Rechenarbeit und drucken, was der Verkäufer erklärt – wir wenden das Steuerrecht nicht an",
+        "rates": "Mehrwertsteuersätze und die Tätigkeiten, für die sie gelten",
+        "ratePercent": "Satz, Prozent",
+        "addRate": "Satz hinzufügen",
+        "removeRate": "Entfernen",
+        "generalHint": "Keine Tätigkeit ausgewählt – dies ist der allgemeine Satz des Landes; ein Satz mit Tätigkeiten hat Vorrang.",
+        "activity": {
+          "goods": "Waren",
+          "services": "Dienstleistungen",
+          "classes": "Kurse",
+          "food": "Essen und Trinken",
+          "lodging": "Übernachtung",
+          "manufacturing": "Produktion"
+        },
+        "regime": "Vorgeschlagenes Steuerregime",
+        "regimeNone": "Nicht festgelegt",
+        "regimeVat": "Umsatzsteuerpflichtig",
+        "regimeNotVat": "Kein Mehrwertsteuerzahler (Kleinunternehmen)",
+        "regimeHint": "Eine Quittung kennt nur zwei Regime: Mehrwertsteuer drucken oder nicht. Ein von der Mehrwertsteuer befreites Kleinunternehmen ist das zweite plus die Schwelle unten",
+        "currency": "Währung der Schwellenwerte",
+        "currencyHint": "Ein Schwellenwert von 55 000 ohne Währung ist keine Zahl.",
+        "smallBusinessLimit": "Schwelle für Kleinunternehmen",
+        "smallBusinessNote": "Hinweis zum Kleinunternehmer-Regime",
+        "ossLimit": "OSS-Schwelle",
+        "cashRegisterLimit": "Schwelle für Registrierkasse",
+        "cashRegisterHint": "Umsatz, ab dem das Land eine zertifizierte Registrierkasse verlangt. Wir zeigen sie nur an: der Beleg von Trientes ist nicht signiert.",
+        "bookkeeping": "Art der Buchführung",
+        "bookkeepingKind": {
+          "SIMPLE": "Einnahmen und Ausgaben",
+          "DOUBLE": "Doppelte Buchführung mit Jahresabschluss"
+        },
+        "bookkeepingHint": "Referenz für den Verkäufer und für das Buchhaltungsmodul; es wird noch nichts daraus berechnet.",
+        "bookkeepingLimit": "Schwelle für doppelte Buchführung",
+        "vatFiling": "Mehrwertsteuererklärung",
+        "filing": {
+          "MONTHLY": "Monatlich",
+          "QUARTERLY": "Vierteljährlich",
+          "ANNUAL": "Jährlich",
+          "NONE": "Nicht erforderlich"
+        },
+        "filingNote": "Fristen in Worten",
+        "receiptFields": "Felder, die der Beleg enthalten muss",
+        "receiptField": {
+          "sellerName": "Rechtlicher Name des Verkäufers",
+          "sellerAddress": "Adresse des Verkäufers",
+          "sellerTaxNumber": "Steuernummer des Verkäufers",
+          "receiptNumber": "Belegnummer",
+          "issuedAt": "Datum und Uhrzeit",
+          "lines": "Positionen",
+          "netByRate": "Nettobetrag nach Satz",
+          "taxByRate": "Steuer nach Satz",
+          "grossTotal": "Bruttosumme",
+          "buyerOnRequest": "Käuferangaben auf Anfrage",
+          "signature": "Signiert von einem zertifizierten Register"
+        },
+        "receiptHint": "Eine Liste für den Verkäufer: sie sagt, was das Land von einem Beleg erwartet. Sie ändert den Beleg selbst nicht — wir versprechen nicht, was die Daten nicht hergeben.",
+        "taxReviewedOn": "Steuerteil geprüft am",
+        "taxReviewedNote": "Wer den Steuerteil geprüft hat",
+        "reviewHint": "Eigenes Datum: Produktregeln werden von einem Anwalt geprüft, der Steuerteil von einem Steuerberater des Landes."
       }
     }
   },
@@ -2415,8 +2487,42 @@
       "numberOn": "Steuernummer auf Belegen",
       "numberMissing": "Noch keine Steuernummer — fügen Sie sie in den Firmendaten hinzu, eine MwSt-Rechnung muss den Zahler nennen.",
       "ratesHint": "Übliche Sätze in Ihrem Land: {rates} (geprüft {date})",
+      "ratesHintNoDate": "Übliche Steuersätze in deinem Land: {rates} (noch kein Prüfdatenstand)",
       "disclaimer": "Sie wählen das Regime und die Sätze; die Plattform erledigt die Berechnung und erteilt keine Steuerberatung.",
-      "err": "Konnte nicht gespeichert werden. Versuchen Sie es erneut."
+      "err": "Konnte nicht gespeichert werden. Versuchen Sie es erneut.",
+      "profile": {
+        "title": "Leitfaden aus dem Länderprofil",
+        "regime": "Vorgeschlagenes System für Ihr Land: {regime}",
+        "needsReview": "Ihr Regime weicht von dem für dieses Land vorgeschlagenen ab — es muss von Ihrem Steuerberater überprüft werden. Wir ändern selbst nichts",
+        "activity": {
+          "goods": "Waren",
+          "services": "Dienstleistungen",
+          "classes": "Kurse",
+          "food": "Speisen und Getränke",
+          "lodging": "Beherbergung",
+          "manufacturing": "Produktion"
+        },
+        "rateUnknown": "das Profil dieses Landes nennt dafür keinen Satz",
+        "generalRate": "Allgemeiner Steuersatz des Landes: {rate} %",
+        "smallBusiness": "Schwellenwert für Kleinunternehmen: {amount} {currency}",
+        "cashRegister": "Zertifizierte Kasse vorgeschrieben ab: {amount} {currency}",
+        "oss": "OSS-Schwelle: {amount} {currency}",
+        "bookkeeping": "Art der Buchführung: {kind}",
+        "bookkeepingKind": {
+          "SIMPLE": "Einnahmen und Ausgaben",
+          "DOUBLE": "doppelte Buchführung mit Jahresabschluss"
+        },
+        "bookkeepingLimit": "doppelte Buchführung ab {amount} {currency}",
+        "filing": "Umsatzsteuervoranmeldung: {period}",
+        "filingPeriod": {
+          "MONTHLY": "monatlich",
+          "QUARTERLY": "vierteljährlich",
+          "ANNUAL": "jährlich",
+          "NONE": "nicht erforderlich"
+        },
+        "reviewedOn": "Steuerteil des Profils geprüft am {date}",
+        "notReviewed": "Der Steuerteil dieses Profils wurde noch nicht von einem Steuerberater geprüft — behandle ihn als Entwurf"
+      }
     },
     "attention": {
       "title": "Erfordert Ihre Aufmerksamkeit",
@@ -6001,6 +6107,7 @@
       "currency": "Währung",
       "tax": "Steuersatz in diesem Land, %",
       "taxHint": "Übliche Sätze hier: {rates}% · geprüft {date}",
+      "taxHintNoDate": "Übliche Sätze hier: {rates}% · noch kein Prüfdatum",
       "cashback": "Cashback in diesem Land, %",
       "deliveryDays": "Lieferung, Tage",
       "returnDays": "Rückgabe, Tage",
@@ -7339,6 +7446,8 @@
     "tax": "Steuersatz, %",
     "taxNote": "Der obige Preis enthält diese Steuer; der Beleg weist sie getrennt aus. Den Steuersatz wählen Sie selbst — wir erteilen keine Steuerberatung.",
     "taxHint": "Übliche Sätze in Ihrem Land, geprüft {date}",
+    "taxHintNoDate": "Übliche Sätze in Ihrem Land (noch kein Prüfdatum)",
+    "taxNeedsReview": "Dieser Steuersatz gehört nicht zu den Sätzen Ihres Landes – er muss von Ihrem Steuerberater geprüft werden. Wir ändern selbst nichts.",
     "taxNotRegistered": "Sie sind als nicht für die Umsatzsteuer registriert vermerkt, daher weisen Belege keine Steuer aus. Ändern Sie dies auf der Unternehmenskarte.",
     "taxRegimeUnset": "Das Steuerregime ist nicht festgelegt, daher weisen Belege keine Steuer aus. Legen Sie es auf der Unternehmenskarte fest.",
     "onlineUrl": "Link zu diesem Artikel in Ihrem Webshop",

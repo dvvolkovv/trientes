@@ -1502,7 +1502,79 @@
         "note_too_long": "Napomena je preduga.",
         "reviewed_invalid": "Odaberite valjan datum.",
         "not_owner": "Samo vlasnik platforme može uređivati profile država.",
-        "unauth": "Prijavite se ponovno."
+        "unauth": "Prijavite se ponovno.",
+        "rate_invalid": "Unesite stopu kao broj manji od 100, s najviše jednim decimalnim mjestom",
+        "rate_duplicate": "Dvije linije imaju istu stopu — ostavite samo jednu",
+        "activity_invalid": "Nepoznata aktivnost",
+        "regime_invalid": "Odaberite režim s popisa",
+        "currency_invalid": "Valuta je troslovni kod, na primjer EUR",
+        "limit_invalid": "Unesite prag kao cijeli broj",
+        "bookkeeping_invalid": "Nepoznata vrsta knjigovodstva",
+        "filing_invalid": "Nepozoran period podnošenja",
+        "receipt_field_invalid": "Nepoznato polje računa",
+        "tax_reviewed_invalid": "Provjerite datum poreznog pregleda"
+      },
+      "tax": {
+        "title": "Porezni profil države",
+        "subtitle": "Ispunjava platforma zajedno s poreznim savjetnikom ove države. Prodavatelji ga vide kao smjernicu i sami ga potvrđuju: mi radimo izračun i ispisujemo ono što prodavatelj izjavi — ne primjenjujemo porezne propise",
+        "rates": "Stope PDV-a i djelatnosti na koje se primjenjuju",
+        "ratePercent": "Stopa, postotak",
+        "addRate": "Dodati stopu",
+        "removeRate": "Ukloniti",
+        "generalHint": "Nije odabrana djelatnost — ovo je opća stopa države; stopa s djelatnostima ima prednost nad njom",
+        "activity": {
+          "goods": "Roba",
+          "services": "Usluge",
+          "classes": "Tečajevi",
+          "food": "Hrana i piće",
+          "lodging": "Smještaj",
+          "manufacturing": "Proizvodnja"
+        },
+        "regime": "Predloženi porezni režim",
+        "regimeNone": "Nije postavljeno",
+        "regimeVat": "Obveznik PDV-a",
+        "regimeNotVat": "Nije obveznik PDV-a (malo poduzeće)",
+        "regimeHint": "Račun poznaje samo dva režima: ispisati PDV ili ne. Malo poduzeće oslobođeno PDV-a jest drugi režim plus prag u nastavku",
+        "currency": "Valuta pragova",
+        "currencyHint": "Prag od 55 000 bez valute nije broj",
+        "smallBusinessLimit": "Prag za malo poduzeće",
+        "smallBusinessNote": "Napomena o režimu malog poduzeća",
+        "ossLimit": "OSS prag",
+        "cashRegisterLimit": "Prag za blagajnu",
+        "cashRegisterHint": "Promet od kojeg država zahtijeva certificiranu blagajnu. Mi ga samo prikazujemo: račun Trientesa nije potpisan",
+        "bookkeeping": "Vrsta računovodstva",
+        "bookkeepingKind": {
+          "SIMPLE": "Prihodi i rashodi",
+          "DOUBLE": "Dvostavno knjigovodstvo s godišnjim završnim računom"
+        },
+        "bookkeepingHint": "Referenca za prodavatelja i za računovodstveni modul; iz toga se još ništa ne izračunava",
+        "bookkeepingLimit": "Prag za dvostavno knjigovodstvo",
+        "vatFiling": "PDV prijava",
+        "filing": {
+          "MONTHLY": "Mjesečno",
+          "QUARTERLY": "Kvartalno",
+          "ANNUAL": "Godišnje",
+          "NONE": "Nije potrebno"
+        },
+        "filingNote": "Rokovi riječima",
+        "receiptFields": "Polja koja račun mora sadržavati",
+        "receiptField": {
+          "sellerName": "Pravni naziv prodavatelja",
+          "sellerAddress": "Adresa prodavatelja",
+          "sellerTaxNumber": "Porezni broj prodavatelja",
+          "receiptNumber": "Broj računa",
+          "issuedAt": "Datum i vrijeme",
+          "lines": "Stavke",
+          "netByRate": "Neto iznos po stopi",
+          "taxByRate": "Porez po stopi",
+          "grossTotal": "Ukupni bruto iznos",
+          "buyerOnRequest": "Podaci o kupcu na zahtjev",
+          "signature": "Potpis ovlaštenog registra"
+        },
+        "receiptHint": "Popis za prodavatelja: navodi što država očekuje od računa. Ne mijenja sam račun — ne obećavamo ono što se ne nalazi u podacima",
+        "taxReviewedOn": "Porezni dio provjeren dana",
+        "taxReviewedNote": "Tko je provjerio porezni dio",
+        "reviewHint": "Vlastiti datum: pravila proizvoda provjerava pravnik, a porezni dio porezni savjetnik dotične države"
       }
     }
   },
@@ -2415,8 +2487,42 @@
       "numberOn": "Porezni broj na računima",
       "numberMissing": "Još nema poreznog broja — dodajte ga u podacima o tvrtki, račun s PDV-om mora navesti obveznika.",
       "ratesHint": "Uobičajene stope u vašoj zemlji: {rates} (provjereno {date})",
+      "ratesHintNoDate": "Uobičajene stope u vašoj zemlji: {rates} (datum provjere još nije postavljen)",
       "disclaimer": "Vi birate režim i stope; platforma radi izračune i ne daje porezne savjete.",
-      "err": "Nije moguće spremiti. Pokušajte ponovno."
+      "err": "Nije moguće spremiti. Pokušajte ponovno.",
+      "profile": {
+        "title": "Smjernice iz profila zemlje",
+        "regime": "Predloženi režim za vašu državu: {regime}",
+        "needsReview": "Vaš se režim razlikuje od onoga preporučenog za ovu zemlju — potrebno ga je provjeriti s vašim računovođom. Sami ništa ne mijenjamo",
+        "activity": {
+          "goods": "Roba",
+          "services": "Usluge",
+          "classes": "Tečajevi",
+          "food": "Hrana i piće",
+          "lodging": "Smještaj",
+          "manufacturing": "Proizvodnja"
+        },
+        "rateUnknown": "profil ove zemlje ne navodi stopu za to",
+        "generalRate": "Opća stopa države: {rate} %",
+        "smallBusiness": "Prag za malo poduzeće: {amount} {currency}",
+        "cashRegister": "Obvezna ovjerena blagajna od: {amount} {currency}",
+        "oss": "OSS prag: {amount} {currency}",
+        "bookkeeping": "Vrsta knjigovodstva: {kind}",
+        "bookkeepingKind": {
+          "SIMPLE": "prihodi i rashodi",
+          "DOUBLE": "dvojno knjigovodstvo s godišnjim završnim računom"
+        },
+        "bookkeepingLimit": "dvojno knjigovodstvo od {amount} {currency}",
+        "filing": "PDV prijava: {period}",
+        "filingPeriod": {
+          "MONTHLY": "mjesečno",
+          "QUARTERLY": "tromjesečno",
+          "ANNUAL": "godišnje",
+          "NONE": "nije obvezno"
+        },
+        "reviewedOn": "Porezni dio profila provjeren {date}",
+        "notReviewed": "Porezni dio ovog profila još nije provjerio porezni savjetnik — smatrati nacrtom"
+      }
     },
     "attention": {
       "title": "Zahtijeva vašu pozornost",
@@ -6001,6 +6107,7 @@
       "currency": "Valuta",
       "tax": "Porezna stopa u ovoj zemlji, %",
       "taxHint": "Uobičajene stope ovdje: {rates}% · provjereno {date}",
+      "taxHintNoDate": "Uobičajene stope ovdje: {rates}% · datum provjere još nije postavljen",
       "cashback": "Povrat novca u ovoj zemlji, %",
       "deliveryDays": "Dostava, dana",
       "returnDays": "Povrat, dana",
@@ -7339,6 +7446,8 @@
     "tax": "Porezna stopa, %",
     "taxNote": "Gornja cijena uključuje ovaj porez; račun ga iskazuje odvojeno. Stopa je vaš izbor — ne pružamo porezne savjete.",
     "taxHint": "Uobičajene stope u vašoj zemlji, provjereno {date}",
+    "taxHintNoDate": "Uobičajene stope u vašoj zemlji (datum provjere još nije postavljen)",
+    "taxNeedsReview": "Ova stopa nije među stopama vaše države — potreban je pregled od strane vašeg računovođe. Mi sami ništa ne mijenjamo",
     "taxNotRegistered": "Označeni ste kao neregistrirani za PDV, stoga računi ne prikazuju porez. Promijenite to na kartici tvrtke.",
     "taxRegimeUnset": "Porezni režim nije postavljen, zato računi ne prikazuju porez. Postavite ga na kartici tvrtke.",
     "onlineUrl": "Poveznica na ovaj artikl u vašoj web trgovini",

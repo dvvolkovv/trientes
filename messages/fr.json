@@ -1502,7 +1502,79 @@
         "note_too_long": "La note est trop longue.",
         "reviewed_invalid": "Choisissez une date valide.",
         "not_owner": "Seul le propriétaire de la plateforme peut modifier les profils de pays.",
-        "unauth": "Reconnectez-vous."
+        "unauth": "Reconnectez-vous.",
+        "rate_invalid": "Saisissez le taux sous forme de nombre inférieur à 100, avec au maximum une décimale",
+        "rate_duplicate": "Deux lignes ont le même taux — gardez-en une seule",
+        "activity_invalid": "Activité inconnue",
+        "regime_invalid": "Choisissez un régime dans la liste",
+        "currency_invalid": "La devise est un code de trois lettres, par exemple EUR",
+        "limit_invalid": "Saisissez le seuil comme un nombre entier",
+        "bookkeeping_invalid": "Type de comptabilité inconnu",
+        "filing_invalid": "Période de dépôt inconnue",
+        "receipt_field_invalid": "Champ de reçu inconnu",
+        "tax_reviewed_invalid": "Vérifiez la date du contrôle fiscal"
+      },
+      "tax": {
+        "title": "Profil fiscal du pays",
+        "subtitle": "Rempli par la plateforme avec un conseiller fiscal de ce pays. Les vendeurs le voient comme une ligne directrice et le confirment eux-mêmes : nous faisons le calcul et imprimons ce que le vendeur déclare — nous n’appliquons pas le droit fiscal",
+        "rates": "Taux de TVA et activités auxquelles ils s’appliquent",
+        "ratePercent": "Taux, pourcentage",
+        "addRate": "Ajouter un taux",
+        "removeRate": "Supprimer",
+        "generalHint": "Aucune activité sélectionnée — il s’agit du taux général du pays ; un taux associé à des activités prévaut sur celui-ci",
+        "activity": {
+          "goods": "Biens",
+          "services": "Services",
+          "classes": "Cours",
+          "food": "Nourriture et boisson",
+          "lodging": "Hébergement",
+          "manufacturing": "Fabrication"
+        },
+        "regime": "Régime fiscal suggéré",
+        "regimeNone": "Non défini",
+        "regimeVat": "Assujetti à la TVA",
+        "regimeNotVat": "Non assujetti à la TVA (petite entreprise)",
+        "regimeHint": "Un reçu ne connaît que deux régimes : imprimer la TVA ou non. Une petite entreprise exonérée de TVA correspond au second, plus le seuil ci‑dessous",
+        "currency": "Devise des seuils",
+        "currencyHint": "Un seuil de 55 000 sans devise n’est pas un nombre",
+        "smallBusinessLimit": "Seuil de la petite entreprise",
+        "smallBusinessNote": "Note concernant le régime de petite entreprise",
+        "ossLimit": "Seuil OSS",
+        "cashRegisterLimit": "Seuil pour la caisse enregistreuse",
+        "cashRegisterHint": "Chiffre d’affaires à partir duquel le pays exige une caisse enregistreuse certifiée. Nous ne faisons que l’indiquer : le reçu de Trientes n’est pas signé",
+        "bookkeeping": "Type de comptabilité",
+        "bookkeepingKind": {
+          "SIMPLE": "Recettes et dépenses",
+          "DOUBLE": "Partie double avec un bilan annuel"
+        },
+        "bookkeepingHint": "Référence pour le vendeur et pour le module comptable ; rien n’est encore calculé à partir de cela",
+        "bookkeepingLimit": "Seuil pour la comptabilité en partie double",
+        "vatFiling": "Déclaration de TVA",
+        "filing": {
+          "MONTHLY": "Mensuelle",
+          "QUARTERLY": "Trimestrielle",
+          "ANNUAL": "Annuelle",
+          "NONE": "Non requise"
+        },
+        "filingNote": "Délais en toutes lettres",
+        "receiptFields": "Champs obligatoires sur le reçu",
+        "receiptField": {
+          "sellerName": "Dénomination légale du vendeur",
+          "sellerAddress": "Adresse du vendeur",
+          "sellerTaxNumber": "Numéro fiscal du vendeur",
+          "receiptNumber": "Numéro du reçu",
+          "issuedAt": "Date et heure",
+          "lines": "Lignes d’articles",
+          "netByRate": "Montant net par taux",
+          "taxByRate": "Taxe par taux",
+          "grossTotal": "Total TTC",
+          "buyerOnRequest": "Coordonnées de l’acheteur sur demande",
+          "signature": "Signé par une caisse certifiée"
+        },
+        "receiptHint": "Une liste pour le vendeur : elle indique ce que le pays attend d’un reçu. Elle ne modifie pas le reçu lui-même — nous ne promettons pas ce que les données ne contiennent pas",
+        "taxReviewedOn": "Partie fiscale vérifiée le",
+        "taxReviewedNote": "Qui a vérifié la partie fiscale",
+        "reviewHint": "Sa propre date : les règles produit sont vérifiées par un juriste, la partie fiscale par un conseiller fiscal du pays"
       }
     }
   },
@@ -2415,8 +2487,42 @@
       "numberOn": "Numéro fiscal sur les reçus",
       "numberMissing": "Pas encore de numéro fiscal — ajoutez-le dans les informations de l’entreprise, un reçu TVA doit nommer le payeur.",
       "ratesHint": "Taux usuels dans votre pays : {rates} (vérifiés {date})",
+      "ratesHintNoDate": "Taux habituels dans votre pays : {rates} (pas encore de date de vérification)",
       "disclaimer": "Vous choisissez le régime et les taux ; la plateforme fait le calcul et ne donne aucun conseil fiscal.",
-      "err": "Enregistrement impossible. Réessayez."
+      "err": "Enregistrement impossible. Réessayez.",
+      "profile": {
+        "title": "Conseils issus du profil du pays",
+        "regime": "Régime suggéré pour votre pays : {regime}",
+        "needsReview": "Votre régime diffère de celui suggéré pour ce pays — il doit être vérifié par votre comptable. Nous ne changeons rien nous-mêmes.",
+        "activity": {
+          "goods": "Biens",
+          "services": "Services",
+          "classes": "Cours",
+          "food": "Nourriture et boissons",
+          "lodging": "Hébergement",
+          "manufacturing": "Production"
+        },
+        "rateUnknown": "le profil de ce pays n’indique aucun taux pour cela",
+        "generalRate": "Taux général du pays : {rate} %",
+        "smallBusiness": "Seuil de petite entreprise : {amount} {currency}",
+        "cashRegister": "Caisse certifiée obligatoire à partir de : {amount} {currency}",
+        "oss": "Seuil OSS : {amount} {currency}",
+        "bookkeeping": "Type de comptabilité : {kind}",
+        "bookkeepingKind": {
+          "SIMPLE": "recettes et dépenses",
+          "DOUBLE": "partie double avec bilan annuel"
+        },
+        "bookkeepingLimit": "partie double à partir de {amount} {currency}",
+        "filing": "Déclaration de TVA : {period}",
+        "filingPeriod": {
+          "MONTHLY": "mensuelle",
+          "QUARTERLY": "trimestrielle",
+          "ANNUAL": "annuelle",
+          "NONE": "non requise"
+        },
+        "reviewedOn": "Partie fiscale du profil vérifiée le {date}",
+        "notReviewed": "La partie fiscale de ce profil n’a pas encore été vérifiée par un conseiller fiscal — à considérer comme un brouillon"
+      }
     },
     "attention": {
       "title": "Nécessite votre attention",
@@ -6001,6 +6107,7 @@
       "currency": "Devise",
       "tax": "Taux de taxe dans ce pays, %",
       "taxHint": "Taux habituels ici : {rates}% · vérifié le {date}",
+      "taxHintNoDate": "Taux habituels ici : {rates}% · date de vérification non définie",
       "cashback": "Cashback dans ce pays, %",
       "deliveryDays": "Livraison, jours",
       "returnDays": "Retours, jours",
@@ -7339,6 +7446,8 @@
     "tax": "Taux d'imposition, %",
     "taxNote": "Le prix ci-dessus inclut cette taxe ; le reçu la détaille séparément. Le taux est à votre choix — nous ne fournissons aucun conseil fiscal.",
     "taxHint": "Taux habituels dans votre pays, vérifiés {date}",
+    "taxHintNoDate": "Taux usuels dans votre pays (date de vérification non définie)",
+    "taxNeedsReview": "Ce taux ne fait pas partie des taux de votre pays — il doit être vérifié par votre comptable. Nous ne changeons rien nous‑mêmes",
     "taxNotRegistered": "Vous êtes marqué comme non inscrit à la TVA, donc les reçus n'affichent aucune taxe. Modifiez ceci sur la fiche de l'entreprise.",
     "taxRegimeUnset": "Le régime fiscal n'est pas défini, donc les reçus n'affichent aucune taxe. Définissez-le sur la fiche de l'entreprise.",
     "onlineUrl": "Lien vers cet article dans votre boutique en ligne",
@@ -9605,7 +9714,7 @@
     },
     "family": {
       "EVM": "EVM",
-      "SUBSTRATE": "Substrate",
+      "SUBSTRATE": "Substrat",
       "COSMOS": "Cosmos",
       "BITCOIN": "Bitcoin"
     },
@@ -10884,7 +10993,7 @@
       "close": "Fermer",
       "factVisits": "cours avec vous",
       "factState": "sur ce cours",
-      "factPass": "Pass",
+      "factPass": "Passage",
       "factPassSmall": "couvert par un pass",
       "factPaySmall": "paiement",
       "contactsTitle": "Contacts",

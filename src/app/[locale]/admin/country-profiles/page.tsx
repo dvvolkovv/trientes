@@ -5,6 +5,7 @@ import { AdminNav } from "@/components/admin/nav";
 import { CountryProfiles, type ProfileRow } from "@/components/admin/country-profiles";
 import { prisma } from "@/lib/prisma";
 import { ADMIN_COLUMN } from "@/lib/admin-ui";
+import { readTaxRates } from "@/lib/tax/country-tax";
 
 export const dynamic = "force-dynamic";
 
@@ -37,6 +38,20 @@ export default async function AdminCountryProfilesPage({ params }: { params: Pro
     reviewedNote: r.reviewedNote,
     rulesChangedAt: r.rulesChangedAt ? r.rulesChangedAt.toISOString() : null,
     tasksSweptAt: r.tasksSweptAt ? r.tasksSweptAt.toISOString() : null,
+    taxRates: readTaxRates(r.taxRates),
+    taxRegimeSuggested: r.taxRegimeSuggested,
+    taxCurrency: r.taxCurrency,
+    smallBusinessLimit: r.smallBusinessLimit,
+    smallBusinessNote: r.smallBusinessNote,
+    ossLimit: r.ossLimit,
+    cashRegisterLimit: r.cashRegisterLimit,
+    bookkeeping: r.bookkeeping,
+    bookkeepingLimit: r.bookkeepingLimit,
+    vatFiling: r.vatFiling,
+    filingNote: r.filingNote,
+    receiptFields: r.receiptFields,
+    taxReviewedOn: r.taxReviewedOn ? r.taxReviewedOn.toISOString() : null,
+    taxReviewedNote: r.taxReviewedNote,
   }));
 
   return (

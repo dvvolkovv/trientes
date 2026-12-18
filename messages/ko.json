@@ -1502,7 +1502,79 @@
         "note_too_long": "메모가 너무 깁니다.",
         "reviewed_invalid": "유효한 날짜를 선택하세요.",
         "not_owner": "플랫폼 소유자만 국가 프로필을 편집할 수 있습니다.",
-        "unauth": "다시 로그인하세요."
+        "unauth": "다시 로그인하세요.",
+        "rate_invalid": "100 미만의 숫자로, 소수점 한 자리까지 입력하세요",
+        "rate_duplicate": "두 줄에 같은 세율이 있습니다 — 하나만 남기세요",
+        "activity_invalid": "알 수 없는 활동 유형입니다",
+        "regime_invalid": "목록에서 제도를 선택하세요",
+        "currency_invalid": "통화는 EUR처럼 세 글자의 코드여야 합니다",
+        "limit_invalid": "기준 금액을 정수로 입력하세요",
+        "bookkeeping_invalid": "알 수 없는 회계 유형입니다",
+        "filing_invalid": "알 수 없는 신고 주기입니다",
+        "receipt_field_invalid": "알 수 없는 영수증 필드입니다",
+        "tax_reviewed_invalid": "세무 검토 일자를 확인하세요"
+      },
+      "tax": {
+        "title": "국가의 세금 프로필",
+        "subtitle": "해당 국가의 세무 자문가와 함께 플랫폼이 작성합니다. 판매자는 이를 안내로 보고 스스로 확인합니다. 우리는 계산을 하고 판매자가 신고한 내용을 출력할 뿐이며, 세법을 적용하지 않습니다",
+        "rates": "적용 대상 활동별 부가가치세(VAT) 세율",
+        "ratePercent": "세율(%)",
+        "addRate": "세율 추가",
+        "removeRate": "제거",
+        "generalHint": "활동을 선택하지 않으면 이 나라는 일반 세율입니다. 활동이 있는 세율이 일반 세율보다 우선합니다",
+        "activity": {
+          "goods": "상품",
+          "services": "서비스",
+          "classes": "강의",
+          "food": "음식 및 음료",
+          "lodging": "숙박업",
+          "manufacturing": "제조업"
+        },
+        "regime": "추천 세제",
+        "regimeNone": "설정되지 않음",
+        "regimeVat": "VAT 과세 사업자",
+        "regimeNotVat": "부가가치세 비과세 사업자(소기업)",
+        "regimeHint": "영수증은 두 가지 체계만 구분합니다: 부가가치세를 인쇄하거나, 인쇄하지 않거나. 부가가치세가 면제된 소기업은 두 번째 체계에 아래의 기준 금액이 추가된 것입니다",
+        "currency": "한도 기준 통화",
+        "currencyHint": "통화 없이 55 000이라는 한도는 숫자가 아닙니다.",
+        "smallBusinessLimit": "소기업 매출 한도",
+        "smallBusinessNote": "소기업 제도에 대한 메모",
+        "ossLimit": "OSS 한도",
+        "cashRegisterLimit": "캐시 레지스터 한도",
+        "cashRegisterHint": "해당 국가에서 공인 캐시 레지스터를 요구하는 매출액. 우리는 이것을 표시만 합니다: Trientes의 영수증은 서명되지 않습니다.",
+        "bookkeeping": "기장 방식",
+        "bookkeepingKind": {
+          "SIMPLE": "수입과 지출",
+          "DOUBLE": "연간 결산이 있는 복식부기"
+        },
+        "bookkeepingHint": "판매자와 회계 모듈을 위한 참고용입니다. 아직 이 값으로 계산되는 것은 없습니다.",
+        "bookkeepingLimit": "복식부기 전환 기준 한도",
+        "vatFiling": "VAT 신고",
+        "filing": {
+          "MONTHLY": "월별",
+          "QUARTERLY": "분기별",
+          "ANNUAL": "연간",
+          "NONE": "필요 없음"
+        },
+        "filingNote": "마감 기한(문장으로)",
+        "receiptFields": "영수증에 반드시 포함되어야 하는 항목",
+        "receiptField": {
+          "sellerName": "판매자 법적 명칭",
+          "sellerAddress": "판매자 주소",
+          "sellerTaxNumber": "판매자 세무번호",
+          "receiptNumber": "영수증 번호",
+          "issuedAt": "발행 일시",
+          "lines": "품목별 내역",
+          "netByRate": "세율별 순액",
+          "taxByRate": "세율별 세액",
+          "grossTotal": "총액(세 포함)",
+          "buyerOnRequest": "요청 시 기재하는 구매자 정보",
+          "signature": "공인 레지스터의 서명 포함"
+        },
+        "receiptHint": "판매자를 위한 목록으로, 해당 국가에서 영수증에 무엇을 요구하는지 알려 줍니다. 영수증 자체를 변경하지는 않습니다 — 데이터에 없는 내용을 보장하지는 않습니다.",
+        "taxReviewedOn": "세무 부분 검토일",
+        "taxReviewedNote": "세무 부분을 누가 검토했는지",
+        "reviewHint": "자체 날짜: 제품 규칙은 변호사가 확인하고, 세금 부분은 해당 국가의 세무사가 확인합니다"
       }
     }
   },
@@ -2415,8 +2487,42 @@
       "numberOn": "영수증에 세금 번호 표시",
       "numberMissing": "아직 세금 번호가 없습니다 — 회사 상세에서 추가하세요. 부가세 영수증에는 납세자 표기가 필요합니다.",
       "ratesHint": "해당 국가의 일반 세율: {rates} (확인일 {date})",
+      "ratesHintNoDate": "해당 국가의 일반 세율: {rates} (아직 확인 일자 없음)",
       "disclaimer": "제도와 세율은 사용자가 선택하며, 플랫폼은 계산만 수행하고 세무 자문을 제공하지 않습니다.",
-      "err": "저장할 수 없습니다. 다시 시도하세요."
+      "err": "저장할 수 없습니다. 다시 시도하세요.",
+      "profile": {
+        "title": "국가 프로필의 안내",
+        "regime": "귀하의 국가에 제안되는 제도: {regime}",
+        "needsReview": "귀하의 제도는 이 국가에 대해 제안된 제도와 다르므로, 회계사의 검토가 필요합니다. 저희는 자체적으로 아무것도 변경하지 않습니다",
+        "activity": {
+          "goods": "상품",
+          "services": "서비스",
+          "classes": "강습",
+          "food": "음식 및 음료",
+          "lodging": "숙박",
+          "manufacturing": "제조"
+        },
+        "rateUnknown": "이 국가의 프로필에는 이에 대한 세율이 명시되어 있지 않습니다",
+        "generalRate": "국가의 일반 세율: {rate} %",
+        "smallBusiness": "소기업 매출 한도: {amount} {currency}",
+        "cashRegister": "인증된 캐시 레지스터 의무 기준액: {amount} {currency}",
+        "oss": "OSS 기준액: {amount} {currency}",
+        "bookkeeping": "기장 방식: {kind}",
+        "bookkeepingKind": {
+          "SIMPLE": "수입과 지출",
+          "DOUBLE": "연간 대차대조표를 포함한 복식부기"
+        },
+        "bookkeepingLimit": "복식부기 의무 기준액: {amount} {currency}",
+        "filing": "부가가치세(VAT) 신고: {period}",
+        "filingPeriod": {
+          "MONTHLY": "월별",
+          "QUARTERLY": "분기별",
+          "ANNUAL": "연간",
+          "NONE": "필요 없음"
+        },
+        "reviewedOn": "이 프로필의 세금 부분은 {date}에 확인되었습니다",
+        "notReviewed": "이 프로필의 세금 부분은 아직 세무사의 확인을 받지 않았습니다 — 초안으로 간주하십시오"
+      }
     },
     "attention": {
       "title": "주의가 필요합니다",
@@ -6001,6 +6107,7 @@
       "currency": "통화",
       "tax": "이 나라의 세율, %",
       "taxHint": "여기의 일반적인 세율: {rates}% · 확인일 {date}",
+      "taxHintNoDate": "여기 일반 세율: {rates}% · 아직 조회 날짜 없음",
       "cashback": "이 나라의 캐시백, %",
       "deliveryDays": "배송, 일",
       "returnDays": "반품, 일",
@@ -7339,6 +7446,8 @@
     "tax": "세율, %",
     "taxNote": "위 가격에는 이 세금이 포함되어 있으며, 영수증에는 별도로 표시됩니다. 세율은 귀하가 선택합니다 — 우리는 세무 자문을 제공하지 않습니다.",
     "taxHint": "귀하의 국가의 통상적인 세율, {date} 기준 확인",
+    "taxHintNoDate": "귀하의 국가의 일반 세율 (아직 조회 날짜 없음)",
+    "taxNeedsReview": "이 세율은 귀하의 국가의 세율 목록에 포함되어 있지 않아 회계사의 검토가 필요합니다 우리는 자체적으로는 아무것도 변경하지 않습니다",
     "taxNotRegistered": "부가가치세 미등록으로 표시되어 있어 영수증에 세금이 표시되지 않습니다. 회사 카드에서 변경하세요.",
     "taxRegimeUnset": "과세 체계가 설정되지 않아 영수증에 세금이 표시되지 않습니다. 회사 카드에서 설정하세요.",
     "onlineUrl": "내 웹샵의 이 상품 링크",
@@ -11730,8 +11839,8 @@
     },
     "noReceipts": "아직 판매 없음",
     "noReviews": "아직 평점 없음",
-    "cancelledValue": "{count} · {rate}%",
-    "ratingValue": "{avg} ★ · {count}",
+    "cancelledValue": "취소 {count} · {rate}%",
+    "ratingValue": "평점 {avg} ★ · {count}",
     "soldIn": "{currency}로 판매됨",
     "qtyAndRevenue": "{qty}개 · {revenue}",
     "qtyOnly": "{qty}개",

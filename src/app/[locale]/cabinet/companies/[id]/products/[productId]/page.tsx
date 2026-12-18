@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { getViewerCompanyById, canSeeSection, canEditSection } from "@/lib/business";
+import { readRateHint, readRateHints } from "@/lib/tax/company-tax-read";
 import { prisma } from "@/lib/prisma";
 import { editKind } from "@/lib/products/rules";
 import { stewardCompanyId } from "@/lib/products/notify";
@@ -757,6 +758,7 @@ export default async function CompanyProductEditor({
             classOffers={classOffers}
             taxRegime={company.taxRegime}
             countryCode={company.countryCode}
+            rateHint={await readRateHint(company.countryCode)}
             initial={
               offer
                 ? {
@@ -857,6 +859,11 @@ export default async function CompanyProductEditor({
               rows={countryTerms}
               baseCurrency={offer.currency}
               taxRegime={company.taxRegime}
+              rateHints={await readRateHints(
+                (offerScope?.states ?? [])
+                  .filter((st) => st.verdict !== "embargo" && st.verdict !== "banned")
+                  .map((st) => st.country),
+              )}
             />
           ) : null}
 

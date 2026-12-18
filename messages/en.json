@@ -1502,7 +1502,79 @@
         "note_too_long": "The note is too long.",
         "reviewed_invalid": "Pick a valid date.",
         "not_owner": "Only the platform owner can edit country profiles.",
-        "unauth": "Sign in again."
+        "unauth": "Sign in again.",
+        "rate_invalid": "Enter the rate as a number below 100, with at most one decimal.",
+        "rate_duplicate": "Two lines carry the same rate — keep one.",
+        "activity_invalid": "Unknown activity.",
+        "regime_invalid": "Choose a regime from the list.",
+        "currency_invalid": "Currency is a three-letter code, for example EUR.",
+        "limit_invalid": "Enter the threshold as a whole number.",
+        "bookkeeping_invalid": "Unknown kind of bookkeeping.",
+        "filing_invalid": "Unknown filing period.",
+        "receipt_field_invalid": "Unknown receipt field.",
+        "tax_reviewed_invalid": "Check the date of the tax review."
+      },
+      "tax": {
+        "title": "Tax profile of the country",
+        "subtitle": "Filled in by the platform together with a tax adviser of this country. Sellers see it as guidance and confirm it themselves: we do the arithmetic and print what the seller declares — we do not apply tax law.",
+        "rates": "VAT rates and the activities they apply to",
+        "ratePercent": "Rate, percent",
+        "addRate": "Add a rate",
+        "removeRate": "Remove",
+        "generalHint": "No activity selected — this is the general rate of the country; a rate with activities wins over it.",
+        "activity": {
+          "goods": "Goods",
+          "services": "Services",
+          "classes": "Classes",
+          "food": "Food and drink",
+          "lodging": "Lodging",
+          "manufacturing": "Manufacturing"
+        },
+        "regime": "Suggested tax regime",
+        "regimeNone": "Not set",
+        "regimeVat": "VAT payer",
+        "regimeNotVat": "Not a VAT payer (small enterprise)",
+        "regimeHint": "A receipt knows only two regimes: print VAT or not. A small enterprise exempt from VAT is the second one plus the threshold below.",
+        "currency": "Currency of the thresholds",
+        "currencyHint": "A threshold of 55 000 without a currency is not a number.",
+        "smallBusinessLimit": "Small enterprise threshold",
+        "smallBusinessNote": "Note about the small enterprise regime",
+        "ossLimit": "OSS threshold",
+        "cashRegisterLimit": "Cash register threshold",
+        "cashRegisterHint": "Turnover from which the country requires a certified cash register. We only show it: the receipt of Trientes is not signed.",
+        "bookkeeping": "Kind of bookkeeping",
+        "bookkeepingKind": {
+          "SIMPLE": "Income and expenses",
+          "DOUBLE": "Double entry with an annual balance"
+        },
+        "bookkeepingHint": "Reference for the seller and for the accounting module; nothing is calculated from it yet.",
+        "bookkeepingLimit": "Threshold for double entry",
+        "vatFiling": "VAT return",
+        "filing": {
+          "MONTHLY": "Monthly",
+          "QUARTERLY": "Quarterly",
+          "ANNUAL": "Annually",
+          "NONE": "Not required"
+        },
+        "filingNote": "Deadlines in words",
+        "receiptFields": "Fields the receipt must carry",
+        "receiptField": {
+          "sellerName": "Seller legal name",
+          "sellerAddress": "Seller address",
+          "sellerTaxNumber": "Seller tax number",
+          "receiptNumber": "Receipt number",
+          "issuedAt": "Date and time",
+          "lines": "Line items",
+          "netByRate": "Net amount by rate",
+          "taxByRate": "Tax by rate",
+          "grossTotal": "Gross total",
+          "buyerOnRequest": "Buyer details on request",
+          "signature": "Signed by a certified register"
+        },
+        "receiptHint": "A list for the seller: it tells what the country expects from a receipt. It does not change the receipt itself — we do not promise what the data does not hold.",
+        "taxReviewedOn": "Tax part checked on",
+        "taxReviewedNote": "Who checked the tax part",
+        "reviewHint": "Its own date: product rules are checked by a lawyer, the tax part by a tax adviser of the country."
       }
     }
   },
@@ -2415,8 +2487,42 @@
       "numberOn": "Tax number in receipts",
       "numberMissing": "No tax number yet — add it in the company details, a VAT receipt has to name the payer.",
       "ratesHint": "Usual rates in your country: {rates} (checked {date})",
+      "ratesHintNoDate": "Usual rates in your country: {rates} (no check date yet)",
       "disclaimer": "You choose the regime and the rates; the platform does the arithmetic and gives no tax advice.",
-      "err": "Could not save. Try again."
+      "err": "Could not save. Try again.",
+      "profile": {
+        "title": "Guidance from the country profile",
+        "regime": "Suggested regime for your country: {regime}",
+        "needsReview": "Your regime differs from the one suggested for this country — it needs a check by your accountant. We change nothing ourselves.",
+        "activity": {
+          "goods": "Goods",
+          "services": "Services",
+          "classes": "Classes",
+          "food": "Food and drink",
+          "lodging": "Lodging",
+          "manufacturing": "Manufacturing"
+        },
+        "rateUnknown": "the profile of this country names no rate for it",
+        "generalRate": "General rate of the country: {rate} %",
+        "smallBusiness": "Small enterprise threshold: {amount} {currency}",
+        "cashRegister": "Certified cash register required from: {amount} {currency}",
+        "oss": "OSS threshold: {amount} {currency}",
+        "bookkeeping": "Kind of bookkeeping: {kind}",
+        "bookkeepingKind": {
+          "SIMPLE": "income and expenses",
+          "DOUBLE": "double entry with an annual balance"
+        },
+        "bookkeepingLimit": "double entry from {amount} {currency}",
+        "filing": "VAT return: {period}",
+        "filingPeriod": {
+          "MONTHLY": "monthly",
+          "QUARTERLY": "quarterly",
+          "ANNUAL": "annually",
+          "NONE": "not required"
+        },
+        "reviewedOn": "Tax part of the profile checked on {date}.",
+        "notReviewed": "The tax part of this profile has not been checked by a tax adviser yet — treat it as a draft."
+      }
     },
     "attention": {
       "title": "Needs your attention",
@@ -6001,6 +6107,7 @@
       "currency": "Currency",
       "tax": "Tax rate in this country, %",
       "taxHint": "Usual rates here: {rates}% · checked {date}",
+      "taxHintNoDate": "Usual rates here: {rates}% · no check date yet",
       "cashback": "Cashback in this country, %",
       "deliveryDays": "Delivery, days",
       "returnDays": "Returns, days",
@@ -7339,6 +7446,8 @@
     "tax": "Tax rate, %",
     "taxNote": "The price above includes this tax; the receipt splits it out. The rate is yours to choose — we give no tax advice.",
     "taxHint": "Usual rates in your country, checked {date}",
+    "taxHintNoDate": "Usual rates in your country (no check date yet)",
+    "taxNeedsReview": "This rate is not among the rates of your country — needs a check by your accountant. We change nothing ourselves.",
     "taxNotRegistered": "You are marked as not registered for VAT, so receipts show no tax. Change this on the company card.",
     "taxRegimeUnset": "Tax regime is not set, so receipts show no tax. Set it on the company card.",
     "onlineUrl": "Link to this item in your web shop",

@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { deleteCountryTerms, saveCountryTerms } from "@/app/actions/offers";
 import { OFFER_CURRENCIES } from "@/lib/products/offers-rules";
-import { countryTaxHint, type TaxRegime } from "@/lib/tax/vat";
+import type { TaxRegime } from "@/lib/tax/vat";
+import type { CountryTaxView } from "@/lib/tax/company-tax-read";
 import type { CountryTermsRow } from "@/lib/products/country-terms";
 import { countryName } from "@/lib/countries";
 import { useCountryName } from "@/components/common/country-names";
@@ -70,6 +71,7 @@ export function CountryTermsManager({
   rows,
   baseCurrency,
   taxRegime = "UNSPECIFIED",
+  rateHints = {},
 }: {
   companyId: string;
   productId: string;
@@ -79,6 +81,8 @@ export function CountryTermsManager({
   baseCurrency: string;
   /** Режим продавца (DR): у неплательщика поля ставки налога нет вовсе (правило BI). */
   taxRegime?: TaxRegime;
+  /** Подсказки ставок по странам: считает сервер одним запросом (слайс HA). */
+  rateHints?: Record<string, NonNullable<CountryTaxView["rateHint"]>>;
 }) {
   const t = useTranslations("cabinetProducts.countryTerms");
   const locale = useLocale();
@@ -155,7 +159,9 @@ export function CountryTermsManager({
     });
   }
 
-  const hint = countryTaxHint(open);
+  // Подсказки по странам приходят с сервера одним запросом (слайс HA): профиль страны
+  // старше реестра в коде, а запрос на страну в цикле был бы дефектом AD.
+  const hint = (open && rateHints[open]) || null;
 
   return (
     <div className="mt-4 pt-4 border-t border-hairline space-y-3">
@@ -256,7 +262,9 @@ export function CountryTermsManager({
                           />
                           {hint ? (
                             <span className="block text-[11px] text-muted">
-                              {t("taxHint", { rates: hint.rates.join(" · "), date: hint.checkedOn })}
+                              {hint.checkedOn
+                                ? t("taxHint", { rates: hint.rates.join(" · "), date: hint.checkedOn })
+                                : t("taxHintNoDate", { rates: hint.rates.join(" · ") })}
                             </span>
                           ) : null}
                         </label>

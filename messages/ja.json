@@ -1502,7 +1502,79 @@
         "note_too_long": "メモが長すぎます。",
         "reviewed_invalid": "有効な日付を選択してください。",
         "not_owner": "プラットフォームの所有者のみが国別プロファイルを編集できます。",
-        "unauth": "もう一度サインインしてください。"
+        "unauth": "もう一度サインインしてください。",
+        "rate_invalid": "税率は100未満の数値で、小数は1桁までで入力してください。",
+        "rate_duplicate": "同じ税率の行が2つあります — どちらか一方だけ残してください。",
+        "activity_invalid": "不明なアクティビティです。",
+        "regime_invalid": "一覧からレジームを選択してください。",
+        "currency_invalid": "通貨は、EUR のような3文字のコードで入力してください。",
+        "limit_invalid": "しきい値は整数で入力してください。",
+        "bookkeeping_invalid": "不明な種類の簿記です。",
+        "filing_invalid": "不明な申告期間です。",
+        "receipt_field_invalid": "不明なレシート項目です。",
+        "tax_reviewed_invalid": "税務レビューの日付を確認してください。"
+      },
+      "tax": {
+        "title": "国の税務プロファイル",
+        "subtitle": "この国の税理士と協力してプラットフォームが入力します。販売者は参考情報としてこれを確認し、自分自身で確定します：当社は計算と、販売者が申告した内容の表示のみを行い、税法の適用は行いません",
+        "rates": "VAT 税率と、その税率が適用されるアクティビティ",
+        "ratePercent": "税率（パーセント）",
+        "addRate": "税率を追加",
+        "removeRate": "削除",
+        "generalHint": "アクティビティが選択されていない場合、その国の一般税率となります。アクティビティ付きの税率がある場合はそちらが優先されます。",
+        "activity": {
+          "goods": "物品",
+          "services": "サービス",
+          "classes": "クラス",
+          "food": "飲食",
+          "lodging": "宿泊",
+          "manufacturing": "製造"
+        },
+        "regime": "推奨される税制",
+        "regimeNone": "未設定",
+        "regimeVat": "VAT 課税事業者",
+        "regimeNotVat": "VAT 納税義務のない事業者（小規模企業）",
+        "regimeHint": "レシートには制度が 2 つだけあります：VAT を表示するか、しないかです。VAT が免除される小規模企業は、後者に、以下の閾値を加えたものです",
+        "currency": "基準額の通貨",
+        "currencyHint": "通貨のない 55 000 という基準額には意味がありません",
+        "smallBusinessLimit": "小規模企業の閾値",
+        "smallBusinessNote": "小規模企業制度に関する注記",
+        "ossLimit": "OSS の基準額",
+        "cashRegisterLimit": "レジ義務となる基準額",
+        "cashRegisterHint": "国が認定レジの使用を義務付ける売上高です ここでは表示するだけであり、Trientes のレシートには電子署名は付きません",
+        "bookkeeping": "記帳方式",
+        "bookkeepingKind": {
+          "SIMPLE": "単式簿記（収入と支出）",
+          "DOUBLE": "年次決算付きの複式簿記"
+        },
+        "bookkeepingHint": "販売者および会計モジュール向けの参考情報であり、現時点ではこれに基づく計算は行われません",
+        "bookkeepingLimit": "複式簿記への移行基準額",
+        "vatFiling": "VAT 申告",
+        "filing": {
+          "MONTHLY": "月次",
+          "QUARTERLY": "四半期ごと",
+          "ANNUAL": "年次",
+          "NONE": "不要"
+        },
+        "filingNote": "期限を文章で記載",
+        "receiptFields": "レシートに必要な項目",
+        "receiptField": {
+          "sellerName": "販売者の法的名称",
+          "sellerAddress": "販売者住所",
+          "sellerTaxNumber": "販売者の税番号",
+          "receiptNumber": "レシート番号",
+          "issuedAt": "日付と時刻",
+          "lines": "明細行",
+          "netByRate": "税率別の税抜金額",
+          "taxByRate": "税率別の税額",
+          "grossTotal": "税込合計",
+          "buyerOnRequest": "要求があった場合の購入者情報",
+          "signature": "認定レジによる署名"
+        },
+        "receiptHint": "販売者向けの一覧であり、その国がレシートに何を求めているかを示します レシート自体が変わるわけではなく、データとして存在しない情報を提供することはできません",
+        "taxReviewedOn": "税務部分の確認日",
+        "taxReviewedNote": "税務部分の確認者",
+        "reviewHint": "それぞれ固有の日付です 商品ルールは弁護士が、税務部分はその国の税理士が確認します"
       }
     }
   },
@@ -2415,8 +2487,42 @@
       "numberOn": "領収書に記載する税番号",
       "numberMissing": "税番号がまだありません—会社情報で追加してください。VAT の領収書には支払者名の記載が必要です。",
       "ratesHint": "あなたの国の一般的な税率: {rates}（{date} 時点で確認）",
+      "ratesHintNoDate": "あなたの国の通常の税率: {rates}（まだ確認日がありません）",
       "disclaimer": "制度と税率はあなたが選び、計算はプラットフォームが行います。税務アドバイスは提供しません。",
-      "err": "保存できませんでした。もう一度お試しください。"
+      "err": "保存できませんでした。もう一度お試しください。",
+      "profile": {
+        "title": "国別プロファイルからのガイダンス",
+        "regime": "あなたの国に推奨される制度: {regime}",
+        "needsReview": "あなたの制度は、この国向けに提案されている制度と異なります — 会計士による確認が必要です。当社側で変更することはありません",
+        "activity": {
+          "goods": "物品",
+          "services": "サービス",
+          "classes": "講座",
+          "food": "飲食",
+          "lodging": "宿泊",
+          "manufacturing": "製造"
+        },
+        "rateUnknown": "この国のプロファイルには、その税率が記載されていません",
+        "generalRate": "この国の標準税率: {rate} %",
+        "smallBusiness": "小規模企業の閾値: {amount} {currency}",
+        "cashRegister": "認定レジが必要となる金額: {amount} {currency}",
+        "oss": "OSS 閾値: {amount} {currency}",
+        "bookkeeping": "記帳方法: {kind}",
+        "bookkeepingKind": {
+          "SIMPLE": "収入と支出のみ",
+          "DOUBLE": "年次決算を伴う複式簿記"
+        },
+        "bookkeepingLimit": "複式簿記が必要となる金額: {amount} {currency}",
+        "filing": "VAT 申告: {period}",
+        "filingPeriod": {
+          "MONTHLY": "毎月",
+          "QUARTERLY": "四半期ごと",
+          "ANNUAL": "年次",
+          "NONE": "不要"
+        },
+        "reviewedOn": "プロフィールの税務部分は {date} に確認済み",
+        "notReviewed": "このプロフィールの税務部分はまだ税務アドバイザーに確認されていません — 草案として扱ってください"
+      }
     },
     "attention": {
       "title": "対応が必要",
@@ -6001,6 +6107,7 @@
       "currency": "通貨",
       "tax": "この国の税率（%）",
       "taxHint": "一般的な税率: {rates}% · 確認日 {date}",
+      "taxHintNoDate": "通常税率はこちら: {rates}% · まだ確認日がありません",
       "cashback": "この国のキャッシュバック（%）",
       "deliveryDays": "配送（日数）",
       "returnDays": "返品（日数）",
@@ -7339,6 +7446,8 @@
     "tax": "税率（%）",
     "taxNote": "上記の価格にはこの税が含まれています。領収書では内訳として表示されます。税率はお客様の任意で選択してください—当社は税務上の助言は行いません。",
     "taxHint": "お住まいの国の一般的な税率、{date}時点で確認済み",
+    "taxHintNoDate": "お住まいの国の通常税率（確認日はまだありません）",
+    "taxNeedsReview": "この税率はご利用の国の税率に含まれていないため、会計士による確認が必要です。当社側で変更を加えることはありません",
     "taxNotRegistered": "あなたはVAT未登録としてマークされているため、領収書には税額が表示されません。会社カードで変更してください。",
     "taxRegimeUnset": "税区分が未設定のため、領収書には税額が表示されません。会社カードで設定してください。",
     "onlineUrl": "あなたのウェブショップでのこの商品のリンク",

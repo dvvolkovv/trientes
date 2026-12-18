@@ -1502,7 +1502,79 @@
         "note_too_long": "Not çok uzun.",
         "reviewed_invalid": "Geçerli bir tarih seçin.",
         "not_owner": "Yalnızca platform sahibi ülke profillerini düzenleyebilir.",
-        "unauth": "Yeniden oturum açın."
+        "unauth": "Yeniden oturum açın.",
+        "rate_invalid": "Oranı, en fazla bir ondalık olacak şekilde 100'ün altında bir sayı olarak girin",
+        "rate_duplicate": "İki satır aynı oranı taşıyor — birini bırakın",
+        "activity_invalid": "Bilinmeyen faaliyet",
+        "regime_invalid": "Listeden bir rejim seçin",
+        "currency_invalid": "Para birimi üç harfli bir koddur, örneğin EUR",
+        "limit_invalid": "Eşiği tam sayı olarak girin",
+        "bookkeeping_invalid": "Bilinmeyen muhasebe türü",
+        "filing_invalid": "Bilinmeyen beyan dönemı",
+        "receipt_field_invalid": "Bilinmeyen fiş alanı",
+        "tax_reviewed_invalid": "Vergi incelemesinin tarihini kontrol edin"
+      },
+      "tax": {
+        "title": "Ülkenin vergi profili",
+        "subtitle": "Bu ülkenin vergi danışmanı ile birlikte platform tarafından doldurulmuştur. Satıcılar bunu bir rehber olarak görür ve kendileri onaylar: hesabı biz yapar ve satıcının beyan ettiğini yazdırırız — vergi hukukunu uygulamayız.",
+        "rates": "KDV oranları ve uygulandıkları faaliyetler",
+        "ratePercent": "Oran, yüzde",
+        "addRate": "Oran ekle",
+        "removeRate": "Kaldır",
+        "generalHint": "Faaliyet seçilmemiş — bu, ülkenin genel oranıdır; faaliyetli bir oran buna göre önceliklidir",
+        "activity": {
+          "goods": "Mal",
+          "services": "Hizmet",
+          "classes": "Sınıflar",
+          "food": "Yiyecek ve içecek",
+          "lodging": "Konaklama",
+          "manufacturing": "İmalat"
+        },
+        "regime": "Önerilen vergi rejimi",
+        "regimeNone": "Ayarlanmadı",
+        "regimeVat": "KDV mükellefi",
+        "regimeNotVat": "KDV mükellefi değil (küçük işletme)",
+        "regimeHint": "Bir fiş yalnızca iki rejim tanır: KDV yazdır veya yazdırma. KDV'den muaf küçük bir işletme, aşağıdaki eşik ile birlikte ikincisidir.",
+        "currency": "Eşiklerin para birimi",
+        "currencyHint": "Para birimi olmadan 55 000’lik bir eşik bir sayı değildir.",
+        "smallBusinessLimit": "Küçük işletme eşiği",
+        "smallBusinessNote": "Küçük işletme rejimi hakkında not",
+        "ossLimit": "OSS eşiği",
+        "cashRegisterLimit": "Yazar kasa eşiği",
+        "cashRegisterHint": "Ülkenin sertifikalı yazar kasa gerektirdiği cirodan itibaren. Biz sadece gösteriyoruz: Trientes’in fişi imzalı değildir.",
+        "bookkeeping": "Muhasebe türü",
+        "bookkeepingKind": {
+          "SIMPLE": "Gelir ve gider",
+          "DOUBLE": "Yıllık bilanço ile çift taraflı kayıt"
+        },
+        "bookkeepingHint": "Satıcı ve muhasebe modülü için referans; henüz bundan hiçbir hesaplama yapılmıyor.",
+        "bookkeepingLimit": "Çift taraflı kayıt eşiği",
+        "vatFiling": "KDV beyannamesi",
+        "filing": {
+          "MONTHLY": "Aylık",
+          "QUARTERLY": "Üç aylık",
+          "ANNUAL": "Yıllık",
+          "NONE": "Gerekli değil"
+        },
+        "filingNote": "Süre sonları kelimelerle",
+        "receiptFields": "Fişte bulunması gereken alanlar",
+        "receiptField": {
+          "sellerName": "Satıcının yasal adı",
+          "sellerAddress": "Satıcı adresi",
+          "sellerTaxNumber": "Satıcı vergi numarası",
+          "receiptNumber": "Fiş numarası",
+          "issuedAt": "Tarih ve saat",
+          "lines": "Kalemler",
+          "netByRate": "Orana göre net tutar",
+          "taxByRate": "Orana göre vergi",
+          "grossTotal": "Brüt toplam",
+          "buyerOnRequest": "İstek üzerine alıcı bilgileri",
+          "signature": "Sertifikalı yazar kasa tarafından imzalı"
+        },
+        "receiptHint": "Satıcı için bir liste: ülkenin bir fişten ne beklediğini söyler. Fişin kendisini değiştirmez — veride olmayanı sunma sözü vermiyoruz.",
+        "taxReviewedOn": "Vergi kısmı kontrol edildiği tarih",
+        "taxReviewedNote": "Vergi kısmını kimin kontrol ettiği",
+        "reviewHint": "Kendi tarihi: ürün kuralları bir avukat tarafından, vergi kısmı ise ülkenin bir vergi danışmanı tarafından kontrol edilir"
       }
     }
   },
@@ -2415,8 +2487,42 @@
       "numberOn": "Makbuzlarda vergi numarası",
       "numberMissing": "Henüz vergi numarası yok — şirket bilgilerine ekleyin, KDV makbuzunda ödeyen belirtilmelidir.",
       "ratesHint": "Ülkenizdeki yaygın oranlar: {rates} (kontrol edildi {date})",
+      "ratesHintNoDate": "Ülkenizdeki olağan oranlar: {rates} (henüz kontrol tarihi yok)",
       "disclaimer": "Rejimi ve oranları siz seçersiniz; platform yalnızca hesaplamayı yapar ve vergi danışmanlığı vermez.",
-      "err": "Kaydedilemedi. Tekrar deneyin."
+      "err": "Kaydedilemedi. Tekrar deneyin.",
+      "profile": {
+        "title": "Ülke profilinden rehberlik",
+        "regime": "Ülkeniz için önerilen rejim: {regime}",
+        "needsReview": "Rejiminiz bu ülke için önerilen rejimden farklı — muhasebeciniz tarafından kontrol edilmesi gerekiyor. Biz kendimiz hiçbir şeyi değiştirmiyoruz.",
+        "activity": {
+          "goods": "Malllar",
+          "services": "Hizmetler",
+          "classes": "Sınıflar",
+          "food": "Yiyecek ve içecek",
+          "lodging": "Konaklama",
+          "manufacturing": "Üretim"
+        },
+        "rateUnknown": "bu ülkenin profilinde bunun için bir oran belirtilmemiş",
+        "generalRate": "Ülkenin genel oranı: {rate} %",
+        "smallBusiness": "Küçük işletme eşiği: {amount} {currency}",
+        "cashRegister": "Onaylı yazar kasa zorunlu eşiği: {amount} {currency}",
+        "oss": "OSS eşiği: {amount} {currency}",
+        "bookkeeping": "Muhasebe türü: {kind}",
+        "bookkeepingKind": {
+          "SIMPLE": "gelir ve gider",
+          "DOUBLE": "yıllık bilanço ile çift taraflı kayıt"
+        },
+        "bookkeepingLimit": "çift taraflı kayıt {amount} {currency} tutarından itibaren",
+        "filing": "KDV beyannamesi: {period}",
+        "filingPeriod": {
+          "MONTHLY": "aylık",
+          "QUARTERLY": "üç aylık",
+          "ANNUAL": "yıllık",
+          "NONE": "gerekli değil"
+        },
+        "reviewedOn": "Profilin vergi kısmı {date} tarihinde kontrol edildi",
+        "notReviewed": "Bu profilin vergi kısmı henüz bir vergi danışmanı tarafından kontrol edilmedi — taslak olarak değerlendirin"
+      }
     },
     "attention": {
       "title": "Dikkatinizi gerektiriyor",
@@ -6001,6 +6107,7 @@
       "currency": "Para birimi",
       "tax": "Bu ülkedeki vergi oranı, %",
       "taxHint": "Buradaki yaygın oranlar: {rates}% · {date} kontrol edildi",
+      "taxHintNoDate": "Standart oranlar burada: {rates}% · henüz kontrol tarihi yok",
       "cashback": "Bu ülkede cashback, %",
       "deliveryDays": "Teslimat, gün",
       "returnDays": "İade, gün",
@@ -7339,6 +7446,8 @@
     "tax": "Vergi oranı, %",
     "taxNote": "Yukarıdaki fiyata bu vergi dahildir; fişte ayrıca gösterilir. Oranı siz belirlersiniz — vergi danışmanlığı vermiyoruz.",
     "taxHint": "Ülkenizdeki yaygın oranlar, {date} tarihinde kontrol edildi",
+    "taxHintNoDate": "Ülkenizdeki olağan oranlar (kontrol tarihi henüz yok)",
+    "taxNeedsReview": "Bu oran, ülkenizin oranları arasında değil — muhasebeciniz tarafından kontrol edilmesi gerekiyor. Biz kendimiz hiçbir şeyi değiştirmiyoruz",
     "taxNotRegistered": "KDV'ye kayıtlı değil olarak işaretlendiniz, bu nedenle fişlerde vergi gösterilmez. Bunu şirket kartından değiştirin.",
     "taxRegimeUnset": "Vergi rejimi ayarlanmadığı için fişlerde vergi gösterilmez. Bunu şirket kartından ayarlayın.",
     "onlineUrl": "Bu ürünün web mağazanızdaki bağlantısı",
@@ -12500,7 +12609,7 @@
   "support": {
     "topic": {
       "PAYMENT": "Ödeme",
-      "CASHBACK": "Cashback",
+      "CASHBACK": "Nakit iadesi",
       "ORDER": "Sipariş",
       "ACCOUNT": "Hesap",
       "KYB": "İşletme doğrulaması (KYB)",

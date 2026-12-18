@@ -6,6 +6,13 @@ import { COUNTRIES } from "@/lib/countries";
 import { SUPPORTED_LOCALES, intlLocale } from "@/lib/locales";
 import { REQUIRABLE_MARKS } from "@/lib/country/marks";
 import { UNIT_SYSTEMS } from "@/lib/country/profile";
+import {
+  BOOKKEEPING_KINDS,
+  RECEIPT_FIELDS,
+  VAT_FILINGS,
+  type CountryTaxRate,
+} from "@/lib/tax/country-tax";
+import { BUSINESS_ACTIVITIES } from "@/lib/modules/registry";
 import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY, ADMIN_TILE, ADMIN_TILE_CHOICE } from "@/lib/admin-ui";
 import { saveCountryProfile } from "@/app/actions/country-profiles";
 import { useCountryName } from "@/components/common/country-names";
@@ -38,6 +45,21 @@ export type ProfileRow = {
   reviewedNote: string | null;
   rulesChangedAt: string | null;
   tasksSweptAt: string | null;
+  /** Налоговая часть (слайс HA): её заполняют вместе с налоговым консультантом страны. */
+  taxRates: CountryTaxRate[];
+  taxRegimeSuggested: string | null;
+  taxCurrency: string | null;
+  smallBusinessLimit: number | null;
+  smallBusinessNote: string | null;
+  ossLimit: number | null;
+  cashRegisterLimit: number | null;
+  bookkeeping: string | null;
+  bookkeepingLimit: number | null;
+  vatFiling: string | null;
+  filingNote: string | null;
+  receiptFields: string[];
+  taxReviewedOn: string | null;
+  taxReviewedNote: string | null;
 };
 
 type Draft = {
@@ -54,6 +76,20 @@ type Draft = {
   note: string;
   reviewedOn: string;
   reviewedNote: string;
+  taxRates: { percent: string; activities: string[] }[];
+  taxRegimeSuggested: string;
+  taxCurrency: string;
+  smallBusinessLimit: string;
+  smallBusinessNote: string;
+  ossLimit: string;
+  cashRegisterLimit: string;
+  bookkeeping: string;
+  bookkeepingLimit: string;
+  vatFiling: string;
+  filingNote: string;
+  receiptFields: string[];
+  taxReviewedOn: string;
+  taxReviewedNote: string;
 };
 
 function draftFrom(row: ProfileRow | null, country: string): Draft {
@@ -71,6 +107,20 @@ function draftFrom(row: ProfileRow | null, country: string): Draft {
     note: row?.note ?? "",
     reviewedOn: row?.reviewedOn ? row.reviewedOn.slice(0, 10) : "",
     reviewedNote: row?.reviewedNote ?? "",
+    taxRates: row ? row.taxRates.map((r) => ({ percent: String(r.percent), activities: [...r.activities] })) : [],
+    taxRegimeSuggested: row?.taxRegimeSuggested ?? "",
+    taxCurrency: row?.taxCurrency ?? "",
+    smallBusinessLimit: row?.smallBusinessLimit ? String(row.smallBusinessLimit) : "",
+    smallBusinessNote: row?.smallBusinessNote ?? "",
+    ossLimit: row?.ossLimit ? String(row.ossLimit) : "",
+    cashRegisterLimit: row?.cashRegisterLimit ? String(row.cashRegisterLimit) : "",
+    bookkeeping: row?.bookkeeping ?? "",
+    bookkeepingLimit: row?.bookkeepingLimit ? String(row.bookkeepingLimit) : "",
+    vatFiling: row?.vatFiling ?? "",
+    filingNote: row?.filingNote ?? "",
+    receiptFields: row ? [...row.receiptFields] : [],
+    taxReviewedOn: row?.taxReviewedOn ? row.taxReviewedOn.slice(0, 10) : "",
+    taxReviewedNote: row?.taxReviewedNote ?? "",
   };
 }
 
@@ -96,6 +146,7 @@ export function CountryProfiles({ rows, locale }: { rows: ProfileRow[]; locale: 
                 {row.requiredMarks.length ? ` · ${row.requiredMarks.join(", ")}` : ""}
                 {row.requiredLanguages.length ? ` · ${row.requiredLanguages.join(", ")}` : ""}
                 {row.requiresHsCode ? ` · HS` : ""}
+                {row.taxRates.length ? ` · ${row.taxRates.map((r) => `${r.percent}%`).join(" / ")}` : ""}
               </div>
               <div className="text-[12px] text-muted">
                 {row.reviewedOn
@@ -151,7 +202,38 @@ function ProfileForm({
   const [pending, start] = useTransition();
   const set = <K extends keyof Draft>(key: K, value: Draft[K]) => setD((prev) => ({ ...prev, [key]: value }));
 
-  function toggle(list: "requiredMarks" | "requiredLanguages", key: string) {
+  function addRate() {
+    setD((prev) => ({ ...prev, taxRates: [...prev.taxRates, { percent: "", activities: [] }] }));
+  }
+
+  function removeRate(i: number) {
+    setD((prev) => ({ ...prev, taxRates: prev.taxRates.filter((_, idx) => idx !== i) }));
+  }
+
+  function setRate(i: number, patch: Partial<{ percent: string; activities: string[] }>) {
+    setD((prev) => ({
+      ...prev,
+      taxRates: prev.taxRates.map((r, idx) => (idx === i ? { ...r, ...patch } : r)),
+    }));
+  }
+
+  function toggleRateActivity(i: number, activity: string) {
+    setD((prev) => ({
+      ...prev,
+      taxRates: prev.taxRates.map((r, idx) =>
+        idx === i
+          ? {
+              ...r,
+              activities: r.activities.includes(activity)
+                ? r.activities.filter((a) => a !== activity)
+                : [...r.activities, activity],
+            }
+          : r,
+      ),
+    }));
+  }
+
+  function toggle(list: "requiredMarks" | "requiredLanguages" | "receiptFields", key: string) {
     const next = d[list].includes(key) ? d[list].filter((k) => k !== key) : [...d[list], key];
     set(list, next);
   }
@@ -275,6 +357,185 @@ function ProfileForm({
           </label>
         ))}
       </div>
+
+      <section className="space-y-3 rounded-[14px] border border-hairline bg-bg-tint p-3">
+        <div>
+          <span className={LABEL}>{t("tax.title")}</span>
+          <p className="mt-1 text-[11.5px] leading-snug text-muted">{t("tax.subtitle")}</p>
+        </div>
+
+        <div className="space-y-2">
+          <span className={LABEL}>{t("tax.rates")}</span>
+          {d.taxRates.map((rate, i) => (
+            <div key={i} className="space-y-2 rounded-[12px] border border-hairline bg-card p-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <input
+                  value={rate.percent}
+                  onChange={(e) => setRate(i, { percent: e.target.value })}
+                  className={`${INPUT} max-w-[7rem]`}
+                  inputMode="decimal"
+                  placeholder="20"
+                  aria-label={t("tax.ratePercent")}
+                />
+                <span className="text-[12px] text-muted">%</span>
+                <button type="button" onClick={() => removeRate(i)} className={ADMIN_BUTTON_SECONDARY}>
+                  {t("tax.removeRate")}
+                </button>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                {BUSINESS_ACTIVITIES.map((a) => (
+                  <button
+                    key={a}
+                    type="button"
+                    onClick={() => toggleRateActivity(i, a)}
+                    aria-pressed={rate.activities.includes(a)}
+                    className={`${ADMIN_TILE_CHOICE} ${rate.activities.includes(a) ? "border-accent" : ""}`}
+                  >
+                    {t(`tax.activity.${a}`)}
+                  </button>
+                ))}
+              </div>
+              <span className="block text-[11px] text-muted">{t("tax.generalHint")}</span>
+            </div>
+          ))}
+          <button type="button" onClick={addRate} className={ADMIN_BUTTON_SECONDARY}>
+            {t("tax.addRate")}
+          </button>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-4">
+          <label className="block space-y-1">
+            <span className={LABEL}>{t("tax.regime")}</span>
+            <select
+              value={d.taxRegimeSuggested}
+              onChange={(e) => set("taxRegimeSuggested", e.target.value)}
+              className={INPUT}
+            >
+              <option value="">{t("tax.regimeNone")}</option>
+              <option value="VAT">{t("tax.regimeVat")}</option>
+              <option value="NOT_VAT">{t("tax.regimeNotVat")}</option>
+            </select>
+            <span className="block text-[11px] text-muted">{t("tax.regimeHint")}</span>
+          </label>
+          <label className="block space-y-1">
+            <span className={LABEL}>{t("tax.currency")}</span>
+            <input
+              value={d.taxCurrency}
+              onChange={(e) => set("taxCurrency", e.target.value)}
+              className={INPUT}
+              placeholder="EUR"
+            />
+            <span className="block text-[11px] text-muted">{t("tax.currencyHint")}</span>
+          </label>
+          <label className="block space-y-1">
+            <span className={LABEL}>{t("tax.smallBusinessLimit")}</span>
+            <input
+              value={d.smallBusinessLimit}
+              onChange={(e) => set("smallBusinessLimit", e.target.value)}
+              className={INPUT}
+              inputMode="numeric"
+            />
+            <span className="block text-[11px] text-muted">{t("emptyMeansUnknown")}</span>
+          </label>
+          <label className="block space-y-1">
+            <span className={LABEL}>{t("tax.ossLimit")}</span>
+            <input value={d.ossLimit} onChange={(e) => set("ossLimit", e.target.value)} className={INPUT} inputMode="numeric" />
+            <span className="block text-[11px] text-muted">{t("emptyMeansUnknown")}</span>
+          </label>
+          <label className="block space-y-1">
+            <span className={LABEL}>{t("tax.cashRegisterLimit")}</span>
+            <input
+              value={d.cashRegisterLimit}
+              onChange={(e) => set("cashRegisterLimit", e.target.value)}
+              className={INPUT}
+              inputMode="numeric"
+            />
+            <span className="block text-[11px] text-muted">{t("tax.cashRegisterHint")}</span>
+          </label>
+          <label className="block space-y-1">
+            <span className={LABEL}>{t("tax.bookkeeping")}</span>
+            <select value={d.bookkeeping} onChange={(e) => set("bookkeeping", e.target.value)} className={INPUT}>
+              <option value="">{t("tax.regimeNone")}</option>
+              {BOOKKEEPING_KINDS.map((k) => (
+                <option key={k} value={k}>
+                  {t(`tax.bookkeepingKind.${k}`)}
+                </option>
+              ))}
+            </select>
+            <span className="block text-[11px] text-muted">{t("tax.bookkeepingHint")}</span>
+          </label>
+          <label className="block space-y-1">
+            <span className={LABEL}>{t("tax.bookkeepingLimit")}</span>
+            <input
+              value={d.bookkeepingLimit}
+              onChange={(e) => set("bookkeepingLimit", e.target.value)}
+              className={INPUT}
+              inputMode="numeric"
+            />
+            <span className="block text-[11px] text-muted">{t("emptyMeansUnknown")}</span>
+          </label>
+          <label className="block space-y-1">
+            <span className={LABEL}>{t("tax.vatFiling")}</span>
+            <select value={d.vatFiling} onChange={(e) => set("vatFiling", e.target.value)} className={INPUT}>
+              <option value="">{t("tax.regimeNone")}</option>
+              {VAT_FILINGS.map((f) => (
+                <option key={f} value={f}>
+                  {t(`tax.filing.${f}`)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="block space-y-1">
+            <span className={LABEL}>{t("tax.taxReviewedOn")}</span>
+            <input
+              type="date"
+              value={d.taxReviewedOn}
+              onChange={(e) => set("taxReviewedOn", e.target.value)}
+              className={INPUT}
+            />
+            <span className="block text-[11px] text-muted">{t("tax.reviewHint")}</span>
+          </label>
+        </div>
+
+        <section className="space-y-2">
+          <span className={LABEL}>{t("tax.receiptFields")}</span>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            {RECEIPT_FIELDS.map((f) => (
+              <button
+                key={f}
+                type="button"
+                onClick={() => toggle("receiptFields", f)}
+                aria-pressed={d.receiptFields.includes(f)}
+                className={`${ADMIN_TILE_CHOICE} ${d.receiptFields.includes(f) ? "border-accent" : ""}`}
+              >
+                {t(`tax.receiptField.${f}`)}
+              </button>
+            ))}
+          </div>
+          <span className="block text-[11px] text-muted">{t("tax.receiptHint")}</span>
+        </section>
+
+        <label className="block space-y-1">
+          <span className={LABEL}>{t("tax.smallBusinessNote")}</span>
+          <input
+            value={d.smallBusinessNote}
+            onChange={(e) => set("smallBusinessNote", e.target.value)}
+            className={INPUT}
+          />
+        </label>
+        <label className="block space-y-1">
+          <span className={LABEL}>{t("tax.filingNote")}</span>
+          <input value={d.filingNote} onChange={(e) => set("filingNote", e.target.value)} className={INPUT} />
+        </label>
+        <label className="block space-y-1">
+          <span className={LABEL}>{t("tax.taxReviewedNote")}</span>
+          <input
+            value={d.taxReviewedNote}
+            onChange={(e) => set("taxReviewedNote", e.target.value)}
+            className={INPUT}
+          />
+        </label>
+      </section>
 
       <label className="block space-y-1">
         <span className={LABEL}>{t("field.note")}</span>
