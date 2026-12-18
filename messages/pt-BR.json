@@ -89,7 +89,25 @@
     "mediaClaim": "Direitos de mídia",
     "developers": "Portal do desenvolvedor",
     "saveChanges": "Salvar alterações",
-    "allSaved": "Tudo foi salvo"
+    "allSaved": "Tudo foi salvo",
+    "tabs": {
+      "aria": "Seções principais",
+      "map": "Mapa",
+      "catalogue": "Catálogo",
+      "exchange": "DEX",
+      "crypto": "Cripto",
+      "notifications": "Notificações",
+      "cabinet": "Painel",
+      "login": "Entrar"
+    },
+    "install": {
+      "title": "Instale o Trientes no seu celular",
+      "hint": "O site funciona como um app: um ícone na tela inicial, tela cheia, sem app store",
+      "button": "Instalar Trientes",
+      "ios": "No iPhone: toque em Compartilhar no Safari e depois em “Adicionar à Tela de Início”",
+      "busy": "Instalando…",
+      "done": "Trientes está instalado — abra-o pela tela inicial"
+    }
   },
   "home": {
     "title": "Bem-vindo",

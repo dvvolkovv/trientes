@@ -89,7 +89,25 @@
     "mediaClaim": "Mediálne práva",
     "developers": "Vývojársky portál",
     "saveChanges": "Uložiť zmeny",
-    "allSaved": "Všetko je uložené"
+    "allSaved": "Všetko je uložené",
+    "tabs": {
+      "aria": "Hlavné sekcie",
+      "map": "Mapa",
+      "catalogue": "Katalóg",
+      "exchange": "DEX",
+      "crypto": "Krypto",
+      "notifications": "Upozornenia",
+      "cabinet": "Profil",
+      "login": "Prihlásenie"
+    },
+    "install": {
+      "title": "Nainštalujte si Trientes do telefónu",
+      "hint": "Stránka funguje ako aplikácia: ikona na domovskej obrazovke, na celú obrazovku, bez app storu.",
+      "button": "Nainštalovať Trientes",
+      "ios": "Na iPhone: klepnite na Zdieľať v Safari, potom „Pridať na plochu“.",
+      "busy": "Inštaluje sa…",
+      "done": "Trientes je nainštalovaný — otvorte ho z domovskej obrazovky."
+    }
   },
   "home": {
     "title": "Vitajte",

@@ -89,7 +89,25 @@
     "mediaClaim": "Medya hakları",
     "developers": "Geliştirici portalı",
     "saveChanges": "Değişiklikleri kaydet",
-    "allSaved": "Her şey kaydedildi"
+    "allSaved": "Her şey kaydedildi",
+    "tabs": {
+      "aria": "Ana bölümler",
+      "map": "Harita",
+      "catalogue": "Katalog",
+      "exchange": "DEX",
+      "crypto": "Kripto",
+      "notifications": "Bildirimler",
+      "cabinet": "Kabin",
+      "login": "Giriş yap"
+    },
+    "install": {
+      "title": "Trientes'i telefonuna yükle",
+      "hint": "Site bir uygulama gibi çalışır: ana ekranında simge, tam ekran, uygulama mağazası yok",
+      "button": "Trientes'i yükle",
+      "ios": "iPhone'da: Safari'de Paylaş'a dokun, ardından “Ana Ekrana Ekle”yi seç",
+      "busy": "Yükleniyor…",
+      "done": "Trientes yüklendi — ana ekranından aç"
+    }
   },
   "home": {
     "title": "Hoş geldiniz",

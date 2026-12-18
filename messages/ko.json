@@ -89,7 +89,25 @@
     "mediaClaim": "미디어 권리",
     "developers": "개발자 포털",
     "saveChanges": "변경 사항 저장",
-    "allSaved": "모든 내용이 저장되었습니다"
+    "allSaved": "모든 내용이 저장되었습니다",
+    "tabs": {
+      "aria": "주요 섹션",
+      "map": "지도",
+      "catalogue": "카탈로그",
+      "exchange": "DEX",
+      "crypto": "암호화폐",
+      "notifications": "알림",
+      "cabinet": "캐비닛",
+      "login": "로그인"
+    },
+    "install": {
+      "title": "휴대폰에 Trientes를 설치하세요",
+      "hint": "이 사이트는 앱처럼 동작합니다: 홈 화면 아이콘, 전체 화면, 앱 스토어 필요 없음.",
+      "button": "Trientes 설치",
+      "ios": "iPhone에서: Safari에서 공유를 누른 다음 “홈 화면에 추가”.",
+      "busy": "설치 중…",
+      "done": "Trientes가 설치되었습니다 — 홈 화면에서 실행하세요."
+    }
   },
   "home": {
     "title": "환영합니다",

@@ -89,7 +89,25 @@
     "mediaClaim": "Media rights",
     "developers": "Developer portal",
     "saveChanges": "Save changes",
-    "allSaved": "Everything is saved"
+    "allSaved": "Everything is saved",
+    "tabs": {
+      "aria": "Main sections",
+      "map": "Map",
+      "catalogue": "Catalogue",
+      "exchange": "DEX",
+      "crypto": "Crypto",
+      "notifications": "Notifications",
+      "cabinet": "Cabinet",
+      "login": "Sign in"
+    },
+    "install": {
+      "title": "Install Trientes on your phone",
+      "hint": "The site works as an app: an icon on your home screen, full screen, no app store.",
+      "button": "Install Trientes",
+      "ios": "On iPhone: tap Share in Safari, then “Add to Home Screen”.",
+      "busy": "Installing…",
+      "done": "Trientes is installed — open it from your home screen."
+    }
   },
   "home": {
     "title": "Welcome",

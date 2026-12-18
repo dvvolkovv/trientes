@@ -89,7 +89,25 @@
     "mediaClaim": "Droits des médias",
     "developers": "Portail développeurs",
     "saveChanges": "Enregistrer les modifications",
-    "allSaved": "Tout est enregistré"
+    "allSaved": "Tout est enregistré",
+    "tabs": {
+      "aria": "Rubriques principales",
+      "map": "Carte",
+      "catalogue": "Catalogue",
+      "exchange": "DEX",
+      "crypto": "Crypto",
+      "notifications": "Notifications",
+      "cabinet": "Espace",
+      "login": "Se connecter"
+    },
+    "install": {
+      "title": "Installez Trientes sur votre téléphone",
+      "hint": "Le site fonctionne comme une app : une icône sur votre écran d'accueil, en plein écran, sans app store.",
+      "button": "Installer Trientes",
+      "ios": "Sur iPhone : touchez Partager dans Safari, puis « Add to Home Screen ».",
+      "busy": "Installation…",
+      "done": "Trientes est installé — ouvrez l'app depuis votre écran d'accueil."
+    }
   },
   "home": {
     "title": "Bienvenue",

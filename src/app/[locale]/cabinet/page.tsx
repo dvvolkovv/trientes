@@ -19,6 +19,7 @@ import {
 } from "@/lib/cabinet/personal-nav";
 import { CabinetTile, TILE_GRID } from "@/components/cabinet/cabinet-tile";
 import { CabinetHashRedirect } from "@/components/cabinet/hash-redirect";
+import { InstallApp } from "@/components/install-app";
 import {
   ADMIN_BUTTON_SECONDARY,
   ADMIN_COLUMN,
@@ -297,6 +298,9 @@ export default async function CabinetPage({
           </div>
         </section>
       ))}
+      {/* Установка приложением (слайс GW): компонент сам решает, есть ли что
+          предлагать — у установленного и у настольного браузера он пуст. */}
+      <InstallApp />
     </main>
   );
 }

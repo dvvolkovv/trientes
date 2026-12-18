@@ -89,7 +89,25 @@
     "mediaClaim": "Autorska prava",
     "developers": "Portal za programere",
     "saveChanges": "Spremiti promjene",
-    "allSaved": "Sve je spremljeno"
+    "allSaved": "Sve je spremljeno",
+    "tabs": {
+      "aria": "Glavni odjeljci",
+      "map": "Karta",
+      "catalogue": "Katalog",
+      "exchange": "DEX",
+      "crypto": "Kripto",
+      "notifications": "Obavijesti",
+      "cabinet": "Profil",
+      "login": "Prijava"
+    },
+    "install": {
+      "title": "Instalirati Trientes na telefon",
+      "hint": "Stranica radi kao aplikacija: ikona na početnom zaslonu, cijeli zaslon, bez trgovine aplikacija",
+      "button": "Instalirati Trientes",
+      "ios": "Na iPhoneu: dodirnuti Dijeli u Safariju, zatim „Dodaj na početni zaslon“",
+      "busy": "Instaliranje…",
+      "done": "Trientes je instaliran — otvoriti ga s početnog zaslona"
+    }
   },
   "home": {
     "title": "Dobrodošli",

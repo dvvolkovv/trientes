@@ -89,7 +89,25 @@
     "mediaClaim": "Medienrechte",
     "developers": "Entwicklerportal",
     "saveChanges": "Änderungen speichern",
-    "allSaved": "Alles ist gespeichert"
+    "allSaved": "Alles ist gespeichert",
+    "tabs": {
+      "aria": "Hauptbereiche",
+      "map": "Karte",
+      "catalogue": "Katalog",
+      "exchange": "DEX",
+      "crypto": "Krypto",
+      "notifications": "Meldungen",
+      "cabinet": "Kabinett",
+      "login": "Anmelden"
+    },
+    "install": {
+      "title": "Trientes auf deinem Handy installieren",
+      "hint": "Die Seite funktioniert wie eine App: ein Symbol auf deinem Startbildschirm, Vollbild, kein App-Store.",
+      "button": "Trientes installieren",
+      "ios": "Auf dem iPhone: Tippe in Safari auf Teilen und dann auf „Zum Home-Bildschirm hinzufügen“.",
+      "busy": "Installiere…",
+      "done": "Trientes ist installiert — öffne es über deinen Startbildschirm."
+    }
   },
   "home": {
     "title": "Willkommen",

@@ -89,7 +89,25 @@
     "mediaClaim": "メディア権利",
     "developers": "開発者ポータル",
     "saveChanges": "変更を保存",
-    "allSaved": "すべて保存されました"
+    "allSaved": "すべて保存されました",
+    "tabs": {
+      "aria": "メインセクション",
+      "map": "マップ",
+      "catalogue": "カタログ",
+      "exchange": "DEX",
+      "crypto": "暗号資産",
+      "notifications": "通知",
+      "cabinet": "キャビネット",
+      "login": "ログイン"
+    },
+    "install": {
+      "title": "Trientes をスマートフォンにインストール",
+      "hint": "このサイトはアプリのように動作します：ホーム画面のアイコン、全画面表示、アプリストアは不要",
+      "button": "Trientes をインストール",
+      "ios": "iPhone の場合：Safari で共有をタップし、「ホーム画面に追加」を選択",
+      "busy": "インストール中…",
+      "done": "Trientes をインストールしました — ホーム画面から開いてください"
+    }
   },
   "home": {
     "title": "ようこそ",

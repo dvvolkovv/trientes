@@ -2,7 +2,7 @@
 // набор выводится из графа импортов, и тест границы сверяет файл с исходниками.
 
 /** Области, нужные каждой странице: их спрашивают шапка, подвал и счётчик. */
-export const BASE_NAMESPACES = ["common","common.a11y"] as const;
+export const BASE_NAMESPACES = ["common","common.a11y","common.tabs"] as const;
 
 /** Области сверх базовых — по шаблону маршрута (адрес без локали). */
 export const ROUTE_NAMESPACES: Readonly<Record<string, readonly string[]>> = {
@@ -29,7 +29,7 @@ export const ROUTE_NAMESPACES: Readonly<Record<string, readonly string[]>> = {
   "admin/users": [],
   "business": [],
   "business/fintech": ["fintech"],
-  "cabinet": [],
+  "cabinet": ["common.install"],
   "cabinet/alerts": ["cabinet.alerts","cabinet.geoAlerts"],
   "cabinet/appearance": [],
   "cabinet/cases": [],

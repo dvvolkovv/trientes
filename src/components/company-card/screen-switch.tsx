@@ -5,13 +5,18 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { documentDir, swipeStep } from "@/lib/direction";
+import { LineIcon } from "@/components/icons/line-icon";
 import {
   claimsScreenSwipe,
   nextCompanyScreen,
   type CompanyScreen,
 } from "@/lib/company-screens";
 
-const ICON: Record<CompanyScreen, string> = { nav: "🗺", card: "🏠", showcase: "🛍" };
+/**
+ * Знаки полосы — линейные, как у нижней панели вкладок рядом (слайс GW): эмодзи
+ * над самой панелью читались как два разных языка на одном экране (решение GU).
+ */
+const ICON = { nav: "pin", card: "building", showcase: "bag" } as const;
 
 /**
  * Переключатель трёх экранов предприятия: навигатор — карточка — витрина
@@ -79,7 +84,7 @@ export function CompanyScreenSwitch({
   return (
     <nav
       aria-label={t("aria")}
-      className="sticky bottom-0 z-30 -mx-4 mt-4 flex gap-2 border-t border-hairline bg-card/95 px-4 pb-[max(0.6rem,env(safe-area-inset-bottom))] pt-2.5 backdrop-blur md:static md:mx-0 md:mt-0 md:rounded-[18px] md:border md:bg-card md:px-3 md:pb-3"
+      className="sticky bottom-[var(--tabbar-h)] z-30 -mx-4 mt-4 flex gap-2 border-t border-hairline bg-card/95 px-4 pb-2.5 pt-2.5 backdrop-blur md:static md:mx-0 md:mt-0 md:rounded-[18px] md:border md:bg-card md:px-3 md:pb-3"
       data-testid="company-screens"
     >
       {screens.map((screen) => {
@@ -93,14 +98,14 @@ export function CompanyScreenSwitch({
         if (!href || on) {
           return (
             <span key={screen} className={className} aria-current={on ? "page" : undefined}>
-              <span aria-hidden>{ICON[screen]}</span>
+              <LineIcon name={ICON[screen]} className="h-4 w-4" />
               {t(screen)}
             </span>
           );
         }
         return (
           <Link key={screen} href={href} className={className}>
-            <span aria-hidden>{ICON[screen]}</span>
+            <LineIcon name={ICON[screen]} className="h-4 w-4" />
             {t(screen)}
           </Link>
         );

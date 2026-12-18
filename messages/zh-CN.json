@@ -89,7 +89,25 @@
     "mediaClaim": "媒体权利",
     "developers": "开发者门户",
     "saveChanges": "保存更改",
-    "allSaved": "全部已保存"
+    "allSaved": "全部已保存",
+    "tabs": {
+      "aria": "主区域",
+      "map": "地图",
+      "catalogue": "目录",
+      "exchange": "DEX",
+      "crypto": "加密货币",
+      "notifications": "通知",
+      "cabinet": "个人中心",
+      "login": "登录"
+    },
+    "install": {
+      "title": "在手机上安装 Trientes",
+      "hint": "本网站可像应用一样使用：主屏图标、全屏，无需应用商店",
+      "button": "安装 Trientes",
+      "ios": "在 iPhone 上：在 Safari 中点按“共享”，然后选择“添加到主屏幕”",
+      "busy": "正在安装…",
+      "done": "Trientes 已安装 — 请从主屏幕打开"
+    }
   },
   "home": {
     "title": "欢迎",

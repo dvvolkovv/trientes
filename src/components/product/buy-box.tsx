@@ -231,9 +231,9 @@ export async function BuyBox({
  * закреплено внизу экрана»).
  *
  * Действие и его подпись берутся из той же чистой `primaryAction`, что блок выше:
- * вторая копия правила разошлась бы с первой (урок BX). Отступ снизу —
- * `env(safe-area-inset-bottom)`: на iPhone нижние пиксели уходят под панель браузера
- * (починка CW).
+ * вторая копия правила разошлась бы с первой (урок BX). Полоса стоит **над** нижней
+ * панелью вкладок (`--tabbar-h`, слайс GW), а безопасную зону iPhone держит сама
+ * панель — иначе отступ был бы учтён дважды (прежде его держала эта полоса, починка CW).
  */
 export async function BuyBar({
   offer,
@@ -274,7 +274,7 @@ export async function BuyBar({
   }
   return (
     <StickyReveal watchId={BUY_BOX_ID}>
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-hairline bg-card/95 px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
+      <div className="fixed inset-x-0 bottom-[var(--tabbar-h)] z-30 border-t border-hairline bg-card/95 px-4 pt-2 pb-2 backdrop-blur md:hidden">
         <div className="flex items-center gap-3">
           {money ? (
             <div className="min-w-0">

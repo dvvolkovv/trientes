@@ -12,6 +12,9 @@ import { CountryNamesProvider } from "@/components/common/country-names";
 import { countryNames } from "@/lib/country-label";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { BottomTabs } from "@/components/bottom-tabs";
+import { auth } from "@/auth";
+import { dexHref } from "@/lib/dex-link";
 import { AnalyticsTracker } from "@/components/analytics-tracker";
 import "../globals.css";
 
@@ -80,6 +83,12 @@ export async function generateMetadata({
     // и он объявил бы дубликатом главной всё, у чего нет своих метаданных.
     metadataBase: new URL(SITE),
     applicationName: "Trientes",
+    // Установка на телефон (слайс GW). Манифест один на сайт и без отрезка локали:
+    // `start_url: "/"` отдаётся мидлвару, и приложение открывается на языке человека.
+    // `appleWebApp` — то же самое для iOS, где манифест читается лишь наполовину:
+    // полноэкранный режим и подпись значка там задаются своими метатегами.
+    manifest: "/manifest.webmanifest",
+    appleWebApp: { capable: true, title: "Trientes", statusBarStyle: "black-translucent" },
     robots: {
       index: true,
       follow: true,
@@ -115,6 +124,10 @@ export default async function LocaleLayout({
   const clientNamespaces = namespacesForPathname(pathname);
   const messages = clientNamespaces ? pickNamespaces(all, clientNamespaces) : all;
   const dir = localeDir(locale);
+  // Нижней панели нужно знать одно: вошёл ли человек (у гостя пятая вкладка —
+  // вход). Сессия тут уже читается шапкой, второго запроса это не добавляет.
+  const session = await auth();
+  const signedIn = !!session?.user;
 
   // Это корневая раскладка: `<html>` и `<body>` стоят здесь, потому что только под
   // отрезком локали известны язык и направление письма. Документация Next это прямо
@@ -144,11 +157,23 @@ export default async function LocaleLayout({
               одном экране (разбор `src/lib/country-label.ts`).
             */}
             <CountryNamesProvider names={countryNames(locale)}>
-            <div className="min-h-screen flex flex-col">
+            {/*
+              Отступ снизу — на высоту нижней панели (`--tabbar-h`): панель
+              `fixed`, и без отступа она накрывала бы подвал (слайс GW).
+            */}
+            <div
+              className="min-h-screen flex flex-col"
+              style={{ paddingBottom: "var(--tabbar-h)" }}
+            >
               <Navbar />
               <div className="flex-1">{children}</div>
               <Footer />
             </div>
+            <BottomTabs
+              locale={locale}
+              signedIn={signedIn}
+              exchangeHref={dexHref(locale)}
+            />
             <Suspense fallback={null}>
               <AnalyticsTracker locale={locale} />
             </Suspense>
