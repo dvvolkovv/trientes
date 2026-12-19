@@ -10,6 +10,7 @@ import { can, parsePermissions, permissionsFor, pointScopeAllows } from "@/lib/c
 import { logCompanyAction } from "@/lib/company-team/journal";
 import { emitCompanyEvent } from "@/lib/automation/emit";
 import { applyDeltas } from "@/lib/warehouse/apply";
+import { ensureLot } from "@/lib/warehouse/lot-write";
 import { companyOwners, notifySupplyEvent, supplyManagers } from "@/lib/supply/notify";
 import { approvalCheck, isSupplyScope, type DraftReason } from "@/lib/supply/reorder";
 import { parseDocs, type SupplyDoc } from "@/lib/supply/docs";
@@ -744,7 +745,7 @@ async function notifyBuyer(
  * автор. Приём идёт построчно, потому что недовоз — обычное дело; принято по всем
  * строкам — заказ закрывается сам.
  */
-export async function receiveOrderLine(orderId: string, lineId: string, qtyRaw: string) {
+export async function receiveOrderLine(orderId: string, lineId: string, qtyRaw: string, lotCode?: string | null) {
   const userId = await requireUser();
   if (!userId) return fail("unauth");
   const ctx = await orderSide(orderId, userId);
@@ -758,7 +759,7 @@ export async function receiveOrderLine(orderId: string, lineId: string, qtyRaw: 
 
   const line = await prisma.supplyOrderLine.findFirst({
     where: { id: lineId, orderId },
-    select: { id: true, productId: true, qty: true, receivedQty: true, product: { select: { slug: true } } },
+    select: { id: true, productId: true, qty: true, receivedQty: true, price: true, product: { select: { slug: true } } },
   });
   if (!line) return fail("not_found");
 
@@ -769,6 +770,26 @@ export async function receiveOrderLine(orderId: string, lineId: string, qtyRaw: 
   if (qty > left) return fail("qty_over_remaining");
 
   const warehouseId = ctx.order.warehouseId;
+
+  // Партия и себестоимость (слайс HI). Код партии называет кладовщик с накладной в руках,
+  // а **закупочную цену набирать второй раз не надо**: она уже введена в строке заказа, и
+  // повторный набор означал бы второго автора числа (правило BI). Это и есть закрытие
+  // названной ТЗ дыры «закупочная цена есть только в строке заказа поставщику».
+  let lotId: string | null = null;
+  const typedLot = lotCode?.trim() || null;
+  if (typedLot) {
+    const made = await ensureLot({
+      companyId: ctx.order.companyId,
+      productId: line.productId,
+      code: typedLot,
+      unitCost: line.price === null ? null : Number(line.price),
+      costCurrency: line.price === null ? null : ctx.order.currency,
+      userId,
+    });
+    if (!made.ok) return fail(made.reason);
+    lotId = made.id;
+  }
+
   try {
     await prisma.$transaction(async (tx) => {
       // Условие по прежнему принятому количеству: два одновременных приёма не зачислят
@@ -786,14 +807,15 @@ export async function receiveOrderLine(orderId: string, lineId: string, qtyRaw: 
           status: "DONE",
           toWarehouseId: warehouseId,
           qty: new Prisma.Decimal(qty),
+          lotId,
           supplyLineId: line.id,
           createdById: userId,
         },
       });
-      // Партия в приёмке заказа поставщику не вводится (решение EY: столбцы документа —
-      // один набор условий, и приписать их партии значило бы угадать, какой). Товар
-      // ложится в остаток без партии, и кладовщик разносит его движениями, если ведёт их.
-      await applyDeltas(tx, line.productId, [{ warehouseId, delta: qty, lotId: null }], "RECEIPT");
+      // Партия у приёмки **необязательна** (решение EY): кто её не ведёт, принимает как
+      // прежде — в остаток без партии. Названная кодом заводится единственной дверью и
+      // получает себестоимость из цены строки заказа.
+      await applyDeltas(tx, line.productId, [{ warehouseId, delta: qty, lotId }], "RECEIPT");
     });
   } catch (err) {
     if (err instanceof ConcurrentReceipt) return fail("concurrent_receipt");
@@ -814,7 +836,7 @@ export async function receiveOrderLine(orderId: string, lineId: string, qtyRaw: 
     actorUserId: userId,
     action: "ORDER_RECEIVED",
     subject: line.product.slug,
-    meta: { qty, full },
+    meta: { qty, full, ...(typedLot ? { lot: typedLot } : {}) },
   });
   // Событие — только на **полном** приёме: приёмка идёт построчно, и пять оповещений об
   // одном привозе читались бы как пять привозов.

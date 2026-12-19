@@ -95,6 +95,24 @@ export async function writeSale(input: WriteSaleInput): Promise<WriteSaleResult>
   // на документ, которого не существует.
   const terms = await readCurrentTerms(companyId);
 
+  // Себестоимость партии — снимок дня продажи (слайс HI): завтра продавец поправит её, а
+  // чек обязан остаться прежним. Читается здесь, а не в кассе: кассир себестоимости не
+  // вводит и не видит, её называет приход (правило BI «у числа один автор»).
+  const lotIds = [...new Set(sale.lines.map((l) => l.lotId).filter((x): x is string => Boolean(x)))];
+  const lotCosts = new Map<string, { unitCost: number | null; costCurrency: string | null }>();
+  if (lotIds.length > 0) {
+    const lots = await prisma.productLot.findMany({
+      where: { id: { in: lotIds } },
+      select: { id: true, unitCost: true, costCurrency: true },
+    });
+    for (const l of lots) {
+      lotCosts.set(l.id, {
+        unitCost: l.unitCost === null ? null : Number(l.unitCost),
+        costCurrency: l.costCurrency,
+      });
+    }
+  }
+
   const created = await prisma.$transaction(async (tx) => {
     // Номер — `increment` по строке предприятия: строка блокируется, два кассира номера
     // не повторят.
@@ -153,6 +171,12 @@ export async function writeSale(input: WriteSaleInput): Promise<WriteSaleResult>
             lotId: l.lotId,
             lotCode: l.lotCode,
             lotExpiresAt: l.lotExpiresAt,
+            // Снимок себестоимости: партию могут поправить, а строка чека неизменяема.
+            unitCost:
+              l.lotId && lotCosts.get(l.lotId)?.unitCost !== null && lotCosts.get(l.lotId)?.unitCost !== undefined
+                ? new Prisma.Decimal(lotCosts.get(l.lotId)!.unitCost!)
+                : null,
+            costCurrency: l.lotId ? (lotCosts.get(l.lotId)?.costCurrency ?? null) : null,
           })),
         },
       },

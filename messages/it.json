@@ -144,7 +144,7 @@
       "ariaLabel": "Punti salienti del servizio e ticker di mercato in tempo reale",
       "phrases": [
         "Registro delle monete digitali",
-        "Top Layer-1",
+        "Migliori Layer-1",
         "8 valute fiat",
         "Grafici a 7 giorni",
         "Notizie di mercato in tempo reale",
@@ -156,7 +156,7 @@
       "bull": "Mercato rialzista",
       "bear": "Mercato ribassista"
     },
-    "topCoinsHeading": "Top Layer-1.",
+    "topCoinsHeading": "Migliori Layer-1.",
     "donate": {
       "heading": "Sostieni Trientes",
       "lede": "Le donazioni mantengono questo registro attivo e gratuito. Scegli un importo e paga con qualsiasi moneta offerta dal nostro exchange — la pagina di pagamento farà il resto.",
@@ -344,7 +344,7 @@
       "business": "Aziende",
       "exchanges": "Exchanges",
       "fintech": "Fintech",
-      "analytics": "Analytics",
+      "analytics": "Analisi",
       "coinCards": "Schede monete",
       "queues": "Code",
       "staff": "Staff",
@@ -393,7 +393,7 @@
     },
     "addCoin": {
       "heading": "Aggiungi una moneta manualmente",
-      "coingeckoId": "CoinGecko ID",
+      "coingeckoId": "ID CoinGecko",
       "symbol": "Simbolo",
       "name": "Nome",
       "add": "Aggiungi",
@@ -7946,7 +7946,12 @@
       "transit_pending": "Qualcosa sta ancora viaggiando da o verso questo magazzino.",
       "unauth": "Accedi prima.",
       "warehouse_not_empty": "Questo magazzino contiene ancora merce. Spostala prima, oppure la giacenza sparirà senza avviso.",
-      "warehouse_unknown": "Scegli i tuoi magazzini non archiviati."
+      "warehouse_unknown": "Scegli i tuoi magazzini non archiviati.",
+      "cost_invalid": "Inserisci il prezzo di acquisto come numero per unità",
+      "cost_currency_required": "Seleziona la valuta del prezzo di acquisto",
+      "cost_currency_invalid": "Quella valuta non è nell'elenco",
+      "cost_only_receipt": "Solo uno scontrino indica il prezzo di acquisto: un’uscita scarica ciò che è già sullo scaffale",
+      "cost_needs_lot": "Il prezzo di acquisto appartiene a un lotto — indica il codice del lotto"
     },
     "lot": "Lotto",
     "lotAny": "Nessun lotto",
@@ -7963,7 +7968,15 @@
     "lotsNote": "La giacenza scaduta non viene venduta e non viene conteggiata come disponibilità — stornala con un’uscita o una rettifica. La giacenza in entrata identifica il lotto con un codice: un nuovo codice apre un nuovo lotto.",
     "lotPick": "Scegli un lotto",
     "lotNeededHint": "Questo prodotto è tracciato per lotto — scegli da quale lotto proviene il movimento.",
-    "lotRecalled": "ritirato dal produttore"
+    "lotRecalled": "ritirato dal produttore",
+    "unitCost": "Prezzo di acquisto per unità",
+    "unitCostPlaceholder": "es. 0.8333",
+    "costCurrency": "Valuta di acquisto",
+    "unitCostNote": "Il prezzo di acquisto appartiene al lotto, quindi indica sopra il codice del lotto. Un successivo carico con un prezzo lo sovrascrive: è il prezzo dell’ultima consegna di quel codice. Il margine è mostrato solo dove la valuta di acquisto coincide con la valuta della vendita",
+    "stockValue": "Giacenza al costo: {amount}",
+    "stockValueUnknown": "nessun prezzo di acquisto: {qty}",
+    "stockValueNone": "Qui nessun lotto ha un prezzo di acquisto, quindi il margine non è calcolato per queste vendite",
+    "lotCost": "acquisto {amount}/unità"
   },
   "loyalty": {
     "heading": "Cashback",
@@ -8694,7 +8707,15 @@
       "no_producer": "Questo passaporto non ha un produttore sulla piattaforma",
       "self_producer": "Sei tu il produttore di questo passaporto — un'azienda non può ordinare da sé stessa",
       "producer_unavailable": "Il produttore non è quotato in questo momento, quindi non c'è nessuno che possa ricevere l'ordine",
-      "supplier_failed": "Impossibile aggiungere il produttore come fornitore. Riprova"
+      "supplier_failed": "Impossibile aggiungere il produttore come fornitore. Riprova",
+      "cost_invalid": "Il prezzo di acquisto in questa riga d'ordine non è un numero che possiamo usare",
+      "cost_currency_required": "L'ordine non ha una valuta per il prezzo di acquisto",
+      "cost_currency_invalid": "La valuta dell'ordine non è nell'elenco delle valute di acquisto",
+      "code_required": "Inserisci il codice del lotto",
+      "code_too_long": "Il codice del lotto è troppo lungo",
+      "code_has_link": "Rimuovi il link dal codice del lotto",
+      "code_taken": "Esiste già un lotto con questo codice per un altro prodotto",
+      "produced_after_expiry": "La data di produzione è successiva alla data di scadenza"
     },
     "selfDrivenHint": "Questo fornitore non ha un portale su Trientes, quindi gestisci tu stesso gli stati dell'ordine: annota la data in cui ti ha consegnato e indica la spedizione quando parte",
     "ruleBelow": "sotto soglia",
@@ -8780,7 +8801,9 @@
     "proposeNotePlaceholder": "perché, se può aiutare",
     "changesHeadingSelf": "La tua proposta sulle linee",
     "sideBuyerLabel": "Acquirente",
-    "sideSupplierLabel": "Fornitore"
+    "sideSupplierLabel": "Fornitore",
+    "receiveLot": "Codice lotto",
+    "receiveLotPlaceholder": "facoltativo"
   },
   "cabinetInterests": {
     "title": "Interessi e percorsi",
@@ -9445,7 +9468,9 @@
       "cashback": "Cashback dichiarato",
       "tax": "Imposta",
       "net": "Ricavi prima delle imposte",
-      "cancelled": "Scontrini annullati"
+      "cancelled": "Scontrini annullati",
+      "cost": "Costo del venduto",
+      "margin": "Margine"
     },
     "cashbackNote": "Il cashback qui è quello che hai promesso, non il denaro pagato: la piattaforma non ha ancora un portafoglio",
     "byTaxRate": "Per aliquota fiscale",
@@ -9516,7 +9541,10 @@
         "stock:write": "Leggi i saldi di tutti i tuoi magazzini e registra entrate, uscite e rettifiche della merce. Una chiave non ha ambito di punto vendita: lavora a livello di tutta l’azienda"
       },
       "portalLink": "Descrizione completa sul portale sviluppatori →"
-    }
+    },
+    "costCoverage": "Costo noto per {costed} righe su {lines}",
+    "costMismatch": "la valuta di acquisto è diversa su {lines} righe, quindi sono escluse",
+    "costNone": "Nessuna riga ha un prezzo di acquisto, quindi il margine non è calcolato. Inseriscilo quando registri la giacenza in un lotto"
   },
   "cabinetDashboard": {
     "title": "Riepilogo giornaliero",
@@ -12550,7 +12578,7 @@
     "kind": {
       "JOB": "Offerta di lavoro",
       "GIG": "Lavoro occasionale",
-      "PARTNERSHIP": "Partnership"
+      "PARTNERSHIP": "Collaborazione"
     },
     "status": {
       "SENT": "In attesa di una tua risposta",
@@ -12573,7 +12601,7 @@
       "kind": {
         "gig": "Lavori occasionali",
         "part": "Part-time",
-        "full": "Full-time"
+        "full": "Tempo pieno"
       },
       "services": "Per quali linee di servizio",
       "servicesHint": "Non scegliere nulla e tutte le tue linee saranno aperte alle offerte",

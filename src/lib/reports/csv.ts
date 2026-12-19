@@ -10,6 +10,7 @@
  * зависящим от языка кабинета.
  */
 import type { ReportSale } from "@/lib/reports/aggregate";
+import { lineCost, lineMargin } from "@/lib/warehouse/cost";
 import { zonedDayKey } from "@/lib/reports/period";
 
 export const CSV_BOM = "﻿";
@@ -101,6 +102,10 @@ export const LINE_COLUMNS = [
   "tax_percent",
   "tax_amount",
   "net_amount",
+  "unit_cost",
+  "cost_currency",
+  "cost_amount",
+  "margin",
   "point",
   "cashier",
 ] as const;
@@ -130,6 +135,12 @@ export function linesCsv(sales: readonly ReportSale[], tz: string): string {
         l.taxPercent ?? "",
         round2(l.taxAmount ?? 0),
         round2(lineTotal - (l.taxAmount ?? 0)),
+        // Себестоимость и маржа (слайс HI) — пусто там, где она неизвестна или названа в
+        // другой валюте: ноль читался бы как «досталось бесплатно».
+        l.unitCost ?? "",
+        l.costCurrency ?? "",
+        lineCost({ qty: l.qty, price: l.price, taxAmount: l.taxAmount, unitCost: l.unitCost ?? null, costCurrency: l.costCurrency ?? null }, s.currency) ?? "",
+        lineMargin({ qty: l.qty, price: l.price, taxAmount: l.taxAmount, unitCost: l.unitCost ?? null, costCurrency: l.costCurrency ?? null }, s.currency) ?? "",
         s.pointName ?? "",
         s.cashierName ?? "",
       ]);

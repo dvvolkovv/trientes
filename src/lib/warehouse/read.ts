@@ -101,6 +101,9 @@ export type StockRow = {
   lotCode: string | null;
   lotExpiresAt: Date | null;
   lotState: LotState;
+  /** Себестоимость единицы партии и её валюта (слайс HI). Пусто — не названа. */
+  unitCost: number | null;
+  costCurrency: string | null;
 };
 
 export async function readWarehouseStock(warehouseId: string): Promise<StockRow[]> {
@@ -114,7 +117,7 @@ export async function readWarehouseStock(warehouseId: string): Promise<StockRow[
       productId: true,
       qty: true,
       product: { select: { slug: true, name: true, brand: true, photos: true } },
-      lot: { select: { id: true, code: true, expiresAt: true, recallId: true } },
+      lot: { select: { id: true, code: true, expiresAt: true, recallId: true, unitCost: true, costCurrency: true } },
     },
   });
   return rows.map((r) => ({
@@ -130,6 +133,8 @@ export async function readWarehouseStock(warehouseId: string): Promise<StockRow[
     // Отозванная партия названа своим состоянием, а не «просроченной»: списывают её по
     // инструкции производителя, и подпись обязана говорить именно это (правило BG).
     lotState: lotState({ expiresAt: r.lot?.expiresAt ?? null, recallId: r.lot?.recallId ?? null }),
+    unitCost: r.lot?.unitCost === null || r.lot?.unitCost === undefined ? null : Number(r.lot.unitCost),
+    costCurrency: r.lot?.costCurrency ?? null,
   }));
 }
 
@@ -154,6 +159,9 @@ export async function readCompanyLots(
     /** Отозвана производителем (слайс EZ): продавец её списывает и возвращает по инструкции. */
     recalled: boolean;
     state: LotState;
+    /** Себестоимость единицы партии и её валюта (слайс HI). */
+    unitCost: number | null;
+    costCurrency: string | null;
     stock: Record<string, number>;
     total: number;
   }[]
@@ -171,6 +179,8 @@ export async function readCompanyLots(
       note: true,
       archivedAt: true,
       recallId: true,
+      unitCost: true,
+      costCurrency: true,
       product: { select: { name: true } },
       balances: { select: { warehouseId: true, qty: true } },
     },
@@ -189,6 +199,8 @@ export async function readCompanyLots(
       archived: Boolean(l.archivedAt),
       recalled: Boolean(l.recallId),
       state: lotState({ expiresAt: l.expiresAt, recallId: l.recallId }),
+      unitCost: l.unitCost === null ? null : Number(l.unitCost),
+      costCurrency: l.costCurrency,
       stock,
       total: Object.values(stock).reduce((a, b) => a + b, 0),
     };
@@ -340,7 +352,11 @@ export async function readMovableProducts(companyId: string, take = 200) {
   const [offers, balances] = await Promise.all([
     prisma.productOffer.findMany({
       where: { companyId, product: { deletedAt: null } },
-      select: { productId: true, product: { select: { name: true, slug: true } } },
+      // Валюта предложения — умолчание валюты закупки в форме прихода (слайс HI). Живой
+      // прогон показал цену этого умолчания: у австрийского продавца, торгующего в евро,
+      // в поле стояла первая валюта списка, и себестоимость молча записалась бы в чужой
+      // валюте — маржа тогда не считается, а человек узнаёт об этом только в отчёте.
+      select: { productId: true, currency: true, product: { select: { name: true, slug: true } } },
       take,
     }),
     // stock-all: выбор товара в форме движения — всё, что предприятие трогало.
@@ -350,9 +366,18 @@ export async function readMovableProducts(companyId: string, take = 200) {
       take,
     }),
   ]);
-  const map = new Map<string, { id: string; name: string; slug: string }>();
-  for (const row of [...offers, ...balances]) {
-    map.set(row.productId, { id: row.productId, name: row.product.name, slug: row.product.slug });
+  const map = new Map<string, { id: string; name: string; slug: string; currency: string | null }>();
+  for (const row of balances) {
+    map.set(row.productId, { id: row.productId, name: row.product.name, slug: row.product.slug, currency: null });
+  }
+  // Предложение сильнее: его валюта и есть умолчание закупки у этого товара.
+  for (const row of offers) {
+    map.set(row.productId, {
+      id: row.productId,
+      name: row.product.name,
+      slug: row.product.slug,
+      currency: row.currency,
+    });
   }
   return [...map.values()].sort((a, b) => a.name.localeCompare(b.name));
 }

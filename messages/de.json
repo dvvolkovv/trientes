@@ -7946,7 +7946,12 @@
       "transit_pending": "Etwas ist noch zu oder von diesem Lager unterwegs.",
       "unauth": "Zuerst anmelden.",
       "warehouse_not_empty": "In diesem Lager befinden sich noch Waren. Bewegen Sie sie zuerst heraus, sonst würde der Bestand stillschweigend verschwinden.",
-      "warehouse_unknown": "Wählen Sie Ihre eigenen, nicht archivierten Lager."
+      "warehouse_unknown": "Wählen Sie Ihre eigenen, nicht archivierten Lager.",
+      "cost_invalid": "Gib den Einkaufspreis als Zahl pro Einheit ein",
+      "cost_currency_required": "Wähle die Währung des Einkaufspreises",
+      "cost_currency_invalid": "Diese Währung steht nicht in der Liste",
+      "cost_only_receipt": "Nur ein Wareneingang nennt den Einkaufspreis: eine Entnahme bucht ab, was bereits im Regal liegt",
+      "cost_needs_lot": "Der Einkaufspreis gehört zu einer Charge – gib den Chargencode an"
     },
     "lot": "Charge",
     "lotAny": "Keine Charge",
@@ -7963,7 +7968,15 @@
     "lotsNote": "Abgelaufener Bestand wird nicht verkauft und nicht als Verfügbarkeit gezählt — buchen Sie ihn per Ausgabe oder Korrektur aus. Eingehender Bestand kennzeichnet seine Charge per Code: Ein neuer Code startet eine neue Charge.",
     "lotPick": "Charge auswählen",
     "lotNeededHint": "Dieses Produkt wird nach Chargen verfolgt — wähle, auf welche Charge sich die Bewegung bezieht",
-    "lotRecalled": "vom Hersteller zurückgerufen"
+    "lotRecalled": "vom Hersteller zurückgerufen",
+    "unitCost": "Einkaufspreis pro Einheit",
+    "unitCostPlaceholder": "z. B. 0,8333",
+    "costCurrency": "Einkaufswährung",
+    "unitCostNote": "Der Einkaufspreis gehört zur Charge, gib daher oben den Chargencode an. Ein späterer Wareneingang mit einem Preis überschreibt ihn – es gilt der Preis der letzten Lieferung mit diesem Code. Die Marge wird nur dort angezeigt, wo die Einkaufswährung mit der Verkaufswährung übereinstimmt",
+    "stockValue": "Bestand zum Einstandspreis: {amount}",
+    "stockValueUnknown": "kein Einkaufspreis: {qty}",
+    "stockValueNone": "Keine Charge hier hat einen Einkaufspreis, daher wird für diese Verkäufe keine Marge berechnet",
+    "lotCost": "Einkauf {amount}/Einheit"
   },
   "loyalty": {
     "heading": "Cashback",
@@ -8694,7 +8707,15 @@
       "no_producer": "Dieser Pass hat keinen Hersteller auf der Plattform.",
       "self_producer": "Sie sind der Hersteller dieses Passes — ein Unternehmen kann nicht bei sich selbst bestellen.",
       "producer_unavailable": "Der Hersteller ist derzeit nicht gelistet, daher kann niemand die Bestellung entgegennehmen.",
-      "supplier_failed": "Der Hersteller konnte nicht als Lieferant hinzugefügt werden. Versuchen Sie es erneut."
+      "supplier_failed": "Der Hersteller konnte nicht als Lieferant hinzugefügt werden. Versuchen Sie es erneut.",
+      "cost_invalid": "Der Einkaufspreis in dieser Bestellposition ist keine Zahl, die wir verwenden können",
+      "cost_currency_required": "Die Bestellung hat keine Währung für den Einkaufspreis",
+      "cost_currency_invalid": "Die Bestellwährung steht nicht in der Liste der Einkaufswährungen",
+      "code_required": "Gib den Chargencode ein",
+      "code_too_long": "Der Chargencode ist zu lang",
+      "code_has_link": "Entferne den Link aus dem Chargencode",
+      "code_taken": "Eine Charge mit diesem Code existiert bereits für ein anderes Produkt",
+      "produced_after_expiry": "Das Produktionsdatum liegt nach dem Verfallsdatum"
     },
     "selfDrivenHint": "Dieser Lieferant hat kein Portal auf Trientes, daher pflegen Sie die Auftragsstatus selbst: Notieren Sie das von ihm genannte Datum und markieren Sie den Versand, sobald er erfolgt.",
     "ruleBelow": "unter dem Schwellenwert",
@@ -8780,7 +8801,9 @@
     "proposeNotePlaceholder": "warum, falls hilfreich",
     "changesHeadingSelf": "Ihr Vorschlag zu den Positionen",
     "sideBuyerLabel": "Käufer",
-    "sideSupplierLabel": "Lieferant"
+    "sideSupplierLabel": "Lieferant",
+    "receiveLot": "Chargencode",
+    "receiveLotPlaceholder": "optional"
   },
   "cabinetInterests": {
     "title": "Interessen und Routen",
@@ -9445,7 +9468,9 @@
       "cashback": "Deklarierter Cashback",
       "tax": "Steuer",
       "net": "Umsatz vor Steuern",
-      "cancelled": "Stornierte Belege"
+      "cancelled": "Stornierte Belege",
+      "cost": "Verkaufte Warenkosten",
+      "margin": "Marge"
     },
     "cashbackNote": "Cashback ist hier das, was Sie zugesagt haben, nicht ausgezahltes Geld: Die Plattform hat noch kein Wallet.",
     "byTaxRate": "Nach Steuersatz",
@@ -9516,7 +9541,10 @@
         "stock:write": "Lesen Sie die Bestände all Ihrer Lager und buchen Sie Wareneingänge, Warenausgänge und Korrekturen. Ein Schlüssel hat keinen Point-of-Sale‑Geltungsbereich: Er gilt für das gesamte Unternehmen."
       },
       "portalLink": "Vollständige Beschreibung im Entwicklerportal →"
-    }
+    },
+    "costCoverage": "Kosten bekannt für {costed} von {lines} Positionen",
+    "costMismatch": "Einkaufswährung weicht bei {lines} Positionen ab, daher werden sie weggelassen",
+    "costNone": "Keine Position hat einen Einkaufspreis, daher wird keine Marge berechnet. Gib ihn ein, wenn du Bestand einer Charge zuführst"
   },
   "cabinetDashboard": {
     "title": "Tagesübersicht",

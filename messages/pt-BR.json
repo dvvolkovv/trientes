@@ -7946,7 +7946,12 @@
       "transit_pending": "Ainda há algo em trânsito para ou a partir deste armazém.",
       "unauth": "Faça login primeiro.",
       "warehouse_not_empty": "Este armazém ainda contém mercadorias. Movimente-as primeiro, ou o estoque sumirá silenciosamente.",
-      "warehouse_unknown": "Escolha seus próprios armazéns não arquivados."
+      "warehouse_unknown": "Escolha seus próprios armazéns não arquivados.",
+      "cost_invalid": "Informe o preço de compra como um número por unidade",
+      "cost_currency_required": "Escolha a moeda do preço de compra",
+      "cost_currency_invalid": "Essa moeda não está na lista",
+      "cost_only_receipt": "Somente uma entrada informa o preço de compra: uma saída baixa o que já está na prateleira",
+      "cost_needs_lot": "O preço de compra pertence a um lote — informe o código do lote"
     },
     "lot": "Lote",
     "lotAny": "Sem lote",
@@ -7963,7 +7968,15 @@
     "lotsNote": "Estoque vencido não é vendido e não conta como disponibilidade — dê baixa com uma saída ou uma correção. O estoque de entrada identifica seu lote por código: um novo código inicia um novo lote.",
     "lotPick": "Escolha um lote",
     "lotNeededHint": "Este produto é rastreado por lote — escolha de qual lote a movimentação retira",
-    "lotRecalled": "recolhido pelo fabricante"
+    "lotRecalled": "recolhido pelo fabricante",
+    "unitCost": "Preço de compra por unidade",
+    "unitCostPlaceholder": "ex.: 0.8333",
+    "costCurrency": "Moeda de compra",
+    "unitCostNote": "O preço de compra pertence ao lote, então informe o código do lote acima. Uma entrada posterior com um preço o sobrescreve — é o preço da entrega mais recente desse código. A margem só é mostrada quando a moeda de compra coincide com a moeda da venda.",
+    "stockValue": "Estoque ao custo: {amount}",
+    "stockValueUnknown": "sem preço de compra: {qty}",
+    "stockValueNone": "Nenhum lote aqui possui preço de compra, então a margem não é calculada para essas vendas.",
+    "lotCost": "compra {amount}/unidade"
   },
   "loyalty": {
     "heading": "Cashback",
@@ -8694,7 +8707,15 @@
       "no_producer": "Este passaporte não tem produtor na plataforma.",
       "self_producer": "Você é o produtor deste passaporte — uma empresa não pode comprar de si mesma.",
       "producer_unavailable": "O produtor não está listado no momento, portanto não há ninguém para receber o pedido.",
-      "supplier_failed": "Não foi possível adicionar o produtor como fornecedor. Tente novamente."
+      "supplier_failed": "Não foi possível adicionar o produtor como fornecedor. Tente novamente.",
+      "cost_invalid": "O preço de compra nesta linha do pedido não é um número que possamos usar",
+      "cost_currency_required": "O pedido não tem moeda para o preço de compra",
+      "cost_currency_invalid": "A moeda do pedido não está na lista de moedas de compra",
+      "code_required": "Informe o código do lote",
+      "code_too_long": "O código do lote é muito longo",
+      "code_has_link": "Remova o link do código do lote",
+      "code_taken": "Já existe um lote com esse código para outro produto",
+      "produced_after_expiry": "A data de produção é posterior à data de validade"
     },
     "selfDrivenHint": "Este fornecedor não tem portal na Trientes, então você mantém os status do pedido por conta própria: anote a data que eles informaram e marque o envio quando ele sair.",
     "ruleBelow": "abaixo do limite",
@@ -8780,7 +8801,9 @@
     "proposeNotePlaceholder": "por quê, se ajudar",
     "changesHeadingSelf": "Sua proposta nas linhas",
     "sideBuyerLabel": "Comprador",
-    "sideSupplierLabel": "Fornecedor"
+    "sideSupplierLabel": "Fornecedor",
+    "receiveLot": "Código do lote",
+    "receiveLotPlaceholder": "opcional"
   },
   "cabinetInterests": {
     "title": "Interesses e rotas",
@@ -9445,7 +9468,9 @@
       "cashback": "Cashback declarado",
       "tax": "Imposto",
       "net": "Receita antes de impostos",
-      "cancelled": "Recibos cancelados"
+      "cancelled": "Recibos cancelados",
+      "cost": "Custo das mercadorias vendidas",
+      "margin": "Margem"
     },
     "cashbackNote": "Cashback aqui é o que você prometeu, não o dinheiro pago: a plataforma ainda não tem carteira.",
     "byTaxRate": "Por alíquota de imposto",
@@ -9516,7 +9541,10 @@
         "stock:write": "Leia os saldos de todos os seus armazéns e registre entradas, saídas e correções. Uma chave não tem escopo de ponto de venda: ela funciona na empresa toda."
       },
       "portalLink": "Descrição completa no portal do desenvolvedor →"
-    }
+    },
+    "costCoverage": "Custo conhecido para {costed} de {lines} linhas",
+    "costMismatch": "a moeda de compra difere em {lines} linhas, então elas foram deixadas de fora",
+    "costNone": "Nenhuma linha possui um preço de compra, então a margem não é calculada. Informe-o quando você der entrada no estoque em um lote."
   },
   "cabinetDashboard": {
     "title": "Resumo diário",

@@ -53,6 +53,13 @@ export async function GET(req: Request) {
         net_total: r.net,
         tax_total: r.tax,
       })),
+      // Себестоимость, маржа и покрытие (слайс HI). Покрытие — не украшение: без него
+      // маржа читалась бы как полная картина (правило BK).
+      cost_total: c.cost.cost,
+      margin_total: c.cost.margin,
+      costed_lines: c.cost.costedLines,
+      lines_total: c.cost.lines,
+      cost_currency_mismatch_lines: c.cost.mismatchedLines,
       cancelled_count: c.cancelledCount,
       cancelled_total: c.cancelledTotal,
       by_payment_method: c.byPayment.map((b) => ({ payment_method: b.key, receipts: b.receipts, revenue: b.revenue })),
@@ -66,6 +73,7 @@ export async function GET(req: Request) {
       cashback: "declared, not credited: the platform has no wallet",
       refunds: "a cancelled receipt is the only kind of refund recorded",
       tax: "rate and regime are stated by the seller; prices include tax and the tax is split out of them",
+      cost: "cost and margin cover only lines with a known lot cost in the receipt currency; see costed_lines vs lines_total",
     },
   });
 }

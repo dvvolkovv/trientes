@@ -7946,7 +7946,12 @@
       "transit_pending": "Niečo ešte cestuje do tohto skladu alebo z neho.",
       "unauth": "Najprv sa prihláste.",
       "warehouse_not_empty": "Tento sklad stále obsahuje tovar. Najprv ho presuňte preč, inak by zásoby potichu zmizli.",
-      "warehouse_unknown": "Vyberte svoje vlastné, nearchivované sklady."
+      "warehouse_unknown": "Vyberte svoje vlastné, nearchivované sklady.",
+      "cost_invalid": "Zadajte nákupnú cenu ako číslo na jednotku",
+      "cost_currency_required": "Vyberte menu nákupnej ceny",
+      "cost_currency_invalid": "Táto mena nie je v zozname",
+      "cost_only_receipt": "Nákupnú cenu uvádza iba príjemka: výdaj odpíše to, čo je už na poličke",
+      "cost_needs_lot": "Nákupná cena patrí k šarži — zadajte kód šarže"
     },
     "lot": "Šarža",
     "lotAny": "Bez šarže",
@@ -7963,7 +7968,15 @@
     "lotsNote": "Expirovaný tovar sa nepredáva a nezapočítava do dostupnosti — odpíšte ho výdajom alebo opravou. Pri príjme zásob sa dávka označí kódom: nový kód zakladá novú dávku.",
     "lotPick": "Vyberte šaržu",
     "lotNeededHint": "Tento produkt sa sleduje podľa šarží — vyberte, z ktorej šarže sa pohyb uskutoční",
-    "lotRecalled": "stiahnuté výrobcom"
+    "lotRecalled": "stiahnuté výrobcom",
+    "unitCost": "Nákupná cena za jednotku",
+    "unitCostPlaceholder": "napr. 0.8333",
+    "costCurrency": "Mena nákupu",
+    "unitCostNote": "Nákupná cena patrí k šarži, preto vyššie uveďte kód šarže. Neskorší príjem s cenou ju prepíše – bude to cena poslednej dodávky s daným kódom. Marža sa zobrazuje len tam, kde sa mena nákupu zhoduje s menou predaja.",
+    "stockValue": "Sklad v nákupných cenách: {amount}",
+    "stockValueUnknown": "bez nákupnej ceny: {qty}",
+    "stockValueNone": "Žiadna šarža tu nemá nákupnú cenu, preto sa marža pri týchto predajoch nepočítá.",
+    "lotCost": "nákup {amount}/jednotku"
   },
   "loyalty": {
     "heading": "Cashback",
@@ -8694,7 +8707,15 @@
       "no_producer": "Tento pas nemá na platforme výrobcu.",
       "self_producer": "Vy ste výrobcom tohto pasu — firma nemôže objednávať sama od seba.",
       "producer_unavailable": "Výrobca momentálne nie je zaradený, takže nikto nemôže prijať objednávku.",
-      "supplier_failed": "Nepodarilo sa pridať výrobcu ako dodávateľa. Skúste to znova."
+      "supplier_failed": "Nepodarilo sa pridať výrobcu ako dodávateľa. Skúste to znova.",
+      "cost_invalid": "Nákupná cena v tomto riadku objednávky nie je číslo, ktoré vieme použiť",
+      "cost_currency_required": "Objednávka nemá menu pre nákupnú cenu",
+      "cost_currency_invalid": "Mena objednávky nie je v zozname nákupných mien",
+      "code_required": "Zadajte kód lotu",
+      "code_too_long": "Kód lotu je príliš dlhý",
+      "code_has_link": "Odstráňte odkaz z kódu lotu",
+      "code_taken": "Lot s týmto kódom už existuje pre iný produkt",
+      "produced_after_expiry": "Dátum výroby je neskorší ako dátum exspirácie"
     },
     "selfDrivenHint": "Tento dodávateľ nemá portál na Trientes, preto si stavy objednávky vediete sami: zapíšte si dátum, ktorý vám poskytol, a označte zásielku pri odoslaní.",
     "ruleBelow": "pod hranicou",
@@ -8780,7 +8801,9 @@
     "proposeNotePlaceholder": "prečo, ak to pomôže",
     "changesHeadingSelf": "Váš návrh k riadkom",
     "sideBuyerLabel": "Kupujúci",
-    "sideSupplierLabel": "Dodávateľ"
+    "sideSupplierLabel": "Dodávateľ",
+    "receiveLot": "Kód lotu",
+    "receiveLotPlaceholder": "voliteľné"
   },
   "cabinetInterests": {
     "title": "Záujmy a trasy",
@@ -9445,7 +9468,9 @@
       "cashback": "Deklarovaný cashback",
       "tax": "Daň",
       "net": "Tržby bez dane",
-      "cancelled": "Stornované účtenky"
+      "cancelled": "Stornované účtenky",
+      "cost": "Predané zásoby (COGS)",
+      "margin": "Marža"
     },
     "cashbackNote": "Cashback je tu to, čo ste sľúbili, nie vyplatené peniaze: platforma zatiaľ nemá peňaženku.",
     "byTaxRate": "Podľa daňovej sadzby",
@@ -9516,7 +9541,10 @@
         "stock:write": "Čítajte stavy všetkých svojich skladov a zaznamenávajte príjem, výdaj a korekcie tovaru. Kľúč nemá rozsah pre predajné miesto: funguje pre celú spoločnosť."
       },
       "portalLink": "Úplný popis na vývojárskom portáli →"
-    }
+    },
+    "costCoverage": "Cena je známa pri {costed} z {lines} riadkov",
+    "costMismatch": "nákupná mena sa líši na {lines} riadkoch, preto sú vynechané",
+    "costNone": "Žiadny riadok neobsahuje nákupnú cenu, preto sa marža nepočíta. Zadajte ju, keď prijmete zásoby do lotu"
   },
   "cabinetDashboard": {
     "title": "Denný prehľad",

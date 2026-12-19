@@ -5,10 +5,16 @@ import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { recordMovement } from "@/app/actions/warehouses";
 import { MOVE_KINDS } from "@/lib/warehouse/rules";
+import { OFFER_CURRENCIES } from "@/lib/products/offers-rules";
 import { intlLocale } from "@/lib/locales";
 
 export type MoveWarehouse = { id: string; name: string; kind: string };
-export type MoveProduct = { id: string; name: string };
+export type MoveProduct = {
+  id: string;
+  name: string;
+  /** Валюта предложения — умолчание валюты закупки у этого товара (слайс HI). */
+  currency?: string | null;
+};
 /** Партия товара (слайс EY): код, срок и остаток по складам. */
 export type MoveLot = {
   lotId: string;
@@ -76,6 +82,14 @@ export function MovementForm({
   const [lotId, setLotId] = useState("");
   const [lotCode, setLotCode] = useState("");
   const [lotExpiresAt, setLotExpiresAt] = useState("");
+  // Себестоимость партии (слайс HI). Валюта — тот же список, что у цены предложения:
+  // второй список разошёлся бы с первым (болезнь AU).
+  const [unitCost, setUnitCost] = useState("");
+  // Валюта закупки: пока человек её не трогал, берётся валюта предложения выбранного
+  // товара. Первая валюта списка была бы молчаливой подменой — себестоимость записалась
+  // бы «в долларах» у продавца, торгующего в евро, и маржа не посчиталась бы вовсе
+  // (поймано живым прогоном).
+  const [costCurrency, setCostCurrency] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
   const [pending, start] = useTransition();
@@ -95,6 +109,9 @@ export function MovementForm({
   // Партия обязательна — значит и выбор без неё не предлагаем. У поправки она не нужна:
   // пересчёт вправе найти дыру и в остатке без партии.
   const lotNeeded = tracked.includes(productId) && kind !== "ADJUST";
+  // Умолчание валюты закупки — валюта предложения выбранного товара; нет предложения —
+  // первая из списка (другого источника у нас нет, и это честнее молчаливого доллара).
+  const offerCurrency = products.find((p) => p.id === productId)?.currency ?? OFFER_CURRENCIES[0];
 
   return (
     <div className="border border-hairline rounded-lg p-4 space-y-3">
@@ -203,6 +220,30 @@ export function MovementForm({
                 className={field}
               />
             </label>
+            <label className="block space-y-1">
+              <span className={label}>{t("unitCost")}</span>
+              <input
+                value={unitCost}
+                onChange={(e) => setUnitCost(e.target.value)}
+                placeholder={t("unitCostPlaceholder")}
+                className={`${field} num`}
+                inputMode="decimal"
+              />
+            </label>
+            <label className="block space-y-1">
+              <span className={label}>{t("costCurrency")}</span>
+              <select
+                value={costCurrency ?? offerCurrency}
+                onChange={(e) => setCostCurrency(e.target.value)}
+                className={field}
+              >
+                {OFFER_CURRENCIES.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
+            </label>
           </>
         ) : (
           <label className="block space-y-1">
@@ -229,6 +270,10 @@ export function MovementForm({
 
       {isTransfer ? <p className="text-[11px] text-muted">{t("carrierNote")}</p> : null}
       {kind === "ADJUST" ? <p className="text-[11px] text-muted">{t("adjustNote")}</p> : null}
+      {/* Себестоимость принадлежит партии: без кода партии её некуда положить, и действие
+          отвечает это словами. Новый приход с ценой перезаписывает её — это цена
+          последнего привоза (решение 5 спеки HI). */}
+      {kind === "RECEIPT" ? <p className="text-[11px] text-muted">{t("unitCostNote")}</p> : null}
 
       <button
         type="button"
@@ -252,6 +297,9 @@ export function MovementForm({
               lotId: kind === "RECEIPT" ? null : lotId || null,
               lotCode: kind === "RECEIPT" ? lotCode || null : null,
               lotExpiresAt: kind === "RECEIPT" ? lotExpiresAt || null : null,
+              // Себестоимость называет только приход: расход списывает то, что лежит.
+              unitCost: kind === "RECEIPT" ? unitCost || null : null,
+              costCurrency: kind === "RECEIPT" ? (costCurrency ?? offerCurrency) : null,
             });
             if (r.ok) {
               setQty("");

@@ -7946,7 +7946,12 @@
       "transit_pending": "仍有在途货物正在发往或离开此仓库。",
       "unauth": "请先登录。",
       "warehouse_not_empty": "此仓库仍有库存。请先转出，否则库存将会悄然消失。",
-      "warehouse_unknown": "选择你自己的、未归档的仓库。"
+      "warehouse_unknown": "选择你自己的、未归档的仓库。",
+      "cost_invalid": "请将进货价按单件以数字形式填写。",
+      "cost_currency_required": "请选择进货价所用的币种。",
+      "cost_currency_invalid": "该币种不在列表中。",
+      "cost_only_receipt": "只有入库单才能填写进货价；出库单只是核销货架上已有的库存。",
+      "cost_needs_lot": "进货价属于某一批次，请填写该批次编码。"
     },
     "lot": "批次",
     "lotAny": "无批次",
@@ -7963,7 +7968,15 @@
     "lotsNote": "过期库存不售卖，且不计入可用库存—请通过出库或更正进行报废。入库按代码标注批次：新代码代表新批次",
     "lotPick": "选择批次",
     "lotNeededHint": "此产品按批次跟踪 — 请选择此次移动所属的批次。",
-    "lotRecalled": "被制造商召回"
+    "lotRecalled": "被制造商召回",
+    "unitCost": "单件进货价",
+    "unitCostPlaceholder": "例如 0.8333",
+    "costCurrency": "进货币种",
+    "unitCostNote": "采购价格属于批次，因此请在上方填写批次代码。之后以价格入库会覆盖之前的价格——即该代码最近一批到货的价格。只有当采购货币与销售货币一致时才会显示毛利。",
+    "stockValue": "按成本计库存：{amount}",
+    "stockValueUnknown": "无进价：{qty}",
+    "stockValueNone": "此处没有任何批次带有采购价格，因此未计算这些销售的毛利。",
+    "lotCost": "采购 {amount}/单位"
   },
   "loyalty": {
     "heading": "返现",
@@ -8694,7 +8707,15 @@
       "no_producer": "此护照在平台上没有生产商。",
       "self_producer": "你是此护照的生产商——企业不能向自己下单。",
       "producer_unavailable": "该生产商当前未上架，因此无人可接收此订单。",
-      "supplier_failed": "无法将该生产商添加为供应商。请重试。"
+      "supplier_failed": "无法将该生产商添加为供应商。请重试。",
+      "cost_invalid": "此订单行中的进价不是可用的数字",
+      "cost_currency_required": "订单没有为进价指定货币",
+      "cost_currency_invalid": "订单货币不在进价货币列表中",
+      "code_required": "请输入批次编码",
+      "code_too_long": "批次编码过长",
+      "code_has_link": "请从批次编码中移除链接",
+      "code_taken": "另一种商品已使用此批次编码",
+      "produced_after_expiry": "生产日期晚于到期日期"
     },
     "selfDrivenHint": "该供应商在 Trientes 上没有门户，因此订单状态由你自行维护：记下他们提供的日期，并在发货时进行标记。",
     "ruleBelow": "低于阈值",
@@ -8780,7 +8801,9 @@
     "proposeNotePlaceholder": "如有帮助，可说明原因",
     "changesHeadingSelf": "您对各行的提议",
     "sideBuyerLabel": "买方",
-    "sideSupplierLabel": "供应商"
+    "sideSupplierLabel": "供应商",
+    "receiveLot": "批次编码",
+    "receiveLotPlaceholder": "可选"
   },
   "cabinetInterests": {
     "title": "兴趣与路线",
@@ -9445,7 +9468,9 @@
       "cashback": "已承诺返现",
       "tax": "税额",
       "net": "税前收入",
-      "cancelled": "作废收据"
+      "cancelled": "作废收据",
+      "cost": "已售商品成本",
+      "margin": "毛利"
     },
     "cashbackNote": "这里的返现指你承诺的金额，而非已支付的款项：平台尚无钱包功能。",
     "byTaxRate": "按税率",
@@ -9516,7 +9541,10 @@
         "stock:write": "读取你所有仓库的结存，并记录入库、出库和调整。密钥不具备 POS 范围：它作用于整个公司。"
       },
       "portalLink": "开发者门户中的完整说明 →"
-    }
+    },
+    "costCoverage": "已知成本的行数：{costed}/{lines}",
+    "costMismatch": "有 {lines} 行的采购货币不同，因此被排除在外",
+    "costNone": "没有任何行带有采购价格，因此未计算毛利。请在入库到批次时录入采购价格。"
   },
   "cabinetDashboard": {
     "title": "每日摘要",

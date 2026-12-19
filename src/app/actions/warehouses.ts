@@ -193,6 +193,9 @@ export type MovementFormInput = {
   lotCode?: string | null;
   /** Срок годности новой партии, `YYYY-MM-DD`. */
   lotExpiresAt?: string | null;
+  /** Закупочная цена за единицу и её валюта (слайс HI). Называет её только приход. */
+  unitCost?: string | null;
+  costCurrency?: string | null;
 };
 
 function parseQty(raw: string): number | null {
@@ -243,6 +246,9 @@ export async function recordMovement(companyId: string, input: MovementFormInput
       lotId: input.lotId ?? null,
       lotCode: input.lotCode ?? null,
       lotExpiresAt: lotExpiresAt,
+      // Себестоимость партии (слайс HI): разбор и отказы — в единственной двери записи.
+      unitCost: input.unitCost ?? null,
+      costCurrency: input.costCurrency ?? null,
     },
   });
   if (!r.ok) return fail(r.reason);

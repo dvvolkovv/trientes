@@ -25,6 +25,7 @@ import {
   type MoveKind,
 } from "@/lib/warehouse/rules";
 import { lotRequired } from "@/lib/warehouse/lots";
+import { parseUnitCost } from "@/lib/warehouse/cost";
 import { ensureLot } from "@/lib/warehouse/lot-write";
 import { actorMeta, actorUserId, type WriteActor } from "@/lib/write-actor";
 
@@ -55,6 +56,13 @@ export type MovementWriteInput = {
   lotId?: string | null;
   lotCode?: string | null;
   lotExpiresAt?: Date | null;
+  /**
+   * Себестоимость единицы и её валюта (слайс HI). Называет её **только приход**: расход
+   * списывает то, что уже лежит, и своя цена у него означала бы второго автора числа
+   * (правило BI). Себестоимость принадлежит партии — приход без партии её не несёт.
+   */
+  unitCost?: string | number | null;
+  costCurrency?: string | null;
 };
 
 export type MovementWriteFail = { ok: false; reason: string };
@@ -160,12 +168,31 @@ export async function writeMovement(input: {
       productId: product.id,
       code: typedCode,
       expiresAt: m.lotExpiresAt ?? null,
+      // Себестоимость называет приход, и она же поправит её у уже заведённой партии: у
+      // числа один автор, и второй его копии в этом файле быть не должно.
+      ...(m.kind === "RECEIPT" ? { unitCost: m.unitCost, costCurrency: m.costCurrency } : {}),
       userId: actorUserId(actor),
     });
     if (!made.ok) return fail(made.reason);
     lotId = made.id;
   }
   if (!lotId && lotRequired(m.kind as MoveKind, offer?.lotTracking ?? false)) return fail("lot_required");
+
+  // Себестоимость: разбор до записи, чтобы отказать словами. Названа при расходе — отказ
+  // своим кодом: «такого поля нет» было бы неправдой, а молчаливый пропуск читался бы как
+  // «записали» (правило BK).
+  const cost = parseUnitCost({ unitCost: m.unitCost, costCurrency: m.costCurrency });
+  if (!cost.ok) return fail(cost.reason);
+  if (cost.value && m.kind !== "RECEIPT") return fail("cost_only_receipt");
+  if (cost.value && !lotId) return fail("cost_needs_lot");
+  // Партию по коду заводит `ensureLot` уже с себестоимостью; у выбранной партии её
+  // перезаписывает приход — у числа один автор, и это та же дверь.
+  if (cost.value && lotId && m.lotId) {
+    await prisma.productLot.update({
+      where: { id: lotId },
+      data: { unitCost: cost.value.unitCost, costCurrency: cost.value.costCurrency },
+    });
+  }
 
   const plan = movementPlan({
     kind: m.kind,

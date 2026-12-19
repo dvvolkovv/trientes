@@ -14,6 +14,8 @@ import {
 import { MovementForm } from "@/components/warehouse/movement-form";
 import { ArchiveWarehouseButton } from "@/components/warehouse/archive-button";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
+import { LineIcon } from "@/components/icons/line-icon";
+import { stockValue } from "@/lib/warehouse/cost";
 
 export const dynamic = "force-dynamic";
 
@@ -50,6 +52,8 @@ export default async function WarehousePage({
     readLotTrackedProducts(company.id),
   ]);
 
+  const value = stockValue(stock);
+
   return (
     <main className="max-w-[900px] mx-auto px-4 md:px-12 py-10">
       <div className="mb-4">
@@ -85,7 +89,9 @@ export default async function WarehousePage({
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={s.photoUrl} alt="" className="w-full h-full object-cover" />
                   ) : (
-                    <span className="opacity-40">📦</span>
+                    <span className="opacity-40">
+                      <LineIcon name="box" className="w-[18px] h-[18px]" />
+                    </span>
                   )}
                 </div>
                 <div className="min-w-0 flex-1">
@@ -122,6 +128,25 @@ export default async function WarehousePage({
             ))}
           </ul>
         )}
+        {/* Стоимость остатка по себестоимости партий (слайс HI): по валютам раздельно —
+            складывать их нельзя (правило EI), а количество без себестоимости названо
+            числом, иначе сумма читалась бы как стоимость всего склада (правило BK). */}
+        {stock.length > 0 && (value.byCurrency.length > 0 || value.unknownQty > 0) ? (
+          <p className="mt-3 text-[11.5px] leading-snug text-muted">
+            {value.byCurrency.length > 0 ? (
+              <>
+                {value.byCurrency
+                  .map((v) => t("stockValue", { amount: format.number(v.amount, { style: "currency", currency: v.currency }) }))
+                  .join(" · ")}
+                {value.unknownQty > 0 ? ` · ${t("stockValueUnknown", { qty: value.unknownQty })}` : null}
+              </>
+            ) : (
+              // Ни одной названной себестоимости — об этом говорит одна строка, а не две
+              // об одном (правило CV): «стоимость ноль» было бы неправдой.
+              t("stockValueNone")
+            )}
+          </p>
+        ) : null}
       </section>
 
       {editable && !warehouse.archivedAt ? (
@@ -130,7 +155,7 @@ export default async function WarehousePage({
             companyId={company.id}
             defaultWarehouseId={warehouse.id}
             warehouses={all.filter((w) => !w.archivedAt).map((w) => ({ id: w.id, name: w.name, kind: w.kind }))}
-            products={products.map((p) => ({ id: p.id, name: p.name }))}
+            products={products.map((p) => ({ id: p.id, name: p.name, currency: p.currency }))}
             // Товары с включённым учётом партий: у них «без партии» в выборе нет.
             tracked={trackedProductIds}
             lots={lots
@@ -172,6 +197,14 @@ export default async function WarehousePage({
                 ) : (
                   <span className="text-muted"> · {t("lotNoExpiry")}</span>
                 )}
+                {l.unitCost !== null && l.costCurrency ? (
+                  <span className="text-muted">
+                    {" · "}
+                    {t("lotCost", {
+                      amount: format.number(l.unitCost, { style: "currency", currency: l.costCurrency }),
+                    })}
+                  </span>
+                ) : null}
                 {l.archived ? <span className="text-muted"> · {t("lotArchived")}</span> : null}
               </li>
             ))}

@@ -14,6 +14,7 @@
  * столбец читался бы как измеренный ноль (то же решение, что ставка «0 %» в BD).
  */
 import { zonedDayKey } from "@/lib/reports/period";
+import { addLineToRollup, emptyCostRollup, type CostRollup } from "@/lib/warehouse/cost";
 
 export type ReportLine = {
   productId: string | null;
@@ -27,6 +28,9 @@ export type ReportLine = {
   /** Снимок налога строки (слайс DR). */
   taxPercent?: number | null;
   taxAmount?: number;
+  /** Снимок себестоимости партии на момент продажи (слайс HI). */
+  unitCost?: number | null;
+  costCurrency?: string | null;
 };
 
 export type ReportSale = {
@@ -68,6 +72,12 @@ export type CurrencyReport = {
   tax: number;
   net: number;
   byTaxRate: { percent: number; revenue: number; net: number; tax: number }[];
+  /**
+   * Себестоимость проданного и маржа (слайс HI). Считаются **только** по строкам, где
+   * себестоимость известна и названа в валюте чека; покрытие названо числами строк, иначе
+   * маржа читалась бы как полная картина (правило BK).
+   */
+  cost: CostRollup;
   cancelledCount: number;
   cancelledTotal: number;
   byPayment: Bucket[];
@@ -138,6 +148,7 @@ export function aggregateSales(
           tax: 0,
           net: 0,
           byTaxRate: [],
+          cost: emptyCostRollup(),
           cancelledCount: 0,
           cancelledTotal: 0,
           byPayment: [],
@@ -190,6 +201,10 @@ export function aggregateSales(
       row.revenue += line.qty * line.price;
       row.cashback += line.cashbackAmount;
       slot.product.set(key, row);
+
+      // Себестоимость и маржа — по снимку строки. Отменённый чек сюда не доходит: он
+      // отсечён выше (правило CL «отмены стоят рядом своим числом»).
+      addLineToRollup(r.cost, line, sale.currency);
 
       // Разбивка по ставкам собирается из снимков строк: ставка завтра изменится, а
       // чек неизменяем (правило CK).

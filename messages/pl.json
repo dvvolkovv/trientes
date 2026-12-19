@@ -5,7 +5,7 @@
     "signIn": "Logowanie",
     "signOut": "Wyloguj",
     "settings": "Ustawienia",
-    "admin": "Admin",
+    "admin": "Administrator",
     "watchlist": "Obserwowane",
     "request": "Zgłoś monetę",
     "exchanges": "Giełdy",
@@ -41,7 +41,7 @@
       "signIn": "Logowanie",
       "newRequest": "Nowe zgłoszenie",
       "history": "Historia",
-      "admin": "Admin",
+      "admin": "Administrator",
       "support": "Wsparcie"
     },
     "a11y": {
@@ -7946,7 +7946,12 @@
       "transit_pending": "Coś jeszcze jest w drodze do lub z tego magazynu.",
       "unauth": "Najpierw zrób logowanie.",
       "warehouse_not_empty": "Ten magazyn wciąż ma towar. Najpierw go przesuń, inaczej stan magazynowy zniknie po cichu.",
-      "warehouse_unknown": "Wybierz swoje niezarchiwizowane magazyny."
+      "warehouse_unknown": "Wybierz swoje niezarchiwizowane magazyny.",
+      "cost_invalid": "Wpisz cenę zakupu jako liczbę za jednostkę",
+      "cost_currency_required": "Wybierz walutę ceny zakupu",
+      "cost_currency_invalid": "Tej waluty nie ma na liście",
+      "cost_only_receipt": "Tylko paragon podaje cenę zakupu: rozchód spisuje to, co już jest na półce",
+      "cost_needs_lot": "Cena zakupu należy do partii — podaj kod partii"
     },
     "lot": "Partia",
     "lotAny": "Bez partii",
@@ -7963,7 +7968,15 @@
     "lotsNote": "Przeterminowany stan magazynowy nie jest sprzedawany ani liczony jako dostępny — zdejmij go ze stanu przez rozchód lub korektę. Przyjęcie na stan nadaje partii nazwę według kodu: nowy kod tworzy nową partię.",
     "lotPick": "Wybierz partię",
     "lotNeededHint": "Ten produkt jest śledzony partiami — wybierz, z której partii ma być zrobiony ruch.",
-    "lotRecalled": "wycofana przez producenta"
+    "lotRecalled": "wycofana przez producenta",
+    "unitCost": "Cena zakupu za jednostkę",
+    "unitCostPlaceholder": "np. 0.8333",
+    "costCurrency": "Waluta zakupu",
+    "unitCostNote": "Cena zakupu należy do partii, więc podaj powyżej kod partii. Późniejszy przychód z ceną nadpisuje ją — jest to cena ostatniej dostawy o tym kodzie. Marża jest pokazywana tylko tam, gdzie waluta zakupu zgadza się z walutą sprzedaży.",
+    "stockValue": "Stan magazynowy w cenie zakupu: {amount}",
+    "stockValueUnknown": "brak ceny zakupu: {qty}",
+    "stockValueNone": "Żadna partia tutaj nie ma ceny zakupu, więc dla tych sprzedaży marża nie jest liczona.",
+    "lotCost": "zakup {amount}/jednostkę"
   },
   "loyalty": {
     "heading": "Cashback",
@@ -8694,7 +8707,15 @@
       "no_producer": "Ten paszport nie ma producenta na platformie.",
       "self_producer": "Ty jesteś producentem tego paszportu — firma nie może zamawiać sama u siebie.",
       "producer_unavailable": "Producent nie jest teraz notowany, więc nie ma komu odebrać zamówienia.",
-      "supplier_failed": "Nie udało się dodać producenta jako dostawcy. Spróbuj ponownie."
+      "supplier_failed": "Nie udało się dodać producenta jako dostawcy. Spróbuj ponownie.",
+      "cost_invalid": "Cena zakupu w tej pozycji zamówienia nie jest liczbą, której możemy użyć",
+      "cost_currency_required": "W zamówieniu brak waluty ceny zakupu",
+      "cost_currency_invalid": "Waluty zamówienia nie ma na liście walut zakupu",
+      "code_required": "Podaj kod partii",
+      "code_too_long": "Kod partii jest za długi",
+      "code_has_link": "Usuń link z kodu partii",
+      "code_taken": "Partia z tym kodem już istnieje dla innego produktu",
+      "produced_after_expiry": "Data produkcji jest późniejsza niż data przydatności"
     },
     "selfDrivenHint": "Ten dostawca nie ma portalu w Trientes, więc samodzielnie pilnujesz statusów zamówienia: zapisz datę, którą Ci podali, i zaznacz wysyłkę, kiedy towar wyjdzie.",
     "ruleBelow": "poniżej progu",
@@ -8780,7 +8801,9 @@
     "proposeNotePlaceholder": "dlaczego, jeśli to pomoże",
     "changesHeadingSelf": "Twoja propozycja dla linii",
     "sideBuyerLabel": "Kupujący",
-    "sideSupplierLabel": "Dostawca"
+    "sideSupplierLabel": "Dostawca",
+    "receiveLot": "Kod partii",
+    "receiveLotPlaceholder": "opcjonalnie"
   },
   "cabinetInterests": {
     "title": "Zainteresowania i trasy",
@@ -9445,7 +9468,9 @@
       "cashback": "Zadeklarowany cashback",
       "tax": "Podatek",
       "net": "Przychód przed podatkiem",
-      "cancelled": "Anulowane paragony"
+      "cancelled": "Anulowane paragony",
+      "cost": "Koszt sprzedanych towarów",
+      "margin": "Marża"
     },
     "cashbackNote": "Cashback tutaj to to, co obiecałeś, a nie wypłacone środki: platforma nie ma jeszcze portfela",
     "byTaxRate": "Według stawki podatku",
@@ -9516,7 +9541,10 @@
         "stock:write": "Odczytuj stany wszystkich swoich magazynów i rejestruj przyjęcia, wydania i korekty. Klucz nie ma uprawnień punktu sprzedaży: działa na poziomie całej firmy."
       },
       "portalLink": "Pełny opis w portalu dla deweloperów →"
-    }
+    },
+    "costCoverage": "Koszt jest znany dla {costed} z {lines} pozycji",
+    "costMismatch": "waluta zakupu różni się w {lines} pozycjach, więc są pominięte",
+    "costNone": "Żadna pozycja nie ma ceny zakupu, więc marża nie jest liczona. Wprowadź ją, gdy przyjmujesz stan magazynowy do partii."
   },
   "cabinetDashboard": {
     "title": "Podsumowanie dnia",

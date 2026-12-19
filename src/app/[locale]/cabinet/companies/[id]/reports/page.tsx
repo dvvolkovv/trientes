@@ -130,6 +130,15 @@ export default async function CompanyReportsPage({
                       { key: "net", value: money(c.net, c.currency) },
                     ]
                   : []),
+                // Себестоимость и маржа (слайс HI): плитки стоят только когда
+                // себестоимость известна хотя бы у одной строки — нулевая читалась бы как
+                // «продали по себестоимости» (правило BD).
+                ...(c.cost.costedLines > 0
+                  ? [
+                      { key: "cost", value: money(c.cost.cost, c.currency) },
+                      { key: "margin", value: money(c.cost.margin, c.currency) },
+                    ]
+                  : []),
                 {
                   key: "cancelled",
                   value: `${c.cancelledCount} · ${money(c.cancelledTotal, c.currency)}`,
@@ -160,6 +169,18 @@ export default async function CompanyReportsPage({
                 </ul>
                 <p className="mt-2 text-[11.5px] leading-snug text-muted">{t("taxNote")}</p>
               </div>
+            ) : null}
+
+            {/* Покрытие названо числами строк: маржа по части строк — не маржа по всем
+                продажам, и молчание об этом читалось бы как полная картина (правило BK).
+                Несравнимая валюта себестоимости — своя строка: это не «неизвестно». */}
+            {c.cost.costedLines > 0 ? (
+              <p className="mt-2 text-[11.5px] leading-snug text-muted">
+                {t("costCoverage", { costed: c.cost.costedLines, lines: c.cost.lines })}
+                {c.cost.mismatchedLines > 0 ? ` · ${t("costMismatch", { lines: c.cost.mismatchedLines })}` : ""}
+              </p>
+            ) : c.cost.lines > 0 ? (
+              <p className="mt-2 text-[11.5px] leading-snug text-muted">{t("costNone")}</p>
             ) : null}
 
             <p className="mt-2 text-[11.5px] leading-snug text-muted">{t("cashbackNote")}</p>

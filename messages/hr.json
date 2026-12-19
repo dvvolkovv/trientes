@@ -7946,7 +7946,12 @@
       "transit_pending": "Nešto još uvijek putuje u ili iz ovog skladišta.",
       "unauth": "Najprije se prijavite.",
       "warehouse_not_empty": "Ovo skladište još sadrži robu. Najprije je premjestiti, inače bi zaliha neopaženo nestala.",
-      "warehouse_unknown": "Odabrati vlastita, nearhivirana skladišta."
+      "warehouse_unknown": "Odabrati vlastita, nearhivirana skladišta.",
+      "cost_invalid": "Unijeti nabavnu cijenu kao broj po jedinici",
+      "cost_currency_required": "Odabrati valutu nabavne cijene",
+      "cost_currency_invalid": "Ta valuta nije na popisu",
+      "cost_only_receipt": "Samo primka navodi nabavnu cijenu: izdavanje otpisuje ono što je već na polici",
+      "cost_needs_lot": "Nabavna cijena pripada lotu — navesti šifru lota"
     },
     "lot": "Šarža",
     "lotAny": "Bez šarže",
@@ -7963,7 +7968,15 @@
     "lotsNote": "Istekla zaliha se ne prodaje i ne uračunava u dostupnost — otpišite je izdatnicom ili korekcijom. Ulazna zaliha označava svoju seriju šifrom: nova šifra započinje novu seriju",
     "lotPick": "Odaberite seriju",
     "lotNeededHint": "Ovaj proizvod se prati po serijama — odaberite na koju se seriju odnosi kretanje",
-    "lotRecalled": "opozvao proizvođač"
+    "lotRecalled": "opozvao proizvođač",
+    "unitCost": "Nabavna cijena po jedinici",
+    "unitCostPlaceholder": "npr. 0,8333",
+    "costCurrency": "Valuta nabave",
+    "unitCostNote": "Zakupovna cijena pripada lotu, zato iznad navedite šifru lota. Kasniji prijem s cijenom je prepisuje — to je cijena zadnje isporuke s tom šifrom. Marža se prikazuje samo tamo gdje se valuta zakupa podudara s valutom prodaje",
+    "stockValue": "Zaliha po nabavnoj cijeni: {amount}",
+    "stockValueUnknown": "nema nabavne cijene: {qty}",
+    "stockValueNone": "Nijedan lot ovdje nema zakupovnu cijenu, pa se marža za ove prodaje ne računa",
+    "lotCost": "zakupovna cijena {amount}/jedinica"
   },
   "loyalty": {
     "heading": "Povrat novca",
@@ -8694,7 +8707,15 @@
       "no_producer": "Ova putovnica nema proizvođača na platformi.",
       "self_producer": "Vi ste proizvođač ove putovnice — poduzeće ne može naručivati samo od sebe.",
       "producer_unavailable": "Proizvođač trenutačno nije uvršten, stoga nema nikoga tko bi primio narudžbu.",
-      "supplier_failed": "Nije bilo moguće dodati proizvođača kao dobavljača. Pokušajte ponovno."
+      "supplier_failed": "Nije bilo moguće dodati proizvođača kao dobavljača. Pokušajte ponovno.",
+      "cost_invalid": "Nabavna cijena u ovoj stavci narudžbe nije broj koji možemo upotrijebiti",
+      "cost_currency_required": "Narudžba nema valutu za nabavnu cijenu",
+      "cost_currency_invalid": "Valuta narudžbe nije na popisu valuta nabave",
+      "code_required": "Unijeti šifru lota",
+      "code_too_long": "Šifra lota je predugačka",
+      "code_has_link": "Ukloniti poveznicu iz šifre lota",
+      "code_taken": "Lot s tom šifrom već postoji za drugi proizvod",
+      "produced_after_expiry": "Datum proizvodnje je kasniji od datuma isteka"
     },
     "selfDrivenHint": "Ovaj dobavljač nema portal na Trientesu, stoga sami vodite statuse narudžbe: zabilježite datum koji su vam dali i označite pošiljku kada bude otpremljena.",
     "ruleBelow": "ispod praga",
@@ -8780,7 +8801,9 @@
     "proposeNotePlaceholder": "zašto, ako pomaže",
     "changesHeadingSelf": "Vaš prijedlog po stavkama",
     "sideBuyerLabel": "Kupac",
-    "sideSupplierLabel": "Dobavljač"
+    "sideSupplierLabel": "Dobavljač",
+    "receiveLot": "Šifra lota",
+    "receiveLotPlaceholder": "neobavezno"
   },
   "cabinetInterests": {
     "title": "Interesi i rute",
@@ -9445,7 +9468,9 @@
       "cashback": "Prijavljen cashback",
       "tax": "Porez",
       "net": "Prihod prije poreza",
-      "cancelled": "Stornirani računi"
+      "cancelled": "Stornirani računi",
+      "cost": "Seibi trošak prodaje",
+      "margin": "Marža"
     },
     "cashbackNote": "Cashback ovdje je ono što ste obećali, a ne isplaćen novac: platforma još nema novčanik.",
     "byTaxRate": "Prema poreznoj stopi",
@@ -9516,7 +9541,10 @@
         "stock:write": "Čitati stanja svih svojih skladišta i evidentirati ulaz, izlaz robe i korekcije. Ključ nema opseg prodajnog mjesta: radi na razini cijele tvrtke."
       },
       "portalLink": "Puni opis na portalu za razvojne programere →"
-    }
+    },
+    "costCoverage": "Seibi trošak poznat za {costed} od {lines} stavki",
+    "costMismatch": "valuta zakupa se razlikuje u {lines} stavki, pa su izostavljene",
+    "costNone": "Nijedna stavka nema zakupovnu cijenu, pa se marža ne računa. Unijeti je pri zaprimanju zaliha u lot"
   },
   "cabinetDashboard": {
     "title": "Dnevni sažetak",

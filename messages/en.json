@@ -7946,7 +7946,12 @@
       "transit_pending": "Something is still travelling to or from this warehouse.",
       "unauth": "Sign in first.",
       "warehouse_not_empty": "This warehouse still holds goods. Move them out first, or the stock would vanish silently.",
-      "warehouse_unknown": "Pick your own, non-archived warehouses."
+      "warehouse_unknown": "Pick your own, non-archived warehouses.",
+      "cost_invalid": "Enter the purchase price as a number per unit.",
+      "cost_currency_required": "Pick the currency of the purchase price.",
+      "cost_currency_invalid": "That currency is not in the list.",
+      "cost_only_receipt": "Only a receipt names the purchase price: an issue writes off what is already on the shelf.",
+      "cost_needs_lot": "The purchase price belongs to a lot — name the lot code."
     },
     "lot": "Batch",
     "lotAny": "No batch",
@@ -7963,7 +7968,15 @@
     "lotsNote": "Expired stock is not sold and is not counted as availability — write it off with an issue or a correction. Incoming stock names its batch by code: a new code starts a new batch.",
     "lotPick": "Choose a batch",
     "lotNeededHint": "This product is tracked by batch — choose which batch the movement takes.",
-    "lotRecalled": "recalled by the manufacturer"
+    "lotRecalled": "recalled by the manufacturer",
+    "unitCost": "Purchase price per unit",
+    "unitCostPlaceholder": "e.g. 0.8333",
+    "costCurrency": "Purchase currency",
+    "unitCostNote": "The purchase price belongs to the lot, so name the lot code above. A later receipt with a price overwrites it — it is the price of the latest delivery of that code. Margin is only shown where the purchase currency matches the currency of the sale.",
+    "stockValue": "Stock at cost: {amount}",
+    "stockValueUnknown": "no purchase price: {qty}",
+    "stockValueNone": "No lot here has a purchase price, so margin is not calculated for these sales.",
+    "lotCost": "purchase {amount}/unit"
   },
   "loyalty": {
     "heading": "Cashback",
@@ -8643,7 +8656,7 @@
       "name_long": "The name is too long.",
       "email_invalid": "That email address does not look right.",
       "self_supplier": "A business cannot be its own supplier — moving goods between your own warehouses is a transfer.",
-      "too_many": "You have reached the limit.",
+      "too_many": "Too many live lots for this product.",
       "portal_company_unknown": "That business is not listed, so it has no portal to receive your order.",
       "supplier_has_orders": "This supplier still has open orders.",
       "supplier_unknown": "Choose a supplier.",
@@ -8694,7 +8707,15 @@
       "no_producer": "This passport has no producer on the platform.",
       "self_producer": "You are the producer of this passport — a business cannot order from itself.",
       "producer_unavailable": "The producer is not listed right now, so there is nobody to receive the order.",
-      "supplier_failed": "Could not add the producer as a supplier. Try again."
+      "supplier_failed": "Could not add the producer as a supplier. Try again.",
+      "cost_invalid": "The purchase price in this order line is not a number we can use.",
+      "cost_currency_required": "The order has no currency for the purchase price.",
+      "cost_currency_invalid": "The order currency is not in the list of purchase currencies.",
+      "code_required": "Enter the lot code.",
+      "code_too_long": "The lot code is too long.",
+      "code_has_link": "Remove the link from the lot code.",
+      "code_taken": "A lot with this code already exists for another product.",
+      "produced_after_expiry": "The production date is later than the expiry date."
     },
     "selfDrivenHint": "This supplier has no portal on Trientes, so you keep the order's statuses yourself: write down the date they gave you and mark the shipment when it leaves.",
     "ruleBelow": "below threshold",
@@ -8780,7 +8801,9 @@
     "proposeNotePlaceholder": "why, if it helps",
     "changesHeadingSelf": "Your proposal on the lines",
     "sideBuyerLabel": "Buyer",
-    "sideSupplierLabel": "Supplier"
+    "sideSupplierLabel": "Supplier",
+    "receiveLot": "Lot code",
+    "receiveLotPlaceholder": "optional"
   },
   "cabinetInterests": {
     "title": "Interests and routes",
@@ -9445,7 +9468,9 @@
       "cashback": "Cashback declared",
       "tax": "Tax",
       "net": "Revenue before tax",
-      "cancelled": "Cancelled receipts"
+      "cancelled": "Cancelled receipts",
+      "cost": "Cost of goods sold",
+      "margin": "Margin"
     },
     "cashbackNote": "Cashback here is what you promised, not money paid out: the platform has no wallet yet.",
     "byTaxRate": "By tax rate",
@@ -9516,7 +9541,10 @@
         "stock:write": "Read balances of all your warehouses and record goods in, goods out and corrections. A key has no point-of-sale scope: it works with the whole company."
       },
       "portalLink": "Full description on the developer portal →"
-    }
+    },
+    "costCoverage": "Cost known for {costed} of {lines} lines",
+    "costMismatch": "purchase currency differs on {lines} lines, so they are left out",
+    "costNone": "No line carries a purchase price, so margin is not calculated. Enter it when you receive stock into a lot."
   },
   "cabinetDashboard": {
     "title": "Daily summary",

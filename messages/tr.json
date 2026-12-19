@@ -7946,7 +7946,12 @@
       "transit_pending": "Bu depoya veya bu depodan hâlâ bir şeyler taşınıyor.",
       "unauth": "Önce oturum açın.",
       "warehouse_not_empty": "Bu depoda hâlâ mallar var. Önce onları çıkarın, yoksa stok sessizce kaybolur.",
-      "warehouse_unknown": "Kendi, arşivlenmemiş depolarınızı seçin."
+      "warehouse_unknown": "Kendi, arşivlenmemiş depolarınızı seçin.",
+      "cost_invalid": "Alış fiyatını birim başına sayı olarak girin",
+      "cost_currency_required": "Alış fiyatının para birimini seçin",
+      "cost_currency_invalid": "Bu para birimi listede yok",
+      "cost_only_receipt": "Yalnızca bir alım fişi alış fiyatını belirtir: bir çıkış, rafta zaten olanı düşer",
+      "cost_needs_lot": "Alış fiyatı bir lota aittir — lot kodunu yazın"
     },
     "lot": "Parti",
     "lotAny": "Parti yok",
@@ -7963,7 +7968,15 @@
     "lotsNote": "Süresi dolmuş stok satılmaz ve mevcut sayılmaz — bir çıkış veya düzeltme ile düşümünü yapın. Gelen stok partisini kodla tanımlar: yeni bir kod yeni bir parti başlatır.",
     "lotPick": "Bir parti seç",
     "lotNeededHint": "Bu ürün partilere göre izlenir — hareketin hangi partiden yapılacağını seçin.",
-    "lotRecalled": "üretici tarafından geri çağrıldı"
+    "lotRecalled": "üretici tarafından geri çağrıldı",
+    "unitCost": "Birim başına alış fiyatı",
+    "unitCostPlaceholder": "örn. 0.8333",
+    "costCurrency": "Alış para birimi",
+    "unitCostNote": "Alış fiyatı lota aittir, bu yüzden yukarıya lot kodunu yazın. Fiyat içeren daha sonraki bir giriş bunu geçersiz kılar — o kodun en son teslimatının fiyatıdır. Marj yalnızca alış para birimi satış para birimiyle eşleştiğinde gösterilir",
+    "stockValue": "Maliyet üzerinden stok: {amount}",
+    "stockValueUnknown": "alış fiyatı yok: {qty}",
+    "stockValueNone": "Buradaki hiçbir lotun alış fiyatı yok, bu yüzden bu satışlar için marj hesaplanmaz",
+    "lotCost": "alış {amount}/birim"
   },
   "loyalty": {
     "heading": "Nakit İade",
@@ -8694,7 +8707,15 @@
       "no_producer": "Bu pasaportun platformda bir üreticisi yok.",
       "self_producer": "Bu pasaportun üreticisi sizsiniz — bir işletme kendisinden sipariş veremez.",
       "producer_unavailable": "Üretici şu anda listelenmiyor, bu yüzden siparişi alacak kimse yok.",
-      "supplier_failed": "Üretici tedarikçi olarak eklenemedi. Tekrar deneyin."
+      "supplier_failed": "Üretici tedarikçi olarak eklenemedi. Tekrar deneyin.",
+      "cost_invalid": "Bu sipariş satırındaki alış fiyatı kullanılabilir bir sayı değil",
+      "cost_currency_required": "Siparişin alış fiyatı için para birimi yok",
+      "cost_currency_invalid": "Sipariş para birimi, alış para birimleri listesinde yok",
+      "code_required": "Lot kodunu girin",
+      "code_too_long": "Lot kodu çok uzun",
+      "code_has_link": "Lot kodundan bağlantıyı kaldırın",
+      "code_taken": "Bu koda sahip bir lot başka bir ürün için zaten mevcut",
+      "produced_after_expiry": "Üretim tarihi son kullanma tarihinden sonra"
     },
     "selfDrivenHint": "Bu tedarikçinin Trientes'te bir portalı yok, bu yüzden sipariş durumlarını kendin takip edersin: verdikleri tarihi not al ve sevkiyat yola çıktığında işaretle.",
     "ruleBelow": "eşik altında",
@@ -8780,7 +8801,9 @@
     "proposeNotePlaceholder": "yardımcı olacaksa neden",
     "changesHeadingSelf": "Satırlardaki teklifiniz",
     "sideBuyerLabel": "Alıcı",
-    "sideSupplierLabel": "Tedarikçi"
+    "sideSupplierLabel": "Tedarikçi",
+    "receiveLot": "Lot kodu",
+    "receiveLotPlaceholder": "opsiyonel"
   },
   "cabinetInterests": {
     "title": "İlgi alanları ve rotalar",
@@ -9445,7 +9468,9 @@
       "cashback": "Beyan edilen cashback",
       "tax": "Vergi",
       "net": "Vergi öncesi gelir",
-      "cancelled": "İptal edilen fişler"
+      "cancelled": "İptal edilen fişler",
+      "cost": "Satılan malın maliyeti",
+      "margin": "Marj"
     },
     "cashbackNote": "Buradaki cashback, ödediğiniz para değil; söz verdiğiniz tutardır: platformun henüz cüzdanı yok.",
     "byTaxRate": "Vergi oranına göre",
@@ -9516,7 +9541,10 @@
         "stock:write": "Tüm depolarınızdaki bakiyeleri okuyun ve mal girişleri, mal çıkışları ve düzeltmeleri kaydedin. Bir anahtarın satış noktası kapsamı yoktur: tüm şirket genelinde çalışır"
       },
       "portalLink": "Geliştirici portalında ayrıntılı açıklama →"
-    }
+    },
+    "costCoverage": "{lines} satırın {costed} satırı için maliyet biliniyor",
+    "costMismatch": "alış para birimi {lines} satırda farklı, bu yüzden bunlar dışarıda bırakıldı",
+    "costNone": "Hiçbir satır alış fiyatı taşımıyor, bu yüzden marj hesaplanmaz. Stoğu bir lota alırken onu girin"
   },
   "cabinetDashboard": {
     "title": "Günlük özet",

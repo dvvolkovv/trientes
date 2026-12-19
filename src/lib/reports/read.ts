@@ -71,6 +71,8 @@ export async function readReportSales(
           cashbackAmount: true,
           taxPercent: true,
           taxAmount: true,
+          unitCost: true,
+          costCurrency: true,
         },
       },
     },
@@ -112,6 +114,8 @@ export async function readReportSales(
         cashbackAmount: Number(l.cashbackAmount),
         taxPercent: l.taxPercent === null ? null : Number(l.taxPercent),
         taxAmount: Number(l.taxAmount),
+        unitCost: l.unitCost === null ? null : Number(l.unitCost),
+        costCurrency: l.costCurrency,
       })),
     })),
   };

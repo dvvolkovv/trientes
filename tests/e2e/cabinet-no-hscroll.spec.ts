@@ -425,6 +425,10 @@ test.beforeAll(async () => {
       productId: product.id,
       code: "ПАРТИЯ-2026-11-ДЛИННЫЙ-КОД",
       expiresAt: new Date(Date.now() + 5 * 86_400_000),
+      // Себестоимость партии (слайс HI): от неё на странице склада появляются строка
+      // «остаток по себестоимости» и приписка у партии — их и надо мерить (находка CC).
+      unitCost: 6.5,
+      costCurrency: "EUR",
     },
   });
   await prisma.stockBalance.create({

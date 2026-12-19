@@ -97,6 +97,7 @@ export function OrderBoard({
   const [reason, setReason] = useState("");
   const [asking, setAsking] = useState<"DECLINE" | "CANCEL" | "CLOSE" | "APPROVAL_DECLINE" | null>(null);
   const [receiveQty, setReceiveQty] = useState<Record<string, string>>({});
+  const [receiveLot, setReceiveLot] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
 
@@ -227,14 +228,35 @@ export function OrderBoard({
                           className={`${field} num w-32`}
                         />
                       </label>
+                      {/* Код партии (слайс HI) — необязателен: кто партий не ведёт,
+                          принимает как прежде. Названный заводит партию и берёт
+                          себестоимость из цены этой строки заказа: она уже введена, и
+                          набирать её второй раз незачем. */}
+                      <label className="block space-y-1">
+                        <span className={label}>{t("receiveLot")}</span>
+                        <input
+                          value={receiveLot[l.id] ?? ""}
+                          onChange={(e) => setReceiveLot({ ...receiveLot, [l.id]: e.target.value })}
+                          placeholder={t("receiveLotPlaceholder")}
+                          className={`${field} w-40`}
+                        />
+                      </label>
                       <button
                         type="button"
                         disabled={pending}
                         onClick={() =>
                           run(async () => {
-                            const r = await receiveOrderLine(order.id, l.id, receiveQty[l.id] || String(left));
+                            const r = await receiveOrderLine(
+                              order.id,
+                              l.id,
+                              receiveQty[l.id] || String(left),
+                              receiveLot[l.id] || null,
+                            );
                             // Принятое число в поле не оставляем: следующий привоз — своё число.
-                            if (r.ok) setReceiveQty({ ...receiveQty, [l.id]: "" });
+                            if (r.ok) {
+                              setReceiveQty({ ...receiveQty, [l.id]: "" });
+                              setReceiveLot({ ...receiveLot, [l.id]: "" });
+                            }
                             return r;
                           })
                         }

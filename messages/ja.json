@@ -7946,7 +7946,12 @@
       "transit_pending": "この倉庫への出入荷でまだ移動中のものがあります。",
       "unauth": "まずサインインしてください。",
       "warehouse_not_empty": "この倉庫にはまだ在庫があります。先に移動してください。そうしないと在庫が黙って消えてしまいます。",
-      "warehouse_unknown": "あなたのアーカイブされていない倉庫を選んでください."
+      "warehouse_unknown": "あなたのアーカイブされていない倉庫を選んでください.",
+      "cost_invalid": "仕入単価を数値で入力してください。",
+      "cost_currency_required": "仕入価格の通貨を選択してください。",
+      "cost_currency_invalid": "その通貨は一覧にありません。",
+      "cost_only_receipt": "仕入価格を指定できるのは入庫伝票だけです: 出庫伝票はすでに棚にある在庫を払い出します。",
+      "cost_needs_lot": "仕入価格はロットに紐づきます — ロットコードを指定してください。"
     },
     "lot": "ロット",
     "lotAny": "ロットなし",
@@ -7963,7 +7968,15 @@
     "lotsNote": "期限切れの在庫は販売されず、在庫としてはカウントされません — 出庫または訂正で減耗処理してください。入荷在庫はコードでバッチを指定します: 新しいコードは新しいバッチを開始します。",
     "lotPick": "ロットを選択",
     "lotNeededHint": "この商品はロットで追跡しています — どのロットの移動かを選択してください",
-    "lotRecalled": "メーカーによりリコール済み"
+    "lotRecalled": "メーカーによりリコール済み",
+    "unitCost": "単位あたりの仕入価格",
+    "unitCostPlaceholder": "例: 0.8333",
+    "costCurrency": "仕入通貨",
+    "unitCostNote": "仕入価格はロットに紐づきます。そのため、上でロットコードを指定してください。後から価格付きで入庫した場合は上書きされ、そのコードの最新の入荷価格になります。利益率は、仕入通貨と販売通貨が一致する場合にのみ表示されます",
+    "stockValue": "原価在庫: {amount}",
+    "stockValueUnknown": "仕入価格なし: {qty}",
+    "stockValueNone": "この場所のいずれのロットにも仕入価格がないため、これらの販売について利益率は計算されません",
+    "lotCost": "仕入 {amount}/単位"
   },
   "loyalty": {
     "heading": "キャッシュバック",
@@ -8694,7 +8707,15 @@
       "no_producer": "このパスポートにはプラットフォーム上の生産者がいません。",
       "self_producer": "あなたはこのパスポートの生産者です—事業者は自社に発注できません。",
       "producer_unavailable": "現在、生産者が掲載されていないため、注文の受け手がいません。",
-      "supplier_failed": "生産者をサプライヤーとして追加できませんでした。もう一度お試しください。"
+      "supplier_failed": "生産者をサプライヤーとして追加できませんでした。もう一度お試しください。",
+      "cost_invalid": "この発注明細の仕入価格が有効な数値ではありません",
+      "cost_currency_required": "発注書に仕入価格の通貨が設定されていません",
+      "cost_currency_invalid": "発注書の通貨が仕入通貨の一覧にありません",
+      "code_required": "ロットコードを入力してください",
+      "code_too_long": "ロットコードが長すぎます",
+      "code_has_link": "ロットコードからリンクを削除してください",
+      "code_taken": "このコードのロットは別の商品ですでに存在します",
+      "produced_after_expiry": "製造日が賞味期限より後になっています"
     },
     "selfDrivenHint": "この仕入先にはTrientes上のポータルがないため、注文のステータスはあなたが自分で管理します：相手から伝えられた日付を書き留め、出荷されたらマークしてください。",
     "ruleBelow": "しきい値未満",
@@ -8780,7 +8801,9 @@
     "proposeNotePlaceholder": "必要なら理由",
     "changesHeadingSelf": "各行に対するあなたの提案",
     "sideBuyerLabel": "バイヤー",
-    "sideSupplierLabel": "サプライヤー"
+    "sideSupplierLabel": "サプライヤー",
+    "receiveLot": "ロットコード",
+    "receiveLotPlaceholder": "任意"
   },
   "cabinetInterests": {
     "title": "関心とルート",
@@ -9445,7 +9468,9 @@
       "cashback": "宣言したキャッシュバック",
       "tax": "税",
       "net": "税引前売上",
-      "cancelled": "キャンセルされたレシート"
+      "cancelled": "キャンセルされたレシート",
+      "cost": "売上原価",
+      "margin": "利益率"
     },
     "cashbackNote": "ここでのキャッシュバックは支払済み金額ではなく、あなたが約束した額を指します。プラットフォームにはまだウォレットがありません。",
     "byTaxRate": "税率別",
@@ -9516,7 +9541,10 @@
         "stock:write": "すべての倉庫の残高を読み取り、入庫、出庫、修正を記録します。キーにPOSスコープはなく、会社全体に作用します。"
       },
       "portalLink": "開発者ポータルで詳しく見る →"
-    }
+    },
+    "costCoverage": "{lines} 行中 {costed} 行で原価が判明しています",
+    "costMismatch": "仕入通貨が {lines} 行で異なるため、これらは除外されています",
+    "costNone": "どの行にも仕入価格がないため、利益率は計算されません。ロットに在庫を入庫する際に仕入価格を入力してください"
   },
   "cabinetDashboard": {
     "title": "日次概要",

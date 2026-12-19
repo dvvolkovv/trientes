@@ -2,6 +2,7 @@ import { apiError, apiJson, authenticateApi } from "@/lib/merchant-api/auth";
 import { API_PAGE_DEFAULT, API_PAGE_MAX } from "@/lib/merchant-api/keys";
 import { readReportSales, reportTimezone } from "@/lib/reports/read";
 import { resolvePeriod } from "@/lib/reports/period";
+import { lineCost, lineMargin } from "@/lib/warehouse/cost";
 import { zonedDayKey } from "@/lib/reports/period";
 
 export const runtime = "nodejs";
@@ -90,6 +91,18 @@ export async function GET(req: Request) {
         cashback_declared: l.cashbackAmount,
         tax_percent: l.taxPercent ?? null,
         tax_amount: l.taxAmount ?? 0,
+        // Себестоимость и маржа (слайс HI): `null` — неизвестна или названа в другой
+        // валюте, и тогда маржу мы не считаем (курса сделки мы не наблюдали).
+        unit_cost: l.unitCost ?? null,
+        cost_currency: l.costCurrency ?? null,
+        cost_amount: lineCost(
+          { qty: l.qty, price: l.price, taxAmount: l.taxAmount, unitCost: l.unitCost ?? null, costCurrency: l.costCurrency ?? null },
+          s.currency,
+        ),
+        margin: lineMargin(
+          { qty: l.qty, price: l.price, taxAmount: l.taxAmount, unitCost: l.unitCost ?? null, costCurrency: l.costCurrency ?? null },
+          s.currency,
+        ),
       })),
     })),
     // Комиссий в ответе нет ни одной: своей комиссии с продажи мы не берём, оплата идёт
@@ -99,6 +112,7 @@ export async function GET(req: Request) {
       cashback: "declared, not credited: the platform has no wallet",
       refunds: "a cancelled receipt is the only kind of refund recorded",
       tax: "rate and regime are stated by the seller; prices include tax and the tax is split out of them",
+      cost: "unit cost is the purchase price of the lot as entered on receipt; margin is net of tax and only where the cost currency matches the receipt",
     },
   });
 }

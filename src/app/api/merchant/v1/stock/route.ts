@@ -95,6 +95,8 @@ type MoveBody = {
   external_id?: unknown;
   lot?: unknown;
   lot_expires_at?: unknown;
+  unit_cost?: unknown;
+  cost_currency?: unknown;
 };
 
 /** Виды, которые принимает API. Транзит — нет, и это решение, а не недоделка. */
@@ -156,6 +158,12 @@ export async function POST(req: Request) {
     lotExpiresAt = new Date(`${lotExpiresRaw}T23:59:59.999Z`);
     if (Number.isNaN(lotExpiresAt.getTime())) return apiError(400, "lot_expires_at_invalid");
   }
+  // Себестоимость партии (слайс HI): учётная система знает закупку, и переписывать её
+  // руками в кабинете означало бы завести второго автора числа. Называет её **приход**;
+  // разбор и отказы — те же, что у формы (`parseUnitCost`).
+  const unitCost =
+    typeof body.unit_cost === "number" || typeof body.unit_cost === "string" ? body.unit_cost : null;
+  const costCurrency = typeof body.cost_currency === "string" ? body.cost_currency : null;
   const external = typeof body.external_id === "string" ? body.external_id.trim() : "";
   if (external.length > EXTERNAL_ID_MAX) return apiError(400, "external_id_too_long");
 
@@ -183,6 +191,8 @@ export async function POST(req: Request) {
       externalId: external || null,
       lotCode: lotCode || null,
       lotExpiresAt,
+      unitCost,
+      costCurrency,
     },
   });
   if (!written.ok) return apiError(422, written.reason);
