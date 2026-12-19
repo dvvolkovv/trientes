@@ -35,8 +35,10 @@ export async function generateMetadata({
     select: { name: true, logoUrl: true, country: true },
   });
   if (!row) return {};
-  const title = `${row.name} — exchange info, volume, trust score`;
-  const description = `${row.name}${row.country ? ` (${row.country})` : ""} on Trientes — trust score, 24h volume, trading pairs and listed coins.`;
+  const tm = await getTranslations({ locale, namespace: "common.meta" });
+  const named = `${row.name}${row.country ? ` (${row.country})` : ""}`;
+  const title = tm("exchangeTitle", { name: row.name });
+  const description = tm("exchangeDescription", { name: named });
   const canonical = `${SITE}/${locale}/exchanges/${id}`;
   return {
     title, description,

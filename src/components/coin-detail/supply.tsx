@@ -12,6 +12,7 @@ export async function SupplyMetrics({
   rates: ExchangeRates | null;
 }) {
   const t = await getTranslations("detail");
+  const tk = await getTranslations("common");
   const r = rates ?? {};
   const fmtSupply = (n: number | null) => {
     if (n === null) return "—";
@@ -35,7 +36,7 @@ export async function SupplyMetrics({
   return (
     <section>
       <div className="num text-[11px] uppercase tracking-[0.3em] text-muted mb-2">
-        Section
+        {tk("kicker.section")}
       </div>
       <h2 className="text-[24px] md:text-[28px] font-bold tracking-[-0.025em] mb-4">
         {t("stats")}

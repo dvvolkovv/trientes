@@ -74,8 +74,14 @@ export async function generateMetadata({
     select: { id: true, symbol: true, name: true, logoUrl: true },
   });
   if (!coin) return {};
-  const title = `${coin.name} (${coin.symbol.toUpperCase()}) price, chart & market data`;
-  const description = `Live ${coin.name} (${coin.symbol.toUpperCase()}) price, market cap, 24h volume, supply, exchanges and on-chain stats on Trientes.`;
+  // Заголовок и описание страницы читает вкладка браузера и поисковик, поэтому они
+  // такие же подписи экрана, как остальные, и живут в файлах перевода (ТЗ аналитика,
+  // раздел «Языки»). До слайса HF они были вписаны по-английски и выходили так на всех
+  // пятнадцати языках.
+  const tm = await getTranslations({ locale, namespace: "common.meta" });
+  const symbol = coin.symbol.toUpperCase();
+  const title = tm("coinTitle", { name: coin.name, symbol });
+  const description = tm("coinDescription", { name: coin.name, symbol });
   const canonical = `${SITE}/${locale}/coin/${slug}`;
 
   const languages: Record<string, string> = {};

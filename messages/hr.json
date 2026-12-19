@@ -53,7 +53,15 @@
     "meta": {
       "title": "Trientes — glavna knjiga digitalnih kovanica",
       "description": "Cijene uživo, burze, fintech direktorij i kripto navigator na terenu na {count} jezicima.",
-      "pageDescription": "Trientes — cijene kripta uživo, burze, fintech imenik i navigator na terenu."
+      "pageDescription": "Trientes — cijene kripta uživo, burze, fintech imenik i navigator na terenu.",
+      "coinTitle": "{name} ({symbol}) cijena, grafikon i tržišni podaci",
+      "coinDescription": "Trenutna {name} ({symbol}) cijena, tržišna kapitalizacija, 24h volumen, ponuda, burze i on-chain statistike na Trientes.",
+      "exchangeTitle": "{name} — informacije o burzi, volumen, ocjena pouzdanosti",
+      "exchangeDescription": "{name} na Trientes — ocjena pouzdanosti, 24h volumen, trgovački parovi i uvrštene kovanice.",
+      "companyTitle": "{name} — posao prilagođen kriptu",
+      "companyDescription": "{name} prihvaća kripto. Verificirani profil na Trientes.",
+      "fintechTitle": "{name} — fintech profil",
+      "fintechDescription": "{name} na Trientes — usluge, podržane valute i dostupne lokacije."
     },
     "products": "Proizvodi",
     "colors": {
@@ -107,6 +115,14 @@
       "ios": "Na iPhoneu: dodirnuti Dijeli u Safariju, zatim „Dodaj na početni zaslon“",
       "busy": "Instaliranje…",
       "done": "Trientes je instaliran — otvoriti ga s početnog zaslona"
+    },
+    "coins": "Kovanice",
+    "footer": {
+      "focus": "Fokus na praćenju vodećih Layer-1 kriptovaluta.",
+      "sibling": "Povezani projekt trientes.com",
+      "account": "Račun",
+      "data": "Podaci",
+      "dataNote": "Cijene putem CoinGecko + Binance WS. Osvježava se svakih 10 min, live tickovi za top 20 putem SSE."
     }
   },
   "home": {

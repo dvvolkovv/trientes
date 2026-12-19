@@ -18,6 +18,7 @@ export async function MarketsTable({
   rates: ExchangeRates | null;
 }) {
   const t = await getTranslations("detail");
+  const tk = await getTranslations("common");
   const top = exchanges;
   if (top.length === 0) return null;
   const locale = await getLocale();
@@ -86,7 +87,7 @@ export async function MarketsTable({
   return (
     <section>
       <div className="num text-[11px] uppercase tracking-[0.3em] text-muted mb-2">
-        Section
+        {tk("kicker.section")}
       </div>
       <h2 className="text-[24px] md:text-[28px] font-bold tracking-[-0.025em] mb-4">
         {t("topExchanges")}

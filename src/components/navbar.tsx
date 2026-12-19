@@ -38,7 +38,7 @@ export async function Navbar() {
               href={`/${locale}`}
               className="block py-3 text-base text-foreground hover:text-accent border-b border-hairline transition-colors"
             >
-              Coins
+              {t("coins")}
             </Link>
             <Link
               href={`/${locale}/exchanges`}
@@ -135,7 +135,7 @@ export async function Navbar() {
 
           <div className="mb-6">
             <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-muted mb-3">
-              Settings
+              {t("settings")}
             </div>
             <div className="flex items-center gap-2">
               <CurrencySwitcher current={currency} />
@@ -211,7 +211,7 @@ export async function Navbar() {
             href={`/${locale}`}
             className="hover:text-foreground transition-colors"
           >
-            Coins
+            {t("coins")}
           </Link>
           <Link
             href={`/${locale}/exchanges`}

@@ -12,6 +12,8 @@ export const SUPPORTED_LOCALES = [
   "hr",
   "sk",
   "ar",
+  "pl",
+  "it",
 ] as const;
 
 export type Locale = (typeof SUPPORTED_LOCALES)[number];
@@ -32,6 +34,8 @@ export const LOCALE_LABELS: Record<Locale, string> = {
   hr: "Hrvatski",
   sk: "Slovenčina",
   ar: "العربية",
+  pl: "Polski",
+  it: "Italiano",
 };
 
 /**
@@ -87,6 +91,8 @@ export const SPEECH_LANG: Record<Locale, string> = {
   hr: "hr-HR",
   sk: "sk-SK",
   ar: "ar-SA",
+  pl: "pl-PL",
+  it: "it-IT",
 };
 
 export function speechLang(locale: string): string {

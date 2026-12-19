@@ -53,7 +53,15 @@
     "meta": {
       "title": "Trientes — dijital paranın defteri",
       "description": "Canlı fiyatlar, borsalar, fintech dizini ve sahada kripto rehberi; {count} dilde.",
-      "pageDescription": "Trientes — canlı kripto fiyatları, borsalar, bir fintech dizini ve yerinde navigasyon."
+      "pageDescription": "Trientes — canlı kripto fiyatları, borsalar, bir fintech dizini ve yerinde navigasyon.",
+      "coinTitle": "{name} ({symbol}) fiyatı, grafik ve piyasa verileri",
+      "coinDescription": "Canlı {name} ({symbol}) fiyatı, piyasa değeri, 24s hacim, arz, borsalar ve zincir üstü istatistikler Trientes'te",
+      "exchangeTitle": "{name} — borsa bilgisi, hacim, güven skoru",
+      "exchangeDescription": "{name} Trientes'te — güven skoru, 24s hacim, işlem çiftleri ve listelenen coinler",
+      "companyTitle": "{name} — kripto dostu işletme",
+      "companyDescription": "{name} kripto kabul ediyor. Trientes'te doğrulanmış profil",
+      "fintechTitle": "{name} — fintech profili",
+      "fintechDescription": "{name} Trientes'te — hizmetler, desteklenen para birimleri ve kullanılabildiği yerler"
     },
     "products": "Ürünler",
     "colors": {
@@ -107,6 +115,14 @@
       "ios": "iPhone'da: Safari'de Paylaş'a dokun, ardından “Ana Ekrana Ekle”yi seç",
       "busy": "Yükleniyor…",
       "done": "Trientes yüklendi — ana ekranından aç"
+    },
+    "coins": "Coinler",
+    "footer": {
+      "focus": "Önde gelen Layer-1 kripto paraları takip etmeye odaklanır",
+      "sibling": "trientes.com'un kardeş projesi",
+      "account": "Hesap",
+      "data": "Veri",
+      "dataNote": "Fiyatlar CoinGecko + Binance WS üzerinden. Her 10 dakikada bir yenilenir, ilk 20 için SSE ile canlı tikler"
     }
   },
   "home": {

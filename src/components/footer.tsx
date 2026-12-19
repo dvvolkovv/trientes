@@ -29,21 +29,24 @@ export async function Footer() {
                 перенос внутри слова, но **минимальную** ширину блока не уменьшает,
                 и адрес `trientes.com` одним словом всё равно распирал колонку. */}
             <p className="text-[14px] leading-[1.6] max-w-[420px] text-muted [overflow-wrap:anywhere]">
-              {t("tagline")} A sibling of{" "}
+              {t("tagline")} {t("footer.focus")}{" "}
+              {/* Ссылка стоит целиком отдельной фразой, а не вставкой внутрь текста:
+                  вставка требует `t.rich` и тега в самой строке перевода, а тег
+                  прогон переводов не охраняет ничем — сломает его, и подвал выйдет
+                  с голым «<link>» на четырнадцати языках. */}
               <Link
                 href="https://trientes.com"
                 className="underline hover:text-foreground transition-colors"
               >
-                trientes.com
+                {t("footer.sibling")}
               </Link>
-              , focused on tracking top Layer-1 cryptocurrencies.
             </p>
           </div>
 
           {/* Markets */}
           <div className="col-span-6 md:col-span-2 min-w-0">
             <div className="text-[10px] uppercase tracking-[0.18em] mb-3 text-muted">
-              Markets
+              {t("markets")}
             </div>
             <ul className="space-y-2 text-[14px] break-words">
               <li>
@@ -51,7 +54,7 @@ export async function Footer() {
                   href={`/${locale}`}
                   className="text-muted hover:text-foreground transition-colors"
                 >
-                  Coins
+                  {t("coins")}
                 </Link>
               </li>
               <li>
@@ -76,7 +79,7 @@ export async function Footer() {
           {/* Account */}
           <div className="col-span-6 md:col-span-2 min-w-0">
             <div className="text-[10px] uppercase tracking-[0.18em] mb-3 text-muted">
-              Account
+              {t("footer.account")}
             </div>
             <ul className="space-y-2 text-[14px] break-words">
               <li>
@@ -129,11 +132,10 @@ export async function Footer() {
           {/* Data */}
           <div className="col-span-12 md:col-span-3">
             <div className="text-[10px] uppercase tracking-[0.18em] mb-3 text-muted">
-              Data
+              {t("footer.data")}
             </div>
             <p className="text-[12px] leading-[1.6] text-muted">
-              Prices via CoinGecko + Binance WS. Refreshed every 10 min, live
-              ticks for top 20 via SSE.
+              {t("footer.dataNote")}
             </p>
           </div>
         </div>

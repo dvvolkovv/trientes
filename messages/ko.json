@@ -53,7 +53,15 @@
     "meta": {
       "title": "Trientes — 디지털 화폐의 원장",
       "description": "실시간 가격, 거래소, 핀테크 디렉터리, 그리고 {count}개 언어로 제공되는 현장형 크립토 내비게이터.",
-      "pageDescription": "Trientes — 실시간 암호화폐 시세, 거래소, 핀테크 디렉터리, 그리고 현장 내비게이터."
+      "pageDescription": "Trientes — 실시간 암호화폐 시세, 거래소, 핀테크 디렉터리, 그리고 현장 내비게이터.",
+      "coinTitle": "{name} ({symbol}) 가격, 차트 및 시세 데이터",
+      "coinDescription": "Trientes에서 {name} ({symbol})의 실시간 가격, 시가총액, 24시간 거래량, 발행량, 거래소 및 온체인 통계를 확인하세요.",
+      "exchangeTitle": "{name} — 거래소 정보, 거래량, 신뢰 점수",
+      "exchangeDescription": "Trientes의 {name} — 신뢰 점수, 24시간 거래량, 거래쌍 및 상장 코인",
+      "companyTitle": "{name} — 암호화폐 친화적 비즈니스",
+      "companyDescription": "{name}는 암호화폐를 받습니다 Verified 프로필 on Trientes",
+      "fintechTitle": "{name} — 핀테크 프로필",
+      "fintechDescription": "Trientes의 {name} — 서비스, 지원 통화 및 사용 가능 지역"
     },
     "products": "제품",
     "colors": {
@@ -107,6 +115,14 @@
       "ios": "iPhone에서: Safari에서 공유를 누른 다음 “홈 화면에 추가”.",
       "busy": "설치 중…",
       "done": "Trientes가 설치되었습니다 — 홈 화면에서 실행하세요."
+    },
+    "coins": "코인",
+    "footer": {
+      "focus": "상위 레이어 1 암호화폐 추적에 집중",
+      "sibling": "trientes.com의 자매 서비스",
+      "account": "계정",
+      "data": "데이터",
+      "dataNote": "가격은 CoinGecko + Binance WS 기준, 10분마다 새로고침, 상위 20개는 SSE로 실시간 반영"
     }
   },
   "home": {

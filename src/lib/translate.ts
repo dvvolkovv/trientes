@@ -23,6 +23,8 @@ const LANG_NAMES: Record<Exclude<Locale, "en">, string> = {
   hr: "Croatian",
   sk: "Slovak",
   ar: "Arabic",
+  pl: "Polish",
+  it: "Italian",
 };
 
 // English (and any locale we don't translate to) returns null → caller serves the source.

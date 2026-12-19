@@ -53,7 +53,15 @@
     "meta": {
       "title": "Trientes — デジタル通貨の台帳",
       "description": "リアルタイム価格、取引所、フィンテックのディレクトリ、現地密着の暗号資産ナビゲーターを{count}言語で。",
-      "pageDescription": "Trientes — 暗号資産のリアルタイム価格、取引所、フィンテックのディレクトリ、現地ナビゲーター。"
+      "pageDescription": "Trientes — 暗号資産のリアルタイム価格、取引所、フィンテックのディレクトリ、現地ナビゲーター。",
+      "coinTitle": "{name}（{symbol}）の価格、チャートとマーケットデータ",
+      "coinDescription": "Trientesで{name}（{symbol}）のリアルタイム価格、時価総額、24時間ボリューム、供給量、取引所、オンチェーン統計を確認。",
+      "exchangeTitle": "{name} — 取引所情報、出来高、信頼スコア",
+      "exchangeDescription": "Trientes上の{name} — 信頼スコア、24時間出来高、取引ペアと上場コイン。",
+      "companyTitle": "{name} — 暗号資産対応ビジネス",
+      "companyDescription": "{name}は暗号資産決済に対応。Trientesで認証済みのプロフィール。",
+      "fintechTitle": "{name} — フィンテックプロフィール",
+      "fintechDescription": "Trientes上の{name} — 提供サービス、対応通貨、利用可能な地域。"
     },
     "products": "製品",
     "colors": {
@@ -107,6 +115,14 @@
       "ios": "iPhone の場合：Safari で共有をタップし、「ホーム画面に追加」を選択",
       "busy": "インストール中…",
       "done": "Trientes をインストールしました — ホーム画面から開いてください"
+    },
+    "coins": "コイン",
+    "footer": {
+      "focus": "主要なレイヤー1暗号通貨のトラッキングに特化",
+      "sibling": "trientes.com の姉妹サイト",
+      "account": "アカウント",
+      "data": "データ",
+      "dataNote": "価格は CoinGecko + Binance WS 経由。10分ごとに更新、上位20銘柄は SSE によるリアルタイムティック"
     }
   },
   "home": {

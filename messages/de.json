@@ -53,7 +53,15 @@
     "meta": {
       "title": "Trientes — das Ledger digitaler Münzen",
       "description": "Live-Preise, Börsen, Fintech-Verzeichnis und ein praxisnaher Krypto-Navigator in {count} Sprachen.",
-      "pageDescription": "Trientes — Live-Kryptopreise, Börsen, ein Fintech-Verzeichnis und ein Navigator vor Ort"
+      "pageDescription": "Trientes — Live-Kryptopreise, Börsen, ein Fintech-Verzeichnis und ein Navigator vor Ort",
+      "coinTitle": "{name} ({symbol}) Kurs, Chart & Marktdaten",
+      "coinDescription": "Live {name} ({symbol}) Kurs, Marktkapitalisierung, 24h-Volumen, Umlaufmenge, Börsen und On-Chain-Daten auf Trientes.",
+      "exchangeTitle": "{name} — Börseninfo, Volumen, Trust Score",
+      "exchangeDescription": "{name} auf Trientes — Trust Score, 24h-Volumen, Handelspaare und gelistete Coins.",
+      "companyTitle": "{name} — kryptofreundliches Unternehmen",
+      "companyDescription": "{name} akzeptiert Krypto. Verifiziertes Profil auf Trientes.",
+      "fintechTitle": "{name} — Fintech-Profil",
+      "fintechDescription": "{name} auf Trientes — Services, unterstützte Währungen und Verfügbarkeit."
     },
     "products": "Produkte",
     "colors": {
@@ -107,6 +115,14 @@
       "ios": "Auf dem iPhone: Tippe in Safari auf Teilen und dann auf „Zum Home-Bildschirm hinzufügen“.",
       "busy": "Installiere…",
       "done": "Trientes ist installiert — öffne es über deinen Startbildschirm."
+    },
+    "coins": "Coins",
+    "footer": {
+      "focus": "Fokussiert auf das Tracking der Top-Layer-1-Kryptowährungen",
+      "sibling": "Ein Schwesterprojekt von trientes.com",
+      "account": "Konto",
+      "data": "Daten",
+      "dataNote": "Preise über CoinGecko + Binance WS. Aktualisiert alle 10 Min., Live-Ticks für die Top 20 über SSE"
     }
   },
   "home": {

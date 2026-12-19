@@ -53,7 +53,15 @@
     "meta": {
       "title": "Trientes — hlavná kniha digitálnych mincí",
       "description": "Živé ceny, burzy, adresár fintechu a terénny krypto navigátor v {count} jazykoch.",
-      "pageDescription": "Trientes — živé ceny kryptomien, burzy, fintech adresár a terénny navigátor"
+      "pageDescription": "Trientes — živé ceny kryptomien, burzy, fintech adresár a terénny navigátor",
+      "coinTitle": "Cena, graf a trhové dáta {name} ({symbol})",
+      "coinDescription": "Aktuálna cena {name} ({symbol}), trhová kapitalizácia, 24h objem, ponuka, burzy a on-chain štatistiky na Trientes",
+      "exchangeTitle": "{name} — informácie o burze, objem, skóre dôvery",
+      "exchangeDescription": "{name} na Trientes — skóre dôvery, 24h objem, obchodné páry a zaradené mince",
+      "companyTitle": "{name} — krypto-friendly firma",
+      "companyDescription": "{name} prijíma krypto. Overený profil na Trientes",
+      "fintechTitle": "{name} — fintech profil",
+      "fintechDescription": "{name} na Trientes — služby, podporované meny a kde je dostupná"
     },
     "products": "Produkty",
     "colors": {
@@ -107,6 +115,14 @@
       "ios": "Na iPhone: klepnite na Zdieľať v Safari, potom „Pridať na plochu“.",
       "busy": "Inštaluje sa…",
       "done": "Trientes je nainštalovaný — otvorte ho z domovskej obrazovky."
+    },
+    "coins": "Mince",
+    "footer": {
+      "focus": "Zamerané na sledovanie popredných Layer‑1 kryptomien",
+      "sibling": "Sesterský projekt trientes.com",
+      "account": "Účet",
+      "data": "Dáta",
+      "dataNote": "Ceny cez CoinGecko + Binance WS. Obnovované každých 10 min, živé ticky pre top 20 cez SSE"
     }
   },
   "home": {
@@ -11070,7 +11086,7 @@
       "contactsNothing": "V ich profile zatiaľ nie je telefón ani email.",
       "askContacts": "Požiadať o kontakty",
       "call": "Zavolať",
-      "mail": "Email",
+      "mail": "E-mail",
       "lessonTitle": "Na tejto lekcii",
       "remind": "Pripomenúť lekciu",
       "remindedToday": "Pripomienka už dnes odišla — ďalšia môže ísť zajtra.",

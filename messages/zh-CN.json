@@ -53,7 +53,15 @@
     "meta": {
       "title": "Trientes — 数字货币的账本",
       "description": "实时价格、交易所、金融科技名录，以及提供{count}种语言的实地加密导航。",
-      "pageDescription": "Trientes — 实时加密货币价格、交易所、金融科技目录以及实地导航器。"
+      "pageDescription": "Trientes — 实时加密货币价格、交易所、金融科技目录以及实地导航器。",
+      "coinTitle": "{name} ({symbol}) 价格、图表和市场数据",
+      "coinDescription": "在 Trientes 实时查看 {name} ({symbol}) 价格、市值、24 小时成交量、供应量、交易所和链上统计数据",
+      "exchangeTitle": "{name} — 交易所信息、成交量与信任评分",
+      "exchangeDescription": "Trientes 上的 {name} — 信任评分、24 小时成交量、交易对和已上线币种",
+      "companyTitle": "{name} — 友好加密业务",
+      "companyDescription": "{name} 接受加密货币支付 已在 Trientes 通过验证的资料",
+      "fintechTitle": "{name} — 金融科技资料",
+      "fintechDescription": "Trientes 上的 {name} — 提供的服务、支持的货币及可用地区"
     },
     "products": "产品",
     "colors": {
@@ -107,6 +115,14 @@
       "ios": "在 iPhone 上：在 Safari 中点按“共享”，然后选择“添加到主屏幕”",
       "busy": "正在安装…",
       "done": "Trientes 已安装 — 请从主屏幕打开"
+    },
+    "coins": "币种",
+    "footer": {
+      "focus": "专注追踪顶级 Layer-1 加密货币",
+      "sibling": "trientes.com 的姊妹站点",
+      "account": "账户",
+      "data": "数据",
+      "dataNote": "价格来自 CoinGecko + Binance WS。每 10 分钟刷新一次，前 20 名通过 SSE 实时更新"
     }
   },
   "home": {

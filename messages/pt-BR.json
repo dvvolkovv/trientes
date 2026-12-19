@@ -53,7 +53,15 @@
     "meta": {
       "title": "Trientes — o livro-razão das moedas digitais",
       "description": "Preços em tempo real, exchanges, diretório de fintechs e um navegador cripto em campo em {count} idiomas.",
-      "pageDescription": "Trientes — preços de cripto ao vivo, exchanges, um diretório de fintechs e um guia em campo."
+      "pageDescription": "Trientes — preços de cripto ao vivo, exchanges, um diretório de fintechs e um guia em campo.",
+      "coinTitle": "Preço, gráfico e dados de mercado de {name} ({symbol})",
+      "coinDescription": "Preço ao vivo de {name} ({symbol}), market cap, volume de 24h, oferta, exchanges e estatísticas on-chain na Trientes.",
+      "exchangeTitle": "{name} — informações da exchange, volume, trust score",
+      "exchangeDescription": "{name} na Trientes — trust score, volume de 24h, pares de trading e moedas listadas.",
+      "companyTitle": "{name} — empresa compatível com cripto",
+      "companyDescription": "{name} aceita cripto. Perfil verificado na Trientes.",
+      "fintechTitle": "{name} — perfil fintech",
+      "fintechDescription": "{name} na Trientes — serviços, moedas suportadas e onde está disponível."
     },
     "products": "Produtos",
     "colors": {
@@ -107,6 +115,14 @@
       "ios": "No iPhone: toque em Compartilhar no Safari e depois em “Adicionar à Tela de Início”",
       "busy": "Instalando…",
       "done": "Trientes está instalado — abra-o pela tela inicial"
+    },
+    "coins": "Moedas",
+    "footer": {
+      "focus": "Focado em rastrear as principais criptomoedas de Layer-1",
+      "sibling": "Um projeto irmão de trientes.com",
+      "account": "Conta",
+      "data": "Dados",
+      "dataNote": "Preços via CoinGecko + Binance WS. Atualizado a cada 10 min, ticks em tempo real para o top 20 via SSE"
     }
   },
   "home": {

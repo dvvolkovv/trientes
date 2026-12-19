@@ -25,8 +25,9 @@ export async function generateMetadata({
     select: { displayName: true, description: true, logoUrl: true, status: true },
   });
   if (!row || row.status !== "APPROVED") return {};
-  const title = `${row.displayName} — fintech profile`;
-  const description = row.description?.slice(0, 200) ?? `${row.displayName} on Trientes — services, supported currencies, and where it's available.`;
+  const tm = await getTranslations({ locale, namespace: "common.meta" });
+  const title = tm("fintechTitle", { name: row.displayName });
+  const description = row.description?.slice(0, 200) ?? tm("fintechDescription", { name: row.displayName });
   const canonical = `${SITE}/${locale}/fintech/${slug}`;
   return {
     title, description,

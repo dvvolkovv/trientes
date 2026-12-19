@@ -53,7 +53,15 @@
     "meta": {
       "title": "Trientes — the ledger of digital coinage",
       "description": "Live prices, exchanges, fintech directory and an on-the-ground crypto navigator in {count} languages.",
-      "pageDescription": "Trientes — live crypto prices, exchanges, a fintech directory and an on-the-ground navigator."
+      "pageDescription": "Trientes — live crypto prices, exchanges, a fintech directory and an on-the-ground navigator.",
+      "coinTitle": "{name} ({symbol}) price, chart & market data",
+      "coinDescription": "Live {name} ({symbol}) price, market cap, 24h volume, supply, exchanges and on-chain stats on Trientes.",
+      "exchangeTitle": "{name} — exchange info, volume, trust score",
+      "exchangeDescription": "{name} on Trientes — trust score, 24h volume, trading pairs and listed coins.",
+      "companyTitle": "{name} — crypto-friendly business",
+      "companyDescription": "{name} accepts crypto. Verified profile on Trientes.",
+      "fintechTitle": "{name} — fintech profile",
+      "fintechDescription": "{name} on Trientes — services, supported currencies, and where it's available."
     },
     "products": "Products",
     "colors": {
@@ -107,6 +115,14 @@
       "ios": "On iPhone: tap Share in Safari, then “Add to Home Screen”.",
       "busy": "Installing…",
       "done": "Trientes is installed — open it from your home screen."
+    },
+    "coins": "Coins",
+    "footer": {
+      "focus": "Focused on tracking top Layer-1 cryptocurrencies.",
+      "sibling": "A sibling of trientes.com",
+      "account": "Account",
+      "data": "Data",
+      "dataNote": "Prices via CoinGecko + Binance WS. Refreshed every 10 min, live ticks for top 20 via SSE."
     }
   },
   "home": {

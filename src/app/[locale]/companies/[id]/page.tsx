@@ -46,10 +46,12 @@ export async function generateMetadata({
   });
   if (!row || row.status !== "APPROVED" || row.suspendedAt) return {};
   const verifiedPrefix = row.kybStatus === "APPROVED" ? "✓ " : "";
-  const title = `${verifiedPrefix}${row.displayName} — crypto-friendly business`;
+  const tm = await getTranslations({ locale, namespace: "common.meta" });
+  const title = `${verifiedPrefix}${tm("companyTitle", { name: row.displayName })}`;
   const location = [row.city, row.country].filter(Boolean).join(", ");
+  // Своё описание предприятия машинно не переводим (решение BB) — запасное наше.
   const description = row.description?.slice(0, 200)
-    ?? `${row.displayName}${location ? ` (${location})` : ""} accepts crypto. Verified profile on Trientes.`;
+    ?? tm("companyDescription", { name: `${row.displayName}${location ? ` (${location})` : ""}` });
   const canonical = `${SITE}/${locale}/companies/${id}`;
   return {
     title, description,

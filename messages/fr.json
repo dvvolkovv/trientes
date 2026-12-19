@@ -53,7 +53,15 @@
     "meta": {
       "title": "Trientes — le registre de la monnaie numérique",
       "description": "Cours en direct, plateformes d'échange, annuaire fintech et un guide crypto de terrain en {count} langues.",
-      "pageDescription": "Trientes — cours crypto en direct, exchanges, annuaire fintech et navigateur de terrain."
+      "pageDescription": "Trientes — cours crypto en direct, exchanges, annuaire fintech et navigateur de terrain.",
+      "coinTitle": "Cours, graphique et données de marché de {name} ({symbol})",
+      "coinDescription": "Cours en direct de {name} ({symbol}), capitalisation, volume 24h, offre, plateformes d’échange et statistiques on-chain sur Trientes",
+      "exchangeTitle": "{name} — informations, volume et score de confiance de la plateforme d’échange",
+      "exchangeDescription": "{name} sur Trientes — score de confiance, volume 24h, paires de trading et coins listés",
+      "companyTitle": "{name} — entreprise compatible crypto",
+      "companyDescription": "{name} accepte les cryptos. Profil vérifié sur Trientes",
+      "fintechTitle": "{name} — profil fintech",
+      "fintechDescription": "{name} sur Trientes — services, devises prises en charge et zones de disponibilité"
     },
     "products": "Produits",
     "colors": {
@@ -107,6 +115,14 @@
       "ios": "Sur iPhone : touchez Partager dans Safari, puis « Add to Home Screen ».",
       "busy": "Installation…",
       "done": "Trientes est installé — ouvrez l'app depuis votre écran d'accueil."
+    },
+    "coins": "Coins",
+    "footer": {
+      "focus": "Concentré sur le suivi des principales cryptomonnaies Layer-1",
+      "sibling": "Un projet frère de trientes.com",
+      "account": "Compte",
+      "data": "Données",
+      "dataNote": "Prix via CoinGecko + Binance WS. Actualisés toutes les 10 min, ticks en direct pour le top 20 via SSE"
     }
   },
   "home": {
