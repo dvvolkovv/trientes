@@ -28,6 +28,14 @@ export type CosmosChain = {
    * адреса отправителя и получателя.
    */
   bech32Prefix: string;
+  /**
+   * Свой срок ответа, когда единственный живой узел сети **медленный**.
+   * Умолчание семьи — 8 с, и оно защищает прогон от зависания; но узел,
+   * который честно отвечает за семь секунд, зависанием не является, а чтение
+   * карточки — это пять-шесть запросов подряд, и каждый упирался бы в срок.
+   * Медленным объявляется одна сеть, а не вся семья (19 декабря 2026 — Secret).
+   */
+  restTimeoutMs?: number;
 };
 
 export const COSMOS_CHAINS: readonly CosmosChain[] = [
@@ -68,7 +76,11 @@ export const COSMOS_CHAINS: readonly CosmosChain[] = [
   {
     key: "juno",
     label: "Juno",
-    defaultRestUrl: "https://juno-rest.publicnode.com",
+    // Переехала 19 декабря 2026: `juno-rest.publicnode.com` отдаёт 500 со своей
+    // жалобой («invalid height: context did not contain latest block height»),
+    // то есть узел сломан у них, а `juno-api.polkachu.com` и lavenderfive —
+    // 502/503. Живой GET на новом адресе: 200 за 0,08 с, chain-id `juno-1`.
+    defaultRestUrl: "https://juno.api.m.stavr.tech",
     chainId: "juno-1",
     denom: "ujuno",
     exponent: 6,
@@ -105,7 +117,9 @@ export const COSMOS_CHAINS: readonly CosmosChain[] = [
   {
     key: "dymension",
     label: "Dymension",
-    defaultRestUrl: "https://dymension-api.polkachu.com",
+    // Переехала 19 декабря 2026: polkachu отвечает 502, publicnode — 404.
+    // Живой GET: 200 за 0,12 с, chain-id `dymension_1100-1`.
+    defaultRestUrl: "https://rest.lavenderfive.com/dymension",
     chainId: "dymension_1100-1",
     denom: "adym",
     exponent: 18,
@@ -233,7 +247,20 @@ export const COSMOS_CHAINS: readonly CosmosChain[] = [
   {
     key: "secret",
     label: "Secret Network",
+    // Узел переменчив: живой замер 19 декабря 2026 дал подряд пять ответов 200
+    // за 3,1 / 7,5 / 7,2 / 7,0 / 6,3 с, а через четверть часа — 503 на всё.
+    // Быстрого среди адресов chain-registry нет ни одного (1rpc — 400,
+    // stakewolle — 525, autostake, secretsaturn, 01node, whispernode, kjnodes,
+    // stavr — не отвечают вовсе; `api-secret.cosmos-spaces.cloud` — страница
+    // домена на продажу, а не узел). Свой срок лечит медленные ответы, которые
+    // и давали `rpc_unreachable` при восьмисекундном умолчании семьи; полосу
+    // 503 он не лечит и лечить не должен — это отказ чужой стороны, прежние
+    // числа карточки при нём остаются. Карточку из посева не снимаем: сеть
+    // читалась без ошибок ещё 18 декабря, и дневной отказ узла — не смерть
+    // сети (разбор у Stride в уборке AU был о другом: там узел отдавал **чужую**
+    // сеть).
     defaultRestUrl: "https://rest.lavenderfive.com/secretnetwork",
+    restTimeoutMs: 20_000,
     chainId: "secret-4",
     denom: "uscrt",
     exponent: 6,

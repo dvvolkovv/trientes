@@ -1,6 +1,23 @@
-// Традиционные рынки — двумя открытыми источниками без ключа, по одному на
-// то, что он действительно отдаёт. Данные задержанные/индикативные, не
-// биржевой поток.
+// Традиционные рынки — открытыми источниками без ключа. Данные
+// задержанные/индикативные, не биржевой поток.
+//
+// Главное решение модуля с 19 декабря 2026: **у инструмента не один источник, а
+// список**, и обход пробует их по порядку в одном проходе. За два месяца табло
+// переезжало четырежды (Stooq → CNBC → Yahoo → FRED и api.nasdaq.com), и каждый
+// раз правка была одна и та же — «сменить адрес у инструмента», а между правкой
+// и бедой карточка стояла ветхой сутками. Запас снимает эту цену: пока отвечает
+// хоть один источник, карточка наполняется, а кто именно её отдал, видно и на
+// табло, и в ночном отчёте.
+//
+// Что случилось 19 декабря: **FRED закрылся** — `fredgraph.csv` отвечает нашему
+// адресу **403** (Akamai) на любой подписи клиента, кроме браузерной, а с
+// браузерной по-прежнему подвешивает запрос. На нём висели пять карточек из
+// девяти (DJI, IXIC, GSPC, WTI, NGAS), и самая ветхая простояла 4,5 часа к
+// утреннему отчёту. В тот же час живой замер показал, что **Yahoo снова отвечает
+// нашему адресу**: 200 за 0,1 с по всем пяти инструментам, пятнадцать запросов
+// подряд без единого 429 (в ноябре он отвечал 429 на всё — отсюда и переезд на
+// FRED). Поэтому Yahoo снова первый, а FRED остался запасным: он официален и,
+// если снимет отказ, будет честным вторым номером.
 //
 // Почему не один источник, как было до 21 ноября 2026. Всё табло читалось у
 // открытой службы графиков Yahoo, и живой замер показал её бюджет для нашего
@@ -42,13 +59,20 @@
 // за день считается по двум последним точкам ряда — ровно как у двух соседних
 // индексов. Единообразие здесь дороже двух полей, которых на табло и не видно.
 //
-// Почему Yahoo больше нет ни у одного инструмента. 21 ноября 2026 он отвечал
-// нашему адресу 429 **на всё** — на график одного символа, на многосимвольные
-// виды, на оба входа (query1, query2), с cookie `A3` от fc.yahoo.com и без
-// неё. Это не бюджет окна, а отказ адресу: его три карточки простояли ветхими
-// 18 часов, и ночной отчёт жаловался на них каждую ночь. Карточка, которую
-// нечем наполнить, с табло снимается (то же правило, что у посева карточек
-// монет), а не живёт вечно ветхой.
+// Про Yahoo и его бюджет. 21 ноября 2026 он отвечал нашему адресу 429 **на
+// всё** — на график одного символа, на многосимвольные виды, на оба входа
+// (query1, query2), с cookie `A3` от fc.yahoo.com и без неё; три его карточки
+// простояли ветхими 18 часов. 19 декабря тот же адрес отвечает мгновенно и
+// бюджета не показывает вовсе. Служба переменчива, и ровно поэтому она теперь
+// **первый из двух**, а не единственный: пауза между запросами к ней оставлена
+// прежней (1,2 с), счёт отказов по частоте у неё свой, а при трёх подряд обход
+// переходит на её запас, вместо того чтобы бросить инструмент до следующего часа.
+//
+// Энергия и металлы у Yahoo — ближний контракт (`CL=F`, `NG=F`, `GC=F`…), а у
+// FRED и gold-api — спот. Карточки табло зовутся «нефть», «золото», то есть
+// сырьё, и спот им отвечает честнее — но фьючерс ближнего месяца честнее пустой
+// карточки, а чьё это число, подписано источником (живая сверка 19 декабря:
+// золото 3677,9 фьючерсом против 3657,75 спотом — 0,6 %).
 //
 // Поэтому **карточки фьючерса на S&P больше нет**: это контракт CME, его цену
 // без ключа не отдаёт никто (ни FRED, ни Nasdaq, ни CBOE — у последнего
@@ -69,8 +93,15 @@
 export type MarketGroup = "index" | "energy" | "metal";
 export type MarketUnit = "usd" | "pts";
 
-/** Кто отдаёт карточку. Один инструмент — один источник, второго автора нет. */
-export type MarketSource = "fred" | "metal";
+/** Кто отдаёт карточку. У карточки он один: два числа об одной цене — спор. */
+export type MarketSource = "yahoo" | "fred" | "metal";
+
+/**
+ * Источник и то, как он зовёт этот инструмент: «^DJI» у Yahoo, «DJIA» у FRED,
+ * «XAU» у металлов. Имя принадлежит паре «инструмент × источник», поэтому оно
+ * лежит рядом с источником, а не отдельным полем инструмента.
+ */
+export type MarketFeed = { source: MarketSource; sourceSymbol: string };
 
 export type MarketInstrument = {
   /**
@@ -83,12 +114,19 @@ export type MarketInstrument = {
   name: string; // display name (proper nouns) or i18n key handled at render
   group: MarketGroup;
   unit: MarketUnit;
-  source: MarketSource;
-  /** Как инструмент называет его источник: «DJIA» у FRED, «XAU» у металлов. */
-  sourceSymbol: string;
+  /**
+   * Источники по порядку попытки: первый — основной, остальные — запас. Обход
+   * переходит к следующему **в том же проходе**, иначе отказавший источник
+   * оставлял бы карточку ветхой до следующего часа.
+   */
+  feeds: readonly MarketFeed[];
 };
 
-export type MarketQuote = MarketInstrument & {
+export type MarketQuote = Omit<MarketInstrument, "feeds"> & {
+  /** Кто ответил. На табло и в отчёте видно именно его. */
+  source: MarketSource;
+  /** Как ответивший зовёт инструмент. */
+  sourceSymbol: string;
   date: string | null;
   time: string | null;
   open: number | null;
@@ -108,36 +146,58 @@ export type MarketQuote = MarketInstrument & {
 };
 
 export const MARKET_INSTRUMENTS: MarketInstrument[] = [
-  { symbol: "DJI", name: "Dow Jones", group: "index", unit: "pts", source: "fred", sourceSymbol: "DJIA" },
-  { symbol: "IXIC", name: "Nasdaq Composite", group: "index", unit: "pts", source: "fred", sourceSymbol: "NASDAQCOM" },
-  { symbol: "GSPC", name: "S&P 500", group: "index", unit: "pts", source: "fred", sourceSymbol: "SP500" },
-  { symbol: "WTI", name: "crude", group: "energy", unit: "usd", source: "fred", sourceSymbol: "DCOILWTICO" },
-  { symbol: "NGAS", name: "natgas", group: "energy", unit: "usd", source: "fred", sourceSymbol: "DHHNGSP" },
-  { symbol: "XAU", name: "gold", group: "metal", unit: "usd", source: "metal", sourceSymbol: "XAU" },
-  { symbol: "XAG", name: "silver", group: "metal", unit: "usd", source: "metal", sourceSymbol: "XAG" },
-  { symbol: "XPT", name: "platinum", group: "metal", unit: "usd", source: "metal", sourceSymbol: "XPT" },
-  { symbol: "XPD", name: "palladium", group: "metal", unit: "usd", source: "metal", sourceSymbol: "XPD" },
+  { symbol: "DJI", name: "Dow Jones", group: "index", unit: "pts", feeds: [{ source: "yahoo", sourceSymbol: "^DJI" }, { source: "fred", sourceSymbol: "DJIA" }] },
+  { symbol: "IXIC", name: "Nasdaq Composite", group: "index", unit: "pts", feeds: [{ source: "yahoo", sourceSymbol: "^IXIC" }, { source: "fred", sourceSymbol: "NASDAQCOM" }] },
+  { symbol: "GSPC", name: "S&P 500", group: "index", unit: "pts", feeds: [{ source: "yahoo", sourceSymbol: "^GSPC" }, { source: "fred", sourceSymbol: "SP500" }] },
+  { symbol: "WTI", name: "crude", group: "energy", unit: "usd", feeds: [{ source: "yahoo", sourceSymbol: "CL=F" }, { source: "fred", sourceSymbol: "DCOILWTICO" }] },
+  { symbol: "NGAS", name: "natgas", group: "energy", unit: "usd", feeds: [{ source: "yahoo", sourceSymbol: "NG=F" }, { source: "fred", sourceSymbol: "DHHNGSP" }] },
+  // У металлов первый — спот (карточка зовётся «золото», а не «контракт»), а
+  // фьючерс Yahoo стоит запасом: он даёт ещё и ход за день, которого у спота нет.
+  { symbol: "XAU", name: "gold", group: "metal", unit: "usd", feeds: [{ source: "metal", sourceSymbol: "XAU" }, { source: "yahoo", sourceSymbol: "GC=F" }] },
+  { symbol: "XAG", name: "silver", group: "metal", unit: "usd", feeds: [{ source: "metal", sourceSymbol: "XAG" }, { source: "yahoo", sourceSymbol: "SI=F" }] },
+  { symbol: "XPT", name: "platinum", group: "metal", unit: "usd", feeds: [{ source: "metal", sourceSymbol: "XPT" }, { source: "yahoo", sourceSymbol: "PL=F" }] },
+  { symbol: "XPD", name: "palladium", group: "metal", unit: "usd", feeds: [{ source: "metal", sourceSymbol: "XPD" }, { source: "yahoo", sourceSymbol: "PA=F" }] },
 ];
 
 const BY_SYMBOL = new Map(MARKET_INSTRUMENTS.map((i) => [i.symbol, i]));
 
+/** Запись источника у инструмента. Источник каждого вида у него не больше одного. */
+export function feedOf(inst: MarketInstrument, source: MarketSource): MarketFeed | null {
+  return inst.feeds.find((f) => f.source === source) ?? null;
+}
+
+/** Общая часть карточки: кто инструмент и кто ответил. */
+function quoteBase(inst: MarketInstrument, feed: MarketFeed) {
+  return {
+    symbol: inst.symbol,
+    name: inst.name,
+    group: inst.group,
+    unit: inst.unit,
+    source: feed.source,
+    sourceSymbol: feed.sourceSymbol,
+  };
+}
+
 /**
- * Годна ли карточка прежнего снимка: знаем ли ключ **и** тот ли у неё
- * источник, которым инструмент читается сейчас.
+ * Годна ли карточка прежнего снимка: знаем ли ключ **и** читаем ли мы ещё тем
+ * источником, которым она снята.
  *
  * Источник проверяется затем, что инструмент переезжает (Nasdaq Composite —
  * 18 декабря 2026 с api.nasdaq.com на FRED), а слияние снимка переносит
  * прежние карточки, а не только обновляет их. Перенеси такую — и на табло
  * висит число, снятое у службы, которой у нас больше нет, под её же подписью,
  * а ночной отчёт жалуется на возраст несуществующего источника. Карточка
- * исчезает до первого удачного чтения нового источника (ближайший прогон,
+ * исчезает до первого удачного чтения живого источника (ближайший прогон,
  * он ходит трижды в час) — это честнее, чем чужая подпись под нашим числом.
+ *
+ * С 19 декабря источников у инструмента несколько, и карточка годна от любого
+ * из них: запас на то и запас, что его числом табло живёт, пока основной молчит.
  */
 export function isCurrentQuote(quote: { symbol?: unknown; source?: unknown }): boolean {
   if (typeof quote?.symbol !== "string") return false;
   const inst = BY_SYMBOL.get(quote.symbol);
   if (!inst) return false;
-  return quote.source === inst.source;
+  return typeof quote.source === "string" && inst.feeds.some((f) => f.source === quote.source);
 }
 
 function num(raw: unknown): number | null {
@@ -171,12 +231,13 @@ function movePct(last: number, prevClose: number | null): number | null {
  */
 export function parseFredCsv(symbol: string, body: string): MarketQuote | null {
   const inst = BY_SYMBOL.get(symbol);
-  if (!inst || inst.source !== "fred") return null;
+  const feed = inst ? feedOf(inst, "fred") : null;
+  if (!inst || !feed) return null;
 
   const lines = body.split("\n").map((l) => l.trim()).filter(Boolean);
   if (lines.length < 2) return null;
   const header = lines[0].split(",").map((c) => c.trim());
-  if (header.length < 2 || header[1].toUpperCase() !== inst.sourceSymbol.toUpperCase()) return null;
+  if (header.length < 2 || header[1].toUpperCase() !== feed.sourceSymbol.toUpperCase()) return null;
 
   const points: Array<{ date: string; value: number }> = [];
   for (const line of lines.slice(1)) {
@@ -191,7 +252,7 @@ export function parseFredCsv(symbol: string, body: string): MarketQuote | null {
   const prev = points.length > 1 ? points[points.length - 2] : null;
 
   return {
-    ...inst,
+    ...quoteBase(inst, feed),
     date: last.date,
     time: null,
     open: null,
@@ -199,6 +260,72 @@ export function parseFredCsv(symbol: string, body: string): MarketQuote | null {
     low: null,
     last: last.value,
     changePct: movePct(last.value, prev?.value ?? null),
+  };
+}
+
+type YahooMeta = {
+  symbol?: unknown;
+  regularMarketTime?: unknown;
+  regularMarketPrice?: unknown;
+  regularMarketChangePercent?: unknown;
+  regularMarketDayHigh?: unknown;
+  regularMarketDayLow?: unknown;
+  chartPreviousClose?: unknown;
+};
+
+function stamp(seconds: unknown): { date: string | null; time: string | null } {
+  if (typeof seconds !== "number" || !Number.isFinite(seconds)) {
+    return { date: null, time: null };
+  }
+  const iso = new Date(seconds * 1000).toISOString();
+  return { date: iso.slice(0, 10), time: iso.slice(11, 19) };
+}
+
+/**
+ * Ответ открытой службы графиков Yahoo (`/v8/finance/chart/<символ>`) →
+ * карточка. Отсюда приходит внутридневная цена, ход за день, размах и открытие
+ * — то, чего дневной ряд FRED не содержит вовсе.
+ *
+ * Служба обязана подтвердить, о каком символе отвечает: иначе опечатка в
+ * реестре тихо повесила бы на карточку чужой инструмент (тот же охранник, что
+ * заголовок ряда у FRED и поле `symbol` у металлов).
+ */
+export function parseYahooChart(symbol: string, body: string): MarketQuote | null {
+  const inst = BY_SYMBOL.get(symbol);
+  const feed = inst ? feedOf(inst, "yahoo") : null;
+  if (!inst || !feed) return null;
+
+  let raw: unknown;
+  try {
+    raw = JSON.parse(body);
+  } catch {
+    return null;
+  }
+  const chart = (raw as { chart?: { result?: unknown; error?: unknown } })?.chart;
+  if (!chart || chart.error) return null;
+  const result = Array.isArray(chart.result) ? chart.result[0] : null;
+  if (!result) return null;
+
+  const meta = (result as { meta?: YahooMeta })?.meta;
+  if (!meta) return null;
+  if (typeof meta.symbol === "string" && meta.symbol !== feed.sourceSymbol) return null;
+
+  const last = num(meta.regularMarketPrice);
+  if (last === null || last <= 0) return null;
+
+  // Открытие сессии лежит не в `meta`, а в свече дневного ряда.
+  const candle = (result as { indicators?: { quote?: Array<{ open?: unknown }> } })?.indicators
+    ?.quote?.[0];
+  const open = num(Array.isArray(candle?.open) ? candle?.open[0] : candle?.open);
+
+  return {
+    ...quoteBase(inst, feed),
+    ...stamp(meta.regularMarketTime),
+    open,
+    high: num(meta.regularMarketDayHigh),
+    low: num(meta.regularMarketDayLow),
+    last,
+    changePct: num(meta.regularMarketChangePercent) ?? movePct(last, num(meta.chartPreviousClose)),
   };
 }
 
@@ -214,7 +341,8 @@ export function parseFredCsv(symbol: string, body: string): MarketQuote | null {
  */
 export function parseMetalPrice(symbol: string, body: string): MarketQuote | null {
   const inst = BY_SYMBOL.get(symbol);
-  if (!inst || inst.source !== "metal") return null;
+  const feed = inst ? feedOf(inst, "metal") : null;
+  if (!inst || !feed) return null;
 
   let raw: unknown;
   try {
@@ -223,7 +351,7 @@ export function parseMetalPrice(symbol: string, body: string): MarketQuote | nul
     return null;
   }
   const d = raw as { symbol?: unknown; price?: unknown; currency?: unknown; updatedAt?: unknown };
-  if (typeof d.symbol !== "string" || d.symbol.toUpperCase() !== inst.sourceSymbol) return null;
+  if (typeof d.symbol !== "string" || d.symbol.toUpperCase() !== feed.sourceSymbol) return null;
   if (typeof d.currency === "string" && d.currency.toUpperCase() !== "USD") return null;
   const last = num(d.price);
   if (last === null || last <= 0) return null;
@@ -232,7 +360,7 @@ export function parseMetalPrice(symbol: string, body: string): MarketQuote | nul
   const iso = Number.isFinite(at) ? new Date(at).toISOString() : null;
 
   return {
-    ...inst,
+    ...quoteBase(inst, feed),
     date: iso ? iso.slice(0, 10) : null,
     time: iso ? iso.slice(11, 19) : null,
     open: null,
@@ -243,37 +371,48 @@ export function parseMetalPrice(symbol: string, body: string): MarketQuote | nul
   };
 }
 
-/** Адреса источников. Ключ сети переопределять незачем: все четыре открытые. */
-const SOURCE_URL: Record<MarketSource, (inst: MarketInstrument) => string> = {
-  fred: (i) => `https://fred.stlouisfed.org/graph/fredgraph.csv?id=${encodeURIComponent(i.sourceSymbol)}`,
-  metal: (i) => `https://api.gold-api.com/price/${encodeURIComponent(i.sourceSymbol)}`,
+/** Адреса источников. Ключ сети переопределять незачем: все три открытые. */
+const SOURCE_URL: Record<MarketSource, (feed: MarketFeed) => string> = {
+  yahoo: (f) =>
+    `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(f.sourceSymbol)}?range=5d&interval=1d`,
+  fred: (f) => `https://fred.stlouisfed.org/graph/fredgraph.csv?id=${encodeURIComponent(f.sourceSymbol)}`,
+  metal: (f) => `https://api.gold-api.com/price/${encodeURIComponent(f.sourceSymbol)}`,
 };
 
 const SOURCE_PARSE: Record<MarketSource, (symbol: string, body: string) => MarketQuote | null> = {
+  yahoo: parseYahooChart,
   fred: parseFredCsv,
   metal: parseMetalPrice,
 };
 
 /**
- * FRED браузерному UA не отвечает **вовсе**: его защита (Akamai)
- * запрос с таким UA не отклоняет, а подвешивает — живой замер 21 ноября дал
- * обрыв по сроку на любом варианте с подписью Chrome и ответ за 20–100 мс с
- * любым другим, включая наш собственный. Поэтому подпись у каждого источника
- * своя, и официальной службе мы называем себя честно, а не прикидываемся
- * браузером с чужого адреса.
+ * Подпись клиента — своя, честная, у **всех** источников, и это живой замер, а
+ * не вежливость. 19 декабря 2026, по восемь запросов на вариант с паузой 1,2 с:
+ * Yahoo отвечает нашей подписи 8 из 8 и короткой `Mozilla/5.0` 8 из 8, а
+ * **длинной подписи Chrome — 0 из 8** (429 на каждый) и голому клиенту без
+ * подписи тоже 0 из 8. То есть прикидываться браузером не только незачем — это
+ * ровно то, за что он нас резал, и прежний «бюджет около котировки в полминуты»
+ * (замер 18 ноября) мог быть этим же.
+ *
+ * FRED, наоборот, браузерной подписи не отвечает **вовсе**: его защита (Akamai)
+ * такой запрос не отклоняет, а подвешивает — замер 21 ноября дал обрыв по сроку
+ * на любом варианте с Chrome и ответ за 20–100 мс с любым другим. С 19 декабря
+ * он отвечает 403 и нашей подписи; подпись оставлена прежней — честной.
  */
 const SELF_UA = "trientes.org/1.0 (+https://trientes.org)";
 
 const SOURCE_HEADERS: Record<MarketSource, Record<string, string>> = {
+  yahoo: { accept: "application/json", "user-agent": SELF_UA },
   fred: { accept: "text/csv", "user-agent": SELF_UA },
   metal: { accept: "application/json", "user-agent": SELF_UA },
 };
 /**
- * Пауза перед следующим запросом к **тому же** источнику. Живой прогон отказов
- * по частоте не дал ни у одного из трёх, и держать их за хвост незачем, —
- * но ноль означал бы обход всех девяти карточек одним залпом.
+ * Пауза перед следующим запросом к **тому же** источнику. У Yahoo она 1,2 с с
+ * ноября: его бюджет переменчив, и залп из девяти запросов он когда-то резал
+ * после четвёртого. У остальных пауза техническая — ноль означал бы обход всех
+ * девяти карточек одним залпом.
  */
-const SOURCE_GAP_MS: Record<MarketSource, number> = { fred: 300, metal: 300 };
+const SOURCE_GAP_MS: Record<MarketSource, number> = { yahoo: 1200, fred: 300, metal: 300 };
 /** Столько отказов по частоте подряд означает «бюджет окна этого источника исчерпан». */
 const THROTTLE_GIVE_UP = 3;
 
@@ -301,19 +440,20 @@ type OneAnswer = { quote: MarketQuote } | { throttled: true } | { failed: true }
 
 async function fetchOne(
   inst: MarketInstrument,
+  feed: MarketFeed,
   timeoutMs: number,
   fetchImpl: MarketFetchLike,
 ): Promise<OneAnswer> {
   try {
     return await withTimeout(timeoutMs, async (signal) => {
-      const res = await fetchImpl(SOURCE_URL[inst.source](inst), {
-        headers: SOURCE_HEADERS[inst.source],
+      const res = await fetchImpl(SOURCE_URL[feed.source](feed), {
+        headers: SOURCE_HEADERS[feed.source],
         cache: "no-store",
         signal,
       });
       if (res.status === 429) return { throttled: true };
       if (!res.ok) return { failed: true };
-      const q = SOURCE_PARSE[inst.source](inst.symbol, await res.text());
+      const q = SOURCE_PARSE[feed.source](inst.symbol, await res.text());
       return q ? { quote: q } : { failed: true };
     });
   } catch {
@@ -394,6 +534,12 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
  * (три подряд). До 21 ноября счёт был один на всё табло, потому что и источник
  * был один; теперь три отказа Yahoo не должны лишать табло металлов, за
  * которыми стоит совсем другая служба со своим бюджетом.
+ *
+ * Источники одного инструмента пробуются **по порядку и в одном проходе**:
+ * отказал основной — тут же спрашиваем запасной, вместо того чтобы оставить
+ * карточку ветхой до следующего часа. Спрос записывается один на инструмент:
+ * очередь обхода меряет, когда мы спрашивали **про инструмент**, а не сколько
+ * раз стучались в его источники.
  */
 export async function fetchMarkets(
   order: MarketInstrument[] = MARKET_INSTRUMENTS,
@@ -406,25 +552,34 @@ export async function fetchMarkets(
   const lastAt = new Map<MarketSource, number>();
 
   for (const inst of order) {
-    if ((throttled.get(inst.source) ?? 0) >= THROTTLE_GIVE_UP) continue;
+    let tried = false;
 
-    const gap = gapMs ?? SOURCE_GAP_MS[inst.source];
-    const since = lastAt.get(inst.source);
-    if (gap > 0 && since !== undefined) {
-      const wait = gap - (Date.now() - since);
-      if (wait > 0) await sleep(wait);
+    for (const feed of inst.feeds) {
+      if ((throttled.get(feed.source) ?? 0) >= THROTTLE_GIVE_UP) continue;
+
+      const gap = gapMs ?? SOURCE_GAP_MS[feed.source];
+      const since = lastAt.get(feed.source);
+      if (gap > 0 && since !== undefined) {
+        const wait = gap - (Date.now() - since);
+        if (wait > 0) await sleep(wait);
+      }
+
+      const a = await fetchOne(inst, feed, timeoutMs, fetchImpl);
+      lastAt.set(feed.source, Date.now());
+      tried = true;
+
+      if ("quote" in a) {
+        quotes.push(a.quote);
+        throttled.set(feed.source, 0);
+        break;
+      }
+      if ("throttled" in a) throttled.set(feed.source, (throttled.get(feed.source) ?? 0) + 1);
     }
 
-    const a = await fetchOne(inst, timeoutMs, fetchImpl);
-    lastAt.set(inst.source, Date.now());
-    asked.push(inst.symbol);
-
-    if ("quote" in a) {
-      quotes.push(a.quote);
-      throttled.set(inst.source, 0);
-      continue;
-    }
-    if ("throttled" in a) throttled.set(inst.source, (throttled.get(inst.source) ?? 0) + 1);
+    // Спросили — значит очередь двигается, даже если все источники отказали.
+    // Не спросили вовсе (все источники инструмента исчерпали бюджет) — спроса
+    // нет, и в следующем проходе он снова первый.
+    if (tried) asked.push(inst.symbol);
   }
   return { quotes, asked };
 }

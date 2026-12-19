@@ -236,7 +236,12 @@ async function readCosmosChainFacts(args: {
   const url = cosmosRestUrlFor(chain);
   // Оба ридера принимают инъектируемый fetch, но типы у них разные: у Substrate
   // это POST с телом, у Cosmos — GET. Поддельный fetch в тестах один и тот же.
-  const opts = { fetchImpl: args.fetchImpl as unknown as HttpFetch, timeoutMs: args.timeoutMs };
+  // Срок: названный вызывающим старше (тесты задают свой), иначе — срок сети,
+  // если она объявлена медленной, иначе умолчание семьи.
+  const opts = {
+    fetchImpl: args.fetchImpl as unknown as HttpFetch,
+    timeoutMs: args.timeoutMs ?? chain.restTimeoutMs,
+  };
   const sample = args.sample ?? BLOCK_SAMPLE;
 
   try {

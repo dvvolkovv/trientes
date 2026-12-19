@@ -34,6 +34,17 @@ describe("реестр как целое", () => {
     }
   });
 
+  it("свой срок ответа — только там, где он длиннее умолчания семьи", () => {
+    // Умолчание — 8 с (`cosmos-rest.ts`), и поле заведено ради узла, который
+    // честно отвечает дольше. Срок короче умолчания не настройка, а опечатка:
+    // он сделал бы медленную сеть ещё и нечитаемой.
+    for (const c of COSMOS_CHAINS) {
+      if (c.restTimeoutMs === undefined) continue;
+      expect(c.restTimeoutMs).toBeGreaterThan(8_000);
+      expect(c.restTimeoutMs).toBeLessThanOrEqual(30_000);
+    }
+  });
+
   it("ключи уникальны и не пересекаются с Substrate", () => {
     expect(new Set(COSMOS_CHAIN_KEYS).size).toBe(COSMOS_CHAIN_KEYS.length);
     // Иначе `nativeChain` карточки перестал бы однозначно указывать на семью.

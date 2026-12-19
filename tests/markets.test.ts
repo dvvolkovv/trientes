@@ -1,23 +1,22 @@
 import { describe, expect, it } from "vitest";
 import {
+  feedOf,
   fetchMarkets,
   isCurrentQuote,
   marketFetchOrder,
   parseFredCsv,
   parseMetalPrice,
+  parseYahooChart,
   stalestQuote,
   stalestQuoteAt,
   MARKET_INSTRUMENTS,
 } from "@/lib/markets";
 
 /**
- * Табло читается двумя открытыми источниками: по одному на то, что он
- * действительно отдаёт. Один источник на всё (Yahoo до 21 ноября 2026) означал
- * узкое место: его бюджет для нашего адреса — около одной котировки в
- * полминуты, а 21 ноября он отвечал нашему адресу 429 **на всё**, и его три
- * карточки простояли ветхими восемнадцать часов. Карточку, которую нечем
- * наполнить, с табло снимают: фьючерса на S&P больше нет, нефть и газ читаются
- * спотовыми рядами FRED.
+ * Табло читается открытыми источниками, и у инструмента их **несколько**:
+ * первый основной, остальные запас. За два месяца табло переезжало четырежды
+ * (Stooq → CNBC → Yahoo → FRED и api.nasdaq.com), и каждый раз между смертью
+ * источника и правкой карточка стояла ветхой сутками. Запас снимает эту цену.
  *
  * Разбор ответа каждой службы — чистая функция и проверяется тестом, а не
  * живым запросом: именно здесь источник данных и ломается.
@@ -73,6 +72,61 @@ describe("parseFredCsv", () => {
 
   it("ряд FRED на ключ чужого источника не кладётся", () => {
     expect(parseFredCsv("XAU", csv)).toBeNull();
+  });
+});
+
+// ——— Yahoo: внутридневная цена, ход дня и размах ———
+
+describe("parseYahooChart", () => {
+  // Живой ответ 19 декабря 2026 (сокращён до читаемых полей).
+  const chart = (meta: Record<string, unknown>, open?: number) =>
+    JSON.stringify({
+      chart: { result: [{ meta, ...(open === undefined ? {} : { indicators: { quote: [{ open: [open] }] } }) }] },
+    });
+  const dji = {
+    symbol: "^DJI",
+    regularMarketTime: 1797630041,
+    regularMarketPrice: 49574.63,
+    regularMarketChangePercent: 1.227,
+    regularMarketDayHigh: 49850.11,
+    regularMarketDayLow: 49019.63,
+    chartPreviousClose: 48993.88,
+  };
+
+  it("берёт цену, ход дня, размах и штамп рынка", () => {
+    const q = parseYahooChart("DJI", chart(dji, 49100.5));
+    expect(q?.source).toBe("yahoo");
+    expect(q?.sourceSymbol).toBe("^DJI");
+    expect(q?.last).toBe(49574.63);
+    expect(q?.changePct).toBeCloseTo(1.227, 3);
+    expect(q?.high).toBe(49850.11);
+    expect(q?.low).toBe(49019.63);
+    expect(q?.open).toBe(49100.5);
+    expect(q?.date).toBe("2026-12-18");
+  });
+
+  it("без готового процента считает ход от прошлого закрытия", () => {
+    const q = parseYahooChart("DJI", chart({ ...dji, regularMarketChangePercent: undefined }));
+    expect(q?.changePct).toBeCloseTo(((49574.63 - 48993.88) / 48993.88) * 100, 6);
+  });
+
+  it("чужой символ в ответе — не наша карточка", () => {
+    // Иначе опечатка в реестре тихо повесила бы цену другого инструмента.
+    expect(parseYahooChart("DJI", chart({ ...dji, symbol: "^GSPC" }))).toBeNull();
+  });
+
+  it("ошибка, пустой результат, нулевая цена и не-JSON дают null", () => {
+    expect(parseYahooChart("DJI", JSON.stringify({ chart: { error: { code: "Not Found" } } }))).toBeNull();
+    expect(parseYahooChart("DJI", JSON.stringify({ chart: { result: [] } }))).toBeNull();
+    expect(parseYahooChart("DJI", chart({ ...dji, regularMarketPrice: 0 }))).toBeNull();
+    expect(parseYahooChart("DJI", "<html>429</html>")).toBeNull();
+  });
+
+  it("фьючерс металла читается запасным источником того же металла", () => {
+    const q = parseYahooChart("XAU", chart({ symbol: "GC=F", regularMarketPrice: 3677.9, regularMarketChangePercent: -1.518 }));
+    expect(q?.last).toBe(3677.9);
+    expect(q?.source).toBe("yahoo");
+    expect(q?.unit).toBe("usd");
   });
 });
 
@@ -140,40 +194,53 @@ describe("реестр инструментов", () => {
     }
   });
 
-  it("у каждой карточки один источник и его название инструмента", () => {
+  it("у каждой карточки есть запасной источник, и у каждого — своё имя инструмента", () => {
     for (const i of MARKET_INSTRUMENTS) {
-      expect(i.sourceSymbol.length).toBeGreaterThan(0);
-      expect(["fred", "metal"]).toContain(i.source);
+      // Один источник — это ровно то узкое место, из-за которого табло
+      // ветшало при каждой смерти чужой службы.
+      expect(i.feeds.length).toBeGreaterThanOrEqual(2);
+      const sources = i.feeds.map((f) => f.source);
+      // Два источника одного вида у инструмента — спор двух имён: `feedOf`
+      // вернул бы первое, и второе молчало бы.
+      expect(new Set(sources).size).toBe(sources.length);
+      for (const f of i.feeds) {
+        expect(["yahoo", "fred", "metal"]).toContain(f.source);
+        expect(f.sourceSymbol.length).toBeGreaterThan(0);
+        expect(feedOf(i, f.source)).toEqual(f);
+      }
     }
   });
 
-  it("враждебного источника на табло не осталось ни у одной карточки", () => {
-    // 21 ноября 2026 Yahoo отвечал нашему адресу 429 на всё, и карточка,
-    // которую нечем наполнить, на табло не держится: фьючерс на S&P снят (его
-    // цену без ключа не отдаёт никто, а сам индекс стоит своей карточкой),
-    // нефть и газ читаются спотовыми рядами FRED.
-    const sources = new Set(MARKET_INSTRUMENTS.map((i) => i.source));
-    expect([...sources].sort()).toEqual(["fred", "metal"]);
-    const energy = MARKET_INSTRUMENTS.filter((i) => i.group === "energy");
-    expect(energy.map((i) => [i.symbol, i.sourceSymbol])).toEqual([
-      ["WTI", "DCOILWTICO"],
-      ["NGAS", "DHHNGSP"],
-    ]);
+  it("у металла спот стоит первым, у индексов — внутридневная цена", () => {
+    // Карточка зовётся «золото», то есть металл, а не ближний контракт COMEX:
+    // спот ей отвечает честнее, а фьючерс Yahoo стоит запасом (он честнее
+    // пустой карточки, и чьё это число, подписано источником).
+    for (const i of MARKET_INSTRUMENTS.filter((x) => x.group === "metal")) {
+      expect(i.feeds[0].source).toBe("metal");
+      expect(i.feeds[1].source).toBe("yahoo");
+    }
+    for (const i of MARKET_INSTRUMENTS.filter((x) => x.group !== "metal")) {
+      expect(i.feeds[0].source).toBe("yahoo");
+      expect(i.feeds[1].source).toBe("fred");
+    }
   });
 
-  it("карточка снимка годна только со своим ключом и своим источником", () => {
+  it("карточка снимка годна со своим ключом и любым живым источником", () => {
     expect(isCurrentQuote({ symbol: "XAU", source: "metal" })).toBe(true);
+    // Запас на то и запас: его числом табло живёт, пока основной молчит.
+    expect(isCurrentQuote({ symbol: "XAU", source: "yahoo" })).toBe(true);
+    expect(isCurrentQuote({ symbol: "DJI", source: "fred" })).toBe(true);
     // Ключи прежней формы — чужие: снимок с ними должен отсеиваться, а не
     // оставаться на табло вторыми карточками того же металла. Так же уходит
     // снятая карточка: «ES=F» в снимке не оживает.
     expect(isCurrentQuote({ symbol: "GC=F", source: "metal" })).toBe(false);
     expect(isCurrentQuote({ symbol: "^DJI", source: "fred" })).toBe(false);
     expect(isCurrentQuote({ symbol: "ES=F", source: "fred" })).toBe(false);
-    // Переехавший инструмент: число, снятое у службы, которой у нас больше
-    // нет, на табло не переносится — оно стояло бы под её подписью, а отчёт
-    // мерил бы возраст несуществующего источника.
+    // Источник, которым мы больше не читаем: число стояло бы под подписью
+    // службы, которой у нас нет, а отчёт мерил бы возраст несуществующего.
     expect(isCurrentQuote({ symbol: "IXIC", source: "nasdaq" })).toBe(false);
-    expect(isCurrentQuote({ symbol: "IXIC", source: "fred" })).toBe(true);
+    // Чужой для этого инструмента источник: у индекса спота металлов не бывает.
+    expect(isCurrentQuote({ symbol: "DJI", source: "metal" })).toBe(false);
     expect(isCurrentQuote({ symbol: "XAU", source: undefined })).toBe(false);
   });
 });
@@ -234,6 +301,15 @@ describe("fetchMarkets", () => {
       const id = u.split("id=")[1];
       return new Response(`observation_date,${id}\n2026-11-19,2\n2026-11-20,3\n`, { status: 200 });
     }
+    if (u.includes("finance/chart/")) {
+      const sym = decodeURIComponent(u.split("finance/chart/")[1].split("?")[0]);
+      return new Response(
+        JSON.stringify({
+          chart: { result: [{ meta: { symbol: sym, regularMarketPrice: 7, regularMarketTime: 1764000000 } }] },
+        }),
+        { status: 200 },
+      );
+    }
     const metal = u.split("/price/")[1];
     return new Response(
       JSON.stringify({ symbol: metal, price: 5, currency: "USD", updatedAt: "2026-11-21T07:21:37Z" }),
@@ -241,28 +317,58 @@ describe("fetchMarkets", () => {
     );
   };
 
-  it("берёт всё табло, когда обе службы отвечают", async () => {
-    const { quotes, asked } = await fetchMarkets(MARKET_INSTRUMENTS, { gapMs: 0, fetchImpl: async (u) => answer(u as string) });
+  it("берёт всё табло, когда службы отвечают, и запас не спрашивает", async () => {
+    const seen: string[] = [];
+    const { quotes, asked } = await fetchMarkets(MARKET_INSTRUMENTS, {
+      gapMs: 0,
+      fetchImpl: async (u) => {
+        seen.push(String(u));
+        return answer(u as string);
+      },
+    });
     expect(quotes).toHaveLength(9);
     expect(asked).toHaveLength(9);
+    // Девять запросов, а не восемнадцать: запасной источник спрашивается
+    // только тогда, когда основной не ответил.
+    expect(seen).toHaveLength(9);
+  });
+
+  it("отказ основного источника тут же читается запасным, в том же проходе", async () => {
+    // Главное решение починки: карточка не ждёт следующего часа. Yahoo у пяти
+    // карточек первый, FRED у них запасной — и наоборот у металлов.
+    const { quotes } = await fetchMarkets(MARKET_INSTRUMENTS, {
+      gapMs: 0,
+      fetchImpl: async (u) =>
+        String(u).includes("finance/chart/") ? new Response("Forbidden", { status: 403 }) : answer(u as string),
+    });
+    expect(quotes).toHaveLength(9);
+    expect(quotes.filter((q) => q.source === "fred").map((q) => q.symbol)).toEqual([
+      "DJI",
+      "IXIC",
+      "GSPC",
+      "WTI",
+      "NGAS",
+    ]);
+    expect(quotes.filter((q) => q.source === "metal")).toHaveLength(4);
   });
 
   it("отказ одной службы по частоте не лишает табло чужих карточек", async () => {
-    // Главное решение: счёт отказов — по источнику, а не на всё табло. Один
-    // счёт означал бы, что три 429 от FRED гасят металлы, за которыми стоит
-    // совсем другая служба.
+    // Счёт отказов — по источнику, а не на всё табло: иначе три 429 от Yahoo
+    // гасили бы металлы, за которыми стоит совсем другая служба.
     const { quotes } = await fetchMarkets(MARKET_INSTRUMENTS, {
       gapMs: 0,
-      fetchImpl: async (u) => (String(u).includes("fredgraph.csv") ? throttled() : answer(u as string)),
+      fetchImpl: async (u) =>
+        String(u).includes("finance/chart/") || String(u).includes("fredgraph.csv")
+          ? throttled()
+          : answer(u as string),
     });
     expect(quotes.map((q) => q.symbol).sort()).toEqual(["XAG", "XAU", "XPD", "XPT"]);
+    expect(quotes.every((q) => q.source === "metal")).toBe(true);
   });
 
   it("прекращает обход источника после трёх отказов по частоте подряд", async () => {
     const seen: string[] = [];
-    const fredOnly = [...MARKET_INSTRUMENTS].filter((i) => i.source === "fred");
-    expect(fredOnly).toHaveLength(5);
-    const { quotes, asked } = await fetchMarkets(fredOnly, {
+    const { quotes, asked } = await fetchMarkets(MARKET_INSTRUMENTS, {
       gapMs: 0,
       fetchImpl: async (u) => {
         seen.push(String(u));
@@ -270,34 +376,39 @@ describe("fetchMarkets", () => {
       },
     });
     expect(quotes).toEqual([]);
-    expect(asked).toEqual(["DJI", "IXIC", "GSPC"]);
-    expect(seen).toHaveLength(3);
+    // По три запроса на каждую из трёх служб: дальше — заведомые отказы.
+    expect(seen).toHaveLength(9);
+    expect(seen.filter((u) => u.includes("finance/chart/"))).toHaveLength(3);
+    expect(seen.filter((u) => u.includes("fredgraph.csv"))).toHaveLength(3);
+    expect(seen.filter((u) => u.includes("/price/"))).toHaveLength(3);
+    // Спрос записан у тех инструментов, о которых мы успели спросить хоть один
+    // источник: очередь обхода должна двигаться и при отказах. У нефти к этому
+    // мигу исчерпаны **оба** источника, и спроса у неё нет — в следующем
+    // проходе она первая.
+    expect(asked).toEqual(["DJI", "IXIC", "GSPC", "XAU", "XAG", "XPT"]);
   });
 
   it("прошедшая котировка счёт отказов обнуляет", async () => {
     let n = 0;
-    const { quotes, asked } = await fetchMarkets(
-      MARKET_INSTRUMENTS.filter((i) => i.source === "metal"),
-      {
-        gapMs: 0,
-        fetchImpl: async (u) => (++n % 2 === 0 ? answer(u as string) : throttled()),
-      },
-    );
+    const metals = MARKET_INSTRUMENTS.filter((i) => i.group === "metal");
+    const { quotes, asked } = await fetchMarkets(metals, {
+      gapMs: 0,
+      // Спот отказывает через раз, фьючерс Yahoo молчит: каждая вторая
+      // карточка приходит, и бюджет спота не считается исчерпанным.
+      fetchImpl: async (u) =>
+        String(u).includes("/price/") ? (++n % 2 === 0 ? answer(u as string) : throttled()) : throttled(),
+    });
     expect(asked).toHaveLength(4);
     expect(quotes).toHaveLength(2);
-  });
-
-  it("сообщает, о чём спросил: отказ по частоте — тоже спрос", async () => {
-    const { quotes, asked } = await fetchMarkets(MARKET_INSTRUMENTS, { gapMs: 0, fetchImpl: async () => throttled() });
-    expect(quotes).toEqual([]);
-    // По три спроса на каждую службу: дальше — заведомые отказы.
-    expect(asked).toEqual(["DJI", "IXIC", "GSPC", "XAU", "XAG", "XPT"]);
   });
 
   it("отказ не по частоте обход не прекращает — он про инструмент, а не про бюджет", async () => {
     const { quotes, asked } = await fetchMarkets(MARKET_INSTRUMENTS, {
       gapMs: 0,
-      fetchImpl: async (u) => (String(u).includes("XAU") ? new Response("Not Found", { status: 404 }) : answer(u as string)),
+      fetchImpl: async (u) =>
+        String(u).includes("XAU") || String(u).includes("GC%3DF") || String(u).includes("GC=F")
+          ? new Response("Not Found", { status: 404 })
+          : answer(u as string),
     });
     expect(asked).toHaveLength(9);
     expect(quotes.map((q) => q.symbol)).not.toContain("XAU");

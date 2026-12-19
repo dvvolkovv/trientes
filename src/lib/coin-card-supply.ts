@@ -472,7 +472,12 @@ export async function readCosmosSupplyFacts(args: {
   if (!chain) return { ...empty, error: "chain_unsupported" };
 
   const url = cosmosRestUrlFor(chain);
-  const opts = { fetchImpl: args.fetchImpl as unknown as HttpFetch, timeoutMs: args.timeoutMs };
+  // Медленной сети — её срок (см. `restTimeoutMs` в реестре); названный
+  // вызывающим старше.
+  const opts = {
+    fetchImpl: args.fetchImpl as unknown as HttpFetch,
+    timeoutMs: args.timeoutMs ?? chain.restTimeoutMs,
+  };
   try {
     const block = await readCosmosBlock(url, "latest", opts);
     const units = await readCosmosSupply(url, chain.denom, opts);
