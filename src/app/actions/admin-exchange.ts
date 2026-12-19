@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireQueue } from "@/lib/authz/guard";
 import { logAdminAction } from "@/lib/admin/audit";
-import { notifyUser } from "@/lib/notify";
+import { notifyInUserLocale } from "@/lib/notify-user-locale";
 import { logoForDomain } from "@/lib/logo";
 
 export async function approveExchange(input: { exchangeId: string }) {
@@ -29,11 +29,11 @@ export async function approveExchange(input: { exchangeId: string }) {
     targetId: exchange.id,
     details: { displayName: exchange.displayName },
   });
-  void notifyUser({ source: "compliance",
+  void notifyInUserLocale({ source: "compliance",
     userId: exchange.ownerUserId,
-    text: `✅ Your exchange "${exchange.displayName}" was approved on Trientes.\nhttps://trientes.org/en/exchanges`,
-    subject: `Exchange approved: ${exchange.displayName}`,
-    url: `https://trientes.org/en/exchanges`,
+    key: "notify.decision.exchange.approved",
+    vars: { name: exchange.displayName },
+    path: "/exchanges",
   }).catch(() => {});
   revalidatePath("/", "layout");
   return { ok: true };
@@ -61,11 +61,11 @@ export async function rejectExchange(input: { exchangeId: string; rejectionReaso
     details: { reason },
   });
   if (!input.silent) {
-    void notifyUser({ source: "compliance",
+    void notifyInUserLocale({ source: "compliance",
       userId: exchange.ownerUserId,
-      text: `❌ Your exchange "${exchange.displayName}" was not approved.\nReason: ${reason}`,
-      subject: `Exchange not approved: ${exchange.displayName}`,
-      url: `https://trientes.org/en/cabinet/exchanges`,
+      key: "notify.decision.exchange.rejected",
+      vars: { name: exchange.displayName, reason },
+      path: "/cabinet/exchanges",
     }).catch(() => {});
   }
   revalidatePath("/", "layout");

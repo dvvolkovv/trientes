@@ -15,20 +15,12 @@
 
 import { prisma } from "@/lib/prisma";
 import { redis } from "@/lib/redis";
-import { COUNTRIES } from "@/lib/countries";
+import { COUNTRIES, COUNTRY_NAME_ALIASES as ALIASES } from "@/lib/countries";
 
 const TTL = 3600; // 1h
 
-// Написания фида, которых нет в ISO-списке дословно.
-const ALIASES: Record<string, string[]> = {
-  TR: ["Turkey"],
-  US: ["United States of America", "USA"],
-  GB: ["United Kingdom of Great Britain and Northern Ireland", "UK"],
-  KR: ["South Korea", "Korea, Republic of"],
-  VN: ["Viet Nam"],
-  HK: ["Hong Kong SAR China"],
-  AE: ["UAE"],
-};
+// Написания фида, которых нет в ISO-списке дословно, живут в реестре стран:
+// их разбирает и карточка предприятия (болезнь AU о своей копии списка).
 
 /** Все написания имени страны, которые в каталоге могут означать этот код. */
 export function countryNamesForCode(cc: string): string[] {

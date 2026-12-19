@@ -36,8 +36,12 @@ export function InterestsControls({
     });
   }
 
+  // Три пилюли по 84 px плюс отступы шире узкого экрана (живой замер 19 декабря:
+  // 313 px при окне 280), и строка уезжала вбок. Поэтому на телефоне они делят
+  // ширину поровну и переносятся под название, а свою ширину получают только
+  // там, где место есть.
   const pill = (active: boolean) =>
-    `h-12 px-3 rounded-md border text-sm min-w-[84px] ${
+    `h-12 flex-1 min-w-0 truncate px-2 rounded-md border text-sm sm:flex-none sm:px-3 sm:min-w-[84px] ${
       active ? "border-accent text-accent" : "border-hairline text-muted hover:border-accent"
     }`;
 
@@ -52,7 +56,7 @@ export function InterestsControls({
               className="border border-hairline rounded-md px-3 py-2.5 flex items-center justify-between gap-3 flex-wrap"
             >
               <span className="text-sm font-medium">{t(`axis.${key}`)}</span>
-              <div className="flex gap-2">
+              <div className="flex w-full gap-2 sm:w-auto">
                 <button type="button" className={pill(current === "LIKE")} onClick={() => pick(key, "LIKE")}>
                   {t("like")}
                 </button>

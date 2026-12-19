@@ -123,6 +123,11 @@
       "account": "Conta",
       "data": "Dados",
       "dataNote": "Preços via CoinGecko + Binance WS. Atualizado a cada 10 min, ticks em tempo real para o top 20 via SSE"
+    },
+    "notFound": {
+      "title": "Página não encontrada",
+      "text": "A página que você procura não existe ou não é mais pública",
+      "home": "Ir para a página inicial"
     }
   },
   "home": {
@@ -306,6 +311,7 @@
     "name": "Nome",
     "symbol": "Símbolo",
     "coingeckoIdOptional": "CoinGecko ID (opcional)",
+    "coingeckoIdPlaceholder": "por exemplo, bitcoin",
     "reason": "Motivo / contexto",
     "submit": "Enviar",
     "submitting": "Enviando…",
@@ -2424,6 +2430,7 @@
       "kindLabel": "Tipo de documento",
       "titleLabel": "Título (opcional)",
       "fileLabel": "Enviar um arquivo",
+      "uploading": "Enviando…",
       "fileHint": "PDF, PNG, JPEG ou WebP, até 10 MB.",
       "urlLabel": "Ou um link para seu próprio site",
       "addUrl": "Adicionar link",
@@ -2682,7 +2689,11 @@
         "rejected": "A verificação não foi aceita. Corrija o que está listado abaixo e envie novamente",
         "cta": "Enviar documentos"
       }
-    }
+    },
+    "logoFileLabel": "Escolha um arquivo de logo",
+    "logoUploading": "Enviando…",
+    "kybFileLabel": "Escolha um documento",
+    "kybUploading": "Enviando…"
   },
   "cabinet": {
     "kicker": "Seção · Painel",
@@ -3833,7 +3844,8 @@
       "unlockSource": "Link da fonte",
       "nativeChain": "Rede da moeda",
       "nativeChainHint": "Escolha a rede se o nó dela for público: a oferta e a velocidade passam a ser lidas direto da cadeia.",
-      "nativeChainOther": "Outra rede (leitura da cadeia indisponível)"
+      "nativeChainOther": "Outra rede (leitura da cadeia indisponível)",
+      "upload": "Escolha um arquivo de logotipo"
     },
     "manage": {
       "status": {
@@ -4985,6 +4997,137 @@
         "body": "Encerramos sua solicitação de suporte. O histórico completo permanece no seu painel.",
         "bodyWithReason": "Encerramos sua solicitação de suporte. {reason}"
       }
+    },
+    "decision": {
+      "point": {
+        "approved": {
+          "subject": "Ponto aprovado: {name}",
+          "text": "✅ Seu ponto “{name}” foi aprovado e agora está visível no navegador."
+        },
+        "rejected": {
+          "subject": "Ponto não aprovado: {name}",
+          "text": "❌ Seu ponto “{name}” não foi aprovado.\nMotivo: {reason}"
+        }
+      },
+      "company": {
+        "approved": {
+          "subject": "Empresa aprovada: {name}",
+          "text": "✅ Sua empresa “{name}” foi aprovada no Trientes."
+        },
+        "rejected": {
+          "subject": "Empresa não aprovada: {name}",
+          "text": "❌ Sua empresa “{name}” não foi aprovada.\nMotivo: {reason}"
+        }
+      },
+      "companyRevision": {
+        "approved": {
+          "subject": "Alterações na empresa aprovadas: {name}",
+          "text": "✅ As alterações na ficha da sua empresa “{name}” foram aprovadas."
+        },
+        "rejected": {
+          "subject": "Alterações na empresa não aceitas: {name}",
+          "text": "❌ As alterações na ficha da sua empresa “{name}” não foram aceitas.\nMotivo: {reason}"
+        }
+      },
+      "exchange": {
+        "approved": {
+          "subject": "Exchange aprovada: {name}",
+          "text": "✅ Sua exchange “{name}” foi aprovada no Trientes."
+        },
+        "rejected": {
+          "subject": "Exchange não aprovada: {name}",
+          "text": "❌ Sua exchange “{name}” não foi aprovada.\nMotivo: {reason}"
+        }
+      },
+      "fintech": {
+        "approved": {
+          "subject": "Serviço aprovado: {name}",
+          "text": "✅ Seu serviço “{name}” foi aprovado no Trientes."
+        },
+        "rejected": {
+          "subject": "Serviço não aprovado: {name}",
+          "text": "❌ Seu serviço “{name}” não foi aprovado.\nMotivo: {reason}"
+        }
+      },
+      "kyb": {
+        "approved": {
+          "subject": "Verificação aprovada: {name}",
+          "text": "🔒 A verificação de “{name}” foi aprovada. Sua empresa agora mostra uma marca de verificada."
+        },
+        "rejected": {
+          "subject": "Verificação não aprovada: {name}",
+          "text": "🔒 A verificação de “{name}” não foi aprovada.\nMotivo: {reason}"
+        }
+      },
+      "coinRequest": {
+        "approved": {
+          "subject": "Solicitação de moeda aprovada: {symbol}",
+          "text": "✅ Sua solicitação de moeda “{name} ({symbol})” foi aprovada. A moeda aparecerá no site em cerca de meia hora."
+        },
+        "rejected": {
+          "subject": "Solicitação de moeda não aprovada: {symbol}",
+          "text": "❌ Sua solicitação de moeda “{name} ({symbol})” não foi aprovada.\nMotivo: {reason}\nVocê pode enviar uma nova solicitação com os dados corrigidos."
+        }
+      },
+      "ad": {
+        "approved": {
+          "subject": "Item de banner aprovado: {name}",
+          "text": "✅ Seu item de banner “{name}” foi aprovado e já está no ar."
+        },
+        "rejected": {
+          "subject": "Item de banner não aceito: {name}",
+          "text": "❌ Seu item de banner “{name}” não foi aceito.\nMotivo: {reason}"
+        }
+      },
+      "coinCard": {
+        "changeApplied": {
+          "subject": "{name} atualizado",
+          "text": "✅ Sua alteração em “{name}” já está no ar."
+        },
+        "changeRejected": {
+          "subject": "{name}: alteração não aceita",
+          "text": "❌ Sua alteração em “{name}” não foi aceita: {reason}"
+        },
+        "changeClosed": {
+          "subject": "{name}: alteração encerrada",
+          "text": "❌ Sua alteração em “{name}” não conseguiu obter as assinaturas necessárias e foi encerrada."
+        },
+        "signaturesCollected": {
+          "subject": "{name}: assinaturas coletadas",
+          "text": "✅ Sua alteração em “{name}” coletou assinaturas suficientes."
+        },
+        "signatureNeeded": {
+          "subject": "{name}: sua assinatura é necessária",
+          "text": "✍️ Uma alteração em “{name}” está aguardando sua assinatura."
+        },
+        "ownerTransferred": {
+          "subject": "{name}: propriedade transferida",
+          "text": "🪙 Agora você é o proprietário do card “{name}”."
+        },
+        "claimConfirmed": {
+          "subject": "{name}: propriedade confirmada",
+          "text": "🪙 A propriedade do card “{name}” foi confirmada — o card é seu."
+        },
+        "claimEditor": {
+          "subject": "{name}: propriedade passou para o projeto",
+          "text": "🪙 O projeto comprovou a propriedade do card “{name}”. Seu papel agora é editor."
+        },
+        "memberAdded": {
+          "subject": "Adicionado a {name}",
+          "text": "🪙 Você foi adicionado ao card da moeda “{name}” como {role}."
+        }
+      }
+    },
+    "teamInvite": {
+      "accepted": {
+        "subject": "Convite para equipe aceito",
+        "text": "🤝 Convite de equipe para “{company}”: aceito por {who}."
+      },
+      "declined": {
+        "subject": "Convite para equipe recusado",
+        "text": "🤝 Convite de equipe para “{company}”: recusado por {who}."
+      },
+      "someone": "Alguém"
     }
   },
   "captcha": {
@@ -7036,6 +7179,7 @@
       "discount": "Desconto, %",
       "discountHint": "Ou um preço ou um desconto, não ambos. Um desconto se aplica à próxima linha menos específica que possui um preço — portanto, alterar o preço base carrega a taxa do revendedor com ele.",
       "minQty": "A partir da quantidade",
+      "unit": "Unidade",
       "country": "País (código ISO)",
       "countryHint": "Deixe em branco para qualquer país.",
       "validFrom": "Válido de",
@@ -7430,7 +7574,10 @@
         "gone": "O rascunho não existe mais — rascunhos são mantidos por um dia.",
         "bad_type": "O arquivo não é uma imagem que aceitamos."
       }
-    }
+    },
+    "photosPick": "Escolher fotos",
+    "videoPick": "Escolher um vídeo",
+    "documentPick": "Escolher um documento"
   },
   "scanner": {
     "open": "Escanear",
@@ -10412,7 +10559,8 @@
     "media": {
       "uploading": "Enviando…",
       "hint": "Até {left} arquivos a mais, 8 MB cada. PNG, JPEG, WebP ou PDF.",
-      "full": "O limite de arquivos para este documento foi atingido."
+      "full": "O limite de arquivos para este documento foi atingido.",
+      "pick": "Escolher fotos"
     },
     "err": {
       "unauth": "Faça login primeiro.",
@@ -11562,7 +11710,8 @@
       "formatHint": "CSV com uma linha de cabeçalho. Excel e Numbers salvam CSV nativamente; separadores vírgula, ponto e vírgula e tabulação são lidos. O arquivo deve ser UTF-8.",
       "limits": "Até {rows} linhas e {kb} KB por arquivo.",
       "noPrices": "Você não tem permissão para preços, então um arquivo com colunas de preço será recusado. Envie a linha sem elas.",
-      "stockHint": "Estoque não é importado: quantidades são registradas por movimentos de armazém e um número escrito por cima deixaria a auditoria de estoque sem explicação."
+      "stockHint": "Estoque não é importado: quantidades são registradas por movimentos de armazém e um número escrito por cima deixaria a auditoria de estoque sem explicação.",
+      "pick": "Escolher um arquivo CSV"
     },
     "columns": {
       "heading": "Colunas e valores permitidos",

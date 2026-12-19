@@ -37,7 +37,7 @@
     "showOriginal": "originale",
     "kicker": {
       "section": "Sezione",
-      "newsflow": "Newsflow",
+      "newsflow": "Flusso notizie",
       "signIn": "Accedi",
       "newRequest": "Nuova richiesta",
       "history": "Cronologia",
@@ -123,6 +123,11 @@
       "account": "Account",
       "data": "Dati",
       "dataNote": "Prezzi tramite CoinGecko + Binance WS. Aggiornati ogni 10 min, tick in tempo reale per le prime 20 via SSE"
+    },
+    "notFound": {
+      "title": "Pagina non trovata",
+      "text": "La pagina che stai cercando non esiste o non è più pubblica",
+      "home": "Alla home page"
     }
   },
   "home": {
@@ -306,6 +311,7 @@
     "name": "Nome",
     "symbol": "Simbolo",
     "coingeckoIdOptional": "ID CoinGecko (opzionale)",
+    "coingeckoIdPlaceholder": "per esempio, bitcoin",
     "reason": "Motivo / contesto",
     "submit": "Invia",
     "submitting": "Invio…",
@@ -2424,6 +2430,7 @@
       "kindLabel": "Tipo di documento",
       "titleLabel": "Titolo (facoltativo)",
       "fileLabel": "Carica un file",
+      "uploading": "Caricamento…",
       "fileHint": "PDF, PNG, JPEG o WebP, fino a 10 MB",
       "urlLabel": "Oppure un link al tuo sito",
       "addUrl": "Aggiungi link",
@@ -2682,7 +2689,11 @@
         "rejected": "Il controllo non è stato accettato. Correggi quanto indicato qui sotto e invia di nuovo",
         "cta": "Invia documenti"
       }
-    }
+    },
+    "logoFileLabel": "Scegli un file logo",
+    "logoUploading": "Caricamento…",
+    "kybFileLabel": "Scegli un documento",
+    "kybUploading": "Caricamento…"
   },
   "cabinet": {
     "kicker": "Sezione · Area personale",
@@ -3833,7 +3844,8 @@
       "unlockSource": "Link alla fonte",
       "nativeChain": "Rete della moneta",
       "nativeChainHint": "Scegli la rete se il suo nodo è pubblicamente leggibile: offerta e velocità verranno lette direttamente dalla blockchain.",
-      "nativeChainOther": "Altra rete (lettura on-chain non disponibile)"
+      "nativeChainOther": "Altra rete (lettura on-chain non disponibile)",
+      "upload": "Scegli un file logo"
     },
     "manage": {
       "status": {
@@ -3947,7 +3959,7 @@
         "OWNER": "Proprietario",
         "ADMIN": "Admin",
         "EDITOR": "Editor",
-        "VIEWER": "Viewer"
+        "VIEWER": "Spettatore"
       },
       "section": {
         "IDENTITY": "Identità",
@@ -4445,7 +4457,7 @@
       "transferFeeHint": "trasferimento di una moneta",
       "supplyHere": "Offerta in questa rete",
       "supplyHereHint": "Appartiene a questa rete, non alla moneta nel suo complesso",
-      "chainId": "Chain ID",
+      "chainId": "ID della chain",
       "finalityInstant": "nello stesso blocco",
       "minGasPrice": "Prezzo minimo del gas",
       "feeNotMeasured": "per nodo; commissione di trasferimento non ancora misurata",
@@ -4744,7 +4756,7 @@
       },
       "reminder": {
         "subject": "Promemoria: {name} alle {when}",
-        "body": "{company} · “{name}”\n{when}\n{place}",
+        "body": "{company} · \"{name}\"\n{when}\n{place}",
         "link": "Link allo streaming: {url}",
         "linkSoon": "Il link allo streaming appare nella tua area personale {min} min prima dell'inizio"
       },
@@ -4985,6 +4997,137 @@
         "body": "Abbiamo chiuso la tua richiesta di supporto. L’intera conversazione rimane nella tua area personale.",
         "bodyWithReason": "Abbiamo chiuso la tua richiesta di supporto. {reason}"
       }
+    },
+    "decision": {
+      "point": {
+        "approved": {
+          "subject": "Luogo approvato: {name}",
+          "text": "✅ Il tuo luogo “{name}” è stato approvato ed è ora visibile nel navigatore."
+        },
+        "rejected": {
+          "subject": "Luogo non approvato: {name}",
+          "text": "❌ Il tuo luogo “{name}” non è stato approvato.\nMotivo: {reason}"
+        }
+      },
+      "company": {
+        "approved": {
+          "subject": "Azienda approvata: {name}",
+          "text": "✅ La tua azienda “{name}” è stata approvata su Trientes."
+        },
+        "rejected": {
+          "subject": "Azienda non approvata: {name}",
+          "text": "❌ La tua azienda “{name}” non è stata approvata.\nMotivo: {reason}"
+        }
+      },
+      "companyRevision": {
+        "approved": {
+          "subject": "Modifiche all’azienda approvate: {name}",
+          "text": "✅ Le modifiche alla scheda della tua azienda “{name}” sono state approvate."
+        },
+        "rejected": {
+          "subject": "Modifiche all’azienda non accettate: {name}",
+          "text": "❌ Le modifiche alla scheda della tua azienda “{name}” non sono state accettate\nMotivo: {reason}"
+        }
+      },
+      "exchange": {
+        "approved": {
+          "subject": "Exchange approvato: {name}",
+          "text": "✅ Il tuo exchange “{name}” è stato approvato su Trientes"
+        },
+        "rejected": {
+          "subject": "Exchange non approvato: {name}",
+          "text": "❌ Il tuo exchange “{name}” non è stato approvato\nMotivo: {reason}"
+        }
+      },
+      "fintech": {
+        "approved": {
+          "subject": "Servizio approvato: {name}",
+          "text": "✅ Il tuo servizio “{name}” è stato approvato su Trientes"
+        },
+        "rejected": {
+          "subject": "Servizio non approvato: {name}",
+          "text": "❌ Il tuo servizio “{name}” non è stato approvato\nMotivo: {reason}"
+        }
+      },
+      "kyb": {
+        "approved": {
+          "subject": "Verifica approvata: {name}",
+          "text": "🔒 La verifica di \"{name}\" è stata approvata. Ora la tua azienda mostra un simbolo di verifica"
+        },
+        "rejected": {
+          "subject": "Verifica non approvata: {name}",
+          "text": "🔒 La verifica di “{name}” non è stata approvata\nMotivo: {reason}"
+        }
+      },
+      "coinRequest": {
+        "approved": {
+          "subject": "Richiesta di moneta approvata: {symbol}",
+          "text": "✅ La tua richiesta di moneta “{name} ({symbol})” è stata approvata. La moneta apparirà sul sito entro circa mezz’ora"
+        },
+        "rejected": {
+          "subject": "Richiesta di moneta non approvata: {symbol}",
+          "text": "❌ La tua richiesta di moneta “{name} ({symbol})” non è stata approvata\nMotivo: {reason}\nPuoi inviare una nuova richiesta con i dati corretti"
+        }
+      },
+      "ad": {
+        "approved": {
+          "subject": "Banner approvato: {name}",
+          "text": "✅ Il tuo banner “{name}” è stato approvato ed è ora online"
+        },
+        "rejected": {
+          "subject": "Banner non accettato: {name}",
+          "text": "❌ Il tuo banner “{name}” non è stato accettato\nMotivo: {reason}"
+        }
+      },
+      "coinCard": {
+        "changeApplied": {
+          "subject": "{name} aggiornato",
+          "text": "✅ La tua modifica a “{name}” è online"
+        },
+        "changeRejected": {
+          "subject": "{name}: modifica non accettata",
+          "text": "❌ La tua modifica a “{name}” non è stata accettata: {reason}"
+        },
+        "changeClosed": {
+          "subject": "{name}: modifica chiusa",
+          "text": "❌ La tua modifica a “{name}” non può raccogliere le firme richieste ed è stata chiusa"
+        },
+        "signaturesCollected": {
+          "subject": "{name}: firme raccolte",
+          "text": "✅ La tua modifica a “{name}” ha raccolto abbastanza firme"
+        },
+        "signatureNeeded": {
+          "subject": "{name}: serve la tua firma",
+          "text": "✍️ Una modifica a “{name}” è in attesa della tua firma"
+        },
+        "ownerTransferred": {
+          "subject": "{name}: proprietà trasferita",
+          "text": "🪙 Ora sei il proprietario della scheda “{name}”"
+        },
+        "claimConfirmed": {
+          "subject": "{name}: proprietà confermata",
+          "text": "🪙 La proprietà della scheda “{name}” è confermata — la scheda è tua"
+        },
+        "claimEditor": {
+          "subject": "{name}: proprietà passata al progetto",
+          "text": "🪙 Il progetto ha dimostrato la proprietà della scheda “{name}”. Il tuo ruolo ora è editor"
+        },
+        "memberAdded": {
+          "subject": "Aggiunto a {name}",
+          "text": "🪙 Sei stato aggiunto alla scheda della moneta “{name}” come {role}"
+        }
+      }
+    },
+    "teamInvite": {
+      "accepted": {
+        "subject": "Invito al team accettato",
+        "text": "🤝 Invito al team per \"{company}\": accettato da {who}"
+      },
+      "declined": {
+        "subject": "Invito al team rifiutato",
+        "text": "🤝 Invito al team per \"{company}\": rifiutato da {who}"
+      },
+      "someone": "Qualcuno"
     }
   },
   "captcha": {
@@ -7036,6 +7179,7 @@
       "discount": "Sconto, %",
       "discountHint": "O un prezzo o uno sconto, non entrambi. Uno sconto si applica alla riga successiva meno specifica che ha un prezzo — così modificare il prezzo base mantiene la tariffa del dealer.",
       "minQty": "Da quantità",
+      "unit": "Unità",
       "country": "Paese (codice ISO)",
       "countryHint": "Lascia vuoto per qualsiasi paese.",
       "validFrom": "Valido da",
@@ -7430,7 +7574,10 @@
         "gone": "La bozza non c’è più — le bozze vengono conservate per un giorno",
         "bad_type": "Il file non è un’immagine che accettiamo"
       }
-    }
+    },
+    "photosPick": "Scegli foto",
+    "videoPick": "Scegli un video",
+    "documentPick": "Scegli un documento"
   },
   "scanner": {
     "open": "Scansiona",
@@ -10412,7 +10559,8 @@
     "media": {
       "uploading": "Caricamento…",
       "hint": "Ancora fino a {left} file, 8 MB ciascuno. PNG, JPEG, WebP o PDF",
-      "full": "Il limite di file per questo documento è stato raggiunto"
+      "full": "Il limite di file per questo documento è stato raggiunto",
+      "pick": "Scegli foto"
     },
     "err": {
       "unauth": "Accedi prima",
@@ -11562,7 +11710,8 @@
       "formatHint": "CSV con riga di intestazione. Excel e Numbers salvano in CSV direttamente; vengono letti separatori virgola, punto e virgola e tabulazione. Il file deve essere UTF-8.",
       "limits": "Fino a {rows} righe e {kb} KB per file",
       "noPrices": "Non hai diritto ai prezzi, quindi un file con colonne di prezzo verrà rifiutato. Carica l’intervallo senza di esse",
-      "stockHint": "La giacenza non viene importata: le quantità sono registrate dai movimenti di magazzino e un valore scritto dopo di essi lascerebbe il controllo delle giacenze senza spiegazioni"
+      "stockHint": "La giacenza non viene importata: le quantità sono registrate dai movimenti di magazzino e un valore scritto dopo di essi lascerebbe il controllo delle giacenze senza spiegazioni",
+      "pick": "Scegli un file CSV"
     },
     "columns": {
       "heading": "Colonne e valori consentiti",
@@ -12377,7 +12526,7 @@
     "openSpecialist": "Profilo dello specialista",
     "about": "Informazioni",
     "contacts": "Contatti",
-    "portfolio": "Portfolio",
+    "portfolio": "Portafoglio",
     "languages": "Lingue",
     "skills": "Competenze",
     "experience": "Esperienza",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { countryLabelStored } from "@/lib/country-label";
 import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
@@ -71,7 +72,9 @@ export default async function ExchangeDetailPage({
     id: row.id,
     name: row.name,
     logoUrl: row.logoUrl,
-    country: row.country,
+    // Фид записывает страну словом по-английски («Austria»); человеку её
+    // называет язык страницы (`countryLabelStored` — один автор имени, FO).
+    country: countryLabelStored(locale, null, row.country),
     yearEstablished: row.yearEstablished,
     trustScore: row.trustScore,
     trustScoreRank: row.trustScoreRank,

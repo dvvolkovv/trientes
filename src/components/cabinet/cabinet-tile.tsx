@@ -2,6 +2,11 @@ import Link from "next/link";
 import { ADMIN_TILE } from "@/lib/admin-ui";
 import { LineIcon, type LineIconName } from "@/components/icons/line-icon";
 
+/** Подпись: не длиннее двух строк и ровно две строки высотой. */
+const TILE_LABEL = "mt-1 line-clamp-2 min-h-[2.5em] text-[13px] font-semibold leading-tight";
+/** Перечень под подписью: та же мера, свой кегль. */
+const TILE_HINT = "mt-0.5 line-clamp-2 min-h-[2.75em] text-[10.5px] leading-snug text-muted";
+
 /**
  * Плитка кабинета предприятия (слайс BM). Вид взят из `ADMIN_TILE` — того же
  * модуля, которым сделаны плитки очередей в AN и который владелец одобрил: вторая
@@ -10,6 +15,19 @@ import { LineIcon, type LineIconName } from "@/components/icons/line-icon";
  * Плитка квадратная, и это важно для телефона: две в ряд дают палец шириной
  * примерно в половину экрана, а не ленту пилюль высотой 28 px, в которую надо
  * попасть («пальцем в слово не попасть», правило AN).
+ *
+ * Подпись и строка под ней занимают **по две строки всегда** — и это не отступ
+ * ради красоты. Содержимое прижато к низу (`justify-between`), поэтому высота
+ * нижнего блока задаёт, где окажется подпись: у плитки с коротким перечнем она
+ * стояла ниже, у плитки с длинным — выше, и две плитки одного ряда расходились
+ * по вертикали. Живой замер 19 декабря: на `/ru/cabinet` восемь разных высот
+ * подписи в одной сетке (63…140 px), а у двух плиток предприятия перечень не
+ * влезал в квадрат вовсе и обрывался посреди слова (189 px содержимого в
+ * 173 px плитки). Отсюда ровно два правила: место под две строки держится
+ * всегда, а лишнее обрезается многоточием, а не серединой слова.
+ *
+ * Запас считается в `em`, а не в пикселях: при текстовом увеличении Safari
+ * («Aa») строка растёт вместе со шрифтом, и жёсткая высота оторвалась бы от неё.
  */
 export function CabinetTile({
   href,
@@ -48,9 +66,9 @@ export function CabinetTile({
         aria-disabled="true"
       >
         <div className="flex h-9 w-9 items-center justify-center rounded-[11px] bg-card-alt text-muted-strong"><LineIcon name={icon} className="h-[19px] w-[19px]" /></div>
-        <div>
-          <div className="mt-1 text-[13px] font-semibold leading-tight">{label}</div>
-          {hint ? <div className="mt-0.5 text-[10.5px] leading-snug text-muted">{hint}</div> : null}
+        <div className="min-w-0">
+          <div className={TILE_LABEL}>{label}</div>
+          <div className={TILE_HINT}>{hint}</div>
         </div>
       </div>
     );
@@ -75,7 +93,7 @@ export function CabinetTile({
       >
         <LineIcon name={icon} className="h-[19px] w-[19px]" />
       </div>
-      <div>
+      <div className="min-w-0">
         {value !== null && value !== undefined ? (
           <div
             className={
@@ -87,8 +105,8 @@ export function CabinetTile({
             {value}
           </div>
         ) : null}
-        <div className="mt-1 text-[13px] font-semibold leading-tight">{label}</div>
-        {hint ? <div className="mt-0.5 text-[10.5px] leading-snug text-muted">{hint}</div> : null}
+        <div className={TILE_LABEL}>{label}</div>
+        <div className={TILE_HINT}>{hint}</div>
       </div>
     </Link>
   );

@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
-import { notifyUser } from "@/lib/notify";
+import { notifyInUserLocale } from "@/lib/notify-user-locale";
 import { websiteDomain } from "@/lib/claim-domain";
 import { transferCardOwnership } from "@/lib/coin-card-claim-transfer";
 import {
@@ -186,16 +186,18 @@ export async function checkClaim(claimId: string, signature?: string): Promise<C
     contractVerified: contract?.verifiedAt != null,
   });
 
-  void notifyUser({ source: "market",
+  void notifyInUserLocale({
+    source: "market",
     userId: user.id,
-    text: `🪙 Ownership of the "${claim.card.name}" card is confirmed — it is yours.`,
-    subject: `${claim.card.name}: ownership confirmed`,
+    key: "notify.decision.coinCard.claimConfirmed",
+    vars: { name: claim.card.name },
   }).catch(() => {});
   if (previousSteward && previousSteward !== user.id) {
-    void notifyUser({ source: "market",
+    void notifyInUserLocale({
+      source: "market",
       userId: previousSteward,
-      text: `🪙 The project proved ownership of the "${claim.card.name}" card. Your role is now editor.`,
-      subject: `${claim.card.name}: ownership passed to the project`,
+      key: "notify.decision.coinCard.claimEditor",
+      vars: { name: claim.card.name },
     }).catch(() => {});
   }
 

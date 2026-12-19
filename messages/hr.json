@@ -123,6 +123,11 @@
       "account": "Račun",
       "data": "Podaci",
       "dataNote": "Cijene putem CoinGecko + Binance WS. Osvježava se svakih 10 min, live tickovi za top 20 putem SSE."
+    },
+    "notFound": {
+      "title": "Stranica nije pronađena",
+      "text": "Stranica koju tražite ne postoji ili više nije javno dostupna",
+      "home": "Na početnu stranicu"
     }
   },
   "home": {
@@ -306,6 +311,7 @@
     "name": "Naziv",
     "symbol": "Simbol",
     "coingeckoIdOptional": "CoinGecko ID (neobavezno)",
+    "coingeckoIdPlaceholder": "na primjer, bitcoin",
     "reason": "Razlog / kontekst",
     "submit": "Pošaljite",
     "submitting": "Slanje…",
@@ -2424,6 +2430,7 @@
       "kindLabel": "Vrsta dokumenta",
       "titleLabel": "Naslov (neobavezno)",
       "fileLabel": "Prenijeti datoteku",
+      "uploading": "Učitavanje…",
       "fileHint": "PDF, PNG, JPEG ili WebP, do 10 MB.",
       "urlLabel": "Ili poveznica na vašu web-stranicu",
       "addUrl": "Dodati poveznicu",
@@ -2682,7 +2689,11 @@
         "rejected": "Provjera nije prihvaćena. Ispraviti navedeno u nastavku i poslati ponovno",
         "cta": "Poslati dokumente"
       }
-    }
+    },
+    "logoFileLabel": "Odabrati datoteku logotipa",
+    "logoUploading": "Učitavanje…",
+    "kybFileLabel": "Odabrati dokument",
+    "kybUploading": "Učitavanje…"
   },
   "cabinet": {
     "kicker": "Odjeljak · Profil",
@@ -3833,7 +3844,8 @@
       "unlockSource": "Poveznica izvora",
       "nativeChain": "Mreža kovanice",
       "nativeChainHint": "Odaberite mrežu ako je njezin čvor javno čitljiv — podaci o ponudi i brzini tada dolaze iz samog lanca",
-      "nativeChainOther": "Druga mreža (on-chain čitanje nije dostupno)"
+      "nativeChainOther": "Druga mreža (on-chain čitanje nije dostupno)",
+      "upload": "Odabrati datoteku logotipa"
     },
     "manage": {
       "status": {
@@ -4985,6 +4997,137 @@
         "body": "Zatvorili smo vaš zahtjev za podršku. Cijela prepiska ostaje u vašem profilu.",
         "bodyWithReason": "Zatvorili smo vaš zahtjev za podršku. {reason}"
       }
+    },
+    "decision": {
+      "point": {
+        "approved": {
+          "subject": "Lokacija odobrena: {name}",
+          "text": "✅ Vaša lokacija „{name}” je odobrena i sada je vidljiva u navigatoru"
+        },
+        "rejected": {
+          "subject": "Lokacija nije odobrena: {name}",
+          "text": "❌ Vaša lokacija „{name}” nije odobrena\nRazlog: {reason}"
+        }
+      },
+      "company": {
+        "approved": {
+          "subject": "Tvrtka odobrena: {name}",
+          "text": "✅ Vaša tvrtka „{name}” je odobrena na Trientes"
+        },
+        "rejected": {
+          "subject": "Tvrtka nije odobrena: {name}",
+          "text": "❌ Vaša tvrtka „{name}” nije odobrena\nRazlog: {reason}"
+        }
+      },
+      "companyRevision": {
+        "approved": {
+          "subject": "Promjene tvrtke odobrene: {name}",
+          "text": "✅ Promjene na kartici vaše tvrtke „{name}” su odobrene"
+        },
+        "rejected": {
+          "subject": "Promjene tvrtke nisu prihvaćene: {name}",
+          "text": "❌ Promjene na kartici vaše tvrtke „{name}” nisu prihvaćene\nRazlog: {reason}"
+        }
+      },
+      "exchange": {
+        "approved": {
+          "subject": "Burza odobrena: {name}",
+          "text": "✅ Vaša burza „{name}” je odobrena na Trientes"
+        },
+        "rejected": {
+          "subject": "Burza nije odobrena: {name}",
+          "text": "❌ Vaša burza „{name}” nije odobrena\nRazlog: {reason}"
+        }
+      },
+      "fintech": {
+        "approved": {
+          "subject": "Usluga odobrena: {name}",
+          "text": "✅ Vaša usluga „{name}” je odobrena na Trientes"
+        },
+        "rejected": {
+          "subject": "Usluga nije odobrena: {name}",
+          "text": "❌ Vaša usluga „{name}” nije odobrena\nRazlog: {reason}"
+        }
+      },
+      "kyb": {
+        "approved": {
+          "subject": "Verifikacija odobrena: {name}",
+          "text": "🔒 Verifikacija „{name}“ je odobrena. Vaša tvrtka sada ima oznaku potvrde"
+        },
+        "rejected": {
+          "subject": "Verifikacija nije odobrena: {name}",
+          "text": "🔒 Verifikacija „{name}” nije odobrena\nRazlog: {reason}"
+        }
+      },
+      "coinRequest": {
+        "approved": {
+          "subject": "Zahtjev za kovanicu odobren: {symbol}",
+          "text": "✅ Vaš zahtjev za kovanicu „{name} ({symbol})” je odobren. Kovanica će se pojaviti na stranici unutar otprilike pola sata."
+        },
+        "rejected": {
+          "subject": "Zahtjev za kovanicu nije odobren: {symbol}",
+          "text": "❌ Vaš zahtjev za kovanicu „{name} ({symbol})” nije odobren\nRazlog: {reason}\nMožete poslati novi zahtjev s ispravljenim podacima."
+        }
+      },
+      "ad": {
+        "approved": {
+          "subject": "Baner je odobren: {name}",
+          "text": "✅ Vaš baner „{name}” je odobren i sada je aktivan."
+        },
+        "rejected": {
+          "subject": "Baner nije prihvaćen: {name}",
+          "text": "❌ Vaš baner „{name}” nije prihvaćen\nRazlog: {reason}"
+        }
+      },
+      "coinCard": {
+        "changeApplied": {
+          "subject": "{name} je ažuriran",
+          "text": "✅ Vaša izmjena za „{name}” je aktivna."
+        },
+        "changeRejected": {
+          "subject": "{name}: izmjena nije prihvaćena",
+          "text": "❌ Vaša izmjena za „{name}” nije prihvaćena: {reason}"
+        },
+        "changeClosed": {
+          "subject": "{name}: izmjena je zatvorena",
+          "text": "❌ Vaša izmjena za „{name}” ne može prikupiti potrebne potpise i zatvorena je."
+        },
+        "signaturesCollected": {
+          "subject": "{name}: potpisi prikupljeni",
+          "text": "✅ Vaša izmjena za „{name}” prikupila je dovoljno potpisa."
+        },
+        "signatureNeeded": {
+          "subject": "{name}: potreban je vaš potpis",
+          "text": "✍️ Izmjena za „{name}” čeka vaš potpis."
+        },
+        "ownerTransferred": {
+          "subject": "{name}: vlasništvo je preneseno",
+          "text": "🪙 Sada ste vlasnik kartice „{name}”."
+        },
+        "claimConfirmed": {
+          "subject": "{name}: vlasništvo potvrđeno",
+          "text": "🪙 Vlasništvo nad karticom „{name}” je potvrđeno — kartica je vaša."
+        },
+        "claimEditor": {
+          "subject": "{name}: vlasništvo je preneseno na projekt",
+          "text": "🪙 Projekt je dokazao vlasništvo nad karticom „{name}”. Vaša je uloga sada urednik."
+        },
+        "memberAdded": {
+          "subject": "Dodani ste u {name}",
+          "text": "🪙 Dodani ste na karticu kovanice „{name}” kao {role}."
+        }
+      }
+    },
+    "teamInvite": {
+      "accepted": {
+        "subject": "Poziv u tim prihvaćen",
+        "text": "🤝 Poziv u tim za „{company}“: prihvatio/la {who}"
+      },
+      "declined": {
+        "subject": "Poziv u tim odbijen",
+        "text": "🤝 Poziv u tim za „{company}“: odbio/la {who}"
+      },
+      "someone": "Netko"
     }
   },
   "captcha": {
@@ -7036,6 +7179,7 @@
       "discount": "Popust, %",
       "discountHint": "Unesite cijenu ili popust, ne oboje. Popust se primjenjuje na sljedeću manje specifičnu stavku koja ima cijenu — tako da promjena osnovne cijene sa sobom nosi i distributersku stopu.",
       "minQty": "Od količine",
+      "unit": "Jedinica",
       "country": "Država (ISO kod)",
       "countryHint": "Ostavite prazno za bilo koju državu.",
       "validFrom": "Vrijedi od",
@@ -7430,7 +7574,10 @@
         "gone": "Skica je nestala — skice se čuvaju jedan dan",
         "bad_type": "Datoteka nije slika koju prihvaćamo"
       }
-    }
+    },
+    "photosPick": "Odabrati fotografije",
+    "videoPick": "Odabrati video",
+    "documentPick": "Odabrati dokument"
   },
   "scanner": {
     "open": "Skenirati",
@@ -10412,7 +10559,8 @@
     "media": {
       "uploading": "Učitavanje…",
       "hint": "Još najviše {left} datoteka, 8 MB svaka. PNG, JPEG, WebP ili PDF.",
-      "full": "Dosegnuto je ograničenje broja datoteka za ovaj dokument."
+      "full": "Dosegnuto je ograničenje broja datoteka za ovaj dokument.",
+      "pick": "Odabrati fotografije"
     },
     "err": {
       "unauth": "Najprije se prijavite.",
@@ -11562,7 +11710,8 @@
       "formatHint": "CSV s retkom zaglavlja. Excel i Numbers sami spremaju CSV; čitaju se razdjeljnici zarez, točka-zarez i tabulator. Datoteka mora biti UTF-8.",
       "limits": "Do {rows} redaka i {kb} KB po datoteci.",
       "noPrices": "Nemate ovlasti za cijene, pa će datoteka sa stupcima cijena biti odbijena. Učitajte asortiman bez njih.",
-      "stockHint": "Zaliha se ne uvozi: količine se evidentiraju skladišnim kretanjima, a brojka upisana mimo njih ostavila bi reviziju zaliha bez objašnjenja."
+      "stockHint": "Zaliha se ne uvozi: količine se evidentiraju skladišnim kretanjima, a brojka upisana mimo njih ostavila bi reviziju zaliha bez objašnjenja.",
+      "pick": "Odabrati CSV datoteku"
     },
     "columns": {
       "heading": "Stupci i dopuštene vrijednosti",

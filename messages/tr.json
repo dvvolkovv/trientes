@@ -123,6 +123,11 @@
       "account": "Hesap",
       "data": "Veri",
       "dataNote": "Fiyatlar CoinGecko + Binance WS üzerinden. Her 10 dakikada bir yenilenir, ilk 20 için SSE ile canlı tikler"
+    },
+    "notFound": {
+      "title": "Sayfa bulunamadı",
+      "text": "Aradığınız sayfa mevcut değil veya artık herkese açık değil",
+      "home": "Ana sayfaya git"
     }
   },
   "home": {
@@ -306,6 +311,7 @@
     "name": "Ad",
     "symbol": "Sembol",
     "coingeckoIdOptional": "CoinGecko ID (isteğe bağlı)",
+    "coingeckoIdPlaceholder": "örneğin bitcoin",
     "reason": "Sebep / bağlam",
     "submit": "Gönder",
     "submitting": "Gönderiliyor…",
@@ -2424,6 +2430,7 @@
       "kindLabel": "Belge türü",
       "titleLabel": "Başlık (isteğe bağlı)",
       "fileLabel": "Dosya yükle",
+      "uploading": "Yükleniyor…",
       "fileHint": "PDF, PNG, JPEG veya WebP, en fazla 10 MB.",
       "urlLabel": "Ya da kendi sitenize bir bağlantı",
       "addUrl": "Bağlantı ekle",
@@ -2682,7 +2689,11 @@
         "rejected": "Kontrol kabul edilmedi. Aşağıda belirtilenleri düzeltin ve yeniden gönderin",
         "cta": "Belgeleri gönder"
       }
-    }
+    },
+    "logoFileLabel": "Bir logo dosyası seç",
+    "logoUploading": "Yükleniyor…",
+    "kybFileLabel": "Bir belge seç",
+    "kybUploading": "Yükleniyor…"
   },
   "cabinet": {
     "kicker": "Bölüm · Kabin",
@@ -3833,7 +3844,8 @@
       "unlockSource": "Kaynak bağlantısı",
       "nativeChain": "Paranın ağı",
       "nativeChainHint": "Düğümü herkese açık olan ağı seçin: arz ve hız doğrudan zincirden okunur.",
-      "nativeChainOther": "Başka bir ağ (zincir okunamıyor)"
+      "nativeChainOther": "Başka bir ağ (zincir okunamıyor)",
+      "upload": "Bir logo dosyası seç"
     },
     "manage": {
       "status": {
@@ -4985,6 +4997,137 @@
         "body": "Destek talebinizi kapattık. Tam konuşma geçmişi panelinizde duruyor",
         "bodyWithReason": "Destek talebinizi kapattık. {reason}"
       }
+    },
+    "decision": {
+      "point": {
+        "approved": {
+          "subject": "Nokta onaylandı: {name}",
+          "text": "✅ “{name}” noktanız onaylandı ve artık gezgin üzerinde görünüyor"
+        },
+        "rejected": {
+          "subject": "Nokta onaylanmadı: {name}",
+          "text": "❌ “{name}” noktanız onaylanmadı.\nSebep: {reason}"
+        }
+      },
+      "company": {
+        "approved": {
+          "subject": "Şirket onaylandı: {name}",
+          "text": "✅ “{name}” adlı şirketiniz Trientes'te onaylandı."
+        },
+        "rejected": {
+          "subject": "Şirket onaylanmadı: {name}",
+          "text": "❌ “{name}” adlı şirketiniz onaylanmadı.\nSebep: {reason}"
+        }
+      },
+      "companyRevision": {
+        "approved": {
+          "subject": "Şirket değişiklikleri onaylandı: {name}",
+          "text": "✅ “{name}” şirket kartınızdaki değişiklikler onaylandı."
+        },
+        "rejected": {
+          "subject": "Şirket değişiklikleri kabul edilmedi: {name}",
+          "text": "❌ “{name}” şirket kartınızdaki değişiklikler kabul edilmedi.\nSebep: {reason}"
+        }
+      },
+      "exchange": {
+        "approved": {
+          "subject": "Borsa onaylandı: {name}",
+          "text": "✅ “{name}” adlı borsanız Trientes'te onaylandı."
+        },
+        "rejected": {
+          "subject": "Borsa onaylanmadı: {name}",
+          "text": "❌ “{name}” adlı borsanız onaylanmadı.\nSebep: {reason}"
+        }
+      },
+      "fintech": {
+        "approved": {
+          "subject": "Hizmet onaylandı: {name}",
+          "text": "✅ “{name}” adlı hizmetiniz Trientes'te onaylandı."
+        },
+        "rejected": {
+          "subject": "Hizmet onaylanmadı: {name}",
+          "text": "❌ “{name}” adlı hizmetiniz onaylanmadı.\nSebep: {reason}"
+        }
+      },
+      "kyb": {
+        "approved": {
+          "subject": "Doğrulama onaylandı: {name}",
+          "text": "🔒 “{name}” doğrulaması onaylandı. Şirketiniz artık doğrulanmış işareti gösteriyor"
+        },
+        "rejected": {
+          "subject": "Doğrulama onaylanmadı: {name}",
+          "text": "🔒 “{name}” doğrulaması onaylanmadı.\nSebep: {reason}"
+        }
+      },
+      "coinRequest": {
+        "approved": {
+          "subject": "Coin isteği onaylandı: {symbol}",
+          "text": "✅ “{name} ({symbol})” coin isteğiniz onaylandı. Coin yaklaşık yarım saat içinde sitede görünecek."
+        },
+        "rejected": {
+          "subject": "Coin isteği onaylanmadı: {symbol}",
+          "text": "❌ “{name} ({symbol})” coin isteğiniz onaylanmadı.\nSebep: {reason}\nDüzeltilmiş verilerle yeni bir istek gönderebilirsiniz."
+        }
+      },
+      "ad": {
+        "approved": {
+          "subject": "Banner öğesi onaylandı: {name}",
+          "text": "✅ “{name}” banner öğeniz onaylandı ve şu anda yayında."
+        },
+        "rejected": {
+          "subject": "Banner öğesi kabul edilmedi: {name}",
+          "text": "❌ “{name}” banner öğeniz kabul edilmedi.\nSebep: {reason}"
+        }
+      },
+      "coinCard": {
+        "changeApplied": {
+          "subject": "{name} güncellendi",
+          "text": "✅ “{name}” için yaptığınız değişiklik yayında."
+        },
+        "changeRejected": {
+          "subject": "{name}: değişiklik kabul edilmedi",
+          "text": "❌ “{name}” için yaptığınız değişiklik kabul edilmedi: {reason}"
+        },
+        "changeClosed": {
+          "subject": "{name}: değişiklik kapatıldı",
+          "text": "❌ “{name}” için yaptığınız değişiklik gerekli imzaları toplayamadı ve kapatıldı."
+        },
+        "signaturesCollected": {
+          "subject": "{name}: imzalar toplandı",
+          "text": "✅ “{name}” için yaptığınız değişiklik yeterli sayıda imza topladı."
+        },
+        "signatureNeeded": {
+          "subject": "{name}: imzanız gerekli",
+          "text": "✍️ “{name}” için yapılan bir değişiklik imzanızı bekliyor."
+        },
+        "ownerTransferred": {
+          "subject": "{name}: sahiplik devredildi",
+          "text": "🪙 Artık “{name}” kartının sahibisiniz."
+        },
+        "claimConfirmed": {
+          "subject": "{name}: sahiplik onaylandı",
+          "text": "🪙 “{name}” kartının sahipliği onaylandı — kart artık sizin."
+        },
+        "claimEditor": {
+          "subject": "{name}: sahiplik projeye geçti",
+          "text": "🪙 Proje, “{name}” kartının sahipliğini kanıtladı. Rolünüz artık editör."
+        },
+        "memberAdded": {
+          "subject": "{name} kartına eklendiniz",
+          "text": "🪙 “{name}” coin kartına {role} olarak eklendiniz."
+        }
+      }
+    },
+    "teamInvite": {
+      "accepted": {
+        "subject": "Ekip daveti kabul edildi",
+        "text": "🤝 “{company}” için ekip daveti: {who} tarafından kabul edildi"
+      },
+      "declined": {
+        "subject": "Ekip daveti reddedildi",
+        "text": "🤝 “{company}” için ekip daveti: {who} tarafından reddedildi"
+      },
+      "someone": "Biri"
     }
   },
   "captcha": {
@@ -7036,6 +7179,7 @@
       "discount": "İndirim, %",
       "discountHint": "Ya bir fiyat ya da bir indirim girin, ikisini birden değil. İndirim, fiyatı olan bir sonraki daha az özel satıra uygulanır — böylece taban fiyatı değiştirmek bayi oranını da beraberinde taşır.",
       "minQty": "Minimum miktar",
+      "unit": "Birim",
       "country": "Ülke (ISO kodu)",
       "countryHint": "Tüm ülkeler için boş bırakın.",
       "validFrom": "Geçerlilik başlangıcı",
@@ -7430,7 +7574,10 @@
         "gone": "Taslak silindi — taslaklar bir gün boyunca saklanır.",
         "bad_type": "Dosya kabul ettiğimiz bir görsel türünde değil."
       }
-    }
+    },
+    "photosPick": "Fotoğrafları seç",
+    "videoPick": "Bir video seç",
+    "documentPick": "Bir belge seç"
   },
   "scanner": {
     "open": "Tara",
@@ -10412,7 +10559,8 @@
     "media": {
       "uploading": "Yükleniyor…",
       "hint": "En fazla {left} dosya daha, her biri 8 MB. PNG, JPEG, WebP veya PDF.",
-      "full": "Bu belge için dosya sınırına ulaşıldı."
+      "full": "Bu belge için dosya sınırına ulaşıldı.",
+      "pick": "Fotoğraf seç"
     },
     "err": {
       "unauth": "Önce oturum açın.",
@@ -11562,7 +11710,8 @@
       "formatHint": "Başlık satırlı CSV. Excel ve Numbers CSV'yi kendileri kaydeder; virgül, noktalı virgül ve sekme ayırıcıları okunur. Dosya UTF-8 olmalıdır.",
       "limits": "Dosya başına en fazla {rows} satır ve {kb} KB.",
       "noPrices": "Fiyatlara erişim yetkiniz yok, bu nedenle fiyat sütunları olan bir dosya reddedilir. Onlar olmadan yükleyin.",
-      "stockHint": "Stok içe aktarılmaz: miktarlar depo hareketleriyle kaydedilir ve onların üstünden yazılan bir değer stok denetimini açıklamasız bırakır."
+      "stockHint": "Stok içe aktarılmaz: miktarlar depo hareketleriyle kaydedilir ve onların üstünden yazılan bir değer stok denetimini açıklamasız bırakır.",
+      "pick": "Bir CSV dosyası seç"
     },
     "columns": {
       "heading": "Sütunlar ve izin verilen değerler",

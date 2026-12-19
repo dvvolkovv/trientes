@@ -123,6 +123,11 @@
       "account": "Konto",
       "data": "Dane",
       "dataNote": "Ceny z CoinGecko + Binance WS. Odświeżanie co 10 min, live ticki dla top 20 przez SSE"
+    },
+    "notFound": {
+      "title": "Strona nie znaleziona",
+      "text": "Strona, której szukasz, nie istnieje albo nie jest już publiczna",
+      "home": "Na stronę główną"
     }
   },
   "home": {
@@ -306,6 +311,7 @@
     "name": "Nazwa",
     "symbol": "Symbol",
     "coingeckoIdOptional": "CoinGecko ID (opcjonalnie)",
+    "coingeckoIdPlaceholder": "na przykład bitcoin",
     "reason": "Powód / kontekst",
     "submit": "Wyślij",
     "submitting": "Wysyłanie…",
@@ -2424,6 +2430,7 @@
       "kindLabel": "Rodzaj dokumentu",
       "titleLabel": "Tytuł (opcjonalnie)",
       "fileLabel": "Prześlij plik",
+      "uploading": "Wgrywanie…",
       "fileHint": "PDF, PNG, JPEG lub WebP, do 10 MB.",
       "urlLabel": "Albo link do Twojej własnej strony",
       "addUrl": "Dodaj link",
@@ -2682,7 +2689,11 @@
         "rejected": "Weryfikacja nie została zaakceptowana. Popraw wskazane poniżej elementy i wyślij zgłoszenie ponownie.",
         "cta": "Wyślij dokumenty"
       }
-    }
+    },
+    "logoFileLabel": "Wybierz plik z logo",
+    "logoUploading": "Wgrywanie…",
+    "kybFileLabel": "Wybierz dokument",
+    "kybUploading": "Wgrywanie…"
   },
   "cabinet": {
     "kicker": "Sekcja · Panel",
@@ -2782,7 +2793,7 @@
       "channels": {
         "title": "Kanały dostarczania",
         "telegram": "Telegram",
-        "email": "Email",
+        "email": "E-mail",
         "telegramNotLinked": "Zaloguj się raz przez Telegram, aby włączyć.",
         "emailNotSet": "Dodaj email w swoim profilu, aby włączyć.",
         "emailNotVerified": "Najpierw zweryfikuj swój email, aby włączyć.",
@@ -3034,7 +3045,7 @@
       "field": {
         "photo": "Zdjęcie",
         "name": "Imię i nazwisko",
-        "email": "Email",
+        "email": "E-mail",
         "phone": "Telefon",
         "city": "Miasto i kraj",
         "languages": "Języki",
@@ -3202,7 +3213,7 @@
     "description": "Opis",
     "website": "Strona internetowa",
     "country": "Kraj",
-    "email": "Email",
+    "email": "E-mail",
     "phone": "Telefon",
     "address": "Adres",
     "logoUrl": "URL logo",
@@ -3248,8 +3259,8 @@
       "EXCHANGE": "Giełda",
       "CUSTODY": "Depozyt",
       "PAYMENTS": "Płatności",
-      "ONRAMP": "On-ramp",
-      "OFFRAMP": "Off-ramp"
+      "ONRAMP": "Wymiana na krypto",
+      "OFFRAMP": "Wymiana na fiat"
     },
     "kyc": {
       "NONE": "Bez KYC",
@@ -3442,7 +3453,7 @@
     "legalEntity": "Osoba prawna",
     "jurisdiction": "Jurysdykcja",
     "teamDoxxed": "Zespół jest publicznie ujawniony",
-    "mediaKit": "Media kit",
+    "mediaKit": "Pakiet medialny",
     "video": "Wideo",
     "sections": {
       "about": "O projekcie",
@@ -3833,7 +3844,8 @@
       "unlockSource": "Link do źródła",
       "nativeChain": "Sieć monety",
       "nativeChainHint": "Wybierz sieć, jeśli jej node jest publicznie odczytywalny — podaż i szybkość będą wtedy pochodzić bezpośrednio z blockchaina.",
-      "nativeChainOther": "Inna sieć (odczyt on-chain niedostępny)"
+      "nativeChainOther": "Inna sieć (odczyt on-chain niedostępny)",
+      "upload": "Wybierz plik logo"
     },
     "manage": {
       "status": {
@@ -3945,7 +3957,7 @@
       "identifierPlaceholder": "nazwa użytkownika lub e-mail",
       "role": {
         "OWNER": "Właściciel",
-        "ADMIN": "Admin",
+        "ADMIN": "Administrator",
         "EDITOR": "Edytor",
         "VIEWER": "Podgląd"
       },
@@ -4985,6 +4997,137 @@
         "body": "Zamknęliśmy Twoje zgłoszenie do wsparcia. Cała rozmowa zostaje w Twoim panelu",
         "bodyWithReason": "Zamknęliśmy Twoje zgłoszenie do wsparcia. {reason}"
       }
+    },
+    "decision": {
+      "point": {
+        "approved": {
+          "subject": "Miejsce zatwierdzone: {name}",
+          "text": "✅ Twoje miejsce „{name}” zostało zatwierdzone i jest już widoczne w nawigatorze."
+        },
+        "rejected": {
+          "subject": "Miejsce niezatwierdzone: {name}",
+          "text": "❌ Twoje miejsce „{name}” nie zostało zatwierdzone.\nPowód: {reason}"
+        }
+      },
+      "company": {
+        "approved": {
+          "subject": "Firma zatwierdzona: {name}",
+          "text": "✅ Twoja firma „{name}” została zatwierdzona w Trientes."
+        },
+        "rejected": {
+          "subject": "Firma niezatwierdzona: {name}",
+          "text": "❌ Twoja firma „{name}” nie została zatwierdzona.\nPowód: {reason}"
+        }
+      },
+      "companyRevision": {
+        "approved": {
+          "subject": "Zmiany firmy zatwierdzone: {name}",
+          "text": "✅ Zmiany na Twojej karcie firmy „{name}” zostały zatwierdzone."
+        },
+        "rejected": {
+          "subject": "Zmiany firmy niezaakceptowane: {name}",
+          "text": "❌ Zmiany na Twojej karcie firmy „{name}” nie zostały zaakceptowane.\nPowód: {reason}"
+        }
+      },
+      "exchange": {
+        "approved": {
+          "subject": "Giełda zatwierdzona: {name}",
+          "text": "✅ Twoja giełda „{name}” została zatwierdzona w Trientes."
+        },
+        "rejected": {
+          "subject": "Giełda niezatwierdzona: {name}",
+          "text": "❌ Twoja giełda „{name}” nie została zatwierdzona\nPowód: {reason}"
+        }
+      },
+      "fintech": {
+        "approved": {
+          "subject": "Usługa zatwierdzona: {name}",
+          "text": "✅ Twoja usługa „{name}” została zatwierdzona w Trientes."
+        },
+        "rejected": {
+          "subject": "Usługa niezatwierdzona: {name}",
+          "text": "❌ Twoja usługa „{name}” nie została zatwierdzona\nPowód: {reason}"
+        }
+      },
+      "kyb": {
+        "approved": {
+          "subject": "Weryfikacja zatwierdzona: {name}",
+          "text": "🔒 Weryfikacja „{name}” została zatwierdzona. Twoja firma ma teraz widoczny znak weryfikacji."
+        },
+        "rejected": {
+          "subject": "Weryfikacja niezatwierdzona: {name}",
+          "text": "🔒 Weryfikacja „{name}” nie została zatwierdzona\nPowód: {reason}"
+        }
+      },
+      "coinRequest": {
+        "approved": {
+          "subject": "Zgłoszenie monety zatwierdzone: {symbol}",
+          "text": "✅ Twoje zgłoszenie monety „{name} ({symbol})” zostało zatwierdzone. Moneta pojawi się na stronie w ciągu około pół godziny."
+        },
+        "rejected": {
+          "subject": "Zgłoszenie monety niezatwierdzone: {symbol}",
+          "text": "❌ Twoje zgłoszenie monety „{name} ({symbol})” nie zostało zatwierdzone\nPowód: {reason}\nMożesz wysłać nowe zgłoszenie z poprawionymi danymi."
+        }
+      },
+      "ad": {
+        "approved": {
+          "subject": "Baner zatwierdzony: {name}",
+          "text": "✅ Twój baner „{name}” został zatwierdzony i jest już aktywny."
+        },
+        "rejected": {
+          "subject": "Baner niezaakceptowany: {name}",
+          "text": "❌ Twój baner „{name}” nie został zaakceptowany\nPowód: {reason}"
+        }
+      },
+      "coinCard": {
+        "changeApplied": {
+          "subject": "{name} zaktualizowano",
+          "text": "✅ Twoja zmiana w „{name}” jest już widoczna."
+        },
+        "changeRejected": {
+          "subject": "{name}: zmiana niezaakceptowana",
+          "text": "❌ Twoja zmiana w „{name}” nie została zaakceptowana: {reason}"
+        },
+        "changeClosed": {
+          "subject": "{name}: zmiana zamknięta",
+          "text": "❌ Twoja zmiana w „{name}” nie może zebrać wymaganych podpisów i została zamknięta."
+        },
+        "signaturesCollected": {
+          "subject": "{name}: zebrano podpisy",
+          "text": "✅ Twoja zmiana w „{name}” zebrała wystarczającą liczbę podpisów."
+        },
+        "signatureNeeded": {
+          "subject": "{name}: potrzebny jest Twój podpis",
+          "text": "✍️ Zmiana w „{name}” czeka na Twój podpis."
+        },
+        "ownerTransferred": {
+          "subject": "{name}: własność przeniesiona",
+          "text": "🪙 Jesteś teraz właścicielem karty „{name}”."
+        },
+        "claimConfirmed": {
+          "subject": "{name}: własność potwierdzona",
+          "text": "🪙 Własność karty „{name}” została potwierdzona — karta należy do Ciebie."
+        },
+        "claimEditor": {
+          "subject": "{name}: własność przekazana projektowi",
+          "text": "🪙 Projekt potwierdził własność karty „{name}”. Twoja rola to teraz edytor."
+        },
+        "memberAdded": {
+          "subject": "Dodano do {name}",
+          "text": "🪙 Dodano Cię do karty monety „{name}” jako {role}."
+        }
+      }
+    },
+    "teamInvite": {
+      "accepted": {
+        "subject": "Zaproszenie do zespołu przyjęte",
+        "text": "🤝 Zaproszenie do zespołu „{company}”: zaakceptowane przez {who}."
+      },
+      "declined": {
+        "subject": "Zaproszenie do zespołu odrzucone",
+        "text": "🤝 Zaproszenie do zespołu „{company}”: odrzucone przez {who}."
+      },
+      "someone": "Ktoś"
     }
   },
   "captcha": {
@@ -7036,6 +7179,7 @@
       "discount": "Rabat, %",
       "discountHint": "Albo cena, albo rabat — nie oba naraz. Rabat dotyczy najbliższej mniej szczegółowej linii, która ma cenę — więc zmiana ceny bazowej przenosi ze sobą stawkę dealerską.",
       "minQty": "Od ilości",
+      "unit": "Jednostka",
       "country": "Kraj (kod ISO)",
       "countryHint": "Zostaw puste dla dowolnego kraju.",
       "validFrom": "Ważne od",
@@ -7179,7 +7323,7 @@
       "stopAgain": "Naciśnij ponownie, aby zatrzymać",
       "running": "Wyprzedaż trwa do {date}",
       "runningDiscount": "Rabat {percent}%",
-      "runningCashback": "Cashback {percent}%",
+      "runningCashback": "cashback {percent}%",
       "runningPlace": "Tylko w: {place}",
       "runningUrgent": "Oznaczona jako pilna wyprzedaż",
       "runningBulk": "Transakcje na cały stan magazynowy są otwarte",
@@ -7430,7 +7574,10 @@
         "gone": "Szkic zniknął — szkice są przechowywane przez jeden dzień.",
         "bad_type": "Plik nie jest obrazem, który akceptujemy."
       }
-    }
+    },
+    "photosPick": "Wybierz zdjęcia",
+    "videoPick": "Wybierz wideo",
+    "documentPick": "Wybierz dokument"
   },
   "scanner": {
     "open": "Skanuj",
@@ -10412,7 +10559,8 @@
     "media": {
       "uploading": "Przesyłanie…",
       "hint": "Możesz dodać jeszcze maks. {left} plików, po 8 MB każdy. PNG, JPEG, WebP lub PDF.",
-      "full": "Osiągnięto limit plików dla tego dokumentu."
+      "full": "Osiągnięto limit plików dla tego dokumentu.",
+      "pick": "Wybierz zdjęcia"
     },
     "err": {
       "unauth": "Najpierw się zaloguj.",
@@ -11562,7 +11710,8 @@
       "formatHint": "CSV z wierszem nagłówka. Excel i Numbers same zapisują CSV; obsługiwane są przecinek, średnik i tabulator jako separatory. Plik musi być w UTF-8",
       "limits": "Do {rows} wierszy i {kb} KB na plik",
       "noPrices": "Nie masz prawa do cen, więc plik z kolumnami cen zostanie odrzucony. Wgraj zakres bez nich.",
-      "stockHint": "Stan magazynowy nie jest importowany: ilości są zapisywane przez ruchy magazynowe, a liczba wpisana obok nich zostawiłaby audyt stanu magazynowego bez wyjaśnienia."
+      "stockHint": "Stan magazynowy nie jest importowany: ilości są zapisywane przez ruchy magazynowe, a liczba wpisana obok nich zostawiłaby audyt stanu magazynowego bez wyjaśnienia.",
+      "pick": "Wybierz plik CSV"
     },
     "columns": {
       "heading": "Kolumny i dozwolone wartości",

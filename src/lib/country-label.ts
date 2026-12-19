@@ -16,7 +16,7 @@
  * по регионам в клиентском файле не компилируется мимо.
  */
 
-import { COUNTRIES } from "@/lib/countries";
+import { COUNTRIES, countryCodeFromName } from "@/lib/countries";
 
 export type CountryNames = Record<string, string>;
 
@@ -49,4 +49,27 @@ export function countryNames(locale: string): CountryNames {
   const out: CountryNames = {};
   for (const c of COUNTRIES) out[c.code] = countryLabel(locale, c.code);
   return out;
+}
+
+/**
+ * Имя страны там, где в базе лежит и код, и имя словом.
+ *
+ * Карточка предприятия хранит `countryCode` («AT») и `country` («Austria»):
+ * второе записала форма, подставив английское имя реестра, и оно же выходило на
+ * русский экран строкой «СТРАНА: Austria» (живой обход 19 декабря). Код —
+ * факт, имя — показ, поэтому имя считаем по коду; кода нет — пробуем разобрать
+ * сохранённое имя; не разобралось — показываем как есть (правило «чужое слово
+ * честнее выдуманного»).
+ */
+export function countryLabelStored(
+  locale: string,
+  code: string | null | undefined,
+  stored: string | null | undefined,
+): string | null {
+  const byCode = code ? countryLabel(locale, code) : "";
+  if (byCode) return byCode;
+  const guessed = countryCodeFromName(stored);
+  if (guessed) return countryLabel(locale, guessed);
+  const raw = (stored ?? "").trim();
+  return raw === "" ? null : raw;
 }

@@ -1,10 +1,12 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState, useTransition, useMemo } from "react";
+import { FilePicker } from "@/components/common/file-picker";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { saveCompanyProfile } from "@/app/actions/company";
 import { COUNTRIES } from "@/lib/countries";
+import { useCountryName } from "@/components/common/country-names";
 import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
 import { MERCHANT_CATEGORIES } from "@/lib/merchant-categories";
 import { INDUSTRIES, INDUSTRY_CUSTOM_MAX } from "@/lib/industries";
@@ -43,6 +45,24 @@ type Doc = { kind: string; url: string; label: string | null };
 
 const DOC_KINDS = ["REGISTRATION_CERT", "TAX_CERT", "ID", "OTHER"] as const;
 
+/**
+ * Страны в выборе — на языке страницы и по его же алфавиту.
+ *
+ * Реестр `COUNTRIES` держит английские имена ключами (слайс FO), и список,
+ * собранный из них, выходил на русский экран словами «Austria», «Germany» —
+ * ровно то, что владелец увидел 19 декабря в карточке предприятия. Имя берём из
+ * карты сервера (`useCountryName`: один автор имени на проект), порядок —
+ * `localeCompare`, потому что алфавит у каждого языка свой.
+ */
+function useSortedCountries() {
+  const locale = useLocale();
+  const name = useCountryName();
+  return useMemo(
+    () => COUNTRIES.map((c) => ({ code: c.code, label: name(c.code) })).sort((a, b) => a.label.localeCompare(b.label, locale)),
+    [name, locale],
+  );
+}
+
 export function CompanyProfileForm({
   companyId,
   initial,
@@ -74,6 +94,7 @@ export function CompanyProfileForm({
   acquiringCoins?: string[];
 }) {
   const t = useTranslations("business");
+  const countries = useSortedCountries();
   const tk = useTranslations("business.kyb");
   const tCard = useTranslations("companyCard");
   const router = useRouter();
@@ -285,16 +306,11 @@ export function CompanyProfileForm({
               )}
             </div>
             <div className="min-w-0 flex-1">
-              <input
-                type="file"
+              <FilePicker
+                label={logoUploading ? t("logoUploading") : t("logoFileLabel")}
                 accept="image/png,image/jpeg,image/webp"
                 disabled={logoUploading || pending}
-                onChange={(e) => {
-                  const file = e.target.files?.[0];
-                  if (file) void uploadLogo(file);
-                  e.target.value = "";
-                }}
-                className="text-[12px]"
+                onFiles={(files) => void uploadLogo(files[0]!)}
               />
               <p className="mt-1 text-[11px] text-muted">{t("logoFileHint")}</p>
             </div>
@@ -434,8 +450,8 @@ export function CompanyProfileForm({
           <label className={label} htmlFor="company-country">{t("country")}</label>
           <select id="company-country" className={input} value={f.countryCode} onChange={set("countryCode")}>
             <option value="">{t("country")}</option>
-            {COUNTRIES.map((c) => (
-              <option key={c.code} value={c.code}>{c.name} ({c.code})</option>
+            {countries.map((c) => (
+              <option key={c.code} value={c.code}>{c.label} ({c.code})</option>
             ))}
           </select>
         </div>
@@ -518,16 +534,11 @@ export function CompanyProfileForm({
               ))}
             </ul>
           ) : null}
-          <input
-            type="file"
+          <FilePicker
+            label={uploading ? t("kybUploading") : t("kybFileLabel")}
             accept="application/pdf,image/png,image/jpeg,image/webp"
             disabled={uploading || docs.length >= 8}
-            onChange={(e) => {
-              const file = e.target.files?.[0];
-              if (file) void upload(file);
-              e.target.value = "";
-            }}
-            className="text-[12px]"
+            onFiles={(files) => void upload(files[0]!)}
           />
         </div>
       ) : null}

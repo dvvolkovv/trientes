@@ -123,6 +123,11 @@
       "account": "アカウント",
       "data": "データ",
       "dataNote": "価格は CoinGecko + Binance WS 経由。10分ごとに更新、上位20銘柄は SSE によるリアルタイムティック"
+    },
+    "notFound": {
+      "title": "ページが見つかりません",
+      "text": "お探しのページは存在しないか、非公開になっています",
+      "home": "ホームページへ"
     }
   },
   "home": {
@@ -306,6 +311,7 @@
     "name": "名称",
     "symbol": "シンボル",
     "coingeckoIdOptional": "CoinGecko ID(任意)",
+    "coingeckoIdPlaceholder": "例えば、bitcoin",
     "reason": "理由 / 説明",
     "submit": "送信",
     "submitting": "送信中…",
@@ -2424,6 +2430,7 @@
       "kindLabel": "文書の種類",
       "titleLabel": "タイトル（任意）",
       "fileLabel": "ファイルをアップロード",
+      "uploading": "アップロード中…",
       "fileHint": "PDF、PNG、JPEG、またはWebP、最大10MB.",
       "urlLabel": "または自社サイトへのリンク",
       "addUrl": "リンクを追加",
@@ -2682,7 +2689,11 @@
         "rejected": "審査は承認されませんでした。下記の指摘箇所を修正して再提出してください",
         "cta": "書類を提出"
       }
-    }
+    },
+    "logoFileLabel": "ロゴファイルを選択",
+    "logoUploading": "アップロード中…",
+    "kybFileLabel": "書類を選択",
+    "kybUploading": "アップロード中…"
   },
   "cabinet": {
     "kicker": "セクション · キャビネット",
@@ -3833,7 +3844,8 @@
       "unlockSource": "出典リンク",
       "nativeChain": "コインのネットワーク",
       "nativeChainHint": "ノードが公開されているネットワークを選ぶと、供給量と速度をチェーンから直接読み取ります。",
-      "nativeChainOther": "その他のネットワーク（チェーンの読み取り不可）"
+      "nativeChainOther": "その他のネットワーク（チェーンの読み取り不可）",
+      "upload": "ロゴファイルを選択"
     },
     "manage": {
       "status": {
@@ -4985,6 +4997,137 @@
         "body": "サポートリクエストをクローズしました。スレッド全体はマイページ内に保存されています。",
         "bodyWithReason": "サポートリクエストをクローズしました。{reason}"
       }
+    },
+    "decision": {
+      "point": {
+        "approved": {
+          "subject": "ポイントが承認されました: {name}",
+          "text": "✅ あなたのポイント「{name}」が承認され、ナビゲーターに表示されるようになりました"
+        },
+        "rejected": {
+          "subject": "ポイントが未承認です: {name}",
+          "text": "❌ あなたのポイント「{name}」は承認されませんでした\n理由: {reason}"
+        }
+      },
+      "company": {
+        "approved": {
+          "subject": "企業が承認されました: {name}",
+          "text": "✅ あなたの企業「{name}」が Trientes 上で承認されました"
+        },
+        "rejected": {
+          "subject": "企業が未承認です: {name}",
+          "text": "❌ あなたの企業「{name}」は承認されませんでした\n理由: {reason}"
+        }
+      },
+      "companyRevision": {
+        "approved": {
+          "subject": "企業情報の変更が承認されました: {name}",
+          "text": "✅ あなたの企業カード「{name}」への変更が承認されました"
+        },
+        "rejected": {
+          "subject": "企業情報の変更が未承認です: {name}",
+          "text": "❌ あなたの企業カード「{name}」への変更は承認されませんでした\n理由: {reason}"
+        }
+      },
+      "exchange": {
+        "approved": {
+          "subject": "取引所が承認されました: {name}",
+          "text": "✅ あなたの取引所「{name}」が Trientes 上で承認されました"
+        },
+        "rejected": {
+          "subject": "取引所が未承認です: {name}",
+          "text": "❌ あなたの取引所「{name}」は承認されませんでした\n理由: {reason}"
+        }
+      },
+      "fintech": {
+        "approved": {
+          "subject": "サービスが承認されました: {name}",
+          "text": "✅ あなたのサービス「{name}」は Trientes 上で承認されました"
+        },
+        "rejected": {
+          "subject": "サービスが承認されませんでした: {name}",
+          "text": "❌ あなたのサービス「{name}」は承認されませんでした\n理由: {reason}"
+        }
+      },
+      "kyb": {
+        "approved": {
+          "subject": "認証が承認されました: {name}",
+          "text": "🔒「{name}」の認証が承認されました。あなたの会社には認証マークが表示されます。"
+        },
+        "rejected": {
+          "subject": "認証が承認されませんでした: {name}",
+          "text": "🔒 「{name}」の認証は承認されませんでした\n理由: {reason}"
+        }
+      },
+      "coinRequest": {
+        "approved": {
+          "subject": "コイン申請が承認されました: {symbol}",
+          "text": "✅ あなたのコイン申請「{name} ({symbol})」は承認されました。コインはおよそ30分以内にサイトに表示されます"
+        },
+        "rejected": {
+          "subject": "コイン申請が承認されませんでした: {symbol}",
+          "text": "❌ あなたのコイン申請「{name} ({symbol})」は承認されませんでした\n理由: {reason}\n修正したデータで新しい申請を送信できます"
+        }
+      },
+      "ad": {
+        "approved": {
+          "subject": "バナー項目が承認されました: {name}",
+          "text": "✅ あなたのバナー項目「{name}」は承認され、公開されました"
+        },
+        "rejected": {
+          "subject": "バナー項目が承認されませんでした: {name}",
+          "text": "❌ あなたのバナー項目「{name}」は承認されませんでした\n理由: {reason}"
+        }
+      },
+      "coinCard": {
+        "changeApplied": {
+          "subject": "{name} を更新しました",
+          "text": "✅ 「{name}」へのあなたの変更は公開されました"
+        },
+        "changeRejected": {
+          "subject": "{name}: 変更は承認されませんでした",
+          "text": "❌ 「{name}」へのあなたの変更は承認されませんでした: {reason}"
+        },
+        "changeClosed": {
+          "subject": "{name}: 変更はクローズされました",
+          "text": "❌ 「{name}」へのあなたの変更は必要な署名数を集められず、クローズされました"
+        },
+        "signaturesCollected": {
+          "subject": "{name}: 署名が集まりました",
+          "text": "✅ 「{name}」へのあなたの変更は十分な署名数を集めました"
+        },
+        "signatureNeeded": {
+          "subject": "{name}: あなたの署名が必要です",
+          "text": "✍️ 「{name}」への変更があなたの署名を待っています"
+        },
+        "ownerTransferred": {
+          "subject": "{name}: 所有権が移転しました",
+          "text": "🪙 あなたは「{name}」カードの所有者になりました"
+        },
+        "claimConfirmed": {
+          "subject": "{name}: 所有権が確認されました",
+          "text": "🪙 「{name}」カードの所有権が確認されました — そのカードはあなたのものです"
+        },
+        "claimEditor": {
+          "subject": "{name}: 所有権がプロジェクトに移転しました",
+          "text": "🪙 プロジェクトは「{name}」カードの所有権を証明しました。あなたの役割は編集者になりました"
+        },
+        "memberAdded": {
+          "subject": "{name} に追加されました",
+          "text": "🪙 あなたは「{name}」のコインカードに {role} として追加されました"
+        }
+      }
+    },
+    "teamInvite": {
+      "accepted": {
+        "subject": "チーム招待が承諾されました",
+        "text": "🤝「{company}」へのチーム招待:{who} が承諾しました。"
+      },
+      "declined": {
+        "subject": "チーム招待が辞退されました",
+        "text": "🤝「{company}」へのチーム招待:{who} が辞退しました。"
+      },
+      "someone": "誰か"
     }
   },
   "captcha": {
@@ -7036,6 +7179,7 @@
       "discount": "割引率, %",
       "discountHint": "価格または割引のいずれかを設定します。割引は、価格が設定されている次に具体的でないラインに適用されます — そのため基本価格を変更するとディーラーレートにも反映されます。",
       "minQty": "最小数量から",
+      "unit": "単位",
       "country": "国 (ISOコード)",
       "countryHint": "すべての国に適用する場合は空欄にしてください。",
       "validFrom": "有効期間開始",
@@ -7430,7 +7574,10 @@
         "gone": "下書きは削除されました。下書きは1日間だけ保存されます。",
         "bad_type": "このファイルは対応している画像形式ではありません。"
       }
-    }
+    },
+    "photosPick": "写真を選択",
+    "videoPick": "動画を選択",
+    "documentPick": "書類を選択"
   },
   "scanner": {
     "open": "スキャン",
@@ -10412,7 +10559,8 @@
     "media": {
       "uploading": "アップロード中…",
       "hint": "あと{left}件まで、各8 MB。PNG、JPEG、WebP または PDF。",
-      "full": "このドキュメントのファイル上限に達しました。"
+      "full": "このドキュメントのファイル上限に達しました。",
+      "pick": "写真を選択"
     },
     "err": {
       "unauth": "先にサインインしてください。",
@@ -11562,7 +11710,8 @@
       "formatHint": "ヘッダー行付きのCSV。ExcelとNumbersはCSVとして保存できます。カンマ、セミコロン、タブ区切りに対応します。ファイルはUTF-8である必要があります。",
       "limits": "1ファイルあたり最大{rows}行、{kb} KBまで。",
       "noPrices": "価格への権限がないため、価格列を含むファイルは拒否されます。価格列なしで品揃えをアップロードしてください。",
-      "stockHint": "在庫はインポートされません。数量は倉庫の入出庫で記録され、それを上書きする数値は在庫監査の根拠を失わせます。"
+      "stockHint": "在庫はインポートされません。数量は倉庫の入出庫で記録され、それを上書きする数値は在庫監査の根拠を失わせます。",
+      "pick": "CSVファイルを選択"
     },
     "columns": {
       "heading": "列と許可される値",

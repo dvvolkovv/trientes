@@ -123,6 +123,11 @@
       "account": "계정",
       "data": "데이터",
       "dataNote": "가격은 CoinGecko + Binance WS 기준, 10분마다 새로고침, 상위 20개는 SSE로 실시간 반영"
+    },
+    "notFound": {
+      "title": "페이지를 찾을 수 없음",
+      "text": "찾고 계신 페이지가 존재하지 않거나 더 이상 공개되어 있지 않습니다",
+      "home": "홈 페이지로"
     }
   },
   "home": {
@@ -306,6 +311,7 @@
     "name": "이름",
     "symbol": "심볼",
     "coingeckoIdOptional": "CoinGecko ID (선택)",
+    "coingeckoIdPlaceholder": "예: bitcoin",
     "reason": "사유 / 설명",
     "submit": "제출",
     "submitting": "제출 중…",
@@ -387,7 +393,7 @@
     },
     "addCoin": {
       "heading": "코인 직접 추가",
-      "coingeckoId": "CoinGecko ID",
+      "coingeckoId": "코인게코 ID",
       "symbol": "심볼",
       "name": "이름",
       "add": "추가",
@@ -2424,6 +2430,7 @@
       "kindLabel": "문서 종류",
       "titleLabel": "제목(선택 사항)",
       "fileLabel": "파일 업로드",
+      "uploading": "업로드 중…",
       "fileHint": "PDF, PNG, JPEG 또는 WebP, 최대 10 MB.",
       "urlLabel": "또는 자체 사이트로의 링크",
       "addUrl": "링크 추가",
@@ -2682,7 +2689,11 @@
         "rejected": "심사가 승인되지 않았습니다. 아래에 표시된 항목을 수정한 후 다시 제출하세요",
         "cta": "서류 제출"
       }
-    }
+    },
+    "logoFileLabel": "로고 파일 선택",
+    "logoUploading": "업로드 중…",
+    "kybFileLabel": "문서 선택",
+    "kybUploading": "업로드 중…"
   },
   "cabinet": {
     "kicker": "섹션 · 캐비닛",
@@ -3833,7 +3844,8 @@
       "unlockSource": "출처 링크",
       "nativeChain": "코인 네트워크",
       "nativeChainHint": "노드가 공개된 네트워크를 선택하면 공급량과 속도를 체인에서 직접 읽어옵니다.",
-      "nativeChainOther": "기타 네트워크 (체인 읽기 불가)"
+      "nativeChainOther": "기타 네트워크 (체인 읽기 불가)",
+      "upload": "로고 파일 선택"
     },
     "manage": {
       "status": {
@@ -4985,6 +4997,137 @@
         "body": "고객님의 지원 요청을 종료했습니다. 전체 대화 내용은 고객님의 계정에서 계속 확인하실 수 있습니다",
         "bodyWithReason": "고객님의 지원 요청을 종료했습니다. {reason}"
       }
+    },
+    "decision": {
+      "point": {
+        "approved": {
+          "subject": "지점 승인됨: {name}",
+          "text": "✅ 귀하의 지점 “{name}”이(가) 승인되었으며 이제 내비게이터에 표시됩니다."
+        },
+        "rejected": {
+          "subject": "지점 미승인: {name}",
+          "text": "❌ 귀하의 지점 “{name}”은(는) 승인되지 않았습니다.\n이유: {reason}"
+        }
+      },
+      "company": {
+        "approved": {
+          "subject": "회사 승인됨: {name}",
+          "text": "✅ 귀하의 회사 “{name}”이(가) Trientes에서 승인되었습니다."
+        },
+        "rejected": {
+          "subject": "회사 미승인: {name}",
+          "text": "❌ 귀하의 회사 “{name}”은(는) 승인되지 않았습니다.\n이유: {reason}"
+        }
+      },
+      "companyRevision": {
+        "approved": {
+          "subject": "회사 정보 변경 승인됨: {name}",
+          "text": "✅ 귀하의 회사 카드 “{name}”에 대한 변경 사항이 승인되었습니다."
+        },
+        "rejected": {
+          "subject": "회사 정보 변경 미승인: {name}",
+          "text": "❌ 귀하의 회사 카드 “{name}”에 대한 변경 사항이 승인되지 않았습니다.\n이유: {reason}"
+        }
+      },
+      "exchange": {
+        "approved": {
+          "subject": "거래소 승인됨: {name}",
+          "text": "✅ 귀하의 거래소 “{name}”이(가) Trientes에서 승인되었습니다."
+        },
+        "rejected": {
+          "subject": "거래소 미승인: {name}",
+          "text": "❌ 귀하의 거래소 “{name}”은(는) 승인되지 않았습니다.\n이유: {reason}"
+        }
+      },
+      "fintech": {
+        "approved": {
+          "subject": "서비스 승인됨: {name}",
+          "text": "✅ 귀하의 서비스 “{name}”가 Trientes에서 승인되었습니다"
+        },
+        "rejected": {
+          "subject": "서비스 미승인: {name}",
+          "text": "❌ 귀하의 서비스 “{name}”가 승인되지 않았습니다\n사유: {reason}"
+        }
+      },
+      "kyb": {
+        "approved": {
+          "subject": "인증 승인됨: {name}",
+          "text": "🔒 “{name}”의 인증이 승인되었습니다 Your company now shows a verified mark"
+        },
+        "rejected": {
+          "subject": "인증 미승인: {name}",
+          "text": "🔒 “{name}”의 인증이 승인되지 않았습니다\n사유: {reason}"
+        }
+      },
+      "coinRequest": {
+        "approved": {
+          "subject": "코인 요청 승인됨: {symbol}",
+          "text": "✅ 귀하의 코인 요청 “{name} ({symbol})”이 승인되었습니다 코인은 약 30분 내에 사이트에 표시됩니다"
+        },
+        "rejected": {
+          "subject": "코인 요청 미승인: {symbol}",
+          "text": "❌ 귀하의 코인 요청 “{name} ({symbol})”이 승인되지 않았습니다\n사유: {reason}\n수정된 데이터로 새 요청을 다시 보낼 수 있습니다"
+        }
+      },
+      "ad": {
+        "approved": {
+          "subject": "배너 항목 승인됨: {name}",
+          "text": "✅ 귀하의 배너 항목 “{name}”이 승인되었으며 현재 노출 중입니다"
+        },
+        "rejected": {
+          "subject": "배너 항목 미승인: {name}",
+          "text": "❌ 귀하의 배너 항목 “{name}”이 승인되지 않았습니다\n사유: {reason}"
+        }
+      },
+      "coinCard": {
+        "changeApplied": {
+          "subject": "{name} 업데이트됨",
+          "text": "✅ 귀하가 제안한 “{name}” 변경 사항이 반영되었습니다"
+        },
+        "changeRejected": {
+          "subject": "{name}: 변경 미승인",
+          "text": "❌ 귀하가 제안한 “{name}” 변경 사항이 승인되지 않았습니다: {reason}"
+        },
+        "changeClosed": {
+          "subject": "{name}: 변경 종료됨",
+          "text": "❌ 귀하가 제안한 “{name}” 변경 사항이 필요한 서명을 모으지 못해 종료되었습니다"
+        },
+        "signaturesCollected": {
+          "subject": "{name}: 서명 수집 완료",
+          "text": "✅ 귀하가 제안한 “{name}” 변경 사항이 충분한 서명을 모았습니다"
+        },
+        "signatureNeeded": {
+          "subject": "{name}: 서명이 필요합니다",
+          "text": "✍️ “{name}”에 대한 변경 사항이 귀하의 서명을 기다리고 있습니다"
+        },
+        "ownerTransferred": {
+          "subject": "{name}: 소유권 이전됨",
+          "text": "🪙 이제 귀하는 “{name}” 카드의 소유자입니다"
+        },
+        "claimConfirmed": {
+          "subject": "{name}: 소유권 확인됨",
+          "text": "🪙 “{name}” 카드의 소유권이 확인되었습니다 — 이 카드는 귀하의 것입니다"
+        },
+        "claimEditor": {
+          "subject": "{name}: 프로젝트로 소유권 이전됨",
+          "text": "🪙 프로젝트가 “{name}” 카드의 소유권을 증명했습니다 귀하의 역할은 이제 편집자입니다"
+        },
+        "memberAdded": {
+          "subject": "{name}에 추가됨",
+          "text": "🪙 귀하는 “{name}” 코인 카드에 {role}(으)로 추가되었습니다"
+        }
+      }
+    },
+    "teamInvite": {
+      "accepted": {
+        "subject": "팀 초대 수락됨",
+        "text": "🤝 “{company}” 팀 초대: {who} 님이 수락했습니다"
+      },
+      "declined": {
+        "subject": "팀 초대 거절됨",
+        "text": "🤝 “{company}” 팀 초대: {who} 님이 거절했습니다"
+      },
+      "someone": "누군가"
     }
   },
   "captcha": {
@@ -7036,6 +7179,7 @@
       "discount": "할인율, %",
       "discountHint": "가격 또는 할인율 중 하나만 입력하세요. 할인율은 가격이 지정된 다음 덜 구체적인 항목에 적용되므로 기본 가격을 변경하면 딜러 요율도 함께 변경됩니다.",
       "minQty": "최소 수량",
+      "unit": "단위",
       "country": "국가 (ISO 코드)",
       "countryHint": "모든 국가에 적용하려면 비워 두세요.",
       "validFrom": "유효 시작일",
@@ -7430,7 +7574,10 @@
         "gone": "임시 저장본이 사라졌습니다 — 임시 저장본은 하루 동안만 보관됩니다.",
         "bad_type": "허용되는 이미지 파일이 아닙니다"
       }
-    }
+    },
+    "photosPick": "사진 선택",
+    "videoPick": "동영상 선택",
+    "documentPick": "문서 선택"
   },
   "scanner": {
     "open": "스캔",
@@ -10412,7 +10559,8 @@
     "media": {
       "uploading": "업로드 중…",
       "hint": "최대 {left}개 파일 추가 가능, 각 8 MB. PNG, JPEG, WebP 또는 PDF.",
-      "full": "이 문서의 파일 한도에 도달했습니다."
+      "full": "이 문서의 파일 한도에 도달했습니다.",
+      "pick": "사진 선택"
     },
     "err": {
       "unauth": "먼저 로그인하세요.",
@@ -11562,7 +11710,8 @@
       "formatHint": "헤더 행이 있는 CSV. Excel과 Numbers는 자체적으로 CSV로 저장합니다; 쉼표, 세미콜론, 탭 구분자를 모두 읽습니다. 파일은 UTF-8이어야 합니다.",
       "limits": "파일당 최대 {rows}행과 {kb} KB.",
       "noPrices": "가격에 대한 권한이 없어 가격 열이 있는 파일은 거부됩니다. 해당 열 없이 제품 목록을 업로드하세요.",
-      "stockHint": "재고는 가져오지 않습니다: 수량은 창고 이동으로 기록되며, 그 위에 임의로 기입된 수치는 재고 감사에 대한 근거를 남기지 않습니다."
+      "stockHint": "재고는 가져오지 않습니다: 수량은 창고 이동으로 기록되며, 그 위에 임의로 기입된 수치는 재고 감사에 대한 근거를 남기지 않습니다.",
+      "pick": "CSV 파일 선택"
     },
     "columns": {
       "heading": "열과 허용 값",

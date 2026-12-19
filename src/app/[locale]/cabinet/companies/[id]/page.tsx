@@ -30,6 +30,7 @@ import { mapPresence } from "@/lib/cabinet/map-presence";
 import { PublicFieldsForm } from "@/components/business/public-fields-form";
 import { TaxRegimeForm } from "@/components/business/tax-regime-form";
 import { readCountryTaxView } from "@/lib/tax/company-tax-read";
+import { countryLabelStored } from "@/lib/country-label";
 import { parsePublicFields } from "@/lib/company-public-fields";
 import { parseWeekHours } from "@/lib/opening-hours";
 import { industry as industryOf } from "@/lib/industries";
@@ -288,7 +289,7 @@ export default async function CompanyManagementPage({
               website: company.website,
               phone: company.phone,
               email: company.email,
-              country: company.country,
+              country: countryLabelStored(locale, company.countryCode, company.country),
               city: company.city,
               street: company.street,
               houseNumber: company.houseNumber,

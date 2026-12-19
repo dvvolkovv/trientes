@@ -75,7 +75,7 @@ export function CoinRequestForm() {
           id="rq-cg"
           value={coingeckoId}
           onChange={(e) => setCoingeckoId(e.target.value)}
-          placeholder="e.g. bitcoin"
+          placeholder={t("coingeckoIdPlaceholder")}
           maxLength={80}
           className={inputCls}
         />

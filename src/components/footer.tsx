@@ -1,9 +1,14 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
+import { auth } from "@/auth";
 
 export async function Footer() {
   const t = await getTranslations("common");
   const locale = await getLocale();
+  // Вошедшему «Войти» в подвале — неправда: он уже вошёл, и ссылка ведёт его
+  // туда, откуда он только что пришёл. Полоса вкладок (слайс GW) эту пару уже
+  // различает, а подвал о сеансе не спрашивал вовсе.
+  const signedIn = Boolean((await auth())?.user);
   const year = new Date().getFullYear();
 
   return (
@@ -84,10 +89,10 @@ export async function Footer() {
             <ul className="space-y-2 text-[14px] break-words">
               <li>
                 <Link
-                  href={`/${locale}/login`}
+                  href={signedIn ? `/${locale}/cabinet` : `/${locale}/login`}
                   className="text-muted hover:text-foreground transition-colors"
                 >
-                  {t("signIn")}
+                  {signedIn ? t("cabinet") : t("signIn")}
                 </Link>
               </li>
               <li>

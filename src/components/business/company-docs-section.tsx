@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, useTransition } from "react";
+import { FilePicker } from "@/components/common/file-picker";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {
@@ -307,21 +308,12 @@ export function CompanyDocsSection({
           </div>
 
           <div>
-            <label className={label} htmlFor="doc-file">{t("fileLabel")}</label>
-            <input
-              id="doc-file"
-              type="file"
+            <div className={label}>{t("fileLabel")}</div>
+            <FilePicker
+              label={uploading ? t("uploading") : t("fileLabel")}
               accept="application/pdf,image/png,image/jpeg,image/webp"
               disabled={uploading || pending || !canAdd}
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                if (file) void upload(file);
-                e.target.value = "";
-              }}
-              // Поле выбора файла: подпись у браузера своя (по-русски длиннее),
-              // и без ширины оно вылезало за край экрана — живой замер на 280 px
-              // назвал его виновником прокрутки вбок.
-              className="w-full max-w-full text-[12px]"
+              onFiles={(files) => void upload(files[0]!)}
             />
             <p className="mt-1 text-[11px] text-muted">{t("fileHint")}</p>
           </div>

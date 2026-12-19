@@ -123,6 +123,11 @@
       "account": "Account",
       "data": "Data",
       "dataNote": "Prices via CoinGecko + Binance WS. Refreshed every 10 min, live ticks for top 20 via SSE."
+    },
+    "notFound": {
+      "title": "Page not found",
+      "text": "The page you are looking for does not exist, or it is no longer public.",
+      "home": "To the home page"
     }
   },
   "home": {
@@ -306,6 +311,7 @@
     "name": "Name",
     "symbol": "Symbol",
     "coingeckoIdOptional": "CoinGecko ID (optional)",
+    "coingeckoIdPlaceholder": "for example, bitcoin",
     "reason": "Reason / context",
     "submit": "Submit",
     "submitting": "Submitting…",
@@ -2424,6 +2430,7 @@
       "kindLabel": "Document type",
       "titleLabel": "Title (optional)",
       "fileLabel": "Upload a file",
+      "uploading": "Uploading…",
       "fileHint": "PDF, PNG, JPEG or WebP, up to 10 MB.",
       "urlLabel": "Or a link to your own site",
       "addUrl": "Add link",
@@ -2682,7 +2689,11 @@
         "rejected": "The check was not accepted. Fix what is named below and submit again.",
         "cta": "Submit documents"
       }
-    }
+    },
+    "logoFileLabel": "Choose a logo file",
+    "logoUploading": "Uploading…",
+    "kybFileLabel": "Choose a document",
+    "kybUploading": "Uploading…"
   },
   "cabinet": {
     "kicker": "Section · Cabinet",
@@ -3833,7 +3844,8 @@
       "unlockSource": "Source link",
       "nativeChain": "Coin network",
       "nativeChainHint": "Pick the network if its node is publicly readable — supply and speed then come from the chain itself.",
-      "nativeChainOther": "Another network (on-chain reading unavailable)"
+      "nativeChainOther": "Another network (on-chain reading unavailable)",
+      "upload": "Choose a logo file"
     },
     "manage": {
       "status": {
@@ -4985,6 +4997,137 @@
         "body": "We have closed your support request. The full thread stays in your cabinet.",
         "bodyWithReason": "We have closed your support request. {reason}"
       }
+    },
+    "decision": {
+      "point": {
+        "approved": {
+          "subject": "Point approved: {name}",
+          "text": "✅ Your point “{name}” is approved and is now visible on the navigator."
+        },
+        "rejected": {
+          "subject": "Point not approved: {name}",
+          "text": "❌ Your point “{name}” was not approved.\nReason: {reason}"
+        }
+      },
+      "company": {
+        "approved": {
+          "subject": "Company approved: {name}",
+          "text": "✅ Your company “{name}” is approved on Trientes."
+        },
+        "rejected": {
+          "subject": "Company not approved: {name}",
+          "text": "❌ Your company “{name}” was not approved.\nReason: {reason}"
+        }
+      },
+      "companyRevision": {
+        "approved": {
+          "subject": "Company changes approved: {name}",
+          "text": "✅ Changes to your company card “{name}” are approved."
+        },
+        "rejected": {
+          "subject": "Company changes not accepted: {name}",
+          "text": "❌ Changes to your company card “{name}” were not accepted.\nReason: {reason}"
+        }
+      },
+      "exchange": {
+        "approved": {
+          "subject": "Exchange approved: {name}",
+          "text": "✅ Your exchange “{name}” is approved on Trientes."
+        },
+        "rejected": {
+          "subject": "Exchange not approved: {name}",
+          "text": "❌ Your exchange “{name}” was not approved.\nReason: {reason}"
+        }
+      },
+      "fintech": {
+        "approved": {
+          "subject": "Service approved: {name}",
+          "text": "✅ Your service “{name}” is approved on Trientes."
+        },
+        "rejected": {
+          "subject": "Service not approved: {name}",
+          "text": "❌ Your service “{name}” was not approved.\nReason: {reason}"
+        }
+      },
+      "kyb": {
+        "approved": {
+          "subject": "Verification approved: {name}",
+          "text": "🔒 Verification of “{name}” is approved. Your company now shows a verified mark."
+        },
+        "rejected": {
+          "subject": "Verification not approved: {name}",
+          "text": "🔒 Verification of “{name}” was not approved.\nReason: {reason}"
+        }
+      },
+      "coinRequest": {
+        "approved": {
+          "subject": "Coin request approved: {symbol}",
+          "text": "✅ Your coin request “{name} ({symbol})” is approved. The coin appears on the site within about half an hour."
+        },
+        "rejected": {
+          "subject": "Coin request not approved: {symbol}",
+          "text": "❌ Your coin request “{name} ({symbol})” was not approved.\nReason: {reason}\nYou can send a new request with corrected data."
+        }
+      },
+      "ad": {
+        "approved": {
+          "subject": "Banner item approved: {name}",
+          "text": "✅ Your banner item “{name}” is approved and is now live."
+        },
+        "rejected": {
+          "subject": "Banner item not accepted: {name}",
+          "text": "❌ Your banner item “{name}” was not accepted.\nReason: {reason}"
+        }
+      },
+      "coinCard": {
+        "changeApplied": {
+          "subject": "{name} updated",
+          "text": "✅ Your change to “{name}” is live."
+        },
+        "changeRejected": {
+          "subject": "{name}: change not accepted",
+          "text": "❌ Your change to “{name}” was not accepted: {reason}"
+        },
+        "changeClosed": {
+          "subject": "{name}: change closed",
+          "text": "❌ Your change to “{name}” cannot collect the required signatures and was closed."
+        },
+        "signaturesCollected": {
+          "subject": "{name}: signatures collected",
+          "text": "✅ Your change to “{name}” has collected enough signatures."
+        },
+        "signatureNeeded": {
+          "subject": "{name}: your signature is needed",
+          "text": "✍️ A change to “{name}” is waiting for your signature."
+        },
+        "ownerTransferred": {
+          "subject": "{name}: ownership transferred",
+          "text": "🪙 You are now the owner of the “{name}” card."
+        },
+        "claimConfirmed": {
+          "subject": "{name}: ownership confirmed",
+          "text": "🪙 Ownership of the “{name}” card is confirmed — the card is yours."
+        },
+        "claimEditor": {
+          "subject": "{name}: ownership passed to the project",
+          "text": "🪙 The project proved its ownership of the “{name}” card. Your role is now editor."
+        },
+        "memberAdded": {
+          "subject": "Added to {name}",
+          "text": "🪙 You were added to the “{name}” coin card as {role}."
+        }
+      }
+    },
+    "teamInvite": {
+      "accepted": {
+        "subject": "Team invitation accepted",
+        "text": "🤝 Team invitation to “{company}”: accepted by {who}."
+      },
+      "declined": {
+        "subject": "Team invitation declined",
+        "text": "🤝 Team invitation to “{company}”: declined by {who}."
+      },
+      "someone": "Someone"
     }
   },
   "captcha": {
@@ -7036,6 +7179,7 @@
       "discount": "Discount, %",
       "discountHint": "Either a price or a discount, not both. A discount applies to the next less specific line that has a price — so changing the base price carries the dealer rate with it.",
       "minQty": "From quantity",
+      "unit": "Unit",
       "country": "Country (ISO code)",
       "countryHint": "Leave empty for any country.",
       "validFrom": "Valid from",
@@ -7430,7 +7574,10 @@
         "gone": "The draft is gone — drafts are kept for a day.",
         "bad_type": "The file is not a picture we accept."
       }
-    }
+    },
+    "photosPick": "Choose photos",
+    "videoPick": "Choose a video",
+    "documentPick": "Choose a document"
   },
   "scanner": {
     "open": "Scan",
@@ -10412,7 +10559,8 @@
     "media": {
       "uploading": "Uploading…",
       "hint": "Up to {left} more files, 8 MB each. PNG, JPEG, WebP or PDF.",
-      "full": "The file limit for this document is reached."
+      "full": "The file limit for this document is reached.",
+      "pick": "Choose photos"
     },
     "err": {
       "unauth": "Sign in first.",
@@ -11562,7 +11710,8 @@
       "formatHint": "CSV with a header row. Excel and Numbers save CSV themselves; comma, semicolon and tab separators are all read. The file must be UTF-8.",
       "limits": "Up to {rows} rows and {kb} KB per file.",
       "noPrices": "You have no right to prices, so a file with price columns will be refused. Upload the range without them.",
-      "stockHint": "Stock is not imported: quantities are written by warehouse movements, and a figure written past them would leave the stock audit without an explanation."
+      "stockHint": "Stock is not imported: quantities are written by warehouse movements, and a figure written past them would leave the stock audit without an explanation.",
+      "pick": "Choose a CSV file"
     },
     "columns": {
       "heading": "Columns and allowed values",

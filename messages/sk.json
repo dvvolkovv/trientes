@@ -123,6 +123,11 @@
       "account": "Účet",
       "data": "Dáta",
       "dataNote": "Ceny cez CoinGecko + Binance WS. Obnovované každých 10 min, živé ticky pre top 20 cez SSE"
+    },
+    "notFound": {
+      "title": "Stránka nebola nájdená",
+      "text": "Stránka, ktorú hľadáte, neexistuje alebo už nie je verejná",
+      "home": "Na domovskú stránku"
     }
   },
   "home": {
@@ -306,6 +311,7 @@
     "name": "Názov",
     "symbol": "Symbol",
     "coingeckoIdOptional": "CoinGecko ID (voliteľné)",
+    "coingeckoIdPlaceholder": "napríklad bitcoin",
     "reason": "Dôvod / kontext",
     "submit": "Odoslať",
     "submitting": "Odosiela sa…",
@@ -2424,6 +2430,7 @@
       "kindLabel": "Typ dokumentu",
       "titleLabel": "Názov (voliteľné)",
       "fileLabel": "Nahrať súbor",
+      "uploading": "Nahráva sa…",
       "fileHint": "PDF, PNG, JPEG alebo WebP, do 10 MB.",
       "urlLabel": "Alebo odkaz na váš web",
       "addUrl": "Pridať odkaz",
@@ -2682,7 +2689,11 @@
         "rejected": "Kontrola nebola akceptovaná. Opravte to, čo je uvedené nižšie, a odošlite znova",
         "cta": "Odoslať dokumenty"
       }
-    }
+    },
+    "logoFileLabel": "Vybrať súbor loga",
+    "logoUploading": "Nahráva sa…",
+    "kybFileLabel": "Vybrať dokument",
+    "kybUploading": "Nahráva sa…"
   },
   "cabinet": {
     "kicker": "Sekcia · Profil",
@@ -3833,7 +3844,8 @@
       "unlockSource": "Odkaz na zdroj",
       "nativeChain": "Sieť mince",
       "nativeChainHint": "Vyberte sieť, ak je jej uzol verejne čitateľný — ponuka a rýchlosť potom pochádzajú priamo z blockchainu.",
-      "nativeChainOther": "Iná sieť (on-chain čítanie nedostupné)"
+      "nativeChainOther": "Iná sieť (on-chain čítanie nedostupné)",
+      "upload": "Vyberte súbor loga"
     },
     "manage": {
       "status": {
@@ -4985,6 +4997,137 @@
         "body": "Vašu žiadosť na podporu sme uzavreli. Celé vlákno zostáva vo vašom profile.",
         "bodyWithReason": "Vašu žiadosť na podporu sme uzavreli. {reason}"
       }
+    },
+    "decision": {
+      "point": {
+        "approved": {
+          "subject": "Miesto schválené: {name}",
+          "text": "✅ Vaše miesto „{name}“ je schválené a je teraz viditeľné v navigátore."
+        },
+        "rejected": {
+          "subject": "Miesto neschválené: {name}",
+          "text": "❌ Vaše miesto „{name}“ nebolo schválené.\nDôvod: {reason}"
+        }
+      },
+      "company": {
+        "approved": {
+          "subject": "Spoločnosť schválená: {name}",
+          "text": "✅ Vaša spoločnosť „{name}“ je schválená v Trientes."
+        },
+        "rejected": {
+          "subject": "Spoločnosť neschválená: {name}",
+          "text": "❌ Vaša spoločnosť „{name}“ nebola schválená.\nDôvod: {reason}"
+        }
+      },
+      "companyRevision": {
+        "approved": {
+          "subject": "Zmeny spoločnosti schválené: {name}",
+          "text": "✅ Zmeny vašej karty spoločnosti „{name}“ sú schválené."
+        },
+        "rejected": {
+          "subject": "Zmeny spoločnosti neschválené: {name}",
+          "text": "❌ Zmeny vašej karty spoločnosti „{name}“ neboli schválené\nDôvod: {reason}"
+        }
+      },
+      "exchange": {
+        "approved": {
+          "subject": "Burza schválená: {name}",
+          "text": "✅ Vaša burza „{name}“ je na Trientes schválená."
+        },
+        "rejected": {
+          "subject": "Burza neschválená: {name}",
+          "text": "❌ Vaša burza „{name}“ nebola schválená\nDôvod: {reason}"
+        }
+      },
+      "fintech": {
+        "approved": {
+          "subject": "Služba schválená: {name}",
+          "text": "✅ Vaša služba „{name}“ je na Trientes schválená."
+        },
+        "rejected": {
+          "subject": "Služba neschválená: {name}",
+          "text": "❌ Vaša služba „{name}“ nebola schválená\nDôvod: {reason}"
+        }
+      },
+      "kyb": {
+        "approved": {
+          "subject": "Overenie schválené: {name}",
+          "text": "🔒 Overenie „{name}“ je schválené. Vaša spoločnosť je teraz označená ako overená"
+        },
+        "rejected": {
+          "subject": "Overenie neschválené: {name}",
+          "text": "🔒 Overenie „{name}“ nebolo schválené\nDôvod: {reason}"
+        }
+      },
+      "coinRequest": {
+        "approved": {
+          "subject": "Žiadosť o mincu schválená: {symbol}",
+          "text": "✅ Vaša žiadosť o mincu „{name} ({symbol})“ je schválená. Minca sa na webe zobrazí približne do pol hodiny."
+        },
+        "rejected": {
+          "subject": "Žiadosť o mincu neschválená: {symbol}",
+          "text": "❌ Vaša žiadosť o mincu „{name} ({symbol})“ nebola schválená\nDôvod: {reason}\nMôžete poslať novú žiadosť s opravenými údajmi."
+        }
+      },
+      "ad": {
+        "approved": {
+          "subject": "Banner schválený: {name}",
+          "text": "✅ Váš banner „{name}“ je schválený a už je zverejnený."
+        },
+        "rejected": {
+          "subject": "Banner neschválený: {name}",
+          "text": "❌ Váš banner „{name}“ nebol schválený\nDôvod: {reason}"
+        }
+      },
+      "coinCard": {
+        "changeApplied": {
+          "subject": "{name} aktualizovaná",
+          "text": "✅ Vaša zmena „{name}“ je zverejnená."
+        },
+        "changeRejected": {
+          "subject": "{name}: zmena neschválená",
+          "text": "❌ Vaša zmena „{name}“ nebola schválená: {reason}"
+        },
+        "changeClosed": {
+          "subject": "{name}: zmena uzavretá",
+          "text": "❌ Vaša zmena „{name}“ nezískala požadovaný počet podpisov a bola uzavretá."
+        },
+        "signaturesCollected": {
+          "subject": "{name}: podpisy zozbierané",
+          "text": "✅ Vaša zmena „{name}“ zozbierala dostatok podpisov."
+        },
+        "signatureNeeded": {
+          "subject": "{name}: vyžaduje sa váš podpis",
+          "text": "✍️ Zmena „{name}“ čaká na váš podpis."
+        },
+        "ownerTransferred": {
+          "subject": "{name}: vlastníctvo prevedené",
+          "text": "🪙 Teraz ste vlastníkom karty „{name}“."
+        },
+        "claimConfirmed": {
+          "subject": "{name}: vlastníctvo potvrdené",
+          "text": "🪙 Vlastníctvo karty „{name}“ je potvrdené — karta je vaša."
+        },
+        "claimEditor": {
+          "subject": "{name}: vlastníctvo prevedené na projekt",
+          "text": "🪙 Projekt preukázal vlastníctvo karty „{name}“. Vaša rola je teraz editor."
+        },
+        "memberAdded": {
+          "subject": "Pridané do {name}",
+          "text": "🪙 Boli ste pridaný do karty mince „{name}“ ako {role}."
+        }
+      }
+    },
+    "teamInvite": {
+      "accepted": {
+        "subject": "Pozvanie do tímu prijaté",
+        "text": "🤝 Pozvánka do tímu „{company}“: prijatá používateľom {who}"
+      },
+      "declined": {
+        "subject": "Pozvanie do tímu odmietnuté",
+        "text": "🤝 Pozvánka do tímu „{company}“: odmietnutá používateľom {who}"
+      },
+      "someone": "Niekto"
     }
   },
   "captcha": {
@@ -7036,6 +7179,7 @@
       "discount": "Zľava, %",
       "discountHint": "Zadajte buď cenu, alebo zľavu, nie oboje. Zľava sa vzťahuje na najbližší menej špecifický riadok s cenou — takže zmena základnej ceny sa prejaví aj na dílerskej sadzbe.",
       "minQty": "Od množstva",
+      "unit": "Jednotka",
       "country": "Krajina (kód ISO)",
       "countryHint": "Nechajte prázdne pre akúkoľvek krajinu.",
       "validFrom": "Platné od",
@@ -7430,7 +7574,10 @@
         "gone": "Náhľad je preč — náhľady sa uchovávajú jeden deň",
         "bad_type": "Súbor nie je obrázok, ktorý akceptujeme"
       }
-    }
+    },
+    "photosPick": "Vyberte fotografie",
+    "videoPick": "Vyberte video",
+    "documentPick": "Vyberte dokument"
   },
   "scanner": {
     "open": "Skenovať",
@@ -10412,7 +10559,8 @@
     "media": {
       "uploading": "Nahrávam…",
       "hint": "Až {left} ďalších súborov, každý do 8 MB. PNG, JPEG, WebP alebo PDF.",
-      "full": "Bol dosiahnutý limit súborov pre tento dokument."
+      "full": "Bol dosiahnutý limit súborov pre tento dokument.",
+      "pick": "Vyberte fotografie"
     },
     "err": {
       "unauth": "Najprv sa prihláste.",
@@ -11562,7 +11710,8 @@
       "formatHint": "CSV s hlavičkovým riadkom. Excel a Numbers vedia uložiť CSV; oddeľovače čiarka, bodkočiarka aj tabulátor sa načítajú. Súbor musí byť UTF-8",
       "limits": "Až {rows} riadkov a {kb} KB na súbor",
       "noPrices": "Nemáte právo na ceny, preto bude súbor so stĺpcami cien odmietnutý. Nahrajte rozsah bez nich",
-      "stockHint": "Sklad nie je importovaný: množstvá sa zapisujú skladovými pohybmi a číslo zapísané mimo nich by zanechalo audit zásob bez vysvetlenia"
+      "stockHint": "Sklad nie je importovaný: množstvá sa zapisujú skladovými pohybmi a číslo zapísané mimo nich by zanechalo audit zásob bez vysvetlenia",
+      "pick": "Vyberte súbor CSV"
     },
     "columns": {
       "heading": "Stĺpce a povolené hodnoty",

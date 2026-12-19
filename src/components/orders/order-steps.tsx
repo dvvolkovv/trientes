@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, useTransition } from "react";
+import { FilePicker } from "@/components/common/file-picker";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {
@@ -239,16 +240,12 @@ function MediaUpload({
     <div className="mt-2">
       {left > 0 ? (
         <>
-          <input
-            ref={input}
-            type="file"
-            multiple
+          <FilePicker
+            label={t("pick")}
             accept="image/png,image/jpeg,image/webp,application/pdf"
+            multiple
             disabled={busy}
-            onChange={(e) => {
-              if (e.target.files) void upload(e.target.files);
-            }}
-            className="w-full text-[13px]"
+            onFiles={(files) => void upload(files)}
           />
           <p className="mt-1 text-[12px] text-muted">{busy ? t("uploading") : t("hint", { left })}</p>
         </>

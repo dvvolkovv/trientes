@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { FilePicker } from "@/components/common/file-picker";
 import { useRouter } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
 import { deleteDossierDoc } from "@/app/actions/dossier";
@@ -287,12 +288,10 @@ export function DossierForm({ docs }: { docs: OwnDoc[] }) {
             <label className={label} htmlFor="dossier-file">
               {t("field.file")}
             </label>
-            <input
-              id="dossier-file"
-              type="file"
+            <FilePicker
+              label={file ? file.name : t("field.file")}
               accept="application/pdf,image/png,image/jpeg,image/webp"
-              className={input}
-              onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+              onFiles={(files) => setFile(files[0] ?? null)}
             />
             <p className="mt-1 text-[12px] text-muted">{t("fileHint")}</p>
           </div>

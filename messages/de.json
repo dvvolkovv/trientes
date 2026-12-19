@@ -123,6 +123,11 @@
       "account": "Konto",
       "data": "Daten",
       "dataNote": "Preise über CoinGecko + Binance WS. Aktualisiert alle 10 Min., Live-Ticks für die Top 20 über SSE"
+    },
+    "notFound": {
+      "title": "Seite nicht gefunden",
+      "text": "Die gesuchte Seite existiert nicht oder ist nicht mehr öffentlich.",
+      "home": "Zur Startseite"
     }
   },
   "home": {
@@ -306,6 +311,7 @@
     "name": "Name",
     "symbol": "Symbol",
     "coingeckoIdOptional": "CoinGecko-ID (optional)",
+    "coingeckoIdPlaceholder": "zum Beispiel bitcoin",
     "reason": "Grund / Kontext",
     "submit": "Absenden",
     "submitting": "Wird gesendet…",
@@ -2424,6 +2430,7 @@
       "kindLabel": "Dokumenttyp",
       "titleLabel": "Titel (optional)",
       "fileLabel": "Datei hochladen",
+      "uploading": "Wird hochgeladen…",
       "fileHint": "PDF, PNG, JPEG oder WebP, bis zu 10 MB.",
       "urlLabel": "Oder ein Link zu deiner eigenen Website",
       "addUrl": "Link hinzufügen",
@@ -2682,7 +2689,11 @@
         "rejected": "Die Prüfung wurde nicht akzeptiert. Behebe, was unten genannt ist, und reiche erneut ein",
         "cta": "Dokumente einreichen"
       }
-    }
+    },
+    "logoFileLabel": "Logodatei auswählen",
+    "logoUploading": "Wird hochgeladen…",
+    "kybFileLabel": "Dokument auswählen",
+    "kybUploading": "Wird hochgeladen…"
   },
   "cabinet": {
     "kicker": "Bereich · Kabinett",
@@ -3833,7 +3844,8 @@
       "unlockSource": "Quellenlink",
       "nativeChain": "Netzwerk der Coin",
       "nativeChainHint": "Wählen Sie das Netzwerk, wenn dessen Node öffentlich lesbar ist — Umlauf und Geschwindigkeit kommen dann direkt aus der Chain.",
-      "nativeChainOther": "Anderes Netzwerk (Auslesen der Chain nicht möglich)"
+      "nativeChainOther": "Anderes Netzwerk (Auslesen der Chain nicht möglich)",
+      "upload": "Logodatei auswählen"
     },
     "manage": {
       "status": {
@@ -4985,6 +4997,137 @@
         "body": "Wir haben Ihre Support-Anfrage geschlossen. Der gesamte Verlauf bleibt in Ihrem Bereich erhalten",
         "bodyWithReason": "Wir haben Ihre Support-Anfrage geschlossen. {reason}"
       }
+    },
+    "decision": {
+      "point": {
+        "approved": {
+          "subject": "Punkt genehmigt: {name}",
+          "text": "✅ Dein Punkt „{name}“ wurde genehmigt und ist jetzt im Navigator sichtbar."
+        },
+        "rejected": {
+          "subject": "Punkt nicht genehmigt: {name}",
+          "text": "❌ Dein Punkt „{name}“ wurde nicht genehmigt.\nGrund: {reason}"
+        }
+      },
+      "company": {
+        "approved": {
+          "subject": "Unternehmen genehmigt: {name}",
+          "text": "✅ Dein Unternehmen „{name}“ wurde auf Trientes genehmigt."
+        },
+        "rejected": {
+          "subject": "Unternehmen nicht genehmigt: {name}",
+          "text": "❌ Dein Unternehmen „{name}“ wurde nicht genehmigt.\nGrund: {reason}"
+        }
+      },
+      "companyRevision": {
+        "approved": {
+          "subject": "Unternehmensänderungen genehmigt: {name}",
+          "text": "✅ Änderungen an deiner Unternehmenskarte „{name}“ wurden genehmigt."
+        },
+        "rejected": {
+          "subject": "Unternehmensänderungen nicht akzeptiert: {name}",
+          "text": "❌ Änderungen an deiner Unternehmenskarte „{name}“ wurden nicht akzeptiert.\nGrund: {reason}"
+        }
+      },
+      "exchange": {
+        "approved": {
+          "subject": "Börse genehmigt: {name}",
+          "text": "✅ Deine Börse „{name}“ wurde auf Trientes genehmigt."
+        },
+        "rejected": {
+          "subject": "Börse nicht genehmigt: {name}",
+          "text": "❌ Deine Börse „{name}“ wurde nicht genehmigt.\nGrund: {reason}"
+        }
+      },
+      "fintech": {
+        "approved": {
+          "subject": "Service genehmigt: {name}",
+          "text": "✅ Dein Service „{name}“ wurde auf Trientes genehmigt."
+        },
+        "rejected": {
+          "subject": "Service nicht genehmigt: {name}",
+          "text": "❌ Dein Service „{name}“ wurde nicht genehmigt.\nGrund: {reason}"
+        }
+      },
+      "kyb": {
+        "approved": {
+          "subject": "Verifizierung genehmigt: {name}",
+          "text": "🔒 Verifizierung von „{name}“ wurde genehmigt. Ihr Unternehmen zeigt nun ein verifiziertes Abzeichen"
+        },
+        "rejected": {
+          "subject": "Verifizierung nicht genehmigt: {name}",
+          "text": "🔒 Die Verifizierung von „{name}“ wurde nicht genehmigt.\nGrund: {reason}"
+        }
+      },
+      "coinRequest": {
+        "approved": {
+          "subject": "Coin-Anfrage genehmigt: {symbol}",
+          "text": "✅ Deine Coin-Anfrage „{name} ({symbol})“ wurde genehmigt. Der Coin erscheint innerhalb von etwa einer halben Stunde auf der Seite."
+        },
+        "rejected": {
+          "subject": "Coin-Anfrage nicht genehmigt: {symbol}",
+          "text": "❌ Deine Coin-Anfrage „{name} ({symbol})“ wurde nicht genehmigt.\nGrund: {reason}\nDu kannst eine neue Anfrage mit korrigierten Daten senden."
+        }
+      },
+      "ad": {
+        "approved": {
+          "subject": "Banner-Element genehmigt: {name}",
+          "text": "✅ Dein Banner-Element „{name}“ wurde genehmigt und ist jetzt live."
+        },
+        "rejected": {
+          "subject": "Banner-Element nicht akzeptiert: {name}",
+          "text": "❌ Dein Banner-Element „{name}“ wurde nicht akzeptiert.\nGrund: {reason}"
+        }
+      },
+      "coinCard": {
+        "changeApplied": {
+          "subject": "{name} aktualisiert",
+          "text": "✅ Deine Änderung an „{name}“ ist live."
+        },
+        "changeRejected": {
+          "subject": "{name}: Änderung nicht akzeptiert",
+          "text": "❌ Deine Änderung an „{name}“ wurde nicht akzeptiert: {reason}"
+        },
+        "changeClosed": {
+          "subject": "{name}: Änderung geschlossen",
+          "text": "❌ Deine Änderung an „{name}“ kann nicht genügend erforderliche Signaturen sammeln und wurde geschlossen."
+        },
+        "signaturesCollected": {
+          "subject": "{name}: Signaturen gesammelt",
+          "text": "✅ Deine Änderung an „{name}“ hat genügend Signaturen gesammelt."
+        },
+        "signatureNeeded": {
+          "subject": "{name}: deine Signatur wird benötigt",
+          "text": "✍️ Eine Änderung an „{name}“ wartet auf deine Signatur."
+        },
+        "ownerTransferred": {
+          "subject": "{name}: Eigentum übertragen",
+          "text": "🪙 Du bist jetzt der Besitzer der „{name}“-Karte."
+        },
+        "claimConfirmed": {
+          "subject": "{name}: Eigentum bestätigt",
+          "text": "🪙 Das Eigentum an der „{name}“-Karte ist bestätigt — die Karte gehört dir."
+        },
+        "claimEditor": {
+          "subject": "{name}: Eigentum an Projekt übergeben",
+          "text": "🪙 Das Projekt hat sein Eigentum an der „{name}“-Karte nachgewiesen. Deine Rolle ist jetzt Editor."
+        },
+        "memberAdded": {
+          "subject": "Zu {name} hinzugefügt",
+          "text": "🪙 Du wurdest der „{name}“-Coin-Karte als {role} hinzugefügt."
+        }
+      }
+    },
+    "teamInvite": {
+      "accepted": {
+        "subject": "Teameinladung angenommen",
+        "text": "🤝 Teameinladung an „{company}“: akzeptiert von {who}"
+      },
+      "declined": {
+        "subject": "Teameinladung abgelehnt",
+        "text": "🤝 Teameinladung zu „{company}“: abgelehnt von {who}."
+      },
+      "someone": "Jemand"
     }
   },
   "captcha": {
@@ -7036,6 +7179,7 @@
       "discount": "Rabatt, %",
       "discountHint": "Entweder ein Preis oder ein Rabatt, nicht beides. Ein Rabatt gilt für die nächstweniger spezifische Zeile mit einem Preis — eine Änderung des Basispreises überträgt sich somit auf den Händlertarif.",
       "minQty": "Ab Menge",
+      "unit": "Einheit",
       "country": "Land (ISO-Code)",
       "countryHint": "Für alle Länder leer lassen.",
       "validFrom": "Gültig ab",
@@ -7430,7 +7574,10 @@
         "gone": "Der Entwurf ist weg — Entwürfe werden einen Tag lang gespeichert",
         "bad_type": "Die Datei ist kein von uns akzeptiertes Bild"
       }
-    }
+    },
+    "photosPick": "Fotos auswählen",
+    "videoPick": "Video auswählen",
+    "documentPick": "Dokument auswählen"
   },
   "scanner": {
     "open": "Scannen",
@@ -10412,7 +10559,8 @@
     "media": {
       "uploading": "Wird hochgeladen…",
       "hint": "Bis zu {left} weitere Dateien, jeweils 8 MB. PNG, JPEG, WebP oder PDF.",
-      "full": "Das Dateilimit für dieses Dokument ist erreicht."
+      "full": "Das Dateilimit für dieses Dokument ist erreicht.",
+      "pick": "Fotos auswählen"
     },
     "err": {
       "unauth": "Melde dich zuerst an.",
@@ -11562,7 +11710,8 @@
       "formatHint": "CSV mit Kopfzeile. Excel und Numbers speichern selbst als CSV; Komma-, Semikolon- und Tabulator-Trennzeichen werden alle gelesen. Die Datei muss UTF-8 sein.",
       "limits": "Bis zu {rows} Zeilen und {kb} KB pro Datei.",
       "noPrices": "Sie haben kein Preisrecht, daher wird eine Datei mit Preisspalten abgelehnt. Laden Sie die Daten ohne sie hoch.",
-      "stockHint": "Bestand wird nicht importiert: Mengen werden durch Lagerbewegungen geschrieben, und eine Zahl, die daran vorbeigeschrieben würde, ließe die Bestandsprüfung ohne Erklärung zurück."
+      "stockHint": "Bestand wird nicht importiert: Mengen werden durch Lagerbewegungen geschrieben, und eine Zahl, die daran vorbeigeschrieben würde, ließe die Bestandsprüfung ohne Erklärung zurück.",
+      "pick": "CSV-Datei auswählen"
     },
     "columns": {
       "heading": "Spalten und zulässige Werte",

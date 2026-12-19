@@ -20,6 +20,7 @@ import { parsePublicFields } from "@/lib/company-public-fields";
 import { parsePaymentMethods, type PaymentMethodKey } from "@/lib/payment-methods";
 import { effectiveCategory } from "@/lib/merchant-categories";
 import { companyMode, type CompanyMode } from "@/lib/company-mode";
+import { countryLabelStored } from "@/lib/country-label";
 import { localizedProse } from "@/lib/localized-prose";
 import { adInWindow, adSlides, takeAdsWithinSlides, type AdSlide } from "@/lib/ads/rules";
 import { readCompanyOffers, type ShowcaseOffer } from "@/lib/products/offers-read";
@@ -426,7 +427,7 @@ export async function buildCompanyCard({
     logoFit: company.logoFit,
     verified: company.kybStatus === "APPROVED",
     city: company.city,
-    country: company.country,
+    country: countryLabelStored(locale, company.countryCode, company.country),
     categoryKey: company.category,
     industryKey: company.industry,
     industryCustom: company.industryCustom,

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, useTransition } from "react";
+import { FilePicker } from "@/components/common/file-picker";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -150,13 +151,11 @@ export function ImportWizard({
         <p className="text-[13px] text-muted">{t("upload.formatHint")}</p>
         <p className="text-[12px] text-muted">{t("upload.limits", { rows: MAX_IMPORT_ROWS, kb: Math.round(MAX_IMPORT_BYTES / 1024) })}</p>
         {!canPrice ? <p className="text-[12px] text-accent">{t("upload.noPrices")}</p> : null}
-        <input
-          ref={fileRef}
-          type="file"
+        <FilePicker
+          label={t("upload.pick")}
           accept=".csv,text/csv,text/plain"
-          onChange={(e) => pick(e.target.files?.[0] ?? null)}
           disabled={pending || !listed}
-          className="block w-full text-[13px]"
+          onFiles={(files) => pick(files[0] ?? null)}
         />
         <div className="grid gap-2 sm:grid-cols-2">
           <a href={`/api/company-products/${companyId}/export?kind=template`} className={ADMIN_BUTTON_SECONDARY}>

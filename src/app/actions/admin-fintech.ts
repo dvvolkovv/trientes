@@ -12,7 +12,7 @@ import {
 } from "@/lib/fintech";
 import { redis } from "@/lib/redis";
 import { notifyGeoForFintech } from "@/lib/geo-alerts-notify";
-import { notifyUser } from "@/lib/notify";
+import { notifyInUserLocale } from "@/lib/notify-user-locale";
 import { logoForDomain } from "@/lib/logo";
 
 async function bustAvailabilityCache(countryCodes: string[]) {
@@ -79,11 +79,11 @@ export async function approveFintech(input: { id: string }) {
     id: row.id, slug: row.slug, displayName: row.displayName, availableIn: row.availableIn,
   }).catch(() => {});
   if (row.ownerUserId) {
-    void notifyUser({ source: "compliance",
+    void notifyInUserLocale({ source: "compliance",
       userId: row.ownerUserId,
-      text: `✅ Your fintech "${row.displayName}" was approved on Trientes.\nhttps://trientes.org/en/fintech/${row.slug}`,
-      subject: `Fintech approved: ${row.displayName}`,
-      url: `https://trientes.org/en/fintech/${row.slug}`,
+      key: "notify.decision.fintech.approved",
+      vars: { name: row.displayName },
+      path: `/fintech/${row.slug}`,
     }).catch(() => {});
   }
   revalidatePath("/", "layout");
@@ -112,11 +112,11 @@ export async function rejectFintech(input: { id: string; rejectionReason: string
   });
   await bustAvailabilityCache(row.availableIn);
   if (row.ownerUserId && !input.silent) {
-    void notifyUser({ source: "compliance",
+    void notifyInUserLocale({ source: "compliance",
       userId: row.ownerUserId,
-      text: `❌ Your fintech "${row.displayName}" was not approved.\nReason: ${reason}`,
-      subject: `Fintech not approved: ${row.displayName}`,
-      url: `https://trientes.org/en/business/fintech`,
+      key: "notify.decision.fintech.rejected",
+      vars: { name: row.displayName, reason },
+      path: "/cabinet/companies",
     }).catch(() => {});
   }
   revalidatePath("/", "layout");

@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { SECTION_COLORS, SECTION_COLOR_KEYS, type SectionColorKey } from "@/lib/section-colors";
 import { setSectionColor } from "@/app/actions/admin-appearance";
 import { ADMIN_TAB, adminChoiceLook } from "@/lib/admin-ui";
+import { LineIcon, type LineIconName } from "@/components/icons/line-icon";
 
 /**
  * Образец кнопки и палитра для одного раздела. Образец меняется сразу — иначе
@@ -25,7 +26,14 @@ export function SectionColorPicker({
   colorNames: Record<string, string>;
   /** Чем показывать выбор: кнопкой полосы (админка) или плиткой (кабинет). */
   sample?: "tab" | "tile";
-  icon?: string;
+  /**
+   * Имя линейного знака (слайс GU), а не строка-эмодзи. Прежде поле было `string`
+   * и печаталось как текст: на экране «Цвета разделов» вместо знака стояло
+   * английское слово `bell`, `briefcase`, `compass` — и оно же, не умея сжаться
+   * до `w-9`, растягивало карточку за край окна (живой замер 19 декабря: 331 px
+   * при окне 320).
+   */
+  icon?: LineIconName;
 }) {
   const [color, setColor] = useState<SectionColorKey | null>(initial);
   const [pending, startTransition] = useTransition();
@@ -53,9 +61,9 @@ export function SectionColorPicker({
         >
           <span
             style={hex ? { backgroundColor: `${hex}26` } : undefined}
-            className="flex h-9 w-9 items-center justify-center rounded-[11px] bg-card-alt text-base"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[11px] bg-card-alt text-muted-strong"
           >
-            {icon ?? "▫️"}
+            <LineIcon name={icon ?? "tag"} className="h-[19px] w-[19px]" />
           </span>
           <span className="truncate text-[13px] font-semibold">{label}</span>
         </div>

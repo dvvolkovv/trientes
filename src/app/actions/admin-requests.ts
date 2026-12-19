@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { requireQueue } from "@/lib/authz/guard";
 import { approveRequestCore } from "@/lib/admin/approve-request";
 import { logAdminAction } from "@/lib/admin/audit";
-import { notifyUser } from "@/lib/notify";
+import { notifyInUserLocale } from "@/lib/notify-user-locale";
 
 export async function approveRequest(input: { requestId: string; coingeckoIdOverride?: string }) {
   const admin = await requireQueue("coinRequests", "APPROVE");
@@ -31,10 +31,10 @@ export async function approveRequest(input: { requestId: string; coingeckoIdOver
         select: { userId: true, symbol: true, name: true },
       });
       if (r) {
-        void notifyUser({ source: "compliance",
+        void notifyInUserLocale({ source: "compliance",
           userId: r.userId,
-          text: `✅ Your coin request "${r.name} (${r.symbol})" was approved. It should appear on trientes.org within ~30 minutes.`,
-          subject: `Coin request approved: ${r.symbol}`,
+          key: "notify.decision.coinRequest.approved",
+          vars: { name: r.name, symbol: r.symbol },
         });
       }
     } catch (err) {
@@ -76,10 +76,10 @@ export async function rejectRequest(input: { requestId: string; rejectReason: st
   // Notify requestor (best-effort, never blocks the action). Goes to
   // whichever channel(s) the user opted into (Telegram and/or email).
   try {
-    if (!input.silent) void notifyUser({ source: "compliance",
+    if (!input.silent) void notifyInUserLocale({ source: "compliance",
       userId: req.userId,
-      text: `❌ Your coin request "${req.name} (${req.symbol})" was not approved.\nReason: ${reason}\nYou can submit a new request with updated info if needed.`,
-      subject: `Coin request not approved: ${req.symbol}`,
+      key: "notify.decision.coinRequest.rejected",
+      vars: { name: req.name, symbol: req.symbol, reason },
     });
   } catch (err) {
     console.error("[admin-requests] reject notify failed:", err);

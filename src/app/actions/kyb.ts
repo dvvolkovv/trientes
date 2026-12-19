@@ -6,7 +6,7 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { requireQueue } from "@/lib/authz/guard";
 import { logAdminAction } from "@/lib/admin/audit";
-import { notifyUser } from "@/lib/notify";
+import { notifyInUserLocale } from "@/lib/notify-user-locale";
 import { NOT_DELETED } from "@/lib/soft-delete";
 import { ensureCase } from "@/lib/cases/ensure";
 import { appendCaseEvent } from "@/lib/cases/journal";
@@ -138,10 +138,11 @@ export async function approveKyb(input: { companyId: string }) {
     actorId: admin.userId, action: "APPROVE_COMPANY", targetType: "Company", targetId: input.companyId,
     details: { kyb: true, displayName: company.displayName },
   });
-  void notifyUser({ source: "compliance",
+  void notifyInUserLocale({ source: "compliance",
     userId: company.ownerUserId,
-    text: `🔒 KYB verification approved for "${company.displayName}". Your company now shows a Verified badge.`,
-    subject: `KYB approved: ${company.displayName}`,
+    key: "notify.decision.kyb.approved",
+    vars: { name: company.displayName },
+    companyId: input.companyId,
   }).catch(() => {});
   revalidatePath("/", "layout");
   return { ok: true as const };
@@ -166,10 +167,11 @@ export async function rejectKyb(input: { companyId: string; reason: string }) {
     actorId: admin.userId, action: "REJECT_COMPANY", targetType: "Company", targetId: input.companyId,
     details: { kyb: true, reason },
   });
-  void notifyUser({ source: "compliance",
+  void notifyInUserLocale({ source: "compliance",
     userId: company.ownerUserId,
-    text: `🔒 KYB verification not approved for "${company.displayName}".\nReason: ${reason}`,
-    subject: `KYB not approved: ${company.displayName}`,
+    key: "notify.decision.kyb.rejected",
+    vars: { name: company.displayName, reason },
+    companyId: input.companyId,
   }).catch(() => {});
   revalidatePath("/", "layout");
   return { ok: true as const };

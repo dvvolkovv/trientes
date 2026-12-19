@@ -19,7 +19,7 @@ import {
 } from "@/lib/coin-card-multisig";
 import { markSelfReported } from "@/lib/coin-card-provenance";
 import { computeCompleteness } from "@/lib/coin-card-completeness";
-import { notifyUser } from "@/lib/notify";
+import { notifyInUserLocale } from "@/lib/notify-user-locale";
 
 export type RevisionResult =
   | { ok: true; revisionId: string; status: CoinCardRevisionStatus }
@@ -151,10 +151,11 @@ async function notifySigners(cardId: string, cardName: string, exceptUserId: str
   });
   for (const s of signers) {
     if (s.userId === exceptUserId) continue;
-    void notifyUser({ source: "market",
+    void notifyInUserLocale({
+      source: "market",
       userId: s.userId,
-      text: `✍️ A change to "${cardName}" on Trientes needs your signature.`,
-      subject: `Signature needed for ${cardName}`,
+      key: "notify.decision.coinCard.signatureNeeded",
+      vars: { name: cardName },
     }).catch(() => {});
   }
 }
@@ -309,10 +310,11 @@ export async function voteOnRevision(input: {
       rev.card.trust as CardTrust,
       rev.kind,
     );
-    void notifyUser({ source: "market",
+    void notifyInUserLocale({
+      source: "market",
       userId: rev.authorId,
-      text: `✅ Your change to "${rev.card.name}" collected enough signatures.`,
-      subject: `Signatures collected for ${rev.card.name}`,
+      key: "notify.decision.coinCard.signaturesCollected",
+      vars: { name: rev.card.name },
     }).catch(() => {});
     return r;
   }
@@ -322,10 +324,11 @@ export async function voteOnRevision(input: {
       where: { id: rev.id },
       data: { status: "REJECTED", decidedAt: new Date() },
     });
-    void notifyUser({ source: "market",
+    void notifyInUserLocale({
+      source: "market",
       userId: rev.authorId,
-      text: `❌ Your change to "${rev.card.name}" cannot reach the signature threshold and was closed.`,
-      subject: `Change to ${rev.card.name} declined`,
+      key: "notify.decision.coinCard.changeClosed",
+      vars: { name: rev.card.name },
     }).catch(() => {});
     revalidatePath("/", "layout");
     return { ok: true, revisionId: rev.id, status: "REJECTED" };

@@ -123,6 +123,11 @@
       "account": "账户",
       "data": "数据",
       "dataNote": "价格来自 CoinGecko + Binance WS。每 10 分钟刷新一次，前 20 名通过 SSE 实时更新"
+    },
+    "notFound": {
+      "title": "页面未找到",
+      "text": "您正在访问的页面不存在，或已不再公开",
+      "home": "返回首页"
     }
   },
   "home": {
@@ -306,6 +311,7 @@
     "name": "名称",
     "symbol": "符号",
     "coingeckoIdOptional": "CoinGecko ID(可选)",
+    "coingeckoIdPlaceholder": "例如 bitcoin",
     "reason": "原因 / 说明",
     "submit": "提交",
     "submitting": "提交中…",
@@ -2424,6 +2430,7 @@
       "kindLabel": "文件类型",
       "titleLabel": "标题（可选）",
       "fileLabel": "上传文件",
+      "uploading": "正在上传…",
       "fileHint": "PDF、PNG、JPEG 或 WebP，最大 10 MB。",
       "urlLabel": "或链接到你自己的网站",
       "addUrl": "添加链接",
@@ -2682,7 +2689,11 @@
         "rejected": "审核未通过。请修正下方所列内容后再次提交",
         "cta": "提交文件"
       }
-    }
+    },
+    "logoFileLabel": "选择一个徽标文件",
+    "logoUploading": "正在上传…",
+    "kybFileLabel": "选择一个文档",
+    "kybUploading": "正在上传…"
   },
   "cabinet": {
     "kicker": "板块 · 个人中心",
@@ -3833,7 +3844,8 @@
       "unlockSource": "来源链接",
       "nativeChain": "代币网络",
       "nativeChainHint": "如果该网络的节点可公开读取，请选择它——供应量和速度将直接从链上读取。",
-      "nativeChainOther": "其他网络（无法读取链上数据）"
+      "nativeChainOther": "其他网络（无法读取链上数据）",
+      "upload": "选择一个徽标文件"
     },
     "manage": {
       "status": {
@@ -4985,6 +4997,137 @@
         "body": "我们已关闭您的客服请求。完整对话仍保留在您的控制台中",
         "bodyWithReason": "我们已关闭您的客服请求。{reason}"
       }
+    },
+    "decision": {
+      "point": {
+        "approved": {
+          "subject": "网点已通过审核：{name}",
+          "text": "✅ 您的网点“{name}”已通过审核，现在在导航器上可见"
+        },
+        "rejected": {
+          "subject": "网点未通过审核：{name}",
+          "text": "❌ 您的网点“{name}”未通过审核\n原因：{reason}"
+        }
+      },
+      "company": {
+        "approved": {
+          "subject": "公司已通过审核：{name}",
+          "text": "✅ 您的公司“{name}”已在 Trientes 上通过审核"
+        },
+        "rejected": {
+          "subject": "公司未通过审核：{name}",
+          "text": "❌ 您的公司“{name}”未通过审核\n原因：{reason}"
+        }
+      },
+      "companyRevision": {
+        "approved": {
+          "subject": "公司变更已通过审核：{name}",
+          "text": "✅ 您的公司卡片“{name}”的更改已通过审核"
+        },
+        "rejected": {
+          "subject": "公司变更未被接受：{name}",
+          "text": "❌ 您的公司卡片“{name}”的更改未被接受\n原因：{reason}"
+        }
+      },
+      "exchange": {
+        "approved": {
+          "subject": "交易所已通过审核：{name}",
+          "text": "✅ 您的交易所“{name}”已在 Trientes 上通过审核"
+        },
+        "rejected": {
+          "subject": "交易所未通过审核：{name}",
+          "text": "❌ 您的交易所“{name}”未获通过\n原因：{reason}"
+        }
+      },
+      "fintech": {
+        "approved": {
+          "subject": "服务已批准：{name}",
+          "text": "✅ 您的服务“{name}”已在 Trientes 上通过审核"
+        },
+        "rejected": {
+          "subject": "服务未获批准：{name}",
+          "text": "❌ 您的服务“{name}”未获通过\n原因：{reason}"
+        }
+      },
+      "kyb": {
+        "approved": {
+          "subject": "认证已通过：{name}",
+          "text": "🔒 “{name}” 的验证已通过 你的公司现在会显示已验证标记"
+        },
+        "rejected": {
+          "subject": "认证未获通过：{name}",
+          "text": "🔒 “{name}”的认证未获通过\n原因：{reason}"
+        }
+      },
+      "coinRequest": {
+        "approved": {
+          "subject": "代币申请已批准：{symbol}",
+          "text": "✅ 您的代币申请“{name} ({symbol})”已通过审核 该代币将在大约半小时内出现在网站上"
+        },
+        "rejected": {
+          "subject": "代币申请未获批准：{symbol}",
+          "text": "❌ 您的代币申请“{name} ({symbol})”未获通过\n原因：{reason}\n您可以提交一条更正数据后的新申请"
+        }
+      },
+      "ad": {
+        "approved": {
+          "subject": "横幅条目已批准：{name}",
+          "text": "✅ 您的横幅条目“{name}”已通过审核并已上线"
+        },
+        "rejected": {
+          "subject": "横幅条目未被接受：{name}",
+          "text": "❌ 您的横幅条目“{name}”未被接受\n原因：{reason}"
+        }
+      },
+      "coinCard": {
+        "changeApplied": {
+          "subject": "{name} 已更新",
+          "text": "✅ 您对“{name}”的修改已上线"
+        },
+        "changeRejected": {
+          "subject": "{name}：修改未被接受",
+          "text": "❌ 您对“{name}”的修改未被接受：{reason}"
+        },
+        "changeClosed": {
+          "subject": "{name}：修改已关闭",
+          "text": "❌ 您对“{name}”的修改未能收集到所需签名，已被关闭"
+        },
+        "signaturesCollected": {
+          "subject": "{name}：签名已收集完成",
+          "text": "✅ 您对“{name}”的修改已收集到足够的签名"
+        },
+        "signatureNeeded": {
+          "subject": "{name}：需要您的签名",
+          "text": "✍️ 针对“{name}”的一项修改正在等待您的签名"
+        },
+        "ownerTransferred": {
+          "subject": "{name}：所有权已转移",
+          "text": "🪙 您现在是“{name}”卡片的所有者"
+        },
+        "claimConfirmed": {
+          "subject": "{name}：所有权已确认",
+          "text": "🪙 “{name}”卡片的所有权已确认——该卡片现在属于您"
+        },
+        "claimEditor": {
+          "subject": "{name}：所有权已转交给项目方",
+          "text": "🪙 项目方已证明对“{name}”卡片的所有权 您的角色现在为编辑者"
+        },
+        "memberAdded": {
+          "subject": "已加入 {name}",
+          "text": "🪙 您已被添加到“{name}”代币卡片中，角色为 {role}"
+        }
+      }
+    },
+    "teamInvite": {
+      "accepted": {
+        "subject": "团队邀请已接受",
+        "text": "🤝 对 “{company}” 的团队邀请：{who} 已接受"
+      },
+      "declined": {
+        "subject": "团队邀请已拒绝",
+        "text": "🤝 对 “{company}” 的团队邀请：{who} 已拒绝"
+      },
+      "someone": "某人"
     }
   },
   "captcha": {
@@ -7036,6 +7179,7 @@
       "discount": "折扣，%",
       "discountHint": "填写价格或折扣其一，不可同时填写。折扣将应用于下一条更不具体且包含价格的行——因此更改基础价格时，经销折扣会随之生效。",
       "minQty": "起始数量",
+      "unit": "件",
       "country": "国家（ISO 代码）",
       "countryHint": "留空表示任意国家。",
       "validFrom": "生效自",
@@ -7430,7 +7574,10 @@
         "gone": "草稿已不存在 — 草稿仅保留一天。",
         "bad_type": "该文件不是我们接受的图片"
       }
-    }
+    },
+    "photosPick": "选择照片",
+    "videoPick": "选择视频",
+    "documentPick": "选择文档"
   },
   "scanner": {
     "open": "扫描",
@@ -10412,7 +10559,8 @@
     "media": {
       "uploading": "正在上传…",
       "hint": "最多还能添加{left}个文件，每个不超过8 MB。PNG、JPEG、WebP或PDF。",
-      "full": "已达到此文档的文件上限。"
+      "full": "已达到此文档的文件上限。",
+      "pick": "选择照片"
     },
     "err": {
       "unauth": "请先登录。",
@@ -11562,7 +11710,8 @@
       "formatHint": "带表头行的 CSV。Excel 和 Numbers 可直接另存为 CSV；逗号、分号和制表符分隔符都可读取。文件必须为 UTF-8。",
       "limits": "每个文件最多 {rows} 行且不超过 {kb} KB。",
       "noPrices": "你没有价格权限，因此包含价格列的文件会被拒绝。请上传不含价格列的商品范围。",
-      "stockHint": "库存不会被导入：数量由仓库出入库记录产生，若直接覆盖为某个数值，将使库存稽核缺乏依据。"
+      "stockHint": "库存不会被导入：数量由仓库出入库记录产生，若直接覆盖为某个数值，将使库存稽核缺乏依据。",
+      "pick": "选择 CSV 文件"
     },
     "columns": {
       "heading": "列及允许值",

@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireQueue } from "@/lib/authz/guard";
 import { logAdminAction } from "@/lib/admin/audit";
-import { notifyUser } from "@/lib/notify";
+import { notifyInUserLocale } from "@/lib/notify-user-locale";
 import { NOT_DELETED } from "@/lib/soft-delete";
 import { changesToPatch, parseChanges, toCompanyPatch } from "@/lib/company-edit";
 import { displayAddress } from "@/lib/company";
@@ -101,11 +101,12 @@ export async function approveCompanyRevision(input: { revisionId: string }): Pro
     targetId: rev.companyId,
     details: { revisionId: rev.id, fields: changes.map((c) => c.field), reverifies },
   });
-  void notifyUser({ source: "compliance",
+  void notifyInUserLocale({ source: "compliance",
     userId: rev.company.ownerUserId,
-    text: `✅ Changes to your company card "${rev.company.displayName}" were approved on Trientes.`,
-    subject: `Company changes approved: ${rev.company.displayName}`,
-    url: `https://trientes.org/en/cabinet/companies/${rev.companyId}`,
+    key: "notify.decision.companyRevision.approved",
+    vars: { name: rev.company.displayName },
+    path: `/cabinet/companies/${rev.companyId}`,
+    companyId: rev.companyId,
   }).catch(() => {});
   revalidatePath("/", "layout");
   return { ok: true };
@@ -139,11 +140,12 @@ export async function rejectCompanyRevision(input: {
     details: { revisionId: rev.id, reason },
   });
   if (input.silent !== true) {
-    void notifyUser({ source: "compliance",
+    void notifyInUserLocale({ source: "compliance",
       userId: rev.company.ownerUserId,
-      text: `❌ Changes to your company card "${rev.company.displayName}" were not accepted.\nReason: ${reason}`,
-      subject: `Company changes rejected: ${rev.company.displayName}`,
-      url: `https://trientes.org/en/cabinet/companies/${rev.companyId}`,
+      key: "notify.decision.companyRevision.rejected",
+      vars: { name: rev.company.displayName, reason },
+      path: `/cabinet/companies/${rev.companyId}`,
+      companyId: rev.companyId,
     }).catch(() => {});
   }
   revalidatePath("/", "layout");

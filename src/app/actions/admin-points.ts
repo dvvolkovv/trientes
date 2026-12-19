@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { requireQueue } from "@/lib/authz/guard";
 import { logAdminAction } from "@/lib/admin/audit";
 import { notifyGeoForPoint } from "@/lib/geo-alerts-notify";
-import { notifyUser } from "@/lib/notify";
+import { notifyInUserLocale } from "@/lib/notify-user-locale";
 import { LIVE_POINT, NOT_DELETED } from "@/lib/soft-delete";
 
 async function ownerIdOfPoint(companyId: string): Promise<string | null> {
@@ -33,11 +33,13 @@ export async function approvePoint(input: { pointId: string }) {
   void (async () => {
     const ownerId = await ownerIdOfPoint(point.companyId);
     if (!ownerId) return;
-    await notifyUser({ source: "compliance",
+    await notifyInUserLocale({
+      source: "compliance",
       userId: ownerId,
-      text: `✅ Your point "${point.name}" was approved and is now visible on the navigator.\nhttps://trientes.org/en/companies/${point.companyId}`,
-      subject: `Point approved: ${point.name}`,
-      url: `https://trientes.org/en/companies/${point.companyId}`,
+      key: "notify.decision.point.approved",
+      vars: { name: point.name },
+      path: `/companies/${point.companyId}`,
+      companyId: point.companyId,
     });
   })().catch(() => {});
   revalidatePath("/", "layout");
@@ -66,11 +68,13 @@ export async function rejectPoint(input: { pointId: string; rejectReason: string
     if (input.silent) return;
     const ownerId = await ownerIdOfPoint(point.companyId);
     if (!ownerId) return;
-    await notifyUser({ source: "compliance",
+    await notifyInUserLocale({
+      source: "compliance",
       userId: ownerId,
-      text: `❌ Your point "${point.name}" was not approved.\nReason: ${reason}`,
-      subject: `Point not approved: ${point.name}`,
-      url: `https://trientes.org/en/business`,
+      key: "notify.decision.point.rejected",
+      vars: { name: point.name, reason },
+      path: `/cabinet/companies/${point.companyId}/points`,
+      companyId: point.companyId,
     });
   })().catch(() => {});
   revalidatePath("/", "layout");

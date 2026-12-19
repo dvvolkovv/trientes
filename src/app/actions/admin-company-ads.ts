@@ -5,7 +5,7 @@ import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requireQueue } from "@/lib/authz/guard";
 import { logAdminAction } from "@/lib/admin/audit";
-import { notifyUser } from "@/lib/notify";
+import { notifyInUserLocale } from "@/lib/notify-user-locale";
 import { MAX_CAROUSEL_SLIDES, adSlides } from "@/lib/ads/rules";
 import { adSlotsTaken, readPendingPayload, type AdSlotRow } from "@/lib/ads/moderation";
 import { logCompanyAction } from "@/lib/company-team/journal";
@@ -93,11 +93,12 @@ export async function approveAd(input: { adId: string }): Promise<Res> {
     action: "AD_APPROVED",
     subject: ad.title,
   });
-  void notifyUser({ source: "compliance",
+  void notifyInUserLocale({ source: "compliance",
     userId: ad.company.ownerUserId,
-    text: `✅ Your banner item "${ownerText(ad.title)}" was approved and is now live on Trientes.`,
-    subject: `Banner item approved: ${ownerText(ad.title)}`,
-    url: `https://trientes.org/en/cabinet/companies/${ad.companyId}/ads`,
+    key: "notify.decision.ad.approved",
+    vars: { name: ownerText(ad.title) },
+    path: `/cabinet/companies/${ad.companyId}/ads`,
+    companyId: ad.companyId,
   }).catch(() => {});
   revalidatePath("/", "layout");
   return { ok: true };
@@ -146,11 +147,12 @@ export async function rejectAd(input: {
     subject: ad.title,
   });
   if (input.silent !== true) {
-    void notifyUser({ source: "compliance",
+    void notifyInUserLocale({ source: "compliance",
       userId: ad.company.ownerUserId,
-      text: `❌ Your banner item "${ownerText(ad.title)}" was not accepted.\nReason: ${reason}`,
-      subject: `Banner item rejected: ${ownerText(ad.title)}`,
-      url: `https://trientes.org/en/cabinet/companies/${ad.companyId}/ads`,
+      key: "notify.decision.ad.rejected",
+      vars: { name: ownerText(ad.title), reason },
+      path: `/cabinet/companies/${ad.companyId}/ads`,
+      companyId: ad.companyId,
     }).catch(() => {});
   }
   revalidatePath("/", "layout");

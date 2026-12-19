@@ -1,6 +1,9 @@
-// ISO-3166 alpha-2 country list used by the cabinet country select.
-// Names stay in English here; the select renders them as-is — i18n can be
-// added later by mapping the code in a translation file.
+// ISO-3166 alpha-2 country list.
+//
+// Имена здесь английские и служат **ключом**, а не подписью: человеку страну
+// называет `countryLabel` на языке страницы (слайс FO — один автор имени на
+// проект). Английское имя из этого реестра остаётся запасом там, где ICU
+// молчит, и ключом разбора там, где чужой фид записал страну словом.
 
 export type Country = { code: string; name: string };
 
@@ -140,4 +143,37 @@ export function countryName(code: string | null | undefined): string | null {
 /** Знает ли платформа такой код страны (слайс GG: разбор предпочтений). */
 export function isCountryCode(code: string | null | undefined): boolean {
   return countryName(code) !== null;
+}
+
+/**
+ * Написания имени страны в чужих данных, которых нет в реестре дословно.
+ *
+ * Живёт здесь, а не рядом с тем, кто первым их встретил: разбирать имя страны
+ * приходится и каталогу бирж, и карточке предприятия, а две копии списка
+ * разошлись бы (болезнь AU).
+ */
+export const COUNTRY_NAME_ALIASES: Record<string, string[]> = {
+  TR: ["Turkey"],
+  US: ["United States of America", "USA"],
+  GB: ["United Kingdom of Great Britain and Northern Ireland", "UK"],
+  KR: ["South Korea", "Korea, Republic of"],
+  VN: ["Viet Nam"],
+  HK: ["Hong Kong SAR China"],
+  AE: ["UAE"],
+};
+
+const BY_NAME = new Map<string, string>();
+for (const c of COUNTRIES) BY_NAME.set(c.name.toLowerCase(), c.code);
+for (const [code, names] of Object.entries(COUNTRY_NAME_ALIASES)) {
+  for (const n of names) BY_NAME.set(n.toLowerCase(), code);
+}
+
+/**
+ * Код страны по её имени из чужих данных. Не нашлось — `null`, и тогда имя
+ * показывается как есть: «Panama Canal Zone» страной не является, и выдумывать
+ * ей код нельзя (тот же разбор, что у кода вне реестра в `countryLabel`).
+ */
+export function countryCodeFromName(name: string | null | undefined): string | null {
+  const key = (name ?? "").trim().toLowerCase();
+  return key ? BY_NAME.get(key) ?? null : null;
 }

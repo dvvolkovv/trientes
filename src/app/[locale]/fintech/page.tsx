@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { localizedProse } from "@/lib/localized-prose";
 import { SUPPORTED_LOCALES } from "@/lib/locales";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import type { Prisma, FintechService, FintechKyc } from "@prisma/client";
@@ -87,6 +88,28 @@ export default async function FintechIndex({
 
   const totalPages = Math.max(1, Math.ceil(total / PER_PAGE));
 
+  // Описание сервиса — чужая проза, и на русском экране она оставалась
+  // английской (живой обход 19 декабря: двадцать абзацев на `/ru/fintech`).
+  // Карточка самого сервиса переводит её с слайса 7 и помечает машинным
+  // переводом; список обязан говорить то же самое, иначе человек читает две
+  // разные страницы об одном. Прогрев (`prose-warmup`) держит перевод в Redis
+  // по всем локалям, поэтому список читает готовое; непрогретая строка остаётся
+  // оригиналом (`cacheOnly`, приём списка карточек монет).
+  const localized = await Promise.all(
+    rows.map(async (row) => {
+      if (!row.description) return row;
+      const about = await localizedProse({
+        ns: "fintech", id: row.id, locale, sourceLocale: null,
+        fields: { description: row.description },
+        // Из кэша и только из кэша — как список карточек монет
+        // (`localizedTagline`): список не ждёт чужую службу и не платит за неё,
+        // а непрогретая строка честно остаётся оригиналом.
+        cacheOnly: true,
+      });
+      return { ...row, description: about.fields.description ?? row.description };
+    }),
+  );
+
   return (
     <main className="bg-bg">
       <div className="max-w-[1600px] mx-auto px-4 md:px-12 xl:px-20 py-12">
@@ -109,7 +132,7 @@ export default async function FintechIndex({
         ) : (
           <>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-              {rows.map((row) => (
+              {localized.map((row) => (
                 <FintechCard key={row.id} row={row} locale={locale} />
               ))}
             </div>

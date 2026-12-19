@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireQueue } from "@/lib/authz/guard";
 import { logAdminAction } from "@/lib/admin/audit";
-import { notifyUser } from "@/lib/notify";
+import { notifyInUserLocale } from "@/lib/notify-user-locale";
 import { logoForDomain } from "@/lib/logo";
 import { NOT_DELETED } from "@/lib/soft-delete";
 
@@ -32,11 +32,13 @@ export async function approveCompany(input: { companyId: string }) {
     targetId: company.id,
     details: { displayName: company.displayName, legalName: company.legalName },
   });
-  void notifyUser({ source: "compliance",
+  void notifyInUserLocale({
+    source: "compliance",
     userId: company.ownerUserId,
-    text: `✅ Your company "${company.displayName}" was approved on Trientes.\nhttps://trientes.org/en/companies/${company.id}`,
-    subject: `Company approved: ${company.displayName}`,
-    url: `https://trientes.org/en/companies/${company.id}`,
+    key: "notify.decision.company.approved",
+    vars: { name: company.displayName },
+    path: `/companies/${company.id}`,
+    companyId: company.id,
   }).catch(() => {});
   revalidatePath("/", "layout");
   return { ok: true };
@@ -69,11 +71,13 @@ export async function rejectCompany(input: { companyId: string; rejectionReason:
     details: { reason },
   });
   if (!input.silent) {
-    void notifyUser({ source: "compliance",
+    void notifyInUserLocale({
+      source: "compliance",
       userId: company.ownerUserId,
-      text: `❌ Your company "${company.displayName}" was not approved.\nReason: ${reason}`,
-      subject: `Company not approved: ${company.displayName}`,
-      url: `https://trientes.org/en/business`,
+      key: "notify.decision.company.rejected",
+      vars: { name: company.displayName, reason },
+      path: `/cabinet/companies/${company.id}`,
+      companyId: company.id,
     }).catch(() => {});
   }
   revalidatePath("/", "layout");

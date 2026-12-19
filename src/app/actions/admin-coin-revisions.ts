@@ -5,7 +5,7 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { requireQueue } from "@/lib/authz/guard";
 import { applyRevisionNow } from "@/app/actions/coin-card-revisions";
-import { notifyUser } from "@/lib/notify";
+import { notifyInUserLocale } from "@/lib/notify-user-locale";
 
 const MIN_REJECT_REASON = 3;
 
@@ -42,10 +42,11 @@ export async function applyCoinRevision(revisionId: string): Promise<AdminRevisi
       details: { cardId: rev.cardId },
     },
   });
-  void notifyUser({ source: "market",
+  void notifyInUserLocale({
+    source: "market",
     userId: rev.authorId,
-    text: `✅ Your change to "${rev.card.name}" is live.`,
-    subject: `${rev.card.name} updated`,
+    key: "notify.decision.coinCard.changeApplied",
+    vars: { name: rev.card.name },
   }).catch(() => {});
   revalidatePath("/", "layout");
   return { ok: true };
@@ -80,10 +81,11 @@ export async function rejectCoinRevision(
       details: { cardId: rev.cardId, reason: note },
     },
   });
-  void notifyUser({ source: "market",
+  void notifyInUserLocale({
+    source: "market",
     userId: rev.authorId,
-    text: `❌ Your change to "${rev.card.name}" was rejected: ${note}`,
-    subject: `${rev.card.name}: change rejected`,
+    key: "notify.decision.coinCard.changeRejected",
+    vars: { name: rev.card.name, reason: note },
   }).catch(() => {});
   revalidatePath("/", "layout");
   return { ok: true };
@@ -209,10 +211,11 @@ export async function transferCoinCard(input: {
       details: { toUserId: target.id, fromUserId: card.stewardUserId },
     },
   });
-  void notifyUser({ source: "market",
+  void notifyInUserLocale({
+    source: "market",
     userId: target.id,
-    text: `🪙 You are now the owner of the "${card.name}" card on Trientes.`,
-    subject: `${card.name}: ownership transferred`,
+    key: "notify.decision.coinCard.ownerTransferred",
+    vars: { name: card.name },
   }).catch(() => {});
   revalidatePath("/", "layout");
   return { ok: true };

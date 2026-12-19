@@ -57,7 +57,7 @@ export default async function AdminAppearancePage({
         <p className="text-center text-sm text-muted">{t("errors.no_access")}</p>
       ) : (
         <>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-2 [&>*]:min-w-0">
             {sections.map((section) => (
               <SectionColorPicker
                 // Ключ несёт текущий цвет: после «сбросить всё» сервер отдаёт

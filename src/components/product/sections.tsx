@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { FilePicker } from "@/components/common/file-picker";
 import { useLocale, useTranslations } from "next-intl";
 import { PRODUCT_CATEGORIES } from "@/lib/products/categories";
 import { countsPieces } from "@/lib/products/kinds";
@@ -887,20 +888,16 @@ export function PhotosSection({
         />
       ) : null}
       {v.photos.length < MAX_PHOTOS ? (
-        <input
-          type="file"
+        <FilePicker
+          label={t("photosPick")}
           multiple
           disabled={!rights}
           accept="image/png,image/jpeg,image/webp"
-          onChange={(e) => {
-            const files = Array.from(e.target.files ?? []);
+          onFiles={(list) => {
+            const files = Array.from(list);
             if (files.length > 1 && uploadPhotos) uploadPhotos(files);
             else if (files[0]) upload("photo", files[0]);
-            e.target.value = "";
           }}
-          // Поле выбора файла: подпись у браузера своя (по-русски длиннее), и без
-          // ширины оно вылезало за край экрана — тот же замер на 280 px, что в CC.
-          className="w-full max-w-full text-[12px]"
         />
       ) : null}
       <FieldFindings field="photos" />
@@ -922,16 +919,11 @@ export function VideoSection({ v, set, upload, rights }: Base & Media) {
         </div>
       ) : (
         <>
-          <input
-            type="file"
+          <FilePicker
+            label={t("videoPick")}
             disabled={!rights}
             accept="video/mp4"
-            onChange={(e) => {
-              const f = e.target.files?.[0];
-              if (f) upload("video", f);
-              e.target.value = "";
-            }}
-            className="w-full max-w-full text-[12px]"
+            onFiles={(files) => upload("video", files[0]!)}
           />
           <span className="block text-[11px] text-muted">{t("videoHint")}</span>
         </>
@@ -1088,16 +1080,11 @@ export function DocsSection({ v, set, upload, rights }: Base & Media) {
         </div>
       ))}
       {v.documents.length < MAX_DOCS ? (
-        <input
-          type="file"
+        <FilePicker
+          label={t("documentPick")}
           disabled={!rights}
           accept="application/pdf,image/png,image/jpeg,image/webp"
-          onChange={(e) => {
-            const f = e.target.files?.[0];
-            if (f) upload("document", f);
-            e.target.value = "";
-          }}
-          className="w-full max-w-full text-[12px]"
+          onFiles={(files) => upload("document", files[0]!)}
         />
       ) : null}
       <FieldFindings field="documents" />

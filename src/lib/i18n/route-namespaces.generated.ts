@@ -7,6 +7,7 @@ export const BASE_NAMESPACES = ["common","common.a11y","common.tabs"] as const;
 /** Области сверх базовых — по шаблону маршрута (адрес без локали). */
 export const ROUTE_NAMESPACES: Readonly<Record<string, readonly string[]>> = {
   "": ["listing","watchlist"],
+  "[...unmatched]": [],
   "ad/[id]": ["adPage","business","companyCard","customerMessages","promos"],
   "admin": [],
   "admin/analytics": [],

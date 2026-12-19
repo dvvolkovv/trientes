@@ -116,13 +116,18 @@
       "busy": "Installation…",
       "done": "Trientes est installé — ouvrez l'app depuis votre écran d'accueil."
     },
-    "coins": "Coins",
+    "coins": "Pièces",
     "footer": {
       "focus": "Concentré sur le suivi des principales cryptomonnaies Layer-1",
       "sibling": "Un projet frère de trientes.com",
       "account": "Compte",
       "data": "Données",
       "dataNote": "Prix via CoinGecko + Binance WS. Actualisés toutes les 10 min, ticks en direct pour le top 20 via SSE"
+    },
+    "notFound": {
+      "title": "Page non trouvée",
+      "text": "La page que vous recherchez n'existe pas ou n'est plus publique",
+      "home": "Aller à la page d'accueil"
     }
   },
   "home": {
@@ -306,6 +311,7 @@
     "name": "Nom",
     "symbol": "Symbole",
     "coingeckoIdOptional": "CoinGecko ID (optionnel)",
+    "coingeckoIdPlaceholder": "par exemple, bitcoin",
     "reason": "Raison / contexte",
     "submit": "Envoyer",
     "submitting": "Envoi…",
@@ -2424,6 +2430,7 @@
       "kindLabel": "Type de document",
       "titleLabel": "Titre (facultatif)",
       "fileLabel": "Importer un fichier",
+      "uploading": "Téléversement…",
       "fileHint": "PDF, PNG, JPEG ou WebP, jusqu’à 10 Mo.",
       "urlLabel": "Ou un lien vers votre propre site",
       "addUrl": "Ajouter un lien",
@@ -2682,7 +2689,11 @@
         "rejected": "La vérification n’a pas été acceptée. Corrigez ce qui est indiqué ci-dessous et soumettez de nouveau",
         "cta": "Soumettre les documents"
       }
-    }
+    },
+    "logoFileLabel": "Choisir un fichier de logo",
+    "logoUploading": "Téléversement…",
+    "kybFileLabel": "Choisir un document",
+    "kybUploading": "Téléversement…"
   },
   "cabinet": {
     "kicker": "Section · Espace personnel",
@@ -3833,7 +3844,8 @@
       "unlockSource": "Lien source",
       "nativeChain": "Réseau de la pièce",
       "nativeChainHint": "Choisissez le réseau si son nœud est public : l'offre et la vitesse seront lues directement sur la chaîne.",
-      "nativeChainOther": "Autre réseau (lecture de la chaîne impossible)"
+      "nativeChainOther": "Autre réseau (lecture de la chaîne impossible)",
+      "upload": "Choisir un fichier de logo"
     },
     "manage": {
       "status": {
@@ -4985,6 +4997,137 @@
         "body": "Nous avons clôturé votre demande d'assistance. L'intégralité de la conversation reste dans votre espace personnel",
         "bodyWithReason": "Nous avons clôturé votre demande d'assistance. {reason}"
       }
+    },
+    "decision": {
+      "point": {
+        "approved": {
+          "subject": "Point approuvé : {name}",
+          "text": "✅ Votre point « {name} » est approuvé et est maintenant visible dans le navigateur."
+        },
+        "rejected": {
+          "subject": "Point non approuvé : {name}",
+          "text": "❌ Votre point « {name} » n’a pas été approuvé.\nRaison : {reason}"
+        }
+      },
+      "company": {
+        "approved": {
+          "subject": "Entreprise approuvée : {name}",
+          "text": "✅ Votre entreprise « {name} » est approuvée sur Trientes."
+        },
+        "rejected": {
+          "subject": "Entreprise non approuvée : {name}",
+          "text": "❌ Votre entreprise « {name} » n’a pas été approuvée.\nRaison : {reason}"
+        }
+      },
+      "companyRevision": {
+        "approved": {
+          "subject": "Modifications de l’entreprise approuvées : {name}",
+          "text": "✅ Les modifications de la fiche de votre entreprise « {name} » sont approuvées."
+        },
+        "rejected": {
+          "subject": "Modifications de l’entreprise non acceptées : {name}",
+          "text": "❌ Les modifications de la fiche de votre entreprise « {name} » n’ont pas été acceptées.\nRaison : {reason}"
+        }
+      },
+      "exchange": {
+        "approved": {
+          "subject": "Plateforme d’échange approuvée : {name}",
+          "text": "✅ Votre plateforme d’échange « {name} » est approuvée sur Trientes."
+        },
+        "rejected": {
+          "subject": "Plateforme d’échange non approuvée : {name}",
+          "text": "❌ Votre plateforme d’échange « {name} » n’a pas été approuvée.\nRaison : {reason}"
+        }
+      },
+      "fintech": {
+        "approved": {
+          "subject": "Service approuvé : {name}",
+          "text": "✅ Votre service « {name} » est approuvé sur Trientes."
+        },
+        "rejected": {
+          "subject": "Service non approuvé : {name}",
+          "text": "❌ Votre service « {name} » n’a pas été approuvé.\nRaison : {reason}"
+        }
+      },
+      "kyb": {
+        "approved": {
+          "subject": "Vérification approuvée : {name}",
+          "text": "🔒 La vérification de « {name} » est approuvée. Votre entreprise affiche désormais un badge de vérification"
+        },
+        "rejected": {
+          "subject": "Vérification non approuvée : {name}",
+          "text": "🔒 La vérification de « {name} » n’a pas été approuvée.\nRaison : {reason}"
+        }
+      },
+      "coinRequest": {
+        "approved": {
+          "subject": "Demande de coin approuvée : {symbol}",
+          "text": "✅ Votre demande de coin « {name} ({symbol}) » est approuvée. Le coin apparaît sur le site dans environ une demi-heure."
+        },
+        "rejected": {
+          "subject": "Demande de coin non approuvée : {symbol}",
+          "text": "❌ Votre demande de coin « {name} ({symbol}) » n’a pas été approuvée.\nRaison : {reason}\nVous pouvez envoyer une nouvelle demande avec des données corrigées."
+        }
+      },
+      "ad": {
+        "approved": {
+          "subject": "Élément de bannière approuvé : {name}",
+          "text": "✅ Votre élément de bannière « {name} » est approuvé et est maintenant en ligne."
+        },
+        "rejected": {
+          "subject": "Élément de bannière non accepté : {name}",
+          "text": "❌ Votre bannière « {name} » n’a pas été acceptée.\nRaison : {reason}"
+        }
+      },
+      "coinCard": {
+        "changeApplied": {
+          "subject": "{name} mis à jour",
+          "text": "✅ Votre modification de « {name} » est en ligne"
+        },
+        "changeRejected": {
+          "subject": "{name} : modification non acceptée",
+          "text": "❌ Votre modification de « {name} » n’a pas été acceptée : {reason}"
+        },
+        "changeClosed": {
+          "subject": "{name} : modification close",
+          "text": "❌ Votre modification de « {name} » ne peut pas recueillir les signatures requises et a été close"
+        },
+        "signaturesCollected": {
+          "subject": "{name} : signatures recueillies",
+          "text": "✅ Votre modification de « {name} » a recueilli suffisamment de signatures"
+        },
+        "signatureNeeded": {
+          "subject": "{name} : votre signature est requise",
+          "text": "✍️ Une modification de « {name} » attend votre signature"
+        },
+        "ownerTransferred": {
+          "subject": "{name} : propriété transférée",
+          "text": "🪙 Vous êtes désormais propriétaire de la fiche « {name} »"
+        },
+        "claimConfirmed": {
+          "subject": "{name} : propriété confirmée",
+          "text": "🪙 La propriété de la fiche « {name} » est confirmée — la fiche est à vous"
+        },
+        "claimEditor": {
+          "subject": "{name} : propriété transférée au projet",
+          "text": "🪙 Le projet a prouvé sa propriété de la fiche « {name} ». Votre rôle est désormais éditeur"
+        },
+        "memberAdded": {
+          "subject": "Ajouté à {name}",
+          "text": "🪙 Vous avez été ajouté à la fiche « {name} » en tant que {role}"
+        }
+      }
+    },
+    "teamInvite": {
+      "accepted": {
+        "subject": "Invitation d’équipe acceptée",
+        "text": "🤝 Invitation d'équipe à « {company} » : acceptée par {who}."
+      },
+      "declined": {
+        "subject": "Invitation d’équipe refusée",
+        "text": "🤝 Invitation d'équipe à « {company} » : refusée par {who}."
+      },
+      "someone": "Quelqu’un"
     }
   },
   "captcha": {
@@ -7036,6 +7179,7 @@
       "discount": "Remise, %",
       "discountHint": "Soit un prix, soit une remise, pas les deux. Une remise s'applique à la ligne suivante moins spécifique qui a un prix — ainsi, modifier le prix de base répercute le tarif revendeur.",
       "minQty": "À partir de la quantité",
+      "unit": "Unité",
       "country": "Pays (code ISO)",
       "countryHint": "Laisser vide pour n'importe quel pays.",
       "validFrom": "Valide à partir du",
@@ -7430,7 +7574,10 @@
         "gone": "Le brouillon a disparu — les brouillons sont conservés un jour",
         "bad_type": "Le fichier n’est pas une image que nous acceptons"
       }
-    }
+    },
+    "photosPick": "Choisir des photos",
+    "videoPick": "Choisir une vidéo",
+    "documentPick": "Choisir un document"
   },
   "scanner": {
     "open": "Scanner",
@@ -10412,7 +10559,8 @@
     "media": {
       "uploading": "Téléversement…",
       "hint": "Jusqu’à {left} fichiers supplémentaires, 8 Mo chacun. PNG, JPEG, WebP ou PDF.",
-      "full": "La limite de fichiers pour ce document est atteinte."
+      "full": "La limite de fichiers pour ce document est atteinte.",
+      "pick": "Choisir des photos"
     },
     "err": {
       "unauth": "Connectez-vous d’abord.",
@@ -11562,7 +11710,8 @@
       "formatHint": "CSV avec une ligne d’en-tête. Excel et Numbers enregistrent en CSV ; les séparateurs virgule, point-virgule et tabulation sont tous pris en charge. Le fichier doit être en UTF-8.",
       "limits": "Jusqu’à {rows} lignes et {kb} KB par fichier.",
       "noPrices": "Vous n’avez pas droit aux prix, donc un fichier avec des colonnes de prix sera refusé. Importez l’ensemble sans elles.",
-      "stockHint": "Le stock n’est pas importé : les quantités sont écrites par les mouvements d’entrepôt, et une valeur écrite par-dessus laisserait l’audit de stock sans explication."
+      "stockHint": "Le stock n’est pas importé : les quantités sont écrites par les mouvements d’entrepôt, et une valeur écrite par-dessus laisserait l’audit de stock sans explication.",
+      "pick": "Choisir un fichier CSV"
     },
     "columns": {
       "heading": "Colonnes et valeurs autorisées",

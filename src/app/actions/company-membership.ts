@@ -3,7 +3,9 @@
 import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
-import { notifyUser } from "@/lib/notify";
+import { notifyInUserLocale } from "@/lib/notify-user-locale";
+import { rawMessage } from "@/lib/messages-raw";
+import { pickLocale } from "@/lib/locales";
 import { NOT_DELETED } from "@/lib/soft-delete";
 import { logCompanyAction } from "@/lib/company-team/journal";
 import { resetPayLinkOnOwnerLoss } from "@/lib/pay-link/store";
@@ -152,14 +154,26 @@ async function notifyOwners(companyId: string, actorUserId: string, accepted: bo
     }),
     prisma.user.findUnique({ where: { id: actorUserId }, select: { username: true } }),
   ]);
-  const who = actor?.username ? `@${actor.username}` : "A user";
-  const what = accepted ? "accepted" : "declined";
+  const key = accepted ? "notify.teamInvite.accepted" : "notify.teamInvite.declined";
   for (const o of owners) {
     if (o.userId === actorUserId) continue;
-    void notifyUser({ source: "company",
-      userId: o.userId,
-      text: `🤝 ${who} ${what} your team invitation for "${company?.displayName ?? "your company"}".`,
-      subject: `Team invitation ${what}`,
-    }).catch(() => {});
+    void (async () => {
+      // Имя того, кто ответил, подставляем ником: наружу человек виден
+      // `@именем входа` (решение BT). Нет ника — слово «кто-то» на языке
+      // получателя, а не английское «A user».
+      const locale = pickLocale(
+        (await prisma.user.findUnique({ where: { id: o.userId }, select: { preferredLocale: true } }))?.preferredLocale,
+      );
+      await notifyInUserLocale({
+        source: "company",
+        userId: o.userId,
+        key,
+        vars: {
+          who: actor?.username ? `@${actor.username}` : await rawMessage(locale, "notify.teamInvite.someone"),
+          company: company?.displayName ?? "",
+        },
+        companyId,
+      });
+    })().catch(() => {});
   }
 }

@@ -5,7 +5,7 @@ import type { CoinCardRole, CoinCardSection } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { canManageMembers, canAssignRole } from "@/lib/coin-card-access";
 import { getViewerCard } from "@/lib/coin-card-viewer";
-import { notifyUser } from "@/lib/notify";
+import { notifyInUserLocale } from "@/lib/notify-user-locale";
 
 const ROLES: CoinCardRole[] = ["OWNER", "ADMIN", "EDITOR", "VIEWER"];
 
@@ -86,10 +86,11 @@ export async function inviteCardMember(input: {
     },
   });
 
-  void notifyUser({ source: "market",
+  void notifyInUserLocale({
+    source: "market",
     userId: target.id,
-    text: `🪙 You were added to the "${card.name}" coin card on Trientes as ${input.role}.`,
-    subject: `Added to ${card.name} on Trientes`,
+    key: "notify.decision.coinCard.memberAdded",
+    vars: { name: card.name, role: input.role },
   }).catch(() => {});
 
   revalidatePath("/", "layout");

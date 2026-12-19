@@ -57,7 +57,11 @@ export function CreateAlertForm({ coins }: { coins: Coin[] }) {
     >
       <h3 className="text-sm font-semibold uppercase tracking-wider text-muted">{t("add")}</h3>
 
-      <div className="grid sm:grid-cols-[1fr_auto_1fr_auto] gap-2 items-stretch">
+      {/* `min-w-0` у детей сетки — не украшение: у поля ввода своя наименьшая
+          ширина (размер по умолчанию в двадцать знаков), и колонка не сжималась
+          ниже неё. Живой замер 19 декабря: колонка 260 px в сетке 214 px, то
+          есть строка уезжала за край окна 280 px. */}
+      <div className="grid sm:grid-cols-[1fr_auto_1fr_auto] gap-2 items-stretch [&>*]:min-w-0">
         <div className="relative">
           <input
             value={query}

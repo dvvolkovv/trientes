@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { FilePicker } from "@/components/common/file-picker";
 import { useTranslations } from "next-intl";
 import { labelCls } from "./field";
 
@@ -29,13 +30,12 @@ export function LogoUpload({
           <img src={url} alt="" width={48} height={48}
             className="rounded-full border border-hairline" />
         )}
-        <input
-          type="file"
+        <FilePicker
+          label={t("upload")}
           accept="image/png,image/jpeg,image/webp"
           disabled={pending}
-          className="text-sm text-muted"
-          onChange={(e) => {
-            const file = e.target.files?.[0];
+          onFiles={(files) => {
+            const file = files[0];
             if (!file) return;
             setError(null);
             start(async () => {

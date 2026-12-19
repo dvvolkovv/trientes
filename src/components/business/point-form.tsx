@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition, useMemo } from "react";
 import { type Map as MlMap, Marker } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "@/lib/maplibre-worker";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { submitCompanyPoint, updateCompanyPoint } from "@/app/actions/company";
 import { COUNTRIES, countryName } from "@/lib/countries";
+import { useCountryName } from "@/components/common/country-names";
 import {
   addStaticMapAttribution,
   MAPLIBRE_ATTRIBUTION_OPTIONS,
@@ -70,6 +71,24 @@ function addrFilledEnough(a: Addr): boolean {
   return Boolean(a.countryCode && (a.city || a.postalCode) && a.street);
 }
 
+/**
+ * Страны в выборе — на языке страницы и по его же алфавиту.
+ *
+ * Реестр `COUNTRIES` держит английские имена ключами (слайс FO), и список,
+ * собранный из них, выходил на русский экран словами «Austria», «Germany» —
+ * ровно то, что владелец увидел 19 декабря в карточке предприятия. Имя берём из
+ * карты сервера (`useCountryName`: один автор имени на проект), порядок —
+ * `localeCompare`, потому что алфавит у каждого языка свой.
+ */
+function useSortedCountries() {
+  const locale = useLocale();
+  const name = useCountryName();
+  return useMemo(
+    () => COUNTRIES.map((c) => ({ code: c.code, label: name(c.code) })).sort((a, b) => a.label.localeCompare(b.label, locale)),
+    [name, locale],
+  );
+}
+
 export function PointForm({
   companyId,
   companyStatus,
@@ -87,6 +106,7 @@ export function PointForm({
   companyTimezone?: string | null;
 }) {
   const t = useTranslations("business");
+  const countries = useSortedCountries();
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MlMap | null>(null);
   const markerRef = useRef<Marker | null>(null);
@@ -343,7 +363,7 @@ export function PointForm({
 
       <select className={input} value={addr.countryCode} onChange={(e) => setAddrField("countryCode", e.target.value)}>
         <option value="">{t("country")}</option>
-        {COUNTRIES.map((c) => <option key={c.code} value={c.code}>{c.name} ({c.code})</option>)}
+        {countries.map((c) => <option key={c.code} value={c.code}>{c.label} ({c.code})</option>)}
       </select>
       <div className="grid grid-cols-2 gap-3">
         <input className={input} value={addr.city} onChange={(e) => setAddrField("city", e.target.value)} placeholder={t("city")} />

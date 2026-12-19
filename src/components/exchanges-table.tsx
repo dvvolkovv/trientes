@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
+import { countryCodeFromName } from "@/lib/countries";
+import { useCountryName } from "@/components/common/country-names";
 import type { Exchange, ExchangeRates } from "@/lib/coingecko";
 import { formatCompactInCurrency, type Currency } from "@/lib/currency";
 import { ExchangeStar } from "@/components/exchange-star";
@@ -46,11 +48,27 @@ export function ExchangesTable({
   const fmtV = (n: number) =>
     n <= 0 ? "—" : rates ? formatCompactInCurrency(n, currency, r) : `$${(n / 1e9).toFixed(2)}B`;
 
-  const countries = useMemo(() => {
+  const countryName = useCountryName();
+  /** Имя страны из фида на языке страницы; незнакомое слово — как есть. */
+  const landName = (raw: string | null | undefined) => {
+    if (!raw) return null;
+    const code = countryCodeFromName(raw);
+    return code ? countryName(code) : raw;
+  };
+  const countryOptions = useMemo(() => {
     const set = new Set<string>();
     for (const e of rows) if (e.country) set.add(e.country);
-    return Array.from(set).sort();
-  }, [rows]);
+    // Фид записывает страну словом («Austria»), а человеку её называет язык
+    // страницы. Разобралось имя в код — показываем перевод, нет («Panama Canal
+    // Zone» страной не является) — показываем как есть.
+    return Array.from(set)
+      .map((value) => {
+        const code = countryCodeFromName(value);
+        return { value, label: landName(value) ?? value };
+      })
+      .sort((a, b) => a.label.localeCompare(b.label, locale));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rows, countryName, locale]);
 
   const filtered = useMemo(() => {
     return rows.filter((e) => {
@@ -84,10 +102,14 @@ export function ExchangesTable({
             </button>
           ))}
         </div>
+        {/* `max-w-full`: ширину списка задаёт самая длинная строка, и «Saint Vincent
+            and the Grenadines» растягивал полосу за край окна (живой замер 19 декабря:
+            315 px при окне 280). Имя страны — на языке страницы там, где фид записал
+            его знакомым словом; незнакомое показываем как есть (правило `countryLabel`). */}
         <select value={country} onChange={(e) => setCountry(e.target.value)}
-          className="text-[12px] px-3 py-1.5 rounded-md border border-hairline bg-card text-foreground">
+          className="max-w-full min-w-0 truncate text-[12px] px-3 py-1.5 rounded-md border border-hairline bg-card text-foreground">
           <option value="">{t("filterAllCountries")}</option>
-          {countries.map((c) => <option key={c} value={c}>{c}</option>)}
+          {countryOptions.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
         </select>
         <select value={trustFilter} onChange={(e) => setTrustFilter(e.target.value as TrustFilter)}
           className="text-[12px] px-3 py-1.5 rounded-md border border-hairline bg-card text-foreground">
@@ -155,7 +177,7 @@ export function ExchangesTable({
                     {e.trustScore ?? "—"}/10
                   </span>
                 </td>
-                <td className="px-5 py-5 text-[13px] text-muted">{e.country ?? "—"}</td>
+                <td className="px-5 py-5 text-[13px] text-muted">{landName(e.country) ?? "—"}</td>
                 <td className="num px-5 py-5 text-[13px] text-muted">{e.yearEstablished ?? "—"}</td>
                 <td className="num text-end text-[13px] px-5 py-5 font-medium">{fmtV(e.volume24hUsd)}</td>
               </tr>
@@ -186,7 +208,7 @@ export function ExchangesTable({
                   {e.name}
                 </Link>
                 <div className="num text-[11px] text-muted">
-                  {e.country ?? "—"} · {e.yearEstablished ?? "—"}
+                  {landName(e.country) ?? "—"} · {e.yearEstablished ?? "—"}
                 </div>
               </div>
               <span

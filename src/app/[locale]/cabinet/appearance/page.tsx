@@ -37,7 +37,7 @@ export default async function CabinetAppearancePage({
       backLabel={t("cabinet.hub.back")}
     >
       <p className="mb-5 text-sm text-muted">{t("cabinet.appearance.subtitle")}</p>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 sm:grid-cols-2 [&>*]:min-w-0">
         {tiles.map((tile) => (
           <SectionColorPicker
             // Ключ несёт текущий цвет: после «сбросить всё» сервер отдаёт пустой
