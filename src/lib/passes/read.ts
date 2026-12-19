@@ -4,6 +4,7 @@
  * карточки в этом проекте уже расходилась с первой (живой прогон BX).
  */
 import { prisma } from "@/lib/prisma";
+import { BRAND_QR_SELECT, type BrandQr, brandQrOf } from "@/lib/brand-qr";
 import { holderLabel, passState, visitsLeft, type PassState } from "@/lib/passes/rules";
 
 const PASS_SELECT = {
@@ -28,7 +29,8 @@ const PASS_SELECT = {
   appliesToProductId: true,
   holderUserId: true,
   holder: { select: { firstName: true, lastName: true, username: true, name: true } },
-  company: { select: { id: true, displayName: true, legalName: true, logoUrl: true } },
+  // Фирменный QR (слайс HD): карточку-пропуск показывают у стойки, и код на ней — код предприятия.
+  company: { select: { id: true, displayName: true, legalName: true, ...BRAND_QR_SELECT } },
   product: { select: { id: true, slug: true, name: true } },
   appliesTo: { select: { id: true, slug: true, name: true } },
 } as const;
@@ -65,6 +67,8 @@ export type PassCard = {
   companyId: string;
   companyName: string;
   companyLogoUrl: string | null;
+  /** Фирменный вид кода предприятия (слайс HD); настройки нет — обычный чёрный. */
+  brand: BrandQr;
   productId: string;
   productName: string;
   productSlug: string;
@@ -107,6 +111,7 @@ function buildCard(raw: NonNullable<RawPass>, visits: PassVisitRow[] = []): Pass
     companyId: raw.companyId,
     companyName: raw.company.displayName || raw.company.legalName,
     companyLogoUrl: raw.company.logoUrl,
+    brand: brandQrOf(raw.company),
     productId: raw.productId,
     productName: raw.product.name,
     productSlug: raw.product.slug,

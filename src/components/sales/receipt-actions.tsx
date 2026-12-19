@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { cancelSale, reissueReceiptLink } from "@/app/actions/sales";
 import { QrButton } from "@/components/qr-button";
+import type { BrandQr } from "@/lib/brand-qr";
 import { ShareButton } from "@/components/share-button";
 
 /**
@@ -21,6 +22,7 @@ export function ReceiptActions({
   number,
   cancellable,
   claimed,
+  brand,
 }: {
   companyId: string;
   saleId: string;
@@ -29,6 +31,8 @@ export function ReceiptActions({
   cancellable: boolean;
   /** Чек уже в кабинете покупателя — новая ссылка ему не нужна. */
   claimed: boolean;
+  /** Фирменный вид кода копии чека (слайс HD). */
+  brand?: BrandQr;
 }) {
   const t = useTranslations("cabinetSales");
   const router = useRouter();
@@ -72,7 +76,7 @@ export function ReceiptActions({
 
       {url ? (
         <div className="mt-2 flex flex-wrap gap-2">
-          <QrButton text={url} className={button} />
+          <QrButton text={url} brand={brand} className={button} />
           <ShareButton
             payload={{ title: t("shareTitle"), text: t("shareText", { number }), url }}
             className={button}

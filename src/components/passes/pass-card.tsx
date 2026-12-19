@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { QrCodeSvg } from "@/components/qr-button";
 import { formatPassPeriod, type PassState } from "@/lib/passes/rules";
+import type { BrandQr } from "@/lib/brand-qr";
 
 /**
  * Карточка-пропуск (слайс DJ). Просьба владельца дословно: «чтобы QR-код был в виде
@@ -44,12 +45,15 @@ export function PassCard({
   pass,
   locale,
   qrText,
+  brand,
   labels,
 }: {
   pass: PassCardView;
   locale: string;
   /** Адрес страницы-предъявителя; нет его — карточка без QR (её смотрит продавец). */
   qrText: string | null;
+  /** Фирменный вид кода (слайс HD); нет настройки — обычный чёрный. */
+  brand?: BrandQr;
   labels: {
     state: string;
     holder: string;
@@ -122,7 +126,7 @@ export function PassCard({
 
         {qrText ? (
           <div className="flex flex-col items-center gap-2 border-t border-black/10 pt-5">
-            <QrCodeSvg text={qrText} label={labels.qrHint} size={196} />
+            <QrCodeSvg text={qrText} label={labels.qrHint} size={196} brand={brand} />
             <p className="text-center text-[11px] text-black/55">{labels.qrHint}</p>
           </div>
         ) : null}

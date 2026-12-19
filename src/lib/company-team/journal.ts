@@ -19,6 +19,9 @@ export const COMPANY_ACTIONS = [
   // Виды деятельности и модули кабинета (слайс GS).
   "COMPANY_ACTIVITIES_SET",
   "COMPANY_MODULE_SET",
+  // Фирменный QR предприятия (слайс HD).
+  "COMPANY_QR_SET",
+  "COMPANY_QR_CLEARED",
   // Правила продажи и версии документа (слайс HC).
   "SALE_TERMS_SAVED",
   "SALE_TERMS_PUBLISHED",

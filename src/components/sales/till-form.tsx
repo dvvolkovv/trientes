@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { recordSale } from "@/app/actions/sales";
 import { QrButton } from "@/components/qr-button";
+import type { BrandQr } from "@/lib/brand-qr";
 import { ShareButton } from "@/components/share-button";
 import {
   SALE_PAYMENTS,
@@ -90,9 +91,12 @@ export function TillForm({
   stock,
   lots,
   taxRegime,
+  brand,
 }: {
   companyId: string;
   locale: string;
+  /** Фирменный вид кода копии чека (слайс HD). */
+  brand?: BrandQr;
   shelves: TillShelf[];
   items: TillItem[];
   /** Режим продавца (слайс DR): он сильнее ставки позиции. */
@@ -294,6 +298,7 @@ export function TillForm({
         <div className="mt-3 flex flex-wrap gap-2">
           <QrButton
             text={done.url}
+            brand={brand}
             className="min-h-12 flex-1 rounded-[12px] border border-hairline px-4 text-[13px] font-medium hover:border-accent"
           />
           <ShareButton

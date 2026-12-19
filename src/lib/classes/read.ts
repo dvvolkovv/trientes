@@ -4,6 +4,7 @@
  * витрине нет (то же, что в «где взять»).
  */
 import { prisma } from "@/lib/prisma";
+import { BRAND_QR_SELECT } from "@/lib/brand-qr";
 import { PUBLIC_COMPANY } from "@/lib/company-visibility";
 import { VISIBLE_PRODUCT } from "@/lib/products/read";
 import { SELLABLE_OFFER, offerVisible } from "@/lib/products/offers-rules";
@@ -680,7 +681,9 @@ export async function readBookingByTicket(hash: string) {
               livePlatform: true,
               livePlatformCustom: true,
               liveUrl: true,
-              company: { select: { id: true, displayName: true, logoUrl: true } },
+              // Фирменный QR предприятия (слайс HD): код билета рисуется его цветом и
+              // его знаком — это его билет, а не наш.
+              company: { select: { id: true, displayName: true, ...BRAND_QR_SELECT } },
             },
           },
         },

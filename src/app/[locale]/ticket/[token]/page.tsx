@@ -10,6 +10,7 @@ import { AcceptCash } from "@/components/classes/accept-cash";
 import { hashTicketToken, ticketUrl } from "@/lib/classes/ticket";
 import { canMarkAttendance, formatSlotTime, slotManagedBy } from "@/lib/classes/rules";
 import { QrCodeSvg } from "@/components/qr-button";
+import { brandQrOf } from "@/lib/brand-qr";
 import { MarkAttendance } from "@/components/classes/mark-attendance";
 
 export const dynamic = "force-dynamic";
@@ -132,7 +133,7 @@ export default async function TicketPage({
 
       {booking.status === "BOOKED" && slot.status === "SCHEDULED" ? (
         <section className="mt-4 flex flex-col items-center rounded-[22px] border border-hairline bg-card p-4">
-          <QrCodeSvg text={ticketUrl(locale, token)} label={t("ticket.qrLabel")} size={200} />
+          <QrCodeSvg text={ticketUrl(locale, token)} label={t("ticket.qrLabel")} size={200} brand={brandQrOf(company)} />
           <p className="mt-2 text-center text-[12px] text-muted">{t("ticket.qrHint")}</p>
         </section>
       ) : null}

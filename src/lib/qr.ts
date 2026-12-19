@@ -1,7 +1,9 @@
 // QR codes of deposit links (BIP21, EIP-681), drawn on the page by this code alone: a QR library is code that
 // decides which address a phone reads, and a wrong one would send the money elsewhere while the text beside it
-// stays right. ISO/IEC 18004 in byte mode, error correction level M (15 % of the symbol may be lost), versions
-// 1–10: up to 213 bytes — a deposit link is under 120. The steps follow Project Nayuki's reference encoder
+// stays right. ISO/IEC 18004 in byte mode, versions 1–10, two error correction levels: M (15 % of the symbol may
+// be lost, up to 213 bytes — a deposit link is under 120) and H (30 %, up to 119 bytes — a ticket link is 65).
+// Level H exists for one reason: a logo in the middle of a branded symbol blots out modules, and only H has the
+// redundancy to survive it. The steps follow Project Nayuki's reference encoder
 // (https://www.nayuki.io/page/qr-code-generator-library): data bits, Reed–Solomon blocks interleaved,
 // function patterns, the zigzag of codewords, and of the eight masks the one with the lowest penalty. The tests
 // compare whole symbols with that encoder's, module for module, and read symbols back with an independent decoder.
@@ -10,14 +12,20 @@
 /** Versions this encoder makes: 21×21 to 57×57 modules. */
 export const MAX_VERSION = 10;
 
-// Level M, per version 1…10 (index 0 unused): error correction codewords per block, and blocks.
-const ECC_PER_BLOCK = [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26];
-const BLOCKS = [-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5];
-/** Level M in the format information. */
-const FORMAT_M = 0;
+/** Error correction levels this encoder makes. */
+export type QrLevel = "M" | "H";
+
+// Per version 1…10 (index 0 unused): error correction codewords per block, blocks, and the level's format bits.
+// Taken from ISO/IEC 18004 and checked against the reference encoder's own tables.
+const LEVELS: Record<QrLevel, { eccPerBlock: readonly number[]; blocks: readonly number[]; format: number }> = {
+  M: { eccPerBlock: [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26], blocks: [-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5], format: 0 },
+  H: { eccPerBlock: [-1, 17, 28, 22, 16, 22, 28, 26, 26, 24, 28], blocks: [-1, 1, 1, 2, 4, 4, 4, 5, 6, 8, 8], format: 2 },
+};
 
 export interface QrCode {
   version: number;
+  /** The error correction level of the symbol. */
+  level: QrLevel;
   /** Modules a side: 17 + 4 × version. */
   size: number;
   /** The mask applied, 0…7. */
@@ -37,16 +45,17 @@ export function rawDataModules(version: number): number {
   return n;
 }
 
-/** Data codewords of a version at level M. */
-export function dataCodewords(version: number): number {
-  return Math.floor(rawDataModules(version) / 8) - ECC_PER_BLOCK[version]! * BLOCKS[version]!;
+/** Data codewords of a version at `level`. */
+export function dataCodewords(version: number, level: QrLevel = "M"): number {
+  const l = LEVELS[level];
+  return Math.floor(rawDataModules(version) / 8) - l.eccPerBlock[version]! * l.blocks[version]!;
 }
 
-/** The smallest version that holds `bytes` bytes in byte mode at level M; null — none up to MAX_VERSION. */
-export function versionFor(bytes: number): number | null {
+/** The smallest version that holds `bytes` bytes in byte mode at `level`; null — none up to MAX_VERSION. */
+export function versionFor(bytes: number, level: QrLevel = "M"): number | null {
   for (let v = 1; v <= MAX_VERSION; v++) {
     const countBits = v <= 9 ? 8 : 16;
-    if (4 + countBits + 8 * bytes <= dataCodewords(v) * 8) return v;
+    if (4 + countBits + 8 * bytes <= dataCodewords(v, level) * 8) return v;
   }
   return null;
 }
@@ -88,13 +97,13 @@ export function rsRemainder(data: readonly number[], divisor: readonly number[])
 }
 
 /** Data codewords of `bytes` in byte mode, terminated and padded to the version's capacity. */
-export function dataCodewordsOf(bytes: Uint8Array, version: number): number[] {
+export function dataCodewordsOf(bytes: Uint8Array, version: number, level: QrLevel = "M"): number[] {
   const bits: number[] = [];
   const put = (value: number, length: number) => {
     for (let i = length - 1; i >= 0; i--) bits.push((value >>> i) & 1);
   };
   const countBits = version <= 9 ? 8 : 16;
-  const capacity = dataCodewords(version) * 8;
+  const capacity = dataCodewords(version, level) * 8;
   if (4 + countBits + 8 * bytes.length > capacity) throw new Error(`QR: ${bytes.length} bytes do not fit version ${version}`);
   put(0b0100, 4); // byte mode
   put(bytes.length, countBits);
@@ -109,10 +118,10 @@ export function dataCodewordsOf(bytes: Uint8Array, version: number): number[] {
 }
 
 /** Data split into blocks, each with its error correction, interleaved as the symbol carries them. */
-export function interleave(data: readonly number[], version: number): number[] {
-  if (data.length !== dataCodewords(version)) throw new Error(`QR: ${data.length} data codewords, version ${version} takes ${dataCodewords(version)}`);
-  const blocks = BLOCKS[version]!;
-  const eccLen = ECC_PER_BLOCK[version]!;
+export function interleave(data: readonly number[], version: number, level: QrLevel = "M"): number[] {
+  if (data.length !== dataCodewords(version, level)) throw new Error(`QR: ${data.length} data codewords, version ${version} takes ${dataCodewords(version, level)}`);
+  const blocks = LEVELS[level].blocks[version]!;
+  const eccLen = LEVELS[level].eccPerBlock[version]!;
   const raw = Math.floor(rawDataModules(version) / 8);
   const shortBlocks = blocks - (raw % blocks);
   const shortLen = Math.floor(raw / blocks); // codewords of a short block, error correction included
@@ -151,9 +160,9 @@ const MASKS: ((x: number, y: number) => boolean)[] = [
   (x, y) => (((x + y) % 2) + ((x * y) % 3)) % 2 === 0,
 ];
 
-/** The 15 format bits of level M and `mask`, BCH-coded and masked with 0x5412. */
-export function formatBits(mask: number): number {
-  const data = (FORMAT_M << 3) | mask;
+/** The 15 format bits of `level` and `mask`, BCH-coded and masked with 0x5412. */
+export function formatBits(mask: number, level: QrLevel = "M"): number {
+  const data = (LEVELS[level].format << 3) | mask;
   let rem = data;
   for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
   return ((data << 10) | rem) ^ 0x5412;
@@ -171,7 +180,7 @@ class Grid {
   readonly dark: boolean[][];
   readonly fixed: boolean[][];
 
-  constructor(readonly version: number) {
+  constructor(readonly version: number, readonly level: QrLevel) {
     this.size = version * 4 + 17;
     this.dark = Array.from({ length: this.size }, () => new Array<boolean>(this.size).fill(false));
     this.fixed = Array.from({ length: this.size }, () => new Array<boolean>(this.size).fill(false));
@@ -215,7 +224,7 @@ class Grid {
   }
 
   drawFormat(mask: number) {
-    const bits = formatBits(mask);
+    const bits = formatBits(mask, this.level);
     const bit = (i: number) => ((bits >>> i) & 1) !== 0;
     const s = this.size;
     for (let i = 0; i <= 5; i++) this.set(8, i, bit(i));
@@ -330,16 +339,16 @@ function terminate(color: boolean, run: number, history: number[], size: number)
   return countFinderLike(history);
 }
 
-/** The QR code of `text` (UTF-8, byte mode, level M), the smallest version that holds it. */
-export function encodeQr(text: string): QrCode {
+/** The QR code of `text` (UTF-8, byte mode), the smallest version that holds it at `level`. */
+export function encodeQr(text: string, level: QrLevel = "M"): QrCode {
   // a lone surrogate is no character: TextEncoder would put U+FFFD in its place, and the symbol would carry another text
   if (/\p{Cs}/u.test(text)) throw new Error('QR: a lone surrogate in the text');
   const bytes = new TextEncoder().encode(text);
-  const version = versionFor(bytes.length);
-  if (version === null) throw new Error(`QR: ${bytes.length} bytes do not fit version ${MAX_VERSION} at level M`);
-  const sym = new Grid(version);
+  const version = versionFor(bytes.length, level);
+  if (version === null) throw new Error(`QR: ${bytes.length} bytes do not fit version ${MAX_VERSION} at level ${level}`);
+  const sym = new Grid(version, level);
   sym.drawFunctionPatterns();
-  sym.drawCodewords(interleave(dataCodewordsOf(bytes, version), version));
+  sym.drawCodewords(interleave(dataCodewordsOf(bytes, version, level), version, level));
   let best = -1;
   let bestPenalty = Infinity;
   for (let mask = 0; mask < 8; mask++) {
@@ -354,5 +363,5 @@ export function encodeQr(text: string): QrCode {
   }
   sym.applyMask(best);
   sym.drawFormat(best);
-  return { version, size: sym.size, mask: best, modules: sym.dark.map((row) => [...row]) };
+  return { version, level, size: sym.size, mask: best, modules: sym.dark.map((row) => [...row]) };
 }

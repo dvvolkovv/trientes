@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { setRequestLocale, getTranslations, getFormatter } from "next-intl/server";
 import { prisma } from "@/lib/prisma";
 import { getViewerCompanyById, canSeeSection } from "@/lib/business";
+import { brandQrOf } from "@/lib/brand-qr";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { QrCodeSvg } from "@/components/qr-button";
 import { gs1DigitalLink, gs1LotLink } from "@/lib/public-api/gs1";
@@ -48,6 +49,7 @@ export default async function ProductLabelsPage({
   if (!product) notFound();
 
   // Партии принадлежат паре «предприятие × товар» (EY) — печатаем свои, а не чужие.
+  const brand = brandQrOf(company);
   const lots = canSeeSection(permissions, "warehouses")
     ? await readLotsForLabels(company.id, product.id)
     : [];
@@ -92,7 +94,7 @@ export default async function ProductLabelsPage({
         <h2 className="mb-3 text-xs uppercase tracking-[0.2em] text-muted">{t("passportHeading")}</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <div className={card}>
-            <QrCodeSvg text={passportUrl} label={product.name} size={180} />
+            <QrCodeSvg text={passportUrl} label={product.name} size={180} brand={brand} />
             <p className="mt-2 break-words text-[13px] font-semibold">{product.name}</p>
             <p className="mt-1 break-all font-mono text-[11px] text-muted">{passportUrl}</p>
           </div>
@@ -114,7 +116,7 @@ export default async function ProductLabelsPage({
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {lots.map((lot) => (
               <div key={lot.code} className={card}>
-                <QrCodeSvg text={lotUrl(lot.code)} label={lot.code} size={160} />
+                <QrCodeSvg text={lotUrl(lot.code)} label={lot.code} size={160} brand={brand} />
                 <p className="mt-2 break-words font-mono text-[13px] font-semibold">{lot.code}</p>
                 {/* Отозванная и просроченная партия печатаются с честной пометкой, а не
                     «годен до»: подпись-ложь на наклейке хуже её отсутствия (правило AI).

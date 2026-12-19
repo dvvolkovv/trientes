@@ -91,6 +91,11 @@ export const COMPANY_TILES: CompanyTileDef[] = [
   // маркетолога, а `promos` уже его. Отдельная плитка, потому что акция и баннер —
   // разные вещи: акцию рассылают с лимитами, баннер стоит на витрине.
   { key: "ads", group: "showcase", module: "core", icon: "image", section: "promos", path: "ads" },
+  // Фирменный QR (слайс HD, ТЗ «Фирменный QR-код с логотипом»). Право `promos`: ТЗ
+  // ставит настройку в «Маркетинг», наклейки и плакаты делает маркетолог, а пятнадцатого
+  // раздела прав не заводим (правило BE). Модуль `core`: свой код показывают и студия
+  // билетом, и лавка чеком.
+  { key: "brandQr", group: "showcase", module: "core", icon: "qr", section: "promos", path: "brand-qr" },
   // Переписка с покупателем — лицо магазина наружу, поэтому витрина, а не «порядок» (BQ).
   { key: "customers", group: "showcase", module: "core", icon: "mail", section: "customers", path: "inbox" },
   // Отзывы и вопросы покупателей (слайс DM, ТЗ WPP 5 и 10). Своего раздела прав нет —

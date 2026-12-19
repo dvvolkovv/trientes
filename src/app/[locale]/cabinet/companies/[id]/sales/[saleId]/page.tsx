@@ -7,6 +7,7 @@ import { saleRightsFor } from "@/lib/sales/rules";
 import { pointScopeAllows, can } from "@/lib/company-team/permissions";
 import { ReceiptView } from "@/components/sales/receipt-view";
 import { ReceiptActions } from "@/components/sales/receipt-actions";
+import { brandQrOf } from "@/lib/brand-qr";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 
 export const dynamic = "force-dynamic";
@@ -69,6 +70,7 @@ export default async function CompanySalePage({
           number={receipt.number}
           cancellable={receipt.status === "COMPLETED"}
           claimed={Boolean(receipt.buyerUserId)}
+          brand={brandQrOf(company)}
         />
       ) : null}
     </main>

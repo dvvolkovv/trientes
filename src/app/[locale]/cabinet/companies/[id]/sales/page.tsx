@@ -8,6 +8,7 @@ import { saleRightsFor } from "@/lib/sales/rules";
 import { TillForm } from "@/components/sales/till-form";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { intlLocale } from "@/lib/locales";
+import { brandQrOf } from "@/lib/brand-qr";
 
 export const dynamic = "force-dynamic";
 
@@ -66,6 +67,7 @@ export default async function CompanySalesPage({
         <TillForm
           companyId={company.id}
           locale={locale}
+          brand={brandQrOf(company)}
           shelves={openShelves.map((w) => ({
             id: w.id,
             name: w.name,

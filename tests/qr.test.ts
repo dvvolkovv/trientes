@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import jsQR from 'jsqr';
 import { alignmentPositions, dataCodewords, dataCodewordsOf, encodeQr, interleave, formatBits, MAX_VERSION, penalty, rawDataModules, rsDivisor, rsRemainder, versionBits, versionFor, type QrCode } from '@/lib/qr';
 import vectors from './fixtures/qr-vectors.json';
+import vectorsH from './fixtures/qr-vectors-h.json';
 
 // Whole symbols from Project Nayuki's reference encoder (byte mode, level M, versions 1–10, mask chosen by it,
 // no boosting of the level): versions 1 to 10 and all eight masks among them. The same symbol, module for module,
@@ -66,13 +67,56 @@ describe('an independent decoder reads every symbol back', () => {
   });
 });
 
+// The same, at level H: the level a branded symbol needs, because a logo in the middle blots out modules and only
+// H has the redundancy for it. Vectors made by the same reference encoder
+// (`QrCode.encodeSegments([QrSegment.makeBytes(bytes)], Ecc.HIGH, 1, 10, -1, false)`), versions 1–10, all eight masks.
+describe('level H: the reference encoder’s symbols, module for module', () => {
+  for (const v of vectorsH as { text: string; version: number; mask: number; rows: string[] }[]) {
+    it(`version ${v.version}, mask ${v.mask}: ${v.text.length} bytes`, () => {
+      const q = encodeQr(v.text, 'H');
+      expect([q.version, q.mask, q.size, q.level]).toEqual([v.version, v.mask, v.version * 4 + 17, 'H']);
+      const rows = q.modules.map((r) => BigInt(`0b${r.map((d) => (d ? '1' : '0')).join('')}`).toString(16).padStart(v.rows[0]!.length, '0'));
+      expect(rows).toEqual(v.rows);
+    });
+  }
+  it('the vectors cover every version and every mask', () => {
+    const vs = vectorsH as { version: number; mask: number }[];
+    expect(new Set(vs.map((v) => v.version))).toEqual(new Set(Array.from({ length: MAX_VERSION }, (_, i) => i + 1)));
+    expect(new Set(vs.map((v) => v.mask))).toEqual(new Set([0, 1, 2, 3, 4, 5, 6, 7]));
+  });
+  it('an independent decoder reads level H back', () => {
+    for (const text of ['https://trientes.org/en/ticket/' + 'a'.repeat(32), 'Ёжик ✓', 'a']) {
+      const q = encodeQr(text, 'H');
+      const { data, width, height } = image(q);
+      expect(jsQR(data, width, height)?.data).toBe(text);
+    }
+  });
+});
+
+describe('capacity at level H', () => {
+  it('data codewords of the standard', () => {
+    expect([1, 2, 5, 7, 10].map((v) => dataCodewords(v, 'H'))).toEqual([9, 16, 46, 66, 122]);
+  });
+  it('level H holds fewer bytes, and more is refused, not cut', () => {
+    // measured against the reference encoder: 7, 14, 24, 34, 44, 58, 64, 84, 98, 119 bytes per version
+    expect([7, 8, 119].map((n) => versionFor(n, 'H'))).toEqual([1, 2, 10]);
+    expect(versionFor(120, 'H')).toBeNull();
+    expect(() => encodeQr('x'.repeat(120), 'H')).toThrow(/120 bytes do not fit version 10 at level H/);
+  });
+  it('a ticket, pass and receipt link fits level H with room to spare', () => {
+    for (const path of ['ticket', 'pass', 'receipt'])
+      for (const locale of ['en', 'zh-CN'])
+        expect(encodeQr(`https://trientes.org/${locale}/${path}/${'a'.repeat(32)}`, 'H').version).toBeLessThanOrEqual(MAX_VERSION);
+  });
+});
+
 describe('capacity at level M', () => {
   it('data codewords of the standard', () => {
-    expect([1, 2, 5, 6, 7, 9, 10].map(dataCodewords)).toEqual([16, 28, 86, 108, 124, 182, 216]);
-    expect([1, 2, 7].map(rawDataModules)).toEqual([208, 359, 1568]);
+    expect([1, 2, 5, 6, 7, 9, 10].map((v) => dataCodewords(v))).toEqual([16, 28, 86, 108, 124, 182, 216]);
+    expect([1, 2, 7].map((v) => rawDataModules(v))).toEqual([208, 359, 1568]);
   });
   it('the smallest version that holds the bytes; the count field grows from 8 to 16 bits at version 10', () => {
-    expect([1, 14, 15, 26, 106, 107, 180, 181, 213].map(versionFor)).toEqual([1, 1, 2, 2, 6, 7, 9, 10, 10]);
+    expect([1, 14, 15, 26, 106, 107, 180, 181, 213].map((n) => versionFor(n))).toEqual([1, 1, 2, 2, 6, 7, 9, 10, 10]);
     expect(versionFor(214)).toBeNull();
   });
   it('more than version 10 holds is refused, not cut', () => {

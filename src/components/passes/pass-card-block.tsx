@@ -23,6 +23,7 @@ export async function PassCardBlock({
       pass={pass}
       locale={locale}
       qrText={qrText}
+      brand={pass.brand}
       labels={{
         state: t(`state.${pass.state}`),
         holder: t("card.holder"),
