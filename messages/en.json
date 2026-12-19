@@ -2275,7 +2275,8 @@
       "policies": "Passport policies",
       "attestations": "Expert confirmations",
       "specialists": "Specialists and offers",
-      "terms": "Terms of sale"
+      "terms": "Terms of sale",
+      "accounting": "Accounting"
     },
     "tileUnit": {
       "points": "{count} on the map",
@@ -2305,7 +2306,8 @@
       "policies": "{count} templates",
       "attestations": "requests: {count}",
       "specialists": "Offers sent: {count}",
-      "terms": "version {count}"
+      "terms": "version {count}",
+      "accounting": "documents in 30 days"
     },
     "tileEmpty": "nothing yet",
     "tileBadge": {
@@ -8314,7 +8316,9 @@
       "CLASS_GROUP_REMINDED": "Reminded the class",
       "CLASS_CONTACTS_REQUESTED": "Asked a student for contacts",
       "SALE_TERMS_SAVED": "Terms of sale edited",
-      "SALE_TERMS_PUBLISHED": "Terms of sale published"
+      "SALE_TERMS_PUBLISHED": "Terms of sale published",
+      "ACCOUNTING_CURRENCY_SET": "Accounting currency set",
+      "ACCOUNTING_EXPORTED": "Posting journal exported"
     }
   },
   "cabinetTasks": {
@@ -12992,6 +12996,119 @@
       "classCancel": "Cancelling a class",
       "delivery": "Delivery",
       "cryptoRefund": "Paid in crypto"
+    }
+  },
+  "cabinetAccounting": {
+    "title": "Accounting",
+    "subtitle": "Source documents and the posting journal for the period. Postings are derived from facts already recorded — till receipts, stock movements and the crypto ledger — so no number has a second author.",
+    "range": {
+      "today": "Today",
+      "week": "7 days",
+      "month": "30 days",
+      "custom": "Custom"
+    },
+    "fromLabel": "From",
+    "toLabel": "To",
+    "apply": "Apply",
+    "timezoneNote": "Days are counted in {tz}.",
+    "timezoneMixed": "Your places are in different time zones, so the journal switched to UTC.",
+    "truncated": "The period holds more documents than we show at once — narrow the period for the full picture.",
+    "currency": {
+      "heading": "Accounting currency",
+      "hint": "The currency your books are kept in. We do not guess it from your receipts: that is a statement about your company, and you make it.",
+      "label": "Currency",
+      "none": "Not set",
+      "suggestion": "The country profile suggests {currency}.",
+      "save": "Save currency",
+      "saved": "Saved.",
+      "readonly": "Books are kept in {currency}. Only someone with edit access to reports can change it.",
+      "readonlyNone": "The accounting currency is not set yet. Only someone with edit access to reports can set it.",
+      "error": {
+        "unauth": "Please sign in again.",
+        "forbidden": "You do not have edit access to reports in this company.",
+        "currency_invalid": "Pick a currency from the list."
+      }
+    },
+    "totals": {
+      "heading": "Totals by account",
+      "noCurrency": "Totals appear once the accounting currency is set: amounts in different currencies cannot be added up.",
+      "empty": "No postings in this period.",
+      "debit": "debit {value}",
+      "credit": "credit {value}"
+    },
+    "account": {
+      "receivable": "Settlements with buyers",
+      "revenue": "Revenue, net of tax",
+      "taxPayable": "Tax payable",
+      "inventory": "Inventory",
+      "cogs": "Cost of goods sold",
+      "payable": "Settlements with suppliers",
+      "cryptoAssets": "Crypto assets",
+      "cash": "Cash and bank",
+      "inventoryDiff": "Stock shortage and surplus"
+    },
+    "docKind": {
+      "SALE": "Sales receipt",
+      "SALE_CANCEL": "Cancelled receipt",
+      "STOCK_IN": "Goods received",
+      "STOCK_OUT": "Goods written off",
+      "STOCK_ADJUST": "Stock adjustment",
+      "STOCK_TRANSFER": "Stock transfer",
+      "CRYPTO_RECEIPT": "Coin received",
+      "CRYPTO_CONVERSION": "Coin converted",
+      "CRYPTO_WITHDRAWAL": "Coin withdrawn"
+    },
+    "reason": {
+      "revenue": "revenue",
+      "tax": "tax",
+      "cogs": "cost of goods sold",
+      "stock_in": "goods received",
+      "stock_out": "written off",
+      "stock_adjust": "correction",
+      "crypto_in": "coin received",
+      "crypto_out": "coin moved out"
+    },
+    "posting": {
+      "line": "{debit} ← {credit}"
+    },
+    "gap": {
+      "otherCurrency": "Documents in another currency: {count}. They stay out of the totals — the deal rate was never ours to see.",
+      "costUnknown": "Documents where the purchase price is unknown, fully or in part: {count}. Nothing is written off inventory for those.",
+      "fiatUnknown": "Coin operations with no stated money amount: {count}. They have no posting at all.",
+      "transfers": "Transfers between your own warehouses: {count}. They are documents, but accounting does not change.",
+      "cashback": "Cashback is not posted: there is no wallet and no accrual — it is a promise to the buyer, and the figure sits in Reports."
+    },
+    "gapDoc": {
+      "cost_unknown": "Purchase price not stated, or stated in another currency — inventory is not written off.",
+      "fiat_unknown": "The seller did not state the money amount, so there is no posting.",
+      "transfer_no_effect": "Both sides are inventory: accounting does not change.",
+      "cogs_via_sale": "Already written off through cost of goods sold on the receipt.",
+      "cancelled": "Cancelled: the matching counter-movement carries the posting.",
+      "cost_unknown_lines": "Some lines have no known purchase price — nothing is written off inventory for those."
+    },
+    "docs": {
+      "heading": "Source documents",
+      "hint": "Everything here is a fact already recorded elsewhere: a till receipt, a stock movement, a crypto ledger line. Manual documents are not here yet.",
+      "empty": "No documents in this period."
+    },
+    "link": {
+      "sale": "Receipt {number}",
+      "warehouses": "Warehouses",
+      "crypto": "Crypto ledger"
+    },
+    "export": {
+      "heading": "Export for your accountant",
+      "hint": "One line per posting, with the document, the product and the transaction hash. CSV, UTF-8 with BOM.",
+      "journal": "Download the posting journal",
+      "forbidden": "You can look at the journal, but downloading needs edit access to reports."
+    },
+    "elsewhere": {
+      "heading": "Elsewhere in your cabinet",
+      "reports": "Reports: revenue, tax, cost and margin for the period",
+      "crypto": "Crypto ledger: coins received, converted and withdrawn",
+      "tax": "Tax regime and the country profile",
+      "warehouses": "Warehouses: stock, lots and purchase prices",
+      "note": "Period close and manual postings are not here: both need a stored line that cannot be recalculated, and we add them together with the tax adviser role that asks for them."
     }
   }
 }

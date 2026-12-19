@@ -342,7 +342,7 @@
       "users": "Utenti",
       "audit": "Audit",
       "business": "Aziende",
-      "exchanges": "Exchanges",
+      "exchanges": "Exchange",
       "fintech": "Fintech",
       "analytics": "Analisi",
       "coinCards": "Schede monete",
@@ -1981,7 +1981,7 @@
     "pointSubmitted": "Inviato per la revisione",
     "type": {
       "SHOP": "Negozio",
-      "ATM": "ATM",
+      "ATM": "Bancomat",
       "POS": "POS",
       "SALES_OFFICE": "Ufficio vendite",
       "COMPANY": "Azienda (online)",
@@ -2275,7 +2275,8 @@
       "policies": "Regole del passaporto del prodotto",
       "attestations": "Conferme esperti",
       "specialists": "Specialisti e offerte",
-      "terms": "Condizioni di vendita"
+      "terms": "Condizioni di vendita",
+      "accounting": "Contabilità"
     },
     "tileUnit": {
       "points": "{count} sulla mappa",
@@ -2305,7 +2306,8 @@
       "policies": "{count} modelli",
       "attestations": "richieste: {count}",
       "specialists": "Offerte inviate: {count}",
-      "terms": "versione {count}"
+      "terms": "versione {count}",
+      "accounting": "documenti in 30 giorni"
     },
     "tileEmpty": "ancora niente",
     "tileBadge": {
@@ -3706,7 +3708,7 @@
       "addMember": "Aggiungi un membro",
       "investors": "Investitori e sostenitori",
       "investorsHint": "Uno per riga",
-      "pitch": "Elevator pitch",
+      "pitch": "Pitch sintetico",
       "pitchHint": "Almeno 80 caratteri per essere conteggiato nella completezza",
       "roadmap": "Roadmap",
       "milestoneTitle": "Milestone",
@@ -8314,7 +8316,9 @@
       "CLASS_GROUP_REMINDED": "Ha mandato un promemoria alla lezione",
       "CLASS_CONTACTS_REQUESTED": "Ha chiesto i contatti a uno studente",
       "SALE_TERMS_SAVED": "Condizioni di vendita modificate",
-      "SALE_TERMS_PUBLISHED": "Condizioni di vendita pubblicate"
+      "SALE_TERMS_PUBLISHED": "Condizioni di vendita pubblicate",
+      "ACCOUNTING_CURRENCY_SET": "Valuta di contabilità impostata",
+      "ACCOUNTING_EXPORTED": "Registro delle registrazioni esportato"
     }
   },
   "cabinetTasks": {
@@ -12992,6 +12996,119 @@
       "classCancel": "Annullamento di una lezione",
       "delivery": "Consegna",
       "cryptoRefund": "Pagamento in crypto"
+    }
+  },
+  "cabinetAccounting": {
+    "title": "Contabilità",
+    "subtitle": "Documenti di origine e giornale delle registrazioni per il periodo. Le registrazioni derivano da fatti già registrati — scontrini, movimenti di giacenza e registro crypto — quindi nessun numero ha un secondo autore",
+    "range": {
+      "today": "Oggi",
+      "week": "7 giorni",
+      "month": "30 giorni",
+      "custom": "Personalizzato"
+    },
+    "fromLabel": "Da",
+    "toLabel": "A",
+    "apply": "Applica",
+    "timezoneNote": "I giorni sono conteggiati in {tz}.",
+    "timezoneMixed": "I tuoi luoghi sono in fusi orari diversi, quindi il giornale è passato a UTC.",
+    "truncated": "Il periodo contiene più documenti di quanti ne mostriamo in una volta sola — restringi il periodo per avere il quadro completo.",
+    "currency": {
+      "heading": "Valuta di contabilità",
+      "hint": "La valuta in cui tieni la tua contabilità. Non la deduciamo dai tuoi scontrini: è un'affermazione sulla tua azienda, e spetta a te farla.",
+      "label": "Valuta",
+      "none": "Non impostata",
+      "suggestion": "Il profilo del paese suggerisce {currency}.",
+      "save": "Salva valuta",
+      "saved": "Salvata.",
+      "readonly": "La contabilità è tenuta in {currency}. Solo chi ha accesso in modifica ai report può cambiarla.",
+      "readonlyNone": "La valuta di contabilità non è ancora impostata. Solo chi ha accesso in modifica ai report può impostarla.",
+      "error": {
+        "unauth": "Accedi di nuovo.",
+        "forbidden": "Non hai accesso in modifica ai report di questa azienda.",
+        "currency_invalid": "Scegli una valuta dall'elenco."
+      }
+    },
+    "totals": {
+      "heading": "Totali per conto",
+      "noCurrency": "I totali compaiono quando la valuta di contabilità è impostata: gli importi in valute diverse non possono essere sommati.",
+      "empty": "Nessuna registrazione in questo periodo.",
+      "debit": "dare {value}",
+      "credit": "avere {value}"
+    },
+    "account": {
+      "receivable": "Crediti verso acquirenti",
+      "revenue": "Ricavi al netto delle imposte",
+      "taxPayable": "Imposte da pagare",
+      "inventory": "Magazzino",
+      "cogs": "Costo del venduto",
+      "payable": "Debiti verso fornitori",
+      "cryptoAssets": "Attività in cripto",
+      "cash": "Cassa e banca",
+      "inventoryDiff": "Mancanze ed eccedenze di magazzino"
+    },
+    "docKind": {
+      "SALE": "Scontrino di vendita",
+      "SALE_CANCEL": "Scontrino annullato",
+      "STOCK_IN": "Merci ricevute",
+      "STOCK_OUT": "Merci scaricate",
+      "STOCK_ADJUST": "Rettifica di magazzino",
+      "STOCK_TRANSFER": "Trasferimento di giacenza",
+      "CRYPTO_RECEIPT": "Moneta ricevuta",
+      "CRYPTO_CONVERSION": "Moneta convertita",
+      "CRYPTO_WITHDRAWAL": "Moneta prelevata"
+    },
+    "reason": {
+      "revenue": "ricavo",
+      "tax": "imposta",
+      "cogs": "costo del venduto",
+      "stock_in": "merce ricevuta",
+      "stock_out": "storno di magazzino",
+      "stock_adjust": "rettifica",
+      "crypto_in": "moneta ricevuta",
+      "crypto_out": "moneta uscita"
+    },
+    "posting": {
+      "line": "{debit} ← {credit}"
+    },
+    "gap": {
+      "otherCurrency": "Documenti in un’altra valuta: {count}. Restano fuori dai totali — il cambio dell’operazione non è mai stato a nostra disposizione.",
+      "costUnknown": "Documenti in cui il prezzo di acquisto è sconosciuto, in tutto o in parte: {count}. Per questi non viene stornata alcuna giacenza.",
+      "fiatUnknown": "Operazioni in moneta senza importo in denaro indicato: {count}. Non hanno alcuna registrazione.",
+      "transfers": "Trasferimenti tra i tuoi magazzini: {count}. Sono documenti, ma la contabilità non cambia.",
+      "cashback": "Il cashback non è registrato: non c’è un portafoglio e non c’è maturazione — è una promessa all’acquirente, e la cifra compare nei Report."
+    },
+    "gapDoc": {
+      "cost_unknown": "Prezzo di acquisto non indicato, o indicato in un’altra valuta — l’inventario non viene stornato.",
+      "fiat_unknown": "Il venditore non ha indicato l’importo in denaro, quindi non c’è registrazione.",
+      "transfer_no_effect": "Entrambi i lati sono inventario: la contabilità non cambia.",
+      "cogs_via_sale": "Già stornato tramite costo del venduto sullo scontrino.",
+      "cancelled": "Annullato: il movimento inverso corrispondente porta la registrazione.",
+      "cost_unknown_lines": "Alcune righe non hanno un prezzo di acquisto noto — per queste non viene stornata alcuna giacenza"
+    },
+    "docs": {
+      "heading": "Documenti di origine",
+      "hint": "Qui tutto è un fatto già registrato altrove: uno scontrino, un movimento di magazzino, una riga del registro crypto. I documenti manuali qui non ci sono ancora.",
+      "empty": "Nessun documento in questo periodo"
+    },
+    "link": {
+      "sale": "Scontrino {number}",
+      "warehouses": "Magazzini",
+      "crypto": "Registro crypto"
+    },
+    "export": {
+      "heading": "Esportazione per il tuo commercialista",
+      "hint": "Una riga per ogni registrazione, con il documento, il prodotto e l’hash della transazione. CSV, UTF-8 con BOM.",
+      "journal": "Scarica il giornale delle registrazioni",
+      "forbidden": "Puoi consultare il giornale, ma per scaricarlo servono i permessi di modifica dei report."
+    },
+    "elsewhere": {
+      "heading": "Altrove nella tua area personale",
+      "reports": "Report: ricavi, imposte, costi e margine per il periodo",
+      "crypto": "Registro crypto: monete ricevute, convertite e prelevate",
+      "tax": "Regime fiscale e profilo del paese",
+      "warehouses": "Magazzini: giacenze, lotti e prezzi di acquisto",
+      "note": "La chiusura del periodo e le registrazioni manuali non sono qui: entrambe richiedono una riga salvata che non possa essere ricalcolata, e le aggiungiamo insieme al ruolo del consulente fiscale che le richiede."
     }
   }
 }

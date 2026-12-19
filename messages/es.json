@@ -2275,7 +2275,8 @@
       "policies": "Políticas de pasaporte",
       "attestations": "Confirmaciones de expertos",
       "specialists": "Especialistas y ofertas",
-      "terms": "Condiciones de venta"
+      "terms": "Condiciones de venta",
+      "accounting": "Contabilidad"
     },
     "tileUnit": {
       "points": "{count} en el mapa",
@@ -2305,7 +2306,8 @@
       "policies": "{count} plantillas",
       "attestations": "solicitudes: {count}",
       "specialists": "Ofertas enviadas: {count}",
-      "terms": "versión {count}"
+      "terms": "versión {count}",
+      "accounting": "documentos en 30 días"
     },
     "tileEmpty": "nada todavía",
     "tileBadge": {
@@ -8314,7 +8316,9 @@
       "CLASS_GROUP_REMINDED": "Recordó a la clase",
       "CLASS_CONTACTS_REQUESTED": "Pidió los contactos de un estudiante",
       "SALE_TERMS_SAVED": "Términos de venta editados",
-      "SALE_TERMS_PUBLISHED": "Términos de venta publicados"
+      "SALE_TERMS_PUBLISHED": "Términos de venta publicados",
+      "ACCOUNTING_CURRENCY_SET": "Moneda contable establecida",
+      "ACCOUNTING_EXPORTED": "Diario de asientos exportado"
     }
   },
   "cabinetTasks": {
@@ -12992,6 +12996,119 @@
       "classCancel": "Cancelación de una clase",
       "delivery": "Entrega",
       "cryptoRefund": "Pagado en criptomonedas"
+    }
+  },
+  "cabinetAccounting": {
+    "title": "Contabilidad",
+    "subtitle": "Documentos fuente y libro diario para el período. Los asientos se derivan de hechos ya registrados — tickets de caja, movimientos de inventario y el libro mayor de criptomonedas — por lo que ningún número tiene un segundo autor",
+    "range": {
+      "today": "Hoy",
+      "week": "7 días",
+      "month": "30 días",
+      "custom": "Personalizado"
+    },
+    "fromLabel": "Desde",
+    "toLabel": "Hasta",
+    "apply": "Aplicar",
+    "timezoneNote": "Los días se cuentan en {tz}.",
+    "timezoneMixed": "Tus lugares están en diferentes zonas horarias, por lo que el libro diario cambió a UTC.",
+    "truncated": "El período contiene más documentos de los que mostramos a la vez — reduce el período para obtener la imagen completa.",
+    "currency": {
+      "heading": "Moneda contable",
+      "hint": "La moneda en la que se llevan tus libros. No la deducimos de tus recibos: es una declaración sobre tu empresa y debes hacerla tú",
+      "label": "Moneda",
+      "none": "Sin definir",
+      "suggestion": "El perfil del país sugiere {currency}.",
+      "save": "Guardar moneda",
+      "saved": "Guardado",
+      "readonly": "Los libros se llevan en {currency}. Solo alguien con acceso de edición a los informes puede cambiarla",
+      "readonlyNone": "La moneda contable aún no está definida. Solo alguien con acceso de edición a los informes puede definirla",
+      "error": {
+        "unauth": "Vuelve a iniciar sesión",
+        "forbidden": "No tienes acceso de edición a los informes de esta empresa",
+        "currency_invalid": "Elige una moneda de la lista"
+      }
+    },
+    "totals": {
+      "heading": "Totales por cuenta",
+      "noCurrency": "Los totales aparecen una vez que se define la moneda contable: los importes en distintas monedas no se pueden sumar",
+      "empty": "No hay asientos en este período",
+      "debit": "debe {value}",
+      "credit": "haber {value}"
+    },
+    "account": {
+      "receivable": "Liquidaciones con compradores",
+      "revenue": "Ingresos netos de impuestos",
+      "taxPayable": "Impuesto por pagar",
+      "inventory": "Existencias",
+      "cogs": "Costo de los bienes vendidos",
+      "payable": "Liquidaciones con proveedores",
+      "cryptoAssets": "Criptoactivos",
+      "cash": "Efectivo y bancos",
+      "inventoryDiff": "Faltantes y sobrantes de inventario"
+    },
+    "docKind": {
+      "SALE": "Recibo de venta",
+      "SALE_CANCEL": "Recibo cancelado",
+      "STOCK_IN": "Mercancía recibida",
+      "STOCK_OUT": "Mercancía dada de baja",
+      "STOCK_ADJUST": "Ajuste de inventario",
+      "STOCK_TRANSFER": "Traslado de inventario",
+      "CRYPTO_RECEIPT": "Moneda recibida",
+      "CRYPTO_CONVERSION": "Moneda convertida",
+      "CRYPTO_WITHDRAWAL": "Moneda retirada"
+    },
+    "reason": {
+      "revenue": "ingresos",
+      "tax": "impuesto",
+      "cogs": "costo de los bienes vendidos",
+      "stock_in": "mercancía recibida",
+      "stock_out": "dada de baja",
+      "stock_adjust": "corrección",
+      "crypto_in": "moneda recibida",
+      "crypto_out": "moneda retirada"
+    },
+    "posting": {
+      "line": "{debit} ← {credit}"
+    },
+    "gap": {
+      "otherCurrency": "Documentos en otra moneda: {count}. Quedan fuera de los totales: nunca llegamos a ver el tipo de cambio de la operación",
+      "costUnknown": "Documentos donde el precio de compra es desconocido, total o parcialmente: {count}. No se da de baja del inventario para esos",
+      "fiatUnknown": "Operaciones con moneda fiduciaria sin importe declarado: {count}. No tienen ningún asiento",
+      "transfers": "Traslados entre tus propios almacenes: {count}. Son documentos, pero la contabilidad no cambia",
+      "cashback": "El cashback no se contabiliza: no hay monedero ni devengo — es una promesa al comprador, y la cifra aparece en Informes"
+    },
+    "gapDoc": {
+      "cost_unknown": "Precio de compra no declarado, o declarado en otra moneda — no se da de baja el inventario",
+      "fiat_unknown": "El vendedor no declaró el importe en dinero, así que no hay asiento",
+      "transfer_no_effect": "Ambos lados son inventario: la contabilidad no cambia",
+      "cogs_via_sale": "Ya dado de baja mediante el coste de mercancías vendidas en el recibo",
+      "cancelled": "Cancelado: el movimiento de signo contrario correspondiente lleva el asiento",
+      "cost_unknown_lines": "Algunas líneas no tienen precio de compra conocido — no se da de baja del inventario para esas"
+    },
+    "docs": {
+      "heading": "Documentos fuente",
+      "hint": "Todo aquí es un hecho ya registrado en otro lugar: un recibo de caja, un movimiento de inventario, una línea del libro mayor de cripto. Los documentos manuales aún no están aquí",
+      "empty": "No hay documentos en este periodo"
+    },
+    "link": {
+      "sale": "Recibo {number}",
+      "warehouses": "Almacenes",
+      "crypto": "Libro mayor de cripto"
+    },
+    "export": {
+      "heading": "Exportación para tu contable",
+      "hint": "Una línea por asiento, con el documento, el producto y el hash de la transacción. CSV, UTF-8 con BOM",
+      "journal": "Descargar el diario de asientos",
+      "forbidden": "Puedes ver el diario, pero para descargarlo necesitas acceso de edición a los informes"
+    },
+    "elsewhere": {
+      "heading": "En otras secciones de tu panel",
+      "reports": "Informes: ingresos, impuestos, coste y margen del periodo",
+      "crypto": "Libro mayor de cripto: monedas recibidas, convertidas y retiradas",
+      "tax": "Régimen fiscal y perfil del país",
+      "warehouses": "Almacenes: stock, lotes y precios de compra",
+      "note": "El cierre de periodo y los asientos manuales no están aquí: ambos necesitan una línea almacenada que no se pueda recalcular, y los añadimos junto con el rol de asesor fiscal que los solicita"
     }
   }
 }

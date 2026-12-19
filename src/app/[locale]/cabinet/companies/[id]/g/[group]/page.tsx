@@ -319,6 +319,21 @@ async function countTiles(
       })(),
     );
   }
+  if (want.has("accounting")) {
+    jobs.push(
+      (async () => {
+        // Число — первичные документы за 30 дней: чеки, движения склада и операции
+        // криптоучёта. Журнал читают месяцем, как и отчётность рядом.
+        const since = new Date(Date.now() - 30 * 24 * 3600 * 1000);
+        const [sales, moves, ops] = await Promise.all([
+          prisma.sale.count({ where: { companyId, createdAt: { gte: since } } }),
+          prisma.stockMovement.count({ where: { companyId, createdAt: { gte: since } } }),
+          prisma.companyCryptoOperation.count({ where: { companyId, happenedAt: { gte: since } } }),
+        ]);
+        out.accounting = { value: sales + moves + ops };
+      })(),
+    );
+  }
   if (want.has("warehouses")) {
     jobs.push(
       (async () => {

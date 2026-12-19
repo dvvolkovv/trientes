@@ -441,6 +441,36 @@ test.beforeAll(async () => {
       qty: 7,
     },
   });
+  // Бухгалтерия (слайс HJ): журнал проводок считается по фактам, и пустой журнал мерить
+  // бессмысленно (находка CC). Движение склада даёт документ с проводкой, крипто-операция —
+  // строку с длинной подписью, валюта учёта — итоги по счетам.
+  await prisma.stockMovement.create({
+    data: {
+      companyId: company.id,
+      productId: product.id,
+      kind: "RECEIPT",
+      status: "DONE",
+      qty: 7,
+      toWarehouseId: warehouse.id,
+      lotId: lot.id,
+      createdById: user.id,
+    },
+  });
+  await prisma.companyCryptoOperation.create({
+    data: {
+      companyId: company.id,
+      kind: "CONVERSION",
+      coin: "BTC",
+      amount: 0.015,
+      rate: 90000,
+      currency: "EUR",
+      fiatAmount: 1350,
+      happenedAt: new Date(),
+      createdById: user.id,
+      note: "Обмен монеты на бирже — длинная заметка для проверки ширины строки документа.",
+    },
+  });
+  await prisma.company.update({ where: { id: company.id }, data: { accountingCurrency: "EUR" } });
   await prisma.reorderRule.create({
     data: {
       companyId: company.id,
@@ -954,6 +984,9 @@ test("экраны кабинета предприятия не ездят по 
     // Криптоучёт (слайс CR): адреса и хеши транзакций — самые длинные неразрывные
     // строки во всём кабинете, и ровно они уезжают вбок на узком экране.
     `${base}/crypto`,
+    // Бухгалтерия (слайс HJ): итоги по счетам тремя числами в строке и карточки
+    // документов с проводками «счёт ← счёт» — самые длинные русские подписи раздела.
+    `${base}/accounting`,
     `${base}/warehouses`,
     // Один склад (слайс EY): остатки по партиям со сроками, список партий и форма
     // движения с кодом партии и датой — самая плотная сетка раздела складов.

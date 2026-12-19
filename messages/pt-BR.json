@@ -2275,7 +2275,8 @@
       "policies": "Políticas de passaporte",
       "attestations": "Confirmações de especialistas",
       "specialists": "Especialistas e ofertas",
-      "terms": "Termos de venda"
+      "terms": "Termos de venda",
+      "accounting": "Contabilidade"
     },
     "tileUnit": {
       "points": "{count} no mapa",
@@ -2305,7 +2306,8 @@
       "policies": "{count} modelos",
       "attestations": "solicitações: {count}",
       "specialists": "Ofertas enviadas: {count}",
-      "terms": "versão {count}"
+      "terms": "versão {count}",
+      "accounting": "documentos em 30 dias"
     },
     "tileEmpty": "ainda nada",
     "tileBadge": {
@@ -8314,7 +8316,9 @@
       "CLASS_GROUP_REMINDED": "Lembrou a turma",
       "CLASS_CONTACTS_REQUESTED": "Pediu contatos a um aluno",
       "SALE_TERMS_SAVED": "Condições de venda editadas",
-      "SALE_TERMS_PUBLISHED": "Condições de venda publicadas"
+      "SALE_TERMS_PUBLISHED": "Condições de venda publicadas",
+      "ACCOUNTING_CURRENCY_SET": "Moeda de contabilidade definida",
+      "ACCOUNTING_EXPORTED": "Diário de lançamentos exportado"
     }
   },
   "cabinetTasks": {
@@ -12992,6 +12996,119 @@
       "classCancel": "Cancelamento de aula",
       "delivery": "Entrega",
       "cryptoRefund": "Pago em cripto"
+    }
+  },
+  "cabinetAccounting": {
+    "title": "Contabilidade",
+    "subtitle": "Documentos de origem e diário de lançamentos do período. Os lançamentos são derivados de fatos já registrados — cupons fiscais, movimentações de estoque e o livro-razão cripto — então nenhum número tem um segundo autor",
+    "range": {
+      "today": "Hoje",
+      "week": "7 dias",
+      "month": "30 dias",
+      "custom": "Personalizado"
+    },
+    "fromLabel": "De",
+    "toLabel": "Até",
+    "apply": "Aplicar",
+    "timezoneNote": "Os dias são contados em {tz}.",
+    "timezoneMixed": "Seus locais estão em fusos horários diferentes, então o diário mudou para UTC.",
+    "truncated": "O período contém mais documentos do que mostramos de uma vez — reduza o período para ver o quadro completo.",
+    "currency": {
+      "heading": "Moeda de contabilidade",
+      "hint": "A moeda em que seus livros são mantidos. Nós não a deduzimos dos seus cupons: isso é uma declaração sobre sua empresa, e é você quem a faz.",
+      "label": "Moeda",
+      "none": "Não definida",
+      "suggestion": "O perfil do país sugere {currency}.",
+      "save": "Salvar moeda",
+      "saved": "Salvo.",
+      "readonly": "Os livros são mantidos em {currency}. Apenas alguém com acesso de edição a relatórios pode mudar isso.",
+      "readonlyNone": "A moeda de contabilidade ainda não foi definida. Apenas alguém com acesso de edição a relatórios pode defini-la.",
+      "error": {
+        "unauth": "Entre novamente, por favor.",
+        "forbidden": "Você não tem acesso de edição a relatórios nesta empresa.",
+        "currency_invalid": "Escolha uma moeda da lista."
+      }
+    },
+    "totals": {
+      "heading": "Totais por conta",
+      "noCurrency": "Os totais aparecem quando a moeda de contabilidade é definida: valores em moedas diferentes não podem ser somados.",
+      "empty": "Nenhum lançamento neste período.",
+      "debit": "débito {value}",
+      "credit": "crédito {value}"
+    },
+    "account": {
+      "receivable": "Acertos com compradores",
+      "revenue": "Receita, líquida de impostos",
+      "taxPayable": "Impostos a pagar",
+      "inventory": "Estoque",
+      "cogs": "Custo das mercadorias vendidas",
+      "payable": "Acertos com fornecedores",
+      "cryptoAssets": "Criptoativos",
+      "cash": "Caixa e bancos",
+      "inventoryDiff": "Falta e sobra de estoque"
+    },
+    "docKind": {
+      "SALE": "Cupom de venda",
+      "SALE_CANCEL": "Cupom cancelado",
+      "STOCK_IN": "Mercadorias recebidas",
+      "STOCK_OUT": "Mercadorias baixadas",
+      "STOCK_ADJUST": "Ajuste de estoque",
+      "STOCK_TRANSFER": "Transferência de estoque",
+      "CRYPTO_RECEIPT": "Moeda recebida",
+      "CRYPTO_CONVERSION": "Moeda convertida",
+      "CRYPTO_WITHDRAWAL": "Moeda retirada"
+    },
+    "reason": {
+      "revenue": "receita",
+      "tax": "imposto",
+      "cogs": "custo das mercadorias vendidas",
+      "stock_in": "mercadorias recebidas",
+      "stock_out": "baixado",
+      "stock_adjust": "correção",
+      "crypto_in": "moeda recebida",
+      "crypto_out": "moeda enviada"
+    },
+    "posting": {
+      "line": "{debit} ← {credit}"
+    },
+    "gap": {
+      "otherCurrency": "Documentos em outra moeda: {count}. Eles ficam fora dos totais — a taxa do negócio nunca esteve ao nosso alcance.",
+      "costUnknown": "Documentos em que o preço de compra é desconhecido, total ou parcialmente: {count}. Nada é baixado do estoque para eles",
+      "fiatUnknown": "Operações com moeda fiduciária sem valor informado: {count}. Elas não têm lançamento algum.",
+      "transfers": "Transferências entre seus próprios depósitos: {count}. São documentos, mas a contabilidade não muda.",
+      "cashback": "Cashback não é lançado: não há carteira nem apropriação — é uma promessa ao comprador, e o valor fica em Relatórios."
+    },
+    "gapDoc": {
+      "cost_unknown": "Preço de compra não informado ou informado em outra moeda — o estoque não é baixado.",
+      "fiat_unknown": "O vendedor não informou o valor em dinheiro, portanto não há lançamento.",
+      "transfer_no_effect": "Ambos os lados são estoque: a contabilidade não muda.",
+      "cogs_via_sale": "Já baixado pelo custo das mercadorias vendidas no recibo",
+      "cancelled": "Cancelado: o contramovimento correspondente carrega o lançamento",
+      "cost_unknown_lines": "Algumas linhas não têm preço de compra conhecido — nada é baixado do estoque para elas"
+    },
+    "docs": {
+      "heading": "Documentos fonte",
+      "hint": "Tudo aqui é um fato já registrado em outro lugar: um recibo de caixa, um movimento de estoque, uma linha de razão de crypto. Documentos manuais ainda não estão aqui",
+      "empty": "Nenhum documento neste período"
+    },
+    "link": {
+      "sale": "Recibo {number}",
+      "warehouses": "Depósitos",
+      "crypto": "Razão de crypto"
+    },
+    "export": {
+      "heading": "Exportar para o seu contador",
+      "hint": "Uma linha por lançamento, com o documento, o produto e o hash da transação. CSV, UTF-8 com BOM",
+      "journal": "Baixar o diário de lançamentos",
+      "forbidden": "Você pode ver o diário, mas para baixar é preciso ter acesso de edição a relatórios"
+    },
+    "elsewhere": {
+      "heading": "Em outras partes do seu gabinete",
+      "reports": "Relatórios: receita, imposto, custo e margem para o período",
+      "crypto": "Razão de crypto: moedas recebidas, convertidas e sacadas",
+      "tax": "Regime tributário e o perfil do país",
+      "warehouses": "Depósitos: estoque, lotes e preços de compra",
+      "note": "Fechamento de período e lançamentos manuais não estão aqui: ambos precisam de uma linha armazenada que não possa ser recalculada, e nós os adicionamos junto com o papel do consultor tributário que os solicita"
     }
   }
 }

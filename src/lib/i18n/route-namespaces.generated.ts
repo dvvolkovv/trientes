@@ -41,6 +41,7 @@ export const ROUTE_NAMESPACES: Readonly<Record<string, readonly string[]>> = {
   "cabinet/coins/[id]": ["coinCard.claim","coinCard.index","coinCard.manage","coinCard.market","coinCard.onchain","coinCard.policy","coinCard.revision","coinCard.supply","coinCard.team","coinCard.team.invites","coinCard.wizard","common.qr","common.share"],
   "cabinet/companies": ["cabinet.companies.invites"],
   "cabinet/companies/[id]": ["business","business.delete","business.docs","business.hours","business.kyb","business.publicFields","business.tax","cabinet.companies","companyCard"],
+  "cabinet/companies/[id]/accounting": ["cabinetAccounting"],
   "cabinet/companies/[id]/ads": ["business","business.docs","cabinetAds","companyCard","mediaRights"],
   "cabinet/companies/[id]/attestations": ["attest"],
   "cabinet/companies/[id]/automation": ["cabinetAutomation"],

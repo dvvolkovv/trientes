@@ -2275,7 +2275,8 @@
       "policies": "Zásady pasu",
       "attestations": "Odborné potvrdenia",
       "specialists": "Špecialisti a ponuky",
-      "terms": "Obchodné podmienky"
+      "terms": "Obchodné podmienky",
+      "accounting": "Účtovníctvo"
     },
     "tileUnit": {
       "points": "{count} na mape",
@@ -2305,7 +2306,8 @@
       "policies": "{count} šablón",
       "attestations": "žiadosti: {count}",
       "specialists": "Odoslané ponuky: {count}",
-      "terms": "verzia {count}"
+      "terms": "verzia {count}",
+      "accounting": "dokumentov za 30 dní"
     },
     "tileEmpty": "zatiaľ nič",
     "tileBadge": {
@@ -8314,7 +8316,9 @@
       "CLASS_GROUP_REMINDED": "Pripomenul triede",
       "CLASS_CONTACTS_REQUESTED": "Požiadal študenta o kontakty",
       "SALE_TERMS_SAVED": "Podmienky predaja upravené",
-      "SALE_TERMS_PUBLISHED": "Podmienky predaja zverejnené"
+      "SALE_TERMS_PUBLISHED": "Podmienky predaja zverejnené",
+      "ACCOUNTING_CURRENCY_SET": "Účtovná mena nastavená",
+      "ACCOUNTING_EXPORTED": "Účtovný denník exportovaný"
     }
   },
   "cabinetTasks": {
@@ -12992,6 +12996,119 @@
       "classCancel": "Zrušenie kurzu",
       "delivery": "Doručenie",
       "cryptoRefund": "Platba v kryptomene"
+    }
+  },
+  "cabinetAccounting": {
+    "title": "Účtovníctvo",
+    "subtitle": "Zdrojové doklady a účtovný denník za obdobie. Účtovné zápisy vychádzajú už zo zaevidovaných faktov — pokladničných dokladov, pohybov na sklade a krypto účtovnej knihy — takže žiadne číslo nemá druhého autora.",
+    "range": {
+      "today": "Dnes",
+      "week": "7 dní",
+      "month": "30 dní",
+      "custom": "Vlastné"
+    },
+    "fromLabel": "Od",
+    "toLabel": "Do",
+    "apply": "Použiť",
+    "timezoneNote": "Dni sa rátajú v {tz}.",
+    "timezoneMixed": "Vaše miesta sú v rôznych časových pásmach, preto denník prepol na UTC.",
+    "truncated": "Obdobie obsahuje viac dokladov, než zobrazujeme naraz — zúžte obdobie, aby ste videli všetko.",
+    "currency": {
+      "heading": "Účtovná mena",
+      "hint": "Mena, v ktorej vediete účtovníctvo. Neodhadujeme ju z vašich dokladov: je to tvrdenie o vašej spoločnosti a robíte ho vy.",
+      "label": "Mena",
+      "none": "Nenastavená",
+      "suggestion": "Profil krajiny navrhuje {currency}.",
+      "save": "Uložiť menu",
+      "saved": "Uložené.",
+      "readonly": "Účtovníctvo sa vedie v {currency}. Zmeniť to môže iba osoba s právom upravovať výkazy.",
+      "readonlyNone": "Účtovná mena ešte nie je nastavená. Nastaviť ju môže iba osoba s právom upravovať výkazy.",
+      "error": {
+        "unauth": "Prihláste sa prosím znova.",
+        "forbidden": "Nemáte právo upravovať výkazy v tejto spoločnosti.",
+        "currency_invalid": "Vyberte menu zo zoznamu."
+      }
+    },
+    "totals": {
+      "heading": "Súčty podľa účtov",
+      "noCurrency": "Súhrny sa zobrazia až po nastavení účtovnej meny: sumy v rôznych menách nie je možné sčítať.",
+      "empty": "V tomto období nie sú žiadne zápisy.",
+      "debit": "má dať {value}",
+      "credit": "dal {value}"
+    },
+    "account": {
+      "receivable": "Vysporiadanie s odberateľmi",
+      "revenue": "Tržby bez dane",
+      "taxPayable": "Záväzky z dane",
+      "inventory": "Zásoby",
+      "cogs": "Náklady na predaný tovar",
+      "payable": "Vysporiadanie s dodávateľmi",
+      "cryptoAssets": "Kryptoaktíva",
+      "cash": "Hotovosť a bankové účty",
+      "inventoryDiff": "Manká a prebytky zásob"
+    },
+    "docKind": {
+      "SALE": "Pokladničný doklad",
+      "SALE_CANCEL": "Stornovaný doklad",
+      "STOCK_IN": "Príjem tovaru",
+      "STOCK_OUT": "Výdaj tovaru",
+      "STOCK_ADJUST": "Úprava zásob",
+      "STOCK_TRANSFER": "Presun zásob",
+      "CRYPTO_RECEIPT": "Minca prijatá",
+      "CRYPTO_CONVERSION": "Minca zamenená",
+      "CRYPTO_WITHDRAWAL": "Minca odoslaná"
+    },
+    "reason": {
+      "revenue": "tržby",
+      "tax": "daň",
+      "cogs": "náklady na predaný tovar",
+      "stock_in": "príjem tovaru",
+      "stock_out": "vyradené",
+      "stock_adjust": "oprava",
+      "crypto_in": "minca prijatá",
+      "crypto_out": "minca odoslaná"
+    },
+    "posting": {
+      "line": "{debit} ← {credit}"
+    },
+    "gap": {
+      "otherCurrency": "Dokumenty v inej mene: {count}. Nezapočítavajú sa do súhrnov — kurz obchodu sme nikdy nevideli.",
+      "costUnknown": "Doklady, pri ktorých nie je nákupná cena úplne alebo čiastočne známa: {count}. Zásoby sa pri nich neodpisujú",
+      "fiatUnknown": "Operácie s mincami bez uvedenej peňažnej sumy: {count}. Nemajú žiadny účtovný zápis.",
+      "transfers": "Presuny medzi vašimi vlastnými skladmi: {count}. Sú to dokumenty, ale účtovníctvo sa nemení.",
+      "cashback": "Cashback sa nezaúčtováva: nie je naň peňaženka ani nárok – je to prísľub kupujúcemu a hodnota je len v prehľadoch."
+    },
+    "gapDoc": {
+      "cost_unknown": "Obstarávacia cena nie je uvedená alebo je uvedená v inej mene — zásoby sa nevyradzujú.",
+      "fiat_unknown": "Predávajúci neuviedol peňažnú sumu, preto nie je žiadny zápis.",
+      "transfer_no_effect": "Obe strany sú zásoby: účtovníctvo sa nemení.",
+      "cogs_via_sale": "Už vyradené cez náklady na predaný tovar na pokladničnom doklade.",
+      "cancelled": "Zrušené: zaúčtovanie nesie zodpovedajúci proti-pohyb",
+      "cost_unknown_lines": "Niektoré riadky nemajú známu nákupnú cenu — zásoby sa pri nich neodpisujú"
+    },
+    "docs": {
+      "heading": "Zdrojové dokumenty",
+      "hint": "Všetko tu je fakt už zaznamenaný inde: pokladničný doklad, pohyb skladu, riadok v crypto účtovnej knihe. Manuálne dokumenty tu zatiaľ nie sú.",
+      "empty": "V tomto období nie sú žiadne dokumenty"
+    },
+    "link": {
+      "sale": "Doklad {number}",
+      "warehouses": "Sklady",
+      "crypto": "Crypto účtovná kniha"
+    },
+    "export": {
+      "heading": "Export pre vášho účtovníka",
+      "hint": "Jeden riadok na jedno zaúčtovanie, s dokumentom, produktom a hashom transakcie. CSV, UTF-8 s BOM.",
+      "journal": "Stiahnuť účtovný denník",
+      "forbidden": "Denník si môžete pozrieť, ale na stiahnutie potrebujete prístup na úpravu reportov"
+    },
+    "elsewhere": {
+      "heading": "Inde vo vašom profile",
+      "reports": "Reporty: tržba, daň, náklady a marža za obdobie",
+      "crypto": "Crypto účtovná kniha: prijaté, prevedené a vybraté mince",
+      "tax": "Daňový režim a profil krajiny",
+      "warehouses": "Sklady: zásoby, šarže a nákupné ceny",
+      "note": "Uzávierka obdobia a manuálne zápisy nie sú tu: oboje potrebujú uložený riadok, ktorý sa nedá znovu prepočítať, a pridávame ich spolu s rolou daňového poradcu, ktorý si ich vyžiada."
     }
   }
 }

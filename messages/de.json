@@ -2275,7 +2275,8 @@
       "policies": "Pass-Richtlinien",
       "attestations": "Expertenbestätigungen",
       "specialists": "Spezialisten und Angebote",
-      "terms": "Verkaufsbedingungen"
+      "terms": "Verkaufsbedingungen",
+      "accounting": "Buchhaltung"
     },
     "tileUnit": {
       "points": "{count} auf der Karte",
@@ -2305,7 +2306,8 @@
       "policies": "{count} Vorlagen",
       "attestations": "Anfragen: {count}",
       "specialists": "Versandte Angebote: {count}",
-      "terms": "Version {count}"
+      "terms": "Version {count}",
+      "accounting": "Dokumente in 30 Tagen"
     },
     "tileEmpty": "noch nichts",
     "tileBadge": {
@@ -8314,7 +8316,9 @@
       "CLASS_GROUP_REMINDED": "Hat die Klasse erinnert",
       "CLASS_CONTACTS_REQUESTED": "Hat einen Schüler nach Kontaktdaten gefragt",
       "SALE_TERMS_SAVED": "Verkaufsbedingungen bearbeitet",
-      "SALE_TERMS_PUBLISHED": "Verkaufsbedingungen veröffentlicht"
+      "SALE_TERMS_PUBLISHED": "Verkaufsbedingungen veröffentlicht",
+      "ACCOUNTING_CURRENCY_SET": "Buchungswährung festgelegt",
+      "ACCOUNTING_EXPORTED": "Buchungsjournal exportiert"
     }
   },
   "cabinetTasks": {
@@ -12992,6 +12996,119 @@
       "classCancel": "Stornierung eines Kurses",
       "delivery": "Lieferung",
       "cryptoRefund": "In Krypto bezahlt"
+    }
+  },
+  "cabinetAccounting": {
+    "title": "Buchhaltung",
+    "subtitle": "Belege und das Buchungsjournal für den Zeitraum. Buchungen werden aus bereits erfassten Vorgängen abgeleitet – Kassenbons, Warenbewegungen und das Krypto-Hauptbuch – sodass keine Zahl einen zweiten Urheber hat",
+    "range": {
+      "today": "Heute",
+      "week": "7 Tage",
+      "month": "30 Tage",
+      "custom": "Benutzerdefiniert"
+    },
+    "fromLabel": "Von",
+    "toLabel": "Bis",
+    "apply": "Übernehmen",
+    "timezoneNote": "Tage werden in {tz} gezählt.",
+    "timezoneMixed": "Ihre Standorte liegen in unterschiedlichen Zeitzonen, daher wurde das Journal auf UTC umgestellt.",
+    "truncated": "Der Zeitraum enthält mehr Belege, als wir auf einmal anzeigen – grenzen Sie den Zeitraum ein, um das vollständige Bild zu erhalten.",
+    "currency": {
+      "heading": "Buchhaltungswährung",
+      "hint": "Die Währung, in der Ihre Bücher geführt werden. Wir leiten sie nicht aus Ihren Belegen ab: Das ist eine Aussage über Ihr Unternehmen, und Sie treffen sie.",
+      "label": "Währung",
+      "none": "Nicht festgelegt",
+      "suggestion": "Das Länderprofil schlägt {currency} vor.",
+      "save": "Währung speichern",
+      "saved": "Gespeichert.",
+      "readonly": "Bücher werden in {currency} geführt. Nur jemand mit Bearbeitungszugriff auf Berichte kann dies ändern.",
+      "readonlyNone": "Die Buchhaltungswährung ist noch nicht festgelegt. Nur jemand mit Bearbeitungszugriff auf Berichte kann sie festlegen.",
+      "error": {
+        "unauth": "Bitte melden Sie sich erneut an.",
+        "forbidden": "Sie haben keinen Bearbeitungszugriff auf Berichte in diesem Unternehmen",
+        "currency_invalid": "Wählen Sie eine Währung aus der Liste"
+      }
+    },
+    "totals": {
+      "heading": "Summen nach Konto",
+      "noCurrency": "Summen erscheinen, sobald die Buchungswährung festgelegt ist: Beträge in verschiedenen Währungen können nicht addiert werden",
+      "empty": "Keine Buchungen in diesem Zeitraum",
+      "debit": "Soll {value}",
+      "credit": "Haben {value}"
+    },
+    "account": {
+      "receivable": "Abrechnung mit Käufern",
+      "revenue": "Umsatzerlöse ohne Steuern",
+      "taxPayable": "Verbindlichkeiten aus Steuern",
+      "inventory": "Vorräte",
+      "cogs": "Herstellungskosten der verkauften Waren",
+      "payable": "Abrechnung mit Lieferanten",
+      "cryptoAssets": "Krypto-Assets",
+      "cash": "Kasse und Bank",
+      "inventoryDiff": "Bestandsdifferenzen"
+    },
+    "docKind": {
+      "SALE": "Kassenbon",
+      "SALE_CANCEL": "Stornierter Kassenbon",
+      "STOCK_IN": "Warenzugang",
+      "STOCK_OUT": "Warenabgang",
+      "STOCK_ADJUST": "Bestandskorrektur",
+      "STOCK_TRANSFER": "Umlagerung",
+      "CRYPTO_RECEIPT": "Coin eingegangen",
+      "CRYPTO_CONVERSION": "Coin umgetauscht",
+      "CRYPTO_WITHDRAWAL": "Coin abgehoben"
+    },
+    "reason": {
+      "revenue": "Umsatz",
+      "tax": "Steuer",
+      "cogs": "Herstellungskosten der verkauften Waren",
+      "stock_in": "Warenzugang",
+      "stock_out": "abgeschrieben",
+      "stock_adjust": "Korrektur",
+      "crypto_in": "Coin eingegangen",
+      "crypto_out": "Coin abgegangen"
+    },
+    "posting": {
+      "line": "{debit} ← {credit}"
+    },
+    "gap": {
+      "otherCurrency": "Belege in einer anderen Währung: {count}. Sie gehen nicht in die Summen ein – der Geschäftskurs war für uns nicht sichtbar",
+      "costUnknown": "Belege, bei denen der Einkaufspreis ganz oder teilweise unbekannt ist: {count}. Für diese wird kein Lagerabgang gebucht",
+      "fiatUnknown": "Coin-Vorgänge ohne angegebenen Geldbetrag: {count}. Sie haben überhaupt keine Buchung",
+      "transfers": "Umbuchungen zwischen Ihren eigenen Lagern: {count}. Es sind Belege, aber an der Buchhaltung ändert sich nichts",
+      "cashback": "Cashback wird nicht gebucht: Es gibt kein Wallet und keine Abgrenzung – es ist ein Versprechen an den Käufer, und die Zahl erscheint in den Berichten"
+    },
+    "gapDoc": {
+      "cost_unknown": "Einstandspreis nicht angegeben oder in einer anderen Währung angegeben – Bestand wird nicht ausgebucht",
+      "fiat_unknown": "Der Verkäufer hat den Geldbetrag nicht angegeben, daher gibt es keine Buchung",
+      "transfer_no_effect": "Beide Seiten sind Bestand: die Buchhaltung ändert sich nicht",
+      "cogs_via_sale": "Bereits über die Wareneinsatzkosten auf dem Beleg ausgebucht",
+      "cancelled": "Storniert: die entsprechende Gegenbewegung enthält die Buchung",
+      "cost_unknown_lines": "Einige Positionen haben keinen bekannten Einkaufspreis — für diese wird kein Lagerabgang gebucht"
+    },
+    "docs": {
+      "heading": "Belegquellen",
+      "hint": "Alles hier ist ein Fakt, der bereits an anderer Stelle erfasst wurde: ein Kassenbon, eine Warenbewegung, eine Zeile im Krypto‑Ledger. Manuelle Belege sind hier noch nicht",
+      "empty": "Keine Belege in diesem Zeitraum"
+    },
+    "link": {
+      "sale": "Beleg {number}",
+      "warehouses": "Lager",
+      "crypto": "Krypto‑Ledger"
+    },
+    "export": {
+      "heading": "Export für Ihren Buchhalter",
+      "hint": "Eine Zeile pro Buchung, mit Beleg, Produkt und Transaktions‑Hash. CSV, UTF‑8 mit BOM",
+      "journal": "Buchungsjournal herunterladen",
+      "forbidden": "Sie können das Journal ansehen, aber zum Herunterladen ist Bearbeitungszugriff auf Berichte nötig"
+    },
+    "elsewhere": {
+      "heading": "An anderer Stelle in Ihrem Bereich",
+      "reports": "Berichte: Umsatz, Steuer, Kosten und Marge für den Zeitraum",
+      "crypto": "Krypto‑Ledger: erhaltene, umgetauschte und abgehobene Coins",
+      "tax": "Steuerregime und Länderprofil",
+      "warehouses": "Lager: Bestand, Chargen und Einkaufspreise",
+      "note": "Periodenabschluss und manuelle Buchungen sind hier nicht enthalten: beides benötigt eine gespeicherte Zeile, die nicht neu berechnet werden kann, und wir fügen sie gemeinsam mit der Steuerberater‑Rolle hinzu, die sie anfordert"
     }
   }
 }

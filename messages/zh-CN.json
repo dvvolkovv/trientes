@@ -2275,7 +2275,8 @@
       "policies": "护照政策",
       "attestations": "专家确认",
       "specialists": "专家和报价",
-      "terms": "销售条款"
+      "terms": "销售条款",
+      "accounting": "会计"
     },
     "tileUnit": {
       "points": "地图上{count}个",
@@ -2305,7 +2306,8 @@
       "policies": "{count} 个模板",
       "attestations": "请求：{count}",
       "specialists": "已发送报价：{count}",
-      "terms": "版本 {count}"
+      "terms": "版本 {count}",
+      "accounting": "30天内的文件"
     },
     "tileEmpty": "尚无内容",
     "tileBadge": {
@@ -8314,7 +8316,9 @@
       "CLASS_GROUP_REMINDED": "向课程群发送了提醒",
       "CLASS_CONTACTS_REQUESTED": "向学员请求了联系方式",
       "SALE_TERMS_SAVED": "销售条款已编辑",
-      "SALE_TERMS_PUBLISHED": "销售条款已发布"
+      "SALE_TERMS_PUBLISHED": "销售条款已发布",
+      "ACCOUNTING_CURRENCY_SET": "已设置记账货币",
+      "ACCOUNTING_EXPORTED": "记账日志已导出"
     }
   },
   "cabinetTasks": {
@@ -12992,6 +12996,119 @@
       "classCancel": "取消课程",
       "delivery": "配送",
       "cryptoRefund": "以加密货币支付"
+    }
+  },
+  "cabinetAccounting": {
+    "title": "会计核算",
+    "subtitle": "所选期间的原始凭证和分录流水。分录来源于已记录的事实——收银小票、库存变动和加密账本——因此每个数字都只有一个作者。",
+    "range": {
+      "today": "今天",
+      "week": "7 天",
+      "month": "30 天",
+      "custom": "自定义"
+    },
+    "fromLabel": "自",
+    "toLabel": "至",
+    "apply": "应用",
+    "timezoneNote": "按 {tz} 计算自然日。",
+    "timezoneMixed": "你的地点位于不同时区，因此流水已切换为 UTC。",
+    "truncated": "该期间包含的凭证数量超过一次能显示的上限——请缩短期间以查看完整信息。",
+    "currency": {
+      "heading": "记账本位币",
+      "hint": "你的账簿所使用的币种。我们不会根据你的票据来猜测：这是一条关于你公司的声明，由你自行决定。",
+      "label": "币种",
+      "none": "未设置",
+      "suggestion": "国家档案建议使用 {currency}。",
+      "save": "保存币种",
+      "saved": "已保存。",
+      "readonly": "账簿使用 {currency} 记账。只有拥有报表编辑权限的成员可以更改。",
+      "readonlyNone": "记账本位币尚未设置。只有拥有报表编辑权限的成员可以设置。",
+      "error": {
+        "unauth": "请重新登录。",
+        "forbidden": "你在这家公司没有报表编辑权限。",
+        "currency_invalid": "请从列表中选择币种。"
+      }
+    },
+    "totals": {
+      "heading": "按科目汇总",
+      "noCurrency": "设置记账本位币后才会显示汇总：不同币种的金额不能直接相加。",
+      "empty": "该期间内没有分录。",
+      "debit": "借方 {value}",
+      "credit": "贷方 {value}"
+    },
+    "account": {
+      "receivable": "应收账款（与买方结算）",
+      "revenue": "收入（未含税）",
+      "taxPayable": "应交税费",
+      "inventory": "存货",
+      "cogs": "主营业务成本",
+      "payable": "应付账款（与供应商结算）",
+      "cryptoAssets": "加密资产",
+      "cash": "现金及银行存款",
+      "inventoryDiff": "存货盘亏及盘盈"
+    },
+    "docKind": {
+      "SALE": "销售小票",
+      "SALE_CANCEL": "已取消小票",
+      "STOCK_IN": "商品入库",
+      "STOCK_OUT": "商品出库",
+      "STOCK_ADJUST": "库存调整",
+      "STOCK_TRANSFER": "库存调拨",
+      "CRYPTO_RECEIPT": "币已入账",
+      "CRYPTO_CONVERSION": "币已兑换",
+      "CRYPTO_WITHDRAWAL": "币已提走"
+    },
+    "reason": {
+      "revenue": "收入",
+      "tax": "税费",
+      "cogs": "销售成本",
+      "stock_in": "商品入库",
+      "stock_out": "已核销",
+      "stock_adjust": "调整",
+      "crypto_in": "币已入账",
+      "crypto_out": "币转出"
+    },
+    "posting": {
+      "line": "{debit} ← {credit}"
+    },
+    "gap": {
+      "otherCurrency": "其他货币的单据：{count}。它们不计入合计——成交汇率我们从未掌握",
+      "costUnknown": "购入价格完全或部分未知的凭证：{count}。这些凭证均未做存货核销",
+      "fiatUnknown": "未注明法币金额的币操作：{count}。它们完全没有分录",
+      "transfers": "自有仓库之间的调拨：{count}。它们是单据，但不会改变会计记录",
+      "cashback": "返现不做分录：没有钱包、没有计提——这只是对买家的承诺，数额体现在报表中"
+    },
+    "gapDoc": {
+      "cost_unknown": "未注明进货价，或以其他货币注明——不核销库存",
+      "fiat_unknown": "卖家未注明法币金额，因此没有分录",
+      "transfer_no_effect": "双方都是库存：会计记录不变",
+      "cogs_via_sale": "已通过小票中的销售成本核销",
+      "cancelled": "已取消：对应的逆向流水承载分录",
+      "cost_unknown_lines": "有些分录行没有已知的购入价格——这些分录行均未做存货核销"
+    },
+    "docs": {
+      "heading": "源单据",
+      "hint": "这里的一切都是已在别处记录的事实：收银小票、库存移动、币账本流水。手工单据暂未纳入",
+      "empty": "此期间没有单据"
+    },
+    "link": {
+      "sale": "小票 {number}",
+      "warehouses": "仓库",
+      "crypto": "币账本"
+    },
+    "export": {
+      "heading": "导出给会计",
+      "hint": "每条分录一行，包含单据、商品和交易哈希。CSV，UTF-8 带 BOM",
+      "journal": "下载分录日记账",
+      "forbidden": "你可以查看日记账，但下载需要报表编辑权限"
+    },
+    "elsewhere": {
+      "heading": "你的工作台里的其他位置",
+      "reports": "报表：本期收入、税费、成本和毛利",
+      "crypto": "加密分类账：收到、兑换和提取的币",
+      "tax": "税制和国家档案",
+      "warehouses": "仓库：库存、批次和购买价格",
+      "note": "期间结账和手工分录不在这里：两者都需要无法重新计算的已存储分录行，我们会在引入需要这些内容的税务顾问角色时一并加入"
     }
   }
 }

@@ -9,7 +9,7 @@
     "watchlist": "Favoris",
     "request": "Proposer une monnaie",
     "exchanges": "Plateformes",
-    "exchange": "DEX",
+    "exchange": "Échange",
     "languageLabel": "Langue",
     "currencyLabel": "Devise",
     "themeLabel": "Thème",
@@ -2275,7 +2275,8 @@
       "policies": "Politiques de passeport",
       "attestations": "Confirmations d’experts",
       "specialists": "Spécialistes et offres",
-      "terms": "Conditions de vente"
+      "terms": "Conditions de vente",
+      "accounting": "Comptabilité"
     },
     "tileUnit": {
       "points": "{count} sur la carte",
@@ -2305,7 +2306,8 @@
       "policies": "{count} modèles",
       "attestations": "demandes : {count}",
       "specialists": "Offres envoyées : {count}",
-      "terms": "version {count}"
+      "terms": "version {count}",
+      "accounting": "documents en 30 jours"
     },
     "tileEmpty": "rien pour l’instant",
     "tileBadge": {
@@ -8314,7 +8316,9 @@
       "CLASS_GROUP_REMINDED": "A rappelé la classe",
       "CLASS_CONTACTS_REQUESTED": "A demandé les contacts d’un élève",
       "SALE_TERMS_SAVED": "Conditions de vente modifiées",
-      "SALE_TERMS_PUBLISHED": "Conditions de vente publiées"
+      "SALE_TERMS_PUBLISHED": "Conditions de vente publiées",
+      "ACCOUNTING_CURRENCY_SET": "Devise comptable définie",
+      "ACCOUNTING_EXPORTED": "Journal des écritures exporté"
     }
   },
   "cabinetTasks": {
@@ -12992,6 +12996,119 @@
       "classCancel": "Annulation d’un cours",
       "delivery": "Livraison",
       "cryptoRefund": "Payé en crypto"
+    }
+  },
+  "cabinetAccounting": {
+    "title": "Comptabilité",
+    "subtitle": "Pièces justificatives et journal des écritures pour la période. Les écritures découlent de faits déjà enregistrés — tickets de caisse, mouvements de stock et registre crypto — ainsi aucun chiffre n’a un deuxième auteur.",
+    "range": {
+      "today": "Aujourd’hui",
+      "week": "7 jours",
+      "month": "30 jours",
+      "custom": "Personnalisé"
+    },
+    "fromLabel": "De",
+    "toLabel": "À",
+    "apply": "Appliquer",
+    "timezoneNote": "Les jours sont comptés en {tz}.",
+    "timezoneMixed": "Vos établissements sont dans des fuseaux horaires différents, le journal est donc passé en UTC.",
+    "truncated": "La période contient plus de documents que nous n’en affichons à la fois — réduisez la période pour une vue complète.",
+    "currency": {
+      "heading": "Devise de comptabilité",
+      "hint": "La devise dans laquelle vos livres sont tenus. Nous ne la déduisons pas de vos tickets de caisse : c’est une déclaration à propos de votre entreprise, et c’est vous qui la faites.",
+      "label": "Devise",
+      "none": "Non définie",
+      "suggestion": "Le profil pays suggère {currency}.",
+      "save": "Enregistrer la devise",
+      "saved": "Enregistré",
+      "readonly": "Les livres sont tenus en {currency}. Seule une personne ayant l’accès en modification aux rapports peut la changer.",
+      "readonlyNone": "La devise de comptabilité n’est pas encore définie. Seule une personne ayant l’accès en modification aux rapports peut la définir.",
+      "error": {
+        "unauth": "Veuillez vous reconnecter.",
+        "forbidden": "Vous n’avez pas l’accès en modification aux rapports dans cette entreprise.",
+        "currency_invalid": "Choisissez une devise dans la liste."
+      }
+    },
+    "totals": {
+      "heading": "Totaux par compte",
+      "noCurrency": "Les totaux apparaissent une fois la devise de comptabilité définie : des montants en devises différentes ne peuvent pas être additionnés.",
+      "empty": "Aucune écriture sur cette période.",
+      "debit": "débit {value}",
+      "credit": "crédit {value}"
+    },
+    "account": {
+      "receivable": "Règlements avec les acheteurs",
+      "revenue": "Chiffre d’affaires, net d’impôt",
+      "taxPayable": "Impôt à payer",
+      "inventory": "Stocks",
+      "cogs": "Coût des marchandises vendues",
+      "payable": "Règlements avec les fournisseurs",
+      "cryptoAssets": "Actifs crypto",
+      "cash": "Trésorerie et banques",
+      "inventoryDiff": "Manquants et excédents de stock"
+    },
+    "docKind": {
+      "SALE": "Ticket de caisse",
+      "SALE_CANCEL": "Ticket annulé",
+      "STOCK_IN": "Marchandises reçues",
+      "STOCK_OUT": "Marchandises sorties",
+      "STOCK_ADJUST": "Ajustement de stock",
+      "STOCK_TRANSFER": "Transfert de stock",
+      "CRYPTO_RECEIPT": "Coin reçu",
+      "CRYPTO_CONVERSION": "Coin converti",
+      "CRYPTO_WITHDRAWAL": "Coin retiré"
+    },
+    "reason": {
+      "revenue": "revenu",
+      "tax": "taxe",
+      "cogs": "coût des marchandises vendues",
+      "stock_in": "marchandises reçues",
+      "stock_out": "marchandises sorties",
+      "stock_adjust": "correction",
+      "crypto_in": "coin reçu",
+      "crypto_out": "coin sorti"
+    },
+    "posting": {
+      "line": "{debit} ← {credit}"
+    },
+    "gap": {
+      "otherCurrency": "Documents dans une autre devise : {count}. Ils restent en dehors des totaux — le taux de l’opération ne nous a jamais été visible.",
+      "costUnknown": "Documents dont le prix d'achat est inconnu, totalement ou en partie : {count}. Aucun stock n'est sorti pour ceux-ci",
+      "fiatUnknown": "Opérations sur coins sans montant en monnaie fiduciaire indiqué : {count}. Elles n’ont aucune écriture du tout.",
+      "transfers": "Transferts entre vos propres entrepôts : {count}. Ce sont des documents, mais la comptabilité ne change pas.",
+      "cashback": "Le cashback n’est pas comptabilisé : il n’y a ni portefeuille ni provision — c’est une promesse au client, et le montant apparaît dans les rapports."
+    },
+    "gapDoc": {
+      "cost_unknown": "Prix d’achat non indiqué, ou indiqué dans une autre devise — le stock n’est pas sorti.",
+      "fiat_unknown": "Le vendeur n’a pas indiqué le montant en argent, il n’y a donc aucune écriture.",
+      "transfer_no_effect": "Les deux côtés sont du stock : la comptabilité ne change pas.",
+      "cogs_via_sale": "Déjà sorti via le coût des marchandises vendues sur le ticket.",
+      "cancelled": "Annulé : le mouvement opposé correspondant porte l’écriture.",
+      "cost_unknown_lines": "Certaines lignes n'ont pas de prix d'achat connu — aucun stock n'est sorti pour celles-ci"
+    },
+    "docs": {
+      "heading": "Documents sources",
+      "hint": "Tout ici est un fait déjà enregistré ailleurs : un ticket de caisse, un mouvement de stock, une ligne de grand livre crypto. Les documents saisis manuellement ne sont pas encore ici.",
+      "empty": "Aucun document sur cette période."
+    },
+    "link": {
+      "sale": "Ticket {number}",
+      "warehouses": "Entrepôts",
+      "crypto": "Grand livre crypto"
+    },
+    "export": {
+      "heading": "Export pour votre comptable",
+      "hint": "Une ligne par écriture, avec le document, le produit et le hash de transaction. CSV, UTF-8 avec BOM.",
+      "journal": "Télécharger le journal des écritures",
+      "forbidden": "Vous pouvez consulter le journal, mais le téléchargement nécessite l'accès en modification aux rapports."
+    },
+    "elsewhere": {
+      "heading": "Ailleurs dans votre cabinet",
+      "reports": "Rapports : chiffre d'affaires, impôt, coût et marge pour la période",
+      "crypto": "Grand livre crypto : coins reçus, convertis et retirés",
+      "tax": "Régime fiscal et profil du pays",
+      "warehouses": "Entrepôts : stock, lots et prix d'achat",
+      "note": "La clôture de période et les écritures manuelles ne sont pas ici : toutes deux nécessitent une ligne stockée qui ne peut pas être recalculée, et nous les ajoutons avec le rôle de conseiller fiscal qui les demande."
     }
   }
 }

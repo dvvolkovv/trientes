@@ -1224,7 +1224,7 @@
           "senior": "Starszy recenzent",
           "kybOfficer": "Pracownik KYB",
           "hint": "Stanowisko tylko wypełnia macierz — odhacz potem pola ręcznie.",
-          "support": "Support"
+          "support": "Wsparcie"
         },
         "save": "Zapisz dostęp",
         "saved": "Dostęp zapisany.",
@@ -2275,7 +2275,8 @@
       "policies": "Zasady paszportów",
       "attestations": "Potwierdzenia ekspertów",
       "specialists": "Specjaliści i oferty",
-      "terms": "Zasady sprzedaży"
+      "terms": "Zasady sprzedaży",
+      "accounting": "Księgowość"
     },
     "tileUnit": {
       "points": "{count} na mapie",
@@ -2305,7 +2306,8 @@
       "policies": "{count} szablony",
       "attestations": "zgłoszenia: {count}",
       "specialists": "Oferty wysłane: {count}",
-      "terms": "wersja {count}"
+      "terms": "wersja {count}",
+      "accounting": "dokumentów w 30 dni"
     },
     "tileEmpty": "jeszcze nic nie ma",
     "tileBadge": {
@@ -8314,7 +8316,9 @@
       "CLASS_GROUP_REMINDED": "Przypomniano grupie zajęciowej",
       "CLASS_CONTACTS_REQUESTED": "Poproszono uczestnika o dane kontaktowe",
       "SALE_TERMS_SAVED": "Edytowano zasady sprzedaży",
-      "SALE_TERMS_PUBLISHED": "Opublikowano zasady sprzedaży"
+      "SALE_TERMS_PUBLISHED": "Opublikowano zasady sprzedaży",
+      "ACCOUNTING_CURRENCY_SET": "Ustawiono walutę księgową",
+      "ACCOUNTING_EXPORTED": "Wyeksportowano dziennik księgowań"
     }
   },
   "cabinetTasks": {
@@ -12992,6 +12996,119 @@
       "classCancel": "Odwołanie zajęć",
       "delivery": "Dostawa",
       "cryptoRefund": "Płatność w krypto"
+    }
+  },
+  "cabinetAccounting": {
+    "title": "Księgowość",
+    "subtitle": "Dokumenty źródłowe i dziennik księgowań za okres. Księgowania wynikają z już zarejestrowanych zdarzeń — paragonów, ruchów magazynowych i rejestru krypto — więc żadna liczba nie ma drugiego autora.",
+    "range": {
+      "today": "Dziś",
+      "week": "7 dni",
+      "month": "30 dni",
+      "custom": "Niestandardowy"
+    },
+    "fromLabel": "Od",
+    "toLabel": "Do",
+    "apply": "Zastosuj",
+    "timezoneNote": "Dni są liczone w {tz}.",
+    "timezoneMixed": "Twoje miejsca są w różnych strefach czasowych, więc dziennik przełączył się na UTC.",
+    "truncated": "W tym okresie jest więcej dokumentów, niż pokazujemy naraz — zawęź okres, żeby zobaczyć pełny obraz.",
+    "currency": {
+      "heading": "Waluta księgowa",
+      "hint": "Waluta, w której prowadzone są Twoje księgi. Nie wnioskujemy jej z paragonów: to jest stwierdzenie o Twojej firmie i to Ty je składasz.",
+      "label": "Waluta",
+      "none": "Nie ustawiono",
+      "suggestion": "Profil kraju sugeruje {currency}.",
+      "save": "Zapisz walutę",
+      "saved": "Zapisano.",
+      "readonly": "Księgi są prowadzone w {currency}. Tylko ktoś z uprawnieniami do edycji raportów może to zmienić.",
+      "readonlyNone": "Waluta księgowa nie jest jeszcze ustawiona. Tylko ktoś z uprawnieniami do edycji raportów może ją ustawić.",
+      "error": {
+        "unauth": "Zaloguj się ponownie.",
+        "forbidden": "Nie masz uprawnień do edycji raportów w tej firmie.",
+        "currency_invalid": "Wybierz walutę z listy."
+      }
+    },
+    "totals": {
+      "heading": "Suma według kont",
+      "noCurrency": "Sumy pojawią się po ustawieniu waluty księgowej: kwot w różnych walutach nie można zsumować.",
+      "empty": "Brak księgowań w tym okresie.",
+      "debit": "Wn {value}",
+      "credit": "Ma {value}"
+    },
+    "account": {
+      "receivable": "Rozliczenia z kupującymi",
+      "revenue": "Przychód netto (bez podatku)",
+      "taxPayable": "Podatek do zapłaty",
+      "inventory": "Magazyn",
+      "cogs": "Koszt własny sprzedaży",
+      "payable": "Rozliczenia z dostawcami",
+      "cryptoAssets": "Aktywa kryptowalutowe",
+      "cash": "Środki pieniężne i bank",
+      "inventoryDiff": "Niedobory i nadwyżki magazynowe"
+    },
+    "docKind": {
+      "SALE": "Paragon sprzedaży",
+      "SALE_CANCEL": "Paragon anulowany",
+      "STOCK_IN": "Przyjęcie towaru",
+      "STOCK_OUT": "Rozchód towaru",
+      "STOCK_ADJUST": "Korekta stanu",
+      "STOCK_TRANSFER": "Przesunięcie magazynowe",
+      "CRYPTO_RECEIPT": "Moneta otrzymana",
+      "CRYPTO_CONVERSION": "Moneta wymieniona",
+      "CRYPTO_WITHDRAWAL": "Moneta wypłacona"
+    },
+    "reason": {
+      "revenue": "przychód",
+      "tax": "podatek",
+      "cogs": "koszt własny sprzedaży",
+      "stock_in": "przyjęcie towaru",
+      "stock_out": "rozchód",
+      "stock_adjust": "korekta",
+      "crypto_in": "moneta otrzymana",
+      "crypto_out": "moneta wyszła"
+    },
+    "posting": {
+      "line": "{debit} ← {credit}"
+    },
+    "gap": {
+      "otherCurrency": "Dokumenty w innej walucie: {count}. Nie wchodzą do sum — kurs transakcji nie był nam znany.",
+      "costUnknown": "Dokumenty, dla których cena zakupu jest nieznana w całości lub w części: {count}. Dla tych pozycji nic nie jest zdejmowane ze stanu magazynowego",
+      "fiatUnknown": "Operacje na monetach bez podanej kwoty pieniężnej: {count}. Nie mają żadnego księgowania.",
+      "transfers": "Przesunięcia między Twoimi własnymi magazynami: {count}. To są dokumenty, ale księgowania się nie zmieniają.",
+      "cashback": "Cashback nie jest księgowany: nie ma portfela ani naliczenia — to obietnica dla kupującego, a kwota widnieje w Raportach."
+    },
+    "gapDoc": {
+      "cost_unknown": "Cena zakupu nie została podana albo jest w innej walucie — magazyn nie jest zdejmowany.",
+      "fiat_unknown": "Sprzedawca nie podał kwoty pieniężnej, więc nie ma księgowania.",
+      "transfer_no_effect": "Obie strony to magazyn: księgowania się nie zmieniają.",
+      "cogs_via_sale": "Już zdjęto z magazynu jako koszt własny sprzedaży na paragonie.",
+      "cancelled": "Anulowany: odpowiadający mu ruch przeciwny niesie księgowanie.",
+      "cost_unknown_lines": "Niektóre pozycje nie mają znanej ceny zakupu — dla nich nic nie jest zdejmowane ze stanów magazynowych"
+    },
+    "docs": {
+      "heading": "Dokumenty źródłowe",
+      "hint": "Wszystko tutaj to fakty już zapisane gdzie indziej: paragon z kasy, ruch magazynowy, wpis w rejestrze krypto. Ręczne dokumenty jeszcze się tu nie pojawiają.",
+      "empty": "Brak dokumentów w tym okresie"
+    },
+    "link": {
+      "sale": "Paragon {number}",
+      "warehouses": "Magazyny",
+      "crypto": "Księga krypto"
+    },
+    "export": {
+      "heading": "Eksport dla Twojej księgowej / Twojego księgowego",
+      "hint": "Jeden wiersz na zapis, z dokumentem, produktem i hashem transakcji. CSV, UTF-8 z BOM",
+      "journal": "Pobierz dziennik zapisów",
+      "forbidden": "Możesz obejrzeć dziennik, ale pobieranie wymaga uprawnień do edycji raportów"
+    },
+    "elsewhere": {
+      "heading": "Gdzie indziej w Twoim panelu",
+      "reports": "Raporty: przychód, podatek, koszt i marża za okres",
+      "crypto": "Księga krypto: monety otrzymane, zamienione i wypłacone",
+      "tax": "Reżim podatkowy i profil kraju",
+      "warehouses": "Magazyny: stany magazynowe, partie i ceny zakupu",
+      "note": "Zamknięcie okresu i ręczne zapisy nie są tutaj: oba wymagają zapisanego wiersza, którego nie da się przeliczyć ponownie, i dodamy je razem z rolą doradcy podatkowego, która o nie poprosi"
     }
   }
 }

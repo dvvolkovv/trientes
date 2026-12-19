@@ -121,6 +121,11 @@ export const COMPANY_TILES: CompanyTileDef[] = [
   // разные работы: одну открывают, чтобы посчитать выручку, другую — чтобы сойтись по
   // монетам.
   { key: "crypto", group: "household", module: "cryptoAccounting", icon: "crypto", section: "reports", path: "crypto" },
+  // Бухгалтерия (слайс HJ, ТЗ «Админка „Бухгалтерия“»): первичные документы и журнал
+  // проводок. Тот же раздел прав `reports`, что у отчётности и криптоучёта — книга
+  // проводок это их же работа. Плитка отдельная, потому что отвечает на другой вопрос:
+  // отчётность говорит «сколько продали», журнал — «как это легло в учёт».
+  { key: "accounting", group: "household", module: "accounting", icon: "calculator", section: "reports", path: "accounting" },
   { key: "warehouses", group: "household", module: "goods", icon: "warehouse", section: "warehouses", path: "warehouses" },
   // Расписание занятий (слайс DI, ТЗ WPP 7). Группа «хозяйство» и место рядом со
   // складом не случайны: для занятия расписание и есть наличие — то же, чем склад

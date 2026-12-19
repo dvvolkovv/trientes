@@ -2275,7 +2275,8 @@
       "policies": "Politike putovnica",
       "attestations": "Stručne potvrde",
       "specialists": "Specijalisti i ponude",
-      "terms": "Uvjeti prodaje"
+      "terms": "Uvjeti prodaje",
+      "accounting": "Računovodstvo"
     },
     "tileUnit": {
       "points": "{count} na karti",
@@ -2305,7 +2306,8 @@
       "policies": "{count} predložaka",
       "attestations": "zahtjevi: {count}",
       "specialists": "Poslano ponuda: {count}",
-      "terms": "verzija {count}"
+      "terms": "verzija {count}",
+      "accounting": "dokumentacija za 30 dana"
     },
     "tileEmpty": "još ništa",
     "tileBadge": {
@@ -2675,7 +2677,7 @@
         "country": "država",
         "city": "grad",
         "description": "opis",
-        "logo": "logo",
+        "logo": "logotip",
         "point": "lokacija na karti",
         "item": "prva pozicija s cijenom",
         "stock": "zaliha na polici",
@@ -8314,7 +8316,9 @@
       "CLASS_GROUP_REMINDED": "Podsjetili ste razred",
       "CLASS_CONTACTS_REQUESTED": "Zatražili ste kontakt od učenika",
       "SALE_TERMS_SAVED": "Uvjeti prodaje uređeni",
-      "SALE_TERMS_PUBLISHED": "Uvjeti prodaje objavljeni"
+      "SALE_TERMS_PUBLISHED": "Uvjeti prodaje objavljeni",
+      "ACCOUNTING_CURRENCY_SET": "Valuta knjigovodstva postavljena",
+      "ACCOUNTING_EXPORTED": "Dnevnik knjiženja izvezen"
     }
   },
   "cabinetTasks": {
@@ -12992,6 +12996,119 @@
       "classCancel": "Otkazivanje tečaja",
       "delivery": "Dostava",
       "cryptoRefund": "Plaćeno kriptom"
+    }
+  },
+  "cabinetAccounting": {
+    "title": "Računovodstvo",
+    "subtitle": "Primarni dokumenti i dnevnik knjiženja za razdoblje. Knjiženja se izvode iz već zabilježenih činjenica — računa blagajne, kretanja zaliha i kripto glavne knjige — tako da nijedan broj nema drugog autora",
+    "range": {
+      "today": "Danas",
+      "week": "7 dana",
+      "month": "30 dana",
+      "custom": "Prilagođeno"
+    },
+    "fromLabel": "Od",
+    "toLabel": "Do",
+    "apply": "Primijeni",
+    "timezoneNote": "Dani se računaju u {tz}",
+    "timezoneMixed": "Vaše lokacije su u različitim vremenskim zonama, stoga je dnevnik prebačen na UTC",
+    "truncated": "Razdoblje sadrži više dokumenata nego što prikazujemo odjednom — suzite razdoblje za potpuni pregled",
+    "currency": {
+      "heading": "Valuta knjigovodstva",
+      "hint": "Valuta u kojoj se vode vaše poslovne knjige. Ne pogađamo je prema vašim računima: to je izjava o vašem poduzeću i vi je donosite",
+      "label": "Valuta",
+      "none": "Nije postavljeno",
+      "suggestion": "Profil države predlaže {currency}",
+      "save": "Spremiti valutu",
+      "saved": "Spremljeno",
+      "readonly": "Knjige se vode u {currency}. Samo osoba s pravom uređivanja izvještaja može to promijeniti",
+      "readonlyNone": "Valuta knjigovodstva još nije postavljena. Samo osoba s pravom uređivanja izvještaja može je postaviti",
+      "error": {
+        "unauth": "Prijavite se ponovo",
+        "forbidden": "Nemate pravo uređivanja izvještaja u ovom poduzeću",
+        "currency_invalid": "Odaberite valutu s popisa"
+      }
+    },
+    "totals": {
+      "heading": "Ukupno po kontu",
+      "noCurrency": "Ukupni iznosi će se prikazati nakon što postavite valutu knjigovodstva: iznosi u različitim valutama ne mogu se zbrajati",
+      "empty": "Nema knjiženja u ovom razdoblju",
+      "debit": "duguje {value}",
+      "credit": "potražuje {value}"
+    },
+    "account": {
+      "receivable": "Obračuni s kupcima",
+      "revenue": "Prihod bez poreza",
+      "taxPayable": "Obveza za porez",
+      "inventory": "Zalihe",
+      "cogs": "Trošak prodane robe",
+      "payable": "Obračuni s dobavljačima",
+      "cryptoAssets": "Kripto imovina",
+      "cash": "Novac i bankovni računi",
+      "inventoryDiff": "Manjkovi i viškovi zaliha"
+    },
+    "docKind": {
+      "SALE": "Račun za prodaju",
+      "SALE_CANCEL": "Stornirani račun",
+      "STOCK_IN": "Primka robe",
+      "STOCK_OUT": "Otpis robe",
+      "STOCK_ADJUST": "Ispravak zaliha",
+      "STOCK_TRANSFER": "Prijenos zaliha",
+      "CRYPTO_RECEIPT": "Primljena kovanica",
+      "CRYPTO_CONVERSION": "Konvertirana kovanica",
+      "CRYPTO_WITHDRAWAL": "Povučena kovanica"
+    },
+    "reason": {
+      "revenue": "prihod",
+      "tax": "porez",
+      "cogs": "trošak prodane robe",
+      "stock_in": "zaprimanje robe",
+      "stock_out": "otpis",
+      "stock_adjust": "popravak",
+      "crypto_in": "kovanica primljena",
+      "crypto_out": "kovanica izdana"
+    },
+    "posting": {
+      "line": "{debit} ← {credit}"
+    },
+    "gap": {
+      "otherCurrency": "Dokumenti u drugoj valuti: {count}. Ne ulaze u zbrojeve — tečaj transakcije nam nikad nije bio poznat.",
+      "costUnknown": "Dokumenti kod kojih je закупочная цена, себестоимость единицы nepoznata, u cijelosti ili djelomično: {count}. Za njih se ništa ne otpisuje iz zaliha",
+      "fiatUnknown": "Operacije s kovanicama bez navedenog novčanog iznosa: {count}. Za njih uopće nema knjiženja.",
+      "transfers": "Prijenosi između vlastitih skladišta: {count}. To jesu dokumenti, ali se stanje u knjigovodstvu ne mijenja.",
+      "cashback": "Cashback se ne knjiži: nema novčanika ni obračuna — to je obećanje kupcu, a iznos se prikazuje u Izvještajima."
+    },
+    "gapDoc": {
+      "cost_unknown": "Nabavna cijena nije navedena ili je navedena u drugoj valuti — zalihe se ne otpisuju.",
+      "fiat_unknown": "Prodavatelj nije naveo novčani iznos, pa nema knjiženja.",
+      "transfer_no_effect": "Obje strane su zalihe: knjigovodstvo se ne mijenja.",
+      "cogs_via_sale": "Već otpisano kroz trošak prodane robe na računu.",
+      "cancelled": "Stornirano: odgovarajuće protukretanje nosi knjiženje.",
+      "cost_unknown_lines": "Neki redci nemaju poznatu закупочная цена, себестоимость единицы — za njih se ništa ne otpisuje iz zaliha"
+    },
+    "docs": {
+      "heading": "Izvorni dokumenti",
+      "hint": "Sve ovdje je već zabilježena činjenica negdje drugdje: račun s blagajne, kretanje zaliha, stavka u crypto-ledgeru. Ručni dokumenti ovdje još nisu.",
+      "empty": "Nema dokumenata u ovom razdoblju."
+    },
+    "link": {
+      "sale": "Račun {number}",
+      "warehouses": "Skladišta",
+      "crypto": "Kripto glavna knjiga"
+    },
+    "export": {
+      "heading": "Izvoz za vašeg računovođu",
+      "hint": "Jedan redak po knjiženju, s dokumentom, proizvodom i transakcijskim hashom. CSV, UTF-8 s BOM-om.",
+      "journal": "Preuzeti dnevnik knjiženja",
+      "forbidden": "Možete pregledavati dnevnik, ali za preuzimanje je potreban pristup za uređivanje izvještaja."
+    },
+    "elsewhere": {
+      "heading": "Drugdje u vašem profilu",
+      "reports": "Izvještaji: prihod, porez, trošak i marža za razdoblje",
+      "crypto": "Crypto ledger: primljene, konvertirane i povučene kovanice",
+      "tax": "Porezni režim i profil države",
+      "warehouses": "Skladišta: zalihe, partije i nabavne cijene",
+      "note": "Zatvaranje razdoblja i ručna knjiženja nisu ovdje: oboje trebaju spremljenu stavku koju se ne može ponovo izračunati, i dodajemo ih zajedno s ulogom poreznog savjetnika koja ih traži."
     }
   }
 }

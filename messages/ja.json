@@ -2275,7 +2275,8 @@
       "policies": "パスポートポリシー",
       "attestations": "エキスパート確認",
       "specialists": "専門家とオファー",
-      "terms": "販売条件"
+      "terms": "販売条件",
+      "accounting": "会計"
     },
     "tileUnit": {
       "points": "{count}件（地図上）",
@@ -2305,7 +2306,8 @@
       "policies": "{count}件のテンプレート",
       "attestations": "リクエスト: {count}",
       "specialists": "送信済みオファー数: {count}",
-      "terms": "バージョン{count}"
+      "terms": "バージョン{count}",
+      "accounting": "過去30日間の書類"
     },
     "tileEmpty": "まだありません",
     "tileBadge": {
@@ -8314,7 +8316,9 @@
       "CLASS_GROUP_REMINDED": "クラスにリマインドを送信",
       "CLASS_CONTACTS_REQUESTED": "生徒に連絡先を依頼",
       "SALE_TERMS_SAVED": "販売条件を編集しました",
-      "SALE_TERMS_PUBLISHED": "販売条件を公開しました"
+      "SALE_TERMS_PUBLISHED": "販売条件を公開しました",
+      "ACCOUNTING_CURRENCY_SET": "会計通貨を設定",
+      "ACCOUNTING_EXPORTED": "仕訳帳をエクスポート"
     }
   },
   "cabinetTasks": {
@@ -12992,6 +12996,119 @@
       "classCancel": "クラスのキャンセル",
       "delivery": "配送",
       "cryptoRefund": "暗号資産での支払い"
+    }
+  },
+  "cabinetAccounting": {
+    "title": "会計",
+    "subtitle": "対象期間の証憑および仕訳帳。仕訳は、すでに記録された事実 — レシート、在庫移動、暗号資産台帳 — に基づいて自動作成されるため、どの数値にも二人目の作成者はいません",
+    "range": {
+      "today": "今日",
+      "week": "7日間",
+      "month": "30日間",
+      "custom": "カスタム"
+    },
+    "fromLabel": "開始日",
+    "toLabel": "終了日",
+    "apply": "適用",
+    "timezoneNote": "日数は {tz} で計算されます",
+    "timezoneMixed": "拠点が複数のタイムゾーンにあるため、仕訳帳はUTCに切り替わりました",
+    "truncated": "この期間には一度に表示できる数より多くの書類があります。すべてを見るには期間を短くしてください",
+    "currency": {
+      "heading": "会計通貨",
+      "hint": "帳簿をつける通貨です。レシートから自動推測はしません。これは自社に関する声明であり、あなたが決めるものです",
+      "label": "通貨",
+      "none": "未設定",
+      "suggestion": "国のプロフィールでは {currency} が提案されています",
+      "save": "通貨を保存",
+      "saved": "保存しました",
+      "readonly": "帳簿は {currency} で管理されています。レポートの編集権限を持つユーザーのみが変更できます",
+      "readonlyNone": "会計通貨はまだ設定されていません。レポートの編集権限を持つユーザーのみが設定できます",
+      "error": {
+        "unauth": "もう一度サインインしてください",
+        "forbidden": "この会社のレポートを編集する権限がありません",
+        "currency_invalid": "一覧から通貨を選択してください"
+      }
+    },
+    "totals": {
+      "heading": "勘定科目別合計",
+      "noCurrency": "会計通貨を設定すると合計が表示されます。異なる通貨の金額は合算できません",
+      "empty": "この期間の仕訳はありません",
+      "debit": "借方 {value}",
+      "credit": "貸方 {value}"
+    },
+    "account": {
+      "receivable": "得意先勘定",
+      "revenue": "税抜収益",
+      "taxPayable": "未払税金",
+      "inventory": "棚卸資産",
+      "cogs": "売上原価",
+      "payable": "仕入先勘定",
+      "cryptoAssets": "暗号資産",
+      "cash": "現金および預金",
+      "inventoryDiff": "棚差損益"
+    },
+    "docKind": {
+      "SALE": "売上レシート",
+      "SALE_CANCEL": "取消済みレシート",
+      "STOCK_IN": "入庫",
+      "STOCK_OUT": "出庫処分",
+      "STOCK_ADJUST": "在庫調整",
+      "STOCK_TRANSFER": "在庫移動",
+      "CRYPTO_RECEIPT": "コイン受け取り",
+      "CRYPTO_CONVERSION": "コイン両替",
+      "CRYPTO_WITHDRAWAL": "コイン出金"
+    },
+    "reason": {
+      "revenue": "売上",
+      "tax": "税金",
+      "cogs": "売上原価",
+      "stock_in": "入庫",
+      "stock_out": "在庫除却",
+      "stock_adjust": "在庫修正",
+      "crypto_in": "コイン受け取り",
+      "crypto_out": "コイン払出し"
+    },
+    "posting": {
+      "line": "{debit} ← {credit}"
+    },
+    "gap": {
+      "otherCurrency": "別通貨の伝票: {count} 件。合計には含まれません — その取引レートはこちらでは把握できませんでした。",
+      "costUnknown": "仕入価格が全部または一部不明な書類: {count} 件。その在庫については、いっさい棚卸しの償却が行われていません。",
+      "fiatUnknown": "金額が記載されていないコイン取引: {count} 件。これらには仕訳自体がありません。",
+      "transfers": "自社倉庫間の振替: {count} 件。伝票ではありますが、会計は変化しません。",
+      "cashback": "キャッシュバックは仕訳されません: ウォレットも計上もなく — 購入者への約束であり、その金額はレポート内にとどまります。"
+    },
+    "gapDoc": {
+      "cost_unknown": "仕入原価が未記入、または別通貨で記入されているため — 在庫は払出しされません。",
+      "fiat_unknown": "販売者が金額を記載していないため、仕訳がありません。",
+      "transfer_no_effect": "両方とも在庫勘定のため、会計は変化しません。",
+      "cogs_via_sale": "すでにレシート上の売上原価として払出し済みです。",
+      "cancelled": "キャンセル済み: 符合する反対仕訳側に仕訳が乗っています。",
+      "cost_unknown_lines": "一部の行では仕入価格が不明のため、それらについては在庫の償却が行われていません。"
+    },
+    "docs": {
+      "heading": "元帳票",
+      "hint": "ここにあるものはすべて、すでに他所で記録された事実です: レシート、在庫移動、暗号資産台帳の行など。手入力の伝票はまだここには入りません。",
+      "empty": "この期間には伝票がありません。"
+    },
+    "link": {
+      "sale": "レシート {number}",
+      "warehouses": "倉庫",
+      "crypto": "暗号資産台帳"
+    },
+    "export": {
+      "heading": "会計担当者向けエクスポート",
+      "hint": "1 仕訳につき 1 行で、伝票、商品、トランザクションハッシュを含みます。CSV、UTF-8 (BOM 付き)。",
+      "journal": "仕訳帳をダウンロード",
+      "forbidden": "仕訳帳は閲覧できますが、ダウンロードにはレポートの編集権限が必要です。"
+    },
+    "elsewhere": {
+      "heading": "他の画面",
+      "reports": "レポート: 期間の売上、税金、原価とマージン",
+      "crypto": "暗号資産台帳: コインの受け取り、両替、出金",
+      "tax": "課税方式と国別プロファイル",
+      "warehouses": "倉庫: 在庫、ロット、仕入原価",
+      "note": "決算処理と手動仕訳はここにはありません: どちらも再計算できない保存済み明細行が必要であり、必要とされる税務アドバイザー権限とあわせて追加されます。"
     }
   }
 }

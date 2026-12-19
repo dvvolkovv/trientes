@@ -283,17 +283,37 @@ export type MovementRow = {
   note: string | null;
   authorName: string | null;
   createdAt: Date;
+  /**
+   * Себестоимость партии, которую движение привезло или увезло (слайс HI), и то, откуда
+   * движение взялось: чек кассы или заказ поставщику. Нужно журналу проводок (слайс HJ);
+   * второй выборки движений не заводим — правило участка у неё одно (болезнь AU).
+   */
+  unitCost: number | null;
+  costCurrency: string | null;
+  lotCode: string | null;
+  saleId: string | null;
+  saleNumber: number | null;
+  supplierName: string | null;
 };
 
 export async function readMovements(
   companyId: string,
-  opts: { warehouseId?: string; status?: "IN_TRANSIT"; take?: number; scope?: readonly string[] } = {},
+  opts: {
+    warehouseId?: string;
+    status?: "IN_TRANSIT";
+    take?: number;
+    scope?: readonly string[];
+    /** Период: нужен журналу проводок; экран склада берёт последние движения без него. */
+    from?: Date;
+    to?: Date;
+  } = {},
 ): Promise<MovementRow[]> {
   const scoped = opts.scope && opts.scope.length > 0 ? [...opts.scope] : null;
   const rows = await prisma.stockMovement.findMany({
     where: {
       companyId,
       ...(opts.status ? { status: opts.status } : {}),
+      ...(opts.from && opts.to ? { createdAt: { gte: opts.from, lt: opts.to } } : {}),
       ...(opts.warehouseId
         ? { OR: [{ fromWarehouseId: opts.warehouseId }, { toWarehouseId: opts.warehouseId }] }
         : {}),
@@ -325,6 +345,10 @@ export async function readMovements(
       fromWarehouse: { select: { name: true } },
       toWarehouse: { select: { name: true } },
       createdBy: { select: { username: true, name: true } },
+      lot: { select: { code: true, unitCost: true, costCurrency: true } },
+      saleId: true,
+      sale: { select: { number: true } },
+      supplyLine: { select: { order: { select: { supplier: { select: { name: true } } } } } },
     },
   });
   return rows.map((m) => ({
@@ -344,6 +368,12 @@ export async function readMovements(
     note: m.note,
     authorName: m.createdBy?.name ?? m.createdBy?.username ?? null,
     createdAt: m.createdAt,
+    unitCost: m.lot?.unitCost === null || m.lot?.unitCost === undefined ? null : Number(m.lot.unitCost),
+    costCurrency: m.lot?.costCurrency ?? null,
+    lotCode: m.lot?.code ?? null,
+    saleId: m.saleId,
+    saleNumber: m.sale?.number ?? null,
+    supplierName: m.supplyLine?.order.supplier.name ?? null,
   }));
 }
 

@@ -2275,7 +2275,8 @@
       "policies": "Pasaport politikaları",
       "attestations": "Uzman onayları",
       "specialists": "Uzmanlar ve teklifleri",
-      "terms": "Satış şartları"
+      "terms": "Satış şartları",
+      "accounting": "Muhasebe"
     },
     "tileUnit": {
       "points": "{count} haritada",
@@ -2305,7 +2306,8 @@
       "policies": "{count} şablon",
       "attestations": "istekler: {count}",
       "specialists": "Gönderilen teklifler: {count}",
-      "terms": "sürüm {count}"
+      "terms": "sürüm {count}",
+      "accounting": "30 gündeki belgeler"
     },
     "tileEmpty": "henüz bir şey yok",
     "tileBadge": {
@@ -8314,7 +8316,9 @@
       "CLASS_GROUP_REMINDED": "Sınıfa hatırlatma gönderdi",
       "CLASS_CONTACTS_REQUESTED": "Bir öğrenciden iletişim bilgilerini istedi",
       "SALE_TERMS_SAVED": "Satış koşulları düzenlendi",
-      "SALE_TERMS_PUBLISHED": "Satış koşulları yayınlandı"
+      "SALE_TERMS_PUBLISHED": "Satış koşulları yayınlandı",
+      "ACCOUNTING_CURRENCY_SET": "Muhasebe para birimi ayarlandı",
+      "ACCOUNTING_EXPORTED": "Muhasebe günlüğü dışa aktarıldı"
     }
   },
   "cabinetTasks": {
@@ -12992,6 +12996,119 @@
       "classCancel": "Bir sınıfı iptal etme",
       "delivery": "Teslimat",
       "cryptoRefund": "Kripto ile ödenen"
+    }
+  },
+  "cabinetAccounting": {
+    "title": "Muhasebe",
+    "subtitle": "Döneme ait kaynak belgeler ve kayıt günlüğü. Kayıtlar, zaten kaydedilmiş olgulardan — fişler, stok hareketleri ve kripto defteri — türetilir; böylece hiçbir sayının ikinci bir yazarı olmaz",
+    "range": {
+      "today": "Bugün",
+      "week": "7 gün",
+      "month": "30 gün",
+      "custom": "Özel"
+    },
+    "fromLabel": "Başlangıç",
+    "toLabel": "Bitiş",
+    "apply": "Uygula",
+    "timezoneNote": "Günler {tz} içinde sayılır",
+    "timezoneMixed": "Yerleriniz farklı saat dilimlerinde, bu yüzden yevmiye UTC'ye geçti.",
+    "truncated": "Bu dönem, aynı anda gösterdiğimizden daha fazla belge içeriyor — tam tablo için dönemi daraltın.",
+    "currency": {
+      "heading": "Muhasebe para birimi",
+      "hint": "Defterlerinizin tutulduğu para birimi. Bunu fişlerinizden tahmin etmiyoruz: bu, şirketinizle ilgili bir beyan, ve onu siz yaparsınız.",
+      "label": "Para birimi",
+      "none": "Ayarlanmadı",
+      "suggestion": "Ülke profili {currency} öneriyor.",
+      "save": "Para birimini kaydet",
+      "saved": "Kaydedildi.",
+      "readonly": "Defterler {currency} cinsinden tutuluyor. Bunu yalnızca raporları düzenleme erişimi olan biri değiştirebilir.",
+      "readonlyNone": "Muhasebe para birimi henüz ayarlanmadı. Bunu yalnızca raporları düzenleme erişimi olan biri ayarlayabilir.",
+      "error": {
+        "unauth": "Lütfen tekrar oturum açın.",
+        "forbidden": "Bu şirkette raporları düzenleme erişiminiz yok.",
+        "currency_invalid": "Listeden bir para birimi seçin."
+      }
+    },
+    "totals": {
+      "heading": "Hesaba göre toplamlar",
+      "noCurrency": "Toplamlar, muhasebe para birimi ayarlandıktan sonra görünür: farklı para birimlerindeki tutarlar toplanamaz.",
+      "empty": "Bu dönemde yevmiye kaydı yok.",
+      "debit": "borç {value}",
+      "credit": "alacak {value}"
+    },
+    "account": {
+      "receivable": "Alıcılarla mutabakatlar",
+      "revenue": "Gelir, vergiler hariç",
+      "taxPayable": "Ödenecek vergi",
+      "inventory": "Stok",
+      "cogs": "Satılan malın maliyeti",
+      "payable": "Tedarikçilerle mutabakatlar",
+      "cryptoAssets": "Kripto varlıklar",
+      "cash": "Nakit ve banka",
+      "inventoryDiff": "Stok noksanı ve fazlası"
+    },
+    "docKind": {
+      "SALE": "Satış fişi",
+      "SALE_CANCEL": "İptal edilmiş fiş",
+      "STOCK_IN": "Mal girişi",
+      "STOCK_OUT": "Mal çıkışı",
+      "STOCK_ADJUST": "Stok düzeltmesi",
+      "STOCK_TRANSFER": "Stok transferi",
+      "CRYPTO_RECEIPT": "Coin alındı",
+      "CRYPTO_CONVERSION": "Coin dönüştürüldü",
+      "CRYPTO_WITHDRAWAL": "Coin çekildi"
+    },
+    "reason": {
+      "revenue": "gelir",
+      "tax": "vergi",
+      "cogs": "satılan malın maliyeti",
+      "stock_in": "mal girişi",
+      "stock_out": "stoktan düşüldü",
+      "stock_adjust": "düzeltme",
+      "crypto_in": "coin girişi",
+      "crypto_out": "coin çıkışı"
+    },
+    "posting": {
+      "line": "{debit} ← {credit}"
+    },
+    "gap": {
+      "otherCurrency": "Başka para birimindeki belgeler: {count}. Toplamlara girmezler — işlem kuru bizim için hiç görünür olmadı.",
+      "costUnknown": "Satın alma fiyatının tamamen veya kısmen bilinmediği belgeler: {count}. Bunlar için envanterden herhangi bir düşüm yapılmaz",
+      "fiatUnknown": "Para tutarı belirtilmemiş coin işlemleri: {count}. Bunların hiç kaydı yok.",
+      "transfers": "Kendi depolarınız arasındaki transferler: {count}. Bunlar belgedir, ancak muhasebe değişmez.",
+      "cashback": "Cashback muhasebeleştirilmez: cüzdan ve tahakkuk yoktur — bu alıcıya verilmiş bir taahhüttür ve tutar Raporlar’da durur."
+    },
+    "gapDoc": {
+      "cost_unknown": "Alış fiyatı belirtilmemiş ya da başka para birimiyle belirtilmiş — envanterden düşülmez.",
+      "fiat_unknown": "Satıcı para tutarını belirtmedi, bu yüzden kayıt yok.",
+      "transfer_no_effect": "Her iki taraf da envanterdir: muhasebe değişmez.",
+      "cogs_via_sale": "Zaten fişte satılan malın maliyetiyle düşüldü.",
+      "cancelled": "İptal edildi: karşı yönlü hareket kaydı taşır.",
+      "cost_unknown_lines": "Bazı satırların bilinen bir satın alma fiyatı yoktur — bunlar için envanterden herhangi bir düşüm yapılmaz"
+    },
+    "docs": {
+      "heading": "Kaynak belgeler",
+      "hint": "Buradaki her şey zaten başka yerde kayda geçmiş bir gerçektir: yazar kasa fişi, stok hareketi, bir kripto defter satırı. Manuel belgeler henüz burada değil.",
+      "empty": "Bu dönemde belge yok."
+    },
+    "link": {
+      "sale": "Fiş {number}",
+      "warehouses": "Depolar",
+      "crypto": "Kripto defteri"
+    },
+    "export": {
+      "heading": "Muhasebeciniz için dışa aktarım",
+      "hint": "Kayıt başına bir satır; belge, ürün ve işlem hash’i ile birlikte. CSV, BOM’lu UTF-8.",
+      "journal": "Kayıt günlüğünü indir",
+      "forbidden": "Günlüğe bakabilirsiniz, ancak indirmek için raporları düzenleme erişimi gerekir."
+    },
+    "elsewhere": {
+      "heading": "Kabininizin başka yerlerinde",
+      "reports": "Raporlar: dönem için gelir, vergi, maliyet ve marj",
+      "crypto": "Kripto defteri: alınan, dönüştürülen ve çekilen coin’ler",
+      "tax": "Vergi rejimi ve ülke profili",
+      "warehouses": "Depolar: stok, lotlar ve alış fiyatları",
+      "note": "Dönem kapatma ve manuel kayıtlar burada değil: her ikisi de yeniden hesaplanamayacak saklı bir satır gerektirir ve bunları, bunları talep eden vergi danışmanı rolüyle birlikte ekliyoruz."
     }
   }
 }

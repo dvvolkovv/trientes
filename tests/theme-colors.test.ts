@@ -81,7 +81,9 @@ const declared = new Set(
 );
 
 describe("цвета темы", () => {
-  it("каждое семантическое имя, которым что-то покрашено, заведено в @theme", () => {
+  // Свой срок: тест обходит весь `src`, и под полной нагрузкой пяти секунд vitest ему не
+  // хватает — та же цена, что у `json-ld` (CW) и `admin-groups` (GY).
+  it("каждое семантическое имя, которым что-то покрашено, заведено в @theme", { timeout: 60_000 }, () => {
     const used = new Map<string, string>();
     const names = [...SEMANTIC].sort((a, b) => b.length - a.length);
     for (const file of walk("src")) {
