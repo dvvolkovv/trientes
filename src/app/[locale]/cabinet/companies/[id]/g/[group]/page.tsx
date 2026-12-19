@@ -159,6 +159,24 @@ async function countTiles(
       })(),
     );
   }
+  if (want.has("staff")) {
+    jobs.push(
+      (async () => {
+        // Число — договоры в силе, значок — ждущие подписи и заявления: по ним человеку
+        // надо действовать (правило BV о значке у того, кто может открыть дверь).
+        const [active, waiting] = await Promise.all([
+          prisma.employmentContract.count({ where: { companyId, state: "ACTIVE" } }),
+          prisma.employmentContract.count({
+            where: {
+              companyId,
+              OR: [{ state: "SENT" }, { terminations: { some: { state: "SUBMITTED" } } }],
+            },
+          }),
+        ]);
+        out.staff = { value: active, badge: waiting > 0 ? String(waiting) : null };
+      })(),
+    );
+  }
   if (want.has("pricing")) {
     jobs.push(
       (async () => {

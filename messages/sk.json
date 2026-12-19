@@ -2276,7 +2276,8 @@
       "attestations": "Odborné potvrdenia",
       "specialists": "Špecialisti a ponuky",
       "terms": "Obchodné podmienky",
-      "accounting": "Účtovníctvo"
+      "accounting": "Účtovníctvo",
+      "staff": "Zamestnanci a zmluvy"
     },
     "tileUnit": {
       "points": "{count} na mape",
@@ -2307,7 +2308,8 @@
       "attestations": "žiadosti: {count}",
       "specialists": "Odoslané ponuky: {count}",
       "terms": "verzia {count}",
-      "accounting": "dokumentov za 30 dní"
+      "accounting": "dokumentov za 30 dní",
+      "staff": "platných zmlúv"
     },
     "tileEmpty": "zatiaľ nič",
     "tileBadge": {
@@ -2852,8 +2854,13 @@
       "leaveErrors": {
         "unauth": "Prihláste sa znova.",
         "not_member": "Nie ste v tomto tíme.",
-        "last_owner": "Ste jediný vlastník — najprv odovzdajte spoločnosť."
-      }
+        "last_owner": "Ste jediný vlastník — najprv odovzdajte spoločnosť.",
+        "contract_live": "Pracujete tu na základe zmluvy — namiesto odchodu podajte výpoveď."
+      },
+      "leaveBlockedByContract": "Tu pracujete na základe zmluvy: odchod vyžaduje výpoveď s výpovednou lehotou",
+      "myContract": "Moja zmluva",
+      "contractState": "Zmluva č. {number} · {state}",
+      "openContract": "Otvoriť zmluvu"
     },
     "exchanges": {
       "title": "Moje burzy",
@@ -5130,6 +5137,48 @@
         "text": "🤝 Pozvánka do tímu „{company}“: odmietnutá používateľom {who}"
       },
       "someone": "Niekto"
+    },
+    "employment": {
+      "sent": {
+        "subject": "Pracovná zmluva od {company}",
+        "text": "📄 {company} vám posiela zmluvu na pozíciu {position}. Prečítajte si ju a podpíšte ju vo svojom profile."
+      },
+      "signed": {
+        "subject": "Zmluva podpísaná: {position}",
+        "text": "✍️ Zmluva na pozíciu {position} je podpísaná a osoba sa pripojila k tímu."
+      },
+      "declined": {
+        "subject": "Zmluva odmietnutá: {position}",
+        "text": "Osoba odmietla zmluvu na pozíciu {position}."
+      },
+      "withdrawn": {
+        "subject": "Zmluva stiahnutá: {position}",
+        "text": "Spoločnosť stiahla nepodpísanú zmluvu na pozíciu {position}."
+      },
+      "resignation": {
+        "subject": "Výpoveď: {position}",
+        "text": "📝 Prišla výpoveď z pozície {position}. Požadovaný posledný pracovný deň: {lastDay}."
+      },
+      "notice": {
+        "subject": "Oznámenie o ukončení spolupráce od {company}",
+        "text": "{company} vám poslali oznámenie o ukončení spolupráce. Posledný pracovný deň: {lastDay}."
+      },
+      "accepted": {
+        "subject": "Výpoveď prijatá: {position}",
+        "text": "Vaša výpoveď bola prijatá. Posledný pracovný deň: {lastDay}."
+      },
+      "acknowledged": {
+        "subject": "Oznámenie potvrdené: {position}",
+        "text": "Osoba potvrdila prijatie výpovede. Posledný pracovný deň: {lastDay}."
+      },
+      "ended": {
+        "subject": "Posledný pracovný deň uplynul: {position}",
+        "text": "Vaša zmluva na pozíciu {position} sa skončila a prístup do profilu je uzavretý. Váš profil, hodnotenie a pracovná história zostávajú s vami."
+      },
+      "endedCompany": {
+        "subject": "Zmluva ukončená: {position}",
+        "text": "Posledný pracovný deň uplynul; prístup do profilu pre pozíciu {position} je uzavretý."
+      }
     }
   },
   "captcha": {
@@ -8307,6 +8356,16 @@
       "ATTESTATION_ISSUED": "Potvrdenie podpísané",
       "ATTESTATION_DECLINED": "Potvrdenie zamietnuté",
       "ATTESTATION_REVOKED": "Potvrdenie stiahnuté",
+      "CONTRACT_SENT": "Pracovná zmluva odoslaná",
+      "CONTRACT_SIGNED": "Zmluva podpísaná osobou",
+      "CONTRACT_COMPANY_SIGNED": "Zmluva podpísaná za spoločnosť",
+      "CONTRACT_DECLINED": "Zmluva odmietnutá osobou",
+      "CONTRACT_WITHDRAWN": "Zmluva stiahnutá",
+      "CONTRACT_ENDED": "Zmluva ukončená",
+      "TERMINATION_SUBMITTED": "Výpoveď podaná",
+      "TERMINATION_NOTICE_SENT": "Odoslané oznámenie o ukončení",
+      "TERMINATION_ACCEPTED": "Ukončenie akceptované",
+      "TERMINATION_WITHDRAWN": "Ukončenie stiahnuté",
       "PRODUCT_IMAGE_GENERATED": "Obrázok produktu vytvorený pomocou AI",
       "PRODUCT_IMAGE_SAVED": "AI obrázok uložený do pasu",
       "COMPANY_ACTIVITIES_SET": "Obchodné aktivity nastavené",
@@ -13110,5 +13169,148 @@
       "warehouses": "Sklady: zásoby, šarže a nákupné ceny",
       "note": "Uzávierka obdobia a manuálne zápisy nie sú tu: oboje potrebujú uložený riadok, ktorý sa nedá znovu prepočítať, a pridávame ich spolu s rolou daňového poradcu, ktorý si ich vyžiada."
     }
+  },
+  "employment": {
+    "title": "Zamestnanci a zmluvy",
+    "subtitle": "Prijímanie na základe zmluvy: podmienky, dva podpisy, výpoveď s výpovednou lehotou. Dochádzka a výplatné pásky prídu neskôr.",
+    "backToCompany": "Spoločnosť",
+    "empty": "Zatiaľ žiadne zmluvy. Vytvorte zmluvu pre osobu, ktorá už má účet Trientes.",
+    "newContract": "Nová zmluva",
+    "personLabel": "Používateľské meno alebo e‑mail osoby",
+    "personHint": "Osoba už musí mať účet Trientes — ak nie, najprv ju pozvite.",
+    "kindLabel": "Typ zmluvy",
+    "kind": {
+      "EMPLOYMENT": "Pracovný pomer",
+      "SERVICES": "Služby (samostatne zárobkovo činná osoba)"
+    },
+    "positionLabel": "Pozícia",
+    "roleLabel": "Rola v profile po podpise",
+    "roleHint": "Rolu vlastníka nie je možné udeliť zmluvou: umožnilo by to, aby zmluva odovzdávala právo udeľovať práva.",
+    "teamRoleLabel": "Tímová rola (voliteľné)",
+    "teamRoleNone": "Pôvodné práva (editor vidí každú sekciu)",
+    "rateLabel": "Sadzba",
+    "rateHint": "Povinné pri pracovnej zmluve. Pri zmluve o službách je cena uvedená v odhade objednávky.",
+    "currencyLabel": "Mena",
+    "rateUnitLabel": "Za",
+    "rateUnit": {
+      "HOUR": "hodinu",
+      "DAY": "deň",
+      "MONTH": "mesiac"
+    },
+    "hoursLabel": "Hodiny týždenne",
+    "scheduleLabel": "Rozvrh slovami",
+    "schedulePlaceholder": "Po–Pi, 9:00–17:00",
+    "startLabel": "Dátum začiatku",
+    "probationLabel": "Skúšobná doba do (voliteľné)",
+    "noticeLabel": "Výpovedná lehota, dni",
+    "noticeHint": "Právne minimum krajiny spoločnosti, ak ho poznáme, nemožno skrátiť.",
+    "noticeMinimum": "Minimum krajiny: {days} dní",
+    "noticeNoMinimum": "Nemáme údaje o výpovednej lehote pre túto krajinu — opýtajte sa právnika.",
+    "termsLabel": "Podmienky ukončenia a iné znenie",
+    "termsHint": "Text píše spoločnosť: Trientes nevypracúva pracovné zmluvy. Právne je záväzné znenie v pôvodnom jazyku.",
+    "save": "Uložiť návrh",
+    "send": "Odoslať osobe",
+    "sign": "Podpísať za spoločnosť",
+    "withdraw": "Stiahnuť",
+    "withdrawAgain": "Stiahnuť — stlačte znovu",
+    "signPerson": "Podpísať zmluvu",
+    "declinePerson": "Odmietnuť",
+    "declineAgain": "Odmietnuť — stlačte znovu",
+    "open": "Otvoriť zmluvu",
+    "state": {
+      "DRAFT": "Návrh",
+      "SENT": "Čaká sa na podpis osoby",
+      "ACTIVE": "Platná",
+      "DECLINED": "Odmietnuté osobou",
+      "WITHDRAWN": "Stiahnuté",
+      "ENDED": "Ukončené"
+    },
+    "number": "Zmluva č. {number}",
+    "signatures": "Podpisy",
+    "signedPerson": "Podpísané osobou: {date}",
+    "signedCompany": "Podpísané za spoločnosť: {date} ({who})",
+    "notSignedCompany": "Zatiaľ nepodpísané za spoločnosť",
+    "notSignedPerson": "Zatiaľ nepodpísané osobou",
+    "signatureNote": "Podpis je tu klik s časovou pečiatkou a stranou. Nie je tu podpis cez peňaženku ani PDF: ak potrebujete papierovú kópiu, túto stránku si vytlačte.",
+    "onlyOwnerSigns": "Za spoločnosť podpisuje iba vlastník spoločnosti.",
+    "conditions": "Podmienky",
+    "lastDay": "Posledný pracovný deň: {date}",
+    "resign": "Podať výpoveď",
+    "noticeFromCompany": "Poslať výpovedné oznámenie",
+    "reasonLabel": "Dôvod",
+    "reason": {
+      "own_wish": "Moje vlastné rozhodnutie",
+      "mutual": "Po vzájomnej dohode",
+      "new_job": "Prechod na inú prácu",
+      "relocation": "Sťahovanie",
+      "personal": "Osobné okolnosti",
+      "project_end": "Ukončenie projektu",
+      "probation": "Nezvládnutá skúšobná doba",
+      "redundancy": "Nadbytočnosť",
+      "performance": "Výkonnosť",
+      "misconduct": "Porušenie povinností"
+    },
+    "reasonOther": "Iné",
+    "commentLabel": "Komentár",
+    "commentHint": "Napíšte ho alebo nadiktujte. Povinné, ak je dôvod „Iné“",
+    "lastDayLabel": "Posledný pracovný deň",
+    "lastDayHint": "Počíta sa odo dneška podľa výpovednej lehoty. Neskorší deň je povolený, skorší nie.",
+    "submit": "Odoslať",
+    "withdrawResignation": "Stiahnuť výpoveď",
+    "accept": "Prijať",
+    "acceptWithDate": "Prijať s iným dátumom",
+    "acknowledge": "Potvrdiť prijatie",
+    "terminationTitle": "Odchod",
+    "terminationState": {
+      "SUBMITTED": "Odoslané",
+      "ACCEPTED": "Prijaté",
+      "WITHDRAWN": "Stiahnuté",
+      "DONE": "Dokončené"
+    },
+    "terminationByPerson": "Výpoveď zo strany osoby",
+    "terminationByCompany": "Výpovedné oznámenie zo strany spoločnosti",
+    "submittedAt": "Odoslané {date}",
+    "requestedLastDay": "Požadovaný posledný pracovný deň: {date}",
+    "agreedLastDay": "Dohodnutý posledný pracovný deň: {date}",
+    "accessNote": "Prístup do profilu sa automaticky uzavrie v posledný pracovný deň.",
+    "noPdf": "Zatiaľ žiadne PDF: ak potrebujete kópiu, vytlačte stránku",
+    "staffCount": "Platné zmluvy: {count}",
+    "error": {
+      "kind_invalid": "Vyberte typ zmluvy",
+      "position_required": "Uveďte názov pozície",
+      "role_invalid": "Vyberte rolu v profile zo zoznamu",
+      "rate_required": "Pracovná zmluva potrebuje sadzbu",
+      "rate_invalid": "Zadajte sadzbu ako číslo",
+      "currency_invalid": "Vyberte menu zo zoznamu",
+      "unit_invalid": "Vyberte, za čo je sadzba",
+      "hours_invalid": "Hodiny týždenne: celé číslo do 80",
+      "schedule_too_long": "Poznámka k rozvrhu je príliš dlhá",
+      "start_invalid": "Zadajte dátum začiatku",
+      "probation_invalid": "Skúšobná doba sa musí skončiť po dátume začiatku a do 12 mesiacov",
+      "notice_invalid": "Výpovedná lehota: celé číslo dní od 1 do 180",
+      "notice_below_minimum": "Krajina povoľuje lehotu oznámenia najmenej {minimum} dní",
+      "terms_too_long": "Formulácia je príliš dlhá.",
+      "reason_invalid": "Vyberte dôvod.",
+      "comment_required": "Dôvod „Iné“ vyžaduje komentár.",
+      "comment_too_long": "Komentár je príliš dlhý.",
+      "last_day_invalid": "Skontrolujte dátum.",
+      "last_day_too_soon": "Najskorší posledný pracovný deň je {earliest}.",
+      "unauth": "Najprv sa prihláste.",
+      "forbidden": "Toto nemôžete urobiť.",
+      "not_found": "Nenašlo sa.",
+      "not_draft": "Upravovať možno iba návrh — zrušte ho a vytvorte nový.",
+      "not_sent": "Zmluva nečaká na podpis.",
+      "not_active": "Zmluva nie je v platnosti.",
+      "already_live": "S touto osobou už existuje aktívna zmluva.",
+      "self": "Nemôžete uzavrieť zmluvu sami so sebou.",
+      "not_submitted": "Nič nečaká na rozhodnutie.",
+      "not_yours": "Toto nie je vaša zmluva.",
+      "user_not_found": "Žiadny Trientes účet s týmto používateľským menom alebo e‑mailom.",
+      "no_termination": "Nič nečaká na rozhodnutie.",
+      "not_member_role": "Vyberte rolu profilu."
+    },
+    "cancel": "Zrušiť",
+    "withdrawNotice": "Stiahnuť oznámenie",
+    "personRow": "Zamestnanec"
   }
 }

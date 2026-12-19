@@ -2276,7 +2276,8 @@
       "attestations": "Stručne potvrde",
       "specialists": "Specijalisti i ponude",
       "terms": "Uvjeti prodaje",
-      "accounting": "Računovodstvo"
+      "accounting": "Računovodstvo",
+      "staff": "Osoblje i ugovori"
     },
     "tileUnit": {
       "points": "{count} na karti",
@@ -2307,7 +2308,8 @@
       "attestations": "zahtjevi: {count}",
       "specialists": "Poslano ponuda: {count}",
       "terms": "verzija {count}",
-      "accounting": "dokumentacija za 30 dana"
+      "accounting": "dokumentacija za 30 dana",
+      "staff": "ugovori na snazi"
     },
     "tileEmpty": "još ništa",
     "tileBadge": {
@@ -2852,8 +2854,13 @@
       "leaveErrors": {
         "unauth": "Prijavite se ponovno.",
         "not_member": "Niste u ovom timu.",
-        "last_owner": "Vi ste jedini vlasnik — najprije predajte tvrtku."
-      }
+        "last_owner": "Vi ste jedini vlasnik — najprije predajte tvrtku.",
+        "contract_live": "Ovdje radite na temelju ugovora — podnesite otkaz umjesto odlaska"
+      },
+      "leaveBlockedByContract": "Ovdje radite na temelju ugovora: za odlazak je potrebna ostavka s otkaznim rokom",
+      "myContract": "Moj ugovor",
+      "contractState": "Ugovor br. {number} · {state}",
+      "openContract": "Otvori ugovor"
     },
     "exchanges": {
       "title": "Moje burze",
@@ -5130,6 +5137,48 @@
         "text": "🤝 Poziv u tim za „{company}“: odbio/la {who}"
       },
       "someone": "Netko"
+    },
+    "employment": {
+      "sent": {
+        "subject": "Ugovor o radu od {company}",
+        "text": "📄 {company} vam je poslala ugovor za poziciju {position}. Pročitajte ga i potpišite u svom profilu."
+      },
+      "signed": {
+        "subject": "Ugovor potpisan: {position}",
+        "text": "✍️ Ugovor za {position} je potpisan i osoba se pridružila timu."
+      },
+      "declined": {
+        "subject": "Ugovor odbijen: {position}",
+        "text": "Osoba je odbila ugovor za {position}."
+      },
+      "withdrawn": {
+        "subject": "Ugovor povučen: {position}",
+        "text": "Tvrtka je povukla nepotpisani ugovor za {position}."
+      },
+      "resignation": {
+        "subject": "Otkaz: {position}",
+        "text": "📝 Zaprimljen je otkaz za {position}. Traženi zadnji radni dan: {lastDay}."
+      },
+      "notice": {
+        "subject": "Obavijest o otkazu iz {company}",
+        "text": "{company} vam je poslao obavijest o otkazu. Zadnji radni dan: {lastDay}."
+      },
+      "accepted": {
+        "subject": "Otkaz prihvaćen: {position}",
+        "text": "Vaš otkaz je prihvaćen. Zadnji radni dan: {lastDay}."
+      },
+      "acknowledged": {
+        "subject": "Obavijest potvrđena: {position}",
+        "text": "Osoba je potvrdila primitak obavijesti o otkazu. Zadnji radni dan: {lastDay}."
+      },
+      "ended": {
+        "subject": "Zadnji radni dan je prošao: {position}",
+        "text": "Vaš ugovor za {position} je završio i pristup profilu je zatvoren. Vaš profil, ocjena i radna povijest ostaju vam."
+      },
+      "endedCompany": {
+        "subject": "Ugovor završen: {position}",
+        "text": "Zadnji radni dan je prošao; pristup profilu za {position} je zatvoren."
+      }
     }
   },
   "captcha": {
@@ -8307,6 +8356,16 @@
       "ATTESTATION_ISSUED": "Potvrda potpisana",
       "ATTESTATION_DECLINED": "Potvrda odbijena",
       "ATTESTATION_REVOKED": "Potvrda povučena",
+      "CONTRACT_SENT": "Ugovor o radu poslan",
+      "CONTRACT_SIGNED": "Osoba je potpisala ugovor",
+      "CONTRACT_COMPANY_SIGNED": "Ugovor potpisan u ime tvrtke",
+      "CONTRACT_DECLINED": "Osoba je odbila ugovor",
+      "CONTRACT_WITHDRAWN": "Ugovor povučen",
+      "CONTRACT_ENDED": "Ugovor završen",
+      "TERMINATION_SUBMITTED": "Otkaz podnesen",
+      "TERMINATION_NOTICE_SENT": "Obavijest o otkazu poslana",
+      "TERMINATION_ACCEPTED": "Otkaz prihvaćen",
+      "TERMINATION_WITHDRAWN": "Otkaz povučen",
       "PRODUCT_IMAGE_GENERATED": "Slika proizvoda izrađena pomoću AI",
       "PRODUCT_IMAGE_SAVED": "AI slika spremljena u putovnicu",
       "COMPANY_ACTIVITIES_SET": "Postavljene poslovne aktivnosti",
@@ -13110,5 +13169,148 @@
       "warehouses": "Skladišta: zalihe, partije i nabavne cijene",
       "note": "Zatvaranje razdoblja i ručna knjiženja nisu ovdje: oboje trebaju spremljenu stavku koju se ne može ponovo izračunati, i dodajemo ih zajedno s ulogom poreznog savjetnika koja ih traži."
     }
+  },
+  "employment": {
+    "title": "Osoblje i ugovori",
+    "subtitle": "Zapošljavanje putem ugovora: uvjeti, dva potpisa, otkaz uz otkazni rok. Evidencija radnog vremena i platne liste dolaze kasnije.",
+    "backToCompany": "Tvrtka",
+    "empty": "Još nema ugovora. Napravite jedan za osobu koja već ima Trientes račun.",
+    "newContract": "Novi ugovor",
+    "personLabel": "Korisničko ime ili e-mail osobe",
+    "personHint": "Osoba već mora imati Trientes račun — ako nema, najprije je pozvati.",
+    "kindLabel": "Vrsta ugovora",
+    "kind": {
+      "EMPLOYMENT": "Radni odnos",
+      "SERVICES": "Usluge (samozaposleni)"
+    },
+    "positionLabel": "Pozicija",
+    "roleLabel": "Uloga u profilu nakon potpisivanja",
+    "roleHint": "Vlasnik se ne može dodijeliti putem ugovora: to bi omogućilo ugovoru da dijeli pravo dodjele prava.",
+    "teamRoleLabel": "Uloga u timu (neobavezno)",
+    "teamRoleNone": "Naslijeđena prava (urednik vidi svaki odjeljak)",
+    "rateLabel": "Stopa",
+    "rateHint": "Obvezno za ugovor o radu. Kod ugovora o djelu cijena je navedena u ponudi za narudžbu",
+    "currencyLabel": "Valuta",
+    "rateUnitLabel": "Po",
+    "rateUnit": {
+      "HOUR": "satu",
+      "DAY": "danu",
+      "MONTH": "mjesecu"
+    },
+    "hoursLabel": "Sati tjedno",
+    "scheduleLabel": "Raspored riječima",
+    "schedulePlaceholder": "Pon–Pet, 9:00–17:00",
+    "startLabel": "Datum početka",
+    "probationLabel": "Probni rok do (po želji)",
+    "noticeLabel": "Otkazni rok, dani",
+    "noticeHint": "Zakonski minimum države u kojoj je tvrtka, ako ga znamo, ne smije se skratiti.",
+    "noticeMinimum": "Državni minimum: {days} dana",
+    "noticeNoMinimum": "Ne vodimo evidenciju o otkaznom roku za ovu državu — obratite se odvjetniku.",
+    "termsLabel": "Uvjeti otkaza i ostali tekst",
+    "termsHint": "Piše tvrtka: Trientes ne sastavlja ugovore o radu. Pravno vrijedi tekst na izvornom jeziku",
+    "save": "Spremiti nacrt",
+    "send": "Poslati osobi",
+    "sign": "Potpisati za tvrtku",
+    "withdraw": "Povući",
+    "withdrawAgain": "Povući — pritisnite ponovno",
+    "signPerson": "Potpisati ugovor",
+    "declinePerson": "Odbiti",
+    "declineAgain": "Odbiti — pritisnite ponovno",
+    "open": "Otvoriti ugovor",
+    "state": {
+      "DRAFT": "Nacrt",
+      "SENT": "Čeka potpis osobe",
+      "ACTIVE": "Na snazi",
+      "DECLINED": "Odbila osoba",
+      "WITHDRAWN": "Povučen",
+      "ENDED": "Završen"
+    },
+    "number": "Ugovor br. {number}",
+    "signatures": "Potpisi",
+    "signedPerson": "Potpisala osoba: {date}",
+    "signedCompany": "Potpisano za tvrtku: {date} ({who})",
+    "notSignedCompany": "Još nije potpisano za tvrtku",
+    "notSignedPerson": "Još nije potpisala osoba",
+    "signatureNote": "Potpis ovdje je klik s vremenskom oznakom i stranom. Nema potpisa iz novčanika ni PDF-a: ispisati ovu stranicu ako vam treba papirnata kopija",
+    "onlyOwnerSigns": "Samo vlasnik tvrtke potpisuje u ime tvrtke",
+    "conditions": "Uvjeti",
+    "lastDay": "Zadnji radni dan: {date}",
+    "resign": "Podnijeti ostavku",
+    "noticeFromCompany": "Poslati obavijest o otkazu",
+    "reasonLabel": "Razlog",
+    "reason": {
+      "own_wish": "Vlastita odluka",
+      "mutual": "Sporazumno",
+      "new_job": "Odlazak na drugi posao",
+      "relocation": "Preseljenje",
+      "personal": "Osobne okolnosti",
+      "project_end": "Završetak projekta",
+      "probation": "Probni rok nije zadovoljio",
+      "redundancy": "Tehnološki višak",
+      "performance": "Radni učinak",
+      "misconduct": "Povreda dužnosti"
+    },
+    "reasonOther": "Drugo",
+    "commentLabel": "Komentar",
+    "commentHint": "Napisati ili izgovoriti. Obavezno kada je razlog „Drugo“",
+    "lastDayLabel": "Zadnji radni dan",
+    "lastDayHint": "Računa se od danas prema otkaznom roku. Kasniji dan je dopušten, raniji nije.",
+    "submit": "Slati",
+    "withdrawResignation": "Povući ostavku",
+    "accept": "Prihvatiti",
+    "acceptWithDate": "Prihvatiti s drugim datumom",
+    "acknowledge": "Potvrditi primitak",
+    "terminationTitle": "Odlazak",
+    "terminationState": {
+      "SUBMITTED": "Poslano",
+      "ACCEPTED": "Prihvaćeno",
+      "WITHDRAWN": "Povučeno",
+      "DONE": "Dovršeno"
+    },
+    "terminationByPerson": "Ostavka zaposlenika",
+    "terminationByCompany": "Otkaz od strane tvrtke",
+    "submittedAt": "Poslano {date}",
+    "requestedLastDay": "Traženi zadnji radni dan: {date}",
+    "agreedLastDay": "Dogovoreni zadnji radni dan: {date}",
+    "accessNote": "Pristup profilu automatski se zatvara na zadnji radni dan",
+    "noPdf": "Još nema PDF-a: ispisati stranicu ako vam treba kopija",
+    "staffCount": "Ugovora na snazi: {count}",
+    "error": {
+      "kind_invalid": "Odaberite vrstu ugovora",
+      "position_required": "Navedite radno mjesto",
+      "role_invalid": "Odaberite ulogu u profilu s popisa",
+      "rate_required": "Ugovor o radu mora imati stopu",
+      "rate_invalid": "Unesite stopu kao broj",
+      "currency_invalid": "Odaberite valutu s popisa",
+      "unit_invalid": "Odaberite na što se stopa odnosi",
+      "hours_invalid": "Sati tjedno: cijeli broj do 80",
+      "schedule_too_long": "Napomena o rasporedu je predugačka",
+      "start_invalid": "Unesite datum početka",
+      "probation_invalid": "Probni rok mora završiti nakon datuma početka i unutar 12 mjeseci",
+      "notice_invalid": "Otkazni rok: cijeli broj dana od 1 do 180",
+      "notice_below_minimum": "Zakon u toj državi ne dopušta manje od {minimum} dana otkaznog roka",
+      "terms_too_long": "Tekst je predugačak",
+      "reason_invalid": "Odaberite razlog",
+      "comment_required": "Razlog „Ostalo” zahtijeva komentar",
+      "comment_too_long": "Komentar je predugačak",
+      "last_day_invalid": "Provjerite datum",
+      "last_day_too_soon": "Najraniji zadnji radni dan je {earliest}",
+      "unauth": "Prijavite se prvo",
+      "forbidden": "Ne možete to učiniti",
+      "not_found": "Nije pronađeno",
+      "not_draft": "Samo se nacrt može uređivati — povucite ga i izradite novi",
+      "not_sent": "Ugovor ne čeka potpis",
+      "not_active": "Ugovor nije na snazi",
+      "already_live": "Već postoji aktivan ugovor s ovom osobom",
+      "self": "Ne možete sklopiti ugovor sami sa sobom",
+      "not_submitted": "Ništa ne čeka odluku",
+      "not_yours": "Ovo nije vaš ugovor",
+      "user_not_found": "Nijedan Trientes račun s tim korisničkim imenom ili e‑poštom",
+      "no_termination": "Ništa ne čeka odluku",
+      "not_member_role": "Odaberite ulogu u profilu"
+    },
+    "cancel": "Odustati",
+    "withdrawNotice": "Povući otkazni rok",
+    "personRow": "Zaposlenik"
   }
 }

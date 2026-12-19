@@ -36,6 +36,9 @@ import { parseWeekHours } from "@/lib/opening-hours";
 import { industry as industryOf } from "@/lib/industries";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { LeaveCompanyButton } from "@/components/cabinet/leave-company";
+import { readPersonContracts } from "@/lib/employment/read";
+import { canLeaveByButton } from "@/lib/employment/rules";
+import { contractDay } from "@/lib/employment/day";
 import { buildCompanyCard } from "@/lib/company-card/view";
 import { AdBanner } from "@/components/company-card/ad-banner";
 import { PayLinkCardBlock } from "@/components/business/pay-link-card-block";
@@ -67,6 +70,10 @@ export default async function CompanyManagementPage({
   const td = await getTranslations("cabinetDashboard");
   const tModules = await getTranslations("business.modules");
   const tLaunch = await getTranslations("business.launch");
+  // Свой договор и состояние ухода (слайс HK): строки лежат в своих областях, второй
+  // копии тех же слов не заводим (болезнь BQ).
+  const tc = await getTranslations("cabinet.companies");
+  const tEmployment = await getTranslations("employment");
   const { userId, company, role, permissions } = await getViewerCompanyById(id);
   if (!userId) redirect(`/${locale}/login`);
   if (!company) notFound();
@@ -88,6 +95,11 @@ export default async function CompanyManagementPage({
   const kybOpen = kybParam === "1" && isOwner;
 
   const officeHours = parseWeekHours(company.hours);
+
+  // Трудовые договоры самого смотрящего с этим предприятием (слайс HK): по ним решается,
+  // можно ли уйти кнопкой, и в них же дверь к заявлению об увольнении.
+  const myContracts = await readPersonContracts(company.id, userId);
+  const liveContract = myContracts.find((c) => c.state === "ACTIVE" || c.state === "SENT")?.state ?? null;
 
   // Приём платежей читается только владельцу: сотруднику этого блока не видно вовсе.
   const payLink = isOwner
@@ -429,15 +441,44 @@ export default async function CompanyManagementPage({
             />
           ) : null}
 
+          {/* Свой трудовой договор (слайс HK): человек должен видеть документ, по
+              которому он здесь работает, и свою дверь к заявлению об увольнении. */}
+          {myContracts.length > 0 ? (
+            <section className="mt-8">
+              <h2 className="text-[15px] font-semibold mb-2">{tc("myContract")}</h2>
+              <ul className="grid gap-2">
+                {myContracts.map((c) => (
+                  <li key={c.id} className="text-[13px]">
+                    <Link href={`/${locale}/cabinet/contracts/${c.id}`} className="underline hover:text-accent">
+                      {tc("contractState", {
+                        number: c.number,
+                        state: tEmployment(`state.${c.state}` as "state.ACTIVE"),
+                      })}
+                    </Link>
+                    {c.lastDay ? (
+                      <span className="text-muted"> · {tEmployment("lastDay", { date: contractDay(locale, c.lastDay) })}</span>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
           {/* Уход из команды (слайс DD). Владельцу кнопки нет: единственного
               владельца действие всё равно не выпустит, а кнопка-обманка хуже
-              её отсутствия (правило BI). */}
+              её отсутствия (правило BI). Договорному сотруднику кнопки нет тоже:
+              уйти одним нажатием значило бы обойти срок предупреждения — вместо
+              неё строка со словами и ссылка на договор (слайс HK). */}
           {role && role !== "OWNER" ? (
-            <LeaveCompanyButton
-              companyId={company.id}
-              companyName={company.displayName}
-              locale={locale}
-            />
+            canLeaveByButton(liveContract) ? (
+              <LeaveCompanyButton
+                companyId={company.id}
+                companyName={company.displayName}
+                locale={locale}
+              />
+            ) : (
+              <p className="mt-6 text-[12.5px] text-muted">{tc("leaveBlockedByContract")}</p>
+            )
           ) : null}
         </>
       )}

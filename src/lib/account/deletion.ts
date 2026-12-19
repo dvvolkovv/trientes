@@ -27,13 +27,18 @@ export type DeletionBlocker =
    *  владелец (AS), и уходя сам, сотрудник не должен уносить очередь. */
   | { code: "platform_staff" }
   /** Незакрытый заказ услуги: у него вторая сторона, и уйти посреди работы нельзя. */
-  | { code: "live_service_order"; count: number };
+  | { code: "live_service_order"; count: number }
+  /** Живой трудовой договор (слайс HK): обязательство со сроком предупреждения, и уйти из
+   *  него одним удалением записи значило бы обойти заявление об увольнении. Путь один —
+   *  подать заявление и дождаться последнего рабочего дня. */
+  | { code: "live_employment"; count: number };
 
 export type DeletionFacts = {
   role: string;
   staffActive: boolean;
   ownedCompanies: { id: string; name: string }[];
   liveServiceOrders: number;
+  liveEmployment: number;
 };
 
 /** Чистое правило: его же читает экран, чтобы кнопка не обещала невозможного. */
@@ -46,6 +51,7 @@ export function deletionBlockers(facts: DeletionFacts): DeletionBlocker[] {
   if (facts.liveServiceOrders > 0) {
     out.push({ code: "live_service_order", count: facts.liveServiceOrders });
   }
+  if (facts.liveEmployment > 0) out.push({ code: "live_employment", count: facts.liveEmployment });
   return out;
 }
 
@@ -57,7 +63,7 @@ export function deletionBlockers(facts: DeletionFacts): DeletionBlocker[] {
 const LIVE_ORDER_STATUS = ["REQUESTED", "ACCEPTED", "QUOTED", "IN_PROGRESS", "ACT_PENDING"] as const;
 
 export async function readDeletionFacts(userId: string): Promise<DeletionFacts> {
-  const [user, staff, owned, ownerMemberships, orders] = await Promise.all([
+  const [user, staff, owned, ownerMemberships, orders, employment] = await Promise.all([
     prisma.user.findUnique({ where: { id: userId }, select: { role: true } }),
     prisma.staffMember.findUnique({ where: { userId }, select: { revokedAt: true } }),
     prisma.company.findMany({
@@ -74,6 +80,7 @@ export async function readDeletionFacts(userId: string): Promise<DeletionFacts> 
         status: { in: [...LIVE_ORDER_STATUS] },
       },
     }),
+    prisma.employmentContract.count({ where: { userId, state: { in: ["SENT", "ACTIVE"] } } }),
   ]);
 
   // Владение считается по двум осям: строка `Company.ownerUserId` (модерация и аудит) и
@@ -87,6 +94,7 @@ export async function readDeletionFacts(userId: string): Promise<DeletionFacts> 
     staffActive: Boolean(staff && !staff.revokedAt),
     ownedCompanies: [...byId].map(([id, name]) => ({ id, name })),
     liveServiceOrders: orders,
+    liveEmployment: employment,
   };
 }
 

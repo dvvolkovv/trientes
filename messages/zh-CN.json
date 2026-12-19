@@ -2276,7 +2276,8 @@
       "attestations": "专家确认",
       "specialists": "专家和报价",
       "terms": "销售条款",
-      "accounting": "会计"
+      "accounting": "会计",
+      "staff": "员工和合同"
     },
     "tileUnit": {
       "points": "地图上{count}个",
@@ -2307,7 +2308,8 @@
       "attestations": "请求：{count}",
       "specialists": "已发送报价：{count}",
       "terms": "版本 {count}",
-      "accounting": "30天内的文件"
+      "accounting": "30天内的文件",
+      "staff": "有效合同"
     },
     "tileEmpty": "尚无内容",
     "tileBadge": {
@@ -2852,8 +2854,13 @@
       "leaveErrors": {
         "unauth": "请重新登录。",
         "not_member": "你不在此团队中。",
-        "last_owner": "你是唯一的所有者—请先移交公司。"
-      }
+        "last_owner": "你是唯一的所有者—请先移交公司。",
+        "contract_live": "你在此处有在职合同 — 请提交辞职申请，而不是直接离开"
+      },
+      "leaveBlockedByContract": "你在此处以合同形式受雇：离职需按通知期提交辞呈",
+      "myContract": "我的合同",
+      "contractState": "合同编号 {number} · {state}",
+      "openContract": "打开合同"
     },
     "exchanges": {
       "title": "我的交易所",
@@ -5130,6 +5137,48 @@
         "text": "🤝 对 “{company}” 的团队邀请：{who} 已拒绝"
       },
       "someone": "某人"
+    },
+    "employment": {
+      "sent": {
+        "subject": "来自 {company} 的雇佣合同",
+        "text": "📄 {company} 向你发送了职位 {position} 的合同。请在你的个人账户中阅读并签署。"
+      },
+      "signed": {
+        "subject": "合同已签署：{position}",
+        "text": "✍️ {position} 的合同已签署，该人员已加入团队。"
+      },
+      "declined": {
+        "subject": "合同被拒绝：{position}",
+        "text": "该人员拒绝了职位 {position} 的合同。"
+      },
+      "withdrawn": {
+        "subject": "合同已撤回：{position}",
+        "text": "公司已撤回职位 {position} 的未签署合同。"
+      },
+      "resignation": {
+        "subject": "辞职：{position}",
+        "text": "📝 收到关于 {position} 的辞职申请。申请的最后工作日：{lastDay}。"
+      },
+      "notice": {
+        "subject": "来自 {company} 的解雇通知",
+        "text": "{company} 向你发送了一份解雇通知 最后工作日：{lastDay}"
+      },
+      "accepted": {
+        "subject": "辞职已接受：{position}",
+        "text": "你的辞职已被接受。最后工作日：{lastDay}。"
+      },
+      "acknowledged": {
+        "subject": "通知已确认：{position}",
+        "text": "该人员已确认解雇通知。最后工作日：{lastDay}。"
+      },
+      "ended": {
+        "subject": "最后工作日已过：{position}",
+        "text": "你在 {position} 的合同已结束，个人账户访问已关闭。你的个人资料、评分和工作记录仍归你所有。"
+      },
+      "endedCompany": {
+        "subject": "合同已结束：{position}",
+        "text": "最后一个工作日已过；{position} 的账户访问已关闭"
+      }
     }
   },
   "captcha": {
@@ -8307,6 +8356,16 @@
       "ATTESTATION_ISSUED": "已签署确认",
       "ATTESTATION_DECLINED": "已拒绝确认",
       "ATTESTATION_REVOKED": "已撤销确认",
+      "CONTRACT_SENT": "已发送雇佣合同",
+      "CONTRACT_SIGNED": "合同已由本人签署",
+      "CONTRACT_COMPANY_SIGNED": "合同已由公司签署",
+      "CONTRACT_DECLINED": "合同已被本人拒绝",
+      "CONTRACT_WITHDRAWN": "合同已撤回",
+      "CONTRACT_ENDED": "合同已结束",
+      "TERMINATION_SUBMITTED": "已提交辞职申请",
+      "TERMINATION_NOTICE_SENT": "已发送解约通知",
+      "TERMINATION_ACCEPTED": "解约已接受",
+      "TERMINATION_WITHDRAWN": "解约已撤回",
       "PRODUCT_IMAGE_GENERATED": "使用 AI 生成了商品图片",
       "PRODUCT_IMAGE_SAVED": "AI 图片已保存到通行证",
       "COMPANY_ACTIVITIES_SET": "已设置业务活动",
@@ -13110,5 +13169,148 @@
       "warehouses": "仓库：库存、批次和购买价格",
       "note": "期间结账和手工分录不在这里：两者都需要无法重新计算的已存储分录行，我们会在引入需要这些内容的税务顾问角色时一并加入"
     }
+  },
+  "employment": {
+    "title": "员工与合约",
+    "subtitle": "通过合同雇佣：条款、双重签署、带通知期的离职。工时表和工资单稍后提供",
+    "backToCompany": "公司",
+    "empty": "尚无合同。请为已经拥有 Trientes 账户的人创建合同",
+    "newContract": "新建合同",
+    "personLabel": "该人员的用户名或邮箱",
+    "personHint": "该人员必须已经拥有 Trientes 账户 — 如无，请先邀请对方",
+    "kindLabel": "合同类型",
+    "kind": {
+      "EMPLOYMENT": "雇佣",
+      "SERVICES": "服务（个体经营）"
+    },
+    "positionLabel": "职位",
+    "roleLabel": "签署后在控制台中的角色",
+    "roleHint": "所有者角色不能通过合同授予：否则合同可以转授授予权限的权利",
+    "teamRoleLabel": "团队角色（可选）",
+    "teamRoleNone": "传统权限（编辑可查看所有板块）",
+    "rateLabel": "费率",
+    "rateHint": "雇佣合同必须填写。服务合同的价格体现在订单预估中",
+    "currencyLabel": "币种",
+    "rateUnitLabel": "计费周期",
+    "rateUnit": {
+      "HOUR": "小时",
+      "DAY": "天",
+      "MONTH": "月"
+    },
+    "hoursLabel": "每周工时",
+    "scheduleLabel": "文字描述的工作时间",
+    "schedulePlaceholder": "周一–周五，9:00–17:00",
+    "startLabel": "开始日期",
+    "probationLabel": "试用期至（可选）",
+    "noticeLabel": "通知期，天数",
+    "noticeHint": "如果我们知晓公司所在国的法定最短通知期，则不得低于该标准",
+    "noticeMinimum": "国家最低标准：{days} 天",
+    "noticeNoMinimum": "我们未记录该国家的通知期——请咨询律师",
+    "termsLabel": "终止条款及其他措辞",
+    "termsHint": "由公司自行撰写：Trientes 不起草雇佣合同。法律上以原文语言的文本为准",
+    "save": "保存草稿",
+    "send": "发送给该人员",
+    "sign": "代表公司签署",
+    "withdraw": "撤回",
+    "withdrawAgain": "撤回 — 请再次点击",
+    "signPerson": "签署该合同",
+    "declinePerson": "拒绝",
+    "declineAgain": "拒绝 — 再次按下",
+    "open": "打开合同",
+    "state": {
+      "DRAFT": "草稿",
+      "SENT": "等待该人员签署",
+      "ACTIVE": "生效中",
+      "DECLINED": "已被该人员拒绝",
+      "WITHDRAWN": "已撤回",
+      "ENDED": "已结束"
+    },
+    "number": "合同编号 {number}",
+    "signatures": "签名",
+    "signedPerson": "该人员已签署：{date}",
+    "signedCompany": "公司已签署：{date}（{who}）",
+    "notSignedCompany": "公司尚未签署",
+    "notSignedPerson": "该人员尚未签署",
+    "signatureNote": "此处的签名是一次带有时间戳和一方身份的点击。不涉及钱包签名和 PDF：如果需要纸质副本，请打印此页面。",
+    "onlyOwnerSigns": "仅由公司所有者代表公司签署。",
+    "conditions": "条款",
+    "lastDay": "最后工作日：{date}",
+    "resign": "提交离职申请",
+    "noticeFromCompany": "发送解约通知",
+    "reasonLabel": "原因",
+    "reason": {
+      "own_wish": "个人决定",
+      "mutual": "双方协商一致",
+      "new_job": "前往另一份工作",
+      "relocation": "搬迁",
+      "personal": "个人原因",
+      "project_end": "项目结束",
+      "probation": "试用期未通过",
+      "redundancy": "裁员冗余",
+      "performance": "绩效原因",
+      "misconduct": "违反职责"
+    },
+    "reasonOther": "其他",
+    "commentLabel": "备注",
+    "commentHint": "写下来或口述。当原因为“其他”时必填。",
+    "lastDayLabel": "最后工作日",
+    "lastDayHint": "从今天起按通知期计算。可以选择更晚的日期，但不能更早",
+    "submit": "提交",
+    "withdrawResignation": "撤回离职申请",
+    "accept": "接受",
+    "acceptWithDate": "在其他日期接受",
+    "acknowledge": "确认收悉",
+    "terminationTitle": "离职",
+    "terminationState": {
+      "SUBMITTED": "已提交",
+      "ACCEPTED": "已接受",
+      "WITHDRAWN": "已撤回",
+      "DONE": "已完成"
+    },
+    "terminationByPerson": "员工主动离职",
+    "terminationByCompany": "公司发出的解约通知",
+    "submittedAt": "已于{date}提交",
+    "requestedLastDay": "申请的最后工作日：{date}",
+    "agreedLastDay": "协定的最后工作日：{date}",
+    "accessNote": "在最后一个工作日，访问控制台将自动关闭",
+    "noPdf": "尚无 PDF：如需副本，请打印此页面。",
+    "staffCount": "生效中的合同：{count}",
+    "error": {
+      "kind_invalid": "请选择合同类型。",
+      "position_required": "请填写职位名称。",
+      "role_invalid": "请从列表中选择一个管理端角色。",
+      "rate_required": "雇佣合同需要填写薪资标准。",
+      "rate_invalid": "请以数字形式输入薪资标准。",
+      "currency_invalid": "请从列表中选择一种货币。",
+      "unit_invalid": "请选择薪资标准的计量单位。",
+      "hours_invalid": "每周工时：不超过 80 的整数。",
+      "schedule_too_long": "排班说明过长。",
+      "start_invalid": "请输入开始日期。",
+      "probation_invalid": "试用期必须在开始日期之后结束，且不超过 12 个月。",
+      "notice_invalid": "通知期：1 至 180 天的整数。",
+      "notice_below_minimum": "该国家规定的最短通知期不少于 {minimum} 天",
+      "terms_too_long": "措辞过长。",
+      "reason_invalid": "请选择原因。",
+      "comment_required": "选择“其他”时必须填写说明。",
+      "comment_too_long": "备注过长。",
+      "last_day_invalid": "请检查日期。",
+      "last_day_too_soon": "最早的最后工作日为 {earliest}。",
+      "unauth": "请先登录。",
+      "forbidden": "你无权执行此操作。",
+      "not_found": "未找到。",
+      "not_draft": "只有草稿可以编辑——请先撤回并新建。",
+      "not_sent": "该合同当前未在等待签署。",
+      "not_active": "该合同尚未生效。",
+      "already_live": "与此人已有一份在执行的合同。",
+      "self": "你不能与自己签订合约",
+      "not_submitted": "当前没有待决事项",
+      "not_yours": "这不是你的合约",
+      "user_not_found": "没有使用此用户名或邮箱的 Trientes 账户",
+      "no_termination": "当前没有待决事项",
+      "not_member_role": "请选择一个内阁角色"
+    },
+    "cancel": "取消",
+    "withdrawNotice": "撤回通知",
+    "personRow": "员工"
   }
 }

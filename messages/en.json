@@ -2276,7 +2276,8 @@
       "attestations": "Expert confirmations",
       "specialists": "Specialists and offers",
       "terms": "Terms of sale",
-      "accounting": "Accounting"
+      "accounting": "Accounting",
+      "staff": "Staff and contracts"
     },
     "tileUnit": {
       "points": "{count} on the map",
@@ -2307,7 +2308,8 @@
       "attestations": "requests: {count}",
       "specialists": "Offers sent: {count}",
       "terms": "version {count}",
-      "accounting": "documents in 30 days"
+      "accounting": "documents in 30 days",
+      "staff": "contracts in force"
     },
     "tileEmpty": "nothing yet",
     "tileBadge": {
@@ -2852,8 +2854,13 @@
       "leaveErrors": {
         "unauth": "Sign in again.",
         "not_member": "You are not in this team.",
-        "last_owner": "You are the only owner — hand the company over first."
-      }
+        "last_owner": "You are the only owner — hand the company over first.",
+        "contract_live": "You work here under a contract — submit a resignation instead of leaving."
+      },
+      "leaveBlockedByContract": "You work here under a contract: leaving takes a resignation with a notice period.",
+      "myContract": "My contract",
+      "contractState": "Contract No. {number} · {state}",
+      "openContract": "Open the contract"
     },
     "exchanges": {
       "title": "My exchanges",
@@ -5130,6 +5137,48 @@
         "text": "🤝 Team invitation to “{company}”: declined by {who}."
       },
       "someone": "Someone"
+    },
+    "employment": {
+      "sent": {
+        "subject": "Employment contract from {company}",
+        "text": "📄 {company} sent you a contract for the position of {position}. Read it and sign in your cabinet."
+      },
+      "signed": {
+        "subject": "Contract signed: {position}",
+        "text": "✍️ The contract for {position} is signed and the person has joined the team."
+      },
+      "declined": {
+        "subject": "Contract declined: {position}",
+        "text": "The person declined the contract for {position}."
+      },
+      "withdrawn": {
+        "subject": "Contract withdrawn: {position}",
+        "text": "The company withdrew the unsigned contract for {position}."
+      },
+      "resignation": {
+        "subject": "Resignation: {position}",
+        "text": "📝 A resignation came in for {position}. Last working day requested: {lastDay}."
+      },
+      "notice": {
+        "subject": "Termination notice from {company}",
+        "text": "{company} sent you a termination notice. Last working day: {lastDay}."
+      },
+      "accepted": {
+        "subject": "Resignation accepted: {position}",
+        "text": "Your resignation is accepted. Last working day: {lastDay}."
+      },
+      "acknowledged": {
+        "subject": "Notice acknowledged: {position}",
+        "text": "The person acknowledged the termination notice. Last working day: {lastDay}."
+      },
+      "ended": {
+        "subject": "Last working day has passed: {position}",
+        "text": "Your contract for {position} has ended and cabinet access is closed. Your profile, rating and work history stay with you."
+      },
+      "endedCompany": {
+        "subject": "Contract ended: {position}",
+        "text": "The last working day has passed; cabinet access for {position} is closed."
+      }
     }
   },
   "captcha": {
@@ -8307,6 +8356,16 @@
       "ATTESTATION_ISSUED": "Confirmation signed",
       "ATTESTATION_DECLINED": "Confirmation declined",
       "ATTESTATION_REVOKED": "Confirmation withdrawn",
+      "CONTRACT_SENT": "Employment contract sent",
+      "CONTRACT_SIGNED": "Contract signed by the person",
+      "CONTRACT_COMPANY_SIGNED": "Contract signed for the company",
+      "CONTRACT_DECLINED": "Contract declined by the person",
+      "CONTRACT_WITHDRAWN": "Contract withdrawn",
+      "CONTRACT_ENDED": "Contract ended",
+      "TERMINATION_SUBMITTED": "Resignation submitted",
+      "TERMINATION_NOTICE_SENT": "Termination notice sent",
+      "TERMINATION_ACCEPTED": "Termination accepted",
+      "TERMINATION_WITHDRAWN": "Termination withdrawn",
       "PRODUCT_IMAGE_GENERATED": "Product picture made with AI",
       "PRODUCT_IMAGE_SAVED": "AI picture saved to the passport",
       "COMPANY_ACTIVITIES_SET": "Business activities set",
@@ -13110,5 +13169,148 @@
       "warehouses": "Warehouses: stock, lots and purchase prices",
       "note": "Period close and manual postings are not here: both need a stored line that cannot be recalculated, and we add them together with the tax adviser role that asks for them."
     }
+  },
+  "employment": {
+    "title": "Staff and contracts",
+    "subtitle": "Hiring by contract: terms, two signatures, resignation with a notice period. Timesheets and pay slips come later.",
+    "backToCompany": "Company",
+    "empty": "No contracts yet. Make one for a person who already has a Trientes account.",
+    "newContract": "New contract",
+    "personLabel": "Username or email of the person",
+    "personHint": "The person must already have a Trientes account — invite them first if not.",
+    "kindLabel": "Kind of contract",
+    "kind": {
+      "EMPLOYMENT": "Employment",
+      "SERVICES": "Services (self-employed)"
+    },
+    "positionLabel": "Position",
+    "roleLabel": "Cabinet role after signing",
+    "roleHint": "Owner cannot be granted by a contract: that would let a contract hand out the right to grant rights.",
+    "teamRoleLabel": "Team role (optional)",
+    "teamRoleNone": "Legacy rights (editor sees every section)",
+    "rateLabel": "Rate",
+    "rateHint": "Required for an employment contract. For a services contract the price lives in the order estimate.",
+    "currencyLabel": "Currency",
+    "rateUnitLabel": "Per",
+    "rateUnit": {
+      "HOUR": "hour",
+      "DAY": "day",
+      "MONTH": "month"
+    },
+    "hoursLabel": "Hours per week",
+    "scheduleLabel": "Schedule in words",
+    "schedulePlaceholder": "Mon–Fri, 9:00–17:00",
+    "startLabel": "Start date",
+    "probationLabel": "Probation until (optional)",
+    "noticeLabel": "Notice period, days",
+    "noticeHint": "The legal minimum of the company country, if we know it, cannot be undercut.",
+    "noticeMinimum": "Country minimum: {days} days",
+    "noticeNoMinimum": "We do not keep the notice period for this country — ask a lawyer.",
+    "termsLabel": "Termination terms and other wording",
+    "termsHint": "Written by the company: Trientes does not draft employment contracts. Legally the text in the original language applies.",
+    "save": "Save draft",
+    "send": "Send to the person",
+    "sign": "Sign for the company",
+    "withdraw": "Withdraw",
+    "withdrawAgain": "Withdraw — press again",
+    "signPerson": "Sign the contract",
+    "declinePerson": "Decline",
+    "declineAgain": "Decline — press again",
+    "open": "Open contract",
+    "state": {
+      "DRAFT": "Draft",
+      "SENT": "Waiting for the person's signature",
+      "ACTIVE": "In force",
+      "DECLINED": "Declined by the person",
+      "WITHDRAWN": "Withdrawn",
+      "ENDED": "Ended"
+    },
+    "number": "Contract No. {number}",
+    "signatures": "Signatures",
+    "signedPerson": "Signed by the person: {date}",
+    "signedCompany": "Signed for the company: {date} ({who})",
+    "notSignedCompany": "Not signed for the company yet",
+    "notSignedPerson": "Not signed by the person yet",
+    "signatureNote": "A signature here is a click with a timestamp and a side. There is no wallet signature and no PDF: print this page if you need a paper copy.",
+    "onlyOwnerSigns": "Only the company owner signs for the company.",
+    "conditions": "Terms",
+    "lastDay": "Last working day: {date}",
+    "resign": "Submit a resignation",
+    "noticeFromCompany": "Send a termination notice",
+    "reasonLabel": "Reason",
+    "reason": {
+      "own_wish": "My own decision",
+      "mutual": "By mutual agreement",
+      "new_job": "Moving to another job",
+      "relocation": "Relocation",
+      "personal": "Personal circumstances",
+      "project_end": "End of the project",
+      "probation": "Probation not passed",
+      "redundancy": "Redundancy",
+      "performance": "Performance",
+      "misconduct": "Breach of duties"
+    },
+    "reasonOther": "Other",
+    "commentLabel": "Comment",
+    "commentHint": "Write it or dictate it. Required when the reason is “Other”.",
+    "lastDayLabel": "Last working day",
+    "lastDayHint": "Counted from today by the notice period. A later day is allowed, an earlier one is not.",
+    "submit": "Submit",
+    "withdrawResignation": "Withdraw the resignation",
+    "accept": "Accept",
+    "acceptWithDate": "Accept with another date",
+    "acknowledge": "Acknowledge receipt",
+    "terminationTitle": "Leaving",
+    "terminationState": {
+      "SUBMITTED": "Submitted",
+      "ACCEPTED": "Accepted",
+      "WITHDRAWN": "Withdrawn",
+      "DONE": "Completed"
+    },
+    "terminationByPerson": "Resignation by the person",
+    "terminationByCompany": "Termination notice by the company",
+    "submittedAt": "Submitted {date}",
+    "requestedLastDay": "Requested last working day: {date}",
+    "agreedLastDay": "Agreed last working day: {date}",
+    "accessNote": "Access to the cabinet closes by itself on the last working day.",
+    "noPdf": "No PDF yet: print the page if you need a copy.",
+    "staffCount": "Contracts in force: {count}",
+    "error": {
+      "kind_invalid": "Choose the kind of contract.",
+      "position_required": "Name the position.",
+      "role_invalid": "Choose a cabinet role from the list.",
+      "rate_required": "An employment contract needs a rate.",
+      "rate_invalid": "Enter the rate as a number.",
+      "currency_invalid": "Choose a currency from the list.",
+      "unit_invalid": "Choose what the rate is per.",
+      "hours_invalid": "Hours per week: a whole number up to 80.",
+      "schedule_too_long": "The schedule note is too long.",
+      "start_invalid": "Enter the start date.",
+      "probation_invalid": "Probation must end after the start date and within 12 months.",
+      "notice_invalid": "Notice period: a whole number of days from 1 to 180.",
+      "notice_below_minimum": "The country allows no less than {minimum} days of notice period.",
+      "terms_too_long": "The wording is too long.",
+      "reason_invalid": "Choose a reason.",
+      "comment_required": "Reason “Other” needs a comment.",
+      "comment_too_long": "The comment is too long.",
+      "last_day_invalid": "Check the date.",
+      "last_day_too_soon": "The earliest last working day is {earliest}.",
+      "unauth": "Sign in first.",
+      "forbidden": "You cannot do this.",
+      "not_found": "Not found.",
+      "not_draft": "Only a draft can be edited — withdraw it and make a new one.",
+      "not_sent": "The contract is not waiting for a signature.",
+      "not_active": "The contract is not in force.",
+      "already_live": "There is already a live contract with this person.",
+      "self": "You cannot make a contract with yourself.",
+      "not_submitted": "Nothing is waiting for a decision.",
+      "not_yours": "This is not your contract.",
+      "user_not_found": "No Trientes account with this username or email.",
+      "no_termination": "Nothing is waiting for a decision.",
+      "not_member_role": "Choose a cabinet role."
+    },
+    "cancel": "Cancel",
+    "withdrawNotice": "Withdraw the notice",
+    "personRow": "Employee"
   }
 }

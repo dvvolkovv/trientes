@@ -176,6 +176,16 @@ export const PERSONAL_SURFACE: Record<string, SurfaceEntry> = {
   // «опубликовать». Документ принадлежит предприятию и переживает уход
   // сотрудника (`SetNull`), а в выгрузку не идёт: это не сведения о человеке.
   CompanyTerms: { included: false, why: "journal" },
+  /**
+   * Трудовой договор (слайс HK): выгружаем — это документ **о нём самом**: должность,
+   * ставка, график и даты. Строка уходит каскадом вместе с записью, а живой договор
+   * удаление и вовсе **держит** (препятствие `live_employment`): у него вторая сторона, и
+   * уйти посреди обязательств со сроком предупреждения нельзя (то же правило, что у
+   * незакрытого заказа услуги).
+   */
+  EmploymentContract: { included: true },
+  /** Заявление об увольнении: его слова и его причина — выгружаем. */
+  EmploymentTermination: { included: true },
   CompanyDocument: { included: false, why: "journal" },
   CompanyRevision: { included: false, why: "journal" },
   CompanyPoint: { included: false, why: "journal" },

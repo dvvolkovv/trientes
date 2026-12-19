@@ -55,6 +55,7 @@ let referralCode = "";
 let proUserId = "";
 let publicUsername = "";
 let serviceId = "";
+let contractId = "";
 
 test.beforeAll(async () => {
   const suffix = randomBytes(4).toString("hex");
@@ -831,6 +832,47 @@ test.beforeAll(async () => {
     select: { code: true },
   });
   referralCode = referral.code;
+
+  // Трудовой договор с заявлением об увольнении (слайс HK): карточка условий, подписи и
+  // строка заявления с комментарием — пустой раздел мерить бессмысленно (находка CC).
+  const contract = await prisma.employmentContract.create({
+    data: {
+      companyId,
+      userId: proUserId,
+      number: 1,
+      state: "ACTIVE",
+      kind: "EMPLOYMENT",
+      position: "Старший бариста кофейни на Староместской площади",
+      role: "EDITOR",
+      rateAmount: "2400.00",
+      rateCurrency: "EUR",
+      rateUnit: "MONTH",
+      hoursPerWeek: 38,
+      scheduleNote: "пн–пт, 9:00–17:00, два выходных подряд",
+      startDate: new Date("2026-02-01"),
+      probationUntil: new Date("2026-05-01"),
+      noticeDays: 30,
+      terms: "Расторжение по соглашению сторон или с предупреждением за тридцать календарных дней.",
+      language: "ru",
+      country: "AT",
+      signedByPersonAt: new Date("2026-01-20"),
+      signedByCompanyAt: new Date("2026-01-21"),
+      signedByCompanyId: userId,
+      lastDay: new Date("2027-01-20"),
+    },
+    select: { id: true },
+  });
+  contractId = contract.id;
+  await prisma.employmentTermination.create({
+    data: {
+      contractId: contract.id,
+      initiator: "PERSON",
+      reasonKey: "relocation",
+      comment: "Переезжаю в другую страну, предупреждаю заранее — передам дела сменщику.",
+      requestedLastDay: new Date("2027-01-20"),
+      submittedById: proUserId,
+    },
+  });
 });
 
 test.afterAll(async () => {
@@ -943,6 +985,10 @@ test("экраны кабинета предприятия не ездят по 
     // Приём платежей (слайс CP): номер магазина, номер ссылки и код — самые длинные
     // неразрывные строки кабинета, и ровно они уезжают вбок на 280 px.
     `${base}/payments`,
+    // Сотрудники и трудовые договоры (слайс HK): карточка условий с длинной должностью,
+    // подписи и строка заявления с комментарием.
+    `${base}/staff`,
+    `/ru/cabinet/contracts/${contractId}`,
     // Подтверждение личности: шаг посреди этой же работы.
     "/ru/cabinet/reauth",
     // Приглашения в участники паспорта (слайс ED): карточка с выбором предприятия

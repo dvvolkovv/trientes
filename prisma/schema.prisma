@@ -28,58 +28,65 @@ enum StaffLevel {
 }
 
 model User {
-  id                  String               @id @default(cuid())
-  email               String?              @unique
-  name                String?
-  image               String?
-  username            String?              @unique
-  passwordHash        String?
-  firstName           String?
-  lastName            String?
-  phone               String?
-  role                Role                 @default(USER)
-  preferredLocale     String               @default("en")
-  preferredCurrency   String               @default("USD")
-  preferredTheme      String               @default("system")
-  emailVerified       DateTime?
+  id                    String                  @id @default(cuid())
+  email                 String?                 @unique
+  name                  String?
+  image                 String?
+  username              String?                 @unique
+  passwordHash          String?
+  firstName             String?
+  lastName              String?
+  phone                 String?
+  role                  Role                    @default(USER)
+  preferredLocale       String                  @default("en")
+  preferredCurrency     String                  @default("USD")
+  preferredTheme        String                  @default("system")
+  emailVerified         DateTime?
   /// Когда у записи последний раз сменился канал связи — почта или Telegram (CP).
   /// Смена канала замораживает установку и смену ссылки оплаты на 24 часа: иначе
   /// захватчик сначала заменит канал на свой, и 24 часа отложенной смены пройдут
   /// молча. Сообщение о самой смене уходит на **старый** канал.
-  contactChangedAt    DateTime?
-  createdAt           DateTime             @default(now())
-  courseAccess        CourseAccess[]       @relation("CourseAccessUser")
-  courseGrants        CourseAccess[]       @relation("CourseAccessGrantedBy")
-  accounts            Account[]
-  sessions            Session[]
-  companyTermsPublished CompanyTerms[] @relation("CompanyTermsPublisher")
-  watchlist           Watchlist[]
-  exchangeWatchlist   ExchangeWatchlist[]
-  cardWatchlist       CardWatchlist[]
-  coinRatings         CoinRating[]
-  coinRequests        CoinRequest[]
-  adminAddedCoins     Coin[]               @relation("AdminCoinAdditions")
-  reviewedRequests    CoinRequest[]        @relation("RequestReviewer")
-  auditLogs           AdminAuditLog[]      @relation("AdminAuditActor")
-  companies           Company[]
-  registeredExchanges RegisteredExchange[]
-  reviewedPoints      CompanyPoint[]       @relation("PointReviewer")
-  reviewedCompanies   Company[]            @relation("CompanyReviewer")
-  loginAttempts       LoginAttempt[]
-  passwordResets      PasswordResetToken[] @relation("PasswordResets")
-  ownedFintechs       FintechCompany[]     @relation("FintechOwner")
-  reviewedFintechs    FintechCompany[]     @relation("FintechReviewer")
-  priceAlerts         PriceAlert[]
-  geoAlerts           GeoAlert[]
-  companyMemberships  CompanyMember[]
-  companyActions      CompanyActionLog[]
-  tasksCreated        CompanyTask[]        @relation("CompanyTaskAuthor")
-  tasksAssigned       CompanyTask[]        @relation("CompanyTaskAssignee")
-  tasksTaken          CompanyTask[]        @relation("CompanyTaskTaker")
-  tasksClosed         CompanyTask[]        @relation("CompanyTaskCloser")
-  chatMessages        CompanyChatMessage[] @relation("CompanyChatAuthor")
-  companyAds          CompanyAd[]          @relation("CompanyAdAuthor")
-  sales               Sale[]               @relation("SaleBuyer")
+  contactChangedAt      DateTime?
+  createdAt             DateTime                @default(now())
+  courseAccess          CourseAccess[]          @relation("CourseAccessUser")
+  courseGrants          CourseAccess[]          @relation("CourseAccessGrantedBy")
+  accounts              Account[]
+  sessions              Session[]
+  companyTermsPublished CompanyTerms[]          @relation("CompanyTermsPublisher")
+  /// Трудовые договоры человека и договоры, которые он подписал от имени предприятия
+  /// (слайс HK).
+  employmentContracts   EmploymentContract[]    @relation("EmploymentPerson")
+  employmentSigned      EmploymentContract[]    @relation("EmploymentCompanySigner")
+  employmentSent        EmploymentContract[]    @relation("EmploymentSender")
+  terminationsSubmitted EmploymentTermination[] @relation("TerminationAuthor")
+  terminationsDecided   EmploymentTermination[] @relation("TerminationDecider")
+  watchlist             Watchlist[]
+  exchangeWatchlist     ExchangeWatchlist[]
+  cardWatchlist         CardWatchlist[]
+  coinRatings           CoinRating[]
+  coinRequests          CoinRequest[]
+  adminAddedCoins       Coin[]                  @relation("AdminCoinAdditions")
+  reviewedRequests      CoinRequest[]           @relation("RequestReviewer")
+  auditLogs             AdminAuditLog[]         @relation("AdminAuditActor")
+  companies             Company[]
+  registeredExchanges   RegisteredExchange[]
+  reviewedPoints        CompanyPoint[]          @relation("PointReviewer")
+  reviewedCompanies     Company[]               @relation("CompanyReviewer")
+  loginAttempts         LoginAttempt[]
+  passwordResets        PasswordResetToken[]    @relation("PasswordResets")
+  ownedFintechs         FintechCompany[]        @relation("FintechOwner")
+  reviewedFintechs      FintechCompany[]        @relation("FintechReviewer")
+  priceAlerts           PriceAlert[]
+  geoAlerts             GeoAlert[]
+  companyMemberships    CompanyMember[]
+  companyActions        CompanyActionLog[]
+  tasksCreated          CompanyTask[]           @relation("CompanyTaskAuthor")
+  tasksAssigned         CompanyTask[]           @relation("CompanyTaskAssignee")
+  tasksTaken            CompanyTask[]           @relation("CompanyTaskTaker")
+  tasksClosed           CompanyTask[]           @relation("CompanyTaskCloser")
+  chatMessages          CompanyChatMessage[]    @relation("CompanyChatAuthor")
+  companyAds            CompanyAd[]             @relation("CompanyAdAuthor")
+  sales                 Sale[]                  @relation("SaleBuyer")
 
   /// Автоматизация (слайс CO): кто завёл правило и webhook, чьё действие родило событие.
   companyEvents   CompanyEvent[]   @relation("CompanyEventActor")
@@ -380,7 +387,8 @@ model CompanyTeamRole {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
-  members CompanyMember[]
+  members            CompanyMember[]
+  EmploymentContract EmploymentContract[]
 
   @@unique([companyId, name])
   @@index([companyId])
@@ -1458,13 +1466,16 @@ model Company {
   /// реестра `BUSINESS_ACTIVITIES`. Пустой список означает «показываем все модули», а не
   /// «ничего не нужно»: иначе выкладка молча отняла бы кабинет у живых предприятий,
   /// которые видов деятельности не называли никогда (fail-open, приём FV).
-  saleTerms       CompanyTerms[]
-  activities      String[]        @default([])
+  saleTerms           CompanyTerms[]
+  /// Трудовые договоры предприятия и сквозной номер договора (приём `saleSeq` в CK).
+  employmentContracts EmploymentContract[]
+  contractSeq         Int                  @default(0)
+  activities          String[]             @default([])
   /// Поимённые «вкл» и «выкл» модулей владельцем поверх автоматического набора. Готовый
   /// набор модулей тут не храним: новый модуль, дописанный в реестр, не пришёл бы ни одной
   /// живой компании (критерий приёмки 6 ТЗ).
-  moduleOverrides Json?
-  supportTickets  SupportTicket[]
+  moduleOverrides     Json?
+  supportTickets      SupportTicket[]
 
   @@index([ownerUserId])
   @@index([status, createdAt])
@@ -4970,7 +4981,7 @@ model Sale {
   serviceInvoice String?
   /// Версия правил продажи продавца на момент покупки. Снимок: правка правил
   /// старые покупки не трогает (дословно пункт 4 ТЗ).
-  termsVersion Int?
+  termsVersion   Int?
 
   status        SaleStatus @default(COMPLETED)
   cancelledAt   DateTime?
@@ -7548,29 +7559,39 @@ model CountryProfile {
   /// не гасит и ставок не переписывает — налоговое право мы не исполняем (решение DR).
   /// Ставки с видами деятельности, к которым они применяются: `[{percent, activities[]}]`;
   /// пустой список видов — общая ставка страны.
-  taxRates Json?
+  taxRates           Json?
   /// Предлагаемый режим: `VAT` или `NOT_VAT`. «Не знаем» — это отсутствие предложения.
   taxRegimeSuggested String?
   /// Валюта порогов: «порог 35 000» без валюты числом не является (правила CK, CL, EI).
-  taxCurrency String?
+  taxCurrency        String?
   /// Пороги страны: малое предприятие, OSS, обязанность кассового аппарата.
   smallBusinessLimit Int?
   smallBusinessNote  String?
   ossLimit           Int?
   cashRegisterLimit  Int?
   /// Вид учёта (`SIMPLE` — доходы и расходы, `DOUBLE` — двойная запись) и порог перехода.
-  bookkeeping      String?
-  bookkeepingLimit Int?
+  bookkeeping        String?
+  bookkeepingLimit   Int?
   /// Декларация по НДС: `MONTHLY` | `QUARTERLY` | `ANNUAL` | `NONE`, и сроки словами.
-  vatFiling  String?
-  filingNote String?
+  vatFiling          String?
+  filingNote         String?
   /// Обязательные поля чека и счёта — ключи закрытого реестра. Это перечень для продавца;
   /// сам чек он не меняет: чего нет в данных, мы не обещаем (правило BE).
-  receiptFields String[]
+  receiptFields      String[]
   /// Своя дата проверки налоговой части: правила товаров сверяет юрист (EP), налоговую
   /// часть — налоговый консультант страны, и одна дата на две темы соврала бы.
-  taxReviewedOn   DateTime?
-  taxReviewedNote String?
+  taxReviewedOn      DateTime?
+  taxReviewedNote    String?
+
+  /// Кадровая часть профиля (слайс HK, ТЗ: «шаблоны договоров, заявлений и сроки
+  /// предупреждения задаются в профиле страны»). Срок предупреждения об увольнении в днях —
+  /// законный минимум страны: договор вправе назвать больший срок и не вправе меньший
+  /// (приём законного минимума возврата в HC). Пусто — минимума не знаем, и дверь не
+  /// запираем (fail-open EP). Прозу шаблонов тут не держим: текст трудового договора
+  /// пишет юрист страны, и сочинять его за него нельзя (решение HC о шаблоне, который
+  /// заполняет поля, а не пишет текст).
+  noticeDays     Int?
+  employmentNote String?
 
   /// Заметка платформы словами: что именно проверять. Показывается продавцу как есть.
   note String? @db.Text
@@ -8140,4 +8161,155 @@ model CompanyTerms {
 
   @@unique([companyId, version])
   @@index([companyId, publishedAt])
+}
+
+/// Вид договора (слайс HK, ТЗ: «трудовой или договор услуг для самозанятого»).
+enum EmploymentKind {
+  EMPLOYMENT
+  SERVICES
+}
+
+/// Состояние договора. `SENT` — отправлен человеку и ждёт его подписи; `ACTIVE` —
+/// подписан обеими сторонами и членство заведено; `ENDED` — последний рабочий день прошёл.
+enum EmploymentState {
+  DRAFT
+  SENT
+  ACTIVE
+  DECLINED
+  WITHDRAWN
+  ENDED
+}
+
+/// Единица ставки: за час, за день, за месяц.
+enum RateUnit {
+  HOUR
+  DAY
+  MONTH
+}
+
+/// Кто расстаётся: человек подал заявление или компания прислала уведомление.
+enum TerminationInitiator {
+  PERSON
+  COMPANY
+}
+
+/// Состояние заявления или уведомления об увольнении.
+enum TerminationState {
+  SUBMITTED
+  ACCEPTED
+  WITHDRAWN
+  DONE
+}
+
+/// Трудовой договор или договор услуг между предприятием и человеком (слайс HK).
+///
+/// Документ со снимком условий и **двумя подписями**: подпись здесь — нажатие с отметкой
+/// времени и стороной (дословно решение DE), кошельковой подписи в проекте нет. Членство в
+/// команде заводит подпись человека, и у членства один автор — `grantMembership`
+/// (правило BI). Роль `OWNER` договором не выдаётся: иначе кадровик, готовящий договор,
+/// завёл бы владельца, то есть запрет `self_grant` (AS) обходился бы через второго человека.
+model EmploymentContract {
+  id        String  @id @default(cuid())
+  companyId String
+  company   Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User    @relation("EmploymentPerson", fields: [userId], references: [id], onDelete: Cascade)
+
+  /// Сквозной номер договора у предприятия: 1, 2, 3…
+  number Int
+
+  kind  EmploymentKind  @default(EMPLOYMENT)
+  state EmploymentState @default(DRAFT)
+
+  /// Должность словами и роль в кабинете после подписи.
+  position String
+  role     CompanyRole      @default(VIEWER)
+  roleId   String?
+  teamRole CompanyTeamRole? @relation(fields: [roleId], references: [id], onDelete: SetNull)
+
+  /// Ставка. У трудового договора обязательна, у договора услуг — нет: у самозанятого цена
+  /// живёт в смете заказа (DE), и выдуманная ставка была бы вторым автором того же числа.
+  rateAmount   Decimal? @db.Decimal(14, 2)
+  rateCurrency String?
+  rateUnit     RateUnit @default(MONTH)
+
+  /// График: часов в неделю числом и словами («пн–пт, 9:00–17:00»).
+  hoursPerWeek Int?
+  scheduleNote String?
+
+  /// Даты: начало работы, конец испытательного срока, срок предупреждения об увольнении.
+  startDate      DateTime
+  probationUntil DateTime?
+  noticeDays     Int       @default(14)
+
+  /// Условия расторжения и прочая проза предприятия. Машинного перевода у документа нет
+  /// (решение BB): юридически действует текст на языке оригинала.
+  terms    String?
+  language String  @default("en")
+  /// Страна предприятия на момент отправки: по ней считался законный минимум срока.
+  country  String?
+
+  /// Снимок условий на момент отправки человеку — он и есть то, что человек подписал.
+  snapshot Json?
+
+  sentAt   DateTime?
+  sentById String?
+  sentBy   User?     @relation("EmploymentSender", fields: [sentById], references: [id], onDelete: SetNull)
+
+  signedByPersonAt  DateTime?
+  signedByCompanyAt DateTime?
+  signedByCompanyId String?
+  signedByCompany   User?     @relation("EmploymentCompanySigner", fields: [signedByCompanyId], references: [id], onDelete: SetNull)
+
+  declinedAt  DateTime?
+  withdrawnAt DateTime?
+
+  /// Последний рабочий день и конец договора.
+  endedAt DateTime?
+  lastDay DateTime?
+
+  terminations EmploymentTermination[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([companyId, number])
+  @@index([companyId, state])
+  @@index([userId, state])
+  @@index([state, lastDay])
+}
+
+/// Заявление сотрудника или уведомление компании о расставании (слайс HK).
+///
+/// Одна модель на обе стороны: правило «уйти можно одной кнопкой» заменено заявлением, и
+/// зеркально компания обязана уведомлять, иначе договор обходился бы удалением из команды.
+model EmploymentTermination {
+  id         String             @id @default(cuid())
+  contractId String
+  contract   EmploymentContract @relation(fields: [contractId], references: [id], onDelete: Cascade)
+
+  initiator TerminationInitiator
+  state     TerminationState     @default(SUBMITTED)
+
+  /// Причина — ключ реестра в коде (развилка DX: словам нужны тринадцать языков).
+  reasonKey String
+  /// Комментарий словами: набран или надиктован существующим голосовым вводом (GJ).
+  comment   String?
+
+  /// Последний рабочий день: запрошенный подателем и согласованный другой стороной.
+  requestedLastDay DateTime
+  agreedLastDay    DateTime?
+
+  submittedAt   DateTime @default(now())
+  submittedById String?
+  submittedBy   User?    @relation("TerminationAuthor", fields: [submittedById], references: [id], onDelete: SetNull)
+
+  /// Принятие другой стороной; у уведомления компании это отметка о получении сотрудником.
+  decidedAt   DateTime?
+  decidedById String?
+  decidedBy   User?     @relation("TerminationDecider", fields: [decidedById], references: [id], onDelete: SetNull)
+
+  withdrawnAt DateTime?
+
+  @@index([contractId, submittedAt])
 }

@@ -2276,7 +2276,8 @@
       "attestations": "Confirmaciones de expertos",
       "specialists": "Especialistas y ofertas",
       "terms": "Condiciones de venta",
-      "accounting": "Contabilidad"
+      "accounting": "Contabilidad",
+      "staff": "Personal y contratos"
     },
     "tileUnit": {
       "points": "{count} en el mapa",
@@ -2307,7 +2308,8 @@
       "attestations": "solicitudes: {count}",
       "specialists": "Ofertas enviadas: {count}",
       "terms": "versión {count}",
-      "accounting": "documentos en 30 días"
+      "accounting": "documentos en 30 días",
+      "staff": "contratos en vigor"
     },
     "tileEmpty": "nada todavía",
     "tileBadge": {
@@ -2852,8 +2854,13 @@
       "leaveErrors": {
         "unauth": "Vuelve a iniciar sesión.",
         "not_member": "No estás en este equipo.",
-        "last_owner": "Eres el único propietario — transfiere la empresa primero."
-      }
+        "last_owner": "Eres el único propietario — transfiere la empresa primero.",
+        "contract_live": "Trabajas aquí bajo contrato; presenta una renuncia en lugar de salir"
+      },
+      "leaveBlockedByContract": "Trabajas aquí bajo contrato: para irte debes presentar tu renuncia con el preaviso correspondiente",
+      "myContract": "Mi contrato",
+      "contractState": "Contrato núm. {number} · {state}",
+      "openContract": "Abrir el contrato"
     },
     "exchanges": {
       "title": "Mis exchanges",
@@ -5130,6 +5137,48 @@
         "text": "🤝 Invitación de equipo a “{company}”: rechazada por {who}."
       },
       "someone": "Alguien"
+    },
+    "employment": {
+      "sent": {
+        "subject": "Contrato laboral de {company}",
+        "text": "📄 {company} te envió un contrato para el puesto de {position}. Léelo y fírmalo en tu gabinete."
+      },
+      "signed": {
+        "subject": "Contrato firmado: {position}",
+        "text": "✍️ El contrato para {position} está firmado y la persona se ha incorporado al equipo."
+      },
+      "declined": {
+        "subject": "Contrato rechazado: {position}",
+        "text": "La persona rechazó el contrato para {position}."
+      },
+      "withdrawn": {
+        "subject": "Contrato retirado: {position}",
+        "text": "La empresa retiró el contrato sin firmar para {position}."
+      },
+      "resignation": {
+        "subject": "Renuncia: {position}",
+        "text": "📝 Se recibió una renuncia para {position}. Último día de trabajo solicitado: {lastDay}."
+      },
+      "notice": {
+        "subject": "Notificación de despido de {company}",
+        "text": "{company} te ha enviado una notificación de despido. Último día de trabajo: {lastDay}."
+      },
+      "accepted": {
+        "subject": "Renuncia aceptada: {position}",
+        "text": "Tu renuncia ha sido aceptada. Último día de trabajo: {lastDay}."
+      },
+      "acknowledged": {
+        "subject": "Aviso recibido: {position}",
+        "text": "La persona confirmó la recepción del aviso de despido. Último día de trabajo: {lastDay}."
+      },
+      "ended": {
+        "subject": "Ha pasado el último día de trabajo: {position}",
+        "text": "Tu contrato para {position} ha terminado y el acceso al gabinete está cerrado. Tu perfil, calificación e historial laboral se quedan contigo."
+      },
+      "endedCompany": {
+        "subject": "Contrato finalizado: {position}",
+        "text": "Ha pasado el último día de trabajo; el acceso al gabinete para {position} está cerrado."
+      }
     }
   },
   "captcha": {
@@ -8307,6 +8356,16 @@
       "ATTESTATION_ISSUED": "Confirmación firmada",
       "ATTESTATION_DECLINED": "Confirmación rechazada",
       "ATTESTATION_REVOKED": "Confirmación retirada",
+      "CONTRACT_SENT": "Contrato de trabajo enviado",
+      "CONTRACT_SIGNED": "Contrato firmado por la persona",
+      "CONTRACT_COMPANY_SIGNED": "Contrato firmado por la empresa",
+      "CONTRACT_DECLINED": "Contrato rechazado por la persona",
+      "CONTRACT_WITHDRAWN": "Contrato retirado",
+      "CONTRACT_ENDED": "Contrato finalizado",
+      "TERMINATION_SUBMITTED": "Renuncia presentada",
+      "TERMINATION_NOTICE_SENT": "Aviso de despido enviado",
+      "TERMINATION_ACCEPTED": "Terminación aceptada",
+      "TERMINATION_WITHDRAWN": "Terminación retirada",
       "PRODUCT_IMAGE_GENERATED": "Imagen de producto creada con IA",
       "PRODUCT_IMAGE_SAVED": "Imagen de IA guardada en el pasaporte",
       "COMPANY_ACTIVITIES_SET": "Actividades comerciales establecidas",
@@ -13110,5 +13169,148 @@
       "warehouses": "Almacenes: stock, lotes y precios de compra",
       "note": "El cierre de periodo y los asientos manuales no están aquí: ambos necesitan una línea almacenada que no se pueda recalcular, y los añadimos junto con el rol de asesor fiscal que los solicita"
     }
+  },
+  "employment": {
+    "title": "Personal y contratos",
+    "subtitle": "Contratación por contrato: condiciones, dos firmas, renuncia con período de preaviso. Las hojas de horas y los recibos de salario llegan más tarde",
+    "backToCompany": "Empresa",
+    "empty": "Aún no hay contratos. Crea uno para una persona que ya tenga una cuenta de Trientes.",
+    "newContract": "Nuevo contrato",
+    "personLabel": "Usuario o correo electrónico de la persona",
+    "personHint": "La persona ya debe tener una cuenta de Trientes — invítala primero si no la tiene.",
+    "kindLabel": "Tipo de contrato",
+    "kind": {
+      "EMPLOYMENT": "Laboral",
+      "SERVICES": "Servicios (autónomo)"
+    },
+    "positionLabel": "Puesto",
+    "roleLabel": "Rol de gabinete tras la firma",
+    "roleHint": "Propietario no puede concederse mediante contrato: eso permitiría que un contrato otorgara el derecho de otorgar derechos.",
+    "teamRoleLabel": "Rol en el equipo (opcional)",
+    "teamRoleNone": "Derechos heredados (el editor ve todas las secciones)",
+    "rateLabel": "Tarifa",
+    "rateHint": "Obligatoria para un contrato laboral. Para un contrato de servicios, el precio figura en el presupuesto del pedido",
+    "currencyLabel": "Moneda",
+    "rateUnitLabel": "Por",
+    "rateUnit": {
+      "HOUR": "hora",
+      "DAY": "día",
+      "MONTH": "mes"
+    },
+    "hoursLabel": "Horas por semana",
+    "scheduleLabel": "Horario en palabras",
+    "schedulePlaceholder": "Lun–Vie, 9:00–17:00",
+    "startLabel": "Fecha de inicio",
+    "probationLabel": "Período de prueba hasta (opcional)",
+    "noticeLabel": "Período de preaviso, días",
+    "noticeHint": "El mínimo legal del país de la empresa, si lo conocemos, no se puede reducir",
+    "noticeMinimum": "Mínimo del país: {days} días",
+    "noticeNoMinimum": "No guardamos el período de preaviso para este país — consulta a un abogado",
+    "termsLabel": "Términos de terminación y demás redacción",
+    "termsHint": "Redactado por la empresa: Trientes no redacta contratos laborales. Legalmente aplica el texto en el idioma original",
+    "save": "Guardar borrador",
+    "send": "Enviar a la persona",
+    "sign": "Firmar en nombre de la empresa",
+    "withdraw": "Retirar",
+    "withdrawAgain": "Retirar — pulsa de nuevo",
+    "signPerson": "Firmar el contrato",
+    "declinePerson": "Rechazar",
+    "declineAgain": "Rechazar — pulsa de nuevo",
+    "open": "Abrir contrato",
+    "state": {
+      "DRAFT": "Borrador",
+      "SENT": "Esperando la firma de la persona",
+      "ACTIVE": "En vigor",
+      "DECLINED": "Rechazado por la persona",
+      "WITHDRAWN": "Retirado",
+      "ENDED": "Finalizado"
+    },
+    "number": "Contrato n.º {number}",
+    "signatures": "Firmas",
+    "signedPerson": "Firmado por la persona: {date}",
+    "signedCompany": "Firmado en nombre de la empresa: {date} ({who})",
+    "notSignedCompany": "Aún no firmado en nombre de la empresa",
+    "notSignedPerson": "Aún no firmado por la persona",
+    "signatureNote": "Una firma aquí es un clic con marca de tiempo y lado. No hay firma de monedero ni PDF: imprime esta página si necesitas una copia en papel.",
+    "onlyOwnerSigns": "Solo el propietario de la empresa firma en nombre de la empresa.",
+    "conditions": "Términos",
+    "lastDay": "Último día de trabajo: {date}",
+    "resign": "Presentar una renuncia",
+    "noticeFromCompany": "Enviar una notificación de despido",
+    "reasonLabel": "Motivo",
+    "reason": {
+      "own_wish": "Por decisión propia",
+      "mutual": "De mutuo acuerdo",
+      "new_job": "Cambio a otro trabajo",
+      "relocation": "Traslado",
+      "personal": "Circunstancias personales",
+      "project_end": "Fin del proyecto",
+      "probation": "Período de prueba no superado",
+      "redundancy": "Redundancia",
+      "performance": "Rendimiento",
+      "misconduct": "Incumplimiento de deberes"
+    },
+    "reasonOther": "Otro",
+    "commentLabel": "Comentario",
+    "commentHint": "Escríbelo o dictálo. Obligatorio cuando el motivo es “Otro”.",
+    "lastDayLabel": "Último día de trabajo",
+    "lastDayHint": "Se cuenta desde hoy según el período de preaviso. Se permite un día posterior, uno anterior no",
+    "submit": "Enviar",
+    "withdrawResignation": "Retirar la renuncia",
+    "accept": "Aceptar",
+    "acceptWithDate": "Aceptar con otra fecha",
+    "acknowledge": "Acusar recibo",
+    "terminationTitle": "Salida",
+    "terminationState": {
+      "SUBMITTED": "Enviado",
+      "ACCEPTED": "Aceptado",
+      "WITHDRAWN": "Retirado",
+      "DONE": "Completado"
+    },
+    "terminationByPerson": "Renuncia por parte de la persona",
+    "terminationByCompany": "Notificación de despido por parte de la empresa",
+    "submittedAt": "Enviado {date}",
+    "requestedLastDay": "Último día de trabajo solicitado: {date}",
+    "agreedLastDay": "Último día de trabajo acordado: {date}",
+    "accessNote": "El acceso al panel se cierra automáticamente el último día laboral",
+    "noPdf": "Aún no hay PDF: imprime la página si necesitas una copia.",
+    "staffCount": "Contratos en vigor: {count}",
+    "error": {
+      "kind_invalid": "Elige el tipo de contrato.",
+      "position_required": "Indica el puesto.",
+      "role_invalid": "Elige un cargo de gabinete de la lista.",
+      "rate_required": "Un contrato laboral necesita una tarifa.",
+      "rate_invalid": "Introduce la tarifa como un número.",
+      "currency_invalid": "Elige una moneda de la lista.",
+      "unit_invalid": "Elige a qué corresponde la tarifa.",
+      "hours_invalid": "Horas por semana: un número entero de hasta 80.",
+      "schedule_too_long": "La nota sobre el horario es demasiado larga.",
+      "start_invalid": "Introduce la fecha de inicio.",
+      "probation_invalid": "El período de prueba debe terminar después de la fecha de inicio y dentro de 12 meses.",
+      "notice_invalid": "Período de preaviso: un número entero de días de 1 a 180.",
+      "notice_below_minimum": "El país permite no menos de {minimum} días de período de preaviso",
+      "terms_too_long": "El texto es demasiado largo.",
+      "reason_invalid": "Elige un motivo.",
+      "comment_required": "El motivo «Otro» necesita un comentario.",
+      "comment_too_long": "El comentario es demasiado largo.",
+      "last_day_invalid": "Revisa la fecha.",
+      "last_day_too_soon": "El último día laborable más temprano es {earliest}.",
+      "unauth": "Inicia sesión primero.",
+      "forbidden": "No puedes hacer esto.",
+      "not_found": "No encontrado.",
+      "not_draft": "Solo se puede editar un borrador: retíralo y haz uno nuevo.",
+      "not_sent": "El contrato no está a la espera de firma.",
+      "not_active": "El contrato no está en vigor.",
+      "already_live": "Ya hay un contrato activo con esta persona.",
+      "self": "No puedes hacer un contrato contigo mismo.",
+      "not_submitted": "No hay nada a la espera de una decisión.",
+      "not_yours": "Este no es tu contrato.",
+      "user_not_found": "No hay una cuenta de Trientes con este nombre de usuario o correo electrónico.",
+      "no_termination": "No hay nada a la espera de una decisión.",
+      "not_member_role": "Elige un cargo de gabinete."
+    },
+    "cancel": "Cancelar",
+    "withdrawNotice": "Retirar el preaviso",
+    "personRow": "Empleado"
   }
 }

@@ -63,6 +63,7 @@ describe("препятствия удаления", () => {
     staffActive: false,
     ownedCompanies: [],
     liveServiceOrders: 0,
+    liveEmployment: 0,
   };
 
   it("у обычного посетителя препятствий нет", () => {
@@ -91,12 +92,19 @@ describe("препятствия удаления", () => {
     expect(deletionBlockers({ ...clean, role: "USER", staffActive: false })).toEqual([]);
   });
 
+  it("живой трудовой договор держит удаление: у него вторая сторона и срок предупреждения", () => {
+    expect(deletionBlockers({ ...clean, liveEmployment: 1 })).toEqual([
+      { code: "live_employment", count: 1 },
+    ]);
+  });
+
   it("препятствия складываются, а не прячут друг друга", () => {
     const blockers = deletionBlockers({
       role: "STAFF",
       staffActive: true,
       ownedCompanies: [{ id: "c1", name: "Лавка" }],
       liveServiceOrders: 1,
+      liveEmployment: 0,
     });
     expect(blockers.map((b) => b.code)).toEqual([
       "owns_company",

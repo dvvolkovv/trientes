@@ -2276,7 +2276,8 @@
       "attestations": "Expertenbestätigungen",
       "specialists": "Spezialisten und Angebote",
       "terms": "Verkaufsbedingungen",
-      "accounting": "Buchhaltung"
+      "accounting": "Buchhaltung",
+      "staff": "Mitarbeitende und Verträge"
     },
     "tileUnit": {
       "points": "{count} auf der Karte",
@@ -2307,7 +2308,8 @@
       "attestations": "Anfragen: {count}",
       "specialists": "Versandte Angebote: {count}",
       "terms": "Version {count}",
-      "accounting": "Dokumente in 30 Tagen"
+      "accounting": "Dokumente in 30 Tagen",
+      "staff": "laufende Verträge"
     },
     "tileEmpty": "noch nichts",
     "tileBadge": {
@@ -2852,8 +2854,13 @@
       "leaveErrors": {
         "unauth": "Melde dich erneut an.",
         "not_member": "Du bist nicht in diesem Team.",
-        "last_owner": "Du bist der einzige Inhaber — übergib das Unternehmen zuerst."
-      }
+        "last_owner": "Du bist der einzige Inhaber — übergib das Unternehmen zuerst.",
+        "contract_live": "Sie arbeiten hier auf Vertragsbasis – reichen Sie eine Kündigung ein, statt einfach zu gehen"
+      },
+      "leaveBlockedByContract": "Sie arbeiten hier auf Vertragsbasis: Ein Austritt erfordert eine Kündigung mit Kündigungsfrist",
+      "myContract": "Mein Vertrag",
+      "contractState": "Vertrag Nr. {number} · {state}",
+      "openContract": "Vertrag öffnen"
     },
     "exchanges": {
       "title": "Meine Börsen",
@@ -5130,6 +5137,48 @@
         "text": "🤝 Teameinladung zu „{company}“: abgelehnt von {who}."
       },
       "someone": "Jemand"
+    },
+    "employment": {
+      "sent": {
+        "subject": "Arbeitsvertrag von {company}",
+        "text": "📄 {company} hat dir einen Vertrag für die Position {position} geschickt. Lies ihn und unterschreibe ihn in deinem Schreibtisch."
+      },
+      "signed": {
+        "subject": "Vertrag unterschrieben: {position}",
+        "text": "✍️ Der Vertrag für {position} ist unterschrieben und die Person ist dem Team beigetreten."
+      },
+      "declined": {
+        "subject": "Vertrag abgelehnt: {position}",
+        "text": "Die Person hat den Vertrag für {position} abgelehnt."
+      },
+      "withdrawn": {
+        "subject": "Vertrag zurückgezogen: {position}",
+        "text": "Das Unternehmen hat den ununterzeichneten Vertrag für {position} zurückgezogen."
+      },
+      "resignation": {
+        "subject": "Kündigung: {position}",
+        "text": "📝 Eine Kündigung für {position} ist eingegangen. Gewünschter letzter Arbeitstag: {lastDay}."
+      },
+      "notice": {
+        "subject": "Kündigungsschreiben von {company}",
+        "text": "{company} hat dir eine Kündigung geschickt. Letzter Arbeitstag: {lastDay}"
+      },
+      "accepted": {
+        "subject": "Kündigung akzeptiert: {position}",
+        "text": "Deine Kündigung wurde akzeptiert. Letzter Arbeitstag: {lastDay}."
+      },
+      "acknowledged": {
+        "subject": "Mitteilung bestätigt: {position}",
+        "text": "Die Person hat die Kündigungsmitteilung bestätigt. Letzter Arbeitstag: {lastDay}."
+      },
+      "ended": {
+        "subject": "Letzter Arbeitstag ist vorbei: {position}",
+        "text": "Dein Vertrag für {position} ist beendet und der Zugriff auf den Schreibtisch ist geschlossen. Dein Profil, dein Rating und deine Arbeitshistorie bleiben bei dir."
+      },
+      "endedCompany": {
+        "subject": "Vertrag beendet: {position}",
+        "text": "Der letzte Arbeitstag ist vorbei; der Zugriff auf den Schreibtisch für {position} ist geschlossen."
+      }
     }
   },
   "captcha": {
@@ -8307,6 +8356,16 @@
       "ATTESTATION_ISSUED": "Bestätigung unterzeichnet",
       "ATTESTATION_DECLINED": "Bestätigung abgelehnt",
       "ATTESTATION_REVOKED": "Bestätigung widerrufen",
+      "CONTRACT_SENT": "Arbeitsvertrag versendet",
+      "CONTRACT_SIGNED": "Vertrag von der Person unterschrieben",
+      "CONTRACT_COMPANY_SIGNED": "Vertrag für das Unternehmen unterschrieben",
+      "CONTRACT_DECLINED": "Vertrag von der Person abgelehnt",
+      "CONTRACT_WITHDRAWN": "Vertrag zurückgezogen",
+      "CONTRACT_ENDED": "Vertrag beendet",
+      "TERMINATION_SUBMITTED": "Kündigung eingereicht",
+      "TERMINATION_NOTICE_SENT": "Kündigungsschreiben gesendet",
+      "TERMINATION_ACCEPTED": "Kündigung akzeptiert",
+      "TERMINATION_WITHDRAWN": "Kündigung zurückgezogen",
       "PRODUCT_IMAGE_GENERATED": "Produktbild mit KI erstellt",
       "PRODUCT_IMAGE_SAVED": "KI-Bild im Pass gespeichert",
       "COMPANY_ACTIVITIES_SET": "Geschäftstätigkeiten festgelegt",
@@ -13110,5 +13169,148 @@
       "warehouses": "Lager: Bestand, Chargen und Einkaufspreise",
       "note": "Periodenabschluss und manuelle Buchungen sind hier nicht enthalten: beides benötigt eine gespeicherte Zeile, die nicht neu berechnet werden kann, und wir fügen sie gemeinsam mit der Steuerberater‑Rolle hinzu, die sie anfordert"
     }
+  },
+  "employment": {
+    "title": "Personal und Verträge",
+    "subtitle": "Einstellung per Vertrag: Konditionen, zwei Unterschriften, Kündigung mit Kündigungsfrist. Stundennachweise und Gehaltsabrechnungen kommen später.",
+    "backToCompany": "Unternehmen",
+    "empty": "Noch keine Verträge. Erstellen Sie einen für eine Person, die bereits ein Trientes-Konto hat.",
+    "newContract": "Neuer Vertrag",
+    "personLabel": "Benutzername oder E-Mail der Person",
+    "personHint": "Die Person muss bereits ein Trientes-Konto haben – laden Sie sie zuerst ein, falls nicht.",
+    "kindLabel": "Art des Vertrags",
+    "kind": {
+      "EMPLOYMENT": "Anstellung",
+      "SERVICES": "Dienstleistungen (selbstständig)"
+    },
+    "positionLabel": "Position",
+    "roleLabel": "Cabinet-Rolle nach Unterzeichnung",
+    "roleHint": "Owner kann nicht per Vertrag vergeben werden: Ein Vertrag dürfte kein Recht verleihen, weitere Rechte zu vergeben.",
+    "teamRoleLabel": "Teamrolle (optional)",
+    "teamRoleNone": "Legacy-Rechte (Editor sieht jeden Bereich)",
+    "rateLabel": "Satz",
+    "rateHint": "Erforderlich für einen Anstellungsvertrag. Bei einem Dienstleistungsvertrag steht der Preis im Auftragsangebot.",
+    "currencyLabel": "Währung",
+    "rateUnitLabel": "Pro",
+    "rateUnit": {
+      "HOUR": "Stunde",
+      "DAY": "Tag",
+      "MONTH": "Monat"
+    },
+    "hoursLabel": "Stunden pro Woche",
+    "scheduleLabel": "Zeitplan in Worten",
+    "schedulePlaceholder": "Mo–Fr, 9:00–17:00",
+    "startLabel": "Startdatum",
+    "probationLabel": "Probezeit bis (optional)",
+    "noticeLabel": "Kündigungsfrist, Tage",
+    "noticeHint": "Das gesetzliche Minimum des Unternehmenslands, soweit bekannt, darf nicht unterschritten werden.",
+    "noticeMinimum": "Landesminimum: {days} Tage",
+    "noticeNoMinimum": "Wir führen die Kündigungsfrist für dieses Land nicht — fragen Sie eine/n Jurist/in.",
+    "termsLabel": "Kündigungsbedingungen und weitere Formulierungen",
+    "termsHint": "Vom Unternehmen verfasst: Trientes erstellt keine Arbeitsverträge. Rechtlich gilt der Text in der Originalsprache",
+    "save": "Entwurf speichern",
+    "send": "An die Person senden",
+    "sign": "Für das Unternehmen unterschreiben",
+    "withdraw": "Zurückziehen",
+    "withdrawAgain": "Zurückziehen — erneut drücken",
+    "signPerson": "Vertrag unterschreiben",
+    "declinePerson": "Ablehnen",
+    "declineAgain": "Ablehnen — erneut drücken",
+    "open": "Vertrag öffnen",
+    "state": {
+      "DRAFT": "Entwurf",
+      "SENT": "Warten auf die Unterschrift der Person",
+      "ACTIVE": "In Kraft",
+      "DECLINED": "Von der Person abgelehnt",
+      "WITHDRAWN": "Zurückgezogen",
+      "ENDED": "Beendet"
+    },
+    "number": "Vertrag Nr. {number}",
+    "signatures": "Unterschriften",
+    "signedPerson": "Von der Person unterschrieben: {date}",
+    "signedCompany": "Für das Unternehmen unterschrieben: {date} ({who})",
+    "notSignedCompany": "Für das Unternehmen noch nicht unterschrieben",
+    "notSignedPerson": "Von der Person noch nicht unterschrieben",
+    "signatureNote": "Eine Unterschrift hier ist ein Klick mit Zeitstempel und Seite. Es gibt keine Wallet-Signatur und kein PDF: Druck diese Seite aus, wenn du eine Papierkopie brauchst",
+    "onlyOwnerSigns": "Nur die/der Unternehmensinhaber:in unterschreibt für das Unternehmen",
+    "conditions": "Bedingungen",
+    "lastDay": "Letzter Arbeitstag: {date}",
+    "resign": "Kündigung einreichen",
+    "noticeFromCompany": "Kündigungsschreiben senden",
+    "reasonLabel": "Grund",
+    "reason": {
+      "own_wish": "Eigene Entscheidung",
+      "mutual": "Einvernehmliche Vereinbarung",
+      "new_job": "Wechsel in einen anderen Job",
+      "relocation": "Umzug",
+      "personal": "Persönliche Umstände",
+      "project_end": "Ende des Projekts",
+      "probation": "Probezeit nicht bestanden",
+      "redundancy": "Betriebsbedingte Kündigung",
+      "performance": "Leistung",
+      "misconduct": "Pflichtverletzung"
+    },
+    "reasonOther": "Sonstiges",
+    "commentLabel": "Kommentar",
+    "commentHint": "Schreiben oder diktieren Sie ihn. Erforderlich, wenn der Grund „Sonstiges“ ist.",
+    "lastDayLabel": "Letzter Arbeitstag",
+    "lastDayHint": "Ab heute nach der Kündigungsfrist berechnet. Ein späterer Tag ist zulässig, ein früherer nicht.",
+    "submit": "Absenden",
+    "withdrawResignation": "Kündigung zurückziehen",
+    "accept": "Annehmen",
+    "acceptWithDate": "Mit anderem Datum annehmen",
+    "acknowledge": "Eingang bestätigen",
+    "terminationTitle": "Austritt",
+    "terminationState": {
+      "SUBMITTED": "Eingereicht",
+      "ACCEPTED": "Akzeptiert",
+      "WITHDRAWN": "Zurückgezogen",
+      "DONE": "Abgeschlossen"
+    },
+    "terminationByPerson": "Kündigung durch die Person",
+    "terminationByCompany": "Kündigung durch das Unternehmen",
+    "submittedAt": "Eingereicht am {date}",
+    "requestedLastDay": "Gewünschter letzter Arbeitstag: {date}",
+    "agreedLastDay": "Vereinbarter letzter Arbeitstag: {date}",
+    "accessNote": "Der Zugang zum Cabinet endet automatisch am letzten Arbeitstag.",
+    "noPdf": "Noch kein PDF: Drucken Sie die Seite, wenn Sie eine Kopie brauchen.",
+    "staffCount": "Laufende Verträge: {count}",
+    "error": {
+      "kind_invalid": "Wählen Sie die Vertragsart.",
+      "position_required": "Geben Sie die Position an.",
+      "role_invalid": "Wählen Sie eine Cabinet-Rolle aus der Liste.",
+      "rate_required": "Ein Arbeitsvertrag benötigt einen Satz.",
+      "rate_invalid": "Geben Sie den Satz als Zahl ein.",
+      "currency_invalid": "Wählen Sie eine Währung aus der Liste.",
+      "unit_invalid": "Wählen Sie, worauf sich der Satz bezieht.",
+      "hours_invalid": "Stunden pro Woche: eine ganze Zahl bis 80.",
+      "schedule_too_long": "Die Angabe zum Arbeitszeitmodell ist zu lang.",
+      "start_invalid": "Geben Sie das Startdatum ein.",
+      "probation_invalid": "Die Probezeit muss nach dem Startdatum enden und innerhalb von 12 Monaten liegen.",
+      "notice_invalid": "Kündigungsfrist: eine ganze Anzahl von Tagen zwischen 1 und 180.",
+      "notice_below_minimum": "Das Land erlaubt eine Kündigungsfrist von mindestens {minimum} Tagen",
+      "terms_too_long": "Die Formulierung ist zu lang.",
+      "reason_invalid": "Wähle einen Grund.",
+      "comment_required": "Für den Grund „Sonstiges“ ist ein Kommentar erforderlich.",
+      "comment_too_long": "Der Kommentar ist zu lang.",
+      "last_day_invalid": "Prüfe das Datum.",
+      "last_day_too_soon": "Der frühestmögliche letzter Arbeitstag ist der {earliest}.",
+      "unauth": "Melde dich zuerst an.",
+      "forbidden": "Du kannst dies nicht tun.",
+      "not_found": "Nicht gefunden.",
+      "not_draft": "Nur ein Entwurf kann bearbeitet werden — ziehe ihn zurück und erstelle einen neuen.",
+      "not_sent": "Der Vertrag wartet nicht auf eine Unterschrift.",
+      "not_active": "Der Vertrag ist nicht in Kraft.",
+      "already_live": "Es gibt bereits einen laufenden Vertrag mit dieser Person.",
+      "self": "Du kannst keinen Vertrag mit dir selbst schließen.",
+      "not_submitted": "Nichts wartet auf eine Entscheidung.",
+      "not_yours": "Dies ist nicht dein Vertrag.",
+      "user_not_found": "Kein Trientes-Konto mit diesem Benutzernamen oder dieser E-Mail.",
+      "no_termination": "Nichts wartet auf eine Entscheidung.",
+      "not_member_role": "Wähle eine Kabinettsrolle."
+    },
+    "cancel": "Abbrechen",
+    "withdrawNotice": "Kündigung zurückziehen",
+    "personRow": "Mitarbeiter"
   }
 }

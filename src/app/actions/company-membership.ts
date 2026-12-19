@@ -10,6 +10,9 @@ import { NOT_DELETED } from "@/lib/soft-delete";
 import { logCompanyAction } from "@/lib/company-team/journal";
 import { resetPayLinkOnOwnerLoss } from "@/lib/pay-link/store";
 import { memberInviteState } from "@/lib/specialists/company-link";
+import { grantMembership } from "@/lib/company-team/membership";
+import { liveContractState } from "@/lib/employment/read";
+import { canLeaveByButton } from "@/lib/employment/rules";
 
 /**
  * Сторона человека в привязке к предприятию (слайс DD): принять приглашение,
@@ -35,6 +38,7 @@ export async function acceptCompanyInvite(input: { inviteId: string }) {
       companyId: true,
       userId: true,
       role: true,
+      invitedById: true,
       acceptedAt: true,
       declinedAt: true,
       revokedAt: true,
@@ -56,12 +60,13 @@ export async function acceptCompanyInvite(input: { inviteId: string }) {
   });
   if (claimed.count === 0) return { ok: false as const, reason: "not_pending" as const };
 
-  await prisma.companyMember.upsert({
-    where: { companyId_userId: { companyId: invite.companyId, userId } },
-    create: { companyId: invite.companyId, userId, role: invite.role },
-    // Уже член (успел принять вторую ссылку) — роль не понижаем молча: у него
-    // уже есть права, и приглашение их не отбирает.
-    update: {},
+  // Членство заводит единственный автор (`grantMembership`): вторая дверь — подписанный
+  // трудовой договор (HK), и две реализации разошлись бы (правило BI).
+  await grantMembership({
+    companyId: invite.companyId,
+    userId,
+    role: invite.role,
+    invitedById: invite.invitedById ?? null,
   });
 
   await logCompanyAction({
@@ -113,6 +118,11 @@ export async function leaveCompany(input: { companyId: string }) {
     select: { role: true },
   });
   if (!member) return { ok: false as const, reason: "not_member" as const };
+  // Договор это обязательство со сроком предупреждения, и уход одним нажатием его обходил
+  // бы: вместо кнопки — заявление об увольнении, и дверь к нему построена слайсом HK
+  // (тупик хуже обманки, правило BI).
+  const live = await liveContractState(input.companyId, userId);
+  if (!canLeaveByButton(live)) return { ok: false as const, reason: "contract_live" as const };
   // Последнего владельца не выпускаем: предприятие осталось бы без того, кто
   // управляет командой и отвечает перед модерацией (правило фазы 10).
   if (member.role === "OWNER") {

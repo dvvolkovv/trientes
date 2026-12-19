@@ -37,7 +37,7 @@
     "showOriginal": "oryginał",
     "kicker": {
       "section": "Sekcja",
-      "newsflow": "Newsflow",
+      "newsflow": "Aktualności",
       "signIn": "Logowanie",
       "newRequest": "Nowe zgłoszenie",
       "history": "Historia",
@@ -2276,7 +2276,8 @@
       "attestations": "Potwierdzenia ekspertów",
       "specialists": "Specjaliści i oferty",
       "terms": "Zasady sprzedaży",
-      "accounting": "Księgowość"
+      "accounting": "Księgowość",
+      "staff": "Zespół i umowy"
     },
     "tileUnit": {
       "points": "{count} na mapie",
@@ -2307,7 +2308,8 @@
       "attestations": "zgłoszenia: {count}",
       "specialists": "Oferty wysłane: {count}",
       "terms": "wersja {count}",
-      "accounting": "dokumentów w 30 dni"
+      "accounting": "dokumentów w 30 dni",
+      "staff": "umowy w mocy"
     },
     "tileEmpty": "jeszcze nic nie ma",
     "tileBadge": {
@@ -2852,8 +2854,13 @@
       "leaveErrors": {
         "unauth": "Zaloguj się ponownie",
         "not_member": "Nie jesteś w tym zespole",
-        "last_owner": "Jesteś jedynym właścicielem — najpierw przekaż firmę dalej"
-      }
+        "last_owner": "Jesteś jedynym właścicielem — najpierw przekaż firmę dalej",
+        "contract_live": "Pracujesz tu na umowie — zamiast wychodzenia złóż wypowiedzenie."
+      },
+      "leaveBlockedByContract": "Pracujesz tu na podstawie umowy: odejście wymaga wypowiedzenia z okresem wypowiedzenia",
+      "myContract": "Moja umowa",
+      "contractState": "Umowa nr {number} · {state}",
+      "openContract": "Otwórz umowę"
     },
     "exchanges": {
       "title": "Moje giełdy",
@@ -5130,6 +5137,48 @@
         "text": "🤝 Zaproszenie do zespołu „{company}”: odrzucone przez {who}."
       },
       "someone": "Ktoś"
+    },
+    "employment": {
+      "sent": {
+        "subject": "Umowa o pracę z {company}",
+        "text": "📄 {company} wysłała Ci umowę na stanowisko {position}. Przeczytaj ją i podpisz w swoim panelu."
+      },
+      "signed": {
+        "subject": "Umowa podpisana: {position}",
+        "text": "✍️ Umowa na stanowisko {position} została podpisana i osoba dołączyła do zespołu."
+      },
+      "declined": {
+        "subject": "Umowa odrzucona: {position}",
+        "text": "Osoba odrzuciła umowę na stanowisko {position}."
+      },
+      "withdrawn": {
+        "subject": "Umowa wycofana: {position}",
+        "text": "Firma wycofała niepodpisaną umowę na stanowisko {position}."
+      },
+      "resignation": {
+        "subject": "Rezygnacja: {position}",
+        "text": "📝 Wpłynęła rezygnacja ze stanowiska {position}. Proszony ostatni dzień pracy: {lastDay}."
+      },
+      "notice": {
+        "subject": "Wypowiedzenie od {company}",
+        "text": "{company} wysłała Ci wypowiedzenie. Ostatni dzień pracy: {lastDay}."
+      },
+      "accepted": {
+        "subject": "Rezygnacja przyjęta: {position}",
+        "text": "Twoja rezygnacja została przyjęta. Ostatni dzień pracy: {lastDay}."
+      },
+      "acknowledged": {
+        "subject": "Wypowiedzenie potwierdzone: {position}",
+        "text": "Osoba potwierdziła otrzymanie wypowiedzenia. Ostatni dzień pracy: {lastDay}."
+      },
+      "ended": {
+        "subject": "Minął ostatni dzień pracy: {position}",
+        "text": "Twoja umowa na stanowisko {position} zakończyła się i dostęp do panelu został zamknięty. Twój profil, ocena i historia pracy pozostają z Tobą."
+      },
+      "endedCompany": {
+        "subject": "Umowa zakończona: {position}",
+        "text": "Minął ostatni dzień pracy; dostęp do panelu dla stanowiska {position} został zamknięty."
+      }
     }
   },
   "captcha": {
@@ -8307,6 +8356,16 @@
       "ATTESTATION_ISSUED": "Podpisano potwierdzenie",
       "ATTESTATION_DECLINED": "Odrzucono potwierdzenie",
       "ATTESTATION_REVOKED": "Wycofano potwierdzenie",
+      "CONTRACT_SENT": "Wysłano umowę o pracę",
+      "CONTRACT_SIGNED": "Umowa podpisana przez osobę",
+      "CONTRACT_COMPANY_SIGNED": "Umowa podpisana w imieniu firmy",
+      "CONTRACT_DECLINED": "Umowa odrzucona przez osobę",
+      "CONTRACT_WITHDRAWN": "Umowa wycofana",
+      "CONTRACT_ENDED": "Umowa zakończona",
+      "TERMINATION_SUBMITTED": "Złożono wypowiedzenie",
+      "TERMINATION_NOTICE_SENT": "Wysłano wypowiedzenie",
+      "TERMINATION_ACCEPTED": "Wypowiedzenie przyjęte",
+      "TERMINATION_WITHDRAWN": "Wypowiedzenie wycofane",
       "PRODUCT_IMAGE_GENERATED": "Stworzono zdjęcie produktu za pomocą AI",
       "PRODUCT_IMAGE_SAVED": "Zapisano obraz AI w paszporcie",
       "COMPANY_ACTIVITIES_SET": "Ustawiono działalności firmy",
@@ -13110,5 +13169,148 @@
       "warehouses": "Magazyny: stany magazynowe, partie i ceny zakupu",
       "note": "Zamknięcie okresu i ręczne zapisy nie są tutaj: oba wymagają zapisanego wiersza, którego nie da się przeliczyć ponownie, i dodamy je razem z rolą doradcy podatkowego, która o nie poprosi"
     }
+  },
+  "employment": {
+    "title": "Personel i umowy",
+    "subtitle": "Zatrudnianie na podstawie umowy: warunki, dwa podpisy, wypowiedzenie z okresem wypowiedzenia. Ewidencja czasu pracy i paski płacowe pojawią się później.",
+    "backToCompany": "Firma",
+    "empty": "Brak umów. Zawrzyj jedną z osobą, która ma już konto Trientes.",
+    "newContract": "Nowa umowa",
+    "personLabel": "Nazwa użytkownika lub e-mail tej osoby",
+    "personHint": "Osoba musi już mieć konto Trientes — jeśli nie ma, najpierw ją zaproś.",
+    "kindLabel": "Rodzaj umowy",
+    "kind": {
+      "EMPLOYMENT": "Umowa o pracę",
+      "SERVICES": "Usługi (działalność)"
+    },
+    "positionLabel": "Stanowisko",
+    "roleLabel": "Rola w panelu po podpisaniu",
+    "roleHint": "Roli Właściciel nie można nadać przez umowę: pozwalałoby to umowie przekazywać prawo nadawania praw.",
+    "teamRoleLabel": "Rola w zespole (opcjonalnie)",
+    "teamRoleNone": "Stare uprawnienia (edytor widzi każdą sekcję)",
+    "rateLabel": "Stawka",
+    "rateHint": "Wymagane przy umowie o pracę. Przy umowie o usługi cena jest w wycenie zlecenia.",
+    "currencyLabel": "Waluta",
+    "rateUnitLabel": "Za",
+    "rateUnit": {
+      "HOUR": "godzinę",
+      "DAY": "dzień",
+      "MONTH": "miesiąc"
+    },
+    "hoursLabel": "Liczba godzin tygodniowo",
+    "scheduleLabel": "Grafik słownie",
+    "schedulePlaceholder": "Pn–Pt, 9:00–17:00",
+    "startLabel": "Data rozpoczęcia",
+    "probationLabel": "Okres próbny do (opcjonalnie)",
+    "noticeLabel": "Okres wypowiedzenia, dni",
+    "noticeHint": "Minimalny okres określony prawem kraju firmy, jeśli go znamy, nie może być skrócony.",
+    "noticeMinimum": "Minimalny okres w kraju: {days} dni",
+    "noticeNoMinimum": "Nie przechowujemy informacji o okresie wypowiedzenia dla tego kraju — zapytaj prawnika.",
+    "termsLabel": "Warunki rozwiązania i inne sformułowania",
+    "termsHint": "Napisane przez firmę: Trientes nie przygotowuje umów o pracę. Prawnie wiążący jest tekst w oryginalnym języku.",
+    "save": "Zapisz szkic",
+    "send": "Wyślij do tej osoby",
+    "sign": "Podpisz w imieniu firmy",
+    "withdraw": "Wycofaj",
+    "withdrawAgain": "Wycofaj — naciśnij ponownie",
+    "signPerson": "Podpisz umowę",
+    "declinePerson": "Odrzuć",
+    "declineAgain": "Odrzuć — naciśnij ponownie",
+    "open": "Otwórz umowę",
+    "state": {
+      "DRAFT": "Szkic",
+      "SENT": "Oczekiwanie na podpis tej osoby",
+      "ACTIVE": "Obowiązuje",
+      "DECLINED": "Odrzucona przez tę osobę",
+      "WITHDRAWN": "Wycofana",
+      "ENDED": "Zakończona"
+    },
+    "number": "Umowa nr {number}",
+    "signatures": "Podpisy",
+    "signedPerson": "Podpisana przez tę osobę: {date}",
+    "signedCompany": "Podpisana w imieniu firmy: {date} ({who})",
+    "notSignedCompany": "Jeszcze niepodpisana w imieniu firmy",
+    "notSignedPerson": "Jeszcze niepodpisana przez tę osobę",
+    "signatureNote": "Podpis tutaj to kliknięcie z oznaczeniem czasu i strony. Nie ma podpisu portfelem ani PDF-a: wydrukuj tę stronę, jeśli potrzebujesz wersji papierowej.",
+    "onlyOwnerSigns": "W imieniu firmy podpisuje tylko właściciel.",
+    "conditions": "Warunki",
+    "lastDay": "Ostatni dzień pracy: {date}",
+    "resign": "Złóż wypowiedzenie",
+    "noticeFromCompany": "Wyślij wypowiedzenie",
+    "reasonLabel": "Powód",
+    "reason": {
+      "own_wish": "Moja własna decyzja",
+      "mutual": "Za porozumieniem stron",
+      "new_job": "Przejście do innej pracy",
+      "relocation": "Przeprowadzka",
+      "personal": "Sytuacja osobista",
+      "project_end": "Zakończenie projektu",
+      "probation": "Niepomyślne zakończenie okresu próbnego",
+      "redundancy": "Redukcja etatów",
+      "performance": "Wyniki w pracy",
+      "misconduct": "Naruszenie obowiązków"
+    },
+    "reasonOther": "Inny",
+    "commentLabel": "Komentarz",
+    "commentHint": "Napisz go lub podyktuj. Wymagany, gdy powód to „Inne”.",
+    "lastDayLabel": "Ostatni dzień pracy",
+    "lastDayHint": "Liczone od dziś zgodnie z okresem wypowiedzenia. Późniejszy dzień jest dozwolony, wcześniejszy nie.",
+    "submit": "Wyślij",
+    "withdrawResignation": "Wycofaj wypowiedzenie",
+    "accept": "Akceptuj",
+    "acceptWithDate": "Akceptuj z inną datą",
+    "acknowledge": "Potwierdź odbiór",
+    "terminationTitle": "Odejście",
+    "terminationState": {
+      "SUBMITTED": "Wysłane",
+      "ACCEPTED": "Zaakceptowane",
+      "WITHDRAWN": "Wycofane",
+      "DONE": "Zakończone"
+    },
+    "terminationByPerson": "Wypowiedzenie złożone przez pracownika",
+    "terminationByCompany": "Wypowiedzenie złożone przez firmę",
+    "submittedAt": "Wysłane {date}",
+    "requestedLastDay": "Proponowany ostatni dzień pracy: {date}",
+    "agreedLastDay": "Ustalony ostatni dzień pracy: {date}",
+    "accessNote": "Dostęp do panelu zamknie się automatycznie w ostatnim dniu pracy.",
+    "noPdf": "Nie ma jeszcze PDF: wydrukuj stronę, jeśli potrzebujesz kopii.",
+    "staffCount": "Obowiązujące umowy: {count}",
+    "error": {
+      "kind_invalid": "Wybierz rodzaj umowy.",
+      "position_required": "Podaj nazwę stanowiska.",
+      "role_invalid": "Wybierz z listy rolę w panelu.",
+      "rate_required": "Umowa o pracę wymaga stawki.",
+      "rate_invalid": "Podaj stawkę jako liczbę.",
+      "currency_invalid": "Wybierz walutę z listy.",
+      "unit_invalid": "Wybierz, za co jest stawka.",
+      "hours_invalid": "Godziny tygodniowo: liczba całkowita do 80.",
+      "schedule_too_long": "Opis grafiku jest za długi.",
+      "start_invalid": "Podaj datę rozpoczęcia.",
+      "probation_invalid": "Okres próbny musi kończyć się po dacie rozpoczęcia i w ciągu 12 miesięcy.",
+      "notice_invalid": "Okres wypowiedzenia: liczba całkowita dni od 1 do 180.",
+      "notice_below_minimum": "Minimalny okres wypowiedzenia w tym kraju to {minimum} dni",
+      "terms_too_long": "Brzmienie jest za długie.",
+      "reason_invalid": "Wybierz powód.",
+      "comment_required": "Powód „Inne” wymaga komentarza.",
+      "comment_too_long": "Komentarz jest za długi.",
+      "last_day_invalid": "Sprawdź datę.",
+      "last_day_too_soon": "Najwcześniejszy ostatni dzień pracy to {earliest}",
+      "unauth": "Najpierw zrób logowanie",
+      "forbidden": "Nie możesz tego zrobić",
+      "not_found": "Nie znaleziono",
+      "not_draft": "Edytować można tylko wersję roboczą — wycofaj ją i zrób nową",
+      "not_sent": "Umowa nie czeka na podpis",
+      "not_active": "Umowa nie jest w mocy",
+      "already_live": "Z tą osobą jest już aktywna umowa",
+      "self": "Nie możesz zawrzeć umowy sam ze sobą",
+      "not_submitted": "Nic nie czeka na decyzję",
+      "not_yours": "To nie jest Twoja umowa",
+      "user_not_found": "Brak konta Trientes z takim loginem lub e‑mailem",
+      "no_termination": "Nic nie czeka na decyzję",
+      "not_member_role": "Wybierz rolę w panelu"
+    },
+    "cancel": "Anuluj",
+    "withdrawNotice": "Wycofaj wypowiedzenie",
+    "personRow": "Pracownik"
   }
 }

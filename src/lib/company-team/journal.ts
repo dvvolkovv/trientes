@@ -308,6 +308,19 @@ export const COMPANY_ACTIONS = [
   "ATTESTATION_ISSUED",
   "ATTESTATION_DECLINED",
   "ATTESTATION_REVOKED",
+  // Трудовой договор и расставание (слайс HK, ТЗ «Приём на работу и увольнение по
+  // договору»). Две подписи — две строки: это два разных факта, и по журналу должно
+  // читаться, кто из сторон поставил свою первым.
+  "CONTRACT_SENT",
+  "CONTRACT_SIGNED",
+  "CONTRACT_COMPANY_SIGNED",
+  "CONTRACT_DECLINED",
+  "CONTRACT_WITHDRAWN",
+  "CONTRACT_ENDED",
+  "TERMINATION_SUBMITTED",
+  "TERMINATION_NOTICE_SENT",
+  "TERMINATION_ACCEPTED",
+  "TERMINATION_WITHDRAWN",
 ] as const;
 
 export type CompanyAction = (typeof COMPANY_ACTIONS)[number];

@@ -2276,7 +2276,8 @@
       "attestations": "Confirmations d’experts",
       "specialists": "Spécialistes et offres",
       "terms": "Conditions de vente",
-      "accounting": "Comptabilité"
+      "accounting": "Comptabilité",
+      "staff": "Personnel et contrats"
     },
     "tileUnit": {
       "points": "{count} sur la carte",
@@ -2307,7 +2308,8 @@
       "attestations": "demandes : {count}",
       "specialists": "Offres envoyées : {count}",
       "terms": "version {count}",
-      "accounting": "documents en 30 jours"
+      "accounting": "documents en 30 jours",
+      "staff": "contrats en vigueur"
     },
     "tileEmpty": "rien pour l’instant",
     "tileBadge": {
@@ -2852,8 +2854,13 @@
       "leaveErrors": {
         "unauth": "Reconnectez-vous.",
         "not_member": "Vous ne faites pas partie de cette équipe.",
-        "last_owner": "Vous êtes le seul propriétaire — transférez d’abord l’entreprise."
-      }
+        "last_owner": "Vous êtes le seul propriétaire — transférez d’abord l’entreprise.",
+        "contract_live": "Vous travaillez ici sous contrat — envoyez une démission au lieu de partir"
+      },
+      "leaveBlockedByContract": "Vous travaillez ici sous contrat : partir nécessite une démission avec préavis",
+      "myContract": "Mon contrat",
+      "contractState": "Contrat n° {number} · {state}",
+      "openContract": "Ouvrir le contrat"
     },
     "exchanges": {
       "title": "Mes exchanges",
@@ -5130,6 +5137,48 @@
         "text": "🤝 Invitation d'équipe à « {company} » : refusée par {who}."
       },
       "someone": "Quelqu’un"
+    },
+    "employment": {
+      "sent": {
+        "subject": "Contrat de travail de la part de {company}",
+        "text": "📄 {company} vous a envoyé un contrat pour le poste de {position}. Lisez-le et signez-le dans votre cabinet."
+      },
+      "signed": {
+        "subject": "Contrat signé : {position}",
+        "text": "✍️ Le contrat pour {position} est signé et la personne a rejoint l'équipe."
+      },
+      "declined": {
+        "subject": "Contrat refusé : {position}",
+        "text": "La personne a refusé le contrat pour {position}."
+      },
+      "withdrawn": {
+        "subject": "Contrat retiré : {position}",
+        "text": "L'entreprise a retiré le contrat non signé pour {position}."
+      },
+      "resignation": {
+        "subject": "Démission : {position}",
+        "text": "📝 Une démission est arrivée pour {position}. Dernier jour de travail demandé : {lastDay}."
+      },
+      "notice": {
+        "subject": "Notification de licenciement de la part de {company}",
+        "text": "{company} vous a envoyé une notification de licenciement. Dernier jour de travail : {lastDay}"
+      },
+      "accepted": {
+        "subject": "Démission acceptée : {position}",
+        "text": "Votre démission est acceptée. Dernier jour de travail : {lastDay}."
+      },
+      "acknowledged": {
+        "subject": "Notification reconnue : {position}",
+        "text": "La personne a accusé réception de la notification de rupture. Dernier jour de travail : {lastDay}."
+      },
+      "ended": {
+        "subject": "Dernier jour de travail passé : {position}",
+        "text": "Votre contrat pour {position} est terminé et l'accès au cabinet est fermé. Votre profil, votre note et votre historique de travail restent avec vous."
+      },
+      "endedCompany": {
+        "subject": "Contrat terminé : {position}",
+        "text": "Le dernier jour de travail est passé ; l'accès au cabinet pour {position} est fermé."
+      }
     }
   },
   "captcha": {
@@ -5697,7 +5746,7 @@
       "documents": "Documents",
       "general": "Le passeport dans son ensemble",
       "restrictions": "Groupes restreints",
-      "origin": "Provenance"
+      "origin": "Origine"
     },
     "aiModerator": {
       "title": "Vérification IA — pour les modérateurs",
@@ -7430,7 +7479,7 @@
       "transport": "Transport"
     },
     "origin": {
-      "heading": "Provenance",
+      "heading": "Origine",
       "hint": "D'où provient l'article : fabricant, pays de fabrication, matières premières et trajet parcouru. La liste des ingrédients relève de la description — ces lignes indiquent d'où il vient, pas ce qu'il contient. Les numéros de lot ne sont pas ici : un lot relève du stock d'un vendeur et est imprimé sur l'emballage.",
       "materialsLabel": "Matières premières",
       "materialsHint": "Une ligne par matériau : ce que c'est et d'où il vient. Le fournisseur et la note sont facultatifs.",
@@ -8307,6 +8356,16 @@
       "ATTESTATION_ISSUED": "Confirmation signée",
       "ATTESTATION_DECLINED": "Confirmation refusée",
       "ATTESTATION_REVOKED": "Confirmation retirée",
+      "CONTRACT_SENT": "Contrat de travail envoyé",
+      "CONTRACT_SIGNED": "Contrat signé par la personne",
+      "CONTRACT_COMPANY_SIGNED": "Contrat signé pour l’entreprise",
+      "CONTRACT_DECLINED": "Contrat refusé par la personne",
+      "CONTRACT_WITHDRAWN": "Contrat retiré",
+      "CONTRACT_ENDED": "Contrat terminé",
+      "TERMINATION_SUBMITTED": "Démission soumise",
+      "TERMINATION_NOTICE_SENT": "Notification de rupture envoyée",
+      "TERMINATION_ACCEPTED": "Rupture acceptée",
+      "TERMINATION_WITHDRAWN": "Rupture retirée",
       "PRODUCT_IMAGE_GENERATED": "Photo produit créée avec l’IA",
       "PRODUCT_IMAGE_SAVED": "Photo IA enregistrée dans le passeport",
       "COMPANY_ACTIVITIES_SET": "Activités commerciales définies",
@@ -13110,5 +13169,148 @@
       "warehouses": "Entrepôts : stock, lots et prix d'achat",
       "note": "La clôture de période et les écritures manuelles ne sont pas ici : toutes deux nécessitent une ligne stockée qui ne peut pas être recalculée, et nous les ajoutons avec le rôle de conseiller fiscal qui les demande."
     }
+  },
+  "employment": {
+    "title": "Personnel et contrats",
+    "subtitle": "Embauche par contrat : conditions, deux signatures, démission avec préavis. Feuilles de temps et bulletins de paie viennent ensuite.",
+    "backToCompany": "Société",
+    "empty": "Aucun contrat pour l’instant. Créez-en un pour une personne qui a déjà un compte Trientes.",
+    "newContract": "Nouveau contrat",
+    "personLabel": "Nom d’utilisateur ou e-mail de la personne",
+    "personHint": "La personne doit déjà avoir un compte Trientes — invitez-la d’abord si ce n’est pas le cas.",
+    "kindLabel": "Type de contrat",
+    "kind": {
+      "EMPLOYMENT": "Salariat",
+      "SERVICES": "Prestations (indépendant)"
+    },
+    "positionLabel": "Poste",
+    "roleLabel": "Rôle dans le cabinet après signature",
+    "roleHint": "Le rôle Propriétaire ne peut pas être accordé par un contrat : cela permettrait à un contrat de donner le droit d’accorder des droits.",
+    "teamRoleLabel": "Rôle d’équipe (facultatif)",
+    "teamRoleNone": "Droits hérités (l’éditeur voit chaque section)",
+    "rateLabel": "Taux",
+    "rateHint": "Obligatoire pour un contrat de travail. Pour un contrat de prestations, le prix figure dans le devis.",
+    "currencyLabel": "Devise",
+    "rateUnitLabel": "Par",
+    "rateUnit": {
+      "HOUR": "heure",
+      "DAY": "jour",
+      "MONTH": "mois"
+    },
+    "hoursLabel": "Heures par semaine",
+    "scheduleLabel": "Horaire en toutes lettres",
+    "schedulePlaceholder": "Lun–Ven, 9:00–17:00",
+    "startLabel": "Date de début",
+    "probationLabel": "Période d’essai jusqu’au (facultatif)",
+    "noticeLabel": "Préavis, en jours",
+    "noticeHint": "Le minimum légal du pays de l’entreprise, si nous le connaissons, ne peut pas être réduit.",
+    "noticeMinimum": "Minimum du pays : {days} jours",
+    "noticeNoMinimum": "Nous ne conservons pas le délai de préavis pour ce pays — demandez à un avocat.",
+    "termsLabel": "Conditions de rupture et autres formulations",
+    "termsHint": "Rédigé par la société : Trientes ne rédige pas de contrats de travail. Juridiquement, le texte dans la langue originale s’applique.",
+    "save": "Enregistrer le brouillon",
+    "send": "Envoyer à la personne",
+    "sign": "Signer pour l’entreprise",
+    "withdraw": "Retirer",
+    "withdrawAgain": "Retirer — appuyez de nouveau",
+    "signPerson": "Signer le contrat",
+    "declinePerson": "Refuser",
+    "declineAgain": "Refuser — appuyez de nouveau",
+    "open": "Ouvrir le contrat",
+    "state": {
+      "DRAFT": "Brouillon",
+      "SENT": "En attente de la signature de la personne",
+      "ACTIVE": "En vigueur",
+      "DECLINED": "Refusé par la personne",
+      "WITHDRAWN": "Retiré",
+      "ENDED": "Terminé"
+    },
+    "number": "Contrat n° {number}",
+    "signatures": "Signatures",
+    "signedPerson": "Signé par la personne : {date}",
+    "signedCompany": "Signé pour l’entreprise : {date} ({who})",
+    "notSignedCompany": "Pas encore signé pour l’entreprise",
+    "notSignedPerson": "Pas encore signé par la personne",
+    "signatureNote": "Une signature ici est un clic avec horodatage et côté. Il n’y a pas de signature de portefeuille et pas de PDF : imprimez cette page si vous avez besoin d’une copie papier.",
+    "onlyOwnerSigns": "Seul le propriétaire de l’entreprise signe pour l’entreprise.",
+    "conditions": "Conditions",
+    "lastDay": "Dernier jour de travail : {date}",
+    "resign": "Soumettre une démission",
+    "noticeFromCompany": "Envoyer un préavis de rupture",
+    "reasonLabel": "Raison",
+    "reason": {
+      "own_wish": "Ma propre décision",
+      "mutual": "D’un commun accord",
+      "new_job": "Départ pour un autre poste",
+      "relocation": "Déménagement",
+      "personal": "Circonstances personnelles",
+      "project_end": "Fin du projet",
+      "probation": "Période d’essai non validée",
+      "redundancy": "Redondance",
+      "performance": "Performance",
+      "misconduct": "Manquement aux obligations"
+    },
+    "reasonOther": "Autre",
+    "commentLabel": "Commentaire",
+    "commentHint": "Écrivez-le ou dictez-le. Obligatoire lorsque la raison est « Autre ».",
+    "lastDayLabel": "Dernier jour travaillé",
+    "lastDayHint": "Compté à partir d’aujourd’hui selon le préavis. Un jour plus tard est autorisé, pas un jour plus tôt.",
+    "submit": "Envoyer",
+    "withdrawResignation": "Retirer la démission",
+    "accept": "Accepter",
+    "acceptWithDate": "Accepter avec une autre date",
+    "acknowledge": "Accuser réception",
+    "terminationTitle": "Départ",
+    "terminationState": {
+      "SUBMITTED": "Soumise",
+      "ACCEPTED": "Acceptée",
+      "WITHDRAWN": "Retirée",
+      "DONE": "Terminée"
+    },
+    "terminationByPerson": "Démission par la personne",
+    "terminationByCompany": "Préavis de rupture par l’entreprise",
+    "submittedAt": "Soumise le {date}",
+    "requestedLastDay": "Dernier jour travaillé demandé : {date}",
+    "agreedLastDay": "Dernier jour travaillé convenu : {date}",
+    "accessNote": "L’accès au cabinet se ferme automatiquement le dernier jour ouvrable.",
+    "noPdf": "Pas encore de PDF : imprimez la page si vous avez besoin d’une copie.",
+    "staffCount": "Contrats en vigueur : {count}",
+    "error": {
+      "kind_invalid": "Choisissez le type de contrat.",
+      "position_required": "Indiquez le poste.",
+      "role_invalid": "Choisissez un rôle de cabinet dans la liste.",
+      "rate_required": "Un contrat de travail nécessite un taux.",
+      "rate_invalid": "Saisissez le taux sous forme de nombre.",
+      "currency_invalid": "Choisissez une devise dans la liste.",
+      "unit_invalid": "Choisissez l’unité du taux.",
+      "hours_invalid": "Heures par semaine : un nombre entier jusqu’à 80.",
+      "schedule_too_long": "La note sur l’horaire est trop longue.",
+      "start_invalid": "Saisissez la date de début.",
+      "probation_invalid": "La période d’essai doit se terminer après la date de début et dans les 12 mois.",
+      "notice_invalid": "Préavis : un nombre entier de jours de 1 à 180.",
+      "notice_below_minimum": "Le pays n’autorise pas moins de {minimum} jours de préavis",
+      "terms_too_long": "La formulation est trop longue.",
+      "reason_invalid": "Choisissez une raison.",
+      "comment_required": "La raison « Autre » nécessite un commentaire.",
+      "comment_too_long": "Le commentaire est trop long.",
+      "last_day_invalid": "Vérifiez la date.",
+      "last_day_too_soon": "Le dernier jour travaillé le plus tôt possible est le {earliest}.",
+      "unauth": "Connectez-vous d’abord.",
+      "forbidden": "Vous ne pouvez pas faire cela",
+      "not_found": "Introuvable",
+      "not_draft": "Seul un brouillon peut être modifié — retirez-le et faites-en un nouveau",
+      "not_sent": "Le contrat n’attend pas de signature",
+      "not_active": "Le contrat n’est pas en vigueur",
+      "already_live": "Il existe déjà un contrat actif avec cette personne",
+      "self": "Vous ne pouvez pas conclure de contrat avec vous-même",
+      "not_submitted": "Rien n’attend de décision",
+      "not_yours": "Ce n’est pas votre contrat",
+      "user_not_found": "Aucun compte Trientes avec ce nom d’utilisateur ou cet email",
+      "no_termination": "Rien n’attend de décision",
+      "not_member_role": "Choisissez un rôle de cabinet"
+    },
+    "cancel": "Annuler",
+    "withdrawNotice": "Retirer le préavis",
+    "personRow": "Employé"
   }
 }

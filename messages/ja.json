@@ -2276,7 +2276,8 @@
       "attestations": "エキスパート確認",
       "specialists": "専門家とオファー",
       "terms": "販売条件",
-      "accounting": "会計"
+      "accounting": "会計",
+      "staff": "スタッフと契約"
     },
     "tileUnit": {
       "points": "{count}件（地図上）",
@@ -2307,7 +2308,8 @@
       "attestations": "リクエスト: {count}",
       "specialists": "送信済みオファー数: {count}",
       "terms": "バージョン{count}",
-      "accounting": "過去30日間の書類"
+      "accounting": "過去30日間の書類",
+      "staff": "有効な契約"
     },
     "tileEmpty": "まだありません",
     "tileBadge": {
@@ -2852,8 +2854,13 @@
       "leaveErrors": {
         "unauth": "もう一度サインインしてください。",
         "not_member": "あなたはこのチームに所属していません。",
-        "last_owner": "あなたは唯一のオーナーです — 先に会社を譲渡してください。"
-      }
+        "last_owner": "あなたは唯一のオーナーです — 先に会社を譲渡してください。",
+        "contract_live": "あなたはここで契約のもと勤務しています — 退職を申請してください。"
+      },
+      "leaveBlockedByContract": "あなたはここで契約に基づいて働いています。退職するには、所定の予告期間を伴う辞表の提出が必要です。",
+      "myContract": "自分の契約",
+      "contractState": "契約番号 {number} · {state}",
+      "openContract": "契約を開く"
     },
     "exchanges": {
       "title": "マイ取引所",
@@ -5130,6 +5137,48 @@
         "text": "🤝「{company}」へのチーム招待:{who} が辞退しました。"
       },
       "someone": "誰か"
+    },
+    "employment": {
+      "sent": {
+        "subject": "{company} からの雇用契約書",
+        "text": "📄 {company} から {position} の職種に関する契約書が届いています。内容を確認し、キャビネットで署名してください"
+      },
+      "signed": {
+        "subject": "契約書に署名済み: {position}",
+        "text": "✍️ {position} の契約書に署名され、その人はチームに参加しました"
+      },
+      "declined": {
+        "subject": "契約辞退: {position}",
+        "text": "その人は {position} の契約を辞退しました"
+      },
+      "withdrawn": {
+        "subject": "契約取り下げ: {position}",
+        "text": "会社は {position} の未署名の契約を取り下げました"
+      },
+      "resignation": {
+        "subject": "退職届: {position}",
+        "text": "📝 {position} に対する退職届が提出されました。希望する最終出勤日: {lastDay}"
+      },
+      "notice": {
+        "subject": "{company} からの解雇通知",
+        "text": "{company} から解雇通知が届きました。最終勤務日：{lastDay}。"
+      },
+      "accepted": {
+        "subject": "退職受理: {position}",
+        "text": "あなたの退職は受理されました。最終出勤日: {lastDay}"
+      },
+      "acknowledged": {
+        "subject": "通知確認済み: {position}",
+        "text": "その人は解雇通知を確認しました。最終出勤日: {lastDay}"
+      },
+      "ended": {
+        "subject": "最終出勤日が過ぎました: {position}",
+        "text": "{position} の契約は終了し、キャビネットへのアクセスは閉鎖されました。あなたのプロフィール、評価、職歴はあなたのものとして残ります"
+      },
+      "endedCompany": {
+        "subject": "契約終了: {position}",
+        "text": "最終勤務日が過ぎました。{position}のキャビネットアクセスは停止されています"
+      }
     }
   },
   "captcha": {
@@ -8307,6 +8356,16 @@
       "ATTESTATION_ISSUED": "確認に署名済み",
       "ATTESTATION_DECLINED": "確認を却下",
       "ATTESTATION_REVOKED": "確認を撤回",
+      "CONTRACT_SENT": "雇用契約書を送信",
+      "CONTRACT_SIGNED": "本人が契約書に署名",
+      "CONTRACT_COMPANY_SIGNED": "会社側が契約書に署名",
+      "CONTRACT_DECLINED": "本人が契約を辞退",
+      "CONTRACT_WITHDRAWN": "契約を撤回",
+      "CONTRACT_ENDED": "契約を終了",
+      "TERMINATION_SUBMITTED": "退職届を提出",
+      "TERMINATION_NOTICE_SENT": "解雇通知を送信",
+      "TERMINATION_ACCEPTED": "退職を承認",
+      "TERMINATION_WITHDRAWN": "退職を撤回",
       "PRODUCT_IMAGE_GENERATED": "AIで作成した商品画像",
       "PRODUCT_IMAGE_SAVED": "AI画像をパスポートに保存",
       "COMPANY_ACTIVITIES_SET": "事業内容を設定",
@@ -13110,5 +13169,148 @@
       "warehouses": "倉庫: 在庫、ロット、仕入原価",
       "note": "決算処理と手動仕訳はここにはありません: どちらも再計算できない保存済み明細行が必要であり、必要とされる税務アドバイザー権限とあわせて追加されます。"
     }
+  },
+  "employment": {
+    "title": "スタッフと契約",
+    "subtitle": "契約雇用：条件、当事者双方の署名2つ、予告期間付きの退職。タイムシートと給与明細はその後になります",
+    "backToCompany": "会社",
+    "empty": "まだ契約がありません。すでにTrientesアカウントを持っている人物との契約を作成してください",
+    "newContract": "新しい契約",
+    "personLabel": "本人のユーザー名またはメールアドレス",
+    "personHint": "その人はすでに Trientes アカウントを持っている必要があります — まだなら、先に招待してください",
+    "kindLabel": "契約の種類",
+    "kind": {
+      "EMPLOYMENT": "雇用契約",
+      "SERVICES": "業務委託（自営業）"
+    },
+    "positionLabel": "役職",
+    "roleLabel": "締結後のキャビネット上の役割",
+    "roleHint": "オーナー権限は契約では付与できません。そうすると、権限付与の権限を契約がさらに配布できてしまうためです",
+    "teamRoleLabel": "チームでの役割（任意）",
+    "teamRoleNone": "レガシー権限（編集者はすべてのセクションを閲覧可）",
+    "rateLabel": "レート",
+    "rateHint": "雇用契約には必須です。業務委託契約では、金額は発注見積もりに記載されます",
+    "currencyLabel": "通貨",
+    "rateUnitLabel": "単位",
+    "rateUnit": {
+      "HOUR": "時間",
+      "DAY": "日",
+      "MONTH": "月"
+    },
+    "hoursLabel": "週あたりの時間数",
+    "scheduleLabel": "勤務スケジュール（文章）",
+    "schedulePlaceholder": "月–金, 9:00–17:00",
+    "startLabel": "開始日",
+    "probationLabel": "試用期間の終了日（任意）",
+    "noticeLabel": "通知期間（日数）",
+    "noticeHint": "会社所在地の国の法定最低期間が分かっている場合、それを下回ることはできません",
+    "noticeMinimum": "国の最低期間：{days}日",
+    "noticeNoMinimum": "この国の通知期間は把握していません — 弁護士に確認してください",
+    "termsLabel": "解約条件およびその他の文言",
+    "termsHint": "会社側が作成します。Trientes は雇用契約書を作成しません。法的には、原文の言語によるテキストが適用されます",
+    "save": "下書きを保存",
+    "send": "相手に送信",
+    "sign": "会社として署名",
+    "withdraw": "撤回",
+    "withdrawAgain": "撤回 — もう一度押してください",
+    "signPerson": "契約書に署名",
+    "declinePerson": "辞退",
+    "declineAgain": "辞退 — もう一度押してください",
+    "open": "契約書を開く",
+    "state": {
+      "DRAFT": "下書き",
+      "SENT": "相手の署名待ち",
+      "ACTIVE": "有効",
+      "DECLINED": "相手が辞退",
+      "WITHDRAWN": "撤回済み",
+      "ENDED": "終了"
+    },
+    "number": "契約番号 {number}",
+    "signatures": "署名",
+    "signedPerson": "本人署名日: {date}",
+    "signedCompany": "会社署名日: {date}（{who}）",
+    "notSignedCompany": "会社による署名はまだありません",
+    "notSignedPerson": "本人による署名はまだありません",
+    "signatureNote": "ここでの署名とは、タイムスタンプと署名者情報を伴うクリックを指します。ウォレット署名やPDFはありません。紙の控えが必要な場合は、このページを印刷してください。",
+    "onlyOwnerSigns": "会社の署名は会社オーナーのみが行います。",
+    "conditions": "条件",
+    "lastDay": "最終勤務日: {date}",
+    "resign": "退職を申請",
+    "noticeFromCompany": "解雇通知を送信",
+    "reasonLabel": "理由",
+    "reason": {
+      "own_wish": "自己都合",
+      "mutual": "双方合意",
+      "new_job": "転職のため",
+      "relocation": "転居のため",
+      "personal": "個人的な事情のため",
+      "project_end": "プロジェクト終了のため",
+      "probation": "試用期間不通過",
+      "redundancy": "人員整理のため",
+      "performance": "パフォーマンスによるもの",
+      "misconduct": "職務違反によるもの"
+    },
+    "reasonOther": "その他",
+    "commentLabel": "コメント",
+    "commentHint": "文章で書くか音声で入力してください。「その他」の場合は必須です。",
+    "lastDayLabel": "最終勤務日",
+    "lastDayHint": "本日から通知期間分をカウントします。後ろの日付は可能ですが、前倒しはできません",
+    "submit": "送信",
+    "withdrawResignation": "退職申請を撤回",
+    "accept": "承認",
+    "acceptWithDate": "別日付で承認",
+    "acknowledge": "受領確認",
+    "terminationTitle": "退職",
+    "terminationState": {
+      "SUBMITTED": "申請済み",
+      "ACCEPTED": "承認済み",
+      "WITHDRAWN": "撤回済み",
+      "DONE": "完了"
+    },
+    "terminationByPerson": "本人による退職",
+    "terminationByCompany": "会社による解雇通知",
+    "submittedAt": "{date} に提出",
+    "requestedLastDay": "希望する最終勤務日: {date}",
+    "agreedLastDay": "合意した最終勤務日: {date}",
+    "accessNote": "キャビネットへのアクセスは、最終勤務日に自動的に停止します",
+    "noPdf": "PDF はまだありません。控えが必要な場合はこのページを印刷してください",
+    "staffCount": "有効な契約数: {count}",
+    "error": {
+      "kind_invalid": "契約の種類を選んでください",
+      "position_required": "役職を入力してください",
+      "role_invalid": "一覧からキャビネットロールを選んでください",
+      "rate_required": "雇用契約にはレートの指定が必要です",
+      "rate_invalid": "レートは数値で入力してください",
+      "currency_invalid": "一覧から通貨を選んでください",
+      "unit_invalid": "レートの単位を選んでください",
+      "hours_invalid": "週あたりの時間: 80 以下の整数で入力してください",
+      "schedule_too_long": "スケジュールのメモが長すぎます",
+      "start_invalid": "開始日を入力してください",
+      "probation_invalid": "試用期間の終了日は開始日より後で、かつ 12 か月以内である必要があります",
+      "notice_invalid": "通知期間: 1〜180 の整数日で入力してください",
+      "notice_below_minimum": "その国では通知期間は{minimum}日未満にはできません",
+      "terms_too_long": "文面が長すぎます",
+      "reason_invalid": "理由を選んでください",
+      "comment_required": "理由で「その他」を選んだ場合はコメントが必要です",
+      "comment_too_long": "コメントが長すぎます",
+      "last_day_invalid": "日付を確認してください",
+      "last_day_too_soon": "最も早い最終勤務日は {earliest} です",
+      "unauth": "先にサインインしてください",
+      "forbidden": "これは実行できません",
+      "not_found": "見つかりません",
+      "not_draft": "下書きのみ編集できます。取り下げて新しく作成してください",
+      "not_sent": "この契約は署名待ちではありません",
+      "not_active": "この契約は有効ではありません",
+      "already_live": "この人物にはすでに有効な契約があります",
+      "self": "自分自身と契約を結ぶことはできません",
+      "not_submitted": "決裁待ちのものはありません",
+      "not_yours": "これはあなたの契約ではありません",
+      "user_not_found": "このユーザー名またはメールアドレスの Trientes アカウントはありません",
+      "no_termination": "決裁待ちのものはありません",
+      "not_member_role": "キャビネットロールを選んでください"
+    },
+    "cancel": "キャンセル",
+    "withdrawNotice": "通知を撤回",
+    "personRow": "従業員"
   }
 }

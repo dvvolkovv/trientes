@@ -57,6 +57,7 @@ import { runClassReminders } from "../src/lib/classes/reminders";
 import { runClassWaitlistSweep } from "../src/lib/classes/waitlist-sweep";
 import { runExportControlSweep } from "../src/lib/export-control/sweep";
 import { runCountryRulesSweep } from "../src/lib/country/sweep";
+import { runEmploymentSweep } from "../src/lib/employment/sweep";
 import { runWebhookSweep } from "../src/lib/automation/deliver";
 import { startBinance, stopBinance } from "./binance";
 import { syncSanctions } from "../src/lib/sanctions/ofac";
@@ -569,6 +570,27 @@ async function runExportControlJob() {
  * нажатия владельца: обход предложений страны заставил бы его ждать. Молчит, когда ни
  * один профиль не правили (правило AA).
  */
+/**
+ * Последний рабочий день: доступ закрывается сам (слайс HK, ТЗ: «в последний день доступы
+ * закрываются сами»). Раз в сутки, а не в час: срок меряется днями. Молчит, когда закрывать
+ * нечего (правило AA).
+ */
+async function runEmploymentJob() {
+  const t0 = Date.now();
+  try {
+    const stats = await runEmploymentSweep();
+    if (stats.checked) {
+      console.log(
+        `[worker] employment ok: ${stats.ended} ended of ${stats.checked} due` +
+          (stats.failed ? `, ${stats.failed} failed` : "") +
+          ` in ${Date.now() - t0}ms`,
+      );
+    }
+  } catch (err) {
+    console.error("[worker] employment sweep failed:", err);
+  }
+}
+
 async function runCountryRulesJob() {
   const t0 = Date.now();
   try {
@@ -1188,6 +1210,8 @@ async function main() {
   // Страновые профили: задачи продавцам после правки требований (слайс EP). Сразу за
   // пересчётом стран — у них один предмет, и читать их удобнее одним утром.
   cron.schedule("20 6 * * *", () => void runCountryRulesJob());
+  // Трудовые договоры: последний рабочий день закрывает доступ (слайс HK).
+  cron.schedule("30 6 * * *", () => void runEmploymentJob());
   cron.schedule("*/10 * * * *", () => void runClassReminderJob());
   cron.schedule("*/5 * * * *", () => void runClassWaitlistJob());
   // Прогрев переводов: дважды в сутки, чтобы правка карточки доехала до всех

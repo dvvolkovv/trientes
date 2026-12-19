@@ -2276,7 +2276,8 @@
       "attestations": "Uzman onayları",
       "specialists": "Uzmanlar ve teklifleri",
       "terms": "Satış şartları",
-      "accounting": "Muhasebe"
+      "accounting": "Muhasebe",
+      "staff": "Personel ve sözleşmeler"
     },
     "tileUnit": {
       "points": "{count} haritada",
@@ -2307,7 +2308,8 @@
       "attestations": "istekler: {count}",
       "specialists": "Gönderilen teklifler: {count}",
       "terms": "sürüm {count}",
-      "accounting": "30 gündeki belgeler"
+      "accounting": "30 gündeki belgeler",
+      "staff": "yürürlükteki sözleşmeler"
     },
     "tileEmpty": "henüz bir şey yok",
     "tileBadge": {
@@ -2852,8 +2854,13 @@
       "leaveErrors": {
         "unauth": "Yeniden giriş yap.",
         "not_member": "Bu ekipte değilsin.",
-        "last_owner": "Tek sahibi sensin — önce şirketi devret."
-      }
+        "last_owner": "Tek sahibi sensin — önce şirketi devret.",
+        "contract_live": "Burada bir sözleşme kapsamında çalışıyorsunuz — ayrılmak yerine istifa gönderin."
+      },
+      "leaveBlockedByContract": "Burada bir sözleşme kapsamında çalışıyorsunuz: ayrılmak için ihbar süresi içeren bir istifa gerekir",
+      "myContract": "Sözleşmem",
+      "contractState": "Sözleşme No. {number} · {state}",
+      "openContract": "Sözleşmeyi aç"
     },
     "exchanges": {
       "title": "Borsalarım",
@@ -5130,6 +5137,48 @@
         "text": "🤝 “{company}” için ekip daveti: {who} tarafından reddedildi"
       },
       "someone": "Biri"
+    },
+    "employment": {
+      "sent": {
+        "subject": "{company} tarafından iş sözleşmesi",
+        "text": "📄 {company} size {position} pozisyonu için bir sözleşme gönderdi. Okuyun ve panelinizde imzalayın."
+      },
+      "signed": {
+        "subject": "Sözleşme imzalandı: {position}",
+        "text": "✍️ {position} için sözleşme imzalandı ve kişi ekibe katıldı."
+      },
+      "declined": {
+        "subject": "Sözleşme reddedildi: {position}",
+        "text": "Kişi {position} pozisyonu için sözleşmeyi reddetti"
+      },
+      "withdrawn": {
+        "subject": "Sözleşme geri çekildi: {position}",
+        "text": "Şirket, {position} için imzalanmamış sözleşmeyi geri çekti"
+      },
+      "resignation": {
+        "subject": "İstifa: {position}",
+        "text": "📝 {position} için bir istifa alındı. Talep edilen son çalışma günü: {lastDay}"
+      },
+      "notice": {
+        "subject": "{company} tarafından fesih bildirimi",
+        "text": "{company} size bir fesih bildirimi gönderdi. Son çalışma günü: {lastDay}"
+      },
+      "accepted": {
+        "subject": "İstifa kabul edildi: {position}",
+        "text": "İstifanız kabul edildi. Son çalışma günü: {lastDay}"
+      },
+      "acknowledged": {
+        "subject": "Bildirim alındı: {position}",
+        "text": "Kişi fesih bildirimini aldığını onayladı. Son çalışma günü: {lastDay}"
+      },
+      "ended": {
+        "subject": "Son çalışma günü geçti: {position}",
+        "text": "{position} için sözleşmeniz sona erdi ve kabin erişiminiz kapatıldı. Profiliniz, puanınız ve çalışma geçmişiniz sizinle kalır"
+      },
+      "endedCompany": {
+        "subject": "Sözleşme sona erdi: {position}",
+        "text": "Son çalışma günü geçti; {position} için kabin erişimi kapatıldı"
+      }
     }
   },
   "captcha": {
@@ -8307,6 +8356,16 @@
       "ATTESTATION_ISSUED": "Onay imzalandı",
       "ATTESTATION_DECLINED": "Onay reddedildi",
       "ATTESTATION_REVOKED": "Onay geri çekildi",
+      "CONTRACT_SENT": "İstihdam sözleşmesi gönderildi",
+      "CONTRACT_SIGNED": "Sözleşme kişi tarafından imzalandı",
+      "CONTRACT_COMPANY_SIGNED": "Sözleşme şirket adına imzalandı",
+      "CONTRACT_DECLINED": "Sözleşme kişi tarafından reddedildi",
+      "CONTRACT_WITHDRAWN": "Sözleşme geri çekildi",
+      "CONTRACT_ENDED": "Sözleşme sona erdi",
+      "TERMINATION_SUBMITTED": "İstifa gönderildi",
+      "TERMINATION_NOTICE_SENT": "Fesih bildirimi gönderildi",
+      "TERMINATION_ACCEPTED": "Fesih kabul edildi",
+      "TERMINATION_WITHDRAWN": "Fesih geri çekildi",
       "PRODUCT_IMAGE_GENERATED": "Ürün görseli yapay zeka ile oluşturuldu",
       "PRODUCT_IMAGE_SAVED": "Yapay zeka görseli pasaporta kaydedildi",
       "COMPANY_ACTIVITIES_SET": "İş faaliyetleri ayarlandı",
@@ -13110,5 +13169,148 @@
       "warehouses": "Depolar: stok, lotlar ve alış fiyatları",
       "note": "Dönem kapatma ve manuel kayıtlar burada değil: her ikisi de yeniden hesaplanamayacak saklı bir satır gerektirir ve bunları, bunları talep eden vergi danışmanı rolüyle birlikte ekliyoruz."
     }
+  },
+  "employment": {
+    "title": "Personel ve sözleşmeler",
+    "subtitle": "Sözleşmeli işe alım: koşullar, iki imza, ihbar süresiyle istifa. Puantajlar ve maaş bordroları daha sonra gelir",
+    "backToCompany": "Şirket",
+    "empty": "Henüz sözleşme yok. Zaten Trientes hesabı olan bir kişi için sözleşme yapın",
+    "newContract": "Yeni sözleşme",
+    "personLabel": "Kişinin kullanıcı adı veya e-postası",
+    "personHint": "Kişinin zaten bir Trientes hesabı olmalı — yoksa önce onu davet edin",
+    "kindLabel": "Sözleşme türü",
+    "kind": {
+      "EMPLOYMENT": "İstihdam",
+      "SERVICES": "Hizmetler (serbest meslek)"
+    },
+    "positionLabel": "Pozisyon",
+    "roleLabel": "İmzadan sonra kabin rolü",
+    "roleHint": "Sözleşme ile sahibi atanamaz: bu, bir sözleşmenin hak verme hakkını dağıtmasına izin verirdi",
+    "teamRoleLabel": "Ekip rolü (isteğe bağlı)",
+    "teamRoleNone": "Eski haklar (editör her bölümü görür)",
+    "rateLabel": "Ücret",
+    "rateHint": "İstihdam sözleşmesi için gereklidir. Hizmet sözleşmesi için fiyat sipariş tahmininde yer alır",
+    "currencyLabel": "Para birimi",
+    "rateUnitLabel": "Birim",
+    "rateUnit": {
+      "HOUR": "saat",
+      "DAY": "gün",
+      "MONTH": "ay"
+    },
+    "hoursLabel": "Haftalık saat",
+    "scheduleLabel": "Program (metin olarak)",
+    "schedulePlaceholder": "Pzt–Cum, 9:00–17:00",
+    "startLabel": "Başlangıç tarihi",
+    "probationLabel": "Deneme süresi sonu (isteğe bağlı)",
+    "noticeLabel": "İhbar süresi, gün",
+    "noticeHint": "Biliyorsak, şirket ülkesinin yasal asgari süresi aşağıya çekilemez",
+    "noticeMinimum": "Ülke asgari süresi: {days} gün",
+    "noticeNoMinimum": "Bu ülke için ihbar süresini tutmuyoruz — bir avukata danışın",
+    "termsLabel": "Fesih şartları ve diğer ifadeler",
+    "termsHint": "Şirket tarafından yazılır: Trientes istihdam sözleşmeleri hazırlamaz. Hukuken orijinal dildeki metin geçerlidir",
+    "save": "Taslağı kaydet",
+    "send": "Kişiye gönder",
+    "sign": "Şirket adına imzala",
+    "withdraw": "Geri çek",
+    "withdrawAgain": "Geri çek — tekrar basın",
+    "signPerson": "Sözleşmeyi imzala",
+    "declinePerson": "Reddet",
+    "declineAgain": "Reddet — tekrar basın",
+    "open": "Sözleşmeyi aç",
+    "state": {
+      "DRAFT": "Taslak",
+      "SENT": "Kişinin imzası bekleniyor",
+      "ACTIVE": "Yürürlükte",
+      "DECLINED": "Kişi tarafından reddedildi",
+      "WITHDRAWN": "Geri çekildi",
+      "ENDED": "Sona erdi"
+    },
+    "number": "Sözleşme No. {number}",
+    "signatures": "İmzalar",
+    "signedPerson": "Kişi tarafından imzalandı: {date}",
+    "signedCompany": "Şirket adına imzalandı: {date} ({who})",
+    "notSignedCompany": "Henüz şirket adına imzalanmadı",
+    "notSignedPerson": "Henüz kişi tarafından imzalanmadı",
+    "signatureNote": "Buradaki imza zaman damgalı ve tarafı belli bir tıklamadır. Cüzdan imzası ve PDF yoktur: kâğıt kopyaya ihtiyacınız varsa bu sayfayı yazdırın.",
+    "onlyOwnerSigns": "Şirket adına yalnızca şirket sahibi imza atar",
+    "conditions": "Şartlar",
+    "lastDay": "Son çalışma günü: {date}",
+    "resign": "İstifa ver",
+    "noticeFromCompany": "Fesih bildirimi gönder",
+    "reasonLabel": "Neden",
+    "reason": {
+      "own_wish": "Kendi kararım",
+      "mutual": "Karşılıklı anlaşma ile",
+      "new_job": "Başka bir işe geçiyorum",
+      "relocation": "Taşınma",
+      "personal": "Kişisel sebepler",
+      "project_end": "Projenin bitmesi",
+      "probation": "Deneme süresi geçilemedi",
+      "redundancy": "Fazla istihdam",
+      "performance": "Performans",
+      "misconduct": "Görev ihlali"
+    },
+    "reasonOther": "Diğer",
+    "commentLabel": "Yorum",
+    "commentHint": "Yazın ya da dikte edin. Neden “Diğer” olduğunda zorunludur.",
+    "lastDayLabel": "Son çalışma günü",
+    "lastDayHint": "İhbar süresine göre bugünden itibaren hesaplanır. Daha ileri bir gün seçilebilir, daha erken olan ise kabul edilmez",
+    "submit": "Gönder",
+    "withdrawResignation": "İstifayı geri çek",
+    "accept": "Kabul et",
+    "acceptWithDate": "Başka bir tarih ile kabul et",
+    "acknowledge": "Alındığını onayla",
+    "terminationTitle": "Ayrılma",
+    "terminationState": {
+      "SUBMITTED": "Gönderildi",
+      "ACCEPTED": "Kabul edildi",
+      "WITHDRAWN": "Geri çekildi",
+      "DONE": "Tamamlandı"
+    },
+    "terminationByPerson": "Kişinin istifası",
+    "terminationByCompany": "Şirketin fesih bildirimi",
+    "submittedAt": "{date} tarihinde gönderildi",
+    "requestedLastDay": "Talep edilen son çalışma günü: {date}",
+    "agreedLastDay": "Üzerinde anlaşılan son çalışma günü: {date}",
+    "accessNote": "Dolaba erişim, son çalışma gününde kendiliğinden kapanır",
+    "noPdf": "Henüz PDF yok: bir kopyaya ihtiyacınız varsa sayfayı yazdırın.",
+    "staffCount": "Yürürlükteki sözleşme sayısı: {count}",
+    "error": {
+      "kind_invalid": "Sözleşme türünü seçin.",
+      "position_required": "Pozisyonu belirtin.",
+      "role_invalid": "Listeden bir kabine rolü seçin.",
+      "rate_required": "Bir iş sözleşmesi için bir ücret oranı gerekir.",
+      "rate_invalid": "Oranı sayı olarak girin.",
+      "currency_invalid": "Listeden bir para birimi seçin.",
+      "unit_invalid": "Oranın neye göre olduğunu seçin.",
+      "hours_invalid": "Haftalık saat: 80'e kadar tam sayı.",
+      "schedule_too_long": "Program notu çok uzun.",
+      "start_invalid": "Başlangıç tarihini girin.",
+      "probation_invalid": "Deneme süresi başlangıç tarihinden sonra ve 12 ay içinde bitmelidir.",
+      "notice_invalid": "İhbar süresi: 1 ile 180 arasında tam gün sayısı.",
+      "notice_below_minimum": "Ülkede izin süresi {minimum} günden az olamaz",
+      "terms_too_long": "Metin çok uzun.",
+      "reason_invalid": "Bir neden seçin.",
+      "comment_required": "“Diğer” nedeni için bir açıklama gerekir.",
+      "comment_too_long": "Açıklama çok uzun.",
+      "last_day_invalid": "Tarihi kontrol edin.",
+      "last_day_too_soon": "Olabilecek en erken son çalışma günü {earliest}.",
+      "unauth": "Önce oturum açın.",
+      "forbidden": "Bunu yapamazsınız.",
+      "not_found": "Bulunamadı.",
+      "not_draft": "Yalnızca taslak düzenlenebilir — geri çekin ve yenisini oluşturun.",
+      "not_sent": "Sözleşme imza beklemiyor.",
+      "not_active": "Sözleşme yürürlükte değil.",
+      "already_live": "Bu kişiyle zaten yürürlükte bir sözleşme var.",
+      "self": "Kendinizle sözleşme yapamazsınız.",
+      "not_submitted": "Karar verilmesini bekleyen bir şey yok.",
+      "not_yours": "Bu sizin sözleşmeniz değil.",
+      "user_not_found": "Bu kullanıcı adı veya e-posta ile ilişkilendirilmiş bir Trientes hesabı yok.",
+      "no_termination": "Karar verilmesini bekleyen bir şey yok.",
+      "not_member_role": "Bir kabine rolü seçin."
+    },
+    "cancel": "İptal",
+    "withdrawNotice": "İzni geri çek",
+    "personRow": "Çalışan"
   }
 }

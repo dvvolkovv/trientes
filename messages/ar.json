@@ -2276,7 +2276,8 @@
       "attestations": "تأكيدات الخبراء",
       "specialists": "الأخصائيون وعروض البيع",
       "terms": "شروط البيع",
-      "accounting": "المحاسبة"
+      "accounting": "المحاسبة",
+      "staff": "الموظفون والعقود"
     },
     "tileUnit": {
       "points": "{count} على الخريطة",
@@ -2307,7 +2308,8 @@
       "attestations": "الطلبات: {count}",
       "specialists": "عروض البيع المرسلة: {count}",
       "terms": "الإصدار {count}",
-      "accounting": "مستندات خلال 30 يومًا"
+      "accounting": "مستندات خلال 30 يومًا",
+      "staff": "عقود سارية"
     },
     "tileEmpty": "لا يوجد شيء بعد",
     "tileBadge": {
@@ -2852,8 +2854,13 @@
       "leaveErrors": {
         "unauth": "يرجى تسجيل الدخول مجددًا.",
         "not_member": "أنتم لستم عضوًا في هذا الفريق.",
-        "last_owner": "أنتم المالك الوحيد — يرجى نقل ملكية الشركة أولاً."
-      }
+        "last_owner": "أنتم المالك الوحيد — يرجى نقل ملكية الشركة أولاً.",
+        "contract_live": "أنتم تعملون هنا بموجب عقد — قدّموا استقالة بدلًا من مغادرة المنشأة."
+      },
+      "leaveBlockedByContract": "أنتم تعملون هنا بموجب عقد: المغادرة تتطلّب استقالة مع فترة إشعار",
+      "myContract": "عقدي",
+      "contractState": "عقد رقم {number} · {state}",
+      "openContract": "فتح العقد"
     },
     "exchanges": {
       "title": "منصات التداول الخاصة بي",
@@ -5130,6 +5137,48 @@
         "text": "🤝 دعوة فريق إلى \"{company}\": تم الرفض من {who}"
       },
       "someone": "شخص ما"
+    },
+    "employment": {
+      "sent": {
+        "subject": "عقد عمل من {company}",
+        "text": "📄 أرسلت {company} عقدًا لكم لوظيفة {position}. يُرجى قراءته وتوقيعه في حسابكم."
+      },
+      "signed": {
+        "subject": "تم توقيع العقد: {position}",
+        "text": "✍️ تم توقيع عقد وظيفة {position} وانضم الشخص إلى الفريق."
+      },
+      "declined": {
+        "subject": "تم رفض العقد: {position}",
+        "text": "قام الشخص برفض العقد لوظيفة {position}."
+      },
+      "withdrawn": {
+        "subject": "تم سحب العقد: {position}",
+        "text": "قامت الشركة بسحب العقد غير الموقَّع لوظيفة {position}."
+      },
+      "resignation": {
+        "subject": "استقالة: {position}",
+        "text": "📝 تم تقديم استقالة من وظيفة {position}. آخر يوم عمل مطلوب: {lastDay}."
+      },
+      "notice": {
+        "subject": "إشعار إنهاء من {company}",
+        "text": "{company} أرسلت لكم إشعار إنهاء. آخر يوم عمل: {lastDay}"
+      },
+      "accepted": {
+        "subject": "تم قبول الاستقالة: {position}",
+        "text": "تم قبول استقالتكم. آخر يوم عمل: {lastDay}."
+      },
+      "acknowledged": {
+        "subject": "تم تأكيد الإشعار: {position}",
+        "text": "قام الشخص بتأكيد استلام إشعار الإنهاء. آخر يوم عمل: {lastDay}."
+      },
+      "ended": {
+        "subject": "انقضى آخر يوم عمل: {position}",
+        "text": "انتهى عقدكم لوظيفة {position} وتم إغلاق الوصول إلى حسابكم. يظل ملفكم الشخصي وتقييمكم وسجل عملكم معكم."
+      },
+      "endedCompany": {
+        "subject": "انتهى العقد: {position}",
+        "text": "انقضى آخر يوم عمل؛ تم إغلاق الوصول إلى الحساب لوظيفة {position}."
+      }
     }
   },
   "captcha": {
@@ -8307,6 +8356,16 @@
       "ATTESTATION_ISSUED": "تم توقيع التأكيد",
       "ATTESTATION_DECLINED": "تم رفض التأكيد",
       "ATTESTATION_REVOKED": "تم سحب التأكيد",
+      "CONTRACT_SENT": "تم إرسال عقد العمل",
+      "CONTRACT_SIGNED": "تم توقيع العقد من قبل الشخص",
+      "CONTRACT_COMPANY_SIGNED": "تم توقيع العقد لصالح الشركة",
+      "CONTRACT_DECLINED": "رفض الشخص العقد",
+      "CONTRACT_WITHDRAWN": "تم سحب العقد",
+      "CONTRACT_ENDED": "انتهى العقد",
+      "TERMINATION_SUBMITTED": "تم تقديم الاستقالة",
+      "TERMINATION_NOTICE_SENT": "تم إرسال إشعار إنهاء الخدمة",
+      "TERMINATION_ACCEPTED": "تم قبول إنهاء الخدمة",
+      "TERMINATION_WITHDRAWN": "تم سحب إنهاء الخدمة",
       "PRODUCT_IMAGE_GENERATED": "تم إنشاء صورة السلعة باستخدام AI",
       "PRODUCT_IMAGE_SAVED": "تم حفظ الصورة بالذكاء الاصطناعي في بطاقة المنتج",
       "COMPANY_ACTIVITIES_SET": "تم ضبط أنشطة المنشأة",
@@ -13110,5 +13169,148 @@
       "warehouses": "المخازن: المخزون، والدفعات، وأسعار الشراء",
       "note": "إقفال الفترات والترحيلات اليدوية ليست هنا: فكلاهما يحتاج إلى سطر مُخزَّن لا يمكن إعادة احتسابه، ونحن نضيفهما معًا ضمن دور مستشار الضرائب الذي يطلبهما"
     }
+  },
+  "employment": {
+    "title": "الموظفون والعقود",
+    "subtitle": "التوظيف بعقد: الشروط، توقيعان، الاستقالة مع فترة إشعار. جداول الدوام وكشوف الرواتب تأتي لاحقًا",
+    "backToCompany": "الشركة",
+    "empty": "لا توجد عقود بعد. أبرموا عقدًا لشخص لديه بالفعل حساب Trientes.",
+    "newContract": "عقد جديد",
+    "personLabel": "اسم المستخدم أو البريد الإلكتروني للشخص",
+    "personHint": "يجب أن يكون لدى الشخص حساب Trientes بالفعل — ادعُه أولًا إذا لم يكن لديه حساب",
+    "kindLabel": "نوع العقد",
+    "kind": {
+      "EMPLOYMENT": "توظيف",
+      "SERVICES": "خدمات (عمل حر)"
+    },
+    "positionLabel": "المنصب",
+    "roleLabel": "دور الحساب بعد التوقيع",
+    "roleHint": "لا يمكن منح دور المالك عبر عقد: فهذا سيسمح لعقد بمنح حق منح الصلاحيات",
+    "teamRoleLabel": "دور الفريق (اختياري)",
+    "teamRoleNone": "صلاحيات قديمة (المحرر يرى كل قسم)",
+    "rateLabel": "الأجر",
+    "rateHint": "مطلوب لعقد التوظيف. في عقد الخدمات يكون السعر مذكورًا في تقدير طلب الخدمة",
+    "currencyLabel": "العملة",
+    "rateUnitLabel": "لكل",
+    "rateUnit": {
+      "HOUR": "ساعة",
+      "DAY": "يوم",
+      "MONTH": "شهر"
+    },
+    "hoursLabel": "عدد الساعات في الأسبوع",
+    "scheduleLabel": "الجدول بالكلمات",
+    "schedulePlaceholder": "الاثنين–الجمعة، 9:00–17:00",
+    "startLabel": "تاريخ البدء",
+    "probationLabel": "فترة التجربة حتى (اختياري)",
+    "noticeLabel": "فترة الإشعار، بالأيام",
+    "noticeHint": "الحد الأدنى القانوني في بلد الشركة، إن كنا نعرفه، لا يمكن تخفيضه",
+    "noticeMinimum": "الحد الأدنى في البلد: {days} أيام",
+    "noticeNoMinimum": "لا نحتفظ بمعلومات عن فترة الإشعار لهذا البلد — يُرجى سؤال محامٍ",
+    "termsLabel": "شروط الإنهاء وصياغات أخرى",
+    "termsHint": "تُكتب من قبل الشركة: Trientes لا تُعد مسودات لعقود التوظيف. قانونيًا يسري النص في لغته الأصلية",
+    "save": "حفظ المسودة",
+    "send": "إرسال إلى الشخص",
+    "sign": "توقيع نيابة عن الشركة",
+    "withdraw": "سحب",
+    "withdrawAgain": "سحب — اضغطوا مرة أخرى",
+    "signPerson": "توقيع العقد",
+    "declinePerson": "رفض",
+    "declineAgain": "رفض — اضغطوا مرة أخرى",
+    "open": "فتح العقد",
+    "state": {
+      "DRAFT": "مسودة",
+      "SENT": "في انتظار توقيع الشخص",
+      "ACTIVE": "سارية المفعول",
+      "DECLINED": "مرفوضة من الشخص",
+      "WITHDRAWN": "مسحوبة",
+      "ENDED": "منتهية"
+    },
+    "number": "العقد رقم {number}",
+    "signatures": "التواقيع",
+    "signedPerson": "موقَّع من الشخص: {date}",
+    "signedCompany": "موقَّع عن الشركة: {date} ({who})",
+    "notSignedCompany": "غير موقَّع عن الشركة بعد",
+    "notSignedPerson": "غير موقَّع من الشخص بعد",
+    "signatureNote": "التوقيع هنا هو نقرة مع طابع زمني وطرف موقِّع. لا يوجد توقيع محفظة ولا ملف PDF: اطبعوا هذه الصفحة إن كنتم تحتاجون إلى نسخة ورقية.",
+    "onlyOwnerSigns": "مالك الشركة فقط هو من يوقِّع عن الشركة.",
+    "conditions": "الشروط",
+    "lastDay": "آخر يوم عمل: {date}",
+    "resign": "تقديم استقالة",
+    "noticeFromCompany": "إرسال إشعار إنهاء",
+    "reasonLabel": "السبب",
+    "reason": {
+      "own_wish": "قراري الشخصي",
+      "mutual": "باتفاق متبادل",
+      "new_job": "الانتقال إلى عمل آخر",
+      "relocation": "الانتقال إلى مكان آخر",
+      "personal": "ظروف شخصية",
+      "project_end": "انتهاء المشروع",
+      "probation": "عدم اجتياز فترة التجربة",
+      "redundancy": "فائض عن الحاجة",
+      "performance": "الأداء",
+      "misconduct": "إخلال بالواجبات"
+    },
+    "reasonOther": "سبب آخر",
+    "commentLabel": "تعليق",
+    "commentHint": "اكتبوه أو أمْلوه. هذا مطلوب عندما يكون السبب «سببًا آخر».",
+    "lastDayLabel": "آخر يوم عمل",
+    "lastDayHint": "يُحتسب من اليوم بناءً على فترة الإشعار. يمكن اختيار يوم لاحق، أما يوم أبكر فلا يمكن",
+    "submit": "إرسال",
+    "withdrawResignation": "سحب الاستقالة",
+    "accept": "قبول",
+    "acceptWithDate": "قبول مع تاريخ آخر",
+    "acknowledge": "تأكيد الاستلام",
+    "terminationTitle": "المغادرة",
+    "terminationState": {
+      "SUBMITTED": "مُرسَلة",
+      "ACCEPTED": "مقبولة",
+      "WITHDRAWN": "تم السحب",
+      "DONE": "مكتمل"
+    },
+    "terminationByPerson": "استقالة من الشخص",
+    "terminationByCompany": "إشعار إنهاء من الشركة",
+    "submittedAt": "تم التقديم في {date}",
+    "requestedLastDay": "آخر يوم عمل مطلوب: {date}",
+    "agreedLastDay": "آخر يوم عمل متفق عليه: {date}",
+    "accessNote": "يُغلق الوصول إلى حسابي تلقائيًا في آخر يوم عمل",
+    "noPdf": "لا يوجد PDF بعد: اطبعوا الصفحة إذا كنتم بحاجة إلى نسخة",
+    "staffCount": "عقود سارية: {count}",
+    "error": {
+      "kind_invalid": "اختاروا نوع العقد",
+      "position_required": "اذكروا المسمى الوظيفي",
+      "role_invalid": "اختاروا دور حسابي من القائمة",
+      "rate_required": "عقد العمل يحتاج إلى معدل",
+      "rate_invalid": "أدخلوا المعدل كرقم",
+      "currency_invalid": "اختاروا عملة من القائمة",
+      "unit_invalid": "اختاروا ما هو أساس المعدل",
+      "hours_invalid": "الساعات في الأسبوع: عدد صحيح حتى 80",
+      "schedule_too_long": "ملاحظة الجدول طويلة جدًا",
+      "start_invalid": "أدخلوا تاريخ البدء",
+      "probation_invalid": "يجب أن تنتهي فترة التجربة بعد تاريخ البدء وخلال 12 شهرًا",
+      "notice_invalid": "فترة الإشعار: عدد صحيح من الأيام من 1 إلى 180",
+      "notice_below_minimum": "البلد لا يسمح بأقل من {minimum} أيام كفترة إخطار",
+      "terms_too_long": "الصياغة طويلة جدًا",
+      "reason_invalid": "اختاروا سببًا",
+      "comment_required": "السبب «أخرى» يحتاج إلى تعليق",
+      "comment_too_long": "التعليق طويل جدًا",
+      "last_day_invalid": "تحققوا من التاريخ",
+      "last_day_too_soon": "أقرب تاريخ لآخر يوم عمل هو {earliest}",
+      "unauth": "سجّلوا الدخول أولًا",
+      "forbidden": "لا يمكنكم فعل هذا",
+      "not_found": "غير موجود",
+      "not_draft": "يمكن تعديل المسودة فقط — اسحبوها وأنشئوا واحدة جديدة",
+      "not_sent": "العقد غير بانتظار توقيع",
+      "not_active": "العقد غير ساري المفعول",
+      "already_live": "يوجد بالفعل عقد ساري مع هذا الشخص",
+      "self": "لا يمكنكم إنشاء عقد مع أنفسكم",
+      "not_submitted": "لا يوجد ما ينتظر قرارًا",
+      "not_yours": "هذا ليس عقدكم",
+      "user_not_found": "لا يوجد حساب Trientes بهذا اسم المستخدم أو البريد الإلكتروني",
+      "no_termination": "لا يوجد ما ينتظر قرارًا",
+      "not_member_role": "اختاروا دور الحساب"
+    },
+    "cancel": "إلغاء",
+    "withdrawNotice": "سحب الإخطار",
+    "personRow": "موظف"
   }
 }
