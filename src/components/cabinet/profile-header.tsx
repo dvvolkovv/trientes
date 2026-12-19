@@ -115,11 +115,16 @@ export function ProfileHeader({
       </div>
       {error ? <p className="text-sm text-red-500">{error}</p> : null}
 
-      <h2 className="text-[26px] font-bold leading-tight tracking-[-0.02em]">{name}</h2>
-      <div className="num text-[13px] text-muted">@{username}</div>
+      {/* Те же три строки, что в шапке кабинета, и в том же порядке. Длинные
+          имя входа и почта — одно слово без пробелов: без `anywhere` они
+          распирали карточку на узком экране. */}
+      <h2 className="max-w-full text-[26px] font-bold leading-tight tracking-[-0.02em] [overflow-wrap:anywhere]">
+        {name}
+      </h2>
+      <div className="num max-w-full text-[13px] text-muted [overflow-wrap:anywhere]">@{username}</div>
 
-      <div className="flex flex-col items-center gap-1 text-[14px]">
-        <div>
+      <div className="flex w-full flex-col items-center gap-1 text-[14px]">
+        <div className="max-w-full [overflow-wrap:anywhere]">
           {email ? (
             <>
               {email}

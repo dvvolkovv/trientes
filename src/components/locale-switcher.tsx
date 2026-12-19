@@ -9,6 +9,12 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  SWITCHER_GRID,
+  SWITCHER_MENU,
+  SWITCHER_TILE,
+  adminChoiceLook,
+} from "@/lib/admin-ui";
 
 export function LocaleSwitcher() {
   const locale = useLocale();
@@ -38,12 +44,23 @@ export function LocaleSwitcher() {
           </svg>
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent>
-        {SUPPORTED_LOCALES.map((l) => (
-          <DropdownMenuItem key={l} onClick={() => setLocale(l)}>
-            {LOCALE_LABELS[l]}
-          </DropdownMenuItem>
-        ))}
+      {/* Плитки, а не строки списка: пятнадцать языков строками по 32 px — ни
+          попасть пальцем, ни понять, какой сейчас выбран. */}
+      <DropdownMenuContent className={SWITCHER_MENU}>
+        <div className={SWITCHER_GRID}>
+          {SUPPORTED_LOCALES.map((l) => {
+            const look = adminChoiceLook(null, l === locale);
+            return (
+              <DropdownMenuItem
+                key={l}
+                onClick={() => setLocale(l)}
+                className={`${SWITCHER_TILE} ${look.className}`}
+              >
+                {LOCALE_LABELS[l]}
+              </DropdownMenuItem>
+            );
+          })}
+        </div>
       </DropdownMenuContent>
     </DropdownMenu>
   );

@@ -157,6 +157,24 @@ export const ADMIN_FILTER_TILE =
 export const ADMIN_FILTER_GRID = "grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4";
 
 /**
+ * Шторка выбора в шапке — язык и валюта.
+ *
+ * Фон непрозрачный и своей плиткой у каждого ответа: прежде шторка языков
+ * висела прозрачной (цвет `popover` в теме заведён не был, и `bg-popover` не
+ * давал ничего), сквозь неё читались ссылки подвала, а строка была 32 px —
+ * ниже порога пальца. Правило одно на обе шторки: своя копия вида разошлась бы
+ * с первой.
+ */
+export const SWITCHER_MENU =
+  "w-[min(21rem,calc(100vw-1.5rem))] rounded-[18px] border-hairline bg-card p-2 shadow-[0_18px_40px_rgba(0,0,0,0.45)]";
+
+export const SWITCHER_GRID = "grid grid-cols-2 gap-2";
+
+/** Плитка ответа в такой шторке: тот же порог пальца, что у пилюли выбора. */
+export const SWITCHER_TILE =
+  "h-11 w-full cursor-pointer justify-center rounded-[14px] border px-2 text-[13px] font-semibold focus:bg-card-alt";
+
+/**
  * Переключатель-плитка: «включено» и «выключено» одним видом на весь проект
  * (слайс GF). Таких пар в кабинете уже полдюжины — формат направления, «от чьего
  * имени», «свободен / занят», — и собранные руками они расходились по цвету

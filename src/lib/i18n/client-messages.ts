@@ -22,6 +22,25 @@ import { BASE_NAMESPACES, ROUTE_NAMESPACES } from "./route-namespaces.generated"
  * Путь не узнан — отдаём словарь целиком (решает `namespacesForPathname`,
  * возвращая `null`). Это fail-open нарочно: тяжёлая страница честнее
  * сломанных подписей (правило капчи AR — «дверь не запираем»).
+ *
+ * **Срез годен только для первой загрузки, и это пришлось узнать опытом.**
+ * Раскладка локали при клиентской навигации не перерисовывается: Next отдаёт
+ * заново только изменившуюся часть дерева. Значит провайдер, стоящий в ней,
+ * остаётся с набором той страницы, **с которой человек вошёл на сайт**, —
+ * переход «Кабинет → Редактировать профиль» давал 48 путей ключей вместо
+ * подписей, а главная → каталог — `scanner.open` на кнопке сканера (живой
+ * замер 19.12.2026).
+ *
+ * `template.tsx` эту дыру не закрывает: документация Next говорит прямо —
+ * «templates receive a unique key **for their own segment level**… navigations
+ * within deeper segments do not remount higher-level templates», то есть
+ * шаблон в `[locale]` перемонтируется только при смене языка (проверено живым
+ * прогоном: 49 ключей остались на месте). Отдавать же один набор на все
+ * страницы бессмысленно: объединение клиентских областей — 88 % словаря.
+ *
+ * Поэтому срез остаётся первой загрузке, а полный клиентский словарь
+ * догружается следом одним кэшируемым файлом
+ * (`src/components/i18n/messages-provider.tsx`).
  */
 
 export type MessageTree = Record<string, unknown>;
@@ -103,4 +122,22 @@ export function namespacesForPathname(
   const route = matchRoute(segments, ROUTE_NAMESPACES);
   if (route === null) return null;
   return [...new Set([...BASE_NAMESPACES, ...(ROUTE_NAMESPACES[route] ?? [])])];
+}
+
+/** Корни словаря, которые уезжают в браузер на каждой странице. */
+export function baseRoots(): string[] {
+  return [...new Set(BASE_NAMESPACES.map((ns) => ns.split(".")[0]))];
+}
+
+/**
+ * Корни, которые вообще могут понадобиться браузеру: базовые плюс все, что
+ * просит хоть один маршрут. Серверные области (их 23 из 102 — `home`,
+ * `markets`, `notify`, `login`…) сюда не входят: их никто не читает на клиенте.
+ */
+export function clientRoots(): string[] {
+  const roots = new Set(baseRoots());
+  for (const list of Object.values(ROUTE_NAMESPACES)) {
+    for (const ns of list) roots.add(ns.split(".")[0]);
+  }
+  return [...roots];
 }

@@ -10,6 +10,12 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { CURRENCIES, type Currency } from "@/lib/currency";
 import { setCurrency } from "@/app/actions/currency";
+import {
+  SWITCHER_GRID,
+  SWITCHER_MENU,
+  SWITCHER_TILE,
+  adminChoiceLook,
+} from "@/lib/admin-ui";
 
 export function CurrencySwitcher({ current }: { current: Currency }) {
   const t = useTranslations("common.a11y");
@@ -29,15 +35,22 @@ export function CurrencySwitcher({ current }: { current: Currency }) {
           </svg>
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent>
-        {CURRENCIES.map((c) => (
-          <DropdownMenuItem
-            key={c}
-            onClick={() => start(() => setCurrency(c).then(() => undefined))}
-          >
-            {c}
-          </DropdownMenuItem>
-        ))}
+      {/* Тот же вид, что у шторки языков: одна вещь — одно правило вида. */}
+      <DropdownMenuContent className={SWITCHER_MENU}>
+        <div className={SWITCHER_GRID}>
+          {CURRENCIES.map((c) => {
+            const look = adminChoiceLook(null, c === current);
+            return (
+              <DropdownMenuItem
+                key={c}
+                onClick={() => start(() => setCurrency(c).then(() => undefined))}
+                className={`${SWITCHER_TILE} ${look.className}`}
+              >
+                {c}
+              </DropdownMenuItem>
+            );
+          })}
+        </div>
       </DropdownMenuContent>
     </DropdownMenu>
   );

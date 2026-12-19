@@ -2,11 +2,13 @@ import { Suspense } from "react";
 import { headers } from "next/headers";
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Noto_Sans_Arabic } from "next/font/google";
-import { NextIntlClientProvider, hasLocale } from "next-intl";
+import { hasLocale } from "next-intl";
 import { setRequestLocale, getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { SUPPORTED_LOCALES, localeDir, type Locale } from "@/lib/locales";
 import { namespacesForPathname, pickNamespaces } from "@/lib/i18n/client-messages";
+import { clientDictionaryUrl } from "@/lib/i18n/client-dictionary";
+import { MessagesProvider } from "@/components/i18n/messages-provider";
 import { ThemeProvider } from "@/components/theme-provider";
 import { CountryNamesProvider } from "@/components/common/country-names";
 import { countryNames } from "@/lib/country-label";
@@ -116,13 +118,18 @@ export default async function LocaleLayout({
   if (!hasLocale(SUPPORTED_LOCALES, locale)) notFound();
   setRequestLocale(locale as Locale);
   const all = await getMessages();
-  // В браузер уезжают области этой страницы, а не словарь целиком: прежде на
+  // В разметку уезжают области этой страницы, а не словарь целиком: прежде на
   // главную ехали строки мастера паспорта и кабинета продавца — 900 КБ из 2,4 МБ
-  // разметки (замер 17.12.2026). Путь приходит заголовком от мидлвара; он
-  // неизвестен — отдаём всё, как раньше (`src/lib/i18n/client-messages.ts`).
+  // (замер 17.12.2026). Путь приходит заголовком от мидлвара; он неизвестен —
+  // отдаём всё (`src/lib/i18n/client-messages.ts`).
+  //
+  // Остальное догружает `MessagesProvider` сразу после отрисовки: раскладка при
+  // клиентской навигации не перерисовывается, и один срез на весь сеанс оставлял
+  // пути ключей на экране при любом переходе вглубь.
   const pathname = (await headers()).get("x-pathname");
   const clientNamespaces = namespacesForPathname(pathname);
   const messages = clientNamespaces ? pickNamespaces(all, clientNamespaces) : all;
+  const dictionaryUrl = await clientDictionaryUrl(locale as Locale);
   const dir = localeDir(locale);
   // Нижней панели нужно знать одно: вошёл ли человек (у гостя пятая вкладка —
   // вход). Сессия тут уже читается шапкой, второго запроса это не добавляет.
@@ -149,7 +156,7 @@ export default async function LocaleLayout({
           forcedTheme="dark"
           disableTransitionOnChange
         >
-          <NextIntlClientProvider locale={locale} messages={messages}>
+          <MessagesProvider locale={locale} initial={messages} url={dictionaryUrl}>
             {/*
               Имена стран считает сервер и отдаёт картой: у Node и у браузера
               свои версии ICU, и у части стран имена расходятся — для React это
@@ -178,7 +185,7 @@ export default async function LocaleLayout({
               <AnalyticsTracker locale={locale} />
             </Suspense>
             </CountryNamesProvider>
-          </NextIntlClientProvider>
+          </MessagesProvider>
         </ThemeProvider>
       </body>
     </html>

@@ -25,6 +25,12 @@
   --color-info: #304db6;
 
   /* Bridge names so existing shadcn components don't break visually */
+  /* `popover` держит фон выпадающих шторок (язык, валюта). Его тут не было, и
+     `bg-popover` не давал цвета вовсе: шторка языков висела прозрачной, сквозь
+     неё читался текст страницы (жалоба владельца 19.12.2026). */
+  --color-popover: var(--color-card);
+  --color-popover-foreground: var(--color-foreground);
+  --color-muted-foreground: var(--color-muted);
   --color-background: var(--color-bg);
   --color-border: var(--color-hairline);
   --color-input: var(--color-card);

@@ -184,7 +184,7 @@ export default async function CabinetPage({
 
         {/* Единственное, что стоит в шапке, — «кто я». Всё прочее ушло в плитки. */}
         <div className="rounded-[22px] border border-hairline bg-card p-4 sm:p-5">
-          <div className="flex items-center gap-3">
+          <div className="flex items-start gap-3">
             <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full border border-hairline bg-card-alt">
               {user.image ? (
                 // Снимок бывает и с чужого хоста (Google, GitHub) — обычный <img>.
@@ -202,17 +202,24 @@ export default async function CabinetPage({
                 </span>
               )}
             </div>
+            {/* Три строки, всегда в одном порядке: имя, `@имя-входа`, почта.
+                Прежде имя и ник стояли в одном ряду с переносом — у короткого
+                имени ник оказывался сбоку, у длинного уезжал вниз, а аватар,
+                выровненный по центру, висел между строками. Просьба владельца
+                дословно: «никнейм снизу, в ряд с именем».
+
+                Имя входа и почта — одно длинное слово без пробелов, и на 280 px
+                они распирали шапку. `anywhere` уменьшает и минимальную ширину
+                блока, чего `break-words` не делает; почту при этом **не режем**
+                многоточием: обрезанный адрес бесполезен. */}
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                {/* Имя входа — одно длинное слово без пробелов, и на 280 px оно
-                    распирало шапку кабинета. `anywhere` уменьшает и минимальную
-                    ширину блока, чего `break-words` не делает. */}
-                <span className="min-w-0 text-[20px] font-bold tracking-[-0.02em] [overflow-wrap:anywhere]">
-                  {[user.firstName, user.lastName].filter(Boolean).join(" ") || user.username}
-                </span>
-                <span className="num text-[13px] text-muted">@{user.username}</span>
+              <div className="text-[20px] font-bold leading-tight tracking-[-0.02em] [overflow-wrap:anywhere]">
+                {[user.firstName, user.lastName].filter(Boolean).join(" ") || user.username}
               </div>
-              <div className="mt-1 truncate text-[13px] text-muted">
+              <div className="num mt-0.5 text-[13px] text-muted [overflow-wrap:anywhere]">
+                @{user.username}
+              </div>
+              <div className="mt-1 text-[13px] text-muted [overflow-wrap:anywhere]">
                 {user.email ? (
                   <>
                     {user.email}

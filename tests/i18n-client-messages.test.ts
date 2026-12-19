@@ -1,5 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
+  baseRoots,
+  clientRoots,
   matchRoute,
   pickNamespaces,
   namespacesForPathname,
@@ -152,5 +154,18 @@ describe("граница: карта маршрутов выведена из к
       const served = new Set([...BASE_NAMESPACES, ...(ROUTE_NAMESPACES[route] ?? [])]);
       for (const ns of own) expect([...served], route).toContain(ns);
     }
+  });
+});
+
+describe("clientRoots", () => {
+  it("базовые корни входят в клиентские", () => {
+    const client = new Set(clientRoots());
+    for (const root of baseRoots()) expect(client.has(root)).toBe(true);
+  });
+
+  it("серверных областей в клиентском словаре нет", () => {
+    // `notify` — тексты писем и сообщений в Telegram: их собирает сервер, и
+    // возить их в браузер незачем.
+    expect(clientRoots()).not.toContain("notify");
   });
 });
