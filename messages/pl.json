@@ -2998,7 +2998,8 @@
         "offers": "Co firmy Ci oferują",
         "notifications": "Wszystko w jednym kanale",
         "referrals": "Linki, które stworzyłeś, i co z nich wynikło",
-        "selfEmployed": "Faktury, paragony, wydatki i raport dla Twojego doradcy"
+        "selfEmployed": "Faktury, paragony, wydatki i raport dla Twojego doradcy",
+        "advisorClients": "Firmy, którym prowadzisz księgowość: terminy rozliczeń i zamknięte miesiące"
       },
       "ctx": {
         "client": "Jestem kupującym",
@@ -8183,7 +8184,8 @@
         "observer": "Obserwator",
         "hr": "HR",
         "cashier": "Kasjer",
-        "accountant": "Księgowy"
+        "accountant": "Księgowy",
+        "advisor": "Doradca podatkowy"
       },
       "sections": {
         "card": "Karta sklepu",
@@ -8199,7 +8201,8 @@
         "sales": "Kasa i paragony",
         "reports": "Raporty i eksport",
         "automation": "Automatyzacja",
-        "classes": "Grafik zajęć"
+        "classes": "Grafik zajęć",
+        "tax": "Ustawienia podatków i zamykanie okresów"
       },
       "levels": {
         "NONE": "Brak dostępu",
@@ -8469,7 +8472,9 @@
       "WORK_ENTRY_SET": "Czas pracy zapisany",
       "WORK_ENTRY_CLEARED": "Wpis czasu pracy usunięty",
       "TIMESHEET_EXPORTED": "Karta pracy wyeksportowana",
-      "RETURN_DISPUTE_SETTLED": "Trientes rozstrzygnęło spór — paragon anulowany"
+      "RETURN_DISPUTE_SETTLED": "Trientes rozstrzygnęło spór — paragon anulowany",
+      "ACCOUNTING_PERIOD_CLOSED": "Miesiąc księgowy zamknięty",
+      "ACCOUNTING_PERIOD_REOPENED": "Miesiąc księgowy ponownie otwarty"
     },
     "platformActor": "Decyzja Trientes"
   },
@@ -9526,7 +9531,8 @@
       "too_many_lines": "Za dużo pozycji na jednym paragonie",
       "unauth": "Zaloguj się ponownie",
       "warehouse_unknown": "Ta półka jest niedostępna",
-      "lot_recalled": "Ta partia została wycofana przez producenta i nie może być sprzedana. Wybierz inną partię"
+      "lot_recalled": "Ta partia została wycofana przez producenta i nie może być sprzedana. Wybierz inną partię",
+      "period_closed": "Miesiąc tego paragonu jest zamknięty przez księgowego — otwórz miesiąc ponownie, aby go anulować"
     },
     "openCustomer": "Karta kupującego",
     "payAddress": "Adres do otrzymania",
@@ -10238,7 +10244,8 @@
       "note_too_long": "Notatka jest za długa.",
       "tx_invalid": "Ten hash transakcji nie wygląda na prawidłowy.",
       "daily_limit": "Za dużo wpisów dzisiaj. Reszta może poczekać do jutra.",
-      "not_found": "Ten wpis został usunięty."
+      "not_found": "Ten wpis został usunięty.",
+      "period_closed": "Ten miesiąc jest zamknięty przez księgowego — najpierw otwórz miesiąc ponownie"
     }
   },
   "companyScreens": {
@@ -13260,7 +13267,43 @@
       "crypto": "Księga krypto: monety otrzymane, zamienione i wypłacone",
       "tax": "Reżim podatkowy i profil kraju",
       "warehouses": "Magazyny: stany magazynowe, partie i ceny zakupu",
-      "note": "Zamknięcie okresu i ręczne zapisy nie są tutaj: oba wymagają zapisanego wiersza, którego nie da się przeliczyć ponownie, i dodamy je razem z rolą doradcy podatkowego, która o nie poprosi"
+      "note": "Nie ma tu ręcznych księgowań: ręcznie wprowadzone księgowanie byłoby drugim autorem tej samej kwoty, a my dodamy je razem z krajowym planem kont"
+    },
+    "period": {
+      "heading": "Zamykanie okresu",
+      "hint": "Zamknięcie miesiąca nie zamraża liczb — zatrzymuje zmiany stojące za nimi: paragon z zamkniętego miesiąca nie może już zostać anulowany i nie można w nim dodać ani usunąć żadnego wpisu krypto. Otwórz miesiąc ponownie, jeśli coś wymaga poprawki.",
+      "monthLabel": "Miesiąc do zamknięcia",
+      "monthNone": "Wybierz miesiąc",
+      "currentHint": "Bieżący miesiąc ({month}) nie może zostać zamknięty: dane wciąż spływają.",
+      "noteLabel": "Notatka (opcjonalnie)",
+      "notePlaceholder": "Na czym opiera się to zamknięcie",
+      "close": "Zamknij miesiąc",
+      "closed": "{month} jest zamknięty.",
+      "readonly": "Okres może zamknąć tylko osoba z dostępem do ustawień podatkowych.",
+      "empty": "Żaden miesiąc nie został jeszcze zamknięty.",
+      "state": {
+        "closed": "Zamknięty",
+        "reopened": "Ponownie otwarty"
+      },
+      "closedBy": "Zamknięte: {who} · {at}",
+      "reopenedBy": "Ponownie otwarte: {who} · {at} · {reason}",
+      "someone": "ktoś z zespołu",
+      "snapshot": "W momencie zamknięcia: dokumenty {docs}, suma Wn {sum}",
+      "reopen": "Otwórz miesiąc ponownie",
+      "reopenReasonLabel": "Dlaczego otwierasz go ponownie",
+      "reopenConfirm": "Potwierdź z tym powodem",
+      "reopenCancel": "Pozostaw zamknięty",
+      "guardNote": "W zamkniętych miesiącach kasa nie może anulować paragonów, a rejestr krypto nie może być edytowany — każda akcja informuje o tym wprost.",
+      "error": {
+        "month_invalid": "Wybierz miesiąc z listy.",
+        "month_not_over": "Ten miesiąc jeszcze się nie skończył — poczekaj, aż się zakończy.",
+        "currency_required": "Najpierw wskaż walutę księgową: bez niej nie ma sum do zaksięgowania.",
+        "already_closed": "Ten miesiąc jest już zamknięty.",
+        "not_found": "Nie udało się znaleźć tego zamkniętego miesiąca.",
+        "forbidden": "Nie masz dostępu do ustawień podatkowych tej firmy.",
+        "unauth": "Zaloguj się ponownie.",
+        "reason_required": "Powiedz w kilku słowach, dlaczego otwierasz miesiąc wstecz"
+      }
     }
   },
   "employment": {
@@ -13781,8 +13824,35 @@
       "note_required": "Napisz kilka słów: kupujący je zobaczy",
       "already_cancelled": "Ten paragon jest już anulowany",
       "reason_required": "Napisz kilka słów: kupujący je zobaczy",
-      "failed": "Nie udało się zapisać. Spróbuj ponownie"
+      "failed": "Nie udało się zapisać. Spróbuj ponownie",
+      "period_closed": "Miesiąc tego paragonu jest zamknięty przez księgowego — otwórz miesiąc wstecz, zanim przyjmiesz zwrot"
     },
     "truncated": "Wyświetlono ostatnie zgłoszenia: {count}"
+  },
+  "advisorClients": {
+    "title": "Firmy klientów",
+    "intro": "Firmy, które dały Ci dostęp do swoich ustawień podatkowych. Twoje własne firmy są osobno — w „Moje firmy”.",
+    "empty": "Żadna firma nie zaprosiła Cię jeszcze jako doradcy",
+    "accountingOff": "Księgowość jest wyłączona w tej firmie — na razie nie ma czego prowadzić",
+    "filing": "Rozliczanie VAT: {filing}",
+    "noProfile": "Nie obsługujemy jeszcze przepisów tego kraju",
+    "lastClosed": "Ostatnio zamknięty miesiąc: {month}",
+    "neverClosed": "Nie zamknięto jeszcze żadnego miesiąca",
+    "openMonths": "czeka na zamknięcie: {count}",
+    "noCurrency": "Waluta księgowa nie jest ustawiona — okresów nie można zamykać",
+    "needsReview": "Zadeklarowany reżim podatkowy różni się od stawek tego kraju — wymaga sprawdzenia",
+    "readonly": "Możesz tylko oglądać, bez zmiany ustawień",
+    "openAccounting": "Otwórz księgowość",
+    "openReports": "Otwórz raporty",
+    "vatFiling": {
+      "MONTHLY": "miesięcznie",
+      "QUARTERLY": "kwartalnie",
+      "ANNUAL": "rocznie",
+      "NONE": "nie wymagane"
+    },
+    "bookkeeping": {
+      "SIMPLE": "prosta księgowość",
+      "DOUBLE": "pełna księgowość"
+    }
   }
 }

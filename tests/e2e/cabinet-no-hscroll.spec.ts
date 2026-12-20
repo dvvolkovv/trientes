@@ -475,6 +475,22 @@ test.beforeAll(async () => {
     },
   });
   await prisma.company.update({ where: { id: company.id }, data: { accountingCurrency: "EUR" } });
+  // Закрытый месяц (слайс HO): без него в разделе видна только форма, а мерить надо и
+  // карточку закрытия с примечанием и кнопкой «Открыть месяц обратно» (находка CC).
+  {
+    const now = new Date();
+    const month = `${now.getUTCFullYear()}-${String(now.getUTCMonth()).padStart(2, "0")}`;
+    await prisma.accountingPeriodClose.create({
+      data: {
+        companyId: company.id,
+        month: month.endsWith("-00") ? `${now.getUTCFullYear() - 1}-12` : month,
+        closedById: user.id,
+        currency: "EUR",
+        note: "Сверено с банковской выпиской и подтверждено налоговым консультантом предприятия.",
+        snapshot: { currency: "EUR", accounts: [{ account: "REVENUE", debit: 0, credit: 1200 }], docs: 4 },
+      },
+    });
+  }
   await prisma.reorderRule.create({
     data: {
       companyId: company.id,
@@ -1107,6 +1123,9 @@ test("экраны кабинета предприятия не ездят по 
     // Каталог специалистов (слайс DC): плитки профессий с числами и список
     // карточек — публичная страница, но попадают в неё плиткой кабинета.
     "/ru/pro",
+    // Клиентские предприятия налогового консультанта (слайс HO): строка со сроком
+    // отчётности, закрытым месяцем и двумя кнопками в одной узкой колонке.
+    "/ru/cabinet/clients",
     "/ru/cabinet/companies",
     "/ru/cabinet/companies/new",
     base,

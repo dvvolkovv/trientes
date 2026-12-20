@@ -2998,7 +2998,8 @@
         "offers": "Was Unternehmen dir anbieten",
         "notifications": "Alles in einem Feed",
         "referrals": "Von dir erstellte Links und was daraus geworden ist",
-        "selfEmployed": "Rechnungen, Belege, Ausgaben und ein Bericht für deinen Berater"
+        "selfEmployed": "Rechnungen, Belege, Ausgaben und ein Bericht für deinen Berater",
+        "advisorClients": "Unternehmen, für die Sie die Buchführung übernehmen: Einreichungsfristen und abgeschlossene Monate"
       },
       "ctx": {
         "client": "Ich bin Kunde",
@@ -8183,7 +8184,8 @@
         "observer": "Beobachter",
         "hr": "HR",
         "cashier": "Kassierer",
-        "accountant": "Buchhalter"
+        "accountant": "Buchhalter",
+        "advisor": "Steuerberater"
       },
       "sections": {
         "card": "Shop-Karte",
@@ -8199,7 +8201,8 @@
         "sales": "Kasse und Belege",
         "reports": "Berichte und Export",
         "automation": "Automatisierung",
-        "classes": "Kursplan"
+        "classes": "Kursplan",
+        "tax": "Steuereinstellungen und Abschlusszeiträume"
       },
       "levels": {
         "NONE": "Kein Zugriff",
@@ -8469,7 +8472,9 @@
       "WORK_ENTRY_SET": "Arbeitszeit erfasst",
       "WORK_ENTRY_CLEARED": "Arbeitszeiteintrag entfernt",
       "TIMESHEET_EXPORTED": "Stundenzettel exportiert",
-      "RETURN_DISPUTE_SETTLED": "Trientes hat den Streit beigelegt — Beleg storniert"
+      "RETURN_DISPUTE_SETTLED": "Trientes hat den Streit beigelegt — Beleg storniert",
+      "ACCOUNTING_PERIOD_CLOSED": "Buchungsmonat geschlossen",
+      "ACCOUNTING_PERIOD_REOPENED": "Buchungsmonat wieder geöffnet"
     },
     "platformActor": "Entscheidung von Trientes"
   },
@@ -9526,7 +9531,8 @@
       "too_many_lines": "Zu viele Positionen in einem Beleg.",
       "unauth": "Bitte melde dich erneut an.",
       "warehouse_unknown": "Dieses Regal ist nicht verfügbar.",
-      "lot_recalled": "Diese Charge wurde vom Hersteller zurückgerufen und darf nicht verkauft werden. Wähle eine andere Charge."
+      "lot_recalled": "Diese Charge wurde vom Hersteller zurückgerufen und darf nicht verkauft werden. Wähle eine andere Charge.",
+      "period_closed": "Der Monat dieser Quittung ist vom Buchhalter geschlossen – öffnen Sie den Monat wieder, um sie zu stornieren"
     },
     "openCustomer": "Kundenkarte",
     "payAddress": "Empfangsadresse",
@@ -10238,7 +10244,8 @@
       "note_too_long": "Die Notiz ist zu lang.",
       "tx_invalid": "Dieser Transaktions-Hash sieht nicht wie einer aus.",
       "daily_limit": "Heute zu viele Einträge. Der Rest kann bis morgen warten.",
-      "not_found": "Dieser Eintrag ist weg."
+      "not_found": "Dieser Eintrag ist weg.",
+      "period_closed": "Dieser Monat ist vom Buchhalter geschlossen – öffnen Sie zuerst den Monat wieder"
     }
   },
   "companyScreens": {
@@ -13260,7 +13267,43 @@
       "crypto": "Krypto‑Ledger: erhaltene, umgetauschte und abgehobene Coins",
       "tax": "Steuerregime und Länderprofil",
       "warehouses": "Lager: Bestand, Chargen und Einkaufspreise",
-      "note": "Periodenabschluss und manuelle Buchungen sind hier nicht enthalten: beides benötigt eine gespeicherte Zeile, die nicht neu berechnet werden kann, und wir fügen sie gemeinsam mit der Steuerberater‑Rolle hinzu, die sie anfordert"
+      "note": "Hier gibt es keine handschriftlichen Buchungen: Eine handschriftliche Buchung wäre ein zweiter Autor desselben Betrags, und wir fügen sie zusammen mit einem nationalen Kontenplan hinzu"
+    },
+    "period": {
+      "heading": "Abschluss eines Zeitraums",
+      "hint": "Der Abschluss eines Monats friert die Zahlen nicht ein — er verhindert, dass sich die zugrunde liegenden Geschäftsvorfälle ändern: Ein Beleg aus einem abgeschlossenen Monat kann nicht mehr storniert werden, und innerhalb dieses Monats kann kein Krypto-Eintrag erfasst oder entfernt werden. Öffnen Sie den Monat wieder, falls etwas korrigiert werden muss.",
+      "monthLabel": "Abzuschließender Monat",
+      "monthNone": "Monat auswählen",
+      "currentHint": "Der aktuelle Monat ({month}) kann nicht abgeschlossen werden: Es gehen noch Geschäftsvorfälle ein.",
+      "noteLabel": "Notiz (optional)",
+      "notePlaceholder": "Worauf der Abschluss basiert",
+      "close": "Monat abschließen",
+      "closed": "{month} ist abgeschlossen.",
+      "readonly": "Nur jemand mit Zugriff auf die Steuereinstellungen kann einen Zeitraum abschließen.",
+      "empty": "Es wurde noch kein Monat abgeschlossen.",
+      "state": {
+        "closed": "Abgeschlossen",
+        "reopened": "Wieder geöffnet"
+      },
+      "closedBy": "Geschlossen: {who} · {at}",
+      "reopenedBy": "Wieder geöffnet: {who} · {at} · {reason}",
+      "someone": "ein Teammitglied",
+      "snapshot": "Zum Zeitpunkt des Abschlusses: Belege {docs}, Soll gesamt {sum}",
+      "reopen": "Monat wieder öffnen",
+      "reopenReasonLabel": "Warum Sie ihn wieder öffnen",
+      "reopenConfirm": "Mit diesem Grund bestätigen",
+      "reopenCancel": "Geschlossen lassen",
+      "guardNote": "In geschlossenen Monaten kann die Kasse keine Belege stornieren und das Krypto-Hauptbuch kann nicht bearbeitet werden — jede Aktion sagt dies in Worten.",
+      "error": {
+        "month_invalid": "Wählen Sie einen Monat aus der Liste",
+        "month_not_over": "Dieser Monat ist noch nicht vorbei — warten Sie, bis er zu Ende ist.",
+        "currency_required": "Benennen Sie zuerst die Buchungswährung: Ohne sie gibt es keine Summen zum Festhalten.",
+        "already_closed": "Dieser Monat ist bereits geschlossen.",
+        "not_found": "Wir konnten diesen geschlossenen Monat nicht finden.",
+        "forbidden": "Sie haben keinen Zugriff auf die Steuereinstellungen dieses Unternehmens.",
+        "unauth": "Melden Sie sich erneut an.",
+        "reason_required": "Sagen Sie in wenigen Worten, warum Sie den Monat wieder öffnen."
+      }
     }
   },
   "employment": {
@@ -13781,8 +13824,35 @@
       "note_required": "Schreibe ein paar Worte: Der Käufer liest sie",
       "already_cancelled": "Dieser Beleg wurde bereits storniert",
       "reason_required": "Schreibe ein paar Worte: Der Käufer liest sie",
-      "failed": "Konnte nicht gespeichert werden. Versuche es erneut"
+      "failed": "Konnte nicht gespeichert werden. Versuche es erneut",
+      "period_closed": "Der Monat dieser Quittung ist vom Buchhalter geschlossen — öffnen Sie den Monat wieder, bevor Sie die Rückgabe annehmen."
     },
     "truncated": "Neueste Anfragen angezeigt: {count}."
+  },
+  "advisorClients": {
+    "title": "Kundenunternehmen",
+    "intro": "Unternehmen, die Ihnen Zugriff auf ihre Steuereinstellungen gegeben haben. Ihre eigenen Unternehmen sind hier nicht aufgeführt — sie stehen unter „Meine Unternehmen“.",
+    "empty": "Kein Unternehmen hat Sie bisher als Berater eingeladen.",
+    "accountingOff": "In diesem Unternehmen ist die Buchhaltung ausgeschaltet — es gibt noch nichts zu führen.",
+    "filing": "USt.-Meldung: {filing}",
+    "noProfile": "Wir pflegen die Regeln dieses Landes noch nicht.",
+    "lastClosed": "Zuletzt geschlossener Monat: {month}",
+    "neverClosed": "Noch kein Monat geschlossen",
+    "openMonths": "wartet auf Abschluss: {count}",
+    "noCurrency": "Die Buchungswährung ist nicht benannt — Zeiträume können nicht geschlossen werden.",
+    "needsReview": "Das erklärte Steuerregime weicht von den Sätzen dieses Landes ab — muss geprüft werden.",
+    "readonly": "Sie können ansehen, aber die Einstellungen nicht ändern.",
+    "openAccounting": "Buchhaltung öffnen",
+    "openReports": "Berichte öffnen",
+    "vatFiling": {
+      "MONTHLY": "monatlich",
+      "QUARTERLY": "vierteljährlich",
+      "ANNUAL": "jährlich",
+      "NONE": "nicht erforderlich"
+    },
+    "bookkeeping": {
+      "SIMPLE": "einfache Buchführung",
+      "DOUBLE": "doppelte Buchführung"
+    }
   }
 }

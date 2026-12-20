@@ -10,6 +10,8 @@ import { OFFER_CURRENCIES } from "@/lib/products/offers-rules";
 import { accountingEnabled } from "@/lib/accounting/gate";
 import { ReportPeriodForm } from "@/components/reports/period-form";
 import { AccountingCurrencyPanel } from "@/components/accounting/currency-panel";
+import { AccountingPeriodPanel } from "@/components/accounting/period-panel";
+import { readPeriods } from "@/lib/accounting/periods-read";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { DirArrow } from "@/components/dir-arrow";
 import { ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
@@ -43,18 +45,24 @@ export default async function CompanyAccountingPage({
   const { userId, company, permissions, pointScope } = await getViewerCompanyById(id);
   if (!userId) redirect(`/${locale}/login`);
   if (!company) notFound();
-  if (!canSeeSection(permissions, "reports")) notFound();
+  // Смотрит журнал тот, у кого есть `reports` (HJ) **или** `tax` (HO): у налогового
+  // консультанта по ТЗ «вся бухгалтерия — просмотр и выгрузка», и шаблон его роли несёт
+  // оба права; но держать экран на одном `reports` значило бы, что носитель только
+  // налоговых настроек не видит того, что он закрывает.
+  if (!canSeeSection(permissions, "reports") && !canSeeSection(permissions, "tax")) notFound();
 
   // Модуль выключен — раздела нет вовсе (слайс GS, критерий приёмки 1 ТЗ).
   if (!accountingEnabled(company)) notFound();
 
   const canExport = canEditSection(permissions, "reports");
+  // Валюта учёта и закрытие периода — право `tax` (слайс HO), выгрузка — `reports` (CL).
+  const canTax = canEditSection(permissions, "tax");
   const one = (key: string) => (Array.isArray(query[key]) ? query[key]?.[0] : query[key]) ?? null;
 
   const { tz, mixed } = await reportTimezone(company.id);
   const period = resolvePeriod({ range: one("range"), from: one("from"), to: one("to"), tz });
   const accountingCurrency = await readAccountingCurrency(company.id);
-  const [journal, taxView] = await Promise.all([
+  const [journal, taxView, periods] = await Promise.all([
     readJournal(company.id, {
       from: period.from,
       to: period.to,
@@ -62,6 +70,7 @@ export default async function CompanyAccountingPage({
       accountingCurrency,
     }),
     readCountryTaxView(company.countryCode, company.activities),
+    readPeriods(company.id, tz),
   ]);
 
   const money = (value: number, currency: string) =>
@@ -74,6 +83,13 @@ export default async function CompanyAccountingPage({
       minute: "2-digit",
       timeZone: tz,
     }).format(at);
+
+  // Месяц словом на языке страницы: короткая запись `11.2026` читается по-разному в
+  // разных языках, а месяц словом — одинаково (решение GK о датах).
+  const monthLabel = (month: string) =>
+    new Intl.DateTimeFormat(intlLocale(locale), { month: "long", year: "numeric", timeZone: "UTC" }).format(
+      new Date(`${month}-01T00:00:00Z`),
+    );
 
   const base = `/${locale}/cabinet/companies/${company.id}`;
   const exportHref = `/api/company-accounting/${company.id}/export?range=custom&from=${period.fromDay}&to=${period.toDay}`;
@@ -128,7 +144,39 @@ export default async function CompanyAccountingPage({
         current={accountingCurrency}
         currencies={OFFER_CURRENCIES}
         suggestion={taxView?.currency ?? null}
-        canWrite={canExport}
+        canWrite={canTax}
+      />
+
+      <AccountingPeriodPanel
+        companyId={company.id}
+        rows={periods.rows}
+        closable={periods.closable}
+        currentMonth={periods.currentMonth}
+        canWrite={canTax}
+        monthLabels={Object.fromEntries(
+          [...periods.closable, periods.currentMonth, ...periods.rows.map((r) => r.month)].map((m) => [
+            m,
+            monthLabel(m),
+          ]),
+        )}
+        closedAtText={Object.fromEntries(periods.rows.map((r) => [r.month, when(r.closedAt)]))}
+        reopenedAtText={Object.fromEntries(
+          periods.rows.filter((r) => r.reopenedAt).map((r) => [r.month, when(r.reopenedAt as Date)]),
+        )}
+        snapshotText={Object.fromEntries(
+          periods.rows
+            .filter((r) => r.snapshot && r.snapshot.accounts.length > 0)
+            .map((r) => [
+              r.month,
+              t("period.snapshot", {
+                docs: r.snapshot?.docs ?? 0,
+                sum: money(
+                  (r.snapshot?.accounts ?? []).reduce((acc, a) => acc + a.debit, 0),
+                  r.snapshot?.currency ?? "EUR",
+                ),
+              }),
+            ]),
+        )}
       />
 
       <section className="mt-7">

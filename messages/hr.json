@@ -2998,7 +2998,8 @@
         "offers": "Što vam poduzeća nude",
         "notifications": "Sve u jednom feedu",
         "referrals": "Poveznice koje ste izradili i što je iz njih proizašlo",
-        "selfEmployed": "Računi, potvrde, troškovi i izvješće za vašeg savjetnika"
+        "selfEmployed": "Računi, potvrde, troškovi i izvješće za vašeg savjetnika",
+        "advisorClients": "Poduzeća za koja vodite knjige: rokovi za predaju i zatvoreni mjeseci"
       },
       "ctx": {
         "client": "Ja sam korisnik",
@@ -8183,7 +8184,8 @@
         "observer": "Promatrač",
         "hr": "Ljudski resursi",
         "cashier": "Blagajnik",
-        "accountant": "Računovođa"
+        "accountant": "Računovođa",
+        "advisor": "Porezni savjetnik"
       },
       "sections": {
         "card": "Kartica trgovine",
@@ -8199,7 +8201,8 @@
         "sales": "Blagajna i računi",
         "reports": "Izvješća i izvoz",
         "automation": "Automatizacija",
-        "classes": "Raspored sati"
+        "classes": "Raspored sati",
+        "tax": "Porezne postavke i razdoblja zatvaranja"
       },
       "levels": {
         "NONE": "Bez pristupa",
@@ -8469,7 +8472,9 @@
       "WORK_ENTRY_SET": "Radno vrijeme je evidentirano",
       "WORK_ENTRY_CLEARED": "Evidencija radnog vremena je uklonjena",
       "TIMESHEET_EXPORTED": "Kontrolna kartica je izvezena",
-      "RETURN_DISPUTE_SETTLED": "Trientes je riješio spor — račun je otkazan"
+      "RETURN_DISPUTE_SETTLED": "Trientes je riješio spor — račun je otkazan",
+      "ACCOUNTING_PERIOD_CLOSED": "Računovodstveni mjesec zatvoren",
+      "ACCOUNTING_PERIOD_REOPENED": "Računovodstveni mjesec ponovno otvoren"
     },
     "platformActor": "Odluka Trientesa"
   },
@@ -9526,7 +9531,8 @@
       "too_many_lines": "Previše stavki na jednom računu.",
       "unauth": "Prijavite se ponovno.",
       "warehouse_unknown": "Ta polica nije dostupna.",
-      "lot_recalled": "Ova serija je povučena od strane proizvođača i ne može se prodavati. Odaberite drugu seriju."
+      "lot_recalled": "Ova serija je povučena od strane proizvođača i ne može se prodavati. Odaberite drugu seriju.",
+      "period_closed": "Mjesec ovog računa zatvoren je od strane računovođe — ponovno otvorite mjesec kako biste ga mogli stornirati"
     },
     "openCustomer": "Kartica kupca",
     "payAddress": "Adresa za primanje",
@@ -10238,7 +10244,8 @@
       "note_too_long": "Bilješka je preduga.",
       "tx_invalid": "Taj hash transakcije ne izgleda kao hash transakcije.",
       "daily_limit": "Previše unosa danas. Ostalo može pričekati do sutra.",
-      "not_found": "Taj je unos nestao."
+      "not_found": "Taj je unos nestao.",
+      "period_closed": "Taj je mjesec zatvoren od strane računovođe — najprije ga ponovno otvorite"
     }
   },
   "companyScreens": {
@@ -13260,7 +13267,43 @@
       "crypto": "Crypto ledger: primljene, konvertirane i povučene kovanice",
       "tax": "Porezni režim i profil države",
       "warehouses": "Skladišta: zalihe, partije i nabavne cijene",
-      "note": "Zatvaranje razdoblja i ručna knjiženja nisu ovdje: oboje trebaju spremljenu stavku koju se ne može ponovo izračunati, i dodajemo ih zajedno s ulogom poreznog savjetnika koja ih traži."
+      "note": "Ovdje nema ručno unesenih knjiženja: knjiženje uneseno ručno bilo bi drugi autor istog iznosa i dodat ćemo ga zajedno s kontnim planom države"
+    },
+    "period": {
+      "heading": "Zatvaranje razdoblja",
+      "hint": "Zatvaranje mjeseca ne zamrzava brojke — ono sprječava promjene činjenica koje stoje iza njih: račun iz zatvorenog mjeseca više se ne može stornirati i nijedan kripto unos ne može se unijeti ili ukloniti unutar tog mjeseca. Ponovno otvorite mjesec ako nešto treba ispraviti",
+      "monthLabel": "Mjesec za zatvaranje",
+      "monthNone": "Odabrati mjesec",
+      "currentHint": "Trenutni mjesec ({month}) ne može se zatvoriti: podaci još uvijek pristižu",
+      "noteLabel": "Napomena (neobavezno)",
+      "notePlaceholder": "Na čemu se temelji zatvaranje",
+      "close": "Zatvoriti mjesec",
+      "closed": "{month} je zatvoren",
+      "readonly": "Razdoblje može zatvoriti samo osoba s pristupom poreznim postavkama",
+      "empty": "Još nijedan mjesec nije zatvoren",
+      "state": {
+        "closed": "Zatvoren",
+        "reopened": "Ponovno otvoren"
+      },
+      "closedBy": "Zatvorio: {who} · {at}",
+      "reopenedBy": "Ponovno otvorio: {who} · {at} · {reason}",
+      "someone": "član tima",
+      "snapshot": "U trenutku zatvaranja: dokumenata {docs}, zbroj dugovne strane {sum}",
+      "reopen": "Ponovno otvoriti mjesec",
+      "reopenReasonLabel": "Zašto ga ponovno otvarate",
+      "reopenConfirm": "Potvrditi s ovim razlogom",
+      "reopenCancel": "Ostaviti zatvorenim",
+      "guardNote": "U zatvorenim mjesecima blagajna ne može otkazati račune, a kripto-knjiga se ne može uređivati — svaka radnja to posebno navodi",
+      "error": {
+        "month_invalid": "Odaberite mjesec s popisa",
+        "month_not_over": "Taj mjesec još nije završio — pričekajte da završi",
+        "currency_required": "Najprije navedite valutu knjiženja: bez nje nema ukupnih iznosa za evidentiranje",
+        "already_closed": "Ovaj mjesec je već zatvoren",
+        "not_found": "Nismo uspjeli pronaći taj zatvoreni mjesec",
+        "forbidden": "Nemate pristup poreznim postavkama ovog poslovanja",
+        "unauth": "Prijavite se ponovno",
+        "reason_required": "U nekoliko riječi navedite zašto ponovno otvarate mjesec"
+      }
     }
   },
   "employment": {
@@ -13781,8 +13824,35 @@
       "note_required": "Napišite nekoliko riječi: kupac ih čita",
       "already_cancelled": "Ova je potvrda već stornirana",
       "reason_required": "Napišite nekoliko riječi: kupac ih čita",
-      "failed": "Spremanje nije uspjelo. Pokušajte ponovno"
+      "failed": "Spremanje nije uspjelo. Pokušajte ponovno",
+      "period_closed": "Mjesec ovog računa zatvorio je računovođa — ponovno otvorite mjesec prije prihvaćanja povrata"
     },
     "truncated": "Prikazani su najnoviji zahtjevi: {count}."
+  },
+  "advisorClients": {
+    "title": "Poslovni klijenti",
+    "intro": "Poslovanja koja su vam dala pristup svojim poreznim postavkama. Vaša vlastita poslovanja nisu ovdje — nalaze se u “Moja poslovanja”.",
+    "empty": "Još vas nijedno poslovanje nije pozvalo kao savjetnika",
+    "accountingOff": "Knjiženje je u ovom poslovanju isključeno — još nema ništa za voditi",
+    "filing": "PDV prijava: {filing}",
+    "noProfile": "Još ne podržavamo pravila ove zemlje",
+    "lastClosed": "Zadnji zatvoreni mjesec: {month}",
+    "neverClosed": "Još nijedan mjesec nije zatvoren",
+    "openMonths": "čeka na zatvaranje: {count}",
+    "noCurrency": "Valuta knjiženja nije navedena — razdoblja se ne mogu zatvarati",
+    "needsReview": "Prijavljeni porezni režim razlikuje se od stopa ove zemlje — potrebno je provjeriti",
+    "readonly": "Možete gledati, ali ne i mijenjati postavke",
+    "openAccounting": "Otvoriti računovodstvo",
+    "openReports": "Otvoriti izvještaje",
+    "vatFiling": {
+      "MONTHLY": "mjesečno",
+      "QUARTERLY": "tromjesečno",
+      "ANNUAL": "godišnje",
+      "NONE": "nije potrebno"
+    },
+    "bookkeeping": {
+      "SIMPLE": "jednostavno knjigovodstvo",
+      "DOUBLE": "dvojno knjigovodstvo"
+    }
   }
 }

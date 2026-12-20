@@ -2998,7 +2998,8 @@
         "offers": "Čo vám ponúkajú podniky",
         "notifications": "Všetko v jednom feede",
         "referrals": "Odkazy, ktoré ste vytvorili, a čo z nich vzišlo",
-        "selfEmployed": "Faktúry, účtenky, výdavky a report pre vášho konzultanta"
+        "selfEmployed": "Faktúry, účtenky, výdavky a report pre vášho konzultanta",
+        "advisorClients": "Firmy, ktorým vediete účtovníctvo: termíny podania a uzavreté mesiace"
       },
       "ctx": {
         "client": "Som zákazník",
@@ -8183,7 +8184,8 @@
         "observer": "Pozorovateľ",
         "hr": "HR",
         "cashier": "Pokladník",
-        "accountant": "Účtovník"
+        "accountant": "Účtovník",
+        "advisor": "Daňový poradca"
       },
       "sections": {
         "card": "Karta obchodu",
@@ -8199,7 +8201,8 @@
         "sales": "Pokladňa a účtenky",
         "reports": "Prehľady a export",
         "automation": "Automatizácia",
-        "classes": "Rozvrh hodín"
+        "classes": "Rozvrh hodín",
+        "tax": "Daňové nastavenia a uzávierky období"
       },
       "levels": {
         "NONE": "Bez prístupu",
@@ -8469,7 +8472,9 @@
       "WORK_ENTRY_SET": "Pracovný čas zaznamenaný",
       "WORK_ENTRY_CLEARED": "Záznam pracovného času odstránený",
       "TIMESHEET_EXPORTED": "Výkaz pracovného času exportovaný",
-      "RETURN_DISPUTE_SETTLED": "Trientes vyriešil spor – pokladničný doklad zrušený"
+      "RETURN_DISPUTE_SETTLED": "Trientes vyriešil spor – pokladničný doklad zrušený",
+      "ACCOUNTING_PERIOD_CLOSED": "Účtovný mesiac uzavretý",
+      "ACCOUNTING_PERIOD_REOPENED": "Účtovný mesiac znovu otvorený"
     },
     "platformActor": "Rozhodnutie Trientes"
   },
@@ -9526,7 +9531,8 @@
       "too_many_lines": "Príliš veľa položiek v jednej účtenke.",
       "unauth": "Prosím, prihláste sa znova.",
       "warehouse_unknown": "Táto polica nie je dostupná.",
-      "lot_recalled": "Táto šarža bola stiahnutá výrobcom a nemožno ju predať. Vyberte inú šaržu"
+      "lot_recalled": "Táto šarža bola stiahnutá výrobcom a nemožno ju predať. Vyberte inú šaržu",
+      "period_closed": "Mesiac tejto účtenky je uzavretý účtovníkom — na jej zrušenie mesiac znovu otvorte."
     },
     "openCustomer": "Karta zákazníka",
     "payAddress": "Prijímacia adresa",
@@ -10238,7 +10244,8 @@
       "note_too_long": "Poznámka je príliš dlhá.",
       "tx_invalid": "Tento hash transakcie tak nevyzerá.",
       "daily_limit": "Dnes je príliš veľa položiek. Zvyšok môže počkať do zajtra.",
-      "not_found": "Tá položka je preč."
+      "not_found": "Tá položka je preč.",
+      "period_closed": "Tento mesiac je uzavretý účtovníkom — najprv znovu otvorte mesiac"
     }
   },
   "companyScreens": {
@@ -13260,7 +13267,43 @@
       "crypto": "Crypto účtovná kniha: prijaté, prevedené a vybraté mince",
       "tax": "Daňový režim a profil krajiny",
       "warehouses": "Sklady: zásoby, šarže a nákupné ceny",
-      "note": "Uzávierka obdobia a manuálne zápisy nie sú tu: oboje potrebujú uložený riadok, ktorý sa nedá znovu prepočítať, a pridávame ich spolu s rolou daňového poradcu, ktorý si ich vyžiada."
+      "note": "Nie sú tu žiadne ručne zadané účtovné zápisy: ručne zadaný zápis by bol druhým autorom tej istej sumy a my ho pridáme spolu so štátnou účtovou osnovou"
+    },
+    "period": {
+      "heading": "Uzavretie obdobia",
+      "hint": "Uzavretie mesiaca nezmrazí čísla — zastaví zmeny v skutočnostiach za nimi: príjemku z uzavretého mesiaca už nie je možné stornovať a v jeho rámci nemožno zaúčtovať ani odstrániť žiadny krypto zápis. Ak je potrebná oprava, mesiac znovu otvorte",
+      "monthLabel": "Mesiac na uzavretie",
+      "monthNone": "Vyberte mesiac",
+      "currentHint": "Aktuálny mesiac ({month}) nemožno uzavrieť: skutočnosti ešte pribúdajú",
+      "noteLabel": "Poznámka (voliteľné)",
+      "notePlaceholder": "Na základe čoho sa uzatvára",
+      "close": "Uzavrieť mesiac",
+      "closed": "{month} je uzavretý",
+      "readonly": "Obdobie môže uzavrieť iba niekto s prístupom k daňovým nastaveniam",
+      "empty": "Zatiaľ nebol uzavretý žiadny mesiac",
+      "state": {
+        "closed": "Uzavretý",
+        "reopened": "Znovu otvorený"
+      },
+      "closedBy": "Zatvoril: {who} · {at}",
+      "reopenedBy": "Znovu otvoril: {who} · {at} · {reason}",
+      "someone": "člen tímu",
+      "snapshot": "V čase uzavretia: dokumenty {docs}, súčet na debete {sum}",
+      "reopen": "Znova otvoriť mesiac",
+      "reopenReasonLabel": "Prečo ho znova otvárate",
+      "reopenConfirm": "Potvrdiť s týmto dôvodom",
+      "reopenCancel": "Nechať zatvorený",
+      "guardNote": "V uzavretých mesiacoch nemožno v pokladni stornovať účtenky a v krypto účtovníctve nemožno robiť úpravy — pri každej akcii je to slovne uvedené.",
+      "error": {
+        "month_invalid": "Vyberte mesiac zo zoznamu.",
+        "month_not_over": "Tento mesiac sa ešte neskončil — počkajte, kým skončí.",
+        "currency_required": "Najprv pomenujte účtovnú menu: bez nej nie je čo sčítavať.",
+        "already_closed": "Tento mesiac je už uzavretý.",
+        "not_found": "Tento uzavretý mesiac sme nenašli.",
+        "forbidden": "Nemáte prístup k daňovým nastaveniam tohto podniku.",
+        "unauth": "Prihláste sa znova.",
+        "reason_required": "V niekoľkých slovách uveďte, prečo mesiac znova otvárate."
+      }
     }
   },
   "employment": {
@@ -13781,8 +13824,35 @@
       "note_required": "Napíšte pár slov: kupujúci si ich prečíta.",
       "already_cancelled": "Tento doklad je už zrušený",
       "reason_required": "Napíšte pár slov: kupujúci si ich prečíta",
-      "failed": "Nepodarilo sa uložiť. Skúste znova"
+      "failed": "Nepodarilo sa uložiť. Skúste znova",
+      "period_closed": "Mesiac tejto účtenky je uzavretý účtovníkom — pred prijatím vrátenia mesiac znova otvorte."
     },
     "truncated": "Zobrazené sú najnovšie žiadosti: {count}"
+  },
+  "advisorClients": {
+    "title": "Klientske podniky",
+    "intro": "Podniky, ktoré vám dali prístup k svojim daňovým nastaveniam. Vaše vlastné podniky tu nie sú — sú v časti „Moje podniky“.",
+    "empty": "Zatiaľ vás žiadny podnik nepozval ako poradcu.",
+    "accountingOff": "V tomto podniku je účtovníctvo vypnuté — zatiaľ nie je čo viesť.",
+    "filing": "Podávanie DPH: {filing}",
+    "noProfile": "Pravidlá tejto krajiny zatiaľ nespracúvame.",
+    "lastClosed": "Naposledy uzavretý mesiac: {month}",
+    "neverClosed": "Zatiaľ nie je uzavretý žiadny mesiac",
+    "openMonths": "čaká na uzavretie: {count}",
+    "noCurrency": "Účtovná mena nie je pomenovaná — obdobia nemožno uzatvárať.",
+    "needsReview": "Uvedený daňový režim sa líši od sadzieb tejto krajiny — treba skontrolovať.",
+    "readonly": "Môžete sa pozerať, ale nie meniť nastavenia.",
+    "openAccounting": "Otvoriť účtovníctvo",
+    "openReports": "Otvoriť výkazy",
+    "vatFiling": {
+      "MONTHLY": "mesačne",
+      "QUARTERLY": "štvrťročne",
+      "ANNUAL": "ročne",
+      "NONE": "nevyžaduje sa"
+    },
+    "bookkeeping": {
+      "SIMPLE": "jednoduché účtovníctvo",
+      "DOUBLE": "podvojné účtovníctvo"
+    }
   }
 }

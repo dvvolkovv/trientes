@@ -289,6 +289,8 @@ model User {
   countryProfiles          CountryProfile[]         @relation("CountryProfileEditor")
   supportTickets           SupportTicket[]
   selfEmployed             SelfEmployedAccount?
+  accountingCloses         AccountingPeriodClose[]  @relation("AccountingPeriodCloser")
+  accountingReopens        AccountingPeriodClose[]  @relation("AccountingPeriodReopener")
 }
 
 model PushSubscription {
@@ -1185,19 +1187,19 @@ enum PointType {
 }
 
 model Company {
-  id                  String                @id @default(cuid())
+  id                  String                  @id @default(cuid())
   ownerUserId         String
-  owner               User                  @relation(fields: [ownerUserId], references: [id], onDelete: Cascade)
+  owner               User                    @relation(fields: [ownerUserId], references: [id], onDelete: Cascade)
   members             CompanyMember[]
-  dossierAccesses     DossierAccess[]       @relation("DossierAccessCompany")
-  companyOffers       CompanyOffer[]        @relation("CompanyOfferCompany")
-  domainClaimInvites  DomainClaimInvite[]   @relation("DomainClaimInviteCompany")
+  dossierAccesses     DossierAccess[]         @relation("DossierAccessCompany")
+  companyOffers       CompanyOffer[]          @relation("CompanyOfferCompany")
+  domainClaimInvites  DomainClaimInvite[]     @relation("DomainClaimInviteCompany")
   invites             CompanyInvite[]
   memberInvites       CompanyMemberInvite[]
   serviceOrders       ServiceOrder[]
   classSlots          ClassSlot[]
-  studentNotes        ClassStudentNote[]    @relation("ClassStudentNoteCompany")
-  contactShares       StudentContactShare[] @relation("ContactShareCompany")
+  studentNotes        ClassStudentNote[]      @relation("ClassStudentNoteCompany")
+  contactShares       StudentContactShare[]   @relation("ContactShareCompany")
   legalName           String
   /// Публичные реквизиты (слайс BV): номер в торговом реестре и налоговый номер.
   /// Класс правки — документальный, вместе с `legalName`: номер регистрации это имя
@@ -1210,17 +1212,19 @@ model Company {
   /// учёта и забыл почистить ставки — чек всё равно не печатает НДС, которого продавец
   /// не платит. Умолчание `UNSPECIFIED`: объявить живое предприятие плательщиком за
   /// него нельзя, и тогда чек о налоге молчит.
-  taxRegime           TaxRegime             @default(UNSPECIFIED)
+  taxRegime           TaxRegime               @default(UNSPECIFIED)
   /// Валюта учёта бухгалтерии (слайс HJ, ТЗ «мастер запуска», шаг 2). Догадкой из валюты
   /// чеков **не выводится**: это утверждение о фирме, и делает его человек (прецедент
   /// режима налога выше). Пусто — итогов журнала проводок нет, а строки документов видны
   /// со своими валютами: суммы разных валют не складываются (CK, CL, EI).
   accountingCurrency  String?
+  /// Закрытые месяцы бухгалтерии (слайс HO).
+  accountingCloses    AccountingPeriodClose[]
   /// Режим доступа продавцов, который ставится **новым** паспортам этого предприятия
   /// (ТЗ WPP 9.2 «для каждого паспорта или для всех сразу», слайс EF). Умолчание —
   /// открытый: политика каталога не меняется молча. Живых паспортов эта колонка не
   /// трогает — у них режим свой.
-  sellerAccessDefault SellerAccessMode      @default(OPEN)
+  sellerAccessDefault SellerAccessMode        @default(OPEN)
   displayName         String
   logoUrl             String?
   /// Как показывать логотип (слайс BU): `square` | `rounded` | `circle` и
@@ -1246,7 +1250,7 @@ model Company {
   qrLogoSource        String?
   qrLogoSize          String?
   qrCaption           String?
-  description         String?               @db.Text
+  description         String?                 @db.Text
   /// Вид заведения из реестра `src/lib/merchant-categories.ts` (слайс BN). Уточнение
   /// у точки сильнее: `effectiveCategory`. Свободное поле — вид не меняет ни места,
   /// ни принимаемых монет, ни хозяина.
@@ -1274,14 +1278,14 @@ model Company {
   //
   // Колонки acceptedCoinIds/acceptedCardIds оставлены как след прежних отметок:
   // снос колонки стёр бы данные, а решение обратимо. Публично они не читаются.
-  acceptsCrypto       Boolean               @default(false)
-  acceptedCoinIds     String[]              @default([])
-  acceptedCardIds     String[]              @default([])
+  acceptsCrypto       Boolean                 @default(false)
+  acceptedCoinIds     String[]                @default([])
+  acceptedCardIds     String[]                @default([])
   /// Способы оплаты помимо монет (слайс BY): `cash`, `card`, `transfer`. Свободное
   /// поле, как часы и вид заведения: фильтром карты не служит, места и хозяина не
   /// меняет, а злоупотребление ловится жалобой. Монеты остаются модерируемыми — их
   /// читает фид и по ним ищут.
-  paymentMethods      String[]              @default([])
+  paymentMethods      String[]                @default([])
   /// Что показывать на витрине **и в карточке с карты** (слайс BX): phone, email,
   /// preciseAddress, hours, documents, description, returnPolicy, photos, coins,
   /// socials, website, products, promos. Пусто читается как умолчание реестра,
@@ -1290,7 +1294,7 @@ model Company {
   /// Политика возврата. ТЗ § 3.1 требует показывать её покупателю; не указана —
   /// так и пишем, промолчать значит создать впечатление, которого мы не вправе
   /// создавать.
-  returnPolicy        String?               @db.Text
+  returnPolicy        String?                 @db.Text
   returnDays          Int?
   /// Пункты правил продажи сверх срока возврата: исключения, отмена занятий,
   /// доставка, возврат при оплате криптой и свои пункты продавца. Ключи —
@@ -1309,14 +1313,14 @@ model Company {
   email               String?
   website             String?
   socials             Json?
-  status              RequestStatus         @default(PENDING)
+  status              RequestStatus           @default(PENDING)
   rejectionReason     String?
   reviewedById        String?
-  reviewer            User?                 @relation("CompanyReviewer", fields: [reviewedById], references: [id])
+  reviewer            User?                   @relation("CompanyReviewer", fields: [reviewedById], references: [id])
   reviewedAt          DateTime?
-  createdAt           DateTime              @default(now())
-  courseAccess        CourseAccess[]        @relation("CompanyCourseAccess")
-  updatedAt           DateTime              @updatedAt
+  createdAt           DateTime                @default(now())
+  courseAccess        CourseAccess[]          @relation("CompanyCourseAccess")
+  updatedAt           DateTime                @updatedAt
   points              CompanyPoint[]
 
   kybStatus          KybStatus @default(NONE)
@@ -8601,4 +8605,45 @@ model ReturnRequest {
 
   @@index([companyId, requestedAt])
   @@index([buyerUserId, requestedAt])
+}
+
+/// Закрытый месяц бухгалтерии (слайс HO, ТЗ этапа 4 «налоговые настройки и закрытие
+/// периода: редактирование»; долг, названный слайсом HJ дословно).
+///
+/// **Ось — календарный месяц, а не произвольный диапазон.** У диапазонов вопрос «закрыт
+/// ли этот день» становится неоднозначным, как только два из них пересеклись, а
+/// охраннику нужен однозначный ответ; месяц — та же ось, которой меряется табель (HL) и
+/// отчётность по НДС в профиле страны (HA). `@@unique(companyId, month)` делает двойное
+/// закрытие невыразимым.
+///
+/// **Закрытие не замораживает числа — оно запрещает менять факты**, из которых они
+/// считаются: правило HJ «проводки — производная, а не таблица» остаётся. Снимок итогов
+/// отвечает на вопрос «с чем работал консультант», а не «сколько у нас выручки»; при
+/// показе месяц пересчитывается, и расхождение называется числом, а не правится молча
+/// (приём `scripts/stock-audit.ts` в BC).
+model AccountingPeriodClose {
+  id        String  @id @default(cuid())
+  companyId String
+  company   Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  /// Месяц в виде `YYYY-MM` по поясу отчётности предприятия (CL).
+  month     String
+
+  closedAt   DateTime @default(now())
+  closedById String?
+  closedBy   User?    @relation("AccountingPeriodCloser", fields: [closedById], references: [id], onDelete: SetNull)
+  /// Примечание консультанта: чем закрытие обосновано.
+  note       String?
+  /// Валюта учёта и итоги по счетам на момент закрытия.
+  currency   String
+  snapshot   Json
+
+  /// Открытие обратно: ошиблись — открывают с причиной, строка остаётся. Необратимое
+  /// закрытие означало бы, что первая же опечатка запирает месяц навсегда (BC, BV, DF).
+  reopenedAt   DateTime?
+  reopenedById String?
+  reopenedBy   User?     @relation("AccountingPeriodReopener", fields: [reopenedById], references: [id], onDelete: SetNull)
+  reopenReason String?
+
+  @@unique([companyId, month])
+  @@index([companyId, closedAt])
 }

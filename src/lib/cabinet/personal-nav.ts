@@ -59,6 +59,12 @@ export type CabinetTileDef = {
   /** Ведёт наружу кабинета (админка) — тогда `path` это готовый адрес. */
   external?: true;
   /**
+   * Плитки нет вовсе, пока её счётчик ноль: раздел, которому нечего показать, зовёт
+   * человека в пустоту (правило AA). Ставится только там, где пустота ничего не значит —
+   * у клиентских компаний консультанта, а не у разделов, которые человек заводит сам.
+   */
+  hideWhenEmpty?: true;
+  /**
    * Прячется у клиента, когда профессиональный профиль включён: ТЗ требует,
    * чтобы «Стать специалистом» стояло в меню, пока роль не активирована, а
    * после активации на его месте появлялся переключатель контекста.
@@ -87,7 +93,8 @@ export type CabinetCounter =
   | "productInvites"
   | "offers"
   | "referrals"
-  | "selfEmployedDocs";
+  | "selfEmployedDocs"
+  | "advisorClients";
 
 export const CABINET_TILES: CabinetTileDef[] = [
   // Общий поток (слайс GH, ТЗ универсального профиля): одна лента на все
@@ -178,6 +185,23 @@ export const CABINET_TILES: CabinetTileDef[] = [
     labelKey: "selfEmployed.title",
     hintKey: "cabinet.hub.hint.selfEmployed",
     counter: "selfEmployedDocs",
+  },
+  // Клиентские предприятия налогового консультанта (слайс HO, ТЗ: «в его кабинете —
+  // список клиентских компаний со сроками отчётности»). Плитка стоит в **обоих**
+  // контекстах: живой прогон показал, что у внешнего консультанта профиля специалиста
+  // может не быть вовсе, а контекст «специалист» появляется только вместе с ним (GC) —
+  // то есть плитку он бы не нашёл. Плитки нет, пока нет ни одного клиента: раздел,
+  // которому нечего показать, честнее не показывать (правило AA); своё предприятие
+  // клиентом себе не считается.
+  {
+    key: "advisorClients",
+    at: { client: "earn", pro: "work" },
+    path: "clients",
+    icon: "clientFolder",
+    labelKey: "advisorClients.title",
+    hintKey: "cabinet.hub.hint.advisorClients",
+    counter: "advisorClients",
+    hideWhenEmpty: true,
   },
   // Закрытое досье (слайс DF, ТЗ § «уровни доверия», уровень 2). Своя плитка, а
   // не часть профиля специалиста: там живёт то, что видят все, а здесь — то,
@@ -400,12 +424,15 @@ export function visibleCabinetTiles(isStaff: boolean): CabinetTileDef[] {
  */
 export function cabinetGroups(
   ctx: CabinetContext,
-  opts: { isStaff: boolean; hasPro: boolean },
+  opts: { isStaff: boolean; hasPro: boolean; counts?: Partial<Record<CabinetCounter, number>> },
 ): { group: CabinetGroup; tiles: CabinetTileDef[] }[] {
   const tiles = visibleCabinetTiles(opts.isStaff).filter((t) => {
     const group = t.at[ctx];
     if (!group) return false;
     if (ctx === "client" && t.hideInClientWhenPro && opts.hasPro) return false;
+    // Счётчика не передали — плитку не прячем: «не знаем» и «пусто» разные вещи, и
+    // молчаливое исчезновение раздела читалось бы как поломка (правило BG).
+    if (t.hideWhenEmpty && t.counter && opts.counts && (opts.counts[t.counter] ?? 0) === 0) return false;
     return true;
   });
   return CABINET_GROUPS.map((group) => ({

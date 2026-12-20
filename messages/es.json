@@ -2998,7 +2998,8 @@
         "offers": "Lo que los negocios te ofrecen",
         "notifications": "Todo en un solo feed",
         "referrals": "Enlaces que creaste y qué llegó de ellos",
-        "selfEmployed": "Facturas, recibos, gastos y un informe para tu asesor"
+        "selfEmployed": "Facturas, recibos, gastos y un informe para tu asesor",
+        "advisorClients": "Empresas cuya contabilidad llevas: plazos de presentación y meses cerrados"
       },
       "ctx": {
         "client": "Soy cliente",
@@ -8183,7 +8184,8 @@
         "observer": "Observador",
         "hr": "RR. HH.",
         "cashier": "Cajero",
-        "accountant": "Contable"
+        "accountant": "Contable",
+        "advisor": "Asesor fiscal"
       },
       "sections": {
         "card": "Ficha de la tienda",
@@ -8199,7 +8201,8 @@
         "sales": "Caja y recibos",
         "reports": "Informes y exportación",
         "automation": "Automatización",
-        "classes": "Horario de clases"
+        "classes": "Horario de clases",
+        "tax": "Configuración de impuestos y cierres de períodos"
       },
       "levels": {
         "NONE": "Sin acceso",
@@ -8469,7 +8472,9 @@
       "WORK_ENTRY_SET": "Tiempo de trabajo registrado",
       "WORK_ENTRY_CLEARED": "Registro de tiempo de trabajo eliminado",
       "TIMESHEET_EXPORTED": "Parte de horas exportada",
-      "RETURN_DISPUTE_SETTLED": "Trientes resolvió la disputa — recibo cancelado"
+      "RETURN_DISPUTE_SETTLED": "Trientes resolvió la disputa — recibo cancelado",
+      "ACCOUNTING_PERIOD_CLOSED": "Mes contable cerrado",
+      "ACCOUNTING_PERIOD_REOPENED": "Mes contable reabierto"
     },
     "platformActor": "Decisión de Trientes"
   },
@@ -9526,7 +9531,8 @@
       "too_many_lines": "Demasiadas líneas en un solo recibo.",
       "unauth": "Vuelve a iniciar sesión, por favor.",
       "warehouse_unknown": "Ese estante no está disponible.",
-      "lot_recalled": "Este lote fue retirado por el fabricante y no puede venderse. Elige otro lote."
+      "lot_recalled": "Este lote fue retirado por el fabricante y no puede venderse. Elige otro lote.",
+      "period_closed": "El mes de este recibo está cerrado por el contable — vuelve a abrir el mes para cancelarlo"
     },
     "openCustomer": "Ficha del cliente",
     "payAddress": "Dirección de recepción",
@@ -10238,7 +10244,8 @@
       "note_too_long": "La nota es demasiado larga.",
       "tx_invalid": "Ese hash de transacción no parece uno.",
       "daily_limit": "Demasiadas entradas hoy. El resto puede esperar hasta mañana.",
-      "not_found": "Esa entrada ya no existe."
+      "not_found": "Esa entrada ya no existe.",
+      "period_closed": "Ese mes está cerrado por el contable — vuelve a abrir el mes primero"
     }
   },
   "companyScreens": {
@@ -13260,7 +13267,43 @@
       "crypto": "Libro mayor de cripto: monedas recibidas, convertidas y retiradas",
       "tax": "Régimen fiscal y perfil del país",
       "warehouses": "Almacenes: stock, lotes y precios de compra",
-      "note": "El cierre de periodo y los asientos manuales no están aquí: ambos necesitan una línea almacenada que no se pueda recalcular, y los añadimos junto con el rol de asesor fiscal que los solicita"
+      "note": "Aquí no hay asientos contables escritos a mano: un asiento escrito a mano sería un segundo autor del mismo importe, y lo añadiremos junto con un plan contable por país"
+    },
+    "period": {
+      "heading": "Cierre de un período",
+      "hint": "Cerrar un mes no congela las cifras: impide que cambien los hechos que las originan; un recibo de un mes cerrado ya no se puede cancelar, y no se puede registrar ni eliminar ninguna anotación cripto dentro de él. Vuelve a abrir el mes si hay algo que corregir",
+      "monthLabel": "Mes a cerrar",
+      "monthNone": "Elige un mes",
+      "currentHint": "El mes actual ({month}) no se puede cerrar: todavía están llegando hechos.",
+      "noteLabel": "Nota (opcional)",
+      "notePlaceholder": "En qué se basa el cierre",
+      "close": "Cerrar el mes",
+      "closed": "{month} está cerrado.",
+      "readonly": "Solo alguien con acceso a la configuración de impuestos puede cerrar un período.",
+      "empty": "Aún no se ha cerrado ningún mes.",
+      "state": {
+        "closed": "Cerrado",
+        "reopened": "Reabierto"
+      },
+      "closedBy": "Cerrado: {who} · {at}",
+      "reopenedBy": "Reabierto: {who} · {at} · {reason}",
+      "someone": "un miembro del equipo",
+      "snapshot": "En el momento del cierre: documentos {docs}, total del debe {sum}",
+      "reopen": "Reabrir el mes",
+      "reopenReasonLabel": "Por qué lo reabres",
+      "reopenConfirm": "Confirmar con este motivo",
+      "reopenCancel": "Mantenerlo cerrado",
+      "guardNote": "Dentro de los meses cerrados la caja no puede anular recibos y el libro mayor de cripto no se puede editar — cada acción lo indica con palabras.",
+      "error": {
+        "month_invalid": "Elige un mes de la lista.",
+        "month_not_over": "Ese mes aún no ha terminado — espera hasta que termine.",
+        "currency_required": "Primero indica la moneda de contabilidad: sin ella no hay totales que registrar.",
+        "already_closed": "Este mes ya está cerrado.",
+        "not_found": "No hemos podido encontrar ese mes cerrado.",
+        "forbidden": "No tienes acceso a la configuración de impuestos de este negocio.",
+        "unauth": "Vuelve a iniciar sesión.",
+        "reason_required": "Indica en pocas palabras por qué reabres el mes."
+      }
     }
   },
   "employment": {
@@ -13781,8 +13824,35 @@
       "note_required": "Escribe unas palabras: el comprador las leerá.",
       "already_cancelled": "Este recibo ya está cancelado.",
       "reason_required": "Escribe unas palabras: el comprador las leerá.",
-      "failed": "No se pudo guardar. Inténtalo de nuevo."
+      "failed": "No se pudo guardar. Inténtalo de nuevo.",
+      "period_closed": "El mes de este recibo está cerrado por el contable — vuelve a abrir el mes antes de aceptar la devolución."
     },
     "truncated": "Últimas solicitudes mostradas: {count}."
+  },
+  "advisorClients": {
+    "title": "Negocios clientes",
+    "intro": "Negocios que te dieron acceso a su configuración de impuestos. Tus propios negocios no están aquí — están en “Mis negocios”.",
+    "empty": "Ningún negocio te ha invitado aún como asesor.",
+    "accountingOff": "La contabilidad está desactivada en este negocio — aún no hay nada que llevar.",
+    "filing": "Declaración de IVA: {filing}",
+    "noProfile": "Aún no aplicamos las normas de este país.",
+    "lastClosed": "Último mes cerrado: {month}",
+    "neverClosed": "Ningún mes cerrado aún",
+    "openMonths": "pendientes de cerrar: {count}",
+    "noCurrency": "No se ha indicado la moneda de contabilidad — no se pueden cerrar períodos.",
+    "needsReview": "El régimen fiscal declarado difiere de los tipos de este país — necesita revisión.",
+    "readonly": "Puedes mirar, pero no cambiar la configuración.",
+    "openAccounting": "Abrir contabilidad",
+    "openReports": "Abrir informes",
+    "vatFiling": {
+      "MONTHLY": "mensual",
+      "QUARTERLY": "trimestral",
+      "ANNUAL": "anual",
+      "NONE": "no requerido"
+    },
+    "bookkeeping": {
+      "SIMPLE": "contabilidad simple",
+      "DOUBLE": "contabilidad de partida doble"
+    }
   }
 }

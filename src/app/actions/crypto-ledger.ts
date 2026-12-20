@@ -5,6 +5,7 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { getViewerCompanyById, canEditSection } from "@/lib/business";
 import { logCompanyAction } from "@/lib/company-team/journal";
+import { closedMonthAt } from "@/lib/accounting/period-guard";
 import {
   DAILY_CRYPTO_OPS,
   validateCryptoAddress,
@@ -130,7 +131,7 @@ export async function recordCryptoOp(input: {
   address: string;
   txHash: string;
   note: string;
-}): Promise<{ ok: true } | Fail<CryptoOpReason>> {
+}): Promise<{ ok: true } | Fail<CryptoOpReason | "period_closed">> {
   const g = await gate(input.companyId);
   if (!g.userId) return { ok: false, reason: "unauth" };
   if (!g.companyId) return { ok: false, reason: "forbidden" };
@@ -160,6 +161,9 @@ export async function recordCryptoOp(input: {
   if (!checked.ok) return { ok: false, reason: checked.reason };
 
   const v = checked.value;
+  // Дату операции называет человек, значит это прямой путь задним числом: месяц закрыт —
+  // записи нет, пока консультант не откроет период обратно (слайс HO).
+  if (await closedMonthAt(g.companyId, v.happenedAt)) return { ok: false, reason: "period_closed" };
   await prisma.companyCryptoOperation.create({
     data: {
       companyId: g.companyId,
@@ -195,16 +199,18 @@ export async function recordCryptoOp(input: {
 export async function deleteCryptoOp(input: {
   companyId: string;
   opId: string;
-}): Promise<{ ok: true } | Fail<"not_found">> {
+}): Promise<{ ok: true } | Fail<"not_found" | "period_closed">> {
   const g = await gate(input.companyId);
   if (!g.userId) return { ok: false, reason: "unauth" };
   if (!g.companyId) return { ok: false, reason: "forbidden" };
 
   const row = await prisma.companyCryptoOperation.findFirst({
     where: { id: input.opId, companyId: g.companyId },
-    select: { id: true, kind: true, coin: true, amount: true },
+    select: { id: true, kind: true, coin: true, amount: true, happenedAt: true },
   });
   if (!row) return { ok: false, reason: "not_found" };
+  // Строку можно убрать из любого месяца — значит это третий путь в закрытый период.
+  if (await closedMonthAt(g.companyId, row.happenedAt)) return { ok: false, reason: "period_closed" };
 
   await prisma.companyCryptoOperation.delete({ where: { id: row.id } });
   await logCompanyAction({

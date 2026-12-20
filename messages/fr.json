@@ -2608,7 +2608,7 @@
       "heading": "Journée de travail",
       "part": {
         "sales": "ventes",
-        "stock": "stock",
+        "stock": "Stock",
         "tasks": "tâches",
         "promos": "promotions",
         "customers": "clients"
@@ -2998,7 +2998,8 @@
         "offers": "Ce que les entreprises vous proposent",
         "notifications": "Tout dans un seul fil",
         "referrals": "Les liens que vous avez créés et ce qu'ils ont donné",
-        "selfEmployed": "Factures, reçus, dépenses et un rapport pour votre conseiller"
+        "selfEmployed": "Factures, reçus, dépenses et un rapport pour votre conseiller",
+        "advisorClients": "Entreprises dont vous tenez la comptabilité : échéances de dépôt et mois clôturés"
       },
       "ctx": {
         "client": "Je suis client",
@@ -8183,7 +8184,8 @@
         "observer": "Observateur",
         "hr": "RH",
         "cashier": "Caissier",
-        "accountant": "Comptable"
+        "accountant": "Comptable",
+        "advisor": "Conseiller fiscal"
       },
       "sections": {
         "card": "Fiche boutique",
@@ -8199,7 +8201,8 @@
         "sales": "Caisse et reçus",
         "reports": "Rapports et export",
         "automation": "Automatisation",
-        "classes": "Planning des cours"
+        "classes": "Planning des cours",
+        "tax": "Paramètres fiscaux et clôture des périodes"
       },
       "levels": {
         "NONE": "Aucun accès",
@@ -8469,7 +8472,9 @@
       "WORK_ENTRY_SET": "Temps de travail enregistré",
       "WORK_ENTRY_CLEARED": "Entrée de temps de travail supprimée",
       "TIMESHEET_EXPORTED": "Feuille de temps exportée",
-      "RETURN_DISPUTE_SETTLED": "Trientes a tranché le litige — reçu annulé"
+      "RETURN_DISPUTE_SETTLED": "Trientes a tranché le litige — reçu annulé",
+      "ACCOUNTING_PERIOD_CLOSED": "Mois comptable clôturé",
+      "ACCOUNTING_PERIOD_REOPENED": "Mois comptable rouvert"
     },
     "platformActor": "Décision Trientes"
   },
@@ -9526,7 +9531,8 @@
       "too_many_lines": "Trop de lignes dans un seul reçu.",
       "unauth": "Veuillez vous reconnecter.",
       "warehouse_unknown": "Cette étagère n'est pas disponible.",
-      "lot_recalled": "Ce lot a été rappelé par le fabricant et ne peut pas être vendu. Choisissez un autre lot."
+      "lot_recalled": "Ce lot a été rappelé par le fabricant et ne peut pas être vendu. Choisissez un autre lot.",
+      "period_closed": "Le mois de ce reçu est clôturé par le comptable — rouvrez le mois pour l’annuler"
     },
     "openCustomer": "Fiche client",
     "payAddress": "Adresse de réception",
@@ -10238,7 +10244,8 @@
       "note_too_long": "La note est trop longue.",
       "tx_invalid": "Ce hash de transaction n'en a pas l'air.",
       "daily_limit": "Trop d'entrées aujourd'hui. Le reste peut attendre demain.",
-      "not_found": "Cette entrée a disparu."
+      "not_found": "Cette entrée a disparu.",
+      "period_closed": "Ce mois est clôturé par le comptable — rouvrez d’abord le mois"
     }
   },
   "companyScreens": {
@@ -13260,7 +13267,43 @@
       "crypto": "Grand livre crypto : coins reçus, convertis et retirés",
       "tax": "Régime fiscal et profil du pays",
       "warehouses": "Entrepôts : stock, lots et prix d'achat",
-      "note": "La clôture de période et les écritures manuelles ne sont pas ici : toutes deux nécessitent une ligne stockée qui ne peut pas être recalculée, et nous les ajoutons avec le rôle de conseiller fiscal qui les demande."
+      "note": "Il n’y a pas d’écritures manuelles ici : une écriture saisie manuellement serait un deuxième auteur du même montant, et nous l’ajouterons avec un plan comptable par pays"
+    },
+    "period": {
+      "heading": "Clôture d’une période",
+      "hint": "Clore un mois ne fige pas les chiffres — cela empêche les faits qui les sous-tendent de changer : un reçu d’un mois clôturé ne peut plus être annulé, et aucune écriture crypto ne peut y être enregistrée ni supprimée. Rouvrez le mois si quelque chose doit être corrigé.",
+      "monthLabel": "Mois à clôturer",
+      "monthNone": "Choisissez un mois",
+      "currentHint": "Le mois en cours ({month}) ne peut pas être clôturé : des faits arrivent encore.",
+      "noteLabel": "Note (facultatif)",
+      "notePlaceholder": "Sur quoi repose la clôture",
+      "close": "Clore le mois",
+      "closed": "{month} est clôturé",
+      "readonly": "Seule une personne ayant accès aux paramètres fiscaux peut clôturer une période.",
+      "empty": "Aucun mois n’a encore été clôturé.",
+      "state": {
+        "closed": "Clôturé",
+        "reopened": "R’ouvert"
+      },
+      "closedBy": "Clôturé : {who} · {at}",
+      "reopenedBy": "Rouvert : {who} · {at} · {reason}",
+      "someone": "un coéquipier",
+      "snapshot": "Au moment de la clôture : documents {docs}, total débit {sum}",
+      "reopen": "R’ouvrir le mois",
+      "reopenReasonLabel": "Pourquoi vous le r’ouvrez",
+      "reopenConfirm": "Confirmer avec ce motif",
+      "reopenCancel": "Le laisser clôturé",
+      "guardNote": "Dans les mois clôturés, la caisse ne peut pas annuler les reçus et le grand livre crypto ne peut pas être modifié — chaque action le précise en toutes lettres.",
+      "error": {
+        "month_invalid": "Choisissez un mois dans la liste.",
+        "month_not_over": "Ce mois n’est pas encore terminé — attendez qu’il soit fini.",
+        "currency_required": "Indiquez d’abord la devise comptable : sans elle, il n’y a aucun total à enregistrer.",
+        "already_closed": "Ce mois est déjà clôturé.",
+        "not_found": "Nous n’avons pas trouvé ce mois clôturé.",
+        "forbidden": "Vous n’avez pas accès aux paramètres fiscaux de cette entreprise",
+        "unauth": "Reconnectez-vous",
+        "reason_required": "Expliquez en quelques mots pourquoi vous rouvrez ce mois"
+      }
     }
   },
   "employment": {
@@ -13781,8 +13824,35 @@
       "note_required": "Écrivez quelques mots : l’acheteur les lira.",
       "already_cancelled": "Ce reçu est déjà annulé.",
       "reason_required": "Écrivez quelques mots : l’acheteur les lira.",
-      "failed": "Enregistrement impossible. Réessayez."
+      "failed": "Enregistrement impossible. Réessayez.",
+      "period_closed": "Le mois de ce reçu est clôturé par l’expert-comptable — rouvrez le mois avant d’accepter ce retour"
     },
     "truncated": "Affichage des {count} dernières demandes."
+  },
+  "advisorClients": {
+    "title": "Entreprises clientes",
+    "intro": "Entreprises qui vous ont donné accès à leurs paramètres fiscaux. Vos propres entreprises ne sont pas ici — elles figurent dans « Mes entreprises »",
+    "empty": "Aucune entreprise ne vous a encore invité comme conseiller",
+    "accountingOff": "La comptabilité est désactivée dans cette entreprise — il n’y a encore rien à tenir",
+    "filing": "Déclaration de TVA : {filing}",
+    "noProfile": "Nous ne gérons pas encore les règles de ce pays",
+    "lastClosed": "Dernier mois clôturé : {month}",
+    "neverClosed": "Aucun mois encore clôturé",
+    "openMonths": "en attente de clôture : {count}",
+    "noCurrency": "La devise de comptabilité n’est pas définie — les périodes ne peuvent pas être clôturées",
+    "needsReview": "Le régime fiscal déclaré diffère des taux de ce pays — à vérifier",
+    "readonly": "Vous pouvez consulter, mais pas modifier les paramètres",
+    "openAccounting": "Ouvrir la comptabilité",
+    "openReports": "Ouvrir les rapports",
+    "vatFiling": {
+      "MONTHLY": "mensuelle",
+      "QUARTERLY": "trimestrielle",
+      "ANNUAL": "annuelle",
+      "NONE": "non requise"
+    },
+    "bookkeeping": {
+      "SIMPLE": "comptabilité simplifiée",
+      "DOUBLE": "comptabilité en partie double"
+    }
   }
 }

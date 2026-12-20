@@ -2998,7 +2998,8 @@
         "offers": "商家向你提供的内容",
         "notifications": "所有内容汇总在一个信息流中",
         "referrals": "你创建的链接及其带来的结果",
-        "selfEmployed": "发票、收据、支出以及给顾问的报告"
+        "selfEmployed": "发票、收据、支出以及给顾问的报告",
+        "advisorClients": "你负责记账的企业：申报截止日期和已结账月份"
       },
       "ctx": {
         "client": "我是客户",
@@ -8183,7 +8184,8 @@
         "observer": "观察者",
         "hr": "人力资源",
         "cashier": "收银员",
-        "accountant": "会计"
+        "accountant": "会计",
+        "advisor": "税务顾问"
       },
       "sections": {
         "card": "店铺卡片",
@@ -8199,7 +8201,8 @@
         "sales": "收银与小票",
         "reports": "报表与导出",
         "automation": "自动化",
-        "classes": "课程日程"
+        "classes": "课程日程",
+        "tax": "税务设置和结账期间"
       },
       "levels": {
         "NONE": "无访问权限",
@@ -8469,7 +8472,9 @@
       "WORK_ENTRY_SET": "工作时间已记录",
       "WORK_ENTRY_CLEARED": "工作时间记录已删除",
       "TIMESHEET_EXPORTED": "工时表已导出",
-      "RETURN_DISPUTE_SETTLED": "Trientes 已解决争议 — 收据已取消"
+      "RETURN_DISPUTE_SETTLED": "Trientes 已解决争议 — 收据已取消",
+      "ACCOUNTING_PERIOD_CLOSED": "会计月份已关闭",
+      "ACCOUNTING_PERIOD_REOPENED": "会计月份已重新开启"
     },
     "platformActor": "Trientes 决策"
   },
@@ -9526,7 +9531,8 @@
       "too_many_lines": "单张收据的行数过多。",
       "unauth": "请重新登录。",
       "warehouse_unknown": "该货架不可用。",
-      "lot_recalled": "该批次已被制造商召回，无法销售。请选择其他批次。"
+      "lot_recalled": "该批次已被制造商召回，无法销售。请选择其他批次。",
+      "period_closed": "该收据所属的月份已被会计关闭——请先重新开启该月份，再作废此收据"
     },
     "openCustomer": "客户卡片",
     "payAddress": "收款地址",
@@ -10238,7 +10244,8 @@
       "note_too_long": "备注过长。",
       "tx_invalid": "该交易哈希看起来不对。",
       "daily_limit": "今天的条目过多。其余可等到明天。",
-      "not_found": "该条目已不存在。"
+      "not_found": "该条目已不存在。",
+      "period_closed": "该月份已被会计结账——请先重新打开该月份"
     }
   },
   "companyScreens": {
@@ -13260,7 +13267,43 @@
       "crypto": "加密分类账：收到、兑换和提取的币",
       "tax": "税制和国家档案",
       "warehouses": "仓库：库存、批次和购买价格",
-      "note": "期间结账和手工分录不在这里：两者都需要无法重新计算的已存储分录行，我们会在引入需要这些内容的税务顾问角色时一并加入"
+      "note": "这里没有手工记账分录：手工记账分录会成为该金额的第二个记账方，我们会将其与一份国家会计科目表一起添加"
+    },
+    "period": {
+      "heading": "结账期间",
+      "hint": "结账某个月不会冻结数字本身——而是阻止这些数字背后的事实再发生变化：已结账月份中的收据将无法再被取消，且不能在该月内新增或删除任何加密资产分录。如需修改，请先重新打开该月份",
+      "monthLabel": "要结账的月份",
+      "monthNone": "选择一个月份",
+      "currentHint": "当前月份（{month}）无法结账：仍有新记录进入中",
+      "noteLabel": "备注（可选）",
+      "notePlaceholder": "结账所依据的内容",
+      "close": "结账该月份",
+      "closed": "{month} 已结账",
+      "readonly": "只有拥有税务设置权限的人才能结账期间",
+      "empty": "还没有任何月份被结账",
+      "state": {
+        "closed": "已结账",
+        "reopened": "已重新打开"
+      },
+      "closedBy": "已关闭: {who} · {at}",
+      "reopenedBy": "重新开启: {who} · {at} · {reason}",
+      "someone": "一位团队成员",
+      "snapshot": "结账时：单据 {docs}，借方合计 {sum}",
+      "reopen": "重新打开该月份",
+      "reopenReasonLabel": "你为什么要重新打开它",
+      "reopenConfirm": "以此原因确认",
+      "reopenCancel": "保持结账状态",
+      "guardNote": "在已结账的月份内，收银台不能取消收据，加密资产总账也不能被编辑——每个相关操作都会以文字说明",
+      "error": {
+        "month_invalid": "请从列表中选择一个月份",
+        "month_not_over": "该月份尚未结束——请等到结束后再操作",
+        "currency_required": "请先指定记账币种：没有记账币种就无法记录合计",
+        "already_closed": "该月份已结账",
+        "not_found": "找不到对应的已结账月份",
+        "forbidden": "你无权访问此业务的税务设置",
+        "unauth": "请重新登录",
+        "reason_required": "请用几句话说明你为什么要重新打开该月份"
+      }
     }
   },
   "employment": {
@@ -13781,8 +13824,35 @@
       "note_required": "写几句话：买家会看到这些内容",
       "already_cancelled": "该小票已作废",
       "reason_required": "写几句话：买家会看到这些内容",
-      "failed": "无法保存 请重试"
+      "failed": "无法保存 请重试",
+      "period_closed": "该收据所在月份已被会计结账——在受理退货前请先重新打开该月份"
     },
     "truncated": "已显示的最新请求数量：{count}."
+  },
+  "advisorClients": {
+    "title": "客户企业",
+    "intro": "已授予你访问其税务设置权限的企业。你自己的企业不在这里 —— 它们在“我的企业”中。",
+    "empty": "尚无企业邀请你作为顾问。",
+    "accountingOff": "此企业的会计功能已关闭 —— 目前没有需要记账的内容。",
+    "filing": "增值税申报：{filing}",
+    "noProfile": "我们尚未维护该国家的相关规则。",
+    "lastClosed": "最近结账月份：{month}",
+    "neverClosed": "尚无已结账的月份",
+    "openMonths": "等待结账的月份：{count}",
+    "noCurrency": "尚未指定会计记账币种 —— 无法结账。",
+    "needsReview": "申报的税制与该国家的税率不一致 —— 需要核查。",
+    "readonly": "你可以查看，但不能修改设置。",
+    "openAccounting": "打开会计",
+    "openReports": "打开报表",
+    "vatFiling": {
+      "MONTHLY": "按月",
+      "QUARTERLY": "按季度",
+      "ANNUAL": "按年",
+      "NONE": "不需要"
+    },
+    "bookkeeping": {
+      "SIMPLE": "简易记账",
+      "DOUBLE": "复式记账"
+    }
   }
 }

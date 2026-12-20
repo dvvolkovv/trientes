@@ -54,6 +54,16 @@ async function gateFor(companyId: string, adId?: string | null) {
   return { userId, ok: true as const };
 }
 
+/** Калитка налоговых настроек (слайс HO): своё право `tax`, а не витрина. */
+async function taxGateFor(companyId: string) {
+  const session = await auth();
+  const userId = (session?.user as { id?: string } | undefined)?.id ?? null;
+  if (!userId) return { userId: null as string | null, ok: false as const };
+  const gate = await editorCompany(companyId, userId);
+  if (!canWrite(gate, "tax")) return { userId, ok: false as const };
+  return { userId, ok: true as const };
+}
+
 export async function addCompanyDocument(
   companyId: string,
   input: {
@@ -320,15 +330,16 @@ export async function saveCompanyPublicFields(
 }
 
 /**
- * Налоговый режим продавца (слайс DR, ТЗ § 17). Правит тот, кто правит карточку
- * (`card: EDIT`), а не только владелец: это не получатель денег, как ссылка оплаты в CP,
- * а свойство документа, которое ведёт бухгалтер предприятия.
+ * Налоговый режим продавца (слайс DR, ТЗ § 17). **Правит право `tax`, а не `card`**
+ * (слайс HO): карточка — это витрина, и отдавать её внешнему налоговому консультанту
+ * ради режима нельзя (ТЗ дословно: «витрина: нет доступа»). Легаси-редактор не теряет
+ * ничего: `tax` входит в наследие фазы 10.
  *
  * Платформа налогового права не исполняет: режим и ставки заявляет продавец, и на экране
  * это сказано словами. Прежние чеки правка не меняет — у них свой снимок режима.
  */
 export async function setCompanyTaxRegime(companyId: string, regime: string) {
-  const gate = await gateFor(companyId);
+  const gate = await taxGateFor(companyId);
   if (!gate.ok) return { ok: false as const, reason: gate.userId ? ("not_found" as const) : ("unauth" as const) };
   if (!isTaxRegime(regime)) return { ok: false as const, reason: "regime_invalid" as const };
 

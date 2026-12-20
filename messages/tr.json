@@ -2998,7 +2998,8 @@
         "offers": "İşletmelerin size sundukları",
         "notifications": "Her şey tek akışta",
         "referrals": "Oluşturduğunuz bağlantılar ve bunların sonuçları",
-        "selfEmployed": "Serbest çalışanlar için faturalar, makbuzlar, giderler ve danışmanınız için bir rapor"
+        "selfEmployed": "Serbest çalışanlar için faturalar, makbuzlar, giderler ve danışmanınız için bir rapor",
+        "advisorClients": "Defterlerini tuttuğunuz işletmeler: beyan tarihler ve kapanmış aylar"
       },
       "ctx": {
         "client": "Müşteriyim",
@@ -8183,7 +8184,8 @@
         "observer": "Gözlemci",
         "hr": "İK",
         "cashier": "Kasiyer",
-        "accountant": "Muhasebeci"
+        "accountant": "Muhasebeci",
+        "advisor": "Vergi danışmanı"
       },
       "sections": {
         "card": "Mağaza kartı",
@@ -8199,7 +8201,8 @@
         "sales": "Kasa ve fişler",
         "reports": "Raporlar ve dışa aktarma",
         "automation": "Otomasyon",
-        "classes": "Ders programı"
+        "classes": "Ders programı",
+        "tax": "Vergi ayarları ve kapanış dönemleri"
       },
       "levels": {
         "NONE": "Erişim yok",
@@ -8469,7 +8472,9 @@
       "WORK_ENTRY_SET": "Çalışma süresi kaydedildi",
       "WORK_ENTRY_CLEARED": "Çalışma süresi kaydı silindi",
       "TIMESHEET_EXPORTED": "Çalışma çizelgesi dışa aktarıldı",
-      "RETURN_DISPUTE_SETTLED": "Trientes anlaşmazlığı çözdü — fiş iptal edildi"
+      "RETURN_DISPUTE_SETTLED": "Trientes anlaşmazlığı çözdü — fiş iptal edildi",
+      "ACCOUNTING_PERIOD_CLOSED": "Muhasebe ayı kapatıldı",
+      "ACCOUNTING_PERIOD_REOPENED": "Muhasebe ayı yeniden açıldı"
     },
     "platformActor": "Trientes kararı"
   },
@@ -9526,7 +9531,8 @@
       "too_many_lines": "Bir fişte çok fazla satır var.",
       "unauth": "Lütfen yeniden oturum açın.",
       "warehouse_unknown": "O raf kullanılamıyor.",
-      "lot_recalled": "Bu parti üretici tarafından geri çağrıldı ve satılamaz. Başka bir parti seçin."
+      "lot_recalled": "Bu parti üretici tarafından geri çağrıldı ve satılamaz. Başka bir parti seçin.",
+      "period_closed": "Bu fişin ait olduğu ay muhasebeci tarafından kapatıldı — iptal edebilmek için ayı yeniden açın"
     },
     "openCustomer": "Müşteri kartı",
     "payAddress": "Alıcı adresi",
@@ -10238,7 +10244,8 @@
       "note_too_long": "Not çok uzun.",
       "tx_invalid": "Bu işlem hash'i öyle görünmüyor.",
       "daily_limit": "Bugün çok fazla kayıt var. Kalanı yarına kadar bekleyebilir.",
-      "not_found": "Bu kayıt artık yok."
+      "not_found": "Bu kayıt artık yok.",
+      "period_closed": "Bu ay muhasebeci tarafından kapatıldı — önce ayı yeniden açın"
     }
   },
   "companyScreens": {
@@ -13260,7 +13267,43 @@
       "crypto": "Kripto defteri: alınan, dönüştürülen ve çekilen coin’ler",
       "tax": "Vergi rejimi ve ülke profili",
       "warehouses": "Depolar: stok, lotlar ve alış fiyatları",
-      "note": "Dönem kapatma ve manuel kayıtlar burada değil: her ikisi de yeniden hesaplanamayacak saklı bir satır gerektirir ve bunları, bunları talep eden vergi danışmanı rolüyle birlikte ekliyoruz."
+      "note": "Burada el ile yapılmış kayıt yok: el ile yapılmış bir kayıt, aynı tutarın ikinci bir kaynağı olur ve bunu ülke hesap planıyla birlikte ekleyeceğiz"
+    },
+    "period": {
+      "heading": "Dönem kapatma",
+      "hint": "Bir ayı kapatmak sayıları dondurmaz — sadece bu sayıların arkasındaki işlemlerin değişmesini engeller: kapatılmış bir aya ait fiş artık iptal edilemez ve bu ay içinde hiçbir kripto kaydı oluşturulamaz veya silinemez. Bir şeyi düzeltmeniz gerekiyorsa ayı yeniden açın",
+      "monthLabel": "Kapatılacak ay",
+      "monthNone": "Bir ay seçin",
+      "currentHint": "Geçerli ay ({month}) kapatılamaz: kayıtlar gelmeye devam ediyor",
+      "noteLabel": "Not (isteğe bağlı)",
+      "notePlaceholder": "Kapatmanın dayanağı nedir",
+      "close": "Ayı kapat",
+      "closed": "{month} kapatıldı",
+      "readonly": "Yalnızca vergi ayarlarına erişimi olan biri bir dönemi kapatabilir",
+      "empty": "Henüz hiç ay kapatılmadı",
+      "state": {
+        "closed": "Kapatıldı",
+        "reopened": "Yeniden açıldı"
+      },
+      "closedBy": "Kapatıldı: {who} · {at}",
+      "reopenedBy": "Yeniden açıldı: {who} · {at} · {reason}",
+      "someone": "bir ekip arkadaşı",
+      "snapshot": "Kapatma anında: belgeler {docs}, toplam borç {sum}",
+      "reopen": "Ayı yeniden aç",
+      "reopenReasonLabel": "Neden yeniden açıyorsunuz",
+      "reopenConfirm": "Bu gerekçeyle onayla",
+      "reopenCancel": "Kapalı kalsın",
+      "guardNote": "Kapatılmış aylarda kasa fişleri iptal edemez ve kripto defteri düzenlenemez — her işlem bunu metinle belirtir",
+      "error": {
+        "month_invalid": "Listeden bir ay seçin",
+        "month_not_over": "Bu ay henüz bitmedi — sona ermesini bekleyin",
+        "currency_required": "Önce muhasebe para birimini adlandırın: olmadan kaydedilecek toplamlar olmaz",
+        "already_closed": "Bu ay zaten kapatıldı",
+        "not_found": "Bu kapatılmış ayı bulamadık",
+        "forbidden": "Bu işletmenin vergi ayarlarına erişiminiz yok",
+        "unauth": "Yeniden oturum açın",
+        "reason_required": "Ayı neden yeniden açtığınızı kısaca belirtin"
+      }
     }
   },
   "employment": {
@@ -13781,8 +13824,35 @@
       "note_required": "Birkaç kelime yaz: alıcı okuyacak",
       "already_cancelled": "Bu fiş zaten iptal edilmiş",
       "reason_required": "Birkaç kelime yaz: alıcı okuyacak",
-      "failed": "Kaydedilemedi. Yeniden dene"
+      "failed": "Kaydedilemedi. Yeniden dene",
+      "period_closed": "Bu fişin ait olduğu ay muhasebeci tarafından kapatılmış — iade kabul etmeden önce ayı yeniden açın"
     },
     "truncated": "Gösterilen son istekler: {count}."
+  },
+  "advisorClients": {
+    "title": "Müşteri işletmeler",
+    "intro": "Vergi ayarlarına size erişim vermiş işletmeler. Kendi işletmeleriniz burada değildir — onlar “İşletmelerim” bölümündedir",
+    "empty": "Henüz hiçbir işletme sizi danışman olarak davet etmedi",
+    "accountingOff": "Bu işletmede muhasebe kapalı — henüz tutulacak bir şey yok",
+    "filing": "KDV beyannamesi: {filing}",
+    "noProfile": "Bu ülkenin kurallarını henüz tutmuyoruz",
+    "lastClosed": "Son kapatılan ay: {month}",
+    "neverClosed": "Henüz hiç ay kapatılmadı",
+    "openMonths": "kapatılmayı bekliyor: {count}",
+    "noCurrency": "Muhasebe para birimi belirtilmemiş — dönemler kapatılamaz",
+    "needsReview": "Beyan edilen vergi rejimi bu ülkenin oranlarından farklı — kontrol edilmesi gerekiyor",
+    "readonly": "Bakabilirsiniz, ancak ayarları değiştiremezsiniz",
+    "openAccounting": "Muhasebeyi aç",
+    "openReports": "Raporları aç",
+    "vatFiling": {
+      "MONTHLY": "aylık",
+      "QUARTERLY": "üç aylık",
+      "ANNUAL": "yıllık",
+      "NONE": "gerekli değil"
+    },
+    "bookkeeping": {
+      "SIMPLE": "basit muhasebe",
+      "DOUBLE": "çift taraflı muhasebe"
+    }
   }
 }

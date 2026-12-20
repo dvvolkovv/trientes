@@ -5,6 +5,7 @@ import { countPendingCompanyInvites } from "@/lib/cabinet/company-invites";
 import { countMyProductInvites } from "@/lib/products/member-read";
 import { isStaffRole, type ViewerRole } from "@/lib/authz/policy";
 import { countLiveLinks } from "@/lib/referrals/store";
+import { countAdvisorClients } from "@/lib/accounting/clients";
 import { requireCabinetUser } from "@/lib/cabinet/viewer";
 import { readViewerSectionColors } from "@/lib/admin-appearance";
 import { sectionColorHex } from "@/lib/section-colors";
@@ -53,7 +54,7 @@ export default async function CabinetPage({
   const isStaff = isStaffRole(user.role as ViewerRole);
   const userId = user.id;
 
-  const [feedUnread, feedTotal, cases, companies, coins, exchanges, messages, unread, subscriptions, priceAlerts, geoAlerts, receipts, proChats, orders, classes, passes, courses, minis, companyInvites, productInvites, priceRequests, offers, offerUnread, referrals, support, selfEmployedDocs] =
+  const [feedUnread, feedTotal, cases, companies, coins, exchanges, messages, unread, subscriptions, priceAlerts, geoAlerts, receipts, proChats, orders, classes, passes, courses, minis, companyInvites, productInvites, priceRequests, offers, offerUnread, referrals, support, selfEmployedDocs, advisorClients] =
     await Promise.all([
       // Общий поток (слайс GH): число на плитке — непрочитанное, значок — оно же.
       prisma.userNotification.count({ where: { userId, readAt: null } }),
@@ -131,6 +132,10 @@ export default async function CabinetPage({
       // Бумаги личной бухгалтерии (слайс HM): выставленные счета и чеки. Отменённый
       // документ в значок не идёт — он уже не обещание и не доход (правило CK).
       prisma.selfEmployedDoc.count({ where: { account: { userId }, cancelledAt: null } }),
+      // Клиентские компании налогового консультанта (слайс HO): чужие предприятия, где у
+      // человека есть право `tax`. Считается без профилей стран и закрытых месяцев —
+      // плитка рисуется на каждом показе хаба (дефект производительности AD).
+      countAdvisorClients(userId),
     ]);
 
   // Контекст специалиста появляется вместе со строкой профиля, а не с его
@@ -149,7 +154,8 @@ export default async function CabinetPage({
   const hasPro = Boolean(specialistProfile);
   const ctx = parseCabinetContext(query.ctx, hasPro);
   const contexts = cabinetContexts(hasPro);
-  const groups = cabinetGroups(ctx, { isStaff, hasPro });
+  // Счётчики нужны отбору: плитка клиентских компаний не рисуется, пока их ноль.
+  const groups = cabinetGroups(ctx, { isStaff, hasPro, counts: { advisorClients } });
 
   const counts: Record<CabinetCounter, number> = {
     notifications: feedTotal,
@@ -173,6 +179,7 @@ export default async function CabinetPage({
     referrals,
     support,
     selfEmployedDocs,
+    advisorClients,
   };
 
   return (

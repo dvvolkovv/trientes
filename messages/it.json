@@ -2998,7 +2998,8 @@
         "offers": "Ciò che le aziende ti propongono",
         "notifications": "Tutto in un unico feed",
         "referrals": "Link che hai creato e cosa ne è derivato",
-        "selfEmployed": "Fatture, scontrini, spese e un report per il tuo consulente"
+        "selfEmployed": "Fatture, scontrini, spese e un report per il tuo consulente",
+        "advisorClients": "Aziende per cui gestisci la contabilità: scadenze fiscali e mesi chiusi"
       },
       "ctx": {
         "client": "Sono un acquirente",
@@ -8183,7 +8184,8 @@
         "observer": "Osservatore",
         "hr": "HR",
         "cashier": "Cassiere",
-        "accountant": "Contabile"
+        "accountant": "Contabile",
+        "advisor": "Consulente fiscale"
       },
       "sections": {
         "card": "Scheda negozio",
@@ -8199,7 +8201,8 @@
         "sales": "Cassa e scontrini",
         "reports": "Report ed esportazione",
         "automation": "Automazione",
-        "classes": "Programma lezioni"
+        "classes": "Programma lezioni",
+        "tax": "Impostazioni fiscali e chiusura periodi"
       },
       "levels": {
         "NONE": "Nessun accesso",
@@ -8469,7 +8472,9 @@
       "WORK_ENTRY_SET": "Orario di lavoro registrato",
       "WORK_ENTRY_CLEARED": "Registrazione orario di lavoro rimossa",
       "TIMESHEET_EXPORTED": "Foglio presenze esportato",
-      "RETURN_DISPUTE_SETTLED": "Trientes ha risolto la controversia — scontrino annullato"
+      "RETURN_DISPUTE_SETTLED": "Trientes ha risolto la controversia — scontrino annullato",
+      "ACCOUNTING_PERIOD_CLOSED": "Mese contabile chiuso",
+      "ACCOUNTING_PERIOD_REOPENED": "Mese contabile riaperto"
     },
     "platformActor": "Decisione di Trientes"
   },
@@ -9526,7 +9531,8 @@
       "too_many_lines": "Troppi articoli in uno scontrino",
       "unauth": "Per favore accedi di nuovo",
       "warehouse_unknown": "Quello scaffale non è disponibile",
-      "lot_recalled": "Questo lotto è stato ritirato dal produttore e non può essere venduto. Scegli un altro lotto"
+      "lot_recalled": "Questo lotto è stato ritirato dal produttore e non può essere venduto. Scegli un altro lotto",
+      "period_closed": "Il mese di questo scontrino è chiuso dal commercialista — riapri il mese per annullarlo"
     },
     "openCustomer": "Scheda acquirente",
     "payAddress": "Indirizzo di ricezione",
@@ -10238,7 +10244,8 @@
       "note_too_long": "La nota è troppo lunga",
       "tx_invalid": "Questo hash di transazione non sembra valido",
       "daily_limit": "Troppe registrazioni per oggi. Il resto può aspettare domani",
-      "not_found": "Questa registrazione non c'è più"
+      "not_found": "Questa registrazione non c'è più",
+      "period_closed": "Quel mese è chiuso dal commercialista — riapri prima il mese"
     }
   },
   "companyScreens": {
@@ -13260,7 +13267,43 @@
       "crypto": "Registro crypto: monete ricevute, convertite e prelevate",
       "tax": "Regime fiscale e profilo del paese",
       "warehouses": "Magazzini: giacenze, lotti e prezzi di acquisto",
-      "note": "La chiusura del periodo e le registrazioni manuali non sono qui: entrambe richiedono una riga salvata che non possa essere ricalcolata, e le aggiungiamo insieme al ruolo del consulente fiscale che le richiede."
+      "note": "Qui non ci sono registrazioni inserite a mano: una registrazione scritta a mano sarebbe un secondo autore dello stesso importo e la aggiungeremo insieme a un piano dei conti per paese"
+    },
+    "period": {
+      "heading": "Chiusura di un periodo",
+      "hint": "La chiusura di un mese non blocca i numeri: impedisce ai fatti su cui si basano di cambiare. Uno scontrino di un mese chiuso non può più essere annullato e nessuna registrazione crypto può essere inserita o rimossa al suo interno. Riapri il mese se devi correggere qualcosa.",
+      "monthLabel": "Mese da chiudere",
+      "monthNone": "Scegli un mese",
+      "currentHint": "Il mese corrente ({month}) non può essere chiuso: i fatti stanno ancora arrivando.",
+      "noteLabel": "Nota (facoltativa)",
+      "notePlaceholder": "Su cosa si basa la chiusura",
+      "close": "Chiudi il mese",
+      "closed": "{month} è chiuso",
+      "readonly": "Solo chi ha accesso alle impostazioni fiscali può chiudere un periodo.",
+      "empty": "Non è ancora stato chiuso nessun mese.",
+      "state": {
+        "closed": "Chiuso",
+        "reopened": "Riaperto"
+      },
+      "closedBy": "Chiuso: {who} · {at}",
+      "reopenedBy": "Riaperto: {who} · {at} · {reason}",
+      "someone": "un membro del team",
+      "snapshot": "Al momento della chiusura: documenti {docs}, totale dare {sum}",
+      "reopen": "Riapri il mese",
+      "reopenReasonLabel": "Perché lo stai riaprendo",
+      "reopenConfirm": "Conferma con questo motivo",
+      "reopenCancel": "Tienilo chiuso",
+      "guardNote": "Nei mesi chiusi il cassetto non può annullare gli scontrini e il registro crypto non può essere modificato — ogni azione lo indica a parole.",
+      "error": {
+        "month_invalid": "Scegli un mese dall'elenco.",
+        "month_not_over": "Questo mese non è ancora finito — aspetta che sia concluso.",
+        "currency_required": "Indica prima la valuta di contabilità: senza di essa non ci sono totali da registrare.",
+        "already_closed": "Questo mese è già chiuso.",
+        "not_found": "Non abbiamo trovato quel mese chiuso.",
+        "forbidden": "Non hai accesso alle impostazioni fiscali di questa attività.",
+        "unauth": "Accedi di nuovo.",
+        "reason_required": "Spiega in poche parole perché stai riaprendo il mese."
+      }
     }
   },
   "employment": {
@@ -13781,8 +13824,35 @@
       "note_required": "Scrivi qualche parola: l'acquirente le leggerà",
       "already_cancelled": "Questo scontrino è già annullato",
       "reason_required": "Scrivi qualche parola: l'acquirente le leggerà",
-      "failed": "Impossibile salvare. Riprova"
+      "failed": "Impossibile salvare. Riprova",
+      "period_closed": "Il mese di questo scontrino è chiuso dal contabile — riapri il mese prima di accettare il reso."
     },
     "truncated": "Ultime richieste mostrate: {count}."
+  },
+  "advisorClients": {
+    "title": "Attività clienti",
+    "intro": "Attività che ti hanno dato accesso alle loro impostazioni fiscali. Le tue attività non sono qui — si trovano in “Le mie attività”.",
+    "empty": "Nessuna attività ti ha ancora invitato come consulente.",
+    "accountingOff": "La contabilità è disattivata in questa attività — non c'è ancora nulla da tenere.",
+    "filing": "Dichiarazione IVA: {filing}",
+    "noProfile": "Non gestiamo ancora le regole di questo paese.",
+    "lastClosed": "Ultimo mese chiuso: {month}",
+    "neverClosed": "Nessun mese ancora chiuso",
+    "openMonths": "in attesa di chiusura: {count}",
+    "noCurrency": "La valuta di contabilità non è indicata — i periodi non possono essere chiusi.",
+    "needsReview": "Il regime fiscale dichiarato è diverso dalle aliquote di questo paese — serve un controllo.",
+    "readonly": "Puoi vedere, ma non cambiare le impostazioni.",
+    "openAccounting": "Apri contabilità",
+    "openReports": "Apri report",
+    "vatFiling": {
+      "MONTHLY": "mensile",
+      "QUARTERLY": "trimestrale",
+      "ANNUAL": "annuale",
+      "NONE": "non richiesta"
+    },
+    "bookkeeping": {
+      "SIMPLE": "contabilità semplificata",
+      "DOUBLE": "contabilità in partita doppia"
+    }
   }
 }

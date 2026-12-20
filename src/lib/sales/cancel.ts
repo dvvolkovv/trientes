@@ -19,9 +19,10 @@ import { applyDeltas } from "@/lib/warehouse/apply";
 import { logCompanyAction } from "@/lib/company-team/journal";
 import { emitCompanyEvent } from "@/lib/automation/emit";
 import { revokeCourseAccessForSaleTx } from "@/lib/courses/access";
+import { closedMonthAt } from "@/lib/accounting/period-guard";
 import { cancelAllowed } from "./rules";
 
-export type CancelSaleFail = "not_found" | "already_cancelled" | "reason_required";
+export type CancelSaleFail = "not_found" | "already_cancelled" | "reason_required" | "period_closed";
 
 export type CancelSaleResult = { ok: true; number: number } | { ok: false; reason: CancelSaleFail };
 
@@ -52,6 +53,7 @@ export async function cancelSaleCore(input: {
       pointId: true,
       total: true,
       currency: true,
+      createdAt: true,
       movements: {
         where: { status: "DONE", kind: "ISSUE" },
         select: { id: true, productId: true, qty: true, lotId: true },
@@ -64,6 +66,10 @@ export async function cancelSaleCore(input: {
   const note = (input.reason ?? "").trim();
   const allowed = cancelAllowed({ status: sale.status, reason: note });
   if (!allowed.ok) return { ok: false, reason: allowed.reason };
+
+  // Сторно идёт датой самого чека (HJ), поэтому отмена правит **месяц продажи**: закрыт
+  // он — отмены нет, пока консультант не откроет период обратно (слайс HO).
+  if (await closedMonthAt(input.companyId, sale.createdAt)) return { ok: false, reason: "period_closed" };
 
   const applied = await prisma.$transaction(async (tx) => {
     const claimed = await tx.sale.updateMany({

@@ -48,6 +48,17 @@
  * этом ведёт **свой** слот без права вовсе — правило BF «без уровня видно и ведётся
  * только своё»: назначение, которого исполнитель не видит, не назначение.
  *
+ * Пятнадцатый раздел `tax` — слайс HO, ТЗ этапа 4 («роли бухгалтера и налогового
+ * консультанта»): налоговые настройки и закрытие периода. Почему не существующими
+ * разделами: `card` правит **витрину** — имя, логотип, описание, связь, — и отдать
+ * консультанту витрину ради налогового режима значило бы впустить его туда, где он
+ * ничего не должен (ТЗ дословно: «деньги, касса, витрина: нет доступа»); `reports` — это
+ * чтение и **вынос** цифр, а режим, номер плательщика и закрытие периода их **меняют**.
+ * Разделы охраняют разное, и смешать их нельзя (тот же разбор, которым BE отделил
+ * `pricing` от `warehouses`, а BI — `supply` от `warehouses`). В наследие фазы 10 раздел
+ * **входит** (как `sales`, `reports` и `classes`): налоговый режим легаси-редактор правил
+ * через `card` с слайса DR, и выкладка не должна отнимать то, что у него было.
+ *
  * Девятый раздел `customers` появился в BQ вместе с перепиской покупателя: ТЗ 6.6 прямо
  * говорит «сотрудники **с нужной ролью** отвечают на сообщения покупателей». Общий чат
  * команды (BP) раздела прав не получил — комната принадлежит команде, — а внешняя
@@ -58,7 +69,7 @@
 /** Ролей на предприятие — столько, сколько читает человек в списке. */
 export const MAX_TEAM_ROLES = 20;
 
-export const TEAM_SECTIONS = ["card", "points", "products", "warehouses", "pricing", "tasks", "promos", "supply", "customers", "hiring", "sales", "reports", "automation", "classes"] as const;
+export const TEAM_SECTIONS = ["card", "points", "products", "warehouses", "pricing", "tasks", "promos", "supply", "customers", "hiring", "sales", "reports", "automation", "classes", "tax"] as const;
 export type TeamSection = (typeof TEAM_SECTIONS)[number];
 
 /** Уровней два; отсутствие строки — запрет по умолчанию, как очередь без гранта в AS. */
@@ -143,14 +154,21 @@ export function visibleSections(perms: TeamPermissions): TeamSection[] {
  * сохранённая роль хранит свой набор и от шаблона больше не зависит.
  */
 export const ROLE_TEMPLATES: { key: string; permissions: TeamPermissions }[] = [
-  { key: "manager", permissions: { card: "EDIT", points: "EDIT", products: "EDIT", warehouses: "EDIT", pricing: "EDIT", tasks: "EDIT", promos: "EDIT", supply: "EDIT", customers: "EDIT", hiring: "EDIT", sales: "EDIT", reports: "EDIT", automation: "EDIT", classes: "EDIT" } },
+  { key: "manager", permissions: { card: "EDIT", points: "EDIT", products: "EDIT", warehouses: "EDIT", pricing: "EDIT", tasks: "EDIT", promos: "EDIT", supply: "EDIT", customers: "EDIT", hiring: "EDIT", sales: "EDIT", reports: "EDIT", automation: "EDIT", classes: "EDIT", tax: "EDIT" } },
   // Кассир проводит продажи и больше не делает ничего: товар ему надо видеть, чтобы
   // выбрать строку чека, а цену ставит предложение продавца, не он.
   { key: "cashier", permissions: { sales: "EDIT", products: "VIEW" } },
   // Бухгалтер из ТЗ 6.6 — второй шаблон, которого BE не завёл («отчётности в проекте
   // нет»). Он уносит цифры консультанту, поэтому `reports: EDIT`; чеки ему надо
   // видеть, но кассой он не работает, и товар — только читать.
-  { key: "accountant", permissions: { reports: "EDIT", sales: "VIEW", products: "VIEW" } },
+  { key: "accountant", permissions: { reports: "EDIT", tax: "EDIT", sales: "VIEW", products: "VIEW" } },
+  // Налоговый консультант (слайс HO) — внешний специалист, которого зовут по нику той же
+  // дверью приглашения с согласием (DD). От своего бухгалтера он отличается **набором
+  // прав, а не видом записи**: второй вид доступа к предприятию означал бы двух авторов
+  // одного права (болезнь AU). Набор дословно по таблице ролей ТЗ: вся бухгалтерия —
+  // просмотр и выгрузка (`reports: EDIT`), налоговые настройки и закрытие периода —
+  // правка (`tax: EDIT`); кассы, витрины и цены нет вовсе.
+  { key: "advisor", permissions: { reports: "EDIT", tax: "EDIT" } },
   // Кадровик зовёт людей и больше не делает ничего: витрина, склад и цена к найму
   // отношения не имеют.
   { key: "hr", permissions: { hiring: "EDIT", tasks: "VIEW" } },
@@ -159,7 +177,7 @@ export const ROLE_TEMPLATES: { key: string; permissions: TeamPermissions }[] = [
   { key: "stock", permissions: { points: "VIEW", products: "VIEW", warehouses: "EDIT", tasks: "VIEW", supply: "VIEW" } },
   // Маркетолог и есть голос магазина — переписку с покупателем ведёт он.
   { key: "marketing", permissions: { card: "EDIT", products: "VIEW", pricing: "EDIT", tasks: "VIEW", promos: "EDIT", customers: "EDIT" } },
-  { key: "observer", permissions: { card: "VIEW", points: "VIEW", products: "VIEW", warehouses: "VIEW", pricing: "VIEW", tasks: "VIEW", promos: "VIEW", supply: "VIEW", customers: "VIEW", hiring: "VIEW", sales: "VIEW", reports: "VIEW", automation: "VIEW", classes: "VIEW" } },
+  { key: "observer", permissions: { card: "VIEW", points: "VIEW", products: "VIEW", warehouses: "VIEW", pricing: "VIEW", tasks: "VIEW", promos: "VIEW", supply: "VIEW", customers: "VIEW", hiring: "VIEW", sales: "VIEW", reports: "VIEW", automation: "VIEW", classes: "VIEW", tax: "VIEW" } },
 ];
 
 /**

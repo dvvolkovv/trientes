@@ -7,13 +7,17 @@ import { getViewerCompanyById, canEditSection } from "@/lib/business";
 import { logCompanyAction } from "@/lib/company-team/journal";
 import { OFFER_CURRENCIES } from "@/lib/products/offers-rules";
 import { accountingEnabled } from "@/lib/accounting/gate";
+import { readAccountingCurrency, readJournal } from "@/lib/accounting/read";
+import { reportTimezone } from "@/lib/reports/read";
+import { checkClose, checkReopenReason, monthRange, type CloseReason, type CloseSnapshot } from "@/lib/accounting/period";
+import { readClosedMonths } from "@/lib/accounting/period-guard";
 
 /**
- * Настройка бухгалтерии (слайс HJ): валюта учёта.
+ * Настройки бухгалтерии: валюта учёта (HJ) и закрытие месяца (HO).
  *
- * Право — `reports` (дословно решение CR: своего раздела прав не заводим): по ТЗ это
- * работа бухгалтера первичной документации, а не владельца; получателя денег по-прежнему
- * правит только владелец (CP), и это другое. Калитка спрашивается **в самом действии**,
+ * Право — **`tax`** (слайс HO): валюту учёта и закрытие периода ТЗ отдаёт налоговому
+ * консультанту, а `reports` — это чтение и вынос цифр, то есть другое действие. Журнал,
+ * документы и выгрузка остаются под `reports`. Калитка спрашивается **в самом действии**,
  * а не только на экране: серверное действие вызывается прямым запросом (дыра BA).
  */
 async function gate(companyId: string) {
@@ -22,7 +26,7 @@ async function gate(companyId: string) {
   if (!userId) return { userId: null, company: null };
   const { company, permissions } = await getViewerCompanyById(companyId);
   if (!company || company.suspendedAt || company.deletedAt) return { userId, company: null };
-  if (!canEditSection(permissions, "reports")) return { userId, company: null };
+  if (!canEditSection(permissions, "tax")) return { userId, company: null };
   // Та же калитка, что у экрана и у выгрузки: настройка учёта у предприятия без модуля
   // бухгалтерии ничего не значит.
   if (!accountingEnabled(company)) return { userId, company: null };
@@ -60,4 +64,133 @@ export async function setAccountingCurrency(input: {
 
   revalidatePath(`/cabinet/companies/${g.company.id}/accounting`);
   return { ok: true, currency };
+}
+
+/**
+ * Закрыть месяц (ТЗ этапа 4: «налоговые настройки и закрытие периода: редактирование»).
+ *
+ * Закрытие не замораживает числа — оно запрещает менять факты, из которых они считаются
+ * (разбор спеки, раздел 3). Снимок итогов пишется затем, чтобы потом было видно, с чем
+ * работал консультант; пересчёт при показе главнее, и расхождение называется числом.
+ */
+export async function closeAccountingPeriod(input: {
+  companyId: string;
+  month: string;
+  note?: string;
+}): Promise<{ ok: true; month: string } | { ok: false; reason: CloseReason }> {
+  const g = await gate(input.companyId);
+  if (!g.userId) return { ok: false, reason: "unauth" };
+  if (!g.company) return { ok: false, reason: "forbidden" };
+
+  const [{ tz }, accountingCurrency, closed] = await Promise.all([
+    reportTimezone(g.company.id),
+    readAccountingCurrency(g.company.id),
+    readClosedMonths(g.company.id),
+  ]);
+
+  const checked = checkClose({
+    month: input.month,
+    note: input.note,
+    accountingCurrency,
+    closed,
+    now: new Date(),
+    tz,
+  });
+  if (!checked.ok) return { ok: false, reason: checked.reason };
+  // Валюта проверена выше: `currency_required` не даёт сюда дойти без неё.
+  const currency = accountingCurrency as string;
+
+  const { from, to } = monthRange(checked.month, tz);
+  const journal = await readJournal(g.company.id, { from, to, accountingCurrency: currency });
+  const snapshot: CloseSnapshot = {
+    currency,
+    // `totals` пусто только без валюты учёта, а её отсутствие отсекает `checkClose`.
+    accounts: (journal.totals ?? []).map((t) => ({ account: t.account, debit: t.debit, credit: t.credit })),
+    docs: journal.docs.length,
+  };
+
+  // Строка у месяца одна (`@@unique`), и закрытие **перезаписывает** открытую обратно:
+  // живой прогон показал, что иначе месяц, однажды открытый, закрыть больше нельзя вовсе
+  // — а это ровно тот путь, ради которого открытие и заведено (открыли, поправили,
+  // закрыли). История закрытий и открытий при этом не теряется: её ведёт журнал
+  // предприятия, а строка отвечает на вопрос «закрыт ли сейчас и чем» (приём AQ).
+  try {
+    await prisma.accountingPeriodClose.upsert({
+      where: { companyId_month: { companyId: g.company.id, month: checked.month } },
+      create: {
+        companyId: g.company.id,
+        month: checked.month,
+        closedById: g.userId,
+        note: checked.note,
+        currency,
+        snapshot: snapshot as unknown as object,
+      },
+      update: {
+        closedAt: new Date(),
+        closedById: g.userId,
+        note: checked.note,
+        currency,
+        snapshot: snapshot as unknown as object,
+        reopenedAt: null,
+        reopenedById: null,
+        reopenReason: null,
+      },
+    });
+  } catch {
+    // Гонку двух одновременных нажатий снимает та же уникальность: второй слышит это
+    // словами, а не пишет вторую строку.
+    return { ok: false, reason: "already_closed" };
+  }
+
+  await logCompanyAction({
+    companyId: g.company.id,
+    actorUserId: g.userId,
+    action: "ACCOUNTING_PERIOD_CLOSED",
+    subject: checked.month,
+    meta: { currency, docs: snapshot.docs },
+  });
+  revalidatePath(`/cabinet/companies/${g.company.id}/accounting`);
+  return { ok: true, month: checked.month };
+}
+
+/**
+ * Открыть месяц обратно. Закрытие — заявление консультанта, а не кара: ошиблись —
+ * открывают с причиной, строка остаётся (прецеденты BC, BV, DF «платформа ничего не
+ * стирает»). Причину читает тот, кто закрывал, поэтому она обязательна.
+ */
+export async function reopenAccountingPeriod(input: {
+  companyId: string;
+  month: string;
+  reason: string;
+}): Promise<{ ok: true; month: string } | { ok: false; reason: CloseReason }> {
+  const g = await gate(input.companyId);
+  if (!g.userId) return { ok: false, reason: "unauth" };
+  if (!g.company) return { ok: false, reason: "forbidden" };
+
+  const checkedReason = checkReopenReason(input.reason);
+  if (!checkedReason.ok) return { ok: false, reason: "reason_required" };
+
+  const row = await prisma.accountingPeriodClose.findFirst({
+    where: { companyId: g.company.id, month: input.month, reopenedAt: null },
+    select: { id: true, month: true },
+  });
+  if (!row) return { ok: false, reason: "not_found" };
+
+  // Условный `updateMany` по `reopenedAt: null` — два одновременных нажатия не запишут
+  // две причины в одну строку.
+  const done = await prisma.accountingPeriodClose.updateMany({
+    where: { id: row.id, reopenedAt: null },
+    data: { reopenedAt: new Date(), reopenedById: g.userId, reopenReason: checkedReason.reason },
+  });
+  if (done.count === 0) return { ok: false, reason: "not_found" };
+
+  await logCompanyAction({
+    companyId: g.company.id,
+    actorUserId: g.userId,
+    action: "ACCOUNTING_PERIOD_REOPENED",
+    subject: row.month,
+    meta: { reason: checkedReason.reason },
+  });
+  revalidatePath(`/cabinet/companies/${g.company.id}/accounting`);
+  return { ok: true, month: row.month };
 }

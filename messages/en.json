@@ -2998,7 +2998,8 @@
         "offers": "What businesses offer you",
         "notifications": "Everything in one feed",
         "referrals": "Links you created and what came of them",
-        "selfEmployed": "Invoices, receipts, expenses and a report for your consultant"
+        "selfEmployed": "Invoices, receipts, expenses and a report for your consultant",
+        "advisorClients": "Businesses whose books you keep: filing deadlines and closed months"
       },
       "ctx": {
         "client": "I'm a customer",
@@ -8183,7 +8184,8 @@
         "observer": "Observer",
         "hr": "HR",
         "cashier": "Cashier",
-        "accountant": "Accountant"
+        "accountant": "Accountant",
+        "advisor": "Tax advisor"
       },
       "sections": {
         "card": "Shop card",
@@ -8199,7 +8201,8 @@
         "sales": "Till and receipts",
         "reports": "Reports and export",
         "automation": "Automation",
-        "classes": "Class schedule"
+        "classes": "Class schedule",
+        "tax": "Tax settings and closing periods"
       },
       "levels": {
         "NONE": "No access",
@@ -8469,7 +8472,9 @@
       "WORK_ENTRY_SET": "Working time recorded",
       "WORK_ENTRY_CLEARED": "Working time entry removed",
       "TIMESHEET_EXPORTED": "Timesheet exported",
-      "RETURN_DISPUTE_SETTLED": "Trientes settled the dispute — receipt cancelled"
+      "RETURN_DISPUTE_SETTLED": "Trientes settled the dispute — receipt cancelled",
+      "ACCOUNTING_PERIOD_CLOSED": "Accounting month closed",
+      "ACCOUNTING_PERIOD_REOPENED": "Accounting month opened back"
     },
     "platformActor": "Trientes decision"
   },
@@ -9526,7 +9531,8 @@
       "too_many_lines": "Too many lines in one receipt.",
       "unauth": "Please sign in again.",
       "warehouse_unknown": "That shelf is not available.",
-      "lot_recalled": "This batch was recalled by the manufacturer and cannot be sold. Pick another batch."
+      "lot_recalled": "This batch was recalled by the manufacturer and cannot be sold. Pick another batch.",
+      "period_closed": "The month of this receipt is closed by the accountant — open the month back to cancel it."
     },
     "openCustomer": "Customer card",
     "payAddress": "Receiving address",
@@ -10238,7 +10244,8 @@
       "note_too_long": "The note is too long.",
       "tx_invalid": "That transaction hash does not look like one.",
       "daily_limit": "Too many entries today. The rest can wait until tomorrow.",
-      "not_found": "That entry is gone."
+      "not_found": "That entry is gone.",
+      "period_closed": "That month is closed by the accountant — open the month back first."
     }
   },
   "companyScreens": {
@@ -13260,7 +13267,43 @@
       "crypto": "Crypto ledger: coins received, converted and withdrawn",
       "tax": "Tax regime and the country profile",
       "warehouses": "Warehouses: stock, lots and purchase prices",
-      "note": "Period close and manual postings are not here: both need a stored line that cannot be recalculated, and we add them together with the tax adviser role that asks for them."
+      "note": "There are no hand-written postings here: a posting written by hand would be a second author of the same amount, and we will add it together with a country chart of accounts."
+    },
+    "period": {
+      "heading": "Closing a period",
+      "hint": "Closing a month does not freeze the numbers — it stops the facts behind them from changing: a receipt from a closed month can no longer be cancelled, and no crypto entry can be recorded or removed inside it. Open the month back if something needs fixing.",
+      "monthLabel": "Month to close",
+      "monthNone": "Choose a month",
+      "currentHint": "The current month ({month}) cannot be closed: facts are still coming in.",
+      "noteLabel": "Note (optional)",
+      "notePlaceholder": "What the closing is based on",
+      "close": "Close the month",
+      "closed": "{month} is closed.",
+      "readonly": "Only someone with tax settings access can close a period.",
+      "empty": "No month has been closed yet.",
+      "state": {
+        "closed": "Closed",
+        "reopened": "Opened back"
+      },
+      "closedBy": "Closed: {who} · {at}",
+      "reopenedBy": "Opened back: {who} · {at} · {reason}",
+      "someone": "a teammate",
+      "snapshot": "At the time of closing: documents {docs}, debit total {sum}",
+      "reopen": "Open the month back",
+      "reopenReasonLabel": "Why you are opening it back",
+      "reopenConfirm": "Confirm with this reason",
+      "reopenCancel": "Keep it closed",
+      "guardNote": "Inside closed months the till cannot cancel receipts and the crypto ledger cannot be edited — each action says so in words.",
+      "error": {
+        "month_invalid": "Choose a month from the list.",
+        "month_not_over": "That month has not finished yet — wait until it is over.",
+        "currency_required": "Name the accounting currency first: without it there are no totals to record.",
+        "already_closed": "This month is already closed.",
+        "not_found": "We could not find that closed month.",
+        "forbidden": "You do not have access to tax settings of this business.",
+        "unauth": "Sign in again.",
+        "reason_required": "Say in a few words why you are opening the month back."
+      }
     }
   },
   "employment": {
@@ -13781,8 +13824,35 @@
       "note_required": "Write a few words: the buyer reads them.",
       "already_cancelled": "This receipt is already cancelled.",
       "reason_required": "Write a few words: the buyer reads them.",
-      "failed": "Could not save. Try again."
+      "failed": "Could not save. Try again.",
+      "period_closed": "The month of this receipt is closed by the accountant — open the month back before accepting the return."
     },
     "truncated": "Latest requests shown: {count}."
+  },
+  "advisorClients": {
+    "title": "Client businesses",
+    "intro": "Businesses that gave you access to their tax settings. Your own businesses are not here — they stand in “My businesses”.",
+    "empty": "No business has invited you as an advisor yet.",
+    "accountingOff": "Accounting is switched off in this business — there is nothing to keep yet.",
+    "filing": "VAT filing: {filing}",
+    "noProfile": "We do not keep this country's rules yet.",
+    "lastClosed": "Last closed month: {month}",
+    "neverClosed": "No month closed yet",
+    "openMonths": "waiting to be closed: {count}",
+    "noCurrency": "The accounting currency is not named — periods cannot be closed.",
+    "needsReview": "The declared tax regime differs from this country's rates — needs checking.",
+    "readonly": "You can look, but not change the settings.",
+    "openAccounting": "Open accounting",
+    "openReports": "Open reports",
+    "vatFiling": {
+      "MONTHLY": "monthly",
+      "QUARTERLY": "quarterly",
+      "ANNUAL": "annual",
+      "NONE": "not required"
+    },
+    "bookkeeping": {
+      "SIMPLE": "simple bookkeeping",
+      "DOUBLE": "double-entry bookkeeping"
+    }
   }
 }

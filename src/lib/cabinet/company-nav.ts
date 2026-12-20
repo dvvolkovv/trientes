@@ -49,6 +49,14 @@ export type CompanyTileDef = {
   icon: LineIconName;
   /** Раздел прав, которым плитка охраняется. */
   section: TeamSection;
+  /**
+   * Второй раздел, который тоже открывает плитку (слайс HO). Заведён ради бухгалтерии:
+   * её экран виден и носителю `reports` (журнал и выгрузка — HJ), и носителю `tax`
+   * (валюта учёта и закрытие периода), и держать плитку на одном праве значило бы, что
+   * налоговый консультант не находит того, что он закрывает. Второй раздел тут не
+   * расширение прав: страница спрашивает ровно те же два права.
+   */
+  alsoSection?: TeamSection;
   /** Путь внутри `/cabinet/companies/<id>/`. */
   path: string;
   /**
@@ -130,7 +138,7 @@ export const COMPANY_TILES: CompanyTileDef[] = [
   // проводок. Тот же раздел прав `reports`, что у отчётности и криптоучёта — книга
   // проводок это их же работа. Плитка отдельная, потому что отвечает на другой вопрос:
   // отчётность говорит «сколько продали», журнал — «как это легло в учёт».
-  { key: "accounting", group: "household", module: "accounting", icon: "calculator", section: "reports", path: "accounting" },
+  { key: "accounting", group: "household", module: "accounting", icon: "calculator", section: "reports", alsoSection: "tax", path: "accounting" },
   { key: "warehouses", group: "household", module: "goods", icon: "warehouse", section: "warehouses", path: "warehouses" },
   // Расписание занятий (слайс DI, ТЗ WPP 7). Группа «хозяйство» и место рядом со
   // складом не случайны: для занятия расписание и есть наличие — то же, чем склад
@@ -215,6 +223,7 @@ export function tileVisible(tile: CompanyTileDef, gate: NavGate): boolean {
   if (tile.ownerOnly) return gate.isOwner;
   if (tile.everyone) return true;
   if (can(gate.permissions, tile.section, "VIEW")) return true;
+  if (tile.alsoSection && can(gate.permissions, tile.alsoSection, "VIEW")) return true;
   return Boolean(tile.selfWork && gate.selfWork?.includes(tile.section));
 }
 

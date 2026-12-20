@@ -35,7 +35,7 @@ describe("подписи разделов и журнала", () => {
     // Раздел, который человеку видно, но до которого в кабинете не добраться, —
     // право без двери. Карта плиток (слайс BM) и есть эта проверка: `card` своей
     // плитки не имеет намеренно — он живёт самой страницей предприятия.
-    const covered = new Set<string>(COMPANY_TILES.map((t) => t.section));
+    const covered = new Set<string>(COMPANY_TILES.flatMap((t) => [t.section, t.alsoSection].filter(Boolean) as string[]));
     covered.add("card");
     for (const section of TEAM_SECTIONS) expect(covered.has(section), section).toBe(true);
   });
