@@ -10989,6 +10989,17 @@
         "noShow": "Als Nichterscheinen markiert",
         "cancelled": "Du hast diese Buchung storniert",
         "cancelledBySeller": "Der Anbieter hat diesen Kurs abgesagt"
+      },
+      "badge": {
+        "active": "Aktiv",
+        "paid": "Aktiv — bezahlt",
+        "pass": "Aktiv — durch deinen Pass abgedeckt",
+        "cash": "Gebucht — zahle {amount} an der Tür",
+        "online": "Gebucht — warte auf deine Zahlung {amount}",
+        "attended": "Teilgenommen",
+        "noShow": "Als No-Show markiert",
+        "cancelled": "Du hast diese Buchung storniert",
+        "cancelledBySeller": "Der Anbieter hat diesen Kurs storniert"
       }
     },
     "mark": {
@@ -10996,12 +11007,12 @@
       "attendedDone": "Teilgenommen ✓",
       "noShow": "No-Show",
       "noShowDone": "No-Show ✓",
-      "tooEarly": "Die Teilnahme kann markiert werden, sobald der Kurs begonnen hat.",
+      "tooEarly": "Die Anwesenheitserfassung öffnet eine Stunde vor Kursbeginn.",
       "error": {
         "unauth": "Melde dich zuerst an",
         "forbidden": "Du leitest diesen Kurs nicht",
         "not_found": "Buchung nicht gefunden",
-        "too_early": "Der Kurs hat noch nicht begonnen",
+        "too_early": "Zu früh: Die Anwesenheitserfassung öffnet eine Stunde vor Kursbeginn",
         "cancelled": "Diese Buchung wurde storniert"
       }
     },
@@ -11448,6 +11459,41 @@
         "profile_off": "Dieses Gespräch ist geschlossen",
         "self_thread": "Das bist du",
         "unknown": "Wir konnten das nicht speichern"
+      }
+    },
+    "todayHeading": "Heutige Kurse",
+    "scan": {
+      "heading": "Tickets scannen",
+      "hintCabinet": "Richte die Kamera auf den Code auf dem Handy der Person. Ein bezahltes Ticket wird sofort als teilgenommen markiert; bei Barzahlung wird zuerst der Betrag angezeigt.",
+      "open": "Scannen",
+      "reading": "Lese…",
+      "title": "Auf Ticket-Code richten",
+      "hint": "Der Code befindet sich auf dem Handy der Person, in ihrem Kursticket.",
+      "manual": "Du kannst die Anwesenheit auch in der Gruppenliste unten markieren.",
+      "cancel": "Schließen",
+      "again": "Das nächste scannen",
+      "namedHint": "Name mit Zustimmung dieser Person angezeigt",
+      "usernameHint": "Diese Person hat ihren Namen nicht für dich freigegeben",
+      "cashDue": "Barzahlung an der Tür fällig",
+      "marked": "Anwesenheit markiert · {at}",
+      "already": "Schon als teilgenommen markiert · {at}",
+      "passHint": "Der Pass-Besuch wurde bei der Buchung abgezogen — an der Tür wird nichts abgezogen.",
+      "bookingCancelled": "Diese Buchung wurde storniert — der Platz ist nicht mehr reserviert",
+      "noShow": "Als No-Show markiert",
+      "camera": {
+        "camera_denied": "Kamerazugriff verweigert",
+        "camera_missing": "Keine Kamera gefunden",
+        "failed": "Die Kamera wurde nicht gestartet"
+      },
+      "error": {
+        "unauth": "Melde dich zuerst an",
+        "forbidden": "Du leitest diesen Kurs nicht",
+        "not_found": "Kein Ticket mit diesem Code — prüfe die Buchung der Person in der Liste",
+        "unknown": "Dieser Code ist kein Trientes-Ticket",
+        "foreign": "Dieser Code gehört zu einer anderen Seite, nicht zu Trientes",
+        "other_company": "Dieses Ticket gehört zu einem anderen Studio",
+        "other_slot": "Dies ist ein Ticket für einen anderen Kurs: {product}, {day} · {time}",
+        "slot_cancelled": "Dieser Kurs wurde abgesagt"
       }
     }
   },

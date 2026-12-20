@@ -10989,6 +10989,17 @@
         "noShow": "Oznaczono jako nieobecność",
         "cancelled": "Anulowałeś tę rezerwację",
         "cancelledBySeller": "Sprzedawca anulował te zajęcia"
+      },
+      "badge": {
+        "active": "Aktywny",
+        "paid": "Aktywny — opłacony",
+        "pass": "Aktywny — w ramach Twojego karnetu",
+        "cash": "Zarezerwowano — zapłać {amount} przy wejściu",
+        "online": "Zarezerwowano — czekamy na Twoją płatność {amount}",
+        "attended": "Obecność potwierdzona",
+        "noShow": "Oznaczono jako nieobecność",
+        "cancelled": "Anulowałeś tę rezerwację",
+        "cancelledBySeller": "Sprzedawca anulował te zajęcia"
       }
     },
     "mark": {
@@ -10996,12 +11007,12 @@
       "attendedDone": "Obecność ✓",
       "noShow": "Nieobecność",
       "noShowDone": "Nieobecność ✓",
-      "tooEarly": "Obecność można zaznaczyć dopiero po rozpoczęciu zajęć.",
+      "tooEarly": "Potwierdzenie obecności otwiera się godzinę przed rozpoczęciem zajęć",
       "error": {
         "unauth": "Najpierw się zaloguj",
         "forbidden": "Nie prowadzisz tych zajęć",
         "not_found": "Rezerwacja nie została znaleziona",
-        "too_early": "Zajęcia jeszcze się nie zaczęły",
+        "too_early": "Za wcześnie: potwierdzenie obecności otwiera się godzinę przed rozpoczęciem zajęć",
         "cancelled": "Ta rezerwacja została anulowana"
       }
     },
@@ -11448,6 +11459,41 @@
         "profile_off": "Ta rozmowa jest zamknięta.",
         "self_thread": "To jesteś Ty.",
         "unknown": "Nie udało się tego zapisać."
+      }
+    },
+    "todayHeading": "Dzisiejsze zajęcia",
+    "scan": {
+      "heading": "Skanuj bilety",
+      "hintCabinet": "Skieruj aparat na kod w telefonie tej osoby. Opłacony bilet zostanie od razu oznaczony jako obecny; przy gotówce najpierw pojawi się kwota.",
+      "open": "Skanuj",
+      "reading": "Odczytywanie…",
+      "title": "Skieruj aparat na kod biletu",
+      "hint": "Kod jest w telefonie tej osoby, w jej bilecie na zajęcia.",
+      "manual": "Wciąż możesz oznaczyć obecność na liście grupy poniżej.",
+      "cancel": "Zamknij",
+      "again": "Skanuj kolejny",
+      "namedHint": "Imię i nazwisko pokazane za zgodą tej osoby",
+      "usernameHint": "Ta osoba nie udostępniła Ci swojego imienia i nazwiska",
+      "cashDue": "Gotówka do zapłaty przy wejściu",
+      "marked": "Obecność oznaczona · {at}",
+      "already": "Już oznaczony jako obecny · {at}",
+      "passHint": "Wejście z karnetu zostało odliczone przy rezerwacji — przy wejściu nic się nie odlicza.",
+      "bookingCancelled": "Ta rezerwacja została anulowana — miejsce nie jest już zarezerwowane",
+      "noShow": "Oznaczono jako nieobecność",
+      "camera": {
+        "camera_denied": "Odmówiono dostępu do aparatu",
+        "camera_missing": "Nie znaleziono aparatu",
+        "failed": "Nie udało się uruchomić aparatu"
+      },
+      "error": {
+        "unauth": "Najpierw zrób logowanie",
+        "forbidden": "Nie prowadzisz tych zajęć",
+        "not_found": "Brak biletu z tym kodem — sprawdź rezerwację tej osoby na liście",
+        "unknown": "Ten kod nie jest biletem Trientes",
+        "foreign": "Ten kod należy do innej strony, nie do Trientes",
+        "other_company": "Ten bilet należy do innego studia",
+        "other_slot": "To jest bilet na inne zajęcia: {product}, {day} · {time}",
+        "slot_cancelled": "Te zajęcia zostały odwołane"
       }
     }
   },

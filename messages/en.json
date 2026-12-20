@@ -10989,6 +10989,17 @@
         "noShow": "Marked as no-show",
         "cancelled": "You cancelled this booking",
         "cancelledBySeller": "The seller cancelled this class"
+      },
+      "badge": {
+        "active": "Active",
+        "paid": "Active — paid",
+        "pass": "Active — covered by your pass",
+        "cash": "Booked — pay {amount} at the door",
+        "online": "Booked — waiting for your payment {amount}",
+        "attended": "Attended",
+        "noShow": "Marked as no-show",
+        "cancelled": "You cancelled this booking",
+        "cancelledBySeller": "The seller cancelled this class"
       }
     },
     "mark": {
@@ -10996,12 +11007,12 @@
       "attendedDone": "Attended ✓",
       "noShow": "No-show",
       "noShowDone": "No-show ✓",
-      "tooEarly": "Attendance can be marked once the class has started.",
+      "tooEarly": "Attendance opens an hour before the class starts.",
       "error": {
         "unauth": "Sign in first",
         "forbidden": "You do not run this class",
         "not_found": "Booking not found",
-        "too_early": "The class has not started yet",
+        "too_early": "Too early: attendance opens an hour before the class starts",
         "cancelled": "This booking was cancelled"
       }
     },
@@ -11448,6 +11459,41 @@
         "profile_off": "This conversation is closed.",
         "self_thread": "That is you.",
         "unknown": "We could not save that."
+      }
+    },
+    "todayHeading": "Classes today",
+    "scan": {
+      "heading": "Scan tickets",
+      "hintCabinet": "Point the camera at the code on the person's phone. A paid ticket is marked as attended right away; for cash the amount comes up first.",
+      "open": "Scan",
+      "reading": "Reading…",
+      "title": "Point at the ticket code",
+      "hint": "The code is on the person's phone, in their class ticket.",
+      "manual": "You can still mark attendance in the group list below.",
+      "cancel": "Close",
+      "again": "Scan the next one",
+      "namedHint": "Name shown with this person's consent",
+      "usernameHint": "This person has not opened their name to you",
+      "cashDue": "Cash due at the door",
+      "marked": "Attendance marked · {at}",
+      "already": "Already marked as attended · {at}",
+      "passHint": "The pass visit was deducted at booking — nothing is deducted at the door.",
+      "bookingCancelled": "This booking was cancelled — the place is not held any more",
+      "noShow": "Marked as a no-show",
+      "camera": {
+        "camera_denied": "Camera access denied",
+        "camera_missing": "No camera found",
+        "failed": "The camera did not start"
+      },
+      "error": {
+        "unauth": "Sign in first",
+        "forbidden": "You do not run this class",
+        "not_found": "No ticket with this code — check the person's booking in the list",
+        "unknown": "This code is not a Trientes ticket",
+        "foreign": "This code belongs to another site, not to Trientes",
+        "other_company": "This ticket belongs to another studio",
+        "other_slot": "This is a ticket for another class: {product}, {day} · {time}",
+        "slot_cancelled": "This class was cancelled"
       }
     }
   },

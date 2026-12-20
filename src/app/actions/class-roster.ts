@@ -6,7 +6,11 @@ import { prisma } from "@/lib/prisma";
 import { getViewerCompanyById, canEditSection } from "@/lib/business";
 import { pointScopeAllows } from "@/lib/company-team/permissions";
 import { logCompanyAction } from "@/lib/company-team/journal";
-import { canMarkAttendance, slotManagedBy } from "@/lib/classes/rules";
+import { canMarkAttendance, formatSlotTime, formatZoneClock, slotManagedBy } from "@/lib/classes/rules";
+import { cashAcceptAllowed, isPaid, paymentState, type PaymentState } from "@/lib/classes/payment";
+import { hashTicketToken, ticketOrigin } from "@/lib/classes/ticket";
+import { parseTicketCode } from "@/lib/classes/ticket-scan";
+import { rosterIdentity } from "@/lib/classes/roster";
 import {
   contactRequestAllowed,
   contactsShareable,
@@ -64,7 +68,9 @@ async function slotGate(slotId: string) {
   const canEdit = canEditSection(permissions, "classes");
   if (!slotManagedBy(slot, { userId, canEdit })) return { ok: false as const, reason: "forbidden" as const };
   if (!pointScopeAllows(pointScope, slot.point?.id ?? null)) return { ok: false as const, reason: "forbidden" as const };
-  return { ok: true as const, userId, slot, company: { id: company.id, name: company.displayName }, canEdit };
+  // Право кассы (FZ): наличные принимает носитель `sales` **или** инструктор занятия.
+  const canSell = canEditSection(permissions, "sales");
+  return { ok: true as const, userId, slot, company: { id: company.id, name: company.displayName }, canEdit, canSell };
 }
 
 /**
@@ -245,4 +251,148 @@ export async function markClassAttendanceBulk(input: {
   });
   revalidatePath("/", "layout");
   return { ok: true, marked: allowed.length, skipped };
+}
+
+/**
+ * Скан билета у двери (слайс HP).
+ *
+ * Дверь к состоянию не вторая: оплаченный билет отмечается **тем же** правилом
+ * `canMarkAttendance` и тем же полем, что рабочий лист и страница билета, а наличные
+ * принимает `acceptClassCash` (FZ) по нажатию — деньги без нажатия не берут.
+ *
+ * Оплаченный отмечается сразу (дословно ТЗ, пункт 2 пути тренера): скан — сознательное
+ * действие человека у двери, а отметка обратима той же кнопкой (`MarkAttendance` умеет
+ * «не пришёл»).
+ */
+export type ScannedBooking = {
+  bookingId: string;
+  /** Имя по согласию или `@имя входа` — то же правило, что в списке группы (FL). */
+  label: string;
+  named: boolean;
+  status: "BOOKED" | "ATTENDED" | "NO_SHOW" | "CANCELLED";
+  payState: PaymentState;
+  /** Сумма к получению, если ждём наличные: показывается крупно (ТЗ, пункт 3). */
+  amount: string | null;
+  currency: string | null;
+  canMark: boolean;
+  /** Почему отметить нельзя — чтобы карточка сказала словами, а не гасила кнопку молча. */
+  markBlocked: "too_early" | "cancelled" | null;
+  canCash: boolean;
+  /** Отметили приход прямо скану (оплачено онлайн или абонементом). */
+  marked: boolean;
+  /** Когда отметили раньше — повторный скан говорит это, а не молчит. */
+  markedAt: string | null;
+};
+
+export type ScanTicketResult =
+  | { ok: true; booking: ScannedBooking }
+  | { ok: false; reason: "unauth" | "forbidden" | "not_found" | "unknown" | "foreign" | "other_company" | "slot_cancelled" }
+  /** Билет этой же студии, но другого занятия: называем какого — человека надо послать в соседний зал. */
+  | { ok: false; reason: "other_slot"; slot: { day: string; time: string; product: string } };
+
+export async function scanClassTicket(input: {
+  slotId: string;
+  code: string;
+  locale: string;
+}): Promise<ScanTicketResult> {
+  const gate = await slotGate(input.slotId);
+  if (!gate.ok) return { ok: false, reason: gate.reason };
+  if (gate.slot.status !== "SCHEDULED") return { ok: false, reason: "slot_cancelled" };
+
+  const parsed = parseTicketCode(String(input.code ?? ""), ticketOrigin());
+  if (!parsed.ok) return { ok: false, reason: parsed.reason };
+
+  const booking = await prisma.classBooking.findUnique({
+    where: { ticketHash: hashTicketToken(parsed.token) },
+    select: {
+      id: true,
+      status: true,
+      markedAt: true,
+      nameSharedAt: true,
+      payMethod: true,
+      payAmount: true,
+      payCurrency: true,
+      paidAt: true,
+      user: { select: { username: true, name: true, firstName: true, lastName: true } },
+      slot: {
+        select: {
+          id: true,
+          companyId: true,
+          status: true,
+          startsAt: true,
+          endsAt: true,
+          timezone: true,
+          product: { select: { name: true } },
+        },
+      },
+    },
+  });
+  if (!booking) return { ok: false, reason: "not_found" };
+  if (booking.slot.companyId !== gate.slot.companyId) {
+    // Чужая студия — без подробностей: постороннему и выдуманному отвечаем одинаково (DH).
+    return { ok: false, reason: "other_company" };
+  }
+  if (booking.slot.id !== gate.slot.id) {
+    const when = formatSlotTime(booking.slot, input.locale);
+    return {
+      ok: false,
+      reason: "other_slot",
+      slot: { day: when.day, time: when.time, product: booking.slot.product.name },
+    };
+  }
+
+  const now = new Date();
+  const payState = paymentState(booking);
+  const cash = cashAcceptAllowed(
+    { status: booking.status, payMethod: booking.payMethod, paidAt: booking.paidAt },
+    { status: "SCHEDULED" },
+    { canSell: gate.canSell, managesSlot: true },
+  );
+  let status = booking.status;
+  let markedAt = booking.markedAt;
+  let marked = false;
+  // Оплачено (онлайн или абонементом) и записи ещё не отметили — отмечаем скану.
+  // Посещение абонемента при этом **не списываем**: оно списано при записи (DJ), и
+  // второе списание сняло бы два посещения за одно занятие (правило BI).
+  if (status === "BOOKED" && isPaid(booking) && canMarkAttendance(booking, gate.slot, now)) {
+    await prisma.classBooking.update({
+      where: { id: booking.id },
+      data: { status: "ATTENDED", markedAt: now, markedById: gate.userId },
+    });
+    await logCompanyAction({
+      companyId: gate.slot.companyId,
+      actorUserId: gate.userId,
+      action: "CLASS_ATTENDANCE_MARKED",
+      subject: `${gate.slot.product.name} · +`,
+      meta: { slotId: gate.slot.id, bookingId: booking.id, scanned: true },
+    });
+    status = "ATTENDED";
+    markedAt = now;
+    marked = true;
+    revalidatePath("/", "layout");
+  }
+
+  const identity = rosterIdentity({ nameSharedAt: booking.nameSharedAt, user: booking.user });
+  return {
+    ok: true,
+    booking: {
+      bookingId: booking.id,
+      label: identity.label,
+      named: identity.named,
+      status,
+      payState,
+      amount: booking.payAmount === null ? null : Number(booking.payAmount).toFixed(2),
+      currency: booking.payCurrency,
+      canMark: status !== "CANCELLED" && canMarkAttendance({ status }, gate.slot, now),
+      markBlocked:
+        status === "CANCELLED"
+          ? "cancelled"
+          : canMarkAttendance({ status }, gate.slot, now)
+            ? null
+            : "too_early",
+      canCash: cash.ok,
+      marked,
+      markedAt: markedAt ? formatZoneClock(markedAt, gate.slot.timezone, input.locale) : null,
+    },
+  };
 }

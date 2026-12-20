@@ -10,6 +10,7 @@
  */
 import { zonedInstant } from "@/lib/reports/period";
 import { intlLocale } from "@/lib/locales";
+import { ATTENDANCE_OPENS_MIN } from "@/lib/classes/ticket-scan";
 
 /** Глубже полугода расписание человек не ведёт — а двести строк в кабинете читаются. */
 export const MAX_FUTURE_SLOTS = 200;
@@ -246,8 +247,15 @@ export function slotCancellable(slot: SlotView, now: Date): boolean {
 }
 
 /**
- * Можно ли отметить приход. Только после начала занятия: «пришёл» до начала — не факт, а
- * обещание. Отменённый слот и отменённую запись не отмечаем вовсе.
+ * Можно ли отметить приход.
+ *
+ * Окно открывается за `ATTENDANCE_OPENS_MIN` минут до начала — **названная правка DI**
+ * (слайс HP): там оно начиналось ровно с `startsAt`, и живой прогон FL это записал — «до
+ * начала кнопок нет». Для списка безразлично, для двери неверно: люди приходят за
+ * десять-пятнадцать минут, и «ещё рано» означало бы не сканировать их вовсе. Правило одно
+ * на страницу билета, рабочий лист и сканер.
+ *
+ * Отменённый слот и отменённую запись не отмечаем вовсе.
  */
 export function canMarkAttendance(
   booking: { status: BookingStatus },
@@ -256,7 +264,7 @@ export function canMarkAttendance(
 ): boolean {
   if (slot.status !== "SCHEDULED") return false;
   if (booking.status === "CANCELLED") return false;
-  return slot.startsAt.getTime() <= now.getTime();
+  return slot.startsAt.getTime() - ATTENDANCE_OPENS_MIN * 60_000 <= now.getTime();
 }
 
 /**
@@ -278,6 +286,15 @@ export function slotManagedBy(
  * «19:00 по Вене» факт, тогда как «20:00 у вас» догадка о том, где человек будет
  * (разбор BN). Пояс подписывается рядом строкой перевода.
  */
+export function formatZoneClock(at: Date, timezone: string, locale: string): string {
+  return new Intl.DateTimeFormat(intlLocale(locale), {
+    timeZone: timezone,
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).format(at);
+}
+
 export function formatSlotTime(
   slot: { startsAt: Date; endsAt: Date; timezone: string },
   locale: string,
@@ -288,18 +305,8 @@ export function formatSlotTime(
     day: "2-digit",
     month: "2-digit",
   }).format(slot.startsAt);
-  const from = new Intl.DateTimeFormat(intlLocale(locale), {
-    timeZone: slot.timezone,
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  }).format(slot.startsAt);
-  const to = new Intl.DateTimeFormat(intlLocale(locale), {
-    timeZone: slot.timezone,
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  }).format(slot.endsAt);
+  const from = formatZoneClock(slot.startsAt, slot.timezone, locale);
+  const to = formatZoneClock(slot.endsAt, slot.timezone, locale);
   return { day, time: `${from}–${to}` };
 }
 

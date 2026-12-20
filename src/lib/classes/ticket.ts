@@ -13,7 +13,11 @@ export function hashTicketToken(token: string): string {
   return createHash("sha256").update(token).digest("hex");
 }
 
+/** Наш адрес — один на сборку ссылки и на разбор отсканированного кода (слайс HP). */
+export function ticketOrigin(): string {
+  return (process.env.PUBLIC_ORIGIN ?? "https://trientes.org").replace(/\/+$/, "");
+}
+
 export function ticketUrl(locale: string, token: string): string {
-  const origin = (process.env.PUBLIC_ORIGIN ?? "https://trientes.org").replace(/\/+$/, "");
-  return `${origin}/${locale}/ticket/${token}`;
+  return `${ticketOrigin()}/${locale}/ticket/${token}`;
 }

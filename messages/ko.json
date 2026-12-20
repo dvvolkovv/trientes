@@ -10989,6 +10989,17 @@
         "noShow": "결석으로 표시됨",
         "cancelled": "이 예약을 취소했습니다",
         "cancelledBySeller": "판매자가 이 수업을 취소했습니다"
+      },
+      "badge": {
+        "active": "활성",
+        "paid": "활성 — 결제 완료",
+        "pass": "활성 — 이용권으로 결제됨",
+        "cash": "예약됨 — 입장 시 {amount} 결제",
+        "online": "예약됨 — {amount} 결제 대기 중",
+        "attended": "참석함",
+        "noShow": "불참 처리됨",
+        "cancelled": "이 예약을 취소했습니다",
+        "cancelledBySeller": "판매자가 이 수업을 취소했습니다"
       }
     },
     "mark": {
@@ -10996,12 +11007,12 @@
       "attendedDone": "출석 ✓",
       "noShow": "결석",
       "noShowDone": "결석 ✓",
-      "tooEarly": "수업이 시작된 후에만 출석을 표시할 수 있습니다.",
+      "tooEarly": "출석 체크는 수업 시작 1시간 전부터 가능합니다.",
       "error": {
         "unauth": "먼저 로그인하세요",
         "forbidden": "이 수업의 진행자가 아닙니다",
         "not_found": "예약을 찾을 수 없습니다",
-        "too_early": "수업이 아직 시작되지 않았습니다",
+        "too_early": "너무 이릅니다: 출석 체크는 수업 시작 1시간 전부터 가능합니다",
         "cancelled": "이 예약은 취소되었습니다"
       }
     },
@@ -11448,6 +11459,41 @@
         "profile_off": "이 대화는 닫혀 있습니다.",
         "self_thread": "본인입니다.",
         "unknown": "저장하지 못했습니다."
+      }
+    },
+    "todayHeading": "오늘의 수업",
+    "scan": {
+      "heading": "티켓 스캔",
+      "hintCabinet": "사람의 휴대폰에 있는 코드에 카메라를 맞추세요. 유료 티켓은 바로 출석 처리되고, 현금 결제는 먼저 금액이 표시됩니다.",
+      "open": "스캔",
+      "reading": "읽는 중…",
+      "title": "티켓 코드에 카메라를 맞추세요",
+      "hint": "코드는 사람의 휴대폰에 있는 수업 티켓에 있습니다.",
+      "manual": "아래 그룹 목록에서 출석을 직접 표시할 수도 있습니다.",
+      "cancel": "닫기",
+      "again": "다음 티켓 스캔",
+      "namedHint": "이름은 본인의 동의하에 표시됩니다",
+      "usernameHint": "이 사람은 이름을 공개하지 않았습니다",
+      "cashDue": "입장 시 현금 결제",
+      "marked": "출석 처리됨 · {at}",
+      "already": "이미 출석 처리됨 · {at}",
+      "passHint": "이용권 방문 수는 예약 시 차감되었으며, 현장에서는 아무것도 차감되지 않습니다.",
+      "bookingCancelled": "이 예약은 취소되었습니다 — 자리가 더 이상 보류되지 않습니다",
+      "noShow": "노쇼로 표시됨",
+      "camera": {
+        "camera_denied": "카메라 접근이 거부되었습니다",
+        "camera_missing": "카메라를 찾을 수 없습니다",
+        "failed": "카메라를 시작하지 못했습니다"
+      },
+      "error": {
+        "unauth": "먼저 로그인하세요",
+        "forbidden": "이 수업의 진행자가 아닙니다",
+        "not_found": "이 코드의 티켓이 없습니다 — 목록에서 이 사람의 예약을 확인하세요",
+        "unknown": "이 코드는 Trientes 티켓이 아닙니다",
+        "foreign": "이 코드는 Trientes가 아닌 다른 사이트의 것입니다",
+        "other_company": "이 티켓은 다른 스튜디오의 것입니다",
+        "other_slot": "이 티켓은 다른 수업용입니다: {product}, {day} · {time}",
+        "slot_cancelled": "이 수업은 취소되었습니다"
       }
     }
   },

@@ -3333,7 +3333,7 @@
       "socials": "Social"
     },
     "business": {
-      "eyebrow": "Business",
+      "eyebrow": "Aziende",
       "title": "Registrare la tua fintech",
       "subtitle": "Dicci cosa fa il tuo prodotto, chi può usarlo e come interagisce con le crypto. Esaminiamo ogni invio.",
       "status": "Stato",
@@ -10989,6 +10989,17 @@
         "noShow": "Segnato come assente",
         "cancelled": "Hai annullato questa prenotazione",
         "cancelledBySeller": "Il venditore ha annullato questa lezione"
+      },
+      "badge": {
+        "active": "Attivo",
+        "paid": "Attivo — pagato",
+        "pass": "Attivo — coperto dal tuo abbonamento",
+        "cash": "Prenotato — paga {amount} all'ingresso",
+        "online": "Prenotato — in attesa del tuo pagamento {amount}",
+        "attended": "Presente",
+        "noShow": "Segnato come assente",
+        "cancelled": "Hai annullato questa prenotazione",
+        "cancelledBySeller": "Il venditore ha annullato questa lezione"
       }
     },
     "mark": {
@@ -10996,12 +11007,12 @@
       "attendedDone": "Partecipato ✓",
       "noShow": "Assente",
       "noShowDone": "Assente ✓",
-      "tooEarly": "La presenza può essere registrata solo dopo l'inizio della lezione.",
+      "tooEarly": "La registrazione delle presenze apre un'ora prima dell'inizio della lezione",
       "error": {
         "unauth": "Accedi prima",
         "forbidden": "Non sei tu a tenere questa lezione",
         "not_found": "Prenotazione non trovata",
-        "too_early": "La lezione non è ancora iniziata",
+        "too_early": "Troppo presto: la registrazione delle presenze apre un'ora prima dell'inizio della lezione",
         "cancelled": "Questa prenotazione è stata annullata"
       }
     },
@@ -11448,6 +11459,41 @@
         "profile_off": "Questa conversazione è chiusa",
         "self_thread": "Sei tu",
         "unknown": "Non siamo riusciti a salvarlo"
+      }
+    },
+    "todayHeading": "Lezioni di oggi",
+    "scan": {
+      "heading": "Scansiona i biglietti",
+      "hintCabinet": "Punta la fotocamera sul codice sul telefono della persona. Un biglietto pagato viene segnato subito come presente; per il contante l'importo viene mostrato prima.",
+      "open": "Scansiona",
+      "reading": "Lettura in corso…",
+      "title": "Punta il codice del biglietto",
+      "hint": "Il codice è sul telefono della persona, nel suo biglietto della lezione.",
+      "manual": "Puoi comunque segnare le presenze nell'elenco del gruppo qui sotto.",
+      "cancel": "Chiudi",
+      "again": "Scansiona il prossimo",
+      "namedHint": "Nome mostrato con il consenso di questa persona",
+      "usernameHint": "Questa persona non ti ha mostrato il proprio nome",
+      "cashDue": "Contanti da pagare all'ingresso",
+      "marked": "Presenza registrata · {at}",
+      "already": "Già registrato come presente · {at}",
+      "passHint": "La visita dall'abbonamento è stata scalata alla prenotazione — non viene scalato nulla all'ingresso.",
+      "bookingCancelled": "Questa prenotazione è stata annullata — il posto non è più riservato",
+      "noShow": "Contrassegnato come assente",
+      "camera": {
+        "camera_denied": "Accesso alla fotocamera negato",
+        "camera_missing": "Nessuna fotocamera trovata",
+        "failed": "La fotocamera non si è avviata"
+      },
+      "error": {
+        "unauth": "Accedi prima",
+        "forbidden": "Non sei tu a gestire questa lezione",
+        "not_found": "Nessun biglietto con questo codice — controlla la prenotazione della persona nell'elenco",
+        "unknown": "Questo codice non è un biglietto Trientes",
+        "foreign": "Questo codice appartiene a un altro sito, non a Trientes",
+        "other_company": "Questo biglietto appartiene a un altro studio",
+        "other_slot": "Questo è un biglietto per un'altra lezione: {product}, {day} · {time}",
+        "slot_cancelled": "Questa lezione è stata annullata"
       }
     }
   },

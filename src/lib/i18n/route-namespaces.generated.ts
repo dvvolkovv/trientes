@@ -48,7 +48,7 @@ export const ROUTE_NAMESPACES: Readonly<Record<string, readonly string[]>> = {
   "cabinet/companies/[id]/automation": ["cabinetAutomation"],
   "cabinet/companies/[id]/brand-qr": ["cabinetBrandQr","common.qr"],
   "cabinet/companies/[id]/chat": ["cabinetChat","voiceInput"],
-  "cabinet/companies/[id]/classes": ["cabinetClasses"],
+  "cabinet/companies/[id]/classes": ["cabinetClasses","classes"],
   "cabinet/companies/[id]/classes/[slotId]": ["cabinetClasses","cabinetClasses.roster","classes"],
   "cabinet/companies/[id]/crypto": ["cabinetCrypto"],
   "cabinet/companies/[id]/customers": [],

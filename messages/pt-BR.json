@@ -10989,6 +10989,17 @@
         "noShow": "Marcado como não compareceu",
         "cancelled": "Você cancelou esta reserva",
         "cancelledBySeller": "O vendedor cancelou esta aula"
+      },
+      "badge": {
+        "active": "Ativo",
+        "paid": "Ativo — pago",
+        "pass": "Ativo — coberto pelo seu passe",
+        "cash": "Reservado — pague {amount} na entrada",
+        "online": "Reservado — aguardando seu pagamento de {amount}",
+        "attended": "Presente",
+        "noShow": "Marcado como ausente",
+        "cancelled": "Você cancelou esta reserva",
+        "cancelledBySeller": "O vendedor cancelou esta aula"
       }
     },
     "mark": {
@@ -10996,12 +11007,12 @@
       "attendedDone": "Compareceu ✓",
       "noShow": "Faltou",
       "noShowDone": "Faltou ✓",
-      "tooEarly": "A presença pode ser marcada quando a aula começar.",
+      "tooEarly": "A marcação de presença abre uma hora antes do início da aula",
       "error": {
         "unauth": "Faça login primeiro",
         "forbidden": "Você não ministra esta aula",
         "not_found": "Reserva não encontrada",
-        "too_early": "A aula ainda não começou",
+        "too_early": "Cedo demais: a marcação de presença abre uma hora antes do início da aula",
         "cancelled": "Esta reserva foi cancelada"
       }
     },
@@ -11448,6 +11459,41 @@
         "profile_off": "Essa conversa está fechada",
         "self_thread": "Esse é você",
         "unknown": "Não conseguimos salvar isso"
+      }
+    },
+    "todayHeading": "Aulas de hoje",
+    "scan": {
+      "heading": "Escanear ingressos",
+      "hintCabinet": "Aponte a câmera para o código no telefone da pessoa. Um ingresso pago é marcado como presente na hora; para dinheiro em espécie o valor aparece primeiro",
+      "open": "Escanear",
+      "reading": "Lendo…",
+      "title": "Aponte para o código do ingresso",
+      "hint": "O código está no telefone da pessoa, no ingresso da aula",
+      "manual": "Você ainda pode marcar presença na lista do grupo abaixo",
+      "cancel": "Fechar",
+      "again": "Escanear o próximo",
+      "namedHint": "Nome exibido com o consentimento desta pessoa",
+      "usernameHint": "Esta pessoa não abriu o nome para você",
+      "cashDue": "Pagamento em dinheiro na entrada",
+      "marked": "Presença marcada · {at}",
+      "already": "Já marcado como presente · {at}",
+      "passHint": "A visita pelo passe foi descontada na reserva — nada é descontado na entrada",
+      "bookingCancelled": "Esta reserva foi cancelada — a vaga não está mais garantida",
+      "noShow": "Marcado como falta",
+      "camera": {
+        "camera_denied": "Acesso à câmera negado",
+        "camera_missing": "Nenhuma câmera encontrada",
+        "failed": "A câmera não iniciou"
+      },
+      "error": {
+        "unauth": "Entre na sua conta primeiro",
+        "forbidden": "Você não conduz esta aula",
+        "not_found": "Nenhum ingresso com este código — confira a reserva da pessoa na lista",
+        "unknown": "Este código não é um ingresso Trientes",
+        "foreign": "Este código pertence a outro site, não ao Trientes",
+        "other_company": "Este ticket pertence a outro estúdio",
+        "other_slot": "Este é um ticket para outra aula: {product}, {day} · {time}",
+        "slot_cancelled": "Esta aula foi cancelada"
       }
     }
   },

@@ -5,7 +5,7 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { auth } from "@/auth";
 import { getViewerCompanyById, canEditSection } from "@/lib/business";
 import { bringWithOf, readBookingByTicket } from "@/lib/classes/read";
-import { cashAcceptAllowed, paymentState } from "@/lib/classes/payment";
+import { cashAcceptAllowed, paymentState, ticketBadge } from "@/lib/classes/payment";
 import { AcceptCash } from "@/components/classes/accept-cash";
 import { hashTicketToken, ticketUrl } from "@/lib/classes/ticket";
 import { canMarkAttendance, formatSlotTime, slotManagedBy } from "@/lib/classes/rules";
@@ -65,18 +65,16 @@ export default async function TicketPage({
         managesSlot: true,
       }).ok
     : false;
-  const attendedLabel =
-    booking.status === "ATTENDED"
-      ? t("ticket.state.attended")
-      : booking.status === "NO_SHOW"
-        ? t("ticket.state.noShow")
-        : booking.status === "CANCELLED"
-          ? booking.cancelledBySeller
-            ? t("ticket.state.cancelledBySeller")
-            : t("ticket.state.cancelled")
-          : slot.status === "CANCELLED"
-            ? t("ticket.state.cancelledBySeller")
-            : t("ticket.state.booked");
+  // Цветной статус (слайс HP): состояние записи и оплата одним утверждением, сумма
+  // внутри. Цвет несёт смысл, слова стоят рядом всегда.
+  const badge = ticketBadge(booking, { status: slot.status === "SCHEDULED" ? "SCHEDULED" : "CANCELLED" });
+  const amountLabel = booking.payAmount === null ? "" : `${Number(booking.payAmount)} ${booking.payCurrency ?? ""}`.trim();
+  const badgeClass =
+    badge.tone === "ok"
+      ? "border-up/50 bg-up/10 text-up"
+      : badge.tone === "wait"
+        ? "border-accent/50 bg-accent/10 text-accent"
+        : "border-hairline bg-card text-muted";
 
   return (
     <main className="mx-auto w-full max-w-[520px] overflow-x-clip px-4 py-8 md:px-6">
@@ -114,18 +112,12 @@ export default async function TicketPage({
           </p>
         ) : null}
         <p className="num mt-3 text-[13px]">{t("ticket.holder", { name: holder })}</p>
-        <p className="mt-1 text-[13px] font-semibold">{attendedLabel}</p>
-        {/* Полоса оплаты (слайс FZ): её смотрит и человек у двери, и сам покупатель.
-            Чека и адресов тут нет — билет предъявитель, и состав покупки по нему не
-            показывают (правило CK о копии чека). */}
-        {payState !== "none" ? (
-          <p className="mt-1 text-[13px]">
-            {t(`pay.state.${payState}`, {
-              amount:
-                booking.payAmount === null ? "" : `${Number(booking.payAmount)} ${booking.payCurrency ?? ""}`,
-            })}
-          </p>
-        ) : null}
+        {/* Один бейдж вместо двух строк (слайс HP): состояние записи и оплата — одно
+            утверждение о билете, и читать о нём дважды человек не должен (правило CV).
+            Чека и адресов тут нет — билет предъявитель (правило CK о копии чека). */}
+        <p className={`mt-2 inline-block rounded-full border px-3 py-1 text-[13px] font-semibold ${badgeClass}`}>
+          {t(`ticket.badge.${badge.key}`, { amount: amountLabel })}
+        </p>
         {slot.cancelReason ? (
           <p className="mt-1 text-[13px] text-muted">{t("ticket.reason", { reason: slot.cancelReason })}</p>
         ) : null}
@@ -143,12 +135,7 @@ export default async function TicketPage({
           факты. */}
       {cashable ? (
         <section className="mt-4">
-          <AcceptCash
-            bookingId={booking.id}
-            amountLabel={
-              booking.payAmount === null ? "" : `${Number(booking.payAmount)} ${booking.payCurrency ?? ""}`
-            }
-          />
+          <AcceptCash bookingId={booking.id} amountLabel={amountLabel} />
         </section>
       ) : null}
 

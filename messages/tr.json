@@ -10989,6 +10989,17 @@
         "noShow": "Gelmedi olarak işaretlendi",
         "cancelled": "Bu rezervasyonu siz iptal ettiniz",
         "cancelledBySeller": "Satıcı bu dersi iptal etti"
+      },
+      "badge": {
+        "active": "Aktif",
+        "paid": "Aktif — ödendi",
+        "pass": "Aktif — aboneliğiniz tarafından karşılanıyor",
+        "cash": "Rezerve edildi — kapıda {amount} ödeyin",
+        "online": "Rezerve edildi — {amount} ödemenizi bekliyoruz",
+        "attended": "Katıldı",
+        "noShow": "Gelmedi olarak işaretlendi",
+        "cancelled": "Bu rezervasyonu siz iptal ettiniz",
+        "cancelledBySeller": "Satıcı bu dersi iptal etti"
       }
     },
     "mark": {
@@ -10996,12 +11007,12 @@
       "attendedDone": "Katıldı ✓",
       "noShow": "Gelmedi",
       "noShowDone": "Gelmedi ✓",
-      "tooEarly": "Katılım ders başladıktan sonra işaretlenebilir.",
+      "tooEarly": "Yoklama dersten bir saat önce açılır",
       "error": {
         "unauth": "Önce giriş yapın",
         "forbidden": "Bu dersi siz vermiyorsunuz",
         "not_found": "Rezervasyon bulunamadı",
-        "too_early": "Ders henüz başlamadı",
+        "too_early": "Çok erken: yoklama dersten bir saat önce açılır",
         "cancelled": "Bu rezervasyon iptal edildi"
       }
     },
@@ -11448,6 +11459,41 @@
         "profile_off": "Bu konuşma kapalı",
         "self_thread": "O sizsiniz",
         "unknown": "Bunu kaydedemedik"
+      }
+    },
+    "todayHeading": "Bugünkü dersler",
+    "scan": {
+      "heading": "Biletleri tara",
+      "hintCabinet": "Kamerayı kişinin telefonundaki koda doğrultun. Ödenmiş bir bilet hemen katıldı olarak işaretlenir; nakitte önce tutar çıkar.",
+      "open": "Tara",
+      "reading": "Okunuyor…",
+      "title": "Bilet koduna doğrultun",
+      "hint": "Kod, kişinin telefonunda, sınıf biletinde",
+      "manual": "Yine de aşağıdaki grup listesinden yoklama işaretleyebilirsiniz",
+      "cancel": "Kapat",
+      "again": "Sonrakini tara",
+      "namedHint": "Ad, bu kişinin izniyle gösteriliyor",
+      "usernameHint": "Bu kişi adını size açmamış",
+      "cashDue": "Kapıda nakit ödenecek",
+      "marked": "Yoklama işaretlendi · {at}",
+      "already": "Zaten yoklaması işaretlendi · {at}",
+      "passHint": "Geçiş ziyareti rezervasyonda düşüldü — kapıda hiçbir şey düşülmez",
+      "bookingCancelled": "Bu rezervasyon iptal edildi — yer artık tutulmuyor",
+      "noShow": "Gelmedi olarak işaretlendi",
+      "camera": {
+        "camera_denied": "Kamera erişimi reddedildi",
+        "camera_missing": "Kamera bulunamadı",
+        "failed": "Kamera başlamadı"
+      },
+      "error": {
+        "unauth": "Önce giriş yapın",
+        "forbidden": "Bu sınıfı siz yürütmüyorsunuz",
+        "not_found": "Bu kodla bilet yok — kişinin rezervasyonunu listeden kontrol edin",
+        "unknown": "Bu kod bir Trientes bileti değil",
+        "foreign": "Bu kod Trientes'e değil, başka bir siteye ait",
+        "other_company": "Bu bilet başka bir stüdyoya ait",
+        "other_slot": "Bu başka bir sınıfın bileti: {product}, {day} · {time}",
+        "slot_cancelled": "Bu sınıf iptal edildi"
       }
     }
   },

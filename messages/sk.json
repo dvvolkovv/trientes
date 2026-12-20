@@ -10989,6 +10989,17 @@
         "noShow": "Označené ako nedostavenie sa",
         "cancelled": "Túto rezerváciu ste zrušili",
         "cancelledBySeller": "Predajca zrušil túto hodinu"
+      },
+      "badge": {
+        "active": "Aktívne",
+        "paid": "Aktívne — zaplatené",
+        "pass": "Aktívne — kryté vašou permanentkou",
+        "cash": "Rezervované — zaplaťte {amount} pri vstupe",
+        "online": "Rezervované — čakáme na vašu platbu {amount}",
+        "attended": "Zúčastnili ste sa",
+        "noShow": "Označené ako neúčasť",
+        "cancelled": "Túto rezerváciu ste zrušili",
+        "cancelledBySeller": "Predajca túto lekciu zrušil"
       }
     },
     "mark": {
@@ -10996,12 +11007,12 @@
       "attendedDone": "Účasť ✓",
       "noShow": "Nedostavil sa",
       "noShowDone": "Nedostavil sa ✓",
-      "tooEarly": "Účasť možno označiť až po začiatku hodiny.",
+      "tooEarly": "Zaznamenanie účasti sa otvorí hodinu pred začiatkom lekcie.",
       "error": {
         "unauth": "Najprv sa prihláste",
         "forbidden": "Túto hodinu nevediete",
         "not_found": "Rezervácia nebola nájdená",
-        "too_early": "Hodina sa ešte nezačala",
+        "too_early": "Príliš skoro: zaznamenanie účasti sa otvorí hodinu pred začiatkom lekcie",
         "cancelled": "Táto rezervácia bola zrušená"
       }
     },
@@ -11448,6 +11459,41 @@
         "profile_off": "Táto konverzácia je ukončená",
         "self_thread": "To ste vy",
         "unknown": "Toto sa nám nepodarilo uložiť"
+      }
+    },
+    "todayHeading": "Dnešné lekcie",
+    "scan": {
+      "heading": "Skenovať lístky",
+      "hintCabinet": "Namieste namierte kameru na kód v telefóne osoby. Z plateného lístka sa účasť označí hneď; pri hotovosti sa najprv zobrazí suma.",
+      "open": "Skenovať",
+      "reading": "Načítavanie…",
+      "title": "Namieste namierte na kód lístka",
+      "hint": "Kód je v telefóne osoby, v ich lístku na lekciu.",
+      "manual": "Účasť môžete stále zaznačiť v skupinovom zozname nižšie.",
+      "cancel": "Zavrieť",
+      "again": "Skenovať ďalší",
+      "namedHint": "Meno sa zobrazuje so súhlasom tejto osoby",
+      "usernameHint": "Táto osoba vám svoje meno nezverejnila",
+      "cashDue": "Platba v hotovosti pri vstupe",
+      "marked": "Účasť zaznačená · {at}",
+      "already": "Už označené ako zúčastnený · {at}",
+      "passHint": "Vstup z permanentky bol odrátaný pri rezervácii — pri vstupe sa už nič neodrátava.",
+      "bookingCancelled": "Táto rezervácia bola zrušená — miesto už nie je držané",
+      "noShow": "Označené ako nedostavil(a) sa",
+      "camera": {
+        "camera_denied": "Prístup ku kamere bol odmietnutý",
+        "camera_missing": "Nenašla sa žiadna kamera",
+        "failed": "Kameru sa nepodarilo spustiť"
+      },
+      "error": {
+        "unauth": "Najprv sa prihláste",
+        "forbidden": "Túto lekciu nevediete",
+        "not_found": "Žiadny lístok s týmto kódom — skontrolujte rezerváciu osoby v zozname",
+        "unknown": "Tento kód nie je lístok Trientes",
+        "foreign": "Tento kód patrí inému webu, nie Trientes",
+        "other_company": "Tento lístok patrí inému štúdiu",
+        "other_slot": "Toto je lístok na inú hodinu: {product}, {day} · {time}",
+        "slot_cancelled": "Táto hodina bola zrušená"
       }
     }
   },

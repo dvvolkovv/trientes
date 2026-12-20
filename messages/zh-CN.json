@@ -10989,6 +10989,17 @@
         "noShow": "已标记为未到场",
         "cancelled": "你已取消此预订",
         "cancelledBySeller": "卖家已取消此课程"
+      },
+      "badge": {
+        "active": "有效",
+        "paid": "有效 — 已付款",
+        "pass": "有效 — 使用通行证覆盖",
+        "cash": "已预订 — 入场时支付 {amount}",
+        "online": "已预订 — 等待你支付 {amount}",
+        "attended": "已出席",
+        "noShow": "已标记为缺席",
+        "cancelled": "你已取消此预订",
+        "cancelledBySeller": "卖家已取消此课程"
       }
     },
     "mark": {
@@ -10996,12 +11007,12 @@
       "attendedDone": "到场 ✓",
       "noShow": "未到场",
       "noShowDone": "未到场 ✓",
-      "tooEarly": "课程开始后才能标记出勤。",
+      "tooEarly": "签到在课程开始前一小时开放",
       "error": {
         "unauth": "请先登录",
         "forbidden": "你不负责此课程",
         "not_found": "未找到该预订",
-        "too_early": "课程尚未开始",
+        "too_early": "太早了：签到在课程开始前一小时开放",
         "cancelled": "此预订已取消"
       }
     },
@@ -11448,6 +11459,41 @@
         "profile_off": "此对话已关闭",
         "self_thread": "那是你自己",
         "unknown": "我们没能保存这条信息"
+      }
+    },
+    "todayHeading": "今日课程",
+    "scan": {
+      "heading": "扫码检票",
+      "hintCabinet": "将摄像头对准对方手机上的码。已支付的票会立即标记为已出席；现金支付则会先显示金额。",
+      "open": "扫码",
+      "reading": "读取中…",
+      "title": "对准票面二维码",
+      "hint": "二维码在对方手机上的课程票中。",
+      "manual": "你仍然可以在下方名单中手动标记出席情况。",
+      "cancel": "关闭",
+      "again": "扫码下一个",
+      "namedHint": "姓名已在对方同意下显示",
+      "usernameHint": "此人尚未向你公开姓名",
+      "cashDue": "到场现金支付",
+      "marked": "已标记出席 · {at}",
+      "already": "已标记为出席 · {at}",
+      "passHint": "次卡名额已在预订时扣除 — 到场不再扣除。",
+      "bookingCancelled": "该预订已被取消 — 该席位不再保留",
+      "noShow": "已标记为缺席",
+      "camera": {
+        "camera_denied": "相机访问被拒绝",
+        "camera_missing": "未找到相机",
+        "failed": "相机未能启动"
+      },
+      "error": {
+        "unauth": "请先登录",
+        "forbidden": "你不是本课程的主理人",
+        "not_found": "没有与此码对应的票 — 请在名单中检查对方的预订",
+        "unknown": "此码不是 Trientes 的票",
+        "foreign": "此码属于另一个站点，不属于 Trientes",
+        "other_company": "此票属于另一家工作室",
+        "other_slot": "这是一张其他课程的票：{product}, {day} · {time}",
+        "slot_cancelled": "此课程已取消"
       }
     }
   },

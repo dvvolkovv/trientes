@@ -10989,6 +10989,17 @@
         "noShow": "Marcado como ausente",
         "cancelled": "Cancelaste esta reserva",
         "cancelledBySeller": "El vendedor canceló esta clase"
+      },
+      "badge": {
+        "active": "Activa",
+        "paid": "Activa — pagada",
+        "pass": "Activa — cubierta por tu pase",
+        "cash": "Reservada — paga {amount} en la entrada",
+        "online": "Reservada — esperando tu pago {amount}",
+        "attended": "Asistió",
+        "noShow": "Marcado como no asistió",
+        "cancelled": "Cancelaste esta reserva",
+        "cancelledBySeller": "El vendedor canceló esta clase"
       }
     },
     "mark": {
@@ -10996,12 +11007,12 @@
       "attendedDone": "Asistió ✓",
       "noShow": "Ausente",
       "noShowDone": "Ausente ✓",
-      "tooEarly": "La asistencia se puede marcar una vez que la clase haya comenzado.",
+      "tooEarly": "El registro de asistencia se abre una hora antes de que empiece la clase",
       "error": {
         "unauth": "Inicia sesión primero",
         "forbidden": "No diriges esta clase",
         "not_found": "Reserva no encontrada",
-        "too_early": "La clase aún no ha empezado",
+        "too_early": "Demasiado pronto: el registro de asistencia se abre una hora antes de que empiece la clase",
         "cancelled": "Esta reserva fue cancelada"
       }
     },
@@ -11448,6 +11459,41 @@
         "profile_off": "Esta conversación está cerrada.",
         "self_thread": "Eres tú.",
         "unknown": "No hemos podido guardar eso."
+      }
+    },
+    "todayHeading": "Clases hoy",
+    "scan": {
+      "heading": "Escanear entradas",
+      "hintCabinet": "Apunta la cámara al código en el teléfono de la persona. Una entrada pagada se marca como asistida de inmediato; para efectivo primero aparece el importe.",
+      "open": "Escanear",
+      "reading": "Leyendo…",
+      "title": "Apunta al código de la entrada",
+      "hint": "El código está en el teléfono de la persona, en su entrada de clase.",
+      "manual": "También puedes marcar la asistencia en la lista del grupo de abajo.",
+      "cancel": "Cerrar",
+      "again": "Escanear la siguiente",
+      "namedHint": "Nombre mostrado con el consentimiento de esta persona",
+      "usernameHint": "Esta persona no ha hecho visible su nombre para ti",
+      "cashDue": "Pago en efectivo en la entrada",
+      "marked": "Asistencia marcada · {at}",
+      "already": "Ya marcada como asistida · {at}",
+      "passHint": "La visita del pase se descontó al hacer la reserva — no se descuenta nada en la entrada.",
+      "bookingCancelled": "Esta reserva fue cancelada: la plaza ya no está retenida",
+      "noShow": "Marcado como no presentado",
+      "camera": {
+        "camera_denied": "Acceso a la cámara denegado",
+        "camera_missing": "No se encontró ninguna cámara",
+        "failed": "La cámara no se inició"
+      },
+      "error": {
+        "unauth": "Inicia sesión primero",
+        "forbidden": "No impartes esta clase",
+        "not_found": "No existe un ticket con este código — revisa la reserva de la persona en la lista",
+        "unknown": "Este código no es un ticket de Trientes",
+        "foreign": "Este código pertenece a otro sitio, no a Trientes",
+        "other_company": "Este ticket pertenece a otro estudio",
+        "other_slot": "Este es un ticket para otra clase: {product}, {day} · {time}",
+        "slot_cancelled": "Esta clase fue cancelada"
       }
     }
   },

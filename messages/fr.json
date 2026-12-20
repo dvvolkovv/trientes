@@ -10989,6 +10989,17 @@
         "noShow": "Marqué comme absent",
         "cancelled": "Vous avez annulé cette réservation",
         "cancelledBySeller": "Le vendeur a annulé ce cours"
+      },
+      "badge": {
+        "active": "Actif",
+        "paid": "Actif — payé",
+        "pass": "Actif — couvert par votre pass",
+        "cash": "Réservé — payez {amount} à l'entrée",
+        "online": "Réservé — en attente de votre paiement {amount}",
+        "attended": "Présent",
+        "noShow": "Marqué comme absent",
+        "cancelled": "Vous avez annulé cette réservation",
+        "cancelledBySeller": "Le vendeur a annulé ce cours"
       }
     },
     "mark": {
@@ -10996,12 +11007,12 @@
       "attendedDone": "Présent ✓",
       "noShow": "Absent",
       "noShowDone": "Absent ✓",
-      "tooEarly": "La présence peut être marquée une fois le cours commencé.",
+      "tooEarly": "L'enregistrement des présences ouvre une heure avant le début du cours",
       "error": {
         "unauth": "Connectez-vous d'abord",
         "forbidden": "Vous n'animez pas ce cours",
         "not_found": "Réservation introuvable",
-        "too_early": "Le cours n'a pas encore commencé",
+        "too_early": "Trop tôt : l'enregistrement des présences ouvre une heure avant le début du cours",
         "cancelled": "Cette réservation a été annulée"
       }
     },
@@ -11448,6 +11459,41 @@
         "profile_off": "Cette conversation est fermée.",
         "self_thread": "C’est vous.",
         "unknown": "Nous n’avons pas pu enregistrer cela."
+      }
+    },
+    "todayHeading": "Cours aujourd'hui",
+    "scan": {
+      "heading": "Scanner les billets",
+      "hintCabinet": "Pointez la caméra sur le code affiché sur le téléphone de la personne. Un billet payé est marqué comme présent immédiatement ; pour un paiement en espèces, le montant s'affiche d'abord",
+      "open": "Scanner",
+      "reading": "Lecture…",
+      "title": "Pointez sur le code du billet",
+      "hint": "Le code est sur le téléphone de la personne, dans son billet de cours",
+      "manual": "Vous pouvez toujours marquer la présence dans la liste du groupe ci-dessous",
+      "cancel": "Fermer",
+      "again": "Scanner le suivant",
+      "namedHint": "Nom affiché avec le consentement de cette personne",
+      "usernameHint": "Cette personne ne vous a pas communiqué son nom",
+      "cashDue": "Paiement en espèces à l'entrée",
+      "marked": "Présence enregistrée · {at}",
+      "already": "Déjà enregistré présent · {at}",
+      "passHint": "La visite sur pass a été déduite lors de la réservation — rien n'est déduit à l'entrée.",
+      "bookingCancelled": "Cette réservation a été annulée — la place n’est plus réservée",
+      "noShow": "Marqué comme absent",
+      "camera": {
+        "camera_denied": "Accès à la caméra refusé",
+        "camera_missing": "Aucune caméra détectée",
+        "failed": "La caméra ne s'est pas lancée"
+      },
+      "error": {
+        "unauth": "Connectez-vous d'abord",
+        "forbidden": "Vous ne gérez pas ce cours",
+        "not_found": "Aucun billet avec ce code — vérifiez la réservation de cette personne dans la liste",
+        "unknown": "Ce code n'est pas un billet Trientes",
+        "foreign": "Ce code appartient à un autre site, pas à Trientes",
+        "other_company": "Ce billet appartient à un autre studio",
+        "other_slot": "Ceci est un billet pour un autre cours : {product}, {day} · {time}",
+        "slot_cancelled": "Ce cours a été annulé"
       }
     }
   },

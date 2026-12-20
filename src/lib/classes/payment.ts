@@ -139,3 +139,42 @@ export function isPaid(booking: BookingPayRow): boolean {
 export function chargeAmount(snapshot: number, listPrice: number): number {
   return Math.min(snapshot, listPrice);
 }
+
+export type TicketTone = "ok" | "wait" | "off";
+
+/**
+ * Цветной статус билета (слайс HP, ТЗ «путь клиента», пункт 2).
+ *
+ * Одно утверждение вместо двух: до слайса на билете стояли отдельно состояние записи
+ * («Записано») и строка оплаты («Платите на входе: 25 EUR»), и человек читал о своём
+ * билете дважды (правило CV «один факт — одно место»). Теперь это один бейдж: состояние
+ * записи и оплата вместе, сумма внутри.
+ *
+ * Цвет выводится отсюда же — второго правила не заводим; слова у цвета стоят **всегда**,
+ * потому что цвет без слов не читают ни дальтоник, ни экранный читатель.
+ */
+export function ticketBadge(
+  booking: BookingPayRow & { cancelledBySeller?: boolean },
+  slot: { status: SlotView["status"] },
+): { tone: TicketTone; key: string } {
+  if (booking.status === "CANCELLED") {
+    return { tone: "off", key: booking.cancelledBySeller ? "cancelledBySeller" : "cancelled" };
+  }
+  if (slot.status === "CANCELLED") return { tone: "off", key: "cancelledBySeller" };
+  if (booking.status === "ATTENDED") return { tone: "ok", key: "attended" };
+  if (booking.status === "NO_SHOW") return { tone: "off", key: "noShow" };
+  switch (paymentState(booking)) {
+    case "paid_cash":
+    case "paid_online":
+      return { tone: "ok", key: "paid" };
+    case "pass":
+      return { tone: "ok", key: "pass" };
+    case "awaiting_cash":
+      return { tone: "wait", key: "cash" };
+    case "awaiting_online":
+      return { tone: "wait", key: "online" };
+    default:
+      // Способ не назван: место занято, денег никто не ждёт — билет действителен.
+      return { tone: "ok", key: "active" };
+  }
+}

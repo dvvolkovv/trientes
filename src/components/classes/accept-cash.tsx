@@ -13,7 +13,17 @@ import { ADMIN_BUTTON } from "@/lib/admin-ui";
  * приходит, приходит и не платит. Поэтому эта кнопка не отмечает приход и не зависит от
  * него, а правило «кто вправе» считает сервер (`cashAcceptAllowed`).
  */
-export function AcceptCash({ bookingId, amountLabel }: { bookingId: string; amountLabel: string }) {
+export function AcceptCash({
+  bookingId,
+  amountLabel,
+  onPaid,
+}: {
+  bookingId: string;
+  amountLabel: string;
+  /** Сообщить вызывающему: деньги приняты. Карточка скана прячет тогда крупную сумму и
+   *  строку «оплата на входе» — после приёма они стали бы подписью-ложью (правило AI). */
+  onPaid?: () => void;
+}) {
   const t = useTranslations("classes");
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
@@ -39,6 +49,7 @@ export function AcceptCash({ bookingId, amountLabel }: { bookingId: string; amou
               return;
             }
             setDone(r.number);
+            onPaid?.();
             router.refresh();
           })
         }

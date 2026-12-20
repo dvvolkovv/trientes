@@ -9,6 +9,8 @@ import { kindSpec } from "@/lib/products/kinds";
 import { readCompanySchedule } from "@/lib/classes/read";
 import { selfWorkSections } from "@/lib/cabinet/self-work";
 import { formatSlotTime, seatsLeft } from "@/lib/classes/rules";
+import { slotLocalDay } from "@/lib/classes/range";
+import { ScanTicketButton } from "@/components/classes/scan-ticket";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { SlotForm, type ClassOfferOption } from "@/components/classes/slot-form";
 import { capacityFromAttributes } from "@/lib/classes/rules";
@@ -103,6 +105,9 @@ export default async function CompanyClassesPage({
 
   const listed = company.status === "APPROVED" && !company.suspendedAt;
   const base = `/${locale}/cabinet/companies/${company.id}`;
+  // Сегодняшние занятия — по локальному дню самого занятия, а не по дню смотрящего.
+  const now = new Date();
+  const today = slots.filter((s) => slotLocalDay(s.startsAt, s.timezone) === slotLocalDay(now, s.timezone));
 
   return (
     <main className="mx-auto max-w-[900px] px-4 py-10 md:px-12">
@@ -125,6 +130,43 @@ export default async function CompanyClassesPage({
       {!canSee ? <p className="mb-6 text-sm text-muted">{t("onlyMine")}</p> : null}
       {!listed ? (
         <p className="mb-6 rounded-md border border-hairline p-3 text-sm text-muted">{t("notListed")}</p>
+      ) : null}
+
+      {/* «Занятия сегодня» (слайс HP, ТЗ «путь тренера», пункт 1) — группа этого же
+          списка, а не вторая страница (правило BW о двух дверях): тот же гейт, та же
+          выборка. День считается **в поясе занятия** (разборы BN, DI, CL): у студии в
+          Вене и у онлайн-занятия с поясом Праги «сегодня» своё. */}
+      {today.length > 0 ? (
+        <section className="mb-8">
+          <h2 className="mb-3 text-xs uppercase tracking-[0.2em] text-muted">{t("todayHeading")}</h2>
+          <ul className="flex flex-col gap-3">
+            {today.map((slot) => {
+              const when = formatSlotTime(slot, locale);
+              return (
+                <li key={slot.id} className="rounded-[18px] border border-hairline bg-card p-4">
+                  <Link href={`${base}/classes/${slot.id}`} className="block">
+                    <div className="num text-[17px] font-bold">{when.time}</div>
+                    <div className="mt-1 truncate text-[14px]">{slot.productName}</div>
+                    <div className="text-[12px] text-muted">
+                      {slot.online ? t("online") : (slot.placeName ?? "—")}
+                      {` · `}
+                      {slot.capacity === null
+                        ? t("seatsUnlimited", { booked: slot.bookedSeats })
+                        : t("seats", { booked: slot.bookedSeats, capacity: slot.capacity, left: seatsLeft(slot) ?? 0 })}
+                    </div>
+                  </Link>
+                  {slot.status === "SCHEDULED" ? (
+                    <div className="mt-3">
+                      <ScanTicketButton slotId={slot.id} locale={locale} />
+                    </div>
+                  ) : (
+                    <p className="mt-2 text-[12.5px] text-muted">{t("cancelled")}</p>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
       ) : null}
 
       {slots.length === 0 ? (

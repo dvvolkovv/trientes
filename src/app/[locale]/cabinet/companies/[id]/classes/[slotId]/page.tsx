@@ -16,6 +16,7 @@ import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { CancelSlot } from "@/components/classes/cancel-slot";
 import { MarkAttendance } from "@/components/classes/mark-attendance";
 import { AcceptCash } from "@/components/classes/accept-cash";
+import { ScanTicketButton } from "@/components/classes/scan-ticket";
 import { cashAcceptAllowed, paymentState } from "@/lib/classes/payment";
 
 export const dynamic = "force-dynamic";
@@ -137,6 +138,17 @@ export default async function ClassSlotPage({
         ) : null}
         {slot.note ? <p className="mt-2 whitespace-pre-line text-[13px]">{slot.note}</p> : null}
       </header>
+
+      {/* Скан билета у двери (слайс HP, ТЗ «путь тренера»): одна большая кнопка там, где
+          человек и работает, — в самом занятии. Дверь к состоянию не вторая: оплаченный
+          билет отмечается тем же правилом, наличные принимает та же кнопка FZ. */}
+      {slot.status === "SCHEDULED" && manages ? (
+        <section className="mb-6 rounded-[22px] border border-hairline bg-card p-4">
+          <h2 className="mb-3 text-xs uppercase tracking-[0.2em] text-muted">{t("scan.heading")}</h2>
+          <ScanTicketButton slotId={slot.id} locale={locale} />
+          <p className="mt-2 text-[12.5px] text-muted">{t("scan.hintCabinet")}</p>
+        </section>
+      ) : null}
 
       {/* Рабочий лист группы (слайс GZ): карточки с аватаром, лист человека и работа
           пачкой. Строки и права считает сервер — второй автор правил в браузере

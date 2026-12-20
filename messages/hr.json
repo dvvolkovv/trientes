@@ -10989,6 +10989,17 @@
         "noShow": "Označeno kao nedolazak",
         "cancelled": "Otkazali ste ovu rezervaciju",
         "cancelledBySeller": "Prodavatelj je otkazao ovaj sat"
+      },
+      "badge": {
+        "active": "Aktivno",
+        "paid": "Aktivno — plaćeno",
+        "pass": "Aktivno — pokriveno vašom iskaznicom",
+        "cash": "Rezervirano — platiti {amount} na ulazu",
+        "online": "Rezervirano — čeka se vaša uplata {amount}",
+        "attended": "Prisustvovano",
+        "noShow": "Označeno kao nedolazak",
+        "cancelled": "Otkazali ste ovu rezervaciju",
+        "cancelledBySeller": "Prodavatelj je otkazao ovu radionicu"
       }
     },
     "mark": {
@@ -10996,12 +11007,12 @@
       "attendedDone": "Prisutan ✓",
       "noShow": "Nije došao",
       "noShowDone": "Nije došao ✓",
-      "tooEarly": "Prisustvo se može označiti tek nakon što sat započne.",
+      "tooEarly": "Evidencija prisustva otvara se sat vremena prije početka radionice",
       "error": {
         "unauth": "Najprije se prijavite",
         "forbidden": "Ne vodite ovaj sat",
         "not_found": "Rezervacija nije pronađena",
-        "too_early": "Sat još nije započeo",
+        "too_early": "Preuranjeno: evidencija prisustva otvara se sat vremena prije početka radionice",
         "cancelled": "Ova je rezervacija otkazana"
       }
     },
@@ -11448,6 +11459,41 @@
         "profile_off": "Ovaj razgovor je zatvoren",
         "self_thread": "To ste vi",
         "unknown": "Nismo to mogli spremiti"
+      }
+    },
+    "todayHeading": "Današnje radionice",
+    "scan": {
+      "heading": "Skenirati ulaznice",
+      "hintCabinet": "Usmjerite kameru na kod na telefonu osobe. Plaćena ulaznica odmah se označava kao prisustvovana; za gotovinu se najprije prikaže iznos.",
+      "open": "Skenirati",
+      "reading": "Čitanje…",
+      "title": "Usmjeriti na kod ulaznice",
+      "hint": "Kod se nalazi na telefonu osobe, na njezinoj ulaznici za radionicu.",
+      "manual": "Prisustvo i dalje možete označiti na popisu grupe ispod.",
+      "cancel": "Zatvoriti",
+      "again": "Skenirati sljedeću",
+      "namedHint": "Ime je prikazano uz suglasnost ove osobe",
+      "usernameHint": "Ova osoba vam nije otkrila svoje ime",
+      "cashDue": "Gotovina za platiti na ulazu",
+      "marked": "Prisustvo označeno · {at}",
+      "already": "Već označeno kao prisustvovao/la · {at}",
+      "passHint": "Posjet iz paketa je oduzet prilikom rezervacije — na ulazu se ništa ne oduzima",
+      "bookingCancelled": "Ova je rezervacija otkazana — mjesto više nije zadržano",
+      "noShow": "Označeno kao nedolazak",
+      "camera": {
+        "camera_denied": "Pristup kameri je odbijen",
+        "camera_missing": "Kamera nije pronađena",
+        "failed": "Kamera se nije pokrenula"
+      },
+      "error": {
+        "unauth": "Prijaviti se prvo",
+        "forbidden": "Ne vodite ovaj termin",
+        "not_found": "Nema karte s ovim kodom — provjeriti rezervaciju osobe na popisu",
+        "unknown": "Ovaj kod nije Trientes karta",
+        "foreign": "Ovaj kod pripada drugoj stranici, ne Trientesu",
+        "other_company": "Ova karta pripada drugom studiju",
+        "other_slot": "Ovo je karta za drugi termin: {product}, {day} · {time}",
+        "slot_cancelled": "Ovaj termin je otkazan"
       }
     }
   },
