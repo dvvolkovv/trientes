@@ -25,7 +25,8 @@ export async function logAdminAction(input: {
     | "CompanyAd"
     | "Rubric"
     | "MediaClaim"
-    | "CountryProfile";
+    | "CountryProfile"
+    | "ReturnRequest";
   targetId: string;
   details?: Record<string, unknown>;
 }): Promise<void> {

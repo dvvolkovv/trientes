@@ -466,6 +466,13 @@ const GLOSSARY: Record<string, string> = {
     "accounting → бухгалтерия (never «бухучёт»); posting → проводка; posting journal → журнал проводок",
     "accounting currency → валюта учёта; source document → первичный документ",
     "settlements with buyers → расчёты с покупателями (never «дебиторка»); cash and bank → денежные средства (never «наличные» — так зовётся способ оплаты в кассе)",
+    "return (of goods) → возврат; return request → заявка на возврат (never «запрос»); refund → возврат денег",
+    // Чек в проекте **отменяют** (`SALE_CANCELLED` — «Чек отменён»); «аннулировать»
+    // развело бы одно действие по двум словам (болезнь BQ).
+    "cancel a receipt → отменить чек (never «аннулировать»)",
+    "dispute → спор (never «диспут»); to uphold a refusal → оставить отказ в силе",
+    "return period / return window → срок возврата (never «окно возврата»)",
+    "receipt (sale document) → чек (never «квитанция»); to cancel a receipt → отменить чек",
     "stock adjustment → поправка остатка; shortage and surplus → недостачи и излишки",
     "coin → kovanica; token → token; blockchain → blockchain; wallet → novčanik",
     "exchange (trading venue) → burza; swap → zamjena; DEX → DEX",

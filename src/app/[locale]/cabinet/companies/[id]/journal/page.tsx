@@ -64,7 +64,13 @@ export default async function CompanyJournalPage({
                   // Пустой автор означает две разные вещи: участника удалили (связь
                   // `SET NULL`) или строку написал ночной прогон. Прогон помечает себя
                   // сам — иначе журнал подписывал бы его «удалённым участником».
-                  ((row.meta as { by?: string } | null)?.by === "system" ? t("systemActor") : t("goneActor"))}
+                  (() => {
+                    const by = (row.meta as { by?: string } | null)?.by;
+                    if (by === "system") return t("systemActor");
+                    // Решение платформы по спору приняли мы, а не удалённый участник.
+                    if (by === "platform") return t("platformActor");
+                    return t("goneActor");
+                  })()}
                 {" · "}
                 {format.dateTime(row.createdAt, { dateStyle: "medium", timeStyle: "short" })}
               </div>

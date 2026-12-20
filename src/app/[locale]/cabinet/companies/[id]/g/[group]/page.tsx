@@ -332,6 +332,17 @@ async function countTiles(
       })(),
     );
   }
+  if (want.has("returns")) {
+    jobs.push(
+      (async () => {
+        // Число — заявки, ждущие ответа: у них бежит срок, и именно они требуют работы
+        // сегодня (приём плитки кассы). Отвеченные в значок не идут.
+        const { countReturnsAwaitingSeller } = await import("@/lib/returns/read");
+        const waiting = await countReturnsAwaitingSeller(companyId);
+        out.returns = { value: waiting, badge: waiting > 0 ? String(waiting) : null };
+      })(),
+    );
+  }
   if (want.has("reports")) {
     jobs.push(
       (async () => {

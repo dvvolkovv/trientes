@@ -12,6 +12,7 @@ import { clearPointReview, suspendPoint } from "@/app/actions/point-supervision"
 import { approveDomainClaim, rejectDomainClaim } from "@/app/actions/domain-claims";
 import { approveMediaClaim, rejectMediaClaimCase } from "@/app/actions/media-claims";
 import { settleSupportTicket } from "@/app/actions/support-decision";
+import { decideReturnDispute } from "@/app/actions/return-disputes";
 import {
   approveProductClaim,
   rejectProductClaim,
@@ -143,6 +144,12 @@ export async function applyDecision(input: {
       return normalize(
         await settleSupportTicket({ ticketId: subjectId, resolved: approve, reason }),
       );
+    case "RETURN_DISPUTE":
+      // «Одобрено» значит «возврат подтверждён»: чек продавца отменяется той же дверью,
+      // что в кассе (правило BI). «Отклонено» — отказ продавца оставлен в силе. Слова
+      // кнопок свои (`admin.case.decision.dispute.*`): «одобрить» тут читалось бы как
+      // «одобрить продажу» (прецедент AQ).
+      return normalize(await decideReturnDispute(subjectId, approve, reason));
     case "PRODUCT_REPORT":
       // «Одобрено» значит «жалоба подтверждена»: паспорт уходит из каталога.
       // «Отклонено» — жалоба не подтвердилась, паспорт возвращается.

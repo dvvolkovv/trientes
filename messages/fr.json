@@ -41,7 +41,7 @@
       "signIn": "Se connecter",
       "newRequest": "Nouvelle demande",
       "history": "Historique",
-      "admin": "Admin",
+      "admin": "Administration",
       "support": "Assistance"
     },
     "a11y": {
@@ -670,7 +670,7 @@
     },
     "queues": {
       "title": "Files d'attente",
-      "subtitle": "{count} dossiers en attente d'une décision",
+      "subtitle": "Dossiers en attente de décision : {count}",
       "oldest": "le plus ancien — {days}j",
       "left": "échéance dans {d}j {h}h",
       "late": "en retard",
@@ -689,7 +689,8 @@
         "ads": "Bannières publicitaires",
         "domainClaims": "Revandications de domaine",
         "mediaClaims": "Droits des médias",
-        "support": "Support"
+        "support": "Support",
+        "disputes": "Retours et litiges"
       },
       "unread": "Non lus : {count}",
       "spam": {
@@ -857,7 +858,11 @@
         "materialMatchesClaim": "Le fichier revendiqué est bien celui en litige",
         "uploaderAnswered": "La personne qui l'a téléversé a répondu",
         "noAbuseSigns": "Aucun signe d'abus du formulaire",
-        "answeredOnPoint": "Répondu précisément à la question"
+        "answeredOnPoint": "Répondu précisément à la question",
+        "termsRead": "Lu les règles de vente de cet achat",
+        "windowChecked": "Vérifié la période de retour par rapport à ces règles",
+        "evidenceSeen": "Examiné les photos et les commentaires de l’acheteur",
+        "sellerAnswerRead": "Lu la réponse du vendeur"
       },
       "checklist": {
         "title": "Vérifications",
@@ -953,7 +958,7 @@
           "no_targets": "Cochez au moins une page dans la section ci-dessus.",
           "email_failed": "La lettre de bienvenue n’a pas pu être envoyée — rien n’a été remis.",
           "already_decided": "La demande a déjà été tranchée.",
-          "reason_required": "Écrivez une raison — la personne qui a téléversé le fichier la lira"
+          "reason_required": "Indiquez le motif — le demandeur le lira"
         },
         "pointReport": {
           "approve": "Confirmer les signalements — retirer le lieu de la carte",
@@ -987,7 +992,12 @@
         "support": {
           "approve": "Marquer comme résolue",
           "reject": "Fermer sans résoudre"
-        }
+        },
+        "dispute": {
+          "approve": "Confirmer le retour",
+          "reject": "Confirmer le refus du vendeur"
+        },
+        "reasonBoth": "Le motif est obligatoire quel que soit le résultat : les deux parties le liront"
       },
       "reports": {
         "title": "Signalements",
@@ -1146,6 +1156,33 @@
         "sent": "Envoyé",
         "hint": "La personne lit vos réponses dans le fil ci-dessus ; fermer la demande lui envoie aussi une notification dans la langue de son cabinet",
         "singleSignOff": "Une demande d’assistance nécessite une signature : la fermer ne publie rien"
+      },
+      "dispute": {
+        "title": "Litige de retour",
+        "receipt": "Reçu",
+        "reason": "Raison de l’acheteur",
+        "sellerAnswer": "Réponse du vendeur",
+        "silent": "silencieux — n’a pas répondu à temps",
+        "noPhotos": "Aucune photo jointe",
+        "hint": "Approuver confirme le retour et annule le reçu du vendeur ; rejeter laisse le refus en vigueur. Trientes ne déplace pas l’argent : le remboursement suit le même chemin que le paiement",
+        "consumerBody": "Protection des consommateurs en {country}",
+        "state": {
+          "waiting": "en attente du vendeur",
+          "overdue": "le vendeur n’a pas répondu à temps",
+          "accepted": "accepté par le vendeur",
+          "offered": "le vendeur a proposé une autre solution",
+          "rejected": "refusé par le vendeur",
+          "dispute": "litige ouvert",
+          "dispute_returned": "retour confirmé",
+          "dispute_kept": "refus confirmé"
+        },
+        "decisionValue": {
+          "ACCEPTED": "a accepté le retour",
+          "EXCHANGE": "a proposé un échange",
+          "REPAIR": "a proposé une réparation",
+          "PARTIAL": "a proposé un remboursement partiel",
+          "REJECTED": "a refusé"
+        }
       }
     },
     "bell": {
@@ -1224,7 +1261,8 @@
           "senior": "Examinateur principal",
           "kybOfficer": "Responsable KYB",
           "hint": "Un poste ne fait que préremplir la matrice — cochez ensuite les cases manuellement.",
-          "support": "Support"
+          "support": "Support",
+          "disputeOfficer": "Responsable des litiges"
         },
         "save": "Enregistrer les accès",
         "saved": "Accès enregistré.",
@@ -2278,7 +2316,8 @@
       "terms": "Conditions de vente",
       "accounting": "Comptabilité",
       "staff": "Personnel et contrats",
-      "timesheet": "Feuille de temps et décomptes"
+      "timesheet": "Feuille de temps et décomptes",
+      "returns": "Retours"
     },
     "tileUnit": {
       "points": "{count} sur la carte",
@@ -2311,7 +2350,8 @@
       "terms": "version {count}",
       "accounting": "documents en 30 jours",
       "staff": "contrats en vigueur",
-      "timesheet": "personnes ce mois-ci"
+      "timesheet": "personnes ce mois-ci",
+      "returns": "en attente d'une réponse"
     },
     "tileEmpty": "rien pour l’instant",
     "tileBadge": {
@@ -5182,6 +5222,48 @@
       "endedCompany": {
         "subject": "Contrat terminé : {position}",
         "text": "Le dernier jour de travail est passé ; l'accès au cabinet pour {position} est fermé."
+      }
+    },
+    "returns": {
+      "requested": {
+        "subject": "Un acheteur demande le retour du reçu n°{number}",
+        "text": "Une demande de retour a été reçue pour le reçu n°{number}. Répondez dans un délai de trois jours ouvrables — l’acheteur voit aussi le compte à rebours."
+      },
+      "disputed": {
+        "subject": "Un litige a été ouvert concernant le reçu n°{number}",
+        "text": "L'acheteur a ouvert un litige concernant le reçu n°{number}. À partir de maintenant, c'est Trientes qui décide, pas le vendeur."
+      },
+      "answer": {
+        "ACCEPTED": {
+          "subject": "Le vendeur a accepté votre retour",
+          "text": "Le reçu n°{number} est annulé. L'argent vous est renvoyé par le vendeur, en dehors de la plateforme."
+        },
+        "EXCHANGE": {
+          "subject": "Le vendeur propose un échange",
+          "text": "Le vendeur a répondu à votre demande concernant le reçu n°{number} et propose un échange."
+        },
+        "REPAIR": {
+          "subject": "Le vendeur propose une réparation",
+          "text": "Le vendeur a répondu à votre demande concernant le reçu n°{number} et propose une réparation."
+        },
+        "PARTIAL": {
+          "subject": "Le vendeur propose un remboursement partiel",
+          "text": "Le vendeur a répondu à votre demande concernant le reçu n°{number} et propose un remboursement partiel."
+        },
+        "REJECTED": {
+          "subject": "Le vendeur a refusé votre retour",
+          "text": "Le vendeur a refusé votre demande concernant le reçu n°{number}. Si vous n'êtes pas d'accord, vous pouvez ouvrir un litige."
+        }
+      },
+      "dispute": {
+        "returned": {
+          "subject": "Trientes a confirmé votre retour",
+          "text": "Le reçu n°{number} est annulé. L'argent vous est renvoyé par le vendeur, en dehors de la plateforme."
+        },
+        "kept": {
+          "subject": "Trientes a confirmé le refus du vendeur",
+          "text": "Nous avons examiné le litige concernant le reçu n°{number} et confirmé le refus du vendeur. Le motif figure sur la page du reçu."
+        }
       }
     }
   },
@@ -8247,6 +8329,8 @@
       "AD_DELETED": "Élément de bannière supprimé",
       "SALE_RECORDED": "Vente enregistrée",
       "SALE_CANCELLED": "Reçu annulé",
+      "RETURN_ANSWERED": "A répondu à une demande de retour",
+      "RETURN_ACCEPTED": "A accepté un retour — reçu annulé",
       "CLASS_CASH_TAKEN": "Espèces encaissées pour une réservation de cours",
       "REPORT_EXPORTED": "Rapport exporté",
       "API_KEY_CREATED": "Clé API émise",
@@ -8384,8 +8468,10 @@
       "ACCOUNTING_EXPORTED": "Journal des écritures exporté",
       "WORK_ENTRY_SET": "Temps de travail enregistré",
       "WORK_ENTRY_CLEARED": "Entrée de temps de travail supprimée",
-      "TIMESHEET_EXPORTED": "Feuille de temps exportée"
-    }
+      "TIMESHEET_EXPORTED": "Feuille de temps exportée",
+      "RETURN_DISPUTE_SETTLED": "Trientes a tranché le litige — reçu annulé"
+    },
+    "platformActor": "Décision Trientes"
   },
   "cabinetTasks": {
     "title": "Tâches",
@@ -13411,7 +13497,7 @@
       "taxPercent": "Taux d’imposition, %",
       "requisites": "Coordonnées pour les documents",
       "requisitesHint": "Adresse, téléphone, banque — tout ce qui doit figurer sur votre facture.",
-      "payoutCoin": "Coin",
+      "payoutCoin": "Monnaie",
       "payoutAddress": "Portefeuille de versement",
       "payoutHint": "Le portefeuille est votre propre déclaration : la plateforme ne surveille pas les paiements qui y sont effectués. Le format est vérifié, pas le propriétaire.",
       "save": "Enregistrer les modifications",
@@ -13442,7 +13528,7 @@
         "INVOICE": "Facture",
         "RECEIPT": "Reçu"
       },
-      "coin": "Coin",
+      "coin": "Monnaie",
       "coinAmount": "Montant en coin",
       "coinRate": "Taux par coin",
       "txHash": "Hash de transaction",
@@ -13473,7 +13559,7 @@
     },
     "orderDocs": {
       "heading": "Facture et reçu",
-      "tax": "incl. tax {percent}% — {amount}"
+      "tax": "incl. taxe {percent}% — {amount}"
     },
     "category": {
       "materials": "Matériaux",
@@ -13554,5 +13640,149 @@
       "not_found": "Nous n'avons pas pu le trouver.",
       "unauth": "Connectez-vous pour continuer."
     }
+  },
+  "returns": {
+    "title": "Retour de cet achat",
+    "open": "Retour ou signaler un problème",
+    "windowUntil": "Vous pouvez demander un retour jusqu’au {date}",
+    "commentPlaceholder": "Que s’est-il passé ? Vous pouvez dicter au lieu de taper",
+    "addPhoto": "Ajouter une photo",
+    "uploading": "Téléversement…",
+    "photoCount": "Photos ajoutées : {count}",
+    "moneyNote": "Le vendeur rembourse l’argent en dehors de la plateforme — espèces en espèces, paiements par carte de la même manière qu’ils ont été effectués. Trientes ne déplace pas d’argent",
+    "readTerms": "Lire les conditions de vente du vendeur pour cet achat",
+    "send": "Envoyer la demande",
+    "sending": "Envoi…",
+    "cancel": "Annuler",
+    "pickReason": "Choisissez une raison ci-dessus",
+    "yourReason": "Raison : {reason}",
+    "respondBy": "Le vendeur répond avant le {date}",
+    "sellerSaid": "Le vendeur a répondu :",
+    "platformSaid": "Trientes a décidé :",
+    "openDispute": "Ouvrir un litige",
+    "disputeWaiting": "Trientes examine ce litige. Vous recevrez la réponse ici",
+    "consumerBody": "Où s’adresser selon la loi de ce pays :",
+    "writeToStore": "Écrire au magasin",
+    "reason": {
+      "NOT_SUITABLE": "Cela ne me convient pas",
+      "DEFECT": "Il est défectueux",
+      "NOT_AS_DESCRIBED": "Ce n’est pas conforme à la description",
+      "SERVICE_NOT_PROVIDED": "Le service n’a pas été fourni",
+      "CLASS_CANCELLED": "Le cours a été annulé"
+    },
+    "state": {
+      "waiting": "Envoyé — en attente du vendeur",
+      "overdue": "Le vendeur n’a pas répondu à temps",
+      "accepted": "Le vendeur a accepté le retour",
+      "offered": "Le vendeur a proposé une autre solution",
+      "rejected": "Le vendeur a refusé",
+      "dispute": "Litige ouvert",
+      "dispute_returned": "Trientes a confirmé le retour",
+      "dispute_kept": "Trientes a confirmé le refus du vendeur"
+    },
+    "blocked": {
+      "not_buyer": "Ce reçu n’est pas lié à votre compte",
+      "sale_cancelled": "Ce reçu est déjà annulé",
+      "already_requested": "Vous avez déjà envoyé une demande pour cet achat",
+      "no_window": "Le vendeur n’a pas indiqué de période de retour pour cet achat",
+      "window_closed": "La période de retour pour cet achat est terminée",
+      "not_found": "Nous n’avons pas pu faire correspondre cet achat"
+    },
+    "error": {
+      "unauth": "Connectez-vous pour envoyer la demande",
+      "not_found": "Nous n’avons pas pu faire correspondre cet achat",
+      "not_buyer": "Ce reçu n’est pas lié à votre compte",
+      "sale_cancelled": "Ce reçu est déjà annulé",
+      "already_requested": "Vous avez déjà envoyé une demande pour cet achat",
+      "no_window": "Le vendeur n’a pas indiqué de période de retour pour cet achat",
+      "window_closed": "La période de retour pour cet achat est terminée",
+      "reason_invalid": "Choisissez une raison",
+      "comment_too_long": "Le commentaire est trop long",
+      "too_many_photos": "Trop de photos",
+      "nothing_to_dispute": "Il n’y a encore rien à contester : le vendeur a encore le temps de répondre",
+      "already_disputed": "Le litige est déjà ouvert",
+      "closed": "Cette demande est déjà tranchée",
+      "too_large": "La photo est trop volumineuse",
+      "bad_type": "Uniquement PNG, JPEG ou WebP",
+      "too_many": "Trop de fichiers à la fois",
+      "no_file": "Choisissez une photo",
+      "forbidden": "Ce reçu n’est pas lié à votre compte",
+      "failed": "Enregistrement impossible. Réessayez"
+    },
+    "uploadFailed": "Photo non ajoutée : {reason}",
+    "respondByOverdue": "Le vendeur avait jusqu'au {date} et n'a pas répondu"
+  },
+  "cabinetReturns": {
+    "title": "Retours",
+    "subtitle": "Demandes de retour de vos tickets par les acheteurs. Accepter un retour annule le ticket : la marchandise retourne en rayon et les écritures sont inversées",
+    "empty": "Aucune demande de retour pour l'instant",
+    "row": "Reçu n°{number}",
+    "respondBy": "Répondez avant le {date}",
+    "answerTitle": "Votre réponse",
+    "answerSend": "Envoyer la réponse",
+    "sending": "Envoi…",
+    "notePlaceholder": "Que proposez-vous ou pourquoi refusez-vous ? Vous pouvez dicter au lieu de taper",
+    "acceptNote": "Accepter annule le reçu et remet les marchandises dans le même lot. L’argent, vous le remboursez vous-même, en dehors de la plateforme",
+    "yourAnswer": "Votre réponse :",
+    "platformSaid": "Trientes a décidé :",
+    "moneyNote": "Trientes ne déplace pas l’argent : les remboursements suivent le même chemin que le paiement. Espèces en espèces, avec le ticket de caisse",
+    "field": {
+      "reason": "Raison",
+      "buyer": "Acheteur",
+      "requested": "Envoyée",
+      "respondBy": "Répondre avant le",
+      "respondByOverdue": "Réponse attendue"
+    },
+    "reason": {
+      "NOT_SUITABLE": "Ne convient pas",
+      "DEFECT": "Défectueux",
+      "NOT_AS_DESCRIBED": "Non conforme à la description",
+      "SERVICE_NOT_PROVIDED": "Service non fourni",
+      "CLASS_CANCELLED": "Cours annulé"
+    },
+    "state": {
+      "waiting": "En attente de votre réponse",
+      "overdue": "En retard — vous n’avez pas répondu à temps",
+      "accepted": "Retour accepté, reçu annulé",
+      "offered": "Vous avez proposé une autre solution",
+      "rejected": "Vous avez refusé",
+      "dispute": "L’acheteur a ouvert un litige — Trientes décide",
+      "dispute_returned": "Trientes a confirmé le retour",
+      "dispute_kept": "Trientes a confirmé votre refus"
+    },
+    "noAnswer": {
+      "accepted": "Vous avez accepté ce retour — le reçu est annulé.",
+      "offered": "Vous avez déjà répondu à cette demande.",
+      "rejected": "Vous avez déjà refusé cette demande.",
+      "dispute": "L’acheteur a ouvert un litige : à partir d’ici Trientes décide, pas le vendeur.",
+      "dispute_returned": "Trientes a confirmé le retour.",
+      "dispute_kept": "Trientes a confirmé votre refus",
+      "waiting": "Vous avez besoin du droit de caisse pour répondre.",
+      "overdue": "Vous avez besoin du droit de caisse pour répondre."
+    },
+    "decision": {
+      "ACCEPTED": "Accepter le retour",
+      "EXCHANGE": "Proposer un échange",
+      "REPAIR": "Proposer une réparation",
+      "PARTIAL": "Proposer un remboursement partiel",
+      "REJECTED": "Refuser"
+    },
+    "blocked": {
+      "pickDecision": "Choisissez une réponse ci-dessus.",
+      "noteRequired": "Écrivez quelques mots : l’acheteur les lira."
+    },
+    "error": {
+      "unauth": "Connectez-vous.",
+      "forbidden": "Vous avez besoin du droit de caisse pour répondre.",
+      "not_found": "Demande introuvable.",
+      "already_answered": "Cette demande a déjà reçu une réponse.",
+      "in_dispute": "L’acheteur a ouvert un litige : à partir d’ici Trientes décide.",
+      "decision_invalid": "Choisissez une réponse.",
+      "note_required": "Écrivez quelques mots : l’acheteur les lira.",
+      "already_cancelled": "Ce reçu est déjà annulé.",
+      "reason_required": "Écrivez quelques mots : l’acheteur les lira.",
+      "failed": "Enregistrement impossible. Réessayez."
+    },
+    "truncated": "Affichage des {count} dernières demandes."
   }
 }

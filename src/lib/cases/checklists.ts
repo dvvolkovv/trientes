@@ -131,6 +131,15 @@ export const CHECKLISTS: Record<CaseSubjectType, CheckDef[]> = {
   // то, против чего стоит правило AP. «Проблема» с примечанием остаётся законным
   // ответом («ответить не смогли, причина такая»), то есть пункт не учит врать.
   SUPPORT: [{ key: "answeredOnPoint", required: true }],
+  // Спор о возврате (слайс HN): посредник обязан прочесть правила той покупки, сверить
+  // срок и посмотреть доказательства. Пункт про ответ продавца не обязателен — продавец
+  // мог промолчать, и молчание решения не держит (приём GY).
+  RETURN_DISPUTE: [
+    { key: "termsRead", required: true },
+    { key: "windowChecked", required: true },
+    { key: "evidenceSeen", required: true },
+    { key: "sellerAnswerRead", required: false },
+  ],
 };
 
 export function checklistFor(subjectType: CaseSubjectType): CheckDef[] {

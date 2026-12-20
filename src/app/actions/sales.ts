@@ -8,11 +8,10 @@ import { editorCompany } from "@/lib/products/editor-company";
 import { pointScopeAllows } from "@/lib/company-team/permissions";
 import { logCompanyAction } from "@/lib/company-team/journal";
 import { NegativeBalance, applyDeltas } from "@/lib/warehouse/apply";
-import { emitCompanyEvent } from "@/lib/automation/emit";
 import { readTillProducts } from "@/lib/sales/read";
 import { writeSale } from "@/lib/sales/write";
+import { cancelSaleCore } from "@/lib/sales/cancel";
 import {
-  cancelAllowed,
   canClaimReceipt,
   saleRightsFor,
   stockDeltas,
@@ -20,7 +19,7 @@ import {
   type SaleLineInput,
 } from "@/lib/sales/rules";
 import { generateReceiptToken, hashReceiptToken, receiptExpiry, receiptUrl } from "@/lib/sales/token";
-import { grantCourseAccessForSaleTx, revokeCourseAccessForSaleTx } from "@/lib/courses/access";
+import { grantCourseAccessForSaleTx } from "@/lib/courses/access";
 import { notifyPassIssued } from "@/lib/passes/notify";
 import { activationExpiry } from "@/lib/passes/rules";
 import { rawMessage } from "@/lib/messages-raw";
@@ -218,101 +217,18 @@ export async function cancelSale(companyId: string, saleId: string, reason: stri
   const gate = await editorCompany(companyId, userId);
   if (!saleRightsFor(gate).sell) return fail("forbidden");
 
-  const sale = await prisma.sale.findFirst({
-    where: { id: saleId, companyId },
-    select: {
-      id: true,
-      number: true,
-      status: true,
-      warehouseId: true,
-      pointId: true,
-      movements: {
-        where: { status: "DONE", kind: "ISSUE" },
-        select: { id: true, productId: true, qty: true, lotId: true },
-      },
-    },
-  });
-  if (!sale) return fail("not_found");
-  if (!pointScopeAllows(gate!.pointScope, sale.pointId)) return fail("forbidden");
-
-  const note = (reason ?? "").trim();
-  const allowed = cancelAllowed({ status: sale.status, reason: note });
-  if (!allowed.ok) return fail(allowed.reason);
-
-  const applied = await prisma.$transaction(async (tx) => {
-    const claimed = await tx.sale.updateMany({
-      where: { id: sale.id, status: "COMPLETED" },
-      data: { status: "CANCELLED", cancelledAt: new Date(), cancelReason: note, cancelledById: userId },
-    });
-    if (claimed.count === 0) return false;
-    for (const m of sale.movements) {
-      if (!sale.warehouseId) continue;
-      await tx.stockMovement.create({
-        data: {
-          companyId,
-          productId: m.productId,
-          kind: "RECEIPT",
-          status: "DONE",
-          toWarehouseId: sale.warehouseId,
-          qty: m.qty,
-          // Возврат идёт **в ту же партию**, из которой ушёл: иначе отменённая продажа
-          // возвращала бы товар без партии, и остаток разошёлся бы с партиями.
-          lotId: m.lotId,
-          note,
-          reverseOfId: m.id,
-          saleId: sale.id,
-          createdById: userId,
-        },
-      });
-      await applyDeltas(
-        tx,
-        m.productId,
-        [{ warehouseId: sale.warehouseId, delta: Number(m.qty), lotId: m.lotId }],
-        "RECEIPT",
-      );
-    }
-    // Отмена чека отзывает доступы к видеокурсам этой продажи (слайс EC): продажа
-    // отменена — значит обещание снято. Выданное рукой не трогаем: оно не от этого чека.
-    await revokeCourseAccessForSaleTx(tx, sale.id, note);
-    return true;
-  });
-  if (!applied) return fail("already_cancelled");
-
-  await logCompanyAction({
+  // Само действие отмены — одно на проект (`cancelSaleCore`, слайс HN): его же зовут
+  // ответ продавца по заявке на возврат и решение спора платформой. Здесь остаётся то,
+  // что принадлежит кассе: право, участок по точкам и обновление её страницы.
+  const res = await cancelSaleCore({
+    saleId,
     companyId,
+    reason,
     actorUserId: userId,
-    action: "SALE_CANCELLED",
-    subject: `#${sale.number}`,
-    meta: { reason: note },
+    allowPoint: (pointId) => pointScopeAllows(gate!.pointScope, pointId),
   });
-  // Возврат товара порога не пересекает (остаток растёт), поэтому событий остатка тут
-  // нет — только сам факт отмены.
-  const total = await prisma.sale.findUnique({
-    where: { id: sale.id },
-    select: { total: true, currency: true },
-  });
-  await emitCompanyEvent({
-    companyId,
-    kind: "SALE_CANCELLED",
-    subject: `#${sale.number}`,
-    actorUserId: userId,
-    data: {
-      number: sale.number,
-      total: total ? Number(total.total) : undefined,
-      currency: total?.currency,
-      pointId: sale.pointId,
-      warehouseId: sale.warehouseId,
-      reason: note,
-    },
-  });
-  // Отменённая покупка гасит обещание рекомендателю (слайс GI): возврата денег в
-  // проекте нет, и отмена чека — единственный повод его погасить.
-  try {
-    const { cancelReferralPurchase } = await import("@/lib/referrals/attach");
-    await cancelReferralPurchase({ kind: "SALE", purchaseId: sale.id, reason: "purchase_cancelled" });
-  } catch (e) {
-    console.error("referral_cancel_on_sale_failed", sale.id, e);
-  }
+  if (!res.ok) return fail(res.reason);
+
   revalidatePath(`/[locale]/cabinet/companies/${companyId}/sales`, "page");
   return { ok: true as const };
 }

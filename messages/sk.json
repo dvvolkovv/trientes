@@ -670,7 +670,7 @@
     },
     "queues": {
       "title": "Fronty",
-      "subtitle": "{count} prípadov čaká na rozhodnutie",
+      "subtitle": "Prípady čakajúce na rozhodnutie: {count}",
       "oldest": "najstarší — {days}d",
       "left": "do termínu za {d}d {h}h",
       "late": "po termíne",
@@ -689,7 +689,8 @@
         "ads": "Banerové reklamy",
         "domainClaims": "Nároky na doménu",
         "mediaClaims": "Mediálne práva",
-        "support": "Podpora"
+        "support": "Podpora",
+        "disputes": "Vrátenia a spory"
       },
       "unread": "Neprečítané: {count}",
       "spam": {
@@ -857,7 +858,11 @@
         "materialMatchesClaim": "Nárokovaný súbor je tým, ktorý je predmetom sporu",
         "uploaderAnswered": "Osoba, ktorá ho nahrala, odpovedala",
         "noAbuseSigns": "Žiadne známky zneužívania formulára",
-        "answeredOnPoint": "Odpoveď priamo k otázke"
+        "answeredOnPoint": "Odpoveď priamo k otázke",
+        "termsRead": "Prečítať si pravidlá predaja pre tento nákup",
+        "windowChecked": "Skontrolovať lehotu na vrátenie podľa týchto pravidiel",
+        "evidenceSeen": "Prezrieť si fotografie a vyjadrenia kupujúceho",
+        "sellerAnswerRead": "Prečítať si odpoveď predajcu"
       },
       "checklist": {
         "title": "Kontroly",
@@ -953,7 +958,7 @@
           "no_targets": "Zaškrtnite aspoň jednu stránku v sekcii vyššie.",
           "email_failed": "Uvítací e‑mail sa nepodarilo odoslať — nič nebolo odovzdané.",
           "already_decided": "O nároku už bolo rozhodnuté.",
-          "reason_required": "Napíšte dôvod — osoba, ktorá nahrala súbor, si ho prečíta"
+          "reason_required": "Napíšte dôvod — žiadateľ si ho prečíta"
         },
         "pointReport": {
           "approve": "Potvrdiť nahlásenia — odstrániť miesto z mapy",
@@ -987,7 +992,12 @@
         "support": {
           "approve": "Označiť ako vyriešené",
           "reject": "Zatvoriť bez vyriešenia"
-        }
+        },
+        "dispute": {
+          "approve": "Potvrdiť vrátenie",
+          "reject": "Potvrdiť odmietnutie predajcu"
+        },
+        "reasonBoth": "Dôvod je povinný pri akomkoľvek výsledku: obe strany si ho prečítajú."
       },
       "reports": {
         "title": "Nahlásenia",
@@ -1146,6 +1156,33 @@
         "sent": "Odoslané",
         "hint": "Používateľ si číta vaše odpovede v konverzácii vyššie; uzavretie žiadosti mu tiež pošle jedno upozornenie v jazyku jeho profilu",
         "singleSignOff": "Žiadosť o podporu potrebuje jeden podpis: jej uzavretie nič nezverejní"
+      },
+      "dispute": {
+        "title": "Spor o vrátenie",
+        "receipt": "Potvrdenka",
+        "reason": "Dôvod kupujúceho",
+        "sellerAnswer": "Odpoveď predajcu",
+        "silent": "mlčí — neodpovedal včas",
+        "noPhotos": "Nie sú priložené žiadne fotografie",
+        "hint": "Schválením potvrdíte vrátenie a zrušíte príjem predajcu; zamietnutím ponecháte v platnosti odmietnutie. Trientes s peniazmi nemanipuluje: vrátenie ide rovnakou cestou ako platba",
+        "consumerBody": "Ochrana spotrebiteľa v {country}",
+        "state": {
+          "waiting": "čaká sa na predajcu",
+          "overdue": "predajca neodpovedal včas",
+          "accepted": "predajca prijal",
+          "offered": "predajca navrhol iné riešenie",
+          "rejected": "predajca odmietol",
+          "dispute": "otvorený spor",
+          "dispute_returned": "vrátenie potvrdené",
+          "dispute_kept": "odmietnutie ponechané v platnosti"
+        },
+        "decisionValue": {
+          "ACCEPTED": "prijal vrátenie",
+          "EXCHANGE": "ponúkol výmenu",
+          "REPAIR": "ponúkol opravu",
+          "PARTIAL": "ponúkol čiastočné vrátenie",
+          "REJECTED": "odmietol"
+        }
       }
     },
     "bell": {
@@ -1224,7 +1261,8 @@
           "senior": "Senior kontrolór",
           "kybOfficer": "KYB pracovník",
           "hint": "Pozícia len vyplní maticu — políčka potom zaškrtnite ručne.",
-          "support": "Podpora"
+          "support": "Podpora",
+          "disputeOfficer": "Riešiteľ sporov"
         },
         "save": "Uložiť prístup",
         "saved": "Prístup uložený.",
@@ -2278,7 +2316,8 @@
       "terms": "Obchodné podmienky",
       "accounting": "Účtovníctvo",
       "staff": "Zamestnanci a zmluvy",
-      "timesheet": "Dochádzka a mzdy"
+      "timesheet": "Dochádzka a mzdy",
+      "returns": "Vrátenia"
     },
     "tileUnit": {
       "points": "{count} na mape",
@@ -2311,7 +2350,8 @@
       "terms": "verzia {count}",
       "accounting": "dokumentov za 30 dní",
       "staff": "platných zmlúv",
-      "timesheet": "ľudí tento mesiac"
+      "timesheet": "ľudí tento mesiac",
+      "returns": "čaká sa na odpoveď"
     },
     "tileEmpty": "zatiaľ nič",
     "tileBadge": {
@@ -5182,6 +5222,48 @@
       "endedCompany": {
         "subject": "Zmluva ukončená: {position}",
         "text": "Posledný pracovný deň uplynul; prístup do profilu pre pozíciu {position} je uzavretý."
+      }
+    },
+    "returns": {
+      "requested": {
+        "subject": "Kupujúci žiada o vrátenie účtenky č. {number}",
+        "text": "Prišla žiadosť o vrátenie účtenky č. {number}. Odpovedzte do troch pracovných dní — kupujúci tiež vidí odpočítavanie."
+      },
+      "disputed": {
+        "subject": "Bol otvorený spor o účtenku č. {number}",
+        "text": "Kupujúci otvoril spor o účtenku č. {number}. O ďalšom postupe rozhoduje Trientes, nie predajca."
+      },
+      "answer": {
+        "ACCEPTED": {
+          "subject": "Predajca prijal vaše vrátenie",
+          "text": "Účtenka č. {number} je zrušená. Peniaze sa vracajú od predajcu, mimo platformy."
+        },
+        "EXCHANGE": {
+          "subject": "Predajca ponúka výmenu",
+          "text": "Predajca odpovedal na vašu žiadosť k účtenke č. {number} a ponúka výmenu."
+        },
+        "REPAIR": {
+          "subject": "Predajca ponúka opravu",
+          "text": "Predajca odpovedal na vašu žiadosť k účtenke č. {number} a ponúka opravu."
+        },
+        "PARTIAL": {
+          "subject": "Predajca ponúka čiastočné vrátenie peňazí",
+          "text": "Predajca odpovedal na vašu žiadosť k účtenke č. {number} a ponúka čiastočné vrátenie peňazí."
+        },
+        "REJECTED": {
+          "subject": "Predajca odmietol vaše vrátenie",
+          "text": "Predajca odmietol vašu žiadosť k účtenke č. {number}. Ak nesúhlasíte, môžete otvoriť spor."
+        }
+      },
+      "dispute": {
+        "returned": {
+          "subject": "Trientes potvrdil vaše vrátenie",
+          "text": "Účtenka č. {number} je zrušená. Peniaze sa vracajú od predajcu, mimo platformy."
+        },
+        "kept": {
+          "subject": "Trientes potvrdil odmietnutie predajcu",
+          "text": "Preskúmali sme spor o účtenku č. {number} a potvrdili odmietnutie predajcu. Dôvod nájdete na stránke účtenky."
+        }
       }
     }
   },
@@ -8247,6 +8329,8 @@
       "AD_DELETED": "Položka banneru odstránená",
       "SALE_RECORDED": "Predaj zaznamenaný",
       "SALE_CANCELLED": "Účtenka zrušená",
+      "RETURN_ANSWERED": "Odpovedal na žiadosť o vrátenie",
+      "RETURN_ACCEPTED": "Prijal vrátenie — blok zrušený",
       "CLASS_CASH_TAKEN": "Hotovosť prijatá pri rezervácii hodiny",
       "REPORT_EXPORTED": "Prehľad exportovaný",
       "API_KEY_CREATED": "API kľúč vydaný",
@@ -8384,8 +8468,10 @@
       "ACCOUNTING_EXPORTED": "Účtovný denník exportovaný",
       "WORK_ENTRY_SET": "Pracovný čas zaznamenaný",
       "WORK_ENTRY_CLEARED": "Záznam pracovného času odstránený",
-      "TIMESHEET_EXPORTED": "Výkaz pracovného času exportovaný"
-    }
+      "TIMESHEET_EXPORTED": "Výkaz pracovného času exportovaný",
+      "RETURN_DISPUTE_SETTLED": "Trientes vyriešil spor – pokladničný doklad zrušený"
+    },
+    "platformActor": "Rozhodnutie Trientes"
   },
   "cabinetTasks": {
     "title": "Úlohy",
@@ -13554,5 +13640,149 @@
       "not_found": "Nenašli sme to",
       "unauth": "Na pokračovanie sa prihláste"
     }
+  },
+  "returns": {
+    "title": "Vrátenie tohto nákupu",
+    "open": "Vrátiť alebo nahlásiť problém",
+    "windowUntil": "O vrátenie môžete požiadať do {date}",
+    "commentPlaceholder": "Čo sa stalo Zamiesto písania môžete diktovať.",
+    "addPhoto": "Pridať fotografiu",
+    "uploading": "Nahráva sa…",
+    "photoCount": "Priložené fotografie: {count}",
+    "moneyNote": "Predajca vracia peniaze mimo platformy — hotovosť v hotovosti, platby kartou rovnakým spôsobom, akým boli zaplatené. Trientes s peniazmi nemanipuluje.",
+    "readTerms": "Prečítajte si predajcove pravidlá predaja pre tento nákup",
+    "send": "Odoslať žiadosť",
+    "sending": "Odosiela sa…",
+    "cancel": "Zrušiť",
+    "pickReason": "Vyberte dôvod vyššie.",
+    "yourReason": "Dôvod: {reason}",
+    "respondBy": "Predajca odpovie do {date}",
+    "sellerSaid": "Predajca odpovedal:",
+    "platformSaid": "Trientes rozhodol:",
+    "openDispute": "Otvoriť spor",
+    "disputeWaiting": "Trientes sa na tento spor pozerá. Odpoveď dostanete tu.",
+    "consumerBody": "Kam sa podľa zákonov tejto krajiny obrátiť:",
+    "writeToStore": "Napísať do obchodu",
+    "reason": {
+      "NOT_SUITABLE": "Nesedí mi",
+      "DEFECT": "Je chybný",
+      "NOT_AS_DESCRIBED": "Nie je taký, ako bol opísaný",
+      "SERVICE_NOT_PROVIDED": "Služba nebola poskytnutá",
+      "CLASS_CANCELLED": "Lekcia bola zrušená"
+    },
+    "state": {
+      "waiting": "Odoslané — čaká sa na predajcu",
+      "overdue": "Predajca neodpovedal včas",
+      "accepted": "Predajca prijal vrátenie",
+      "offered": "Predajca ponúkol iné riešenie",
+      "rejected": "Predajca odmietol",
+      "dispute": "Spor otvorený",
+      "dispute_returned": "Trientes potvrdil vrátenie",
+      "dispute_kept": "Trientes potvrdil odmietnutie zo strany predajcu"
+    },
+    "blocked": {
+      "not_buyer": "Tento doklad nie je prepojený s vaším účtom",
+      "sale_cancelled": "Tento doklad je už zrušený",
+      "already_requested": "Pre tento nákup ste už poslali žiadosť",
+      "no_window": "Predajca neurčil lehotu na vrátenie pre tento nákup",
+      "window_closed": "Lehota na vrátenie pre tento nákup už uplynula",
+      "not_found": "Tento nákup sa nám nepodarilo nájsť"
+    },
+    "error": {
+      "unauth": "Na odoslanie žiadosti sa prihláste",
+      "not_found": "Tento nákup sa nám nepodarilo nájsť",
+      "not_buyer": "Tento doklad nie je prepojený s vaším účtom",
+      "sale_cancelled": "Tento doklad je už zrušený",
+      "already_requested": "Pre tento nákup ste už poslali žiadosť",
+      "no_window": "Predajca neurčil lehotu na vrátenie pre tento nákup",
+      "window_closed": "Lehota na vrátenie pre tento nákup už uplynula",
+      "reason_invalid": "Vyberte dôvod",
+      "comment_too_long": "Komentár je príliš dlhý",
+      "too_many_photos": "Príliš veľa fotografií",
+      "nothing_to_dispute": "Zatiaľ nie je čo napadnúť: predajca ešte má čas odpovedať",
+      "already_disputed": "Spor je už otvorený",
+      "closed": "O tejto žiadosti je už rozhodnuté",
+      "too_large": "Fotografia je príliš veľká",
+      "bad_type": "Len PNG, JPEG alebo WebP",
+      "too_many": "Naraz je príliš veľa súborov",
+      "no_file": "Vyberte fotografiu",
+      "forbidden": "Tento doklad nie je prepojený s vaším účtom",
+      "failed": "Nepodarilo sa uložiť. Skúste znova"
+    },
+    "uploadFailed": "Fotografia nebola pridaná: {reason}",
+    "respondByOverdue": "Predajca mal čas do {date}, ale neodpovedal"
+  },
+  "cabinetReturns": {
+    "title": "Vrátenia",
+    "subtitle": "Žiadosti kupujúcich o vaše pokladničné doklady. Prijatím vrátenia sa doklad stornuje: tovar sa vracia späť na policu a účtovné zápisy sa zrušia.",
+    "empty": "Zatiaľ žiadne žiadosti o vrátenie.",
+    "row": "Doklad č. {number}",
+    "respondBy": "Odpovedzte do {date}",
+    "answerTitle": "Vaša odpoveď",
+    "answerSend": "Odoslať odpoveď",
+    "sending": "Odosiela sa…",
+    "notePlaceholder": "Čo ponúkate alebo prečo odmietate? Namiesto písania môžete diktovať",
+    "acceptNote": "Prijatím sa doklad zruší a tovar sa vráti do toho istého lotu. Peniaze vrátite sami, mimo platformy",
+    "yourAnswer": "Vaša odpoveď:",
+    "platformSaid": "Trientes rozhodol:",
+    "moneyNote": "Trientes nepresúva peniaze: vrátenia idú rovnakým spôsobom ako platba. Hotovosť v hotovosti, s poznámkou pokladníka.",
+    "field": {
+      "reason": "Dôvod",
+      "buyer": "Kupujúci",
+      "requested": "Odoslané",
+      "respondBy": "Odpovedať do",
+      "respondByOverdue": "Odpoveď mala byť doručená"
+    },
+    "reason": {
+      "NOT_SUITABLE": "Nevyhovuje",
+      "DEFECT": "Chybné",
+      "NOT_AS_DESCRIBED": "Nezodpovedá popisu",
+      "SERVICE_NOT_PROVIDED": "Služba neposkytnutá",
+      "CLASS_CANCELLED": "Lekcia zrušená"
+    },
+    "state": {
+      "waiting": "Čaká sa na vašu odpoveď",
+      "overdue": "Po termíne — neodpovedali ste včas",
+      "accepted": "Vrátenie prijaté, účtenka zrušená",
+      "offered": "Ponúkli ste iné riešenie",
+      "rejected": "Odmietli ste",
+      "dispute": "Kupujúci otvoril spor — rozhoduje Trientes",
+      "dispute_returned": "Trientes potvrdil vrátenie",
+      "dispute_kept": "Trientes potvrdil vaše odmietnutie"
+    },
+    "noAnswer": {
+      "accepted": "Toto vrátenie ste prijali — účtenka je zrušená.",
+      "offered": "Na túto žiadosť ste už odpovedali.",
+      "rejected": "Túto žiadosť ste už odmietli.",
+      "dispute": "Kupujúci otvoril spor: odteraz rozhoduje Trientes, nie predávajúci.",
+      "dispute_returned": "Trientes potvrdil vrátenie.",
+      "dispute_kept": "Trientes potvrdil vaše odmietnutie.",
+      "waiting": "Na odpoveď potrebujete právo na pokladňu.",
+      "overdue": "Na odpoveď potrebujete právo na pokladňu."
+    },
+    "decision": {
+      "ACCEPTED": "Prijať vrátenie",
+      "EXCHANGE": "Ponúknuť výmenu",
+      "REPAIR": "Ponúknuť opravu",
+      "PARTIAL": "Ponúknuť čiastočné vrátenie",
+      "REJECTED": "Odmietnuť"
+    },
+    "blocked": {
+      "pickDecision": "Vyberte odpoveď vyššie.",
+      "noteRequired": "Napíšte pár slov: kupujúci si ich prečíta."
+    },
+    "error": {
+      "unauth": "Prihláste sa.",
+      "forbidden": "Na odpoveď potrebujete právo na pokladňu.",
+      "not_found": "Žiadosť nenájdená.",
+      "already_answered": "Na túto žiadosť už bolo odpovedané.",
+      "in_dispute": "Kupujúci otvoril spor: odteraz rozhoduje Trientes.",
+      "decision_invalid": "Vyberte odpoveď.",
+      "note_required": "Napíšte pár slov: kupujúci si ich prečíta.",
+      "already_cancelled": "Tento doklad je už zrušený",
+      "reason_required": "Napíšte pár slov: kupujúci si ich prečíta",
+      "failed": "Nepodarilo sa uložiť. Skúste znova"
+    },
+    "truncated": "Zobrazené sú najnovšie žiadosti: {count}"
   }
 }

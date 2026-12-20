@@ -670,7 +670,7 @@
     },
     "queues": {
       "title": "Redovi",
-      "subtitle": "{count} predmeta čeka odluku",
+      "subtitle": "Predmeti koji čekaju odluku: {count}",
       "oldest": "najstarije — {days}d",
       "left": "dospijeva za {d}d {h}h",
       "late": "istekao rok",
@@ -689,7 +689,8 @@
         "ads": "Baner oglasi",
         "domainClaims": "Zahtjevi za domenu",
         "mediaClaims": "Autorska prava",
-        "support": "Podrška"
+        "support": "Podrška",
+        "disputes": "Povrati i sporovi"
       },
       "unread": "Nepročitano: {count}",
       "spam": {
@@ -857,7 +858,11 @@
         "materialMatchesClaim": "Prijavljena datoteka je ona koja je predmet spora",
         "uploaderAnswered": "Osoba koja ju je prenijela odgovorila je",
         "noAbuseSigns": "Nema znakova zlouporabe obrasca",
-        "answeredOnPoint": "Odgovoreno na samu bit pitanja"
+        "answeredOnPoint": "Odgovoreno na samu bit pitanja",
+        "termsRead": "Pročitati pravila prodaje za ovu kupnju",
+        "windowChecked": "Provjeriti rok povrata prema tim pravilima",
+        "evidenceSeen": "Pregledati fotografije i izjave kupca",
+        "sellerAnswerRead": "Pročitati odgovor prodavatelja"
       },
       "checklist": {
         "title": "Provjere",
@@ -953,7 +958,7 @@
           "no_targets": "Označite barem jednu stranicu u odjeljku iznad.",
           "email_failed": "Pozdravno pismo nije bilo moguće poslati — ništa nije predano.",
           "already_decided": "Zahtjev je već riješen.",
-          "reason_required": "Napišite razlog — osoba koja je prenijela datoteku će ga pročitati"
+          "reason_required": "Navedite razlog — podnositelj zahtjeva će ga pročitati"
         },
         "pointReport": {
           "approve": "Potvrditi prijave — ukloniti lokaciju s karte",
@@ -987,7 +992,12 @@
         "support": {
           "approve": "Označiti kao riješeno",
           "reject": "Zatvoriti bez rješavanja"
-        }
+        },
+        "dispute": {
+          "approve": "Potvrditi povrat",
+          "reject": "Potvrditi prodavačevu odluku o odbijanju"
+        },
+        "reasonBoth": "Razlog je obavezan za bilo koji ishod: obje strane ga čitaju."
       },
       "reports": {
         "title": "Prijave",
@@ -1146,6 +1156,33 @@
         "sent": "Poslano",
         "hint": "Osoba čita vaše odgovore u niti iznad; zatvaranje zahtjeva također joj šalje jednu obavijest na jeziku njezina profila",
         "singleSignOff": "Zahtjev za podršku zahtijeva jedan potpis: njegovo zatvaranje ništa ne objavljuje"
+      },
+      "dispute": {
+        "title": "Spor oko povrata",
+        "receipt": "Račun",
+        "reason": "Kupčev razlog",
+        "sellerAnswer": "Prodavačev odgovor",
+        "silent": "šuti — nije odgovorio na vrijeme",
+        "noPhotos": "Nema priloženih fotografija",
+        "hint": "Odobrenjem potvrđujete povrat i poništavate prodavačev račun; odbijanjem ostavljate odbijanje na snazi. Trientes ne premješta novac: povrat ide istim putem kao i plaćanje",
+        "consumerBody": "Zaštita potrošača u {country}",
+        "state": {
+          "waiting": "čeka se prodavatelj",
+          "overdue": "prodavatelj nije odgovorio na vrijeme",
+          "accepted": "prihvaćeno od strane prodavatelja",
+          "offered": "prodavatelj je ponudio drugi način",
+          "rejected": "odbijeno od strane prodavatelja",
+          "dispute": "otvoren spor",
+          "dispute_returned": "povrat potvrđen",
+          "dispute_kept": "odbijanje potvrđeno"
+        },
+        "decisionValue": {
+          "ACCEPTED": "prihvaćen povrat",
+          "EXCHANGE": "ponuđena zamjena",
+          "REPAIR": "ponuđen popravak",
+          "PARTIAL": "ponuđen djelomični povrat novca",
+          "REJECTED": "odbijeno"
+        }
       }
     },
     "bell": {
@@ -1224,7 +1261,8 @@
           "senior": "Senior pregledavatelj",
           "kybOfficer": "KYB službenik",
           "hint": "Pozicija samo popunjava matricu — kućice zatim označite ručno",
-          "support": "Podrška"
+          "support": "Podrška",
+          "disputeOfficer": "Službenik za sporove"
         },
         "save": "Spremiti pristup",
         "saved": "Pristup spremljen.",
@@ -2278,7 +2316,8 @@
       "terms": "Uvjeti prodaje",
       "accounting": "Računovodstvo",
       "staff": "Osoblje i ugovori",
-      "timesheet": "Evidencija radnog vremena i obračuni"
+      "timesheet": "Evidencija radnog vremena i obračuni",
+      "returns": "Povrati"
     },
     "tileUnit": {
       "points": "{count} na karti",
@@ -2311,7 +2350,8 @@
       "terms": "verzija {count}",
       "accounting": "dokumentacija za 30 dana",
       "staff": "ugovori na snazi",
-      "timesheet": "osoba ovaj mjesec"
+      "timesheet": "osoba ovaj mjesec",
+      "returns": "čeka se odgovor"
     },
     "tileEmpty": "još ništa",
     "tileBadge": {
@@ -5182,6 +5222,48 @@
       "endedCompany": {
         "subject": "Ugovor završen: {position}",
         "text": "Zadnji radni dan je prošao; pristup profilu za {position} je zatvoren."
+      }
+    },
+    "returns": {
+      "requested": {
+        "subject": "Kupac traži povrat za račun br. {number}",
+        "text": "Stigao je zahtjev za povrat za račun br. {number}. Odgovoriti u roku od tri radna dana — kupac također vidi odbrojavanje."
+      },
+      "disputed": {
+        "subject": "Otvoren je spor za račun br. {number}",
+        "text": "Kupac je otvorio spor za račun br. {number}. Odavde odluku donosi Trientes, a ne prodavatelj."
+      },
+      "answer": {
+        "ACCEPTED": {
+          "subject": "Prodavatelj je prihvatio vaš povrat",
+          "text": "Račun br. {number} je otkazan. Novac se vraća od prodavatelja, izvan platforme."
+        },
+        "EXCHANGE": {
+          "subject": "Prodavatelj nudi zamjenu",
+          "text": "Prodavatelj je odgovorio na vaš zahtjev za račun br. {number} i nudi zamjenu."
+        },
+        "REPAIR": {
+          "subject": "Prodavatelj nudi popravak",
+          "text": "Prodavatelj je odgovorio na vaš zahtjev za račun br. {number} i nudi popravak."
+        },
+        "PARTIAL": {
+          "subject": "Prodavatelj nudi djelomičan povrat novca",
+          "text": "Prodavatelj je odgovorio na vaš zahtjev za račun br. {number} i nudi djelomičan povrat novca."
+        },
+        "REJECTED": {
+          "subject": "Prodavatelj je odbio vaš povrat",
+          "text": "Prodavatelj je odbio vaš zahtjev za račun br. {number}. Ako se ne slažete, možete otvoriti spor."
+        }
+      },
+      "dispute": {
+        "returned": {
+          "subject": "Trientes je potvrdio vaš povrat",
+          "text": "Račun br. {number} je otkazan. Novac se vraća od prodavatelja, izvan platforme."
+        },
+        "kept": {
+          "subject": "Trientes je potvrdio prodavateljev odbijenicu",
+          "text": "Pregledali smo spor za račun br. {number} i ostavili prodavateljev odbijenicu na snazi. Razlog je na stranici računa."
+        }
       }
     }
   },
@@ -8247,6 +8329,8 @@
       "AD_DELETED": "Stavka banera izbrisana",
       "SALE_RECORDED": "Prodaja zabilježena",
       "SALE_CANCELLED": "Račun poništen",
+      "RETURN_ANSWERED": "Odgovoreno na zahtjev za povrat",
+      "RETURN_ACCEPTED": "Prihvaćen povrat — račun storniran",
       "CLASS_CASH_TAKEN": "Gotovina uzeta za rezervaciju sata",
       "REPORT_EXPORTED": "Izvješće izvezeno",
       "API_KEY_CREATED": "API ključ izdan",
@@ -8384,8 +8468,10 @@
       "ACCOUNTING_EXPORTED": "Dnevnik knjiženja izvezen",
       "WORK_ENTRY_SET": "Radno vrijeme je evidentirano",
       "WORK_ENTRY_CLEARED": "Evidencija radnog vremena je uklonjena",
-      "TIMESHEET_EXPORTED": "Kontrolna kartica je izvezena"
-    }
+      "TIMESHEET_EXPORTED": "Kontrolna kartica je izvezena",
+      "RETURN_DISPUTE_SETTLED": "Trientes je riješio spor — račun je otkazan"
+    },
+    "platformActor": "Odluka Trientesa"
   },
   "cabinetTasks": {
     "title": "Zadaci",
@@ -13554,5 +13640,149 @@
       "not_found": "To nismo mogli pronaći",
       "unauth": "Prijavite se za nastavak"
     }
+  },
+  "returns": {
+    "title": "Povrat ove kupnje",
+    "open": "Vratiti ili prijaviti problem",
+    "windowUntil": "Povrat možete zatražiti do {date}",
+    "commentPlaceholder": "Što se dogodilo U diktirati umjesto tipkanja",
+    "addPhoto": "Dodati fotografiju",
+    "uploading": "Učitavanje…",
+    "photoCount": "Priložene fotografije: {count}",
+    "moneyNote": "Prodavatelj vraća novac izvan platforme — gotovinom u blagajni, plaćanja karticom na isti način na koji su izvršena Trientes ne prebacuje novac",
+    "readTerms": "Pročitati prodavateljeva pravila prodaje za ovu kupnju",
+    "send": "Poslati zahtjev",
+    "sending": "Slanje…",
+    "cancel": "Otkazati",
+    "pickReason": "Odabrati razlog iznad",
+    "yourReason": "Razlog: {reason}",
+    "respondBy": "Prodavatelj odgovara do {date}",
+    "sellerSaid": "Prodavatelj je odgovorio:",
+    "platformSaid": "Trientes je odlučio:",
+    "openDispute": "Otvoriti spor",
+    "disputeWaiting": "Trientes razmatra ovu pritužbu. Ovdje ćete dobiti odgovor",
+    "consumerBody": "Gdje se obratiti prema zakonima ove države:",
+    "writeToStore": "Napisati trgovini",
+    "reason": {
+      "NOT_SUITABLE": "Ne odgovara mi",
+      "DEFECT": "Neispravno je",
+      "NOT_AS_DESCRIBED": "Ne odgovara opisu",
+      "SERVICE_NOT_PROVIDED": "Usluga nije pružena",
+      "CLASS_CANCELLED": "Tečaj je otkazan"
+    },
+    "state": {
+      "waiting": "Poslano — čeka se prodavač",
+      "overdue": "Prodavač nije odgovorio na vrijeme",
+      "accepted": "Prodavač je prihvatio povrat",
+      "offered": "Prodavač je predložio drugo rješenje",
+      "rejected": "Prodavač je odbio",
+      "dispute": "Pritužba je otvorena",
+      "dispute_returned": "Trientes je potvrdio povrat",
+      "dispute_kept": "Trientes je potvrdio prodavateljev odbijenak"
+    },
+    "blocked": {
+      "not_buyer": "Ova potvrda nije povezana s vašim računom",
+      "sale_cancelled": "Ova potvrda je već otkazana",
+      "already_requested": "Za ovu kupnju već ste poslali zahtjev",
+      "no_window": "Prodavač nije naveo rok za povrat za ovu kupnju",
+      "window_closed": "Rok za povrat za ovu kupnju je istekao",
+      "not_found": "Ne možemo povezati ovu kupnju"
+    },
+    "error": {
+      "unauth": "Prijavite se kako biste poslali zahtjev",
+      "not_found": "Ne možemo povezati ovu kupnju",
+      "not_buyer": "Ova potvrda nije povezana s vašim računom",
+      "sale_cancelled": "Ova potvrda je već otkazana",
+      "already_requested": "Za ovu kupnju već ste poslali zahtjev",
+      "no_window": "Prodavač nije naveo rok za povrat za ovu kupnju",
+      "window_closed": "Rok za povrat za ovu kupnju je istekao",
+      "reason_invalid": "Odaberite razlog",
+      "comment_too_long": "Komentar je predug",
+      "too_many_photos": "Previše fotografija",
+      "nothing_to_dispute": "Još nema osnove za pritužbu: prodavač još uvijek ima vremena za odgovor",
+      "already_disputed": "Pritužba je već otvorena",
+      "closed": "Ovaj je zahtjev već riješen",
+      "too_large": "Fotografija je prevelika",
+      "bad_type": "Samo PNG, JPEG ili WebP",
+      "too_many": "Previše datoteka odjednom",
+      "no_file": "Odaberite fotografiju",
+      "forbidden": "Ova potvrda nije povezana s vašim računom",
+      "failed": "Nije bilo moguće spremiti. Pokušajte ponovno"
+    },
+    "uploadFailed": "Fotografija nije dodana: {reason}",
+    "respondByOverdue": "Prodavatelj je imao vremena do {date}, ali nije odgovorio"
+  },
+  "cabinetReturns": {
+    "title": "Povrati",
+    "subtitle": "Zahtjevi kupaca za vaše račune. Prihvaćanje povrata poništava račun: roba se vraća na policu i knjiženja se storniraju",
+    "empty": "Još nema zahtjeva za povrat",
+    "row": "Račun br. {number}",
+    "respondBy": "Odgovoriti do {date}",
+    "answerTitle": "Vaš odgovor",
+    "answerSend": "Poslati odgovor",
+    "sending": "Slanje…",
+    "notePlaceholder": "Što nudite ili zašto odbijate Povrat? Umjesto tipkanja možete diktirati",
+    "acceptNote": "Prihvaćanjem se račun otkazuje i roba vraća u istu partiju. Novac vraćate sami, izvan platforme",
+    "yourAnswer": "Vaš odgovor:",
+    "platformSaid": "Trientes je odlučio:",
+    "moneyNote": "Trientes ne premješta novac: povrati idu istim putem kojim je izvršeno plaćanje. Gotovina u gotovini, uz napomenu blagajnika",
+    "field": {
+      "reason": "Razlog",
+      "buyer": "Kupac",
+      "requested": "Poslano",
+      "respondBy": "Odgovoriti do",
+      "respondByOverdue": "Rok za odgovor"
+    },
+    "reason": {
+      "NOT_SUITABLE": "Ne odgovara",
+      "DEFECT": "Neispravno",
+      "NOT_AS_DESCRIBED": "Ne odgovara opisu",
+      "SERVICE_NOT_PROVIDED": "Usluga nije pružena",
+      "CLASS_CANCELLED": "Sat je otkazan"
+    },
+    "state": {
+      "waiting": "Čeka se vaš odgovor",
+      "overdue": "Istekao rok — niste odgovorili na vrijeme",
+      "accepted": "Povrat prihvaćen, račun je otkazan",
+      "offered": "Ponuđeno vam je drugo rješenje",
+      "rejected": "Odbili ste",
+      "dispute": "Kupac je otvorio spor — Trientes odlučuje",
+      "dispute_returned": "Trientes je potvrdio povrat",
+      "dispute_kept": "Trientes je potvrdio vaš odbijenak"
+    },
+    "noAnswer": {
+      "accepted": "Prihvatili ste ovaj povrat — račun je otkazan",
+      "offered": "Već ste odgovorili na ovaj zahtjev",
+      "rejected": "Već ste odbili ovaj zahtjev",
+      "dispute": "Kupac je otvorio spor: odavde odlučuje Trientes, a ne prodavatelj",
+      "dispute_returned": "Trientes je potvrdio povrat",
+      "dispute_kept": "Trientes je potvrdio vaš odbijenak",
+      "waiting": "Za odgovor vam je potrebno pravo na blagajnu",
+      "overdue": "Za odgovor vam je potrebno pravo na blagajnu"
+    },
+    "decision": {
+      "ACCEPTED": "Prihvatiti povrat",
+      "EXCHANGE": "Ponuditi zamjenu",
+      "REPAIR": "Ponuditi popravak",
+      "PARTIAL": "Ponuditi djelomični povrat",
+      "REJECTED": "Odbiti"
+    },
+    "blocked": {
+      "pickDecision": "Odaberite odgovor iznad",
+      "noteRequired": "Napišite nekoliko riječi: kupac ih čita"
+    },
+    "error": {
+      "unauth": "Prijavite se",
+      "forbidden": "Potrebno je pravo blagajne da biste mogli odgovoriti",
+      "not_found": "Zahtjev nije pronađen",
+      "already_answered": "Ovaj zahtjev je već odgovoreni",
+      "in_dispute": "Kupac je otvorio spor: odavde Trientes odlučuje",
+      "decision_invalid": "Odaberite odgovor",
+      "note_required": "Napišite nekoliko riječi: kupac ih čita",
+      "already_cancelled": "Ova je potvrda već stornirana",
+      "reason_required": "Napišite nekoliko riječi: kupac ih čita",
+      "failed": "Spremanje nije uspjelo. Pokušajte ponovno"
+    },
+    "truncated": "Prikazani su najnoviji zahtjevi: {count}."
   }
 }

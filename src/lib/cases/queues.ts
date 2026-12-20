@@ -14,7 +14,8 @@ export type QueueKey =
   | "ads"
   | "domainClaims"
   | "mediaClaims"
-  | "support";
+  | "support"
+  | "disputes";
 
 export type QueueDef = {
   key: QueueKey;
@@ -52,6 +53,10 @@ export const QUEUES: QueueDef[] = [
   // отвечают человеку, и работу можно поручить тому, кому незачем видеть
   // KYB-документы и реквизиты (мотив AS).
   { key: "support", subjectTypes: ["SUPPORT"], icon: "🛟" },
+  // Споры о возврате — своя очередь (слайс HN), а не строка внутри `support`: тут решают
+  // судьбу чужой продажи и смотрят чек, версию правил и доказательства, а не отвечают
+  // человеку (мотив AS). Знак — та же стрелка возврата, что на плитке кабинета.
+  { key: "disputes", subjectTypes: ["RETURN_DISPUTE"], icon: "↩️" },
 ];
 
 export function queueOfSubject(subjectType: CaseSubjectType): QueueDef | null {

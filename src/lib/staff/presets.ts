@@ -5,7 +5,7 @@
 import type { StaffLevel } from "@/lib/authz/policy";
 import { QUEUES, type QueueKey } from "@/lib/cases/queues";
 
-export type PresetKey = "readOnly" | "reviewer" | "senior" | "kybOfficer" | "support";
+export type PresetKey = "readOnly" | "reviewer" | "senior" | "kybOfficer" | "support" | "disputeOfficer";
 
 export const STAFF_PRESETS: { key: PresetKey }[] = [
   { key: "readOnly" },
@@ -13,6 +13,7 @@ export const STAFF_PRESETS: { key: PresetKey }[] = [
   { key: "senior" },
   { key: "kybOfficer" },
   { key: "support" },
+  { key: "disputeOfficer" },
 ];
 
 export function presetGrants(key: PresetKey): Record<QueueKey, StaffLevel> {
@@ -39,5 +40,10 @@ export function presetGrants(key: PresetKey): Record<QueueKey, StaffLevel> {
     // подпись обращению не нужна (`SINGLE_SIGN_OFF`).
     case "support":
       return { ...all("VIEW"), support: "APPROVE" };
+    // Арбитр споров (слайс HN, ТЗ называет эту роль прямо): своя очередь целиком,
+    // остальное — только смотреть. Решение отменяет чужую продажу, и вторая подпись
+    // ему нужна, поэтому `APPROVE` даётся, а `SINGLE_SIGN_OFF` — нет.
+    case "disputeOfficer":
+      return { ...all("VIEW"), disputes: "APPROVE" };
   }
 }

@@ -112,6 +112,11 @@ export const COMPANY_TILES: CompanyTileDef[] = [
 
   // Касса (слайс CK). Группа «хозяйство»: продажа — операционная работа, а не витрина.
   { key: "sales", group: "household", module: "till", icon: "receipt", section: "sales", path: "sales" },
+  // Возвраты (слайс HN, ТЗ «Правила продажи, возвраты и споры»). Своего раздела прав не
+  // заводим — работает `sales`: принять возврат значит **отменить чек**, то есть это
+  // касса, а не переписка с покупателем (`customers` был бы правом вслепую). Плитка
+  // отдельная от кассы: одну открывают, чтобы продать, другую — чтобы ответить на заявку.
+  { key: "returns", group: "household", module: "till", icon: "swap", section: "sales", path: "returns" },
   // Отчётность (слайс CL). Та же группа «хозяйство», рядом с кассой: сводка считается
   // по её чекам, и смотрят их один за другим.
   { key: "reports", group: "household", module: "accounting", icon: "chart", section: "reports", path: "reports" },

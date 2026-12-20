@@ -43,6 +43,8 @@ export const ADMIN_SECTIONS = [
   { key: "domainClaims", labelKey: "queues.names.domainClaims" },
   { key: "mediaClaims", labelKey: "queues.names.mediaClaims" },
   { key: "support", labelKey: "queues.names.support" },
+  // Возвраты и споры (слайс HN): своя очередь, свой цвет контура.
+  { key: "disputes", labelKey: "queues.names.disputes" },
 ] as const satisfies readonly { key: string; labelKey: string }[];
 
 /** Ключи реестра для проверки на запись и чтение. */

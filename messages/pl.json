@@ -670,7 +670,7 @@
     },
     "queues": {
       "title": "Kolejki",
-      "subtitle": "{count} spraw czeka na decyzję",
+      "subtitle": "Sprawy oczekujące na decyzję: {count}",
       "oldest": "najstarsza — {days}d",
       "left": "termin za {d}d {h}h",
       "late": "po terminie",
@@ -689,7 +689,8 @@
         "ads": "Banery reklamowe",
         "domainClaims": "Roszczenia do domen",
         "mediaClaims": "Prawa do mediów",
-        "support": "Wsparcie"
+        "support": "Wsparcie",
+        "disputes": "Zwroty i spory"
       },
       "unread": "Nieprzeczytane: {count}",
       "spam": {
@@ -857,7 +858,11 @@
         "materialMatchesClaim": "Zgłaszany plik jest tym, którego dotyczy spór",
         "uploaderAnswered": "Osoba, która to dodała, odpowiedziała",
         "noAbuseSigns": "Brak oznak nadużycia formularza",
-        "answeredOnPoint": "Odpowiedź dotyczy sedna pytania"
+        "answeredOnPoint": "Odpowiedź dotyczy sedna pytania",
+        "termsRead": "Przeczytał zasady sprzedaży dla tego zakupu",
+        "windowChecked": "Sprawdził okres zwrotu względem tych zasad",
+        "evidenceSeen": "Obejrzał zdjęcia i opis kupującego",
+        "sellerAnswerRead": "Przeczytał odpowiedź sprzedawcy"
       },
       "checklist": {
         "title": "Kontrole",
@@ -953,7 +958,7 @@
           "no_targets": "Zaznacz przynajmniej jedną stronę w sekcji powyżej.",
           "email_failed": "Nie udało się wysłać listu powitalnego — nic nie zostało przekazane.",
           "already_decided": "Roszczenie zostało już rozstrzygnięte.",
-          "reason_required": "Napisz powód — osoba, która wgrała plik, to przeczyta"
+          "reason_required": "Napisz powód — wnioskodawca go przeczyta"
         },
         "pointReport": {
           "approve": "Potwierdź zgłoszenia — zdejmij miejsce z mapy",
@@ -987,7 +992,12 @@
         "support": {
           "approve": "Oznacz jako rozwiązane",
           "reject": "Zamknij bez rozwiązania"
-        }
+        },
+        "dispute": {
+          "approve": "Potwierdź zwrot",
+          "reject": "Podtrzymaj odmowę sprzedawcy"
+        },
+        "reasonBoth": "Powód jest wymagany przy każdym wyniku: obie strony go czytają"
       },
       "reports": {
         "title": "Zgłoszenia",
@@ -1146,6 +1156,33 @@
         "sent": "Wysłano",
         "hint": "Osoba czyta Twoje odpowiedzi w rozmowie powyżej; zamknięcie zgłoszenia wysyła jej też jedno powiadomienie w języku panelu.",
         "singleSignOff": "Zgłoszenie do supportu wymaga jednego podpisu: jego zamknięcie nic nie publikuje."
+      },
+      "dispute": {
+        "title": "Spór o zwrot",
+        "receipt": "Paragon",
+        "reason": "Powód kupującego",
+        "sellerAnswer": "Odpowiedź sprzedawcy",
+        "silent": "milczy — nie odpowiedział na czas",
+        "noPhotos": "Nie dołączono zdjęć.",
+        "hint": "Zatwierdzenie potwierdza zwrot i anuluje paragon sprzedawcy; odrzucenie pozostawia odmowę w mocy. Trientes nie pośredniczy w przepływie pieniędzy: zwrot idzie tą samą drogą, co płatność.",
+        "consumerBody": "Ochrona konsumentów w {country}",
+        "state": {
+          "waiting": "oczekiwanie na sprzedawcę",
+          "overdue": "sprzedawca nie odpowiedział na czas",
+          "accepted": "przyjęte przez sprzedawcę",
+          "offered": "sprzedawca zaproponował inne rozwiązanie",
+          "rejected": "odmowa sprzedawcy",
+          "dispute": "otwarty spór",
+          "dispute_returned": "zwrot potwierdzony",
+          "dispute_kept": "odmowa podtrzymana"
+        },
+        "decisionValue": {
+          "ACCEPTED": "zaakceptował zwrot",
+          "EXCHANGE": "zaproponował wymianę",
+          "REPAIR": "zaproponował naprawę",
+          "PARTIAL": "zaproponował częściowy zwrot",
+          "REJECTED": "odmówił"
+        }
       }
     },
     "bell": {
@@ -1224,7 +1261,8 @@
           "senior": "Starszy recenzent",
           "kybOfficer": "Pracownik KYB",
           "hint": "Stanowisko tylko wypełnia macierz — odhacz potem pola ręcznie.",
-          "support": "Wsparcie"
+          "support": "Wsparcie",
+          "disputeOfficer": "Specjalista ds. sporów"
         },
         "save": "Zapisz dostęp",
         "saved": "Dostęp zapisany.",
@@ -1396,7 +1434,7 @@
       "openPassport": "Otwórz paszport"
     },
     "appearance": {
-      "kicker": "Admin",
+      "kicker": "Administrator",
       "title": "Kolory sekcji",
       "subtitle": "Nadaj każdej sekcji kolor obramowania, który rozpoznasz. Wybór dotyczy tylko Ciebie — inni pracownicy mają własne",
       "reset": "Resetuj wszystkie kolory"
@@ -2278,7 +2316,8 @@
       "terms": "Zasady sprzedaży",
       "accounting": "Księgowość",
       "staff": "Zespół i umowy",
-      "timesheet": "Grafik i naliczenia"
+      "timesheet": "Grafik i naliczenia",
+      "returns": "Zwroty"
     },
     "tileUnit": {
       "points": "{count} na mapie",
@@ -2311,7 +2350,8 @@
       "terms": "wersja {count}",
       "accounting": "dokumentów w 30 dni",
       "staff": "umowy w mocy",
-      "timesheet": "osób w tym miesiącu"
+      "timesheet": "osób w tym miesiącu",
+      "returns": "oczekiwanie na odpowiedź"
     },
     "tileEmpty": "jeszcze nic nie ma",
     "tileBadge": {
@@ -5182,6 +5222,48 @@
       "endedCompany": {
         "subject": "Umowa zakończona: {position}",
         "text": "Minął ostatni dzień pracy; dostęp do panelu dla stanowiska {position} został zamknięty."
+      }
+    },
+    "returns": {
+      "requested": {
+        "subject": "Kupujący prosi o zwrot paragonu nr {number}",
+        "text": "Wpłynęło zgłoszenie zwrotu dla paragonu nr {number}. Odpowiedz w ciągu trzech dni roboczych — kupujący też widzi ten licznik."
+      },
+      "disputed": {
+        "subject": "Otwarto spór o paragon nr {number}",
+        "text": "Kupujący otworzył spór o paragon nr {number}. Od tego momentu decyzję podejmuje Trientes, a nie sprzedawca."
+      },
+      "answer": {
+        "ACCEPTED": {
+          "subject": "Sprzedawca zaakceptował Twój zwrot",
+          "text": "Paragon nr {number} jest anulowany. Pieniądze wracają od sprzedawcy, poza platformą."
+        },
+        "EXCHANGE": {
+          "subject": "Sprzedawca proponuje wymianę",
+          "text": "Sprzedawca odpowiedział na Twoje zgłoszenie dotyczące paragonu nr {number} i proponuje wymianę."
+        },
+        "REPAIR": {
+          "subject": "Sprzedawca proponuje naprawę",
+          "text": "Sprzedawca odpowiedział na Twoje zgłoszenie dotyczące paragonu nr {number} i proponuje naprawę."
+        },
+        "PARTIAL": {
+          "subject": "Sprzedawca proponuje częściowy zwrot",
+          "text": "Sprzedawca odpowiedział na Twoje zgłoszenie dotyczące paragonu nr {number} i proponuje częściowy zwrot."
+        },
+        "REJECTED": {
+          "subject": "Sprzedawca odrzucił Twój zwrot",
+          "text": "Sprzedawca odrzucił Twoje zgłoszenie dotyczące paragonu nr {number}. Jeśli się nie zgadzasz, możesz otworzyć spór."
+        }
+      },
+      "dispute": {
+        "returned": {
+          "subject": "Trientes potwierdziło Twój zwrot",
+          "text": "Paragon nr {number} jest anulowany. Pieniądze wracają od sprzedawcy, poza platformą."
+        },
+        "kept": {
+          "subject": "Trientes podtrzymało odmowę sprzedawcy",
+          "text": "Przeanalizowaliśmy spór o paragon nr {number} i podtrzymaliśmy odmowę sprzedawcy. Powód znajdziesz na stronie paragonu."
+        }
       }
     }
   },
@@ -8247,6 +8329,8 @@
       "AD_DELETED": "Usunięto element bannera",
       "SALE_RECORDED": "Zarejestrowano sprzedaż",
       "SALE_CANCELLED": "Anulowano paragon",
+      "RETURN_ANSWERED": "Odpowiedziano na zgłoszenie zwrotu",
+      "RETURN_ACCEPTED": "Przyjęto zwrot — paragon anulowany",
       "CLASS_CASH_TAKEN": "Pobrano gotówkę za rezerwację zajęć",
       "REPORT_EXPORTED": "Wyeksportowano raport",
       "API_KEY_CREATED": "Wydano klucz API",
@@ -8384,8 +8468,10 @@
       "ACCOUNTING_EXPORTED": "Wyeksportowano dziennik księgowań",
       "WORK_ENTRY_SET": "Czas pracy zapisany",
       "WORK_ENTRY_CLEARED": "Wpis czasu pracy usunięty",
-      "TIMESHEET_EXPORTED": "Karta pracy wyeksportowana"
-    }
+      "TIMESHEET_EXPORTED": "Karta pracy wyeksportowana",
+      "RETURN_DISPUTE_SETTLED": "Trientes rozstrzygnęło spór — paragon anulowany"
+    },
+    "platformActor": "Decyzja Trientes"
   },
   "cabinetTasks": {
     "title": "Zadania",
@@ -13554,5 +13640,149 @@
       "not_found": "Nie udało się tego znaleźć.",
       "unauth": "Zaloguj się, aby kontynuować."
     }
+  },
+  "returns": {
+    "title": "Zwrot tego zakupu",
+    "open": "Zwróć lub zgłoś problem",
+    "windowUntil": "Możesz poprosić o zwrot do {date}",
+    "commentPlaceholder": "Co się stało? Możesz podyktować zamiast pisać.",
+    "addPhoto": "Dodaj zdjęcie",
+    "uploading": "Wysyłanie…",
+    "photoCount": "Dołączone zdjęcia: {count}",
+    "moneyNote": "Sprzedawca zwraca pieniądze poza platformą — gotówkę w gotówce, płatności kartą w ten sam sposób, w jaki zostały dokonane. Trientes nie przekazuje pieniędzy.",
+    "readTerms": "Przeczytaj zasady sprzedaży sprzedawcy dla tego zakupu",
+    "send": "Wyślij zgłoszenie",
+    "sending": "Wysyłanie…",
+    "cancel": "Anuluj",
+    "pickReason": "Wybierz powód powyżej.",
+    "yourReason": "Powód: {reason}",
+    "respondBy": "Sprzedawca odpowie do {date}",
+    "sellerSaid": "Sprzedawca odpowiedział:",
+    "platformSaid": "Trientes zdecydował:",
+    "openDispute": "Otwórz spór",
+    "disputeWaiting": "Trientes analizuje ten spór. Odpowiedź pojawi się tutaj.",
+    "consumerBody": "Gdzie możesz się zgłosić zgodnie z prawem tego kraju:",
+    "writeToStore": "Napisz do sklepu",
+    "reason": {
+      "NOT_SUITABLE": "Nie odpowiada mi",
+      "DEFECT": "Jest wadliwy",
+      "NOT_AS_DESCRIBED": "Nie jest zgodny z opisem",
+      "SERVICE_NOT_PROVIDED": "Usługa nie została wykonana",
+      "CLASS_CANCELLED": "Zajęcia zostały odwołane"
+    },
+    "state": {
+      "waiting": "Wysłane — oczekiwanie na sprzedawcę",
+      "overdue": "Sprzedawca nie odpowiedział na czas",
+      "accepted": "Sprzedawca przyjął zwrot",
+      "offered": "Sprzedawca zaproponował inne rozwiązanie",
+      "rejected": "Sprzedawca odmówił",
+      "dispute": "Spór otwarty",
+      "dispute_returned": "Trientes potwierdził zwrot",
+      "dispute_kept": "Trientes podtrzymało odmowę sprzedawcy"
+    },
+    "blocked": {
+      "not_buyer": "Ten paragon nie jest powiązany z Twoim kontem.",
+      "sale_cancelled": "Ten paragon jest już anulowany.",
+      "already_requested": "Już wysłałeś zgłoszenie dla tego zakupu.",
+      "no_window": "Sprzedawca nie określił okresu zwrotu dla tego zakupu.",
+      "window_closed": "Okres zwrotu dla tego zakupu już minął.",
+      "not_found": "Nie udało się dopasować tego zakupu."
+    },
+    "error": {
+      "unauth": "Zaloguj się, żeby wysłać zgłoszenie.",
+      "not_found": "Nie udało się dopasować tego zakupu.",
+      "not_buyer": "Ten paragon nie jest powiązany z Twoim kontem.",
+      "sale_cancelled": "Ten paragon jest już anulowany.",
+      "already_requested": "Wysłałeś już zgłoszenie dla tego zakupu.",
+      "no_window": "Sprzedawca nie określił okresu zwrotu dla tego zakupu.",
+      "window_closed": "Okres zwrotu dla tego zakupu już minął.",
+      "reason_invalid": "Wybierz powód.",
+      "comment_too_long": "Komentarz jest za długi.",
+      "too_many_photos": "Za dużo zdjęć.",
+      "nothing_to_dispute": "Na razie nie ma czego kwestionować: sprzedawca wciąż ma czas na odpowiedź.",
+      "already_disputed": "Spór jest już otwarty.",
+      "closed": "To zgłoszenie jest już rozstrzygnięte.",
+      "too_large": "Zdjęcie jest za duże.",
+      "bad_type": "Tylko PNG, JPEG lub WebP.",
+      "too_many": "Za dużo plików naraz.",
+      "no_file": "Wybierz zdjęcie.",
+      "forbidden": "Ten paragon nie jest powiązany z Twoim kontem.",
+      "failed": "Nie udało się zapisać. Spróbuj ponownie."
+    },
+    "uploadFailed": "Zdjęcie nie zostało dodane: {reason}",
+    "respondByOverdue": "Sprzedawca miał czas do {date} i nie odpowiedział"
+  },
+  "cabinetReturns": {
+    "title": "Zwroty",
+    "subtitle": "Zgłoszenia zwrotu od kupujących do Twoich paragonów. Akceptacja zwrotu anuluje paragon: towar wraca na półkę, a księgowania są odwracane.",
+    "empty": "Nie ma jeszcze zgłoszeń zwrotu",
+    "row": "Paragon nr {number}",
+    "respondBy": "Odpowiedz do {date}",
+    "answerTitle": "Twoja odpowiedź",
+    "answerSend": "Wyślij odpowiedź",
+    "sending": "Wysyłanie…",
+    "notePlaceholder": "Co proponujesz albo dlaczego odmawiasz Zwrotu? Możesz podyktować zamiast pisać.",
+    "acceptNote": "Akceptacja anuluje paragon i zwraca towary do tej samej partii. Pieniądze zwracasz samodzielnie, poza platformą.",
+    "yourAnswer": "Twoja odpowiedź:",
+    "platformSaid": "Trientes zdecydowało:",
+    "moneyNote": "Trientes nie rusza pieniędzy: zwroty idą tą samą drogą, co płatność. Gotówka — gotówką, z adnotacją kasjera.",
+    "field": {
+      "reason": "Powód",
+      "buyer": "Kupujący",
+      "requested": "Wysłano",
+      "respondBy": "Odpowiedz do",
+      "respondByOverdue": "Odpowiedź była wymagana do"
+    },
+    "reason": {
+      "NOT_SUITABLE": "Nie odpowiada",
+      "DEFECT": "Uszkodzona",
+      "NOT_AS_DESCRIBED": "Niezgodna z opisem",
+      "SERVICE_NOT_PROVIDED": "Usługa nie została wykonana",
+      "CLASS_CANCELLED": "Zajęcia odwołane"
+    },
+    "state": {
+      "waiting": "Czekamy na Twoją odpowiedź",
+      "overdue": "Po terminie — nie odpowiedziałeś na czas",
+      "accepted": "Zwrot przyjęty, paragon anulowany",
+      "offered": "Zapropowałeś inne rozwiązanie",
+      "rejected": "Odmówiłeś",
+      "dispute": "Kupujący otworzył spór — Trientes decyduje",
+      "dispute_returned": "Trientes potwierdził zwrot",
+      "dispute_kept": "Trientes podtrzymało Twoją odmowę"
+    },
+    "noAnswer": {
+      "accepted": "Przyjąłeś ten zwrot — paragon jest anulowany",
+      "offered": "Odpowiedziałeś już na to zgłoszenie",
+      "rejected": "Odmówiłeś już w tym zgłoszeniu",
+      "dispute": "Kupujący otworzył spór: od tego momentu decyduje Trientes, nie sprzedawca",
+      "dispute_returned": "Trientes potwierdził zwrot",
+      "dispute_kept": "Trientes podtrzymało Twoją odmowę",
+      "waiting": "Potrzebujesz uprawnienia do kasy, żeby odpowiedzieć",
+      "overdue": "Potrzebujesz uprawnienia do kasy, żeby odpowiedzieć"
+    },
+    "decision": {
+      "ACCEPTED": "Przyjmij zwrot",
+      "EXCHANGE": "Zaproponuj wymianę",
+      "REPAIR": "Zaproponuj naprawę",
+      "PARTIAL": "Zaproponuj częściowy zwrot",
+      "REJECTED": "Odmów"
+    },
+    "blocked": {
+      "pickDecision": "Wybierz odpowiedź powyżej",
+      "noteRequired": "Napisz kilka słów: kupujący je zobaczy"
+    },
+    "error": {
+      "unauth": "Zaloguj się",
+      "forbidden": "Potrzebujesz uprawnienia do kasy, żeby odpowiedzieć",
+      "not_found": "Zgłoszenie nie zostało znalezione",
+      "already_answered": "Na to zgłoszenie już odpowiedziano",
+      "in_dispute": "Kupujący otworzył spór: od tego momentu decyduje Trientes",
+      "decision_invalid": "Wybierz odpowiedź",
+      "note_required": "Napisz kilka słów: kupujący je zobaczy",
+      "already_cancelled": "Ten paragon jest już anulowany",
+      "reason_required": "Napisz kilka słów: kupujący je zobaczy",
+      "failed": "Nie udało się zapisać. Spróbuj ponownie"
+    },
+    "truncated": "Wyświetlono ostatnie zgłoszenia: {count}"
   }
 }

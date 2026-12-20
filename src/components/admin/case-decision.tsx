@@ -15,6 +15,8 @@ export type DecisionLabels = {
   closedWithoutDecision: string;
   /** Подпись вместо кнопок решения тому, у кого права решать нет. */
   noDecideRight: string;
+  /** Слова о том, что причина нужна обоим исходам (у дел, где решение объясняют двоим). */
+  reasonBoth: string;
   /** Причина недоступности кнопки — строкой под кнопкой, как велит спека. */
   blockers: Record<string, string>;
   errors: Record<string, string>;
@@ -31,6 +33,7 @@ export function CaseDecision({
   reviewBlockers,
   wouldBeSole,
   canDecide,
+  approveNeedsReason = false,
   labels,
 }: {
   caseId: string;
@@ -38,6 +41,12 @@ export function CaseDecision({
   approveBlockers: string[];
   reviewBlockers: string[];
   wouldBeSole: boolean;
+  /**
+   * У дел, где решение объясняют обеим сторонам (спор о возврате), причина обязательна и
+   * при утверждении. Тогда поле стоит **над** кнопками: нажатие, которое отвергают из-за
+   * поля ниже него, — тупик (правила BI и BG).
+   */
+  approveNeedsReason?: boolean;
   /** Решение — право «утверждает»; ведущий дело видит только первую подпись. */
   canDecide: boolean;
   labels: DecisionLabels;
@@ -86,6 +95,18 @@ export function CaseDecision({
 
       {canDecide ? (
       <>
+      {approveNeedsReason ? (
+        <div>
+          <textarea
+            value={reason}
+            onChange={(e) => setReason(e.target.value)}
+            placeholder={labels.reasonPlaceholder}
+            rows={2}
+            className="w-full resize-none rounded-[14px] border border-hairline bg-card-alt p-3 text-[12.5px] outline-none focus:border-accent/60"
+          />
+          <p className="mt-1.5 text-[11px] leading-snug text-muted">{labels.reasonBoth}</p>
+        </div>
+      ) : null}
       <div>
         <button
           type="button"
@@ -106,13 +127,15 @@ export function CaseDecision({
       </div>
 
       <div>
-        <textarea
-          value={reason}
-          onChange={(e) => setReason(e.target.value)}
-          placeholder={labels.reasonPlaceholder}
-          rows={2}
-          className="mb-2 w-full resize-none rounded-[14px] border border-hairline bg-card-alt p-3 text-[12.5px] outline-none focus:border-accent/60"
-        />
+        {approveNeedsReason ? null : (
+          <textarea
+            value={reason}
+            onChange={(e) => setReason(e.target.value)}
+            placeholder={labels.reasonPlaceholder}
+            rows={2}
+            className="mb-2 w-full resize-none rounded-[14px] border border-hairline bg-card-alt p-3 text-[12.5px] outline-none focus:border-accent/60"
+          />
+        )}
         <button
           type="button"
           disabled={pending}

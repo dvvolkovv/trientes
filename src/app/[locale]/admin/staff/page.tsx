@@ -205,6 +205,7 @@ export default async function AdminStaffPage({
       senior: t("staff.access.presets.senior"),
       kybOfficer: t("staff.access.presets.kybOfficer"),
       support: t("staff.access.presets.support"),
+      disputeOfficer: t("staff.access.presets.disputeOfficer"),
     },
     presetsHint: t("staff.access.presets.hint"),
   };

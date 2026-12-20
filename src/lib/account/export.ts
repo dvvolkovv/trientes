@@ -94,6 +94,7 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     priceAlerts,
     geoAlerts,
     purchases,
+    returnRequests,
     shopOrders,
     bookings,
     waitlist,
@@ -158,6 +159,9 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     prisma.priceAlert.findMany(mine),
     prisma.geoAlert.findMany(mine),
     prisma.sale.findMany({ where: { buyerUserId: userId }, take, include: { lines: true } }),
+    // Заявки на возврат (слайс HN): он подал их сам — свои слова, причина и фото. Решение
+    // продавца остаётся: оно адресовано ему.
+    prisma.returnRequest.findMany({ where: { buyerUserId: userId }, take, orderBy: { requestedAt: "desc" } }),
     prisma.shopOrder.findMany({ where: { createdByUserId: userId }, take, orderBy: { createdAt: "desc" } }),
     prisma.classBooking.findMany(mine),
     prisma.classWaitlist.findMany(mine),
@@ -350,6 +354,9 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     priceAlerts: section(priceAlerts),
     geoAlerts: section(geoAlerts),
     purchases: section(purchases),
+    // `decidedById` вырезан: это чужая личность — кто из продавцов ответил (приём
+    // `replyByUserId` в FJ). Сам ответ и его слова остаются: они адресованы ему.
+    returnRequests: section(returnRequests, ["decidedById"]),
     // Заказы оплаты позиций (слайс FU): его покупка, сумма и состояние платежа.
     // Ключа владельца (`ownerKey`) тут нет — это средство доступа, а не сведения.
     shopOrders: section(

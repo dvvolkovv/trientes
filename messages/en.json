@@ -670,7 +670,7 @@
     },
     "queues": {
       "title": "Queues",
-      "subtitle": "{count} cases waiting for a decision",
+      "subtitle": "Cases waiting for a decision: {count}",
       "oldest": "oldest — {days}d",
       "left": "due in {d}d {h}h",
       "late": "overdue",
@@ -689,7 +689,8 @@
         "ads": "Banner ads",
         "domainClaims": "Domain claims",
         "mediaClaims": "Media rights",
-        "support": "Support"
+        "support": "Support",
+        "disputes": "Returns and disputes"
       },
       "unread": "Unread: {count}",
       "spam": {
@@ -857,7 +858,11 @@
         "materialMatchesClaim": "The claimed file is the one in dispute",
         "uploaderAnswered": "The person who uploaded it answered",
         "noAbuseSigns": "No signs that the form is being abused",
-        "answeredOnPoint": "Answered on the point of the question"
+        "answeredOnPoint": "Answered on the point of the question",
+        "termsRead": "Read the sale rules of this purchase",
+        "windowChecked": "Checked the return period against those rules",
+        "evidenceSeen": "Looked at the buyer's photos and words",
+        "sellerAnswerRead": "Read the seller's answer"
       },
       "checklist": {
         "title": "Checks",
@@ -953,7 +958,7 @@
           "no_targets": "Tick at least one page in the section above.",
           "email_failed": "The welcome letter could not be sent — nothing was handed over.",
           "already_decided": "The claim has already been decided.",
-          "reason_required": "Write a reason — the person who uploaded the file will read it"
+          "reason_required": "Write the reason — the applicant will read it"
         },
         "pointReport": {
           "approve": "Confirm reports — take the place off the map",
@@ -987,7 +992,12 @@
         "support": {
           "approve": "Mark as resolved",
           "reject": "Close without resolving"
-        }
+        },
+        "dispute": {
+          "approve": "Confirm the return",
+          "reject": "Uphold the seller's refusal"
+        },
+        "reasonBoth": "The reason is required for either outcome: both sides read it."
       },
       "reports": {
         "title": "Reports",
@@ -1146,6 +1156,33 @@
         "sent": "Sent",
         "hint": "The person reads your replies in the thread above; closing the request also sends them one notice in their cabinet language.",
         "singleSignOff": "A support request needs one signature: closing it publishes nothing."
+      },
+      "dispute": {
+        "title": "Return dispute",
+        "receipt": "Receipt",
+        "reason": "Buyer's reason",
+        "sellerAnswer": "Seller's answer",
+        "silent": "silent — did not answer in time",
+        "noPhotos": "No photos attached.",
+        "hint": "Approving confirms the return and cancels the seller's receipt; rejecting leaves the refusal in force. Trientes does not move money: the refund goes the way the payment went.",
+        "consumerBody": "Consumer protection in {country}",
+        "state": {
+          "waiting": "waiting for the seller",
+          "overdue": "the seller did not answer in time",
+          "accepted": "accepted by the seller",
+          "offered": "the seller offered another way",
+          "rejected": "refused by the seller",
+          "dispute": "open dispute",
+          "dispute_returned": "return confirmed",
+          "dispute_kept": "refusal upheld"
+        },
+        "decisionValue": {
+          "ACCEPTED": "accepted the return",
+          "EXCHANGE": "offered an exchange",
+          "REPAIR": "offered a repair",
+          "PARTIAL": "offered a partial refund",
+          "REJECTED": "refused"
+        }
       }
     },
     "bell": {
@@ -1224,7 +1261,8 @@
           "senior": "Senior reviewer",
           "kybOfficer": "KYB officer",
           "hint": "A position only fills the matrix in — tick the boxes by hand afterwards.",
-          "support": "Support"
+          "support": "Support",
+          "disputeOfficer": "Dispute officer"
         },
         "save": "Save access",
         "saved": "Access saved.",
@@ -2278,7 +2316,8 @@
       "terms": "Terms of sale",
       "accounting": "Accounting",
       "staff": "Staff and contracts",
-      "timesheet": "Timesheet and accruals"
+      "timesheet": "Timesheet and accruals",
+      "returns": "Returns"
     },
     "tileUnit": {
       "points": "{count} on the map",
@@ -2311,7 +2350,8 @@
       "terms": "version {count}",
       "accounting": "documents in 30 days",
       "staff": "contracts in force",
-      "timesheet": "people this month"
+      "timesheet": "people this month",
+      "returns": "waiting for an answer"
     },
     "tileEmpty": "nothing yet",
     "tileBadge": {
@@ -5182,6 +5222,48 @@
       "endedCompany": {
         "subject": "Contract ended: {position}",
         "text": "The last working day has passed; cabinet access for {position} is closed."
+      }
+    },
+    "returns": {
+      "requested": {
+        "subject": "A buyer asks to return receipt #{number}",
+        "text": "A return request came in for receipt #{number}. Answer within three business days — the buyer sees the countdown too."
+      },
+      "disputed": {
+        "subject": "A dispute was opened over receipt #{number}",
+        "text": "The buyer opened a dispute over receipt #{number}. From here Trientes decides, not the seller."
+      },
+      "answer": {
+        "ACCEPTED": {
+          "subject": "The seller accepted your return",
+          "text": "Receipt #{number} is cancelled. The money comes back from the seller, outside the platform."
+        },
+        "EXCHANGE": {
+          "subject": "The seller offers an exchange",
+          "text": "The seller answered your request for receipt #{number} and offers an exchange."
+        },
+        "REPAIR": {
+          "subject": "The seller offers a repair",
+          "text": "The seller answered your request for receipt #{number} and offers a repair."
+        },
+        "PARTIAL": {
+          "subject": "The seller offers a partial refund",
+          "text": "The seller answered your request for receipt #{number} and offers a partial refund."
+        },
+        "REJECTED": {
+          "subject": "The seller refused your return",
+          "text": "The seller refused your request for receipt #{number}. If you disagree, you can open a dispute."
+        }
+      },
+      "dispute": {
+        "returned": {
+          "subject": "Trientes confirmed your return",
+          "text": "Receipt #{number} is cancelled. The money comes back from the seller, outside the platform."
+        },
+        "kept": {
+          "subject": "Trientes upheld the seller's refusal",
+          "text": "We looked at the dispute over receipt #{number} and upheld the seller's refusal. The reason is on the receipt page."
+        }
       }
     }
   },
@@ -8247,6 +8329,8 @@
       "AD_DELETED": "Banner item deleted",
       "SALE_RECORDED": "Sale recorded",
       "SALE_CANCELLED": "Receipt cancelled",
+      "RETURN_ANSWERED": "Answered a return request",
+      "RETURN_ACCEPTED": "Accepted a return — receipt cancelled",
       "CLASS_CASH_TAKEN": "Cash taken for a class booking",
       "REPORT_EXPORTED": "Report exported",
       "API_KEY_CREATED": "API key issued",
@@ -8384,8 +8468,10 @@
       "ACCOUNTING_EXPORTED": "Posting journal exported",
       "WORK_ENTRY_SET": "Working time recorded",
       "WORK_ENTRY_CLEARED": "Working time entry removed",
-      "TIMESHEET_EXPORTED": "Timesheet exported"
-    }
+      "TIMESHEET_EXPORTED": "Timesheet exported",
+      "RETURN_DISPUTE_SETTLED": "Trientes settled the dispute — receipt cancelled"
+    },
+    "platformActor": "Trientes decision"
   },
   "cabinetTasks": {
     "title": "Tasks",
@@ -13554,5 +13640,149 @@
       "not_found": "We could not find that.",
       "unauth": "Sign in to continue."
     }
+  },
+  "returns": {
+    "title": "Returning this purchase",
+    "open": "Return or report a problem",
+    "windowUntil": "You can ask for a return until {date}",
+    "commentPlaceholder": "What happened? You can dictate instead of typing.",
+    "addPhoto": "Add photo",
+    "uploading": "Uploading…",
+    "photoCount": "Photos attached: {count}",
+    "moneyNote": "The seller returns the money outside the platform — cash in cash, card payments the same way they were made. Trientes does not move money.",
+    "readTerms": "Read the seller's sale rules for this purchase",
+    "send": "Send the request",
+    "sending": "Sending…",
+    "cancel": "Cancel",
+    "pickReason": "Pick a reason above.",
+    "yourReason": "Reason: {reason}",
+    "respondBy": "The seller answers by {date}",
+    "sellerSaid": "The seller answered:",
+    "platformSaid": "Trientes decided:",
+    "openDispute": "Open a dispute",
+    "disputeWaiting": "Trientes is looking at this dispute. You will get the answer here.",
+    "consumerBody": "Where to go by the law of this country:",
+    "writeToStore": "Write to the store",
+    "reason": {
+      "NOT_SUITABLE": "It does not suit me",
+      "DEFECT": "It is faulty",
+      "NOT_AS_DESCRIBED": "It is not what was described",
+      "SERVICE_NOT_PROVIDED": "The service was not provided",
+      "CLASS_CANCELLED": "The class was cancelled"
+    },
+    "state": {
+      "waiting": "Sent — waiting for the seller",
+      "overdue": "The seller has not answered in time",
+      "accepted": "The seller accepted the return",
+      "offered": "The seller offered another way",
+      "rejected": "The seller refused",
+      "dispute": "Dispute opened",
+      "dispute_returned": "Trientes confirmed the return",
+      "dispute_kept": "Trientes upheld the seller's refusal"
+    },
+    "blocked": {
+      "not_buyer": "This receipt is not linked to your account.",
+      "sale_cancelled": "This receipt is already cancelled.",
+      "already_requested": "You have already sent a request for this purchase.",
+      "no_window": "The seller has not named a return period for this purchase.",
+      "window_closed": "The return period for this purchase is over.",
+      "not_found": "We could not match this purchase."
+    },
+    "error": {
+      "unauth": "Sign in to send the request.",
+      "not_found": "We could not match this purchase.",
+      "not_buyer": "This receipt is not linked to your account.",
+      "sale_cancelled": "This receipt is already cancelled.",
+      "already_requested": "You have already sent a request for this purchase.",
+      "no_window": "The seller has not named a return period for this purchase.",
+      "window_closed": "The return period for this purchase is over.",
+      "reason_invalid": "Pick a reason.",
+      "comment_too_long": "The comment is too long.",
+      "too_many_photos": "Too many photos.",
+      "nothing_to_dispute": "There is nothing to dispute yet: the seller still has time to answer.",
+      "already_disputed": "The dispute is already open.",
+      "closed": "This request is already decided.",
+      "too_large": "The photo is too large.",
+      "bad_type": "Only PNG, JPEG or WebP.",
+      "too_many": "Too many files at once.",
+      "no_file": "Pick a photo.",
+      "forbidden": "This receipt is not linked to your account.",
+      "failed": "Could not save. Try again."
+    },
+    "uploadFailed": "Photo not added: {reason}",
+    "respondByOverdue": "The seller had until {date} and did not answer"
+  },
+  "cabinetReturns": {
+    "title": "Returns",
+    "subtitle": "Buyer requests for your receipts. Accepting a return cancels the receipt: the goods go back to the shelf and the postings are reversed.",
+    "empty": "No return requests yet.",
+    "row": "Receipt #{number}",
+    "respondBy": "Answer by {date}",
+    "answerTitle": "Your answer",
+    "answerSend": "Send the answer",
+    "sending": "Sending…",
+    "notePlaceholder": "What do you offer or why do you refuse? You can dictate instead of typing.",
+    "acceptNote": "Accepting cancels receipt and returns the goods to the same lot. The money you return yourself, outside the platform.",
+    "yourAnswer": "Your answer:",
+    "platformSaid": "Trientes decided:",
+    "moneyNote": "Trientes does not move money: refunds go the way the payment went. Cash in cash, with the cashier's note.",
+    "field": {
+      "reason": "Reason",
+      "buyer": "Buyer",
+      "requested": "Sent",
+      "respondBy": "Answer by",
+      "respondByOverdue": "Answer was due"
+    },
+    "reason": {
+      "NOT_SUITABLE": "Does not suit",
+      "DEFECT": "Faulty",
+      "NOT_AS_DESCRIBED": "Not as described",
+      "SERVICE_NOT_PROVIDED": "Service not provided",
+      "CLASS_CANCELLED": "Class cancelled"
+    },
+    "state": {
+      "waiting": "Waiting for your answer",
+      "overdue": "Overdue — you have not answered in time",
+      "accepted": "Return accepted, receipt cancelled",
+      "offered": "You offered another way",
+      "rejected": "You refused",
+      "dispute": "The buyer opened a dispute — Trientes decides",
+      "dispute_returned": "Trientes confirmed the return",
+      "dispute_kept": "Trientes upheld your refusal"
+    },
+    "noAnswer": {
+      "accepted": "You accepted this return — the receipt is cancelled.",
+      "offered": "You have answered this request already.",
+      "rejected": "You refused this request already.",
+      "dispute": "The buyer opened a dispute: from here Trientes decides, not the seller.",
+      "dispute_returned": "Trientes confirmed the return.",
+      "dispute_kept": "Trientes upheld your refusal.",
+      "waiting": "You need the till right to answer.",
+      "overdue": "You need the till right to answer."
+    },
+    "decision": {
+      "ACCEPTED": "Accept the return",
+      "EXCHANGE": "Offer an exchange",
+      "REPAIR": "Offer a repair",
+      "PARTIAL": "Offer a partial refund",
+      "REJECTED": "Refuse"
+    },
+    "blocked": {
+      "pickDecision": "Pick an answer above.",
+      "noteRequired": "Write a few words: the buyer reads them."
+    },
+    "error": {
+      "unauth": "Sign in.",
+      "forbidden": "You need the till right to answer.",
+      "not_found": "Request not found.",
+      "already_answered": "This request is already answered.",
+      "in_dispute": "The buyer opened a dispute: from here Trientes decides.",
+      "decision_invalid": "Pick an answer.",
+      "note_required": "Write a few words: the buyer reads them.",
+      "already_cancelled": "This receipt is already cancelled.",
+      "reason_required": "Write a few words: the buyer reads them.",
+      "failed": "Could not save. Try again."
+    },
+    "truncated": "Latest requests shown: {count}."
   }
 }

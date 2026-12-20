@@ -670,7 +670,7 @@
     },
     "queues": {
       "title": "대기열",
-      "subtitle": "{count}건의 케이스가 결정 대기 중",
+      "subtitle": "결정을 기다리는 케이스: {count}",
       "oldest": "가장 오래됨 — {days}d",
       "left": "마감까지 {d}d {h}h 남음",
       "late": "기한 초과",
@@ -689,7 +689,8 @@
         "ads": "배너 광고",
         "domainClaims": "도메인 클레임",
         "mediaClaims": "미디어 권리",
-        "support": "지원"
+        "support": "지원",
+        "disputes": "반품 및 분쟁"
       },
       "unread": "읽지 않음: {count}",
       "spam": {
@@ -857,7 +858,11 @@
         "materialMatchesClaim": "청구된 파일이 문제가 된 파일과 일치함",
         "uploaderAnswered": "업로더가 응답함",
         "noAbuseSigns": "양식이 남용되고 있다는 징후가 없음",
-        "answeredOnPoint": "질문의 핵심에 답변함"
+        "answeredOnPoint": "질문의 핵심에 답변함",
+        "termsRead": "이 구매의 판매 규칙을 읽음",
+        "windowChecked": "그 규칙에 따른 반품 기간을 확인함",
+        "evidenceSeen": "구매자의 사진과 내용을 확인함",
+        "sellerAnswerRead": "판매자의 답변을 읽음"
       },
       "checklist": {
         "title": "검토",
@@ -953,7 +958,7 @@
           "no_targets": "위 섹션에서 최소 한 페이지에 체크하세요.",
           "email_failed": "환영 편지를 보낼 수 없음 — 아무것도 넘겨지지 않음.",
           "already_decided": "해당 클레임은 이미 결정됨.",
-          "reason_required": "사유를 작성하세요 — 파일을 업로드한 사람이 읽게 됩니다"
+          "reason_required": "사유를 작성하세요 — 신청자가 이를 읽게 됩니다"
         },
         "pointReport": {
           "approve": "신고 확인 — 장소를 지도에서 제거",
@@ -987,7 +992,12 @@
         "support": {
           "approve": "해결됨으로 표시",
           "reject": "해결하지 않고 종료"
-        }
+        },
+        "dispute": {
+          "approve": "반품을 확정",
+          "reject": "판매자의 거절을 유지"
+        },
+        "reasonBoth": "사유는 어느 결과든 필수입니다: 양쪽 모두가 이를 읽습니다."
       },
       "reports": {
         "title": "신고",
@@ -1146,6 +1156,33 @@
         "sent": "발송됨",
         "hint": "사용자는 위의 스레드에서 귀하의 답장을 읽습니다; 요청을 종료하면 사용자의 캐비닛 언어로 한 번 알림도 전송됩니다",
         "singleSignOff": "지원 요청에는 하나의 서명이 필요합니다: 이를 종료해도 아무것도 공개되지 않습니다"
+      },
+      "dispute": {
+        "title": "반품 분쟁",
+        "receipt": "영수증",
+        "reason": "구매자 사유",
+        "sellerAnswer": "판매자 답변",
+        "silent": "응답하지 않음 — 기한 내 답변 없음",
+        "noPhotos": "첨부된 사진이 없습니다",
+        "hint": "승인은 반품을 확정하고 판매자의 수령 확인을 취소합니다. 거절은 거부 상태를 그대로 둡니다. Trientes는 자금을 이동하지 않습니다. 환불은 결제 시 사용한 방식 그대로 진행됩니다",
+        "consumerBody": "{country}의 소비자 보호 기관",
+        "state": {
+          "waiting": "판매자 응답 대기",
+          "overdue": "판매자가 기한 내에 답변하지 않음",
+          "accepted": "판매자가 수락함",
+          "offered": "판매자가 다른 방안을 제시함",
+          "rejected": "판매자가 거절함",
+          "dispute": "분쟁 진행 중",
+          "dispute_returned": "반품 확정",
+          "dispute_kept": "거절 유지"
+        },
+        "decisionValue": {
+          "ACCEPTED": "반품을 수락함",
+          "EXCHANGE": "교환을 제안함",
+          "REPAIR": "수리를 제안함",
+          "PARTIAL": "부분 환불을 제안함",
+          "REJECTED": "거부함"
+        }
       }
     },
     "bell": {
@@ -1224,7 +1261,8 @@
           "senior": "선임 검토자",
           "kybOfficer": "KYB 담당자",
           "hint": "직책은 매트릭스만 채웁니다 — 이후에는 직접 체크박스를 선택하세요",
-          "support": "지원"
+          "support": "지원",
+          "disputeOfficer": "분쟁 담당자"
         },
         "save": "접근 권한 저장",
         "saved": "접근 권한이 저장되었습니다.",
@@ -2278,7 +2316,8 @@
       "terms": "판매 약관",
       "accounting": "회계",
       "staff": "직원 및 계약",
-      "timesheet": "근태표 및 누적액"
+      "timesheet": "근태표 및 누적액",
+      "returns": "반품"
     },
     "tileUnit": {
       "points": "지도에 {count}개",
@@ -2311,7 +2350,8 @@
       "terms": "버전 {count}",
       "accounting": "30일간 문서 수",
       "staff": "유효 계약",
-      "timesheet": "이번 달 인원"
+      "timesheet": "이번 달 인원",
+      "returns": "답변 대기 중"
     },
     "tileEmpty": "아직 없음",
     "tileBadge": {
@@ -5182,6 +5222,48 @@
       "endedCompany": {
         "subject": "계약 종료됨: {position}",
         "text": "마지막 근무일이 지나 {position} 직책에 대한 캐비닛 접근이 차단되었습니다."
+      }
+    },
+    "returns": {
+      "requested": {
+        "subject": "구매자가 영수증 #{number}의 반품을 요청했습니다",
+        "text": "영수증 #{number}에 대한 반품 요청이 접수되었습니다. 영업일 기준 3일 이내에 답변하세요 — 구매자도 동일한 마감 기한을 확인할 수 있습니다."
+      },
+      "disputed": {
+        "subject": "영수증 #{number}에 대해 분쟁이 제기되었습니다",
+        "text": "구매자가 영수증 #{number}에 대해 분쟁을 제기했습니다. 지금부터는 판매자가 아니라 Trientes가 결정합니다."
+      },
+      "answer": {
+        "ACCEPTED": {
+          "subject": "판매자가 귀하의 반품을 수락했습니다",
+          "text": "영수증 #{number}는 취소되었습니다. 환불 금액은 플랫폼 외부에서 판매자로부터 지급됩니다."
+        },
+        "EXCHANGE": {
+          "subject": "판매자가 교환을 제안했습니다",
+          "text": "판매자가 영수증 #{number}에 대한 귀하의 요청에 답변하며 교환을 제안했습니다."
+        },
+        "REPAIR": {
+          "subject": "판매자가 수리를 제안했습니다",
+          "text": "판매자가 영수증 #{number}에 대한 귀하의 요청에 답변하며 수리를 제안했습니다."
+        },
+        "PARTIAL": {
+          "subject": "판매자가 부분 환불을 제안했습니다",
+          "text": "판매자가 영수증 #{number}에 대한 귀하의 요청에 답변하며 부분 환불을 제안했습니다."
+        },
+        "REJECTED": {
+          "subject": "판매자가 귀하의 반품을 거부했습니다",
+          "text": "판매자가 영수증 #{number}에 대한 귀하의 요청을 거부했습니다. 이에 동의하지 않는 경우 분쟁을 제기할 수 있습니다."
+        }
+      },
+      "dispute": {
+        "returned": {
+          "subject": "Trientes가 귀하의 반품을 승인했습니다",
+          "text": "영수증 #{number}는 취소되었습니다. 환불 금액은 플랫폼 외부에서 판매자로부터 지급됩니다."
+        },
+        "kept": {
+          "subject": "Trientes가 판매자의 거부를 유지했습니다",
+          "text": "영수증 #{number}에 대한 분쟁을 검토한 결과, 판매자의 반품 거부를 유지하기로 결정했습니다. 사유는 영수증 페이지에서 확인할 수 있습니다."
+        }
       }
     }
   },
@@ -8247,6 +8329,8 @@
       "AD_DELETED": "배너 항목이 삭제됨",
       "SALE_RECORDED": "판매가 기록됨",
       "SALE_CANCELLED": "영수증 취소됨",
+      "RETURN_ANSWERED": "반품 요청에 답변함",
+      "RETURN_ACCEPTED": "반품 수락 — 영수증 취소",
       "CLASS_CASH_TAKEN": "수업 예약 현금 수령",
       "REPORT_EXPORTED": "보고서가 내보내짐",
       "API_KEY_CREATED": "API 키가 발급됨",
@@ -8384,8 +8468,10 @@
       "ACCOUNTING_EXPORTED": "분개장 내보냄",
       "WORK_ENTRY_SET": "근무 시간이 기록되었습니다",
       "WORK_ENTRY_CLEARED": "근무 시간 기록이 삭제되었습니다",
-      "TIMESHEET_EXPORTED": "타임시트가 내보내졌습니다"
-    }
+      "TIMESHEET_EXPORTED": "타임시트가 내보내졌습니다",
+      "RETURN_DISPUTE_SETTLED": "Trientes가 분쟁을 해결했습니다 — 영수증이 취소되었습니다"
+    },
+    "platformActor": "Trientes 결정"
   },
   "cabinetTasks": {
     "title": "작업",
@@ -13554,5 +13640,149 @@
       "not_found": "해당 항목을 찾을 수 없습니다.",
       "unauth": "계속하려면 로그인하세요."
     }
+  },
+  "returns": {
+    "title": "이 구매를 반품하기",
+    "open": "반품 또는 문제 신고",
+    "windowUntil": "반품을 {date}까지 요청할 수 있습니다",
+    "commentPlaceholder": "무슨 일이 있었나요? 입력 대신 음성으로 말할 수도 있습니다.",
+    "addPhoto": "사진 추가",
+    "uploading": "업로드 중…",
+    "photoCount": "첨부한 사진: {count}",
+    "moneyNote": "판매자는 플랫폼 밖에서 돈을 돌려줍니다 — 현금은 현금으로, 카드 결제는 결제 시와 같은 방식으로 환불됩니다. Trientes는 돈을 이동시키지 않습니다.",
+    "readTerms": "이 구매에 대한 판매자의 판매 규정을 읽어보세요",
+    "send": "요청 보내기",
+    "sending": "전송 중…",
+    "cancel": "취소",
+    "pickReason": "위에서 사유를 선택하세요.",
+    "yourReason": "사유: {reason}",
+    "respondBy": "판매자가 {date}까지 답변합니다",
+    "sellerSaid": "판매자의 답변:",
+    "platformSaid": "Trientes의 결정:",
+    "openDispute": "분쟁 열기",
+    "disputeWaiting": "Trientes가 이 분쟁을 검토하고 있습니다. 이곳에서 답변을 받게 됩니다.",
+    "consumerBody": "이 나라 법에 따라 문의할 곳:",
+    "writeToStore": "상점에 문의",
+    "reason": {
+      "NOT_SUITABLE": "마음에 들지 않습니다",
+      "DEFECT": "제품에 하자가 있습니다",
+      "NOT_AS_DESCRIBED": "설명과 다릅니다",
+      "SERVICE_NOT_PROVIDED": "서비스가 제공되지 않았습니다",
+      "CLASS_CANCELLED": "수업이 취소되었습니다"
+    },
+    "state": {
+      "waiting": "전송됨 — 판매자 답변 대기 중",
+      "overdue": "판매자가 제때 답변하지 않았습니다",
+      "accepted": "판매자가 반품을 수락했습니다",
+      "offered": "판매자가 다른 해결 방법을 제안했습니다",
+      "rejected": "판매자가 거부했습니다",
+      "dispute": "분쟁이 열렸습니다",
+      "dispute_returned": "Trientes가 반품을 승인했습니다",
+      "dispute_kept": "Trientes가 판매자의 거절을 유지함"
+    },
+    "blocked": {
+      "not_buyer": "이 영수증은 회원님의 계정과 연결되어 있지 않습니다.",
+      "sale_cancelled": "이 영수증은 이미 취소되었습니다.",
+      "already_requested": "이 구매에 대해 이미 요청을 보냈습니다.",
+      "no_window": "이 구매에 대해 판매자가 반품 기간을 지정하지 않았습니다.",
+      "window_closed": "이 구매의 반품 기간이 지났습니다.",
+      "not_found": "이 구매를 조회하지 못했습니다."
+    },
+    "error": {
+      "unauth": "요청을 보내려면 로그인하세요.",
+      "not_found": "이 구매를 조회하지 못했습니다.",
+      "not_buyer": "이 영수증은 회원님의 계정과 연결되어 있지 않습니다.",
+      "sale_cancelled": "이 영수증은 이미 취소되었습니다.",
+      "already_requested": "이 구매에 대해 이미 요청을 보냈습니다.",
+      "no_window": "이 구매에 대해 판매자가 반품 기간을 지정하지 않았습니다.",
+      "window_closed": "이 구매의 반품 기간이 지났습니다.",
+      "reason_invalid": "사유를 선택하세요.",
+      "comment_too_long": "코멘트가 너무 깁니다.",
+      "too_many_photos": "사진이 너무 많습니다.",
+      "nothing_to_dispute": "아직 분쟁을 제기할 사항이 없습니다. 판매자에게는 아직 답변할 시간이 남아 있습니다.",
+      "already_disputed": "이미 분쟁이 열려 있습니다.",
+      "closed": "이 요청은 이미 결정되었습니다.",
+      "too_large": "사진 용량이 너무 큽니다.",
+      "bad_type": "PNG, JPEG 또는 WebP만 가능합니다.",
+      "too_many": "한 번에 파일을 너무 많이 올렸습니다.",
+      "no_file": "사진을 선택하세요.",
+      "forbidden": "이 영수증은 내 계정과 연결되어 있지 않습니다.",
+      "failed": "저장할 수 없습니다. 다시 시도하세요."
+    },
+    "uploadFailed": "사진이 추가되지 않았습니다: {reason}",
+    "respondByOverdue": "판매자는 {date}까지 답변해야 했지만 답변하지 않았습니다"
+  },
+  "cabinetReturns": {
+    "title": "반품",
+    "subtitle": "구매자가 영수증 반품을 요청했습니다. 반품을 수락하면 영수증이 취소되며, 상품은 진열대로 돌아가고 회계 분개가 되돌려집니다.",
+    "empty": "아직 반품 요청이 없습니다.",
+    "row": "영수증 #{number}",
+    "respondBy": "{date}까지 답장",
+    "answerTitle": "회원님의 답변",
+    "answerSend": "답변 보내기",
+    "sending": "전송 중…",
+    "notePlaceholder": "무엇을 제안하시나요, 또는 왜 거절하시나요? 타이핑 대신 음성 입력을 쓸 수 있습니다.",
+    "acceptNote": "수락하면 영수증이 취소되고 상품은 같은 상품 묶음으로 돌아갑니다. 환불 금액은 플랫폼 밖에서, 회원님이 직접 돌려줘야 합니다.",
+    "yourAnswer": "회원님의 답변:",
+    "platformSaid": "Trientes의 결정:",
+    "moneyNote": "Trientes는 돈을 이동시키지 않습니다. 환불은 결제된 방식 그대로 진행됩니다. 현금은 캐셔 메모와 함께 현금으로 돌려줍니다.",
+    "field": {
+      "reason": "사유",
+      "buyer": "구매자",
+      "requested": "보낸 시각",
+      "respondBy": "답변 기한",
+      "respondByOverdue": "답변 기한 초과"
+    },
+    "reason": {
+      "NOT_SUITABLE": "맞지 않음",
+      "DEFECT": "불량품",
+      "NOT_AS_DESCRIBED": "설명과 다름",
+      "SERVICE_NOT_PROVIDED": "서비스 미제공",
+      "CLASS_CANCELLED": "수업 취소"
+    },
+    "state": {
+      "waiting": "회원님의 답변을 기다리는 중",
+      "overdue": "기한 초과 — 제때 답변하지 않았습니다.",
+      "accepted": "반품 수락, 영수증 취소됨",
+      "offered": "다른 해결 방법을 제안함",
+      "rejected": "거절함",
+      "dispute": "구매자가 분쟁을 제기했습니다 — Trientes가 결정합니다.",
+      "dispute_returned": "Trientes가 반품을 인정했습니다.",
+      "dispute_kept": "Trientes가 사용자의 거절을 유지함"
+    },
+    "noAnswer": {
+      "accepted": "이 반품을 수락했습니다 — 영수증은 취소되었습니다.",
+      "offered": "이미 이 요청에 답변했습니다.",
+      "rejected": "이미 이 요청을 거절했습니다",
+      "dispute": "구매자가 분쟁을 제기했습니다: 이제부터는 판매자가 아니라 Trientes가 결정합니다",
+      "dispute_returned": "Trientes가 반품을 확정했습니다",
+      "dispute_kept": "Trientes가 사용자의 거절을 유지함.",
+      "waiting": "응답하려면 till 권한이 필요합니다",
+      "overdue": "응답하려면 till 권한이 필요합니다"
+    },
+    "decision": {
+      "ACCEPTED": "반품 수락",
+      "EXCHANGE": "교환 제안",
+      "REPAIR": "수리 제안",
+      "PARTIAL": "부분 환불 제안",
+      "REJECTED": "거절"
+    },
+    "blocked": {
+      "pickDecision": "위에서 답변을 선택하세요",
+      "noteRequired": "몇 마디 적어 주세요: 구매자가 읽습니다"
+    },
+    "error": {
+      "unauth": "로그인하세요",
+      "forbidden": "응답하려면 till 권한이 필요합니다",
+      "not_found": "요청을 찾을 수 없습니다",
+      "already_answered": "이미 응답한 요청입니다",
+      "in_dispute": "구매자가 분쟁을 제기했습니다: 이제부터는 Trientes가 결정합니다",
+      "decision_invalid": "답변을 선택하세요",
+      "note_required": "몇 마디 적어 주세요: 구매자가 읽습니다",
+      "already_cancelled": "이 영수증은 이미 취소되었습니다",
+      "reason_required": "몇 마디 적어 주세요: 구매자가 읽습니다",
+      "failed": "저장할 수 없습니다 다시 시도하세요"
+    },
+    "truncated": "최근 요청 {count}개만 표시됩니다."
   }
 }

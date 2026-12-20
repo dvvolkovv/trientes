@@ -670,7 +670,7 @@
     },
     "queues": {
       "title": "Kuyruklar",
-      "subtitle": "{count} dosya karar bekliyor",
+      "subtitle": "Karar bekleyen vakalar: {count}",
       "oldest": "en eski — {days}g",
       "left": "son tarih {d}g {h}s içinde",
       "late": "gecikmiş",
@@ -689,7 +689,8 @@
         "ads": "Banner reklamları",
         "domainClaims": "Alan adı talepleri",
         "mediaClaims": "Medya hakları",
-        "support": "Destek"
+        "support": "Destek",
+        "disputes": "İadeler ve itirazlar"
       },
       "unread": "Okunmamış: {count}",
       "spam": {
@@ -857,7 +858,11 @@
         "materialMatchesClaim": "Talep edilen dosya, ihtilaf konusu olan dosyanın kendisi",
         "uploaderAnswered": "Yükleyen kişi yanıt verdi",
         "noAbuseSigns": "Formun suistimal edildiğine dair bir belirti yok",
-        "answeredOnPoint": "Sorunun özüne yanıt verdi"
+        "answeredOnPoint": "Sorunun özüne yanıt verdi",
+        "termsRead": "Bu alışverişin satış kurallarını okudum",
+        "windowChecked": "İade süresini bu kurallara göre kontrol ettim",
+        "evidenceSeen": "Alıcının fotoğraflarına ve sözlerine baktım",
+        "sellerAnswerRead": "Satıcının cevabını okudum"
       },
       "checklist": {
         "title": "Kontroller",
@@ -953,7 +958,7 @@
           "no_targets": "Yukarıdaki bölümde en az bir sayfayı işaretleyin.",
           "email_failed": "Hoş geldin mektubu gönderilemedi — hiçbir şey devredilmedi.",
           "already_decided": "Talep zaten karara bağlandı.",
-          "reason_required": "Bir neden yazın — dosyayı yükleyen kişi bunu okuyacak"
+          "reason_required": "Gerekçeyi yazın — başvuru sahibi bunu okuyacak"
         },
         "pointReport": {
           "approve": "Raporları onayla — yeri haritadan kaldır",
@@ -987,7 +992,12 @@
         "support": {
           "approve": "Çözüldü olarak işaretle",
           "reject": "Çözülmeden kapat"
-        }
+        },
+        "dispute": {
+          "approve": "İadeyi onayla",
+          "reject": "Satıcının reddini sürdür"
+        },
+        "reasonBoth": "Gerekçe her iki sonuç için de zorunludur: her iki taraf da bunu okur."
       },
       "reports": {
         "title": "Raporlar",
@@ -1146,6 +1156,33 @@
         "sent": "Gönderildi",
         "hint": "Kişi, yanıtlarınızı yukarıdaki başlıkta okur; talebi kapatmak ayrıca onlara panel dillerinde bir bildirim gönderir",
         "singleSignOff": "Bir destek talebi için bir imza gerekir: bunu kapatmak hiçbir şey yayımlamaz"
+      },
+      "dispute": {
+        "title": "İade anlaşmazlığı",
+        "receipt": "Makbuz",
+        "reason": "Alıcının gerekçesi",
+        "sellerAnswer": "Satıcının cevabı",
+        "silent": "sessiz — zamanında yanıt vermedi",
+        "noPhotos": "Fotoğraf eklenmedi",
+        "hint": "Onaylamak iadeyi teyit eder ve satıcının makbuzunu iptal eder; reddetmek reddin yürürlükte kalmasını sağlar. Trientes para transferi yapmaz: iade, ödeme hangi yolla yapıldıysa o yoldan gider",
+        "consumerBody": "{country} tüketici koruması",
+        "state": {
+          "waiting": "satıcı bekleniyor",
+          "overdue": "satıcı zamanında yanıt vermedi",
+          "accepted": "satıcı tarafından kabul edildi",
+          "offered": "satıcı başka bir yol önerdi",
+          "rejected": "satıcı tarafından reddedildi",
+          "dispute": "açık anlaşmazlık",
+          "dispute_returned": "iade onaylandı",
+          "dispute_kept": "ret kararı korundu"
+        },
+        "decisionValue": {
+          "ACCEPTED": "iade kabul edildi",
+          "EXCHANGE": "değişim teklif edildi",
+          "REPAIR": "onarım teklif edildi",
+          "PARTIAL": "kısmi geri ödeme teklif edildi",
+          "REJECTED": "reddedildi"
+        }
       }
     },
     "bell": {
@@ -1224,7 +1261,8 @@
           "senior": "Kıdemli inceleyici",
           "kybOfficer": "KYB görevlisi",
           "hint": "Bir pozisyon yalnızca matrisi doldurur — sonrasında kutucukları elle işaretleyin.",
-          "support": "Destek"
+          "support": "Destek",
+          "disputeOfficer": "Uyuşmazlık görevlisi"
         },
         "save": "Erişimi kaydet",
         "saved": "Erişim kaydedildi.",
@@ -2278,7 +2316,8 @@
       "terms": "Satış şartları",
       "accounting": "Muhasebe",
       "staff": "Personel ve sözleşmeler",
-      "timesheet": "Puantaj ve tahakkuklar"
+      "timesheet": "Puantaj ve tahakkuklar",
+      "returns": "İadeler"
     },
     "tileUnit": {
       "points": "{count} haritada",
@@ -2311,7 +2350,8 @@
       "terms": "sürüm {count}",
       "accounting": "30 gündeki belgeler",
       "staff": "yürürlükteki sözleşmeler",
-      "timesheet": "kişi bu ay"
+      "timesheet": "kişi bu ay",
+      "returns": "cevap bekleniyor"
     },
     "tileEmpty": "henüz bir şey yok",
     "tileBadge": {
@@ -5182,6 +5222,48 @@
       "endedCompany": {
         "subject": "Sözleşme sona erdi: {position}",
         "text": "Son çalışma günü geçti; {position} için kabin erişimi kapatıldı"
+      }
+    },
+    "returns": {
+      "requested": {
+        "subject": "Bir alıcı #{number} fişini iade etmek istiyor",
+        "text": "#{number} fişi için bir iade talebi geldi. Üç iş günü içinde yanıt verin — alıcı da geri sayımı görüyor"
+      },
+      "disputed": {
+        "subject": "#{number} fişi hakkında bir uyuşmazlık açıldı",
+        "text": "Alıcı #{number} fişi hakkında bir uyuşmazlık açtı. Buradan itibaren satıcı değil, Trientes karar verir"
+      },
+      "answer": {
+        "ACCEPTED": {
+          "subject": "Satıcı iade talebinizi kabul etti",
+          "text": "#{number} fişi iptal edildi. Para platformun dışında satıcıdan size geri gelir"
+        },
+        "EXCHANGE": {
+          "subject": "Satıcı bir değişim öneriyor",
+          "text": "Satıcı #{number} fişi için talebinize yanıt verdi ve bir değişim öneriyor"
+        },
+        "REPAIR": {
+          "subject": "Satıcı bir tamir öneriyor",
+          "text": "Satıcı #{number} fişi için talebinize yanıt verdi ve bir tamir öneriyor"
+        },
+        "PARTIAL": {
+          "subject": "Satıcı kısmi geri ödeme öneriyor",
+          "text": "Satıcı, #{number} fişi için iade talebinize yanıt verdi ve kısmi geri ödeme teklif ediyor"
+        },
+        "REJECTED": {
+          "subject": "Satıcı iadenizi reddetti",
+          "text": "Satıcı, #{number} fişi için iade talebinizi reddetti. Katılmıyorsanız bir uyuşmazlık açabilirsiniz"
+        }
+      },
+      "dispute": {
+        "returned": {
+          "subject": "Trientes iadenizi onayladı",
+          "text": "#{number} fişi iptal edildi. Para, platformun dışında satıcıdan geri geliyor"
+        },
+        "kept": {
+          "subject": "Trientes, satıcının reddini onadı",
+          "text": "#{number} fişiyle ilgili uyuşmazlığı inceledik ve satıcının reddini onadık. Gerekçe fiş sayfasında"
+        }
       }
     }
   },
@@ -8247,6 +8329,8 @@
       "AD_DELETED": "Banner öğesi silindi",
       "SALE_RECORDED": "Satış kaydedildi",
       "SALE_CANCELLED": "Fiş iptal edildi",
+      "RETURN_ANSWERED": "İade talebine yanıt verdi",
+      "RETURN_ACCEPTED": "İade kabul edildi — fiş iptal edildi",
       "CLASS_CASH_TAKEN": "Bir ders rezervasyonu için nakit alındı",
       "REPORT_EXPORTED": "Rapor dışa aktarıldı",
       "API_KEY_CREATED": "API anahtarı oluşturuldu",
@@ -8384,8 +8468,10 @@
       "ACCOUNTING_EXPORTED": "Muhasebe günlüğü dışa aktarıldı",
       "WORK_ENTRY_SET": "Çalışma süresi kaydedildi",
       "WORK_ENTRY_CLEARED": "Çalışma süresi kaydı silindi",
-      "TIMESHEET_EXPORTED": "Çalışma çizelgesi dışa aktarıldı"
-    }
+      "TIMESHEET_EXPORTED": "Çalışma çizelgesi dışa aktarıldı",
+      "RETURN_DISPUTE_SETTLED": "Trientes anlaşmazlığı çözdü — fiş iptal edildi"
+    },
+    "platformActor": "Trientes kararı"
   },
   "cabinetTasks": {
     "title": "Görevler",
@@ -13554,5 +13640,149 @@
       "not_found": "Onu bulamadık.",
       "unauth": "Devam etmek için oturum açın."
     }
+  },
+  "returns": {
+    "title": "Bu satın alımı iade etme",
+    "open": "İade yap veya bir sorunu bildir",
+    "windowUntil": "İade talebinde {date} tarihine kadar bulunabilirsiniz",
+    "commentPlaceholder": "Ne oldu? Yazmak yerine sesle de anlatabilirsiniz.",
+    "addPhoto": "Fotoğraf ekle",
+    "uploading": "Yükleniyor…",
+    "photoCount": "Ekli fotoğraf: {count}",
+    "moneyNote": "Satıcı parayı platform dışında iade eder — nakit ödemeleri nakit, kart ödemelerini de yapıldıkları şekilde iade eder. Trientes para transferi yapmaz.",
+    "readTerms": "Bu alışveriş için satıcının satış kurallarını okuyun",
+    "send": "Talebi gönder",
+    "sending": "Gönderiliyor…",
+    "cancel": "İptal",
+    "pickReason": "Yukarıdan bir sebep seçin.",
+    "yourReason": "Sebep: {reason}",
+    "respondBy": "Satıcı {date} tarihine kadar yanıt verir",
+    "sellerSaid": "Satıcı şöyle cevapladı:",
+    "platformSaid": "Trientes şöyle karar verdi:",
+    "openDispute": "İtiraz aç",
+    "disputeWaiting": "Trientes bu itirazı inceliyor. Cevabı burada alacaksın.",
+    "consumerBody": "Bu ülkenin yasalarına göre nereye başvurulur:",
+    "writeToStore": "Mağazaya yaz",
+    "reason": {
+      "NOT_SUITABLE": "Bana uymuyor",
+      "DEFECT": "Kusurlu",
+      "NOT_AS_DESCRIBED": "Anlatıldığı gibi değil",
+      "SERVICE_NOT_PROVIDED": "Hizmet sağlanmadı",
+      "CLASS_CANCELLED": "Ders iptal edildi"
+    },
+    "state": {
+      "waiting": "Gönderildi — satıcı bekleniyor",
+      "overdue": "Satıcı zamanında cevap vermedi",
+      "accepted": "Satıcı iade talebini kabul etti",
+      "offered": "Satıcı başka bir yol önerdi",
+      "rejected": "Satıcı reddetti",
+      "dispute": "İtiraz açıldı",
+      "dispute_returned": "Trientes iadeyi onayladı",
+      "dispute_kept": "Trientes satıcının reddini onadı"
+    },
+    "blocked": {
+      "not_buyer": "Bu fiş hesabınla bağlantılı değil.",
+      "sale_cancelled": "Bu fiş zaten iptal edilmiş.",
+      "already_requested": "Bu alışveriş için zaten bir talep gönderdin.",
+      "no_window": "Satıcı bu alışveriş için bir iade süresi belirtmemiş.",
+      "window_closed": "Bu alışveriş için iade süresi dolmuş.",
+      "not_found": "Bu alışverişi eşleştiremedik."
+    },
+    "error": {
+      "unauth": "Talep göndermek için giriş yap.",
+      "not_found": "Bu alışverişi eşleştiremedik.",
+      "not_buyer": "Bu fiş hesabınla bağlantılı değil.",
+      "sale_cancelled": "Bu fiş zaten iptal edilmiş.",
+      "already_requested": "Bu alışveriş için zaten bir talep gönderdin.",
+      "no_window": "Satıcı bu alışveriş için bir iade süresi belirtmemiş.",
+      "window_closed": "Bu alışveriş için iade süresi dolmuş.",
+      "reason_invalid": "Bir neden seç.",
+      "comment_too_long": "Yorum çok uzun.",
+      "too_many_photos": "Çok fazla fotoğraf.",
+      "nothing_to_dispute": "Henüz itiraz edilecek bir şey yok: satıcının cevap vermek için hâlâ zamanı var.",
+      "already_disputed": "İtiraz zaten açık.",
+      "closed": "Bu talep hakkında zaten karar verildi.",
+      "too_large": "Fotoğraf çok büyük.",
+      "bad_type": "Yalnızca PNG, JPEG veya WebP.",
+      "too_many": "Aynı anda çok fazla dosya",
+      "no_file": "Bir fotoğraf seç",
+      "forbidden": "Bu fiş hesabınla bağlantılı değil",
+      "failed": "Kaydedilemedi. Yeniden dene"
+    },
+    "uploadFailed": "Fotoğraf eklenmedi: {reason}",
+    "respondByOverdue": "Satıcının {date} tarihine kadar süresi vardı ve yanıt vermedi"
+  },
+  "cabinetReturns": {
+    "title": "İadeler",
+    "subtitle": "Alıcı, fişleriniz için iade talep ediyor. Bir iadeyi kabul etmek fişi iptal eder: ürünler rafa geri döner ve kayıtlar tersine çevrilir.",
+    "empty": "Henüz iade talebi yok",
+    "row": "Fiş #{number}",
+    "respondBy": "{date} tarihine kadar cevap ver",
+    "answerTitle": "Cevabın",
+    "answerSend": "Cevabı gönder",
+    "sending": "Gönderiliyor…",
+    "notePlaceholder": "Ne teklif ediyorsun veya neden reddediyorsun Yazmak yerine dikte edebilirsin",
+    "acceptNote": "Kabul etmek fişi iptal eder ve malları aynı partiye geri döndürür. Parayı sen iade edersin, platformun dışında",
+    "yourAnswer": "Cevabın:",
+    "platformSaid": "Trientes kararı:",
+    "moneyNote": "Trientes para hareket ettirmez: iadeler ödemenin gittiği yoldan gider. Nakit, kasiyerin notuyla birlikte nakit",
+    "field": {
+      "reason": "Sebep",
+      "buyer": "Alıcı",
+      "requested": "Gönderildi",
+      "respondBy": "Cevap tarihi",
+      "respondByOverdue": "Yanıt süresi doldu"
+    },
+    "reason": {
+      "NOT_SUITABLE": "Uygun değil",
+      "DEFECT": "Arızalı",
+      "NOT_AS_DESCRIBED": "Açıklamadaki gibi değil",
+      "SERVICE_NOT_PROVIDED": "Hizmet verilmedi",
+      "CLASS_CANCELLED": "Ders iptal edildi"
+    },
+    "state": {
+      "waiting": "Cevabını bekliyor",
+      "overdue": "Süresi geçti — zamanında cevap vermedin",
+      "accepted": "İade kabul edildi, fiş iptal edildi",
+      "offered": "Başka bir yol teklif ettin",
+      "rejected": "Reddettin",
+      "dispute": "Alıcı ihtilaf açtı — kararı Trientes verir",
+      "dispute_returned": "Trientes iadeyi onayladı",
+      "dispute_kept": "Trientes, red kararınızı onayladı"
+    },
+    "noAnswer": {
+      "accepted": "Bu iadeyi kabul ettin — fiş iptal edildi",
+      "offered": "Bu talebe zaten cevap verdin",
+      "rejected": "Bu talebi zaten reddettin",
+      "dispute": "Alıcı ihtilaf açtı: buradan itibaren kararı satıcı değil, Trientes verir",
+      "dispute_returned": "Trientes iadeyi onayladı",
+      "dispute_kept": "Trientes, red kararınızı onayladı",
+      "waiting": "Cevaplamak için kasaya yetkin olmalı",
+      "overdue": "Cevaplamak için kasaya yetkin olmalı"
+    },
+    "decision": {
+      "ACCEPTED": "İadeyi kabul et",
+      "EXCHANGE": "Değişim teklif et",
+      "REPAIR": "Tamir teklif et",
+      "PARTIAL": "Kısmi geri ödeme teklif et",
+      "REJECTED": "Reddet"
+    },
+    "blocked": {
+      "pickDecision": "Yukarıdan bir cevap seç",
+      "noteRequired": "Birkaç kelime yaz: alıcı okuyacak"
+    },
+    "error": {
+      "unauth": "Oturum aç",
+      "forbidden": "Cevaplamak için kasaya yetkin olmalı",
+      "not_found": "İstek bulunamadı",
+      "already_answered": "Bu istek zaten cevaplanmış",
+      "in_dispute": "Alıcı bir uyuşmazlık açtı: buradan sonra Trientes karar verir",
+      "decision_invalid": "Bir cevap seç",
+      "note_required": "Birkaç kelime yaz: alıcı okuyacak",
+      "already_cancelled": "Bu fiş zaten iptal edilmiş",
+      "reason_required": "Birkaç kelime yaz: alıcı okuyacak",
+      "failed": "Kaydedilemedi. Yeniden dene"
+    },
+    "truncated": "Gösterilen son istekler: {count}."
   }
 }

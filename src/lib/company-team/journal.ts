@@ -204,6 +204,9 @@ export const COMPANY_ACTIONS = [
   // и отмена со встречным движением.
   "SALE_RECORDED",
   "SALE_CANCELLED",
+  "RETURN_ANSWERED",
+  "RETURN_ACCEPTED",
+  "RETURN_DISPUTE_SETTLED",
   /** Оплата записи на занятие наличными (слайс FZ): след того, кто взял деньги. */
   "CLASS_CASH_TAKEN",
   // Слайс CL: отчётность. Выгрузка — вынос данных за пределы платформы, и журнал

@@ -53,6 +53,8 @@ model User {
   accounts              Account[]
   sessions              Session[]
   companyTermsPublished CompanyTerms[]          @relation("CompanyTermsPublisher")
+  returnsRequested      ReturnRequest[]         @relation("ReturnBuyer")
+  returnsDecided        ReturnRequest[]         @relation("ReturnDecider")
   /// Трудовые договоры человека и договоры, которые он подписал от имени предприятия
   /// (слайс HK).
   employmentContracts   EmploymentContract[]    @relation("EmploymentPerson")
@@ -1033,6 +1035,11 @@ enum AdminAction {
   REJECT_COMPANY_AD
   APPROVE_MEDIA_CLAIM
   REJECT_MEDIA_CLAIM
+  /// Решение по спору о возврате (слайс HN). «Подтвердить возврат» отменяет чек
+  /// продавца, «оставить отказ» — нет; слова свои, «одобрить» тут читалось бы как
+  /// «одобрить продажу» (прецедент AQ).
+  APPROVE_RETURN_DISPUTE
+  REJECT_RETURN_DISPUTE
   // Слайс FD: признак эксперта выдаёт владелец платформы — это выдача права, видимого
   // каждому покупателю, то есть то же, что выдача прав сотруднику (AS).
   GRANT_COMPANY_EXPERT
@@ -1470,6 +1477,7 @@ model Company {
   /// «ничего не нужно»: иначе выкладка молча отняла бы кабинет у живых предприятий,
   /// которые видов деятельности не называли никогда (fail-open, приём FV).
   saleTerms           CompanyTerms[]
+  returnRequests      ReturnRequest[]
   /// Трудовые договоры предприятия и сквозной номер договора (приём `saleSeq` в CK).
   employmentContracts EmploymentContract[]
   contractSeq         Int                  @default(0)
@@ -2403,6 +2411,9 @@ enum CaseSubjectType {
   /// Обращение в поддержку (слайс GY). Объект дела — само обращение: два вопроса
   /// одного человека это две разные работы, а не две реплики в одной нитке.
   SUPPORT
+  /// Спор по возврату (слайс HN). Объект дела — сама заявка на возврат: решение
+  /// отменяет чужую продажу, и смотреть в нём нужно чек, правила и доказательства.
+  RETURN_DISPUTE
 }
 
 enum CaseStatus {
@@ -5021,6 +5032,10 @@ model Sale {
   /// Записи на занятия, оплату которых подтвердил этот чек (слайс FZ).
   classBookings ClassBooking[]  @relation("SaleClassBooking")
 
+  /// Заявка покупателя на возврат (слайс HN). Одна на чек: после отказа путь дальше —
+  /// спор, а не вторая заявка (дословно ТЗ).
+  returnRequest ReturnRequest?
+
   @@unique([companyId, number])
   @@index([companyId, createdAt])
   @@index([buyerUserId, createdAt])
@@ -7601,6 +7616,13 @@ model CountryProfile {
   noticeDays     Int?
   employmentNote String?
 
+  /// Куда покупателю обращаться по закону его страны при споре (слайс HN, ТЗ:
+  /// «покупателю показывается, куда обратиться — орган защиты потребителей, служба
+  /// примирения»). Проза, а не ключ реестра: названия и адреса у каждой страны свои, и
+  /// своя таблица органов отстала бы в тот же месяц (разборы BN, DR, EP). Пусто — строки
+  /// нет вовсе: выдумывать адрес органа нельзя.
+  consumerBody String? @db.Text
+
   /// Заметка платформы словами: что именно проверять. Показывается продавцу как есть.
   note String? @db.Text
 
@@ -8492,4 +8514,91 @@ model SelfEmployedExpense {
 
   @@index([accountId, day])
   @@index([orderId])
+}
+
+/// Причина возврата — плиткой, дословно по ТЗ: не подошло, брак, не соответствует
+/// описанию, услуга не оказана, занятие отменено. Реестр закрытый: «брак» двадцатью
+/// написаниями — это не причина, а свободный текст, который никто не сосчитает.
+enum ReturnReason {
+  NOT_SUITABLE
+  DEFECT
+  NOT_AS_DESCRIBED
+  SERVICE_NOT_PROVIDED
+  CLASS_CANCELLED
+}
+
+/// Ответ продавца. `ACCEPTED` — полный возврат, и он **отменяет чек** той же дверью, что
+/// касса (правило BI). Остальные три — договорённость словами: частичного возврата числом
+/// у нас нет, его платит эквайринг (решение CK), а обмен и ремонт в данных не выражаются
+/// вовсе. Три слова вместо одного нужны затем, что покупатель обязан прочитать, что ему
+/// предложили.
+enum ReturnDecision {
+  ACCEPTED
+  EXCHANGE
+  REPAIR
+  PARTIAL
+  REJECTED
+}
+
+/// Исход спора. `RETURNED` — платформа подтвердила возврат (чек отменён), `KEPT` — отказ
+/// продавца оставлен в силе.
+enum DisputeOutcome {
+  RETURNED
+  KEPT
+}
+
+/// Заявка покупателя на возврат (слайс HN, ТЗ «Правила продажи, возвраты и споры»).
+///
+/// Одна на чек (`saleId @unique`): после отказа путь дальше — спор, а не вторая заявка
+/// (дословно ТЗ), а две заявки означали бы, что продавец отвечает на ту, которую выбрал
+/// не покупатель (прецеденты BM, CC). После принятия чек отменён, и заявок к нему больше
+/// нет по построению.
+///
+/// Состояние **выводится из штампов** чистой `returnState` (приёмы AS, DJ): своей колонки
+/// под него нет — она разошлась бы со штампами в первый же день.
+model ReturnRequest {
+  id     String @id @default(cuid())
+  saleId String @unique
+  sale   Sale   @relation(fields: [saleId], references: [id], onDelete: Cascade)
+
+  companyId String
+  company   Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  /// Покупатель. Связь рвётся, а не каскадит: у заявки есть вторая сторона и решение
+  /// продавца, и удаление учётной записи не должно стирать документ (решение по чеку CK).
+  buyerUserId String?
+  buyerUser   User?   @relation("ReturnBuyer", fields: [buyerUserId], references: [id], onDelete: SetNull)
+
+  reason  ReturnReason
+  comment String?      @db.Text
+
+  /// Фото брака: список `{ url }` в приватном корне `RETURN_MEDIA_ROOT`. Видео нет —
+  /// приватную отдачу делает Node-процесс, он отдаёт файл целиком и без `Range` (DE).
+  photos Json?
+
+  requestedAt DateTime @default(now())
+  /// Срок ответа продавца: 3 рабочих дня тем же счётом, которым считаются сроки дел.
+  /// Счётчик виден обеим сторонам (дословно ТЗ), а просрочка заявку не закрывает —
+  /// она открывает спор.
+  respondBy   DateTime
+
+  decision     ReturnDecision?
+  decisionNote String?         @db.Text
+  decidedAt    DateTime?
+  decidedById  String?
+  decidedBy    User?           @relation("ReturnDecider", fields: [decidedById], references: [id], onDelete: SetNull)
+
+  /// Спор открывает покупатель — при отказе продавца или при его молчании дольше срока.
+  /// Дело живёт в очереди `disputes` по `subjectType = RETURN_DISPUTE`, своей колонки под
+  /// номер дела нет: связь у дела односторонняя по построению.
+  disputeOpenedAt  DateTime?
+  disputeOutcome   DisputeOutcome?
+  disputeNote      String?         @db.Text
+  disputeDecidedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([companyId, requestedAt])
+  @@index([buyerUserId, requestedAt])
 }

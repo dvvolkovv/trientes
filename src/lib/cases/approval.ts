@@ -126,3 +126,16 @@ export const REJECT_REASON_MIN = 3;
 export function rejectBlockers(reason: string): "reason_too_short"[] {
   return reason.trim().length < REJECT_REASON_MIN ? ["reason_too_short"] : [];
 }
+
+/**
+ * У каких дел причина обязательна и при утверждении. Сейчас это только спор о возврате:
+ * решение платформы читают обе стороны, и «подтверждено» без слов не объясняет им ничего
+ * (слайс HN). У прочих дел утверждение ничего не объясняет — объект сам меняется на
+ * витрине, — и требовать слова значило бы просить их впустую.
+ *
+ * Правило живёт рядом с остальными правилами подписи: экран рисует поле причины там, где
+ * действие его потребует, иначе нажатие упирается в тупик (правила BI и BG).
+ */
+export function approveNeedsReason(subjectType: CaseSubjectType): boolean {
+  return subjectType === "RETURN_DISPUTE";
+}

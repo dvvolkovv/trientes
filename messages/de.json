@@ -670,7 +670,7 @@
     },
     "queues": {
       "title": "Warteschlangen",
-      "subtitle": "{count} Fälle warten auf eine Entscheidung",
+      "subtitle": "Fälle, die auf eine Entscheidung warten: {count}",
       "oldest": "älteste — {days}T",
       "left": "fällig in {d}T {h}Std",
       "late": "überfällig",
@@ -689,7 +689,8 @@
         "ads": "Banneranzeigen",
         "domainClaims": "Domain-Ansprüche",
         "mediaClaims": "Medienrechte",
-        "support": "Support"
+        "support": "Support",
+        "disputes": "Rückgaben und Streitfälle"
       },
       "unread": "Ungelesen: {count}",
       "spam": {
@@ -857,7 +858,11 @@
         "materialMatchesClaim": "Die beanspruchte Datei ist die strittige",
         "uploaderAnswered": "Die hochladende Person hat geantwortet",
         "noAbuseSigns": "Keine Anzeichen für Missbrauch des Formulars",
-        "answeredOnPoint": "Auf die Frage eingegangen"
+        "answeredOnPoint": "Auf die Frage eingegangen",
+        "termsRead": "Die Verkaufsregeln für diesen Kauf gelesen",
+        "windowChecked": "Die Rückgabefrist anhand dieser Regeln geprüft",
+        "evidenceSeen": "Die Fotos und Aussagen des Käufers angesehen",
+        "sellerAnswerRead": "Die Antwort des Verkäufers gelesen"
       },
       "checklist": {
         "title": "Prüfungen",
@@ -953,7 +958,7 @@
           "no_targets": "Setze oben bei mindestens einer Seite ein Häkchen.",
           "email_failed": "Der Willkommensbrief konnte nicht gesendet werden — es wurde nichts übergeben.",
           "already_decided": "Der Anspruch wurde bereits entschieden.",
-          "reason_required": "Schreibe einen Grund — die Person, die die Datei hochgeladen hat, wird ihn lesen"
+          "reason_required": "Begründe die Entscheidung – der Antragsteller wird sie lesen"
         },
         "pointReport": {
           "approve": "Meldungen bestätigen — Ort von der Karte entfernen",
@@ -987,7 +992,12 @@
         "support": {
           "approve": "Als gelöst markieren",
           "reject": "Ohne Lösung schließen"
-        }
+        },
+        "dispute": {
+          "approve": "Rückgabe bestätigen",
+          "reject": "Ablehnung des Verkäufers bestätigen"
+        },
+        "reasonBoth": "Die Begründung wird für beide Ausgänge benötigt: Beide Seiten lesen sie."
       },
       "reports": {
         "title": "Meldungen",
@@ -1146,6 +1156,33 @@
         "sent": "Gesendet",
         "hint": "Die Person liest deine Antworten im obigen Verlauf; das Schließen der Anfrage schickt ihr außerdem eine Benachrichtigung in der Sprache ihres Kontos",
         "singleSignOff": "Eine Support-Anfrage braucht eine Unterschrift: Ihr Schließen veröffentlicht nichts"
+      },
+      "dispute": {
+        "title": "Rückgabe-Streitfall",
+        "receipt": "Beleg",
+        "reason": "Grund des Käufers",
+        "sellerAnswer": "Antwort des Verkäufers",
+        "silent": "stillschweigend — nicht rechtzeitig geantwortet",
+        "noPhotos": "Keine Fotos angehängt",
+        "hint": "Mit der Zustimmung bestätigen Sie die Rückgabe und heben den Beleg des Verkäufers auf; mit der Ablehnung bleibt die Weigerung in Kraft. Trientes bewegt kein Geld: Die Rückerstattung erfolgt auf demselben Weg wie die Zahlung",
+        "consumerBody": "Verbraucherschutz in {country}",
+        "state": {
+          "waiting": "wartet auf den Verkäufer",
+          "overdue": "der Verkäufer hat nicht rechtzeitig geantwortet",
+          "accepted": "vom Verkäufer akzeptiert",
+          "offered": "der Verkäufer hat eine andere Lösung angeboten",
+          "rejected": "vom Verkäufer abgelehnt",
+          "dispute": "offener Streitfall",
+          "dispute_returned": "Rückgabe bestätigt",
+          "dispute_kept": "Ablehnung bestätigt"
+        },
+        "decisionValue": {
+          "ACCEPTED": "Rückgabe akzeptiert",
+          "EXCHANGE": "Umtausch angeboten",
+          "REPAIR": "Reparatur angeboten",
+          "PARTIAL": "teilweise Rückerstattung angeboten",
+          "REJECTED": "abgelehnt"
+        }
       }
     },
     "bell": {
@@ -1224,7 +1261,8 @@
           "senior": "Leitender Prüfer",
           "kybOfficer": "KYB-Beauftragter",
           "hint": "Eine Position füllt nur die Matrix aus — die Kästchen danach manuell ankreuzen.",
-          "support": "Support"
+          "support": "Support",
+          "disputeOfficer": "Beschwerdebeauftragter"
         },
         "save": "Zugriff speichern",
         "saved": "Zugriff gespeichert.",
@@ -2278,7 +2316,8 @@
       "terms": "Verkaufsbedingungen",
       "accounting": "Buchhaltung",
       "staff": "Mitarbeitende und Verträge",
-      "timesheet": "Stundenzettel und Abrechnungen"
+      "timesheet": "Stundenzettel und Abrechnungen",
+      "returns": "Rendite"
     },
     "tileUnit": {
       "points": "{count} auf der Karte",
@@ -2311,7 +2350,8 @@
       "terms": "Version {count}",
       "accounting": "Dokumente in 30 Tagen",
       "staff": "laufende Verträge",
-      "timesheet": "Personen in diesem Monat"
+      "timesheet": "Personen in diesem Monat",
+      "returns": "wartet auf Antwort"
     },
     "tileEmpty": "noch nichts",
     "tileBadge": {
@@ -5182,6 +5222,48 @@
       "endedCompany": {
         "subject": "Vertrag beendet: {position}",
         "text": "Der letzte Arbeitstag ist vorbei; der Zugriff auf den Schreibtisch für {position} ist geschlossen."
+      }
+    },
+    "returns": {
+      "requested": {
+        "subject": "Ein Käufer bittet um Rückgabe des Belegs Nr. {number}",
+        "text": "Für Beleg Nr. {number} ist eine Rückgabeanfrage eingegangen. Antworte innerhalb von drei Werktagen – der Käufer sieht den Countdown ebenfalls"
+      },
+      "disputed": {
+        "subject": "Ein Streitfall wurde zu Beleg Nr. {number} eröffnet",
+        "text": "Der Käufer hat einen Streitfall zu Beleg Nr. {number} eröffnet. Ab hier entscheidet Trientes, nicht der Verkäufer"
+      },
+      "answer": {
+        "ACCEPTED": {
+          "subject": "Der Verkäufer hat deine Rückgabe akzeptiert",
+          "text": "Beleg Nr. {number} ist storniert. Das Geld kommt vom Verkäufer außerhalb der Plattform zurück"
+        },
+        "EXCHANGE": {
+          "subject": "Der Verkäufer bietet einen Umtausch an",
+          "text": "Der Verkäufer hat auf deine Anfrage zu Beleg Nr. {number} geantwortet und bietet einen Umtausch an"
+        },
+        "REPAIR": {
+          "subject": "Der Verkäufer bietet eine Reparatur an",
+          "text": "Der Verkäufer hat auf deine Anfrage zu Beleg Nr. {number} geantwortet und bietet eine Reparatur an"
+        },
+        "PARTIAL": {
+          "subject": "Der Verkäufer bietet eine teilweise Rückerstattung an",
+          "text": "Der Verkäufer hat auf deine Anfrage zu Beleg Nr. {number} geantwortet und bietet eine teilweise Rückerstattung an"
+        },
+        "REJECTED": {
+          "subject": "Der Verkäufer hat deine Rückgabe abgelehnt",
+          "text": "Der Verkäufer hat deine Anfrage zu Beleg Nr. {number} abgelehnt. Wenn du nicht einverstanden bist, kannst du einen Streitfall eröffnen"
+        }
+      },
+      "dispute": {
+        "returned": {
+          "subject": "Trientes hat deine Rückgabe bestätigt",
+          "text": "Beleg Nr. {number} ist storniert. Das Geld kommt vom Verkäufer außerhalb der Plattform zurück"
+        },
+        "kept": {
+          "subject": "Trientes hat die Ablehnung des Verkäufers bestätigt",
+          "text": "Wir haben den Streitfall zu Beleg Nr. {number} geprüft und die Ablehnung des Verkäufers bestätigt. Der Grund steht auf der Belegseite"
+        }
       }
     }
   },
@@ -8247,6 +8329,8 @@
       "AD_DELETED": "Banner-Element gelöscht",
       "SALE_RECORDED": "Verkauf erfasst",
       "SALE_CANCELLED": "Beleg storniert",
+      "RETURN_ANSWERED": "Eine Rückgabeanfrage beantwortet",
+      "RETURN_ACCEPTED": "Rücknahme akzeptiert — Beleg storniert",
       "CLASS_CASH_TAKEN": "Bargeld für eine Kursbuchung entnommen",
       "REPORT_EXPORTED": "Bericht exportiert",
       "API_KEY_CREATED": "API-Schlüssel erstellt",
@@ -8384,8 +8468,10 @@
       "ACCOUNTING_EXPORTED": "Buchungsjournal exportiert",
       "WORK_ENTRY_SET": "Arbeitszeit erfasst",
       "WORK_ENTRY_CLEARED": "Arbeitszeiteintrag entfernt",
-      "TIMESHEET_EXPORTED": "Stundenzettel exportiert"
-    }
+      "TIMESHEET_EXPORTED": "Stundenzettel exportiert",
+      "RETURN_DISPUTE_SETTLED": "Trientes hat den Streit beigelegt — Beleg storniert"
+    },
+    "platformActor": "Entscheidung von Trientes"
   },
   "cabinetTasks": {
     "title": "Aufgaben",
@@ -13554,5 +13640,149 @@
       "not_found": "Wir konnten das nicht finden",
       "unauth": "Melden Sie sich an, um fortzufahren"
     }
+  },
+  "returns": {
+    "title": "Diese Bestellung zurückgeben",
+    "open": "Rückgabe oder Problem melden",
+    "windowUntil": "Sie können bis {date} eine Rückgabe beantragen",
+    "commentPlaceholder": "Was ist passiert? Sie können diktieren, statt zu tippen",
+    "addPhoto": "Foto hinzufügen",
+    "uploading": "Wird hochgeladen…",
+    "photoCount": "Angehängte Fotos: {count}",
+    "moneyNote": "Der Verkäufer erstattet das Geld außerhalb der Plattform – Barzahlungen bar, Kartenzahlungen auf demselben Weg, wie sie getätigt wurden. Trientes bewegt kein Geld",
+    "readTerms": "Lesen Sie die Verkaufsbedingungen des Verkäufers für diesen Einkauf",
+    "send": "Anfrage senden",
+    "sending": "Wird gesendet…",
+    "cancel": "Abbrechen",
+    "pickReason": "Wählen Sie oben einen Grund",
+    "yourReason": "Grund: {reason}",
+    "respondBy": "Der Verkäufer antwortet bis {date}",
+    "sellerSaid": "Der Verkäufer hat geantwortet:",
+    "platformSaid": "Trientes hat entschieden:",
+    "openDispute": "Einen Streitfall eröffnen",
+    "disputeWaiting": "Trientes prüft diesen Streitfall. Sie erhalten die Antwort hier",
+    "consumerBody": "Wohin Sie sich nach dem Recht dieses Landes wenden können:",
+    "writeToStore": "An den Shop schreiben",
+    "reason": {
+      "NOT_SUITABLE": "Es passt mir nicht",
+      "DEFECT": "Es ist defekt",
+      "NOT_AS_DESCRIBED": "Es entspricht nicht der Beschreibung",
+      "SERVICE_NOT_PROVIDED": "Die Dienstleistung wurde nicht erbracht",
+      "CLASS_CANCELLED": "Der Kurs wurde abgesagt"
+    },
+    "state": {
+      "waiting": "Gesendet – auf Antwort des Verkäufers wird gewartet",
+      "overdue": "Der Verkäufer hat nicht rechtzeitig geantwortet",
+      "accepted": "Der Verkäufer hat die Rückgabe akzeptiert",
+      "offered": "Der Verkäufer hat eine andere Lösung vorgeschlagen",
+      "rejected": "Der Verkäufer hat abgelehnt",
+      "dispute": "Streitfall eröffnet",
+      "dispute_returned": "Trientes hat die Rückgabe bestätigt",
+      "dispute_kept": "Trientes hat die Ablehnung des Verkäufers bestätigt"
+    },
+    "blocked": {
+      "not_buyer": "Dieser Beleg ist nicht mit deinem Konto verknüpft.",
+      "sale_cancelled": "Dieser Beleg ist bereits storniert.",
+      "already_requested": "Du hast für diesen Kauf bereits eine Anfrage gesendet.",
+      "no_window": "Der Verkäufer hat für diesen Kauf keine Rückgabefrist angegeben.",
+      "window_closed": "Die Rückgabefrist für diesen Kauf ist abgelaufen.",
+      "not_found": "Wir konnten diesen Kauf nicht zuordnen."
+    },
+    "error": {
+      "unauth": "Melde dich an, um die Anfrage zu senden.",
+      "not_found": "Wir konnten diesen Kauf nicht zuordnen.",
+      "not_buyer": "Dieser Beleg ist nicht mit deinem Konto verknüpft.",
+      "sale_cancelled": "Dieser Beleg ist bereits storniert.",
+      "already_requested": "Du hast für diesen Kauf bereits eine Anfrage gesendet.",
+      "no_window": "Der Verkäufer hat für diesen Kauf keine Rückgabefrist angegeben.",
+      "window_closed": "Die Rückgabefrist für diesen Kauf ist abgelaufen.",
+      "reason_invalid": "Wähle einen Grund.",
+      "comment_too_long": "Der Kommentar ist zu lang.",
+      "too_many_photos": "Zu viele Fotos.",
+      "nothing_to_dispute": "Es gibt noch nichts zu beanstanden: Der Verkäufer hat noch Zeit zu antworten.",
+      "already_disputed": "Der Streitfall ist bereits eröffnet.",
+      "closed": "Diese Anfrage ist bereits entschieden.",
+      "too_large": "Das Foto ist zu groß.",
+      "bad_type": "Nur PNG, JPEG oder WebP.",
+      "too_many": "Zu viele Dateien auf einmal.",
+      "no_file": "Wähle ein Foto aus.",
+      "forbidden": "Dieser Beleg ist nicht mit deinem Konto verknüpft.",
+      "failed": "Konnte nicht gespeichert werden. Versuche es noch einmal."
+    },
+    "uploadFailed": "Foto nicht hinzugefügt: {reason}",
+    "respondByOverdue": "Der Verkäufer hatte bis {date} Zeit und hat nicht geantwortet"
+  },
+  "cabinetReturns": {
+    "title": "Rückgaben",
+    "subtitle": "Rückgabeanfragen der Käufer zu deinen Belegen. Wenn du eine Rückgabe annimmst, wird der Beleg storniert: Die Ware geht zurück ins Regal und die Buchungen werden rückgängig gemacht.",
+    "empty": "Noch keine Rückgabeanfragen",
+    "row": "Beleg Nr. {number}",
+    "respondBy": "Antwort bis {date}",
+    "answerTitle": "Deine Antwort",
+    "answerSend": "Antwort senden",
+    "sending": "Wird gesendet…",
+    "notePlaceholder": "Was bieten Sie an oder warum lehnen Sie ab? Sie können diktieren statt zu tippen",
+    "acceptNote": "Mit der Annahme heben Sie den Beleg auf und die Ware geht zurück in dasselbe Los. Das Geld erstatten Sie selbst, außerhalb der Plattform",
+    "yourAnswer": "Ihre Antwort:",
+    "platformSaid": "Trientes hat entschieden:",
+    "moneyNote": "Trientes bewegt kein Geld: Rückerstattungen gehen denselben Weg wie die Zahlung. Bargeld in bar, mit Vermerk des Kassierers",
+    "field": {
+      "reason": "Grund",
+      "buyer": "Käufer",
+      "requested": "Gesendet",
+      "respondBy": "Antwort bis",
+      "respondByOverdue": "Antwort war fällig"
+    },
+    "reason": {
+      "NOT_SUITABLE": "Passt nicht",
+      "DEFECT": "Defekt",
+      "NOT_AS_DESCRIBED": "Nicht wie beschrieben",
+      "SERVICE_NOT_PROVIDED": "Leistung nicht erbracht",
+      "CLASS_CANCELLED": "Kurs ausgefallen"
+    },
+    "state": {
+      "waiting": "Wartet auf Ihre Antwort",
+      "overdue": "Überfällig — Sie haben nicht rechtzeitig geantwortet",
+      "accepted": "Rückgabe angenommen, Beleg aufgehoben",
+      "offered": "Sie haben eine andere Lösung angeboten",
+      "rejected": "Sie haben abgelehnt",
+      "dispute": "Der Käufer hat einen Streitfall eröffnet — Trientes entscheidet",
+      "dispute_returned": "Trientes hat die Rückgabe bestätigt",
+      "dispute_kept": "Trientes hat deine Ablehnung bestätigt"
+    },
+    "noAnswer": {
+      "accepted": "Sie haben diese Rückgabe angenommen — der Beleg ist aufgehoben",
+      "offered": "Sie haben auf diese Anfrage bereits geantwortet",
+      "rejected": "Sie haben diese Anfrage bereits abgelehnt",
+      "dispute": "Der Käufer hat einen Streitfall eröffnet: Von hier an entscheidet Trientes, nicht der Verkäufer",
+      "dispute_returned": "Trientes hat die Rückgabe bestätigt",
+      "dispute_kept": "Trientes hat deine Ablehnung bestätigt.",
+      "waiting": "Sie benötigen das Kassenrecht zum Antworten",
+      "overdue": "Sie benötigen das Kassenrecht zum Antworten"
+    },
+    "decision": {
+      "ACCEPTED": "Rückgabe annehmen",
+      "EXCHANGE": "Umtausch anbieten",
+      "REPAIR": "Reparatur anbieten",
+      "PARTIAL": "Teilrückerstattung anbieten",
+      "REJECTED": "Ablehnen"
+    },
+    "blocked": {
+      "pickDecision": "Wählen Sie oben eine Antwort",
+      "noteRequired": "Schreiben Sie ein paar Worte: Der Käufer liest sie"
+    },
+    "error": {
+      "unauth": "Melden Sie sich an",
+      "forbidden": "Sie benötigen das Kassenrecht zum Antworten",
+      "not_found": "Anfrage nicht gefunden",
+      "already_answered": "Diese Anfrage wurde bereits beantwortet",
+      "in_dispute": "Der Käufer hat einen Streitfall eröffnet: Ab jetzt entscheidet Trientes",
+      "decision_invalid": "Wähle eine Antwort",
+      "note_required": "Schreibe ein paar Worte: Der Käufer liest sie",
+      "already_cancelled": "Dieser Beleg wurde bereits storniert",
+      "reason_required": "Schreibe ein paar Worte: Der Käufer liest sie",
+      "failed": "Konnte nicht gespeichert werden. Versuche es erneut"
+    },
+    "truncated": "Neueste Anfragen angezeigt: {count}."
   }
 }

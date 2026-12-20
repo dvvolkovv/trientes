@@ -670,7 +670,7 @@
     },
     "queues": {
       "title": "Code",
-      "subtitle": "{count} pratiche in attesa di una decisione",
+      "subtitle": "Pratiche in attesa di decisione: {count}",
       "oldest": "più vecchia — {days}g",
       "left": "scadenza tra {d}g {h}h",
       "late": "in ritardo",
@@ -689,7 +689,8 @@
         "ads": "Banner pubblicitari",
         "domainClaims": "Contestazioni di dominio",
         "mediaClaims": "Diritti sui media",
-        "support": "Supporto"
+        "support": "Supporto",
+        "disputes": "Resi e controversie"
       },
       "unread": "Non lette: {count}",
       "spam": {
@@ -857,7 +858,11 @@
         "materialMatchesClaim": "Il file indicato è quello contestato",
         "uploaderAnswered": "La persona che lo ha caricato ha risposto",
         "noAbuseSigns": "Nessun segno che il modulo venga abusato",
-        "answeredOnPoint": "Risposta sul punto della domanda"
+        "answeredOnPoint": "Risposta sul punto della domanda",
+        "termsRead": "Hai letto le condizioni di vendita di questo acquisto",
+        "windowChecked": "Hai verificato il periodo di reso rispetto a tali condizioni",
+        "evidenceSeen": "Hai esaminato le foto e le parole dell'acquirente",
+        "sellerAnswerRead": "Hai letto la risposta del venditore"
       },
       "checklist": {
         "title": "Verifiche",
@@ -953,7 +958,7 @@
           "no_targets": "Seleziona almeno una pagina nella sezione sopra.",
           "email_failed": "La lettera di benvenuto non può essere inviata — non è stato consegnato nulla.",
           "already_decided": "La richiesta è già stata decisa.",
-          "reason_required": "Scrivi un motivo — lo leggerà la persona che ha caricato il file"
+          "reason_required": "Scrivi il motivo — il richiedente lo leggerà"
         },
         "pointReport": {
           "approve": "Conferma le segnalazioni — togli il luogo dalla mappa",
@@ -987,7 +992,12 @@
         "support": {
           "approve": "Segna come risolto",
           "reject": "Chiudi senza risolvere"
-        }
+        },
+        "dispute": {
+          "approve": "Conferma il reso",
+          "reject": "Conferma il rifiuto del venditore"
+        },
+        "reasonBoth": "Il motivo è obbligatorio in entrambi i casi: entrambe le parti lo leggono"
       },
       "reports": {
         "title": "Segnalazioni",
@@ -1146,6 +1156,33 @@
         "sent": "Inviato",
         "hint": "La persona legge le tue risposte nella conversazione sopra; chiudere la richiesta invia anche una notifica nella lingua della loro area personale",
         "singleSignOff": "Una richiesta di supporto richiede una sola firma: chiuderla non pubblica nulla"
+      },
+      "dispute": {
+        "title": "Controversia sul reso",
+        "receipt": "Scontrino",
+        "reason": "Motivo dell'acquirente",
+        "sellerAnswer": "Risposta del venditore",
+        "silent": "silenzioso — non ha risposto in tempo",
+        "noPhotos": "Nessuna foto allegata",
+        "hint": "L'approvazione conferma il reso e annulla lo scontrino del venditore; il rifiuto lascia valido il rifiuto. Trientes non sposta denaro: il rimborso segue lo stesso canale del pagamento",
+        "consumerBody": "Tutela dei consumatori in {country}",
+        "state": {
+          "waiting": "in attesa del venditore",
+          "overdue": "il venditore non ha risposto in tempo",
+          "accepted": "accettato dal venditore",
+          "offered": "il venditore ha proposto un'alternativa",
+          "rejected": "rifiutato dal venditore",
+          "dispute": "controversia aperta",
+          "dispute_returned": "reso confermato",
+          "dispute_kept": "rifiuto confermato"
+        },
+        "decisionValue": {
+          "ACCEPTED": "ha accettato il reso",
+          "EXCHANGE": "ha offerto uno scambio",
+          "REPAIR": "ha offerto una riparazione",
+          "PARTIAL": "ha offerto un rimborso parziale",
+          "REJECTED": "ha rifiutato"
+        }
       }
     },
     "bell": {
@@ -1224,7 +1261,8 @@
           "senior": "Revisore senior",
           "kybOfficer": "Responsabile KYB",
           "hint": "Una posizione compila solo la matrice — spunta a mano le caselle in seguito.",
-          "support": "Supporto"
+          "support": "Supporto",
+          "disputeOfficer": "Responsabile controversie"
         },
         "save": "Salva accesso",
         "saved": "Accesso salvato.",
@@ -2278,7 +2316,8 @@
       "terms": "Condizioni di vendita",
       "accounting": "Contabilità",
       "staff": "Staff e contratti",
-      "timesheet": "Timesheet e maturazione"
+      "timesheet": "Timesheet e maturazione",
+      "returns": "Resi"
     },
     "tileUnit": {
       "points": "{count} sulla mappa",
@@ -2311,7 +2350,8 @@
       "terms": "versione {count}",
       "accounting": "documenti in 30 giorni",
       "staff": "contratti in vigore",
-      "timesheet": "persone questo mese"
+      "timesheet": "persone questo mese",
+      "returns": "in attesa di risposta"
     },
     "tileEmpty": "ancora niente",
     "tileBadge": {
@@ -5183,6 +5223,48 @@
         "subject": "Contratto terminato: {position}",
         "text": "L’ultimo giorno di lavoro è passato; l’accesso all’area personale per {position} è stato chiuso."
       }
+    },
+    "returns": {
+      "requested": {
+        "subject": "Un acquirente chiede il reso per lo scontrino #{number}",
+        "text": "È arrivata una richiesta di reso per lo scontrino #{number}. Rispondi entro tre giorni lavorativi: anche l'acquirente vede il conto alla rovescia"
+      },
+      "disputed": {
+        "subject": "È stata aperta una controversia sullo scontrino #{number}",
+        "text": "L'acquirente ha aperto una controversia sullo scontrino #{number}. Da questo momento decide Trientes, non il venditore"
+      },
+      "answer": {
+        "ACCEPTED": {
+          "subject": "Il venditore ha accettato il tuo reso",
+          "text": "Lo scontrino #{number} è annullato. Il rimborso ti arriva dal venditore, al di fuori della piattaforma"
+        },
+        "EXCHANGE": {
+          "subject": "Il venditore propone uno scambio",
+          "text": "Il venditore ha risposto alla tua richiesta per lo scontrino #{number} e propone uno scambio"
+        },
+        "REPAIR": {
+          "subject": "Il venditore propone una riparazione",
+          "text": "Il venditore ha risposto alla tua richiesta per lo scontrino #{number} e propone una riparazione"
+        },
+        "PARTIAL": {
+          "subject": "Il venditore propone un rimborso parziale",
+          "text": "Il venditore ha risposto alla tua richiesta per lo scontrino #{number} e propone un rimborso parziale"
+        },
+        "REJECTED": {
+          "subject": "Il venditore ha rifiutato il tuo reso",
+          "text": "Il venditore ha rifiutato la tua richiesta per lo scontrino #{number}. Se non sei d'accordo, puoi aprire una contestazione"
+        }
+      },
+      "dispute": {
+        "returned": {
+          "subject": "Trientes ha confermato il tuo reso",
+          "text": "Lo scontrino #{number} è annullato. Il rimborso ti arriva dal venditore, al di fuori della piattaforma"
+        },
+        "kept": {
+          "subject": "Trientes ha confermato il rifiuto del venditore",
+          "text": "Abbiamo esaminato la contestazione sullo scontrino #{number} e confermato il rifiuto del venditore. Il motivo è nella pagina dello scontrino"
+        }
+      }
     }
   },
   "captcha": {
@@ -5294,7 +5376,7 @@
       "home": "Casa e giardino",
       "beauty": "Bellezza",
       "health": "Salute",
-      "auto": "Automotive",
+      "auto": "Auto e moto",
       "industrial": "Attrezzature industriali",
       "materials": "Materiali",
       "agriculture": "Agricoltura",
@@ -8247,6 +8329,8 @@
       "AD_DELETED": "Elemento banner eliminato",
       "SALE_RECORDED": "Vendita registrata",
       "SALE_CANCELLED": "Scontrino annullato",
+      "RETURN_ANSWERED": "Risposta a una richiesta di reso",
+      "RETURN_ACCEPTED": "Accettato un reso — scontrino annullato",
       "CLASS_CASH_TAKEN": "Contanti incassati per una prenotazione di lezione",
       "REPORT_EXPORTED": "Report esportato",
       "API_KEY_CREATED": "Chiave API emessa",
@@ -8384,8 +8468,10 @@
       "ACCOUNTING_EXPORTED": "Registro delle registrazioni esportato",
       "WORK_ENTRY_SET": "Orario di lavoro registrato",
       "WORK_ENTRY_CLEARED": "Registrazione orario di lavoro rimossa",
-      "TIMESHEET_EXPORTED": "Foglio presenze esportato"
-    }
+      "TIMESHEET_EXPORTED": "Foglio presenze esportato",
+      "RETURN_DISPUTE_SETTLED": "Trientes ha risolto la controversia — scontrino annullato"
+    },
+    "platformActor": "Decisione di Trientes"
   },
   "cabinetTasks": {
     "title": "Attività",
@@ -13554,5 +13640,149 @@
       "not_found": "Non siamo riusciti a trovarlo",
       "unauth": "Accedi per continuare"
     }
+  },
+  "returns": {
+    "title": "Reso di questo acquisto",
+    "open": "Restituisci o segnala un problema",
+    "windowUntil": "Puoi chiedere un reso fino al {date}.",
+    "commentPlaceholder": "Cos'è successo? Puoi dettare invece di scrivere.",
+    "addPhoto": "Aggiungi foto",
+    "uploading": "Caricamento…",
+    "photoCount": "Foto allegate: {count}",
+    "moneyNote": "Il venditore restituisce i soldi fuori dalla piattaforma — contanti in contanti, i pagamenti con carta nello stesso modo in cui sono stati effettuati. Trientes non muove denaro.",
+    "readTerms": "Leggi le regole di vendita del venditore per questo acquisto",
+    "send": "Invia la richiesta",
+    "sending": "Invio…",
+    "cancel": "Annulla",
+    "pickReason": "Scegli un motivo qui sopra.",
+    "yourReason": "Motivo: {reason}",
+    "respondBy": "Il venditore risponde entro il {date}.",
+    "sellerSaid": "Il venditore ha risposto:",
+    "platformSaid": "Trientes ha deciso:",
+    "openDispute": "Apri una controversia",
+    "disputeWaiting": "Trientes sta esaminando questa controversia. Riceverai la risposta qui.",
+    "consumerBody": "Dove rivolgerti secondo la legge di questo paese:",
+    "writeToStore": "Scrivi al negozio",
+    "reason": {
+      "NOT_SUITABLE": "Non fa per me",
+      "DEFECT": "È difettoso",
+      "NOT_AS_DESCRIBED": "Non corrisponde alla descrizione",
+      "SERVICE_NOT_PROVIDED": "Il servizio non è stato fornito",
+      "CLASS_CANCELLED": "La lezione è stata annullata"
+    },
+    "state": {
+      "waiting": "Inviata — in attesa del venditore",
+      "overdue": "Il venditore non ha risposto in tempo",
+      "accepted": "Il venditore ha accettato il reso",
+      "offered": "Il venditore ha proposto un’altra soluzione",
+      "rejected": "Il venditore ha rifiutato",
+      "dispute": "Controversia aperta",
+      "dispute_returned": "Trientes ha confermato il reso",
+      "dispute_kept": "Trientes ha confermato il rifiuto del venditore"
+    },
+    "blocked": {
+      "not_buyer": "Questo scontrino non è collegato al tuo account",
+      "sale_cancelled": "Questo scontrino è già annullato",
+      "already_requested": "Hai già inviato una richiesta per questo acquisto",
+      "no_window": "Il venditore non ha indicato un periodo di reso per questo acquisto",
+      "window_closed": "Il periodo di reso per questo acquisto è terminato",
+      "not_found": "Non siamo riusciti ad abbinare questo acquisto"
+    },
+    "error": {
+      "unauth": "Accedi per inviare la richiesta",
+      "not_found": "Non siamo riusciti ad abbinare questo acquisto",
+      "not_buyer": "Questo scontrino non è collegato al tuo account",
+      "sale_cancelled": "Questo scontrino è già annullato",
+      "already_requested": "Hai già inviato una richiesta per questo acquisto",
+      "no_window": "Il venditore non ha indicato un periodo di reso per questo acquisto",
+      "window_closed": "Il periodo di reso per questo acquisto è terminato",
+      "reason_invalid": "Scegli un motivo",
+      "comment_too_long": "Il commento è troppo lungo",
+      "too_many_photos": "Troppe foto",
+      "nothing_to_dispute": "Non c’è ancora nulla da contestare: il venditore ha ancora tempo per rispondere",
+      "already_disputed": "La controversia è già aperta",
+      "closed": "Questa richiesta è già stata decisa",
+      "too_large": "La foto è troppo grande",
+      "bad_type": "Solo PNG, JPEG o WebP",
+      "too_many": "Troppi file in una volta sola",
+      "no_file": "Scegli una foto",
+      "forbidden": "Questo scontrino non è collegato al tuo account",
+      "failed": "Impossibile salvare. Riprova"
+    },
+    "uploadFailed": "Foto non aggiunta: {reason}",
+    "respondByOverdue": "Il venditore aveva tempo fino al {date} e non ha risposto"
+  },
+  "cabinetReturns": {
+    "title": "Resi",
+    "subtitle": "Richieste di reso degli acquirenti per i tuoi scontrini. Accettare un reso annulla lo scontrino: la merce torna sullo scaffale e le registrazioni vengono stornate.",
+    "empty": "Ancora nessuna richiesta di reso",
+    "row": "Scontrino n. {number}",
+    "respondBy": "Rispondi entro il {date}",
+    "answerTitle": "La tua risposta",
+    "answerSend": "Invia la risposta",
+    "sending": "Invio…",
+    "notePlaceholder": "Cosa offri o perché rifiuti Il reso? Puoi dettare invece di scrivere.",
+    "acceptNote": "Accettare annulla lo scontrino e restituisce la merce allo stesso lotto. I soldi li restituisci tu, fuori dalla piattaforma.",
+    "yourAnswer": "La tua risposta:",
+    "platformSaid": "Trientes ha deciso:",
+    "moneyNote": "Trientes non muove denaro: i rimborsi seguono il canale del pagamento. Contanti in contanti, con la nota del cassiere.",
+    "field": {
+      "reason": "Motivo",
+      "buyer": "Acquirente",
+      "requested": "Inviata",
+      "respondBy": "Rispondi entro",
+      "respondByOverdue": "Risposta dovuta"
+    },
+    "reason": {
+      "NOT_SUITABLE": "Non va bene",
+      "DEFECT": "Difettoso",
+      "NOT_AS_DESCRIBED": "Non conforme alla descrizione",
+      "SERVICE_NOT_PROVIDED": "Servizio non erogato",
+      "CLASS_CANCELLED": "Lezione annullata"
+    },
+    "state": {
+      "waiting": "In attesa della tua risposta",
+      "overdue": "In ritardo — non hai risposto in tempo",
+      "accepted": "Reso accettato, scontrino annullato",
+      "offered": "Hai proposto un'altra soluzione",
+      "rejected": "Hai rifiutato",
+      "dispute": "L'acquirente ha aperto una controversia — decide Trientes",
+      "dispute_returned": "Trientes ha confermato il reso",
+      "dispute_kept": "Trientes ha confermato il tuo rifiuto"
+    },
+    "noAnswer": {
+      "accepted": "Hai accettato questo reso — lo scontrino è annullato.",
+      "offered": "Hai già risposto a questa richiesta.",
+      "rejected": "Hai già rifiutato questa richiesta.",
+      "dispute": "L'acquirente ha aperto una controversia: da qui decide Trientes, non il venditore.",
+      "dispute_returned": "Trientes ha confermato il reso.",
+      "dispute_kept": "Trientes ha confermato il tuo rifiuto.",
+      "waiting": "Ti serve il diritto di cassa per rispondere.",
+      "overdue": "Ti serve il diritto di cassa per rispondere."
+    },
+    "decision": {
+      "ACCEPTED": "Accetta il reso",
+      "EXCHANGE": "Offri uno scambio",
+      "REPAIR": "Offri una riparazione",
+      "PARTIAL": "Offri un rimborso parziale",
+      "REJECTED": "Rifiuta"
+    },
+    "blocked": {
+      "pickDecision": "Scegli una risposta qui sopra",
+      "noteRequired": "Scrivi qualche parola: l'acquirente le leggerà"
+    },
+    "error": {
+      "unauth": "Accedi",
+      "forbidden": "Ti serve il permesso di cassa per rispondere",
+      "not_found": "Richiesta non trovata",
+      "already_answered": "Questa richiesta ha già una risposta",
+      "in_dispute": "L'acquirente ha aperto una disputa: da qui decide Trientes",
+      "decision_invalid": "Scegli una risposta",
+      "note_required": "Scrivi qualche parola: l'acquirente le leggerà",
+      "already_cancelled": "Questo scontrino è già annullato",
+      "reason_required": "Scrivi qualche parola: l'acquirente le leggerà",
+      "failed": "Impossibile salvare. Riprova"
+    },
+    "truncated": "Ultime richieste mostrate: {count}."
   }
 }

@@ -670,7 +670,7 @@
     },
     "queues": {
       "title": "Filas",
-      "subtitle": "{count} casos aguardando decisão",
+      "subtitle": "Casos aguardando decisão: {count}",
       "oldest": "mais antigo — {days}d",
       "left": "vence em {d}d {h}h",
       "late": "atrasado",
@@ -689,7 +689,8 @@
         "ads": "Anúncios de banner",
         "domainClaims": "Reivindicações de domínio",
         "mediaClaims": "Direitos de mídia",
-        "support": "Suporte"
+        "support": "Suporte",
+        "disputes": "Devoluções e disputas"
       },
       "unread": "Não lidos: {count}",
       "spam": {
@@ -857,7 +858,11 @@
         "materialMatchesClaim": "O arquivo reivindicado é o que está em disputa",
         "uploaderAnswered": "A pessoa que o enviou respondeu",
         "noAbuseSigns": "Não há sinais de abuso do formulário",
-        "answeredOnPoint": "Respondeu exatamente à pergunta"
+        "answeredOnPoint": "Respondeu exatamente à pergunta",
+        "termsRead": "Leu as regras de venda desta compra",
+        "windowChecked": "Verificou o prazo de devolução de acordo com essas regras",
+        "evidenceSeen": "Analisou as fotos e as palavras do comprador",
+        "sellerAnswerRead": "Leu a resposta do vendedor"
       },
       "checklist": {
         "title": "Verificações",
@@ -953,7 +958,7 @@
           "no_targets": "Marque ao menos uma página na seção acima.",
           "email_failed": "A carta de boas-vindas não pôde ser enviada — nada foi entregue.",
           "already_decided": "A reivindicação já foi decidida.",
-          "reason_required": "Escreva um motivo — a pessoa que enviou o arquivo vai lê-lo"
+          "reason_required": "Escreva o motivo — o solicitante irá ler"
         },
         "pointReport": {
           "approve": "Confirmar relatos — remover o local do mapa",
@@ -987,7 +992,12 @@
         "support": {
           "approve": "Marcar como resolvido",
           "reject": "Fechar sem resolver"
-        }
+        },
+        "dispute": {
+          "approve": "Confirmar a devolução",
+          "reject": "Manter a recusa do vendedor"
+        },
+        "reasonBoth": "O motivo é obrigatório em qualquer resultado: ambos os lados o leem."
       },
       "reports": {
         "title": "Relatos",
@@ -1146,6 +1156,33 @@
         "sent": "Enviado",
         "hint": "A pessoa lê suas respostas no tópico acima; encerrar a solicitação também envia a ela um aviso no idioma do painel",
         "singleSignOff": "Uma solicitação de suporte precisa de uma assinatura: encerrá-la não publica nada"
+      },
+      "dispute": {
+        "title": "Disputa de devolução",
+        "receipt": "Comprovante",
+        "reason": "Motivo do comprador",
+        "sellerAnswer": "Resposta do vendedor",
+        "silent": "silencioso — não respondeu a tempo",
+        "noPhotos": "Nenhuma foto anexada",
+        "hint": "Aprovar confirma a devolução e cancela o recebimento do vendedor; rejeitar mantém a recusa em vigor. A Trientes não movimenta dinheiro: o reembolso segue o mesmo caminho do pagamento",
+        "consumerBody": "Proteção ao consumidor em {country}",
+        "state": {
+          "waiting": "aguardando o vendedor",
+          "overdue": "o vendedor não respondeu a tempo",
+          "accepted": "aceito pelo vendedor",
+          "offered": "o vendedor ofereceu outra solução",
+          "rejected": "recusado pelo vendedor",
+          "dispute": "disputa aberta",
+          "dispute_returned": "devolução confirmada",
+          "dispute_kept": "recusa mantida"
+        },
+        "decisionValue": {
+          "ACCEPTED": "aceitou a devolução",
+          "EXCHANGE": "ofereceu troca",
+          "REPAIR": "ofereceu conserto",
+          "PARTIAL": "ofereceu reembolso parcial",
+          "REJECTED": "recusou"
+        }
       }
     },
     "bell": {
@@ -1224,7 +1261,8 @@
           "senior": "Revisor sênior",
           "kybOfficer": "Oficial de KYB",
           "hint": "Um cargo apenas preenche a matriz — marque as caixas manualmente depois.",
-          "support": "Suporte"
+          "support": "Suporte",
+          "disputeOfficer": "Agente de disputas"
         },
         "save": "Salvar acesso",
         "saved": "Acesso salvo.",
@@ -2278,7 +2316,8 @@
       "terms": "Termos de venda",
       "accounting": "Contabilidade",
       "staff": "Equipe e contratos",
-      "timesheet": "Folha de ponto e lançamentos"
+      "timesheet": "Folha de ponto e lançamentos",
+      "returns": "Devoluções"
     },
     "tileUnit": {
       "points": "{count} no mapa",
@@ -2311,7 +2350,8 @@
       "terms": "versão {count}",
       "accounting": "documentos em 30 dias",
       "staff": "contratos em vigor",
-      "timesheet": "pessoas neste mês"
+      "timesheet": "pessoas neste mês",
+      "returns": "aguardando resposta"
     },
     "tileEmpty": "ainda nada",
     "tileBadge": {
@@ -5182,6 +5222,48 @@
       "endedCompany": {
         "subject": "Contrato encerrado: {position}",
         "text": "O último dia de trabalho passou; o acesso ao painel para {position} foi fechado."
+      }
+    },
+    "returns": {
+      "requested": {
+        "subject": "Um comprador pede para devolver o recibo nº {number}",
+        "text": "Chegou um pedido de devolução para o recibo nº {number}. Responda em até três dias úteis — o comprador também vê a contagem regressiva."
+      },
+      "disputed": {
+        "subject": "Foi aberta uma disputa sobre o recibo nº {number}",
+        "text": "O comprador abriu uma disputa sobre o recibo nº {number}. A partir daqui quem decide é a Trientes, não o vendedor."
+      },
+      "answer": {
+        "ACCEPTED": {
+          "subject": "O vendedor aceitou sua devolução",
+          "text": "O recibo nº {number} foi cancelado. O dinheiro volta do vendedor, fora da plataforma."
+        },
+        "EXCHANGE": {
+          "subject": "O vendedor oferece uma troca",
+          "text": "O vendedor respondeu ao seu pedido para o recibo nº {number} e oferece uma troca."
+        },
+        "REPAIR": {
+          "subject": "O vendedor oferece um conserto",
+          "text": "O vendedor respondeu ao seu pedido para o recibo nº {number} e oferece um conserto."
+        },
+        "PARTIAL": {
+          "subject": "O vendedor oferece um reembolso parcial",
+          "text": "O vendedor respondeu à sua solicitação para o recibo nº {number} e oferece um reembolso parcial"
+        },
+        "REJECTED": {
+          "subject": "O vendedor recusou sua devolução",
+          "text": "O vendedor recusou sua solicitação para o recibo nº {number}. Se você não concorda, pode abrir uma disputa"
+        }
+      },
+      "dispute": {
+        "returned": {
+          "subject": "A Trientes confirmou sua devolução",
+          "text": "O recibo nº {number} foi cancelado. O dinheiro volta do vendedor, fora da plataforma"
+        },
+        "kept": {
+          "subject": "A Trientes manteve a recusa do vendedor",
+          "text": "Analisamos a disputa sobre o recibo nº {number} e mantivemos a recusa do vendedor. O motivo está na página do recibo"
+        }
       }
     }
   },
@@ -8247,6 +8329,8 @@
       "AD_DELETED": "Item do banner excluído",
       "SALE_RECORDED": "Venda registrada",
       "SALE_CANCELLED": "Recibo cancelado",
+      "RETURN_ANSWERED": "Respondeu a uma solicitação de devolução",
+      "RETURN_ACCEPTED": "Aceitou uma devolução — recibo cancelado",
       "CLASS_CASH_TAKEN": "Dinheiro retirado para reserva de aula",
       "REPORT_EXPORTED": "Relatório exportado",
       "API_KEY_CREATED": "Chave de API emitida",
@@ -8384,8 +8468,10 @@
       "ACCOUNTING_EXPORTED": "Diário de lançamentos exportado",
       "WORK_ENTRY_SET": "Hora de trabalho registrada",
       "WORK_ENTRY_CLEARED": "Registro de hora de trabalho removido",
-      "TIMESHEET_EXPORTED": "Planilha de horas exportada"
-    }
+      "TIMESHEET_EXPORTED": "Planilha de horas exportada",
+      "RETURN_DISPUTE_SETTLED": "A Trientes resolveu a disputa — recibo cancelado"
+    },
+    "platformActor": "Decisão da Trientes"
   },
   "cabinetTasks": {
     "title": "Tarefas",
@@ -13554,5 +13640,149 @@
       "not_found": "Não conseguimos encontrar isso.",
       "unauth": "Entre para continuar."
     }
+  },
+  "returns": {
+    "title": "Devolver esta compra",
+    "open": "Devolver ou relatar um problema",
+    "windowUntil": "Você pode pedir devolução até {date}",
+    "commentPlaceholder": "O que aconteceu? Você pode ditar em vez de digitar.",
+    "addPhoto": "Adicionar foto",
+    "uploading": "Enviando…",
+    "photoCount": "Fotos anexadas: {count}",
+    "moneyNote": "O vendedor devolve o dinheiro fora da plataforma — dinheiro em espécie, pagamentos no cartão do mesmo jeito que foram feitos. A Trientes não movimenta dinheiro.",
+    "readTerms": "Leia as regras de venda do vendedor para esta compra",
+    "send": "Enviar solicitação",
+    "sending": "Enviando…",
+    "cancel": "Cancelar",
+    "pickReason": "Escolha um motivo acima.",
+    "yourReason": "Motivo: {reason}",
+    "respondBy": "O vendedor responde até {date}",
+    "sellerSaid": "O vendedor respondeu:",
+    "platformSaid": "A Trientes decidiu:",
+    "openDispute": "Abrir disputa",
+    "disputeWaiting": "A Trientes está analisando esta disputa. Você receberá a resposta aqui.",
+    "consumerBody": "Onde recorrer pela lei deste país:",
+    "writeToStore": "Escrever para a loja",
+    "reason": {
+      "NOT_SUITABLE": "Não serve para mim",
+      "DEFECT": "Está com defeito",
+      "NOT_AS_DESCRIBED": "Não é como foi descrito",
+      "SERVICE_NOT_PROVIDED": "O serviço não foi prestado",
+      "CLASS_CANCELLED": "A aula foi cancelada"
+    },
+    "state": {
+      "waiting": "Enviado — aguardando o vendedor",
+      "overdue": "O vendedor não respondeu a tempo",
+      "accepted": "O vendedor aceitou a devolução",
+      "offered": "O vendedor ofereceu outra solução",
+      "rejected": "O vendedor recusou",
+      "dispute": "Disputa aberta",
+      "dispute_returned": "A Trientes confirmou a devolução",
+      "dispute_kept": "A Trientes manteve a recusa do vendedor"
+    },
+    "blocked": {
+      "not_buyer": "Este comprovante não está vinculado à sua conta.",
+      "sale_cancelled": "Este comprovante já foi cancelado.",
+      "already_requested": "Você já enviou uma solicitação para esta compra.",
+      "no_window": "O vendedor não definiu um prazo de devolução para esta compra.",
+      "window_closed": "O prazo de devolução para esta compra acabou.",
+      "not_found": "Não conseguimos localizar esta compra."
+    },
+    "error": {
+      "unauth": "Entre para enviar a solicitação.",
+      "not_found": "Não conseguimos localizar esta compra.",
+      "not_buyer": "Este comprovante não está vinculado à sua conta.",
+      "sale_cancelled": "Este comprovante já foi cancelado.",
+      "already_requested": "Você já enviou uma solicitação para esta compra.",
+      "no_window": "O vendedor não definiu um prazo de devolução para esta compra.",
+      "window_closed": "O prazo de devolução para esta compra acabou.",
+      "reason_invalid": "Escolha um motivo.",
+      "comment_too_long": "O comentário está longo demais.",
+      "too_many_photos": "Fotos demais.",
+      "nothing_to_dispute": "Ainda não há nada para contestar: o vendedor ainda tem tempo para responder.",
+      "already_disputed": "A disputa já está aberta.",
+      "closed": "Esta solicitação já foi decidida.",
+      "too_large": "A foto é grande demais.",
+      "bad_type": "Apenas PNG, JPEG ou WebP.",
+      "too_many": "Arquivos demais de uma vez.",
+      "no_file": "Escolha uma foto.",
+      "forbidden": "Este comprovante não está vinculado à sua conta.",
+      "failed": "Não foi possível salvar. Tente novamente."
+    },
+    "uploadFailed": "Foto não adicionada: {reason}",
+    "respondByOverdue": "O vendedor tinha até {date} e não respondeu"
+  },
+  "cabinetReturns": {
+    "title": "Devoluções",
+    "subtitle": "Solicitações de devolução dos compradores para seus recibos. Aceitar uma devolução cancela o recibo: os produtos voltam para a prateleira e os lançamentos são estornados.",
+    "empty": "Ainda não há solicitações de devolução",
+    "row": "Comprovante nº{number}",
+    "respondBy": "Responda até {date}",
+    "answerTitle": "Sua resposta",
+    "answerSend": "Enviar resposta",
+    "sending": "Enviando…",
+    "notePlaceholder": "O que você oferece ou por que recusa? Você pode ditar em vez de digitar.",
+    "acceptNote": "Aceitar cancela o comprovante e devolve os itens para o mesmo lote. O dinheiro você devolve por conta própria, fora da plataforma.",
+    "yourAnswer": "Sua resposta:",
+    "platformSaid": "A Trientes decidiu:",
+    "moneyNote": "A Trientes não movimenta dinheiro: reembolsos seguem o mesmo caminho do pagamento. Dinheiro em dinheiro, com a nota do caixa.",
+    "field": {
+      "reason": "Motivo",
+      "buyer": "Comprador",
+      "requested": "Enviado",
+      "respondBy": "Responder até",
+      "respondByOverdue": "Resposta em atraso"
+    },
+    "reason": {
+      "NOT_SUITABLE": "Não serve",
+      "DEFECT": "Com defeito",
+      "NOT_AS_DESCRIBED": "Diferente da descrição",
+      "SERVICE_NOT_PROVIDED": "Serviço não prestado",
+      "CLASS_CANCELLED": "Aula cancelada"
+    },
+    "state": {
+      "waiting": "Aguardando sua resposta",
+      "overdue": "Atrasado — você não respondeu a tempo",
+      "accepted": "Devolução aceita, recibo cancelado",
+      "offered": "Você ofereceu outra solução",
+      "rejected": "Você recusou",
+      "dispute": "O comprador abriu uma disputa — a Trientes decide",
+      "dispute_returned": "A Trientes confirmou a devolução",
+      "dispute_kept": "A Trientes manteve sua recusa"
+    },
+    "noAnswer": {
+      "accepted": "Você aceitou esta devolução — o recibo está cancelado.",
+      "offered": "Você já respondeu a esta solicitação.",
+      "rejected": "Você já recusou esta solicitação.",
+      "dispute": "O comprador abriu uma disputa: daqui em diante quem decide é a Trientes, não o vendedor.",
+      "dispute_returned": "A Trientes confirmou a devolução.",
+      "dispute_kept": "A Trientes manteve sua recusa",
+      "waiting": "Você precisa da permissão de caixa para responder.",
+      "overdue": "Você precisa da permissão de caixa para responder."
+    },
+    "decision": {
+      "ACCEPTED": "Aceitar a devolução",
+      "EXCHANGE": "Oferecer troca",
+      "REPAIR": "Oferecer conserto",
+      "PARTIAL": "Oferecer reembolso parcial",
+      "REJECTED": "Recusar"
+    },
+    "blocked": {
+      "pickDecision": "Escolha uma resposta acima.",
+      "noteRequired": "Escreva algumas palavras: o comprador vai ler."
+    },
+    "error": {
+      "unauth": "Entre na sua conta.",
+      "forbidden": "Você precisa da permissão de caixa para responder.",
+      "not_found": "Solicitação não encontrada.",
+      "already_answered": "Esta solicitação já foi respondida.",
+      "in_dispute": "O comprador abriu uma disputa: daqui em diante a Trientes decide.",
+      "decision_invalid": "Escolha uma resposta.",
+      "note_required": "Escreva algumas palavras: o comprador vai ler.",
+      "already_cancelled": "Este recibo já foi cancelado",
+      "reason_required": "Escreva algumas palavras: o comprador vai ler",
+      "failed": "Não foi possível salvar. Tente novamente"
+    },
+    "truncated": "Últimas solicitações exibidas: {count}"
   }
 }

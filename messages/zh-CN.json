@@ -670,7 +670,7 @@
     },
     "queues": {
       "title": "队列",
-      "subtitle": "{count} 个案件等待决策",
+      "subtitle": "等待决策的案件：{count}",
       "oldest": "最早 — {days}天",
       "left": "距截止 {d}天 {h}小时",
       "late": "逾期",
@@ -689,7 +689,8 @@
         "ads": "横幅广告",
         "domainClaims": "域名认领",
         "mediaClaims": "媒体权利",
-        "support": "客服"
+        "support": "客服",
+        "disputes": "退货和争议"
       },
       "unread": "未读: {count}",
       "spam": {
@@ -857,7 +858,11 @@
         "materialMatchesClaim": "被主张的文件与争议对象一致",
         "uploaderAnswered": "上传者已回复",
         "noAbuseSigns": "无表单被滥用的迹象",
-        "answeredOnPoint": "已针对问题进行回答"
+        "answeredOnPoint": "已针对问题进行回答",
+        "termsRead": "已阅读本次购买的销售规则",
+        "windowChecked": "已根据这些规则核对退货期限",
+        "evidenceSeen": "已查看买家的照片和说明",
+        "sellerAnswerRead": "已阅读卖家的答复"
       },
       "checklist": {
         "title": "检查",
@@ -953,7 +958,7 @@
           "no_targets": "在上面的部分至少勾选一个页面。",
           "email_failed": "欢迎信未能发送—没有移交任何内容。",
           "already_decided": "该认领已作出决定。",
-          "reason_required": "请写明原因——上传文件的人会阅读"
+          "reason_required": "请写明原因——申请人将会看到"
         },
         "pointReport": {
           "approve": "确认举报——将该地点从地图移除",
@@ -987,7 +992,12 @@
         "support": {
           "approve": "标记为已解决",
           "reject": "关闭为未解决"
-        }
+        },
+        "dispute": {
+          "approve": "确认退货",
+          "reject": "维持卖家的拒绝决定"
+        },
+        "reasonBoth": "无论结果如何都必须填写原因：双方都会看到"
       },
       "reports": {
         "title": "举报",
@@ -1146,6 +1156,33 @@
         "sent": "已发送",
         "hint": "用户会在上方的对话中查看你的回复；关闭该请求时，还会按其账户语言向其发送一条通知",
         "singleSignOff": "一个支持请求只需一个签名：关闭它不会公开任何内容"
+      },
+      "dispute": {
+        "title": "退货争议",
+        "receipt": "收据",
+        "reason": "买家理由",
+        "sellerAnswer": "卖家回复",
+        "silent": "沉默 — 未及时回复",
+        "noPhotos": "未附加照片",
+        "hint": "批准将确认退货并取消卖家的收据；拒绝则维持拒绝决定。Trientes 不转移资金：退款将按照原支付路径退回",
+        "consumerBody": "{country} 的消费者保护机构",
+        "state": {
+          "waiting": "等待卖家回复",
+          "overdue": "卖家未在规定时间内回复",
+          "accepted": "卖家已接受",
+          "offered": "卖家提出了其他方式",
+          "rejected": "卖家已拒绝",
+          "dispute": "争议处理中",
+          "dispute_returned": "退货已确认",
+          "dispute_kept": "拒绝已维持"
+        },
+        "decisionValue": {
+          "ACCEPTED": "已接受退货",
+          "EXCHANGE": "已提出更换",
+          "REPAIR": "已提出维修",
+          "PARTIAL": "已提出部分退款",
+          "REJECTED": "已拒绝"
+        }
       }
     },
     "bell": {
@@ -1224,7 +1261,8 @@
           "senior": "高级审核员",
           "kybOfficer": "KYB 专员",
           "hint": "职位只用于预填矩阵——之后请手动勾选。",
-          "support": "客服"
+          "support": "客服",
+          "disputeOfficer": "争议专员"
         },
         "save": "保存访问权限",
         "saved": "已保存访问权限.",
@@ -2278,7 +2316,8 @@
       "terms": "销售条款",
       "accounting": "会计",
       "staff": "员工和合同",
-      "timesheet": "工时表和应计项目"
+      "timesheet": "工时表和应计项目",
+      "returns": "退货"
     },
     "tileUnit": {
       "points": "地图上{count}个",
@@ -2311,7 +2350,8 @@
       "terms": "版本 {count}",
       "accounting": "30天内的文件",
       "staff": "有效合同",
-      "timesheet": "本月人数"
+      "timesheet": "本月人数",
+      "returns": "等待回复"
     },
     "tileEmpty": "尚无内容",
     "tileBadge": {
@@ -5182,6 +5222,48 @@
       "endedCompany": {
         "subject": "合同已结束：{position}",
         "text": "最后一个工作日已过；{position} 的账户访问已关闭"
+      }
+    },
+    "returns": {
+      "requested": {
+        "subject": "一位买家请求退还收据 #{number}",
+        "text": "收到收据 #{number} 的退货请求。请在三个工作日内答复——买家也能看到倒计时"
+      },
+      "disputed": {
+        "subject": "关于收据 #{number} 的争议已被发起",
+        "text": "买家就收据 #{number} 发起了争议。从现在起由 Trientes 作出决定，而不是卖家"
+      },
+      "answer": {
+        "ACCEPTED": {
+          "subject": "卖家已接受你的退货",
+          "text": "收据 #{number} 已取消。款项由卖家在平台之外退还给你"
+        },
+        "EXCHANGE": {
+          "subject": "卖家提出换货",
+          "text": "卖家已回复你关于收据 #{number} 的请求，并提出换货"
+        },
+        "REPAIR": {
+          "subject": "卖家提出维修",
+          "text": "卖家已回复你关于收据 #{number} 的请求，并提出维修"
+        },
+        "PARTIAL": {
+          "subject": "卖家提出部分退款",
+          "text": "卖家已回复你关于收据 #{number} 的请求，并提出部分退款"
+        },
+        "REJECTED": {
+          "subject": "卖家拒绝了你的退货",
+          "text": "卖家拒绝了你关于收据 #{number} 的请求。如果你不同意，可以发起争议"
+        }
+      },
+      "dispute": {
+        "returned": {
+          "subject": "Trientes 确认了你的退货",
+          "text": "收据 #{number} 已取消。款项由卖家在平台之外退还给你"
+        },
+        "kept": {
+          "subject": "Trientes 维持了卖家的拒绝决定",
+          "text": "我们已审核关于收据 #{number} 的争议，并维持卖家的拒绝决定。原因见收据页面"
+        }
       }
     }
   },
@@ -8247,6 +8329,8 @@
       "AD_DELETED": "横幅条目已删除",
       "SALE_RECORDED": "已记录销售",
       "SALE_CANCELLED": "小票已取消",
+      "RETURN_ANSWERED": "已回复退货请求",
+      "RETURN_ACCEPTED": "已接受退货 — 收据已作废",
       "CLASS_CASH_TAKEN": "为课程预订收取现金",
       "REPORT_EXPORTED": "报表已导出",
       "API_KEY_CREATED": "API 密钥已生成",
@@ -8384,8 +8468,10 @@
       "ACCOUNTING_EXPORTED": "记账日志已导出",
       "WORK_ENTRY_SET": "工作时间已记录",
       "WORK_ENTRY_CLEARED": "工作时间记录已删除",
-      "TIMESHEET_EXPORTED": "工时表已导出"
-    }
+      "TIMESHEET_EXPORTED": "工时表已导出",
+      "RETURN_DISPUTE_SETTLED": "Trientes 已解决争议 — 收据已取消"
+    },
+    "platformActor": "Trientes 决策"
   },
   "cabinetTasks": {
     "title": "任务",
@@ -13554,5 +13640,149 @@
       "not_found": "我们没能找到对应内容",
       "unauth": "请先登录以继续"
     }
+  },
+  "returns": {
+    "title": "退回此商品",
+    "open": "退货或报告问题",
+    "windowUntil": "你可以在 {date} 之前申请退货",
+    "commentPlaceholder": "发生了什么事？你可以用语音输入代替打字",
+    "addPhoto": "添加照片",
+    "uploading": "正在上传…",
+    "photoCount": "已附加照片：{count}",
+    "moneyNote": "卖家在平台外退款——现金以现金退回，刷卡按原支付方式退回。Trientes 不经手资金",
+    "readTerms": "阅读卖家的本次购买销售规则",
+    "send": "发送请求",
+    "sending": "正在发送…",
+    "cancel": "取消",
+    "pickReason": "在上方选择一个原因",
+    "yourReason": "原因：{reason}",
+    "respondBy": "卖家将在 {date} 前答复",
+    "sellerSaid": "卖家的答复：",
+    "platformSaid": "Trientes 的决定：",
+    "openDispute": "发起争议",
+    "disputeWaiting": "Trientes 正在处理此争议。你会在这里看到结果",
+    "consumerBody": "根据该国法律你可以联系的机构：",
+    "writeToStore": "联系商店",
+    "reason": {
+      "NOT_SUITABLE": "不适合我",
+      "DEFECT": "有故障",
+      "NOT_AS_DESCRIBED": "与描述不符",
+      "SERVICE_NOT_PROVIDED": "服务未提供",
+      "CLASS_CANCELLED": "课程已取消"
+    },
+    "state": {
+      "waiting": "已发送 — 正在等待卖家",
+      "overdue": "卖家未在规定时间内答复",
+      "accepted": "卖家已接受退货",
+      "offered": "卖家提出了其他方案",
+      "rejected": "卖家已拒绝",
+      "dispute": "争议已发起",
+      "dispute_returned": "Trientes 确认退货",
+      "dispute_kept": "Trientes 维持了卖家的拒绝"
+    },
+    "blocked": {
+      "not_buyer": "此收据未关联到你的账号",
+      "sale_cancelled": "此收据已被取消",
+      "already_requested": "你已经为这笔购买提交过请求",
+      "no_window": "卖家未为这笔购买设定退货期限",
+      "window_closed": "这笔购买的退货期限已过",
+      "not_found": "我们无法匹配到这笔购买"
+    },
+    "error": {
+      "unauth": "登录后才能发送请求",
+      "not_found": "我们无法匹配到这笔购买",
+      "not_buyer": "此收据未关联到你的账号",
+      "sale_cancelled": "此收据已被取消",
+      "already_requested": "你已经为这笔购买提交过请求",
+      "no_window": "卖家未为这笔购买设定退货期限",
+      "window_closed": "这笔购买的退货期限已过",
+      "reason_invalid": "请选择一个原因",
+      "comment_too_long": "评论太长",
+      "too_many_photos": "照片太多",
+      "nothing_to_dispute": "目前没有可申诉的内容：卖家仍有时间进行回复",
+      "already_disputed": "争议已开启",
+      "closed": "该申请已处理完毕",
+      "too_large": "照片文件太大",
+      "bad_type": "只支持 PNG、JPEG 或 WebP",
+      "too_many": "一次上传的文件太多",
+      "no_file": "请选择一张照片",
+      "forbidden": "此小票未与您的账户关联",
+      "failed": "无法保存，请重试"
+    },
+    "uploadFailed": "照片未添加：{reason}",
+    "respondByOverdue": "卖家应在 {date} 前回复，但未作答"
+  },
+  "cabinetReturns": {
+    "title": "退货",
+    "subtitle": "买家申请退回你的小票。接受退货会取消小票：商品会回到货架上，且分录会被冲销",
+    "empty": "还没有退货请求",
+    "row": "小票 #{number}",
+    "respondBy": "请在 {date} 前答复",
+    "answerTitle": "你的答复",
+    "answerSend": "发送答复",
+    "sending": "正在发送…",
+    "notePlaceholder": "你打算如何处理，或为何拒绝？你也可以用语音输入代替打字",
+    "acceptNote": "接受退货会取消小票并将货物退回原批次。退款需由你在平台外自行处理",
+    "yourAnswer": "你的答复：",
+    "platformSaid": "Trientes 的决定：",
+    "moneyNote": "Trientes 不代为划转资金：退款需按原支付路径进行。现金退款用收银员的备注说明",
+    "field": {
+      "reason": "原因",
+      "buyer": "买家",
+      "requested": "发起时间",
+      "respondBy": "答复截止",
+      "respondByOverdue": "回复已逾期"
+    },
+    "reason": {
+      "NOT_SUITABLE": "不合适",
+      "DEFECT": "有瑕疵/故障",
+      "NOT_AS_DESCRIBED": "与描述不符",
+      "SERVICE_NOT_PROVIDED": "未提供服务",
+      "CLASS_CANCELLED": "课程已取消"
+    },
+    "state": {
+      "waiting": "等待你答复",
+      "overdue": "已逾期——你未在规定时间内答复",
+      "accepted": "已接受退货，小票已取消",
+      "offered": "你提出了其他解决方案",
+      "rejected": "你已拒绝",
+      "dispute": "买家已发起争议——由 Trientes 裁决",
+      "dispute_returned": "Trientes 已确认退货",
+      "dispute_kept": "Trientes 维持了你的拒绝"
+    },
+    "noAnswer": {
+      "accepted": "你已接受此退货——小票已作废",
+      "offered": "你已经回复过此请求",
+      "rejected": "你已经拒绝过此请求",
+      "dispute": "买家已发起争议：从现在起由 Trientes 裁决，而不是卖家",
+      "dispute_returned": "Trientes 已确认退货",
+      "dispute_kept": "Trientes 维持了你的拒绝",
+      "waiting": "你需要拥有收银权限才能回复",
+      "overdue": "你需要拥有收银权限才能回复"
+    },
+    "decision": {
+      "ACCEPTED": "接受退货",
+      "EXCHANGE": "提供换货",
+      "REPAIR": "提供维修",
+      "PARTIAL": "提供部分退款",
+      "REJECTED": "拒绝"
+    },
+    "blocked": {
+      "pickDecision": "请在上方选择一个回复",
+      "noteRequired": "写几句话：买家会看到这些内容"
+    },
+    "error": {
+      "unauth": "请登录",
+      "forbidden": "你需要拥有收银权限才能回复",
+      "not_found": "未找到该请求",
+      "already_answered": "该请求已被回复",
+      "in_dispute": "买家已发起争议：从现在起由 Trientes 裁决",
+      "decision_invalid": "请选择一个回复",
+      "note_required": "写几句话：买家会看到这些内容",
+      "already_cancelled": "该小票已作废",
+      "reason_required": "写几句话：买家会看到这些内容",
+      "failed": "无法保存 请重试"
+    },
+    "truncated": "已显示的最新请求数量：{count}."
   }
 }

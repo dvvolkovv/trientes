@@ -57,6 +57,8 @@ let publicUsername = "";
 let serviceId = "";
 let contractId = "";
 let selfEmployedOrderId = "";
+let returnSaleId = "";
+let returnRequestId = "";
 
 test.beforeAll(async () => {
   const suffix = randomBytes(4).toString("hex");
@@ -659,6 +661,53 @@ test.beforeAll(async () => {
     },
   });
 
+  // Чек с живой заявкой на возврат (слайс HN): у заявки в строке стоят причина, состояние
+  // и срок ответа, а на странице — сетка фактов, фото и пять плиток ответа. Пустой раздел
+  // мерить бессмысленно (находка CC).
+  const returnSale = await prisma.sale.create({
+    data: {
+      companyId,
+      number: 90001,
+      warehouseId,
+      currency: "EUR",
+      listTotal: 40,
+      total: 40,
+      cashbackTotal: 0,
+      taxTotal: 0,
+      payment: "CASH",
+      status: "COMPLETED",
+      buyerUserId: userId,
+      buyerClaimedAt: new Date(),
+      createdById: userId,
+      lines: {
+        create: [
+          {
+            productId,
+            name: "Товар проверки ширины с непрерывным-словом-подлиннее",
+            unit: "pcs",
+            qty: 1,
+            listPrice: 40,
+            price: 40,
+            cashbackAmount: 0,
+          },
+        ],
+      },
+    },
+  });
+  returnSaleId = returnSale.id;
+  const returnRequest = await prisma.returnRequest.create({
+    data: {
+      saleId: returnSale.id,
+      companyId,
+      buyerUserId: userId,
+      reason: "DEFECT",
+      comment: "Не-включается-совсем-и-непрерывное-слово-подлиннее-для-проверки-переноса",
+      requestedAt: new Date(),
+      respondBy: new Date(Date.now() + 2 * 864e5),
+    },
+  });
+  returnRequestId = returnRequest.id;
+
   // Профиль специалиста с направлением (слайс GF): пустой список мерить
   // бессмысленно (находка CC), а самая плотная сетка кабинета — форма
   // направления: плитки профессий, зона и неделя семь на три.
@@ -1033,6 +1082,9 @@ test("экраны кабинета предприятия не ездят по 
     `/ru/u/${publicUsername}`,
     // Свои чеки покупателя (слайс CK).
     "/ru/cabinet/receipts",
+    // Свой чек с живой заявкой на возврат (слайс HN): состояние, срок и фото в одной
+    // узкой колонке — пустой лист мерить бессмысленно (находка CC).
+    `/ru/cabinet/receipts/${returnSaleId}`,
     // Профиль специалиста (слайс DB): плитки профессий, редактор графика семь на
     // три и список часовых поясов — самая плотная сетка личного кабинета.
     "/ru/cabinet/specialist",
@@ -1120,6 +1172,10 @@ test("экраны кабинета предприятия не ездят по 
     // репликой и значком непрочитанного, то есть длинные строки в узкой колонке.
     `${base}/products/${productId}/supply`,
     `${base}/sales`,
+    // Возвраты (слайс HN): список заявок с причиной и сроком и страница заявки — сетка
+    // фактов, слова покупателя неразрывным словом и пять плиток ответа.
+    `${base}/returns`,
+    `${base}/returns/${returnRequestId}`,
     // Отчётность (слайс CL): сводка, выгрузка и ключи API — таблиц на экране больше
     // всего, и сюда же пришёл период с двумя полями даты.
     `${base}/reports`,

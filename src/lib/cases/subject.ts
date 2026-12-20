@@ -476,5 +476,47 @@ export async function loadSubject(
         ],
       };
     }
+    // Спор о возврате (слайс HN): «объект» — сама заявка, и смотреть в ней нужно чек,
+    // причину, срок ответа и то, что ответил продавец. Публичной стороны у заявки нет
+    // вовсе, поэтому `href: null`: чек — предъявитель, и ссылка на него из дела открывала
+    // бы чужой документ всякому, кто дело видит.
+    case "RETURN_DISPUTE": {
+      const req = await prisma.returnRequest.findUnique({
+        where: { id: subjectId },
+        select: {
+          reason: true,
+          comment: true,
+          requestedAt: true,
+          respondBy: true,
+          decision: true,
+          decisionNote: true,
+          decidedAt: true,
+          disputeOpenedAt: true,
+          buyerUserId: true,
+          buyerUser: { select: { username: true } },
+          company: { select: { displayName: true, legalName: true } },
+          sale: { select: { number: true, total: true, currency: true, status: true, termsVersion: true } },
+        },
+      });
+      if (!req) return null;
+      const company = req.company.displayName ?? req.company.legalName;
+      return {
+        title: `${company}: #${req.sale.number}`,
+        applicantUserId: req.buyerUserId,
+        href: null,
+        fields: [
+          { label: "receipt", value: `#${req.sale.number} · ${Number(req.sale.total)} ${req.sale.currency}` },
+          { label: "seller", value: company },
+          { label: "buyer", value: req.buyerUser?.username ? `@${req.buyerUser.username}` : "—" },
+          { label: "reason", value: req.reason },
+          { label: "requested", value: day(req.requestedAt) },
+          { label: "respondBy", value: day(req.respondBy) },
+          { label: "sellerAnswer", value: req.decision ?? "—" },
+          { label: "disputeOpened", value: req.disputeOpenedAt ? day(req.disputeOpenedAt) : "—" },
+          { label: "termsVersion", value: req.sale.termsVersion ? `v${req.sale.termsVersion}` : "—" },
+          { label: "saleStatus", value: req.sale.status },
+        ],
+      };
+    }
   }
 }

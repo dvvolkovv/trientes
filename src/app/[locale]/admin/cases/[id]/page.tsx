@@ -15,6 +15,7 @@ import { CaseDocuments, type CaseDocumentItem } from "@/components/admin/case-do
 import { CaseDecision } from "@/components/admin/case-decision";
 import { CaseReports } from "@/components/admin/case-reports";
 import { CaseAd } from "@/components/admin/case-ad";
+import { readConsumerBody, readReturnById } from "@/lib/returns/read";
 import { CaseDomainClaim } from "@/components/admin/case-domain-claim";
 import { CaseMediaClaim } from "@/components/admin/case-media-claim";
 import { buildCompanyCard, type CardAd } from "@/lib/company-card/view";
@@ -26,7 +27,7 @@ import { loadSubject } from "@/lib/cases/subject";
 import { parseAttachments } from "@/lib/cases/attachments";
 import { TEMPLATE_KEYS, unreadCount } from "@/lib/cases/messages";
 import { checklistFor, checklistProgress } from "@/lib/cases/checklists";
-import { approvalBlockers, isSoleSignOff, needsSecondSignature } from "@/lib/cases/approval";
+import { approvalBlockers, approveNeedsReason, isSoleSignOff, needsSecondSignature } from "@/lib/cases/approval";
 import { syncCaseDocuments } from "@/lib/cases/documents";
 import { pickLocale } from "@/lib/locales";
 import { queueOfSubject } from "@/lib/cases/queues";
@@ -45,6 +46,9 @@ export default async function AdminCasePage({
   const { locale, id } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("admin");
+  // Причина возврата — выбор покупателя, и своего, третьего написания у платформы
+  // быть не должно (болезнь BQ, разбор FD): берём ярлыки продавца.
+  const tReturn = await getTranslations("cabinetReturns");
   // Темы обращений живут в своей области, а не внутри `admin`: их читает и кабинет
   // человека. Без отдельного переводчика `t("support.topic.…")` искал бы
   // `admin.support.topic.…` и печатал ключ на экране (болезнь DG, DJ, BF — поймано
@@ -162,6 +166,12 @@ export default async function AdminCasePage({
           },
         })
       : null;
+
+  // Спор о возврате: заявка покупателя со словами, фото и ответом продавца (слайс HN).
+  // Доказательства посредник обязан посмотреть — это пункт его листа проверок.
+  const dispute =
+    c.subjectType === "RETURN_DISPUTE" ? await readReturnById(c.subjectId) : null;
+  const disputeConsumer = dispute ? await readConsumerBody(dispute.companyId) : null;
 
   // Жалоба правообладателя: сам материал, довод и где он стоял (слайс EK).
   const mediaClaim =
@@ -413,6 +423,14 @@ export default async function AdminCasePage({
                 approve: t("case.decision.support.approve"),
                 reject: t("case.decision.support.reject"),
               }
+          : c.subjectType === "RETURN_DISPUTE"
+            ? {
+                // «Одобрить» значит «возврат подтверждён, чек отменяется»; «отклонить» —
+                // «отказ продавца оставлен в силе». Безымянное «одобрить» читалось бы как
+                // «одобрить продажу» (прецедент AQ, слайс HN).
+                approve: t("case.decision.dispute.approve"),
+                reject: t("case.decision.dispute.reject"),
+              }
             : { approve: t("case.decision.approve"), reject: t("case.decision.reject") };
 
   let sectionNo = 0;
@@ -561,6 +579,54 @@ export default async function AdminCasePage({
               </p>
               <p className="text-[11px] leading-snug text-muted">{t("case.support.hint")}</p>
               <p className="text-[11px] leading-snug text-muted">{t("case.support.singleSignOff")}</p>
+            </div>
+          </CaseSection>
+        ) : null}
+
+        {dispute ? (
+          <CaseSection
+            n={nextNo()}
+            title={t("case.dispute.title")}
+            summary={t(`case.dispute.state.${dispute.state}`)}
+            open
+          >
+            <div className="flex flex-col gap-2 text-[12.5px] leading-snug">
+              <p>
+                {t("case.dispute.receipt")}: <span className="num">#{dispute.saleNumber}</span> ·{" "}
+                <span className="num">{dispute.total}</span> {dispute.currency} · {dispute.payment}
+              </p>
+              <p>
+                {t("case.dispute.reason")}: {tReturn(`reason.${dispute.reason}`)}
+              </p>
+              {dispute.comment ? (
+                <p className="whitespace-pre-wrap break-words">{dispute.comment}</p>
+              ) : null}
+              {dispute.photos.length > 0 ? (
+                <div className="flex flex-wrap gap-2">
+                  {dispute.photos.map((p) => (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img key={p.url} src={p.url} alt="" className="h-28 w-28 rounded-[12px] object-cover" />
+                  ))}
+                </div>
+              ) : (
+                <p className="text-[11px] text-muted">{t("case.dispute.noPhotos")}</p>
+              )}
+              <p className="text-[11px] text-muted">
+                {t("case.dispute.sellerAnswer")}:{" "}
+                {dispute.decision ? t(`case.dispute.decisionValue.${dispute.decision}`) : t("case.dispute.silent")}
+              </p>
+              {dispute.decisionNote ? (
+                <p className="whitespace-pre-wrap break-words rounded-[12px] bg-card-alt p-2">
+                  {dispute.decisionNote}
+                </p>
+              ) : null}
+              <p className="text-[11px] leading-snug text-muted">{t("case.dispute.hint")}</p>
+              {disputeConsumer ? (
+                <p className="whitespace-pre-wrap text-[11px] leading-snug text-muted">
+                  {t("case.dispute.consumerBody", { country: disputeConsumer.country })}:{" "}
+                  {disputeConsumer.body}
+                </p>
+              ) : null}
             </div>
           </CaseSection>
         ) : null}
@@ -812,12 +878,14 @@ export default async function AdminCasePage({
               reviewBlockers={reviewBlocks}
               wouldBeSole={isSoleSignOff(gate)}
               canDecide={canDecide}
+              approveNeedsReason={approveNeedsReason(c.subjectType)}
               labels={{
                 review: t("case.decision.review"),
                 reviewedBy: t.raw("case.decision.reviewedBy") as string,
                 approve: decisionLabels.approve,
                 reject: decisionLabels.reject,
                 reasonPlaceholder: t("case.decision.reasonPlaceholder"),
+                reasonBoth: t("case.decision.reasonBoth"),
                 soleHint: t("case.decision.soleHint"),
                 rejectHint: t("case.decision.rejectHint"),
                 closedWithoutDecision: t("case.decision.closedWithoutDecision"),

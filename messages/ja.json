@@ -670,7 +670,7 @@
     },
     "queues": {
       "title": "キュー",
-      "subtitle": "{count} 件の案件が決定待ち",
+      "subtitle": "判断待ちの案件数: {count}",
       "oldest": "最古 — {days}日",
       "left": "期限まで {d}日 {h}時間",
       "late": "期限超過",
@@ -689,7 +689,8 @@
         "ads": "バナー広告",
         "domainClaims": "ドメイン申請",
         "mediaClaims": "メディア権利",
-        "support": "サポート"
+        "support": "サポート",
+        "disputes": "返品および紛争"
       },
       "unread": "未読: {count}",
       "spam": {
@@ -857,7 +858,11 @@
         "materialMatchesClaim": "申し立ての対象ファイルが問題のものと一致している",
         "uploaderAnswered": "アップロード者が回答した",
         "noAbuseSigns": "フォームの悪用の兆候はない",
-        "answeredOnPoint": "質問の要点に答えている"
+        "answeredOnPoint": "質問の要点に答えている",
+        "termsRead": "この購入の販売ルールを読んだ",
+        "windowChecked": "そのルールに照らして返品期間を確認した",
+        "evidenceSeen": "購入者の写真とコメントを確認した",
+        "sellerAnswerRead": "販売者の回答を読んだ"
       },
       "checklist": {
         "title": "チェック",
@@ -953,7 +958,7 @@
           "no_targets": "上のセクションで少なくとも1ページにチェックを入れてください",
           "email_failed": "ウェルカムレターを送信できませんでした — 何も引き渡されませんでした",
           "already_decided": "この申請はすでに決定済みです",
-          "reason_required": "理由を書いてください — ファイルをアップロードした人が読みます"
+          "reason_required": "理由を記入してください — 申請者が目を通します"
         },
         "pointReport": {
           "approve": "報告を承認 — 地図から場所を外す",
@@ -987,7 +992,12 @@
         "support": {
           "approve": "解決済みにする",
           "reject": "未解決のままクローズする"
-        }
+        },
+        "dispute": {
+          "approve": "返品を承認する",
+          "reject": "販売者の拒否を支持する"
+        },
+        "reasonBoth": "どちらの結果でも理由は必須です: 両者が目を通します"
       },
       "reports": {
         "title": "報告",
@@ -1146,6 +1156,33 @@
         "sent": "送信済み",
         "hint": "ユーザーは上のスレッドであなたの返信を読みます。リクエストをクローズすると、キャビネットの言語で1件の通知も送信されます",
         "singleSignOff": "サポート依頼には1件の承認が必要です。クローズしても何も公開されません"
+      },
+      "dispute": {
+        "title": "返品に関する紛争",
+        "receipt": "領収書",
+        "reason": "購入者の理由",
+        "sellerAnswer": "販売者の回答",
+        "silent": "無回答 — 期限内に回答なし",
+        "noPhotos": "写真は添付されていません",
+        "hint": "承認すると返品を確定し、販売者の領収書を取り消します。却下すると販売者の拒否が有効のまま残ります。Trientes は送金を行いません。返金は支払い時と同じ経路で行われます",
+        "consumerBody": "{country} の消費者保護機関",
+        "state": {
+          "waiting": "販売者の回答待ち",
+          "overdue": "販売者が期限内に回答しませんでした",
+          "accepted": "販売者が受け入れました",
+          "offered": "販売者が別の方法を提案しました",
+          "rejected": "販売者が拒否しました",
+          "dispute": "紛争中",
+          "dispute_returned": "返品が確定しました",
+          "dispute_kept": "拒否が維持されました"
+        },
+        "decisionValue": {
+          "ACCEPTED": "返品を受け入れた",
+          "EXCHANGE": "交換を提案",
+          "REPAIR": "修理を提案",
+          "PARTIAL": "一部返金を提案",
+          "REJECTED": "拒否"
+        }
       }
     },
     "bell": {
@@ -1224,7 +1261,8 @@
           "senior": "上級レビュアー",
           "kybOfficer": "KYB 担当者",
           "hint": "役職はマトリクスを埋めるだけです—後で手動でチェックを付けてください.",
-          "support": "サポート"
+          "support": "サポート",
+          "disputeOfficer": "紛争担当官"
         },
         "save": "アクセスを保存",
         "saved": "アクセスを保存しました.",
@@ -2278,7 +2316,8 @@
       "terms": "販売条件",
       "accounting": "会計",
       "staff": "スタッフと契約",
-      "timesheet": "タイムシートと累積"
+      "timesheet": "タイムシートと累積",
+      "returns": "返品"
     },
     "tileUnit": {
       "points": "{count}件（地図上）",
@@ -2311,7 +2350,8 @@
       "terms": "バージョン{count}",
       "accounting": "過去30日間の書類",
       "staff": "有効な契約",
-      "timesheet": "今月の人数"
+      "timesheet": "今月の人数",
+      "returns": "回答待ち"
     },
     "tileEmpty": "まだありません",
     "tileBadge": {
@@ -5182,6 +5222,48 @@
       "endedCompany": {
         "subject": "契約終了: {position}",
         "text": "最終勤務日が過ぎました。{position}のキャビネットアクセスは停止されています"
+      }
+    },
+    "returns": {
+      "requested": {
+        "subject": "購入者がレシート#{number}の返品を希望しています",
+        "text": "レシート#{number}の返品リクエストが届きました。3営業日以内に回答してください — 購入者側にも同じカウントダウンが表示されています"
+      },
+      "disputed": {
+        "subject": "レシート#{number}について紛争が開始されました",
+        "text": "購入者がレシート#{number}について紛争を開始しました。この段階からは、販売者ではなくTrientesが判断します"
+      },
+      "answer": {
+        "ACCEPTED": {
+          "subject": "販売者があなたの返品を承諾しました",
+          "text": "レシート#{number}はキャンセルされます。返金はプラットフォーム外で販売者から行われます"
+        },
+        "EXCHANGE": {
+          "subject": "販売者が交換を提案しています",
+          "text": "販売者がレシート#{number}に関するあなたのリクエストに回答し、交換を提案しています"
+        },
+        "REPAIR": {
+          "subject": "販売者が修理を提案しています",
+          "text": "販売者がレシート#{number}に関するあなたのリクエストに回答し、修理を提案しています"
+        },
+        "PARTIAL": {
+          "subject": "販売者が一部返金を提案しています",
+          "text": "販売者がレシート#{number}に関するあなたのリクエストに回答し、一部返金を提案しています"
+        },
+        "REJECTED": {
+          "subject": "販売者があなたの返品を拒否しました",
+          "text": "販売者がレシート#{number}に関するあなたのリクエストを拒否しました。納得できない場合は、紛争を開始できます"
+        }
+      },
+      "dispute": {
+        "returned": {
+          "subject": "Trientesがあなたの返品を承認しました",
+          "text": "レシート#{number}はキャンセルされます。返金はプラットフォーム外で販売者から行われます"
+        },
+        "kept": {
+          "subject": "Trientesが販売者の拒否を支持しました",
+          "text": "レシート#{number}に関する紛争を審査した結果、販売者の返品拒否を支持しました。理由はレシートのページに記載されています"
+        }
       }
     }
   },
@@ -8247,6 +8329,8 @@
       "AD_DELETED": "バナー項目が削除されました",
       "SALE_RECORDED": "販売を記録しました",
       "SALE_CANCELLED": "レシートを取り消しました",
+      "RETURN_ANSWERED": "返品リクエストに回答",
+      "RETURN_ACCEPTED": "返品を承諾 — 領収書を取消し",
       "CLASS_CASH_TAKEN": "クラス予約の現金支払いを受領",
       "REPORT_EXPORTED": "レポートをエクスポートしました",
       "API_KEY_CREATED": "APIキーを発行しました",
@@ -8384,8 +8468,10 @@
       "ACCOUNTING_EXPORTED": "仕訳帳をエクスポート",
       "WORK_ENTRY_SET": "勤務時間を記録しました",
       "WORK_ENTRY_CLEARED": "勤務時間の記録を削除しました",
-      "TIMESHEET_EXPORTED": "タイムシートをエクスポートしました"
-    }
+      "TIMESHEET_EXPORTED": "タイムシートをエクスポートしました",
+      "RETURN_DISPUTE_SETTLED": "Trientes が紛争を解決 — レシートはキャンセルされました"
+    },
+    "platformActor": "Trientes の決定"
   },
   "cabinetTasks": {
     "title": "タスク",
@@ -13554,5 +13640,149 @@
       "not_found": "見つかりませんでした",
       "unauth": "続行するにはサインインしてください"
     }
+  },
+  "returns": {
+    "title": "この購入品を返品する",
+    "open": "返品または問題を報告",
+    "windowUntil": "返品を依頼できるのは{date}までです。",
+    "commentPlaceholder": "何が起きましたか？文字入力の代わりに音声入力も使えます。",
+    "addPhoto": "写真を追加",
+    "uploading": "アップロード中…",
+    "photoCount": "添付した写真: {count}",
+    "moneyNote": "販売者はプラットフォーム外で返金します — 現金は現金で、カード支払いは支払い時と同じ方法です。Trientesはお金のやり取りを行いません。",
+    "readTerms": "この購入の販売者の販売ルールを読む",
+    "send": "リクエストを送信",
+    "sending": "送信中…",
+    "cancel": "キャンセル",
+    "pickReason": "上から理由を選んでください",
+    "yourReason": "理由: {reason}",
+    "respondBy": "販売者の回答期限は {date} です",
+    "sellerSaid": "販売者の回答:",
+    "platformSaid": "Trientesの判断:",
+    "openDispute": "異議を申し立てる",
+    "disputeWaiting": "Trientesがこの異議を確認中です。結果はここに表示されます",
+    "consumerBody": "この国の法律で定められた相談先:",
+    "writeToStore": "ストアに連絡",
+    "reason": {
+      "NOT_SUITABLE": "自分には合わない",
+      "DEFECT": "不良品である",
+      "NOT_AS_DESCRIBED": "説明と違っている",
+      "SERVICE_NOT_PROVIDED": "サービスが提供されなかった",
+      "CLASS_CANCELLED": "クラスが中止された"
+    },
+    "state": {
+      "waiting": "送信済み — 販売者の回答待ち",
+      "overdue": "販売者が期限内に回答しなかった",
+      "accepted": "販売者が返品を承諾した",
+      "offered": "販売者が別の対応を提案した",
+      "rejected": "販売者が拒否した",
+      "dispute": "異議申し立て中",
+      "dispute_returned": "Trientesが返品を認めました",
+      "dispute_kept": "Trientes は販売者の拒否を支持しました"
+    },
+    "blocked": {
+      "not_buyer": "このレシートはあなたのアカウントに紐づいていません",
+      "sale_cancelled": "このレシートはすでにキャンセルされています",
+      "already_requested": "この購入についてはすでにリクエストを送信済みです",
+      "no_window": "この購入について販売者が返品期間を設定していません",
+      "window_closed": "この購入の返品期間は終了しています",
+      "not_found": "この購入を特定できませんでした"
+    },
+    "error": {
+      "unauth": "リクエストを送信するにはサインインしてください",
+      "not_found": "この購入を特定できませんでした",
+      "not_buyer": "このレシートはあなたのアカウントに紐づいていません",
+      "sale_cancelled": "このレシートはすでにキャンセルされています",
+      "already_requested": "この購入についてはすでにリクエストを送信済みです",
+      "no_window": "この購入について販売者が返品期間を設定していません",
+      "window_closed": "この購入の返品期間は終了しています",
+      "reason_invalid": "理由を選んでください",
+      "comment_too_long": "コメントが長すぎます",
+      "too_many_photos": "写真が多すぎます",
+      "nothing_to_dispute": "まだ異議を申し立てる内容がありません。販売者にはまだ回答する時間があります",
+      "already_disputed": "この返金依頼はすでに異議申し立て中です",
+      "closed": "このリクエストはすでに決定済みです",
+      "too_large": "写真のサイズが大きすぎます",
+      "bad_type": "PNG、JPEG、または WebP のみ",
+      "too_many": "一度に選べるファイルが多すぎます",
+      "no_file": "写真を選択してください",
+      "forbidden": "このレシートはあなたのアカウントに紐づいていません",
+      "failed": "保存できませんでした。もう一度お試しください"
+    },
+    "uploadFailed": "写真が追加されませんでした: {reason}",
+    "respondByOverdue": "販売者は {date} までに対応する必要がありましたが、回答がありませんでした"
+  },
+  "cabinetReturns": {
+    "title": "返品",
+    "subtitle": "購入者があなたのレシートに対する返品を申請しています。返品を承諾するとレシートは取り消され、商品は棚に戻されて仕訳は元に戻されます。",
+    "empty": "まだ返品リクエストはありません",
+    "row": "レシート #{number}",
+    "respondBy": "{date}までに回答",
+    "answerTitle": "あなたの回答",
+    "answerSend": "回答を送信",
+    "sending": "送信中…",
+    "notePlaceholder": "どんな提案をするか、またはなぜ拒否するのかを書いてください。入力の代わりに音声入力も使えます",
+    "acceptNote": "受け入れるとレシートは取り消され、商品は同じロットに戻ります。返金のお金の受け渡しは、このプラットフォーム外であなた自身が行います",
+    "yourAnswer": "あなたの回答:",
+    "platformSaid": "Trientes の判断:",
+    "moneyNote": "Trientes はお金を動かしません。返金は支払いと同じ方法で行ってください。現金払いの場合は、レジ係のメモとともに現金で返金します",
+    "field": {
+      "reason": "理由",
+      "buyer": "購入者",
+      "requested": "送信日時",
+      "respondBy": "回答期限",
+      "respondByOverdue": "回答期限切れ"
+    },
+    "reason": {
+      "NOT_SUITABLE": "都合が合わない・合わなかった",
+      "DEFECT": "不良品",
+      "NOT_AS_DESCRIBED": "説明と違う",
+      "SERVICE_NOT_PROVIDED": "サービスが提供されなかった",
+      "CLASS_CANCELLED": "講座が中止された"
+    },
+    "state": {
+      "waiting": "あなたの回答待ちです",
+      "overdue": "期限切れ — 期限までに回答がありませんでした",
+      "accepted": "返品を受け付け、レシートを取り消しました",
+      "offered": "別の対応方法を提案しました",
+      "rejected": "返品を拒否しました",
+      "dispute": "購入者が異議申し立てを行いました — Trientes が判断します",
+      "dispute_returned": "Trientes が返品を認めました",
+      "dispute_kept": "Trientes はあなたの拒否を支持しました"
+    },
+    "noAnswer": {
+      "accepted": "この返品を受け付けました — レシートは取り消されています",
+      "offered": "このリクエストにはすでに回答済みです",
+      "rejected": "あなたはこのリクエストをすでに拒否しました。",
+      "dispute": "購入者が異議申し立てを行いました。ここからは販売者ではなく Trientes が決定します。",
+      "dispute_returned": "Trientes は返品を承認しました。",
+      "dispute_kept": "Trientes はあなたの拒否を支持しました.",
+      "waiting": "回答するにはレジ権限が必要です。",
+      "overdue": "回答するにはレジ権限が必要です。"
+    },
+    "decision": {
+      "ACCEPTED": "返品を受け付ける",
+      "EXCHANGE": "交換を提案する",
+      "REPAIR": "修理を提案する",
+      "PARTIAL": "一部返金を提案する",
+      "REJECTED": "拒否する"
+    },
+    "blocked": {
+      "pickDecision": "上から回答を選択してください。",
+      "noteRequired": "購入者が読むひと言を書いてください。"
+    },
+    "error": {
+      "unauth": "サインインしてください。",
+      "forbidden": "回答するにはレジ権限が必要です。",
+      "not_found": "リクエストが見つかりません。",
+      "already_answered": "このリクエストはすでに回答済みです。",
+      "in_dispute": "購入者が異議申し立てを行いました。ここからは Trientes が決定します。",
+      "decision_invalid": "回答を選択してください。",
+      "note_required": "購入者が読むひと言を書いてください。",
+      "already_cancelled": "このレシートはすでにキャンセルされています。",
+      "reason_required": "購入者が読むひと言を書いてください。",
+      "failed": "保存できませんでした。もう一度お試しください."
+    },
+    "truncated": "最新のリクエストのみ表示しています: {count}件."
   }
 }
