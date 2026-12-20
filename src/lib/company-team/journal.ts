@@ -321,6 +321,11 @@ export const COMPANY_ACTIONS = [
   "TERMINATION_NOTICE_SENT",
   "TERMINATION_ACCEPTED",
   "TERMINATION_WITHDRAWN",
+  // Табель (слайс HL): в журнал идёт только ручная отметка времени — остальные строки
+  // табеля это уже записанные факты со своими авторами (занятия, задачи, акты, чеки).
+  "WORK_ENTRY_SET",
+  "WORK_ENTRY_CLEARED",
+  "TIMESHEET_EXPORTED",
 ] as const;
 
 export type CompanyAction = (typeof COMPANY_ACTIONS)[number];

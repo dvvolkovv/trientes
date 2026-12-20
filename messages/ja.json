@@ -2277,7 +2277,8 @@
       "specialists": "専門家とオファー",
       "terms": "販売条件",
       "accounting": "会計",
-      "staff": "スタッフと契約"
+      "staff": "スタッフと契約",
+      "timesheet": "タイムシートと累積"
     },
     "tileUnit": {
       "points": "{count}件（地図上）",
@@ -2309,7 +2310,8 @@
       "specialists": "送信済みオファー数: {count}",
       "terms": "バージョン{count}",
       "accounting": "過去30日間の書類",
-      "staff": "有効な契約"
+      "staff": "有効な契約",
+      "timesheet": "今月の人数"
     },
     "tileEmpty": "まだありません",
     "tileBadge": {
@@ -2607,7 +2609,8 @@
         "payments": "支払いの受け付け",
         "till": "レジ",
         "cryptoAccounting": "暗号資産会計",
-        "accounting": "会計とレポート"
+        "accounting": "会計とレポート",
+        "hr": "スタッフと労働時間"
       },
       "error": {
         "activity_invalid": "選択されたアクティビティのうち一つが不明です。ページを再読み込みしてもう一度お試しください。",
@@ -8377,7 +8380,10 @@
       "SALE_TERMS_SAVED": "販売条件を編集しました",
       "SALE_TERMS_PUBLISHED": "販売条件を公開しました",
       "ACCOUNTING_CURRENCY_SET": "会計通貨を設定",
-      "ACCOUNTING_EXPORTED": "仕訳帳をエクスポート"
+      "ACCOUNTING_EXPORTED": "仕訳帳をエクスポート",
+      "WORK_ENTRY_SET": "勤務時間を記録しました",
+      "WORK_ENTRY_CLEARED": "勤務時間の記録を削除しました",
+      "TIMESHEET_EXPORTED": "タイムシートをエクスポートしました"
     }
   },
   "cabinetTasks": {
@@ -13195,7 +13201,8 @@
     "rateUnit": {
       "HOUR": "時間",
       "DAY": "日",
-      "MONTH": "月"
+      "MONTH": "月",
+      "PERCENT": "売上の%"
     },
     "hoursLabel": "週あたりの時間数",
     "scheduleLabel": "勤務スケジュール（文章）",
@@ -13311,6 +13318,79 @@
     },
     "cancel": "キャンセル",
     "withdrawNotice": "通知を撤回",
-    "personRow": "従業員"
+    "personRow": "従業員",
+    "timesheet": {
+      "heading": "あなたの勤怠表 · {month}",
+      "days": "勤務日数: {count}",
+      "hours": "時間数: {hours} 時間 {minutes} 分",
+      "accrual": "計上額: {value}",
+      "note": "授業、タスク、署名済みの業務書類、領収書、および会社があなたのために記録した時間から集計されます。タスク・業務書類・領収書には所要時間が紐づかないため、時間ではなく日数として加算されます。給与計算や給与明細はまだここにはありません。",
+      "prevMonth": "← 前の月",
+      "nextMonth": "次の月 →"
+    }
+  },
+  "cabinetTimesheet": {
+    "title": "勤怠表と計上額",
+    "subtitle": "月ごとの出勤日数、労働時間、発生額を表示します。このタイムシートは、すでに記録されている授業、タスク、署名済みの業務書類、領収書に、あなたが手入力した時間を加えて集計されます。",
+    "prevMonth": "← 前の月",
+    "nextMonth": "次の月 →",
+    "exportCsv": "CSV をダウンロード",
+    "timezoneNote": "日数は {tz} で集計されます。",
+    "timezoneMixed": "ポイントが複数のタイムゾーンにまたがっているため、勤怠表は UTC を使用します。",
+    "payrollNote": "ここには給与計算はありません。まだ支払い用ウォレットも給与明細もなく、暗号資産で給与を支払うスキームについては、まず弁護士と税理士による確認が必要です。",
+    "empty": "今月は有効な契約がなかったため、集計するものがありません。契約は「スタッフと契約」にあります。",
+    "unnamed": "名前が未入力",
+    "contractNo": "契約番号 {no}",
+    "workDays": "勤務日数: {count}",
+    "workHours": "時間数: {value}",
+    "hoursValue": "{hours} 時間 {minutes} 分",
+    "accrual": "計上額: {value}",
+    "accrualNone": {
+      "no_rate": "契約にレートがないため — 集計できるものがありません",
+      "no_hours": "今月は時間数がないため — 時給レートを掛け合わせる対象がありません",
+      "no_days": "今月の勤務日数がありません",
+      "no_sales": "今月はレシートがありません — 売上のパーセンテージを取る元がありません",
+      "partial_month": "契約はその月の一部の期間しか有効ではありませんでした — 月給はここでは日割り計算しません",
+      "null": "計上額は集計されていません"
+    },
+    "partialMonth": "今月この契約が有効だった日数: {days}。",
+    "noDuration": "所要時間のない記録: {count}。タスク、署名済みの作業報告および領収書は「何をしたか」を示すものであり、「どれくらい時間がかかったか」は示しません — それらについて架空の時間数を作ることはしません。",
+    "truncated": "一度に読み込む件数より記録が多いため、ここに表示されている数値は下限値です。",
+    "facts": {
+      "heading": "集計対象: {count}"
+    },
+    "source": {
+      "manual": "手入力",
+      "class": "授業",
+      "task": "タスク",
+      "order": "実績書",
+      "sale": "領収書"
+    },
+    "entry": {
+      "heading": "勤務時間を記録",
+      "hint": "1日につき1つの数値: 「1.5」は1時間半、「90」は90分を意味します",
+      "day": "日",
+      "duration": "時間または分",
+      "durationPlaceholder": "1.5 または 90",
+      "note": "メモ（任意）",
+      "preview": "これは {hours} 時間 {minutes} 分です",
+      "save": "保存",
+      "remove": "記録を削除",
+      "saved": "保存しました",
+      "removed": "エントリーが削除されました"
+    },
+    "error": {
+      "unauth": "もう一度サインインしてください",
+      "forbidden": "タイムシートを付けるには、レポートへのアクセス権が必要です",
+      "not_found": "そのような記録はありません",
+      "module_off": "この会社では「スタッフと勤務時間」モジュールがオフになっています",
+      "module_blocked": "このモジュールを使うには会計機能をオンにする必要があります",
+      "day_invalid": "日付を選択してください",
+      "day_out_of_month": "その日は、表示中の月の範囲外です",
+      "minutes_invalid": "時間は数値で入力してください。「1.5」は1時間半、「90」は分数を表し、1日最大24時間までです",
+      "note_too_long": "メモが長すぎます",
+      "no_contract": "この人は会社との契約がありません — タイムシートは契約に基づいて計算されます"
+    },
+    "salaryNote": "月給は記録数には依存しません。契約に定められたとおり、その月分として支払われます"
   }
 }

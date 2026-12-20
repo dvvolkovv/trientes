@@ -186,6 +186,13 @@ export const PERSONAL_SURFACE: Record<string, SurfaceEntry> = {
   EmploymentContract: { included: true },
   /** Заявление об увольнении: его слова и его причина — выгружаем. */
   EmploymentTermination: { included: true },
+  /**
+   * Отметка рабочего времени (слайс HL): выгружаем — это **его** отработанные часы, и
+   * Art. 15 даёт ему право их получить (дословно решение FL о заметке об ученике). Строка
+   * уходит каскадом вместе с записью человека; автор отметки — `SetNull`, журнал обязан
+   * пережить уход кадровика.
+   */
+  WorkEntry: { included: true },
   CompanyDocument: { included: false, why: "journal" },
   CompanyRevision: { included: false, why: "journal" },
   CompanyPoint: { included: false, why: "journal" },

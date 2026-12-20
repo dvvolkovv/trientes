@@ -2277,7 +2277,8 @@
       "specialists": "Specialists and offers",
       "terms": "Terms of sale",
       "accounting": "Accounting",
-      "staff": "Staff and contracts"
+      "staff": "Staff and contracts",
+      "timesheet": "Timesheet and accruals"
     },
     "tileUnit": {
       "points": "{count} on the map",
@@ -2309,7 +2310,8 @@
       "specialists": "Offers sent: {count}",
       "terms": "version {count}",
       "accounting": "documents in 30 days",
-      "staff": "contracts in force"
+      "staff": "contracts in force",
+      "timesheet": "people this month"
     },
     "tileEmpty": "nothing yet",
     "tileBadge": {
@@ -2607,7 +2609,8 @@
         "payments": "Accepting payment",
         "till": "Till",
         "cryptoAccounting": "Crypto accounting",
-        "accounting": "Accounting and reports"
+        "accounting": "Accounting and reports",
+        "hr": "Staff and working time"
       },
       "error": {
         "activity_invalid": "We do not know one of the chosen activities. Reload the page and try again.",
@@ -8377,7 +8380,10 @@
       "SALE_TERMS_SAVED": "Terms of sale edited",
       "SALE_TERMS_PUBLISHED": "Terms of sale published",
       "ACCOUNTING_CURRENCY_SET": "Accounting currency set",
-      "ACCOUNTING_EXPORTED": "Posting journal exported"
+      "ACCOUNTING_EXPORTED": "Posting journal exported",
+      "WORK_ENTRY_SET": "Working time recorded",
+      "WORK_ENTRY_CLEARED": "Working time entry removed",
+      "TIMESHEET_EXPORTED": "Timesheet exported"
     }
   },
   "cabinetTasks": {
@@ -13195,7 +13201,8 @@
     "rateUnit": {
       "HOUR": "hour",
       "DAY": "day",
-      "MONTH": "month"
+      "MONTH": "month",
+      "PERCENT": "% of sales"
     },
     "hoursLabel": "Hours per week",
     "scheduleLabel": "Schedule in words",
@@ -13311,6 +13318,79 @@
     },
     "cancel": "Cancel",
     "withdrawNotice": "Withdraw the notice",
-    "personRow": "Employee"
+    "personRow": "Employee",
+    "timesheet": {
+      "heading": "Your timesheet · {month}",
+      "days": "Work days: {count}",
+      "hours": "Hours: {hours} h {minutes} min",
+      "accrual": "Accrual: {value}",
+      "note": "Counted from classes, tasks, signed acts, receipts and the hours the company recorded for you. A task, an act and a receipt carry no duration, so they add days, not hours. Payroll and payslips are not here yet.",
+      "prevMonth": "Earlier month",
+      "nextMonth": "Later month"
+    }
+  },
+  "cabinetTimesheet": {
+    "title": "Timesheet and accruals",
+    "subtitle": "Work days, hours and accruals by month. The timesheet is counted from what is already recorded — classes, tasks, signed acts and receipts — plus hours you record by hand.",
+    "prevMonth": "Earlier month",
+    "nextMonth": "Later month",
+    "exportCsv": "Download CSV",
+    "timezoneNote": "Days are counted in {tz}.",
+    "timezoneMixed": "Your points are in different time zones, so the timesheet uses UTC.",
+    "payrollNote": "Payroll is not here: there is no payout wallet and no payslip yet, and the scheme of paying salary in crypto has to be checked by a lawyer and a tax adviser first.",
+    "empty": "No contract was in force this month, so there is nothing to count. Contracts live in «Staff and contracts».",
+    "unnamed": "Name not given",
+    "contractNo": "Contract no. {no}",
+    "workDays": "Work days: {count}",
+    "workHours": "Hours: {value}",
+    "hoursValue": "{hours} h {minutes} min",
+    "accrual": "Accrual: {value}",
+    "accrualNone": {
+      "no_rate": "No rate in the contract — nothing to count",
+      "no_hours": "No hours this month — an hourly rate has nothing to multiply",
+      "no_days": "No work days this month",
+      "no_sales": "No receipts this month — a percentage of sales has nothing to take",
+      "partial_month": "The contract was in force only part of the month — a monthly salary is not split by days here",
+      "null": "Accrual is not counted"
+    },
+    "partialMonth": "Days the contract was in force this month: {days}.",
+    "noDuration": "Records without a duration: {count}. A task, a signed act and a receipt say what was done, not how long it took — we do not invent hours for them.",
+    "truncated": "There are more records than we read at once — the numbers here are a lower bound.",
+    "facts": {
+      "heading": "What is counted: {count}"
+    },
+    "source": {
+      "manual": "By hand",
+      "class": "Class",
+      "task": "Task",
+      "order": "Act",
+      "sale": "Receipt"
+    },
+    "entry": {
+      "heading": "Record working time",
+      "hint": "One number per day: «1.5» means one and a half hours, «90» means ninety minutes.",
+      "day": "Day",
+      "duration": "Hours or minutes",
+      "durationPlaceholder": "1.5 or 90",
+      "note": "Note (optional)",
+      "preview": "That is {hours} h {minutes} min.",
+      "save": "Save",
+      "remove": "Remove the entry",
+      "saved": "Saved",
+      "removed": "Entry removed"
+    },
+    "error": {
+      "unauth": "Sign in again, please.",
+      "forbidden": "You need access to reports to keep the timesheet.",
+      "not_found": "There is no such entry.",
+      "module_off": "The «Staff and working time» module is off for this company.",
+      "module_blocked": "The module needs accounting to be on.",
+      "day_invalid": "Pick a day.",
+      "day_out_of_month": "That day is outside the month you are looking at.",
+      "minutes_invalid": "Give the time as a number: «1.5» for an hour and a half or «90» for minutes, up to 24 hours a day.",
+      "note_too_long": "The note is too long.",
+      "no_contract": "This person has no contract with the company — a timesheet is counted from a contract."
+    },
+    "salaryNote": "A monthly salary does not depend on the number of records: it is paid for the month as the contract says."
   }
 }

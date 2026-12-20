@@ -138,6 +138,9 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     productInvites,
     staffMember,
     staffGrants,
+    employmentContracts,
+    employmentTerminations,
+    workEntries,
   ] = await Promise.all([
     prisma.user.findUnique({ where: { id: userId } }),
     prisma.account.findMany({ where: { userId }, take }),
@@ -225,6 +228,16 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     prisma.productMemberInvite.findMany(mine),
     prisma.staffMember.findUnique({ where: { userId } }),
     prisma.staffGrant.findMany(mine),
+    // Трудовой договор и расставание (слайс HK): реестр обещал их выгрузку с первого дня,
+    // а разделов в файле не было — поймано постройкой HL. Отметки рабочего времени (HL) —
+    // его же часы, и Art. 15 даёт ему право их получить.
+    prisma.employmentContract.findMany({ where: { userId }, take, orderBy: { createdAt: "asc" } }),
+    prisma.employmentTermination.findMany({
+      where: { contract: { userId } },
+      take,
+      orderBy: { submittedAt: "asc" },
+    }),
+    prisma.workEntry.findMany({ where: { userId }, take, orderBy: { day: "asc" } }),
   ]);
 
   // Реплик второй стороны в нитке человек↔человек мы не выгружаем — её слова её, — но
@@ -392,6 +405,12 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     productInvitesReceived: section(productInvites, ["invitedById"]),
     staffMember: section(staffMember ? [staffMember] : [], ["invitedById", "revokedById"]),
     staffGrants: section(staffGrants, ["grantedById"]),
+    // Договор о нём самом: должность, ставка, график, даты. Вторая сторона — предприятие,
+    // а не человек, поэтому вырезаются только те, кто ставил подписи от его имени.
+    employmentContracts: section(employmentContracts, ["sentById", "signedByCompanyId"]),
+    employmentTerminations: section(employmentTerminations, ["submittedById", "decidedById"]),
+    /** Мои отметки рабочего времени (слайс HL) — без автора отметки: это чужая личность. */
+    workEntries: section(workEntries, ["authorId"]),
   };
 
   const skipped: Record<string, string> = {};

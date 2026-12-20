@@ -29,6 +29,7 @@ export const MODULE_KEYS = [
   "till",
   "cryptoAccounting",
   "accounting",
+  "hr",
 ] as const;
 export type ModuleKey = (typeof MODULE_KEYS)[number];
 
@@ -83,6 +84,11 @@ export const COMPANY_MODULES: readonly ModuleDef[] = [
   { key: "till", by: "owner" },
   { key: "cryptoAccounting", by: "owner", requires: [{ kind: "module", any: ["payments"] }] },
   { key: "accounting", by: "owner" },
+  // Персонал и рабочее время (слайс HL). Включается **вместе с бухгалтерией** — так в ТЗ
+  // дословно: начисления по табелю это расход на персонал, и считать их отдельно от учёта
+  // незачем. Договоры (`staff`) и команда остаются в ядре: HK их уже выложил, и отнимать
+  // работающее нельзя (урок GS о сквозных модулях).
+  { key: "hr", by: "owner", requires: [{ kind: "module", any: ["accounting"] }] },
 ];
 
 const MODULE_BY_KEY = new Map<ModuleKey, ModuleDef>(COMPANY_MODULES.map((m) => [m.key, m]));

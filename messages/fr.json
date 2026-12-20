@@ -2277,7 +2277,8 @@
       "specialists": "Spécialistes et offres",
       "terms": "Conditions de vente",
       "accounting": "Comptabilité",
-      "staff": "Personnel et contrats"
+      "staff": "Personnel et contrats",
+      "timesheet": "Feuille de temps et décomptes"
     },
     "tileUnit": {
       "points": "{count} sur la carte",
@@ -2309,7 +2310,8 @@
       "specialists": "Offres envoyées : {count}",
       "terms": "version {count}",
       "accounting": "documents en 30 jours",
-      "staff": "contrats en vigueur"
+      "staff": "contrats en vigueur",
+      "timesheet": "personnes ce mois-ci"
     },
     "tileEmpty": "rien pour l’instant",
     "tileBadge": {
@@ -2607,7 +2609,8 @@
         "payments": "Acceptation des paiements",
         "till": "Caisse",
         "cryptoAccounting": "Comptabilité crypto",
-        "accounting": "Comptabilité et rapports"
+        "accounting": "Comptabilité et rapports",
+        "hr": "Personnel et temps de travail"
       },
       "error": {
         "activity_invalid": "Nous ne connaissons pas l’une des activités choisies. Rechargez la page et réessayez",
@@ -8377,7 +8380,10 @@
       "SALE_TERMS_SAVED": "Conditions de vente modifiées",
       "SALE_TERMS_PUBLISHED": "Conditions de vente publiées",
       "ACCOUNTING_CURRENCY_SET": "Devise comptable définie",
-      "ACCOUNTING_EXPORTED": "Journal des écritures exporté"
+      "ACCOUNTING_EXPORTED": "Journal des écritures exporté",
+      "WORK_ENTRY_SET": "Temps de travail enregistré",
+      "WORK_ENTRY_CLEARED": "Entrée de temps de travail supprimée",
+      "TIMESHEET_EXPORTED": "Feuille de temps exportée"
     }
   },
   "cabinetTasks": {
@@ -13195,7 +13201,8 @@
     "rateUnit": {
       "HOUR": "heure",
       "DAY": "jour",
-      "MONTH": "mois"
+      "MONTH": "mois",
+      "PERCENT": "% des ventes"
     },
     "hoursLabel": "Heures par semaine",
     "scheduleLabel": "Horaire en toutes lettres",
@@ -13311,6 +13318,79 @@
     },
     "cancel": "Annuler",
     "withdrawNotice": "Retirer le préavis",
-    "personRow": "Employé"
+    "personRow": "Employé",
+    "timesheet": {
+      "heading": "Votre feuille de temps · {month}",
+      "days": "Jours de travail : {count}",
+      "hours": "Heures : {hours} h {minutes} min",
+      "accrual": "Montant à percevoir : {value}",
+      "note": "Compté à partir des cours, des tâches, des actes signés, des reçus et des heures que l’entreprise a enregistrées pour vous. Une tâche, un acte et un reçu n’ont pas de durée, donc ils ajoutent des jours, pas des heures. La paie et les bulletins de salaire ne sont pas encore ici",
+      "prevMonth": "← Mois précédent",
+      "nextMonth": "Mois suivant →"
+    }
+  },
+  "cabinetTimesheet": {
+    "title": "Feuille de temps et montants à percevoir",
+    "subtitle": "Jours de travail, heures et acomptes par mois. La feuille de temps est calculée à partir de ce qui est déjà enregistré — cours, tâches, actes signés et reçus — plus les heures que vous enregistrez à la main",
+    "prevMonth": "← Mois précédent",
+    "nextMonth": "Mois suivant →",
+    "exportCsv": "Télécharger le CSV",
+    "timezoneNote": "Les jours sont comptés en {tz}.",
+    "timezoneMixed": "Vos points sont dans différents fuseaux horaires, donc la feuille de temps utilise l’UTC.",
+    "payrollNote": "La paie n’est pas ici : il n’y a pas encore de portefeuille de paiement ni de bulletin de salaire, et le schéma de paiement du salaire en crypto doit d’abord être vérifié par un avocat et un conseiller fiscal",
+    "empty": "Aucun contrat n’était en vigueur ce mois-ci, donc il n’y a rien à compter. Les contrats se trouvent dans « Personnel et contrats ».",
+    "unnamed": "Nom non indiqué",
+    "contractNo": "Contrat n° {no}",
+    "workDays": "Jours de travail : {count}",
+    "workHours": "Heures : {value}",
+    "hoursValue": "{hours} h {minutes} min",
+    "accrual": "Montant à percevoir : {value}",
+    "accrualNone": {
+      "no_rate": "Aucun taux dans le contrat — rien à compter",
+      "no_hours": "Aucune heure ce mois-ci — un taux horaire n’a rien à multiplier",
+      "no_days": "Aucun jour travaillé ce mois-ci",
+      "no_sales": "Aucun reçu ce mois-ci — il n’y a rien sur quoi calculer un pourcentage des ventes",
+      "partial_month": "Le contrat n’était en vigueur qu’une partie du mois — un salaire mensuel n’est pas réparti par jour ici",
+      "null": "L’acquisition n’est pas comptabilisée"
+    },
+    "partialMonth": "Jours où le contrat était en vigueur ce mois-ci : {days}.",
+    "noDuration": "Enregistrements sans durée : {count}. Une tâche, un acte signé et un reçu indiquent ce qui a été fait, pas combien de temps cela a pris — nous n’inventons pas d’heures pour eux",
+    "truncated": "Il y a plus d’enregistrements que nous n’en lisons à la fois — les chiffres ici sont une borne inférieure.",
+    "facts": {
+      "heading": "Ce qui est compté : {count}"
+    },
+    "source": {
+      "manual": "À la main",
+      "class": "Cours",
+      "task": "Tâche",
+      "order": "Acte",
+      "sale": "Reçu"
+    },
+    "entry": {
+      "heading": "Enregistrer le temps de travail",
+      "hint": "Un nombre par jour : « 1,5 » signifie une heure et demie, « 90 » signifie quatre-vingt-dix minutes",
+      "day": "Jour",
+      "duration": "Heures ou minutes",
+      "durationPlaceholder": "1,5 ou 90",
+      "note": "Note (facultatif)",
+      "preview": "Cela fait {hours} h {minutes} min.",
+      "save": "Enregistrer",
+      "remove": "Supprimer l’enregistrement",
+      "saved": "Enregistré",
+      "removed": "Entrée supprimée"
+    },
+    "error": {
+      "unauth": "Reconnectez-vous, s’il vous plaît.",
+      "forbidden": "Vous avez besoin de l’accès aux rapports pour tenir la feuille de temps.",
+      "not_found": "Il n’y a pas un tel enregistrement.",
+      "module_off": "Le module « Personnel et temps de travail » est désactivé pour cette entreprise.",
+      "module_blocked": "Le module nécessite que la comptabilité soit activée.",
+      "day_invalid": "Choisissez un jour.",
+      "day_out_of_month": "Ce jour est en dehors du mois que vous consultez.",
+      "minutes_invalid": "Indiquez le temps sous forme de nombre : « 1,5 » pour une heure et demie ou « 90 » pour des minutes, jusqu’à 24 heures par jour.",
+      "note_too_long": "La note est trop longue.",
+      "no_contract": "Cette personne n’a pas de contrat avec l’entreprise — une feuille de temps est comptée à partir d’un contrat."
+    },
+    "salaryNote": "Un salaire mensuel ne dépend pas du nombre d’enregistrements : il est versé pour le mois, comme indiqué dans le contrat"
   }
 }

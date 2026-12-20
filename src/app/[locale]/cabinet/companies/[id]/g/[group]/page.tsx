@@ -177,6 +177,15 @@ async function countTiles(
       })(),
     );
   }
+  if (want.has("timesheet")) {
+    jobs.push(
+      (async () => {
+        // Число — люди, чей договор действует: табель считается по договору, и членство
+        // без договора ставки не имеет вовсе (слайс HL).
+        out.timesheet = { value: await prisma.employmentContract.count({ where: { companyId, state: "ACTIVE" } }) };
+      })(),
+    );
+  }
   if (want.has("pricing")) {
     jobs.push(
       (async () => {

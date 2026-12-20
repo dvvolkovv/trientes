@@ -60,6 +60,8 @@ model User {
   employmentSent        EmploymentContract[]    @relation("EmploymentSender")
   terminationsSubmitted EmploymentTermination[] @relation("TerminationAuthor")
   terminationsDecided   EmploymentTermination[] @relation("TerminationDecider")
+  workEntries           WorkEntry[]             @relation("WorkEntryPerson")
+  workEntriesAuthored   WorkEntry[]             @relation("WorkEntryAuthor")
   watchlist             Watchlist[]
   exchangeWatchlist     ExchangeWatchlist[]
   cardWatchlist         CardWatchlist[]
@@ -1470,6 +1472,8 @@ model Company {
   /// Трудовые договоры предприятия и сквозной номер договора (приём `saleSeq` в CK).
   employmentContracts EmploymentContract[]
   contractSeq         Int                  @default(0)
+  /// Отметки рабочего времени сотрудников (слайс HL).
+  workEntries         WorkEntry[]
   activities          String[]             @default([])
   /// Поимённые «вкл» и «выкл» модулей владельцем поверх автоматического набора. Готовый
   /// набор модулей тут не храним: новый модуль, дописанный в реестр, не пришёл бы ни одной
@@ -8185,6 +8189,47 @@ enum RateUnit {
   HOUR
   DAY
   MONTH
+  /// Процент с продаж (слайс HL): начисление считается от суммы его чеков за период.
+  PERCENT
+}
+
+/// Отметка рабочего времени за один календарный день (слайс HL).
+///
+/// Единственная новая таблица табеля: остальное он **считает по уже записанным фактам**
+/// (занятия DI, задачи BF, акты DE, чеки CK) — вторая копия тех же часов завела бы второго
+/// автора одного числа (правило BI, дословно приём журнала проводок HJ). Здесь лежит ровно
+/// то, чего в фактах нет вовсе: отработанные часы кассира, кладовщика, администратора.
+///
+/// День — строка `YYYY-MM-DD` в поясе точек предприятия (`reportTimezone`, CL), а не
+/// мгновение: хранить календарный день `DateTime` значило бы завести второй источник
+/// правды о поясе.
+model WorkEntry {
+  id        String  @id @default(cuid())
+  companyId String
+  company   Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User    @relation("WorkEntryPerson", fields: [userId], references: [id], onDelete: Cascade)
+
+  /// Календарный день в поясе предприятия: `2026-12-20`.
+  day String
+
+  /// Отработанные минуты за этот день: от 1 до 1440. Ноль отметкой не является (правило BD) —
+  /// убрать отметку это своя кнопка.
+  minutes Int
+
+  /// Примечание кадровика: «подмена», «инвентаризация».
+  note String?
+
+  /// Кто поставил отметку. Уходит `SetNull`: журнал обязан пережить уход сотрудника.
+  authorId String?
+  author   User?   @relation("WorkEntryAuthor", fields: [authorId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([companyId, userId, day])
+  @@index([companyId, day])
+  @@index([userId, day])
 }
 
 /// Кто расстаётся: человек подал заявление или компания прислала уведомление.

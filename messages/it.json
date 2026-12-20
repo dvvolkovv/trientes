@@ -5,7 +5,7 @@
     "signIn": "Accedi",
     "signOut": "Esci",
     "settings": "Impostazioni",
-    "admin": "Admin",
+    "admin": "Amministrazione",
     "watchlist": "Preferiti",
     "request": "Richiedi una moneta",
     "exchanges": "Exchange",
@@ -41,7 +41,7 @@
       "signIn": "Accedi",
       "newRequest": "Nuova richiesta",
       "history": "Cronologia",
-      "admin": "Admin",
+      "admin": "Amministrazione",
       "support": "Supporto"
     },
     "a11y": {
@@ -220,7 +220,7 @@
     "showLess": "Mostra meno",
     "loading": "Caricamento…",
     "website": "Sito web",
-    "explorer": "Explorer",
+    "explorer": "Esplora",
     "whitepaper": "Whitepaper",
     "github": "GitHub",
     "twitter": "Twitter",
@@ -340,7 +340,7 @@
       "requests": "Richieste di monete",
       "coins": "Monete",
       "users": "Utenti",
-      "audit": "Audit",
+      "audit": "Revisione",
       "business": "Aziende",
       "exchanges": "Exchange",
       "fintech": "Fintech",
@@ -1707,7 +1707,7 @@
     "title": "Navigatore Crypto",
     "intro": "Trova venditori, ATM e servizi finanziari che operano in crypto vicino a te — passa alla vista satellitare o al terreno 3D e calcola il percorso dalla tua posizione o da qualsiasi indirizzo.",
     "streets": "Strade",
-    "satellite": "Satellite",
+    "satellite": "Satellitare",
     "threeD": "3D",
     "myLocation": "La mia posizione",
     "searchPlaceholder": "Cerca un indirizzo o un luogo…",
@@ -2277,7 +2277,8 @@
       "specialists": "Specialisti e offerte",
       "terms": "Condizioni di vendita",
       "accounting": "Contabilità",
-      "staff": "Staff e contratti"
+      "staff": "Staff e contratti",
+      "timesheet": "Timesheet e maturazione"
     },
     "tileUnit": {
       "points": "{count} sulla mappa",
@@ -2309,7 +2310,8 @@
       "specialists": "Offerte inviate: {count}",
       "terms": "versione {count}",
       "accounting": "documenti in 30 giorni",
-      "staff": "contratti in vigore"
+      "staff": "contratti in vigore",
+      "timesheet": "persone questo mese"
     },
     "tileEmpty": "ancora niente",
     "tileBadge": {
@@ -2607,7 +2609,8 @@
         "payments": "Accettazione dei pagamenti",
         "till": "Cassa",
         "cryptoAccounting": "Contabilità crypto",
-        "accounting": "Contabilità e report"
+        "accounting": "Contabilità e report",
+        "hr": "Personale e orario di lavoro"
       },
       "error": {
         "activity_invalid": "Non riconosciamo una delle attività scelte. Ricarica la pagina e riprova.",
@@ -3966,7 +3969,7 @@
       "identifierPlaceholder": "username o email",
       "role": {
         "OWNER": "Proprietario",
-        "ADMIN": "Admin",
+        "ADMIN": "Amministratore",
         "EDITOR": "Editor",
         "VIEWER": "Spettatore"
       },
@@ -5268,7 +5271,7 @@
     "noManufacturer": "Nessun produttore ha ancora confermato questo passaporto",
     "gtin": "Codice a barre",
     "listen": "Ascolta la descrizione",
-    "listenStop": "Stop",
+    "listenStop": "Interrompi",
     "claimButton": "Questo è il nostro prodotto",
     "descriptionHeading": "Descrizione",
     "usageHeading": "Come si usa",
@@ -5925,7 +5928,7 @@
         "currency_invalid": "Valuta sconosciuta"
       }
     },
-    "brandLinks": "Brand online",
+    "brandLinks": "Marchi online",
     "brandSite": "Sito del brand",
     "sale": {
       "badge": "In offerta",
@@ -8377,7 +8380,10 @@
       "SALE_TERMS_SAVED": "Condizioni di vendita modificate",
       "SALE_TERMS_PUBLISHED": "Condizioni di vendita pubblicate",
       "ACCOUNTING_CURRENCY_SET": "Valuta di contabilità impostata",
-      "ACCOUNTING_EXPORTED": "Registro delle registrazioni esportato"
+      "ACCOUNTING_EXPORTED": "Registro delle registrazioni esportato",
+      "WORK_ENTRY_SET": "Orario di lavoro registrato",
+      "WORK_ENTRY_CLEARED": "Registrazione orario di lavoro rimossa",
+      "TIMESHEET_EXPORTED": "Foglio presenze esportato"
     }
   },
   "cabinetTasks": {
@@ -13195,7 +13201,8 @@
     "rateUnit": {
       "HOUR": "ora",
       "DAY": "giorno",
-      "MONTH": "mese"
+      "MONTH": "mese",
+      "PERCENT": "% delle vendite"
     },
     "hoursLabel": "Ore a settimana",
     "scheduleLabel": "Orario in parole",
@@ -13311,6 +13318,79 @@
     },
     "cancel": "Annulla",
     "withdrawNotice": "Revoca il preavviso",
-    "personRow": "Dipendente"
+    "personRow": "Dipendente",
+    "timesheet": {
+      "heading": "Il tuo timesheet · {month}",
+      "days": "Giorni lavorativi: {count}",
+      "hours": "Ore: {hours} h {minutes} min",
+      "accrual": "Maturato: {value}",
+      "note": "Conteggiato da lezioni, attività, verbali firmati, scontrini e ore che l'azienda ha registrato per te. Un'attività, un verbale e uno scontrino non hanno durata, quindi aggiungono giorni, non ore. Cedolini paga e buste paga non sono ancora qui",
+      "prevMonth": "← Mese precedente",
+      "nextMonth": "Mese successivo →"
+    }
+  },
+  "cabinetTimesheet": {
+    "title": "Registro ore e maturati",
+    "subtitle": "Giornate lavorative, ore e maturazioni per mese. Il timesheet è conteggiato da ciò che è già registrato — lezioni, attività, verbali firmati e scontrini — più le ore che registri a mano",
+    "prevMonth": "← Mese precedente",
+    "nextMonth": "Mese successivo →",
+    "exportCsv": "Scarica CSV",
+    "timezoneNote": "I giorni sono conteggiati in {tz}",
+    "timezoneMixed": "I tuoi luoghi sono in fusi orari diversi, quindi il registro ore usa UTC",
+    "payrollNote": "Il payroll non è qui: non c'è ancora un portafoglio per i pagamenti né una busta paga, e lo schema per pagare lo stipendio in crypto deve essere verificato prima da un avvocato e da un consulente fiscale",
+    "empty": "Nessun contratto era in vigore questo mese, quindi non c'è nulla da conteggiare. I contratti si trovano in «Personale e contratti»",
+    "unnamed": "Nome non indicato",
+    "contractNo": "Contratto n. {no}",
+    "workDays": "Giorni lavorati: {count}",
+    "workHours": "Ore: {value}",
+    "hoursValue": "{hours} h {minutes} min",
+    "accrual": "Maturato: {value}",
+    "accrualNone": {
+      "no_rate": "Nessuna tariffa nel contratto — nulla da conteggiare",
+      "no_hours": "Nessuna ora questo mese — una tariffa oraria non ha nulla da moltiplicare",
+      "no_days": "Nessun giorno lavorato questo mese",
+      "no_sales": "Nessuno scontrino questo mese — una percentuale sulle vendite non ha nulla da prendere",
+      "partial_month": "Il contratto è stato in vigore solo per una parte del mese — qui uno stipendio mensile non viene suddiviso per giorni",
+      "null": "Il maturato non è calcolato"
+    },
+    "partialMonth": "Giorni in cui il contratto era in vigore questo mese: {days}",
+    "noDuration": "Registrazioni senza durata: {count}. Un'attività, un verbale firmato e uno scontrino dicono cosa è stato fatto, non quanto è durato — non inventiamo ore per loro",
+    "truncated": "Ci sono più registrazioni di quante ne leggiamo in una volta — i numeri qui sono un valore minimo",
+    "facts": {
+      "heading": "Cosa è conteggiato: {count}"
+    },
+    "source": {
+      "manual": "A mano",
+      "class": "Lezione",
+      "task": "Attività",
+      "order": "Verbale di consegna",
+      "sale": "Scontrino"
+    },
+    "entry": {
+      "heading": "Registra il tempo di lavoro",
+      "hint": "Un numero al giorno: «1.5» significa un'ora e mezza, «90» significa novanta minuti",
+      "day": "Giorno",
+      "duration": "Ore o minuti",
+      "durationPlaceholder": "1.5 o 90",
+      "note": "Nota (facoltativo)",
+      "preview": "Sono {hours} h {minutes} min",
+      "save": "Salva",
+      "remove": "Rimuovi la voce",
+      "saved": "Salvato",
+      "removed": "Voce rimossa"
+    },
+    "error": {
+      "unauth": "Accedi di nuovo, per favore",
+      "forbidden": "Ti serve l’accesso ai report per compilare il timesheet",
+      "not_found": "Questa voce non esiste",
+      "module_off": "Il modulo «Personale e orario di lavoro» è disattivato per questa azienda",
+      "module_blocked": "Il modulo richiede che la contabilità sia attiva",
+      "day_invalid": "Seleziona un giorno",
+      "day_out_of_month": "Quel giorno è fuori dal mese che stai guardando",
+      "minutes_invalid": "Inserisci il tempo come numero: «1.5» per un’ora e mezza o «90» per i minuti, fino a 24 ore al giorno",
+      "note_too_long": "La nota è troppo lunga",
+      "no_contract": "Questa persona non ha un contratto con l’azienda — un timesheet è conteggiato a partire da un contratto"
+    },
+    "salaryNote": "Uno stipendio mensile non dipende dal numero di registrazioni: viene pagato per il mese come indicato nel contratto"
   }
 }

@@ -2277,7 +2277,8 @@
       "specialists": "Špecialisti a ponuky",
       "terms": "Obchodné podmienky",
       "accounting": "Účtovníctvo",
-      "staff": "Zamestnanci a zmluvy"
+      "staff": "Zamestnanci a zmluvy",
+      "timesheet": "Dochádzka a mzdy"
     },
     "tileUnit": {
       "points": "{count} na mape",
@@ -2309,7 +2310,8 @@
       "specialists": "Odoslané ponuky: {count}",
       "terms": "verzia {count}",
       "accounting": "dokumentov za 30 dní",
-      "staff": "platných zmlúv"
+      "staff": "platných zmlúv",
+      "timesheet": "ľudí tento mesiac"
     },
     "tileEmpty": "zatiaľ nič",
     "tileBadge": {
@@ -2607,7 +2609,8 @@
         "payments": "Prijímanie platieb",
         "till": "Pokladňa",
         "cryptoAccounting": "Krypto účtovníctvo",
-        "accounting": "Účtovníctvo a výkazy"
+        "accounting": "Účtovníctvo a výkazy",
+        "hr": "Personál a pracovný čas"
       },
       "error": {
         "activity_invalid": "Jednu zo zvolených aktivít nepoznáme. Obnovte stránku a skúste to znova",
@@ -8377,7 +8380,10 @@
       "SALE_TERMS_SAVED": "Podmienky predaja upravené",
       "SALE_TERMS_PUBLISHED": "Podmienky predaja zverejnené",
       "ACCOUNTING_CURRENCY_SET": "Účtovná mena nastavená",
-      "ACCOUNTING_EXPORTED": "Účtovný denník exportovaný"
+      "ACCOUNTING_EXPORTED": "Účtovný denník exportovaný",
+      "WORK_ENTRY_SET": "Pracovný čas zaznamenaný",
+      "WORK_ENTRY_CLEARED": "Záznam pracovného času odstránený",
+      "TIMESHEET_EXPORTED": "Výkaz pracovného času exportovaný"
     }
   },
   "cabinetTasks": {
@@ -13195,7 +13201,8 @@
     "rateUnit": {
       "HOUR": "hodinu",
       "DAY": "deň",
-      "MONTH": "mesiac"
+      "MONTH": "mesiac",
+      "PERCENT": "% z predaja"
     },
     "hoursLabel": "Hodiny týždenne",
     "scheduleLabel": "Rozvrh slovami",
@@ -13311,6 +13318,79 @@
     },
     "cancel": "Zrušiť",
     "withdrawNotice": "Stiahnuť oznámenie",
-    "personRow": "Zamestnanec"
+    "personRow": "Zamestnanec",
+    "timesheet": {
+      "heading": "Vaša dochádzka · {month}",
+      "days": "Pracovné dni: {count}",
+      "hours": "Hodiny: {hours} h {minutes} min",
+      "accrual": "Nárok: {value}",
+      "note": "Počítané z hodín lekcií, úloh, podpísaných aktov, potvrdeniek a hodín, ktoré vám zaznamenala spoločnosť. Úloha, akt a potvrdenka nemajú trvanie, takže pridávajú dni, nie hodiny. Mzdy a výplatné pásky tu zatiaľ nie sú",
+      "prevMonth": "← Skorší mesiac",
+      "nextMonth": "Neskorší mesiac →"
+    }
+  },
+  "cabinetTimesheet": {
+    "title": "Dochádzka a nároky",
+    "subtitle": "Pracovné dni, hodiny a nároky podľa mesiacov. Výkaz dochádzky sa počíta z toho, čo je už zaznamenané — lekcie, úlohy, podpísané akty a potvrdenky — plus hodiny, ktoré si zapisujete ručne.",
+    "prevMonth": "← Skorší mesiac",
+    "nextMonth": "Neskorší mesiac →",
+    "exportCsv": "Stiahnuť CSV",
+    "timezoneNote": "Dni sa počítajú v {tz}.",
+    "timezoneMixed": "Vaše miesta sú v rôznych časových pásmach, preto dochádzka používa UTC.",
+    "payrollNote": "Mzda tu nie je: zatiaľ nie je žiadna výplatná peňaženka ani výplatná páska a schému vyplácania mzdy v kryptomene musí najprv skontrolovať právnik a daňový poradca.",
+    "empty": "Tento mesiac nebola v platnosti žiadna zmluva, takže nie je čo počítať. Zmluvy nájdete v časti „Personál a zmluvy“.",
+    "unnamed": "Názov nie je zadaný",
+    "contractNo": "Zmluva č. {no}",
+    "workDays": "Pracovné dni: {count}",
+    "workHours": "Hodiny: {value}",
+    "hoursValue": "{hours} h {minutes} min",
+    "accrual": "Výpočet mzdy: {value}",
+    "accrualNone": {
+      "no_rate": "V zmluve nie je dohodnutá sadzba — nie je čo vypočítať",
+      "no_hours": "Tento mesiac nie sú žiadne hodiny — hodinovú sadzbu nie je čím vynásobiť",
+      "no_days": "Tento mesiac nie sú žiadne pracovné dni",
+      "no_sales": "Tento mesiac nie sú žiadne bločky — percento z tržieb nie je z čoho vypočítať",
+      "partial_month": "Zmluva bola platná iba časť mesiaca — mesačná mzda sa tu podľa dní nedelí",
+      "null": "Mzda nie je vypočítaná"
+    },
+    "partialMonth": "Dni, počas ktorých bola tento mesiac zmluva platná: {days}.",
+    "noDuration": "Záznamy bez trvania: {count}. Úloha, podpísaný akt a potvrdenka hovoria, čo sa urobilo, nie ako dlho to trvalo — hodiny si za ne nevymýšľame.",
+    "truncated": "Záznamov je viac, než naraz načítame — čísla tu sú len dolná hranica.",
+    "facts": {
+      "heading": "Čo sa započítava: {count}"
+    },
+    "source": {
+      "manual": "Ručne",
+      "class": "Kurz",
+      "task": "Úloha",
+      "order": "Protokol",
+      "sale": "Bloček"
+    },
+    "entry": {
+      "heading": "Evidovať pracovný čas",
+      "hint": "Jedno číslo na deň: „1,5“ znamená hodinu a pol, „90“ znamená deväťdesiat minút.",
+      "day": "Deň",
+      "duration": "Hodiny alebo minúty",
+      "durationPlaceholder": "1.5 alebo 90",
+      "note": "Poznámka (voliteľné)",
+      "preview": "To je {hours} h {minutes} min.",
+      "save": "Uložiť",
+      "remove": "Odstrániť záznam",
+      "saved": "Uložené",
+      "removed": "Záznam odstránený"
+    },
+    "error": {
+      "unauth": "Prihláste sa, prosím, znova.",
+      "forbidden": "Na vedenie výkazu pracovného času potrebujete prístup k reportom.",
+      "not_found": "Takýto záznam neexistuje.",
+      "module_off": "Modul «Zamestnanci a pracovný čas» je pre túto firmu vypnutý.",
+      "module_blocked": "Modul vyžaduje zapnuté účtovníctvo.",
+      "day_invalid": "Vyberte deň.",
+      "day_out_of_month": "Tento deň je mimo mesiaca, ktorý si prezeráte.",
+      "minutes_invalid": "Zadajte čas ako číslo: «1.5» pre hodinu a pol alebo «90» pre minúty, najviac 24 hodín denne.",
+      "note_too_long": "Poznámka je príliš dlhá.",
+      "no_contract": "Táto osoba nemá so spoločnosťou zmluvu — pracovný výkaz sa počíta zo zmluvy."
+    },
+    "salaryNote": "Mesačná mzda nezávisí od počtu záznamov: vypláca sa za mesiac podľa zmluvy"
   }
 }

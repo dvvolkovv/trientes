@@ -2277,7 +2277,8 @@
       "specialists": "Specjaliści i oferty",
       "terms": "Zasady sprzedaży",
       "accounting": "Księgowość",
-      "staff": "Zespół i umowy"
+      "staff": "Zespół i umowy",
+      "timesheet": "Grafik i naliczenia"
     },
     "tileUnit": {
       "points": "{count} na mapie",
@@ -2309,7 +2310,8 @@
       "specialists": "Oferty wysłane: {count}",
       "terms": "wersja {count}",
       "accounting": "dokumentów w 30 dni",
-      "staff": "umowy w mocy"
+      "staff": "umowy w mocy",
+      "timesheet": "osób w tym miesiącu"
     },
     "tileEmpty": "jeszcze nic nie ma",
     "tileBadge": {
@@ -2607,7 +2609,8 @@
         "payments": "Przyjmowanie płatności",
         "till": "Kasa",
         "cryptoAccounting": "Księgowość krypto",
-        "accounting": "Księgowość i raporty"
+        "accounting": "Księgowość i raporty",
+        "hr": "Personel i czas pracy"
       },
       "error": {
         "activity_invalid": "Nie znamy jednej z wybranych działalności. Odśwież stronę i spróbuj ponownie.",
@@ -3443,9 +3446,9 @@
     "empty": "Wybierz przynajmniej jedną monetę do porównania.",
     "rank": "Pozycja",
     "price": "Cena",
-    "change1h": "1h %",
-    "change24h": "24h %",
-    "change7d": "7d %",
+    "change1h": "1 h %",
+    "change24h": "24 h %",
+    "change7d": "7 d %",
     "marketCap": "Kapitalizacja rynkowa",
     "volume24h": "Wolumen (24h)",
     "circulating": "Podaż w obiegu",
@@ -3551,7 +3554,7 @@
       "status": "Status",
       "claimed": "zgłoszone przez projekt",
       "confirmed": "potwierdzone",
-      "change24h": "24h",
+      "change24h": "24 h",
       "volume24h": "wolumen 24h",
       "transfersIncluded": "w tym transfery między sieciami: {amount} {ticker}",
       "outlier": "poza indeksem",
@@ -8377,7 +8380,10 @@
       "SALE_TERMS_SAVED": "Edytowano zasady sprzedaży",
       "SALE_TERMS_PUBLISHED": "Opublikowano zasady sprzedaży",
       "ACCOUNTING_CURRENCY_SET": "Ustawiono walutę księgową",
-      "ACCOUNTING_EXPORTED": "Wyeksportowano dziennik księgowań"
+      "ACCOUNTING_EXPORTED": "Wyeksportowano dziennik księgowań",
+      "WORK_ENTRY_SET": "Czas pracy zapisany",
+      "WORK_ENTRY_CLEARED": "Wpis czasu pracy usunięty",
+      "TIMESHEET_EXPORTED": "Karta pracy wyeksportowana"
     }
   },
   "cabinetTasks": {
@@ -8646,7 +8652,7 @@
     "portalNone": "Nie ma na Trientes",
     "portalHint": "Dostawca, który sam jest firmą na Trientes, dostaje portal: Twoje zamówienie otwiera się w jego własnym panelu i tam potwierdzają datę. Dla każdego innego zamówienie pozostaje Twoim dokumentem.",
     "contactName": "Osoba kontaktowa",
-    "email": "Email",
+    "email": "E-mail",
     "phone": "Telefon",
     "hasPortal": "Ma portal — {company}",
     "noPortal": "Bez portalu: zamówienie pozostaje Twoim dokumentem",
@@ -13195,7 +13201,8 @@
     "rateUnit": {
       "HOUR": "godzinę",
       "DAY": "dzień",
-      "MONTH": "miesiąc"
+      "MONTH": "miesiąc",
+      "PERCENT": "% sprzedaży"
     },
     "hoursLabel": "Liczba godzin tygodniowo",
     "scheduleLabel": "Grafik słownie",
@@ -13311,6 +13318,79 @@
     },
     "cancel": "Anuluj",
     "withdrawNotice": "Wycofaj wypowiedzenie",
-    "personRow": "Pracownik"
+    "personRow": "Pracownik",
+    "timesheet": {
+      "heading": "Twoja ewidencja czasu pracy · {month}",
+      "days": "Dni robocze: {count}",
+      "hours": "Godziny: {hours} h {minutes} min",
+      "accrual": "Naliczenie: {value}",
+      "note": "Liczone z zajęć, zadań, podpisanych protokołów odbioru, paragonów oraz godzin zapisanych dla Ciebie przez firmę. Zadanie, protokół odbioru i paragon nie mają czasu trwania, więc dodają dni, a nie godziny. Lista płac i paski wypłaty jeszcze nie są tutaj",
+      "prevMonth": "← Poprzedni miesiąc",
+      "nextMonth": "Następny miesiąc →"
+    }
+  },
+  "cabinetTimesheet": {
+    "title": "Ewidencja czasu pracy i naliczenia",
+    "subtitle": "Dni pracy, godziny i naliczenia według miesięcy. Grafik jest liczony z tego, co już zostało zapisane — zajęć, zadań, podpisanych protokołów odbioru i paragonów — plus godzin, które wpisujesz ręcznie",
+    "prevMonth": "← Poprzedni miesiąc",
+    "nextMonth": "Następny miesiąc →",
+    "exportCsv": "Pobierz CSV",
+    "timezoneNote": "Dni są liczone w strefie {tz}.",
+    "timezoneMixed": "Twoje miejsca są w różnych strefach czasowych, więc ewidencja czasu pracy używa UTC.",
+    "payrollNote": "Listy płac nie ma tutaj: nie ma portfela wypłat ani paska wypłaty, a schemat wypłaty pensji w krypto musi zostać najpierw sprawdzony przez prawnika i doradcę podatkowego",
+    "empty": "W tym miesiącu nie obowiązywała żadna umowa, więc nie ma czego liczyć. Umowy są w «Kadrze i umowach».",
+    "unnamed": "Brak nazwy",
+    "contractNo": "Umowa nr {no}",
+    "workDays": "Dni robocze: {count}",
+    "workHours": "Godziny: {value}",
+    "hoursValue": "{hours} h {minutes} min",
+    "accrual": "Naliczenie: {value}",
+    "accrualNone": {
+      "no_rate": "Brak stawki w umowie — nie ma czego liczyć",
+      "no_hours": "Brak godzin w tym miesiącu — stawka godzinowa nie ma czego mnożyć",
+      "no_days": "Brak dni pracy w tym miesiącu",
+      "no_sales": "Brak paragonów w tym miesiącu — procent od sprzedaży nie ma od czego liczyć",
+      "partial_month": "Umowa obowiązywała tylko przez część miesiąca — miesięczne wynagrodzenie nie jest tu dzielone na dni",
+      "null": "Naliczanie nie jest liczone"
+    },
+    "partialMonth": "Dni, w które umowa obowiązywała w tym miesiącu: {days}.",
+    "noDuration": "Rekordy bez czasu trwania: {count}. Zadanie, podpisany protokół odbioru i paragon mówią, co zostało zrobione, a nie jak długo to trwało — nie wymyślamy dla nich godzin",
+    "truncated": "Jest więcej zapisów, niż odczytujemy naraz — liczby tutaj to dolna granica.",
+    "facts": {
+      "heading": "Co jest liczone: {count}"
+    },
+    "source": {
+      "manual": "Ręcznie",
+      "class": "Zajęcia",
+      "task": "Zadanie",
+      "order": "Protokół",
+      "sale": "Paragon"
+    },
+    "entry": {
+      "heading": "Rejestruj czas pracy",
+      "hint": "Jedna liczba na dzień: „1,5” oznacza półtorej godziny, „90” oznacza dziewięćdziesiąt minut",
+      "day": "Dzień",
+      "duration": "Godziny lub minuty",
+      "durationPlaceholder": "1.5 lub 90",
+      "note": "Notatka (opcjonalnie)",
+      "preview": "To jest {hours} h {minutes} min.",
+      "save": "Zapisz",
+      "remove": "Usuń wpis",
+      "saved": "Zapisano",
+      "removed": "Wpis usunięty"
+    },
+    "error": {
+      "unauth": "Zaloguj się ponownie.",
+      "forbidden": "Potrzebujesz dostępu do raportów, żeby prowadzić ewidencję czasu pracy.",
+      "not_found": "Nie ma takiego wpisu.",
+      "module_off": "Moduł „Pracownicy i czas pracy” jest wyłączony dla tej firmy.",
+      "module_blocked": "Moduł wymaga włączenia księgowości.",
+      "day_invalid": "Wybierz dzień.",
+      "day_out_of_month": "Ten dzień jest poza miesiącem, który oglądasz.",
+      "minutes_invalid": "Podaj czas jako liczbę: „1.5” dla półtorej godziny albo „90” dla minut, maksymalnie do 24 godzin na dobę.",
+      "note_too_long": "Notatka jest za długa.",
+      "no_contract": "Ta osoba nie ma umowy z firmą — ewidencja czasu pracy jest liczona od umowy."
+    },
+    "salaryNote": "Miesięczne wynagrodzenie nie zależy od liczby wpisów: jest wypłacane za miesiąc, tak jak określono w umowie"
   }
 }

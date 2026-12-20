@@ -2277,7 +2277,8 @@
       "specialists": "Especialistas e ofertas",
       "terms": "Termos de venda",
       "accounting": "Contabilidade",
-      "staff": "Equipe e contratos"
+      "staff": "Equipe e contratos",
+      "timesheet": "Folha de ponto e lançamentos"
     },
     "tileUnit": {
       "points": "{count} no mapa",
@@ -2309,7 +2310,8 @@
       "specialists": "Ofertas enviadas: {count}",
       "terms": "versão {count}",
       "accounting": "documentos em 30 dias",
-      "staff": "contratos em vigor"
+      "staff": "contratos em vigor",
+      "timesheet": "pessoas neste mês"
     },
     "tileEmpty": "ainda nada",
     "tileBadge": {
@@ -2607,7 +2609,8 @@
         "payments": "Aceitar pagamento",
         "till": "Caixa",
         "cryptoAccounting": "Contabilidade de criptoativos",
-        "accounting": "Contabilidade e relatórios"
+        "accounting": "Contabilidade e relatórios",
+        "hr": "Equipe e jornada de trabalho"
       },
       "error": {
         "activity_invalid": "Não reconhecemos uma das atividades escolhidas. Recarregue a página e tente novamente.",
@@ -8377,7 +8380,10 @@
       "SALE_TERMS_SAVED": "Condições de venda editadas",
       "SALE_TERMS_PUBLISHED": "Condições de venda publicadas",
       "ACCOUNTING_CURRENCY_SET": "Moeda de contabilidade definida",
-      "ACCOUNTING_EXPORTED": "Diário de lançamentos exportado"
+      "ACCOUNTING_EXPORTED": "Diário de lançamentos exportado",
+      "WORK_ENTRY_SET": "Hora de trabalho registrada",
+      "WORK_ENTRY_CLEARED": "Registro de hora de trabalho removido",
+      "TIMESHEET_EXPORTED": "Planilha de horas exportada"
     }
   },
   "cabinetTasks": {
@@ -13195,7 +13201,8 @@
     "rateUnit": {
       "HOUR": "hora",
       "DAY": "dia",
-      "MONTH": "mês"
+      "MONTH": "mês",
+      "PERCENT": "% das vendas"
     },
     "hoursLabel": "Horas por semana",
     "scheduleLabel": "Horário em palavras",
@@ -13311,6 +13318,79 @@
     },
     "cancel": "Cancelar",
     "withdrawNotice": "Retirar o aviso",
-    "personRow": "Empregado"
+    "personRow": "Empregado",
+    "timesheet": {
+      "heading": "Sua folha de ponto · {month}",
+      "days": "Dias trabalhados: {count}",
+      "hours": "Horas: {hours} h {minutes} min",
+      "accrual": "Proventos: {value}",
+      "note": "Contado a partir de aulas, tarefas, atos assinados, recibos e horas que a empresa registrou para você. Uma tarefa, um ato e um recibo não têm duração, então eles somam dias, não horas. Folha de pagamento e contracheques ainda não estão aqui",
+      "prevMonth": "← Mês anterior",
+      "nextMonth": "Próximo mês →"
+    }
+  },
+  "cabinetTimesheet": {
+    "title": "Folha de ponto e proventos",
+    "subtitle": "Dias de trabalho, horas e proventos por mês. O quadro de horários é calculado a partir do que já está registrado — aulas, tarefas, atos assinados e recibos — mais as horas que você registra manualmente",
+    "prevMonth": "← Mês anterior",
+    "nextMonth": "Próximo mês →",
+    "exportCsv": "Baixar CSV",
+    "timezoneNote": "Os dias são contados em {tz}.",
+    "timezoneMixed": "Seus pontos estão em fusos horários diferentes, então a folha de ponto usa UTC.",
+    "payrollNote": "Folha de pagamento não está aqui: ainda não há carteira de pagamento nem contracheque, e o esquema de pagar salário em cripto ainda precisa ser verificado por um advogado e um consultor tributário",
+    "empty": "Nenhum contrato esteve em vigor neste mês, então não há nada para contar. Os contratos ficam em «Equipe e contratos».",
+    "unnamed": "Nome não informado",
+    "contractNo": "Contrato nº {no}",
+    "workDays": "Dias trabalhados: {count}",
+    "workHours": "Horas: {value}",
+    "hoursValue": "{hours} h {minutes} min",
+    "accrual": "Lançamento: {value}",
+    "accrualNone": {
+      "no_rate": "Sem valor no contrato — nada a calcular",
+      "no_hours": "Nenhuma hora neste mês — uma taxa por hora não tem o que multiplicar",
+      "no_days": "Nenhum dia trabalhado neste mês",
+      "no_sales": "Nenhum recebimento neste mês — uma porcentagem das vendas não tem do que ser calculada",
+      "partial_month": "O contrato esteve em vigor apenas em parte do mês — um salário mensal não é dividido por dias aqui",
+      "null": "O lançamento não é calculado"
+    },
+    "partialMonth": "Dias em que o contrato ficou em vigor neste mês: {days}.",
+    "noDuration": "Registros sem duração: {count}. Uma tarefa, um ato assinado e um recibo dizem o que foi feito, não quanto tempo levou — nós não inventamos horas para eles",
+    "truncated": "Há mais registros do que lemos de uma vez — os números aqui são um limite inferior.",
+    "facts": {
+      "heading": "O que é contado: {count}"
+    },
+    "source": {
+      "manual": "Manual",
+      "class": "Aula",
+      "task": "Tarefa",
+      "order": "Ato",
+      "sale": "Recebimento"
+    },
+    "entry": {
+      "heading": "Registrar horas trabalhadas",
+      "hint": "Um número por dia: «1.5» significa uma hora e meia, «90» significa noventa minutos.",
+      "day": "Dia",
+      "duration": "Horas ou minutos",
+      "durationPlaceholder": "1.5 ou 90",
+      "note": "Observação (opcional)",
+      "preview": "Isso dá {hours} h {minutes} min.",
+      "save": "Salvar",
+      "remove": "Remover o registro",
+      "saved": "Salvo",
+      "removed": "Lançamento removido"
+    },
+    "error": {
+      "unauth": "Entre novamente, por favor.",
+      "forbidden": "Você precisa de acesso a relatórios para manter a folha de horas.",
+      "not_found": "Não existe esse registro.",
+      "module_off": "O módulo «Equipe e horas trabalhadas» está desativado para esta empresa.",
+      "module_blocked": "O módulo precisa que a contabilidade esteja ativada.",
+      "day_invalid": "Escolha um dia.",
+      "day_out_of_month": "Esse dia está fora do mês que você está vendo.",
+      "minutes_invalid": "Informe o tempo como um número: «1.5» para uma hora e meia ou «90» para minutos, até 24 horas por dia.",
+      "note_too_long": "A observação é muito longa.",
+      "no_contract": "Esta pessoa não tem contrato com a empresa — a folha de ponto é contabilizada a partir de um contrato"
+    },
+    "salaryNote": "Um salário mensal não depende do número de registros: ele é pago pelo mês conforme estabelecido em contrato"
   }
 }

@@ -2277,7 +2277,8 @@
       "specialists": "Spezialisten und Angebote",
       "terms": "Verkaufsbedingungen",
       "accounting": "Buchhaltung",
-      "staff": "Mitarbeitende und Verträge"
+      "staff": "Mitarbeitende und Verträge",
+      "timesheet": "Stundenzettel und Abrechnungen"
     },
     "tileUnit": {
       "points": "{count} auf der Karte",
@@ -2309,7 +2310,8 @@
       "specialists": "Versandte Angebote: {count}",
       "terms": "Version {count}",
       "accounting": "Dokumente in 30 Tagen",
-      "staff": "laufende Verträge"
+      "staff": "laufende Verträge",
+      "timesheet": "Personen in diesem Monat"
     },
     "tileEmpty": "noch nichts",
     "tileBadge": {
@@ -2607,7 +2609,8 @@
         "payments": "Zahlungen annehmen",
         "till": "Kasse",
         "cryptoAccounting": "Krypto-Buchhaltung",
-        "accounting": "Buchhaltung und Berichte"
+        "accounting": "Buchhaltung und Berichte",
+        "hr": "Personal und Arbeitszeit"
       },
       "error": {
         "activity_invalid": "Eine der gewählten Aktivitäten ist uns unbekannt. Laden Sie die Seite neu und versuchen Sie es erneut.",
@@ -8377,7 +8380,10 @@
       "SALE_TERMS_SAVED": "Verkaufsbedingungen bearbeitet",
       "SALE_TERMS_PUBLISHED": "Verkaufsbedingungen veröffentlicht",
       "ACCOUNTING_CURRENCY_SET": "Buchungswährung festgelegt",
-      "ACCOUNTING_EXPORTED": "Buchungsjournal exportiert"
+      "ACCOUNTING_EXPORTED": "Buchungsjournal exportiert",
+      "WORK_ENTRY_SET": "Arbeitszeit erfasst",
+      "WORK_ENTRY_CLEARED": "Arbeitszeiteintrag entfernt",
+      "TIMESHEET_EXPORTED": "Stundenzettel exportiert"
     }
   },
   "cabinetTasks": {
@@ -10035,7 +10041,7 @@
     "family": {
       "EVM": "EVM",
       "SUBSTRATE": "Substrate",
-      "COSMOS": "Cosmos",
+      "COSMOS": "Kosmos",
       "BITCOIN": "Bitcoin"
     },
     "coins": {
@@ -13195,7 +13201,8 @@
     "rateUnit": {
       "HOUR": "Stunde",
       "DAY": "Tag",
-      "MONTH": "Monat"
+      "MONTH": "Monat",
+      "PERCENT": "% des Umsatzes"
     },
     "hoursLabel": "Stunden pro Woche",
     "scheduleLabel": "Zeitplan in Worten",
@@ -13311,6 +13318,79 @@
     },
     "cancel": "Abbrechen",
     "withdrawNotice": "Kündigung zurückziehen",
-    "personRow": "Mitarbeiter"
+    "personRow": "Mitarbeiter",
+    "timesheet": {
+      "heading": "Dein Stundennachweis · {month}",
+      "days": "Arbeitstage: {count}",
+      "hours": "Stunden: {hours} h {minutes} min",
+      "accrual": "Abgrenzung: {value}",
+      "note": "Gezählt aus Unterrichtsstunden, Aufgaben, unterzeichneten Leistungsnachweisen, Belegen und den Stunden, die das Unternehmen für dich erfasst hat. Eine Aufgabe, ein Leistungsnachweis und ein Beleg haben keine Dauer, daher fügen sie Tage hinzu, keine Stunden. Lohnabrechnung und Gehaltsabrechnungen sind hier noch nicht enthalten",
+      "prevMonth": "← Früherer Monat",
+      "nextMonth": "Späterer Monat →"
+    }
+  },
+  "cabinetTimesheet": {
+    "title": "Stundennachweis und Abgrenzungen",
+    "subtitle": "Arbeitstage, Stunden und Auf accruals nach Monaten. Der Stundenzettel wird aus bereits erfassten Einträgen berechnet – Unterrichtsstunden, Aufgaben, unterzeichneten Leistungsnachweisen und Belegen – plus Stunden, die du von Hand erfasst",
+    "prevMonth": "← Früherer Monat",
+    "nextMonth": "Späterer Monat →",
+    "exportCsv": "CSV herunterladen",
+    "timezoneNote": "Tage werden in {tz} gezählt.",
+    "timezoneMixed": "Ihre Punkte liegen in unterschiedlichen Zeitzonen, daher verwendet das Arbeitszeitblatt UTC.",
+    "payrollNote": "Die Lohnabrechnung ist hier nicht enthalten: Es gibt noch kein Auszahlungskonto und keine Gehaltsabrechnung, und das Modell, das Gehalt in Krypto zu zahlen, muss zuerst von einem Anwalt und einem Steuerberater geprüft werden",
+    "empty": "Diesen Monat war kein Vertrag in Kraft, daher gibt es nichts zu zählen. Verträge finden Sie unter «Personal und Verträge».",
+    "unnamed": "Name nicht angegeben",
+    "contractNo": "Vertrag Nr. {no}",
+    "workDays": "Arbeitstage: {count}",
+    "workHours": "Stunden: {value}",
+    "hoursValue": "{hours} Std. {minutes} Min.",
+    "accrual": "Abrechnung: {value}",
+    "accrualNone": {
+      "no_rate": "Kein Satz im Vertrag — nichts zu berechnen",
+      "no_hours": "Keine Stunden in diesem Monat — ein Stundensatz hat nichts zu multiplizieren",
+      "no_days": "Keine Arbeitstage in diesem Monat",
+      "no_sales": "Keine Belege in diesem Monat — ein Umsatzanteil hat keine Grundlage",
+      "partial_month": "Der Vertrag war nur einen Teil des Monats in Kraft – ein Monatsgehalt wird hier nicht tageweise aufgeteilt",
+      "null": "Abrechnung wird nicht berechnet"
+    },
+    "partialMonth": "Tage, an denen der Vertrag in diesem Monat in Kraft war: {days}.",
+    "noDuration": "Einträge ohne Dauer: {count}. Eine Aufgabe, ein unterzeichneter Leistungsnachweis und ein Beleg sagen, was getan wurde, nicht wie lange es dauerte – wir erfinden dafür keine Stunden",
+    "truncated": "Es gibt mehr Einträge, als wir auf einmal einlesen — die hier gezeigten Zahlen sind eine Untergrenze.",
+    "facts": {
+      "heading": "Gezählt wird: {count}"
+    },
+    "source": {
+      "manual": "Von Hand",
+      "class": "Unterricht",
+      "task": "Aufgabe",
+      "order": "Leistungsnachweis",
+      "sale": "Beleg"
+    },
+    "entry": {
+      "heading": "Arbeitszeit erfassen",
+      "hint": "Eine Zahl pro Tag: „1,5“ bedeutet eineinhalb Stunden, „90“ bedeutet neunzig Minuten",
+      "day": "Tag",
+      "duration": "Stunden oder Minuten",
+      "durationPlaceholder": "1.5 oder 90",
+      "note": "Notiz (optional)",
+      "preview": "Das sind {hours} Std. {minutes} Min.",
+      "save": "Speichern",
+      "remove": "Eintrag entfernen",
+      "saved": "Gespeichert",
+      "removed": "Eintrag entfernt"
+    },
+    "error": {
+      "unauth": "Bitte melden Sie sich erneut an.",
+      "forbidden": "Sie benötigen Zugriff auf Berichte, um das Arbeitszeitblatt zu führen.",
+      "not_found": "Es gibt keinen solchen Eintrag.",
+      "module_off": "Das Modul «Personal und Arbeitszeit» ist für dieses Unternehmen deaktiviert.",
+      "module_blocked": "Für dieses Modul muss die Buchhaltung aktiviert sein.",
+      "day_invalid": "Bitte wählen Sie einen Tag.",
+      "day_out_of_month": "Dieser Tag liegt außerhalb des von dir betrachteten Monats",
+      "minutes_invalid": "Gib die Zeit als Zahl an: «1.5» für eineinhalb Stunden oder «90» für Minuten, bis zu 24 Stunden pro Tag",
+      "note_too_long": "Die Notiz ist zu lang",
+      "no_contract": "Diese Person hat keinen Vertrag mit dem Unternehmen – ein Stundenzettel wird aus einem Vertrag abgeleitet"
+    },
+    "salaryNote": "Ein Monatsgehalt hängt nicht von der Anzahl der Einträge ab: Es wird für den Monat gezahlt, wie im Vertrag festgelegt"
   }
 }

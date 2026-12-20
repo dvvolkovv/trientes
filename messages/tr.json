@@ -2277,7 +2277,8 @@
       "specialists": "Uzmanlar ve teklifleri",
       "terms": "Satış şartları",
       "accounting": "Muhasebe",
-      "staff": "Personel ve sözleşmeler"
+      "staff": "Personel ve sözleşmeler",
+      "timesheet": "Puantaj ve tahakkuklar"
     },
     "tileUnit": {
       "points": "{count} haritada",
@@ -2309,7 +2310,8 @@
       "specialists": "Gönderilen teklifler: {count}",
       "terms": "sürüm {count}",
       "accounting": "30 gündeki belgeler",
-      "staff": "yürürlükteki sözleşmeler"
+      "staff": "yürürlükteki sözleşmeler",
+      "timesheet": "kişi bu ay"
     },
     "tileEmpty": "henüz bir şey yok",
     "tileBadge": {
@@ -2607,7 +2609,8 @@
         "payments": "Ödeme kabulü",
         "till": "Kasa",
         "cryptoAccounting": "Kripto muhasebesi",
-        "accounting": "Muhasebe ve raporlar"
+        "accounting": "Muhasebe ve raporlar",
+        "hr": "Personel ve çalışma süresi"
       },
       "error": {
         "activity_invalid": "Seçilen faaliyetlerden birini bilmiyoruz. Sayfayı yenileyip tekrar deneyin",
@@ -8377,7 +8380,10 @@
       "SALE_TERMS_SAVED": "Satış koşulları düzenlendi",
       "SALE_TERMS_PUBLISHED": "Satış koşulları yayınlandı",
       "ACCOUNTING_CURRENCY_SET": "Muhasebe para birimi ayarlandı",
-      "ACCOUNTING_EXPORTED": "Muhasebe günlüğü dışa aktarıldı"
+      "ACCOUNTING_EXPORTED": "Muhasebe günlüğü dışa aktarıldı",
+      "WORK_ENTRY_SET": "Çalışma süresi kaydedildi",
+      "WORK_ENTRY_CLEARED": "Çalışma süresi kaydı silindi",
+      "TIMESHEET_EXPORTED": "Çalışma çizelgesi dışa aktarıldı"
     }
   },
   "cabinetTasks": {
@@ -13195,7 +13201,8 @@
     "rateUnit": {
       "HOUR": "saat",
       "DAY": "gün",
-      "MONTH": "ay"
+      "MONTH": "ay",
+      "PERCENT": "satışların %"
     },
     "hoursLabel": "Haftalık saat",
     "scheduleLabel": "Program (metin olarak)",
@@ -13311,6 +13318,79 @@
     },
     "cancel": "İptal",
     "withdrawNotice": "İzni geri çek",
-    "personRow": "Çalışan"
+    "personRow": "Çalışan",
+    "timesheet": {
+      "heading": "Çalışma çizelgeniz · {month}",
+      "days": "Çalışma günleri: {count}",
+      "hours": "Saat: {hours} sa {minutes} dk",
+      "accrual": "Tahakkuk: {value}",
+      "note": "Derslerden, görevlerden, imzalanmış tutanaklardan, makbuzlardan ve şirketin sizin için kaydettiği saatlerden hesaplanır. Bir görev, bir tutanak ve bir makbuzun süresi yoktur, bu yüzden saat değil gün eklerler. Bordro ve maaş pusulaları burada henüz yok",
+      "prevMonth": "← Önceki ay",
+      "nextMonth": "Sonraki ay →"
+    }
+  },
+  "cabinetTimesheet": {
+    "title": "Puantaj ve tahakkuklar",
+    "subtitle": "Ay bazında iş günleri, saatler ve tahakkuklar. Puantaj, zaten kaydedilmiş olanlardan — dersler, görevler, imzalanmış tutanaklar ve makbuzlardan — artı elle girdiğiniz saatlerden hesaplanır",
+    "prevMonth": "← Önceki ay",
+    "nextMonth": "Sonraki ay →",
+    "exportCsv": "CSV indir",
+    "timezoneNote": "Günler {tz} içinde sayılır",
+    "timezoneMixed": "Kayıt noktalarınız farklı saat dilimlerinde, bu yüzden puantaj UTC kullanır",
+    "payrollNote": "Bordro burada değil: henüz bir ödeme cüzdanı ve maaş pusulası yok ve maaşın kripto ile ödenmesi şemasının önce bir avukat ve bir vergi danışmanı tarafından kontrol edilmesi gerekiyor",
+    "empty": "Bu ay yürürlükte bir sözleşme yoktu, bu yüzden sayılacak bir şey yok. Sözleşmeler «Personel ve sözleşmeler» bölümünde bulunur",
+    "unnamed": "İsim verilmemiş",
+    "contractNo": "Sözleşme no. {no}",
+    "workDays": "İş günleri: {count}",
+    "workHours": "Saat: {value}",
+    "hoursValue": "{hours} sa {minutes} dk",
+    "accrual": "Tahakkuk: {value}",
+    "accrualNone": {
+      "no_rate": "Sözleşmede oran yok — sayılacak bir şey yok",
+      "no_hours": "Bu ay saat yok — saatlik ücretin çarpacağı bir şey yok",
+      "no_days": "Bu ay iş günü yok",
+      "no_sales": "Bu ay makbuz yok — satış yüzdesinin alacağı bir şey yok",
+      "partial_month": "Sözleşme ayın sadece bir kısmında yürürlükteydi — burada aylık maaş günlere bölünmez",
+      "null": "Tahakkuk hesaplanmadı"
+    },
+    "partialMonth": "Bu ay sözleşmenin yürürlükte olduğu günler: {days}",
+    "noDuration": "Süresi olmayan kayıtlar: {count}. Bir görev, bir imzalı tutanak ve bir makbuz ne yapıldığını söyler, ne kadar sürdüğünü değil — onlar için saat uydurmuyoruz",
+    "truncated": "Bir seferde okuduğumuzdan daha fazla kayıt var — buradaki sayılar alt sınırdır",
+    "facts": {
+      "heading": "Nelerin sayıldığı: {count}"
+    },
+    "source": {
+      "manual": "Elle",
+      "class": "Ders",
+      "task": "Görev",
+      "order": "Fiil",
+      "sale": "Makbuz"
+    },
+    "entry": {
+      "heading": "Çalışma süresi kaydet",
+      "hint": "Gün başına tek bir sayı: «1,5» bir buçuk saat anlamına gelir, «90» doksan dakika anlamına gelir",
+      "day": "Gün",
+      "duration": "Saat veya dakika",
+      "durationPlaceholder": "1.5 veya 90",
+      "note": "Not",
+      "preview": "Bu {hours} sa {minutes} dk.",
+      "save": "Kaydet",
+      "remove": "Girdiyi kaldır",
+      "saved": "Kaydedildi",
+      "removed": "Kayıt kaldırıldı"
+    },
+    "error": {
+      "unauth": "Lütfen tekrar oturum açın",
+      "forbidden": "Zaman çizelgesini tutmak için raporlara erişiminiz olmalı",
+      "not_found": "Böyle bir girdi yok",
+      "module_off": "“Personel ve çalışma süresi” modülü bu şirket için kapalı",
+      "module_blocked": "Modülün çalışması için muhasebenin açık olması gerekiyor",
+      "day_invalid": "Bir gün seçin",
+      "day_out_of_month": "Bu gün, baktığınız ayın dışında",
+      "minutes_invalid": "Zamanı bir sayı olarak girin: bir buçuk saat için «1.5» veya dakikalar için «90», günde 24 saate kadar",
+      "note_too_long": "Not çok uzun",
+      "no_contract": "Bu kişinin şirketle sözleşmesi yok — zaman çizelgesi sözleşmeden itibaren sayılır"
+    },
+    "salaryNote": "Aylık maaş, kayıt sayısına bağlı değildir: sözleşmede belirtildiği gibi ay için ödenir"
   }
 }

@@ -2277,7 +2277,8 @@
       "specialists": "专家和报价",
       "terms": "销售条款",
       "accounting": "会计",
-      "staff": "员工和合同"
+      "staff": "员工和合同",
+      "timesheet": "工时表和应计项目"
     },
     "tileUnit": {
       "points": "地图上{count}个",
@@ -2309,7 +2310,8 @@
       "specialists": "已发送报价：{count}",
       "terms": "版本 {count}",
       "accounting": "30天内的文件",
-      "staff": "有效合同"
+      "staff": "有效合同",
+      "timesheet": "本月人数"
     },
     "tileEmpty": "尚无内容",
     "tileBadge": {
@@ -2607,7 +2609,8 @@
         "payments": "接受支付",
         "till": "收银台",
         "cryptoAccounting": "加密记账",
-        "accounting": "会计与报表"
+        "accounting": "会计与报表",
+        "hr": "员工与工作时间"
       },
       "error": {
         "activity_invalid": "我们无法识别所选活动之一 请重新加载页面后重试",
@@ -8377,7 +8380,10 @@
       "SALE_TERMS_SAVED": "销售条款已编辑",
       "SALE_TERMS_PUBLISHED": "销售条款已发布",
       "ACCOUNTING_CURRENCY_SET": "已设置记账货币",
-      "ACCOUNTING_EXPORTED": "记账日志已导出"
+      "ACCOUNTING_EXPORTED": "记账日志已导出",
+      "WORK_ENTRY_SET": "工作时间已记录",
+      "WORK_ENTRY_CLEARED": "工作时间记录已删除",
+      "TIMESHEET_EXPORTED": "工时表已导出"
     }
   },
   "cabinetTasks": {
@@ -13195,7 +13201,8 @@
     "rateUnit": {
       "HOUR": "小时",
       "DAY": "天",
-      "MONTH": "月"
+      "MONTH": "月",
+      "PERCENT": "销售额的%"
     },
     "hoursLabel": "每周工时",
     "scheduleLabel": "文字描述的工作时间",
@@ -13311,6 +13318,79 @@
     },
     "cancel": "取消",
     "withdrawNotice": "撤回通知",
-    "personRow": "员工"
+    "personRow": "员工",
+    "timesheet": {
+      "heading": "你的工时表 · {month}",
+      "days": "工作日：{count}",
+      "hours": "工时：{hours} 小时 {minutes} 分钟",
+      "accrual": "计提：{value}",
+      "note": "从课程、任务、已签署的工作单、收据以及公司为你记录的工时中统计得出。任务、工作单和收据本身不包含时长，因此它们增加的是天数而不是小时。工资表和工资单暂未提供",
+      "prevMonth": "← 上一个月",
+      "nextMonth": "下一个月 →"
+    }
+  },
+  "cabinetTimesheet": {
+    "title": "工时表与计提",
+    "subtitle": "按月统计工作天数、工时和计提。工时表基于已记录的数据——课程、任务、已签署的工作单和收据——加上你手动记录的小时计算",
+    "prevMonth": "← 上一个月",
+    "nextMonth": "下一个月 →",
+    "exportCsv": "下载 CSV",
+    "timezoneNote": "按 {tz} 计算天数。",
+    "timezoneMixed": "你的数据点位于不同的时区，因此工时表使用 UTC。",
+    "payrollNote": "此处不含薪资发放：尚未提供支付钱包和工资单，而且以加密货币支付薪酬的方案必须先由律师和税务顾问审核",
+    "empty": "本月没有生效的合同，因此没有可统计的内容。合同在「员工和合同」中管理。",
+    "unnamed": "未填写名称",
+    "contractNo": "合同编号 {no}",
+    "workDays": "工作日：{count}",
+    "workHours": "工时：{value}",
+    "hoursValue": "{hours} 小时 {minutes} 分钟",
+    "accrual": "计提：{value}",
+    "accrualNone": {
+      "no_rate": "合同中没有费率——无法统计",
+      "no_hours": "本月无工时——按小时计费没有可乘的数量",
+      "no_days": "本月没有工作日",
+      "no_sales": "本月没有收据——按销售额百分比计提没有基数",
+      "partial_month": "合同在本月只生效了部分时间——这里月薪不会按天拆分",
+      "null": "未统计计提"
+    },
+    "partialMonth": "本月合同生效天数：{days}",
+    "noDuration": "未填写时长的记录：{count}。任务、已签署的工作单和收据只说明做了什么，而不是花了多久——我们不会为它们虚构小时数",
+    "truncated": "这里的记录多于一次读取的数量——这里显示的数字是下限",
+    "facts": {
+      "heading": "计入内容：{count}"
+    },
+    "source": {
+      "manual": "手动",
+      "class": "课程",
+      "task": "任务",
+      "order": "执行单",
+      "sale": "收据"
+    },
+    "entry": {
+      "heading": "记录工作时间",
+      "hint": "每天只填一个数字：“1.5”表示一小时半，“90”表示九十分钟",
+      "day": "日期",
+      "duration": "小时或分钟",
+      "durationPlaceholder": "1.5 或 90",
+      "note": "备注（可选）",
+      "preview": "即 {hours} 小时 {minutes} 分钟。",
+      "save": "保存",
+      "remove": "删除记录",
+      "saved": "已保存",
+      "removed": "条目已移除"
+    },
+    "error": {
+      "unauth": "请重新登录。",
+      "forbidden": "需要报表访问权限才能填写工时表。",
+      "not_found": "不存在这样的记录。",
+      "module_off": "该公司的「员工与工作时间」模块已关闭。",
+      "module_blocked": "该模块需要启用会计功能。",
+      "day_invalid": "请选择日期。",
+      "day_out_of_month": "该日期不在当前查看的月份内。",
+      "minutes_invalid": "请用数字填写时间：「1.5」表示一小时半，「90」表示分钟数，每天最多 24 小时。",
+      "note_too_long": "备注过长。",
+      "no_contract": "此人与公司没有签订合同——工时表是从合同开始计算的。"
+    },
+    "salaryNote": "月薪与记录数量无关：按合同约定按月支付"
   }
 }

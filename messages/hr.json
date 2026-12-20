@@ -2277,7 +2277,8 @@
       "specialists": "Specijalisti i ponude",
       "terms": "Uvjeti prodaje",
       "accounting": "Računovodstvo",
-      "staff": "Osoblje i ugovori"
+      "staff": "Osoblje i ugovori",
+      "timesheet": "Evidencija radnog vremena i obračuni"
     },
     "tileUnit": {
       "points": "{count} na karti",
@@ -2309,7 +2310,8 @@
       "specialists": "Poslano ponuda: {count}",
       "terms": "verzija {count}",
       "accounting": "dokumentacija za 30 dana",
-      "staff": "ugovori na snazi"
+      "staff": "ugovori na snazi",
+      "timesheet": "osoba ovaj mjesec"
     },
     "tileEmpty": "još ništa",
     "tileBadge": {
@@ -2607,7 +2609,8 @@
         "payments": "Prihvat plaćanja",
         "till": "Blagajna",
         "cryptoAccounting": "Kripto računovodstvo",
-        "accounting": "Računovodstvo i izvještaji"
+        "accounting": "Računovodstvo i izvještaji",
+        "hr": "Osoblje i radno vrijeme"
       },
       "error": {
         "activity_invalid": "Ne poznajemo jednu od odabranih aktivnosti. Ponovno učitati stranicu i pokušati ponovno.",
@@ -8377,7 +8380,10 @@
       "SALE_TERMS_SAVED": "Uvjeti prodaje uređeni",
       "SALE_TERMS_PUBLISHED": "Uvjeti prodaje objavljeni",
       "ACCOUNTING_CURRENCY_SET": "Valuta knjigovodstva postavljena",
-      "ACCOUNTING_EXPORTED": "Dnevnik knjiženja izvezen"
+      "ACCOUNTING_EXPORTED": "Dnevnik knjiženja izvezen",
+      "WORK_ENTRY_SET": "Radno vrijeme je evidentirano",
+      "WORK_ENTRY_CLEARED": "Evidencija radnog vremena je uklonjena",
+      "TIMESHEET_EXPORTED": "Kontrolna kartica je izvezena"
     }
   },
   "cabinetTasks": {
@@ -13195,7 +13201,8 @@
     "rateUnit": {
       "HOUR": "satu",
       "DAY": "danu",
-      "MONTH": "mjesecu"
+      "MONTH": "mjesecu",
+      "PERCENT": "% prodaje"
     },
     "hoursLabel": "Sati tjedno",
     "scheduleLabel": "Raspored riječima",
@@ -13311,6 +13318,79 @@
     },
     "cancel": "Odustati",
     "withdrawNotice": "Povući otkazni rok",
-    "personRow": "Zaposlenik"
+    "personRow": "Zaposlenik",
+    "timesheet": {
+      "heading": "Vaša kontrolna kartica · {month}",
+      "days": "Radnih dana: {count}",
+      "hours": "Sati: {hours} h {minutes} min",
+      "accrual": "Obračun: {value}",
+      "note": "Broji se na temelju održane nastave, zadataka, potpisanih akata, računa i sati koje je tvrtka evidentirala za vas. Zadaci, akti i računi nemaju trajanje, pa dodaju dane, a ne sate. Obračun plaće i platne liste ovdje još nisu dostupni",
+      "prevMonth": "← Raniji mjesec",
+      "nextMonth": "Kasniji mjesec →"
+    }
+  },
+  "cabinetTimesheet": {
+    "title": "Evidencija radnog vremena i obračuni",
+    "subtitle": "Radni dani, sati i obračuni po mjesecima. Evidencija se računa iz već zabilježenog — nastave, zadataka, potpisanih akata i računa — plus sati koje sami ručno unesete",
+    "prevMonth": "← Raniji mjesec",
+    "nextMonth": "Kasniji mjesec →",
+    "exportCsv": "Preuzeti CSV",
+    "timezoneNote": "Dani se računaju u {tz}",
+    "timezoneMixed": "Vaše lokacije su u različitim vremenskim zonama, pa evidencija koristi UTC",
+    "payrollNote": "Obračun plaće nije ovdje: još nema isplatnog novčanika ni platne liste, a shemu isplate plaće u kriptu najprije moraju provjeriti odvjetnik i porezni savjetnik",
+    "empty": "Ovaj mjesec nijedan ugovor nije bio na snazi, pa se nema što računati. Ugovori se nalaze u „Osoblje i ugovori“",
+    "unnamed": "Ime nije navedeno",
+    "contractNo": "Ugovor br. {no}",
+    "workDays": "Radni dani: {count}",
+    "workHours": "Sati: {value}",
+    "hoursValue": "{hours} h {minutes} min",
+    "accrual": "Obračun: {value}",
+    "accrualNone": {
+      "no_rate": "Nema stope u ugovoru — nema što računati",
+      "no_hours": "Nema sati u ovom mjesecu — satna stopa nema što množiti",
+      "no_days": "Nema radnih dana u ovom mjesecu",
+      "no_sales": "Nema računa u ovom mjesecu — postotak od prodaje nema od čega računati",
+      "partial_month": "Ugovor je vrijedio samo dio mjeseca — mjesečna plaća se ovdje ne dijeli po danima",
+      "null": "Obračun nije izračunat"
+    },
+    "partialMonth": "Dani kada je ugovor bio na snazi ovaj mjesec: {days}",
+    "noDuration": "Zapisi bez trajanja: {count}. Zadaci, potpisani akti i računi govore što je napravljeno, a ne koliko je trajalo — ne izmišljamo sate za njih",
+    "truncated": "Ima više zapisa nego što ih čitamo odjednom — ovdje prikazani brojevi su donja granica",
+    "facts": {
+      "heading": "Što se računa: {count}"
+    },
+    "source": {
+      "manual": "Ručno",
+      "class": "Nastava",
+      "task": "Zadatak",
+      "order": "Akt",
+      "sale": "Račun"
+    },
+    "entry": {
+      "heading": "Evidentirati radno vrijeme",
+      "hint": "Jedan broj po danu: „1,5” znači jedan i pol sat, „90” znači devedeset minuta",
+      "day": "Dan",
+      "duration": "Sati ili minute",
+      "durationPlaceholder": "1.5 ili 90",
+      "note": "Bilješka (neobavezno)",
+      "preview": "To je {hours} h {minutes} min",
+      "save": "Spremiti",
+      "remove": "Ukloniti zapis",
+      "saved": "Spremljeno",
+      "removed": "Unos uklonjen"
+    },
+    "error": {
+      "unauth": "Prijavite se ponovo, molimo",
+      "forbidden": "Potrebno je imati pristup izvještajima da biste vodili evidenciju radnog vremena",
+      "not_found": "Takav zapis ne postoji",
+      "module_off": "Modul „Osoblje i radno vrijeme” isključen je za ovu tvrtku",
+      "module_blocked": "Modul zahtijeva da računovodstvo bude uključeno",
+      "day_invalid": "Odaberite dan",
+      "day_out_of_month": "Taj dan je izvan mjeseca koji pregledavate",
+      "minutes_invalid": "Unesite vrijeme kao broj: „1.5” za sat i pol ili „90” za minute, do 24 sata dnevno",
+      "note_too_long": "Bilješka je predugačka",
+      "no_contract": "Ova osoba nema ugovor s tvrtkom — evidencija radnog vremena vodi se od ugovora"
+    },
+    "salaryNote": "Mjesečna plaća ne ovisi o broju zapisa: isplaćuje se za mjesec kako je navedeno u ugovoru"
   }
 }

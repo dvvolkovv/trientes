@@ -2277,7 +2277,8 @@
       "specialists": "Especialistas y ofertas",
       "terms": "Condiciones de venta",
       "accounting": "Contabilidad",
-      "staff": "Personal y contratos"
+      "staff": "Personal y contratos",
+      "timesheet": "Parte de horas y devengos"
     },
     "tileUnit": {
       "points": "{count} en el mapa",
@@ -2309,7 +2310,8 @@
       "specialists": "Ofertas enviadas: {count}",
       "terms": "versión {count}",
       "accounting": "documentos en 30 días",
-      "staff": "contratos en vigor"
+      "staff": "contratos en vigor",
+      "timesheet": "personas este mes"
     },
     "tileEmpty": "nada todavía",
     "tileBadge": {
@@ -2607,7 +2609,8 @@
         "payments": "Aceptación de pagos",
         "till": "Caja",
         "cryptoAccounting": "Contabilidad cripto",
-        "accounting": "Contabilidad e informes"
+        "accounting": "Contabilidad e informes",
+        "hr": "Personal y horario laboral"
       },
       "error": {
         "activity_invalid": "No reconocemos una de las actividades elegidas. Recarga la página e inténtalo de nuevo.",
@@ -8377,7 +8380,10 @@
       "SALE_TERMS_SAVED": "Términos de venta editados",
       "SALE_TERMS_PUBLISHED": "Términos de venta publicados",
       "ACCOUNTING_CURRENCY_SET": "Moneda contable establecida",
-      "ACCOUNTING_EXPORTED": "Diario de asientos exportado"
+      "ACCOUNTING_EXPORTED": "Diario de asientos exportado",
+      "WORK_ENTRY_SET": "Tiempo de trabajo registrado",
+      "WORK_ENTRY_CLEARED": "Registro de tiempo de trabajo eliminado",
+      "TIMESHEET_EXPORTED": "Parte de horas exportada"
     }
   },
   "cabinetTasks": {
@@ -13195,7 +13201,8 @@
     "rateUnit": {
       "HOUR": "hora",
       "DAY": "día",
-      "MONTH": "mes"
+      "MONTH": "mes",
+      "PERCENT": "% de ventas"
     },
     "hoursLabel": "Horas por semana",
     "scheduleLabel": "Horario en palabras",
@@ -13311,6 +13318,79 @@
     },
     "cancel": "Cancelar",
     "withdrawNotice": "Retirar el preaviso",
-    "personRow": "Empleado"
+    "personRow": "Empleado",
+    "timesheet": {
+      "heading": "Tu parte de horas · {month}",
+      "days": "Días laborables: {count}",
+      "hours": "Horas: {hours} h {minutes} min",
+      "accrual": "Devengo: {value}",
+      "note": "Contado a partir de clases, tareas, actos firmados, recibos y las horas que la empresa registró por ti. Una tarea, un acto y un recibo no tienen duración, así que suman días, no horas. Nómina y recibos de salario aún no están aquí",
+      "prevMonth": "← Mes anterior",
+      "nextMonth": "Mes posterior →"
+    }
+  },
+  "cabinetTimesheet": {
+    "title": "Parte de horas y devengos",
+    "subtitle": "Días de trabajo, horas y devengos por mes. La hoja de horas se calcula a partir de lo ya registrado — clases, tareas, actos firmados y recibos — más las horas que registras a mano",
+    "prevMonth": "← Mes anterior",
+    "nextMonth": "Mes posterior →",
+    "exportCsv": "Descargar CSV",
+    "timezoneNote": "Los días se cuentan en {tz}",
+    "timezoneMixed": "Tus puntos están en distintas zonas horarias, así que el parte de horas usa UTC",
+    "payrollNote": "La nómina no está aquí: aún no hay monedero de pago ni recibo de salario, y el esquema de pagar el sueldo en cripto tiene que ser revisado primero por un abogado y un asesor fiscal",
+    "empty": "No hubo ningún contrato en vigor este mes, así que no hay nada que contar. Los contratos viven en «Personal y contratos»",
+    "unnamed": "Nombre no indicado",
+    "contractNo": "Contrato n.º {no}",
+    "workDays": "Días de trabajo: {count}",
+    "workHours": "Horas: {value}",
+    "hoursValue": "{hours} h {minutes} min",
+    "accrual": "Devengo: {value}",
+    "accrualNone": {
+      "no_rate": "Sin tarifa en el contrato — nada que contar",
+      "no_hours": "Sin horas este mes — una tarifa por hora no tiene nada que multiplicar",
+      "no_days": "Sin días de trabajo este mes",
+      "no_sales": "Sin recibos este mes — un porcentaje de ventas no tiene de dónde tomar",
+      "partial_month": "El contrato estuvo en vigor solo parte del mes — aquí un salario mensual no se divide por días",
+      "null": "El devengo no se calcula"
+    },
+    "partialMonth": "Días en que el contrato estuvo en vigor este mes: {days}",
+    "noDuration": "Registros sin duración: {count}. Una tarea, un acto firmado y un recibo dicen qué se hizo, no cuánto tiempo llevó — no inventamos horas para ellos",
+    "truncated": "Hay más registros de los que leemos de una vez — las cifras aquí son un límite inferior",
+    "facts": {
+      "heading": "Qué se cuenta: {count}"
+    },
+    "source": {
+      "manual": "A mano",
+      "class": "Clase",
+      "task": "Tarea",
+      "order": "Acto",
+      "sale": "Recibo"
+    },
+    "entry": {
+      "heading": "Registrar tiempo de trabajo",
+      "hint": "Un número por día: «1.5» significa una hora y media, «90» significa noventa minutos",
+      "day": "Día",
+      "duration": "Horas o minutos",
+      "durationPlaceholder": "1.5 o 90",
+      "note": "Nota (opcional)",
+      "preview": "Eso son {hours} h {minutes} min",
+      "save": "Guardar",
+      "remove": "Eliminar la entrada",
+      "saved": "Guardado",
+      "removed": "Entrada eliminada"
+    },
+    "error": {
+      "unauth": "Inicia sesión de nuevo, por favor.",
+      "forbidden": "Necesitas acceso a los informes para llevar el parte de horas.",
+      "not_found": "No existe esa entrada.",
+      "module_off": "El módulo «Personal y tiempo de trabajo» está desactivado para esta empresa.",
+      "module_blocked": "El módulo necesita que la contabilidad esté activada.",
+      "day_invalid": "Elige un día.",
+      "day_out_of_month": "Ese día está fuera del mes que estás viendo.",
+      "minutes_invalid": "Indica el tiempo como un número: «1.5» para una hora y media o «90» para minutos, hasta 24 horas al día.",
+      "note_too_long": "La nota es demasiado larga.",
+      "no_contract": "Esta persona no tiene contrato con la empresa; el parte de horas se cuenta a partir de un contrato."
+    },
+    "salaryNote": "Un salario mensual no depende del número de registros: se paga por el mes según lo indicado en el contrato"
   }
 }
