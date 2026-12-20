@@ -2957,7 +2957,8 @@
         "priceRequests": "Ceny negocjowalne i na zapytanie",
         "offers": "Co firmy Ci oferują",
         "notifications": "Wszystko w jednym kanale",
-        "referrals": "Linki, które stworzyłeś, i co z nich wynikło"
+        "referrals": "Linki, które stworzyłeś, i co z nich wynikło",
+        "selfEmployed": "Faktury, paragony, wydatki i raport dla Twojego doradcy"
       },
       "ctx": {
         "client": "Jestem kupującym",
@@ -13392,5 +13393,166 @@
       "no_contract": "Ta osoba nie ma umowy z firmą — ewidencja czasu pracy jest liczona od umowy."
     },
     "salaryNote": "Miesięczne wynagrodzenie nie zależy od liczby wpisów: jest wypłacane za miesiąc, tak jak określono w umowie"
+  },
+  "selfEmployed": {
+    "title": "Moja księgowość",
+    "intro": "Twoja własna księgowość, bez firmy: faktury i paragony do Twoich zleceń, wydatki ze zdjęciem paragonu oraz raport dla Twojego doradcy podatkowego.",
+    "setup": {
+      "title": "Ustawienia",
+      "kycHint": "Weryfikacja tożsamości (KYC) przez Taler ID pojawi się, gdy dostaniemy dostęp do danych weryfikacyjnych — na razie Twój kraj i numer podatkowy są Twoim własnym oświadczeniem.",
+      "offHint": "Księgowość jest wyłączona. Uzupełnij walutę księgowości i zapisz, aby ją włączyć; Twoje ponumerowane dokumenty zostają na swoim miejscu."
+    },
+    "form": {
+      "currency": "Waluta księgowości",
+      "currencyHint": "Sumy są pokazywane osobno dla każdej waluty i nigdy nie są sumowane: dokument w innej walucie jest liczony osobno.",
+      "country": "Kraj rejestracji",
+      "taxNumber": "Numer podatkowy",
+      "regime": "Status podatkowy",
+      "taxPercent": "Stawka podatku, %",
+      "requisites": "Dane do dokumentów",
+      "requisitesHint": "Adres, telefon, bank — cokolwiek ma się pojawić na Twojej fakturze.",
+      "payoutCoin": "Moneta",
+      "payoutAddress": "Portfel do wypłat",
+      "payoutHint": "Portfel jest Twoim własnym oświadczeniem: platforma nie śledzi płatności na niego. Format jest sprawdzany, właściciel nie.",
+      "save": "Zapisz zmiany",
+      "allSaved": "Wszystko zapisane",
+      "saved": "Zapisano",
+      "off": "Wyłącz księgowość",
+      "offConfirm": "Dotknij ponownie, aby wyłączyć"
+    },
+    "regime": {
+      "UNSPECIFIED": "Nie podano",
+      "NOT_VAT": "Nie zarejestrowany jako VAT",
+      "VAT": "Zarejestrowany jako VAT"
+    },
+    "nav": {
+      "expenses": "Wydatki",
+      "reports": "Przychody i wydatki",
+      "back": "Moja księgowość"
+    },
+    "works": {
+      "title": "Zlecenia i dokumenty",
+      "hint": "Są tu tylko Twoje własne zlecenia. Zlecenie przyjęte w imieniu firmy trafia do księgowości tej firmy, a jego dokumenty są wystawiane z jej kasy.",
+      "empty": "Nie masz jeszcze własnych zleceń.",
+      "issue": {
+        "INVOICE": "Wystaw fakturę",
+        "RECEIPT": "Wystaw paragon"
+      },
+      "blocked": {
+        "INVOICE": "Faktura",
+        "RECEIPT": "Paragon"
+      },
+      "coin": "Moneta",
+      "coinAmount": "Kwota w monecie",
+      "coinRate": "Kurs za monetę",
+      "txHash": "Hash transakcji",
+      "payHint": "Informacje o płatności są Twoim własnym oświadczeniem: platforma nie obserwowała tej płatności",
+      "note": "Notatka na dokumencie",
+      "confirm": "Wystaw",
+      "cancelForm": "Zamknij formularz"
+    },
+    "blocker": {
+      "company_order": "to zamówienie należy do firmy",
+      "no_quote": "oferta nie jest jeszcze podpisana",
+      "no_act": "protokół odbioru nie jest jeszcze podpisany",
+      "already_issued": "już wystawiono"
+    },
+    "payMethod": {
+      "CASH": "Gotówka",
+      "CARD": "Karta",
+      "TRANSFER": "Przelew bankowy",
+      "CRYPTO": "Kryptowaluta"
+    },
+    "doc": {
+      "INVOICE": "Faktura",
+      "RECEIPT": "Paragon",
+      "cancelled": "anulowano: {reason}",
+      "cancel": "Anuluj",
+      "cancelReason": "Dlaczego anulowano",
+      "cancelConfirm": "Anuluj z tym powodem"
+    },
+    "orderDocs": {
+      "heading": "Faktura i paragon",
+      "tax": "zawiera podatek {percent}% — {amount}"
+    },
+    "category": {
+      "materials": "Materiały",
+      "fuel": "Paliwo",
+      "tools": "Narzędzia",
+      "fees": "Opłaty",
+      "rent": "Wynajem",
+      "other": "Inne"
+    },
+    "expenses": {
+      "title": "Wydatki",
+      "add": "Nowy wydatek",
+      "amount": "Kwota",
+      "note": "Na co to było",
+      "noOrder": "Nie powiązano z zamówieniem",
+      "photo": "Zdjęcie paragonu",
+      "photoHint": "Zdjęcie jest prywatne: tylko Ty możesz je otworzyć. PNG, JPEG lub WebP, do 8 MB",
+      "save": "Zapisz wydatek",
+      "saved": "Wydatek zapisany",
+      "needAmount": "Wpisz kwotę",
+      "empty": "Nie ma jeszcze żadnych wydatków",
+      "remove": "Usuń",
+      "removeConfirm": "Dotknij ponownie, żeby usunąć",
+      "openPhoto": "Otwórz zdjęcie",
+      "export": "Pobierz wydatki (CSV)"
+    },
+    "reports": {
+      "title": "Przychody i wydatki",
+      "income": "Przychody",
+      "incomeHint": "Przychody liczą paragony: faktura to zgłoszenie płatności, a nie otrzymane pieniądze",
+      "tax": "Z tego podatek",
+      "invoicedOpen": "Zafakturowane i jeszcze nieopłacone",
+      "cancelled": "Anulowane paragony",
+      "expenses": "Wydatki",
+      "otherCurrency": "Twoja waluta księgowa to {currency}. Dokumenty w innej walucie: {docs}. Wydatki w innej walucie: {expenses}. Są pokazywane osobno i nigdy nie są sumowane",
+      "truncated": "Na ten ekran mieści się tylko część okresu — zawęź okres",
+      "exportDocs": "Pobierz faktury i paragony (CSV)",
+      "exportExpenses": "Pobierz wydatki (CSV)",
+      "consultantHint": "Plik ma angielskie nazwy kolumn i BOM, więc specjalista może otworzyć go w dowolnym arkuszu kalkulacyjnym",
+      "utc": "Dni liczone są w UTC: nie masz miejsc sprzedaży, więc nie ma strefy czasowej do uwzględnienia"
+    },
+    "range": {
+      "today": "Dziś",
+      "week": "7 dni",
+      "month": "30 dni"
+    },
+    "error": {
+      "currency_invalid": "Wybierz walutę księgową z listy",
+      "country_invalid": "Kraj to dwuliterowy kod, na przykład AT",
+      "tax_number_invalid": "Sprawdź numer podatkowy: bez linków i co najmniej dwa znaki",
+      "regime_invalid": "Wybierz status podatkowy",
+      "tax_percent_invalid": "Wpisz stawkę podatku jako liczbę poniżej 100, na przykład 20",
+      "payout_pair": "Portfel potrzebuje zarówno monety, jak i adresu — albo żadnego z nich",
+      "payout_address_invalid": "Ten adres nie przechodzi kontroli formatu dla tej monety",
+      "kind_invalid": "Nieznany rodzaj dokumentu",
+      "pay_method_required": "Podaj, jak pieniądze dotarły: paragon bez tego nic nie mówi",
+      "pay_method_invalid": "Nieznana metoda płatności",
+      "pay_coin_required": "Podaj nazwę monety",
+      "pay_amount_invalid": "Wpisz kwotę w monecie",
+      "pay_rate_invalid": "Sprawdź kurs",
+      "pay_hash_invalid": "Sprawdź hash transakcji",
+      "pay_on_invoice": "Faktura jest wystawiana przed płatnością — informacje o płatności należą na paragon",
+      "day_invalid": "Wybierz dzień, który nie jest w przyszłości",
+      "category_invalid": "Wybierz kategorię",
+      "amount_invalid": "Wpisz kwotę",
+      "order_unknown": "To zamówienie nie jest Twoje.",
+      "company_order": "To zamówienie należy do firmy: jego dokumenty są wystawiane z kasy firmowej.",
+      "no_quote": "Oferta nie jest jeszcze podpisana, więc nie ma czego fakturować.",
+      "no_act": "Protokół odbioru nie jest jeszcze podpisany.",
+      "already_issued": "Ten dokument jest już wystawiony do zamówienia.",
+      "reason_required": "Krótko napisz, dlaczego je anulowano.",
+      "daily_limit": "Dzisiejsze wpisy wydatków zostały wykorzystane — spróbuj jutro.",
+      "too_large": "Zdjęcie jest za duże: maksymalnie 8 MB.",
+      "bad_type": "Tylko PNG, JPEG lub WebP.",
+      "bad_form": "Nie udało się odczytać formularza.",
+      "save_failed": "Nie udało się tego zapisać.",
+      "not_active": "Najpierw włącz swoje rozliczenia.",
+      "not_found": "Nie udało się tego znaleźć.",
+      "unauth": "Zaloguj się, aby kontynuować."
+    }
   }
 }

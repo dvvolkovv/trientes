@@ -102,6 +102,10 @@ export const PERSONAL_SURFACE: Record<string, SurfaceEntry> = {
   // Обращения в поддержку (слайс GY): человек написал это сам, и переписка по
   // обращению — его разговор с нами.
   SupportTicket: { included: true },
+  // Личная бухгалтерия самозанятого (слайс HM): его собственные бумаги и расходы — это
+  // ровно то, что он завёл о себе. Документы и расходы подвешены за `SelfEmployedAccount`,
+  // а не за `User`, поэтому в реестре стоит сама строка бухгалтерии.
+  SelfEmployedAccount: { included: true },
   SpecialistProfile: { included: true },
   /** Направления услуг (слайс GF): он завёл их о себе сам — выгружаем целиком. */
   SpecialistService: { included: true },

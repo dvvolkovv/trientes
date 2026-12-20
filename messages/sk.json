@@ -2957,7 +2957,8 @@
         "priceRequests": "Ceny dohodou a na požiadanie",
         "offers": "Čo vám ponúkajú podniky",
         "notifications": "Všetko v jednom feede",
-        "referrals": "Odkazy, ktoré ste vytvorili, a čo z nich vzišlo"
+        "referrals": "Odkazy, ktoré ste vytvorili, a čo z nich vzišlo",
+        "selfEmployed": "Faktúry, účtenky, výdavky a report pre vášho konzultanta"
       },
       "ctx": {
         "client": "Som zákazník",
@@ -13392,5 +13393,166 @@
       "no_contract": "Táto osoba nemá so spoločnosťou zmluvu — pracovný výkaz sa počíta zo zmluvy."
     },
     "salaryNote": "Mesačná mzda nezávisí od počtu záznamov: vypláca sa za mesiac podľa zmluvy"
+  },
+  "selfEmployed": {
+    "title": "Moje účtovníctvo",
+    "intro": "Vlastné účtovníctvo bez firmy: faktúry a účtenky za vaše objednávky služieb, výdavky s fotkou účtenky a výkaz pre vášho daňového poradcu.",
+    "setup": {
+      "title": "Nastavenie",
+      "kycHint": "Overenie identity (KYC) cez Taler ID sa zobrazí, keď získame prístup k jeho overovacím údajom – zatiaľ sú vaša krajina a daňové číslo vaším vlastným vyhlásením.",
+      "offHint": "Účtovníctvo je vypnuté. Vyplňte účtovnú menu a uložte, aby ste ho zapli; vaše číslované dokumenty zostanú tam, kde sú."
+    },
+    "form": {
+      "currency": "Účtovná mena",
+      "currencyHint": "Súčty sa zobrazujú podľa meny a nikdy sa nesčítavajú: dokument v inej mene sa počíta samostatne.",
+      "country": "Krajina registrácie",
+      "taxNumber": "Daňové číslo",
+      "regime": "Daňový status",
+      "taxPercent": "Daňová sadzba, %",
+      "requisites": "Údaje na dokumenty",
+      "requisitesHint": "Adresa, telefón, banka — všetko, čo má byť uvedené na vašej faktúre.",
+      "payoutCoin": "Minca",
+      "payoutAddress": "Výplatná peňaženka",
+      "payoutHint": "Peňaženka je vaše vlastné vyhlásenie: platforma nesleduje platby do nej. Formát sa kontroluje, vlastník nie.",
+      "save": "Uložiť zmeny",
+      "allSaved": "Všetko je uložené",
+      "saved": "Uložené",
+      "off": "Vypnúť účtovníctvo",
+      "offConfirm": "Ťuknite znova, aby ste ho vypli"
+    },
+    "regime": {
+      "UNSPECIFIED": "Neuvedené",
+      "NOT_VAT": "Nie je platiteľ DPH",
+      "VAT": "Platiteľ DPH"
+    },
+    "nav": {
+      "expenses": "Výdavky",
+      "reports": "Príjmy a výdavky",
+      "back": "Moje účtovníctvo"
+    },
+    "works": {
+      "title": "Zákazky a doklady",
+      "hint": "Tu sú len vaše vlastné zákazky. Zákazka, ktorú ste prijali v mene firmy, ide do účtovníctva tejto firmy a jej doklady sú vystavené z firemnej pokladne.",
+      "empty": "Zatiaľ nemáte žiadne vlastné zákazky",
+      "issue": {
+        "INVOICE": "Vystaviť faktúru",
+        "RECEIPT": "Vystaviť pokladničný doklad"
+      },
+      "blocked": {
+        "INVOICE": "Faktúra",
+        "RECEIPT": "Pokladničný doklad"
+      },
+      "coin": "Minca",
+      "coinAmount": "Suma v minci",
+      "coinRate": "Kurz za mincu",
+      "txHash": "Hash transakcie",
+      "payHint": "Údaje o platbe sú vaše vlastné vyhlásenie: platforma túto platbu neoverovala.",
+      "note": "Poznámka k dokladu",
+      "confirm": "Vystaviť",
+      "cancelForm": "Zavrieť formulár"
+    },
+    "blocker": {
+      "company_order": "táto zákazka patrí firme",
+      "no_quote": "ponuka ešte nie je podpísaná",
+      "no_act": "odovzdávací protokol ešte nie je podpísaný",
+      "already_issued": "už vystavené"
+    },
+    "payMethod": {
+      "CASH": "Hotovosť",
+      "CARD": "Karta",
+      "TRANSFER": "Bankový prevod",
+      "CRYPTO": "Kryptomena"
+    },
+    "doc": {
+      "INVOICE": "Faktúra",
+      "RECEIPT": "Pokladničný doklad",
+      "cancelled": "zrušené: {reason}",
+      "cancel": "Zrušiť",
+      "cancelReason": "Prečo je zrušený",
+      "cancelConfirm": "Zrušiť s týmto dôvodom"
+    },
+    "orderDocs": {
+      "heading": "Faktúra a pokladničný doklad",
+      "tax": "vrátane dane {percent}% — {amount}"
+    },
+    "category": {
+      "materials": "Materiál",
+      "fuel": "Palivo",
+      "tools": "Náradie",
+      "fees": "Poplatky",
+      "rent": "Nájom",
+      "other": "Iné"
+    },
+    "expenses": {
+      "title": "Výdavky",
+      "add": "Nový výdavok",
+      "amount": "Suma",
+      "note": "Na čo to bolo",
+      "noOrder": "Neviazané na objednávku",
+      "photo": "Fotka bločka",
+      "photoHint": "Fotka je súkromná: otvoriť si ju môžete iba vy. PNG, JPEG alebo WebP, do 8 MB",
+      "save": "Uložiť výdavok",
+      "saved": "Výdavok uložený",
+      "needAmount": "Zadajte sumu",
+      "empty": "Zatiaľ nemáte zaznamenané žiadne výdavky",
+      "remove": "Odstrániť",
+      "removeConfirm": "Ťuknite znova na odstránenie",
+      "openPhoto": "Otvoriť fotku",
+      "export": "Stiahnuť výdavky (CSV)"
+    },
+    "reports": {
+      "title": "Príjmy a výdavky",
+      "income": "Príjmy",
+      "incomeHint": "Príjem počíta bločky: faktúra je žiadosť o platbu, nie prijaté peniaze",
+      "tax": "Z toho daň",
+      "invoicedOpen": "Vyfakturované a ešte nezaplatené",
+      "cancelled": "Stornované bločky",
+      "expenses": "Výdavky",
+      "otherCurrency": "Vaša účtovná mena je {currency}. Dokumenty v inej mene: {docs}. Výdavky v inej mene: {expenses}. Zobrazujú sa zvlášť a nikdy sa nesčítavajú",
+      "truncated": "Na túto obrazovku sa zmestí iba časť obdobia — skráťte obdobie",
+      "exportDocs": "Stiahnuť faktúry a bločky (CSV)",
+      "exportExpenses": "Stiahnuť výdavky (CSV)",
+      "consultantHint": "Súbor má anglické názvy stĺpcov a BOM, takže si ho konzultant otvorí v akomkoľvek tabuľkovom procesore",
+      "utc": "Dni sa počítajú v UTC: nemáte žiadne predajné miesta, takže nie je aké časové pásmo zohľadniť"
+    },
+    "range": {
+      "today": "Dnes",
+      "week": "7 dní",
+      "month": "30 dní"
+    },
+    "error": {
+      "currency_invalid": "Vyberte účtovnú menu zo zoznamu",
+      "country_invalid": "Krajina je dvojpísmenový kód, napríklad AT",
+      "tax_number_invalid": "Skontrolujte daňové číslo: žiadne odkazy a aspoň dva znaky",
+      "regime_invalid": "Vyberte daňový status",
+      "tax_percent_invalid": "Zadajte sadzbu dane ako číslo menšie ako 100, napríklad 20",
+      "payout_pair": "Peňaženka potrebuje aj mincu, aj adresu — alebo ani jedno",
+      "payout_address_invalid": "Táto adresa neprejde kontrolou formátu pre danú mincu",
+      "kind_invalid": "Neznámy typ dokumentu",
+      "pay_method_required": "Uveďte, ako peniaze prišli: príjemka bez toho nič nehovorí",
+      "pay_method_invalid": "Neznámy spôsob platby",
+      "pay_coin_required": "Pomenujte mincu",
+      "pay_amount_invalid": "Zadajte sumu v minci",
+      "pay_rate_invalid": "Skontrolujte kurz",
+      "pay_hash_invalid": "Skontrolujte hash transakcie",
+      "pay_on_invoice": "Faktúra sa vystavuje pred platbou — údaje o platbe patria na príjemku",
+      "day_invalid": "Vyberte deň, ktorý nie je v budúcnosti",
+      "category_invalid": "Vyberte kategóriu",
+      "amount_invalid": "Zadajte sumu",
+      "order_unknown": "Tá objednávka nie je vaša",
+      "company_order": "Táto objednávka patrí firme: jej doklady sa vystavujú z firemnej pokladne",
+      "no_quote": "Ponuka ešte nie je podpísaná, takže nie je čo fakturovať",
+      "no_act": "Akceptačný protokol ešte nie je podpísaný",
+      "already_issued": "Tento dokument je pre objednávku už vystavený",
+      "reason_required": "Stručne uveďte, prečo je zrušená",
+      "daily_limit": "Dnes ste už vyčerpali zápisy výdavkov — skúste to znova zajtra",
+      "too_large": "Fotografia je príliš veľká: do 8 MB",
+      "bad_type": "Len PNG, JPEG alebo WebP",
+      "bad_form": "Formulár sa nepodarilo prečítať",
+      "save_failed": "Toto sa nepodarilo uložiť",
+      "not_active": "Najprv si zapnite účtovanie",
+      "not_found": "Nenašli sme to",
+      "unauth": "Na pokračovanie sa prihláste"
+    }
   }
 }

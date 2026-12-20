@@ -2957,7 +2957,8 @@
         "priceRequests": "交渉可能およびリクエスト制の価格",
         "offers": "ビジネスがあなたに提供するもの",
         "notifications": "すべてを1つのフィードで",
-        "referrals": "作成したリンクと、その結果"
+        "referrals": "作成したリンクと、その結果",
+        "selfEmployed": "請求書、領収書、経費、およびコンサルタント向けレポート"
       },
       "ctx": {
         "client": "利用者です",
@@ -13392,5 +13393,166 @@
       "no_contract": "この人は会社との契約がありません — タイムシートは契約に基づいて計算されます"
     },
     "salaryNote": "月給は記録数には依存しません。契約に定められたとおり、その月分として支払われます"
+  },
+  "selfEmployed": {
+    "title": "マイ会計",
+    "intro": "法人なしで自分の帳簿を管理できます。サービス注文向けの請求書と領収書、レシート写真付きの経費登録、そして税理士向けレポートを作成できます",
+    "setup": {
+      "title": "セットアップ",
+      "kycHint": "本人確認（KYC）は、Taler ID から認証データへのアクセスが可能になった時点で表示されます — 現時点では、居住国と納税番号は自己申告です",
+      "offHint": "会計はオフになっています。会計通貨を入力して保存するとオンになります。番号付き書類はそのまま残ります"
+    },
+    "form": {
+      "currency": "会計通貨",
+      "currencyHint": "合計は通貨ごとに表示され、合算はされません。他通貨の書類は別個に集計されます",
+      "country": "登録国",
+      "taxNumber": "納税番号",
+      "regime": "税区分",
+      "taxPercent": "税率（％）",
+      "requisites": "書類の記載情報",
+      "requisitesHint": "住所、電話、銀行情報など、請求書に記載すべき情報を入力してください",
+      "payoutCoin": "コイン",
+      "payoutAddress": "出金ウォレット",
+      "payoutHint": "このウォレットは自己申告です。プラットフォームはこのウォレットへの支払いを監視しません。形式のみを確認し、所有者は確認しません",
+      "save": "変更を保存",
+      "allSaved": "すべて保存済み",
+      "saved": "保存しました",
+      "off": "会計をオフにする",
+      "offConfirm": "もう一度タップしてオフにします"
+    },
+    "regime": {
+      "UNSPECIFIED": "未申告",
+      "NOT_VAT": "VAT 登録なし",
+      "VAT": "VAT 登録あり"
+    },
+    "nav": {
+      "expenses": "経費",
+      "reports": "収入と支出",
+      "back": "マイ会計"
+    },
+    "works": {
+      "title": "案件と書類",
+      "hint": "ここには自分名義の受注だけが表示されます。会社名義で受けた注文はその会社の帳簿に計上され、そのレジから書類が発行されます",
+      "empty": "自分名義の案件はまだありません",
+      "issue": {
+        "INVOICE": "請求書を発行",
+        "RECEIPT": "領収書を発行"
+      },
+      "blocked": {
+        "INVOICE": "請求書",
+        "RECEIPT": "領収書"
+      },
+      "coin": "コイン",
+      "coinAmount": "コイン数量",
+      "coinRate": "コイン単価",
+      "txHash": "トランザクションハッシュ",
+      "payHint": "支払いの事実は自己申告です。プラットフォームはこの支払いを観測していません",
+      "note": "書類への注記",
+      "confirm": "発行",
+      "cancelForm": "フォームを閉じる"
+    },
+    "blocker": {
+      "company_order": "この注文は法人に属しています",
+      "no_quote": "見積書がまだ署名されていません",
+      "no_act": "完了報告書がまだ署名されていません",
+      "already_issued": "すでに発行済み"
+    },
+    "payMethod": {
+      "CASH": "現金",
+      "CARD": "カード",
+      "TRANSFER": "銀行振込",
+      "CRYPTO": "暗号資産"
+    },
+    "doc": {
+      "INVOICE": "請求書",
+      "RECEIPT": "領収書",
+      "cancelled": "キャンセル済み: {reason}",
+      "cancel": "キャンセル",
+      "cancelReason": "キャンセル理由",
+      "cancelConfirm": "この理由でキャンセルする"
+    },
+    "orderDocs": {
+      "heading": "請求書と領収書",
+      "tax": "税金込み {percent}% — {amount}"
+    },
+    "category": {
+      "materials": "資材",
+      "fuel": "燃料",
+      "tools": "工具",
+      "fees": "手数料",
+      "rent": "賃料",
+      "other": "その他"
+    },
+    "expenses": {
+      "title": "経費",
+      "add": "新しい経費",
+      "amount": "金額",
+      "note": "用途",
+      "noOrder": "注文に紐づいていません",
+      "photo": "領収書の写真",
+      "photoHint": "写真は非公開で、開けるのはあなただけです。PNG、JPEG または WebP、最大 8 MB",
+      "save": "経費を保存",
+      "saved": "経費を保存しました",
+      "needAmount": "金額を入力してください",
+      "empty": "まだ経費が記録されていません",
+      "remove": "削除",
+      "removeConfirm": "もう一度タップして削除",
+      "openPhoto": "写真を開く",
+      "export": "経費をダウンロード (CSV)"
+    },
+    "reports": {
+      "title": "収入と経費",
+      "income": "収入",
+      "incomeHint": "収入には領収書が計上されます。請求書は入金依頼であり、入金済みではありません",
+      "tax": "そのうち税金",
+      "invoicedOpen": "請求済みでまだ未入金",
+      "cancelled": "キャンセル済みのレシート",
+      "expenses": "経費",
+      "otherCurrency": "あなたの会計通貨は{currency}です。他の通貨での書類: {docs}。他の通貨での経費: {expenses}。これらは別々に表示され、合算されることはありません。",
+      "truncated": "この画面に期間の一部しか収まりません — 期間を短くしてください。",
+      "exportDocs": "請求書とレシートをダウンロード (CSV)",
+      "exportExpenses": "経費をダウンロード (CSV)",
+      "consultantHint": "ファイルには英語の列名とBOMが付いているので、コンサルタントはどの表計算ソフトでも開けます。",
+      "utc": "日数はUTCで数えます: 販売拠点がないため、考慮すべきタイムゾーンがありません。"
+    },
+    "range": {
+      "today": "今日",
+      "week": "7日間",
+      "month": "30日間"
+    },
+    "error": {
+      "currency_invalid": "一覧から会計通貨を選んでください。",
+      "country_invalid": "国は2文字のコードです。例: AT",
+      "tax_number_invalid": "納税番号を確認してください: リンクは不可で、2文字以上にしてください。",
+      "regime_invalid": "課税ステータスを選んでください。",
+      "tax_percent_invalid": "税率は100未満の数字で入力してください。例: 20",
+      "payout_pair": "ウォレットにはコインとアドレスの両方が必要です — どちらも入力しない場合を除きます。",
+      "payout_address_invalid": "このアドレスはそのコインの形式チェックを通過しません。",
+      "kind_invalid": "不明な書類種別です。",
+      "pay_method_required": "入金方法を指定してください: それがないレシートからは何も分かりません。",
+      "pay_method_invalid": "不明な支払方法です。",
+      "pay_coin_required": "コイン名を指定してください。",
+      "pay_amount_invalid": "コイン建ての金額を入力してください。",
+      "pay_rate_invalid": "レートを確認してください。",
+      "pay_hash_invalid": "トランザクションハッシュを確認してください。",
+      "pay_on_invoice": "請求書は支払い前に発行します — 支払事実はレシートに記載します。",
+      "day_invalid": "未来ではない日付を選んでください。",
+      "category_invalid": "カテゴリを選んでください。",
+      "amount_invalid": "金額を入力してください。",
+      "order_unknown": "その注文はあなたのものではありません。",
+      "company_order": "この注文は会社名義です: 書類は会社のレジから発行されます。",
+      "no_quote": "見積もりがまだ署名されていないため、請求書を発行できません。",
+      "no_act": "完了報告書がまだ署名されていません。",
+      "already_issued": "この注文にはすでにこの書類が発行されています。",
+      "reason_required": "キャンセル理由を簡潔に入力してください。",
+      "daily_limit": "本日の経費登録の上限に達しました — 明日もう一度お試しください。",
+      "too_large": "写真が大きすぎます: 8MBまでです。",
+      "bad_type": "PNG、JPEG、またはWebPのみ",
+      "bad_form": "フォームを読み取れませんでした",
+      "save_failed": "保存できませんでした",
+      "not_active": "先に会計機能を有効にしてください",
+      "not_found": "見つかりませんでした",
+      "unauth": "続行するにはサインインしてください"
+    }
   }
 }

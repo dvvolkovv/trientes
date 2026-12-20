@@ -1396,7 +1396,7 @@
       "openPassport": "Abrir o passaporte"
     },
     "appearance": {
-      "kicker": "Admin",
+      "kicker": "Administração",
       "title": "Cores das seções",
       "subtitle": "Dê a cada seção uma cor de borda que você reconheça. A escolha é só sua — os outros membros da equipe mantêm as deles.",
       "reset": "Redefinir todas as cores"
@@ -2957,7 +2957,8 @@
         "priceRequests": "Preços negociáveis e sob solicitação",
         "offers": "O que os estabelecimentos oferecem para você",
         "notifications": "Tudo em um só feed",
-        "referrals": "Links que você criou e o que veio deles"
+        "referrals": "Links que você criou e o que veio deles",
+        "selfEmployed": "Faturas, recibos, despesas e um relatório para o seu consultor"
       },
       "ctx": {
         "client": "Sou cliente",
@@ -13392,5 +13393,166 @@
       "no_contract": "Esta pessoa não tem contrato com a empresa — a folha de ponto é contabilizada a partir de um contrato"
     },
     "salaryNote": "Um salário mensal não depende do número de registros: ele é pago pelo mês conforme estabelecido em contrato"
+  },
+  "selfEmployed": {
+    "title": "Minha contabilidade",
+    "intro": "Sua própria contabilidade, sem empresa: faturas e recibos para seus pedidos de serviço, despesas com foto do comprovante e um relatório para seu consultor tributário.",
+    "setup": {
+      "title": "Configuração",
+      "kycHint": "A verificação de identidade (KYC) via Taler ID aparecerá quando tivermos acesso aos dados de verificação — por enquanto, seu país e número fiscal são apenas sua própria declaração.",
+      "offHint": "A contabilidade está desativada. Preencha a moeda da contabilidade e salve para ativá-la; seus documentos numerados continuam onde estão."
+    },
+    "form": {
+      "currency": "Moeda da contabilidade",
+      "currencyHint": "Os totais são exibidos por moeda e nunca somados: um documento em outra moeda é contabilizado separadamente.",
+      "country": "País de registro",
+      "taxNumber": "Número de identificação fiscal",
+      "regime": "Regime tributário",
+      "taxPercent": "Alíquota de imposto, %",
+      "requisites": "Dados para documentos",
+      "requisitesHint": "Endereço, telefone, banco — tudo o que precisar aparecer na sua fatura.",
+      "payoutCoin": "Moeda",
+      "payoutAddress": "Carteira de recebimento",
+      "payoutHint": "A carteira é apenas sua própria declaração: a plataforma não monitora pagamentos para ela. O formato é verificado, o proprietário não.",
+      "save": "Salvar alterações",
+      "allSaved": "Tudo foi salvo",
+      "saved": "Salvo",
+      "off": "Desativar contabilidade",
+      "offConfirm": "Toque novamente para desativar"
+    },
+    "regime": {
+      "UNSPECIFIED": "Não informado",
+      "NOT_VAT": "Não inscrito no IVA",
+      "VAT": "Inscrito no IVA"
+    },
+    "nav": {
+      "expenses": "Despesas",
+      "reports": "Receitas e despesas",
+      "back": "Minha contabilidade"
+    },
+    "works": {
+      "title": "Trabalhos e documentos",
+      "hint": "Apenas os seus próprios pedidos aparecem aqui. Um pedido que você assumiu em nome de uma empresa entra na contabilidade dessa empresa, e a documentação é emitida pelo caixa dela.",
+      "empty": "Ainda não há trabalhos próprios.",
+      "issue": {
+        "INVOICE": "Emitir nota fiscal",
+        "RECEIPT": "Emitir recibo"
+      },
+      "blocked": {
+        "INVOICE": "Nota fiscal",
+        "RECEIPT": "Recibo"
+      },
+      "coin": "Moeda",
+      "coinAmount": "Quantia em moeda",
+      "coinRate": "Taxa por moeda",
+      "txHash": "Hash da transação",
+      "payHint": "As informações de pagamento são sua própria declaração: a plataforma não observou este pagamento.",
+      "note": "Observação no documento",
+      "confirm": "Emitir",
+      "cancelForm": "Fechar o formulário"
+    },
+    "blocker": {
+      "company_order": "este pedido pertence a uma empresa",
+      "no_quote": "o orçamento ainda não foi assinado",
+      "no_act": "o termo de conclusão ainda não foi assinado",
+      "already_issued": "já emitido"
+    },
+    "payMethod": {
+      "CASH": "Dinheiro",
+      "CARD": "Cartão",
+      "TRANSFER": "Transferência bancária",
+      "CRYPTO": "Criptomoeda"
+    },
+    "doc": {
+      "INVOICE": "Nota fiscal",
+      "RECEIPT": "Recibo",
+      "cancelled": "cancelado: {reason}",
+      "cancel": "Cancelar",
+      "cancelReason": "Por que foi cancelado",
+      "cancelConfirm": "Cancelar com este motivo"
+    },
+    "orderDocs": {
+      "heading": "Nota fiscal e recibo",
+      "tax": "incl. imposto {percent}% — {amount}"
+    },
+    "category": {
+      "materials": "Materiais",
+      "fuel": "Combustível",
+      "tools": "Ferramentas",
+      "fees": "Taxas",
+      "rent": "Aluguel",
+      "other": "Outro"
+    },
+    "expenses": {
+      "title": "Despesas",
+      "add": "Nova despesa",
+      "amount": "Valor",
+      "note": "Para que foi",
+      "noOrder": "Não vinculada a um pedido",
+      "photo": "Foto do recibo",
+      "photoHint": "A foto é privada: só você pode abri-la. PNG, JPEG ou WebP, até 8 MB.",
+      "save": "Salvar despesa",
+      "saved": "Despesa salva",
+      "needAmount": "Informe o valor",
+      "empty": "Nenhuma despesa registrada ainda",
+      "remove": "Remover",
+      "removeConfirm": "Toque novamente para remover",
+      "openPhoto": "Abrir foto",
+      "export": "Baixar despesas (CSV)"
+    },
+    "reports": {
+      "title": "Receitas e despesas",
+      "income": "Receitas",
+      "incomeHint": "Receitas contam comprovantes: uma fatura é um pedido de pagamento, não dinheiro recebido.",
+      "tax": "Sendo imposto",
+      "invoicedOpen": "Faturado e ainda não pago",
+      "cancelled": "Comprovantes cancelados",
+      "expenses": "Despesas",
+      "otherCurrency": "Sua moeda de contabilidade é {currency}. Documentos em outra moeda: {docs}. Despesas em outra moeda: {expenses}. Eles são mostrados separadamente e nunca somados.",
+      "truncated": "Apenas parte do período cabe nesta tela — reduza o período.",
+      "exportDocs": "Baixar faturas e comprovantes (CSV)",
+      "exportExpenses": "Baixar despesas (CSV)",
+      "consultantHint": "O arquivo tem nomes de colunas em inglês e um BOM, para que um consultor possa abri-lo em qualquer planilha.",
+      "utc": "Os dias são contados em UTC: você não tem pontos de venda, então não há fuso horário a considerar."
+    },
+    "range": {
+      "today": "Hoje",
+      "week": "7 dias",
+      "month": "30 dias"
+    },
+    "error": {
+      "currency_invalid": "Escolha uma moeda de contabilidade na lista.",
+      "country_invalid": "O país é um código de duas letras, por exemplo AT.",
+      "tax_number_invalid": "Verifique o número fiscal: sem links e com pelo menos dois caracteres.",
+      "regime_invalid": "Escolha um status fiscal.",
+      "tax_percent_invalid": "Informe a alíquota como um número abaixo de 100, por exemplo 20.",
+      "payout_pair": "Uma carteira precisa tanto de uma moeda quanto de um endereço — ou de nenhum dos dois.",
+      "payout_address_invalid": "Este endereço não passa na verificação de formato para essa moeda.",
+      "kind_invalid": "Tipo de documento desconhecido.",
+      "pay_method_required": "Diga como o dinheiro chegou: um recibo sem isso não diz nada.",
+      "pay_method_invalid": "Método de pagamento desconhecido.",
+      "pay_coin_required": "Informe a moeda.",
+      "pay_amount_invalid": "Informe o valor em moeda.",
+      "pay_rate_invalid": "Verifique a cotação.",
+      "pay_hash_invalid": "Verifique o hash da transação.",
+      "pay_on_invoice": "Uma nota fiscal é emitida antes do pagamento — os fatos do pagamento pertencem ao recibo.",
+      "day_invalid": "Escolha um dia que não seja no futuro.",
+      "category_invalid": "Escolha uma categoria.",
+      "amount_invalid": "Informe o valor.",
+      "order_unknown": "Esse pedido não é seu.",
+      "company_order": "Este pedido pertence a uma empresa: a papelada dele é emitida pelo caixa da empresa.",
+      "no_quote": "O orçamento ainda não foi assinado, então não há nada para faturar.",
+      "no_act": "O termo de conclusão ainda não foi assinado.",
+      "already_issued": "Este documento já foi emitido para o pedido.",
+      "reason_required": "Diga brevemente por que foi cancelado.",
+      "daily_limit": "As entradas de despesas de hoje já se esgotaram — tente novamente amanhã.",
+      "too_large": "A foto é muito grande: até 8 MB.",
+      "bad_type": "Apenas PNG, JPEG ou WebP.",
+      "bad_form": "Não conseguimos ler o formulário.",
+      "save_failed": "Não conseguimos salvar isso.",
+      "not_active": "Ative sua contabilidade primeiro.",
+      "not_found": "Não conseguimos encontrar isso.",
+      "unauth": "Entre para continuar."
+    }
   }
 }

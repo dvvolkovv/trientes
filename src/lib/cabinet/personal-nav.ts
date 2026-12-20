@@ -86,7 +86,8 @@ export type CabinetCounter =
   | "priceRequests"
   | "productInvites"
   | "offers"
-  | "referrals";
+  | "referrals"
+  | "selfEmployedDocs";
 
 export const CABINET_TILES: CabinetTileDef[] = [
   // Общий поток (слайс GH, ТЗ универсального профиля): одна лента на все
@@ -164,6 +165,19 @@ export const CABINET_TILES: CabinetTileDef[] = [
     labelKey: "companyOffers.personTitle",
     hintKey: "cabinet.hub.hint.offers",
     counter: "offers",
+  },
+  // Личная бухгалтерия самозанятого (слайс HM, ТЗ «Бухгалтерия для самозанятых без
+  // компании»): тот же модуль «Бухгалтерия», только владелец — физлицо. Знак тот же, что у
+  // бухгалтерии предприятия: смысл один, а разные знаки у одного смысла сбивают с толку
+  // (разбор GU о повторах между реестрами).
+  {
+    key: "selfEmployed",
+    at: { pro: "work" },
+    path: "self-employed",
+    icon: "calculator",
+    labelKey: "selfEmployed.title",
+    hintKey: "cabinet.hub.hint.selfEmployed",
+    counter: "selfEmployedDocs",
   },
   // Закрытое досье (слайс DF, ТЗ § «уровни доверия», уровень 2). Своя плитка, а
   // не часть профиля специалиста: там живёт то, что видят все, а здесь — то,

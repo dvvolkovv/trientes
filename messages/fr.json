@@ -2957,7 +2957,8 @@
         "priceRequests": "Prix négociables et sur demande",
         "offers": "Ce que les entreprises vous proposent",
         "notifications": "Tout dans un seul fil",
-        "referrals": "Les liens que vous avez créés et ce qu'ils ont donné"
+        "referrals": "Les liens que vous avez créés et ce qu'ils ont donné",
+        "selfEmployed": "Factures, reçus, dépenses et un rapport pour votre conseiller"
       },
       "ctx": {
         "client": "Je suis client",
@@ -13392,5 +13393,166 @@
       "no_contract": "Cette personne n’a pas de contrat avec l’entreprise — une feuille de temps est comptée à partir d’un contrat."
     },
     "salaryNote": "Un salaire mensuel ne dépend pas du nombre d’enregistrements : il est versé pour le mois, comme indiqué dans le contrat"
+  },
+  "selfEmployed": {
+    "title": "Ma comptabilité",
+    "intro": "Votre propre comptabilité, sans société : factures et reçus pour vos prestations de services, dépenses avec photo du reçu, et un rapport pour votre conseiller fiscal.",
+    "setup": {
+      "title": "Configuration",
+      "kycHint": "La vérification d’identité (KYC) via Taler ID apparaîtra lorsque nous aurons accès à ses données de vérification — pour l’instant, votre pays et votre numéro fiscal sont votre propre déclaration.",
+      "offHint": "La comptabilité est désactivée. Renseignez la devise de comptabilité et enregistrez pour l’activer ; vos documents numérotés restent en place."
+    },
+    "form": {
+      "currency": "Devise de comptabilité",
+      "currencyHint": "Les totaux sont affichés par devise et jamais additionnés : un document dans une autre devise est comptabilisé séparément.",
+      "country": "Pays d’enregistrement",
+      "taxNumber": "Numéro fiscal",
+      "regime": "Statut fiscal",
+      "taxPercent": "Taux d’imposition, %",
+      "requisites": "Coordonnées pour les documents",
+      "requisitesHint": "Adresse, téléphone, banque — tout ce qui doit figurer sur votre facture.",
+      "payoutCoin": "Coin",
+      "payoutAddress": "Portefeuille de versement",
+      "payoutHint": "Le portefeuille est votre propre déclaration : la plateforme ne surveille pas les paiements qui y sont effectués. Le format est vérifié, pas le propriétaire.",
+      "save": "Enregistrer les modifications",
+      "allSaved": "Tout est enregistré",
+      "saved": "Enregistré",
+      "off": "Désactiver la comptabilité",
+      "offConfirm": "Touchez de nouveau pour la désactiver"
+    },
+    "regime": {
+      "UNSPECIFIED": "Non précisé",
+      "NOT_VAT": "Non assujetti à la TVA",
+      "VAT": "Assujetti à la TVA"
+    },
+    "nav": {
+      "expenses": "Dépenses",
+      "reports": "Revenus et dépenses",
+      "back": "Ma comptabilité"
+    },
+    "works": {
+      "title": "Missions et documents",
+      "hint": "Seules vos propres commandes figurent ici. Une commande prise au nom d’une entreprise va dans la comptabilité de cette entreprise, et ses documents sont émis depuis sa caisse.",
+      "empty": "Aucun travail personnel pour le moment",
+      "issue": {
+        "INVOICE": "Émettre une facture",
+        "RECEIPT": "Émettre un reçu"
+      },
+      "blocked": {
+        "INVOICE": "Facture",
+        "RECEIPT": "Reçu"
+      },
+      "coin": "Coin",
+      "coinAmount": "Montant en coin",
+      "coinRate": "Taux par coin",
+      "txHash": "Hash de transaction",
+      "payHint": "Les informations de paiement sont votre propre déclaration : la plateforme n’a pas observé ce paiement",
+      "note": "Note sur le document",
+      "confirm": "Émettre",
+      "cancelForm": "Fermer le formulaire"
+    },
+    "blocker": {
+      "company_order": "cette commande appartient à une entreprise",
+      "no_quote": "le devis n’est pas encore signé",
+      "no_act": "l’acte d’achèvement n’est pas encore signé",
+      "already_issued": "déjà émis"
+    },
+    "payMethod": {
+      "CASH": "Espèces",
+      "CARD": "Carte",
+      "TRANSFER": "Virement bancaire",
+      "CRYPTO": "Cryptomonnaie"
+    },
+    "doc": {
+      "INVOICE": "Facture",
+      "RECEIPT": "Reçu",
+      "cancelled": "annulé : {reason}",
+      "cancel": "Annuler",
+      "cancelReason": "Pourquoi il est annulé",
+      "cancelConfirm": "Annuler avec ce motif"
+    },
+    "orderDocs": {
+      "heading": "Facture et reçu",
+      "tax": "incl. tax {percent}% — {amount}"
+    },
+    "category": {
+      "materials": "Matériaux",
+      "fuel": "Carburant",
+      "tools": "Outils",
+      "fees": "Frais",
+      "rent": "Loyer",
+      "other": "Autre"
+    },
+    "expenses": {
+      "title": "Dépenses",
+      "add": "Nouvelle dépense",
+      "amount": "Montant",
+      "note": "À quoi cela a servi",
+      "noOrder": "Non rattaché à une commande",
+      "photo": "Photo du reçu",
+      "photoHint": "La photo est privée : vous seul pouvez l’ouvrir. PNG, JPEG ou WebP, jusqu’à 8 Mo.",
+      "save": "Enregistrer la dépense",
+      "saved": "Dépense enregistrée",
+      "needAmount": "Saisissez le montant",
+      "empty": "Aucune dépense enregistrée pour l’instant.",
+      "remove": "Supprimer",
+      "removeConfirm": "Touchez encore pour supprimer",
+      "openPhoto": "Ouvrir la photo",
+      "export": "Télécharger les dépenses (CSV)"
+    },
+    "reports": {
+      "title": "Revenus et dépenses",
+      "income": "Revenus",
+      "incomeHint": "Les revenus comptent les reçus : une facture est une demande de paiement, pas de l’argent reçu.",
+      "tax": "Dont impôt",
+      "invoicedOpen": "Facturé et pas encore payé",
+      "cancelled": "Reçus annulés",
+      "expenses": "Dépenses",
+      "otherCurrency": "Votre devise comptable est {currency}. Documents dans une autre devise : {docs}. Dépenses dans une autre devise : {expenses}. Ils sont affichés séparément et jamais additionnés.",
+      "truncated": "Seule une partie de la période tient sur cet écran — réduisez la période.",
+      "exportDocs": "Télécharger les factures et reçus (CSV)",
+      "exportExpenses": "Télécharger les dépenses (CSV)",
+      "consultantHint": "Le fichier a des noms de colonnes en anglais et un BOM, pour qu’un conseiller puisse l’ouvrir dans n’importe quel tableur.",
+      "utc": "Les jours sont comptés en UTC : vous n’avez pas de points de vente, il n’y a donc pas de fuseau horaire à prendre."
+    },
+    "range": {
+      "today": "Aujourd’hui",
+      "week": "7 jours",
+      "month": "30 jours"
+    },
+    "error": {
+      "currency_invalid": "Choisissez une devise comptable dans la liste.",
+      "country_invalid": "Le pays est un code à deux lettres, par exemple AT.",
+      "tax_number_invalid": "Vérifiez le numéro fiscal : pas de liens et au moins deux caractères.",
+      "regime_invalid": "Choisissez un statut fiscal.",
+      "tax_percent_invalid": "Saisissez le taux d’impôt comme un nombre inférieur à 100, par exemple 20.",
+      "payout_pair": "Un portefeuille a besoin à la fois d’une pièce et d’une adresse — ou de ni l’un ni l’autre.",
+      "payout_address_invalid": "Cette adresse ne passe pas la vérification de format pour cette pièce.",
+      "kind_invalid": "Type de document inconnu.",
+      "pay_method_required": "Indiquez comment l’argent est arrivé : un reçu sans cela ne dit rien.",
+      "pay_method_invalid": "Méthode de paiement inconnue.",
+      "pay_coin_required": "Indiquez la pièce.",
+      "pay_amount_invalid": "Saisissez le montant en pièce.",
+      "pay_rate_invalid": "Vérifiez le taux.",
+      "pay_hash_invalid": "Vérifiez le hash de transaction.",
+      "pay_on_invoice": "Une facture est émise avant le paiement — les informations de paiement figurent sur le reçu.",
+      "day_invalid": "Choisissez un jour qui n'est pas dans le futur.",
+      "category_invalid": "Choisissez une catégorie.",
+      "amount_invalid": "Saisissez le montant.",
+      "order_unknown": "Cette commande n'est pas la vôtre.",
+      "company_order": "Cette commande appartient à une entreprise : ses documents sont émis depuis la caisse de l'entreprise.",
+      "no_quote": "Le devis n'est pas encore signé, il n'y a donc rien à facturer.",
+      "no_act": "Le procès-verbal d'achèvement n'est pas encore signé.",
+      "already_issued": "Ce document est déjà émis pour cette commande.",
+      "reason_required": "Expliquez brièvement pourquoi c'est annulé.",
+      "daily_limit": "Les écritures de dépense d'aujourd'hui sont épuisées — réessayez demain.",
+      "too_large": "La photo est trop volumineuse : jusqu'à 8 Mo.",
+      "bad_type": "PNG, JPEG ou WebP uniquement.",
+      "bad_form": "Nous n'avons pas pu lire le formulaire.",
+      "save_failed": "Nous n'avons pas pu l'enregistrer.",
+      "not_active": "Activez d'abord votre comptabilité.",
+      "not_found": "Nous n'avons pas pu le trouver.",
+      "unauth": "Connectez-vous pour continuer."
+    }
   }
 }

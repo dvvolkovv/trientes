@@ -103,7 +103,7 @@
       "map": "Mappa",
       "catalogue": "Catalogo",
       "exchange": "DEX",
-      "crypto": "Crypto",
+      "crypto": "Cripto",
       "notifications": "Notifiche",
       "cabinet": "Area",
       "login": "Accedi"
@@ -2957,7 +2957,8 @@
         "priceRequests": "Prezzi trattabili e su richiesta",
         "offers": "Ciò che le aziende ti propongono",
         "notifications": "Tutto in un unico feed",
-        "referrals": "Link che hai creato e cosa ne è derivato"
+        "referrals": "Link che hai creato e cosa ne è derivato",
+        "selfEmployed": "Fatture, scontrini, spese e un report per il tuo consulente"
       },
       "ctx": {
         "client": "Sono un acquirente",
@@ -7805,7 +7806,7 @@
       "label": "Canali",
       "ONLINE": "Online",
       "OFFLINE": "Luoghi fisici",
-      "EXPORT": "Export",
+      "EXPORT": "Esportazione",
       "hint": "I luoghi fisici li verifichiamo rispetto ai tuoi luoghi approvati; online ed export restano una tua dichiarazione."
     },
     "licenseHold": {
@@ -13392,5 +13393,166 @@
       "no_contract": "Questa persona non ha un contratto con l’azienda — un timesheet è conteggiato a partire da un contratto"
     },
     "salaryNote": "Uno stipendio mensile non dipende dal numero di registrazioni: viene pagato per il mese come indicato nel contratto"
+  },
+  "selfEmployed": {
+    "title": "La mia contabilità",
+    "intro": "La tua contabilità senza una società: fatture e scontrini per i tuoi incarichi, spese con la foto dello scontrino e un report per il tuo consulente fiscale.",
+    "setup": {
+      "title": "Configurazione",
+      "kycHint": "Il controllo dell’identità (KYC) tramite Taler ID apparirà quando avremo accesso ai suoi dati di verifica — per ora il tuo paese e il tuo numero fiscale sono una tua autodichiarazione.",
+      "offHint": "La contabilità è disattivata. Compila la valuta di contabilità e salva per attivarla; i tuoi documenti numerati restano dove sono."
+    },
+    "form": {
+      "currency": "Valuta di contabilità",
+      "currencyHint": "I totali sono mostrati per valuta e non vengono mai sommati: un documento in un’altra valuta è conteggiato separatamente.",
+      "country": "Paese di registrazione",
+      "taxNumber": "Codice fiscale",
+      "regime": "Situazione fiscale",
+      "taxPercent": "Aliquota fiscale, %",
+      "requisites": "Dati per i documenti",
+      "requisitesHint": "Indirizzo, telefono, banca — tutto ciò che deve apparire in fattura.",
+      "payoutCoin": "Moneta",
+      "payoutAddress": "Portafoglio di accredito",
+      "payoutHint": "Il portafoglio è una tua autodichiarazione: la piattaforma non controlla i pagamenti verso di esso. Il formato viene verificato, il titolare no",
+      "save": "Salva modifiche",
+      "allSaved": "Tutto è stato salvato",
+      "saved": "Salvato",
+      "off": "Disattiva la contabilità",
+      "offConfirm": "Tocca di nuovo per disattivarla"
+    },
+    "regime": {
+      "UNSPECIFIED": "Non dichiarato",
+      "NOT_VAT": "Non registrato ai fini IVA",
+      "VAT": "Registrato ai fini IVA"
+    },
+    "nav": {
+      "expenses": "Spese",
+      "reports": "Entrate e uscite",
+      "back": "La mia contabilità"
+    },
+    "works": {
+      "title": "Lavori e documenti",
+      "hint": "Qui ci sono solo i tuoi incarichi personali. Un incarico che hai preso per conto di un'azienda va nella contabilità di quell'azienda e i relativi documenti vengono emessi dalla sua cassa",
+      "empty": "Non hai ancora lavori tuoi.",
+      "issue": {
+        "INVOICE": "Emetti una fattura",
+        "RECEIPT": "Emetti uno scontrino"
+      },
+      "blocked": {
+        "INVOICE": "Fattura",
+        "RECEIPT": "Scontrino"
+      },
+      "coin": "Moneta",
+      "coinAmount": "Importo in moneta",
+      "coinRate": "Tariffa per moneta",
+      "txHash": "Hash della transazione",
+      "payHint": "I dati sul pagamento sono una tua autodichiarazione: la piattaforma non ha osservato questo pagamento",
+      "note": "Nota sul documento",
+      "confirm": "Emetti",
+      "cancelForm": "Chiudi il modulo"
+    },
+    "blocker": {
+      "company_order": "questo incarico appartiene a un'azienda",
+      "no_quote": "l'offerta non è ancora firmata",
+      "no_act": "il verbale di consegna non è ancora firmato",
+      "already_issued": "già emesso"
+    },
+    "payMethod": {
+      "CASH": "Contanti",
+      "CARD": "Carta",
+      "TRANSFER": "Bonifico bancario",
+      "CRYPTO": "Criptovaluta"
+    },
+    "doc": {
+      "INVOICE": "Fattura",
+      "RECEIPT": "Scontrino",
+      "cancelled": "annullato: {reason}",
+      "cancel": "Annulla",
+      "cancelReason": "Perché è stato annullato",
+      "cancelConfirm": "Annulla con questo motivo"
+    },
+    "orderDocs": {
+      "heading": "Fattura e scontrino",
+      "tax": "incl. IVA {percent}% — {amount}"
+    },
+    "category": {
+      "materials": "Materiali",
+      "fuel": "Carburante",
+      "tools": "Attrezzatura",
+      "fees": "Commissioni",
+      "rent": "Affitto",
+      "other": "Altro"
+    },
+    "expenses": {
+      "title": "Spese",
+      "add": "Nuova spesa",
+      "amount": "Importo",
+      "note": "A cosa serviva",
+      "noOrder": "Non collegata a un ordine",
+      "photo": "Foto dello scontrino",
+      "photoHint": "La foto è privata: solo tu puoi aprirla. PNG, JPEG o WebP, fino a 8 MB.",
+      "save": "Salva la spesa",
+      "saved": "Spesa salvata",
+      "needAmount": "Inserisci l'importo",
+      "empty": "Nessuna spesa registrata.",
+      "remove": "Rimuovi",
+      "removeConfirm": "Tocca di nuovo per rimuovere",
+      "openPhoto": "Apri la foto",
+      "export": "Scarica le spese (CSV)"
+    },
+    "reports": {
+      "title": "Entrate e spese",
+      "income": "Entrate",
+      "incomeHint": "Le entrate conteggiano gli scontrini: una fattura è una richiesta di pagamento, non denaro ricevuto.",
+      "tax": "Di cui imposta",
+      "invoicedOpen": "Fatturato e non ancora pagato",
+      "cancelled": "Scontrini annullati",
+      "expenses": "Spese",
+      "otherCurrency": "La tua valuta contabile è {currency}. Documenti in un'altra valuta: {docs}. Spese in un'altra valuta: {expenses}. Sono mostrati separatamente e non vengono mai sommati.",
+      "truncated": "Solo una parte del periodo entra in questo schermo — restringi il periodo.",
+      "exportDocs": "Scarica fatture e scontrini (CSV)",
+      "exportExpenses": "Scarica le spese (CSV)",
+      "consultantHint": "Il file ha nomi di colonna in inglese e un BOM, così uno specialista può aprirlo in qualsiasi foglio di calcolo.",
+      "utc": "I giorni sono conteggiati in UTC: non hai luoghi di vendita, quindi non c'è un fuso orario da considerare."
+    },
+    "range": {
+      "today": "Oggi",
+      "week": "7 giorni",
+      "month": "30 giorni"
+    },
+    "error": {
+      "currency_invalid": "Scegli una valuta contabile dall'elenco",
+      "country_invalid": "Il paese è un codice di due lettere, per esempio AT",
+      "tax_number_invalid": "Controlla il codice fiscale: niente link e almeno due caratteri",
+      "regime_invalid": "Scegli uno stato fiscale",
+      "tax_percent_invalid": "Inserisci l'aliquota come numero sotto 100, per esempio 20",
+      "payout_pair": "Un portafoglio ha bisogno sia di una moneta che di un indirizzo — o di nessuno dei due",
+      "payout_address_invalid": "Questo indirizzo non supera il controllo di formato per quella moneta",
+      "kind_invalid": "Tipo di documento sconosciuto",
+      "pay_method_required": "Indica come sono arrivati i soldi: uno scontrino senza questo non dice nulla",
+      "pay_method_invalid": "Metodo di pagamento sconosciuto",
+      "pay_coin_required": "Indica la moneta",
+      "pay_amount_invalid": "Inserisci l'importo in moneta",
+      "pay_rate_invalid": "Controlla il tasso",
+      "pay_hash_invalid": "Controlla l'hash della transazione",
+      "pay_on_invoice": "Una fattura viene emessa prima del pagamento — i fatti di pagamento vanno sullo scontrino",
+      "day_invalid": "Scegli un giorno che non sia nel futuro",
+      "category_invalid": "Scegli una categoria",
+      "amount_invalid": "Inserisci l'importo",
+      "order_unknown": "Quell'ordine non è tuo",
+      "company_order": "Questo ordine appartiene a un'azienda: i suoi documenti vengono emessi dalla cassa dell'azienda",
+      "no_quote": "Il preventivo non è ancora firmato, quindi non c'è nulla da fatturare",
+      "no_act": "Il verbale di completamento non è ancora firmato",
+      "already_issued": "Questo documento è già stato emesso per l'ordine",
+      "reason_required": "In breve, spiega perché è annullato",
+      "daily_limit": "Le registrazioni di spesa di oggi sono esaurite — riprova domani",
+      "too_large": "La foto è troppo grande: massimo 8 MB",
+      "bad_type": "Solo PNG, JPEG o WebP",
+      "bad_form": "Non siamo riusciti a leggere il modulo",
+      "save_failed": "Non siamo riusciti a salvarlo",
+      "not_active": "Attiva prima la tua contabilità",
+      "not_found": "Non siamo riusciti a trovarlo",
+      "unauth": "Accedi per continuare"
+    }
   }
 }

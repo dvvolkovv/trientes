@@ -14,6 +14,7 @@ import { join } from "node:path";
 import { prisma } from "@/lib/prisma";
 import { avatarFilePath, avatarRoot } from "@/lib/avatar";
 import { dossierRoot } from "@/lib/specialists/dossier-files";
+import { selfEmployedRoot } from "@/lib/self-employed/files";
 import { proChatRoot } from "@/lib/specialists/chat-media-root";
 import { NOT_DELETED } from "@/lib/soft-delete";
 
@@ -125,7 +126,7 @@ function urlsFromJson(value: unknown): unknown[] {
 }
 
 export async function collectFilesToErase(userId: string): Promise<FilesToErase> {
-  const [user, minis, reviews, orders, threads] = await Promise.all([
+  const [user, minis, reviews, orders, threads, selfEmployed] = await Promise.all([
     prisma.user.findUnique({ where: { id: userId }, select: { image: true } }),
     prisma.miniPassport.findMany({ where: { authorUserId: userId }, select: { photos: true, videoUrl: true } }),
     prisma.productReview.findMany({ where: { userId }, select: { photos: true } }),
@@ -139,6 +140,9 @@ export async function collectFilesToErase(userId: string): Promise<FilesToErase>
       where: { OR: [{ specialistUserId: userId }, { customerUserId: userId }] },
       select: { id: true },
     }),
+    // Фотографии чеков расходов (слайс HM) лежат каталогом на строку бухгалтерии, а она
+    // уходит каскадом вместе с человеком — значит и каталог уходит с ней.
+    prisma.selfEmployedAccount.findUnique({ where: { userId }, select: { id: true } }),
   ]);
 
   const files = new Set<string>();
@@ -163,6 +167,7 @@ export async function collectFilesToErase(userId: string): Promise<FilesToErase>
     join(dossierRoot(), userId),
     ...orders.map((o) => join(orderRoot, o.id)),
     ...threads.map((t) => join(proChatRoot(), t.id)),
+    ...(selfEmployed ? [join(selfEmployedRoot(), selfEmployed.id)] : []),
   ];
 
   return { dirs, files: [...files] };

@@ -2957,7 +2957,8 @@
         "priceRequests": "Negotiable and on-request prices",
         "offers": "What businesses offer you",
         "notifications": "Everything in one feed",
-        "referrals": "Links you created and what came of them"
+        "referrals": "Links you created and what came of them",
+        "selfEmployed": "Invoices, receipts, expenses and a report for your consultant"
       },
       "ctx": {
         "client": "I'm a customer",
@@ -13392,5 +13393,166 @@
       "no_contract": "This person has no contract with the company — a timesheet is counted from a contract."
     },
     "salaryNote": "A monthly salary does not depend on the number of records: it is paid for the month as the contract says."
+  },
+  "selfEmployed": {
+    "title": "My accounting",
+    "intro": "Your own books, without a company: invoices and receipts for your service orders, expenses with a photo of the receipt, and a report for your tax consultant.",
+    "setup": {
+      "title": "Setup",
+      "kycHint": "Identity check (KYC) through Taler ID will appear when we get access to its verification data — for now your country and tax number are your own statement.",
+      "offHint": "Accounting is off. Fill in the accounting currency and save to turn it on; your numbered documents stay where they are."
+    },
+    "form": {
+      "currency": "Accounting currency",
+      "currencyHint": "Totals are shown per currency and never added up: a document in another currency is counted separately.",
+      "country": "Country of registration",
+      "taxNumber": "Tax number",
+      "regime": "Tax status",
+      "taxPercent": "Tax rate, %",
+      "requisites": "Details for documents",
+      "requisitesHint": "Address, phone, bank — whatever has to appear on your invoice.",
+      "payoutCoin": "Coin",
+      "payoutAddress": "Payout wallet",
+      "payoutHint": "The wallet is your own statement: the platform does not watch payments to it. Format is checked, the owner is not.",
+      "save": "Save changes",
+      "allSaved": "Everything is saved",
+      "saved": "Saved",
+      "off": "Turn accounting off",
+      "offConfirm": "Tap again to turn it off"
+    },
+    "regime": {
+      "UNSPECIFIED": "Not stated",
+      "NOT_VAT": "Not VAT registered",
+      "VAT": "VAT registered"
+    },
+    "nav": {
+      "expenses": "Expenses",
+      "reports": "Income and expenses",
+      "back": "My accounting"
+    },
+    "works": {
+      "title": "Jobs and paperwork",
+      "hint": "Only your own orders are here. An order you took on behalf of a company goes to that company's books, and its paperwork is issued from its till.",
+      "empty": "No jobs of your own yet.",
+      "issue": {
+        "INVOICE": "Issue an invoice",
+        "RECEIPT": "Issue a receipt"
+      },
+      "blocked": {
+        "INVOICE": "Invoice",
+        "RECEIPT": "Receipt"
+      },
+      "coin": "Coin",
+      "coinAmount": "Amount in coin",
+      "coinRate": "Rate per coin",
+      "txHash": "Transaction hash",
+      "payHint": "Payment facts are your own statement: the platform did not observe this payment.",
+      "note": "Note on the document",
+      "confirm": "Issue",
+      "cancelForm": "Close the form"
+    },
+    "blocker": {
+      "company_order": "this order belongs to a company",
+      "no_quote": "the quote is not signed yet",
+      "no_act": "the completion act is not signed yet",
+      "already_issued": "already issued"
+    },
+    "payMethod": {
+      "CASH": "Cash",
+      "CARD": "Card",
+      "TRANSFER": "Bank transfer",
+      "CRYPTO": "Cryptocurrency"
+    },
+    "doc": {
+      "INVOICE": "Invoice",
+      "RECEIPT": "Receipt",
+      "cancelled": "cancelled: {reason}",
+      "cancel": "Cancel",
+      "cancelReason": "Why it is cancelled",
+      "cancelConfirm": "Cancel with this reason"
+    },
+    "orderDocs": {
+      "heading": "Invoice and receipt",
+      "tax": "incl. tax {percent}% — {amount}"
+    },
+    "category": {
+      "materials": "Materials",
+      "fuel": "Fuel",
+      "tools": "Tools",
+      "fees": "Fees",
+      "rent": "Rent",
+      "other": "Other"
+    },
+    "expenses": {
+      "title": "Expenses",
+      "add": "New expense",
+      "amount": "Amount",
+      "note": "What it was for",
+      "noOrder": "Not tied to an order",
+      "photo": "Photo of the receipt",
+      "photoHint": "The photo is private: only you can open it. PNG, JPEG or WebP, up to 8 MB.",
+      "save": "Save the expense",
+      "saved": "Expense saved",
+      "needAmount": "Enter the amount",
+      "empty": "No expenses recorded yet.",
+      "remove": "Remove",
+      "removeConfirm": "Tap again to remove",
+      "openPhoto": "Open the photo",
+      "export": "Download expenses (CSV)"
+    },
+    "reports": {
+      "title": "Income and expenses",
+      "income": "Income",
+      "incomeHint": "Income counts receipts: an invoice is a request for payment, not money received.",
+      "tax": "Of which tax",
+      "invoicedOpen": "Invoiced and not paid yet",
+      "cancelled": "Cancelled receipts",
+      "expenses": "Expenses",
+      "otherCurrency": "Your accounting currency is {currency}. Documents in another currency: {docs}. Expenses in another currency: {expenses}. They are shown separately and never added up.",
+      "truncated": "Only part of the period fits on this screen — narrow the period.",
+      "exportDocs": "Download invoices and receipts (CSV)",
+      "exportExpenses": "Download expenses (CSV)",
+      "consultantHint": "The file has English column names and a BOM, so a consultant can open it in any spreadsheet.",
+      "utc": "Days are counted in UTC: you have no sales points, so there is no time zone to take."
+    },
+    "range": {
+      "today": "Today",
+      "week": "7 days",
+      "month": "30 days"
+    },
+    "error": {
+      "currency_invalid": "Pick an accounting currency from the list.",
+      "country_invalid": "Country is a two-letter code, for example AT.",
+      "tax_number_invalid": "Check the tax number: no links and at least two characters.",
+      "regime_invalid": "Pick a tax status.",
+      "tax_percent_invalid": "Enter the tax rate as a number below 100, for example 20.",
+      "payout_pair": "A wallet needs both a coin and an address — or neither.",
+      "payout_address_invalid": "This address does not pass the format check for that coin.",
+      "kind_invalid": "Unknown document kind.",
+      "pay_method_required": "Say how the money arrived: a receipt without that says nothing.",
+      "pay_method_invalid": "Unknown payment method.",
+      "pay_coin_required": "Name the coin.",
+      "pay_amount_invalid": "Enter the amount in coin.",
+      "pay_rate_invalid": "Check the rate.",
+      "pay_hash_invalid": "Check the transaction hash.",
+      "pay_on_invoice": "An invoice is issued before payment — payment facts belong on the receipt.",
+      "day_invalid": "Pick a day that is not in the future.",
+      "category_invalid": "Pick a category.",
+      "amount_invalid": "Enter the amount.",
+      "order_unknown": "That order is not yours.",
+      "company_order": "This order belongs to a company: its paperwork is issued from the company till.",
+      "no_quote": "The quote is not signed yet, so there is nothing to invoice.",
+      "no_act": "The completion act is not signed yet.",
+      "already_issued": "This document is already issued for the order.",
+      "reason_required": "Briefly say why it is cancelled.",
+      "daily_limit": "Today's expense entries are used up — try again tomorrow.",
+      "too_large": "The photo is too large: up to 8 MB.",
+      "bad_type": "Only PNG, JPEG or WebP.",
+      "bad_form": "We could not read the form.",
+      "save_failed": "We could not save that.",
+      "not_active": "Turn on your accounting first.",
+      "not_found": "We could not find that.",
+      "unauth": "Sign in to continue."
+    }
   }
 }

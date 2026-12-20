@@ -141,6 +141,9 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     employmentContracts,
     employmentTerminations,
     workEntries,
+    selfEmployed,
+    selfEmployedDocs,
+    selfEmployedExpenses,
   ] = await Promise.all([
     prisma.user.findUnique({ where: { id: userId } }),
     prisma.account.findMany({ where: { userId }, take }),
@@ -238,6 +241,20 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
       orderBy: { submittedAt: "asc" },
     }),
     prisma.workEntry.findMany({ where: { userId }, take, orderBy: { day: "asc" } }),
+    // Личная бухгалтерия (слайс HM): его собственные бумаги и расходы.
+    prisma.selfEmployedAccount.findUnique({ where: { userId } }),
+    prisma.selfEmployedDoc.findMany({
+      where: { account: { userId } },
+      take,
+      orderBy: { issuedAt: "asc" },
+      include: { order: { select: { number: true, title: true } } },
+    }),
+    prisma.selfEmployedExpense.findMany({
+      where: { account: { userId } },
+      take,
+      orderBy: { day: "asc" },
+      include: { order: { select: { number: true } } },
+    }),
   ]);
 
   // Реплик второй стороны в нитке человек↔человек мы не выгружаем — её слова её, — но
@@ -411,6 +428,10 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     employmentTerminations: section(employmentTerminations, ["submittedById", "decidedById"]),
     /** Мои отметки рабочего времени (слайс HL) — без автора отметки: это чужая личность. */
     workEntries: section(workEntries, ["authorId"]),
+    /** Личная бухгалтерия (слайс HM): настройка, бумаги и расходы — всё о нём самом. */
+    selfEmployed: section(selfEmployed ? [selfEmployed] : []),
+    selfEmployedDocs: section(selfEmployedDocs),
+    selfEmployedExpenses: section(selfEmployedExpenses),
   };
 
   const skipped: Record<string, string> = {};

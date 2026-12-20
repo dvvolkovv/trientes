@@ -2957,7 +2957,8 @@
         "priceRequests": "Verhandelbare und auf Anfrage verfügbare Preise",
         "offers": "Was Unternehmen dir anbieten",
         "notifications": "Alles in einem Feed",
-        "referrals": "Von dir erstellte Links und was daraus geworden ist"
+        "referrals": "Von dir erstellte Links und was daraus geworden ist",
+        "selfEmployed": "Rechnungen, Belege, Ausgaben und ein Bericht für deinen Berater"
       },
       "ctx": {
         "client": "Ich bin Kunde",
@@ -13392,5 +13393,166 @@
       "no_contract": "Diese Person hat keinen Vertrag mit dem Unternehmen – ein Stundenzettel wird aus einem Vertrag abgeleitet"
     },
     "salaryNote": "Ein Monatsgehalt hängt nicht von der Anzahl der Einträge ab: Es wird für den Monat gezahlt, wie im Vertrag festgelegt"
+  },
+  "selfEmployed": {
+    "title": "Meine Buchhaltung",
+    "intro": "Ihre eigene Buchführung, ohne Unternehmen: Rechnungen und Belege für Ihre Dienstleistungsaufträge, Ausgaben mit einem Foto des Kassenbelegs und ein Bericht für Ihren Steuerberater.",
+    "setup": {
+      "title": "Einrichtung",
+      "kycHint": "Die Identitätsprüfung (KYC) über Taler ID wird erscheinen, sobald wir Zugriff auf deren Prüfungsdaten haben — derzeit sind Ihr Land und Ihre Steuernummer Ihre eigene Angabe.",
+      "offHint": "Die Buchhaltung ist ausgeschaltet. Füllen Sie die Buchhaltungswährung aus und speichern Sie, um sie einzuschalten; Ihre nummerierten Dokumente bleiben erhalten."
+    },
+    "form": {
+      "currency": "Buchhaltungswährung",
+      "currencyHint": "Summen werden je Währung angezeigt und niemals addiert: Ein Dokument in einer anderen Währung wird getrennt gezählt.",
+      "country": "Land der Registrierung",
+      "taxNumber": "Steuernummer",
+      "regime": "Steuerstatus",
+      "taxPercent": "Steuersatz, %",
+      "requisites": "Angaben für Dokumente",
+      "requisitesHint": "Adresse, Telefon, Bank – alles, was auf Ihrer Rechnung erscheinen muss.",
+      "payoutCoin": "Coin",
+      "payoutAddress": "Auszahlungs-Wallet",
+      "payoutHint": "Das Wallet ist Ihre eigene Angabe: Die Plattform überwacht Zahlungen dorthin nicht. Das Format wird geprüft, der Inhaber nicht.",
+      "save": "Änderungen speichern",
+      "allSaved": "Alles ist gespeichert",
+      "saved": "Gespeichert",
+      "off": "Buchhaltung ausschalten",
+      "offConfirm": "Zum Ausschalten erneut tippen"
+    },
+    "regime": {
+      "UNSPECIFIED": "Nicht angegeben",
+      "NOT_VAT": "Nicht umsatzsteuerpflichtig",
+      "VAT": "Umsatzsteuerpflichtig"
+    },
+    "nav": {
+      "expenses": "Ausgaben",
+      "reports": "Einnahmen und Ausgaben",
+      "back": "Meine Buchhaltung"
+    },
+    "works": {
+      "title": "Aufträge und Unterlagen",
+      "hint": "Hier sind nur deine eigenen Aufträge. Ein Auftrag, den du im Namen eines Unternehmens übernommen hast, gehört in dessen Buchführung, und seine Unterlagen werden aus dessen Kasse ausgestellt.",
+      "empty": "Noch keine eigenen Aufträge.",
+      "issue": {
+        "INVOICE": "Rechnung ausstellen",
+        "RECEIPT": "Quittung ausstellen"
+      },
+      "blocked": {
+        "INVOICE": "Rechnung",
+        "RECEIPT": "Quittung"
+      },
+      "coin": "Coin",
+      "coinAmount": "Betrag in Coin",
+      "coinRate": "Satz pro Coin",
+      "txHash": "Transaktionshash",
+      "payHint": "Zahlungsangaben sind deine eigene Erklärung: Die Plattform hat diese Zahlung nicht beobachtet.",
+      "note": "Vermerk auf dem Dokument",
+      "confirm": "Ausstellen",
+      "cancelForm": "Formular schließen"
+    },
+    "blocker": {
+      "company_order": "dieser Auftrag gehört zu einem Unternehmen",
+      "no_quote": "das Angebot ist noch nicht unterschrieben",
+      "no_act": "die Abnahmebestätigung ist noch nicht unterschrieben",
+      "already_issued": "bereits ausgestellt"
+    },
+    "payMethod": {
+      "CASH": "Bar",
+      "CARD": "Karte",
+      "TRANSFER": "Banküberweisung",
+      "CRYPTO": "Kryptowährung"
+    },
+    "doc": {
+      "INVOICE": "Rechnung",
+      "RECEIPT": "Quittung",
+      "cancelled": "storniert: {reason}",
+      "cancel": "Stornieren",
+      "cancelReason": "Warum sie storniert wird",
+      "cancelConfirm": "Mit diesem Grund stornieren"
+    },
+    "orderDocs": {
+      "heading": "Rechnung und Quittung",
+      "tax": "inkl. Steuer {percent}% — {amount}"
+    },
+    "category": {
+      "materials": "Materialien",
+      "fuel": "Kraftstoff",
+      "tools": "Werkzeuge",
+      "fees": "Gebühren",
+      "rent": "Miete",
+      "other": "Sonstiges"
+    },
+    "expenses": {
+      "title": "Ausgaben",
+      "add": "Neue Ausgabe",
+      "amount": "Betrag",
+      "note": "Wofür es war",
+      "noOrder": "Keinem Auftrag zugeordnet",
+      "photo": "Foto des Belegs",
+      "photoHint": "Das Foto ist privat: Nur du kannst es öffnen. PNG, JPEG oder WebP, bis zu 8 MB.",
+      "save": "Ausgabe speichern",
+      "saved": "Ausgabe gespeichert",
+      "needAmount": "Gib den Betrag ein",
+      "empty": "Noch keine Ausgaben erfasst",
+      "remove": "Entfernen",
+      "removeConfirm": "Zum Entfernen erneut tippen",
+      "openPhoto": "Foto öffnen",
+      "export": "Ausgaben herunterladen (CSV)"
+    },
+    "reports": {
+      "title": "Einnahmen und Ausgaben",
+      "income": "Einnahmen",
+      "incomeHint": "Einnahmen zählen Belege: Eine Rechnung ist eine Zahlungsanforderung, kein erhaltenes Geld.",
+      "tax": "Davon Steuer",
+      "invoicedOpen": "In Rechnung gestellt und noch nicht bezahlt",
+      "cancelled": "Stornierte Belege",
+      "expenses": "Ausgaben",
+      "otherCurrency": "Deine Buchhaltungswährung ist {currency}. Belege in einer anderen Währung: {docs}. Ausgaben in einer anderen Währung: {expenses}. Sie werden separat angezeigt und nie addiert.",
+      "truncated": "Nur ein Teil des Zeitraums passt auf diesen Bildschirm – verkleinere den Zeitraum.",
+      "exportDocs": "Rechnungen und Belege herunterladen (CSV)",
+      "exportExpenses": "Ausgaben herunterladen (CSV)",
+      "consultantHint": "Die Datei hat englische Spaltennamen und ein BOM, damit ein Berater sie in jeder Tabellenkalkulation öffnen kann.",
+      "utc": "Tage werden in UTC gezählt: Du hast keine Verkaufsstellen, daher gibt es keine zu berücksichtigende Zeitzone."
+    },
+    "range": {
+      "today": "Heute",
+      "week": "7 Tage",
+      "month": "30 Tage"
+    },
+    "error": {
+      "currency_invalid": "Wähle eine Buchhaltungswährung aus der Liste.",
+      "country_invalid": "Das Land ist ein zweibuchstabiger Code, zum Beispiel AT.",
+      "tax_number_invalid": "Prüfe die Steuernummer: keine Links und mindestens zwei Zeichen.",
+      "regime_invalid": "Wähle einen Steuerstatus.",
+      "tax_percent_invalid": "Gib den Steuersatz als Zahl unter 100 ein, zum Beispiel 20.",
+      "payout_pair": "Eine Wallet braucht sowohl eine Coin als auch eine Adresse – oder keines von beidem",
+      "payout_address_invalid": "Diese Adresse besteht die Formatprüfung für diese Coin nicht",
+      "kind_invalid": "Unbekannte Dokumentart",
+      "pay_method_required": "Geben Sie an, wie das Geld eingegangen ist: Ein Beleg ohne diese Angabe sagt nichts aus",
+      "pay_method_invalid": "Unbekannte Zahlungsmethode",
+      "pay_coin_required": "Nennen Sie die Coin",
+      "pay_amount_invalid": "Geben Sie den Betrag in Coin ein",
+      "pay_rate_invalid": "Prüfen Sie den Kurs",
+      "pay_hash_invalid": "Prüfen Sie den Transaktionshash",
+      "pay_on_invoice": "Eine Rechnung wird vor der Zahlung ausgestellt – Zahlungsdaten gehören auf den Beleg",
+      "day_invalid": "Wählen Sie einen Tag, der nicht in der Zukunft liegt",
+      "category_invalid": "Wählen Sie eine Kategorie",
+      "amount_invalid": "Geben Sie den Betrag ein",
+      "order_unknown": "Diese Order gehört nicht Ihnen",
+      "company_order": "Diese Order gehört zu einem Unternehmen: Die Unterlagen dafür werden aus der Unternehmenskasse ausgestellt",
+      "no_quote": "Das Angebot ist noch nicht unterschrieben, daher gibt es nichts zu berechnen",
+      "no_act": "Der Leistungsnachweis ist noch nicht unterschrieben",
+      "already_issued": "Dieses Dokument ist für diese Order bereits ausgestellt",
+      "reason_required": "Geben Sie kurz an, warum sie storniert wird",
+      "daily_limit": "Die heutigen Aufwandseinträge sind aufgebraucht – versuchen Sie es morgen erneut",
+      "too_large": "Das Foto ist zu groß: bis zu 8 MB",
+      "bad_type": "Nur PNG, JPEG oder WebP",
+      "bad_form": "Wir konnten das Formular nicht lesen",
+      "save_failed": "Wir konnten das nicht speichern",
+      "not_active": "Schalten Sie zuerst Ihre Buchführung ein",
+      "not_found": "Wir konnten das nicht finden",
+      "unauth": "Melden Sie sich an, um fortzufahren"
+    }
   }
 }

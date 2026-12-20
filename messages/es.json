@@ -2957,7 +2957,8 @@
         "priceRequests": "Precios negociables y a petición",
         "offers": "Lo que los negocios te ofrecen",
         "notifications": "Todo en un solo feed",
-        "referrals": "Enlaces que creaste y qué llegó de ellos"
+        "referrals": "Enlaces que creaste y qué llegó de ellos",
+        "selfEmployed": "Facturas, recibos, gastos y un informe para tu asesor"
       },
       "ctx": {
         "client": "Soy cliente",
@@ -13392,5 +13393,166 @@
       "no_contract": "Esta persona no tiene contrato con la empresa; el parte de horas se cuenta a partir de un contrato."
     },
     "salaryNote": "Un salario mensual no depende del número de registros: se paga por el mes según lo indicado en el contrato"
+  },
+  "selfEmployed": {
+    "title": "Mi contabilidad",
+    "intro": "Tu propia contabilidad, sin empresa: facturas y recibos para tus órdenes de servicio, gastos con una foto del recibo y un informe para tu asesor fiscal",
+    "setup": {
+      "title": "Configuración",
+      "kycHint": "La verificación de identidad (KYC) a través de Taler ID aparecerá cuando tengamos acceso a sus datos de verificación; por ahora tu país y tu número fiscal son tu propia declaración",
+      "offHint": "La contabilidad está desactivada. Completa la moneda de contabilidad y guarda para activarla; tus documentos numerados se quedan donde están"
+    },
+    "form": {
+      "currency": "Moneda de contabilidad",
+      "currencyHint": "Los totales se muestran por moneda y nunca se suman: un documento en otra moneda se cuenta por separado",
+      "country": "País de registro",
+      "taxNumber": "Número de identificación fiscal",
+      "regime": "Situación fiscal",
+      "taxPercent": "Tipo impositivo, %",
+      "requisites": "Datos para documentos",
+      "requisitesHint": "Dirección, teléfono, banco — todo lo que deba aparecer en tu factura.",
+      "payoutCoin": "Moneda",
+      "payoutAddress": "Billetera de cobro",
+      "payoutHint": "La billetera es tu propia manifestación: la plataforma no supervisa los pagos que reciba. Se comprueba el formato, no el titular.",
+      "save": "Guardar cambios",
+      "allSaved": "Todo está guardado",
+      "saved": "Guardado",
+      "off": "Desactivar contabilidad",
+      "offConfirm": "Toca de nuevo para desactivarla"
+    },
+    "regime": {
+      "UNSPECIFIED": "No indicado",
+      "NOT_VAT": "No registrado a efectos de IVA",
+      "VAT": "Registrado a efectos de IVA"
+    },
+    "nav": {
+      "expenses": "Gastos",
+      "reports": "Ingresos y gastos",
+      "back": "Mi contabilidad"
+    },
+    "works": {
+      "title": "Trabajos y documentos",
+      "hint": "Aquí solo aparecen tus propios pedidos. Un pedido que aceptaste en nombre de una empresa va a la contabilidad de esa empresa y su documentación se emite desde su caja.",
+      "empty": "Aún no tienes trabajos propios.",
+      "issue": {
+        "INVOICE": "Emitir factura",
+        "RECEIPT": "Emitir recibo"
+      },
+      "blocked": {
+        "INVOICE": "Factura",
+        "RECEIPT": "Recibo"
+      },
+      "coin": "Moneda",
+      "coinAmount": "Importe en moneda",
+      "coinRate": "Precio por moneda",
+      "txHash": "Hash de la transacción",
+      "payHint": "Los hechos de pago son tu propia manifestación: la plataforma no observó este pago.",
+      "note": "Nota en el documento",
+      "confirm": "Emitir",
+      "cancelForm": "Cerrar el formulario"
+    },
+    "blocker": {
+      "company_order": "este pedido pertenece a una empresa",
+      "no_quote": "el presupuesto aún no está firmado",
+      "no_act": "el acta de finalización aún no está firmada",
+      "already_issued": "ya emitido"
+    },
+    "payMethod": {
+      "CASH": "Efectivo",
+      "CARD": "Tarjeta",
+      "TRANSFER": "Transferencia bancaria",
+      "CRYPTO": "Criptomoneda"
+    },
+    "doc": {
+      "INVOICE": "Factura",
+      "RECEIPT": "Recibo",
+      "cancelled": "cancelado: {reason}",
+      "cancel": "Cancelar",
+      "cancelReason": "Por qué se cancela",
+      "cancelConfirm": "Cancelar con este motivo"
+    },
+    "orderDocs": {
+      "heading": "Factura y recibo",
+      "tax": "incl. tax {percent}% — {amount}"
+    },
+    "category": {
+      "materials": "Materiales",
+      "fuel": "Combustible",
+      "tools": "Herramientas",
+      "fees": "Comisiones",
+      "rent": "Alquiler",
+      "other": "Otros"
+    },
+    "expenses": {
+      "title": "Gastos",
+      "add": "Nuevo gasto",
+      "amount": "Importe",
+      "note": "Para qué fue",
+      "noOrder": "No vinculado a un pedido",
+      "photo": "Foto del recibo",
+      "photoHint": "La foto es privada: solo tú puedes abrirla. PNG, JPEG o WebP, hasta 8 MB.",
+      "save": "Guardar gasto",
+      "saved": "Gasto guardado",
+      "needAmount": "Introduce el importe",
+      "empty": "Aún no se han registrado gastos",
+      "remove": "Eliminar",
+      "removeConfirm": "Toca de nuevo para eliminar",
+      "openPhoto": "Abrir la foto",
+      "export": "Descargar gastos (CSV)"
+    },
+    "reports": {
+      "title": "Ingresos y gastos",
+      "income": "Ingresos",
+      "incomeHint": "Los ingresos cuentan los recibos: una factura es una solicitud de pago, no dinero recibido.",
+      "tax": "De los cuales impuestos",
+      "invoicedOpen": "Facturado y aún no pagado",
+      "cancelled": "Recibos cancelados",
+      "expenses": "Gastos",
+      "otherCurrency": "Tu moneda contable es {currency}. Documentos en otra moneda: {docs}. Gastos en otra moneda: {expenses}. Se muestran por separado y nunca se suman.",
+      "truncated": "Solo parte del período cabe en esta pantalla: acorta el período.",
+      "exportDocs": "Descargar facturas y recibos (CSV)",
+      "exportExpenses": "Descargar gastos (CSV)",
+      "consultantHint": "El archivo tiene nombres de columnas en inglés y un BOM, así que un asesor puede abrirlo en cualquier hoja de cálculo.",
+      "utc": "Los días se cuentan en UTC: no tienes puntos de venta, así que no hay zona horaria que tomar."
+    },
+    "range": {
+      "today": "Hoy",
+      "week": "7 días",
+      "month": "30 días"
+    },
+    "error": {
+      "currency_invalid": "Elige una moneda contable de la lista.",
+      "country_invalid": "El país es un código de dos letras, por ejemplo AT.",
+      "tax_number_invalid": "Revisa el número fiscal: sin enlaces y con al menos dos caracteres.",
+      "regime_invalid": "Elige un estado fiscal.",
+      "tax_percent_invalid": "Introduce el tipo impositivo como un número por debajo de 100, por ejemplo 20.",
+      "payout_pair": "Una wallet necesita tanto una moneda como una dirección, o ninguna de las dos.",
+      "payout_address_invalid": "Esta dirección no supera la comprobación de formato para esa moneda.",
+      "kind_invalid": "Tipo de documento desconocido.",
+      "pay_method_required": "Indica cómo llegó el dinero: un recibo sin eso no dice nada.",
+      "pay_method_invalid": "Método de pago desconocido.",
+      "pay_coin_required": "Indica la moneda.",
+      "pay_amount_invalid": "Introduce el importe en moneda.",
+      "pay_rate_invalid": "Revisa el tipo de cambio.",
+      "pay_hash_invalid": "Revisa el hash de la transacción.",
+      "pay_on_invoice": "Una factura se emite antes del pago: los hechos de pago van en el recibo.",
+      "day_invalid": "Elige un día que no esté en el futuro.",
+      "category_invalid": "Elige una categoría.",
+      "amount_invalid": "Introduce el importe.",
+      "order_unknown": "Ese pedido no es tuyo.",
+      "company_order": "Este pedido pertenece a una empresa: su documentación se emite desde la caja de la empresa.",
+      "no_quote": "El presupuesto aún no está firmado, así que no hay nada que facturar.",
+      "no_act": "El acta de finalización aún no está firmada.",
+      "already_issued": "Este documento ya está emitido para el pedido.",
+      "reason_required": "Indica brevemente por qué se cancela.",
+      "daily_limit": "Las entradas de gastos de hoy se han agotado, inténtalo de nuevo mañana.",
+      "too_large": "La foto es demasiado grande: hasta 8 MB.",
+      "bad_type": "Solo PNG, JPEG o WebP.",
+      "bad_form": "No hemos podido leer el formulario.",
+      "save_failed": "No hemos podido guardar eso.",
+      "not_active": "Activa primero tu contabilidad.",
+      "not_found": "No hemos podido encontrar eso.",
+      "unauth": "Inicia sesión para continuar."
+    }
   }
 }

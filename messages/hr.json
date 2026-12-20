@@ -2957,7 +2957,8 @@
         "priceRequests": "Cijene po dogovoru i na zahtjev",
         "offers": "Što vam poduzeća nude",
         "notifications": "Sve u jednom feedu",
-        "referrals": "Poveznice koje ste izradili i što je iz njih proizašlo"
+        "referrals": "Poveznice koje ste izradili i što je iz njih proizašlo",
+        "selfEmployed": "Računi, potvrde, troškovi i izvješće za vašeg savjetnika"
       },
       "ctx": {
         "client": "Ja sam korisnik",
@@ -13392,5 +13393,166 @@
       "no_contract": "Ova osoba nema ugovor s tvrtkom — evidencija radnog vremena vodi se od ugovora"
     },
     "salaryNote": "Mjesečna plaća ne ovisi o broju zapisa: isplaćuje se za mjesec kako je navedeno u ugovoru"
+  },
+  "selfEmployed": {
+    "title": "Moje računovodstvo",
+    "intro": "Vaše vlastito knjigovodstvo, bez tvrtke: računi i potvrde za vaše narudžbe usluga, troškovi s fotografijom računa i izvješće za vašeg poreznog savjetnika.",
+    "setup": {
+      "title": "Postavljanje",
+      "kycHint": "Provjera identiteta (KYC) putem Taler ID-a pojavit će se kada dobijemo pristup njegovim podacima o provjeri — za sada su vaša država i porezni broj vaša vlastita izjava.",
+      "offHint": "Računovodstvo je isključeno. Unesite valutu računovodstva i spremite da biste ga uključili; vaši numerirani dokumenti ostaju gdje jesu."
+    },
+    "form": {
+      "currency": "Valuta računovodstva",
+      "currencyHint": "Zbrojevi su prikazani po valuti i nikada se ne zbrajaju: dokument u drugoj valuti računa se odvojeno.",
+      "country": "Država registracije",
+      "taxNumber": "Porezni broj",
+      "regime": "Porezni status",
+      "taxPercent": "Porezna stopa, %",
+      "requisites": "Podaci za dokumente",
+      "requisitesHint": "Adresa, telefon, banka — sve što treba biti na vašem računu",
+      "payoutCoin": "Kovanica",
+      "payoutAddress": "Novčanik za isplatu",
+      "payoutHint": "Novčanik je vaša vlastita izjava: platforma ne prati uplate na njega. Provjerava se format, ne i vlasnik",
+      "save": "Spremiti promjene",
+      "allSaved": "Sve je spremljeno",
+      "saved": "Spremljeno",
+      "off": "Isključiti računovodstvo",
+      "offConfirm": "Dodirnuti ponovo za isključivanje"
+    },
+    "regime": {
+      "UNSPECIFIED": "Nije navedeno",
+      "NOT_VAT": "Nije u sustavu PDV-a",
+      "VAT": "U sustavu PDV-a"
+    },
+    "nav": {
+      "expenses": "Troškovi",
+      "reports": "Prihodi i rashodi",
+      "back": "Moje računovodstvo"
+    },
+    "works": {
+      "title": "Poslovi i dokumentacija",
+      "hint": "Ovdje su samo vaši vlastiti nalozi. Nalog koji ste preuzeli u ime tvrtke ide u knjige te tvrtke, a njegova se dokumentacija izdaje iz njezine blagajne",
+      "empty": "Još nema vaših vlastitih poslova",
+      "issue": {
+        "INVOICE": "Izdati račun",
+        "RECEIPT": "Izdati priznanicu"
+      },
+      "blocked": {
+        "INVOICE": "Račun",
+        "RECEIPT": "Priznanica"
+      },
+      "coin": "Kovanica",
+      "coinAmount": "Iznos u kovanici",
+      "coinRate": "Tečaj po kovanici",
+      "txHash": "Hash transakcije",
+      "payHint": "Činjenice plaćanja vaša su vlastita izjava: platforma ovu uplatu nije promatrala",
+      "note": "Napomena na dokumentu",
+      "confirm": "Izdati",
+      "cancelForm": "Zatvoriti obrazac"
+    },
+    "blocker": {
+      "company_order": "ovaj nalog pripada tvrtki",
+      "no_quote": "ponuda još nije potpisana",
+      "no_act": "zapisnik o izvršenju još nije potpisan",
+      "already_issued": "već izdano"
+    },
+    "payMethod": {
+      "CASH": "Gotovina",
+      "CARD": "Kartica",
+      "TRANSFER": "Bankovna doznaka",
+      "CRYPTO": "Kriptovaluta"
+    },
+    "doc": {
+      "INVOICE": "Račun",
+      "RECEIPT": "Potvrda",
+      "cancelled": "otkazano: {reason}",
+      "cancel": "Otkazati",
+      "cancelReason": "Zašto je otkazano",
+      "cancelConfirm": "Otkazati s ovim razlogom"
+    },
+    "orderDocs": {
+      "heading": "Račun i potvrda",
+      "tax": "uklj. porez {percent}% — {amount}"
+    },
+    "category": {
+      "materials": "Materijali",
+      "fuel": "Gorivo",
+      "tools": "Alat",
+      "fees": "Naknade",
+      "rent": "Najam",
+      "other": "Ostalo"
+    },
+    "expenses": {
+      "title": "Troškovi",
+      "add": "Novi trošak",
+      "amount": "Iznos",
+      "note": "Za što je bilo",
+      "noOrder": "Nije vezano uz narudžbu",
+      "photo": "Fotografija potvrde",
+      "photoHint": "Fotografija je privatna: samo je vi možete otvoriti. PNG, JPEG ili WebP, do 8 MB",
+      "save": "Spremiti trošak",
+      "saved": "Trošak spremljen",
+      "needAmount": "Unesite iznos",
+      "empty": "Još nema zabilježenih troškova",
+      "remove": "Ukloniti",
+      "removeConfirm": "Dodirnite ponovno za uklanjanje",
+      "openPhoto": "Otvoriti fotografiju",
+      "export": "Preuzeti troškove (CSV)"
+    },
+    "reports": {
+      "title": "Prihod i troškovi",
+      "income": "Prihod",
+      "incomeHint": "Prihod računa potvrde: račun je zahtjev za plaćanje, a ne primljen novac",
+      "tax": "Od toga porez",
+      "invoicedOpen": "Izdani računi koji još nisu plaćeni",
+      "cancelled": "Otkazane potvrde",
+      "expenses": "Troškovi",
+      "otherCurrency": "Vaša valuta knjigovodstva je {currency}. Dokumenti u drugoj valuti: {docs}. Troškovi u drugoj valuti: {expenses}. Prikazuju se odvojeno i nikada se ne zbrajaju",
+      "truncated": "Na ovaj ekran stane samo dio razdoblja — suzite razdoblje",
+      "exportDocs": "Preuzeti račune i potvrde (CSV)",
+      "exportExpenses": "Preuzeti rashode (CSV)",
+      "consultantHint": "Datoteka ima nazive stupaca na engleskom i BOM pa je savjetnik može otvoriti u bilo kojem tabličnom programu",
+      "utc": "Dani se broje u UTC-u: nemate prodajnih lokacija, pa nema vremenske zone koju treba uzeti"
+    },
+    "range": {
+      "today": "Danas",
+      "week": "7 dana",
+      "month": "30 dana"
+    },
+    "error": {
+      "currency_invalid": "Odabrati valutu računovodstva s popisa",
+      "country_invalid": "Država je dvoslovna oznaka, na primjer AT",
+      "tax_number_invalid": "Provjeriti porezni broj: bez poveznica i najmanje dva znaka",
+      "regime_invalid": "Odabrati porezni status",
+      "tax_percent_invalid": "Unijeti poreznu stopu kao broj manji od 100, na primjer 20",
+      "payout_pair": "Novčanik treba i kovanicu i adresu — ili nijedno",
+      "payout_address_invalid": "Ova adresa ne prolazi provjeru formata za tu kovanicu",
+      "kind_invalid": "Nepoznata vrsta dokumenta",
+      "pay_method_required": "Navesti kako je novac stigao: potvrda bez toga ništa ne govori",
+      "pay_method_invalid": "Nepoznat način plaćanja",
+      "pay_coin_required": "Navesti kovanicu",
+      "pay_amount_invalid": "Unijeti iznos u kovanici",
+      "pay_rate_invalid": "Provjeriti tečaj",
+      "pay_hash_invalid": "Provjeriti hash transakcije",
+      "pay_on_invoice": "Račun se izdaje prije plaćanja — činjenice o plaćanju pripadaju potvrdi",
+      "day_invalid": "Odabrati dan koji nije u budućnosti",
+      "category_invalid": "Odabrati kategoriju",
+      "amount_invalid": "Unijeti iznos",
+      "order_unknown": "Ta narudžba nije vaša",
+      "company_order": "Ova narudžba pripada tvrtki: njezina se dokumentacija izdaje iz blagajne tvrtke",
+      "no_quote": "Ponuda još nije potpisana, pa nema što fakturirati",
+      "no_act": "Završni zapisnik još nije potpisan",
+      "already_issued": "Ovaj je dokument već izdan za narudžbu",
+      "reason_required": "Ukratko navesti zašto je poništeno",
+      "daily_limit": "Današnje unose rashoda ste iskoristili — pokušajte ponovno sutra",
+      "too_large": "Fotografija je prevelika: do 8 MB",
+      "bad_type": "Samo PNG, JPEG ili WebP",
+      "bad_form": "Nismo mogli pročitati obrazac",
+      "save_failed": "To nismo mogli spremiti",
+      "not_active": "Najprije uključiti računovodstvo",
+      "not_found": "To nismo mogli pronaći",
+      "unauth": "Prijavite se za nastavak"
+    }
   }
 }

@@ -2957,7 +2957,8 @@
         "priceRequests": "Pazarlığa açık ve talep üzerine fiyatlar",
         "offers": "İşletmelerin size sundukları",
         "notifications": "Her şey tek akışta",
-        "referrals": "Oluşturduğunuz bağlantılar ve bunların sonuçları"
+        "referrals": "Oluşturduğunuz bağlantılar ve bunların sonuçları",
+        "selfEmployed": "Serbest çalışanlar için faturalar, makbuzlar, giderler ve danışmanınız için bir rapor"
       },
       "ctx": {
         "client": "Müşteriyim",
@@ -13392,5 +13393,166 @@
       "no_contract": "Bu kişinin şirketle sözleşmesi yok — zaman çizelgesi sözleşmeden itibaren sayılır"
     },
     "salaryNote": "Aylık maaş, kayıt sayısına bağlı değildir: sözleşmede belirtildiği gibi ay için ödenir"
+  },
+  "selfEmployed": {
+    "title": "Muhasebem",
+    "intro": "Kendi defterleriniz, şirket olmadan: hizmet siparişleriniz için faturalar ve makbuzlar, fiş fotoğraflı giderler ve vergi danışmanınız için bir rapor",
+    "setup": {
+      "title": "Kurulum",
+      "kycHint": "Taler ID üzerinden kimlik kontrolü (KYC), doğrulama verilerine erişim sağladığımızda görünecek — şimdilik ülkeniz ve vergi numaranız kendi beyanınızdır",
+      "offHint": "Muhasebe kapalı. Açmak için muhasebe para birimini doldurup kaydedin; numaralı belgeleriniz yerlerinde kalır"
+    },
+    "form": {
+      "currency": "Muhasebe para birimi",
+      "currencyHint": "Toplamlar para birimi başına gösterilir ve asla toplanmaz: başka bir para birimindeki bir belge ayrı olarak hesaplanır",
+      "country": "Kayıt ülkesi",
+      "taxNumber": "Vergi numarası",
+      "regime": "Vergi durumu",
+      "taxPercent": "Vergi oranı, %",
+      "requisites": "Belgeler için bilgiler",
+      "requisitesHint": "Adres, telefon, banka — faturanda görünmesi gereken her şey.",
+      "payoutCoin": "Coin",
+      "payoutAddress": "Ödeme cüzdanı",
+      "payoutHint": "Cüzdan senin kendi beyanındır: platform bu cüzdana yapılan ödemeleri izlemez. Biçim kontrol edilir, sahibi kontrol edilmez.",
+      "save": "Değişiklikleri kaydet",
+      "allSaved": "Her şey kaydedildi",
+      "saved": "Kaydedildi",
+      "off": "Muhasebeyi kapat",
+      "offConfirm": "Kapatmak için tekrar dokun"
+    },
+    "regime": {
+      "UNSPECIFIED": "Belirtilmedi",
+      "NOT_VAT": "KDV mükellefi değil",
+      "VAT": "KDV mükellefi"
+    },
+    "nav": {
+      "expenses": "Giderler",
+      "reports": "Gelir ve giderler",
+      "back": "Muhasebem"
+    },
+    "works": {
+      "title": "İşler ve evrak",
+      "hint": "Burada yalnızca kendi aldığın siparişler var. Bir şirket adına aldığın sipariş o şirketin kayıtlarına gider ve evrakları o şirketin kasasından kesilir.",
+      "empty": "Henüz kendi işin yok.",
+      "issue": {
+        "INVOICE": "Fatura kes",
+        "RECEIPT": "Fiş kes"
+      },
+      "blocked": {
+        "INVOICE": "Fatura",
+        "RECEIPT": "Fiş"
+      },
+      "coin": "Coin",
+      "coinAmount": "Coin tutarı",
+      "coinRate": "Coin başına kur",
+      "txHash": "İşlem hash'i",
+      "payHint": "Ödeme bilgisi senin kendi beyanındır: platform bu ödemeye tanık olmadı.",
+      "note": "Belgede not",
+      "confirm": "Kes",
+      "cancelForm": "Formu kapat"
+    },
+    "blocker": {
+      "company_order": "bu sipariş bir şirkete ait",
+      "no_quote": "teklif henüz imzalanmadı",
+      "no_act": "tamamlama tutanağı henüz imzalanmadı",
+      "already_issued": "zaten kesildi"
+    },
+    "payMethod": {
+      "CASH": "Nakit",
+      "CARD": "Kart",
+      "TRANSFER": "Banka havalesi",
+      "CRYPTO": "Kriptopara"
+    },
+    "doc": {
+      "INVOICE": "Fatura",
+      "RECEIPT": "Fiş",
+      "cancelled": "iptal edildi: {reason}",
+      "cancel": "İptal et",
+      "cancelReason": "Neden iptal edildi",
+      "cancelConfirm": "Bu nedenle iptal et"
+    },
+    "orderDocs": {
+      "heading": "Fatura ve fiş",
+      "tax": "vergiler dahil {percent}% — {amount}"
+    },
+    "category": {
+      "materials": "Malzemeler",
+      "fuel": "Yakıt",
+      "tools": "Aletler",
+      "fees": "Harçlar",
+      "rent": "Kira",
+      "other": "Diğer"
+    },
+    "expenses": {
+      "title": "Giderler",
+      "add": "Yeni gider",
+      "amount": "Tutar",
+      "note": "Ne için olduğu",
+      "noOrder": "Bir siparişe bağlı değil",
+      "photo": "Fişin fotoğrafı",
+      "photoHint": "Fotoğraf gizlidir: yalnızca sen açabilirsin. PNG, JPEG veya WebP, en fazla 8 MB",
+      "save": "Gideri kaydet",
+      "saved": "Gider kaydedildi",
+      "needAmount": "Tutarı gir",
+      "empty": "Henüz gider kaydedilmedi",
+      "remove": "Kaldır",
+      "removeConfirm": "Kaldırmak için tekrar dokun",
+      "openPhoto": "Fotoğrafı aç",
+      "export": "Giderleri indir (CSV)"
+    },
+    "reports": {
+      "title": "Gelir ve giderler",
+      "income": "Gelir",
+      "incomeHint": "Gelir, fişleri sayar: fatura, tahsil edilen para değil, ödeme talebidir",
+      "tax": "Bunun içindeki vergi",
+      "invoicedOpen": "Faturalanan ve henüz ödenmeyen",
+      "cancelled": "İptal edilen fişler",
+      "expenses": "Giderler",
+      "otherCurrency": "Muhasebe paran birimi {currency}. Başka para birimindeki belgeler: {docs}. Başka para birimindeki giderler: {expenses}. Bunlar ayrı gösterilir ve asla toplanmaz",
+      "truncated": "Dönemin yalnızca bir kısmı bu ekrana sığıyor — dönemi daralt",
+      "exportDocs": "Faturaları ve makbuzları indir (CSV)",
+      "exportExpenses": "Giderleri indir (CSV)",
+      "consultantHint": "Dosyada İngilizce sütun adları ve BOM vardır, bu yüzden bir danışman dosyayı herhangi bir tablo programında açabilir.",
+      "utc": "Günler UTC olarak sayılır: satış noktanız yok, bu yüzden alınacak bir saat dilimi yok."
+    },
+    "range": {
+      "today": "Bugün",
+      "week": "7 gün",
+      "month": "30 gün"
+    },
+    "error": {
+      "currency_invalid": "Listeden bir muhasebe para birimi seçin.",
+      "country_invalid": "Ülke iki harfli bir koddur, örneğin AT.",
+      "tax_number_invalid": "Vergi numarasını kontrol edin: bağlantı olmasın ve en az iki karakter olsun.",
+      "regime_invalid": "Bir vergi statüsü seçin.",
+      "tax_percent_invalid": "Vergi oranını 100’ün altında bir sayı olarak girin, örneğin 20.",
+      "payout_pair": "Bir cüzdanın hem coin hem adresi olmalı — veya ikisi de olmamalı.",
+      "payout_address_invalid": "Bu adres, bu coin için biçim kontrolünden geçmiyor.",
+      "kind_invalid": "Bilinmeyen belge türü.",
+      "pay_method_required": "Paranın nasıl geldiğini belirtin: bu olmadan bir makbuz hiçbir şey söylemez.",
+      "pay_method_invalid": "Bilinmeyen ödeme yöntemi.",
+      "pay_coin_required": "Coin adını yazın.",
+      "pay_amount_invalid": "Tutarı coin cinsinden girin.",
+      "pay_rate_invalid": "Kuru kontrol edin.",
+      "pay_hash_invalid": "İşlem hash’ini kontrol edin.",
+      "pay_on_invoice": "Fatura ödemeden önce kesilir — ödeme bilgileri makbuza yazılır.",
+      "day_invalid": "Gelecekte olmayan bir gün seçin.",
+      "category_invalid": "Bir kategori seçin.",
+      "amount_invalid": "Tutarı girin.",
+      "order_unknown": "Bu sipariş size ait değil.",
+      "company_order": "Bu sipariş bir şirkete aittir: evrakları şirket kasasından kesilir.",
+      "no_quote": "Teklif henüz imzalanmadı, bu yüzden faturalandırılacak bir şey yok.",
+      "no_act": "İş bitirme tutanağı henüz imzalanmadı.",
+      "already_issued": "Bu belge sipariş için zaten kesildi.",
+      "reason_required": "Kısaca neden iptal edildiğini söyleyin.",
+      "daily_limit": "Bugünkü gider kayıtları tükendi — yarın tekrar deneyin.",
+      "too_large": "Fotoğraf çok büyük: en fazla 8 MB.",
+      "bad_type": "Sadece PNG, JPEG veya WebP.",
+      "bad_form": "Formu okuyamadık.",
+      "save_failed": "Bunu kaydedemedik.",
+      "not_active": "Önce muhasebenizi açın.",
+      "not_found": "Onu bulamadık.",
+      "unauth": "Devam etmek için oturum açın."
+    }
   }
 }

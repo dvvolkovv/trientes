@@ -286,6 +286,7 @@ model User {
   cryptoOperations         CompanyCryptoOperation[] @relation("CryptoOpAuthor")
   countryProfiles          CountryProfile[]         @relation("CountryProfileEditor")
   supportTickets           SupportTicket[]
+  selfEmployed             SelfEmployedAccount?
 }
 
 model PushSubscription {
@@ -5798,8 +5799,11 @@ model ServiceOrder {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  quotes   ServiceOrderQuote[]
-  messages SpecialistMessage[]
+  quotes               ServiceOrderQuote[]
+  messages             SpecialistMessage[]
+  /// Документы личной бухгалтерии мастера (слайс HM): счёт и чек по этому заказу.
+  selfEmployedDocs     SelfEmployedDoc[]
+  selfEmployedExpenses SelfEmployedExpense[]
 
   @@unique([specialistUserId, number])
   @@index([customerUserId, createdAt])
@@ -8357,4 +8361,135 @@ model EmploymentTermination {
   withdrawnAt DateTime?
 
   @@index([contractId, submittedAt])
+}
+
+/// Вид бумаги личной бухгалтерии (слайс HM, ТЗ «Бухгалтерия для самозанятых»).
+/// Счёт — требование оплаты, чек — подтверждение полученных денег: это два
+/// документа об одном заказе, и у каждого свой сквозной номер.
+enum SelfEmployedDocKind {
+  INVOICE
+  RECEIPT
+}
+
+/// Личная бухгалтерия самозанятого (слайс HM). Владелец — физлицо, а не
+/// предприятие: тот же модуль «Бухгалтерия», только у человека.
+///
+/// Своя тонкая строка документа, а не `Sale`: у кассы обязателен `companyId`,
+/// нумерация живёт у `Company.saleSeq`, а строки несут склад, партии, кэшбэк и
+/// акции, которых у заказа услуги нет вовсе. Правила при этом общие и взяты
+/// импортом — валюта учёта, выделение налога, нумерация без пропусков, снимок
+/// строк, CSV с BOM.
+model SelfEmployedAccount {
+  id     String @id @default(cuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  /// Страна учёта и налоговый номер — заявление человека; формата номера не
+  /// проверяем (разборы BV и DR: своя таблица видов отстала бы в тот же месяц).
+  countryCode String?
+  taxNumber   String?
+
+  /// Режим — тот же enum, что у предприятия (DR): решает он одно — выделять
+  /// налог в документах или нет.
+  taxRegime  TaxRegime @default(UNSPECIFIED)
+  taxPercent Decimal?  @db.Decimal(5, 2)
+
+  /// Валюта учёта. Документ в другой валюте в итог не идёт и назван числом.
+  currency String
+
+  /// Реквизиты для документов строкой — адрес, телефон, банк: их пишет человек.
+  requisites String? @db.Text
+
+  /// Кошелёк для оплат: заявление с проверкой формата (CR). Платежа по нему
+  /// платформа не наблюдает, и на экране это сказано словами.
+  payoutCoin    String?
+  payoutAddress String?
+
+  /// Сквозные номера: у счёта и чека свои. `increment` внутри транзакции — два
+  /// одновременных нажатия номера не повторят (приём `Company.saleSeq` в CK).
+  invoiceSeq Int @default(0)
+  receiptSeq Int @default(0)
+
+  activatedAt DateTime  @default(now())
+  disabledAt  DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  docs     SelfEmployedDoc[]
+  expenses SelfEmployedExpense[]
+}
+
+/// Счёт или чек самозанятого по заказу услуги (слайс HM).
+///
+/// Строки — **снимок** подписанной сметы: смету правят новой версией (DE), а
+/// выставленный документ обязан остаться прежним (приём снимка ставки CK).
+/// Факты платежа — заявление мастера (дословно CK и CR): платежа по позиции у
+/// службы оплаты нет ни одного.
+model SelfEmployedDoc {
+  id        String              @id @default(cuid())
+  accountId String
+  account   SelfEmployedAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  orderId String
+  order   ServiceOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  kind   SelfEmployedDocKind
+  number Int
+
+  currency   String
+  lines      Json
+  total      Decimal  @db.Decimal(14, 2)
+  /// Налог выделяется из суммы тем же `splitGross`, что в кассе (DR): розничная
+  /// цена включает налог, и добавить его сверху значило бы взять больше
+  /// согласованного сметой.
+  taxPercent Decimal? @db.Decimal(5, 2)
+  taxTotal   Decimal? @db.Decimal(14, 2)
+  note       String?  @db.Text
+
+  /// Заявленные факты платежа — только у чека.
+  payMethod String?
+  payCoin   String?
+  payAmount Decimal? @db.Decimal(30, 8)
+  payRate   Decimal? @db.Decimal(20, 8)
+  payTxHash String?
+
+  issuedAt     DateTime  @default(now())
+  /// Отмена вместо удаления (правило CK): строка остаётся с причиной, в доходы
+  /// не идёт, номер не освобождается — иначе нумерация получает пропуск.
+  cancelledAt  DateTime?
+  cancelReason String?
+
+  @@unique([accountId, kind, number])
+  @@index([accountId, issuedAt])
+  @@index([orderId, issuedAt])
+}
+
+/// Расход самозанятого: материалы, топливо, инструмент (слайс HM).
+/// Фотография чека лежит в приватном корне `SELF_EMPLOYED_DOCS_ROOT`; форма и
+/// файл уходят одной дверью (приём DF).
+model SelfEmployedExpense {
+  id        String              @id @default(cuid())
+  accountId String
+  account   SelfEmployedAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  /// Привязка к заказу необязательна: бензин бывает общим, а не по одному вызову.
+  orderId String?
+  order   ServiceOrder? @relation(fields: [orderId], references: [id], onDelete: SetNull)
+
+  /// День расхода строкой `YYYY-MM-DD`: чек лежит в кармане, а не в часовом поясе.
+  day      String
+  category String
+  amount   Decimal @db.Decimal(14, 2)
+  currency String
+  note     String? @db.Text
+
+  /// Имя файла в приватном корне. Адреса наружу не отдаём — файл идёт маршрутом
+  /// с проверкой владельца.
+  photoName String?
+
+  createdAt DateTime @default(now())
+
+  @@index([accountId, day])
+  @@index([orderId])
 }

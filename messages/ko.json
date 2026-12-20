@@ -2957,7 +2957,8 @@
         "priceRequests": "협상 가능 및 요청 시 가격",
         "offers": "비즈니스가 당신에게 제공하는 것",
         "notifications": "모든 내용을 하나의 피드에서 확인",
-        "referrals": "생성한 링크와 그 결과"
+        "referrals": "생성한 링크와 그 결과",
+        "selfEmployed": "프리랜서를 위한 인보이스, 영수증, 지출 내역 및 상담 보고서"
       },
       "ctx": {
         "client": "나는 고객입니다",
@@ -5591,7 +5592,7 @@
       "flozUs": "fl oz",
       "flozUk": "fl oz",
       "galUs": "gal",
-      "galUk": "gal"
+      "galUk": "갤런"
     },
     "attrNotSet": "지정되지 않음",
     "attrExtra": "사용자 지정 속성",
@@ -13392,5 +13393,166 @@
       "no_contract": "이 사람은 회사와 계약이 없습니다 — 근무표는 계약을 기준으로 산정됩니다."
     },
     "salaryNote": "월급은 기록 수와 상관없이 계약서에 명시된 대로 그 달에 지급됩니다"
+  },
+  "selfEmployed": {
+    "title": "내 회계",
+    "intro": "회사 없이 하는 나만의 장부입니다: 서비스 주문에 대한 청구서와 영수증, 영수증 사진이 있는 비용, 그리고 세무 상담가에게 줄 보고서까지 한 번에 관리하세요.",
+    "setup": {
+      "title": "설정",
+      "kycHint": "Taler ID를 통한 본인 확인(KYC)은 저희가 해당 인증 데이터에 접근할 수 있게 되면 표시됩니다 — 지금은 국가와 세금 번호를 스스로 신고하는 방식입니다.",
+      "offHint": "회계가 꺼져 있습니다. 회계 통화를 입력하고 저장하면 켜집니다. 이미 발급된 일련번호가 있는 문서는 그대로 유지됩니다."
+    },
+    "form": {
+      "currency": "회계 통화",
+      "currencyHint": "합계는 통화별로만 표시되며 서로 합산되지 않습니다. 다른 통화로 된 문서는 별도로 계산됩니다.",
+      "country": "등록 국가",
+      "taxNumber": "세금 번호",
+      "regime": "세무 상태",
+      "taxPercent": "세율, %",
+      "requisites": "문서에 들어갈 정보",
+      "requisitesHint": "청구서에 기재될 주소, 전화번호, 은행 정보 등을 입력하세요.",
+      "payoutCoin": "코인",
+      "payoutAddress": "출금 지갑",
+      "payoutHint": "이 지갑은 사용자의 자가 신고 정보입니다. 플랫폼은 이 지갑으로의 결제를 추적하지 않습니다. 형식만 확인하며 소유자는 확인하지 않습니다.",
+      "save": "변경 사항 저장",
+      "allSaved": "모두 저장되었습니다",
+      "saved": "저장됨",
+      "off": "회계 끄기",
+      "offConfirm": "다시 탭하여 끕니다"
+    },
+    "regime": {
+      "UNSPECIFIED": "미기재",
+      "NOT_VAT": "부가세 미등록",
+      "VAT": "부가세 등록"
+    },
+    "nav": {
+      "expenses": "비용",
+      "reports": "수입과 지출",
+      "back": "내 회계"
+    },
+    "works": {
+      "title": "업무와 증빙",
+      "hint": "여기에는 내 이름으로 받은 주문만 표시됩니다. 회사를 대신해 받은 주문은 그 회사 장부로 들어가며, 관련 증빙 서류는 그 회사의 금전출납에서 발급됩니다.",
+      "empty": "아직 내 이름으로 된 업무가 없습니다.",
+      "issue": {
+        "INVOICE": "청구서 발급",
+        "RECEIPT": "영수증 발급"
+      },
+      "blocked": {
+        "INVOICE": "청구서",
+        "RECEIPT": "영수증"
+      },
+      "coin": "코인",
+      "coinAmount": "코인 수량",
+      "coinRate": "코인당 단가",
+      "txHash": "트랜잭션 해시",
+      "payHint": "결제 사실은 사용자의 자가 신고 정보입니다. 플랫폼은 이 결제를 관측하지 않았습니다.",
+      "note": "문서에 대한 메모",
+      "confirm": "발급",
+      "cancelForm": "양식 닫기"
+    },
+    "blocker": {
+      "company_order": "이 주문은 회사 소속입니다",
+      "no_quote": "견적서가 아직 서명되지 않았습니다",
+      "no_act": "완료 확인서가 아직 서명되지 않았습니다",
+      "already_issued": "이미 발행됨"
+    },
+    "payMethod": {
+      "CASH": "현금",
+      "CARD": "카드",
+      "TRANSFER": "계좌이체",
+      "CRYPTO": "암호화폐"
+    },
+    "doc": {
+      "INVOICE": "인보이스",
+      "RECEIPT": "영수증",
+      "cancelled": "취소됨: {reason}",
+      "cancel": "취소",
+      "cancelReason": "왜 취소되었는지",
+      "cancelConfirm": "이 사유로 취소"
+    },
+    "orderDocs": {
+      "heading": "인보이스와 영수증",
+      "tax": "세금 포함 {percent}% — {amount}"
+    },
+    "category": {
+      "materials": "자재",
+      "fuel": "연료",
+      "tools": "도구",
+      "fees": "수수료",
+      "rent": "임대료",
+      "other": "기타"
+    },
+    "expenses": {
+      "title": "지출",
+      "add": "새 지출",
+      "amount": "금액",
+      "note": "무엇을 위한 지출인지",
+      "noOrder": "어떤 주문에도 연결되지 않음",
+      "photo": "영수증 사진",
+      "photoHint": "사진은 비공개입니다. 사용자 본인만 열어볼 수 있습니다. PNG, JPEG 또는 WebP, 최대 8 MB",
+      "save": "지출 저장",
+      "saved": "지출이 저장되었습니다",
+      "needAmount": "금액을 입력하세요",
+      "empty": "아직 기록된 지출이 없습니다",
+      "remove": "삭제",
+      "removeConfirm": "삭제하려면 한 번 더 누르세요",
+      "openPhoto": "사진 열기",
+      "export": "지출 다운로드 (CSV)"
+    },
+    "reports": {
+      "title": "수입과 지출",
+      "income": "수입",
+      "incomeHint": "소득에는 영수증만 포함됩니다: 인보이스는 결제 요청일 뿐, 실제로 받은 돈이 아닙니다",
+      "tax": "그중 세금",
+      "invoicedOpen": "인보이스 발행됐지만 아직 미수금",
+      "cancelled": "취소된 영수증",
+      "expenses": "지출",
+      "otherCurrency": "회계 통화는 {currency}입니다. 다른 통화로 된 문서: {docs}. 다른 통화로 된 지출: {expenses}. 이들은 따로 표시되며 합산되지 않습니다",
+      "truncated": "기간의 일부만 이 화면에 표시됩니다 — 기간을 더 좁혀 주세요",
+      "exportDocs": "인보이스와 영수증 다운로드 (CSV)",
+      "exportExpenses": "지출 다운로드 (CSV)",
+      "consultantHint": "파일에는 영어 열 이름과 BOM이 있어, 컨설턴트가 어떤 스프레드시트에서도 열 수 있습니다",
+      "utc": "판매 지점이 없으므로 적용할 시간대가 없어, 날짜는 UTC 기준으로 계산됩니다"
+    },
+    "range": {
+      "today": "오늘",
+      "week": "7일",
+      "month": "30일"
+    },
+    "error": {
+      "currency_invalid": "목록에서 회계 통화를 선택하세요",
+      "country_invalid": "국가는 두 글자의 코드입니다. 예: AT",
+      "tax_number_invalid": "세금 번호를 확인하세요: 링크는 안 되며 최소 두 글자여야 합니다",
+      "regime_invalid": "세무 상태를 선택하세요",
+      "tax_percent_invalid": "세율을 100 미만의 숫자로 입력하세요. 예: 20",
+      "payout_pair": "지갑에는 코인과 주소가 모두 있거나, 둘 다 없어야 합니다",
+      "payout_address_invalid": "이 주소는 해당 코인의 형식 검사를 통과하지 못했습니다",
+      "kind_invalid": "알 수 없는 문서 종류입니다",
+      "pay_method_required": "돈이 어떻게 들어왔는지 적어 주세요: 그게 없으면 영수증은 아무 말도 하지 못합니다",
+      "pay_method_invalid": "알 수 없는 결제 수단입니다",
+      "pay_coin_required": "코인을 입력하세요",
+      "pay_amount_invalid": "코인 단위로 금액을 입력하세요",
+      "pay_rate_invalid": "환율을 확인하세요",
+      "pay_hash_invalid": "트랜잭션 해시를 확인하세요",
+      "pay_on_invoice": "인보이스는 결제 전에 발행됩니다 — 결제 사실은 영수증에 기록해야 합니다",
+      "day_invalid": "미래가 아닌 날짜를 선택하세요",
+      "category_invalid": "카테고리를 선택하세요",
+      "amount_invalid": "금액을 입력하세요",
+      "order_unknown": "해당 주문은 귀하의 것이 아닙니다",
+      "company_order": "이 주문은 회사 소속입니다: 서류는 회사 금전 등록기에서 발행됩니다",
+      "no_quote": "견적서가 아직 서명되지 않아, 인보이스를 발행할 수 없습니다",
+      "no_act": "완료 확인서가 아직 서명되지 않았습니다",
+      "already_issued": "이 주문에 대한 문서는 이미 발행되었습니다",
+      "reason_required": "왜 취소하는지 간단히 적어 주세요",
+      "daily_limit": "오늘의 지출 입력 가능 횟수를 모두 사용했습니다 — 내일 다시 시도하세요",
+      "too_large": "사진이 너무 큽니다: 최대 8 MB",
+      "bad_type": "PNG, JPEG 또는 WebP만 가능합니다.",
+      "bad_form": "해당 양식을 읽을 수 없습니다.",
+      "save_failed": "저장할 수 없습니다.",
+      "not_active": "먼저 회계를 활성화하세요.",
+      "not_found": "해당 항목을 찾을 수 없습니다.",
+      "unauth": "계속하려면 로그인하세요."
+    }
   }
 }

@@ -56,6 +56,7 @@ let proUserId = "";
 let publicUsername = "";
 let serviceId = "";
 let contractId = "";
+let selfEmployedOrderId = "";
 
 test.beforeAll(async () => {
   const suffix = randomBytes(4).toString("hex");
@@ -887,6 +888,86 @@ test.beforeAll(async () => {
       authorId: userId,
     },
   });
+
+  // Личная бухгалтерия самозанятого (слайс HM): пустой раздел мерить бессмысленно
+  // (находка CC) — заводим заказ с подписанной сметой и актом, выставленный чек с
+  // криптой и расход с длинным неразрывным примечанием.
+  const seThread = await prisma.specialistThread.create({
+    data: { specialistUserId: userId, customerUserId: other.id },
+    select: { id: true },
+  });
+  const seOrder = await prisma.serviceOrder.create({
+    data: {
+      number: 901,
+      specialistUserId: userId,
+      customerUserId: other.id,
+      threadId: seThread.id,
+      title: "Замена-щитка-в-квартире-на-первом-этаже",
+      status: "DONE",
+      address: "Wien, Fleischmarkt 16/25a",
+      acceptedAt: new Date(),
+      actIssuedAt: new Date(),
+      actNotes: "Работа сдана",
+      actSignedAt: new Date(),
+      quotes: {
+        create: [
+          {
+            version: 1,
+            currency: "EUR",
+            lines: [{ name: "Замена автоматов", qty: 2, unit: "pcs", price: 45, sum: 90 }],
+            total: 90,
+            signedAt: new Date(),
+          },
+        ],
+      },
+    },
+    select: { id: true },
+  });
+  selfEmployedOrderId = seOrder.id;
+  const seAccount = await prisma.selfEmployedAccount.create({
+    data: {
+      userId,
+      currency: "EUR",
+      countryCode: "AT",
+      taxNumber: "ATU00000000",
+      taxRegime: "VAT",
+      taxPercent: 20,
+      requisites: "Wien, Fleischmarkt 16/25a",
+      payoutCoin: "BTC",
+      payoutAddress: "bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq",
+      receiptSeq: 1,
+    },
+    select: { id: true },
+  });
+  await prisma.selfEmployedDoc.create({
+    data: {
+      accountId: seAccount.id,
+      orderId: seOrder.id,
+      kind: "RECEIPT",
+      number: 1,
+      currency: "EUR",
+      lines: [{ name: "Замена автоматов", qty: 2, unit: "pcs", price: 45, sum: 90 }],
+      total: 90,
+      taxPercent: 20,
+      taxTotal: 15,
+      payMethod: "CRYPTO",
+      payCoin: "BTC",
+      payAmount: 0.001,
+      payRate: 91000,
+      payTxHash: "0x9f2c1a77d4b6e3f0a1c8d5b2e7f4a9c6d3b0e7f4a1c8d5b2e7f4a9c6d3b0e7f4",
+    },
+  });
+  await prisma.selfEmployedExpense.create({
+    data: {
+      accountId: seAccount.id,
+      orderId: seOrder.id,
+      day: day,
+      category: "fuel",
+      amount: 42.5,
+      currency: "EUR",
+      note: "бензин-до-объекта-и-обратно-через-весь-город",
+    },
+  });
 });
 
 test.afterAll(async () => {
@@ -905,6 +986,7 @@ test.afterAll(async () => {
   if (classProductId) await prisma.productReview.deleteMany({ where: { productId: classProductId } }).catch(() => {});
   if (classProductId) await prisma.product.delete({ where: { id: classProductId } }).catch(() => {});
   if (productId) await prisma.product.delete({ where: { id: productId } }).catch(() => {});
+  if (selfEmployedOrderId) await prisma.serviceOrder.delete({ where: { id: selfEmployedOrderId } }).catch(() => {});
   if (proUserId) await prisma.user.delete({ where: { id: proUserId } }).catch(() => {});
   // Каскад уберёт предприятие, членство и сеанс вместе с записью.
   if (dealerCompanyId) await prisma.company.delete({ where: { id: dealerCompanyId } }).catch(() => {});
@@ -1061,6 +1143,12 @@ test("экраны кабинета предприятия не ездят по 
     // Рабочий лист преподавателя (слайс FL): имя с согласия, `@логин`, счёт посещений,
     // заметка с неразрывным словом и две кнопки действий в одной строке.
     `${base}/classes/${classSlotId}`,
+    // Личная бухгалтерия самозанятого (слайс HM): настройка из восьми полей, карточки
+    // работ с бумагами, расходы с категориями и отчёт по валютам — самые длинные
+    // русские подписи личного кабинета.
+    "/ru/cabinet/self-employed",
+    "/ru/cabinet/self-employed/expenses",
+    "/ru/cabinet/self-employed/reports?range=month",
     // Свои записи покупателя (слайс DI) плюс переключатель согласия на имя (FL).
     "/ru/cabinet/classes",
     // Мои курсы покупателя (слайс EC): плитки курсов и список своих устройств.

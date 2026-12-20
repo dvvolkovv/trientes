@@ -6,6 +6,8 @@ import { prisma } from "@/lib/prisma";
 import { PUBLIC_COMPANY } from "@/lib/company-visibility";
 import { CabinetSectionShell } from "@/components/cabinet/section-shell";
 import { readOrder, type OrderQuoteView } from "@/lib/orders/read";
+import { readOrderDocs } from "@/lib/self-employed/read";
+import { intlLocale } from "@/lib/locales";
 import { isImageMedia, orderMediaUrl, type OrderMedia } from "@/lib/orders/media";
 import { ORDER_PASS_SCORE } from "@/lib/orders/rules";
 import {
@@ -71,6 +73,10 @@ export default async function OrderPage({
   const order = await readOrder(id, user.id);
   // Третьей стороны у заказа нет: незваный получает 404, а не пустой экран.
   if (!order) notFound();
+
+  // Бумаги личной бухгалтерии мастера по этому заказу (слайс HM) — читаются после
+  // проверки стороны: сторона у заказа ровно одна из двух, и третий сюда не доходит.
+  const docs = await readOrderDocs(order.id);
 
   // От чьего имени человек вправе взять заказ — его отметки предприятий (DD).
   const marks =
@@ -328,6 +334,48 @@ export default async function OrderPage({
           ) : (
             <OrderRateForm orderId={order.id} mediaCount={order.reviewMedia.length} />
           )}
+        </section>
+      )}
+
+      {/* Счёт и чек личной бухгалтерии мастера (слайс HM): бумаги видят **обе** стороны —
+          счёт, который заказчик не видит, счётом не является. Выставляются они не здесь, а
+          в разделе «Моя бухгалтерия»: номер сквозной по мастеру, и место ему там, где он
+          ведёт учёт (правило BW о двух дверях). */}
+      {docs.length > 0 && (
+        <section className={`${CARD_PANEL} mt-4`}>
+          <div className={CARD_HEADING}>{t("selfEmployed.orderDocs.heading")}</div>
+          <div className="space-y-2">
+            {docs.map((doc) => (
+              <div key={doc.id} className="text-[13px] leading-snug">
+                <span className="font-semibold">{t(`selfEmployed.doc.${doc.kind}`)}</span>{" "}
+                <span className="num">
+                  № {doc.number} · {format.dateTime(doc.issuedAt, { dateStyle: "medium" })} ·{" "}
+                  {new Intl.NumberFormat(intlLocale(locale), { style: "currency", currency: doc.currency }).format(doc.total)}
+                </span>
+                {doc.taxTotal !== null && doc.taxPercent !== null ? (
+                  <span className="text-muted">
+                    {" "}
+                    ·{" "}
+                    {t("selfEmployed.orderDocs.tax", {
+                      percent: doc.taxPercent,
+                      // Запись суммы — языком страницы: «20 EUR» рядом с «120,00 €» читается
+                      // как два разных числа (класс EQ о локальном разделителе).
+                      amount: new Intl.NumberFormat(intlLocale(locale), {
+                        style: "currency",
+                        currency: doc.currency,
+                      }).format(doc.taxTotal),
+                    })}
+                  </span>
+                ) : null}
+                {doc.payMethod ? (
+                  <span className="text-muted"> · {t(`selfEmployed.payMethod.${doc.payMethod}`)}</span>
+                ) : null}
+                {doc.cancelledAt ? (
+                  <span className="text-down"> · {t("selfEmployed.doc.cancelled", { reason: doc.cancelReason ?? "" })}</span>
+                ) : null}
+              </div>
+            ))}
+          </div>
         </section>
       )}
 

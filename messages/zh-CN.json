@@ -1815,7 +1815,7 @@
         "boardTrack": "站台{track}",
         "waitHere": "在此等待上车",
         "ride": "{vehicle} {line} — 于{stop}下车",
-        "rideFromTo": "{from} → {to}",
+        "rideFromTo": "从{from} → {to}",
         "towards": "开往{headsign}",
         "stopsCount": "站数: {count}",
         "alightNext": "下一站是你的 — {stop}. 准备下车",
@@ -2957,7 +2957,8 @@
         "priceRequests": "可协商和按需定价",
         "offers": "商家向你提供的内容",
         "notifications": "所有内容汇总在一个信息流中",
-        "referrals": "你创建的链接及其带来的结果"
+        "referrals": "你创建的链接及其带来的结果",
+        "selfEmployed": "发票、收据、支出以及给顾问的报告"
       },
       "ctx": {
         "client": "我是客户",
@@ -13392,5 +13393,166 @@
       "no_contract": "此人与公司没有签订合同——工时表是从合同开始计算的。"
     },
     "salaryNote": "月薪与记录数量无关：按合同约定按月支付"
+  },
+  "selfEmployed": {
+    "title": "我的会计",
+    "intro": "无需公司即可自行记账：为你的服务订单开具发票和收据，为支出附上收据照片，并生成你可以交给税务顾问的报告。",
+    "setup": {
+      "title": "设置",
+      "kycHint": "通过 Taler ID 进行身份验证（KYC）会在我们获得其验证数据访问权限后出现——目前你的国家和税号仅基于你本人的申报。",
+      "offHint": "会计功能已关闭。填写会计货币并保存即可开启；你已有的编号单据会保留原位。"
+    },
+    "form": {
+      "currency": "会计货币",
+      "currencyHint": "总额按各币种分别显示，永不合并：其他币种的单据会单独计算。",
+      "country": "登记国家",
+      "taxNumber": "税号",
+      "regime": "税务状态",
+      "taxPercent": "税率，%",
+      "requisites": "单据抬头信息",
+      "requisitesHint": "地址、电话、银行信息——发票上需要展示的内容。",
+      "payoutCoin": "币种",
+      "payoutAddress": "收款钱包",
+      "payoutHint": "钱包地址由你自行申报：平台不会监控向该地址的付款。只检查格式，不检查所有权。",
+      "save": "保存更改",
+      "allSaved": "全部已保存",
+      "saved": "已保存",
+      "off": "关闭会计功能",
+      "offConfirm": "再点一次以关闭"
+    },
+    "regime": {
+      "UNSPECIFIED": "未说明",
+      "NOT_VAT": "未注册增值税",
+      "VAT": "已注册增值税"
+    },
+    "nav": {
+      "expenses": "支出",
+      "reports": "收支",
+      "back": "我的会计"
+    },
+    "works": {
+      "title": "工作与单据",
+      "hint": "这里只显示你个人名义接的订单。你代表某家公司接的订单会记入该公司的账目，其单据也由该公司的收银台开具。",
+      "empty": "你还没有以个人名义接的工作。",
+      "issue": {
+        "INVOICE": "开具发票",
+        "RECEIPT": "开具收据"
+      },
+      "blocked": {
+        "INVOICE": "发票",
+        "RECEIPT": "收据"
+      },
+      "coin": "币种",
+      "coinAmount": "币种金额",
+      "coinRate": "每枚币的价格",
+      "txHash": "交易哈希",
+      "payHint": "支付信息是你本人的陈述：平台未见证此笔支付",
+      "note": "文件备注",
+      "confirm": "开具",
+      "cancelForm": "关闭表单"
+    },
+    "blocker": {
+      "company_order": "此订单属于企业",
+      "no_quote": "报价尚未签署",
+      "no_act": "完工确认书尚未签署",
+      "already_issued": "已开具"
+    },
+    "payMethod": {
+      "CASH": "现金",
+      "CARD": "银行卡",
+      "TRANSFER": "银行转账",
+      "CRYPTO": "加密货币"
+    },
+    "doc": {
+      "INVOICE": "发票",
+      "RECEIPT": "收据",
+      "cancelled": "已取消：{reason}",
+      "cancel": "取消",
+      "cancelReason": "取消原因",
+      "cancelConfirm": "以此原因取消"
+    },
+    "orderDocs": {
+      "heading": "发票与收据",
+      "tax": "含税 {percent}% — {amount}"
+    },
+    "category": {
+      "materials": "材料",
+      "fuel": "燃料",
+      "tools": "工具",
+      "fees": "费用",
+      "rent": "租金",
+      "other": "其他"
+    },
+    "expenses": {
+      "title": "支出",
+      "add": "新增支出",
+      "amount": "金额",
+      "note": "用途说明",
+      "noOrder": "未关联到订单",
+      "photo": "收据照片",
+      "photoHint": "照片为私密内容：只有你可以查看。PNG、JPEG 或 WebP，最大 8 MB",
+      "save": "保存支出",
+      "saved": "支出已保存",
+      "needAmount": "请输入金额",
+      "empty": "尚未记录任何支出",
+      "remove": "删除",
+      "removeConfirm": "再点一次以删除",
+      "openPhoto": "打开照片",
+      "export": "下载支出（CSV）"
+    },
+    "reports": {
+      "title": "收入和支出",
+      "income": "收入",
+      "incomeHint": "收入只计算收据：发票是付款请求，而不是已收到的钱。",
+      "tax": "其中税款",
+      "invoicedOpen": "已开具发票但尚未付款",
+      "cancelled": "已作废收据",
+      "expenses": "支出",
+      "otherCurrency": "你的记账货币是{currency}。其他货币的单据：{docs}。其他货币的支出：{expenses}。它们单独显示，永不相加。",
+      "truncated": "只有部分期间能显示在此屏幕上——请缩短期间。",
+      "exportDocs": "下载发票和收据（CSV）",
+      "exportExpenses": "下载支出（CSV）",
+      "consultantHint": "文件使用英文列名并带有 BOM，顾问可以在任意表格程序中打开。",
+      "utc": "按 UTC 计算日期：你没有销售点，因此无需考虑时区。"
+    },
+    "range": {
+      "today": "今天",
+      "week": "7 天",
+      "month": "30 天"
+    },
+    "error": {
+      "currency_invalid": "从列表中选择记账货币。",
+      "country_invalid": "国家是两个字母的代码，例如 AT。",
+      "tax_number_invalid": "检查税号：不能包含链接，且至少两个字符。",
+      "regime_invalid": "选择一个纳税身份。",
+      "tax_percent_invalid": "将税率填写为小于 100 的数字，例如 20。",
+      "payout_pair": "钱包需要同时填写币种和地址——或者都不填。",
+      "payout_address_invalid": "此地址未通过该币种的格式校验。",
+      "kind_invalid": "未知的单据类型。",
+      "pay_method_required": "说明资金如何到账：缺少这点的收据毫无说明。",
+      "pay_method_invalid": "未知的支付方式。",
+      "pay_coin_required": "填写币种名称。",
+      "pay_amount_invalid": "填写以币计的金额。",
+      "pay_rate_invalid": "检查汇率。",
+      "pay_hash_invalid": "检查交易哈希。",
+      "pay_on_invoice": "发票在付款前开具——付款事实应写在收据上。",
+      "day_invalid": "选择一个不是将来的日期。",
+      "category_invalid": "选择一个类别。",
+      "amount_invalid": "填写金额。",
+      "order_unknown": "该订单不属于你。",
+      "company_order": "该订单属于一家公司：其单据由公司收银台开具。",
+      "no_quote": "报价尚未签署，因此没有可开具的发票。",
+      "no_act": "完工证明还未签署",
+      "already_issued": "此文件已为该订单开具",
+      "reason_required": "请简单说明取消原因",
+      "daily_limit": "今日报销次数已用完——请明天再试",
+      "too_large": "照片太大：最大 8 MB",
+      "bad_type": "仅支持 PNG、JPEG 或 WebP",
+      "bad_form": "我们无法读取该表单",
+      "save_failed": "我们无法保存该内容",
+      "not_active": "请先开启你的记账功能",
+      "not_found": "我们没能找到对应内容",
+      "unauth": "请先登录以继续"
+    }
   }
 }

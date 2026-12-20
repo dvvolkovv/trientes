@@ -53,7 +53,7 @@ export default async function CabinetPage({
   const isStaff = isStaffRole(user.role as ViewerRole);
   const userId = user.id;
 
-  const [feedUnread, feedTotal, cases, companies, coins, exchanges, messages, unread, subscriptions, priceAlerts, geoAlerts, receipts, proChats, orders, classes, passes, courses, minis, companyInvites, productInvites, priceRequests, offers, offerUnread, referrals, support] =
+  const [feedUnread, feedTotal, cases, companies, coins, exchanges, messages, unread, subscriptions, priceAlerts, geoAlerts, receipts, proChats, orders, classes, passes, courses, minis, companyInvites, productInvites, priceRequests, offers, offerUnread, referrals, support, selfEmployedDocs] =
     await Promise.all([
       // Общий поток (слайс GH): число на плитке — непрочитанное, значок — оно же.
       prisma.userNotification.count({ where: { userId, readAt: null } }),
@@ -128,6 +128,9 @@ export default async function CabinetPage({
       // Обращения в поддержку (слайс GY): считаем открытые. Закрытое в значок не идёт —
       // ответ прочитан, и звать человека обратно незачем (правило BQ о значке).
       prisma.supportTicket.count({ where: { userId, closedAt: null } }),
+      // Бумаги личной бухгалтерии (слайс HM): выставленные счета и чеки. Отменённый
+      // документ в значок не идёт — он уже не обещание и не доход (правило CK).
+      prisma.selfEmployedDoc.count({ where: { account: { userId }, cancelledAt: null } }),
     ]);
 
   // Контекст специалиста появляется вместе со строкой профиля, а не с его
@@ -169,6 +172,7 @@ export default async function CabinetPage({
     offers,
     referrals,
     support,
+    selfEmployedDocs,
   };
 
   return (
