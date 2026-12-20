@@ -4833,6 +4833,16 @@
       "remindManual": {
         "subject": "提醒：{name}",
         "body": "{company} 提醒你，{name} 将在 {when} 举行。"
+      },
+      "thanks": {
+        "subject": "感谢你的参与：{name}",
+        "body": "{company} 感谢你在 {when} 参与课程「{name}」。\n\n如果方便，请为课程和老师打个分——这能帮助其他人做出选择"
+      },
+      "praise": {
+        "subject": "老师表扬：{name}",
+        "mark": "老师表扬：",
+        "markPlain": "老师表扬了你在本课堂中的表现",
+        "body": "{company} · “{name}”\n\n你在本课中的作业得到了老师的表扬。"
       }
     },
     "passes": {
@@ -8360,6 +8370,8 @@
       "CLASS_SLOTS_CREATED": "已将课程添加到日程",
       "CLASS_SLOT_CANCELLED": "课程已取消",
       "CLASS_ATTENDANCE_MARKED": "已标记出勤",
+      "CLASS_PRAISE_SET": "学生获得课程表扬",
+      "CLASS_PRAISE_CLEARED": "课程表扬已移除",
       "CLASS_STUDENT_NOTE_SET": "已保存关于学生的私人备注",
       "CLASS_STUDENT_NOTE_CLEARED": "已移除关于学生的私人备注",
       "PRODUCT_VOICED": "已为护照章节配音",
@@ -11195,6 +11207,9 @@
         "not_found": "我们找不到这个工作室",
         "no_contacts": "你的个人资料中还没有电话或邮箱"
       }
+    },
+    "praise": {
+      "got": "你在本课中的作业得到了老师的表扬。"
     }
   },
   "cabinetClasses": {
@@ -11349,6 +11364,16 @@
         "note_too_long": "备注过长."
       }
     },
+    "praise": {
+      "heading": "表扬",
+      "on": "你在这节课上表扬了这位学生",
+      "chip": "有表扬",
+      "set": "表扬这位学生",
+      "clear": "撤销表扬",
+      "placeholder": "给 TA 的一句简短话——今天有什么做得很好",
+      "needsAttendance": "先标记他们已到课后才能表扬：表扬的是他们在课上的表现",
+      "privacy": "只有学生和你的工作室可以看到这些内容 没有星级，也没有对个人的公开评分"
+    },
     "writeStudent": {
       "open": "给学生发消息",
       "placeholder": "关于此课程的消息",
@@ -11451,6 +11476,8 @@
         "already_shared": "他们已经向你开放过联系方式了",
         "no_contacts": "他们的个人资料里没有电话或邮箱",
         "status_invalid": "我们不明白这个标记的含义",
+        "not_attended": "请先标记出勤——表扬针对的是该学员参加的那节课",
+        "note_too_long": "这句话太长了",
         "body_required": "请先写好消息内容",
         "body_too_long": "这条消息太长了",
         "daily_limit": "你今天已经发了很多消息——请明天再试",

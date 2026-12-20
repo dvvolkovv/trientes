@@ -4833,6 +4833,16 @@
       "remindManual": {
         "subject": "Hatırlatma: {name}",
         "body": "{company}, {when} tarihindeki {name} hakkında sizi hatırlatıyor."
+      },
+      "thanks": {
+        "subject": "Geldiğiniz için teşekkürler: {name}",
+        "body": "{company}, {when} tarihindeki “{name}” dersi için size teşekkür eder.\n\nVaktiniz varsa, dersi ve öğretmeni değerlendirin — bu, diğer insanların seçim yapmasına yardımcı olur"
+      },
+      "praise": {
+        "subject": "Öğretmenden övgü: {name}",
+        "mark": "Öğretmenden övgü:",
+        "markPlain": "Bu dersteki çalışmanız öğretmen tarafından övüldü",
+        "body": "{company} · “{name}”\n\nBu dersteki çalışmanız öğretmen tarafından övüldü"
       }
     },
     "passes": {
@@ -8360,6 +8370,8 @@
       "CLASS_SLOTS_CREATED": "Dersler programa eklendi",
       "CLASS_SLOT_CANCELLED": "Ders iptal edildi",
       "CLASS_ATTENDANCE_MARKED": "Yoklama işaretlendi",
+      "CLASS_PRAISE_SET": "Öğrenci derste övüldü",
+      "CLASS_PRAISE_CLEARED": "Dersteki övgü kaldırıldı",
       "CLASS_STUDENT_NOTE_SET": "Bir öğrenci hakkında özel not kaydedildi",
       "CLASS_STUDENT_NOTE_CLEARED": "Bir öğrenci hakkında özel not kaldırıldı",
       "PRODUCT_VOICED": "Pasaport bölümü seslendirildi",
@@ -11195,6 +11207,9 @@
         "not_found": "Bu stüdyoyu bulamadık",
         "no_contacts": "Profilinizde henüz telefon veya e‑posta yok"
       }
+    },
+    "praise": {
+      "got": "Bu dersteki çalışmalarınız öğretmen tarafından övüldü"
     }
   },
   "cabinetClasses": {
@@ -11349,6 +11364,16 @@
         "note_too_long": "Not çok uzun."
       }
     },
+    "praise": {
+      "heading": "Övgü",
+      "on": "Bu öğrenciyi ders için övdün",
+      "chip": "Övgü var",
+      "set": "Bu öğrenciyi öv",
+      "clear": "Övgüyü kaldır",
+      "placeholder": "Onlar için kısa bir satır — bugün ne iyi geçti",
+      "needsAttendance": "Övgü, geldiğini işaretledikten sonra açılır: derste yaptıkları çalışmayla ilgilidir.",
+      "privacy": "Bunu sadece öğrenci ve stüdyonuz görür. Yıldızlar ve insanların herkese açık bir puanlaması yok."
+    },
     "writeStudent": {
       "open": "Öğrenciye yaz",
       "placeholder": "Bu dersle ilgili bir mesaj",
@@ -11451,6 +11476,8 @@
         "already_shared": "Kişilerini size zaten açtılar",
         "no_contacts": "Profillerinde telefon veya e-posta yok",
         "status_invalid": "Bu işareti anlamadık",
+        "not_attended": "Önce yoklamayı işaretleyin — övgü, kişinin katıldığı dersle ilgilidir",
+        "note_too_long": "Bu satır çok uzun",
         "body_required": "Önce mesajı yazın",
         "body_too_long": "Mesaj çok uzun",
         "daily_limit": "Bugün çok yazdınız — yarın tekrar deneyin",

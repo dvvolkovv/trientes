@@ -4833,6 +4833,16 @@
       "remindManual": {
         "subject": "Pripomenutie: {name}",
         "body": "{company} vám pripomína {name} dňa {when}"
+      },
+      "thanks": {
+        "subject": "Ďakujeme, že ste prišli: {name}",
+        "body": "{company} vám ďakuje za hodinu „{name}“ dňa {when}.\n\nAk máte chvíľku, ohodnoťte hodinu a učiteľa – pomôže to ostatným pri výbere."
+      },
+      "praise": {
+        "subject": "Pochvala od učiteľa: {name}",
+        "mark": "Pochvala od učiteľa:",
+        "markPlain": "Vašu prácu v tomto kurze učiteľ pochválil",
+        "body": "{company} · „{name}“\n\nVašu prácu v tomto kurze učiteľ pochválil."
       }
     },
     "passes": {
@@ -8360,6 +8370,8 @@
       "CLASS_SLOTS_CREATED": "Hodiny pridané do rozvrhu",
       "CLASS_SLOT_CANCELLED": "Hodina zrušená",
       "CLASS_ATTENDANCE_MARKED": "Účasť označená",
+      "CLASS_PRAISE_SET": "Študent bol pochválený za hodinu",
+      "CLASS_PRAISE_CLEARED": "Pochvala za hodinu bola odstránená",
       "CLASS_STUDENT_NOTE_SET": "Súkromná poznámka o študentovi uložená",
       "CLASS_STUDENT_NOTE_CLEARED": "Súkromná poznámka o študentovi odstránená",
       "PRODUCT_VOICED": "Kapitola pasu nahovorená",
@@ -11195,6 +11207,9 @@
         "not_found": "Toto štúdio sa nám nepodarilo nájsť.",
         "no_contacts": "Vo vašom profile zatiaľ nie je telefón ani e‑mail."
       }
+    },
+    "praise": {
+      "got": "Vašu prácu v tejto hodine učiteľ pochválil"
     }
   },
   "cabinetClasses": {
@@ -11349,6 +11364,16 @@
         "note_too_long": "Poznámka je príliš dlhá."
       }
     },
+    "praise": {
+      "heading": "Pochvala",
+      "on": "Tento/túto študenta/študentku ste za túto hodinu pochválili",
+      "chip": "Má pochvalu",
+      "set": "Pochváliť tohto študenta",
+      "clear": "Odobrať pochvalu",
+      "placeholder": "Krátka veta pre nich – čo sa dnes podarilo",
+      "needsAttendance": "Pochvala sa sprístupní, keď označíte, že prišli: je o práci, ktorú na hodine odviedli",
+      "privacy": "Toto vidí iba študent a vaše štúdio. Nie sú tu žiadne hviezdičky ani verejné hodnotenie ľudí"
+    },
     "writeStudent": {
       "open": "Napísať študentovi",
       "placeholder": "Správa o tejto hodine",
@@ -11451,6 +11476,8 @@
         "already_shared": "Svoje kontakty vám už sprístupnili.",
         "no_contacts": "V ich profile nie je telefón ani email.",
         "status_invalid": "Tomuto označeniu nerozumieme",
+        "not_attended": "Najprv označte účasť — pochvala sa viaže na hodinu, na ktorej osoba bola.",
+        "note_too_long": "Tá veta je príliš dlhá",
         "body_required": "Najprv napíšte správu",
         "body_too_long": "Správa je príliš dlhá",
         "daily_limit": "Dnes ste napísali veľa — skúste to znova zajtra",

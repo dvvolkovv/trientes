@@ -46,6 +46,7 @@ let warehouseId = "";
 let productId = "";
 let variantId = "";
 let classProductId = "";
+let pastClassSlotId = "";
 let classSlotId: string | null = null;
 let dealerCompanyId = "";
 let sessionToken = "";
@@ -647,6 +648,42 @@ test.beforeAll(async () => {
       payCurrency: "EUR",
     },
   });
+  // Похвала за прошедшее занятие (слайс HQ): её блок есть и в рабочем листе, и в кабинете
+  // ученика, а пустой блок мерить бессмысленно (находка CC). Занятие **прошедшее** —
+  // хвалить можно только за посещённое, и состояние должно быть достижимым действием.
+  const pastSlot = await prisma.classSlot.create({
+    data: {
+      offerId: classOffer.id,
+      companyId,
+      productId: classProduct.id,
+      startsAt: new Date(Date.now() - 3 * 864e5),
+      endsAt: new Date(Date.now() - 3 * 864e5 + 75 * 60_000),
+      timezone: "Europe/Prague",
+      capacity: 8,
+      online: true,
+      createdById: userId,
+      instructorUserId: userId,
+    },
+  });
+  pastClassSlotId = pastSlot.id;
+  await prisma.classBooking.create({
+    data: {
+      slotId: pastSlot.id,
+      userId,
+      ticketHash: randomBytes(32).toString("hex"),
+      status: "ATTENDED",
+      markedAt: new Date(Date.now() - 3 * 864e5 + 60 * 60_000),
+      markedById: userId,
+      nameSharedAt: new Date(),
+      praisedAt: new Date(),
+      praiseById: userId,
+      praiseNote: "Отличная-работа-в-скрутках-и-непрерывное-слово-подольше-для-переноса",
+      // Благодарность считается уже отправленной: прогон не должен слать вести из e2e.
+      thanksSentAt: new Date(),
+      praiseNotifiedAt: new Date(),
+    },
+  });
+
   // Открытые контакты (слайс GZ): с ними в карточке ученика стоят номер, адрес почты и
   // две кнопки связи — самое плотное место нового листа (находка CC).
   await prisma.studentContactShare.create({
@@ -1218,6 +1255,7 @@ test("экраны кабинета предприятия не ездят по 
     // Рабочий лист преподавателя (слайс FL): имя с согласия, `@логин`, счёт посещений,
     // заметка с неразрывным словом и две кнопки действий в одной строке.
     `${base}/classes/${classSlotId}`,
+    `${base}/classes/${pastClassSlotId}`,
     // Личная бухгалтерия самозанятого (слайс HM): настройка из восьми полей, карточки
     // работ с бумагами, расходы с категориями и отчёт по валютам — самые длинные
     // русские подписи личного кабинета.

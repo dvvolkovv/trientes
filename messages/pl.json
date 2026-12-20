@@ -4833,6 +4833,16 @@
       "remindManual": {
         "subject": "Przypomnienie: {name}",
         "body": "{company} przypomina Ci o {name} w dniu {when}"
+      },
+      "thanks": {
+        "subject": "Dziękujemy za przyjście: {name}",
+        "body": "{company} dziękuje Ci za zajęcia „{name}” w dniu {when}.\n\nJeśli masz chwilę, oceń zajęcia i nauczyciela — pomaga to innym w wyborze."
+      },
+      "praise": {
+        "subject": "Pochwała od nauczyciela: {name}",
+        "mark": "Pochwała od nauczyciela:",
+        "markPlain": "Twoja praca na tych zajęciach została pochwalona przez nauczyciela",
+        "body": "{company} · „{name}”\n\nTwoja praca na tych zajęciach została pochwalona przez nauczyciela."
       }
     },
     "passes": {
@@ -8360,6 +8370,8 @@
       "CLASS_SLOTS_CREATED": "Dodano zajęcia do grafiku",
       "CLASS_SLOT_CANCELLED": "Odwołano zajęcia",
       "CLASS_ATTENDANCE_MARKED": "Oznaczono obecność",
+      "CLASS_PRAISE_SET": "Uczeń pochwalony za zajęcia",
+      "CLASS_PRAISE_CLEARED": "Pochwała za zajęcia usunięta",
       "CLASS_STUDENT_NOTE_SET": "Zapisano prywatną notatkę o uczestniku",
       "CLASS_STUDENT_NOTE_CLEARED": "Usunięto prywatną notatkę o uczestniku",
       "PRODUCT_VOICED": "Nagrano rozdział paszportu",
@@ -11195,6 +11207,9 @@
         "not_found": "Nie możemy znaleźć tego studia.",
         "no_contacts": "W Twoim profilu nie ma jeszcze telefonu ani e-maila."
       }
+    },
+    "praise": {
+      "got": "Twoja praca na tych zajęciach została pochwalona przez nauczyciela"
     }
   },
   "cabinetClasses": {
@@ -11349,6 +11364,16 @@
         "note_too_long": "Notatka jest za długa"
       }
     },
+    "praise": {
+      "heading": "Pochwała",
+      "on": "Pochwaliłeś tego ucznia za zajęcia",
+      "chip": "Ma wyróżnienie",
+      "set": "Pochwal tego ucznia",
+      "clear": "Usuń pochwałę",
+      "placeholder": "Krótka linijka dla nich — co dziś poszło dobrze",
+      "needsAttendance": "Pochwała otwiera się, gdy zaznaczysz, że przyszli: dotyczy pracy wykonanej na zajęciach.",
+      "privacy": "Widzi to tylko uczeń i Twoje studio. Nie ma tu gwiazdek ani publicznej oceny osób."
+    },
     "writeStudent": {
       "open": "Napisz do ucznia",
       "placeholder": "Wiadomość o tych zajęciach",
@@ -11451,6 +11476,8 @@
         "already_shared": "Udostępnili Ci już swoje kontakty.",
         "no_contacts": "W ich profilu nie ma telefonu ani e-maila.",
         "status_invalid": "Nie zrozumieliśmy tego oznaczenia.",
+        "not_attended": "Najpierw zaznacz obecność — wyróżnienie dotyczy zajęć, na których osoba była",
+        "note_too_long": "Ta linijka jest za długa.",
         "body_required": "Najpierw napisz wiadomość.",
         "body_too_long": "Wiadomość jest za długa.",
         "daily_limit": "Dużo dziś pisałeś — spróbuj jutro.",

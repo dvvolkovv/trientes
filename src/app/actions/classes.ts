@@ -29,6 +29,7 @@ import { handoffSeat } from "@/lib/classes/handoff";
 import { rescheduleAllowed, rescheduleTargetAllowed, type RescheduleReason } from "@/lib/products/warranty";
 import { generateTicketToken, hashTicketToken, ticketUrl } from "@/lib/classes/ticket";
 import { nameShareable, validateStudentNote, type StudentNoteReason } from "@/lib/classes/roster";
+import { parsePraiseNote, praiseAllowed, type PraiseReason } from "@/lib/classes/praise";
 import { validateLive } from "@/lib/classes/live";
 import { cashAcceptAllowed, isClassPayMethod, payMethodsFor, type ClassPayMethodValue } from "@/lib/classes/payment";
 import { AUTO_REVERT_REASONS, markAllowed, type MarkReason } from "@/lib/passes/rules";
@@ -1479,6 +1480,93 @@ export async function clearStudentNote(input: {
     companyId: slot.companyId,
     actorUserId: g.userId,
     action: "CLASS_STUDENT_NOTE_CLEARED",
+    subject: `@${booking.user.username ?? "—"}`,
+  });
+  revalidatePath(`/cabinet/companies/${slot.companyId}/classes/${slot.id}`);
+  return { ok: true };
+}
+
+/**
+ * Похвала ученику за занятие (слайс HQ, ТЗ: «звёздочка или отметка-поощрение — видна
+ * самому человеку в его кабинете»).
+ *
+ * Ставит тот, кто ведёт занятие, — `slotManagedBy`, тот же гейт, что у отметки прихода и
+ * заметки (FL). Хвалить можно только за **посещённое** занятие: похвала относится к работе
+ * на нём, и отметить того, кого не видели, значило бы сказать неправду (правило BD).
+ *
+ * Весть не шлём отсюда: поставленная до благодарности похвала уходит внутри неё, поздняя —
+ * своей вестью из прогона (`runClassThanks`). Два письма об одном занятии это спам
+ * (правила BG, BP, BQ).
+ */
+export async function setClassPraise(input: {
+  bookingId: string;
+  note?: string | null;
+}): Promise<{ ok: true } | Fail<PraiseReason>> {
+  const booking = await prisma.classBooking.findUnique({
+    where: { id: input.bookingId },
+    select: {
+      id: true,
+      status: true,
+      slot: { select: { id: true, companyId: true, pointId: true, instructorUserId: true } },
+      user: { select: { username: true } },
+    },
+  });
+  if (!booking) return { ok: false, reason: "not_found" };
+  const slot = booking.slot;
+  const g = await scheduleGate(slot.companyId);
+  if (!g.userId) return { ok: false, reason: "unauth" };
+  if (!g.company) return { ok: false, reason: "forbidden" };
+  if (!slotManagedBy(slot, { userId: g.userId, canEdit: g.canEdit })) return { ok: false, reason: "forbidden" };
+  if (!pointScopeAllows(g.scope, slot.pointId)) return { ok: false, reason: "forbidden" };
+  if (!praiseAllowed(booking)) return { ok: false, reason: "not_attended" };
+
+  const parsed = parsePraiseNote(typeof input.note === "string" ? input.note : null);
+  if (!parsed.ok) return { ok: false, reason: parsed.reason };
+
+  await prisma.classBooking.update({
+    where: { id: booking.id },
+    data: { praisedAt: new Date(), praiseById: g.userId, praiseNote: parsed.note },
+  });
+  await logCompanyAction({
+    companyId: slot.companyId,
+    actorUserId: g.userId,
+    action: "CLASS_PRAISE_SET",
+    subject: `@${booking.user.username ?? "—"}`,
+  });
+  revalidatePath(`/cabinet/companies/${slot.companyId}/classes/${slot.id}`);
+  return { ok: true };
+}
+
+/**
+ * Снять похвалу. Отдельная дверь, а не «пустая отметка»: два пути к одному состоянию
+ * означали бы, что отметка исчезла молча (правило BW). Штамп вести **не снимаем** —
+ * сказанное человеку сказано, и переписывать это задним числом нельзя.
+ */
+export async function clearClassPraise(input: { bookingId: string }): Promise<{ ok: true } | Fail<never>> {
+  const booking = await prisma.classBooking.findUnique({
+    where: { id: input.bookingId },
+    select: {
+      id: true,
+      slot: { select: { id: true, companyId: true, pointId: true, instructorUserId: true } },
+      user: { select: { username: true } },
+    },
+  });
+  if (!booking) return { ok: false, reason: "not_found" };
+  const slot = booking.slot;
+  const g = await scheduleGate(slot.companyId);
+  if (!g.userId) return { ok: false, reason: "unauth" };
+  if (!g.company) return { ok: false, reason: "forbidden" };
+  if (!slotManagedBy(slot, { userId: g.userId, canEdit: g.canEdit })) return { ok: false, reason: "forbidden" };
+  if (!pointScopeAllows(g.scope, slot.pointId)) return { ok: false, reason: "forbidden" };
+
+  await prisma.classBooking.update({
+    where: { id: booking.id },
+    data: { praisedAt: null, praiseById: null, praiseNote: null },
+  });
+  await logCompanyAction({
+    companyId: slot.companyId,
+    actorUserId: g.userId,
+    action: "CLASS_PRAISE_CLEARED",
     subject: `@${booking.user.username ?? "—"}`,
   });
   revalidatePath(`/cabinet/companies/${slot.companyId}/classes/${slot.id}`);

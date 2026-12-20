@@ -4833,6 +4833,16 @@
       "remindManual": {
         "subject": "알림: {name}",
         "body": "{company}에서 {when}에 예정된 {name}을(를) 상기시켜 드립니다"
+      },
+      "thanks": {
+        "subject": "와 주셔서 감사합니다: {name}",
+        "body": "{company}가 {when}에 진행된 “{name}” 수업에 참여해 주셔서 감사드려요.\n\n시간이 되신다면 수업과 선생님을 평가해 주세요 — 다른 사람들이 선택하는 데 도움이 돼요"
+      },
+      "praise": {
+        "subject": "선생님의 칭찬: {name}",
+        "mark": "선생님의 칭찬:",
+        "markPlain": "이 수업에서의 귀하의 작업이 선생님께 칭찬을 받았습니다.",
+        "body": "{company} · “{name}”\n\n이번 수업에서 한 작업이 선생님의 칭찬을 받았습니다"
       }
     },
     "passes": {
@@ -8360,6 +8370,8 @@
       "CLASS_SLOTS_CREATED": "일정에 수업이 추가됨",
       "CLASS_SLOT_CANCELLED": "수업 취소됨",
       "CLASS_ATTENDANCE_MARKED": "출석 처리됨",
+      "CLASS_PRAISE_SET": "수업에서 학생을 칭찬함",
+      "CLASS_PRAISE_CLEARED": "수업 칭찬이 삭제됨",
       "CLASS_STUDENT_NOTE_SET": "학생에 대한 비공개 메모가 저장됨",
       "CLASS_STUDENT_NOTE_CLEARED": "학생에 대한 비공개 메모가 삭제됨",
       "PRODUCT_VOICED": "패스포트 챕터에 음성 녹음됨",
@@ -11195,6 +11207,9 @@
         "not_found": "이 학원을 찾을 수 없습니다.",
         "no_contacts": "아직 프로필에 전화번호나 이메일이 없습니다."
       }
+    },
+    "praise": {
+      "got": "이 수업에서 한 당신의 작업이 선생님의 칭찬을 받았습니다"
     }
   },
   "cabinetClasses": {
@@ -11349,6 +11364,16 @@
         "note_too_long": "메모가 너무 깁니다."
       }
     },
+    "praise": {
+      "heading": "칭찬",
+      "on": "이 학생을 이번 수업에 대해 칭찬했어요.",
+      "chip": "칭찬 있음",
+      "set": "이 학생 칭찬하기",
+      "clear": "칭찬 취소하기",
+      "placeholder": "오늘 무엇이 좋았는지 한 줄로 적어 주세요",
+      "needsAttendance": "수업에 왔다고 먼저 표시해야 칭찬을 남길 수 있어요: 칭찬은 수업에서 한 일에 대한 거예요.",
+      "privacy": "이 내용은 학생과 선생님 소속 스튜디오만 볼 수 있어요. 별점이나 공개 인물 평가는 없어요."
+    },
     "writeStudent": {
       "open": "학생에게 메시지 보내기",
       "placeholder": "이 수업에 관한 메시지",
@@ -11451,6 +11476,8 @@
         "already_shared": "이미 연락처를 공유한 상태입니다.",
         "no_contacts": "프로필에 전화번호나 이메일이 없습니다.",
         "status_invalid": "이 표시를 이해하지 못했습니다.",
+        "not_attended": "먼저 출석을 표시하세요 — 칭찬은 그 사람이 참여한 수업에 대한 것입니다",
+        "note_too_long": "글이 너무 길어요.",
         "body_required": "먼저 메시지를 작성해 주세요.",
         "body_too_long": "메시지가 너무 깁니다.",
         "daily_limit": "오늘 메시지를 많이 보냈습니다 — 내일 다시 시도해 주세요.",

@@ -4833,6 +4833,16 @@
       "remindManual": {
         "subject": "Podsjetnik: {name}",
         "body": "{company} vas podsjeća na {name} dana {when}"
+      },
+      "thanks": {
+        "subject": "Hvala na dolasku: {name}",
+        "body": "{company} vam zahvaljuje na satu „{name}” dana {when}.\n\nAko imate minutu, ocijenite sat i predavača — pomaže drugim ljudima pri odabiru"
+      },
+      "praise": {
+        "subject": "Pohvala od nastavnika: {name}",
+        "mark": "Pohvala od nastavnika:",
+        "markPlain": "Vaš je rad u ovom razredu pohvalio nastavnik",
+        "body": "{company} · “{name}”\n\nVaš rad u ovom razredu pohvalio je nastavnik"
       }
     },
     "passes": {
@@ -8360,6 +8370,8 @@
       "CLASS_SLOTS_CREATED": "Sati dodani u raspored",
       "CLASS_SLOT_CANCELLED": "Sat otkazan",
       "CLASS_ATTENDANCE_MARKED": "Prisustvo označeno",
+      "CLASS_PRAISE_SET": "Učenik je pohvaljen za sat",
+      "CLASS_PRAISE_CLEARED": "Pohvala za sat je uklonjena",
       "CLASS_STUDENT_NOTE_SET": "Privatna bilješka o polazniku spremljena",
       "CLASS_STUDENT_NOTE_CLEARED": "Privatna bilješka o polazniku uklonjena",
       "PRODUCT_VOICED": "Poglavlje putovnice ozvučeno",
@@ -11195,6 +11207,9 @@
         "not_found": "Nismo mogli pronaći ovaj studio",
         "no_contacts": "U vašem profilu još nema telefona ni e-maila"
       }
+    },
+    "praise": {
+      "got": "Vaš rad u ovom razredu pohvalio je nastavnik."
     }
   },
   "cabinetClasses": {
@@ -11349,6 +11364,16 @@
         "note_too_long": "Bilješka je preduga."
       }
     },
+    "praise": {
+      "heading": "Pohvala",
+      "on": "Pohvalili ste ovog učenika za sat.",
+      "chip": "Ima pohvalu",
+      "set": "Pohvaliti ovog učenika",
+      "clear": "Ukloniti pohvalu",
+      "placeholder": "Kratka poruka za njih — što je danas bilo dobro",
+      "needsAttendance": "Pohvala se otvara nakon što označite da su došli: odnosi se na rad koji su obavili na satu.",
+      "privacy": "To vide samo učenik i vaš studio. Nema zvjezdica ni javnog ocjenjivanja ljudi."
+    },
     "writeStudent": {
       "open": "Napisati studentu",
       "placeholder": "Poruka o ovom satu",
@@ -11451,6 +11476,8 @@
         "already_shared": "Već su vam otvorili svoje kontakte",
         "no_contacts": "U njihovom profilu nema telefona ni e-pošte",
         "status_invalid": "Nismo razumjeli tu oznaku",
+        "not_attended": "Prvo označite prisutnost — pohvala se odnosi na razred na kojem je osoba bila",
+        "note_too_long": "Ta je poruka predugačka.",
         "body_required": "Najprije napišite poruku",
         "body_too_long": "Poruka je predugačka",
         "daily_limit": "Puno ste pisali danas — pokušajte ponovno sutra",
@@ -13519,7 +13546,7 @@
     "contractNo": "Ugovor br. {no}",
     "workDays": "Radni dani: {count}",
     "workHours": "Sati: {value}",
-    "hoursValue": "{hours} h {minutes} min",
+    "hoursValue": "{hours} h {minutes} min}",
     "accrual": "Obračun: {value}",
     "accrualNone": {
       "no_rate": "Nema stope u ugovoru — nema što računati",

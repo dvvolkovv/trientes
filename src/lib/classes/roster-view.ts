@@ -9,6 +9,7 @@ import { contactState, visibleContacts, contactRequestAllowed, contactsShareable
 import { rosterIdentity } from "@/lib/classes/roster";
 import { paymentState, type ClassPayMethodValue, type PaymentState } from "@/lib/classes/payment";
 import { MANUAL_REMIND_GAP_MS } from "@/lib/classes/roster-actions";
+import { praiseAllowed, praiseView, type PraiseView } from "@/lib/classes/praise";
 
 export type RosterRow = {
   bookingId: string;
@@ -28,6 +29,10 @@ export type RosterRow = {
   payAmount: string | null;
   byPass: boolean;
   note: string | null;
+  /** Похвала за это занятие (слайс HQ). Null — отметки нет. */
+  praise: PraiseView | null;
+  /** Можно ли хвалить: только за посещённое занятие, иначе кнопки нет вовсе (BI). */
+  canPraise: boolean;
   contacts: {
     state: "shared" | "asked" | "none";
     phone: string | null;
@@ -55,6 +60,8 @@ type BookingInput = {
   payAmount: unknown;
   payCurrency: string | null;
   paidAt: Date | null;
+  praisedAt: Date | null;
+  praiseNote: string | null;
   passVisit: { id: string }[];
   user: {
     id: string;
@@ -106,6 +113,8 @@ export function buildRosterRows(input: {
       payAmount: amount,
       byPass: b.passVisit.length > 0,
       note: input.extras.notes.get(b.user.id)?.body ?? null,
+      praise: praiseView(b),
+      canPraise: praiseAllowed(b),
       contacts: {
         state,
         phone: seen.phone,

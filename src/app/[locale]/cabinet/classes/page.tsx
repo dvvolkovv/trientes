@@ -246,6 +246,14 @@ export default async function MyClassesPage({
                     ) : null}
                   </div>
                 ) : null}
+                {/* Похвала преподавателя (слайс HQ). Её видит сам человек — в этом и
+                    смысл отметки; шкалы в ней нет (решение B). */}
+                {row.praisedAt ? (
+                  <div className="mt-2 rounded-[14px] border border-[rgba(48,182,88,.35)] bg-bg-tint p-3">
+                    <p className="text-[13px] font-semibold text-up">{t("praise.got")}</p>
+                    {row.praiseNote ? <p className="mt-1 text-[13px]">{row.praiseNote}</p> : null}
+                  </div>
+                ) : null}
                 {/* Кто ведёт занятие. Имя названо двумя согласиями (DD) — до слайса FK
                     кабинет его не показывал вовсе, и человек не знал, к кому идёт. */}
                 {row.instructor ? (

@@ -136,6 +136,8 @@ describe("строки рабочего листа (слайс GZ)", () => {
     payAmount: 25,
     payCurrency: "EUR",
     paidAt: null,
+    praisedAt: null,
+    praiseNote: null,
     passVisit: [],
     user,
   };

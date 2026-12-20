@@ -4833,6 +4833,16 @@
       "remindManual": {
         "subject": "リマインダー: {name}",
         "body": "{company} から {when} の {name} についてのリマインダーです"
+      },
+      "thanks": {
+        "subject": "ご参加ありがとうございます: {name}",
+        "body": "{company} より「{name}」クラスへのご参加ありがとうございます。{when}\n\nお時間があれば、クラスと先生の評価をお願いします。他の方のクラス選びの助けになります"
+      },
+      "praise": {
+        "subject": "先生からの称賛: {name}",
+        "mark": "先生からの称賛:",
+        "markPlain": "このクラスでのあなたの取り組みは先生に高く評価されました",
+        "body": "{company} · 「{name}」\n\nあなたのこのクラスでの取り組みが先生に称賛されました"
       }
     },
     "passes": {
@@ -8360,6 +8370,8 @@
       "CLASS_SLOTS_CREATED": "スケジュールにクラスが追加されました",
       "CLASS_SLOT_CANCELLED": "クラスがキャンセルされました",
       "CLASS_ATTENDANCE_MARKED": "出席が記録されました",
+      "CLASS_PRAISE_SET": "授業について生徒を称賛",
+      "CLASS_PRAISE_CLEARED": "授業の称賛を削除",
       "CLASS_STUDENT_NOTE_SET": "学生に関する非公開メモを保存しました",
       "CLASS_STUDENT_NOTE_CLEARED": "学生に関する非公開メモを削除しました",
       "PRODUCT_VOICED": "パスポートの章を音声化",
@@ -11195,6 +11207,9 @@
         "not_found": "このスタジオが見つかりませんでした",
         "no_contacts": "プロフィールにはまだ電話番号やメールアドレスがありません"
       }
+    },
+    "praise": {
+      "got": "この授業でのあなたの取り組みが先生に評価されました。"
     }
   },
   "cabinetClasses": {
@@ -11349,6 +11364,16 @@
         "note_too_long": "メモが長すぎます。"
       }
     },
+    "praise": {
+      "heading": "ほめ言葉",
+      "on": "このレッスンについてこの生徒をほめました",
+      "chip": "称賛あり",
+      "set": "この生徒をほめる",
+      "clear": "ほめ言葉を削除",
+      "placeholder": "今日うまくいったことを一行で",
+      "needsAttendance": "ほめ言葉は出席をつけると開きます。授業中の取り組みについて書くためのものです",
+      "privacy": "これを見るのは生徒本人とあなたのスタジオだけです。星もパブリックな評価もありません"
+    },
     "writeStudent": {
       "open": "学生にメッセージを書く",
       "placeholder": "このクラスに関するメッセージ",
@@ -11451,6 +11476,8 @@
         "already_shared": "すでに連絡先が公開されています。",
         "no_contacts": "プロフィールに電話番号もメールもありません。",
         "status_invalid": "その印の意味を理解できませんでした。",
+        "not_attended": "まず出席を記録してください — 称賛は受講したクラスに対して行います",
+        "note_too_long": "その一行は長すぎます",
         "body_required": "先にメッセージを書いてください。",
         "body_too_long": "メッセージが長すぎます。",
         "daily_limit": "今日はたくさんメッセージを送りました — 明日またお試しください。",

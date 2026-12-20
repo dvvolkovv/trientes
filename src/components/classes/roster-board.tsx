@@ -10,7 +10,15 @@ import type { RosterRow } from "@/lib/classes/roster-view";
 import { PRO_BODY_CHARS } from "@/lib/specialists/messages";
 import { markClassAttendanceBulk, remindClassStudents, requestStudentContacts } from "@/app/actions/class-roster";
 import { writeToClassGroup, writeToClassStudent } from "@/app/actions/specialist-messages";
-import { markClassAttendance, acceptClassCash, setStudentNote, clearStudentNote } from "@/app/actions/classes";
+import {
+  markClassAttendance,
+  acceptClassCash,
+  setStudentNote,
+  clearStudentNote,
+  setClassPraise,
+  clearClassPraise,
+} from "@/app/actions/classes";
+import { PRAISE_NOTE_CHARS } from "@/lib/classes/praise";
 
 /**
  * Рабочий лист группы занятия (слайс GZ) по макету, согласованному 18.12.2026.
@@ -111,6 +119,9 @@ export function RosterBoard({
         text: tc(`pay.staff.${r.pay}`, { amount: r.payAmount ?? "" }),
         tone: paid ? "text-[#9ae2b5] border-[rgba(48,182,88,.35)]" : "text-[#ffc9a3] border-[rgba(254,92,4,.35)]",
       });
+    }
+    if (r.praise) {
+      out.push({ key: "praise", text: tc("praise.chip"), tone: "text-[#9ae2b5] border-[rgba(48,182,88,.35)]" });
     }
     if (r.contacts.state === "shared") {
       out.push({ key: "c", text: t("chip.contactsOpen"), tone: "text-[#9ae2b5] border-[rgba(48,182,88,.35)]" });
@@ -434,6 +445,7 @@ function PersonSheet({
   const router = useRouter();
   const [body, setBody] = useState("");
   const [noteText, setNoteText] = useState(row.note ?? "");
+  const [praiseText, setPraiseText] = useState("");
   const [writing, setWriting] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [pending, start] = useTransition();
@@ -610,6 +622,66 @@ function PersonSheet({
               </p>
             </Block>
           ) : null}
+
+          {/* Похвала (слайс HQ): отметка преподавателя, которую видит **сам ученик**.
+              Шкалы в ней нет — звёзды человеку отвергнуты решением B разбора от
+              10 декабря. Хвалить можно только за посещённое занятие, поэтому у
+              неотмеченного прихода кнопки нет вовсе и сказано почему (правила BI, BG). */}
+          <Block title={tc("praise.heading")}>
+            {row.praise ? (
+              <>
+                <p className="text-[13.5px] font-semibold text-up">{tc("praise.on")}</p>
+                {row.praise.note ? <p className="mt-1 text-[13.5px]">{row.praise.note}</p> : null}
+                <button
+                  type="button"
+                  disabled={pending}
+                  className={`${ADMIN_BUTTON_QUIET} mt-2`}
+                  onClick={() =>
+                    start(async () => {
+                      const res = await clearClassPraise({ bookingId: row.bookingId });
+                      if (res.ok) {
+                        setErr(null);
+                        router.refresh();
+                      } else fail(res.reason);
+                    })
+                  }
+                >
+                  {tc("praise.clear")}
+                </button>
+              </>
+            ) : row.canPraise ? (
+              <>
+                <textarea
+                  value={praiseText}
+                  rows={2}
+                  maxLength={PRAISE_NOTE_CHARS}
+                  onChange={(e) => setPraiseText(e.target.value)}
+                  placeholder={tc("praise.placeholder")}
+                  className="w-full rounded-[13px] border border-hairline bg-bg-tint px-3 py-2 text-base"
+                />
+                <button
+                  type="button"
+                  disabled={pending}
+                  className={`${ADMIN_BUTTON_SECONDARY} mt-2`}
+                  onClick={() =>
+                    start(async () => {
+                      const res = await setClassPraise({ bookingId: row.bookingId, note: praiseText });
+                      if (res.ok) {
+                        setErr(null);
+                        router.refresh();
+                      } else fail(res.reason);
+                    })
+                  }
+                >
+                  <LineIcon name="check" className="me-2 h-4 w-4" />
+                  {tc("praise.set")}
+                </button>
+              </>
+            ) : (
+              <p className="text-[12.5px] text-muted">{tc("praise.needsAttendance")}</p>
+            )}
+            <p className="mt-1.5 text-[12px] text-muted">{tc("praise.privacy")}</p>
+          </Block>
 
           <Block title={tc("note.heading")}>
             <textarea

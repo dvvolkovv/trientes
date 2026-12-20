@@ -4833,6 +4833,16 @@
       "remindManual": {
         "subject": "Promemoria: {name}",
         "body": "{company} ti ricorda {name} il {when}"
+      },
+      "thanks": {
+        "subject": "Grazie per essere venuto: {name}",
+        "body": "{company} ti ringrazia per la lezione \"{name}\" del {when}.\n\nSe hai un minuto, valuta la lezione e l'insegnante: aiuta altre persone a scegliere"
+      },
+      "praise": {
+        "subject": "Complimenti dall'insegnante: {name}",
+        "mark": "Complimenti dall'insegnante:",
+        "markPlain": "Il tuo lavoro in questa lezione è stato elogiato dall'insegnante",
+        "body": "{company} · \"{name}\"\n\nIl tuo lavoro in questa lezione è stato apprezzato dall'insegnante."
       }
     },
     "passes": {
@@ -8360,6 +8370,8 @@
       "CLASS_SLOTS_CREATED": "Lezioni aggiunte all’orario",
       "CLASS_SLOT_CANCELLED": "Lezione annullata",
       "CLASS_ATTENDANCE_MARKED": "Presenza registrata",
+      "CLASS_PRAISE_SET": "Studente elogiato per una lezione",
+      "CLASS_PRAISE_CLEARED": "Elogio per una lezione rimosso",
       "CLASS_STUDENT_NOTE_SET": "Nota privata su uno studente salvata",
       "CLASS_STUDENT_NOTE_CLEARED": "Nota privata su uno studente rimossa",
       "PRODUCT_VOICED": "Capitolo del passaporto vocalizzato",
@@ -11195,6 +11207,9 @@
         "not_found": "Non siamo riusciti a trovare questo studio.",
         "no_contacts": "Nel tuo profilo non ci sono ancora né telefono né email."
       }
+    },
+    "praise": {
+      "got": "Il tuo lavoro in questa lezione è stato elogiato dall'insegnante"
     }
   },
   "cabinetClasses": {
@@ -11349,6 +11364,16 @@
         "note_too_long": "La nota è troppo lunga."
       }
     },
+    "praise": {
+      "heading": "Elogio",
+      "on": "Hai elogiato questo studente per la lezione",
+      "chip": "Ha elogi",
+      "set": "Elogia questo studente",
+      "clear": "Rimuovi l’elogio",
+      "placeholder": "Una breve riga per loro — cosa è andato bene oggi",
+      "needsAttendance": "L’elogio si apre quando segni che è venuto: riguarda il lavoro che ha fatto in lezione",
+      "privacy": "Solo lo studente e il tuo studio lo vedono. Non ci sono stelline e nessuna valutazione pubblica delle persone"
+    },
     "writeStudent": {
       "open": "Scrivi allo studente",
       "placeholder": "Un messaggio su questa lezione",
@@ -11451,6 +11476,8 @@
         "already_shared": "Ti hanno già reso visibili i loro contatti",
         "no_contacts": "Nel loro profilo non c’è telefono né email",
         "status_invalid": "Non abbiamo capito quel segno",
+        "not_attended": "Segna prima la presenza — l'elogio riguarda la lezione a cui la persona ha partecipato",
+        "note_too_long": "Quella riga è troppo lunga",
         "body_required": "Scrivi prima il messaggio",
         "body_too_long": "Il messaggio è troppo lungo",
         "daily_limit": "Hai scritto molto oggi — riprova domani",

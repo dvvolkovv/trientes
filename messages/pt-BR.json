@@ -4833,6 +4833,16 @@
       "remindManual": {
         "subject": "Lembrete: {name}",
         "body": "{company} relembra você sobre {name} em {when}."
+      },
+      "thanks": {
+        "subject": "Obrigado por vir: {name}",
+        "body": "{company} agradece pela aula “{name}” em {when}.\n\nSe você tiver um minuto, avalie a aula e o professor — isso ajuda outras pessoas a escolher"
+      },
+      "praise": {
+        "subject": "Elogio do professor: {name}",
+        "mark": "Elogio do professor:",
+        "markPlain": "Seu trabalho nesta turma foi elogiado pelo professor",
+        "body": "{company} · “{name}”\n\nSeu trabalho nesta turma foi elogiado pelo professor."
       }
     },
     "passes": {
@@ -8360,6 +8370,8 @@
       "CLASS_SLOTS_CREATED": "Aulas adicionadas à agenda",
       "CLASS_SLOT_CANCELLED": "Aula cancelada",
       "CLASS_ATTENDANCE_MARKED": "Presença registrada",
+      "CLASS_PRAISE_SET": "Aluno elogiado pela aula",
+      "CLASS_PRAISE_CLEARED": "Elogio pela aula removido",
       "CLASS_STUDENT_NOTE_SET": "Nota privada sobre um aluno salva",
       "CLASS_STUDENT_NOTE_CLEARED": "Nota privada sobre um aluno removida",
       "PRODUCT_VOICED": "Capítulo do passaporte narrado",
@@ -11195,6 +11207,9 @@
         "not_found": "Não encontramos este estúdio.",
         "no_contacts": "Ainda não há telefone ou e-mail no seu perfil."
       }
+    },
+    "praise": {
+      "got": "Seu trabalho nesta turma foi elogiado pelo professor"
     }
   },
   "cabinetClasses": {
@@ -11349,6 +11364,16 @@
         "note_too_long": "A anotação é muito longa."
       }
     },
+    "praise": {
+      "heading": "Elogio",
+      "on": "Você elogiou este aluno pela aula",
+      "chip": "Tem elogio",
+      "set": "Elogiar este aluno",
+      "clear": "Remover o elogio",
+      "placeholder": "Uma frase curta para eles — o que deu certo hoje",
+      "needsAttendance": "O elogio abre depois que você marcar que eles vieram: é sobre o trabalho que fizeram na aula",
+      "privacy": "Só o aluno e seu estúdio veem isso. Não há estrelas nem avaliação pública de pessoas"
+    },
     "writeStudent": {
       "open": "Escrever para o aluno",
       "placeholder": "Uma mensagem sobre esta aula",
@@ -11451,6 +11476,8 @@
         "already_shared": "Eles já abriram os contatos para você",
         "no_contacts": "Ainda não há telefone nem e-mail no perfil deles",
         "status_invalid": "Não entendemos essa marcação",
+        "not_attended": "Marque a presença primeiro — o elogio é sobre a aula em que a pessoa esteve",
+        "note_too_long": "Essa frase está longa demais",
         "body_required": "Escreva a mensagem primeiro",
         "body_too_long": "A mensagem está longa demais",
         "daily_limit": "Você escreveu muito hoje — tente novamente amanhã",

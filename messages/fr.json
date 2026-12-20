@@ -4833,6 +4833,16 @@
       "remindManual": {
         "subject": "Rappel : {name}",
         "body": "{company} vous rappelle {name} le {when}."
+      },
+      "thanks": {
+        "subject": "Merci d’être venu·e : {name}",
+        "body": "{company} vous remercie pour le cours « {name} » le {when}.\n\nSi vous avez une minute, évaluez le cours et l’enseignant·e — cela aide les autres à choisir."
+      },
+      "praise": {
+        "subject": "Éloge de l’enseignant·e : {name}",
+        "mark": "Éloge de l’enseignant·e :",
+        "markPlain": "Votre travail dans cette classe a été félicité par l'enseignant",
+        "body": "{company} · « {name} »\n\nVotre travail dans ce cours a été salué par l’enseignant·e."
       }
     },
     "passes": {
@@ -7304,7 +7314,7 @@
       "save": "Enregistrer",
       "cancel": "Annuler",
       "rowPrice": "{price, number} {currency} / {unit}",
-      "rowDiscount": "−{percent}%",
+      "rowDiscount": "−{percent} %",
       "fromQty": "à partir de {qty}",
       "period": "{from} — {to}",
       "fromRequest": "Convenu lors d'une négociation de prix spéciale.",
@@ -7338,7 +7348,7 @@
       "selfNoPrice": "Aucune ligne de prix ne s'applique à cette quantité et ce pays.",
       "selfPaymentNote": "Il s'agit du prix de gros du fabricant. Le paiement s'effectue en dehors de la plateforme ; un bon de commande enregistre ce qui a été convenu.",
       "chainPrice": "{price, number} {currency} — {level}",
-      "chainDiscount": "−{percent}% ({level}) = {result, number}",
+      "chainDiscount": "−{percent} % ({level}) = {result, number}",
       "selfUnusable": "Lignes de remise ne pouvant pas être appliquées : {count}. Elles nécessitent une ligne de prix en dessous d'elles.",
       "selfRrp": "Prix de vente au détail conseillé : {price, number} {currency}",
       "selfRrpHint": "Une référence du fabricant. Vous fixez votre propre prix de vente au détail.",
@@ -8360,6 +8370,8 @@
       "CLASS_SLOTS_CREATED": "Cours ajoutés au planning",
       "CLASS_SLOT_CANCELLED": "Cours annulé",
       "CLASS_ATTENDANCE_MARKED": "Présence enregistrée",
+      "CLASS_PRAISE_SET": "Élève félicité pour un cours",
+      "CLASS_PRAISE_CLEARED": "Félicitation pour un cours retirée",
       "CLASS_STUDENT_NOTE_SET": "Note privée sur un élève enregistrée",
       "CLASS_STUDENT_NOTE_CLEARED": "Note privée sur un élève supprimée",
       "PRODUCT_VOICED": "Chapitre du passeport vocalisé",
@@ -11195,6 +11207,9 @@
         "not_found": "Nous n’avons pas pu trouver ce studio.",
         "no_contacts": "Il n’y a pas encore de téléphone ou d’e-mail dans votre profil."
       }
+    },
+    "praise": {
+      "got": "Votre travail dans ce cours a été félicité par l'enseignant"
     }
   },
   "cabinetClasses": {
@@ -11349,6 +11364,16 @@
         "note_too_long": "La note est trop longue."
       }
     },
+    "praise": {
+      "heading": "Félicitations",
+      "on": "Vous avez félicité cet élève pour le cours",
+      "chip": "A des félicitations",
+      "set": "Féliciter cet élève",
+      "clear": "Retirer les félicitations",
+      "placeholder": "Une courte phrase pour lui — ce qui s'est bien passé aujourd'hui",
+      "needsAttendance": "Les félicitations s'ouvrent une fois que vous avez indiqué qu'il est venu : elles portent sur le travail effectué en cours",
+      "privacy": "Seul l'élève et votre studio voient cela. Il n'y a ni étoiles ni évaluation publique des personnes"
+    },
     "writeStudent": {
       "open": "Écrire à l’élève",
       "placeholder": "Un message à propos de ce cours",
@@ -11451,6 +11476,8 @@
         "already_shared": "Ils ont déjà ouvert leurs contacts pour vous.",
         "no_contacts": "Il n’y a ni téléphone ni email dans leur profil.",
         "status_invalid": "Nous n’avons pas compris cette marque.",
+        "not_attended": "Marquez d’abord la présence — les félicitations concernent le cours auquel la personne a assisté",
+        "note_too_long": "Cette phrase est trop longue",
         "body_required": "Écrivez d’abord le message.",
         "body_too_long": "Le message est trop long.",
         "daily_limit": "Vous avez beaucoup écrit aujourd’hui — réessayez demain.",

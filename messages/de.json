@@ -4833,6 +4833,16 @@
       "remindManual": {
         "subject": "Erinnerung: {name}",
         "body": "{company} erinnert dich an {name} am {when}"
+      },
+      "thanks": {
+        "subject": "Danke für Ihren Besuch: {name}",
+        "body": "{company} bedankt sich bei Ihnen für den Kurs „{name}“ am {when}.\n\nWenn Sie eine Minute Zeit haben, bewerten Sie bitte den Kurs und den Lehrer – das hilft anderen bei der Auswahl"
+      },
+      "praise": {
+        "subject": "Lob von der Lehrkraft: {name}",
+        "mark": "Lob von der Lehrkraft:",
+        "markPlain": "Deine Arbeit in diesem Kurs wurde von der Lehrkraft gelobt.",
+        "body": "{company} · „{name}“\n\nDeine Arbeit in diesem Kurs wurde von der Lehrkraft gelobt"
       }
     },
     "passes": {
@@ -8360,6 +8370,8 @@
       "CLASS_SLOTS_CREATED": "Zeitfenster zum Kursplan hinzugefügt",
       "CLASS_SLOT_CANCELLED": "Zeitfenster abgesagt",
       "CLASS_ATTENDANCE_MARKED": "Anwesenheit erfasst",
+      "CLASS_PRAISE_SET": "Schüler für Unterrichtsstunde gelobt",
+      "CLASS_PRAISE_CLEARED": "Lob für Unterrichtsstunde entfernt",
       "CLASS_STUDENT_NOTE_SET": "Private Notiz über einen Schüler gespeichert",
       "CLASS_STUDENT_NOTE_CLEARED": "Private Notiz über einen Schüler entfernt",
       "PRODUCT_VOICED": "Passkapitel vertont",
@@ -11195,6 +11207,9 @@
         "not_found": "Wir konnten dieses Studio nicht finden.",
         "no_contacts": "In Ihrem Profil gibt es noch keine Telefonnummer oder E-Mail."
       }
+    },
+    "praise": {
+      "got": "Ihre Arbeit in diesem Kurs wurde vom Lehrer gelobt"
     }
   },
   "cabinetClasses": {
@@ -11349,6 +11364,16 @@
         "note_too_long": "Die Notiz ist zu lang."
       }
     },
+    "praise": {
+      "heading": "Lob",
+      "on": "Du hast diesen Schüler für die Stunde gelobt.",
+      "chip": "Hat Lob",
+      "set": "Diesen Schüler loben",
+      "clear": "Lob entfernen",
+      "placeholder": "Ein kurzer Satz für sie – was heute gut lief",
+      "needsAttendance": "Lob wird verfügbar, sobald du markierst, dass sie gekommen sind: Es bezieht sich auf die Arbeit, die sie im Unterricht geleistet haben.",
+      "privacy": "Nur der Schüler und dein Studio sehen das. Es gibt keine Sterne und keine öffentliche Bewertung von Personen."
+    },
     "writeStudent": {
       "open": "Schüler/in schreiben",
       "placeholder": "Eine Nachricht zu diesem Kurs",
@@ -11451,6 +11476,8 @@
         "already_shared": "Sie haben ihre Kontakte bereits für dich freigegeben.",
         "no_contacts": "In ihrem Profil gibt es keine Telefonnummer oder E-Mail.",
         "status_invalid": "Wir haben diese Markierung nicht verstanden.",
+        "not_attended": "Markiere zuerst die Anwesenheit – Lob bezieht sich auf den Kurs, an dem die Person teilgenommen hat",
+        "note_too_long": "Dieser Satz ist zu lang.",
         "body_required": "Schreibe zuerst die Nachricht.",
         "body_too_long": "Die Nachricht ist zu lang.",
         "daily_limit": "Du hast heute schon viel geschrieben — versuche es morgen noch einmal.",

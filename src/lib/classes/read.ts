@@ -435,6 +435,10 @@ export async function readSlotForCabinet(slotId: string) {
           payCurrency: true,
           paidAt: true,
           saleId: true,
+          /// Похвала за это занятие (слайс HQ): отметка преподавателя, видная ученику и
+          /// студии. Шкалы в ней нет — звёзды человеку отвергнуты решением B.
+          praisedAt: true,
+          praiseNote: true,
         },
       },
       /// Очередь (слайс EA): продавцу видно, сколько людей ждёт и кто именно — `@именами
@@ -479,6 +483,10 @@ export async function readMyBookings(userId: string, take = 50) {
       payCurrency: true,
       paidAt: true,
       saleId: true,
+      /// Похвала преподавателя (слайс HQ). Видит её сам человек и студия, которая её
+      /// поставила, — и больше никто: ни публичная карточка, ни билет (правило CK).
+      praisedAt: true,
+      praiseNote: true,
       /// Заказ оплаты: по нему человек возвращается на страницу платежа, если закрыл её.
       shopOrders: { select: { number: true, status: true }, orderBy: { createdAt: "desc" }, take: 1 },
       slot: {

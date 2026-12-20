@@ -178,6 +178,7 @@ model User {
   classBookings            ClassBooking[]           @relation("ClassBookingUser")
   classMarks               ClassBooking[]           @relation("ClassBookingMarker")
   classPayments            ClassBooking[]           @relation("ClassBookingPayer")
+  classPraises             ClassBooking[]           @relation("ClassBookingPraiser")
   /// Очередь на освободившееся место (слайс EA).
   classWaitlist            ClassWaitlist[]          @relation("ClassWaitlistUser")
   /// Заметки студии обо мне как ученике и мои заметки о чужих учениках (слайс FL).
@@ -6318,6 +6319,28 @@ model ClassBooking {
   paidById String?
   paidBy   User?     @relation("ClassBookingPayer", fields: [paidById], references: [id], onDelete: SetNull)
 
+  /// Благодарность после занятия отправлена (слайс HQ). Шлём **только** тому, чей приход
+  /// отмечен, и через час после конца занятия: приглашать оценить занятие, на котором
+  /// человека не видели, — утверждение, которого мы не делали (правило BD), а час нужен,
+  /// чтобы похвала преподавателя вошла в ту же весть (правила BG, BP о двух письмах об
+  /// одном).
+  thanksSentAt DateTime?
+
+  /// Похвала преподавателя за это занятие (слайс HQ, ТЗ: «звёздочка или отметка-поощрение,
+  /// видна самому человеку в его кабинете»). **Отметка, а не шкала:** звёзды человеку
+  /// отвергнуты решением B разбора от 10 декабря, а 1…5 у ученика — тот же рейтинг, пусть
+  /// и приватный. Видна ученику и студии, и больше никому.
+  praisedAt  DateTime?
+  praiseById String?
+  praisedBy  User?     @relation("ClassBookingPraiser", fields: [praiseById], references: [id], onDelete: SetNull)
+  /// Короткая фраза преподавателя. Необязательна: сама отметка уже что-то говорит.
+  praiseNote String?
+
+  /// Весть о похвале отправлена. Поставленная **до** благодарности уходит внутри неё (штамп
+  /// ставится там же), поставленная позже — своей короткой вестью один раз. Два штампа —
+  /// про две разные вести, а не про одну.
+  praiseNotifiedAt DateTime?
+
   /// Чек кассы, рождённый этой оплатой (CK). У денег один автор: отдельного журнала
   /// занятий не заводим, строки идут в ту же отчётность (CL) и тот же API (EM).
   saleId String?
@@ -6338,6 +6361,7 @@ model ClassBooking {
   @@index([userId, createdAt])
   @@index([slotId, status])
   @@index([status, remindedAt])
+  @@index([status, thanksSentAt])
 }
 
 /// Чем покрыта запись на занятие (слайс FZ, ТЗ конструктора занятий 11 «оплачивает или

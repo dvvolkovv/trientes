@@ -4833,6 +4833,16 @@
       "remindManual": {
         "subject": "Reminder: {name}",
         "body": "{company} reminds you about {name} on {when}."
+      },
+      "thanks": {
+        "subject": "Thank you for coming: {name}",
+        "body": "{company} thanks you for the class “{name}” on {when}.\n\nIf you have a minute, rate the class and the teacher — it helps other people choose."
+      },
+      "praise": {
+        "subject": "Praise from the teacher: {name}",
+        "mark": "Praise from the teacher:",
+        "markPlain": "Your work in this class was praised by the teacher.",
+        "body": "{company} · “{name}”\n\nYour work in this class was praised by the teacher."
       }
     },
     "passes": {
@@ -8360,6 +8370,8 @@
       "CLASS_SLOTS_CREATED": "Classes added to the schedule",
       "CLASS_SLOT_CANCELLED": "Class cancelled",
       "CLASS_ATTENDANCE_MARKED": "Attendance marked",
+      "CLASS_PRAISE_SET": "Student praised for a class",
+      "CLASS_PRAISE_CLEARED": "Praise for a class removed",
       "CLASS_STUDENT_NOTE_SET": "Private note about a student saved",
       "CLASS_STUDENT_NOTE_CLEARED": "Private note about a student removed",
       "PRODUCT_VOICED": "Passport chapter voiced",
@@ -11195,6 +11207,9 @@
         "not_found": "We could not find this studio.",
         "no_contacts": "There is no phone or email in your profile yet."
       }
+    },
+    "praise": {
+      "got": "Your work in this class was praised by the teacher."
     }
   },
   "cabinetClasses": {
@@ -11349,6 +11364,16 @@
         "note_too_long": "The note is too long."
       }
     },
+    "praise": {
+      "heading": "Praise",
+      "on": "You praised this student for the class.",
+      "chip": "Has praise",
+      "set": "Praise this student",
+      "clear": "Remove the praise",
+      "placeholder": "A short line for them — what went well today",
+      "needsAttendance": "Praise opens once you mark that they came: it is about the work they did in class.",
+      "privacy": "Only the student and your studio see this. There are no stars and no public rating of people."
+    },
     "writeStudent": {
       "open": "Write to the student",
       "placeholder": "A message about this class",
@@ -11451,6 +11476,8 @@
         "already_shared": "They have already opened their contacts to you.",
         "no_contacts": "There is no phone or email in their profile.",
         "status_invalid": "We did not understand that mark.",
+        "not_attended": "Mark the attendance first — praise is about the class the person was at.",
+        "note_too_long": "That line is too long.",
         "body_required": "Write the message first.",
         "body_too_long": "The message is too long.",
         "daily_limit": "You have written a lot today — try again tomorrow.",

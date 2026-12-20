@@ -55,6 +55,7 @@ import { runMiniExpirySweep } from "../src/lib/mini/expiry";
 import { runImageDraftSweep } from "../src/lib/products/image-sweep";
 import { runClassReminders } from "../src/lib/classes/reminders";
 import { runClassWaitlistSweep } from "../src/lib/classes/waitlist-sweep";
+import { runClassThanks } from "../src/lib/classes/thanks";
 import { runExportControlSweep } from "../src/lib/export-control/sweep";
 import { runCountryRulesSweep } from "../src/lib/country/sweep";
 import { runEmploymentSweep } from "../src/lib/employment/sweep";
@@ -451,6 +452,27 @@ async function runClassReminderJob() {
     }
   } catch (err) {
     console.error("[worker] class reminders failed:", err);
+  }
+}
+
+/**
+ * После занятия (слайс HQ): благодарность с призывом оценить и весть о поздней похвале.
+ *
+ * Шаг четверть часа: благодарность ждёт час после конца занятия, чтобы похвала вошла в
+ * ту же весть, и точность до минуты тут не нужна. Молчит, когда благодарить некого
+ * (правило AA).
+ */
+async function runClassThanksJob() {
+  const t0 = Date.now();
+  try {
+    const stats = await runClassThanks();
+    if (stats.thanks > 0 || stats.praise > 0 || stats.failed > 0) {
+      console.log(
+        `[worker] class thanks ok: ${stats.thanks} thanks, ${stats.praise} praise, ${stats.failed} failed, ${stats.taken} taken in ${Date.now() - t0}ms`,
+      );
+    }
+  } catch (err) {
+    console.error("[worker] class thanks failed:", err);
   }
 }
 
@@ -1214,6 +1236,7 @@ async function main() {
   cron.schedule("30 6 * * *", () => void runEmploymentJob());
   cron.schedule("*/10 * * * *", () => void runClassReminderJob());
   cron.schedule("*/5 * * * *", () => void runClassWaitlistJob());
+  cron.schedule("*/15 * * * *", () => void runClassThanksJob());
   // Прогрев переводов: дважды в сутки, чтобы правка карточки доехала до всех
   // локалей раньше, чем в неё зайдёт первый посетитель или робот.
   cron.schedule("25 3,15 * * *", () => void runProseWarmup());

@@ -4833,6 +4833,16 @@
       "remindManual": {
         "subject": "Recordatorio: {name}",
         "body": "{company} te recuerda {name} el {when}"
+      },
+      "thanks": {
+        "subject": "Gracias por venir: {name}",
+        "body": "{company} te agradece por la clase “{name}” el {when}.\n\nSi tienes un minuto, valora la clase y al profesor; ayudas a otras personas a elegir"
+      },
+      "praise": {
+        "subject": "Elogio del profesor: {name}",
+        "mark": "Elogio del profesor:",
+        "markPlain": "Tu trabajo en esta clase fue elogiado por el profesor",
+        "body": "{company} · “{name}”\n\nTu trabajo en esta clase fue elogiado por el profesor."
       }
     },
     "passes": {
@@ -5455,7 +5465,7 @@
       "trademarkNumber": "Número de la marca",
       "trademarkNumberPlaceholder": "018123456",
       "trademarkOffice": "Registro que lo emitió",
-      "trademarkOfficePlaceholder": "EUIPO, USPTO, WIPO…",
+      "trademarkOfficePlaceholder": "EUIPO, USPTO, OMPI…",
       "trademarkUrl": "Enlace a la entrada del registro",
       "brandDomain": "Dominio de la marca",
       "brandDomainHint": "Tu dominio por sí solo no es una prueba — indicarías el que posees. Para probarlo, escríbenos desde una dirección de ese dominio: tu servidor de correo firma el mensaje y nosotros verificamos la firma.",
@@ -8360,6 +8370,8 @@
       "CLASS_SLOTS_CREATED": "Clases añadidas al horario",
       "CLASS_SLOT_CANCELLED": "Clase cancelada",
       "CLASS_ATTENDANCE_MARKED": "Asistencia registrada",
+      "CLASS_PRAISE_SET": "Alumno elogiado por una clase",
+      "CLASS_PRAISE_CLEARED": "Elogio por una clase eliminado",
       "CLASS_STUDENT_NOTE_SET": "Nota privada sobre un estudiante guardada",
       "CLASS_STUDENT_NOTE_CLEARED": "Nota privada sobre un estudiante eliminada",
       "PRODUCT_VOICED": "Capítulo del pasaporte locutado",
@@ -11195,6 +11207,9 @@
         "not_found": "No hemos podido encontrar este estudio.",
         "no_contacts": "Todavía no hay teléfono ni correo electrónico en tu perfil."
       }
+    },
+    "praise": {
+      "got": "Tu trabajo en esta clase fue elogiado por el profesor"
     }
   },
   "cabinetClasses": {
@@ -11349,6 +11364,16 @@
         "note_too_long": "La nota es demasiado larga."
       }
     },
+    "praise": {
+      "heading": "Elogio",
+      "on": "Elogiaste a este alumno por la clase.",
+      "chip": "Tiene elogio",
+      "set": "Elogiar a este alumno",
+      "clear": "Quitar el elogio",
+      "placeholder": "Una frase corta para ellos: qué salió bien hoy",
+      "needsAttendance": "El elogio se abre una vez marques que vino: se trata del trabajo que hizo en clase.",
+      "privacy": "Solo el alumno y tu estudio ven esto. No hay estrellas ni puntuaciones públicas de personas."
+    },
     "writeStudent": {
       "open": "Escribir al estudiante",
       "placeholder": "Un mensaje sobre esta clase",
@@ -11451,6 +11476,8 @@
         "already_shared": "Ya han compartido sus datos de contacto contigo.",
         "no_contacts": "No hay teléfono ni correo electrónico en su perfil.",
         "status_invalid": "No hemos entendido esa marca.",
+        "not_attended": "Marca primero la asistencia: el elogio es sobre la clase a la que la persona asistió",
+        "note_too_long": "Esa frase es demasiado larga.",
         "body_required": "Escribe primero el mensaje.",
         "body_too_long": "El mensaje es demasiado largo.",
         "daily_limit": "Has escrito mucho hoy — inténtalo de nuevo mañana.",
