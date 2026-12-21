@@ -13,6 +13,7 @@ import {
 import { type ProSide } from "@/lib/specialists/messages";
 import { CARD_ACTION } from "@/lib/company-card-ui";
 import { ChatAttachment } from "@/components/specialist/chat-attachment";
+import { HomeworkBlock } from "@/components/classes/homework-block";
 import { ChatGeo } from "@/components/specialist/chat-geo";
 import { ChatComposer } from "@/components/specialist/chat-composer";
 import type { ProViewRow } from "@/lib/specialists/view-rows";
@@ -218,6 +219,16 @@ export function ProThreadView({
               <div className="mt-2">
                 <ChatGeo locale={locale} geo={row.geo} />
               </div>
+            ) : null}
+            {/* Домашнее задание (слайс HS). Видят **обе** стороны — преподаватель должен
+                понимать, какое из его заданий в этом разговоре, — а кнопка «Сделано»
+                стоит только у ученика: отметка это его слово о своей работе. */}
+            {row.homework ? (
+              <HomeworkBlock
+                homework={row.homework}
+                mine={row.mine}
+                onChanged={() => void pull()}
+              />
             ) : null}
           </div>
           ),

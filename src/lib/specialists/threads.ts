@@ -7,6 +7,7 @@
  */
 
 import { prisma } from "@/lib/prisma";
+import { homeworkView, type HomeworkView } from "@/lib/classes/homework";
 import { PRO_PAGE, sideOf, unreadFor, type ProSide } from "@/lib/specialists/messages";
 import { specialistDisplayName } from "@/lib/specialists/read";
 import { parseProAttachments, type ProAttachment } from "@/lib/specialists/chat-media";
@@ -156,6 +157,12 @@ export type ProThreadMessage = {
   attachments: ProAttachment[];
   /** Точка на карте: поля сообщения, а не вложение — это не файл. */
   geo: { lat: number; lon: number; label: string | null } | null;
+  /**
+   * Домашнее задание, доставленное этим сообщением (слайс HS). Видят **обе** стороны:
+   * преподаватель должен понимать, какое из его заданий в этом разговоре. Кнопка
+   * «Сделано» рисуется только ученику — правила решает сервер, а не браузер (правило BI).
+   */
+  homework: (HomeworkView & { taskId: string; done: boolean }) | null;
 };
 
 /** Поля сообщения одни на оба чтения — страницу и опрос (починка FZ-2). */
@@ -174,6 +181,16 @@ const PRO_MESSAGE_SELECT = {
   classSlot: {
     select: { id: true, startsAt: true, timezone: true, product: { select: { name: true } } },
   },
+  // Задание находится **через задачу** (слайс HS): у состояния отметки один автор.
+  homeworkTask: {
+    select: {
+      id: true,
+      doneAt: true,
+      homework: {
+        select: { id: true, body: true, linkUrl: true, attachments: true, toGroup: true, createdAt: true },
+      },
+    },
+  },
 } as const;
 
 type ProMessageRaw = {
@@ -189,6 +206,18 @@ type ProMessageRaw = {
   geoLabel: string | null;
   order: { id: string; number: number } | null;
   classSlot: { id: string; startsAt: Date; timezone: string; product: { name: string } } | null;
+  homeworkTask: {
+    id: string;
+    doneAt: Date | null;
+    homework: {
+      id: string;
+      body: string;
+      linkUrl: string | null;
+      attachments: unknown;
+      toGroup: boolean;
+      createdAt: Date;
+    };
+  } | null;
 };
 
 /** Разбор строки сообщения — один автор на страницу и на опрос (правило BI). */
@@ -218,6 +247,15 @@ function mapProMessage(m: ProMessageRaw, side: ProSide): ProThreadMessage {
           timezone: m.classSlot.timezone,
         }
       : null,
+    // Отозванное сообщение задания не показывает — по той же причине, что и вложений.
+    homework:
+      m.homeworkTask && !m.deletedAt
+        ? {
+            ...homeworkView(m.homeworkTask.homework),
+            taskId: m.homeworkTask.id,
+            done: m.homeworkTask.doneAt !== null,
+          }
+        : null,
   };
 }
 

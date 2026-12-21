@@ -5310,7 +5310,7 @@
   "staffInvite": {
     "title": "Einladung zum Compliance-Zugriff",
     "invitedBy": "Eingeladen von {who}",
-    "position": "Position",
+    "position": "Stelle",
     "duties": "Aufgaben",
     "grants": "Zugriff, der Ihnen gewährt wird",
     "accept": "Annehmen und starten",
@@ -8489,6 +8489,7 @@
       "COMPANY_MODULE_SET": "Cabinet-Modul gewechselt",
       "COMPANY_MODE_SET": "Arbeitsmodus gewechselt",
       "CLASS_GROUP_MESSAGE": "Hat in die Klassengruppe geschrieben",
+      "CLASS_HOMEWORK_SENT": "Hausaufgabe nach dem Unterricht gestellt",
       "CLASS_GROUP_REMINDED": "Hat die Klasse erinnert",
       "CLASS_CONTACTS_REQUESTED": "Hat einen Schüler nach Kontaktdaten gefragt",
       "SALE_TERMS_SAVED": "Verkaufsbedingungen bearbeitet",
@@ -11224,6 +11225,10 @@
     },
     "praise": {
       "got": "Ihre Arbeit in diesem Kurs wurde vom Lehrer gelobt"
+    },
+    "homework": {
+      "pointer": "Aufgaben: {count} · als erledigt markiert: {done}",
+      "open": "Das Gespräch mit der Lehrkraft öffnen"
     }
   },
   "cabinetClasses": {
@@ -11535,6 +11540,53 @@
         "other_company": "Dieses Ticket gehört zu einem anderen Studio",
         "other_slot": "Dies ist ein Ticket für einen anderen Kurs: {product}, {day} · {time}",
         "slot_cancelled": "Dieser Kurs wurde abgesagt"
+      }
+    },
+    "homework": {
+      "heading": "Aufgaben für diese Klasse",
+      "hint": "Eine Aufgabe geht an jede Person in ihrem eigenen Chat. Bis zu drei pro Tag für diesen Kurs.",
+      "give": "Hausaufgaben geben",
+      "giveSelected": "Hausaufgaben für die Auswahl geben ({count})",
+      "toCount": "Empfänger: {count}",
+      "placeholder": "Zum Beispiel: übe die Atmung zehn Minuten am Tag und dann die beiden Stehhaltungen",
+      "linkHint": "Ein Link zu einem Video oder Material. Wir nehmen keine Videos als Datei an – geben Sie stattdessen den Link an.",
+      "addPhoto": "Foto hinzufügen",
+      "photosPicked": "Fotos: {count}",
+      "send": "Hausaufgaben senden",
+      "cancel": "Abbrechen",
+      "quotaSpent": "Sie haben heute bereits drei Aufgaben für diesen Kurs gegeben – die nächste können Sie morgen schicken.",
+      "doneSent": "Gesendet: {count} · übersprungen: {skipped}",
+      "toGroup": "An die ganze Gruppe gegeben",
+      "toOne": "Einer Person gegeben",
+      "doneOf": "Als erledigt markiert: {done} von {total}",
+      "chipDone": "erledigt",
+      "chipWaiting": "wartet",
+      "chipUndelivered": "nicht abgegeben",
+      "undeliveredHint": "Ein vom Schüler geschlossenes Gespräch nimmt die Hausaufgabe nicht an – teile sie ihnen auf einem anderen Weg mit",
+      "photos": "Fotos: {count}",
+      "fromTeacher": "Hausaufgaben von der Lehrkraft",
+      "fromTeacherGroup": "Hausaufgaben für die Gruppe",
+      "markDone": "Als erledigt markieren",
+      "undo": "Doch nicht erledigt",
+      "doneByStudent": "Vom Schüler als erledigt markiert",
+      "notDoneYet": "Noch nicht als erledigt markiert.",
+      "pointer": "Aufgaben: {count} · als erledigt markiert: {done}",
+      "open": "Chat öffnen",
+      "err": {
+        "unauth": "Bitte melden Sie sich erneut an.",
+        "forbidden": "Sie leiten diesen Kurs nicht.",
+        "not_found": "Wir konnten diesen Kurs nicht finden.",
+        "empty": "Wählen Sie zuerst mindestens eine Person aus.",
+        "too_many": "Das sind zu viele Fotos auf einmal.",
+        "too_many_today": "Sie haben heute bereits drei Aufgaben für diesen Kurs gegeben – die nächste können Sie morgen schicken.",
+        "body_required": "Schreiben Sie zuerst die Aufgabe.",
+        "body_too_long": "Die Aufgabe ist zu lang.",
+        "link_invalid": "Dieser Link sieht nicht wie eine https-Adresse aus.",
+        "link_in_body": "Entfernen Sie den Link aus dem Text – es gibt ein eigenes Feld dafür.",
+        "too_large": "Dieses Foto ist zu groß.",
+        "bad_type": "Nur PNG-, JPEG- oder WebP-Fotos. Video kommt als Link hinein.",
+        "bad_form": "Dieses Formular konnten wir nicht verstehen.",
+        "failed": "Wir konnten die Hausaufgabe nicht senden"
       }
     }
   },

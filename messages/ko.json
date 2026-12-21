@@ -8489,6 +8489,7 @@
       "COMPANY_MODULE_SET": "Cabinet 모듈이 전환됨",
       "COMPANY_MODE_SET": "작업 모드가 전환됨",
       "CLASS_GROUP_MESSAGE": "학급 단체 채팅에 메시지를 작성함",
+      "CLASS_HOMEWORK_SENT": "수업 후 과제 설정",
       "CLASS_GROUP_REMINDED": "학급에 다시 알림",
       "CLASS_CONTACTS_REQUESTED": "학생에게 연락처를 요청함",
       "SALE_TERMS_SAVED": "판매 조건이 수정됨",
@@ -11224,6 +11225,10 @@
     },
     "praise": {
       "got": "이 수업에서 한 당신의 작업이 선생님의 칭찬을 받았습니다"
+    },
+    "homework": {
+      "pointer": "과제: {count} · 완료 표시: {done}",
+      "open": "선생님과의 대화 열기"
     }
   },
   "cabinetClasses": {
@@ -11535,6 +11540,53 @@
         "other_company": "이 티켓은 다른 스튜디오의 것입니다",
         "other_slot": "이 티켓은 다른 수업용입니다: {product}, {day} · {time}",
         "slot_cancelled": "이 수업은 취소되었습니다"
+      }
+    },
+    "homework": {
+      "heading": "이 수업의 과제",
+      "hint": "각 사람에게 각각의 대화로 과제가 하나씩 전송됩니다. 이 수업에서는 하루에 최대 세 개까지 가능합니다",
+      "give": "숙제 설정",
+      "giveSelected": "선택한 사람에게 숙제 설정 ({count})",
+      "toCount": "받는 사람: {count}",
+      "placeholder": "예: 하루에 10분씩 호흡 연습을 하고, 그다음 서서 하는 두 가지 동작을 연습하기",
+      "linkHint": "영상이나 자료 링크를 입력하세요. 동영상 파일은 받지 않으니, 반드시 링크로 제공해 주세요",
+      "addPhoto": "사진 추가",
+      "photosPicked": "사진: {count}",
+      "send": "숙제 보내기",
+      "cancel": "취소",
+      "quotaSpent": "오늘 이 반에 과제를 세 번 이미 내셨어요 — 다음 과제는 내일 보낼 수 있어요.",
+      "doneSent": "보냄: {count} · 건너뜀: {skipped}",
+      "toGroup": "전체 그룹에 부여됨",
+      "toOne": "한 사람에게 부여됨",
+      "doneOf": "완료 표시: {total}명 중 {done}명",
+      "chipDone": "완료",
+      "chipWaiting": "대기",
+      "chipUndelivered": "미제출",
+      "undeliveredHint": "학생이 대화를 종료하면 과제가 제출되지 않습니다 — 다른 방법으로 알림을 보내세요",
+      "photos": "사진: {count}",
+      "fromTeacher": "선생님이 낸 숙제",
+      "fromTeacherGroup": "그룹 과제",
+      "markDone": "완료로 표시",
+      "undo": "완료 취소",
+      "doneByStudent": "학생이 완료로 표시함",
+      "notDoneYet": "아직 완료로 표시되지 않았어요.",
+      "pointer": "과제: {count} · 완료 표시: {done}",
+      "open": "대화 열기",
+      "err": {
+        "unauth": "다시 로그인해주세요.",
+        "forbidden": "이 반의 담당이 아니에요.",
+        "not_found": "이 반을 찾을 수 없어요.",
+        "empty": "먼저 한 명 이상을 선택해주세요.",
+        "too_many": "사진을 한 번에 너무 많이 올리셨어요.",
+        "too_many_today": "오늘 이 반에 과제를 세 번 이미 내셨어요 — 다음 과제는 내일 보낼 수 있어요.",
+        "body_required": "먼저 과제 내용을 입력해주세요.",
+        "body_too_long": "과제 내용이 너무 길어요.",
+        "link_invalid": "해당 링크는 https 주소처럼 보이지 않아요.",
+        "link_in_body": "텍스트에서 링크를 빼주세요 — 따로 적는 칸이 있어요.",
+        "too_large": "사진 용량이 너무 커요.",
+        "bad_type": "PNG, JPEG, WebP 사진만 올릴 수 있어요. 동영상은 링크로 넣어주세요.",
+        "bad_form": "이 양식을 이해하지 못했어요.",
+        "failed": "숙제를 보내지 못했어요."
       }
     }
   },

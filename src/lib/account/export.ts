@@ -13,6 +13,7 @@
 import { Prisma } from "@prisma/client";
 import type { ReferralLink, ServiceOrder } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import { homeworkView } from "@/lib/classes/homework";
 import { PERSONAL_SURFACE } from "@/lib/account/surface";
 import { chatMediaUrl, parseProAttachments } from "@/lib/specialists/chat-media";
 import { summarizeInstructor } from "@/lib/reviews/rules";
@@ -306,6 +307,30 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     orderBy: { updatedAt: "desc" },
   });
 
+  // Домашние задания, заданные мне, и мои отметки «сделано» (слайс HS). Текст задания
+  // входит целиком — это поручение обо мне; фото уходят **адресами**, как вложения
+  // реплик ниже, а личность преподавателя вырезана (приём `replyByUserId` в FJ).
+  const homeworkTasks = await prisma.classHomeworkTask.findMany({
+    where: { studentUserId: userId },
+    take,
+    orderBy: { createdAt: "desc" },
+    select: {
+      doneAt: true,
+      createdAt: true,
+      homework: {
+        select: { id: true, body: true, linkUrl: true, attachments: true, toGroup: true, createdAt: true },
+      },
+    },
+  });
+  const homeworkRows = homeworkTasks.map((t) => ({
+    doneAt: t.doneAt,
+    createdAt: t.createdAt,
+    body: t.homework.body,
+    linkUrl: t.homework.linkUrl,
+    toGroup: t.homework.toGroup,
+    photos: homeworkView(t.homework).photos,
+  }));
+
   // Вложения своих реплик (слайс FP) уходят **адресами**, а не именами файлов: имя в
   // файле выгрузки ничего не открывает, а адрес человек откроет своим же сеансом.
   const messagesWithFiles = specialistMessages.map((m) => ({
@@ -385,6 +410,8 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     classRatingsAboutMe: section(instructorRatings),
     /** Заметки студий обо мне как ученике (слайс FL) — без автора. */
     teacherNotesAboutMe: section(studentNotes, ["authorUserId"]),
+    /** Домашние задания, заданные мне, и мои отметки «сделано» (слайс HS). */
+    homeworkAssignedToMe: section(homeworkRows),
     /** Кому из студий открыты мои телефон и почта (слайс GZ). */
     studioContactShares: section(contactShares, ["requestedById"]),
     productQuestions: section(questions, ["hiddenById"]),

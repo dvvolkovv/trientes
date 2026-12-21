@@ -269,6 +269,29 @@ export default async function MyClassesPage({
                     {row.praiseNote ? <p className="mt-1 text-[13px]">{row.praiseNote}</p> : null}
                   </div>
                 ) : null}
+                {/* Домашнее задание (слайс HS) — **строкой-указателем**: текст, фото и
+                    отметка живут в нитке, и второй экран задания означал бы два места
+                    одного факта (правило CV, приём указателя BM). */}
+                {row.homeworkTasks.length > 0 ? (
+                  <div className="mt-2 rounded-[14px] border border-hairline p-3">
+                    {/* Заголовка тут нет: строка ниже начинается тем же словом, и второе
+                        название одного факта читается как сбой (правило CV). */}
+                    <p className="num text-[13px]">
+                      {t("homework.pointer", {
+                        count: row.homeworkTasks.length,
+                        done: row.homeworkTasks.filter((h) => h.doneAt !== null).length,
+                      })}
+                    </p>
+                    {row.homeworkTasks[0]?.message?.threadId ? (
+                      <Link
+                        href={`/${locale}/cabinet/pro-chats/${row.homeworkTasks[0].message.threadId}`}
+                        className="mt-2 inline-block text-[13px] text-accent"
+                      >
+                        {t("homework.open")}
+                      </Link>
+                    ) : null}
+                  </div>
+                ) : null}
                 {/* Кто ведёт занятие. Имя названо двумя согласиями (DD) — до слайса FK
                     кабинет его не показывал вовсе, и человек не знал, к кому идёт. */}
                 {row.instructor ? (

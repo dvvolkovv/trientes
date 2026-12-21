@@ -8489,6 +8489,7 @@
       "COMPANY_MODULE_SET": "キャビネットモジュールを切り替え",
       "COMPANY_MODE_SET": "ワークモードを切り替えました",
       "CLASS_GROUP_MESSAGE": "クラスグループにメッセージを送信",
+      "CLASS_HOMEWORK_SENT": "授業後に出された宿題",
       "CLASS_GROUP_REMINDED": "クラスにリマインドを送信",
       "CLASS_CONTACTS_REQUESTED": "生徒に連絡先を依頼",
       "SALE_TERMS_SAVED": "販売条件を編集しました",
@@ -11224,6 +11225,10 @@
     },
     "praise": {
       "got": "この授業でのあなたの取り組みが先生に評価されました。"
+    },
+    "homework": {
+      "pointer": "課題数: {count} · 完了済み: {done}",
+      "open": "先生とのスレッドを開く"
     }
   },
   "cabinetClasses": {
@@ -11535,6 +11540,53 @@
         "other_company": "このチケットは別のスタジオのものです",
         "other_slot": "これは別のクラスのチケットです: {product}, {day} · {time}",
         "slot_cancelled": "このクラスはキャンセルされました"
+      }
+    },
+    "homework": {
+      "heading": "このクラスの課題",
+      "hint": "1つの課題を設定すると、受講者一人ひとりの個別のスレッドに送信されます。このクラスでは1日に最大3件まで送信できます。",
+      "give": "宿題を設定",
+      "giveSelected": "選択した人に宿題を設定 ({count})",
+      "toCount": "受信者: {count}",
+      "placeholder": "例: 毎日10分間呼吸法を練習し、その後で立位のポーズを2つ行う",
+      "linkHint": "動画または教材へのリンクを入力してください。動画ファイルそのものは受け付けていないため、必ずリンクで共有してください。",
+      "addPhoto": "写真を追加",
+      "photosPicked": "写真: {count}",
+      "send": "宿題を送信",
+      "cancel": "キャンセル",
+      "quotaSpent": "今日はこのクラスにすでに3件の宿題を出しています — 次は明日出せます。",
+      "doneSent": "送信済み: {count} · スキップ: {skipped}",
+      "toGroup": "グループ全員に出題",
+      "toOne": "1人に出題",
+      "doneOf": "完了: {done} / {total}",
+      "chipDone": "完了",
+      "chipWaiting": "保留中",
+      "chipUndelivered": "未提出",
+      "undeliveredHint": "生徒が会話をクローズしても、宿題は提出されたことになりません — 別の方法で伝えてください",
+      "photos": "写真: {count}",
+      "fromTeacher": "先生からの宿題",
+      "fromTeacherGroup": "グループへの宿題",
+      "markDone": "完了にする",
+      "undo": "やはり未完了にする",
+      "doneByStudent": "学生が完了としてマークしました.",
+      "notDoneYet": "まだ完了にされていません。",
+      "pointer": "宿題: {count} · 完了: {done}",
+      "open": "やりとりを開く",
+      "err": {
+        "unauth": "もう一度サインインしてください。",
+        "forbidden": "このクラスの担当ではありません。",
+        "not_found": "このクラスが見つかりませんでした。",
+        "empty": "先に少なくとも1人選んでください。",
+        "too_many": "一度に写真を多くしすぎです。",
+        "too_many_today": "今日はこのクラスにすでに3件の宿題を出しています — 次は明日出せます。",
+        "body_required": "先に宿題の内容を書いてください。",
+        "body_too_long": "宿題の内容が長すぎます。",
+        "link_invalid": "そのリンクは https のアドレスではなさそうです。",
+        "link_in_body": "本文からリンクを削除してください — 専用の欄があります。",
+        "too_large": "その写真はサイズが大きすぎます。",
+        "bad_type": "PNG、JPEG、WebP の写真だけです。動画はリンクで入れてください。",
+        "bad_form": "そのフォームが理解できませんでした。",
+        "failed": "宿題を送信できませんでした。"
       }
     }
   },

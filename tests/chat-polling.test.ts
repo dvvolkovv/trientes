@@ -63,6 +63,7 @@ describe("сборка строк разговора", () => {
     orderEvent: null,
     orderNumber: null,
     slot: null,
+    homework: null,
     attachments: [],
     geo: null,
   };

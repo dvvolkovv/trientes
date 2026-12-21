@@ -23,6 +23,8 @@ export type ProViewRow = {
   slot: { name: string; startsAt: string; timezone: string } | null;
   attachments: ProThreadMessage["attachments"];
   geo: ProThreadMessage["geo"];
+  /** Домашнее задание этого сообщения (слайс HS): текст, ссылка, фото и отметка. */
+  homework: ProThreadMessage["homework"];
 };
 
 export function proViewRows(messages: ProThreadMessage[]): ProViewRow[] {
@@ -41,5 +43,6 @@ export function proViewRows(messages: ProThreadMessage[]): ProViewRow[] {
       : null,
     attachments: m.attachments,
     geo: m.geo,
+    homework: m.homework,
   }));
 }

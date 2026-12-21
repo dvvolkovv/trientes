@@ -7327,7 +7327,7 @@
       "removeConfirm": "移除—请再次点击",
       "save": "保存",
       "cancel": "取消",
-      "rowPrice": "{price, number} {currency} / {unit}",
+      "rowPrice": "{price, number} {currency} / 每{unit}",
       "rowDiscount": "−{percent}%",
       "fromQty": "从 {qty} 起",
       "period": "{from} — {to}",
@@ -7357,7 +7357,7 @@
       "selfQty": "数量",
       "selfCountry": "销售国家",
       "selfCountryAny": "未指定",
-      "selfPrice": "{price, number} {currency} / {unit}",
+      "selfPrice": "{price, number} {currency} / 每{unit}",
       "selfNoRows": "制造商尚未发布该商品的批发价目表。",
       "selfNoPrice": "没有适用于该数量和国家的价格行。",
       "selfPaymentNote": "这是制造商的批发价。付款在平台外进行；采购订单仅记录已达成的约定。",
@@ -8489,6 +8489,7 @@
       "COMPANY_MODULE_SET": "Cabinet 模块已切换",
       "COMPANY_MODE_SET": "工作模式已切换",
       "CLASS_GROUP_MESSAGE": "向课程群发送了消息",
+      "CLASS_HOMEWORK_SENT": "课后布置的作业",
       "CLASS_GROUP_REMINDED": "向课程群发送了提醒",
       "CLASS_CONTACTS_REQUESTED": "向学员请求了联系方式",
       "SALE_TERMS_SAVED": "销售条款已编辑",
@@ -10747,7 +10748,7 @@
       "declineConfirm": "带理由退回",
       "signNote": "签署是带时间戳的点击：本版本的支付服务不冻结任何金额。",
       "noMoneyNote": "合计由我们根据各行计算。不冻结任何金额：客户直接向你付款。",
-      "lineFormat": "{qty} × {price} / {unit}",
+      "lineFormat": "{qty} × {price} / 每{unit}",
       "openReplace": "重新拟定报价"
     },
     "rate": {
@@ -11224,6 +11225,10 @@
     },
     "praise": {
       "got": "你在本课中的作业得到了老师的表扬。"
+    },
+    "homework": {
+      "pointer": "作业：{count} · 标记完成：{done}",
+      "open": "打开与老师的对话"
     }
   },
   "cabinetClasses": {
@@ -11535,6 +11540,53 @@
         "other_company": "此票属于另一家工作室",
         "other_slot": "这是一张其他课程的票：{product}, {day} · {time}",
         "slot_cancelled": "此课程已取消"
+      }
+    },
+    "homework": {
+      "heading": "本课的作业",
+      "hint": "每个人会在各自的对话中收到一份作业。本班每天最多布置三份作业",
+      "give": "布置作业",
+      "giveSelected": "为所选对象布置作业 ({count})",
+      "toCount": "接收人：{count}",
+      "placeholder": "例如：每天练习呼吸十分钟，然后做两个站立体式",
+      "linkHint": "视频或材料的链接。我们不接受视频文件——请改为提供链接",
+      "addPhoto": "添加照片",
+      "photosPicked": "照片：{count}",
+      "send": "发送作业",
+      "cancel": "取消",
+      "quotaSpent": "你今天已经为本班布置了三次作业——下一次要等到明天",
+      "doneSent": "已发送：{count} · 已跳过：{skipped}",
+      "toGroup": "布置给整个小组",
+      "toOne": "布置给一名学生",
+      "doneOf": "标记完成：{done}/{total}",
+      "chipDone": "已完成",
+      "chipWaiting": "待完成",
+      "chipUndelivered": "未提交",
+      "undeliveredHint": "由学生结束的对话不会提交作业——请通过其他方式告知他们",
+      "photos": "照片：{count}",
+      "fromTeacher": "老师布置的作业",
+      "fromTeacherGroup": "布置给全班的作业",
+      "markDone": "标记为已完成",
+      "undo": "改为未完成",
+      "doneByStudent": "已被学生标记为完成",
+      "notDoneYet": "尚未标记为完成",
+      "pointer": "作业：{count} · 标记完成：{done}",
+      "open": "打开对话",
+      "err": {
+        "unauth": "请重新登录",
+        "forbidden": "你不是本班的负责人",
+        "not_found": "我们找不到这个班级",
+        "empty": "请先至少选择一个人",
+        "too_many": "一次选择的照片太多了",
+        "too_many_today": "你今天已经为本班布置了三次作业——下一次要等到明天",
+        "body_required": "请先写出作业内容",
+        "body_too_long": "这份作业内容太长了",
+        "link_invalid": "这个链接看起来不像 https 地址",
+        "link_in_body": "请从正文中删除链接——有单独的链接字段",
+        "too_large": "这张照片太大了",
+        "bad_type": "只支持 PNG、JPEG 或 WebP 照片。视频请以链接形式添加",
+        "bad_form": "我们无法识别这个表单",
+        "failed": "我们没能发送这份作业"
       }
     }
   },

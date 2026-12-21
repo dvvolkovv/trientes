@@ -186,6 +186,9 @@ model User {
   studentNotesWritten      ClassStudentNote[]       @relation("ClassStudentNoteAuthor")
   contactSharesGiven       StudentContactShare[]    @relation("ContactShareStudent")
   contactSharesRequested   StudentContactShare[]    @relation("ContactShareRequester")
+  /// Домашние задания: что я задал как преподаватель и что задано мне (слайс HS).
+  homeworkAuthored         ClassHomework[]          @relation("HomeworkAuthor")
+  homeworkTasks            ClassHomeworkTask[]      @relation("HomeworkTaskStudent")
   passesHeld               Pass[]                   @relation("PassHolder")
   passesIssued             Pass[]                   @relation("PassIssuedBy")
   /// Подарки билетов и абонементов (слайс HR): что я подарил, что мне адресовано, что я принял.
@@ -1203,6 +1206,8 @@ model Company {
   memberInvites       CompanyMemberInvite[]
   serviceOrders       ServiceOrder[]
   classSlots          ClassSlot[]
+  /// Домашние задания, заданные от имени этого предприятия (слайс HS).
+  homework            ClassHomework[]
   studentNotes        ClassStudentNote[]      @relation("ClassStudentNoteCompany")
   contactShares       StudentContactShare[]   @relation("ContactShareCompany")
   legalName           String
@@ -5739,6 +5744,11 @@ model SpecialistMessage {
   geoLon   Float?
   geoLabel String?
 
+  /// Задача домашнего задания, доставленная этим сообщением (слайс HS). Колонки у
+  /// сообщения нет: задание находится **через задачу**, и у состояния отметки остаётся
+  /// один автор (правило BI).
+  homeworkTask ClassHomeworkTask? @relation("HomeworkTaskMessage")
+
   createdAt DateTime @default(now())
 
   @@index([threadId, createdAt])
@@ -6245,6 +6255,9 @@ model ClassSlot {
   /// Пометка «по занятию» в личной нитке с преподавателем (слайс FK).
   proMessages SpecialistMessage[] @relation("SpecialistMessageSlot")
 
+  /// Домашние задания по этому занятию (слайс HS).
+  homework ClassHomework[]
+
   @@index([offerId, startsAt])
   @@index([productId, status, startsAt])
   @@index([companyId, startsAt])
@@ -6364,6 +6377,9 @@ model ClassBooking {
   /// Подарки этого билета (слайс HR). Живой — один, отозванные и принятые остаются следом
   /// передачи владения.
   gifts Gift[] @relation("GiftBooking")
+
+  /// Задачи домашнего задания по этой записи (слайс HS).
+  homeworkTasks ClassHomeworkTask[] @relation("HomeworkTaskBooking")
 
   @@unique([slotId, userId])
   @@index([userId, createdAt])
@@ -8746,4 +8762,82 @@ model AccountingPeriodClose {
 
   @@unique([companyId, month])
   @@index([companyId, closedAt])
+}
+
+/// Домашнее задание после занятия (слайс HS, ТЗ «Обратная связь в обе стороны»).
+///
+/// Само задание — одна строка: текст, ссылка и фото лежат **один раз**, а отметка
+/// «сделано» живёт у получателя (`ClassHomeworkTask`). Копировать текст по человеку
+/// значило бы завести N авторов одного утверждения преподавателя (правило BI).
+///
+/// Доставляется **в нитку** «человек ↔ преподаватель» той же дверью, что рассылка группе
+/// (`postAsSpecialist`): шестой модели переписки проект не заводит (отказы BP, BQ, DB,
+/// DN, ED, FF). Не правится и не отменяется — ошибку исправляют новым заданием
+/// (дословно правило BP о сообщении).
+model ClassHomework {
+  id String @id @default(cuid())
+
+  slotId String
+  slot   ClassSlot @relation(fields: [slotId], references: [id], onDelete: Cascade)
+
+  companyId String
+  company   Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  /// Автор снимается `SET NULL`: уборка AU уже упиралась в `RESTRICT` у `AdminAuditLog`.
+  authorUserId String?
+  author       User?   @relation("HomeworkAuthor", fields: [authorUserId], references: [id], onDelete: SetNull)
+
+  body String @db.Text
+
+  /// Ссылка на ролик или материал. Видео **нашим файлом не принимаем** (разборы DE и FP:
+  /// приватную отдачу делает Node без `Range`), и ТЗ называет ссылку рядом с видео.
+  linkUrl String?
+
+  /// Фото задания. Лежат приватно (`CLASS_HOMEWORK_ROOT`) у **задания**, а не у
+  /// сообщения: группе уходит N сообщений, и файлы пришлось бы копировать N раз.
+  attachments Json?
+
+  /// Намерение автора: задано всей группе или лично. Числом получателей не выводится —
+  /// группа бывает из одного человека.
+  toGroup Boolean @default(false)
+
+  createdAt DateTime @default(now())
+
+  tasks ClassHomeworkTask[]
+
+  @@index([slotId, createdAt])
+  @@index([companyId, createdAt])
+}
+
+/// Задача домашнего задания: задание глазами одного ученика (слайс HS).
+///
+/// Отметку «сделано» ставит он сам и **может её снять**: это его слово о своей работе, и
+/// промах пальцем не должен держаться вечно (прецеденты AX и HQ, где нажатие той же
+/// кнопки снимает). Вести преподавателю об отметке не шлём — восемь нажатий за вечер это
+/// восемь уведомлений об одном занятии (правила BG, BP); он видит счёт в рабочем листе.
+model ClassHomeworkTask {
+  id String @id @default(cuid())
+
+  homeworkId String
+  homework   ClassHomework @relation(fields: [homeworkId], references: [id], onDelete: Cascade)
+
+  studentUserId String
+  student       User   @relation("HomeworkTaskStudent", fields: [studentUserId], references: [id], onDelete: Cascade)
+
+  /// Запись, по которой задание дано. Рвётся, а не каскадит: снятая запись задание не
+  /// уносит — человек его уже получил.
+  bookingId String?
+  booking   ClassBooking? @relation("HomeworkTaskBooking", fields: [bookingId], references: [id], onDelete: SetNull)
+
+  /// Сообщение нитки, которым задание доставлено. Через него нитка находит задание —
+  /// у состояния отметки один автор (правило BI).
+  messageId String?            @unique
+  message   SpecialistMessage? @relation("HomeworkTaskMessage", fields: [messageId], references: [id], onDelete: SetNull)
+
+  doneAt DateTime?
+
+  createdAt DateTime @default(now())
+
+  @@unique([homeworkId, studentUserId])
+  @@index([studentUserId, doneAt])
 }

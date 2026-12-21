@@ -1655,7 +1655,7 @@
     "filterAllTypes": "Wszystkie typy",
     "filterAllCountries": "Wszystkie kraje",
     "filterAllRanks": "Wszystkie rangi",
-    "filterTopN": "Top {n}",
+    "filterTopN": "Najlepsze {n}",
     "clear": "Wyczyść"
   },
   "exchangeCard": {
@@ -8489,6 +8489,7 @@
       "COMPANY_MODULE_SET": "Przełączono moduł panelu",
       "COMPANY_MODE_SET": "Przełączono tryb pracy",
       "CLASS_GROUP_MESSAGE": "Napisano do grupy zajęciowej",
+      "CLASS_HOMEWORK_SENT": "Praca domowa zadana po zajęciach",
       "CLASS_GROUP_REMINDED": "Przypomniano grupie zajęciowej",
       "CLASS_CONTACTS_REQUESTED": "Poproszono uczestnika o dane kontaktowe",
       "SALE_TERMS_SAVED": "Edytowano zasady sprzedaży",
@@ -11224,6 +11225,10 @@
     },
     "praise": {
       "got": "Twoja praca na tych zajęciach została pochwalona przez nauczyciela"
+    },
+    "homework": {
+      "pointer": "Zadania: {count} · oznaczone jako zrobione: {done}",
+      "open": "Otwórz rozmowę z nauczycielem"
     }
   },
   "cabinetClasses": {
@@ -11535,6 +11540,53 @@
         "other_company": "Ten bilet należy do innego studia",
         "other_slot": "To jest bilet na inne zajęcia: {product}, {day} · {time}",
         "slot_cancelled": "Te zajęcia zostały odwołane"
+      }
+    },
+    "homework": {
+      "heading": "Zadania na te zajęcia",
+      "hint": "Jedno zadanie trafia do każdej osoby w jej własnej rozmowie. Maksymalnie trzy dziennie dla tych zajęć",
+      "give": "Ustaw pracę domową",
+      "giveSelected": "Ustaw pracę domową dla wybranych ({count})",
+      "toCount": "Odbiorcy: {count}",
+      "placeholder": "Na przykład: ćwicz oddech przez dziesięć minut dziennie, potem dwie pozycje stojące",
+      "linkHint": "Link do wideo lub materiału. Nie przyjmujemy wideo jako pliku — podaj link zamiast tego",
+      "addPhoto": "Dodaj zdjęcie",
+      "photosPicked": "Zdjęcia: {count}",
+      "send": "Wyślij pracę domową",
+      "cancel": "Anuluj",
+      "quotaSpent": "Ustawiłeś dziś trzy zadania domowe dla tych zajęć — kolejne możesz wysłać jutro",
+      "doneSent": "Wysłane: {count} · pominięte: {skipped}",
+      "toGroup": "Zadane całej grupie",
+      "toOne": "Zadane jednej osobie",
+      "doneOf": "Oznaczone jako zrobione: {done} z {total}",
+      "chipDone": "zrobione",
+      "chipWaiting": "oczekuje",
+      "chipUndelivered": "nieoddane",
+      "undeliveredHint": "Rozmowa zamknięta przez ucznia nie przyjmuje pracy domowej — przekaż mu ją w inny sposób",
+      "photos": "Zdjęcia: {count}",
+      "fromTeacher": "Praca domowa od nauczyciela",
+      "fromTeacherGroup": "Praca domowa dla grupy",
+      "markDone": "Oznacz jako zrobione",
+      "undo": "Jednak niezrobione",
+      "doneByStudent": "Oznaczone jako wykonane przez ucznia.",
+      "notDoneYet": "Jeszcze nie oznaczone jako zrobione",
+      "pointer": "Zadania: {count} · oznaczone jako zrobione: {done}",
+      "open": "Otwórz rozmowę",
+      "err": {
+        "unauth": "Zaloguj się ponownie",
+        "forbidden": "Nie prowadzisz tych zajęć",
+        "not_found": "Nie możemy znaleźć tych zajęć",
+        "empty": "Najpierw wybierz przynajmniej jedną osobę",
+        "too_many": "Za dużo zdjęć naraz",
+        "too_many_today": "Ustawiłeś dziś trzy zadania domowe dla tych zajęć — kolejne możesz wysłać jutro",
+        "body_required": "Najpierw wpisz zadanie",
+        "body_too_long": "To zadanie jest za długie",
+        "link_invalid": "Ten link nie wygląda na adres https",
+        "link_in_body": "Usuń link z tekstu — jest na niego osobne pole",
+        "too_large": "To zdjęcie jest za duże",
+        "bad_type": "Tylko zdjęcia PNG, JPEG lub WebP. Wideo wklej jako link",
+        "bad_form": "Nie zrozumieliśmy tego formularza",
+        "failed": "Nie udało się wysłać pracy domowej"
       }
     }
   },
@@ -13560,7 +13612,7 @@
     "contractNo": "Umowa nr {no}",
     "workDays": "Dni robocze: {count}",
     "workHours": "Godziny: {value}",
-    "hoursValue": "{hours} h {minutes} min",
+    "hoursValue": "{hours} godz {minutes} min",
     "accrual": "Naliczenie: {value}",
     "accrualNone": {
       "no_rate": "Brak stawki w umowie — nie ma czego liczyć",

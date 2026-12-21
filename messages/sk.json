@@ -8489,6 +8489,7 @@
       "COMPANY_MODULE_SET": "Modul profilu prepnutý",
       "COMPANY_MODE_SET": "Pracovný režim prepnutý",
       "CLASS_GROUP_MESSAGE": "Napísal do triednej skupiny",
+      "CLASS_HOMEWORK_SENT": "Domáca úloha zadaná po hodine",
       "CLASS_GROUP_REMINDED": "Pripomenul triede",
       "CLASS_CONTACTS_REQUESTED": "Požiadal študenta o kontakty",
       "SALE_TERMS_SAVED": "Podmienky predaja upravené",
@@ -11224,6 +11225,10 @@
     },
     "praise": {
       "got": "Vašu prácu v tejto hodine učiteľ pochválil"
+    },
+    "homework": {
+      "pointer": "Úlohy: {count} · označené ako splnené: {done}",
+      "open": "Otvoriť konverzáciu s učiteľom"
     }
   },
   "cabinetClasses": {
@@ -11535,6 +11540,53 @@
         "other_company": "Tento lístok patrí inému štúdiu",
         "other_slot": "Toto je lístok na inú hodinu: {product}, {day} · {time}",
         "slot_cancelled": "Táto hodina bola zrušená"
+      }
+    },
+    "homework": {
+      "heading": "Úlohy pre túto hodinu",
+      "hint": "Jedno zadanie ide každému do jeho vlastnej konverzácie. Najviac tri denne pre túto triedu.",
+      "give": "Zadať domácu úlohu",
+      "giveSelected": "Zadať domácu úlohu vybraným ({count})",
+      "toCount": "Príjemcovia: {count}",
+      "placeholder": "Napríklad: cvičiť dýchanie desať minút denne a potom dve stojacie pozície",
+      "linkHint": "Odkaz na video alebo materiál. Video ako súbor neprijímame — pošlite radšej odkaz.",
+      "addPhoto": "Pridať fotografiu",
+      "photosPicked": "Fotografie: {count}",
+      "send": "Odoslať domácu úlohu",
+      "cancel": "Zrušiť",
+      "quotaSpent": "Dnes ste pre túto triedu zadali tri zadania — ďalšie môžete poslať zajtra.",
+      "doneSent": "Odoslané: {count} · preskočené: {skipped}",
+      "toGroup": "Zadané celej skupine",
+      "toOne": "Zadané jednej osobe",
+      "doneOf": "Označené ako splnené: {done} z {total}",
+      "chipDone": "hotovo",
+      "chipWaiting": "čaká sa",
+      "chipUndelivered": "nedodané",
+      "undeliveredHint": "Konverzácia ukončená študentom neodošle domácu úlohu — dajte mu ju iným spôsobom",
+      "photos": "Fotografie: {count}",
+      "fromTeacher": "Domáca úloha od učiteľa",
+      "fromTeacherGroup": "Domáca úloha pre skupinu",
+      "markDone": "Označiť ako splnené",
+      "undo": "Predsa len nesplnené",
+      "doneByStudent": "Označené študentom ako hotové",
+      "notDoneYet": "Zatiaľ neoznačené ako splnené.",
+      "pointer": "Zadania: {count} · označené ako splnené: {done}",
+      "open": "Otvoriť konverzáciu",
+      "err": {
+        "unauth": "Prihláste sa, prosím, znova.",
+        "forbidden": "Túto triedu nevediete.",
+        "not_found": "Túto triedu sa nám nepodarilo nájsť.",
+        "empty": "Najprv vyberte aspoň jednu osobu.",
+        "too_many": "To je naraz príliš veľa fotografií.",
+        "too_many_today": "Dnes ste pre túto triedu zadali tri zadania — ďalšie môžete poslať zajtra.",
+        "body_required": "Najprv napíšte zadanie.",
+        "body_too_long": "Zadanie je príliš dlhé.",
+        "link_invalid": "Tento odkaz nevyzerá ako https adresa.",
+        "link_in_body": "Odstráňte odkaz z textu — je naň samostatné pole.",
+        "too_large": "Tá fotografia je príliš veľká",
+        "bad_type": "Iba fotografie PNG, JPEG alebo WebP. Video vložte ako odkaz",
+        "bad_form": "Tomuto formuláru sme nerozumeli",
+        "failed": "Domácu úlohu sa nepodarilo odoslať"
       }
     }
   },

@@ -8489,6 +8489,7 @@
       "COMPANY_MODULE_SET": "Kabine modülü değiştirildi",
       "COMPANY_MODE_SET": "Çalışma modu değiştirildi",
       "CLASS_GROUP_MESSAGE": "Sınıf grubuna yazdı",
+      "CLASS_HOMEWORK_SENT": "Dersten sonra verilen ödev",
       "CLASS_GROUP_REMINDED": "Sınıfa hatırlatma gönderdi",
       "CLASS_CONTACTS_REQUESTED": "Bir öğrenciden iletişim bilgilerini istedi",
       "SALE_TERMS_SAVED": "Satış koşulları düzenlendi",
@@ -11224,6 +11225,10 @@
     },
     "praise": {
       "got": "Bu dersteki çalışmalarınız öğretmen tarafından övüldü"
+    },
+    "homework": {
+      "pointer": "Görevler: {count} · tamamlandı işaretlenen: {done}",
+      "open": "Öğretmenle konuşmayı aç"
     }
   },
   "cabinetClasses": {
@@ -11535,6 +11540,53 @@
         "other_company": "Bu bilet başka bir stüdyoya ait",
         "other_slot": "Bu başka bir sınıfın bileti: {product}, {day} · {time}",
         "slot_cancelled": "Bu sınıf iptal edildi"
+      }
+    },
+    "homework": {
+      "heading": "Bu ders için ödevler",
+      "hint": "Bir görev herkesin kendi sohbetine gider. Bu sınıf için günde en fazla üç tane.",
+      "give": "Ödev ver",
+      "giveSelected": "Seçilene ödev ver ({count})",
+      "toCount": "Alıcılar: {count}",
+      "placeholder": "Örneğin: günde on dakika nefes çalışması yap, sonra iki ayakta duruşu uygula",
+      "linkHint": "Bir video veya materyal bağlantısı. Video dosya olarak kabul etmiyoruz — bunun yerine bağlantıyı verin.",
+      "addPhoto": "Fotoğraf ekle",
+      "photosPicked": "Fotoğraf: {count}",
+      "send": "Ödevi gönder",
+      "cancel": "İptal",
+      "quotaSpent": "Bugün bu sınıf için üç görev verdiniz — bir sonrakini yarın gönderebilirsiniz.",
+      "doneSent": "Gönderildi: {count} · atlandı: {skipped}",
+      "toGroup": "Tüm gruba verildi",
+      "toOne": "Bir kişiye verildi",
+      "doneOf": "Tamamlandı olarak işaretlenen: {done} / {total}",
+      "chipDone": "tamamlandı",
+      "chipWaiting": "bekliyor",
+      "chipUndelivered": "teslim edilmedi",
+      "undeliveredHint": "Öğrenci tarafından kapatılan bir konuşma ödevi teslim etmiş sayılmaz — ona başka bir yoldan söyleyin",
+      "photos": "Fotoğraflar: {count}",
+      "fromTeacher": "Öğretmenden ödev",
+      "fromTeacherGroup": "Grup için ödev",
+      "markDone": "Tamamlandı olarak işaretle",
+      "undo": "Yapılmadı olarak işaretle",
+      "doneByStudent": "Öğrenci tarafından yapıldı olarak işaretlendi",
+      "notDoneYet": "Henüz tamamlandı olarak işaretlenmedi.",
+      "pointer": "Ödevler: {count} · tamamlandı olarak işaretlenen: {done}",
+      "open": "Sohbeti aç",
+      "err": {
+        "unauth": "Lütfen yeniden oturum açın.",
+        "forbidden": "Bu sınıfı siz yürütmüyorsunuz.",
+        "not_found": "Bu sınıfı bulamadık.",
+        "empty": "Önce en az bir kişi seçin.",
+        "too_many": "Bu, aynı anda çok fazla fotoğraf.",
+        "too_many_today": "Bugün bu sınıf için üç ödev verdiniz — bir sonrakini yarın verebilirsiniz.",
+        "body_required": "Önce ödevi yazın.",
+        "body_too_long": "Ödev çok uzun.",
+        "link_invalid": "Bu bağlantı bir https adresine benzemiyor.",
+        "link_in_body": "Bağlantıyı metinden çıkarın — bunun için ayrı bir alan var.",
+        "too_large": "Bu fotoğraf çok büyük.",
+        "bad_type": "Yalnızca PNG, JPEG veya WebP fotoğraflar. Video bağlantı olarak eklenir.",
+        "bad_form": "Bu formu anlayamadık.",
+        "failed": "Ödevi gönderemedik."
       }
     }
   },

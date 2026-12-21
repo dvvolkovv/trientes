@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { proViewRows } from "@/lib/specialists/view-rows";
 import Link from "next/link";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { requireCabinetUser } from "@/lib/cabinet/viewer";
@@ -47,22 +48,7 @@ export default async function ProThreadPage({
         blocked={view.blocked}
         blockedBySide={view.blockedBySide}
         blockReason={view.blockReason}
-        rows={view.messages.map((m) => ({
-          id: m.id,
-          side: m.side,
-          body: m.body,
-          deleted: m.deleted,
-          createdAt: m.createdAt.toISOString(),
-          mine: m.mine,
-          orderId: m.orderId,
-          orderEvent: m.orderEvent,
-          orderNumber: m.orderNumber,
-          slot: m.slot
-            ? { name: m.slot.name, startsAt: m.slot.startsAt.toISOString(), timezone: m.slot.timezone }
-            : null,
-          attachments: m.attachments,
-          geo: m.geo,
-        }))}
+        rows={proViewRows(view.messages)}
       />
     </CabinetSectionShell>
   );

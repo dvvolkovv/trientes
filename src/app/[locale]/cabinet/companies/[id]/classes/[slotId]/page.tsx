@@ -3,7 +3,8 @@ import { notFound, redirect } from "next/navigation";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { getViewerCompanyById, canEditSection } from "@/lib/business";
 import { pointScopeAllows } from "@/lib/company-team/permissions";
-import { readRosterExtras, readSlotForCabinet } from "@/lib/classes/read";
+import { countHomeworkToday, readRosterExtras, readSlotForCabinet, readSlotHomework } from "@/lib/classes/read";
+import { homeworkQuotaLeft } from "@/lib/classes/homework";
 import { rosterIdentity } from "@/lib/classes/roster";
 import { instructorToStudentAllowed } from "@/lib/classes/instructor-chat";
 import { RosterBoard } from "@/components/classes/roster-board";
@@ -61,6 +62,12 @@ export default async function ClassSlotPage({
     slotId: slot.id,
     userIds: slot.bookings.map((b) => b.user.id),
   });
+  // Домашние задания (слайс HS): список с отметками и остаток суточной квоты — оба
+  // одним запросом на страницу, а не запросом на задание (дефект AD).
+  const [homework, homeworkToday] = await Promise.all([
+    readSlotHomework(slot.id),
+    countHomeworkToday(slot.id),
+  ]);
   const manages = slotManagedBy(slot, { userId, canEdit });
   const rows = buildRosterRows({
     bookings: slot.bookings,
@@ -158,9 +165,74 @@ export default async function ClassSlotPage({
           slotId={slot.id}
           rows={rows}
           groupSendBlocked={groupBlocked}
+          homeworkQuotaLeft={homeworkQuotaLeft(homeworkToday)}
           locale={locale}
         />
       </section>
+
+      {/* Домашние задания этого занятия (слайс HS). Задание не правится и не
+          отменяется — ошибку исправляют новым (дословно правило BP о сообщении), поэтому
+          кнопок у строки нет: здесь видно, что задано и кто отметил «сделано». */}
+      {homework.length > 0 ? (
+        <section className="mb-8">
+          <h2 className="mb-3 text-xs uppercase tracking-[0.2em] text-muted">{t("homework.heading")}</h2>
+          <ul className="flex flex-col gap-2">
+            {homework.map((h) => (
+              <li key={h.view.id} className="rounded-[18px] border border-hairline bg-card p-3">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <span className="text-[13px] font-semibold">
+                    {h.view.toGroup ? t("homework.toGroup") : t("homework.toOne")}
+                  </span>
+                  <span className="num text-[13px]">{t("homework.doneOf", { done: h.done, total: h.total })}</span>
+                </div>
+                <p className="mt-2 whitespace-pre-line text-[13px]">{h.view.body}</p>
+                {h.view.linkUrl ? (
+                  <a
+                    href={h.view.linkUrl}
+                    target="_blank"
+                    rel="nofollow noopener noreferrer"
+                    className="mt-2 inline-block break-all text-[13px] text-accent"
+                  >
+                    {h.view.linkUrl}
+                  </a>
+                ) : null}
+                {h.view.photos.length > 0 ? (
+                  <p className="num mt-2 text-[12.5px] text-muted">
+                    {t("homework.photos", { count: h.view.photos.length })}
+                  </p>
+                ) : null}
+                {/* Знак без слов не читается (правило AI): «✓» и «—» рядом с логином
+                    были загадкой, а «Выполнил(а)» обязывает к роду (правило DI/DV) —
+                    поэтому чип с логином и коротким словом состояния. */}
+                <p className="mt-2 flex flex-wrap gap-1.5">
+                  {h.rows.map((r) => (
+                    <span
+                      key={r.login}
+                      className={`num rounded-full border px-2 py-0.5 text-[12px] ${
+                        !r.delivered
+                          ? "border-down/50 text-down"
+                          : r.done
+                            ? "border-up/50 text-up"
+                            : "border-hairline text-muted"
+                      }`}
+                    >
+                      {r.login} ·{" "}
+                      {!r.delivered
+                        ? t("homework.chipUndelivered")
+                        : r.done
+                          ? t("homework.chipDone")
+                          : t("homework.chipWaiting")}
+                    </span>
+                  ))}
+                </p>
+                {h.rows.some((r) => !r.delivered) ? (
+                  <p className="mt-1 text-[12px] text-muted">{t("homework.undeliveredHint")}</p>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       {/* Очередь на место (слайс EA): продавцу видно, сколько людей ждёт и кто именно —
           `@именами входа`, как записавшиеся (наружу человек виден именем входа, BT). */}

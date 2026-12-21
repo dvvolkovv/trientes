@@ -233,6 +233,8 @@ export const COMPANY_ACTIONS = [
   /// имени студии, и «кто и когда» по ним читается тут; просьба о контактах — доступ к
   /// персональным данным, и её след тем более нужен.
   "CLASS_GROUP_MESSAGE",
+  /// Домашнее задание после занятия (слайс HS).
+  "CLASS_HOMEWORK_SENT",
   "CLASS_GROUP_REMINDED",
   "CLASS_CONTACTS_REQUESTED",
   "WEBHOOK_CREATED",

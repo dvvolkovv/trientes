@@ -14,6 +14,7 @@ import { PUBLIC_SLOTS_SHOWN, seatsLeft } from "@/lib/classes/rules";
 import { payMethodsFor } from "@/lib/classes/payment";
 import { livePlatformLabel, liveUrlOf, opensMinutesOf } from "@/lib/classes/live";
 import { attrValueOf, pickAttributes } from "@/lib/products/variants";
+import { doneCount, homeworkView, type HomeworkView } from "@/lib/classes/homework";
 
 /**
  * Паспорт занятия для «моих записей» и билета: название, адрес и характеристики — свои и
@@ -491,6 +492,13 @@ export async function readMyBookings(userId: string, take = 50) {
       /// покрытый абонементом билет не дарится, иначе получатель ходит по чужому абонементу.
       markedAt: true,
       passVisit: { where: { revertedAt: null }, select: { id: true }, take: 1 },
+      /// Домашние задания по этой записи (слайс HS) — **строкой-указателем**: текст,
+      /// фото и отметка живут в нитке, и второй экран задания означал бы два места
+      /// одного факта (правило CV, приём указателя BM).
+      homeworkTasks: {
+        select: { id: true, doneAt: true, message: { select: { threadId: true } } },
+        orderBy: { createdAt: "desc" },
+      },
       /// Заказ оплаты: по нему человек возвращается на страницу платежа, если закрыл её.
       shopOrders: { select: { number: true, status: true }, orderBy: { createdAt: "desc" }, take: 1 },
       slot: {
@@ -828,4 +836,65 @@ export async function readRosterExtras(input: {
     ),
     lastVisit,
   };
+}
+
+/**
+ * Домашние задания этого занятия для рабочего листа (слайс HS).
+ *
+ * Одним запросом на страницу, а не запросом на задание (дефект производительности AD).
+ * Состояние отметки читается на момент показа: снял ученик — счёт изменился тем же
+ * запросом (приём согласий FJ).
+ */
+export async function readSlotHomework(slotId: string): Promise<
+  {
+    view: HomeworkView;
+    author: string | null;
+    total: number;
+    done: number;
+    /** Кто отметил — `@именами входа`: наружу человек виден именем входа (решение BT). */
+    rows: { login: string; done: boolean; delivered: boolean }[];
+  }[]
+> {
+  const rows = await prisma.classHomework.findMany({
+    where: { slotId },
+    orderBy: { createdAt: "desc" },
+    take: 20,
+    select: {
+      id: true,
+      body: true,
+      linkUrl: true,
+      attachments: true,
+      toGroup: true,
+      createdAt: true,
+      author: { select: { username: true } },
+      tasks: {
+        select: { doneAt: true, messageId: true, student: { select: { username: true } } },
+        orderBy: { createdAt: "asc" },
+      },
+    },
+  });
+  return rows.map((r) => ({
+    view: homeworkView(r),
+    author: r.author?.username ?? null,
+    total: r.tasks.length,
+    done: doneCount(r.tasks),
+    // Не доставленное задание (нитка закрыта собеседником) — **своё** состояние, а не
+    // «ожидает»: иначе счёт говорил бы, что человек не сделал, тогда как он его не
+    // получал (правила BG и BK — пропущенного надо назвать).
+    rows: r.tasks.map((t) => ({
+      login: `@${t.student.username ?? "—"}`,
+      done: t.doneAt !== null,
+      delivered: t.messageId !== null,
+    })),
+  }));
+}
+
+/**
+ * Сколько заданий по этому занятию задано сегодня — потолок считается **до** работы
+ * (приём BC), и кнопка гаснет со словами, а не молчит (правило BG).
+ */
+export async function countHomeworkToday(slotId: string): Promise<number> {
+  const dayStart = new Date();
+  dayStart.setUTCHours(0, 0, 0, 0);
+  return prisma.classHomework.count({ where: { slotId, createdAt: { gte: dayStart } } });
 }

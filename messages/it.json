@@ -17,7 +17,7 @@
     "themeDark": "Scuro",
     "themeSystem": "Sistema",
     "markets": "Mercati",
-    "business": "Business",
+    "business": "Aziende",
     "cabinet": "Area personale",
     "fintech": "Fintech",
     "companies": "Aziende",
@@ -1434,7 +1434,7 @@
       "openPassport": "Apri il passaporto"
     },
     "appearance": {
-      "kicker": "Admin",
+      "kicker": "Amministrazione",
       "title": "Colori delle sezioni",
       "subtitle": "Dai a ogni sezione un colore di bordo che riconoscerai. La scelta è solo tua — gli altri membri dello staff hanno la propria.",
       "reset": "Reimposta tutti i colori"
@@ -5737,7 +5737,7 @@
       "termsPlace": "Disponibile in {place}",
       "close": "Chiudi",
       "termsRead": "Leggi ad alta voce",
-      "termsStop": "Stop",
+      "termsStop": "Interrompi",
       "rightsClaim": "Segnalazione di diritti su questo materiale",
       "aiPhoto": "AI"
     },
@@ -8489,6 +8489,7 @@
       "COMPANY_MODULE_SET": "Modulo dell'area aziendale cambiato",
       "COMPANY_MODE_SET": "Modalità di lavoro cambiata",
       "CLASS_GROUP_MESSAGE": "Ha scritto al gruppo della lezione",
+      "CLASS_HOMEWORK_SENT": "Compiti assegnati dopo la lezione",
       "CLASS_GROUP_REMINDED": "Ha mandato un promemoria alla lezione",
       "CLASS_CONTACTS_REQUESTED": "Ha chiesto i contatti a uno studente",
       "SALE_TERMS_SAVED": "Condizioni di vendita modificate",
@@ -11224,6 +11225,10 @@
     },
     "praise": {
       "got": "Il tuo lavoro in questa lezione è stato elogiato dall'insegnante"
+    },
+    "homework": {
+      "pointer": "Assegnazioni: {count} · segnate come fatte: {done}",
+      "open": "Apri la conversazione con l'insegnante"
     }
   },
   "cabinetClasses": {
@@ -11535,6 +11540,53 @@
         "other_company": "Questo biglietto appartiene a un altro studio",
         "other_slot": "Questo è un biglietto per un'altra lezione: {product}, {day} · {time}",
         "slot_cancelled": "Questa lezione è stata annullata"
+      }
+    },
+    "homework": {
+      "heading": "Compiti per questa lezione",
+      "hint": "Ogni incarico va a ciascuna persona nella propria conversazione. Fino a tre al giorno per questa lezione",
+      "give": "Imposta compiti",
+      "giveSelected": "Imposta compiti per i selezionati ({count})",
+      "toCount": "Destinatari: {count}",
+      "placeholder": "Per esempio: esercitati con la respirazione per dieci minuti al giorno, poi le due posizioni in piedi",
+      "linkHint": "Un link a un video o a un materiale. Non accettiamo video come file — inserisci invece il link.",
+      "addPhoto": "Aggiungi una foto",
+      "photosPicked": "Foto: {count}",
+      "send": "Invia il compito",
+      "cancel": "Annulla",
+      "quotaSpent": "Hai già assegnato tre compiti per questa lezione oggi — il prossimo potrà partire domani.",
+      "doneSent": "Inviati: {count} · saltati: {skipped}",
+      "toGroup": "Assegnato a tutto il gruppo",
+      "toOne": "Assegnato a una persona",
+      "doneOf": "Contrassegnati come fatti: {done} su {total}",
+      "chipDone": "completato",
+      "chipWaiting": "in attesa",
+      "chipUndelivered": "non consegnato",
+      "undeliveredHint": "Una conversazione chiusa dallo studente non porta il compito — diglielo in un altro modo",
+      "photos": "Foto: {count}",
+      "fromTeacher": "Compito dell’insegnante",
+      "fromTeacherGroup": "Compito per il gruppo",
+      "markDone": "Segna come fatto",
+      "undo": "Non fatto dopo tutto",
+      "doneByStudent": "Contrassegnato come svolto dallo studente",
+      "notDoneYet": "Non ancora contrassegnato come fatto.",
+      "pointer": "Compiti: {count} · contrassegnati come fatti: {done}",
+      "open": "Apri la conversazione",
+      "err": {
+        "unauth": "Per favore accedi di nuovo.",
+        "forbidden": "Non gestisci tu questa lezione.",
+        "not_found": "Non siamo riusciti a trovare questa lezione.",
+        "empty": "Scegli prima almeno una persona.",
+        "too_many": "Sono troppe foto in una volta sola.",
+        "too_many_today": "Hai già assegnato tre compiti per questa lezione oggi — il prossimo potrà partire domani.",
+        "body_required": "Scrivi prima il compito.",
+        "body_too_long": "Il compito è troppo lungo.",
+        "link_invalid": "Quel link non sembra un indirizzo https.",
+        "link_in_body": "Rimuovi il link dal testo — c’è un campo separato per quello.",
+        "too_large": "Questa foto è troppo grande.",
+        "bad_type": "Solo foto PNG, JPEG o WebP. I video vanno inseriti come link.",
+        "bad_form": "Non abbiamo capito questo modulo.",
+        "failed": "Non siamo riusciti a inviare il compito."
       }
     }
   },

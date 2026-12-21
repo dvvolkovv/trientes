@@ -684,7 +684,7 @@ test.beforeAll(async () => {
     },
   });
   pastClassSlotId = pastSlot.id;
-  await prisma.classBooking.create({
+  const pastBooking = await prisma.classBooking.create({
     data: {
       slotId: pastSlot.id,
       userId,
@@ -700,6 +700,7 @@ test.beforeAll(async () => {
       thanksSentAt: new Date(),
       praiseNotifiedAt: new Date(),
     },
+    select: { id: true },
   });
 
   // Открытые контакты (слайс GZ): с ними в карточке ученика стоят номер, адрес почты и
@@ -862,6 +863,39 @@ test.beforeAll(async () => {
     select: { id: true },
   });
   proThreadId = thread.id;
+
+  // Домашнее задание (слайс HS): его блок есть в рабочем листе, в нитке и строкой в
+  // кабинете ученика, и пустое состояние мерить бессмысленно (находка CC). Длинное
+  // неразрывное слово — ровно то, что уезжает вбок.
+  const homework = await prisma.classHomework.create({
+    data: {
+      slotId: pastSlot.id,
+      companyId,
+      authorUserId: userId,
+      body: "Повторяйте дыхание по десять минут и непрерывное-слово-подлиннее-для-переноса-строки",
+      linkUrl: "https://example.org/очень-длинный-адрес-материала-для-проверки-переноса-строки",
+      toGroup: true,
+    },
+    select: { id: true },
+  });
+  const homeworkMessage = await prisma.specialistMessage.create({
+    data: {
+      threadId: thread.id,
+      side: "SPECIALIST",
+      authorUserId: other.id,
+      body: "Повторяйте дыхание по десять минут и непрерывное-слово-подлиннее-для-переноса-строки",
+      classSlotId: pastSlot.id,
+    },
+    select: { id: true },
+  });
+  await prisma.classHomeworkTask.create({
+    data: {
+      homeworkId: homework.id,
+      studentUserId: userId,
+      bookingId: pastBooking.id,
+      messageId: homeworkMessage.id,
+    },
+  });
 
   // Общий поток (слайс GH): пустую ленту мерить бессмысленно (находка CC) —
   // самое плотное тут строка с меткой предприятия, длинным телом без пробелов и

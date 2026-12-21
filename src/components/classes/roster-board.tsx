@@ -10,6 +10,7 @@ import type { RosterRow } from "@/lib/classes/roster-view";
 import { PRO_BODY_CHARS } from "@/lib/specialists/messages";
 import { markClassAttendanceBulk, remindClassStudents, requestStudentContacts } from "@/app/actions/class-roster";
 import { writeToClassGroup, writeToClassStudent } from "@/app/actions/specialist-messages";
+import { HomeworkForm } from "@/components/classes/homework-form";
 import {
   markClassAttendance,
   acceptClassCash,
@@ -45,12 +46,15 @@ export function RosterBoard({
   slotId,
   rows,
   groupSendBlocked,
+  homeworkQuotaLeft,
   locale,
 }: {
   slotId: string;
   rows: RosterRow[];
   /** Рассылка уже уходила сегодня — кнопка гаснет **со словами** (правило BG). */
   groupSendBlocked: boolean;
+  /** Сколько заданий сегодня ещё можно задать по этому занятию (слайс HS). */
+  homeworkQuotaLeft: number;
   locale: string;
 }) {
   const t = useTranslations("cabinetClasses.roster");
@@ -244,12 +248,23 @@ export function RosterBoard({
       </div>
 
       {tab === "talk" ? (
-        <GroupSend
-          slotId={slotId}
-          recipients={live.map((r) => r.bookingId)}
-          blocked={groupSendBlocked}
-          onDone={done}
-        />
+        <>
+          <GroupSend
+            slotId={slotId}
+            recipients={live.map((r) => r.bookingId)}
+            blocked={groupSendBlocked}
+            onDone={done}
+          />
+          {/* Домашнее задание (слайс HS): той же группе и той же дверью нитки, но своим
+              потолком — общая квота с рассылкой означала бы «дал задание — не можешь
+              предупредить о переносе». */}
+          <HomeworkForm
+            slotId={slotId}
+            recipients={live.map((r) => r.bookingId)}
+            quotaLeft={homeworkQuotaLeft}
+            onDone={done}
+          />
+        </>
       ) : null}
 
       {rows.length === 0 ? (
@@ -276,6 +291,17 @@ export function RosterBoard({
               done(m);
             }}
             compact
+          />
+          <HomeworkForm
+            slotId={slotId}
+            recipients={selected}
+            quotaLeft={homeworkQuotaLeft}
+            compact
+            onDone={(m) => {
+              setSel([]);
+              setPicking(false);
+              done(m);
+            }}
           />
           <div className="grid gap-2 sm:grid-cols-2">
             <button

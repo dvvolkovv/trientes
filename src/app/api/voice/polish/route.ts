@@ -20,7 +20,9 @@ export async function POST(req: Request) {
   const userId = (session?.user as { id?: string } | undefined)?.id;
   if (!userId) return NextResponse.json({ error: "unauth" }, { status: 401 });
 
-  const body = (await req.json().catch(() => null)) as { text?: unknown; language?: unknown } | null;
+  const body = (await req.json().catch(() => null)) as
+    | { text?: unknown; language?: unknown; style?: unknown }
+    | null;
   const text = typeof body?.text === "string" ? body.text : "";
   if (!text.trim()) return NextResponse.json({ error: "empty" }, { status: 400 });
   if (text.length > VOICE_POLISH_CHARS) return NextResponse.json({ error: "too_long" }, { status: 400 });
@@ -32,6 +34,9 @@ export async function POST(req: Request) {
   const result = await polishText({
     text,
     spokenLanguage: typeof body?.language === "string" ? body.language : null,
+    // Незнакомое слово читается как обычная правка: режим — подсказка модели, и
+    // выдумывать по нему отказ незачем (правило DC о негодном значении).
+    style: body?.style === "steps" ? "steps" : "message",
   });
   if (!result.ok) {
     const status = result.reason === "not_configured" || result.reason === "upstream" || result.reason === "timeout" ? 503 : 400;

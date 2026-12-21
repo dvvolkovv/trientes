@@ -8489,6 +8489,7 @@
       "COMPANY_MODULE_SET": "Cabinet module switched",
       "COMPANY_MODE_SET": "Work mode switched",
       "CLASS_GROUP_MESSAGE": "Wrote to the class group",
+      "CLASS_HOMEWORK_SENT": "Homework set after the class",
       "CLASS_GROUP_REMINDED": "Reminded the class",
       "CLASS_CONTACTS_REQUESTED": "Asked a student for contacts",
       "SALE_TERMS_SAVED": "Terms of sale edited",
@@ -11224,6 +11225,10 @@
     },
     "praise": {
       "got": "Your work in this class was praised by the teacher."
+    },
+    "homework": {
+      "pointer": "Assignments: {count} · marked done: {done}",
+      "open": "Open the conversation with the teacher"
     }
   },
   "cabinetClasses": {
@@ -11535,6 +11540,53 @@
         "other_company": "This ticket belongs to another studio",
         "other_slot": "This is a ticket for another class: {product}, {day} · {time}",
         "slot_cancelled": "This class was cancelled"
+      }
+    },
+    "homework": {
+      "heading": "Assignments for this class",
+      "hint": "One assignment goes to each person in their own conversation. Up to three a day for this class.",
+      "give": "Set homework",
+      "giveSelected": "Set homework for the selected ({count})",
+      "toCount": "Recipients: {count}",
+      "placeholder": "For example: practise the breathing for ten minutes a day, then the two standing poses",
+      "linkHint": "A link to a video or material. We do not accept video as a file — give the link instead.",
+      "addPhoto": "Add a photo",
+      "photosPicked": "Photos: {count}",
+      "send": "Send the homework",
+      "cancel": "Cancel",
+      "quotaSpent": "You have set three assignments for this class today — the next one can go tomorrow.",
+      "doneSent": "Sent: {count} · skipped: {skipped}",
+      "toGroup": "Given to the whole group",
+      "toOne": "Given to one person",
+      "doneOf": "Marked done: {done} of {total}",
+      "chipDone": "done",
+      "chipWaiting": "waiting",
+      "chipUndelivered": "not delivered",
+      "undeliveredHint": "A conversation closed by the student does not take the homework — tell them another way.",
+      "photos": "Photos: {count}",
+      "fromTeacher": "Homework from the teacher",
+      "fromTeacherGroup": "Homework for the group",
+      "markDone": "Mark as done",
+      "undo": "Not done after all",
+      "doneByStudent": "Marked done by the student.",
+      "notDoneYet": "Not marked done yet.",
+      "pointer": "Assignments: {count} · marked done: {done}",
+      "open": "Open the conversation",
+      "err": {
+        "unauth": "Please sign in again.",
+        "forbidden": "You do not run this class.",
+        "not_found": "We could not find this class.",
+        "empty": "Choose at least one person first.",
+        "too_many": "That is too many photos at once.",
+        "too_many_today": "You have set three assignments for this class today — the next one can go tomorrow.",
+        "body_required": "Write the assignment first.",
+        "body_too_long": "The assignment is too long.",
+        "link_invalid": "That link does not look like an https address.",
+        "link_in_body": "Remove the link from the text — there is a separate field for it.",
+        "too_large": "That photo is too large.",
+        "bad_type": "Only PNG, JPEG or WebP photos. Video goes in as a link.",
+        "bad_form": "We did not understand that form.",
+        "failed": "We could not send the homework."
       }
     }
   },

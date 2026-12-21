@@ -37,6 +37,7 @@ export function VoiceInput({
   onChange,
   disabled,
   allowPolish = true,
+  polishStyle = "message",
 }: {
   value: string;
   onChange: (next: string) => void;
@@ -47,6 +48,11 @@ export function VoiceInput({
    * (решение владельца: «голос — существующий transcribe, без polish»).
    */
   allowPolish?: boolean;
+  /**
+   * Режим правки (слайс HS): у домашнего задания ИИ раскладывает сказанное на шаги —
+   * так просит ТЗ. Это параметр той же двери, а не вторая дверь (правило BI).
+   */
+  polishStyle?: "message" | "steps";
 }) {
   const t = useTranslations("voiceInput");
   const canRecord = useSyncExternalStore(subscribeNever, hasRecorder, () => false);
@@ -171,7 +177,7 @@ export function VoiceInput({
       const res = await fetch("/api/voice/polish", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ text, language: lang }),
+        body: JSON.stringify({ text, language: lang, style: polishStyle }),
       });
       const data = (await res.json().catch(() => ({}))) as { text?: string; error?: string };
       if (!res.ok || !data.text) {

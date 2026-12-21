@@ -8489,6 +8489,7 @@
       "COMPANY_MODULE_SET": "Módulo do painel alternado",
       "COMPANY_MODE_SET": "Modo de trabalho alterado",
       "CLASS_GROUP_MESSAGE": "Escreveu no grupo da turma",
+      "CLASS_HOMEWORK_SENT": "Lição de casa definida após a aula",
       "CLASS_GROUP_REMINDED": "Lembrou a turma",
       "CLASS_CONTACTS_REQUESTED": "Pediu contatos a um aluno",
       "SALE_TERMS_SAVED": "Condições de venda editadas",
@@ -11224,6 +11225,10 @@
     },
     "praise": {
       "got": "Seu trabalho nesta turma foi elogiado pelo professor"
+    },
+    "homework": {
+      "pointer": "Tarefas: {count} · marcadas como concluídas: {done}",
+      "open": "Abrir a conversa com o professor"
     }
   },
   "cabinetClasses": {
@@ -11535,6 +11540,53 @@
         "other_company": "Este ticket pertence a outro estúdio",
         "other_slot": "Este é um ticket para outra aula: {product}, {day} · {time}",
         "slot_cancelled": "Esta aula foi cancelada"
+      }
+    },
+    "homework": {
+      "heading": "Atividades desta aula",
+      "hint": "Uma tarefa vai para cada pessoa na sua própria conversa. Até três por dia para esta turma.",
+      "give": "Definir tarefa",
+      "giveSelected": "Definir tarefa para os selecionados ({count})",
+      "toCount": "Destinatários: {count}",
+      "placeholder": "Por exemplo: praticar a respiração por dez minutos por dia, depois as duas posturas em pé",
+      "linkHint": "Um link para um vídeo ou material. Não aceitamos vídeo como arquivo — coloque o link em vez disso.",
+      "addPhoto": "Adicionar foto",
+      "photosPicked": "Fotos: {count}",
+      "send": "Enviar tarefa",
+      "cancel": "Cancelar",
+      "quotaSpent": "Você definiu três tarefas para esta turma hoje — a próxima pode ser enviada amanhã.",
+      "doneSent": "Enviadas: {count} · ignoradas: {skipped}",
+      "toGroup": "Dado ao grupo inteiro",
+      "toOne": "Dado a uma pessoa",
+      "doneOf": "Marcadas como concluídas: {done} de {total}",
+      "chipDone": "concluído",
+      "chipWaiting": "aguardando",
+      "chipUndelivered": "não entregue",
+      "undeliveredHint": "Uma conversa encerrada pelo aluno não recebe a tarefa — avise por outro meio",
+      "photos": "Fotos: {count}",
+      "fromTeacher": "Tarefa do professor",
+      "fromTeacherGroup": "Tarefa para o grupo",
+      "markDone": "Marcar como concluída",
+      "undo": "Não concluída afinal",
+      "doneByStudent": "Marcado como concluído pelo aluno",
+      "notDoneYet": "Ainda não marcada como concluída.",
+      "pointer": "Tarefas: {count} · marcadas como concluídas: {done}",
+      "open": "Abrir a conversa",
+      "err": {
+        "unauth": "Faça login novamente.",
+        "forbidden": "Você não administra esta turma.",
+        "not_found": "Não encontramos esta turma.",
+        "empty": "Escolha pelo menos uma pessoa primeiro.",
+        "too_many": "São muitas fotos de uma vez.",
+        "too_many_today": "Você definiu três tarefas para esta turma hoje — a próxima pode ser enviada amanhã.",
+        "body_required": "Escreva a tarefa primeiro.",
+        "body_too_long": "A tarefa é longa demais.",
+        "link_invalid": "Esse link não parece um endereço https.",
+        "link_in_body": "Remova o link do texto — há um campo separado para isso.",
+        "too_large": "Essa foto é grande demais.",
+        "bad_type": "Apenas fotos PNG, JPEG ou WebP. Vídeo deve ser enviado como link.",
+        "bad_form": "Não entendemos esse formulário",
+        "failed": "Não conseguimos enviar a lição de casa"
       }
     }
   },

@@ -8489,6 +8489,7 @@
       "COMPANY_MODULE_SET": "Module de cabinet changé",
       "COMPANY_MODE_SET": "Mode de travail modifié",
       "CLASS_GROUP_MESSAGE": "A écrit au groupe de la classe",
+      "CLASS_HOMEWORK_SENT": "Devoir donné après le cours",
       "CLASS_GROUP_REMINDED": "A rappelé la classe",
       "CLASS_CONTACTS_REQUESTED": "A demandé les contacts d’un élève",
       "SALE_TERMS_SAVED": "Conditions de vente modifiées",
@@ -11224,6 +11225,10 @@
     },
     "praise": {
       "got": "Votre travail dans ce cours a été félicité par l'enseignant"
+    },
+    "homework": {
+      "pointer": "Devoirs : {count} · marqués comme faits : {done}",
+      "open": "Ouvrir la conversation avec l'enseignant"
     }
   },
   "cabinetClasses": {
@@ -11535,6 +11540,53 @@
         "other_company": "Ce billet appartient à un autre studio",
         "other_slot": "Ceci est un billet pour un autre cours : {product}, {day} · {time}",
         "slot_cancelled": "Ce cours a été annulé"
+      }
+    },
+    "homework": {
+      "heading": "Devoirs pour ce cours",
+      "hint": "Un devoir est envoyé à chaque personne dans sa propre conversation. Jusqu’à trois par jour pour ce cours.",
+      "give": "Donner un devoir",
+      "giveSelected": "Donner un devoir aux sélectionnés ({count})",
+      "toCount": "Destinataires : {count}",
+      "placeholder": "Par exemple : pratiquer la respiration dix minutes par jour, puis les deux postures debout",
+      "linkHint": "Un lien vers une vidéo ou un support. Nous n’acceptons pas la vidéo en fichier — donnez plutôt le lien.",
+      "addPhoto": "Ajouter une photo",
+      "photosPicked": "Photos : {count}",
+      "send": "Envoyer le devoir",
+      "cancel": "Annuler",
+      "quotaSpent": "Vous avez donné trois devoirs pour ce cours aujourd’hui — le prochain pourra partir demain.",
+      "doneSent": "Envoyé : {count} · ignoré : {skipped}",
+      "toGroup": "Donné à tout le groupe",
+      "toOne": "Donné à une personne",
+      "doneOf": "Marqué fait : {done} sur {total}",
+      "chipDone": "terminé",
+      "chipWaiting": "en attente",
+      "chipUndelivered": "non remis",
+      "undeliveredHint": "Une conversation clôturée par l’étudiant n’emporte pas le devoir — indiquez-le-lui autrement",
+      "photos": "Photos : {count}",
+      "fromTeacher": "Devoir du professeur",
+      "fromTeacherGroup": "Devoir pour le groupe",
+      "markDone": "Marquer comme fait",
+      "undo": "Finalement non fait",
+      "doneByStudent": "Marqué comme fait par l’étudiant.",
+      "notDoneYet": "Pas encore marqué comme fait.",
+      "pointer": "Devoirs : {count} · marqués faits : {done}",
+      "open": "Ouvrir la conversation",
+      "err": {
+        "unauth": "Veuillez vous reconnecter.",
+        "forbidden": "Vous ne dirigez pas cette classe.",
+        "not_found": "Nous n'avons pas trouvé cette classe.",
+        "empty": "Choisissez d'abord au moins une personne.",
+        "too_many": "Cela fait trop de photos à la fois.",
+        "too_many_today": "Vous avez donné trois devoirs à cette classe aujourd'hui — le prochain pourra partir demain.",
+        "body_required": "Rédigez d'abord le devoir.",
+        "body_too_long": "Le devoir est trop long.",
+        "link_invalid": "Ce lien ne ressemble pas à une adresse https.",
+        "link_in_body": "Retirez le lien du texte — il y a un champ séparé pour cela.",
+        "too_large": "Cette photo est trop volumineuse.",
+        "bad_type": "Uniquement des photos PNG, JPEG ou WebP. La vidéo doit être envoyée en tant que lien.",
+        "bad_form": "Nous n'avons pas compris ce formulaire.",
+        "failed": "Nous n'avons pas pu envoyer le devoir."
       }
     }
   },

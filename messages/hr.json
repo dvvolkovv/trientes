@@ -8489,6 +8489,7 @@
       "COMPANY_MODULE_SET": "Modul profila promijenjen",
       "COMPANY_MODE_SET": "Radni način je promijenjen",
       "CLASS_GROUP_MESSAGE": "Pisali ste u razrednu grupu",
+      "CLASS_HOMEWORK_SENT": "Zadaća zadana nakon sata",
       "CLASS_GROUP_REMINDED": "Podsjetili ste razred",
       "CLASS_CONTACTS_REQUESTED": "Zatražili ste kontakt od učenika",
       "SALE_TERMS_SAVED": "Uvjeti prodaje uređeni",
@@ -11224,6 +11225,10 @@
     },
     "praise": {
       "got": "Vaš rad u ovom razredu pohvalio je nastavnik."
+    },
+    "homework": {
+      "pointer": "Zadataka: {count} · označeno riješeno: {done}",
+      "open": "Otvoriti razgovor s nastavnikom"
     }
   },
   "cabinetClasses": {
@@ -11535,6 +11540,53 @@
         "other_company": "Ova karta pripada drugom studiju",
         "other_slot": "Ovo je karta za drugi termin: {product}, {day} · {time}",
         "slot_cancelled": "Ovaj termin je otkazan"
+      }
+    },
+    "homework": {
+      "heading": "Zadaci za ovaj sat",
+      "hint": "Svaka osoba dobiva jedan zadatak u vlastitom razgovoru. Do tri dnevno za ovaj razred.",
+      "give": "Postaviti zadaću",
+      "giveSelected": "Postaviti zadaću za odabrane ({count})",
+      "toCount": "Primatelja: {count}",
+      "placeholder": "Na primjer: vježbati disanje deset minuta dnevno, zatim dvije stojeće poze",
+      "linkHint": "Poveznica na video ili materijal. Ne prihvaćamo video kao datoteku — umjesto toga pošaljite poveznicu.",
+      "addPhoto": "Dodati fotografiju",
+      "photosPicked": "Fotografije: {count}",
+      "send": "Poslati zadaću",
+      "cancel": "Odustati",
+      "quotaSpent": "Danas ste već postavili tri zadatka za ovaj razred — sljedeći može ići sutra.",
+      "doneSent": "Poslano: {count} · preskočeno: {skipped}",
+      "toGroup": "Zadano cijeloj grupi",
+      "toOne": "Zadano jednoj osobi",
+      "doneOf": "Označeno izvršenim: {done} od {total}",
+      "chipDone": "dovršeno",
+      "chipWaiting": "na čekanju",
+      "chipUndelivered": "nije predana",
+      "undeliveredHint": "Razgovor koji je student zatvorio ne preuzima zadaću – javite im na neki drugi način",
+      "photos": "Fotografije: {count}",
+      "fromTeacher": "Zadaća od učitelja",
+      "fromTeacherGroup": "Zadaća za grupu",
+      "markDone": "Označiti kao izvršeno",
+      "undo": "Ipak nije izvršeno",
+      "doneByStudent": "Označeno izvršenim od strane studenta",
+      "notDoneYet": "Još nije označeno kao dovršeno.",
+      "pointer": "Zadaci: {count} · označeno kao dovršeno: {done}",
+      "open": "Otvoriti razgovor",
+      "err": {
+        "unauth": "Prijavite se ponovno.",
+        "forbidden": "Ne vodite ovaj razred.",
+        "not_found": "Nismo mogli pronaći ovaj razred.",
+        "empty": "Najprije odaberite barem jednu osobu.",
+        "too_many": "To je previše fotografija odjednom.",
+        "too_many_today": "Danas ste već zadali tri zadatka za ovaj razred — sljedeći može ići sutra.",
+        "body_required": "Najprije napišite zadatak.",
+        "body_too_long": "Zadatak je predugačak.",
+        "link_invalid": "Ta poveznica ne izgleda kao https adresa.",
+        "link_in_body": "Uklonite poveznicu iz teksta — za nju postoji zasebno polje.",
+        "too_large": "Ta je fotografija prevelika.",
+        "bad_type": "Samo fotografije u PNG, JPEG ili WebP formatu. Video ide kao poveznica.",
+        "bad_form": "Nismo razumjeli taj obrazac.",
+        "failed": "Nismo mogli poslati domaću zadaću."
       }
     }
   },

@@ -79,7 +79,7 @@ type Fail = {
     | "geo_invalid";
 };
 
-export type ProMessageResult = { ok: true; threadId: string } | Fail;
+export type ProMessageResult = { ok: true; threadId: string; messageId?: string } | Fail;
 
 /**
  * Уведомление второй стороне живёт в ядре ответа (`notifyProOther`, слайс FP): у
@@ -482,7 +482,7 @@ async function postAsSpecialist(input: {
   body: string;
   classSlotId: string | null;
   limits: boolean;
-}): Promise<ProMessageResult> {
+}): Promise<{ ok: true; threadId: string; messageId: string } | Fail> {
   const { userId, studentId, body } = input;
   const thread = await prisma.specialistThread.findUnique({
     where: { specialistUserId_customerUserId: { specialistUserId: userId, customerUserId: studentId } },
@@ -526,7 +526,7 @@ async function postAsSpecialist(input: {
         data: { specialistUserId: userId, customerUserId: studentId },
         select: { id: true, blockedAt: true, blockedBySide: true },
       }));
-    await tx.specialistMessage.create({
+    const message = await tx.specialistMessage.create({
       data: {
         threadId: row.id,
         side: "SPECIALIST",
@@ -535,12 +535,13 @@ async function postAsSpecialist(input: {
         // Пометка «по занятию» — из самой записи, а не из параметра (правило FI).
         classSlotId: input.classSlotId,
       },
+      select: { id: true },
     });
     await tx.specialistThread.update({
       where: { id: row.id },
       data: { lastMessageAt: now, specialistReadAt: now },
     });
-    return row;
+    return { ...row, messageId: message.id };
   });
 
   const me = await prisma.user.findUnique({
@@ -555,7 +556,33 @@ async function postAsSpecialist(input: {
     key: "toCustomer",
   });
 
-  return { ok: true, threadId: saved.id };
+  return { ok: true, threadId: saved.id, messageId: saved.messageId };
+}
+
+/**
+ * Домашнее задание ученику (слайс HS) — **та же дверь**, что рассылка группе, только
+ * названная своим именем: маршрут задания должен знать номер записанного сообщения,
+ * чтобы привязать к нему задачу, а второй реализации записи в нитку не заводим
+ * (правило BI).
+ *
+ * `limits: false` по той же причине, что у рассылки: «десять своих подряд без ответа»
+ * заперло бы задание тому, кто просто никогда не отвечает, а потолок у задания свой —
+ * три в сутки на занятие (`HOMEWORK_DAILY_PER_SLOT`). Блокировка ниткой уважается
+ * всегда: закрытая собеседником дверь закрыта и для задания.
+ */
+export async function postHomeworkToStudent(input: {
+  userId: string;
+  studentId: string;
+  body: string;
+  slotId: string;
+}): Promise<{ ok: true; threadId: string; messageId: string } | Fail> {
+  return postAsSpecialist({
+    userId: input.userId,
+    studentId: input.studentId,
+    body: input.body,
+    classSlotId: input.slotId,
+    limits: false,
+  });
 }
 
 export async function writeToClassStudent(
