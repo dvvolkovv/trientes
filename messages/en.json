@@ -5276,6 +5276,20 @@
           "text": "We looked at the dispute over receipt #{number} and upheld the seller's refusal. The reason is on the receipt page."
         }
       }
+    },
+    "gift": {
+      "offered": {
+        "subject": "A gift for you from {giver}",
+        "text": "{giver} gives you «{title}» on Trientes. Open the link to accept it."
+      },
+      "offeredAnon": {
+        "subject": "You have a gift waiting",
+        "text": "You have been given «{title}» on Trientes. Open the link to accept it."
+      },
+      "accepted": {
+        "subject": "Your gift has been accepted",
+        "text": "«{title}» is now with {who}."
+      }
     }
   },
   "captcha": {
@@ -13926,6 +13940,74 @@
     "bookkeeping": {
       "SIMPLE": "simple bookkeeping",
       "DOUBLE": "double-entry bookkeeping"
+    }
+  },
+  "gift": {
+    "open": "Give as a gift",
+    "formTitle": "Make it a gift",
+    "recipientLabel": "Who is it for",
+    "recipientPlaceholder": "username or email",
+    "recipientHint": "Leave empty to get a link you can send yourself. A username locks the gift to that person; an email only tells us where to send the link.",
+    "messageLabel": "Your note",
+    "hideGiver": "Do not show my name to the recipient",
+    "send": "Create the gift",
+    "sending": "Creating…",
+    "close": "Not now",
+    "noAudioHint": "You can dictate the note; we turn speech into text and do not attach the audio.",
+    "readyTitle": "The gift is ready",
+    "readyHint": "Send this link to the person. We show it once — the link is the gift.",
+    "copy": "Copy the link",
+    "copied": "Copied",
+    "sentTitle": "Gift sent",
+    "sentTo": "Waiting for {who} until {until}",
+    "sentLink": "Waiting for whoever has the link, until {until}",
+    "cancel": "Take the gift back",
+    "pageTitle": "A gift for you",
+    "kind": {
+      "booking": "Class booking",
+      "pass": "Pass"
+    },
+    "passVisits": "Visits: {n}",
+    "passUnlimited": "Unlimited visits",
+    "passUntil": "valid until {date}",
+    "dueAtDoor": "To pay at the door: {amount} {currency}",
+    "fromNamed": "A gift from {who}.",
+    "fromAnon": "The giver chose to stay unnamed.",
+    "until": "You can accept it until {date}",
+    "signInHint": "Sign in or create an account to accept the gift — it will be yours.",
+    "signIn": "Sign in",
+    "accept": "Accept the gift",
+    "accepting": "Accepting…",
+    "acceptHint": "Once you accept, the ticket becomes yours and the giver's QR stops working.",
+    "blocked": {
+      "not_booked": "Only a live booking can be given away.",
+      "slot_cancelled": "The studio cancelled this class.",
+      "slot_started": "The class has already started.",
+      "already_marked": "You have already been checked in for this class.",
+      "covered_by_pass": "This booking is paid with your pass — give the pass itself instead.",
+      "not_activated": "This pass is not activated yet: hand over the activation code instead, it is the pass.",
+      "cancelled": "This pass was cancelled by the seller.",
+      "expired": "This pass has expired.",
+      "used": "Only an unused pass can be given away.",
+      "not_transferable": "The seller marked this pass as non-transferable."
+    },
+    "error": {
+      "unauth": "Sign in first.",
+      "not_found": "We could not find this.",
+      "already_gifted": "A gift for this is already waiting — take it back first.",
+      "recipient_unknown": "We do not know this username. Check it, use an email, or leave the field empty for a link.",
+      "self_gift": "That is you.",
+      "too_many_today": "You have reached today's limit of gifts — try again tomorrow.",
+      "message_long": "The note is too long.",
+      "message_has_link": "Please remove the link from your note.",
+      "accepted": "Too late: the gift has been accepted.",
+      "taken": "This is no longer available.",
+      "already_booked": "You already have a booking for this class — a gift for it cannot be accepted.",
+      "too_many": "You already hold too many active passes.",
+      "cancelled": "The giver took this gift back.",
+      "expired": "This gift has expired.",
+      "not_for_you": "This gift is addressed to someone else.",
+      "own_gift": "This is your own gift — send the link to the person you meant it for."
     }
   }
 }

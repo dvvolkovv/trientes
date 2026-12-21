@@ -169,7 +169,7 @@ async function main() {
   const issued = await prisma.pass.create({
     data: {
       id: passId,
-      tokenHash: hashPassToken(passTokenFor(passId)),
+      tokenHash: hashPassToken(passTokenFor(passId, 1)),
       companyId: company.id,
       productId: pass.id,
       number: 1,
@@ -206,7 +206,7 @@ async function main() {
         slotId: slot.id,
         ticketToken,
         passId: issued.id,
-        passToken: passTokenFor(issued.id),
+        passToken: passTokenFor(issued.id, 1),
         sessions,
       },
       null,

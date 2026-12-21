@@ -78,6 +78,10 @@ export const PERSONAL_SURFACE: Record<string, SurfaceEntry> = {
   /// выгружаем целиком и уносим каскадом: кому он открылся, это его данные.
   StudentContactShare: { included: true },
   Pass: { included: true },
+  /// Подарки билетов и абонементов (слайс HR). Входят в выгрузку: это передача владения, то
+  /// есть факт о самом человеке — что он подарил и что ему подарили. Личность второй стороны
+  /// в файле вырезана (приём `replyByUserId` в FJ).
+  Gift: { included: true },
   PassVisit: { included: false, why: "journal" },
   CourseAccess: { included: true },
   ProductReview: { included: true },

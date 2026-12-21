@@ -14,12 +14,15 @@ import { WaitlistEntryActions } from "@/components/classes/waitlist-entry";
 import { MessageStoreButton } from "@/components/customer-messages/message-store-button";
 import { WriteInstructor } from "@/components/classes/write-instructor";
 import { ShareName } from "@/components/classes/share-name";
+import { GiftBox } from "@/components/gifts/gift-box";
 import { ShareContacts } from "@/components/classes/share-contacts";
 import { PayBooking } from "@/components/classes/pay-booking";
 import { paymentState } from "@/lib/classes/payment";
 import { nameShareable } from "@/lib/classes/roster";
 import { contactState, contactsShareable } from "@/lib/classes/contacts";
 import { instructorChatAllowed } from "@/lib/classes/instructor-chat";
+import { giftableBooking } from "@/lib/gifts/rules";
+import { readOpenGifts } from "@/lib/gifts/read";
 import { CARD_ACTION } from "@/lib/company-card-ui";
 import { prisma } from "@/lib/prisma";
 import { intlLocale } from "@/lib/locales";
@@ -46,6 +49,13 @@ export default async function MyClassesPage({
   const t = await getTranslations("classes");
   const [rows, waits] = await Promise.all([readMyBookings(user.id), readMyWaitlist(user.id)]);
   const now = new Date();
+  // Живые подарки — одним запросом на всю страницу, а не на карточку (дефект
+  // производительности AD).
+  const gifts = await readOpenGifts(
+    rows.map((r) => r.id),
+    [],
+    now,
+  );
   // Куда можно перенести (слайс EJ): цели читаются **одним** запросом на всю страницу и
   // только у тех записей, которым перенос вообще разрешён — иначе кабинет делал бы
   // запрос на каждую из пятидесяти строк (дефект производительности AD).
@@ -98,6 +108,11 @@ export default async function MyClassesPage({
     payMethod: "CASH" | "ONLINE" | "PASS" | null;
     paidAt: Date | null;
   }) => paymentState(row);
+
+  // Дата словом месяца: короткая запись читается как два разных дня на разных языках
+  // (находка GK).
+  const stampDate = (at: Date) =>
+    new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: "long" }).format(at);
 
   const stamp = (at: Date, tz: string) =>
     new Intl.DateTimeFormat(intlLocale(locale), {
@@ -390,6 +405,44 @@ export default async function MyClassesPage({
                         classSlotId={slot.id}
                         label={t("askStudio")}
                       />
+                    </div>
+                    {/* Подарок (слайс HR): правило одно на экран и на действие — экран без
+                        серверной проверки не защита (дыра BA), а действие без экрана
+                        оставляет человека перед кнопкой, которая молча отказывает (BG). */}
+                    <div className="mt-2">
+                      {(() => {
+                        const open = gifts.get(row.id) ?? null;
+                        const allowed = giftableBooking(
+                          {
+                            status: row.status,
+                            slotStartsAt: slot.startsAt,
+                            // Ветка выше уже требует живого занятия и живой записи.
+                            slotCancelled: false,
+                            markedAt: row.markedAt,
+                            coveredByPass: row.passVisit.length > 0,
+                          },
+                          now,
+                        );
+                        return (
+                          <GiftBox
+                            kind="CLASS_BOOKING"
+                            subjectId={row.id}
+                            locale={locale}
+                            view={{
+                              open: open
+                                ? {
+                                    id: open.id,
+                                    recipient: open.recipientUsername
+                                      ? `@${open.recipientUsername}`
+                                      : open.recipientEmail,
+                                    expiresAt: stampDate(open.expiresAt),
+                                  }
+                                : null,
+                              blocked: allowed.ok ? null : allowed.reason,
+                            }}
+                          />
+                        );
+                      })()}
                     </div>
                     {targets.has(row.id) ? (
                       <div className="mt-2">

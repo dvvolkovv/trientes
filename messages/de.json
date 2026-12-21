@@ -5276,6 +5276,20 @@
           "text": "Wir haben den Streitfall zu Beleg Nr. {number} geprüft und die Ablehnung des Verkäufers bestätigt. Der Grund steht auf der Belegseite"
         }
       }
+    },
+    "gift": {
+      "offered": {
+        "subject": "Ein Geschenk für dich von {giver}",
+        "text": "{giver} schenkt dir «{title}» auf Trientes. Öffne den Link, um es anzunehmen"
+      },
+      "offeredAnon": {
+        "subject": "Für dich wartet ein Geschenk",
+        "text": "Du hast «{title}» auf Trientes erhalten. Öffne den Link, um es anzunehmen."
+      },
+      "accepted": {
+        "subject": "Dein Geschenk wurde angenommen",
+        "text": "«{title}» ist jetzt bei {who}."
+      }
     }
   },
   "captcha": {
@@ -13926,6 +13940,74 @@
     "bookkeeping": {
       "SIMPLE": "einfache Buchführung",
       "DOUBLE": "doppelte Buchführung"
+    }
+  },
+  "gift": {
+    "open": "Als Geschenk geben",
+    "formTitle": "Als Geschenk versenden",
+    "recipientLabel": "Für wen ist es",
+    "recipientPlaceholder": "Benutzername oder E-Mail",
+    "recipientHint": "Freilassen, um einen Link zu erhalten, den du selbst senden kannst. Ein Benutzername bindet das Geschenk an diese Person; eine E-Mail sagt uns nur, wohin wir den Link schicken.",
+    "messageLabel": "Deine Notiz",
+    "hideGiver": "Meinen Namen dem Empfänger nicht anzeigen",
+    "send": "Geschenk erstellen",
+    "sending": "Wird erstellt…",
+    "close": "Nicht jetzt",
+    "noAudioHint": "Du kannst die Notiz diktieren; wir wandeln Sprache in Text um und hängen die Audio-Datei nicht an.",
+    "readyTitle": "Das Geschenk ist fertig",
+    "readyHint": "Sende diesen Link an die Person. Wir zeigen ihn einmal – der Link ist das Geschenk.",
+    "copy": "Link kopieren",
+    "copied": "Kopiert",
+    "sentTitle": "Geschenk verschickt",
+    "sentTo": "Warten auf {who} bis {until}",
+    "sentLink": "Warten auf jeden, der den Link hat, bis {until}",
+    "cancel": "Geschenk zurückholen",
+    "pageTitle": "Ein Geschenk für dich",
+    "kind": {
+      "booking": "Kursbuchung",
+      "pass": "Pass"
+    },
+    "passVisits": "Besuche: {n}",
+    "passUnlimited": "Unbegrenzte Besuche",
+    "passUntil": "gültig bis {date}",
+    "dueAtDoor": "An der Tür zu zahlen: {amount} {currency}",
+    "fromNamed": "Ein Geschenk von {who}.",
+    "fromAnon": "Der Schenkende möchte ungenannt bleiben.",
+    "until": "Du kannst es bis {date} annehmen",
+    "signInHint": "Melde dich an oder erstelle ein Konto, um das Geschenk anzunehmen — dann gehört es dir.",
+    "signIn": "Anmelden",
+    "accept": "Geschenk annehmen",
+    "accepting": "Wird angenommen…",
+    "acceptHint": "Sobald du annimmst, gehört das Ticket dir und der QR-Code des Schenkenden funktioniert nicht mehr.",
+    "blocked": {
+      "not_booked": "Nur eine aktive Buchung kann verschenkt werden.",
+      "slot_cancelled": "Das Studio hat diesen Kurs abgesagt.",
+      "slot_started": "Der Kurs hat bereits begonnen.",
+      "already_marked": "Du wurdest für diesen Kurs bereits eingecheckt.",
+      "covered_by_pass": "Diese Buchung ist mit deinem Pass bezahlt — verschenke stattdessen den Pass selbst.",
+      "not_activated": "Dieser Pass ist noch nicht aktiviert: Gib stattdessen den Aktivierungscode weiter, er ist der Pass.",
+      "cancelled": "Dieser Pass wurde vom Verkäufer storniert.",
+      "expired": "Dieser Pass ist abgelaufen.",
+      "used": "Nur ein unbenutzter Pass kann verschenkt werden.",
+      "not_transferable": "Der Verkäufer hat diesen Pass als nicht übertragbar markiert."
+    },
+    "error": {
+      "unauth": "Melde dich zuerst an.",
+      "not_found": "Wir konnten das nicht finden.",
+      "already_gifted": "Hierfür wartet bereits ein Geschenk — hole es zuerst zurück.",
+      "recipient_unknown": "Diesen Benutzernamen kennen wir nicht. Überprüfe ihn, nutze eine E-Mail oder lasse das Feld leer für einen Link.",
+      "self_gift": "Das bist du.",
+      "too_many_today": "Du hast das heutige Geschenk-Limit erreicht — versuch es morgen noch einmal.",
+      "message_long": "Die Notiz ist zu lang.",
+      "message_has_link": "Bitte entferne den Link aus deiner Notiz.",
+      "accepted": "Zu spät: Das Geschenk wurde bereits angenommen.",
+      "taken": "Dies ist nicht mehr verfügbar.",
+      "already_booked": "Du hast bereits eine Buchung für diesen Kurs — dafür kann kein Geschenk angenommen werden.",
+      "too_many": "Du besitzt bereits zu viele aktive Pässe.",
+      "cancelled": "Der Schenkende hat dieses Geschenk zurückgenommen.",
+      "expired": "Dieses Geschenk ist abgelaufen.",
+      "not_for_you": "Dieses Geschenk ist für jemand anderen bestimmt.",
+      "own_gift": "Das ist dein eigenes Geschenk – sende den Link an die Person, für die es gedacht ist"
     }
   }
 }

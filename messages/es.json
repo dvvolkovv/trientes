@@ -5276,6 +5276,20 @@
           "text": "Hemos revisado la disputa sobre el recibo #{number} y hemos mantenido el rechazo del vendedor. El motivo está en la página del recibo."
         }
       }
+    },
+    "gift": {
+      "offered": {
+        "subject": "Un regalo para ti de {giver}",
+        "text": "{giver} te regala «{title}» en Trientes. Abre el enlace para aceptarlo"
+      },
+      "offeredAnon": {
+        "subject": "Tienes un regalo esperando",
+        "text": "Has recibido «{title}» en Trientes. Abre el enlace para aceptarlo."
+      },
+      "accepted": {
+        "subject": "Tu regalo ha sido aceptado",
+        "text": "«{title}» está ahora con {who}"
+      }
     }
   },
   "captcha": {
@@ -13926,6 +13940,74 @@
     "bookkeeping": {
       "SIMPLE": "contabilidad simple",
       "DOUBLE": "contabilidad de partida doble"
+    }
+  },
+  "gift": {
+    "open": "Dar como regalo",
+    "formTitle": "Convertir en regalo",
+    "recipientLabel": "Para quién es",
+    "recipientPlaceholder": "usuario o correo electrónico",
+    "recipientHint": "Déjalo vacío para obtener un enlace que puedas enviar tú mismo. Un nombre de usuario bloquea el regalo para esa persona; un correo electrónico solo nos dice adónde enviar el enlace.",
+    "messageLabel": "Tu nota",
+    "hideGiver": "No mostrar mi nombre al destinatario",
+    "send": "Crear el regalo",
+    "sending": "Creando…",
+    "close": "Ahora no",
+    "noAudioHint": "Puedes dictar la nota; convertimos voz en texto y no adjuntamos el audio.",
+    "readyTitle": "El regalo está listo",
+    "readyHint": "Envía este enlace a la persona. Lo mostramos una sola vez: el enlace es el regalo.",
+    "copy": "Copiar el enlace",
+    "copied": "Copiado",
+    "sentTitle": "Regalo enviado",
+    "sentTo": "Esperando a {who} hasta {until}",
+    "sentLink": "Esperando a quien tenga el enlace, hasta {until}",
+    "cancel": "Recuperar el regalo",
+    "pageTitle": "Un regalo para ti",
+    "kind": {
+      "booking": "Reserva de clase",
+      "pass": "Pase"
+    },
+    "passVisits": "Visitas: {n}",
+    "passUnlimited": "Visitas ilimitadas",
+    "passUntil": "válido hasta {date}",
+    "dueAtDoor": "A pagar en la entrada: {amount} {currency}",
+    "fromNamed": "Un regalo de {who}.",
+    "fromAnon": "La persona que regala prefirió no dar su nombre.",
+    "until": "Puedes aceptarlo hasta {date}",
+    "signInHint": "Inicia sesión o crea una cuenta para aceptar el regalo: será tuyo.",
+    "signIn": "Iniciar sesión",
+    "accept": "Aceptar el regalo",
+    "accepting": "Aceptando…",
+    "acceptHint": "En cuanto lo aceptes, el ticket será tuyo y el QR de quien te lo dio dejará de funcionar.",
+    "blocked": {
+      "not_booked": "Solo se puede regalar una reserva activa.",
+      "slot_cancelled": "El estudio canceló esta clase.",
+      "slot_started": "La clase ya ha empezado.",
+      "already_marked": "Ya has sido registrado en esta clase.",
+      "covered_by_pass": "Esta reserva está pagada con tu pase: regala el propio pase.",
+      "not_activated": "Este pase aún no está activado: entrega el código de activación, eso es el pase.",
+      "cancelled": "Este pase fue cancelado por el vendedor.",
+      "expired": "Este pase ha expirado.",
+      "used": "Solo se puede regalar un pase sin usar.",
+      "not_transferable": "El vendedor marcó este pase como no transferible."
+    },
+    "error": {
+      "unauth": "Inicia sesión primero.",
+      "not_found": "No pudimos encontrar esto.",
+      "already_gifted": "Ya hay un regalo para esto esperando; recupéralo primero.",
+      "recipient_unknown": "No conocemos este nombre de usuario. Verifícalo, usa un correo electrónico o deja el campo vacío para obtener un enlace.",
+      "self_gift": "Eres tú.",
+      "too_many_today": "Has alcanzado el límite de regalos de hoy; inténtalo de nuevo mañana.",
+      "message_long": "La nota es demasiado larga.",
+      "message_has_link": "Por favor, elimina el enlace de tu nota.",
+      "accepted": "Demasiado tarde: el regalo ha sido aceptado.",
+      "taken": "Esto ya no está disponible.",
+      "already_booked": "Ya tienes una reserva para esta clase; no se puede aceptar un regalo para ella.",
+      "too_many": "Ya tienes demasiados pases activos.",
+      "cancelled": "Quien dio el regalo lo recuperó.",
+      "expired": "Este regalo ha expirado.",
+      "not_for_you": "Este regalo está dirigido a otra persona.",
+      "own_gift": "Este es tu propio regalo — envía el enlace a la persona para la que lo pensabas"
     }
   }
 }

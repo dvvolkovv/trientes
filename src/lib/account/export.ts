@@ -99,6 +99,8 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     bookings,
     waitlist,
     passes,
+    giftsGiven,
+    giftsReceived,
     courses,
     reviews,
     questions,
@@ -166,6 +168,9 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     prisma.classBooking.findMany(mine),
     prisma.classWaitlist.findMany(mine),
     prisma.pass.findMany({ where: { holderUserId: userId }, take }),
+    // Подарки (слайс HR): что подарил и что принял — две стороны одного факта о нём.
+    prisma.gift.findMany({ where: { giverUserId: userId }, take }),
+    prisma.gift.findMany({ where: { acceptedByUserId: userId }, take }),
     prisma.courseAccess.findMany(mine),
     prisma.productReview.findMany(mine),
     prisma.productQuestion.findMany(mine),
@@ -368,6 +373,10 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     classBookings: section(bookings, ["markedById", "paidById"]),
     classWaitlist: section(waitlist),
     passes: section(passes),
+    /** Подарки, которые я отправил; личность получателя вырезана. */
+    giftsGiven: section(giftsGiven, ["recipientUserId", "acceptedByUserId", "tokenHash"]),
+    /** Подарки, которые я принял; личность дарителя вырезана. */
+    giftsReceived: section(giftsReceived, ["giverUserId", "recipientUserId", "tokenHash"]),
     courseAccess: section(courses),
     // `instructorUserId` вырезан: это чужая личность (как `replyByUserId`), а свою
     // оценку преподавателя человек видит рядом числом `instructorStars`.

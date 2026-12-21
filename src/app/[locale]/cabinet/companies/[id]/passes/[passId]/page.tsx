@@ -2,7 +2,6 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { getViewerCompanyById, canEditSection, canSeeSection } from "@/lib/business";
-import { passCheckUrl, passTokenFor } from "@/lib/passes/code";
 import { readCompanyPass } from "@/lib/passes/read";
 import { markAllowed } from "@/lib/passes/rules";
 import { PassCardBlock, revertReasonLabel, visitsValue } from "@/components/passes/pass-card-block";

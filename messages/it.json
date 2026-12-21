@@ -170,12 +170,12 @@
     "name": "Nome",
     "price": "Prezzo",
     "priceStale": "Ultimo prezzo noto — nessuno lo ha confermato da un po'. La pagina della moneta mostra quando è stato confermato l'ultima volta.",
-    "change1h": "1h %",
-    "change24h": "24h %",
+    "change1h": "1 h %",
+    "change24h": "24 h %",
     "change7d": "7g %",
     "marketCap": "Capitalizzazione di mercato",
     "circulating": "Offerta circolante",
-    "volume24h": "Volume (24h)",
+    "volume24h": "Volume (24 h)",
     "loadingFallback": "Recupero degli ultimi dati…",
     "globalMarketCap": "Capitalizzazione di mercato totale",
     "globalVolume": "Volume di trading 24h",
@@ -215,7 +215,7 @@
     "exchange": "Exchange",
     "pair": "Coppia",
     "price": "Prezzo",
-    "volume": "Volume (24h)",
+    "volume": "Volume (24 h)",
     "readMore": "Mostra altro",
     "showLess": "Mostra meno",
     "loading": "Caricamento…",
@@ -5275,6 +5275,20 @@
           "subject": "Trientes ha confermato il rifiuto del venditore",
           "text": "Abbiamo esaminato la contestazione sullo scontrino #{number} e confermato il rifiuto del venditore. Il motivo è nella pagina dello scontrino"
         }
+      }
+    },
+    "gift": {
+      "offered": {
+        "subject": "Un regalo per te da {giver}",
+        "text": "{giver} ti regala «{title}» su Trientes. Apri il link per accettarlo"
+      },
+      "offeredAnon": {
+        "subject": "Ti aspetta un regalo",
+        "text": "Ti è stato dato «{title}» su Trientes. Apri il link per accettarlo"
+      },
+      "accepted": {
+        "subject": "Il tuo regalo è stato accettato",
+        "text": "«{title}» è ora con {who}"
       }
     }
   },
@@ -13926,6 +13940,74 @@
     "bookkeeping": {
       "SIMPLE": "contabilità semplificata",
       "DOUBLE": "contabilità in partita doppia"
+    }
+  },
+  "gift": {
+    "open": "Regala",
+    "formTitle": "Rendilo un regalo",
+    "recipientLabel": "A chi è destinato",
+    "recipientPlaceholder": "username o email",
+    "recipientHint": "Lascia vuoto per ottenere un link che puoi inviare tu stesso. Uno username blocca il regalo a quella persona; un’email ci dice solo dove inviare il link",
+    "messageLabel": "Il tuo messaggio",
+    "hideGiver": "Non mostrare il mio nome al destinatario",
+    "send": "Crea il regalo",
+    "sending": "Creazione in corso…",
+    "close": "Non ora",
+    "noAudioHint": "Puoi dettare il messaggio; convertiamo la voce in testo e non alleghiamo l’audio",
+    "readyTitle": "Il regalo è pronto",
+    "readyHint": "Invia questo link alla persona. Lo mostriamo una volta sola: il link è il regalo",
+    "copy": "Copia il link",
+    "copied": "Copiato",
+    "sentTitle": "Regalo inviato",
+    "sentTo": "In attesa di {who} fino al {until}",
+    "sentLink": "In attesa di chiunque abbia il link, fino al {until}",
+    "cancel": "Riprendi il regalo",
+    "pageTitle": "Un regalo per te",
+    "kind": {
+      "booking": "Prenotazione lezione",
+      "pass": "Abbonamento"
+    },
+    "passVisits": "Ingressi: {n}",
+    "passUnlimited": "Ingressi illimitati",
+    "passUntil": "valido fino al {date}",
+    "dueAtDoor": "Da pagare all’ingresso: {amount} {currency}",
+    "fromNamed": "Un regalo da {who}",
+    "fromAnon": "Chi ti fa il regalo ha scelto di restare anonimo",
+    "until": "Puoi accettarlo fino al {date}",
+    "signInHint": "Accedi o crea un account per accettare il regalo — sarà tuo",
+    "signIn": "Accedi",
+    "accept": "Accetta il regalo",
+    "accepting": "Accettazione in corso…",
+    "acceptHint": "Una volta accettato, il biglietto diventa tuo e il QR di chi te l’ha regalato smette di funzionare",
+    "blocked": {
+      "not_booked": "Può essere regalata solo una prenotazione attiva",
+      "slot_cancelled": "Lo studio ha annullato questa lezione",
+      "slot_started": "La lezione è già iniziata",
+      "already_marked": "Sei già stato registrato per questa lezione",
+      "covered_by_pass": "Questa prenotazione è pagata con il tuo abbonamento — regala direttamente l’abbonamento",
+      "not_activated": "Questo abbonamento non è ancora attivato: consegna invece il codice di attivazione, è quello l’abbonamento",
+      "cancelled": "Questo abbonamento è stato annullato dal venditore",
+      "expired": "Questo abbonamento è scaduto",
+      "used": "Può essere regalato solo un abbonamento inutilizzato",
+      "not_transferable": "Il venditore ha contrassegnato questo abbonamento come non trasferibile"
+    },
+    "error": {
+      "unauth": "Prima accedi",
+      "not_found": "Non riusciamo a trovare questo",
+      "already_gifted": "Un regalo per questo è già in attesa — riprendilo prima",
+      "recipient_unknown": "Non conosciamo questo username. Controllalo, usa un’email oppure lascia il campo vuoto per ottenere un link",
+      "self_gift": "Quello sei tu",
+      "too_many_today": "Hai raggiunto il limite di regali per oggi — riprova domani",
+      "message_long": "La nota è troppo lunga",
+      "message_has_link": "Rimuovi il link dalla tua nota",
+      "accepted": "Troppo tardi: il regalo è già stato accettato",
+      "taken": "Non è più disponibile",
+      "already_booked": "Hai già una prenotazione per questa lezione — non puoi accettare un regalo per essa",
+      "too_many": "Hai già troppi abbonamenti attivi",
+      "cancelled": "Chi ti aveva fatto il regalo lo ha ritirato",
+      "expired": "Questo regalo è scaduto",
+      "not_for_you": "Questo regalo è destinato a qualcun altro",
+      "own_gift": "Questo è un tuo regalo — invia il link alla persona per cui era destinato"
     }
   }
 }

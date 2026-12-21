@@ -5276,6 +5276,20 @@
           "text": "#{number} fişiyle ilgili uyuşmazlığı inceledik ve satıcının reddini onadık. Gerekçe fiş sayfasında"
         }
       }
+    },
+    "gift": {
+      "offered": {
+        "subject": "{giver} size bir hediye gönderdi",
+        "text": "{giver}, Trientes üzerinden size «{title}» veriyor. Kabul etmek için bağlantıyı açın"
+      },
+      "offeredAnon": {
+        "subject": "Sizi bekleyen bir hediyeniz var",
+        "text": "Size Trientes'te «{title}» verildi. Kabul etmek için bağlantıyı açın"
+      },
+      "accepted": {
+        "subject": "Hediyeniz kabul edildi",
+        "text": "«{title}» artık {who} ile"
+      }
     }
   },
   "captcha": {
@@ -13926,6 +13940,74 @@
     "bookkeeping": {
       "SIMPLE": "basit muhasebe",
       "DOUBLE": "çift taraflı muhasebe"
+    }
+  },
+  "gift": {
+    "open": "Hediye olarak ver",
+    "formTitle": "Hediye yap",
+    "recipientLabel": "Kime",
+    "recipientPlaceholder": "kullanıcı adı veya e‑posta",
+    "recipientHint": "Kendiniz gönderebileceğiniz bir bağlantı almak için boş bırakın. Bir kullanıcı adı hediyeyi o kişiye kilitler; bir e‑posta yalnızca bağlantıyı nereye göndereceğimizi söyler.",
+    "messageLabel": "Notunuz",
+    "hideGiver": "Adımı alıcıya gösterme",
+    "send": "Hediyeyi oluştur",
+    "sending": "Oluşturuluyor…",
+    "close": "Şimdi değil",
+    "noAudioHint": "Notu sesle dikt edebilirsiniz; konuşmayı metne çeviriyoruz ve sesi eklemiyoruz.",
+    "readyTitle": "Hediye hazır",
+    "readyHint": "Bu bağlantıyı kişiye gönderin. Sadece bir kez gösteriyoruz — hediye bağlantının kendisi.",
+    "copy": "Bağlantıyı kopyala",
+    "copied": "Kopyalandı",
+    "sentTitle": "Hediye gönderildi",
+    "sentTo": "{who} için {until} tarihine kadar bekleniyor",
+    "sentLink": "Bağlantıya sahip herhangi biri için, {until} tarihine kadar bekleniyor",
+    "cancel": "Hediyeyi geri al",
+    "pageTitle": "Senin için bir hediye",
+    "kind": {
+      "booking": "Ders rezervasyonu",
+      "pass": "Kart"
+    },
+    "passVisits": "Ziyaret: {n}",
+    "passUnlimited": "Sınırsız ziyaret",
+    "passUntil": "{date} tarihine kadar geçerli",
+    "dueAtDoor": "Kapıda ödenecek: {amount} {currency}",
+    "fromNamed": "{who} tarafından bir hediye.",
+    "fromAnon": "Hediye eden isimsiz kalmayı seçti.",
+    "until": "{date} tarihine kadar kabul edebilirsiniz",
+    "signInHint": "Hediyeyi kabul etmek için giriş yapın veya hesap oluşturun — sizin olacak.",
+    "signIn": "Giriş yap",
+    "accept": "Hediyeyi kabul et",
+    "accepting": "Kabul ediliyor…",
+    "acceptHint": "Kabul ettiğinizde bilet sizin olur ve hediyeyi verenin QR kodu çalışmaz.",
+    "blocked": {
+      "not_booked": "Yalnızca canlı bir rezervasyon hediye edilebilir.",
+      "slot_cancelled": "Stüdyo bu dersi iptal etti.",
+      "slot_started": "Ders zaten başladı",
+      "already_marked": "Bu ders için yoklaman zaten alındı",
+      "covered_by_pass": "Bu rezervasyon geçişinle ödendi — bunun yerine geçişin kendisini ver",
+      "not_activated": "Bu geçiş henüz etkinleştirilmedi: bunun yerine etkinleştirme kodunu ver, asıl geçiş odur",
+      "cancelled": "Bu geçiş satıcı tarafından iptal edildi",
+      "expired": "Bu geçişin süresi dolmuş",
+      "used": "Yalnızca kullanılmamış bir geçiş hediye edilebilir",
+      "not_transferable": "Satıcı bu geçişi devredilemez olarak işaretledi"
+    },
+    "error": {
+      "unauth": "Önce giriş yap",
+      "not_found": "Bunu bulamadık",
+      "already_gifted": "Bunun için bir hediye zaten bekliyor — önce onu geri al",
+      "recipient_unknown": "Bu kullanıcı adını tanımıyoruz. Kontrol et, bir e‑posta kullan ya da bağlantı için alanı boş bırak",
+      "self_gift": "Bu sensin",
+      "too_many_today": "Bugünkü hediye sınırına ulaştın — yarın tekrar dene",
+      "message_long": "Not çok uzun",
+      "message_has_link": "Lütfen notundaki bağlantıyı kaldır",
+      "accepted": "Çok geç: hediye kabul edildi",
+      "taken": "Artık mevcut değil",
+      "already_booked": "Bu ders için zaten bir rezervasyonun var — bunun için bir hediye kabul edilemez",
+      "too_many": "Zaten çok fazla aktif geçişin var",
+      "cancelled": "Hediye eden bu hediyeyi geri aldı",
+      "expired": "Bu hediyenin süresi dolmuş",
+      "not_for_you": "Bu hediye başka birine ait",
+      "own_gift": "Bu hediye size ait — bağlantıyı onu vermek istediğiniz kişiye gönderin"
     }
   }
 }

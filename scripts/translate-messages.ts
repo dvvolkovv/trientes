@@ -93,6 +93,9 @@ const GLOSSARY: Record<string, string> = {
     "work mode → режим работы; advertising only → только реклама",
     "business activities → виды деятельности, never «занятия» (занятие — тип позиции)",
     "Pay button → кнопка «Оплатить»; company details → данные компании, never «реквизиты»",
+    "gift → подарок; to give as a gift → подарить (never «дарение»); giver → даритель",
+    "recipient (of a gift) → получатель; note (gift message) → пожелание",
+    "pass (class pass) → абонемент; booking → запись (never «бронирование»)",
     // Слайс FS: обмен монеты между её сетями (TAL ↔ tTAL) по-русски «перенос
     // между сетями» — «трансфер» калька, а «перевод» занят переводами в самой
     // сети Taler (следующий слайс), и одно слово на две вещи — болезнь BQ.

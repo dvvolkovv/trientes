@@ -85,7 +85,7 @@ export async function issuePassesTx(
       },
       select: { id: true, number: true },
     });
-    const token = passTokenFor(created.id);
+    const token = passTokenFor(created.id, 1);
     await tx.pass.update({ where: { id: created.id }, data: { tokenHash: hashPassToken(token) } });
     out.push({ id: created.id, number: created.number, code, token });
   }

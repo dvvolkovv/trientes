@@ -5276,6 +5276,20 @@
           "text": "Preskúmali sme spor o účtenku č. {number} a potvrdili odmietnutie predajcu. Dôvod nájdete na stránke účtenky."
         }
       }
+    },
+    "gift": {
+      "offered": {
+        "subject": "Darček pre vás od {giver}",
+        "text": "{giver} vám na Trientes dáva «{title}». Otvorte odkaz a prijmite ho"
+      },
+      "offeredAnon": {
+        "subject": "Máte čakajúci darček",
+        "text": "Dostali ste «{title}» na Trientes. Otvorte odkaz a prijmite ho"
+      },
+      "accepted": {
+        "subject": "Váš darček bol prijatý",
+        "text": "«{title}» je teraz u používateľa {who}"
+      }
     }
   },
   "captcha": {
@@ -13926,6 +13940,74 @@
     "bookkeeping": {
       "SIMPLE": "jednoduché účtovníctvo",
       "DOUBLE": "podvojné účtovníctvo"
+    }
+  },
+  "gift": {
+    "open": "Darovať ako darček",
+    "formTitle": "Darujte ako darček",
+    "recipientLabel": "Pre koho to je",
+    "recipientPlaceholder": "používateľské meno alebo email",
+    "recipientHint": "Nechajte prázdne, ak chcete získať odkaz, ktorý môžete poslať sami. Používateľské meno darček priradí k tej osobe; email len určuje, kam máme odkaz poslať.",
+    "messageLabel": "Vaša poznámka",
+    "hideGiver": "Nezobrazovať moje meno príjemcovi",
+    "send": "Vytvoriť darček",
+    "sending": "Vytvára sa…",
+    "close": "Teraz nie",
+    "noAudioHint": "Poznámku môžete nadiktovať; reč premeníme na text a audio nepriložíme.",
+    "readyTitle": "Darček je pripravený",
+    "readyHint": "Pošlite tento odkaz osobe. Zobrazíme ho iba raz — odkaz je darček.",
+    "copy": "Kopírovať odkaz",
+    "copied": "Skopírované",
+    "sentTitle": "Darček odoslaný",
+    "sentTo": "Čaká sa na {who} do {until}",
+    "sentLink": "Čaká sa na kohokoľvek s odkazom do {until}",
+    "cancel": "Vziať dar späť",
+    "pageTitle": "Darček pre vás",
+    "kind": {
+      "booking": "Rezervácia hodiny",
+      "pass": "Permanentka"
+    },
+    "passVisits": "Vstupy: {n}",
+    "passUnlimited": "Neobmedzené vstupy",
+    "passUntil": "platí do {date}",
+    "dueAtDoor": "Na zaplatenie pri vstupe: {amount} {currency}",
+    "fromNamed": "Darček od {who}",
+    "fromAnon": "Darca sa rozhodol zostať nemenovaný",
+    "until": "Môžete ho prijať do {date}",
+    "signInHint": "Prihláste sa alebo si vytvorte účet, aby ste darček prijali — potom bude váš",
+    "signIn": "Prihlásenie",
+    "accept": "Prijať darček",
+    "accepting": "Prijímanie…",
+    "acceptHint": "Keď darček prijmete, lístok sa stane vaším a darcov QR kód prestane fungovať",
+    "blocked": {
+      "not_booked": "Darovať sa dá iba živá rezervácia",
+      "slot_cancelled": "Štúdio túto hodinu zrušilo",
+      "slot_started": "Táto hodina sa už začala",
+      "already_marked": "Na túto hodinu ste už boli označení ako prítomní",
+      "covered_by_pass": "Táto rezervácia je zaplatená vašou permanentkou — darujte namiesto toho samotnú permanentku",
+      "not_activated": "Táto permanentka ešte nie je aktivovaná: odovzdajte namiesto nej aktivačný kód, ten je permanentkou",
+      "cancelled": "Túto permanentku zrušil predajca",
+      "expired": "Tomuto permanentke vypršala platnosť",
+      "used": "Darovať sa dá iba nepoužitá permanentka",
+      "not_transferable": "Predajca označil túto permanentku ako neprevoditeľnú"
+    },
+    "error": {
+      "unauth": "Najprv sa prihláste",
+      "not_found": "Nenašli sme to",
+      "already_gifted": "Darček na toto už čaká — najprv ho vezmite späť",
+      "recipient_unknown": "Toto používateľské meno nepoznáme. Skontrolujte ho, použite e‑mail, alebo nechajte pole prázdne pre odkaz",
+      "self_gift": "To ste vy",
+      "too_many_today": "Dosiahli ste dnešný limit darčekov — skúste znova zajtra",
+      "message_long": "Poznámka je príliš dlhá",
+      "message_has_link": "Odstráňte prosím odkaz zo svojej poznámky",
+      "accepted": "Príliš neskoro: dar bol už prijatý.",
+      "taken": "Toto už nie je k dispozícii.",
+      "already_booked": "Už máte rezerváciu na tento kurz — dar naň nemožno prijať.",
+      "too_many": "Už máte príliš veľa aktívnych permanentiek.",
+      "cancelled": "Darca tento dar vzal späť.",
+      "expired": "Platnosť tohto daru vypršala.",
+      "not_for_you": "Tento dar je určený niekomu inému.",
+      "own_gift": "Toto je váš vlastný darček — pošlite odkaz osobe, ktorej bol určený"
     }
   }
 }

@@ -1261,7 +1261,7 @@
           "senior": "Examinateur principal",
           "kybOfficer": "Responsable KYB",
           "hint": "Un poste ne fait que préremplir la matrice — cochez ensuite les cases manuellement.",
-          "support": "Support",
+          "support": "Assistance",
           "disputeOfficer": "Responsable des litiges"
         },
         "save": "Enregistrer les accès",
@@ -5275,6 +5275,20 @@
           "subject": "Trientes a confirmé le refus du vendeur",
           "text": "Nous avons examiné le litige concernant le reçu n°{number} et confirmé le refus du vendeur. Le motif figure sur la page du reçu."
         }
+      }
+    },
+    "gift": {
+      "offered": {
+        "subject": "Un cadeau pour vous de la part de {giver}",
+        "text": "{giver} vous offre « {title} » sur Trientes. Ouvrez le lien pour l’accepter"
+      },
+      "offeredAnon": {
+        "subject": "Vous avez un cadeau en attente",
+        "text": "On vous a offert «{title}» sur Trientes. Ouvrez le lien pour l'accepter"
+      },
+      "accepted": {
+        "subject": "Votre cadeau a été accepté",
+        "text": "« {title} » est maintenant avec {who}"
       }
     }
   },
@@ -13457,7 +13471,7 @@
       "project_end": "Fin du projet",
       "probation": "Période d’essai non validée",
       "redundancy": "Redondance",
-      "performance": "Performance",
+      "performance": "Résultats",
       "misconduct": "Manquement aux obligations"
     },
     "reasonOther": "Autre",
@@ -13926,6 +13940,74 @@
     "bookkeeping": {
       "SIMPLE": "comptabilité simplifiée",
       "DOUBLE": "comptabilité en partie double"
+    }
+  },
+  "gift": {
+    "open": "Offrir en cadeau",
+    "formTitle": "Offrir en cadeau",
+    "recipientLabel": "Pour qui est-ce",
+    "recipientPlaceholder": "nom d’utilisateur ou email",
+    "recipientHint": "Laissez vide pour obtenir un lien que vous pourrez envoyer vous-même. Un nom d’utilisateur lie le cadeau à cette personne ; un email indique seulement où envoyer le lien.",
+    "messageLabel": "Votre message",
+    "hideGiver": "Ne pas montrer mon nom au destinataire",
+    "send": "Créer le cadeau",
+    "sending": "Création…",
+    "close": "Pas maintenant",
+    "noAudioHint": "Vous pouvez dicter le message ; nous transformons la parole en texte et ne joignons pas l’audio.",
+    "readyTitle": "Le cadeau est prêt",
+    "readyHint": "Envoyez ce lien à la personne. Nous ne l’affichons qu’une fois — le lien est le cadeau.",
+    "copy": "Copier le lien",
+    "copied": "Copié",
+    "sentTitle": "Cadeau envoyé",
+    "sentTo": "En attente de {who} jusqu’au {until}",
+    "sentLink": "En attente de toute personne ayant le lien, jusqu’au {until}",
+    "cancel": "Récupérer le cadeau",
+    "pageTitle": "Un cadeau pour vous",
+    "kind": {
+      "booking": "Réservation de cours",
+      "pass": "Pass"
+    },
+    "passVisits": "Visites : {n}",
+    "passUnlimited": "Visites illimitées",
+    "passUntil": "valide jusqu’au {date}",
+    "dueAtDoor": "À payer sur place : {amount} {currency}",
+    "fromNamed": "Un cadeau de la part de {who}.",
+    "fromAnon": "La personne qui offre a choisi de rester anonyme.",
+    "until": "Vous pouvez l’accepter jusqu’au {date}",
+    "signInHint": "Connectez-vous ou créez un compte pour accepter le cadeau — il sera à vous",
+    "signIn": "Se connecter",
+    "accept": "Accepter le cadeau",
+    "accepting": "Acceptation…",
+    "acceptHint": "Une fois accepté, le billet devient le vôtre et le QR du donneur cesse de fonctionner",
+    "blocked": {
+      "not_booked": "Seule une réservation active peut être offerte",
+      "slot_cancelled": "Le studio a annulé ce cours",
+      "slot_started": "Le cours a déjà commencé",
+      "already_marked": "Vous avez déjà été enregistré pour ce cours",
+      "covered_by_pass": "Cette réservation est payée avec votre pass — offrez plutôt le pass lui‑même",
+      "not_activated": "Ce pass n’est pas encore activé : transmettez plutôt le code d’activation, c’est lui qui fait office de pass",
+      "cancelled": "Ce pass a été annulé par le vendeur",
+      "expired": "Ce pass a expiré",
+      "used": "Seul un pass inutilisé peut être offert",
+      "not_transferable": "Le vendeur a marqué ce pass comme non transférable"
+    },
+    "error": {
+      "unauth": "Connectez-vous d’abord",
+      "not_found": "Nous n’avons pas trouvé ceci",
+      "already_gifted": "Un cadeau pour ceci est déjà en attente — reprenez‑le d’abord",
+      "recipient_unknown": "Nous ne connaissons pas ce nom d’utilisateur. Vérifiez‑le, utilisez un email ou laissez le champ vide pour obtenir un lien",
+      "self_gift": "C’est vous",
+      "too_many_today": "Vous avez atteint la limite de cadeaux pour aujourd’hui — réessayez demain",
+      "message_long": "La note est trop longue",
+      "message_has_link": "Veuillez retirer le lien de votre note",
+      "accepted": "Trop tard : le cadeau a été accepté",
+      "taken": "Ce n’est plus disponible",
+      "already_booked": "Vous avez déjà une réservation pour ce cours — un cadeau pour celui‑ci ne peut pas être accepté",
+      "too_many": "Vous détenez déjà trop de pass actifs",
+      "cancelled": "Le donneur a repris ce cadeau",
+      "expired": "Ce cadeau a expiré",
+      "not_for_you": "Ce cadeau est destiné à quelqu’un d’autre",
+      "own_gift": "Ceci est votre propre cadeau — envoyez le lien à la personne à qui vous le destiniez"
     }
   }
 }

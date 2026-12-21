@@ -70,8 +70,17 @@ function tokenKey(): string {
   return value;
 }
 
-export function passTokenFor(passId: string): string {
-  return createHmac("sha256", tokenKey()).update(`pass-token-v1:${passId}`).digest("base64url");
+/**
+ * Поколение входит в вывод (слайс HR): передача владения поднимает его, и прежняя ссылка
+ * гаснет. Поколение 1 даёт прежний адрес — карточки, выпущенные до слайса, открываются как
+ * открывались, и бэкфилла не требуется.
+ *
+ * Параметр **обязателен нарочно**: забытый вызов должен падать на сборке, а не тихо выдавать
+ * ссылку прежнего владельца (правило обязательного раздела у `canWrite` в BE).
+ */
+export function passTokenFor(passId: string, tokenGen: number): string {
+  const payload = tokenGen > 1 ? `pass-token-v1:${passId}#${tokenGen}` : `pass-token-v1:${passId}`;
+  return createHmac("sha256", tokenKey()).update(payload).digest("base64url");
 }
 
 export function hashPassToken(token: string): string {

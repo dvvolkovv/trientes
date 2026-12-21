@@ -487,6 +487,10 @@ export async function readMyBookings(userId: string, take = 50) {
       /// поставила, — и больше никто: ни публичная карточка, ни билет (правило CK).
       praisedAt: true,
       praiseNote: true,
+      /// Приход отмечен и покрытие абонементом — оба нужны правилам подарка (слайс HR):
+      /// покрытый абонементом билет не дарится, иначе получатель ходит по чужому абонементу.
+      markedAt: true,
+      passVisit: { where: { revertedAt: null }, select: { id: true }, take: 1 },
       /// Заказ оплаты: по нему человек возвращается на страницу платежа, если закрыл её.
       shopOrders: { select: { number: true, status: true }, orderBy: { createdAt: "desc" }, take: 1 },
       slot: {

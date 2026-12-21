@@ -188,6 +188,10 @@ model User {
   contactSharesRequested   StudentContactShare[]    @relation("ContactShareRequester")
   passesHeld               Pass[]                   @relation("PassHolder")
   passesIssued             Pass[]                   @relation("PassIssuedBy")
+  /// Подарки билетов и абонементов (слайс HR): что я подарил, что мне адресовано, что я принял.
+  giftsGiven               Gift[]                   @relation("GiftGiver")
+  giftsAddressed           Gift[]                   @relation("GiftRecipient")
+  giftsAccepted            Gift[]                   @relation("GiftAcceptor")
   passVisitsMarked         PassVisit[]              @relation("PassVisitMarker")
   /// Закрытое досье и доступы к нему (слайс DF).
   specialistDocuments      SpecialistDocument[]     @relation("SpecialistDocumentOwner")
@@ -6357,6 +6361,10 @@ model ClassBooking {
   /// возвращает посещение; неявка — нет: место держали.
   passVisit PassVisit[] @relation("PassVisitBooking")
 
+  /// Подарки этого билета (слайс HR). Живой — один, отозванные и принятые остаются следом
+  /// передачи владения.
+  gifts Gift[] @relation("GiftBooking")
+
   @@unique([slotId, userId])
   @@index([userId, createdAt])
   @@index([slotId, status])
@@ -6555,6 +6563,12 @@ model Pass {
 
   /// Предъявитель QR: та же схема, что у билета DI и копии чека CK.
   tokenHash String @unique
+  /// Поколение токена (слайс HR). Токен **выводится** из номера записи и секрета (DJ), то
+  /// есть сам по себе при смене владельца не меняется, и прежний скриншот открывал бы
+  /// карточку нового владельца с его именем и историей. Поколение входит в вывод: передача
+  /// владения поднимает его на единицу — прежняя ссылка гаснет, а у нового владельца адрес
+  /// снова постоянный (главное свойство карточки из DJ сохранено).
+  tokenGen  Int    @default(1)
 
   status       PassStatus @default(ISSUED)
   cancelReason String?
@@ -6572,6 +6586,7 @@ model Pass {
 
   visits  PassVisit[]
   reviews ProductReview[] @relation("PassReview")
+  gifts   Gift[]          @relation("GiftPass")
 
   @@unique([companyId, number])
   @@index([companyId, createdAt])
@@ -6582,6 +6597,67 @@ model Pass {
 /// Посещение, списанное с абонемента. Остаток хранится счётчиком рядом с ёмкостью, а эти
 /// строки объясняют, откуда он взялся (приём остатка склада BC). Отменённое посещение
 /// остаётся строкой с пометкой: журналы проекта неизменяемы.
+/// Подарок билета или абонемента (слайс HR, ТЗ «Занятия», путь клиента 4).
+///
+/// **Передача владения, а не копия:** принятие переписывает владельца объекта и гасит
+/// прежний предъявитель. Копия означала бы двух человек на одно место и два QR у двери.
+///
+/// Механизм один на три способа ТЗ (ник, почта, ссылка); разница в том, кто вправе принять:
+/// назван ник — подарок закреплён за человеком, иначе принимает предъявитель (у получателя
+/// может не быть учётной записи вовсе — «или регистрируется»).
+model Gift {
+  id   String   @id @default(cuid())
+  kind GiftKind
+
+  /// Ровно одна из двух связей заполнена — проверяется кодом и накрыто тестом (своего
+  /// ограничения в схеме у Prisma для этого нет).
+  bookingId String?
+  booking   ClassBooking? @relation("GiftBooking", fields: [bookingId], references: [id], onDelete: Cascade)
+  passId    String?
+  pass      Pass?         @relation("GiftPass", fields: [passId], references: [id], onDelete: Cascade)
+
+  giverUserId String
+  giver       User   @relation("GiftGiver", fields: [giverUserId], references: [id], onDelete: Cascade)
+
+  /// Назван ник — чужой подарок не примет. Назван только адрес почты — письмо со ссылкой, а
+  /// принимает предъявитель.
+  recipientUserId String?
+  recipient       User?   @relation("GiftRecipient", fields: [recipientUserId], references: [id], onDelete: SetNull)
+  recipientEmail  String?
+
+  /// Пожелание текстом; надиктовать можно тем же `VoiceInput`, что в чатах (GJ). Ссылок в
+  /// тексте нет (правило BG): он уходит письмом с нашего домена.
+  message   String?
+  /// Снятая галочка «показать моё имя»: ТЗ просит умолчание «показывать».
+  hideGiver Boolean @default(false)
+
+  /// Ссылка-предъявитель: в базе только sha256, как билет DI и копия чека CK.
+  tokenHash String @unique
+
+  /// 14 суток, а у билета — не позже начала занятия (меньшее из двух): принять билет на
+  /// прошедшее занятие бессмысленно.
+  expiresAt DateTime
+
+  acceptedAt       DateTime?
+  acceptedByUserId String?
+  acceptedBy       User?     @relation("GiftAcceptor", fields: [acceptedByUserId], references: [id], onDelete: SetNull)
+
+  /// Отозван дарителем, пока не принят. Строка остаётся: кому и когда предлагали — факт.
+  cancelledAt DateTime?
+
+  createdAt DateTime @default(now())
+
+  @@index([giverUserId, createdAt])
+  @@index([recipientUserId, createdAt])
+  @@index([bookingId])
+  @@index([passId])
+}
+
+enum GiftKind {
+  CLASS_BOOKING
+  PASS
+}
+
 model PassVisit {
   id     String @id @default(cuid())
   passId String

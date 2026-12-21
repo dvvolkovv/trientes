@@ -6,6 +6,7 @@
 import { prisma } from "@/lib/prisma";
 import { BRAND_QR_SELECT, type BrandQr, brandQrOf } from "@/lib/brand-qr";
 import { holderLabel, passState, visitsLeft, type PassState } from "@/lib/passes/rules";
+import { attrValueOf, pickAttributes } from "@/lib/products/variants";
 
 const PASS_SELECT = {
   id: true,
@@ -17,6 +18,7 @@ const PASS_SELECT = {
   activationPrefix: true,
   activationExpiresAt: true,
   activatedAt: true,
+  tokenGen: true,
   expiresAt: true,
   issuedToName: true,
   issuedToEmail: true,
@@ -31,7 +33,17 @@ const PASS_SELECT = {
   holder: { select: { firstName: true, lastName: true, username: true, name: true } },
   // Фирменный QR (слайс HD): карточку-пропуск показывают у стойки, и код на ней — код предприятия.
   company: { select: { id: true, displayName: true, legalName: true, ...BRAND_QR_SELECT } },
-  product: { select: { id: true, slug: true, name: true } },
+  // Характеристики нужны правилу подарка (HR): `transferable: "no"` — заявление продавца,
+  // и его мы уважаем. Вариант наследует их от модели (DT), поэтому читаем обе строки.
+  product: {
+    select: {
+      id: true,
+      slug: true,
+      name: true,
+      attributes: true,
+      parent: { select: { attributes: true } },
+    },
+  },
   appliesTo: { select: { id: true, slug: true, name: true } },
 } as const;
 
@@ -58,6 +70,8 @@ export type PassCard = {
   activationPrefix: string;
   activationExpiresAt: Date;
   activatedAt: Date | null;
+  /** Поколение предъявителя (HR): передача владения гасит прежнюю ссылку. */
+  tokenGen: number;
   expiresAt: Date | null;
   issuedToName: string | null;
   issuedToEmail: string | null;
@@ -77,6 +91,8 @@ export type PassCard = {
   holderUserId: string | null;
   /** Имя владельца для карточки; не активирован — null, и тогда печатается «кому выписан». */
   holderName: string | null;
+  /** Продавец разрешает передачу (слайс HR): «нет» в характеристиках закрывает подарок. */
+  transferable: boolean;
   visits: PassVisitRow[];
 };
 
@@ -102,6 +118,7 @@ function buildCard(raw: NonNullable<RawPass>, visits: PassVisitRow[] = []): Pass
     activationPrefix: raw.activationPrefix,
     activationExpiresAt: raw.activationExpiresAt,
     activatedAt: raw.activatedAt,
+    tokenGen: raw.tokenGen,
     expiresAt: raw.expiresAt,
     issuedToName: raw.issuedToName,
     issuedToEmail: raw.issuedToEmail,
@@ -117,6 +134,8 @@ function buildCard(raw: NonNullable<RawPass>, visits: PassVisitRow[] = []): Pass
     productSlug: raw.product.slug,
     appliesToName: raw.appliesTo?.name ?? null,
     appliesToProductId: raw.appliesToProductId,
+    transferable:
+      attrValueOf(pickAttributes(raw.product.attributes, raw.product.parent?.attributes), "transferable") !== "no",
     holderUserId: raw.holderUserId,
     holderName: raw.holder ? holderLabel(raw.holder) : null,
     visits,

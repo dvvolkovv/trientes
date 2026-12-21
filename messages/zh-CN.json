@@ -5276,6 +5276,20 @@
           "text": "我们已审核关于收据 #{number} 的争议，并维持卖家的拒绝决定。原因见收据页面"
         }
       }
+    },
+    "gift": {
+      "offered": {
+        "subject": "来自 {giver} 的礼物",
+        "text": "{giver} 在 Trientes 送给你「{title}」。打开链接以接受"
+      },
+      "offeredAnon": {
+        "subject": "你有一份礼物待领取",
+        "text": "你在 Trientes 上收到了「{title}」 礼物。打开链接以接受"
+      },
+      "accepted": {
+        "subject": "你的礼物已被接受",
+        "text": "「{title}」现在属于 {who}"
+      }
     }
   },
   "captcha": {
@@ -13926,6 +13940,74 @@
     "bookkeeping": {
       "SIMPLE": "简易记账",
       "DOUBLE": "复式记账"
+    }
+  },
+  "gift": {
+    "open": "作为礼物赠送",
+    "formTitle": "将其设为礼物",
+    "recipientLabel": "收礼人",
+    "recipientPlaceholder": "用户名或邮箱",
+    "recipientHint": "留空则获取一个你可以自行发送的链接。填写用户名会将礼物锁定给该用户；填写邮箱则只是用于发送链接。",
+    "messageLabel": "你的留言",
+    "hideGiver": "不向收礼人显示我的姓名",
+    "send": "创建礼物",
+    "sending": "正在创建…",
+    "close": "暂不",
+    "noAudioHint": "你可以口述留言；我们会将语音转换为文字，而不会附上音频。",
+    "readyTitle": "礼物已准备好",
+    "readyHint": "把这个链接发给对方。我们只展示一次——链接本身就是礼物。",
+    "copy": "复制链接",
+    "copied": "已复制",
+    "sentTitle": "礼物已发送",
+    "sentTo": "等待 {who}，直到 {until}",
+    "sentLink": "等待持有该链接的人，直到 {until}",
+    "cancel": "收回礼物",
+    "pageTitle": "送给你的礼物",
+    "kind": {
+      "booking": "课程预约",
+      "pass": "通行证"
+    },
+    "passVisits": "可访问次数：{n}",
+    "passUnlimited": "访问次数不限",
+    "passUntil": "有效期至 {date}",
+    "dueAtDoor": "到店需支付：{amount} {currency}",
+    "fromNamed": "来自 {who} 的礼物",
+    "fromAnon": "赠送人选择不透露姓名。",
+    "until": "你可以在 {date} 之前接受它",
+    "signInHint": "登录或创建账号以接受礼物——它将归属于你。",
+    "signIn": "登录",
+    "accept": "接受礼物",
+    "accepting": "正在接受…",
+    "acceptHint": "一旦你接受，这张票就归你所有，赠送者的二维码将失效。",
+    "blocked": {
+      "not_booked": "只有有效预约才能被赠送。",
+      "slot_cancelled": "场馆已取消这节课。",
+      "slot_started": "这节课已经开始了。",
+      "already_marked": "你已经在这节课完成签到。",
+      "covered_by_pass": "这次预约是用你的通行证付款的——请直接赠送通行证本身。",
+      "not_activated": "这张通行证尚未激活：请改为转交激活码，它本身就是通行证。",
+      "cancelled": "这张通行证已被卖家取消。",
+      "expired": "这张通行证已过期。",
+      "used": "只有未使用的通行证才能被赠送。",
+      "not_transferable": "卖家将这张通行证标记为不可转让。"
+    },
+    "error": {
+      "unauth": "请先登录。",
+      "not_found": "我们找不到这个。",
+      "already_gifted": "已有一份相关礼物在等待中——请先把它收回。",
+      "recipient_unknown": "我们不认识这个用户名。请检查、改用邮箱，或留空以生成链接。",
+      "self_gift": "那是你自己。",
+      "too_many_today": "你已达到今天的赠送数量上限——请明天再试。",
+      "message_long": "留言太长。",
+      "message_has_link": "请从留言中删除链接。",
+      "accepted": "太晚了：这份礼物已经被接受。",
+      "taken": "它已不再可用。",
+      "already_booked": "你已经预约了这节课——不能再接受其礼物。",
+      "too_many": "你持有的有效通行证数量已过多。",
+      "cancelled": "赠送者已收回这份礼物。",
+      "expired": "这份礼物已过期。",
+      "not_for_you": "这份礼物是送给别人的。",
+      "own_gift": "这是你的礼物链接——请把链接发给你想要赠送的人"
     }
   }
 }

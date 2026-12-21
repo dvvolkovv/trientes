@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
-import { randomBytes } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import { join } from "node:path";
 import { PrismaClient } from "@prisma/client";
 
@@ -50,6 +50,7 @@ let pastClassSlotId = "";
 let classSlotId: string | null = null;
 let dealerCompanyId = "";
 let sessionToken = "";
+let giftToken = "";
 let proThreadId = "";
 let offerId = "";
 let referralCode = "";
@@ -632,7 +633,7 @@ test.beforeAll(async () => {
     },
   });
   classSlotId = classSlot.id;
-  await prisma.classBooking.create({
+  const liveBooking = await prisma.classBooking.create({
     data: {
       slotId: classSlot.id,
       userId,
@@ -646,6 +647,23 @@ test.beforeAll(async () => {
       payMethod: "CASH",
       payAmount: 18,
       payCurrency: "EUR",
+    },
+    select: { id: true },
+  });
+
+  // Живой подарок этой записи (слайс HR): с ним в строке встают состояние «Подарок
+  // отправлен», адресат с датой и красная кнопка отзыва, а на странице подарка — длинное
+  // пожелание и сам предмет. Пустое состояние мерить бессмысленно (находка CC).
+  giftToken = randomBytes(24).toString("base64url");
+  await prisma.gift.create({
+    data: {
+      kind: "CLASS_BOOKING",
+      bookingId: liveBooking.id,
+      giverUserId: userId,
+      recipientEmail: "ochen-dlinnyj-adres-poluchatelya@primer-dlinnogo-domena.example",
+      message: "Поздравляю и желаю хорошего занятия оченьдлинноесловобезпробеловдлязамерашириныэкрана",
+      tokenHash: createHash("sha256").update(giftToken).digest("hex"),
+      expiresAt: new Date(Date.now() + 7 * 24 * 3600_000),
     },
   });
   // Похвала за прошедшее занятие (слайс HQ): её блок есть и в рабочем листе, и в кабинете
@@ -1262,8 +1280,11 @@ test("экраны кабинета предприятия не ездят по 
     "/ru/cabinet/self-employed",
     "/ru/cabinet/self-employed/expenses",
     "/ru/cabinet/self-employed/reports?range=month",
-    // Свои записи покупателя (слайс DI) плюс переключатель согласия на имя (FL).
+    // Свои записи покупателя (слайс DI) плюс переключатель согласия на имя (FL) и живой
+    // подарок с отзывом (HR).
     "/ru/cabinet/classes",
+    // Страница подарка (слайс HR): длинное пожелание человека и адрес почты получателя.
+    `/ru/gift/${giftToken}`,
     // Мои курсы покупателя (слайс EC): плитки курсов и список своих устройств.
     "/ru/cabinet/courses",
     // Мини-паспорта частного лица (слайс DN): мастер из трёх шагов с плитками

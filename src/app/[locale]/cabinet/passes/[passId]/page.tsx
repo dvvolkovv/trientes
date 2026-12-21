@@ -5,9 +5,12 @@ import { auth } from "@/auth";
 import { passCheckUrl, passTokenFor } from "@/lib/passes/code";
 import { readHolderPass } from "@/lib/passes/read";
 import { PassCardBlock } from "@/components/passes/pass-card-block";
+import { GiftBox } from "@/components/gifts/gift-box";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { ADMIN_COLUMN } from "@/lib/admin-ui";
 import { intlLocale } from "@/lib/locales";
+import { giftablePass } from "@/lib/gifts/rules";
+import { readOpenGifts } from "@/lib/gifts/read";
 
 export const dynamic = "force-dynamic";
 
@@ -33,6 +36,21 @@ export default async function MyPassPage({
   if (!pass) notFound();
   const live = pass.visits.filter((v) => !v.revertedAt);
 
+  // Подарок (слайс HR): правило одно на экран и на действие.
+  const now = new Date();
+  const openGift = (await readOpenGifts([], [pass.id], now)).get(pass.id) ?? null;
+  const giftable = giftablePass(
+    {
+      status: pass.status,
+      holderUserId: pass.holderUserId,
+      usedVisits: pass.usedVisits,
+      expiresAt: pass.expiresAt,
+      transferable: pass.transferable,
+    },
+    now,
+  );
+  const stampDate = (at: Date) => new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: "long" }).format(at);
+
   return (
     <main className={`${ADMIN_COLUMN} max-w-[560px] py-8`}>
       <div className="mb-4">
@@ -44,7 +62,7 @@ export default async function MyPassPage({
         </Link>
       </nav>
 
-      <PassCardBlock pass={pass} locale={locale} qrText={passCheckUrl(locale, passTokenFor(pass.id))} />
+      <PassCardBlock pass={pass} locale={locale} qrText={passCheckUrl(locale, passTokenFor(pass.id, pass.tokenGen))} />
 
       {pass.state === "CANCELLED" && pass.cancelReason ? (
         <p className="mt-4 rounded-md border border-hairline p-3 text-[13px] text-muted">
@@ -53,6 +71,24 @@ export default async function MyPassPage({
       ) : null}
 
       <p className="mt-4 text-center text-[12px] text-muted">{t("payOutside")}</p>
+
+      <section className="mt-6">
+        <GiftBox
+          kind="PASS"
+          subjectId={pass.id}
+          locale={locale}
+          view={{
+            open: openGift
+              ? {
+                  id: openGift.id,
+                  recipient: openGift.recipientUsername ? `@${openGift.recipientUsername}` : openGift.recipientEmail,
+                  expiresAt: stampDate(openGift.expiresAt),
+                }
+              : null,
+            blocked: giftable.ok ? null : giftable.reason,
+          }}
+        />
+      </section>
 
       <section className="mt-8">
         <h2 className="mb-2 text-xs uppercase tracking-[0.2em] text-muted">

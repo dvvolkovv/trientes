@@ -5276,6 +5276,20 @@
           "text": "Przeanalizowaliśmy spór o paragon nr {number} i podtrzymaliśmy odmowę sprzedawcy. Powód znajdziesz na stronie paragonu."
         }
       }
+    },
+    "gift": {
+      "offered": {
+        "subject": "Prezent dla Ciebie od {giver}",
+        "text": "{giver} daje Ci «{title}» na Trientes. Otwórz link, aby go odebrać."
+      },
+      "offeredAnon": {
+        "subject": "Czeka na Ciebie prezent",
+        "text": "Otrzymałeś „{title}” na Trientes. Otwórz link, aby go zaakceptować."
+      },
+      "accepted": {
+        "subject": "Twój prezent został odebrany",
+        "text": "«{title}» jest teraz u {who}."
+      }
     }
   },
   "captcha": {
@@ -12790,7 +12804,7 @@
     "openSpecialist": "Profil specjalisty",
     "about": "O mnie",
     "contacts": "Kontakty",
-    "portfolio": "Portfolio",
+    "portfolio": "Portfel",
     "languages": "Języki",
     "skills": "Umiejętności",
     "experience": "Doświadczenie",
@@ -13926,6 +13940,74 @@
     "bookkeeping": {
       "SIMPLE": "prosta księgowość",
       "DOUBLE": "pełna księgowość"
+    }
+  },
+  "gift": {
+    "open": "Podaruj",
+    "formTitle": "Zrób z tego prezent",
+    "recipientLabel": "Dla kogo",
+    "recipientPlaceholder": "nazwa użytkownika lub e‑mail",
+    "recipientHint": "Zostaw puste, żeby dostać link i wysłać go samodzielnie. Nazwa użytkownika przypisze prezent do tej osoby; e‑mail tylko powie nam, gdzie wysłać link.",
+    "messageLabel": "Twoja wiadomość",
+    "hideGiver": "Nie pokazuj mojego imienia odbiorcy",
+    "send": "Utwórz prezent",
+    "sending": "Tworzenie…",
+    "close": "Nie teraz",
+    "noAudioHint": "Możesz podyktować wiadomość; zamienimy mowę na tekst i nie dołączymy nagrania.",
+    "readyTitle": "Prezent jest gotowy",
+    "readyHint": "Wyślij ten link do osoby. Pokazujemy go tylko raz — link jest prezentem.",
+    "copy": "Kopiuj link",
+    "copied": "Skopiowano",
+    "sentTitle": "Prezent wysłany",
+    "sentTo": "Oczekiwanie na {who} do {until}",
+    "sentLink": "Oczekiwanie na kogokolwiek z linkiem do {until}",
+    "cancel": "Odbierz prezent z powrotem",
+    "pageTitle": "Prezent dla Ciebie",
+    "kind": {
+      "booking": "Rezerwacja zajęć",
+      "pass": "Karnet"
+    },
+    "passVisits": "Wejścia: {n}",
+    "passUnlimited": "Nielimitowane wejścia",
+    "passUntil": "ważny do {date}",
+    "dueAtDoor": "Do zapłaty na wejściu: {amount} {currency}",
+    "fromNamed": "Prezent od {who}.",
+    "fromAnon": "Darczyńca wybrał anonimowość.",
+    "until": "Możesz to zaakceptować do {date}",
+    "signInHint": "Zaloguj się lub załóż konto, żeby odebrać prezent — będzie Twój.",
+    "signIn": "Logowanie",
+    "accept": "Odbierz prezent",
+    "accepting": "Odbieranie…",
+    "acceptHint": "Gdy odbierzesz, bilet staje się Twój, a QR darczyńcy przestaje działać.",
+    "blocked": {
+      "not_booked": "Podarować można tylko aktywną rezerwację.",
+      "slot_cancelled": "Studio odwołało te zajęcia.",
+      "slot_started": "Te zajęcia już się rozpoczęły.",
+      "already_marked": "Zostałeś już odnotowany na tych zajęciach.",
+      "covered_by_pass": "Ta rezerwacja jest opłacona Twoim karnetem — podaruj zamiast tego sam karnet.",
+      "not_activated": "Ten karnet nie jest jeszcze aktywowany: przekaż zamiast tego kod aktywacyjny, to on jest karnetem.",
+      "cancelled": "Ten karnet został anulowany przez sprzedawcę.",
+      "expired": "Ten karnet wygasł.",
+      "used": "Podarować można tylko niewykorzystany karnet.",
+      "not_transferable": "Sprzedawca oznaczył ten karnet jako nieprzekazywalny."
+    },
+    "error": {
+      "unauth": "Najpierw się zaloguj.",
+      "not_found": "Nie udało nam się tego znaleźć.",
+      "already_gifted": "Prezent na to już czeka — najpierw go wycofaj.",
+      "recipient_unknown": "Nie znamy tej nazwy użytkownika. Sprawdź ją, podaj e-mail albo zostaw pole puste, żeby dostać link.",
+      "self_gift": "To jesteś Ty.",
+      "too_many_today": "Osiągnąłeś dzisiejszy limit prezentów — spróbuj jutro.",
+      "message_long": "Notatka jest za długa.",
+      "message_has_link": "Usuń proszę link z notatki.",
+      "accepted": "Za późno: prezent został odebrany.",
+      "taken": "To nie jest już dostępne.",
+      "already_booked": "Masz już rezerwację na te zajęcia — nie możesz przyjąć prezentu na nie.",
+      "too_many": "Masz już zbyt wiele aktywnych karnetów.",
+      "cancelled": "Darczyńca wycofał ten prezent.",
+      "expired": "Ten prezent wygasł.",
+      "not_for_you": "Ten prezent jest skierowany do kogoś innego.",
+      "own_gift": "To jest Twój własny prezent — wyślij link osobie, dla której był przeznaczony"
     }
   }
 }

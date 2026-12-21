@@ -5276,6 +5276,20 @@
           "text": "Analisamos a disputa sobre o recibo nº {number} e mantivemos a recusa do vendedor. O motivo está na página do recibo"
         }
       }
+    },
+    "gift": {
+      "offered": {
+        "subject": "Um presente para você de {giver}",
+        "text": "{giver} está dando «{title}» para você na Trientes. Abra o link para aceitar."
+      },
+      "offeredAnon": {
+        "subject": "Você tem um presente esperando",
+        "text": "Você ganhou «{title}» no Trientes. Abra o link para aceitar"
+      },
+      "accepted": {
+        "subject": "Seu presente foi aceito",
+        "text": "«{title}» agora está com {who}."
+      }
     }
   },
   "captcha": {
@@ -10145,7 +10159,7 @@
     },
     "family": {
       "EVM": "EVM",
-      "SUBSTRATE": "Substrate",
+      "SUBSTRATE": "Substrato",
       "COSMOS": "Cosmos",
       "BITCOIN": "Bitcoin"
     },
@@ -13926,6 +13940,74 @@
     "bookkeeping": {
       "SIMPLE": "contabilidade simples",
       "DOUBLE": "contabilidade de partidas dobradas"
+    }
+  },
+  "gift": {
+    "open": "Dar como presente",
+    "formTitle": "Transformar em presente",
+    "recipientLabel": "Para quem é",
+    "recipientPlaceholder": "nome de usuário ou e-mail",
+    "recipientHint": "Deixe em branco para receber um link que você mesmo pode enviar. Um nome de usuário vincula o presente àquela pessoa; um e-mail apenas nos diz para onde enviar o link.",
+    "messageLabel": "Sua mensagem",
+    "hideGiver": "Não mostrar meu nome para o destinatário",
+    "send": "Criar presente",
+    "sending": "Criando…",
+    "close": "Agora não",
+    "noAudioHint": "Você pode ditar a mensagem; nós transformamos fala em texto e não anexamos o áudio.",
+    "readyTitle": "O presente está pronto",
+    "readyHint": "Envie este link para a pessoa. Mostramos apenas uma vez — o link é o presente.",
+    "copy": "Copiar link",
+    "copied": "Copiado",
+    "sentTitle": "Presente enviado",
+    "sentTo": "Aguardando {who} até {until}",
+    "sentLink": "Aguardando quem tiver o link, até {until}",
+    "cancel": "Pegar o presente de volta",
+    "pageTitle": "Um presente para você",
+    "kind": {
+      "booking": "Reserva de aula",
+      "pass": "Passe"
+    },
+    "passVisits": "Visitas: {n}",
+    "passUnlimited": "Visitas ilimitadas",
+    "passUntil": "válido até {date}",
+    "dueAtDoor": "A pagar na entrada: {amount} {currency}",
+    "fromNamed": "Um presente de {who}.",
+    "fromAnon": "Quem deu o presente preferiu não se identificar.",
+    "until": "Você pode aceitar até {date}",
+    "signInHint": "Entre ou crie uma conta para aceitar o presente — ele será seu.",
+    "signIn": "Entrar",
+    "accept": "Aceitar o presente",
+    "accepting": "Aceitando…",
+    "acceptHint": "Depois que você aceitar, o ingresso será seu e o QR de quem deu o presente deixará de funcionar.",
+    "blocked": {
+      "not_booked": "Só uma reserva ativa pode ser dada de presente.",
+      "slot_cancelled": "O estúdio cancelou esta aula.",
+      "slot_started": "A aula já começou.",
+      "already_marked": "Você já foi registrado nesta aula.",
+      "covered_by_pass": "Esta reserva foi paga com o seu passe — dê o passe em si em vez disso.",
+      "not_activated": "Este passe ainda não foi ativado: entregue o código de ativação, ele é o passe.",
+      "cancelled": "Este passe foi cancelado pelo vendedor.",
+      "expired": "Este passe expirou.",
+      "used": "Só um passe não utilizado pode ser dado de presente.",
+      "not_transferable": "O vendedor marcou este passe como intransferível."
+    },
+    "error": {
+      "unauth": "Entre primeiro.",
+      "not_found": "Não conseguimos encontrar isto.",
+      "already_gifted": "Um presente para isto já está esperando — pegue-o de volta primeiro.",
+      "recipient_unknown": "Não conhecemos este nome de usuário. Confira, use um e-mail ou deixe o campo vazio para gerar um link.",
+      "self_gift": "Esse é você.",
+      "too_many_today": "Você atingiu o limite de presentes de hoje — tente novamente amanhã.",
+      "message_long": "A mensagem é longa demais.",
+      "message_has_link": "Remova o link da sua mensagem.",
+      "accepted": "Tarde demais: o presente já foi aceito.",
+      "taken": "Isto não está mais disponível.",
+      "already_booked": "Você já tem uma reserva para esta aula — não é possível aceitar um presente para ela.",
+      "too_many": "Você já possui passes ativos demais.",
+      "cancelled": "Quem deu o presente o retirou de volta.",
+      "expired": "Este presente expirou.",
+      "not_for_you": "Este presente foi destinado a outra pessoa.",
+      "own_gift": "Este é o seu próprio presente — envie o link para a pessoa para quem você o destinou"
     }
   }
 }

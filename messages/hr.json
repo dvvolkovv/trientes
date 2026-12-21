@@ -5276,6 +5276,20 @@
           "text": "Pregledali smo spor za račun br. {number} i ostavili prodavateljev odbijenicu na snazi. Razlog je na stranici računa."
         }
       }
+    },
+    "gift": {
+      "offered": {
+        "subject": "Dar za vas od {giver}",
+        "text": "{giver} vam poklanja «{title}» na Trientes. Otvoriti poveznicu kako biste ga prihvatili"
+      },
+      "offeredAnon": {
+        "subject": "Čeka vas dar",
+        "text": "Dobili ste «{title}» na Trientes. Otvorite poveznicu da ga prihvatite."
+      },
+      "accepted": {
+        "subject": "Vaš dar je prihvaćen",
+        "text": "«{title}» je sada kod {who}"
+      }
     }
   },
   "captcha": {
@@ -13926,6 +13940,74 @@
     "bookkeeping": {
       "SIMPLE": "jednostavno knjigovodstvo",
       "DOUBLE": "dvojno knjigovodstvo"
+    }
+  },
+  "gift": {
+    "open": "Darovati",
+    "formTitle": "Pretvoriti u poklon",
+    "recipientLabel": "Za koga je",
+    "recipientPlaceholder": "korisničko ime ili email",
+    "recipientHint": "Ostavite prazno kako biste dobili poveznicu koju možete sami poslati. Korisničko ime veže dar za tu osobu; email nam samo govori kamo poslati poveznicu",
+    "messageLabel": "Vaša poruka",
+    "hideGiver": "Ne prikazivati moje ime primatelju",
+    "send": "Stvoriti poklon",
+    "sending": "Stvaranje…",
+    "close": "Ne sada",
+    "noAudioHint": "Možete izgovoriti poruku; govor pretvaramo u tekst i ne prilažemo audiozapis",
+    "readyTitle": "Poklon je spreman",
+    "readyHint": "Pošaljite ovu poveznicu osobi. Prikazujemo je jednom — poveznica je poklon",
+    "copy": "Kopirati poveznicu",
+    "copied": "Kopirano",
+    "sentTitle": "Poklon poslan",
+    "sentTo": "Čeka se {who} do {until}",
+    "sentLink": "Čeka se onaj tko ima poveznicu, do {until}",
+    "cancel": "Povući poklon",
+    "pageTitle": "Poklon za vas",
+    "kind": {
+      "booking": "Rezervacija termina",
+      "pass": "Propusnica"
+    },
+    "passVisits": "Posjeta: {n}",
+    "passUnlimited": "Neograničen broj posjeta",
+    "passUntil": "vrijedi do {date}",
+    "dueAtDoor": "Za platiti na ulazu: {amount} {currency}",
+    "fromNamed": "Poklon od {who}.",
+    "fromAnon": "Darovatelj je odlučio ostati neimenovan",
+    "until": "Možete ga prihvatiti do {date}",
+    "signInHint": "Prijavite se ili izradite račun kako biste prihvatili poklon — tada će biti vaš",
+    "signIn": "Prijava",
+    "accept": "Prihvatiti poklon",
+    "accepting": "Prihvaćanje…",
+    "acceptHint": "Nakon što prihvatite, karta postaje vaša i QR kôd darovatelja prestaje vrijediti",
+    "blocked": {
+      "not_booked": "Samo aktivna rezervacija može se pokloniti",
+      "slot_cancelled": "Studio je otkazao ovaj termin",
+      "slot_started": "Termin je već započeo",
+      "already_marked": "Već ste evidentirani za ovaj termin",
+      "covered_by_pass": "Ova rezervacija je plaćena vašom propusnicom — umjesto toga poklonite samu propusnicu",
+      "not_activated": "Ova propusnica još nije aktivirana: predajte umjesto nje aktivacijski kôd, on je propusnica",
+      "cancelled": "Prodavatelj je otkazao ovu propusnicu.",
+      "expired": "Ova je propusnica istekla.",
+      "used": "Darovati se može samo neiskorištena propusnica.",
+      "not_transferable": "Prodavatelj je označio ovu propusnicu kao neprenosivu."
+    },
+    "error": {
+      "unauth": "Prijavite se prvo.",
+      "not_found": "Ovo nije pronađeno.",
+      "already_gifted": "Dar za ovo već čeka — preuzmite ga natrag prvo.",
+      "recipient_unknown": "Ne poznajemo ovo korisničko ime. Provjerite ga, upotrijebite email ili ostavite polje prazno za poveznicu.",
+      "self_gift": "To ste vi.",
+      "too_many_today": "Dosegli ste današnje ograničenje darova — pokušajte ponovno sutra.",
+      "message_long": "Bilješka je preduga.",
+      "message_has_link": "Uklonite poveznicu iz svoje bilješke.",
+      "accepted": "Prekasno: dar je prihvaćen.",
+      "taken": "Ovo više nije dostupno.",
+      "already_booked": "Već imate rezervaciju za ovaj termin — dar za njega se ne može prihvatiti.",
+      "too_many": "Već imate previše aktivnih propusnica.",
+      "cancelled": "Darovatelj je povukao ovaj dar.",
+      "expired": "Ovaj je dar istekao.",
+      "not_for_you": "Ovaj je dar upućen nekome drugome.",
+      "own_gift": "Ovo je vaš vlastiti dar — pošaljite poveznicu osobi kojoj je namijenjen"
     }
   }
 }
