@@ -8,6 +8,9 @@ import { currentFreshLoginAt } from "@/lib/session-fresh";
 import { loginFresh } from "@/lib/pay-link/rules";
 import { payCabinetHref, payHref } from "@/lib/pay-link/parse";
 import { readPersonalPayState, widgetSnippet } from "@/lib/pay-link/personal";
+import { intlLocale } from "@/lib/locales";
+import { readAcquiringTerms } from "@/lib/pay-link/terms-cache";
+import { acquiringFeePercent } from "@/lib/pay-link/terms";
 
 export const dynamic = "force-dynamic";
 
@@ -33,11 +36,23 @@ export default async function PersonalPaymentsPage({
   const userId = (session?.user as { id?: string } | undefined)?.id ?? null;
   if (!userId) redirect(`/${locale}/login?next=${encodeURIComponent(`/${locale}/cabinet/payments`)}`);
 
-  const [state, csrf, freshAt] = await Promise.all([
+  const [state, csrf, freshAt, terms] = await Promise.all([
     readPersonalPayState(userId),
     csrfToken(),
     currentFreshLoginAt(),
+    // Долю службы спрашивает запас в Redis, а не отрисовка (правило BH): страница не
+    // место для сетевого запроса, и прогон воркера держит его свежим.
+    readAcquiringTerms(),
   ]);
+
+  // Число форматирует сервер (урок FO: ICU у Node и браузера расходится), поэтому в
+  // переводе стоит обычный плейсхолдер, а не ICU — иначе прогон переводов его не взял бы
+  // (находки BD, BQ, GE, GK).
+  const feePercent = acquiringFeePercent(terms?.terms.feePpm ?? null);
+  const feeLine =
+    feePercent === null
+      ? null
+      : t("fee", { percent: new Intl.NumberFormat(intlLocale(locale)).format(feePercent) });
 
   const link = state.link;
   const payUrl = link && link.hiddenAt === null ? `${SITE}${payHref(locale, link.linkId)}` : null;
@@ -51,6 +66,10 @@ export default async function PersonalPaymentsPage({
       <header className="mb-4">
         <h1 className="text-[26px] font-bold tracking-[-0.02em]">{t("title")}</h1>
         <p className="mt-1 text-[13px] leading-snug text-muted">{t("subtitle")}</p>
+        {/* Доли нет в ответе службы — строки нет вовсе: «не названо» не ноль (BD). */}
+        {feeLine === null ? null : (
+          <p className="mt-1 text-[13px] leading-snug text-muted">{feeLine}</p>
+        )}
       </header>
 
       <PersonalPaySection

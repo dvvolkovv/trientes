@@ -11,6 +11,8 @@ import { contactFreezeUntil, loginFresh } from "@/lib/pay-link/rules";
 import { payCabinetHref, payHref } from "@/lib/pay-link/parse";
 import { readPayLinkState } from "@/lib/pay-link/store";
 import { hasAnyChannel, readChannels } from "@/lib/pay-link/channels";
+import { readAcquiringTerms } from "@/lib/pay-link/terms-cache";
+import { acquiringFeePercent } from "@/lib/pay-link/terms";
 import { intlLocale } from "@/lib/locales";
 
 export const dynamic = "force-dynamic";
@@ -39,7 +41,7 @@ export default async function CompanyPaymentsPage({
   if (!company) notFound();
   if (!canManageMembers(role)) notFound();
 
-  const [state, csrf, freshAt, me, channels] = await Promise.all([
+  const [state, csrf, freshAt, me, channels, terms] = await Promise.all([
     readPayLinkState(company.id),
     csrfToken(),
     currentFreshLoginAt(),
@@ -49,8 +51,16 @@ export default async function CompanyPaymentsPage({
     // без них смена существующей ссылки запрещена. Состояние надо показать заранее, а
     // не отказом после попытки (правило BG о погасшей кнопке).
     readChannels(userId),
+    // Доля службы — её же ответ (слайс IB), из запаса в Redis, а не живым запросом с
+    // отрисовки (правило BH).
+    readAcquiringTerms(),
   ]);
   const now = new Date();
+  const feePercent = acquiringFeePercent(terms?.terms.feePpm ?? null);
+  const feeLine =
+    feePercent === null
+      ? null
+      : t("fee", { percent: new Intl.NumberFormat(intlLocale(locale)).format(feePercent) });
   const frozen = contactFreezeUntil(me?.contactChangedAt ?? null, now);
 
   return (
@@ -69,6 +79,9 @@ export default async function CompanyPaymentsPage({
       <header className="mb-4">
         <h1 className="text-[26px] font-bold tracking-[-0.02em]">{t("title")}</h1>
         <p className="mt-1 text-[13px] leading-snug text-muted">{t("subtitle")}</p>
+        {feeLine === null ? null : (
+          <p className="mt-1 text-[13px] leading-snug text-muted">{feeLine}</p>
+        )}
       </header>
 
       {company.suspendedAt ? (

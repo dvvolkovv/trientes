@@ -9987,6 +9987,7 @@
   "payLink": {
     "title": "Przyjmuj płatności",
     "subtitle": "Kupujący płacą Ci w krypto przez Trientes. Pieniądze trafiają bezpośrednio do Twojego własnego portfela — Trientes nigdy ich nie przetrzymuje.",
+    "fee": "Usługa płatności zatrzymuje {percent}% każdej płatności.",
     "payButton": "Zapłać",
     "step1Title": "Krok 1. Skonfiguruj swój sklep",
     "step1Body": "Samodzielnie rejestrujesz sklep w panelu płatności Trientes: nazwa sklepu, moneta i adres, na który chcesz otrzymywać płatności, oraz portfel, którym się logujesz. Nie bierzemy udziału w tym kroku i nigdy nie widzimy Twoich kluczy.",
@@ -14075,7 +14076,8 @@
   },
   "personalPay": {
     "title": "Przyjmuj płatności",
-    "subtitle": "Twój własny portfel, Twój własny link. Bez firmy, bez weryfikacji: pieniądze trafiają prosto do Twojego portfela, serwis zatrzymuje 1%",
+    "subtitle": "Twój własny portfel, Twój własny link. Bez firmy, bez weryfikacji: pieniądze trafiają prosto do Twojego portfela.",
+    "fee": "Usługa płatności zatrzymuje {percent}% każdej płatności. Trientes nigdy nie przetrzymuje Twoich pieniędzy.",
     "wallet": {
       "title": "Krok 0 — Twój portfel",
       "hint": "Płatności trafiają do portfela kryptowalutowego, który kontrolujesz. Aplikacja portfela Trientes jest w przygotowaniu; na razie użyj dowolnego portfela, który potrafi zalogować się do panelu płatności.",

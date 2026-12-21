@@ -9987,6 +9987,7 @@
   "payLink": {
     "title": "Prijímajte platby",
     "subtitle": "Kupujúci vám platia v kryptomenách cez Trientes. Peniaze idú priamo do vašej vlastnej peňaženky — Trientes ich nikdy nedrží.",
+    "fee": "Platobná služba si ponechá {percent}% z každej platby.",
     "payButton": "Zaplatiť",
     "step1Title": "Krok 1. Nastavte si obchod",
     "step1Body": "Obchod si registrujete sami v platobnom profile Trientes: názov obchodu, minca a adresa, na ktorú chcete dostávať platby, a peňaženka, ktorou sa prihlasujete. Tohto kroku sa nezúčastňujeme a vaše kľúče nikdy nevidíme.",
@@ -14075,7 +14076,8 @@
   },
   "personalPay": {
     "title": "Prijímajte platby",
-    "subtitle": "Vaša vlastná peňaženka, váš vlastný odkaz. Bez firmy, bez overenia: peniaze idú priamo do vašej peňaženky, služba si berie 1 %",
+    "subtitle": "Vaša vlastná peňaženka, váš vlastný odkaz. Bez spoločnosti, bez overenia: peniaze idú priamo do vašej peňaženky.",
+    "fee": "Platobná služba si ponechá {percent}% z každej platby. Trientes nikdy nedrží vaše peniaze.",
     "wallet": {
       "title": "Krok 0 — vaša peňaženka",
       "hint": "Platby prichádzajú do krypto peňaženky, ktorú ovládate vy. Aplikácia peňaženky Trientes je na ceste; zatiaľ použite ľubovoľnú peňaženku, ktorá sa vie prihlásiť do platobného profilu.",

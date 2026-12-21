@@ -9986,7 +9986,8 @@
   },
   "payLink": {
     "title": "Aceptar pagos",
-    "subtitle": "Los compradores te pagan en cripto a través de Trientes. El dinero va directamente a tu propia billetera — Trientes nunca lo retiene",
+    "subtitle": "Los compradores te pagan en cripto a través de Trientes. El dinero va directamente a tu propia billetera — Trientes nunca lo retiene.",
+    "fee": "El servicio de pagos se queda con el {percent}% de cada pago.",
     "payButton": "Pagar",
     "step1Title": "Paso 1. Configura tu tienda",
     "step1Body": "Tú mismo registras la tienda en el panel de pagos de Trientes: el nombre de la tienda, la moneda y la dirección en la que quieres recibir los pagos, y la billetera con la que inicias sesión. No intervenimos en ese paso y nunca vemos tus claves",
@@ -14075,7 +14076,8 @@
   },
   "personalPay": {
     "title": "Aceptar pagos",
-    "subtitle": "Tu propia billetera, tu propio enlace. Sin empresa, sin verificación: el dinero va directo a tu billetera, el servicio se queda con el 1%.",
+    "subtitle": "Tu propia billetera, tu propio enlace. Sin empresa, sin verificación: el dinero va directamente a tu billetera.",
+    "fee": "El servicio de pagos se queda con el {percent}% de cada pago. Trientes nunca retiene tu dinero.",
     "wallet": {
       "title": "Paso 0 — tu billetera",
       "hint": "Los pagos llegan a una billetera cripto que controlas tú. La app de billetera Trientes está en camino; por ahora usa cualquier billetera que pueda iniciar sesión en el gabinete de pagos.",

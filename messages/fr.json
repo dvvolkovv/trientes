@@ -9987,6 +9987,7 @@
   "payLink": {
     "title": "Accepter les paiements",
     "subtitle": "Les acheteurs vous paient en crypto via Trientes. L'argent va directement dans votre propre portefeuille — Trientes ne le détient jamais.",
+    "fee": "Le service de paiement conserve {percent}% de chaque paiement.",
     "payButton": "Payer",
     "step1Title": "Étape 1. Configurez votre boutique",
     "step1Body": "Vous enregistrez vous‑même la boutique dans la console des paiements Trientes : nom de la boutique, la pièce et l’adresse à laquelle vous souhaitez être payé, et le portefeuille avec lequel vous vous connectez. Nous ne participons pas à cette étape et ne voyons jamais vos clés.",
@@ -14075,7 +14076,8 @@
   },
   "personalPay": {
     "title": "Accepter des paiements",
-    "subtitle": "Votre propre portefeuille, votre propre lien. Pas d’entreprise, pas de vérification : l’argent va directement sur votre portefeuille, le service garde 1 %",
+    "subtitle": "Votre propre portefeuille, votre propre lien. Aucune entreprise, aucune vérification : l’argent va directement dans votre portefeuille.",
+    "fee": "Le service de paiement conserve {percent}% de chaque paiement. Trientes ne détient jamais votre argent.",
     "wallet": {
       "title": "Étape 0 — votre portefeuille",
       "hint": "Les paiements arrivent dans un portefeuille crypto que vous contrôlez. L’app portefeuille Trientes est en préparation ; utilisez pour l’instant tout portefeuille pouvant se connecter au cabinet de paiement.",

@@ -9987,6 +9987,7 @@
   "payLink": {
     "title": "Ödemeleri kabul edin",
     "subtitle": "Alıcılar size ödemeyi Trientes üzerinden kripto ile yapar. Para doğrudan kendi cüzdanınıza gider — Trientes asla tutmaz.",
+    "fee": "Ödeme hizmeti, her ödemenin %{percent} kadarını alır.",
     "payButton": "Öde",
     "step1Title": "Adım 1. Mağazanızı kurun",
     "step1Body": "Mağazayı Trientes ödemeler panelinde kendiniz kaydedersiniz: mağaza adı, ödeme almak istediğiniz coin ve adres, ve oturum açtığınız cüzdan. Biz bu adımın parçası değiliz ve anahtarlarınızı asla görmeyiz.",
@@ -14075,7 +14076,8 @@
   },
   "personalPay": {
     "title": "Ödeme alın",
-    "subtitle": "Kendi cüzdanınız, kendi bağlantınız. Şirket yok, doğrulama yok: para doğrudan cüzdanınıza gider, servis %1 keser",
+    "subtitle": "Kendi cüzdanın, kendi linkin. Şirket yok, doğrulama yok: para doğrudan cüzdanına gider.",
+    "fee": "Ödeme hizmeti, her ödemenin %{percent} kadarını alır. Trientes paranı asla tutmaz.",
     "wallet": {
       "title": "Adım 0 — cüzdanın",
       "hint": "Ödemeler, kontrol ettiğin bir kripto cüzdana düşer. Trientes cüzdan uygulaması yolda; şimdilik ödeme paneline giriş yapabilen herhangi bir cüzdanı kullan.",

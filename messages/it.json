@@ -9987,6 +9987,7 @@
   "payLink": {
     "title": "Accetta pagamenti",
     "subtitle": "Gli acquirenti ti pagano in crypto tramite Trientes. Il denaro va direttamente al tuo portafoglio — Trientes non lo detiene mai.",
+    "fee": "Il servizio di pagamento trattiene il {percent}% di ogni pagamento.",
     "payButton": "Paga",
     "step1Title": "Passo 1. Configura il tuo shop",
     "step1Body": "Registri tu stesso lo shop nell’area pagamenti Trientes: nome dello shop, la moneta e l’indirizzo su cui vuoi essere pagato, e il portafoglio con cui accedi. Noi non facciamo parte di quel passaggio e non vediamo mai le tue chiavi.",
@@ -14075,7 +14076,8 @@
   },
   "personalPay": {
     "title": "Accetta pagamenti",
-    "subtitle": "Il tuo portafoglio, il tuo link. Niente azienda, niente verifica: il denaro va direttamente al tuo portafoglio, il servizio trattiene l'1%",
+    "subtitle": "Il tuo portafoglio, il tuo link. Nessuna azienda, nessuna verifica: il denaro va direttamente al tuo portafoglio.",
+    "fee": "Il servizio di pagamento trattiene il {percent}% di ogni pagamento. Trientes non detiene mai il tuo denaro.",
     "wallet": {
       "title": "Passo 0 — il tuo portafoglio",
       "hint": "I pagamenti arrivano in un portafoglio crypto che controlli tu. L'app portafoglio di Trientes è in arrivo; per ora usa qualsiasi portafoglio che possa accedere all'area pagamenti.",
@@ -14126,7 +14128,7 @@
     },
     "share": {
       "linkTitle": "Link di pagamento",
-      "qrTitle": "QR code",
+      "qrTitle": "Codice QR",
       "qrHint": "Stampalo o mostrale a schermo — la fotocamera apre la pagina di pagamento.",
       "widgetTitle": "Widget per il tuo sito o la tua cassa",
       "widgetHint": "Due righe. Il pulsante apre la finestra di pagamento e avvisa la tua cassa quando il pagamento è andato a buon fine.",

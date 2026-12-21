@@ -9987,6 +9987,7 @@
   "payLink": {
     "title": "Accept payments",
     "subtitle": "Buyers pay you in crypto through Trientes. The money goes straight to your own wallet — Trientes never holds it.",
+    "fee": "The payment service keeps {percent}% of each payment.",
     "payButton": "Pay",
     "step1Title": "Step 1. Set up your shop",
     "step1Body": "You register the shop yourself in the Trientes payments cabinet: shop name, the coin and the address you want to be paid at, and the wallet you sign in with. We are not part of that step and never see your keys.",
@@ -14075,7 +14076,8 @@
   },
   "personalPay": {
     "title": "Accept payments",
-    "subtitle": "Your own wallet, your own link. No company, no verification: money goes straight to your wallet, the service keeps 1%.",
+    "subtitle": "Your own wallet, your own link. No company, no verification: money goes straight to your wallet.",
+    "fee": "The payment service keeps {percent}% of each payment. Trientes never holds your money.",
     "wallet": {
       "title": "Step 0 — your wallet",
       "hint": "Payments land in a crypto wallet you control. The Trientes wallet app is on the way; for now use any wallet that can sign in to the payment cabinet.",

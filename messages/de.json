@@ -9987,6 +9987,7 @@
   "payLink": {
     "title": "Zahlungen akzeptieren",
     "subtitle": "Käufer zahlen Ihnen in Krypto über Trientes. Das Geld geht direkt in Ihre eigene Wallet — Trientes verwahrt es nie.",
+    "fee": "Der Zahlungsdienst behält {percent}% jeder Zahlung ein.",
     "payButton": "Bezahlen",
     "step1Title": "Schritt 1. Richten Sie Ihren Shop ein",
     "step1Body": "Sie registrieren den Shop selbst im Trientes-Zahlungs-Cabinet: Shopname, den Coin und die Adresse, auf die Sie bezahlt werden möchten, sowie die Wallet, mit der Sie sich anmelden. Wir sind an diesem Schritt nicht beteiligt und sehen Ihre Schlüssel niemals.",
@@ -14075,7 +14076,8 @@
   },
   "personalPay": {
     "title": "Zahlungen akzeptieren",
-    "subtitle": "Deine eigene Wallet, dein eigener Link. Kein Unternehmen, keine Verifizierung: Geld geht direkt in deine Wallet, der Service behält 1%.",
+    "subtitle": "Dein eigenes Wallet, dein eigener Link. Kein Unternehmen, keine Verifizierung: Das Geld geht direkt in dein Wallet.",
+    "fee": "Der Zahlungsdienst behält {percent}% jeder Zahlung ein. Trientes verwahrt dein Geld niemals.",
     "wallet": {
       "title": "Schritt 0 — deine Wallet",
       "hint": "Zahlungen landen in einer Krypto-Wallet, die du kontrollierst. Die Trientes-Wallet-App ist in Vorbereitung; bis dahin nutze jede Wallet, die sich im Zahlungscabinet anmelden kann.",

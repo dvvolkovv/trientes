@@ -9987,6 +9987,7 @@
   "payLink": {
     "title": "Prihvaćajte uplate",
     "subtitle": "Kupci vam plaćaju kriptovalutama preko Trientes. Novac ide izravno u vaš novčanik — Trientes ga nikada ne drži.",
+    "fee": "Platna usluga zadržava {percent}% svakog plaćanja.",
     "payButton": "Plati",
     "step1Title": "Korak 1. Postavite svoju trgovinu",
     "step1Body": "Trgovinu registrirate sami u Trientes profilu za plaćanja: naziv trgovine, kovanica i adresa na koju želite primati uplate, te novčanik kojim se prijavljujete. Mi nismo dio tog koraka i vaše ključeve nikada ne vidimo.",
@@ -14075,7 +14076,8 @@
   },
   "personalPay": {
     "title": "Prihvaćati plaćanja",
-    "subtitle": "Vlastiti novčanik, vlastita poveznica. Bez tvrtke, bez provjere: novac ide izravno u vaš novčanik, a usluga zadržava 1%",
+    "subtitle": "Vaš novčanik, vaša poveznica. Bez tvrtke, bez provjere: novac ide izravno u vaš novčanik.",
+    "fee": "Platna usluga zadržava {percent}% svakog plaćanja. Trientes nikada ne drži vaš novac.",
     "wallet": {
       "title": "Korak 0 — vaš novčanik",
       "hint": "Plaćanja stižu u crypto novčanik kojim upravljate vi. Trientes aplikacija novčanika je u pripremi; zasad koristite bilo koji novčanik koji se može prijaviti u platni profil",

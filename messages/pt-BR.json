@@ -9987,6 +9987,7 @@
   "payLink": {
     "title": "Aceite pagamentos",
     "subtitle": "Os compradores pagam você em cripto pela Trientes. O dinheiro vai direto para sua própria carteira — a Trientes nunca o retém.",
+    "fee": "O serviço de pagamento retém {percent}% de cada pagamento.",
     "payButton": "Pagar",
     "step1Title": "Etapa 1. Configure sua loja",
     "step1Body": "Você mesmo cadastra a loja no painel de pagamentos da Trientes: nome da loja, a moeda e o endereço no qual quer receber, e a carteira com a qual você entra. Nós não participamos dessa etapa e nunca vemos suas chaves.",
@@ -14075,7 +14076,8 @@
   },
   "personalPay": {
     "title": "Aceitar pagamentos",
-    "subtitle": "Sua própria carteira, seu próprio link. Sem empresa, sem verificação: o dinheiro vai direto para sua carteira, o serviço fica com 1%.",
+    "subtitle": "Sua própria carteira, seu próprio link. Sem empresa, sem verificação: o dinheiro vai direto para a sua carteira.",
+    "fee": "O serviço de pagamento retém {percent}% de cada pagamento. A Trientes nunca mantém o seu dinheiro.",
     "wallet": {
       "title": "Passo 0 — sua carteira",
       "hint": "Os pagamentos caem em uma carteira cripto que você controla. O app de carteira Trientes está a caminho; por enquanto use qualquer carteira que consiga fazer login no gabinete de pagamentos.",
@@ -14126,7 +14128,7 @@
     },
     "share": {
       "linkTitle": "Link de pagamento",
-      "qrTitle": "QR code",
+      "qrTitle": "Código QR",
       "qrHint": "Imprima ou mostre na tela — a câmera abre a página de pagamento",
       "widgetTitle": "Widget para seu site ou caixa",
       "widgetHint": "Duas linhas. O botão abre a janela de pagamento e avisa seu caixa quando o pagamento foi concluído",
